@@ -8,11 +8,10 @@ import java.util.Collection;
 import java.util.Iterator;
 import kotlinx.metadata.internal.protobuf.ByteString;
 import kotlinx.metadata.internal.protobuf.MessageLite;
-/* loaded from: classes5.dex */
 public abstract class AbstractMessageLite implements MessageLite {
     protected int memoizedHashCode = 0;
 
-    @Override // kotlinx.metadata.internal.protobuf.MessageLite
+    @Override
     public ByteString toByteString() {
         try {
             ByteString.CodedBuilder newCodedBuilder = ByteString.newCodedBuilder(getSerializedSize());
@@ -23,7 +22,7 @@ public abstract class AbstractMessageLite implements MessageLite {
         }
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.MessageLite
+    @Override
     public byte[] toByteArray() {
         try {
             byte[] bArr = new byte[getSerializedSize()];
@@ -36,14 +35,14 @@ public abstract class AbstractMessageLite implements MessageLite {
         }
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.MessageLite
+    @Override
     public void writeTo(OutputStream outputStream) throws IOException {
         CodedOutputStream newInstance = CodedOutputStream.newInstance(outputStream, CodedOutputStream.computePreferredBufferSize(getSerializedSize()));
         writeTo(newInstance);
         newInstance.flush();
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.MessageLite
+    @Override
     public void writeDelimitedTo(OutputStream outputStream) throws IOException {
         int serializedSize = getSerializedSize();
         CodedOutputStream newInstance = CodedOutputStream.newInstance(outputStream, CodedOutputStream.computePreferredBufferSize(CodedOutputStream.computeRawVarint32Size(serializedSize) + serializedSize));
@@ -52,8 +51,7 @@ public abstract class AbstractMessageLite implements MessageLite {
         newInstance.flush();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public UninitializedMessageException newUninitializedMessageException() {
+    UninitializedMessageException newUninitializedMessageException() {
         return new UninitializedMessageException(this);
     }
 
@@ -63,20 +61,19 @@ public abstract class AbstractMessageLite implements MessageLite {
         }
     }
 
-    /* loaded from: classes5.dex */
     public static abstract class Builder<BuilderType extends Builder> implements MessageLite.Builder {
-        @Override // kotlinx.metadata.internal.protobuf.MessageLite.Builder
+        @Override
         public abstract BuilderType clone();
 
-        @Override // kotlinx.metadata.internal.protobuf.MessageLite.Builder
+        @Override
         public abstract BuilderType mergeFrom(CodedInputStream codedInputStream, ExtensionRegistryLite extensionRegistryLite) throws IOException;
 
-        @Override // kotlinx.metadata.internal.protobuf.MessageLite.Builder
+        @Override
         public BuilderType mergeFrom(CodedInputStream codedInputStream) throws IOException {
             return mergeFrom(codedInputStream, ExtensionRegistryLite.getEmptyRegistry());
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.MessageLite.Builder
+        @Override
         public BuilderType mergeFrom(ByteString byteString) throws InvalidProtocolBufferException {
             try {
                 CodedInputStream newCodedInput = byteString.newCodedInput();
@@ -90,7 +87,7 @@ public abstract class AbstractMessageLite implements MessageLite {
             }
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.MessageLite.Builder
+        @Override
         public BuilderType mergeFrom(ByteString byteString, ExtensionRegistryLite extensionRegistryLite) throws InvalidProtocolBufferException {
             try {
                 CodedInputStream newCodedInput = byteString.newCodedInput();
@@ -104,12 +101,12 @@ public abstract class AbstractMessageLite implements MessageLite {
             }
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.MessageLite.Builder
+        @Override
         public BuilderType mergeFrom(byte[] bArr) throws InvalidProtocolBufferException {
             return mergeFrom(bArr, 0, bArr.length);
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.MessageLite.Builder
+        @Override
         public BuilderType mergeFrom(byte[] bArr, int i, int i2) throws InvalidProtocolBufferException {
             try {
                 CodedInputStream newInstance = CodedInputStream.newInstance(bArr, i, i2);
@@ -123,12 +120,12 @@ public abstract class AbstractMessageLite implements MessageLite {
             }
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.MessageLite.Builder
+        @Override
         public BuilderType mergeFrom(byte[] bArr, ExtensionRegistryLite extensionRegistryLite) throws InvalidProtocolBufferException {
             return mergeFrom(bArr, 0, bArr.length, extensionRegistryLite);
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.MessageLite.Builder
+        @Override
         public BuilderType mergeFrom(byte[] bArr, int i, int i2, ExtensionRegistryLite extensionRegistryLite) throws InvalidProtocolBufferException {
             try {
                 CodedInputStream newInstance = CodedInputStream.newInstance(bArr, i, i2);
@@ -142,7 +139,7 @@ public abstract class AbstractMessageLite implements MessageLite {
             }
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.MessageLite.Builder
+        @Override
         public BuilderType mergeFrom(InputStream inputStream) throws IOException {
             CodedInputStream newInstance = CodedInputStream.newInstance(inputStream);
             mergeFrom(newInstance);
@@ -150,7 +147,7 @@ public abstract class AbstractMessageLite implements MessageLite {
             return this;
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.MessageLite.Builder
+        @Override
         public BuilderType mergeFrom(InputStream inputStream, ExtensionRegistryLite extensionRegistryLite) throws IOException {
             CodedInputStream newInstance = CodedInputStream.newInstance(inputStream);
             mergeFrom(newInstance, extensionRegistryLite);
@@ -158,23 +155,20 @@ public abstract class AbstractMessageLite implements MessageLite {
             return this;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* loaded from: classes5.dex */
-        public static final class LimitedInputStream extends FilterInputStream {
+        static final class LimitedInputStream extends FilterInputStream {
             private int limit;
 
-            /* JADX INFO: Access modifiers changed from: package-private */
-            public LimitedInputStream(InputStream inputStream, int i) {
+            LimitedInputStream(InputStream inputStream, int i) {
                 super(inputStream);
                 this.limit = i;
             }
 
-            @Override // java.io.FilterInputStream, java.io.InputStream
+            @Override
             public int available() throws IOException {
                 return Math.min(super.available(), this.limit);
             }
 
-            @Override // java.io.FilterInputStream, java.io.InputStream
+            @Override
             public int read() throws IOException {
                 if (this.limit <= 0) {
                     return -1;
@@ -186,7 +180,7 @@ public abstract class AbstractMessageLite implements MessageLite {
                 return read;
             }
 
-            @Override // java.io.FilterInputStream, java.io.InputStream
+            @Override
             public int read(byte[] bArr, int i, int i2) throws IOException {
                 int i3 = this.limit;
                 if (i3 <= 0) {
@@ -199,7 +193,7 @@ public abstract class AbstractMessageLite implements MessageLite {
                 return read;
             }
 
-            @Override // java.io.FilterInputStream, java.io.InputStream
+            @Override
             public long skip(long j) throws IOException {
                 long skip = super.skip(Math.min(j, this.limit));
                 if (skip >= 0) {
@@ -209,7 +203,7 @@ public abstract class AbstractMessageLite implements MessageLite {
             }
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.MessageLite.Builder
+        @Override
         public boolean mergeDelimitedFrom(InputStream inputStream, ExtensionRegistryLite extensionRegistryLite) throws IOException {
             int read = inputStream.read();
             if (read == -1) {
@@ -219,18 +213,16 @@ public abstract class AbstractMessageLite implements MessageLite {
             return true;
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.MessageLite.Builder
+        @Override
         public boolean mergeDelimitedFrom(InputStream inputStream) throws IOException {
             return mergeDelimitedFrom(inputStream, ExtensionRegistryLite.getEmptyRegistry());
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        public static UninitializedMessageException newUninitializedMessageException(MessageLite messageLite) {
+        protected static UninitializedMessageException newUninitializedMessageException(MessageLite messageLite) {
             return new UninitializedMessageException(messageLite);
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        public static <T> void addAll(Iterable<T> iterable, Collection<? super T> collection) {
+        protected static <T> void addAll(Iterable<T> iterable, Collection<? super T> collection) {
             if (iterable instanceof LazyStringList) {
                 checkForNullValues(((LazyStringList) iterable).getUnderlyingElements());
                 collection.addAll((Collection) iterable);

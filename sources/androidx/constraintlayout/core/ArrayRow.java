@@ -2,9 +2,7 @@ package androidx.constraintlayout.core;
 
 import androidx.constraintlayout.core.LinearSystem;
 import androidx.constraintlayout.core.SolverVariable;
-import com.google.firebase.crashlytics.internal.common.IdManager;
 import java.util.ArrayList;
-/* loaded from: classes2.dex */
 public class ArrayRow implements LinearSystem.Row {
     private static final boolean DEBUG = false;
     private static final boolean FULL_NEW_CHECK = false;
@@ -15,7 +13,6 @@ public class ArrayRow implements LinearSystem.Row {
     ArrayList<SolverVariable> mVariablesToUpdate = new ArrayList<>();
     boolean mIsSimpleDefinition = false;
 
-    /* loaded from: classes2.dex */
     public interface ArrayRowVariables {
         void add(SolverVariable solverVariable, float f, boolean z);
 
@@ -55,8 +52,7 @@ public class ArrayRow implements LinearSystem.Row {
         this.variables = new ArrayLinkedVariables(this, cache);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean hasKeyVariable() {
+    boolean hasKeyVariable() {
         SolverVariable solverVariable = this.mVariable;
         if (solverVariable != null) {
             return solverVariable.mType == SolverVariable.Type.UNRESTRICTED || this.mConstantValue >= 0.0f;
@@ -68,60 +64,130 @@ public class ArrayRow implements LinearSystem.Row {
         return toReadableString();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Removed duplicated region for block: B:29:0x00b8  */
-    /* JADX WARN: Removed duplicated region for block: B:30:0x00ca  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public String toReadableString() {
-        String str;
-        boolean z;
-        float variableValue;
-        int i;
-        if (this.mVariable == null) {
-            str = "0";
-        } else {
-            str = "" + this.mVariable;
-        }
-        String str2 = str + " = ";
-        if (this.mConstantValue != 0.0f) {
-            str2 = str2 + this.mConstantValue;
-            z = true;
-        } else {
-            z = false;
-        }
-        int currentSize = this.variables.getCurrentSize();
-        for (int i2 = 0; i2 < currentSize; i2++) {
-            SolverVariable variable = this.variables.getVariable(i2);
-            if (variable != null && (this.variables.getVariableValue(i2)) != 0.0f) {
-                String solverVariable = variable.toString();
-                if (!z) {
-                    if (variableValue < 0.0f) {
-                        str2 = str2 + "- ";
-                        variableValue *= -1.0f;
-                    }
-                    if (variableValue == 1.0f) {
-                        str2 = str2 + solverVariable;
-                    } else {
-                        str2 = str2 + variableValue + " " + solverVariable;
-                    }
-                    z = true;
-                } else if (i > 0) {
-                    str2 = str2 + " + ";
-                    if (variableValue == 1.0f) {
-                    }
-                    z = true;
-                } else {
-                    str2 = str2 + " - ";
-                    variableValue *= -1.0f;
-                    if (variableValue == 1.0f) {
-                    }
-                    z = true;
-                }
-            }
-        }
-        return !z ? str2 + IdManager.DEFAULT_VERSION_NAME : str2;
+    java.lang.String toReadableString() {
+        /*
+            r10 = this;
+            androidx.constraintlayout.core.SolverVariable r0 = r10.mVariable
+            if (r0 != 0) goto L7
+            java.lang.String r0 = "0"
+            goto L18
+        L7:
+            java.lang.StringBuilder r0 = new java.lang.StringBuilder
+            java.lang.String r1 = ""
+            r0.<init>(r1)
+            androidx.constraintlayout.core.SolverVariable r1 = r10.mVariable
+            java.lang.StringBuilder r0 = r0.append(r1)
+            java.lang.String r0 = r0.toString()
+        L18:
+            java.lang.StringBuilder r1 = new java.lang.StringBuilder
+            r1.<init>()
+            java.lang.StringBuilder r0 = r1.append(r0)
+            java.lang.String r1 = " = "
+            java.lang.StringBuilder r0 = r0.append(r1)
+            java.lang.String r0 = r0.toString()
+            float r1 = r10.mConstantValue
+            r2 = 0
+            int r1 = (r1 > r2 ? 1 : (r1 == r2 ? 0 : -1))
+            r3 = 0
+            r4 = 1
+            if (r1 == 0) goto L49
+            java.lang.StringBuilder r1 = new java.lang.StringBuilder
+            r1.<init>()
+            java.lang.StringBuilder r0 = r1.append(r0)
+            float r1 = r10.mConstantValue
+            java.lang.StringBuilder r0 = r0.append(r1)
+            java.lang.String r0 = r0.toString()
+            r1 = r4
+            goto L4a
+        L49:
+            r1 = r3
+        L4a:
+            androidx.constraintlayout.core.ArrayRow$ArrayRowVariables r5 = r10.variables
+            int r5 = r5.getCurrentSize()
+        L50:
+            if (r3 >= r5) goto Lea
+            androidx.constraintlayout.core.ArrayRow$ArrayRowVariables r6 = r10.variables
+            androidx.constraintlayout.core.SolverVariable r6 = r6.getVariable(r3)
+            if (r6 != 0) goto L5c
+            goto Le6
+        L5c:
+            androidx.constraintlayout.core.ArrayRow$ArrayRowVariables r7 = r10.variables
+            float r7 = r7.getVariableValue(r3)
+            int r8 = (r7 > r2 ? 1 : (r7 == r2 ? 0 : -1))
+            if (r8 != 0) goto L68
+            goto Le6
+        L68:
+            java.lang.String r6 = r6.toString()
+            r9 = -1082130432(0xffffffffbf800000, float:-1.0)
+            if (r1 != 0) goto L88
+            int r1 = (r7 > r2 ? 1 : (r7 == r2 ? 0 : -1))
+            if (r1 >= 0) goto Lb2
+            java.lang.StringBuilder r1 = new java.lang.StringBuilder
+            r1.<init>()
+            java.lang.StringBuilder r0 = r1.append(r0)
+            java.lang.String r1 = "- "
+            java.lang.StringBuilder r0 = r0.append(r1)
+            java.lang.String r0 = r0.toString()
+            goto Lb1
+        L88:
+            if (r8 <= 0) goto L9e
+            java.lang.StringBuilder r1 = new java.lang.StringBuilder
+            r1.<init>()
+            java.lang.StringBuilder r0 = r1.append(r0)
+            java.lang.String r1 = " + "
+            java.lang.StringBuilder r0 = r0.append(r1)
+            java.lang.String r0 = r0.toString()
+            goto Lb2
+        L9e:
+            java.lang.StringBuilder r1 = new java.lang.StringBuilder
+            r1.<init>()
+            java.lang.StringBuilder r0 = r1.append(r0)
+            java.lang.String r1 = " - "
+            java.lang.StringBuilder r0 = r0.append(r1)
+            java.lang.String r0 = r0.toString()
+        Lb1:
+            float r7 = r7 * r9
+        Lb2:
+            r1 = 1065353216(0x3f800000, float:1.0)
+            int r1 = (r7 > r1 ? 1 : (r7 == r1 ? 0 : -1))
+            if (r1 != 0) goto Lca
+            java.lang.StringBuilder r1 = new java.lang.StringBuilder
+            r1.<init>()
+            java.lang.StringBuilder r0 = r1.append(r0)
+            java.lang.StringBuilder r0 = r0.append(r6)
+            java.lang.String r0 = r0.toString()
+            goto Le5
+        Lca:
+            java.lang.StringBuilder r1 = new java.lang.StringBuilder
+            r1.<init>()
+            java.lang.StringBuilder r0 = r1.append(r0)
+            java.lang.StringBuilder r0 = r0.append(r7)
+            java.lang.String r1 = " "
+            java.lang.StringBuilder r0 = r0.append(r1)
+            java.lang.StringBuilder r0 = r0.append(r6)
+            java.lang.String r0 = r0.toString()
+        Le5:
+            r1 = r4
+        Le6:
+            int r3 = r3 + 1
+            goto L50
+        Lea:
+            if (r1 != 0) goto L100
+            java.lang.StringBuilder r10 = new java.lang.StringBuilder
+            r10.<init>()
+            java.lang.StringBuilder r10 = r10.append(r0)
+            java.lang.String r0 = "0.0"
+            java.lang.StringBuilder r10 = r10.append(r0)
+            java.lang.String r10 = r10.toString()
+            return r10
+        L100:
+            return r0
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.constraintlayout.core.ArrayRow.toReadableString():java.lang.String");
     }
 
     public void reset() {
@@ -131,13 +197,11 @@ public class ArrayRow implements LinearSystem.Row {
         this.mIsSimpleDefinition = false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean hasVariable(SolverVariable solverVariable) {
+    boolean hasVariable(SolverVariable solverVariable) {
         return this.variables.contains(solverVariable);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ArrayRow createRowDefinition(SolverVariable solverVariable, int i) {
+    ArrayRow createRowDefinition(SolverVariable solverVariable, int i) {
         this.mVariable = solverVariable;
         float f = i;
         solverVariable.computedValue = f;
@@ -177,8 +241,7 @@ public class ArrayRow implements LinearSystem.Row {
         return this;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ArrayRow addSingleError(SolverVariable solverVariable, int i) {
+    ArrayRow addSingleError(SolverVariable solverVariable, int i) {
         this.variables.put(solverVariable, i);
         return this;
     }
@@ -280,8 +343,7 @@ public class ArrayRow implements LinearSystem.Row {
         return this;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ArrayRow createRowCentering(SolverVariable solverVariable, SolverVariable solverVariable2, int i, float f, SolverVariable solverVariable3, SolverVariable solverVariable4, int i2) {
+    ArrayRow createRowCentering(SolverVariable solverVariable, SolverVariable solverVariable2, int i, float f, SolverVariable solverVariable3, SolverVariable solverVariable4, int i2) {
         if (solverVariable2 == solverVariable3) {
             this.variables.put(solverVariable, 1.0f);
             this.variables.put(solverVariable4, 1.0f);
@@ -330,8 +392,7 @@ public class ArrayRow implements LinearSystem.Row {
         return this;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ArrayRow createRowDimensionPercent(SolverVariable solverVariable, SolverVariable solverVariable2, float f) {
+    ArrayRow createRowDimensionPercent(SolverVariable solverVariable, SolverVariable solverVariable2, float f) {
         this.variables.put(solverVariable, -1.0f);
         this.variables.put(solverVariable2, f);
         return this;
@@ -354,13 +415,11 @@ public class ArrayRow implements LinearSystem.Row {
         return this;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int sizeInBytes() {
+    int sizeInBytes() {
         return (this.mVariable != null ? 4 : 0) + 8 + this.variables.sizeInBytes();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void ensurePositiveConstant() {
+    void ensurePositiveConstant() {
         float f = this.mConstantValue;
         if (f < 0.0f) {
             this.mConstantValue = f * (-1.0f);
@@ -368,8 +427,7 @@ public class ArrayRow implements LinearSystem.Row {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean chooseSubject(LinearSystem linearSystem) {
+    boolean chooseSubject(LinearSystem linearSystem) {
         boolean z;
         SolverVariable chooseSubjectInVariables = chooseSubjectInVariables(linearSystem);
         if (chooseSubjectInVariables == null) {
@@ -432,8 +490,7 @@ public class ArrayRow implements LinearSystem.Row {
         return solverVariable.usageInRowCount <= 1;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void pivot(SolverVariable solverVariable) {
+    void pivot(SolverVariable solverVariable) {
         SolverVariable solverVariable2 = this.mVariable;
         if (solverVariable2 != null) {
             this.variables.put(solverVariable2, -1.0f);
@@ -449,12 +506,12 @@ public class ArrayRow implements LinearSystem.Row {
         this.variables.divideByAmount(remove);
     }
 
-    @Override // androidx.constraintlayout.core.LinearSystem.Row
+    @Override
     public boolean isEmpty() {
         return this.mVariable == null && this.mConstantValue == 0.0f && this.variables.getCurrentSize() == 0;
     }
 
-    @Override // androidx.constraintlayout.core.LinearSystem.Row
+    @Override
     public void updateFromRow(LinearSystem linearSystem, ArrayRow arrayRow, boolean z) {
         this.mConstantValue += arrayRow.mConstantValue * this.variables.use(arrayRow, z);
         if (z) {
@@ -466,7 +523,7 @@ public class ArrayRow implements LinearSystem.Row {
         }
     }
 
-    @Override // androidx.constraintlayout.core.LinearSystem.Row
+    @Override
     public void updateFromFinalVariable(LinearSystem linearSystem, SolverVariable solverVariable, boolean z) {
         if (solverVariable == null || !solverVariable.isFinalValue) {
             return;
@@ -520,19 +577,19 @@ public class ArrayRow implements LinearSystem.Row {
         return pickPivotInVariables(null, solverVariable);
     }
 
-    @Override // androidx.constraintlayout.core.LinearSystem.Row
+    @Override
     public SolverVariable getPivotCandidate(LinearSystem linearSystem, boolean[] zArr) {
         return pickPivotInVariables(zArr, null);
     }
 
-    @Override // androidx.constraintlayout.core.LinearSystem.Row
+    @Override
     public void clear() {
         this.variables.clear();
         this.mVariable = null;
         this.mConstantValue = 0.0f;
     }
 
-    @Override // androidx.constraintlayout.core.LinearSystem.Row
+    @Override
     public void initFromRow(LinearSystem.Row row) {
         if (row instanceof ArrayRow) {
             ArrayRow arrayRow = (ArrayRow) row;
@@ -544,7 +601,7 @@ public class ArrayRow implements LinearSystem.Row {
         }
     }
 
-    @Override // androidx.constraintlayout.core.LinearSystem.Row
+    @Override
     public void addError(SolverVariable solverVariable) {
         float f = 1.0f;
         if (solverVariable.strength != 1) {
@@ -561,12 +618,12 @@ public class ArrayRow implements LinearSystem.Row {
         this.variables.put(solverVariable, f);
     }
 
-    @Override // androidx.constraintlayout.core.LinearSystem.Row
+    @Override
     public SolverVariable getKey() {
         return this.mVariable;
     }
 
-    @Override // androidx.constraintlayout.core.LinearSystem.Row
+    @Override
     public void updateFromSystem(LinearSystem linearSystem) {
         ArrayList<SolverVariable> arrayList;
         if (linearSystem.mRows.length == 0) {

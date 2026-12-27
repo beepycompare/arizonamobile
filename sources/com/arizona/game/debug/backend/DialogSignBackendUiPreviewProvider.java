@@ -15,9 +15,7 @@ import kotlin.text.Charsets;
 import kotlin.text.StringsKt;
 import org.json.JSONObject;
 import ru.mrlargha.commonui.core.ProjectType;
-/* compiled from: BackendUiPreview.kt */
 @Metadata(d1 = {"\u0000.\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0002\u0018\u0000 \u000f2\u00020\u0001:\u0001\u000fB\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\"\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u00072\b\u0010\b\u001a\u0004\u0018\u00010\t2\u0006\u0010\n\u001a\u00020\u000bH\u0016J\u0018\u0010\f\u001a\u00020\u00052\u0006\u0010\r\u001a\u00020\u000e2\u0006\u0010\n\u001a\u00020\u000bH\u0016¨\u0006\u0010"}, d2 = {"Lcom/arizona/game/debug/backend/DialogSignBackendUiPreviewProvider;", "Lcom/arizona/game/debug/backend/BackendUiPreviewProvider;", "<init>", "()V", "canPreview", "", "projectType", "Lru/mrlargha/commonui/core/ProjectType;", "provider", "", "fixture", "Lcom/miami/game/core/settings/game_test/BackendFixture;", "preview", "gtasa", "Lcom/arizona/game/GTASA;", "Companion", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes3.dex */
 final class DialogSignBackendUiPreviewProvider implements BackendUiPreviewProvider {
     private static final Companion Companion = new Companion(null);
     private static final String DEFAULT_CAPTION = "ПОСТАВЬТЕ ПОДПИСЬ";
@@ -29,7 +27,7 @@ final class DialogSignBackendUiPreviewProvider implements BackendUiPreviewProvid
     private static final int DIALOG_STYLE_SIGN = 7;
     private static final String TAG = "DialogSignPreview";
 
-    @Override // com.arizona.game.debug.backend.BackendUiPreviewProvider
+    @Override
     public boolean canPreview(ProjectType projectType, String str, BackendFixture fixture) {
         Intrinsics.checkNotNullParameter(projectType, "projectType");
         Intrinsics.checkNotNullParameter(fixture, "fixture");
@@ -39,10 +37,10 @@ final class DialogSignBackendUiPreviewProvider implements BackendUiPreviewProvid
         return Intrinsics.areEqual(str, DIALOG_SIGN_PROVIDER) || Intrinsics.areEqual(fixture.getPreviewScreen(), DIALOG_SIGN_SCREEN);
     }
 
-    @Override // com.arizona.game.debug.backend.BackendUiPreviewProvider
+    @Override
     public boolean preview(GTASA gtasa, BackendFixture fixture) {
         String message;
-        Boolean m9974constructorimpl;
+        Boolean m9975constructorimpl;
         Intrinsics.checkNotNullParameter(gtasa, "gtasa");
         Intrinsics.checkNotNullParameter(fixture, "fixture");
         BackendFixtureEvent backendFixtureEvent = (BackendFixtureEvent) CollectionsKt.firstOrNull((List<? extends Object>) fixture.getEvents());
@@ -78,29 +76,27 @@ final class DialogSignBackendUiPreviewProvider implements BackendUiPreviewProvid
                     byte[] bytes5 = optString5.getBytes(Charsets.UTF_8);
                     Intrinsics.checkNotNullExpressionValue(bytes5, "getBytes(...)");
                     gtasa.showPlayerDialog(optInt, optInt2, bytes, bytes2, bytes3, bytes4, bytes5);
-                    m9974constructorimpl = Result.m9974constructorimpl(true);
+                    m9975constructorimpl = Result.m9975constructorimpl(true);
                 } catch (Throwable th) {
                     Result.Companion companion2 = Result.Companion;
-                    m9974constructorimpl = Result.m9974constructorimpl(ResultKt.createFailure(th));
+                    m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
                 }
-                Throwable m9977exceptionOrNullimpl = Result.m9977exceptionOrNullimpl(m9974constructorimpl);
-                if (m9977exceptionOrNullimpl != null) {
-                    Log.e(TAG, "Unable to preview dialog sign fixture '" + fixture.getName() + "'", m9977exceptionOrNullimpl);
+                Throwable m9978exceptionOrNullimpl = Result.m9978exceptionOrNullimpl(m9975constructorimpl);
+                if (m9978exceptionOrNullimpl != null) {
+                    Log.e(TAG, "Unable to preview dialog sign fixture '" + fixture.getName() + "'", m9978exceptionOrNullimpl);
                 }
-                if (Result.m9980isFailureimpl(m9974constructorimpl)) {
-                    m9974constructorimpl = false;
+                if (Result.m9981isFailureimpl(m9975constructorimpl)) {
+                    m9975constructorimpl = false;
                 }
-                return ((Boolean) m9974constructorimpl).booleanValue();
+                return ((Boolean) m9975constructorimpl).booleanValue();
             }
         }
         return false;
     }
 
-    /* compiled from: BackendUiPreview.kt */
     @Metadata(d1 = {"\u0000\u001c\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0005\b\u0082\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\tX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u000e"}, d2 = {"Lcom/arizona/game/debug/backend/DialogSignBackendUiPreviewProvider$Companion;", "", "<init>", "()V", "TAG", "", "DIALOG_SIGN_PROVIDER", "DIALOG_SIGN_SCREEN", "DIALOG_STYLE_SIGN", "", "DEFAULT_DIALOG_ID", "DEFAULT_CAPTION", "DEFAULT_PRIMARY_BUTTON", "DEFAULT_INFO_TEXT", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     private static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

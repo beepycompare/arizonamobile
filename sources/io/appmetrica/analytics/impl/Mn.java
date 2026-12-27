@@ -4,18 +4,15 @@ import io.appmetrica.analytics.networktasks.internal.NetworkServiceLocator;
 import io.appmetrica.analytics.networktasks.internal.NetworkTask;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicBoolean;
-/* loaded from: classes5.dex */
 public class Mn implements Nk, P9 {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final InterfaceC0266gb f675a;
-    public final InterfaceC0432mm b;
+    public final InterfaceC0267gb f674a;
+    public final InterfaceC0433mm b;
     public final AtomicBoolean c = new AtomicBoolean(false);
 
-    public Mn(InterfaceC0266gb interfaceC0266gb, InterfaceC0432mm interfaceC0432mm) {
-        this.f675a = interfaceC0266gb;
-        this.b = interfaceC0432mm;
-        Objects.toString(interfaceC0266gb.a());
+    public Mn(InterfaceC0267gb interfaceC0267gb, InterfaceC0433mm interfaceC0433mm) {
+        this.f674a = interfaceC0267gb;
+        this.b = interfaceC0433mm;
+        Objects.toString(interfaceC0267gb.a());
     }
 
     public void a() {
@@ -36,8 +33,8 @@ public class Mn implements Nk, P9 {
         a();
     }
 
-    public final InterfaceC0266gb d() {
-        return this.f675a;
+    public final InterfaceC0267gb d() {
+        return this.f674a;
     }
 
     public final boolean e() {
@@ -51,12 +48,12 @@ public class Mn implements Nk, P9 {
     public void g() {
     }
 
-    @Override // io.appmetrica.analytics.impl.Nk
+    @Override
     public final void onCreate() {
         this.c.compareAndSet(true, false);
     }
 
-    @Override // io.appmetrica.analytics.impl.Nk
+    @Override
     public final void onDestroy() {
         if (this.c.compareAndSet(false, true)) {
             a();

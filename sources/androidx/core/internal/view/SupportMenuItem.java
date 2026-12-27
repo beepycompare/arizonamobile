@@ -5,7 +5,6 @@ import android.graphics.PorterDuff;
 import android.view.MenuItem;
 import android.view.View;
 import androidx.core.view.ActionProvider;
-/* loaded from: classes.dex */
 public interface SupportMenuItem extends MenuItem {
     public static final int SHOW_AS_ACTION_ALWAYS = 2;
     public static final int SHOW_AS_ACTION_COLLAPSE_ACTION_VIEW = 8;
@@ -13,74 +12,74 @@ public interface SupportMenuItem extends MenuItem {
     public static final int SHOW_AS_ACTION_NEVER = 0;
     public static final int SHOW_AS_ACTION_WITH_TEXT = 4;
 
-    @Override // android.view.MenuItem
+    @Override
     boolean collapseActionView();
 
-    @Override // android.view.MenuItem
+    @Override
     boolean expandActionView();
 
-    @Override // android.view.MenuItem
+    @Override
     View getActionView();
 
-    @Override // android.view.MenuItem
+    @Override
     int getAlphabeticModifiers();
 
-    @Override // android.view.MenuItem
+    @Override
     CharSequence getContentDescription();
 
-    @Override // android.view.MenuItem
+    @Override
     ColorStateList getIconTintList();
 
-    @Override // android.view.MenuItem
+    @Override
     PorterDuff.Mode getIconTintMode();
 
-    @Override // android.view.MenuItem
+    @Override
     int getNumericModifiers();
 
     ActionProvider getSupportActionProvider();
 
-    @Override // android.view.MenuItem
+    @Override
     CharSequence getTooltipText();
 
-    @Override // android.view.MenuItem
+    @Override
     boolean isActionViewExpanded();
 
     boolean requiresActionButton();
 
     boolean requiresOverflow();
 
-    @Override // android.view.MenuItem
+    @Override
     MenuItem setActionView(int i);
 
-    @Override // android.view.MenuItem
+    @Override
     MenuItem setActionView(View view);
 
-    @Override // android.view.MenuItem
+    @Override
     MenuItem setAlphabeticShortcut(char c, int i);
 
-    @Override // android.view.MenuItem
+    @Override
     SupportMenuItem setContentDescription(CharSequence charSequence);
 
-    @Override // android.view.MenuItem
+    @Override
     MenuItem setIconTintList(ColorStateList colorStateList);
 
-    @Override // android.view.MenuItem
+    @Override
     MenuItem setIconTintMode(PorterDuff.Mode mode);
 
-    @Override // android.view.MenuItem
+    @Override
     MenuItem setNumericShortcut(char c, int i);
 
-    @Override // android.view.MenuItem
+    @Override
     MenuItem setShortcut(char c, char c2, int i, int i2);
 
-    @Override // android.view.MenuItem
+    @Override
     void setShowAsAction(int i);
 
-    @Override // android.view.MenuItem
+    @Override
     MenuItem setShowAsActionFlags(int i);
 
     SupportMenuItem setSupportActionProvider(ActionProvider actionProvider);
 
-    @Override // android.view.MenuItem
+    @Override
     SupportMenuItem setTooltipText(CharSequence charSequence);
 }

@@ -34,26 +34,20 @@ import java.util.Set;
 import java.util.WeakHashMap;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.locks.ReentrantLock;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
 @Deprecated
-/* loaded from: classes4.dex */
 public abstract class GoogleApiClient {
     public static final String DEFAULT_ACCOUNT = "<<default account>>";
     public static final int SIGN_IN_MODE_OPTIONAL = 2;
     public static final int SIGN_IN_MODE_REQUIRED = 1;
     private static final Set zaa = Collections.newSetFromMap(new WeakHashMap());
 
-    /* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
     @Deprecated
-    /* loaded from: classes4.dex */
     public interface ConnectionCallbacks extends com.google.android.gms.common.api.internal.ConnectionCallbacks {
         public static final int CAUSE_NETWORK_LOST = 2;
         public static final int CAUSE_SERVICE_DISCONNECTED = 1;
     }
 
-    /* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
     @Deprecated
-    /* loaded from: classes4.dex */
     public interface OnConnectionFailedListener extends com.google.android.gms.common.api.internal.OnConnectionFailedListener {
     }
 
@@ -164,9 +158,7 @@ public abstract class GoogleApiClient {
         throw new UnsupportedOperationException();
     }
 
-    /* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
     @Deprecated
-    /* loaded from: classes4.dex */
     public static final class Builder {
         private Account zaa;
         private final Set zab;

@@ -11,9 +11,7 @@ import java.lang.reflect.Constructor;
 import java.util.HashMap;
 import org.xmlpull.v1.XmlPullParser;
 import org.xmlpull.v1.XmlPullParserException;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes3.dex */
-public class PreferenceInflater {
+class PreferenceInflater {
     private static final String EXTRA_TAG_NAME = "extra";
     private static final String INTENT_TAG_NAME = "intent";
     private final Object[] mConstructorArgs = new Object[2];

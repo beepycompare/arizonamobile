@@ -2,9 +2,7 @@ package androidx.compose.material3.tokens;
 
 import androidx.compose.ui.unit.Dp;
 import kotlin.Metadata;
-/* compiled from: OutlinedCardTokens.kt */
 @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010\u0007\n\u0002\b\u0019\bÁ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007R\u0013\u0010\b\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\b\n\u0010\u000bR\u0011\u0010\r\u001a\u00020\u000e¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010R\u0013\u0010\u0011\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\b\u0012\u0010\u000bR\u0011\u0010\u0013\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0014\u0010\u0007R\u000e\u0010\u0015\u001a\u00020\u0016X\u0086T¢\u0006\u0002\n\u0000R\u0013\u0010\u0017\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\b\u0018\u0010\u000bR\u0011\u0010\u0019\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u001a\u0010\u0007R\u0013\u0010\u001b\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\b\u001c\u0010\u000bR\u0011\u0010\u001d\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u001e\u0010\u0007R\u0013\u0010\u001f\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\b \u0010\u000bR\u0011\u0010!\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\"\u0010\u0007R\u0011\u0010#\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b$\u0010\u0007R\u0013\u0010%\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\b&\u0010\u000bR\u0011\u0010'\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b(\u0010\u0007R\u0013\u0010)\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\b*\u0010\u000bR\u0013\u0010+\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\b,\u0010\u000bR\u0011\u0010-\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b.\u0010\u0007¨\u0006/"}, d2 = {"Landroidx/compose/material3/tokens/OutlinedCardTokens;", "", "<init>", "()V", "ContainerColor", "Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;", "getContainerColor", "()Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;", "ContainerElevation", "Landroidx/compose/ui/unit/Dp;", "getContainerElevation-D9Ej5fM", "()F", "F", "ContainerShape", "Landroidx/compose/material3/tokens/ShapeKeyTokens;", "getContainerShape", "()Landroidx/compose/material3/tokens/ShapeKeyTokens;", "DisabledContainerElevation", "getDisabledContainerElevation-D9Ej5fM", "DisabledOutlineColor", "getDisabledOutlineColor", "DisabledOutlineOpacity", "", "DraggedContainerElevation", "getDraggedContainerElevation-D9Ej5fM", "DraggedOutlineColor", "getDraggedOutlineColor", "FocusContainerElevation", "getFocusContainerElevation-D9Ej5fM", "FocusOutlineColor", "getFocusOutlineColor", "HoverContainerElevation", "getHoverContainerElevation-D9Ej5fM", "HoverOutlineColor", "getHoverOutlineColor", "IconColor", "getIconColor", "IconSize", "getIconSize-D9Ej5fM", "OutlineColor", "getOutlineColor", "OutlineWidth", "getOutlineWidth-D9Ej5fM", "PressedContainerElevation", "getPressedContainerElevation-D9Ej5fM", "PressedOutlineColor", "getPressedOutlineColor", "material3"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class OutlinedCardTokens {
     public static final int $stable = 0;
     public static final float DisabledOutlineOpacity = 0.12f;
@@ -34,7 +32,6 @@ public final class OutlinedCardTokens {
         return ContainerColor;
     }
 
-    /* renamed from: getContainerElevation-D9Ej5fM  reason: not valid java name */
     public final float m4031getContainerElevationD9Ej5fM() {
         return ContainerElevation;
     }
@@ -43,7 +40,6 @@ public final class OutlinedCardTokens {
         return ContainerShape;
     }
 
-    /* renamed from: getDisabledContainerElevation-D9Ej5fM  reason: not valid java name */
     public final float m4032getDisabledContainerElevationD9Ej5fM() {
         return DisabledContainerElevation;
     }
@@ -52,7 +48,6 @@ public final class OutlinedCardTokens {
         return DisabledOutlineColor;
     }
 
-    /* renamed from: getDraggedContainerElevation-D9Ej5fM  reason: not valid java name */
     public final float m4033getDraggedContainerElevationD9Ej5fM() {
         return DraggedContainerElevation;
     }
@@ -61,7 +56,6 @@ public final class OutlinedCardTokens {
         return DraggedOutlineColor;
     }
 
-    /* renamed from: getFocusContainerElevation-D9Ej5fM  reason: not valid java name */
     public final float m4034getFocusContainerElevationD9Ej5fM() {
         return FocusContainerElevation;
     }
@@ -70,7 +64,6 @@ public final class OutlinedCardTokens {
         return FocusOutlineColor;
     }
 
-    /* renamed from: getHoverContainerElevation-D9Ej5fM  reason: not valid java name */
     public final float m4035getHoverContainerElevationD9Ej5fM() {
         return HoverContainerElevation;
     }
@@ -83,7 +76,6 @@ public final class OutlinedCardTokens {
         return IconColor;
     }
 
-    /* renamed from: getIconSize-D9Ej5fM  reason: not valid java name */
     public final float m4036getIconSizeD9Ej5fM() {
         return IconSize;
     }
@@ -92,12 +84,10 @@ public final class OutlinedCardTokens {
         return OutlineColor;
     }
 
-    /* renamed from: getOutlineWidth-D9Ej5fM  reason: not valid java name */
     public final float m4037getOutlineWidthD9Ej5fM() {
         return OutlineWidth;
     }
 
-    /* renamed from: getPressedContainerElevation-D9Ej5fM  reason: not valid java name */
     public final float m4038getPressedContainerElevationD9Ej5fM() {
         return PressedContainerElevation;
     }

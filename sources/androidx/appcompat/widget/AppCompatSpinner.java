@@ -4,7 +4,6 @@ import android.content.Context;
 import android.content.DialogInterface;
 import android.content.res.ColorStateList;
 import android.content.res.Resources;
-import android.content.res.TypedArray;
 import android.database.DataSetObserver;
 import android.graphics.PorterDuff;
 import android.graphics.Rect;
@@ -21,7 +20,6 @@ import android.view.inspector.InspectionCompanion;
 import android.view.inspector.PropertyMapper;
 import android.view.inspector.PropertyReader;
 import android.widget.AdapterView;
-import android.widget.ArrayAdapter;
 import android.widget.ListAdapter;
 import android.widget.ListView;
 import android.widget.PopupWindow;
@@ -30,11 +28,8 @@ import android.widget.SpinnerAdapter;
 import androidx.appcompat.R;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.content.res.AppCompatResources;
-import androidx.appcompat.view.ContextThemeWrapper;
-import androidx.appcompat.view.menu.ShowableListMenu;
 import androidx.core.util.ObjectsCompat;
 import androidx.core.view.TintableBackgroundView;
-/* loaded from: classes.dex */
 public class AppCompatSpinner extends Spinner implements TintableBackgroundView {
     private static final int[] ATTRS_ANDROID_SPINNERMODE = {16843505};
     private static final int MAX_ITEMS_MEASURED = 15;
@@ -51,9 +46,7 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
     private SpinnerAdapter mTempAdapter;
     final Rect mTempRect;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes.dex */
-    public interface SpinnerPopup {
+    interface SpinnerPopup {
         void dismiss();
 
         Drawable getBackground();
@@ -83,20 +76,19 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
         void show(int i, int i2);
     }
 
-    /* loaded from: classes.dex */
     public final class InspectionCompanion implements android.view.inspector.InspectionCompanion<AppCompatSpinner> {
         private int mBackgroundTintId;
         private int mBackgroundTintModeId;
         private boolean mPropertiesMapped = false;
 
-        @Override // android.view.inspector.InspectionCompanion
+        @Override
         public void mapProperties(PropertyMapper propertyMapper) {
             this.mBackgroundTintId = propertyMapper.mapObject("backgroundTint", R.attr.backgroundTint);
             this.mBackgroundTintModeId = propertyMapper.mapObject("backgroundTintMode", R.attr.backgroundTintMode);
             this.mPropertiesMapped = true;
         }
 
-        @Override // android.view.inspector.InspectionCompanion
+        @Override
         public void readProperties(AppCompatSpinner appCompatSpinner, PropertyReader propertyReader) {
             if (!this.mPropertiesMapped) {
                 throw new InspectionCompanion.UninitializedPropertyMapException();
@@ -126,111 +118,24 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
         this(context, attributeSet, i, i2, null);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:15:0x004f, code lost:
-        if (r11 != null) goto L29;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:16:0x0051, code lost:
-        r11.recycle();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:24:0x0062, code lost:
-        if (r11 == null) goto L7;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public AppCompatSpinner(Context context, AttributeSet attributeSet, int i, int i2, Resources.Theme theme) {
-        super(context, attributeSet, i);
-        TypedArray typedArray;
-        this.mTempRect = new Rect();
-        ThemeUtils.checkAppCompatTheme(this, getContext());
-        TintTypedArray obtainStyledAttributes = TintTypedArray.obtainStyledAttributes(context, attributeSet, R.styleable.Spinner, i, 0);
-        this.mBackgroundTintHelper = new AppCompatBackgroundHelper(this);
-        if (theme != null) {
-            this.mPopupContext = new ContextThemeWrapper(context, theme);
-        } else {
-            int resourceId = obtainStyledAttributes.getResourceId(R.styleable.Spinner_popupTheme, 0);
-            if (resourceId != 0) {
-                this.mPopupContext = new ContextThemeWrapper(context, resourceId);
-            } else {
-                this.mPopupContext = context;
-            }
-        }
-        TypedArray typedArray2 = null;
-        try {
-            if (i2 == -1) {
-                try {
-                    typedArray = context.obtainStyledAttributes(attributeSet, ATTRS_ANDROID_SPINNERMODE, i, 0);
-                    try {
-                        i2 = typedArray.hasValue(0) ? typedArray.getInt(0, 0) : i2;
-                    } catch (Exception e) {
-                        e = e;
-                        Log.i(TAG, "Could not read android:spinnerMode", e);
-                    }
-                } catch (Exception e2) {
-                    e = e2;
-                    typedArray = null;
-                } catch (Throwable th) {
-                    th = th;
-                    if (typedArray2 != null) {
-                        typedArray2.recycle();
-                    }
-                    throw th;
-                }
-            }
-            if (i2 == 0) {
-                DialogPopup dialogPopup = new DialogPopup();
-                this.mPopup = dialogPopup;
-                dialogPopup.setPromptText(obtainStyledAttributes.getString(R.styleable.Spinner_android_prompt));
-            } else if (i2 == 1) {
-                final DropdownPopup dropdownPopup = new DropdownPopup(this.mPopupContext, attributeSet, i);
-                TintTypedArray obtainStyledAttributes2 = TintTypedArray.obtainStyledAttributes(this.mPopupContext, attributeSet, R.styleable.Spinner, i, 0);
-                this.mDropDownWidth = obtainStyledAttributes2.getLayoutDimension(R.styleable.Spinner_android_dropDownWidth, -2);
-                dropdownPopup.setBackgroundDrawable(obtainStyledAttributes2.getDrawable(R.styleable.Spinner_android_popupBackground));
-                dropdownPopup.setPromptText(obtainStyledAttributes.getString(R.styleable.Spinner_android_prompt));
-                obtainStyledAttributes2.recycle();
-                this.mPopup = dropdownPopup;
-                this.mForwardingListener = new ForwardingListener(this) { // from class: androidx.appcompat.widget.AppCompatSpinner.1
-                    @Override // androidx.appcompat.widget.ForwardingListener
-                    public ShowableListMenu getPopup() {
-                        return dropdownPopup;
-                    }
-
-                    @Override // androidx.appcompat.widget.ForwardingListener
-                    public boolean onForwardingStarted() {
-                        if (AppCompatSpinner.this.getInternalPopup().isShowing()) {
-                            return true;
-                        }
-                        AppCompatSpinner.this.showPopup();
-                        return true;
-                    }
-                };
-            }
-            CharSequence[] textArray = obtainStyledAttributes.getTextArray(R.styleable.Spinner_android_entries);
-            if (textArray != null) {
-                ArrayAdapter arrayAdapter = new ArrayAdapter(context, 17367048, textArray);
-                arrayAdapter.setDropDownViewResource(R.layout.support_simple_spinner_dropdown_item);
-                setAdapter((SpinnerAdapter) arrayAdapter);
-            }
-            obtainStyledAttributes.recycle();
-            this.mPopupSet = true;
-            SpinnerAdapter spinnerAdapter = this.mTempAdapter;
-            if (spinnerAdapter != null) {
-                setAdapter(spinnerAdapter);
-                this.mTempAdapter = null;
-            }
-            this.mBackgroundTintHelper.loadFromAttributes(attributeSet, i);
-        } catch (Throwable th2) {
-            th = th2;
-            typedArray2 = -1;
-        }
+    public AppCompatSpinner(android.content.Context r7, android.util.AttributeSet r8, int r9, int r10, android.content.res.Resources.Theme r11) {
+        /*
+            Method dump skipped, instructions count: 230
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.appcompat.widget.AppCompatSpinner.<init>(android.content.Context, android.util.AttributeSet, int, int, android.content.res.Resources$Theme):void");
     }
 
-    @Override // android.widget.Spinner
+    @Override
     public Context getPopupContext() {
         return this.mPopupContext;
     }
 
-    @Override // android.widget.Spinner
+    @Override
     public void setPopupBackgroundDrawable(Drawable drawable) {
         SpinnerPopup spinnerPopup = this.mPopup;
         if (spinnerPopup != null) {
@@ -240,12 +145,12 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
         }
     }
 
-    @Override // android.widget.Spinner
+    @Override
     public void setPopupBackgroundResource(int i) {
         setPopupBackgroundDrawable(AppCompatResources.getDrawable(getPopupContext(), i));
     }
 
-    @Override // android.widget.Spinner
+    @Override
     public Drawable getPopupBackground() {
         SpinnerPopup spinnerPopup = this.mPopup;
         if (spinnerPopup != null) {
@@ -254,7 +159,7 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
         return super.getPopupBackground();
     }
 
-    @Override // android.widget.Spinner
+    @Override
     public void setDropDownVerticalOffset(int i) {
         SpinnerPopup spinnerPopup = this.mPopup;
         if (spinnerPopup != null) {
@@ -264,7 +169,7 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
         }
     }
 
-    @Override // android.widget.Spinner
+    @Override
     public int getDropDownVerticalOffset() {
         SpinnerPopup spinnerPopup = this.mPopup;
         if (spinnerPopup != null) {
@@ -273,7 +178,7 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
         return super.getDropDownVerticalOffset();
     }
 
-    @Override // android.widget.Spinner
+    @Override
     public void setDropDownHorizontalOffset(int i) {
         SpinnerPopup spinnerPopup = this.mPopup;
         if (spinnerPopup != null) {
@@ -284,7 +189,7 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
         super.setDropDownHorizontalOffset(i);
     }
 
-    @Override // android.widget.Spinner
+    @Override
     public int getDropDownHorizontalOffset() {
         SpinnerPopup spinnerPopup = this.mPopup;
         if (spinnerPopup != null) {
@@ -293,7 +198,7 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
         return super.getDropDownHorizontalOffset();
     }
 
-    @Override // android.widget.Spinner
+    @Override
     public void setDropDownWidth(int i) {
         if (this.mPopup != null) {
             this.mDropDownWidth = i;
@@ -302,7 +207,7 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
         }
     }
 
-    @Override // android.widget.Spinner
+    @Override
     public int getDropDownWidth() {
         if (this.mPopup != null) {
             return this.mDropDownWidth;
@@ -310,7 +215,7 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
         return super.getDropDownWidth();
     }
 
-    @Override // android.widget.AdapterView
+    @Override
     public void setAdapter(SpinnerAdapter spinnerAdapter) {
         if (!this.mPopupSet) {
             this.mTempAdapter = spinnerAdapter;
@@ -326,7 +231,7 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
         }
     }
 
-    @Override // android.widget.Spinner, android.widget.AdapterView, android.view.ViewGroup, android.view.View
+    @Override
     protected void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         SpinnerPopup spinnerPopup = this.mPopup;
@@ -336,7 +241,7 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
         this.mPopup.dismiss();
     }
 
-    @Override // android.widget.Spinner, android.view.View
+    @Override
     public boolean onTouchEvent(MotionEvent motionEvent) {
         ForwardingListener forwardingListener = this.mForwardingListener;
         if (forwardingListener == null || !forwardingListener.onTouch(this, motionEvent)) {
@@ -345,7 +250,7 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
         return true;
     }
 
-    @Override // android.widget.Spinner, android.widget.AbsSpinner, android.view.View
+    @Override
     protected void onMeasure(int i, int i2) {
         super.onMeasure(i, i2);
         if (this.mPopup == null || View.MeasureSpec.getMode(i) != Integer.MIN_VALUE) {
@@ -354,7 +259,7 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
         setMeasuredDimension(Math.min(Math.max(getMeasuredWidth(), compatMeasureContentWidth(getAdapter(), getBackground())), View.MeasureSpec.getSize(i)), getMeasuredHeight());
     }
 
-    @Override // android.widget.Spinner, android.view.View
+    @Override
     public boolean performClick() {
         SpinnerPopup spinnerPopup = this.mPopup;
         if (spinnerPopup != null) {
@@ -367,7 +272,7 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
         return super.performClick();
     }
 
-    @Override // android.widget.Spinner
+    @Override
     public void setPrompt(CharSequence charSequence) {
         SpinnerPopup spinnerPopup = this.mPopup;
         if (spinnerPopup != null) {
@@ -377,13 +282,13 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
         }
     }
 
-    @Override // android.widget.Spinner
+    @Override
     public CharSequence getPrompt() {
         SpinnerPopup spinnerPopup = this.mPopup;
         return spinnerPopup != null ? spinnerPopup.getHintText() : super.getPrompt();
     }
 
-    @Override // android.view.View
+    @Override
     public void setBackgroundResource(int i) {
         super.setBackgroundResource(i);
         AppCompatBackgroundHelper appCompatBackgroundHelper = this.mBackgroundTintHelper;
@@ -392,7 +297,7 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
         }
     }
 
-    @Override // android.view.View
+    @Override
     public void setBackgroundDrawable(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
         AppCompatBackgroundHelper appCompatBackgroundHelper = this.mBackgroundTintHelper;
@@ -401,7 +306,7 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
         }
     }
 
-    @Override // androidx.core.view.TintableBackgroundView
+    @Override
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
         AppCompatBackgroundHelper appCompatBackgroundHelper = this.mBackgroundTintHelper;
         if (appCompatBackgroundHelper != null) {
@@ -409,7 +314,7 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
         }
     }
 
-    @Override // androidx.core.view.TintableBackgroundView
+    @Override
     public ColorStateList getSupportBackgroundTintList() {
         AppCompatBackgroundHelper appCompatBackgroundHelper = this.mBackgroundTintHelper;
         if (appCompatBackgroundHelper != null) {
@@ -418,7 +323,7 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
         return null;
     }
 
-    @Override // androidx.core.view.TintableBackgroundView
+    @Override
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
         AppCompatBackgroundHelper appCompatBackgroundHelper = this.mBackgroundTintHelper;
         if (appCompatBackgroundHelper != null) {
@@ -426,7 +331,7 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
         }
     }
 
-    @Override // androidx.core.view.TintableBackgroundView
+    @Override
     public PorterDuff.Mode getSupportBackgroundTintMode() {
         AppCompatBackgroundHelper appCompatBackgroundHelper = this.mBackgroundTintHelper;
         if (appCompatBackgroundHelper != null) {
@@ -435,7 +340,7 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
         return null;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void drawableStateChanged() {
         super.drawableStateChanged();
         AppCompatBackgroundHelper appCompatBackgroundHelper = this.mBackgroundTintHelper;
@@ -483,7 +388,7 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
         this.mPopup.show(getTextDirection(), getTextAlignment());
     }
 
-    @Override // android.widget.Spinner, android.widget.AbsSpinner, android.view.View
+    @Override
     public Parcelable onSaveInstanceState() {
         SavedState savedState = new SavedState(super.onSaveInstanceState());
         SpinnerPopup spinnerPopup = this.mPopup;
@@ -491,7 +396,7 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
         return savedState;
     }
 
-    @Override // android.widget.Spinner, android.widget.AbsSpinner, android.view.View
+    @Override
     public void onRestoreInstanceState(Parcelable parcelable) {
         ViewTreeObserver viewTreeObserver;
         SavedState savedState = (SavedState) parcelable;
@@ -499,8 +404,8 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
         if (!savedState.mShowDropdown || (viewTreeObserver = getViewTreeObserver()) == null) {
             return;
         }
-        viewTreeObserver.addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() { // from class: androidx.appcompat.widget.AppCompatSpinner.2
-            @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
+        viewTreeObserver.addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() {
+            @Override
             public void onGlobalLayout() {
                 if (!AppCompatSpinner.this.getInternalPopup().isShowing()) {
                     AppCompatSpinner.this.showPopup();
@@ -513,18 +418,14 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes.dex */
-    public static class SavedState extends View.BaseSavedState {
-        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.Creator<SavedState>() { // from class: androidx.appcompat.widget.AppCompatSpinner.SavedState.1
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.Creator
+    static class SavedState extends View.BaseSavedState {
+        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.Creator<SavedState>() {
+            @Override
             public SavedState createFromParcel(Parcel parcel) {
                 return new SavedState(parcel);
             }
 
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.Creator
+            @Override
             public SavedState[] newArray(int i) {
                 return new SavedState[i];
             }
@@ -540,25 +441,23 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
             this.mShowDropdown = parcel.readByte() != 0;
         }
 
-        @Override // android.view.View.BaseSavedState, android.view.AbsSavedState, android.os.Parcelable
+        @Override
         public void writeToParcel(Parcel parcel, int i) {
             super.writeToParcel(parcel, i);
             parcel.writeByte(this.mShowDropdown ? (byte) 1 : (byte) 0);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes.dex */
-    public static class DropDownAdapter implements ListAdapter, SpinnerAdapter {
+    private static class DropDownAdapter implements ListAdapter, SpinnerAdapter {
         private SpinnerAdapter mAdapter;
         private ListAdapter mListAdapter;
 
-        @Override // android.widget.Adapter
+        @Override
         public int getItemViewType(int i) {
             return 0;
         }
 
-        @Override // android.widget.Adapter
+        @Override
         public int getViewTypeCount() {
             return 1;
         }
@@ -580,7 +479,7 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
             }
         }
 
-        @Override // android.widget.Adapter
+        @Override
         public int getCount() {
             SpinnerAdapter spinnerAdapter = this.mAdapter;
             if (spinnerAdapter == null) {
@@ -589,7 +488,7 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
             return spinnerAdapter.getCount();
         }
 
-        @Override // android.widget.Adapter
+        @Override
         public Object getItem(int i) {
             SpinnerAdapter spinnerAdapter = this.mAdapter;
             if (spinnerAdapter == null) {
@@ -598,7 +497,7 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
             return spinnerAdapter.getItem(i);
         }
 
-        @Override // android.widget.Adapter
+        @Override
         public long getItemId(int i) {
             SpinnerAdapter spinnerAdapter = this.mAdapter;
             if (spinnerAdapter == null) {
@@ -607,12 +506,12 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
             return spinnerAdapter.getItemId(i);
         }
 
-        @Override // android.widget.Adapter
+        @Override
         public View getView(int i, View view, ViewGroup viewGroup) {
             return getDropDownView(i, view, viewGroup);
         }
 
-        @Override // android.widget.SpinnerAdapter
+        @Override
         public View getDropDownView(int i, View view, ViewGroup viewGroup) {
             SpinnerAdapter spinnerAdapter = this.mAdapter;
             if (spinnerAdapter == null) {
@@ -621,13 +520,13 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
             return spinnerAdapter.getDropDownView(i, view, viewGroup);
         }
 
-        @Override // android.widget.Adapter
+        @Override
         public boolean hasStableIds() {
             SpinnerAdapter spinnerAdapter = this.mAdapter;
             return spinnerAdapter != null && spinnerAdapter.hasStableIds();
         }
 
-        @Override // android.widget.Adapter
+        @Override
         public void registerDataSetObserver(DataSetObserver dataSetObserver) {
             SpinnerAdapter spinnerAdapter = this.mAdapter;
             if (spinnerAdapter != null) {
@@ -635,7 +534,7 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
             }
         }
 
-        @Override // android.widget.Adapter
+        @Override
         public void unregisterDataSetObserver(DataSetObserver dataSetObserver) {
             SpinnerAdapter spinnerAdapter = this.mAdapter;
             if (spinnerAdapter != null) {
@@ -643,7 +542,7 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
             }
         }
 
-        @Override // android.widget.ListAdapter
+        @Override
         public boolean areAllItemsEnabled() {
             ListAdapter listAdapter = this.mListAdapter;
             if (listAdapter != null) {
@@ -652,7 +551,7 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
             return true;
         }
 
-        @Override // android.widget.ListAdapter
+        @Override
         public boolean isEnabled(int i) {
             ListAdapter listAdapter = this.mListAdapter;
             if (listAdapter != null) {
@@ -661,34 +560,33 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
             return true;
         }
 
-        @Override // android.widget.Adapter
+        @Override
         public boolean isEmpty() {
             return getCount() == 0;
         }
     }
 
-    /* loaded from: classes.dex */
     class DialogPopup implements SpinnerPopup, DialogInterface.OnClickListener {
         private ListAdapter mListAdapter;
         AlertDialog mPopup;
         private CharSequence mPrompt;
 
-        @Override // androidx.appcompat.widget.AppCompatSpinner.SpinnerPopup
+        @Override
         public Drawable getBackground() {
             return null;
         }
 
-        @Override // androidx.appcompat.widget.AppCompatSpinner.SpinnerPopup
+        @Override
         public int getHorizontalOffset() {
             return 0;
         }
 
-        @Override // androidx.appcompat.widget.AppCompatSpinner.SpinnerPopup
+        @Override
         public int getHorizontalOriginalOffset() {
             return 0;
         }
 
-        @Override // androidx.appcompat.widget.AppCompatSpinner.SpinnerPopup
+        @Override
         public int getVerticalOffset() {
             return 0;
         }
@@ -696,7 +594,7 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
         DialogPopup() {
         }
 
-        @Override // androidx.appcompat.widget.AppCompatSpinner.SpinnerPopup
+        @Override
         public void dismiss() {
             AlertDialog alertDialog = this.mPopup;
             if (alertDialog != null) {
@@ -705,7 +603,7 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
             }
         }
 
-        @Override // androidx.appcompat.widget.AppCompatSpinner.SpinnerPopup
+        @Override
         public boolean isShowing() {
             AlertDialog alertDialog = this.mPopup;
             if (alertDialog != null) {
@@ -714,22 +612,22 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
             return false;
         }
 
-        @Override // androidx.appcompat.widget.AppCompatSpinner.SpinnerPopup
+        @Override
         public void setAdapter(ListAdapter listAdapter) {
             this.mListAdapter = listAdapter;
         }
 
-        @Override // androidx.appcompat.widget.AppCompatSpinner.SpinnerPopup
+        @Override
         public void setPromptText(CharSequence charSequence) {
             this.mPrompt = charSequence;
         }
 
-        @Override // androidx.appcompat.widget.AppCompatSpinner.SpinnerPopup
+        @Override
         public CharSequence getHintText() {
             return this.mPrompt;
         }
 
-        @Override // androidx.appcompat.widget.AppCompatSpinner.SpinnerPopup
+        @Override
         public void show(int i, int i2) {
             if (this.mListAdapter == null) {
                 return;
@@ -747,7 +645,7 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
             this.mPopup.show();
         }
 
-        @Override // android.content.DialogInterface.OnClickListener
+        @Override
         public void onClick(DialogInterface dialogInterface, int i) {
             AppCompatSpinner.this.setSelection(i);
             if (AppCompatSpinner.this.getOnItemClickListener() != null) {
@@ -756,28 +654,27 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
             dismiss();
         }
 
-        @Override // androidx.appcompat.widget.AppCompatSpinner.SpinnerPopup
+        @Override
         public void setBackgroundDrawable(Drawable drawable) {
             Log.e(AppCompatSpinner.TAG, "Cannot set popup background for MODE_DIALOG, ignoring");
         }
 
-        @Override // androidx.appcompat.widget.AppCompatSpinner.SpinnerPopup
+        @Override
         public void setVerticalOffset(int i) {
             Log.e(AppCompatSpinner.TAG, "Cannot set vertical offset for MODE_DIALOG, ignoring");
         }
 
-        @Override // androidx.appcompat.widget.AppCompatSpinner.SpinnerPopup
+        @Override
         public void setHorizontalOffset(int i) {
             Log.e(AppCompatSpinner.TAG, "Cannot set horizontal offset for MODE_DIALOG, ignoring");
         }
 
-        @Override // androidx.appcompat.widget.AppCompatSpinner.SpinnerPopup
+        @Override
         public void setHorizontalOriginalOffset(int i) {
             Log.e(AppCompatSpinner.TAG, "Cannot set horizontal (original) offset for MODE_DIALOG, ignoring");
         }
     }
 
-    /* loaded from: classes.dex */
     class DropdownPopup extends ListPopupWindow implements SpinnerPopup {
         ListAdapter mAdapter;
         private CharSequence mHintText;
@@ -790,8 +687,8 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
             setAnchorView(AppCompatSpinner.this);
             setModal(true);
             setPromptPosition(0);
-            setOnItemClickListener(new AdapterView.OnItemClickListener() { // from class: androidx.appcompat.widget.AppCompatSpinner.DropdownPopup.1
-                @Override // android.widget.AdapterView.OnItemClickListener
+            setOnItemClickListener(new AdapterView.OnItemClickListener() {
+                @Override
                 public void onItemClick(AdapterView<?> adapterView, View view, int i2, long j) {
                     AppCompatSpinner.this.setSelection(i2);
                     if (AppCompatSpinner.this.getOnItemClickListener() != null) {
@@ -802,18 +699,18 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
             });
         }
 
-        @Override // androidx.appcompat.widget.ListPopupWindow, androidx.appcompat.widget.AppCompatSpinner.SpinnerPopup
+        @Override
         public void setAdapter(ListAdapter listAdapter) {
             super.setAdapter(listAdapter);
             this.mAdapter = listAdapter;
         }
 
-        @Override // androidx.appcompat.widget.AppCompatSpinner.SpinnerPopup
+        @Override
         public CharSequence getHintText() {
             return this.mHintText;
         }
 
-        @Override // androidx.appcompat.widget.AppCompatSpinner.SpinnerPopup
+        @Override
         public void setPromptText(CharSequence charSequence) {
             this.mHintText = charSequence;
         }
@@ -863,7 +760,7 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
             setHorizontalOffset(horizontalOriginalOffset);
         }
 
-        @Override // androidx.appcompat.widget.AppCompatSpinner.SpinnerPopup
+        @Override
         public void show(int i, int i2) {
             ViewTreeObserver viewTreeObserver;
             boolean isShowing = isShowing();
@@ -878,8 +775,8 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
             if (isShowing || (viewTreeObserver = AppCompatSpinner.this.getViewTreeObserver()) == null) {
                 return;
             }
-            final ViewTreeObserver.OnGlobalLayoutListener onGlobalLayoutListener = new ViewTreeObserver.OnGlobalLayoutListener() { // from class: androidx.appcompat.widget.AppCompatSpinner.DropdownPopup.2
-                @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
+            final ViewTreeObserver.OnGlobalLayoutListener onGlobalLayoutListener = new ViewTreeObserver.OnGlobalLayoutListener() {
+                @Override
                 public void onGlobalLayout() {
                     DropdownPopup dropdownPopup = DropdownPopup.this;
                     boolean isVisibleToUser = dropdownPopup.isVisibleToUser(AppCompatSpinner.this);
@@ -893,8 +790,8 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
                 }
             };
             viewTreeObserver.addOnGlobalLayoutListener(onGlobalLayoutListener);
-            setOnDismissListener(new PopupWindow.OnDismissListener() { // from class: androidx.appcompat.widget.AppCompatSpinner.DropdownPopup.3
-                @Override // android.widget.PopupWindow.OnDismissListener
+            setOnDismissListener(new PopupWindow.OnDismissListener() {
+                @Override
                 public void onDismiss() {
                     ViewTreeObserver viewTreeObserver2 = AppCompatSpinner.this.getViewTreeObserver();
                     if (viewTreeObserver2 != null) {
@@ -908,18 +805,17 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
             return view.isAttachedToWindow() && view.getGlobalVisibleRect(this.mVisibleRect);
         }
 
-        @Override // androidx.appcompat.widget.AppCompatSpinner.SpinnerPopup
+        @Override
         public void setHorizontalOriginalOffset(int i) {
             this.mOriginalHorizontalOffset = i;
         }
 
-        @Override // androidx.appcompat.widget.AppCompatSpinner.SpinnerPopup
+        @Override
         public int getHorizontalOriginalOffset() {
             return this.mOriginalHorizontalOffset;
         }
     }
 
-    /* loaded from: classes.dex */
     private static final class Api23Impl {
         private Api23Impl() {
         }

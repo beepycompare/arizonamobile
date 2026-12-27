@@ -10,32 +10,24 @@ import com.arizona.launcher.updater.archive.manifest.OriginalTzArchiveManifestPa
 import com.arizona.launcher.updater.archive.manifest.OriginalTzArchivePackageDescriptor;
 import com.arizona.launcher.updater.archive.model.ArchiveEntryMetadata;
 import com.arizona.launcher.updater.archive.model.ArchiveGpu;
-import com.arizona.launcher.updater.archive.model.ArchiveLocalState;
 import com.arizona.launcher.updater.archive.model.ArchiveManifest;
 import com.arizona.launcher.updater.archive.model.ArchivePackage;
-import com.arizona.launcher.updater.archive.orchestrator.ArchiveManifestCandidate;
-import com.arizona.launcher.updater.archive.orchestrator.ArchiveManifestResolutionResult;
 import com.arizona.launcher.updater.archive.orchestrator.ArchiveUpdateCheckDecision;
-import com.arizona.launcher.updater.archive.orchestrator.ArchiveUpdateCheckRemoteStage;
 import com.arizona.launcher.updater.archive.planner.ArchivePlanReason;
 import com.arizona.launcher.updater.archive.planner.ArchivePlanType;
 import com.arizona.launcher.updater.archive.planner.ArchiveUpdatePlan;
-import com.arizona.launcher.updater.archive.planner.ArchiveUpdatePlanner;
 import com.arizona.launcher.updater.archive.state.ArchiveFileRetirementRecord;
 import com.arizona.launcher.updater.archive.state.ArchivePackageFileRecord;
 import com.arizona.launcher.updater.archive.state.ArchivePackageIdentity;
 import com.arizona.launcher.updater.archive.state.ArchivePackageJournalEntry;
 import com.arizona.launcher.updater.archive.state.ArchivePackagePhase;
-import com.arizona.launcher.updater.archive.state.ArchiveStateLoadResult;
 import com.arizona.launcher.updater.archive.state.ArchiveStateValidation;
 import com.arizona.launcher.updater.archive.state.ArchiveUpdaterState;
 import com.arizona.launcher.updater.archive.state.DurableArchiveStateStore;
 import com.arizona.launcher.updater.archive.transaction.ArchiveOwnedPath;
 import com.arizona.launcher.updater.archive.transaction.ArchiveOwnershipDiff;
 import com.arizona.launcher.updater.archive.transaction.ArchiveOwnershipDiffPlanner;
-import com.arizona.launcher.updater.archive.transaction.ArchiveOwnershipException;
 import com.google.firebase.remoteconfig.RemoteConfigConstants;
-import io.appmetrica.analytics.coreutils.internal.StringUtils;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -50,16 +42,12 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.CancellationException;
 import kotlin.Metadata;
-import kotlin.NoWhenBranchMatchedException;
 import kotlin.Pair;
-import kotlin.ResultKt;
 import kotlin.TuplesKt;
 import kotlin.collections.CollectionsKt;
 import kotlin.collections.MapsKt;
 import kotlin.collections.SetsKt;
 import kotlin.coroutines.Continuation;
-import kotlin.coroutines.intrinsics.IntrinsicsKt;
-import kotlin.coroutines.jvm.internal.SpillingKt;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.DefaultConstructorMarker;
@@ -67,9 +55,7 @@ import kotlin.jvm.internal.FunctionReferenceImpl;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.ranges.RangesKt;
 import kotlinx.coroutines.CoroutineScopeKt;
-/* compiled from: ArchiveUpdateCheckCoordinator.kt */
 @Metadata(d1 = {"\u0000Ú\u0001\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010$\n\u0000\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u001e\n\u0000\n\u0002\u0010\"\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\f\n\u0002\u0018\u0002\n\u0000\b\u0001\u0018\u0000 _2\u00020\u0001:\u0004\\]^_B\u0089\u0001\u0012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\u0006\u0010\b\u001a\u00020\t\u0012\n\b\u0002\u0010\n\u001a\u0004\u0018\u00010\u0003\u0012\n\b\u0002\u0010\u000b\u001a\u0004\u0018\u00010\u0003\u0012\b\b\u0002\u0010\f\u001a\u00020\r\u0012\b\b\u0002\u0010\u000e\u001a\u00020\u000f\u0012\u0016\b\u0002\u0010\u0010\u001a\u0010\u0012\u0004\u0012\u00020\u0012\u0012\u0006\u0012\u0004\u0018\u00010\u00130\u0011\u0012\u000e\b\u0002\u0010\u0014\u001a\b\u0012\u0004\u0012\u00020\u00160\u0015\u0012\n\b\u0002\u0010\u0017\u001a\u0004\u0018\u00010\u0018¢\u0006\u0004\b\u0019\u0010\u001aJH\u0010\u001b\u001a\u00020\u001c2\u0006\u0010\u001d\u001a\u00020\u001e2\u0006\u0010\u001f\u001a\u00020 2\b\b\u0002\u0010!\u001a\u00020\u001e2\b\b\u0002\u0010\"\u001a\u00020#2\n\b\u0002\u0010$\u001a\u0004\u0018\u00010%2\b\b\u0002\u0010&\u001a\u00020#H\u0086@¢\u0006\u0002\u0010'JH\u0010(\u001a\u00020)2\u0006\u0010\u001d\u001a\u00020\u001e2\u0006\u0010\u001f\u001a\u00020 2\b\b\u0002\u0010!\u001a\u00020\u001e2\b\b\u0002\u0010\"\u001a\u00020#2\n\b\u0002\u0010$\u001a\u0004\u0018\u00010%2\b\b\u0002\u0010*\u001a\u00020#H\u0086@¢\u0006\u0002\u0010'J*\u0010+\u001a\u00020\u001c2\u0006\u0010,\u001a\u00020\u00122\b\b\u0002\u0010&\u001a\u00020#2\b\b\u0002\u0010-\u001a\u00020#H\u0086@¢\u0006\u0002\u0010.J8\u0010/\u001a\u0002002\u0006\u00101\u001a\u0002022\u0006\u00103\u001a\u0002042\u0006\u0010!\u001a\u00020\u001e2\b\u00105\u001a\u0004\u0018\u0001062\u0006\u0010$\u001a\u00020%H\u0082@¢\u0006\u0002\u00107J\u0010\u00108\u001a\u00020\u00162\u0006\u00103\u001a\u000204H\u0002J&\u00109\u001a\u000e\u0012\u0004\u0012\u00020\u001e\u0012\u0004\u0012\u00020\u00160:2\u0006\u0010;\u001a\u00020<2\b\u0010=\u001a\u0004\u0018\u000106H\u0002J\u0018\u0010>\u001a\u0002062\u0006\u0010?\u001a\u00020\u00032\u0006\u0010@\u001a\u00020\u0012H\u0002J\u0010\u0010A\u001a\u00020#2\u0006\u0010=\u001a\u000206H\u0002J\u0018\u0010B\u001a\u0002062\u0006\u0010C\u001a\u0002062\u0006\u0010,\u001a\u00020\u0012H\u0002J\u0018\u0010D\u001a\u0002062\u0006\u0010C\u001a\u0002062\u0006\u0010,\u001a\u00020\u0012H\u0002J8\u0010E\u001a\u000e\u0012\u0004\u0012\u00020\u001e\u0012\u0004\u0012\u00020F0:2\u0006\u0010C\u001a\u0002062\f\u0010G\u001a\b\u0012\u0004\u0012\u00020\u001e0H2\f\u0010I\u001a\b\u0012\u0004\u0012\u00020\u001e0JH\u0002J,\u0010K\u001a\b\u0012\u0004\u0012\u00020L0J2\u0006\u0010C\u001a\u0002062\u0006\u0010,\u001a\u00020\u00122\f\u0010I\u001a\b\u0012\u0004\u0012\u00020\u001e0JH\u0002J\u0012\u0010M\u001a\u0004\u0018\u00010F2\u0006\u0010N\u001a\u00020OH\u0002J\u0016\u0010P\u001a\b\u0012\u0004\u0012\u00020R0Q2\u0006\u0010C\u001a\u000206H\u0002J\u0010\u0010S\u001a\u00020T2\u0006\u0010=\u001a\u000206H\u0002J\"\u0010U\u001a\u00020<2\u0006\u0010;\u001a\u00020<2\b\u0010=\u001a\u0004\u0018\u0001062\u0006\u0010V\u001a\u00020#H\u0002J\u0010\u0010W\u001a\u00020#2\u0006\u0010N\u001a\u00020OH\u0002J\u0010\u0010X\u001a\u00020#2\u0006\u0010N\u001a\u00020OH\u0002J\u0010\u0010Y\u001a\u00020#2\u0006\u0010N\u001a\u00020OH\u0002J\u0018\u0010Z\u001a\u00020#2\u0006\u0010=\u001a\u0002062\u0006\u0010,\u001a\u00020\u0012H\u0002J\u001e\u0010[\u001a\b\u0012\u0004\u0012\u00020L0Q2\u0006\u0010C\u001a\u0002062\u0006\u0010,\u001a\u00020\u0012H\u0002R\u0010\u0010\u0002\u001a\u0004\u0018\u00010\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\n\u001a\u0004\u0018\u00010\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u000b\u001a\u0004\u0018\u00010\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u000fX\u0082\u0004¢\u0006\u0002\n\u0000R\u001c\u0010\u0010\u001a\u0010\u0012\u0004\u0012\u00020\u0012\u0012\u0006\u0012\u0004\u0018\u00010\u00130\u0011X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0014\u001a\b\u0012\u0004\u0012\u00020\u00160\u0015X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u0017\u001a\u0004\u0018\u00010\u0018X\u0082\u0004¢\u0006\u0002\n\u0000Ê\u0001\f\ba\u0012\b\bb\u0012\u0004\b\u0003\u0010\u0000¨\u0006`"}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveUpdateCheckCoordinator;", "", "gameRoot", "Ljava/io/File;", "stateStore", "Lcom/arizona/launcher/updater/archive/state/DurableArchiveStateStore;", "installAdopter", "Lcom/arizona/launcher/updater/archive/adoption/ArchiveInstallAdopter;", "artifactCleaner", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchivePackageArtifactCleaner;", "downloadRoot", "workRoot", "candidateParser", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveManifestCandidateParser;", "manifestResolver", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveManifestResolver;", "validateRemoteManifest", "Lkotlin/Function1;", "Lcom/arizona/launcher/updater/archive/model/ArchiveManifest;", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveUpdateCheckDecision$Block;", "nowEpochMs", "Lkotlin/Function0;", "", "selectiveDownloadEstimator", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveSelectiveDownloadEstimator;", "<init>", "(Ljava/io/File;Lcom/arizona/launcher/updater/archive/state/DurableArchiveStateStore;Lcom/arizona/launcher/updater/archive/adoption/ArchiveInstallAdopter;Lcom/arizona/launcher/updater/archive/orchestrator/ArchivePackageArtifactCleaner;Ljava/io/File;Ljava/io/File;Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveManifestCandidateParser;Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveManifestResolver;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveSelectiveDownloadEstimator;)V", "prepare", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveUpdateCheckDecision;", "response", "", "selectedGpu", "Lcom/arizona/launcher/updater/archive/model/ArchiveGpu;", "serverBaseUrl", "allowCleanBootstrap", "", "bootstrapPrefetcher", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveBootstrapPrefetcher;", "metadataAuditValidatedForFinalization", "(Ljava/lang/String;Lcom/arizona/launcher/updater/archive/model/ArchiveGpu;Ljava/lang/String;ZLcom/arizona/launcher/updater/archive/orchestrator/ArchiveBootstrapPrefetcher;ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;", "resolveRemoteCheck", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveUpdateCheckRemoteStage;", "reuseLocalJournalIndex", "finishRemoteCheck", "remote", "disallowExistingAdoption", "(Lcom/arizona/launcher/updater/archive/model/ArchiveManifest;ZZLkotlin/coroutines/Continuation;)Ljava/lang/Object;", "resolveWithBootstrapPrefetch", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveManifestResolutionResult;", "candidate", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveManifestCandidate;", "descriptor", "Lcom/arizona/launcher/updater/archive/manifest/OriginalTzArchiveManifestDescriptor;", "loadedState", "Lcom/arizona/launcher/updater/archive/state/ArchiveUpdaterState;", "(Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveManifestCandidate;Lcom/arizona/launcher/updater/archive/manifest/OriginalTzArchiveManifestDescriptor;Ljava/lang/String;Lcom/arizona/launcher/updater/archive/state/ArchiveUpdaterState;Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveBootstrapPrefetcher;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "bootstrapDownloadBytes", "plannedSelectiveDownloadBytes", "", "plan", "Lcom/arizona/launcher/updater/archive/planner/ArchiveUpdatePlan;", RemoteConfigConstants.ResponseFieldKey.STATE, "adoptExistingInstall", "root", "manifest", "isSafePreCommitRepairState", "rebasePreCommitRepairState", UpdateServiceContract.BundleKey.CURRENT, "recoverIncompleteTransactionByCrc", "filteredRecoveryBaselines", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveUpdateCheckCoordinator$LivePackageBaseline;", "remotePackageIds", "", "adoptedPackageIds", "", "crcRecoveryPreservedArchiveIdentities", "Lcom/arizona/launcher/updater/archive/state/ArchivePackageIdentity;", "recoveryBaseline", "entry", "Lcom/arizona/launcher/updater/archive/state/ArchivePackageJournalEntry;", "possibleLiveOwnership", "", "Lcom/arizona/launcher/updater/archive/transaction/ArchiveOwnedPath;", "persistRecoveryState", "", "promoteRebasedIncompleteBootstrapPlan", "includeCrcAdoptedPackages", "isPromotableNonCommittedEntry", "hasValidLiveBaseline", "isGenuinelyNewPlannedPackage", "hasNewOrRemovedPackageEvidence", "supersededRepairIdentities", "ArchiveBootstrapPrefetchCleanupException", "ArchiveSupersededArtifactCleanupException", "LivePackageBaseline", "Companion", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class ArchiveUpdateCheckCoordinator {
     private final ArchivePackageArtifactCleaner artifactCleaner;
     private final ArchiveManifestCandidateParser candidateParser;
@@ -86,13 +72,11 @@ public final class ArchiveUpdateCheckCoordinator {
     public static final int $stable = 8;
     private static final Set<ArchivePackagePhase> SAFE_REPAIR_REBASE_PHASES = SetsKt.setOf((Object[]) new ArchivePackagePhase[]{ArchivePackagePhase.PLANNED, ArchivePackagePhase.DOWNLOADING, ArchivePackagePhase.DOWNLOADED, ArchivePackagePhase.VERIFYING, ArchivePackagePhase.VERIFIED, ArchivePackagePhase.EXTRACTING, ArchivePackagePhase.EXTRACTED});
 
-    /* compiled from: ArchiveUpdateCheckCoordinator.kt */
     @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
-        public static final /* synthetic */ int[] $EnumSwitchMapping$1;
-        public static final /* synthetic */ int[] $EnumSwitchMapping$2;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
+        public static final int[] $EnumSwitchMapping$1;
+        public static final int[] $EnumSwitchMapping$2;
 
         static {
             int[] iArr = new int[ArchiveManifestResolutionErrorCode.values().length];
@@ -140,13 +124,11 @@ public final class ArchiveUpdateCheckCoordinator {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final ArchiveUpdateCheckDecision.Block _init_$lambda$1(ArchiveManifest it) {
+    static final ArchiveUpdateCheckDecision.Block _init_$lambda$1(ArchiveManifest it) {
         Intrinsics.checkNotNullParameter(it, "it");
         return null;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public ArchiveUpdateCheckCoordinator(File file, DurableArchiveStateStore stateStore, ArchiveInstallAdopter installAdopter, ArchivePackageArtifactCleaner artifactCleaner, File file2, File file3, ArchiveManifestCandidateParser candidateParser, ArchiveManifestResolver manifestResolver, Function1<? super ArchiveManifest, ArchiveUpdateCheckDecision.Block> validateRemoteManifest, Function0<Long> nowEpochMs, ArchiveSelectiveDownloadEstimator archiveSelectiveDownloadEstimator) {
         Intrinsics.checkNotNullParameter(stateStore, "stateStore");
         Intrinsics.checkNotNullParameter(installAdopter, "installAdopter");
@@ -168,7 +150,7 @@ public final class ArchiveUpdateCheckCoordinator {
         this.selectiveDownloadEstimator = archiveSelectiveDownloadEstimator;
     }
 
-    public /* synthetic */ ArchiveUpdateCheckCoordinator(File file, DurableArchiveStateStore durableArchiveStateStore, ArchiveInstallAdopter archiveInstallAdopter, ArchivePackageArtifactCleaner archivePackageArtifactCleaner, File file2, File file3, ArchiveManifestCandidateParser archiveManifestCandidateParser, ArchiveManifestResolver archiveManifestResolver, Function1 function1, Function0 function0, ArchiveSelectiveDownloadEstimator archiveSelectiveDownloadEstimator, int i, DefaultConstructorMarker defaultConstructorMarker) {
+    public ArchiveUpdateCheckCoordinator(File file, DurableArchiveStateStore durableArchiveStateStore, ArchiveInstallAdopter archiveInstallAdopter, ArchivePackageArtifactCleaner archivePackageArtifactCleaner, File file2, File file3, ArchiveManifestCandidateParser archiveManifestCandidateParser, ArchiveManifestResolver archiveManifestResolver, Function1 function1, Function0 function0, ArchiveSelectiveDownloadEstimator archiveSelectiveDownloadEstimator, int i, DefaultConstructorMarker defaultConstructorMarker) {
         File file4;
         ArchiveSelectiveDownloadEstimator archiveSelectiveDownloadEstimator2;
         ArchiveUpdateCheckCoordinator archiveUpdateCheckCoordinator;
@@ -183,8 +165,8 @@ public final class ArchiveUpdateCheckCoordinator {
         }
         ArchiveManifestCandidateParser archiveManifestCandidateParser2 = (i & 64) != 0 ? new ArchiveManifestCandidateParser(null, null, 3, null) : archiveManifestCandidateParser;
         ArchiveManifestResolver archiveManifestResolver2 = (i & 128) != 0 ? new ArchiveManifestResolver(null, 0, 0L, 7, null) : archiveManifestResolver;
-        Function1 function12 = (i & 256) != 0 ? new Function1() { // from class: com.arizona.launcher.updater.archive.orchestrator.ArchiveUpdateCheckCoordinator$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        Function1 function12 = (i & 256) != 0 ? new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return ArchiveUpdateCheckCoordinator._init_$lambda$1((ArchiveManifest) obj);
             }
@@ -206,131 +188,33 @@ public final class ArchiveUpdateCheckCoordinator {
         new ArchiveUpdateCheckCoordinator(file, durableArchiveStateStore2, archiveInstallAdopter2, archivePackageArtifactCleaner2, file5, file4, archiveManifestCandidateParser2, archiveManifestResolver2, function12, anonymousClass3, archiveSelectiveDownloadEstimator2);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* compiled from: ArchiveUpdateCheckCoordinator.kt */
     @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-    /* renamed from: com.arizona.launcher.updater.archive.orchestrator.ArchiveUpdateCheckCoordinator$3  reason: invalid class name */
-    /* loaded from: classes3.dex */
-    public static final /* synthetic */ class AnonymousClass3 extends FunctionReferenceImpl implements Function0<Long> {
+    static final class AnonymousClass3 extends FunctionReferenceImpl implements Function0<Long> {
         public static final AnonymousClass3 INSTANCE = new AnonymousClass3();
 
         AnonymousClass3() {
             super(0, System.class, "currentTimeMillis", "currentTimeMillis()J", 0);
         }
 
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // kotlin.jvm.functions.Function0
+        @Override
         public final Long invoke() {
             return Long.valueOf(System.currentTimeMillis());
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0028  */
-    /* JADX WARN: Removed duplicated region for block: B:17:0x006d  */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x00b2  */
-    /* JADX WARN: Removed duplicated region for block: B:25:0x00b9  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final Object prepare(String str, ArchiveGpu archiveGpu, String str2, boolean z, ArchiveBootstrapPrefetcher archiveBootstrapPrefetcher, boolean z2, Continuation<? super ArchiveUpdateCheckDecision> continuation) {
-        ArchiveUpdateCheckCoordinator$prepare$1 archiveUpdateCheckCoordinator$prepare$1;
-        int i;
-        Object resolveRemoteCheck$default;
-        ArchiveGpu archiveGpu2;
-        String str3;
-        ArchiveBootstrapPrefetcher archiveBootstrapPrefetcher2;
-        boolean z3;
-        boolean z4;
-        ArchiveUpdateCheckRemoteStage archiveUpdateCheckRemoteStage;
-        if (continuation instanceof ArchiveUpdateCheckCoordinator$prepare$1) {
-            archiveUpdateCheckCoordinator$prepare$1 = (ArchiveUpdateCheckCoordinator$prepare$1) continuation;
-            if ((archiveUpdateCheckCoordinator$prepare$1.label & Integer.MIN_VALUE) != 0) {
-                archiveUpdateCheckCoordinator$prepare$1.label -= Integer.MIN_VALUE;
-                ArchiveUpdateCheckCoordinator$prepare$1 archiveUpdateCheckCoordinator$prepare$12 = archiveUpdateCheckCoordinator$prepare$1;
-                Object obj = archiveUpdateCheckCoordinator$prepare$12.result;
-                Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                i = archiveUpdateCheckCoordinator$prepare$12.label;
-                if (i != 0) {
-                    ResultKt.throwOnFailure(obj);
-                    archiveUpdateCheckCoordinator$prepare$12.L$0 = SpillingKt.nullOutSpilledVariable(str);
-                    archiveUpdateCheckCoordinator$prepare$12.L$1 = SpillingKt.nullOutSpilledVariable(archiveGpu);
-                    archiveUpdateCheckCoordinator$prepare$12.L$2 = SpillingKt.nullOutSpilledVariable(str2);
-                    archiveUpdateCheckCoordinator$prepare$12.L$3 = SpillingKt.nullOutSpilledVariable(archiveBootstrapPrefetcher);
-                    archiveUpdateCheckCoordinator$prepare$12.Z$0 = z;
-                    archiveUpdateCheckCoordinator$prepare$12.Z$1 = z2;
-                    archiveUpdateCheckCoordinator$prepare$12.label = 1;
-                    resolveRemoteCheck$default = resolveRemoteCheck$default(this, str, archiveGpu, str2, z, archiveBootstrapPrefetcher, false, archiveUpdateCheckCoordinator$prepare$12, 32, null);
-                    if (resolveRemoteCheck$default != coroutine_suspended) {
-                        archiveGpu2 = archiveGpu;
-                        str3 = str2;
-                        archiveBootstrapPrefetcher2 = archiveBootstrapPrefetcher;
-                        z3 = z2;
-                        z4 = z;
-                    }
-                } else if (i != 1) {
-                    if (i == 2) {
-                        boolean z5 = archiveUpdateCheckCoordinator$prepare$12.Z$1;
-                        boolean z6 = archiveUpdateCheckCoordinator$prepare$12.Z$0;
-                        ArchiveUpdateCheckRemoteStage archiveUpdateCheckRemoteStage2 = (ArchiveUpdateCheckRemoteStage) archiveUpdateCheckCoordinator$prepare$12.L$4;
-                        ArchiveBootstrapPrefetcher archiveBootstrapPrefetcher3 = (ArchiveBootstrapPrefetcher) archiveUpdateCheckCoordinator$prepare$12.L$3;
-                        String str4 = (String) archiveUpdateCheckCoordinator$prepare$12.L$2;
-                        ArchiveGpu archiveGpu3 = (ArchiveGpu) archiveUpdateCheckCoordinator$prepare$12.L$1;
-                        String str5 = (String) archiveUpdateCheckCoordinator$prepare$12.L$0;
-                        ResultKt.throwOnFailure(obj);
-                        return obj;
-                    }
-                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                } else {
-                    boolean z7 = archiveUpdateCheckCoordinator$prepare$12.Z$1;
-                    boolean z8 = archiveUpdateCheckCoordinator$prepare$12.Z$0;
-                    archiveBootstrapPrefetcher2 = (ArchiveBootstrapPrefetcher) archiveUpdateCheckCoordinator$prepare$12.L$3;
-                    str3 = (String) archiveUpdateCheckCoordinator$prepare$12.L$2;
-                    archiveGpu2 = (ArchiveGpu) archiveUpdateCheckCoordinator$prepare$12.L$1;
-                    String str6 = (String) archiveUpdateCheckCoordinator$prepare$12.L$0;
-                    ResultKt.throwOnFailure(obj);
-                    z3 = z7;
-                    str = str6;
-                    resolveRemoteCheck$default = obj;
-                    z4 = z8;
-                }
-                archiveUpdateCheckRemoteStage = (ArchiveUpdateCheckRemoteStage) resolveRemoteCheck$default;
-                if (archiveUpdateCheckRemoteStage instanceof ArchiveUpdateCheckRemoteStage.Completed) {
-                    if (!(archiveUpdateCheckRemoteStage instanceof ArchiveUpdateCheckRemoteStage.Resolved)) {
-                        throw new NoWhenBranchMatchedException();
-                    }
-                    ArchiveUpdateCheckRemoteStage.Resolved resolved = (ArchiveUpdateCheckRemoteStage.Resolved) archiveUpdateCheckRemoteStage;
-                    ArchiveUpdateCheckDecision.Block invoke = this.validateRemoteManifest.invoke(resolved.getRemote());
-                    if (invoke != null) {
-                        return invoke;
-                    }
-                    ArchiveManifest remote = resolved.getRemote();
-                    archiveUpdateCheckCoordinator$prepare$12.L$0 = SpillingKt.nullOutSpilledVariable(str);
-                    archiveUpdateCheckCoordinator$prepare$12.L$1 = SpillingKt.nullOutSpilledVariable(archiveGpu2);
-                    archiveUpdateCheckCoordinator$prepare$12.L$2 = SpillingKt.nullOutSpilledVariable(str3);
-                    archiveUpdateCheckCoordinator$prepare$12.L$3 = SpillingKt.nullOutSpilledVariable(archiveBootstrapPrefetcher2);
-                    archiveUpdateCheckCoordinator$prepare$12.L$4 = SpillingKt.nullOutSpilledVariable(archiveUpdateCheckRemoteStage);
-                    archiveUpdateCheckCoordinator$prepare$12.Z$0 = z4;
-                    archiveUpdateCheckCoordinator$prepare$12.Z$1 = z3;
-                    archiveUpdateCheckCoordinator$prepare$12.label = 2;
-                    Object finishRemoteCheck$default = finishRemoteCheck$default(this, remote, z3, false, archiveUpdateCheckCoordinator$prepare$12, 4, null);
-                    return finishRemoteCheck$default == coroutine_suspended ? coroutine_suspended : finishRemoteCheck$default;
-                }
-                return ((ArchiveUpdateCheckRemoteStage.Completed) archiveUpdateCheckRemoteStage).getDecision();
-            }
-        }
-        archiveUpdateCheckCoordinator$prepare$1 = new ArchiveUpdateCheckCoordinator$prepare$1(this, continuation);
-        ArchiveUpdateCheckCoordinator$prepare$1 archiveUpdateCheckCoordinator$prepare$122 = archiveUpdateCheckCoordinator$prepare$1;
-        Object obj2 = archiveUpdateCheckCoordinator$prepare$122.result;
-        Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i = archiveUpdateCheckCoordinator$prepare$122.label;
-        if (i != 0) {
-        }
-        archiveUpdateCheckRemoteStage = (ArchiveUpdateCheckRemoteStage) resolveRemoteCheck$default;
-        if (archiveUpdateCheckRemoteStage instanceof ArchiveUpdateCheckRemoteStage.Completed) {
-        }
+    public final java.lang.Object prepare(java.lang.String r14, com.arizona.launcher.updater.archive.model.ArchiveGpu r15, java.lang.String r16, boolean r17, com.arizona.launcher.updater.archive.orchestrator.ArchiveBootstrapPrefetcher r18, boolean r19, kotlin.coroutines.Continuation<? super com.arizona.launcher.updater.archive.orchestrator.ArchiveUpdateCheckDecision> r20) {
+        /*
+            Method dump skipped, instructions count: 276
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.arizona.launcher.updater.archive.orchestrator.ArchiveUpdateCheckCoordinator.prepare(java.lang.String, com.arizona.launcher.updater.archive.model.ArchiveGpu, java.lang.String, boolean, com.arizona.launcher.updater.archive.orchestrator.ArchiveBootstrapPrefetcher, boolean, kotlin.coroutines.Continuation):java.lang.Object");
     }
 
-    public static /* synthetic */ Object prepare$default(ArchiveUpdateCheckCoordinator archiveUpdateCheckCoordinator, String str, ArchiveGpu archiveGpu, String str2, boolean z, ArchiveBootstrapPrefetcher archiveBootstrapPrefetcher, boolean z2, Continuation continuation, int i, Object obj) {
+    public static Object prepare$default(ArchiveUpdateCheckCoordinator archiveUpdateCheckCoordinator, String str, ArchiveGpu archiveGpu, String str2, boolean z, ArchiveBootstrapPrefetcher archiveBootstrapPrefetcher, boolean z2, Continuation continuation, int i, Object obj) {
         boolean z3;
         ArchiveUpdateCheckCoordinator archiveUpdateCheckCoordinator2;
         String str3;
@@ -361,174 +245,19 @@ public final class ArchiveUpdateCheckCoordinator {
         return archiveUpdateCheckCoordinator2.prepare(str3, archiveGpu2, str4, z4, archiveBootstrapPrefetcher2, z3, continuation2);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:67:0x01ba, code lost:
-        if (r3 == r7) goto L95;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:10:0x002f  */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x0095  */
-    /* JADX WARN: Removed duplicated region for block: B:72:0x01c3  */
-    /* JADX WARN: Removed duplicated region for block: B:86:0x020c  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final Object resolveRemoteCheck(String str, ArchiveGpu archiveGpu, String str2, boolean z, ArchiveBootstrapPrefetcher archiveBootstrapPrefetcher, boolean z2, Continuation<? super ArchiveUpdateCheckRemoteStage> continuation) {
-        ArchiveUpdateCheckCoordinator$resolveRemoteCheck$1 archiveUpdateCheckCoordinator$resolveRemoteCheck$1;
-        int i;
-        ArchiveManifestResolutionResult archiveManifestResolutionResult;
-        ArchiveUpdateCheckBlockCode archiveUpdateCheckBlockCode;
-        try {
-            if (continuation instanceof ArchiveUpdateCheckCoordinator$resolveRemoteCheck$1) {
-                archiveUpdateCheckCoordinator$resolveRemoteCheck$1 = (ArchiveUpdateCheckCoordinator$resolveRemoteCheck$1) continuation;
-                if ((archiveUpdateCheckCoordinator$resolveRemoteCheck$1.label & Integer.MIN_VALUE) != 0) {
-                    archiveUpdateCheckCoordinator$resolveRemoteCheck$1.label -= Integer.MIN_VALUE;
-                    ArchiveUpdateCheckCoordinator$resolveRemoteCheck$1 archiveUpdateCheckCoordinator$resolveRemoteCheck$12 = archiveUpdateCheckCoordinator$resolveRemoteCheck$1;
-                    Object obj = archiveUpdateCheckCoordinator$resolveRemoteCheck$12.result;
-                    Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                    i = archiveUpdateCheckCoordinator$resolveRemoteCheck$12.label;
-                    if (i != 0) {
-                        ResultKt.throwOnFailure(obj);
-                        try {
-                            ArchiveStateLoadResult load = this.stateStore.load();
-                            try {
-                                ArchiveManifestCandidate parse = this.candidateParser.parse(str, archiveGpu);
-                                int i2 = WhenMappings.$EnumSwitchMapping$1[ArchiveFlowSelector.INSTANCE.select(true, load).ordinal()];
-                                if (i2 == 1) {
-                                    ArchiveUpdateCheckBlockCode archiveUpdateCheckBlockCode2 = ArchiveUpdateCheckBlockCode.STATE_CORRUPT;
-                                    ArchiveStateLoadResult.Corrupt corrupt = load instanceof ArchiveStateLoadResult.Corrupt ? (ArchiveStateLoadResult.Corrupt) load : null;
-                                    return new ArchiveUpdateCheckRemoteStage.Completed(new ArchiveUpdateCheckDecision.Block(archiveUpdateCheckBlockCode2, corrupt != null ? corrupt.getReason() : null));
-                                } else if (i2 == 2) {
-                                    return new ArchiveUpdateCheckRemoteStage.Completed(new ArchiveUpdateCheckDecision.Block(ArchiveUpdateCheckBlockCode.ARCHIVE_MANIFEST_REQUIRED, "archive-only delivery requires an archive manifest on every mirror"));
-                                } else {
-                                    if (i2 != 3) {
-                                        throw new NoWhenBranchMatchedException();
-                                    }
-                                    if (this.gameRoot == null) {
-                                        return new ArchiveUpdateCheckRemoteStage.Completed(new ArchiveUpdateCheckDecision.Block(ArchiveUpdateCheckBlockCode.GAME_ROOT_UNAVAILABLE, null, 2, null));
-                                    }
-                                    ArchiveStateLoadResult.Loaded loaded = load instanceof ArchiveStateLoadResult.Loaded ? (ArchiveStateLoadResult.Loaded) load : null;
-                                    ArchiveUpdaterState state = loaded != null ? loaded.getState() : null;
-                                    ArchiveManifestCandidate.OriginalTz originalTz = parse instanceof ArchiveManifestCandidate.OriginalTz ? (ArchiveManifestCandidate.OriginalTz) parse : null;
-                                    OriginalTzArchiveManifestDescriptor originalTzArchiveManifestDescriptor = (originalTz == null || (originalTzArchiveManifestDescriptor = originalTz.getDescriptor()) == null || !(load instanceof ArchiveStateLoadResult.Missing) || !LegacyGameTreeProbe.INSTANCE.isEmptyForArchiveBootstrap(this.gameRoot)) ? null : null;
-                                    if (z && z2 && originalTzArchiveManifestDescriptor != null) {
-                                        return new ArchiveUpdateCheckRemoteStage.Completed(new ArchiveUpdateCheckDecision.Bootstrap(new ArchiveBootstrapPending(bootstrapDownloadBytes(originalTzArchiveManifestDescriptor))));
-                                    }
-                                    ArchiveUpdaterState archiveUpdaterState = z2 ? state : null;
-                                    if (z2 && originalTzArchiveManifestDescriptor != null && archiveBootstrapPrefetcher != null) {
-                                        archiveUpdateCheckCoordinator$resolveRemoteCheck$12.L$0 = SpillingKt.nullOutSpilledVariable(str);
-                                        archiveUpdateCheckCoordinator$resolveRemoteCheck$12.L$1 = SpillingKt.nullOutSpilledVariable(archiveGpu);
-                                        archiveUpdateCheckCoordinator$resolveRemoteCheck$12.L$2 = SpillingKt.nullOutSpilledVariable(str2);
-                                        archiveUpdateCheckCoordinator$resolveRemoteCheck$12.L$3 = SpillingKt.nullOutSpilledVariable(archiveBootstrapPrefetcher);
-                                        archiveUpdateCheckCoordinator$resolveRemoteCheck$12.L$4 = SpillingKt.nullOutSpilledVariable(load);
-                                        archiveUpdateCheckCoordinator$resolveRemoteCheck$12.L$5 = SpillingKt.nullOutSpilledVariable(parse);
-                                        archiveUpdateCheckCoordinator$resolveRemoteCheck$12.L$6 = SpillingKt.nullOutSpilledVariable(state);
-                                        archiveUpdateCheckCoordinator$resolveRemoteCheck$12.L$7 = SpillingKt.nullOutSpilledVariable(originalTzArchiveManifestDescriptor);
-                                        archiveUpdateCheckCoordinator$resolveRemoteCheck$12.L$8 = SpillingKt.nullOutSpilledVariable(archiveUpdaterState);
-                                        archiveUpdateCheckCoordinator$resolveRemoteCheck$12.Z$0 = z;
-                                        archiveUpdateCheckCoordinator$resolveRemoteCheck$12.Z$1 = z2;
-                                        archiveUpdateCheckCoordinator$resolveRemoteCheck$12.label = 1;
-                                        obj = resolveWithBootstrapPrefetch(parse, originalTzArchiveManifestDescriptor, str2, archiveUpdaterState, archiveBootstrapPrefetcher, archiveUpdateCheckCoordinator$resolveRemoteCheck$12);
-                                        if (obj == coroutine_suspended) {
-                                        }
-                                        archiveManifestResolutionResult = (ArchiveManifestResolutionResult) obj;
-                                    } else {
-                                        ArchiveManifestResolver archiveManifestResolver = this.manifestResolver;
-                                        archiveUpdateCheckCoordinator$resolveRemoteCheck$12.L$0 = SpillingKt.nullOutSpilledVariable(str);
-                                        archiveUpdateCheckCoordinator$resolveRemoteCheck$12.L$1 = SpillingKt.nullOutSpilledVariable(archiveGpu);
-                                        archiveUpdateCheckCoordinator$resolveRemoteCheck$12.L$2 = SpillingKt.nullOutSpilledVariable(str2);
-                                        archiveUpdateCheckCoordinator$resolveRemoteCheck$12.L$3 = SpillingKt.nullOutSpilledVariable(archiveBootstrapPrefetcher);
-                                        archiveUpdateCheckCoordinator$resolveRemoteCheck$12.L$4 = SpillingKt.nullOutSpilledVariable(load);
-                                        archiveUpdateCheckCoordinator$resolveRemoteCheck$12.L$5 = SpillingKt.nullOutSpilledVariable(parse);
-                                        archiveUpdateCheckCoordinator$resolveRemoteCheck$12.L$6 = SpillingKt.nullOutSpilledVariable(state);
-                                        archiveUpdateCheckCoordinator$resolveRemoteCheck$12.L$7 = SpillingKt.nullOutSpilledVariable(originalTzArchiveManifestDescriptor);
-                                        archiveUpdateCheckCoordinator$resolveRemoteCheck$12.L$8 = SpillingKt.nullOutSpilledVariable(archiveUpdaterState);
-                                        archiveUpdateCheckCoordinator$resolveRemoteCheck$12.Z$0 = z;
-                                        archiveUpdateCheckCoordinator$resolveRemoteCheck$12.Z$1 = z2;
-                                        archiveUpdateCheckCoordinator$resolveRemoteCheck$12.label = 2;
-                                        obj = archiveManifestResolver.resolve(parse, str2, archiveUpdaterState, archiveUpdateCheckCoordinator$resolveRemoteCheck$12);
-                                    }
-                                    return coroutine_suspended;
-                                }
-                            } catch (IllegalArgumentException e) {
-                                return new ArchiveUpdateCheckRemoteStage.Completed(new ArchiveUpdateCheckDecision.Block(ArchiveUpdateCheckBlockCode.ARCHIVE_MANIFEST_INVALID, e.getMessage()));
-                            }
-                        } catch (Exception e2) {
-                            return new ArchiveUpdateCheckRemoteStage.Completed(new ArchiveUpdateCheckDecision.Block(ArchiveUpdateCheckBlockCode.STATE_IO_FAILED, e2.getMessage()));
-                        }
-                    } else if (i == 1) {
-                        boolean z3 = archiveUpdateCheckCoordinator$resolveRemoteCheck$12.Z$1;
-                        boolean z4 = archiveUpdateCheckCoordinator$resolveRemoteCheck$12.Z$0;
-                        ArchiveUpdaterState archiveUpdaterState2 = (ArchiveUpdaterState) archiveUpdateCheckCoordinator$resolveRemoteCheck$12.L$8;
-                        OriginalTzArchiveManifestDescriptor originalTzArchiveManifestDescriptor2 = (OriginalTzArchiveManifestDescriptor) archiveUpdateCheckCoordinator$resolveRemoteCheck$12.L$7;
-                        ArchiveUpdaterState archiveUpdaterState3 = (ArchiveUpdaterState) archiveUpdateCheckCoordinator$resolveRemoteCheck$12.L$6;
-                        ArchiveManifestCandidate archiveManifestCandidate = (ArchiveManifestCandidate) archiveUpdateCheckCoordinator$resolveRemoteCheck$12.L$5;
-                        ArchiveStateLoadResult archiveStateLoadResult = (ArchiveStateLoadResult) archiveUpdateCheckCoordinator$resolveRemoteCheck$12.L$4;
-                        ArchiveBootstrapPrefetcher archiveBootstrapPrefetcher2 = (ArchiveBootstrapPrefetcher) archiveUpdateCheckCoordinator$resolveRemoteCheck$12.L$3;
-                        String str3 = (String) archiveUpdateCheckCoordinator$resolveRemoteCheck$12.L$2;
-                        ArchiveGpu archiveGpu2 = (ArchiveGpu) archiveUpdateCheckCoordinator$resolveRemoteCheck$12.L$1;
-                        String str4 = (String) archiveUpdateCheckCoordinator$resolveRemoteCheck$12.L$0;
-                        ResultKt.throwOnFailure(obj);
-                        archiveManifestResolutionResult = (ArchiveManifestResolutionResult) obj;
-                    } else if (i != 2) {
-                        throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                    } else {
-                        boolean z5 = archiveUpdateCheckCoordinator$resolveRemoteCheck$12.Z$1;
-                        boolean z6 = archiveUpdateCheckCoordinator$resolveRemoteCheck$12.Z$0;
-                        ArchiveUpdaterState archiveUpdaterState4 = (ArchiveUpdaterState) archiveUpdateCheckCoordinator$resolveRemoteCheck$12.L$8;
-                        OriginalTzArchiveManifestDescriptor originalTzArchiveManifestDescriptor3 = (OriginalTzArchiveManifestDescriptor) archiveUpdateCheckCoordinator$resolveRemoteCheck$12.L$7;
-                        ArchiveUpdaterState archiveUpdaterState5 = (ArchiveUpdaterState) archiveUpdateCheckCoordinator$resolveRemoteCheck$12.L$6;
-                        ArchiveManifestCandidate archiveManifestCandidate2 = (ArchiveManifestCandidate) archiveUpdateCheckCoordinator$resolveRemoteCheck$12.L$5;
-                        ArchiveStateLoadResult archiveStateLoadResult2 = (ArchiveStateLoadResult) archiveUpdateCheckCoordinator$resolveRemoteCheck$12.L$4;
-                        ArchiveBootstrapPrefetcher archiveBootstrapPrefetcher3 = (ArchiveBootstrapPrefetcher) archiveUpdateCheckCoordinator$resolveRemoteCheck$12.L$3;
-                        String str5 = (String) archiveUpdateCheckCoordinator$resolveRemoteCheck$12.L$2;
-                        ArchiveGpu archiveGpu3 = (ArchiveGpu) archiveUpdateCheckCoordinator$resolveRemoteCheck$12.L$1;
-                        String str6 = (String) archiveUpdateCheckCoordinator$resolveRemoteCheck$12.L$0;
-                        ResultKt.throwOnFailure(obj);
-                        archiveManifestResolutionResult = (ArchiveManifestResolutionResult) obj;
-                    }
-                    if (archiveManifestResolutionResult instanceof ArchiveManifestResolutionResult.Success) {
-                        if (!(archiveManifestResolutionResult instanceof ArchiveManifestResolutionResult.Failure)) {
-                            throw new NoWhenBranchMatchedException();
-                        }
-                        ArchiveManifestResolutionResult.Failure failure = (ArchiveManifestResolutionResult.Failure) archiveManifestResolutionResult;
-                        int i3 = WhenMappings.$EnumSwitchMapping$0[failure.getCode().ordinal()];
-                        if (i3 == 1) {
-                            archiveUpdateCheckBlockCode = ArchiveUpdateCheckBlockCode.ARCHIVE_INDEX_UNAVAILABLE;
-                        } else if (i3 == 2) {
-                            archiveUpdateCheckBlockCode = ArchiveUpdateCheckBlockCode.ARCHIVE_REPRESENTATION_CHANGED;
-                        } else if (i3 != 3 && i3 != 4) {
-                            throw new NoWhenBranchMatchedException();
-                        } else {
-                            archiveUpdateCheckBlockCode = ArchiveUpdateCheckBlockCode.ARCHIVE_MANIFEST_INVALID;
-                        }
-                        return new ArchiveUpdateCheckRemoteStage.Completed(new ArchiveUpdateCheckDecision.Block(archiveUpdateCheckBlockCode, CollectionsKt.joinToString$default(CollectionsKt.listOfNotNull((Object[]) new String[]{failure.getPackageId(), failure.getDetail()}), StringUtils.PROCESS_POSTFIX_DELIMITER, null, null, 0, null, null, 62, null)));
-                    }
-                    ArchiveManifest manifest = ((ArchiveManifestResolutionResult.Success) archiveManifestResolutionResult).getManifest();
-                    List<ArchivePackage> packages = manifest.getPackages();
-                    if (!(packages instanceof Collection) || !packages.isEmpty()) {
-                        for (ArchivePackage archivePackage : packages) {
-                            if (archivePackage.getEntries() == null) {
-                                return new ArchiveUpdateCheckRemoteStage.Completed(new ArchiveUpdateCheckDecision.Block(ArchiveUpdateCheckBlockCode.ARCHIVE_ENTRY_METADATA_REQUIRED, "archive-only delivery requires the complete ZIP entry inventory"));
-                            }
-                        }
-                    }
-                    return new ArchiveUpdateCheckRemoteStage.Resolved(manifest);
-                }
-            }
-            if (i != 0) {
-            }
-            if (archiveManifestResolutionResult instanceof ArchiveManifestResolutionResult.Success) {
-            }
-        } catch (ArchiveBootstrapPrefetchCleanupException e3) {
-            return new ArchiveUpdateCheckRemoteStage.Completed(new ArchiveUpdateCheckDecision.Block(ArchiveUpdateCheckBlockCode.STATE_IO_FAILED, e3.getMessage()));
-        }
-        archiveUpdateCheckCoordinator$resolveRemoteCheck$1 = new ArchiveUpdateCheckCoordinator$resolveRemoteCheck$1(this, continuation);
-        ArchiveUpdateCheckCoordinator$resolveRemoteCheck$1 archiveUpdateCheckCoordinator$resolveRemoteCheck$122 = archiveUpdateCheckCoordinator$resolveRemoteCheck$1;
-        Object obj2 = archiveUpdateCheckCoordinator$resolveRemoteCheck$122.result;
-        Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i = archiveUpdateCheckCoordinator$resolveRemoteCheck$122.label;
+    public final java.lang.Object resolveRemoteCheck(java.lang.String r17, com.arizona.launcher.updater.archive.model.ArchiveGpu r18, java.lang.String r19, boolean r20, com.arizona.launcher.updater.archive.orchestrator.ArchiveBootstrapPrefetcher r21, boolean r22, kotlin.coroutines.Continuation<? super com.arizona.launcher.updater.archive.orchestrator.ArchiveUpdateCheckRemoteStage> r23) {
+        /*
+            Method dump skipped, instructions count: 742
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.arizona.launcher.updater.archive.orchestrator.ArchiveUpdateCheckCoordinator.resolveRemoteCheck(java.lang.String, com.arizona.launcher.updater.archive.model.ArchiveGpu, java.lang.String, boolean, com.arizona.launcher.updater.archive.orchestrator.ArchiveBootstrapPrefetcher, boolean, kotlin.coroutines.Continuation):java.lang.Object");
     }
 
-    public static /* synthetic */ Object resolveRemoteCheck$default(ArchiveUpdateCheckCoordinator archiveUpdateCheckCoordinator, String str, ArchiveGpu archiveGpu, String str2, boolean z, ArchiveBootstrapPrefetcher archiveBootstrapPrefetcher, boolean z2, Continuation continuation, int i, Object obj) {
+    public static Object resolveRemoteCheck$default(ArchiveUpdateCheckCoordinator archiveUpdateCheckCoordinator, String str, ArchiveGpu archiveGpu, String str2, boolean z, ArchiveBootstrapPrefetcher archiveBootstrapPrefetcher, boolean z2, Continuation continuation, int i, Object obj) {
         if ((i & 4) != 0) {
             str2 = "https://invalid.local/";
         }
@@ -547,7 +276,7 @@ public final class ArchiveUpdateCheckCoordinator {
         return archiveUpdateCheckCoordinator.resolveRemoteCheck(str, archiveGpu, str3, z3, archiveBootstrapPrefetcher2, z2, continuation);
     }
 
-    public static /* synthetic */ Object finishRemoteCheck$default(ArchiveUpdateCheckCoordinator archiveUpdateCheckCoordinator, ArchiveManifest archiveManifest, boolean z, boolean z2, Continuation continuation, int i, Object obj) {
+    public static Object finishRemoteCheck$default(ArchiveUpdateCheckCoordinator archiveUpdateCheckCoordinator, ArchiveManifest archiveManifest, boolean z, boolean z2, Continuation continuation, int i, Object obj) {
         if ((i & 2) != 0) {
             z = false;
         }
@@ -557,182 +286,18 @@ public final class ArchiveUpdateCheckCoordinator {
         return archiveUpdateCheckCoordinator.finishRemoteCheck(archiveManifest, z, z2, continuation);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:133:0x019d A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:140:0x0186 A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:83:0x019a  */
-    /* JADX WARN: Removed duplicated region for block: B:92:0x01cf  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final Object finishRemoteCheck(ArchiveManifest archiveManifest, boolean z, boolean z2, Continuation<? super ArchiveUpdateCheckDecision> continuation) {
-        ArchiveUpdaterState state;
-        boolean z3;
-        ArchiveUpdaterState archiveUpdaterState;
-        ArchiveLocalState plannerState;
-        File file;
-        boolean z4;
-        boolean z5;
-        List<String> list = null;
-        if (this.gameRoot == null) {
-            return new ArchiveUpdateCheckDecision.Block(ArchiveUpdateCheckBlockCode.GAME_ROOT_UNAVAILABLE, null, 2, null);
-        }
-        try {
-            ArchiveStateLoadResult load = this.stateStore.load();
-            if (Intrinsics.areEqual(load, ArchiveStateLoadResult.Missing.INSTANCE)) {
-                state = null;
-            } else if (!(load instanceof ArchiveStateLoadResult.Loaded)) {
-                if (!(load instanceof ArchiveStateLoadResult.Corrupt)) {
-                    throw new NoWhenBranchMatchedException();
-                }
-                return new ArchiveUpdateCheckDecision.Block(ArchiveUpdateCheckBlockCode.STATE_CORRUPT, ((ArchiveStateLoadResult.Corrupt) load).getReason());
-            } else {
-                state = ((ArchiveStateLoadResult.Loaded) load).getState();
-            }
-            if (state != null) {
-                try {
-                    ArchivePackageArtifactCleaner archivePackageArtifactCleaner = this.artifactCleaner;
-                    File file2 = this.gameRoot;
-                    ArrayList arrayList = new ArrayList();
-                    for (Object obj : state.getPackages()) {
-                        if (((ArchivePackageJournalEntry) obj).getPhase() == ArchivePackagePhase.COMMITTING) {
-                            arrayList.add(obj);
-                        }
-                    }
-                    ArrayList<ArchivePackageJournalEntry> arrayList2 = arrayList;
-                    ArrayList arrayList3 = new ArrayList(CollectionsKt.collectionSizeOrDefault(arrayList2, 10));
-                    for (ArchivePackageJournalEntry archivePackageJournalEntry : arrayList2) {
-                        arrayList3.add(archivePackageJournalEntry.getPackageId());
-                    }
-                    ArrayList arrayList4 = arrayList3;
-                    File file3 = this.workRoot;
-                    if (file3 == null) {
-                        file3 = new File(this.gameRoot, ArchivePackageCommitter.DEFAULT_WORK_DIRECTORY);
-                    }
-                    archivePackageArtifactCleaner.cleanupAbandonedCommitBackups(file2, arrayList4, file3);
-                } catch (Exception e) {
-                    return new ArchiveUpdateCheckDecision.Block(ArchiveUpdateCheckBlockCode.STATE_IO_FAILED, "unable to clean abandoned archive commit backup: " + e.getMessage());
-                }
-            }
-            boolean z6 = true;
-            if (state == null || state.isInstallReady() || ArchiveStateAdapter.INSTANCE.identitiesMatch(state, archiveManifest)) {
-                z3 = false;
-            } else {
-                try {
-                    if (isSafePreCommitRepairState(state)) {
-                        ArchiveUpdaterState rebasePreCommitRepairState = rebasePreCommitRepairState(state, archiveManifest);
-                        try {
-                            ArchivePackageArtifactCleaner archivePackageArtifactCleaner2 = this.artifactCleaner;
-                            File file4 = this.gameRoot;
-                            File file5 = this.downloadRoot;
-                            List<ArchivePackageIdentity> supersededRepairIdentities = supersededRepairIdentities(state, archiveManifest);
-                            File file6 = this.workRoot;
-                            if (file6 == null) {
-                                file6 = new File(this.gameRoot, ArchivePackageCommitter.DEFAULT_WORK_DIRECTORY);
-                            }
-                            ArchivePackageArtifactCleaner.cleanup$default(archivePackageArtifactCleaner2, file4, file5, supersededRepairIdentities, file6, null, 16, null);
-                            persistRecoveryState(rebasePreCommitRepairState);
-                            state = rebasePreCommitRepairState;
-                            z5 = false;
-                        } catch (Exception e2) {
-                            throw new ArchiveSupersededArtifactCleanupException(e2);
-                        }
-                    } else {
-                        state = recoverIncompleteTransactionByCrc(state, archiveManifest);
-                        z5 = true;
-                    }
-                    z3 = z5;
-                } catch (ArchiveSupersededArtifactCleanupException e3) {
-                    return new ArchiveUpdateCheckDecision.Block(ArchiveUpdateCheckBlockCode.STATE_IO_FAILED, e3.getMessage());
-                } catch (ArchiveOwnershipException e4) {
-                    return new ArchiveUpdateCheckDecision.Block(ArchiveUpdateCheckBlockCode.STATE_INVALID, e4.getMessage());
-                } catch (IllegalStateException e5) {
-                    return new ArchiveUpdateCheckDecision.Block(ArchiveUpdateCheckBlockCode.STATE_INVALID, e5.getMessage());
-                } catch (Exception e6) {
-                    return new ArchiveUpdateCheckDecision.Block(ArchiveUpdateCheckBlockCode.STATE_IO_FAILED, "unable to recover changed archive transaction: " + e6.getMessage());
-                }
-            }
-            if (state == null) {
-                if (!z2) {
-                    try {
-                        if (!LegacyGameTreeProbe.INSTANCE.isEmptyForArchiveBootstrap(this.gameRoot)) {
-                            state = adoptExistingInstall(this.gameRoot, archiveManifest);
-                        }
-                    } catch (Exception e7) {
-                        return new ArchiveUpdateCheckDecision.Block(ArchiveUpdateCheckBlockCode.STATE_IO_FAILED, "unable to persist archive adoption state: " + e7.getMessage());
-                    }
-                }
-                archiveUpdaterState = null;
-                if (archiveUpdaterState == null) {
-                    try {
-                        plannerState = ArchiveStateAdapter.INSTANCE.toPlannerState(archiveUpdaterState);
-                    } catch (IllegalStateException e8) {
-                        return new ArchiveUpdateCheckDecision.Block(ArchiveUpdateCheckBlockCode.STATE_INVALID, e8.getMessage());
-                    }
-                } else {
-                    plannerState = null;
-                }
-                if (archiveUpdaterState != null) {
-                    try {
-                        list = ArchiveStateAdapter.INSTANCE.sameIdentityRepairPackageIds(archiveUpdaterState);
-                    } catch (IllegalStateException e9) {
-                        return new ArchiveUpdateCheckDecision.Block(ArchiveUpdateCheckBlockCode.STATE_INVALID, e9.getMessage());
-                    }
-                }
-                ArchiveUpdatePlan promoteRebasedIncompleteBootstrapPlan = promoteRebasedIncompleteBootstrapPlan(ArchiveUpdatePlanner.plan$default(ArchiveUpdatePlanner.INSTANCE, archiveManifest, plannerState, null, list, 4, null), archiveUpdaterState, z3);
-                ArchiveStagingUsage archiveStagingUsage = ArchiveStagingUsage.INSTANCE;
-                File file7 = this.gameRoot;
-                List<ArchivePackage> packages = promoteRebasedIncompleteBootstrapPlan.getPackages();
-                file = this.workRoot;
-                if (file == null) {
-                    file = new File(this.gameRoot, ArchivePackageCommitter.DEFAULT_WORK_DIRECTORY);
-                }
-                ArchiveStorageRequirements storageRequirements = ArchiveStorageEstimator.INSTANCE.storageRequirements(promoteRebasedIncompleteBootstrapPlan, archiveUpdaterState, archiveStagingUsage.bytesByPackage(file7, packages, file), ArchiveDownloadUsage.INSTANCE.allocatedBytesByPackage(this.downloadRoot, promoteRebasedIncompleteBootstrapPlan.getPackages()));
-                Map<String, Long> plannedSelectiveDownloadBytes = plannedSelectiveDownloadBytes(promoteRebasedIncompleteBootstrapPlan, archiveUpdaterState);
-                long downloadBytes = ArchiveStorageEstimator.INSTANCE.downloadBytes(promoteRebasedIncompleteBootstrapPlan, archiveUpdaterState, plannedSelectiveDownloadBytes);
-                z6 = (archiveUpdaterState == null && archiveUpdaterState.isPayloadCommitted() && !archiveUpdaterState.isInstallReady()) ? false : false;
-                if (z6 || promoteRebasedIncompleteBootstrapPlan.getType() != ArchivePlanType.SKIP || downloadBytes != 0 || archiveUpdaterState == null || !z) {
-                    z4 = z6;
-                } else if (!ArchivePublishedPayloadReconciler.INSTANCE.matches(archiveManifest, archiveUpdaterState)) {
-                    return new ArchiveUpdateCheckDecision.Block(ArchiveUpdateCheckBlockCode.STATE_INVALID, "committed archive payload does not match published metadata");
-                } else {
-                    try {
-                        this.stateStore.save(ArchiveStateAdapter.INSTANCE.markPayloadMetadataReconciled(archiveUpdaterState, this.nowEpochMs.invoke().longValue()));
-                        z4 = false;
-                    } catch (CancellationException e10) {
-                        throw e10;
-                    } catch (Exception e11) {
-                        return new ArchiveUpdateCheckDecision.Block(ArchiveUpdateCheckBlockCode.STATE_IO_FAILED, "unable to finalize archive metadata: " + e11.getMessage());
-                    }
-                }
-                return new ArchiveUpdateCheckDecision.UseArchive(promoteRebasedIncompleteBootstrapPlan, downloadBytes, storageRequirements, z4, plannedSelectiveDownloadBytes);
-            }
-            archiveUpdaterState = state;
-            if (archiveUpdaterState == null) {
-            }
-            if (archiveUpdaterState != null) {
-            }
-            ArchiveUpdatePlan promoteRebasedIncompleteBootstrapPlan2 = promoteRebasedIncompleteBootstrapPlan(ArchiveUpdatePlanner.plan$default(ArchiveUpdatePlanner.INSTANCE, archiveManifest, plannerState, null, list, 4, null), archiveUpdaterState, z3);
-            ArchiveStagingUsage archiveStagingUsage2 = ArchiveStagingUsage.INSTANCE;
-            File file72 = this.gameRoot;
-            List<ArchivePackage> packages2 = promoteRebasedIncompleteBootstrapPlan2.getPackages();
-            file = this.workRoot;
-            if (file == null) {
-            }
-            ArchiveStorageRequirements storageRequirements2 = ArchiveStorageEstimator.INSTANCE.storageRequirements(promoteRebasedIncompleteBootstrapPlan2, archiveUpdaterState, archiveStagingUsage2.bytesByPackage(file72, packages2, file), ArchiveDownloadUsage.INSTANCE.allocatedBytesByPackage(this.downloadRoot, promoteRebasedIncompleteBootstrapPlan2.getPackages()));
-            Map<String, Long> plannedSelectiveDownloadBytes2 = plannedSelectiveDownloadBytes(promoteRebasedIncompleteBootstrapPlan2, archiveUpdaterState);
-            long downloadBytes2 = ArchiveStorageEstimator.INSTANCE.downloadBytes(promoteRebasedIncompleteBootstrapPlan2, archiveUpdaterState, plannedSelectiveDownloadBytes2);
-            if (archiveUpdaterState == null) {
-            }
-            if (z6) {
-            }
-            z4 = z6;
-            return new ArchiveUpdateCheckDecision.UseArchive(promoteRebasedIncompleteBootstrapPlan2, downloadBytes2, storageRequirements2, z4, plannedSelectiveDownloadBytes2);
-        } catch (Exception e12) {
-            return new ArchiveUpdateCheckDecision.Block(ArchiveUpdateCheckBlockCode.STATE_IO_FAILED, e12.getMessage());
-        }
+    public final java.lang.Object finishRemoteCheck(com.arizona.launcher.updater.archive.model.ArchiveManifest r21, boolean r22, boolean r23, kotlin.coroutines.Continuation<? super com.arizona.launcher.updater.archive.orchestrator.ArchiveUpdateCheckDecision> r24) {
+        /*
+            Method dump skipped, instructions count: 660
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.arizona.launcher.updater.archive.orchestrator.ArchiveUpdateCheckCoordinator.finishRemoteCheck(com.arizona.launcher.updater.archive.model.ArchiveManifest, boolean, boolean, kotlin.coroutines.Continuation):java.lang.Object");
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final Object resolveWithBootstrapPrefetch(ArchiveManifestCandidate archiveManifestCandidate, OriginalTzArchiveManifestDescriptor originalTzArchiveManifestDescriptor, String str, ArchiveUpdaterState archiveUpdaterState, ArchiveBootstrapPrefetcher archiveBootstrapPrefetcher, Continuation<? super ArchiveManifestResolutionResult> continuation) {
         return CoroutineScopeKt.coroutineScope(new ArchiveUpdateCheckCoordinator$resolveWithBootstrapPrefetch$2(this, archiveManifestCandidate, str, archiveUpdaterState, originalTzArchiveManifestDescriptor, archiveBootstrapPrefetcher, null), continuation);
     }
@@ -759,24 +324,16 @@ public final class ArchiveUpdateCheckCoordinator {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: ArchiveUpdateCheckCoordinator.kt */
     @Metadata(d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0002\u0018\u00002\u00060\u0001j\u0002`\u0002B\u0013\u0012\n\u0010\u0003\u001a\u00060\u0004j\u0002`\u0005¢\u0006\u0004\b\u0006\u0010\u0007¨\u0006\b"}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveUpdateCheckCoordinator$ArchiveBootstrapPrefetchCleanupException;", "Ljava/lang/IllegalStateException;", "Lkotlin/IllegalStateException;", "cause", "Ljava/lang/Exception;", "Lkotlin/Exception;", "<init>", "(Ljava/lang/Exception;)V", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public static final class ArchiveBootstrapPrefetchCleanupException extends IllegalStateException {
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    private static final class ArchiveBootstrapPrefetchCleanupException extends IllegalStateException {
         public ArchiveBootstrapPrefetchCleanupException(Exception cause) {
             super("Unable to clean failed bootstrap prefetch", cause);
             Intrinsics.checkNotNullParameter(cause, "cause");
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: ArchiveUpdateCheckCoordinator.kt */
     @Metadata(d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0002\u0018\u00002\u00060\u0001j\u0002`\u0002B\u0013\u0012\n\u0010\u0003\u001a\u00060\u0004j\u0002`\u0005¢\u0006\u0004\b\u0006\u0010\u0007¨\u0006\b"}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveUpdateCheckCoordinator$ArchiveSupersededArtifactCleanupException;", "Ljava/lang/IllegalStateException;", "Lkotlin/IllegalStateException;", "cause", "Ljava/lang/Exception;", "Lkotlin/Exception;", "<init>", "(Ljava/lang/Exception;)V", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public static final class ArchiveSupersededArtifactCleanupException extends IllegalStateException {
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    private static final class ArchiveSupersededArtifactCleanupException extends IllegalStateException {
         public ArchiveSupersededArtifactCleanupException(Exception cause) {
             super("unable to clean superseded archive artifacts: " + cause.getMessage(), cause);
             Intrinsics.checkNotNullParameter(cause, "cause");
@@ -821,33 +378,75 @@ public final class ArchiveUpdateCheckCoordinator {
         return copy$default;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:20:0x0059  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private final boolean isSafePreCommitRepairState(ArchiveUpdaterState archiveUpdaterState) {
-        ArrayList arrayList = new ArrayList();
-        for (Object obj : archiveUpdaterState.getPackages()) {
-            if (((ArchivePackageJournalEntry) obj).getPhase() != ArchivePackagePhase.COMMITTED) {
-                arrayList.add(obj);
-            }
-        }
-        ArrayList arrayList2 = arrayList;
-        if (arrayList2.isEmpty() || !archiveUpdaterState.getPendingRetirements().isEmpty()) {
-            return false;
-        }
-        ArrayList<ArchivePackageJournalEntry> arrayList3 = arrayList2;
-        if ((arrayList3 instanceof Collection) && arrayList3.isEmpty()) {
-            return true;
-        }
-        for (ArchivePackageJournalEntry archivePackageJournalEntry : arrayList3) {
-            if (!SAFE_REPAIR_REBASE_PHASES.contains(archivePackageJournalEntry.getPhase()) || !Intrinsics.areEqual(archivePackageJournalEntry.getPreviousCommitted(), archivePackageJournalEntry.getIdentity()) || archivePackageJournalEntry.getPreviousFiles().isEmpty()) {
-                return false;
-            }
-            while (r4.hasNext()) {
-            }
-        }
-        return true;
+    private final boolean isSafePreCommitRepairState(com.arizona.launcher.updater.archive.state.ArchiveUpdaterState r5) {
+        /*
+            r4 = this;
+            java.util.List r4 = r5.getPackages()
+            java.lang.Iterable r4 = (java.lang.Iterable) r4
+            java.util.ArrayList r0 = new java.util.ArrayList
+            r0.<init>()
+            java.util.Collection r0 = (java.util.Collection) r0
+            java.util.Iterator r4 = r4.iterator()
+        L11:
+            boolean r1 = r4.hasNext()
+            if (r1 == 0) goto L2a
+            java.lang.Object r1 = r4.next()
+            r2 = r1
+            com.arizona.launcher.updater.archive.state.ArchivePackageJournalEntry r2 = (com.arizona.launcher.updater.archive.state.ArchivePackageJournalEntry) r2
+            com.arizona.launcher.updater.archive.state.ArchivePackagePhase r2 = r2.getPhase()
+            com.arizona.launcher.updater.archive.state.ArchivePackagePhase r3 = com.arizona.launcher.updater.archive.state.ArchivePackagePhase.COMMITTED
+            if (r2 == r3) goto L11
+            r0.add(r1)
+            goto L11
+        L2a:
+            java.util.List r0 = (java.util.List) r0
+            r4 = r0
+            java.util.Collection r4 = (java.util.Collection) r4
+            boolean r4 = r4.isEmpty()
+            if (r4 != 0) goto L88
+            java.util.List r4 = r5.getPendingRetirements()
+            boolean r4 = r4.isEmpty()
+            if (r4 == 0) goto L88
+            java.lang.Iterable r0 = (java.lang.Iterable) r0
+            boolean r4 = r0 instanceof java.util.Collection
+            if (r4 == 0) goto L4f
+            r4 = r0
+            java.util.Collection r4 = (java.util.Collection) r4
+            boolean r4 = r4.isEmpty()
+            if (r4 == 0) goto L4f
+            goto L86
+        L4f:
+            java.util.Iterator r4 = r0.iterator()
+        L53:
+            boolean r5 = r4.hasNext()
+            if (r5 == 0) goto L86
+            java.lang.Object r5 = r4.next()
+            com.arizona.launcher.updater.archive.state.ArchivePackageJournalEntry r5 = (com.arizona.launcher.updater.archive.state.ArchivePackageJournalEntry) r5
+            java.util.Set<com.arizona.launcher.updater.archive.state.ArchivePackagePhase> r0 = com.arizona.launcher.updater.archive.orchestrator.ArchiveUpdateCheckCoordinator.SAFE_REPAIR_REBASE_PHASES
+            com.arizona.launcher.updater.archive.state.ArchivePackagePhase r1 = r5.getPhase()
+            boolean r0 = r0.contains(r1)
+            if (r0 == 0) goto L88
+            com.arizona.launcher.updater.archive.state.ArchivePackageIdentity r0 = r5.getPreviousCommitted()
+            com.arizona.launcher.updater.archive.state.ArchivePackageIdentity r1 = r5.getIdentity()
+            boolean r0 = kotlin.jvm.internal.Intrinsics.areEqual(r0, r1)
+            if (r0 == 0) goto L88
+            java.util.List r5 = r5.getPreviousFiles()
+            java.util.Collection r5 = (java.util.Collection) r5
+            boolean r5 = r5.isEmpty()
+            if (r5 != 0) goto L88
+            goto L53
+        L86:
+            r4 = 1
+            return r4
+        L88:
+            r4 = 0
+            return r4
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.arizona.launcher.updater.archive.orchestrator.ArchiveUpdateCheckCoordinator.isSafePreCommitRepairState(com.arizona.launcher.updater.archive.state.ArchiveUpdaterState):boolean");
     }
 
     private final ArchiveUpdaterState rebasePreCommitRepairState(ArchiveUpdaterState archiveUpdaterState, ArchiveManifest archiveManifest) {
@@ -1354,17 +953,13 @@ public final class ArchiveUpdateCheckCoordinator {
         return arrayList3;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: ArchiveUpdateCheckCoordinator.kt */
     @Metadata(d1 = {"\u00006\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\r\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0082\b\u0018\u00002\u00020\u0001B%\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\f\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005\u0012\u0006\u0010\u0007\u001a\u00020\b¢\u0006\u0004\b\t\u0010\nJ\t\u0010\u0011\u001a\u00020\u0003HÆ\u0003J\u000f\u0010\u0012\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005HÆ\u0003J\t\u0010\u0013\u001a\u00020\bHÆ\u0003J-\u0010\u0014\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\u000e\b\u0002\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u00052\b\b\u0002\u0010\u0007\u001a\u00020\bHÆ\u0001J\u0014\u0010\u0015\u001a\u00020\u00162\b\u0010\u0017\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010\u0018\u001a\u00020\u0019HÖ\u0081\u0004J\n\u0010\u001a\u001a\u00020\u001bHÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u0017\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0011\u0010\u0007\u001a\u00020\b¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010¨\u0006\u001c"}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveUpdateCheckCoordinator$LivePackageBaseline;", "", "identity", "Lcom/arizona/launcher/updater/archive/state/ArchivePackageIdentity;", OriginalTzArchiveManifestParser.FILES_ROOT, "", "Lcom/arizona/launcher/updater/archive/state/ArchivePackageFileRecord;", DiskLruCache.JOURNAL_FILE, "Lcom/arizona/launcher/updater/archive/state/ArchivePackageJournalEntry;", "<init>", "(Lcom/arizona/launcher/updater/archive/state/ArchivePackageIdentity;Ljava/util/List;Lcom/arizona/launcher/updater/archive/state/ArchivePackageJournalEntry;)V", "getIdentity", "()Lcom/arizona/launcher/updater/archive/state/ArchivePackageIdentity;", "getFiles", "()Ljava/util/List;", "getJournal", "()Lcom/arizona/launcher/updater/archive/state/ArchivePackageJournalEntry;", "component1", "component2", "component3", "copy", "equals", "", "other", "hashCode", "", "toString", "", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public static final class LivePackageBaseline {
+    private static final class LivePackageBaseline {
         private final List<ArchivePackageFileRecord> files;
         private final ArchivePackageIdentity identity;
         private final ArchivePackageJournalEntry journal;
 
-        /* JADX WARN: Multi-variable type inference failed */
-        public static /* synthetic */ LivePackageBaseline copy$default(LivePackageBaseline livePackageBaseline, ArchivePackageIdentity archivePackageIdentity, List list, ArchivePackageJournalEntry archivePackageJournalEntry, int i, Object obj) {
+        public static LivePackageBaseline copy$default(LivePackageBaseline livePackageBaseline, ArchivePackageIdentity archivePackageIdentity, List list, ArchivePackageJournalEntry archivePackageJournalEntry, int i, Object obj) {
             if ((i & 1) != 0) {
                 archivePackageIdentity = livePackageBaseline.identity;
             }
@@ -1439,11 +1034,9 @@ public final class ArchiveUpdateCheckCoordinator {
         }
     }
 
-    /* compiled from: ArchiveUpdateCheckCoordinator.kt */
     @Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\"\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0082\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u0017\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\b¨\u0006\t"}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveUpdateCheckCoordinator$Companion;", "", "<init>", "()V", "SAFE_REPAIR_REBASE_PHASES", "", "Lcom/arizona/launcher/updater/archive/state/ArchivePackagePhase;", "getSAFE_REPAIR_REBASE_PHASES", "()Ljava/util/Set;", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     private static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

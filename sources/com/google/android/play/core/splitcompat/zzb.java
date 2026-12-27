@@ -1,14 +1,11 @@
 package com.google.android.play.core.splitcompat;
 
 import java.io.File;
-/* compiled from: com.google.android.play:feature-delivery@@2.1.0 */
-/* loaded from: classes4.dex */
 final class zzb extends zzt {
     private final File zza;
     private final String zzb;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzb(File file, String str) {
+    zzb(File file, String str) {
         if (file == null) {
             throw new NullPointerException("Null splitFile");
         }
@@ -43,15 +40,13 @@ final class zzb extends zzt {
         return "SplitFileInfo{splitFile=" + obj + ", splitId=" + str + "}";
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.play.core.splitcompat.zzt
-    public final File zza() {
+    @Override
+    final File zza() {
         return this.zza;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.play.core.splitcompat.zzt
-    public final String zzb() {
+    @Override
+    final String zzb() {
         return this.zzb;
     }
 }

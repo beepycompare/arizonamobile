@@ -9,7 +9,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.utils.ui.GradientText.ArizonaGradientTextView;
 import ru.mrlargha.feature.arizona.promo.R;
-/* loaded from: classes6.dex */
 public final class PromoDetailsBinding implements ViewBinding {
     public final LinearLayout backToActivate;
     private final LinearLayout rootView;
@@ -27,7 +26,7 @@ public final class PromoDetailsBinding implements ViewBinding {
         this.viewBeforeLevel = view2;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

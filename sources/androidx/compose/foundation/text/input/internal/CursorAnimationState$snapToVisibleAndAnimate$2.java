@@ -2,7 +2,6 @@ package androidx.compose.foundation.text.input.internal;
 
 import androidx.compose.animation.core.MutatorMutex$$ExternalSyntheticBackportWithForwarding0;
 import java.util.concurrent.atomic.AtomicReference;
-import kotlin.KotlinNothingValueException;
 import kotlin.Metadata;
 import kotlin.ResultKt;
 import kotlin.Unit;
@@ -14,38 +13,32 @@ import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.BuildersKt__Builders_commonKt;
 import kotlinx.coroutines.CoroutineScope;
-import kotlinx.coroutines.DelayKt;
 import kotlinx.coroutines.Job;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: CursorAnimationState.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u000b\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 1, 0}, xi = 48)
 @DebugMetadata(c = "androidx.compose.foundation.text.input.internal.CursorAnimationState$snapToVisibleAndAnimate$2", f = "CursorAnimationState.kt", i = {}, l = {}, m = "invokeSuspend", n = {}, s = {}, v = 1)
-/* loaded from: classes.dex */
-public final class CursorAnimationState$snapToVisibleAndAnimate$2 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Boolean>, Object> {
-    private /* synthetic */ Object L$0;
+final class CursorAnimationState$snapToVisibleAndAnimate$2 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Boolean>, Object> {
+    private Object L$0;
     int label;
-    final /* synthetic */ CursorAnimationState this$0;
+    final CursorAnimationState this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public CursorAnimationState$snapToVisibleAndAnimate$2(CursorAnimationState cursorAnimationState, Continuation<? super CursorAnimationState$snapToVisibleAndAnimate$2> continuation) {
+    CursorAnimationState$snapToVisibleAndAnimate$2(CursorAnimationState cursorAnimationState, Continuation<? super CursorAnimationState$snapToVisibleAndAnimate$2> continuation) {
         super(2, continuation);
         this.this$0 = cursorAnimationState;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         CursorAnimationState$snapToVisibleAndAnimate$2 cursorAnimationState$snapToVisibleAndAnimate$2 = new CursorAnimationState$snapToVisibleAndAnimate$2(this.this$0, continuation);
         cursorAnimationState$snapToVisibleAndAnimate$2.L$0 = obj;
         return cursorAnimationState$snapToVisibleAndAnimate$2;
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Boolean> continuation) {
         return ((CursorAnimationState$snapToVisibleAndAnimate$2) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         AtomicReference atomicReference;
         AtomicReference atomicReference2;
@@ -62,94 +55,123 @@ public final class CursorAnimationState$snapToVisibleAndAnimate$2 extends Suspen
         throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* compiled from: CursorAnimationState.kt */
     @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 1, 0}, xi = 48)
     @DebugMetadata(c = "androidx.compose.foundation.text.input.internal.CursorAnimationState$snapToVisibleAndAnimate$2$1", f = "CursorAnimationState.kt", i = {}, l = {72, 77, 79, 81}, m = "invokeSuspend", n = {}, s = {}, v = 1)
-    /* renamed from: androidx.compose.foundation.text.input.internal.CursorAnimationState$snapToVisibleAndAnimate$2$1  reason: invalid class name */
-    /* loaded from: classes.dex */
-    public static final class AnonymousClass1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-        final /* synthetic */ Job $oldJob;
+    static final class AnonymousClass1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+        final Job $oldJob;
         int label;
-        final /* synthetic */ CursorAnimationState this$0;
+        final CursorAnimationState this$0;
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         AnonymousClass1(Job job, CursorAnimationState cursorAnimationState, Continuation<? super AnonymousClass1> continuation) {
             super(2, continuation);
             this.$oldJob = job;
             this.this$0 = cursorAnimationState;
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
             return new AnonymousClass1(this.$oldJob, this.this$0, continuation);
         }
 
-        @Override // kotlin.jvm.functions.Function2
+        @Override
         public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
             return ((AnonymousClass1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
-        /* JADX WARN: Code restructure failed: missing block: B:21:0x0043, code lost:
-            if (kotlinx.coroutines.JobKt.cancelAndJoin(r11, r10) == r0) goto L13;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:34:0x007f, code lost:
-            if (kotlinx.coroutines.DelayKt.delay(500, r10) == r0) goto L13;
-         */
-        /* JADX WARN: Removed duplicated region for block: B:32:0x0070  */
-        /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:34:0x007f -> B:36:0x0082). Please submit an issue!!! */
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        public final Object invokeSuspend(Object obj) {
-            Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-            int i = this.label;
-            try {
-                if (i == 0) {
-                    ResultKt.throwOnFailure(obj);
-                    Job job = this.$oldJob;
-                    if (job != null) {
-                        this.label = 1;
-                    }
-                } else if (i == 1) {
-                    ResultKt.throwOnFailure(obj);
-                } else if (i == 2) {
-                    ResultKt.throwOnFailure(obj);
-                    throw new KotlinNothingValueException();
-                } else if (i == 3) {
-                    ResultKt.throwOnFailure(obj);
-                    this.this$0.setCursorAlpha(0.0f);
-                    this.label = 4;
-                } else if (i != 4) {
-                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                } else {
-                    ResultKt.throwOnFailure(obj);
-                    this.this$0.setCursorAlpha(1.0f);
-                    this.label = 3;
-                    if (DelayKt.delay(500L, this) == coroutine_suspended) {
-                        return coroutine_suspended;
-                    }
-                    this.this$0.setCursorAlpha(0.0f);
-                    this.label = 4;
-                }
-                this.this$0.setCursorAlpha(1.0f);
-                if (!this.this$0.getAnimate()) {
-                    this.label = 2;
-                    if (DelayKt.awaitCancellation(this) == coroutine_suspended) {
-                        return coroutine_suspended;
-                    }
-                    throw new KotlinNothingValueException();
-                }
-                this.label = 3;
-                if (DelayKt.delay(500L, this) == coroutine_suspended) {
-                }
-                this.this$0.setCursorAlpha(0.0f);
-                this.label = 4;
-            } catch (Throwable th) {
-                this.this$0.setCursorAlpha(0.0f);
-                throw th;
-            }
+        public final java.lang.Object invokeSuspend(java.lang.Object r11) {
+            /*
+                r10 = this;
+                java.lang.Object r0 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+                int r1 = r10.label
+                r2 = 500(0x1f4, double:2.47E-321)
+                r4 = 1065353216(0x3f800000, float:1.0)
+                r5 = 0
+                r6 = 4
+                r7 = 3
+                r8 = 2
+                r9 = 1
+                if (r1 == 0) goto L33
+                if (r1 == r9) goto L2f
+                if (r1 == r8) goto L29
+                if (r1 == r7) goto L25
+                if (r1 != r6) goto L1d
+                kotlin.ResultKt.throwOnFailure(r11)     // Catch: java.lang.Throwable -> L2d
+                goto L82
+            L1d:
+                java.lang.IllegalStateException r10 = new java.lang.IllegalStateException
+                java.lang.String r11 = "call to 'resume' before 'invoke' with coroutine"
+                r10.<init>(r11)
+                throw r10
+            L25:
+                kotlin.ResultKt.throwOnFailure(r11)     // Catch: java.lang.Throwable -> L2d
+                goto L71
+            L29:
+                kotlin.ResultKt.throwOnFailure(r11)     // Catch: java.lang.Throwable -> L2d
+                goto L5f
+            L2d:
+                r11 = move-exception
+                goto L88
+            L2f:
+                kotlin.ResultKt.throwOnFailure(r11)
+                goto L46
+            L33:
+                kotlin.ResultKt.throwOnFailure(r11)
+                kotlinx.coroutines.Job r11 = r10.$oldJob
+                if (r11 == 0) goto L46
+                r1 = r10
+                kotlin.coroutines.Continuation r1 = (kotlin.coroutines.Continuation) r1
+                r10.label = r9
+                java.lang.Object r11 = kotlinx.coroutines.JobKt.cancelAndJoin(r11, r1)
+                if (r11 != r0) goto L46
+                goto L81
+            L46:
+                androidx.compose.foundation.text.input.internal.CursorAnimationState r11 = r10.this$0     // Catch: java.lang.Throwable -> L2d
+                androidx.compose.foundation.text.input.internal.CursorAnimationState.access$setCursorAlpha(r11, r4)     // Catch: java.lang.Throwable -> L2d
+                androidx.compose.foundation.text.input.internal.CursorAnimationState r11 = r10.this$0     // Catch: java.lang.Throwable -> L2d
+                boolean r11 = r11.getAnimate()     // Catch: java.lang.Throwable -> L2d
+                if (r11 != 0) goto L65
+                r11 = r10
+                kotlin.coroutines.Continuation r11 = (kotlin.coroutines.Continuation) r11     // Catch: java.lang.Throwable -> L2d
+                r10.label = r8     // Catch: java.lang.Throwable -> L2d
+                java.lang.Object r11 = kotlinx.coroutines.DelayKt.awaitCancellation(r11)     // Catch: java.lang.Throwable -> L2d
+                if (r11 != r0) goto L5f
+                goto L81
+            L5f:
+                kotlin.KotlinNothingValueException r11 = new kotlin.KotlinNothingValueException     // Catch: java.lang.Throwable -> L2d
+                r11.<init>()     // Catch: java.lang.Throwable -> L2d
+                throw r11     // Catch: java.lang.Throwable -> L2d
+            L65:
+                r11 = r10
+                kotlin.coroutines.Continuation r11 = (kotlin.coroutines.Continuation) r11     // Catch: java.lang.Throwable -> L2d
+                r10.label = r7     // Catch: java.lang.Throwable -> L2d
+                java.lang.Object r11 = kotlinx.coroutines.DelayKt.delay(r2, r11)     // Catch: java.lang.Throwable -> L2d
+                if (r11 != r0) goto L71
+                goto L81
+            L71:
+                androidx.compose.foundation.text.input.internal.CursorAnimationState r11 = r10.this$0     // Catch: java.lang.Throwable -> L2d
+                androidx.compose.foundation.text.input.internal.CursorAnimationState.access$setCursorAlpha(r11, r5)     // Catch: java.lang.Throwable -> L2d
+                r11 = r10
+                kotlin.coroutines.Continuation r11 = (kotlin.coroutines.Continuation) r11     // Catch: java.lang.Throwable -> L2d
+                r10.label = r6     // Catch: java.lang.Throwable -> L2d
+                java.lang.Object r11 = kotlinx.coroutines.DelayKt.delay(r2, r11)     // Catch: java.lang.Throwable -> L2d
+                if (r11 != r0) goto L82
+            L81:
+                return r0
+            L82:
+                androidx.compose.foundation.text.input.internal.CursorAnimationState r11 = r10.this$0     // Catch: java.lang.Throwable -> L2d
+                androidx.compose.foundation.text.input.internal.CursorAnimationState.access$setCursorAlpha(r11, r4)     // Catch: java.lang.Throwable -> L2d
+                goto L65
+            L88:
+                androidx.compose.foundation.text.input.internal.CursorAnimationState r10 = r10.this$0
+                androidx.compose.foundation.text.input.internal.CursorAnimationState.access$setCursorAlpha(r10, r5)
+                throw r11
+            */
+            throw new UnsupportedOperationException("Method not decompiled: androidx.compose.foundation.text.input.internal.CursorAnimationState$snapToVisibleAndAnimate$2.AnonymousClass1.invokeSuspend(java.lang.Object):java.lang.Object");
         }
     }
 }

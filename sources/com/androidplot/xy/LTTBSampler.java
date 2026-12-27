@@ -2,9 +2,8 @@ package com.androidplot.xy;
 
 import android.util.Log;
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
-/* loaded from: classes3.dex */
 public class LTTBSampler implements Sampler {
-    @Override // com.androidplot.xy.Sampler
+    @Override
     public RectRegion run(XYSeries xYSeries, EditableXYSeries editableXYSeries) {
         RectRegion rectRegion = new RectRegion();
         int size = editableXYSeries.size();

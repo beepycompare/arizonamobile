@@ -8,7 +8,6 @@ import androidx.core.view.ViewCompat;
 import androidx.dynamicanimation.animation.AnimationHandler;
 import androidx.dynamicanimation.animation.DynamicAnimation;
 import java.util.ArrayList;
-/* loaded from: classes2.dex */
 public abstract class DynamicAnimation<T extends DynamicAnimation<T>> implements AnimationHandler.AnimationFrameCallback {
     public static final float MIN_VISIBLE_CHANGE_ALPHA = 0.00390625f;
     public static final float MIN_VISIBLE_CHANGE_PIXELS = 1.0f;
@@ -29,173 +28,165 @@ public abstract class DynamicAnimation<T extends DynamicAnimation<T>> implements
     private final ArrayList<OnAnimationUpdateListener> mUpdateListeners;
     float mValue;
     float mVelocity;
-    public static final ViewProperty TRANSLATION_X = new ViewProperty("translationX") { // from class: androidx.dynamicanimation.animation.DynamicAnimation.1
-        @Override // androidx.dynamicanimation.animation.FloatPropertyCompat
+    public static final ViewProperty TRANSLATION_X = new ViewProperty("translationX") {
+        @Override
         public void setValue(View view, float f) {
             view.setTranslationX(f);
         }
 
-        @Override // androidx.dynamicanimation.animation.FloatPropertyCompat
+        @Override
         public float getValue(View view) {
             return view.getTranslationX();
         }
     };
-    public static final ViewProperty TRANSLATION_Y = new ViewProperty("translationY") { // from class: androidx.dynamicanimation.animation.DynamicAnimation.2
-        @Override // androidx.dynamicanimation.animation.FloatPropertyCompat
+    public static final ViewProperty TRANSLATION_Y = new ViewProperty("translationY") {
+        @Override
         public void setValue(View view, float f) {
             view.setTranslationY(f);
         }
 
-        @Override // androidx.dynamicanimation.animation.FloatPropertyCompat
+        @Override
         public float getValue(View view) {
             return view.getTranslationY();
         }
     };
-    public static final ViewProperty TRANSLATION_Z = new ViewProperty("translationZ") { // from class: androidx.dynamicanimation.animation.DynamicAnimation.3
-        @Override // androidx.dynamicanimation.animation.FloatPropertyCompat
+    public static final ViewProperty TRANSLATION_Z = new ViewProperty("translationZ") {
+        @Override
         public void setValue(View view, float f) {
             ViewCompat.setTranslationZ(view, f);
         }
 
-        @Override // androidx.dynamicanimation.animation.FloatPropertyCompat
+        @Override
         public float getValue(View view) {
             return ViewCompat.getTranslationZ(view);
         }
     };
-    public static final ViewProperty SCALE_X = new ViewProperty("scaleX") { // from class: androidx.dynamicanimation.animation.DynamicAnimation.4
-        @Override // androidx.dynamicanimation.animation.FloatPropertyCompat
+    public static final ViewProperty SCALE_X = new ViewProperty("scaleX") {
+        @Override
         public void setValue(View view, float f) {
             view.setScaleX(f);
         }
 
-        @Override // androidx.dynamicanimation.animation.FloatPropertyCompat
+        @Override
         public float getValue(View view) {
             return view.getScaleX();
         }
     };
-    public static final ViewProperty SCALE_Y = new ViewProperty("scaleY") { // from class: androidx.dynamicanimation.animation.DynamicAnimation.5
-        @Override // androidx.dynamicanimation.animation.FloatPropertyCompat
+    public static final ViewProperty SCALE_Y = new ViewProperty("scaleY") {
+        @Override
         public void setValue(View view, float f) {
             view.setScaleY(f);
         }
 
-        @Override // androidx.dynamicanimation.animation.FloatPropertyCompat
+        @Override
         public float getValue(View view) {
             return view.getScaleY();
         }
     };
-    public static final ViewProperty ROTATION = new ViewProperty(Key.ROTATION) { // from class: androidx.dynamicanimation.animation.DynamicAnimation.6
-        @Override // androidx.dynamicanimation.animation.FloatPropertyCompat
+    public static final ViewProperty ROTATION = new ViewProperty(Key.ROTATION) {
+        @Override
         public void setValue(View view, float f) {
             view.setRotation(f);
         }
 
-        @Override // androidx.dynamicanimation.animation.FloatPropertyCompat
+        @Override
         public float getValue(View view) {
             return view.getRotation();
         }
     };
-    public static final ViewProperty ROTATION_X = new ViewProperty("rotationX") { // from class: androidx.dynamicanimation.animation.DynamicAnimation.7
-        @Override // androidx.dynamicanimation.animation.FloatPropertyCompat
+    public static final ViewProperty ROTATION_X = new ViewProperty("rotationX") {
+        @Override
         public void setValue(View view, float f) {
             view.setRotationX(f);
         }
 
-        @Override // androidx.dynamicanimation.animation.FloatPropertyCompat
+        @Override
         public float getValue(View view) {
             return view.getRotationX();
         }
     };
-    public static final ViewProperty ROTATION_Y = new ViewProperty("rotationY") { // from class: androidx.dynamicanimation.animation.DynamicAnimation.8
-        @Override // androidx.dynamicanimation.animation.FloatPropertyCompat
+    public static final ViewProperty ROTATION_Y = new ViewProperty("rotationY") {
+        @Override
         public void setValue(View view, float f) {
             view.setRotationY(f);
         }
 
-        @Override // androidx.dynamicanimation.animation.FloatPropertyCompat
+        @Override
         public float getValue(View view) {
             return view.getRotationY();
         }
     };
-    public static final ViewProperty X = new ViewProperty("x") { // from class: androidx.dynamicanimation.animation.DynamicAnimation.9
-        @Override // androidx.dynamicanimation.animation.FloatPropertyCompat
+    public static final ViewProperty X = new ViewProperty("x") {
+        @Override
         public void setValue(View view, float f) {
             view.setX(f);
         }
 
-        @Override // androidx.dynamicanimation.animation.FloatPropertyCompat
+        @Override
         public float getValue(View view) {
             return view.getX();
         }
     };
-    public static final ViewProperty Y = new ViewProperty("y") { // from class: androidx.dynamicanimation.animation.DynamicAnimation.10
-        @Override // androidx.dynamicanimation.animation.FloatPropertyCompat
+    public static final ViewProperty Y = new ViewProperty("y") {
+        @Override
         public void setValue(View view, float f) {
             view.setY(f);
         }
 
-        @Override // androidx.dynamicanimation.animation.FloatPropertyCompat
+        @Override
         public float getValue(View view) {
             return view.getY();
         }
     };
-    public static final ViewProperty Z = new ViewProperty("z") { // from class: androidx.dynamicanimation.animation.DynamicAnimation.11
-        @Override // androidx.dynamicanimation.animation.FloatPropertyCompat
+    public static final ViewProperty Z = new ViewProperty("z") {
+        @Override
         public void setValue(View view, float f) {
             ViewCompat.setZ(view, f);
         }
 
-        @Override // androidx.dynamicanimation.animation.FloatPropertyCompat
+        @Override
         public float getValue(View view) {
             return ViewCompat.getZ(view);
         }
     };
-    public static final ViewProperty ALPHA = new ViewProperty("alpha") { // from class: androidx.dynamicanimation.animation.DynamicAnimation.12
-        @Override // androidx.dynamicanimation.animation.FloatPropertyCompat
+    public static final ViewProperty ALPHA = new ViewProperty("alpha") {
+        @Override
         public void setValue(View view, float f) {
             view.setAlpha(f);
         }
 
-        @Override // androidx.dynamicanimation.animation.FloatPropertyCompat
+        @Override
         public float getValue(View view) {
             return view.getAlpha();
         }
     };
-    public static final ViewProperty SCROLL_X = new ViewProperty("scrollX") { // from class: androidx.dynamicanimation.animation.DynamicAnimation.13
-        @Override // androidx.dynamicanimation.animation.FloatPropertyCompat
+    public static final ViewProperty SCROLL_X = new ViewProperty("scrollX") {
+        @Override
         public void setValue(View view, float f) {
             view.setScrollX((int) f);
         }
 
-        @Override // androidx.dynamicanimation.animation.FloatPropertyCompat
+        @Override
         public float getValue(View view) {
             return view.getScrollX();
         }
     };
-    public static final ViewProperty SCROLL_Y = new ViewProperty("scrollY") { // from class: androidx.dynamicanimation.animation.DynamicAnimation.14
-        @Override // androidx.dynamicanimation.animation.FloatPropertyCompat
+    public static final ViewProperty SCROLL_Y = new ViewProperty("scrollY") {
+        @Override
         public void setValue(View view, float f) {
             view.setScrollY((int) f);
         }
 
-        @Override // androidx.dynamicanimation.animation.FloatPropertyCompat
+        @Override
         public float getValue(View view) {
             return view.getScrollY();
         }
     };
 
-    /* loaded from: classes2.dex */
-    static class MassState {
-        float mValue;
-        float mVelocity;
-    }
-
-    /* loaded from: classes2.dex */
     public interface OnAnimationEndListener {
         void onAnimationEnd(DynamicAnimation dynamicAnimation, boolean z, float f, float f2);
     }
 
-    /* loaded from: classes2.dex */
     public interface OnAnimationUpdateListener {
         void onAnimationUpdate(DynamicAnimation dynamicAnimation, float f, float f2);
     }
@@ -208,15 +199,21 @@ public abstract class DynamicAnimation<T extends DynamicAnimation<T>> implements
 
     abstract boolean updateValueAndVelocity(long j);
 
-    /* loaded from: classes2.dex */
     public static abstract class ViewProperty extends FloatPropertyCompat<View> {
         private ViewProperty(String str) {
             super(str);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public DynamicAnimation(final FloatValueHolder floatValueHolder) {
+    static class MassState {
+        float mValue;
+        float mVelocity;
+
+        MassState() {
+        }
+    }
+
+    DynamicAnimation(final FloatValueHolder floatValueHolder) {
         this.mVelocity = 0.0f;
         this.mValue = Float.MAX_VALUE;
         this.mStartValueIsSet = false;
@@ -227,13 +224,13 @@ public abstract class DynamicAnimation<T extends DynamicAnimation<T>> implements
         this.mEndListeners = new ArrayList<>();
         this.mUpdateListeners = new ArrayList<>();
         this.mTarget = null;
-        this.mProperty = new FloatPropertyCompat("FloatValueHolder") { // from class: androidx.dynamicanimation.animation.DynamicAnimation.15
-            @Override // androidx.dynamicanimation.animation.FloatPropertyCompat
+        this.mProperty = new FloatPropertyCompat("FloatValueHolder") {
+            @Override
             public float getValue(Object obj) {
                 return floatValueHolder.getValue();
             }
 
-            @Override // androidx.dynamicanimation.animation.FloatPropertyCompat
+            @Override
             public void setValue(Object obj, float f) {
                 floatValueHolder.setValue(f);
             }
@@ -241,8 +238,7 @@ public abstract class DynamicAnimation<T extends DynamicAnimation<T>> implements
         this.mMinVisibleChange = 1.0f;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public <K> DynamicAnimation(K k, FloatPropertyCompat<K> floatPropertyCompat) {
+    <K> DynamicAnimation(K k, FloatPropertyCompat<K> floatPropertyCompat) {
         this.mVelocity = 0.0f;
         this.mValue = Float.MAX_VALUE;
         this.mStartValueIsSet = false;
@@ -377,7 +373,7 @@ public abstract class DynamicAnimation<T extends DynamicAnimation<T>> implements
         getAnimationHandler().addAnimationFrameCallback(this, 0L);
     }
 
-    @Override // androidx.dynamicanimation.animation.AnimationHandler.AnimationFrameCallback
+    @Override
     public boolean doAnimationFrame(long j) {
         long j2 = this.mLastFrameTime;
         if (j2 == 0) {
@@ -439,8 +435,7 @@ public abstract class DynamicAnimation<T extends DynamicAnimation<T>> implements
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public float getValueThreshold() {
+    float getValueThreshold() {
         return this.mMinVisibleChange * 0.75f;
     }
 

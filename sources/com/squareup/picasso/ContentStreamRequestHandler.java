@@ -8,28 +8,24 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
 import okio.Okio;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes5.dex */
-public class ContentStreamRequestHandler extends RequestHandler {
+class ContentStreamRequestHandler extends RequestHandler {
     final Context context;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ContentStreamRequestHandler(Context context) {
+    ContentStreamRequestHandler(Context context) {
         this.context = context;
     }
 
-    @Override // com.squareup.picasso.RequestHandler
+    @Override
     public boolean canHandleRequest(Request request) {
         return FirebaseAnalytics.Param.CONTENT.equals(request.uri.getScheme());
     }
 
-    @Override // com.squareup.picasso.RequestHandler
+    @Override
     public RequestHandler.Result load(Request request, int i) throws IOException {
         return new RequestHandler.Result(Okio.source(getInputStream(request)), Picasso.LoadedFrom.DISK);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public InputStream getInputStream(Request request) throws FileNotFoundException {
+    InputStream getInputStream(Request request) throws FileNotFoundException {
         return this.context.getContentResolver().openInputStream(request.uri);
     }
 }

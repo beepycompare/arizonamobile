@@ -1,16 +1,13 @@
 package androidx.media3.exoplayer.source;
 
-import android.util.Pair;
 import androidx.media3.common.AdPlaybackState;
 import androidx.media3.common.C;
 import androidx.media3.common.MediaItem;
 import androidx.media3.common.Timeline;
 import androidx.media3.exoplayer.source.MediaSource;
 import androidx.media3.exoplayer.upstream.Allocator;
-import com.google.common.base.Preconditions;
 import java.util.Objects;
 import org.checkerframework.checker.nullness.qual.RequiresNonNull;
-/* loaded from: classes3.dex */
 public final class MaskingMediaSource extends WrappingMediaSource {
     private boolean hasRealTimeline;
     private boolean hasStartedPreparing;
@@ -39,12 +36,12 @@ public final class MaskingMediaSource extends WrappingMediaSource {
         return this.timeline;
     }
 
-    @Override // androidx.media3.exoplayer.source.WrappingMediaSource, androidx.media3.exoplayer.source.MediaSource
+    @Override
     public boolean canUpdateMediaItem(MediaItem mediaItem) {
         return this.mediaSource.canUpdateMediaItem(mediaItem);
     }
 
-    @Override // androidx.media3.exoplayer.source.WrappingMediaSource, androidx.media3.exoplayer.source.MediaSource
+    @Override
     public void updateMediaItem(MediaItem mediaItem) {
         if (this.hasRealTimeline) {
             MaskingTimeline maskingTimeline = this.timeline;
@@ -55,7 +52,7 @@ public final class MaskingMediaSource extends WrappingMediaSource {
         this.mediaSource.updateMediaItem(mediaItem);
     }
 
-    @Override // androidx.media3.exoplayer.source.WrappingMediaSource
+    @Override
     public void prepareSourceInternal() {
         if (this.useLazyPreparation) {
             return;
@@ -64,7 +61,7 @@ public final class MaskingMediaSource extends WrappingMediaSource {
         prepareChildSource();
     }
 
-    @Override // androidx.media3.exoplayer.source.WrappingMediaSource, androidx.media3.exoplayer.source.MediaSource
+    @Override
     public MaskingMediaPeriod createPeriod(MediaSource.MediaPeriodId mediaPeriodId, Allocator allocator, long j) {
         MaskingMediaPeriod maskingMediaPeriod = new MaskingMediaPeriod(mediaPeriodId, allocator, j);
         maskingMediaPeriod.setMediaSource(this.mediaSource);
@@ -80,7 +77,7 @@ public final class MaskingMediaSource extends WrappingMediaSource {
         return maskingMediaPeriod;
     }
 
-    @Override // androidx.media3.exoplayer.source.WrappingMediaSource, androidx.media3.exoplayer.source.MediaSource
+    @Override
     public void releasePeriod(MediaPeriod mediaPeriod) {
         ((MaskingMediaPeriod) mediaPeriod).releasePeriod();
         if (mediaPeriod == this.unpreparedMaskingMediaPeriod) {
@@ -88,100 +85,125 @@ public final class MaskingMediaSource extends WrappingMediaSource {
         }
     }
 
-    @Override // androidx.media3.exoplayer.source.CompositeMediaSource, androidx.media3.exoplayer.source.BaseMediaSource
+    @Override
     public void releaseSourceInternal() {
         this.isPrepared = false;
         this.hasStartedPreparing = false;
         super.releaseSourceInternal();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:22:0x008d  */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x0094  */
-    /* JADX WARN: Removed duplicated region for block: B:32:0x00c0  */
-    /* JADX WARN: Removed duplicated region for block: B:34:? A[RETURN, SYNTHETIC] */
-    @Override // androidx.media3.exoplayer.source.WrappingMediaSource
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    protected void onChildSourceInfoRefreshed(Timeline timeline) {
-        long j;
-        MaskingTimeline createWithRealTimeline;
-        MaskingMediaPeriod maskingMediaPeriod;
-        MediaSource.MediaPeriodId copyWithPeriodUid;
-        MaskingTimeline createWithRealTimeline2;
-        if (this.isPrepared) {
-            this.timeline = this.timeline.cloneWithUpdatedTimeline(timeline);
-            MaskingMediaPeriod maskingMediaPeriod2 = this.unpreparedMaskingMediaPeriod;
-            if (maskingMediaPeriod2 != null) {
-                setPreparePositionOverrideToUnpreparedMaskingPeriod(maskingMediaPeriod2.getPreparePositionOverrideUs());
-            }
-        } else if (timeline.isEmpty()) {
-            if (this.hasRealTimeline) {
-                createWithRealTimeline2 = this.timeline.cloneWithUpdatedTimeline(timeline);
-            } else {
-                createWithRealTimeline2 = MaskingTimeline.createWithRealTimeline(timeline, Timeline.Window.SINGLE_WINDOW_UID, MaskingTimeline.MASKING_EXTERNAL_PERIOD_UID);
-            }
-            this.timeline = createWithRealTimeline2;
-        } else {
-            timeline.getWindow(0, this.window);
-            long defaultPositionUs = this.window.getDefaultPositionUs();
-            Object obj = this.window.uid;
-            MaskingMediaPeriod maskingMediaPeriod3 = this.unpreparedMaskingMediaPeriod;
-            if (maskingMediaPeriod3 != null) {
-                long preparePositionUs = maskingMediaPeriod3.getPreparePositionUs();
-                this.timeline.getPeriodByUid(this.unpreparedMaskingMediaPeriod.id.periodUid, this.period);
-                long positionInWindowUs = this.period.getPositionInWindowUs() + preparePositionUs;
-                if (positionInWindowUs != this.timeline.getWindow(0, this.window).getDefaultPositionUs()) {
-                    j = positionInWindowUs;
-                    Pair<Object, Long> periodPositionUs = timeline.getPeriodPositionUs(this.window, this.period, 0, j);
-                    Object obj2 = periodPositionUs.first;
-                    long longValue = ((Long) periodPositionUs.second).longValue();
-                    if (!this.hasRealTimeline) {
-                        createWithRealTimeline = this.timeline.cloneWithUpdatedTimeline(timeline);
-                    } else {
-                        createWithRealTimeline = MaskingTimeline.createWithRealTimeline(timeline, obj, obj2);
-                    }
-                    this.timeline = createWithRealTimeline;
-                    maskingMediaPeriod = this.unpreparedMaskingMediaPeriod;
-                    if (maskingMediaPeriod != null && setPreparePositionOverrideToUnpreparedMaskingPeriod(longValue)) {
-                        copyWithPeriodUid = maskingMediaPeriod.id.copyWithPeriodUid(getInternalPeriodUid(maskingMediaPeriod.id.periodUid));
-                        this.hasRealTimeline = true;
-                        this.isPrepared = true;
-                        refreshSourceInfo(this.timeline);
-                        if (copyWithPeriodUid != null) {
-                            ((MaskingMediaPeriod) Preconditions.checkNotNull(this.unpreparedMaskingMediaPeriod)).createPeriod(copyWithPeriodUid);
-                            return;
-                        }
-                        return;
-                    }
-                }
-            }
-            j = defaultPositionUs;
-            Pair<Object, Long> periodPositionUs2 = timeline.getPeriodPositionUs(this.window, this.period, 0, j);
-            Object obj22 = periodPositionUs2.first;
-            long longValue2 = ((Long) periodPositionUs2.second).longValue();
-            if (!this.hasRealTimeline) {
-            }
-            this.timeline = createWithRealTimeline;
-            maskingMediaPeriod = this.unpreparedMaskingMediaPeriod;
-            if (maskingMediaPeriod != null) {
-                copyWithPeriodUid = maskingMediaPeriod.id.copyWithPeriodUid(getInternalPeriodUid(maskingMediaPeriod.id.periodUid));
-                this.hasRealTimeline = true;
-                this.isPrepared = true;
-                refreshSourceInfo(this.timeline);
-                if (copyWithPeriodUid != null) {
-                }
-            }
-        }
-        copyWithPeriodUid = null;
-        this.hasRealTimeline = true;
-        this.isPrepared = true;
-        refreshSourceInfo(this.timeline);
-        if (copyWithPeriodUid != null) {
-        }
+    protected void onChildSourceInfoRefreshed(androidx.media3.common.Timeline r15) {
+        /*
+            r14 = this;
+            boolean r0 = r14.isPrepared
+            if (r0 == 0) goto L19
+            androidx.media3.exoplayer.source.MaskingMediaSource$MaskingTimeline r0 = r14.timeline
+            androidx.media3.exoplayer.source.MaskingMediaSource$MaskingTimeline r15 = r0.cloneWithUpdatedTimeline(r15)
+            r14.timeline = r15
+            androidx.media3.exoplayer.source.MaskingMediaPeriod r15 = r14.unpreparedMaskingMediaPeriod
+            if (r15 == 0) goto Lb3
+            long r0 = r15.getPreparePositionOverrideUs()
+            r14.setPreparePositionOverrideToUnpreparedMaskingPeriod(r0)
+            goto Lb3
+        L19:
+            boolean r0 = r15.isEmpty()
+            if (r0 == 0) goto L36
+            boolean r0 = r14.hasRealTimeline
+            if (r0 == 0) goto L2a
+            androidx.media3.exoplayer.source.MaskingMediaSource$MaskingTimeline r0 = r14.timeline
+            androidx.media3.exoplayer.source.MaskingMediaSource$MaskingTimeline r15 = r0.cloneWithUpdatedTimeline(r15)
+            goto L32
+        L2a:
+            java.lang.Object r0 = androidx.media3.common.Timeline.Window.SINGLE_WINDOW_UID
+            java.lang.Object r1 = androidx.media3.exoplayer.source.MaskingMediaSource.MaskingTimeline.MASKING_EXTERNAL_PERIOD_UID
+            androidx.media3.exoplayer.source.MaskingMediaSource$MaskingTimeline r15 = androidx.media3.exoplayer.source.MaskingMediaSource.MaskingTimeline.createWithRealTimeline(r15, r0, r1)
+        L32:
+            r14.timeline = r15
+            goto Lb3
+        L36:
+            androidx.media3.common.Timeline$Window r0 = r14.window
+            r1 = 0
+            r15.getWindow(r1, r0)
+            androidx.media3.common.Timeline$Window r0 = r14.window
+            long r2 = r0.getDefaultPositionUs()
+            androidx.media3.common.Timeline$Window r0 = r14.window
+            java.lang.Object r0 = r0.uid
+            androidx.media3.exoplayer.source.MaskingMediaPeriod r4 = r14.unpreparedMaskingMediaPeriod
+            if (r4 == 0) goto L74
+            long r4 = r4.getPreparePositionUs()
+            androidx.media3.exoplayer.source.MaskingMediaSource$MaskingTimeline r6 = r14.timeline
+            androidx.media3.exoplayer.source.MaskingMediaPeriod r7 = r14.unpreparedMaskingMediaPeriod
+            androidx.media3.exoplayer.source.MediaSource$MediaPeriodId r7 = r7.id
+            java.lang.Object r7 = r7.periodUid
+            androidx.media3.common.Timeline$Period r8 = r14.period
+            r6.getPeriodByUid(r7, r8)
+            androidx.media3.common.Timeline$Period r6 = r14.period
+            long r6 = r6.getPositionInWindowUs()
+            long r6 = r6 + r4
+            androidx.media3.exoplayer.source.MaskingMediaSource$MaskingTimeline r4 = r14.timeline
+            androidx.media3.common.Timeline$Window r5 = r14.window
+            androidx.media3.common.Timeline$Window r1 = r4.getWindow(r1, r5)
+            long r4 = r1.getDefaultPositionUs()
+            int r1 = (r6 > r4 ? 1 : (r6 == r4 ? 0 : -1))
+            if (r1 == 0) goto L74
+            r12 = r6
+            goto L75
+        L74:
+            r12 = r2
+        L75:
+            androidx.media3.common.Timeline$Window r9 = r14.window
+            androidx.media3.common.Timeline$Period r10 = r14.period
+            r11 = 0
+            r8 = r15
+            android.util.Pair r15 = r8.getPeriodPositionUs(r9, r10, r11, r12)
+            java.lang.Object r1 = r15.first
+            java.lang.Object r15 = r15.second
+            java.lang.Long r15 = (java.lang.Long) r15
+            long r2 = r15.longValue()
+            boolean r15 = r14.hasRealTimeline
+            if (r15 == 0) goto L94
+            androidx.media3.exoplayer.source.MaskingMediaSource$MaskingTimeline r15 = r14.timeline
+            androidx.media3.exoplayer.source.MaskingMediaSource$MaskingTimeline r15 = r15.cloneWithUpdatedTimeline(r8)
+            goto L98
+        L94:
+            androidx.media3.exoplayer.source.MaskingMediaSource$MaskingTimeline r15 = androidx.media3.exoplayer.source.MaskingMediaSource.MaskingTimeline.createWithRealTimeline(r8, r0, r1)
+        L98:
+            r14.timeline = r15
+            androidx.media3.exoplayer.source.MaskingMediaPeriod r15 = r14.unpreparedMaskingMediaPeriod
+            if (r15 == 0) goto Lb3
+            boolean r0 = r14.setPreparePositionOverrideToUnpreparedMaskingPeriod(r2)
+            if (r0 == 0) goto Lb3
+            androidx.media3.exoplayer.source.MediaSource$MediaPeriodId r0 = r15.id
+            androidx.media3.exoplayer.source.MediaSource$MediaPeriodId r15 = r15.id
+            java.lang.Object r15 = r15.periodUid
+            java.lang.Object r15 = r14.getInternalPeriodUid(r15)
+            androidx.media3.exoplayer.source.MediaSource$MediaPeriodId r15 = r0.copyWithPeriodUid(r15)
+            goto Lb4
+        Lb3:
+            r15 = 0
+        Lb4:
+            r0 = 1
+            r14.hasRealTimeline = r0
+            r14.isPrepared = r0
+            androidx.media3.exoplayer.source.MaskingMediaSource$MaskingTimeline r0 = r14.timeline
+            r14.refreshSourceInfo(r0)
+            if (r15 == 0) goto Lcb
+            androidx.media3.exoplayer.source.MaskingMediaPeriod r14 = r14.unpreparedMaskingMediaPeriod
+            java.lang.Object r14 = com.google.common.base.Preconditions.checkNotNull(r14)
+            androidx.media3.exoplayer.source.MaskingMediaPeriod r14 = (androidx.media3.exoplayer.source.MaskingMediaPeriod) r14
+            r14.createPeriod(r15)
+        Lcb:
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.exoplayer.source.MaskingMediaSource.onChildSourceInfoRefreshed(androidx.media3.common.Timeline):void");
     }
 
-    @Override // androidx.media3.exoplayer.source.WrappingMediaSource
+    @Override
     protected MediaSource.MediaPeriodId getMediaPeriodIdForChildMediaPeriodId(MediaSource.MediaPeriodId mediaPeriodId) {
         return mediaPeriodId.copyWithPeriodUid(getExternalPeriodUid(mediaPeriodId.periodUid));
     }
@@ -209,9 +231,7 @@ public final class MaskingMediaSource extends WrappingMediaSource {
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class MaskingTimeline extends ForwardingTimeline {
+    private static final class MaskingTimeline extends ForwardingTimeline {
         public static final Object MASKING_EXTERNAL_PERIOD_UID = new Object();
         private final Object replacedInternalPeriodUid;
         private final Object replacedInternalWindowUid;
@@ -234,7 +254,7 @@ public final class MaskingMediaSource extends WrappingMediaSource {
             return new MaskingTimeline(timeline, this.replacedInternalWindowUid, this.replacedInternalPeriodUid);
         }
 
-        @Override // androidx.media3.exoplayer.source.ForwardingTimeline, androidx.media3.common.Timeline
+        @Override
         public Timeline.Window getWindow(int i, Timeline.Window window, long j) {
             this.timeline.getWindow(i, window, j);
             if (Objects.equals(window.uid, this.replacedInternalWindowUid)) {
@@ -243,7 +263,7 @@ public final class MaskingMediaSource extends WrappingMediaSource {
             return window;
         }
 
-        @Override // androidx.media3.exoplayer.source.ForwardingTimeline, androidx.media3.common.Timeline
+        @Override
         public Timeline.Period getPeriod(int i, Timeline.Period period, boolean z) {
             this.timeline.getPeriod(i, period, z);
             if (Objects.equals(period.uid, this.replacedInternalPeriodUid) && z) {
@@ -252,7 +272,7 @@ public final class MaskingMediaSource extends WrappingMediaSource {
             return period;
         }
 
-        @Override // androidx.media3.exoplayer.source.ForwardingTimeline, androidx.media3.common.Timeline
+        @Override
         public int getIndexOfPeriod(Object obj) {
             Object obj2;
             Timeline timeline = this.timeline;
@@ -262,23 +282,22 @@ public final class MaskingMediaSource extends WrappingMediaSource {
             return timeline.getIndexOfPeriod(obj);
         }
 
-        @Override // androidx.media3.exoplayer.source.ForwardingTimeline, androidx.media3.common.Timeline
+        @Override
         public Object getUidOfPeriod(int i) {
             Object uidOfPeriod = this.timeline.getUidOfPeriod(i);
             return Objects.equals(uidOfPeriod, this.replacedInternalPeriodUid) ? MASKING_EXTERNAL_PERIOD_UID : uidOfPeriod;
         }
     }
 
-    /* loaded from: classes3.dex */
     public static final class PlaceholderTimeline extends Timeline {
         private final MediaItem mediaItem;
 
-        @Override // androidx.media3.common.Timeline
+        @Override
         public int getPeriodCount() {
             return 1;
         }
 
-        @Override // androidx.media3.common.Timeline
+        @Override
         public int getWindowCount() {
             return 1;
         }
@@ -287,25 +306,25 @@ public final class MaskingMediaSource extends WrappingMediaSource {
             this.mediaItem = mediaItem;
         }
 
-        @Override // androidx.media3.common.Timeline
+        @Override
         public Timeline.Window getWindow(int i, Timeline.Window window, long j) {
             window.set(Timeline.Window.SINGLE_WINDOW_UID, this.mediaItem, null, C.TIME_UNSET, C.TIME_UNSET, C.TIME_UNSET, false, true, null, 0L, C.TIME_UNSET, 0, 0, 0L);
             window.isPlaceholder = true;
             return window;
         }
 
-        @Override // androidx.media3.common.Timeline
+        @Override
         public Timeline.Period getPeriod(int i, Timeline.Period period, boolean z) {
             period.set(z ? 0 : null, z ? MaskingTimeline.MASKING_EXTERNAL_PERIOD_UID : null, 0, C.TIME_UNSET, 0L, AdPlaybackState.NONE, true);
             return period;
         }
 
-        @Override // androidx.media3.common.Timeline
+        @Override
         public int getIndexOfPeriod(Object obj) {
             return obj == MaskingTimeline.MASKING_EXTERNAL_PERIOD_UID ? 0 : -1;
         }
 
-        @Override // androidx.media3.common.Timeline
+        @Override
         public Object getUidOfPeriod(int i) {
             return MaskingTimeline.MASKING_EXTERNAL_PERIOD_UID;
         }

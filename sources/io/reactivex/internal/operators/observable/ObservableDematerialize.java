@@ -9,7 +9,6 @@ import io.reactivex.functions.Function;
 import io.reactivex.internal.disposables.DisposableHelper;
 import io.reactivex.internal.functions.ObjectHelper;
 import io.reactivex.plugins.RxJavaPlugins;
-/* loaded from: classes5.dex */
 public final class ObservableDematerialize<T, R> extends AbstractObservableWithUpstream<T, R> {
     final Function<? super T, ? extends Notification<R>> selector;
 
@@ -18,12 +17,11 @@ public final class ObservableDematerialize<T, R> extends AbstractObservableWithU
         this.selector = function;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     public void subscribeActual(Observer<? super R> observer) {
         this.source.subscribe(new DematerializeObserver(observer, this.selector));
     }
 
-    /* loaded from: classes5.dex */
     static final class DematerializeObserver<T, R> implements Observer<T>, Disposable {
         boolean done;
         final Observer<? super R> downstream;
@@ -35,7 +33,7 @@ public final class ObservableDematerialize<T, R> extends AbstractObservableWithU
             this.selector = function;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -43,17 +41,17 @@ public final class ObservableDematerialize<T, R> extends AbstractObservableWithU
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.upstream.dispose();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.upstream.isDisposed();
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             if (this.done) {
                 if (t instanceof Notification) {
@@ -84,7 +82,7 @@ public final class ObservableDematerialize<T, R> extends AbstractObservableWithU
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             if (this.done) {
                 RxJavaPlugins.onError(th);
@@ -94,7 +92,7 @@ public final class ObservableDematerialize<T, R> extends AbstractObservableWithU
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;

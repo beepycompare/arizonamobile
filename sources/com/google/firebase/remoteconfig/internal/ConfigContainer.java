@@ -10,7 +10,6 @@ import java.util.Set;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
-/* loaded from: classes5.dex */
 public class ConfigContainer {
     static final String ABT_EXPERIMENTS_KEY = "abt_experiments_key";
     static final String CONFIGS_KEY = "configs_key";
@@ -48,8 +47,7 @@ public class ConfigContainer {
         this.containerJson = jSONObject3;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static ConfigContainer copyOf(JSONObject jSONObject) throws JSONException {
+    static ConfigContainer copyOf(JSONObject jSONObject) throws JSONException {
         JSONObject optJSONObject = jSONObject.optJSONObject(PERSONALIZATION_METADATA_KEY);
         if (optJSONObject == null) {
             optJSONObject = new JSONObject();
@@ -181,7 +179,6 @@ public class ConfigContainer {
         return this.containerJson.hashCode();
     }
 
-    /* loaded from: classes5.dex */
     public static class Builder {
         private JSONArray builderAbtExperiments;
         private JSONObject builderConfigsJson;

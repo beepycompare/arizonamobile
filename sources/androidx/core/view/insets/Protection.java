@@ -5,7 +5,6 @@ import android.graphics.drawable.Drawable;
 import android.view.animation.Interpolator;
 import android.view.animation.PathInterpolator;
 import androidx.core.graphics.Insets;
-/* loaded from: classes2.dex */
 public abstract class Protection {
     private static final long DEFAULT_DURATION_IN = 333;
     private static final long DEFAULT_DURATION_OUT = 166;
@@ -25,16 +24,14 @@ public abstract class Protection {
     private ValueAnimator mUserAlphaAnimator = null;
     private ValueAnimator mUserInsetAmountAnimator = null;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void dispatchColorHint(int i) {
+    void dispatchColorHint(int i) {
     }
 
     int getThickness(int i) {
         return i;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean occupiesCorners() {
+    boolean occupiesCorners() {
         return false;
     }
 
@@ -49,21 +46,18 @@ public abstract class Protection {
         return this.mSide;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Attributes getAttributes() {
+    Attributes getAttributes() {
         return this.mAttributes;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Insets dispatchInsets(Insets insets, Insets insets2, Insets insets3) {
+    Insets dispatchInsets(Insets insets, Insets insets2, Insets insets3) {
         this.mInsets = insets;
         this.mInsetsIgnoringVisibility = insets2;
         this.mAttributes.setMargin(insets3);
         return updateLayout();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Insets updateLayout() {
+    Insets updateLayout() {
         int i;
         Insets insets = Insets.NONE;
         int i2 = this.mSide;
@@ -100,23 +94,19 @@ public abstract class Protection {
         return insets;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Object getController() {
+    Object getController() {
         return this.mController;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setController(Object obj) {
+    void setController(Object obj) {
         this.mController = obj;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setSystemVisible(boolean z) {
+    void setSystemVisible(boolean z) {
         this.mAttributes.setVisible(z);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setSystemAlpha(float f) {
+    void setSystemAlpha(float f) {
         this.mSystemAlpha = f;
         updateAlpha();
     }
@@ -165,8 +155,8 @@ public abstract class Protection {
             ofFloat.setDuration(DEFAULT_DURATION_OUT);
             this.mUserAlphaAnimator.setInterpolator(DEFAULT_INTERPOLATOR_FADE_OUT);
         }
-        this.mUserAlphaAnimator.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: androidx.core.view.insets.Protection$$ExternalSyntheticLambda1
-            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+        this.mUserAlphaAnimator.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+            @Override
             public final void onAnimationUpdate(ValueAnimator valueAnimator) {
                 Protection.this.m8709lambda$animateAlpha$0$androidxcoreviewinsetsProtection(valueAnimator);
             }
@@ -174,14 +164,11 @@ public abstract class Protection {
         this.mUserAlphaAnimator.start();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$animateAlpha$0$androidx-core-view-insets-Protection  reason: not valid java name */
-    public /* synthetic */ void m8709lambda$animateAlpha$0$androidxcoreviewinsetsProtection(ValueAnimator valueAnimator) {
+    void m8709lambda$animateAlpha$0$androidxcoreviewinsetsProtection(ValueAnimator valueAnimator) {
         setAlphaInternal(((Float) valueAnimator.getAnimatedValue()).floatValue());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setSystemInsetAmount(float f) {
+    void setSystemInsetAmount(float f) {
         this.mSystemInsetAmount = f;
         updateInsetAmount();
     }
@@ -245,8 +232,8 @@ public abstract class Protection {
             ofFloat.setDuration(DEFAULT_DURATION_OUT);
             this.mUserInsetAmountAnimator.setInterpolator(DEFAULT_INTERPOLATOR_MOVE_OUT);
         }
-        this.mUserInsetAmountAnimator.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: androidx.core.view.insets.Protection$$ExternalSyntheticLambda0
-            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+        this.mUserInsetAmountAnimator.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+            @Override
             public final void onAnimationUpdate(ValueAnimator valueAnimator) {
                 Protection.this.m8710x124db077(valueAnimator);
             }
@@ -254,20 +241,15 @@ public abstract class Protection {
         this.mUserInsetAmountAnimator.start();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$animateInsetsAmount$1$androidx-core-view-insets-Protection  reason: not valid java name */
-    public /* synthetic */ void m8710x124db077(ValueAnimator valueAnimator) {
+    void m8710x124db077(ValueAnimator valueAnimator) {
         setAlphaInternal(((Float) valueAnimator.getAnimatedValue()).floatValue());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setDrawable(Drawable drawable) {
+    void setDrawable(Drawable drawable) {
         this.mAttributes.setDrawable(drawable);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class Attributes {
+    static class Attributes {
         private static final int UNSPECIFIED = -1;
         private Callback mCallback;
         private int mWidth = -1;
@@ -279,9 +261,7 @@ public abstract class Protection {
         private float mTranslationY = 0.0f;
         private float mAlpha = 1.0f;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* loaded from: classes2.dex */
-        public interface Callback {
+        interface Callback {
             default void onAlphaChanged(float f) {
             }
 
@@ -310,47 +290,38 @@ public abstract class Protection {
         Attributes() {
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public int getWidth() {
+        int getWidth() {
             return this.mWidth;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public int getHeight() {
+        int getHeight() {
             return this.mHeight;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public Insets getMargin() {
+        Insets getMargin() {
             return this.mMargin;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public boolean isVisible() {
+        boolean isVisible() {
             return this.mVisible;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public Drawable getDrawable() {
+        Drawable getDrawable() {
             return this.mDrawable;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public float getTranslationX() {
+        float getTranslationX() {
             return this.mTranslationX;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public float getTranslationY() {
+        float getTranslationY() {
             return this.mTranslationY;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public float getAlpha() {
+        float getAlpha() {
             return this.mAlpha;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setWidth(int i) {
             if (this.mWidth != i) {
                 this.mWidth = i;
@@ -361,7 +332,6 @@ public abstract class Protection {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setHeight(int i) {
             if (this.mHeight != i) {
                 this.mHeight = i;
@@ -372,7 +342,6 @@ public abstract class Protection {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setMargin(Insets insets) {
             if (this.mMargin.equals(insets)) {
                 return;
@@ -384,7 +353,6 @@ public abstract class Protection {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setVisible(boolean z) {
             if (this.mVisible != z) {
                 this.mVisible = z;
@@ -395,7 +363,6 @@ public abstract class Protection {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setDrawable(Drawable drawable) {
             this.mDrawable = drawable;
             Callback callback = this.mCallback;
@@ -404,7 +371,6 @@ public abstract class Protection {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setTranslationX(float f) {
             if (this.mTranslationX != f) {
                 this.mTranslationX = f;
@@ -415,7 +381,6 @@ public abstract class Protection {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setTranslationY(float f) {
             if (this.mTranslationY != f) {
                 this.mTranslationY = f;
@@ -426,7 +391,6 @@ public abstract class Protection {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setAlpha(float f) {
             if (this.mAlpha != f) {
                 this.mAlpha = f;
@@ -437,8 +401,7 @@ public abstract class Protection {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public void setCallback(Callback callback) {
+        void setCallback(Callback callback) {
             if (this.mCallback != null && callback != null) {
                 throw new IllegalStateException("Trying to overwrite the existing callback. Did you send one protection to multiple ProtectionLayouts?");
             }

@@ -2,7 +2,6 @@ package kotlin.jvm.internal;
 
 import kotlin.reflect.KCallable;
 import kotlin.reflect.KFunction;
-/* loaded from: classes5.dex */
 public class FunctionReference extends CallableReference implements FunctionBase, KFunction {
     private final int arity;
 
@@ -19,43 +18,42 @@ public class FunctionReference extends CallableReference implements FunctionBase
         this.arity = i;
     }
 
-    @Override // kotlin.jvm.internal.FunctionBase
+    @Override
     public int getArity() {
         return this.arity;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // kotlin.jvm.internal.CallableReference
+    @Override
     public KFunction getReflected() {
         return (KFunction) super.getReflected();
     }
 
-    @Override // kotlin.jvm.internal.CallableReference
+    @Override
     protected KCallable computeReflected() {
         return Reflection.function(this);
     }
 
-    @Override // kotlin.reflect.KFunction
+    @Override
     public boolean isInline() {
         return getReflected().isInline();
     }
 
-    @Override // kotlin.reflect.KFunction
+    @Override
     public boolean isExternal() {
         return getReflected().isExternal();
     }
 
-    @Override // kotlin.reflect.KFunction
+    @Override
     public boolean isOperator() {
         return getReflected().isOperator();
     }
 
-    @Override // kotlin.reflect.KFunction
+    @Override
     public boolean isInfix() {
         return getReflected().isInfix();
     }
 
-    @Override // kotlin.jvm.internal.CallableReference, kotlin.reflect.KCallable
+    @Override
     public boolean isSuspend() {
         return getReflected().isSuspend();
     }

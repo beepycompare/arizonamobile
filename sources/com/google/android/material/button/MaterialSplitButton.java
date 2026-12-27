@@ -10,7 +10,6 @@ import androidx.core.view.ViewCompat;
 import com.google.android.material.R;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.theme.overlay.MaterialThemeOverlay;
-/* loaded from: classes4.dex */
 public class MaterialSplitButton extends MaterialButtonGroup {
     private static final int DEF_STYLE_RES = R.style.Widget_Material3_MaterialSplitButton;
     private static final int REQUIRED_BUTTON_COUNT = 2;
@@ -27,7 +26,7 @@ public class MaterialSplitButton extends MaterialButtonGroup {
         super(MaterialThemeOverlay.wrap(context, attributeSet, i, DEF_STYLE_RES), attributeSet, i);
     }
 
-    @Override // com.google.android.material.button.MaterialButtonGroup, android.view.ViewGroup
+    @Override
     public void addView(View view, int i, ViewGroup.LayoutParams layoutParams) {
         int i2;
         if (!(view instanceof MaterialButton)) {
@@ -48,18 +47,16 @@ public class MaterialSplitButton extends MaterialButtonGroup {
                 i2 = R.string.mtrl_button_collapsed_content_description;
             }
             ViewCompat.setStateDescription(materialButton, resources.getString(i2));
-            materialButton.addOnCheckedChangeListener(new MaterialButton.OnCheckedChangeListener() { // from class: com.google.android.material.button.MaterialSplitButton$$ExternalSyntheticLambda0
-                @Override // com.google.android.material.button.MaterialButton.OnCheckedChangeListener
+            materialButton.addOnCheckedChangeListener(new MaterialButton.OnCheckedChangeListener() {
+                @Override
                 public final void onCheckedChanged(MaterialButton materialButton2, boolean z) {
-                    MaterialSplitButton.this.m9583xf376ee79(materialButton, materialButton2, z);
+                    MaterialSplitButton.this.m9584xf376ee79(materialButton, materialButton2, z);
                 }
             });
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$addView$0$com-google-android-material-button-MaterialSplitButton  reason: not valid java name */
-    public /* synthetic */ void m9583xf376ee79(MaterialButton materialButton, MaterialButton materialButton2, boolean z) {
+    void m9584xf376ee79(MaterialButton materialButton, MaterialButton materialButton2, boolean z) {
         int i;
         Resources resources = getResources();
         if (z) {

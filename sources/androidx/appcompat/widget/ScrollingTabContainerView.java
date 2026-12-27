@@ -28,7 +28,6 @@ import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.view.ActionBarPolicy;
 import androidx.appcompat.widget.LinearLayoutCompat;
 import com.google.android.material.navigation.NavigationBarView;
-/* loaded from: classes.dex */
 public class ScrollingTabContainerView extends HorizontalScrollView implements AdapterView.OnItemSelectedListener {
     private static final int FADE_DURATION = 200;
     private static final String TAG = "ScrollingTabContainerView";
@@ -45,7 +44,7 @@ public class ScrollingTabContainerView extends HorizontalScrollView implements A
     protected final VisibilityAnimListener mVisAnimListener;
     protected ViewPropertyAnimator mVisibilityAnim;
 
-    @Override // android.widget.AdapterView.OnItemSelectedListener
+    @Override
     public void onNothingSelected(AdapterView<?> adapterView) {
     }
 
@@ -61,7 +60,7 @@ public class ScrollingTabContainerView extends HorizontalScrollView implements A
         addView(createTabLayout, new ViewGroup.LayoutParams(-2, -1));
     }
 
-    @Override // android.widget.HorizontalScrollView, android.widget.FrameLayout, android.view.View
+    @Override
     public void onMeasure(int i, int i2) {
         int mode = View.MeasureSpec.getMode(i);
         boolean z = mode == 1073741824;
@@ -176,7 +175,7 @@ public class ScrollingTabContainerView extends HorizontalScrollView implements A
         return appCompatSpinner;
     }
 
-    @Override // android.view.View
+    @Override
     protected void onConfigurationChanged(Configuration configuration) {
         super.onConfigurationChanged(configuration);
         ActionBarPolicy actionBarPolicy = ActionBarPolicy.get(getContext());
@@ -213,8 +212,8 @@ public class ScrollingTabContainerView extends HorizontalScrollView implements A
         if (runnable != null) {
             removeCallbacks(runnable);
         }
-        Runnable runnable2 = new Runnable() { // from class: androidx.appcompat.widget.ScrollingTabContainerView.1
-            @Override // java.lang.Runnable
+        Runnable runnable2 = new Runnable() {
+            @Override
             public void run() {
                 ScrollingTabContainerView.this.smoothScrollTo(childAt.getLeft() - ((ScrollingTabContainerView.this.getWidth() - childAt.getWidth()) / 2), 0);
                 ScrollingTabContainerView.this.mTabSelector = null;
@@ -224,7 +223,7 @@ public class ScrollingTabContainerView extends HorizontalScrollView implements A
         post(runnable2);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     public void onAttachedToWindow() {
         super.onAttachedToWindow();
         Runnable runnable = this.mTabSelector;
@@ -233,7 +232,7 @@ public class ScrollingTabContainerView extends HorizontalScrollView implements A
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     public void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         Runnable runnable = this.mTabSelector;
@@ -320,14 +319,12 @@ public class ScrollingTabContainerView extends HorizontalScrollView implements A
         }
     }
 
-    @Override // android.widget.AdapterView.OnItemSelectedListener
+    @Override
     public void onItemSelected(AdapterView<?> adapterView, View view, int i, long j) {
         ((TabView) view).getTab().select();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes.dex */
-    public class TabView extends LinearLayout {
+    private class TabView extends LinearLayout {
         private static final String ACCESSIBILITY_CLASS_NAME = "androidx.appcompat.app.ActionBar$Tab";
         private final int[] BG_ATTRS;
         private View mCustomView;
@@ -356,7 +353,7 @@ public class ScrollingTabContainerView extends HorizontalScrollView implements A
             update();
         }
 
-        @Override // android.view.View
+        @Override
         public void setSelected(boolean z) {
             boolean z2 = isSelected() != z;
             super.setSelected(z);
@@ -365,19 +362,19 @@ public class ScrollingTabContainerView extends HorizontalScrollView implements A
             }
         }
 
-        @Override // android.view.View
+        @Override
         public void onInitializeAccessibilityEvent(AccessibilityEvent accessibilityEvent) {
             super.onInitializeAccessibilityEvent(accessibilityEvent);
             accessibilityEvent.setClassName(ACCESSIBILITY_CLASS_NAME);
         }
 
-        @Override // android.view.View
+        @Override
         public void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
             super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
             accessibilityNodeInfo.setClassName(ACCESSIBILITY_CLASS_NAME);
         }
 
-        @Override // android.widget.LinearLayout, android.view.View
+        @Override
         public void onMeasure(int i, int i2) {
             super.onMeasure(i, i2);
             if (ScrollingTabContainerView.this.mMaxTabWidth <= 0 || getMeasuredWidth() <= ScrollingTabContainerView.this.mMaxTabWidth) {
@@ -463,10 +460,8 @@ public class ScrollingTabContainerView extends HorizontalScrollView implements A
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes.dex */
-    public class TabAdapter extends BaseAdapter {
-        @Override // android.widget.Adapter
+    private class TabAdapter extends BaseAdapter {
+        @Override
         public long getItemId(int i) {
             return i;
         }
@@ -474,17 +469,17 @@ public class ScrollingTabContainerView extends HorizontalScrollView implements A
         TabAdapter() {
         }
 
-        @Override // android.widget.Adapter
+        @Override
         public int getCount() {
             return ScrollingTabContainerView.this.mTabLayout.getChildCount();
         }
 
-        @Override // android.widget.Adapter
+        @Override
         public Object getItem(int i) {
             return ((TabView) ScrollingTabContainerView.this.mTabLayout.getChildAt(i)).getTab();
         }
 
-        @Override // android.widget.Adapter
+        @Override
         public View getView(int i, View view, ViewGroup viewGroup) {
             if (view == null) {
                 return ScrollingTabContainerView.this.createTabView((ActionBar.Tab) getItem(i), true);
@@ -494,13 +489,11 @@ public class ScrollingTabContainerView extends HorizontalScrollView implements A
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes.dex */
-    public class TabClickListener implements View.OnClickListener {
+    private class TabClickListener implements View.OnClickListener {
         TabClickListener() {
         }
 
-        @Override // android.view.View.OnClickListener
+        @Override
         public void onClick(View view) {
             ((TabView) view).getTab().select();
             int childCount = ScrollingTabContainerView.this.mTabLayout.getChildCount();
@@ -511,7 +504,6 @@ public class ScrollingTabContainerView extends HorizontalScrollView implements A
         }
     }
 
-    /* loaded from: classes.dex */
     protected class VisibilityAnimListener extends AnimatorListenerAdapter {
         private boolean mCanceled = false;
         private int mFinalVisibility;
@@ -525,13 +517,13 @@ public class ScrollingTabContainerView extends HorizontalScrollView implements A
             return this;
         }
 
-        @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        @Override
         public void onAnimationStart(Animator animator) {
             ScrollingTabContainerView.this.setVisibility(0);
             this.mCanceled = false;
         }
 
-        @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        @Override
         public void onAnimationEnd(Animator animator) {
             if (this.mCanceled) {
                 return;
@@ -540,7 +532,7 @@ public class ScrollingTabContainerView extends HorizontalScrollView implements A
             ScrollingTabContainerView.this.setVisibility(this.mFinalVisibility);
         }
 
-        @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        @Override
         public void onAnimationCancel(Animator animator) {
             this.mCanceled = true;
         }

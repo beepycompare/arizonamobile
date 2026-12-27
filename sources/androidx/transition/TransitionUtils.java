@@ -13,7 +13,6 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import androidx.core.view.ViewCompat;
-/* loaded from: classes3.dex */
 class TransitionUtils {
     private static final boolean HAS_PICTURE_BITMAP;
     private static final int MAX_IMAGE_SIZE = 1048576;
@@ -22,8 +21,7 @@ class TransitionUtils {
         HAS_PICTURE_BITMAP = Build.VERSION.SDK_INT >= 28;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static View copyViewImage(ViewGroup viewGroup, View view, View view2) {
+    static View copyViewImage(ViewGroup viewGroup, View view, View view2) {
         Matrix matrix = new Matrix();
         matrix.setTranslate(-view2.getScrollX(), -view2.getScrollY());
         ViewUtils.transformMatrixToGlobal(view, matrix);
@@ -90,8 +88,7 @@ class TransitionUtils {
         return bitmap;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static Animator mergeAnimators(Animator animator, Animator animator2) {
+    static Animator mergeAnimators(Animator animator, Animator animator2) {
         if (animator == null) {
             return animator2;
         }
@@ -103,13 +100,15 @@ class TransitionUtils {
         return animatorSet;
     }
 
-    /* loaded from: classes3.dex */
     static class MatrixEvaluator implements TypeEvaluator<Matrix> {
         final float[] mTempStartValues = new float[9];
         final float[] mTempEndValues = new float[9];
         final Matrix mTempMatrix = new Matrix();
 
-        @Override // android.animation.TypeEvaluator
+        MatrixEvaluator() {
+        }
+
+        @Override
         public Matrix evaluate(float f, Matrix matrix, Matrix matrix2) {
             matrix.getValues(this.mTempStartValues);
             matrix2.getValues(this.mTempEndValues);
@@ -127,9 +126,7 @@ class TransitionUtils {
     private TransitionUtils() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes3.dex */
-    public static class Api28Impl {
+    static class Api28Impl {
         private Api28Impl() {
         }
 

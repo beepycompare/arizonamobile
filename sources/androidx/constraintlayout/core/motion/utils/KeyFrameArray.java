@@ -3,10 +3,8 @@ package androidx.constraintlayout.core.motion.utils;
 import androidx.constraintlayout.core.motion.CustomAttribute;
 import androidx.constraintlayout.core.motion.CustomVariable;
 import java.util.Arrays;
-/* loaded from: classes2.dex */
 public class KeyFrameArray {
 
-    /* loaded from: classes2.dex */
     public static class CustomArray {
         private static final int EMPTY = 999;
         int mCount;
@@ -83,7 +81,6 @@ public class KeyFrameArray {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static class CustomVar {
         private static final int EMPTY = 999;
         int mCount;
@@ -160,15 +157,13 @@ public class KeyFrameArray {
         }
     }
 
-    /* loaded from: classes2.dex */
     static class FloatArray {
         private static final int EMPTY = 999;
         int mCount;
         int[] mKeys = new int[101];
         float[][] mValues = new float[101];
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public FloatArray() {
+        FloatArray() {
             clear();
         }
 

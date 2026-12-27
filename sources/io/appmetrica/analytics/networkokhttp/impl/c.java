@@ -22,16 +22,13 @@ import okhttp3.MediaType;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.RequestBody;
-/* loaded from: classes5.dex */
 public final class c extends Call {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final OkHttpClient f1385a;
+    public final OkHttpClient f1384a;
     public final Request b;
     public final NetworkClientSettings c;
 
     public c(OkHttpClient okHttpClient, Request request, NetworkClientSettings networkClientSettings) {
-        this.f1385a = okHttpClient;
+        this.f1384a = okHttpClient;
         this.b = request;
         this.c = networkClientSettings;
     }
@@ -40,15 +37,15 @@ public final class c extends Call {
         return dVar;
     }
 
-    @Override // io.appmetrica.analytics.networkapi.Call
+    @Override
     public final Response execute() {
         NetworkCallMetrics networkCallMetrics;
         NetworkCallMetrics networkCallMetrics2 = null;
         final d dVar = Intrinsics.areEqual(this.c.getCollectMetrics(), Boolean.TRUE) ? new d(new SystemTimeProvider()) : null;
-        OkHttpClient okHttpClient = this.f1385a;
+        OkHttpClient okHttpClient = this.f1384a;
         if (dVar != null) {
-            okHttpClient = okHttpClient.newBuilder().eventListenerFactory(new EventListener.Factory() { // from class: io.appmetrica.analytics.networkokhttp.impl.c$$ExternalSyntheticLambda0
-                @Override // okhttp3.EventListener.Factory
+            okHttpClient = okHttpClient.newBuilder().eventListenerFactory(new EventListener.Factory() {
+                @Override
                 public final EventListener create(okhttp3.Call call) {
                     return c.a(d.this, call);
                 }
@@ -95,7 +92,7 @@ public final class c extends Call {
 
     public static okhttp3.Request a(Request request) {
         Request.Builder url = new Request.Builder().url(request.getUrl());
-        switch (a.f1383a[request.getMethod().ordinal()]) {
+        switch (a.f1382a[request.getMethod().ordinal()]) {
             case 1:
                 url.get();
                 break;

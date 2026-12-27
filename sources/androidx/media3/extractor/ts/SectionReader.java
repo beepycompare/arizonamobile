@@ -5,7 +5,6 @@ import androidx.media3.common.util.TimestampAdjuster;
 import androidx.media3.common.util.Util;
 import androidx.media3.extractor.ExtractorOutput;
 import androidx.media3.extractor.ts.TsPayloadReader;
-/* loaded from: classes3.dex */
 public final class SectionReader implements TsPayloadReader {
     private static final int DEFAULT_SECTION_BUFFER_LENGTH = 32;
     private static final int MAX_SECTION_LENGTH = 4098;
@@ -21,18 +20,18 @@ public final class SectionReader implements TsPayloadReader {
         this.reader = sectionPayloadReader;
     }
 
-    @Override // androidx.media3.extractor.ts.TsPayloadReader
+    @Override
     public void init(TimestampAdjuster timestampAdjuster, ExtractorOutput extractorOutput, TsPayloadReader.TrackIdGenerator trackIdGenerator) {
         this.reader.init(timestampAdjuster, extractorOutput, trackIdGenerator);
         this.waitingForPayloadStart = true;
     }
 
-    @Override // androidx.media3.extractor.ts.TsPayloadReader
+    @Override
     public void seek() {
         this.waitingForPayloadStart = true;
     }
 
-    @Override // androidx.media3.extractor.ts.TsPayloadReader
+    @Override
     public void consume(ParsableByteArray parsableByteArray, int i) {
         boolean z = (i & 1) != 0;
         int position = z ? parsableByteArray.getPosition() + parsableByteArray.readUnsignedByte() : -1;

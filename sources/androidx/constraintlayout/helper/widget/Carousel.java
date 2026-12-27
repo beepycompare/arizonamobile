@@ -12,7 +12,6 @@ import androidx.constraintlayout.widget.ConstraintSet;
 import androidx.constraintlayout.widget.R;
 import java.util.ArrayList;
 import java.util.Iterator;
-/* loaded from: classes2.dex */
 public class Carousel extends MotionHelper {
     private static final boolean DEBUG = false;
     private static final String TAG = "Carousel";
@@ -39,7 +38,6 @@ public class Carousel extends MotionHelper {
     Runnable mUpdateRunnable;
     private float mVelocityThreshold;
 
-    /* loaded from: classes2.dex */
     public interface Adapter {
         int count();
 
@@ -68,8 +66,8 @@ public class Carousel extends MotionHelper {
         this.mTargetIndex = -1;
         this.mAnimateTargetDelay = 200;
         this.mLastStartId = -1;
-        this.mUpdateRunnable = new Runnable() { // from class: androidx.constraintlayout.helper.widget.Carousel.1
-            @Override // java.lang.Runnable
+        this.mUpdateRunnable = new Runnable() {
+            @Override
             public void run() {
                 Carousel.this.mMotionLayout.setProgress(0.0f);
                 Carousel.this.updateItems();
@@ -81,8 +79,8 @@ public class Carousel extends MotionHelper {
                 final float f = velocity * Carousel.this.mDampening;
                 if (Carousel.this.mIndex != 0 || Carousel.this.mPreviousIndex <= Carousel.this.mIndex) {
                     if (Carousel.this.mIndex != Carousel.this.mAdapter.count() - 1 || Carousel.this.mPreviousIndex >= Carousel.this.mIndex) {
-                        Carousel.this.mMotionLayout.post(new Runnable() { // from class: androidx.constraintlayout.helper.widget.Carousel.1.1
-                            @Override // java.lang.Runnable
+                        Carousel.this.mMotionLayout.post(new Runnable() {
+                            @Override
                             public void run() {
                                 Carousel.this.mMotionLayout.touchAnimateTo(5, 1.0f, f);
                             }
@@ -113,8 +111,8 @@ public class Carousel extends MotionHelper {
         this.mTargetIndex = -1;
         this.mAnimateTargetDelay = 200;
         this.mLastStartId = -1;
-        this.mUpdateRunnable = new Runnable() { // from class: androidx.constraintlayout.helper.widget.Carousel.1
-            @Override // java.lang.Runnable
+        this.mUpdateRunnable = new Runnable() {
+            @Override
             public void run() {
                 Carousel.this.mMotionLayout.setProgress(0.0f);
                 Carousel.this.updateItems();
@@ -126,8 +124,8 @@ public class Carousel extends MotionHelper {
                 final float f = velocity * Carousel.this.mDampening;
                 if (Carousel.this.mIndex != 0 || Carousel.this.mPreviousIndex <= Carousel.this.mIndex) {
                     if (Carousel.this.mIndex != Carousel.this.mAdapter.count() - 1 || Carousel.this.mPreviousIndex >= Carousel.this.mIndex) {
-                        Carousel.this.mMotionLayout.post(new Runnable() { // from class: androidx.constraintlayout.helper.widget.Carousel.1.1
-                            @Override // java.lang.Runnable
+                        Carousel.this.mMotionLayout.post(new Runnable() {
+                            @Override
                             public void run() {
                                 Carousel.this.mMotionLayout.touchAnimateTo(5, 1.0f, f);
                             }
@@ -159,8 +157,8 @@ public class Carousel extends MotionHelper {
         this.mTargetIndex = -1;
         this.mAnimateTargetDelay = 200;
         this.mLastStartId = -1;
-        this.mUpdateRunnable = new Runnable() { // from class: androidx.constraintlayout.helper.widget.Carousel.1
-            @Override // java.lang.Runnable
+        this.mUpdateRunnable = new Runnable() {
+            @Override
             public void run() {
                 Carousel.this.mMotionLayout.setProgress(0.0f);
                 Carousel.this.updateItems();
@@ -172,8 +170,8 @@ public class Carousel extends MotionHelper {
                 final float f = velocity * Carousel.this.mDampening;
                 if (Carousel.this.mIndex != 0 || Carousel.this.mPreviousIndex <= Carousel.this.mIndex) {
                     if (Carousel.this.mIndex != Carousel.this.mAdapter.count() - 1 || Carousel.this.mPreviousIndex >= Carousel.this.mIndex) {
-                        Carousel.this.mMotionLayout.post(new Runnable() { // from class: androidx.constraintlayout.helper.widget.Carousel.1.1
-                            @Override // java.lang.Runnable
+                        Carousel.this.mMotionLayout.post(new Runnable() {
+                            @Override
                             public void run() {
                                 Carousel.this.mMotionLayout.touchAnimateTo(5, 1.0f, f);
                             }
@@ -274,12 +272,12 @@ public class Carousel extends MotionHelper {
         updateItems();
     }
 
-    @Override // androidx.constraintlayout.motion.widget.MotionHelper, androidx.constraintlayout.motion.widget.MotionLayout.TransitionListener
+    @Override
     public void onTransitionChange(MotionLayout motionLayout, int i, int i2, float f) {
         this.mLastStartId = i;
     }
 
-    @Override // androidx.constraintlayout.motion.widget.MotionHelper, androidx.constraintlayout.motion.widget.MotionLayout.TransitionListener
+    @Override
     public void onTransitionCompleted(MotionLayout motionLayout, int i) {
         int i2 = this.mIndex;
         this.mPreviousIndex = i2;
@@ -327,15 +325,14 @@ public class Carousel extends MotionHelper {
         return true;
     }
 
-    @Override // android.view.View
+    @Override
     protected void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         this.mList.clear();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.constraintlayout.widget.ConstraintHelper, android.view.View
-    public void onAttachedToWindow() {
+    @Override
+    protected void onAttachedToWindow() {
         super.onAttachedToWindow();
         if (getParent() instanceof MotionLayout) {
             MotionLayout motionLayout = (MotionLayout) getParent();
@@ -386,7 +383,6 @@ public class Carousel extends MotionHelper {
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void updateItems() {
         Adapter adapter = this.mAdapter;
         if (adapter == null || this.mMotionLayout == null || adapter.count() == 0) {
@@ -439,8 +435,8 @@ public class Carousel extends MotionHelper {
         }
         int i5 = this.mTargetIndex;
         if (i5 != -1 && i5 != this.mIndex) {
-            this.mMotionLayout.post(new Runnable() { // from class: androidx.constraintlayout.helper.widget.Carousel$$ExternalSyntheticLambda0
-                @Override // java.lang.Runnable
+            this.mMotionLayout.post(new Runnable() {
+                @Override
                 public final void run() {
                     Carousel.this.m8642xc943cdea();
                 }
@@ -472,9 +468,7 @@ public class Carousel extends MotionHelper {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$updateItems$0$androidx-constraintlayout-helper-widget-Carousel  reason: not valid java name */
-    public /* synthetic */ void m8642xc943cdea() {
+    void m8642xc943cdea() {
         this.mMotionLayout.setTransitionDuration(this.mAnimateTargetDelay);
         int i = this.mTargetIndex;
         int i2 = this.mIndex;

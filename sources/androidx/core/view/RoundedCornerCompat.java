@@ -5,7 +5,6 @@ import android.view.RoundedCorner;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* loaded from: classes2.dex */
 public final class RoundedCornerCompat {
     public static final int POSITION_BOTTOM_LEFT = 3;
     public static final int POSITION_BOTTOM_RIGHT = 2;
@@ -16,7 +15,6 @@ public final class RoundedCornerCompat {
     private final int mRadius;
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes2.dex */
     public @interface Position {
     }
 
@@ -47,16 +45,14 @@ public final class RoundedCornerCompat {
         return 0;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static RoundedCornerCompat toRoundedCornerCompat(RoundedCorner roundedCorner) {
+    static RoundedCornerCompat toRoundedCornerCompat(RoundedCorner roundedCorner) {
         if (roundedCorner != null) {
             return new RoundedCornerCompat(toCompatPosition(roundedCorner.getPosition()), roundedCorner.getRadius(), roundedCorner.getCenter());
         }
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int toPlatformPosition(int i) {
+    static int toPlatformPosition(int i) {
         if (i != 0) {
             int i2 = 1;
             if (i != 1) {
@@ -73,8 +69,7 @@ public final class RoundedCornerCompat {
         return 0;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static RoundedCorner toPlatformRoundedCorner(RoundedCornerCompat roundedCornerCompat) {
+    static RoundedCorner toPlatformRoundedCorner(RoundedCornerCompat roundedCornerCompat) {
         if (roundedCornerCompat != null) {
             return new RoundedCorner(toPlatformPosition(roundedCornerCompat.getPosition()), roundedCornerCompat.getRadius(), roundedCornerCompat.getCenterX(), roundedCornerCompat.getCenterY());
         }

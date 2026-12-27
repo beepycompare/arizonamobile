@@ -6,11 +6,8 @@ import java.util.List;
 import kotlin.Metadata;
 import kotlin.collections.CollectionsKt;
 import kotlin.jvm.internal.DefaultConstructorMarker;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: RoundedPolygon.kt */
 @Metadata(d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u000e\n\u0002\u0010\u0007\n\u0002\b\u0011\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0014\b\u0002\u0018\u00002\u00020\u0001B7\u0012\n\u0010\u0002\u001a\u00060\u0003j\u0002`\u0004\u0012\n\u0010\u0005\u001a\u00060\u0003j\u0002`\u0004\u0012\n\u0010\u0006\u001a\u00060\u0003j\u0002`\u0004\u0012\n\b\u0002\u0010\u0007\u001a\u0004\u0018\u00010\b¢\u0006\u0004\b\t\u0010\nJ \u0010(\u001a\b\u0012\u0004\u0012\u00020*0)2\u0006\u0010+\u001a\u00020\u00172\b\b\u0002\u0010,\u001a\u00020\u0017H\u0007J\u0010\u0010-\u001a\u00020\u00172\u0006\u0010.\u001a\u00020\u0017H\u0002Jc\u0010/\u001a\u00020*2\u0006\u00100\u001a\u00020\u00172\u0006\u00101\u001a\u00020\u00172\n\u00102\u001a\u00060\u0003j\u0002`\u00042\n\u00103\u001a\u00060\u0003j\u0002`\u00042\n\u00104\u001a\u00060\u0003j\u0002`\u00042\n\u00105\u001a\u00060\u0003j\u0002`\u00042\n\u00106\u001a\u00060\u0003j\u0002`\u00042\u0006\u00107\u001a\u00020\u0017H\u0002¢\u0006\u0004\b8\u00109JG\u0010:\u001a\n\u0018\u00010\u0003j\u0004\u0018\u0001`\u00042\n\u0010\u0002\u001a\u00060\u0003j\u0002`\u00042\n\u0010;\u001a\u00060\u0003j\u0002`\u00042\n\u0010\u0005\u001a\u00060\u0003j\u0002`\u00042\n\u0010\u0012\u001a\u00060\u0003j\u0002`\u0004H\u0002¢\u0006\u0004\b<\u0010=R\u0017\u0010\u0002\u001a\u00060\u0003j\u0002`\u0004¢\u0006\n\n\u0002\u0010\r\u001a\u0004\b\u000b\u0010\fR\u0017\u0010\u0005\u001a\u00060\u0003j\u0002`\u0004¢\u0006\n\n\u0002\u0010\r\u001a\u0004\b\u000e\u0010\fR\u0017\u0010\u0006\u001a\u00060\u0003j\u0002`\u0004¢\u0006\n\n\u0002\u0010\r\u001a\u0004\b\u000f\u0010\fR\u0013\u0010\u0007\u001a\u0004\u0018\u00010\b¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u0011R\u0017\u0010\u0012\u001a\u00060\u0003j\u0002`\u0004¢\u0006\n\n\u0002\u0010\r\u001a\u0004\b\u0013\u0010\fR\u0017\u0010\u0014\u001a\u00060\u0003j\u0002`\u0004¢\u0006\n\n\u0002\u0010\r\u001a\u0004\b\u0015\u0010\fR\u0011\u0010\u0016\u001a\u00020\u0017¢\u0006\b\n\u0000\u001a\u0004\b\u0018\u0010\u0019R\u0011\u0010\u001a\u001a\u00020\u0017¢\u0006\b\n\u0000\u001a\u0004\b\u001b\u0010\u0019R\u0011\u0010\u001c\u001a\u00020\u0017¢\u0006\b\n\u0000\u001a\u0004\b\u001d\u0010\u0019R\u0011\u0010\u001e\u001a\u00020\u0017¢\u0006\b\n\u0000\u001a\u0004\b\u001f\u0010\u0019R\u0011\u0010 \u001a\u00020\u0017¢\u0006\b\n\u0000\u001a\u0004\b!\u0010\u0019R\u0011\u0010\"\u001a\u00020\u00178F¢\u0006\u0006\u001a\u0004\b#\u0010\u0019R \u0010$\u001a\u00060\u0003j\u0002`\u0004X\u0086\u000e¢\u0006\u0010\n\u0002\u0010\r\u001a\u0004\b%\u0010\f\"\u0004\b&\u0010'¨\u0006>"}, d2 = {"Landroidx/graphics/shapes/RoundedCorner;", "", "p0", "Landroidx/collection/FloatFloatPair;", "Landroidx/graphics/shapes/Point;", "p1", "p2", "rounding", "Landroidx/graphics/shapes/CornerRounding;", "<init>", "(JJJLandroidx/graphics/shapes/CornerRounding;Lkotlin/jvm/internal/DefaultConstructorMarker;)V", "getP0-1ufDz9w", "()J", "J", "getP1-1ufDz9w", "getP2-1ufDz9w", "getRounding", "()Landroidx/graphics/shapes/CornerRounding;", "d1", "getD1-1ufDz9w", "d2", "getD2-1ufDz9w", "cornerRadius", "", "getCornerRadius", "()F", "smoothing", "getSmoothing", "cosAngle", "getCosAngle", "sinAngle", "getSinAngle", "expectedRoundCut", "getExpectedRoundCut", "expectedCut", "getExpectedCut", TtmlNode.CENTER, "getCenter-1ufDz9w", "setCenter-DnnuFBc", "(J)V", "getCubics", "", "Landroidx/graphics/shapes/Cubic;", "allowedCut0", "allowedCut1", "calculateActualSmoothingValue", "allowedCut", "computeFlankingCurve", "actualRoundCut", "actualSmoothingValues", "corner", "sideStart", "circleSegmentIntersection", "otherCircleSegmentIntersection", "circleCenter", "actualR", "computeFlankingCurve-oAJzIJU", "(FFJJJJJF)Landroidx/graphics/shapes/Cubic;", "lineIntersection", "d0", "lineIntersection-CBFvKDc", "(JJJJ)Landroidx/collection/FloatFloatPair;", "graphics-shapes"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes2.dex */
-public final class RoundedCorner {
+final class RoundedCorner {
     private long center;
     private final float cornerRadius;
     private final float cosAngle;
@@ -24,7 +21,7 @@ public final class RoundedCorner {
     private final float sinAngle;
     private final float smoothing;
 
-    public /* synthetic */ RoundedCorner(long j, long j2, long j3, CornerRounding cornerRounding, DefaultConstructorMarker defaultConstructorMarker) {
+    public RoundedCorner(long j, long j2, long j3, CornerRounding cornerRounding, DefaultConstructorMarker defaultConstructorMarker) {
         this(j, j2, j3, cornerRounding);
     }
 
@@ -66,21 +63,18 @@ public final class RoundedCorner {
         this.center = FloatFloatPair.m12constructorimpl(0.0f, 0.0f);
     }
 
-    public /* synthetic */ RoundedCorner(long j, long j2, long j3, CornerRounding cornerRounding, int i, DefaultConstructorMarker defaultConstructorMarker) {
+    public RoundedCorner(long j, long j2, long j3, CornerRounding cornerRounding, int i, DefaultConstructorMarker defaultConstructorMarker) {
         this(j, j2, j3, (i & 8) != 0 ? null : cornerRounding, null);
     }
 
-    /* renamed from: getP0-1ufDz9w  reason: not valid java name */
     public final long m8778getP01ufDz9w() {
         return this.p0;
     }
 
-    /* renamed from: getP1-1ufDz9w  reason: not valid java name */
     public final long m8779getP11ufDz9w() {
         return this.p1;
     }
 
-    /* renamed from: getP2-1ufDz9w  reason: not valid java name */
     public final long m8780getP21ufDz9w() {
         return this.p2;
     }
@@ -89,12 +83,10 @@ public final class RoundedCorner {
         return this.rounding;
     }
 
-    /* renamed from: getD1-1ufDz9w  reason: not valid java name */
     public final long m8776getD11ufDz9w() {
         return this.d1;
     }
 
-    /* renamed from: getD2-1ufDz9w  reason: not valid java name */
     public final long m8777getD21ufDz9w() {
         return this.d2;
     }
@@ -123,17 +115,15 @@ public final class RoundedCorner {
         return (1.0f + this.smoothing) * this.expectedRoundCut;
     }
 
-    /* renamed from: getCenter-1ufDz9w  reason: not valid java name */
     public final long m8775getCenter1ufDz9w() {
         return this.center;
     }
 
-    /* renamed from: setCenter-DnnuFBc  reason: not valid java name */
     public final void m8781setCenterDnnuFBc(long j) {
         this.center = j;
     }
 
-    public static /* synthetic */ List getCubics$default(RoundedCorner roundedCorner, float f, float f2, int i, Object obj) {
+    public static List getCubics$default(RoundedCorner roundedCorner, float f, float f2, int i, Object obj) {
         if ((i & 2) != 0) {
             f2 = f;
         }
@@ -170,7 +160,6 @@ public final class RoundedCorner {
         return 0.0f;
     }
 
-    /* renamed from: computeFlankingCurve-oAJzIJU  reason: not valid java name */
     private final Cubic m8773computeFlankingCurveoAJzIJU(float f, float f2, long j, long j2, long j3, long j4, long j5, float f3) {
         long m8760getDirectionDnnuFBc = PointKt.m8760getDirectionDnnuFBc(PointKt.m8766minusybeJwSQ(j2, j));
         long m8767plusybeJwSQ = PointKt.m8767plusybeJwSQ(j, PointKt.m8769timesso9K2fw(PointKt.m8769timesso9K2fw(m8760getDirectionDnnuFBc, f), 1.0f + f2));
@@ -184,7 +173,6 @@ public final class RoundedCorner {
         return new Cubic(m8767plusybeJwSQ, PointKt.m8757divso9K2fw(PointKt.m8767plusybeJwSQ(m8767plusybeJwSQ, PointKt.m8769timesso9K2fw(j6, 2.0f)), 3.0f), j6, m8767plusybeJwSQ2, null);
     }
 
-    /* renamed from: lineIntersection-CBFvKDc  reason: not valid java name */
     private final FloatFloatPair m8774lineIntersectionCBFvKDc(long j, long j2, long j3, long j4) {
         long m8799rotate90DnnuFBc = Utils.m8799rotate90DnnuFBc(j4);
         float m8759dotProductybeJwSQ = PointKt.m8759dotProductybeJwSQ(j2, m8799rotate90DnnuFBc);

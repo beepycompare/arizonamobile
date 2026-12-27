@@ -4,24 +4,23 @@ import com.arkivanov.decompose.ComponentContext;
 import com.miami.game.feature.download.dialog.ui.common.CommonDialogComponent;
 import dagger.internal.InstanceFactory;
 import javax.inject.Provider;
-/* loaded from: classes5.dex */
 public final class CommonDialogComponent_Factory_Impl implements CommonDialogComponent.Factory {
-    private final C0083CommonDialogComponent_Factory delegateFactory;
+    private final C0084CommonDialogComponent_Factory delegateFactory;
 
-    CommonDialogComponent_Factory_Impl(C0083CommonDialogComponent_Factory delegateFactory) {
+    CommonDialogComponent_Factory_Impl(C0084CommonDialogComponent_Factory delegateFactory) {
         this.delegateFactory = delegateFactory;
     }
 
-    @Override // com.miami.game.feature.download.dialog.ui.common.CommonDialogComponent.Factory
+    @Override
     public CommonDialogComponent invoke(ComponentContext componentContext, String description) {
         return this.delegateFactory.get(componentContext, description);
     }
 
-    public static Provider<CommonDialogComponent.Factory> create(C0083CommonDialogComponent_Factory delegateFactory) {
+    public static Provider<CommonDialogComponent.Factory> create(C0084CommonDialogComponent_Factory delegateFactory) {
         return InstanceFactory.create(new CommonDialogComponent_Factory_Impl(delegateFactory));
     }
 
-    public static dagger.internal.Provider<CommonDialogComponent.Factory> createFactoryProvider(C0083CommonDialogComponent_Factory delegateFactory) {
+    public static dagger.internal.Provider<CommonDialogComponent.Factory> createFactoryProvider(C0084CommonDialogComponent_Factory delegateFactory) {
         return InstanceFactory.create(new CommonDialogComponent_Factory_Impl(delegateFactory));
     }
 }

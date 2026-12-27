@@ -1,15 +1,12 @@
 package androidx.datastore.preferences.protobuf;
 
-import androidx.datastore.preferences.protobuf.ArrayDecoders;
 import androidx.datastore.preferences.protobuf.FieldSet;
-import androidx.datastore.preferences.protobuf.GeneratedMessageLite;
 import androidx.datastore.preferences.protobuf.LazyField;
 import androidx.datastore.preferences.protobuf.WireFormat;
 import java.io.IOException;
 import java.util.Iterator;
 import java.util.Map;
 @CheckReturnValue
-/* loaded from: classes2.dex */
 final class MessageSetSchema<T> implements Schema<T> {
     private final MessageLite defaultInstance;
     private final ExtensionSchema<?> extensionSchema;
@@ -23,12 +20,11 @@ final class MessageSetSchema<T> implements Schema<T> {
         this.defaultInstance = defaultInstance;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <T> MessageSetSchema<T> newSchema(UnknownFieldSchema<?, ?> unknownFieldSchema, ExtensionSchema<?> extensionSchema, MessageLite defaultInstance) {
+    static <T> MessageSetSchema<T> newSchema(UnknownFieldSchema<?, ?> unknownFieldSchema, ExtensionSchema<?> extensionSchema, MessageLite defaultInstance) {
         return new MessageSetSchema<>(unknownFieldSchema, extensionSchema, defaultInstance);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Schema
+    @Override
     public T newInstance() {
         MessageLite messageLite = this.defaultInstance;
         if (messageLite instanceof GeneratedMessageLite) {
@@ -37,7 +33,7 @@ final class MessageSetSchema<T> implements Schema<T> {
         return (T) messageLite.newBuilderForType().buildPartial();
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Schema
+    @Override
     public boolean equals(T message, T other) {
         if (this.unknownFieldSchema.getFromMessage(message).equals(this.unknownFieldSchema.getFromMessage(other))) {
             if (this.hasExtensions) {
@@ -48,13 +44,13 @@ final class MessageSetSchema<T> implements Schema<T> {
         return false;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Schema
+    @Override
     public int hashCode(T message) {
         int hashCode = this.unknownFieldSchema.getFromMessage(message).hashCode();
         return this.hasExtensions ? (hashCode * 53) + this.extensionSchema.getExtensions(message).hashCode() : hashCode;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Schema
+    @Override
     public void mergeFrom(T message, T other) {
         SchemaUtil.mergeUnknownFields(this.unknownFieldSchema, message, other);
         if (this.hasExtensions) {
@@ -62,7 +58,7 @@ final class MessageSetSchema<T> implements Schema<T> {
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Schema
+    @Override
     public void writeTo(T message, Writer writer) throws IOException {
         Iterator<Map.Entry<?, Object>> it = this.extensionSchema.getExtensions(message).iterator();
         while (it.hasNext()) {
@@ -84,85 +80,20 @@ final class MessageSetSchema<T> implements Schema<T> {
         unknownFieldSchema.writeAsMessageSetTo(unknownFieldSchema.getFromMessage(message), writer);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:32:0x00c9  */
-    /* JADX WARN: Removed duplicated region for block: B:61:0x00cf A[EDGE_INSN: B:61:0x00cf->B:34:0x00cf ?: BREAK  , SYNTHETIC] */
-    @Override // androidx.datastore.preferences.protobuf.Schema
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public void mergeFrom(T message, byte[] data, int position, int limit, ArrayDecoders.Registers registers) throws IOException {
-        int i;
-        GeneratedMessageLite generatedMessageLite = (GeneratedMessageLite) message;
-        UnknownFieldSetLite unknownFieldSetLite = generatedMessageLite.unknownFields;
-        if (unknownFieldSetLite == UnknownFieldSetLite.getDefaultInstance()) {
-            unknownFieldSetLite = UnknownFieldSetLite.newInstance();
-            generatedMessageLite.unknownFields = unknownFieldSetLite;
-        }
-        UnknownFieldSetLite unknownFieldSetLite2 = unknownFieldSetLite;
-        FieldSet<GeneratedMessageLite.ExtensionDescriptor> ensureExtensionsAreMutable = ((GeneratedMessageLite.ExtendableMessage) message).ensureExtensionsAreMutable();
-        GeneratedMessageLite.GeneratedExtension generatedExtension = null;
-        while (position < limit) {
-            int decodeVarint32 = ArrayDecoders.decodeVarint32(data, position, registers);
-            int i2 = registers.int1;
-            if (i2 == WireFormat.MESSAGE_SET_ITEM_TAG) {
-                int i3 = limit;
-                ArrayDecoders.Registers registers2 = registers;
-                int i4 = 0;
-                ByteString byteString = null;
-                while (true) {
-                    if (decodeVarint32 >= i3) {
-                        i = decodeVarint32;
-                        break;
-                    }
-                    i = ArrayDecoders.decodeVarint32(data, decodeVarint32, registers2);
-                    int i5 = registers2.int1;
-                    int tagFieldNumber = WireFormat.getTagFieldNumber(i5);
-                    int tagWireType = WireFormat.getTagWireType(i5);
-                    if (tagFieldNumber != 2) {
-                        if (tagFieldNumber == 3) {
-                            if (generatedExtension != null) {
-                                decodeVarint32 = ArrayDecoders.decodeMessageField(Protobuf.getInstance().schemaFor((Class) generatedExtension.getMessageDefaultInstance().getClass()), data, i, i3, registers2);
-                                ensureExtensionsAreMutable.setField(generatedExtension.descriptor, registers2.object1);
-                            } else if (tagWireType == 2) {
-                                decodeVarint32 = ArrayDecoders.decodeBytes(data, i, registers2);
-                                byteString = (ByteString) registers2.object1;
-                            }
-                        }
-                        if (i5 != WireFormat.MESSAGE_SET_ITEM_END_TAG) {
-                            break;
-                        }
-                        decodeVarint32 = ArrayDecoders.skipField(i5, data, i, i3, registers2);
-                    } else if (tagWireType == 0) {
-                        decodeVarint32 = ArrayDecoders.decodeVarint32(data, i, registers2);
-                        i4 = registers2.int1;
-                        generatedExtension = (GeneratedMessageLite.GeneratedExtension) this.extensionSchema.findExtensionByNumber(registers2.extensionRegistry, this.defaultInstance, i4);
-                    } else if (i5 != WireFormat.MESSAGE_SET_ITEM_END_TAG) {
-                    }
-                }
-                if (byteString != null) {
-                    unknownFieldSetLite2.storeField(WireFormat.makeTag(i4, 2), byteString);
-                }
-                position = i;
-                limit = i3;
-                registers = registers2;
-            } else if (WireFormat.getTagWireType(i2) == 2) {
-                generatedExtension = (GeneratedMessageLite.GeneratedExtension) this.extensionSchema.findExtensionByNumber(registers.extensionRegistry, this.defaultInstance, WireFormat.getTagFieldNumber(i2));
-                if (generatedExtension != null) {
-                    position = ArrayDecoders.decodeMessageField(Protobuf.getInstance().schemaFor((Class) generatedExtension.getMessageDefaultInstance().getClass()), data, decodeVarint32, limit, registers);
-                    ensureExtensionsAreMutable.setField(generatedExtension.descriptor, registers.object1);
-                } else {
-                    position = ArrayDecoders.decodeUnknownField(i2, data, decodeVarint32, limit, unknownFieldSetLite2, registers);
-                }
-            } else {
-                position = ArrayDecoders.skipField(i2, data, decodeVarint32, limit, registers);
-            }
-        }
-        if (position != limit) {
-            throw InvalidProtocolBufferException.parseFailure();
-        }
+    public void mergeFrom(T r11, byte[] r12, int r13, int r14, androidx.datastore.preferences.protobuf.ArrayDecoders.Registers r15) throws java.io.IOException {
+        /*
+            Method dump skipped, instructions count: 230
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.datastore.preferences.protobuf.MessageSetSchema.mergeFrom(java.lang.Object, byte[], int, int, androidx.datastore.preferences.protobuf.ArrayDecoders$Registers):void");
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Schema
+    @Override
     public void mergeFrom(T message, Reader reader, ExtensionRegistryLite extensionRegistry) throws IOException {
         mergeFromHelper(this.unknownFieldSchema, this.extensionSchema, message, reader, extensionRegistry);
     }
@@ -202,7 +133,7 @@ final class MessageSetSchema<T> implements Schema<T> {
         unknownFieldSchema.setBuilderToMessage(message, builderFromMessage);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Schema
+    @Override
     public void makeImmutable(T message) {
         this.unknownFieldSchema.makeImmutable(message);
         this.extensionSchema.makeImmutable(message);
@@ -252,12 +183,12 @@ final class MessageSetSchema<T> implements Schema<T> {
         throw InvalidProtocolBufferException.invalidEndTag();
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Schema
+    @Override
     public final boolean isInitialized(T message) {
         return this.extensionSchema.getExtensions(message).isInitialized();
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Schema
+    @Override
     public int getSerializedSize(T message) {
         int unknownFieldsSerializedSize = getUnknownFieldsSerializedSize(this.unknownFieldSchema, message);
         return this.hasExtensions ? unknownFieldsSerializedSize + this.extensionSchema.getExtensions(message).getMessageSetSerializedSize() : unknownFieldsSerializedSize;

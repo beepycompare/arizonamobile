@@ -2,9 +2,7 @@ package androidx.compose.material3.tokens;
 
 import androidx.compose.ui.unit.Dp;
 import kotlin.Metadata;
-/* compiled from: SnackbarTokens.kt */
 @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0015\bÁ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007R\u0011\u0010\b\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\u0007R\u0011\u0010\n\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\u0007R\u0011\u0010\f\u001a\u00020\r¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000fR\u0011\u0010\u0010\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0007R\u0011\u0010\u0012\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0007R\u0013\u0010\u0014\u001a\u00020\u0015¢\u0006\n\n\u0002\u0010\u0018\u001a\u0004\b\u0016\u0010\u0017R\u0011\u0010\u0019\u001a\u00020\u001a¢\u0006\b\n\u0000\u001a\u0004\b\u001b\u0010\u001cR\u0011\u0010\u001d\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u001e\u0010\u0007R\u0011\u0010\u001f\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b \u0010\u0007R\u0011\u0010!\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\"\u0010\u0007R\u0011\u0010#\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b$\u0010\u0007R\u0013\u0010%\u001a\u00020\u0015¢\u0006\n\n\u0002\u0010\u0018\u001a\u0004\b&\u0010\u0017R\u0011\u0010'\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b(\u0010\u0007R\u0011\u0010)\u001a\u00020\r¢\u0006\b\n\u0000\u001a\u0004\b*\u0010\u000fR\u0013\u0010+\u001a\u00020\u0015¢\u0006\n\n\u0002\u0010\u0018\u001a\u0004\b,\u0010\u0017R\u0013\u0010-\u001a\u00020\u0015¢\u0006\n\n\u0002\u0010\u0018\u001a\u0004\b.\u0010\u0017¨\u0006/"}, d2 = {"Landroidx/compose/material3/tokens/SnackbarTokens;", "", "<init>", "()V", "ActionFocusLabelTextColor", "Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;", "getActionFocusLabelTextColor", "()Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;", "ActionHoverLabelTextColor", "getActionHoverLabelTextColor", "ActionLabelTextColor", "getActionLabelTextColor", "ActionLabelTextFont", "Landroidx/compose/material3/tokens/TypographyKeyTokens;", "getActionLabelTextFont", "()Landroidx/compose/material3/tokens/TypographyKeyTokens;", "ActionPressedLabelTextColor", "getActionPressedLabelTextColor", "ContainerColor", "getContainerColor", "ContainerElevation", "Landroidx/compose/ui/unit/Dp;", "getContainerElevation-D9Ej5fM", "()F", "F", "ContainerShape", "Landroidx/compose/material3/tokens/ShapeKeyTokens;", "getContainerShape", "()Landroidx/compose/material3/tokens/ShapeKeyTokens;", "IconColor", "getIconColor", "FocusIconColor", "getFocusIconColor", "HoverIconColor", "getHoverIconColor", "PressedIconColor", "getPressedIconColor", "IconSize", "getIconSize-D9Ej5fM", "SupportingTextColor", "getSupportingTextColor", "SupportingTextFont", "getSupportingTextFont", "SingleLineContainerHeight", "getSingleLineContainerHeight-D9Ej5fM", "TwoLinesContainerHeight", "getTwoLinesContainerHeight-D9Ej5fM", "material3"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class SnackbarTokens {
     public static final int $stable = 0;
     public static final SnackbarTokens INSTANCE = new SnackbarTokens();
@@ -53,7 +51,6 @@ public final class SnackbarTokens {
         return ContainerColor;
     }
 
-    /* renamed from: getContainerElevation-D9Ej5fM  reason: not valid java name */
     public final float m4187getContainerElevationD9Ej5fM() {
         return ContainerElevation;
     }
@@ -78,7 +75,6 @@ public final class SnackbarTokens {
         return PressedIconColor;
     }
 
-    /* renamed from: getIconSize-D9Ej5fM  reason: not valid java name */
     public final float m4188getIconSizeD9Ej5fM() {
         return IconSize;
     }
@@ -91,12 +87,10 @@ public final class SnackbarTokens {
         return SupportingTextFont;
     }
 
-    /* renamed from: getSingleLineContainerHeight-D9Ej5fM  reason: not valid java name */
     public final float m4189getSingleLineContainerHeightD9Ej5fM() {
         return SingleLineContainerHeight;
     }
 
-    /* renamed from: getTwoLinesContainerHeight-D9Ej5fM  reason: not valid java name */
     public final float m4190getTwoLinesContainerHeightD9Ej5fM() {
         return TwoLinesContainerHeight;
     }

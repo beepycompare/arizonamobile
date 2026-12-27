@@ -21,7 +21,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
-/* loaded from: classes3.dex */
 public class SubtitleExtractor implements Extractor {
     private static final int DEFAULT_BUFFER_SIZE = 1024;
     private static final int STATE_CREATED = 0;
@@ -43,7 +42,7 @@ public class SubtitleExtractor implements Extractor {
     private byte[] subtitleData = Util.EMPTY_BYTE_ARRAY;
     private final ParsableByteArray scratchSampleArray = new ParsableByteArray();
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public boolean sniff(ExtractorInput extractorInput) throws IOException {
         return true;
     }
@@ -57,7 +56,7 @@ public class SubtitleExtractor implements Extractor {
         this.seekTimeUs = C.TIME_UNSET;
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public void init(ExtractorOutput extractorOutput) {
         Preconditions.checkState(this.state == 0);
         TrackOutput track = extractorOutput.track(0, 3);
@@ -71,7 +70,7 @@ public class SubtitleExtractor implements Extractor {
         this.state = 1;
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public int read(ExtractorInput extractorInput, PositionHolder positionHolder) throws IOException {
         int i = this.state;
         Preconditions.checkState((i == 0 || i == 5) ? false : true);
@@ -94,7 +93,7 @@ public class SubtitleExtractor implements Extractor {
         return this.state == 4 ? -1 : 0;
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public void seek(long j, long j2) {
         int i = this.state;
         Preconditions.checkState((i == 0 || i == 5) ? false : true);
@@ -107,7 +106,7 @@ public class SubtitleExtractor implements Extractor {
         }
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public void release() {
         if (this.state == 5) {
             return;
@@ -144,8 +143,8 @@ public class SubtitleExtractor implements Extractor {
             } else {
                 allCues = SubtitleParser.OutputOptions.allCues();
             }
-            this.subtitleParser.parse(this.subtitleData, 0, this.bytesRead, allCues, new Consumer() { // from class: androidx.media3.extractor.text.SubtitleExtractor$$ExternalSyntheticLambda0
-                @Override // androidx.media3.common.util.Consumer
+            this.subtitleParser.parse(this.subtitleData, 0, this.bytesRead, allCues, new Consumer() {
+                @Override
                 public final void accept(Object obj) {
                     SubtitleExtractor.this.m9018xdbba10ad((CuesWithTiming) obj);
                 }
@@ -161,9 +160,7 @@ public class SubtitleExtractor implements Extractor {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$parseAndWriteToOutput$0$androidx-media3-extractor-text-SubtitleExtractor  reason: not valid java name */
-    public /* synthetic */ void m9018xdbba10ad(CuesWithTiming cuesWithTiming) {
+    void m9018xdbba10ad(CuesWithTiming cuesWithTiming) {
         Sample sample = new Sample(cuesWithTiming.startTimeUs, this.cueEncoder.encode(cuesWithTiming.cues, cuesWithTiming.durationUs));
         this.samples.add(sample);
         if (this.seekTimeUs == C.TIME_UNSET || cuesWithTiming.endTimeUs >= this.seekTimeUs) {
@@ -186,9 +183,7 @@ public class SubtitleExtractor implements Extractor {
         this.trackOutput.sampleMetadata(sample.timeUs, 1, length, 0, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static class Sample implements Comparable<Sample> {
+    private static class Sample implements Comparable<Sample> {
         private final byte[] data;
         private final long timeUs;
 
@@ -197,7 +192,7 @@ public class SubtitleExtractor implements Extractor {
             this.data = bArr;
         }
 
-        @Override // java.lang.Comparable
+        @Override
         public int compareTo(Sample sample) {
             return Long.compare(this.timeUs, sample.timeUs);
         }

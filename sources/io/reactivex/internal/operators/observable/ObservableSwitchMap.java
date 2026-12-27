@@ -15,7 +15,6 @@ import io.reactivex.internal.util.AtomicThrowable;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class ObservableSwitchMap<T, R> extends AbstractObservableWithUpstream<T, R> {
     final int bufferSize;
     final boolean delayErrors;
@@ -28,7 +27,7 @@ public final class ObservableSwitchMap<T, R> extends AbstractObservableWithUpstr
         this.delayErrors = z;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     public void subscribeActual(Observer<? super R> observer) {
         if (ObservableScalarXMap.tryScalarXMapSubscribe(this.source, observer, this.mapper)) {
             return;
@@ -36,7 +35,6 @@ public final class ObservableSwitchMap<T, R> extends AbstractObservableWithUpstr
         this.source.subscribe(new SwitchMapObserver(observer, this.mapper, this.bufferSize, this.delayErrors));
     }
 
-    /* loaded from: classes5.dex */
     static final class SwitchMapObserver<T, R> extends AtomicInteger implements Observer<T>, Disposable {
         static final SwitchMapInnerObserver<Object, Object> CANCELLED;
         private static final long serialVersionUID = -3491074160481096299L;
@@ -64,7 +62,7 @@ public final class ObservableSwitchMap<T, R> extends AbstractObservableWithUpstr
             this.delayErrors = z;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -72,7 +70,7 @@ public final class ObservableSwitchMap<T, R> extends AbstractObservableWithUpstr
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             SwitchMapInnerObserver<T, R> switchMapInnerObserver;
             long j = this.unique + 1;
@@ -98,7 +96,7 @@ public final class ObservableSwitchMap<T, R> extends AbstractObservableWithUpstr
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             if (!this.done && this.errors.addThrowable(th)) {
                 if (!this.delayErrors) {
@@ -111,7 +109,7 @@ public final class ObservableSwitchMap<T, R> extends AbstractObservableWithUpstr
             RxJavaPlugins.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;
@@ -120,7 +118,7 @@ public final class ObservableSwitchMap<T, R> extends AbstractObservableWithUpstr
             drain();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             if (this.cancelled) {
                 return;
@@ -130,12 +128,11 @@ public final class ObservableSwitchMap<T, R> extends AbstractObservableWithUpstr
             disposeInner();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.cancelled;
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
         void disposeInner() {
             SwitchMapInnerObserver<Object, Object> switchMapInnerObserver;
             SwitchMapInnerObserver<T, R> switchMapInnerObserver2 = this.active.get();
@@ -146,102 +143,16 @@ public final class ObservableSwitchMap<T, R> extends AbstractObservableWithUpstr
             switchMapInnerObserver.cancel();
         }
 
-        /* JADX WARN: Removed duplicated region for block: B:100:0x0010 A[SYNTHETIC] */
-        /* JADX WARN: Removed duplicated region for block: B:92:0x00ee A[SYNTHETIC] */
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
         void drain() {
-            SimpleQueue<R> simpleQueue;
-            R r;
-            if (getAndIncrement() != 0) {
-                return;
-            }
-            Observer<? super R> observer = this.downstream;
-            AtomicReference<SwitchMapInnerObserver<T, R>> atomicReference = this.active;
-            boolean z = this.delayErrors;
-            int i = 1;
-            while (!this.cancelled) {
-                if (this.done) {
-                    boolean z2 = atomicReference.get() == null;
-                    if (z) {
-                        if (z2) {
-                            Throwable th = this.errors.get();
-                            if (th != null) {
-                                observer.onError(th);
-                                return;
-                            } else {
-                                observer.onComplete();
-                                return;
-                            }
-                        }
-                    } else if (this.errors.get() != null) {
-                        observer.onError(this.errors.terminate());
-                        return;
-                    } else if (z2) {
-                        observer.onComplete();
-                        return;
-                    }
-                }
-                SwitchMapInnerObserver<T, R> switchMapInnerObserver = atomicReference.get();
-                if (switchMapInnerObserver != null && (simpleQueue = switchMapInnerObserver.queue) != null) {
-                    if (switchMapInnerObserver.done) {
-                        boolean isEmpty = simpleQueue.isEmpty();
-                        if (z) {
-                            if (isEmpty) {
-                                MutatorMutex$$ExternalSyntheticBackportWithForwarding0.m(atomicReference, switchMapInnerObserver, null);
-                            }
-                        } else if (this.errors.get() != null) {
-                            observer.onError(this.errors.terminate());
-                            return;
-                        } else if (isEmpty) {
-                            MutatorMutex$$ExternalSyntheticBackportWithForwarding0.m(atomicReference, switchMapInnerObserver, null);
-                        }
-                    }
-                    boolean z3 = false;
-                    while (!this.cancelled) {
-                        if (switchMapInnerObserver == atomicReference.get()) {
-                            if (!z && this.errors.get() != null) {
-                                observer.onError(this.errors.terminate());
-                                return;
-                            }
-                            boolean z4 = switchMapInnerObserver.done;
-                            try {
-                                r = simpleQueue.poll();
-                            } catch (Throwable th2) {
-                                Exceptions.throwIfFatal(th2);
-                                this.errors.addThrowable(th2);
-                                MutatorMutex$$ExternalSyntheticBackportWithForwarding0.m(atomicReference, switchMapInnerObserver, null);
-                                if (!z) {
-                                    disposeInner();
-                                    this.upstream.dispose();
-                                    this.done = true;
-                                } else {
-                                    switchMapInnerObserver.cancel();
-                                }
-                                z3 = true;
-                                r = (Object) null;
-                            }
-                            boolean z5 = r == null;
-                            if (z4 && z5) {
-                                MutatorMutex$$ExternalSyntheticBackportWithForwarding0.m(atomicReference, switchMapInnerObserver, null);
-                            } else if (!z5) {
-                                observer.onNext(r);
-                            } else if (!z3) {
-                                continue;
-                            }
-                        }
-                        z3 = true;
-                        if (!z3) {
-                        }
-                    }
-                    return;
-                }
-                i = addAndGet(-i);
-                if (i == 0) {
-                    return;
-                }
-            }
+            /*
+                Method dump skipped, instructions count: 246
+                To view this dump add '--comments-level debug' option
+            */
+            throw new UnsupportedOperationException("Method not decompiled: io.reactivex.internal.operators.observable.ObservableSwitchMap.SwitchMapObserver.drain():void");
         }
 
         void innerError(SwitchMapInnerObserver<T, R> switchMapInnerObserver, Throwable th) {
@@ -258,9 +169,7 @@ public final class ObservableSwitchMap<T, R> extends AbstractObservableWithUpstr
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class SwitchMapInnerObserver<T, R> extends AtomicReference<Disposable> implements Observer<R> {
+    static final class SwitchMapInnerObserver<T, R> extends AtomicReference<Disposable> implements Observer<R> {
         private static final long serialVersionUID = 3837284832786408377L;
         final int bufferSize;
         volatile boolean done;
@@ -274,7 +183,7 @@ public final class ObservableSwitchMap<T, R> extends AbstractObservableWithUpstr
             this.bufferSize = i;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.setOnce(this, disposable)) {
                 if (disposable instanceof QueueDisposable) {
@@ -294,7 +203,7 @@ public final class ObservableSwitchMap<T, R> extends AbstractObservableWithUpstr
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(R r) {
             if (this.index == this.parent.unique) {
                 if (r != null) {
@@ -304,12 +213,12 @@ public final class ObservableSwitchMap<T, R> extends AbstractObservableWithUpstr
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             this.parent.innerError(this, th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             if (this.index == this.parent.unique) {
                 this.done = true;

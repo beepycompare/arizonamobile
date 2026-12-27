@@ -6,7 +6,6 @@ import android.text.Spanned;
 import android.text.TextPaint;
 import android.text.style.CharacterStyle;
 import android.text.style.MetricAffectingSpan;
-/* loaded from: classes2.dex */
 public final class TypefaceEmojiSpan extends EmojiSpan {
     private static Paint sDebugPaint;
     private TextPaint mWorkingPaint;
@@ -15,7 +14,7 @@ public final class TypefaceEmojiSpan extends EmojiSpan {
         super(typefaceEmojiRasterizer);
     }
 
-    @Override // android.text.style.ReplacementSpan
+    @Override
     public void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
         TextPaint applyCharacterSpanStyles = applyCharacterSpanStyles(charSequence, i, i2, paint);
         if (applyCharacterSpanStyles != null && applyCharacterSpanStyles.bgColor != 0) {

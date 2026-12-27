@@ -30,9 +30,7 @@ import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.ranges.RangesKt;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* compiled from: SlotTable.kt */
 @Metadata(d1 = {"\u0000°\u0001\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u0015\n\u0000\n\u0002\u0010\u0011\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010\u000b\n\u0002\b\u001a\n\u0002\u0010\u0002\n\u0002\b\f\n\u0002\u0010\u000e\n\u0002\b\u000f\n\u0002\u0018\u0002\n\u0002\b\u001a\n\u0002\u0010(\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0010 \n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\b&\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0017\b\u0001\u0018\u0000 Û\u00012\u00020\u0001:\u0002Û\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u000e\u00103\u001a\u00020/2\u0006\u00108\u001a\u00020\u0019J\u000e\u0010!\u001a\u00020\u00192\u0006\u00108\u001a\u00020\u0019J\u000e\u00109\u001a\u00020\u00192\u0006\u00108\u001a\u00020\u0019J\u0010\u0010:\u001a\u0004\u0018\u00010\u00012\u0006\u00108\u001a\u00020\u0019J\u000e\u0010;\u001a\u00020/2\u0006\u00108\u001a\u00020\u0019J\u000e\u0010<\u001a\u00020/2\u0006\u00108\u001a\u00020\u0019J\u000e\u0010=\u001a\u00020\u00192\u0006\u00108\u001a\u00020\u0019J\u0010\u0010>\u001a\u0004\u0018\u00010\u00012\u0006\u00108\u001a\u00020\u0019J\u000e\u0010?\u001a\u00020/2\u0006\u00108\u001a\u00020\u0019J\u000e\u0010@\u001a\u00020/2\u0006\u00108\u001a\u00020\u0019J\u0016\u0010A\u001a\u00020/2\u0006\u00108\u001a\u00020\u00192\u0006\u0010B\u001a\u00020\u0019J\u0010\u0010C\u001a\u0004\u0018\u00010\u00012\u0006\u00108\u001a\u00020\u0019J\u0010\u0010C\u001a\u0004\u0018\u00010\u00012\u0006\u0010D\u001a\u00020\u000fJ\u000e\u0010E\u001a\u00020\u00192\u0006\u00108\u001a\u00020\u0019J\u000e\u0010E\u001a\u00020\u00192\u0006\u0010D\u001a\u00020\u000fJ\u000e\u0010I\u001a\u00020J2\u0006\u0010K\u001a\u00020/J\u0006\u0010L\u001a\u00020JJ\u0012\u0010M\u001a\u0004\u0018\u00010\u00012\b\u0010(\u001a\u0004\u0018\u00010\u0001J\u0014\u0010N\u001a\u0004\u0018\u00010\u00012\b\u0010(\u001a\u0004\u0018\u00010\u0001H\u0002J\u0018\u0010O\u001a\u00020J2\u0006\u0010D\u001a\u00020\u000f2\b\u0010(\u001a\u0004\u0018\u00010\u0001J\u000e\u0010P\u001a\u00020J2\u0006\u0010Q\u001a\u00020\u0019J\u0010\u0010R\u001a\u00020J2\b\u0010(\u001a\u0004\u0018\u00010\u0001J\u0010\u0010S\u001a\u00020J2\b\u0010(\u001a\u0004\u0018\u00010\u0001J\u0006\u0010T\u001a\u00020JJ\u000e\u0010U\u001a\u00020J2\u0006\u0010V\u001a\u00020WJ\u0016\u0010X\u001a\u00020J2\u0006\u0010Y\u001a\u00020\u00192\u0006\u0010(\u001a\u00020WJ\u0006\u0010Z\u001a\u00020JJ\u001c\u0010[\u001a\u0004\u0018\u00010\u00132\u0006\u0010E\u001a\u00020\u00192\b\u0010V\u001a\u0004\u0018\u00010WH\u0002J\u0010\u0010\\\u001a\u00020J2\b\u0010(\u001a\u0004\u0018\u00010\u0001J\u0018\u0010\\\u001a\u00020J2\u0006\u0010D\u001a\u00020\u000f2\b\u0010(\u001a\u0004\u0018\u00010\u0001J\u0010\u0010]\u001a\u00020J2\b\u0010(\u001a\u0004\u0018\u00010\u0001J\u0010\u0010^\u001a\u00020J2\b\u0010(\u001a\u0004\u0018\u00010\u0001J\u001d\u0010^\u001a\u0004\u0018\u00010\u00012\u0006\u00108\u001a\u00020\u00192\b\u0010(\u001a\u0004\u0018\u00010\u0001H\u0086\bJ\u0016\u0010_\u001a\u00020\u00192\u0006\u0010B\u001a\u00020\u00192\u0006\u00108\u001a\u00020\u0019J\"\u0010^\u001a\u0004\u0018\u00010\u00012\u0006\u0010B\u001a\u00020\u00192\u0006\u00108\u001a\u00020\u00192\b\u0010(\u001a\u0004\u0018\u00010\u0001J\u0010\u0010`\u001a\u0004\u0018\u00010\u00012\u0006\u0010a\u001a\u00020\u0019J\b\u0010b\u001a\u0004\u0018\u00010\u0001J\u0018\u0010c\u001a\u0004\u0018\u00010\u00012\u0006\u0010D\u001a\u00020\u000f2\u0006\u00108\u001a\u00020\u0019J\u0018\u0010c\u001a\u0004\u0018\u00010\u00012\u0006\u0010d\u001a\u00020\u00192\u0006\u00108\u001a\u00020\u0019J5\u0010e\u001a\u00020J2\u0006\u0010d\u001a\u00020\u00192\u0006\u0010Q\u001a\u00020\u00192\u001a\u0010f\u001a\u0016\u0012\u0004\u0012\u00020\u0019\u0012\u0006\u0012\u0004\u0018\u00010\u0001\u0012\u0004\u0012\u00020J0gH\u0086\bJ\u0015\u0010h\u001a\u00020\u00192\u0006\u0010d\u001a\u00020\u0019H\u0000¢\u0006\u0002\biJ\u0015\u0010j\u001a\u00020\u00192\u0006\u0010d\u001a\u00020\u0019H\u0000¢\u0006\u0002\bkJ\u0015\u0010l\u001a\u00020\u00192\u0006\u0010d\u001a\u00020\u0019H\u0000¢\u0006\u0002\bmJ\u000e\u0010p\u001a\u00020\u00192\u0006\u0010B\u001a\u00020\u0019J\u000e\u0010q\u001a\u00020J2\u0006\u0010r\u001a\u00020\u0019J\u000e\u0010s\u001a\u00020J2\u0006\u0010D\u001a\u00020\u000fJ\u0006\u0010t\u001a\u00020JJ\u0006\u0010u\u001a\u00020JJ\u0006\u0010v\u001a\u00020JJ\u0006\u0010w\u001a\u00020JJ\u000e\u0010w\u001a\u00020J2\u0006\u0010Y\u001a\u00020\u0019J\u0018\u0010w\u001a\u00020J2\u0006\u0010Y\u001a\u00020\u00192\b\u0010x\u001a\u0004\u0018\u00010\u0001J\u0018\u0010y\u001a\u00020J2\u0006\u0010Y\u001a\u00020\u00192\b\u0010z\u001a\u0004\u0018\u00010\u0001J\"\u0010y\u001a\u00020J2\u0006\u0010Y\u001a\u00020\u00192\b\u0010z\u001a\u0004\u0018\u00010\u00012\b\u0010C\u001a\u0004\u0018\u00010\u0001J\"\u0010{\u001a\u00020J2\u0006\u0010Y\u001a\u00020\u00192\b\u0010z\u001a\u0004\u0018\u00010\u00012\b\u0010|\u001a\u0004\u0018\u00010\u0001J\u0018\u0010{\u001a\u00020J2\u0006\u0010Y\u001a\u00020\u00192\b\u0010|\u001a\u0004\u0018\u00010\u0001J,\u0010w\u001a\u00020J2\u0006\u0010Y\u001a\u00020\u00192\b\u0010z\u001a\u0004\u0018\u00010\u00012\u0006\u00103\u001a\u00020/2\b\u0010|\u001a\u0004\u0018\u00010\u0001H\u0002J\u0006\u0010}\u001a\u00020\u0019J\u000e\u0010~\u001a\u00020J2\u0006\u00108\u001a\u00020\u0019J\u000e\u0010~\u001a\u00020J2\u0006\u0010D\u001a\u00020\u000fJ\u0006\u0010\u007f\u001a\u00020\u0019J\u0007\u0010\u0080\u0001\u001a\u00020/J\u0010\u0010\u0081\u0001\u001a\u000b\u0012\u0006\u0012\u0004\u0018\u00010\u00010\u0082\u0001JQ\u0010\u0083\u0001\u001a\u00020J2\u0006\u0010B\u001a\u00020\u00192=\u0010f\u001a9\u0012\u0015\u0012\u00130\u0019¢\u0006\u000e\b\u0084\u0001\u0012\t\b\u0085\u0001\u0012\u0004\b\b(8\u0012\u0018\u0012\u0016\u0018\u00010\u0001¢\u0006\u000f\b\u0084\u0001\u0012\n\b\u0085\u0001\u0012\u0005\b\b(\u0086\u0001\u0012\u0004\u0012\u00020J0gH\u0086\bJb\u0010\u0087\u0001\u001a\u00020J2\u0006\u0010B\u001a\u00020\u00192&\u0010\u0088\u0001\u001a!\u0012\u0016\u0012\u00140\u0019¢\u0006\u000f\b\u0084\u0001\u0012\n\b\u0085\u0001\u0012\u0005\b\b(\u008a\u0001\u0012\u0004\u0012\u00020J0\u0089\u00012&\u0010\u008b\u0001\u001a!\u0012\u0016\u0012\u00140\u0019¢\u0006\u000f\b\u0084\u0001\u0012\n\b\u0085\u0001\u0012\u0005\b\b(\u008a\u0001\u0012\u0004\u0012\u00020J0\u0089\u0001H\u0086\bJN\u0010\u008c\u0001\u001a\u00020J2\u0006\u0010B\u001a\u00020\u00192=\u0010f\u001a9\u0012\u0015\u0012\u00130\u0019¢\u0006\u000e\b\u0084\u0001\u0012\t\b\u0085\u0001\u0012\u0004\b\b(8\u0012\u0018\u0012\u0016\u0018\u00010\u0001¢\u0006\u000f\b\u0084\u0001\u0012\n\b\u0085\u0001\u0012\u0005\b\b(\u0086\u0001\u0012\u0004\u0012\u00020J0gJ\u0019\u0010\u008d\u0001\u001a\u00020\u00192\u0006\u0010E\u001a\u00020\u00192\u0006\u00108\u001a\u00020\u0019H\u0002J\u0010\u0010\u008e\u0001\u001a\u00020J2\u0007\u0010\u008f\u0001\u001a\u00020\u0019J\u0018\u0010\u0090\u0001\u001a\u00020/2\u0007\u0010\u0091\u0001\u001a\u00020\u000f2\u0006\u0010D\u001a\u00020\u000fJ(\u0010\u0092\u0001\u001a\t\u0012\u0004\u0012\u00020\u000f0\u0093\u00012\u0006\u0010D\u001a\u00020\u000f2\u0007\u0010\u008f\u0001\u001a\u00020\u00192\u0007\u0010\u0094\u0001\u001a\u00020\u0000J)\u0010\u0095\u0001\u001a\t\u0012\u0004\u0012\u00020\u000f0\u0093\u00012\u0006\u0010\u0002\u001a\u00020\u00032\u0006\u00108\u001a\u00020\u00192\t\b\u0002\u0010\u0096\u0001\u001a\u00020/J\u0007\u0010\u0097\u0001\u001a\u00020JJ'\u0010\u0098\u0001\u001a\t\u0012\u0004\u0012\u00020\u000f0\u0093\u00012\u0007\u0010\u008f\u0001\u001a\u00020\u00192\u0006\u0010\u0002\u001a\u00020\u00032\u0006\u00108\u001a\u00020\u0019J\u0010\u0010D\u001a\u00020\u000f2\b\b\u0002\u00108\u001a\u00020\u0019J\u0011\u0010\u0099\u0001\u001a\u00020J2\b\b\u0002\u0010B\u001a\u00020\u0019J\u0011\u0010\u009a\u0001\u001a\u00020/2\u0006\u0010B\u001a\u00020\u0019H\u0002J\u0011\u0010\u009b\u0001\u001a\u00020/2\u0006\u0010B\u001a\u00020\u0019H\u0002J\t\u0010\u009f\u0001\u001a\u00020JH\u0002J\u0011\u0010 \u0001\u001a\u00020J2\u0006\u0010B\u001a\u00020\u0019H\u0002J#\u0010¡\u0001\u001a\u00020J2\u0006\u0010B\u001a\u00020\u00192\u0007\u0010^\u001a\u00030\u009d\u0001H\u0002¢\u0006\u0006\b¢\u0001\u0010£\u0001J\u0011\u0010¤\u0001\u001a\u00020/2\u0006\u0010B\u001a\u00020\u0019H\u0002J\u000f\u0010¥\u0001\u001a\u00020\u00192\u0006\u0010D\u001a\u00020\u000fJ\t\u0010¦\u0001\u001a\u00020WH\u0016J\t\u0010§\u0001\u001a\u00020JH\u0002J\t\u0010¨\u0001\u001a\u00020\u0019H\u0002J\"\u0010©\u0001\u001a\u00020J2\u0006\u0010E\u001a\u00020\u00192\u0006\u0010}\u001a\u00020\u00192\u0007\u0010ª\u0001\u001a\u00020\u0019H\u0002J\u0011\u0010«\u0001\u001a\u00020J2\u0006\u00108\u001a\u00020\u0019H\u0002J\u0019\u0010¬\u0001\u001a\u00020J2\u0006\u00108\u001a\u00020\u00192\u0006\u0010B\u001a\u00020\u0019H\u0002J\t\u0010\u00ad\u0001\u001a\u00020JH\u0002J\u0012\u0010®\u0001\u001a\u00020J2\u0007\u0010¯\u0001\u001a\u00020\u0019H\u0002J\u001a\u0010°\u0001\u001a\u00020J2\u0007\u0010¯\u0001\u001a\u00020\u00192\u0006\u0010B\u001a\u00020\u0019H\u0002J\u001b\u0010±\u0001\u001a\u00020/2\u0007\u0010²\u0001\u001a\u00020\u00192\u0007\u0010³\u0001\u001a\u00020\u0019H\u0002J\u0019\u0010´\u0001\u001a\u0004\u0018\u00010\u00132\u0006\u0010B\u001a\u00020\u0019H\u0000¢\u0006\u0003\bµ\u0001J\u0019\u0010¶\u0001\u001a\u0004\u0018\u00010\u000f2\u0006\u0010B\u001a\u00020\u0019H\u0000¢\u0006\u0003\b·\u0001J#\u0010¸\u0001\u001a\u00020J2\u0007\u0010²\u0001\u001a\u00020\u00192\u0007\u0010³\u0001\u001a\u00020\u00192\u0006\u0010B\u001a\u00020\u0019H\u0002J\u001b\u0010¹\u0001\u001a\u00020J2\u0006\u00108\u001a\u00020\u00192\b\u0010(\u001a\u0004\u0018\u00010\u0001H\u0002J\u001b\u0010º\u0001\u001a\u00020J2\u0007\u0010»\u0001\u001a\u00020\u00192\u0007\u0010¼\u0001\u001a\u00020\u0019H\u0002JC\u0010½\u0001\u001a\u00020/2\u0007\u0010¾\u0001\u001a\u00020\u00192\u0007\u0010¯\u0001\u001a\u00020\u00192&\u0010\u0011\u001a\"\u0012\u0004\u0012\u00020\u000f\u0012\u0004\u0012\u00020\u0013\u0018\u00010\u0012j\u0010\u0012\u0004\u0012\u00020\u000f\u0012\u0004\u0012\u00020\u0013\u0018\u0001`\u0014H\u0002J$\u0010¿\u0001\u001a\u00020J2\u0007\u0010À\u0001\u001a\u00020\u00192\u0007\u0010Á\u0001\u001a\u00020\u00192\u0007\u0010¯\u0001\u001a\u00020\u0019H\u0002J\u0007\u0010Â\u0001\u001a\u00020WJ\u001b\u0010Ã\u0001\u001a\u00020J*\b0Ä\u0001j\u0003`Å\u00012\u0006\u00108\u001a\u00020\u0019H\u0002J\u000f\u0010Æ\u0001\u001a\u00020JH\u0000¢\u0006\u0003\bÇ\u0001J\u000f\u0010È\u0001\u001a\u00020JH\u0000¢\u0006\u0003\bÉ\u0001J\u0011\u0010Í\u0001\u001a\u00020\u00192\u0006\u00108\u001a\u00020\u0019H\u0002J\u0012\u0010Î\u0001\u001a\u00020\u00192\u0007\u0010Ï\u0001\u001a\u00020\u0019H\u0002J\u0014\u0010E\u001a\u00020\u0019*\u00020\t2\u0006\u00108\u001a\u00020\u0019H\u0002J\u0011\u0010Ï\u0001\u001a\u00020\u00192\u0006\u00108\u001a\u00020\u0019H\u0002J\u0016\u0010Ï\u0001\u001a\u00020\u0019*\u00020\t2\u0007\u0010Ð\u0001\u001a\u00020\u0019H\u0002J\u0015\u0010a\u001a\u00020\u0019*\u00020\t2\u0007\u0010Ð\u0001\u001a\u00020\u0019H\u0002J\u001f\u0010Ñ\u0001\u001a\u00020J*\u00020\t2\u0007\u0010Ð\u0001\u001a\u00020\u00192\u0007\u0010Ï\u0001\u001a\u00020\u0019H\u0002J\u0016\u0010Ò\u0001\u001a\u00020\u0019*\u00020\t2\u0007\u0010Ð\u0001\u001a\u00020\u0019H\u0002J\u0016\u0010Ó\u0001\u001a\u00020\u0019*\u00020\t2\u0007\u0010Ð\u0001\u001a\u00020\u0019H\u0002J\u0014\u0010Ô\u0001\u001a\t\u0012\u0004\u0012\u00020\u00190\u0093\u0001*\u00020\tH\u0002J\u0010\u0010Õ\u0001\u001a\t\u0012\u0004\u0012\u00020\u00190\u0093\u0001H\u0002J,\u0010Ö\u0001\u001a\u00020\u00192\u0006\u00108\u001a\u00020\u00192\u0007\u0010¾\u0001\u001a\u00020\u00192\u0007\u0010×\u0001\u001a\u00020\u00192\u0007\u0010Ë\u0001\u001a\u00020\u0019H\u0002J#\u0010Ø\u0001\u001a\u00020\u00192\u0006\u0010D\u001a\u00020\u00192\u0007\u0010×\u0001\u001a\u00020\u00192\u0007\u0010Ë\u0001\u001a\u00020\u0019H\u0002J\u001a\u0010Ù\u0001\u001a\u00020\u00192\u0006\u00108\u001a\u00020\u00192\u0007\u0010¾\u0001\u001a\u00020\u0019H\u0002J\u0011\u0010Ú\u0001\u001a\u00020\u00192\u0006\u00108\u001a\u00020\u0019H\u0002R\u0014\u0010\u0002\u001a\u00020\u0003X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007R\u000e\u0010\b\u001a\u00020\tX\u0082\u000e¢\u0006\u0002\n\u0000R\u0018\u0010\n\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00010\u000bX\u0082\u000e¢\u0006\u0004\n\u0002\u0010\fR\u001e\u0010\r\u001a\u0012\u0012\u0004\u0012\u00020\u000f0\u000ej\b\u0012\u0004\u0012\u00020\u000f`\u0010X\u0082\u000e¢\u0006\u0002\n\u0000R.\u0010\u0011\u001a\"\u0012\u0004\u0012\u00020\u000f\u0012\u0004\u0012\u00020\u0013\u0018\u00010\u0012j\u0010\u0012\u0004\u0012\u00020\u000f\u0012\u0004\u0012\u00020\u0013\u0018\u0001`\u0014X\u0082\u000e¢\u0006\u0002\n\u0000R\u0016\u0010\u0015\u001a\n\u0012\u0004\u0012\u00020\u0017\u0018\u00010\u0016X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0018\u001a\u00020\u0019X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001a\u001a\u00020\u0019X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001b\u001a\u00020\u0019X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001c\u001a\u00020\u0019X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001d\u001a\u00020\u0019X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001e\u001a\u00020\u0019X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001f\u001a\u00020\u0019X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010 \u001a\u00020\u0019X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010!\u001a\u00020\u0019X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\"\u001a\u00020#X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010$\u001a\u00020#X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010%\u001a\u00020#X\u0082\u0004¢\u0006\u0002\n\u0000R\u001e\u0010&\u001a\u0012\u0012\f\u0012\n\u0012\u0006\u0012\u0004\u0018\u00010\u00010'\u0018\u00010\u0016X\u0082\u000e¢\u0006\u0002\n\u0000R\u001e\u0010)\u001a\u00020\u00192\u0006\u0010(\u001a\u00020\u0019@BX\u0086\u000e¢\u0006\b\n\u0000\u001a\u0004\b*\u0010+R\u001e\u0010,\u001a\u00020\u00192\u0006\u0010(\u001a\u00020\u0019@BX\u0086\u000e¢\u0006\b\n\u0000\u001a\u0004\b-\u0010+R\u0011\u0010.\u001a\u00020/8F¢\u0006\u0006\u001a\u0004\b.\u00100R\u0011\u00101\u001a\u00020\u00198F¢\u0006\u0006\u001a\u0004\b2\u0010+R\u0011\u00103\u001a\u00020/8F¢\u0006\u0006\u001a\u0004\b3\u00100R\u0011\u00104\u001a\u00020/8F¢\u0006\u0006\u001a\u0004\b5\u00100R\u0011\u00106\u001a\u00020/8F¢\u0006\u0006\u001a\u0004\b7\u00100R\u001e\u0010E\u001a\u00020\u00192\u0006\u0010(\u001a\u00020\u0019@BX\u0086\u000e¢\u0006\b\n\u0000\u001a\u0004\bF\u0010+R\u001e\u0010G\u001a\u00020/2\u0006\u0010(\u001a\u00020/@BX\u0086\u000e¢\u0006\b\n\u0000\u001a\u0004\bH\u00100R\u0014\u0010n\u001a\u00020\u00198BX\u0082\u0004¢\u0006\u0006\u001a\u0004\bo\u0010+R\u0015\u0010\u009c\u0001\u001a\u0005\u0018\u00010\u009d\u0001X\u0082\u000e¢\u0006\u0005\n\u0003\u0010\u009e\u0001R\u0016\u0010¯\u0001\u001a\u00020\u00198@X\u0080\u0004¢\u0006\u0007\u001a\u0005\bÊ\u0001\u0010+R\u0016\u0010Ë\u0001\u001a\u00020\u00198BX\u0082\u0004¢\u0006\u0007\u001a\u0005\bÌ\u0001\u0010+¨\u0006Ü\u0001"}, d2 = {"Landroidx/compose/runtime/composer/gapbuffer/SlotWriter;", "", "table", "Landroidx/compose/runtime/composer/gapbuffer/SlotTable;", "<init>", "(Landroidx/compose/runtime/composer/gapbuffer/SlotTable;)V", "getTable$runtime", "()Landroidx/compose/runtime/composer/gapbuffer/SlotTable;", "groups", "", "slots", "", "[Ljava/lang/Object;", "anchors", "Ljava/util/ArrayList;", "Landroidx/compose/runtime/composer/gapbuffer/GapAnchor;", "Lkotlin/collections/ArrayList;", "sourceInformationMap", "Ljava/util/HashMap;", "Landroidx/compose/runtime/composer/gapbuffer/GapGroupSourceInformation;", "Lkotlin/collections/HashMap;", "calledByMap", "Landroidx/collection/MutableIntObjectMap;", "Landroidx/collection/MutableIntSet;", "groupGapStart", "", "groupGapLen", "currentSlot", "currentSlotEnd", "slotsGapStart", "slotsGapLen", "slotsGapOwner", "insertCount", "nodeCount", "startStack", "Landroidx/compose/runtime/IntStack;", "endStack", "nodeCountStack", "deferredSlotWrites", "Landroidx/collection/MutableObjectList;", "value", "currentGroup", "getCurrentGroup", "()I", "currentGroupEnd", "getCurrentGroupEnd", "isGroupEnd", "", "()Z", "slotsSize", "getSlotsSize", "isNode", "collectingSourceInformation", "getCollectingSourceInformation", "collectingCalledInformation", "getCollectingCalledInformation", FirebaseAnalytics.Param.INDEX, "groupKey", "groupObjectKey", "isValid", "hasObjectKey", "groupSize", "groupAux", "indexInParent", "indexInCurrentGroup", "indexInGroup", "group", "node", "anchor", "parent", "getParent", "closed", "getClosed", "close", "", "normalClose", "reset", "update", "rawUpdate", "appendSlot", "trimTailSlots", "count", "updateAux", "insertAux", "updateToTableMaps", "recordGroupSourceInformation", "sourceInformation", "", "recordGrouplessCallSourceInformationStart", "key", "recordGrouplessCallSourceInformationEnd", "groupSourceInformationFor", "updateNode", "updateParentNode", "set", "slotIndexOfGroupSlotIndex", "clear", "slotIndex", "skip", "slot", "groupIndex", "forEachTailSlot", "block", "Lkotlin/Function2;", "slotsStartIndex", "slotsStartIndex$runtime", "slotsEndIndex", "slotsEndIndex$runtime", "slotsEndAllIndex", "slotsEndAllIndex$runtime", "currentGroupSlotIndex", "getCurrentGroupSlotIndex", "groupSlotIndex", "advanceBy", "amount", "seek", "skipToGroupEnd", "beginInsert", "endInsert", "startGroup", "dataKey", "startNode", "objectKey", "startData", "aux", "endGroup", "ensureStarted", "skipGroup", "removeGroup", "groupSlots", "", "forAllData", "Lkotlin/ParameterName;", "name", "data", "traverseGroupAndChildren", "enter", "Lkotlin/Function1;", "child", "exit", "forAllDataInRememberOrder", "childGroupAtIndex", "moveGroup", TypedValues.CycleType.S_WAVE_OFFSET, "inGroup", "groupAnchor", "moveTo", "", "writer", "moveFrom", "removeSourceGroup", "bashCurrentGroup", "moveIntoGroupFrom", "markGroup", "containsGroupMark", "containsAnyGroupMarks", "pendingRecalculateMarks", "Landroidx/compose/runtime/composer/gapbuffer/PrioritySet;", "Landroidx/collection/MutableIntList;", "recalculateMarks", "updateContainsMark", "updateContainsMarkNow", "updateContainsMarkNow-qrM0pCk", "(ILandroidx/collection/MutableIntList;)V", "childContainsAnyMarks", "anchorIndex", "toString", "saveCurrentGroupEnd", "restoreCurrentGroupEnd", "fixParentAnchorsFor", "firstChild", "moveGroupGapTo", "moveSlotGapTo", "clearSlotGap", "insertGroups", "size", "insertSlots", "removeGroups", TtmlNode.START, "len", "sourceInformationOf", "sourceInformationOf$runtime", "tryAnchor", "tryAnchor$runtime", "removeSlots", "updateNodeOfGroup", "updateAnchors", "previousGapStart", "newGapStart", "removeAnchors", "gapStart", "moveAnchors", "originalLocation", "newLocation", "toDebugString", "groupAsString", "Ljava/lang/StringBuilder;", "Lkotlin/text/StringBuilder;", "verifyDataAnchors", "verifyDataAnchors$runtime", "verifyParentAnchors", "verifyParentAnchors$runtime", "getSize$runtime", "capacity", "getCapacity", "groupIndexToAddress", "dataIndexToDataAddress", "dataIndex", "address", "updateDataIndex", "nodeIndex", "auxIndex", "dataIndexes", UserMetadata.KEYDATA_FILENAME, "dataIndexToDataAnchor", "gapLen", "dataAnchorToDataIndex", "parentIndexToAnchor", "parentAnchorToIndex", "Companion", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class SlotWriter {
     private ArrayList<GapAnchor> anchors;
     private MutableIntObjectMap<MutableIntSet> calledByMap;
@@ -579,12 +577,6 @@ public final class SlotWriter {
         startGroup(i, Composer.Companion.getEmpty(), false, obj);
     }
 
-    /* JADX WARN: Type inference failed for: r12v0 */
-    /* JADX WARN: Type inference failed for: r12v1, types: [int, boolean] */
-    /* JADX WARN: Type inference failed for: r12v2 */
-    /* JADX WARN: Type inference failed for: r13v0 */
-    /* JADX WARN: Type inference failed for: r13v1, types: [int, boolean] */
-    /* JADX WARN: Type inference failed for: r13v2 */
     private final void startGroup(int i, Object obj, boolean z, Object obj2) {
         int groupSize;
         int i2;
@@ -940,18 +932,16 @@ public final class SlotWriter {
         return anchorIndex <= location$runtime && location$runtime < i;
     }
 
-    /* compiled from: SlotTable.kt */
     @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0003\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J@\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u00052\u0006\u0010\u0007\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\b2\u0006\u0010\f\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\r2\b\b\u0002\u0010\u000f\u001a\u00020\rH\u0002¨\u0006\u0010"}, d2 = {"Landroidx/compose/runtime/composer/gapbuffer/SlotWriter$Companion;", "", "<init>", "()V", "moveGroup", "", "Landroidx/compose/runtime/composer/gapbuffer/GapAnchor;", "fromWriter", "Landroidx/compose/runtime/composer/gapbuffer/SlotWriter;", "fromIndex", "", "toWriter", "updateFromCursor", "", "updateToCursor", "removeSourceGroup", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
         private Companion() {
         }
 
-        static /* synthetic */ List moveGroup$default(Companion companion, SlotWriter slotWriter, int i, SlotWriter slotWriter2, boolean z, boolean z2, boolean z3, int i2, Object obj) {
+        static List moveGroup$default(Companion companion, SlotWriter slotWriter, int i, SlotWriter slotWriter2, boolean z, boolean z2, boolean z3, int i2, Object obj) {
             if ((i2 & 32) != 0) {
                 z3 = true;
             }
@@ -1151,7 +1141,7 @@ public final class SlotWriter {
         return moveGroup$default;
     }
 
-    public static /* synthetic */ List moveFrom$default(SlotWriter slotWriter, SlotTable slotTable, int i, boolean z, int i2, Object obj) {
+    public static List moveFrom$default(SlotWriter slotWriter, SlotTable slotTable, int i, boolean z, int i2, Object obj) {
         if ((i2 & 4) != 0) {
             z = true;
         }
@@ -1232,7 +1222,7 @@ public final class SlotWriter {
         }
     }
 
-    public static /* synthetic */ GapAnchor anchor$default(SlotWriter slotWriter, int i, int i2, Object obj) {
+    public static GapAnchor anchor$default(SlotWriter slotWriter, int i, int i2, Object obj) {
         if ((i2 & 1) != 0) {
             i = slotWriter.currentGroup;
         }
@@ -1253,7 +1243,7 @@ public final class SlotWriter {
         return arrayList.get(search);
     }
 
-    public static /* synthetic */ void markGroup$default(SlotWriter slotWriter, int i, int i2, Object obj) {
+    public static void markGroup$default(SlotWriter slotWriter, int i, int i2, Object obj) {
         if ((i2 & 1) != 0) {
             i = slotWriter.parent;
         }
@@ -1302,7 +1292,6 @@ public final class SlotWriter {
         }
     }
 
-    /* renamed from: updateContainsMarkNow-qrM0pCk */
     private final void m4554updateContainsMarkNowqrM0pCk(int i, MutableIntList mutableIntList) {
         int groupIndexToAddress = groupIndexToAddress(i);
         boolean childContainsAnyMarks = childContainsAnyMarks(i);
@@ -1580,20 +1569,46 @@ public final class SlotWriter {
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:17:0x0012, code lost:
-        if ((r1[(r0 * 5) + 1] & 1073741824) != 0) goto L5;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private final void updateNodeOfGroup(int i, Object obj) {
-        int groupIndexToAddress = groupIndexToAddress(i);
-        int[] iArr = this.groups;
-        boolean z = groupIndexToAddress < iArr.length;
-        if (!z) {
-            ComposerKt.composeImmediateRuntimeError("Updating the node of a group at " + i + " that was not created with as a node group");
-        }
-        this.slots[dataIndexToDataAddress(nodeIndex(this.groups, groupIndexToAddress))] = obj;
+    private final void updateNodeOfGroup(int r5, java.lang.Object r6) {
+        /*
+            r4 = this;
+            int r0 = r4.groupIndexToAddress(r5)
+            int[] r1 = r4.groups
+            int r2 = r1.length
+            if (r0 >= r2) goto L15
+            int r2 = r0 * 5
+            r3 = 1
+            int r2 = r2 + r3
+            r1 = r1[r2]
+            r2 = 1073741824(0x40000000, float:2.0)
+            r1 = r1 & r2
+            if (r1 == 0) goto L15
+            goto L16
+        L15:
+            r3 = 0
+        L16:
+            if (r3 != 0) goto L30
+            java.lang.StringBuilder r1 = new java.lang.StringBuilder
+            java.lang.String r2 = "Updating the node of a group at "
+            r1.<init>(r2)
+            java.lang.StringBuilder r5 = r1.append(r5)
+            java.lang.String r1 = " that was not created with as a node group"
+            java.lang.StringBuilder r5 = r5.append(r1)
+            java.lang.String r5 = r5.toString()
+            androidx.compose.runtime.ComposerKt.composeImmediateRuntimeError(r5)
+        L30:
+            java.lang.Object[] r5 = r4.slots
+            int[] r1 = r4.groups
+            int r0 = r4.nodeIndex(r1, r0)
+            int r4 = r4.dataIndexToDataAddress(r0)
+            r5[r4] = r6
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.runtime.composer.gapbuffer.SlotWriter.updateNodeOfGroup(int, java.lang.Object):void");
     }
 
     private final void updateAnchors(int i, int i2) {

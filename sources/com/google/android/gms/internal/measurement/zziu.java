@@ -1,8 +1,6 @@
 package com.google.android.gms.internal.measurement;
 
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zziu extends zzadu implements zzafd {
     private static final zziu zzk;
     private static volatile zzafj zzl;
@@ -71,50 +69,50 @@ public final class zziu extends zzadu implements zzafd {
         return this.zzj;
     }
 
-    public final /* synthetic */ void zzn(long j) {
+    final void zzn(long j) {
         this.zzb |= 1;
         this.zze = j;
     }
 
-    public final /* synthetic */ void zzo(String str) {
+    final void zzo(String str) {
         str.getClass();
         this.zzb |= 2;
         this.zzf = str;
     }
 
-    public final /* synthetic */ void zzp(String str) {
+    final void zzp(String str) {
         str.getClass();
         this.zzb |= 4;
         this.zzg = str;
     }
 
-    public final /* synthetic */ void zzq() {
+    final void zzq() {
         this.zzb &= -5;
         this.zzg = zzk.zzg;
     }
 
-    public final /* synthetic */ void zzr(long j) {
+    final void zzr(long j) {
         this.zzb |= 8;
         this.zzh = j;
     }
 
-    public final /* synthetic */ void zzs() {
+    final void zzs() {
         this.zzb &= -9;
         this.zzh = 0L;
     }
 
-    public final /* synthetic */ void zzt(double d) {
+    final void zzt(double d) {
         this.zzb |= 32;
         this.zzj = d;
     }
 
-    public final /* synthetic */ void zzu() {
+    final void zzu() {
         this.zzb &= -33;
         this.zzj = FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzadu
-    public final Object zzg(int i, Object obj, Object obj2) {
+    @Override
+    protected final Object zzg(int i, Object obj, Object obj2) {
         zzafj zzafjVar;
         int i2 = i - 1;
         if (i2 != 0) {

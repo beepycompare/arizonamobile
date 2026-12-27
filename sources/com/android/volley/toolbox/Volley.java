@@ -5,7 +5,6 @@ import com.android.volley.Network;
 import com.android.volley.RequestQueue;
 import com.android.volley.toolbox.DiskBasedCache;
 import java.io.File;
-/* loaded from: classes3.dex */
 public class Volley {
     private static final String DEFAULT_CACHE_DIR = "volley";
 
@@ -26,10 +25,10 @@ public class Volley {
 
     private static RequestQueue newRequestQueue(Context context, Network network) {
         final Context applicationContext = context.getApplicationContext();
-        RequestQueue requestQueue = new RequestQueue(new DiskBasedCache(new DiskBasedCache.FileSupplier() { // from class: com.android.volley.toolbox.Volley.1
+        RequestQueue requestQueue = new RequestQueue(new DiskBasedCache(new DiskBasedCache.FileSupplier() {
             private File cacheDir = null;
 
-            @Override // com.android.volley.toolbox.DiskBasedCache.FileSupplier
+            @Override
             public File get() {
                 if (this.cacheDir == null) {
                     this.cacheDir = new File(applicationContext.getCacheDir(), Volley.DEFAULT_CACHE_DIR);

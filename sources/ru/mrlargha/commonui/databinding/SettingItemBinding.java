@@ -12,7 +12,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.google.android.material.slider.Slider;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class SettingItemBinding implements ViewBinding {
     public final TextView linkTextSetting;
     public final LinearLayout linkTextSettingContainer;
@@ -62,7 +61,7 @@ public final class SettingItemBinding implements ViewBinding {
         this.switchTextSettingForward = switchTextSettingForward;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

@@ -1,6 +1,4 @@
 package com.google.android.gms.internal.measurement;
-/* compiled from: com.google.android.gms:play-services-measurement-base@@23.2.0 */
-/* loaded from: classes4.dex */
 public class zzaem {
     protected volatile zzafc zza;
     private volatile zzacr zzb;
@@ -68,8 +66,7 @@ public class zzaem {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void zzd(zzafc zzafcVar) {
+    protected final void zzd(zzafc zzafcVar) {
         if (this.zza != null) {
             return;
         }

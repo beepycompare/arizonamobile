@@ -8,8 +8,6 @@ import com.google.android.gms.common.api.ApiException;
 import com.google.android.gms.tasks.Continuation;
 import com.google.android.gms.tasks.Task;
 import com.google.android.gms.tasks.Tasks;
-/* compiled from: com.google.android.gms:play-services-appset@@16.0.0 */
-/* loaded from: classes4.dex */
 public final class zzr implements AppSetIdClient {
     private final AppSetIdClient zza;
     private final AppSetIdClient zzb;
@@ -19,7 +17,7 @@ public final class zzr implements AppSetIdClient {
         this.zzb = zzl.zzc(context);
     }
 
-    public static /* synthetic */ Task zza(zzr zzrVar, Task task) {
+    public static Task zza(zzr zzrVar, Task task) {
         if (!task.isSuccessful() && !task.isCanceled()) {
             Exception exception = task.getException();
             if (exception instanceof ApiException) {
@@ -38,10 +36,10 @@ public final class zzr implements AppSetIdClient {
         return task;
     }
 
-    @Override // com.google.android.gms.appset.AppSetIdClient
+    @Override
     public final Task<AppSetIdInfo> getAppSetIdInfo() {
-        return this.zza.getAppSetIdInfo().continueWithTask(new Continuation() { // from class: com.google.android.gms.internal.appset.zzq
-            @Override // com.google.android.gms.tasks.Continuation
+        return this.zza.getAppSetIdInfo().continueWithTask(new Continuation() {
+            @Override
             public final Object then(Task task) {
                 return zzr.zza(zzr.this, task);
             }

@@ -9,15 +9,13 @@ import com.airbnb.lottie.model.animatable.AnimatableValue;
 import com.airbnb.lottie.model.content.CircleShape;
 import com.airbnb.lottie.parser.moshi.JsonReader;
 import java.io.IOException;
-/* loaded from: classes3.dex */
 class CircleShapeParser {
     private static final JsonReader.Options NAMES = JsonReader.Options.of("nm", TtmlNode.TAG_P, CmcdData.STREAMING_FORMAT_SS, "hd", "d");
 
     private CircleShapeParser() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static CircleShape parse(JsonReader jsonReader, LottieComposition lottieComposition, int i) throws IOException {
+    static CircleShape parse(JsonReader jsonReader, LottieComposition lottieComposition, int i) throws IOException {
         boolean z = i == 3;
         boolean z2 = false;
         String str = null;

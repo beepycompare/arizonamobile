@@ -9,7 +9,6 @@ import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.atomic.AtomicLong;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class ThreadFactoryBuilder {
     @CheckForNull
     private String nameFormat = null;
@@ -65,8 +64,8 @@ public final class ThreadFactoryBuilder {
         }
         final ThreadFactory threadFactory2 = threadFactory;
         final AtomicLong atomicLong = str != null ? new AtomicLong(0L) : null;
-        return new ThreadFactory() { // from class: com.google.common.util.concurrent.ThreadFactoryBuilder.1
-            @Override // java.util.concurrent.ThreadFactory
+        return new ThreadFactory() {
+            @Override
             public Thread newThread(Runnable runnable) {
                 Thread newThread = threadFactory2.newThread(runnable);
                 Objects.requireNonNull(newThread);
@@ -91,7 +90,6 @@ public final class ThreadFactoryBuilder {
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static String format(String format, Object... args) {
         return String.format(Locale.ROOT, format, args);
     }

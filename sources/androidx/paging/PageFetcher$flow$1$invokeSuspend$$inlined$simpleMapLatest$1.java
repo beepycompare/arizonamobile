@@ -13,28 +13,24 @@ import kotlin.jvm.functions.Function3;
 import kotlinx.coroutines.flow.Flow;
 import kotlinx.coroutines.flow.FlowCollector;
 import kotlinx.coroutines.flow.FlowKt;
-/* JADX INFO: Add missing generic type declarations: [Value, Key] */
-/* compiled from: FlowExt.kt */
+import ru.mrlargha.commonui.elements.hud.presentation.hud_screens.chicken_charge.ExpressTestRenderer;
 @Metadata(d1 = {"\u0000\u0012\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002\"\u0004\b\u0001\u0010\u0003*\b\u0012\u0004\u0012\u0002H\u00020\u00042\u0006\u0010\u0005\u001a\u0002H\u0003H\n¨\u0006\u0006"}, d2 = {"<anonymous>", "", "R", ExifInterface.GPS_DIRECTION_TRUE, "Lkotlinx/coroutines/flow/FlowCollector;", "it", "androidx/paging/FlowExtKt$simpleMapLatest$1"}, k = 3, mv = {2, 1, 0}, xi = 48)
-@DebugMetadata(c = "androidx.paging.PageFetcher$flow$1$invokeSuspend$$inlined$simpleMapLatest$1", f = "PageFetcher.kt", i = {}, l = {91}, m = "invokeSuspend", n = {}, s = {}, v = 1)
-/* loaded from: classes3.dex */
+@DebugMetadata(c = "androidx.paging.PageFetcher$flow$1$invokeSuspend$$inlined$simpleMapLatest$1", f = "PageFetcher.kt", i = {}, l = {ExpressTestRenderer.CLICK_STOP}, m = "invokeSuspend", n = {}, s = {}, v = 1)
 public final class PageFetcher$flow$1$invokeSuspend$$inlined$simpleMapLatest$1<Key, Value> extends SuspendLambda implements Function3<FlowCollector<? super PagingData<Value>>, PageFetcher.GenerationInfo<Key, Value>, Continuation<? super Unit>, Object> {
-    final /* synthetic */ RemoteMediatorAccessor $remoteMediatorAccessor$inlined;
-    private /* synthetic */ Object L$0;
-    /* synthetic */ Object L$1;
+    final RemoteMediatorAccessor $remoteMediatorAccessor$inlined;
+    private Object L$0;
+    Object L$1;
     int label;
-    final /* synthetic */ PageFetcher this$0;
+    final PageFetcher this$0;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public PageFetcher$flow$1$invokeSuspend$$inlined$simpleMapLatest$1(Continuation continuation, PageFetcher pageFetcher, RemoteMediatorAccessor remoteMediatorAccessor) {
         super(3, continuation);
         this.this$0 = pageFetcher;
         this.$remoteMediatorAccessor$inlined = remoteMediatorAccessor;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // kotlin.jvm.functions.Function3
-    public /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2, Continuation<? super Unit> continuation) {
+    @Override
+    public Object invoke(Object obj, Object obj2, Continuation<? super Unit> continuation) {
         return invoke((FlowCollector) ((FlowCollector) obj), obj2, continuation);
     }
 
@@ -45,7 +41,7 @@ public final class PageFetcher$flow$1$invokeSuspend$$inlined$simpleMapLatest$1<K
         return pageFetcher$flow$1$invokeSuspend$$inlined$simpleMapLatest$1.invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         Flow injectRemoteEvents;
         ConflatedEventBus conflatedEventBus;

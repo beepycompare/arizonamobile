@@ -13,7 +13,6 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.internal.ConstructorConstructor;
 import com.google.gson.internal.Excluder;
-import com.google.gson.internal.GsonTypes;
 import com.google.gson.internal.ObjectConstructor;
 import com.google.gson.internal.Primitives;
 import com.google.gson.internal.ReflectionAccessFilterHelper;
@@ -31,15 +30,12 @@ import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Member;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
-import java.lang.reflect.Type;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-/* loaded from: classes5.dex */
 public final class ReflectiveTypeAdapterFactory implements TypeAdapterFactory {
     private final ConstructorConstructor constructorConstructor;
     private final Excluder excluder;
@@ -79,19 +75,19 @@ public final class ReflectiveTypeAdapterFactory implements TypeAdapterFactory {
         return arrayList;
     }
 
-    @Override // com.google.gson.TypeAdapterFactory
+    @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> typeToken) {
         Class<? super T> rawType = typeToken.getRawType();
         if (Object.class.isAssignableFrom(rawType)) {
             if (ReflectionHelper.isAnonymousOrNonStaticLocal(rawType)) {
-                return new TypeAdapter<T>() { // from class: com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.1
-                    @Override // com.google.gson.TypeAdapter
+                return new TypeAdapter<T>() {
+                    @Override
                     public T read(JsonReader jsonReader) throws IOException {
                         jsonReader.skipValue();
                         return null;
                     }
 
-                    @Override // com.google.gson.TypeAdapter
+                    @Override
                     public void write(JsonWriter jsonWriter, T t) throws IOException {
                         jsonWriter.nullValue();
                     }
@@ -114,7 +110,6 @@ public final class ReflectiveTypeAdapterFactory implements TypeAdapterFactory {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static <M extends AccessibleObject & Member> void checkAccessible(Object obj, M m) {
         if (Modifier.isStatic(m.getModifiers())) {
             obj = null;
@@ -149,8 +144,8 @@ public final class ReflectiveTypeAdapterFactory implements TypeAdapterFactory {
         } else {
             typeAdapter = typeAdapter3;
         }
-        return new BoundField(str, field) { // from class: com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.2
-            @Override // com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.BoundField
+        return new BoundField(str, field) {
+            @Override
             void write(JsonWriter jsonWriter, Object obj) throws IOException, IllegalAccessException {
                 Object obj2;
                 if (z2) {
@@ -178,7 +173,7 @@ public final class ReflectiveTypeAdapterFactory implements TypeAdapterFactory {
                 typeAdapter.write(jsonWriter, obj2);
             }
 
-            @Override // com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.BoundField
+            @Override
             void readIntoArray(JsonReader jsonReader, int i, Object[] objArr) throws IOException, JsonParseException {
                 Object read = typeAdapter3.read(jsonReader);
                 if (read == null && isPrimitive) {
@@ -187,7 +182,7 @@ public final class ReflectiveTypeAdapterFactory implements TypeAdapterFactory {
                 objArr[i] = read;
             }
 
-            @Override // com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.BoundField
+            @Override
             void readIntoField(JsonReader jsonReader, Object obj) throws IOException, IllegalAccessException {
                 Object read = typeAdapter3.read(jsonReader);
                 if (read == null && isPrimitive) {
@@ -203,9 +198,7 @@ public final class ReflectiveTypeAdapterFactory implements TypeAdapterFactory {
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes5.dex */
-    public static class FieldsData {
+    private static class FieldsData {
         static final FieldsData EMPTY = new FieldsData(Collections.emptyMap(), Collections.emptyList());
         final Map<String, BoundField> deserializedFields;
         final List<BoundField> serializedFields;
@@ -220,125 +213,19 @@ public final class ReflectiveTypeAdapterFactory implements TypeAdapterFactory {
         throw new IllegalArgumentException("Class " + cls.getName() + " declares multiple JSON fields named '" + str + "'; conflict is caused by fields " + ReflectionHelper.fieldToString(field) + " and " + ReflectionHelper.fieldToString(field2) + "\nSee " + TroubleshootingGuide.createUrl("duplicate-fields"));
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:48:0x00fc  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private FieldsData getBoundFields(Gson gson, TypeToken<?> typeToken, Class<?> cls, boolean z, boolean z2) {
-        boolean z3;
-        TypeToken<?> typeToken2;
-        boolean z4;
-        String str;
-        int i;
-        int i2;
-        BoundField boundField;
-        ReflectiveTypeAdapterFactory reflectiveTypeAdapterFactory = this;
-        if (cls.isInterface()) {
-            return FieldsData.EMPTY;
-        }
-        LinkedHashMap linkedHashMap = new LinkedHashMap();
-        LinkedHashMap linkedHashMap2 = new LinkedHashMap();
-        TypeToken<?> typeToken3 = typeToken;
-        boolean z5 = z;
-        Class<?> cls2 = cls;
-        while (cls2 != Object.class) {
-            Field[] declaredFields = cls2.getDeclaredFields();
-            boolean z6 = true;
-            boolean z7 = false;
-            if (cls2 != cls && declaredFields.length > 0) {
-                ReflectionAccessFilter.FilterResult filterResult = ReflectionAccessFilterHelper.getFilterResult(reflectiveTypeAdapterFactory.reflectionFilters, cls2);
-                if (filterResult == ReflectionAccessFilter.FilterResult.BLOCK_ALL) {
-                    throw new JsonIOException("ReflectionAccessFilter does not permit using reflection for " + cls2 + " (supertype of " + cls + "). Register a TypeAdapter for this type or adjust the access filter.");
-                }
-                z5 = filterResult == ReflectionAccessFilter.FilterResult.BLOCK_INACCESSIBLE;
-            }
-            boolean z8 = z5;
-            int length = declaredFields.length;
-            int i3 = 0;
-            while (i3 < length) {
-                int i4 = i3;
-                Field field = declaredFields[i4];
-                boolean includeField = reflectiveTypeAdapterFactory.includeField(field, z6);
-                boolean includeField2 = reflectiveTypeAdapterFactory.includeField(field, z7);
-                if (includeField || includeField2) {
-                    Method method = null;
-                    if (z2) {
-                        if (!Modifier.isStatic(field.getModifiers())) {
-                            method = ReflectionHelper.getAccessor(cls2, field);
-                            if (!z8) {
-                                ReflectionHelper.makeAccessible(method);
-                            }
-                            if (method.getAnnotation(SerializedName.class) != null && field.getAnnotation(SerializedName.class) == null) {
-                                throw new JsonIOException("@SerializedName on " + ReflectionHelper.getAccessibleObjectDescription(method, z7) + " is not supported");
-                            }
-                        } else {
-                            z3 = z7;
-                            if (!z8 && method == null) {
-                                ReflectionHelper.makeAccessible(field);
-                            }
-                            Type resolve = GsonTypes.resolve(typeToken3.getType(), cls2, field.getGenericType());
-                            List<String> fieldNames = reflectiveTypeAdapterFactory.getFieldNames(field);
-                            typeToken2 = typeToken3;
-                            z4 = false;
-                            str = fieldNames.get(0);
-                            i = i4;
-                            i2 = length;
-                            BoundField createBoundField = reflectiveTypeAdapterFactory.createBoundField(gson, field, method, str, TypeToken.get(resolve), includeField, z8);
-                            if (z3) {
-                                for (String str2 : fieldNames) {
-                                    BoundField boundField2 = (BoundField) linkedHashMap.put(str2, createBoundField);
-                                    if (boundField2 != null) {
-                                        throw createDuplicateFieldException(cls, str2, boundField2.field, field);
-                                    }
-                                }
-                            }
-                            if (includeField && (boundField = (BoundField) linkedHashMap2.put(str, createBoundField)) != null) {
-                                throw createDuplicateFieldException(cls, str, boundField.field, field);
-                            }
-                        }
-                    }
-                    z3 = includeField2;
-                    if (!z8) {
-                        ReflectionHelper.makeAccessible(field);
-                    }
-                    Type resolve2 = GsonTypes.resolve(typeToken3.getType(), cls2, field.getGenericType());
-                    List<String> fieldNames2 = reflectiveTypeAdapterFactory.getFieldNames(field);
-                    typeToken2 = typeToken3;
-                    z4 = false;
-                    str = fieldNames2.get(0);
-                    i = i4;
-                    i2 = length;
-                    BoundField createBoundField2 = reflectiveTypeAdapterFactory.createBoundField(gson, field, method, str, TypeToken.get(resolve2), includeField, z8);
-                    if (z3) {
-                    }
-                    if (includeField) {
-                        throw createDuplicateFieldException(cls, str, boundField.field, field);
-                    }
-                    continue;
-                } else {
-                    i2 = length;
-                    i = i4;
-                    typeToken2 = typeToken3;
-                    z4 = z7;
-                }
-                i3 = i + 1;
-                reflectiveTypeAdapterFactory = this;
-                z7 = z4;
-                typeToken3 = typeToken2;
-                length = i2;
-                z6 = true;
-            }
-            typeToken3 = TypeToken.get(GsonTypes.resolve(typeToken3.getType(), cls2, cls2.getGenericSuperclass()));
-            cls2 = typeToken3.getRawType();
-            reflectiveTypeAdapterFactory = this;
-            z5 = z8;
-        }
-        return new FieldsData(linkedHashMap, new ArrayList(linkedHashMap2.values()));
+    private com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.FieldsData getBoundFields(com.google.gson.Gson r20, com.google.gson.reflect.TypeToken<?> r21, java.lang.Class<?> r22, boolean r23, boolean r24) {
+        /*
+            Method dump skipped, instructions count: 356
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.getBoundFields(com.google.gson.Gson, com.google.gson.reflect.TypeToken, java.lang.Class, boolean, boolean):com.google.gson.internal.bind.ReflectiveTypeAdapterFactory$FieldsData");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static abstract class BoundField {
+    static abstract class BoundField {
         final Field field;
         final String fieldName;
         final String serializedName;
@@ -356,7 +243,6 @@ public final class ReflectiveTypeAdapterFactory implements TypeAdapterFactory {
         }
     }
 
-    /* loaded from: classes5.dex */
     public static abstract class Adapter<T, A> extends TypeAdapter<T> {
         private final FieldsData fieldsData;
 
@@ -370,7 +256,7 @@ public final class ReflectiveTypeAdapterFactory implements TypeAdapterFactory {
             this.fieldsData = fieldsData;
         }
 
-        @Override // com.google.gson.TypeAdapter
+        @Override
         public void write(JsonWriter jsonWriter, T t) throws IOException {
             if (t == null) {
                 jsonWriter.nullValue();
@@ -387,7 +273,7 @@ public final class ReflectiveTypeAdapterFactory implements TypeAdapterFactory {
             }
         }
 
-        @Override // com.google.gson.TypeAdapter
+        @Override
         public T read(JsonReader jsonReader) throws IOException {
             if (jsonReader.peek() == JsonToken.NULL) {
                 jsonReader.nextNull();
@@ -415,11 +301,10 @@ public final class ReflectiveTypeAdapterFactory implements TypeAdapterFactory {
         }
     }
 
-    /* loaded from: classes5.dex */
     private static final class FieldReflectionAdapter<T> extends Adapter<T, T> {
         private final ObjectConstructor<T> constructor;
 
-        @Override // com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.Adapter
+        @Override
         T finalize(T t) {
             return t;
         }
@@ -429,18 +314,17 @@ public final class ReflectiveTypeAdapterFactory implements TypeAdapterFactory {
             this.constructor = objectConstructor;
         }
 
-        @Override // com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.Adapter
+        @Override
         T createAccumulator() {
             return this.constructor.construct();
         }
 
-        @Override // com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.Adapter
+        @Override
         void readField(T t, JsonReader jsonReader, BoundField boundField) throws IllegalAccessException, IOException {
             boundField.readIntoField(jsonReader, t);
         }
     }
 
-    /* loaded from: classes5.dex */
     private static final class RecordAdapter<T> extends Adapter<T, Object[]> {
         static final Map<Class<?>, Object> PRIMITIVE_DEFAULTS = primitiveDefaults();
         private final Map<String, Integer> componentIndices;
@@ -481,14 +365,12 @@ public final class ReflectiveTypeAdapterFactory implements TypeAdapterFactory {
             return hashMap;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.Adapter
+        @Override
         public Object[] createAccumulator() {
             return (Object[]) this.constructorArgsDefaults.clone();
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.Adapter
+        @Override
         public void readField(Object[] objArr, JsonReader jsonReader, BoundField boundField) throws IOException {
             Integer num = this.componentIndices.get(boundField.fieldName);
             if (num == null) {
@@ -497,8 +379,7 @@ public final class ReflectiveTypeAdapterFactory implements TypeAdapterFactory {
             boundField.readIntoArray(jsonReader, num.intValue(), objArr);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.Adapter
+        @Override
         public T finalize(Object[] objArr) {
             try {
                 return this.constructor.newInstance(objArr);

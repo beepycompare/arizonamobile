@@ -4,13 +4,11 @@ import com.google.common.collect.Iterables;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.util.List;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzse implements zzro {
     private OutputStream zza;
     private zzsm zzb;
 
-    @Override // com.google.android.gms.internal.measurement.zzro
+    @Override
     public final void zza(List list) throws IOException {
         OutputStream outputStream = (OutputStream) Iterables.getLast(list);
         if (outputStream instanceof zzsm) {
@@ -19,7 +17,7 @@ public final class zzse implements zzro {
         }
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzro
+    @Override
     public final void zzb() throws IOException {
         zzc();
     }

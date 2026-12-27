@@ -3,10 +3,8 @@ package com.google.android.gms.internal.measurement;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.Map;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzabe {
-    public static final /* synthetic */ int zza = 0;
+    public static final int zza = 0;
     private static final Comparator zzb = new zzaax();
     private static final zzabe zzc = new zzabe(new zzabc(Collections.emptyList()));
     private final zzabc zzd;

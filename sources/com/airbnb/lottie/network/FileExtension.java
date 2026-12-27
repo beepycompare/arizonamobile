@@ -1,12 +1,11 @@
 package com.airbnb.lottie.network;
 
 import com.arizona.launcher.updater.archive.manifest.OriginalTzArchiveManifestParser;
-/* loaded from: classes3.dex */
 public enum FileExtension {
     JSON(".json"),
     ZIP(OriginalTzArchiveManifestParser.ZIP_SUFFIX),
     GZIP(".gz");
-    
+
     public final String extension;
 
     FileExtension(String str) {
@@ -17,7 +16,7 @@ public enum FileExtension {
         return ".temp" + this.extension;
     }
 
-    @Override // java.lang.Enum
+    @Override
     public String toString() {
         return this.extension;
     }

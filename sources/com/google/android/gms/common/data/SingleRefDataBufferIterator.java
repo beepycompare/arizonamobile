@@ -2,8 +2,6 @@ package com.google.android.gms.common.data;
 
 import com.google.android.gms.common.internal.Preconditions;
 import java.util.NoSuchElementException;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public class SingleRefDataBufferIterator<T> extends DataBufferIterator<T> {
     private Object zac;
 
@@ -11,7 +9,7 @@ public class SingleRefDataBufferIterator<T> extends DataBufferIterator<T> {
         super(dataBuffer);
     }
 
-    @Override // com.google.android.gms.common.data.DataBufferIterator, java.util.Iterator
+    @Override
     public final Object next() {
         if (hasNext()) {
             int i = this.zab + 1;

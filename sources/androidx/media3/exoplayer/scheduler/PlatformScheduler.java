@@ -12,7 +12,6 @@ import android.os.PersistableBundle;
 import androidx.media3.common.util.Log;
 import androidx.media3.common.util.Util;
 import com.google.common.base.Preconditions;
-/* loaded from: classes3.dex */
 public final class PlatformScheduler implements Scheduler {
     private static final String KEY_REQUIREMENTS = "requirements";
     private static final String KEY_SERVICE_ACTION = "service_action";
@@ -34,18 +33,18 @@ public final class PlatformScheduler implements Scheduler {
         this.jobScheduler = (JobScheduler) Preconditions.checkNotNull((JobScheduler) applicationContext.getSystemService("jobscheduler"));
     }
 
-    @Override // androidx.media3.exoplayer.scheduler.Scheduler
+    @Override
     public boolean schedule(Requirements requirements, String str, String str2) {
         return this.jobScheduler.schedule(buildJobInfo(this.jobId, this.jobServiceComponentName, requirements, str2, str)) == 1;
     }
 
-    @Override // androidx.media3.exoplayer.scheduler.Scheduler
+    @Override
     public boolean cancel() {
         this.jobScheduler.cancel(this.jobId);
         return true;
     }
 
-    @Override // androidx.media3.exoplayer.scheduler.Scheduler
+    @Override
     public Requirements getSupportedRequirements(Requirements requirements) {
         return requirements.filterRequirements(SUPPORTED_REQUIREMENTS);
     }
@@ -75,14 +74,13 @@ public final class PlatformScheduler implements Scheduler {
         return builder.build();
     }
 
-    /* loaded from: classes3.dex */
     public static final class PlatformSchedulerService extends JobService {
-        @Override // android.app.job.JobService
+        @Override
         public boolean onStopJob(JobParameters jobParameters) {
             return false;
         }
 
-        @Override // android.app.job.JobService
+        @Override
         public boolean onStartJob(JobParameters jobParameters) {
             PersistableBundle extras = jobParameters.getExtras();
             int notMetRequirements = new Requirements(extras.getInt("requirements")).getNotMetRequirements(this);

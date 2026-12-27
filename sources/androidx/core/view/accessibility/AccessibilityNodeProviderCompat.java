@@ -6,7 +6,6 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import android.view.accessibility.AccessibilityNodeProvider;
 import java.util.ArrayList;
 import java.util.List;
-/* loaded from: classes2.dex */
 public class AccessibilityNodeProviderCompat {
     public static final int HOST_VIEW_ID = -1;
     private final Object mProvider;
@@ -30,7 +29,6 @@ public class AccessibilityNodeProviderCompat {
         return false;
     }
 
-    /* loaded from: classes2.dex */
     static class AccessibilityNodeProviderApi19 extends AccessibilityNodeProvider {
         final AccessibilityNodeProviderCompat mCompat;
 
@@ -38,7 +36,7 @@ public class AccessibilityNodeProviderCompat {
             this.mCompat = accessibilityNodeProviderCompat;
         }
 
-        @Override // android.view.accessibility.AccessibilityNodeProvider
+        @Override
         public AccessibilityNodeInfo createAccessibilityNodeInfo(int i) {
             AccessibilityNodeInfoCompat createAccessibilityNodeInfo = this.mCompat.createAccessibilityNodeInfo(i);
             if (createAccessibilityNodeInfo == null) {
@@ -47,7 +45,7 @@ public class AccessibilityNodeProviderCompat {
             return createAccessibilityNodeInfo.unwrap();
         }
 
-        @Override // android.view.accessibility.AccessibilityNodeProvider
+        @Override
         public List<AccessibilityNodeInfo> findAccessibilityNodeInfosByText(String str, int i) {
             List<AccessibilityNodeInfoCompat> findAccessibilityNodeInfosByText = this.mCompat.findAccessibilityNodeInfosByText(str, i);
             if (findAccessibilityNodeInfosByText == null) {
@@ -61,12 +59,12 @@ public class AccessibilityNodeProviderCompat {
             return arrayList;
         }
 
-        @Override // android.view.accessibility.AccessibilityNodeProvider
+        @Override
         public boolean performAction(int i, int i2, Bundle bundle) {
             return this.mCompat.performAction(i, i2, bundle);
         }
 
-        @Override // android.view.accessibility.AccessibilityNodeProvider
+        @Override
         public AccessibilityNodeInfo findFocus(int i) {
             AccessibilityNodeInfoCompat findFocus = this.mCompat.findFocus(i);
             if (findFocus == null) {
@@ -76,13 +74,12 @@ public class AccessibilityNodeProviderCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     static class AccessibilityNodeProviderApi26 extends AccessibilityNodeProviderApi19 {
         AccessibilityNodeProviderApi26(AccessibilityNodeProviderCompat accessibilityNodeProviderCompat) {
             super(accessibilityNodeProviderCompat);
         }
 
-        @Override // android.view.accessibility.AccessibilityNodeProvider
+        @Override
         public void addExtraDataToAccessibilityNodeInfo(int i, AccessibilityNodeInfo accessibilityNodeInfo, String str, Bundle bundle) {
             this.mCompat.addExtraDataToAccessibilityNodeInfo(i, AccessibilityNodeInfoCompat.wrap(accessibilityNodeInfo), str, bundle);
         }

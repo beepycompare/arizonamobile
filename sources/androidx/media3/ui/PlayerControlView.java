@@ -3,7 +3,6 @@ package androidx.media3.ui;
 import android.content.Context;
 import android.content.res.Resources;
 import android.content.res.TypedArray;
-import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.os.Handler;
@@ -17,7 +16,6 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.PopupWindow;
 import android.widget.TextView;
-import androidx.core.content.res.ResourcesCompat;
 import androidx.media3.common.C;
 import androidx.media3.common.Format;
 import androidx.media3.common.MediaLibraryInfo;
@@ -33,7 +31,6 @@ import androidx.media3.common.util.RepeatModeUtil;
 import androidx.media3.common.util.Util;
 import androidx.media3.ui.PlayerControlView;
 import androidx.media3.ui.TimeBar;
-import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.google.common.base.Preconditions;
 import com.google.common.collect.ImmutableList;
@@ -48,12 +45,10 @@ import java.util.Collections;
 import java.util.Formatter;
 import java.util.Iterator;
 import java.util.List;
-import java.util.Locale;
 import java.util.Objects;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.Executor;
 import org.checkerframework.checker.nullness.qual.EnsuresNonNullIf;
-/* loaded from: classes3.dex */
 public class PlayerControlView extends FrameLayout {
     public static final int DEFAULT_REPEAT_TOGGLE_MODES = 0;
     public static final int DEFAULT_SHOW_TIMEOUT_MS = 5000;
@@ -150,18 +145,15 @@ public class PlayerControlView extends FrameLayout {
     private final Timeline.Window window;
 
     @Deprecated
-    /* loaded from: classes3.dex */
     public interface OnFullScreenModeChangedListener {
         void onFullScreenModeChanged(boolean z);
     }
 
-    /* loaded from: classes3.dex */
     public interface ProgressUpdateListener {
         void onProgressUpdate(long j, long j2);
     }
 
     @Deprecated
-    /* loaded from: classes3.dex */
     public interface VisibilityListener {
         void onVisibilityChange(int i);
     }
@@ -170,7 +162,7 @@ public class PlayerControlView extends FrameLayout {
         return i == 90 || i == 89 || i == 85 || i == 79 || i == 126 || i == 127 || i == 87 || i == 88;
     }
 
-    @Override // android.view.View
+    @Override
     public boolean hasOverlappingRendering() {
         return false;
     }
@@ -192,824 +184,16 @@ public class PlayerControlView extends FrameLayout {
         this(context, attributeSet, i, attributeSet);
     }
 
-    /* JADX WARN: Can't wrap try/catch for region: R(54:1|(4:3|4|5|6)(1:125)|7|(6:8|9|10|11|12|13)|(6:14|15|16|17|18|19)|(3:20|21|22)|23|24|25|26|27|28|29|30|31|32|33|34|(1:36)|37|(1:39)|40|(1:42)|43|(1:45)|46|(1:48)(1:(1:97)(1:98))|49|(1:51)|52|(1:54)|55|(1:57)|58|(1:60)|61|(1:63)(1:(1:94)(1:95))|64|(1:66)|67|(1:69)(2:89|(1:91)(1:92))|70|(1:72)|73|(1:75)|76|(1:78)|79|(1:81)(1:88)|82|(1:84)|85|86|(1:(0))) */
-    /* JADX WARN: Can't wrap try/catch for region: R(59:1|(4:3|4|5|6)(1:125)|7|8|9|10|11|12|13|(6:14|15|16|17|18|19)|(3:20|21|22)|23|24|25|26|27|28|29|30|31|32|33|34|(1:36)|37|(1:39)|40|(1:42)|43|(1:45)|46|(1:48)(1:(1:97)(1:98))|49|(1:51)|52|(1:54)|55|(1:57)|58|(1:60)|61|(1:63)(1:(1:94)(1:95))|64|(1:66)|67|(1:69)(2:89|(1:91)(1:92))|70|(1:72)|73|(1:75)|76|(1:78)|79|(1:81)(1:88)|82|(1:84)|85|86|(1:(0))) */
-    /* JADX WARN: Code restructure failed: missing block: B:37:0x0250, code lost:
-        r1 = null;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:38:0x0252, code lost:
-        r2 = null;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:39:0x0253, code lost:
-        r4 = null;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:102:0x05f2  */
-    /* JADX WARN: Removed duplicated region for block: B:42:0x027a  */
-    /* JADX WARN: Removed duplicated region for block: B:45:0x02ad  */
-    /* JADX WARN: Removed duplicated region for block: B:48:0x02bc  */
-    /* JADX WARN: Removed duplicated region for block: B:51:0x02cb  */
-    /* JADX WARN: Removed duplicated region for block: B:54:0x02e0  */
-    /* JADX WARN: Removed duplicated region for block: B:55:0x02fd  */
-    /* JADX WARN: Removed duplicated region for block: B:60:0x0368  */
-    /* JADX WARN: Removed duplicated region for block: B:63:0x0385  */
-    /* JADX WARN: Removed duplicated region for block: B:66:0x0396  */
-    /* JADX WARN: Removed duplicated region for block: B:69:0x03b0  */
-    /* JADX WARN: Removed duplicated region for block: B:72:0x03d4  */
-    /* JADX WARN: Removed duplicated region for block: B:73:0x03e3  */
-    /* JADX WARN: Removed duplicated region for block: B:78:0x03f5  */
-    /* JADX WARN: Removed duplicated region for block: B:81:0x040c  */
-    /* JADX WARN: Removed duplicated region for block: B:82:0x041b  */
-    /* JADX WARN: Removed duplicated region for block: B:88:0x042e  */
-    /* JADX WARN: Removed duplicated region for block: B:91:0x043f  */
-    /* JADX WARN: Removed duplicated region for block: B:94:0x0450  */
-    /* JADX WARN: Removed duplicated region for block: B:97:0x0477  */
-    /* JADX WARN: Removed duplicated region for block: B:98:0x0483  */
-    /* JADX WARN: Type inference failed for: r21v0 */
-    /* JADX WARN: Type inference failed for: r21v1 */
-    /* JADX WARN: Type inference failed for: r21v2 */
-    /* JADX WARN: Type inference failed for: r21v3 */
-    /* JADX WARN: Type inference failed for: r43v1 */
-    /* JADX WARN: Type inference failed for: r43v2 */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public PlayerControlView(Context context, AttributeSet attributeSet, int i, AttributeSet attributeSet2) {
-        super(context, attributeSet, i);
-        int i2;
-        final PlayerControlView playerControlView;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        int i9;
-        boolean z;
-        boolean z2;
-        boolean z3;
-        boolean z4;
-        boolean z5;
-        boolean z6;
-        boolean z7;
-        boolean z8;
-        int i10;
-        int i11;
-        int i12;
-        String str;
-        String str2;
-        Class<?> cls;
-        Method method;
-        int i13;
-        Method method2;
-        ImageView imageView;
-        View findViewById;
-        View findViewById2;
-        View findViewById3;
-        TimeBar timeBar;
-        boolean z9;
-        int i14;
-        Context context2;
-        ImageView imageView2;
-        int i15;
-        boolean z10;
-        boolean z11;
-        int i16;
-        TextView textView;
-        ?? r21;
-        final PlayerControlView playerControlView2;
-        boolean z12;
-        int i17;
-        TimeBar timeBar2;
-        ImageView imageView3;
-        ImageView imageView4;
-        ImageView imageView5;
-        ImageView imageView6;
-        View view;
-        ImageView imageView7;
-        View view2;
-        ImageView imageView8;
-        ImageView imageView9;
-        ImageView imageView10;
-        boolean z13;
-        int i18 = R.layout.exo_player_control_view;
-        int i19 = R.drawable.exo_styled_controls_play;
-        int i20 = R.drawable.exo_styled_controls_pause;
-        int i21 = R.drawable.exo_styled_controls_next;
-        int i22 = R.drawable.exo_styled_controls_simple_fastforward;
-        int i23 = R.drawable.exo_styled_controls_previous;
-        int i24 = R.drawable.exo_styled_controls_simple_rewind;
-        int i25 = R.drawable.exo_styled_controls_fullscreen_exit;
-        int i26 = R.drawable.exo_styled_controls_fullscreen_enter;
-        int i27 = R.drawable.exo_styled_controls_repeat_off;
-        int i28 = R.drawable.exo_styled_controls_repeat_one;
-        int i29 = R.drawable.exo_styled_controls_repeat_all;
-        int i30 = R.drawable.exo_styled_controls_shuffle_on;
-        int i31 = R.drawable.exo_styled_controls_shuffle_off;
-        int i32 = R.drawable.exo_styled_controls_subtitle_on;
-        int i33 = R.drawable.exo_styled_controls_subtitle_off;
-        int i34 = R.drawable.exo_styled_controls_vr;
-        this.showPlayButtonIfSuppressed = true;
-        this.showTimeoutMs = 5000;
-        this.repeatToggleModes = 0;
-        this.timeBarMinUpdateIntervalMs = 200;
-        if (attributeSet2 != null) {
-            TypedArray obtainStyledAttributes = context.getTheme().obtainStyledAttributes(attributeSet2, R.styleable.PlayerControlView, i, 0);
-            try {
-                int resourceId = obtainStyledAttributes.getResourceId(R.styleable.PlayerControlView_controller_layout_id, i18);
-                i19 = obtainStyledAttributes.getResourceId(R.styleable.PlayerControlView_play_icon, i19);
-                i20 = obtainStyledAttributes.getResourceId(R.styleable.PlayerControlView_pause_icon, i20);
-                int resourceId2 = obtainStyledAttributes.getResourceId(R.styleable.PlayerControlView_next_icon, i21);
-                int resourceId3 = obtainStyledAttributes.getResourceId(R.styleable.PlayerControlView_fastforward_icon, i22);
-                i23 = obtainStyledAttributes.getResourceId(R.styleable.PlayerControlView_previous_icon, i23);
-                i24 = obtainStyledAttributes.getResourceId(R.styleable.PlayerControlView_rewind_icon, i24);
-                int resourceId4 = obtainStyledAttributes.getResourceId(R.styleable.PlayerControlView_fullscreen_exit_icon, i25);
-                int resourceId5 = obtainStyledAttributes.getResourceId(R.styleable.PlayerControlView_fullscreen_enter_icon, i26);
-                int resourceId6 = obtainStyledAttributes.getResourceId(R.styleable.PlayerControlView_repeat_off_icon, i27);
-                int resourceId7 = obtainStyledAttributes.getResourceId(R.styleable.PlayerControlView_repeat_one_icon, i28);
-                int resourceId8 = obtainStyledAttributes.getResourceId(R.styleable.PlayerControlView_repeat_all_icon, i29);
-                int resourceId9 = obtainStyledAttributes.getResourceId(R.styleable.PlayerControlView_shuffle_on_icon, i30);
-                int resourceId10 = obtainStyledAttributes.getResourceId(R.styleable.PlayerControlView_shuffle_off_icon, i31);
-                i32 = obtainStyledAttributes.getResourceId(R.styleable.PlayerControlView_subtitle_on_icon, i32);
-                i33 = obtainStyledAttributes.getResourceId(R.styleable.PlayerControlView_subtitle_off_icon, i33);
-                int resourceId11 = obtainStyledAttributes.getResourceId(R.styleable.PlayerControlView_vr_icon, i34);
-                playerControlView = this;
-                playerControlView.showTimeoutMs = obtainStyledAttributes.getInt(R.styleable.PlayerControlView_show_timeout, playerControlView.showTimeoutMs);
-                playerControlView.repeatToggleModes = getRepeatToggleModes(obtainStyledAttributes, playerControlView.repeatToggleModes);
-                boolean z14 = obtainStyledAttributes.getBoolean(R.styleable.PlayerControlView_show_rewind_button, true);
-                boolean z15 = obtainStyledAttributes.getBoolean(R.styleable.PlayerControlView_show_fastforward_button, true);
-                boolean z16 = obtainStyledAttributes.getBoolean(R.styleable.PlayerControlView_show_previous_button, true);
-                boolean z17 = obtainStyledAttributes.getBoolean(R.styleable.PlayerControlView_show_next_button, true);
-                boolean z18 = obtainStyledAttributes.getBoolean(R.styleable.PlayerControlView_show_shuffle_button, false);
-                boolean z19 = obtainStyledAttributes.getBoolean(R.styleable.PlayerControlView_show_subtitle_button, false);
-                boolean z20 = obtainStyledAttributes.getBoolean(R.styleable.PlayerControlView_show_vr_button, false);
-                playerControlView.timeBarScrubbingEnabled = obtainStyledAttributes.getBoolean(R.styleable.PlayerControlView_time_bar_scrubbing_enabled, false);
-                playerControlView.setTimeBarMinUpdateInterval(obtainStyledAttributes.getInt(R.styleable.PlayerControlView_time_bar_min_update_interval, playerControlView.timeBarMinUpdateIntervalMs));
-                boolean z21 = obtainStyledAttributes.getBoolean(R.styleable.PlayerControlView_animation_enabled, true);
-                obtainStyledAttributes.recycle();
-                i4 = resourceId3;
-                i5 = resourceId4;
-                i6 = resourceId5;
-                i7 = resourceId6;
-                i8 = resourceId7;
-                i9 = resourceId8;
-                i2 = resourceId;
-                z = z14;
-                z2 = z15;
-                z3 = z16;
-                z4 = z17;
-                z6 = z18;
-                z7 = z19;
-                z8 = z20;
-                i10 = resourceId10;
-                z5 = z21;
-                i3 = resourceId2;
-                i11 = resourceId11;
-                i12 = resourceId9;
-            } catch (Throwable th) {
-                obtainStyledAttributes.recycle();
-                throw th;
-            }
-        } else {
-            i2 = i18;
-            playerControlView = this;
-            i3 = i21;
-            i4 = i22;
-            i5 = i25;
-            i6 = i26;
-            i7 = i27;
-            i8 = i28;
-            i9 = i29;
-            z = true;
-            z2 = true;
-            z3 = true;
-            z4 = true;
-            z5 = true;
-            z6 = false;
-            z7 = false;
-            z8 = false;
-            i10 = i31;
-            i11 = i34;
-            i12 = i30;
-        }
-        int i35 = i23;
-        int i36 = i24;
-        int i37 = i32;
-        int i38 = i33;
-        LayoutInflater.from(context).inflate(i2, playerControlView);
-        playerControlView.setDescendantFocusability(262144);
-        playerControlView.componentListener = new ComponentListener();
-        playerControlView.visibilityListeners = new CopyOnWriteArrayList<>();
-        playerControlView.period = new Timeline.Period();
-        playerControlView.window = new Timeline.Window();
-        StringBuilder sb = new StringBuilder();
-        playerControlView.formatBuilder = sb;
-        int i39 = i19;
-        playerControlView.formatter = new Formatter(sb, Locale.getDefault());
-        playerControlView.adGroupTimesMs = new long[0];
-        playerControlView.playedAdGroups = new boolean[0];
-        playerControlView.extraAdGroupTimesMs = new long[0];
-        playerControlView.extraPlayedAdGroups = new boolean[0];
-        playerControlView.updateProgressAction = new Runnable() { // from class: androidx.media3.ui.PlayerControlView$$ExternalSyntheticLambda1
-            @Override // java.lang.Runnable
-            public final void run() {
-                PlayerControlView.this.updateProgress();
-            }
-        };
-        try {
-            cls = Class.forName("androidx.media3.exoplayer.ExoPlayer");
-            try {
-                str2 = "setScrubbingModeEnabled";
-            } catch (ClassNotFoundException | NoSuchMethodException unused) {
-                str = "isScrubbingModeEnabled";
-                str2 = "setScrubbingModeEnabled";
-            }
-        } catch (ClassNotFoundException | NoSuchMethodException unused2) {
-            str = "isScrubbingModeEnabled";
-            str2 = "setScrubbingModeEnabled";
-            cls = null;
-        }
-        try {
-            method = cls.getMethod(str2, Boolean.TYPE);
-            try {
-                str = "isScrubbingModeEnabled";
-            } catch (ClassNotFoundException | NoSuchMethodException unused3) {
-                str = "isScrubbingModeEnabled";
-            }
-        } catch (ClassNotFoundException | NoSuchMethodException unused4) {
-            str = "isScrubbingModeEnabled";
-            method = null;
-            i13 = i20;
-            method2 = null;
-            playerControlView.exoplayerClazz = cls;
-            playerControlView.setScrubbingModeEnabledMethod = method;
-            playerControlView.isScrubbingModeEnabledMethod = method2;
-            Class<?> cls2 = Class.forName("androidx.media3.transformer.CompositionPlayer");
-            Class<?>[] clsArr = new Class[1];
-            clsArr[0] = Boolean.TYPE;
-            Method method3 = cls2.getMethod(str2, clsArr);
-            Method method4 = cls2.getMethod(str, new Class[0]);
-            playerControlView.compositionPlayerClazz = cls2;
-            playerControlView.compositionPlayerSetScrubbingModeEnabledMethod = method3;
-            playerControlView.compositionPlayerIsScrubbingModeEnabledMethod = method4;
-            playerControlView.durationView = (TextView) playerControlView.findViewById(R.id.exo_duration);
-            playerControlView.positionView = (TextView) playerControlView.findViewById(R.id.exo_position);
-            imageView = (ImageView) playerControlView.findViewById(R.id.exo_subtitle);
-            playerControlView.subtitleButton = imageView;
-            if (imageView != null) {
-            }
-            ImageView imageView11 = (ImageView) playerControlView.findViewById(R.id.exo_fullscreen);
-            playerControlView.fullscreenButton = imageView11;
-            initializeFullscreenButton(imageView11, new View.OnClickListener() { // from class: androidx.media3.ui.PlayerControlView$$ExternalSyntheticLambda2
-                @Override // android.view.View.OnClickListener
-                public final void onClick(View view3) {
-                    PlayerControlView.this.onFullscreenButtonClicked(view3);
-                }
-            });
-            ImageView imageView12 = (ImageView) playerControlView.findViewById(R.id.exo_minimal_fullscreen);
-            playerControlView.minimalFullscreenButton = imageView12;
-            initializeFullscreenButton(imageView12, new View.OnClickListener() { // from class: androidx.media3.ui.PlayerControlView$$ExternalSyntheticLambda2
-                @Override // android.view.View.OnClickListener
-                public final void onClick(View view3) {
-                    PlayerControlView.this.onFullscreenButtonClicked(view3);
-                }
-            });
-            findViewById = playerControlView.findViewById(R.id.exo_settings);
-            playerControlView.settingsButton = findViewById;
-            if (findViewById != null) {
-            }
-            findViewById2 = playerControlView.findViewById(R.id.exo_playback_speed);
-            playerControlView.playbackSpeedButton = findViewById2;
-            if (findViewById2 != null) {
-            }
-            findViewById3 = playerControlView.findViewById(R.id.exo_audio_track);
-            playerControlView.audioTrackButton = findViewById3;
-            if (findViewById3 != null) {
-            }
-            timeBar = (TimeBar) playerControlView.findViewById(R.id.exo_progress);
-            View findViewById4 = playerControlView.findViewById(R.id.exo_progress_placeholder);
-            if (timeBar != null) {
-            }
-            timeBar2 = playerControlView2.timeBar;
-            if (timeBar2 != null) {
-            }
-            playerControlView2.handler = Util.createHandlerForCurrentLooper();
-            Resources resources = context2.getResources();
-            playerControlView2.resources = resources;
-            imageView3 = (ImageView) playerControlView2.findViewById(R.id.exo_play_pause);
-            playerControlView2.playPauseButton = imageView3;
-            if (imageView3 != null) {
-            }
-            imageView4 = (ImageView) playerControlView2.findViewById(R.id.exo_prev);
-            playerControlView2.previousButton = imageView4;
-            if (imageView4 != null) {
-            }
-            imageView5 = (ImageView) playerControlView2.findViewById(R.id.exo_next);
-            playerControlView2.nextButton = imageView5;
-            if (imageView5 != null) {
-            }
-            Typeface font = ResourcesCompat.getFont(context2, R.font.roboto_medium_numbers);
-            imageView6 = (ImageView) playerControlView2.findViewById(R.id.exo_rew);
-            TextView textView2 = (TextView) playerControlView2.findViewById(R.id.exo_rew_with_amount);
-            if (imageView6 != null) {
-            }
-            view = playerControlView2.rewindButton;
-            if (view != null) {
-            }
-            imageView7 = (ImageView) playerControlView2.findViewById(R.id.exo_ffwd);
-            TextView textView3 = (TextView) playerControlView2.findViewById(R.id.exo_ffwd_with_amount);
-            if (imageView7 != null) {
-            }
-            view2 = playerControlView2.fastForwardButton;
-            if (view2 != null) {
-            }
-            imageView8 = (ImageView) playerControlView2.findViewById(R.id.exo_repeat_toggle);
-            playerControlView2.repeatToggleButton = imageView8;
-            if (imageView8 != null) {
-            }
-            imageView9 = (ImageView) playerControlView2.findViewById(R.id.exo_shuffle);
-            playerControlView2.shuffleButton = imageView9;
-            if (imageView9 != null) {
-            }
-            playerControlView2.buttonAlphaEnabled = resources.getInteger(R.integer.exo_media_button_opacity_percentage_enabled) / 100.0f;
-            playerControlView2.buttonAlphaDisabled = resources.getInteger(R.integer.exo_media_button_opacity_percentage_disabled) / 100.0f;
-            imageView10 = (ImageView) playerControlView2.findViewById(R.id.exo_vr);
-            playerControlView2.vrButton = imageView10;
-            if (imageView10 != null) {
-            }
-            PlayerControlViewLayoutManager playerControlViewLayoutManager = new PlayerControlViewLayoutManager(playerControlView2);
-            playerControlView2.controlViewLayoutManager = playerControlViewLayoutManager;
-            playerControlViewLayoutManager.setAnimationEnabled(z5);
-            boolean z22 = z13;
-            String[] strArr = new String[2];
-            Drawable[] drawableArr = new Drawable[2];
-            strArr[z22 ? 1 : 0] = resources.getString(R.string.exo_controls_playback_speed);
-            drawableArr[z22 ? 1 : 0] = Util.getDrawable(context2, resources, R.drawable.exo_styled_controls_speed);
-            strArr[r21] = resources.getString(R.string.exo_track_selection_title_audio);
-            drawableArr[r21] = Util.getDrawable(context2, resources, R.drawable.exo_styled_controls_audiotrack);
-            SettingsAdapter settingsAdapter = new SettingsAdapter(strArr, drawableArr);
-            playerControlView2.settingsAdapter = settingsAdapter;
-            playerControlView2.settingsWindowMargin = resources.getDimensionPixelSize(R.dimen.exo_settings_offset);
-            RecyclerView recyclerView = (RecyclerView) LayoutInflater.from(context2).inflate(R.layout.exo_styled_settings_list, (ViewGroup) null);
-            playerControlView2.settingsView = recyclerView;
-            recyclerView.setAdapter(settingsAdapter);
-            recyclerView.setLayoutManager(new LinearLayoutManager(playerControlView2.getContext()));
-            boolean z23 = r21;
-            PopupWindow popupWindow = new PopupWindow(recyclerView, -2, -2, z23);
-            playerControlView2.settingsWindow = popupWindow;
-            popupWindow.setOnDismissListener(playerControlView2.componentListener);
-            playerControlView2.needToHideBars = z23;
-            playerControlView2.trackNameProvider = new DefaultTrackNameProvider(playerControlView2.getResources());
-            playerControlView2.subtitleOnButtonDrawable = Util.getDrawable(context2, resources, i37);
-            playerControlView2.subtitleOffButtonDrawable = Util.getDrawable(context2, resources, i38);
-            playerControlView2.subtitleOnContentDescription = resources.getString(R.string.exo_controls_cc_enabled_description);
-            playerControlView2.subtitleOffContentDescription = resources.getString(R.string.exo_controls_cc_disabled_description);
-            playerControlView2.textTrackSelectionAdapter = new TextTrackSelectionAdapter();
-            playerControlView2.audioTrackSelectionAdapter = new AudioTrackSelectionAdapter();
-            playerControlView2.playbackSpeedAdapter = new PlaybackSpeedAdapter(resources.getStringArray(R.array.exo_controls_playback_speeds), PLAYBACK_SPEEDS);
-            playerControlView2.playButtonDrawable = Util.getDrawable(context2, resources, i14);
-            playerControlView2.pauseButtonDrawable = Util.getDrawable(context2, resources, i16);
-            playerControlView2.fullscreenExitDrawable = Util.getDrawable(context2, resources, i5);
-            playerControlView2.fullscreenEnterDrawable = Util.getDrawable(context2, resources, i6);
-            playerControlView2.repeatOffButtonDrawable = Util.getDrawable(context2, resources, i7);
-            playerControlView2.repeatOneButtonDrawable = Util.getDrawable(context2, resources, i8);
-            playerControlView2.repeatAllButtonDrawable = Util.getDrawable(context2, resources, i9);
-            playerControlView2.shuffleOnButtonDrawable = Util.getDrawable(context2, resources, i12);
-            playerControlView2.shuffleOffButtonDrawable = Util.getDrawable(context2, resources, i15);
-            playerControlView2.fullscreenExitContentDescription = resources.getString(R.string.exo_controls_fullscreen_exit_description);
-            playerControlView2.fullscreenEnterContentDescription = resources.getString(R.string.exo_controls_fullscreen_enter_description);
-            playerControlView2.repeatOffButtonContentDescription = resources.getString(R.string.exo_controls_repeat_off_description);
-            playerControlView2.repeatOneButtonContentDescription = resources.getString(R.string.exo_controls_repeat_one_description);
-            playerControlView2.repeatAllButtonContentDescription = resources.getString(R.string.exo_controls_repeat_all_description);
-            playerControlView2.shuffleOnContentDescription = resources.getString(R.string.exo_controls_shuffle_on_description);
-            playerControlView2.shuffleOffContentDescription = resources.getString(R.string.exo_controls_shuffle_off_description);
-            playerControlViewLayoutManager.setShowButton((ViewGroup) playerControlView2.findViewById(R.id.exo_bottom_bar), true);
-            playerControlViewLayoutManager.setShowButton(playerControlView2.fastForwardButton, z10);
-            playerControlViewLayoutManager.setShowButton(playerControlView2.rewindButton, z9);
-            playerControlViewLayoutManager.setShowButton(imageView4, z12);
-            playerControlViewLayoutManager.setShowButton(imageView5, z11);
-            playerControlViewLayoutManager.setShowButton(imageView9, z6);
-            playerControlViewLayoutManager.setShowButton(imageView2, z7);
-            playerControlViewLayoutManager.setShowButton(imageView10, z8);
-            playerControlViewLayoutManager.setShowButton(imageView8, playerControlView2.repeatToggleModes == 0 ? z22 ? 1 : 0 : true);
-            playerControlView2.addOnLayoutChangeListener(new View.OnLayoutChangeListener() { // from class: androidx.media3.ui.PlayerControlView$$ExternalSyntheticLambda3
-                @Override // android.view.View.OnLayoutChangeListener
-                public final void onLayoutChange(View view3, int i40, int i41, int i42, int i43, int i44, int i45, int i46, int i47) {
-                    PlayerControlView.this.onLayoutChange(view3, i40, i41, i42, i43, i44, i45, i46, i47);
-                }
-            });
-        }
-        try {
-            i13 = i20;
-            method2 = cls.getMethod(str, new Class[0]);
-        } catch (ClassNotFoundException | NoSuchMethodException unused5) {
-            i13 = i20;
-            method2 = null;
-            playerControlView.exoplayerClazz = cls;
-            playerControlView.setScrubbingModeEnabledMethod = method;
-            playerControlView.isScrubbingModeEnabledMethod = method2;
-            Class<?> cls22 = Class.forName("androidx.media3.transformer.CompositionPlayer");
-            Class<?>[] clsArr2 = new Class[1];
-            clsArr2[0] = Boolean.TYPE;
-            Method method32 = cls22.getMethod(str2, clsArr2);
-            Method method42 = cls22.getMethod(str, new Class[0]);
-            playerControlView.compositionPlayerClazz = cls22;
-            playerControlView.compositionPlayerSetScrubbingModeEnabledMethod = method32;
-            playerControlView.compositionPlayerIsScrubbingModeEnabledMethod = method42;
-            playerControlView.durationView = (TextView) playerControlView.findViewById(R.id.exo_duration);
-            playerControlView.positionView = (TextView) playerControlView.findViewById(R.id.exo_position);
-            imageView = (ImageView) playerControlView.findViewById(R.id.exo_subtitle);
-            playerControlView.subtitleButton = imageView;
-            if (imageView != null) {
-            }
-            ImageView imageView112 = (ImageView) playerControlView.findViewById(R.id.exo_fullscreen);
-            playerControlView.fullscreenButton = imageView112;
-            initializeFullscreenButton(imageView112, new View.OnClickListener() { // from class: androidx.media3.ui.PlayerControlView$$ExternalSyntheticLambda2
-                @Override // android.view.View.OnClickListener
-                public final void onClick(View view3) {
-                    PlayerControlView.this.onFullscreenButtonClicked(view3);
-                }
-            });
-            ImageView imageView122 = (ImageView) playerControlView.findViewById(R.id.exo_minimal_fullscreen);
-            playerControlView.minimalFullscreenButton = imageView122;
-            initializeFullscreenButton(imageView122, new View.OnClickListener() { // from class: androidx.media3.ui.PlayerControlView$$ExternalSyntheticLambda2
-                @Override // android.view.View.OnClickListener
-                public final void onClick(View view3) {
-                    PlayerControlView.this.onFullscreenButtonClicked(view3);
-                }
-            });
-            findViewById = playerControlView.findViewById(R.id.exo_settings);
-            playerControlView.settingsButton = findViewById;
-            if (findViewById != null) {
-            }
-            findViewById2 = playerControlView.findViewById(R.id.exo_playback_speed);
-            playerControlView.playbackSpeedButton = findViewById2;
-            if (findViewById2 != null) {
-            }
-            findViewById3 = playerControlView.findViewById(R.id.exo_audio_track);
-            playerControlView.audioTrackButton = findViewById3;
-            if (findViewById3 != null) {
-            }
-            timeBar = (TimeBar) playerControlView.findViewById(R.id.exo_progress);
-            View findViewById42 = playerControlView.findViewById(R.id.exo_progress_placeholder);
-            if (timeBar != null) {
-            }
-            timeBar2 = playerControlView2.timeBar;
-            if (timeBar2 != null) {
-            }
-            playerControlView2.handler = Util.createHandlerForCurrentLooper();
-            Resources resources2 = context2.getResources();
-            playerControlView2.resources = resources2;
-            imageView3 = (ImageView) playerControlView2.findViewById(R.id.exo_play_pause);
-            playerControlView2.playPauseButton = imageView3;
-            if (imageView3 != null) {
-            }
-            imageView4 = (ImageView) playerControlView2.findViewById(R.id.exo_prev);
-            playerControlView2.previousButton = imageView4;
-            if (imageView4 != null) {
-            }
-            imageView5 = (ImageView) playerControlView2.findViewById(R.id.exo_next);
-            playerControlView2.nextButton = imageView5;
-            if (imageView5 != null) {
-            }
-            Typeface font2 = ResourcesCompat.getFont(context2, R.font.roboto_medium_numbers);
-            imageView6 = (ImageView) playerControlView2.findViewById(R.id.exo_rew);
-            TextView textView22 = (TextView) playerControlView2.findViewById(R.id.exo_rew_with_amount);
-            if (imageView6 != null) {
-            }
-            view = playerControlView2.rewindButton;
-            if (view != null) {
-            }
-            imageView7 = (ImageView) playerControlView2.findViewById(R.id.exo_ffwd);
-            TextView textView32 = (TextView) playerControlView2.findViewById(R.id.exo_ffwd_with_amount);
-            if (imageView7 != null) {
-            }
-            view2 = playerControlView2.fastForwardButton;
-            if (view2 != null) {
-            }
-            imageView8 = (ImageView) playerControlView2.findViewById(R.id.exo_repeat_toggle);
-            playerControlView2.repeatToggleButton = imageView8;
-            if (imageView8 != null) {
-            }
-            imageView9 = (ImageView) playerControlView2.findViewById(R.id.exo_shuffle);
-            playerControlView2.shuffleButton = imageView9;
-            if (imageView9 != null) {
-            }
-            playerControlView2.buttonAlphaEnabled = resources2.getInteger(R.integer.exo_media_button_opacity_percentage_enabled) / 100.0f;
-            playerControlView2.buttonAlphaDisabled = resources2.getInteger(R.integer.exo_media_button_opacity_percentage_disabled) / 100.0f;
-            imageView10 = (ImageView) playerControlView2.findViewById(R.id.exo_vr);
-            playerControlView2.vrButton = imageView10;
-            if (imageView10 != null) {
-            }
-            PlayerControlViewLayoutManager playerControlViewLayoutManager2 = new PlayerControlViewLayoutManager(playerControlView2);
-            playerControlView2.controlViewLayoutManager = playerControlViewLayoutManager2;
-            playerControlViewLayoutManager2.setAnimationEnabled(z5);
-            boolean z222 = z13;
-            String[] strArr2 = new String[2];
-            Drawable[] drawableArr2 = new Drawable[2];
-            strArr2[z222 ? 1 : 0] = resources2.getString(R.string.exo_controls_playback_speed);
-            drawableArr2[z222 ? 1 : 0] = Util.getDrawable(context2, resources2, R.drawable.exo_styled_controls_speed);
-            strArr2[r21] = resources2.getString(R.string.exo_track_selection_title_audio);
-            drawableArr2[r21] = Util.getDrawable(context2, resources2, R.drawable.exo_styled_controls_audiotrack);
-            SettingsAdapter settingsAdapter2 = new SettingsAdapter(strArr2, drawableArr2);
-            playerControlView2.settingsAdapter = settingsAdapter2;
-            playerControlView2.settingsWindowMargin = resources2.getDimensionPixelSize(R.dimen.exo_settings_offset);
-            RecyclerView recyclerView2 = (RecyclerView) LayoutInflater.from(context2).inflate(R.layout.exo_styled_settings_list, (ViewGroup) null);
-            playerControlView2.settingsView = recyclerView2;
-            recyclerView2.setAdapter(settingsAdapter2);
-            recyclerView2.setLayoutManager(new LinearLayoutManager(playerControlView2.getContext()));
-            boolean z232 = r21;
-            PopupWindow popupWindow2 = new PopupWindow(recyclerView2, -2, -2, z232);
-            playerControlView2.settingsWindow = popupWindow2;
-            popupWindow2.setOnDismissListener(playerControlView2.componentListener);
-            playerControlView2.needToHideBars = z232;
-            playerControlView2.trackNameProvider = new DefaultTrackNameProvider(playerControlView2.getResources());
-            playerControlView2.subtitleOnButtonDrawable = Util.getDrawable(context2, resources2, i37);
-            playerControlView2.subtitleOffButtonDrawable = Util.getDrawable(context2, resources2, i38);
-            playerControlView2.subtitleOnContentDescription = resources2.getString(R.string.exo_controls_cc_enabled_description);
-            playerControlView2.subtitleOffContentDescription = resources2.getString(R.string.exo_controls_cc_disabled_description);
-            playerControlView2.textTrackSelectionAdapter = new TextTrackSelectionAdapter();
-            playerControlView2.audioTrackSelectionAdapter = new AudioTrackSelectionAdapter();
-            playerControlView2.playbackSpeedAdapter = new PlaybackSpeedAdapter(resources2.getStringArray(R.array.exo_controls_playback_speeds), PLAYBACK_SPEEDS);
-            playerControlView2.playButtonDrawable = Util.getDrawable(context2, resources2, i14);
-            playerControlView2.pauseButtonDrawable = Util.getDrawable(context2, resources2, i16);
-            playerControlView2.fullscreenExitDrawable = Util.getDrawable(context2, resources2, i5);
-            playerControlView2.fullscreenEnterDrawable = Util.getDrawable(context2, resources2, i6);
-            playerControlView2.repeatOffButtonDrawable = Util.getDrawable(context2, resources2, i7);
-            playerControlView2.repeatOneButtonDrawable = Util.getDrawable(context2, resources2, i8);
-            playerControlView2.repeatAllButtonDrawable = Util.getDrawable(context2, resources2, i9);
-            playerControlView2.shuffleOnButtonDrawable = Util.getDrawable(context2, resources2, i12);
-            playerControlView2.shuffleOffButtonDrawable = Util.getDrawable(context2, resources2, i15);
-            playerControlView2.fullscreenExitContentDescription = resources2.getString(R.string.exo_controls_fullscreen_exit_description);
-            playerControlView2.fullscreenEnterContentDescription = resources2.getString(R.string.exo_controls_fullscreen_enter_description);
-            playerControlView2.repeatOffButtonContentDescription = resources2.getString(R.string.exo_controls_repeat_off_description);
-            playerControlView2.repeatOneButtonContentDescription = resources2.getString(R.string.exo_controls_repeat_one_description);
-            playerControlView2.repeatAllButtonContentDescription = resources2.getString(R.string.exo_controls_repeat_all_description);
-            playerControlView2.shuffleOnContentDescription = resources2.getString(R.string.exo_controls_shuffle_on_description);
-            playerControlView2.shuffleOffContentDescription = resources2.getString(R.string.exo_controls_shuffle_off_description);
-            playerControlViewLayoutManager2.setShowButton((ViewGroup) playerControlView2.findViewById(R.id.exo_bottom_bar), true);
-            playerControlViewLayoutManager2.setShowButton(playerControlView2.fastForwardButton, z10);
-            playerControlViewLayoutManager2.setShowButton(playerControlView2.rewindButton, z9);
-            playerControlViewLayoutManager2.setShowButton(imageView4, z12);
-            playerControlViewLayoutManager2.setShowButton(imageView5, z11);
-            playerControlViewLayoutManager2.setShowButton(imageView9, z6);
-            playerControlViewLayoutManager2.setShowButton(imageView2, z7);
-            playerControlViewLayoutManager2.setShowButton(imageView10, z8);
-            playerControlViewLayoutManager2.setShowButton(imageView8, playerControlView2.repeatToggleModes == 0 ? z222 ? 1 : 0 : true);
-            playerControlView2.addOnLayoutChangeListener(new View.OnLayoutChangeListener() { // from class: androidx.media3.ui.PlayerControlView$$ExternalSyntheticLambda3
-                @Override // android.view.View.OnLayoutChangeListener
-                public final void onLayoutChange(View view3, int i40, int i41, int i42, int i43, int i44, int i45, int i46, int i47) {
-                    PlayerControlView.this.onLayoutChange(view3, i40, i41, i42, i43, i44, i45, i46, i47);
-                }
-            });
-        }
-        playerControlView.exoplayerClazz = cls;
-        playerControlView.setScrubbingModeEnabledMethod = method;
-        playerControlView.isScrubbingModeEnabledMethod = method2;
-        Class<?> cls222 = Class.forName("androidx.media3.transformer.CompositionPlayer");
-        Class<?>[] clsArr22 = new Class[1];
-        clsArr22[0] = Boolean.TYPE;
-        Method method322 = cls222.getMethod(str2, clsArr22);
-        Method method422 = cls222.getMethod(str, new Class[0]);
-        playerControlView.compositionPlayerClazz = cls222;
-        playerControlView.compositionPlayerSetScrubbingModeEnabledMethod = method322;
-        playerControlView.compositionPlayerIsScrubbingModeEnabledMethod = method422;
-        playerControlView.durationView = (TextView) playerControlView.findViewById(R.id.exo_duration);
-        playerControlView.positionView = (TextView) playerControlView.findViewById(R.id.exo_position);
-        imageView = (ImageView) playerControlView.findViewById(R.id.exo_subtitle);
-        playerControlView.subtitleButton = imageView;
-        if (imageView != null) {
-            imageView.setOnClickListener(playerControlView.componentListener);
-        }
-        ImageView imageView1122 = (ImageView) playerControlView.findViewById(R.id.exo_fullscreen);
-        playerControlView.fullscreenButton = imageView1122;
-        initializeFullscreenButton(imageView1122, new View.OnClickListener() { // from class: androidx.media3.ui.PlayerControlView$$ExternalSyntheticLambda2
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view3) {
-                PlayerControlView.this.onFullscreenButtonClicked(view3);
-            }
-        });
-        ImageView imageView1222 = (ImageView) playerControlView.findViewById(R.id.exo_minimal_fullscreen);
-        playerControlView.minimalFullscreenButton = imageView1222;
-        initializeFullscreenButton(imageView1222, new View.OnClickListener() { // from class: androidx.media3.ui.PlayerControlView$$ExternalSyntheticLambda2
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view3) {
-                PlayerControlView.this.onFullscreenButtonClicked(view3);
-            }
-        });
-        findViewById = playerControlView.findViewById(R.id.exo_settings);
-        playerControlView.settingsButton = findViewById;
-        if (findViewById != null) {
-            findViewById.setOnClickListener(playerControlView.componentListener);
-        }
-        findViewById2 = playerControlView.findViewById(R.id.exo_playback_speed);
-        playerControlView.playbackSpeedButton = findViewById2;
-        if (findViewById2 != null) {
-            findViewById2.setOnClickListener(playerControlView.componentListener);
-        }
-        findViewById3 = playerControlView.findViewById(R.id.exo_audio_track);
-        playerControlView.audioTrackButton = findViewById3;
-        if (findViewById3 != null) {
-            findViewById3.setOnClickListener(playerControlView.componentListener);
-        }
-        timeBar = (TimeBar) playerControlView.findViewById(R.id.exo_progress);
-        View findViewById422 = playerControlView.findViewById(R.id.exo_progress_placeholder);
-        if (timeBar != null) {
-            playerControlView.timeBar = timeBar;
-            z9 = z;
-            i14 = i39;
-            context2 = context;
-            imageView2 = imageView;
-            i15 = i10;
-            z10 = z2;
-            z11 = z4;
-            i16 = i13;
-            textView = null;
-            r21 = 1;
-            playerControlView2 = playerControlView;
-            z12 = z3;
-            i17 = i3;
-        } else if (findViewById422 != null) {
-            z9 = z;
-            i14 = i39;
-            imageView2 = imageView;
-            i15 = i10;
-            z10 = z2;
-            z11 = z4;
-            i16 = i13;
-            textView = null;
-            r21 = 1;
-            playerControlView2 = this;
-            context2 = context;
-            z12 = z3;
-            i17 = i3;
-            DefaultTimeBar defaultTimeBar = new DefaultTimeBar(context2, null, 0, attributeSet2, R.style.ExoStyledControls_TimeBar);
-            defaultTimeBar.setId(R.id.exo_progress);
-            defaultTimeBar.setLayoutParams(findViewById422.getLayoutParams());
-            ViewGroup viewGroup = (ViewGroup) findViewById422.getParent();
-            int indexOfChild = viewGroup.indexOfChild(findViewById422);
-            viewGroup.removeView(findViewById422);
-            viewGroup.addView(defaultTimeBar, indexOfChild);
-            playerControlView2.timeBar = defaultTimeBar;
-        } else {
-            z9 = z;
-            i14 = i39;
-            context2 = context;
-            imageView2 = imageView;
-            i15 = i10;
-            z10 = z2;
-            z11 = z4;
-            i16 = i13;
-            textView = null;
-            r21 = 1;
-            playerControlView2 = playerControlView;
-            z12 = z3;
-            i17 = i3;
-            playerControlView2.timeBar = null;
-        }
-        timeBar2 = playerControlView2.timeBar;
-        if (timeBar2 != null) {
-            timeBar2.addListener(playerControlView2.componentListener);
-        }
-        playerControlView2.handler = Util.createHandlerForCurrentLooper();
-        Resources resources22 = context2.getResources();
-        playerControlView2.resources = resources22;
-        imageView3 = (ImageView) playerControlView2.findViewById(R.id.exo_play_pause);
-        playerControlView2.playPauseButton = imageView3;
-        if (imageView3 != null) {
-            imageView3.setOnClickListener(playerControlView2.componentListener);
-        }
-        imageView4 = (ImageView) playerControlView2.findViewById(R.id.exo_prev);
-        playerControlView2.previousButton = imageView4;
-        if (imageView4 != null) {
-            imageView4.setImageDrawable(Util.getDrawable(context2, resources22, i35));
-            imageView4.setOnClickListener(playerControlView2.componentListener);
-        }
-        imageView5 = (ImageView) playerControlView2.findViewById(R.id.exo_next);
-        playerControlView2.nextButton = imageView5;
-        if (imageView5 != null) {
-            imageView5.setImageDrawable(Util.getDrawable(context2, resources22, i17));
-            imageView5.setOnClickListener(playerControlView2.componentListener);
-        }
-        Typeface font22 = ResourcesCompat.getFont(context2, R.font.roboto_medium_numbers);
-        imageView6 = (ImageView) playerControlView2.findViewById(R.id.exo_rew);
-        TextView textView222 = (TextView) playerControlView2.findViewById(R.id.exo_rew_with_amount);
-        if (imageView6 != null) {
-            imageView6.setImageDrawable(Util.getDrawable(context2, resources22, i36));
-            playerControlView2.rewindButton = imageView6;
-            playerControlView2.rewindButtonTextView = null;
-        } else if (textView222 != null) {
-            textView222.setTypeface(font22);
-            playerControlView2.rewindButtonTextView = textView222;
-            playerControlView2.rewindButton = textView222;
-        } else {
-            playerControlView2.rewindButtonTextView = textView;
-            playerControlView2.rewindButton = textView;
-        }
-        view = playerControlView2.rewindButton;
-        if (view != null) {
-            view.setOnClickListener(playerControlView2.componentListener);
-        }
-        imageView7 = (ImageView) playerControlView2.findViewById(R.id.exo_ffwd);
-        TextView textView322 = (TextView) playerControlView2.findViewById(R.id.exo_ffwd_with_amount);
-        if (imageView7 != null) {
-            imageView7.setImageDrawable(Util.getDrawable(context2, resources22, i4));
-            playerControlView2.fastForwardButton = imageView7;
-            playerControlView2.fastForwardButtonTextView = null;
-        } else if (textView322 != null) {
-            textView322.setTypeface(font22);
-            playerControlView2.fastForwardButtonTextView = textView322;
-            playerControlView2.fastForwardButton = textView322;
-        } else {
-            playerControlView2.fastForwardButtonTextView = null;
-            playerControlView2.fastForwardButton = null;
-        }
-        view2 = playerControlView2.fastForwardButton;
-        if (view2 != null) {
-            view2.setOnClickListener(playerControlView2.componentListener);
-        }
-        imageView8 = (ImageView) playerControlView2.findViewById(R.id.exo_repeat_toggle);
-        playerControlView2.repeatToggleButton = imageView8;
-        if (imageView8 != null) {
-            imageView8.setOnClickListener(playerControlView2.componentListener);
-        }
-        imageView9 = (ImageView) playerControlView2.findViewById(R.id.exo_shuffle);
-        playerControlView2.shuffleButton = imageView9;
-        if (imageView9 != null) {
-            imageView9.setOnClickListener(playerControlView2.componentListener);
-        }
-        playerControlView2.buttonAlphaEnabled = resources22.getInteger(R.integer.exo_media_button_opacity_percentage_enabled) / 100.0f;
-        playerControlView2.buttonAlphaDisabled = resources22.getInteger(R.integer.exo_media_button_opacity_percentage_disabled) / 100.0f;
-        imageView10 = (ImageView) playerControlView2.findViewById(R.id.exo_vr);
-        playerControlView2.vrButton = imageView10;
-        if (imageView10 != null) {
-            imageView10.setImageDrawable(Util.getDrawable(context2, resources22, i11));
-            z13 = false;
-            playerControlView2.updateButton(false, imageView10);
-        } else {
-            z13 = false;
-        }
-        PlayerControlViewLayoutManager playerControlViewLayoutManager22 = new PlayerControlViewLayoutManager(playerControlView2);
-        playerControlView2.controlViewLayoutManager = playerControlViewLayoutManager22;
-        playerControlViewLayoutManager22.setAnimationEnabled(z5);
-        boolean z2222 = z13;
-        String[] strArr22 = new String[2];
-        Drawable[] drawableArr22 = new Drawable[2];
-        strArr22[z2222 ? 1 : 0] = resources22.getString(R.string.exo_controls_playback_speed);
-        drawableArr22[z2222 ? 1 : 0] = Util.getDrawable(context2, resources22, R.drawable.exo_styled_controls_speed);
-        strArr22[r21] = resources22.getString(R.string.exo_track_selection_title_audio);
-        drawableArr22[r21] = Util.getDrawable(context2, resources22, R.drawable.exo_styled_controls_audiotrack);
-        SettingsAdapter settingsAdapter22 = new SettingsAdapter(strArr22, drawableArr22);
-        playerControlView2.settingsAdapter = settingsAdapter22;
-        playerControlView2.settingsWindowMargin = resources22.getDimensionPixelSize(R.dimen.exo_settings_offset);
-        RecyclerView recyclerView22 = (RecyclerView) LayoutInflater.from(context2).inflate(R.layout.exo_styled_settings_list, (ViewGroup) null);
-        playerControlView2.settingsView = recyclerView22;
-        recyclerView22.setAdapter(settingsAdapter22);
-        recyclerView22.setLayoutManager(new LinearLayoutManager(playerControlView2.getContext()));
-        boolean z2322 = r21;
-        PopupWindow popupWindow22 = new PopupWindow(recyclerView22, -2, -2, z2322);
-        playerControlView2.settingsWindow = popupWindow22;
-        popupWindow22.setOnDismissListener(playerControlView2.componentListener);
-        playerControlView2.needToHideBars = z2322;
-        playerControlView2.trackNameProvider = new DefaultTrackNameProvider(playerControlView2.getResources());
-        playerControlView2.subtitleOnButtonDrawable = Util.getDrawable(context2, resources22, i37);
-        playerControlView2.subtitleOffButtonDrawable = Util.getDrawable(context2, resources22, i38);
-        playerControlView2.subtitleOnContentDescription = resources22.getString(R.string.exo_controls_cc_enabled_description);
-        playerControlView2.subtitleOffContentDescription = resources22.getString(R.string.exo_controls_cc_disabled_description);
-        playerControlView2.textTrackSelectionAdapter = new TextTrackSelectionAdapter();
-        playerControlView2.audioTrackSelectionAdapter = new AudioTrackSelectionAdapter();
-        playerControlView2.playbackSpeedAdapter = new PlaybackSpeedAdapter(resources22.getStringArray(R.array.exo_controls_playback_speeds), PLAYBACK_SPEEDS);
-        playerControlView2.playButtonDrawable = Util.getDrawable(context2, resources22, i14);
-        playerControlView2.pauseButtonDrawable = Util.getDrawable(context2, resources22, i16);
-        playerControlView2.fullscreenExitDrawable = Util.getDrawable(context2, resources22, i5);
-        playerControlView2.fullscreenEnterDrawable = Util.getDrawable(context2, resources22, i6);
-        playerControlView2.repeatOffButtonDrawable = Util.getDrawable(context2, resources22, i7);
-        playerControlView2.repeatOneButtonDrawable = Util.getDrawable(context2, resources22, i8);
-        playerControlView2.repeatAllButtonDrawable = Util.getDrawable(context2, resources22, i9);
-        playerControlView2.shuffleOnButtonDrawable = Util.getDrawable(context2, resources22, i12);
-        playerControlView2.shuffleOffButtonDrawable = Util.getDrawable(context2, resources22, i15);
-        playerControlView2.fullscreenExitContentDescription = resources22.getString(R.string.exo_controls_fullscreen_exit_description);
-        playerControlView2.fullscreenEnterContentDescription = resources22.getString(R.string.exo_controls_fullscreen_enter_description);
-        playerControlView2.repeatOffButtonContentDescription = resources22.getString(R.string.exo_controls_repeat_off_description);
-        playerControlView2.repeatOneButtonContentDescription = resources22.getString(R.string.exo_controls_repeat_one_description);
-        playerControlView2.repeatAllButtonContentDescription = resources22.getString(R.string.exo_controls_repeat_all_description);
-        playerControlView2.shuffleOnContentDescription = resources22.getString(R.string.exo_controls_shuffle_on_description);
-        playerControlView2.shuffleOffContentDescription = resources22.getString(R.string.exo_controls_shuffle_off_description);
-        playerControlViewLayoutManager22.setShowButton((ViewGroup) playerControlView2.findViewById(R.id.exo_bottom_bar), true);
-        playerControlViewLayoutManager22.setShowButton(playerControlView2.fastForwardButton, z10);
-        playerControlViewLayoutManager22.setShowButton(playerControlView2.rewindButton, z9);
-        playerControlViewLayoutManager22.setShowButton(imageView4, z12);
-        playerControlViewLayoutManager22.setShowButton(imageView5, z11);
-        playerControlViewLayoutManager22.setShowButton(imageView9, z6);
-        playerControlViewLayoutManager22.setShowButton(imageView2, z7);
-        playerControlViewLayoutManager22.setShowButton(imageView10, z8);
-        playerControlViewLayoutManager22.setShowButton(imageView8, playerControlView2.repeatToggleModes == 0 ? z2222 ? 1 : 0 : true);
-        playerControlView2.addOnLayoutChangeListener(new View.OnLayoutChangeListener() { // from class: androidx.media3.ui.PlayerControlView$$ExternalSyntheticLambda3
-            @Override // android.view.View.OnLayoutChangeListener
-            public final void onLayoutChange(View view3, int i40, int i41, int i42, int i43, int i44, int i45, int i46, int i47) {
-                PlayerControlView.this.onLayoutChange(view3, i40, i41, i42, i43, i44, i45, i46, i47);
-            }
-        });
+    public PlayerControlView(android.content.Context r45, android.util.AttributeSet r46, int r47, android.util.AttributeSet r48) {
+        /*
+            Method dump skipped, instructions count: 1538
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.ui.PlayerControlView.<init>(android.content.Context, android.util.AttributeSet, int, android.util.AttributeSet):void");
     }
 
     public Player getPlayer() {
@@ -1159,8 +343,8 @@ public class PlayerControlView extends FrameLayout {
             throw new IllegalStateException("The media route button placeholder has no parent view.");
         }
         ListenableFuture<View> view = viewProvider.getView(viewGroup);
-        FutureCallback<View> futureCallback = new FutureCallback<View>() { // from class: androidx.media3.ui.PlayerControlView.1
-            @Override // com.google.common.util.concurrent.FutureCallback
+        FutureCallback<View> futureCallback = new FutureCallback<View>() {
+            @Override
             public void onSuccess(View view2) {
                 ViewGroup.LayoutParams layoutParams = findViewById.getLayoutParams();
                 if (layoutParams == null) {
@@ -1175,15 +359,15 @@ public class PlayerControlView extends FrameLayout {
                 PlayerControlView.this.controlViewLayoutManager.setShowButton(view2, true);
             }
 
-            @Override // com.google.common.util.concurrent.FutureCallback
+            @Override
             public void onFailure(Throwable th) {
                 findViewById.setVisibility(8);
             }
         };
         final Handler handler = this.handler;
         Objects.requireNonNull(handler);
-        Futures.addCallback(view, futureCallback, new Executor() { // from class: androidx.media3.ui.PlayerControlView$$ExternalSyntheticLambda0
-            @Override // java.util.concurrent.Executor
+        Futures.addCallback(view, futureCallback, new Executor() {
+            @Override
             public final void execute(Runnable runnable) {
                 handler.post(runnable);
             }
@@ -1249,16 +433,14 @@ public class PlayerControlView extends FrameLayout {
         return getVisibility() == 0;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void notifyOnVisibilityChange() {
+    void notifyOnVisibilityChange() {
         Iterator<VisibilityListener> it = this.visibilityListeners.iterator();
         while (it.hasNext()) {
             it.next().onVisibilityChange(getVisibility());
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void updateAll() {
+    void updateAll() {
         updatePlayPauseButton();
         updateNavigation();
         updateRepeatModeButton();
@@ -1268,7 +450,6 @@ public class PlayerControlView extends FrameLayout {
         updateTimeline();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void updatePlayPauseButton() {
         int i;
         if (isVisible() && this.isAttachedToWindow && this.playPauseButton != null) {
@@ -1285,7 +466,6 @@ public class PlayerControlView extends FrameLayout {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void updateNavigation() {
         boolean z;
         boolean z2;
@@ -1354,7 +534,6 @@ public class PlayerControlView extends FrameLayout {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void updateRepeatModeButton() {
         ImageView imageView;
         if (isVisible() && this.isAttachedToWindow && (imageView = this.repeatToggleButton) != null) {
@@ -1385,7 +564,6 @@ public class PlayerControlView extends FrameLayout {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void updateShuffleButton() {
         ImageView imageView;
         String str;
@@ -1411,7 +589,6 @@ public class PlayerControlView extends FrameLayout {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void updateTrackLists() {
         initTrackSelectionAdapter();
         updateButton(this.textTrackSelectionAdapter.getItemCount() > 0, this.subtitleButton);
@@ -1454,7 +631,6 @@ public class PlayerControlView extends FrameLayout {
         return builder.build();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void updateTimeline() {
         Timeline timeline;
         int i;
@@ -1568,7 +744,6 @@ public class PlayerControlView extends FrameLayout {
         updateProgress();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void updateProgress() {
         long j;
         long j2;
@@ -1610,7 +785,6 @@ public class PlayerControlView extends FrameLayout {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void updatePlaybackSpeedList() {
         Player player = this.player;
         if (player == null) {
@@ -1631,7 +805,6 @@ public class PlayerControlView extends FrameLayout {
         this.settingsWindow.setHeight(Math.min(getHeight() - (this.settingsWindowMargin * 2), this.settingsView.getMeasuredHeight()));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void displaySettingsWindow(RecyclerView.Adapter<?> adapter, View view) {
         this.settingsView.setAdapter(adapter);
         updateSettingsWindowSize();
@@ -1641,7 +814,6 @@ public class PlayerControlView extends FrameLayout {
         this.settingsWindow.showAsDropDown(view, (getWidth() - this.settingsWindow.getWidth()) - this.settingsWindowMargin, (-this.settingsWindow.getHeight()) - this.settingsWindowMargin);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setPlaybackSpeed(float f) {
         Player player = this.player;
         if (player == null || !player.isCommandAvailable(13)) {
@@ -1651,8 +823,7 @@ public class PlayerControlView extends FrameLayout {
         player2.setPlaybackParameters(player2.getPlaybackParameters().withSpeed(f));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void requestPlayPauseFocus() {
+    void requestPlayPauseFocus() {
         ImageView imageView = this.playPauseButton;
         if (imageView != null) {
             imageView.requestFocus();
@@ -1667,7 +838,6 @@ public class PlayerControlView extends FrameLayout {
         view.setAlpha(z ? this.buttonAlphaEnabled : this.buttonAlphaDisabled);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void seekToTimeBarPosition(Player player, long j) {
         if (this.multiWindowTimeBar) {
             if (player.isCommandAvailable(17) && player.isCommandAvailable(10)) {
@@ -1694,7 +864,6 @@ public class PlayerControlView extends FrameLayout {
         updateProgress();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void onFullscreenButtonClicked(View view) {
         updateIsFullscreen(!this.isFullscreen);
     }
@@ -1725,7 +894,6 @@ public class PlayerControlView extends FrameLayout {
         imageView.setContentDescription(this.fullscreenEnterContentDescription);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void onSettingViewClicked(int i) {
         if (i == 0) {
             displaySettingsWindow(this.playbackSpeedAdapter, (View) Preconditions.checkNotNull(this.settingsButton));
@@ -1736,7 +904,7 @@ public class PlayerControlView extends FrameLayout {
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     public void onAttachedToWindow() {
         super.onAttachedToWindow();
         this.controlViewLayoutManager.onAttachedToWindow();
@@ -1747,7 +915,7 @@ public class PlayerControlView extends FrameLayout {
         updateAll();
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     public void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         this.controlViewLayoutManager.onDetachedFromWindow();
@@ -1756,7 +924,7 @@ public class PlayerControlView extends FrameLayout {
         this.controlViewLayoutManager.removeHideCallbacks();
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     public boolean dispatchKeyEvent(KeyEvent keyEvent) {
         return dispatchMediaKeyEvent(keyEvent) || super.dispatchKeyEvent(keyEvent);
     }
@@ -1809,13 +977,12 @@ public class PlayerControlView extends FrameLayout {
         return true;
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    @Override
     protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
         super.onLayout(z, i, i2, i3, i4);
         this.controlViewLayoutManager.onLayout(z, i, i2, i3, i4);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
         int i9 = i4 - i2;
         int i10 = i8 - i6;
@@ -1862,7 +1029,6 @@ public class PlayerControlView extends FrameLayout {
         return typedArray.getInt(R.styleable.PlayerControlView_repeat_toggle_modes, i);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     @EnsuresNonNullIf(expression = {"#1"}, result = true)
     public boolean isScrubbingModeEnabled(Player player) {
         try {
@@ -1880,26 +1046,23 @@ public class PlayerControlView extends FrameLayout {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     @EnsuresNonNullIf(expression = {"#1"}, result = true)
     public boolean isExoPlayer(Player player) {
         Class<?> cls;
         return (player == null || (cls = this.exoplayerClazz) == null || !cls.isAssignableFrom(player.getClass())) ? false : true;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     @EnsuresNonNullIf(expression = {"#1"}, result = true)
     public boolean isCompositionPlayer(Player player) {
         Class<?> cls;
         return (player == null || (cls = this.compositionPlayerClazz) == null || !cls.isAssignableFrom(player.getClass())) ? false : true;
     }
 
-    /* loaded from: classes3.dex */
     private final class ComponentListener implements Player.Listener, TimeBar.OnScrubListener, View.OnClickListener, PopupWindow.OnDismissListener {
         private ComponentListener() {
         }
 
-        @Override // androidx.media3.common.Player.Listener
+        @Override
         public void onEvents(Player player, Player.Events events) {
             if (events.containsAny(4, 5, 13)) {
                 PlayerControlView.this.updatePlayPauseButton();
@@ -1927,7 +1090,7 @@ public class PlayerControlView extends FrameLayout {
             }
         }
 
-        @Override // androidx.media3.ui.TimeBar.OnScrubListener
+        @Override
         public void onScrubStart(TimeBar timeBar, long j) {
             PlayerControlView.this.scrubbing = true;
             if (PlayerControlView.this.positionView != null) {
@@ -1965,7 +1128,7 @@ public class PlayerControlView extends FrameLayout {
             }
         }
 
-        @Override // androidx.media3.ui.TimeBar.OnScrubListener
+        @Override
         public void onScrubMove(TimeBar timeBar, long j) {
             if (PlayerControlView.this.positionView != null) {
                 PlayerControlView.this.positionView.setText(Util.getStringForTime(PlayerControlView.this.formatBuilder, PlayerControlView.this.formatter, j));
@@ -1977,7 +1140,7 @@ public class PlayerControlView extends FrameLayout {
             }
         }
 
-        @Override // androidx.media3.ui.TimeBar.OnScrubListener
+        @Override
         public void onScrubStop(TimeBar timeBar, long j, boolean z) {
             PlayerControlView.this.scrubbing = false;
             if (PlayerControlView.this.player != null) {
@@ -2007,14 +1170,14 @@ public class PlayerControlView extends FrameLayout {
             PlayerControlView.this.controlViewLayoutManager.resetHideCallbacks();
         }
 
-        @Override // android.widget.PopupWindow.OnDismissListener
+        @Override
         public void onDismiss() {
             if (PlayerControlView.this.needToHideBars) {
                 PlayerControlView.this.controlViewLayoutManager.resetHideCallbacks();
             }
         }
 
-        @Override // android.view.View.OnClickListener
+        @Override
         public void onClick(View view) {
             Player player = PlayerControlView.this.player;
             if (player == null) {
@@ -2080,14 +1243,12 @@ public class PlayerControlView extends FrameLayout {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public class SettingsAdapter extends RecyclerView.Adapter<SettingViewHolder> {
+    private class SettingsAdapter extends RecyclerView.Adapter<SettingViewHolder> {
         private final Drawable[] iconIds;
         private final String[] mainTexts;
         private final String[] subTexts;
 
-        @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+        @Override
         public long getItemId(int i) {
             return i;
         }
@@ -2098,13 +1259,12 @@ public class PlayerControlView extends FrameLayout {
             this.iconIds = drawableArr;
         }
 
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+        @Override
         public SettingViewHolder onCreateViewHolder(ViewGroup viewGroup, int i) {
             return new SettingViewHolder(LayoutInflater.from(PlayerControlView.this.getContext()).inflate(R.layout.exo_styled_settings_list_item, viewGroup, false));
         }
 
-        @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+        @Override
         public void onBindViewHolder(SettingViewHolder settingViewHolder, int i) {
             if (shouldShowSetting(i)) {
                 settingViewHolder.itemView.setLayoutParams(new RecyclerView.LayoutParams(-1, -2));
@@ -2124,7 +1284,7 @@ public class PlayerControlView extends FrameLayout {
             }
         }
 
-        @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+        @Override
         public int getItemCount() {
             return this.mainTexts.length;
         }
@@ -2151,9 +1311,7 @@ public class PlayerControlView extends FrameLayout {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public final class SettingViewHolder extends RecyclerView.ViewHolder {
+    private final class SettingViewHolder extends RecyclerView.ViewHolder {
         private final ImageView iconView;
         private final TextView mainTextView;
         private final TextView subTextView;
@@ -2166,24 +1324,20 @@ public class PlayerControlView extends FrameLayout {
             this.mainTextView = (TextView) view.findViewById(R.id.exo_main_text);
             this.subTextView = (TextView) view.findViewById(R.id.exo_sub_text);
             this.iconView = (ImageView) view.findViewById(R.id.exo_icon);
-            view.setOnClickListener(new View.OnClickListener() { // from class: androidx.media3.ui.PlayerControlView$SettingViewHolder$$ExternalSyntheticLambda0
-                @Override // android.view.View.OnClickListener
+            view.setOnClickListener(new View.OnClickListener() {
+                @Override
                 public final void onClick(View view2) {
                     PlayerControlView.SettingViewHolder.this.m9028x7eeeb754(view2);
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$new$0$androidx-media3-ui-PlayerControlView$SettingViewHolder  reason: not valid java name */
-        public /* synthetic */ void m9028x7eeeb754(View view) {
+        void m9028x7eeeb754(View view) {
             PlayerControlView.this.onSettingViewClicked(getBindingAdapterPosition());
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public final class PlaybackSpeedAdapter extends RecyclerView.Adapter<SubSettingViewHolder> {
+    private final class PlaybackSpeedAdapter extends RecyclerView.Adapter<SubSettingViewHolder> {
         private final String[] playbackSpeedTexts;
         private final float[] playbackSpeeds;
         private int selectedIndex;
@@ -2217,13 +1371,12 @@ public class PlayerControlView extends FrameLayout {
             return this.playbackSpeedTexts[this.selectedIndex];
         }
 
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+        @Override
         public SubSettingViewHolder onCreateViewHolder(ViewGroup viewGroup, int i) {
             return new SubSettingViewHolder(LayoutInflater.from(PlayerControlView.this.getContext()).inflate(R.layout.exo_styled_sub_settings_list_item, viewGroup, false));
         }
 
-        @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+        @Override
         public void onBindViewHolder(SubSettingViewHolder subSettingViewHolder, final int i) {
             if (i < this.playbackSpeedTexts.length) {
                 subSettingViewHolder.textView.setText(this.playbackSpeedTexts[i]);
@@ -2235,32 +1388,28 @@ public class PlayerControlView extends FrameLayout {
                 subSettingViewHolder.itemView.setSelected(false);
                 subSettingViewHolder.checkView.setVisibility(4);
             }
-            subSettingViewHolder.itemView.setOnClickListener(new View.OnClickListener() { // from class: androidx.media3.ui.PlayerControlView$PlaybackSpeedAdapter$$ExternalSyntheticLambda0
-                @Override // android.view.View.OnClickListener
+            subSettingViewHolder.itemView.setOnClickListener(new View.OnClickListener() {
+                @Override
                 public final void onClick(View view) {
                     PlayerControlView.PlaybackSpeedAdapter.this.m9027x9de2ddb7(i, view);
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$onBindViewHolder$0$androidx-media3-ui-PlayerControlView$PlaybackSpeedAdapter  reason: not valid java name */
-        public /* synthetic */ void m9027x9de2ddb7(int i, View view) {
+        void m9027x9de2ddb7(int i, View view) {
             if (i != this.selectedIndex) {
                 PlayerControlView.this.setPlaybackSpeed(this.playbackSpeeds[i]);
             }
             PlayerControlView.this.settingsWindow.dismiss();
         }
 
-        @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+        @Override
         public int getItemCount() {
             return this.playbackSpeedTexts.length;
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class TrackInformation {
+    private static final class TrackInformation {
         public final Tracks.Group trackGroup;
         public final int trackIndex;
         public final String trackName;
@@ -2276,10 +1425,8 @@ public class PlayerControlView extends FrameLayout {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public final class TextTrackSelectionAdapter extends TrackSelectionAdapter {
-        @Override // androidx.media3.ui.PlayerControlView.TrackSelectionAdapter
+    private final class TextTrackSelectionAdapter extends TrackSelectionAdapter {
+        @Override
         public void onTrackSelection(String str) {
         }
 
@@ -2287,7 +1434,7 @@ public class PlayerControlView extends FrameLayout {
             super();
         }
 
-        @Override // androidx.media3.ui.PlayerControlView.TrackSelectionAdapter
+        @Override
         public void init(List<TrackInformation> list) {
             boolean z = false;
             int i = 0;
@@ -2312,7 +1459,7 @@ public class PlayerControlView extends FrameLayout {
             this.tracks = list;
         }
 
-        @Override // androidx.media3.ui.PlayerControlView.TrackSelectionAdapter
+        @Override
         public void onBindViewHolderAtZeroPosition(SubSettingViewHolder subSettingViewHolder) {
             boolean z;
             subSettingViewHolder.textView.setText(R.string.exo_track_selection_none);
@@ -2329,17 +1476,15 @@ public class PlayerControlView extends FrameLayout {
                 }
             }
             subSettingViewHolder.checkView.setVisibility(z ? 0 : 4);
-            subSettingViewHolder.itemView.setOnClickListener(new View.OnClickListener() { // from class: androidx.media3.ui.PlayerControlView$TextTrackSelectionAdapter$$ExternalSyntheticLambda0
-                @Override // android.view.View.OnClickListener
+            subSettingViewHolder.itemView.setOnClickListener(new View.OnClickListener() {
+                @Override
                 public final void onClick(View view) {
                     PlayerControlView.TextTrackSelectionAdapter.this.m9029x7bd5d809(view);
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$onBindViewHolderAtZeroPosition$0$androidx-media3-ui-PlayerControlView$TextTrackSelectionAdapter  reason: not valid java name */
-        public /* synthetic */ void m9029x7bd5d809(View view) {
+        void m9029x7bd5d809(View view) {
             if (PlayerControlView.this.player == null || !PlayerControlView.this.player.isCommandAvailable(29)) {
                 return;
             }
@@ -2347,8 +1492,7 @@ public class PlayerControlView extends FrameLayout {
             PlayerControlView.this.settingsWindow.dismiss();
         }
 
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // androidx.media3.ui.PlayerControlView.TrackSelectionAdapter, androidx.recyclerview.widget.RecyclerView.Adapter
+        @Override
         public void onBindViewHolder(SubSettingViewHolder subSettingViewHolder, int i) {
             super.onBindViewHolder(subSettingViewHolder, i);
             if (i > 0) {
@@ -2357,28 +1501,24 @@ public class PlayerControlView extends FrameLayout {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public final class AudioTrackSelectionAdapter extends TrackSelectionAdapter {
+    private final class AudioTrackSelectionAdapter extends TrackSelectionAdapter {
         private AudioTrackSelectionAdapter() {
             super();
         }
 
-        @Override // androidx.media3.ui.PlayerControlView.TrackSelectionAdapter
+        @Override
         public void onBindViewHolderAtZeroPosition(SubSettingViewHolder subSettingViewHolder) {
             subSettingViewHolder.textView.setText(R.string.exo_track_selection_auto);
             subSettingViewHolder.checkView.setVisibility(hasSelectionOverride(((Player) Preconditions.checkNotNull(PlayerControlView.this.player)).getTrackSelectionParameters()) ? 4 : 0);
-            subSettingViewHolder.itemView.setOnClickListener(new View.OnClickListener() { // from class: androidx.media3.ui.PlayerControlView$AudioTrackSelectionAdapter$$ExternalSyntheticLambda0
-                @Override // android.view.View.OnClickListener
+            subSettingViewHolder.itemView.setOnClickListener(new View.OnClickListener() {
+                @Override
                 public final void onClick(View view) {
                     PlayerControlView.AudioTrackSelectionAdapter.this.m9026xa84b12b0(view);
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$onBindViewHolderAtZeroPosition$0$androidx-media3-ui-PlayerControlView$AudioTrackSelectionAdapter  reason: not valid java name */
-        public /* synthetic */ void m9026xa84b12b0(View view) {
+        void m9026xa84b12b0(View view) {
             if (PlayerControlView.this.player == null || !PlayerControlView.this.player.isCommandAvailable(29)) {
                 return;
             }
@@ -2396,12 +1536,12 @@ public class PlayerControlView extends FrameLayout {
             return false;
         }
 
-        @Override // androidx.media3.ui.PlayerControlView.TrackSelectionAdapter
+        @Override
         public void onTrackSelection(String str) {
             PlayerControlView.this.settingsAdapter.setSubTextAtPosition(1, str);
         }
 
-        @Override // androidx.media3.ui.PlayerControlView.TrackSelectionAdapter
+        @Override
         public void init(List<TrackInformation> list) {
             this.tracks = list;
             TrackSelectionParameters trackSelectionParameters = ((Player) Preconditions.checkNotNull(PlayerControlView.this.player)).getTrackSelectionParameters();
@@ -2421,9 +1561,7 @@ public class PlayerControlView extends FrameLayout {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public abstract class TrackSelectionAdapter extends RecyclerView.Adapter<SubSettingViewHolder> {
+    private abstract class TrackSelectionAdapter extends RecyclerView.Adapter<SubSettingViewHolder> {
         protected List<TrackInformation> tracks = new ArrayList();
 
         public abstract void init(List<TrackInformation> list);
@@ -2435,14 +1573,12 @@ public class PlayerControlView extends FrameLayout {
         protected TrackSelectionAdapter() {
         }
 
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+        @Override
         public SubSettingViewHolder onCreateViewHolder(ViewGroup viewGroup, int i) {
             return new SubSettingViewHolder(LayoutInflater.from(PlayerControlView.this.getContext()).inflate(R.layout.exo_styled_sub_settings_list_item, viewGroup, false));
         }
 
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+        @Override
         public void onBindViewHolder(SubSettingViewHolder subSettingViewHolder, int i) {
             final Player player = PlayerControlView.this.player;
             if (player == null) {
@@ -2460,17 +1596,15 @@ public class PlayerControlView extends FrameLayout {
             }
             subSettingViewHolder.textView.setText(trackInformation.trackName);
             subSettingViewHolder.checkView.setVisibility(z ? 0 : 4);
-            subSettingViewHolder.itemView.setOnClickListener(new View.OnClickListener() { // from class: androidx.media3.ui.PlayerControlView$TrackSelectionAdapter$$ExternalSyntheticLambda0
-                @Override // android.view.View.OnClickListener
+            subSettingViewHolder.itemView.setOnClickListener(new View.OnClickListener() {
+                @Override
                 public final void onClick(View view) {
                     PlayerControlView.TrackSelectionAdapter.this.m9030x45c3fb1a(player, mediaTrackGroup, trackInformation, view);
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$onBindViewHolder$0$androidx-media3-ui-PlayerControlView$TrackSelectionAdapter  reason: not valid java name */
-        public /* synthetic */ void m9030x45c3fb1a(Player player, TrackGroup trackGroup, TrackInformation trackInformation, View view) {
+        void m9030x45c3fb1a(Player player, TrackGroup trackGroup, TrackInformation trackInformation, View view) {
             if (player.isCommandAvailable(29)) {
                 player.setTrackSelectionParameters(player.getTrackSelectionParameters().buildUpon().setOverrideForType(new TrackSelectionOverride(trackGroup, ImmutableList.of(Integer.valueOf(trackInformation.trackIndex)))).setTrackTypeDisabled(trackInformation.trackGroup.getType(), false).build());
                 onTrackSelection(trackInformation.trackName);
@@ -2478,7 +1612,7 @@ public class PlayerControlView extends FrameLayout {
             }
         }
 
-        @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+        @Override
         public int getItemCount() {
             if (this.tracks.isEmpty()) {
                 return 0;
@@ -2491,9 +1625,7 @@ public class PlayerControlView extends FrameLayout {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static class SubSettingViewHolder extends RecyclerView.ViewHolder {
+    private static class SubSettingViewHolder extends RecyclerView.ViewHolder {
         public final View checkView;
         public final TextView textView;
 

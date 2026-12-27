@@ -3,12 +3,10 @@ package com.google.android.material.internal;
 import android.animation.ValueAnimator;
 import android.view.View;
 import java.util.Collection;
-/* loaded from: classes4.dex */
 public class MultiViewUpdateListener implements ValueAnimator.AnimatorUpdateListener {
     private final Listener listener;
     private final View[] views;
 
-    /* loaded from: classes4.dex */
     interface Listener {
         void onAnimationUpdate(ValueAnimator valueAnimator, View view);
     }
@@ -23,7 +21,7 @@ public class MultiViewUpdateListener implements ValueAnimator.AnimatorUpdateList
         this.views = (View[]) collection.toArray(new View[0]);
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    @Override
     public void onAnimationUpdate(ValueAnimator valueAnimator) {
         for (View view : this.views) {
             this.listener.onAnimationUpdate(valueAnimator, view);
@@ -38,7 +36,6 @@ public class MultiViewUpdateListener implements ValueAnimator.AnimatorUpdateList
         return new MultiViewUpdateListener(new MultiViewUpdateListener$$ExternalSyntheticLambda3(), collection);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static void setAlpha(ValueAnimator valueAnimator, View view) {
         view.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
     }
@@ -51,7 +48,6 @@ public class MultiViewUpdateListener implements ValueAnimator.AnimatorUpdateList
         return new MultiViewUpdateListener(new MultiViewUpdateListener$$ExternalSyntheticLambda1(), collection);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static void setScale(ValueAnimator valueAnimator, View view) {
         Float f = (Float) valueAnimator.getAnimatedValue();
         view.setScaleX(f.floatValue());
@@ -66,7 +62,6 @@ public class MultiViewUpdateListener implements ValueAnimator.AnimatorUpdateList
         return new MultiViewUpdateListener(new MultiViewUpdateListener$$ExternalSyntheticLambda0(), collection);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static void setTranslationX(ValueAnimator valueAnimator, View view) {
         view.setTranslationX(((Float) valueAnimator.getAnimatedValue()).floatValue());
     }
@@ -79,7 +74,6 @@ public class MultiViewUpdateListener implements ValueAnimator.AnimatorUpdateList
         return new MultiViewUpdateListener(new MultiViewUpdateListener$$ExternalSyntheticLambda2(), collection);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static void setTranslationY(ValueAnimator valueAnimator, View view) {
         view.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
     }

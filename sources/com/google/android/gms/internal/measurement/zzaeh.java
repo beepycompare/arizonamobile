@@ -1,8 +1,6 @@
 package com.google.android.gms.internal.measurement;
 
 import java.io.IOException;
-/* compiled from: com.google.android.gms:play-services-measurement-base@@23.2.0 */
-/* loaded from: classes4.dex */
 public class zzaeh extends IOException {
     private boolean zza;
 
@@ -10,13 +8,11 @@ public class zzaeh extends IOException {
         super(iOException.getMessage(), iOException);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zza() {
+    final void zza() {
         this.zza = true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final boolean zzb() {
+    final boolean zzb() {
         return this.zza;
     }
 

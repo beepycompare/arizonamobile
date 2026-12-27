@@ -6,8 +6,6 @@ import android.os.Parcelable;
 import com.google.android.gms.common.Feature;
 import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class zzj extends AbstractSafeParcelable {
     public static final Parcelable.Creator<zzj> CREATOR = new zzk();
     Bundle zza;
@@ -18,15 +16,14 @@ public final class zzj extends AbstractSafeParcelable {
     public zzj() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzj(Bundle bundle, Feature[] featureArr, int i, ConnectionTelemetryConfiguration connectionTelemetryConfiguration) {
+    zzj(Bundle bundle, Feature[] featureArr, int i, ConnectionTelemetryConfiguration connectionTelemetryConfiguration) {
         this.zza = bundle;
         this.zzb = featureArr;
         this.zzc = i;
         this.zzd = connectionTelemetryConfiguration;
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public final void writeToParcel(Parcel parcel, int i) {
         int beginObjectHeader = SafeParcelWriter.beginObjectHeader(parcel);
         SafeParcelWriter.writeBundle(parcel, 1, this.zza, false);

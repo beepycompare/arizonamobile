@@ -14,7 +14,6 @@ import io.reactivex.internal.observers.BasicIntQueueDisposable;
 import io.reactivex.internal.util.AtomicThrowable;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class ObservableFlatMapCompletable<T> extends AbstractObservableWithUpstream<T, T> {
     final boolean delayErrors;
     final Function<? super T, ? extends CompletableSource> mapper;
@@ -25,12 +24,11 @@ public final class ObservableFlatMapCompletable<T> extends AbstractObservableWit
         this.delayErrors = z;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     protected void subscribeActual(Observer<? super T> observer) {
         this.source.subscribe(new FlatMapCompletableMainObserver(observer, this.mapper, this.delayErrors));
     }
 
-    /* loaded from: classes5.dex */
     static final class FlatMapCompletableMainObserver<T> extends BasicIntQueueDisposable<T> implements Observer<T> {
         private static final long serialVersionUID = 8443155186132538303L;
         final boolean delayErrors;
@@ -41,21 +39,21 @@ public final class ObservableFlatMapCompletable<T> extends AbstractObservableWit
         final AtomicThrowable errors = new AtomicThrowable();
         final CompositeDisposable set = new CompositeDisposable();
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public void clear() {
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public boolean isEmpty() {
             return true;
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public T poll() throws Exception {
             return null;
         }
 
-        @Override // io.reactivex.internal.fuseable.QueueFuseable
+        @Override
         public int requestFusion(int i) {
             return i & 2;
         }
@@ -67,7 +65,7 @@ public final class ObservableFlatMapCompletable<T> extends AbstractObservableWit
             lazySet(1);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -75,7 +73,7 @@ public final class ObservableFlatMapCompletable<T> extends AbstractObservableWit
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             try {
                 CompletableSource completableSource = (CompletableSource) ObjectHelper.requireNonNull(this.mapper.apply(t), "The mapper returned a null CompletableSource");
@@ -92,7 +90,7 @@ public final class ObservableFlatMapCompletable<T> extends AbstractObservableWit
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             if (this.errors.addThrowable(th)) {
                 if (this.delayErrors) {
@@ -112,7 +110,7 @@ public final class ObservableFlatMapCompletable<T> extends AbstractObservableWit
             RxJavaPlugins.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             if (decrementAndGet() == 0) {
                 Throwable terminate = this.errors.terminate();
@@ -125,14 +123,14 @@ public final class ObservableFlatMapCompletable<T> extends AbstractObservableWit
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.disposed = true;
             this.upstream.dispose();
             this.set.dispose();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.upstream.isDisposed();
         }
@@ -147,34 +145,33 @@ public final class ObservableFlatMapCompletable<T> extends AbstractObservableWit
             onError(th);
         }
 
-        /* loaded from: classes5.dex */
         final class InnerObserver extends AtomicReference<Disposable> implements CompletableObserver, Disposable {
             private static final long serialVersionUID = 8606673141535671828L;
 
             InnerObserver() {
             }
 
-            @Override // io.reactivex.CompletableObserver
+            @Override
             public void onSubscribe(Disposable disposable) {
                 DisposableHelper.setOnce(this, disposable);
             }
 
-            @Override // io.reactivex.CompletableObserver, io.reactivex.MaybeObserver
+            @Override
             public void onComplete() {
                 FlatMapCompletableMainObserver.this.innerComplete(this);
             }
 
-            @Override // io.reactivex.CompletableObserver
+            @Override
             public void onError(Throwable th) {
                 FlatMapCompletableMainObserver.this.innerError(this, th);
             }
 
-            @Override // io.reactivex.disposables.Disposable
+            @Override
             public void dispose() {
                 DisposableHelper.dispose(this);
             }
 
-            @Override // io.reactivex.disposables.Disposable
+            @Override
             public boolean isDisposed() {
                 return DisposableHelper.isDisposed(get());
             }

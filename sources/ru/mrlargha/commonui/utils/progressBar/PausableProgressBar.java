@@ -10,9 +10,7 @@ import android.view.animation.ScaleAnimation;
 import android.view.animation.Transformation;
 import android.widget.FrameLayout;
 import ru.mrlargha.commonui.R;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes6.dex */
-public final class PausableProgressBar extends FrameLayout {
+final class PausableProgressBar extends FrameLayout {
     private static final int DEFAULT_PROGRESS_DURATION = 2000;
     private PausableScaleAnimation animation;
     private Callback callback;
@@ -20,9 +18,7 @@ public final class PausableProgressBar extends FrameLayout {
     private View frontProgressView;
     private View maxProgressView;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes6.dex */
-    public interface Callback {
+    interface Callback {
         void onFinishProgress();
 
         void onStartProgress();
@@ -52,18 +48,15 @@ public final class PausableProgressBar extends FrameLayout {
         this.callback = callback;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setMax() {
+    void setMax() {
         finishProgress(true);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setMin() {
+    void setMin() {
         finishProgress(false);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setMinWithoutCallback() {
+    void setMinWithoutCallback() {
         this.maxProgressView.setBackgroundResource(R.color.progress_secondary);
         this.maxProgressView.setVisibility(0);
         PausableScaleAnimation pausableScaleAnimation = this.animation;
@@ -73,8 +66,7 @@ public final class PausableProgressBar extends FrameLayout {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setMaxWithoutCallback() {
+    void setMaxWithoutCallback() {
         this.maxProgressView.setBackgroundResource(R.color.progress_max_active);
         this.maxProgressView.setVisibility(0);
         PausableScaleAnimation pausableScaleAnimation = this.animation;
@@ -106,12 +98,12 @@ public final class PausableProgressBar extends FrameLayout {
         this.animation = pausableScaleAnimation;
         pausableScaleAnimation.setDuration(this.duration);
         this.animation.setInterpolator(new LinearInterpolator());
-        this.animation.setAnimationListener(new Animation.AnimationListener() { // from class: ru.mrlargha.commonui.utils.progressBar.PausableProgressBar.1
-            @Override // android.view.animation.Animation.AnimationListener
+        this.animation.setAnimationListener(new Animation.AnimationListener() {
+            @Override
             public void onAnimationRepeat(Animation animation) {
             }
 
-            @Override // android.view.animation.Animation.AnimationListener
+            @Override
             public void onAnimationStart(Animation animation) {
                 PausableProgressBar.this.frontProgressView.setVisibility(0);
                 if (PausableProgressBar.this.callback != null) {
@@ -119,7 +111,7 @@ public final class PausableProgressBar extends FrameLayout {
                 }
             }
 
-            @Override // android.view.animation.Animation.AnimationListener
+            @Override
             public void onAnimationEnd(Animation animation) {
                 if (PausableProgressBar.this.callback != null) {
                     PausableProgressBar.this.callback.onFinishProgress();
@@ -144,8 +136,7 @@ public final class PausableProgressBar extends FrameLayout {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void clear() {
+    void clear() {
         PausableScaleAnimation pausableScaleAnimation = this.animation;
         if (pausableScaleAnimation != null) {
             pausableScaleAnimation.setAnimationListener(null);
@@ -154,9 +145,7 @@ public final class PausableProgressBar extends FrameLayout {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public class PausableScaleAnimation extends ScaleAnimation {
+    private class PausableScaleAnimation extends ScaleAnimation {
         private long mElapsedAtPause;
         private boolean mPaused;
 
@@ -166,7 +155,7 @@ public final class PausableProgressBar extends FrameLayout {
             this.mPaused = false;
         }
 
-        @Override // android.view.animation.Animation
+        @Override
         public boolean getTransformation(long currentTime, Transformation outTransformation, float scale) {
             if (this.mPaused && this.mElapsedAtPause == 0) {
                 this.mElapsedAtPause = currentTime - getStartTime();

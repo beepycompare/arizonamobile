@@ -9,7 +9,6 @@ import com.google.android.datatransport.runtime.synchronization.SynchronizationG
 import com.google.android.datatransport.runtime.time.Clock;
 import java.util.concurrent.Executor;
 import javax.inject.Provider;
-/* loaded from: classes4.dex */
 public final class Uploader_Factory implements Factory<Uploader> {
     private final Provider<BackendRegistry> backendRegistryProvider;
     private final Provider<ClientHealthMetricsStore> clientHealthMetricsStoreProvider;
@@ -33,7 +32,7 @@ public final class Uploader_Factory implements Factory<Uploader> {
         this.clientHealthMetricsStoreProvider = provider9;
     }
 
-    @Override // javax.inject.Provider, jakarta.inject.Provider
+    @Override
     public Uploader get() {
         return newInstance(this.contextProvider.get(), this.backendRegistryProvider.get(), this.eventStoreProvider.get(), this.workSchedulerProvider.get(), this.executorProvider.get(), this.guardProvider.get(), this.clockProvider.get(), this.uptimeClockProvider.get(), this.clientHealthMetricsStoreProvider.get());
     }

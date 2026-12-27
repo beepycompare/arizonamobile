@@ -41,19 +41,14 @@ import kotlin.jvm.internal.Ref;
 import kotlin.text.CharsKt;
 import kotlin.text.Charsets;
 import kotlin.text.StringsKt;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 import org.json.JSONArray;
 import org.json.JSONObject;
-/* compiled from: ModsSynchronizer.kt */
 @Metadata(d1 = {"\u0000L\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\t\u0018\u0000 #2\u00020\u0001:\u0003!\"#B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0010\u0010\u000b\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\u000eH\u0002J\u0010\u0010\u000f\u001a\u00020\u00102\u0006\u0010\u000b\u001a\u00020\fH\u0002J\u0010\u0010\u0011\u001a\u0004\u0018\u00010\u00102\u0006\u0010\r\u001a\u00020\u000eJ0\u0010\u0012\u001a\u00020\u00102\u0006\u0010\r\u001a\u00020\u000e2\b\b\u0002\u0010\u0013\u001a\u00020\u00142\u0016\b\u0002\u0010\u0015\u001a\u0010\u0012\u0004\u0012\u00020\u0017\u0012\u0004\u0012\u00020\u0018\u0018\u00010\u0016J\u0018\u0010\u0019\u001a\u00020\u00142\u0006\u0010\u001a\u001a\u00020\u001b2\u0006\u0010\u001c\u001a\u00020\u0010H\u0002J\u0018\u0010\u001d\u001a\u00020\u00142\u0006\u0010\u001e\u001a\u00020\f2\u0006\u0010\u001c\u001a\u00020\u0010H\u0002J\u0010\u0010\u001f\u001a\u00020\u00182\u0006\u0010\u001a\u001a\u00020\u001bH\u0002J\u0018\u0010 \u001a\n \b*\u0004\u0018\u00010\u00100\u00102\u0006\u0010\u000b\u001a\u00020\fH\u0002R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u001c\u0010\u0006\u001a\n \b*\u0004\u0018\u00010\u00070\u00078BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b\t\u0010\n¨\u0006$"}, d2 = {"Lcom/miami/game/core/settings/mods/ModsSynchronizer;", "", "context", "Landroid/content/Context;", "<init>", "(Landroid/content/Context;)V", "resolver", "Landroid/content/ContentResolver;", "kotlin.jvm.PlatformType", "getResolver", "()Landroid/content/ContentResolver;", "root", "Ljava/io/File;", "source", "", "readManifest", "Lorg/json/JSONObject;", "lastGood", "synchronize", "retainObjects", "", "progress", "Lkotlin/Function1;", "Lcom/miami/game/core/settings/mods/ModsSynchronizer$Progress;", "", "sameMetadata", UtilsKt.SCHEME_FILE, "Lcom/miami/game/core/settings/mods/ModsDocuments$Entry;", "entry", "validObject", "objects", "verifySourceUnchanged", "configuration", "Progress", "Pending", "Companion", "settings"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class ModsSynchronizer {
     public static final Companion Companion = new Companion(null);
     private final Context context;
 
-    /* compiled from: ModsSynchronizer.kt */
     @Metadata(d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\t\n\u0002\b\u0018\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u00002\u00020\u0001B9\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005\u0012\b\b\u0002\u0010\u0006\u001a\u00020\u0005\u0012\b\b\u0002\u0010\u0007\u001a\u00020\b\u0012\b\b\u0002\u0010\t\u001a\u00020\b¢\u0006\u0004\b\n\u0010\u000bJ\t\u0010\u0016\u001a\u00020\u0003HÆ\u0003J\u0010\u0010\u0017\u001a\u0004\u0018\u00010\u0005HÆ\u0003¢\u0006\u0002\u0010\u000fJ\t\u0010\u0018\u001a\u00020\u0005HÆ\u0003J\t\u0010\u0019\u001a\u00020\bHÆ\u0003J\t\u0010\u001a\u001a\u00020\bHÆ\u0003JB\u0010\u001b\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u00052\b\b\u0002\u0010\u0007\u001a\u00020\b2\b\b\u0002\u0010\t\u001a\u00020\bHÆ\u0001¢\u0006\u0002\u0010\u001cJ\u0014\u0010\u001d\u001a\u00020\u00032\b\u0010\u001e\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010\u001f\u001a\u00020\u0005HÖ\u0081\u0004J\n\u0010 \u001a\u00020!HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u0015\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\n\n\u0002\u0010\u0010\u001a\u0004\b\u000e\u0010\u000fR\u0011\u0010\u0006\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0012R\u0011\u0010\u0007\u001a\u00020\b¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0014R\u0011\u0010\t\u001a\u00020\b¢\u0006\b\n\u0000\u001a\u0004\b\u0015\u0010\u0014¨\u0006\""}, d2 = {"Lcom/miami/game/core/settings/mods/ModsSynchronizer$Progress;", "", "checking", "", OriginalTzArchiveManifestParser.FILES_ROOT, "", "totalFiles", "bytes", "", "totalBytes", "<init>", "(ZLjava/lang/Integer;IJJ)V", "getChecking", "()Z", "getFiles", "()Ljava/lang/Integer;", "Ljava/lang/Integer;", "getTotalFiles", "()I", "getBytes", "()J", "getTotalBytes", "component1", "component2", "component3", "component4", "component5", "copy", "(ZLjava/lang/Integer;IJJ)Lcom/miami/game/core/settings/mods/ModsSynchronizer$Progress;", "equals", "other", "hashCode", "toString", "", "settings"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class Progress {
         private final long bytes;
         private final boolean checking;
@@ -61,7 +56,7 @@ public final class ModsSynchronizer {
         private final long totalBytes;
         private final int totalFiles;
 
-        public static /* synthetic */ Progress copy$default(Progress progress, boolean z, Integer num, int i, long j, long j2, int i2, Object obj) {
+        public static Progress copy$default(Progress progress, boolean z, Integer num, int i, long j, long j2, int i2, Object obj) {
             if ((i2 & 1) != 0) {
                 z = progress.checking;
             }
@@ -139,7 +134,7 @@ public final class ModsSynchronizer {
             this.totalBytes = j2;
         }
 
-        public /* synthetic */ Progress(boolean z, Integer num, int i, long j, long j2, int i2, DefaultConstructorMarker defaultConstructorMarker) {
+        public Progress(boolean z, Integer num, int i, long j, long j2, int i2, DefaultConstructorMarker defaultConstructorMarker) {
             this(z, (i2 & 2) != 0 ? null : num, (i2 & 4) != 0 ? 0 : i, (i2 & 8) != 0 ? 0L : j, (i2 & 16) != 0 ? -1L : j2);
         }
 
@@ -195,7 +190,7 @@ public final class ModsSynchronizer {
     }
 
     public final JSONObject lastGood(String source) {
-        Object m9974constructorimpl;
+        Object m9975constructorimpl;
         File root;
         JSONObject readManifest;
         Intrinsics.checkNotNullParameter(source, "source");
@@ -206,7 +201,7 @@ public final class ModsSynchronizer {
             readManifest = readManifest(root);
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            m9974constructorimpl = Result.m9974constructorimpl(ResultKt.createFailure(th));
+            m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
         }
         if (!Intrinsics.areEqual(readManifest.getString("sourceUri"), source)) {
             throw new IllegalArgumentException("Failed requirement.".toString());
@@ -228,22 +223,19 @@ public final class ModsSynchronizer {
                 throw new IllegalArgumentException("Failed requirement.".toString());
             }
         }
-        m9974constructorimpl = Result.m9974constructorimpl(configuration(root));
-        if (Result.m9980isFailureimpl(m9974constructorimpl)) {
-            m9974constructorimpl = null;
+        m9975constructorimpl = Result.m9975constructorimpl(configuration(root));
+        if (Result.m9981isFailureimpl(m9975constructorimpl)) {
+            m9975constructorimpl = null;
         }
-        return (JSONObject) m9974constructorimpl;
+        return (JSONObject) m9975constructorimpl;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: ModsSynchronizer.kt */
     @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0082\b\u0018\u00002\u00020\u0001B\u0019\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\b\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\t\u0010\f\u001a\u00020\u0003HÆ\u0003J\u000b\u0010\r\u001a\u0004\u0018\u00010\u0005HÆ\u0003J\u001f\u0010\u000e\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005HÆ\u0001J\u0014\u0010\u000f\u001a\u00020\u00102\b\u0010\u0011\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010\u0012\u001a\u00020\u0013HÖ\u0081\u0004J\n\u0010\u0014\u001a\u00020\u0015HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u0013\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000b¨\u0006\u0016"}, d2 = {"Lcom/miami/game/core/settings/mods/ModsSynchronizer$Pending;", "", UtilsKt.SCHEME_FILE, "Lcom/miami/game/core/settings/mods/ModsDocuments$Entry;", "previous", "Lorg/json/JSONObject;", "<init>", "(Lcom/miami/game/core/settings/mods/ModsDocuments$Entry;Lorg/json/JSONObject;)V", "getFile", "()Lcom/miami/game/core/settings/mods/ModsDocuments$Entry;", "getPrevious", "()Lorg/json/JSONObject;", "component1", "component2", "copy", "equals", "", "other", "hashCode", "", "toString", "", "settings"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes5.dex */
-    public static final class Pending {
+    private static final class Pending {
         private final ModsDocuments.Entry file;
         private final JSONObject previous;
 
-        public static /* synthetic */ Pending copy$default(Pending pending, ModsDocuments.Entry entry, JSONObject jSONObject, int i, Object obj) {
+        public static Pending copy$default(Pending pending, ModsDocuments.Entry entry, JSONObject jSONObject, int i, Object obj) {
             if ((i & 1) != 0) {
                 entry = pending.file;
             }
@@ -303,8 +295,7 @@ public final class ModsSynchronizer {
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public static /* synthetic */ JSONObject synchronize$default(ModsSynchronizer modsSynchronizer, String str, boolean z, Function1 function1, int i, Object obj) {
+    public static JSONObject synchronize$default(ModsSynchronizer modsSynchronizer, String str, boolean z, Function1 function1, int i, Object obj) {
         if ((i & 2) != 0) {
             z = false;
         }
@@ -371,11 +362,11 @@ public final class ModsSynchronizer {
             }
             Result.Companion companion = Result.Companion;
             ModsSynchronizer modsSynchronizer = this;
-            Object m9974constructorimpl = Result.m9974constructorimpl(readManifest(root));
-            if (Result.m9980isFailureimpl(m9974constructorimpl)) {
-                m9974constructorimpl = null;
+            Object m9975constructorimpl = Result.m9975constructorimpl(readManifest(root));
+            if (Result.m9981isFailureimpl(m9975constructorimpl)) {
+                m9975constructorimpl = null;
             }
-            JSONObject jSONObject = (JSONObject) m9974constructorimpl;
+            JSONObject jSONObject = (JSONObject) m9975constructorimpl;
             if (jSONObject == null || !Intrinsics.areEqual(jSONObject.optString("sourceUri"), source)) {
                 jSONObject = null;
             }
@@ -399,8 +390,8 @@ public final class ModsSynchronizer {
             Context context = this.context;
             Uri parse = Uri.parse(source);
             Intrinsics.checkNotNullExpressionValue(parse, "parse(...)");
-            List<ModsDocuments.Entry> createStarterIfEmpty = new ModsDocuments(context, parse).createStarterIfEmpty(function1 == null ? null : new Function1() { // from class: com.miami.game.core.settings.mods.ModsSynchronizer$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function1
+            List<ModsDocuments.Entry> createStarterIfEmpty = new ModsDocuments(context, parse).createStarterIfEmpty(function1 == null ? null : new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     Unit synchronize$lambda$0$4;
                     synchronize$lambda$0$4 = ModsSynchronizer.synchronize$lambda$0$4(Function1.this, longRef4, ((Integer) obj).intValue());
@@ -706,8 +697,8 @@ public final class ModsSynchronizer {
                 i = 1;
             }
             if (hashSet4 != null) {
-                String[] list = file7.list(new FilenameFilter() { // from class: com.miami.game.core.settings.mods.ModsSynchronizer$$ExternalSyntheticLambda1
-                    @Override // java.io.FilenameFilter
+                String[] list = file7.list(new FilenameFilter() {
+                    @Override
                     public final boolean accept(File file10, String str) {
                         boolean synchronize$lambda$0$9;
                         synchronize$lambda$0$9 = ModsSynchronizer.synchronize$lambda$0$9(hashSet4, file10, str);
@@ -729,8 +720,8 @@ public final class ModsSynchronizer {
                         new File(file7, list[i11]).delete();
                     }
                 }
-                String[] list2 = file.list(new FilenameFilter() { // from class: com.miami.game.core.settings.mods.ModsSynchronizer$$ExternalSyntheticLambda2
-                    @Override // java.io.FilenameFilter
+                String[] list2 = file.list(new FilenameFilter() {
+                    @Override
                     public final boolean accept(File file10, String str) {
                         boolean synchronize$lambda$0$11;
                         synchronize$lambda$0$11 = ModsSynchronizer.synchronize$lambda$0$11(file10, str);
@@ -751,7 +742,7 @@ public final class ModsSynchronizer {
         return configuration;
     }
 
-    static /* synthetic */ void synchronize$lambda$0$report$default(Function1 function1, Ref.LongRef longRef, boolean z, int i, int i2, long j, long j2, int i3, Object obj) {
+    static void synchronize$lambda$0$report$default(Function1 function1, Ref.LongRef longRef, boolean z, int i, int i2, long j, long j2, int i3, Object obj) {
         long j3;
         Function1 function12;
         Ref.LongRef longRef2;
@@ -790,7 +781,6 @@ public final class ModsSynchronizer {
         function1.invoke(new Progress(z, Integer.valueOf(i), i2, j, j2));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit synchronize$lambda$0$4(Function1 function1, Ref.LongRef longRef, int i) {
         if (i > 0) {
             synchronize$lambda$0$report$default(function1, longRef, true, i, 0, 0L, 0L, 112, null);
@@ -805,12 +795,10 @@ public final class ModsSynchronizer {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final boolean synchronize$lambda$0$9(HashSet hashSet, File file, String str) {
         return !hashSet.contains(str);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final boolean synchronize$lambda$0$11(File file, String str) {
         Intrinsics.checkNotNull(str);
         return (StringsKt.startsWith$default(str, "copy-", false, 2, (Object) null) || StringsKt.startsWith$default(str, "manifest-", false, 2, (Object) null)) && StringsKt.endsWith$default(str, ".tmp", false, 2, (Object) null);
@@ -887,76 +875,140 @@ public final class ModsSynchronizer {
         return new JSONObject().put("enabled", true).put("source", "manifest").put("root", file.getAbsolutePath()).put("manifest", new File(file, "manifest.json").getAbsolutePath());
     }
 
-    /* compiled from: ModsSynchronizer.kt */
     @Metadata(d1 = {"\u00008\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u0012\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0086\u0003\u0018\u00002\u00020\u0001:\u0001\u0013B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u000e\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u0005J\u0014\u0010\u0007\u001a\u00020\b*\u00020\u00052\u0006\u0010\t\u001a\u00020\nH\u0002J\f\u0010\u000b\u001a\u00020\u0005*\u00020\fH\u0002J\f\u0010\u000b\u001a\u00020\u0005*\u00020\rH\u0002J\u0018\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\u00112\u0006\u0010\u0012\u001a\u00020\fH\u0002¨\u0006\u0014"}, d2 = {"Lcom/miami/game/core/settings/mods/ModsSynchronizer$Companion;", "", "<init>", "()V", "normalize", "", "path", "isHex", "", "length", "", "hex", "", "Ljava/util/zip/CRC32;", "crc32", "Lcom/miami/game/core/settings/mods/ModsSynchronizer$Companion$Checksum;", "input", "Ljava/io/InputStream;", "bytes", "Checksum", "settings"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
         private Companion() {
         }
 
-        /* JADX WARN: Code restructure failed: missing block: B:50:0x00b8, code lost:
-            throw new java.lang.IllegalArgumentException("Failed requirement.".toString());
-         */
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        public final String normalize(String path) {
-            Intrinsics.checkNotNullParameter(path, "path");
-            String str = path;
-            if (str.length() <= 0 || StringsKt.startsWith$default((CharSequence) str, '/', false, 2, (Object) null) || StringsKt.startsWith$default((CharSequence) str, (char) AbstractJsonLexerKt.STRING_ESC, false, 2, (Object) null)) {
-                throw new IllegalArgumentException("Failed requirement.".toString());
-            }
-            StringBuilder sb = new StringBuilder(path.length());
-            int length = path.length();
-            if (length >= 0) {
-                int i = 0;
-                int i2 = 0;
-                loop0: while (true) {
-                    if (i >= path.length() || path.charAt(i) == '/' || path.charAt(i) == '\\') {
-                        int i3 = i - i2;
-                        if (i3 > 0 && (i3 != 1 || path.charAt(i2) != '.')) {
-                            if (i3 == 2 && path.charAt(i2) == '.' && path.charAt(i2 + 1) == '.') {
-                                throw new IllegalArgumentException("Failed requirement.".toString());
-                            }
-                            int i4 = i - 1;
-                            if (path.charAt(i4) == '.' || path.charAt(i4) == ' ') {
-                                break;
-                            }
-                            if (sb.length() > 0) {
-                                sb.append('/');
-                            }
-                            while (i2 < i) {
-                                char charAt = path.charAt(i2);
-                                if (charAt < ' ' || StringsKt.contains$default((CharSequence) ":*?\"<>|", charAt, false, 2, (Object) null)) {
-                                    break loop0;
-                                }
-                                if ('A' <= charAt && charAt < '[') {
-                                    charAt = (char) (charAt + ' ');
-                                }
-                                sb.append(charAt);
-                                i2++;
-                            }
-                        }
-                        i2 = i + 1;
-                    }
-                    if (i == length) {
-                        break;
-                    }
-                    i++;
-                }
-                throw new IllegalArgumentException("Failed requirement.".toString());
-            }
-            if (sb.length() > 0) {
-                return sb.toString();
-            }
-            throw new IllegalArgumentException("Failed requirement.".toString());
+        public final java.lang.String normalize(java.lang.String r13) {
+            /*
+                r12 = this;
+                java.lang.String r12 = "path"
+                kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r13, r12)
+                r12 = r13
+                java.lang.CharSequence r12 = (java.lang.CharSequence) r12
+                int r0 = r12.length()
+                java.lang.String r1 = "Failed requirement."
+                if (r0 <= 0) goto Le3
+                r0 = 47
+                r2 = 0
+                r3 = 2
+                r4 = 0
+                boolean r5 = kotlin.text.StringsKt.startsWith$default(r12, r0, r2, r3, r4)
+                if (r5 != 0) goto Le3
+                r5 = 92
+                boolean r12 = kotlin.text.StringsKt.startsWith$default(r12, r5, r2, r3, r4)
+                if (r12 != 0) goto Le3
+                int r12 = r13.length()
+                java.lang.StringBuilder r6 = new java.lang.StringBuilder
+                r6.<init>(r12)
+                int r12 = r13.length()
+                if (r12 < 0) goto Lcb
+                r7 = r2
+                r8 = r7
+            L34:
+                int r9 = r13.length()
+                if (r7 >= r9) goto L46
+                char r9 = r13.charAt(r7)
+                if (r9 == r0) goto L46
+                char r9 = r13.charAt(r7)
+                if (r9 != r5) goto Lc5
+            L46:
+                int r9 = r7 - r8
+                if (r9 <= 0) goto Lc3
+                r10 = 46
+                r11 = 1
+                if (r9 != r11) goto L55
+                char r11 = r13.charAt(r8)
+                if (r11 == r10) goto Lc3
+            L55:
+                if (r9 != r3) goto L70
+                char r9 = r13.charAt(r8)
+                if (r9 != r10) goto L70
+                int r9 = r8 + 1
+                char r9 = r13.charAt(r9)
+                if (r9 == r10) goto L66
+                goto L70
+            L66:
+                java.lang.IllegalArgumentException r12 = new java.lang.IllegalArgumentException
+                java.lang.String r13 = r1.toString()
+                r12.<init>(r13)
+                throw r12
+            L70:
+                int r9 = r7 + (-1)
+                char r11 = r13.charAt(r9)
+                if (r11 == r10) goto Lb9
+                char r9 = r13.charAt(r9)
+                r10 = 32
+                if (r9 == r10) goto Lb9
+                r9 = r6
+                java.lang.CharSequence r9 = (java.lang.CharSequence) r9
+                int r9 = r9.length()
+                if (r9 <= 0) goto L8c
+                r6.append(r0)
+            L8c:
+                if (r8 >= r7) goto Lc3
+                char r9 = r13.charAt(r8)
+                if (r9 < r10) goto Laf
+                java.lang.String r11 = ":*?\"<>|"
+                java.lang.CharSequence r11 = (java.lang.CharSequence) r11
+                boolean r11 = kotlin.text.StringsKt.contains$default(r11, r9, r2, r3, r4)
+                if (r11 != 0) goto Laf
+                r11 = 65
+                if (r11 > r9) goto La9
+                r11 = 91
+                if (r9 >= r11) goto La9
+                int r9 = r9 + 32
+                char r9 = (char) r9
+            La9:
+                r6.append(r9)
+                int r8 = r8 + 1
+                goto L8c
+            Laf:
+                java.lang.IllegalArgumentException r12 = new java.lang.IllegalArgumentException
+                java.lang.String r13 = r1.toString()
+                r12.<init>(r13)
+                throw r12
+            Lb9:
+                java.lang.IllegalArgumentException r12 = new java.lang.IllegalArgumentException
+                java.lang.String r13 = r1.toString()
+                r12.<init>(r13)
+                throw r12
+            Lc3:
+                int r8 = r7 + 1
+            Lc5:
+                if (r7 == r12) goto Lcb
+                int r7 = r7 + 1
+                goto L34
+            Lcb:
+                r12 = r6
+                java.lang.CharSequence r12 = (java.lang.CharSequence) r12
+                int r12 = r12.length()
+                if (r12 <= 0) goto Ld9
+                java.lang.String r12 = r6.toString()
+                return r12
+            Ld9:
+                java.lang.IllegalArgumentException r12 = new java.lang.IllegalArgumentException
+                java.lang.String r13 = r1.toString()
+                r12.<init>(r13)
+                throw r12
+            Le3:
+                java.lang.IllegalArgumentException r12 = new java.lang.IllegalArgumentException
+                java.lang.String r13 = r1.toString()
+                r12.<init>(r13)
+                throw r12
+            */
+            throw new UnsupportedOperationException("Method not decompiled: com.miami.game.core.settings.mods.ModsSynchronizer.Companion.normalize(java.lang.String):java.lang.String");
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public final boolean isHex(String str, int i) {
             int i2;
             if (str.length() == i) {
@@ -970,7 +1022,6 @@ public final class ModsSynchronizer {
             return false;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public final String hex(byte[] bArr) {
             StringBuilder sb = new StringBuilder(bArr.length * 2);
             for (byte b : bArr) {
@@ -979,15 +1030,12 @@ public final class ModsSynchronizer {
             return sb.toString();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
-        /* compiled from: ModsSynchronizer.kt */
         @Metadata(d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\t\n\u0002\b\n\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\b\u0082\b\u0018\u00002\u00020\u0001B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\t\u0010\f\u001a\u00020\u0003HÆ\u0003J\t\u0010\r\u001a\u00020\u0005HÆ\u0003J\u001d\u0010\u000e\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u0005HÆ\u0001J\u0014\u0010\u000f\u001a\u00020\u00102\b\u0010\u0011\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010\u0012\u001a\u00020\u0013HÖ\u0081\u0004J\n\u0010\u0014\u001a\u00020\u0003HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000b¨\u0006\u0015"}, d2 = {"Lcom/miami/game/core/settings/mods/ModsSynchronizer$Companion$Checksum;", "", "crc32", "", "size", "", "<init>", "(Ljava/lang/String;J)V", "getCrc32", "()Ljava/lang/String;", "getSize", "()J", "component1", "component2", "copy", "equals", "", "other", "hashCode", "", "toString", "settings"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes5.dex */
-        public static final class Checksum {
+        private static final class Checksum {
             private final String crc32;
             private final long size;
 
-            public static /* synthetic */ Checksum copy$default(Checksum checksum, String str, long j, int i, Object obj) {
+            public static Checksum copy$default(Checksum checksum, String str, long j, int i, Object obj) {
                 if ((i & 1) != 0) {
                     str = checksum.crc32;
                 }
@@ -1045,14 +1093,12 @@ public final class ModsSynchronizer {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public final String hex(CRC32 crc32) {
             String l = Long.toString(crc32.getValue(), CharsKt.checkRadix(16));
             Intrinsics.checkNotNullExpressionValue(l, "toString(...)");
             return StringsKt.padStart(l, 8, '0');
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public final Checksum crc32(InputStream inputStream, byte[] bArr) {
             InputStream inputStream2 = inputStream;
             try {

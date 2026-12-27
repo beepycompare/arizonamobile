@@ -6,15 +6,12 @@ import androidx.compose.ui.geometry.Offset;
 import androidx.constraintlayout.core.motion.utils.TypedValues;
 import kotlin.Metadata;
 import kotlin.jvm.functions.Function1;
-/* compiled from: IndirectPointerInputDragCycleDetector.kt */
 @Metadata(d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u0002\n\u0000\b\u0001\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0015\u0010\b\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\t¢\u0006\u0004\b\u000b\u0010\fJ\u0006\u0010\r\u001a\u00020\u000eR\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\u000f"}, d2 = {"Landroidx/compose/foundation/gestures/OffsetSmoother;", "", "<init>", "()V", "eventRotatingIndex", "", "eventRotatingArray", "Landroidx/collection/MutableLongList;", "smoothEventPosition", "Landroidx/compose/ui/geometry/Offset;", TypedValues.CycleType.S_WAVE_OFFSET, "smoothEventPosition-MK-Hz9U", "(J)J", "reset", "", "foundation"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class OffsetSmoother {
     public static final int $stable = 8;
     private MutableLongList eventRotatingArray = new MutableLongList(0, 1, null);
     private int eventRotatingIndex;
 
-    /* renamed from: smoothEventPosition-MK-Hz9U  reason: not valid java name */
     public final long m562smoothEventPositionMKHz9U(long j) {
         int i = this.eventRotatingArray._size;
         MutableLongList mutableLongList = this.eventRotatingArray;
@@ -28,15 +25,15 @@ public final class OffsetSmoother {
         if (this.eventRotatingIndex == 3) {
             this.eventRotatingIndex = 0;
         }
-        return Offset.m5095constructorimpl((Float.floatToRawIntBits(smoothEventPosition_MK_Hz9U$averageBy(this.eventRotatingArray, new Function1() { // from class: androidx.compose.foundation.gestures.OffsetSmoother$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        return Offset.m5095constructorimpl((Float.floatToRawIntBits(smoothEventPosition_MK_Hz9U$averageBy(this.eventRotatingArray, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 float intBitsToFloat;
                 intBitsToFloat = Float.intBitsToFloat((int) (Offset.m5095constructorimpl(((Long) obj).longValue()) >> 32));
                 return Float.valueOf(intBitsToFloat);
             }
-        })) << 32) | (Float.floatToRawIntBits(smoothEventPosition_MK_Hz9U$averageBy(this.eventRotatingArray, new Function1() { // from class: androidx.compose.foundation.gestures.OffsetSmoother$$ExternalSyntheticLambda1
-            @Override // kotlin.jvm.functions.Function1
+        })) << 32) | (Float.floatToRawIntBits(smoothEventPosition_MK_Hz9U$averageBy(this.eventRotatingArray, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 float intBitsToFloat;
                 intBitsToFloat = Float.intBitsToFloat((int) (Offset.m5095constructorimpl(((Long) obj).longValue()) & 4294967295L));

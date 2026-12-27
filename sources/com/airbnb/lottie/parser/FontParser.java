@@ -3,15 +3,13 @@ package com.airbnb.lottie.parser;
 import com.airbnb.lottie.model.Font;
 import com.airbnb.lottie.parser.moshi.JsonReader;
 import java.io.IOException;
-/* loaded from: classes3.dex */
 class FontParser {
     private static final JsonReader.Options NAMES = JsonReader.Options.of("fFamily", "fName", "fStyle", "ascent");
 
     private FontParser() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static Font parse(JsonReader jsonReader) throws IOException {
+    static Font parse(JsonReader jsonReader) throws IOException {
         jsonReader.beginObject();
         String str = null;
         String str2 = null;

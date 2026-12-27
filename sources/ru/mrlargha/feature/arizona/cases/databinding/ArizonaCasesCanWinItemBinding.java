@@ -10,7 +10,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
 import ru.mrlargha.feature.arizona.cases.R;
-/* loaded from: classes6.dex */
 public final class ArizonaCasesCanWinItemBinding implements ViewBinding {
     public final ImageView ivPrize;
     public final CustomCardView qualityButton1;
@@ -24,7 +23,7 @@ public final class ArizonaCasesCanWinItemBinding implements ViewBinding {
         this.tvPrizeName = textView;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

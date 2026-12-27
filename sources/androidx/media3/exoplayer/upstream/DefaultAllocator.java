@@ -4,7 +4,6 @@ import androidx.media3.common.util.Util;
 import androidx.media3.exoplayer.upstream.Allocator;
 import com.google.common.base.Preconditions;
 import java.util.Arrays;
-/* loaded from: classes3.dex */
 public final class DefaultAllocator implements Allocator {
     private static final int AVAILABLE_EXTRA_CAPACITY = 100;
     private int allocatedCount;
@@ -50,7 +49,7 @@ public final class DefaultAllocator implements Allocator {
         }
     }
 
-    @Override // androidx.media3.exoplayer.upstream.Allocator
+    @Override
     public synchronized Allocation allocate() {
         Allocation allocation;
         this.allocatedCount++;
@@ -72,7 +71,7 @@ public final class DefaultAllocator implements Allocator {
         return allocation;
     }
 
-    @Override // androidx.media3.exoplayer.upstream.Allocator
+    @Override
     public synchronized void release(Allocation allocation) {
         Allocation[] allocationArr = this.availableAllocations;
         int i = this.availableCount;
@@ -81,7 +80,7 @@ public final class DefaultAllocator implements Allocator {
         this.allocatedCount--;
     }
 
-    @Override // androidx.media3.exoplayer.upstream.Allocator
+    @Override
     public synchronized void release(Allocator.AllocationNode allocationNode) {
         while (allocationNode != null) {
             Allocation[] allocationArr = this.availableAllocations;
@@ -93,7 +92,7 @@ public final class DefaultAllocator implements Allocator {
         }
     }
 
-    @Override // androidx.media3.exoplayer.upstream.Allocator
+    @Override
     public synchronized void trim() {
         int i = 0;
         int max = Math.max(0, Util.ceilDivide(this.targetBufferSize, this.individualAllocationSize) - this.allocatedCount);
@@ -129,12 +128,12 @@ public final class DefaultAllocator implements Allocator {
         this.availableCount = max;
     }
 
-    @Override // androidx.media3.exoplayer.upstream.Allocator
+    @Override
     public synchronized int getTotalBytesAllocated() {
         return this.allocatedCount * this.individualAllocationSize;
     }
 
-    @Override // androidx.media3.exoplayer.upstream.Allocator
+    @Override
     public int getIndividualAllocationLength() {
         return this.individualAllocationSize;
     }

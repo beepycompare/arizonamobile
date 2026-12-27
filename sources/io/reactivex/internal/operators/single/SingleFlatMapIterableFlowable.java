@@ -14,7 +14,6 @@ import io.reactivex.internal.util.BackpressureHelper;
 import java.util.Iterator;
 import java.util.concurrent.atomic.AtomicLong;
 import org.reactivestreams.Subscriber;
-/* loaded from: classes5.dex */
 public final class SingleFlatMapIterableFlowable<T, R> extends Flowable<R> {
     final Function<? super T, ? extends Iterable<? extends R>> mapper;
     final SingleSource<T> source;
@@ -24,12 +23,11 @@ public final class SingleFlatMapIterableFlowable<T, R> extends Flowable<R> {
         this.mapper = function;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super R> subscriber) {
         this.source.subscribe(new FlatMapIterableObserver(subscriber, this.mapper));
     }
 
-    /* loaded from: classes5.dex */
     static final class FlatMapIterableObserver<T, R> extends BasicIntQueueSubscription<R> implements SingleObserver<T> {
         private static final long serialVersionUID = -8938804753851907758L;
         volatile boolean cancelled;
@@ -45,7 +43,7 @@ public final class SingleFlatMapIterableFlowable<T, R> extends Flowable<R> {
             this.mapper = function;
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -53,7 +51,7 @@ public final class SingleFlatMapIterableFlowable<T, R> extends Flowable<R> {
             }
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onSuccess(T t) {
             try {
                 Iterator<? extends R> it = this.mapper.apply(t).iterator();
@@ -69,13 +67,13 @@ public final class SingleFlatMapIterableFlowable<T, R> extends Flowable<R> {
             }
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onError(Throwable th) {
             this.upstream = DisposableHelper.DISPOSED;
             this.downstream.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             if (SubscriptionHelper.validate(j)) {
                 BackpressureHelper.add(this.requested, j);
@@ -83,7 +81,7 @@ public final class SingleFlatMapIterableFlowable<T, R> extends Flowable<R> {
             }
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             this.cancelled = true;
             this.upstream.dispose();
@@ -175,7 +173,7 @@ public final class SingleFlatMapIterableFlowable<T, R> extends Flowable<R> {
             }
         }
 
-        @Override // io.reactivex.internal.fuseable.QueueFuseable
+        @Override
         public int requestFusion(int i) {
             if ((i & 2) != 0) {
                 this.outputFused = true;
@@ -184,17 +182,17 @@ public final class SingleFlatMapIterableFlowable<T, R> extends Flowable<R> {
             return 0;
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public void clear() {
             this.it = null;
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public boolean isEmpty() {
             return this.it == null;
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public R poll() throws Exception {
             Iterator<? extends R> it = this.it;
             if (it != null) {

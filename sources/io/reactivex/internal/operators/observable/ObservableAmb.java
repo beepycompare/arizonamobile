@@ -10,7 +10,6 @@ import io.reactivex.internal.disposables.EmptyDisposable;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class ObservableAmb<T> extends Observable<T> {
     final ObservableSource<? extends T>[] sources;
     final Iterable<? extends ObservableSource<? extends T>> sourcesIterable;
@@ -20,7 +19,7 @@ public final class ObservableAmb<T> extends Observable<T> {
         this.sourcesIterable = iterable;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     public void subscribeActual(Observer<? super T> observer) {
         int length;
         ObservableSource<? extends T>[] observableSourceArr = this.sources;
@@ -59,7 +58,6 @@ public final class ObservableAmb<T> extends Observable<T> {
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class AmbCoordinator<T> implements Disposable {
         final Observer<? super T> downstream;
         final AmbInnerObserver<T>[] observers;
@@ -107,7 +105,7 @@ public final class ObservableAmb<T> extends Observable<T> {
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             if (this.winner.get() != -1) {
                 this.winner.lazySet(-1);
@@ -117,15 +115,13 @@ public final class ObservableAmb<T> extends Observable<T> {
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.winner.get() == -1;
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class AmbInnerObserver<T> extends AtomicReference<Disposable> implements Observer<T> {
+    static final class AmbInnerObserver<T> extends AtomicReference<Disposable> implements Observer<T> {
         private static final long serialVersionUID = -1185974347409665484L;
         final Observer<? super T> downstream;
         final int index;
@@ -138,12 +134,12 @@ public final class ObservableAmb<T> extends Observable<T> {
             this.downstream = observer;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             DisposableHelper.setOnce(this, disposable);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             if (this.won) {
                 this.downstream.onNext(t);
@@ -155,7 +151,7 @@ public final class ObservableAmb<T> extends Observable<T> {
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             if (this.won) {
                 this.downstream.onError(th);
@@ -167,7 +163,7 @@ public final class ObservableAmb<T> extends Observable<T> {
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             if (this.won) {
                 this.downstream.onComplete();

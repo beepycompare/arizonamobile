@@ -8,30 +8,28 @@ import androidx.media3.exoplayer.trackselection.ExoTrackSelection;
 import java.io.IOException;
 import java.util.Collections;
 import java.util.List;
-/* loaded from: classes3.dex */
 public interface MediaPeriod extends SequenceableLoader {
 
-    /* loaded from: classes3.dex */
     public interface Callback extends SequenceableLoader.Callback<MediaPeriod> {
         void onPrepared(MediaPeriod mediaPeriod);
     }
 
-    @Override // androidx.media3.exoplayer.source.SequenceableLoader
+    @Override
     boolean continueLoading(LoadingInfo loadingInfo);
 
     void discardBuffer(long j, boolean z);
 
     long getAdjustedSeekPositionUs(long j, SeekParameters seekParameters);
 
-    @Override // androidx.media3.exoplayer.source.SequenceableLoader
+    @Override
     long getBufferedPositionUs();
 
-    @Override // androidx.media3.exoplayer.source.SequenceableLoader
+    @Override
     long getNextLoadPositionUs();
 
     TrackGroupArray getTrackGroups();
 
-    @Override // androidx.media3.exoplayer.source.SequenceableLoader
+    @Override
     boolean isLoading();
 
     void maybeThrowPrepareError() throws IOException;
@@ -40,7 +38,7 @@ public interface MediaPeriod extends SequenceableLoader {
 
     long readDiscontinuity();
 
-    @Override // androidx.media3.exoplayer.source.SequenceableLoader
+    @Override
     void reevaluateBuffer(long j);
 
     long seekToUs(long j);

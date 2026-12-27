@@ -23,9 +23,7 @@ import kotlin.text.StringsKt;
 import kotlinx.coroutines.BuildersKt__Builders_commonKt;
 import kotlinx.coroutines.CoroutineScopeKt;
 import kotlinx.coroutines.Dispatchers;
-/* compiled from: GpuCapabilitiesProbe.kt */
 @Metadata(d1 = {"\u0000H\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\bÁ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u000e\u0010\t\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\fJ\u001b\u0010\r\u001a\u0004\u0018\u00010\u000e2\b\b\u0002\u0010\u000f\u001a\u00020\u0010H\u0000¢\u0006\u0004\b\u0011\u0010\u0012J\"\u0010\u0013\u001a\u0004\u0018\u00010\u00052\u0006\u0010\u000f\u001a\u00020\u00102\u0006\u0010\u0014\u001a\u00020\u00152\u0006\u0010\u0016\u001a\u00020\u0017H\u0002J\u0018\u0010\u0018\u001a\u00020\n2\u0006\u0010\u000f\u001a\u00020\u00102\u0006\u0010\u0019\u001a\u00020\u0005H\u0002R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\bX\u0082\u0004¢\u0006\u0002\n\u0000Ê\u0001\f\b\u001b\u0012\b\b\u001c\u0012\u0004\b\u0003\u0010\u0002¨\u0006\u001a"}, d2 = {"Lcom/arizona/launcher/GpuCapabilitiesProbe;", "", "<init>", "()V", "TAG", "", "ASTC_EXTENSION", "started", "Ljava/util/concurrent/atomic/AtomicBoolean;", TtmlNode.START, "", "context", "Landroid/content/Context;", "queryAstcSupport", "", "egl", "Ljavax/microedition/khronos/egl/EGL10;", "queryAstcSupport$app", "(Ljavax/microedition/khronos/egl/EGL10;)Ljava/lang/Boolean;", "queryExtensions", Constants.ScionAnalytics.MessageType.DISPLAY_NOTIFICATION, "Ljavax/microedition/khronos/egl/EGLDisplay;", "version", "", "logEglFailure", "operation", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class GpuCapabilitiesProbe {
     public static final int $stable = 0;
     private static final String ASTC_EXTENSION = "GL_KHR_texture_compression_astc_ldr";
@@ -43,7 +41,7 @@ public final class GpuCapabilitiesProbe {
         }
     }
 
-    public static /* synthetic */ Boolean queryAstcSupport$app$default(GpuCapabilitiesProbe gpuCapabilitiesProbe, EGL10 egl10, int i, Object obj) {
+    public static Boolean queryAstcSupport$app$default(GpuCapabilitiesProbe gpuCapabilitiesProbe, EGL10 egl10, int i, Object obj) {
         if ((i & 1) != 0) {
             EGL egl = EGLContext.getEGL();
             Intrinsics.checkNotNull(egl, "null cannot be cast to non-null type javax.microedition.khronos.egl.EGL10");

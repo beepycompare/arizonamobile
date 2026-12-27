@@ -37,9 +37,7 @@ import ru.mrlargha.commonui.elements.authorization.presentation.InterfaceManager
 import ru.mrlargha.commonui.elements.keyboard.customKeyboard.KeyboardEditText;
 import ru.mrlargha.commonui.utils.ConverterKt;
 import ru.mrlargha.commonui.utils.StringKt;
-/* compiled from: RecoveryHandler.kt */
 @Metadata(d1 = {"\u0000\\\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0007\u0018\u00002\u00020\u0001B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u000e\u0010\u001f\u001a\u00020 2\u0006\u0010!\u001a\u00020\u0018J\u000e\u0010\"\u001a\u00020 2\u0006\u0010\u0016\u001a\u00020\u0018J\u000e\u0010#\u001a\u00020 2\u0006\u0010\u0017\u001a\u00020\u0018J\b\u0010$\u001a\u00020 H\u0002J\b\u0010%\u001a\u00020 H\u0002J\b\u0010&\u001a\u00020 H\u0002J\b\u0010'\u001a\u00020 H\u0002J\b\u0010(\u001a\u00020)H\u0002J\b\u0010*\u001a\u00020 H\u0002J\b\u0010+\u001a\u00020 H\u0002J\b\u0010,\u001a\u00020 H\u0002J\b\u0010-\u001a\u00020 H\u0002J\u0010\u0010.\u001a\u00020 2\u0006\u0010/\u001a\u00020\u001eH\u0016R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u000fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0011X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0013X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0014\u001a\u00020\u0015X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0017\u001a\u0004\u0018\u00010\u0018X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0019\u001a\u00020\u0018X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001a\u001a\u00020\u0018X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001b\u001a\u00020\u001cX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001d\u001a\u00020\u001eX\u0082\u0004¢\u0006\u0002\n\u0000¨\u00060"}, d2 = {"Lru/mrlargha/commonui/elements/authorization/presentation/screen/RecoveryHandler;", "Lru/mrlargha/commonui/elements/authorization/presentation/InterfaceController;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "<init>", "(Landroid/app/Activity;I)V", "getTargetActivity", "()Landroid/app/Activity;", "getBackendID", "()I", "recoveryHandler", "Landroidx/constraintlayout/widget/ConstraintLayout;", "recoveryHandlerBinding", "Lru/mrlargha/commonui/databinding/AccountRecoveryHandlerBinding;", "videoBinding", "Lru/mrlargha/commonui/databinding/BackgroundVideoBinding;", "notifier", "Lru/mrlargha/commonui/core/IBackendNotifier;", "requestState", "Lru/mrlargha/commonui/elements/authorization/domain/RequestState;", "recoveryMethod", HintConstants.AUTOFILL_HINT_USERNAME, "", "inputText", "inputCode", "storage", "Landroid/content/SharedPreferences;", "isInGameKeyboard", "", "onServerRecoveryResponse", "", "data", "selectRecoveryMethod", "setUsername", "enableError", "disableError", "disableUpdateButton", "enableUpdateButton", "getRecoveryMethodType", "Lru/mrlargha/commonui/elements/authorization/domain/recovery/RecoveryMethodType;", "getInputText", "sendRecoveryCode", "resetRecoveryHandler", "sendRecoveryInfo", "setVisible", "visible", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class RecoveryHandler implements InterfaceController {
     private final int backendID;
     private String inputCode;
@@ -55,12 +53,10 @@ public final class RecoveryHandler implements InterfaceController {
     private String username;
     private final BackgroundVideoBinding videoBinding;
 
-    /* compiled from: RecoveryHandler.kt */
     @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
-        public static final /* synthetic */ int[] $EnumSwitchMapping$1;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
+        public static final int[] $EnumSwitchMapping$1;
 
         static {
             int[] iArr = new int[RequestState.values().length];
@@ -98,8 +94,7 @@ public final class RecoveryHandler implements InterfaceController {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void _init_$lambda$5(View view) {
+    static final void _init_$lambda$5(View view) {
     }
 
     public RecoveryHandler(Activity targetActivity, int i) {
@@ -133,31 +128,31 @@ public final class RecoveryHandler implements InterfaceController {
         constraintSet.connect(bind.accountRecoveryHandler.getId(), 3, mainBinding.video.getId(), 3);
         constraintSet.connect(bind.accountRecoveryHandler.getId(), 4, mainBinding.video.getId(), 4);
         constraintSet.applyTo(mainBinding.video);
-        bind.accountRecoveryHandlerUpdateButton.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.authorization.presentation.screen.RecoveryHandler$$ExternalSyntheticLambda1
-            @Override // android.view.View.OnClickListener
+        bind.accountRecoveryHandlerUpdateButton.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 RecoveryHandler._init_$lambda$0(RecoveryHandler.this, view);
             }
         });
         final KeyboardEditText keyboardEditText = bind.accountRecoveryTypePlaceholder;
-        keyboardEditText.getViewTreeObserver().addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() { // from class: ru.mrlargha.commonui.elements.authorization.presentation.screen.RecoveryHandler$$ExternalSyntheticLambda2
-            @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
+        keyboardEditText.getViewTreeObserver().addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() {
+            @Override
             public final void onGlobalLayout() {
                 RecoveryHandler.lambda$1$0(RecoveryHandler.this, keyboardEditText);
             }
         });
         KeyboardEditText accountRecoveryTypePlaceholder = bind.accountRecoveryTypePlaceholder;
         Intrinsics.checkNotNullExpressionValue(accountRecoveryTypePlaceholder, "accountRecoveryTypePlaceholder");
-        accountRecoveryTypePlaceholder.addTextChangedListener(new TextWatcher() { // from class: ru.mrlargha.commonui.elements.authorization.presentation.screen.RecoveryHandler$special$$inlined$addTextChangedListener$default$1
-            @Override // android.text.TextWatcher
+        accountRecoveryTypePlaceholder.addTextChangedListener(new TextWatcher() {
+            @Override
             public void beforeTextChanged(CharSequence charSequence, int i2, int i3, int i4) {
             }
 
-            @Override // android.text.TextWatcher
+            @Override
             public void onTextChanged(CharSequence charSequence, int i2, int i3, int i4) {
             }
 
-            @Override // android.text.TextWatcher
+            @Override
             public void afterTextChanged(Editable editable) {
                 AccountRecoveryHandlerBinding accountRecoveryHandlerBinding;
                 AccountRecoveryHandlerBinding accountRecoveryHandlerBinding2;
@@ -200,20 +195,20 @@ public final class RecoveryHandler implements InterfaceController {
                 }
             }
         });
-        bind.accountRecoveryHandlerMethod.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.authorization.presentation.screen.RecoveryHandler$$ExternalSyntheticLambda3
-            @Override // android.view.View.OnClickListener
+        bind.accountRecoveryHandlerMethod.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 RecoveryHandler._init_$lambda$3(RecoveryHandler.this, view);
             }
         });
-        bind.accountRecoveryHandlerExistButton.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.authorization.presentation.screen.RecoveryHandler$$ExternalSyntheticLambda4
-            @Override // android.view.View.OnClickListener
+        bind.accountRecoveryHandlerExistButton.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 RecoveryHandler._init_$lambda$4(RecoveryHandler.this, view);
             }
         });
-        bind.accountRecoveryHandler.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.authorization.presentation.screen.RecoveryHandler$$ExternalSyntheticLambda5
-            @Override // android.view.View.OnClickListener
+        bind.accountRecoveryHandler.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 RecoveryHandler._init_$lambda$5(view);
             }
@@ -228,13 +223,12 @@ public final class RecoveryHandler implements InterfaceController {
         return this.targetActivity;
     }
 
-    @Override // ru.mrlargha.commonui.elements.authorization.presentation.InterfaceController
-    public /* bridge */ void onRemovedFromAuthorizationFlow() {
+    @Override
+    public void onRemovedFromAuthorizationFlow() {
         super.onRemovedFromAuthorizationFlow();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void _init_$lambda$0(RecoveryHandler recoveryHandler, View view) {
+    static final void _init_$lambda$0(RecoveryHandler recoveryHandler, View view) {
         int i = WhenMappings.$EnumSwitchMapping$0[recoveryHandler.requestState.ordinal()];
         if (i == 1) {
             recoveryHandler.sendRecoveryInfo();
@@ -252,8 +246,7 @@ public final class RecoveryHandler implements InterfaceController {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void lambda$1$0(RecoveryHandler recoveryHandler, KeyboardEditText keyboardEditText) {
+    static final void lambda$1$0(RecoveryHandler recoveryHandler, KeyboardEditText keyboardEditText) {
         Insets insets;
         WindowInsetsCompat rootWindowInsets = ViewCompat.getRootWindowInsets(recoveryHandler.targetActivity.getWindow().getDecorView());
         Integer valueOf = (rootWindowInsets == null || (insets = rootWindowInsets.getInsets(WindowInsetsCompat.Type.ime())) == null) ? null : Integer.valueOf(insets.bottom);
@@ -271,8 +264,7 @@ public final class RecoveryHandler implements InterfaceController {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void _init_$lambda$3(RecoveryHandler recoveryHandler, View view) {
+    static final void _init_$lambda$3(RecoveryHandler recoveryHandler, View view) {
         recoveryHandler.resetRecoveryHandler();
         InterfaceController orCreateInterface = InterfaceManager.Companion.getOrCreateInterface(RegistrationInterfaceType.RECOVERY_METHOD.getId(), recoveryHandler.targetActivity, recoveryHandler.backendID);
         Intrinsics.checkNotNull(orCreateInterface, "null cannot be cast to non-null type ru.mrlargha.commonui.elements.authorization.presentation.screen.RecoveryMethod");
@@ -280,8 +272,7 @@ public final class RecoveryHandler implements InterfaceController {
         ((RecoveryMethod) orCreateInterface).setVisible(true);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void _init_$lambda$4(RecoveryHandler recoveryHandler, View view) {
+    static final void _init_$lambda$4(RecoveryHandler recoveryHandler, View view) {
         recoveryHandler.resetRecoveryHandler();
         recoveryHandler.setVisible(false);
         InterfaceManager.Companion.getOrCreateInterface(RegistrationInterfaceType.AUTH_INIT.getId(), recoveryHandler.targetActivity, recoveryHandler.backendID).setVisible(true);
@@ -370,24 +361,24 @@ public final class RecoveryHandler implements InterfaceController {
                     constraintLayout.setVisibility(8);
                     accountRecoveryHandlerBinding.accountRecoveryDescription.setText(string);
                     accountRecoveryHandlerBinding.accountRecoveryHandlerUpdateButtonTxt.setText(this.targetActivity.getString(R.string.password_reset));
-                    accountRecoveryHandlerBinding.accountRecoveryHandlerUpdateButton.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.authorization.presentation.screen.RecoveryHandler$$ExternalSyntheticLambda6
-                        @Override // android.view.View.OnClickListener
+                    accountRecoveryHandlerBinding.accountRecoveryHandlerUpdateButton.setOnClickListener(new View.OnClickListener() {
+                        @Override
                         public final void onClick(View view) {
                             RecoveryHandler.onServerRecoveryResponse$lambda$0$1(RecoveryHandler.this, view);
                         }
                     });
                     KeyboardEditText accountRecoveryTypePlaceholder = accountRecoveryHandlerBinding.accountRecoveryTypePlaceholder;
                     Intrinsics.checkNotNullExpressionValue(accountRecoveryTypePlaceholder, "accountRecoveryTypePlaceholder");
-                    accountRecoveryTypePlaceholder.addTextChangedListener(new TextWatcher() { // from class: ru.mrlargha.commonui.elements.authorization.presentation.screen.RecoveryHandler$onServerRecoveryResponse$lambda$0$$inlined$addTextChangedListener$default$1
-                        @Override // android.text.TextWatcher
+                    accountRecoveryTypePlaceholder.addTextChangedListener(new TextWatcher() {
+                        @Override
                         public void beforeTextChanged(CharSequence charSequence, int i4, int i5, int i6) {
                         }
 
-                        @Override // android.text.TextWatcher
+                        @Override
                         public void onTextChanged(CharSequence charSequence, int i4, int i5, int i6) {
                         }
 
-                        @Override // android.text.TextWatcher
+                        @Override
                         public void afterTextChanged(Editable editable) {
                             AccountRecoveryHandlerBinding accountRecoveryHandlerBinding2;
                             accountRecoveryHandlerBinding2 = RecoveryHandler.this.recoveryHandlerBinding;
@@ -411,7 +402,6 @@ public final class RecoveryHandler implements InterfaceController {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void onServerRecoveryResponse$lambda$0$1(RecoveryHandler recoveryHandler, View view) {
         int i = WhenMappings.$EnumSwitchMapping$0[recoveryHandler.requestState.ordinal()];
         if (i == 1) {
@@ -455,16 +445,16 @@ public final class RecoveryHandler implements InterfaceController {
         }
         KeyboardEditText accountRecoveryTypePlaceholder = this.recoveryHandlerBinding.accountRecoveryTypePlaceholder;
         Intrinsics.checkNotNullExpressionValue(accountRecoveryTypePlaceholder, "accountRecoveryTypePlaceholder");
-        accountRecoveryTypePlaceholder.addTextChangedListener(new TextWatcher() { // from class: ru.mrlargha.commonui.elements.authorization.presentation.screen.RecoveryHandler$selectRecoveryMethod$$inlined$addTextChangedListener$default$1
-            @Override // android.text.TextWatcher
+        accountRecoveryTypePlaceholder.addTextChangedListener(new TextWatcher() {
+            @Override
             public void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
             }
 
-            @Override // android.text.TextWatcher
+            @Override
             public void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
             }
 
-            @Override // android.text.TextWatcher
+            @Override
             public void afterTextChanged(Editable editable) {
                 AccountRecoveryHandlerBinding accountRecoveryHandlerBinding;
                 String str;
@@ -518,24 +508,20 @@ public final class RecoveryHandler implements InterfaceController {
         this.username = username;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void enableError() {
         this.recoveryHandlerBinding.accountRecoveryHandlerIsExistIcon.setImageResource(R.drawable.auth_error_ic);
         this.requestState = RequestState.DISABLE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void disableError() {
         this.recoveryHandlerBinding.accountRecoveryHandlerIsExistIcon.setImageResource(R.drawable.arrow_right_ic);
         this.requestState = RequestState.INIT;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void disableUpdateButton() {
         this.recoveryHandlerBinding.accountRecoveryHandlerUpdateButton.setBackgroundResource(R.drawable.authorization_border);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void enableUpdateButton() {
         this.recoveryHandlerBinding.accountRecoveryHandlerUpdateButton.setBackgroundResource(R.drawable.authorization_border_red);
     }
@@ -577,16 +563,15 @@ public final class RecoveryHandler implements InterfaceController {
         this.recoveryHandlerBinding.accountRecoveryHandlerErrorContainer.setVisibility(8);
         this.recoveryHandlerBinding.accountRecoveryHandlerInput.setVisibility(8);
         this.recoveryHandlerBinding.accountRecoveryHandlerUpdateButtonTxt.setText(this.targetActivity.getString(R.string.send_code));
-        this.recoveryHandlerBinding.accountRecoveryHandlerUpdateButton.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.authorization.presentation.screen.RecoveryHandler$$ExternalSyntheticLambda0
-            @Override // android.view.View.OnClickListener
+        this.recoveryHandlerBinding.accountRecoveryHandlerUpdateButton.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 RecoveryHandler.resetRecoveryHandler$lambda$0(RecoveryHandler.this, view);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void resetRecoveryHandler$lambda$0(RecoveryHandler recoveryHandler, View view) {
+    static final void resetRecoveryHandler$lambda$0(RecoveryHandler recoveryHandler, View view) {
         int i = WhenMappings.$EnumSwitchMapping$0[recoveryHandler.requestState.ordinal()];
         if (i == 1) {
             recoveryHandler.sendRecoveryInfo();
@@ -621,7 +606,7 @@ public final class RecoveryHandler implements InterfaceController {
         Toast.makeText(activity, activity.getString(R.string.recovery_return_to_auth_with_nickname), 1).show();
     }
 
-    @Override // ru.mrlargha.commonui.elements.authorization.presentation.InterfaceController
+    @Override
     public void setVisible(boolean z) {
         this.recoveryHandlerBinding.accountRecoveryHandler.setVisibility(z ? 0 : 8);
     }

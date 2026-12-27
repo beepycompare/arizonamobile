@@ -2,7 +2,6 @@ package io.reactivex.disposables;
 
 import io.reactivex.internal.disposables.DisposableHelper;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class SerialDisposable implements Disposable {
     final AtomicReference<Disposable> resource;
 
@@ -27,12 +26,12 @@ public final class SerialDisposable implements Disposable {
         return disposable == DisposableHelper.DISPOSED ? Disposables.disposed() : disposable;
     }
 
-    @Override // io.reactivex.disposables.Disposable
+    @Override
     public void dispose() {
         DisposableHelper.dispose(this.resource);
     }
 
-    @Override // io.reactivex.disposables.Disposable
+    @Override
     public boolean isDisposed() {
         return DisposableHelper.isDisposed(this.resource.get());
     }

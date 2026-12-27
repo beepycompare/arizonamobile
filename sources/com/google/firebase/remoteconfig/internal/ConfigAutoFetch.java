@@ -14,18 +14,14 @@ import com.google.firebase.remoteconfig.FirebaseRemoteConfigClientException;
 import com.google.firebase.remoteconfig.FirebaseRemoteConfigException;
 import com.google.firebase.remoteconfig.FirebaseRemoteConfigServerException;
 import com.google.firebase.remoteconfig.internal.ConfigFetchHandler;
-import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
 import java.util.Date;
 import java.util.Random;
 import java.util.Set;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
-import org.json.JSONException;
-/* loaded from: classes5.dex */
 public class ConfigAutoFetch {
     private static final int MAXIMUM_FETCH_ATTEMPTS = 3;
     private static final String REALTIME_DISABLED_KEY = "featureDisabled";
@@ -122,67 +118,90 @@ public class ConfigAutoFetch {
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x003f, code lost:
-        r5 = new org.json.JSONObject(r4);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:12:0x0048, code lost:
-        if (r5.has(com.google.firebase.remoteconfig.internal.ConfigAutoFetch.REALTIME_DISABLED_KEY) == false) goto L39;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:14:0x004e, code lost:
-        if (r5.getBoolean(com.google.firebase.remoteconfig.internal.ConfigAutoFetch.REALTIME_DISABLED_KEY) == false) goto L22;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:15:0x0050, code lost:
-        r10.retryCallback.onError(new com.google.firebase.remoteconfig.FirebaseRemoteConfigServerException("The server is temporarily unavailable. Try again in a few minutes.", com.google.firebase.remoteconfig.FirebaseRemoteConfigException.Code.CONFIG_UPDATE_UNAVAILABLE));
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:17:0x0063, code lost:
-        if (isEventListenersEmpty() == false) goto L25;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:20:0x006a, code lost:
-        if (r5.has(com.google.firebase.remoteconfig.internal.ConfigAutoFetch.TEMPLATE_VERSION_KEY) == false) goto L30;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:21:0x006c, code lost:
-        r6 = r10.configFetchHandler.getTemplateVersionNumber();
-        r8 = r5.getLong(com.google.firebase.remoteconfig.internal.ConfigAutoFetch.TEMPLATE_VERSION_KEY);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:22:0x0078, code lost:
-        if (r8 <= r6) goto L30;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:23:0x007a, code lost:
-        autoFetch(3, r8);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:25:0x0082, code lost:
-        if (r5.has(com.google.firebase.remoteconfig.internal.ConfigAutoFetch.REALTIME_RETRY_INTERVAL) == false) goto L36;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:26:0x0084, code lost:
-        updateBackoffMetadataWithRetryInterval(r5.getInt(com.google.firebase.remoteconfig.internal.ConfigAutoFetch.REALTIME_RETRY_INTERVAL));
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private void handleNotifications(InputStream inputStream) throws IOException {
-        BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(inputStream, "utf-8"));
-        loop0: while (true) {
-            String str = "";
-            while (true) {
-                String readLine = bufferedReader.readLine();
-                if (readLine == null) {
-                    break loop0;
-                }
-                str = str + readLine;
-                if (readLine.contains("}")) {
-                    str = parseAndValidateConfigUpdateMessage(str);
-                    if (!str.isEmpty()) {
-                        try {
-                            break;
-                        } catch (JSONException e) {
-                            propagateErrors(new FirebaseRemoteConfigClientException("Unable to parse config update message.", e.getCause(), FirebaseRemoteConfigException.Code.CONFIG_UPDATE_MESSAGE_INVALID));
-                            Log.e(FirebaseRemoteConfig.TAG, "Unable to parse latest config update message.", e);
-                        }
-                    }
-                }
-            }
-        }
-        bufferedReader.close();
+    private void handleNotifications(java.io.InputStream r11) throws java.io.IOException {
+        /*
+            r10 = this;
+            java.lang.String r0 = "retryIntervalSeconds"
+            java.lang.String r1 = "latestTemplateVersionNumber"
+            java.lang.String r2 = "featureDisabled"
+            java.io.BufferedReader r3 = new java.io.BufferedReader
+            java.io.InputStreamReader r4 = new java.io.InputStreamReader
+            java.lang.String r5 = "utf-8"
+            r4.<init>(r11, r5)
+            r3.<init>(r4)
+            java.lang.String r11 = ""
+        L16:
+            r4 = r11
+        L17:
+            java.lang.String r5 = r3.readLine()
+            if (r5 == 0) goto La9
+            java.lang.StringBuilder r6 = new java.lang.StringBuilder
+            r6.<init>()
+            java.lang.StringBuilder r4 = r6.append(r4)
+            java.lang.StringBuilder r4 = r4.append(r5)
+            java.lang.String r4 = r4.toString()
+            java.lang.String r6 = "}"
+            boolean r5 = r5.contains(r6)
+            if (r5 == 0) goto L17
+            java.lang.String r4 = r10.parseAndValidateConfigUpdateMessage(r4)
+            boolean r5 = r4.isEmpty()
+            if (r5 == 0) goto L42
+            goto L17
+        L42:
+            org.json.JSONObject r5 = new org.json.JSONObject     // Catch: org.json.JSONException -> L8f
+            r5.<init>(r4)     // Catch: org.json.JSONException -> L8f
+            boolean r4 = r5.has(r2)     // Catch: org.json.JSONException -> L8f
+            if (r4 == 0) goto L62
+            boolean r4 = r5.getBoolean(r2)     // Catch: org.json.JSONException -> L8f
+            if (r4 == 0) goto L62
+            com.google.firebase.remoteconfig.ConfigUpdateListener r4 = r10.retryCallback     // Catch: org.json.JSONException -> L8f
+            com.google.firebase.remoteconfig.FirebaseRemoteConfigServerException r5 = new com.google.firebase.remoteconfig.FirebaseRemoteConfigServerException     // Catch: org.json.JSONException -> L8f
+            java.lang.String r6 = "The server is temporarily unavailable. Try again in a few minutes."
+            com.google.firebase.remoteconfig.FirebaseRemoteConfigException$Code r7 = com.google.firebase.remoteconfig.FirebaseRemoteConfigException.Code.CONFIG_UPDATE_UNAVAILABLE     // Catch: org.json.JSONException -> L8f
+            r5.<init>(r6, r7)     // Catch: org.json.JSONException -> L8f
+            r4.onError(r5)     // Catch: org.json.JSONException -> L8f
+            goto La9
+        L62:
+            boolean r4 = r10.isEventListenersEmpty()     // Catch: org.json.JSONException -> L8f
+            if (r4 == 0) goto L69
+            goto La9
+        L69:
+            boolean r4 = r5.has(r1)     // Catch: org.json.JSONException -> L8f
+            if (r4 == 0) goto L81
+            com.google.firebase.remoteconfig.internal.ConfigFetchHandler r4 = r10.configFetchHandler     // Catch: org.json.JSONException -> L8f
+            long r6 = r4.getTemplateVersionNumber()     // Catch: org.json.JSONException -> L8f
+            long r8 = r5.getLong(r1)     // Catch: org.json.JSONException -> L8f
+            int r4 = (r8 > r6 ? 1 : (r8 == r6 ? 0 : -1))
+            if (r4 <= 0) goto L81
+            r4 = 3
+            r10.autoFetch(r4, r8)     // Catch: org.json.JSONException -> L8f
+        L81:
+            boolean r4 = r5.has(r0)     // Catch: org.json.JSONException -> L8f
+            if (r4 == 0) goto L16
+            int r4 = r5.getInt(r0)     // Catch: org.json.JSONException -> L8f
+            r10.updateBackoffMetadataWithRetryInterval(r4)     // Catch: org.json.JSONException -> L8f
+            goto L16
+        L8f:
+            r4 = move-exception
+            com.google.firebase.remoteconfig.FirebaseRemoteConfigClientException r5 = new com.google.firebase.remoteconfig.FirebaseRemoteConfigClientException
+            java.lang.Throwable r6 = r4.getCause()
+            com.google.firebase.remoteconfig.FirebaseRemoteConfigException$Code r7 = com.google.firebase.remoteconfig.FirebaseRemoteConfigException.Code.CONFIG_UPDATE_MESSAGE_INVALID
+            java.lang.String r8 = "Unable to parse config update message."
+            r5.<init>(r8, r6, r7)
+            r10.propagateErrors(r5)
+            java.lang.String r5 = "FirebaseRemoteConfig"
+            java.lang.String r6 = "Unable to parse latest config update message."
+            android.util.Log.e(r5, r6, r4)
+            goto L16
+        La9:
+            r3.close()
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.firebase.remoteconfig.internal.ConfigAutoFetch.handleNotifications(java.io.InputStream):void");
     }
 
     private void autoFetch(final int i, final long j) {
@@ -190,8 +209,8 @@ public class ConfigAutoFetch {
             propagateErrors(new FirebaseRemoteConfigServerException("Unable to fetch the latest version of the template.", FirebaseRemoteConfigException.Code.CONFIG_UPDATE_NOT_FETCHED));
             return;
         }
-        this.scheduledExecutorService.schedule(new Runnable() { // from class: com.google.firebase.remoteconfig.internal.ConfigAutoFetch.1
-            @Override // java.lang.Runnable
+        this.scheduledExecutorService.schedule(new Runnable() {
+            @Override
             public void run() {
                 ConfigAutoFetch.this.fetchLatestConfig(i, j);
             }
@@ -204,10 +223,10 @@ public class ConfigAutoFetch {
             try {
                 final Task<ConfigFetchHandler.FetchResponse> fetchNowWithTypeAndAttemptNumber = this.configFetchHandler.fetchNowWithTypeAndAttemptNumber(ConfigFetchHandler.FetchType.REALTIME, 3 - i2);
                 final Task<ConfigContainer> task = this.activatedCache.get();
-                return Tasks.whenAllComplete(fetchNowWithTypeAndAttemptNumber, task).continueWithTask(this.scheduledExecutorService, new Continuation() { // from class: com.google.firebase.remoteconfig.internal.ConfigAutoFetch$$ExternalSyntheticLambda0
-                    @Override // com.google.android.gms.tasks.Continuation
+                return Tasks.whenAllComplete(fetchNowWithTypeAndAttemptNumber, task).continueWithTask(this.scheduledExecutorService, new Continuation() {
+                    @Override
                     public final Object then(Task task2) {
-                        return ConfigAutoFetch.this.m9809xc4c7076e(fetchNowWithTypeAndAttemptNumber, task, j, i2, task2);
+                        return ConfigAutoFetch.this.m9810xc4c7076e(fetchNowWithTypeAndAttemptNumber, task, j, i2, task2);
                     }
                 });
             } catch (Throwable th) {
@@ -220,9 +239,7 @@ public class ConfigAutoFetch {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$fetchLatestConfig$0$com-google-firebase-remoteconfig-internal-ConfigAutoFetch  reason: not valid java name */
-    public /* synthetic */ Task m9809xc4c7076e(Task task, Task task2, long j, int i, Task task3) throws Exception {
+    Task m9810xc4c7076e(Task task, Task task2, long j, int i, Task task3) throws Exception {
         if (!task.isSuccessful()) {
             return Tasks.forException(new FirebaseRemoteConfigClientException("Failed to auto-fetch config update.", task.getException()));
         }

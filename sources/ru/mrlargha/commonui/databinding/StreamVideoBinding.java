@@ -9,7 +9,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.views.YouTubePlayerView;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class StreamVideoBinding implements ViewBinding {
     public final Guideline bottomLine;
     public final Guideline leftLine;
@@ -31,7 +30,7 @@ public final class StreamVideoBinding implements ViewBinding {
         this.youtubePlayerViewPip = youtubePlayerViewPip;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

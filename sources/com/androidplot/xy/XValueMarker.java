@@ -5,7 +5,6 @@ import android.graphics.Paint;
 import android.graphics.RectF;
 import com.androidplot.ui.VerticalPosition;
 import com.androidplot.ui.VerticalPositioning;
-/* loaded from: classes3.dex */
 public class XValueMarker extends ValueMarker<VerticalPosition> {
     public XValueMarker(Number number, String str) {
         super(number, str, new VerticalPosition(3.0f, VerticalPositioning.ABSOLUTE_FROM_TOP));
@@ -19,7 +18,7 @@ public class XValueMarker extends ValueMarker<VerticalPosition> {
         super(number, str, verticalPosition, i, i2);
     }
 
-    @Override // com.androidplot.xy.ValueMarker
+    @Override
     public void draw(Canvas canvas, XYPlot xYPlot, RectF rectF) {
         if (getValue() != null) {
             float transform = (float) xYPlot.getBounds().xRegion.transform(getValue().doubleValue(), rectF.left, rectF.right, false);

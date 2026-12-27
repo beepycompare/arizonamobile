@@ -1,13 +1,9 @@
 package com.google.android.play.core.splitinstall.internal;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.play:feature-delivery@@2.1.0 */
-/* loaded from: classes4.dex */
-public final class zzo extends zzp {
+final class zzo extends zzp {
     private final int zza;
     private final long zzb;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzo(int i, long j) {
+    zzo(int i, long j) {
         this.zza = i;
         this.zzb = j;
     }
@@ -36,12 +32,12 @@ public final class zzo extends zzp {
         return "EventRecord{eventType=" + i + ", eventTimestamp=" + j + "}";
     }
 
-    @Override // com.google.android.play.core.splitinstall.internal.zzp
+    @Override
     public final int zza() {
         return this.zza;
     }
 
-    @Override // com.google.android.play.core.splitinstall.internal.zzp
+    @Override
     public final long zzb() {
         return this.zzb;
     }

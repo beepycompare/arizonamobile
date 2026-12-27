@@ -6,7 +6,6 @@ import io.reactivex.Observer;
 import io.reactivex.disposables.Disposable;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableFromObservable<T> extends Flowable<T> {
     private final Observable<T> upstream;
 
@@ -14,17 +13,16 @@ public final class FlowableFromObservable<T> extends Flowable<T> {
         this.upstream = observable;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super T> subscriber) {
         this.upstream.subscribe(new SubscriberObserver(subscriber));
     }
 
-    /* loaded from: classes5.dex */
     static final class SubscriberObserver<T> implements Observer<T>, Subscription {
         final Subscriber<? super T> downstream;
         Disposable upstream;
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
         }
 
@@ -32,28 +30,28 @@ public final class FlowableFromObservable<T> extends Flowable<T> {
             this.downstream = subscriber;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             this.downstream.onComplete();
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             this.downstream.onNext(t);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             this.upstream = disposable;
             this.downstream.onSubscribe(this);
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             this.upstream.dispose();
         }

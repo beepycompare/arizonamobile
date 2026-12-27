@@ -10,7 +10,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.elements.keyboard.customKeyboard.KeyboardEditText;
 import ru.mrlargha.feature.mobile.R;
-/* loaded from: classes6.dex */
 public final class MessengerMessagesLayoutBinding implements ViewBinding {
     public final LinearLayout emptySearchContainer;
     public final RecyclerView listMessages;
@@ -30,7 +29,7 @@ public final class MessengerMessagesLayoutBinding implements ViewBinding {
         this.searchEditText = keyboardEditText;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

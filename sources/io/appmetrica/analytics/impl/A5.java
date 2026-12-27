@@ -3,20 +3,17 @@ package io.appmetrica.analytics.impl;
 import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicBoolean;
-/* loaded from: classes5.dex */
 public final class A5 implements K9 {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final P9 f456a;
+    public final P9 f455a;
     public final List b;
     public final List c;
     public final AtomicBoolean d;
 
-    public A5(P9 p9, List<? extends Z8> list, List<? extends Z8> list2, C0260g5 c0260g5) {
-        this.f456a = p9;
+    public A5(P9 p9, List<? extends Z8> list, List<? extends Z8> list2, C0261g5 c0261g5) {
+        this.f455a = p9;
         this.b = list;
         this.c = list2;
-        Objects.toString(c0260g5);
+        Objects.toString(c0261g5);
         this.d = new AtomicBoolean(true);
     }
 
@@ -59,19 +56,19 @@ public final class A5 implements K9 {
                     }
                 }
             }
-            ((Mn) this.f456a).c();
+            ((Mn) this.f455a).c();
         }
     }
 
     public final void e() {
         if (this.d.get() && a()) {
-            ((Mn) this.f456a).c();
+            ((Mn) this.f455a).c();
         }
     }
 
     public final void f() {
         if (this.d.get() && a()) {
-            ((Mn) this.f456a).b();
+            ((Mn) this.f455a).b();
         }
     }
 }

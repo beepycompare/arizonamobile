@@ -1,14 +1,12 @@
 package com.google.firebase.crashlytics.internal.model;
 
 import com.google.firebase.crashlytics.internal.model.StaticSessionData;
-/* loaded from: classes4.dex */
 final class AutoValue_StaticSessionData extends StaticSessionData {
     private final StaticSessionData.AppData appData;
     private final StaticSessionData.DeviceData deviceData;
     private final StaticSessionData.OsData osData;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public AutoValue_StaticSessionData(StaticSessionData.AppData appData, StaticSessionData.OsData osData, StaticSessionData.DeviceData deviceData) {
+    AutoValue_StaticSessionData(StaticSessionData.AppData appData, StaticSessionData.OsData osData, StaticSessionData.DeviceData deviceData) {
         if (appData == null) {
             throw new NullPointerException("Null appData");
         }
@@ -23,17 +21,17 @@ final class AutoValue_StaticSessionData extends StaticSessionData {
         this.deviceData = deviceData;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.StaticSessionData
+    @Override
     public StaticSessionData.AppData appData() {
         return this.appData;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.StaticSessionData
+    @Override
     public StaticSessionData.OsData osData() {
         return this.osData;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.StaticSessionData
+    @Override
     public StaticSessionData.DeviceData deviceData() {
         return this.deviceData;
     }

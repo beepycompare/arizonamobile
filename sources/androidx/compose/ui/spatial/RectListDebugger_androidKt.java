@@ -15,9 +15,7 @@ import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function2;
-/* compiled from: RectListDebugger.android.kt */
 @Metadata(d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u001a\u0017\u0010\u0000\u001a\u00020\u00012\b\b\u0002\u0010\u0002\u001a\u00020\u0003H\u0001¢\u0006\u0002\u0010\u0004¨\u0006\u0005"}, d2 = {"RectListDebugger", "", "modifier", "Landroidx/compose/ui/Modifier;", "(Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V", "ui"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class RectListDebugger_androidKt {
     public static final void RectListDebugger(final Modifier modifier, Composer composer, final int i, final int i2) {
         int i3;
@@ -72,15 +70,13 @@ public final class RectListDebugger_androidKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.ui.spatial.RectListDebugger_androidKt$RectListDebugger$1
-                /* JADX INFO: Access modifiers changed from: package-private */
-                /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+            endRestartGroup.updateScope(new Function2<Composer, Integer, Unit>() {
                 {
                     super(2);
                 }
 
-                @Override // kotlin.jvm.functions.Function2
-                public /* bridge */ /* synthetic */ Unit invoke(Composer composer2, Integer num) {
+                @Override
+                public Unit invoke(Composer composer2, Integer num) {
                     invoke(composer2, num.intValue());
                     return Unit.INSTANCE;
                 }

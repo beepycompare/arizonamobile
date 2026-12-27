@@ -5,7 +5,6 @@ import io.reactivex.internal.disposables.DisposableContainer;
 import java.util.concurrent.Callable;
 import java.util.concurrent.Future;
 import java.util.concurrent.atomic.AtomicReferenceArray;
-/* loaded from: classes5.dex */
 public final class ScheduledRunnable extends AtomicReferenceArray<Object> implements Runnable, Callable<Object>, Disposable {
     static final int FUTURE_INDEX = 1;
     static final int PARENT_INDEX = 0;
@@ -23,13 +22,13 @@ public final class ScheduledRunnable extends AtomicReferenceArray<Object> implem
         lazySet(0, disposableContainer);
     }
 
-    @Override // java.util.concurrent.Callable
+    @Override
     public Object call() {
         run();
         return null;
     }
 
-    @Override // java.lang.Runnable
+    @Override
     public void run() {
         Object obj;
         Object obj2;
@@ -94,7 +93,7 @@ public final class ScheduledRunnable extends AtomicReferenceArray<Object> implem
         } while (!compareAndSet(1, obj, future));
     }
 
-    @Override // io.reactivex.disposables.Disposable
+    @Override
     public void dispose() {
         Object obj;
         Object obj2;
@@ -124,7 +123,7 @@ public final class ScheduledRunnable extends AtomicReferenceArray<Object> implem
         ((DisposableContainer) obj).delete(this);
     }
 
-    @Override // io.reactivex.disposables.Disposable
+    @Override
     public boolean isDisposed() {
         Object obj = get(0);
         return obj == PARENT_DISPOSED || obj == DONE;

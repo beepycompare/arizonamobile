@@ -2,7 +2,6 @@ package com.androidplot.xy;
 
 import android.graphics.RectF;
 import com.androidplot.Region;
-/* loaded from: classes3.dex */
 public class XYStepCalculator {
     public static Step getStep(XYPlot xYPlot, Axis axis, RectF rectF) {
         int i = AnonymousClass1.$SwitchMap$com$androidplot$xy$Axis[axis.ordinal()];
@@ -15,12 +14,9 @@ public class XYStepCalculator {
         return getStep(xYPlot.getDomainStepMode(), xYPlot.getDomainStepValue(), xYPlot.getBounds().getxRegion(), new Region(Float.valueOf(rectF.left), Float.valueOf(rectF.right)));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: com.androidplot.xy.XYStepCalculator$1  reason: invalid class name */
-    /* loaded from: classes3.dex */
-    public static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$androidplot$xy$Axis;
-        static final /* synthetic */ int[] $SwitchMap$com$androidplot$xy$StepMode;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$androidplot$xy$Axis;
+        static final int[] $SwitchMap$com$androidplot$xy$StepMode;
 
         static {
             int[] iArr = new int[StepMode.values().length];

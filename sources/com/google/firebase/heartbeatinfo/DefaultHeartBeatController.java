@@ -26,7 +26,6 @@ import java.util.concurrent.Executor;
 import java.util.zip.GZIPOutputStream;
 import org.json.JSONArray;
 import org.json.JSONObject;
-/* loaded from: classes4.dex */
 public class DefaultHeartBeatController implements HeartBeatController, HeartBeatInfo {
     private final Context applicationContext;
     private final Executor backgroundExecutor;
@@ -41,39 +40,35 @@ public class DefaultHeartBeatController implements HeartBeatController, HeartBea
         if (!UserManagerCompat.isUserUnlocked(this.applicationContext)) {
             return Tasks.forResult(null);
         }
-        return Tasks.call(this.backgroundExecutor, new Callable() { // from class: com.google.firebase.heartbeatinfo.DefaultHeartBeatController$$ExternalSyntheticLambda3
-            @Override // java.util.concurrent.Callable
+        return Tasks.call(this.backgroundExecutor, new Callable() {
+            @Override
             public final Object call() {
-                return DefaultHeartBeatController.this.m9778x734756b4();
+                return DefaultHeartBeatController.this.m9779x734756b4();
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$registerHeartBeat$0$com-google-firebase-heartbeatinfo-DefaultHeartBeatController  reason: not valid java name */
-    public /* synthetic */ Void m9778x734756b4() throws Exception {
+    Void m9779x734756b4() throws Exception {
         synchronized (this) {
             this.storageProvider.get().storeHeartBeat(System.currentTimeMillis(), this.userAgentProvider.get().getUserAgent());
         }
         return null;
     }
 
-    @Override // com.google.firebase.heartbeatinfo.HeartBeatController
+    @Override
     public Task<String> getHeartBeatsHeader() {
         if (!UserManagerCompat.isUserUnlocked(this.applicationContext)) {
             return Tasks.forResult("");
         }
-        return Tasks.call(this.backgroundExecutor, new Callable() { // from class: com.google.firebase.heartbeatinfo.DefaultHeartBeatController$$ExternalSyntheticLambda1
-            @Override // java.util.concurrent.Callable
+        return Tasks.call(this.backgroundExecutor, new Callable() {
+            @Override
             public final Object call() {
-                return DefaultHeartBeatController.this.m9777x341e14f2();
+                return DefaultHeartBeatController.this.m9778x341e14f2();
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$getHeartBeatsHeader$1$com-google-firebase-heartbeatinfo-DefaultHeartBeatController  reason: not valid java name */
-    public /* synthetic */ String m9777x341e14f2() throws Exception {
+    String m9778x341e14f2() throws Exception {
         String byteArrayOutputStream;
         synchronized (this) {
             HeartBeatInfoStorage heartBeatInfoStorage = this.storageProvider.get();
@@ -111,16 +106,15 @@ public class DefaultHeartBeatController implements HeartBeatController, HeartBea
     }
 
     private DefaultHeartBeatController(final Context context, final String str, Set<HeartBeatConsumer> set, Provider<UserAgentPublisher> provider, Executor executor) {
-        this(new Lazy(new Provider() { // from class: com.google.firebase.heartbeatinfo.DefaultHeartBeatController$$ExternalSyntheticLambda0
-            @Override // com.google.firebase.inject.Provider
+        this(new Lazy(new Provider() {
+            @Override
             public final Object get() {
                 return DefaultHeartBeatController.lambda$new$2(context, str);
             }
         }), set, executor, provider, context);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ HeartBeatInfoStorage lambda$new$2(Context context, String str) {
+    static HeartBeatInfoStorage lambda$new$2(Context context, String str) {
         return new HeartBeatInfoStorage(context, str);
     }
 
@@ -134,20 +128,19 @@ public class DefaultHeartBeatController implements HeartBeatController, HeartBea
 
     public static Component<DefaultHeartBeatController> component() {
         final Qualified qualified = Qualified.qualified(Background.class, Executor.class);
-        return Component.builder(DefaultHeartBeatController.class, HeartBeatController.class, HeartBeatInfo.class).add(Dependency.required(Context.class)).add(Dependency.required(FirebaseApp.class)).add(Dependency.setOf(HeartBeatConsumer.class)).add(Dependency.requiredProvider(UserAgentPublisher.class)).add(Dependency.required(qualified)).factory(new ComponentFactory() { // from class: com.google.firebase.heartbeatinfo.DefaultHeartBeatController$$ExternalSyntheticLambda2
-            @Override // com.google.firebase.components.ComponentFactory
+        return Component.builder(DefaultHeartBeatController.class, HeartBeatController.class, HeartBeatInfo.class).add(Dependency.required(Context.class)).add(Dependency.required(FirebaseApp.class)).add(Dependency.setOf(HeartBeatConsumer.class)).add(Dependency.requiredProvider(UserAgentPublisher.class)).add(Dependency.required(qualified)).factory(new ComponentFactory() {
+            @Override
             public final Object create(ComponentContainer componentContainer) {
                 return DefaultHeartBeatController.lambda$component$3(Qualified.this, componentContainer);
             }
         }).build();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ DefaultHeartBeatController lambda$component$3(Qualified qualified, ComponentContainer componentContainer) {
+    static DefaultHeartBeatController lambda$component$3(Qualified qualified, ComponentContainer componentContainer) {
         return new DefaultHeartBeatController((Context) componentContainer.get(Context.class), ((FirebaseApp) componentContainer.get(FirebaseApp.class)).getPersistenceKey(), componentContainer.setOf(HeartBeatConsumer.class), componentContainer.getProvider(UserAgentPublisher.class), (Executor) componentContainer.get(qualified));
     }
 
-    @Override // com.google.firebase.heartbeatinfo.HeartBeatInfo
+    @Override
     public synchronized HeartBeatInfo.HeartBeat getHeartBeatCode(String str) {
         long currentTimeMillis = System.currentTimeMillis();
         HeartBeatInfoStorage heartBeatInfoStorage = this.storageProvider.get();

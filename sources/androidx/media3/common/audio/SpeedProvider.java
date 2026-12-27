@@ -1,15 +1,14 @@
 package androidx.media3.common.audio;
 
 import androidx.media3.common.C;
-/* loaded from: classes2.dex */
 public interface SpeedProvider {
-    public static final SpeedProvider DEFAULT = new SpeedProvider() { // from class: androidx.media3.common.audio.SpeedProvider.1
-        @Override // androidx.media3.common.audio.SpeedProvider
+    public static final SpeedProvider DEFAULT = new SpeedProvider() {
+        @Override
         public long getNextSpeedChangeTimeUs(long j) {
             return C.TIME_UNSET;
         }
 
-        @Override // androidx.media3.common.audio.SpeedProvider
+        @Override
         public float getSpeed(long j) {
             return 1.0f;
         }

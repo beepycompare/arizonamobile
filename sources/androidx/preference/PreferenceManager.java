@@ -5,7 +5,6 @@ import android.content.SharedPreferences;
 import android.graphics.drawable.Drawable;
 import android.text.TextUtils;
 import androidx.core.content.ContextCompat;
-/* loaded from: classes3.dex */
 public class PreferenceManager {
     public static final String KEY_HAS_SET_DEFAULT_VALUES = "_has_set_default_values";
     private static final int STORAGE_DEFAULT = 0;
@@ -25,22 +24,18 @@ public class PreferenceManager {
     private long mNextId = 0;
     private int mStorage = 0;
 
-    /* loaded from: classes3.dex */
     public interface OnDisplayPreferenceDialogListener {
         void onDisplayPreferenceDialog(Preference preference);
     }
 
-    /* loaded from: classes3.dex */
     public interface OnNavigateToScreenListener {
         void onNavigateToScreen(PreferenceScreen preferenceScreen);
     }
 
-    /* loaded from: classes3.dex */
     public interface OnPreferenceTreeClickListener {
         boolean onPreferenceTreeClick(Preference preference);
     }
 
-    /* loaded from: classes3.dex */
     public static abstract class PreferenceComparisonCallback {
         public abstract boolean arePreferenceContentsTheSame(Preference preference, Preference preference2);
 
@@ -93,8 +88,7 @@ public class PreferenceManager {
         return preferenceScreen;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public long getNextId() {
+    long getNextId() {
         long j;
         synchronized (this) {
             j = this.mNextId;
@@ -186,8 +180,7 @@ public class PreferenceManager {
         return (T) preferenceScreen.findPreference(charSequence);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public SharedPreferences.Editor getEditor() {
+    SharedPreferences.Editor getEditor() {
         if (this.mPreferenceDataStore != null) {
             return null;
         }
@@ -200,8 +193,7 @@ public class PreferenceManager {
         return getSharedPreferences().edit();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean shouldCommit() {
+    boolean shouldCommit() {
         return !this.mNoCommit;
     }
 
@@ -256,14 +248,13 @@ public class PreferenceManager {
         return this.mOnNavigateToScreenListener;
     }
 
-    /* loaded from: classes3.dex */
     public static class SimplePreferenceComparisonCallback extends PreferenceComparisonCallback {
-        @Override // androidx.preference.PreferenceManager.PreferenceComparisonCallback
+        @Override
         public boolean arePreferenceItemsTheSame(Preference preference, Preference preference2) {
             return preference.getId() == preference2.getId();
         }
 
-        @Override // androidx.preference.PreferenceManager.PreferenceComparisonCallback
+        @Override
         public boolean arePreferenceContentsTheSame(Preference preference, Preference preference2) {
             if (preference.getClass() != preference2.getClass()) {
                 return false;

@@ -2,7 +2,6 @@ package com.miami.game.core.connection.resolver.data;
 
 import dagger.internal.Factory;
 import dagger.internal.Provider;
-/* loaded from: classes3.dex */
 public final class ConnectionResolverImpl_Factory implements Factory<ConnectionResolverImpl> {
     private final Provider<AvailabilityService> availabilityServiceProvider;
     private final Provider<ServersList> serversListProvider;
@@ -12,7 +11,7 @@ public final class ConnectionResolverImpl_Factory implements Factory<ConnectionR
         this.serversListProvider = provider2;
     }
 
-    @Override // javax.inject.Provider, jakarta.inject.Provider
+    @Override
     public ConnectionResolverImpl get() {
         return newInstance(this.availabilityServiceProvider.get(), this.serversListProvider.get());
     }

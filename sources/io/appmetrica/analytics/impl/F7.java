@@ -7,12 +7,9 @@ import io.appmetrica.analytics.protobuf.nano.InvalidProtocolBufferNanoException;
 import io.appmetrica.analytics.protobuf.nano.MessageNano;
 import io.appmetrica.analytics.protobuf.nano.WireFormatNano;
 import java.io.IOException;
-/* loaded from: classes5.dex */
 public final class F7 extends MessageNano {
     public static volatile F7[] d;
-
-    /* renamed from: a  reason: collision with root package name */
-    public long f545a;
+    public long f544a;
     public long b;
     public int c;
 
@@ -32,17 +29,17 @@ public final class F7 extends MessageNano {
     }
 
     public final F7 a() {
-        this.f545a = -1L;
+        this.f544a = -1L;
         this.b = -1L;
         this.c = -1;
         this.cachedSize = -1;
         return this;
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
+    @Override
     public final int computeSerializedSize() {
         int computeSerializedSize = super.computeSerializedSize();
-        long j = this.f545a;
+        long j = this.f544a;
         if (j != -1) {
             computeSerializedSize += CodedOutputByteBufferNano.computeInt64Size(1, j);
         }
@@ -54,9 +51,9 @@ public final class F7 extends MessageNano {
         return i != -1 ? CodedOutputByteBufferNano.computeInt32Size(3, i) + computeSerializedSize : computeSerializedSize;
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
+    @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        long j = this.f545a;
+        long j = this.f544a;
         if (j != -1) {
             codedOutputByteBufferNano.writeInt64(1, j);
         }
@@ -71,15 +68,14 @@ public final class F7 extends MessageNano {
         super.writeTo(codedOutputByteBufferNano);
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
-    /* renamed from: a */
+    @Override
     public final F7 mergeFrom(CodedInputByteBufferNano codedInputByteBufferNano) throws IOException {
         while (true) {
             int readTag = codedInputByteBufferNano.readTag();
             if (readTag == 0) {
                 break;
             } else if (readTag == 8) {
-                this.f545a = codedInputByteBufferNano.readInt64();
+                this.f544a = codedInputByteBufferNano.readInt64();
             } else if (readTag == 16) {
                 this.b = codedInputByteBufferNano.readInt64();
             } else if (readTag != 24) {

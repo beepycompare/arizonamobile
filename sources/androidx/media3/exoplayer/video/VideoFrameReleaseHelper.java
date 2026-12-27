@@ -13,7 +13,6 @@ import androidx.media3.common.util.Util;
 import androidx.media3.exoplayer.video.VideoFrameReleaseHelper;
 import com.google.common.base.Preconditions;
 import com.google.firebase.messaging.Constants;
-/* loaded from: classes3.dex */
 public final class VideoFrameReleaseHelper {
     private static final long MAX_ALLOWED_ADJUSTMENT_NS = 20000000;
     private static final int MINIMUM_FRAMES_WITHOUT_SYNC_TO_CLEAR_SURFACE_FRAME_RATE = 30;
@@ -115,50 +114,80 @@ public final class VideoFrameReleaseHelper {
         clearSurfaceFrameRate();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:16:0x0048  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public long adjustReleaseTime(long j, long j2) {
-        long j3;
-        VSyncSampler vSyncSampler;
-        float f;
-        float f2;
-        if (this.lastAdjustedFrameIndex != -1) {
-            if (this.frameRateEstimator.isSynced()) {
-                f = (float) (this.frameRateEstimator.getFrameDurationNs() * (this.frameIndex - this.lastAdjustedFrameIndex));
-                f2 = this.playbackSpeed;
-            } else {
-                f = (float) ((j2 - this.lastAdjustedPresentationTimeUs) * 1000);
-                f2 = this.playbackSpeed;
-            }
-            long j4 = this.lastAdjustedReleaseTimeNs + (f / f2);
-            if (!adjustmentAllowed(j, j4)) {
-                resetAdjustment();
-            } else {
-                j3 = j4;
-                this.pendingLastAdjustedFrameIndex = this.frameIndex;
-                this.pendingLastAdjustedReleaseTimeNs = j3;
-                this.pendingLastPresentationTimeUs = j2;
-                vSyncSampler = this.vsyncSampler;
-                if (vSyncSampler != null) {
-                    long j5 = vSyncSampler.sampledVsyncTimeNs;
-                    long j6 = this.vsyncSampler.vsyncDurationNs;
-                    if (j5 != C.TIME_UNSET && j6 != C.TIME_UNSET) {
-                        return findClosestVsyncAndUpdateHysteresis(j3, j5, j6) - ((j6 * 80) / 100);
-                    }
-                }
-                return j3;
-            }
-        }
-        j3 = j;
-        this.pendingLastAdjustedFrameIndex = this.frameIndex;
-        this.pendingLastAdjustedReleaseTimeNs = j3;
-        this.pendingLastPresentationTimeUs = j2;
-        vSyncSampler = this.vsyncSampler;
-        if (vSyncSampler != null) {
-        }
-        return j3;
+    public long adjustReleaseTime(long r12, long r14) {
+        /*
+            r11 = this;
+            long r0 = r11.lastAdjustedFrameIndex
+            r2 = -1
+            int r0 = (r0 > r2 ? 1 : (r0 == r2 ? 0 : -1))
+            if (r0 == 0) goto L3a
+            androidx.media3.exoplayer.video.FixedFrameRateEstimator r0 = r11.frameRateEstimator
+            boolean r0 = r0.isSynced()
+            if (r0 == 0) goto L20
+            androidx.media3.exoplayer.video.FixedFrameRateEstimator r0 = r11.frameRateEstimator
+            long r0 = r0.getFrameDurationNs()
+            long r2 = r11.frameIndex
+            long r4 = r11.lastAdjustedFrameIndex
+            long r2 = r2 - r4
+            long r0 = r0 * r2
+            float r0 = (float) r0
+            float r1 = r11.playbackSpeed
+            goto L2a
+        L20:
+            long r0 = r11.lastAdjustedPresentationTimeUs
+            long r0 = r14 - r0
+            r2 = 1000(0x3e8, double:4.94E-321)
+            long r0 = r0 * r2
+            float r0 = (float) r0
+            float r1 = r11.playbackSpeed
+        L2a:
+            float r0 = r0 / r1
+            long r0 = (long) r0
+            long r2 = r11.lastAdjustedReleaseTimeNs
+            long r2 = r2 + r0
+            boolean r0 = adjustmentAllowed(r12, r2)
+            if (r0 == 0) goto L37
+            r5 = r2
+            goto L3b
+        L37:
+            r11.resetAdjustment()
+        L3a:
+            r5 = r12
+        L3b:
+            long r12 = r11.frameIndex
+            r11.pendingLastAdjustedFrameIndex = r12
+            r11.pendingLastAdjustedReleaseTimeNs = r5
+            r11.pendingLastPresentationTimeUs = r14
+            androidx.media3.exoplayer.video.VideoFrameReleaseHelper$VSyncSampler r12 = r11.vsyncSampler
+            if (r12 != 0) goto L48
+            goto L69
+        L48:
+            long r7 = r12.sampledVsyncTimeNs
+            androidx.media3.exoplayer.video.VideoFrameReleaseHelper$VSyncSampler r12 = r11.vsyncSampler
+            long r9 = r12.vsyncDurationNs
+            r12 = -9223372036854775807(0x8000000000000001, double:-4.9E-324)
+            int r14 = (r7 > r12 ? 1 : (r7 == r12 ? 0 : -1))
+            if (r14 == 0) goto L69
+            int r12 = (r9 > r12 ? 1 : (r9 == r12 ? 0 : -1))
+            if (r12 != 0) goto L5c
+            goto L69
+        L5c:
+            r4 = r11
+            long r11 = r4.findClosestVsyncAndUpdateHysteresis(r5, r7, r9)
+            r13 = 80
+            long r9 = r9 * r13
+            r13 = 100
+            long r9 = r9 / r13
+            long r11 = r11 - r9
+            return r11
+        L69:
+            return r5
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.exoplayer.video.VideoFrameReleaseHelper.adjustReleaseTime(long, long):long");
     }
 
     public void setVsyncData(long j, long j2) {
@@ -265,9 +294,7 @@ public final class VideoFrameReleaseHelper {
         return j6 + this.pendingVsyncHysteresisOffsetNs < j7 ? j5 : j4;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class Api30 {
+    private static final class Api30 {
         private Api30() {
         }
 
@@ -280,22 +307,20 @@ public final class VideoFrameReleaseHelper {
         }
     }
 
-    /* loaded from: classes3.dex */
     private static abstract class VSyncSampler implements DisplayManager.DisplayListener {
         final Choreographer choreographer;
         final DisplayManager displayManager;
         volatile long sampledVsyncTimeNs;
         volatile long vsyncDurationNs;
 
-        @Override // android.hardware.display.DisplayManager.DisplayListener
+        @Override
         public final void onDisplayAdded(int i) {
         }
 
-        @Override // android.hardware.display.DisplayManager.DisplayListener
+        @Override
         public final void onDisplayRemoved(int i) {
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public static VSyncSampler maybeBuildInstance(Context context) {
             DisplayManager displayManager = (DisplayManager) context.getSystemService(Constants.ScionAnalytics.MessageType.DISPLAY_NOTIFICATION);
             if (displayManager == null) {
@@ -329,21 +354,19 @@ public final class VideoFrameReleaseHelper {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class VSyncSamplerBase extends VSyncSampler implements Choreographer.FrameCallback {
+    private static final class VSyncSamplerBase extends VSyncSampler implements Choreographer.FrameCallback {
         private VSyncSamplerBase(Choreographer choreographer, DisplayManager displayManager) {
             super(choreographer, displayManager);
         }
 
-        @Override // androidx.media3.exoplayer.video.VideoFrameReleaseHelper.VSyncSampler
+        @Override
         void register() {
             super.register();
             this.choreographer.postFrameCallback(this);
             this.vsyncDurationNs = getVsyncDurationNsFromDefaultDisplay(this.displayManager);
         }
 
-        @Override // androidx.media3.exoplayer.video.VideoFrameReleaseHelper.VSyncSampler
+        @Override
         void unregister() {
             super.unregister();
             this.choreographer.removeFrameCallback(this);
@@ -351,13 +374,13 @@ public final class VideoFrameReleaseHelper {
             this.vsyncDurationNs = C.TIME_UNSET;
         }
 
-        @Override // android.view.Choreographer.FrameCallback
+        @Override
         public void doFrame(long j) {
             this.sampledVsyncTimeNs = j;
             this.choreographer.postFrameCallbackDelayed(this, 500L);
         }
 
-        @Override // android.hardware.display.DisplayManager.DisplayListener
+        @Override
         public void onDisplayChanged(int i) {
             if (i == 0) {
                 this.choreographer.postFrameCallback(this);
@@ -375,9 +398,7 @@ public final class VideoFrameReleaseHelper {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class VSyncSamplerV33 extends VSyncSampler implements Choreographer.VsyncCallback {
+    private static final class VSyncSamplerV33 extends VSyncSampler implements Choreographer.VsyncCallback {
         private final Handler handler;
 
         private VSyncSamplerV33(Choreographer choreographer, DisplayManager displayManager) {
@@ -385,13 +406,13 @@ public final class VideoFrameReleaseHelper {
             this.handler = Util.createHandlerForCurrentLooper();
         }
 
-        @Override // androidx.media3.exoplayer.video.VideoFrameReleaseHelper.VSyncSampler
+        @Override
         void register() {
             super.register();
             this.choreographer.postVsyncCallback(this);
         }
 
-        @Override // androidx.media3.exoplayer.video.VideoFrameReleaseHelper.VSyncSampler
+        @Override
         void unregister() {
             super.unregister();
             this.handler.removeCallbacksAndMessages(null);
@@ -414,21 +435,19 @@ public final class VideoFrameReleaseHelper {
             } else {
                 this.vsyncDurationNs = C.TIME_UNSET;
             }
-            this.handler.postDelayed(new Runnable() { // from class: androidx.media3.exoplayer.video.VideoFrameReleaseHelper$VSyncSamplerV33$$ExternalSyntheticLambda0
-                @Override // java.lang.Runnable
+            this.handler.postDelayed(new Runnable() {
+                @Override
                 public final void run() {
                     VideoFrameReleaseHelper.VSyncSamplerV33.this.m9000x28d2bfdf();
                 }
             }, 500L);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$onVsync$0$androidx-media3-exoplayer-video-VideoFrameReleaseHelper$VSyncSamplerV33  reason: not valid java name */
-        public /* synthetic */ void m9000x28d2bfdf() {
+        void m9000x28d2bfdf() {
             this.choreographer.postVsyncCallback(this);
         }
 
-        @Override // android.hardware.display.DisplayManager.DisplayListener
+        @Override
         public void onDisplayChanged(int i) {
             if (i == 0) {
                 this.choreographer.postVsyncCallback(this);

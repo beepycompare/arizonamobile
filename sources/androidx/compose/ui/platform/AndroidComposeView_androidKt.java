@@ -11,29 +11,26 @@ import androidx.media3.extractor.text.ttml.TtmlNode;
 import kotlin.Metadata;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: AndroidComposeView.android.kt */
 @Metadata(d1 = {"\u0000H\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\t\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u0007\n\u0002\b\u0007\n\u0002\u0010\b\n\u0002\b\u0005\n\u0002\u0010\u000b\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\u001a\u001b\u0010\t\u001a\u00020\n*\u00020\u000b2\u0006\u0010\f\u001a\u00020\u000bH\u0002¢\u0006\u0004\b\r\u0010\u000e\u001a+\u0010\u000f\u001a\u00020\n*\u00020\u000b2\u0006\u0010\u0010\u001a\u00020\u00112\u0006\u0010\u0012\u001a\u00020\u00112\u0006\u0010\u0013\u001a\u00020\u000bH\u0002¢\u0006\u0004\b\u0014\u0010\u0015\u001a/\u0010\u0016\u001a\u00020\u00112\u0006\u0010\u0017\u001a\u00020\u000b2\u0006\u0010\u0018\u001a\u00020\u00192\u0006\u0010\u001a\u001a\u00020\u000b2\u0006\u0010\u001b\u001a\u00020\u0019H\u0002¢\u0006\u0004\b\u001c\u0010\u001d\u001a\u0014\u0010\u001e\u001a\u00020\u001f*\u00020 2\u0006\u0010\f\u001a\u00020 H\u0002\u001a\u000e\u0010!\u001a\u0004\u0018\u00010\"*\u00020 H\u0002\u001a\u0014\u0010$\u001a\u00020\u001f*\u00020%2\u0006\u0010\f\u001a\u00020%H\u0002\"&\u0010\u0000\u001a\u000e\u0012\u0004\u0012\u00020\u0002\u0012\u0004\u0012\u00020\u00020\u0001X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0003\u0010\u0004\"\u0004\b\u0005\u0010\u0006\"\u000e\u0010\u0007\u001a\u00020\bX\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010#\u001a\u00020\u0019X\u0082T¢\u0006\u0002\n\u0000¨\u0006&"}, d2 = {"platformTextInputServiceInterceptor", "Lkotlin/Function1;", "Landroidx/compose/ui/text/input/PlatformTextInputService;", "getPlatformTextInputServiceInterceptor", "()Lkotlin/jvm/functions/Function1;", "setPlatformTextInputServiceInterceptor", "(Lkotlin/jvm/functions/Function1;)V", "ONE_FRAME_120_HERTZ_IN_MILLISECONDS", "", "preTransform", "", "Landroidx/compose/ui/graphics/Matrix;", "other", "preTransform-JiSxe2E", "([F[F)V", "preTranslate", "x", "", "y", "tmpMatrix", "preTranslate-cG2Xzmc", "([FFF[F)V", TtmlNode.TEXT_EMPHASIS_MARK_DOT, "m1", "row", "", "m2", "column", "dot-p89u6pk", "([FI[FI)F", "containsDescendant", "", "Landroid/view/View;", "getContentCaptureSessionCompat", "Landroidx/compose/ui/contentcapture/ContentCaptureSessionWrapper;", "maskForNonWindowMetricsChanges", "diffForWindowMetricsChanged", "Landroid/content/res/Configuration;", "ui"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class AndroidComposeView_androidKt {
     private static final long ONE_FRAME_120_HERTZ_IN_MILLISECONDS = 8;
     private static final int maskForNonWindowMetricsChanges = 1342235263;
-    private static Function1<? super PlatformTextInputService, ? extends PlatformTextInputService> platformTextInputServiceInterceptor = new Function1<PlatformTextInputService, PlatformTextInputService>() { // from class: androidx.compose.ui.platform.AndroidComposeView_androidKt$platformTextInputServiceInterceptor$1
-        @Override // kotlin.jvm.functions.Function1
+    private static Function1<? super PlatformTextInputService, ? extends PlatformTextInputService> platformTextInputServiceInterceptor = new Function1<PlatformTextInputService, PlatformTextInputService>() {
+        @Override
         public final PlatformTextInputService invoke(PlatformTextInputService platformTextInputService) {
             return platformTextInputService;
         }
     };
 
-    public static final /* synthetic */ boolean access$containsDescendant(View view, View view2) {
+    public static final boolean access$containsDescendant(View view, View view2) {
         return containsDescendant(view, view2);
     }
 
-    public static final /* synthetic */ boolean access$diffForWindowMetricsChanged(Configuration configuration, Configuration configuration2) {
+    public static final boolean access$diffForWindowMetricsChanged(Configuration configuration, Configuration configuration2) {
         return diffForWindowMetricsChanged(configuration, configuration2);
     }
 
-    /* renamed from: access$preTranslate-cG2Xzmc */
-    public static final /* synthetic */ void m7265access$preTranslatecG2Xzmc(float[] fArr, float f, float f2, float[] fArr2) {
+    public static final void m7265access$preTranslatecG2Xzmc(float[] fArr, float f, float f2, float[] fArr2) {
         m7268preTranslatecG2Xzmc(fArr, f, f2, fArr2);
     }
 
@@ -45,7 +42,6 @@ public final class AndroidComposeView_androidKt {
         platformTextInputServiceInterceptor = function1;
     }
 
-    /* renamed from: preTransform-JiSxe2E */
     public static final void m7267preTransformJiSxe2E(float[] fArr, float[] fArr2) {
         float m7266dotp89u6pk = m7266dotp89u6pk(fArr2, 0, fArr, 0);
         float m7266dotp89u6pk2 = m7266dotp89u6pk(fArr2, 0, fArr, 1);
@@ -81,7 +77,6 @@ public final class AndroidComposeView_androidKt {
         fArr[15] = m7266dotp89u6pk16;
     }
 
-    /* renamed from: preTranslate-cG2Xzmc */
     public static final void m7268preTranslatecG2Xzmc(float[] fArr, float f, float f2, float[] fArr2) {
         Matrix.m5601resetimpl(fArr2);
         Matrix.m5614translateimpl$default(fArr2, f, f2, 0.0f, 4, null);
@@ -109,7 +104,6 @@ public final class AndroidComposeView_androidKt {
         return (configuration.diff(configuration2) & (-1342235264)) != 0;
     }
 
-    /* renamed from: dot-p89u6pk */
     private static final float m7266dotp89u6pk(float[] fArr, int i, float[] fArr2, int i2) {
         int i3 = i * 4;
         return (fArr[i3] * fArr2[i2]) + (fArr[i3 + 1] * fArr2[4 + i2]) + (fArr[i3 + 2] * fArr2[8 + i2]) + (fArr[i3 + 3] * fArr2[12 + i2]);

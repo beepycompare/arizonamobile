@@ -13,7 +13,6 @@ import androidx.viewbinding.ViewBindings;
 import com.google.android.material.textfield.TextInputLayout;
 import ru.mrlargha.commonui.R;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-/* loaded from: classes6.dex */
 public final class DialogBuyCryptoBinding implements ViewBinding {
     public final EditText amountInput;
     public final TextInputLayout amountInputLayout;
@@ -63,7 +62,7 @@ public final class DialogBuyCryptoBinding implements ViewBinding {
         this.validationText = validationText;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

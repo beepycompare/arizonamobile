@@ -24,274 +24,40 @@ import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.collections.CollectionsKt;
 import kotlin.collections.MapsKt;
-import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.ranges.RangesKt;
-/* compiled from: ChildItemsLifecycleController.kt */
 @Metadata(d1 = {"\u00004\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\b\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0000\u001aY\u0010\u0000\u001a\u00020\u0001\"\b\b\u0000\u0010\u0002*\u00020\u00032\u0010\u0010\u0004\u001a\f\u0012\u0004\u0012\u0002H\u0002\u0012\u0002\b\u00030\u00052\u0006\u0010\u0006\u001a\u00020\u00072\u0012\u0010\b\u001a\u000e\u0012\u0004\u0012\u00020\n\u0012\u0004\u0012\u00020\n0\t2\b\b\u0002\u0010\u000b\u001a\u00020\n2\b\b\u0002\u0010\f\u001a\u00020\nH\u0007¢\u0006\u0002\u0010\r\u001aY\u0010\u0000\u001a\u00020\u0001\"\b\b\u0000\u0010\u0002*\u00020\u00032\u0010\u0010\u0004\u001a\f\u0012\u0004\u0012\u0002H\u0002\u0012\u0002\b\u00030\u00052\u0006\u0010\u000e\u001a\u00020\u000f2\u0012\u0010\b\u001a\u000e\u0012\u0004\u0012\u00020\n\u0012\u0004\u0012\u00020\n0\t2\b\b\u0002\u0010\u000b\u001a\u00020\n2\b\b\u0002\u0010\f\u001a\u00020\nH\u0007¢\u0006\u0002\u0010\u0010\u001a]\u0010\u0000\u001a\u00020\u0001\"\b\b\u0000\u0010\u0002*\u00020\u00032\u0010\u0010\u0004\u001a\f\u0012\u0004\u0012\u0002H\u0002\u0012\u0002\b\u00030\u00052\u0006\u0010\f\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\n2\u0012\u0010\b\u001a\u000e\u0012\u0004\u0012\u00020\n\u0012\u0004\u0012\u00020\n0\t2\u0006\u0010\u0011\u001a\u00020\n2\u0006\u0010\u0012\u001a\u00020\nH\u0003¢\u0006\u0002\u0010\u0013¨\u0006\u0014²\u0006\n\u0010\u0011\u001a\u00020\nX\u008a\u0084\u0002²\u0006\n\u0010\u0012\u001a\u00020\nX\u008a\u0084\u0002²\u0006\n\u0010\u0011\u001a\u00020\nX\u008a\u0084\u0002²\u0006\n\u0010\u0012\u001a\u00020\nX\u008a\u0084\u0002²\u0006 \u0010\u0015\u001a\u000e\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u00020\u00030\u0016\"\b\b\u0000\u0010\u0002*\u00020\u0003X\u008a\u0084\u0002²\u0006\u0016\u0010\u0017\u001a\u000e\u0012\u0004\u0012\u00020\n\u0012\u0004\u0012\u00020\n0\tX\u008a\u0084\u0002"}, d2 = {"ChildItemsLifecycleController", "", "C", "", "items", "Lcom/arkivanov/decompose/router/items/LazyChildItems;", "lazyListState", "Landroidx/compose/foundation/lazy/LazyListState;", "itemIndexConverter", "Lkotlin/Function1;", "", "forwardPreloadCount", "backwardPreloadCount", "(Lcom/arkivanov/decompose/router/items/LazyChildItems;Landroidx/compose/foundation/lazy/LazyListState;Lkotlin/jvm/functions/Function1;IILandroidx/compose/runtime/Composer;II)V", "lazyGridState", "Landroidx/compose/foundation/lazy/grid/LazyGridState;", "(Lcom/arkivanov/decompose/router/items/LazyChildItems;Landroidx/compose/foundation/lazy/grid/LazyGridState;Lkotlin/jvm/functions/Function1;IILandroidx/compose/runtime/Composer;II)V", "firstIndex", "lastIndex", "(Lcom/arkivanov/decompose/router/items/LazyChildItems;IILkotlin/jvm/functions/Function1;IILandroidx/compose/runtime/Composer;I)V", "extensions-compose_release", "childItems", "Lcom/arkivanov/decompose/router/items/ChildItems;", "itemIndexConverterRef"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class ChildItemsLifecycleControllerKt {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit ChildItemsLifecycleController$lambda$13(LazyChildItems lazyChildItems, LazyGridState lazyGridState, Function1 function1, int i, int i2, int i3, int i4, Composer composer, int i5) {
+    static final Unit ChildItemsLifecycleController$lambda$13(LazyChildItems lazyChildItems, LazyGridState lazyGridState, Function1 function1, int i, int i2, int i3, int i4, Composer composer, int i5) {
         ChildItemsLifecycleController(lazyChildItems, lazyGridState, function1, i, i2, composer, RecomposeScopeImplKt.updateChangedFlags(i3 | 1), i4);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit ChildItemsLifecycleController$lambda$21(LazyChildItems lazyChildItems, int i, int i2, Function1 function1, int i3, int i4, int i5, Composer composer, int i6) {
+    static final Unit ChildItemsLifecycleController$lambda$21(LazyChildItems lazyChildItems, int i, int i2, Function1 function1, int i3, int i4, int i5, Composer composer, int i6) {
         ChildItemsLifecycleController(lazyChildItems, i, i2, function1, i3, i4, composer, RecomposeScopeImplKt.updateChangedFlags(i5 | 1));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit ChildItemsLifecycleController$lambda$6(LazyChildItems lazyChildItems, LazyListState lazyListState, Function1 function1, int i, int i2, int i3, int i4, Composer composer, int i5) {
+    static final Unit ChildItemsLifecycleController$lambda$6(LazyChildItems lazyChildItems, LazyListState lazyListState, Function1 function1, int i, int i2, int i3, int i4, Composer composer, int i5) {
         ChildItemsLifecycleController(lazyChildItems, lazyListState, function1, i, i2, composer, RecomposeScopeImplKt.updateChangedFlags(i3 | 1), i4);
         return Unit.INSTANCE;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:46:0x0081  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x0084  */
-    /* JADX WARN: Removed duplicated region for block: B:57:0x009f  */
-    /* JADX WARN: Removed duplicated region for block: B:63:0x00b0  */
-    /* JADX WARN: Removed duplicated region for block: B:65:0x00b3  */
-    /* JADX WARN: Removed duplicated region for block: B:68:0x00ba  */
-    /* JADX WARN: Removed duplicated region for block: B:71:0x00cb  */
-    /* JADX WARN: Removed duplicated region for block: B:72:0x00cd  */
-    /* JADX WARN: Removed duplicated region for block: B:75:0x00d4  */
-    /* JADX WARN: Removed duplicated region for block: B:80:0x00f5  */
-    /* JADX WARN: Removed duplicated region for block: B:83:0x00fc  */
-    /* JADX WARN: Removed duplicated region for block: B:88:0x013b  */
-    /* JADX WARN: Removed duplicated region for block: B:92:0x0146  */
-    /* JADX WARN: Removed duplicated region for block: B:94:? A[RETURN, SYNTHETIC] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final <C> void ChildItemsLifecycleController(final LazyChildItems<C, ?> items, final LazyListState lazyListState, final Function1<? super Integer, Integer> itemIndexConverter, int i, int i2, Composer composer, final int i3, final int i4) {
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        boolean z;
-        Object rememberedValue;
-        boolean z2;
-        Object rememberedValue2;
-        final int i9;
-        final int i10;
-        ScopeUpdateScope endRestartGroup;
-        Intrinsics.checkNotNullParameter(items, "items");
-        Intrinsics.checkNotNullParameter(lazyListState, "lazyListState");
-        Intrinsics.checkNotNullParameter(itemIndexConverter, "itemIndexConverter");
-        Composer startRestartGroup = composer.startRestartGroup(119216127);
-        if ((i4 & 1) != 0) {
-            i5 = i3 | 6;
-        } else if ((i3 & 6) == 0) {
-            i5 = (startRestartGroup.changedInstance(items) ? 4 : 2) | i3;
-        } else {
-            i5 = i3;
-        }
-        if ((i4 & 2) != 0) {
-            i5 |= 48;
-        } else if ((i3 & 48) == 0) {
-            i5 |= startRestartGroup.changed(lazyListState) ? 32 : 16;
-        }
-        if ((i4 & 4) != 0) {
-            i5 |= RendererCapabilities.DECODER_SUPPORT_MASK;
-        } else if ((i3 & RendererCapabilities.DECODER_SUPPORT_MASK) == 0) {
-            i5 |= startRestartGroup.changedInstance(itemIndexConverter) ? 256 : 128;
-        }
-        int i11 = i4 & 8;
-        if (i11 != 0) {
-            i5 |= 3072;
-        } else if ((i3 & 3072) == 0) {
-            i6 = i;
-            i5 |= startRestartGroup.changed(i6) ? 2048 : 1024;
-            i7 = i4 & 16;
-            if (i7 == 0) {
-                i5 |= 24576;
-            } else if ((i3 & 24576) == 0) {
-                i8 = i2;
-                i5 |= startRestartGroup.changed(i8) ? 16384 : 8192;
-                if ((i5 & 9363) == 9362 || !startRestartGroup.getSkipping()) {
-                    if (i11 != 0) {
-                        i6 = 0;
-                    }
-                    if (i7 != 0) {
-                        i8 = 0;
-                    }
-                    if (ComposerKt.isTraceInProgress()) {
-                        ComposerKt.traceEventStart(119216127, i5, -1, "com.arkivanov.decompose.extensions.compose.lazyitems.ChildItemsLifecycleController (ChildItemsLifecycleController.kt:40)");
-                    }
-                    startRestartGroup.startReplaceGroup(-1524026310);
-                    int i12 = i5 & 112;
-                    z = i12 == 32;
-                    rememberedValue = startRestartGroup.rememberedValue();
-                    if (!z || rememberedValue == Composer.Companion.getEmpty()) {
-                        rememberedValue = SnapshotStateKt.derivedStateOf(new Function0() { // from class: com.arkivanov.decompose.extensions.compose.lazyitems.ChildItemsLifecycleControllerKt$$ExternalSyntheticLambda2
-                            @Override // kotlin.jvm.functions.Function0
-                            public final Object invoke() {
-                                return Integer.valueOf(ChildItemsLifecycleControllerKt.ChildItemsLifecycleController$lambda$1$lambda$0(LazyListState.this));
-                            }
-                        });
-                        startRestartGroup.updateRememberedValue(rememberedValue);
-                    }
-                    State state = (State) rememberedValue;
-                    startRestartGroup.endReplaceGroup();
-                    startRestartGroup.startReplaceGroup(-1524020871);
-                    z2 = i12 == 32;
-                    rememberedValue2 = startRestartGroup.rememberedValue();
-                    if (!z2 || rememberedValue2 == Composer.Companion.getEmpty()) {
-                        rememberedValue2 = SnapshotStateKt.derivedStateOf(new Function0() { // from class: com.arkivanov.decompose.extensions.compose.lazyitems.ChildItemsLifecycleControllerKt$$ExternalSyntheticLambda3
-                            @Override // kotlin.jvm.functions.Function0
-                            public final Object invoke() {
-                                return Integer.valueOf(ChildItemsLifecycleControllerKt.ChildItemsLifecycleController$lambda$4$lambda$3(LazyListState.this));
-                            }
-                        });
-                        startRestartGroup.updateRememberedValue(rememberedValue2);
-                    }
-                    startRestartGroup.endReplaceGroup();
-                    int ChildItemsLifecycleController$lambda$2 = ChildItemsLifecycleController$lambda$2(state);
-                    int ChildItemsLifecycleController$lambda$5 = ChildItemsLifecycleController$lambda$5((State) rememberedValue2);
-                    int i13 = (i5 & 14) | ((i5 >> 9) & 112) | ((i5 >> 3) & 896) | ((i5 << 3) & 7168);
-                    int i14 = i6;
-                    int i15 = i8;
-                    ChildItemsLifecycleController(items, i15, i14, itemIndexConverter, ChildItemsLifecycleController$lambda$2, ChildItemsLifecycleController$lambda$5, startRestartGroup, i13);
-                    if (ComposerKt.isTraceInProgress()) {
-                        ComposerKt.traceEventEnd();
-                    }
-                    i9 = i15;
-                    i10 = i14;
-                } else {
-                    startRestartGroup.skipToGroupEnd();
-                    i10 = i6;
-                    i9 = i8;
-                }
-                endRestartGroup = startRestartGroup.endRestartGroup();
-                if (endRestartGroup != null) {
-                    endRestartGroup.updateScope(new Function2() { // from class: com.arkivanov.decompose.extensions.compose.lazyitems.ChildItemsLifecycleControllerKt$$ExternalSyntheticLambda4
-                        @Override // kotlin.jvm.functions.Function2
-                        public final Object invoke(Object obj, Object obj2) {
-                            return ChildItemsLifecycleControllerKt.ChildItemsLifecycleController$lambda$6(LazyChildItems.this, lazyListState, itemIndexConverter, i10, i9, i3, i4, (Composer) obj, ((Integer) obj2).intValue());
-                        }
-                    });
-                    return;
-                }
-                return;
-            }
-            i8 = i2;
-            if ((i5 & 9363) == 9362) {
-            }
-            if (i11 != 0) {
-            }
-            if (i7 != 0) {
-            }
-            if (ComposerKt.isTraceInProgress()) {
-            }
-            startRestartGroup.startReplaceGroup(-1524026310);
-            int i122 = i5 & 112;
-            if (i122 == 32) {
-            }
-            rememberedValue = startRestartGroup.rememberedValue();
-            if (!z) {
-            }
-            rememberedValue = SnapshotStateKt.derivedStateOf(new Function0() { // from class: com.arkivanov.decompose.extensions.compose.lazyitems.ChildItemsLifecycleControllerKt$$ExternalSyntheticLambda2
-                @Override // kotlin.jvm.functions.Function0
-                public final Object invoke() {
-                    return Integer.valueOf(ChildItemsLifecycleControllerKt.ChildItemsLifecycleController$lambda$1$lambda$0(LazyListState.this));
-                }
-            });
-            startRestartGroup.updateRememberedValue(rememberedValue);
-            State state2 = (State) rememberedValue;
-            startRestartGroup.endReplaceGroup();
-            startRestartGroup.startReplaceGroup(-1524020871);
-            if (i122 == 32) {
-            }
-            rememberedValue2 = startRestartGroup.rememberedValue();
-            if (!z2) {
-            }
-            rememberedValue2 = SnapshotStateKt.derivedStateOf(new Function0() { // from class: com.arkivanov.decompose.extensions.compose.lazyitems.ChildItemsLifecycleControllerKt$$ExternalSyntheticLambda3
-                @Override // kotlin.jvm.functions.Function0
-                public final Object invoke() {
-                    return Integer.valueOf(ChildItemsLifecycleControllerKt.ChildItemsLifecycleController$lambda$4$lambda$3(LazyListState.this));
-                }
-            });
-            startRestartGroup.updateRememberedValue(rememberedValue2);
-            startRestartGroup.endReplaceGroup();
-            int ChildItemsLifecycleController$lambda$22 = ChildItemsLifecycleController$lambda$2(state2);
-            int ChildItemsLifecycleController$lambda$52 = ChildItemsLifecycleController$lambda$5((State) rememberedValue2);
-            int i132 = (i5 & 14) | ((i5 >> 9) & 112) | ((i5 >> 3) & 896) | ((i5 << 3) & 7168);
-            int i142 = i6;
-            int i152 = i8;
-            ChildItemsLifecycleController(items, i152, i142, itemIndexConverter, ChildItemsLifecycleController$lambda$22, ChildItemsLifecycleController$lambda$52, startRestartGroup, i132);
-            if (ComposerKt.isTraceInProgress()) {
-            }
-            i9 = i152;
-            i10 = i142;
-            endRestartGroup = startRestartGroup.endRestartGroup();
-            if (endRestartGroup != null) {
-            }
-        }
-        i6 = i;
-        i7 = i4 & 16;
-        if (i7 == 0) {
-        }
-        i8 = i2;
-        if ((i5 & 9363) == 9362) {
-        }
-        if (i11 != 0) {
-        }
-        if (i7 != 0) {
-        }
-        if (ComposerKt.isTraceInProgress()) {
-        }
-        startRestartGroup.startReplaceGroup(-1524026310);
-        int i1222 = i5 & 112;
-        if (i1222 == 32) {
-        }
-        rememberedValue = startRestartGroup.rememberedValue();
-        if (!z) {
-        }
-        rememberedValue = SnapshotStateKt.derivedStateOf(new Function0() { // from class: com.arkivanov.decompose.extensions.compose.lazyitems.ChildItemsLifecycleControllerKt$$ExternalSyntheticLambda2
-            @Override // kotlin.jvm.functions.Function0
-            public final Object invoke() {
-                return Integer.valueOf(ChildItemsLifecycleControllerKt.ChildItemsLifecycleController$lambda$1$lambda$0(LazyListState.this));
-            }
-        });
-        startRestartGroup.updateRememberedValue(rememberedValue);
-        State state22 = (State) rememberedValue;
-        startRestartGroup.endReplaceGroup();
-        startRestartGroup.startReplaceGroup(-1524020871);
-        if (i1222 == 32) {
-        }
-        rememberedValue2 = startRestartGroup.rememberedValue();
-        if (!z2) {
-        }
-        rememberedValue2 = SnapshotStateKt.derivedStateOf(new Function0() { // from class: com.arkivanov.decompose.extensions.compose.lazyitems.ChildItemsLifecycleControllerKt$$ExternalSyntheticLambda3
-            @Override // kotlin.jvm.functions.Function0
-            public final Object invoke() {
-                return Integer.valueOf(ChildItemsLifecycleControllerKt.ChildItemsLifecycleController$lambda$4$lambda$3(LazyListState.this));
-            }
-        });
-        startRestartGroup.updateRememberedValue(rememberedValue2);
-        startRestartGroup.endReplaceGroup();
-        int ChildItemsLifecycleController$lambda$222 = ChildItemsLifecycleController$lambda$2(state22);
-        int ChildItemsLifecycleController$lambda$522 = ChildItemsLifecycleController$lambda$5((State) rememberedValue2);
-        int i1322 = (i5 & 14) | ((i5 >> 9) & 112) | ((i5 >> 3) & 896) | ((i5 << 3) & 7168);
-        int i1422 = i6;
-        int i1522 = i8;
-        ChildItemsLifecycleController(items, i1522, i1422, itemIndexConverter, ChildItemsLifecycleController$lambda$222, ChildItemsLifecycleController$lambda$522, startRestartGroup, i1322);
-        if (ComposerKt.isTraceInProgress()) {
-        }
-        i9 = i1522;
-        i10 = i1422;
-        endRestartGroup = startRestartGroup.endRestartGroup();
-        if (endRestartGroup != null) {
-        }
+    public static final <C> void ChildItemsLifecycleController(final com.arkivanov.decompose.router.items.LazyChildItems<C, ?> r13, final androidx.compose.foundation.lazy.LazyListState r14, final kotlin.jvm.functions.Function1<? super java.lang.Integer, java.lang.Integer> r15, int r16, int r17, androidx.compose.runtime.Composer r18, final int r19, final int r20) {
+        /*
+            Method dump skipped, instructions count: 341
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.arkivanov.decompose.extensions.compose.lazyitems.ChildItemsLifecycleControllerKt.ChildItemsLifecycleController(com.arkivanov.decompose.router.items.LazyChildItems, androidx.compose.foundation.lazy.LazyListState, kotlin.jvm.functions.Function1, int, int, androidx.compose.runtime.Composer, int, int):void");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final int ChildItemsLifecycleController$lambda$1$lambda$0(LazyListState lazyListState) {
+    static final int ChildItemsLifecycleController$lambda$1$lambda$0(LazyListState lazyListState) {
         LazyListItemInfo lazyListItemInfo = (LazyListItemInfo) CollectionsKt.firstOrNull((List<? extends Object>) lazyListState.getLayoutInfo().getVisibleItemsInfo());
         if (lazyListItemInfo != null) {
             return lazyListItemInfo.getIndex();
@@ -299,8 +65,7 @@ public final class ChildItemsLifecycleControllerKt {
         return -1;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final int ChildItemsLifecycleController$lambda$4$lambda$3(LazyListState lazyListState) {
+    static final int ChildItemsLifecycleController$lambda$4$lambda$3(LazyListState lazyListState) {
         LazyListItemInfo lazyListItemInfo = (LazyListItemInfo) CollectionsKt.lastOrNull((List<? extends Object>) lazyListState.getLayoutInfo().getVisibleItemsInfo());
         if (lazyListItemInfo != null) {
             return lazyListItemInfo.getIndex();
@@ -308,247 +73,19 @@ public final class ChildItemsLifecycleControllerKt {
         return -1;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:46:0x0081  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x0084  */
-    /* JADX WARN: Removed duplicated region for block: B:57:0x009f  */
-    /* JADX WARN: Removed duplicated region for block: B:63:0x00b0  */
-    /* JADX WARN: Removed duplicated region for block: B:65:0x00b3  */
-    /* JADX WARN: Removed duplicated region for block: B:68:0x00ba  */
-    /* JADX WARN: Removed duplicated region for block: B:71:0x00cb  */
-    /* JADX WARN: Removed duplicated region for block: B:72:0x00cd  */
-    /* JADX WARN: Removed duplicated region for block: B:75:0x00d4  */
-    /* JADX WARN: Removed duplicated region for block: B:80:0x00f5  */
-    /* JADX WARN: Removed duplicated region for block: B:83:0x00fc  */
-    /* JADX WARN: Removed duplicated region for block: B:88:0x013b  */
-    /* JADX WARN: Removed duplicated region for block: B:92:0x0146  */
-    /* JADX WARN: Removed duplicated region for block: B:94:? A[RETURN, SYNTHETIC] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final <C> void ChildItemsLifecycleController(final LazyChildItems<C, ?> items, final LazyGridState lazyGridState, final Function1<? super Integer, Integer> itemIndexConverter, int i, int i2, Composer composer, final int i3, final int i4) {
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        boolean z;
-        Object rememberedValue;
-        boolean z2;
-        Object rememberedValue2;
-        final int i9;
-        final int i10;
-        ScopeUpdateScope endRestartGroup;
-        Intrinsics.checkNotNullParameter(items, "items");
-        Intrinsics.checkNotNullParameter(lazyGridState, "lazyGridState");
-        Intrinsics.checkNotNullParameter(itemIndexConverter, "itemIndexConverter");
-        Composer startRestartGroup = composer.startRestartGroup(1671148631);
-        if ((i4 & 1) != 0) {
-            i5 = i3 | 6;
-        } else if ((i3 & 6) == 0) {
-            i5 = (startRestartGroup.changedInstance(items) ? 4 : 2) | i3;
-        } else {
-            i5 = i3;
-        }
-        if ((i4 & 2) != 0) {
-            i5 |= 48;
-        } else if ((i3 & 48) == 0) {
-            i5 |= startRestartGroup.changed(lazyGridState) ? 32 : 16;
-        }
-        if ((i4 & 4) != 0) {
-            i5 |= RendererCapabilities.DECODER_SUPPORT_MASK;
-        } else if ((i3 & RendererCapabilities.DECODER_SUPPORT_MASK) == 0) {
-            i5 |= startRestartGroup.changedInstance(itemIndexConverter) ? 256 : 128;
-        }
-        int i11 = i4 & 8;
-        if (i11 != 0) {
-            i5 |= 3072;
-        } else if ((i3 & 3072) == 0) {
-            i6 = i;
-            i5 |= startRestartGroup.changed(i6) ? 2048 : 1024;
-            i7 = i4 & 16;
-            if (i7 == 0) {
-                i5 |= 24576;
-            } else if ((i3 & 24576) == 0) {
-                i8 = i2;
-                i5 |= startRestartGroup.changed(i8) ? 16384 : 8192;
-                if ((i5 & 9363) == 9362 || !startRestartGroup.getSkipping()) {
-                    if (i11 != 0) {
-                        i6 = 0;
-                    }
-                    if (i7 != 0) {
-                        i8 = 0;
-                    }
-                    if (ComposerKt.isTraceInProgress()) {
-                        ComposerKt.traceEventStart(1671148631, i5, -1, "com.arkivanov.decompose.extensions.compose.lazyitems.ChildItemsLifecycleController (ChildItemsLifecycleController.kt:86)");
-                    }
-                    startRestartGroup.startReplaceGroup(-1523966022);
-                    int i12 = i5 & 112;
-                    z = i12 == 32;
-                    rememberedValue = startRestartGroup.rememberedValue();
-                    if (!z || rememberedValue == Composer.Companion.getEmpty()) {
-                        rememberedValue = SnapshotStateKt.derivedStateOf(new Function0() { // from class: com.arkivanov.decompose.extensions.compose.lazyitems.ChildItemsLifecycleControllerKt$$ExternalSyntheticLambda5
-                            @Override // kotlin.jvm.functions.Function0
-                            public final Object invoke() {
-                                return Integer.valueOf(ChildItemsLifecycleControllerKt.ChildItemsLifecycleController$lambda$8$lambda$7(LazyGridState.this));
-                            }
-                        });
-                        startRestartGroup.updateRememberedValue(rememberedValue);
-                    }
-                    State state = (State) rememberedValue;
-                    startRestartGroup.endReplaceGroup();
-                    startRestartGroup.startReplaceGroup(-1523960583);
-                    z2 = i12 == 32;
-                    rememberedValue2 = startRestartGroup.rememberedValue();
-                    if (!z2 || rememberedValue2 == Composer.Companion.getEmpty()) {
-                        rememberedValue2 = SnapshotStateKt.derivedStateOf(new Function0() { // from class: com.arkivanov.decompose.extensions.compose.lazyitems.ChildItemsLifecycleControllerKt$$ExternalSyntheticLambda6
-                            @Override // kotlin.jvm.functions.Function0
-                            public final Object invoke() {
-                                return Integer.valueOf(ChildItemsLifecycleControllerKt.ChildItemsLifecycleController$lambda$11$lambda$10(LazyGridState.this));
-                            }
-                        });
-                        startRestartGroup.updateRememberedValue(rememberedValue2);
-                    }
-                    startRestartGroup.endReplaceGroup();
-                    int ChildItemsLifecycleController$lambda$9 = ChildItemsLifecycleController$lambda$9(state);
-                    int ChildItemsLifecycleController$lambda$12 = ChildItemsLifecycleController$lambda$12((State) rememberedValue2);
-                    int i13 = (i5 & 14) | ((i5 >> 9) & 112) | ((i5 >> 3) & 896) | ((i5 << 3) & 7168);
-                    int i14 = i6;
-                    int i15 = i8;
-                    ChildItemsLifecycleController(items, i15, i14, itemIndexConverter, ChildItemsLifecycleController$lambda$9, ChildItemsLifecycleController$lambda$12, startRestartGroup, i13);
-                    if (ComposerKt.isTraceInProgress()) {
-                        ComposerKt.traceEventEnd();
-                    }
-                    i9 = i15;
-                    i10 = i14;
-                } else {
-                    startRestartGroup.skipToGroupEnd();
-                    i10 = i6;
-                    i9 = i8;
-                }
-                endRestartGroup = startRestartGroup.endRestartGroup();
-                if (endRestartGroup != null) {
-                    endRestartGroup.updateScope(new Function2() { // from class: com.arkivanov.decompose.extensions.compose.lazyitems.ChildItemsLifecycleControllerKt$$ExternalSyntheticLambda7
-                        @Override // kotlin.jvm.functions.Function2
-                        public final Object invoke(Object obj, Object obj2) {
-                            return ChildItemsLifecycleControllerKt.ChildItemsLifecycleController$lambda$13(LazyChildItems.this, lazyGridState, itemIndexConverter, i10, i9, i3, i4, (Composer) obj, ((Integer) obj2).intValue());
-                        }
-                    });
-                    return;
-                }
-                return;
-            }
-            i8 = i2;
-            if ((i5 & 9363) == 9362) {
-            }
-            if (i11 != 0) {
-            }
-            if (i7 != 0) {
-            }
-            if (ComposerKt.isTraceInProgress()) {
-            }
-            startRestartGroup.startReplaceGroup(-1523966022);
-            int i122 = i5 & 112;
-            if (i122 == 32) {
-            }
-            rememberedValue = startRestartGroup.rememberedValue();
-            if (!z) {
-            }
-            rememberedValue = SnapshotStateKt.derivedStateOf(new Function0() { // from class: com.arkivanov.decompose.extensions.compose.lazyitems.ChildItemsLifecycleControllerKt$$ExternalSyntheticLambda5
-                @Override // kotlin.jvm.functions.Function0
-                public final Object invoke() {
-                    return Integer.valueOf(ChildItemsLifecycleControllerKt.ChildItemsLifecycleController$lambda$8$lambda$7(LazyGridState.this));
-                }
-            });
-            startRestartGroup.updateRememberedValue(rememberedValue);
-            State state2 = (State) rememberedValue;
-            startRestartGroup.endReplaceGroup();
-            startRestartGroup.startReplaceGroup(-1523960583);
-            if (i122 == 32) {
-            }
-            rememberedValue2 = startRestartGroup.rememberedValue();
-            if (!z2) {
-            }
-            rememberedValue2 = SnapshotStateKt.derivedStateOf(new Function0() { // from class: com.arkivanov.decompose.extensions.compose.lazyitems.ChildItemsLifecycleControllerKt$$ExternalSyntheticLambda6
-                @Override // kotlin.jvm.functions.Function0
-                public final Object invoke() {
-                    return Integer.valueOf(ChildItemsLifecycleControllerKt.ChildItemsLifecycleController$lambda$11$lambda$10(LazyGridState.this));
-                }
-            });
-            startRestartGroup.updateRememberedValue(rememberedValue2);
-            startRestartGroup.endReplaceGroup();
-            int ChildItemsLifecycleController$lambda$92 = ChildItemsLifecycleController$lambda$9(state2);
-            int ChildItemsLifecycleController$lambda$122 = ChildItemsLifecycleController$lambda$12((State) rememberedValue2);
-            int i132 = (i5 & 14) | ((i5 >> 9) & 112) | ((i5 >> 3) & 896) | ((i5 << 3) & 7168);
-            int i142 = i6;
-            int i152 = i8;
-            ChildItemsLifecycleController(items, i152, i142, itemIndexConverter, ChildItemsLifecycleController$lambda$92, ChildItemsLifecycleController$lambda$122, startRestartGroup, i132);
-            if (ComposerKt.isTraceInProgress()) {
-            }
-            i9 = i152;
-            i10 = i142;
-            endRestartGroup = startRestartGroup.endRestartGroup();
-            if (endRestartGroup != null) {
-            }
-        }
-        i6 = i;
-        i7 = i4 & 16;
-        if (i7 == 0) {
-        }
-        i8 = i2;
-        if ((i5 & 9363) == 9362) {
-        }
-        if (i11 != 0) {
-        }
-        if (i7 != 0) {
-        }
-        if (ComposerKt.isTraceInProgress()) {
-        }
-        startRestartGroup.startReplaceGroup(-1523966022);
-        int i1222 = i5 & 112;
-        if (i1222 == 32) {
-        }
-        rememberedValue = startRestartGroup.rememberedValue();
-        if (!z) {
-        }
-        rememberedValue = SnapshotStateKt.derivedStateOf(new Function0() { // from class: com.arkivanov.decompose.extensions.compose.lazyitems.ChildItemsLifecycleControllerKt$$ExternalSyntheticLambda5
-            @Override // kotlin.jvm.functions.Function0
-            public final Object invoke() {
-                return Integer.valueOf(ChildItemsLifecycleControllerKt.ChildItemsLifecycleController$lambda$8$lambda$7(LazyGridState.this));
-            }
-        });
-        startRestartGroup.updateRememberedValue(rememberedValue);
-        State state22 = (State) rememberedValue;
-        startRestartGroup.endReplaceGroup();
-        startRestartGroup.startReplaceGroup(-1523960583);
-        if (i1222 == 32) {
-        }
-        rememberedValue2 = startRestartGroup.rememberedValue();
-        if (!z2) {
-        }
-        rememberedValue2 = SnapshotStateKt.derivedStateOf(new Function0() { // from class: com.arkivanov.decompose.extensions.compose.lazyitems.ChildItemsLifecycleControllerKt$$ExternalSyntheticLambda6
-            @Override // kotlin.jvm.functions.Function0
-            public final Object invoke() {
-                return Integer.valueOf(ChildItemsLifecycleControllerKt.ChildItemsLifecycleController$lambda$11$lambda$10(LazyGridState.this));
-            }
-        });
-        startRestartGroup.updateRememberedValue(rememberedValue2);
-        startRestartGroup.endReplaceGroup();
-        int ChildItemsLifecycleController$lambda$922 = ChildItemsLifecycleController$lambda$9(state22);
-        int ChildItemsLifecycleController$lambda$1222 = ChildItemsLifecycleController$lambda$12((State) rememberedValue2);
-        int i1322 = (i5 & 14) | ((i5 >> 9) & 112) | ((i5 >> 3) & 896) | ((i5 << 3) & 7168);
-        int i1422 = i6;
-        int i1522 = i8;
-        ChildItemsLifecycleController(items, i1522, i1422, itemIndexConverter, ChildItemsLifecycleController$lambda$922, ChildItemsLifecycleController$lambda$1222, startRestartGroup, i1322);
-        if (ComposerKt.isTraceInProgress()) {
-        }
-        i9 = i1522;
-        i10 = i1422;
-        endRestartGroup = startRestartGroup.endRestartGroup();
-        if (endRestartGroup != null) {
-        }
+    public static final <C> void ChildItemsLifecycleController(final com.arkivanov.decompose.router.items.LazyChildItems<C, ?> r13, final androidx.compose.foundation.lazy.grid.LazyGridState r14, final kotlin.jvm.functions.Function1<? super java.lang.Integer, java.lang.Integer> r15, int r16, int r17, androidx.compose.runtime.Composer r18, final int r19, final int r20) {
+        /*
+            Method dump skipped, instructions count: 341
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.arkivanov.decompose.extensions.compose.lazyitems.ChildItemsLifecycleControllerKt.ChildItemsLifecycleController(com.arkivanov.decompose.router.items.LazyChildItems, androidx.compose.foundation.lazy.grid.LazyGridState, kotlin.jvm.functions.Function1, int, int, androidx.compose.runtime.Composer, int, int):void");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final int ChildItemsLifecycleController$lambda$8$lambda$7(LazyGridState lazyGridState) {
+    static final int ChildItemsLifecycleController$lambda$8$lambda$7(LazyGridState lazyGridState) {
         LazyGridItemInfo lazyGridItemInfo = (LazyGridItemInfo) CollectionsKt.firstOrNull((List<? extends Object>) lazyGridState.getLayoutInfo().getVisibleItemsInfo());
         if (lazyGridItemInfo != null) {
             return lazyGridItemInfo.getIndex();
@@ -556,8 +93,7 @@ public final class ChildItemsLifecycleControllerKt {
         return -1;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final int ChildItemsLifecycleController$lambda$11$lambda$10(LazyGridState lazyGridState) {
+    static final int ChildItemsLifecycleController$lambda$11$lambda$10(LazyGridState lazyGridState) {
         LazyGridItemInfo lazyGridItemInfo = (LazyGridItemInfo) CollectionsKt.lastOrNull((List<? extends Object>) lazyGridState.getLayoutInfo().getVisibleItemsInfo());
         if (lazyGridItemInfo != null) {
             return lazyGridItemInfo.getIndex();
@@ -604,8 +140,8 @@ public final class ChildItemsLifecycleControllerKt {
             if (changedInstance || rememberedValue == Composer.Companion.getEmpty()) {
                 i7 = 0;
                 objArr = objArr2;
-                Function1 function12 = new Function1() { // from class: com.arkivanov.decompose.extensions.compose.lazyitems.ChildItemsLifecycleControllerKt$$ExternalSyntheticLambda0
-                    @Override // kotlin.jvm.functions.Function1
+                Function1 function12 = new Function1() {
+                    @Override
                     public final Object invoke(Object obj) {
                         return ChildItemsLifecycleControllerKt.ChildItemsLifecycleController$lambda$20$lambda$19(LazyChildItems.this, i3, i4, i, i2, items, rememberUpdatedState, (DisposableEffectScope) obj);
                     }
@@ -626,8 +162,8 @@ public final class ChildItemsLifecycleControllerKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: com.arkivanov.decompose.extensions.compose.lazyitems.ChildItemsLifecycleControllerKt$$ExternalSyntheticLambda1
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return ChildItemsLifecycleControllerKt.ChildItemsLifecycleController$lambda$21(LazyChildItems.this, i, i2, function1, i3, i4, i5, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -635,12 +171,11 @@ public final class ChildItemsLifecycleControllerKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final DisposableEffectResult ChildItemsLifecycleController$lambda$20$lambda$19(LazyChildItems lazyChildItems, final int i, final int i2, final int i3, final int i4, final List list, final State state, DisposableEffectScope DisposableEffect) {
+    static final DisposableEffectResult ChildItemsLifecycleController$lambda$20$lambda$19(LazyChildItems lazyChildItems, final int i, final int i2, final int i3, final int i4, final List list, final State state, DisposableEffectScope DisposableEffect) {
         Intrinsics.checkNotNullParameter(DisposableEffect, "$this$DisposableEffect");
-        lazyChildItems.navigate(new Function1<Items<C>, Items<C>>() { // from class: com.arkivanov.decompose.extensions.compose.lazyitems.ChildItemsLifecycleControllerKt$ChildItemsLifecycleController$lambda$20$lambda$19$$inlined$setActiveItems$1
-            @Override // kotlin.jvm.functions.Function1
-            public /* bridge */ /* synthetic */ Object invoke(Object obj) {
+        lazyChildItems.navigate(new Function1<Items<C>, Items<C>>() {
+            @Override
+            public Object invoke(Object obj) {
                 return invoke((Items) ((Items) obj));
             }
 
@@ -668,20 +203,20 @@ public final class ChildItemsLifecycleControllerKt {
                 }
                 return Items.copy$default(it, null, MapsKt.build(createMapBuilder), 1, null);
             }
-        }, new Function2<Items<C>, Items<C>, Unit>() { // from class: com.arkivanov.decompose.extensions.compose.lazyitems.ChildItemsLifecycleControllerKt$ChildItemsLifecycleController$lambda$20$lambda$19$$inlined$setActiveItems$2
+        }, new Function2<Items<C>, Items<C>, Unit>() {
             public final void invoke(Items<C> newItems, Items<C> oldItems) {
                 Intrinsics.checkNotNullParameter(newItems, "newItems");
                 Intrinsics.checkNotNullParameter(oldItems, "oldItems");
             }
 
-            @Override // kotlin.jvm.functions.Function2
-            public /* bridge */ /* synthetic */ Unit invoke(Object obj, Object obj2) {
+            @Override
+            public Unit invoke(Object obj, Object obj2) {
                 invoke((Items) ((Items) obj), (Items) ((Items) obj2));
                 return Unit.INSTANCE;
             }
         });
-        return new DisposableEffectResult() { // from class: com.arkivanov.decompose.extensions.compose.lazyitems.ChildItemsLifecycleControllerKt$ChildItemsLifecycleController$lambda$20$lambda$19$$inlined$onDispose$1
-            @Override // androidx.compose.runtime.DisposableEffectResult
+        return new DisposableEffectResult() {
+            @Override
             public void dispose() {
             }
         };
@@ -707,7 +242,6 @@ public final class ChildItemsLifecycleControllerKt {
         return state.getValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Function1<Integer, Integer> ChildItemsLifecycleController$lambda$15(State<? extends Function1<? super Integer, Integer>> state) {
         return (Function1) state.getValue();
     }

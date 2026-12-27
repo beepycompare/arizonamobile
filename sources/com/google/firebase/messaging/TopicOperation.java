@@ -5,7 +5,6 @@ import android.util.Log;
 import androidx.exifinterface.media.ExifInterface;
 import com.google.android.gms.common.internal.Objects;
 import java.util.regex.Pattern;
-/* loaded from: classes4.dex */
 final class TopicOperation {
     private static final String OLD_TOPIC_PREFIX = "/topics/";
     static final String OPERATION_PAIR_DIVIDER = "!";
@@ -40,8 +39,7 @@ final class TopicOperation {
         return new TopicOperation("U", str);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static TopicOperation from(String str) {
+    static TopicOperation from(String str) {
         if (TextUtils.isEmpty(str)) {
             return null;
         }

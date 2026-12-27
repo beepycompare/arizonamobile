@@ -6,7 +6,6 @@ import android.os.Build;
 import android.util.Log;
 import androidx.media.MediaSessionManagerImplApi28;
 import androidx.media.MediaSessionManagerImplBase;
-/* loaded from: classes2.dex */
 public final class MediaSessionManager {
     private static volatile MediaSessionManager sSessionManager;
     MediaSessionManagerImpl mImpl;
@@ -14,16 +13,13 @@ public final class MediaSessionManager {
     static final boolean DEBUG = Log.isLoggable(TAG, 3);
     private static final Object sLock = new Object();
 
-    /* loaded from: classes2.dex */
     interface MediaSessionManagerImpl {
         Context getContext();
 
         boolean isTrustedForMediaControl(RemoteUserInfoImpl remoteUserInfoImpl);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public interface RemoteUserInfoImpl {
+    interface RemoteUserInfoImpl {
         String getPackageName();
 
         int getPid();
@@ -66,7 +62,6 @@ public final class MediaSessionManager {
         return this.mImpl.getContext();
     }
 
-    /* loaded from: classes2.dex */
     public static final class RemoteUserInfo {
         public static final String LEGACY_CONTROLLER = "android.media.session.MediaController";
         RemoteUserInfoImpl mImpl;

@@ -23,9 +23,7 @@ import kotlin.ranges.ClosedFloatingPointRange;
 import kotlin.ranges.RangesKt;
 import kotlinx.coroutines.channels.Channel;
 import kotlinx.coroutines.channels.ChannelKt;
-/* compiled from: AnimatedShape.kt */
 @Metadata(d1 = {"\u0000\"\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0007\n\u0002\b\u0002\u001a\u0015\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\u0003¢\u0006\u0002\u0010\u0004\u001a#\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0005\u001a\u00020\u00062\f\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\t0\bH\u0001¢\u0006\u0002\u0010\n¨\u0006\u000b"}, d2 = {"rememberAnimatedShape", "Landroidx/compose/ui/graphics/Shape;", RemoteConfigConstants.ResponseFieldKey.STATE, "Landroidx/compose/material3/internal/AnimatedShapeState;", "(Landroidx/compose/material3/internal/AnimatedShapeState;Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/graphics/Shape;", "currentShape", "Landroidx/compose/foundation/shape/RoundedCornerShape;", "animationSpec", "Landroidx/compose/animation/core/FiniteAnimationSpec;", "", "(Landroidx/compose/foundation/shape/RoundedCornerShape;Landroidx/compose/animation/core/FiniteAnimationSpec;Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/graphics/Shape;", "material3"}, k = 2, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class AnimatedShapeKt {
     private static final Shape rememberAnimatedShape(final AnimatedShapeState animatedShapeState, Composer composer, int i) {
         ComposerKt.sourceInformationMarkerStart(composer, -1383367813, "C(rememberAnimatedShape)N(state)90@3673L7,93@3721L1401:AnimatedShape.kt#mqatfk");
@@ -41,10 +39,9 @@ public final class AnimatedShapeKt {
         boolean changed = ((((i & 14) ^ 6) > 4 && composer.changed(animatedShapeState)) || (i & 6) == 4) | composer.changed(density);
         Object rememberedValue = composer.rememberedValue();
         if (changed || rememberedValue == Composer.Companion.getEmpty()) {
-            rememberedValue = new ShapeWithHorizontalCenterOptically() { // from class: androidx.compose.material3.internal.AnimatedShapeKt$rememberAnimatedShape$1$1
+            rememberedValue = new ShapeWithHorizontalCenterOptically() {
                 private final MutableState clampedRange$delegate;
 
-                /* JADX INFO: Access modifiers changed from: package-private */
                 {
                     MutableState mutableStateOf$default;
                     mutableStateOf$default = SnapshotStateKt__SnapshotStateKt.mutableStateOf$default(RangesKt.rangeTo(0.0f, 1.0f), null, 2, null);
@@ -59,15 +56,14 @@ public final class AnimatedShapeKt {
                     this.clampedRange$delegate.setValue(closedFloatingPointRange);
                 }
 
-                @Override // androidx.compose.material3.ShapeWithHorizontalCenterOptically
+                @Override
                 public float offset() {
                     float floatValue = ((Number) RangesKt.coerceIn(Float.valueOf(AnimatedShapeState.m3432topStartTmRCtEA$default(AnimatedShapeState.this, 0L, null, 3, null)), getClampedRange())).floatValue();
                     float floatValue2 = ((Number) RangesKt.coerceIn(Float.valueOf(AnimatedShapeState.m3431topEndTmRCtEA$default(AnimatedShapeState.this, 0L, null, 3, null)), getClampedRange())).floatValue();
                     return (((floatValue + ((Number) RangesKt.coerceIn(Float.valueOf(AnimatedShapeState.m3430bottomStartTmRCtEA$default(AnimatedShapeState.this, 0L, null, 3, null)), getClampedRange())).floatValue()) / 2.0f) - ((floatValue2 + ((Number) RangesKt.coerceIn(Float.valueOf(AnimatedShapeState.m3429bottomEndTmRCtEA$default(AnimatedShapeState.this, 0L, null, 3, null)), getClampedRange())).floatValue()) / 2.0f)) * 0.11f;
                 }
 
-                @Override // androidx.compose.ui.graphics.Shape
-                /* renamed from: createOutline-Pq9zytI */
+                @Override
                 public Outline mo344createOutlinePq9zytI(long j, LayoutDirection layoutDirection, Density density2) {
                     AnimatedShapeState.this.m3436setSizeuvyYCjk(j);
                     setClampedRange(RangesKt.rangeTo(0.0f, Float.intBitsToFloat((int) (4294967295L & j)) / 2.0f));
@@ -111,8 +107,8 @@ public final class AnimatedShapeKt {
         boolean changedInstance = ((((i & 14) ^ 6) > 4 && composer.changed(roundedCornerShape)) || (i & 6) == 4) | composer.changedInstance(channel);
         Object rememberedValue3 = composer.rememberedValue();
         if (changedInstance || rememberedValue3 == Composer.Companion.getEmpty()) {
-            rememberedValue3 = new Function0() { // from class: androidx.compose.material3.internal.AnimatedShapeKt$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function0
+            rememberedValue3 = new Function0() {
+                @Override
                 public final Object invoke() {
                     return AnimatedShapeKt.rememberAnimatedShape$lambda$4$lambda$3(Channel.this, roundedCornerShape);
                 }
@@ -138,8 +134,7 @@ public final class AnimatedShapeKt {
         return rememberAnimatedShape;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit rememberAnimatedShape$lambda$4$lambda$3(Channel channel, RoundedCornerShape roundedCornerShape) {
+    static final Unit rememberAnimatedShape$lambda$4$lambda$3(Channel channel, RoundedCornerShape roundedCornerShape) {
         channel.mo9057trySendJP2dKIU(roundedCornerShape);
         return Unit.INSTANCE;
     }

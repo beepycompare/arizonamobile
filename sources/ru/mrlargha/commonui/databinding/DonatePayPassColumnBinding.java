@@ -7,7 +7,6 @@ import android.widget.LinearLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class DonatePayPassColumnBinding implements ViewBinding {
     public final DonatePayPassMarkerBinding paypassMarker;
     public final View paypassProgressAfter;
@@ -27,7 +26,7 @@ public final class DonatePayPassColumnBinding implements ViewBinding {
         this.paypassTier = paypassTier;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

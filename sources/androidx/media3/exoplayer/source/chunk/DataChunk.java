@@ -8,7 +8,6 @@ import androidx.media3.datasource.DataSourceUtil;
 import androidx.media3.datasource.DataSpec;
 import java.io.IOException;
 import java.util.Arrays;
-/* loaded from: classes3.dex */
 public abstract class DataChunk extends Chunk {
     private static final int READ_GRANULARITY = 16384;
     private byte[] data;
@@ -25,12 +24,12 @@ public abstract class DataChunk extends Chunk {
         return this.data;
     }
 
-    @Override // androidx.media3.exoplayer.upstream.Loader.Loadable
+    @Override
     public final void cancelLoad() {
         this.loadCanceled = true;
     }
 
-    @Override // androidx.media3.exoplayer.upstream.Loader.Loadable
+    @Override
     public final void load() throws IOException {
         try {
             this.dataSource.open(this.dataSpec);

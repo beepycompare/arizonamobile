@@ -11,7 +11,6 @@ import android.widget.PopupWindow;
 import androidx.appcompat.R;
 import androidx.appcompat.view.menu.MenuPresenter;
 import androidx.core.view.GravityCompat;
-/* loaded from: classes.dex */
 public class MenuPopupHelper implements MenuHelper {
     private static final int TOUCH_EPICENTER_SIZE_DP = 48;
     private View mAnchorView;
@@ -41,8 +40,8 @@ public class MenuPopupHelper implements MenuHelper {
 
     public MenuPopupHelper(Context context, MenuBuilder menuBuilder, View view, boolean z, int i, int i2) {
         this.mDropDownGravity = GravityCompat.START;
-        this.mInternalOnDismissListener = new PopupWindow.OnDismissListener() { // from class: androidx.appcompat.view.menu.MenuPopupHelper.1
-            @Override // android.widget.PopupWindow.OnDismissListener
+        this.mInternalOnDismissListener = new PopupWindow.OnDismissListener() {
+            @Override
             public void onDismiss() {
                 MenuPopupHelper.this.onDismiss();
             }
@@ -154,15 +153,14 @@ public class MenuPopupHelper implements MenuHelper {
         popup.show();
     }
 
-    @Override // androidx.appcompat.view.menu.MenuHelper
+    @Override
     public void dismiss() {
         if (isShowing()) {
             this.mPopup.dismiss();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void onDismiss() {
+    protected void onDismiss() {
         this.mPopup = null;
         PopupWindow.OnDismissListener onDismissListener = this.mOnDismissListener;
         if (onDismissListener != null) {
@@ -175,7 +173,7 @@ public class MenuPopupHelper implements MenuHelper {
         return menuPopup != null && menuPopup.isShowing();
     }
 
-    @Override // androidx.appcompat.view.menu.MenuHelper
+    @Override
     public void setPresenterCallback(MenuPresenter.Callback callback) {
         this.mPresenterCallback = callback;
         MenuPopup menuPopup = this.mPopup;

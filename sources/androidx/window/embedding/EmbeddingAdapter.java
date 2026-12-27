@@ -50,9 +50,7 @@ import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.Reflection;
 import kotlin.text.StringsKt;
-/* compiled from: EmbeddingAdapter.kt */
 @Metadata(d1 = {"\u0000\u0086\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\"\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\b\u0000\u0018\u0000 d2\u00020\u0001:\u0004abcdB\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u001a\u0010\u0018\u001a\b\u0012\u0004\u0012\u00020\u001a0\u00192\f\u0010\u001b\u001a\b\u0012\u0004\u0012\u00020\u001c0\u0019J\u0010\u0010\u0018\u001a\u00020\u001a2\u0006\u0010\u001d\u001a\u00020\u001cH\u0002J\u0015\u0010\u0018\u001a\u00020\u001e2\u0006\u0010\u001f\u001a\u00020 H\u0000¢\u0006\u0002\b!J!\u0010\u0018\u001a\b\u0012\u0004\u0012\u00020\u001e0\u00192\f\u0010\"\u001a\b\u0012\u0004\u0012\u00020 0\u0019H\u0000¢\u0006\u0002\b!J\u0015\u0010\u0018\u001a\u00020#2\u0006\u0010$\u001a\u00020%H\u0000¢\u0006\u0002\b!J\u0015\u0010\u0018\u001a\u00020&2\u0006\u0010'\u001a\u00020(H\u0001¢\u0006\u0002\b!J&\u0010)\u001a\u000e\u0012\u0004\u0012\u00020+\u0012\u0004\u0012\u00020%0*2\u0012\u0010,\u001a\u000e\u0012\u0004\u0012\u00020.\u0012\u0004\u0012\u00020#0-J\u0010\u0010\u0018\u001a\u00020.2\u0006\u0010/\u001a\u00020+H\u0007J$\u00100\u001a\u0002012\u0006\u00102\u001a\u0002032\u0006\u00104\u001a\u0002052\n\u00106\u001a\u0006\u0012\u0002\b\u000307H\u0002J\u0016\u00108\u001a\u0002092\u0006\u00102\u001a\u0002032\u0006\u0010:\u001a\u00020;J\u000e\u0010<\u001a\u00020%2\u0006\u0010$\u001a\u00020#J\r\u0010=\u001a\u00020>H\u0000¢\u0006\u0002\b?J\u0010\u0010@\u001a\u00020A2\u0006\u0010B\u001a\u00020CH\u0002J$\u0010D\u001a\u00020E2\u0006\u00102\u001a\u0002032\u0006\u00104\u001a\u00020F2\n\u00106\u001a\u0006\u0012\u0002\b\u000307H\u0002J\u000e\u0010G\u001a\u00020\u00072\u0006\u0010H\u001a\u00020IJ\u001c\u0010J\u001a\u00020K2\u0006\u00104\u001a\u00020L2\n\u00106\u001a\u0006\u0012\u0002\b\u000307H\u0002J\"\u0010\u0018\u001a\b\u0012\u0004\u0012\u00020N0M2\u0006\u00102\u001a\u0002032\f\u0010O\u001a\b\u0012\u0004\u0012\u00020P0MJ\u0010\u0010Q\u001a\u00020R2\u0006\u0010S\u001a\u00020TH\u0003J\u0010\u0010U\u001a\u00020T2\u0006\u0010S\u001a\u00020RH\u0003J\u0010\u0010V\u001a\u00020\u00072\u0006\u0010W\u001a\u00020XH\u0003J\u0010\u0010Y\u001a\u00020X2\u0006\u0010Z\u001a\u00020\u0007H\u0003J\u0012\u0010[\u001a\u0004\u0018\u00010\\2\u0006\u0010]\u001a\u00020^H\u0007J\u0012\u0010_\u001a\u00020^2\b\u0010`\u001a\u0004\u0018\u00010\\H\u0007R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0006\u001a\u00020\u00078BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b\b\u0010\tR\u0012\u0010\n\u001a\u00060\u000bR\u00020\u0000X\u0082\u0004¢\u0006\u0002\n\u0000R\u0012\u0010\f\u001a\u00060\rR\u00020\u0000X\u0082\u0004¢\u0006\u0002\n\u0000R\u0012\u0010\u000e\u001a\u00060\u000fR\u00020\u0000X\u0082\u0004¢\u0006\u0002\n\u0000R\"\u0010\u0010\u001a\u0004\u0018\u00010\u0011X\u0086\u000e¢\u0006\u0014\n\u0000\u0012\u0004\b\u0012\u0010\u0013\u001a\u0004\b\u0014\u0010\u0015\"\u0004\b\u0016\u0010\u0017¨\u0006e"}, d2 = {"Landroidx/window/embedding/EmbeddingAdapter;", "", "predicateAdapter", "Landroidx/window/core/PredicateAdapter;", "<init>", "(Landroidx/window/core/PredicateAdapter;)V", "extensionVersion", "", "getExtensionVersion", "()I", "api1Impl", "Landroidx/window/embedding/EmbeddingAdapter$VendorApiLevel1Impl;", "api2Impl", "Landroidx/window/embedding/EmbeddingAdapter$VendorApiLevel2Impl;", "api3Impl", "Landroidx/window/embedding/EmbeddingAdapter$VendorApiLevel3Impl;", "embeddingConfiguration", "Landroidx/window/embedding/EmbeddingConfiguration;", "getEmbeddingConfiguration$annotations", "()V", "getEmbeddingConfiguration", "()Landroidx/window/embedding/EmbeddingConfiguration;", "setEmbeddingConfiguration", "(Landroidx/window/embedding/EmbeddingConfiguration;)V", "translate", "", "Landroidx/window/embedding/SplitInfo;", "splitInfoList", "Landroidx/window/extensions/embedding/SplitInfo;", "splitInfo", "Landroidx/window/embedding/ActivityStack;", "activityStack", "Landroidx/window/extensions/embedding/ActivityStack;", "translate$window_release", "activityStacks", "Landroidx/window/embedding/SplitAttributes;", "splitAttributes", "Landroidx/window/extensions/embedding/SplitAttributes;", "Landroidx/window/embedding/ParentContainerInfo;", "parentContainerInfo", "Landroidx/window/extensions/embedding/ParentContainerInfo;", "translateSplitAttributesCalculator", "Landroidx/window/reflection/JFunction2;", "Landroidx/window/extensions/embedding/SplitAttributesCalculatorParams;", "calculator", "Lkotlin/Function1;", "Landroidx/window/embedding/SplitAttributesCalculatorParams;", "params", "translateSplitPairRule", "Landroidx/window/extensions/embedding/SplitPairRule;", "context", "Landroid/content/Context;", "rule", "Landroidx/window/embedding/SplitPairRule;", "predicateClass", "Ljava/lang/Class;", "translateSplitPinRule", "Landroidx/window/extensions/embedding/SplitPinRule;", "splitPinRule", "Landroidx/window/embedding/SplitPinRule;", "translateSplitAttributes", "translateWindowAttributes", "Landroidx/window/extensions/embedding/WindowAttributes;", "translateWindowAttributes$window_release", "translateSplitType", "Landroidx/window/extensions/embedding/SplitAttributes$SplitType;", "splitType", "Landroidx/window/embedding/SplitAttributes$SplitType;", "translateSplitPlaceholderRule", "Landroidx/window/extensions/embedding/SplitPlaceholderRule;", "Landroidx/window/embedding/SplitPlaceholderRule;", "translateFinishBehavior", "behavior", "Landroidx/window/embedding/SplitRule$FinishBehavior;", "translateActivityRule", "Landroidx/window/extensions/embedding/ActivityRule;", "Landroidx/window/embedding/ActivityRule;", "", "Landroidx/window/extensions/embedding/EmbeddingRule;", "rules", "Landroidx/window/embedding/EmbeddingRule;", "translateToOemAnimationBackground", "Landroidx/window/extensions/embedding/AnimationBackground;", "animationBackground", "Landroidx/window/embedding/EmbeddingAnimationBackground;", "translateToJetpackAnimationBackground", "translateToOemAnimationResId", "animationSpec", "Landroidx/window/embedding/EmbeddingAnimationParams$AnimationSpec;", "translateToJetpackAnimationSpec", "animationResId", "translateToOemDividerAttributes", "Landroidx/window/extensions/embedding/DividerAttributes;", "dividerAttributes", "Landroidx/window/embedding/DividerAttributes;", "translateToJetpackDividerAttributes", "oemDividerAttributes", "VendorApiLevel3Impl", "VendorApiLevel2Impl", "VendorApiLevel1Impl", "Companion", "window_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class EmbeddingAdapter {
     private final VendorApiLevel1Impl api1Impl;
     private final VendorApiLevel2Impl api2Impl;
@@ -64,7 +62,7 @@ public final class EmbeddingAdapter {
     private static final String RULE_TAG_PREFIX = "ae-gen:";
     private static final Binder INVALID_SPLIT_INFO_TOKEN = new Binder();
 
-    public static /* synthetic */ void getEmbeddingConfiguration$annotations() {
+    public static void getEmbeddingConfiguration$annotations() {
     }
 
     public EmbeddingAdapter(PredicateAdapter predicateAdapter) {
@@ -217,16 +215,15 @@ public final class EmbeddingAdapter {
 
     public final JFunction2<androidx.window.extensions.embedding.SplitAttributesCalculatorParams, androidx.window.extensions.embedding.SplitAttributes> translateSplitAttributesCalculator(final Function1<? super SplitAttributesCalculatorParams, SplitAttributes> calculator) {
         Intrinsics.checkNotNullParameter(calculator, "calculator");
-        return new JFunction2() { // from class: androidx.window.embedding.EmbeddingAdapter$$ExternalSyntheticLambda1
-            @Override // androidx.window.reflection.JFunction2
+        return new JFunction2() {
+            @Override
             public final Object apply(Object obj) {
                 return EmbeddingAdapter.translateSplitAttributesCalculator$lambda$1(EmbeddingAdapter.this, calculator, (androidx.window.extensions.embedding.SplitAttributesCalculatorParams) obj);
             }
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final androidx.window.extensions.embedding.SplitAttributes translateSplitAttributesCalculator$lambda$1(EmbeddingAdapter embeddingAdapter, Function1 function1, androidx.window.extensions.embedding.SplitAttributesCalculatorParams oemParams) {
+    static final androidx.window.extensions.embedding.SplitAttributes translateSplitAttributesCalculator$lambda$1(EmbeddingAdapter embeddingAdapter, Function1 function1, androidx.window.extensions.embedding.SplitAttributesCalculatorParams oemParams) {
         Intrinsics.checkNotNullParameter(oemParams, "oemParams");
         return embeddingAdapter.translateSplitAttributes((SplitAttributes) function1.invoke(embeddingAdapter.translate(oemParams)));
     }
@@ -264,20 +261,20 @@ public final class EmbeddingAdapter {
         if (getExtensionVersion() < 2) {
             return this.api1Impl.translateSplitPairRuleCompat(context, splitPairRule, cls);
         }
-        Predicate2 predicate2 = new Predicate2() { // from class: androidx.window.embedding.EmbeddingAdapter$$ExternalSyntheticLambda5
-            @Override // androidx.window.reflection.Predicate2
+        Predicate2 predicate2 = new Predicate2() {
+            @Override
             public final boolean test(Object obj) {
                 return EmbeddingAdapter.translateSplitPairRule$lambda$4(SplitPairRule.this, (Pair) obj);
             }
         };
-        Predicate2 predicate22 = new Predicate2() { // from class: androidx.window.embedding.EmbeddingAdapter$$ExternalSyntheticLambda6
-            @Override // androidx.window.reflection.Predicate2
+        Predicate2 predicate22 = new Predicate2() {
+            @Override
             public final boolean test(Object obj) {
                 return EmbeddingAdapter.translateSplitPairRule$lambda$6(SplitPairRule.this, (Pair) obj);
             }
         };
-        Predicate2 predicate23 = new Predicate2() { // from class: androidx.window.embedding.EmbeddingAdapter$$ExternalSyntheticLambda7
-            @Override // androidx.window.reflection.Predicate2
+        Predicate2 predicate23 = new Predicate2() {
+            @Override
             public final boolean test(Object obj) {
                 return EmbeddingAdapter.translateSplitPairRule$lambda$7(SplitPairRule.this, context, (WindowMetrics) obj);
             }
@@ -294,8 +291,7 @@ public final class EmbeddingAdapter {
         return build;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean translateSplitPairRule$lambda$4(SplitPairRule splitPairRule, Pair activitiesPair) {
+    static final boolean translateSplitPairRule$lambda$4(SplitPairRule splitPairRule, Pair activitiesPair) {
         Intrinsics.checkNotNullParameter(activitiesPair, "activitiesPair");
         Set<SplitPairFilter> filters = splitPairRule.getFilters();
         if ((filters instanceof Collection) && filters.isEmpty()) {
@@ -313,8 +309,7 @@ public final class EmbeddingAdapter {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean translateSplitPairRule$lambda$6(SplitPairRule splitPairRule, Pair activityIntentPair) {
+    static final boolean translateSplitPairRule$lambda$6(SplitPairRule splitPairRule, Pair activityIntentPair) {
         Intrinsics.checkNotNullParameter(activityIntentPair, "activityIntentPair");
         Set<SplitPairFilter> filters = splitPairRule.getFilters();
         if ((filters instanceof Collection) && filters.isEmpty()) {
@@ -332,8 +327,7 @@ public final class EmbeddingAdapter {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean translateSplitPairRule$lambda$7(SplitPairRule splitPairRule, Context context, WindowMetrics windowMetrics) {
+    static final boolean translateSplitPairRule$lambda$7(SplitPairRule splitPairRule, Context context, WindowMetrics windowMetrics) {
         Intrinsics.checkNotNullParameter(windowMetrics, "windowMetrics");
         return splitPairRule.checkParentMetrics$window_release(context, windowMetrics);
     }
@@ -342,8 +336,8 @@ public final class EmbeddingAdapter {
         Intrinsics.checkNotNullParameter(context, "context");
         Intrinsics.checkNotNullParameter(splitPinRule, "splitPinRule");
         WindowSdkExtensions.Companion.getInstance().requireExtensionVersion$window_release(5);
-        SplitPinRule.Builder builder = new SplitPinRule.Builder(translateSplitAttributes(splitPinRule.getDefaultSplitAttributes()), new Predicate2() { // from class: androidx.window.embedding.EmbeddingAdapter$$ExternalSyntheticLambda0
-            @Override // androidx.window.reflection.Predicate2
+        SplitPinRule.Builder builder = new SplitPinRule.Builder(translateSplitAttributes(splitPinRule.getDefaultSplitAttributes()), new Predicate2() {
+            @Override
             public final boolean test(Object obj) {
                 return EmbeddingAdapter.translateSplitPinRule$lambda$8(SplitPinRule.this, context, (WindowMetrics) obj);
             }
@@ -359,8 +353,7 @@ public final class EmbeddingAdapter {
         return build;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean translateSplitPinRule$lambda$8(SplitPinRule splitPinRule, Context context, WindowMetrics windowMetrics) {
+    static final boolean translateSplitPinRule$lambda$8(SplitPinRule splitPinRule, Context context, WindowMetrics windowMetrics) {
         Intrinsics.checkNotNullParameter(windowMetrics, "windowMetrics");
         return splitPinRule.checkParentMetrics$window_release(context, windowMetrics);
     }
@@ -436,20 +429,20 @@ public final class EmbeddingAdapter {
         if (getExtensionVersion() < 2) {
             return this.api1Impl.translateSplitPlaceholderRuleCompat(context, splitPlaceholderRule, cls);
         }
-        Predicate2 predicate2 = new Predicate2() { // from class: androidx.window.embedding.EmbeddingAdapter$$ExternalSyntheticLambda2
-            @Override // androidx.window.reflection.Predicate2
+        Predicate2 predicate2 = new Predicate2() {
+            @Override
             public final boolean test(Object obj) {
                 return EmbeddingAdapter.translateSplitPlaceholderRule$lambda$11(SplitPlaceholderRule.this, (Activity) obj);
             }
         };
-        Predicate2 predicate22 = new Predicate2() { // from class: androidx.window.embedding.EmbeddingAdapter$$ExternalSyntheticLambda3
-            @Override // androidx.window.reflection.Predicate2
+        Predicate2 predicate22 = new Predicate2() {
+            @Override
             public final boolean test(Object obj) {
                 return EmbeddingAdapter.translateSplitPlaceholderRule$lambda$13(SplitPlaceholderRule.this, (Intent) obj);
             }
         };
-        Predicate2 predicate23 = new Predicate2() { // from class: androidx.window.embedding.EmbeddingAdapter$$ExternalSyntheticLambda4
-            @Override // androidx.window.reflection.Predicate2
+        Predicate2 predicate23 = new Predicate2() {
+            @Override
             public final boolean test(Object obj) {
                 return EmbeddingAdapter.translateSplitPlaceholderRule$lambda$14(SplitPlaceholderRule.this, context, (WindowMetrics) obj);
             }
@@ -466,8 +459,7 @@ public final class EmbeddingAdapter {
         return build;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean translateSplitPlaceholderRule$lambda$11(SplitPlaceholderRule splitPlaceholderRule, Activity activity) {
+    static final boolean translateSplitPlaceholderRule$lambda$11(SplitPlaceholderRule splitPlaceholderRule, Activity activity) {
         Intrinsics.checkNotNullParameter(activity, "activity");
         Set<ActivityFilter> filters = splitPlaceholderRule.getFilters();
         if ((filters instanceof Collection) && filters.isEmpty()) {
@@ -481,8 +473,7 @@ public final class EmbeddingAdapter {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean translateSplitPlaceholderRule$lambda$13(SplitPlaceholderRule splitPlaceholderRule, Intent intent) {
+    static final boolean translateSplitPlaceholderRule$lambda$13(SplitPlaceholderRule splitPlaceholderRule, Intent intent) {
         Intrinsics.checkNotNullParameter(intent, "intent");
         Set<ActivityFilter> filters = splitPlaceholderRule.getFilters();
         if ((filters instanceof Collection) && filters.isEmpty()) {
@@ -496,8 +487,7 @@ public final class EmbeddingAdapter {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean translateSplitPlaceholderRule$lambda$14(SplitPlaceholderRule splitPlaceholderRule, Context context, WindowMetrics windowMetrics) {
+    static final boolean translateSplitPlaceholderRule$lambda$14(SplitPlaceholderRule splitPlaceholderRule, Context context, WindowMetrics windowMetrics) {
         Intrinsics.checkNotNullParameter(windowMetrics, "windowMetrics");
         return splitPlaceholderRule.checkParentMetrics$window_release(context, windowMetrics);
     }
@@ -520,13 +510,13 @@ public final class EmbeddingAdapter {
         if (getExtensionVersion() < 2) {
             return this.api1Impl.translateActivityRuleCompat(activityRule, cls);
         }
-        ActivityRule.Builder shouldAlwaysExpand = new ActivityRule.Builder(new Predicate2() { // from class: androidx.window.embedding.EmbeddingAdapter$$ExternalSyntheticLambda8
-            @Override // androidx.window.reflection.Predicate2
+        ActivityRule.Builder shouldAlwaysExpand = new ActivityRule.Builder(new Predicate2() {
+            @Override
             public final boolean test(Object obj) {
                 return EmbeddingAdapter.translateActivityRule$lambda$16(ActivityRule.this, (Activity) obj);
             }
-        }, new Predicate2() { // from class: androidx.window.embedding.EmbeddingAdapter$$ExternalSyntheticLambda9
-            @Override // androidx.window.reflection.Predicate2
+        }, new Predicate2() {
+            @Override
             public final boolean test(Object obj) {
                 return EmbeddingAdapter.translateActivityRule$lambda$18(ActivityRule.this, (Intent) obj);
             }
@@ -542,8 +532,7 @@ public final class EmbeddingAdapter {
         return build;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean translateActivityRule$lambda$16(ActivityRule activityRule, Activity activity) {
+    static final boolean translateActivityRule$lambda$16(ActivityRule activityRule, Activity activity) {
         Intrinsics.checkNotNullParameter(activity, "activity");
         Set<ActivityFilter> filters = activityRule.getFilters();
         if ((filters instanceof Collection) && filters.isEmpty()) {
@@ -557,8 +546,7 @@ public final class EmbeddingAdapter {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean translateActivityRule$lambda$18(ActivityRule activityRule, Intent intent) {
+    static final boolean translateActivityRule$lambda$18(ActivityRule activityRule, Intent intent) {
         Intrinsics.checkNotNullParameter(intent, "intent");
         Set<ActivityFilter> filters = activityRule.getFilters();
         if ((filters instanceof Collection) && filters.isEmpty()) {
@@ -685,11 +673,8 @@ public final class EmbeddingAdapter {
         return new DividerAttributes.FixedDividerAttributes.Builder().setWidthDp(dividerAttributes.getWidthDp()).setColor(dividerAttributes.getDividerColor()).build();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: EmbeddingAdapter.kt */
     @Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0082\u0004\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u000e\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u0007¨\u0006\b"}, d2 = {"Landroidx/window/embedding/EmbeddingAdapter$VendorApiLevel3Impl;", "", "<init>", "(Landroidx/window/embedding/EmbeddingAdapter;)V", "translateCompat", "Landroidx/window/embedding/SplitInfo;", "splitInfo", "Landroidx/window/extensions/embedding/SplitInfo;", "window_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public final class VendorApiLevel3Impl {
+    private final class VendorApiLevel3Impl {
         public VendorApiLevel3Impl() {
         }
 
@@ -713,11 +698,8 @@ public final class EmbeddingAdapter {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: EmbeddingAdapter.kt */
     @Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0082\u0004\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u000e\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u0007¨\u0006\b"}, d2 = {"Landroidx/window/embedding/EmbeddingAdapter$VendorApiLevel2Impl;", "", "<init>", "(Landroidx/window/embedding/EmbeddingAdapter;)V", "translateCompat", "Landroidx/window/embedding/SplitInfo;", "splitInfo", "Landroidx/window/extensions/embedding/SplitInfo;", "window_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public final class VendorApiLevel2Impl {
+    private final class VendorApiLevel2Impl {
         public VendorApiLevel2Impl() {
         }
 
@@ -738,13 +720,10 @@ public final class EmbeddingAdapter {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: EmbeddingAdapter.kt */
     @Metadata(d1 = {"\u0000\u009a\u0001\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\"\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0007\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0082\u0004\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u000e\u0010\b\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000bJ\u001a\u0010\f\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u000f2\n\u0010\u0010\u001a\u0006\u0012\u0002\b\u00030\u0011J\"\u0010\u0012\u001a\u00020\u00132\u0006\u0010\u0014\u001a\u00020\u00152\u0006\u0010\u000e\u001a\u00020\u00162\n\u0010\u0010\u001a\u0006\u0012\u0002\b\u00030\u0011J\u0014\u0010\u0017\u001a\u00020\u0018*\u00020\u00182\u0006\u0010\u0019\u001a\u00020\tH\u0002J\"\u0010\u001a\u001a\u00020\u001b2\u0006\u0010\u0014\u001a\u00020\u00152\u0006\u0010\u000e\u001a\u00020\u001c2\n\u0010\u0010\u001a\u0006\u0012\u0002\b\u00030\u0011J\u0016\u0010\u001d\u001a\u00020\u00012\f\u0010\u001e\u001a\b\u0012\u0004\u0012\u00020 0\u001fH\u0003J\u0016\u0010!\u001a\u00020\u00012\f\u0010\u001e\u001a\b\u0012\u0004\u0012\u00020 0\u001fH\u0003J\u0014\u0010\u0017\u001a\u00020\"*\u00020\"2\u0006\u0010\u0019\u001a\u00020\tH\u0002J\u001c\u0010#\u001a\u000e\u0012\u0004\u0012\u00020%\u0012\u0004\u0012\u00020&0$2\u0006\u0010'\u001a\u00020\tH\u0002J\u0010\u0010(\u001a\u00020)2\u0006\u0010'\u001a\u00020\tH\u0002J\u0016\u0010*\u001a\u00020\u00012\f\u0010+\u001a\b\u0012\u0004\u0012\u00020,0\u001fH\u0003J\u0016\u0010-\u001a\u00020\u00012\f\u0010+\u001a\b\u0012\u0004\u0012\u00020,0\u001fH\u0003J\u0018\u0010.\u001a\u00020\u00012\u0006\u0010\u0014\u001a\u00020\u00152\u0006\u0010/\u001a\u000200H\u0003J\u000e\u00101\u001a\u0002022\u0006\u0010\n\u001a\u00020\u000bJ\u000e\u00101\u001a\u0002032\u0006\u00104\u001a\u000205R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007¨\u00066"}, d2 = {"Landroidx/window/embedding/EmbeddingAdapter$VendorApiLevel1Impl;", "", "predicateAdapter", "Landroidx/window/core/PredicateAdapter;", "<init>", "(Landroidx/window/embedding/EmbeddingAdapter;Landroidx/window/core/PredicateAdapter;)V", "getPredicateAdapter", "()Landroidx/window/core/PredicateAdapter;", "getSplitAttributesCompat", "Landroidx/window/embedding/SplitAttributes;", "splitInfo", "Landroidx/window/extensions/embedding/SplitInfo;", "translateActivityRuleCompat", "Landroidx/window/extensions/embedding/ActivityRule;", "rule", "Landroidx/window/embedding/ActivityRule;", "predicateClass", "Ljava/lang/Class;", "translateSplitPlaceholderRuleCompat", "Landroidx/window/extensions/embedding/SplitPlaceholderRule;", "context", "Landroid/content/Context;", "Landroidx/window/embedding/SplitPlaceholderRule;", "setDefaultSplitAttributesCompat", "Landroidx/window/extensions/embedding/SplitPlaceholderRule$Builder;", "defaultAttrs", "translateSplitPairRuleCompat", "Landroidx/window/extensions/embedding/SplitPairRule;", "Landroidx/window/embedding/SplitPairRule;", "translateActivityPairPredicates", "splitPairFilters", "", "Landroidx/window/embedding/SplitPairFilter;", "translateActivityIntentPredicates", "Landroidx/window/extensions/embedding/SplitPairRule$Builder;", "translateSplitAttributesCompatInternal", "Lkotlin/Pair;", "", "", "attrs", "isSplitAttributesSupported", "", "translateActivityPredicates", "activityFilters", "Landroidx/window/embedding/ActivityFilter;", "translateIntentPredicates", "translateParentMetricsPredicate", "splitRule", "Landroidx/window/embedding/SplitRule;", "translateCompat", "Landroidx/window/embedding/SplitInfo;", "Landroidx/window/embedding/ActivityStack;", "activityStack", "Landroidx/window/extensions/embedding/ActivityStack;", "window_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public final class VendorApiLevel1Impl {
+    private final class VendorApiLevel1Impl {
         private final PredicateAdapter predicateAdapter;
-        final /* synthetic */ EmbeddingAdapter this$0;
+        final EmbeddingAdapter this$0;
 
         public VendorApiLevel1Impl(EmbeddingAdapter embeddingAdapter, PredicateAdapter predicateAdapter) {
             Intrinsics.checkNotNullParameter(predicateAdapter, "predicateAdapter");
@@ -801,16 +780,15 @@ public final class EmbeddingAdapter {
         }
 
         private final Object translateActivityPairPredicates(final Set<SplitPairFilter> set) {
-            return this.predicateAdapter.buildPairPredicate(Reflection.getOrCreateKotlinClass(Activity.class), Reflection.getOrCreateKotlinClass(Activity.class), new Function2() { // from class: androidx.window.embedding.EmbeddingAdapter$VendorApiLevel1Impl$$ExternalSyntheticLambda3
-                @Override // kotlin.jvm.functions.Function2
+            return this.predicateAdapter.buildPairPredicate(Reflection.getOrCreateKotlinClass(Activity.class), Reflection.getOrCreateKotlinClass(Activity.class), new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return Boolean.valueOf(EmbeddingAdapter.VendorApiLevel1Impl.translateActivityPairPredicates$lambda$2(set, (Activity) obj, (Activity) obj2));
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static final boolean translateActivityPairPredicates$lambda$2(Set set, Activity first, Activity second) {
+        static final boolean translateActivityPairPredicates$lambda$2(Set set, Activity first, Activity second) {
             Intrinsics.checkNotNullParameter(first, "first");
             Intrinsics.checkNotNullParameter(second, "second");
             Set<SplitPairFilter> set2 = set;
@@ -826,16 +804,15 @@ public final class EmbeddingAdapter {
         }
 
         private final Object translateActivityIntentPredicates(final Set<SplitPairFilter> set) {
-            return this.predicateAdapter.buildPairPredicate(Reflection.getOrCreateKotlinClass(Activity.class), Reflection.getOrCreateKotlinClass(Intent.class), new Function2() { // from class: androidx.window.embedding.EmbeddingAdapter$VendorApiLevel1Impl$$ExternalSyntheticLambda2
-                @Override // kotlin.jvm.functions.Function2
+            return this.predicateAdapter.buildPairPredicate(Reflection.getOrCreateKotlinClass(Activity.class), Reflection.getOrCreateKotlinClass(Intent.class), new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return Boolean.valueOf(EmbeddingAdapter.VendorApiLevel1Impl.translateActivityIntentPredicates$lambda$4(set, (Activity) obj, (Intent) obj2));
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static final boolean translateActivityIntentPredicates$lambda$4(Set set, Activity first, Intent second) {
+        static final boolean translateActivityIntentPredicates$lambda$4(Set set, Activity first, Intent second) {
             Intrinsics.checkNotNullParameter(first, "first");
             Intrinsics.checkNotNullParameter(second, "second");
             Set<SplitPairFilter> set2 = set;
@@ -884,16 +861,15 @@ public final class EmbeddingAdapter {
         }
 
         private final Object translateActivityPredicates(final Set<ActivityFilter> set) {
-            return this.predicateAdapter.buildPredicate(Reflection.getOrCreateKotlinClass(Activity.class), new Function1() { // from class: androidx.window.embedding.EmbeddingAdapter$VendorApiLevel1Impl$$ExternalSyntheticLambda4
-                @Override // kotlin.jvm.functions.Function1
+            return this.predicateAdapter.buildPredicate(Reflection.getOrCreateKotlinClass(Activity.class), new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return Boolean.valueOf(EmbeddingAdapter.VendorApiLevel1Impl.translateActivityPredicates$lambda$7(set, (Activity) obj));
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static final boolean translateActivityPredicates$lambda$7(Set set, Activity activity) {
+        static final boolean translateActivityPredicates$lambda$7(Set set, Activity activity) {
             Intrinsics.checkNotNullParameter(activity, "activity");
             Set<ActivityFilter> set2 = set;
             if ((set2 instanceof Collection) && set2.isEmpty()) {
@@ -908,16 +884,15 @@ public final class EmbeddingAdapter {
         }
 
         private final Object translateIntentPredicates(final Set<ActivityFilter> set) {
-            return this.predicateAdapter.buildPredicate(Reflection.getOrCreateKotlinClass(Intent.class), new Function1() { // from class: androidx.window.embedding.EmbeddingAdapter$VendorApiLevel1Impl$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function1
+            return this.predicateAdapter.buildPredicate(Reflection.getOrCreateKotlinClass(Intent.class), new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return Boolean.valueOf(EmbeddingAdapter.VendorApiLevel1Impl.translateIntentPredicates$lambda$9(set, (Intent) obj));
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static final boolean translateIntentPredicates$lambda$9(Set set, Intent intent) {
+        static final boolean translateIntentPredicates$lambda$9(Set set, Intent intent) {
             Intrinsics.checkNotNullParameter(intent, "intent");
             Set<ActivityFilter> set2 = set;
             if ((set2 instanceof Collection) && set2.isEmpty()) {
@@ -932,16 +907,15 @@ public final class EmbeddingAdapter {
         }
 
         private final Object translateParentMetricsPredicate(final Context context, final SplitRule splitRule) {
-            return this.predicateAdapter.buildPredicate(Reflection.getOrCreateKotlinClass(WindowMetrics.class), new Function1() { // from class: androidx.window.embedding.EmbeddingAdapter$VendorApiLevel1Impl$$ExternalSyntheticLambda1
-                @Override // kotlin.jvm.functions.Function1
+            return this.predicateAdapter.buildPredicate(Reflection.getOrCreateKotlinClass(WindowMetrics.class), new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return Boolean.valueOf(EmbeddingAdapter.VendorApiLevel1Impl.translateParentMetricsPredicate$lambda$10(SplitRule.this, context, (WindowMetrics) obj));
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static final boolean translateParentMetricsPredicate$lambda$10(SplitRule splitRule, Context context, WindowMetrics windowMetrics) {
+        static final boolean translateParentMetricsPredicate$lambda$10(SplitRule splitRule, Context context, WindowMetrics windowMetrics) {
             Intrinsics.checkNotNullParameter(windowMetrics, "windowMetrics");
             return splitRule.checkParentMetrics$window_release(context, windowMetrics);
         }
@@ -964,11 +938,9 @@ public final class EmbeddingAdapter {
         }
     }
 
-    /* compiled from: EmbeddingAdapter.kt */
     @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\b\u0080\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u000e\u0010\r\u001a\u00020\u00052\u0006\u0010\u000e\u001a\u00020\u000fJ\u000e\u0010\u0010\u001a\u00020\u00112\u0006\u0010\u0012\u001a\u00020\u0005R\u0010\u0010\u0004\u001a\u0004\u0018\u00010\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0006\u001a\u00020\u0005X\u0086D¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0011\u0010\t\u001a\u00020\n¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\f¨\u0006\u0013"}, d2 = {"Landroidx/window/embedding/EmbeddingAdapter$Companion;", "", "<init>", "()V", "TAG", "", "RULE_TAG_PREFIX", "getRULE_TAG_PREFIX", "()Ljava/lang/String;", "INVALID_SPLIT_INFO_TOKEN", "Landroid/os/Binder;", "getINVALID_SPLIT_INFO_TOKEN", "()Landroid/os/Binder;", "generateTag", "rule", "Landroidx/window/embedding/EmbeddingRule;", "isTagGenerated", "", "tag", "window_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

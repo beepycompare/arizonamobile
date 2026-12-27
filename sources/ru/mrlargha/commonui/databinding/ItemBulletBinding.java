@@ -9,7 +9,6 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class ItemBulletBinding implements ViewBinding {
     public final ImageView ivItemIcon;
     public final ConstraintLayout parentLayout;
@@ -25,7 +24,7 @@ public final class ItemBulletBinding implements ViewBinding {
         this.tvItemName = tvItemName;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

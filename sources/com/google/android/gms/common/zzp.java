@@ -8,8 +8,6 @@ import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import com.google.android.gms.dynamic.IObjectWrapper;
 import com.google.android.gms.dynamic.ObjectWrapper;
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class zzp extends AbstractSafeParcelable {
     public static final Parcelable.Creator<zzp> CREATOR = new zzq();
     private final String zza;
@@ -20,8 +18,7 @@ public final class zzp extends AbstractSafeParcelable {
     private final boolean zzf;
     private final boolean zzg;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzp(String str, boolean z, boolean z2, IBinder iBinder, boolean z3, boolean z4, boolean z5) {
+    zzp(String str, boolean z, boolean z2, IBinder iBinder, boolean z3, boolean z4, boolean z5) {
         this.zza = str;
         this.zzb = z;
         this.zzc = z2;
@@ -31,8 +28,7 @@ public final class zzp extends AbstractSafeParcelable {
         this.zzg = z5;
     }
 
-    /* JADX WARN: Type inference failed for: r5v5, types: [com.google.android.gms.dynamic.IObjectWrapper, android.os.IBinder] */
-    @Override // android.os.Parcelable
+    @Override
     public final void writeToParcel(Parcel parcel, int i) {
         String str = this.zza;
         int beginObjectHeader = SafeParcelWriter.beginObjectHeader(parcel);

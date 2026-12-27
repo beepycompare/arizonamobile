@@ -10,7 +10,6 @@ import io.reactivex.internal.subscriptions.SubscriptionHelper;
 import io.reactivex.plugins.RxJavaPlugins;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableDematerialize<T, R> extends AbstractFlowableWithUpstream<T, R> {
     final Function<? super T, ? extends Notification<R>> selector;
 
@@ -19,12 +18,11 @@ public final class FlowableDematerialize<T, R> extends AbstractFlowableWithUpstr
         this.selector = function;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super R> subscriber) {
         this.source.subscribe((FlowableSubscriber) new DematerializeSubscriber(subscriber, this.selector));
     }
 
-    /* loaded from: classes5.dex */
     static final class DematerializeSubscriber<T, R> implements FlowableSubscriber<T>, Subscription {
         boolean done;
         final Subscriber<? super R> downstream;
@@ -36,7 +34,7 @@ public final class FlowableDematerialize<T, R> extends AbstractFlowableWithUpstr
             this.selector = function;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
@@ -44,7 +42,7 @@ public final class FlowableDematerialize<T, R> extends AbstractFlowableWithUpstr
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             if (this.done) {
                 if (t instanceof Notification) {
@@ -75,7 +73,7 @@ public final class FlowableDematerialize<T, R> extends AbstractFlowableWithUpstr
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             if (this.done) {
                 RxJavaPlugins.onError(th);
@@ -85,7 +83,7 @@ public final class FlowableDematerialize<T, R> extends AbstractFlowableWithUpstr
             this.downstream.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;
@@ -94,12 +92,12 @@ public final class FlowableDematerialize<T, R> extends AbstractFlowableWithUpstr
             this.downstream.onComplete();
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             this.upstream.request(j);
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             this.upstream.cancel();
         }

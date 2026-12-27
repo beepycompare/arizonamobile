@@ -15,21 +15,17 @@ import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.functions.Function4;
-/* compiled from: LazyListIntervalContent.kt */
 @Metadata(d1 = {"\u0000^\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\b\u0001\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u00012\u00020\u0003B \u0012\u0017\u0010\u0004\u001a\u0013\u0012\u0004\u0012\u00020\u0003\u0012\u0004\u0012\u00020\u00060\u0005¢\u0006\u0002\b\u0007¢\u0006\u0004\b\b\u0010\tJ\u0092\u0001\u0010\u0014\u001a\u00020\u00062\u0006\u0010\u0015\u001a\u00020\u00162#\u0010\u0017\u001a\u001f\u0012\u0013\u0012\u00110\u0016¢\u0006\f\b\u0018\u0012\b\b\u0019\u0012\u0004\b\b(\u001a\u0012\u0004\u0012\u00020\u001b\u0018\u00010\u00052#\u0010\u001c\u001a\u001f\u0012\u0013\u0012\u00110\u0016¢\u0006\f\b\u0018\u0012\b\b\u0019\u0012\u0004\b\b(\u001a\u0012\u0006\u0012\u0004\u0018\u00010\u001b0\u000521\u0010\u001d\u001a-\u0012\u0004\u0012\u00020\u001f\u0012\u0013\u0012\u00110\u0016¢\u0006\f\b\u0018\u0012\b\b\u0019\u0012\u0004\b\b(\u001a\u0012\u0004\u0012\u00020\u00060\u001e¢\u0006\u0002\b ¢\u0006\u0002\b\u0007H\u0016¢\u0006\u0002\u0010!J?\u0010\"\u001a\u00020\u00062\b\u0010\u0017\u001a\u0004\u0018\u00010\u001b2\b\u0010\u001c\u001a\u0004\u0018\u00010\u001b2\u001c\u0010\u0004\u001a\u0018\u0012\u0004\u0012\u00020\u001f\u0012\u0004\u0012\u00020\u00060\u0005¢\u0006\u0002\b ¢\u0006\u0002\b\u0007H\u0016¢\u0006\u0002\u0010#JE\u0010$\u001a\u00020\u00062\b\u0010\u0017\u001a\u0004\u0018\u00010\u001b2\b\u0010\u001c\u001a\u0004\u0018\u00010\u001b2\"\u0010\u0004\u001a\u001e\u0012\u0004\u0012\u00020\u001f\u0012\u0004\u0012\u00020\u0016\u0012\u0004\u0012\u00020\u00060\u001e¢\u0006\u0002\b ¢\u0006\u0002\b\u0007H\u0016¢\u0006\u0002\u0010%R\u001a\u0010\n\u001a\b\u0012\u0004\u0012\u00020\u00020\u000bX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u0010\u0010\u000e\u001a\u0004\u0018\u00010\u000fX\u0082\u000e¢\u0006\u0002\n\u0000R\u0011\u0010\u0010\u001a\u00020\u00118F¢\u0006\u0006\u001a\u0004\b\u0012\u0010\u0013¨\u0006&"}, d2 = {"Landroidx/compose/foundation/lazy/LazyListIntervalContent;", "Landroidx/compose/foundation/lazy/layout/LazyLayoutIntervalContent;", "Landroidx/compose/foundation/lazy/LazyListInterval;", "Landroidx/compose/foundation/lazy/LazyListScope;", FirebaseAnalytics.Param.CONTENT, "Lkotlin/Function1;", "", "Lkotlin/ExtensionFunctionType;", "<init>", "(Lkotlin/jvm/functions/Function1;)V", "intervals", "Landroidx/compose/foundation/lazy/layout/MutableIntervalList;", "getIntervals", "()Landroidx/compose/foundation/lazy/layout/MutableIntervalList;", "_headerIndexes", "Landroidx/collection/MutableIntList;", "headerIndexes", "Landroidx/collection/IntList;", "getHeaderIndexes", "()Landroidx/collection/IntList;", "items", "count", "", "key", "Lkotlin/ParameterName;", "name", FirebaseAnalytics.Param.INDEX, "", "contentType", "itemContent", "Lkotlin/Function2;", "Landroidx/compose/foundation/lazy/LazyItemScope;", "Landroidx/compose/runtime/Composable;", "(ILkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function4;)V", "item", "(Ljava/lang/Object;Ljava/lang/Object;Lkotlin/jvm/functions/Function3;)V", "stickyHeader", "(Ljava/lang/Object;Ljava/lang/Object;Lkotlin/jvm/functions/Function4;)V", "foundation"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class LazyListIntervalContent extends LazyLayoutIntervalContent<LazyListInterval> implements LazyListScope {
     public static final int $stable = 8;
     private MutableIntList _headerIndexes;
     private final MutableIntervalList<LazyListInterval> intervals = new MutableIntervalList<>();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Object item$lambda$0(Object obj, int i) {
+    static final Object item$lambda$0(Object obj, int i) {
         return obj;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Object item$lambda$1(Object obj, int i) {
+    static final Object item$lambda$1(Object obj, int i) {
         return obj;
     }
 
@@ -37,7 +33,7 @@ public final class LazyListIntervalContent extends LazyLayoutIntervalContent<Laz
         function1.invoke(this);
     }
 
-    @Override // androidx.compose.foundation.lazy.layout.LazyLayoutIntervalContent
+    @Override
     public IntervalList<LazyListInterval> getIntervals() {
         return this.intervals;
     }
@@ -47,35 +43,32 @@ public final class LazyListIntervalContent extends LazyLayoutIntervalContent<Laz
         return mutableIntList != null ? mutableIntList : IntListKt.emptyIntList();
     }
 
-    /* JADX WARN: Type inference failed for: r1v1, types: [androidx.compose.foundation.lazy.layout.MutableIntervalList] */
-    @Override // androidx.compose.foundation.lazy.LazyListScope
+    @Override
     public void items(int i, Function1<? super Integer, ? extends Object> function1, Function1<? super Integer, ? extends Object> function12, Function4<? super LazyItemScope, ? super Integer, ? super Composer, ? super Integer, Unit> function4) {
         getIntervals().addInterval(i, new LazyListInterval(function1, function12, function4));
     }
 
-    /* JADX WARN: Type inference failed for: r3v1, types: [androidx.compose.foundation.lazy.layout.MutableIntervalList] */
-    @Override // androidx.compose.foundation.lazy.LazyListScope
+    @Override
     public void item(final Object obj, final Object obj2, final Function3<? super LazyItemScope, ? super Composer, ? super Integer, Unit> function3) {
-        getIntervals().addInterval(1, new LazyListInterval(obj != null ? new Function1() { // from class: androidx.compose.foundation.lazy.LazyListIntervalContent$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        getIntervals().addInterval(1, new LazyListInterval(obj != null ? new Function1() {
+            @Override
             public final Object invoke(Object obj3) {
                 return LazyListIntervalContent.item$lambda$0(obj, ((Integer) obj3).intValue());
             }
-        } : null, new Function1() { // from class: androidx.compose.foundation.lazy.LazyListIntervalContent$$ExternalSyntheticLambda1
-            @Override // kotlin.jvm.functions.Function1
+        } : null, new Function1() {
+            @Override
             public final Object invoke(Object obj3) {
                 return LazyListIntervalContent.item$lambda$1(obj2, ((Integer) obj3).intValue());
             }
-        }, ComposableLambdaKt.composableLambdaInstance(-857469575, true, new Function4() { // from class: androidx.compose.foundation.lazy.LazyListIntervalContent$$ExternalSyntheticLambda2
-            @Override // kotlin.jvm.functions.Function4
+        }, ComposableLambdaKt.composableLambdaInstance(-857469575, true, new Function4() {
+            @Override
             public final Object invoke(Object obj3, Object obj4, Object obj5, Object obj6) {
                 return LazyListIntervalContent.item$lambda$2(Function3.this, (LazyItemScope) obj3, ((Integer) obj4).intValue(), (Composer) obj5, ((Integer) obj6).intValue());
             }
         })));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit item$lambda$2(Function3 function3, LazyItemScope lazyItemScope, int i, Composer composer, int i2) {
+    static final Unit item$lambda$2(Function3 function3, LazyItemScope lazyItemScope, int i, Composer composer, int i2) {
         ComposerKt.sourceInformation(composer, "CN(it)56@2074L9:LazyListIntervalContent.kt#428nma");
         if ((i2 & 6) == 0) {
             i2 |= composer.changed(lazyItemScope) ? 4 : 2;
@@ -94,7 +87,7 @@ public final class LazyListIntervalContent extends LazyLayoutIntervalContent<Laz
         return Unit.INSTANCE;
     }
 
-    @Override // androidx.compose.foundation.lazy.LazyListScope
+    @Override
     public void stickyHeader(Object obj, Object obj2, final Function4<? super LazyItemScope, ? super Integer, ? super Composer, ? super Integer, Unit> function4) {
         MutableIntList mutableIntList = this._headerIndexes;
         if (mutableIntList == null) {
@@ -103,16 +96,15 @@ public final class LazyListIntervalContent extends LazyLayoutIntervalContent<Laz
         }
         mutableIntList.add(getIntervals().getSize());
         final int size = getIntervals().getSize();
-        item(obj, obj2, ComposableLambdaKt.composableLambdaInstance(-1588696110, true, new Function3() { // from class: androidx.compose.foundation.lazy.LazyListIntervalContent$$ExternalSyntheticLambda3
-            @Override // kotlin.jvm.functions.Function3
+        item(obj, obj2, ComposableLambdaKt.composableLambdaInstance(-1588696110, true, new Function3() {
+            @Override
             public final Object invoke(Object obj3, Object obj4, Object obj5) {
                 return LazyListIntervalContent.stickyHeader$lambda$1(Function4.this, size, (LazyItemScope) obj3, (Composer) obj4, ((Integer) obj5).intValue());
             }
         }));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit stickyHeader$lambda$1(Function4 function4, int i, LazyItemScope lazyItemScope, Composer composer, int i2) {
+    static final Unit stickyHeader$lambda$1(Function4 function4, int i, LazyItemScope lazyItemScope, Composer composer, int i2) {
         ComposerKt.sourceInformation(composer, "C70@2475L20:LazyListIntervalContent.kt#428nma");
         if ((i2 & 6) == 0) {
             i2 |= composer.changed(lazyItemScope) ? 4 : 2;

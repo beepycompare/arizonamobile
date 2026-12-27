@@ -4,12 +4,12 @@ import androidx.media3.common.ParserException;
 import androidx.media3.common.util.Log;
 import androidx.media3.common.util.ParsableBitArray;
 import androidx.media3.container.OpusUtil;
+import com.arizonagames.feature.minigames.wireconnection.WireConnectionView;
 import java.lang.annotation.Documented;
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
-/* loaded from: classes3.dex */
 public final class AacUtil {
     public static final int AAC_ELD_MAX_RATE_BYTES_PER_SECOND = 8000;
     public static final int AAC_HE_AUDIO_SAMPLE_COUNT = 2048;
@@ -31,17 +31,15 @@ public final class AacUtil {
     private static final String CODECS_STRING_PREFIX = "mp4a.40.";
     private static final String TAG = "AacUtil";
     public static final int AAC_HE_V1_MAX_RATE_BYTES_PER_SECOND = 16000;
-    private static final int[] AUDIO_SPECIFIC_CONFIG_SAMPLING_RATE_TABLE = {96000, 88200, 64000, OpusUtil.SAMPLE_RATE, 44100, 32000, 24000, 22050, AAC_HE_V1_MAX_RATE_BYTES_PER_SECOND, 12000, 11025, 8000, 7350};
+    private static final int[] AUDIO_SPECIFIC_CONFIG_SAMPLING_RATE_TABLE = {96000, 88200, 64000, OpusUtil.SAMPLE_RATE, 44100, 32000, 24000, 22050, AAC_HE_V1_MAX_RATE_BYTES_PER_SECOND, WireConnectionView.MAX_CONTACT_GENERATION_ATTEMPTS, 11025, 8000, 7350};
     private static final int[] AUDIO_SPECIFIC_CONFIG_CHANNEL_COUNT_TABLE = {0, 1, 2, 3, 4, 5, 6, 8, -1, -1, -1, 7, 8, -1, 8, -1};
 
     @Target({ElementType.TYPE_USE})
     @Documented
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes3.dex */
     public @interface AacAudioObjectType {
     }
 
-    /* loaded from: classes3.dex */
     public static final class Config {
         public final int channelCount;
         public final String codecs;

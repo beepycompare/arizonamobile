@@ -10,34 +10,28 @@ import kotlin.coroutines.jvm.internal.RestrictedSuspendLambda;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function2;
 import kotlin.sequences.SequenceScope;
-/* JADX INFO: Add missing generic type declarations: [E] */
-/* compiled from: NonTouchScrollingLogic.kt */
 @Metadata(d1 = {"\u0000\f\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002*\b\u0012\u0004\u0012\u0002H\u00020\u0003H\n"}, d2 = {"<anonymous>", "", ExifInterface.LONGITUDE_EAST, "Lkotlin/sequences/SequenceScope;"}, k = 3, mv = {2, 1, 0}, xi = 48)
 @DebugMetadata(c = "androidx.compose.foundation.gestures.NonTouchScrollingLogicKt$untilNull$1", f = "NonTouchScrollingLogic.kt", i = {0}, l = {TsExtractor.TS_STREAM_TYPE_DVBSUBS}, m = "invokeSuspend", n = {"$this$sequence"}, s = {"L$0"}, v = 1)
-/* loaded from: classes.dex */
 final class NonTouchScrollingLogicKt$untilNull$1<E> extends RestrictedSuspendLambda implements Function2<SequenceScope<? super E>, Continuation<? super Unit>, Object> {
-    final /* synthetic */ Function0<E> $builderAction;
-    private /* synthetic */ Object L$0;
+    final Function0<E> $builderAction;
+    private Object L$0;
     Object L$1;
     int label;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public NonTouchScrollingLogicKt$untilNull$1(Function0<? extends E> function0, Continuation<? super NonTouchScrollingLogicKt$untilNull$1> continuation) {
+    NonTouchScrollingLogicKt$untilNull$1(Function0<? extends E> function0, Continuation<? super NonTouchScrollingLogicKt$untilNull$1> continuation) {
         super(2, continuation);
         this.$builderAction = function0;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         NonTouchScrollingLogicKt$untilNull$1 nonTouchScrollingLogicKt$untilNull$1 = new NonTouchScrollingLogicKt$untilNull$1(this.$builderAction, continuation);
         nonTouchScrollingLogicKt$untilNull$1.L$0 = obj;
         return nonTouchScrollingLogicKt$untilNull$1;
     }
 
-    @Override // kotlin.jvm.functions.Function2
-    public /* bridge */ /* synthetic */ Object invoke(Object obj, Continuation<? super Unit> continuation) {
+    @Override
+    public Object invoke(Object obj, Continuation<? super Unit> continuation) {
         return invoke((SequenceScope) ((SequenceScope) obj), continuation);
     }
 
@@ -45,20 +39,10 @@ final class NonTouchScrollingLogicKt$untilNull$1<E> extends RestrictedSuspendLam
         return ((NonTouchScrollingLogicKt$untilNull$1) create(sequenceScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    /*  JADX ERROR: JadxOverflowException in pass: RegionMakerVisitor
-        jadx.core.utils.exceptions.JadxOverflowException: Regions count limit reached
-        	at jadx.core.utils.ErrorsCounter.addError(ErrorsCounter.java:56)
-        	at jadx.core.utils.ErrorsCounter.error(ErrorsCounter.java:30)
-        	at jadx.core.dex.attributes.nodes.NotificationAttrNode.addError(NotificationAttrNode.java:18)
-        */
-    /* JADX WARN: Removed duplicated region for block: B:11:0x002d  */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x003a  */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x003d  */
-    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:12:0x0037 -> B:15:0x003b). Please submit an issue!!! */
-    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:14:0x003a -> B:15:0x003b). Please submit an issue!!! */
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
     public final java.lang.Object invokeSuspend(java.lang.Object r5) {
         /*

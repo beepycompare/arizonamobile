@@ -2,24 +2,19 @@ package com.google.android.gms.internal.measurement;
 
 import com.google.common.base.Ascii;
 import okio.Utf8;
-/* compiled from: com.google.android.gms:play-services-measurement-base@@23.2.0 */
-/* loaded from: classes4.dex */
 final class zzagh {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ boolean zza(byte b) {
+    static boolean zza(byte b) {
         return b >= 0;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ void zzb(byte b, byte b2, char[] cArr, int i) {
+    static void zzb(byte b, byte b2, char[] cArr, int i) {
         if (b < -62 || zze(b2)) {
             throw new zzaeh("Protocol message had invalid UTF-8.");
         }
         cArr[i] = (char) (((b & Ascii.US) << 6) | (b2 & Utf8.REPLACEMENT_BYTE));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ void zzd(byte b, byte b2, byte b3, byte b4, char[] cArr, int i) {
+    static void zzd(byte b, byte b2, byte b3, byte b4, char[] cArr, int i) {
         if (zze(b2) || (((b << Ascii.FS) + (b2 + 112)) >> 30) != 0 || zze(b3) || zze(b4)) {
             throw new zzaeh("Protocol message had invalid UTF-8.");
         }
@@ -32,8 +27,7 @@ final class zzagh {
         return b > -65;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ void zzc(byte b, byte b2, byte b3, char[] cArr, int i) {
+    static void zzc(byte b, byte b2, byte b3, char[] cArr, int i) {
         if (!zze(b2)) {
             if (b == -32) {
                 if (b2 >= -96) {

@@ -5,9 +5,8 @@ import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
 import kotlin.UShort;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* loaded from: classes2.dex */
 public class FlexBuffers {
-    static final /* synthetic */ boolean $assertionsDisabled = false;
+    static final boolean $assertionsDisabled = false;
     private static final ReadBuf EMPTY_BB = new ArrayReadWriteBuf(new byte[]{0}, 1);
     public static final int FBT_BLOB = 25;
     public static final int FBT_BOOL = 26;
@@ -38,8 +37,7 @@ public class FlexBuffers {
     public static final int FBT_VECTOR_UINT3 = 20;
     public static final int FBT_VECTOR_UINT4 = 23;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean isTypeInline(int i) {
+    static boolean isTypeInline(int i) {
         return i <= 3 || i == 26;
     }
 
@@ -47,13 +45,11 @@ public class FlexBuffers {
         return (i >= 11 && i <= 15) || i == 36;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean isTypedVectorElementType(int i) {
+    static boolean isTypedVectorElementType(int i) {
         return (i >= 1 && i <= 4) || i == 26;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int toTypedVector(int i, int i2) {
+    static int toTypedVector(int i, int i2) {
         if (i2 != 0) {
             if (i2 != 2) {
                 if (i2 != 3) {
@@ -73,12 +69,10 @@ public class FlexBuffers {
         return i - 10;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static int indirect(ReadBuf readBuf, int i, int i2) {
         return (int) (i - readUInt(readBuf, i, i2));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static long readUInt(ReadBuf readBuf, int i, int i2) {
         if (i2 != 1) {
             if (i2 != 2) {
@@ -95,12 +89,10 @@ public class FlexBuffers {
         return Unsigned.byteToUnsignedInt(readBuf.get(i));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static int readInt(ReadBuf readBuf, int i, int i2) {
         return (int) readLong(readBuf, i, i2);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static long readLong(ReadBuf readBuf, int i, int i2) {
         int i3;
         if (i2 == 1) {
@@ -118,7 +110,6 @@ public class FlexBuffers {
         return i3;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static double readDouble(ReadBuf readBuf, int i, int i2) {
         if (i2 != 4) {
             if (i2 != 8) {
@@ -141,7 +132,6 @@ public class FlexBuffers {
         return new Reference(readBuf, i - b, b, Unsigned.byteToUnsignedInt(readBuf.get(i)));
     }
 
-    /* loaded from: classes2.dex */
     public static class Reference {
         private static final Reference NULL_REFERENCE = new Reference(FlexBuffers.EMPTY_BB, 0, 1, 0);
         private ReadBuf bb;
@@ -475,9 +465,7 @@ public class FlexBuffers {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static abstract class Object {
+    private static abstract class Object {
         ReadBuf bb;
         int byteWidth;
         int end;
@@ -495,9 +483,7 @@ public class FlexBuffers {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static abstract class Sized extends Object {
+    private static abstract class Sized extends Object {
         protected final int size;
 
         Sized(ReadBuf readBuf, int i, int i2) {
@@ -510,13 +496,12 @@ public class FlexBuffers {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static class Blob extends Sized {
-        static final /* synthetic */ boolean $assertionsDisabled = false;
+        static final boolean $assertionsDisabled = false;
         static final Blob EMPTY = new Blob(FlexBuffers.EMPTY_BB, 1, 1);
 
-        @Override // androidx.emoji2.text.flatbuffer.FlexBuffers.Sized
-        public /* bridge */ /* synthetic */ int size() {
+        @Override
+        public int size() {
             return super.size();
         }
 
@@ -548,12 +533,12 @@ public class FlexBuffers {
             return this.bb.get(this.end + i);
         }
 
-        @Override // androidx.emoji2.text.flatbuffer.FlexBuffers.Object
+        @Override
         public String toString() {
             return this.bb.getString(this.end, size());
         }
 
-        @Override // androidx.emoji2.text.flatbuffer.FlexBuffers.Object
+        @Override
         public StringBuilder toString(StringBuilder sb) {
             sb.append('\"');
             sb.append(this.bb.getString(this.end, size()));
@@ -561,7 +546,6 @@ public class FlexBuffers {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static class Key extends Object {
         private static final Key EMPTY = new Key(FlexBuffers.EMPTY_BB, 0, 0);
 
@@ -573,12 +557,12 @@ public class FlexBuffers {
             return EMPTY;
         }
 
-        @Override // androidx.emoji2.text.flatbuffer.FlexBuffers.Object
+        @Override
         public StringBuilder toString(StringBuilder sb) {
             return sb.append(toString());
         }
 
-        @Override // androidx.emoji2.text.flatbuffer.FlexBuffers.Object
+        @Override
         public String toString() {
             int i = this.end;
             while (this.bb.get(i) != 0) {
@@ -620,7 +604,6 @@ public class FlexBuffers {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static class Map extends Vector {
         private static final Map EMPTY_MAP = new Map(FlexBuffers.EMPTY_BB, 1, 1);
 
@@ -655,7 +638,7 @@ public class FlexBuffers {
             return new Vector(this.bb, this.end, this.byteWidth);
         }
 
-        @Override // androidx.emoji2.text.flatbuffer.FlexBuffers.Vector, androidx.emoji2.text.flatbuffer.FlexBuffers.Object
+        @Override
         public StringBuilder toString(StringBuilder sb) {
             sb.append("{ ");
             KeyVector keys = keys();
@@ -690,17 +673,16 @@ public class FlexBuffers {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static class Vector extends Sized {
         private static final Vector EMPTY_VECTOR = new Vector(FlexBuffers.EMPTY_BB, 1, 1);
 
-        @Override // androidx.emoji2.text.flatbuffer.FlexBuffers.Sized
-        public /* bridge */ /* synthetic */ int size() {
+        @Override
+        public int size() {
             return super.size();
         }
 
-        @Override // androidx.emoji2.text.flatbuffer.FlexBuffers.Object
-        public /* bridge */ /* synthetic */ String toString() {
+        @Override
+        public String toString() {
             return super.toString();
         }
 
@@ -716,7 +698,7 @@ public class FlexBuffers {
             return this == EMPTY_VECTOR;
         }
 
-        @Override // androidx.emoji2.text.flatbuffer.FlexBuffers.Object
+        @Override
         public StringBuilder toString(StringBuilder sb) {
             sb.append("[ ");
             int size = size();
@@ -740,7 +722,6 @@ public class FlexBuffers {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static class TypedVector extends Vector {
         private static final TypedVector EMPTY_VECTOR = new TypedVector(FlexBuffers.EMPTY_BB, 1, 1, 1);
         private final int elemType;
@@ -762,7 +743,7 @@ public class FlexBuffers {
             return this.elemType;
         }
 
-        @Override // androidx.emoji2.text.flatbuffer.FlexBuffers.Vector
+        @Override
         public Reference get(int i) {
             if (i >= size()) {
                 return Reference.NULL_REFERENCE;
@@ -771,7 +752,6 @@ public class FlexBuffers {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static class KeyVector {
         private final TypedVector vec;
 
@@ -803,29 +783,22 @@ public class FlexBuffers {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static class FlexBufferException extends RuntimeException {
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public FlexBufferException(String str) {
+        FlexBufferException(String str) {
             super(str);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class Unsigned {
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static int byteToUnsignedInt(byte b) {
+    static class Unsigned {
+        static int byteToUnsignedInt(byte b) {
             return b & 255;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static long intToUnsignedLong(int i) {
+        static long intToUnsignedLong(int i) {
             return i & 4294967295L;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static int shortToUnsignedInt(short s) {
+        static int shortToUnsignedInt(short s) {
             return s & UShort.MAX_VALUE;
         }
 

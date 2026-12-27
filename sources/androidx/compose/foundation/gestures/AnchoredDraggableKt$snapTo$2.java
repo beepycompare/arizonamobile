@@ -9,19 +9,15 @@ import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.coroutines.jvm.internal.DebugMetadata;
 import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function4;
-/* JADX INFO: Add missing generic type declarations: [T] */
-/* compiled from: AnchoredDraggable.kt */
 @Metadata(d1 = {"\u0000\u0014\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002*\u00020\u00032\f\u0010\u0004\u001a\b\u0012\u0004\u0012\u0002H\u00020\u00052\u0006\u0010\u0006\u001a\u0002H\u0002H\n"}, d2 = {"<anonymous>", "", ExifInterface.GPS_DIRECTION_TRUE, "Landroidx/compose/foundation/gestures/AnchoredDragScope;", "anchors", "Landroidx/compose/foundation/gestures/DraggableAnchors;", "latestTarget"}, k = 3, mv = {2, 1, 0}, xi = 48)
 @DebugMetadata(c = "androidx.compose.foundation.gestures.AnchoredDraggableKt$snapTo$2", f = "AnchoredDraggable.kt", i = {}, l = {}, m = "invokeSuspend", n = {}, s = {}, v = 1)
-/* loaded from: classes.dex */
 final class AnchoredDraggableKt$snapTo$2<T> extends SuspendLambda implements Function4<AnchoredDragScope, DraggableAnchors<T>, T, Continuation<? super Unit>, Object> {
-    private /* synthetic */ Object L$0;
-    /* synthetic */ Object L$1;
-    /* synthetic */ Object L$2;
+    private Object L$0;
+    Object L$1;
+    Object L$2;
     int label;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public AnchoredDraggableKt$snapTo$2(Continuation<? super AnchoredDraggableKt$snapTo$2> continuation) {
+    AnchoredDraggableKt$snapTo$2(Continuation<? super AnchoredDraggableKt$snapTo$2> continuation) {
         super(4, continuation);
     }
 
@@ -33,14 +29,12 @@ final class AnchoredDraggableKt$snapTo$2<T> extends SuspendLambda implements Fun
         return anchoredDraggableKt$snapTo$2.invokeSuspend(Unit.INSTANCE);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // kotlin.jvm.functions.Function4
-    public /* bridge */ /* synthetic */ Object invoke(AnchoredDragScope anchoredDragScope, Object obj, Object obj2, Continuation<? super Unit> continuation) {
+    @Override
+    public Object invoke(AnchoredDragScope anchoredDragScope, Object obj, Object obj2, Continuation<? super Unit> continuation) {
         return invoke(anchoredDragScope, (DraggableAnchors<DraggableAnchors<T>>) obj, (DraggableAnchors<T>) obj2, continuation);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         IntrinsicsKt.getCOROUTINE_SUSPENDED();
         if (this.label != 0) {

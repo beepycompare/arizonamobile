@@ -19,7 +19,6 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.DialogFragment;
 import androidx.fragment.app.Fragment;
 import androidx.preference.DialogPreference;
-/* loaded from: classes3.dex */
 public abstract class PreferenceDialogFragmentCompat extends DialogFragment implements DialogInterface.OnClickListener {
     protected static final String ARG_KEY = "key";
     private static final String SAVE_STATE_ICON = "PreferenceDialogFragment.icon";
@@ -43,14 +42,13 @@ public abstract class PreferenceDialogFragmentCompat extends DialogFragment impl
 
     public abstract void onDialogClosed(boolean z);
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void onPrepareDialogBuilder(AlertDialog.Builder builder) {
+    protected void onPrepareDialogBuilder(AlertDialog.Builder builder) {
     }
 
     protected void scheduleShowSoftInput() {
     }
 
-    @Override // androidx.fragment.app.DialogFragment, androidx.fragment.app.Fragment
+    @Override
     public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         Fragment targetFragment = getTargetFragment();
@@ -90,7 +88,7 @@ public abstract class PreferenceDialogFragmentCompat extends DialogFragment impl
         }
     }
 
-    @Override // androidx.fragment.app.DialogFragment, androidx.fragment.app.Fragment
+    @Override
     public void onSaveInstanceState(Bundle bundle) {
         super.onSaveInstanceState(bundle);
         bundle.putCharSequence(SAVE_STATE_TITLE, this.mDialogTitle);
@@ -104,7 +102,7 @@ public abstract class PreferenceDialogFragmentCompat extends DialogFragment impl
         }
     }
 
-    @Override // androidx.fragment.app.DialogFragment
+    @Override
     public Dialog onCreateDialog(Bundle bundle) {
         this.mWhichButtonClicked = -2;
         AlertDialog.Builder negativeButton = new AlertDialog.Builder(requireContext()).setTitle(this.mDialogTitle).setIcon(this.mDialogIcon).setPositiveButton(this.mPositiveButtonText, this).setNegativeButton(this.mNegativeButtonText, this);
@@ -147,8 +145,7 @@ public abstract class PreferenceDialogFragmentCompat extends DialogFragment impl
         return getLayoutInflater().inflate(i, (ViewGroup) null);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void onBindDialogView(View view) {
+    protected void onBindDialogView(View view) {
         int i;
         View findViewById = view.findViewById(16908299);
         if (findViewById != null) {
@@ -167,20 +164,18 @@ public abstract class PreferenceDialogFragmentCompat extends DialogFragment impl
         }
     }
 
-    @Override // android.content.DialogInterface.OnClickListener
+    @Override
     public void onClick(DialogInterface dialogInterface, int i) {
         this.mWhichButtonClicked = i;
     }
 
-    @Override // androidx.fragment.app.DialogFragment, android.content.DialogInterface.OnDismissListener
+    @Override
     public void onDismiss(DialogInterface dialogInterface) {
         super.onDismiss(dialogInterface);
         onDialogClosed(this.mWhichButtonClicked == -1);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static class Api30Impl {
+    private static class Api30Impl {
         private Api30Impl() {
         }
 

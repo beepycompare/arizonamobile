@@ -7,7 +7,6 @@ import java.io.ObjectOutputStream;
 import java.io.Serializable;
 import java.util.concurrent.atomic.AtomicLong;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public class AtomicDouble extends Number implements Serializable {
     private static final long serialVersionUID = 0;
     private transient AtomicLong value;
@@ -68,22 +67,22 @@ public class AtomicDouble extends Number implements Serializable {
         return Double.toString(get());
     }
 
-    @Override // java.lang.Number
+    @Override
     public int intValue() {
         return (int) get();
     }
 
-    @Override // java.lang.Number
+    @Override
     public long longValue() {
         return (long) get();
     }
 
-    @Override // java.lang.Number
+    @Override
     public float floatValue() {
         return (float) get();
     }
 
-    @Override // java.lang.Number
+    @Override
     public double doubleValue() {
         return get();
     }

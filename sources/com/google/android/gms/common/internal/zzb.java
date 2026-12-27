@@ -5,13 +5,9 @@ import android.os.Looper;
 import android.os.Message;
 import android.util.Log;
 import com.google.android.gms.common.ConnectionResult;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
-public final class zzb extends com.google.android.gms.internal.common.zzg {
-    final /* synthetic */ BaseGmsClient zza;
+final class zzb extends com.google.android.gms.internal.common.zzg {
+    final BaseGmsClient zza;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public zzb(BaseGmsClient baseGmsClient, Looper looper) {
         super(looper);
         java.util.Objects.requireNonNull(baseGmsClient);
@@ -29,7 +25,7 @@ public final class zzb extends com.google.android.gms.internal.common.zzg {
         return message.what == 2 || message.what == 1 || message.what == 7;
     }
 
-    @Override // android.os.Handler
+    @Override
     public final void handleMessage(Message message) {
         BaseGmsClient baseGmsClient = this.zza;
         if (baseGmsClient.zzd.get() != message.arg1) {

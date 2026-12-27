@@ -11,17 +11,14 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
-/* loaded from: classes3.dex */
 public final class DrmInitData implements Comparator<SchemeData>, Parcelable {
-    public static final Parcelable.Creator<DrmInitData> CREATOR = new Parcelable.Creator<DrmInitData>() { // from class: androidx.media3.common.DrmInitData.1
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // android.os.Parcelable.Creator
+    public static final Parcelable.Creator<DrmInitData> CREATOR = new Parcelable.Creator<DrmInitData>() {
+        @Override
         public DrmInitData createFromParcel(Parcel parcel) {
             return new DrmInitData(parcel);
         }
 
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // android.os.Parcelable.Creator
+        @Override
         public DrmInitData[] newArray(int i) {
             return new DrmInitData[i];
         }
@@ -31,7 +28,7 @@ public final class DrmInitData implements Comparator<SchemeData>, Parcelable {
     private final SchemeData[] schemeDatas;
     public final String schemeType;
 
-    @Override // android.os.Parcelable
+    @Override
     public int describeContents() {
         return 0;
     }
@@ -126,7 +123,7 @@ public final class DrmInitData implements Comparator<SchemeData>, Parcelable {
         return this.hashCode;
     }
 
-    @Override // java.util.Comparator
+    @Override
     public boolean equals(Object obj) {
         if (this == obj) {
             return true;
@@ -140,7 +137,7 @@ public final class DrmInitData implements Comparator<SchemeData>, Parcelable {
         return false;
     }
 
-    @Override // java.util.Comparator
+    @Override
     public int compare(SchemeData schemeData, SchemeData schemeData2) {
         if (C.UUID_NIL.equals(schemeData.uuid)) {
             return C.UUID_NIL.equals(schemeData2.uuid) ? 0 : 1;
@@ -148,7 +145,7 @@ public final class DrmInitData implements Comparator<SchemeData>, Parcelable {
         return schemeData.uuid.compareTo(schemeData2.uuid);
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public void writeToParcel(Parcel parcel, int i) {
         parcel.writeString(this.schemeType);
         parcel.writeTypedArray(this.schemeDatas, 0);
@@ -163,17 +160,14 @@ public final class DrmInitData implements Comparator<SchemeData>, Parcelable {
         return false;
     }
 
-    /* loaded from: classes3.dex */
     public static final class SchemeData implements Parcelable {
-        public static final Parcelable.Creator<SchemeData> CREATOR = new Parcelable.Creator<SchemeData>() { // from class: androidx.media3.common.DrmInitData.SchemeData.1
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.Creator
+        public static final Parcelable.Creator<SchemeData> CREATOR = new Parcelable.Creator<SchemeData>() {
+            @Override
             public SchemeData createFromParcel(Parcel parcel) {
                 return new SchemeData(parcel);
             }
 
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.Creator
+            @Override
             public SchemeData[] newArray(int i) {
                 return new SchemeData[i];
             }
@@ -184,7 +178,7 @@ public final class DrmInitData implements Comparator<SchemeData>, Parcelable {
         public final String mimeType;
         public final UUID uuid;
 
-        @Override // android.os.Parcelable
+        @Override
         public int describeContents() {
             return 0;
         }
@@ -243,7 +237,7 @@ public final class DrmInitData implements Comparator<SchemeData>, Parcelable {
             return this.hashCode;
         }
 
-        @Override // android.os.Parcelable
+        @Override
         public void writeToParcel(Parcel parcel, int i) {
             parcel.writeLong(this.uuid.getMostSignificantBits());
             parcel.writeLong(this.uuid.getLeastSignificantBits());

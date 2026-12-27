@@ -1,21 +1,20 @@
 package androidx.datastore.preferences.protobuf;
 
 import androidx.datastore.preferences.protobuf.Internal;
-/* loaded from: classes2.dex */
 public enum NullValue implements Internal.EnumLite {
     NULL_VALUE(0),
     UNRECOGNIZED(-1);
-    
+
     public static final int NULL_VALUE_VALUE = 0;
-    private static final Internal.EnumLiteMap<NullValue> internalValueMap = new Internal.EnumLiteMap<NullValue>() { // from class: androidx.datastore.preferences.protobuf.NullValue.1
-        @Override // androidx.datastore.preferences.protobuf.Internal.EnumLiteMap
+    private static final Internal.EnumLiteMap<NullValue> internalValueMap = new Internal.EnumLiteMap<NullValue>() {
+        @Override
         public NullValue findValueByNumber(int number) {
             return NullValue.forNumber(number);
         }
     };
     private final int value;
 
-    @Override // androidx.datastore.preferences.protobuf.Internal.EnumLite
+    @Override
     public final int getNumber() {
         if (this == UNRECOGNIZED) {
             throw new IllegalArgumentException("Can't get the number of an unknown enum value.");
@@ -43,14 +42,13 @@ public enum NullValue implements Internal.EnumLite {
         return NullValueVerifier.INSTANCE;
     }
 
-    /* loaded from: classes2.dex */
     private static final class NullValueVerifier implements Internal.EnumVerifier {
         static final Internal.EnumVerifier INSTANCE = new NullValueVerifier();
 
         private NullValueVerifier() {
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Internal.EnumVerifier
+        @Override
         public boolean isInRange(int number) {
             return NullValue.forNumber(number) != null;
         }

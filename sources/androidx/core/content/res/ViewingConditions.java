@@ -1,9 +1,7 @@
 package androidx.core.content.res;
 
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes2.dex */
-public final class ViewingConditions {
+final class ViewingConditions {
     static final ViewingConditions DEFAULT = make(CamUtils.WHITE_POINT_D65, (float) ((CamUtils.yFromLStar(50.0f) * 63.66197723675813d) / 100.0d), 50.0f, 2.0f, false);
     private final float mAw;
     private final float mC;
@@ -16,53 +14,43 @@ public final class ViewingConditions {
     private final float[] mRgbD;
     private final float mZ;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public float getAw() {
+    float getAw() {
         return this.mAw;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public float getN() {
+    float getN() {
         return this.mN;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public float getNbb() {
+    float getNbb() {
         return this.mNbb;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public float getNcb() {
+    float getNcb() {
         return this.mNcb;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public float getC() {
+    float getC() {
         return this.mC;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public float getNc() {
+    float getNc() {
         return this.mNc;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public float[] getRgbD() {
+    float[] getRgbD() {
         return this.mRgbD;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public float getFl() {
+    float getFl() {
         return this.mFl;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public float getFlRoot() {
+    float getFlRoot() {
         return this.mFlRoot;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public float getZ() {
+    float getZ() {
         return this.mZ;
     }
 

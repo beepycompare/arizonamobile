@@ -66,4 +66,5 @@
         <TextView android:textSize="@dimen/_8sdp" android:textColor="@color/white" android:id="@+id/tv_percent_success" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Общий шанс успеха - 85%" android:fontFamily="@font/heading_now_66_bold"/>
         <TextView android:textSize="@dimen/_12sdp" android:textColor="#bfff64" android:id="@+id/tv_result" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:text="@string/chicken_charge_success" android:textAllCaps="true" android:fontFamily="@font/heading_now_66_bold"/>
     </LinearLayout>
+    <include android:id="@+id/express" android:visibility="gone" layout="@layout/hud_element_chicken_charge_express"/>
 </FrameLayout>

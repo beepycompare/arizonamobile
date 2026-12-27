@@ -41,7 +41,6 @@ import com.google.android.material.ripple.RippleUtils;
 import com.google.android.material.shape.MaterialShapeDrawable;
 import java.lang.ref.WeakReference;
 import java.util.Arrays;
-/* loaded from: classes4.dex */
 public class ChipDrawable extends MaterialShapeDrawable implements TintAwareDrawable, Drawable.Callback, TextDrawableHelper.TextDrawableDelegate {
     private static final boolean DEBUG = false;
     private static final int MAX_CHIP_ICON_HEIGHT = 24;
@@ -111,12 +110,11 @@ public class ChipDrawable extends MaterialShapeDrawable implements TintAwareDraw
     private static final int[] DEFAULT_STATE = {16842910};
     private static final ShapeDrawable closeIconRippleMask = new ShapeDrawable(new OvalShape());
 
-    /* loaded from: classes4.dex */
     public interface Delegate {
         void onChipDrawableSizeChange();
     }
 
-    @Override // com.google.android.material.shape.MaterialShapeDrawable, android.graphics.drawable.Drawable
+    @Override
     public int getOpacity() {
         return -3;
     }
@@ -261,12 +259,12 @@ public class ChipDrawable extends MaterialShapeDrawable implements TintAwareDraw
         calculateCloseIconTouchBounds(getBounds(), rectF);
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getIntrinsicWidth() {
         return Math.min(Math.round(this.chipStartPadding + calculateChipIconWidth() + this.textStartPadding + this.textDrawableHelper.getTextWidth(getText().toString()) + this.textEndPadding + calculateCloseIconWidth() + this.chipEndPadding), this.maxWidth);
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getIntrinsicHeight() {
         return (int) this.chipMinHeight;
     }
@@ -287,8 +285,7 @@ public class ChipDrawable extends MaterialShapeDrawable implements TintAwareDraw
         return this.checkedIconVisible && this.checkedIcon != null && this.checkable;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public float calculateChipIconWidth() {
+    float calculateChipIconWidth() {
         if (showsChipIcon() || showsCheckedIcon()) {
             return this.iconStartPadding + getCurrentChipIconWidth() + this.iconEndPadding;
         }
@@ -311,8 +308,7 @@ public class ChipDrawable extends MaterialShapeDrawable implements TintAwareDraw
         return ((float) drawable.getIntrinsicHeight()) <= ceil ? drawable.getIntrinsicHeight() : ceil;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public float calculateCloseIconWidth() {
+    float calculateCloseIconWidth() {
         if (showsCloseIcon()) {
             return this.closeIconStartPadding + this.closeIconSize + this.closeIconEndPadding;
         }
@@ -323,7 +319,7 @@ public class ChipDrawable extends MaterialShapeDrawable implements TintAwareDraw
         return this.isShapeThemingEnabled;
     }
 
-    @Override // com.google.android.material.shape.MaterialShapeDrawable, android.graphics.drawable.Drawable
+    @Override
     public void draw(Canvas canvas) {
         Canvas canvas2;
         int i;
@@ -599,7 +595,7 @@ public class ChipDrawable extends MaterialShapeDrawable implements TintAwareDraw
         }
     }
 
-    @Override // com.google.android.material.shape.MaterialShapeDrawable, android.graphics.drawable.Drawable
+    @Override
     public boolean isStateful() {
         if (isStateful(this.chipSurfaceColor) || isStateful(this.chipBackgroundColor) || isStateful(this.chipStrokeColor)) {
             return true;
@@ -626,13 +622,13 @@ public class ChipDrawable extends MaterialShapeDrawable implements TintAwareDraw
         return this.closeIconStateSet;
     }
 
-    @Override // com.google.android.material.internal.TextDrawableHelper.TextDrawableDelegate
+    @Override
     public void onTextSizeChange() {
         onSizeChange();
         invalidateSelf();
     }
 
-    @Override // com.google.android.material.shape.MaterialShapeDrawable, android.graphics.drawable.Drawable, com.google.android.material.internal.TextDrawableHelper.TextDrawableDelegate
+    @Override
     public boolean onStateChange(int[] iArr) {
         if (this.isShapeThemingEnabled) {
             super.onStateChange(iArr);
@@ -738,7 +734,7 @@ public class ChipDrawable extends MaterialShapeDrawable implements TintAwareDraw
         return (textAppearance == null || textAppearance.getTextColor() == null || !textAppearance.getTextColor().isStateful()) ? false : true;
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public boolean onLayoutDirectionChanged(int i) {
         boolean onLayoutDirectionChanged = super.onLayoutDirectionChanged(i);
         if (showsChipIcon()) {
@@ -757,7 +753,7 @@ public class ChipDrawable extends MaterialShapeDrawable implements TintAwareDraw
         return true;
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     protected boolean onLevelChange(int i) {
         boolean onLevelChange = super.onLevelChange(i);
         if (showsChipIcon()) {
@@ -775,7 +771,7 @@ public class ChipDrawable extends MaterialShapeDrawable implements TintAwareDraw
         return onLevelChange;
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public boolean setVisible(boolean z, boolean z2) {
         boolean visible = super.setVisible(z, z2);
         if (showsChipIcon()) {
@@ -793,7 +789,7 @@ public class ChipDrawable extends MaterialShapeDrawable implements TintAwareDraw
         return visible;
     }
 
-    @Override // com.google.android.material.shape.MaterialShapeDrawable, android.graphics.drawable.Drawable
+    @Override
     public void setAlpha(int i) {
         if (this.alpha != i) {
             this.alpha = i;
@@ -801,12 +797,12 @@ public class ChipDrawable extends MaterialShapeDrawable implements TintAwareDraw
         }
     }
 
-    @Override // com.google.android.material.shape.MaterialShapeDrawable, android.graphics.drawable.Drawable
+    @Override
     public int getAlpha() {
         return this.alpha;
     }
 
-    @Override // com.google.android.material.shape.MaterialShapeDrawable, android.graphics.drawable.Drawable
+    @Override
     public void setColorFilter(ColorFilter colorFilter) {
         if (this.colorFilter != colorFilter) {
             this.colorFilter = colorFilter;
@@ -814,12 +810,12 @@ public class ChipDrawable extends MaterialShapeDrawable implements TintAwareDraw
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public ColorFilter getColorFilter() {
         return this.colorFilter;
     }
 
-    @Override // com.google.android.material.shape.MaterialShapeDrawable, android.graphics.drawable.Drawable, androidx.core.graphics.drawable.TintAwareDrawable
+    @Override
     public void setTintList(ColorStateList colorStateList) {
         if (this.tint != colorStateList) {
             this.tint = colorStateList;
@@ -827,7 +823,7 @@ public class ChipDrawable extends MaterialShapeDrawable implements TintAwareDraw
         }
     }
 
-    @Override // com.google.android.material.shape.MaterialShapeDrawable, android.graphics.drawable.Drawable, androidx.core.graphics.drawable.TintAwareDrawable
+    @Override
     public void setTintMode(PorterDuff.Mode mode) {
         if (this.tintMode != mode) {
             this.tintMode = mode;
@@ -836,7 +832,7 @@ public class ChipDrawable extends MaterialShapeDrawable implements TintAwareDraw
         }
     }
 
-    @Override // com.google.android.material.shape.MaterialShapeDrawable, android.graphics.drawable.Drawable
+    @Override
     public void getOutline(Outline outline) {
         Outline outline2;
         if (this.isShapeThemingEnabled) {
@@ -854,7 +850,7 @@ public class ChipDrawable extends MaterialShapeDrawable implements TintAwareDraw
         outline2.setAlpha(getAlpha() / 255.0f);
     }
 
-    @Override // android.graphics.drawable.Drawable.Callback
+    @Override
     public void invalidateDrawable(Drawable drawable) {
         Drawable.Callback callback = getCallback();
         if (callback != null) {
@@ -862,7 +858,7 @@ public class ChipDrawable extends MaterialShapeDrawable implements TintAwareDraw
         }
     }
 
-    @Override // android.graphics.drawable.Drawable.Callback
+    @Override
     public void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
         Drawable.Callback callback = getCallback();
         if (callback != null) {
@@ -870,7 +866,7 @@ public class ChipDrawable extends MaterialShapeDrawable implements TintAwareDraw
         }
     }
 
-    @Override // android.graphics.drawable.Drawable.Callback
+    @Override
     public void unscheduleDrawable(Drawable drawable, Runnable runnable) {
         Drawable.Callback callback = getCallback();
         if (callback != null) {
@@ -974,8 +970,7 @@ public class ChipDrawable extends MaterialShapeDrawable implements TintAwareDraw
         textAppearance.setFontVariationSettings(str);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean refreshCloseIconFocus(boolean z) {
+    boolean refreshCloseIconFocus(boolean z) {
         if (this.closeIcon != null) {
             return setCloseIconState(z ? new int[]{16842919, 16842910} : DEFAULT_STATE);
         }
@@ -1633,13 +1628,11 @@ public class ChipDrawable extends MaterialShapeDrawable implements TintAwareDraw
         this.maxWidth = i;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean shouldDrawText() {
+    boolean shouldDrawText() {
         return this.shouldDrawText;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setShouldDrawText(boolean z) {
+    void setShouldDrawText(boolean z) {
         this.shouldDrawText = z;
     }
 }

@@ -2,23 +2,19 @@ package com.google.android.gms.common.api.internal;
 
 import android.os.Bundle;
 import java.util.Objects;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
-public final class zzb implements Runnable {
-    final /* synthetic */ LifecycleCallback zza;
-    final /* synthetic */ String zzb;
-    final /* synthetic */ zzc zzc;
+final class zzb implements Runnable {
+    final LifecycleCallback zza;
+    final String zzb;
+    final zzc zzc;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzb(zzc zzcVar, LifecycleCallback lifecycleCallback, String str) {
+    zzb(zzc zzcVar, LifecycleCallback lifecycleCallback, String str) {
         this.zza = lifecycleCallback;
         this.zzb = str;
         Objects.requireNonNull(zzcVar);
         this.zzc = zzcVar;
     }
 
-    @Override // java.lang.Runnable
+    @Override
     public final void run() {
         Bundle bundle;
         zzc zzcVar = this.zzc;

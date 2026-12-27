@@ -15,9 +15,7 @@ import kotlin.Unit;
 import kotlin.collections.CollectionsKt;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.DefaultConstructorMarker;
-/* compiled from: AppBarDsl.kt */
 @Metadata(d1 = {"\u0000:\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0001\u0018\u00002\u00020\u0001B!\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\b\b\u0002\u0010\u0006\u001a\u00020\u0007¢\u0006\u0004\b\b\u0010\tJ/\u0010\f\u001a\u00020\r*\u00020\u000e2\u0012\u0010\u000f\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00110\u00100\u00102\u0006\u0010\u0012\u001a\u00020\u0013H\u0016¢\u0006\u0004\b\u0014\u0010\u0015R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0016"}, d2 = {"Landroidx/compose/material3/OverflowMeasurePolicy;", "Landroidx/compose/ui/layout/MultiContentMeasurePolicy;", "overflowState", "Landroidx/compose/material3/AppBarOverflowState;", "maxItemCount", "", "isVertical", "", "<init>", "(Landroidx/compose/material3/AppBarOverflowState;IZ)V", "getMaxItemCount", "()I", "measure", "Landroidx/compose/ui/layout/MeasureResult;", "Landroidx/compose/ui/layout/MeasureScope;", "measurables", "", "Landroidx/compose/ui/layout/Measurable;", "constraints", "Landroidx/compose/ui/unit/Constraints;", "measure-3p2s80s", "(Landroidx/compose/ui/layout/MeasureScope;Ljava/util/List;J)Landroidx/compose/ui/layout/MeasureResult;", "material3"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class OverflowMeasurePolicy implements MultiContentMeasurePolicy {
     public static final int $stable = 0;
     private final boolean isVertical;
@@ -30,7 +28,7 @@ public final class OverflowMeasurePolicy implements MultiContentMeasurePolicy {
         this.isVertical = z;
     }
 
-    public /* synthetic */ OverflowMeasurePolicy(AppBarOverflowState appBarOverflowState, int i, boolean z, int i2, DefaultConstructorMarker defaultConstructorMarker) {
+    public OverflowMeasurePolicy(AppBarOverflowState appBarOverflowState, int i, boolean z, int i2, DefaultConstructorMarker defaultConstructorMarker) {
         this(appBarOverflowState, i, (i2 & 4) != 0 ? false : z);
     }
 
@@ -38,8 +36,7 @@ public final class OverflowMeasurePolicy implements MultiContentMeasurePolicy {
         return this.maxItemCount;
     }
 
-    @Override // androidx.compose.ui.layout.MultiContentMeasurePolicy
-    /* renamed from: measure-3p2s80s */
+    @Override
     public MeasureResult mo924measure3p2s80s(MeasureScope measureScope, List<? extends List<? extends Measurable>> list, long j) {
         Integer valueOf;
         int intValue;
@@ -314,23 +311,22 @@ public final class OverflowMeasurePolicy implements MultiContentMeasurePolicy {
             max = Math.max(intValue4, i2);
         }
         if (this.isVertical) {
-            return MeasureScope.layout$default(measureScope, ConstraintsKt.m8130constrainWidthK40F9xA(j, max), ConstraintsKt.m8129constrainHeightK40F9xA(j, i12), null, new Function1() { // from class: androidx.compose.material3.OverflowMeasurePolicy$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function1
+            return MeasureScope.layout$default(measureScope, ConstraintsKt.m8130constrainWidthK40F9xA(j, max), ConstraintsKt.m8129constrainHeightK40F9xA(j, i12), null, new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return OverflowMeasurePolicy.measure_3p2s80s$lambda$11(arrayList, arrayList2, (Placeable.PlacementScope) obj);
                 }
             }, 4, null);
         }
-        return MeasureScope.layout$default(measureScope, ConstraintsKt.m8130constrainWidthK40F9xA(j, i12), ConstraintsKt.m8129constrainHeightK40F9xA(j, max), null, new Function1() { // from class: androidx.compose.material3.OverflowMeasurePolicy$$ExternalSyntheticLambda1
-            @Override // kotlin.jvm.functions.Function1
+        return MeasureScope.layout$default(measureScope, ConstraintsKt.m8130constrainWidthK40F9xA(j, i12), ConstraintsKt.m8129constrainHeightK40F9xA(j, max), null, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return OverflowMeasurePolicy.measure_3p2s80s$lambda$14(arrayList, arrayList2, (Placeable.PlacementScope) obj);
             }
         }, 4, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit measure_3p2s80s$lambda$11(List list, List list2, Placeable.PlacementScope placementScope) {
+    static final Unit measure_3p2s80s$lambda$11(List list, List list2, Placeable.PlacementScope placementScope) {
         int size = list.size();
         int i = 0;
         int i2 = 0;
@@ -352,8 +348,7 @@ public final class OverflowMeasurePolicy implements MultiContentMeasurePolicy {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit measure_3p2s80s$lambda$14(List list, List list2, Placeable.PlacementScope placementScope) {
+    static final Unit measure_3p2s80s$lambda$14(List list, List list2, Placeable.PlacementScope placementScope) {
         int size = list.size();
         int i = 0;
         int i2 = 0;

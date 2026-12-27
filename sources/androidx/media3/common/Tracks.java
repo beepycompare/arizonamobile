@@ -13,13 +13,11 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
-/* loaded from: classes3.dex */
 public final class Tracks {
     public static final Tracks EMPTY = new Tracks(ImmutableList.of());
     private static final String FIELD_TRACK_GROUPS = Util.intToStringMaxRadix(0);
     private final ImmutableList<Group> groups;
 
-    /* loaded from: classes3.dex */
     public static final class Group {
         private final boolean adaptiveSupported;
         public final int length;
@@ -208,8 +206,8 @@ public final class Tracks {
 
     public Bundle toBundle() {
         Bundle bundle = new Bundle();
-        bundle.putParcelableArrayList(FIELD_TRACK_GROUPS, BundleCollectionUtil.toBundleArrayList(this.groups, new Function() { // from class: androidx.media3.common.Tracks$$ExternalSyntheticLambda0
-            @Override // com.google.common.base.Function
+        bundle.putParcelableArrayList(FIELD_TRACK_GROUPS, BundleCollectionUtil.toBundleArrayList(this.groups, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 return ((Tracks.Group) obj).toBundle();
             }
@@ -223,8 +221,8 @@ public final class Tracks {
         if (parcelableArrayList == null) {
             fromBundleList = ImmutableList.of();
         } else {
-            fromBundleList = BundleCollectionUtil.fromBundleList(new Function() { // from class: androidx.media3.common.Tracks$$ExternalSyntheticLambda1
-                @Override // com.google.common.base.Function
+            fromBundleList = BundleCollectionUtil.fromBundleList(new Function() {
+                @Override
                 public final Object apply(Object obj) {
                     return Tracks.Group.fromBundle((Bundle) obj);
                 }

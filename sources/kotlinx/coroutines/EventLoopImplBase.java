@@ -18,58 +18,55 @@ import kotlinx.coroutines.internal.Symbol;
 import kotlinx.coroutines.internal.ThreadSafeHeap;
 import kotlinx.coroutines.internal.ThreadSafeHeapNode;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* compiled from: EventLoop.common.kt */
 @Metadata(d1 = {"\u0000n\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0006\n\u0002\u0010\t\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\r\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0007\b \u0018\u00002\u00020\u00012\u00020\u0002:\u0004:;<=B\u0007¢\u0006\u0004\b\u0003\u0010\u0004J\b\u0010\u0017\u001a\u00020\u0018H\u0016J\u001e\u0010\u0019\u001a\u00020\u00182\u0006\u0010\u001a\u001a\u00020\u00142\f\u0010\u001b\u001a\b\u0012\u0004\u0012\u00020\u00180\u001cH\u0016J!\u0010\u001d\u001a\u00020\u001e2\u0006\u0010\u001a\u001a\u00020\u00142\n\u0010\u001f\u001a\u00060 j\u0002`!H\u0004¢\u0006\u0002\u0010\"J\b\u0010#\u001a\u00020\u0014H\u0016J\u001f\u0010$\u001a\u00020\u00182\u0006\u0010%\u001a\u00020&2\n\u0010\u001f\u001a\u00060 j\u0002`!¢\u0006\u0002\u0010'J\u0019\u0010(\u001a\u00020\u00182\n\u0010)\u001a\u00060 j\u0002`!H\u0016¢\u0006\u0002\u0010*J\u0019\u0010+\u001a\u00020\r2\n\u0010)\u001a\u00060 j\u0002`!H\u0002¢\u0006\u0002\u0010,J\u0015\u0010-\u001a\n\u0018\u00010 j\u0004\u0018\u0001`!H\u0002¢\u0006\u0002\u0010.J\b\u0010/\u001a\u00020\u0018H\u0002J\b\u00100\u001a\u00020\u0018H\u0002J\u0016\u00101\u001a\u00020\u00182\u0006\u00102\u001a\u00020\u00142\u0006\u00103\u001a\u000204J\u0010\u00105\u001a\u00020\r2\u0006\u0010)\u001a\u000204H\u0002J\u0018\u00106\u001a\u0002072\u0006\u00102\u001a\u00020\u00142\u0006\u00103\u001a\u000204H\u0002J\b\u00108\u001a\u00020\u0018H\u0004J\b\u00109\u001a\u00020\u0018H\u0002R\u0011\u0010\u0005\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00070\u0006X\u0082\u0004R\u0011\u0010\b\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\t0\u0006X\u0082\u0004R\t\u0010\n\u001a\u00020\u000bX\u0082\u0004R$\u0010\u000e\u001a\u00020\r2\u0006\u0010\f\u001a\u00020\r8B@BX\u0082\u000e¢\u0006\f\u001a\u0004\b\u000e\u0010\u000f\"\u0004\b\u0010\u0010\u0011R\u0014\u0010\u0012\u001a\u00020\r8TX\u0094\u0004¢\u0006\u0006\u001a\u0004\b\u0012\u0010\u000fR\u0014\u0010\u0013\u001a\u00020\u00148TX\u0094\u0004¢\u0006\u0006\u001a\u0004\b\u0015\u0010\u0016¨\u0006>"}, d2 = {"Lkotlinx/coroutines/EventLoopImplBase;", "Lkotlinx/coroutines/EventLoopImplPlatform;", "Lkotlinx/coroutines/Delay;", "<init>", "()V", "_queue", "Lkotlinx/atomicfu/AtomicRef;", "", "_delayed", "Lkotlinx/coroutines/EventLoopImplBase$DelayedTaskQueue;", "_isCompleted", "Lkotlinx/atomicfu/AtomicBoolean;", "value", "", "isCompleted", "()Z", "setCompleted", "(Z)V", "isEmpty", "nextTime", "", "getNextTime", "()J", "shutdown", "", "scheduleResumeAfterDelay", "timeMillis", "continuation", "Lkotlinx/coroutines/CancellableContinuation;", "scheduleInvokeOnTimeout", "Lkotlinx/coroutines/DisposableHandle;", "block", "Ljava/lang/Runnable;", "Lkotlinx/coroutines/Runnable;", "(JLjava/lang/Runnable;)Lkotlinx/coroutines/DisposableHandle;", "processNextEvent", "dispatch", "context", "Lkotlin/coroutines/CoroutineContext;", "(Lkotlin/coroutines/CoroutineContext;Ljava/lang/Runnable;)V", "enqueue", "task", "(Ljava/lang/Runnable;)V", "enqueueImpl", "(Ljava/lang/Runnable;)Z", "dequeue", "()Ljava/lang/Runnable;", "enqueueDelayedTasks", "closeQueue", "schedule", "now", "delayedTask", "Lkotlinx/coroutines/EventLoopImplBase$DelayedTask;", "shouldUnpark", "scheduleImpl", "", "resetAll", "rescheduleAllDelayed", "DelayedTask", "DelayedResumeTask", "DelayedRunnableTask", "DelayedTaskQueue", "kotlinx-coroutines-core"}, k = 1, mv = {2, 2, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public abstract class EventLoopImplBase extends EventLoopImplPlatform implements Delay {
-    private volatile /* synthetic */ Object _delayed$volatile;
-    private volatile /* synthetic */ int _isCompleted$volatile;
-    private volatile /* synthetic */ Object _queue$volatile;
-    private static final /* synthetic */ AtomicReferenceFieldUpdater _queue$volatile$FU = AtomicReferenceFieldUpdater.newUpdater(EventLoopImplBase.class, Object.class, "_queue$volatile");
-    private static final /* synthetic */ AtomicReferenceFieldUpdater _delayed$volatile$FU = AtomicReferenceFieldUpdater.newUpdater(EventLoopImplBase.class, Object.class, "_delayed$volatile");
-    private static final /* synthetic */ AtomicIntegerFieldUpdater _isCompleted$volatile$FU = AtomicIntegerFieldUpdater.newUpdater(EventLoopImplBase.class, "_isCompleted$volatile");
+    private volatile Object _delayed$volatile;
+    private volatile int _isCompleted$volatile;
+    private volatile Object _queue$volatile;
+    private static final AtomicReferenceFieldUpdater _queue$volatile$FU = AtomicReferenceFieldUpdater.newUpdater(EventLoopImplBase.class, Object.class, "_queue$volatile");
+    private static final AtomicReferenceFieldUpdater _delayed$volatile$FU = AtomicReferenceFieldUpdater.newUpdater(EventLoopImplBase.class, Object.class, "_delayed$volatile");
+    private static final AtomicIntegerFieldUpdater _isCompleted$volatile$FU = AtomicIntegerFieldUpdater.newUpdater(EventLoopImplBase.class, "_isCompleted$volatile");
 
-    private final /* synthetic */ Object get_delayed$volatile() {
+    private final Object get_delayed$volatile() {
         return this._delayed$volatile;
     }
 
-    private final /* synthetic */ int get_isCompleted$volatile() {
+    private final int get_isCompleted$volatile() {
         return this._isCompleted$volatile;
     }
 
-    private final /* synthetic */ Object get_queue$volatile() {
+    private final Object get_queue$volatile() {
         return this._queue$volatile;
     }
 
-    private final /* synthetic */ void loop$atomicfu$ATOMIC_FIELD_UPDATER$Any(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, Object obj, Function1<Object, Unit> function1) {
+    private final void loop$atomicfu$ATOMIC_FIELD_UPDATER$Any(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, Object obj, Function1<Object, Unit> function1) {
         while (true) {
             function1.invoke(atomicReferenceFieldUpdater.get(obj));
         }
     }
 
-    private final /* synthetic */ void set_delayed$volatile(Object obj) {
+    private final void set_delayed$volatile(Object obj) {
         this._delayed$volatile = obj;
     }
 
-    private final /* synthetic */ void set_isCompleted$volatile(int i) {
+    private final void set_isCompleted$volatile(int i) {
         this._isCompleted$volatile = i;
     }
 
-    private final /* synthetic */ void set_queue$volatile(Object obj) {
+    private final void set_queue$volatile(Object obj) {
         this._queue$volatile = obj;
     }
 
-    @Override // kotlinx.coroutines.Delay
+    @Override
     @Deprecated(level = DeprecationLevel.ERROR, message = "Deprecated without replacement as an internal method never intended for public use")
-    public /* bridge */ Object delay(long j, Continuation<? super Unit> continuation) {
+    public Object delay(long j, Continuation<? super Unit> continuation) {
         return super.delay(j, continuation);
     }
 
-    public /* bridge */ DisposableHandle invokeOnTimeout(long j, Runnable runnable, CoroutineContext coroutineContext) {
+    public DisposableHandle invokeOnTimeout(long j, Runnable runnable, CoroutineContext coroutineContext) {
         return super.invokeOnTimeout(j, runnable, coroutineContext);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final boolean isCompleted() {
         return _isCompleted$volatile$FU.get(this) == 1;
     }
@@ -78,9 +75,8 @@ public abstract class EventLoopImplBase extends EventLoopImplPlatform implements
         _isCompleted$volatile$FU.set(this, z ? 1 : 0);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // kotlinx.coroutines.EventLoop
-    public boolean isEmpty() {
+    @Override
+    protected boolean isEmpty() {
         Symbol symbol;
         if (isUnconfinedQueueEmpty()) {
             DelayedTaskQueue delayedTaskQueue = (DelayedTaskQueue) _delayed$volatile$FU.get(this);
@@ -100,7 +96,7 @@ public abstract class EventLoopImplBase extends EventLoopImplPlatform implements
         return false;
     }
 
-    @Override // kotlinx.coroutines.EventLoop
+    @Override
     protected long getNextTime() {
         DelayedTask peek;
         Symbol symbol;
@@ -125,7 +121,7 @@ public abstract class EventLoopImplBase extends EventLoopImplPlatform implements
         return RangesKt.coerceAtLeast(j - (abstractTimeSource != null ? abstractTimeSource.nanoTime() : System.nanoTime()), 0L);
     }
 
-    @Override // kotlinx.coroutines.EventLoop
+    @Override
     public void shutdown() {
         ThreadLocalEventLoop.INSTANCE.resetEventLoop$kotlinx_coroutines_core();
         setCompleted(true);
@@ -135,9 +131,8 @@ public abstract class EventLoopImplBase extends EventLoopImplPlatform implements
         rescheduleAllDelayed();
     }
 
-    @Override // kotlinx.coroutines.Delay
-    /* renamed from: scheduleResumeAfterDelay */
-    public void mo11571scheduleResumeAfterDelay(long j, CancellableContinuation<? super Unit> cancellableContinuation) {
+    @Override
+    public void mo11572scheduleResumeAfterDelay(long j, CancellableContinuation<? super Unit> cancellableContinuation) {
         long delayToNanos = EventLoop_commonKt.delayToNanos(j);
         if (delayToNanos < 4611686018427387903L) {
             AbstractTimeSource abstractTimeSource = AbstractTimeSourceKt.timeSource;
@@ -148,8 +143,7 @@ public abstract class EventLoopImplBase extends EventLoopImplPlatform implements
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final DisposableHandle scheduleInvokeOnTimeout(long j, Runnable runnable) {
+    protected final DisposableHandle scheduleInvokeOnTimeout(long j, Runnable runnable) {
         long delayToNanos = EventLoop_commonKt.delayToNanos(j);
         if (delayToNanos < 4611686018427387903L) {
             AbstractTimeSource abstractTimeSource = AbstractTimeSourceKt.timeSource;
@@ -161,7 +155,7 @@ public abstract class EventLoopImplBase extends EventLoopImplPlatform implements
         return NonDisposableHandle.INSTANCE;
     }
 
-    @Override // kotlinx.coroutines.EventLoop
+    @Override
     public long processNextEvent() {
         if (processUnconfinedEvent()) {
             return 0L;
@@ -175,9 +169,8 @@ public abstract class EventLoopImplBase extends EventLoopImplPlatform implements
         return getNextTime();
     }
 
-    @Override // kotlinx.coroutines.CoroutineDispatcher
-    /* renamed from: dispatch */
-    public final void mo11570dispatch(CoroutineContext coroutineContext, Runnable runnable) {
+    @Override
+    public final void mo11571dispatch(CoroutineContext coroutineContext, Runnable runnable) {
         enqueue(runnable);
     }
 
@@ -347,8 +340,7 @@ public abstract class EventLoopImplBase extends EventLoopImplPlatform implements
         return delayedTask.scheduleTask(j, delayedTaskQueue, this);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void resetAll() {
+    protected final void resetAll() {
         _queue$volatile$FU.set(this, null);
         _delayed$volatile$FU.set(this, null);
     }
@@ -366,9 +358,7 @@ public abstract class EventLoopImplBase extends EventLoopImplPlatform implements
         }
     }
 
-    /* compiled from: EventLoop.common.kt */
     @Metadata(d1 = {"\u0000Z\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u000f\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\b\n\u0002\b\u0007\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\b \u0018\u00002\u00060\u0001j\u0002`\u00022\b\u0012\u0004\u0012\u00020\u00000\u00032\u00020\u00042\u00020\u00052\u00060\u0006j\u0002`\u0007B\u000f\u0012\u0006\u0010\b\u001a\u00020\t¢\u0006\u0004\b\n\u0010\u000bJ\u0011\u0010\u001a\u001a\u00020\u00152\u0006\u0010\u001b\u001a\u00020\u0000H\u0096\u0002J\u000e\u0010\u001c\u001a\u00020\u001d2\u0006\u0010\u001e\u001a\u00020\tJ\u001e\u0010\u001f\u001a\u00020\u00152\u0006\u0010\u001e\u001a\u00020\t2\u0006\u0010 \u001a\u00020!2\u0006\u0010\"\u001a\u00020#J\u0006\u0010$\u001a\u00020%J\b\u0010&\u001a\u00020'H\u0016R\u0012\u0010\b\u001a\u00020\t8\u0006@\u0006X\u0087\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\f\u001a\u0004\u0018\u00010\u0006X\u0082\u000e¢\u0006\u0002\n\u0000R0\u0010\u000f\u001a\b\u0012\u0002\b\u0003\u0018\u00010\u000e2\f\u0010\r\u001a\b\u0012\u0002\b\u0003\u0018\u00010\u000e8V@VX\u0096\u000e¢\u0006\f\u001a\u0004\b\u0010\u0010\u0011\"\u0004\b\u0012\u0010\u0013R\u001a\u0010\u0014\u001a\u00020\u0015X\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0016\u0010\u0017\"\u0004\b\u0018\u0010\u0019¨\u0006("}, d2 = {"Lkotlinx/coroutines/EventLoopImplBase$DelayedTask;", "Ljava/lang/Runnable;", "Lkotlinx/coroutines/Runnable;", "", "Lkotlinx/coroutines/DisposableHandle;", "Lkotlinx/coroutines/internal/ThreadSafeHeapNode;", "", "Lkotlinx/coroutines/internal/SynchronizedObject;", "nanoTime", "", "<init>", "(J)V", "_heap", "value", "Lkotlinx/coroutines/internal/ThreadSafeHeap;", "heap", "getHeap", "()Lkotlinx/coroutines/internal/ThreadSafeHeap;", "setHeap", "(Lkotlinx/coroutines/internal/ThreadSafeHeap;)V", FirebaseAnalytics.Param.INDEX, "", "getIndex", "()I", "setIndex", "(I)V", "compareTo", "other", "timeToExecute", "", "now", "scheduleTask", "delayed", "Lkotlinx/coroutines/EventLoopImplBase$DelayedTaskQueue;", "eventLoop", "Lkotlinx/coroutines/EventLoopImplBase;", "dispose", "", "toString", "", "kotlinx-coroutines-core"}, k = 1, mv = {2, 2, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static abstract class DelayedTask implements Runnable, Comparable<DelayedTask>, DisposableHandle, ThreadSafeHeapNode {
         private volatile Object _heap;
         private int index = -1;
@@ -378,7 +368,7 @@ public abstract class EventLoopImplBase extends EventLoopImplPlatform implements
             this.nanoTime = j;
         }
 
-        @Override // kotlinx.coroutines.internal.ThreadSafeHeapNode
+        @Override
         public ThreadSafeHeap<?> getHeap() {
             Object obj = this._heap;
             if (obj instanceof ThreadSafeHeap) {
@@ -387,7 +377,7 @@ public abstract class EventLoopImplBase extends EventLoopImplPlatform implements
             return null;
         }
 
-        @Override // kotlinx.coroutines.internal.ThreadSafeHeapNode
+        @Override
         public void setHeap(ThreadSafeHeap<?> threadSafeHeap) {
             Symbol symbol;
             Object obj = this._heap;
@@ -398,17 +388,17 @@ public abstract class EventLoopImplBase extends EventLoopImplPlatform implements
             this._heap = threadSafeHeap;
         }
 
-        @Override // kotlinx.coroutines.internal.ThreadSafeHeapNode
+        @Override
         public int getIndex() {
             return this.index;
         }
 
-        @Override // kotlinx.coroutines.internal.ThreadSafeHeapNode
+        @Override
         public void setIndex(int i) {
             this.index = i;
         }
 
-        @Override // java.lang.Comparable
+        @Override
         public int compareTo(DelayedTask delayedTask) {
             int i = ((this.nanoTime - delayedTask.nanoTime) > 0L ? 1 : ((this.nanoTime - delayedTask.nanoTime) == 0L ? 0 : -1));
             if (i > 0) {
@@ -460,7 +450,7 @@ public abstract class EventLoopImplBase extends EventLoopImplPlatform implements
             }
         }
 
-        @Override // kotlinx.coroutines.DisposableHandle
+        @Override
         public final void dispose() {
             Symbol symbol;
             Symbol symbol2;
@@ -481,32 +471,27 @@ public abstract class EventLoopImplBase extends EventLoopImplPlatform implements
         }
     }
 
-    /* compiled from: EventLoop.common.kt */
     @Metadata(d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\b\u0004\n\u0002\u0010\u000e\n\u0000\b\u0082\u0004\u0018\u00002\u00020\u0001B\u001d\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\f\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005¢\u0006\u0004\b\u0007\u0010\bJ\b\u0010\t\u001a\u00020\u0006H\u0016J\b\u0010\n\u001a\u00020\u000bH\u0016R\u0014\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\f"}, d2 = {"Lkotlinx/coroutines/EventLoopImplBase$DelayedResumeTask;", "Lkotlinx/coroutines/EventLoopImplBase$DelayedTask;", "nanoTime", "", "cont", "Lkotlinx/coroutines/CancellableContinuation;", "", "<init>", "(Lkotlinx/coroutines/EventLoopImplBase;JLkotlinx/coroutines/CancellableContinuation;)V", "run", "toString", "", "kotlinx-coroutines-core"}, k = 1, mv = {2, 2, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     private final class DelayedResumeTask extends DelayedTask {
         private final CancellableContinuation<Unit> cont;
 
-        /* JADX WARN: Multi-variable type inference failed */
         public DelayedResumeTask(long j, CancellableContinuation<? super Unit> cancellableContinuation) {
             super(j);
             this.cont = cancellableContinuation;
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             this.cont.resumeUndispatched(EventLoopImplBase.this, Unit.INSTANCE);
         }
 
-        @Override // kotlinx.coroutines.EventLoopImplBase.DelayedTask
+        @Override
         public String toString() {
             return super.toString() + this.cont;
         }
     }
 
-    /* compiled from: EventLoop.common.kt */
     @Metadata(d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0002\u0018\u00002\u00020\u0001B\u001b\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\n\u0010\u0004\u001a\u00060\u0005j\u0002`\u0006¢\u0006\u0004\b\u0007\u0010\bJ\b\u0010\n\u001a\u00020\u000bH\u0016J\b\u0010\f\u001a\u00020\rH\u0016R\u0014\u0010\u0004\u001a\u00060\u0005j\u0002`\u0006X\u0082\u0004¢\u0006\u0004\n\u0002\u0010\t¨\u0006\u000e"}, d2 = {"Lkotlinx/coroutines/EventLoopImplBase$DelayedRunnableTask;", "Lkotlinx/coroutines/EventLoopImplBase$DelayedTask;", "nanoTime", "", "block", "Ljava/lang/Runnable;", "Lkotlinx/coroutines/Runnable;", "<init>", "(JLjava/lang/Runnable;)V", "Ljava/lang/Runnable;", "run", "", "toString", "", "kotlinx-coroutines-core"}, k = 1, mv = {2, 2, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     private static final class DelayedRunnableTask extends DelayedTask {
         private final Runnable block;
 
@@ -515,20 +500,18 @@ public abstract class EventLoopImplBase extends EventLoopImplPlatform implements
             this.block = runnable;
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             this.block.run();
         }
 
-        @Override // kotlinx.coroutines.EventLoopImplBase.DelayedTask
+        @Override
         public String toString() {
             return super.toString() + this.block;
         }
     }
 
-    /* compiled from: EventLoop.common.kt */
     @Metadata(d1 = {"\u0000\u0016\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\u0003\b\u0000\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001B\u000f\u0012\u0006\u0010\u0003\u001a\u00020\u0004¢\u0006\u0004\b\u0005\u0010\u0006R\u0012\u0010\u0003\u001a\u00020\u00048\u0006@\u0006X\u0087\u000e¢\u0006\u0002\n\u0000¨\u0006\u0007"}, d2 = {"Lkotlinx/coroutines/EventLoopImplBase$DelayedTaskQueue;", "Lkotlinx/coroutines/internal/ThreadSafeHeap;", "Lkotlinx/coroutines/EventLoopImplBase$DelayedTask;", "timeNow", "", "<init>", "(J)V", "kotlinx-coroutines-core"}, k = 1, mv = {2, 2, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class DelayedTaskQueue extends ThreadSafeHeap<DelayedTask> {
         public long timeNow;
 

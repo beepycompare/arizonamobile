@@ -26,115 +26,97 @@ import java.time.YearMonth;
 import java.time.ZoneId;
 import java.time.ZoneOffset;
 import java.time.ZonedDateTime;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes5.dex */
-public final class JavaTimeTypeAdapters implements TypeAdapters.FactorySupplier {
-    private static final TypeAdapter<Duration> DURATION = new TypeAdapters.IntegerFieldsTypeAdapter<Duration>("seconds", "nanos") { // from class: com.google.gson.internal.bind.JavaTimeTypeAdapters.1
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.gson.internal.bind.TypeAdapters.IntegerFieldsTypeAdapter
+final class JavaTimeTypeAdapters implements TypeAdapters.FactorySupplier {
+    private static final TypeAdapter<Duration> DURATION = new TypeAdapters.IntegerFieldsTypeAdapter<Duration>("seconds", "nanos") {
+        @Override
         public Duration create(long[] jArr) {
             return Duration.ofSeconds(jArr[0], jArr[1]);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.gson.internal.bind.TypeAdapters.IntegerFieldsTypeAdapter
+        @Override
         public long[] integerValues(Duration duration) {
             return new long[]{duration.getSeconds(), duration.getNano()};
         }
     };
-    private static final TypeAdapter<Instant> INSTANT = new TypeAdapters.IntegerFieldsTypeAdapter<Instant>("seconds", "nanos") { // from class: com.google.gson.internal.bind.JavaTimeTypeAdapters.2
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.gson.internal.bind.TypeAdapters.IntegerFieldsTypeAdapter
+    private static final TypeAdapter<Instant> INSTANT = new TypeAdapters.IntegerFieldsTypeAdapter<Instant>("seconds", "nanos") {
+        @Override
         public Instant create(long[] jArr) {
             return Instant.ofEpochSecond(jArr[0], jArr[1]);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.gson.internal.bind.TypeAdapters.IntegerFieldsTypeAdapter
+        @Override
         public long[] integerValues(Instant instant) {
             return new long[]{instant.getEpochSecond(), instant.getNano()};
         }
     };
-    private static final TypeAdapter<LocalDate> LOCAL_DATE = new TypeAdapters.IntegerFieldsTypeAdapter<LocalDate>("year", "month", "day") { // from class: com.google.gson.internal.bind.JavaTimeTypeAdapters.3
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.gson.internal.bind.TypeAdapters.IntegerFieldsTypeAdapter
+    private static final TypeAdapter<LocalDate> LOCAL_DATE = new TypeAdapters.IntegerFieldsTypeAdapter<LocalDate>("year", "month", "day") {
+        @Override
         public LocalDate create(long[] jArr) {
             return LocalDate.of(Math.toIntExact(jArr[0]), Math.toIntExact(jArr[1]), Math.toIntExact(jArr[2]));
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.gson.internal.bind.TypeAdapters.IntegerFieldsTypeAdapter
+        @Override
         public long[] integerValues(LocalDate localDate) {
             return new long[]{localDate.getYear(), localDate.getMonthValue(), localDate.getDayOfMonth()};
         }
     };
-    public static final TypeAdapter<LocalTime> LOCAL_TIME = new TypeAdapters.IntegerFieldsTypeAdapter<LocalTime>("hour", "minute", "second", "nano") { // from class: com.google.gson.internal.bind.JavaTimeTypeAdapters.4
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.gson.internal.bind.TypeAdapters.IntegerFieldsTypeAdapter
+    public static final TypeAdapter<LocalTime> LOCAL_TIME = new TypeAdapters.IntegerFieldsTypeAdapter<LocalTime>("hour", "minute", "second", "nano") {
+        @Override
         public LocalTime create(long[] jArr) {
             return LocalTime.of(Math.toIntExact(jArr[0]), Math.toIntExact(jArr[1]), Math.toIntExact(jArr[2]), Math.toIntExact(jArr[3]));
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.gson.internal.bind.TypeAdapters.IntegerFieldsTypeAdapter
+        @Override
         public long[] integerValues(LocalTime localTime) {
             return new long[]{localTime.getHour(), localTime.getMinute(), localTime.getSecond(), localTime.getNano()};
         }
     };
-    private static final TypeAdapter<MonthDay> MONTH_DAY = new TypeAdapters.IntegerFieldsTypeAdapter<MonthDay>("month", "day") { // from class: com.google.gson.internal.bind.JavaTimeTypeAdapters.6
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.gson.internal.bind.TypeAdapters.IntegerFieldsTypeAdapter
+    private static final TypeAdapter<MonthDay> MONTH_DAY = new TypeAdapters.IntegerFieldsTypeAdapter<MonthDay>("month", "day") {
+        @Override
         public MonthDay create(long[] jArr) {
             return MonthDay.of(Math.toIntExact(jArr[0]), Math.toIntExact(jArr[1]));
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.gson.internal.bind.TypeAdapters.IntegerFieldsTypeAdapter
+        @Override
         public long[] integerValues(MonthDay monthDay) {
             return new long[]{monthDay.getMonthValue(), monthDay.getDayOfMonth()};
         }
     };
-    private static final TypeAdapter<Period> PERIOD = new TypeAdapters.IntegerFieldsTypeAdapter<Period>("years", "months", "days") { // from class: com.google.gson.internal.bind.JavaTimeTypeAdapters.9
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.gson.internal.bind.TypeAdapters.IntegerFieldsTypeAdapter
+    private static final TypeAdapter<Period> PERIOD = new TypeAdapters.IntegerFieldsTypeAdapter<Period>("years", "months", "days") {
+        @Override
         public Period create(long[] jArr) {
             return Period.of(Math.toIntExact(jArr[0]), Math.toIntExact(jArr[1]), Math.toIntExact(jArr[2]));
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.gson.internal.bind.TypeAdapters.IntegerFieldsTypeAdapter
+        @Override
         public long[] integerValues(Period period) {
             return new long[]{period.getYears(), period.getMonths(), period.getDays()};
         }
     };
-    private static final TypeAdapter<Year> YEAR = new TypeAdapters.IntegerFieldsTypeAdapter<Year>("year") { // from class: com.google.gson.internal.bind.JavaTimeTypeAdapters.10
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.gson.internal.bind.TypeAdapters.IntegerFieldsTypeAdapter
+    private static final TypeAdapter<Year> YEAR = new TypeAdapters.IntegerFieldsTypeAdapter<Year>("year") {
+        @Override
         public Year create(long[] jArr) {
             return Year.of(Math.toIntExact(jArr[0]));
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.gson.internal.bind.TypeAdapters.IntegerFieldsTypeAdapter
+        @Override
         public long[] integerValues(Year year) {
             return new long[]{year.getValue()};
         }
     };
-    private static final TypeAdapter<YearMonth> YEAR_MONTH = new TypeAdapters.IntegerFieldsTypeAdapter<YearMonth>("year", "month") { // from class: com.google.gson.internal.bind.JavaTimeTypeAdapters.11
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.gson.internal.bind.TypeAdapters.IntegerFieldsTypeAdapter
+    private static final TypeAdapter<YearMonth> YEAR_MONTH = new TypeAdapters.IntegerFieldsTypeAdapter<YearMonth>("year", "month") {
+        @Override
         public YearMonth create(long[] jArr) {
             return YearMonth.of(Math.toIntExact(jArr[0]), Math.toIntExact(jArr[1]));
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.gson.internal.bind.TypeAdapters.IntegerFieldsTypeAdapter
+        @Override
         public long[] integerValues(YearMonth yearMonth) {
             return new long[]{yearMonth.getYear(), yearMonth.getMonthValue()};
         }
     };
-    private static final TypeAdapter<ZoneId> ZONE_ID = new TypeAdapter<ZoneId>() { // from class: com.google.gson.internal.bind.JavaTimeTypeAdapters.12
-        @Override // com.google.gson.TypeAdapter
+    private static final TypeAdapter<ZoneId> ZONE_ID = new TypeAdapter<ZoneId>() {
+        @Override
         public ZoneId read(JsonReader jsonReader) throws IOException {
             jsonReader.beginObject();
             String str = null;
@@ -160,7 +142,7 @@ public final class JavaTimeTypeAdapters implements TypeAdapters.FactorySupplier 
             throw new JsonSyntaxException("Missing id or totalSeconds field; at path " + jsonReader.getPreviousPath());
         }
 
-        @Override // com.google.gson.TypeAdapter
+        @Override
         public void write(JsonWriter jsonWriter, ZoneId zoneId) throws IOException {
             if (zoneId instanceof ZoneOffset) {
                 jsonWriter.beginObject();
@@ -175,8 +157,8 @@ public final class JavaTimeTypeAdapters implements TypeAdapters.FactorySupplier 
             jsonWriter.endObject();
         }
     }.nullSafe();
-    static final TypeAdapterFactory JAVA_TIME_FACTORY = new TypeAdapterFactory() { // from class: com.google.gson.internal.bind.JavaTimeTypeAdapters.14
-        @Override // com.google.gson.TypeAdapterFactory
+    static final TypeAdapterFactory JAVA_TIME_FACTORY = new TypeAdapterFactory() {
+        @Override
         public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> typeToken) {
             Class<? super T> rawType = typeToken.getRawType();
             if (rawType.getName().startsWith("java.time.")) {
@@ -228,17 +210,16 @@ public final class JavaTimeTypeAdapters implements TypeAdapters.FactorySupplier 
     JavaTimeTypeAdapters() {
     }
 
-    @Override // com.google.gson.internal.bind.TypeAdapters.FactorySupplier
+    @Override
     public TypeAdapterFactory get() {
         return JAVA_TIME_FACTORY;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static TypeAdapter<LocalDateTime> localDateTime(Gson gson) {
         final TypeAdapter adapter = gson.getAdapter(LocalDate.class);
         final TypeAdapter adapter2 = gson.getAdapter(LocalTime.class);
-        return new TypeAdapter<LocalDateTime>() { // from class: com.google.gson.internal.bind.JavaTimeTypeAdapters.5
-            @Override // com.google.gson.TypeAdapter
+        return new TypeAdapter<LocalDateTime>() {
+            @Override
             public LocalDateTime read(JsonReader jsonReader) throws IOException {
                 jsonReader.beginObject();
                 LocalDate localDate = null;
@@ -258,7 +239,7 @@ public final class JavaTimeTypeAdapters implements TypeAdapters.FactorySupplier 
                 return LocalDateTime.of((LocalDate) JavaTimeTypeAdapters.requireNonNullField(localDate, "date", jsonReader), (LocalTime) JavaTimeTypeAdapters.requireNonNullField(localTime, "time", jsonReader));
             }
 
-            @Override // com.google.gson.TypeAdapter
+            @Override
             public void write(JsonWriter jsonWriter, LocalDateTime localDateTime) throws IOException {
                 jsonWriter.beginObject();
                 jsonWriter.name("date");
@@ -270,12 +251,11 @@ public final class JavaTimeTypeAdapters implements TypeAdapters.FactorySupplier 
         }.nullSafe();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static TypeAdapter<OffsetDateTime> offsetDateTime(Gson gson) {
         final TypeAdapter<LocalDateTime> localDateTime = localDateTime(gson);
         final TypeAdapter adapter = gson.getAdapter(ZoneOffset.class);
-        return new TypeAdapter<OffsetDateTime>() { // from class: com.google.gson.internal.bind.JavaTimeTypeAdapters.7
-            @Override // com.google.gson.TypeAdapter
+        return new TypeAdapter<OffsetDateTime>() {
+            @Override
             public OffsetDateTime read(JsonReader jsonReader) throws IOException {
                 jsonReader.beginObject();
                 LocalDateTime localDateTime2 = null;
@@ -295,7 +275,7 @@ public final class JavaTimeTypeAdapters implements TypeAdapters.FactorySupplier 
                 return OffsetDateTime.of((LocalDateTime) JavaTimeTypeAdapters.requireNonNullField(localDateTime2, "dateTime", jsonReader), (ZoneOffset) JavaTimeTypeAdapters.requireNonNullField(zoneOffset, TypedValues.CycleType.S_WAVE_OFFSET, jsonReader));
             }
 
-            @Override // com.google.gson.TypeAdapter
+            @Override
             public void write(JsonWriter jsonWriter, OffsetDateTime offsetDateTime) throws IOException {
                 jsonWriter.beginObject();
                 jsonWriter.name("dateTime");
@@ -307,12 +287,11 @@ public final class JavaTimeTypeAdapters implements TypeAdapters.FactorySupplier 
         }.nullSafe();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static TypeAdapter<OffsetTime> offsetTime(Gson gson) {
         final TypeAdapter adapter = gson.getAdapter(LocalTime.class);
         final TypeAdapter adapter2 = gson.getAdapter(ZoneOffset.class);
-        return new TypeAdapter<OffsetTime>() { // from class: com.google.gson.internal.bind.JavaTimeTypeAdapters.8
-            @Override // com.google.gson.TypeAdapter
+        return new TypeAdapter<OffsetTime>() {
+            @Override
             public OffsetTime read(JsonReader jsonReader) throws IOException {
                 jsonReader.beginObject();
                 LocalTime localTime = null;
@@ -332,7 +311,7 @@ public final class JavaTimeTypeAdapters implements TypeAdapters.FactorySupplier 
                 return OffsetTime.of((LocalTime) JavaTimeTypeAdapters.requireNonNullField(localTime, "time", jsonReader), (ZoneOffset) JavaTimeTypeAdapters.requireNonNullField(zoneOffset, TypedValues.CycleType.S_WAVE_OFFSET, jsonReader));
             }
 
-            @Override // com.google.gson.TypeAdapter
+            @Override
             public void write(JsonWriter jsonWriter, OffsetTime offsetTime) throws IOException {
                 jsonWriter.beginObject();
                 jsonWriter.name("time");
@@ -344,13 +323,12 @@ public final class JavaTimeTypeAdapters implements TypeAdapters.FactorySupplier 
         }.nullSafe();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static TypeAdapter<ZonedDateTime> zonedDateTime(Gson gson) {
         final TypeAdapter<LocalDateTime> localDateTime = localDateTime(gson);
         final TypeAdapter adapter = gson.getAdapter(ZoneOffset.class);
         final TypeAdapter adapter2 = gson.getAdapter(ZoneId.class);
-        return new TypeAdapter<ZonedDateTime>() { // from class: com.google.gson.internal.bind.JavaTimeTypeAdapters.13
-            @Override // com.google.gson.TypeAdapter
+        return new TypeAdapter<ZonedDateTime>() {
+            @Override
             public ZonedDateTime read(JsonReader jsonReader) throws IOException {
                 jsonReader.beginObject();
                 LocalDateTime localDateTime2 = null;
@@ -399,7 +377,7 @@ public final class JavaTimeTypeAdapters implements TypeAdapters.FactorySupplier 
                 return ZonedDateTime.ofInstant((LocalDateTime) JavaTimeTypeAdapters.requireNonNullField(localDateTime2, "dateTime", jsonReader), (ZoneOffset) JavaTimeTypeAdapters.requireNonNullField(zoneOffset, TypedValues.CycleType.S_WAVE_OFFSET, jsonReader), (ZoneId) JavaTimeTypeAdapters.requireNonNullField(zoneId, "zone", jsonReader));
             }
 
-            @Override // com.google.gson.TypeAdapter
+            @Override
             public void write(JsonWriter jsonWriter, ZonedDateTime zonedDateTime) throws IOException {
                 if (zonedDateTime == null) {
                     jsonWriter.nullValue();
@@ -417,7 +395,6 @@ public final class JavaTimeTypeAdapters implements TypeAdapters.FactorySupplier 
         }.nullSafe();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static <T> T requireNonNullField(T t, String str, JsonReader jsonReader) {
         if (t != null) {
             return t;

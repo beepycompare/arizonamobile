@@ -1,14 +1,11 @@
 package io.appmetrica.analytics.impl;
-/* loaded from: classes5.dex */
 public enum Al {
     FOREGROUND(0),
     BACKGROUND(1);
-    
 
-    /* renamed from: a  reason: collision with root package name */
-    public final int f468a;
+    public final int f467a;
 
     Al(int i) {
-        this.f468a = i;
+        this.f467a = i;
     }
 }

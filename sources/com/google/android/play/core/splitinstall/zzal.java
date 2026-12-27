@@ -4,19 +4,14 @@ import android.os.RemoteException;
 import com.google.android.gms.tasks.TaskCompletionSource;
 import java.util.ArrayList;
 import java.util.Collection;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.play:feature-delivery@@2.1.0 */
-/* loaded from: classes4.dex */
-public final class zzal extends com.google.android.play.core.splitinstall.internal.zzv {
-    final /* synthetic */ Collection zza;
-    final /* synthetic */ Collection zzb;
-    final /* synthetic */ com.google.android.play.core.splitinstall.internal.zzn zzc;
-    final /* synthetic */ TaskCompletionSource zzd;
-    final /* synthetic */ zzbc zze;
+final class zzal extends com.google.android.play.core.splitinstall.internal.zzv {
+    final Collection zza;
+    final Collection zzb;
+    final com.google.android.play.core.splitinstall.internal.zzn zzc;
+    final TaskCompletionSource zzd;
+    final zzbc zze;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzal(zzbc zzbcVar, TaskCompletionSource taskCompletionSource, Collection collection, Collection collection2, com.google.android.play.core.splitinstall.internal.zzn zznVar, TaskCompletionSource taskCompletionSource2) {
+    zzal(zzbc zzbcVar, TaskCompletionSource taskCompletionSource, Collection collection, Collection collection2, com.google.android.play.core.splitinstall.internal.zzn zznVar, TaskCompletionSource taskCompletionSource2) {
         super(taskCompletionSource);
         this.zze = zzbcVar;
         this.zza = collection;
@@ -25,8 +20,7 @@ public final class zzal extends com.google.android.play.core.splitinstall.intern
         this.zzd = taskCompletionSource2;
     }
 
-    /* JADX WARN: Type inference failed for: r1v7, types: [com.google.android.play.core.splitinstall.internal.zzbo, android.os.IInterface] */
-    @Override // com.google.android.play.core.splitinstall.internal.zzv
+    @Override
     protected final void zzc() {
         com.google.android.play.core.splitinstall.internal.zzu zzuVar;
         String str;

@@ -2,7 +2,6 @@ package com.google.firebase.encoders.proto;
 
 import com.google.firebase.encoders.proto.Protobuf;
 import java.lang.annotation.Annotation;
-/* loaded from: classes4.dex */
 public final class AtProtobuf {
     private Protobuf.IntEncoding intEncoding = Protobuf.IntEncoding.DEFAULT;
     private int tag;
@@ -25,7 +24,6 @@ public final class AtProtobuf {
         return new ProtobufImpl(this.tag, this.intEncoding);
     }
 
-    /* loaded from: classes4.dex */
     private static final class ProtobufImpl implements Protobuf {
         private final Protobuf.IntEncoding intEncoding;
         private final int tag;
@@ -35,22 +33,22 @@ public final class AtProtobuf {
             this.intEncoding = intEncoding;
         }
 
-        @Override // java.lang.annotation.Annotation
+        @Override
         public Class<? extends Annotation> annotationType() {
             return Protobuf.class;
         }
 
-        @Override // com.google.firebase.encoders.proto.Protobuf
+        @Override
         public int tag() {
             return this.tag;
         }
 
-        @Override // com.google.firebase.encoders.proto.Protobuf
+        @Override
         public Protobuf.IntEncoding intEncoding() {
             return this.intEncoding;
         }
 
-        @Override // java.lang.annotation.Annotation
+        @Override
         public boolean equals(Object obj) {
             if (this == obj) {
                 return true;
@@ -62,12 +60,12 @@ public final class AtProtobuf {
             return false;
         }
 
-        @Override // java.lang.annotation.Annotation
+        @Override
         public int hashCode() {
             return (14552422 ^ this.tag) + (this.intEncoding.hashCode() ^ 2041407134);
         }
 
-        @Override // java.lang.annotation.Annotation
+        @Override
         public String toString() {
             StringBuilder sb = new StringBuilder("@com.google.firebase.encoders.proto.Protobuf(tag=");
             sb.append(this.tag);

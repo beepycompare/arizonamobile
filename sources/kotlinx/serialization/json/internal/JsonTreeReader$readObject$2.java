@@ -4,12 +4,9 @@ import kotlin.Metadata;
 import kotlin.coroutines.Continuation;
 import kotlin.coroutines.jvm.internal.ContinuationImpl;
 import kotlin.coroutines.jvm.internal.DebugMetadata;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: JsonTreeReader.kt */
 @Metadata(k = 3, mv = {2, 3, 0}, xi = 48)
 @DebugMetadata(c = "kotlinx.serialization.json.internal.JsonTreeReader", f = "JsonTreeReader.kt", i = {0, 0, 0, 0, 0, 0, 0}, l = {22}, m = "readObject", n = {"$this$readObject", "this_$iv", "result$iv", "key$iv", "$i$f$readObjectImpl", "lastToken$iv", "$i$a$-readObjectImpl-JsonTreeReader$readObject$3"}, nl = {127}, s = {"L$0", "L$1", "L$2", "L$3", "I$0", "B$0", "I$1"}, v = 2)
-/* loaded from: classes6.dex */
-public final class JsonTreeReader$readObject$2 extends ContinuationImpl {
+final class JsonTreeReader$readObject$2 extends ContinuationImpl {
     byte B$0;
     int I$0;
     int I$1;
@@ -18,17 +15,15 @@ public final class JsonTreeReader$readObject$2 extends ContinuationImpl {
     Object L$2;
     Object L$3;
     int label;
-    /* synthetic */ Object result;
-    final /* synthetic */ JsonTreeReader this$0;
+    Object result;
+    final JsonTreeReader this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public JsonTreeReader$readObject$2(JsonTreeReader jsonTreeReader, Continuation<? super JsonTreeReader$readObject$2> continuation) {
+    JsonTreeReader$readObject$2(JsonTreeReader jsonTreeReader, Continuation<? super JsonTreeReader$readObject$2> continuation) {
         super(continuation);
         this.this$0 = jsonTreeReader;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         Object readObject;
         this.result = obj;

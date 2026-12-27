@@ -8,27 +8,23 @@ import java.lang.Enum;
 import java.util.Collection;
 import java.util.EnumSet;
 import javax.annotation.CheckForNull;
-/* JADX INFO: Access modifiers changed from: package-private */
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
-public final class ImmutableEnumSet<E extends Enum<E>> extends ImmutableSet<E> {
+final class ImmutableEnumSet<E extends Enum<E>> extends ImmutableSet<E> {
     private final transient EnumSet<E> delegate;
     @LazyInit
     private transient int hashCode;
 
-    @Override // com.google.common.collect.ImmutableSet
+    @Override
     boolean isHashCodeFast() {
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.ImmutableCollection
-    public boolean isPartialView() {
+    @Override
+    boolean isPartialView() {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <E extends Enum<E>> ImmutableSet<E> asImmutable(EnumSet<E> set) {
+    static <E extends Enum<E>> ImmutableSet<E> asImmutable(EnumSet<E> set) {
         int size = set.size();
         if (size != 0) {
             if (size == 1) {
@@ -43,22 +39,22 @@ public final class ImmutableEnumSet<E extends Enum<E>> extends ImmutableSet<E> {
         this.delegate = delegate;
     }
 
-    @Override // com.google.common.collect.ImmutableSet, com.google.common.collect.ImmutableCollection, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set, java.util.NavigableSet, com.google.common.collect.SortedIterable
+    @Override
     public UnmodifiableIterator<E> iterator() {
         return Iterators.unmodifiableIterator(this.delegate.iterator());
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override
     public int size() {
         return this.delegate.size();
     }
 
-    @Override // com.google.common.collect.ImmutableCollection, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override
     public boolean contains(@CheckForNull Object object) {
         return this.delegate.contains(object);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override
     public boolean containsAll(Collection<?> collection) {
         if (collection instanceof ImmutableEnumSet) {
             collection = ((ImmutableEnumSet) collection).delegate;
@@ -66,12 +62,12 @@ public final class ImmutableEnumSet<E extends Enum<E>> extends ImmutableSet<E> {
         return this.delegate.containsAll(collection);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override
     public boolean isEmpty() {
         return this.delegate.isEmpty();
     }
 
-    @Override // com.google.common.collect.ImmutableSet, java.util.Collection, java.util.Set
+    @Override
     public boolean equals(@CheckForNull Object object) {
         if (object == this) {
             return true;
@@ -82,7 +78,7 @@ public final class ImmutableEnumSet<E extends Enum<E>> extends ImmutableSet<E> {
         return this.delegate.equals(object);
     }
 
-    @Override // com.google.common.collect.ImmutableSet, java.util.Collection, java.util.Set
+    @Override
     public int hashCode() {
         int i = this.hashCode;
         if (i == 0) {
@@ -93,14 +89,13 @@ public final class ImmutableEnumSet<E extends Enum<E>> extends ImmutableSet<E> {
         return i;
     }
 
-    @Override // java.util.AbstractCollection
+    @Override
     public String toString() {
         return this.delegate.toString();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.ImmutableSet, com.google.common.collect.ImmutableCollection
-    public Object writeReplace() {
+    @Override
+    Object writeReplace() {
         return new EnumSerializedForm(this.delegate);
     }
 
@@ -108,7 +103,6 @@ public final class ImmutableEnumSet<E extends Enum<E>> extends ImmutableSet<E> {
         throw new InvalidObjectException("Use SerializedForm");
     }
 
-    /* loaded from: classes4.dex */
     private static class EnumSerializedForm<E extends Enum<E>> implements Serializable {
         private static final long serialVersionUID = 0;
         final EnumSet<E> delegate;

@@ -7,23 +7,19 @@ import kotlin.Metadata;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.markers.KMappedMarker;
-/* JADX INFO: Add missing generic type declarations: [E] */
-/* compiled from: Sequences.kt */
 @Metadata(d1 = {"\u0000\u001d\n\u0000\n\u0002\u0010(\n\u0002\b\b\n\u0002\u0010\b\n\u0002\b\u0007\n\u0002\u0010\u000b\n\u0002\b\u0002*\u0001\u0000\b\n\u0018\u00002\b\u0012\u0004\u0012\u00028\u00000\u0001J\u000f\u0010\u000f\u001a\u00028\u0000H\u0096\u0082\u0004¢\u0006\u0002\u0010\u0010J\n\u0010\u0011\u001a\u00020\u0012H\u0096\u0082\u0004J\n\u0010\u0013\u001a\u00020\u0012H\u0082\u0080\u0004R\u001b\u0010\u0002\u001a\b\u0012\u0004\u0012\u00028\u00010\u0001X\u0086\u0084\b¢\u0006\b\n\u0000\u001a\u0004\b\u0003\u0010\u0004R#\u0010\u0005\u001a\n\u0012\u0004\u0012\u00028\u0000\u0018\u00010\u0001X\u0086\u008e\b¢\u0006\u000e\n\u0000\u001a\u0004\b\u0006\u0010\u0004\"\u0004\b\u0007\u0010\bR\u001b\u0010\t\u001a\u00020\nX\u0086\u008e\b¢\u0006\u000e\n\u0000\u001a\u0004\b\u000b\u0010\f\"\u0004\b\r\u0010\u000e¨\u0006\u0014"}, d2 = {"kotlin/sequences/FlatteningSequence$iterator$1", "", "iterator", "getIterator", "()Ljava/util/Iterator;", "itemIterator", "getItemIterator", "setItemIterator", "(Ljava/util/Iterator;)V", RemoteConfigConstants.ResponseFieldKey.STATE, "", "getState", "()I", "setState", "(I)V", "next", "()Ljava/lang/Object;", "hasNext", "", "ensureItemIterator", "kotlin-stdlib"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class FlatteningSequence$iterator$1<E> implements Iterator<E>, KMappedMarker {
     private Iterator<? extends E> itemIterator;
     private final Iterator<T> iterator;
     private int state;
-    final /* synthetic */ FlatteningSequence<T, R, E> this$0;
+    final FlatteningSequence<T, R, E> this$0;
 
-    @Override // java.util.Iterator
+    @Override
     public void remove() {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public FlatteningSequence$iterator$1(FlatteningSequence<T, R, E> flatteningSequence) {
+    FlatteningSequence$iterator$1(FlatteningSequence<T, R, E> flatteningSequence) {
         Sequence sequence;
         this.this$0 = flatteningSequence;
         sequence = ((FlatteningSequence) flatteningSequence).sequence;
@@ -50,7 +46,7 @@ public final class FlatteningSequence$iterator$1<E> implements Iterator<E>, KMap
         this.state = i;
     }
 
-    @Override // java.util.Iterator
+    @Override
     public E next() {
         int i = this.state;
         if (i == 2) {
@@ -65,7 +61,7 @@ public final class FlatteningSequence$iterator$1<E> implements Iterator<E>, KMap
         return it.next();
     }
 
-    @Override // java.util.Iterator
+    @Override
     public boolean hasNext() {
         int i = this.state;
         if (i == 1) {

@@ -2,7 +2,6 @@ package androidx.constraintlayout.core;
 
 import androidx.constraintlayout.core.ArrayRow;
 import java.util.Arrays;
-/* loaded from: classes2.dex */
 public class ArrayLinkedVariables implements ArrayRow.ArrayRowVariables {
     private static final boolean DEBUG = false;
     static final int NONE = -1;
@@ -19,13 +18,12 @@ public class ArrayLinkedVariables implements ArrayRow.ArrayRowVariables {
     private int mLast = -1;
     private boolean mDidFillOnce = false;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ArrayLinkedVariables(ArrayRow arrayRow, Cache cache) {
+    ArrayLinkedVariables(ArrayRow arrayRow, Cache cache) {
         this.mRow = arrayRow;
         this.mCache = cache;
     }
 
-    @Override // androidx.constraintlayout.core.ArrayRow.ArrayRowVariables
+    @Override
     public final void put(SolverVariable solverVariable, float f) {
         if (f == 0.0f) {
             remove(solverVariable, true);
@@ -127,7 +125,7 @@ public class ArrayLinkedVariables implements ArrayRow.ArrayRowVariables {
         }
     }
 
-    @Override // androidx.constraintlayout.core.ArrayRow.ArrayRowVariables
+    @Override
     public void add(SolverVariable solverVariable, float f, boolean z) {
         float f2 = sEpsilon;
         if (f <= (-f2) || f >= f2) {
@@ -249,7 +247,7 @@ public class ArrayLinkedVariables implements ArrayRow.ArrayRowVariables {
         }
     }
 
-    @Override // androidx.constraintlayout.core.ArrayRow.ArrayRowVariables
+    @Override
     public float use(ArrayRow arrayRow, boolean z) {
         float f = get(arrayRow.mVariable);
         remove(arrayRow.mVariable, z);
@@ -262,7 +260,7 @@ public class ArrayLinkedVariables implements ArrayRow.ArrayRowVariables {
         return f;
     }
 
-    @Override // androidx.constraintlayout.core.ArrayRow.ArrayRowVariables
+    @Override
     public final float remove(SolverVariable solverVariable, boolean z) {
         if (this.mCandidate == solverVariable) {
             this.mCandidate = null;
@@ -300,7 +298,7 @@ public class ArrayLinkedVariables implements ArrayRow.ArrayRowVariables {
         return 0.0f;
     }
 
-    @Override // androidx.constraintlayout.core.ArrayRow.ArrayRowVariables
+    @Override
     public final void clear() {
         int i = this.mHead;
         for (int i2 = 0; i != -1 && i2 < this.mCurrentSize; i2++) {
@@ -316,7 +314,7 @@ public class ArrayLinkedVariables implements ArrayRow.ArrayRowVariables {
         this.mCurrentSize = 0;
     }
 
-    @Override // androidx.constraintlayout.core.ArrayRow.ArrayRowVariables
+    @Override
     public boolean contains(SolverVariable solverVariable) {
         int i = this.mHead;
         if (i == -1) {
@@ -331,7 +329,7 @@ public class ArrayLinkedVariables implements ArrayRow.ArrayRowVariables {
         return false;
     }
 
-    @Override // androidx.constraintlayout.core.ArrayRow.ArrayRowVariables
+    @Override
     public int indexOf(SolverVariable solverVariable) {
         int i = this.mHead;
         if (i == -1) {
@@ -357,7 +355,7 @@ public class ArrayLinkedVariables implements ArrayRow.ArrayRowVariables {
         return false;
     }
 
-    @Override // androidx.constraintlayout.core.ArrayRow.ArrayRowVariables
+    @Override
     public void invert() {
         int i = this.mHead;
         for (int i2 = 0; i != -1 && i2 < this.mCurrentSize; i2++) {
@@ -367,7 +365,7 @@ public class ArrayLinkedVariables implements ArrayRow.ArrayRowVariables {
         }
     }
 
-    @Override // androidx.constraintlayout.core.ArrayRow.ArrayRowVariables
+    @Override
     public void divideByAmount(float f) {
         int i = this.mHead;
         for (int i2 = 0; i != -1 && i2 < this.mCurrentSize; i2++) {
@@ -381,7 +379,7 @@ public class ArrayLinkedVariables implements ArrayRow.ArrayRowVariables {
         return this.mHead;
     }
 
-    @Override // androidx.constraintlayout.core.ArrayRow.ArrayRowVariables
+    @Override
     public int getCurrentSize() {
         return this.mCurrentSize;
     }
@@ -417,7 +415,7 @@ public class ArrayLinkedVariables implements ArrayRow.ArrayRowVariables {
         return solverVariable;
     }
 
-    @Override // androidx.constraintlayout.core.ArrayRow.ArrayRowVariables
+    @Override
     public SolverVariable getVariable(int i) {
         int i2 = this.mHead;
         for (int i3 = 0; i2 != -1 && i3 < this.mCurrentSize; i3++) {
@@ -429,7 +427,7 @@ public class ArrayLinkedVariables implements ArrayRow.ArrayRowVariables {
         return null;
     }
 
-    @Override // androidx.constraintlayout.core.ArrayRow.ArrayRowVariables
+    @Override
     public float getVariableValue(int i) {
         int i2 = this.mHead;
         for (int i3 = 0; i2 != -1 && i3 < this.mCurrentSize; i3++) {
@@ -441,7 +439,7 @@ public class ArrayLinkedVariables implements ArrayRow.ArrayRowVariables {
         return 0.0f;
     }
 
-    @Override // androidx.constraintlayout.core.ArrayRow.ArrayRowVariables
+    @Override
     public final float get(SolverVariable solverVariable) {
         int i = this.mHead;
         for (int i2 = 0; i != -1 && i2 < this.mCurrentSize; i2++) {
@@ -453,12 +451,12 @@ public class ArrayLinkedVariables implements ArrayRow.ArrayRowVariables {
         return 0.0f;
     }
 
-    @Override // androidx.constraintlayout.core.ArrayRow.ArrayRowVariables
+    @Override
     public int sizeInBytes() {
         return (this.mArrayIndices.length * 12) + 36;
     }
 
-    @Override // androidx.constraintlayout.core.ArrayRow.ArrayRowVariables
+    @Override
     public void display() {
         int i = this.mCurrentSize;
         System.out.print("{ ");

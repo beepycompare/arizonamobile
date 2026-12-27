@@ -11,9 +11,7 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.ranges.ClosedRange;
 import kotlin.ranges.IntRange;
 import kotlin.ranges.RangesKt;
-/* compiled from: PlaceholderPaddedListDiffHelper.kt */
 @Metadata(d1 = {"\u00000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\u001a8\u0010\u0000\u001a\u00020\u0001\"\b\b\u0000\u0010\u0002*\u00020\u0003*\b\u0012\u0004\u0012\u0002H\u00020\u00042\f\u0010\u0005\u001a\b\u0012\u0004\u0012\u0002H\u00020\u00042\f\u0010\u0006\u001a\b\u0012\u0004\u0012\u0002H\u00020\u0007H\u0000\u001a:\u0010\b\u001a\u00020\t\"\b\b\u0000\u0010\u0002*\u00020\u0003*\b\u0012\u0004\u0012\u0002H\u00020\u00042\u0006\u0010\n\u001a\u00020\u000b2\f\u0010\u0005\u001a\b\u0012\u0004\u0012\u0002H\u00020\u00042\u0006\u0010\f\u001a\u00020\u0001H\u0000\u001a,\u0010\r\u001a\u00020\u000e*\u0006\u0012\u0002\b\u00030\u00042\u0006\u0010\f\u001a\u00020\u00012\n\u0010\u0005\u001a\u0006\u0012\u0002\b\u00030\u00042\u0006\u0010\u000f\u001a\u00020\u000eH\u0000¨\u0006\u0010"}, d2 = {"computeDiff", "Landroidx/paging/PlaceholderPaddedDiffResult;", ExifInterface.GPS_DIRECTION_TRUE, "", "Landroidx/paging/PlaceholderPaddedList;", "newList", "diffCallback", "Landroidx/recyclerview/widget/DiffUtil$ItemCallback;", "dispatchDiff", "", "callback", "Landroidx/recyclerview/widget/ListUpdateCallback;", "diffResult", "transformAnchorIndex", "", "oldPosition", "paging-runtime"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class PlaceholderPaddedListDiffHelperKt {
     public static final <T> PlaceholderPaddedDiffResult computeDiff(final PlaceholderPaddedList<T> placeholderPaddedList, final PlaceholderPaddedList<T> newList, final DiffUtil.ItemCallback<T> diffCallback) {
         Intrinsics.checkNotNullParameter(placeholderPaddedList, "<this>");
@@ -22,8 +20,8 @@ public final class PlaceholderPaddedListDiffHelperKt {
         final int dataCount = placeholderPaddedList.getDataCount();
         final int dataCount2 = newList.getDataCount();
         boolean z = true;
-        DiffUtil.DiffResult calculateDiff = DiffUtil.calculateDiff(new DiffUtil.Callback() { // from class: androidx.paging.PlaceholderPaddedListDiffHelperKt$computeDiff$diffResult$1
-            @Override // androidx.recyclerview.widget.DiffUtil.Callback
+        DiffUtil.DiffResult calculateDiff = DiffUtil.calculateDiff(new DiffUtil.Callback() {
+            @Override
             public Object getChangePayload(int i, int i2) {
                 Object item = placeholderPaddedList.getItem(i);
                 Object item2 = newList.getItem(i2);
@@ -33,17 +31,17 @@ public final class PlaceholderPaddedListDiffHelperKt {
                 return diffCallback.getChangePayload(item, item2);
             }
 
-            @Override // androidx.recyclerview.widget.DiffUtil.Callback
+            @Override
             public int getOldListSize() {
                 return dataCount;
             }
 
-            @Override // androidx.recyclerview.widget.DiffUtil.Callback
+            @Override
             public int getNewListSize() {
                 return dataCount2;
             }
 
-            @Override // androidx.recyclerview.widget.DiffUtil.Callback
+            @Override
             public boolean areItemsTheSame(int i, int i2) {
                 Object item = placeholderPaddedList.getItem(i);
                 Object item2 = newList.getItem(i2);
@@ -53,7 +51,7 @@ public final class PlaceholderPaddedListDiffHelperKt {
                 return diffCallback.areItemsTheSame(item, item2);
             }
 
-            @Override // androidx.recyclerview.widget.DiffUtil.Callback
+            @Override
             public boolean areContentsTheSame(int i, int i2) {
                 Object item = placeholderPaddedList.getItem(i);
                 Object item2 = newList.getItem(i2);

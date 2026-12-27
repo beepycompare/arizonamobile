@@ -15,10 +15,8 @@ import java.util.List;
 import java.util.concurrent.Callable;
 import java.util.concurrent.Executor;
 import java.util.concurrent.ExecutorService;
-import kotlin.UByte$$ExternalSyntheticBackport0;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes2.dex */
-public class FontRequestWorker {
+import kotlin.UByte$$ExternalSyntheticBackportN;
+class FontRequestWorker {
     static final LruCache<String, Typeface> sTypefaceCache = new LruCache<>(16);
     private static final ExecutorService DEFAULT_EXECUTOR_SERVICE = RequestExecutor.createDefaultExecutor("fonts-androidx", 10, 10000);
     static final Object LOCK = new Object();
@@ -27,36 +25,33 @@ public class FontRequestWorker {
     private FontRequestWorker() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void resetTypefaceCache() {
+    static void resetTypefaceCache() {
         sTypefaceCache.evictAll();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static Typeface requestFontSync(final Context context, final FontRequest fontRequest, CallbackWrapper callbackWrapper, final int i, int i2) {
+    static Typeface requestFontSync(final Context context, final FontRequest fontRequest, CallbackWrapper callbackWrapper, final int i, int i2) {
         List m;
         List m2;
-        m = UByte$$ExternalSyntheticBackport0.m(new Object[]{fontRequest});
+        m = UByte$$ExternalSyntheticBackportN.m(new Object[]{fontRequest});
         final String createCacheId = createCacheId(m, i);
         Typeface typeface = sTypefaceCache.get(createCacheId);
         if (typeface != null) {
             callbackWrapper.onTypefaceResult(new TypefaceResult(typeface));
             return typeface;
         } else if (i2 == -1) {
-            m2 = UByte$$ExternalSyntheticBackport0.m(new Object[]{fontRequest});
+            m2 = UByte$$ExternalSyntheticBackportN.m(new Object[]{fontRequest});
             TypefaceResult fontSync = getFontSync(createCacheId, context, m2, i);
             callbackWrapper.onTypefaceResult(fontSync);
             return fontSync.mTypeface;
         } else {
             try {
-                TypefaceResult typefaceResult = (TypefaceResult) RequestExecutor.submit(DEFAULT_EXECUTOR_SERVICE, new Callable<TypefaceResult>() { // from class: androidx.core.provider.FontRequestWorker.1
-                    /* JADX WARN: Can't rename method to resolve collision */
-                    @Override // java.util.concurrent.Callable
+                TypefaceResult typefaceResult = (TypefaceResult) RequestExecutor.submit(DEFAULT_EXECUTOR_SERVICE, new Callable<TypefaceResult>() {
+                    @Override
                     public TypefaceResult call() {
                         List m3;
                         String str = createCacheId;
                         Context context2 = context;
-                        m3 = UByte$$ExternalSyntheticBackport0.m(new Object[]{fontRequest});
+                        m3 = UByte$$ExternalSyntheticBackportN.m(new Object[]{fontRequest});
                         return FontRequestWorker.getFontSync(str, context2, m3, i);
                     }
                 }, i2);
@@ -69,16 +64,15 @@ public class FontRequestWorker {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static Typeface requestFontAsync(final Context context, final List<FontRequest> list, final int i, Executor executor, final CallbackWrapper callbackWrapper) {
+    static Typeface requestFontAsync(final Context context, final List<FontRequest> list, final int i, Executor executor, final CallbackWrapper callbackWrapper) {
         final String createCacheId = createCacheId(list, i);
         Typeface typeface = sTypefaceCache.get(createCacheId);
         if (typeface != null) {
             callbackWrapper.onTypefaceResult(new TypefaceResult(typeface));
             return typeface;
         }
-        Consumer<TypefaceResult> consumer = new Consumer<TypefaceResult>() { // from class: androidx.core.provider.FontRequestWorker.2
-            @Override // androidx.core.util.Consumer
+        Consumer<TypefaceResult> consumer = new Consumer<TypefaceResult>() {
+            @Override
             public void accept(TypefaceResult typefaceResult) {
                 if (typefaceResult == null) {
                     typefaceResult = new TypefaceResult(-3);
@@ -96,9 +90,8 @@ public class FontRequestWorker {
             ArrayList<Consumer<TypefaceResult>> arrayList2 = new ArrayList<>();
             arrayList2.add(consumer);
             simpleArrayMap.put(createCacheId, arrayList2);
-            Callable<TypefaceResult> callable = new Callable<TypefaceResult>() { // from class: androidx.core.provider.FontRequestWorker.3
-                /* JADX WARN: Can't rename method to resolve collision */
-                @Override // java.util.concurrent.Callable
+            Callable<TypefaceResult> callable = new Callable<TypefaceResult>() {
+                @Override
                 public TypefaceResult call() {
                     try {
                         return FontRequestWorker.getFontSync(createCacheId, context, list, i);
@@ -110,8 +103,8 @@ public class FontRequestWorker {
             if (executor == null) {
                 executor = DEFAULT_EXECUTOR_SERVICE;
             }
-            RequestExecutor.execute(executor, callable, new Consumer<TypefaceResult>() { // from class: androidx.core.provider.FontRequestWorker.4
-                @Override // androidx.core.util.Consumer
+            RequestExecutor.execute(executor, callable, new Consumer<TypefaceResult>() {
+                @Override
                 public void accept(TypefaceResult typefaceResult) {
                     synchronized (FontRequestWorker.LOCK) {
                         ArrayList<Consumer<TypefaceResult>> arrayList3 = FontRequestWorker.PENDING_REPLIES.get(createCacheId);
@@ -187,9 +180,7 @@ public class FontRequestWorker {
         return i;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static final class TypefaceResult {
+    static final class TypefaceResult {
         final int mResult;
         final Typeface mTypeface;
 
@@ -203,8 +194,7 @@ public class FontRequestWorker {
             this.mResult = 0;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public boolean isSuccess() {
+        boolean isSuccess() {
             return this.mResult == 0;
         }
     }

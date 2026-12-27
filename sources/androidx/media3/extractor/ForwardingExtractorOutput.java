@@ -1,5 +1,4 @@
 package androidx.media3.extractor;
-/* loaded from: classes3.dex */
 public class ForwardingExtractorOutput implements ExtractorOutput {
     private final ExtractorOutput output;
 
@@ -7,17 +6,17 @@ public class ForwardingExtractorOutput implements ExtractorOutput {
         this.output = extractorOutput;
     }
 
-    @Override // androidx.media3.extractor.ExtractorOutput
+    @Override
     public TrackOutput track(int i, int i2) {
         return this.output.track(i, i2);
     }
 
-    @Override // androidx.media3.extractor.ExtractorOutput
+    @Override
     public void endTracks() {
         this.output.endTracks();
     }
 
-    @Override // androidx.media3.extractor.ExtractorOutput
+    @Override
     public void seekMap(SeekMap seekMap) {
         this.output.seekMap(seekMap);
     }

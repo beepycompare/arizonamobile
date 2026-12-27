@@ -4,7 +4,6 @@ import com.arizona.launcher.data.repository.notifications.NotificationsRepositor
 import com.arizona.launcher.data.rx.SchedulersFacade;
 import dagger.internal.Factory;
 import dagger.internal.Provider;
-/* loaded from: classes3.dex */
 public final class NotificationsViewModel_Factory implements Factory<NotificationsViewModel> {
     private final Provider<NotificationsRepository> notificationsRepositoryProvider;
     private final Provider<SchedulersFacade> schedulersProvider;
@@ -14,7 +13,7 @@ public final class NotificationsViewModel_Factory implements Factory<Notificatio
         this.schedulersProvider = schedulersProvider;
     }
 
-    @Override // javax.inject.Provider, jakarta.inject.Provider
+    @Override
     public NotificationsViewModel get() {
         return newInstance(this.notificationsRepositoryProvider.get(), this.schedulersProvider.get());
     }

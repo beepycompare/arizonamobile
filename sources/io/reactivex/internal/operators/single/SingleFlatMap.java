@@ -9,7 +9,6 @@ import io.reactivex.functions.Function;
 import io.reactivex.internal.disposables.DisposableHelper;
 import io.reactivex.internal.functions.ObjectHelper;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class SingleFlatMap<T, R> extends Single<R> {
     final Function<? super T, ? extends SingleSource<? extends R>> mapper;
     final SingleSource<? extends T> source;
@@ -19,12 +18,11 @@ public final class SingleFlatMap<T, R> extends Single<R> {
         this.source = singleSource;
     }
 
-    @Override // io.reactivex.Single
+    @Override
     protected void subscribeActual(SingleObserver<? super R> singleObserver) {
         this.source.subscribe(new SingleFlatMapCallback(singleObserver, this.mapper));
     }
 
-    /* loaded from: classes5.dex */
     static final class SingleFlatMapCallback<T, R> extends AtomicReference<Disposable> implements SingleObserver<T>, Disposable {
         private static final long serialVersionUID = 3258103020495908596L;
         final SingleObserver<? super R> downstream;
@@ -35,24 +33,24 @@ public final class SingleFlatMap<T, R> extends Single<R> {
             this.mapper = function;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             DisposableHelper.dispose(this);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return DisposableHelper.isDisposed(get());
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.setOnce(this, disposable)) {
                 this.downstream.onSubscribe(this);
             }
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onSuccess(T t) {
             try {
                 SingleSource singleSource = (SingleSource) ObjectHelper.requireNonNull(this.mapper.apply(t), "The single returned by the mapper is null");
@@ -66,12 +64,11 @@ public final class SingleFlatMap<T, R> extends Single<R> {
             }
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onError(Throwable th) {
             this.downstream.onError(th);
         }
 
-        /* loaded from: classes5.dex */
         static final class FlatMapSingleObserver<R> implements SingleObserver<R> {
             final SingleObserver<? super R> downstream;
             final AtomicReference<Disposable> parent;
@@ -81,17 +78,17 @@ public final class SingleFlatMap<T, R> extends Single<R> {
                 this.downstream = singleObserver;
             }
 
-            @Override // io.reactivex.SingleObserver
+            @Override
             public void onSubscribe(Disposable disposable) {
                 DisposableHelper.replace(this.parent, disposable);
             }
 
-            @Override // io.reactivex.SingleObserver
+            @Override
             public void onSuccess(R r) {
                 this.downstream.onSuccess(r);
             }
 
-            @Override // io.reactivex.SingleObserver
+            @Override
             public void onError(Throwable th) {
                 this.downstream.onError(th);
             }

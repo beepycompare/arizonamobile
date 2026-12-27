@@ -29,15 +29,13 @@ import com.google.firebase.sessions.api.FirebaseSessionsDependencies;
 import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
-/* loaded from: classes4.dex */
 public class FirebaseCrashlytics {
     static final int APP_EXCEPTION_CALLBACK_TIMEOUT_MS = 500;
     static final String FIREBASE_CRASHLYTICS_ANALYTICS_ORIGIN = "clx";
     static final String LEGACY_CRASH_ANALYTICS_ORIGIN = "crash";
     final CrashlyticsCore core;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static FirebaseCrashlytics init(FirebaseApp firebaseApp, FirebaseInstallationsApi firebaseInstallationsApi, Deferred<CrashlyticsNativeComponent> deferred, Deferred<AnalyticsConnector> deferred2, Deferred<FirebaseRemoteConfigInterop> deferred3, ExecutorService executorService, ExecutorService executorService2, ExecutorService executorService3) {
+    static FirebaseCrashlytics init(FirebaseApp firebaseApp, FirebaseInstallationsApi firebaseInstallationsApi, Deferred<CrashlyticsNativeComponent> deferred, Deferred<AnalyticsConnector> deferred2, Deferred<FirebaseRemoteConfigInterop> deferred3, ExecutorService executorService, ExecutorService executorService2, ExecutorService executorService3) {
         Context applicationContext = firebaseApp.getApplicationContext();
         String packageName = applicationContext.getPackageName();
         Logger.getLogger().i("Initializing Firebase Crashlytics " + CrashlyticsCore.getVersion() + " for " + packageName);
@@ -61,8 +59,8 @@ public class FirebaseCrashlytics {
             AppData create = AppData.create(applicationContext, idManager, applicationId, mappingFileId, buildIdInfo, new DevelopmentPlatformProvider(applicationContext));
             Logger.getLogger().v("Installer package name is: " + create.installerPackageName);
             SettingsController create2 = SettingsController.create(applicationContext, applicationId, idManager, new HttpRequestFactory(), create.versionCode, create.versionName, fileStore, dataCollectionArbiter);
-            create2.loadSettingsData(crashlyticsWorkers).addOnFailureListener(executorService3, new OnFailureListener() { // from class: com.google.firebase.crashlytics.FirebaseCrashlytics$$ExternalSyntheticLambda0
-                @Override // com.google.android.gms.tasks.OnFailureListener
+            create2.loadSettingsData(crashlyticsWorkers).addOnFailureListener(executorService3, new OnFailureListener() {
+                @Override
                 public final void onFailure(Exception exc) {
                     Logger.getLogger().e("Error fetching settings.", exc);
                 }

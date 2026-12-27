@@ -5,7 +5,6 @@ import androidx.constraintlayout.core.SolverVariable;
 import androidx.constraintlayout.core.widgets.ConstraintAnchor;
 import androidx.constraintlayout.core.widgets.ConstraintWidget;
 import java.util.HashMap;
-/* loaded from: classes2.dex */
 public class Guideline extends ConstraintWidget {
     public static final int HORIZONTAL = 0;
     public static final int RELATIVE_BEGIN = 1;
@@ -22,7 +21,7 @@ public class Guideline extends ConstraintWidget {
     private int mOrientation = 0;
     private int mMinimumPosition = 0;
 
-    @Override // androidx.constraintlayout.core.widgets.ConstraintWidget
+    @Override
     public boolean allowedInBarrier() {
         return true;
     }
@@ -36,7 +35,7 @@ public class Guideline extends ConstraintWidget {
         }
     }
 
-    @Override // androidx.constraintlayout.core.widgets.ConstraintWidget
+    @Override
     public void copy(ConstraintWidget constraintWidget, HashMap<ConstraintWidget, ConstraintWidget> hashMap) {
         super.copy(constraintWidget, hashMap);
         Guideline guideline = (Guideline) constraintWidget;
@@ -79,7 +78,7 @@ public class Guideline extends ConstraintWidget {
         return this.mAnchor;
     }
 
-    @Override // androidx.constraintlayout.core.widgets.ConstraintWidget
+    @Override
     public String getType() {
         return "Guideline";
     }
@@ -96,10 +95,8 @@ public class Guideline extends ConstraintWidget {
         return this.mMinimumPosition;
     }
 
-    /* renamed from: androidx.constraintlayout.core.widgets.Guideline$1  reason: invalid class name */
-    /* loaded from: classes2.dex */
-    static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$androidx$constraintlayout$core$widgets$ConstraintAnchor$Type;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$androidx$constraintlayout$core$widgets$ConstraintAnchor$Type;
 
         static {
             int[] iArr = new int[ConstraintAnchor.Type.values().length];
@@ -143,7 +140,7 @@ public class Guideline extends ConstraintWidget {
         }
     }
 
-    @Override // androidx.constraintlayout.core.widgets.ConstraintWidget
+    @Override
     public ConstraintAnchor getAnchor(ConstraintAnchor.Type type) {
         int i = AnonymousClass1.$SwitchMap$androidx$constraintlayout$core$widgets$ConstraintAnchor$Type[type.ordinal()];
         if (i == 1 || i == 2) {
@@ -203,17 +200,17 @@ public class Guideline extends ConstraintWidget {
         this.mResolved = true;
     }
 
-    @Override // androidx.constraintlayout.core.widgets.ConstraintWidget
+    @Override
     public boolean isResolvedHorizontally() {
         return this.mResolved;
     }
 
-    @Override // androidx.constraintlayout.core.widgets.ConstraintWidget
+    @Override
     public boolean isResolvedVertically() {
         return this.mResolved;
     }
 
-    @Override // androidx.constraintlayout.core.widgets.ConstraintWidget
+    @Override
     public void addToSolver(LinearSystem linearSystem, boolean z) {
         ConstraintWidgetContainer constraintWidgetContainer = (ConstraintWidgetContainer) getParent();
         if (constraintWidgetContainer == null) {
@@ -263,7 +260,7 @@ public class Guideline extends ConstraintWidget {
         }
     }
 
-    @Override // androidx.constraintlayout.core.widgets.ConstraintWidget
+    @Override
     public void updateFromSolver(LinearSystem linearSystem, boolean z) {
         if (getParent() == null) {
             return;

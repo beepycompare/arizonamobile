@@ -5,11 +5,9 @@ import android.content.Context;
 import android.media.browse.MediaBrowser;
 import android.os.Bundle;
 import java.util.List;
-/* loaded from: classes.dex */
 class MediaBrowserCompatApi21 {
     static final String NULL_MEDIA_ITEM_ID = "android.support.v4.media.MediaBrowserCompat.NULL_MEDIA_ITEM";
 
-    /* loaded from: classes.dex */
     interface ConnectionCallback {
         void onConnected();
 
@@ -18,7 +16,6 @@ class MediaBrowserCompatApi21 {
         void onConnectionSuspended();
     }
 
-    /* loaded from: classes.dex */
     interface SubscriptionCallback {
         void onChildrenLoaded(String str, List<?> list);
 
@@ -73,7 +70,6 @@ class MediaBrowserCompatApi21 {
         ((MediaBrowser) obj).unsubscribe(str);
     }
 
-    /* loaded from: classes.dex */
     static class ConnectionCallbackProxy<T extends ConnectionCallback> extends MediaBrowser.ConnectionCallback {
         protected final T mConnectionCallback;
 
@@ -81,23 +77,22 @@ class MediaBrowserCompatApi21 {
             this.mConnectionCallback = t;
         }
 
-        @Override // android.media.browse.MediaBrowser.ConnectionCallback
+        @Override
         public void onConnected() {
             this.mConnectionCallback.onConnected();
         }
 
-        @Override // android.media.browse.MediaBrowser.ConnectionCallback
+        @Override
         public void onConnectionSuspended() {
             this.mConnectionCallback.onConnectionSuspended();
         }
 
-        @Override // android.media.browse.MediaBrowser.ConnectionCallback
+        @Override
         public void onConnectionFailed() {
             this.mConnectionCallback.onConnectionFailed();
         }
     }
 
-    /* loaded from: classes.dex */
     static class SubscriptionCallbackProxy<T extends SubscriptionCallback> extends MediaBrowser.SubscriptionCallback {
         protected final T mSubscriptionCallback;
 
@@ -105,18 +100,17 @@ class MediaBrowserCompatApi21 {
             this.mSubscriptionCallback = t;
         }
 
-        @Override // android.media.browse.MediaBrowser.SubscriptionCallback
+        @Override
         public void onChildrenLoaded(String str, List<MediaBrowser.MediaItem> list) {
             this.mSubscriptionCallback.onChildrenLoaded(str, list);
         }
 
-        @Override // android.media.browse.MediaBrowser.SubscriptionCallback
+        @Override
         public void onError(String str) {
             this.mSubscriptionCallback.onError(str);
         }
     }
 
-    /* loaded from: classes.dex */
     static class MediaItem {
         public static int getFlags(Object obj) {
             return ((MediaBrowser.MediaItem) obj).getFlags();

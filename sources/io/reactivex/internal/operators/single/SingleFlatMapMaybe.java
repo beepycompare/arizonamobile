@@ -11,7 +11,6 @@ import io.reactivex.functions.Function;
 import io.reactivex.internal.disposables.DisposableHelper;
 import io.reactivex.internal.functions.ObjectHelper;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class SingleFlatMapMaybe<T, R> extends Maybe<R> {
     final Function<? super T, ? extends MaybeSource<? extends R>> mapper;
     final SingleSource<? extends T> source;
@@ -21,12 +20,11 @@ public final class SingleFlatMapMaybe<T, R> extends Maybe<R> {
         this.source = singleSource;
     }
 
-    @Override // io.reactivex.Maybe
+    @Override
     protected void subscribeActual(MaybeObserver<? super R> maybeObserver) {
         this.source.subscribe(new FlatMapSingleObserver(maybeObserver, this.mapper));
     }
 
-    /* loaded from: classes5.dex */
     static final class FlatMapSingleObserver<T, R> extends AtomicReference<Disposable> implements SingleObserver<T>, Disposable {
         private static final long serialVersionUID = -5843758257109742742L;
         final MaybeObserver<? super R> downstream;
@@ -37,24 +35,24 @@ public final class SingleFlatMapMaybe<T, R> extends Maybe<R> {
             this.mapper = function;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             DisposableHelper.dispose(this);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return DisposableHelper.isDisposed(get());
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.setOnce(this, disposable)) {
                 this.downstream.onSubscribe(this);
             }
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onSuccess(T t) {
             try {
                 MaybeSource maybeSource = (MaybeSource) ObjectHelper.requireNonNull(this.mapper.apply(t), "The mapper returned a null MaybeSource");
@@ -68,13 +66,12 @@ public final class SingleFlatMapMaybe<T, R> extends Maybe<R> {
             }
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onError(Throwable th) {
             this.downstream.onError(th);
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class FlatMapMaybeObserver<R> implements MaybeObserver<R> {
         final MaybeObserver<? super R> downstream;
         final AtomicReference<Disposable> parent;
@@ -84,22 +81,22 @@ public final class SingleFlatMapMaybe<T, R> extends Maybe<R> {
             this.downstream = maybeObserver;
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onSubscribe(Disposable disposable) {
             DisposableHelper.replace(this.parent, disposable);
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onSuccess(R r) {
             this.downstream.onSuccess(r);
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onError(Throwable th) {
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onComplete() {
             this.downstream.onComplete();
         }

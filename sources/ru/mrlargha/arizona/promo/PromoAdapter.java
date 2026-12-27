@@ -24,18 +24,14 @@ import kotlinx.coroutines.Dispatchers;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
 import ru.mrlargha.feature.arizona.promo.R;
 import ru.mrlargha.feature.arizona.promo.databinding.PromoItemBinding;
-/* compiled from: PromoAdapter.kt */
 @Metadata(d1 = {"\u0000L\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0010!\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0006\n\u0002\u0010 \n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0000\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001B\u001b\u0012\u0012\u0010\u0003\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u00060\u0004¢\u0006\u0004\b\u0007\u0010\bJ\u0018\u0010\r\u001a\u00020\u00022\u0006\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\u0011H\u0016J\u0018\u0010\u0012\u001a\u00020\u00062\u0006\u0010\u0013\u001a\u00020\u00022\u0006\u0010\u0014\u001a\u00020\u0011H\u0016J\b\u0010\u0015\u001a\u00020\u0011H\u0016J\u0014\u0010\u0016\u001a\u00020\u00062\f\u0010\u0017\u001a\b\u0012\u0004\u0012\u00020\u00050\u0018J\u0006\u0010\u0019\u001a\u00020\u0006J\u0014\u0010\u001a\u001a\u00020\u001b*\u00020\u001c2\u0006\u0010\u001d\u001a\u00020\u001eH\u0002R\u001a\u0010\u0003\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u00060\u0004X\u0082\u0004¢\u0006\u0002\n\u0000R\u0017\u0010\t\u001a\b\u0012\u0004\u0012\u00020\u00050\n¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\f¨\u0006\u001f"}, d2 = {"Lru/mrlargha/arizona/promo/PromoAdapter;", "Landroidx/recyclerview/widget/RecyclerView$Adapter;", "Lru/mrlargha/arizona/promo/PromoItemViewHolder;", "onSelect", "Lkotlin/Function1;", "Lru/mrlargha/arizona/promo/PromoItem;", "", "<init>", "(Lkotlin/jvm/functions/Function1;)V", "itemsList", "", "getItemsList", "()Ljava/util/List;", "onCreateViewHolder", "parent", "Landroid/view/ViewGroup;", "viewType", "", "onBindViewHolder", "holder", "position", "getItemCount", "addAllItems", "items", "", "clearList", "toText", "", "", "context", "Landroid/content/Context;", NotificationCompat.CATEGORY_PROMO}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class PromoAdapter extends RecyclerView.Adapter<PromoItemViewHolder> {
     private final List<PromoItem> itemsList;
     private final Function1<PromoItem, Unit> onSelect;
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void onBindViewHolder$lambda$0$2(View view) {
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public PromoAdapter(Function1<? super PromoItem, Unit> onSelect) {
         Intrinsics.checkNotNullParameter(onSelect, "onSelect");
         this.onSelect = onSelect;
@@ -46,7 +42,7 @@ public final class PromoAdapter extends RecyclerView.Adapter<PromoItemViewHolder
         return this.itemsList;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public PromoItemViewHolder onCreateViewHolder(ViewGroup parent, int i) {
         Intrinsics.checkNotNullParameter(parent, "parent");
         View inflate = LayoutInflater.from(parent.getContext()).inflate(R.layout.promo_item, parent, false);
@@ -54,8 +50,7 @@ public final class PromoAdapter extends RecyclerView.Adapter<PromoItemViewHolder
         return new PromoItemViewHolder(inflate);
     }
 
-    /* JADX WARN: Type inference failed for: r0v5, types: [ru.mrlargha.arizona.promo.PromoAdapter$onBindViewHolder$1$4] */
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public void onBindViewHolder(final PromoItemViewHolder holder, int i) {
         Intrinsics.checkNotNullParameter(holder, "holder");
         final PromoItem promoItem = (PromoItem) CollectionsKt.getOrNull(this.itemsList, i);
@@ -77,8 +72,8 @@ public final class PromoAdapter extends RecyclerView.Adapter<PromoItemViewHolder
                     CustomCardView.setBorder$default(buttonCard, Color.parseColor("#33FFFFFF"), Color.parseColor("#BCBCBC"), null, 4, null);
                     binding.buttonGet.setTextColor(-16777216);
                     binding.available.setVisibility(4);
-                    binding.getRoot().setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.arizona.promo.PromoAdapter$$ExternalSyntheticLambda0
-                        @Override // android.view.View.OnClickListener
+                    binding.getRoot().setOnClickListener(new View.OnClickListener() {
+                        @Override
                         public final void onClick(View view) {
                             PromoAdapter.onBindViewHolder$lambda$0$0(PromoAdapter.this, promoItem, view);
                         }
@@ -89,8 +84,8 @@ public final class PromoAdapter extends RecyclerView.Adapter<PromoItemViewHolder
                 binding.buttonCard.setBackground(Color.parseColor("#131516"));
                 binding.buttonCard.setBorder(Color.parseColor("#33FFFFFF"));
                 binding.available.setVisibility(4);
-                binding.getRoot().setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.arizona.promo.PromoAdapter$$ExternalSyntheticLambda2
-                    @Override // android.view.View.OnClickListener
+                binding.getRoot().setOnClickListener(new View.OnClickListener() {
+                    @Override
                     public final void onClick(View view) {
                         PromoAdapter.onBindViewHolder$lambda$0$2(view);
                     }
@@ -103,8 +98,8 @@ public final class PromoAdapter extends RecyclerView.Adapter<PromoItemViewHolder
             CustomCardView.setBackground$default(buttonCard2, Color.parseColor("#FCD80F"), Color.parseColor("#FF9112"), null, null, 12, null);
             binding.available.setVisibility(0);
             binding.buttonCard.setBorder(Color.parseColor("#00FFFFFF"));
-            binding.getRoot().setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.arizona.promo.PromoAdapter$$ExternalSyntheticLambda1
-                @Override // android.view.View.OnClickListener
+            binding.getRoot().setOnClickListener(new View.OnClickListener() {
+                @Override
                 public final void onClick(View view) {
                     PromoAdapter.onBindViewHolder$lambda$0$1(PromoAdapter.this, promoItem, view);
                 }
@@ -141,8 +136,8 @@ public final class PromoAdapter extends RecyclerView.Adapter<PromoItemViewHolder
         }
         holder.setTimer(null);
         final long timer4 = promoItem.getTimer() * 1000;
-        holder.setTimer(new CountDownTimer(timer4) { // from class: ru.mrlargha.arizona.promo.PromoAdapter$onBindViewHolder$1$4
-            @Override // android.os.CountDownTimer
+        holder.setTimer(new CountDownTimer(timer4) {
+            @Override
             public void onTick(long j) {
                 String text;
                 TextView textView2 = PromoItemBinding.this.timerText2;
@@ -152,7 +147,7 @@ public final class PromoAdapter extends RecyclerView.Adapter<PromoItemViewHolder
                 textView2.setText(text);
             }
 
-            @Override // android.os.CountDownTimer
+            @Override
             public void onFinish() {
                 PromoItemBinding.this.timerIc.setColorFilter(Color.parseColor("#82DB2A"));
                 PromoItemBinding.this.timerText2.setTextColor(Color.parseColor("#82DB2A"));
@@ -161,17 +156,15 @@ public final class PromoAdapter extends RecyclerView.Adapter<PromoItemViewHolder
         }.start());
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void onBindViewHolder$lambda$0$0(PromoAdapter promoAdapter, PromoItem promoItem, View view) {
         promoAdapter.onSelect.invoke(promoItem);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void onBindViewHolder$lambda$0$1(PromoAdapter promoAdapter, PromoItem promoItem, View view) {
         promoAdapter.onSelect.invoke(promoItem);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public int getItemCount() {
         return this.itemsList.size();
     }
@@ -189,7 +182,6 @@ public final class PromoAdapter extends RecyclerView.Adapter<PromoItemViewHolder
         notifyDataSetChanged();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final String toText(long j, Context context) {
         if (j <= 0) {
             return "0";

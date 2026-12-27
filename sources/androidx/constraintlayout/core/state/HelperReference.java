@@ -6,14 +6,13 @@ import androidx.constraintlayout.core.widgets.ConstraintWidget;
 import androidx.constraintlayout.core.widgets.HelperWidget;
 import java.util.ArrayList;
 import java.util.Collections;
-/* loaded from: classes2.dex */
 public class HelperReference extends ConstraintReference implements Facade {
     protected final State mHelperState;
     private HelperWidget mHelperWidget;
     protected ArrayList<Object> mReferences;
     final State.Helper mType;
 
-    @Override // androidx.constraintlayout.core.state.ConstraintReference, androidx.constraintlayout.core.state.Reference
+    @Override
     public void apply() {
     }
 
@@ -41,7 +40,7 @@ public class HelperReference extends ConstraintReference implements Facade {
         return this.mHelperWidget;
     }
 
-    @Override // androidx.constraintlayout.core.state.ConstraintReference, androidx.constraintlayout.core.state.Reference
+    @Override
     public ConstraintWidget getConstraintWidget() {
         return getHelperWidget();
     }

@@ -4,23 +4,19 @@ import com.google.common.base.Preconditions;
 import java.util.Map;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 final class MapRetrievalCache<K, V> extends MapIteratorCache<K, V> {
     @CheckForNull
     private volatile transient CacheEntry<K, V> cacheEntry1;
     @CheckForNull
     private volatile transient CacheEntry<K, V> cacheEntry2;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public MapRetrievalCache(Map<K, V> backingMap) {
+    MapRetrievalCache(Map<K, V> backingMap) {
         super(backingMap);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.graph.MapIteratorCache
+    @Override
     @CheckForNull
-    public V get(Object key) {
+    V get(Object key) {
         Preconditions.checkNotNull(key);
         V ifCached = getIfCached(key);
         if (ifCached != null) {
@@ -33,10 +29,9 @@ final class MapRetrievalCache<K, V> extends MapIteratorCache<K, V> {
         return withoutCaching;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.graph.MapIteratorCache
+    @Override
     @CheckForNull
-    public V getIfCached(@CheckForNull Object key) {
+    V getIfCached(@CheckForNull Object key) {
         V v = (V) super.getIfCached(key);
         if (v != null) {
             return v;
@@ -53,9 +48,8 @@ final class MapRetrievalCache<K, V> extends MapIteratorCache<K, V> {
         return cacheEntry2.value;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.graph.MapIteratorCache
-    public void clearCache() {
+    @Override
+    void clearCache() {
         super.clearCache();
         this.cacheEntry1 = null;
         this.cacheEntry2 = null;
@@ -70,9 +64,7 @@ final class MapRetrievalCache<K, V> extends MapIteratorCache<K, V> {
         this.cacheEntry1 = entry;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class CacheEntry<K, V> {
+    private static final class CacheEntry<K, V> {
         final K key;
         final V value;
 

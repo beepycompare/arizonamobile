@@ -6,8 +6,6 @@ import com.google.common.collect.Maps;
 import com.google.common.collect.UnmodifiableIterator;
 import java.io.IOException;
 import java.util.HashMap;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzmw {
     private static final zzmw zza = new zzmw(ImmutableSortedSet.of());
     private final ImmutableSortedSet zzb;

@@ -14,7 +14,6 @@ import androidx.viewbinding.ViewBindings;
 import com.google.android.material.card.MaterialCardView;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
 import ru.mrlargha.feature.arizona.promo.R;
-/* loaded from: classes6.dex */
 public final class PromoItemBinding implements ViewBinding {
     public final CardView available;
     public final TextView bottomText;
@@ -44,7 +43,7 @@ public final class PromoItemBinding implements ViewBinding {
         this.title = textView5;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

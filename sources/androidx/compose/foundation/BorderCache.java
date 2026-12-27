@@ -1,27 +1,14 @@
 package androidx.compose.foundation;
 
-import androidx.compose.ui.draw.CacheDrawScope;
 import androidx.compose.ui.graphics.AndroidPath_androidKt;
-import androidx.compose.ui.graphics.BlendMode;
 import androidx.compose.ui.graphics.Canvas;
-import androidx.compose.ui.graphics.Color;
 import androidx.compose.ui.graphics.ImageBitmap;
-import androidx.compose.ui.graphics.ImageBitmapConfig;
-import androidx.compose.ui.graphics.ImageBitmapKt;
 import androidx.compose.ui.graphics.Path;
 import androidx.compose.ui.graphics.drawscope.CanvasDrawScope;
-import androidx.compose.ui.graphics.drawscope.DrawScope;
-import androidx.compose.ui.unit.Density;
-import androidx.compose.ui.unit.IntSizeKt;
-import androidx.compose.ui.unit.LayoutDirection;
 import kotlin.Metadata;
-import kotlin.Unit;
-import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: Border.kt */
 @Metadata(d1 = {"\u0000^\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0082\b\u0018\u00002\u00020\u0001B7\u0012\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u0003\u0012\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005\u0012\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u0007\u0012\n\b\u0002\u0010\b\u001a\u0004\u0018\u00010\t¢\u0006\u0004\b\n\u0010\u000bJ=\u0010\f\u001a\u00020\u0003*\u00020\r2\u0006\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\u00112\u0017\u0010\u0012\u001a\u0013\u0012\u0004\u0012\u00020\u0014\u0012\u0004\u0012\u00020\u00150\u0013¢\u0006\u0002\b\u0016H\u0086\b¢\u0006\u0004\b\u0017\u0010\u0018J\u0006\u0010\u0019\u001a\u00020\tJ\u000b\u0010\u001a\u001a\u0004\u0018\u00010\u0003HÂ\u0003J\u000b\u0010\u001b\u001a\u0004\u0018\u00010\u0005HÂ\u0003J\u000b\u0010\u001c\u001a\u0004\u0018\u00010\u0007HÂ\u0003J\u000b\u0010\u001d\u001a\u0004\u0018\u00010\tHÂ\u0003J9\u0010\u001e\u001a\u00020\u00002\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u00032\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u00052\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u00072\n\b\u0002\u0010\b\u001a\u0004\u0018\u00010\tHÆ\u0001J\u0014\u0010\u001f\u001a\u00020 2\b\u0010!\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010\"\u001a\u00020#HÖ\u0081\u0004J\n\u0010$\u001a\u00020%HÖ\u0081\u0004R\u0010\u0010\u0002\u001a\u0004\u0018\u00010\u0003X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0004\u001a\u0004\u0018\u00010\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0006\u001a\u0004\u0018\u00010\u0007X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\b\u001a\u0004\u0018\u00010\tX\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006&"}, d2 = {"Landroidx/compose/foundation/BorderCache;", "", "imageBitmap", "Landroidx/compose/ui/graphics/ImageBitmap;", "canvas", "Landroidx/compose/ui/graphics/Canvas;", "canvasDrawScope", "Landroidx/compose/ui/graphics/drawscope/CanvasDrawScope;", "borderPath", "Landroidx/compose/ui/graphics/Path;", "<init>", "(Landroidx/compose/ui/graphics/ImageBitmap;Landroidx/compose/ui/graphics/Canvas;Landroidx/compose/ui/graphics/drawscope/CanvasDrawScope;Landroidx/compose/ui/graphics/Path;)V", "drawBorderCache", "Landroidx/compose/ui/draw/CacheDrawScope;", "borderSize", "Landroidx/compose/ui/unit/IntSize;", "config", "Landroidx/compose/ui/graphics/ImageBitmapConfig;", "block", "Lkotlin/Function1;", "Landroidx/compose/ui/graphics/drawscope/DrawScope;", "", "Lkotlin/ExtensionFunctionType;", "drawBorderCache-EMwLDEs", "(Landroidx/compose/ui/draw/CacheDrawScope;JILkotlin/jvm/functions/Function1;)Landroidx/compose/ui/graphics/ImageBitmap;", "obtainPath", "component1", "component2", "component3", "component4", "copy", "equals", "", "other", "hashCode", "", "toString", "", "foundation"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 final class BorderCache {
     private Path borderPath;
     private Canvas canvas;
@@ -48,7 +35,7 @@ final class BorderCache {
         return this.borderPath;
     }
 
-    public static /* synthetic */ BorderCache copy$default(BorderCache borderCache, ImageBitmap imageBitmap, Canvas canvas, CanvasDrawScope canvasDrawScope, Path path, int i, Object obj) {
+    public static BorderCache copy$default(BorderCache borderCache, ImageBitmap imageBitmap, Canvas canvas, CanvasDrawScope canvasDrawScope, Path path, int i, Object obj) {
         if ((i & 1) != 0) {
             imageBitmap = borderCache.imageBitmap;
         }
@@ -101,65 +88,20 @@ final class BorderCache {
         this.borderPath = path;
     }
 
-    public /* synthetic */ BorderCache(ImageBitmap imageBitmap, Canvas canvas, CanvasDrawScope canvasDrawScope, Path path, int i, DefaultConstructorMarker defaultConstructorMarker) {
+    public BorderCache(ImageBitmap imageBitmap, Canvas canvas, CanvasDrawScope canvasDrawScope, Path path, int i, DefaultConstructorMarker defaultConstructorMarker) {
         this((i & 1) != 0 ? null : imageBitmap, (i & 2) != 0 ? null : canvas, (i & 4) != 0 ? null : canvasDrawScope, (i & 8) != 0 ? null : path);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:14:0x003c, code lost:
-        if (androidx.compose.ui.graphics.ImageBitmapConfig.m5573equalsimpl(r9, r1 != null ? androidx.compose.ui.graphics.ImageBitmapConfig.m5571boximpl(r1.mo5212getConfig_sVssgQ()) : null) != false) goto L27;
-     */
-    /* renamed from: drawBorderCache-EMwLDEs  reason: not valid java name */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final ImageBitmap m296drawBorderCacheEMwLDEs(CacheDrawScope cacheDrawScope, long j, int i, Function1<? super DrawScope, Unit> function1) {
-        int i2;
-        ImageBitmap imageBitmap = this.imageBitmap;
-        Canvas canvas = this.canvas;
-        ImageBitmapConfig m5571boximpl = imageBitmap != null ? ImageBitmapConfig.m5571boximpl(imageBitmap.mo5212getConfig_sVssgQ()) : null;
-        boolean z = false;
-        if (m5571boximpl == null ? false : ImageBitmapConfig.m5574equalsimpl0(m5571boximpl.m5577unboximpl(), ImageBitmapConfig.Companion.m5579getArgb8888_sVssgQ())) {
-            i2 = i;
-        } else {
-            i2 = i;
-        }
-        z = true;
-        if (imageBitmap == null || canvas == null || Float.intBitsToFloat((int) (cacheDrawScope.m4883getSizeNHjbRc() >> 32)) > imageBitmap.getWidth() || Float.intBitsToFloat((int) (cacheDrawScope.m4883getSizeNHjbRc() & 4294967295L)) > imageBitmap.getHeight() || !z) {
-            imageBitmap = ImageBitmapKt.m5584ImageBitmapx__hDU$default((int) (j >> 32), (int) (j & 4294967295L), i2, false, null, 24, null);
-            this.imageBitmap = imageBitmap;
-            canvas = androidx.compose.ui.graphics.CanvasKt.Canvas(imageBitmap);
-            this.canvas = canvas;
-        }
-        CanvasDrawScope canvasDrawScope = this.canvasDrawScope;
-        if (canvasDrawScope == null) {
-            canvasDrawScope = new CanvasDrawScope();
-            this.canvasDrawScope = canvasDrawScope;
-        }
-        long m8343toSizeozmzZPI = IntSizeKt.m8343toSizeozmzZPI(j);
-        LayoutDirection layoutDirection = cacheDrawScope.getLayoutDirection();
-        CanvasDrawScope.DrawParams drawParams = canvasDrawScope.getDrawParams();
-        Density component1 = drawParams.component1();
-        LayoutDirection component2 = drawParams.component2();
-        Canvas component3 = drawParams.component3();
-        long m5839component4NHjbRc = drawParams.m5839component4NHjbRc();
-        CanvasDrawScope.DrawParams drawParams2 = canvasDrawScope.getDrawParams();
-        drawParams2.setDensity(cacheDrawScope);
-        drawParams2.setLayoutDirection(layoutDirection);
-        drawParams2.setCanvas(canvas);
-        drawParams2.m5842setSizeuvyYCjk(m8343toSizeozmzZPI);
-        canvas.save();
-        CanvasDrawScope canvasDrawScope2 = canvasDrawScope;
-        ImageBitmap imageBitmap2 = imageBitmap;
-        DrawScope.m5916drawRectnJ9OG0$default(canvasDrawScope2, Color.Companion.m5374getBlack0d7_KjU(), 0L, m8343toSizeozmzZPI, 0.0f, null, null, BlendMode.Companion.m5261getClear0nO6VwU(), 58, null);
-        function1.invoke(canvasDrawScope2);
-        canvas.restore();
-        CanvasDrawScope.DrawParams drawParams3 = canvasDrawScope.getDrawParams();
-        drawParams3.setDensity(component1);
-        drawParams3.setLayoutDirection(component2);
-        drawParams3.setCanvas(component3);
-        drawParams3.m5842setSizeuvyYCjk(m5839component4NHjbRc);
-        imageBitmap2.prepareToDraw();
-        return imageBitmap2;
+    public final androidx.compose.ui.graphics.ImageBitmap m296drawBorderCacheEMwLDEs(androidx.compose.ui.draw.CacheDrawScope r26, long r27, int r29, kotlin.jvm.functions.Function1<? super androidx.compose.ui.graphics.drawscope.DrawScope, kotlin.Unit> r30) {
+        /*
+            Method dump skipped, instructions count: 294
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.foundation.BorderCache.m296drawBorderCacheEMwLDEs(androidx.compose.ui.draw.CacheDrawScope, long, int, kotlin.jvm.functions.Function1):androidx.compose.ui.graphics.ImageBitmap");
     }
 
     public final Path obtainPath() {

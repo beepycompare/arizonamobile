@@ -13,12 +13,10 @@ import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
-/* loaded from: classes4.dex */
 public class FileLoader<Data> implements ModelLoader<File, Data> {
     private static final String TAG = "FileLoader";
     private final FileOpener<Data> fileOpener;
 
-    /* loaded from: classes4.dex */
     public interface FileOpener<Data> {
         void close(Data data) throws IOException;
 
@@ -27,7 +25,7 @@ public class FileLoader<Data> implements ModelLoader<File, Data> {
         Data open(File file) throws FileNotFoundException;
     }
 
-    @Override // com.bumptech.glide.load.model.ModelLoader
+    @Override
     public boolean handles(File file) {
         return true;
     }
@@ -36,19 +34,17 @@ public class FileLoader<Data> implements ModelLoader<File, Data> {
         this.fileOpener = fileOpener;
     }
 
-    @Override // com.bumptech.glide.load.model.ModelLoader
+    @Override
     public ModelLoader.LoadData<Data> buildLoadData(File file, int i, int i2, Options options) {
         return new ModelLoader.LoadData<>(new ObjectKey(file), new FileFetcher(file, this.fileOpener));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class FileFetcher<Data> implements DataFetcher<Data> {
+    private static final class FileFetcher<Data> implements DataFetcher<Data> {
         private Data data;
         private final File file;
         private final FileOpener<Data> opener;
 
-        @Override // com.bumptech.glide.load.data.DataFetcher
+        @Override
         public void cancel() {
         }
 
@@ -57,8 +53,7 @@ public class FileLoader<Data> implements ModelLoader<File, Data> {
             this.opener = fileOpener;
         }
 
-        /* JADX WARN: Type inference failed for: r2v5, types: [java.lang.Object, Data] */
-        @Override // com.bumptech.glide.load.data.DataFetcher
+        @Override
         public void loadData(Priority priority, DataFetcher.DataCallback<? super Data> dataCallback) {
             try {
                 Data open = this.opener.open(this.file);
@@ -72,7 +67,7 @@ public class FileLoader<Data> implements ModelLoader<File, Data> {
             }
         }
 
-        @Override // com.bumptech.glide.load.data.DataFetcher
+        @Override
         public void cleanup() {
             Data data = this.data;
             if (data != null) {
@@ -83,22 +78,21 @@ public class FileLoader<Data> implements ModelLoader<File, Data> {
             }
         }
 
-        @Override // com.bumptech.glide.load.data.DataFetcher
+        @Override
         public Class<Data> getDataClass() {
             return this.opener.getDataClass();
         }
 
-        @Override // com.bumptech.glide.load.data.DataFetcher
+        @Override
         public DataSource getDataSource() {
             return DataSource.LOCAL;
         }
     }
 
-    /* loaded from: classes4.dex */
     public static class Factory<Data> implements ModelLoaderFactory<File, Data> {
         private final FileOpener<Data> opener;
 
-        @Override // com.bumptech.glide.load.model.ModelLoaderFactory
+        @Override
         public final void teardown() {
         }
 
@@ -106,28 +100,26 @@ public class FileLoader<Data> implements ModelLoader<File, Data> {
             this.opener = fileOpener;
         }
 
-        @Override // com.bumptech.glide.load.model.ModelLoaderFactory
+        @Override
         public final ModelLoader<File, Data> build(MultiModelLoaderFactory multiModelLoaderFactory) {
             return new FileLoader(this.opener);
         }
     }
 
-    /* loaded from: classes4.dex */
     public static class StreamFactory extends Factory<InputStream> {
         public StreamFactory() {
-            super(new FileOpener<InputStream>() { // from class: com.bumptech.glide.load.model.FileLoader.StreamFactory.1
-                /* JADX WARN: Can't rename method to resolve collision */
-                @Override // com.bumptech.glide.load.model.FileLoader.FileOpener
+            super(new FileOpener<InputStream>() {
+                @Override
                 public InputStream open(File file) throws FileNotFoundException {
                     return new FileInputStream(file);
                 }
 
-                @Override // com.bumptech.glide.load.model.FileLoader.FileOpener
+                @Override
                 public void close(InputStream inputStream) throws IOException {
                     inputStream.close();
                 }
 
-                @Override // com.bumptech.glide.load.model.FileLoader.FileOpener
+                @Override
                 public Class<InputStream> getDataClass() {
                     return InputStream.class;
                 }
@@ -135,22 +127,20 @@ public class FileLoader<Data> implements ModelLoader<File, Data> {
         }
     }
 
-    /* loaded from: classes4.dex */
     public static class FileDescriptorFactory extends Factory<ParcelFileDescriptor> {
         public FileDescriptorFactory() {
-            super(new FileOpener<ParcelFileDescriptor>() { // from class: com.bumptech.glide.load.model.FileLoader.FileDescriptorFactory.1
-                /* JADX WARN: Can't rename method to resolve collision */
-                @Override // com.bumptech.glide.load.model.FileLoader.FileOpener
+            super(new FileOpener<ParcelFileDescriptor>() {
+                @Override
                 public ParcelFileDescriptor open(File file) throws FileNotFoundException {
                     return ParcelFileDescriptor.open(file, 268435456);
                 }
 
-                @Override // com.bumptech.glide.load.model.FileLoader.FileOpener
+                @Override
                 public void close(ParcelFileDescriptor parcelFileDescriptor) throws IOException {
                     parcelFileDescriptor.close();
                 }
 
-                @Override // com.bumptech.glide.load.model.FileLoader.FileOpener
+                @Override
                 public Class<ParcelFileDescriptor> getDataClass() {
                     return ParcelFileDescriptor.class;
                 }

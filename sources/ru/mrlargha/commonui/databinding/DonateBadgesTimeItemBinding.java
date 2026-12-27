@@ -8,7 +8,6 @@ import android.widget.TextView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class DonateBadgesTimeItemBinding implements ViewBinding {
     private final LinearLayout rootView;
     public final TextView tvLeftTime;
@@ -18,7 +17,7 @@ public final class DonateBadgesTimeItemBinding implements ViewBinding {
         this.tvLeftTime = tvLeftTime;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

@@ -4,12 +4,10 @@ import android.graphics.Path;
 import com.airbnb.lottie.utils.Utils;
 import java.util.ArrayList;
 import java.util.List;
-/* loaded from: classes3.dex */
 public class CompoundTrimPathContent {
     private final List<TrimPathContent> contents = new ArrayList();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void addTrimPath(TrimPathContent trimPathContent) {
+    void addTrimPath(TrimPathContent trimPathContent) {
         this.contents.add(trimPathContent);
     }
 

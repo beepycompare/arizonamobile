@@ -24,26 +24,21 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.math.MathKt;
 import kotlin.ranges.RangesKt;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: SearchBar.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class SearchBarKt$FullScreenSearchBarLayout$2$1 implements MeasurePolicy {
-    final /* synthetic */ MutableState<BackEventProgress.InProgress> $firstInProgressValue;
-    final /* synthetic */ MutableState<BackEventProgress.InProgress> $lastInProgressValue;
-    final /* synthetic */ SearchBarState $state;
-    final /* synthetic */ MutableWindowInsets $unconsumedInsets;
+final class SearchBarKt$FullScreenSearchBarLayout$2$1 implements MeasurePolicy {
+    final MutableState<BackEventProgress.InProgress> $firstInProgressValue;
+    final MutableState<BackEventProgress.InProgress> $lastInProgressValue;
+    final SearchBarState $state;
+    final MutableWindowInsets $unconsumedInsets;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public SearchBarKt$FullScreenSearchBarLayout$2$1(MutableState<BackEventProgress.InProgress> mutableState, SearchBarState searchBarState, MutableWindowInsets mutableWindowInsets, MutableState<BackEventProgress.InProgress> mutableState2) {
+    SearchBarKt$FullScreenSearchBarLayout$2$1(MutableState<BackEventProgress.InProgress> mutableState, SearchBarState searchBarState, MutableWindowInsets mutableWindowInsets, MutableState<BackEventProgress.InProgress> mutableState2) {
         this.$lastInProgressValue = mutableState;
         this.$state = searchBarState;
         this.$unconsumedInsets = mutableWindowInsets;
         this.$firstInProgressValue = mutableState2;
     }
 
-    @Override // androidx.compose.ui.layout.MeasurePolicy
-    /* renamed from: measure-3p2s80s */
+    @Override
     public final MeasureResult mo41measure3p2s80s(MeasureScope measureScope, List<? extends Measurable> list, long j) {
         float transform;
         IntRect collapsedBounds;
@@ -103,8 +98,8 @@ public final class SearchBarKt$FullScreenSearchBarLayout$2$1 implements MeasureP
                                 final MutableState<BackEventProgress.InProgress> mutableState = this.$lastInProgressValue;
                                 final SearchBarState searchBarState = this.$state;
                                 final MutableState<BackEventProgress.InProgress> mutableState2 = this.$firstInProgressValue;
-                                return MeasureScope.layout$default(measureScope, m8113getMaxWidthimpl, m8112getMaxHeightimpl, null, new Function1() { // from class: androidx.compose.material3.SearchBarKt$FullScreenSearchBarLayout$2$1$$ExternalSyntheticLambda1
-                                    @Override // kotlin.jvm.functions.Function1
+                                return MeasureScope.layout$default(measureScope, m8113getMaxWidthimpl, m8112getMaxHeightimpl, null, new Function1() {
+                                    @Override
                                     public final Object invoke(Object obj) {
                                         return SearchBarKt$FullScreenSearchBarLayout$2$1.measure_3p2s80s$lambda$6(MutableState.this, f, searchBarState, placeable, mo6818measureBRTryo02, lerp3, mo6818measureBRTryo03, i7, j2, measureScope2, coerceAtLeast, mutableState2, coerceAtLeast2, i6, (Placeable.PlacementScope) obj);
                                     }
@@ -178,8 +173,7 @@ public final class SearchBarKt$FullScreenSearchBarLayout$2$1 implements MeasureP
         return 0;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit measure_3p2s80s$lambda$6(MutableState mutableState, float f, final SearchBarState searchBarState, Placeable placeable, Placeable placeable2, int i, Placeable placeable3, int i2, long j, MeasureScope measureScope, int i3, MutableState mutableState2, int i4, int i5, Placeable.PlacementScope placementScope) {
+    static final Unit measure_3p2s80s$lambda$6(MutableState mutableState, float f, final SearchBarState searchBarState, Placeable placeable, Placeable placeable2, int i, Placeable placeable3, int i2, long j, MeasureScope measureScope, int i3, MutableState mutableState2, int i4, int i5, Placeable.PlacementScope placementScope) {
         IntRect collapsedBounds;
         IntRect collapsedBounds2;
         BackEventProgress.InProgress inProgress = (BackEventProgress.InProgress) mutableState.getValue();
@@ -193,8 +187,8 @@ public final class SearchBarKt$FullScreenSearchBarLayout$2$1 implements MeasureP
         Placeable.PlacementScope.place$default(placementScope, placeable, lerp3, lerp4, 0.0f, 4, null);
         int i6 = lerp4 + i;
         Placeable.PlacementScope.place$default(placementScope, placeable2, lerp3, i6, 0.0f, 4, null);
-        Placeable.PlacementScope.placeWithLayer$default(placementScope, placeable3, lerp3, i6 + placeable2.getHeight() + i2, 0.0f, new Function1() { // from class: androidx.compose.material3.SearchBarKt$FullScreenSearchBarLayout$2$1$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        Placeable.PlacementScope.placeWithLayer$default(placementScope, placeable3, lerp3, i6 + placeable2.getHeight() + i2, 0.0f, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return SearchBarKt$FullScreenSearchBarLayout$2$1.measure_3p2s80s$lambda$6$lambda$5(SearchBarState.this, (GraphicsLayerScope) obj);
             }
@@ -202,8 +196,7 @@ public final class SearchBarKt$FullScreenSearchBarLayout$2$1 implements MeasureP
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit measure_3p2s80s$lambda$6$lambda$5(SearchBarState searchBarState, GraphicsLayerScope graphicsLayerScope) {
+    static final Unit measure_3p2s80s$lambda$6$lambda$5(SearchBarState searchBarState, GraphicsLayerScope graphicsLayerScope) {
         graphicsLayerScope.setAlpha(searchBarState.getProgress());
         return Unit.INSTANCE;
     }

@@ -4,7 +4,6 @@ import com.google.common.base.Preconditions;
 import java.util.Arrays;
 import java.util.Comparator;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class UnsignedInts {
     static final long INT_MASK = 4294967295L;
 
@@ -79,11 +78,10 @@ public final class UnsignedInts {
         return LexicographicalComparator.INSTANCE;
     }
 
-    /* loaded from: classes4.dex */
     enum LexicographicalComparator implements Comparator<int[]> {
         INSTANCE;
 
-        @Override // java.util.Comparator
+        @Override
         public int compare(int[] left, int[] right) {
             int min = Math.min(left.length, right.length);
             for (int i = 0; i < min; i++) {
@@ -96,7 +94,7 @@ public final class UnsignedInts {
             return left.length - right.length;
         }
 
-        @Override // java.lang.Enum
+        @Override
         public String toString() {
             return "UnsignedInts.lexicographicalComparator()";
         }

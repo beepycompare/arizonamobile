@@ -23,7 +23,6 @@ import java.util.function.ToIntFunction;
 import java.util.stream.Collector;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class Multisets {
     private Multisets() {
     }
@@ -32,7 +31,6 @@ public final class Multisets {
         return CollectCollectors.toMultiset(elementFunction, countFunction, multisetSupplier);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public static <E> Multiset<E> unmodifiableMultiset(Multiset<? extends E> multiset) {
         return ((multiset instanceof UnmodifiableMultiset) || (multiset instanceof ImmutableMultiset)) ? multiset : new UnmodifiableMultiset((Multiset) Preconditions.checkNotNull(multiset));
     }
@@ -42,7 +40,6 @@ public final class Multisets {
         return (Multiset) Preconditions.checkNotNull(multiset);
     }
 
-    /* loaded from: classes4.dex */
     static class UnmodifiableMultiset<E> extends ForwardingMultiset<E> implements Serializable {
         private static final long serialVersionUID = 0;
         final Multiset<? extends E> delegate;
@@ -53,13 +50,11 @@ public final class Multisets {
         @LazyInit
         transient Set<Multiset.Entry<E>> entrySet;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public UnmodifiableMultiset(Multiset<? extends E> delegate) {
+        UnmodifiableMultiset(Multiset<? extends E> delegate) {
             this.delegate = delegate;
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // com.google.common.collect.ForwardingMultiset, com.google.common.collect.ForwardingCollection, com.google.common.collect.ForwardingObject
+        @Override
         public Multiset<E> delegate() {
             return (Multiset<? extends E>) this.delegate;
         }
@@ -68,7 +63,7 @@ public final class Multisets {
             return Collections.unmodifiableSet(this.delegate.elementSet());
         }
 
-        @Override // com.google.common.collect.ForwardingMultiset, com.google.common.collect.Multiset
+        @Override
         public Set<E> elementSet() {
             Set<E> set = this.elementSet;
             if (set == null) {
@@ -79,7 +74,7 @@ public final class Multisets {
             return set;
         }
 
-        @Override // com.google.common.collect.ForwardingMultiset, com.google.common.collect.Multiset
+        @Override
         public Set<Multiset.Entry<E>> entrySet() {
             Set<Multiset.Entry<E>> set = this.entrySet;
             if (set == null) {
@@ -90,57 +85,57 @@ public final class Multisets {
             return set;
         }
 
-        @Override // com.google.common.collect.ForwardingCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+        @Override
         public Iterator<E> iterator() {
             return Iterators.unmodifiableIterator(this.delegate.iterator());
         }
 
-        @Override // com.google.common.collect.ForwardingCollection, java.util.Collection, java.util.Queue
+        @Override
         public boolean add(@ParametricNullness E element) {
             throw new UnsupportedOperationException();
         }
 
-        @Override // com.google.common.collect.ForwardingMultiset, com.google.common.collect.Multiset
+        @Override
         public int add(@ParametricNullness E element, int occurrences) {
             throw new UnsupportedOperationException();
         }
 
-        @Override // com.google.common.collect.ForwardingCollection, java.util.Collection
+        @Override
         public boolean addAll(Collection<? extends E> elementsToAdd) {
             throw new UnsupportedOperationException();
         }
 
-        @Override // com.google.common.collect.ForwardingCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean remove(@CheckForNull Object element) {
             throw new UnsupportedOperationException();
         }
 
-        @Override // com.google.common.collect.ForwardingMultiset, com.google.common.collect.Multiset
+        @Override
         public int remove(@CheckForNull Object element, int occurrences) {
             throw new UnsupportedOperationException();
         }
 
-        @Override // com.google.common.collect.ForwardingCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean removeAll(Collection<?> elementsToRemove) {
             throw new UnsupportedOperationException();
         }
 
-        @Override // com.google.common.collect.ForwardingCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean retainAll(Collection<?> elementsToRetain) {
             throw new UnsupportedOperationException();
         }
 
-        @Override // com.google.common.collect.ForwardingCollection, java.util.Collection, java.util.Set
+        @Override
         public void clear() {
             throw new UnsupportedOperationException();
         }
 
-        @Override // com.google.common.collect.ForwardingMultiset, com.google.common.collect.Multiset
+        @Override
         public int setCount(@ParametricNullness E element, int count) {
             throw new UnsupportedOperationException();
         }
 
-        @Override // com.google.common.collect.ForwardingMultiset, com.google.common.collect.Multiset
+        @Override
         public boolean setCount(@ParametricNullness E element, int oldCount, int newCount) {
             throw new UnsupportedOperationException();
         }
@@ -154,9 +149,7 @@ public final class Multisets {
         return new ImmutableEntry(e, n);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class ImmutableEntry<E> extends AbstractEntry<E> implements Serializable {
+    static class ImmutableEntry<E> extends AbstractEntry<E> implements Serializable {
         private static final long serialVersionUID = 0;
         private final int count;
         @ParametricNullness
@@ -173,13 +166,13 @@ public final class Multisets {
             CollectPreconditions.checkNonnegative(count, "count");
         }
 
-        @Override // com.google.common.collect.Multiset.Entry
+        @Override
         @ParametricNullness
         public final E getElement() {
             return this.element;
         }
 
-        @Override // com.google.common.collect.Multiset.Entry
+        @Override
         public final int getCount() {
             return this.count;
         }
@@ -193,9 +186,7 @@ public final class Multisets {
         return new FilteredMultiset(unfiltered, predicate);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class FilteredMultiset<E> extends ViewMultiset<E> {
+    private static final class FilteredMultiset<E> extends ViewMultiset<E> {
         final Predicate<? super E> predicate;
         final Multiset<E> unfiltered;
 
@@ -205,26 +196,26 @@ public final class Multisets {
             this.predicate = (Predicate) Preconditions.checkNotNull(predicate);
         }
 
-        @Override // com.google.common.collect.Multisets.ViewMultiset, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, com.google.common.collect.Multiset
+        @Override
         public UnmodifiableIterator<E> iterator() {
             return Iterators.filter(this.unfiltered.iterator(), this.predicate);
         }
 
-        @Override // com.google.common.collect.AbstractMultiset
+        @Override
         Set<E> createElementSet() {
             return Sets.filter(this.unfiltered.elementSet(), this.predicate);
         }
 
-        @Override // com.google.common.collect.AbstractMultiset
+        @Override
         Iterator<E> elementIterator() {
             throw new AssertionError("should never be called");
         }
 
-        @Override // com.google.common.collect.AbstractMultiset
+        @Override
         Set<Multiset.Entry<E>> createEntrySet() {
-            return Sets.filter(this.unfiltered.entrySet(), new Predicate<Multiset.Entry<E>>() { // from class: com.google.common.collect.Multisets.FilteredMultiset.1
-                @Override // com.google.common.base.Predicate
-                public /* bridge */ /* synthetic */ boolean apply(Object entry) {
+            return Sets.filter(this.unfiltered.entrySet(), new Predicate<Multiset.Entry<E>>() {
+                @Override
+                public boolean apply(Object entry) {
                     return apply((Multiset.Entry) ((Multiset.Entry) entry));
                 }
 
@@ -234,12 +225,12 @@ public final class Multisets {
             });
         }
 
-        @Override // com.google.common.collect.AbstractMultiset
+        @Override
         Iterator<Multiset.Entry<E>> entryIterator() {
             throw new AssertionError("should never be called");
         }
 
-        @Override // com.google.common.collect.Multiset
+        @Override
         public int count(@CheckForNull Object element) {
             int count = this.unfiltered.count(element);
             if (count <= 0 || !this.predicate.apply(element)) {
@@ -248,13 +239,13 @@ public final class Multisets {
             return count;
         }
 
-        @Override // com.google.common.collect.AbstractMultiset, com.google.common.collect.Multiset
+        @Override
         public int add(@ParametricNullness E element, int occurrences) {
             Preconditions.checkArgument(this.predicate.apply(element), "Element %s does not match predicate %s", element, this.predicate);
             return this.unfiltered.add(element, occurrences);
         }
 
-        @Override // com.google.common.collect.AbstractMultiset, com.google.common.collect.Multiset
+        @Override
         public int remove(@CheckForNull Object element, int occurrences) {
             CollectPreconditions.checkNonnegative(occurrences, "occurrences");
             if (occurrences == 0) {
@@ -267,8 +258,7 @@ public final class Multisets {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int inferDistinctElements(Iterable<?> elements) {
+    static int inferDistinctElements(Iterable<?> elements) {
         if (elements instanceof Multiset) {
             return ((Multiset) elements).elementSet().size();
         }
@@ -278,50 +268,48 @@ public final class Multisets {
     public static <E> Multiset<E> union(final Multiset<? extends E> multiset1, final Multiset<? extends E> multiset2) {
         Preconditions.checkNotNull(multiset1);
         Preconditions.checkNotNull(multiset2);
-        return new ViewMultiset<E>() { // from class: com.google.common.collect.Multisets.1
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        return new ViewMultiset<E>() {
             {
                 super();
             }
 
-            @Override // com.google.common.collect.AbstractMultiset, java.util.AbstractCollection, java.util.Collection, com.google.common.collect.Multiset
+            @Override
             public boolean contains(@CheckForNull Object element) {
                 return Multiset.this.contains(element) || multiset2.contains(element);
             }
 
-            @Override // com.google.common.collect.AbstractMultiset, java.util.AbstractCollection, java.util.Collection
+            @Override
             public boolean isEmpty() {
                 return Multiset.this.isEmpty() && multiset2.isEmpty();
             }
 
-            @Override // com.google.common.collect.Multiset
+            @Override
             public int count(@CheckForNull Object element) {
                 return Math.max(Multiset.this.count(element), multiset2.count(element));
             }
 
-            @Override // com.google.common.collect.AbstractMultiset
+            @Override
             Set<E> createElementSet() {
                 return Sets.union(Multiset.this.elementSet(), multiset2.elementSet());
             }
 
-            @Override // com.google.common.collect.AbstractMultiset
+            @Override
             Iterator<E> elementIterator() {
                 throw new AssertionError("should never be called");
             }
 
-            @Override // com.google.common.collect.AbstractMultiset
+            @Override
             Iterator<Multiset.Entry<E>> entryIterator() {
                 final Iterator<Multiset.Entry<E>> it = Multiset.this.entrySet().iterator();
                 final Iterator<Multiset.Entry<E>> it2 = multiset2.entrySet().iterator();
-                return new AbstractIterator<Multiset.Entry<E>>(this) { // from class: com.google.common.collect.Multisets.1.1
-                    final /* synthetic */ AnonymousClass1 this$0;
+                return new AbstractIterator<Multiset.Entry<E>>(this) {
+                    final AnonymousClass1 this$0;
 
                     {
                         this.this$0 = this;
                     }
 
-                    /* JADX INFO: Access modifiers changed from: protected */
-                    @Override // com.google.common.collect.AbstractIterator
+                    @Override
                     @CheckForNull
                     public Multiset.Entry<E> computeNext() {
                         if (it.hasNext()) {
@@ -346,13 +334,12 @@ public final class Multisets {
     public static <E> Multiset<E> intersection(final Multiset<E> multiset1, final Multiset<?> multiset2) {
         Preconditions.checkNotNull(multiset1);
         Preconditions.checkNotNull(multiset2);
-        return new ViewMultiset<E>() { // from class: com.google.common.collect.Multisets.2
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        return new ViewMultiset<E>() {
             {
                 super();
             }
 
-            @Override // com.google.common.collect.Multiset
+            @Override
             public int count(@CheckForNull Object element) {
                 int count = Multiset.this.count(element);
                 if (count == 0) {
@@ -361,28 +348,27 @@ public final class Multisets {
                 return Math.min(count, multiset2.count(element));
             }
 
-            @Override // com.google.common.collect.AbstractMultiset
+            @Override
             Set<E> createElementSet() {
                 return Sets.intersection(Multiset.this.elementSet(), multiset2.elementSet());
             }
 
-            @Override // com.google.common.collect.AbstractMultiset
+            @Override
             Iterator<E> elementIterator() {
                 throw new AssertionError("should never be called");
             }
 
-            @Override // com.google.common.collect.AbstractMultiset
+            @Override
             Iterator<Multiset.Entry<E>> entryIterator() {
                 final Iterator<Multiset.Entry<E>> it = Multiset.this.entrySet().iterator();
-                return new AbstractIterator<Multiset.Entry<E>>(this) { // from class: com.google.common.collect.Multisets.2.1
-                    final /* synthetic */ AnonymousClass2 this$0;
+                return new AbstractIterator<Multiset.Entry<E>>(this) {
+                    final AnonymousClass2 this$0;
 
                     {
                         this.this$0 = this;
                     }
 
-                    /* JADX INFO: Access modifiers changed from: protected */
-                    @Override // com.google.common.collect.AbstractIterator
+                    @Override
                     @CheckForNull
                     public Multiset.Entry<E> computeNext() {
                         while (it.hasNext()) {
@@ -403,55 +389,53 @@ public final class Multisets {
     public static <E> Multiset<E> sum(final Multiset<? extends E> multiset1, final Multiset<? extends E> multiset2) {
         Preconditions.checkNotNull(multiset1);
         Preconditions.checkNotNull(multiset2);
-        return new ViewMultiset<E>() { // from class: com.google.common.collect.Multisets.3
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        return new ViewMultiset<E>() {
             {
                 super();
             }
 
-            @Override // com.google.common.collect.AbstractMultiset, java.util.AbstractCollection, java.util.Collection, com.google.common.collect.Multiset
+            @Override
             public boolean contains(@CheckForNull Object element) {
                 return Multiset.this.contains(element) || multiset2.contains(element);
             }
 
-            @Override // com.google.common.collect.AbstractMultiset, java.util.AbstractCollection, java.util.Collection
+            @Override
             public boolean isEmpty() {
                 return Multiset.this.isEmpty() && multiset2.isEmpty();
             }
 
-            @Override // com.google.common.collect.Multisets.ViewMultiset, java.util.AbstractCollection, java.util.Collection, com.google.common.collect.Multiset
+            @Override
             public int size() {
                 return IntMath.saturatedAdd(Multiset.this.size(), multiset2.size());
             }
 
-            @Override // com.google.common.collect.Multiset
+            @Override
             public int count(@CheckForNull Object element) {
                 return Multiset.this.count(element) + multiset2.count(element);
             }
 
-            @Override // com.google.common.collect.AbstractMultiset
+            @Override
             Set<E> createElementSet() {
                 return Sets.union(Multiset.this.elementSet(), multiset2.elementSet());
             }
 
-            @Override // com.google.common.collect.AbstractMultiset
+            @Override
             Iterator<E> elementIterator() {
                 throw new AssertionError("should never be called");
             }
 
-            @Override // com.google.common.collect.AbstractMultiset
+            @Override
             Iterator<Multiset.Entry<E>> entryIterator() {
                 final Iterator<Multiset.Entry<E>> it = Multiset.this.entrySet().iterator();
                 final Iterator<Multiset.Entry<E>> it2 = multiset2.entrySet().iterator();
-                return new AbstractIterator<Multiset.Entry<E>>(this) { // from class: com.google.common.collect.Multisets.3.1
-                    final /* synthetic */ AnonymousClass3 this$0;
+                return new AbstractIterator<Multiset.Entry<E>>(this) {
+                    final AnonymousClass3 this$0;
 
                     {
                         this.this$0 = this;
                     }
 
-                    /* JADX INFO: Access modifiers changed from: protected */
-                    @Override // com.google.common.collect.AbstractIterator
+                    @Override
                     @CheckForNull
                     public Multiset.Entry<E> computeNext() {
                         if (it.hasNext()) {
@@ -476,13 +460,12 @@ public final class Multisets {
     public static <E> Multiset<E> difference(final Multiset<E> multiset1, final Multiset<?> multiset2) {
         Preconditions.checkNotNull(multiset1);
         Preconditions.checkNotNull(multiset2);
-        return new ViewMultiset<E>() { // from class: com.google.common.collect.Multisets.4
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        return new ViewMultiset<E>() {
             {
                 super();
             }
 
-            @Override // com.google.common.collect.Multiset
+            @Override
             public int count(@CheckForNull Object element) {
                 int count = Multiset.this.count(element);
                 if (count == 0) {
@@ -491,22 +474,22 @@ public final class Multisets {
                 return Math.max(0, count - multiset2.count(element));
             }
 
-            @Override // com.google.common.collect.Multisets.ViewMultiset, com.google.common.collect.AbstractMultiset, java.util.AbstractCollection, java.util.Collection
+            @Override
             public void clear() {
                 throw new UnsupportedOperationException();
             }
 
-            @Override // com.google.common.collect.AbstractMultiset
+            @Override
             Iterator<E> elementIterator() {
                 final Iterator<Multiset.Entry<E>> it = Multiset.this.entrySet().iterator();
-                return new AbstractIterator<E>(this) { // from class: com.google.common.collect.Multisets.4.1
-                    final /* synthetic */ AnonymousClass4 this$0;
+                return new AbstractIterator<E>(this) {
+                    final AnonymousClass4 this$0;
 
                     {
                         this.this$0 = this;
                     }
 
-                    @Override // com.google.common.collect.AbstractIterator
+                    @Override
                     @CheckForNull
                     protected E computeNext() {
                         while (it.hasNext()) {
@@ -521,18 +504,17 @@ public final class Multisets {
                 };
             }
 
-            @Override // com.google.common.collect.AbstractMultiset
+            @Override
             Iterator<Multiset.Entry<E>> entryIterator() {
                 final Iterator<Multiset.Entry<E>> it = Multiset.this.entrySet().iterator();
-                return new AbstractIterator<Multiset.Entry<E>>(this) { // from class: com.google.common.collect.Multisets.4.2
-                    final /* synthetic */ AnonymousClass4 this$0;
+                return new AbstractIterator<Multiset.Entry<E>>(this) {
+                    final AnonymousClass4 this$0;
 
                     {
                         this.this$0 = this;
                     }
 
-                    /* JADX INFO: Access modifiers changed from: protected */
-                    @Override // com.google.common.collect.AbstractIterator
+                    @Override
                     @CheckForNull
                     public Multiset.Entry<E> computeNext() {
                         while (it.hasNext()) {
@@ -548,7 +530,7 @@ public final class Multisets {
                 };
             }
 
-            @Override // com.google.common.collect.Multisets.ViewMultiset, com.google.common.collect.AbstractMultiset
+            @Override
             int distinctElements() {
                 return Iterators.size(entryIterator());
             }
@@ -620,9 +602,11 @@ public final class Multisets {
         return z;
     }
 
-    /* loaded from: classes4.dex */
     static abstract class AbstractEntry<E> implements Multiset.Entry<E> {
-        @Override // com.google.common.collect.Multiset.Entry
+        AbstractEntry() {
+        }
+
+        @Override
         public boolean equals(@CheckForNull Object object) {
             if (object instanceof Multiset.Entry) {
                 Multiset.Entry entry = (Multiset.Entry) object;
@@ -633,13 +617,13 @@ public final class Multisets {
             return false;
         }
 
-        @Override // com.google.common.collect.Multiset.Entry
+        @Override
         public int hashCode() {
             E element = getElement();
             return getCount() ^ (element == null ? 0 : element.hashCode());
         }
 
-        @Override // com.google.common.collect.Multiset.Entry
+        @Override
         public String toString() {
             String valueOf = String.valueOf(getElement());
             int count = getCount();
@@ -647,8 +631,7 @@ public final class Multisets {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean equalsImpl(Multiset<?> multiset, @CheckForNull Object object) {
+    static boolean equalsImpl(Multiset<?> multiset, @CheckForNull Object object) {
         if (object == multiset) {
             return true;
         }
@@ -666,8 +649,7 @@ public final class Multisets {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <E> boolean addAllImpl(Multiset<E> self, Collection<? extends E> elements) {
+    static <E> boolean addAllImpl(Multiset<E> self, Collection<? extends E> elements) {
         Preconditions.checkNotNull(self);
         Preconditions.checkNotNull(elements);
         if (elements instanceof Multiset) {
@@ -700,16 +682,14 @@ public final class Multisets {
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean removeAllImpl(Multiset<?> self, Collection<?> elementsToRemove) {
+    static boolean removeAllImpl(Multiset<?> self, Collection<?> elementsToRemove) {
         if (elementsToRemove instanceof Multiset) {
             elementsToRemove = ((Multiset) elementsToRemove).elementSet();
         }
         return self.elementSet().removeAll(elementsToRemove);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean retainAllImpl(Multiset<?> self, Collection<?> elementsToRetain) {
+    static boolean retainAllImpl(Multiset<?> self, Collection<?> elementsToRetain) {
         Preconditions.checkNotNull(elementsToRetain);
         if (elementsToRetain instanceof Multiset) {
             elementsToRetain = ((Multiset) elementsToRetain).elementSet();
@@ -717,8 +697,7 @@ public final class Multisets {
         return self.elementSet().retainAll(elementsToRetain);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <E> int setCountImpl(Multiset<E> self, @ParametricNullness E element, int count) {
+    static <E> int setCountImpl(Multiset<E> self, @ParametricNullness E element, int count) {
         CollectPreconditions.checkNonnegative(count, "count");
         int count2 = self.count(element);
         int i = count - count2;
@@ -732,8 +711,7 @@ public final class Multisets {
         return count2;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <E> boolean setCountImpl(Multiset<E> self, @ParametricNullness E element, int oldCount, int newCount) {
+    static <E> boolean setCountImpl(Multiset<E> self, @ParametricNullness E element, int oldCount, int newCount) {
         CollectPreconditions.checkNonnegative(oldCount, "oldCount");
         CollectPreconditions.checkNonnegative(newCount, "newCount");
         if (self.count(element) == oldCount) {
@@ -743,13 +721,11 @@ public final class Multisets {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <E> Iterator<E> elementIterator(Iterator<Multiset.Entry<E>> entryIterator) {
-        return new TransformedIterator<Multiset.Entry<E>, E>(entryIterator) { // from class: com.google.common.collect.Multisets.5
-            /* JADX INFO: Access modifiers changed from: package-private */
-            @Override // com.google.common.collect.TransformedIterator
+    static <E> Iterator<E> elementIterator(Iterator<Multiset.Entry<E>> entryIterator) {
+        return new TransformedIterator<Multiset.Entry<E>, E>(entryIterator) {
+            @Override
             @ParametricNullness
-            public /* bridge */ /* synthetic */ Object transform(Object entry) {
+            Object transform(Object entry) {
                 return transform((Multiset.Entry) ((Multiset.Entry) entry));
             }
 
@@ -760,49 +736,53 @@ public final class Multisets {
         };
     }
 
-    /* loaded from: classes4.dex */
     static abstract class ElementSet<E> extends Sets.ImprovedAbstractSet<E> {
-        @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+        @Override
         public abstract Iterator<E> iterator();
 
         abstract Multiset<E> multiset();
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        ElementSet() {
+        }
+
+        @Override
         public void clear() {
             multiset().clear();
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean contains(@CheckForNull Object o) {
             return multiset().contains(o);
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean containsAll(Collection<?> c) {
             return multiset().containsAll(c);
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean isEmpty() {
             return multiset().isEmpty();
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean remove(@CheckForNull Object o) {
             return multiset().remove(o, Integer.MAX_VALUE) > 0;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public int size() {
             return multiset().entrySet().size();
         }
     }
 
-    /* loaded from: classes4.dex */
     static abstract class EntrySet<E> extends Sets.ImprovedAbstractSet<Multiset.Entry<E>> {
         abstract Multiset<E> multiset();
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        EntrySet() {
+        }
+
+        @Override
         public boolean contains(@CheckForNull Object o) {
             if (o instanceof Multiset.Entry) {
                 Multiset.Entry entry = (Multiset.Entry) o;
@@ -813,7 +793,7 @@ public final class Multisets {
             return false;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean remove(@CheckForNull Object object) {
             if (object instanceof Multiset.Entry) {
                 Multiset.Entry entry = (Multiset.Entry) object;
@@ -826,20 +806,17 @@ public final class Multisets {
             return false;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public void clear() {
             multiset().clear();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <E> Iterator<E> iteratorImpl(Multiset<E> multiset) {
+    static <E> Iterator<E> iteratorImpl(Multiset<E> multiset) {
         return new MultisetIteratorImpl(multiset, multiset.entrySet().iterator());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class MultisetIteratorImpl<E> implements Iterator<E> {
+    static final class MultisetIteratorImpl<E> implements Iterator<E> {
         private boolean canRemove;
         @CheckForNull
         private Multiset.Entry<E> currentEntry;
@@ -853,12 +830,12 @@ public final class Multisets {
             this.entryIterator = entryIterator;
         }
 
-        @Override // java.util.Iterator
+        @Override
         public boolean hasNext() {
             return this.laterCount > 0 || this.entryIterator.hasNext();
         }
 
-        @Override // java.util.Iterator
+        @Override
         @ParametricNullness
         public E next() {
             if (!hasNext()) {
@@ -876,7 +853,7 @@ public final class Multisets {
             return (E) ((Multiset.Entry) java.util.Objects.requireNonNull(this.currentEntry)).getElement();
         }
 
-        @Override // java.util.Iterator
+        @Override
         public void remove() {
             CollectPreconditions.checkRemove(this.canRemove);
             if (this.totalCount == 1) {
@@ -889,8 +866,7 @@ public final class Multisets {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int linearTimeSizeImpl(Multiset<?> multiset) {
+    static int linearTimeSizeImpl(Multiset<?> multiset) {
         long j = 0;
         for (Multiset.Entry<?> entry : multiset.entrySet()) {
             j += entry.getCount();
@@ -898,8 +874,7 @@ public final class Multisets {
         return Ints.saturatedCast(j);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <T> Multiset<T> cast(Iterable<T> iterable) {
+    static <T> Multiset<T> cast(Iterable<T> iterable) {
         return (Multiset) iterable;
     }
 
@@ -909,40 +884,38 @@ public final class Multisets {
         return ImmutableMultiset.copyFromEntries(Arrays.asList(entryArr));
     }
 
-    /* loaded from: classes4.dex */
     private static final class DecreasingCount implements Comparator<Multiset.Entry<?>> {
         static final Comparator<Multiset.Entry<?>> INSTANCE = new DecreasingCount();
 
         private DecreasingCount() {
         }
 
-        @Override // java.util.Comparator
+        @Override
         public int compare(Multiset.Entry<?> entry1, Multiset.Entry<?> entry2) {
             return entry2.getCount() - entry1.getCount();
         }
     }
 
-    /* loaded from: classes4.dex */
     private static abstract class ViewMultiset<E> extends AbstractMultiset<E> {
         private ViewMultiset() {
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, com.google.common.collect.Multiset
+        @Override
         public int size() {
             return Multisets.linearTimeSizeImpl(this);
         }
 
-        @Override // com.google.common.collect.AbstractMultiset, java.util.AbstractCollection, java.util.Collection
+        @Override
         public void clear() {
             elementSet().clear();
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, com.google.common.collect.Multiset
+        @Override
         public Iterator<E> iterator() {
             return Multisets.iteratorImpl(this);
         }
 
-        @Override // com.google.common.collect.AbstractMultiset
+        @Override
         int distinctElements() {
             return elementSet().size();
         }

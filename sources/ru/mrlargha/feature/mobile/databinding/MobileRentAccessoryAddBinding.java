@@ -13,7 +13,6 @@ import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
 import ru.mrlargha.commonui.utils.ui.CustomEditText;
 import ru.mrlargha.feature.mobile.R;
-/* loaded from: classes6.dex */
 public final class MobileRentAccessoryAddBinding implements ViewBinding {
     public final CustomCardView btnCreateAdd;
     public final CustomCardView btnItem;
@@ -67,7 +66,7 @@ public final class MobileRentAccessoryAddBinding implements ViewBinding {
         this.tvSet = textView7;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ScrollView getRoot() {
         return this.rootView;
     }

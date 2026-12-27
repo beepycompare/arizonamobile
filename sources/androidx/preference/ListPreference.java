@@ -9,7 +9,6 @@ import android.util.AttributeSet;
 import android.util.Log;
 import androidx.core.content.res.TypedArrayUtils;
 import androidx.preference.Preference;
-/* loaded from: classes3.dex */
 public class ListPreference extends DialogPreference {
     private static final String TAG = "ListPreference";
     private CharSequence[] mEntries;
@@ -68,7 +67,7 @@ public class ListPreference extends DialogPreference {
         return this.mEntryValues;
     }
 
-    @Override // androidx.preference.Preference
+    @Override
     public void setSummary(CharSequence charSequence) {
         super.setSummary(charSequence);
         if (charSequence == null) {
@@ -78,7 +77,7 @@ public class ListPreference extends DialogPreference {
         }
     }
 
-    @Override // androidx.preference.Preference
+    @Override
     public CharSequence getSummary() {
         if (getSummaryProvider() != null) {
             return getSummaryProvider().provideSummary(this);
@@ -150,19 +149,18 @@ public class ListPreference extends DialogPreference {
         return findIndexOfValue(this.mValue);
     }
 
-    @Override // androidx.preference.Preference
+    @Override
     protected Object onGetDefaultValue(TypedArray typedArray, int i) {
         return typedArray.getString(i);
     }
 
-    @Override // androidx.preference.Preference
+    @Override
     protected void onSetInitialValue(Object obj) {
         setValue(getPersistedString((String) obj));
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.preference.Preference
-    public Parcelable onSaveInstanceState() {
+    @Override
+    protected Parcelable onSaveInstanceState() {
         Parcelable onSaveInstanceState = super.onSaveInstanceState();
         if (isPersistent()) {
             return onSaveInstanceState;
@@ -172,9 +170,8 @@ public class ListPreference extends DialogPreference {
         return savedState;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.preference.Preference
-    public void onRestoreInstanceState(Parcelable parcelable) {
+    @Override
+    protected void onRestoreInstanceState(Parcelable parcelable) {
         if (parcelable == null || !parcelable.getClass().equals(SavedState.class)) {
             super.onRestoreInstanceState(parcelable);
             return;
@@ -184,18 +181,14 @@ public class ListPreference extends DialogPreference {
         setValue(savedState.mValue);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static class SavedState extends Preference.BaseSavedState {
-        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.Creator<SavedState>() { // from class: androidx.preference.ListPreference.SavedState.1
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.Creator
+    private static class SavedState extends Preference.BaseSavedState {
+        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.Creator<SavedState>() {
+            @Override
             public SavedState createFromParcel(Parcel parcel) {
                 return new SavedState(parcel);
             }
 
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.Creator
+            @Override
             public SavedState[] newArray(int i) {
                 return new SavedState[i];
             }
@@ -211,14 +204,13 @@ public class ListPreference extends DialogPreference {
             super(parcelable);
         }
 
-        @Override // android.view.AbsSavedState, android.os.Parcelable
+        @Override
         public void writeToParcel(Parcel parcel, int i) {
             super.writeToParcel(parcel, i);
             parcel.writeString(this.mValue);
         }
     }
 
-    /* loaded from: classes3.dex */
     public static final class SimpleSummaryProvider implements Preference.SummaryProvider<ListPreference> {
         private static SimpleSummaryProvider sSimpleSummaryProvider;
 
@@ -232,7 +224,7 @@ public class ListPreference extends DialogPreference {
             return sSimpleSummaryProvider;
         }
 
-        @Override // androidx.preference.Preference.SummaryProvider
+        @Override
         public CharSequence provideSummary(ListPreference listPreference) {
             if (TextUtils.isEmpty(listPreference.getEntry())) {
                 return listPreference.getContext().getString(R.string.not_set);

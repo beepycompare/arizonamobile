@@ -105,15 +105,11 @@ import io.appmetrica.analytics.coreutils.internal.StringUtils;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
-import kotlin.Deprecated;
 import kotlin.KotlinNothingValueException;
 import kotlin.Metadata;
 import kotlin.NoWhenBranchMatchedException;
-import kotlin.ResultKt;
 import kotlin.Unit;
 import kotlin.collections.CollectionsKt;
-import kotlin.coroutines.Continuation;
-import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.jvm.JvmStatic;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
@@ -121,14 +117,10 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-import kotlin.math.MathKt;
 import kotlin.ranges.RangesKt;
 import kotlinx.coroutines.channels.Channel;
-import kotlinx.coroutines.channels.ChannelIterator;
 import kotlinx.coroutines.channels.ChannelKt;
-/* compiled from: AndroidComposeViewAccessibilityDelegateCompat.android.kt */
 @Metadata(d1 = {"\u0000þ\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\b\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010\t\n\u0002\b\u0005\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\r\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0010\r\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0010\u000e\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0007\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0015\n\u0002\u0018\u0002\n\u0002\b\u000f\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u0014\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0011\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0002\b\u001a\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\b\u0001\u0018\u0000 \u009d\u00022\u00020\u00012\u00020\u00022\u00020\u00032\u00020\u0004:\n\u009d\u0002\u009e\u0002\u009f\u0002 \u0002¡\u0002B\u000f\u0012\u0006\u0010\u0005\u001a\u00020\u0006¢\u0006\u0004\b\u0007\u0010\bJ\b\u0010-\u001a\u00020.H\u0002J\u0010\u0010z\u001a\u00020.2\u0006\u0010\u0005\u001a\u00020{H\u0016J\u0010\u0010|\u001a\u00020.2\u0006\u0010\u0005\u001a\u00020{H\u0016J\u0010\u0010}\u001a\u00020.2\u0006\u0010~\u001a\u00020\u0016H\u0016J\u0010\u0010\u007f\u001a\u00020.2\u0006\u0010~\u001a\u00020\u0016H\u0016J.\u0010\u0080\u0001\u001a\u00020\u00162\u0007\u0010\u0081\u0001\u001a\u00020\u00162\u0007\u0010\u0082\u0001\u001a\u00020\f2\b\u0010\u0083\u0001\u001a\u00030\u0084\u0001H\u0000¢\u0006\u0006\b\u0085\u0001\u0010\u0086\u0001J<\u0010\u0080\u0001\u001a\u00020\u00162\f\u0010]\u001a\b\u0012\u0004\u0012\u00020_0^2\u0007\u0010\u0081\u0001\u001a\u00020\u00162\u0007\u0010\u0082\u0001\u001a\u00020\f2\b\u0010\u0083\u0001\u001a\u00030\u0084\u0001H\u0002¢\u0006\u0006\b\u0087\u0001\u0010\u0088\u0001J\t\u0010\u0089\u0001\u001a\u00020\u0016H\u0002J\u0014\u0010\u008a\u0001\u001a\u0004\u0018\u00010F2\u0007\u0010\u008b\u0001\u001a\u00020\fH\u0002J\u000b\u0010\u008c\u0001\u001a\u0004\u0018\u00010FH\u0002J\u0013\u0010\u008d\u0001\u001a\u00030\u008e\u00012\u0007\u0010\u008f\u0001\u001a\u00020_H\u0002J2\u0010\u0090\u0001\u001a\u00030\u008e\u00012\b\u0010\u0091\u0001\u001a\u00030\u0092\u00012\b\u0010\u0093\u0001\u001a\u00030\u0092\u00012\b\u0010\u0094\u0001\u001a\u00030\u0092\u00012\b\u0010\u0095\u0001\u001a\u00030\u0092\u0001H\u0002J%\u0010\u0096\u0001\u001a\u00020.2\u0007\u0010\u008b\u0001\u001a\u00020\f2\u0007\u0010\u0097\u0001\u001a\u00020F2\b\u0010\u0098\u0001\u001a\u00030\u0099\u0001H\u0002J\u001c\u0010\u009a\u0001\u001a\u00020.2\b\u0010\u008f\u0001\u001a\u00030\u0099\u00012\u0007\u0010\u0097\u0001\u001a\u00020FH\u0002J\u0017\u0010\u009b\u0001\u001a\u00020.*\u00020F2\b\u0010\u008f\u0001\u001a\u00030\u0099\u0001H\u0002J\u0011\u0010\u009c\u0001\u001a\u0005\u0018\u00010\u009d\u0001*\u00030\u009e\u0001H\u0002J\u001c\u0010\u009f\u0001\u001a\u00020.2\b\u0010\u008f\u0001\u001a\u00030\u0099\u00012\u0007\u0010\u0097\u0001\u001a\u00020FH\u0002J\u0012\u0010 \u0001\u001a\u00020\u00162\u0007\u0010\u008b\u0001\u001a\u00020\fH\u0002J\u0012\u0010¡\u0001\u001a\u00020\u00162\u0007\u0010\u008b\u0001\u001a\u00020\fH\u0002JA\u0010¢\u0001\u001a\u00020\u00162\u0007\u0010\u008b\u0001\u001a\u00020\f2\u0007\u0010£\u0001\u001a\u00020\f2\u000b\b\u0002\u0010¤\u0001\u001a\u0004\u0018\u00010\f2\u0011\b\u0002\u0010¥\u0001\u001a\n\u0012\u0004\u0012\u00020n\u0018\u00010+H\u0002¢\u0006\u0003\u0010¦\u0001J\u0012\u0010§\u0001\u001a\u00020\u00162\u0007\u0010¨\u0001\u001a\u00020\u0015H\u0002J\u001b\u0010©\u0001\u001a\u00020\u00152\u0007\u0010\u008b\u0001\u001a\u00020\f2\u0007\u0010£\u0001\u001a\u00020\fH\u0003JD\u0010ª\u0001\u001a\u00020\u00152\u0007\u0010\u008b\u0001\u001a\u00020\f2\t\u0010«\u0001\u001a\u0004\u0018\u00010\f2\t\u0010¬\u0001\u001a\u0004\u0018\u00010\f2\t\u0010\u00ad\u0001\u001a\u0004\u0018\u00010\f2\t\u0010®\u0001\u001a\u0004\u0018\u00010OH\u0002¢\u0006\u0003\u0010¯\u0001J\u0012\u0010°\u0001\u001a\u00020\u00162\u0007\u0010\u008b\u0001\u001a\u00020\fH\u0002J'\u0010±\u0001\u001a\u00020\u00162\u0007\u0010\u008b\u0001\u001a\u00020\f2\u0007\u0010²\u0001\u001a\u00020\f2\n\u0010³\u0001\u001a\u0005\u0018\u00010´\u0001H\u0002J\u000e\u0010µ\u0001\u001a\u00020\u0016*\u00030\u0099\u0001H\u0003J\u000e\u0010¶\u0001\u001a\u00020\u0016*\u00030\u0099\u0001H\u0002J,\u0010·\u0001\u001a\u00030\u0084\u0001*\u00030\u0099\u00012\b\u0010¸\u0001\u001a\u00030\u0099\u00012\b\u0010¹\u0001\u001a\u00030\u0084\u0001H\u0002¢\u0006\u0006\bº\u0001\u0010»\u0001J,\u0010¼\u0001\u001a\u00030\u0084\u0001*\u00030\u0099\u00012\b\u0010¸\u0001\u001a\u00030\u0099\u00012\b\u0010½\u0001\u001a\u00030\u0084\u0001H\u0002¢\u0006\u0006\b¾\u0001\u0010»\u0001J0\u0010¿\u0001\u001a\u00020.2\u0007\u0010\u008b\u0001\u001a\u00020\f2\u0007\u0010\u0097\u0001\u001a\u00020F2\u0007\u0010À\u0001\u001a\u00020n2\n\u0010³\u0001\u001a\u0005\u0018\u00010´\u0001H\u0002J(\u0010Ã\u0001\u001a\u00030Ä\u00012\b\u0010\u008f\u0001\u001a\u00030\u0099\u00012\b\u0010Å\u0001\u001a\u00030\u008e\u00012\b\u0010Æ\u0001\u001a\u00030Ç\u0001H\u0002J\u0019\u0010È\u0001\u001a\u00030Ä\u0001*\u00030\u008e\u00012\b\u0010Å\u0001\u001a\u00030\u008e\u0001H\u0002J\"\u0010É\u0001\u001a\u0005\u0018\u00010Ê\u00012\n\u0010Ë\u0001\u001a\u0005\u0018\u00010\u0099\u00012\b\u0010Ì\u0001\u001a\u00030Ä\u0001H\u0002J,\u0010Í\u0001\u001a\u00030Î\u0001*\u00030Ç\u00012\b\u0010Ï\u0001\u001a\u00030Ð\u00012\b\u0010Ñ\u0001\u001a\u00030Ò\u0001H\u0002¢\u0006\u0006\bÓ\u0001\u0010Ô\u0001J%\u0010Õ\u0001\u001a\u0005\u0018\u00010\u008e\u0001*\u00030Î\u00012\b\u0010Ö\u0001\u001a\u00030\u0092\u00012\b\u0010×\u0001\u001a\u00030\u0092\u0001H\u0002J\u0011\u0010Ø\u0001\u001a\u0005\u0018\u00010Ù\u0001*\u00030Î\u0001H\u0002J%\u0010Ú\u0001\u001a\u0005\u0018\u00010Û\u0001*\u00030Î\u00012\b\u0010Ö\u0001\u001a\u00030\u0092\u00012\b\u0010×\u0001\u001a\u00030\u0092\u0001H\u0002J'\u0010Õ\u0001\u001a\u00030\u008e\u0001*\u00030Ä\u00012\n\b\u0002\u0010Ö\u0001\u001a\u00030\u0092\u00012\n\b\u0002\u0010×\u0001\u001a\u00030\u0092\u0001H\u0002J\u0019\u0010Ü\u0001\u001a\u00020\u00162\b\u0010¨\u0001\u001a\u00030Ý\u0001H\u0000¢\u0006\u0003\bÞ\u0001J#\u0010ß\u0001\u001a\u00020\f2\b\u0010à\u0001\u001a\u00030\u0092\u00012\b\u0010á\u0001\u001a\u00030\u0092\u0001H\u0001¢\u0006\u0003\bâ\u0001J\u0012\u0010ã\u0001\u001a\u00020.2\u0007\u0010\u008b\u0001\u001a\u00020\fH\u0002J\u0013\u0010ä\u0001\u001a\u00030å\u00012\u0007\u0010æ\u0001\u001a\u00020{H\u0016J4\u0010ç\u0001\u001a\u0005\u0018\u0001Hè\u0001\"\t\b\u0000\u0010è\u0001*\u00020O2\n\u0010®\u0001\u001a\u0005\u0018\u0001Hè\u00012\t\b\u0001\u0010Ï\u0001\u001a\u00020\fH\u0002¢\u0006\u0003\u0010é\u0001J\u000f\u0010ì\u0001\u001a\u00020.H\u0000¢\u0006\u0003\bí\u0001J\u0013\u0010î\u0001\u001a\u00020.H\u0080@¢\u0006\u0006\bï\u0001\u0010ð\u0001J\u0018\u0010ñ\u0001\u001a\u00020.2\u0007\u0010ò\u0001\u001a\u00020WH\u0000¢\u0006\u0003\bó\u0001J\u0012\u0010ô\u0001\u001a\u00020.2\u0007\u0010ò\u0001\u001a\u00020WH\u0002J\u0012\u0010õ\u0001\u001a\u00020.2\u0007\u0010ò\u0001\u001a\u00020WH\u0002J\u001b\u0010ö\u0001\u001a\u00020.2\u0007\u0010ò\u0001\u001a\u00020W2\u0007\u0010÷\u0001\u001a\u00020cH\u0002J\t\u0010ø\u0001\u001a\u00020.H\u0002J\t\u0010ù\u0001\u001a\u00020.H\u0002J\u0018\u0010ú\u0001\u001a\u00020.2\r\u0010û\u0001\u001a\b\u0012\u0004\u0012\u00020_0^H\u0002J\"\u0010\u0080\u0002\u001a\u00020\u00162\u0007\u0010\u0081\u0002\u001a\u00020\f2\u000e\u0010\u0082\u0002\u001a\t\u0012\u0005\u0012\u00030þ\u00010+H\u0002J\u0013\u0010\u0083\u0002\u001a\u00020.2\b\u0010\u0084\u0002\u001a\u00030þ\u0001H\u0002J&\u0010\u0085\u0002\u001a\u00020.2\u0007\u0010\u0086\u0002\u001a\u00020\f2\u0007\u0010¤\u0001\u001a\u00020\f2\t\u0010\u0087\u0002\u001a\u0004\u0018\u00010nH\u0002J\u001c\u0010\u0088\u0002\u001a\u00020.2\b\u0010\u0089\u0002\u001a\u00030\u0099\u00012\u0007\u0010\u008a\u0002\u001a\u00020vH\u0002J\u0012\u0010\u008b\u0002\u001a\u00020\f2\u0007\u0010\u0081\u0002\u001a\u00020\fH\u0002J.\u0010\u008c\u0002\u001a\u00020\u00162\b\u0010\u008f\u0001\u001a\u00030\u0099\u00012\u0007\u0010\u008d\u0002\u001a\u00020\f2\u0007\u0010\u008e\u0002\u001a\u00020\u00162\u0007\u0010\u008f\u0002\u001a\u00020\u0016H\u0002J\u0012\u0010\u0090\u0002\u001a\u00020.2\u0007\u0010\u0086\u0002\u001a\u00020\fH\u0002J.\u0010\u0091\u0002\u001a\u00020\u00162\b\u0010\u008f\u0001\u001a\u00030\u0099\u00012\u0007\u0010\u0092\u0002\u001a\u00020\f2\u0007\u0010\u0093\u0002\u001a\u00020\f2\u0007\u0010\u0094\u0002\u001a\u00020\u0016H\u0002J\u0013\u0010\u0095\u0002\u001a\u00020\f2\b\u0010\u008f\u0001\u001a\u00030\u0099\u0001H\u0002J\u0013\u0010\u0096\u0002\u001a\u00020\f2\b\u0010\u008f\u0001\u001a\u00030\u0099\u0001H\u0002J\u0013\u0010\u0097\u0002\u001a\u00020\u00162\b\u0010\u008f\u0001\u001a\u00030\u0099\u0001H\u0002J!\u0010\u0098\u0002\u001a\u0005\u0018\u00010\u0099\u00022\n\u0010\u008f\u0001\u001a\u0005\u0018\u00010\u0099\u00012\u0007\u0010\u008d\u0002\u001a\u00020\fH\u0002J\u0017\u0010\u009a\u0002\u001a\u0004\u0018\u00010n2\n\u0010\u008f\u0001\u001a\u0005\u0018\u00010\u0099\u0001H\u0002J\u0011\u0010\u009b\u0002\u001a\u0005\u0018\u00010\u009e\u0001*\u00030\u009c\u0002H\u0002R\u0011\u0010\u0005\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR$\u0010\u000b\u001a\u00020\f8\u0000@\u0000X\u0081\u000e¢\u0006\u0014\n\u0000\u0012\u0004\b\r\u0010\u000e\u001a\u0004\b\u000f\u0010\u0010\"\u0004\b\u0011\u0010\u0012R0\u0010\u0013\u001a\u000e\u0012\u0004\u0012\u00020\u0015\u0012\u0004\u0012\u00020\u00160\u00148\u0000@\u0000X\u0081\u000e¢\u0006\u0014\n\u0000\u0012\u0004\b\u0017\u0010\u000e\u001a\u0004\b\u0018\u0010\u0019\"\u0004\b\u001a\u0010\u001bR\u000e\u0010\u001c\u001a\u00020\u001dX\u0082\u0004¢\u0006\u0002\n\u0000R$\u0010\u001f\u001a\u00020\u00162\u0006\u0010\u001e\u001a\u00020\u0016@@X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b \u0010!\"\u0004\b\"\u0010#R\u001a\u0010$\u001a\u00020%X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b&\u0010'\"\u0004\b(\u0010)R\u0016\u0010*\u001a\n\u0012\u0004\u0012\u00020,\u0018\u00010+X\u0082\u000e¢\u0006\u0002\n\u0000R\u001a\u0010/\u001a\b\u0012\u0004\u0012\u00020,0+8BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b0\u00101R\u0014\u00102\u001a\u00020\u00168@X\u0080\u0004¢\u0006\u0006\u001a\u0004\b3\u0010!R\u0014\u00104\u001a\u00020\u00168BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b4\u0010!R\u001e\u00105\u001a\u0004\u0018\u00010\u0016X\u0080\u000e¢\u0006\u0010\n\u0002\u0010:\u001a\u0004\b6\u00107\"\u0004\b8\u00109R\u000e\u0010;\u001a\u00020<X\u0082\u0004¢\u0006\u0002\n\u0000R\u001c\u0010=\u001a\u0004\u0018\u00010<8BX\u0082\u0004¢\u0006\f\u0012\u0004\b>\u0010\u000e\u001a\u0004\b?\u0010@R\u0012\u0010A\u001a\u00060BR\u00020\u0000X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010C\u001a\u00020\fX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010D\u001a\u00020\fX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010E\u001a\u0004\u0018\u00010FX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010G\u001a\u0004\u0018\u00010FX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010H\u001a\u00020\u0016X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010I\u001a\b\u0012\u0004\u0012\u00020K0JX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010L\u001a\b\u0012\u0004\u0012\u00020K0JX\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010M\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020O0N0NX\u0082\u000e¢\u0006\u0002\n\u0000R\u001a\u0010P\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020O0Q0NX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010R\u001a\u00020\fX\u0082\u000e¢\u0006\u0002\n\u0000R\u0012\u0010S\u001a\u0004\u0018\u00010\fX\u0082\u000e¢\u0006\u0004\n\u0002\u0010TR\u0014\u0010U\u001a\b\u0012\u0004\u0012\u00020W0VX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010X\u001a\b\u0012\u0004\u0012\u00020.0YX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010Z\u001a\u00020\u0016X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010[\u001a\u0004\u0018\u00010\\X\u0082\u000e¢\u0006\u0002\n\u0000R\u001c\u0010]\u001a\b\u0012\u0004\u0012\u00020_0^8BX\u0082\u000e¢\u0006\b\n\u0000\u001a\u0004\b`\u0010aR\u000e\u0010b\u001a\u00020cX\u0082\u000e¢\u0006\u0002\n\u0000R\u001a\u0010d\u001a\u00020eX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bf\u0010g\"\u0004\bh\u0010iR\u001a\u0010j\u001a\u00020eX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bk\u0010g\"\u0004\bl\u0010iR\u0014\u0010m\u001a\u00020nX\u0080D¢\u0006\b\n\u0000\u001a\u0004\bo\u0010pR\u0014\u0010q\u001a\u00020nX\u0080D¢\u0006\b\n\u0000\u001a\u0004\br\u0010pR\u000e\u0010s\u001a\u00020tX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010u\u001a\b\u0012\u0004\u0012\u00020v0JX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010w\u001a\u00020vX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010x\u001a\u00020\u0016X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010y\u001a\u00020eX\u0082\u0004¢\u0006\u0002\n\u0000R\u001c\u0010\u008d\u0001\u001a\u00030\u008e\u0001*\u00020F8BX\u0082\u0004¢\u0006\b\u001a\u0006\bÁ\u0001\u0010Â\u0001R\u0010\u0010ê\u0001\u001a\u00030ë\u0001X\u0082\u0004¢\u0006\u0002\n\u0000R\u0017\u0010ü\u0001\u001a\n\u0012\u0005\u0012\u00030þ\u00010ý\u0001X\u0082\u0004¢\u0006\u0002\n\u0000R\u001c\u0010ÿ\u0001\u001a\u000f\u0012\u0005\u0012\u00030þ\u0001\u0012\u0004\u0012\u00020.0\u0014X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006¢\u0002"}, d2 = {"Landroidx/compose/ui/platform/AndroidComposeViewAccessibilityDelegateCompat;", "Landroidx/core/view/AccessibilityDelegateCompat;", "Landroid/view/View$OnAttachStateChangeListener;", "Landroid/view/accessibility/AccessibilityManager$AccessibilityStateChangeListener;", "Landroid/view/accessibility/AccessibilityManager$TouchExplorationStateChangeListener;", "view", "Landroidx/compose/ui/platform/AndroidComposeView;", "<init>", "(Landroidx/compose/ui/platform/AndroidComposeView;)V", "getView", "()Landroidx/compose/ui/platform/AndroidComposeView;", "hoveredVirtualViewId", "", "getHoveredVirtualViewId$ui$annotations", "()V", "getHoveredVirtualViewId$ui", "()I", "setHoveredVirtualViewId$ui", "(I)V", "onSendAccessibilityEvent", "Lkotlin/Function1;", "Landroid/view/accessibility/AccessibilityEvent;", "", "getOnSendAccessibilityEvent$ui$annotations", "getOnSendAccessibilityEvent$ui", "()Lkotlin/jvm/functions/Function1;", "setOnSendAccessibilityEvent$ui", "(Lkotlin/jvm/functions/Function1;)V", "accessibilityManager", "Landroid/view/accessibility/AccessibilityManager;", "value", "accessibilityForceEnabledForTesting", "getAccessibilityForceEnabledForTesting$ui", "()Z", "setAccessibilityForceEnabledForTesting$ui", "(Z)V", "SendRecurringAccessibilityEventsIntervalMillis", "", "getSendRecurringAccessibilityEventsIntervalMillis$ui", "()J", "setSendRecurringAccessibilityEventsIntervalMillis$ui", "(J)V", "_enabledServices", "", "Landroid/accessibilityservice/AccessibilityServiceInfo;", "resetEnabledAccessibilityServiceList", "", "enabledServices", "getEnabledServices", "()Ljava/util/List;", "isEnabled", "isEnabled$ui", "isTouchExplorationEnabled", "requestFromAccessibilityToolForTesting", "getRequestFromAccessibilityToolForTesting$ui", "()Ljava/lang/Boolean;", "setRequestFromAccessibilityToolForTesting$ui", "(Ljava/lang/Boolean;)V", "Ljava/lang/Boolean;", "legacyMainHandler", "Landroid/os/Handler;", "handler", "getHandler$annotations", "getHandler", "()Landroid/os/Handler;", "nodeProvider", "Landroidx/compose/ui/platform/AndroidComposeViewAccessibilityDelegateCompat$ComposeAccessibilityNodeProvider;", "accessibilityFocusedVirtualViewId", "focusedVirtualViewId", "currentlyAccessibilityFocusedANI", "Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat;", "currentlyFocusedANI", "sendingFocusAffectingEvent", "pendingHorizontalScrollEvents", "Landroidx/collection/MutableIntObjectMap;", "Landroidx/compose/ui/semantics/ScrollAxisRange;", "pendingVerticalScrollEvents", "actionIdToLabel", "Landroidx/collection/SparseArrayCompat;", "", "labelToActionId", "Landroidx/collection/MutableObjectIntMap;", "accessibilityCursorPosition", "previousTraversedNode", "Ljava/lang/Integer;", "subtreeChangedLayoutNodes", "Landroidx/collection/ArraySet;", "Landroidx/compose/ui/node/LayoutNode;", "boundsUpdateChannel", "Lkotlinx/coroutines/channels/Channel;", "currentSemanticsNodesInvalidated", "pendingTextTraversedEvent", "Landroidx/compose/ui/platform/AndroidComposeViewAccessibilityDelegateCompat$PendingTextTraversedEvent;", "currentSemanticsNodes", "Landroidx/collection/IntObjectMap;", "Landroidx/compose/ui/semantics/SemanticsNodeWithAdjustedBounds;", "getCurrentSemanticsNodes", "()Landroidx/collection/IntObjectMap;", "paneDisplayed", "Landroidx/collection/MutableIntSet;", "idToBeforeMap", "Landroidx/collection/MutableIntIntMap;", "getIdToBeforeMap$ui", "()Landroidx/collection/MutableIntIntMap;", "setIdToBeforeMap$ui", "(Landroidx/collection/MutableIntIntMap;)V", "idToAfterMap", "getIdToAfterMap$ui", "setIdToAfterMap$ui", "ExtraDataTestTraversalBeforeVal", "", "getExtraDataTestTraversalBeforeVal$ui", "()Ljava/lang/String;", "ExtraDataTestTraversalAfterVal", "getExtraDataTestTraversalAfterVal$ui", "urlSpanCache", "Landroidx/compose/ui/text/platform/URLSpanCache;", "previousSemanticsNodes", "Landroidx/compose/ui/platform/SemanticsNodeCopy;", "previousSemanticsRoot", "checkingForSemanticsChanges", "drawingOrder", "onViewAttachedToWindow", "Landroid/view/View;", "onViewDetachedFromWindow", "onAccessibilityStateChanged", "enabled", "onTouchExplorationStateChanged", "canScroll", "vertical", "direction", "position", "Landroidx/compose/ui/geometry/Offset;", "canScroll-0AR0LA0$ui", "(ZIJ)Z", "canScroll-moWRBKg", "(Landroidx/collection/IntObjectMap;ZIJ)Z", "isRequestFromAccessibilityTool", "createNodeInfo", "virtualViewId", "emptyNodeInfoOrNull", "boundsInScreen", "Landroid/graphics/Rect;", "node", "toBoundsInScreen", TtmlNode.LEFT, "", "top", TtmlNode.RIGHT, "bottom", "populateAccessibilityNodeInfoProperties", "info", "semanticsNode", "Landroidx/compose/ui/semantics/SemanticsNode;", "setContentInvalid", "setInvisibleIfEmptyBounds", "toSpannableString", "Landroid/text/SpannableString;", "Landroidx/compose/ui/text/AnnotatedString;", "setText", "isAccessibilityFocused", "requestAccessibilityFocus", "sendEventForVirtualView", "eventType", "contentChangeType", "contentDescription", "(IILjava/lang/Integer;Ljava/util/List;)Z", "sendEvent", "event", "createEvent", "createTextSelectionChangedEvent", "fromIndex", "toIndex", "itemCount", "text", "(ILjava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/CharSequence;)Landroid/view/accessibility/AccessibilityEvent;", "clearAccessibilityFocus", "performActionHelper", "action", "arguments", "Landroid/os/Bundle;", "legacyScrollOntoScreen", "scrollOntoScreen", "adjustForReversedScrollingAndRtl", "scrollableAncestor", TypedValues.CycleType.S_WAVE_OFFSET, "adjustForReversedScrollingAndRtl-RE3cj74", "(Landroidx/compose/ui/semantics/SemanticsNode;Landroidx/compose/ui/semantics/SemanticsNode;J)J", "scrollDxDyForNodeVisible", "offsetAdjustment", "scrollDxDyForNodeVisible-RE3cj74", "addExtraDataToAccessibilityNodeInfoHelper", "extraDataKey", "getBoundsInScreen", "(Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat;)Landroid/graphics/Rect;", "getShapeBounds", "Landroidx/compose/ui/geometry/Rect;", "nodeBoundsInScreen", "shape", "Landroidx/compose/ui/graphics/Shape;", "toBoundsRelativeToNodeBounds", "toScreenCoords", "Landroid/graphics/RectF;", "textNode", "bounds", "createOutline", "Landroidx/compose/ui/graphics/Outline;", "size", "Landroidx/compose/ui/geometry/Size;", "layoutDirection", "Landroidx/compose/ui/unit/LayoutDirection;", "createOutline-12SF9DM", "(Landroidx/compose/ui/graphics/Shape;JLandroidx/compose/ui/unit/LayoutDirection;)Landroidx/compose/ui/graphics/Outline;", "toAndroidRect", "leftOffset", "topOffset", "toCornerArray", "", "toRegion", "Landroid/graphics/Region;", "dispatchHoverEvent", "Landroid/view/MotionEvent;", "dispatchHoverEvent$ui", "hitTestSemanticsAt", "x", "y", "hitTestSemanticsAt$ui", "updateHoveredVirtualView", "getAccessibilityNodeProvider", "Landroidx/core/view/accessibility/AccessibilityNodeProviderCompat;", "host", "trimToSize", ExifInterface.GPS_DIRECTION_TRUE, "(Ljava/lang/CharSequence;I)Ljava/lang/CharSequence;", "semanticsChangeChecker", "Ljava/lang/Runnable;", "onSemanticsChange", "onSemanticsChange$ui", "boundsUpdatesEventLoop", "boundsUpdatesEventLoop$ui", "(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "onLayoutChange", "layoutNode", "onLayoutChange$ui", "notifySubtreeAccessibilityStateChangedIfNeeded", "sendTypeViewScrolledAccessibilityEvent", "sendSubtreeChangeAccessibilityEvents", "subtreeChangedSemanticsNodesIds", "checkForSemanticsChanges", "updateSemanticsNodesCopyAndPanes", "sendSemanticsPropertyChangeEvents", "newSemanticsNodes", "scrollObservationScopes", "", "Landroidx/compose/ui/platform/ScrollObservationScope;", "scheduleScrollEventIfNeededLambda", "registerScrollingId", TtmlNode.ATTR_ID, "oldScrollObservationScopes", "scheduleScrollEventIfNeeded", "scrollObservationScope", "sendPaneChangeEvents", "semanticsNodeId", "title", "sendAccessibilitySemanticsStructureChangeEvents", "newNode", "oldNode", "semanticsNodeIdToAccessibilityVirtualNodeId", "traverseAtGranularity", "granularity", "forward", "extendSelection", "sendPendingTextTraversedAtGranularityEvent", "setAccessibilitySelection", TtmlNode.START, TtmlNode.END, "traversalMode", "getAccessibilitySelectionStart", "getAccessibilitySelectionEnd", "isAccessibilitySelectionExtendable", "getIteratorForGranularity", "Landroidx/compose/ui/platform/AccessibilityIterators$TextSegmentIterator;", "getIterableTextForAccessibility", "getTextForTextField", "Landroidx/compose/ui/semantics/SemanticsConfiguration;", "Companion", "PendingTextTraversedEvent", "ComposeAccessibilityNodeProvider", "Api24Impl", "Api29Impl", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class AndroidComposeViewAccessibilityDelegateCompat extends AccessibilityDelegateCompat implements View.OnAttachStateChangeListener, AccessibilityManager.AccessibilityStateChangeListener, AccessibilityManager.TouchExplorationStateChangeListener {
     public static final int AccessibilityCursorPositionUndefined = -1;
     public static final int AccessibilitySliderStepsCount = 20;
@@ -190,25 +182,24 @@ public final class AndroidComposeViewAccessibilityDelegateCompat extends Accessi
     public static final int $stable = 8;
     private static final IntList AccessibilityActionsResourceIds = IntListKt.intListOf(R.id.accessibility_custom_action_0, R.id.accessibility_custom_action_1, R.id.accessibility_custom_action_2, R.id.accessibility_custom_action_3, R.id.accessibility_custom_action_4, R.id.accessibility_custom_action_5, R.id.accessibility_custom_action_6, R.id.accessibility_custom_action_7, R.id.accessibility_custom_action_8, R.id.accessibility_custom_action_9, R.id.accessibility_custom_action_10, R.id.accessibility_custom_action_11, R.id.accessibility_custom_action_12, R.id.accessibility_custom_action_13, R.id.accessibility_custom_action_14, R.id.accessibility_custom_action_15, R.id.accessibility_custom_action_16, R.id.accessibility_custom_action_17, R.id.accessibility_custom_action_18, R.id.accessibility_custom_action_19, R.id.accessibility_custom_action_20, R.id.accessibility_custom_action_21, R.id.accessibility_custom_action_22, R.id.accessibility_custom_action_23, R.id.accessibility_custom_action_24, R.id.accessibility_custom_action_25, R.id.accessibility_custom_action_26, R.id.accessibility_custom_action_27, R.id.accessibility_custom_action_28, R.id.accessibility_custom_action_29, R.id.accessibility_custom_action_30, R.id.accessibility_custom_action_31);
     private int hoveredVirtualViewId = Integer.MIN_VALUE;
-    private Function1<? super AccessibilityEvent, Boolean> onSendAccessibilityEvent = new Function1<AccessibilityEvent, Boolean>() { // from class: androidx.compose.ui.platform.AndroidComposeViewAccessibilityDelegateCompat$onSendAccessibilityEvent$1
-        /* JADX INFO: Access modifiers changed from: package-private */
+    private Function1<? super AccessibilityEvent, Boolean> onSendAccessibilityEvent = new Function1<AccessibilityEvent, Boolean>() {
         {
             super(1);
         }
 
-        @Override // kotlin.jvm.functions.Function1
+        @Override
         public final Boolean invoke(AccessibilityEvent accessibilityEvent) {
             return Boolean.valueOf(AndroidComposeViewAccessibilityDelegateCompat.this.getView().getParent().requestSendAccessibilityEvent(AndroidComposeViewAccessibilityDelegateCompat.this.getView(), accessibilityEvent));
         }
     };
 
-    private static /* synthetic */ void getHandler$annotations() {
+    private static void getHandler$annotations() {
     }
 
-    public static /* synthetic */ void getHoveredVirtualViewId$ui$annotations() {
+    public static void getHoveredVirtualViewId$ui$annotations() {
     }
 
-    public static /* synthetic */ void getOnSendAccessibilityEvent$ui$annotations() {
+    public static void getOnSendAccessibilityEvent$ui$annotations() {
     }
 
     public AndroidComposeViewAccessibilityDelegateCompat(AndroidComposeView androidComposeView) {
@@ -240,26 +231,24 @@ public final class AndroidComposeViewAccessibilityDelegateCompat extends Accessi
         this.previousSemanticsRoot = new SemanticsNodeCopy(androidComposeView.getSemanticsOwner().getUnmergedRootSemanticsNode(), IntObjectMapKt.intObjectMapOf());
         this.drawingOrder = IntIntMapKt.mutableIntIntMapOf();
         androidComposeView.addOnAttachStateChangeListener(this);
-        this.semanticsChangeChecker = new Runnable() { // from class: androidx.compose.ui.platform.AndroidComposeViewAccessibilityDelegateCompat$$ExternalSyntheticLambda0
-            @Override // java.lang.Runnable
+        this.semanticsChangeChecker = new Runnable() {
+            @Override
             public final void run() {
                 AndroidComposeViewAccessibilityDelegateCompat.semanticsChangeChecker$lambda$0(AndroidComposeViewAccessibilityDelegateCompat.this);
             }
         };
         this.scrollObservationScopes = new ArrayList();
-        this.scheduleScrollEventIfNeededLambda = new Function1<ScrollObservationScope, Unit>() { // from class: androidx.compose.ui.platform.AndroidComposeViewAccessibilityDelegateCompat$scheduleScrollEventIfNeededLambda$1
-            /* JADX INFO: Access modifiers changed from: package-private */
+        this.scheduleScrollEventIfNeededLambda = new Function1<ScrollObservationScope, Unit>() {
             {
                 super(1);
             }
 
-            @Override // kotlin.jvm.functions.Function1
-            public /* bridge */ /* synthetic */ Unit invoke(ScrollObservationScope scrollObservationScope) {
+            @Override
+            public Unit invoke(ScrollObservationScope scrollObservationScope) {
                 invoke2(scrollObservationScope);
                 return Unit.INSTANCE;
             }
 
-            /* renamed from: invoke  reason: avoid collision after fix types in other method */
             public final void invoke2(ScrollObservationScope scrollObservationScope) {
                 AndroidComposeViewAccessibilityDelegateCompat.this.scheduleScrollEventIfNeeded(scrollObservationScope);
             }
@@ -270,11 +259,9 @@ public final class AndroidComposeViewAccessibilityDelegateCompat extends Accessi
         return this.view;
     }
 
-    /* compiled from: AndroidComposeViewAccessibilityDelegateCompat.android.kt */
     @Metadata(d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0011\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0007X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\u0007X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u0007X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\u0007X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\u0007X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u0007X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\u0007X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0007X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\u0007X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0014\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0015\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0017\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0018\u001a\u00020\u0019X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u001a\u001a\u00020\u001bX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u001c"}, d2 = {"Landroidx/compose/ui/platform/AndroidComposeViewAccessibilityDelegateCompat$Companion;", "", "<init>", "()V", "InvalidId", "", "ClassName", "", "TextFieldClassName", "TextClassName", "LogTag", "ExtraDataTestTagKey", "ExtraDataIdKey", "ExtraDataShapeTypeKey", "ExtraDataShapeTypeRectangle", "ExtraDataShapeTypeRounded", "ExtraDataShapeTypeGeneric", "ExtraDataShapeRectKey", "ExtraDataShapeRectCornersKey", "ExtraDataShapeRegionKey", "ParcelSafeTextLength", "AccessibilityCursorPositionUndefined", "AccessibilitySliderStepsCount", "CONTENT_CHANGE_TYPE_CHECKED", "TextTraversedEventTimeoutMillis", "", "AccessibilityActionsResourceIds", "Landroidx/collection/IntList;", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes2.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
@@ -358,11 +345,8 @@ public final class AndroidComposeViewAccessibilityDelegateCompat extends Accessi
         return this.legacyMainHandler;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: AndroidComposeViewAccessibilityDelegateCompat.android.kt */
     @Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0004\n\u0002\u0010\t\n\u0002\b\f\b\u0002\u0018\u00002\u00020\u0001B7\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0005\u0012\u0006\u0010\u0007\u001a\u00020\u0005\u0012\u0006\u0010\b\u001a\u00020\u0005\u0012\u0006\u0010\t\u001a\u00020\n¢\u0006\u0004\b\u000b\u0010\fR\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010R\u0011\u0010\u0006\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0010R\u0011\u0010\u0007\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0012\u0010\u0010R\u0011\u0010\b\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0010R\u0011\u0010\t\u001a\u00020\n¢\u0006\b\n\u0000\u001a\u0004\b\u0014\u0010\u0015¨\u0006\u0016"}, d2 = {"Landroidx/compose/ui/platform/AndroidComposeViewAccessibilityDelegateCompat$PendingTextTraversedEvent;", "", "node", "Landroidx/compose/ui/semantics/SemanticsNode;", "action", "", "granularity", "fromIndex", "toIndex", "traverseTime", "", "<init>", "(Landroidx/compose/ui/semantics/SemanticsNode;IIIIJ)V", "getNode", "()Landroidx/compose/ui/semantics/SemanticsNode;", "getAction", "()I", "getGranularity", "getFromIndex", "getToIndex", "getTraverseTime", "()J", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes2.dex */
-    public static final class PendingTextTraversedEvent {
+    private static final class PendingTextTraversedEvent {
         private final int action;
         private final int fromIndex;
         private final int granularity;
@@ -404,12 +388,11 @@ public final class AndroidComposeViewAccessibilityDelegateCompat extends Accessi
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final IntObjectMap<SemanticsNodeWithAdjustedBounds> getCurrentSemanticsNodes() {
         if (this.currentSemanticsNodesInvalidated) {
             this.currentSemanticsNodesInvalidated = false;
-            this.currentSemanticsNodes = SemanticsOwnerKt.getAllUncoveredSemanticsNodesToIntObjectMap(this.view.getSemanticsOwner(), -1, new Function1<SemanticsNode, Boolean>() { // from class: androidx.compose.ui.platform.AndroidComposeViewAccessibilityDelegateCompat$currentSemanticsNodes$1
-                @Override // kotlin.jvm.functions.Function1
+            this.currentSemanticsNodes = SemanticsOwnerKt.getAllUncoveredSemanticsNodesToIntObjectMap(this.view.getSemanticsOwner(), -1, new Function1<SemanticsNode, Boolean>() {
+                @Override
                 public final Boolean invoke(SemanticsNode semanticsNode) {
                     return Boolean.valueOf(SemanticsNode_androidKt.isAccessibilityIgnoredLink(semanticsNode));
                 }
@@ -445,7 +428,7 @@ public final class AndroidComposeViewAccessibilityDelegateCompat extends Accessi
         return this.ExtraDataTestTraversalAfterVal;
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
+    @Override
     public void onViewAttachedToWindow(View view) {
         if (this.accessibilityManager.isEnabled()) {
             resetEnabledAccessibilityServiceList();
@@ -454,7 +437,7 @@ public final class AndroidComposeViewAccessibilityDelegateCompat extends Accessi
         this.accessibilityManager.addTouchExplorationStateChangeListener(this);
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
+    @Override
     public void onViewDetachedFromWindow(View view) {
         Handler handler = getHandler();
         Intrinsics.checkNotNull(handler);
@@ -463,17 +446,16 @@ public final class AndroidComposeViewAccessibilityDelegateCompat extends Accessi
         this.accessibilityManager.removeTouchExplorationStateChangeListener(this);
     }
 
-    @Override // android.view.accessibility.AccessibilityManager.AccessibilityStateChangeListener
+    @Override
     public void onAccessibilityStateChanged(boolean z) {
         resetEnabledAccessibilityServiceList();
     }
 
-    @Override // android.view.accessibility.AccessibilityManager.TouchExplorationStateChangeListener
+    @Override
     public void onTouchExplorationStateChanged(boolean z) {
         resetEnabledAccessibilityServiceList();
     }
 
-    /* renamed from: canScroll-0AR0LA0$ui  reason: not valid java name */
     public final boolean m7263canScroll0AR0LA0$ui(boolean z, int i, long j) {
         if (Intrinsics.areEqual(Looper.getMainLooper().getThread(), Thread.currentThread())) {
             return m7260canScrollmoWRBKg(getCurrentSemanticsNodes(), z, i, j);
@@ -481,7 +463,6 @@ public final class AndroidComposeViewAccessibilityDelegateCompat extends Accessi
         return false;
     }
 
-    /* renamed from: canScroll-moWRBKg  reason: not valid java name */
     private final boolean m7260canScrollmoWRBKg(IntObjectMap<SemanticsNodeWithAdjustedBounds> intObjectMap, boolean z, int i, long j) {
         SemanticsPropertyKey<ScrollAxisRange> horizontalScrollAxisRange;
         ScrollAxisRange scrollAxisRange;
@@ -554,7 +535,6 @@ public final class AndroidComposeViewAccessibilityDelegateCompat extends Accessi
         return AccessibilityManagerCompat.isRequestFromAccessibilityTool(this.accessibilityManager);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final AccessibilityNodeInfoCompat createNodeInfo(int i) {
         if (this.view.getComposeViewContext().getLifecycleOwner$ui().getLifecycle().getCurrentState() == Lifecycle.State.DESTROYED) {
             return emptyNodeInfoOrNull();
@@ -597,7 +577,6 @@ public final class AndroidComposeViewAccessibilityDelegateCompat extends Accessi
         return AccessibilityNodeInfoCompat.obtain();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final Rect boundsInScreen(SemanticsNodeWithAdjustedBounds semanticsNodeWithAdjustedBounds) {
         IntRect adjustedBounds = semanticsNodeWithAdjustedBounds.getAdjustedBounds();
         return toBoundsInScreen(adjustedBounds.getLeft(), adjustedBounds.getTop(), adjustedBounds.getRight(), adjustedBounds.getBottom());
@@ -1170,8 +1149,7 @@ public final class AndroidComposeViewAccessibilityDelegateCompat extends Accessi
         return false;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    static /* synthetic */ boolean sendEventForVirtualView$default(AndroidComposeViewAccessibilityDelegateCompat androidComposeViewAccessibilityDelegateCompat, int i, int i2, Integer num, List list, int i3, Object obj) {
+    static boolean sendEventForVirtualView$default(AndroidComposeViewAccessibilityDelegateCompat androidComposeViewAccessibilityDelegateCompat, int i, int i2, Integer num, List list, int i3, Object obj) {
         if ((i3 & 4) != 0) {
             num = null;
         }
@@ -1251,8 +1229,6 @@ public final class AndroidComposeViewAccessibilityDelegateCompat extends Accessi
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
     public final boolean performActionHelper(int i, int i2, Bundle bundle) {
         SemanticsNode semanticsNode;
         Function0 function0;
@@ -1577,65 +1553,17 @@ public final class AndroidComposeViewAccessibilityDelegateCompat extends Accessi
         return true;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:17:0x003b  */
-    /* JADX WARN: Removed duplicated region for block: B:19:0x007d  */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x001d A[ADDED_TO_REGION] */
-    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:7:0x001a -> B:8:0x001b). Please submit an issue!!! */
-    @Deprecated(message = "This method is deprecated. Use scrollOntoScreen instead.")
+    @kotlin.Deprecated(message = "This method is deprecated. Use scrollOntoScreen instead.")
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private final boolean legacyScrollOntoScreen(SemanticsNode semanticsNode) {
-        AccessibilityAction accessibilityAction;
-        boolean isRtl;
-        Function2 function2;
-        SemanticsConfiguration unmergedConfig$ui;
-        SemanticsConfiguration unmergedConfig$ui2;
-        SemanticsNode parent = semanticsNode.getParent();
-        if (parent != null && (unmergedConfig$ui2 = parent.getUnmergedConfig$ui()) != null) {
-            accessibilityAction = (AccessibilityAction) SemanticsConfigurationKt.getOrNull(unmergedConfig$ui2, SemanticsActions.INSTANCE.getScrollBy());
-            while (parent != null && accessibilityAction == null) {
-                parent = parent.getParent();
-                if (parent != null && (unmergedConfig$ui = parent.getUnmergedConfig$ui()) != null) {
-                    accessibilityAction = (AccessibilityAction) SemanticsConfigurationKt.getOrNull(unmergedConfig$ui, SemanticsActions.INSTANCE.getScrollBy());
-                }
-            }
-            if (parent != null) {
-                androidx.compose.ui.geometry.Rect boundsInRoot = semanticsNode.getBoundsInRoot();
-                return this.view.requestRectangleOnScreen(new Rect((int) Math.floor(boundsInRoot.getLeft()), (int) Math.floor(boundsInRoot.getTop()), MathKt.roundToInt((float) Math.ceil(boundsInRoot.getRight())), MathKt.roundToInt((float) Math.ceil(boundsInRoot.getBottom()))));
-            }
-            androidx.compose.ui.geometry.Rect boundsInParent = LayoutCoordinatesKt.boundsInParent(parent.getLayoutInfo().getCoordinates());
-            LayoutCoordinates parentLayoutCoordinates = parent.getLayoutInfo().getCoordinates().getParentLayoutCoordinates();
-            androidx.compose.ui.geometry.Rect m5140translatek4lQ0M = boundsInParent.m5140translatek4lQ0M(parentLayoutCoordinates != null ? LayoutCoordinatesKt.positionInRoot(parentLayoutCoordinates) : Offset.Companion.m5119getZeroF1C5BW0());
-            androidx.compose.ui.geometry.Rect m5143Recttz77jQw = RectKt.m5143Recttz77jQw(semanticsNode.m7388getPositionInRootF1C5BW0(), IntSizeKt.m8343toSizeozmzZPI(semanticsNode.m7391getSizeYbymL2g()));
-            ScrollAxisRange scrollAxisRange = (ScrollAxisRange) SemanticsConfigurationKt.getOrNull(parent.getUnmergedConfig$ui(), SemanticsProperties.INSTANCE.getHorizontalScrollAxisRange());
-            ScrollAxisRange scrollAxisRange2 = (ScrollAxisRange) SemanticsConfigurationKt.getOrNull(parent.getUnmergedConfig$ui(), SemanticsProperties.INSTANCE.getVerticalScrollAxisRange());
-            float legacyScrollOntoScreen$scrollDelta = legacyScrollOntoScreen$scrollDelta(m5143Recttz77jQw.getLeft() - m5140translatek4lQ0M.getLeft(), m5143Recttz77jQw.getRight() - m5140translatek4lQ0M.getRight());
-            if (scrollAxisRange != null && scrollAxisRange.getReverseScrolling()) {
-                legacyScrollOntoScreen$scrollDelta = -legacyScrollOntoScreen$scrollDelta;
-            }
-            isRtl = AndroidComposeViewAccessibilityDelegateCompat_androidKt.isRtl(semanticsNode);
-            if (isRtl) {
-                legacyScrollOntoScreen$scrollDelta = -legacyScrollOntoScreen$scrollDelta;
-            }
-            float legacyScrollOntoScreen$scrollDelta2 = legacyScrollOntoScreen$scrollDelta(m5143Recttz77jQw.getTop() - m5140translatek4lQ0M.getTop(), m5143Recttz77jQw.getBottom() - m5140translatek4lQ0M.getBottom());
-            if (scrollAxisRange2 != null && scrollAxisRange2.getReverseScrolling()) {
-                legacyScrollOntoScreen$scrollDelta2 = -legacyScrollOntoScreen$scrollDelta2;
-            }
-            return (accessibilityAction == null || (function2 = (Function2) accessibilityAction.getAction()) == null || !((Boolean) function2.invoke(Float.valueOf(legacyScrollOntoScreen$scrollDelta), Float.valueOf(legacyScrollOntoScreen$scrollDelta2))).booleanValue()) ? false : true;
-        }
-        accessibilityAction = null;
-        while (parent != null) {
-            parent = parent.getParent();
-            if (parent != null) {
-                accessibilityAction = (AccessibilityAction) SemanticsConfigurationKt.getOrNull(unmergedConfig$ui, SemanticsActions.INSTANCE.getScrollBy());
-            }
-            accessibilityAction = null;
-            while (parent != null) {
-            }
-        }
-        if (parent != null) {
-        }
+    private final boolean legacyScrollOntoScreen(androidx.compose.ui.semantics.SemanticsNode r8) {
+        /*
+            Method dump skipped, instructions count: 317
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.ui.platform.AndroidComposeViewAccessibilityDelegateCompat.legacyScrollOntoScreen(androidx.compose.ui.semantics.SemanticsNode):boolean");
     }
 
     private static final float legacyScrollOntoScreen$scrollDelta(float f, float f2) {
@@ -1645,60 +1573,117 @@ public final class AndroidComposeViewAccessibilityDelegateCompat extends Accessi
         return 0.0f;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:16:0x003a  */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x007c  */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x001d A[ADDED_TO_REGION] */
-    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:7:0x001a -> B:8:0x001b). Please submit an issue!!! */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private final boolean scrollOntoScreen(SemanticsNode semanticsNode) {
-        AccessibilityAction accessibilityAction;
-        SemanticsConfiguration unmergedConfig$ui;
-        SemanticsConfiguration unmergedConfig$ui2;
-        SemanticsNode parent = semanticsNode.getParent();
-        if (parent != null && (unmergedConfig$ui2 = parent.getUnmergedConfig$ui()) != null) {
-            accessibilityAction = (AccessibilityAction) SemanticsConfigurationKt.getOrNull(unmergedConfig$ui2, SemanticsActions.INSTANCE.getScrollBy());
-            while (accessibilityAction == null && parent != null) {
-                parent = parent.getParent();
-                if (parent != null && (unmergedConfig$ui = parent.getUnmergedConfig$ui()) != null) {
-                    accessibilityAction = (AccessibilityAction) SemanticsConfigurationKt.getOrNull(unmergedConfig$ui, SemanticsActions.INSTANCE.getScrollBy());
-                }
-            }
-            if (parent != null) {
-                androidx.compose.ui.geometry.Rect boundsInRoot = semanticsNode.getBoundsInRoot();
-                return this.view.requestRectangleOnScreen(new Rect((int) Math.floor(boundsInRoot.getLeft()), (int) Math.floor(boundsInRoot.getTop()), MathKt.roundToInt((float) Math.ceil(boundsInRoot.getRight())), MathKt.roundToInt((float) Math.ceil(boundsInRoot.getBottom()))));
-            }
-            long m5119getZeroF1C5BW0 = Offset.Companion.m5119getZeroF1C5BW0();
-            boolean z = false;
-            while (parent != null) {
-                AccessibilityAction accessibilityAction2 = (AccessibilityAction) SemanticsConfigurationKt.getOrNull(parent.getUnmergedConfig$ui(), SemanticsActions.INSTANCE.getScrollBy());
-                if (accessibilityAction2 != null) {
-                    long m7262scrollDxDyForNodeVisibleRE3cj74 = m7262scrollDxDyForNodeVisibleRE3cj74(semanticsNode, parent, m5119getZeroF1C5BW0);
-                    long m7259adjustForReversedScrollingAndRtlRE3cj74 = m7259adjustForReversedScrollingAndRtlRE3cj74(semanticsNode, parent, m7262scrollDxDyForNodeVisibleRE3cj74);
-                    Function2 function2 = (Function2) accessibilityAction2.getAction();
-                    z = (function2 != null && ((Boolean) function2.invoke(Float.valueOf(Float.intBitsToFloat((int) (m7259adjustForReversedScrollingAndRtlRE3cj74 >> 32))), Float.valueOf(Float.intBitsToFloat((int) (m7259adjustForReversedScrollingAndRtlRE3cj74 & 4294967295L))))).booleanValue()) || z;
-                    m5119getZeroF1C5BW0 = Offset.m5107minusMKHz9U(m5119getZeroF1C5BW0, m7262scrollDxDyForNodeVisibleRE3cj74);
-                }
-                parent = parent.getParent();
-            }
-            return z;
-        }
-        accessibilityAction = null;
-        while (accessibilityAction == null) {
-            parent = parent.getParent();
-            if (parent != null) {
-                accessibilityAction = (AccessibilityAction) SemanticsConfigurationKt.getOrNull(unmergedConfig$ui, SemanticsActions.INSTANCE.getScrollBy());
-            }
-            accessibilityAction = null;
-            while (accessibilityAction == null) {
-            }
-        }
-        if (parent != null) {
-        }
+    private final boolean scrollOntoScreen(androidx.compose.ui.semantics.SemanticsNode r15) {
+        /*
+            r14 = this;
+            androidx.compose.ui.semantics.SemanticsNode r0 = r15.getParent()
+            r1 = 0
+            if (r0 == 0) goto L1a
+            androidx.compose.ui.semantics.SemanticsConfiguration r2 = r0.getUnmergedConfig$ui()
+            if (r2 == 0) goto L1a
+            androidx.compose.ui.semantics.SemanticsActions r3 = androidx.compose.ui.semantics.SemanticsActions.INSTANCE
+            androidx.compose.ui.semantics.SemanticsPropertyKey r3 = r3.getScrollBy()
+            java.lang.Object r2 = androidx.compose.ui.semantics.SemanticsConfigurationKt.getOrNull(r2, r3)
+            androidx.compose.ui.semantics.AccessibilityAction r2 = (androidx.compose.ui.semantics.AccessibilityAction) r2
+            goto L1b
+        L1a:
+            r2 = r1
+        L1b:
+            if (r2 != 0) goto L38
+            if (r0 == 0) goto L38
+            androidx.compose.ui.semantics.SemanticsNode r0 = r0.getParent()
+            if (r0 == 0) goto L1a
+            androidx.compose.ui.semantics.SemanticsConfiguration r2 = r0.getUnmergedConfig$ui()
+            if (r2 == 0) goto L1a
+            androidx.compose.ui.semantics.SemanticsActions r3 = androidx.compose.ui.semantics.SemanticsActions.INSTANCE
+            androidx.compose.ui.semantics.SemanticsPropertyKey r3 = r3.getScrollBy()
+            java.lang.Object r2 = androidx.compose.ui.semantics.SemanticsConfigurationKt.getOrNull(r2, r3)
+            androidx.compose.ui.semantics.AccessibilityAction r2 = (androidx.compose.ui.semantics.AccessibilityAction) r2
+            goto L1b
+        L38:
+            if (r0 != 0) goto L7c
+            androidx.compose.ui.geometry.Rect r15 = r15.getBoundsInRoot()
+            android.graphics.Rect r0 = new android.graphics.Rect
+            float r1 = r15.getLeft()
+            double r1 = (double) r1
+            double r1 = java.lang.Math.floor(r1)
+            float r1 = (float) r1
+            int r1 = (int) r1
+            float r2 = r15.getTop()
+            double r2 = (double) r2
+            double r2 = java.lang.Math.floor(r2)
+            float r2 = (float) r2
+            int r2 = (int) r2
+            float r3 = r15.getRight()
+            double r3 = (double) r3
+            double r3 = java.lang.Math.ceil(r3)
+            float r3 = (float) r3
+            int r3 = kotlin.math.MathKt.roundToInt(r3)
+            float r15 = r15.getBottom()
+            double r4 = (double) r15
+            double r4 = java.lang.Math.ceil(r4)
+            float r15 = (float) r4
+            int r15 = kotlin.math.MathKt.roundToInt(r15)
+            r0.<init>(r1, r2, r3, r15)
+            androidx.compose.ui.platform.AndroidComposeView r14 = r14.view
+            boolean r14 = r14.requestRectangleOnScreen(r0)
+            return r14
+        L7c:
+            androidx.compose.ui.geometry.Offset$Companion r1 = androidx.compose.ui.geometry.Offset.Companion
+            long r1 = r1.m5119getZeroF1C5BW0()
+            r3 = 0
+            r4 = r3
+        L84:
+            if (r0 == 0) goto Le0
+            androidx.compose.ui.semantics.SemanticsConfiguration r5 = r0.getUnmergedConfig$ui()
+            androidx.compose.ui.semantics.SemanticsActions r6 = androidx.compose.ui.semantics.SemanticsActions.INSTANCE
+            androidx.compose.ui.semantics.SemanticsPropertyKey r6 = r6.getScrollBy()
+            java.lang.Object r5 = androidx.compose.ui.semantics.SemanticsConfigurationKt.getOrNull(r5, r6)
+            androidx.compose.ui.semantics.AccessibilityAction r5 = (androidx.compose.ui.semantics.AccessibilityAction) r5
+            if (r5 == 0) goto Ldb
+            long r6 = r14.m7262scrollDxDyForNodeVisibleRE3cj74(r15, r0, r1)
+            long r8 = r14.m7259adjustForReversedScrollingAndRtlRE3cj74(r15, r0, r6)
+            kotlin.Function r5 = r5.getAction()
+            kotlin.jvm.functions.Function2 r5 = (kotlin.jvm.functions.Function2) r5
+            r10 = 1
+            if (r5 == 0) goto Ld2
+            r11 = 32
+            long r11 = r8 >> r11
+            int r11 = (int) r11
+            float r11 = java.lang.Float.intBitsToFloat(r11)
+            java.lang.Float r11 = java.lang.Float.valueOf(r11)
+            r12 = 4294967295(0xffffffff, double:2.1219957905E-314)
+            long r8 = r8 & r12
+            int r8 = (int) r8
+            float r8 = java.lang.Float.intBitsToFloat(r8)
+            java.lang.Float r8 = java.lang.Float.valueOf(r8)
+            java.lang.Object r5 = r5.invoke(r11, r8)
+            java.lang.Boolean r5 = (java.lang.Boolean) r5
+            boolean r5 = r5.booleanValue()
+            if (r5 != r10) goto Ld2
+            goto Ld4
+        Ld2:
+            if (r4 == 0) goto Ld6
+        Ld4:
+            r4 = r10
+            goto Ld7
+        Ld6:
+            r4 = r3
+        Ld7:
+            long r1 = androidx.compose.ui.geometry.Offset.m5107minusMKHz9U(r1, r6)
+        Ldb:
+            androidx.compose.ui.semantics.SemanticsNode r0 = r0.getParent()
+            goto L84
+        Le0:
+            return r4
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.ui.platform.AndroidComposeViewAccessibilityDelegateCompat.scrollOntoScreen(androidx.compose.ui.semantics.SemanticsNode):boolean");
     }
 
-    /* renamed from: adjustForReversedScrollingAndRtl-RE3cj74  reason: not valid java name */
     private final long m7259adjustForReversedScrollingAndRtlRE3cj74(SemanticsNode semanticsNode, SemanticsNode semanticsNode2, long j) {
         boolean isRtl;
         if (Offset.m5100equalsimpl0(j, Offset.Companion.m5119getZeroF1C5BW0())) {
@@ -1721,7 +1706,6 @@ public final class AndroidComposeViewAccessibilityDelegateCompat extends Accessi
         return Offset.m5095constructorimpl((Float.floatToRawIntBits(intBitsToFloat) << 32) | (Float.floatToRawIntBits(intBitsToFloat2) & 4294967295L));
     }
 
-    /* renamed from: scrollDxDyForNodeVisible-RE3cj74  reason: not valid java name */
     private final long m7262scrollDxDyForNodeVisibleRE3cj74(SemanticsNode semanticsNode, SemanticsNode semanticsNode2, long j) {
         androidx.compose.ui.geometry.Rect boundsInParent = LayoutCoordinatesKt.boundsInParent(semanticsNode2.getLayoutInfo().getCoordinates());
         LayoutCoordinates parentLayoutCoordinates = semanticsNode2.getLayoutInfo().getCoordinates().getParentLayoutCoordinates();
@@ -1737,7 +1721,6 @@ public final class AndroidComposeViewAccessibilityDelegateCompat extends Accessi
         return 0.0f;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void addExtraDataToAccessibilityNodeInfoHelper(int i, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat, String str, Bundle bundle) {
         SemanticsNode semanticsNode;
         float[] cornerArray;
@@ -1882,10 +1865,9 @@ public final class AndroidComposeViewAccessibilityDelegateCompat extends Accessi
         return rect;
     }
 
-    /* JADX WARN: Type inference failed for: r0v0, types: [androidx.compose.ui.platform.AndroidComposeViewAccessibilityDelegateCompat$getShapeBounds$shapeNodeMatcher$1] */
     private final androidx.compose.ui.geometry.Rect getShapeBounds(SemanticsNode semanticsNode, Rect rect, final Shape shape) {
         Modifier.Node node;
-        ?? r0 = new SemanticsPropertyReceiver() { // from class: androidx.compose.ui.platform.AndroidComposeViewAccessibilityDelegateCompat$getShapeBounds$shapeNodeMatcher$1
+        ?? r0 = new SemanticsPropertyReceiver() {
             private boolean hasMatchedShape;
 
             public final boolean getHasMatchedShape() {
@@ -1896,7 +1878,7 @@ public final class AndroidComposeViewAccessibilityDelegateCompat extends Accessi
                 this.hasMatchedShape = z;
             }
 
-            @Override // androidx.compose.ui.semantics.SemanticsPropertyReceiver
+            @Override
             public <T> void set(SemanticsPropertyKey<T> semanticsPropertyKey, T t) {
                 if (t == Shape.this) {
                     this.hasMatchedShape = true;
@@ -1994,7 +1976,6 @@ public final class AndroidComposeViewAccessibilityDelegateCompat extends Accessi
         return null;
     }
 
-    /* renamed from: createOutline-12SF9DM  reason: not valid java name */
     private final Outline m7261createOutline12SF9DM(Shape shape, long j, LayoutDirection layoutDirection) {
         return shape.mo344createOutlinePq9zytI(j, layoutDirection, this.view.getDensity());
     }
@@ -2031,7 +2012,7 @@ public final class AndroidComposeViewAccessibilityDelegateCompat extends Accessi
         return null;
     }
 
-    static /* synthetic */ Rect toAndroidRect$default(AndroidComposeViewAccessibilityDelegateCompat androidComposeViewAccessibilityDelegateCompat, androidx.compose.ui.geometry.Rect rect, float f, float f2, int i, Object obj) {
+    static Rect toAndroidRect$default(AndroidComposeViewAccessibilityDelegateCompat androidComposeViewAccessibilityDelegateCompat, androidx.compose.ui.geometry.Rect rect, float f, float f2, int i, Object obj) {
         if ((i & 1) != 0) {
             f = 0.0f;
         }
@@ -2106,7 +2087,7 @@ public final class AndroidComposeViewAccessibilityDelegateCompat extends Accessi
         sendEventForVirtualView$default(this, i2, 256, null, null, 12, null);
     }
 
-    @Override // androidx.core.view.AccessibilityDelegateCompat
+    @Override
     public AccessibilityNodeProviderCompat getAccessibilityNodeProvider(View view) {
         return this.nodeProvider;
     }
@@ -2127,8 +2108,7 @@ public final class AndroidComposeViewAccessibilityDelegateCompat extends Accessi
         return t2;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void semanticsChangeChecker$lambda$0(AndroidComposeViewAccessibilityDelegateCompat androidComposeViewAccessibilityDelegateCompat) {
+    static final void semanticsChangeChecker$lambda$0(AndroidComposeViewAccessibilityDelegateCompat androidComposeViewAccessibilityDelegateCompat) {
         Trace.beginSection("measureAndLayout");
         try {
             Owner.measureAndLayout$default(androidComposeViewAccessibilityDelegateCompat.view, false, 1, null);
@@ -2156,106 +2136,16 @@ public final class AndroidComposeViewAccessibilityDelegateCompat extends Accessi
         handler.post(this.semanticsChangeChecker);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:38:0x00c6, code lost:
-        if (kotlinx.coroutines.DelayKt.delay(r7, r0) == r1) goto L17;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0026  */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x004b  */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x0066  */
-    /* JADX WARN: Removed duplicated region for block: B:25:0x0067  */
-    /* JADX WARN: Removed duplicated region for block: B:28:0x0072 A[Catch: all -> 0x00d1, TryCatch #0 {all -> 0x00d1, blocks: (B:13:0x0032, B:22:0x005a, B:26:0x006a, B:28:0x0072, B:30:0x007b, B:32:0x0086, B:33:0x0097, B:36:0x00a4, B:37:0x00ab, B:18:0x0047, B:21:0x004e), top: B:45:0x0024 }] */
-    /* JADX WARN: Removed duplicated region for block: B:40:0x00c9  */
-    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:38:0x00c6 -> B:14:0x0035). Please submit an issue!!! */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final Object boundsUpdatesEventLoop$ui(Continuation<? super Unit> continuation) {
-        AndroidComposeViewAccessibilityDelegateCompat$boundsUpdatesEventLoop$1 androidComposeViewAccessibilityDelegateCompat$boundsUpdatesEventLoop$1;
-        int i;
-        MutableIntSet mutableIntSet;
-        ChannelIterator<Unit> it;
-        MutableIntSet mutableIntSet2;
-        Object hasNext;
-        try {
-            if (continuation instanceof AndroidComposeViewAccessibilityDelegateCompat$boundsUpdatesEventLoop$1) {
-                androidComposeViewAccessibilityDelegateCompat$boundsUpdatesEventLoop$1 = (AndroidComposeViewAccessibilityDelegateCompat$boundsUpdatesEventLoop$1) continuation;
-                if ((androidComposeViewAccessibilityDelegateCompat$boundsUpdatesEventLoop$1.label & Integer.MIN_VALUE) != 0) {
-                    androidComposeViewAccessibilityDelegateCompat$boundsUpdatesEventLoop$1.label -= Integer.MIN_VALUE;
-                    Object obj = androidComposeViewAccessibilityDelegateCompat$boundsUpdatesEventLoop$1.result;
-                    Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                    i = androidComposeViewAccessibilityDelegateCompat$boundsUpdatesEventLoop$1.label;
-                    if (i != 0) {
-                        ResultKt.throwOnFailure(obj);
-                        mutableIntSet = new MutableIntSet(0, 1, null);
-                        it = this.boundsUpdateChannel.iterator();
-                        androidComposeViewAccessibilityDelegateCompat$boundsUpdatesEventLoop$1.L$0 = mutableIntSet;
-                        androidComposeViewAccessibilityDelegateCompat$boundsUpdatesEventLoop$1.L$1 = it;
-                        androidComposeViewAccessibilityDelegateCompat$boundsUpdatesEventLoop$1.label = 1;
-                        hasNext = it.hasNext(androidComposeViewAccessibilityDelegateCompat$boundsUpdatesEventLoop$1);
-                        if (hasNext != coroutine_suspended) {
-                        }
-                    } else if (i == 1) {
-                        it = (ChannelIterator) androidComposeViewAccessibilityDelegateCompat$boundsUpdatesEventLoop$1.L$1;
-                        mutableIntSet2 = (MutableIntSet) androidComposeViewAccessibilityDelegateCompat$boundsUpdatesEventLoop$1.L$0;
-                        ResultKt.throwOnFailure(obj);
-                        if (!((Boolean) obj).booleanValue()) {
-                        }
-                    } else if (i != 2) {
-                        throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                    } else {
-                        it = (ChannelIterator) androidComposeViewAccessibilityDelegateCompat$boundsUpdatesEventLoop$1.L$1;
-                        mutableIntSet2 = (MutableIntSet) androidComposeViewAccessibilityDelegateCompat$boundsUpdatesEventLoop$1.L$0;
-                        ResultKt.throwOnFailure(obj);
-                        mutableIntSet = mutableIntSet2;
-                        androidComposeViewAccessibilityDelegateCompat$boundsUpdatesEventLoop$1.L$0 = mutableIntSet;
-                        androidComposeViewAccessibilityDelegateCompat$boundsUpdatesEventLoop$1.L$1 = it;
-                        androidComposeViewAccessibilityDelegateCompat$boundsUpdatesEventLoop$1.label = 1;
-                        hasNext = it.hasNext(androidComposeViewAccessibilityDelegateCompat$boundsUpdatesEventLoop$1);
-                        if (hasNext != coroutine_suspended) {
-                            return coroutine_suspended;
-                        }
-                        mutableIntSet2 = mutableIntSet;
-                        obj = hasNext;
-                        if (!((Boolean) obj).booleanValue()) {
-                            it.next();
-                            if (isEnabled$ui()) {
-                                int size = this.subtreeChangedLayoutNodes.size();
-                                for (int i2 = 0; i2 < size; i2++) {
-                                    LayoutNode valueAt = this.subtreeChangedLayoutNodes.valueAt(i2);
-                                    sendSubtreeChangeAccessibilityEvents(valueAt, mutableIntSet2);
-                                    sendTypeViewScrolledAccessibilityEvent(valueAt);
-                                }
-                                mutableIntSet2.clear();
-                                Handler handler = getHandler();
-                                if (!this.checkingForSemanticsChanges && handler != null) {
-                                    this.checkingForSemanticsChanges = true;
-                                    handler.post(this.semanticsChangeChecker);
-                                }
-                            }
-                            this.subtreeChangedLayoutNodes.clear();
-                            this.pendingHorizontalScrollEvents.clear();
-                            this.pendingVerticalScrollEvents.clear();
-                            long j = this.SendRecurringAccessibilityEventsIntervalMillis;
-                            androidComposeViewAccessibilityDelegateCompat$boundsUpdatesEventLoop$1.L$0 = mutableIntSet2;
-                            androidComposeViewAccessibilityDelegateCompat$boundsUpdatesEventLoop$1.L$1 = it;
-                            androidComposeViewAccessibilityDelegateCompat$boundsUpdatesEventLoop$1.label = 2;
-                        } else {
-                            this.subtreeChangedLayoutNodes.clear();
-                            return Unit.INSTANCE;
-                        }
-                    }
-                }
-            }
-            if (i != 0) {
-            }
-        } catch (Throwable th) {
-            this.subtreeChangedLayoutNodes.clear();
-            throw th;
-        }
-        androidComposeViewAccessibilityDelegateCompat$boundsUpdatesEventLoop$1 = new AndroidComposeViewAccessibilityDelegateCompat$boundsUpdatesEventLoop$1(this, continuation);
-        Object obj2 = androidComposeViewAccessibilityDelegateCompat$boundsUpdatesEventLoop$1.result;
-        Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i = androidComposeViewAccessibilityDelegateCompat$boundsUpdatesEventLoop$1.label;
+    public final java.lang.Object boundsUpdatesEventLoop$ui(kotlin.coroutines.Continuation<? super kotlin.Unit> r11) {
+        /*
+            Method dump skipped, instructions count: 216
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.ui.platform.AndroidComposeViewAccessibilityDelegateCompat.boundsUpdatesEventLoop$ui(kotlin.coroutines.Continuation):java.lang.Object");
     }
 
     public final void onLayoutChange$ui(LayoutNode layoutNode) {
@@ -2265,7 +2155,6 @@ public final class AndroidComposeViewAccessibilityDelegateCompat extends Accessi
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void notifySubtreeAccessibilityStateChangedIfNeeded(LayoutNode layoutNode) {
         if (this.subtreeChangedLayoutNodes.add(layoutNode)) {
             this.boundsUpdateChannel.mo9057trySendJP2dKIU(Unit.INSTANCE);
@@ -2293,37 +2182,168 @@ public final class AndroidComposeViewAccessibilityDelegateCompat extends Accessi
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:18:0x0042, code lost:
-        r0 = androidx.compose.ui.platform.AndroidComposeViewAccessibilityDelegateCompat_androidKt.findClosestParentNode(r8, androidx.compose.ui.platform.AndroidComposeViewAccessibilityDelegateCompat$sendSubtreeChangeAccessibilityEvents$1.INSTANCE);
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private final void sendSubtreeChangeAccessibilityEvents(LayoutNode layoutNode, MutableIntSet mutableIntSet) {
-        SemanticsConfiguration semanticsConfiguration;
-        LayoutNode findClosestParentNode;
-        if (layoutNode.isAttached() && !this.view.getAndroidViewsHandler$ui().getLayoutNodeToHolder().containsKey(layoutNode)) {
-            if (!layoutNode.getNodes$ui().m7095hasH91voCI$ui(NodeKind.m7135constructorimpl(8))) {
-                layoutNode = AndroidComposeViewAccessibilityDelegateCompat_androidKt.findClosestParentNode(layoutNode, new Function1<LayoutNode, Boolean>() { // from class: androidx.compose.ui.platform.AndroidComposeViewAccessibilityDelegateCompat$sendSubtreeChangeAccessibilityEvents$semanticsNode$1
-                    @Override // kotlin.jvm.functions.Function1
-                    public final Boolean invoke(LayoutNode layoutNode2) {
-                        return Boolean.valueOf(layoutNode2.getNodes$ui().m7095hasH91voCI$ui(NodeKind.m7135constructorimpl(8)));
-                    }
-                });
-            }
-            if (layoutNode == null || (semanticsConfiguration = layoutNode.getSemanticsConfiguration()) == null) {
-                return;
-            }
-            if (!semanticsConfiguration.isMergingSemanticsOfDescendants() && findClosestParentNode != null) {
-                layoutNode = findClosestParentNode;
-            }
-            if (layoutNode != null) {
-                int semanticsId = layoutNode.getSemanticsId();
-                if (mutableIntSet.add(semanticsId)) {
-                    sendEventForVirtualView$default(this, semanticsNodeIdToAccessibilityVirtualNodeId(semanticsId), 2048, 1, null, 8, null);
+    private final void sendSubtreeChangeAccessibilityEvents(androidx.compose.ui.node.LayoutNode r8, androidx.collection.MutableIntSet r9) {
+        /*
+            r7 = this;
+            boolean r0 = r8.isAttached()
+            if (r0 != 0) goto L7
+            goto L6d
+        L7:
+            androidx.compose.ui.platform.AndroidComposeView r0 = r7.view
+            androidx.compose.ui.platform.AndroidViewsHandler r0 = r0.getAndroidViewsHandler$ui()
+            java.util.HashMap r0 = r0.getLayoutNodeToHolder()
+            java.util.Map r0 = (java.util.Map) r0
+            boolean r0 = r0.containsKey(r8)
+            if (r0 == 0) goto L1a
+            goto L6d
+        L1a:
+            androidx.compose.ui.node.NodeChain r0 = r8.getNodes$ui()
+            r1 = 8
+            int r1 = androidx.compose.ui.node.NodeKind.m7135constructorimpl(r1)
+            boolean r0 = r0.m7095hasH91voCI$ui(r1)
+            if (r0 == 0) goto L2b
+            goto L33
+        L2b:
+            androidx.compose.ui.platform.AndroidComposeViewAccessibilityDelegateCompat$sendSubtreeChangeAccessibilityEvents$semanticsNode$1 r0 = new kotlin.jvm.functions.Function1<androidx.compose.ui.node.LayoutNode, java.lang.Boolean>() {
+                static {
+                    /*
+                        androidx.compose.ui.platform.AndroidComposeViewAccessibilityDelegateCompat$sendSubtreeChangeAccessibilityEvents$semanticsNode$1 r0 = new androidx.compose.ui.platform.AndroidComposeViewAccessibilityDelegateCompat$sendSubtreeChangeAccessibilityEvents$semanticsNode$1
+                        r0.<init>()
+
+                        // error: 0x0005: SPUT
+  (r0 I:androidx.compose.ui.platform.AndroidComposeViewAccessibilityDelegateCompat$sendSubtreeChangeAccessibilityEvents$semanticsNode$1)
+ androidx.compose.ui.platform.AndroidComposeViewAccessibilityDelegateCompat$sendSubtreeChangeAccessibilityEvents$semanticsNode$1.INSTANCE androidx.compose.ui.platform.AndroidComposeViewAccessibilityDelegateCompat$sendSubtreeChangeAccessibilityEvents$semanticsNode$1
+                        return
+                    */
+                    throw new UnsupportedOperationException("Method not decompiled: androidx.compose.ui.platform.AndroidComposeViewAccessibilityDelegateCompat$sendSubtreeChangeAccessibilityEvents$semanticsNode$1.<clinit>():void");
+                }
+
+                {
+                    /*
+                        r1 = this;
+                        r0 = 1
+                        r1.<init>(r0)
+                        return
+                    */
+                    throw new UnsupportedOperationException("Method not decompiled: androidx.compose.ui.platform.AndroidComposeViewAccessibilityDelegateCompat$sendSubtreeChangeAccessibilityEvents$semanticsNode$1.<init>():void");
+                }
+
+                @Override
+                public final java.lang.Boolean invoke(androidx.compose.ui.node.LayoutNode r1) {
+                    /*
+                        r0 = this;
+                        androidx.compose.ui.node.NodeChain r0 = r1.getNodes$ui()
+                        r1 = 8
+                        int r1 = androidx.compose.ui.node.NodeKind.m7135constructorimpl(r1)
+                        boolean r0 = r0.m7095hasH91voCI$ui(r1)
+                        java.lang.Boolean r0 = java.lang.Boolean.valueOf(r0)
+                        return r0
+                    */
+                    throw new UnsupportedOperationException("Method not decompiled: androidx.compose.ui.platform.AndroidComposeViewAccessibilityDelegateCompat$sendSubtreeChangeAccessibilityEvents$semanticsNode$1.invoke(androidx.compose.ui.node.LayoutNode):java.lang.Boolean");
+                }
+
+                @Override
+                public java.lang.Boolean invoke(androidx.compose.ui.node.LayoutNode r1) {
+                    /*
+                        r0 = this;
+                        androidx.compose.ui.node.LayoutNode r1 = (androidx.compose.ui.node.LayoutNode) r1
+                        java.lang.Boolean r0 = r0.invoke(r1)
+                        return r0
+                    */
+                    throw new UnsupportedOperationException("Method not decompiled: androidx.compose.ui.platform.AndroidComposeViewAccessibilityDelegateCompat$sendSubtreeChangeAccessibilityEvents$semanticsNode$1.invoke(java.lang.Object):java.lang.Object");
                 }
             }
-        }
+            kotlin.jvm.functions.Function1 r0 = (kotlin.jvm.functions.Function1) r0
+            androidx.compose.ui.node.LayoutNode r8 = androidx.compose.ui.platform.AndroidComposeViewAccessibilityDelegateCompat_androidKt.access$findClosestParentNode(r8, r0)
+        L33:
+            if (r8 == 0) goto L6d
+            androidx.compose.ui.semantics.SemanticsConfiguration r0 = r8.getSemanticsConfiguration()
+            if (r0 != 0) goto L3c
+            goto L6d
+        L3c:
+            boolean r0 = r0.isMergingSemanticsOfDescendants()
+            if (r0 != 0) goto L4d
+            androidx.compose.ui.platform.AndroidComposeViewAccessibilityDelegateCompat$sendSubtreeChangeAccessibilityEvents$1 r0 = new kotlin.jvm.functions.Function1<androidx.compose.ui.node.LayoutNode, java.lang.Boolean>() {
+                static {
+                    /*
+                        androidx.compose.ui.platform.AndroidComposeViewAccessibilityDelegateCompat$sendSubtreeChangeAccessibilityEvents$1 r0 = new androidx.compose.ui.platform.AndroidComposeViewAccessibilityDelegateCompat$sendSubtreeChangeAccessibilityEvents$1
+                        r0.<init>()
+
+                        // error: 0x0005: SPUT
+  (r0 I:androidx.compose.ui.platform.AndroidComposeViewAccessibilityDelegateCompat$sendSubtreeChangeAccessibilityEvents$1)
+ androidx.compose.ui.platform.AndroidComposeViewAccessibilityDelegateCompat$sendSubtreeChangeAccessibilityEvents$1.INSTANCE androidx.compose.ui.platform.AndroidComposeViewAccessibilityDelegateCompat$sendSubtreeChangeAccessibilityEvents$1
+                        return
+                    */
+                    throw new UnsupportedOperationException("Method not decompiled: androidx.compose.ui.platform.AndroidComposeViewAccessibilityDelegateCompat$sendSubtreeChangeAccessibilityEvents$1.<clinit>():void");
+                }
+
+                {
+                    /*
+                        r1 = this;
+                        r0 = 1
+                        r1.<init>(r0)
+                        return
+                    */
+                    throw new UnsupportedOperationException("Method not decompiled: androidx.compose.ui.platform.AndroidComposeViewAccessibilityDelegateCompat$sendSubtreeChangeAccessibilityEvents$1.<init>():void");
+                }
+
+                @Override
+                public java.lang.Boolean invoke(androidx.compose.ui.node.LayoutNode r1) {
+                    /*
+                        r0 = this;
+                        androidx.compose.ui.node.LayoutNode r1 = (androidx.compose.ui.node.LayoutNode) r1
+                        java.lang.Boolean r0 = r0.invoke(r1)
+                        return r0
+                    */
+                    throw new UnsupportedOperationException("Method not decompiled: androidx.compose.ui.platform.AndroidComposeViewAccessibilityDelegateCompat$sendSubtreeChangeAccessibilityEvents$1.invoke(java.lang.Object):java.lang.Object");
+                }
+
+                @Override
+                public final java.lang.Boolean invoke(androidx.compose.ui.node.LayoutNode r2) {
+                    /*
+                        r1 = this;
+                        androidx.compose.ui.semantics.SemanticsConfiguration r1 = r2.getSemanticsConfiguration()
+                        r2 = 0
+                        if (r1 == 0) goto Lf
+                        boolean r1 = r1.isMergingSemanticsOfDescendants()
+                        r0 = 1
+                        if (r1 != r0) goto Lf
+                        r2 = r0
+                    Lf:
+                        java.lang.Boolean r1 = java.lang.Boolean.valueOf(r2)
+                        return r1
+                    */
+                    throw new UnsupportedOperationException("Method not decompiled: androidx.compose.ui.platform.AndroidComposeViewAccessibilityDelegateCompat$sendSubtreeChangeAccessibilityEvents$1.invoke(androidx.compose.ui.node.LayoutNode):java.lang.Boolean");
+                }
+            }
+            kotlin.jvm.functions.Function1 r0 = (kotlin.jvm.functions.Function1) r0
+            androidx.compose.ui.node.LayoutNode r0 = androidx.compose.ui.platform.AndroidComposeViewAccessibilityDelegateCompat_androidKt.access$findClosestParentNode(r8, r0)
+            if (r0 == 0) goto L4d
+            r8 = r0
+        L4d:
+            if (r8 == 0) goto L6d
+            int r8 = r8.getSemanticsId()
+            boolean r9 = r9.add(r8)
+            if (r9 != 0) goto L5a
+            goto L6d
+        L5a:
+            int r1 = r7.semanticsNodeIdToAccessibilityVirtualNodeId(r8)
+            r8 = 1
+            java.lang.Integer r3 = java.lang.Integer.valueOf(r8)
+            r5 = 8
+            r6 = 0
+            r2 = 2048(0x800, float:2.87E-42)
+            r4 = 0
+            r0 = r7
+            sendEventForVirtualView$default(r0, r1, r2, r3, r4, r5, r6)
+        L6d:
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.ui.platform.AndroidComposeViewAccessibilityDelegateCompat.sendSubtreeChangeAccessibilityEvents(androidx.compose.ui.node.LayoutNode, androidx.collection.MutableIntSet):void");
     }
 
     private final void checkForSemanticsChanges() {
@@ -2917,23 +2937,19 @@ public final class AndroidComposeViewAccessibilityDelegateCompat extends Accessi
         return z;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void scheduleScrollEventIfNeeded(final ScrollObservationScope scrollObservationScope) {
         if (scrollObservationScope.isValidOwnerScope()) {
-            this.view.getSnapshotObserver().observer.observeReads(scrollObservationScope, this.scheduleScrollEventIfNeededLambda, new Function0<Unit>() { // from class: androidx.compose.ui.platform.AndroidComposeViewAccessibilityDelegateCompat$scheduleScrollEventIfNeeded$1
-                /* JADX INFO: Access modifiers changed from: package-private */
-                /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+            this.view.getSnapshotObserver().observer.observeReads(scrollObservationScope, this.scheduleScrollEventIfNeededLambda, new Function0<Unit>() {
                 {
                     super(0);
                 }
 
-                @Override // kotlin.jvm.functions.Function0
-                public /* bridge */ /* synthetic */ Unit invoke() {
+                @Override
+                public Unit invoke() {
                     invoke2();
                     return Unit.INSTANCE;
                 }
 
-                /* renamed from: invoke  reason: avoid collision after fix types in other method */
                 public final void invoke2() {
                     int semanticsNodeIdToAccessibilityVirtualNodeId;
                     IntObjectMap currentSemanticsNodes;
@@ -3073,7 +3089,6 @@ public final class AndroidComposeViewAccessibilityDelegateCompat extends Accessi
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final int semanticsNodeIdToAccessibilityVirtualNodeId(int i) {
         if (i == this.view.getSemanticsOwner().getUnmergedRootSemanticsNode().getId()) {
             return -1;
@@ -3248,14 +3263,12 @@ public final class AndroidComposeViewAccessibilityDelegateCompat extends Accessi
         return (AnnotatedString) SemanticsConfigurationKt.getOrNull(semanticsConfiguration, SemanticsProperties.INSTANCE.getEditableText());
     }
 
-    /* compiled from: AndroidComposeViewAccessibilityDelegateCompat.android.kt */
     @Metadata(d1 = {"\u00006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0003\b\u0082\u0004\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0012\u0010\u0004\u001a\u0004\u0018\u00010\u00052\u0006\u0010\u0006\u001a\u00020\u0007H\u0016J\"\u0010\b\u001a\u00020\t2\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\n\u001a\u00020\u00072\b\u0010\u000b\u001a\u0004\u0018\u00010\fH\u0016J*\u0010\r\u001a\u00020\u000e2\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\u000f\u001a\u00020\u00052\u0006\u0010\u0010\u001a\u00020\u00112\b\u0010\u000b\u001a\u0004\u0018\u00010\fH\u0016J\u0012\u0010\u0012\u001a\u0004\u0018\u00010\u00052\u0006\u0010\u0013\u001a\u00020\u0007H\u0016¨\u0006\u0014"}, d2 = {"Landroidx/compose/ui/platform/AndroidComposeViewAccessibilityDelegateCompat$ComposeAccessibilityNodeProvider;", "Landroidx/core/view/accessibility/AccessibilityNodeProviderCompat;", "<init>", "(Landroidx/compose/ui/platform/AndroidComposeViewAccessibilityDelegateCompat;)V", "createAccessibilityNodeInfo", "Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat;", "virtualViewId", "", "performAction", "", "action", "arguments", "Landroid/os/Bundle;", "addExtraDataToAccessibilityNodeInfo", "", "info", "extraDataKey", "", "findFocus", "focus", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes2.dex */
     private final class ComposeAccessibilityNodeProvider extends AccessibilityNodeProviderCompat {
         public ComposeAccessibilityNodeProvider() {
         }
 
-        @Override // androidx.core.view.accessibility.AccessibilityNodeProviderCompat
+        @Override
         public AccessibilityNodeInfoCompat createAccessibilityNodeInfo(int i) {
             AccessibilityNodeInfoCompat createNodeInfo = AndroidComposeViewAccessibilityDelegateCompat.this.createNodeInfo(i);
             AndroidComposeViewAccessibilityDelegateCompat androidComposeViewAccessibilityDelegateCompat = AndroidComposeViewAccessibilityDelegateCompat.this;
@@ -3270,17 +3283,17 @@ public final class AndroidComposeViewAccessibilityDelegateCompat extends Accessi
             return createNodeInfo;
         }
 
-        @Override // androidx.core.view.accessibility.AccessibilityNodeProviderCompat
+        @Override
         public boolean performAction(int i, int i2, Bundle bundle) {
             return AndroidComposeViewAccessibilityDelegateCompat.this.performActionHelper(i, i2, bundle);
         }
 
-        @Override // androidx.core.view.accessibility.AccessibilityNodeProviderCompat
+        @Override
         public void addExtraDataToAccessibilityNodeInfo(int i, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat, String str, Bundle bundle) {
             AndroidComposeViewAccessibilityDelegateCompat.this.addExtraDataToAccessibilityNodeInfoHelper(i, accessibilityNodeInfoCompat, str, bundle);
         }
 
-        @Override // androidx.core.view.accessibility.AccessibilityNodeProviderCompat
+        @Override
         public AccessibilityNodeInfoCompat findFocus(int i) {
             if (i != 1) {
                 if (i == 2) {
@@ -3295,11 +3308,8 @@ public final class AndroidComposeViewAccessibilityDelegateCompat extends Accessi
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: AndroidComposeViewAccessibilityDelegateCompat.android.kt */
     @Metadata(d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bÃ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0018\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\tH\u0007¨\u0006\n"}, d2 = {"Landroidx/compose/ui/platform/AndroidComposeViewAccessibilityDelegateCompat$Api24Impl;", "", "<init>", "()V", "addSetProgressAction", "", "info", "Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat;", "semanticsNode", "Landroidx/compose/ui/semantics/SemanticsNode;", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes2.dex */
-    public static final class Api24Impl {
+    private static final class Api24Impl {
         public static final Api24Impl INSTANCE = new Api24Impl();
 
         private Api24Impl() {
@@ -3317,11 +3327,8 @@ public final class AndroidComposeViewAccessibilityDelegateCompat extends Accessi
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: AndroidComposeViewAccessibilityDelegateCompat.android.kt */
     @Metadata(d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bÃ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0018\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\tH\u0007¨\u0006\n"}, d2 = {"Landroidx/compose/ui/platform/AndroidComposeViewAccessibilityDelegateCompat$Api29Impl;", "", "<init>", "()V", "addPageActions", "", "info", "Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat;", "semanticsNode", "Landroidx/compose/ui/semantics/SemanticsNode;", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes2.dex */
-    public static final class Api29Impl {
+    private static final class Api29Impl {
         public static final Api29Impl INSTANCE = new Api29Impl();
 
         private Api29Impl() {

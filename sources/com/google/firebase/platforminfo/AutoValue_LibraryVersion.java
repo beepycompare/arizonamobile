@@ -1,13 +1,11 @@
 package com.google.firebase.platforminfo;
 
 import javax.annotation.Nonnull;
-/* loaded from: classes4.dex */
 final class AutoValue_LibraryVersion extends LibraryVersion {
     private final String libraryName;
     private final String version;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public AutoValue_LibraryVersion(String str, String str2) {
+    AutoValue_LibraryVersion(String str, String str2) {
         if (str == null) {
             throw new NullPointerException("Null libraryName");
         }
@@ -18,13 +16,13 @@ final class AutoValue_LibraryVersion extends LibraryVersion {
         this.version = str2;
     }
 
-    @Override // com.google.firebase.platforminfo.LibraryVersion
+    @Override
     @Nonnull
     public String getLibraryName() {
         return this.libraryName;
     }
 
-    @Override // com.google.firebase.platforminfo.LibraryVersion
+    @Override
     @Nonnull
     public String getVersion() {
         return this.version;

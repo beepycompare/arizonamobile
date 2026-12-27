@@ -5,7 +5,6 @@ import androidx.media3.common.audio.BaseAudioProcessor;
 import androidx.media3.common.util.Util;
 import com.google.common.base.Preconditions;
 import java.nio.ByteBuffer;
-/* loaded from: classes3.dex */
 public final class SilenceSkippingAudioProcessor extends BaseAudioProcessor {
     private static final int AVOID_TRUNCATION_FACTOR = 1000;
     public static final long DEFAULT_MAX_SILENCE_TO_KEEP_DURATION_US = 2000000;
@@ -75,7 +74,7 @@ public final class SilenceSkippingAudioProcessor extends BaseAudioProcessor {
         return this.skippedFrames;
     }
 
-    @Override // androidx.media3.common.audio.BaseAudioProcessor
+    @Override
     protected AudioProcessor.AudioFormat onConfigure(AudioProcessor.AudioFormat audioFormat) throws AudioProcessor.UnhandledAudioFormatException {
         if (audioFormat.encoding == 2) {
             return audioFormat.sampleRate == -1 ? AudioProcessor.AudioFormat.NOT_SET : audioFormat;
@@ -83,12 +82,12 @@ public final class SilenceSkippingAudioProcessor extends BaseAudioProcessor {
         throw new AudioProcessor.UnhandledAudioFormatException(audioFormat);
     }
 
-    @Override // androidx.media3.common.audio.BaseAudioProcessor, androidx.media3.common.audio.AudioProcessor
+    @Override
     public boolean isActive() {
         return super.isActive() && this.enabled;
     }
 
-    @Override // androidx.media3.common.audio.AudioProcessor
+    @Override
     public void queueInput(ByteBuffer byteBuffer) {
         while (byteBuffer.hasRemaining() && !hasPendingOutput()) {
             int i = this.state;
@@ -102,7 +101,7 @@ public final class SilenceSkippingAudioProcessor extends BaseAudioProcessor {
         }
     }
 
-    @Override // androidx.media3.common.audio.BaseAudioProcessor
+    @Override
     public void onQueueEndOfStream() {
         if (this.maybeSilenceBufferContentsSize > 0) {
             outputShortenedSilenceBuffer(true);
@@ -110,7 +109,7 @@ public final class SilenceSkippingAudioProcessor extends BaseAudioProcessor {
         }
     }
 
-    @Override // androidx.media3.common.audio.BaseAudioProcessor
+    @Override
     public void onFlush(AudioProcessor.StreamMetadata streamMetadata) {
         if (isActive()) {
             this.bytesPerFrame = this.inputAudioFormat.channelCount * 2;
@@ -127,7 +126,7 @@ public final class SilenceSkippingAudioProcessor extends BaseAudioProcessor {
         this.maybeSilenceBufferContentsSize = 0;
     }
 
-    @Override // androidx.media3.common.audio.BaseAudioProcessor
+    @Override
     public void onReset() {
         this.enabled = false;
         this.maybeSilenceBuffer = Util.EMPTY_BYTE_ARRAY;

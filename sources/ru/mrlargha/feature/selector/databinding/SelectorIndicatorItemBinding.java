@@ -6,7 +6,6 @@ import android.view.ViewGroup;
 import androidx.viewbinding.ViewBinding;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
 import ru.mrlargha.feature.selector.R;
-/* loaded from: classes6.dex */
 public final class SelectorIndicatorItemBinding implements ViewBinding {
     public final CustomCardView indicator;
     private final CustomCardView rootView;
@@ -16,7 +15,7 @@ public final class SelectorIndicatorItemBinding implements ViewBinding {
         this.indicator = customCardView2;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public CustomCardView getRoot() {
         return this.rootView;
     }

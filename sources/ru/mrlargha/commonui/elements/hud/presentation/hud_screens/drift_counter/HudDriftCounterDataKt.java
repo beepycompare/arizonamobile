@@ -21,9 +21,7 @@ import kotlin.jvm.internal.StringCompanionObject;
 import kotlin.ranges.RangesKt;
 import kotlin.text.Regex;
 import kotlin.text.StringsKt;
-/* compiled from: HudDriftCounterData.kt */
 @Metadata(d1 = {"\u0000L\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\t\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u000f\u001a\u001e\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u00032\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0001H\u0000\u001a\u001e\u0010\u0005\u001a\u0004\u0018\u00010\u00062\u0006\u0010\u0002\u001a\u00020\u00032\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0007H\u0000\u001a\u0010\u0010\b\u001a\u00020\u00032\u0006\u0010\t\u001a\u00020\nH\u0000\u001a\u0010\u0010\u000b\u001a\u00020\u00032\u0006\u0010\f\u001a\u00020\rH\u0000\u001a\u0012\u0010\u000e\u001a\u0004\u0018\u00010\u000f2\u0006\u0010\u0002\u001a\u00020\u0003H\u0002\u001a\u001b\u0010\u0010\u001a\u0004\u0018\u00010\n*\u00020\u000f2\u0006\u0010\u0011\u001a\u00020\u0003H\u0002¢\u0006\u0002\u0010\u0012\u001a\u001b\u0010\u0013\u001a\u0004\u0018\u00010\r*\u00020\u000f2\u0006\u0010\u0011\u001a\u00020\u0003H\u0002¢\u0006\u0002\u0010\u0014\u001a\u001b\u0010\u0015\u001a\u0004\u0018\u00010\r*\u00020\u000f2\u0006\u0010\u0011\u001a\u00020\u0003H\u0002¢\u0006\u0002\u0010\u0014\u001a\u001b\u0010\u0016\u001a\u0004\u0018\u00010\u0017*\u00020\u000f2\u0006\u0010\u0011\u001a\u00020\u0003H\u0002¢\u0006\u0002\u0010\u0018\u001a\u0016\u0010\u0019\u001a\u0004\u0018\u00010\u0003*\u00020\u000f2\u0006\u0010\u0011\u001a\u00020\u0003H\u0002\"\u0014\u0010\u001a\u001a\b\u0012\u0004\u0012\u00020\u001c0\u001bX\u0082\u0004¢\u0006\u0002\n\u0000\"\u000e\u0010\u001d\u001a\u00020\u001eX\u0082\u0004¢\u0006\u0002\n\u0000\"\u000e\u0010\u001f\u001a\u00020\u0003X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010 \u001a\u00020\u0003X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010!\u001a\u00020\u0003X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010\"\u001a\u00020\u0003X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010#\u001a\u00020\u0003X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010$\u001a\u00020\u0003X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010%\u001a\u00020\u0003X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010&\u001a\u00020\nX\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010'\u001a\u00020\rX\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010(\u001a\u00020\nX\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010)\u001a\u00020\rX\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010*\u001a\u00020\rX\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010+\u001a\u00020\u0017X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010,\u001a\u00020\rX\u0082T¢\u0006\u0002\n\u0000¨\u0006-"}, d2 = {"parseHudDriftPointsPayload", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/drift_counter/HudDriftPointsData;", "payload", "", "previous", "parseHudDriftMoneyPayload", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/drift_counter/ParsedHudDriftMoney;", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/drift_counter/HudDriftMoneyData;", "formatHudDriftPoints", HudDriftCounterDataKt.KEY_POINTS, "", "formatHudDriftElapsedTime", "totalSeconds", "", "parseJsonObjectOrNull", "Lcom/google/gson/JsonObject;", "strictNonNegativeLong", "name", "(Lcom/google/gson/JsonObject;Ljava/lang/String;)Ljava/lang/Long;", "strictNonNegativeInt", "(Lcom/google/gson/JsonObject;Ljava/lang/String;)Ljava/lang/Integer;", "strictPositiveInt", "strictBoolean", "", "(Lcom/google/gson/JsonObject;Ljava/lang/String;)Ljava/lang/Boolean;", "strictIntegerString", "jsonElementAdapter", "Lcom/google/gson/TypeAdapter;", "Lcom/google/gson/JsonElement;", "INTEGER_PATTERN", "Lkotlin/text/Regex;", "KEY_POINTS", "KEY_POINTS_SUM", "KEY_POINT_MULTIPLIER", "KEY_MONEY", "KEY_MONEY_MULTIPLIER", "KEY_TIMER", "KEY_SPEED_LIMIT", "DEFAULT_POINTS", "DEFAULT_POINT_MULTIPLIER", "DEFAULT_MONEY", "DEFAULT_MONEY_MULTIPLIER", "DEFAULT_TIMER", "DEFAULT_SPEED_LIMIT", "SECONDS_PER_MINUTE", "CommonUI"}, k = 2, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class HudDriftCounterDataKt {
     private static final long DEFAULT_MONEY = 0;
     private static final int DEFAULT_MONEY_MULTIPLIER = 1;
@@ -42,7 +40,7 @@ public final class HudDriftCounterDataKt {
     private static final int SECONDS_PER_MINUTE = 60;
     private static final TypeAdapter<JsonElement> jsonElementAdapter;
 
-    public static /* synthetic */ HudDriftPointsData parseHudDriftPointsPayload$default(String str, HudDriftPointsData hudDriftPointsData, int i, Object obj) {
+    public static HudDriftPointsData parseHudDriftPointsPayload$default(String str, HudDriftPointsData hudDriftPointsData, int i, Object obj) {
         if ((i & 2) != 0) {
             hudDriftPointsData = null;
         }
@@ -94,81 +92,107 @@ public final class HudDriftCounterDataKt {
         return null;
     }
 
-    public static /* synthetic */ ParsedHudDriftMoney parseHudDriftMoneyPayload$default(String str, HudDriftMoneyData hudDriftMoneyData, int i, Object obj) {
+    public static ParsedHudDriftMoney parseHudDriftMoneyPayload$default(String str, HudDriftMoneyData hudDriftMoneyData, int i, Object obj) {
         if ((i & 2) != 0) {
             hudDriftMoneyData = null;
         }
         return parseHudDriftMoneyPayload(str, hudDriftMoneyData);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:39:0x0079  */
-    /* JADX WARN: Removed duplicated region for block: B:43:0x0085  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final ParsedHudDriftMoney parseHudDriftMoneyPayload(String payload, HudDriftMoneyData hudDriftMoneyData) {
-        long money;
-        int moneyMultiplier;
-        int i;
-        int timer;
-        Intrinsics.checkNotNullParameter(payload, "payload");
-        JsonObject parseJsonObjectOrNull = parseJsonObjectOrNull(payload);
-        if (parseJsonObjectOrNull == null) {
-            return null;
-        }
-        boolean has = parseJsonObjectOrNull.has(KEY_MONEY);
-        boolean has2 = parseJsonObjectOrNull.has(KEY_MONEY_MULTIPLIER);
-        boolean has3 = parseJsonObjectOrNull.has(KEY_TIMER);
-        boolean has4 = parseJsonObjectOrNull.has(KEY_SPEED_LIMIT);
-        if (has || has2 || has3 || has4) {
-            if (has) {
-                Long strictNonNegativeLong = strictNonNegativeLong(parseJsonObjectOrNull, KEY_MONEY);
-                if (strictNonNegativeLong == null) {
-                    return null;
-                }
-                money = strictNonNegativeLong.longValue();
-            } else {
-                money = hudDriftMoneyData != null ? hudDriftMoneyData.getMoney() : 0L;
-            }
-            long j = money;
-            if (has2) {
-                Integer strictPositiveInt = strictPositiveInt(parseJsonObjectOrNull, KEY_MONEY_MULTIPLIER);
-                if (strictPositiveInt == null) {
-                    return null;
-                }
-                moneyMultiplier = strictPositiveInt.intValue();
-            } else {
-                moneyMultiplier = hudDriftMoneyData != null ? hudDriftMoneyData.getMoneyMultiplier() : 1;
-            }
-            int i2 = moneyMultiplier;
-            boolean z = false;
-            if (has3) {
-                Integer strictNonNegativeInt = strictNonNegativeInt(parseJsonObjectOrNull, KEY_TIMER);
-                if (strictNonNegativeInt == null) {
-                    return null;
-                }
-                timer = strictNonNegativeInt.intValue();
-            } else if (hudDriftMoneyData != null) {
-                timer = hudDriftMoneyData.getTimer();
-            } else {
-                i = 0;
-                if (!has4) {
-                    Boolean strictBoolean = strictBoolean(parseJsonObjectOrNull, KEY_SPEED_LIMIT);
-                    if (strictBoolean == null) {
-                        return null;
-                    }
-                    z = strictBoolean.booleanValue();
-                } else if (hudDriftMoneyData != null) {
-                    z = hudDriftMoneyData.getSpeedLimit();
-                }
-                return new ParsedHudDriftMoney(new HudDriftMoneyData(j, i2, i, z), has3);
-            }
-            i = timer;
-            if (!has4) {
-            }
-            return new ParsedHudDriftMoney(new HudDriftMoneyData(j, i2, i, z), has3);
-        }
-        return null;
+    public static final ru.mrlargha.commonui.elements.hud.presentation.hud_screens.drift_counter.ParsedHudDriftMoney parseHudDriftMoneyPayload(java.lang.String r16, ru.mrlargha.commonui.elements.hud.presentation.hud_screens.drift_counter.HudDriftMoneyData r17) {
+        /*
+            java.lang.String r0 = "payload"
+            r1 = r16
+            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r1, r0)
+            com.google.gson.JsonObject r0 = parseJsonObjectOrNull(r1)
+            r1 = 0
+            if (r0 != 0) goto Lf
+            return r1
+        Lf:
+            java.lang.String r2 = "money"
+            boolean r3 = r0.has(r2)
+            java.lang.String r4 = "money_multiplier"
+            boolean r5 = r0.has(r4)
+            java.lang.String r6 = "timer"
+            boolean r7 = r0.has(r6)
+            java.lang.String r8 = "speed_limit"
+            boolean r9 = r0.has(r8)
+            if (r3 != 0) goto L30
+            if (r5 != 0) goto L30
+            if (r7 != 0) goto L30
+            if (r9 != 0) goto L30
+            return r1
+        L30:
+            if (r3 == 0) goto L3e
+            java.lang.Long r2 = strictNonNegativeLong(r0, r2)
+            if (r2 == 0) goto L3d
+            long r2 = r2.longValue()
+            goto L47
+        L3d:
+            return r1
+        L3e:
+            if (r17 == 0) goto L45
+            long r2 = r17.getMoney()
+            goto L47
+        L45:
+            r2 = 0
+        L47:
+            r11 = r2
+            if (r5 == 0) goto L56
+            java.lang.Integer r2 = strictPositiveInt(r0, r4)
+            if (r2 == 0) goto L55
+            int r2 = r2.intValue()
+            goto L5e
+        L55:
+            return r1
+        L56:
+            if (r17 == 0) goto L5d
+            int r2 = r17.getMoneyMultiplier()
+            goto L5e
+        L5d:
+            r2 = 1
+        L5e:
+            r13 = r2
+            r2 = 0
+            if (r7 == 0) goto L6e
+            java.lang.Integer r3 = strictNonNegativeInt(r0, r6)
+            if (r3 == 0) goto L6d
+            int r3 = r3.intValue()
+            goto L74
+        L6d:
+            return r1
+        L6e:
+            if (r17 == 0) goto L76
+            int r3 = r17.getTimer()
+        L74:
+            r14 = r3
+            goto L77
+        L76:
+            r14 = r2
+        L77:
+            if (r9 == 0) goto L85
+            java.lang.Boolean r0 = strictBoolean(r0, r8)
+            if (r0 == 0) goto L84
+            boolean r2 = r0.booleanValue()
+            goto L8b
+        L84:
+            return r1
+        L85:
+            if (r17 == 0) goto L8b
+            boolean r2 = r17.getSpeedLimit()
+        L8b:
+            r15 = r2
+            ru.mrlargha.commonui.elements.hud.presentation.hud_screens.drift_counter.ParsedHudDriftMoney r0 = new ru.mrlargha.commonui.elements.hud.presentation.hud_screens.drift_counter.ParsedHudDriftMoney
+            ru.mrlargha.commonui.elements.hud.presentation.hud_screens.drift_counter.HudDriftMoneyData r10 = new ru.mrlargha.commonui.elements.hud.presentation.hud_screens.drift_counter.HudDriftMoneyData
+            r10.<init>(r11, r13, r14, r15)
+            r0.<init>(r10, r7)
+            return r0
+        */
+        throw new UnsupportedOperationException("Method not decompiled: ru.mrlargha.commonui.elements.hud.presentation.hud_screens.drift_counter.HudDriftCounterDataKt.parseHudDriftMoneyPayload(java.lang.String, ru.mrlargha.commonui.elements.hud.presentation.hud_screens.drift_counter.HudDriftMoneyData):ru.mrlargha.commonui.elements.hud.presentation.hud_screens.drift_counter.ParsedHudDriftMoney");
     }
 
     public static final String formatHudDriftPoints(long j) {
@@ -186,7 +210,7 @@ public final class HudDriftCounterDataKt {
     }
 
     private static final JsonObject parseJsonObjectOrNull(String str) {
-        Object m9974constructorimpl;
+        Object m9975constructorimpl;
         JsonObject asJsonObject;
         if (StringsKt.isBlank(str)) {
             return null;
@@ -207,12 +231,12 @@ public final class HudDriftCounterDataKt {
                 asJsonObject = read != null ? read.getAsJsonObject() : null;
                 CloseableKt.closeFinally(jsonReader, null);
             }
-            m9974constructorimpl = Result.m9974constructorimpl(asJsonObject);
+            m9975constructorimpl = Result.m9975constructorimpl(asJsonObject);
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            m9974constructorimpl = Result.m9974constructorimpl(ResultKt.createFailure(th));
+            m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
         }
-        return Result.m9980isFailureimpl(m9974constructorimpl) ? null : m9974constructorimpl;
+        return Result.m9981isFailureimpl(m9975constructorimpl) ? null : m9975constructorimpl;
     }
 
     private static final Long strictNonNegativeLong(JsonObject jsonObject, String str) {

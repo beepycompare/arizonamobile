@@ -1,6 +1,7 @@
 package com.arizonagames.feature.arizona.family;
 
 import com.arizonagames.feature.arizona.family.adapters.WarsAdapter;
+import com.arizonagames.feature.arizona.family.data.GangZonesTopItem;
 import java.util.List;
 import kotlin.Metadata;
 import kotlin.ResultKt;
@@ -13,34 +14,32 @@ import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.Dispatchers;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: FamilyScreen.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
-@DebugMetadata(c = "com.arizonagames.feature.arizona.family.FamilyScreen$requestTopTerritories$1$1", f = "FamilyScreen.kt", i = {}, l = {580}, m = "invokeSuspend", n = {}, nl = {584}, s = {}, v = 2)
-/* loaded from: classes3.dex */
-public final class FamilyScreen$requestTopTerritories$1$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+@DebugMetadata(c = "com.arizonagames.feature.arizona.family.FamilyScreen$requestTopTerritories$1$1", f = "FamilyScreen.kt", i = {}, l = {632}, m = "invokeSuspend", n = {}, nl = {635}, s = {}, v = 2)
+final class FamilyScreen$requestTopTerritories$1$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+    final long $requestGeneration;
     int label;
-    final /* synthetic */ FamilyScreen this$0;
+    final FamilyScreen this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public FamilyScreen$requestTopTerritories$1$1(FamilyScreen familyScreen, Continuation<? super FamilyScreen$requestTopTerritories$1$1> continuation) {
+    FamilyScreen$requestTopTerritories$1$1(FamilyScreen familyScreen, long j, Continuation<? super FamilyScreen$requestTopTerritories$1$1> continuation) {
         super(2, continuation);
         this.this$0 = familyScreen;
+        this.$requestGeneration = j;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
-        return new FamilyScreen$requestTopTerritories$1$1(this.this$0, continuation);
+        return new FamilyScreen$requestTopTerritories$1$1(this.this$0, this.$requestGeneration, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
         return ((FamilyScreen$requestTopTerritories$1$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
+        boolean isCurrentRequest;
         WarsAdapter warsAdapter;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;
@@ -56,8 +55,13 @@ public final class FamilyScreen$requestTopTerritories$1$1 extends SuspendLambda 
         } else {
             ResultKt.throwOnFailure(obj);
         }
-        warsAdapter = this.this$0.warAdapter;
-        warsAdapter.setTop((List) obj);
+        List<GangZonesTopItem> list = (List) obj;
+        isCurrentRequest = this.this$0.isCurrentRequest(this.$requestGeneration);
+        if (isCurrentRequest) {
+            warsAdapter = this.this$0.warAdapter;
+            warsAdapter.setTop(list);
+            return Unit.INSTANCE;
+        }
         return Unit.INSTANCE;
     }
 }

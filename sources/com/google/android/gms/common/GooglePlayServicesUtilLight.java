@@ -19,8 +19,6 @@ import com.google.android.gms.common.util.DeviceProperties;
 import com.google.android.gms.common.util.UidVerifier;
 import com.google.android.gms.common.wrappers.Wrappers;
 import java.util.concurrent.atomic.AtomicBoolean;
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
 public class GooglePlayServicesUtilLight {
     static final int GMS_AVAILABILITY_NOTIFICATION_ID = 10436;
     static final int GMS_GENERAL_ERROR_NOTIFICATION_ID = 39789;
@@ -36,6 +34,9 @@ public class GooglePlayServicesUtilLight {
     @Deprecated
     static final AtomicBoolean sCanceledAvailabilityNotification = new AtomicBoolean();
     private static final AtomicBoolean zzc = new AtomicBoolean();
+
+    GooglePlayServicesUtilLight() {
+    }
 
     @Deprecated
     public static void cancelAvailabilityErrorNotifications(Context context) {
@@ -189,8 +190,7 @@ public class GooglePlayServicesUtilLight {
         return UidVerifier.uidHasPackageName(context, i, str);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean zza(Context context, String str) {
+    static boolean zza(Context context, String str) {
         ApplicationInfo applicationInfo;
         boolean equals = str.equals("com.google.android.gms");
         try {

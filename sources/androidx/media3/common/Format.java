@@ -24,7 +24,6 @@ import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* loaded from: classes2.dex */
 public final class Format {
     public static final int CUE_REPLACEMENT_BEHAVIOR_MERGE = 1;
     public static final int CUE_REPLACEMENT_BEHAVIOR_REPLACE = 2;
@@ -117,7 +116,6 @@ public final class Format {
     @Target({ElementType.TYPE_USE})
     @Documented
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes2.dex */
     public @interface CueReplacementBehavior {
     }
 
@@ -125,7 +123,6 @@ public final class Format {
         return t != null ? t : t2;
     }
 
-    /* loaded from: classes2.dex */
     public static final class Builder {
         private int accessibilityChannel;
         private int auxiliaryTrackType;
@@ -732,8 +729,8 @@ public final class Format {
         }
         if (!format.labels.isEmpty()) {
             sb.append(", labels=[");
-            on.appendTo(sb, (Iterable<? extends Object>) Lists.transform(format.labels, new Function() { // from class: androidx.media3.common.Format$$ExternalSyntheticLambda2
-                @Override // com.google.common.base.Function
+            on.appendTo(sb, (Iterable<? extends Object>) Lists.transform(format.labels, new Function() {
+                @Override
                 public final Object apply(Object obj) {
                     return Format.lambda$toLogString$0((Label) obj);
                 }
@@ -759,8 +756,7 @@ public final class Format {
         return sb.toString();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ String lambda$toLogString$0(Label label) {
+    static String lambda$toLogString$0(Label label) {
         return label.language + ": " + label.value;
     }
 
@@ -768,8 +764,8 @@ public final class Format {
         Bundle bundle = new Bundle();
         bundle.putString(FIELD_ID, this.id);
         bundle.putString(FIELD_LABEL, this.label);
-        bundle.putParcelableArrayList(FIELD_LABELS, BundleCollectionUtil.toBundleArrayList(this.labels, new Function() { // from class: androidx.media3.common.Format$$ExternalSyntheticLambda0
-            @Override // com.google.common.base.Function
+        bundle.putParcelableArrayList(FIELD_LABELS, BundleCollectionUtil.toBundleArrayList(this.labels, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 return ((Label) obj).toBundle();
             }
@@ -833,8 +829,8 @@ public final class Format {
         if (parcelableArrayList == null) {
             fromBundleList = ImmutableList.of();
         } else {
-            fromBundleList = BundleCollectionUtil.fromBundleList(new Function() { // from class: androidx.media3.common.Format$$ExternalSyntheticLambda1
-                @Override // com.google.common.base.Function
+            fromBundleList = BundleCollectionUtil.fromBundleList(new Function() {
+                @Override
                 public final Object apply(Object obj) {
                     return Label.fromBundle((Bundle) obj);
                 }

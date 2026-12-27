@@ -2,7 +2,6 @@ package androidx.constraintlayout.core.motion.utils;
 
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
 import java.util.Arrays;
-/* loaded from: classes2.dex */
 public class Easing {
     private static final String ACCELERATE = "cubic(0.4, 0.05, 0.8, 0.7)";
     private static final String ANTICIPATE = "cubic(0.36, 0, 0.66, -0.56)";
@@ -104,7 +103,6 @@ public class Easing {
         return this.mStr;
     }
 
-    /* loaded from: classes2.dex */
     static class CubicEasing extends Easing {
         private static double sDError = 1.0E-4d;
         private static double sError = 0.01d;
@@ -165,7 +163,7 @@ public class Easing {
             return (d2 * 3.0d * d2 * d3) + (d2 * 6.0d * d * (d4 - d3)) + (3.0d * d * d * (1.0d - d4));
         }
 
-        @Override // androidx.constraintlayout.core.motion.utils.Easing
+        @Override
         public double getDiff(double d) {
             double d2 = 0.5d;
             double d3 = 0.5d;
@@ -178,7 +176,7 @@ public class Easing {
             return (getY(d5) - getY(d4)) / (getX(d5) - getX(d4));
         }
 
-        @Override // androidx.constraintlayout.core.motion.utils.Easing
+        @Override
         public double get(double d) {
             if (d <= FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE) {
                 return FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE;

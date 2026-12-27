@@ -7,7 +7,6 @@ import android.view.WindowInsets;
 import android.view.accessibility.AccessibilityEvent;
 import androidx.annotation.ReplaceWith;
 import androidx.core.R;
-/* loaded from: classes2.dex */
 public final class ViewGroupCompat {
     public static final int LAYOUT_MODE_CLIP_BOUNDS = 0;
     public static final int LAYOUT_MODE_OPTICAL_BOUNDS = 1;
@@ -57,8 +56,8 @@ public final class ViewGroupCompat {
         if (Build.VERSION.SDK_INT >= 30) {
             return;
         }
-        View.OnApplyWindowInsetsListener onApplyWindowInsetsListener = new View.OnApplyWindowInsetsListener() { // from class: androidx.core.view.ViewGroupCompat$$ExternalSyntheticLambda1
-            @Override // android.view.View.OnApplyWindowInsetsListener
+        View.OnApplyWindowInsetsListener onApplyWindowInsetsListener = new View.OnApplyWindowInsetsListener() {
+            @Override
             public final WindowInsets onApplyWindowInsets(View view2, WindowInsets windowInsets) {
                 return ViewGroupCompat.lambda$installCompatInsetsDispatch$0(view2, windowInsets);
             }
@@ -68,14 +67,12 @@ public final class ViewGroupCompat {
         sCompatInsetsDispatchInstalled = true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ WindowInsets lambda$installCompatInsetsDispatch$0(View view, WindowInsets windowInsets) {
+    static WindowInsets lambda$installCompatInsetsDispatch$0(View view, WindowInsets windowInsets) {
         dispatchApplyWindowInsets(view, windowInsets);
         return CONSUMED;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static WindowInsets dispatchApplyWindowInsets(View view, WindowInsets windowInsets) {
+    static WindowInsets dispatchApplyWindowInsets(View view, WindowInsets windowInsets) {
         final View.OnApplyWindowInsetsListener onApplyWindowInsetsListener;
         Object tag = view.getTag(R.id.tag_on_apply_window_listener);
         Object tag2 = view.getTag(R.id.tag_window_insets_animation_callback);
@@ -85,8 +82,8 @@ public final class ViewGroupCompat {
             onApplyWindowInsetsListener = tag2 instanceof View.OnApplyWindowInsetsListener ? (View.OnApplyWindowInsetsListener) tag2 : null;
         }
         final WindowInsets[] windowInsetsArr = {CONSUMED};
-        view.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() { // from class: androidx.core.view.ViewGroupCompat$$ExternalSyntheticLambda0
-            @Override // android.view.View.OnApplyWindowInsetsListener
+        view.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() {
+            @Override
             public final WindowInsets onApplyWindowInsets(View view2, WindowInsets windowInsets2) {
                 return ViewGroupCompat.lambda$dispatchApplyWindowInsets$1(windowInsetsArr, onApplyWindowInsetsListener, view2, windowInsets2);
             }
@@ -109,8 +106,7 @@ public final class ViewGroupCompat {
         return windowInsets3 != null ? windowInsets3 : CONSUMED;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ WindowInsets lambda$dispatchApplyWindowInsets$1(WindowInsets[] windowInsetsArr, View.OnApplyWindowInsetsListener onApplyWindowInsetsListener, View view, WindowInsets windowInsets) {
+    static WindowInsets lambda$dispatchApplyWindowInsets$1(WindowInsets[] windowInsetsArr, View.OnApplyWindowInsetsListener onApplyWindowInsetsListener, View view, WindowInsets windowInsets) {
         WindowInsets onApplyWindowInsets;
         if (onApplyWindowInsetsListener != null) {
             onApplyWindowInsets = onApplyWindowInsetsListener.onApplyWindowInsets(view, windowInsets);

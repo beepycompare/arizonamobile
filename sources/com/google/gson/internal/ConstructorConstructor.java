@@ -23,42 +23,40 @@ import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentSkipListMap;
-/* loaded from: classes5.dex */
 public final class ConstructorConstructor {
     private final Map<Type, InstanceCreator<?>> instanceCreators;
     private final List<ReflectionAccessFilter> reflectionFilters;
     private final boolean useJdkUnsafe;
 
-    public static /* synthetic */ TreeSet $r8$lambda$6G_sB8re23KKWp7UuO_MRI6S3Rs() {
+    public static TreeSet $r8$lambda$6G_sB8re23KKWp7UuO_MRI6S3Rs() {
         return new TreeSet();
     }
 
-    public static /* synthetic */ ArrayDeque $r8$lambda$KHjHxHfrAPBZynycoYlophKpIMg() {
+    public static ArrayDeque $r8$lambda$KHjHxHfrAPBZynycoYlophKpIMg() {
         return new ArrayDeque();
     }
 
-    public static /* synthetic */ LinkedHashSet $r8$lambda$NLbwqHqQAQIhtHnJWSp_k5iVcGo() {
+    public static LinkedHashSet $r8$lambda$NLbwqHqQAQIhtHnJWSp_k5iVcGo() {
         return new LinkedHashSet();
     }
 
-    public static /* synthetic */ ArrayList $r8$lambda$b6MTbXibNZrv5TLwP3JJEywfPpE() {
+    public static ArrayList $r8$lambda$b6MTbXibNZrv5TLwP3JJEywfPpE() {
         return new ArrayList();
     }
 
-    /* renamed from: $r8$lambda$emGBdOG-cRs8pZGsKocRtr0g63Q  reason: not valid java name */
-    public static /* synthetic */ TreeMap m9825$r8$lambda$emGBdOGcRs8pZGsKocRtr0g63Q() {
+    public static TreeMap mN$r8$lambda$emGBdOGcRs8pZGsKocRtr0g63Q() {
         return new TreeMap();
     }
 
-    public static /* synthetic */ LinkedHashMap $r8$lambda$j13nCw3K6fbdcbbgKDegSiMMiok() {
+    public static LinkedHashMap $r8$lambda$j13nCw3K6fbdcbbgKDegSiMMiok() {
         return new LinkedHashMap();
     }
 
-    public static /* synthetic */ ConcurrentHashMap $r8$lambda$sV1DPvrAnITRCFBfNIkaohezawA() {
+    public static ConcurrentHashMap $r8$lambda$sV1DPvrAnITRCFBfNIkaohezawA() {
         return new ConcurrentHashMap();
     }
 
-    public static /* synthetic */ ConcurrentSkipListMap $r8$lambda$xY5KcoCSsEftucjS_xdJVQ7kgJo() {
+    public static ConcurrentSkipListMap $r8$lambda$xY5KcoCSsEftucjS_xdJVQ7kgJo() {
         return new ConcurrentSkipListMap();
     }
 
@@ -68,8 +66,7 @@ public final class ConstructorConstructor {
         this.reflectionFilters = list;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static String checkInstantiable(Class<?> cls) {
+    static String checkInstantiable(Class<?> cls) {
         int modifiers = cls.getModifiers();
         if (Modifier.isInterface(modifiers)) {
             return "Interfaces can't be instantiated! Register an InstanceCreator or a TypeAdapter for this type. Interface name: " + cls.getName();
@@ -123,16 +120,16 @@ public final class ConstructorConstructor {
 
     private static <T> ObjectConstructor<T> newSpecialCollectionConstructor(final Type type, Class<? super T> cls) {
         if (EnumSet.class.isAssignableFrom(cls)) {
-            return new ObjectConstructor() { // from class: com.google.gson.internal.ConstructorConstructor$$ExternalSyntheticLambda8
-                @Override // com.google.gson.internal.ObjectConstructor
+            return new ObjectConstructor() {
+                @Override
                 public final Object construct() {
                     return ConstructorConstructor.lambda$newSpecialCollectionConstructor$0(type);
                 }
             };
         }
         if (cls == EnumMap.class) {
-            return new ObjectConstructor() { // from class: com.google.gson.internal.ConstructorConstructor$$ExternalSyntheticLambda9
-                @Override // com.google.gson.internal.ObjectConstructor
+            return new ObjectConstructor() {
+                @Override
                 public final Object construct() {
                     return ConstructorConstructor.lambda$newSpecialCollectionConstructor$1(type);
                 }
@@ -141,8 +138,7 @@ public final class ConstructorConstructor {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ Object lambda$newSpecialCollectionConstructor$0(Type type) {
+    static Object lambda$newSpecialCollectionConstructor$0(Type type) {
         if (type instanceof ParameterizedType) {
             Type type2 = ((ParameterizedType) type).getActualTypeArguments()[0];
             if (type2 instanceof Class) {
@@ -153,8 +149,7 @@ public final class ConstructorConstructor {
         throw new JsonIOException("Invalid EnumSet type: " + type);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ Object lambda$newSpecialCollectionConstructor$1(Type type) {
+    static Object lambda$newSpecialCollectionConstructor$1(Type type) {
         if (type instanceof ParameterizedType) {
             Type type2 = ((ParameterizedType) type).getActualTypeArguments()[0];
             if (type2 instanceof Class) {
@@ -178,8 +173,8 @@ public final class ConstructorConstructor {
             if (filterResult == ReflectionAccessFilter.FilterResult.ALLOW && (tryMakeAccessible = ReflectionHelper.tryMakeAccessible(declaredConstructor)) != null) {
                 return new ThrowingObjectConstructor(tryMakeAccessible);
             }
-            return new ObjectConstructor() { // from class: com.google.gson.internal.ConstructorConstructor$$ExternalSyntheticLambda3
-                @Override // com.google.gson.internal.ObjectConstructor
+            return new ObjectConstructor() {
+                @Override
                 public final Object construct() {
                     return ConstructorConstructor.lambda$newDefaultConstructor$2(declaredConstructor);
                 }
@@ -189,8 +184,7 @@ public final class ConstructorConstructor {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ Object lambda$newDefaultConstructor$2(Constructor constructor) {
+    static Object lambda$newDefaultConstructor$2(Constructor constructor) {
         try {
             return constructor.newInstance(new Object[0]);
         } catch (IllegalAccessException e) {
@@ -214,32 +208,32 @@ public final class ConstructorConstructor {
 
     private static ObjectConstructor<? extends Collection<?>> newCollectionConstructor(Class<?> cls) {
         if (cls.isAssignableFrom(ArrayList.class)) {
-            return new ObjectConstructor() { // from class: com.google.gson.internal.ConstructorConstructor$$ExternalSyntheticLambda0
-                @Override // com.google.gson.internal.ObjectConstructor
+            return new ObjectConstructor() {
+                @Override
                 public final Object construct() {
                     return ConstructorConstructor.$r8$lambda$b6MTbXibNZrv5TLwP3JJEywfPpE();
                 }
             };
         }
         if (cls.isAssignableFrom(LinkedHashSet.class)) {
-            return new ObjectConstructor() { // from class: com.google.gson.internal.ConstructorConstructor$$ExternalSyntheticLambda4
-                @Override // com.google.gson.internal.ObjectConstructor
+            return new ObjectConstructor() {
+                @Override
                 public final Object construct() {
                     return ConstructorConstructor.$r8$lambda$NLbwqHqQAQIhtHnJWSp_k5iVcGo();
                 }
             };
         }
         if (cls.isAssignableFrom(TreeSet.class)) {
-            return new ObjectConstructor() { // from class: com.google.gson.internal.ConstructorConstructor$$ExternalSyntheticLambda5
-                @Override // com.google.gson.internal.ObjectConstructor
+            return new ObjectConstructor() {
+                @Override
                 public final Object construct() {
                     return ConstructorConstructor.$r8$lambda$6G_sB8re23KKWp7UuO_MRI6S3Rs();
                 }
             };
         }
         if (cls.isAssignableFrom(ArrayDeque.class)) {
-            return new ObjectConstructor() { // from class: com.google.gson.internal.ConstructorConstructor$$ExternalSyntheticLambda6
-                @Override // com.google.gson.internal.ObjectConstructor
+            return new ObjectConstructor() {
+                @Override
                 public final Object construct() {
                     return ConstructorConstructor.$r8$lambda$KHjHxHfrAPBZynycoYlophKpIMg();
                 }
@@ -258,40 +252,40 @@ public final class ConstructorConstructor {
 
     private static ObjectConstructor<? extends Map<?, Object>> newMapConstructor(Type type, Class<?> cls) {
         if (cls.isAssignableFrom(LinkedTreeMap.class) && hasStringKeyType(type)) {
-            return new ObjectConstructor() { // from class: com.google.gson.internal.ConstructorConstructor$$ExternalSyntheticLambda10
-                @Override // com.google.gson.internal.ObjectConstructor
+            return new ObjectConstructor() {
+                @Override
                 public final Object construct() {
                     return ConstructorConstructor.lambda$newMapConstructor$3();
                 }
             };
         }
         if (cls.isAssignableFrom(LinkedHashMap.class)) {
-            return new ObjectConstructor() { // from class: com.google.gson.internal.ConstructorConstructor$$ExternalSyntheticLambda11
-                @Override // com.google.gson.internal.ObjectConstructor
+            return new ObjectConstructor() {
+                @Override
                 public final Object construct() {
                     return ConstructorConstructor.$r8$lambda$j13nCw3K6fbdcbbgKDegSiMMiok();
                 }
             };
         }
         if (cls.isAssignableFrom(TreeMap.class)) {
-            return new ObjectConstructor() { // from class: com.google.gson.internal.ConstructorConstructor$$ExternalSyntheticLambda12
-                @Override // com.google.gson.internal.ObjectConstructor
+            return new ObjectConstructor() {
+                @Override
                 public final Object construct() {
-                    return ConstructorConstructor.m9825$r8$lambda$emGBdOGcRs8pZGsKocRtr0g63Q();
+                    return ConstructorConstructor.mN$r8$lambda$emGBdOGcRs8pZGsKocRtr0g63Q();
                 }
             };
         }
         if (cls.isAssignableFrom(ConcurrentHashMap.class)) {
-            return new ObjectConstructor() { // from class: com.google.gson.internal.ConstructorConstructor$$ExternalSyntheticLambda1
-                @Override // com.google.gson.internal.ObjectConstructor
+            return new ObjectConstructor() {
+                @Override
                 public final Object construct() {
                     return ConstructorConstructor.$r8$lambda$sV1DPvrAnITRCFBfNIkaohezawA();
                 }
             };
         }
         if (cls.isAssignableFrom(ConcurrentSkipListMap.class)) {
-            return new ObjectConstructor() { // from class: com.google.gson.internal.ConstructorConstructor$$ExternalSyntheticLambda2
-                @Override // com.google.gson.internal.ObjectConstructor
+            return new ObjectConstructor() {
+                @Override
                 public final Object construct() {
                     return ConstructorConstructor.$r8$lambda$xY5KcoCSsEftucjS_xdJVQ7kgJo();
                 }
@@ -300,15 +294,14 @@ public final class ConstructorConstructor {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ Map lambda$newMapConstructor$3() {
+    static Map lambda$newMapConstructor$3() {
         return new LinkedTreeMap();
     }
 
     private <T> ObjectConstructor<T> newUnsafeAllocator(final Class<? super T> cls) {
         if (this.useJdkUnsafe) {
-            return new ObjectConstructor() { // from class: com.google.gson.internal.ConstructorConstructor$$ExternalSyntheticLambda7
-                @Override // com.google.gson.internal.ObjectConstructor
+            return new ObjectConstructor() {
+                @Override
                 public final Object construct() {
                     return ConstructorConstructor.lambda$newUnsafeAllocator$4(cls);
                 }
@@ -321,8 +314,7 @@ public final class ConstructorConstructor {
         return new ThrowingObjectConstructor(str);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ Object lambda$newUnsafeAllocator$4(Class cls) {
+    static Object lambda$newUnsafeAllocator$4(Class cls) {
         try {
             return UnsafeAllocator.INSTANCE.newInstance(cls);
         } catch (Exception e) {
@@ -334,24 +326,20 @@ public final class ConstructorConstructor {
         return this.instanceCreators.toString();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes5.dex */
-    public static final class ThrowingObjectConstructor<T> implements ObjectConstructor<T> {
+    private static final class ThrowingObjectConstructor<T> implements ObjectConstructor<T> {
         private final String exceptionMessage;
 
         ThrowingObjectConstructor(String str) {
             this.exceptionMessage = str;
         }
 
-        @Override // com.google.gson.internal.ObjectConstructor
+        @Override
         public T construct() {
             throw new JsonIOException(this.exceptionMessage);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes5.dex */
-    public static final class InstanceCreatorConstructor<T> implements ObjectConstructor<T> {
+    private static final class InstanceCreatorConstructor<T> implements ObjectConstructor<T> {
         private final InstanceCreator<T> instanceCreator;
         private final Type type;
 
@@ -360,7 +348,7 @@ public final class ConstructorConstructor {
             this.type = type;
         }
 
-        @Override // com.google.gson.internal.ObjectConstructor
+        @Override
         public T construct() {
             return this.instanceCreator.createInstance(this.type);
         }

@@ -55,20 +55,16 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Intrinsics;
 import okhttp3.internal.ws.WebSocketProtocol;
-/* compiled from: AppBar.kt */
 @Metadata(d1 = {"\u0000\u001c\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\bÁ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0011\u0010\u0004\u001a\u00020\u0005*\u00020\u0006H\u0017¢\u0006\u0002\u0010\u0007¨\u0006\b²\u0006\n\u0010\t\u001a\u00020\nX\u008a\u0084\u0002"}, d2 = {"Landroidx/compose/material3/DefaultTwoRowsTopAppBarOverride;", "Landroidx/compose/material3/TwoRowsTopAppBarOverride;", "<init>", "()V", "TwoRowsTopAppBar", "", "Landroidx/compose/material3/TwoRowsTopAppBarOverrideScope;", "(Landroidx/compose/material3/TwoRowsTopAppBarOverrideScope;Landroidx/compose/runtime/Composer;I)V", "material3", "hideTopRowSemantics", ""}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class DefaultTwoRowsTopAppBarOverride implements TwoRowsTopAppBarOverride {
     public static final int $stable = 0;
     public static final DefaultTwoRowsTopAppBarOverride INSTANCE = new DefaultTwoRowsTopAppBarOverride();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final float TwoRowsTopAppBar$lambda$27$lambda$26$lambda$23$lambda$22() {
+    static final float TwoRowsTopAppBar$lambda$27$lambda$26$lambda$23$lambda$22() {
         return 0.0f;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit TwoRowsTopAppBar$lambda$28(DefaultTwoRowsTopAppBarOverride defaultTwoRowsTopAppBarOverride, TwoRowsTopAppBarOverrideScope twoRowsTopAppBarOverrideScope, int i, Composer composer, int i2) {
+    static final Unit TwoRowsTopAppBar$lambda$28(DefaultTwoRowsTopAppBarOverride defaultTwoRowsTopAppBarOverride, TwoRowsTopAppBarOverrideScope twoRowsTopAppBarOverrideScope, int i, Composer composer, int i2) {
         defaultTwoRowsTopAppBarOverride.TwoRowsTopAppBar(twoRowsTopAppBarOverrideScope, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
@@ -76,11 +72,7 @@ public final class DefaultTwoRowsTopAppBarOverride implements TwoRowsTopAppBarOv
     private DefaultTwoRowsTopAppBarOverride() {
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r12v3 */
-    /* JADX WARN: Type inference failed for: r12v6 */
-    /* JADX WARN: Type inference failed for: r13v25 */
-    @Override // androidx.compose.material3.TwoRowsTopAppBarOverride
+    @Override
     public void TwoRowsTopAppBar(final TwoRowsTopAppBarOverrideScope twoRowsTopAppBarOverrideScope, Composer composer, final int i) {
         int i2;
         Composer composer2;
@@ -118,8 +110,8 @@ public final class DefaultTwoRowsTopAppBarOverride implements TwoRowsTopAppBarOv
             boolean z = i3 == 4;
             Object rememberedValue = startRestartGroup.rememberedValue();
             if (z || rememberedValue == Composer.Companion.getEmpty()) {
-                rememberedValue = new Function0() { // from class: androidx.compose.material3.DefaultTwoRowsTopAppBarOverride$$ExternalSyntheticLambda0
-                    @Override // kotlin.jvm.functions.Function0
+                rememberedValue = new Function0() {
+                    @Override
                     public final Object invoke() {
                         return Float.valueOf(DefaultTwoRowsTopAppBarOverride.TwoRowsTopAppBar$lambda$5$lambda$4(TwoRowsTopAppBarOverrideScope.this));
                     }
@@ -132,13 +124,12 @@ public final class DefaultTwoRowsTopAppBarOverride implements TwoRowsTopAppBarOv
             boolean changed = (i3 == 4) | startRestartGroup.changed(function0);
             Object rememberedValue2 = startRestartGroup.rememberedValue();
             if (changed || rememberedValue2 == Composer.Companion.getEmpty()) {
-                rememberedValue2 = (Function0) new Function0<Color>() { // from class: androidx.compose.material3.DefaultTwoRowsTopAppBarOverride$TwoRowsTopAppBar$appBarContainerColor$1$1
-                    @Override // kotlin.jvm.functions.Function0
-                    public /* bridge */ /* synthetic */ Color invoke() {
+                rememberedValue2 = (Function0) new Function0<Color>() {
+                    @Override
+                    public Color invoke() {
                         return Color.m5338boximpl(m2471invoke0d7_KjU());
                     }
 
-                    /* renamed from: invoke-0d7_KjU  reason: not valid java name */
                     public final long m2471invoke0d7_KjU() {
                         return TwoRowsTopAppBarOverrideScope.this.getColors().m3352containerColorvNxB06k$material3(function0.invoke().floatValue());
                     }
@@ -147,9 +138,9 @@ public final class DefaultTwoRowsTopAppBarOverride implements TwoRowsTopAppBarOv
             }
             final Function0 function02 = (Function0) rememberedValue2;
             ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-            ComposableLambda rememberComposableLambda = ComposableLambdaKt.rememberComposableLambda(-1333673671, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.DefaultTwoRowsTopAppBarOverride$TwoRowsTopAppBar$actionsRow$1
-                @Override // kotlin.jvm.functions.Function2
-                public /* bridge */ /* synthetic */ Unit invoke(Composer composer3, Integer num) {
+            ComposableLambda rememberComposableLambda = ComposableLambdaKt.rememberComposableLambda(-1333673671, true, new Function2<Composer, Integer, Unit>() {
+                @Override
+                public Unit invoke(Composer composer3, Integer num) {
                     invoke(composer3, num.intValue());
                     return Unit.INSTANCE;
                 }
@@ -208,8 +199,8 @@ public final class DefaultTwoRowsTopAppBarOverride implements TwoRowsTopAppBarOv
             boolean changed2 = startRestartGroup.changed(function0);
             Object rememberedValue3 = startRestartGroup.rememberedValue();
             if (changed2 || rememberedValue3 == Composer.Companion.getEmpty()) {
-                rememberedValue3 = new Function0() { // from class: androidx.compose.material3.DefaultTwoRowsTopAppBarOverride$$ExternalSyntheticLambda1
-                    @Override // kotlin.jvm.functions.Function0
+                rememberedValue3 = new Function0() {
+                    @Override
                     public final Object invoke() {
                         float transform;
                         transform = AppBarKt.getTopTitleAlphaEasing().transform(((Number) Function0.this.invoke()).floatValue());
@@ -224,8 +215,8 @@ public final class DefaultTwoRowsTopAppBarOverride implements TwoRowsTopAppBarOv
             boolean changed3 = startRestartGroup.changed(function0);
             Object rememberedValue4 = startRestartGroup.rememberedValue();
             if (changed3 || rememberedValue4 == Composer.Companion.getEmpty()) {
-                rememberedValue4 = new Function0() { // from class: androidx.compose.material3.DefaultTwoRowsTopAppBarOverride$$ExternalSyntheticLambda2
-                    @Override // kotlin.jvm.functions.Function0
+                rememberedValue4 = new Function0() {
+                    @Override
                     public final Object invoke() {
                         return Float.valueOf(DefaultTwoRowsTopAppBarOverride.TwoRowsTopAppBar$lambda$10$lambda$9(Function0.this));
                     }
@@ -238,8 +229,8 @@ public final class DefaultTwoRowsTopAppBarOverride implements TwoRowsTopAppBarOv
             boolean changed4 = startRestartGroup.changed(function0);
             Object rememberedValue5 = startRestartGroup.rememberedValue();
             if (changed4 || rememberedValue5 == Composer.Companion.getEmpty()) {
-                rememberedValue5 = SnapshotStateKt.derivedStateOf(new Function0() { // from class: androidx.compose.material3.DefaultTwoRowsTopAppBarOverride$$ExternalSyntheticLambda3
-                    @Override // kotlin.jvm.functions.Function0
+                rememberedValue5 = SnapshotStateKt.derivedStateOf(new Function0() {
+                    @Override
                     public final Object invoke() {
                         return Boolean.valueOf(DefaultTwoRowsTopAppBarOverride.TwoRowsTopAppBar$lambda$12$lambda$11(Function0.this));
                     }
@@ -258,8 +249,8 @@ public final class DefaultTwoRowsTopAppBarOverride implements TwoRowsTopAppBarOv
                 boolean z3 = i3 == 4;
                 Object rememberedValue6 = startRestartGroup.rememberedValue();
                 if (z3 || rememberedValue6 == Composer.Companion.getEmpty()) {
-                    rememberedValue6 = new Function1() { // from class: androidx.compose.material3.DefaultTwoRowsTopAppBarOverride$$ExternalSyntheticLambda4
-                        @Override // kotlin.jvm.functions.Function1
+                    rememberedValue6 = new Function1() {
+                        @Override
                         public final Object invoke(Object obj) {
                             return DefaultTwoRowsTopAppBarOverride.TwoRowsTopAppBar$lambda$15$lambda$14(TwoRowsTopAppBarOverrideScope.this, ((Float) obj).floatValue());
                         }
@@ -289,8 +280,8 @@ public final class DefaultTwoRowsTopAppBarOverride implements TwoRowsTopAppBarOv
             boolean changed5 = startRestartGroup.changed(function02);
             Object rememberedValue8 = startRestartGroup.rememberedValue();
             if (changed5 || rememberedValue8 == Composer.Companion.getEmpty()) {
-                rememberedValue8 = new Function1() { // from class: androidx.compose.material3.DefaultTwoRowsTopAppBarOverride$$ExternalSyntheticLambda5
-                    @Override // kotlin.jvm.functions.Function1
+                rememberedValue8 = new Function1() {
+                    @Override
                     public final Object invoke(Object obj) {
                         return DefaultTwoRowsTopAppBarOverride.TwoRowsTopAppBar$lambda$18$lambda$17(Function0.this, (DrawScope) obj);
                     }
@@ -302,8 +293,8 @@ public final class DefaultTwoRowsTopAppBarOverride implements TwoRowsTopAppBarOv
             ComposerKt.sourceInformationMarkerStart(startRestartGroup, -426617653, "CC(remember):AppBar.kt#9igjgp");
             Object rememberedValue9 = startRestartGroup.rememberedValue();
             if (rememberedValue9 == Composer.Companion.getEmpty()) {
-                rememberedValue9 = new Function1() { // from class: androidx.compose.material3.DefaultTwoRowsTopAppBarOverride$$ExternalSyntheticLambda6
-                    @Override // kotlin.jvm.functions.Function1
+                rememberedValue9 = new Function1() {
+                    @Override
                     public final Object invoke(Object obj) {
                         return DefaultTwoRowsTopAppBarOverride.TwoRowsTopAppBar$lambda$20$lambda$19((SemanticsPropertyReceiver) obj);
                     }
@@ -316,8 +307,8 @@ public final class DefaultTwoRowsTopAppBarOverride implements TwoRowsTopAppBarOv
             ComposerKt.sourceInformationMarkerStart(startRestartGroup, -426615502, "CC(remember):AppBar.kt#9igjgp");
             DefaultTwoRowsTopAppBarOverride$TwoRowsTopAppBar$6$1 rememberedValue10 = startRestartGroup.rememberedValue();
             if (rememberedValue10 == Composer.Companion.getEmpty()) {
-                rememberedValue10 = new PointerInputEventHandler() { // from class: androidx.compose.material3.DefaultTwoRowsTopAppBarOverride$TwoRowsTopAppBar$6$1
-                    @Override // androidx.compose.ui.input.pointer.PointerInputEventHandler
+                rememberedValue10 = new PointerInputEventHandler() {
+                    @Override
                     public final Object invoke(PointerInputScope pointerInputScope, Continuation<? super Unit> continuation) {
                         return Unit.INSTANCE;
                     }
@@ -388,8 +379,8 @@ public final class DefaultTwoRowsTopAppBarOverride implements TwoRowsTopAppBarOv
             ComposerKt.sourceInformationMarkerStart(startRestartGroup, 1379010106, "CC(remember):AppBar.kt#9igjgp");
             Object rememberedValue11 = startRestartGroup.rememberedValue();
             if (rememberedValue11 == Composer.Companion.getEmpty()) {
-                rememberedValue11 = new FloatProducer() { // from class: androidx.compose.material3.DefaultTwoRowsTopAppBarOverride$$ExternalSyntheticLambda7
-                    @Override // androidx.compose.material3.internal.FloatProducer
+                rememberedValue11 = new FloatProducer() {
+                    @Override
                     public final float invoke() {
                         return DefaultTwoRowsTopAppBarOverride.TwoRowsTopAppBar$lambda$27$lambda$26$lambda$23$lambda$22();
                     }
@@ -403,8 +394,8 @@ public final class DefaultTwoRowsTopAppBarOverride implements TwoRowsTopAppBarOv
             boolean z5 = i3 == 4;
             Object rememberedValue12 = startRestartGroup.rememberedValue();
             if (z5 || rememberedValue12 == Composer.Companion.getEmpty()) {
-                rememberedValue12 = new FloatProducer() { // from class: androidx.compose.material3.DefaultTwoRowsTopAppBarOverride$$ExternalSyntheticLambda8
-                    @Override // androidx.compose.material3.internal.FloatProducer
+                rememberedValue12 = new FloatProducer() {
+                    @Override
                     public final float invoke() {
                         return DefaultTwoRowsTopAppBarOverride.TwoRowsTopAppBar$lambda$27$lambda$26$lambda$25$lambda$24(TwoRowsTopAppBarOverrideScope.this);
                     }
@@ -432,8 +423,8 @@ public final class DefaultTwoRowsTopAppBarOverride implements TwoRowsTopAppBarOv
         }
         ScopeUpdateScope endRestartGroup = composer2.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.material3.DefaultTwoRowsTopAppBarOverride$$ExternalSyntheticLambda9
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return DefaultTwoRowsTopAppBarOverride.TwoRowsTopAppBar$lambda$28(DefaultTwoRowsTopAppBarOverride.this, twoRowsTopAppBarOverrideScope, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -441,8 +432,7 @@ public final class DefaultTwoRowsTopAppBarOverride implements TwoRowsTopAppBarOv
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final float TwoRowsTopAppBar$lambda$5$lambda$4(TwoRowsTopAppBarOverrideScope twoRowsTopAppBarOverrideScope) {
+    static final float TwoRowsTopAppBar$lambda$5$lambda$4(TwoRowsTopAppBarOverrideScope twoRowsTopAppBarOverrideScope) {
         TopAppBarState state;
         TopAppBarScrollBehavior scrollBehavior = twoRowsTopAppBarOverrideScope.getScrollBehavior();
         if (scrollBehavior == null || (state = scrollBehavior.getState()) == null) {
@@ -451,37 +441,31 @@ public final class DefaultTwoRowsTopAppBarOverride implements TwoRowsTopAppBarOv
         return state.getCollapsedFraction();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final float TwoRowsTopAppBar$lambda$10$lambda$9(Function0 function0) {
+    static final float TwoRowsTopAppBar$lambda$10$lambda$9(Function0 function0) {
         return 1.0f - ((Number) function0.invoke()).floatValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean TwoRowsTopAppBar$lambda$12$lambda$11(Function0 function0) {
+    static final boolean TwoRowsTopAppBar$lambda$12$lambda$11(Function0 function0) {
         return ((Number) function0.invoke()).floatValue() < 0.5f;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit TwoRowsTopAppBar$lambda$15$lambda$14(TwoRowsTopAppBarOverrideScope twoRowsTopAppBarOverrideScope, float f) {
+    static final Unit TwoRowsTopAppBar$lambda$15$lambda$14(TwoRowsTopAppBarOverrideScope twoRowsTopAppBarOverrideScope, float f) {
         TopAppBarState state = twoRowsTopAppBarOverrideScope.getScrollBehavior().getState();
         state.setHeightOffset(state.getHeightOffset() + f);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit TwoRowsTopAppBar$lambda$18$lambda$17(Function0 function0, DrawScope drawScope) {
+    static final Unit TwoRowsTopAppBar$lambda$18$lambda$17(Function0 function0, DrawScope drawScope) {
         DrawScope.m5916drawRectnJ9OG0$default(drawScope, ((Color) function0.invoke()).m5358unboximpl(), 0L, 0L, 0.0f, null, null, 0, WebSocketProtocol.PAYLOAD_SHORT, null);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit TwoRowsTopAppBar$lambda$20$lambda$19(SemanticsPropertyReceiver semanticsPropertyReceiver) {
+    static final Unit TwoRowsTopAppBar$lambda$20$lambda$19(SemanticsPropertyReceiver semanticsPropertyReceiver) {
         SemanticsPropertiesKt.setTraversalGroup(semanticsPropertyReceiver, true);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final float TwoRowsTopAppBar$lambda$27$lambda$26$lambda$25$lambda$24(TwoRowsTopAppBarOverrideScope twoRowsTopAppBarOverrideScope) {
+    static final float TwoRowsTopAppBar$lambda$27$lambda$26$lambda$25$lambda$24(TwoRowsTopAppBarOverrideScope twoRowsTopAppBarOverrideScope) {
         TopAppBarState state;
         TopAppBarScrollBehavior scrollBehavior = twoRowsTopAppBarOverrideScope.getScrollBehavior();
         if (scrollBehavior == null || (state = scrollBehavior.getState()) == null) {

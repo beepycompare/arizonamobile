@@ -1,7 +1,6 @@
 package androidx.transition;
 
 import java.util.Arrays;
-/* loaded from: classes3.dex */
 class VelocityTracker1D {
     private static final int ASSUME_POINTER_MOVE_STOPPED_MILLIS = 40;
     private static final int HISTORY_SIZE = 20;
@@ -10,8 +9,7 @@ class VelocityTracker1D {
     private int mIndex = 0;
     private long[] mTimeSamples;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public VelocityTracker1D() {
+    VelocityTracker1D() {
         long[] jArr = new long[20];
         this.mTimeSamples = jArr;
         Arrays.fill(jArr, Long.MIN_VALUE);
@@ -30,8 +28,7 @@ class VelocityTracker1D {
         Arrays.fill(this.mDataSamples, 0.0f);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public float calculateVelocity() {
+    float calculateVelocity() {
         int i = this.mIndex;
         if (i == 0 && this.mTimeSamples[i] == Long.MIN_VALUE) {
             return 0.0f;

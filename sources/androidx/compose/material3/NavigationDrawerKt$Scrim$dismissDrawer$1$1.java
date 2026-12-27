@@ -10,29 +10,24 @@ import kotlin.coroutines.Continuation;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: NavigationDrawer.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class NavigationDrawerKt$Scrim$dismissDrawer$1$1 implements PointerInputEventHandler {
-    final /* synthetic */ Function0<Unit> $onClose;
+final class NavigationDrawerKt$Scrim$dismissDrawer$1$1 implements PointerInputEventHandler {
+    final Function0<Unit> $onClose;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public NavigationDrawerKt$Scrim$dismissDrawer$1$1(Function0<Unit> function0) {
+    NavigationDrawerKt$Scrim$dismissDrawer$1$1(Function0<Unit> function0) {
         this.$onClose = function0;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invoke$lambda$0(Function0 function0, Offset offset) {
+    static final Unit invoke$lambda$0(Function0 function0, Offset offset) {
         function0.invoke();
         return Unit.INSTANCE;
     }
 
-    @Override // androidx.compose.ui.input.pointer.PointerInputEventHandler
+    @Override
     public final Object invoke(PointerInputScope pointerInputScope, Continuation<? super Unit> continuation) {
         final Function0<Unit> function0 = this.$onClose;
-        Object detectTapGestures$default = TapGestureDetectorKt.detectTapGestures$default(pointerInputScope, null, null, null, new Function1() { // from class: androidx.compose.material3.NavigationDrawerKt$Scrim$dismissDrawer$1$1$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        Object detectTapGestures$default = TapGestureDetectorKt.detectTapGestures$default(pointerInputScope, null, null, null, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return NavigationDrawerKt$Scrim$dismissDrawer$1$1.invoke$lambda$0(Function0.this, (Offset) obj);
             }

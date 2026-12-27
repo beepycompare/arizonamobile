@@ -6,100 +6,98 @@ import androidx.compose.ui.platform.InspectorInfo;
 import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
-/* compiled from: WindowInsetsPadding.android.kt */
 @Metadata(d1 = {"\u0000(\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\b\u0002\u001a\n\u0010\u0000\u001a\u00020\u0001*\u00020\u0001\u001a\n\u0010\u0007\u001a\u00020\u0001*\u00020\u0001\u001a\n\u0010\t\u001a\u00020\u0001*\u00020\u0001\u001a\n\u0010\u000b\u001a\u00020\u0001*\u00020\u0001\u001a\n\u0010\r\u001a\u00020\u0001*\u00020\u0001\u001a\n\u0010\u000f\u001a\u00020\u0001*\u00020\u0001\u001a\n\u0010\u0011\u001a\u00020\u0001*\u00020\u0001\u001a\n\u0010\u0013\u001a\u00020\u0001*\u00020\u0001\u001a\n\u0010\u0015\u001a\u00020\u0001*\u00020\u0001\u001a\n\u0010\u0017\u001a\u00020\u0001*\u00020\u0001\u001a\n\u0010\u0019\u001a\u00020\u0001*\u00020\u0001\u001a\n\u0010\u001b\u001a\u00020\u0001*\u00020\u0001\u001a>\u0010\u001d\u001a\u00020\u0001*\u00020\u00012\u0017\u0010\u001e\u001a\u0013\u0012\u0004\u0012\u00020\u001f\u0012\u0004\u0012\u00020 0\u0003¢\u0006\u0002\b\u00062\u0017\u0010!\u001a\u0013\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00050\u0003¢\u0006\u0002\b\u0006H\u0003\"\u001f\u0010\u0002\u001a\u0013\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00050\u0003¢\u0006\u0002\b\u0006X\u0082\u0004¢\u0006\u0002\n\u0000\"\u001f\u0010\b\u001a\u0013\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00050\u0003¢\u0006\u0002\b\u0006X\u0082\u0004¢\u0006\u0002\n\u0000\"\u001f\u0010\n\u001a\u0013\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00050\u0003¢\u0006\u0002\b\u0006X\u0082\u0004¢\u0006\u0002\n\u0000\"\u001f\u0010\f\u001a\u0013\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00050\u0003¢\u0006\u0002\b\u0006X\u0082\u0004¢\u0006\u0002\n\u0000\"\u001f\u0010\u000e\u001a\u0013\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00050\u0003¢\u0006\u0002\b\u0006X\u0082\u0004¢\u0006\u0002\n\u0000\"\u001f\u0010\u0010\u001a\u0013\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00050\u0003¢\u0006\u0002\b\u0006X\u0082\u0004¢\u0006\u0002\n\u0000\"\u001f\u0010\u0012\u001a\u0013\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00050\u0003¢\u0006\u0002\b\u0006X\u0082\u0004¢\u0006\u0002\n\u0000\"\u001f\u0010\u0014\u001a\u0013\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00050\u0003¢\u0006\u0002\b\u0006X\u0082\u0004¢\u0006\u0002\n\u0000\"\u001f\u0010\u0016\u001a\u0013\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00050\u0003¢\u0006\u0002\b\u0006X\u0082\u0004¢\u0006\u0002\n\u0000\"\u001f\u0010\u0018\u001a\u0013\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00050\u0003¢\u0006\u0002\b\u0006X\u0082\u0004¢\u0006\u0002\n\u0000\"\u001f\u0010\u001a\u001a\u0013\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00050\u0003¢\u0006\u0002\b\u0006X\u0082\u0004¢\u0006\u0002\n\u0000\"\u001f\u0010\u001c\u001a\u0013\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00050\u0003¢\u0006\u0002\b\u0006X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\""}, d2 = {"safeDrawingPadding", "Landroidx/compose/ui/Modifier;", "safeDrawingLambda", "Lkotlin/Function1;", "Landroidx/compose/foundation/layout/WindowInsetsHolder;", "Landroidx/compose/foundation/layout/WindowInsets;", "Lkotlin/ExtensionFunctionType;", "safeGesturesPadding", "safeGesturesLambda", "safeContentPadding", "safeContentLambda", "systemBarsPadding", "systemBarsLambda", "displayCutoutPadding", "displayCutoutLambda", "statusBarsPadding", "statusBarsLambda", "imePadding", "imeLambda", "navigationBarsPadding", "navigationBarsLambda", "captionBarPadding", "captionBarLambda", "waterfallPadding", "waterfallLambda", "systemGesturesPadding", "systemGesturesLambda", "mandatorySystemGesturesPadding", "mandatorySystemGesturesLambda", "windowInsetsPadding", "inspectorInfo", "Landroidx/compose/ui/platform/InspectorInfo;", "", "insetsCalculation", "foundation-layout"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class WindowInsetsPadding_androidKt {
-    private static final Function1<WindowInsetsHolder, WindowInsets> safeDrawingLambda = new Function1() { // from class: androidx.compose.foundation.layout.WindowInsetsPadding_androidKt$$ExternalSyntheticLambda0
-        @Override // kotlin.jvm.functions.Function1
+    private static final Function1<WindowInsetsHolder, WindowInsets> safeDrawingLambda = new Function1() {
+        @Override
         public final Object invoke(Object obj) {
             WindowInsets safeDrawing;
             safeDrawing = ((WindowInsetsHolder) obj).getSafeDrawing();
             return safeDrawing;
         }
     };
-    private static final Function1<WindowInsetsHolder, WindowInsets> safeGesturesLambda = new Function1() { // from class: androidx.compose.foundation.layout.WindowInsetsPadding_androidKt$$ExternalSyntheticLambda5
-        @Override // kotlin.jvm.functions.Function1
+    private static final Function1<WindowInsetsHolder, WindowInsets> safeGesturesLambda = new Function1() {
+        @Override
         public final Object invoke(Object obj) {
             WindowInsets safeGestures;
             safeGestures = ((WindowInsetsHolder) obj).getSafeGestures();
             return safeGestures;
         }
     };
-    private static final Function1<WindowInsetsHolder, WindowInsets> safeContentLambda = new Function1() { // from class: androidx.compose.foundation.layout.WindowInsetsPadding_androidKt$$ExternalSyntheticLambda6
-        @Override // kotlin.jvm.functions.Function1
+    private static final Function1<WindowInsetsHolder, WindowInsets> safeContentLambda = new Function1() {
+        @Override
         public final Object invoke(Object obj) {
             WindowInsets safeContent;
             safeContent = ((WindowInsetsHolder) obj).getSafeContent();
             return safeContent;
         }
     };
-    private static final Function1<WindowInsetsHolder, WindowInsets> systemBarsLambda = new Function1() { // from class: androidx.compose.foundation.layout.WindowInsetsPadding_androidKt$$ExternalSyntheticLambda7
-        @Override // kotlin.jvm.functions.Function1
+    private static final Function1<WindowInsetsHolder, WindowInsets> systemBarsLambda = new Function1() {
+        @Override
         public final Object invoke(Object obj) {
             AndroidWindowInsets systemBars;
             systemBars = ((WindowInsetsHolder) obj).getSystemBars();
             return systemBars;
         }
     };
-    private static final Function1<WindowInsetsHolder, WindowInsets> displayCutoutLambda = new Function1() { // from class: androidx.compose.foundation.layout.WindowInsetsPadding_androidKt$$ExternalSyntheticLambda8
-        @Override // kotlin.jvm.functions.Function1
+    private static final Function1<WindowInsetsHolder, WindowInsets> displayCutoutLambda = new Function1() {
+        @Override
         public final Object invoke(Object obj) {
             AndroidWindowInsets displayCutout;
             displayCutout = ((WindowInsetsHolder) obj).getDisplayCutout();
             return displayCutout;
         }
     };
-    private static final Function1<WindowInsetsHolder, WindowInsets> statusBarsLambda = new Function1() { // from class: androidx.compose.foundation.layout.WindowInsetsPadding_androidKt$$ExternalSyntheticLambda9
-        @Override // kotlin.jvm.functions.Function1
+    private static final Function1<WindowInsetsHolder, WindowInsets> statusBarsLambda = new Function1() {
+        @Override
         public final Object invoke(Object obj) {
             AndroidWindowInsets statusBars;
             statusBars = ((WindowInsetsHolder) obj).getStatusBars();
             return statusBars;
         }
     };
-    private static final Function1<WindowInsetsHolder, WindowInsets> imeLambda = new Function1() { // from class: androidx.compose.foundation.layout.WindowInsetsPadding_androidKt$$ExternalSyntheticLambda10
-        @Override // kotlin.jvm.functions.Function1
+    private static final Function1<WindowInsetsHolder, WindowInsets> imeLambda = new Function1() {
+        @Override
         public final Object invoke(Object obj) {
             AndroidWindowInsets ime;
             ime = ((WindowInsetsHolder) obj).getIme();
             return ime;
         }
     };
-    private static final Function1<WindowInsetsHolder, WindowInsets> navigationBarsLambda = new Function1() { // from class: androidx.compose.foundation.layout.WindowInsetsPadding_androidKt$$ExternalSyntheticLambda11
-        @Override // kotlin.jvm.functions.Function1
+    private static final Function1<WindowInsetsHolder, WindowInsets> navigationBarsLambda = new Function1() {
+        @Override
         public final Object invoke(Object obj) {
             AndroidWindowInsets navigationBars;
             navigationBars = ((WindowInsetsHolder) obj).getNavigationBars();
             return navigationBars;
         }
     };
-    private static final Function1<WindowInsetsHolder, WindowInsets> captionBarLambda = new Function1() { // from class: androidx.compose.foundation.layout.WindowInsetsPadding_androidKt$$ExternalSyntheticLambda1
-        @Override // kotlin.jvm.functions.Function1
+    private static final Function1<WindowInsetsHolder, WindowInsets> captionBarLambda = new Function1() {
+        @Override
         public final Object invoke(Object obj) {
             AndroidWindowInsets captionBar;
             captionBar = ((WindowInsetsHolder) obj).getCaptionBar();
             return captionBar;
         }
     };
-    private static final Function1<WindowInsetsHolder, WindowInsets> waterfallLambda = new Function1() { // from class: androidx.compose.foundation.layout.WindowInsetsPadding_androidKt$$ExternalSyntheticLambda2
-        @Override // kotlin.jvm.functions.Function1
+    private static final Function1<WindowInsetsHolder, WindowInsets> waterfallLambda = new Function1() {
+        @Override
         public final Object invoke(Object obj) {
             ValueInsets waterfall;
             waterfall = ((WindowInsetsHolder) obj).getWaterfall();
             return waterfall;
         }
     };
-    private static final Function1<WindowInsetsHolder, WindowInsets> systemGesturesLambda = new Function1() { // from class: androidx.compose.foundation.layout.WindowInsetsPadding_androidKt$$ExternalSyntheticLambda3
-        @Override // kotlin.jvm.functions.Function1
+    private static final Function1<WindowInsetsHolder, WindowInsets> systemGesturesLambda = new Function1() {
+        @Override
         public final Object invoke(Object obj) {
             AndroidWindowInsets systemGestures;
             systemGestures = ((WindowInsetsHolder) obj).getSystemGestures();
             return systemGestures;
         }
     };
-    private static final Function1<WindowInsetsHolder, WindowInsets> mandatorySystemGesturesLambda = new Function1() { // from class: androidx.compose.foundation.layout.WindowInsetsPadding_androidKt$$ExternalSyntheticLambda4
-        @Override // kotlin.jvm.functions.Function1
+    private static final Function1<WindowInsetsHolder, WindowInsets> mandatorySystemGesturesLambda = new Function1() {
+        @Override
         public final Object invoke(Object obj) {
             AndroidWindowInsets mandatorySystemGestures;
             mandatorySystemGestures = ((WindowInsetsHolder) obj).getMandatorySystemGestures();
@@ -112,14 +110,13 @@ public final class WindowInsetsPadding_androidKt {
     }
 
     public static final Modifier safeDrawingPadding(Modifier modifier) {
-        return windowInsetsPadding(modifier, InspectableValueKt.isDebugInspectorInfoEnabled() ? new Function1<InspectorInfo, Unit>() { // from class: androidx.compose.foundation.layout.WindowInsetsPadding_androidKt$safeDrawingPadding$$inlined$debugInspectorInfo$1
-            @Override // kotlin.jvm.functions.Function1
-            public /* bridge */ /* synthetic */ Unit invoke(InspectorInfo inspectorInfo) {
+        return windowInsetsPadding(modifier, InspectableValueKt.isDebugInspectorInfoEnabled() ? new Function1<InspectorInfo, Unit>() {
+            @Override
+            public Unit invoke(InspectorInfo inspectorInfo) {
                 invoke2(inspectorInfo);
                 return Unit.INSTANCE;
             }
 
-            /* renamed from: invoke  reason: avoid collision after fix types in other method */
             public final void invoke2(InspectorInfo inspectorInfo) {
                 inspectorInfo.setName("safeDrawingPadding");
             }
@@ -127,14 +124,13 @@ public final class WindowInsetsPadding_androidKt {
     }
 
     public static final Modifier safeGesturesPadding(Modifier modifier) {
-        return windowInsetsPadding(modifier, InspectableValueKt.isDebugInspectorInfoEnabled() ? new Function1<InspectorInfo, Unit>() { // from class: androidx.compose.foundation.layout.WindowInsetsPadding_androidKt$safeGesturesPadding$$inlined$debugInspectorInfo$1
-            @Override // kotlin.jvm.functions.Function1
-            public /* bridge */ /* synthetic */ Unit invoke(InspectorInfo inspectorInfo) {
+        return windowInsetsPadding(modifier, InspectableValueKt.isDebugInspectorInfoEnabled() ? new Function1<InspectorInfo, Unit>() {
+            @Override
+            public Unit invoke(InspectorInfo inspectorInfo) {
                 invoke2(inspectorInfo);
                 return Unit.INSTANCE;
             }
 
-            /* renamed from: invoke  reason: avoid collision after fix types in other method */
             public final void invoke2(InspectorInfo inspectorInfo) {
                 inspectorInfo.setName("safeGesturesPadding");
             }
@@ -142,14 +138,13 @@ public final class WindowInsetsPadding_androidKt {
     }
 
     public static final Modifier safeContentPadding(Modifier modifier) {
-        return windowInsetsPadding(modifier, InspectableValueKt.isDebugInspectorInfoEnabled() ? new Function1<InspectorInfo, Unit>() { // from class: androidx.compose.foundation.layout.WindowInsetsPadding_androidKt$safeContentPadding$$inlined$debugInspectorInfo$1
-            @Override // kotlin.jvm.functions.Function1
-            public /* bridge */ /* synthetic */ Unit invoke(InspectorInfo inspectorInfo) {
+        return windowInsetsPadding(modifier, InspectableValueKt.isDebugInspectorInfoEnabled() ? new Function1<InspectorInfo, Unit>() {
+            @Override
+            public Unit invoke(InspectorInfo inspectorInfo) {
                 invoke2(inspectorInfo);
                 return Unit.INSTANCE;
             }
 
-            /* renamed from: invoke  reason: avoid collision after fix types in other method */
             public final void invoke2(InspectorInfo inspectorInfo) {
                 inspectorInfo.setName("safeContentPadding");
             }
@@ -157,14 +152,13 @@ public final class WindowInsetsPadding_androidKt {
     }
 
     public static final Modifier systemBarsPadding(Modifier modifier) {
-        return windowInsetsPadding(modifier, InspectableValueKt.isDebugInspectorInfoEnabled() ? new Function1<InspectorInfo, Unit>() { // from class: androidx.compose.foundation.layout.WindowInsetsPadding_androidKt$systemBarsPadding$$inlined$debugInspectorInfo$1
-            @Override // kotlin.jvm.functions.Function1
-            public /* bridge */ /* synthetic */ Unit invoke(InspectorInfo inspectorInfo) {
+        return windowInsetsPadding(modifier, InspectableValueKt.isDebugInspectorInfoEnabled() ? new Function1<InspectorInfo, Unit>() {
+            @Override
+            public Unit invoke(InspectorInfo inspectorInfo) {
                 invoke2(inspectorInfo);
                 return Unit.INSTANCE;
             }
 
-            /* renamed from: invoke  reason: avoid collision after fix types in other method */
             public final void invoke2(InspectorInfo inspectorInfo) {
                 inspectorInfo.setName("systemBarsPadding");
             }
@@ -172,14 +166,13 @@ public final class WindowInsetsPadding_androidKt {
     }
 
     public static final Modifier displayCutoutPadding(Modifier modifier) {
-        return windowInsetsPadding(modifier, InspectableValueKt.isDebugInspectorInfoEnabled() ? new Function1<InspectorInfo, Unit>() { // from class: androidx.compose.foundation.layout.WindowInsetsPadding_androidKt$displayCutoutPadding$$inlined$debugInspectorInfo$1
-            @Override // kotlin.jvm.functions.Function1
-            public /* bridge */ /* synthetic */ Unit invoke(InspectorInfo inspectorInfo) {
+        return windowInsetsPadding(modifier, InspectableValueKt.isDebugInspectorInfoEnabled() ? new Function1<InspectorInfo, Unit>() {
+            @Override
+            public Unit invoke(InspectorInfo inspectorInfo) {
                 invoke2(inspectorInfo);
                 return Unit.INSTANCE;
             }
 
-            /* renamed from: invoke  reason: avoid collision after fix types in other method */
             public final void invoke2(InspectorInfo inspectorInfo) {
                 inspectorInfo.setName("displayCutoutPadding");
             }
@@ -187,14 +180,13 @@ public final class WindowInsetsPadding_androidKt {
     }
 
     public static final Modifier statusBarsPadding(Modifier modifier) {
-        return windowInsetsPadding(modifier, InspectableValueKt.isDebugInspectorInfoEnabled() ? new Function1<InspectorInfo, Unit>() { // from class: androidx.compose.foundation.layout.WindowInsetsPadding_androidKt$statusBarsPadding$$inlined$debugInspectorInfo$1
-            @Override // kotlin.jvm.functions.Function1
-            public /* bridge */ /* synthetic */ Unit invoke(InspectorInfo inspectorInfo) {
+        return windowInsetsPadding(modifier, InspectableValueKt.isDebugInspectorInfoEnabled() ? new Function1<InspectorInfo, Unit>() {
+            @Override
+            public Unit invoke(InspectorInfo inspectorInfo) {
                 invoke2(inspectorInfo);
                 return Unit.INSTANCE;
             }
 
-            /* renamed from: invoke  reason: avoid collision after fix types in other method */
             public final void invoke2(InspectorInfo inspectorInfo) {
                 inspectorInfo.setName("statusBarsPadding");
             }
@@ -202,14 +194,13 @@ public final class WindowInsetsPadding_androidKt {
     }
 
     public static final Modifier imePadding(Modifier modifier) {
-        return windowInsetsPadding(modifier, InspectableValueKt.isDebugInspectorInfoEnabled() ? new Function1<InspectorInfo, Unit>() { // from class: androidx.compose.foundation.layout.WindowInsetsPadding_androidKt$imePadding$$inlined$debugInspectorInfo$1
-            @Override // kotlin.jvm.functions.Function1
-            public /* bridge */ /* synthetic */ Unit invoke(InspectorInfo inspectorInfo) {
+        return windowInsetsPadding(modifier, InspectableValueKt.isDebugInspectorInfoEnabled() ? new Function1<InspectorInfo, Unit>() {
+            @Override
+            public Unit invoke(InspectorInfo inspectorInfo) {
                 invoke2(inspectorInfo);
                 return Unit.INSTANCE;
             }
 
-            /* renamed from: invoke  reason: avoid collision after fix types in other method */
             public final void invoke2(InspectorInfo inspectorInfo) {
                 inspectorInfo.setName("imePadding");
             }
@@ -217,14 +208,13 @@ public final class WindowInsetsPadding_androidKt {
     }
 
     public static final Modifier navigationBarsPadding(Modifier modifier) {
-        return windowInsetsPadding(modifier, InspectableValueKt.isDebugInspectorInfoEnabled() ? new Function1<InspectorInfo, Unit>() { // from class: androidx.compose.foundation.layout.WindowInsetsPadding_androidKt$navigationBarsPadding$$inlined$debugInspectorInfo$1
-            @Override // kotlin.jvm.functions.Function1
-            public /* bridge */ /* synthetic */ Unit invoke(InspectorInfo inspectorInfo) {
+        return windowInsetsPadding(modifier, InspectableValueKt.isDebugInspectorInfoEnabled() ? new Function1<InspectorInfo, Unit>() {
+            @Override
+            public Unit invoke(InspectorInfo inspectorInfo) {
                 invoke2(inspectorInfo);
                 return Unit.INSTANCE;
             }
 
-            /* renamed from: invoke  reason: avoid collision after fix types in other method */
             public final void invoke2(InspectorInfo inspectorInfo) {
                 inspectorInfo.setName("navigationBarsPadding");
             }
@@ -232,14 +222,13 @@ public final class WindowInsetsPadding_androidKt {
     }
 
     public static final Modifier captionBarPadding(Modifier modifier) {
-        return windowInsetsPadding(modifier, InspectableValueKt.isDebugInspectorInfoEnabled() ? new Function1<InspectorInfo, Unit>() { // from class: androidx.compose.foundation.layout.WindowInsetsPadding_androidKt$captionBarPadding$$inlined$debugInspectorInfo$1
-            @Override // kotlin.jvm.functions.Function1
-            public /* bridge */ /* synthetic */ Unit invoke(InspectorInfo inspectorInfo) {
+        return windowInsetsPadding(modifier, InspectableValueKt.isDebugInspectorInfoEnabled() ? new Function1<InspectorInfo, Unit>() {
+            @Override
+            public Unit invoke(InspectorInfo inspectorInfo) {
                 invoke2(inspectorInfo);
                 return Unit.INSTANCE;
             }
 
-            /* renamed from: invoke  reason: avoid collision after fix types in other method */
             public final void invoke2(InspectorInfo inspectorInfo) {
                 inspectorInfo.setName("captionBarPadding");
             }
@@ -247,14 +236,13 @@ public final class WindowInsetsPadding_androidKt {
     }
 
     public static final Modifier waterfallPadding(Modifier modifier) {
-        return windowInsetsPadding(modifier, InspectableValueKt.isDebugInspectorInfoEnabled() ? new Function1<InspectorInfo, Unit>() { // from class: androidx.compose.foundation.layout.WindowInsetsPadding_androidKt$waterfallPadding$$inlined$debugInspectorInfo$1
-            @Override // kotlin.jvm.functions.Function1
-            public /* bridge */ /* synthetic */ Unit invoke(InspectorInfo inspectorInfo) {
+        return windowInsetsPadding(modifier, InspectableValueKt.isDebugInspectorInfoEnabled() ? new Function1<InspectorInfo, Unit>() {
+            @Override
+            public Unit invoke(InspectorInfo inspectorInfo) {
                 invoke2(inspectorInfo);
                 return Unit.INSTANCE;
             }
 
-            /* renamed from: invoke  reason: avoid collision after fix types in other method */
             public final void invoke2(InspectorInfo inspectorInfo) {
                 inspectorInfo.setName("waterfallPadding");
             }
@@ -262,14 +250,13 @@ public final class WindowInsetsPadding_androidKt {
     }
 
     public static final Modifier systemGesturesPadding(Modifier modifier) {
-        return windowInsetsPadding(modifier, InspectableValueKt.isDebugInspectorInfoEnabled() ? new Function1<InspectorInfo, Unit>() { // from class: androidx.compose.foundation.layout.WindowInsetsPadding_androidKt$systemGesturesPadding$$inlined$debugInspectorInfo$1
-            @Override // kotlin.jvm.functions.Function1
-            public /* bridge */ /* synthetic */ Unit invoke(InspectorInfo inspectorInfo) {
+        return windowInsetsPadding(modifier, InspectableValueKt.isDebugInspectorInfoEnabled() ? new Function1<InspectorInfo, Unit>() {
+            @Override
+            public Unit invoke(InspectorInfo inspectorInfo) {
                 invoke2(inspectorInfo);
                 return Unit.INSTANCE;
             }
 
-            /* renamed from: invoke  reason: avoid collision after fix types in other method */
             public final void invoke2(InspectorInfo inspectorInfo) {
                 inspectorInfo.setName("systemGesturesPadding");
             }
@@ -277,14 +264,13 @@ public final class WindowInsetsPadding_androidKt {
     }
 
     public static final Modifier mandatorySystemGesturesPadding(Modifier modifier) {
-        return windowInsetsPadding(modifier, InspectableValueKt.isDebugInspectorInfoEnabled() ? new Function1<InspectorInfo, Unit>() { // from class: androidx.compose.foundation.layout.WindowInsetsPadding_androidKt$mandatorySystemGesturesPadding$$inlined$debugInspectorInfo$1
-            @Override // kotlin.jvm.functions.Function1
-            public /* bridge */ /* synthetic */ Unit invoke(InspectorInfo inspectorInfo) {
+        return windowInsetsPadding(modifier, InspectableValueKt.isDebugInspectorInfoEnabled() ? new Function1<InspectorInfo, Unit>() {
+            @Override
+            public Unit invoke(InspectorInfo inspectorInfo) {
                 invoke2(inspectorInfo);
                 return Unit.INSTANCE;
             }
 
-            /* renamed from: invoke  reason: avoid collision after fix types in other method */
             public final void invoke2(InspectorInfo inspectorInfo) {
                 inspectorInfo.setName("mandatorySystemGesturesPadding");
             }

@@ -31,7 +31,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
-/* loaded from: classes3.dex */
 public final class AudioCapabilities {
     static final ImmutableMap<Integer, Integer> ALL_SURROUND_ENCODINGS_AND_MAX_CHANNELS;
     public static final AudioCapabilities DEFAULT_AUDIO_CAPABILITIES;
@@ -71,13 +70,11 @@ public final class AudioCapabilities {
         return getCapabilitiesInternal(context, audioAttributes, audioDeviceInfo, list);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static AudioCapabilities getCapabilitiesInternal(Context context, AudioAttributes audioAttributes, AudioDeviceInfo audioDeviceInfo, List<Integer> list) {
+    static AudioCapabilities getCapabilitiesInternal(Context context, AudioAttributes audioAttributes, AudioDeviceInfo audioDeviceInfo, List<Integer> list) {
         return getCapabilitiesInternal(context, context.registerReceiver(null, new IntentFilter("android.media.action.HDMI_AUDIO_PLUG")), audioAttributes, audioDeviceInfo, list);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static AudioCapabilities getCapabilitiesInternal(Context context, Intent intent, AudioAttributes audioAttributes, AudioDeviceInfo audioDeviceInfo, List<Integer> list) {
+    static AudioCapabilities getCapabilitiesInternal(Context context, Intent intent, AudioAttributes audioAttributes, AudioDeviceInfo audioDeviceInfo, List<Integer> list) {
         ImmutableList<Integer> immutableList;
         AudioManager audioManager = AudioManagerCompat.getAudioManager(context);
         if (audioDeviceInfo == null) {
@@ -115,8 +112,7 @@ public final class AudioCapabilities {
         return new AudioCapabilities(getAudioProfiles(Ints.toArray(builder.build()), 10), immutableList, list);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static Uri getExternalSurroundSoundGlobalSettingUri() {
+    static Uri getExternalSurroundSoundGlobalSettingUri() {
         if (deviceMaySetExternalSurroundSoundGlobalSetting()) {
             return Settings.Global.getUriFor(EXTERNAL_SURROUND_SOUND_KEY);
         }
@@ -248,7 +244,6 @@ public final class AudioCapabilities {
         return Util.getAudioTrackChannelConfig(i);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static ImmutableList<AudioProfile> getAudioProfiles(List<android.media.AudioProfile> list) {
         HashMap hashMap = new HashMap();
         hashMap.put(2, new HashSet(Ints.asList(12)));
@@ -292,9 +287,7 @@ public final class AudioCapabilities {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class AudioProfile {
+    private static final class AudioProfile {
         public static final AudioProfile DEFAULT_AUDIO_PROFILE;
         private final ImmutableSet<Integer> channelMasks;
         public final int encoding;
@@ -379,9 +372,7 @@ public final class AudioCapabilities {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class Api29 {
+    private static final class Api29 {
         private Api29() {
         }
 
@@ -409,9 +400,7 @@ public final class AudioCapabilities {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class Api33 {
+    private static final class Api33 {
         private Api33() {
         }
 

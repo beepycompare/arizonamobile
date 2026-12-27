@@ -9,15 +9,13 @@ import com.airbnb.lottie.parser.moshi.JsonReader;
 import com.airbnb.lottie.value.Keyframe;
 import java.io.IOException;
 import java.util.Collections;
-/* loaded from: classes3.dex */
 class ShapeFillParser {
     private static final JsonReader.Options NAMES = JsonReader.Options.of("nm", "c", "o", "fillEnabled", "r", "hd");
 
     private ShapeFillParser() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static ShapeFill parse(JsonReader jsonReader, LottieComposition lottieComposition) throws IOException {
+    static ShapeFill parse(JsonReader jsonReader, LottieComposition lottieComposition) throws IOException {
         AnimatableIntegerValue animatableIntegerValue = null;
         String str = null;
         AnimatableColorValue animatableColorValue = null;

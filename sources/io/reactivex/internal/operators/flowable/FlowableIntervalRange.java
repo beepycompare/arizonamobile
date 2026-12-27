@@ -13,7 +13,6 @@ import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableIntervalRange extends Flowable<Long> {
     final long end;
     final long initialDelay;
@@ -31,7 +30,7 @@ public final class FlowableIntervalRange extends Flowable<Long> {
         this.end = j2;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     public void subscribeActual(Subscriber<? super Long> subscriber) {
         IntervalRangeSubscriber intervalRangeSubscriber = new IntervalRangeSubscriber(subscriber, this.start, this.end);
         subscriber.onSubscribe(intervalRangeSubscriber);
@@ -45,7 +44,6 @@ public final class FlowableIntervalRange extends Flowable<Long> {
         intervalRangeSubscriber.setResource(scheduler.schedulePeriodicallyDirect(intervalRangeSubscriber, this.initialDelay, this.period, this.unit));
     }
 
-    /* loaded from: classes5.dex */
     static final class IntervalRangeSubscriber extends AtomicLong implements Subscription, Runnable {
         private static final long serialVersionUID = -2809475196591179431L;
         long count;
@@ -59,19 +57,19 @@ public final class FlowableIntervalRange extends Flowable<Long> {
             this.end = j2;
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             if (SubscriptionHelper.validate(j)) {
                 BackpressureHelper.add(this, j);
             }
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             DisposableHelper.dispose(this.resource);
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             if (this.resource.get() != DisposableHelper.DISPOSED) {
                 long j = get();

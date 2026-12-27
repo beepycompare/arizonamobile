@@ -4,7 +4,6 @@ import androidx.media3.common.MediaMetadata;
 import androidx.media3.common.Metadata;
 import com.google.common.base.Ascii;
 import com.google.common.primitives.Ints;
-/* loaded from: classes2.dex */
 public final class VorbisComment implements Metadata.Entry {
     public final String key;
     public final String value;
@@ -14,7 +13,7 @@ public final class VorbisComment implements Metadata.Entry {
         this.value = str2;
     }
 
-    @Override // androidx.media3.common.Metadata.Entry
+    @Override
     public void populateMediaMetadata(MediaMetadata.Builder builder) {
         String str = this.key;
         str.hashCode();

@@ -35,7 +35,6 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-/* loaded from: classes2.dex */
 public final class NotificationManagerCompat {
     public static final String ACTION_BIND_SIDE_CHANNEL = "android.support.BIND_NOTIFICATION_SIDE_CHANNEL";
     private static final String CHECK_OP_NO_THROW = "checkOpNoThrow";
@@ -66,13 +65,10 @@ public final class NotificationManagerCompat {
     private static final Object sLock = new Object();
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes2.dex */
     public @interface InterruptionFilter {
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public interface Task {
+    private interface Task {
         void send(INotificationSideChannel iNotificationSideChannel) throws RemoteException;
     }
 
@@ -123,7 +119,6 @@ public final class NotificationManagerCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static class NotificationWithIdAndTag {
         final int mId;
         Notification mNotification;
@@ -397,9 +392,7 @@ public final class NotificationManagerCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class SideChannelManager implements Handler.Callback, ServiceConnection {
+    private static class SideChannelManager implements Handler.Callback, ServiceConnection {
         private static final int MSG_QUEUE_TASK = 0;
         private static final int MSG_RETRY_LISTENER_QUEUE = 3;
         private static final int MSG_SERVICE_CONNECTED = 1;
@@ -422,7 +415,7 @@ public final class NotificationManagerCompat {
             this.mHandler.obtainMessage(0, task).sendToTarget();
         }
 
-        @Override // android.os.Handler.Callback
+        @Override
         public boolean handleMessage(Message message) {
             int i = message.what;
             if (i == 0) {
@@ -474,7 +467,7 @@ public final class NotificationManagerCompat {
             }
         }
 
-        @Override // android.content.ServiceConnection
+        @Override
         public void onServiceConnected(ComponentName componentName, IBinder iBinder) {
             if (Log.isLoggable(NotificationManagerCompat.TAG, 3)) {
                 Log.d(NotificationManagerCompat.TAG, "Connected to service " + componentName);
@@ -482,7 +475,7 @@ public final class NotificationManagerCompat {
             this.mHandler.obtainMessage(1, new ServiceConnectedEvent(componentName, iBinder)).sendToTarget();
         }
 
-        @Override // android.content.ServiceConnection
+        @Override
         public void onServiceDisconnected(ComponentName componentName) {
             if (Log.isLoggable(NotificationManagerCompat.TAG, 3)) {
                 Log.d(NotificationManagerCompat.TAG, "Disconnected from service " + componentName);
@@ -604,9 +597,7 @@ public final class NotificationManagerCompat {
             scheduleListenerRetry(listenerRecord);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
-        /* loaded from: classes2.dex */
-        public static class ListenerRecord {
+        private static class ListenerRecord {
             final ComponentName componentName;
             INotificationSideChannel service;
             boolean bound = false;
@@ -619,7 +610,6 @@ public final class NotificationManagerCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     private static class ServiceConnectedEvent {
         final ComponentName componentName;
         final IBinder iBinder;
@@ -630,9 +620,7 @@ public final class NotificationManagerCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class NotifyTask implements Task {
+    private static class NotifyTask implements Task {
         final int id;
         final Notification notif;
         final String packageName;
@@ -645,7 +633,7 @@ public final class NotificationManagerCompat {
             this.notif = notification;
         }
 
-        @Override // androidx.core.app.NotificationManagerCompat.Task
+        @Override
         public void send(INotificationSideChannel iNotificationSideChannel) throws RemoteException {
             iNotificationSideChannel.notify(this.packageName, this.id, this.tag, this.notif);
         }
@@ -660,7 +648,6 @@ public final class NotificationManagerCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     static class Api23Impl {
         private Api23Impl() {
         }
@@ -674,9 +661,7 @@ public final class NotificationManagerCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class Api24Impl {
+    static class Api24Impl {
         private Api24Impl() {
         }
 
@@ -689,9 +674,7 @@ public final class NotificationManagerCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class Api26Impl {
+    static class Api26Impl {
         private Api26Impl() {
         }
 
@@ -740,9 +723,7 @@ public final class NotificationManagerCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class Api28Impl {
+    static class Api28Impl {
         private Api28Impl() {
         }
 
@@ -751,9 +732,7 @@ public final class NotificationManagerCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class Api30Impl {
+    static class Api30Impl {
         private Api30Impl() {
         }
 
@@ -766,7 +745,6 @@ public final class NotificationManagerCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     static class Api34Impl {
         private Api34Impl() {
         }
@@ -776,7 +754,6 @@ public final class NotificationManagerCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     static class Api36Impl {
         private Api36Impl() {
         }

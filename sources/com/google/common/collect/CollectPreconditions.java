@@ -1,15 +1,12 @@
 package com.google.common.collect;
 
 import com.google.common.base.Preconditions;
-/* JADX INFO: Access modifiers changed from: package-private */
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
-public final class CollectPreconditions {
+final class CollectPreconditions {
     CollectPreconditions() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void checkEntryNotNull(Object key, Object value) {
+    static void checkEntryNotNull(Object key, Object value) {
         if (key == null) {
             throw new NullPointerException("null key in entry: null=" + value);
         }
@@ -18,31 +15,27 @@ public final class CollectPreconditions {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int checkNonnegative(int value, String name) {
+    static int checkNonnegative(int value, String name) {
         if (value >= 0) {
             return value;
         }
         throw new IllegalArgumentException(name + " cannot be negative but was: " + value);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static long checkNonnegative(long value, String name) {
+    static long checkNonnegative(long value, String name) {
         if (value >= 0) {
             return value;
         }
         throw new IllegalArgumentException(name + " cannot be negative but was: " + value);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void checkPositive(int value, String name) {
+    static void checkPositive(int value, String name) {
         if (value <= 0) {
             throw new IllegalArgumentException(name + " must be positive but was: " + value);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void checkRemove(boolean canRemove) {
+    static void checkRemove(boolean canRemove) {
         Preconditions.checkState(canRemove, "no calls to next() since the last call to remove()");
     }
 }

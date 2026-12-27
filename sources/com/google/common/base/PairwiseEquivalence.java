@@ -4,23 +4,21 @@ import java.io.Serializable;
 import java.util.Iterator;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 final class PairwiseEquivalence<E, T extends E> extends Equivalence<Iterable<T>> implements Serializable {
     private static final long serialVersionUID = 1;
     final Equivalence<E> elementEquivalence;
 
-    @Override // com.google.common.base.Equivalence
-    protected /* bridge */ /* synthetic */ boolean doEquivalent(Object iterableA, Object iterableB) {
+    @Override
+    protected boolean doEquivalent(Object iterableA, Object iterableB) {
         return doEquivalent((Iterable) ((Iterable) iterableA), (Iterable) ((Iterable) iterableB));
     }
 
-    @Override // com.google.common.base.Equivalence
-    protected /* bridge */ /* synthetic */ int doHash(Object iterable) {
+    @Override
+    protected int doHash(Object iterable) {
         return doHash((Iterable) ((Iterable) iterable));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public PairwiseEquivalence(Equivalence<E> elementEquivalence) {
+    PairwiseEquivalence(Equivalence<E> elementEquivalence) {
         this.elementEquivalence = (Equivalence) Preconditions.checkNotNull(elementEquivalence);
     }
 

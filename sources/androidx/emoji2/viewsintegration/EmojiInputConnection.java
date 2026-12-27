@@ -6,13 +6,11 @@ import android.view.inputmethod.InputConnection;
 import android.view.inputmethod.InputConnectionWrapper;
 import android.widget.TextView;
 import androidx.emoji2.text.EmojiCompat;
-/* loaded from: classes2.dex */
 final class EmojiInputConnection extends InputConnectionWrapper {
     private final EmojiCompatDeleteHelper mEmojiCompatDeleteHelper;
     private final TextView mTextView;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public EmojiInputConnection(TextView textView, InputConnection inputConnection, EditorInfo editorInfo) {
+    EmojiInputConnection(TextView textView, InputConnection inputConnection, EditorInfo editorInfo) {
         this(textView, inputConnection, editorInfo, new EmojiCompatDeleteHelper());
     }
 
@@ -23,12 +21,12 @@ final class EmojiInputConnection extends InputConnectionWrapper {
         emojiCompatDeleteHelper.updateEditorInfoAttrs(editorInfo);
     }
 
-    @Override // android.view.inputmethod.InputConnectionWrapper, android.view.inputmethod.InputConnection
+    @Override
     public boolean deleteSurroundingText(int i, int i2) {
         return this.mEmojiCompatDeleteHelper.handleDeleteSurroundingText(this, getEditable(), i, i2, false) || super.deleteSurroundingText(i, i2);
     }
 
-    @Override // android.view.inputmethod.InputConnectionWrapper, android.view.inputmethod.InputConnection
+    @Override
     public boolean deleteSurroundingTextInCodePoints(int i, int i2) {
         return this.mEmojiCompatDeleteHelper.handleDeleteSurroundingText(this, getEditable(), i, i2, true) || super.deleteSurroundingTextInCodePoints(i, i2);
     }
@@ -37,7 +35,6 @@ final class EmojiInputConnection extends InputConnectionWrapper {
         return this.mTextView.getEditableText();
     }
 
-    /* loaded from: classes2.dex */
     public static class EmojiCompatDeleteHelper {
         public boolean handleDeleteSurroundingText(InputConnection inputConnection, Editable editable, int i, int i2, boolean z) {
             return EmojiCompat.handleDeleteSurroundingText(inputConnection, editable, i, i2, z);

@@ -8,7 +8,6 @@ import io.reactivex.disposables.Disposable;
 import io.reactivex.exceptions.Exceptions;
 import io.reactivex.functions.Predicate;
 import io.reactivex.internal.disposables.DisposableHelper;
-/* loaded from: classes5.dex */
 public final class MaybeFilterSingle<T> extends Maybe<T> {
     final Predicate<? super T> predicate;
     final SingleSource<T> source;
@@ -18,12 +17,11 @@ public final class MaybeFilterSingle<T> extends Maybe<T> {
         this.predicate = predicate;
     }
 
-    @Override // io.reactivex.Maybe
+    @Override
     protected void subscribeActual(MaybeObserver<? super T> maybeObserver) {
         this.source.subscribe(new FilterMaybeObserver(maybeObserver, this.predicate));
     }
 
-    /* loaded from: classes5.dex */
     static final class FilterMaybeObserver<T> implements SingleObserver<T>, Disposable {
         final MaybeObserver<? super T> downstream;
         final Predicate<? super T> predicate;
@@ -34,19 +32,19 @@ public final class MaybeFilterSingle<T> extends Maybe<T> {
             this.predicate = predicate;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             Disposable disposable = this.upstream;
             this.upstream = DisposableHelper.DISPOSED;
             disposable.dispose();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.upstream.isDisposed();
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -54,7 +52,7 @@ public final class MaybeFilterSingle<T> extends Maybe<T> {
             }
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onSuccess(T t) {
             try {
                 boolean test = this.predicate.test(t);
@@ -70,7 +68,7 @@ public final class MaybeFilterSingle<T> extends Maybe<T> {
             }
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onError(Throwable th) {
             this.downstream.onError(th);
         }

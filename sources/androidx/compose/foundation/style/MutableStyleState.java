@@ -12,9 +12,7 @@ import kotlin.Unit;
 import kotlin.coroutines.Continuation;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: StyleState.kt */
 @Metadata(d1 = {"\u0000B\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0005\n\u0002\u0010\b\n\u0002\b\b\n\u0002\u0010\u000b\n\u0002\b\f\n\u0002\u0018\u0002\n\u0002\b\f\n\u0002\u0010\u0002\n\u0002\b\u000b\b\u0007\u0018\u00002\u00020\u0001B\u0013\b\u0007\u0012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\"\u0010/\u001a\u0002H0\"\u0004\b\u0000\u001002\f\u00101\u001a\b\u0012\u0004\u0012\u0002H00\nH\u0096\u0002¢\u0006\u0002\u00102J*\u00103\u001a\u000204\"\u0004\b\u0000\u001002\f\u00101\u001a\b\u0012\u0004\u0012\u0002H00\n2\u0006\u0010\u0019\u001a\u0002H0H\u0086\u0002¢\u0006\u0002\u00105J\u001a\u00106\u001a\u000204\"\u0004\b\u0000\u001002\f\u00101\u001a\b\u0012\u0004\u0012\u0002H00\nJ#\u00107\u001a\u0002H0\"\u0004\b\u0000\u001002\f\u00101\u001a\b\u0012\u0004\u0012\u0002H00\nH\u0000¢\u0006\u0004\b8\u00102J+\u00109\u001a\u000204\"\u0004\b\u0000\u001002\f\u00101\u001a\b\u0012\u0004\u0012\u0002H00\n2\u0006\u0010\u0019\u001a\u0002H0H\u0000¢\u0006\u0004\b:\u00105J\u0018\u0010;\u001a\u0002042\u0006\u0010<\u001a\u00020\u0003H\u0090@¢\u0006\u0004\b=\u0010>R\u0016\u0010\u0002\u001a\u0004\u0018\u00010\u0003X\u0090\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007R*\u0010\b\u001a\u0012\u0012\b\u0012\u0006\u0012\u0002\b\u00030\n\u0012\u0004\u0012\u00020\u000b0\tX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\f\u0010\r\"\u0004\b\u000e\u0010\u000fR+\u0010\u0012\u001a\u00020\u00112\u0006\u0010\u0010\u001a\u00020\u00118@@@X\u0080\u008e\u0002¢\u0006\u0012\n\u0004\b\u0017\u0010\u0018\u001a\u0004\b\u0013\u0010\u0014\"\u0004\b\u0015\u0010\u0016R$\u0010\u001b\u001a\u00020\u001a2\u0006\u0010\u0019\u001a\u00020\u001a8V@VX\u0096\u000e¢\u0006\f\u001a\u0004\b\u001b\u0010\u001c\"\u0004\b\u001d\u0010\u001eR$\u0010\u001f\u001a\u00020\u001a2\u0006\u0010\u0019\u001a\u00020\u001a8V@VX\u0096\u000e¢\u0006\f\u001a\u0004\b\u001f\u0010\u001c\"\u0004\b \u0010\u001eR$\u0010!\u001a\u00020\u001a2\u0006\u0010\u0019\u001a\u00020\u001a8V@VX\u0096\u000e¢\u0006\f\u001a\u0004\b!\u0010\u001c\"\u0004\b\"\u0010\u001eR$\u0010#\u001a\u00020\u001a2\u0006\u0010\u0019\u001a\u00020\u001a8V@VX\u0096\u000e¢\u0006\f\u001a\u0004\b#\u0010\u001c\"\u0004\b$\u0010\u001eR$\u0010%\u001a\u00020\u001a2\u0006\u0010\u0019\u001a\u00020\u001a8V@VX\u0096\u000e¢\u0006\f\u001a\u0004\b%\u0010\u001c\"\u0004\b&\u0010\u001eR$\u0010(\u001a\u00020'2\u0006\u0010\u0019\u001a\u00020'8V@VX\u0096\u000e¢\u0006\f\u001a\u0004\b)\u0010*\"\u0004\b+\u0010,R$\u0010-\u001a\u00020\u001a2\u0006\u0010\u0019\u001a\u00020\u001a8V@VX\u0096\u000e¢\u0006\f\u001a\u0004\b-\u0010\u001c\"\u0004\b.\u0010\u001e¨\u0006?"}, d2 = {"Landroidx/compose/foundation/style/MutableStyleState;", "Landroidx/compose/foundation/style/StyleState;", "interactionSource", "Landroidx/compose/foundation/interaction/InteractionSource;", "<init>", "(Landroidx/compose/foundation/interaction/InteractionSource;)V", "getInteractionSource$foundation", "()Landroidx/compose/foundation/interaction/InteractionSource;", "customStates", "Landroidx/compose/runtime/snapshots/SnapshotStateMap;", "Landroidx/compose/foundation/style/StyleStateKey;", "", "getCustomStates$foundation", "()Landroidx/compose/runtime/snapshots/SnapshotStateMap;", "setCustomStates$foundation", "(Landroidx/compose/runtime/snapshots/SnapshotStateMap;)V", "<set-?>", "", "predefinedState", "getPredefinedState$foundation", "()I", "setPredefinedState$foundation", "(I)V", "predefinedState$delegate", "Landroidx/compose/runtime/MutableIntState;", "value", "", "isEnabled", "()Z", "setEnabled", "(Z)V", "isFocused", "setFocused", "isHovered", "setHovered", "isPressed", "setPressed", "isSelected", "setSelected", "Landroidx/compose/ui/state/ToggleableState;", "triStateToggle", "getTriStateToggle", "()Landroidx/compose/ui/state/ToggleableState;", "setTriStateToggle", "(Landroidx/compose/ui/state/ToggleableState;)V", "isChecked", "setChecked", "get", ExifInterface.GPS_DIRECTION_TRUE, "key", "(Landroidx/compose/foundation/style/StyleStateKey;)Ljava/lang/Object;", "set", "", "(Landroidx/compose/foundation/style/StyleStateKey;Ljava/lang/Object;)V", "remove", "getCustomValue", "getCustomValue$foundation", "setCustomValue", "setCustomValue$foundation", "processInteractions", "interactions", "processInteractions$foundation", "(Landroidx/compose/foundation/interaction/InteractionSource;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "foundation"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class MutableStyleState extends StyleState {
     public static final int $stable = 8;
     private SnapshotStateMap<StyleStateKey<?>, Object> customStates;
@@ -28,7 +26,7 @@ public final class MutableStyleState extends StyleState {
         this.predefinedState$delegate = SnapshotIntStateKt.mutableIntStateOf(16);
     }
 
-    @Override // androidx.compose.foundation.style.StyleState
+    @Override
     public InteractionSource getInteractionSource$foundation() {
         return this.interactionSource;
     }
@@ -49,7 +47,7 @@ public final class MutableStyleState extends StyleState {
         this.predefinedState$delegate.setIntValue(i);
     }
 
-    @Override // androidx.compose.foundation.style.StyleState
+    @Override
     public boolean isEnabled() {
         return (getPredefinedState$foundation() & 16) != 0;
     }
@@ -58,7 +56,7 @@ public final class MutableStyleState extends StyleState {
         setPredefinedState$foundation((z ? 16 : 0) | (getPredefinedState$foundation() & (-17)));
     }
 
-    @Override // androidx.compose.foundation.style.StyleState
+    @Override
     public boolean isFocused() {
         return (getPredefinedState$foundation() & 4) != 0;
     }
@@ -67,7 +65,7 @@ public final class MutableStyleState extends StyleState {
         setPredefinedState$foundation((z ? 4 : 0) | (getPredefinedState$foundation() & (-5)));
     }
 
-    @Override // androidx.compose.foundation.style.StyleState
+    @Override
     public boolean isHovered() {
         return (getPredefinedState$foundation() & 2) != 0;
     }
@@ -76,7 +74,7 @@ public final class MutableStyleState extends StyleState {
         setPredefinedState$foundation((z ? 2 : 0) | (getPredefinedState$foundation() & (-3)));
     }
 
-    @Override // androidx.compose.foundation.style.StyleState
+    @Override
     public boolean isPressed() {
         return (getPredefinedState$foundation() & 1) != 0;
     }
@@ -85,7 +83,7 @@ public final class MutableStyleState extends StyleState {
         setPredefinedState$foundation((z ? 1 : 0) | (getPredefinedState$foundation() & (-2)));
     }
 
-    @Override // androidx.compose.foundation.style.StyleState
+    @Override
     public boolean isSelected() {
         return (getPredefinedState$foundation() & 8) != 0;
     }
@@ -94,7 +92,7 @@ public final class MutableStyleState extends StyleState {
         setPredefinedState$foundation((z ? 8 : 0) | (getPredefinedState$foundation() & (-9)));
     }
 
-    @Override // androidx.compose.foundation.style.StyleState
+    @Override
     public ToggleableState getTriStateToggle() {
         return PredefinedToggleStateKey.INSTANCE.getValueFrom$foundation(this);
     }
@@ -103,7 +101,7 @@ public final class MutableStyleState extends StyleState {
         PredefinedToggleStateKey.INSTANCE.setValueTo$foundation(toggleableState, this);
     }
 
-    @Override // androidx.compose.foundation.style.StyleState
+    @Override
     public boolean isChecked() {
         return PredefinedToggleStateKey.INSTANCE.getValueFrom$foundation(this) == ToggleableState.On;
     }
@@ -112,7 +110,7 @@ public final class MutableStyleState extends StyleState {
         PredefinedToggleStateKey.INSTANCE.setValueTo$foundation(z ? ToggleableState.On : ToggleableState.Off, this);
     }
 
-    @Override // androidx.compose.foundation.style.StyleState
+    @Override
     public <T> T get(StyleStateKey<T> styleStateKey) {
         return styleStateKey.getValueFrom$foundation(this);
     }
@@ -138,7 +136,7 @@ public final class MutableStyleState extends StyleState {
         this.customStates.put(styleStateKey, t);
     }
 
-    @Override // androidx.compose.foundation.style.StyleState
+    @Override
     public Object processInteractions$foundation(InteractionSource interactionSource, Continuation<? super Unit> continuation) {
         InteractionSet interactionSet = new InteractionSet();
         InteractionSet interactionSet2 = new InteractionSet();

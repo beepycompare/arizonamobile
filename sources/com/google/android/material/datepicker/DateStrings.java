@@ -7,19 +7,15 @@ import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.Locale;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public class DateStrings {
+class DateStrings {
     private DateStrings() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static String getYearMonth(long j) {
+    static String getYearMonth(long j) {
         return UtcDates.getYearMonthFormat(Locale.getDefault()).format(new Date(j));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static String getYearMonthDay(long j) {
+    static String getYearMonthDay(long j) {
         return getYearMonthDay(j, Locale.getDefault());
     }
 
@@ -58,8 +54,7 @@ public class DateStrings {
         return getYearMonthDayOfWeekDay(j);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static String getDateString(long j) {
+    static String getDateString(long j) {
         return getDateString(j, null);
     }
 
@@ -80,8 +75,7 @@ public class DateStrings {
         return todayCalendar.get(1) == utcCalendar.get(1);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static Pair<String, String> getDateRangeString(Long l, Long l2) {
+    static Pair<String, String> getDateRangeString(Long l, Long l2) {
         return getDateRangeString(l, l2, null);
     }
 
@@ -112,8 +106,7 @@ public class DateStrings {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static String getDayContentDescription(Context context, long j, boolean z, boolean z2, boolean z3) {
+    static String getDayContentDescription(Context context, long j, boolean z, boolean z2, boolean z3) {
         String optionalYearMonthDayOfWeekDay = getOptionalYearMonthDayOfWeekDay(j);
         if (z) {
             optionalYearMonthDayOfWeekDay = String.format(context.getString(R.string.mtrl_picker_today_description), optionalYearMonthDayOfWeekDay);
@@ -124,8 +117,7 @@ public class DateStrings {
         return z3 ? String.format(context.getString(R.string.mtrl_picker_end_date_description), optionalYearMonthDayOfWeekDay) : optionalYearMonthDayOfWeekDay;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static String getYearContentDescription(Context context, int i) {
+    static String getYearContentDescription(Context context, int i) {
         if (UtcDates.getTodayCalendar().get(1) == i) {
             return String.format(context.getString(R.string.mtrl_picker_navigate_to_current_year_description), Integer.valueOf(i));
         }

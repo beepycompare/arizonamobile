@@ -16,26 +16,21 @@ import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: TimePicker.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class TimePickerKt$HorizontalPeriodToggle$measurePolicy$1$1 implements MeasurePolicy {
+final class TimePickerKt$HorizontalPeriodToggle$measurePolicy$1$1 implements MeasurePolicy {
     public static final TimePickerKt$HorizontalPeriodToggle$measurePolicy$1$1 INSTANCE = new TimePickerKt$HorizontalPeriodToggle$measurePolicy$1$1();
 
     TimePickerKt$HorizontalPeriodToggle$measurePolicy$1$1() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit measure_3p2s80s$lambda$3(List list, Placeable placeable, Placeable.PlacementScope placementScope) {
+    static final Unit measure_3p2s80s$lambda$3(List list, Placeable placeable, Placeable.PlacementScope placementScope) {
         Placeable.PlacementScope.place$default(placementScope, (Placeable) list.get(0), 0, 0, 0.0f, 4, null);
         Placeable.PlacementScope.place$default(placementScope, (Placeable) list.get(1), ((Placeable) list.get(0)).getWidth(), 0, 0.0f, 4, null);
         Placeable.PlacementScope.place$default(placementScope, placeable, ((Placeable) list.get(0)).getWidth() - (placeable.getWidth() / 2), 0, 0.0f, 4, null);
         return Unit.INSTANCE;
     }
 
-    @Override // androidx.compose.ui.layout.MeasurePolicy
-    /* renamed from: measure-3p2s80s */
+    @Override
     public final MeasureResult mo41measure3p2s80s(MeasureScope measureScope, List<? extends Measurable> list, long j) {
         List<? extends Measurable> list2 = list;
         int size = list2.size();
@@ -58,8 +53,8 @@ public final class TimePickerKt$HorizontalPeriodToggle$measurePolicy$1$1 impleme
                     arrayList3.add(((Measurable) arrayList2.get(i3)).mo6818measureBRTryo0(Constraints.m8103copyZbe2FdA$default(j, 0, Constraints.m8113getMaxWidthimpl(j) / 2, 0, 0, 12, null)));
                 }
                 final ArrayList arrayList4 = arrayList3;
-                return MeasureScope.layout$default(measureScope, Constraints.m8113getMaxWidthimpl(j), Constraints.m8112getMaxHeightimpl(j), null, new Function1() { // from class: androidx.compose.material3.TimePickerKt$HorizontalPeriodToggle$measurePolicy$1$1$$ExternalSyntheticLambda0
-                    @Override // kotlin.jvm.functions.Function1
+                return MeasureScope.layout$default(measureScope, Constraints.m8113getMaxWidthimpl(j), Constraints.m8112getMaxHeightimpl(j), null, new Function1() {
+                    @Override
                     public final Object invoke(Object obj) {
                         return TimePickerKt$HorizontalPeriodToggle$measurePolicy$1$1.measure_3p2s80s$lambda$3(arrayList4, mo6818measureBRTryo0, (Placeable.PlacementScope) obj);
                     }

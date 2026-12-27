@@ -7,8 +7,6 @@ import android.content.IntentFilter;
 import android.util.Log;
 import com.google.android.gms.common.util.PlatformVersion;
 import java.util.Objects;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzql extends BroadcastReceiver {
     static volatile zzqj zza;
     private static volatile zzqk zzb;
@@ -31,7 +29,7 @@ public final class zzql extends BroadcastReceiver {
         }
     }
 
-    @Override // android.content.BroadcastReceiver
+    @Override
     public final void onReceive(Context context, Intent intent) {
         String stringExtra = intent.getStringExtra("com.google.android.gms.phenotype.PACKAGE_NAME");
         if (stringExtra == null) {

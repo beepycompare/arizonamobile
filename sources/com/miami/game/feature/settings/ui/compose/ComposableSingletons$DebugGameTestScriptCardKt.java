@@ -11,124 +11,101 @@ import kotlin.Unit;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: DebugGameTestScriptCard.kt */
 @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class ComposableSingletons$DebugGameTestScriptCardKt {
     public static final ComposableSingletons$DebugGameTestScriptCardKt INSTANCE = new ComposableSingletons$DebugGameTestScriptCardKt();
-
-    /* renamed from: lambda$-1804383392  reason: not valid java name */
-    private static Function3<RowScope, Composer, Integer, Unit> f65lambda$1804383392 = ComposableLambdaKt.composableLambdaInstance(-1804383392, false, new Function3() { // from class: com.miami.game.feature.settings.ui.compose.ComposableSingletons$DebugGameTestScriptCardKt$$ExternalSyntheticLambda0
-        @Override // kotlin.jvm.functions.Function3
+    private static Function3<RowScope, Composer, Integer, Unit> f65lambda$1804383392 = ComposableLambdaKt.composableLambdaInstance(-1804383392, false, new Function3() {
+        @Override
         public final Object invoke(Object obj, Object obj2, Object obj3) {
             return ComposableSingletons$DebugGameTestScriptCardKt.lambda__1804383392$lambda$0((RowScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
         }
     });
-    private static Function3<RowScope, Composer, Integer, Unit> lambda$1468559586 = ComposableLambdaKt.composableLambdaInstance(1468559586, false, new Function3() { // from class: com.miami.game.feature.settings.ui.compose.ComposableSingletons$DebugGameTestScriptCardKt$$ExternalSyntheticLambda3
-        @Override // kotlin.jvm.functions.Function3
+    private static Function3<RowScope, Composer, Integer, Unit> lambda$1468559586 = ComposableLambdaKt.composableLambdaInstance(1468559586, false, new Function3() {
+        @Override
         public final Object invoke(Object obj, Object obj2, Object obj3) {
             return ComposableSingletons$DebugGameTestScriptCardKt.lambda_1468559586$lambda$0((RowScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
         }
     });
-    private static Function2<Composer, Integer, Unit> lambda$1191648039 = ComposableLambdaKt.composableLambdaInstance(1191648039, false, new Function2() { // from class: com.miami.game.feature.settings.ui.compose.ComposableSingletons$DebugGameTestScriptCardKt$$ExternalSyntheticLambda4
-        @Override // kotlin.jvm.functions.Function2
+    private static Function2<Composer, Integer, Unit> lambda$1191648039 = ComposableLambdaKt.composableLambdaInstance(1191648039, false, new Function2() {
+        @Override
         public final Object invoke(Object obj, Object obj2) {
             return ComposableSingletons$DebugGameTestScriptCardKt.lambda_1191648039$lambda$0((Composer) obj, ((Integer) obj2).intValue());
         }
     });
-
-    /* renamed from: lambda$-1963712254  reason: not valid java name */
-    private static Function2<Composer, Integer, Unit> f67lambda$1963712254 = ComposableLambdaKt.composableLambdaInstance(-1963712254, false, new Function2() { // from class: com.miami.game.feature.settings.ui.compose.ComposableSingletons$DebugGameTestScriptCardKt$$ExternalSyntheticLambda5
-        @Override // kotlin.jvm.functions.Function2
+    private static Function2<Composer, Integer, Unit> f67lambda$1963712254 = ComposableLambdaKt.composableLambdaInstance(-1963712254, false, new Function2() {
+        @Override
         public final Object invoke(Object obj, Object obj2) {
             return ComposableSingletons$DebugGameTestScriptCardKt.lambda__1963712254$lambda$0((Composer) obj, ((Integer) obj2).intValue());
         }
     });
-    private static Function3<RowScope, Composer, Integer, Unit> lambda$1002690697 = ComposableLambdaKt.composableLambdaInstance(1002690697, false, new Function3() { // from class: com.miami.game.feature.settings.ui.compose.ComposableSingletons$DebugGameTestScriptCardKt$$ExternalSyntheticLambda6
-        @Override // kotlin.jvm.functions.Function3
+    private static Function3<RowScope, Composer, Integer, Unit> lambda$1002690697 = ComposableLambdaKt.composableLambdaInstance(1002690697, false, new Function3() {
+        @Override
         public final Object invoke(Object obj, Object obj2, Object obj3) {
             return ComposableSingletons$DebugGameTestScriptCardKt.lambda_1002690697$lambda$0((RowScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
         }
     });
-
-    /* renamed from: lambda$-1910135413  reason: not valid java name */
-    private static Function3<RowScope, Composer, Integer, Unit> f66lambda$1910135413 = ComposableLambdaKt.composableLambdaInstance(-1910135413, false, new Function3() { // from class: com.miami.game.feature.settings.ui.compose.ComposableSingletons$DebugGameTestScriptCardKt$$ExternalSyntheticLambda7
-        @Override // kotlin.jvm.functions.Function3
+    private static Function3<RowScope, Composer, Integer, Unit> f66lambda$1910135413 = ComposableLambdaKt.composableLambdaInstance(-1910135413, false, new Function3() {
+        @Override
         public final Object invoke(Object obj, Object obj2, Object obj3) {
             return ComposableSingletons$DebugGameTestScriptCardKt.lambda__1910135413$lambda$0((RowScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
         }
     });
-
-    /* renamed from: lambda$-1734159728  reason: not valid java name */
-    private static Function2<Composer, Integer, Unit> f64lambda$1734159728 = ComposableLambdaKt.composableLambdaInstance(-1734159728, false, new Function2() { // from class: com.miami.game.feature.settings.ui.compose.ComposableSingletons$DebugGameTestScriptCardKt$$ExternalSyntheticLambda8
-        @Override // kotlin.jvm.functions.Function2
+    private static Function2<Composer, Integer, Unit> f64lambda$1734159728 = ComposableLambdaKt.composableLambdaInstance(-1734159728, false, new Function2() {
+        @Override
         public final Object invoke(Object obj, Object obj2) {
             return ComposableSingletons$DebugGameTestScriptCardKt.lambda__1734159728$lambda$0((Composer) obj, ((Integer) obj2).intValue());
         }
     });
-
-    /* renamed from: lambda$-335067231  reason: not valid java name */
-    private static Function2<Composer, Integer, Unit> f68lambda$335067231 = ComposableLambdaKt.composableLambdaInstance(-335067231, false, new Function2() { // from class: com.miami.game.feature.settings.ui.compose.ComposableSingletons$DebugGameTestScriptCardKt$$ExternalSyntheticLambda9
-        @Override // kotlin.jvm.functions.Function2
+    private static Function2<Composer, Integer, Unit> f68lambda$335067231 = ComposableLambdaKt.composableLambdaInstance(-335067231, false, new Function2() {
+        @Override
         public final Object invoke(Object obj, Object obj2) {
             return ComposableSingletons$DebugGameTestScriptCardKt.lambda__335067231$lambda$0((Composer) obj, ((Integer) obj2).intValue());
         }
     });
-    private static Function2<Composer, Integer, Unit> lambda$967733867 = ComposableLambdaKt.composableLambdaInstance(967733867, false, new Function2() { // from class: com.miami.game.feature.settings.ui.compose.ComposableSingletons$DebugGameTestScriptCardKt$$ExternalSyntheticLambda10
-        @Override // kotlin.jvm.functions.Function2
+    private static Function2<Composer, Integer, Unit> lambda$967733867 = ComposableLambdaKt.composableLambdaInstance(967733867, false, new Function2() {
+        @Override
         public final Object invoke(Object obj, Object obj2) {
             return ComposableSingletons$DebugGameTestScriptCardKt.lambda_967733867$lambda$0((Composer) obj, ((Integer) obj2).intValue());
         }
     });
-
-    /* renamed from: lambda$-738926742  reason: not valid java name */
-    private static Function3<RowScope, Composer, Integer, Unit> f70lambda$738926742 = ComposableLambdaKt.composableLambdaInstance(-738926742, false, new Function3() { // from class: com.miami.game.feature.settings.ui.compose.ComposableSingletons$DebugGameTestScriptCardKt$$ExternalSyntheticLambda1
-        @Override // kotlin.jvm.functions.Function3
+    private static Function3<RowScope, Composer, Integer, Unit> f70lambda$738926742 = ComposableLambdaKt.composableLambdaInstance(-738926742, false, new Function3() {
+        @Override
         public final Object invoke(Object obj, Object obj2, Object obj3) {
             return ComposableSingletons$DebugGameTestScriptCardKt.lambda__738926742$lambda$0((RowScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
         }
     });
-
-    /* renamed from: lambda$-562951057  reason: not valid java name */
-    private static Function2<Composer, Integer, Unit> f69lambda$562951057 = ComposableLambdaKt.composableLambdaInstance(-562951057, false, new Function2() { // from class: com.miami.game.feature.settings.ui.compose.ComposableSingletons$DebugGameTestScriptCardKt$$ExternalSyntheticLambda2
-        @Override // kotlin.jvm.functions.Function2
+    private static Function2<Composer, Integer, Unit> f69lambda$562951057 = ComposableLambdaKt.composableLambdaInstance(-562951057, false, new Function2() {
+        @Override
         public final Object invoke(Object obj, Object obj2) {
             return ComposableSingletons$DebugGameTestScriptCardKt.lambda__562951057$lambda$0((Composer) obj, ((Integer) obj2).intValue());
         }
     });
 
-    /* renamed from: getLambda$-1734159728$settings  reason: not valid java name */
-    public final Function2<Composer, Integer, Unit> m9883getLambda$1734159728$settings() {
+    public final Function2<Composer, Integer, Unit> m9884getLambda$1734159728$settings() {
         return f64lambda$1734159728;
     }
 
-    /* renamed from: getLambda$-1804383392$settings  reason: not valid java name */
-    public final Function3<RowScope, Composer, Integer, Unit> m9884getLambda$1804383392$settings() {
+    public final Function3<RowScope, Composer, Integer, Unit> m9885getLambda$1804383392$settings() {
         return f65lambda$1804383392;
     }
 
-    /* renamed from: getLambda$-1910135413$settings  reason: not valid java name */
-    public final Function3<RowScope, Composer, Integer, Unit> m9885getLambda$1910135413$settings() {
+    public final Function3<RowScope, Composer, Integer, Unit> m9886getLambda$1910135413$settings() {
         return f66lambda$1910135413;
     }
 
-    /* renamed from: getLambda$-1963712254$settings  reason: not valid java name */
-    public final Function2<Composer, Integer, Unit> m9886getLambda$1963712254$settings() {
+    public final Function2<Composer, Integer, Unit> m9887getLambda$1963712254$settings() {
         return f67lambda$1963712254;
     }
 
-    /* renamed from: getLambda$-335067231$settings  reason: not valid java name */
-    public final Function2<Composer, Integer, Unit> m9887getLambda$335067231$settings() {
+    public final Function2<Composer, Integer, Unit> m9888getLambda$335067231$settings() {
         return f68lambda$335067231;
     }
 
-    /* renamed from: getLambda$-562951057$settings  reason: not valid java name */
-    public final Function2<Composer, Integer, Unit> m9888getLambda$562951057$settings() {
+    public final Function2<Composer, Integer, Unit> m9889getLambda$562951057$settings() {
         return f69lambda$562951057;
     }
 
-    /* renamed from: getLambda$-738926742$settings  reason: not valid java name */
-    public final Function3<RowScope, Composer, Integer, Unit> m9889getLambda$738926742$settings() {
+    public final Function3<RowScope, Composer, Integer, Unit> m9890getLambda$738926742$settings() {
         return f70lambda$738926742;
     }
 
@@ -148,8 +125,7 @@ public final class ComposableSingletons$DebugGameTestScriptCardKt {
         return lambda$967733867;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit lambda_1191648039$lambda$0(Composer composer, int i) {
+    static final Unit lambda_1191648039$lambda$0(Composer composer, int i) {
         ComposerKt.sourceInformation(composer, "C163@6408L119:DebugGameTestScriptCard.kt#1gr92h");
         if (!composer.shouldExecute((i & 3) != 2, i & 1)) {
             composer.skipToGroupEnd();
@@ -165,8 +141,7 @@ public final class ComposableSingletons$DebugGameTestScriptCardKt {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit lambda__1963712254$lambda$0(Composer composer, int i) {
+    static final Unit lambda__1963712254$lambda$0(Composer composer, int i) {
         ComposerKt.sourceInformation(composer, "C175@6851L25:DebugGameTestScriptCard.kt#1gr92h");
         if (!composer.shouldExecute((i & 3) != 2, i & 1)) {
             composer.skipToGroupEnd();
@@ -182,8 +157,7 @@ public final class ComposableSingletons$DebugGameTestScriptCardKt {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit lambda__1804383392$lambda$0(RowScope TextButton, Composer composer, int i) {
+    static final Unit lambda__1804383392$lambda$0(RowScope TextButton, Composer composer, int i) {
         Intrinsics.checkNotNullParameter(TextButton, "$this$TextButton");
         ComposerKt.sourceInformation(composer, "C186@7206L19:DebugGameTestScriptCard.kt#1gr92h");
         if (!composer.shouldExecute((i & 17) != 16, i & 1)) {
@@ -200,8 +174,7 @@ public final class ComposableSingletons$DebugGameTestScriptCardKt {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit lambda_1468559586$lambda$0(RowScope TextButton, Composer composer, int i) {
+    static final Unit lambda_1468559586$lambda$0(RowScope TextButton, Composer composer, int i) {
         Intrinsics.checkNotNullParameter(TextButton, "$this$TextButton");
         ComposerKt.sourceInformation(composer, "C193@7423L21:DebugGameTestScriptCard.kt#1gr92h");
         if (!composer.shouldExecute((i & 17) != 16, i & 1)) {
@@ -218,8 +191,7 @@ public final class ComposableSingletons$DebugGameTestScriptCardKt {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit lambda__1734159728$lambda$0(Composer composer, int i) {
+    static final Unit lambda__1734159728$lambda$0(Composer composer, int i) {
         ComposerKt.sourceInformation(composer, "C204@7707L120:DebugGameTestScriptCard.kt#1gr92h");
         if (!composer.shouldExecute((i & 3) != 2, i & 1)) {
             composer.skipToGroupEnd();
@@ -235,8 +207,7 @@ public final class ComposableSingletons$DebugGameTestScriptCardKt {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit lambda__335067231$lambda$0(Composer composer, int i) {
+    static final Unit lambda__335067231$lambda$0(Composer composer, int i) {
         ComposerKt.sourceInformation(composer, "C225@8660L25:DebugGameTestScriptCard.kt#1gr92h");
         if (!composer.shouldExecute((i & 3) != 2, i & 1)) {
             composer.skipToGroupEnd();
@@ -252,8 +223,7 @@ public final class ComposableSingletons$DebugGameTestScriptCardKt {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit lambda_1002690697$lambda$0(RowScope TextButton, Composer composer, int i) {
+    static final Unit lambda_1002690697$lambda$0(RowScope TextButton, Composer composer, int i) {
         Intrinsics.checkNotNullParameter(TextButton, "$this$TextButton");
         ComposerKt.sourceInformation(composer, "C237@9044L19:DebugGameTestScriptCard.kt#1gr92h");
         if (!composer.shouldExecute((i & 17) != 16, i & 1)) {
@@ -270,8 +240,7 @@ public final class ComposableSingletons$DebugGameTestScriptCardKt {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit lambda__1910135413$lambda$0(RowScope TextButton, Composer composer, int i) {
+    static final Unit lambda__1910135413$lambda$0(RowScope TextButton, Composer composer, int i) {
         Intrinsics.checkNotNullParameter(TextButton, "$this$TextButton");
         ComposerKt.sourceInformation(composer, "C244@9262L21:DebugGameTestScriptCard.kt#1gr92h");
         if (!composer.shouldExecute((i & 17) != 16, i & 1)) {
@@ -288,8 +257,7 @@ public final class ComposableSingletons$DebugGameTestScriptCardKt {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit lambda__562951057$lambda$0(Composer composer, int i) {
+    static final Unit lambda__562951057$lambda$0(Composer composer, int i) {
         ComposerKt.sourceInformation(composer, "C255@9548L112:DebugGameTestScriptCard.kt#1gr92h");
         if (!composer.shouldExecute((i & 3) != 2, i & 1)) {
             composer.skipToGroupEnd();
@@ -305,8 +273,7 @@ public final class ComposableSingletons$DebugGameTestScriptCardKt {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit lambda_967733867$lambda$0(Composer composer, int i) {
+    static final Unit lambda_967733867$lambda$0(Composer composer, int i) {
         ComposerKt.sourceInformation(composer, "C:DebugGameTestScriptCard.kt#1gr92h");
         if (composer.shouldExecute((i & 3) != 2, i & 1)) {
             if (ComposerKt.isTraceInProgress()) {
@@ -321,8 +288,7 @@ public final class ComposableSingletons$DebugGameTestScriptCardKt {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit lambda__738926742$lambda$0(RowScope TextButton, Composer composer, int i) {
+    static final Unit lambda__738926742$lambda$0(RowScope TextButton, Composer composer, int i) {
         Intrinsics.checkNotNullParameter(TextButton, "$this$TextButton");
         ComposerKt.sourceInformation(composer, "C315@12346L20:DebugGameTestScriptCard.kt#1gr92h");
         if (!composer.shouldExecute((i & 17) != 16, i & 1)) {

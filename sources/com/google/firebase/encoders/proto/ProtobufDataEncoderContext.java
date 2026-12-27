@@ -14,9 +14,7 @@ import java.nio.ByteOrder;
 import java.nio.charset.Charset;
 import java.util.Collection;
 import java.util.Map;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public final class ProtobufDataEncoderContext implements ObjectEncoderContext {
+final class ProtobufDataEncoderContext implements ObjectEncoderContext {
     private final ObjectEncoder<Object> fallbackEncoder;
     private final Map<Class<?>, ObjectEncoder<?>> objectEncoders;
     private OutputStream output;
@@ -25,59 +23,56 @@ public final class ProtobufDataEncoderContext implements ObjectEncoderContext {
     private static final Charset UTF_8 = Charset.forName("UTF-8");
     private static final FieldDescriptor MAP_KEY_DESC = FieldDescriptor.builder("key").withProperty(AtProtobuf.builder().tag(1).build()).build();
     private static final FieldDescriptor MAP_VALUE_DESC = FieldDescriptor.builder("value").withProperty(AtProtobuf.builder().tag(2).build()).build();
-    private static final ObjectEncoder<Map.Entry<Object, Object>> DEFAULT_MAP_ENCODER = new ObjectEncoder() { // from class: com.google.firebase.encoders.proto.ProtobufDataEncoderContext$$ExternalSyntheticLambda0
-        @Override // com.google.firebase.encoders.Encoder
+    private static final ObjectEncoder<Map.Entry<Object, Object>> DEFAULT_MAP_ENCODER = new ObjectEncoder() {
+        @Override
         public final void encode(Object obj, ObjectEncoderContext objectEncoderContext) {
             ProtobufDataEncoderContext.lambda$static$0((Map.Entry) obj, objectEncoderContext);
         }
     };
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ void lambda$static$0(Map.Entry entry, ObjectEncoderContext objectEncoderContext) throws IOException {
+    static void lambda$static$0(Map.Entry entry, ObjectEncoderContext objectEncoderContext) throws IOException {
         objectEncoderContext.add(MAP_KEY_DESC, entry.getKey());
         objectEncoderContext.add(MAP_VALUE_DESC, entry.getValue());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ProtobufDataEncoderContext(OutputStream outputStream, Map<Class<?>, ObjectEncoder<?>> map, Map<Class<?>, ValueEncoder<?>> map2, ObjectEncoder<Object> objectEncoder) {
+    ProtobufDataEncoderContext(OutputStream outputStream, Map<Class<?>, ObjectEncoder<?>> map, Map<Class<?>, ValueEncoder<?>> map2, ObjectEncoder<Object> objectEncoder) {
         this.output = outputStream;
         this.objectEncoders = map;
         this.valueEncoders = map2;
         this.fallbackEncoder = objectEncoder;
     }
 
-    @Override // com.google.firebase.encoders.ObjectEncoderContext
+    @Override
     public ObjectEncoderContext add(String str, Object obj) throws IOException {
         return add(FieldDescriptor.of(str), obj);
     }
 
-    @Override // com.google.firebase.encoders.ObjectEncoderContext
+    @Override
     public ObjectEncoderContext add(String str, double d) throws IOException {
         return add(FieldDescriptor.of(str), d);
     }
 
-    @Override // com.google.firebase.encoders.ObjectEncoderContext
+    @Override
     public ObjectEncoderContext add(String str, int i) throws IOException {
         return add(FieldDescriptor.of(str), i);
     }
 
-    @Override // com.google.firebase.encoders.ObjectEncoderContext
+    @Override
     public ObjectEncoderContext add(String str, long j) throws IOException {
         return add(FieldDescriptor.of(str), j);
     }
 
-    @Override // com.google.firebase.encoders.ObjectEncoderContext
+    @Override
     public ObjectEncoderContext add(String str, boolean z) throws IOException {
         return add(FieldDescriptor.of(str), z);
     }
 
-    @Override // com.google.firebase.encoders.ObjectEncoderContext
+    @Override
     public ObjectEncoderContext add(FieldDescriptor fieldDescriptor, Object obj) throws IOException {
         return add(fieldDescriptor, obj, true);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ObjectEncoderContext add(FieldDescriptor fieldDescriptor, Object obj, boolean z) throws IOException {
+    ObjectEncoderContext add(FieldDescriptor fieldDescriptor, Object obj, boolean z) throws IOException {
         if (obj != null) {
             if (obj instanceof CharSequence) {
                 CharSequence charSequence = (CharSequence) obj;
@@ -138,13 +133,12 @@ public final class ProtobufDataEncoderContext implements ObjectEncoderContext {
         return this;
     }
 
-    @Override // com.google.firebase.encoders.ObjectEncoderContext
+    @Override
     public ObjectEncoderContext add(FieldDescriptor fieldDescriptor, double d) throws IOException {
         return add(fieldDescriptor, d, true);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ObjectEncoderContext add(FieldDescriptor fieldDescriptor, double d, boolean z) throws IOException {
+    ObjectEncoderContext add(FieldDescriptor fieldDescriptor, double d, boolean z) throws IOException {
         if (z && d == FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE) {
             return this;
         }
@@ -153,13 +147,12 @@ public final class ProtobufDataEncoderContext implements ObjectEncoderContext {
         return this;
     }
 
-    @Override // com.google.firebase.encoders.ObjectEncoderContext
+    @Override
     public ObjectEncoderContext add(FieldDescriptor fieldDescriptor, float f) throws IOException {
         return add(fieldDescriptor, f, true);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ObjectEncoderContext add(FieldDescriptor fieldDescriptor, float f, boolean z) throws IOException {
+    ObjectEncoderContext add(FieldDescriptor fieldDescriptor, float f, boolean z) throws IOException {
         if (z && f == 0.0f) {
             return this;
         }
@@ -168,16 +161,13 @@ public final class ProtobufDataEncoderContext implements ObjectEncoderContext {
         return this;
     }
 
-    @Override // com.google.firebase.encoders.ObjectEncoderContext
+    @Override
     public ProtobufDataEncoderContext add(FieldDescriptor fieldDescriptor, int i) throws IOException {
         return add(fieldDescriptor, i, true);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: com.google.firebase.encoders.proto.ProtobufDataEncoderContext$1  reason: invalid class name */
-    /* loaded from: classes4.dex */
-    public static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$google$firebase$encoders$proto$Protobuf$IntEncoding;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$google$firebase$encoders$proto$Protobuf$IntEncoding;
 
         static {
             int[] iArr = new int[Protobuf.IntEncoding.values().length];
@@ -197,8 +187,7 @@ public final class ProtobufDataEncoderContext implements ObjectEncoderContext {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ProtobufDataEncoderContext add(FieldDescriptor fieldDescriptor, int i, boolean z) throws IOException {
+    ProtobufDataEncoderContext add(FieldDescriptor fieldDescriptor, int i, boolean z) throws IOException {
         if (!z || i != 0) {
             Protobuf protobuf = getProtobuf(fieldDescriptor);
             int i2 = AnonymousClass1.$SwitchMap$com$google$firebase$encoders$proto$Protobuf$IntEncoding[protobuf.intEncoding().ordinal()];
@@ -219,13 +208,12 @@ public final class ProtobufDataEncoderContext implements ObjectEncoderContext {
         return this;
     }
 
-    @Override // com.google.firebase.encoders.ObjectEncoderContext
+    @Override
     public ProtobufDataEncoderContext add(FieldDescriptor fieldDescriptor, long j) throws IOException {
         return add(fieldDescriptor, j, true);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ProtobufDataEncoderContext add(FieldDescriptor fieldDescriptor, long j, boolean z) throws IOException {
+    ProtobufDataEncoderContext add(FieldDescriptor fieldDescriptor, long j, boolean z) throws IOException {
         if (!z || j != 0) {
             Protobuf protobuf = getProtobuf(fieldDescriptor);
             int i = AnonymousClass1.$SwitchMap$com$google$firebase$encoders$proto$Protobuf$IntEncoding[protobuf.intEncoding().ordinal()];
@@ -246,23 +234,21 @@ public final class ProtobufDataEncoderContext implements ObjectEncoderContext {
         return this;
     }
 
-    @Override // com.google.firebase.encoders.ObjectEncoderContext
+    @Override
     public ProtobufDataEncoderContext add(FieldDescriptor fieldDescriptor, boolean z) throws IOException {
         return add(fieldDescriptor, z, true);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ProtobufDataEncoderContext add(FieldDescriptor fieldDescriptor, boolean z, boolean z2) throws IOException {
+    ProtobufDataEncoderContext add(FieldDescriptor fieldDescriptor, boolean z, boolean z2) throws IOException {
         return add(fieldDescriptor, z ? 1 : 0, z2);
     }
 
-    @Override // com.google.firebase.encoders.ObjectEncoderContext
+    @Override
     public ObjectEncoderContext inline(Object obj) throws IOException {
         return encode(obj);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ProtobufDataEncoderContext encode(Object obj) throws IOException {
+    ProtobufDataEncoderContext encode(Object obj) throws IOException {
         if (obj == null) {
             return this;
         }
@@ -274,12 +260,12 @@ public final class ProtobufDataEncoderContext implements ObjectEncoderContext {
         throw new EncodingException("No encoder for " + obj.getClass());
     }
 
-    @Override // com.google.firebase.encoders.ObjectEncoderContext
+    @Override
     public ObjectEncoderContext nested(String str) throws IOException {
         return nested(FieldDescriptor.of(str));
     }
 
-    @Override // com.google.firebase.encoders.ObjectEncoderContext
+    @Override
     public ObjectEncoderContext nested(FieldDescriptor fieldDescriptor) throws IOException {
         throw new EncodingException("nested() is not implemented for protobuf encoding.");
     }

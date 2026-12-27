@@ -7,13 +7,11 @@ import android.util.Base64;
 import com.google.android.datatransport.runtime.TransportContext;
 import com.google.android.datatransport.runtime.TransportRuntime;
 import com.google.android.datatransport.runtime.util.PriorityMapping;
-/* loaded from: classes4.dex */
 public class AlarmManagerSchedulerBroadcastReceiver extends BroadcastReceiver {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ void lambda$onReceive$0() {
+    static void lambda$onReceive$0() {
     }
 
-    @Override // android.content.BroadcastReceiver
+    @Override
     public void onReceive(Context context, Intent intent) {
         String queryParameter = intent.getData().getQueryParameter("backendName");
         String queryParameter2 = intent.getData().getQueryParameter("extras");
@@ -24,8 +22,8 @@ public class AlarmManagerSchedulerBroadcastReceiver extends BroadcastReceiver {
         if (queryParameter2 != null) {
             priority.setExtras(Base64.decode(queryParameter2, 0));
         }
-        TransportRuntime.getInstance().getUploader().upload(priority.build(), i, new Runnable() { // from class: com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver$$ExternalSyntheticLambda0
-            @Override // java.lang.Runnable
+        TransportRuntime.getInstance().getUploader().upload(priority.build(), i, new Runnable() {
+            @Override
             public final void run() {
                 AlarmManagerSchedulerBroadcastReceiver.lambda$onReceive$0();
             }

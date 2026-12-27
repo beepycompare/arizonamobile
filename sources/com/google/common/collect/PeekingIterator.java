@@ -4,15 +4,14 @@ import com.google.errorprone.annotations.DoNotMock;
 import java.util.Iterator;
 @DoNotMock("Use Iterators.peekingIterator")
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public interface PeekingIterator<E> extends Iterator<E> {
-    @Override // java.util.Iterator
+    @Override
     @ParametricNullness
     E next();
 
     @ParametricNullness
     E peek();
 
-    @Override // java.util.Iterator
+    @Override
     void remove();
 }

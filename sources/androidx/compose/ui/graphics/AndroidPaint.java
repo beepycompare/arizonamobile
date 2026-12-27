@@ -4,9 +4,7 @@ import android.graphics.Shader;
 import kotlin.Deprecated;
 import kotlin.Metadata;
 import kotlin.ReplaceWith;
-/* compiled from: AndroidPaint.android.kt */
 @Metadata(d1 = {"\u0000l\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0007\n\u0002\b\u0005\n\u0002\u0010\u000b\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\r\n\u0002\u0018\u0002\n\u0002\b\u0006\b\u0007\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005B\t\b\u0016¢\u0006\u0004\b\u0004\u0010\u0006J\b\u0010\u0012\u001a\u00020\u0003H\u0017R\u001a\u0010\u0002\u001a\u00020\u0003X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0007\u0010\b\"\u0004\b\t\u0010\u0005R\u0010\u0010\n\u001a\u00020\u000bX\u0082\u000e¢\u0006\u0004\n\u0002\u0010\fR\u0016\u0010\r\u001a\n\u0018\u00010\u000ej\u0004\u0018\u0001`\u000fX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0010\u001a\u0004\u0018\u00010\u0011X\u0082\u000e¢\u0006\u0002\n\u0000R$\u0010\u0015\u001a\u00020\u00142\u0006\u0010\u0013\u001a\u00020\u00148V@VX\u0096\u000e¢\u0006\f\u001a\u0004\b\u0016\u0010\u0017\"\u0004\b\u0018\u0010\u0019R$\u0010\u001b\u001a\u00020\u001a2\u0006\u0010\u0013\u001a\u00020\u001a8V@VX\u0096\u000e¢\u0006\f\u001a\u0004\b\u001b\u0010\u001c\"\u0004\b\u001d\u0010\u001eR$\u0010\u001f\u001a\u00020 2\u0006\u0010\u001f\u001a\u00020 8V@VX\u0096\u000e¢\u0006\f\u001a\u0004\b!\u0010\"\"\u0004\b#\u0010$R$\u0010%\u001a\u00020\u000b2\u0006\u0010\u0013\u001a\u00020\u000b8V@VX\u0096\u000e¢\u0006\f\u001a\u0004\b&\u0010'\"\u0004\b(\u0010)R$\u0010+\u001a\u00020*2\u0006\u0010\u0013\u001a\u00020*8V@VX\u0096\u000e¢\u0006\f\u001a\u0004\b,\u0010'\"\u0004\b-\u0010)R$\u0010.\u001a\u00020\u00142\u0006\u0010\u0013\u001a\u00020\u00148V@VX\u0096\u000e¢\u0006\f\u001a\u0004\b/\u0010\u0017\"\u0004\b0\u0010\u0019R$\u00102\u001a\u0002012\u0006\u0010\u0013\u001a\u0002018V@VX\u0096\u000e¢\u0006\f\u001a\u0004\b3\u0010'\"\u0004\b4\u0010)R$\u00106\u001a\u0002052\u0006\u0010\u0013\u001a\u0002058V@VX\u0096\u000e¢\u0006\f\u001a\u0004\b7\u0010'\"\u0004\b8\u0010)R$\u00109\u001a\u00020\u00142\u0006\u0010\u0013\u001a\u00020\u00148V@VX\u0096\u000e¢\u0006\f\u001a\u0004\b:\u0010\u0017\"\u0004\b;\u0010\u0019R$\u0010=\u001a\u00020<2\u0006\u0010\u0013\u001a\u00020<8V@VX\u0096\u000e¢\u0006\f\u001a\u0004\b>\u0010'\"\u0004\b?\u0010)R4\u0010@\u001a\n\u0018\u00010\u000ej\u0004\u0018\u0001`\u000f2\u000e\u0010\u0013\u001a\n\u0018\u00010\u000ej\u0004\u0018\u0001`\u000f8V@VX\u0096\u000e¢\u0006\f\u001a\u0004\bA\u0010B\"\u0004\bC\u0010DR(\u0010E\u001a\u0004\u0018\u00010\u00112\b\u0010\u0013\u001a\u0004\u0018\u00010\u00118V@VX\u0096\u000e¢\u0006\f\u001a\u0004\bF\u0010G\"\u0004\bH\u0010IR(\u0010K\u001a\u0004\u0018\u00010J2\b\u0010\u0013\u001a\u0004\u0018\u00010J@VX\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bL\u0010M\"\u0004\bN\u0010O¨\u0006P"}, d2 = {"Landroidx/compose/ui/graphics/AndroidPaint;", "Landroidx/compose/ui/graphics/Paint;", "internalPaint", "Landroid/graphics/Paint;", "<init>", "(Landroid/graphics/Paint;)V", "()V", "getInternalPaint$ui_graphics", "()Landroid/graphics/Paint;", "setInternalPaint$ui_graphics", "_blendMode", "Landroidx/compose/ui/graphics/BlendMode;", "I", "internalShader", "Landroid/graphics/Shader;", "Landroidx/compose/ui/graphics/Shader;", "internalColorFilter", "Landroidx/compose/ui/graphics/ColorFilter;", "asFrameworkPaint", "value", "", "alpha", "getAlpha", "()F", "setAlpha", "(F)V", "", "isAntiAlias", "()Z", "setAntiAlias", "(Z)V", "color", "Landroidx/compose/ui/graphics/Color;", "getColor-0d7_KjU", "()J", "setColor-8_81llA", "(J)V", "blendMode", "getBlendMode-0nO6VwU", "()I", "setBlendMode-s9anfk8", "(I)V", "Landroidx/compose/ui/graphics/PaintingStyle;", "style", "getStyle-TiuSbCo", "setStyle-k9PVt8s", "strokeWidth", "getStrokeWidth", "setStrokeWidth", "Landroidx/compose/ui/graphics/StrokeCap;", "strokeCap", "getStrokeCap-KaPHkGw", "setStrokeCap-BeK7IIE", "Landroidx/compose/ui/graphics/StrokeJoin;", "strokeJoin", "getStrokeJoin-LxFBmk8", "setStrokeJoin-Ww9F2mQ", "strokeMiterLimit", "getStrokeMiterLimit", "setStrokeMiterLimit", "Landroidx/compose/ui/graphics/FilterQuality;", "filterQuality", "getFilterQuality-f-v9h1I", "setFilterQuality-vDHp3xo", "shader", "getShader", "()Landroid/graphics/Shader;", "setShader", "(Landroid/graphics/Shader;)V", "colorFilter", "getColorFilter", "()Landroidx/compose/ui/graphics/ColorFilter;", "setColorFilter", "(Landroidx/compose/ui/graphics/ColorFilter;)V", "Landroidx/compose/ui/graphics/PathEffect;", "pathEffect", "getPathEffect", "()Landroidx/compose/ui/graphics/PathEffect;", "setPathEffect", "(Landroidx/compose/ui/graphics/PathEffect;)V", "ui-graphics"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class AndroidPaint implements Paint {
     public static final int $stable = 8;
     private int _blendMode;
@@ -32,52 +30,48 @@ public final class AndroidPaint implements Paint {
         this(AndroidPaint_androidKt.makeNativePaint());
     }
 
-    @Override // androidx.compose.ui.graphics.Paint
+    @Override
     @Deprecated(message = "Use [nativePaint] extension instead", replaceWith = @ReplaceWith(expression = "nativePaint", imports = {}))
     public android.graphics.Paint asFrameworkPaint() {
         return this.internalPaint;
     }
 
-    @Override // androidx.compose.ui.graphics.Paint
+    @Override
     public float getAlpha() {
         return AndroidPaint_androidKt.getNativeAlpha(this.internalPaint);
     }
 
-    @Override // androidx.compose.ui.graphics.Paint
+    @Override
     public void setAlpha(float f) {
         AndroidPaint_androidKt.setNativeAlpha(this.internalPaint, f);
     }
 
-    @Override // androidx.compose.ui.graphics.Paint
+    @Override
     public boolean isAntiAlias() {
         return AndroidPaint_androidKt.getNativeAntiAlias(this.internalPaint);
     }
 
-    @Override // androidx.compose.ui.graphics.Paint
+    @Override
     public void setAntiAlias(boolean z) {
         AndroidPaint_androidKt.setNativeAntiAlias(this.internalPaint, z);
     }
 
-    @Override // androidx.compose.ui.graphics.Paint
-    /* renamed from: getColor-0d7_KjU  reason: not valid java name */
+    @Override
     public long mo5218getColor0d7_KjU() {
         return AndroidPaint_androidKt.getNativeColor(this.internalPaint);
     }
 
-    @Override // androidx.compose.ui.graphics.Paint
-    /* renamed from: setColor-8_81llA  reason: not valid java name */
+    @Override
     public void mo5224setColor8_81llA(long j) {
         AndroidPaint_androidKt.m5230setNativeColor4WTKRHQ(this.internalPaint, j);
     }
 
-    @Override // androidx.compose.ui.graphics.Paint
-    /* renamed from: getBlendMode-0nO6VwU  reason: not valid java name */
+    @Override
     public int mo5217getBlendMode0nO6VwU() {
         return this._blendMode;
     }
 
-    @Override // androidx.compose.ui.graphics.Paint
-    /* renamed from: setBlendMode-s9anfk8  reason: not valid java name */
+    @Override
     public void mo5223setBlendModes9anfk8(int i) {
         if (BlendMode.m5257equalsimpl0(this._blendMode, i)) {
             return;
@@ -86,102 +80,94 @@ public final class AndroidPaint implements Paint {
         AndroidPaint_androidKt.m5229setNativeBlendModeGB0RdKg(this.internalPaint, i);
     }
 
-    @Override // androidx.compose.ui.graphics.Paint
-    /* renamed from: getStyle-TiuSbCo  reason: not valid java name */
+    @Override
     public int mo5222getStyleTiuSbCo() {
         return AndroidPaint_androidKt.getNativeStyle(this.internalPaint);
     }
 
-    @Override // androidx.compose.ui.graphics.Paint
-    /* renamed from: setStyle-k9PVt8s  reason: not valid java name */
+    @Override
     public void mo5228setStylek9PVt8s(int i) {
         AndroidPaint_androidKt.m5234setNativeStyle5YerkU(this.internalPaint, i);
     }
 
-    @Override // androidx.compose.ui.graphics.Paint
+    @Override
     public float getStrokeWidth() {
         return AndroidPaint_androidKt.getNativeStrokeWidth(this.internalPaint);
     }
 
-    @Override // androidx.compose.ui.graphics.Paint
+    @Override
     public void setStrokeWidth(float f) {
         AndroidPaint_androidKt.setNativeStrokeWidth(this.internalPaint, f);
     }
 
-    @Override // androidx.compose.ui.graphics.Paint
-    /* renamed from: getStrokeCap-KaPHkGw  reason: not valid java name */
+    @Override
     public int mo5220getStrokeCapKaPHkGw() {
         return AndroidPaint_androidKt.getNativeStrokeCap(this.internalPaint);
     }
 
-    @Override // androidx.compose.ui.graphics.Paint
-    /* renamed from: setStrokeCap-BeK7IIE  reason: not valid java name */
+    @Override
     public void mo5226setStrokeCapBeK7IIE(int i) {
         AndroidPaint_androidKt.m5232setNativeStrokeCapCSYIeUk(this.internalPaint, i);
     }
 
-    @Override // androidx.compose.ui.graphics.Paint
-    /* renamed from: getStrokeJoin-LxFBmk8  reason: not valid java name */
+    @Override
     public int mo5221getStrokeJoinLxFBmk8() {
         return AndroidPaint_androidKt.getNativeStrokeJoin(this.internalPaint);
     }
 
-    @Override // androidx.compose.ui.graphics.Paint
-    /* renamed from: setStrokeJoin-Ww9F2mQ  reason: not valid java name */
+    @Override
     public void mo5227setStrokeJoinWw9F2mQ(int i) {
         AndroidPaint_androidKt.m5233setNativeStrokeJoinkLtJ_vA(this.internalPaint, i);
     }
 
-    @Override // androidx.compose.ui.graphics.Paint
+    @Override
     public float getStrokeMiterLimit() {
         return AndroidPaint_androidKt.getNativeStrokeMiterLimit(this.internalPaint);
     }
 
-    @Override // androidx.compose.ui.graphics.Paint
+    @Override
     public void setStrokeMiterLimit(float f) {
         AndroidPaint_androidKt.setNativeStrokeMiterLimit(this.internalPaint, f);
     }
 
-    @Override // androidx.compose.ui.graphics.Paint
-    /* renamed from: getFilterQuality-f-v9h1I  reason: not valid java name */
+    @Override
     public int mo5219getFilterQualityfv9h1I() {
         return AndroidPaint_androidKt.getNativeFilterQuality(this.internalPaint);
     }
 
-    @Override // androidx.compose.ui.graphics.Paint
-    /* renamed from: setFilterQuality-vDHp3xo  reason: not valid java name */
+    @Override
     public void mo5225setFilterQualityvDHp3xo(int i) {
         AndroidPaint_androidKt.m5231setNativeFilterQuality50PEsBU(this.internalPaint, i);
     }
 
-    @Override // androidx.compose.ui.graphics.Paint
+    @Override
     public Shader getShader() {
         return this.internalShader;
     }
 
-    @Override // androidx.compose.ui.graphics.Paint
+    @Override
     public void setShader(Shader shader) {
         this.internalShader = shader;
         AndroidPaint_androidKt.setNativeShader(this.internalPaint, shader);
     }
 
-    @Override // androidx.compose.ui.graphics.Paint
+    @Override
     public ColorFilter getColorFilter() {
         return this.internalColorFilter;
     }
 
-    @Override // androidx.compose.ui.graphics.Paint
+    @Override
     public void setColorFilter(ColorFilter colorFilter) {
         this.internalColorFilter = colorFilter;
         AndroidPaint_androidKt.setNativeColorFilter(this.internalPaint, colorFilter);
     }
 
-    @Override // androidx.compose.ui.graphics.Paint
+    @Override
     public PathEffect getPathEffect() {
         return this.pathEffect;
     }
 
-    @Override // androidx.compose.ui.graphics.Paint
+    @Override
     public void setPathEffect(PathEffect pathEffect) {
         AndroidPaint_androidKt.setNativePathEffect(this.internalPaint, pathEffect);
         this.pathEffect = pathEffect;

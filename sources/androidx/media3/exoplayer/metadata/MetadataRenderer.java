@@ -18,7 +18,6 @@ import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.List;
 import org.checkerframework.dataflow.qual.SideEffectFree;
-/* loaded from: classes3.dex */
 public final class MetadataRenderer extends BaseRenderer implements Handler.Callback {
     private static final int MSG_INVOKE_RENDERER = 1;
     private static final String TAG = "MetadataRenderer";
@@ -34,7 +33,7 @@ public final class MetadataRenderer extends BaseRenderer implements Handler.Call
     private Metadata pendingMetadata;
     private long subsampleOffsetUs;
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public boolean isReady() {
         return true;
     }
@@ -57,12 +56,12 @@ public final class MetadataRenderer extends BaseRenderer implements Handler.Call
         this.outputStreamOffsetUs = C.TIME_UNSET;
     }
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public String getName() {
         return TAG;
     }
 
-    @Override // androidx.media3.exoplayer.RendererCapabilities
+    @Override
     public int supportsFormat(Format format) {
         if (this.decoderFactory.supportsFormat(format)) {
             return RendererCapabilities.create(format.cryptoType == 0 ? 4 : 2);
@@ -70,9 +69,8 @@ public final class MetadataRenderer extends BaseRenderer implements Handler.Call
         return RendererCapabilities.create(0);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.media3.exoplayer.BaseRenderer
-    public void onStreamChanged(Format[] formatArr, long j, long j2, MediaSource.MediaPeriodId mediaPeriodId) {
+    @Override
+    protected void onStreamChanged(Format[] formatArr, long j, long j2, MediaSource.MediaPeriodId mediaPeriodId) {
         this.decoder = this.decoderFactory.createDecoder(formatArr[0]);
         Metadata metadata = this.pendingMetadata;
         if (metadata != null) {
@@ -81,14 +79,14 @@ public final class MetadataRenderer extends BaseRenderer implements Handler.Call
         this.outputStreamOffsetUs = j2;
     }
 
-    @Override // androidx.media3.exoplayer.BaseRenderer
+    @Override
     protected void onPositionReset(long j, boolean z, boolean z2) {
         this.pendingMetadata = null;
         this.inputStreamEnded = false;
         this.outputStreamEnded = false;
     }
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public void render(long j, long j2) {
         boolean z = true;
         while (z) {
@@ -117,19 +115,19 @@ public final class MetadataRenderer extends BaseRenderer implements Handler.Call
         }
     }
 
-    @Override // androidx.media3.exoplayer.BaseRenderer
+    @Override
     protected void onDisabled() {
         this.pendingMetadata = null;
         this.decoder = null;
         this.outputStreamOffsetUs = C.TIME_UNSET;
     }
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public boolean isEnded() {
         return this.outputStreamEnded;
     }
 
-    @Override // android.os.Handler.Callback
+    @Override
     public boolean handleMessage(Message message) {
         if (message.what == 1) {
             invokeRendererInternal((Metadata) message.obj);

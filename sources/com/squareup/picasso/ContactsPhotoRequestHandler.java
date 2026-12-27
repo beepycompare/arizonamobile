@@ -11,9 +11,7 @@ import com.squareup.picasso.RequestHandler;
 import java.io.IOException;
 import java.io.InputStream;
 import okio.Okio;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes5.dex */
-public class ContactsPhotoRequestHandler extends RequestHandler {
+class ContactsPhotoRequestHandler extends RequestHandler {
     private static final int ID_CONTACT = 3;
     private static final int ID_DISPLAY_PHOTO = 4;
     private static final int ID_LOOKUP = 1;
@@ -31,18 +29,17 @@ public class ContactsPhotoRequestHandler extends RequestHandler {
         uriMatcher.addURI("com.android.contacts", "display_photo/#", 4);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ContactsPhotoRequestHandler(Context context) {
+    ContactsPhotoRequestHandler(Context context) {
         this.context = context;
     }
 
-    @Override // com.squareup.picasso.RequestHandler
+    @Override
     public boolean canHandleRequest(Request request) {
         Uri uri = request.uri;
         return FirebaseAnalytics.Param.CONTENT.equals(uri.getScheme()) && ContactsContract.Contacts.CONTENT_URI.getHost().equals(uri.getHost()) && matcher.match(request.uri) != -1;
     }
 
-    @Override // com.squareup.picasso.RequestHandler
+    @Override
     public RequestHandler.Result load(Request request, int i) throws IOException {
         InputStream inputStream = getInputStream(request);
         if (inputStream == null) {

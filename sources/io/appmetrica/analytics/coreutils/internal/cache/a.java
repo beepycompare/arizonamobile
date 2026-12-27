@@ -1,20 +1,17 @@
 package io.appmetrica.analytics.coreutils.internal.cache;
 
 import io.appmetrica.analytics.locationapi.internal.ILastKnownUpdater;
-/* loaded from: classes5.dex */
 public final class a implements Runnable {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final /* synthetic */ LocationDataCacheUpdateScheduler f361a;
+    public final LocationDataCacheUpdateScheduler f360a;
 
     public a(LocationDataCacheUpdateScheduler locationDataCacheUpdateScheduler) {
-        this.f361a = locationDataCacheUpdateScheduler;
+        this.f360a = locationDataCacheUpdateScheduler;
     }
 
-    @Override // java.lang.Runnable
+    @Override
     public final void run() {
         ILastKnownUpdater iLastKnownUpdater;
-        iLastKnownUpdater = this.f361a.b;
+        iLastKnownUpdater = this.f360a.b;
         iLastKnownUpdater.updateLastKnown();
     }
 }

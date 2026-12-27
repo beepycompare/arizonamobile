@@ -5,7 +5,6 @@ import android.view.ViewParent;
 import androidx.core.util.Preconditions;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewpager2.widget.ViewPager2;
-/* loaded from: classes3.dex */
 public final class MarginPageTransformer implements ViewPager2.PageTransformer {
     private final int mMarginPx;
 
@@ -14,7 +13,7 @@ public final class MarginPageTransformer implements ViewPager2.PageTransformer {
         this.mMarginPx = i;
     }
 
-    @Override // androidx.viewpager2.widget.ViewPager2.PageTransformer
+    @Override
     public void transformPage(View view, float f) {
         ViewPager2 requireViewPager = requireViewPager(view);
         float f2 = this.mMarginPx * f;

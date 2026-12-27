@@ -22,23 +22,20 @@ import java.util.Iterator;
 import java.util.Locale;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-/* loaded from: classes2.dex */
 public final class LinkifyCompat {
     private static final String[] EMPTY_STRING = new String[0];
-    private static final Comparator<LinkSpec> COMPARATOR = new Comparator() { // from class: androidx.core.text.util.LinkifyCompat$$ExternalSyntheticLambda0
-        @Override // java.util.Comparator
+    private static final Comparator<LinkSpec> COMPARATOR = new Comparator() {
+        @Override
         public final int compare(Object obj, Object obj2) {
             return LinkifyCompat.lambda$static$0((LinkifyCompat.LinkSpec) obj, (LinkifyCompat.LinkSpec) obj2);
         }
     };
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes2.dex */
     public @interface LinkifyMask {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ int lambda$static$0(LinkSpec linkSpec, LinkSpec linkSpec2) {
+    static int lambda$static$0(LinkSpec linkSpec, LinkSpec linkSpec2) {
         if (linkSpec.start < linkSpec2.start) {
             return -1;
         }
@@ -326,9 +323,7 @@ public final class LinkifyCompat {
     private LinkifyCompat() {
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class LinkSpec {
+    private static class LinkSpec {
         int end;
         URLSpan frameworkAddedSpan;
         int start;
@@ -338,9 +333,7 @@ public final class LinkifyCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class Api24Impl {
+    static class Api24Impl {
         private Api24Impl() {
         }
 

@@ -192,7 +192,6 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import org.reactivestreams.Publisher;
-/* loaded from: classes5.dex */
 public abstract class Observable<T> implements ObservableSource<T> {
     protected abstract void subscribeActual(Observer<? super T> observer);
 
@@ -1893,7 +1892,6 @@ public abstract class Observable<T> implements ObservableSource<T> {
         return RxJavaPlugins.onAssembly(new ObservableDelay(this, j, timeUnit, scheduler, z));
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     @SchedulerSupport("none")
     @CheckReturnValue
     public final <U, V> Observable<T> delay(ObservableSource<U> observableSource, Function<? super T, ? extends ObservableSource<V>> function) {
@@ -2226,7 +2224,6 @@ public abstract class Observable<T> implements ObservableSource<T> {
         return RxJavaPlugins.onAssembly(new ObservableFlattenIterable(this, function));
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     @SchedulerSupport("none")
     @CheckReturnValue
     public final <U, V> Observable<V> flatMapIterable(Function<? super T, ? extends Iterable<? extends U>> function, BiFunction<? super T, ? super U, ? extends V> biFunction) {
@@ -2993,7 +2990,7 @@ public abstract class Observable<T> implements ObservableSource<T> {
         return lambdaObserver;
     }
 
-    @Override // io.reactivex.ObservableSource
+    @Override
     @SchedulerSupport("none")
     public final void subscribe(Observer<? super T> observer) {
         ObjectHelper.requireNonNull(observer, "observer is null");
@@ -3455,7 +3452,6 @@ public abstract class Observable<T> implements ObservableSource<T> {
         return (Single<Map<K, V>>) collect(HashMapSupplier.asCallable(), Functions.toMapKeyValueSelector(function, function2));
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     @SchedulerSupport("none")
     @CheckReturnValue
     public final <K, V> Single<Map<K, V>> toMap(Function<? super T, ? extends K> function, Function<? super T, ? extends V> function2, Callable<? extends Map<K, V>> callable) {
@@ -3477,7 +3473,6 @@ public abstract class Observable<T> implements ObservableSource<T> {
         return toMultimap(function, function2, HashMapSupplier.asCallable(), ArrayListSupplier.asFunction());
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     @SchedulerSupport("none")
     @CheckReturnValue
     public final <K, V> Single<Map<K, Collection<V>>> toMultimap(Function<? super T, ? extends K> function, Function<? super T, ? extends V> function2, Callable<? extends Map<K, Collection<V>>> callable, Function<? super K, ? extends Collection<? super V>> function3) {
@@ -3515,10 +3510,8 @@ public abstract class Observable<T> implements ObservableSource<T> {
         return flowableFromObservable.onBackpressureDrop();
     }
 
-    /* renamed from: io.reactivex.Observable$1  reason: invalid class name */
-    /* loaded from: classes5.dex */
-    static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$io$reactivex$BackpressureStrategy;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$io$reactivex$BackpressureStrategy;
 
         static {
             int[] iArr = new int[BackpressureStrategy.values().length];

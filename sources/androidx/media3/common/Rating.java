@@ -2,7 +2,6 @@ package androidx.media3.common;
 
 import android.os.Bundle;
 import androidx.media3.common.util.Util;
-/* loaded from: classes2.dex */
 public abstract class Rating {
     static final String FIELD_RATING_TYPE = Util.intToStringMaxRadix(0);
     static final int RATING_TYPE_HEART = 0;
@@ -15,6 +14,9 @@ public abstract class Rating {
     public abstract boolean isRated();
 
     public abstract Bundle toBundle();
+
+    Rating() {
+    }
 
     public static Rating fromBundle(Bundle bundle) {
         int i = bundle.getInt(FIELD_RATING_TYPE, -1);

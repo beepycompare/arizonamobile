@@ -11,25 +11,21 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
 import kotlinx.coroutines.BuildersKt__Builders_commonKt;
 import kotlinx.coroutines.CoroutineScope;
-/* compiled from: AnchoredDraggable.kt */
 @Metadata(d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0007\u0010\u0000\u001a\u00020\u0001*\u00020\u00022\u0006\u0010\u0003\u001a\u00020\u0004H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;", "velocity", ""}, k = 3, mv = {2, 0, 0}, xi = 48)
 @DebugMetadata(c = "androidx.compose.material3.internal.AnchoredDraggableKt$anchoredDraggable$1", f = "AnchoredDraggable.kt", i = {}, l = {}, m = "invokeSuspend", n = {}, s = {})
-/* loaded from: classes.dex */
 final class AnchoredDraggableKt$anchoredDraggable$1 extends SuspendLambda implements Function3<CoroutineScope, Float, Continuation<? super Unit>, Object> {
-    final /* synthetic */ AnchoredDraggableState<T> $state;
-    /* synthetic */ float F$0;
-    private /* synthetic */ Object L$0;
+    final AnchoredDraggableState<T> $state;
+    float F$0;
+    private Object L$0;
     int label;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public AnchoredDraggableKt$anchoredDraggable$1(AnchoredDraggableState<T> anchoredDraggableState, Continuation<? super AnchoredDraggableKt$anchoredDraggable$1> continuation) {
+    AnchoredDraggableKt$anchoredDraggable$1(AnchoredDraggableState<T> anchoredDraggableState, Continuation<? super AnchoredDraggableKt$anchoredDraggable$1> continuation) {
         super(3, continuation);
         this.$state = anchoredDraggableState;
     }
 
-    @Override // kotlin.jvm.functions.Function3
-    public /* bridge */ /* synthetic */ Object invoke(CoroutineScope coroutineScope, Float f, Continuation<? super Unit> continuation) {
+    @Override
+    public Object invoke(CoroutineScope coroutineScope, Float f, Continuation<? super Unit> continuation) {
         return invoke(coroutineScope, f.floatValue(), continuation);
     }
 
@@ -40,35 +36,30 @@ final class AnchoredDraggableKt$anchoredDraggable$1 extends SuspendLambda implem
         return anchoredDraggableKt$anchoredDraggable$1.invokeSuspend(Unit.INSTANCE);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* compiled from: AnchoredDraggable.kt */
     @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 0, 0}, xi = 48)
     @DebugMetadata(c = "androidx.compose.material3.internal.AnchoredDraggableKt$anchoredDraggable$1$1", f = "AnchoredDraggable.kt", i = {}, l = {177}, m = "invokeSuspend", n = {}, s = {})
-    /* renamed from: androidx.compose.material3.internal.AnchoredDraggableKt$anchoredDraggable$1$1  reason: invalid class name */
-    /* loaded from: classes.dex */
-    public static final class AnonymousClass1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-        final /* synthetic */ AnchoredDraggableState<T> $state;
-        final /* synthetic */ float $velocity;
+    static final class AnonymousClass1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+        final AnchoredDraggableState<T> $state;
+        final float $velocity;
         int label;
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         AnonymousClass1(AnchoredDraggableState<T> anchoredDraggableState, float f, Continuation<? super AnonymousClass1> continuation) {
             super(2, continuation);
             this.$state = anchoredDraggableState;
             this.$velocity = f;
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
             return new AnonymousClass1(this.$state, this.$velocity, continuation);
         }
 
-        @Override // kotlin.jvm.functions.Function2
+        @Override
         public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
             return ((AnonymousClass1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         public final Object invokeSuspend(Object obj) {
             Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
             int i = this.label;
@@ -87,7 +78,7 @@ final class AnchoredDraggableKt$anchoredDraggable$1 extends SuspendLambda implem
         }
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         IntrinsicsKt.getCOROUTINE_SUSPENDED();
         if (this.label == 0) {

@@ -22,22 +22,17 @@ import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.Job;
 import kotlinx.coroutines.JobKt;
 import kotlinx.coroutines.JobKt__JobKt;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: ContentInViewNode.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 1, 0}, xi = 48)
 @DebugMetadata(c = "androidx.compose.foundation.gestures.ContentInViewNode$launchAnimation$2", f = "ContentInViewNode.kt", i = {}, l = {212}, m = "invokeSuspend", n = {}, s = {}, v = 1)
-/* loaded from: classes.dex */
-public final class ContentInViewNode$launchAnimation$2 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-    final /* synthetic */ UpdatableAnimationState $animationState;
-    final /* synthetic */ BringIntoViewSpec $bringIntoViewSpec;
-    final /* synthetic */ long $viewportAdjustmentForReverseScroll;
-    private /* synthetic */ Object L$0;
+final class ContentInViewNode$launchAnimation$2 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+    final UpdatableAnimationState $animationState;
+    final BringIntoViewSpec $bringIntoViewSpec;
+    final long $viewportAdjustmentForReverseScroll;
+    private Object L$0;
     int label;
-    final /* synthetic */ ContentInViewNode this$0;
+    final ContentInViewNode this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ContentInViewNode$launchAnimation$2(ContentInViewNode contentInViewNode, UpdatableAnimationState updatableAnimationState, BringIntoViewSpec bringIntoViewSpec, long j, Continuation<? super ContentInViewNode$launchAnimation$2> continuation) {
+    ContentInViewNode$launchAnimation$2(ContentInViewNode contentInViewNode, UpdatableAnimationState updatableAnimationState, BringIntoViewSpec bringIntoViewSpec, long j, Continuation<? super ContentInViewNode$launchAnimation$2> continuation) {
         super(2, continuation);
         this.this$0 = contentInViewNode;
         this.$animationState = updatableAnimationState;
@@ -45,19 +40,19 @@ public final class ContentInViewNode$launchAnimation$2 extends SuspendLambda imp
         this.$viewportAdjustmentForReverseScroll = j;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         ContentInViewNode$launchAnimation$2 contentInViewNode$launchAnimation$2 = new ContentInViewNode$launchAnimation$2(this.this$0, this.$animationState, this.$bringIntoViewSpec, this.$viewportAdjustmentForReverseScroll, continuation);
         contentInViewNode$launchAnimation$2.L$0 = obj;
         return contentInViewNode$launchAnimation$2;
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
         return ((ContentInViewNode$launchAnimation$2) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         ScrollingLogic scrollingLogic;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
@@ -94,22 +89,17 @@ public final class ContentInViewNode$launchAnimation$2 extends SuspendLambda imp
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* compiled from: ContentInViewNode.kt */
     @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Landroidx/compose/foundation/gestures/NestedScrollScope;"}, k = 3, mv = {2, 1, 0}, xi = 48)
     @DebugMetadata(c = "androidx.compose.foundation.gestures.ContentInViewNode$launchAnimation$2$1", f = "ContentInViewNode.kt", i = {}, l = {219}, m = "invokeSuspend", n = {}, s = {}, v = 1)
-    /* renamed from: androidx.compose.foundation.gestures.ContentInViewNode$launchAnimation$2$1  reason: invalid class name */
-    /* loaded from: classes.dex */
-    public static final class AnonymousClass1 extends SuspendLambda implements Function2<NestedScrollScope, Continuation<? super Unit>, Object> {
-        final /* synthetic */ Job $animationJob;
-        final /* synthetic */ UpdatableAnimationState $animationState;
-        final /* synthetic */ BringIntoViewSpec $bringIntoViewSpec;
-        final /* synthetic */ long $viewportAdjustmentForReverseScroll;
-        private /* synthetic */ Object L$0;
+    static final class AnonymousClass1 extends SuspendLambda implements Function2<NestedScrollScope, Continuation<? super Unit>, Object> {
+        final Job $animationJob;
+        final UpdatableAnimationState $animationState;
+        final BringIntoViewSpec $bringIntoViewSpec;
+        final long $viewportAdjustmentForReverseScroll;
+        private Object L$0;
         int label;
-        final /* synthetic */ ContentInViewNode this$0;
+        final ContentInViewNode this$0;
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         AnonymousClass1(UpdatableAnimationState updatableAnimationState, ContentInViewNode contentInViewNode, BringIntoViewSpec bringIntoViewSpec, long j, Job job, Continuation<? super AnonymousClass1> continuation) {
             super(2, continuation);
             this.$animationState = updatableAnimationState;
@@ -119,19 +109,19 @@ public final class ContentInViewNode$launchAnimation$2 extends SuspendLambda imp
             this.$animationJob = job;
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
             AnonymousClass1 anonymousClass1 = new AnonymousClass1(this.$animationState, this.this$0, this.$bringIntoViewSpec, this.$viewportAdjustmentForReverseScroll, this.$animationJob, continuation);
             anonymousClass1.L$0 = obj;
             return anonymousClass1;
         }
 
-        @Override // kotlin.jvm.functions.Function2
+        @Override
         public final Object invoke(NestedScrollScope nestedScrollScope, Continuation<? super Unit> continuation) {
             return ((AnonymousClass1) create(nestedScrollScope, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         public final Object invokeSuspend(Object obj) {
             float m461calculateScrollDeltaI_oMVgE;
             Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
@@ -145,8 +135,8 @@ public final class ContentInViewNode$launchAnimation$2 extends SuspendLambda imp
                 final UpdatableAnimationState updatableAnimationState2 = this.$animationState;
                 final ContentInViewNode contentInViewNode = this.this$0;
                 final Job job = this.$animationJob;
-                Function1<? super Float, Unit> function1 = new Function1() { // from class: androidx.compose.foundation.gestures.ContentInViewNode$launchAnimation$2$1$$ExternalSyntheticLambda0
-                    @Override // kotlin.jvm.functions.Function1
+                Function1<? super Float, Unit> function1 = new Function1() {
+                    @Override
                     public final Object invoke(Object obj2) {
                         return ContentInViewNode$launchAnimation$2.AnonymousClass1.invokeSuspend$lambda$0(ContentInViewNode.this, updatableAnimationState2, job, nestedScrollScope, ((Float) obj2).floatValue());
                     }
@@ -155,8 +145,8 @@ public final class ContentInViewNode$launchAnimation$2 extends SuspendLambda imp
                 final UpdatableAnimationState updatableAnimationState3 = this.$animationState;
                 final BringIntoViewSpec bringIntoViewSpec = this.$bringIntoViewSpec;
                 this.label = 1;
-                if (updatableAnimationState2.animateToZero(function1, new Function0() { // from class: androidx.compose.foundation.gestures.ContentInViewNode$launchAnimation$2$1$$ExternalSyntheticLambda1
-                    @Override // kotlin.jvm.functions.Function0
+                if (updatableAnimationState2.animateToZero(function1, new Function0() {
+                    @Override
                     public final Object invoke() {
                         return ContentInViewNode$launchAnimation$2.AnonymousClass1.invokeSuspend$lambda$1(ContentInViewNode.this, updatableAnimationState3, bringIntoViewSpec);
                     }
@@ -171,8 +161,7 @@ public final class ContentInViewNode$launchAnimation$2 extends SuspendLambda imp
             return Unit.INSTANCE;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static final Unit invokeSuspend$lambda$0(ContentInViewNode contentInViewNode, UpdatableAnimationState updatableAnimationState, Job job, NestedScrollScope nestedScrollScope, float f) {
+        static final Unit invokeSuspend$lambda$0(ContentInViewNode contentInViewNode, UpdatableAnimationState updatableAnimationState, Job job, NestedScrollScope nestedScrollScope, float f) {
             boolean z;
             ScrollingLogic scrollingLogic;
             z = contentInViewNode.reverseDirection;
@@ -185,8 +174,7 @@ public final class ContentInViewNode$launchAnimation$2 extends SuspendLambda imp
             return Unit.INSTANCE;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static final Unit invokeSuspend$lambda$1(ContentInViewNode contentInViewNode, UpdatableAnimationState updatableAnimationState, BringIntoViewSpec bringIntoViewSpec) {
+        static final Unit invokeSuspend$lambda$1(ContentInViewNode contentInViewNode, UpdatableAnimationState updatableAnimationState, BringIntoViewSpec bringIntoViewSpec) {
             ContentInViewNode contentInViewNode2;
             boolean z;
             float m461calculateScrollDeltaI_oMVgE;
@@ -211,7 +199,7 @@ public final class ContentInViewNode$launchAnimation$2 extends SuspendLambda imp
                 }
                 Unit unit = Unit.INSTANCE;
                 Result.Companion companion = Result.Companion;
-                ((ContentInViewNode.Request) bringIntoViewRequestPriorityQueue.requests.removeAt(bringIntoViewRequestPriorityQueue.requests.getSize() - 1)).getContinuation().resumeWith(Result.m9974constructorimpl(unit));
+                ((ContentInViewNode.Request) bringIntoViewRequestPriorityQueue.requests.removeAt(bringIntoViewRequestPriorityQueue.requests.getSize() - 1)).getContinuation().resumeWith(Result.m9975constructorimpl(unit));
                 contentInViewNode = contentInViewNode2;
             }
             z = contentInViewNode2.trackingFocusedChild;

@@ -6,18 +6,15 @@ import android.os.Parcelable;
 import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import java.util.Iterator;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzbf extends AbstractSafeParcelable implements Iterable<String> {
     public static final Parcelable.Creator<zzbf> CREATOR = new zzbg();
     private final Bundle zza;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzbf(Bundle bundle) {
+    zzbf(Bundle bundle) {
         this.zza = bundle;
     }
 
-    @Override // java.lang.Iterable
+    @Override
     public final Iterator<String> iterator() {
         return new zzbe(this);
     }
@@ -26,30 +23,26 @@ public final class zzbf extends AbstractSafeParcelable implements Iterable<Strin
         return this.zza.toString();
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public final void writeToParcel(Parcel parcel, int i) {
         int beginObjectHeader = SafeParcelWriter.beginObjectHeader(parcel);
         SafeParcelWriter.writeBundle(parcel, 2, zzf(), false);
         SafeParcelWriter.finishObjectHeader(parcel, beginObjectHeader);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final Object zza(String str) {
+    final Object zza(String str) {
         return this.zza.get(str);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final Long zzb(String str) {
+    final Long zzb(String str) {
         return Long.valueOf(this.zza.getLong(str));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final Double zzc(String str) {
+    final Double zzc(String str) {
         return Double.valueOf(this.zza.getDouble("value"));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final String zzd(String str) {
+    final String zzd(String str) {
         return this.zza.getString(str);
     }
 
@@ -61,8 +54,7 @@ public final class zzbf extends AbstractSafeParcelable implements Iterable<Strin
         return new Bundle(this.zza);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ Bundle zzg() {
+    final Bundle zzg() {
         return this.zza;
     }
 }

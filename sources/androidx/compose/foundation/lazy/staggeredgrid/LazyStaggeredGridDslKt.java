@@ -1,10 +1,7 @@
 package androidx.compose.foundation.lazy.staggeredgrid;
 
 import androidx.compose.foundation.OverscrollEffect;
-import androidx.compose.foundation.OverscrollKt;
 import androidx.compose.foundation.gestures.FlingBehavior;
-import androidx.compose.foundation.gestures.Orientation;
-import androidx.compose.foundation.gestures.ScrollableDefaults;
 import androidx.compose.foundation.internal.InlineClassHelperKt;
 import androidx.compose.foundation.layout.Arrangement;
 import androidx.compose.foundation.layout.PaddingKt;
@@ -12,8 +9,6 @@ import androidx.compose.foundation.layout.PaddingValues;
 import androidx.compose.runtime.Composer;
 import androidx.compose.runtime.ComposerKt;
 import androidx.compose.runtime.RecomposeScopeImplKt;
-import androidx.compose.runtime.ScopeUpdateScope;
-import androidx.compose.runtime.composer.linkbuffer.GroupFlagsKt;
 import androidx.compose.runtime.internal.ComposableLambdaKt;
 import androidx.compose.ui.Modifier;
 import androidx.compose.ui.unit.Constraints;
@@ -21,726 +16,62 @@ import androidx.compose.ui.unit.Density;
 import androidx.compose.ui.unit.Dp;
 import androidx.compose.ui.unit.LayoutDirection;
 import androidx.exifinterface.media.ExifInterface;
-import androidx.media3.common.C;
 import androidx.media3.exoplayer.RendererCapabilities;
 import androidx.media3.extractor.text.ttml.TtmlNode;
-import androidx.profileinstaller.ProfileVerifier;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.google.firebase.remoteconfig.RemoteConfigConstants;
 import java.util.List;
-import kotlin.Deprecated;
-import kotlin.DeprecationLevel;
 import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function4;
 import kotlin.jvm.functions.Function5;
-/* compiled from: LazyStaggeredGridDsl.kt */
 @Metadata(d1 = {"\u0000 \u0001\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0010 \n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0011\n\u0002\b\u0003\u001a\u008c\u0001\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u00072\b\b\u0002\u0010\b\u001a\u00020\t2\b\b\u0002\u0010\n\u001a\u00020\u000b2\b\b\u0002\u0010\f\u001a\u00020\r2\b\b\u0002\u0010\u000e\u001a\u00020\u000f2\b\b\u0002\u0010\u0010\u001a\u00020\u00112\b\b\u0002\u0010\u0012\u001a\u00020\u000b2\n\b\u0002\u0010\u0013\u001a\u0004\u0018\u00010\u00142\u0017\u0010\u0015\u001a\u0013\u0012\u0004\u0012\u00020\u0017\u0012\u0004\u0012\u00020\u00010\u0016¢\u0006\u0002\b\u0018H\u0007¢\u0006\u0004\b\u0019\u0010\u001a\u001a\u0080\u0001\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u00072\b\b\u0002\u0010\b\u001a\u00020\t2\b\b\u0002\u0010\n\u001a\u00020\u000b2\b\b\u0002\u0010\f\u001a\u00020\r2\b\b\u0002\u0010\u000e\u001a\u00020\u000f2\b\b\u0002\u0010\u0010\u001a\u00020\u00112\b\b\u0002\u0010\u0012\u001a\u00020\u000b2\u0017\u0010\u0015\u001a\u0013\u0012\u0004\u0012\u00020\u0017\u0012\u0004\u0012\u00020\u00010\u0016¢\u0006\u0002\b\u0018H\u0007¢\u0006\u0004\b\u001b\u0010\u001c\u001a%\u0010\u001d\u001a\u00020\u001e2\u0006\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\b\u001a\u00020\tH\u0003¢\u0006\u0002\u0010\u001f\u001a\u008c\u0001\u0010 \u001a\u00020\u00012\u0006\u0010!\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u00072\b\b\u0002\u0010\b\u001a\u00020\t2\b\b\u0002\u0010\n\u001a\u00020\u000b2\b\b\u0002\u0010\"\u001a\u00020#2\b\b\u0002\u0010$\u001a\u00020\r2\b\b\u0002\u0010\u0010\u001a\u00020\u00112\b\b\u0002\u0010\u0012\u001a\u00020\u000b2\n\b\u0002\u0010\u0013\u001a\u0004\u0018\u00010\u00142\u0017\u0010\u0015\u001a\u0013\u0012\u0004\u0012\u00020\u0017\u0012\u0004\u0012\u00020\u00010\u0016¢\u0006\u0002\b\u0018H\u0007¢\u0006\u0004\b%\u0010&\u001a\u0080\u0001\u0010 \u001a\u00020\u00012\u0006\u0010!\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u00072\b\b\u0002\u0010\b\u001a\u00020\t2\b\b\u0002\u0010\n\u001a\u00020\u000b2\b\b\u0002\u0010\"\u001a\u00020#2\b\b\u0002\u0010$\u001a\u00020\r2\b\b\u0002\u0010\u0010\u001a\u00020\u00112\b\b\u0002\u0010\u0012\u001a\u00020\u000b2\u0017\u0010\u0015\u001a\u0013\u0012\u0004\u0012\u00020\u0017\u0012\u0004\u0012\u00020\u00010\u0016¢\u0006\u0002\b\u0018H\u0007¢\u0006\u0004\b'\u0010(\u001a%\u0010)\u001a\u00020\u001e2\u0006\u0010!\u001a\u00020\u00032\u0006\u0010\"\u001a\u00020#2\u0006\u0010\b\u001a\u00020\tH\u0003¢\u0006\u0002\u0010*\u001aÐ\u0001\u0010+\u001a\u00020\u0001\"\u0004\b\u0000\u0010,*\u00020\u00172\f\u0010+\u001a\b\u0012\u0004\u0012\u0002H,0-2%\b\n\u0010.\u001a\u001f\u0012\u0013\u0012\u0011H,¢\u0006\f\b/\u0012\b\b0\u0012\u0004\b\b(1\u0012\u0004\u0012\u000202\u0018\u00010\u00162%\b\u0006\u00103\u001a\u001f\u0012\u0013\u0012\u0011H,¢\u0006\f\b/\u0012\b\b0\u0012\u0004\b\b(1\u0012\u0006\u0012\u0004\u0018\u0001020\u00162%\b\n\u00104\u001a\u001f\u0012\u0013\u0012\u0011H,¢\u0006\f\b/\u0012\b\b0\u0012\u0004\b\b(1\u0012\u0004\u0012\u000205\u0018\u00010\u001623\b\u0004\u00106\u001a-\u0012\u0004\u0012\u000208\u0012\u0013\u0012\u0011H,¢\u0006\f\b/\u0012\b\b0\u0012\u0004\b\b(1\u0012\u0004\u0012\u00020\u000107¢\u0006\u0002\b9¢\u0006\u0002\b\u0018H\u0087\b¢\u0006\u0002\u0010:\u001a¤\u0002\u0010;\u001a\u00020\u0001\"\u0004\b\u0000\u0010,*\u00020\u00172\f\u0010+\u001a\b\u0012\u0004\u0012\u0002H,0-2:\b\n\u0010.\u001a4\u0012\u0013\u0012\u00110<¢\u0006\f\b/\u0012\b\b0\u0012\u0004\b\b(=\u0012\u0013\u0012\u0011H,¢\u0006\f\b/\u0012\b\b0\u0012\u0004\b\b(1\u0012\u0004\u0012\u000202\u0018\u0001072:\b\u0006\u00103\u001a4\u0012\u0013\u0012\u00110<¢\u0006\f\b/\u0012\b\b0\u0012\u0004\b\b(=\u0012\u0013\u0012\u0011H,¢\u0006\f\b/\u0012\b\b0\u0012\u0004\b\b(1\u0012\u0006\u0012\u0004\u0018\u000102072:\b\n\u00104\u001a4\u0012\u0013\u0012\u00110<¢\u0006\f\b/\u0012\b\b0\u0012\u0004\b\b(=\u0012\u0013\u0012\u0011H,¢\u0006\f\b/\u0012\b\b0\u0012\u0004\b\b(1\u0012\u0004\u0012\u000205\u0018\u0001072H\b\u0004\u00106\u001aB\u0012\u0004\u0012\u000208\u0012\u0013\u0012\u00110<¢\u0006\f\b/\u0012\b\b0\u0012\u0004\b\b(=\u0012\u0013\u0012\u0011H,¢\u0006\f\b/\u0012\b\b0\u0012\u0004\b\b(1\u0012\u0004\u0012\u00020\u00010>¢\u0006\u0002\b9¢\u0006\u0002\b\u0018H\u0087\b¢\u0006\u0002\u0010?\u001aÐ\u0001\u0010+\u001a\u00020\u0001\"\u0004\b\u0000\u0010,*\u00020\u00172\f\u0010+\u001a\b\u0012\u0004\u0012\u0002H,0@2%\b\n\u0010.\u001a\u001f\u0012\u0013\u0012\u0011H,¢\u0006\f\b/\u0012\b\b0\u0012\u0004\b\b(1\u0012\u0004\u0012\u000202\u0018\u00010\u00162%\b\u0006\u00103\u001a\u001f\u0012\u0013\u0012\u0011H,¢\u0006\f\b/\u0012\b\b0\u0012\u0004\b\b(1\u0012\u0006\u0012\u0004\u0018\u0001020\u00162%\b\n\u00104\u001a\u001f\u0012\u0013\u0012\u0011H,¢\u0006\f\b/\u0012\b\b0\u0012\u0004\b\b(1\u0012\u0004\u0012\u000205\u0018\u00010\u001623\b\u0004\u00106\u001a-\u0012\u0004\u0012\u000208\u0012\u0013\u0012\u0011H,¢\u0006\f\b/\u0012\b\b0\u0012\u0004\b\b(1\u0012\u0004\u0012\u00020\u000107¢\u0006\u0002\b9¢\u0006\u0002\b\u0018H\u0087\b¢\u0006\u0002\u0010A\u001a¤\u0002\u0010;\u001a\u00020\u0001\"\u0004\b\u0000\u0010,*\u00020\u00172\f\u0010+\u001a\b\u0012\u0004\u0012\u0002H,0@2:\b\n\u0010.\u001a4\u0012\u0013\u0012\u00110<¢\u0006\f\b/\u0012\b\b0\u0012\u0004\b\b(=\u0012\u0013\u0012\u0011H,¢\u0006\f\b/\u0012\b\b0\u0012\u0004\b\b(1\u0012\u0004\u0012\u000202\u0018\u0001072:\b\u0006\u00103\u001a4\u0012\u0013\u0012\u00110<¢\u0006\f\b/\u0012\b\b0\u0012\u0004\b\b(=\u0012\u0013\u0012\u0011H,¢\u0006\f\b/\u0012\b\b0\u0012\u0004\b\b(1\u0012\u0006\u0012\u0004\u0018\u000102072:\b\n\u00104\u001a4\u0012\u0013\u0012\u00110<¢\u0006\f\b/\u0012\b\b0\u0012\u0004\b\b(=\u0012\u0013\u0012\u0011H,¢\u0006\f\b/\u0012\b\b0\u0012\u0004\b\b(1\u0012\u0004\u0012\u000205\u0018\u0001072H\b\u0004\u00106\u001aB\u0012\u0004\u0012\u000208\u0012\u0013\u0012\u00110<¢\u0006\f\b/\u0012\b\b0\u0012\u0004\b\b(=\u0012\u0013\u0012\u0011H,¢\u0006\f\b/\u0012\b\b0\u0012\u0004\b\b(1\u0012\u0004\u0012\u00020\u00010>¢\u0006\u0002\b9¢\u0006\u0002\b\u0018H\u0087\b¢\u0006\u0002\u0010B¨\u0006C"}, d2 = {"LazyVerticalStaggeredGrid", "", "columns", "Landroidx/compose/foundation/lazy/staggeredgrid/StaggeredGridCells;", "modifier", "Landroidx/compose/ui/Modifier;", RemoteConfigConstants.ResponseFieldKey.STATE, "Landroidx/compose/foundation/lazy/staggeredgrid/LazyStaggeredGridState;", "contentPadding", "Landroidx/compose/foundation/layout/PaddingValues;", "reverseLayout", "", "verticalItemSpacing", "Landroidx/compose/ui/unit/Dp;", "horizontalArrangement", "Landroidx/compose/foundation/layout/Arrangement$Horizontal;", "flingBehavior", "Landroidx/compose/foundation/gestures/FlingBehavior;", "userScrollEnabled", "overscrollEffect", "Landroidx/compose/foundation/OverscrollEffect;", FirebaseAnalytics.Param.CONTENT, "Lkotlin/Function1;", "Landroidx/compose/foundation/lazy/staggeredgrid/LazyStaggeredGridScope;", "Lkotlin/ExtensionFunctionType;", "LazyVerticalStaggeredGrid-6qCrX9Q", "(Landroidx/compose/foundation/lazy/staggeredgrid/StaggeredGridCells;Landroidx/compose/ui/Modifier;Landroidx/compose/foundation/lazy/staggeredgrid/LazyStaggeredGridState;Landroidx/compose/foundation/layout/PaddingValues;ZFLandroidx/compose/foundation/layout/Arrangement$Horizontal;Landroidx/compose/foundation/gestures/FlingBehavior;ZLandroidx/compose/foundation/OverscrollEffect;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;III)V", "LazyVerticalStaggeredGrid-zadm560", "(Landroidx/compose/foundation/lazy/staggeredgrid/StaggeredGridCells;Landroidx/compose/ui/Modifier;Landroidx/compose/foundation/lazy/staggeredgrid/LazyStaggeredGridState;Landroidx/compose/foundation/layout/PaddingValues;ZFLandroidx/compose/foundation/layout/Arrangement$Horizontal;Landroidx/compose/foundation/gestures/FlingBehavior;ZLkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V", "rememberColumnSlots", "Landroidx/compose/foundation/lazy/staggeredgrid/LazyGridStaggeredGridSlotsProvider;", "(Landroidx/compose/foundation/lazy/staggeredgrid/StaggeredGridCells;Landroidx/compose/foundation/layout/Arrangement$Horizontal;Landroidx/compose/foundation/layout/PaddingValues;Landroidx/compose/runtime/Composer;I)Landroidx/compose/foundation/lazy/staggeredgrid/LazyGridStaggeredGridSlotsProvider;", "LazyHorizontalStaggeredGrid", "rows", "verticalArrangement", "Landroidx/compose/foundation/layout/Arrangement$Vertical;", "horizontalItemSpacing", "LazyHorizontalStaggeredGrid-121YqSk", "(Landroidx/compose/foundation/lazy/staggeredgrid/StaggeredGridCells;Landroidx/compose/ui/Modifier;Landroidx/compose/foundation/lazy/staggeredgrid/LazyStaggeredGridState;Landroidx/compose/foundation/layout/PaddingValues;ZLandroidx/compose/foundation/layout/Arrangement$Vertical;FLandroidx/compose/foundation/gestures/FlingBehavior;ZLandroidx/compose/foundation/OverscrollEffect;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;III)V", "LazyHorizontalStaggeredGrid-cJHQLPU", "(Landroidx/compose/foundation/lazy/staggeredgrid/StaggeredGridCells;Landroidx/compose/ui/Modifier;Landroidx/compose/foundation/lazy/staggeredgrid/LazyStaggeredGridState;Landroidx/compose/foundation/layout/PaddingValues;ZLandroidx/compose/foundation/layout/Arrangement$Vertical;FLandroidx/compose/foundation/gestures/FlingBehavior;ZLkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V", "rememberRowSlots", "(Landroidx/compose/foundation/lazy/staggeredgrid/StaggeredGridCells;Landroidx/compose/foundation/layout/Arrangement$Vertical;Landroidx/compose/foundation/layout/PaddingValues;Landroidx/compose/runtime/Composer;I)Landroidx/compose/foundation/lazy/staggeredgrid/LazyGridStaggeredGridSlotsProvider;", "items", ExifInterface.GPS_DIRECTION_TRUE, "", "key", "Lkotlin/ParameterName;", "name", "item", "", "contentType", TtmlNode.TAG_SPAN, "Landroidx/compose/foundation/lazy/staggeredgrid/StaggeredGridItemSpan;", "itemContent", "Lkotlin/Function2;", "Landroidx/compose/foundation/lazy/staggeredgrid/LazyStaggeredGridItemScope;", "Landroidx/compose/runtime/Composable;", "(Landroidx/compose/foundation/lazy/staggeredgrid/LazyStaggeredGridScope;Ljava/util/List;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function4;)V", "itemsIndexed", "", FirebaseAnalytics.Param.INDEX, "Lkotlin/Function3;", "(Landroidx/compose/foundation/lazy/staggeredgrid/LazyStaggeredGridScope;Ljava/util/List;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function5;)V", "", "(Landroidx/compose/foundation/lazy/staggeredgrid/LazyStaggeredGridScope;[Ljava/lang/Object;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function4;)V", "(Landroidx/compose/foundation/lazy/staggeredgrid/LazyStaggeredGridScope;[Ljava/lang/Object;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function5;)V", "foundation"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class LazyStaggeredGridDslKt {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit LazyHorizontalStaggeredGrid_121YqSk$lambda$0(StaggeredGridCells staggeredGridCells, Modifier modifier, LazyStaggeredGridState lazyStaggeredGridState, PaddingValues paddingValues, boolean z, Arrangement.Vertical vertical, float f, FlingBehavior flingBehavior, boolean z2, OverscrollEffect overscrollEffect, Function1 function1, int i, int i2, int i3, Composer composer, int i4) {
+    static final Unit LazyHorizontalStaggeredGrid_121YqSk$lambda$0(StaggeredGridCells staggeredGridCells, Modifier modifier, LazyStaggeredGridState lazyStaggeredGridState, PaddingValues paddingValues, boolean z, Arrangement.Vertical vertical, float f, FlingBehavior flingBehavior, boolean z2, OverscrollEffect overscrollEffect, Function1 function1, int i, int i2, int i3, Composer composer, int i4) {
         m1279LazyHorizontalStaggeredGrid121YqSk(staggeredGridCells, modifier, lazyStaggeredGridState, paddingValues, z, vertical, f, flingBehavior, z2, overscrollEffect, function1, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), RecomposeScopeImplKt.updateChangedFlags(i2), i3);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit LazyHorizontalStaggeredGrid_cJHQLPU$lambda$0(StaggeredGridCells staggeredGridCells, Modifier modifier, LazyStaggeredGridState lazyStaggeredGridState, PaddingValues paddingValues, boolean z, Arrangement.Vertical vertical, float f, FlingBehavior flingBehavior, boolean z2, Function1 function1, int i, int i2, Composer composer, int i3) {
+    static final Unit LazyHorizontalStaggeredGrid_cJHQLPU$lambda$0(StaggeredGridCells staggeredGridCells, Modifier modifier, LazyStaggeredGridState lazyStaggeredGridState, PaddingValues paddingValues, boolean z, Arrangement.Vertical vertical, float f, FlingBehavior flingBehavior, boolean z2, Function1 function1, int i, int i2, Composer composer, int i3) {
         m1280LazyHorizontalStaggeredGridcJHQLPU(staggeredGridCells, modifier, lazyStaggeredGridState, paddingValues, z, vertical, f, flingBehavior, z2, function1, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), i2);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit LazyVerticalStaggeredGrid_6qCrX9Q$lambda$0(StaggeredGridCells staggeredGridCells, Modifier modifier, LazyStaggeredGridState lazyStaggeredGridState, PaddingValues paddingValues, boolean z, float f, Arrangement.Horizontal horizontal, FlingBehavior flingBehavior, boolean z2, OverscrollEffect overscrollEffect, Function1 function1, int i, int i2, int i3, Composer composer, int i4) {
+    static final Unit LazyVerticalStaggeredGrid_6qCrX9Q$lambda$0(StaggeredGridCells staggeredGridCells, Modifier modifier, LazyStaggeredGridState lazyStaggeredGridState, PaddingValues paddingValues, boolean z, float f, Arrangement.Horizontal horizontal, FlingBehavior flingBehavior, boolean z2, OverscrollEffect overscrollEffect, Function1 function1, int i, int i2, int i3, Composer composer, int i4) {
         m1281LazyVerticalStaggeredGrid6qCrX9Q(staggeredGridCells, modifier, lazyStaggeredGridState, paddingValues, z, f, horizontal, flingBehavior, z2, overscrollEffect, function1, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), RecomposeScopeImplKt.updateChangedFlags(i2), i3);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit LazyVerticalStaggeredGrid_zadm560$lambda$0(StaggeredGridCells staggeredGridCells, Modifier modifier, LazyStaggeredGridState lazyStaggeredGridState, PaddingValues paddingValues, boolean z, float f, Arrangement.Horizontal horizontal, FlingBehavior flingBehavior, boolean z2, Function1 function1, int i, int i2, Composer composer, int i3) {
+    static final Unit LazyVerticalStaggeredGrid_zadm560$lambda$0(StaggeredGridCells staggeredGridCells, Modifier modifier, LazyStaggeredGridState lazyStaggeredGridState, PaddingValues paddingValues, boolean z, float f, Arrangement.Horizontal horizontal, FlingBehavior flingBehavior, boolean z2, Function1 function1, int i, int i2, Composer composer, int i3) {
         m1282LazyVerticalStaggeredGridzadm560(staggeredGridCells, modifier, lazyStaggeredGridState, paddingValues, z, f, horizontal, flingBehavior, z2, function1, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), i2);
         return Unit.INSTANCE;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:106:0x012c  */
-    /* JADX WARN: Removed duplicated region for block: B:109:0x0134  */
-    /* JADX WARN: Removed duplicated region for block: B:114:0x0144  */
-    /* JADX WARN: Removed duplicated region for block: B:117:0x0155  */
-    /* JADX WARN: Removed duplicated region for block: B:124:0x0167  */
-    /* JADX WARN: Removed duplicated region for block: B:177:0x028f  */
-    /* JADX WARN: Removed duplicated region for block: B:180:0x02a8  */
-    /* JADX WARN: Removed duplicated region for block: B:182:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x0044  */
-    /* JADX WARN: Removed duplicated region for block: B:31:0x0059  */
-    /* JADX WARN: Removed duplicated region for block: B:34:0x005f  */
-    /* JADX WARN: Removed duplicated region for block: B:35:0x0062  */
-    /* JADX WARN: Removed duplicated region for block: B:45:0x007b  */
-    /* JADX WARN: Removed duplicated region for block: B:46:0x007e  */
-    /* JADX WARN: Removed duplicated region for block: B:56:0x0099  */
-    /* JADX WARN: Removed duplicated region for block: B:57:0x009e  */
-    /* JADX WARN: Removed duplicated region for block: B:66:0x00b7  */
-    /* JADX WARN: Removed duplicated region for block: B:67:0x00bc  */
-    /* JADX WARN: Removed duplicated region for block: B:76:0x00d5  */
-    /* JADX WARN: Removed duplicated region for block: B:84:0x00eb  */
-    /* JADX WARN: Removed duplicated region for block: B:87:0x00f3  */
-    /* JADX WARN: Removed duplicated region for block: B:88:0x00f6  */
-    /* JADX WARN: Removed duplicated region for block: B:98:0x0116  */
-    /* renamed from: LazyVerticalStaggeredGrid-6qCrX9Q  reason: not valid java name */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final void m1281LazyVerticalStaggeredGrid6qCrX9Q(final StaggeredGridCells staggeredGridCells, Modifier modifier, LazyStaggeredGridState lazyStaggeredGridState, PaddingValues paddingValues, boolean z, float f, Arrangement.Horizontal horizontal, FlingBehavior flingBehavior, boolean z2, OverscrollEffect overscrollEffect, final Function1<? super LazyStaggeredGridScope, Unit> function1, Composer composer, final int i, final int i2, final int i3) {
-        int i4;
-        Object obj;
-        Object obj2;
-        int i5;
-        Object obj3;
-        int i6;
-        boolean z3;
-        int i7;
-        int i8;
-        int i9;
-        int i10;
-        int i11;
-        Composer composer2;
-        final float f2;
-        final boolean z4;
-        final Modifier modifier2;
-        final LazyStaggeredGridState lazyStaggeredGridState2;
-        final PaddingValues paddingValues2;
-        final boolean z5;
-        final Arrangement.Horizontal horizontal2;
-        final FlingBehavior flingBehavior2;
-        final OverscrollEffect overscrollEffect2;
-        ScopeUpdateScope endRestartGroup;
-        LazyStaggeredGridState lazyStaggeredGridState3;
-        PaddingValues m1043PaddingValues0680j_4;
-        Arrangement.HorizontalOrVertical m742spacedBy0680j_4;
-        FlingBehavior flingBehavior3;
-        OverscrollEffect overscrollEffect3;
-        Modifier modifier3;
-        LazyStaggeredGridState lazyStaggeredGridState4;
-        float f3;
-        FlingBehavior flingBehavior4;
-        boolean z6;
-        boolean z7;
-        int i12;
-        int i13;
-        int i14;
-        Composer startRestartGroup = composer.startRestartGroup(-578931208);
-        ComposerKt.sourceInformation(startRestartGroup, "C(LazyVerticalStaggeredGrid)N(columns,modifier,state,contentPadding,reverseLayout,verticalItemSpacing:c#ui.unit.Dp,horizontalArrangement,flingBehavior,userScrollEnabled,overscrollEffect,content)93@4432L67,82@3985L548:LazyStaggeredGridDsl.kt#fzvcnm");
-        if ((i & 6) == 0) {
-            i4 = (startRestartGroup.changed(staggeredGridCells) ? 4 : 2) | i;
-        } else {
-            i4 = i;
-        }
-        int i15 = i3 & 2;
-        if (i15 != 0) {
-            i4 |= 48;
-        } else if ((i & 48) == 0) {
-            obj = modifier;
-            i4 |= startRestartGroup.changed(obj) ? 32 : 16;
-            if ((i & RendererCapabilities.DECODER_SUPPORT_MASK) != 0) {
-                if ((i3 & 4) == 0) {
-                    obj2 = lazyStaggeredGridState;
-                    if (startRestartGroup.changed(obj2)) {
-                        i14 = 256;
-                        i4 |= i14;
-                    }
-                } else {
-                    obj2 = lazyStaggeredGridState;
-                }
-                i14 = 128;
-                i4 |= i14;
-            } else {
-                obj2 = lazyStaggeredGridState;
-            }
-            i5 = i3 & 8;
-            if (i5 == 0) {
-                i4 |= 3072;
-            } else if ((i & 3072) == 0) {
-                obj3 = paddingValues;
-                i4 |= startRestartGroup.changed(obj3) ? 2048 : 1024;
-                i6 = i3 & 16;
-                if (i6 != 0) {
-                    i4 |= 24576;
-                } else if ((i & 24576) == 0) {
-                    z3 = z;
-                    i4 |= startRestartGroup.changed(z3) ? 16384 : 8192;
-                    i7 = i3 & 32;
-                    if (i7 == 0) {
-                        i4 |= ProfileVerifier.CompilationStatus.RESULT_CODE_ERROR_CANT_WRITE_PROFILE_VERIFICATION_RESULT_CACHE_FILE;
-                    } else if ((i & ProfileVerifier.CompilationStatus.RESULT_CODE_ERROR_CANT_WRITE_PROFILE_VERIFICATION_RESULT_CACHE_FILE) == 0) {
-                        i4 |= startRestartGroup.changed(f) ? 131072 : 65536;
-                    }
-                    i8 = i3 & 64;
-                    if (i8 == 0) {
-                        i4 |= 1572864;
-                    } else if ((i & 1572864) == 0) {
-                        i4 |= startRestartGroup.changed(horizontal) ? 1048576 : 524288;
-                    }
-                    if ((i & 12582912) == 0) {
-                        if ((i3 & 128) == 0 && startRestartGroup.changed(flingBehavior)) {
-                            i13 = 8388608;
-                            i4 |= i13;
-                        }
-                        i13 = 4194304;
-                        i4 |= i13;
-                    }
-                    i9 = i3 & 256;
-                    if (i9 == 0) {
-                        i4 |= 100663296;
-                    } else if ((i & 100663296) == 0) {
-                        i10 = i9;
-                        i4 |= startRestartGroup.changed(z2) ? 67108864 : GroupFlagsKt.HasAuxSlotFlag;
-                        if ((i & 805306368) == 0) {
-                            if ((i3 & 512) == 0 && startRestartGroup.changed(overscrollEffect)) {
-                                i12 = 536870912;
-                                i4 |= i12;
-                            }
-                            i12 = 268435456;
-                            i4 |= i12;
-                        }
-                        if ((i2 & 6) == 0) {
-                            i11 = i2 | (startRestartGroup.changedInstance(function1) ? 4 : 2);
-                        } else {
-                            i11 = i2;
-                        }
-                        if (startRestartGroup.shouldExecute((i4 & 306783379) == 306783378 || (i11 & 3) != 2, i4 & 1)) {
-                            startRestartGroup.startDefaults();
-                            ComposerKt.sourceInformation(startRestartGroup, "72@3506L32,77@3803L15,79@3901L26");
-                            if ((i & 1) != 0 && !startRestartGroup.getDefaultsInvalid()) {
-                                startRestartGroup.skipToGroupEnd();
-                                if ((i3 & 4) != 0) {
-                                    i4 &= -897;
-                                }
-                                if ((i3 & 128) != 0) {
-                                    i4 &= -29360129;
-                                }
-                                if ((i3 & 512) != 0) {
-                                    i4 &= -1879048193;
-                                }
-                                f3 = f;
-                                flingBehavior4 = flingBehavior;
-                                z6 = z2;
-                                overscrollEffect3 = overscrollEffect;
-                                modifier3 = obj;
-                                lazyStaggeredGridState4 = obj2;
-                                m1043PaddingValues0680j_4 = obj3;
-                                z7 = z3;
-                                m742spacedBy0680j_4 = horizontal;
-                            } else {
-                                Modifier.Companion companion = i15 != 0 ? Modifier.Companion : obj;
-                                if ((i3 & 4) != 0) {
-                                    lazyStaggeredGridState3 = LazyStaggeredGridStateKt.rememberLazyStaggeredGridState(0, 0, startRestartGroup, 0, 3);
-                                    i4 &= -897;
-                                } else {
-                                    lazyStaggeredGridState3 = obj2;
-                                }
-                                m1043PaddingValues0680j_4 = i5 != 0 ? PaddingKt.m1043PaddingValues0680j_4(Dp.m8160constructorimpl(0.0f)) : obj3;
-                                if (i6 != 0) {
-                                    z3 = false;
-                                }
-                                float m8160constructorimpl = i7 != 0 ? Dp.m8160constructorimpl(0.0f) : f;
-                                m742spacedBy0680j_4 = i8 != 0 ? Arrangement.INSTANCE.m742spacedBy0680j_4(Dp.m8160constructorimpl(0.0f)) : horizontal;
-                                if ((i3 & 128) != 0) {
-                                    flingBehavior3 = ScrollableDefaults.INSTANCE.flingBehavior(startRestartGroup, 6);
-                                    i4 &= -29360129;
-                                } else {
-                                    flingBehavior3 = flingBehavior;
-                                }
-                                boolean z8 = i10 == 0 ? z2 : true;
-                                if ((i3 & 512) != 0) {
-                                    i4 &= -1879048193;
-                                    modifier3 = companion;
-                                    overscrollEffect3 = OverscrollKt.rememberOverscrollEffect(startRestartGroup, 0);
-                                } else {
-                                    overscrollEffect3 = overscrollEffect;
-                                    modifier3 = companion;
-                                }
-                                lazyStaggeredGridState4 = lazyStaggeredGridState3;
-                                f3 = m8160constructorimpl;
-                                flingBehavior4 = flingBehavior3;
-                                z6 = z8;
-                                z7 = z3;
-                            }
-                            startRestartGroup.endDefaults();
-                            if (ComposerKt.isTraceInProgress()) {
-                                ComposerKt.traceEventStart(-578931208, i4, i11, "androidx.compose.foundation.lazy.staggeredgrid.LazyVerticalStaggeredGrid (LazyStaggeredGridDsl.kt:81)");
-                            }
-                            int i16 = i4 >> 3;
-                            int i17 = i4 << 3;
-                            composer2 = startRestartGroup;
-                            PaddingValues paddingValues3 = m1043PaddingValues0680j_4;
-                            LazyStaggeredGridKt.m1286LazyStaggeredGridw41Enmo(lazyStaggeredGridState4, Orientation.Vertical, rememberColumnSlots(staggeredGridCells, m742spacedBy0680j_4, m1043PaddingValues0680j_4, startRestartGroup, (i4 & 14) | ((i4 >> 15) & 112) | (i16 & 896)), modifier3, paddingValues3, z7, flingBehavior4, z6, overscrollEffect3, f3, m742spacedBy0680j_4.mo748getSpacingD9Ej5fM(), function1, composer2, ((i4 >> 6) & 14) | 48 | ((i4 << 6) & 7168) | (57344 & i17) | (i17 & 458752) | (3670016 & i16) | (29360128 & i16) | (i16 & 234881024) | ((i4 << 12) & C.ENCODING_PCM_DOUBLE), (i11 << 3) & 112, 0);
-                            if (ComposerKt.isTraceInProgress()) {
-                                ComposerKt.traceEventEnd();
-                            }
-                            horizontal2 = m742spacedBy0680j_4;
-                            lazyStaggeredGridState2 = lazyStaggeredGridState4;
-                            modifier2 = modifier3;
-                            paddingValues2 = paddingValues3;
-                            z5 = z7;
-                            flingBehavior2 = flingBehavior4;
-                            z4 = z6;
-                            overscrollEffect2 = overscrollEffect3;
-                            f2 = f3;
-                        } else {
-                            composer2 = startRestartGroup;
-                            composer2.skipToGroupEnd();
-                            f2 = f;
-                            z4 = z2;
-                            modifier2 = obj;
-                            lazyStaggeredGridState2 = obj2;
-                            paddingValues2 = obj3;
-                            z5 = z3;
-                            horizontal2 = horizontal;
-                            flingBehavior2 = flingBehavior;
-                            overscrollEffect2 = overscrollEffect;
-                        }
-                        endRestartGroup = composer2.endRestartGroup();
-                        if (endRestartGroup != null) {
-                            endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridDslKt$$ExternalSyntheticLambda0
-                                @Override // kotlin.jvm.functions.Function2
-                                public final Object invoke(Object obj4, Object obj5) {
-                                    return LazyStaggeredGridDslKt.LazyVerticalStaggeredGrid_6qCrX9Q$lambda$0(StaggeredGridCells.this, modifier2, lazyStaggeredGridState2, paddingValues2, z5, f2, horizontal2, flingBehavior2, z4, overscrollEffect2, function1, i, i2, i3, (Composer) obj4, ((Integer) obj5).intValue());
-                                }
-                            });
-                            return;
-                        }
-                        return;
-                    }
-                    i10 = i9;
-                    if ((i & 805306368) == 0) {
-                    }
-                    if ((i2 & 6) == 0) {
-                    }
-                    if (startRestartGroup.shouldExecute((i4 & 306783379) == 306783378 || (i11 & 3) != 2, i4 & 1)) {
-                    }
-                    endRestartGroup = composer2.endRestartGroup();
-                    if (endRestartGroup != null) {
-                    }
-                }
-                z3 = z;
-                i7 = i3 & 32;
-                if (i7 == 0) {
-                }
-                i8 = i3 & 64;
-                if (i8 == 0) {
-                }
-                if ((i & 12582912) == 0) {
-                }
-                i9 = i3 & 256;
-                if (i9 == 0) {
-                }
-                i10 = i9;
-                if ((i & 805306368) == 0) {
-                }
-                if ((i2 & 6) == 0) {
-                }
-                if (startRestartGroup.shouldExecute((i4 & 306783379) == 306783378 || (i11 & 3) != 2, i4 & 1)) {
-                }
-                endRestartGroup = composer2.endRestartGroup();
-                if (endRestartGroup != null) {
-                }
-            }
-            obj3 = paddingValues;
-            i6 = i3 & 16;
-            if (i6 != 0) {
-            }
-            z3 = z;
-            i7 = i3 & 32;
-            if (i7 == 0) {
-            }
-            i8 = i3 & 64;
-            if (i8 == 0) {
-            }
-            if ((i & 12582912) == 0) {
-            }
-            i9 = i3 & 256;
-            if (i9 == 0) {
-            }
-            i10 = i9;
-            if ((i & 805306368) == 0) {
-            }
-            if ((i2 & 6) == 0) {
-            }
-            if (startRestartGroup.shouldExecute((i4 & 306783379) == 306783378 || (i11 & 3) != 2, i4 & 1)) {
-            }
-            endRestartGroup = composer2.endRestartGroup();
-            if (endRestartGroup != null) {
-            }
-        }
-        obj = modifier;
-        if ((i & RendererCapabilities.DECODER_SUPPORT_MASK) != 0) {
-        }
-        i5 = i3 & 8;
-        if (i5 == 0) {
-        }
-        obj3 = paddingValues;
-        i6 = i3 & 16;
-        if (i6 != 0) {
-        }
-        z3 = z;
-        i7 = i3 & 32;
-        if (i7 == 0) {
-        }
-        i8 = i3 & 64;
-        if (i8 == 0) {
-        }
-        if ((i & 12582912) == 0) {
-        }
-        i9 = i3 & 256;
-        if (i9 == 0) {
-        }
-        i10 = i9;
-        if ((i & 805306368) == 0) {
-        }
-        if ((i2 & 6) == 0) {
-        }
-        if (startRestartGroup.shouldExecute((i4 & 306783379) == 306783378 || (i11 & 3) != 2, i4 & 1)) {
-        }
-        endRestartGroup = composer2.endRestartGroup();
-        if (endRestartGroup != null) {
-        }
+    public static final void m1281LazyVerticalStaggeredGrid6qCrX9Q(final androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells r31, androidx.compose.ui.Modifier r32, androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridState r33, androidx.compose.foundation.layout.PaddingValues r34, boolean r35, float r36, androidx.compose.foundation.layout.Arrangement.Horizontal r37, androidx.compose.foundation.gestures.FlingBehavior r38, boolean r39, androidx.compose.foundation.OverscrollEffect r40, final kotlin.jvm.functions.Function1<? super androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridScope, kotlin.Unit> r41, androidx.compose.runtime.Composer r42, final int r43, final int r44, final int r45) {
+        /*
+            Method dump skipped, instructions count: 693
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridDslKt.m1281LazyVerticalStaggeredGrid6qCrX9Q(androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells, androidx.compose.ui.Modifier, androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridState, androidx.compose.foundation.layout.PaddingValues, boolean, float, androidx.compose.foundation.layout.Arrangement$Horizontal, androidx.compose.foundation.gestures.FlingBehavior, boolean, androidx.compose.foundation.OverscrollEffect, kotlin.jvm.functions.Function1, androidx.compose.runtime.Composer, int, int, int):void");
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:106:0x0132  */
-    /* JADX WARN: Removed duplicated region for block: B:107:0x0135  */
-    /* JADX WARN: Removed duplicated region for block: B:110:0x013e  */
-    /* JADX WARN: Removed duplicated region for block: B:154:0x0225  */
-    /* JADX WARN: Removed duplicated region for block: B:157:0x023c  */
-    /* JADX WARN: Removed duplicated region for block: B:159:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x0044  */
-    /* JADX WARN: Removed duplicated region for block: B:31:0x0059  */
-    /* JADX WARN: Removed duplicated region for block: B:34:0x005f  */
-    /* JADX WARN: Removed duplicated region for block: B:35:0x0062  */
-    /* JADX WARN: Removed duplicated region for block: B:45:0x007b  */
-    /* JADX WARN: Removed duplicated region for block: B:46:0x007e  */
-    /* JADX WARN: Removed duplicated region for block: B:56:0x0099  */
-    /* JADX WARN: Removed duplicated region for block: B:57:0x009b  */
-    /* JADX WARN: Removed duplicated region for block: B:67:0x00b5  */
-    /* JADX WARN: Removed duplicated region for block: B:68:0x00ba  */
-    /* JADX WARN: Removed duplicated region for block: B:77:0x00d3  */
-    /* JADX WARN: Removed duplicated region for block: B:85:0x00e9  */
-    /* JADX WARN: Removed duplicated region for block: B:88:0x00f1  */
-    /* JADX WARN: Removed duplicated region for block: B:89:0x00f4  */
-    /* JADX WARN: Removed duplicated region for block: B:99:0x0116  */
-    @Deprecated(level = DeprecationLevel.HIDDEN, message = "Use the non deprecated overload")
-    /* renamed from: LazyVerticalStaggeredGrid-zadm560  reason: not valid java name */
+    @kotlin.Deprecated(level = kotlin.DeprecationLevel.HIDDEN, message = "Use the non deprecated overload")
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final /* synthetic */ void m1282LazyVerticalStaggeredGridzadm560(final StaggeredGridCells staggeredGridCells, Modifier modifier, LazyStaggeredGridState lazyStaggeredGridState, PaddingValues paddingValues, boolean z, float f, Arrangement.Horizontal horizontal, FlingBehavior flingBehavior, boolean z2, final Function1 function1, Composer composer, final int i, final int i2) {
-        int i3;
-        LazyStaggeredGridState lazyStaggeredGridState2;
-        int i4;
-        Object obj;
-        int i5;
-        boolean z3;
-        int i6;
-        float f2;
-        int i7;
-        int i8;
-        int i9;
-        Composer composer2;
-        final Modifier modifier2;
-        final FlingBehavior flingBehavior2;
-        final LazyStaggeredGridState lazyStaggeredGridState3;
-        final PaddingValues paddingValues2;
-        final boolean z4;
-        final float f3;
-        final Arrangement.Horizontal horizontal2;
-        final boolean z5;
-        ScopeUpdateScope endRestartGroup;
-        FlingBehavior flingBehavior3;
-        boolean z6;
-        Modifier modifier3;
-        LazyStaggeredGridState lazyStaggeredGridState4;
-        PaddingValues paddingValues3;
-        float f4;
-        Arrangement.Horizontal horizontal3;
-        boolean z7;
-        FlingBehavior flingBehavior4;
-        int i10;
-        int i11;
-        int i12;
-        Composer startRestartGroup = composer.startRestartGroup(1695323794);
-        ComposerKt.sourceInformation(startRestartGroup, "C(LazyVerticalStaggeredGrid)N(columns,modifier,state,contentPadding,reverseLayout,verticalItemSpacing:c#ui.unit.Dp,horizontalArrangement,flingBehavior,userScrollEnabled,content)122@5578L26,112@5173L465:LazyStaggeredGridDsl.kt#fzvcnm");
-        if ((i & 6) == 0) {
-            i3 = (startRestartGroup.changed(staggeredGridCells) ? 4 : 2) | i;
-        } else {
-            i3 = i;
-        }
-        int i13 = i2 & 2;
-        if (i13 != 0) {
-            i3 |= 48;
-        } else if ((i & 48) == 0) {
-            i3 |= startRestartGroup.changed(modifier) ? 32 : 16;
-            if ((i & RendererCapabilities.DECODER_SUPPORT_MASK) != 0) {
-                if ((i2 & 4) == 0) {
-                    lazyStaggeredGridState2 = lazyStaggeredGridState;
-                    if (startRestartGroup.changed(lazyStaggeredGridState2)) {
-                        i12 = 256;
-                        i3 |= i12;
-                    }
-                } else {
-                    lazyStaggeredGridState2 = lazyStaggeredGridState;
-                }
-                i12 = 128;
-                i3 |= i12;
-            } else {
-                lazyStaggeredGridState2 = lazyStaggeredGridState;
-            }
-            i4 = i2 & 8;
-            if (i4 == 0) {
-                i3 |= 3072;
-            } else if ((i & 3072) == 0) {
-                obj = paddingValues;
-                i3 |= startRestartGroup.changed(obj) ? 2048 : 1024;
-                i5 = i2 & 16;
-                if (i5 != 0) {
-                    i3 |= 24576;
-                } else if ((i & 24576) == 0) {
-                    z3 = z;
-                    i3 |= startRestartGroup.changed(z3) ? 16384 : 8192;
-                    i6 = i2 & 32;
-                    if (i6 == 0) {
-                        i3 |= ProfileVerifier.CompilationStatus.RESULT_CODE_ERROR_CANT_WRITE_PROFILE_VERIFICATION_RESULT_CACHE_FILE;
-                    } else if ((196608 & i) == 0) {
-                        f2 = f;
-                        i3 |= startRestartGroup.changed(f2) ? 131072 : 65536;
-                        i7 = i2 & 64;
-                        if (i7 != 0) {
-                            i3 |= 1572864;
-                        } else if ((i & 1572864) == 0) {
-                            i3 |= startRestartGroup.changed(horizontal) ? 1048576 : 524288;
-                        }
-                        if ((i & 12582912) == 0) {
-                            if ((i2 & 128) == 0 && startRestartGroup.changed(flingBehavior)) {
-                                i11 = 8388608;
-                                i3 |= i11;
-                            }
-                            i11 = 4194304;
-                            i3 |= i11;
-                        }
-                        i8 = i2 & 256;
-                        if (i8 != 0) {
-                            i3 |= 100663296;
-                        } else if ((i & 100663296) == 0) {
-                            i9 = i8;
-                            i3 |= startRestartGroup.changed(z2) ? 67108864 : GroupFlagsKt.HasAuxSlotFlag;
-                            if ((i & 805306368) == 0) {
-                                i3 |= startRestartGroup.changedInstance(function1) ? 536870912 : 268435456;
-                            }
-                            if (!startRestartGroup.shouldExecute((i3 & 306783379) == 306783378, i3 & 1)) {
-                                startRestartGroup.startDefaults();
-                                ComposerKt.sourceInformation(startRestartGroup, "103@4764L32,108@5061L15");
-                                if ((i & 1) != 0 && !startRestartGroup.getDefaultsInvalid()) {
-                                    startRestartGroup.skipToGroupEnd();
-                                    if ((i2 & 4) != 0) {
-                                        i3 &= -897;
-                                    }
-                                    if ((i2 & 128) != 0) {
-                                        i3 &= -29360129;
-                                    }
-                                    horizontal3 = horizontal;
-                                    flingBehavior4 = flingBehavior;
-                                    z6 = z2;
-                                    lazyStaggeredGridState4 = lazyStaggeredGridState2;
-                                    paddingValues3 = obj;
-                                    z7 = z3;
-                                    f4 = f2;
-                                    i10 = 1695323794;
-                                    modifier3 = modifier;
-                                } else {
-                                    Modifier.Companion companion = i13 != 0 ? Modifier.Companion : modifier;
-                                    if ((i2 & 4) != 0) {
-                                        lazyStaggeredGridState2 = LazyStaggeredGridStateKt.rememberLazyStaggeredGridState(0, 0, startRestartGroup, 0, 3);
-                                        i3 &= -897;
-                                    }
-                                    PaddingValues m1043PaddingValues0680j_4 = i4 != 0 ? PaddingKt.m1043PaddingValues0680j_4(Dp.m8160constructorimpl(0.0f)) : obj;
-                                    if (i5 != 0) {
-                                        z3 = false;
-                                    }
-                                    float m8160constructorimpl = i6 != 0 ? Dp.m8160constructorimpl(0.0f) : f2;
-                                    Arrangement.HorizontalOrVertical m742spacedBy0680j_4 = i7 != 0 ? Arrangement.INSTANCE.m742spacedBy0680j_4(Dp.m8160constructorimpl(0.0f)) : horizontal;
-                                    if ((i2 & 128) != 0) {
-                                        flingBehavior3 = ScrollableDefaults.INSTANCE.flingBehavior(startRestartGroup, 6);
-                                        i3 &= -29360129;
-                                    } else {
-                                        flingBehavior3 = flingBehavior;
-                                    }
-                                    if (i9 != 0) {
-                                        modifier3 = companion;
-                                        lazyStaggeredGridState4 = lazyStaggeredGridState2;
-                                        paddingValues3 = m1043PaddingValues0680j_4;
-                                        horizontal3 = m742spacedBy0680j_4;
-                                        z7 = z3;
-                                        flingBehavior4 = flingBehavior3;
-                                        z6 = true;
-                                        i10 = 1695323794;
-                                        f4 = m8160constructorimpl;
-                                    } else {
-                                        z6 = z2;
-                                        modifier3 = companion;
-                                        lazyStaggeredGridState4 = lazyStaggeredGridState2;
-                                        paddingValues3 = m1043PaddingValues0680j_4;
-                                        f4 = m8160constructorimpl;
-                                        horizontal3 = m742spacedBy0680j_4;
-                                        z7 = z3;
-                                        flingBehavior4 = flingBehavior3;
-                                        i10 = 1695323794;
-                                    }
-                                }
-                                startRestartGroup.endDefaults();
-                                if (ComposerKt.isTraceInProgress()) {
-                                    ComposerKt.traceEventStart(i10, i3, -1, "androidx.compose.foundation.lazy.staggeredgrid.LazyVerticalStaggeredGrid (LazyStaggeredGridDsl.kt:111)");
-                                }
-                                composer2 = startRestartGroup;
-                                m1281LazyVerticalStaggeredGrid6qCrX9Q(staggeredGridCells, modifier3, lazyStaggeredGridState4, paddingValues3, z7, f4, horizontal3, flingBehavior4, z6, OverscrollKt.rememberOverscrollEffect(startRestartGroup, 0), function1, composer2, i3 & 268435454, (i3 >> 27) & 14, 0);
-                                if (ComposerKt.isTraceInProgress()) {
-                                    ComposerKt.traceEventEnd();
-                                }
-                                modifier2 = modifier3;
-                                lazyStaggeredGridState3 = lazyStaggeredGridState4;
-                                paddingValues2 = paddingValues3;
-                                z4 = z7;
-                                f3 = f4;
-                                horizontal2 = horizontal3;
-                                flingBehavior2 = flingBehavior4;
-                                z5 = z6;
-                            } else {
-                                composer2 = startRestartGroup;
-                                composer2.skipToGroupEnd();
-                                modifier2 = modifier;
-                                flingBehavior2 = flingBehavior;
-                                lazyStaggeredGridState3 = lazyStaggeredGridState2;
-                                paddingValues2 = obj;
-                                z4 = z3;
-                                f3 = f2;
-                                horizontal2 = horizontal;
-                                z5 = z2;
-                            }
-                            endRestartGroup = composer2.endRestartGroup();
-                            if (endRestartGroup == null) {
-                                endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridDslKt$$ExternalSyntheticLambda5
-                                    @Override // kotlin.jvm.functions.Function2
-                                    public final Object invoke(Object obj2, Object obj3) {
-                                        return LazyStaggeredGridDslKt.LazyVerticalStaggeredGrid_zadm560$lambda$0(StaggeredGridCells.this, modifier2, lazyStaggeredGridState3, paddingValues2, z4, f3, horizontal2, flingBehavior2, z5, function1, i, i2, (Composer) obj2, ((Integer) obj3).intValue());
-                                    }
-                                });
-                                return;
-                            }
-                            return;
-                        }
-                        i9 = i8;
-                        if ((i & 805306368) == 0) {
-                        }
-                        if (!startRestartGroup.shouldExecute((i3 & 306783379) == 306783378, i3 & 1)) {
-                        }
-                        endRestartGroup = composer2.endRestartGroup();
-                        if (endRestartGroup == null) {
-                        }
-                    }
-                    f2 = f;
-                    i7 = i2 & 64;
-                    if (i7 != 0) {
-                    }
-                    if ((i & 12582912) == 0) {
-                    }
-                    i8 = i2 & 256;
-                    if (i8 != 0) {
-                    }
-                    i9 = i8;
-                    if ((i & 805306368) == 0) {
-                    }
-                    if (!startRestartGroup.shouldExecute((i3 & 306783379) == 306783378, i3 & 1)) {
-                    }
-                    endRestartGroup = composer2.endRestartGroup();
-                    if (endRestartGroup == null) {
-                    }
-                }
-                z3 = z;
-                i6 = i2 & 32;
-                if (i6 == 0) {
-                }
-                f2 = f;
-                i7 = i2 & 64;
-                if (i7 != 0) {
-                }
-                if ((i & 12582912) == 0) {
-                }
-                i8 = i2 & 256;
-                if (i8 != 0) {
-                }
-                i9 = i8;
-                if ((i & 805306368) == 0) {
-                }
-                if (!startRestartGroup.shouldExecute((i3 & 306783379) == 306783378, i3 & 1)) {
-                }
-                endRestartGroup = composer2.endRestartGroup();
-                if (endRestartGroup == null) {
-                }
-            }
-            obj = paddingValues;
-            i5 = i2 & 16;
-            if (i5 != 0) {
-            }
-            z3 = z;
-            i6 = i2 & 32;
-            if (i6 == 0) {
-            }
-            f2 = f;
-            i7 = i2 & 64;
-            if (i7 != 0) {
-            }
-            if ((i & 12582912) == 0) {
-            }
-            i8 = i2 & 256;
-            if (i8 != 0) {
-            }
-            i9 = i8;
-            if ((i & 805306368) == 0) {
-            }
-            if (!startRestartGroup.shouldExecute((i3 & 306783379) == 306783378, i3 & 1)) {
-            }
-            endRestartGroup = composer2.endRestartGroup();
-            if (endRestartGroup == null) {
-            }
-        }
-        if ((i & RendererCapabilities.DECODER_SUPPORT_MASK) != 0) {
-        }
-        i4 = i2 & 8;
-        if (i4 == 0) {
-        }
-        obj = paddingValues;
-        i5 = i2 & 16;
-        if (i5 != 0) {
-        }
-        z3 = z;
-        i6 = i2 & 32;
-        if (i6 == 0) {
-        }
-        f2 = f;
-        i7 = i2 & 64;
-        if (i7 != 0) {
-        }
-        if ((i & 12582912) == 0) {
-        }
-        i8 = i2 & 256;
-        if (i8 != 0) {
-        }
-        i9 = i8;
-        if ((i & 805306368) == 0) {
-        }
-        if (!startRestartGroup.shouldExecute((i3 & 306783379) == 306783378, i3 & 1)) {
-        }
-        endRestartGroup = composer2.endRestartGroup();
-        if (endRestartGroup == null) {
-        }
+    public static final void m1282LazyVerticalStaggeredGridzadm560(final androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells r28, androidx.compose.ui.Modifier r29, androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridState r30, androidx.compose.foundation.layout.PaddingValues r31, boolean r32, float r33, androidx.compose.foundation.layout.Arrangement.Horizontal r34, androidx.compose.foundation.gestures.FlingBehavior r35, boolean r36, final kotlin.jvm.functions.Function1 r37, androidx.compose.runtime.Composer r38, final int r39, final int r40) {
+        /*
+            Method dump skipped, instructions count: 585
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridDslKt.m1282LazyVerticalStaggeredGridzadm560(androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells, androidx.compose.ui.Modifier, androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridState, androidx.compose.foundation.layout.PaddingValues, boolean, float, androidx.compose.foundation.layout.Arrangement$Horizontal, androidx.compose.foundation.gestures.FlingBehavior, boolean, kotlin.jvm.functions.Function1, androidx.compose.runtime.Composer, int, int):void");
     }
 
     private static final LazyGridStaggeredGridSlotsProvider rememberColumnSlots(final StaggeredGridCells staggeredGridCells, final Arrangement.Horizontal horizontal, final PaddingValues paddingValues, Composer composer, int i) {
@@ -752,8 +83,8 @@ public final class LazyStaggeredGridDslKt {
         boolean z = ((((i & 14) ^ 6) > 4 && composer.changed(staggeredGridCells)) || (i & 6) == 4) | ((((i & 112) ^ 48) > 32 && composer.changed(horizontal)) || (i & 48) == 32) | ((((i & 896) ^ RendererCapabilities.DECODER_SUPPORT_MASK) > 256 && composer.changed(paddingValues)) || (i & RendererCapabilities.DECODER_SUPPORT_MASK) == 256);
         LazyStaggeredGridSlotCache rememberedValue = composer.rememberedValue();
         if (z || rememberedValue == Composer.Companion.getEmpty()) {
-            rememberedValue = new LazyStaggeredGridSlotCache(new Function2() { // from class: androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridDslKt$$ExternalSyntheticLambda1
-                @Override // kotlin.jvm.functions.Function2
+            rememberedValue = new LazyStaggeredGridSlotCache(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     LazyStaggeredGridSlots rememberColumnSlots$lambda$0$0;
                     rememberColumnSlots$lambda$0$0 = LazyStaggeredGridDslKt.rememberColumnSlots$lambda$0$0(PaddingValues.this, staggeredGridCells, horizontal, (Density) obj, (Constraints) obj2);
@@ -771,7 +102,6 @@ public final class LazyStaggeredGridDslKt {
         return lazyGridStaggeredGridSlotsProvider;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final LazyStaggeredGridSlots rememberColumnSlots$lambda$0$0(PaddingValues paddingValues, StaggeredGridCells staggeredGridCells, Arrangement.Horizontal horizontal, Density density, Constraints constraints) {
         if (!(Constraints.m8113getMaxWidthimpl(constraints.m8119unboximpl()) != Integer.MAX_VALUE)) {
             InlineClassHelperKt.throwIllegalArgumentException("LazyVerticalStaggeredGrid's width should be bound by parent.");
@@ -783,683 +113,29 @@ public final class LazyStaggeredGridDslKt {
         return new LazyStaggeredGridSlots(iArr, calculateCrossAxisCellSizes);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:106:0x012c  */
-    /* JADX WARN: Removed duplicated region for block: B:109:0x0134  */
-    /* JADX WARN: Removed duplicated region for block: B:114:0x0144  */
-    /* JADX WARN: Removed duplicated region for block: B:117:0x0155  */
-    /* JADX WARN: Removed duplicated region for block: B:124:0x0167  */
-    /* JADX WARN: Removed duplicated region for block: B:177:0x028f  */
-    /* JADX WARN: Removed duplicated region for block: B:180:0x02a8  */
-    /* JADX WARN: Removed duplicated region for block: B:182:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x0044  */
-    /* JADX WARN: Removed duplicated region for block: B:31:0x0059  */
-    /* JADX WARN: Removed duplicated region for block: B:34:0x005f  */
-    /* JADX WARN: Removed duplicated region for block: B:35:0x0062  */
-    /* JADX WARN: Removed duplicated region for block: B:45:0x007b  */
-    /* JADX WARN: Removed duplicated region for block: B:46:0x007e  */
-    /* JADX WARN: Removed duplicated region for block: B:56:0x0099  */
-    /* JADX WARN: Removed duplicated region for block: B:57:0x009e  */
-    /* JADX WARN: Removed duplicated region for block: B:66:0x00b7  */
-    /* JADX WARN: Removed duplicated region for block: B:67:0x00bc  */
-    /* JADX WARN: Removed duplicated region for block: B:76:0x00d5  */
-    /* JADX WARN: Removed duplicated region for block: B:84:0x00eb  */
-    /* JADX WARN: Removed duplicated region for block: B:87:0x00f3  */
-    /* JADX WARN: Removed duplicated region for block: B:88:0x00f6  */
-    /* JADX WARN: Removed duplicated region for block: B:98:0x0116  */
-    /* renamed from: LazyHorizontalStaggeredGrid-121YqSk  reason: not valid java name */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final void m1279LazyHorizontalStaggeredGrid121YqSk(final StaggeredGridCells staggeredGridCells, Modifier modifier, LazyStaggeredGridState lazyStaggeredGridState, PaddingValues paddingValues, boolean z, Arrangement.Vertical vertical, float f, FlingBehavior flingBehavior, boolean z2, OverscrollEffect overscrollEffect, final Function1<? super LazyStaggeredGridScope, Unit> function1, Composer composer, final int i, final int i2, final int i3) {
-        int i4;
-        Object obj;
-        Object obj2;
-        int i5;
-        Object obj3;
-        int i6;
-        boolean z3;
-        int i7;
-        int i8;
-        int i9;
-        int i10;
-        int i11;
-        Composer composer2;
-        final Arrangement.Vertical vertical2;
-        final boolean z4;
-        final Modifier modifier2;
-        final LazyStaggeredGridState lazyStaggeredGridState2;
-        final PaddingValues paddingValues2;
-        final boolean z5;
-        final float f2;
-        final FlingBehavior flingBehavior2;
-        final OverscrollEffect overscrollEffect2;
-        ScopeUpdateScope endRestartGroup;
-        LazyStaggeredGridState lazyStaggeredGridState3;
-        PaddingValues m1043PaddingValues0680j_4;
-        Arrangement.HorizontalOrVertical m742spacedBy0680j_4;
-        FlingBehavior flingBehavior3;
-        OverscrollEffect overscrollEffect3;
-        Modifier modifier3;
-        LazyStaggeredGridState lazyStaggeredGridState4;
-        float f3;
-        FlingBehavior flingBehavior4;
-        boolean z6;
-        boolean z7;
-        int i12;
-        int i13;
-        int i14;
-        Composer startRestartGroup = composer.startRestartGroup(-670735644);
-        ComposerKt.sourceInformation(startRestartGroup, "C(LazyHorizontalStaggeredGrid)N(rows,modifier,state,contentPadding,reverseLayout,verticalArrangement,horizontalItemSpacing:c#ui.unit.Dp,flingBehavior,userScrollEnabled,overscrollEffect,content)214@9926L59,203@9477L542:LazyStaggeredGridDsl.kt#fzvcnm");
-        if ((i & 6) == 0) {
-            i4 = (startRestartGroup.changed(staggeredGridCells) ? 4 : 2) | i;
-        } else {
-            i4 = i;
-        }
-        int i15 = i3 & 2;
-        if (i15 != 0) {
-            i4 |= 48;
-        } else if ((i & 48) == 0) {
-            obj = modifier;
-            i4 |= startRestartGroup.changed(obj) ? 32 : 16;
-            if ((i & RendererCapabilities.DECODER_SUPPORT_MASK) != 0) {
-                if ((i3 & 4) == 0) {
-                    obj2 = lazyStaggeredGridState;
-                    if (startRestartGroup.changed(obj2)) {
-                        i14 = 256;
-                        i4 |= i14;
-                    }
-                } else {
-                    obj2 = lazyStaggeredGridState;
-                }
-                i14 = 128;
-                i4 |= i14;
-            } else {
-                obj2 = lazyStaggeredGridState;
-            }
-            i5 = i3 & 8;
-            if (i5 == 0) {
-                i4 |= 3072;
-            } else if ((i & 3072) == 0) {
-                obj3 = paddingValues;
-                i4 |= startRestartGroup.changed(obj3) ? 2048 : 1024;
-                i6 = i3 & 16;
-                if (i6 != 0) {
-                    i4 |= 24576;
-                } else if ((i & 24576) == 0) {
-                    z3 = z;
-                    i4 |= startRestartGroup.changed(z3) ? 16384 : 8192;
-                    i7 = i3 & 32;
-                    if (i7 == 0) {
-                        i4 |= ProfileVerifier.CompilationStatus.RESULT_CODE_ERROR_CANT_WRITE_PROFILE_VERIFICATION_RESULT_CACHE_FILE;
-                    } else if ((i & ProfileVerifier.CompilationStatus.RESULT_CODE_ERROR_CANT_WRITE_PROFILE_VERIFICATION_RESULT_CACHE_FILE) == 0) {
-                        i4 |= startRestartGroup.changed(vertical) ? 131072 : 65536;
-                    }
-                    i8 = i3 & 64;
-                    if (i8 == 0) {
-                        i4 |= 1572864;
-                    } else if ((i & 1572864) == 0) {
-                        i4 |= startRestartGroup.changed(f) ? 1048576 : 524288;
-                    }
-                    if ((i & 12582912) == 0) {
-                        if ((i3 & 128) == 0 && startRestartGroup.changed(flingBehavior)) {
-                            i13 = 8388608;
-                            i4 |= i13;
-                        }
-                        i13 = 4194304;
-                        i4 |= i13;
-                    }
-                    i9 = i3 & 256;
-                    if (i9 == 0) {
-                        i4 |= 100663296;
-                    } else if ((i & 100663296) == 0) {
-                        i10 = i9;
-                        i4 |= startRestartGroup.changed(z2) ? 67108864 : GroupFlagsKt.HasAuxSlotFlag;
-                        if ((i & 805306368) == 0) {
-                            if ((i3 & 512) == 0 && startRestartGroup.changed(overscrollEffect)) {
-                                i12 = 536870912;
-                                i4 |= i12;
-                            }
-                            i12 = 268435456;
-                            i4 |= i12;
-                        }
-                        if ((i2 & 6) == 0) {
-                            i11 = i2 | (startRestartGroup.changedInstance(function1) ? 4 : 2);
-                        } else {
-                            i11 = i2;
-                        }
-                        if (startRestartGroup.shouldExecute((i4 & 306783379) == 306783378 || (i11 & 3) != 2, i4 & 1)) {
-                            startRestartGroup.startDefaults();
-                            ComposerKt.sourceInformation(startRestartGroup, "193@9000L32,198@9295L15,200@9393L26");
-                            if ((i & 1) != 0 && !startRestartGroup.getDefaultsInvalid()) {
-                                startRestartGroup.skipToGroupEnd();
-                                if ((i3 & 4) != 0) {
-                                    i4 &= -897;
-                                }
-                                if ((i3 & 128) != 0) {
-                                    i4 &= -29360129;
-                                }
-                                if ((i3 & 512) != 0) {
-                                    i4 &= -1879048193;
-                                }
-                                f3 = f;
-                                flingBehavior4 = flingBehavior;
-                                z6 = z2;
-                                overscrollEffect3 = overscrollEffect;
-                                modifier3 = obj;
-                                lazyStaggeredGridState4 = obj2;
-                                m1043PaddingValues0680j_4 = obj3;
-                                z7 = z3;
-                                m742spacedBy0680j_4 = vertical;
-                            } else {
-                                Modifier.Companion companion = i15 != 0 ? Modifier.Companion : obj;
-                                if ((i3 & 4) != 0) {
-                                    lazyStaggeredGridState3 = LazyStaggeredGridStateKt.rememberLazyStaggeredGridState(0, 0, startRestartGroup, 0, 3);
-                                    i4 &= -897;
-                                } else {
-                                    lazyStaggeredGridState3 = obj2;
-                                }
-                                m1043PaddingValues0680j_4 = i5 != 0 ? PaddingKt.m1043PaddingValues0680j_4(Dp.m8160constructorimpl(0.0f)) : obj3;
-                                if (i6 != 0) {
-                                    z3 = false;
-                                }
-                                m742spacedBy0680j_4 = i7 != 0 ? Arrangement.INSTANCE.m742spacedBy0680j_4(Dp.m8160constructorimpl(0.0f)) : vertical;
-                                float m8160constructorimpl = i8 != 0 ? Dp.m8160constructorimpl(0.0f) : f;
-                                if ((i3 & 128) != 0) {
-                                    flingBehavior3 = ScrollableDefaults.INSTANCE.flingBehavior(startRestartGroup, 6);
-                                    i4 &= -29360129;
-                                } else {
-                                    flingBehavior3 = flingBehavior;
-                                }
-                                boolean z8 = i10 == 0 ? z2 : true;
-                                if ((i3 & 512) != 0) {
-                                    i4 &= -1879048193;
-                                    modifier3 = companion;
-                                    overscrollEffect3 = OverscrollKt.rememberOverscrollEffect(startRestartGroup, 0);
-                                } else {
-                                    overscrollEffect3 = overscrollEffect;
-                                    modifier3 = companion;
-                                }
-                                lazyStaggeredGridState4 = lazyStaggeredGridState3;
-                                f3 = m8160constructorimpl;
-                                flingBehavior4 = flingBehavior3;
-                                z6 = z8;
-                                z7 = z3;
-                            }
-                            startRestartGroup.endDefaults();
-                            if (ComposerKt.isTraceInProgress()) {
-                                ComposerKt.traceEventStart(-670735644, i4, i11, "androidx.compose.foundation.lazy.staggeredgrid.LazyHorizontalStaggeredGrid (LazyStaggeredGridDsl.kt:202)");
-                            }
-                            int i16 = i4 >> 3;
-                            int i17 = i4 << 3;
-                            composer2 = startRestartGroup;
-                            PaddingValues paddingValues3 = m1043PaddingValues0680j_4;
-                            LazyStaggeredGridKt.m1286LazyStaggeredGridw41Enmo(lazyStaggeredGridState4, Orientation.Horizontal, rememberRowSlots(staggeredGridCells, m742spacedBy0680j_4, m1043PaddingValues0680j_4, startRestartGroup, (i4 & 14) | ((i4 >> 12) & 112) | (i16 & 896)), modifier3, paddingValues3, z7, flingBehavior4, z6, overscrollEffect3, f3, m742spacedBy0680j_4.mo748getSpacingD9Ej5fM(), function1, composer2, ((i4 >> 6) & 14) | 48 | ((i4 << 6) & 7168) | (57344 & i17) | (i17 & 458752) | (3670016 & i16) | (29360128 & i16) | (i16 & 234881024) | ((i4 << 9) & C.ENCODING_PCM_DOUBLE), (i11 << 3) & 112, 0);
-                            if (ComposerKt.isTraceInProgress()) {
-                                ComposerKt.traceEventEnd();
-                            }
-                            vertical2 = m742spacedBy0680j_4;
-                            lazyStaggeredGridState2 = lazyStaggeredGridState4;
-                            modifier2 = modifier3;
-                            paddingValues2 = paddingValues3;
-                            z5 = z7;
-                            flingBehavior2 = flingBehavior4;
-                            z4 = z6;
-                            overscrollEffect2 = overscrollEffect3;
-                            f2 = f3;
-                        } else {
-                            composer2 = startRestartGroup;
-                            composer2.skipToGroupEnd();
-                            vertical2 = vertical;
-                            z4 = z2;
-                            modifier2 = obj;
-                            lazyStaggeredGridState2 = obj2;
-                            paddingValues2 = obj3;
-                            z5 = z3;
-                            f2 = f;
-                            flingBehavior2 = flingBehavior;
-                            overscrollEffect2 = overscrollEffect;
-                        }
-                        endRestartGroup = composer2.endRestartGroup();
-                        if (endRestartGroup != null) {
-                            endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridDslKt$$ExternalSyntheticLambda4
-                                @Override // kotlin.jvm.functions.Function2
-                                public final Object invoke(Object obj4, Object obj5) {
-                                    return LazyStaggeredGridDslKt.LazyHorizontalStaggeredGrid_121YqSk$lambda$0(StaggeredGridCells.this, modifier2, lazyStaggeredGridState2, paddingValues2, z5, vertical2, f2, flingBehavior2, z4, overscrollEffect2, function1, i, i2, i3, (Composer) obj4, ((Integer) obj5).intValue());
-                                }
-                            });
-                            return;
-                        }
-                        return;
-                    }
-                    i10 = i9;
-                    if ((i & 805306368) == 0) {
-                    }
-                    if ((i2 & 6) == 0) {
-                    }
-                    if (startRestartGroup.shouldExecute((i4 & 306783379) == 306783378 || (i11 & 3) != 2, i4 & 1)) {
-                    }
-                    endRestartGroup = composer2.endRestartGroup();
-                    if (endRestartGroup != null) {
-                    }
-                }
-                z3 = z;
-                i7 = i3 & 32;
-                if (i7 == 0) {
-                }
-                i8 = i3 & 64;
-                if (i8 == 0) {
-                }
-                if ((i & 12582912) == 0) {
-                }
-                i9 = i3 & 256;
-                if (i9 == 0) {
-                }
-                i10 = i9;
-                if ((i & 805306368) == 0) {
-                }
-                if ((i2 & 6) == 0) {
-                }
-                if (startRestartGroup.shouldExecute((i4 & 306783379) == 306783378 || (i11 & 3) != 2, i4 & 1)) {
-                }
-                endRestartGroup = composer2.endRestartGroup();
-                if (endRestartGroup != null) {
-                }
-            }
-            obj3 = paddingValues;
-            i6 = i3 & 16;
-            if (i6 != 0) {
-            }
-            z3 = z;
-            i7 = i3 & 32;
-            if (i7 == 0) {
-            }
-            i8 = i3 & 64;
-            if (i8 == 0) {
-            }
-            if ((i & 12582912) == 0) {
-            }
-            i9 = i3 & 256;
-            if (i9 == 0) {
-            }
-            i10 = i9;
-            if ((i & 805306368) == 0) {
-            }
-            if ((i2 & 6) == 0) {
-            }
-            if (startRestartGroup.shouldExecute((i4 & 306783379) == 306783378 || (i11 & 3) != 2, i4 & 1)) {
-            }
-            endRestartGroup = composer2.endRestartGroup();
-            if (endRestartGroup != null) {
-            }
-        }
-        obj = modifier;
-        if ((i & RendererCapabilities.DECODER_SUPPORT_MASK) != 0) {
-        }
-        i5 = i3 & 8;
-        if (i5 == 0) {
-        }
-        obj3 = paddingValues;
-        i6 = i3 & 16;
-        if (i6 != 0) {
-        }
-        z3 = z;
-        i7 = i3 & 32;
-        if (i7 == 0) {
-        }
-        i8 = i3 & 64;
-        if (i8 == 0) {
-        }
-        if ((i & 12582912) == 0) {
-        }
-        i9 = i3 & 256;
-        if (i9 == 0) {
-        }
-        i10 = i9;
-        if ((i & 805306368) == 0) {
-        }
-        if ((i2 & 6) == 0) {
-        }
-        if (startRestartGroup.shouldExecute((i4 & 306783379) == 306783378 || (i11 & 3) != 2, i4 & 1)) {
-        }
-        endRestartGroup = composer2.endRestartGroup();
-        if (endRestartGroup != null) {
-        }
+    public static final void m1279LazyHorizontalStaggeredGrid121YqSk(final androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells r31, androidx.compose.ui.Modifier r32, androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridState r33, androidx.compose.foundation.layout.PaddingValues r34, boolean r35, androidx.compose.foundation.layout.Arrangement.Vertical r36, float r37, androidx.compose.foundation.gestures.FlingBehavior r38, boolean r39, androidx.compose.foundation.OverscrollEffect r40, final kotlin.jvm.functions.Function1<? super androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridScope, kotlin.Unit> r41, androidx.compose.runtime.Composer r42, final int r43, final int r44, final int r45) {
+        /*
+            Method dump skipped, instructions count: 693
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridDslKt.m1279LazyHorizontalStaggeredGrid121YqSk(androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells, androidx.compose.ui.Modifier, androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridState, androidx.compose.foundation.layout.PaddingValues, boolean, androidx.compose.foundation.layout.Arrangement$Vertical, float, androidx.compose.foundation.gestures.FlingBehavior, boolean, androidx.compose.foundation.OverscrollEffect, kotlin.jvm.functions.Function1, androidx.compose.runtime.Composer, int, int, int):void");
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:106:0x0132  */
-    /* JADX WARN: Removed duplicated region for block: B:107:0x0135  */
-    /* JADX WARN: Removed duplicated region for block: B:110:0x013e  */
-    /* JADX WARN: Removed duplicated region for block: B:154:0x0225  */
-    /* JADX WARN: Removed duplicated region for block: B:157:0x023c  */
-    /* JADX WARN: Removed duplicated region for block: B:159:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x0044  */
-    /* JADX WARN: Removed duplicated region for block: B:31:0x0059  */
-    /* JADX WARN: Removed duplicated region for block: B:34:0x005f  */
-    /* JADX WARN: Removed duplicated region for block: B:35:0x0062  */
-    /* JADX WARN: Removed duplicated region for block: B:45:0x007b  */
-    /* JADX WARN: Removed duplicated region for block: B:46:0x007e  */
-    /* JADX WARN: Removed duplicated region for block: B:56:0x0099  */
-    /* JADX WARN: Removed duplicated region for block: B:57:0x009b  */
-    /* JADX WARN: Removed duplicated region for block: B:67:0x00b5  */
-    /* JADX WARN: Removed duplicated region for block: B:68:0x00ba  */
-    /* JADX WARN: Removed duplicated region for block: B:77:0x00d3  */
-    /* JADX WARN: Removed duplicated region for block: B:85:0x00e9  */
-    /* JADX WARN: Removed duplicated region for block: B:88:0x00f1  */
-    /* JADX WARN: Removed duplicated region for block: B:89:0x00f4  */
-    /* JADX WARN: Removed duplicated region for block: B:99:0x0116  */
-    @Deprecated(level = DeprecationLevel.HIDDEN, message = "Use the non deprecated overload")
-    /* renamed from: LazyHorizontalStaggeredGrid-cJHQLPU  reason: not valid java name */
+    @kotlin.Deprecated(level = kotlin.DeprecationLevel.HIDDEN, message = "Use the non deprecated overload")
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final /* synthetic */ void m1280LazyHorizontalStaggeredGridcJHQLPU(final StaggeredGridCells staggeredGridCells, Modifier modifier, LazyStaggeredGridState lazyStaggeredGridState, PaddingValues paddingValues, boolean z, Arrangement.Vertical vertical, float f, FlingBehavior flingBehavior, boolean z2, final Function1 function1, Composer composer, final int i, final int i2) {
-        int i3;
-        LazyStaggeredGridState lazyStaggeredGridState2;
-        int i4;
-        Object obj;
-        int i5;
-        boolean z3;
-        int i6;
-        Object obj2;
-        int i7;
-        int i8;
-        int i9;
-        Composer composer2;
-        final Modifier modifier2;
-        final FlingBehavior flingBehavior2;
-        final LazyStaggeredGridState lazyStaggeredGridState3;
-        final PaddingValues paddingValues2;
-        final boolean z4;
-        final Arrangement.Vertical vertical2;
-        final float f2;
-        final boolean z5;
-        ScopeUpdateScope endRestartGroup;
-        FlingBehavior flingBehavior3;
-        boolean z6;
-        Modifier modifier3;
-        LazyStaggeredGridState lazyStaggeredGridState4;
-        PaddingValues paddingValues3;
-        Arrangement.Vertical vertical3;
-        float f3;
-        boolean z7;
-        FlingBehavior flingBehavior4;
-        int i10;
-        int i11;
-        int i12;
-        Composer startRestartGroup = composer.startRestartGroup(-8666074);
-        ComposerKt.sourceInformation(startRestartGroup, "C(LazyHorizontalStaggeredGrid)N(rows,modifier,state,contentPadding,reverseLayout,verticalArrangement,horizontalItemSpacing:c#ui.unit.Dp,flingBehavior,userScrollEnabled,content)243@11057L26,233@10656L461:LazyStaggeredGridDsl.kt#fzvcnm");
-        if ((i & 6) == 0) {
-            i3 = (startRestartGroup.changed(staggeredGridCells) ? 4 : 2) | i;
-        } else {
-            i3 = i;
-        }
-        int i13 = i2 & 2;
-        if (i13 != 0) {
-            i3 |= 48;
-        } else if ((i & 48) == 0) {
-            i3 |= startRestartGroup.changed(modifier) ? 32 : 16;
-            if ((i & RendererCapabilities.DECODER_SUPPORT_MASK) != 0) {
-                if ((i2 & 4) == 0) {
-                    lazyStaggeredGridState2 = lazyStaggeredGridState;
-                    if (startRestartGroup.changed(lazyStaggeredGridState2)) {
-                        i12 = 256;
-                        i3 |= i12;
-                    }
-                } else {
-                    lazyStaggeredGridState2 = lazyStaggeredGridState;
-                }
-                i12 = 128;
-                i3 |= i12;
-            } else {
-                lazyStaggeredGridState2 = lazyStaggeredGridState;
-            }
-            i4 = i2 & 8;
-            if (i4 == 0) {
-                i3 |= 3072;
-            } else if ((i & 3072) == 0) {
-                obj = paddingValues;
-                i3 |= startRestartGroup.changed(obj) ? 2048 : 1024;
-                i5 = i2 & 16;
-                if (i5 != 0) {
-                    i3 |= 24576;
-                } else if ((i & 24576) == 0) {
-                    z3 = z;
-                    i3 |= startRestartGroup.changed(z3) ? 16384 : 8192;
-                    i6 = i2 & 32;
-                    if (i6 == 0) {
-                        i3 |= ProfileVerifier.CompilationStatus.RESULT_CODE_ERROR_CANT_WRITE_PROFILE_VERIFICATION_RESULT_CACHE_FILE;
-                    } else if ((196608 & i) == 0) {
-                        obj2 = vertical;
-                        i3 |= startRestartGroup.changed(obj2) ? 131072 : 65536;
-                        i7 = i2 & 64;
-                        if (i7 != 0) {
-                            i3 |= 1572864;
-                        } else if ((i & 1572864) == 0) {
-                            i3 |= startRestartGroup.changed(f) ? 1048576 : 524288;
-                        }
-                        if ((i & 12582912) == 0) {
-                            if ((i2 & 128) == 0 && startRestartGroup.changed(flingBehavior)) {
-                                i11 = 8388608;
-                                i3 |= i11;
-                            }
-                            i11 = 4194304;
-                            i3 |= i11;
-                        }
-                        i8 = i2 & 256;
-                        if (i8 != 0) {
-                            i3 |= 100663296;
-                        } else if ((i & 100663296) == 0) {
-                            i9 = i8;
-                            i3 |= startRestartGroup.changed(z2) ? 67108864 : GroupFlagsKt.HasAuxSlotFlag;
-                            if ((i & 805306368) == 0) {
-                                i3 |= startRestartGroup.changedInstance(function1) ? 536870912 : 268435456;
-                            }
-                            if (!startRestartGroup.shouldExecute((i3 & 306783379) == 306783378, i3 & 1)) {
-                                startRestartGroup.startDefaults();
-                                ComposerKt.sourceInformation(startRestartGroup, "224@10249L32,229@10544L15");
-                                if ((i & 1) != 0 && !startRestartGroup.getDefaultsInvalid()) {
-                                    startRestartGroup.skipToGroupEnd();
-                                    if ((i2 & 4) != 0) {
-                                        i3 &= -897;
-                                    }
-                                    if ((i2 & 128) != 0) {
-                                        i3 &= -29360129;
-                                    }
-                                    f3 = f;
-                                    flingBehavior4 = flingBehavior;
-                                    z6 = z2;
-                                    lazyStaggeredGridState4 = lazyStaggeredGridState2;
-                                    paddingValues3 = obj;
-                                    z7 = z3;
-                                    vertical3 = obj2;
-                                    i10 = -8666074;
-                                    modifier3 = modifier;
-                                } else {
-                                    Modifier.Companion companion = i13 != 0 ? Modifier.Companion : modifier;
-                                    if ((i2 & 4) != 0) {
-                                        lazyStaggeredGridState2 = LazyStaggeredGridStateKt.rememberLazyStaggeredGridState(0, 0, startRestartGroup, 0, 3);
-                                        i3 &= -897;
-                                    }
-                                    PaddingValues m1043PaddingValues0680j_4 = i4 != 0 ? PaddingKt.m1043PaddingValues0680j_4(Dp.m8160constructorimpl(0.0f)) : obj;
-                                    if (i5 != 0) {
-                                        z3 = false;
-                                    }
-                                    Arrangement.HorizontalOrVertical m742spacedBy0680j_4 = i6 != 0 ? Arrangement.INSTANCE.m742spacedBy0680j_4(Dp.m8160constructorimpl(0.0f)) : obj2;
-                                    float m8160constructorimpl = i7 != 0 ? Dp.m8160constructorimpl(0.0f) : f;
-                                    if ((i2 & 128) != 0) {
-                                        flingBehavior3 = ScrollableDefaults.INSTANCE.flingBehavior(startRestartGroup, 6);
-                                        i3 &= -29360129;
-                                    } else {
-                                        flingBehavior3 = flingBehavior;
-                                    }
-                                    if (i9 != 0) {
-                                        modifier3 = companion;
-                                        lazyStaggeredGridState4 = lazyStaggeredGridState2;
-                                        paddingValues3 = m1043PaddingValues0680j_4;
-                                        f3 = m8160constructorimpl;
-                                        z7 = z3;
-                                        flingBehavior4 = flingBehavior3;
-                                        z6 = true;
-                                        i10 = -8666074;
-                                        vertical3 = m742spacedBy0680j_4;
-                                    } else {
-                                        z6 = z2;
-                                        modifier3 = companion;
-                                        lazyStaggeredGridState4 = lazyStaggeredGridState2;
-                                        paddingValues3 = m1043PaddingValues0680j_4;
-                                        vertical3 = m742spacedBy0680j_4;
-                                        f3 = m8160constructorimpl;
-                                        z7 = z3;
-                                        flingBehavior4 = flingBehavior3;
-                                        i10 = -8666074;
-                                    }
-                                }
-                                startRestartGroup.endDefaults();
-                                if (ComposerKt.isTraceInProgress()) {
-                                    ComposerKt.traceEventStart(i10, i3, -1, "androidx.compose.foundation.lazy.staggeredgrid.LazyHorizontalStaggeredGrid (LazyStaggeredGridDsl.kt:232)");
-                                }
-                                composer2 = startRestartGroup;
-                                m1279LazyHorizontalStaggeredGrid121YqSk(staggeredGridCells, modifier3, lazyStaggeredGridState4, paddingValues3, z7, vertical3, f3, flingBehavior4, z6, OverscrollKt.rememberOverscrollEffect(startRestartGroup, 0), function1, composer2, i3 & 268435454, (i3 >> 27) & 14, 0);
-                                if (ComposerKt.isTraceInProgress()) {
-                                    ComposerKt.traceEventEnd();
-                                }
-                                modifier2 = modifier3;
-                                lazyStaggeredGridState3 = lazyStaggeredGridState4;
-                                paddingValues2 = paddingValues3;
-                                z4 = z7;
-                                vertical2 = vertical3;
-                                f2 = f3;
-                                flingBehavior2 = flingBehavior4;
-                                z5 = z6;
-                            } else {
-                                composer2 = startRestartGroup;
-                                composer2.skipToGroupEnd();
-                                modifier2 = modifier;
-                                flingBehavior2 = flingBehavior;
-                                lazyStaggeredGridState3 = lazyStaggeredGridState2;
-                                paddingValues2 = obj;
-                                z4 = z3;
-                                vertical2 = obj2;
-                                f2 = f;
-                                z5 = z2;
-                            }
-                            endRestartGroup = composer2.endRestartGroup();
-                            if (endRestartGroup == null) {
-                                endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridDslKt$$ExternalSyntheticLambda3
-                                    @Override // kotlin.jvm.functions.Function2
-                                    public final Object invoke(Object obj3, Object obj4) {
-                                        return LazyStaggeredGridDslKt.LazyHorizontalStaggeredGrid_cJHQLPU$lambda$0(StaggeredGridCells.this, modifier2, lazyStaggeredGridState3, paddingValues2, z4, vertical2, f2, flingBehavior2, z5, function1, i, i2, (Composer) obj3, ((Integer) obj4).intValue());
-                                    }
-                                });
-                                return;
-                            }
-                            return;
-                        }
-                        i9 = i8;
-                        if ((i & 805306368) == 0) {
-                        }
-                        if (!startRestartGroup.shouldExecute((i3 & 306783379) == 306783378, i3 & 1)) {
-                        }
-                        endRestartGroup = composer2.endRestartGroup();
-                        if (endRestartGroup == null) {
-                        }
-                    }
-                    obj2 = vertical;
-                    i7 = i2 & 64;
-                    if (i7 != 0) {
-                    }
-                    if ((i & 12582912) == 0) {
-                    }
-                    i8 = i2 & 256;
-                    if (i8 != 0) {
-                    }
-                    i9 = i8;
-                    if ((i & 805306368) == 0) {
-                    }
-                    if (!startRestartGroup.shouldExecute((i3 & 306783379) == 306783378, i3 & 1)) {
-                    }
-                    endRestartGroup = composer2.endRestartGroup();
-                    if (endRestartGroup == null) {
-                    }
-                }
-                z3 = z;
-                i6 = i2 & 32;
-                if (i6 == 0) {
-                }
-                obj2 = vertical;
-                i7 = i2 & 64;
-                if (i7 != 0) {
-                }
-                if ((i & 12582912) == 0) {
-                }
-                i8 = i2 & 256;
-                if (i8 != 0) {
-                }
-                i9 = i8;
-                if ((i & 805306368) == 0) {
-                }
-                if (!startRestartGroup.shouldExecute((i3 & 306783379) == 306783378, i3 & 1)) {
-                }
-                endRestartGroup = composer2.endRestartGroup();
-                if (endRestartGroup == null) {
-                }
-            }
-            obj = paddingValues;
-            i5 = i2 & 16;
-            if (i5 != 0) {
-            }
-            z3 = z;
-            i6 = i2 & 32;
-            if (i6 == 0) {
-            }
-            obj2 = vertical;
-            i7 = i2 & 64;
-            if (i7 != 0) {
-            }
-            if ((i & 12582912) == 0) {
-            }
-            i8 = i2 & 256;
-            if (i8 != 0) {
-            }
-            i9 = i8;
-            if ((i & 805306368) == 0) {
-            }
-            if (!startRestartGroup.shouldExecute((i3 & 306783379) == 306783378, i3 & 1)) {
-            }
-            endRestartGroup = composer2.endRestartGroup();
-            if (endRestartGroup == null) {
-            }
-        }
-        if ((i & RendererCapabilities.DECODER_SUPPORT_MASK) != 0) {
-        }
-        i4 = i2 & 8;
-        if (i4 == 0) {
-        }
-        obj = paddingValues;
-        i5 = i2 & 16;
-        if (i5 != 0) {
-        }
-        z3 = z;
-        i6 = i2 & 32;
-        if (i6 == 0) {
-        }
-        obj2 = vertical;
-        i7 = i2 & 64;
-        if (i7 != 0) {
-        }
-        if ((i & 12582912) == 0) {
-        }
-        i8 = i2 & 256;
-        if (i8 != 0) {
-        }
-        i9 = i8;
-        if ((i & 805306368) == 0) {
-        }
-        if (!startRestartGroup.shouldExecute((i3 & 306783379) == 306783378, i3 & 1)) {
-        }
-        endRestartGroup = composer2.endRestartGroup();
-        if (endRestartGroup == null) {
-        }
+    public static final void m1280LazyHorizontalStaggeredGridcJHQLPU(final androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells r28, androidx.compose.ui.Modifier r29, androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridState r30, androidx.compose.foundation.layout.PaddingValues r31, boolean r32, androidx.compose.foundation.layout.Arrangement.Vertical r33, float r34, androidx.compose.foundation.gestures.FlingBehavior r35, boolean r36, final kotlin.jvm.functions.Function1 r37, androidx.compose.runtime.Composer r38, final int r39, final int r40) {
+        /*
+            Method dump skipped, instructions count: 585
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridDslKt.m1280LazyHorizontalStaggeredGridcJHQLPU(androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells, androidx.compose.ui.Modifier, androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridState, androidx.compose.foundation.layout.PaddingValues, boolean, androidx.compose.foundation.layout.Arrangement$Vertical, float, androidx.compose.foundation.gestures.FlingBehavior, boolean, kotlin.jvm.functions.Function1, androidx.compose.runtime.Composer, int, int):void");
     }
 
     private static final LazyGridStaggeredGridSlotsProvider rememberRowSlots(final StaggeredGridCells staggeredGridCells, final Arrangement.Vertical vertical, final PaddingValues paddingValues, Composer composer, int i) {
@@ -1471,8 +147,8 @@ public final class LazyStaggeredGridDslKt {
         boolean z = ((((i & 14) ^ 6) > 4 && composer.changed(staggeredGridCells)) || (i & 6) == 4) | ((((i & 112) ^ 48) > 32 && composer.changed(vertical)) || (i & 48) == 32) | ((((i & 896) ^ RendererCapabilities.DECODER_SUPPORT_MASK) > 256 && composer.changed(paddingValues)) || (i & RendererCapabilities.DECODER_SUPPORT_MASK) == 256);
         LazyStaggeredGridSlotCache rememberedValue = composer.rememberedValue();
         if (z || rememberedValue == Composer.Companion.getEmpty()) {
-            rememberedValue = new LazyStaggeredGridSlotCache(new Function2() { // from class: androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridDslKt$$ExternalSyntheticLambda2
-                @Override // kotlin.jvm.functions.Function2
+            rememberedValue = new LazyStaggeredGridSlotCache(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     LazyStaggeredGridSlots rememberRowSlots$lambda$0$0;
                     rememberRowSlots$lambda$0$0 = LazyStaggeredGridDslKt.rememberRowSlots$lambda$0$0(PaddingValues.this, staggeredGridCells, vertical, (Density) obj, (Constraints) obj2);
@@ -1490,7 +166,6 @@ public final class LazyStaggeredGridDslKt {
         return lazyGridStaggeredGridSlotsProvider;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final LazyStaggeredGridSlots rememberRowSlots$lambda$0$0(PaddingValues paddingValues, StaggeredGridCells staggeredGridCells, Arrangement.Vertical vertical, Density density, Constraints constraints) {
         if (!(Constraints.m8112getMaxHeightimpl(constraints.m8119unboximpl()) != Integer.MAX_VALUE)) {
             InlineClassHelperKt.throwIllegalArgumentException("LazyHorizontalStaggeredGrid's height should be bound by parent.");
@@ -1502,19 +177,19 @@ public final class LazyStaggeredGridDslKt {
         return new LazyStaggeredGridSlots(iArr, calculateCrossAxisCellSizes);
     }
 
-    public static /* synthetic */ void items$default(LazyStaggeredGridScope lazyStaggeredGridScope, List list, Function1 function1, Function1 function12, Function1 function13, Function4 function4, int i, Object obj) {
+    public static void items$default(LazyStaggeredGridScope lazyStaggeredGridScope, List list, Function1 function1, Function1 function12, Function1 function13, Function4 function4, int i, Object obj) {
         if ((i & 2) != 0) {
             function1 = null;
         }
         if ((i & 4) != 0) {
-            function12 = new Function1() { // from class: androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridDslKt$items$1
-                @Override // kotlin.jvm.functions.Function1
+            function12 = new Function1() {
+                @Override
                 public final Void invoke(T t) {
                     return null;
                 }
 
-                @Override // kotlin.jvm.functions.Function1
-                public /* bridge */ /* synthetic */ Object invoke(Object obj2) {
+                @Override
+                public Object invoke(Object obj2) {
                     return invoke((LazyStaggeredGridDslKt$items$1) obj2);
                 }
             };
@@ -1529,18 +204,18 @@ public final class LazyStaggeredGridDslKt {
         lazyStaggeredGridScope.items(list.size(), function1 != null ? new LazyStaggeredGridDslKt$items$2$1(function1, list) : null, new LazyStaggeredGridDslKt$items$3(function12, list), function13 != null ? new LazyStaggeredGridDslKt$items$4$1(function13, list) : null, ComposableLambdaKt.composableLambdaInstance(-334987442, true, new LazyStaggeredGridDslKt$items$5(function4, list)));
     }
 
-    public static /* synthetic */ void itemsIndexed$default(LazyStaggeredGridScope lazyStaggeredGridScope, List list, Function2 function2, Function2 function22, Function2 function23, Function5 function5, int i, Object obj) {
+    public static void itemsIndexed$default(LazyStaggeredGridScope lazyStaggeredGridScope, List list, Function2 function2, Function2 function22, Function2 function23, Function5 function5, int i, Object obj) {
         if ((i & 2) != 0) {
             function2 = null;
         }
         if ((i & 4) != 0) {
-            function22 = new Function2() { // from class: androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridDslKt$itemsIndexed$1
+            function22 = new Function2() {
                 public final Void invoke(int i2, T t) {
                     return null;
                 }
 
-                @Override // kotlin.jvm.functions.Function2
-                public /* bridge */ /* synthetic */ Object invoke(Object obj2, Object obj3) {
+                @Override
+                public Object invoke(Object obj2, Object obj3) {
                     return invoke(((Number) obj2).intValue(), (int) obj3);
                 }
             };
@@ -1555,19 +230,19 @@ public final class LazyStaggeredGridDslKt {
         lazyStaggeredGridScope.items(list.size(), function2 != null ? new LazyStaggeredGridDslKt$itemsIndexed$2$1(function2, list) : null, new LazyStaggeredGridDslKt$itemsIndexed$3(function22, list), function23 != null ? new LazyStaggeredGridDslKt$itemsIndexed$4$1(function23, list) : null, ComposableLambdaKt.composableLambdaInstance(-1466459515, true, new LazyStaggeredGridDslKt$itemsIndexed$5(function5, list)));
     }
 
-    public static /* synthetic */ void items$default(LazyStaggeredGridScope lazyStaggeredGridScope, Object[] objArr, Function1 function1, Function1 function12, Function1 function13, Function4 function4, int i, Object obj) {
+    public static void items$default(LazyStaggeredGridScope lazyStaggeredGridScope, Object[] objArr, Function1 function1, Function1 function12, Function1 function13, Function4 function4, int i, Object obj) {
         if ((i & 2) != 0) {
             function1 = null;
         }
         if ((i & 4) != 0) {
-            function12 = new Function1() { // from class: androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridDslKt$items$6
-                @Override // kotlin.jvm.functions.Function1
+            function12 = new Function1() {
+                @Override
                 public final Void invoke(T t) {
                     return null;
                 }
 
-                @Override // kotlin.jvm.functions.Function1
-                public /* bridge */ /* synthetic */ Object invoke(Object obj2) {
+                @Override
+                public Object invoke(Object obj2) {
                     return invoke((LazyStaggeredGridDslKt$items$6) obj2);
                 }
             };
@@ -1582,18 +257,18 @@ public final class LazyStaggeredGridDslKt {
         lazyStaggeredGridScope.items(tArr.length, function1 != null ? new LazyStaggeredGridDslKt$items$7$1(function1, tArr) : null, new LazyStaggeredGridDslKt$items$8(function12, tArr), function13 != null ? new LazyStaggeredGridDslKt$items$9$1(function13, tArr) : null, ComposableLambdaKt.composableLambdaInstance(-1775984467, true, new LazyStaggeredGridDslKt$items$10(function4, tArr)));
     }
 
-    public static /* synthetic */ void itemsIndexed$default(LazyStaggeredGridScope lazyStaggeredGridScope, Object[] objArr, Function2 function2, Function2 function22, Function2 function23, Function5 function5, int i, Object obj) {
+    public static void itemsIndexed$default(LazyStaggeredGridScope lazyStaggeredGridScope, Object[] objArr, Function2 function2, Function2 function22, Function2 function23, Function5 function5, int i, Object obj) {
         if ((i & 2) != 0) {
             function2 = null;
         }
         if ((i & 4) != 0) {
-            function22 = new Function2() { // from class: androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridDslKt$itemsIndexed$6
+            function22 = new Function2() {
                 public final Void invoke(int i2, T t) {
                     return null;
                 }
 
-                @Override // kotlin.jvm.functions.Function2
-                public /* bridge */ /* synthetic */ Object invoke(Object obj2, Object obj3) {
+                @Override
+                public Object invoke(Object obj2, Object obj3) {
                     return invoke(((Number) obj2).intValue(), (int) obj3);
                 }
             };

@@ -1,5 +1,4 @@
 package androidx.palette.graphics;
-/* loaded from: classes3.dex */
 public final class Target {
     public static final Target DARK_MUTED;
     public static final Target DARK_VIBRANT;
@@ -137,8 +136,7 @@ public final class Target {
         fArr[2] = 0.24f;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void normalizeWeights() {
+    void normalizeWeights() {
         int length = this.mWeights.length;
         float f = 0.0f;
         for (int i = 0; i < length; i++) {
@@ -190,7 +188,6 @@ public final class Target {
         fArr[2] = 0.4f;
     }
 
-    /* loaded from: classes3.dex */
     public static final class Builder {
         private final Target mTarget;
 

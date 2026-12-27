@@ -6,7 +6,6 @@ import android.view.View;
 import android.widget.FrameLayout;
 import androidx.appcompat.app.AppCompatDialogFragment;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
-/* loaded from: classes4.dex */
 public class BottomSheetDialogFragment extends AppCompatDialogFragment {
     private boolean waitingForDismissAllowingStateLoss;
 
@@ -17,12 +16,12 @@ public class BottomSheetDialogFragment extends AppCompatDialogFragment {
         super(i);
     }
 
-    @Override // androidx.appcompat.app.AppCompatDialogFragment, androidx.fragment.app.DialogFragment
+    @Override
     public Dialog onCreateDialog(Bundle bundle) {
         return new BottomSheetDialog(getContext(), getTheme());
     }
 
-    @Override // androidx.fragment.app.DialogFragment
+    @Override
     public void dismiss() {
         if (tryDismissWithAnimation(false)) {
             return;
@@ -30,7 +29,7 @@ public class BottomSheetDialogFragment extends AppCompatDialogFragment {
         super.dismiss();
     }
 
-    @Override // androidx.fragment.app.DialogFragment
+    @Override
     public void dismissAllowingStateLoss() {
         if (tryDismissWithAnimation(true)) {
             return;
@@ -65,7 +64,6 @@ public class BottomSheetDialogFragment extends AppCompatDialogFragment {
         bottomSheetBehavior.setState(5);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void dismissAfterAnimation() {
         if (this.waitingForDismissAllowingStateLoss) {
             super.dismissAllowingStateLoss();
@@ -74,17 +72,15 @@ public class BottomSheetDialogFragment extends AppCompatDialogFragment {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public class BottomSheetDismissCallback extends BottomSheetBehavior.BottomSheetCallback {
-        @Override // com.google.android.material.bottomsheet.BottomSheetBehavior.BottomSheetCallback
+    private class BottomSheetDismissCallback extends BottomSheetBehavior.BottomSheetCallback {
+        @Override
         public void onSlide(View view, float f) {
         }
 
         private BottomSheetDismissCallback() {
         }
 
-        @Override // com.google.android.material.bottomsheet.BottomSheetBehavior.BottomSheetCallback
+        @Override
         public void onStateChanged(View view, int i) {
             if (i == 5) {
                 BottomSheetDialogFragment.this.dismissAfterAnimation();

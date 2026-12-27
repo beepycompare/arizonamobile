@@ -16,49 +16,47 @@ import kotlin.collections.CollectionsKt;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.ranges.RangesKt;
-/* compiled from: PolygonMeasure.kt */
 @Metadata(d1 = {"\u0000:\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u0007\n\u0000\n\u0002\u0010\b\n\u0002\b\u0007\b\u0000\u0018\u0000 \u001a2\f\u0012\b\u0012\u00060\u0002R\u00020\u00000\u0001:\u0002\u0019\u001aB5\b\u0012\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\f\u0010\u0005\u001a\b\u0012\u0004\u0012\u00020\u00070\u0006\u0012\f\u0010\b\u001a\b\u0012\u0004\u0012\u00020\t0\u0006\u0012\u0006\u0010\n\u001a\u00020\u000b¢\u0006\u0004\b\f\u0010\rJ\u000e\u0010\u0010\u001a\u00020\u00002\u0006\u0010\u0011\u001a\u00020\u0012J\u0015\u0010\u0017\u001a\u00060\u0002R\u00020\u00002\u0006\u0010\u0018\u001a\u00020\u0014H\u0096\u0002R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082\u0004¢\u0006\u0002\n\u0000R\u0018\u0010\b\u001a\f\u0012\b\u0012\u00060\u0002R\u00020\u00000\u0006X\u0082\u0004¢\u0006\u0002\n\u0000R\u0017\u0010\u0005\u001a\b\u0012\u0004\u0012\u00020\u00070\u0006¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000fR\u0014\u0010\u0013\u001a\u00020\u00148VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u0015\u0010\u0016¨\u0006\u001b"}, d2 = {"Landroidx/graphics/shapes/MeasuredPolygon;", "Lkotlin/collections/AbstractList;", "Landroidx/graphics/shapes/MeasuredPolygon$MeasuredCubic;", "measurer", "Landroidx/graphics/shapes/Measurer;", "features", "", "Landroidx/graphics/shapes/ProgressableFeature;", "cubics", "Landroidx/graphics/shapes/Cubic;", "outlineProgress", "Landroidx/collection/FloatList;", "<init>", "(Landroidx/graphics/shapes/Measurer;Ljava/util/List;Ljava/util/List;Landroidx/collection/FloatList;)V", "getFeatures", "()Ljava/util/List;", "cutAndShift", "cuttingPoint", "", "size", "", "getSize", "()I", "get", FirebaseAnalytics.Param.INDEX, "MeasuredCubic", "Companion", "graphics-shapes"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class MeasuredPolygon extends AbstractList<MeasuredCubic> {
     public static final Companion Companion = new Companion(null);
     private final List<MeasuredCubic> cubics;
     private final List<ProgressableFeature> features;
     private final Measurer measurer;
 
-    public /* synthetic */ MeasuredPolygon(Measurer measurer, List list, List list2, FloatList floatList, DefaultConstructorMarker defaultConstructorMarker) {
+    public MeasuredPolygon(Measurer measurer, List list, List list2, FloatList floatList, DefaultConstructorMarker defaultConstructorMarker) {
         this(measurer, list, list2, floatList);
     }
 
-    public /* bridge */ boolean contains(MeasuredCubic measuredCubic) {
+    public boolean contains(MeasuredCubic measuredCubic) {
         return super.contains((Object) measuredCubic);
     }
 
-    @Override // kotlin.collections.AbstractCollection, java.util.Collection, java.util.List
-    public final /* bridge */ boolean contains(Object obj) {
+    @Override
+    public final boolean contains(Object obj) {
         if (obj instanceof MeasuredCubic) {
             return contains((MeasuredCubic) obj);
         }
         return false;
     }
 
-    public /* bridge */ int indexOf(MeasuredCubic measuredCubic) {
+    public int indexOf(MeasuredCubic measuredCubic) {
         return super.indexOf((Object) measuredCubic);
     }
 
-    @Override // kotlin.collections.AbstractList, java.util.List
-    public final /* bridge */ int indexOf(Object obj) {
+    @Override
+    public final int indexOf(Object obj) {
         if (obj instanceof MeasuredCubic) {
             return indexOf((MeasuredCubic) obj);
         }
         return -1;
     }
 
-    public /* bridge */ int lastIndexOf(MeasuredCubic measuredCubic) {
+    public int lastIndexOf(MeasuredCubic measuredCubic) {
         return super.lastIndexOf((Object) measuredCubic);
     }
 
-    @Override // kotlin.collections.AbstractList, java.util.List
-    public final /* bridge */ int lastIndexOf(Object obj) {
+    @Override
+    public final int lastIndexOf(Object obj) {
         if (obj instanceof MeasuredCubic) {
             return lastIndexOf((MeasuredCubic) obj);
         }
@@ -97,15 +95,13 @@ public final class MeasuredPolygon extends AbstractList<MeasuredCubic> {
         this.cubics = arrayList;
     }
 
-    /* compiled from: PolygonMeasure.kt */
     @Metadata(d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0007\n\u0002\b\f\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0000\b\u0080\u0004\u0018\u00002\u00020\u0001B#\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\b\b\u0001\u0010\u0004\u001a\u00020\u0005\u0012\b\b\u0001\u0010\u0006\u001a\u00020\u0005¢\u0006\u0004\b\u0007\u0010\bJ!\u0010\u0011\u001a\u00020\u00122\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u0005H\u0000¢\u0006\u0002\b\u0013J\"\u0010\u0014\u001a\u0016\u0012\b\u0012\u00060\u0000R\u00020\u0016\u0012\b\u0012\u00060\u0000R\u00020\u00160\u00152\u0006\u0010\u0017\u001a\u00020\u0005J\b\u0010\u0018\u001a\u00020\u0019H\u0016R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u0011\u0010\u000b\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u001e\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u000e\u001a\u00020\u0005@BX\u0086\u000e¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\rR\u001e\u0010\u0006\u001a\u00020\u00052\u0006\u0010\u000e\u001a\u00020\u0005@BX\u0086\u000e¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\r¨\u0006\u001a"}, d2 = {"Landroidx/graphics/shapes/MeasuredPolygon$MeasuredCubic;", "", "cubic", "Landroidx/graphics/shapes/Cubic;", "startOutlineProgress", "", "endOutlineProgress", "<init>", "(Landroidx/graphics/shapes/MeasuredPolygon;Landroidx/graphics/shapes/Cubic;FF)V", "getCubic", "()Landroidx/graphics/shapes/Cubic;", "measuredSize", "getMeasuredSize", "()F", "value", "getStartOutlineProgress", "getEndOutlineProgress", "updateProgressRange", "", "updateProgressRange$graphics_shapes", "cutAtProgress", "Lkotlin/Pair;", "Landroidx/graphics/shapes/MeasuredPolygon;", "cutOutlineProgress", "toString", "", "graphics-shapes"}, k = 1, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes2.dex */
     public final class MeasuredCubic {
         private final Cubic cubic;
         private float endOutlineProgress;
         private final float measuredSize;
         private float startOutlineProgress;
-        final /* synthetic */ MeasuredPolygon this$0;
+        final MeasuredPolygon this$0;
 
         public MeasuredCubic(MeasuredPolygon measuredPolygon, Cubic cubic, float f, float f2) {
             Intrinsics.checkNotNullParameter(cubic, "cubic");
@@ -136,7 +132,7 @@ public final class MeasuredPolygon extends AbstractList<MeasuredCubic> {
             return this.endOutlineProgress;
         }
 
-        public static /* synthetic */ void updateProgressRange$graphics_shapes$default(MeasuredCubic measuredCubic, float f, float f2, int i, Object obj) {
+        public static void updateProgressRange$graphics_shapes$default(MeasuredCubic measuredCubic, float f, float f2, int i, Object obj) {
             if ((i & 1) != 0) {
                 f = measuredCubic.startOutlineProgress;
             }
@@ -226,21 +222,19 @@ public final class MeasuredPolygon extends AbstractList<MeasuredCubic> {
         return new MeasuredPolygon(this.measurer, CollectionsKt.build(createListBuilder), mutableListOf, mutableFloatList);
     }
 
-    @Override // kotlin.collections.AbstractList, kotlin.collections.AbstractCollection
+    @Override
     public int getSize() {
         return this.cubics.size();
     }
 
-    @Override // kotlin.collections.AbstractList, java.util.List
+    @Override
     public MeasuredCubic get(int i) {
         return this.cubics.get(i);
     }
 
-    /* compiled from: PolygonMeasure.kt */
     @Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u001d\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\tH\u0000¢\u0006\u0002\b\n¨\u0006\u000b"}, d2 = {"Landroidx/graphics/shapes/MeasuredPolygon$Companion;", "", "<init>", "()V", "measurePolygon", "Landroidx/graphics/shapes/MeasuredPolygon;", "measurer", "Landroidx/graphics/shapes/Measurer;", "polygon", "Landroidx/graphics/shapes/RoundedPolygon;", "measurePolygon$graphics_shapes", "graphics-shapes"}, k = 1, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes2.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

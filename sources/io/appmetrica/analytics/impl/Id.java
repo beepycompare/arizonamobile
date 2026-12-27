@@ -2,20 +2,17 @@ package io.appmetrica.analytics.impl;
 
 import io.appmetrica.analytics.ModuleEvent;
 import io.appmetrica.analytics.coreutils.internal.executors.SafeRunnable;
-/* loaded from: classes5.dex */
 public final class Id extends SafeRunnable {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final /* synthetic */ Nd f599a;
-    public final /* synthetic */ ModuleEvent b;
+    public final Nd f598a;
+    public final ModuleEvent b;
 
     public Id(Nd nd, ModuleEvent moduleEvent) {
-        this.f599a = nd;
+        this.f598a = nd;
         this.b = moduleEvent;
     }
 
-    @Override // io.appmetrica.analytics.coreutils.internal.executors.SafeRunnable
+    @Override
     public final void runSafety() {
-        Nd.a(this.f599a).reportEvent(this.b);
+        Nd.a(this.f598a).reportEvent(this.b);
     }
 }

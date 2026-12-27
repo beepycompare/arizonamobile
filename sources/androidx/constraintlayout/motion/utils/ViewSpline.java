@@ -12,7 +12,6 @@ import io.appmetrica.analytics.coreutils.internal.StringUtils;
 import java.lang.reflect.Array;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
-/* loaded from: classes2.dex */
 public abstract class ViewSpline extends SplineSet {
     private static final String TAG = "ViewSpline";
 
@@ -161,86 +160,78 @@ public abstract class ViewSpline extends SplineSet {
         }
     }
 
-    /* loaded from: classes2.dex */
     static class ElevationSet extends ViewSpline {
         ElevationSet() {
         }
 
-        @Override // androidx.constraintlayout.motion.utils.ViewSpline
+        @Override
         public void setProperty(View view, float f) {
             view.setElevation(get(f));
         }
     }
 
-    /* loaded from: classes2.dex */
     static class AlphaSet extends ViewSpline {
         AlphaSet() {
         }
 
-        @Override // androidx.constraintlayout.motion.utils.ViewSpline
+        @Override
         public void setProperty(View view, float f) {
             view.setAlpha(get(f));
         }
     }
 
-    /* loaded from: classes2.dex */
     static class RotationSet extends ViewSpline {
         RotationSet() {
         }
 
-        @Override // androidx.constraintlayout.motion.utils.ViewSpline
+        @Override
         public void setProperty(View view, float f) {
             view.setRotation(get(f));
         }
     }
 
-    /* loaded from: classes2.dex */
     static class RotationXset extends ViewSpline {
         RotationXset() {
         }
 
-        @Override // androidx.constraintlayout.motion.utils.ViewSpline
+        @Override
         public void setProperty(View view, float f) {
             view.setRotationX(get(f));
         }
     }
 
-    /* loaded from: classes2.dex */
     static class RotationYset extends ViewSpline {
         RotationYset() {
         }
 
-        @Override // androidx.constraintlayout.motion.utils.ViewSpline
+        @Override
         public void setProperty(View view, float f) {
             view.setRotationY(get(f));
         }
     }
 
-    /* loaded from: classes2.dex */
     static class PivotXset extends ViewSpline {
         PivotXset() {
         }
 
-        @Override // androidx.constraintlayout.motion.utils.ViewSpline
+        @Override
         public void setProperty(View view, float f) {
             view.setPivotX(get(f));
         }
     }
 
-    /* loaded from: classes2.dex */
     static class PivotYset extends ViewSpline {
         PivotYset() {
         }
 
-        @Override // androidx.constraintlayout.motion.utils.ViewSpline
+        @Override
         public void setProperty(View view, float f) {
             view.setPivotY(get(f));
         }
     }
 
-    /* loaded from: classes2.dex */
     public static class PathRotate extends ViewSpline {
-        @Override // androidx.constraintlayout.motion.utils.ViewSpline
+        @Override
         public void setProperty(View view, float f) {
         }
 
@@ -249,62 +240,56 @@ public abstract class ViewSpline extends SplineSet {
         }
     }
 
-    /* loaded from: classes2.dex */
     static class ScaleXset extends ViewSpline {
         ScaleXset() {
         }
 
-        @Override // androidx.constraintlayout.motion.utils.ViewSpline
+        @Override
         public void setProperty(View view, float f) {
             view.setScaleX(get(f));
         }
     }
 
-    /* loaded from: classes2.dex */
     static class ScaleYset extends ViewSpline {
         ScaleYset() {
         }
 
-        @Override // androidx.constraintlayout.motion.utils.ViewSpline
+        @Override
         public void setProperty(View view, float f) {
             view.setScaleY(get(f));
         }
     }
 
-    /* loaded from: classes2.dex */
     static class TranslationXset extends ViewSpline {
         TranslationXset() {
         }
 
-        @Override // androidx.constraintlayout.motion.utils.ViewSpline
+        @Override
         public void setProperty(View view, float f) {
             view.setTranslationX(get(f));
         }
     }
 
-    /* loaded from: classes2.dex */
     static class TranslationYset extends ViewSpline {
         TranslationYset() {
         }
 
-        @Override // androidx.constraintlayout.motion.utils.ViewSpline
+        @Override
         public void setProperty(View view, float f) {
             view.setTranslationY(get(f));
         }
     }
 
-    /* loaded from: classes2.dex */
     static class TranslationZset extends ViewSpline {
         TranslationZset() {
         }
 
-        @Override // androidx.constraintlayout.motion.utils.ViewSpline
+        @Override
         public void setProperty(View view, float f) {
             view.setTranslationZ(get(f));
         }
     }
 
-    /* loaded from: classes2.dex */
     public static class CustomSet extends ViewSpline {
         String mAttributeName;
         SparseArray<ConstraintAttribute> mConstraintAttributeList;
@@ -315,7 +300,7 @@ public abstract class ViewSpline extends SplineSet {
             this.mConstraintAttributeList = sparseArray;
         }
 
-        @Override // androidx.constraintlayout.core.motion.utils.SplineSet
+        @Override
         public void setup(int i) {
             float[] fArr;
             int size = this.mConstraintAttributeList.size();
@@ -337,7 +322,7 @@ public abstract class ViewSpline extends SplineSet {
             this.mCurveFit = CurveFit.get(i, dArr, dArr2);
         }
 
-        @Override // androidx.constraintlayout.core.motion.utils.SplineSet
+        @Override
         public void setPoint(int i, float f) {
             throw new RuntimeException("call of custom attribute setPoint");
         }
@@ -346,21 +331,20 @@ public abstract class ViewSpline extends SplineSet {
             this.mConstraintAttributeList.append(i, constraintAttribute);
         }
 
-        @Override // androidx.constraintlayout.motion.utils.ViewSpline
+        @Override
         public void setProperty(View view, float f) {
             this.mCurveFit.getPos(f, this.mTempValues);
             CustomSupport.setInterpolatedValue(this.mConstraintAttributeList.valueAt(0), view, this.mTempValues);
         }
     }
 
-    /* loaded from: classes2.dex */
     static class ProgressSet extends ViewSpline {
         boolean mNoMethod = false;
 
         ProgressSet() {
         }
 
-        @Override // androidx.constraintlayout.motion.utils.ViewSpline
+        @Override
         public void setProperty(View view, float f) {
             Method method;
             if (view instanceof MotionLayout) {

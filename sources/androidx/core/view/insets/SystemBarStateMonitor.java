@@ -15,16 +15,13 @@ import androidx.core.view.WindowInsetsCompat;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes2.dex */
-public class SystemBarStateMonitor {
+class SystemBarStateMonitor {
     private int mColorHint;
     private final View mDetector;
     private final ArrayList<Callback> mCallbacks = new ArrayList<>();
     private Insets mInsets = Insets.NONE;
     private Insets mInsetsIgnoringVisibility = Insets.NONE;
 
-    /* loaded from: classes2.dex */
     interface Callback {
         void onAnimationEnd();
 
@@ -37,12 +34,11 @@ public class SystemBarStateMonitor {
         void onInsetsChanged(Insets insets, Insets insets2);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public SystemBarStateMonitor(final ViewGroup viewGroup) {
+    SystemBarStateMonitor(final ViewGroup viewGroup) {
         Drawable background = viewGroup.getBackground();
         this.mColorHint = background instanceof ColorDrawable ? ((ColorDrawable) background).getColor() : 0;
-        View view = new View(viewGroup.getContext()) { // from class: androidx.core.view.insets.SystemBarStateMonitor.1
-            @Override // android.view.View
+        View view = new View(viewGroup.getContext()) {
+            @Override
             protected void onConfigurationChanged(Configuration configuration) {
                 Drawable background2 = viewGroup.getBackground();
                 int color = background2 instanceof ColorDrawable ? ((ColorDrawable) background2).getColor() : 0;
@@ -57,16 +53,16 @@ public class SystemBarStateMonitor {
         this.mDetector = view;
         view.setVisibility(8);
         view.setWillNotDraw(true);
-        ViewCompat.setOnApplyWindowInsetsListener(view, new OnApplyWindowInsetsListener() { // from class: androidx.core.view.insets.SystemBarStateMonitor$$ExternalSyntheticLambda0
-            @Override // androidx.core.view.OnApplyWindowInsetsListener
+        ViewCompat.setOnApplyWindowInsetsListener(view, new OnApplyWindowInsetsListener() {
+            @Override
             public final WindowInsetsCompat onApplyWindowInsets(View view2, WindowInsetsCompat windowInsetsCompat) {
                 return SystemBarStateMonitor.this.m8726lambda$new$0$androidxcoreviewinsetsSystemBarStateMonitor(view2, windowInsetsCompat);
             }
         });
-        ViewCompat.setWindowInsetsAnimationCallback(view, new WindowInsetsAnimationCompat.Callback(0) { // from class: androidx.core.view.insets.SystemBarStateMonitor.2
+        ViewCompat.setWindowInsetsAnimationCallback(view, new WindowInsetsAnimationCompat.Callback(0) {
             private final HashMap<WindowInsetsAnimationCompat, Integer> mAnimationSidesMap = new HashMap<>();
 
-            @Override // androidx.core.view.WindowInsetsAnimationCompat.Callback
+            @Override
             public void onPrepare(WindowInsetsAnimationCompat windowInsetsAnimationCompat) {
                 if (animatesSystemBars(windowInsetsAnimationCompat)) {
                     for (int size = SystemBarStateMonitor.this.mCallbacks.size() - 1; size >= 0; size--) {
@@ -75,7 +71,7 @@ public class SystemBarStateMonitor {
                 }
             }
 
-            @Override // androidx.core.view.WindowInsetsAnimationCompat.Callback
+            @Override
             public WindowInsetsAnimationCompat.BoundsCompat onStart(WindowInsetsAnimationCompat windowInsetsAnimationCompat, WindowInsetsAnimationCompat.BoundsCompat boundsCompat) {
                 if (animatesSystemBars(windowInsetsAnimationCompat)) {
                     Insets upperBound = boundsCompat.getUpperBound();
@@ -96,7 +92,7 @@ public class SystemBarStateMonitor {
                 return boundsCompat;
             }
 
-            @Override // androidx.core.view.WindowInsetsAnimationCompat.Callback
+            @Override
             public WindowInsetsCompat onProgress(WindowInsetsCompat windowInsetsCompat, List<WindowInsetsAnimationCompat> list) {
                 RectF rectF = new RectF(1.0f, 1.0f, 1.0f, 1.0f);
                 int i = 0;
@@ -128,7 +124,7 @@ public class SystemBarStateMonitor {
                 return windowInsetsCompat;
             }
 
-            @Override // androidx.core.view.WindowInsetsAnimationCompat.Callback
+            @Override
             public void onEnd(WindowInsetsAnimationCompat windowInsetsAnimationCompat) {
                 if (animatesSystemBars(windowInsetsAnimationCompat)) {
                     this.mAnimationSidesMap.remove(windowInsetsAnimationCompat);
@@ -145,9 +141,7 @@ public class SystemBarStateMonitor {
         addViewWhenReady(viewGroup, view, 0);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$new$0$androidx-core-view-insets-SystemBarStateMonitor  reason: not valid java name */
-    public /* synthetic */ WindowInsetsCompat m8726lambda$new$0$androidxcoreviewinsetsSystemBarStateMonitor(View view, WindowInsetsCompat windowInsetsCompat) {
+    WindowInsetsCompat m8726lambda$new$0$androidxcoreviewinsetsSystemBarStateMonitor(View view, WindowInsetsCompat windowInsetsCompat) {
         Insets insets = getInsets(windowInsetsCompat);
         Insets insetsIgnoringVisibility = getInsetsIgnoringVisibility(windowInsetsCompat);
         if (!insets.equals(this.mInsets) || !insetsIgnoringVisibility.equals(this.mInsetsIgnoringVisibility)) {
@@ -177,14 +171,14 @@ public class SystemBarStateMonitor {
         if (view2 == null) {
             viewGroup.addView(view, i);
         } else {
-            view2.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() { // from class: androidx.core.view.insets.SystemBarStateMonitor.3
-                @Override // android.view.View.OnAttachStateChangeListener
+            view2.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
+                @Override
                 public void onViewAttachedToWindow(View view3) {
                     viewGroup.addView(view, i);
                     view3.removeOnAttachStateChangeListener(this);
                 }
 
-                @Override // android.view.View.OnAttachStateChangeListener
+                @Override
                 public void onViewDetachedFromWindow(View view3) {
                     viewGroup.addView(view, i);
                     view3.removeOnAttachStateChangeListener(this);
@@ -193,7 +187,6 @@ public class SystemBarStateMonitor {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public Insets getInsets(WindowInsetsCompat windowInsetsCompat) {
         return Insets.min(windowInsetsCompat.getInsets(WindowInsetsCompat.Type.systemBars()), windowInsetsCompat.getInsets(WindowInsetsCompat.Type.tappableElement()));
     }
@@ -202,8 +195,7 @@ public class SystemBarStateMonitor {
         return Insets.min(windowInsetsCompat.getInsetsIgnoringVisibility(WindowInsetsCompat.Type.systemBars()), windowInsetsCompat.getInsetsIgnoringVisibility(WindowInsetsCompat.Type.tappableElement()));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void addCallback(Callback callback) {
+    void addCallback(Callback callback) {
         if (this.mCallbacks.contains(callback)) {
             return;
         }
@@ -212,29 +204,24 @@ public class SystemBarStateMonitor {
         callback.onColorHintChanged(this.mColorHint);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void removeCallback(Callback callback) {
+    void removeCallback(Callback callback) {
         this.mCallbacks.remove(callback);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean hasCallback() {
+    boolean hasCallback() {
         return !this.mCallbacks.isEmpty();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void detachFromWindow() {
-        this.mDetector.post(new Runnable() { // from class: androidx.core.view.insets.SystemBarStateMonitor$$ExternalSyntheticLambda1
-            @Override // java.lang.Runnable
+    void detachFromWindow() {
+        this.mDetector.post(new Runnable() {
+            @Override
             public final void run() {
                 SystemBarStateMonitor.this.m8725xf3edbe07();
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$detachFromWindow$1$androidx-core-view-insets-SystemBarStateMonitor  reason: not valid java name */
-    public /* synthetic */ void m8725xf3edbe07() {
+    void m8725xf3edbe07() {
         ViewParent parent = this.mDetector.getParent();
         if (parent instanceof ViewGroup) {
             ((ViewGroup) parent).removeView(this.mDetector);

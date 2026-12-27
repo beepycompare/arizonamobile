@@ -67,9 +67,7 @@ import ru.mrlargha.feature.workshop.domain.SharpenRequest;
 import ru.mrlargha.feature.workshop.domain.WorkshopResponse;
 import ru.mrlargha.feature.workshop.presentation.adapters.SelectColorAdapter;
 import ru.mrlargha.feature.workshop.presentation.adapters.WorkshopAdapter;
-/* compiled from: PotionsScreen.kt */
 @Metadata(d1 = {"\u0000¬\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010 \n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\f\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\u001a\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0010\t\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0003\u0018\u00002\u00020\u00012\u00020\u0002:\u0001nB\u0017\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\u0006\u0010\u0005\u001a\u00020\u0006¢\u0006\u0004\b\u0007\u0010\bJ\u0010\u00104\u001a\u0002052\u0006\u00106\u001a\u00020\u0006H\u0002J\u0010\u00107\u001a\u0002052\u0006\u00106\u001a\u00020\u0006H\u0002J\b\u00108\u001a\u000209H\u0002J\b\u0010:\u001a\u000209H\u0002J\b\u0010;\u001a\u000209H\u0002J\u0010\u0010<\u001a\u0002092\u0006\u0010=\u001a\u000200H\u0002J\u0010\u0010>\u001a\u0002092\u0006\u0010?\u001a\u000200H\u0002J\u0010\u0010@\u001a\u0002092\u0006\u0010A\u001a\u000200H\u0002J\u0010\u0010B\u001a\u0002092\u0006\u0010C\u001a\u000200H\u0002J\u0010\u0010D\u001a\u0002092\u0006\u0010C\u001a\u000200H\u0002J\b\u0010E\u001a\u000209H\u0002J\b\u0010F\u001a\u000209H\u0002J\b\u0010G\u001a\u000209H\u0002J\u0010\u0010H\u001a\u0002092\u0006\u0010I\u001a\u000200H\u0002J\u0010\u0010J\u001a\u0002092\u0006\u0010K\u001a\u000200H\u0002J\u0010\u0010L\u001a\u0002092\u0006\u0010K\u001a\u000200H\u0002J\b\u0010M\u001a\u000209H\u0002J\u0010\u0010N\u001a\u0002092\u0006\u0010O\u001a\u00020\u0017H\u0002J\u0010\u0010P\u001a\u0002092\u0006\u0010O\u001a\u00020\u0017H\u0002J\u0010\u0010Q\u001a\u0002092\u0006\u0010O\u001a\u00020\u0017H\u0002J(\u0010R\u001a\u0002092\u0006\u0010S\u001a\u00020T2\u0006\u0010U\u001a\u00020V2\u0006\u0010W\u001a\u0002052\u0006\u0010X\u001a\u00020VH\u0002J\b\u0010Y\u001a\u000209H\u0002J\u0018\u0010Z\u001a\u0002092\u0006\u0010[\u001a\u0002052\u0006\u0010\\\u001a\u00020\u0006H\u0016J\u0010\u0010]\u001a\u0002092\u0006\u0010C\u001a\u000200H\u0002J\b\u0010^\u001a\u000209H\u0002J\u0018\u0010_\u001a\u0002092\u0006\u0010`\u001a\u00020a2\u0006\u0010b\u001a\u000200H\u0002J\u0018\u0010c\u001a\u0002092\u0006\u0010[\u001a\u0002052\u0006\u0010\\\u001a\u00020\u0006H\u0002J\u0010\u0010d\u001a\u0002092\u0006\u0010e\u001a\u00020fH\u0002J\b\u0010g\u001a\u000209H\u0002J\u0010\u0010h\u001a\u0002092\u0006\u0010?\u001a\u000200H\u0016J\u0010\u0010i\u001a\u0002092\u0006\u0010?\u001a\u000200H\u0016J\u0010\u0010j\u001a\u0002092\u0006\u0010k\u001a\u00020lH\u0016J\b\u0010m\u001a\u000209H\u0002R\u000e\u0010\t\u001a\u00020\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u000eX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0010X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\u0012X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\u0014X\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010\u0015\u001a\n\u0012\u0004\u0012\u00020\u0017\u0018\u00010\u0016X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010\u0018\u001a\b\u0012\u0004\u0012\u00020\u00170\u0016X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010\u0019\u001a\b\u0012\u0004\u0012\u00020\u00060\u001aX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001b\u001a\u00020\u001cX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001d\u001a\u00020\u001eX\u0082.¢\u0006\u0002\n\u0000R\u000e\u0010\u001f\u001a\u00020\u0006X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010 \u001a\u00020\u0006X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010!\u001a\u00020\u0006X\u0082D¢\u0006\u0002\n\u0000R\u000e\u0010\"\u001a\u00020#X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010$\u001a\u00020#X\u0082\u000e¢\u0006\u0002\n\u0000R\u0011\u0010%\u001a\u00020#¢\u0006\b\n\u0000\u001a\u0004\b&\u0010'R\u000e\u0010(\u001a\u00020\u0006X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010)\u001a\u00020\u0006X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010*\u001a\u00020\u0006X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010+\u001a\u0004\u0018\u00010\u0017X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010,\u001a\u0004\u0018\u00010\u0017X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010-\u001a\u0004\u0018\u00010\u0017X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010.\u001a\u00020\u0006X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010/\u001a\u000200X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u00101\u001a\u000202X\u0082.¢\u0006\u0002\n\u0000R\u000e\u00103\u001a\u000200X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006o"}, d2 = {"Lru/mrlargha/feature/workshop/presentation/PotionsScreen;", "Lru/mrlargha/commonui/core/SAMPUIElement;", "Lru/mrlargha/commonui/elements/authorization/presentation/InterfaceController;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "<init>", "(Landroid/app/Activity;I)V", "potionScreen", "Landroidx/constraintlayout/widget/ConstraintLayout;", "binding", "Lru/mrlargha/feature/workshop/databinding/PotionsScreenBinding;", "frontendNotifier", "Lru/mrlargha/commonui/core/IBackendNotifier;", "db", "Lru/mrlargha/commonui/domain/db/AppDatabase;", "inventoryCollectorJob", "Lkotlinx/coroutines/CompletableJob;", "inventoryScope", "Lkotlinx/coroutines/CoroutineScope;", "inventoryList", "", "Lru/mrlargha/commonui/elements/inventory/domain/models/InventoryItem;", "inventoryItemList", "availableList", "", "inventoryAdapter", "Lru/mrlargha/feature/workshop/presentation/adapters/WorkshopAdapter;", "colorsAdapter", "Lru/mrlargha/feature/workshop/presentation/adapters/SelectColorAdapter;", "selectedColor", "progress", "progressIncrement", "progressHandler", "Landroid/os/Handler;", "incrementHandler", "handler", "getHandler", "()Landroid/os/Handler;", "leftItemIndex", "centerItemIndex", "rightItemIndex", "currentItem", "currentStoneBench", "currentPaintItem", "currentScreenType", "isDisableAll", "", "runnable", "Ljava/lang/Runnable;", "btnIsClicked", "text", "", "resId", "paddedText", "clearFields", "", "initViewSize", "clearAllField", "clearItemsMainFieldClicked", "sendRequest", "setCountsVisibility", "visible", "leftItemUi", "isLocked", "btnSharpenEnableStatus", "isEnabled", "btnPaintEnableStatus", "sendRightItemData", "paintingScreenType", "fixingScreenType", "changeInventoryType", "isFixingScreen", "visibilityLeftRightViews", "isVisible", "paintingScreen", "initColors", "updateMainField", "item", "updateRightField", "updateLeftField", "clearViewFromItem", "imageView", "Landroid/widget/ImageView;", "textView", "Landroid/widget/TextView;", "message", "view", "addLockedItems", "onBackendMessageHandled", "data", "subId", "enableStatusButtons", "refreshData", "startProgressBarAnimation", "time", "", "stop", "sendData", "initItemInfo", "response", "Lru/mrlargha/feature/workshop/domain/WorkshopResponse;", "getInventoryList", "setVisibility", "setVisible", "onRemovedFromStore", "reason", "Lru/mrlargha/commonui/core/cache/UIElementEvictionReason;", "closeScreen", "Spawner", "workshop"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class PotionsScreen extends SAMPUIElement implements InterfaceController {
     private List<Integer> availableList;
     private final PotionsScreenBinding binding;
@@ -99,7 +97,6 @@ public final class PotionsScreen extends SAMPUIElement implements InterfaceContr
     private Runnable runnable;
     private int selectedColor;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public PotionsScreen(Activity targetActivity, int i) {
         super(targetActivity, i);
         Intrinsics.checkNotNullParameter(targetActivity, "targetActivity");
@@ -118,8 +115,8 @@ public final class PotionsScreen extends SAMPUIElement implements InterfaceContr
         this.inventoryScope = CoroutineScopeKt.CoroutineScope(SupervisorJob$default.plus(Dispatchers.getIO()));
         this.inventoryItemList = new ArrayList();
         this.availableList = CollectionsKt.listOf((Object[]) new Integer[]{6366, 7798, 8291});
-        WorkshopAdapter workshopAdapter = new WorkshopAdapter(new Function1() { // from class: ru.mrlargha.feature.workshop.presentation.PotionsScreen$$ExternalSyntheticLambda3
-            @Override // kotlin.jvm.functions.Function1
+        WorkshopAdapter workshopAdapter = new WorkshopAdapter(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return PotionsScreen.inventoryAdapter$lambda$0(PotionsScreen.this, (InventoryItem) obj);
             }
@@ -141,38 +138,38 @@ public final class PotionsScreen extends SAMPUIElement implements InterfaceContr
         bind.rvMainInventory.setAdapter(workshopAdapter);
         getInventoryList();
         initColors();
-        bind.btnSharpenItem.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.workshop.presentation.PotionsScreen$$ExternalSyntheticLambda4
-            @Override // android.view.View.OnClickListener
+        bind.btnSharpenItem.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 PotionsScreen._init_$lambda$0(PotionsScreen.this, view);
             }
         });
-        bind.btnPaintItem.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.workshop.presentation.PotionsScreen$$ExternalSyntheticLambda5
-            @Override // android.view.View.OnClickListener
+        bind.btnPaintItem.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 PotionsScreen._init_$lambda$1(PotionsScreen.this, view);
             }
         });
-        bind.mainItemField.parentLayout.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.workshop.presentation.PotionsScreen$$ExternalSyntheticLambda6
-            @Override // android.view.View.OnClickListener
+        bind.mainItemField.parentLayout.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 PotionsScreen._init_$lambda$2(PotionsScreen.this, view);
             }
         });
-        bind.rightItemField.item.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.workshop.presentation.PotionsScreen$$ExternalSyntheticLambda7
-            @Override // android.view.View.OnClickListener
+        bind.rightItemField.item.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 PotionsScreen._init_$lambda$3(PotionsScreen.this, view);
             }
         });
-        bind.leftItemField.item.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.workshop.presentation.PotionsScreen$$ExternalSyntheticLambda8
-            @Override // android.view.View.OnClickListener
+        bind.leftItemField.item.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 PotionsScreen._init_$lambda$4(PotionsScreen.this, view);
             }
         });
-        bind.btnBack.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.workshop.presentation.PotionsScreen$$ExternalSyntheticLambda9
-            @Override // android.view.View.OnClickListener
+        bind.btnBack.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 PotionsScreen.this.closeScreen();
             }
@@ -190,13 +187,12 @@ public final class PotionsScreen extends SAMPUIElement implements InterfaceContr
         initViewSize();
     }
 
-    @Override // ru.mrlargha.commonui.elements.authorization.presentation.InterfaceController
-    public /* bridge */ void onRemovedFromAuthorizationFlow() {
+    @Override
+    public void onRemovedFromAuthorizationFlow() {
         super.onRemovedFromAuthorizationFlow();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit inventoryAdapter$lambda$0(PotionsScreen potionsScreen, InventoryItem it) {
+    static final Unit inventoryAdapter$lambda$0(PotionsScreen potionsScreen, InventoryItem it) {
         Intrinsics.checkNotNullParameter(it, "it");
         if (CollectionsKt.contains(potionsScreen.availableList, it.getItem())) {
             if (potionsScreen.centerItemIndex == -1) {
@@ -223,8 +219,7 @@ public final class PotionsScreen extends SAMPUIElement implements InterfaceContr
         return text(i) + " ";
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void _init_$lambda$0(PotionsScreen potionsScreen, View view) {
+    static final void _init_$lambda$0(PotionsScreen potionsScreen, View view) {
         if (potionsScreen.btnIsClicked) {
             return;
         }
@@ -232,8 +227,7 @@ public final class PotionsScreen extends SAMPUIElement implements InterfaceContr
         potionsScreen.btnIsClicked = true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void _init_$lambda$1(PotionsScreen potionsScreen, View view) {
+    static final void _init_$lambda$1(PotionsScreen potionsScreen, View view) {
         if (UtilsKt.isArizonaType() && potionsScreen.currentScreenType == 1) {
             potionsScreen.sendData(StringKt.toStringJson(0), 4);
         } else {
@@ -241,16 +235,14 @@ public final class PotionsScreen extends SAMPUIElement implements InterfaceContr
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void _init_$lambda$2(PotionsScreen potionsScreen, View view) {
+    static final void _init_$lambda$2(PotionsScreen potionsScreen, View view) {
         if (potionsScreen.centerItemIndex == -1) {
             return;
         }
         potionsScreen.clearFields();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void _init_$lambda$3(PotionsScreen potionsScreen, View view) {
+    static final void _init_$lambda$3(PotionsScreen potionsScreen, View view) {
         if (potionsScreen.rightItemIndex == -1) {
             return;
         }
@@ -269,8 +261,7 @@ public final class PotionsScreen extends SAMPUIElement implements InterfaceContr
         potionsScreen.currentStoneBench = null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void _init_$lambda$4(PotionsScreen potionsScreen, View view) {
+    static final void _init_$lambda$4(PotionsScreen potionsScreen, View view) {
         if (potionsScreen.leftItemIndex == -1) {
             return;
         }
@@ -572,8 +563,8 @@ public final class PotionsScreen extends SAMPUIElement implements InterfaceContr
 
     private final void initColors() {
         List mutableList = CollectionsKt.toMutableList((Collection) ConstantsKt.getColorList());
-        this.colorsAdapter = new SelectColorAdapter(new Function2() { // from class: ru.mrlargha.feature.workshop.presentation.PotionsScreen$$ExternalSyntheticLambda2
-            @Override // kotlin.jvm.functions.Function2
+        this.colorsAdapter = new SelectColorAdapter(new Function2() {
+            @Override
             public final Object invoke(Object obj, Object obj2) {
                 return PotionsScreen.initColors$lambda$0(PotionsScreen.this, ((Integer) obj).intValue(), (ItemColor) obj2);
             }
@@ -602,8 +593,7 @@ public final class PotionsScreen extends SAMPUIElement implements InterfaceContr
         selectColorAdapter2.notifyDataSetChanged();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit initColors$lambda$0(PotionsScreen potionsScreen, int i, ItemColor itemColor) {
+    static final Unit initColors$lambda$0(PotionsScreen potionsScreen, int i, ItemColor itemColor) {
         Intrinsics.checkNotNullParameter(itemColor, "<unused var>");
         if (potionsScreen.isDisableAll) {
             return Unit.INSTANCE;
@@ -765,7 +755,6 @@ public final class PotionsScreen extends SAMPUIElement implements InterfaceContr
         textView2.setText("");
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void addLockedItems() {
         List mutableListOf = CollectionsKt.mutableListOf(0);
         this.inventoryItemList.clear();
@@ -787,7 +776,7 @@ public final class PotionsScreen extends SAMPUIElement implements InterfaceContr
         this.inventoryAdapter.submitList(CollectionsKt.toList(this.inventoryItemList));
     }
 
-    @Override // ru.mrlargha.commonui.core.SAMPUIElement
+    @Override
     public void onBackendMessageHandled(String data, int i) {
         Object obj;
         Integer itemStrength;
@@ -813,8 +802,8 @@ public final class PotionsScreen extends SAMPUIElement implements InterfaceContr
                 ImageView ivBgSharpResult = this.binding.ivBgSharpResult;
                 Intrinsics.checkNotNullExpressionValue(ivBgSharpResult, "ivBgSharpResult");
                 ivBgSharpResult.setVisibility(0);
-                this.incrementHandler.postDelayed(new Runnable() { // from class: ru.mrlargha.feature.workshop.presentation.PotionsScreen$$ExternalSyntheticLambda0
-                    @Override // java.lang.Runnable
+                this.incrementHandler.postDelayed(new Runnable() {
+                    @Override
                     public final void run() {
                         PotionsScreen.onBackendMessageHandled$lambda$0(PotionsScreen.this);
                     }
@@ -851,8 +840,8 @@ public final class PotionsScreen extends SAMPUIElement implements InterfaceContr
                 } else if (success == 1) {
                     this.binding.ivBgSharpResult.setBackgroundResource(ru.mrlargha.commonui.R.drawable.bg_tradeshop_test_green);
                 }
-                this.incrementHandler.postDelayed(new Runnable() { // from class: ru.mrlargha.feature.workshop.presentation.PotionsScreen$$ExternalSyntheticLambda1
-                    @Override // java.lang.Runnable
+                this.incrementHandler.postDelayed(new Runnable() {
+                    @Override
                     public final void run() {
                         PotionsScreen.onBackendMessageHandled$lambda$1(PotionsScreen.this);
                     }
@@ -998,15 +987,13 @@ public final class PotionsScreen extends SAMPUIElement implements InterfaceContr
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void onBackendMessageHandled$lambda$0(PotionsScreen potionsScreen) {
+    static final void onBackendMessageHandled$lambda$0(PotionsScreen potionsScreen) {
         ImageView ivBgSharpResult = potionsScreen.binding.ivBgSharpResult;
         Intrinsics.checkNotNullExpressionValue(ivBgSharpResult, "ivBgSharpResult");
         ivBgSharpResult.setVisibility(8);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void onBackendMessageHandled$lambda$1(PotionsScreen potionsScreen) {
+    static final void onBackendMessageHandled$lambda$1(PotionsScreen potionsScreen) {
         potionsScreen.refreshData();
         potionsScreen.addLockedItems();
     }
@@ -1087,8 +1074,8 @@ public final class PotionsScreen extends SAMPUIElement implements InterfaceContr
     private final void startProgressBarAnimation(final long j, boolean z) {
         this.progress = 0;
         this.binding.progressBar.setMax(100);
-        Runnable runnable = new Runnable() { // from class: ru.mrlargha.feature.workshop.presentation.PotionsScreen$startProgressBarAnimation$1
-            @Override // java.lang.Runnable
+        Runnable runnable = new Runnable() {
+            @Override
             public void run() {
                 int i;
                 PotionsScreenBinding potionsScreenBinding;
@@ -1133,35 +1120,33 @@ public final class PotionsScreen extends SAMPUIElement implements InterfaceContr
         BuildersKt__Builders_commonKt.launch$default(this.inventoryScope, null, null, new PotionsScreen$getInventoryList$1(this, null), 3, null);
     }
 
-    @Override // ru.mrlargha.commonui.core.SAMPUIElement
+    @Override
     public void setVisibility(boolean z) {
         super.setVisibility(z);
     }
 
-    /* compiled from: PotionsScreen.kt */
     @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\"\n\u0002\u0018\u0002\n\u0002\b\u0003\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0018\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\tH\u0016R\u001a\u0010\n\u001a\b\u0012\u0004\u0012\u00020\f0\u000bX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000e¨\u0006\u000f"}, d2 = {"Lru/mrlargha/feature/workshop/presentation/PotionsScreen$Spawner;", "Lru/mrlargha/commonui/core/UIElementAbstractSpawner;", "<init>", "()V", "create", "Lru/mrlargha/commonui/core/SAMPUIElement;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "correctIds", "", "Lru/mrlargha/commonui/core/UIElementID;", "getCorrectIds", "()Ljava/util/Set;", "workshop"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Spawner extends UIElementAbstractSpawner {
         private final Set<UIElementID> correctIds = SetsKt.setOf(UIElementID.POTIONS);
 
-        @Override // ru.mrlargha.commonui.core.UIElementAbstractSpawner
+        @Override
         public SAMPUIElement create(Activity targetActivity, int i) {
             Intrinsics.checkNotNullParameter(targetActivity, "targetActivity");
             return new PotionsScreen(targetActivity, i);
         }
 
-        @Override // ru.mrlargha.commonui.core.UIElementAbstractSpawner
+        @Override
         public Set<UIElementID> getCorrectIds() {
             return this.correctIds;
         }
     }
 
-    @Override // ru.mrlargha.commonui.elements.authorization.presentation.InterfaceController
+    @Override
     public void setVisible(boolean z) {
         this.binding.parentLayout.setVisibility(z ? 0 : 8);
     }
 
-    @Override // ru.mrlargha.commonui.core.SAMPUIElement
+    @Override
     public void onRemovedFromStore(UIElementEvictionReason reason) {
         Intrinsics.checkNotNullParameter(reason, "reason");
         Job.cancel$default((Job) this.inventoryCollectorJob, (CancellationException) null, 1, (Object) null);
@@ -1171,7 +1156,6 @@ public final class PotionsScreen extends SAMPUIElement implements InterfaceContr
         super.onRemovedFromStore(reason);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void closeScreen() {
         this.frontendNotifier.setUIElementVisible(UIElementID.POTIONS.getId(), false);
         getNotifier().requestRemoveUIElement(this);

@@ -4,8 +4,6 @@ import com.google.android.gms.common.api.Releasable;
 import com.google.android.gms.common.api.Result;
 import com.google.android.gms.common.api.Status;
 import com.google.android.gms.common.data.DataHolder;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public abstract class DataHolderResult implements Result, Releasable {
     protected final DataHolder mDataHolder;
     protected final Status mStatus;
@@ -19,12 +17,12 @@ public abstract class DataHolderResult implements Result, Releasable {
         this.mDataHolder = dataHolder;
     }
 
-    @Override // com.google.android.gms.common.api.Result
+    @Override
     public Status getStatus() {
         return this.mStatus;
     }
 
-    @Override // com.google.android.gms.common.api.Releasable
+    @Override
     public void release() {
         DataHolder dataHolder = this.mDataHolder;
         if (dataHolder != null) {

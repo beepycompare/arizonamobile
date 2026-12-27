@@ -5,15 +5,14 @@ import android.graphics.Canvas;
 import android.util.AttributeSet;
 import android.view.View;
 import androidx.constraintlayout.widget.ConstraintLayout;
-/* loaded from: classes2.dex */
 public class Guideline extends View {
     private boolean mFilterRedundantCalls;
 
-    @Override // android.view.View
+    @Override
     public void draw(Canvas canvas) {
     }
 
-    @Override // android.view.View
+    @Override
     public void setVisibility(int i) {
     }
 
@@ -41,7 +40,7 @@ public class Guideline extends View {
         super.setVisibility(8);
     }
 
-    @Override // android.view.View
+    @Override
     protected void onMeasure(int i, int i2) {
         setMeasuredDimension(0, 0);
     }

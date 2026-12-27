@@ -8,14 +8,11 @@ import kotlin.Metadata;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.FunctionAdapter;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: singletonImageLoaders.kt */
 @Metadata(k = 3, mv = {2, 2, 0}, xi = 48)
-/* loaded from: classes3.dex */
 final class SingletonImageLoadersKt$sam$coil3_SingletonImageLoader_Factory$0 implements SingletonImageLoader.Factory, FunctionAdapter {
-    private final /* synthetic */ Function1 function;
+    private final Function1 function;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public SingletonImageLoadersKt$sam$coil3_SingletonImageLoader_Factory$0(Function1 function1) {
+    SingletonImageLoadersKt$sam$coil3_SingletonImageLoader_Factory$0(Function1 function1) {
         this.function = function1;
     }
 
@@ -26,7 +23,7 @@ final class SingletonImageLoadersKt$sam$coil3_SingletonImageLoader_Factory$0 imp
         return false;
     }
 
-    @Override // kotlin.jvm.internal.FunctionAdapter
+    @Override
     public final Function<?> getFunctionDelegate() {
         return this.function;
     }
@@ -35,8 +32,8 @@ final class SingletonImageLoadersKt$sam$coil3_SingletonImageLoader_Factory$0 imp
         return getFunctionDelegate().hashCode();
     }
 
-    @Override // coil3.SingletonImageLoader.Factory
-    public final /* synthetic */ ImageLoader newImageLoader(Context context) {
+    @Override
+    public final ImageLoader newImageLoader(Context context) {
         return (ImageLoader) this.function.invoke(context);
     }
 }

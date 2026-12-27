@@ -7,11 +7,8 @@ import com.google.android.gms.common.internal.BaseGmsClient;
 import com.google.android.gms.common.internal.IAccountAccessor;
 import java.util.Objects;
 import java.util.Set;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
-public final class zabn implements BaseGmsClient.ConnectionProgressReportCallbacks, zacl {
-    final /* synthetic */ GoogleApiManager zaa;
+final class zabn implements BaseGmsClient.ConnectionProgressReportCallbacks, zacl {
+    final GoogleApiManager zaa;
     private final Api.Client zab;
     private final ApiKey zac;
     private IAccountAccessor zad;
@@ -28,8 +25,6 @@ public final class zabn implements BaseGmsClient.ConnectionProgressReportCallbac
         this.zac = apiKey;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: zah */
     public final void zad() {
         IAccountAccessor iAccountAccessor;
         if (!this.zaf || (iAccountAccessor = this.zad) == null) {
@@ -38,12 +33,12 @@ public final class zabn implements BaseGmsClient.ConnectionProgressReportCallbac
         this.zab.getRemoteService(iAccountAccessor, this.zae);
     }
 
-    @Override // com.google.android.gms.common.internal.BaseGmsClient.ConnectionProgressReportCallbacks
+    @Override
     public final void onReportServiceBinding(ConnectionResult connectionResult) {
         this.zaa.zaF().post(new zabm(this, connectionResult));
     }
 
-    @Override // com.google.android.gms.common.api.internal.zacl
+    @Override
     public final void zaa(ConnectionResult connectionResult) {
         zabk zabkVar = (zabk) this.zaa.zaC().get(this.zac);
         if (zabkVar != null) {
@@ -51,7 +46,7 @@ public final class zabn implements BaseGmsClient.ConnectionProgressReportCallbac
         }
     }
 
-    @Override // com.google.android.gms.common.api.internal.zacl
+    @Override
     public final void zab(int i) {
         zabk zabkVar = (zabk) this.zaa.zaC().get(this.zac);
         if (zabkVar != null) {
@@ -63,22 +58,19 @@ public final class zabn implements BaseGmsClient.ConnectionProgressReportCallbac
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ Api.Client zae() {
+    final Api.Client zae() {
         return this.zab;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ ApiKey zaf() {
+    final ApiKey zaf() {
         return this.zac;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zag(boolean z) {
+    final void zag(boolean z) {
         this.zaf = true;
     }
 
-    @Override // com.google.android.gms.common.api.internal.zacl
+    @Override
     public final void zac(IAccountAccessor iAccountAccessor, Set set) {
         if (iAccountAccessor == null || set == null) {
             Log.wtf("GoogleApiManager", "Received null response from onSignInSuccess", new Exception());

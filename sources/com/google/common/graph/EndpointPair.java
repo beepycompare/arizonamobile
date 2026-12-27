@@ -9,7 +9,6 @@ import java.util.Iterator;
 import javax.annotation.CheckForNull;
 @Immutable(containerOf = {"N"})
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public abstract class EndpointPair<N> implements Iterable<N> {
     private final N nodeU;
     private final N nodeV;
@@ -37,13 +36,11 @@ public abstract class EndpointPair<N> implements Iterable<N> {
         return new Unordered(nodeV, nodeU);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <N> EndpointPair<N> of(Graph<?> graph, N nodeU, N nodeV) {
+    static <N> EndpointPair<N> of(Graph<?> graph, N nodeU, N nodeV) {
         return graph.isDirected() ? ordered(nodeU, nodeV) : unordered(nodeU, nodeV);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <N> EndpointPair<N> of(Network<?, ?> network, N nodeU, N nodeV) {
+    static <N> EndpointPair<N> of(Network<?, ?> network, N nodeU, N nodeV) {
         return network.isDirected() ? ordered(nodeU, nodeV) : unordered(nodeU, nodeV);
     }
 
@@ -67,21 +64,19 @@ public abstract class EndpointPair<N> implements Iterable<N> {
         throw new IllegalArgumentException("EndpointPair " + this + " does not contain node " + node);
     }
 
-    @Override // java.lang.Iterable
+    @Override
     public final UnmodifiableIterator<N> iterator() {
         return Iterators.forArray(this.nodeU, this.nodeV);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class Ordered<N> extends EndpointPair<N> {
-        @Override // com.google.common.graph.EndpointPair
+    private static final class Ordered<N> extends EndpointPair<N> {
+        @Override
         public boolean isOrdered() {
             return true;
         }
 
-        @Override // com.google.common.graph.EndpointPair, java.lang.Iterable
-        public /* bridge */ /* synthetic */ Iterator iterator() {
+        @Override
+        public Iterator iterator() {
             return super.iterator();
         }
 
@@ -89,17 +84,17 @@ public abstract class EndpointPair<N> implements Iterable<N> {
             super(source, target);
         }
 
-        @Override // com.google.common.graph.EndpointPair
+        @Override
         public N source() {
             return nodeU();
         }
 
-        @Override // com.google.common.graph.EndpointPair
+        @Override
         public N target() {
             return nodeV();
         }
 
-        @Override // com.google.common.graph.EndpointPair
+        @Override
         public boolean equals(@CheckForNull Object obj) {
             if (obj == this) {
                 return true;
@@ -111,7 +106,7 @@ public abstract class EndpointPair<N> implements Iterable<N> {
             return false;
         }
 
-        @Override // com.google.common.graph.EndpointPair
+        @Override
         public int hashCode() {
             return Objects.hashCode(source(), target());
         }
@@ -121,16 +116,14 @@ public abstract class EndpointPair<N> implements Iterable<N> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class Unordered<N> extends EndpointPair<N> {
-        @Override // com.google.common.graph.EndpointPair
+    private static final class Unordered<N> extends EndpointPair<N> {
+        @Override
         public boolean isOrdered() {
             return false;
         }
 
-        @Override // com.google.common.graph.EndpointPair, java.lang.Iterable
-        public /* bridge */ /* synthetic */ Iterator iterator() {
+        @Override
+        public Iterator iterator() {
             return super.iterator();
         }
 
@@ -138,17 +131,17 @@ public abstract class EndpointPair<N> implements Iterable<N> {
             super(nodeU, nodeV);
         }
 
-        @Override // com.google.common.graph.EndpointPair
+        @Override
         public N source() {
             throw new UnsupportedOperationException("Cannot call source()/target() on a EndpointPair from an undirected graph. Consider calling adjacentNode(node) if you already have a node, or nodeU()/nodeV() if you don't.");
         }
 
-        @Override // com.google.common.graph.EndpointPair
+        @Override
         public N target() {
             throw new UnsupportedOperationException("Cannot call source()/target() on a EndpointPair from an undirected graph. Consider calling adjacentNode(node) if you already have a node, or nodeU()/nodeV() if you don't.");
         }
 
-        @Override // com.google.common.graph.EndpointPair
+        @Override
         public boolean equals(@CheckForNull Object obj) {
             if (obj == this) {
                 return true;
@@ -166,7 +159,7 @@ public abstract class EndpointPair<N> implements Iterable<N> {
             return false;
         }
 
-        @Override // com.google.common.graph.EndpointPair
+        @Override
         public int hashCode() {
             return nodeU().hashCode() + nodeV().hashCode();
         }

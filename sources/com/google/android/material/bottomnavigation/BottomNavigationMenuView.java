@@ -9,7 +9,6 @@ import com.google.android.material.navigation.NavigationBarItemView;
 import com.google.android.material.navigation.NavigationBarMenuView;
 import java.util.ArrayList;
 import java.util.List;
-/* loaded from: classes4.dex */
 public class BottomNavigationMenuView extends NavigationBarMenuView {
     private final int activeItemMaxWidth;
     private final int activeItemMinWidth;
@@ -31,7 +30,7 @@ public class BottomNavigationMenuView extends NavigationBarMenuView {
         this.activeItemMinWidth = resources.getDimensionPixelSize(R.dimen.design_bottom_navigation_active_item_min_width);
     }
 
-    @Override // android.view.View
+    @Override
     protected void onMeasure(int i, int i2) {
         int i3;
         int i4;
@@ -125,7 +124,7 @@ public class BottomNavigationMenuView extends NavigationBarMenuView {
         setMeasuredDimension(i3, Math.max(i4, getSuggestedMinimumHeight()));
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
         int childCount = getChildCount();
         int i5 = i3 - i;
@@ -153,7 +152,7 @@ public class BottomNavigationMenuView extends NavigationBarMenuView {
         return this.itemHorizontalTranslationEnabled;
     }
 
-    @Override // com.google.android.material.navigation.NavigationBarMenuView
+    @Override
     protected NavigationBarItemView createNavigationBarItemView(Context context) {
         return new BottomNavigationItemView(context);
     }

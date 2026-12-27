@@ -2,7 +2,6 @@ package com.google.firebase.installations.remote;
 
 import com.google.firebase.installations.Utils;
 import java.util.concurrent.TimeUnit;
-/* loaded from: classes4.dex */
 class RequestLimiter {
     private static final long MAXIMUM_BACKOFF_DURATION_FOR_CONFIGURATION_ERRORS = TimeUnit.HOURS.toMillis(24);
     private static final long MAXIMUM_BACKOFF_DURATION_FOR_SERVER_ERRORS = TimeUnit.MINUTES.toMillis(30);
@@ -25,8 +24,7 @@ class RequestLimiter {
         this.utils = utils;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public RequestLimiter() {
+    RequestLimiter() {
         this.utils = Utils.getInstance();
     }
 

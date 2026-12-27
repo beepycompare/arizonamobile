@@ -6,7 +6,6 @@ import androidx.media3.common.MimeTypes;
 import androidx.media3.common.util.ParsableByteArray;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
-/* loaded from: classes3.dex */
 public final class PictureFrame implements Metadata.Entry {
     public final int colors;
     public final int depth;
@@ -28,7 +27,7 @@ public final class PictureFrame implements Metadata.Entry {
         this.pictureData = bArr;
     }
 
-    @Override // androidx.media3.common.Metadata.Entry
+    @Override
     public void populateMediaMetadata(MediaMetadata.Builder builder) {
         builder.maybeSetArtworkData(this.pictureData, this.pictureType);
     }

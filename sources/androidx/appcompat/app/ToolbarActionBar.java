@@ -22,7 +22,6 @@ import androidx.appcompat.widget.ToolbarWidgetWrapper;
 import androidx.core.util.Preconditions;
 import androidx.core.view.ViewCompat;
 import java.util.ArrayList;
-/* loaded from: classes.dex */
 class ToolbarActionBar extends ActionBar {
     final DecorToolbar mDecorToolbar;
     private boolean mLastMenuVisibility;
@@ -32,57 +31,56 @@ class ToolbarActionBar extends ActionBar {
     boolean mToolbarMenuPrepared;
     final Window.Callback mWindowCallback;
     private ArrayList<ActionBar.OnMenuVisibilityListener> mMenuVisibilityListeners = new ArrayList<>();
-    private final Runnable mMenuInvalidator = new Runnable() { // from class: androidx.appcompat.app.ToolbarActionBar.1
-        @Override // java.lang.Runnable
+    private final Runnable mMenuInvalidator = new Runnable() {
+        @Override
         public void run() {
             ToolbarActionBar.this.populateOptionsMenu();
         }
     };
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public int getNavigationItemCount() {
         return 0;
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public int getNavigationMode() {
         return 0;
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public int getSelectedNavigationIndex() {
         return -1;
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public int getTabCount() {
         return 0;
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setDefaultDisplayHomeAsUpEnabled(boolean z) {
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setHomeButtonEnabled(boolean z) {
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setShowHideAnimationEnabled(boolean z) {
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setSplitBackgroundDrawable(Drawable drawable) {
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setStackedBackgroundDrawable(Drawable drawable) {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ToolbarActionBar(Toolbar toolbar, CharSequence charSequence, Window.Callback callback) {
-        Toolbar.OnMenuItemClickListener onMenuItemClickListener = new Toolbar.OnMenuItemClickListener() { // from class: androidx.appcompat.app.ToolbarActionBar.2
-            @Override // androidx.appcompat.widget.Toolbar.OnMenuItemClickListener
+    ToolbarActionBar(Toolbar toolbar, CharSequence charSequence, Window.Callback callback) {
+        Toolbar.OnMenuItemClickListener onMenuItemClickListener = new Toolbar.OnMenuItemClickListener() {
+            @Override
             public boolean onMenuItemClick(MenuItem menuItem) {
                 return ToolbarActionBar.this.mWindowCallback.onMenuItemSelected(0, menuItem);
             }
@@ -98,12 +96,12 @@ class ToolbarActionBar extends ActionBar {
         this.mMenuCallback = new ToolbarMenuCallback();
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setCustomView(View view) {
         setCustomView(view, new ActionBar.LayoutParams(-2, -2));
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setCustomView(View view, ActionBar.LayoutParams layoutParams) {
         if (view != null) {
             view.setLayoutParams(layoutParams);
@@ -111,82 +109,82 @@ class ToolbarActionBar extends ActionBar {
         this.mDecorToolbar.setCustomView(view);
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setCustomView(int i) {
         setCustomView(LayoutInflater.from(this.mDecorToolbar.getContext()).inflate(i, this.mDecorToolbar.getViewGroup(), false));
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setIcon(int i) {
         this.mDecorToolbar.setIcon(i);
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setIcon(Drawable drawable) {
         this.mDecorToolbar.setIcon(drawable);
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setLogo(int i) {
         this.mDecorToolbar.setLogo(i);
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setLogo(Drawable drawable) {
         this.mDecorToolbar.setLogo(drawable);
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setElevation(float f) {
         ViewCompat.setElevation(this.mDecorToolbar.getViewGroup(), f);
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public float getElevation() {
         return ViewCompat.getElevation(this.mDecorToolbar.getViewGroup());
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public Context getThemedContext() {
         return this.mDecorToolbar.getContext();
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public boolean isTitleTruncated() {
         return super.isTitleTruncated();
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setHomeAsUpIndicator(Drawable drawable) {
         this.mDecorToolbar.setNavigationIcon(drawable);
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setHomeAsUpIndicator(int i) {
         this.mDecorToolbar.setNavigationIcon(i);
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setHomeActionContentDescription(CharSequence charSequence) {
         this.mDecorToolbar.setNavigationContentDescription(charSequence);
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setHomeActionContentDescription(int i) {
         this.mDecorToolbar.setNavigationContentDescription(i);
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void onConfigurationChanged(Configuration configuration) {
         super.onConfigurationChanged(configuration);
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setListNavigationCallbacks(SpinnerAdapter spinnerAdapter, ActionBar.OnNavigationListener onNavigationListener) {
         this.mDecorToolbar.setDropdownParams(spinnerAdapter, new NavItemSelectedListener(onNavigationListener));
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setSelectedNavigationItem(int i) {
         if (this.mDecorToolbar.getNavigationMode() == 1) {
             this.mDecorToolbar.setDropdownSelectedPosition(i);
@@ -195,23 +193,23 @@ class ToolbarActionBar extends ActionBar {
         throw new IllegalStateException("setSelectedNavigationIndex not valid for current navigation mode");
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setTitle(CharSequence charSequence) {
         this.mDecorToolbar.setTitle(charSequence);
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setTitle(int i) {
         DecorToolbar decorToolbar = this.mDecorToolbar;
         decorToolbar.setTitle(i != 0 ? decorToolbar.getContext().getText(i) : null);
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setWindowTitle(CharSequence charSequence) {
         this.mDecorToolbar.setWindowTitle(charSequence);
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public boolean requestFocus() {
         ViewGroup viewGroup = this.mDecorToolbar.getViewGroup();
         if (viewGroup == null || viewGroup.hasFocus()) {
@@ -221,73 +219,73 @@ class ToolbarActionBar extends ActionBar {
         return true;
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setSubtitle(CharSequence charSequence) {
         this.mDecorToolbar.setSubtitle(charSequence);
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setSubtitle(int i) {
         DecorToolbar decorToolbar = this.mDecorToolbar;
         decorToolbar.setSubtitle(i != 0 ? decorToolbar.getContext().getText(i) : null);
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setDisplayOptions(int i) {
         setDisplayOptions(i, -1);
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setDisplayOptions(int i, int i2) {
         this.mDecorToolbar.setDisplayOptions((i & i2) | ((~i2) & this.mDecorToolbar.getDisplayOptions()));
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setDisplayUseLogoEnabled(boolean z) {
         setDisplayOptions(z ? 1 : 0, 1);
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setDisplayShowHomeEnabled(boolean z) {
         setDisplayOptions(z ? 2 : 0, 2);
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setDisplayHomeAsUpEnabled(boolean z) {
         setDisplayOptions(z ? 4 : 0, 4);
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setDisplayShowTitleEnabled(boolean z) {
         setDisplayOptions(z ? 8 : 0, 8);
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setDisplayShowCustomEnabled(boolean z) {
         setDisplayOptions(z ? 16 : 0, 16);
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setBackgroundDrawable(Drawable drawable) {
         this.mDecorToolbar.setBackgroundDrawable(drawable);
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public View getCustomView() {
         return this.mDecorToolbar.getCustomView();
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public CharSequence getTitle() {
         return this.mDecorToolbar.getTitle();
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public CharSequence getSubtitle() {
         return this.mDecorToolbar.getSubtitle();
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setNavigationMode(int i) {
         if (i == 2) {
             throw new IllegalArgumentException("Tabs not supported in this configuration");
@@ -295,104 +293,104 @@ class ToolbarActionBar extends ActionBar {
         this.mDecorToolbar.setNavigationMode(i);
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public int getDisplayOptions() {
         return this.mDecorToolbar.getDisplayOptions();
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public ActionBar.Tab newTab() {
         throw new UnsupportedOperationException("Tabs are not supported in toolbar action bars");
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void addTab(ActionBar.Tab tab) {
         throw new UnsupportedOperationException("Tabs are not supported in toolbar action bars");
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void addTab(ActionBar.Tab tab, boolean z) {
         throw new UnsupportedOperationException("Tabs are not supported in toolbar action bars");
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void addTab(ActionBar.Tab tab, int i) {
         throw new UnsupportedOperationException("Tabs are not supported in toolbar action bars");
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void addTab(ActionBar.Tab tab, int i, boolean z) {
         throw new UnsupportedOperationException("Tabs are not supported in toolbar action bars");
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void removeTab(ActionBar.Tab tab) {
         throw new UnsupportedOperationException("Tabs are not supported in toolbar action bars");
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void removeTabAt(int i) {
         throw new UnsupportedOperationException("Tabs are not supported in toolbar action bars");
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void removeAllTabs() {
         throw new UnsupportedOperationException("Tabs are not supported in toolbar action bars");
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void selectTab(ActionBar.Tab tab) {
         throw new UnsupportedOperationException("Tabs are not supported in toolbar action bars");
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public ActionBar.Tab getSelectedTab() {
         throw new UnsupportedOperationException("Tabs are not supported in toolbar action bars");
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public ActionBar.Tab getTabAt(int i) {
         throw new UnsupportedOperationException("Tabs are not supported in toolbar action bars");
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public int getHeight() {
         return this.mDecorToolbar.getHeight();
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void show() {
         this.mDecorToolbar.setVisibility(0);
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void hide() {
         this.mDecorToolbar.setVisibility(8);
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public boolean isShowing() {
         return this.mDecorToolbar.getVisibility() == 0;
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public boolean openOptionsMenu() {
         return this.mDecorToolbar.showOverflowMenu();
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public boolean closeOptionsMenu() {
         return this.mDecorToolbar.hideOverflowMenu();
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public boolean invalidateOptionsMenu() {
         this.mDecorToolbar.getViewGroup().removeCallbacks(this.mMenuInvalidator);
         ViewCompat.postOnAnimation(this.mDecorToolbar.getViewGroup(), this.mMenuInvalidator);
         return true;
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public boolean collapseActionView() {
         if (this.mDecorToolbar.hasExpandedActionView()) {
             this.mDecorToolbar.collapseActionView();
@@ -419,7 +417,7 @@ class ToolbarActionBar extends ActionBar {
         }
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public boolean onMenuKeyEvent(KeyEvent keyEvent) {
         if (keyEvent.getAction() == 1) {
             openOptionsMenu();
@@ -427,7 +425,7 @@ class ToolbarActionBar extends ActionBar {
         return true;
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public boolean onKeyShortcut(int i, KeyEvent keyEvent) {
         Menu menu = getMenu();
         if (menu != null) {
@@ -437,23 +435,22 @@ class ToolbarActionBar extends ActionBar {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // androidx.appcompat.app.ActionBar
-    public void onDestroy() {
+    @Override
+    void onDestroy() {
         this.mDecorToolbar.getViewGroup().removeCallbacks(this.mMenuInvalidator);
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void addOnMenuVisibilityListener(ActionBar.OnMenuVisibilityListener onMenuVisibilityListener) {
         this.mMenuVisibilityListeners.add(onMenuVisibilityListener);
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void removeOnMenuVisibilityListener(ActionBar.OnMenuVisibilityListener onMenuVisibilityListener) {
         this.mMenuVisibilityListeners.remove(onMenuVisibilityListener);
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void dispatchMenuVisibilityChanged(boolean z) {
         if (z == this.mLastMenuVisibility) {
             return;
@@ -465,12 +462,11 @@ class ToolbarActionBar extends ActionBar {
         }
     }
 
-    /* loaded from: classes.dex */
     private class ToolbarMenuCallback implements AppCompatDelegateImpl.ActionBarMenuCallback {
         ToolbarMenuCallback() {
         }
 
-        @Override // androidx.appcompat.app.AppCompatDelegateImpl.ActionBarMenuCallback
+        @Override
         public boolean onPreparePanel(int i) {
             if (i != 0 || ToolbarActionBar.this.mToolbarMenuPrepared) {
                 return false;
@@ -480,7 +476,7 @@ class ToolbarActionBar extends ActionBar {
             return false;
         }
 
-        @Override // androidx.appcompat.app.AppCompatDelegateImpl.ActionBarMenuCallback
+        @Override
         public View onCreatePanelView(int i) {
             if (i == 0) {
                 return new View(ToolbarActionBar.this.mDecorToolbar.getContext());
@@ -497,21 +493,19 @@ class ToolbarActionBar extends ActionBar {
         return this.mDecorToolbar.getMenu();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes.dex */
-    public final class ActionMenuPresenterCallback implements MenuPresenter.Callback {
+    private final class ActionMenuPresenterCallback implements MenuPresenter.Callback {
         private boolean mClosingActionMenu;
 
         ActionMenuPresenterCallback() {
         }
 
-        @Override // androidx.appcompat.view.menu.MenuPresenter.Callback
+        @Override
         public boolean onOpenSubMenu(MenuBuilder menuBuilder) {
             ToolbarActionBar.this.mWindowCallback.onMenuOpened(AppCompatDelegate.FEATURE_SUPPORT_ACTION_BAR, menuBuilder);
             return true;
         }
 
-        @Override // androidx.appcompat.view.menu.MenuPresenter.Callback
+        @Override
         public void onCloseMenu(MenuBuilder menuBuilder, boolean z) {
             if (this.mClosingActionMenu) {
                 return;
@@ -523,10 +517,8 @@ class ToolbarActionBar extends ActionBar {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes.dex */
-    public final class MenuBuilderCallback implements MenuBuilder.Callback {
-        @Override // androidx.appcompat.view.menu.MenuBuilder.Callback
+    private final class MenuBuilderCallback implements MenuBuilder.Callback {
+        @Override
         public boolean onMenuItemSelected(MenuBuilder menuBuilder, MenuItem menuItem) {
             return false;
         }
@@ -534,7 +526,7 @@ class ToolbarActionBar extends ActionBar {
         MenuBuilderCallback() {
         }
 
-        @Override // androidx.appcompat.view.menu.MenuBuilder.Callback
+        @Override
         public void onMenuModeChange(MenuBuilder menuBuilder) {
             boolean isOverflowMenuShowing = ToolbarActionBar.this.mDecorToolbar.isOverflowMenuShowing();
             ToolbarActionBar toolbarActionBar = ToolbarActionBar.this;

@@ -1,6 +1,4 @@
 package com.google.android.gms.common.api;
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
 public class CommonStatusCodes {
     public static final int API_NOT_CONNECTED = 17;
     public static final int CANCELED = 16;
@@ -23,6 +21,9 @@ public class CommonStatusCodes {
     public static final int SUCCESS = 0;
     public static final int SUCCESS_CACHE = -1;
     public static final int TIMEOUT = 15;
+
+    protected CommonStatusCodes() {
+    }
 
     public static String getStatusCodeString(int i) {
         switch (i) {

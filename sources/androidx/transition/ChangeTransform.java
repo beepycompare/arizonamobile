@@ -15,7 +15,6 @@ import android.view.ViewGroup;
 import androidx.core.content.res.TypedArrayUtils;
 import androidx.core.view.ViewCompat;
 import org.xmlpull.v1.XmlPullParser;
-/* loaded from: classes3.dex */
 public class ChangeTransform extends Transition {
     private static final String PROPNAME_INTERMEDIATE_MATRIX = "android:changeTransform:intermediateMatrix";
     private static final String PROPNAME_INTERMEDIATE_PARENT_MATRIX = "android:changeTransform:intermediateParentMatrix";
@@ -27,24 +26,24 @@ public class ChangeTransform extends Transition {
     private static final String PROPNAME_TRANSFORMS = "android:changeTransform:transforms";
     private static final String PROPNAME_PARENT_MATRIX = "android:changeTransform:parentMatrix";
     private static final String[] sTransitionProperties = {PROPNAME_MATRIX, PROPNAME_TRANSFORMS, PROPNAME_PARENT_MATRIX};
-    private static final Property<PathAnimatorMatrix, float[]> NON_TRANSLATIONS_PROPERTY = new Property<PathAnimatorMatrix, float[]>(float[].class, "nonTranslations") { // from class: androidx.transition.ChangeTransform.1
-        @Override // android.util.Property
+    private static final Property<PathAnimatorMatrix, float[]> NON_TRANSLATIONS_PROPERTY = new Property<PathAnimatorMatrix, float[]>(float[].class, "nonTranslations") {
+        @Override
         public float[] get(PathAnimatorMatrix pathAnimatorMatrix) {
             return null;
         }
 
-        @Override // android.util.Property
+        @Override
         public void set(PathAnimatorMatrix pathAnimatorMatrix, float[] fArr) {
             pathAnimatorMatrix.setValues(fArr);
         }
     };
-    private static final Property<PathAnimatorMatrix, PointF> TRANSLATIONS_PROPERTY = new Property<PathAnimatorMatrix, PointF>(PointF.class, "translations") { // from class: androidx.transition.ChangeTransform.2
-        @Override // android.util.Property
+    private static final Property<PathAnimatorMatrix, PointF> TRANSLATIONS_PROPERTY = new Property<PathAnimatorMatrix, PointF>(PointF.class, "translations") {
+        @Override
         public PointF get(PathAnimatorMatrix pathAnimatorMatrix) {
             return null;
         }
 
-        @Override // android.util.Property
+        @Override
         public void set(PathAnimatorMatrix pathAnimatorMatrix, PointF pointF) {
             pathAnimatorMatrix.setTranslation(pointF);
         }
@@ -85,7 +84,7 @@ public class ChangeTransform extends Transition {
         this.mReparent = z;
     }
 
-    @Override // androidx.transition.Transition
+    @Override
     public String[] getTransitionProperties() {
         return sTransitionProperties;
     }
@@ -110,7 +109,7 @@ public class ChangeTransform extends Transition {
         }
     }
 
-    @Override // androidx.transition.Transition
+    @Override
     public void captureStartValues(TransitionValues transitionValues) {
         captureValues(transitionValues);
         if (SUPPORTS_VIEW_REMOVAL_SUPPRESSION) {
@@ -119,12 +118,12 @@ public class ChangeTransform extends Transition {
         ((ViewGroup) transitionValues.view.getParent()).startViewTransition(transitionValues.view);
     }
 
-    @Override // androidx.transition.Transition
+    @Override
     public void captureEndValues(TransitionValues transitionValues) {
         captureValues(transitionValues);
     }
 
-    @Override // androidx.transition.Transition
+    @Override
     public Animator createAnimator(ViewGroup viewGroup, TransitionValues transitionValues, TransitionValues transitionValues2) {
         if (transitionValues == null || transitionValues2 == null || !transitionValues.values.containsKey(PROPNAME_PARENT) || !transitionValues2.values.containsKey(PROPNAME_PARENT)) {
             return null;
@@ -189,9 +188,6 @@ public class ChangeTransform extends Transition {
         return matchedTransitionValues != null && viewGroup2 == matchedTransitionValues.view;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r3v1, types: [androidx.transition.Transition] */
-    /* JADX WARN: Type inference failed for: r3v7 */
     private void createGhostView(ViewGroup viewGroup, TransitionValues transitionValues, TransitionValues transitionValues2) {
         View view = transitionValues2.view;
         Matrix matrix = new Matrix((Matrix) transitionValues2.values.get(PROPNAME_PARENT_MATRIX));
@@ -244,9 +240,7 @@ public class ChangeTransform extends Transition {
         view.setRotation(f8);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static class Transforms {
+    private static class Transforms {
         final float mRotationX;
         final float mRotationY;
         final float mRotationZ;
@@ -299,9 +293,7 @@ public class ChangeTransform extends Transition {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static class GhostListener extends TransitionListenerAdapter {
+    private static class GhostListener extends TransitionListenerAdapter {
         private GhostView mGhostView;
         private View mView;
 
@@ -310,7 +302,7 @@ public class ChangeTransform extends Transition {
             this.mGhostView = ghostView;
         }
 
-        @Override // androidx.transition.TransitionListenerAdapter, androidx.transition.Transition.TransitionListener
+        @Override
         public void onTransitionEnd(Transition transition) {
             transition.removeListener(this);
             GhostViewUtils.removeGhost(this.mView);
@@ -318,20 +310,18 @@ public class ChangeTransform extends Transition {
             this.mView.setTag(R.id.parent_matrix, null);
         }
 
-        @Override // androidx.transition.TransitionListenerAdapter, androidx.transition.Transition.TransitionListener
+        @Override
         public void onTransitionPause(Transition transition) {
             this.mGhostView.setVisibility(4);
         }
 
-        @Override // androidx.transition.TransitionListenerAdapter, androidx.transition.Transition.TransitionListener
+        @Override
         public void onTransitionResume(Transition transition) {
             this.mGhostView.setVisibility(0);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static class PathAnimatorMatrix {
+    private static class PathAnimatorMatrix {
         private final Matrix mMatrix = new Matrix();
         private float mTranslationX;
         private float mTranslationY;
@@ -371,9 +361,7 @@ public class ChangeTransform extends Transition {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static class Listener extends AnimatorListenerAdapter {
+    private static class Listener extends AnimatorListenerAdapter {
         private final Matrix mEndMatrix;
         private final boolean mHandleParentChange;
         private boolean mIsCanceled;
@@ -392,12 +380,12 @@ public class ChangeTransform extends Transition {
             this.mEndMatrix = matrix;
         }
 
-        @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        @Override
         public void onAnimationCancel(Animator animator) {
             this.mIsCanceled = true;
         }
 
-        @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        @Override
         public void onAnimationEnd(Animator animator) {
             if (!this.mIsCanceled) {
                 if (this.mHandleParentChange && this.mUseOverlay) {
@@ -411,12 +399,12 @@ public class ChangeTransform extends Transition {
             this.mTransforms.restore(this.mView);
         }
 
-        @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorPauseListener
+        @Override
         public void onAnimationPause(Animator animator) {
             setCurrentMatrix(this.mPathAnimatorMatrix.getMatrix());
         }
 
-        @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorPauseListener
+        @Override
         public void onAnimationResume(Animator animator) {
             ChangeTransform.setIdentityTransforms(this.mView);
         }

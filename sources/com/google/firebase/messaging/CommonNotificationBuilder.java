@@ -23,7 +23,6 @@ import androidx.core.content.ContextCompat;
 import com.google.android.gms.cloudmessaging.CloudMessagingReceiver;
 import com.google.firebase.messaging.Constants;
 import java.util.concurrent.atomic.AtomicInteger;
-/* loaded from: classes4.dex */
 public final class CommonNotificationBuilder {
     private static final String ACTION_RECEIVER = "com.google.android.c2dm.intent.RECEIVE";
     public static final String FCM_FALLBACK_NOTIFICATION_CHANNEL = "fcm_fallback_notification_channel";
@@ -42,8 +41,7 @@ public final class CommonNotificationBuilder {
     private CommonNotificationBuilder() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static DisplayNotificationInfo createNotificationInfo(Context context, NotificationParams notificationParams) {
+    static DisplayNotificationInfo createNotificationInfo(Context context, NotificationParams notificationParams) {
         Bundle manifestMetadata = getManifestMetadata(context.getPackageManager(), context.getPackageName());
         return createNotificationInfo(context, context, notificationParams, getOrCreateChannel(context, notificationParams.getNotificationChannelId(), manifestMetadata), manifestMetadata);
     }
@@ -111,10 +109,6 @@ public final class CommonNotificationBuilder {
         return new DisplayNotificationInfo(builder, getTag(notificationParams), 0);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r0v2, types: [int] */
-    /* JADX WARN: Type inference failed for: r0v5 */
-    /* JADX WARN: Type inference failed for: r0v6 */
     private static int getConsolidatedDefaults(NotificationParams notificationParams) {
         boolean z = notificationParams.getBoolean(Constants.MessageNotificationKeys.DEFAULT_SOUND);
         ?? r0 = z;
@@ -309,7 +303,6 @@ public final class CommonNotificationBuilder {
         return !TextUtils.isEmpty(string) ? string : "FCM-Notification:" + SystemClock.uptimeMillis();
     }
 
-    /* loaded from: classes4.dex */
     public static class DisplayNotificationInfo {
         public final int id;
         public final NotificationCompat.Builder notificationBuilder;

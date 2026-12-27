@@ -8,7 +8,6 @@ import android.widget.TextView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.arizonagames.feature.arizona.family.R;
-/* loaded from: classes3.dex */
 public final class FamilyMeetingsItemBinding implements ViewBinding {
     public final TextView attack1;
     public final TextView data;
@@ -28,7 +27,7 @@ public final class FamilyMeetingsItemBinding implements ViewBinding {
         this.time = textView5;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

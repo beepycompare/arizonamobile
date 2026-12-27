@@ -10,88 +10,79 @@ import java.util.Map;
 import java.util.Set;
 @Immutable(containerOf = {"N", ExifInterface.LONGITUDE_EAST})
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class ImmutableNetwork<N, E> extends StandardNetwork<N, E> {
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.graph.StandardNetwork, com.google.common.graph.Network
-    public /* bridge */ /* synthetic */ Set adjacentNodes(Object node) {
+    @Override
+    public Set adjacentNodes(Object node) {
         return super.adjacentNodes(node);
     }
 
-    @Override // com.google.common.graph.StandardNetwork, com.google.common.graph.Network
-    public /* bridge */ /* synthetic */ boolean allowsParallelEdges() {
+    @Override
+    public boolean allowsParallelEdges() {
         return super.allowsParallelEdges();
     }
 
-    @Override // com.google.common.graph.StandardNetwork, com.google.common.graph.Network
-    public /* bridge */ /* synthetic */ boolean allowsSelfLoops() {
+    @Override
+    public boolean allowsSelfLoops() {
         return super.allowsSelfLoops();
     }
 
-    @Override // com.google.common.graph.StandardNetwork, com.google.common.graph.Network
-    public /* bridge */ /* synthetic */ ElementOrder edgeOrder() {
+    @Override
+    public ElementOrder edgeOrder() {
         return super.edgeOrder();
     }
 
-    @Override // com.google.common.graph.StandardNetwork, com.google.common.graph.Network
-    public /* bridge */ /* synthetic */ Set edges() {
+    @Override
+    public Set edges() {
         return super.edges();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.graph.StandardNetwork, com.google.common.graph.AbstractNetwork, com.google.common.graph.Network
-    public /* bridge */ /* synthetic */ Set edgesConnecting(Object nodeU, Object nodeV) {
+    @Override
+    public Set edgesConnecting(Object nodeU, Object nodeV) {
         return super.edgesConnecting(nodeU, nodeV);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.graph.StandardNetwork, com.google.common.graph.Network
-    public /* bridge */ /* synthetic */ Set inEdges(Object node) {
+    @Override
+    public Set inEdges(Object node) {
         return super.inEdges(node);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.graph.StandardNetwork, com.google.common.graph.Network
-    public /* bridge */ /* synthetic */ Set incidentEdges(Object node) {
+    @Override
+    public Set incidentEdges(Object node) {
         return super.incidentEdges(node);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.graph.StandardNetwork, com.google.common.graph.Network
-    public /* bridge */ /* synthetic */ EndpointPair incidentNodes(Object edge) {
+    @Override
+    public EndpointPair incidentNodes(Object edge) {
         return super.incidentNodes(edge);
     }
 
-    @Override // com.google.common.graph.StandardNetwork, com.google.common.graph.Network
-    public /* bridge */ /* synthetic */ boolean isDirected() {
+    @Override
+    public boolean isDirected() {
         return super.isDirected();
     }
 
-    @Override // com.google.common.graph.StandardNetwork, com.google.common.graph.Network
-    public /* bridge */ /* synthetic */ ElementOrder nodeOrder() {
+    @Override
+    public ElementOrder nodeOrder() {
         return super.nodeOrder();
     }
 
-    @Override // com.google.common.graph.StandardNetwork, com.google.common.graph.Network
-    public /* bridge */ /* synthetic */ Set nodes() {
+    @Override
+    public Set nodes() {
         return super.nodes();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.graph.StandardNetwork, com.google.common.graph.Network
-    public /* bridge */ /* synthetic */ Set outEdges(Object node) {
+    @Override
+    public Set outEdges(Object node) {
         return super.outEdges(node);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.graph.StandardNetwork, com.google.common.graph.Network, com.google.common.graph.PredecessorsFunction, com.google.common.graph.Graph
-    public /* bridge */ /* synthetic */ Set predecessors(Object node) {
+    @Override
+    public Set predecessors(Object node) {
         return super.predecessors((ImmutableNetwork<N, E>) node);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.graph.StandardNetwork, com.google.common.graph.Network, com.google.common.graph.SuccessorsFunction, com.google.common.graph.Graph
-    public /* bridge */ /* synthetic */ Set successors(Object node) {
+    @Override
+    public Set successors(Object node) {
         return super.successors((ImmutableNetwork<N, E>) node);
     }
 
@@ -111,7 +102,7 @@ public final class ImmutableNetwork<N, E> extends StandardNetwork<N, E> {
         return (ImmutableNetwork) Preconditions.checkNotNull(network);
     }
 
-    @Override // com.google.common.graph.AbstractNetwork, com.google.common.graph.Network
+    @Override
     public ImmutableGraph<N> asGraph() {
         return new ImmutableGraph<>(super.asGraph());
     }
@@ -150,8 +141,8 @@ public final class ImmutableNetwork<N, E> extends StandardNetwork<N, E> {
     }
 
     private static <N, E> Function<E, N> sourceNodeFn(final Network<N, E> network) {
-        return new Function() { // from class: com.google.common.graph.ImmutableNetwork$$ExternalSyntheticLambda0
-            @Override // com.google.common.base.Function
+        return new Function() {
+            @Override
             public final Object apply(Object obj) {
                 Object source;
                 source = Network.this.incidentNodes(obj).source();
@@ -161,8 +152,8 @@ public final class ImmutableNetwork<N, E> extends StandardNetwork<N, E> {
     }
 
     private static <N, E> Function<E, N> targetNodeFn(final Network<N, E> network) {
-        return new Function() { // from class: com.google.common.graph.ImmutableNetwork$$ExternalSyntheticLambda2
-            @Override // com.google.common.base.Function
+        return new Function() {
+            @Override
             public final Object apply(Object obj) {
                 Object target;
                 target = Network.this.incidentNodes(obj).target();
@@ -172,8 +163,8 @@ public final class ImmutableNetwork<N, E> extends StandardNetwork<N, E> {
     }
 
     private static <N, E> Function<E, N> adjacentNodeFn(final Network<N, E> network, final N node) {
-        return new Function() { // from class: com.google.common.graph.ImmutableNetwork$$ExternalSyntheticLambda1
-            @Override // com.google.common.base.Function
+        return new Function() {
+            @Override
             public final Object apply(Object obj) {
                 Object adjacentNode;
                 adjacentNode = Network.this.incidentNodes(obj).adjacentNode(node);
@@ -182,12 +173,10 @@ public final class ImmutableNetwork<N, E> extends StandardNetwork<N, E> {
         };
     }
 
-    /* loaded from: classes4.dex */
     public static class Builder<N, E> {
         private final MutableNetwork<N, E> mutableNetwork;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public Builder(NetworkBuilder<N, E> networkBuilder) {
+        Builder(NetworkBuilder<N, E> networkBuilder) {
             this.mutableNetwork = (MutableNetwork<N, E>) networkBuilder.build();
         }
 

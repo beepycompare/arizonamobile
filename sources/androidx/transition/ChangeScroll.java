@@ -6,13 +6,12 @@ import android.content.Context;
 import android.util.AttributeSet;
 import android.view.View;
 import android.view.ViewGroup;
-/* loaded from: classes3.dex */
 public class ChangeScroll extends Transition {
     private static final String PROPNAME_SCROLL_X = "android:changeScroll:x";
     private static final String PROPNAME_SCROLL_Y = "android:changeScroll:y";
     private static final String[] PROPERTIES = {PROPNAME_SCROLL_X, PROPNAME_SCROLL_Y};
 
-    @Override // androidx.transition.Transition
+    @Override
     public boolean isSeekingSupported() {
         return true;
     }
@@ -24,17 +23,17 @@ public class ChangeScroll extends Transition {
         super(context, attributeSet);
     }
 
-    @Override // androidx.transition.Transition
+    @Override
     public void captureStartValues(TransitionValues transitionValues) {
         captureValues(transitionValues);
     }
 
-    @Override // androidx.transition.Transition
+    @Override
     public void captureEndValues(TransitionValues transitionValues) {
         captureValues(transitionValues);
     }
 
-    @Override // androidx.transition.Transition
+    @Override
     public String[] getTransitionProperties() {
         return PROPERTIES;
     }
@@ -44,7 +43,7 @@ public class ChangeScroll extends Transition {
         transitionValues.values.put(PROPNAME_SCROLL_Y, Integer.valueOf(transitionValues.view.getScrollY()));
     }
 
-    @Override // androidx.transition.Transition
+    @Override
     public Animator createAnimator(ViewGroup viewGroup, TransitionValues transitionValues, TransitionValues transitionValues2) {
         ObjectAnimator objectAnimator;
         ObjectAnimator objectAnimator2 = null;

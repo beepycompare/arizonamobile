@@ -27,9 +27,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.regex.Pattern;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes3.dex */
-public final class SpannedToHtmlConverter {
+final class SpannedToHtmlConverter {
     private static final Pattern NEWLINE_PATTERN = Pattern.compile("(&#13;)?&#10;");
 
     private SpannedToHtmlConverter() {
@@ -233,7 +231,6 @@ public final class SpannedToHtmlConverter {
         return NEWLINE_PATTERN.matcher(Html.escapeHtml(charSequence)).replaceAll("<br>");
     }
 
-    /* loaded from: classes3.dex */
     public static class HtmlAndCss {
         public final Map<String, String> cssRuleSets;
         public final String html;
@@ -244,28 +241,25 @@ public final class SpannedToHtmlConverter {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class SpanInfo {
+    private static final class SpanInfo {
         public final String closingTag;
         public final int end;
         public final String openingTag;
         public final int start;
-        private static final Comparator<SpanInfo> FOR_OPENING_TAGS = new Comparator() { // from class: androidx.media3.ui.SpannedToHtmlConverter$SpanInfo$$ExternalSyntheticLambda0
-            @Override // java.util.Comparator
+        private static final Comparator<SpanInfo> FOR_OPENING_TAGS = new Comparator() {
+            @Override
             public final int compare(Object obj, Object obj2) {
                 return SpannedToHtmlConverter.SpanInfo.lambda$static$0((SpannedToHtmlConverter.SpanInfo) obj, (SpannedToHtmlConverter.SpanInfo) obj2);
             }
         };
-        private static final Comparator<SpanInfo> FOR_CLOSING_TAGS = new Comparator() { // from class: androidx.media3.ui.SpannedToHtmlConverter$SpanInfo$$ExternalSyntheticLambda1
-            @Override // java.util.Comparator
+        private static final Comparator<SpanInfo> FOR_CLOSING_TAGS = new Comparator() {
+            @Override
             public final int compare(Object obj, Object obj2) {
                 return SpannedToHtmlConverter.SpanInfo.lambda$static$1((SpannedToHtmlConverter.SpanInfo) obj, (SpannedToHtmlConverter.SpanInfo) obj2);
             }
         };
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static /* synthetic */ int lambda$static$0(SpanInfo spanInfo, SpanInfo spanInfo2) {
+        static int lambda$static$0(SpanInfo spanInfo, SpanInfo spanInfo2) {
             int compare = Integer.compare(spanInfo2.end, spanInfo.end);
             if (compare != 0) {
                 return compare;
@@ -274,8 +268,7 @@ public final class SpannedToHtmlConverter {
             return compareTo != 0 ? compareTo : spanInfo.closingTag.compareTo(spanInfo2.closingTag);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static /* synthetic */ int lambda$static$1(SpanInfo spanInfo, SpanInfo spanInfo2) {
+        static int lambda$static$1(SpanInfo spanInfo, SpanInfo spanInfo2) {
             int compare = Integer.compare(spanInfo2.start, spanInfo.start);
             if (compare != 0) {
                 return compare;
@@ -292,9 +285,7 @@ public final class SpannedToHtmlConverter {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class Transition {
+    private static final class Transition {
         private final List<SpanInfo> spansAdded = new ArrayList();
         private final List<SpanInfo> spansRemoved = new ArrayList();
     }

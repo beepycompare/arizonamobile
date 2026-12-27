@@ -6,17 +6,14 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.BlockingQueue;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes3.dex */
-public class WaitingRequestManager implements Request.NetworkRequestCompleteListener {
+class WaitingRequestManager implements Request.NetworkRequestCompleteListener {
     private final CacheDispatcher mCacheDispatcher;
     private final BlockingQueue<Request<?>> mNetworkQueue;
     private final RequestQueue mRequestQueue;
     private final ResponseDelivery mResponseDelivery;
     private final Map<String, List<Request<?>>> mWaitingRequests;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public WaitingRequestManager(RequestQueue requestQueue) {
+    WaitingRequestManager(RequestQueue requestQueue) {
         this.mWaitingRequests = new HashMap();
         this.mRequestQueue = requestQueue;
         this.mResponseDelivery = requestQueue.getResponseDelivery();
@@ -24,8 +21,7 @@ public class WaitingRequestManager implements Request.NetworkRequestCompleteList
         this.mNetworkQueue = null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public WaitingRequestManager(CacheDispatcher cacheDispatcher, BlockingQueue<Request<?>> blockingQueue, ResponseDelivery responseDelivery) {
+    WaitingRequestManager(CacheDispatcher cacheDispatcher, BlockingQueue<Request<?>> blockingQueue, ResponseDelivery responseDelivery) {
         this.mWaitingRequests = new HashMap();
         this.mRequestQueue = null;
         this.mResponseDelivery = responseDelivery;
@@ -33,7 +29,7 @@ public class WaitingRequestManager implements Request.NetworkRequestCompleteList
         this.mNetworkQueue = blockingQueue;
     }
 
-    @Override // com.android.volley.Request.NetworkRequestCompleteListener
+    @Override
     public void onResponseReceived(Request<?> request, Response<?> response) {
         List<Request<?>> remove;
         if (response.cacheEntry == null || response.cacheEntry.isExpired()) {
@@ -54,7 +50,7 @@ public class WaitingRequestManager implements Request.NetworkRequestCompleteList
         }
     }
 
-    @Override // com.android.volley.Request.NetworkRequestCompleteListener
+    @Override
     public synchronized void onNoUsableResponseReceived(Request<?> request) {
         BlockingQueue<Request<?>> blockingQueue;
         String cacheKey = request.getCacheKey();
@@ -81,8 +77,7 @@ public class WaitingRequestManager implements Request.NetworkRequestCompleteList
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public synchronized boolean maybeAddToWaitingRequests(Request<?> request) {
+    synchronized boolean maybeAddToWaitingRequests(Request<?> request) {
         String cacheKey = request.getCacheKey();
         boolean containsKey = this.mWaitingRequests.containsKey(cacheKey);
         Map<String, List<Request<?>>> map = this.mWaitingRequests;

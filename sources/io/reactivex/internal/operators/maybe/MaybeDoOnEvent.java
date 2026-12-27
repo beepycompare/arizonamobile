@@ -7,7 +7,6 @@ import io.reactivex.exceptions.CompositeException;
 import io.reactivex.exceptions.Exceptions;
 import io.reactivex.functions.BiConsumer;
 import io.reactivex.internal.disposables.DisposableHelper;
-/* loaded from: classes5.dex */
 public final class MaybeDoOnEvent<T> extends AbstractMaybeWithUpstream<T, T> {
     final BiConsumer<? super T, ? super Throwable> onEvent;
 
@@ -16,12 +15,11 @@ public final class MaybeDoOnEvent<T> extends AbstractMaybeWithUpstream<T, T> {
         this.onEvent = biConsumer;
     }
 
-    @Override // io.reactivex.Maybe
+    @Override
     protected void subscribeActual(MaybeObserver<? super T> maybeObserver) {
         this.source.subscribe(new DoOnEventMaybeObserver(maybeObserver, this.onEvent));
     }
 
-    /* loaded from: classes5.dex */
     static final class DoOnEventMaybeObserver<T> implements MaybeObserver<T>, Disposable {
         final MaybeObserver<? super T> downstream;
         final BiConsumer<? super T, ? super Throwable> onEvent;
@@ -32,18 +30,18 @@ public final class MaybeDoOnEvent<T> extends AbstractMaybeWithUpstream<T, T> {
             this.onEvent = biConsumer;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.upstream.dispose();
             this.upstream = DisposableHelper.DISPOSED;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.upstream.isDisposed();
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -51,7 +49,7 @@ public final class MaybeDoOnEvent<T> extends AbstractMaybeWithUpstream<T, T> {
             }
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onSuccess(T t) {
             this.upstream = DisposableHelper.DISPOSED;
             try {
@@ -63,7 +61,7 @@ public final class MaybeDoOnEvent<T> extends AbstractMaybeWithUpstream<T, T> {
             }
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onError(Throwable th) {
             this.upstream = DisposableHelper.DISPOSED;
             try {
@@ -75,7 +73,7 @@ public final class MaybeDoOnEvent<T> extends AbstractMaybeWithUpstream<T, T> {
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onComplete() {
             this.upstream = DisposableHelper.DISPOSED;
             try {

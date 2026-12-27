@@ -6,7 +6,6 @@ import android.net.Uri;
 import java.io.File;
 import java.io.UnsupportedEncodingException;
 import java.net.URLDecoder;
-/* loaded from: classes4.dex */
 public final class ImageSource {
     static final String ASSET_SCHEME = "file:///android_asset/";
     static final String FILE_SCHEME = "file:///";
@@ -132,43 +131,35 @@ public final class ImageSource {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final Uri getUri() {
+    protected final Uri getUri() {
         return this.uri;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final Bitmap getBitmap() {
+    protected final Bitmap getBitmap() {
         return this.bitmap;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final Integer getResource() {
+    protected final Integer getResource() {
         return this.resource;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final boolean getTile() {
+    protected final boolean getTile() {
         return this.tile;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final int getSWidth() {
+    protected final int getSWidth() {
         return this.sWidth;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final int getSHeight() {
+    protected final int getSHeight() {
         return this.sHeight;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final Rect getSRegion() {
+    protected final Rect getSRegion() {
         return this.sRegion;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final boolean isCached() {
+    protected final boolean isCached() {
         return this.cached;
     }
 }

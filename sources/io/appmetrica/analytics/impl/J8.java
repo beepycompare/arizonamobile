@@ -8,13 +8,10 @@ import io.appmetrica.analytics.protobuf.nano.MessageNano;
 import io.appmetrica.analytics.protobuf.nano.WireFormatNano;
 import java.io.IOException;
 import java.util.Arrays;
-/* loaded from: classes5.dex */
 public final class J8 extends MessageNano {
     public static volatile J8[] e;
-
-    /* renamed from: a  reason: collision with root package name */
-    public byte[] f614a;
-    public C0729y8 b;
+    public byte[] f613a;
+    public C0730y8 b;
     public byte[] c;
     public E8 d;
 
@@ -35,7 +32,7 @@ public final class J8 extends MessageNano {
 
     public final J8 a() {
         byte[] bArr = WireFormatNano.EMPTY_BYTES;
-        this.f614a = bArr;
+        this.f613a = bArr;
         this.b = null;
         this.c = bArr;
         this.d = null;
@@ -43,17 +40,17 @@ public final class J8 extends MessageNano {
         return this;
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
+    @Override
     public final int computeSerializedSize() {
         int computeSerializedSize = super.computeSerializedSize();
-        byte[] bArr = this.f614a;
+        byte[] bArr = this.f613a;
         byte[] bArr2 = WireFormatNano.EMPTY_BYTES;
         if (!Arrays.equals(bArr, bArr2)) {
-            computeSerializedSize += CodedOutputByteBufferNano.computeBytesSize(1, this.f614a);
+            computeSerializedSize += CodedOutputByteBufferNano.computeBytesSize(1, this.f613a);
         }
-        C0729y8 c0729y8 = this.b;
-        if (c0729y8 != null) {
-            computeSerializedSize += CodedOutputByteBufferNano.computeMessageSize(2, c0729y8);
+        C0730y8 c0730y8 = this.b;
+        if (c0730y8 != null) {
+            computeSerializedSize += CodedOutputByteBufferNano.computeMessageSize(2, c0730y8);
         }
         if (!Arrays.equals(this.c, bArr2)) {
             computeSerializedSize += CodedOutputByteBufferNano.computeBytesSize(3, this.c);
@@ -62,16 +59,16 @@ public final class J8 extends MessageNano {
         return e8 != null ? CodedOutputByteBufferNano.computeMessageSize(4, e8) + computeSerializedSize : computeSerializedSize;
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
+    @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        byte[] bArr = this.f614a;
+        byte[] bArr = this.f613a;
         byte[] bArr2 = WireFormatNano.EMPTY_BYTES;
         if (!Arrays.equals(bArr, bArr2)) {
-            codedOutputByteBufferNano.writeBytes(1, this.f614a);
+            codedOutputByteBufferNano.writeBytes(1, this.f613a);
         }
-        C0729y8 c0729y8 = this.b;
-        if (c0729y8 != null) {
-            codedOutputByteBufferNano.writeMessage(2, c0729y8);
+        C0730y8 c0730y8 = this.b;
+        if (c0730y8 != null) {
+            codedOutputByteBufferNano.writeMessage(2, c0730y8);
         }
         if (!Arrays.equals(this.c, bArr2)) {
             codedOutputByteBufferNano.writeBytes(3, this.c);
@@ -83,18 +80,17 @@ public final class J8 extends MessageNano {
         super.writeTo(codedOutputByteBufferNano);
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
-    /* renamed from: a */
+    @Override
     public final J8 mergeFrom(CodedInputByteBufferNano codedInputByteBufferNano) throws IOException {
         while (true) {
             int readTag = codedInputByteBufferNano.readTag();
             if (readTag == 0) {
                 break;
             } else if (readTag == 10) {
-                this.f614a = codedInputByteBufferNano.readBytes();
+                this.f613a = codedInputByteBufferNano.readBytes();
             } else if (readTag == 18) {
                 if (this.b == null) {
-                    this.b = new C0729y8();
+                    this.b = new C0730y8();
                 }
                 codedInputByteBufferNano.readMessage(this.b);
             } else if (readTag == 26) {

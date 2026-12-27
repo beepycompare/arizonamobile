@@ -2,8 +2,6 @@ package com.google.android.gms.signin;
 
 import com.google.android.gms.common.api.Api;
 import com.google.android.gms.common.internal.IAccountAccessor;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public interface zae extends Api.Client {
     void zaa(com.google.android.gms.signin.internal.zae zaeVar);
 

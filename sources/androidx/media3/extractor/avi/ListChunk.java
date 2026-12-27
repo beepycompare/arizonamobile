@@ -3,7 +3,6 @@ package androidx.media3.extractor.avi;
 import androidx.media3.common.util.ParsableByteArray;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.UnmodifiableIterator;
-/* loaded from: classes3.dex */
 final class ListChunk implements AviChunk {
     public final ImmutableList<AviChunk> children;
     private final int type;
@@ -39,7 +38,7 @@ final class ListChunk implements AviChunk {
         this.children = immutableList;
     }
 
-    @Override // androidx.media3.extractor.avi.AviChunk
+    @Override
     public int getType() {
         return this.type;
     }
@@ -57,13 +56,13 @@ final class ListChunk implements AviChunk {
 
     private static AviChunk createBox(int i, int i2, ParsableByteArray parsableByteArray) {
         switch (i) {
-            case AviExtractor.FOURCC_strf /* 1718776947 */:
+            case AviExtractor.FOURCC_strf:
                 return StreamFormatChunk.parseFrom(i2, parsableByteArray);
-            case AviExtractor.FOURCC_avih /* 1751742049 */:
+            case AviExtractor.FOURCC_avih:
                 return AviMainHeaderChunk.parseFrom(parsableByteArray);
-            case AviExtractor.FOURCC_strh /* 1752331379 */:
+            case AviExtractor.FOURCC_strh:
                 return AviStreamHeaderChunk.parseFrom(parsableByteArray);
-            case AviExtractor.FOURCC_strn /* 1852994675 */:
+            case AviExtractor.FOURCC_strn:
                 return StreamNameChunk.parseFrom(parsableByteArray);
             default:
                 return null;

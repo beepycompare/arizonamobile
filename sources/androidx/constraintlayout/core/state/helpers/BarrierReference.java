@@ -5,7 +5,6 @@ import androidx.constraintlayout.core.state.HelperReference;
 import androidx.constraintlayout.core.state.State;
 import androidx.constraintlayout.core.widgets.Barrier;
 import androidx.constraintlayout.core.widgets.HelperWidget;
-/* loaded from: classes2.dex */
 public class BarrierReference extends HelperReference {
     private Barrier mBarrierWidget;
     private State.Direction mDirection;
@@ -19,19 +18,19 @@ public class BarrierReference extends HelperReference {
         this.mDirection = direction;
     }
 
-    @Override // androidx.constraintlayout.core.state.ConstraintReference
+    @Override
     public ConstraintReference margin(Object obj) {
         margin(this.mHelperState.convertDimension(obj));
         return this;
     }
 
-    @Override // androidx.constraintlayout.core.state.ConstraintReference
+    @Override
     public ConstraintReference margin(int i) {
         this.mMargin = i;
         return this;
     }
 
-    @Override // androidx.constraintlayout.core.state.HelperReference
+    @Override
     public HelperWidget getHelperWidget() {
         if (this.mBarrierWidget == null) {
             this.mBarrierWidget = new Barrier();
@@ -39,7 +38,7 @@ public class BarrierReference extends HelperReference {
         return this.mBarrierWidget;
     }
 
-    @Override // androidx.constraintlayout.core.state.HelperReference, androidx.constraintlayout.core.state.ConstraintReference, androidx.constraintlayout.core.state.Reference
+    @Override
     public void apply() {
         getHelperWidget();
         int i = AnonymousClass1.$SwitchMap$androidx$constraintlayout$core$state$State$Direction[this.mDirection.ordinal()];
@@ -55,10 +54,8 @@ public class BarrierReference extends HelperReference {
         this.mBarrierWidget.setMargin(this.mMargin);
     }
 
-    /* renamed from: androidx.constraintlayout.core.state.helpers.BarrierReference$1  reason: invalid class name */
-    /* loaded from: classes2.dex */
-    static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$androidx$constraintlayout$core$state$State$Direction;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$androidx$constraintlayout$core$state$State$Direction;
 
         static {
             int[] iArr = new int[State.Direction.values().length];

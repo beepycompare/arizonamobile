@@ -5,7 +5,6 @@ import com.google.errorprone.annotations.concurrent.LazyInit;
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public abstract class LinearTransformation {
     public abstract LinearTransformation inverse();
 
@@ -22,7 +21,6 @@ public abstract class LinearTransformation {
         return new LinearTransformationBuilder(x1, y1);
     }
 
-    /* loaded from: classes4.dex */
     public static final class LinearTransformationBuilder {
         private final double x1;
         private final double y1;
@@ -67,16 +65,14 @@ public abstract class LinearTransformation {
         return NaNLinearTransformation.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class RegularLinearTransformation extends LinearTransformation {
+    private static final class RegularLinearTransformation extends LinearTransformation {
         @CheckForNull
         @LazyInit
         LinearTransformation inverse;
         final double slope;
         final double yIntercept;
 
-        @Override // com.google.common.math.LinearTransformation
+        @Override
         public boolean isVertical() {
             return false;
         }
@@ -93,22 +89,22 @@ public abstract class LinearTransformation {
             this.inverse = inverse;
         }
 
-        @Override // com.google.common.math.LinearTransformation
+        @Override
         public boolean isHorizontal() {
             return this.slope == FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE;
         }
 
-        @Override // com.google.common.math.LinearTransformation
+        @Override
         public double slope() {
             return this.slope;
         }
 
-        @Override // com.google.common.math.LinearTransformation
+        @Override
         public double transform(double x) {
             return (x * this.slope) + this.yIntercept;
         }
 
-        @Override // com.google.common.math.LinearTransformation
+        @Override
         public LinearTransformation inverse() {
             LinearTransformation linearTransformation = this.inverse;
             if (linearTransformation == null) {
@@ -132,20 +128,18 @@ public abstract class LinearTransformation {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class VerticalLinearTransformation extends LinearTransformation {
+    private static final class VerticalLinearTransformation extends LinearTransformation {
         @CheckForNull
         @LazyInit
         LinearTransformation inverse;
         final double x;
 
-        @Override // com.google.common.math.LinearTransformation
+        @Override
         public boolean isHorizontal() {
             return false;
         }
 
-        @Override // com.google.common.math.LinearTransformation
+        @Override
         public boolean isVertical() {
             return true;
         }
@@ -160,17 +154,17 @@ public abstract class LinearTransformation {
             this.inverse = inverse;
         }
 
-        @Override // com.google.common.math.LinearTransformation
+        @Override
         public double slope() {
             throw new IllegalStateException();
         }
 
-        @Override // com.google.common.math.LinearTransformation
+        @Override
         public double transform(double x) {
             throw new IllegalStateException();
         }
 
-        @Override // com.google.common.math.LinearTransformation
+        @Override
         public LinearTransformation inverse() {
             LinearTransformation linearTransformation = this.inverse;
             if (linearTransformation == null) {
@@ -190,31 +184,30 @@ public abstract class LinearTransformation {
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class NaNLinearTransformation extends LinearTransformation {
         static final NaNLinearTransformation INSTANCE = new NaNLinearTransformation();
 
-        @Override // com.google.common.math.LinearTransformation
+        @Override
         public LinearTransformation inverse() {
             return this;
         }
 
-        @Override // com.google.common.math.LinearTransformation
+        @Override
         public boolean isHorizontal() {
             return false;
         }
 
-        @Override // com.google.common.math.LinearTransformation
+        @Override
         public boolean isVertical() {
             return false;
         }
 
-        @Override // com.google.common.math.LinearTransformation
+        @Override
         public double slope() {
             return Double.NaN;
         }
 
-        @Override // com.google.common.math.LinearTransformation
+        @Override
         public double transform(double x) {
             return Double.NaN;
         }

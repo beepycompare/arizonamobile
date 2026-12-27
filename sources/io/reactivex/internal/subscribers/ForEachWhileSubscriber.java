@@ -11,7 +11,6 @@ import io.reactivex.internal.subscriptions.SubscriptionHelper;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.atomic.AtomicReference;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class ForEachWhileSubscriber<T> extends AtomicReference<Subscription> implements FlowableSubscriber<T>, Disposable {
     private static final long serialVersionUID = -4403180040475402120L;
     boolean done;
@@ -25,12 +24,12 @@ public final class ForEachWhileSubscriber<T> extends AtomicReference<Subscriptio
         this.onComplete = action;
     }
 
-    @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+    @Override
     public void onSubscribe(Subscription subscription) {
         SubscriptionHelper.setOnce(this, subscription, Long.MAX_VALUE);
     }
 
-    @Override // org.reactivestreams.Subscriber
+    @Override
     public void onNext(T t) {
         if (this.done) {
             return;
@@ -48,7 +47,7 @@ public final class ForEachWhileSubscriber<T> extends AtomicReference<Subscriptio
         }
     }
 
-    @Override // org.reactivestreams.Subscriber
+    @Override
     public void onError(Throwable th) {
         if (this.done) {
             RxJavaPlugins.onError(th);
@@ -63,7 +62,7 @@ public final class ForEachWhileSubscriber<T> extends AtomicReference<Subscriptio
         }
     }
 
-    @Override // org.reactivestreams.Subscriber
+    @Override
     public void onComplete() {
         if (this.done) {
             return;
@@ -77,12 +76,12 @@ public final class ForEachWhileSubscriber<T> extends AtomicReference<Subscriptio
         }
     }
 
-    @Override // io.reactivex.disposables.Disposable
+    @Override
     public void dispose() {
         SubscriptionHelper.cancel(this);
     }
 
-    @Override // io.reactivex.disposables.Disposable
+    @Override
     public boolean isDisposed() {
         return get() == SubscriptionHelper.CANCELLED;
     }

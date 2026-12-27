@@ -10,7 +10,6 @@ import androidx.cardview.widget.CardView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.arizonagames.feature.arizona.family.R;
-/* loaded from: classes3.dex */
 public final class FamilyEstateItemBinding implements ViewBinding {
     public final CardView card1;
     public final CardView card2;
@@ -38,7 +37,7 @@ public final class FamilyEstateItemBinding implements ViewBinding {
         this.stroke = view;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

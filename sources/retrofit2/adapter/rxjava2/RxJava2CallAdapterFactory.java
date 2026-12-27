@@ -13,7 +13,6 @@ import javax.annotation.Nullable;
 import retrofit2.CallAdapter;
 import retrofit2.Response;
 import retrofit2.Retrofit;
-/* loaded from: classes5.dex */
 public final class RxJava2CallAdapterFactory extends CallAdapter.Factory {
     private final boolean isAsync;
     @Nullable
@@ -39,7 +38,7 @@ public final class RxJava2CallAdapterFactory extends CallAdapter.Factory {
         this.isAsync = z;
     }
 
-    @Override // retrofit2.CallAdapter.Factory
+    @Override
     @Nullable
     public CallAdapter<?, ?> get(Type type, Annotation[] annotationArr, Retrofit retrofit) {
         Type type2;

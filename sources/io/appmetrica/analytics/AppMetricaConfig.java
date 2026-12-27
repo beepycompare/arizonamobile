@@ -1,26 +1,17 @@
 package io.appmetrica.analytics;
 
 import android.location.Location;
-import com.google.firebase.analytics.FirebaseAnalytics;
-import com.miami.game.core.firebase.notification.NotificationStatsPayloadFactory;
 import io.appmetrica.analytics.coreutils.internal.collection.CollectionUtils;
-import io.appmetrica.analytics.impl.C0305ho;
-import io.appmetrica.analytics.impl.C0332j0;
+import io.appmetrica.analytics.impl.C0306ho;
+import io.appmetrica.analytics.impl.C0333j0;
 import io.appmetrica.analytics.impl.D5;
-import io.appmetrica.analytics.impl.Oo;
-import io.appmetrica.analytics.impl.U7;
 import io.appmetrica.analytics.impl.X3;
 import io.appmetrica.analytics.logger.appmetrica.internal.PublicLogger;
-import io.appmetrica.analytics.networktasks.internal.CommonUrlParts;
-import java.util.Collection;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import org.json.JSONArray;
-import org.json.JSONObject;
-/* loaded from: classes5.dex */
 public class AppMetricaConfig {
     public final Map<String, Object> additionalConfig;
     public final Boolean advIdentifiersTracking;
@@ -51,15 +42,12 @@ public class AppMetricaConfig {
     public final Boolean sessionsAutoTrackingEnabled;
     public final String userProfileID;
 
-    /* loaded from: classes5.dex */
     public static class Builder {
-        private static final C0305ho D = new C0305ho(new C0332j0());
+        private static final C0306ho D = new C0306ho(new C0333j0());
         private Integer A;
         private List B;
         private final HashMap C;
-
-        /* renamed from: a  reason: collision with root package name */
-        private final D5 f213a;
+        private final D5 f212a;
         private final String b;
         private String c;
         private Integer d;
@@ -86,7 +74,7 @@ public class AppMetricaConfig {
         private ICrashTransformer y;
         private Boolean z;
 
-        /* synthetic */ Builder(String str, int i) {
+        Builder(String str, int i) {
             this(str);
         }
 
@@ -201,7 +189,7 @@ public class AppMetricaConfig {
         }
 
         public Builder withMaxReportsInDatabaseCount(int i) {
-            this.n = Integer.valueOf(this.f213a.a(i));
+            this.n = Integer.valueOf(this.f212a.a(i));
             return this;
         }
 
@@ -240,12 +228,12 @@ public class AppMetricaConfig {
             this.x = new LinkedHashMap();
             this.C = new HashMap();
             D.a(str);
-            this.f213a = new D5(str);
+            this.f212a = new D5(str);
             this.b = str;
         }
     }
 
-    /* synthetic */ AppMetricaConfig(Builder builder, int i) {
+    AppMetricaConfig(Builder builder, int i) {
         this(builder);
     }
 
@@ -261,101 +249,16 @@ public class AppMetricaConfig {
         return new Builder(str, 0);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:16:0x008b  */
-    /* JADX WARN: Removed duplicated region for block: B:17:0x008d A[Catch: all -> 0x011d, TryCatch #1 {all -> 0x011d, blocks: (B:3:0x0005, B:14:0x0058, B:18:0x0092, B:22:0x00e8, B:24:0x00fd, B:28:0x010b, B:27:0x0106, B:29:0x010e, B:21:0x00e3, B:17:0x008d), top: B:35:0x0005 }] */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x00e1  */
-    /* JADX WARN: Removed duplicated region for block: B:21:0x00e3 A[Catch: all -> 0x011d, TryCatch #1 {all -> 0x011d, blocks: (B:3:0x0005, B:14:0x0058, B:18:0x0092, B:22:0x00e8, B:24:0x00fd, B:28:0x010b, B:27:0x0106, B:29:0x010e, B:21:0x00e3, B:17:0x008d), top: B:35:0x0005 }] */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x00fd A[Catch: all -> 0x011d, TryCatch #1 {all -> 0x011d, blocks: (B:3:0x0005, B:14:0x0058, B:18:0x0092, B:22:0x00e8, B:24:0x00fd, B:28:0x010b, B:27:0x0106, B:29:0x010e, B:21:0x00e3, B:17:0x008d), top: B:35:0x0005 }] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public String toJson() {
-        String str;
-        List<String> list;
-        new U7();
-        try {
-            JSONObject jSONObject = new JSONObject();
-            jSONObject.put("apikey", this.apiKey);
-            jSONObject.put(NotificationStatsPayloadFactory.KEY_APP_VERSION, this.appVersion);
-            jSONObject.put("session_timeout", this.sessionTimeout);
-            jSONObject.put(FirebaseAnalytics.Param.LOCATION, X3.a(this.location));
-            PreloadInfo preloadInfo = this.preloadInfo;
-            JSONArray jSONArray = null;
-            if (preloadInfo != null) {
-                try {
-                    JSONObject jSONObject2 = new JSONObject();
-                    jSONObject2.put("trackid", preloadInfo.getTrackingId());
-                    Map<String, String> additionalParams = preloadInfo.getAdditionalParams();
-                    jSONObject2.put("params", additionalParams == null ? null : new JSONObject(additionalParams));
-                    str = jSONObject2.toString();
-                } catch (Throwable unused) {
-                    str = null;
-                }
-                jSONObject.put("preload_info", str);
-                jSONObject.put("logs", this.logs);
-                jSONObject.put("crash_enabled", this.crashReporting);
-                jSONObject.put("crash_native_enabled", this.nativeCrashReporting);
-                jSONObject.put("location_enabled", this.locationTracking);
-                jSONObject.put("adv_identifiers_tracking", this.advIdentifiersTracking);
-                jSONObject.put("max_reports_in_db_count", this.maxReportsInDatabaseCount);
-                Map<String, String> map = this.errorEnvironment;
-                jSONObject.put("error_environment", map != null ? null : new JSONObject(map));
-                jSONObject.put("first_activation_as_update", this.firstActivationAsUpdate);
-                jSONObject.put("data_sending_enabled", this.dataSendingEnabled);
-                jSONObject.put("user_profile_id", this.userProfileID);
-                jSONObject.put("revenue_auto_tracking_enabled", this.revenueAutoTrackingEnabled);
-                jSONObject.put("sessions_auto_tracking_enabled", this.sessionsAutoTrackingEnabled);
-                jSONObject.put("app_open_tracking_enabled", this.appOpenTrackingEnabled);
-                jSONObject.put(CommonUrlParts.DEVICE_TYPE, this.deviceType);
-                jSONObject.put(CommonUrlParts.APP_VERSION_CODE, this.appBuildNumber);
-                jSONObject.put("dispatch_period_seconds", this.dispatchPeriodSeconds);
-                jSONObject.put("max_reports_count", this.maxReportsCount);
-                Map<String, String> map2 = this.appEnvironment;
-                jSONObject.put("app_environment", map2 != null ? null : new JSONObject(map2));
-                jSONObject.put("anr_monitoring", this.anrMonitoring);
-                jSONObject.put("anr_monitoring_timeout", this.anrMonitoringTimeout);
-                list = this.customHosts;
-                if (list != null) {
-                    if (!Oo.a((Collection) list)) {
-                        jSONArray = new JSONArray((Collection) list);
-                    }
-                    jSONObject.put("customHosts", jSONArray);
-                }
-                jSONObject.put("additional_config", new JSONObject());
-                return jSONObject.toString();
-            }
-            str = null;
-            jSONObject.put("preload_info", str);
-            jSONObject.put("logs", this.logs);
-            jSONObject.put("crash_enabled", this.crashReporting);
-            jSONObject.put("crash_native_enabled", this.nativeCrashReporting);
-            jSONObject.put("location_enabled", this.locationTracking);
-            jSONObject.put("adv_identifiers_tracking", this.advIdentifiersTracking);
-            jSONObject.put("max_reports_in_db_count", this.maxReportsInDatabaseCount);
-            Map<String, String> map3 = this.errorEnvironment;
-            jSONObject.put("error_environment", map3 != null ? null : new JSONObject(map3));
-            jSONObject.put("first_activation_as_update", this.firstActivationAsUpdate);
-            jSONObject.put("data_sending_enabled", this.dataSendingEnabled);
-            jSONObject.put("user_profile_id", this.userProfileID);
-            jSONObject.put("revenue_auto_tracking_enabled", this.revenueAutoTrackingEnabled);
-            jSONObject.put("sessions_auto_tracking_enabled", this.sessionsAutoTrackingEnabled);
-            jSONObject.put("app_open_tracking_enabled", this.appOpenTrackingEnabled);
-            jSONObject.put(CommonUrlParts.DEVICE_TYPE, this.deviceType);
-            jSONObject.put(CommonUrlParts.APP_VERSION_CODE, this.appBuildNumber);
-            jSONObject.put("dispatch_period_seconds", this.dispatchPeriodSeconds);
-            jSONObject.put("max_reports_count", this.maxReportsCount);
-            Map<String, String> map22 = this.appEnvironment;
-            jSONObject.put("app_environment", map22 != null ? null : new JSONObject(map22));
-            jSONObject.put("anr_monitoring", this.anrMonitoring);
-            jSONObject.put("anr_monitoring_timeout", this.anrMonitoringTimeout);
-            list = this.customHosts;
-            if (list != null) {
-            }
-            jSONObject.put("additional_config", new JSONObject());
-            return jSONObject.toString();
-        } catch (Throwable unused2) {
-            return "";
-        }
+    public java.lang.String toJson() {
+        /*
+            Method dump skipped, instructions count: 288
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: io.appmetrica.analytics.AppMetricaConfig.toJson():java.lang.String");
     }
 
     private AppMetricaConfig(Builder builder) {

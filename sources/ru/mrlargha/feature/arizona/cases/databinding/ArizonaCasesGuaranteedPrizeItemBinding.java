@@ -10,7 +10,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
 import ru.mrlargha.feature.arizona.cases.R;
-/* loaded from: classes6.dex */
 public final class ArizonaCasesGuaranteedPrizeItemBinding implements ViewBinding {
     public final ImageView doneIc;
     public final ImageView ivPrize;
@@ -30,7 +29,7 @@ public final class ArizonaCasesGuaranteedPrizeItemBinding implements ViewBinding
         this.tvPrizeName = textView2;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

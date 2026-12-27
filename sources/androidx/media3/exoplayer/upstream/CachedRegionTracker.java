@@ -7,7 +7,6 @@ import androidx.media3.extractor.ChunkIndex;
 import java.util.Arrays;
 import java.util.Iterator;
 import java.util.TreeSet;
-/* loaded from: classes3.dex */
 public final class CachedRegionTracker implements Cache.Listener {
     public static final int CACHED_TO_END = -2;
     public static final int NOT_CACHED = -1;
@@ -18,7 +17,7 @@ public final class CachedRegionTracker implements Cache.Listener {
     private final TreeSet<Region> regions = new TreeSet<>();
     private final Region lookupRegion = new Region(0, 0);
 
-    @Override // androidx.media3.datasource.cache.Cache.Listener
+    @Override
     public void onSpanTouched(Cache cache, CacheSpan cacheSpan, CacheSpan cacheSpan2) {
     }
 
@@ -53,12 +52,12 @@ public final class CachedRegionTracker implements Cache.Listener {
         return -1;
     }
 
-    @Override // androidx.media3.datasource.cache.Cache.Listener
+    @Override
     public synchronized void onSpanAdded(Cache cache, CacheSpan cacheSpan) {
         mergeSpan(cacheSpan);
     }
 
-    @Override // androidx.media3.datasource.cache.Cache.Listener
+    @Override
     public synchronized void onSpanRemoved(Cache cache, CacheSpan cacheSpan) {
         Region region = new Region(cacheSpan.position, cacheSpan.position + cacheSpan.length);
         Region floor = this.regions.floor(region);
@@ -123,9 +122,7 @@ public final class CachedRegionTracker implements Cache.Listener {
         return (region == null || region2 == null || region.endOffset != region2.startOffset) ? false : true;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static class Region implements Comparable<Region> {
+    private static class Region implements Comparable<Region> {
         public long endOffset;
         public int endOffsetIndex;
         public long startOffset;
@@ -135,7 +132,7 @@ public final class CachedRegionTracker implements Cache.Listener {
             this.endOffset = j2;
         }
 
-        @Override // java.lang.Comparable
+        @Override
         public int compareTo(Region region) {
             return Long.compare(this.startOffset, region.startOffset);
         }

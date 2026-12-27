@@ -5,8 +5,6 @@ import android.system.Os;
 import java.io.File;
 import java.io.IOException;
 import java.util.Locale;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzux {
     public static IOException zza(zzru zzruVar, Uri uri, IOException iOException, String str) {
         try {

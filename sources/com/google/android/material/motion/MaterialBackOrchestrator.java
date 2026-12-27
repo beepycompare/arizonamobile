@@ -8,15 +8,12 @@ import android.window.OnBackInvokedCallback;
 import android.window.OnBackInvokedDispatcher;
 import androidx.activity.BackEventCompat;
 import java.util.Objects;
-/* loaded from: classes4.dex */
 public final class MaterialBackOrchestrator {
     private final BackCallbackDelegate backCallbackDelegate;
     private final MaterialBackHandler backHandler;
     private final View view;
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public interface BackCallbackDelegate {
+    private interface BackCallbackDelegate {
         void startListeningForBackCallbacks(MaterialBackHandler materialBackHandler, View view, boolean z);
 
         void stopListeningForBackCallbacks(View view);
@@ -68,16 +65,14 @@ public final class MaterialBackOrchestrator {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class Api34BackCallbackDelegate extends Api33BackCallbackDelegate {
+    private static class Api34BackCallbackDelegate extends Api33BackCallbackDelegate {
         private Api34BackCallbackDelegate() {
             super();
         }
 
-        @Override // com.google.android.material.motion.MaterialBackOrchestrator.Api33BackCallbackDelegate
+        @Override
         OnBackInvokedCallback createOnBackInvokedCallback(final MaterialBackHandler materialBackHandler) {
-            return new OnBackAnimationCallback() { // from class: com.google.android.material.motion.MaterialBackOrchestrator.Api34BackCallbackDelegate.1
+            return new OnBackAnimationCallback() {
                 public void onBackStarted(BackEvent backEvent) {
                     if (Api34BackCallbackDelegate.this.isListeningForBackCallbacks()) {
                         materialBackHandler.startBackProgress(new BackEventCompat(backEvent));
@@ -103,9 +98,7 @@ public final class MaterialBackOrchestrator {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class Api33BackCallbackDelegate implements BackCallbackDelegate {
+    private static class Api33BackCallbackDelegate implements BackCallbackDelegate {
         private OnBackInvokedCallback onBackInvokedCallback;
 
         private Api33BackCallbackDelegate() {
@@ -115,7 +108,7 @@ public final class MaterialBackOrchestrator {
             return this.onBackInvokedCallback != null;
         }
 
-        @Override // com.google.android.material.motion.MaterialBackOrchestrator.BackCallbackDelegate
+        @Override
         public void startListeningForBackCallbacks(MaterialBackHandler materialBackHandler, View view, boolean z) {
             OnBackInvokedDispatcher findOnBackInvokedDispatcher;
             if (this.onBackInvokedCallback == null && (findOnBackInvokedDispatcher = view.findOnBackInvokedDispatcher()) != null) {
@@ -125,7 +118,7 @@ public final class MaterialBackOrchestrator {
             }
         }
 
-        @Override // com.google.android.material.motion.MaterialBackOrchestrator.BackCallbackDelegate
+        @Override
         public void stopListeningForBackCallbacks(View view) {
             OnBackInvokedDispatcher findOnBackInvokedDispatcher;
             if (this.onBackInvokedCallback == null || (findOnBackInvokedDispatcher = view.findOnBackInvokedDispatcher()) == null) {
@@ -137,7 +130,7 @@ public final class MaterialBackOrchestrator {
 
         OnBackInvokedCallback createOnBackInvokedCallback(final MaterialBackHandler materialBackHandler) {
             Objects.requireNonNull(materialBackHandler);
-            return new OnBackInvokedCallback() { // from class: com.google.android.material.motion.MaterialBackOrchestrator$Api33BackCallbackDelegate$$ExternalSyntheticLambda0
+            return new OnBackInvokedCallback() {
                 public final void onBackInvoked() {
                     MaterialBackHandler.this.handleBackInvoked();
                 }

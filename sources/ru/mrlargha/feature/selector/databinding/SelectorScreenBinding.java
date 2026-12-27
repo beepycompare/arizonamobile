@@ -12,7 +12,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
 import ru.mrlargha.feature.selector.R;
-/* loaded from: classes6.dex */
 public final class SelectorScreenBinding implements ViewBinding {
     public final CustomCardView btnConfirm;
     public final CustomCardView btnDecline;
@@ -44,7 +43,7 @@ public final class SelectorScreenBinding implements ViewBinding {
         this.tvTitle = textView4;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

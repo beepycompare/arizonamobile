@@ -1,13 +1,10 @@
 package com.google.android.gms.measurement.internal;
-/* compiled from: com.google.android.gms:play-services-measurement@@23.2.0 */
-/* loaded from: classes4.dex */
 final class zzaq {
     final byte[] zza;
     final String zzb;
     final String zzc;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzaq(byte[] bArr, String str, String str2) {
+    zzaq(byte[] bArr, String str, String str2) {
         this.zza = bArr;
         this.zzb = str;
         this.zzc = str2;

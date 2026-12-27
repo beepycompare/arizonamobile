@@ -5,8 +5,6 @@ import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.os.Bundle;
 import com.google.android.gms.common.wrappers.Wrappers;
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
 public class ClientLibraryUtils {
     private ClientLibraryUtils() {
     }

@@ -6,12 +6,10 @@ import androidx.media3.common.util.Util;
 import com.google.common.base.Preconditions;
 import java.nio.ByteBuffer;
 import java.util.Objects;
-/* loaded from: classes2.dex */
 public final class GainProcessor extends BaseAudioProcessor {
     private final GainProvider gainProvider;
     private long readFrames;
 
-    /* loaded from: classes2.dex */
     public interface GainProvider {
         float getGainFactorAtSamplePosition(long j, int i);
 
@@ -22,7 +20,7 @@ public final class GainProcessor extends BaseAudioProcessor {
         this.gainProvider = (GainProvider) Preconditions.checkNotNull(gainProvider);
     }
 
-    @Override // androidx.media3.common.audio.BaseAudioProcessor
+    @Override
     public AudioProcessor.AudioFormat onConfigure(AudioProcessor.AudioFormat audioFormat) throws AudioProcessor.UnhandledAudioFormatException {
         int i = audioFormat.encoding;
         if (i == 2 || i == 4) {
@@ -31,12 +29,12 @@ public final class GainProcessor extends BaseAudioProcessor {
         throw new AudioProcessor.UnhandledAudioFormatException("Invalid PCM encoding. Expected 16 bit PCM or float PCM.", audioFormat);
     }
 
-    @Override // androidx.media3.common.audio.BaseAudioProcessor, androidx.media3.common.audio.AudioProcessor
+    @Override
     public boolean isActive() {
         return (!super.isActive() || Objects.equals(this.inputAudioFormat, AudioProcessor.AudioFormat.NOT_SET) || this.gainProvider.isUnityUntil(0L, this.inputAudioFormat.sampleRate) == Long.MIN_VALUE) ? false : true;
     }
 
-    @Override // androidx.media3.common.audio.AudioProcessor
+    @Override
     public void queueInput(ByteBuffer byteBuffer) {
         Preconditions.checkState(!Objects.equals(this.inputAudioFormat, AudioProcessor.AudioFormat.NOT_SET), "Audio processor must be configured and flushed before calling queueInput().");
         if (byteBuffer.hasRemaining()) {
@@ -72,12 +70,12 @@ public final class GainProcessor extends BaseAudioProcessor {
         }
     }
 
-    @Override // androidx.media3.common.audio.BaseAudioProcessor
+    @Override
     public void onFlush(AudioProcessor.StreamMetadata streamMetadata) {
         this.readFrames = Util.durationUsToSampleCount(streamMetadata.positionOffsetUs, this.inputAudioFormat.sampleRate);
     }
 
-    @Override // androidx.media3.common.audio.BaseAudioProcessor
+    @Override
     public void onReset() {
         this.readFrames = 0L;
     }

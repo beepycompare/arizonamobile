@@ -10,13 +10,11 @@ import javax.annotation.meta.When;
 @Syntax("RegEx")
 @Documented
 @Retention(RetentionPolicy.RUNTIME)
-/* loaded from: classes5.dex */
 public @interface RegEx {
     When when() default When.ALWAYS;
 
-    /* loaded from: classes5.dex */
     public static class Checker implements TypeQualifierValidator<RegEx> {
-        @Override // javax.annotation.meta.TypeQualifierValidator
+        @Override
         public When forConstantValue(RegEx regEx, Object obj) {
             if (!(obj instanceof String)) {
                 return When.NEVER;

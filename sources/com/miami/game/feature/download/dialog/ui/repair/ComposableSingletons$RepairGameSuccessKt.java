@@ -10,13 +10,11 @@ import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: RepairGameSuccess.kt */
 @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class ComposableSingletons$RepairGameSuccessKt {
     public static final ComposableSingletons$RepairGameSuccessKt INSTANCE = new ComposableSingletons$RepairGameSuccessKt();
-    private static Function3<BoxScope, Composer, Integer, Unit> lambda$1420689801 = ComposableLambdaKt.composableLambdaInstance(1420689801, false, new Function3() { // from class: com.miami.game.feature.download.dialog.ui.repair.ComposableSingletons$RepairGameSuccessKt$$ExternalSyntheticLambda0
-        @Override // kotlin.jvm.functions.Function3
+    private static Function3<BoxScope, Composer, Integer, Unit> lambda$1420689801 = ComposableLambdaKt.composableLambdaInstance(1420689801, false, new Function3() {
+        @Override
         public final Object invoke(Object obj, Object obj2, Object obj3) {
             return ComposableSingletons$RepairGameSuccessKt.lambda_1420689801$lambda$0((BoxScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
         }
@@ -26,8 +24,7 @@ public final class ComposableSingletons$RepairGameSuccessKt {
         return lambda$1420689801;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit lambda_1420689801$lambda$0(BoxScope DialogButtonNo, Composer composer, int i) {
+    static final Unit lambda_1420689801$lambda$0(BoxScope DialogButtonNo, Composer composer, int i) {
         Intrinsics.checkNotNullParameter(DialogButtonNo, "$this$DialogButtonNo");
         ComposerKt.sourceInformation(composer, "C86@2980L10,86@2953L84:RepairGameSuccess.kt#wxnm6r");
         if (!composer.shouldExecute((i & 17) != 16, i & 1)) {

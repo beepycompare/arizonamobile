@@ -8,7 +8,6 @@ import com.androidplot.Region;
 import com.androidplot.util.RectFUtils;
 import java.io.Serializable;
 import java.util.EnumSet;
-/* loaded from: classes3.dex */
 public class PanZoom implements View.OnTouchListener {
     protected static final int FIRST_FINGER = 0;
     protected static final float MIN_DIST_2_FING = 5.0f;
@@ -24,14 +23,12 @@ public class PanZoom implements View.OnTouchListener {
     private Zoom zoom;
     private ZoomLimit zoomLimit;
 
-    /* loaded from: classes3.dex */
     protected enum DragState {
         NONE,
         ONE_FINGER,
         TWO_FINGERS
     }
 
-    /* loaded from: classes3.dex */
     public enum Pan {
         NONE,
         HORIZONTAL,
@@ -39,7 +36,6 @@ public class PanZoom implements View.OnTouchListener {
         BOTH
     }
 
-    /* loaded from: classes3.dex */
     public enum Zoom {
         NONE,
         STRETCH_HORIZONTAL,
@@ -48,13 +44,11 @@ public class PanZoom implements View.OnTouchListener {
         SCALE
     }
 
-    /* loaded from: classes3.dex */
     public enum ZoomLimit {
         OUTER,
         MIN_TICKS
     }
 
-    /* loaded from: classes3.dex */
     public static class State implements Serializable {
         private BoundaryMode domainBoundaryMode;
         private Number domainLowerBoundary;
@@ -150,7 +144,7 @@ public class PanZoom implements View.OnTouchListener {
         this.isEnabled = z;
     }
 
-    @Override // android.view.View.OnTouchListener
+    @Override
     public boolean onTouch(View view, MotionEvent motionEvent) {
         View.OnTouchListener onTouchListener = this.delegate;
         boolean onTouch = onTouchListener != null ? onTouchListener.onTouch(view, motionEvent) : false;
@@ -317,11 +311,8 @@ public class PanZoom implements View.OnTouchListener {
         this.plot.redraw();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: com.androidplot.xy.PanZoom$1  reason: invalid class name */
-    /* loaded from: classes3.dex */
-    public static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$androidplot$xy$PanZoom$Zoom;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$androidplot$xy$PanZoom$Zoom;
 
         static {
             int[] iArr = new int[Zoom.values().length];

@@ -24,7 +24,6 @@ import androidx.appcompat.view.menu.MenuView;
 import androidx.core.graphics.drawable.DrawableCompat;
 import androidx.core.internal.view.SupportMenuItem;
 import androidx.core.view.ActionProvider;
-/* loaded from: classes.dex */
 public final class MenuItemImpl implements SupportMenuItem {
     private static final int CHECKABLE = 1;
     private static final int CHECKED = 2;
@@ -67,8 +66,7 @@ public final class MenuItemImpl implements SupportMenuItem {
     private int mFlags = 16;
     private boolean mIsActionViewExpanded = false;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public MenuItemImpl(MenuBuilder menuBuilder, int i, int i2, int i3, int i4, CharSequence charSequence, int i5) {
+    MenuItemImpl(MenuBuilder menuBuilder, int i, int i2, int i3, int i4, CharSequence charSequence, int i5) {
         this.mMenu = menuBuilder;
         this.mId = i2;
         this.mGroup = i;
@@ -104,12 +102,12 @@ public final class MenuItemImpl implements SupportMenuItem {
         return true;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public boolean isEnabled() {
         return (this.mFlags & 16) != 0;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public MenuItem setEnabled(boolean z) {
         int i = this.mFlags;
         if (z) {
@@ -121,18 +119,18 @@ public final class MenuItemImpl implements SupportMenuItem {
         return this;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public int getGroupId() {
         return this.mGroup;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     @ViewDebug.CapturedViewProperty
     public int getItemId() {
         return this.mId;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public int getOrder() {
         return this.mCategoryOrder;
     }
@@ -141,12 +139,12 @@ public final class MenuItemImpl implements SupportMenuItem {
         return this.mOrdering;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public Intent getIntent() {
         return this.mIntent;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public MenuItem setIntent(Intent intent) {
         this.mIntent = intent;
         return this;
@@ -161,12 +159,12 @@ public final class MenuItemImpl implements SupportMenuItem {
         return this;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public char getAlphabeticShortcut() {
         return this.mShortcutAlphabeticChar;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public MenuItem setAlphabeticShortcut(char c) {
         if (this.mShortcutAlphabeticChar == c) {
             return this;
@@ -176,7 +174,7 @@ public final class MenuItemImpl implements SupportMenuItem {
         return this;
     }
 
-    @Override // androidx.core.internal.view.SupportMenuItem, android.view.MenuItem
+    @Override
     public MenuItem setAlphabeticShortcut(char c, int i) {
         if (this.mShortcutAlphabeticChar == c && this.mShortcutAlphabeticModifiers == i) {
             return this;
@@ -187,22 +185,22 @@ public final class MenuItemImpl implements SupportMenuItem {
         return this;
     }
 
-    @Override // androidx.core.internal.view.SupportMenuItem, android.view.MenuItem
+    @Override
     public int getAlphabeticModifiers() {
         return this.mShortcutAlphabeticModifiers;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public char getNumericShortcut() {
         return this.mShortcutNumericChar;
     }
 
-    @Override // androidx.core.internal.view.SupportMenuItem, android.view.MenuItem
+    @Override
     public int getNumericModifiers() {
         return this.mShortcutNumericModifiers;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public MenuItem setNumericShortcut(char c) {
         if (this.mShortcutNumericChar == c) {
             return this;
@@ -212,7 +210,7 @@ public final class MenuItemImpl implements SupportMenuItem {
         return this;
     }
 
-    @Override // androidx.core.internal.view.SupportMenuItem, android.view.MenuItem
+    @Override
     public MenuItem setNumericShortcut(char c, int i) {
         if (this.mShortcutNumericChar == c && this.mShortcutNumericModifiers == i) {
             return this;
@@ -223,7 +221,7 @@ public final class MenuItemImpl implements SupportMenuItem {
         return this;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public MenuItem setShortcut(char c, char c2) {
         this.mShortcutNumericChar = c;
         this.mShortcutAlphabeticChar = Character.toLowerCase(c2);
@@ -231,7 +229,7 @@ public final class MenuItemImpl implements SupportMenuItem {
         return this;
     }
 
-    @Override // androidx.core.internal.view.SupportMenuItem, android.view.MenuItem
+    @Override
     public MenuItem setShortcut(char c, char c2, int i, int i2) {
         this.mShortcutNumericChar = c;
         this.mShortcutNumericModifiers = KeyEvent.normalizeMetaState(i);
@@ -241,13 +239,11 @@ public final class MenuItemImpl implements SupportMenuItem {
         return this;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public char getShortcut() {
+    char getShortcut() {
         return this.mMenu.isQwertyMode() ? this.mShortcutAlphabeticChar : this.mShortcutNumericChar;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public String getShortcutLabel() {
+    String getShortcutLabel() {
         char shortcut = getShortcut();
         if (shortcut == 0) {
             return "";
@@ -282,17 +278,16 @@ public final class MenuItemImpl implements SupportMenuItem {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean shouldShowShortcut() {
+    boolean shouldShowShortcut() {
         return this.mMenu.isShortcutsVisible() && getShortcut() != 0;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public SubMenu getSubMenu() {
         return this.mSubMenu;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public boolean hasSubMenu() {
         return this.mSubMenu != null;
     }
@@ -302,21 +297,20 @@ public final class MenuItemImpl implements SupportMenuItem {
         subMenuBuilder.setHeaderTitle(getTitle());
     }
 
-    @Override // android.view.MenuItem
+    @Override
     @ViewDebug.CapturedViewProperty
     public CharSequence getTitle() {
         return this.mTitle;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public CharSequence getTitleForItemView(MenuView.ItemView itemView) {
+    CharSequence getTitleForItemView(MenuView.ItemView itemView) {
         if (itemView != null && itemView.prefersCondensedTitle()) {
             return getTitleCondensed();
         }
         return getTitle();
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public MenuItem setTitle(CharSequence charSequence) {
         this.mTitle = charSequence;
         this.mMenu.onItemsChanged(false);
@@ -327,25 +321,25 @@ public final class MenuItemImpl implements SupportMenuItem {
         return this;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public MenuItem setTitle(int i) {
         return setTitle(this.mMenu.getContext().getString(i));
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public CharSequence getTitleCondensed() {
         CharSequence charSequence = this.mTitleCondensed;
         return charSequence != null ? charSequence : this.mTitle;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public MenuItem setTitleCondensed(CharSequence charSequence) {
         this.mTitleCondensed = charSequence;
         this.mMenu.onItemsChanged(false);
         return this;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public Drawable getIcon() {
         Drawable drawable = this.mIconDrawable;
         if (drawable != null) {
@@ -360,7 +354,7 @@ public final class MenuItemImpl implements SupportMenuItem {
         return null;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public MenuItem setIcon(Drawable drawable) {
         this.mIconResId = 0;
         this.mIconDrawable = drawable;
@@ -369,7 +363,7 @@ public final class MenuItemImpl implements SupportMenuItem {
         return this;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public MenuItem setIcon(int i) {
         this.mIconDrawable = null;
         this.mIconResId = i;
@@ -378,7 +372,7 @@ public final class MenuItemImpl implements SupportMenuItem {
         return this;
     }
 
-    @Override // androidx.core.internal.view.SupportMenuItem, android.view.MenuItem
+    @Override
     public MenuItem setIconTintList(ColorStateList colorStateList) {
         this.mIconTintList = colorStateList;
         this.mHasIconTint = true;
@@ -387,12 +381,12 @@ public final class MenuItemImpl implements SupportMenuItem {
         return this;
     }
 
-    @Override // androidx.core.internal.view.SupportMenuItem, android.view.MenuItem
+    @Override
     public ColorStateList getIconTintList() {
         return this.mIconTintList;
     }
 
-    @Override // androidx.core.internal.view.SupportMenuItem, android.view.MenuItem
+    @Override
     public MenuItem setIconTintMode(PorterDuff.Mode mode) {
         this.mIconTintMode = mode;
         this.mHasIconTintMode = true;
@@ -401,7 +395,7 @@ public final class MenuItemImpl implements SupportMenuItem {
         return this;
     }
 
-    @Override // androidx.core.internal.view.SupportMenuItem, android.view.MenuItem
+    @Override
     public PorterDuff.Mode getIconTintMode() {
         return this.mIconTintMode;
     }
@@ -420,12 +414,12 @@ public final class MenuItemImpl implements SupportMenuItem {
         return drawable;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public boolean isCheckable() {
         return (this.mFlags & 1) == 1;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public MenuItem setCheckable(boolean z) {
         int i = this.mFlags;
         int i2 = (z ? 1 : 0) | (i & (-2));
@@ -444,12 +438,12 @@ public final class MenuItemImpl implements SupportMenuItem {
         return (this.mFlags & 4) != 0;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public boolean isChecked() {
         return (this.mFlags & 2) == 2;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public MenuItem setChecked(boolean z) {
         if ((this.mFlags & 4) != 0) {
             this.mMenu.setExclusiveItemChecked(this);
@@ -459,8 +453,7 @@ public final class MenuItemImpl implements SupportMenuItem {
         return this;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setCheckedInt(boolean z) {
+    void setCheckedInt(boolean z) {
         int i = this.mFlags;
         int i2 = (z ? 2 : 0) | (i & (-3));
         this.mFlags = i2;
@@ -469,21 +462,20 @@ public final class MenuItemImpl implements SupportMenuItem {
         }
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public boolean isVisible() {
         ActionProvider actionProvider = this.mActionProvider;
         return (actionProvider == null || !actionProvider.overridesItemVisibility()) ? (this.mFlags & 8) == 0 : (this.mFlags & 8) == 0 && this.mActionProvider.isVisible();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean setVisibleInt(boolean z) {
+    boolean setVisibleInt(boolean z) {
         int i = this.mFlags;
         int i2 = (z ? 0 : 8) | (i & (-9));
         this.mFlags = i2;
         return i != i2;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public MenuItem setVisible(boolean z) {
         if (setVisibleInt(z)) {
             this.mMenu.onItemVisibleChanged(this);
@@ -491,7 +483,7 @@ public final class MenuItemImpl implements SupportMenuItem {
         return this;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public MenuItem setOnMenuItemClickListener(MenuItem.OnMenuItemClickListener onMenuItemClickListener) {
         this.mClickListener = onMenuItemClickListener;
         return this;
@@ -505,12 +497,11 @@ public final class MenuItemImpl implements SupportMenuItem {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setMenuInfo(ContextMenu.ContextMenuInfo contextMenuInfo) {
+    void setMenuInfo(ContextMenu.ContextMenuInfo contextMenuInfo) {
         this.mMenuInfo = contextMenuInfo;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public ContextMenu.ContextMenuInfo getMenuInfo() {
         return this.mMenuInfo;
     }
@@ -531,12 +522,12 @@ public final class MenuItemImpl implements SupportMenuItem {
         return (this.mShowAsAction & 1) == 1;
     }
 
-    @Override // androidx.core.internal.view.SupportMenuItem
+    @Override
     public boolean requiresActionButton() {
         return (this.mShowAsAction & 2) == 2;
     }
 
-    @Override // androidx.core.internal.view.SupportMenuItem
+    @Override
     public boolean requiresOverflow() {
         return (requiresActionButton() || requestsActionButton()) ? false : true;
     }
@@ -554,7 +545,7 @@ public final class MenuItemImpl implements SupportMenuItem {
         return (this.mShowAsAction & 4) == 4;
     }
 
-    @Override // androidx.core.internal.view.SupportMenuItem, android.view.MenuItem
+    @Override
     public void setShowAsAction(int i) {
         int i2 = i & 3;
         if (i2 != 0 && i2 != 1 && i2 != 2) {
@@ -564,7 +555,7 @@ public final class MenuItemImpl implements SupportMenuItem {
         this.mMenu.onItemActionRequestChanged(this);
     }
 
-    @Override // androidx.core.internal.view.SupportMenuItem, android.view.MenuItem
+    @Override
     public SupportMenuItem setActionView(View view) {
         int i;
         this.mActionView = view;
@@ -576,14 +567,14 @@ public final class MenuItemImpl implements SupportMenuItem {
         return this;
     }
 
-    @Override // androidx.core.internal.view.SupportMenuItem, android.view.MenuItem
+    @Override
     public SupportMenuItem setActionView(int i) {
         Context context = this.mMenu.getContext();
         setActionView(LayoutInflater.from(context).inflate(i, (ViewGroup) new LinearLayout(context), false));
         return this;
     }
 
-    @Override // androidx.core.internal.view.SupportMenuItem, android.view.MenuItem
+    @Override
     public View getActionView() {
         View view = this.mActionView;
         if (view != null) {
@@ -598,22 +589,22 @@ public final class MenuItemImpl implements SupportMenuItem {
         return null;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public MenuItem setActionProvider(android.view.ActionProvider actionProvider) {
         throw new UnsupportedOperationException("This is not supported, use MenuItemCompat.setActionProvider()");
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public android.view.ActionProvider getActionProvider() {
         throw new UnsupportedOperationException("This is not supported, use MenuItemCompat.getActionProvider()");
     }
 
-    @Override // androidx.core.internal.view.SupportMenuItem
+    @Override
     public ActionProvider getSupportActionProvider() {
         return this.mActionProvider;
     }
 
-    @Override // androidx.core.internal.view.SupportMenuItem
+    @Override
     public SupportMenuItem setSupportActionProvider(ActionProvider actionProvider) {
         ActionProvider actionProvider2 = this.mActionProvider;
         if (actionProvider2 != null) {
@@ -624,8 +615,8 @@ public final class MenuItemImpl implements SupportMenuItem {
         this.mMenu.onItemsChanged(true);
         ActionProvider actionProvider3 = this.mActionProvider;
         if (actionProvider3 != null) {
-            actionProvider3.setVisibilityListener(new ActionProvider.VisibilityListener() { // from class: androidx.appcompat.view.menu.MenuItemImpl.1
-                @Override // androidx.core.view.ActionProvider.VisibilityListener
+            actionProvider3.setVisibilityListener(new ActionProvider.VisibilityListener() {
+                @Override
                 public void onActionProviderVisibilityChanged(boolean z) {
                     MenuItemImpl.this.mMenu.onItemVisibleChanged(MenuItemImpl.this);
                 }
@@ -634,13 +625,13 @@ public final class MenuItemImpl implements SupportMenuItem {
         return this;
     }
 
-    @Override // androidx.core.internal.view.SupportMenuItem, android.view.MenuItem
+    @Override
     public SupportMenuItem setShowAsActionFlags(int i) {
         setShowAsAction(i);
         return this;
     }
 
-    @Override // androidx.core.internal.view.SupportMenuItem, android.view.MenuItem
+    @Override
     public boolean expandActionView() {
         if (hasCollapsibleActionView()) {
             MenuItem.OnActionExpandListener onActionExpandListener = this.mOnActionExpandListener;
@@ -652,7 +643,7 @@ public final class MenuItemImpl implements SupportMenuItem {
         return false;
     }
 
-    @Override // androidx.core.internal.view.SupportMenuItem, android.view.MenuItem
+    @Override
     public boolean collapseActionView() {
         if ((this.mShowAsAction & 8) == 0) {
             return false;
@@ -685,37 +676,37 @@ public final class MenuItemImpl implements SupportMenuItem {
         this.mMenu.onItemsChanged(false);
     }
 
-    @Override // androidx.core.internal.view.SupportMenuItem, android.view.MenuItem
+    @Override
     public boolean isActionViewExpanded() {
         return this.mIsActionViewExpanded;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public MenuItem setOnActionExpandListener(MenuItem.OnActionExpandListener onActionExpandListener) {
         this.mOnActionExpandListener = onActionExpandListener;
         return this;
     }
 
-    @Override // androidx.core.internal.view.SupportMenuItem, android.view.MenuItem
+    @Override
     public SupportMenuItem setContentDescription(CharSequence charSequence) {
         this.mContentDescription = charSequence;
         this.mMenu.onItemsChanged(false);
         return this;
     }
 
-    @Override // androidx.core.internal.view.SupportMenuItem, android.view.MenuItem
+    @Override
     public CharSequence getContentDescription() {
         return this.mContentDescription;
     }
 
-    @Override // androidx.core.internal.view.SupportMenuItem, android.view.MenuItem
+    @Override
     public SupportMenuItem setTooltipText(CharSequence charSequence) {
         this.mTooltipText = charSequence;
         this.mMenu.onItemsChanged(false);
         return this;
     }
 
-    @Override // androidx.core.internal.view.SupportMenuItem, android.view.MenuItem
+    @Override
     public CharSequence getTooltipText() {
         return this.mTooltipText;
     }

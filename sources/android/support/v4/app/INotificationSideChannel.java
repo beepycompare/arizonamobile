@@ -7,32 +7,30 @@ import android.os.IInterface;
 import android.os.Parcel;
 import android.os.RemoteException;
 import kotlin.text.Typography;
-/* loaded from: classes.dex */
 public interface INotificationSideChannel extends IInterface {
     public static final String DESCRIPTOR = "android$support$v4$app$INotificationSideChannel".replace((char) Typography.dollar, '.');
     public static final int VERSION = 1;
 
-    /* loaded from: classes.dex */
     public static class Default implements INotificationSideChannel {
-        @Override // android.os.IInterface
+        @Override
         public IBinder asBinder() {
             return null;
         }
 
-        @Override // android.support.v4.app.INotificationSideChannel
+        @Override
         public void cancel(String str, int i, String str2) throws RemoteException {
         }
 
-        @Override // android.support.v4.app.INotificationSideChannel
+        @Override
         public void cancelAll(String str) throws RemoteException {
         }
 
-        @Override // android.support.v4.app.INotificationSideChannel
+        @Override
         public int getInterfaceVersion() {
             return 0;
         }
 
-        @Override // android.support.v4.app.INotificationSideChannel
+        @Override
         public void notify(String str, int i, String str2, Notification notification) throws RemoteException {
         }
     }
@@ -45,14 +43,13 @@ public interface INotificationSideChannel extends IInterface {
 
     void notify(String str, int i, String str2, Notification notification) throws RemoteException;
 
-    /* loaded from: classes.dex */
     public static abstract class Stub extends Binder implements INotificationSideChannel {
         static final int TRANSACTION_cancel = 2;
         static final int TRANSACTION_cancelAll = 3;
         static final int TRANSACTION_getInterfaceVersion = 16777215;
         static final int TRANSACTION_notify = 1;
 
-        @Override // android.os.IInterface
+        @Override
         public IBinder asBinder() {
             return this;
         }
@@ -72,7 +69,7 @@ public interface INotificationSideChannel extends IInterface {
             return new Proxy(iBinder);
         }
 
-        @Override // android.os.Binder
+        @Override
         public boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) throws RemoteException {
             String str = DESCRIPTOR;
             if (i >= 1 && i <= 16777215) {
@@ -99,7 +96,6 @@ public interface INotificationSideChannel extends IInterface {
             }
         }
 
-        /* loaded from: classes.dex */
         private static class Proxy implements INotificationSideChannel {
             private int mCachedVersion = -1;
             private IBinder mRemote;
@@ -108,7 +104,7 @@ public interface INotificationSideChannel extends IInterface {
                 this.mRemote = iBinder;
             }
 
-            @Override // android.os.IInterface
+            @Override
             public IBinder asBinder() {
                 return this.mRemote;
             }
@@ -117,7 +113,7 @@ public interface INotificationSideChannel extends IInterface {
                 return DESCRIPTOR;
             }
 
-            @Override // android.support.v4.app.INotificationSideChannel
+            @Override
             public void notify(String str, int i, String str2, Notification notification) throws RemoteException {
                 Parcel obtain = Parcel.obtain();
                 try {
@@ -135,7 +131,7 @@ public interface INotificationSideChannel extends IInterface {
                 }
             }
 
-            @Override // android.support.v4.app.INotificationSideChannel
+            @Override
             public void cancel(String str, int i, String str2) throws RemoteException {
                 Parcel obtain = Parcel.obtain();
                 try {
@@ -152,7 +148,7 @@ public interface INotificationSideChannel extends IInterface {
                 }
             }
 
-            @Override // android.support.v4.app.INotificationSideChannel
+            @Override
             public void cancelAll(String str) throws RemoteException {
                 Parcel obtain = Parcel.obtain();
                 try {
@@ -167,7 +163,7 @@ public interface INotificationSideChannel extends IInterface {
                 }
             }
 
-            @Override // android.support.v4.app.INotificationSideChannel
+            @Override
             public int getInterfaceVersion() throws RemoteException {
                 if (this.mCachedVersion == -1) {
                     Parcel obtain = Parcel.obtain();

@@ -30,7 +30,6 @@ import com.google.common.base.Preconditions;
 import java.io.IOException;
 import java.util.List;
 import java.util.Objects;
-/* loaded from: classes3.dex */
 public final class BundledChunkExtractor implements ExtractorOutput, ChunkExtractor {
     @Deprecated
     public static final Factory FACTORY = new Factory();
@@ -46,10 +45,9 @@ public final class BundledChunkExtractor implements ExtractorOutput, ChunkExtrac
     private SeekMap seekMap;
     private ChunkExtractor.TrackOutputProvider trackOutputProvider;
 
-    /* loaded from: classes3.dex */
     public interface ManifestFormatMerger {
-        public static final ManifestFormatMerger DEFAULT = new ManifestFormatMerger() { // from class: androidx.media3.exoplayer.source.chunk.BundledChunkExtractor$ManifestFormatMerger$$ExternalSyntheticLambda0
-            @Override // androidx.media3.exoplayer.source.chunk.BundledChunkExtractor.ManifestFormatMerger
+        public static final ManifestFormatMerger DEFAULT = new ManifestFormatMerger() {
+            @Override
             public final Format merge(Format format, Format format2) {
                 return BundledChunkExtractor.ManifestFormatMerger.lambda$static$0(format, format2);
             }
@@ -57,36 +55,35 @@ public final class BundledChunkExtractor implements ExtractorOutput, ChunkExtrac
 
         Format merge(Format format, Format format2);
 
-        static /* synthetic */ Format lambda$static$0(Format format, Format format2) {
+        static Format lambda$static$0(Format format, Format format2) {
             return format2 != null ? format.withManifestFormatInfo(format2) : format;
         }
     }
 
-    /* loaded from: classes3.dex */
     public static final class Factory implements ChunkExtractor.Factory {
         private boolean parseSubtitlesDuringExtraction;
         private SubtitleParser.Factory subtitleParserFactory = new DefaultSubtitleParserFactory();
         private int codecsToParseWithinGopSampleDependencies = 3;
 
-        @Override // androidx.media3.exoplayer.source.chunk.ChunkExtractor.Factory
+        @Override
         public Factory setSubtitleParserFactory(SubtitleParser.Factory factory) {
             this.subtitleParserFactory = (SubtitleParser.Factory) Preconditions.checkNotNull(factory);
             return this;
         }
 
-        @Override // androidx.media3.exoplayer.source.chunk.ChunkExtractor.Factory
+        @Override
         public Factory experimentalParseSubtitlesDuringExtraction(boolean z) {
             this.parseSubtitlesDuringExtraction = z;
             return this;
         }
 
-        @Override // androidx.media3.exoplayer.source.chunk.ChunkExtractor.Factory
+        @Override
         public Factory experimentalSetCodecsToParseWithinGopSampleDependencies(int i) {
             this.codecsToParseWithinGopSampleDependencies = i;
             return this;
         }
 
-        @Override // androidx.media3.exoplayer.source.chunk.ChunkExtractor.Factory
+        @Override
         public Format getOutputTextFormat(Format format) {
             if (this.parseSubtitlesDuringExtraction && this.subtitleParserFactory.supportsFormat(format)) {
                 return format.buildUpon().setSampleMimeType(MimeTypes.APPLICATION_MEDIA3_CUES).setCueReplacementBehavior(this.subtitleParserFactory.getCueReplacementBehavior(format)).setCodecs(format.sampleMimeType + (format.codecs != null ? " " + format.codecs : "")).setSubsampleOffsetUs(Long.MAX_VALUE).build();
@@ -94,7 +91,7 @@ public final class BundledChunkExtractor implements ExtractorOutput, ChunkExtrac
             return format;
         }
 
-        @Override // androidx.media3.exoplayer.source.chunk.ChunkExtractor.Factory
+        @Override
         public ChunkExtractor createProgressiveMediaExtractor(int i, Format format, boolean z, List<Format> list, TrackOutput trackOutput, PlayerId playerId) {
             Extractor fragmentedMp4Extractor;
             String str = format.containerMimeType;
@@ -134,7 +131,7 @@ public final class BundledChunkExtractor implements ExtractorOutput, ChunkExtrac
         this.primaryTrackManifestFormatInfoMerger = manifestFormatMerger;
     }
 
-    @Override // androidx.media3.exoplayer.source.chunk.ChunkExtractor
+    @Override
     public ChunkIndex getChunkIndex() {
         SeekMap seekMap = this.seekMap;
         if (seekMap instanceof ChunkIndex) {
@@ -146,12 +143,12 @@ public final class BundledChunkExtractor implements ExtractorOutput, ChunkExtrac
         return null;
     }
 
-    @Override // androidx.media3.exoplayer.source.chunk.ChunkExtractor
+    @Override
     public Format[] getSampleFormats() {
         return this.sampleFormats;
     }
 
-    @Override // androidx.media3.exoplayer.source.chunk.ChunkExtractor
+    @Override
     public void init(ChunkExtractor.TrackOutputProvider trackOutputProvider, long j, long j2) {
         this.trackOutputProvider = trackOutputProvider;
         this.endTimeUs = j2;
@@ -174,19 +171,19 @@ public final class BundledChunkExtractor implements ExtractorOutput, ChunkExtrac
         }
     }
 
-    @Override // androidx.media3.exoplayer.source.chunk.ChunkExtractor
+    @Override
     public void release() {
         this.extractor.release();
     }
 
-    @Override // androidx.media3.exoplayer.source.chunk.ChunkExtractor
+    @Override
     public boolean read(ExtractorInput extractorInput) throws IOException {
         int read = this.extractor.read(extractorInput, POSITION_HOLDER);
         Preconditions.checkState(read != 1);
         return read == 0;
     }
 
-    @Override // androidx.media3.extractor.ExtractorOutput
+    @Override
     public TrackOutput track(int i, int i2) {
         BindingTrackOutput bindingTrackOutput = this.bindingTrackOutputs.get(i);
         if (bindingTrackOutput == null) {
@@ -199,7 +196,7 @@ public final class BundledChunkExtractor implements ExtractorOutput, ChunkExtrac
         return bindingTrackOutput;
     }
 
-    @Override // androidx.media3.extractor.ExtractorOutput
+    @Override
     public void endTracks() {
         Format[] formatArr = new Format[this.bindingTrackOutputs.size()];
         for (int i = 0; i < this.bindingTrackOutputs.size(); i++) {
@@ -208,12 +205,11 @@ public final class BundledChunkExtractor implements ExtractorOutput, ChunkExtrac
         this.sampleFormats = formatArr;
     }
 
-    @Override // androidx.media3.extractor.ExtractorOutput
+    @Override
     public void seekMap(SeekMap seekMap) {
         this.seekMap = seekMap;
     }
 
-    /* loaded from: classes3.dex */
     private static final class BindingTrackOutput implements TrackOutput {
         private long endTimeUs;
         private final DiscardingTrackOutput fakeTrackOutput;
@@ -246,23 +242,23 @@ public final class BundledChunkExtractor implements ExtractorOutput, ChunkExtrac
             }
         }
 
-        @Override // androidx.media3.extractor.TrackOutput
+        @Override
         public void format(Format format) {
             this.sampleFormat = this.manifestFormatMerger.merge(format, this.manifestFormat);
             ((TrackOutput) Util.castNonNull(this.trackOutput)).format(this.sampleFormat);
         }
 
-        @Override // androidx.media3.extractor.TrackOutput
+        @Override
         public int sampleData(DataReader dataReader, int i, boolean z, int i2) throws IOException {
             return ((TrackOutput) Util.castNonNull(this.trackOutput)).sampleData(dataReader, i, z);
         }
 
-        @Override // androidx.media3.extractor.TrackOutput
+        @Override
         public void sampleData(ParsableByteArray parsableByteArray, int i, int i2) {
             ((TrackOutput) Util.castNonNull(this.trackOutput)).sampleData(parsableByteArray, i);
         }
 
-        @Override // androidx.media3.extractor.TrackOutput
+        @Override
         public void sampleMetadata(long j, int i, int i2, int i3, TrackOutput.CryptoData cryptoData) {
             long j2 = this.endTimeUs;
             if (j2 != C.TIME_UNSET && j >= j2) {

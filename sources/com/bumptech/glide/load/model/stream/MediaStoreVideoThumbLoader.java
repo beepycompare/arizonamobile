@@ -11,7 +11,6 @@ import com.bumptech.glide.load.model.MultiModelLoaderFactory;
 import com.bumptech.glide.load.resource.bitmap.VideoDecoder;
 import com.bumptech.glide.signature.ObjectKey;
 import java.io.InputStream;
-/* loaded from: classes4.dex */
 public class MediaStoreVideoThumbLoader implements ModelLoader<Uri, InputStream> {
     private final Context context;
 
@@ -19,7 +18,7 @@ public class MediaStoreVideoThumbLoader implements ModelLoader<Uri, InputStream>
         this.context = context.getApplicationContext();
     }
 
-    @Override // com.bumptech.glide.load.model.ModelLoader
+    @Override
     public ModelLoader.LoadData<InputStream> buildLoadData(Uri uri, int i, int i2, Options options) {
         if (MediaStoreUtil.isThumbnailSize(i, i2) && isRequestingDefaultFrame(options)) {
             return new ModelLoader.LoadData<>(new ObjectKey(uri), ThumbFetcher.buildVideoFetcher(this.context, uri));
@@ -32,16 +31,15 @@ public class MediaStoreVideoThumbLoader implements ModelLoader<Uri, InputStream>
         return l != null && l.longValue() == -1;
     }
 
-    @Override // com.bumptech.glide.load.model.ModelLoader
+    @Override
     public boolean handles(Uri uri) {
         return MediaStoreUtil.isMediaStoreVideoUri(uri);
     }
 
-    /* loaded from: classes4.dex */
     public static class Factory implements ModelLoaderFactory<Uri, InputStream> {
         private final Context context;
 
-        @Override // com.bumptech.glide.load.model.ModelLoaderFactory
+        @Override
         public void teardown() {
         }
 
@@ -49,7 +47,7 @@ public class MediaStoreVideoThumbLoader implements ModelLoader<Uri, InputStream>
             this.context = context;
         }
 
-        @Override // com.bumptech.glide.load.model.ModelLoaderFactory
+        @Override
         public ModelLoader<Uri, InputStream> build(MultiModelLoaderFactory multiModelLoaderFactory) {
             return new MediaStoreVideoThumbLoader(this.context);
         }

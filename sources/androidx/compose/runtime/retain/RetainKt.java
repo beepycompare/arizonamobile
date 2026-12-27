@@ -11,13 +11,11 @@ import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: Retain.kt */
 @Metadata(d1 = {"\u0000(\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0011\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0003\u001a&\u0010\u0000\u001a\u0002H\u0001\"\u0006\b\u0000\u0010\u0001\u0018\u00012\u000e\b\b\u0010\u0002\u001a\b\u0012\u0004\u0012\u0002H\u00010\u0003H\u0087\b¢\u0006\u0002\u0010\u0004\u001a>\u0010\u0000\u001a\u0002H\u0001\"\u0006\b\u0000\u0010\u0001\u0018\u00012\u0016\u0010\u0005\u001a\f\u0012\b\b\u0001\u0012\u0004\u0018\u00010\u00070\u0006\"\u0004\u0018\u00010\u00072\u000e\b\b\u0010\u0002\u001a\b\u0012\u0004\u0012\u0002H\u00010\u0003H\u0087\b¢\u0006\u0002\u0010\b\u001a)\u0010\u0000\u001a\u0002H\u0001\"\u0004\b\u0000\u0010\u00012\u0006\u0010\t\u001a\u00020\n2\f\u0010\u0002\u001a\b\u0012\u0004\u0012\u0002H\u00010\u0003H\u0001¢\u0006\u0002\u0010\u000b\u001aA\u0010\u0000\u001a\u0002H\u0001\"\u0004\b\u0000\u0010\u00012\u0006\u0010\t\u001a\u00020\n2\u0016\u0010\u0005\u001a\f\u0012\b\b\u0001\u0012\u0004\u0018\u00010\u00070\u0006\"\u0004\u0018\u00010\u00072\f\u0010\u0002\u001a\b\u0012\u0004\u0012\u0002H\u00010\u0003H\u0001¢\u0006\u0002\u0010\f\u001a)\u0010\r\u001a\u0002H\u0001\"\u0004\b\u0000\u0010\u00012\u0006\u0010\u000e\u001a\u00020\u000f2\f\u0010\u0002\u001a\b\u0012\u0004\u0012\u0002H\u00010\u0003H\u0003¢\u0006\u0002\u0010\u0010\"\u000e\u0010\u0011\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0012"}, d2 = {"retain", ExifInterface.GPS_DIRECTION_TRUE, "calculation", "Lkotlin/Function0;", "(Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;I)Ljava/lang/Object;", UserMetadata.KEYDATA_FILENAME, "", "", "([Ljava/lang/Object;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;I)Ljava/lang/Object;", "typeHash", "", "(ILkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;I)Ljava/lang/Object;", "(I[Ljava/lang/Object;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;I)Ljava/lang/Object;", "retainImpl", "key", "Landroidx/compose/runtime/retain/RetainKeys;", "(Landroidx/compose/runtime/retain/RetainKeys;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;I)Ljava/lang/Object;", "RetainedValuesStoreMissingValue", "runtime-retain"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class RetainKt {
     private static final Object RetainedValuesStoreMissingValue = new Object();
 
-    public static final /* synthetic */ <T> T retain(Function0<? extends T> function0, Composer composer, int i) {
+    public static final <T> T retain(Function0<? extends T> function0, Composer composer, int i) {
         ComposerKt.sourceInformationMarkerStart(composer, -1709446474, "CC(retain)N(calculation)99@5407L60:Retain.kt#3my55w");
         Intrinsics.reifiedOperationMarker(4, ExifInterface.GPS_DIRECTION_TRUE);
         T t = (T) retain(Object.class.getName().hashCode(), function0, composer, (i << 3) & 112);
@@ -25,7 +23,7 @@ public final class RetainKt {
         return t;
     }
 
-    public static final /* synthetic */ <T> T retain(Object[] objArr, Function0<? extends T> function0, Composer composer, int i) {
+    public static final <T> T retain(Object[] objArr, Function0<? extends T> function0, Composer composer, int i) {
         ComposerKt.sourceInformationMarkerStart(composer, 1675961545, "CC(retain)N(keys,calculation)190@11048L73:Retain.kt#3my55w");
         Intrinsics.reifiedOperationMarker(4, ExifInterface.GPS_DIRECTION_TRUE);
         T t = (T) retain(Object.class.getName().hashCode(), Arrays.copyOf(objArr, objArr.length), function0, composer, (i << 3) & 896);
@@ -90,8 +88,8 @@ public final class RetainKt {
             boolean changedInstance = composer.changedInstance(retainedValueHolder) | composer.changedInstance(retainedValuesStore);
             Object rememberedValue2 = composer.rememberedValue();
             if (changedInstance || rememberedValue2 == Composer.Companion.getEmpty()) {
-                rememberedValue2 = new Function0() { // from class: androidx.compose.runtime.retain.RetainKt$$ExternalSyntheticLambda0
-                    @Override // kotlin.jvm.functions.Function0
+                rememberedValue2 = new Function0() {
+                    @Override
                     public final Object invoke() {
                         Unit retainImpl$lambda$1$0;
                         retainImpl$lambda$1$0 = RetainKt.retainImpl$lambda$1$0(RetainedValueHolder.this, retainedValuesStore);
@@ -115,7 +113,6 @@ public final class RetainKt {
         return t;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit retainImpl$lambda$1$0(RetainedValueHolder retainedValueHolder, RetainedValuesStore retainedValuesStore) {
         retainedValueHolder.readoptUnder$runtime_retain(retainedValuesStore);
         return Unit.INSTANCE;

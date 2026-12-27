@@ -10,14 +10,12 @@ import android.view.ViewGroup;
 import com.google.android.material.R;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
-/* loaded from: classes4.dex */
 public final class SlideDistanceProvider implements VisibilityAnimatorProvider {
     private static final int DEFAULT_DISTANCE = -1;
     private int slideDistance = -1;
     private int slideEdge;
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes4.dex */
     public @interface GravityFlag {
     }
 
@@ -44,12 +42,12 @@ public final class SlideDistanceProvider implements VisibilityAnimatorProvider {
         this.slideDistance = i;
     }
 
-    @Override // com.google.android.material.transition.VisibilityAnimatorProvider
+    @Override
     public Animator createAppear(ViewGroup viewGroup, View view) {
         return createTranslationAppearAnimator(viewGroup, view, this.slideEdge, getSlideDistanceOrDefault(view.getContext()));
     }
 
-    @Override // com.google.android.material.transition.VisibilityAnimatorProvider
+    @Override
     public Animator createDisappear(ViewGroup viewGroup, View view) {
         return createTranslationDisappearAnimator(viewGroup, view, this.slideEdge, getSlideDistanceOrDefault(view.getContext()));
     }
@@ -109,8 +107,8 @@ public final class SlideDistanceProvider implements VisibilityAnimatorProvider {
 
     private static Animator createTranslationXAnimator(final View view, float f, float f2, final float f3) {
         ObjectAnimator ofPropertyValuesHolder = ObjectAnimator.ofPropertyValuesHolder(view, PropertyValuesHolder.ofFloat(View.TRANSLATION_X, f, f2));
-        ofPropertyValuesHolder.addListener(new AnimatorListenerAdapter() { // from class: com.google.android.material.transition.SlideDistanceProvider.1
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        ofPropertyValuesHolder.addListener(new AnimatorListenerAdapter() {
+            @Override
             public void onAnimationEnd(Animator animator) {
                 view.setTranslationX(f3);
             }
@@ -120,8 +118,8 @@ public final class SlideDistanceProvider implements VisibilityAnimatorProvider {
 
     private static Animator createTranslationYAnimator(final View view, float f, float f2, final float f3) {
         ObjectAnimator ofPropertyValuesHolder = ObjectAnimator.ofPropertyValuesHolder(view, PropertyValuesHolder.ofFloat(View.TRANSLATION_Y, f, f2));
-        ofPropertyValuesHolder.addListener(new AnimatorListenerAdapter() { // from class: com.google.android.material.transition.SlideDistanceProvider.2
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        ofPropertyValuesHolder.addListener(new AnimatorListenerAdapter() {
+            @Override
             public void onAnimationEnd(Animator animator) {
                 view.setTranslationY(f3);
             }

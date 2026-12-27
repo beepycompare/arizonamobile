@@ -3,8 +3,6 @@ package com.google.android.gms.common.data;
 import com.google.android.gms.common.internal.Preconditions;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public class DataBufferIterator<T> implements Iterator<T> {
     protected final DataBuffer zaa;
     protected int zab = -1;
@@ -13,12 +11,12 @@ public class DataBufferIterator<T> implements Iterator<T> {
         this.zaa = (DataBuffer) Preconditions.checkNotNull(dataBuffer);
     }
 
-    @Override // java.util.Iterator
+    @Override
     public final boolean hasNext() {
         return this.zab < this.zaa.getCount() + (-1);
     }
 
-    @Override // java.util.Iterator
+    @Override
     public Object next() {
         if (hasNext()) {
             DataBuffer dataBuffer = this.zaa;
@@ -33,7 +31,7 @@ public class DataBufferIterator<T> implements Iterator<T> {
         throw new NoSuchElementException(sb.toString());
     }
 
-    @Override // java.util.Iterator
+    @Override
     public final void remove() {
         throw new UnsupportedOperationException("Cannot remove elements from a DataBufferIterator");
     }

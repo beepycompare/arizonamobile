@@ -1,20 +1,19 @@
 package io.appmetrica.analytics.impl;
-/* loaded from: classes5.dex */
 public final class An extends K4 {
-    public final InterfaceC0486oo g;
+    public final InterfaceC0487oo g;
 
-    public An(String str, String str2, InterfaceC0486oo interfaceC0486oo, Vo vo, W2 w2) {
+    public An(String str, String str2, InterfaceC0487oo interfaceC0487oo, Vo vo, W2 w2) {
         super(0, str, str2, vo, w2);
-        this.g = interfaceC0486oo;
+        this.g = interfaceC0487oo;
     }
 
-    @Override // io.appmetrica.analytics.impl.K4
+    @Override
     public final void a(Io io2) {
         String str = (String) this.g.a((String) this.f);
-        io2.d.f639a = str == null ? new byte[0] : str.getBytes();
+        io2.d.f638a = str == null ? new byte[0] : str.getBytes();
     }
 
-    public final InterfaceC0486oo h() {
+    public final InterfaceC0487oo h() {
         return this.g;
     }
 }

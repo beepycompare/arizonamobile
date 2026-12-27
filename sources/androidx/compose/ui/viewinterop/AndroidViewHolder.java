@@ -76,9 +76,7 @@ import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.ranges.RangesKt;
 import kotlinx.coroutines.BuildersKt__Builders_commonKt;
-/* compiled from: AndroidViewHolder.android.kt */
 @Metadata(d1 = {"\u0000\u0080\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u0015\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\r\n\u0002\b\u000e\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0018\n\u0002\u0010\u0007\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0006\b\u0011\u0018\u0000 º\u00012\u00020\u00012\u00020\u00022\u00020\u00032\u00020\u00042\u00020\u0005:\u0002º\u0001B9\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\b\u0010\b\u001a\u0004\u0018\u00010\t\u0012\u0006\u0010\n\u001a\u00020\u000b\u0012\u0006\u0010\f\u001a\u00020\r\u0012\u0006\u0010\u000e\u001a\u00020\u000f\u0012\u0006\u0010\u0010\u001a\u00020\u0011¢\u0006\u0004\b\u0012\u0010\u0013J\u000e\u0010\u0016\u001a\n\u0018\u00010\u000fj\u0004\u0018\u0001`\u0017J\b\u0010d\u001a\u00020eH\u0016J\b\u0010f\u001a\u00020\u001aH\u0016J\b\u0010g\u001a\u00020\u001aH\u0016J\b\u0010h\u001a\u00020\u001aH\u0016J\u0018\u0010i\u001a\u00020\u001a2\u0006\u0010j\u001a\u00020\u000b2\u0006\u0010k\u001a\u00020\u000bH\u0014J\u0006\u0010l\u001a\u00020\u001aJ0\u0010m\u001a\u00020\u001a2\u0006\u0010n\u001a\u00020!2\u0006\u0010o\u001a\u00020\u000b2\u0006\u0010p\u001a\u00020\u000b2\u0006\u0010q\u001a\u00020\u000b2\u0006\u0010r\u001a\u00020\u000bH\u0014J\n\u0010s\u001a\u0004\u0018\u00010tH\u0016J\u0010\u0010u\u001a\u00020\u001a2\u0006\u0010v\u001a\u00020!H\u0016J\b\u0010w\u001a\u00020\u001aH\u0014J\b\u0010x\u001a\u00020\u001aH\u0014J\u001e\u0010y\u001a\u0004\u0018\u00010z2\b\u0010\\\u001a\u0004\u0018\u00010J2\b\u0010{\u001a\u0004\u0018\u00010|H\u0017J\u0018\u0010}\u001a\u00020\u001a2\u0006\u0010~\u001a\u00020\u000f2\u0006\u0010\u007f\u001a\u00020\u000fH\u0016J%\u0010\u0080\u0001\u001a\u00020!2\u0006\u0010~\u001a\u00020\u000f2\t\u0010\u0081\u0001\u001a\u0004\u0018\u00010|2\u0007\u0010\u0082\u0001\u001a\u00020!H\u0016J\u0007\u0010\u0083\u0001\u001a\u00020\u001aJ\u0012\u0010\u0084\u0001\u001a\u00020\u001a2\u0007\u0010\u0085\u0001\u001a\u00020\u000bH\u0014J\u0015\u0010\u0086\u0001\u001a\u00020!2\n\u0010\u0087\u0001\u001a\u0005\u0018\u00010\u0088\u0001H\u0016J$\u0010\u008d\u0001\u001a\u00020\u000b2\u0007\u0010\u008e\u0001\u001a\u00020\u000b2\u0007\u0010\u008f\u0001\u001a\u00020\u000b2\u0007\u0010\u0090\u0001\u001a\u00020\u000bH\u0002J\t\u0010\u0091\u0001\u001a\u00020!H\u0016J+\u0010\u0092\u0001\u001a\u00020!2\u0006\u0010~\u001a\u00020\u000f2\u0006\u0010\u007f\u001a\u00020\u000f2\u0007\u0010\u0093\u0001\u001a\u00020\u000b2\u0007\u0010\u0094\u0001\u001a\u00020\u000bH\u0016J\t\u0010\u0095\u0001\u001a\u00020\u000bH\u0016J+\u0010\u0096\u0001\u001a\u00020\u001a2\u0006\u0010~\u001a\u00020\u000f2\u0006\u0010\u007f\u001a\u00020\u000f2\u0007\u0010\u0093\u0001\u001a\u00020\u000b2\u0007\u0010\u0094\u0001\u001a\u00020\u000bH\u0016J\u001a\u0010\u0097\u0001\u001a\u00020\u001a2\u0006\u0010\u007f\u001a\u00020\u000f2\u0007\u0010\u0094\u0001\u001a\u00020\u000bH\u0016JG\u0010\u0098\u0001\u001a\u00020\u001a2\u0006\u0010\u007f\u001a\u00020\u000f2\u0007\u0010\u0099\u0001\u001a\u00020\u000b2\u0007\u0010\u009a\u0001\u001a\u00020\u000b2\u0007\u0010\u009b\u0001\u001a\u00020\u000b2\u0007\u0010\u009c\u0001\u001a\u00020\u000b2\u0007\u0010\u0094\u0001\u001a\u00020\u000b2\u0007\u0010\u009d\u0001\u001a\u00020JH\u0016J>\u0010\u0098\u0001\u001a\u00020\u001a2\u0006\u0010\u007f\u001a\u00020\u000f2\u0007\u0010\u0099\u0001\u001a\u00020\u000b2\u0007\u0010\u009a\u0001\u001a\u00020\u000b2\u0007\u0010\u009b\u0001\u001a\u00020\u000b2\u0007\u0010\u009c\u0001\u001a\u00020\u000b2\u0007\u0010\u0094\u0001\u001a\u00020\u000bH\u0016J5\u0010\u009e\u0001\u001a\u00020\u001a2\u0006\u0010\u007f\u001a\u00020\u000f2\u0007\u0010\u009f\u0001\u001a\u00020\u000b2\u0007\u0010 \u0001\u001a\u00020\u000b2\u0007\u0010\u009d\u0001\u001a\u00020J2\u0007\u0010\u0094\u0001\u001a\u00020\u000bH\u0016J.\u0010¡\u0001\u001a\u00020!2\u0006\u0010\u007f\u001a\u00020\u000f2\b\u0010¢\u0001\u001a\u00030£\u00012\b\u0010¤\u0001\u001a\u00030£\u00012\u0007\u0010\u009d\u0001\u001a\u00020!H\u0016J%\u0010¥\u0001\u001a\u00020!2\u0006\u0010\u007f\u001a\u00020\u000f2\b\u0010¢\u0001\u001a\u00030£\u00012\b\u0010¤\u0001\u001a\u00030£\u0001H\u0016J\t\u0010¦\u0001\u001a\u00020!H\u0016J\u001a\u0010§\u0001\u001a\u00020O2\u0007\u0010¨\u0001\u001a\u00020\u000f2\u0006\u0010N\u001a\u00020OH\u0016J\u0011\u0010©\u0001\u001a\u00020O2\u0006\u0010N\u001a\u00020OH\u0002J\u0014\u0010ª\u0001\u001a\u00030«\u00012\b\u0010¬\u0001\u001a\u00030«\u0001H\u0002J\u008e\u0001\u0010\u00ad\u0001\u001a\u0003H®\u0001\"\u0005\b\u0000\u0010®\u00012\u0007\u0010\u0018\u001a\u0003H®\u00012k\u0010¯\u0001\u001af\u0012\u0015\u0012\u00130\u000b¢\u0006\u000e\b±\u0001\u0012\t\b²\u0001\u0012\u0004\b\b(o\u0012\u0015\u0012\u00130\u000b¢\u0006\u000e\b±\u0001\u0012\t\b²\u0001\u0012\u0004\b\b(p\u0012\u0015\u0012\u00130\u000b¢\u0006\u000e\b±\u0001\u0012\t\b²\u0001\u0012\u0004\b\b(q\u0012\u0015\u0012\u00130\u000b¢\u0006\u000e\b±\u0001\u0012\t\b²\u0001\u0012\u0004\b\b(r\u0012\u0005\u0012\u0003H®\u00010°\u0001H\u0082\b¢\u0006\u0003\u0010³\u0001J3\u0010´\u0001\u001a\u00030µ\u0001*\u00030µ\u00012\u0007\u0010¶\u0001\u001a\u00020\u000b2\u0007\u0010·\u0001\u001a\u00020\u000b2\u0007\u0010¸\u0001\u001a\u00020\u000b2\u0007\u0010¹\u0001\u001a\u00020\u000bH\u0002R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u0011\u0010\u000e\u001a\u00020\u000f¢\u0006\b\n\u0000\u001a\u0004\b\u0014\u0010\u0015R\u000e\u0010\u0010\u001a\u00020\u0011X\u0082\u0004¢\u0006\u0002\n\u0000R0\u0010\u001b\u001a\b\u0012\u0004\u0012\u00020\u001a0\u00192\f\u0010\u0018\u001a\b\u0012\u0004\u0012\u00020\u001a0\u0019@DX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u001c\u0010\u001d\"\u0004\b\u001e\u0010\u001fR\u000e\u0010 \u001a\u00020!X\u0082\u000e¢\u0006\u0002\n\u0000R0\u0010\"\u001a\b\u0012\u0004\u0012\u00020\u001a0\u00192\f\u0010\u0018\u001a\b\u0012\u0004\u0012\u00020\u001a0\u0019@DX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b#\u0010\u001d\"\u0004\b$\u0010\u001fR0\u0010%\u001a\b\u0012\u0004\u0012\u00020\u001a0\u00192\f\u0010\u0018\u001a\b\u0012\u0004\u0012\u00020\u001a0\u0019@DX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b&\u0010\u001d\"\u0004\b'\u0010\u001fR$\u0010)\u001a\u00020(2\u0006\u0010\u0018\u001a\u00020(@FX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b*\u0010+\"\u0004\b,\u0010-R(\u0010.\u001a\u0010\u0012\u0004\u0012\u00020(\u0012\u0004\u0012\u00020\u001a\u0018\u00010/X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b0\u00101\"\u0004\b2\u00103R$\u00105\u001a\u0002042\u0006\u0010\u0018\u001a\u000204@FX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b6\u00107\"\u0004\b8\u00109R(\u0010:\u001a\u0010\u0012\u0004\u0012\u000204\u0012\u0004\u0012\u00020\u001a\u0018\u00010/X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b;\u00101\"\u0004\b<\u00103R(\u0010>\u001a\u0004\u0018\u00010=2\b\u0010\u0018\u001a\u0004\u0018\u00010=@FX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b?\u0010@\"\u0004\bA\u0010BR(\u0010D\u001a\u0004\u0018\u00010C2\b\u0010\u0018\u001a\u0004\u0018\u00010C@FX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bE\u0010F\"\u0004\bG\u0010HR\u000e\u0010I\u001a\u00020JX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010K\u001a\u00020LX\u0082\u000e¢\u0006\u0004\n\u0002\u0010MR\u0010\u0010N\u001a\u0004\u0018\u00010OX\u0082\u000e¢\u0006\u0002\n\u0000R$\u0010P\u001a\u0018\u0012\u0006\u0012\u0004\u0018\u00010Q\u0012\u0004\u0012\u00020\u001a\u0018\u00010/j\u0004\u0018\u0001`RX\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010S\u001a\u00020T8BX\u0082\u0004¢\u0006\u0006\u001a\u0004\bU\u0010VR\u0014\u0010W\u001a\b\u0012\u0004\u0012\u00020\u001a0\u0019X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010X\u001a\b\u0012\u0004\u0012\u00020\u001a0\u0019X\u0082\u0004¢\u0006\u0002\n\u0000R(\u0010Y\u001a\u0010\u0012\u0004\u0012\u00020!\u0012\u0004\u0012\u00020\u001a\u0018\u00010/X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bZ\u00101\"\u0004\b[\u00103R\u000e\u0010\\\u001a\u00020JX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010]\u001a\u00020\u000bX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010^\u001a\u00020\u000bX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010_\u001a\u00020`X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010a\u001a\u00020!X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010b\u001a\u00020!8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\bb\u0010cR\u0015\u0010\u0089\u0001\u001a\u00030\u008a\u0001¢\u0006\n\n\u0000\u001a\u0006\b\u008b\u0001\u0010\u008c\u0001¨\u0006»\u0001"}, d2 = {"Landroidx/compose/ui/viewinterop/AndroidViewHolder;", "Landroid/view/ViewGroup;", "Landroidx/core/view/NestedScrollingParent3;", "Landroidx/compose/runtime/ComposeNodeLifecycleCallback;", "Landroidx/compose/ui/node/OwnerScope;", "Landroidx/core/view/OnApplyWindowInsetsListener;", "context", "Landroid/content/Context;", "parentContext", "Landroidx/compose/runtime/CompositionContext;", "compositeKeyHash", "", "dispatcher", "Landroidx/compose/ui/input/nestedscroll/NestedScrollDispatcher;", "view", "Landroid/view/View;", "owner", "Landroidx/compose/ui/node/Owner;", "<init>", "(Landroid/content/Context;Landroidx/compose/runtime/CompositionContext;ILandroidx/compose/ui/input/nestedscroll/NestedScrollDispatcher;Landroid/view/View;Landroidx/compose/ui/node/Owner;)V", "getView", "()Landroid/view/View;", "getInteropView", "Landroidx/compose/ui/viewinterop/InteropView;", "value", "Lkotlin/Function0;", "", "update", "getUpdate", "()Lkotlin/jvm/functions/Function0;", "setUpdate", "(Lkotlin/jvm/functions/Function0;)V", "hasUpdateBlock", "", "reset", "getReset", "setReset", "release", "getRelease", "setRelease", "Landroidx/compose/ui/Modifier;", "modifier", "getModifier", "()Landroidx/compose/ui/Modifier;", "setModifier", "(Landroidx/compose/ui/Modifier;)V", "onModifierChanged", "Lkotlin/Function1;", "getOnModifierChanged$ui", "()Lkotlin/jvm/functions/Function1;", "setOnModifierChanged$ui", "(Lkotlin/jvm/functions/Function1;)V", "Landroidx/compose/ui/unit/Density;", "density", "getDensity", "()Landroidx/compose/ui/unit/Density;", "setDensity", "(Landroidx/compose/ui/unit/Density;)V", "onDensityChanged", "getOnDensityChanged$ui", "setOnDensityChanged$ui", "Landroidx/lifecycle/LifecycleOwner;", "lifecycleOwner", "getLifecycleOwner", "()Landroidx/lifecycle/LifecycleOwner;", "setLifecycleOwner", "(Landroidx/lifecycle/LifecycleOwner;)V", "Landroidx/savedstate/SavedStateRegistryOwner;", "savedStateRegistryOwner", "getSavedStateRegistryOwner", "()Landroidx/savedstate/SavedStateRegistryOwner;", "setSavedStateRegistryOwner", "(Landroidx/savedstate/SavedStateRegistryOwner;)V", "position", "", "size", "Landroidx/compose/ui/unit/IntSize;", "J", "insets", "Landroidx/core/view/WindowInsetsCompat;", "bringIntoViewRequester", "Landroidx/compose/ui/geometry/Rect;", "Landroidx/compose/ui/viewinterop/BringIntoViewRequester;", "snapshotObserver", "Landroidx/compose/ui/node/OwnerSnapshotObserver;", "getSnapshotObserver", "()Landroidx/compose/ui/node/OwnerSnapshotObserver;", "runUpdate", "runInvalidate", "onRequestDisallowInterceptTouchEvent", "getOnRequestDisallowInterceptTouchEvent$ui", "setOnRequestDisallowInterceptTouchEvent$ui", FirebaseAnalytics.Param.LOCATION, "lastWidthMeasureSpec", "lastHeightMeasureSpec", "nestedScrollingParentHelper", "Landroidx/core/view/NestedScrollingParentHelper;", "isDrawing", "isValidOwnerScope", "()Z", "getAccessibilityClassName", "", "onReuse", "onDeactivate", "onRelease", "onMeasure", "widthMeasureSpec", "heightMeasureSpec", "remeasure", "onLayout", "changed", CmcdData.STREAM_TYPE_LIVE, "t", "r", "b", "getLayoutParams", "Landroid/view/ViewGroup$LayoutParams;", "requestDisallowInterceptTouchEvent", "disallowIntercept", "onAttachedToWindow", "onDetachedFromWindow", "invalidateChildInParent", "Landroid/view/ViewParent;", "dirty", "Landroid/graphics/Rect;", "onDescendantInvalidated", "child", TypedValues.AttributesType.S_TARGET, "requestChildRectangleOnScreen", "rectangle", "immediate", "invalidateOrDefer", "onWindowVisibilityChanged", "visibility", "gatherTransparentRegion", TtmlNode.TAG_REGION, "Landroid/graphics/Region;", "layoutNode", "Landroidx/compose/ui/node/LayoutNode;", "getLayoutNode", "()Landroidx/compose/ui/node/LayoutNode;", "obtainMeasureSpec", "min", "max", "preferred", "shouldDelayChildPressedState", "onStartNestedScroll", "axes", ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "getNestedScrollAxes", "onNestedScrollAccepted", "onStopNestedScroll", "onNestedScroll", "dxConsumed", "dyConsumed", "dxUnconsumed", "dyUnconsumed", "consumed", "onNestedPreScroll", "dx", "dy", "onNestedFling", "velocityX", "", "velocityY", "onNestedPreFling", "isNestedScrollingEnabled", "onApplyWindowInsets", "v", "insetToLayoutPosition", "insetBounds", "Landroidx/core/view/WindowInsetsAnimationCompat$BoundsCompat;", "bounds", "insetValue", ExifInterface.GPS_DIRECTION_TRUE, "block", "Lkotlin/Function4;", "Lkotlin/ParameterName;", "name", "(Ljava/lang/Object;Lkotlin/jvm/functions/Function4;)Ljava/lang/Object;", "inset", "Landroidx/core/graphics/Insets;", TtmlNode.LEFT, "top", TtmlNode.RIGHT, "bottom", "Companion", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public class AndroidViewHolder extends ViewGroup implements NestedScrollingParent3, ComposeNodeLifecycleCallback, OwnerScope, OnApplyWindowInsetsListener {
     private Function1<? super Rect, Unit> bringIntoViewRequester;
     private final int compositeKeyHash;
@@ -111,12 +109,12 @@ public class AndroidViewHolder extends ViewGroup implements NestedScrollingParen
     public static final int $stable = 8;
     private static final Function1<AndroidViewHolder, Unit> OnCommitAffectingUpdate = AndroidViewHolder$Companion$OnCommitAffectingUpdate$1.INSTANCE;
 
-    @Override // androidx.core.view.NestedScrollingParent2
+    @Override
     public boolean onStartNestedScroll(View view, View view2, int i, int i2) {
         return ((i & 2) == 0 && (i & 1) == 0) ? false : true;
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     public boolean shouldDelayChildPressedState() {
         return true;
     }
@@ -134,51 +132,48 @@ public class AndroidViewHolder extends ViewGroup implements NestedScrollingParen
         setSaveFromParentEnabled(false);
         addView(view);
         AndroidViewHolder androidViewHolder = this;
-        ViewCompat.setWindowInsetsAnimationCallback(androidViewHolder, new WindowInsetsAnimationCompat.Callback() { // from class: androidx.compose.ui.viewinterop.AndroidViewHolder.2
+        ViewCompat.setWindowInsetsAnimationCallback(androidViewHolder, new WindowInsetsAnimationCompat.Callback() {
             {
                 super(1);
             }
 
-            @Override // androidx.core.view.WindowInsetsAnimationCompat.Callback
+            @Override
             public WindowInsetsAnimationCompat.BoundsCompat onStart(WindowInsetsAnimationCompat windowInsetsAnimationCompat, WindowInsetsAnimationCompat.BoundsCompat boundsCompat) {
                 return AndroidViewHolder.this.insetBounds(boundsCompat);
             }
 
-            @Override // androidx.core.view.WindowInsetsAnimationCompat.Callback
+            @Override
             public WindowInsetsCompat onProgress(WindowInsetsCompat windowInsetsCompat, List<WindowInsetsAnimationCompat> list) {
                 return AndroidViewHolder.this.insetToLayoutPosition(windowInsetsCompat);
             }
         });
         ViewCompat.setOnApplyWindowInsetsListener(androidViewHolder, this);
-        this.update = new Function0<Unit>() { // from class: androidx.compose.ui.viewinterop.AndroidViewHolder$update$1
-            /* renamed from: invoke  reason: avoid collision after fix types in other method */
+        this.update = new Function0<Unit>() {
             public final void invoke2() {
             }
 
-            @Override // kotlin.jvm.functions.Function0
-            public /* bridge */ /* synthetic */ Unit invoke() {
+            @Override
+            public Unit invoke() {
                 invoke2();
                 return Unit.INSTANCE;
             }
         };
-        this.reset = new Function0<Unit>() { // from class: androidx.compose.ui.viewinterop.AndroidViewHolder$reset$1
-            /* renamed from: invoke  reason: avoid collision after fix types in other method */
+        this.reset = new Function0<Unit>() {
             public final void invoke2() {
             }
 
-            @Override // kotlin.jvm.functions.Function0
-            public /* bridge */ /* synthetic */ Unit invoke() {
+            @Override
+            public Unit invoke() {
                 invoke2();
                 return Unit.INSTANCE;
             }
         };
-        this.release = new Function0<Unit>() { // from class: androidx.compose.ui.viewinterop.AndroidViewHolder$release$1
-            /* renamed from: invoke  reason: avoid collision after fix types in other method */
+        this.release = new Function0<Unit>() {
             public final void invoke2() {
             }
 
-            @Override // kotlin.jvm.functions.Function0
-            public /* bridge */ /* synthetic */ Unit invoke() {
+            @Override
+            public Unit invoke() {
                 invoke2();
                 return Unit.INSTANCE;
             }
@@ -187,19 +182,17 @@ public class AndroidViewHolder extends ViewGroup implements NestedScrollingParen
         this.density = DensityKt.Density$default(1.0f, 0.0f, 2, null);
         this.position = new int[2];
         this.size = IntSize.Companion.m8336getZeroYbymL2g();
-        this.runUpdate = new Function0<Unit>() { // from class: androidx.compose.ui.viewinterop.AndroidViewHolder$runUpdate$1
-            /* JADX INFO: Access modifiers changed from: package-private */
+        this.runUpdate = new Function0<Unit>() {
             {
                 super(0);
             }
 
-            @Override // kotlin.jvm.functions.Function0
-            public /* bridge */ /* synthetic */ Unit invoke() {
+            @Override
+            public Unit invoke() {
                 invoke2();
                 return Unit.INSTANCE;
             }
 
-            /* renamed from: invoke  reason: avoid collision after fix types in other method */
             public final void invoke2() {
                 boolean z;
                 OwnerSnapshotObserver snapshotObserver;
@@ -217,19 +210,17 @@ public class AndroidViewHolder extends ViewGroup implements NestedScrollingParen
                 }
             }
         };
-        this.runInvalidate = new Function0<Unit>() { // from class: androidx.compose.ui.viewinterop.AndroidViewHolder$runInvalidate$1
-            /* JADX INFO: Access modifiers changed from: package-private */
+        this.runInvalidate = new Function0<Unit>() {
             {
                 super(0);
             }
 
-            @Override // kotlin.jvm.functions.Function0
-            public /* bridge */ /* synthetic */ Unit invoke() {
+            @Override
+            public Unit invoke() {
                 invoke2();
                 return Unit.INSTANCE;
             }
 
-            /* renamed from: invoke  reason: avoid collision after fix types in other method */
             public final void invoke2() {
                 AndroidViewHolder.this.getLayoutNode().invalidateLayer$ui();
             }
@@ -241,30 +232,26 @@ public class AndroidViewHolder extends ViewGroup implements NestedScrollingParen
         final LayoutNode layoutNode = new LayoutNode(false, 0, 3, null);
         layoutNode.setInteropViewFactoryHolder$ui(this);
         androidViewHolder_androidKt$NoOpScrollConnection$1 = AndroidViewHolder_androidKt.NoOpScrollConnection;
-        final Modifier then = OnGloballyPositionedModifierKt.onGloballyPositioned(DrawModifierKt.drawBehind(PointerInteropFilter_androidKt.pointerInteropFilter(SemanticsModifierKt.semantics(NestedScrollModifierKt.nestedScroll(Modifier.Companion, androidViewHolder_androidKt$NoOpScrollConnection$1, this.dispatcher), true, new Function1<SemanticsPropertyReceiver, Unit>() { // from class: androidx.compose.ui.viewinterop.AndroidViewHolder$layoutNode$1$coreModifier$1
-            /* renamed from: invoke  reason: avoid collision after fix types in other method */
+        final Modifier then = OnGloballyPositionedModifierKt.onGloballyPositioned(DrawModifierKt.drawBehind(PointerInteropFilter_androidKt.pointerInteropFilter(SemanticsModifierKt.semantics(NestedScrollModifierKt.nestedScroll(Modifier.Companion, androidViewHolder_androidKt$NoOpScrollConnection$1, this.dispatcher), true, new Function1<SemanticsPropertyReceiver, Unit>() {
             public final void invoke2(SemanticsPropertyReceiver semanticsPropertyReceiver) {
             }
 
-            @Override // kotlin.jvm.functions.Function1
-            public /* bridge */ /* synthetic */ Unit invoke(SemanticsPropertyReceiver semanticsPropertyReceiver) {
+            @Override
+            public Unit invoke(SemanticsPropertyReceiver semanticsPropertyReceiver) {
                 invoke2(semanticsPropertyReceiver);
                 return Unit.INSTANCE;
             }
-        }), this), new Function1<DrawScope, Unit>() { // from class: androidx.compose.ui.viewinterop.AndroidViewHolder$layoutNode$1$coreModifier$2
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        }), this), new Function1<DrawScope, Unit>() {
             {
                 super(1);
             }
 
-            @Override // kotlin.jvm.functions.Function1
-            public /* bridge */ /* synthetic */ Unit invoke(DrawScope drawScope) {
+            @Override
+            public Unit invoke(DrawScope drawScope) {
                 invoke2(drawScope);
                 return Unit.INSTANCE;
             }
 
-            /* renamed from: invoke  reason: avoid collision after fix types in other method */
             public final void invoke2(DrawScope drawScope) {
                 AndroidViewHolder androidViewHolder2 = AndroidViewHolder.this;
                 LayoutNode layoutNode2 = layoutNode;
@@ -280,20 +267,17 @@ public class AndroidViewHolder extends ViewGroup implements NestedScrollingParen
                     androidViewHolder2.isDrawing = false;
                 }
             }
-        }), new Function1<LayoutCoordinates, Unit>() { // from class: androidx.compose.ui.viewinterop.AndroidViewHolder$layoutNode$1$coreModifier$3
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        }), new Function1<LayoutCoordinates, Unit>() {
             {
                 super(1);
             }
 
-            @Override // kotlin.jvm.functions.Function1
-            public /* bridge */ /* synthetic */ Unit invoke(LayoutCoordinates layoutCoordinates) {
+            @Override
+            public Unit invoke(LayoutCoordinates layoutCoordinates) {
                 invoke2(layoutCoordinates);
                 return Unit.INSTANCE;
             }
 
-            /* renamed from: invoke  reason: avoid collision after fix types in other method */
             public final void invoke2(LayoutCoordinates layoutCoordinates) {
                 Owner owner2;
                 int[] iArr;
@@ -334,75 +318,65 @@ public class AndroidViewHolder extends ViewGroup implements NestedScrollingParen
                     }
                 }
             }
-        }).then(new BringIntoViewElement(new Function1<Function1<? super Rect, ? extends Unit>, Unit>() { // from class: androidx.compose.ui.viewinterop.AndroidViewHolder$layoutNode$1$coreModifier$4
-            /* JADX INFO: Access modifiers changed from: package-private */
+        }).then(new BringIntoViewElement(new Function1<Function1<? super Rect, ? extends Unit>, Unit>() {
             {
                 super(1);
             }
 
-            @Override // kotlin.jvm.functions.Function1
-            public /* bridge */ /* synthetic */ Unit invoke(Function1<? super Rect, ? extends Unit> function1) {
+            @Override
+            public Unit invoke(Function1<? super Rect, ? extends Unit> function1) {
                 invoke2((Function1<? super Rect, Unit>) function1);
                 return Unit.INSTANCE;
             }
 
-            /* renamed from: invoke  reason: avoid collision after fix types in other method */
             public final void invoke2(Function1<? super Rect, Unit> function1) {
                 AndroidViewHolder.this.bringIntoViewRequester = function1;
             }
         }));
         layoutNode.setCompositeKeyHash(this.compositeKeyHash);
         layoutNode.setModifier(this.modifier.then(then));
-        this.onModifierChanged = new Function1<Modifier, Unit>() { // from class: androidx.compose.ui.viewinterop.AndroidViewHolder$layoutNode$1$1
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        this.onModifierChanged = new Function1<Modifier, Unit>() {
             {
                 super(1);
             }
 
-            @Override // kotlin.jvm.functions.Function1
-            public /* bridge */ /* synthetic */ Unit invoke(Modifier modifier) {
+            @Override
+            public Unit invoke(Modifier modifier) {
                 invoke2(modifier);
                 return Unit.INSTANCE;
             }
 
-            /* renamed from: invoke  reason: avoid collision after fix types in other method */
             public final void invoke2(Modifier modifier) {
                 LayoutNode.this.setModifier(modifier.then(then));
             }
         };
         layoutNode.setDensity(this.density);
-        this.onDensityChanged = new Function1<Density, Unit>() { // from class: androidx.compose.ui.viewinterop.AndroidViewHolder$layoutNode$1$2
-            /* JADX INFO: Access modifiers changed from: package-private */
+        this.onDensityChanged = new Function1<Density, Unit>() {
             {
                 super(1);
             }
 
-            @Override // kotlin.jvm.functions.Function1
-            public /* bridge */ /* synthetic */ Unit invoke(Density density) {
+            @Override
+            public Unit invoke(Density density) {
                 invoke2(density);
                 return Unit.INSTANCE;
             }
 
-            /* renamed from: invoke  reason: avoid collision after fix types in other method */
             public final void invoke2(Density density) {
                 LayoutNode.this.setDensity(density);
             }
         };
-        layoutNode.setOnAttach$ui(new Function1<Owner, Unit>() { // from class: androidx.compose.ui.viewinterop.AndroidViewHolder$layoutNode$1$3
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        layoutNode.setOnAttach$ui(new Function1<Owner, Unit>() {
             {
                 super(1);
             }
 
-            @Override // kotlin.jvm.functions.Function1
-            public /* bridge */ /* synthetic */ Unit invoke(Owner owner2) {
+            @Override
+            public Unit invoke(Owner owner2) {
                 invoke2(owner2);
                 return Unit.INSTANCE;
             }
 
-            /* renamed from: invoke  reason: avoid collision after fix types in other method */
             public final void invoke2(Owner owner2) {
                 AndroidComposeView androidComposeView = owner2 instanceof AndroidComposeView ? (AndroidComposeView) owner2 : null;
                 if (androidComposeView != null) {
@@ -415,19 +389,17 @@ public class AndroidViewHolder extends ViewGroup implements NestedScrollingParen
                 }
             }
         });
-        layoutNode.setOnDetach$ui(new Function1<Owner, Unit>() { // from class: androidx.compose.ui.viewinterop.AndroidViewHolder$layoutNode$1$4
-            /* JADX INFO: Access modifiers changed from: package-private */
+        layoutNode.setOnDetach$ui(new Function1<Owner, Unit>() {
             {
                 super(1);
             }
 
-            @Override // kotlin.jvm.functions.Function1
-            public /* bridge */ /* synthetic */ Unit invoke(Owner owner2) {
+            @Override
+            public Unit invoke(Owner owner2) {
                 invoke2(owner2);
                 return Unit.INSTANCE;
             }
 
-            /* renamed from: invoke  reason: avoid collision after fix types in other method */
             public final void invoke2(Owner owner2) {
                 if (ComposeUiFlags.isViewFocusFixEnabled && AndroidViewHolder.this.hasFocus()) {
                     owner2.getFocusOwner().clearFocus(true);
@@ -439,20 +411,18 @@ public class AndroidViewHolder extends ViewGroup implements NestedScrollingParen
                 AndroidViewHolder.this.removeAllViewsInLayout();
             }
         });
-        layoutNode.setMeasurePolicy(new MeasurePolicy() { // from class: androidx.compose.ui.viewinterop.AndroidViewHolder$layoutNode$1$5
-            @Override // androidx.compose.ui.layout.MeasurePolicy
-            /* renamed from: measure-3p2s80s */
+        layoutNode.setMeasurePolicy(new MeasurePolicy() {
+            @Override
             public MeasureResult mo41measure3p2s80s(MeasureScope measureScope, List<? extends Measurable> list, long j) {
                 int obtainMeasureSpec;
                 int obtainMeasureSpec2;
                 if (AndroidViewHolder.this.getChildCount() == 0) {
-                    return MeasureScope.layout$default(measureScope, Constraints.m8115getMinWidthimpl(j), Constraints.m8114getMinHeightimpl(j), null, new Function1<Placeable.PlacementScope, Unit>() { // from class: androidx.compose.ui.viewinterop.AndroidViewHolder$layoutNode$1$5$measure$1
-                        /* renamed from: invoke  reason: avoid collision after fix types in other method */
+                    return MeasureScope.layout$default(measureScope, Constraints.m8115getMinWidthimpl(j), Constraints.m8114getMinHeightimpl(j), null, new Function1<Placeable.PlacementScope, Unit>() {
                         public final void invoke2(Placeable.PlacementScope placementScope) {
                         }
 
-                        @Override // kotlin.jvm.functions.Function1
-                        public /* bridge */ /* synthetic */ Unit invoke(Placeable.PlacementScope placementScope) {
+                        @Override
+                        public Unit invoke(Placeable.PlacementScope placementScope) {
                             invoke2(placementScope);
                             return Unit.INSTANCE;
                         }
@@ -481,32 +451,29 @@ public class AndroidViewHolder extends ViewGroup implements NestedScrollingParen
                 int measuredHeight = AndroidViewHolder.this.getMeasuredHeight();
                 final AndroidViewHolder androidViewHolder4 = AndroidViewHolder.this;
                 final LayoutNode layoutNode2 = layoutNode;
-                return MeasureScope.layout$default(measureScope, measuredWidth, measuredHeight, null, new Function1<Placeable.PlacementScope, Unit>() { // from class: androidx.compose.ui.viewinterop.AndroidViewHolder$layoutNode$1$5$measure$2
-                    /* JADX INFO: Access modifiers changed from: package-private */
-                    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+                return MeasureScope.layout$default(measureScope, measuredWidth, measuredHeight, null, new Function1<Placeable.PlacementScope, Unit>() {
                     {
                         super(1);
                     }
 
-                    @Override // kotlin.jvm.functions.Function1
-                    public /* bridge */ /* synthetic */ Unit invoke(Placeable.PlacementScope placementScope) {
+                    @Override
+                    public Unit invoke(Placeable.PlacementScope placementScope) {
                         invoke2(placementScope);
                         return Unit.INSTANCE;
                     }
 
-                    /* renamed from: invoke  reason: avoid collision after fix types in other method */
                     public final void invoke2(Placeable.PlacementScope placementScope) {
                         AndroidViewHolder_androidKt.layoutAccordingTo(AndroidViewHolder.this, layoutNode2);
                     }
                 }, 4, null);
             }
 
-            @Override // androidx.compose.ui.layout.MeasurePolicy
+            @Override
             public int minIntrinsicWidth(IntrinsicMeasureScope intrinsicMeasureScope, List<? extends IntrinsicMeasurable> list, int i2) {
                 return intrinsicWidth(i2);
             }
 
-            @Override // androidx.compose.ui.layout.MeasurePolicy
+            @Override
             public int maxIntrinsicWidth(IntrinsicMeasureScope intrinsicMeasureScope, List<? extends IntrinsicMeasurable> list, int i2) {
                 return intrinsicWidth(i2);
             }
@@ -523,12 +490,12 @@ public class AndroidViewHolder extends ViewGroup implements NestedScrollingParen
                 return AndroidViewHolder.this.getMeasuredWidth();
             }
 
-            @Override // androidx.compose.ui.layout.MeasurePolicy
+            @Override
             public int minIntrinsicHeight(IntrinsicMeasureScope intrinsicMeasureScope, List<? extends IntrinsicMeasurable> list, int i2) {
                 return intrinsicHeight(i2);
             }
 
-            @Override // androidx.compose.ui.layout.MeasurePolicy
+            @Override
             public int maxIntrinsicHeight(IntrinsicMeasureScope intrinsicMeasureScope, List<? extends IntrinsicMeasurable> list, int i2) {
                 return intrinsicHeight(i2);
             }
@@ -558,8 +525,7 @@ public class AndroidViewHolder extends ViewGroup implements NestedScrollingParen
         return this.update;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void setUpdate(Function0<Unit> function0) {
+    protected final void setUpdate(Function0<Unit> function0) {
         this.update = function0;
         this.hasUpdateBlock = true;
         this.runUpdate.invoke();
@@ -569,8 +535,7 @@ public class AndroidViewHolder extends ViewGroup implements NestedScrollingParen
         return this.reset;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void setReset(Function0<Unit> function0) {
+    protected final void setReset(Function0<Unit> function0) {
         this.reset = function0;
     }
 
@@ -578,8 +543,7 @@ public class AndroidViewHolder extends ViewGroup implements NestedScrollingParen
         return this.release;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void setRelease(Function0<Unit> function0) {
+    protected final void setRelease(Function0<Unit> function0) {
         this.release = function0;
     }
 
@@ -649,7 +613,6 @@ public class AndroidViewHolder extends ViewGroup implements NestedScrollingParen
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final OwnerSnapshotObserver getSnapshotObserver() {
         if (!isAttachedToWindow()) {
             InlineClassHelperKt.throwIllegalStateException("Expected AndroidViewHolder to be attached when observing reads.");
@@ -665,17 +628,17 @@ public class AndroidViewHolder extends ViewGroup implements NestedScrollingParen
         this.onRequestDisallowInterceptTouchEvent = function1;
     }
 
-    @Override // androidx.compose.ui.node.OwnerScope
+    @Override
     public boolean isValidOwnerScope() {
         return isAttachedToWindow();
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     public CharSequence getAccessibilityClassName() {
         return getClass().getName();
     }
 
-    @Override // androidx.compose.runtime.ComposeNodeLifecycleCallback
+    @Override
     public void onReuse() {
         if (this.view.getParent() != this) {
             addView(this.view);
@@ -684,18 +647,18 @@ public class AndroidViewHolder extends ViewGroup implements NestedScrollingParen
         }
     }
 
-    @Override // androidx.compose.runtime.ComposeNodeLifecycleCallback
+    @Override
     public void onDeactivate() {
         this.reset.invoke();
         removeAllViewsInLayout();
     }
 
-    @Override // androidx.compose.runtime.ComposeNodeLifecycleCallback
+    @Override
     public void onRelease() {
         this.release.invoke();
     }
 
-    @Override // android.view.View
+    @Override
     protected void onMeasure(int i, int i2) {
         if (this.view.getParent() != this) {
             setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
@@ -718,18 +681,18 @@ public class AndroidViewHolder extends ViewGroup implements NestedScrollingParen
         measure(i2, i);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
         this.view.layout(0, 0, i3 - i, i4 - i2);
     }
 
-    @Override // android.view.View
+    @Override
     public ViewGroup.LayoutParams getLayoutParams() {
         ViewGroup.LayoutParams layoutParams = this.view.getLayoutParams();
         return layoutParams == null ? new ViewGroup.LayoutParams(-1, -1) : layoutParams;
     }
 
-    @Override // android.view.ViewGroup, android.view.ViewParent
+    @Override
     public void requestDisallowInterceptTouchEvent(boolean z) {
         Function1<? super Boolean, Unit> function1 = this.onRequestDisallowInterceptTouchEvent;
         if (function1 != null) {
@@ -738,19 +701,19 @@ public class AndroidViewHolder extends ViewGroup implements NestedScrollingParen
         super.requestDisallowInterceptTouchEvent(z);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
         this.runUpdate.invoke();
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         getSnapshotObserver().clear$ui(this);
     }
 
-    @Override // android.view.ViewGroup, android.view.ViewParent
+    @Override
     @Deprecated(message = "Super method is deprecated")
     public ViewParent invalidateChildInParent(int[] iArr, android.graphics.Rect rect) {
         super.invalidateChildInParent(iArr, rect);
@@ -758,13 +721,13 @@ public class AndroidViewHolder extends ViewGroup implements NestedScrollingParen
         return null;
     }
 
-    @Override // android.view.ViewGroup, android.view.ViewParent
+    @Override
     public void onDescendantInvalidated(View view, View view2) {
         super.onDescendantInvalidated(view, view2);
         invalidateOrDefer();
     }
 
-    @Override // android.view.ViewGroup, android.view.ViewParent
+    @Override
     public boolean requestChildRectangleOnScreen(View view, android.graphics.Rect rect, boolean z) {
         Function1<? super Rect, Unit> function1 = this.bringIntoViewRequester;
         if (function1 != null) {
@@ -778,8 +741,8 @@ public class AndroidViewHolder extends ViewGroup implements NestedScrollingParen
         if (this.isDrawing) {
             View view = this.view;
             final Function0<Unit> function0 = this.runInvalidate;
-            view.postOnAnimation(new Runnable() { // from class: androidx.compose.ui.viewinterop.AndroidViewHolder$$ExternalSyntheticLambda0
-                @Override // java.lang.Runnable
+            view.postOnAnimation(new Runnable() {
+                @Override
                 public final void run() {
                     Function0.this.invoke();
                 }
@@ -789,12 +752,12 @@ public class AndroidViewHolder extends ViewGroup implements NestedScrollingParen
         this.layoutNode.invalidateLayer$ui();
     }
 
-    @Override // android.view.View
+    @Override
     protected void onWindowVisibilityChanged(int i) {
         super.onWindowVisibilityChanged(i);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     public boolean gatherTransparentRegion(Region region) {
         if (region == null) {
             return true;
@@ -810,7 +773,6 @@ public class AndroidViewHolder extends ViewGroup implements NestedScrollingParen
         return this.layoutNode;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final int obtainMeasureSpec(int i, int i2, int i3) {
         if (i3 >= 0 || i == i2) {
             return View.MeasureSpec.makeMeasureSpec(RangesKt.coerceIn(i3, i, i2), 1073741824);
@@ -824,22 +786,22 @@ public class AndroidViewHolder extends ViewGroup implements NestedScrollingParen
         return View.MeasureSpec.makeMeasureSpec(i2, Integer.MIN_VALUE);
     }
 
-    @Override // android.view.ViewGroup, androidx.core.view.NestedScrollingParent
+    @Override
     public int getNestedScrollAxes() {
         return this.nestedScrollingParentHelper.getNestedScrollAxes();
     }
 
-    @Override // androidx.core.view.NestedScrollingParent2
+    @Override
     public void onNestedScrollAccepted(View view, View view2, int i, int i2) {
         this.nestedScrollingParentHelper.onNestedScrollAccepted(view, view2, i, i2);
     }
 
-    @Override // androidx.core.view.NestedScrollingParent2
+    @Override
     public void onStopNestedScroll(View view, int i) {
         this.nestedScrollingParentHelper.onStopNestedScroll(view, i);
     }
 
-    @Override // androidx.core.view.NestedScrollingParent3
+    @Override
     public void onNestedScroll(View view, int i, int i2, int i3, int i4, int i5, int[] iArr) {
         float composeOffset;
         float composeOffset2;
@@ -861,7 +823,7 @@ public class AndroidViewHolder extends ViewGroup implements NestedScrollingParen
         }
     }
 
-    @Override // androidx.core.view.NestedScrollingParent2
+    @Override
     public void onNestedScroll(View view, int i, int i2, int i3, int i4, int i5) {
         float composeOffset;
         float composeOffset2;
@@ -881,7 +843,7 @@ public class AndroidViewHolder extends ViewGroup implements NestedScrollingParen
         }
     }
 
-    @Override // androidx.core.view.NestedScrollingParent2
+    @Override
     public void onNestedPreScroll(View view, int i, int i2, int[] iArr, int i3) {
         float composeOffset;
         float composeOffset2;
@@ -898,7 +860,7 @@ public class AndroidViewHolder extends ViewGroup implements NestedScrollingParen
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.ViewParent, androidx.core.view.NestedScrollingParent
+    @Override
     public boolean onNestedFling(View view, float f, float f2, boolean z) {
         float composeVelocity;
         float composeVelocity2;
@@ -911,7 +873,7 @@ public class AndroidViewHolder extends ViewGroup implements NestedScrollingParen
         return false;
     }
 
-    @Override // android.view.ViewGroup, android.view.ViewParent, androidx.core.view.NestedScrollingParent
+    @Override
     public boolean onNestedPreFling(View view, float f, float f2) {
         float composeVelocity;
         float composeVelocity2;
@@ -924,18 +886,17 @@ public class AndroidViewHolder extends ViewGroup implements NestedScrollingParen
         return false;
     }
 
-    @Override // android.view.View
+    @Override
     public boolean isNestedScrollingEnabled() {
         return this.view.isNestedScrollingEnabled();
     }
 
-    @Override // androidx.core.view.OnApplyWindowInsetsListener
+    @Override
     public WindowInsetsCompat onApplyWindowInsets(View view, WindowInsetsCompat windowInsetsCompat) {
         this.insets = new WindowInsetsCompat(windowInsetsCompat);
         return insetToLayoutPosition(windowInsetsCompat);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final WindowInsetsCompat insetToLayoutPosition(WindowInsetsCompat windowInsetsCompat) {
         if (windowInsetsCompat.hasInsets()) {
             NodeCoordinator innerCoordinator$ui = this.layoutNode.getInnerCoordinator$ui();
@@ -1015,11 +976,9 @@ public class AndroidViewHolder extends ViewGroup implements NestedScrollingParen
         return Insets.of(i5, i6, i7, i8 >= 0 ? i8 : 0);
     }
 
-    /* compiled from: AndroidViewHolder.android.kt */
     @Metadata(d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u001a\u0010\u0004\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u00070\u0005X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\b"}, d2 = {"Landroidx/compose/ui/viewinterop/AndroidViewHolder$Companion;", "", "<init>", "()V", "OnCommitAffectingUpdate", "Lkotlin/Function1;", "Landroidx/compose/ui/viewinterop/AndroidViewHolder;", "", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes2.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
@@ -1027,7 +986,6 @@ public class AndroidViewHolder extends ViewGroup implements NestedScrollingParen
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final WindowInsetsAnimationCompat.BoundsCompat insetBounds(WindowInsetsAnimationCompat.BoundsCompat boundsCompat) {
         NodeCoordinator innerCoordinator$ui = this.layoutNode.getInnerCoordinator$ui();
         if (innerCoordinator$ui.isAttached()) {

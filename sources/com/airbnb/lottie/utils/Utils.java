@@ -23,37 +23,29 @@ import java.net.UnknownHostException;
 import java.net.UnknownServiceException;
 import java.nio.channels.ClosedChannelException;
 import javax.net.ssl.SSLException;
-/* loaded from: classes3.dex */
 public final class Utils {
     public static final int SECOND_IN_NANOS = 1000000000;
     public static final Matrix IDENTITY_MATRIX = new Matrix();
-    private static final ThreadLocal<PathMeasure> threadLocalPathMeasure = new ThreadLocal<PathMeasure>() { // from class: com.airbnb.lottie.utils.Utils.1
-        /* JADX INFO: Access modifiers changed from: protected */
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // java.lang.ThreadLocal
+    private static final ThreadLocal<PathMeasure> threadLocalPathMeasure = new ThreadLocal<PathMeasure>() {
+        @Override
         public PathMeasure initialValue() {
             return new PathMeasure();
         }
     };
-    private static final ThreadLocal<Path> threadLocalTempPath = new ThreadLocal<Path>() { // from class: com.airbnb.lottie.utils.Utils.2
-        /* JADX INFO: Access modifiers changed from: protected */
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // java.lang.ThreadLocal
+    private static final ThreadLocal<Path> threadLocalTempPath = new ThreadLocal<Path>() {
+        @Override
         public Path initialValue() {
             return new Path();
         }
     };
-    private static final ThreadLocal<Path> threadLocalTempPath2 = new ThreadLocal<Path>() { // from class: com.airbnb.lottie.utils.Utils.3
-        /* JADX INFO: Access modifiers changed from: protected */
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // java.lang.ThreadLocal
+    private static final ThreadLocal<Path> threadLocalTempPath2 = new ThreadLocal<Path>() {
+        @Override
         public Path initialValue() {
             return new Path();
         }
     };
-    private static final ThreadLocal<float[]> threadLocalPoints = new ThreadLocal<float[]>() { // from class: com.airbnb.lottie.utils.Utils.4
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // java.lang.ThreadLocal
+    private static final ThreadLocal<float[]> threadLocalPoints = new ThreadLocal<float[]>() {
+        @Override
         public float[] initialValue() {
             return new float[4];
         }

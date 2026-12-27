@@ -8,7 +8,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
 import ru.mrlargha.feature.mobile.R;
-/* loaded from: classes6.dex */
 public final class MpArizonaRentSpinnerBgBinding implements ViewBinding {
     public final ImageView ivSpinnerArrow;
     private final CustomCardView rootView;
@@ -18,7 +17,7 @@ public final class MpArizonaRentSpinnerBgBinding implements ViewBinding {
         this.ivSpinnerArrow = imageView;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public CustomCardView getRoot() {
         return this.rootView;
     }

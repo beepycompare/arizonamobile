@@ -4,7 +4,6 @@ import androidx.datastore.preferences.protobuf.GeneratedMessageLite;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.ByteBuffer;
-/* loaded from: classes2.dex */
 public final class UInt32Value extends GeneratedMessageLite<UInt32Value, Builder> implements UInt32ValueOrBuilder {
     private static final UInt32Value DEFAULT_INSTANCE;
     private static volatile Parser<UInt32Value> PARSER = null;
@@ -14,17 +13,15 @@ public final class UInt32Value extends GeneratedMessageLite<UInt32Value, Builder
     private UInt32Value() {
     }
 
-    @Override // androidx.datastore.preferences.protobuf.UInt32ValueOrBuilder
+    @Override
     public int getValue() {
         return this.value_;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setValue(int value) {
         this.value_ = value;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void clearValue() {
         this.value_ = 0;
     }
@@ -85,9 +82,8 @@ public final class UInt32Value extends GeneratedMessageLite<UInt32Value, Builder
         return DEFAULT_INSTANCE.createBuilder(prototype);
     }
 
-    /* loaded from: classes2.dex */
     public static final class Builder extends GeneratedMessageLite.Builder<UInt32Value, Builder> implements UInt32ValueOrBuilder {
-        /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
+        Builder(AnonymousClass1 anonymousClass1) {
             this();
         }
 
@@ -95,7 +91,7 @@ public final class UInt32Value extends GeneratedMessageLite<UInt32Value, Builder
             super(UInt32Value.DEFAULT_INSTANCE);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.UInt32ValueOrBuilder
+        @Override
         public int getValue() {
             return ((UInt32Value) this.instance).getValue();
         }
@@ -113,10 +109,8 @@ public final class UInt32Value extends GeneratedMessageLite<UInt32Value, Builder
         }
     }
 
-    /* renamed from: androidx.datastore.preferences.protobuf.UInt32Value$1  reason: invalid class name */
-    /* loaded from: classes2.dex */
-    static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke;
 
         static {
             int[] iArr = new int[GeneratedMessageLite.MethodToInvoke.values().length];
@@ -152,7 +146,7 @@ public final class UInt32Value extends GeneratedMessageLite<UInt32Value, Builder
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite
+    @Override
     protected final Object dynamicMethod(GeneratedMessageLite.MethodToInvoke method, Object arg0, Object arg1) {
         Parser parser;
         switch (AnonymousClass1.$SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[method.ordinal()]) {

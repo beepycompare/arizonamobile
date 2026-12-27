@@ -1,28 +1,26 @@
 package com.google.firebase;
-/* loaded from: classes.dex */
 final class AutoValue_StartupTime extends StartupTime {
     private final long elapsedRealtime;
     private final long epochMillis;
     private final long uptimeMillis;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public AutoValue_StartupTime(long j, long j2, long j3) {
+    AutoValue_StartupTime(long j, long j2, long j3) {
         this.epochMillis = j;
         this.elapsedRealtime = j2;
         this.uptimeMillis = j3;
     }
 
-    @Override // com.google.firebase.StartupTime
+    @Override
     public long getEpochMillis() {
         return this.epochMillis;
     }
 
-    @Override // com.google.firebase.StartupTime
+    @Override
     public long getElapsedRealtime() {
         return this.elapsedRealtime;
     }
 
-    @Override // com.google.firebase.StartupTime
+    @Override
     public long getUptimeMillis() {
         return this.uptimeMillis;
     }

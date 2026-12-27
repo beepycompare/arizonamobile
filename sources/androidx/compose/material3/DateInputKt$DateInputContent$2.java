@@ -10,21 +10,18 @@ import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
-/* compiled from: DateInput.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 final class DateInputKt$DateInputContent$2 implements Function2<Composer, Integer, Unit> {
-    final /* synthetic */ String $labelText;
-    final /* synthetic */ String $pattern;
+    final String $labelText;
+    final String $pattern;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public DateInputKt$DateInputContent$2(String str, String str2) {
+    DateInputKt$DateInputContent$2(String str, String str2) {
         this.$labelText = str;
         this.$pattern = str2;
     }
 
-    @Override // kotlin.jvm.functions.Function2
-    public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    @Override
+    public Unit invoke(Composer composer, Integer num) {
         invoke(composer, num.intValue());
         return Unit.INSTANCE;
     }
@@ -46,8 +43,8 @@ final class DateInputKt$DateInputContent$2 implements Function2<Composer, Intege
         final String str3 = this.$pattern;
         Object rememberedValue = composer.rememberedValue();
         if (changed || rememberedValue == Composer.Companion.getEmpty()) {
-            rememberedValue = new Function1() { // from class: androidx.compose.material3.DateInputKt$DateInputContent$2$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function1
+            rememberedValue = new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return DateInputKt$DateInputContent$2.invoke$lambda$1$lambda$0(str2, str3, (SemanticsPropertyReceiver) obj);
                 }
@@ -61,8 +58,7 @@ final class DateInputKt$DateInputContent$2 implements Function2<Composer, Intege
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invoke$lambda$1$lambda$0(String str, String str2, SemanticsPropertyReceiver semanticsPropertyReceiver) {
+    static final Unit invoke$lambda$1$lambda$0(String str, String str2, SemanticsPropertyReceiver semanticsPropertyReceiver) {
         SemanticsPropertiesKt.setContentDescription(semanticsPropertyReceiver, str + ", " + str2);
         return Unit.INSTANCE;
     }

@@ -6,25 +6,23 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.zip.GZIPOutputStream;
-/* loaded from: classes4.dex */
 class BytesBackedNativeSessionFile implements NativeSessionFile {
     private final byte[] bytes;
     private final String dataTransportFilename;
     private final String reportsEndpointFilename;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public BytesBackedNativeSessionFile(String str, String str2, byte[] bArr) {
+    BytesBackedNativeSessionFile(String str, String str2, byte[] bArr) {
         this.dataTransportFilename = str;
         this.reportsEndpointFilename = str2;
         this.bytes = bArr;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.common.NativeSessionFile
+    @Override
     public String getReportsEndpointFilename() {
         return this.reportsEndpointFilename;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.common.NativeSessionFile
+    @Override
     public InputStream getStream() {
         if (isEmpty()) {
             return null;
@@ -32,7 +30,7 @@ class BytesBackedNativeSessionFile implements NativeSessionFile {
         return new ByteArrayInputStream(this.bytes);
     }
 
-    @Override // com.google.firebase.crashlytics.internal.common.NativeSessionFile
+    @Override
     public CrashlyticsReport.FilesPayload.File asFilePayload() {
         byte[] asGzippedBytes = asGzippedBytes();
         if (asGzippedBytes == null) {

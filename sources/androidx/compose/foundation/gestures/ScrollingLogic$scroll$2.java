@@ -8,39 +8,33 @@ import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.coroutines.jvm.internal.DebugMetadata;
 import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function2;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: Scrollable.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Landroidx/compose/foundation/gestures/ScrollScope;"}, k = 3, mv = {2, 1, 0}, xi = 48)
 @DebugMetadata(c = "androidx.compose.foundation.gestures.ScrollingLogic$scroll$2", f = "Scrollable.kt", i = {}, l = {945}, m = "invokeSuspend", n = {}, s = {}, v = 1)
-/* loaded from: classes.dex */
-public final class ScrollingLogic$scroll$2 extends SuspendLambda implements Function2<ScrollScope, Continuation<? super Unit>, Object> {
-    final /* synthetic */ Function2<NestedScrollScope, Continuation<? super Unit>, Object> $block;
-    private /* synthetic */ Object L$0;
+final class ScrollingLogic$scroll$2 extends SuspendLambda implements Function2<ScrollScope, Continuation<? super Unit>, Object> {
+    final Function2<NestedScrollScope, Continuation<? super Unit>, Object> $block;
+    private Object L$0;
     int label;
-    final /* synthetic */ ScrollingLogic this$0;
+    final ScrollingLogic this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public ScrollingLogic$scroll$2(ScrollingLogic scrollingLogic, Function2<? super NestedScrollScope, ? super Continuation<? super Unit>, ? extends Object> function2, Continuation<? super ScrollingLogic$scroll$2> continuation) {
+    ScrollingLogic$scroll$2(ScrollingLogic scrollingLogic, Function2<? super NestedScrollScope, ? super Continuation<? super Unit>, ? extends Object> function2, Continuation<? super ScrollingLogic$scroll$2> continuation) {
         super(2, continuation);
         this.this$0 = scrollingLogic;
         this.$block = function2;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         ScrollingLogic$scroll$2 scrollingLogic$scroll$2 = new ScrollingLogic$scroll$2(this.this$0, this.$block, continuation);
         scrollingLogic$scroll$2.L$0 = obj;
         return scrollingLogic$scroll$2;
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(ScrollScope scrollScope, Continuation<? super Unit> continuation) {
         return ((ScrollingLogic$scroll$2) create(scrollScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         ScrollingLogic$nestedScrollScope$1 scrollingLogic$nestedScrollScope$1;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();

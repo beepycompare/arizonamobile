@@ -6,8 +6,6 @@ import android.os.Parcelable;
 import com.google.android.gms.common.data.DataHolder;
 import com.google.android.gms.common.internal.Preconditions;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public class DataBufferSafeParcelable<T extends SafeParcelable> extends AbstractDataBuffer<T> {
     private static final String[] zaa = {"data"};
     private final Parcelable.Creator zab;
@@ -30,7 +28,7 @@ public class DataBufferSafeParcelable<T extends SafeParcelable> extends Abstract
         return DataHolder.builder(zaa);
     }
 
-    @Override // com.google.android.gms.common.data.AbstractDataBuffer, com.google.android.gms.common.data.DataBuffer
+    @Override
     public T get(int i) {
         DataHolder dataHolder = (DataHolder) Preconditions.checkNotNull(this.mDataHolder);
         byte[] byteArray = dataHolder.getByteArray("data", i, dataHolder.getWindowIndex(i));

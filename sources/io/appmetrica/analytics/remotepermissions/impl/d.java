@@ -3,18 +3,15 @@ package io.appmetrica.analytics.remotepermissions.impl;
 import io.appmetrica.analytics.coreapi.internal.permission.PermissionStrategy;
 import java.util.Set;
 import kotlin.collections.SetsKt;
-/* loaded from: classes5.dex */
 public final class d implements PermissionStrategy {
-
-    /* renamed from: a  reason: collision with root package name */
-    public Set f1429a = SetsKt.emptySet();
+    public Set f1428a = SetsKt.emptySet();
 
     public final synchronized void a(Set<String> set) {
-        this.f1429a = set;
+        this.f1428a = set;
     }
 
-    @Override // io.appmetrica.analytics.coreapi.internal.permission.PermissionStrategy
+    @Override
     public final synchronized boolean forbidUsePermission(String str) {
-        return !this.f1429a.contains(str);
+        return !this.f1428a.contains(str);
     }
 }

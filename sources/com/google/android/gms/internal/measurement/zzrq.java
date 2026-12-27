@@ -7,8 +7,6 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import javax.annotation.Nullable;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 final class zzrq extends zzso {
     private final List zza;
 
@@ -33,7 +31,7 @@ final class zzrq extends zzso {
         return new zzrq(outputStream, arrayList);
     }
 
-    @Override // java.io.FilterOutputStream, java.io.OutputStream, java.io.Closeable, java.lang.AutoCloseable
+    @Override
     public final void close() throws IOException {
         for (zzta zztaVar : this.zza) {
             try {
@@ -44,7 +42,7 @@ final class zzrq extends zzso {
         super.close();
     }
 
-    @Override // java.io.FilterOutputStream, java.io.OutputStream
+    @Override
     public final void write(int i) throws IOException {
         this.out.write(i);
         for (zzta zztaVar : this.zza) {
@@ -52,7 +50,7 @@ final class zzrq extends zzso {
         }
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzso, java.io.FilterOutputStream, java.io.OutputStream
+    @Override
     public final void write(byte[] bArr) throws IOException {
         this.out.write(bArr);
         for (zzta zztaVar : this.zza) {
@@ -61,7 +59,7 @@ final class zzrq extends zzso {
         }
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzso, java.io.FilterOutputStream, java.io.OutputStream
+    @Override
     public final void write(byte[] bArr, int i, int i2) throws IOException {
         this.out.write(bArr, i, i2);
         for (zzta zztaVar : this.zza) {

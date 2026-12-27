@@ -3,9 +3,7 @@ package com.google.android.material.carousel;
 import android.content.Context;
 import com.google.android.material.R;
 import com.google.android.material.carousel.KeylineState;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public final class CarouselStrategyHelper {
+final class CarouselStrategyHelper {
     static float addStart(float f, float f2, int i) {
         return i > 0 ? f + (f2 / 2.0f) : f;
     }
@@ -17,31 +15,26 @@ public final class CarouselStrategyHelper {
     private CarouselStrategyHelper() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static float getExtraSmallSize(Context context) {
+    static float getExtraSmallSize(Context context) {
         return context.getResources().getDimension(R.dimen.m3_carousel_gone_size);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static float getSmallSizeMin(Context context) {
+    static float getSmallSizeMin(Context context) {
         return context.getResources().getDimension(R.dimen.m3_carousel_small_item_size_min);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static float getSmallSizeMax(Context context) {
+    static float getSmallSizeMax(Context context) {
         return context.getResources().getDimension(R.dimen.m3_carousel_small_item_size_max);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static KeylineState createKeylineState(Context context, float f, int i, Arrangement arrangement, int i2) {
+    static KeylineState createKeylineState(Context context, float f, int i, Arrangement arrangement, int i2) {
         if (i2 == 1) {
             return createCenterAlignedKeylineState(context, f, i, arrangement);
         }
         return createLeftAlignedKeylineState(context, f, i, arrangement);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static KeylineState createLeftAlignedKeylineState(Context context, float f, int i, Arrangement arrangement) {
+    static KeylineState createLeftAlignedKeylineState(Context context, float f, int i, Arrangement arrangement) {
         float min = Math.min(getExtraSmallSize(context) + f, arrangement.largeSize);
         float f2 = min / 2.0f;
         float f3 = 0.0f - f2;
@@ -98,8 +91,7 @@ public final class CarouselStrategyHelper {
         return addAnchorKeyline.build();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int maxValue(int[] iArr) {
+    static int maxValue(int[] iArr) {
         int i = Integer.MIN_VALUE;
         for (int i2 : iArr) {
             if (i2 > i) {

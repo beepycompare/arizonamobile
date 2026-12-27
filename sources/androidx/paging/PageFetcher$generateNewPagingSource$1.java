@@ -4,25 +4,20 @@ import kotlin.Metadata;
 import kotlin.coroutines.Continuation;
 import kotlin.coroutines.jvm.internal.ContinuationImpl;
 import kotlin.coroutines.jvm.internal.DebugMetadata;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: PageFetcher.kt */
 @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
 @DebugMetadata(c = "androidx.paging.PageFetcher", f = "PageFetcher.kt", i = {0}, l = {322}, m = "generateNewPagingSource", n = {"currentPagingSource"}, s = {"L$0"}, v = 1)
-/* loaded from: classes3.dex */
-public final class PageFetcher$generateNewPagingSource$1 extends ContinuationImpl {
+final class PageFetcher$generateNewPagingSource$1 extends ContinuationImpl {
     Object L$0;
     int label;
-    /* synthetic */ Object result;
-    final /* synthetic */ PageFetcher<Key, Value> this$0;
+    Object result;
+    final PageFetcher<Key, Value> this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public PageFetcher$generateNewPagingSource$1(PageFetcher<Key, Value> pageFetcher, Continuation<? super PageFetcher$generateNewPagingSource$1> continuation) {
+    PageFetcher$generateNewPagingSource$1(PageFetcher<Key, Value> pageFetcher, Continuation<? super PageFetcher$generateNewPagingSource$1> continuation) {
         super(continuation);
         this.this$0 = pageFetcher;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         Object generateNewPagingSource;
         this.result = obj;

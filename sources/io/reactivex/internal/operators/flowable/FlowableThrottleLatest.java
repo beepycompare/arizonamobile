@@ -12,7 +12,6 @@ import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableThrottleLatest<T> extends AbstractFlowableWithUpstream<T, T> {
     final boolean emitLast;
     final Scheduler scheduler;
@@ -27,12 +26,11 @@ public final class FlowableThrottleLatest<T> extends AbstractFlowableWithUpstrea
         this.emitLast = z;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super T> subscriber) {
         this.source.subscribe((FlowableSubscriber) new ThrottleLatestSubscriber(subscriber, this.timeout, this.unit, this.scheduler.createWorker(), this.emitLast));
     }
 
-    /* loaded from: classes5.dex */
     static final class ThrottleLatestSubscriber<T> extends AtomicInteger implements FlowableSubscriber<T>, Subscription, Runnable {
         private static final long serialVersionUID = -8296689127439125014L;
         volatile boolean cancelled;
@@ -58,7 +56,7 @@ public final class FlowableThrottleLatest<T> extends AbstractFlowableWithUpstrea
             this.emitLast = z;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
@@ -67,33 +65,33 @@ public final class FlowableThrottleLatest<T> extends AbstractFlowableWithUpstrea
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             this.latest.set(t);
             drain();
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             this.error = th;
             this.done = true;
             drain();
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             this.done = true;
             drain();
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             if (SubscriptionHelper.validate(j)) {
                 BackpressureHelper.add(this.requested, j);
             }
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             this.cancelled = true;
             this.upstream.cancel();
@@ -103,7 +101,7 @@ public final class FlowableThrottleLatest<T> extends AbstractFlowableWithUpstrea
             }
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             this.timerFired = true;
             drain();

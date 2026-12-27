@@ -6,7 +6,6 @@ import io.reactivex.exceptions.Exceptions;
 import io.reactivex.internal.disposables.DisposableHelper;
 import io.reactivex.internal.fuseable.QueueDisposable;
 import io.reactivex.plugins.RxJavaPlugins;
-/* loaded from: classes5.dex */
 public abstract class BasicFuseableObserver<T, R> implements Observer<T>, QueueDisposable<R> {
     protected boolean done;
     protected final Observer<? super R> downstream;
@@ -25,7 +24,7 @@ public abstract class BasicFuseableObserver<T, R> implements Observer<T>, QueueD
         this.downstream = observer;
     }
 
-    @Override // io.reactivex.Observer
+    @Override
     public final void onSubscribe(Disposable disposable) {
         if (DisposableHelper.validate(this.upstream, disposable)) {
             this.upstream = disposable;
@@ -39,7 +38,7 @@ public abstract class BasicFuseableObserver<T, R> implements Observer<T>, QueueD
         }
     }
 
-    @Override // io.reactivex.Observer
+    @Override
     public void onError(Throwable th) {
         if (this.done) {
             RxJavaPlugins.onError(th);
@@ -49,14 +48,13 @@ public abstract class BasicFuseableObserver<T, R> implements Observer<T>, QueueD
         this.downstream.onError(th);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void fail(Throwable th) {
+    protected final void fail(Throwable th) {
         Exceptions.throwIfFatal(th);
         this.upstream.dispose();
         onError(th);
     }
 
-    @Override // io.reactivex.Observer
+    @Override
     public void onComplete() {
         if (this.done) {
             return;
@@ -65,8 +63,7 @@ public abstract class BasicFuseableObserver<T, R> implements Observer<T>, QueueD
         this.downstream.onComplete();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final int transitiveBoundaryFusion(int i) {
+    protected final int transitiveBoundaryFusion(int i) {
         QueueDisposable<T> queueDisposable = this.qd;
         if (queueDisposable == null || (i & 4) != 0) {
             return 0;
@@ -78,32 +75,32 @@ public abstract class BasicFuseableObserver<T, R> implements Observer<T>, QueueD
         return requestFusion;
     }
 
-    @Override // io.reactivex.disposables.Disposable
+    @Override
     public void dispose() {
         this.upstream.dispose();
     }
 
-    @Override // io.reactivex.disposables.Disposable
+    @Override
     public boolean isDisposed() {
         return this.upstream.isDisposed();
     }
 
-    @Override // io.reactivex.internal.fuseable.SimpleQueue
+    @Override
     public boolean isEmpty() {
         return this.qd.isEmpty();
     }
 
-    @Override // io.reactivex.internal.fuseable.SimpleQueue
+    @Override
     public void clear() {
         this.qd.clear();
     }
 
-    @Override // io.reactivex.internal.fuseable.SimpleQueue
+    @Override
     public final boolean offer(R r) {
         throw new UnsupportedOperationException("Should not be called!");
     }
 
-    @Override // io.reactivex.internal.fuseable.SimpleQueue
+    @Override
     public final boolean offer(R r, R r2) {
         throw new UnsupportedOperationException("Should not be called!");
     }

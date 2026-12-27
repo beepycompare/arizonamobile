@@ -12,8 +12,6 @@ import com.google.android.gms.common.internal.zaad;
 import com.google.android.gms.dynamic.RemoteCreator;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class SignInButton extends FrameLayout implements View.OnClickListener {
     public static final int COLOR_AUTO = 2;
     public static final int COLOR_DARK = 0;
@@ -26,15 +24,11 @@ public final class SignInButton extends FrameLayout implements View.OnClickListe
     private View zac;
     private View.OnClickListener zad;
 
-    /* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes4.dex */
     public @interface ButtonSize {
     }
 
-    /* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes4.dex */
     public @interface ColorScheme {
     }
 
@@ -62,7 +56,7 @@ public final class SignInButton extends FrameLayout implements View.OnClickListe
         this.zac.setOnClickListener(this);
     }
 
-    @Override // android.view.View.OnClickListener
+    @Override
     public void onClick(View view) {
         View.OnClickListener onClickListener = this.zad;
         if (onClickListener == null || view != this.zac) {
@@ -75,13 +69,13 @@ public final class SignInButton extends FrameLayout implements View.OnClickListe
         setStyle(this.zaa, i);
     }
 
-    @Override // android.view.View
+    @Override
     public void setEnabled(boolean z) {
         super.setEnabled(z);
         this.zac.setEnabled(z);
     }
 
-    @Override // android.view.View
+    @Override
     public void setOnClickListener(View.OnClickListener onClickListener) {
         this.zad = onClickListener;
         View view = this.zac;

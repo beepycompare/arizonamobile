@@ -27,9 +27,7 @@ import kotlin.Unit;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: DisposableSaveableStateRegistry.android.kt */
 @Metadata(d1 = {"\u0000D\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0011\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010$\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0002\u001a\u0018\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u0005H\u0000\u001a\u0018\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\u0005H\u0000\u001a\u0010\u0010\t\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\fH\u0002\u001a \u0010\u0011\u001a\u0016\u0012\u0004\u0012\u00020\u0007\u0012\f\u0012\n\u0012\u0006\u0012\u0004\u0018\u00010\f0\u00130\u0012*\u00020\u0014H\u0002\u001a \u0010\u0015\u001a\u00020\u0014*\u0016\u0012\u0004\u0012\u00020\u0007\u0012\f\u0012\n\u0012\u0006\u0012\u0004\u0018\u00010\f0\u00130\u0012H\u0002\"\u001e\u0010\r\u001a\u0010\u0012\f\u0012\n\u0012\u0006\b\u0001\u0012\u00020\f0\u000f0\u000eX\u0082\u0004¢\u0006\u0004\n\u0002\u0010\u0010¨\u0006\u0016"}, d2 = {"DisposableSaveableStateRegistry", "Landroidx/compose/ui/platform/DisposableSaveableStateRegistry;", "view", "Landroid/view/View;", "owner", "Landroidx/savedstate/SavedStateRegistryOwner;", TtmlNode.ATTR_ID, "", "savedStateRegistryOwner", "canBeSavedToBundle", "", "value", "", "AcceptableClasses", "", "Ljava/lang/Class;", "[Ljava/lang/Class;", "toMap", "", "", "Landroid/os/Bundle;", "toBundle", "ui"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class DisposableSaveableStateRegistry_androidKt {
     private static final Class<? extends Object>[] AcceptableClasses = {Serializable.class, Parcelable.class, String.class, SparseArray.class, Binder.class, Size.class, SizeF.class};
 
@@ -49,9 +47,8 @@ public final class DisposableSaveableStateRegistry_androidKt {
         final String str2 = "SaveableStateRegistry:" + str;
         final SavedStateRegistry savedStateRegistry = savedStateRegistryOwner.getSavedStateRegistry();
         Bundle consumeRestoredStateForKey = savedStateRegistry.consumeRestoredStateForKey(str2);
-        final SaveableStateRegistry SaveableStateRegistry = SaveableStateRegistryKt.SaveableStateRegistry(consumeRestoredStateForKey != null ? toMap(consumeRestoredStateForKey) : null, new Function1<Object, Boolean>() { // from class: androidx.compose.ui.platform.DisposableSaveableStateRegistry_androidKt$DisposableSaveableStateRegistry$saveableStateRegistry$1
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // kotlin.jvm.functions.Function1
+        final SaveableStateRegistry SaveableStateRegistry = SaveableStateRegistryKt.SaveableStateRegistry(consumeRestoredStateForKey != null ? toMap(consumeRestoredStateForKey) : null, new Function1<Object, Boolean>() {
+            @Override
             public final Boolean invoke(Object obj) {
                 boolean canBeSavedToBundle;
                 canBeSavedToBundle = DisposableSaveableStateRegistry_androidKt.canBeSavedToBundle(obj);
@@ -61,8 +58,8 @@ public final class DisposableSaveableStateRegistry_androidKt {
         final boolean z = false;
         if (savedStateRegistry.getSavedStateProvider(str2) == null) {
             try {
-                savedStateRegistry.registerSavedStateProvider(str2, new SavedStateRegistry.SavedStateProvider() { // from class: androidx.compose.ui.platform.DisposableSaveableStateRegistry_androidKt$$ExternalSyntheticLambda0
-                    @Override // androidx.savedstate.SavedStateRegistry.SavedStateProvider
+                savedStateRegistry.registerSavedStateProvider(str2, new SavedStateRegistry.SavedStateProvider() {
+                    @Override
                     public final Bundle saveState() {
                         Bundle bundle;
                         bundle = DisposableSaveableStateRegistry_androidKt.toBundle(SaveableStateRegistry.this.performSave());
@@ -73,20 +70,17 @@ public final class DisposableSaveableStateRegistry_androidKt {
             } catch (IllegalArgumentException unused) {
             }
         }
-        return new DisposableSaveableStateRegistry(SaveableStateRegistry, new Function0<Unit>() { // from class: androidx.compose.ui.platform.DisposableSaveableStateRegistry_androidKt$DisposableSaveableStateRegistry$1
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        return new DisposableSaveableStateRegistry(SaveableStateRegistry, new Function0<Unit>() {
             {
                 super(0);
             }
 
-            @Override // kotlin.jvm.functions.Function0
-            public /* bridge */ /* synthetic */ Unit invoke() {
+            @Override
+            public Unit invoke() {
                 invoke2();
                 return Unit.INSTANCE;
             }
 
-            /* renamed from: invoke  reason: avoid collision after fix types in other method */
             public final void invoke2() {
                 if (z) {
                     savedStateRegistry.unregisterSavedStateProvider(str2);
@@ -95,7 +89,6 @@ public final class DisposableSaveableStateRegistry_androidKt {
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final boolean canBeSavedToBundle(Object obj) {
         if (obj instanceof SnapshotMutableState) {
             SnapshotMutableState snapshotMutableState = (SnapshotMutableState) obj;
@@ -129,7 +122,6 @@ public final class DisposableSaveableStateRegistry_androidKt {
         return linkedHashMap;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Bundle toBundle(Map<String, ? extends List<? extends Object>> map) {
         Bundle bundle = new Bundle();
         for (Map.Entry<String, ? extends List<? extends Object>> entry : map.entrySet()) {

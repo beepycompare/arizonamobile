@@ -12,57 +12,56 @@ import android.util.Log;
 import com.google.firebase.messaging.Constants;
 import java.util.ArrayDeque;
 import java.util.Queue;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public class FcmLifecycleCallbacks implements Application.ActivityLifecycleCallbacks {
+class FcmLifecycleCallbacks implements Application.ActivityLifecycleCallbacks {
     private static final int RECENTLY_LOGGED_MESSAGE_IDS_MAX_SIZE = 10;
     private final Queue<String> recentlyLoggedMessageIds = new ArrayDeque(10);
 
-    @Override // android.app.Application.ActivityLifecycleCallbacks
+    @Override
     public void onActivityDestroyed(Activity activity) {
     }
 
-    @Override // android.app.Application.ActivityLifecycleCallbacks
+    @Override
     public void onActivityPaused(Activity activity) {
     }
 
-    @Override // android.app.Application.ActivityLifecycleCallbacks
+    @Override
     public void onActivityResumed(Activity activity) {
     }
 
-    @Override // android.app.Application.ActivityLifecycleCallbacks
+    @Override
     public void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
     }
 
-    @Override // android.app.Application.ActivityLifecycleCallbacks
+    @Override
     public void onActivityStarted(Activity activity) {
     }
 
-    @Override // android.app.Application.ActivityLifecycleCallbacks
+    @Override
     public void onActivityStopped(Activity activity) {
     }
 
-    @Override // android.app.Application.ActivityLifecycleCallbacks
+    FcmLifecycleCallbacks() {
+    }
+
+    @Override
     public void onActivityCreated(Activity activity, Bundle bundle) {
         final Intent intent = activity.getIntent();
         if (intent == null) {
             return;
         }
         if (Build.VERSION.SDK_INT <= 25) {
-            new Handler(Looper.getMainLooper()).post(new Runnable() { // from class: com.google.firebase.messaging.FcmLifecycleCallbacks$$ExternalSyntheticLambda0
-                @Override // java.lang.Runnable
+            new Handler(Looper.getMainLooper()).post(new Runnable() {
+                @Override
                 public final void run() {
-                    FcmLifecycleCallbacks.this.m9787xd8132052(intent);
+                    FcmLifecycleCallbacks.this.m9788xd8132052(intent);
                 }
             });
         } else {
-            m9787xd8132052(intent);
+            m9788xd8132052(intent);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: logNotificationOpen */
-    public void m9787xd8132052(Intent intent) {
+    public void m9788xd8132052(Intent intent) {
         Bundle bundle = null;
         try {
             Bundle extras = intent.getExtras();

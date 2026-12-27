@@ -4,9 +4,10 @@ import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 import android.view.View;
 import com.google.android.material.animation.AnimationUtils;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public class ElasticTabIndicatorInterpolator extends TabIndicatorInterpolator {
+class ElasticTabIndicatorInterpolator extends TabIndicatorInterpolator {
+    ElasticTabIndicatorInterpolator() {
+    }
+
     private static float decInterp(float f) {
         return (float) Math.sin((f * 3.141592653589793d) / 2.0d);
     }
@@ -15,9 +16,8 @@ public class ElasticTabIndicatorInterpolator extends TabIndicatorInterpolator {
         return (float) (1.0d - Math.cos((f * 3.141592653589793d) / 2.0d));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.material.tabs.TabIndicatorInterpolator
-    public void updateIndicatorForOffset(TabLayout tabLayout, View view, View view2, float f, Drawable drawable) {
+    @Override
+    void updateIndicatorForOffset(TabLayout tabLayout, View view, View view2, float f, Drawable drawable) {
         float decInterp;
         float accInterp;
         RectF calculateIndicatorWidthForTab = calculateIndicatorWidthForTab(tabLayout, view);

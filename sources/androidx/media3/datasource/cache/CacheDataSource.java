@@ -26,7 +26,6 @@ import java.lang.annotation.Target;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
-/* loaded from: classes2.dex */
 public final class CacheDataSource implements DataSource {
     public static final int CACHE_IGNORED_REASON_ERROR = 0;
     public static final int CACHE_IGNORED_REASON_UNSET_LENGTH = 1;
@@ -60,11 +59,9 @@ public final class CacheDataSource implements DataSource {
     @Target({ElementType.FIELD, ElementType.METHOD, ElementType.PARAMETER, ElementType.LOCAL_VARIABLE, ElementType.TYPE_USE})
     @Documented
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes2.dex */
     public @interface CacheIgnoredReason {
     }
 
-    /* loaded from: classes2.dex */
     public interface EventListener {
         void onCacheIgnored(int i);
 
@@ -74,11 +71,9 @@ public final class CacheDataSource implements DataSource {
     @Target({ElementType.TYPE_USE})
     @Documented
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes2.dex */
     public @interface Flags {
     }
 
-    /* loaded from: classes2.dex */
     public static final class Factory implements DataSource.Factory {
         private Cache cache;
         private boolean cacheIsReadOnly;
@@ -149,7 +144,7 @@ public final class CacheDataSource implements DataSource {
             return this;
         }
 
-        @Override // androidx.media3.datasource.DataSource.Factory
+        @Override
         public CacheDataSource createDataSource() {
             DataSource.Factory factory = this.upstreamDataSourceFactory;
             return createDataSourceInternal(factory != null ? factory.createDataSource() : null, this.flags, this.upstreamPriority);
@@ -223,14 +218,14 @@ public final class CacheDataSource implements DataSource {
         return this.cacheKeyFactory;
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public void addTransferListener(TransferListener transferListener) {
         Preconditions.checkNotNull(transferListener);
         this.cacheReadDataSource.addTransferListener(transferListener);
         this.upstreamDataSource.addTransferListener(transferListener);
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public long open(DataSpec dataSpec) throws IOException {
         long min;
         try {
@@ -278,71 +273,115 @@ public final class CacheDataSource implements DataSource {
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:26:0x0076, code lost:
-        if (r17.currentDataSourceBytesRead < r7.length) goto L36;
-     */
-    @Override // androidx.media3.common.DataReader
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public int read(byte[] bArr, int i, int i2) throws IOException {
-        long j;
-        if (i2 == 0) {
-            return 0;
-        }
-        if (this.bytesRemaining == 0) {
-            return -1;
-        }
-        DataSpec dataSpec = (DataSpec) Preconditions.checkNotNull(this.requestDataSpec);
-        DataSpec dataSpec2 = (DataSpec) Preconditions.checkNotNull(this.currentDataSpec);
-        try {
-            if (this.readPosition >= this.checkCachePosition) {
-                openNextSource(dataSpec, true);
-            }
-            int read = ((DataSource) Preconditions.checkNotNull(this.currentDataSource)).read(bArr, i, i2);
-            if (read != -1) {
-                if (isReadingFromCache()) {
-                    this.totalCachedBytesRead += read;
-                }
-                long j2 = read;
-                this.readPosition += j2;
-                this.currentDataSourceBytesRead += j2;
-                long j3 = this.bytesRemaining;
-                if (j3 != -1) {
-                    this.bytesRemaining = j3 - j2;
-                    return read;
-                }
-            } else {
-                if (isReadingFromUpstream()) {
-                    if (dataSpec2.length != -1) {
-                        j = 0;
-                    }
-                    setNoBytesRemainingAndMaybeStoreLength((String) Util.castNonNull(dataSpec.key));
-                    return read;
-                }
-                j = 0;
-                long j4 = this.bytesRemaining;
-                if (j4 <= j) {
-                    if (j4 == -1) {
-                    }
-                }
-                closeCurrentSource();
-                openNextSource(dataSpec, false);
-                return read(bArr, i, i2);
-            }
-            return read;
-        } catch (Throwable th) {
-            handleBeforeThrow(th);
-            throw th;
-        }
+    public int read(byte[] r18, int r19, int r20) throws java.io.IOException {
+        /*
+            r17 = this;
+            r1 = r17
+            r0 = r20
+            r2 = 0
+            if (r0 != 0) goto L8
+            return r2
+        L8:
+            long r3 = r1.bytesRemaining
+            r5 = 0
+            int r3 = (r3 > r5 ? 1 : (r3 == r5 ? 0 : -1))
+            r4 = -1
+            if (r3 != 0) goto L12
+            return r4
+        L12:
+            androidx.media3.datasource.DataSpec r3 = r1.requestDataSpec
+            java.lang.Object r3 = com.google.common.base.Preconditions.checkNotNull(r3)
+            androidx.media3.datasource.DataSpec r3 = (androidx.media3.datasource.DataSpec) r3
+            androidx.media3.datasource.DataSpec r7 = r1.currentDataSpec
+            java.lang.Object r7 = com.google.common.base.Preconditions.checkNotNull(r7)
+            androidx.media3.datasource.DataSpec r7 = (androidx.media3.datasource.DataSpec) r7
+            long r8 = r1.readPosition     // Catch: java.lang.Throwable -> L9c
+            long r10 = r1.checkCachePosition     // Catch: java.lang.Throwable -> L9c
+            int r8 = (r8 > r10 ? 1 : (r8 == r10 ? 0 : -1))
+            if (r8 < 0) goto L2e
+            r8 = 1
+            r1.openNextSource(r3, r8)     // Catch: java.lang.Throwable -> L9c
+        L2e:
+            androidx.media3.datasource.DataSource r8 = r1.currentDataSource     // Catch: java.lang.Throwable -> L9c
+            java.lang.Object r8 = com.google.common.base.Preconditions.checkNotNull(r8)     // Catch: java.lang.Throwable -> L9c
+            androidx.media3.datasource.DataSource r8 = (androidx.media3.datasource.DataSource) r8     // Catch: java.lang.Throwable -> L9c
+            r9 = r18
+            r10 = r19
+            int r8 = r8.read(r9, r10, r0)     // Catch: java.lang.Throwable -> L9c
+            r11 = -1
+            if (r8 == r4) goto L63
+            boolean r0 = r1.isReadingFromCache()     // Catch: java.lang.Throwable -> L9c
+            if (r0 == 0) goto L4e
+            long r2 = r1.totalCachedBytesRead     // Catch: java.lang.Throwable -> L9c
+            long r4 = (long) r8     // Catch: java.lang.Throwable -> L9c
+            long r2 = r2 + r4
+            r1.totalCachedBytesRead = r2     // Catch: java.lang.Throwable -> L9c
+        L4e:
+            long r2 = r1.readPosition     // Catch: java.lang.Throwable -> L9c
+            long r4 = (long) r8     // Catch: java.lang.Throwable -> L9c
+            long r2 = r2 + r4
+            r1.readPosition = r2     // Catch: java.lang.Throwable -> L9c
+            long r2 = r1.currentDataSourceBytesRead     // Catch: java.lang.Throwable -> L9c
+            long r2 = r2 + r4
+            r1.currentDataSourceBytesRead = r2     // Catch: java.lang.Throwable -> L9c
+            long r2 = r1.bytesRemaining     // Catch: java.lang.Throwable -> L9c
+            int r0 = (r2 > r11 ? 1 : (r2 == r11 ? 0 : -1))
+            if (r0 == 0) goto L90
+            long r2 = r2 - r4
+            r1.bytesRemaining = r2     // Catch: java.lang.Throwable -> L9c
+            return r8
+        L63:
+            boolean r4 = r1.isReadingFromUpstream()     // Catch: java.lang.Throwable -> L9c
+            if (r4 == 0) goto L84
+            long r13 = r7.length     // Catch: java.lang.Throwable -> L9c
+            int r4 = (r13 > r11 ? 1 : (r13 == r11 ? 0 : -1))
+            if (r4 == 0) goto L78
+            long r13 = r1.currentDataSourceBytesRead     // Catch: java.lang.Throwable -> L9c
+            r15 = r5
+            long r5 = r7.length     // Catch: java.lang.Throwable -> L9c
+            int r4 = (r13 > r5 ? 1 : (r13 == r5 ? 0 : -1))
+            if (r4 >= 0) goto L85
+        L78:
+            java.lang.String r0 = r3.key     // Catch: java.lang.Throwable -> L9c
+            java.lang.Object r0 = androidx.media3.common.util.Util.castNonNull(r0)     // Catch: java.lang.Throwable -> L9c
+            java.lang.String r0 = (java.lang.String) r0     // Catch: java.lang.Throwable -> L9c
+            r1.setNoBytesRemainingAndMaybeStoreLength(r0)     // Catch: java.lang.Throwable -> L9c
+            return r8
+        L84:
+            r15 = r5
+        L85:
+            long r4 = r1.bytesRemaining     // Catch: java.lang.Throwable -> L9c
+            int r6 = (r4 > r15 ? 1 : (r4 == r15 ? 0 : -1))
+            if (r6 > 0) goto L91
+            int r4 = (r4 > r11 ? 1 : (r4 == r11 ? 0 : -1))
+            if (r4 != 0) goto L90
+            goto L91
+        L90:
+            return r8
+        L91:
+            r1.closeCurrentSource()     // Catch: java.lang.Throwable -> L9c
+            r1.openNextSource(r3, r2)     // Catch: java.lang.Throwable -> L9c
+            int r0 = r17.read(r18, r19, r20)     // Catch: java.lang.Throwable -> L9c
+            return r0
+        L9c:
+            r0 = move-exception
+            r1.handleBeforeThrow(r0)
+            throw r0
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.datasource.cache.CacheDataSource.read(byte[], int, int):int");
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public Uri getUri() {
         return this.actualUri;
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public Map<String, List<String>> getResponseHeaders() {
         if (isReadingFromUpstream()) {
             return this.upstreamDataSource.getResponseHeaders();
@@ -350,7 +389,7 @@ public final class CacheDataSource implements DataSource {
         return Collections.emptyMap();
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public void close() throws IOException {
         this.requestDataSpec = null;
         this.actualUri = null;
@@ -484,7 +523,6 @@ public final class CacheDataSource implements DataSource {
         return this.currentDataSource == this.cacheWriteDataSource;
     }
 
-    /* JADX WARN: Type inference failed for: r1v0, types: [androidx.media3.datasource.cache.CacheSpan, androidx.media3.datasource.DataSpec, androidx.media3.datasource.DataSource] */
     private void closeCurrentSource() throws IOException {
         DataSource dataSource = this.currentDataSource;
         if (dataSource == null) {

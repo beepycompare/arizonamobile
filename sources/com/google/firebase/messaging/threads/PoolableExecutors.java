@@ -9,7 +9,6 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
-/* loaded from: classes4.dex */
 public class PoolableExecutors {
     private static final ExecutorFactory DEFAULT_INSTANCE;
     private static volatile ExecutorFactory instance;
@@ -27,61 +26,60 @@ public class PoolableExecutors {
         return instance;
     }
 
-    /* loaded from: classes4.dex */
     private static class DefaultExecutorFactory implements ExecutorFactory {
         private static final long CORE_THREAD_TIMEOUT_SECS = 60;
 
         private DefaultExecutorFactory() {
         }
 
-        @Override // com.google.firebase.messaging.threads.ExecutorFactory
+        @Override
         public ExecutorService newThreadPool(ThreadPriority threadPriority) {
             return Executors.unconfigurableExecutorService(Executors.newCachedThreadPool());
         }
 
-        @Override // com.google.firebase.messaging.threads.ExecutorFactory
+        @Override
         public ExecutorService newThreadPool(ThreadFactory threadFactory, ThreadPriority threadPriority) {
             return Executors.unconfigurableExecutorService(Executors.newCachedThreadPool(threadFactory));
         }
 
-        @Override // com.google.firebase.messaging.threads.ExecutorFactory
+        @Override
         public ExecutorService newThreadPool(int i, ThreadPriority threadPriority) {
             return newThreadPool(i, Executors.defaultThreadFactory(), threadPriority);
         }
 
-        @Override // com.google.firebase.messaging.threads.ExecutorFactory
+        @Override
         public ExecutorService newThreadPool(int i, ThreadFactory threadFactory, ThreadPriority threadPriority) {
             ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(i, i, 60L, TimeUnit.SECONDS, new LinkedBlockingQueue(), threadFactory);
             threadPoolExecutor.allowCoreThreadTimeOut(true);
             return Executors.unconfigurableExecutorService(threadPoolExecutor);
         }
 
-        @Override // com.google.firebase.messaging.threads.ExecutorFactory
+        @Override
         public ExecutorService newSingleThreadExecutor(ThreadPriority threadPriority) {
             return newThreadPool(1, threadPriority);
         }
 
-        @Override // com.google.firebase.messaging.threads.ExecutorFactory
+        @Override
         public ExecutorService newSingleThreadExecutor(ThreadFactory threadFactory, ThreadPriority threadPriority) {
             return newThreadPool(1, threadFactory, threadPriority);
         }
 
-        @Override // com.google.firebase.messaging.threads.ExecutorFactory
+        @Override
         public ScheduledExecutorService newScheduledThreadPool(int i, ThreadPriority threadPriority) {
             return Executors.unconfigurableScheduledExecutorService(Executors.newScheduledThreadPool(i));
         }
 
-        @Override // com.google.firebase.messaging.threads.ExecutorFactory
+        @Override
         public ScheduledExecutorService newScheduledThreadPool(int i, ThreadFactory threadFactory, ThreadPriority threadPriority) {
             return Executors.unconfigurableScheduledExecutorService(Executors.newScheduledThreadPool(i, threadFactory));
         }
 
-        @Override // com.google.firebase.messaging.threads.ExecutorFactory
+        @Override
         public void executeOneOff(String str, String str2, ThreadPriority threadPriority, Runnable runnable) {
             new Thread(runnable, str2).start();
         }
 
-        @Override // com.google.firebase.messaging.threads.ExecutorFactory
+        @Override
         public Future<?> submitOneOff(String str, String str2, ThreadPriority threadPriority, Runnable runnable) {
             FutureTask futureTask = new FutureTask(runnable, null);
             new Thread(futureTask, str2).start();

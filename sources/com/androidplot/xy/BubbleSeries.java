@@ -2,7 +2,6 @@ package com.androidplot.xy;
 
 import java.util.ArrayList;
 import java.util.List;
-/* loaded from: classes3.dex */
 public class BubbleSeries implements XYSeries {
     private String title;
     private List<Number> xVals;
@@ -40,22 +39,22 @@ public class BubbleSeries implements XYSeries {
         this.title = str;
     }
 
-    @Override // com.androidplot.Series
+    @Override
     public String getTitle() {
         return this.title;
     }
 
-    @Override // com.androidplot.xy.XYSeries
+    @Override
     public int size() {
         return this.xVals.size();
     }
 
-    @Override // com.androidplot.xy.XYSeries
+    @Override
     public Number getX(int i) {
         return this.xVals.get(i);
     }
 
-    @Override // com.androidplot.xy.XYSeries
+    @Override
     public Number getY(int i) {
         return this.yVals.get(i);
     }

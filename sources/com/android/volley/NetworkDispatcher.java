@@ -4,7 +4,6 @@ import android.net.TrafficStats;
 import android.os.Process;
 import android.os.SystemClock;
 import java.util.concurrent.BlockingQueue;
-/* loaded from: classes3.dex */
 public class NetworkDispatcher extends Thread {
     private final Cache mCache;
     private final ResponseDelivery mDelivery;
@@ -28,7 +27,7 @@ public class NetworkDispatcher extends Thread {
         TrafficStats.setThreadStatsTag(request.getTrafficStatsTag());
     }
 
-    @Override // java.lang.Thread, java.lang.Runnable
+    @Override
     public void run() {
         Process.setThreadPriority(10);
         while (true) {

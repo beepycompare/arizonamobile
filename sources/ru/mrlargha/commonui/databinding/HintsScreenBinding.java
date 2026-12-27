@@ -9,7 +9,6 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class HintsScreenBinding implements ViewBinding {
     public final ConstraintLayout leftHint;
     public final ImageView leftHintCloseButton;
@@ -39,7 +38,7 @@ public final class HintsScreenBinding implements ViewBinding {
         this.streetFood = streetFood;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

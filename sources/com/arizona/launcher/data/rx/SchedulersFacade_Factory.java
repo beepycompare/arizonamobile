@@ -1,9 +1,8 @@
 package com.arizona.launcher.data.rx;
 
 import dagger.internal.Factory;
-/* loaded from: classes3.dex */
 public final class SchedulersFacade_Factory implements Factory<SchedulersFacade> {
-    @Override // javax.inject.Provider, jakarta.inject.Provider
+    @Override
     public SchedulersFacade get() {
         return newInstance();
     }
@@ -16,7 +15,6 @@ public final class SchedulersFacade_Factory implements Factory<SchedulersFacade>
         return new SchedulersFacade();
     }
 
-    /* loaded from: classes3.dex */
     private static final class InstanceHolder {
         static final SchedulersFacade_Factory INSTANCE = new SchedulersFacade_Factory();
 

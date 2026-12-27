@@ -12,7 +12,6 @@ import android.view.inputmethod.InputConnection;
 import android.widget.LinearLayout;
 import androidx.core.view.ViewCompat;
 import androidx.emoji.R;
-/* loaded from: classes2.dex */
 public class EmojiExtractTextLayout extends LinearLayout {
     private View.OnClickListener mButtonOnClickListener;
     private ViewGroup mExtractAccessories;
@@ -98,16 +97,14 @@ public class EmojiExtractTextLayout extends LinearLayout {
         return this.mButtonOnClickListener;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static final class ButtonOnclickListener implements View.OnClickListener {
+    private static final class ButtonOnclickListener implements View.OnClickListener {
         private final InputMethodService mInputMethodService;
 
         ButtonOnclickListener(InputMethodService inputMethodService) {
             this.mInputMethodService = inputMethodService;
         }
 
-        @Override // android.view.View.OnClickListener
+        @Override
         public void onClick(View view) {
             EditorInfo currentInputEditorInfo = this.mInputMethodService.getCurrentInputEditorInfo();
             InputConnection currentInputConnection = this.mInputMethodService.getCurrentInputConnection();

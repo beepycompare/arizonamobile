@@ -10,7 +10,6 @@ import io.reactivex.internal.subscriptions.SubscriptionHelper;
 import java.util.concurrent.atomic.AtomicReference;
 import org.reactivestreams.Publisher;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class MaybeDelayOtherPublisher<T, U> extends AbstractMaybeWithUpstream<T, T> {
     final Publisher<U> other;
 
@@ -19,12 +18,11 @@ public final class MaybeDelayOtherPublisher<T, U> extends AbstractMaybeWithUpstr
         this.other = publisher;
     }
 
-    @Override // io.reactivex.Maybe
+    @Override
     protected void subscribeActual(MaybeObserver<? super T> maybeObserver) {
         this.source.subscribe(new DelayMaybeObserver(maybeObserver, this.other));
     }
 
-    /* loaded from: classes5.dex */
     static final class DelayMaybeObserver<T, U> implements MaybeObserver<T>, Disposable {
         final OtherSubscriber<T> other;
         final Publisher<U> otherSource;
@@ -35,19 +33,19 @@ public final class MaybeDelayOtherPublisher<T, U> extends AbstractMaybeWithUpstr
             this.otherSource = publisher;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.upstream.dispose();
             this.upstream = DisposableHelper.DISPOSED;
             SubscriptionHelper.cancel(this.other);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.other.get() == SubscriptionHelper.CANCELLED;
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -55,21 +53,21 @@ public final class MaybeDelayOtherPublisher<T, U> extends AbstractMaybeWithUpstr
             }
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onSuccess(T t) {
             this.upstream = DisposableHelper.DISPOSED;
             this.other.value = t;
             subscribeNext();
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onError(Throwable th) {
             this.upstream = DisposableHelper.DISPOSED;
             this.other.error = th;
             subscribeNext();
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onComplete() {
             this.upstream = DisposableHelper.DISPOSED;
             subscribeNext();
@@ -80,9 +78,7 @@ public final class MaybeDelayOtherPublisher<T, U> extends AbstractMaybeWithUpstr
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class OtherSubscriber<T> extends AtomicReference<Subscription> implements FlowableSubscriber<Object> {
+    static final class OtherSubscriber<T> extends AtomicReference<Subscription> implements FlowableSubscriber<Object> {
         private static final long serialVersionUID = -1215060610805418006L;
         final MaybeObserver<? super T> downstream;
         Throwable error;
@@ -92,12 +88,12 @@ public final class MaybeDelayOtherPublisher<T, U> extends AbstractMaybeWithUpstr
             this.downstream = maybeObserver;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             SubscriptionHelper.setOnce(this, subscription, Long.MAX_VALUE);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(Object obj) {
             Subscription subscription = get();
             if (subscription != SubscriptionHelper.CANCELLED) {
@@ -107,7 +103,7 @@ public final class MaybeDelayOtherPublisher<T, U> extends AbstractMaybeWithUpstr
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             Throwable th2 = this.error;
             MaybeObserver<? super T> maybeObserver = this.downstream;
@@ -118,7 +114,7 @@ public final class MaybeDelayOtherPublisher<T, U> extends AbstractMaybeWithUpstr
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             Throwable th = this.error;
             if (th != null) {

@@ -10,7 +10,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.employment.center.R;
-/* loaded from: classes6.dex */
 public final class EmploymentCenterSalaryTableBinding implements ViewBinding {
     public final ImageView ivSalaryCurrency;
     public final ImageView ivTotalCurrency;
@@ -32,7 +31,7 @@ public final class EmploymentCenterSalaryTableBinding implements ViewBinding {
         this.totalBonus = textView4;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

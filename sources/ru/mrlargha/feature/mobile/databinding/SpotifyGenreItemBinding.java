@@ -9,7 +9,6 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.mobile.R;
-/* loaded from: classes6.dex */
 public final class SpotifyGenreItemBinding implements ViewBinding {
     private final ConstraintLayout rootView;
     public final ConstraintLayout spotifyGenreContainer;
@@ -25,7 +24,7 @@ public final class SpotifyGenreItemBinding implements ViewBinding {
         this.spotifyGenreTitle = textView;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

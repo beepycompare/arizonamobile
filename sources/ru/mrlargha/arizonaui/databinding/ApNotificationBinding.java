@@ -11,7 +11,6 @@ import androidx.constraintlayout.widget.Guideline;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.arizonaui.R;
-/* loaded from: classes6.dex */
 public final class ApNotificationBinding implements ViewBinding {
     public final Group groupBig;
     public final Guideline guideline23;
@@ -37,7 +36,7 @@ public final class ApNotificationBinding implements ViewBinding {
         this.textView15 = textView;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

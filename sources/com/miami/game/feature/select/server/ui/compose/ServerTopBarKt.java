@@ -45,30 +45,24 @@ import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: ServerTopBar.kt */
 @Metadata(d1 = {"\u0000*\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u000b\n\u0002\b\u0004\u001am\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\f\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00010\u00052\f\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\u00010\u00052\f\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\u00010\u00052\f\u0010\b\u001a\b\u0012\u0004\u0012\u00020\u00010\u00052\f\u0010\t\u001a\b\u0012\u0004\u0012\u00020\u00010\u0005H\u0007b\u0002\b\u000bb\f\b\f\u0012\b\b\r\u0012\u0004\b\b(\u000e¢\u0006\u0002\u0010\n\u001a5\u0010\u000f\u001a\u00020\u00012\f\u0010\u0010\u001a\b\u0012\u0004\u0012\u00020\u00010\u00052\u0006\u0010\u0011\u001a\u00020\u0012H\u0007b\u0002\b\u000bb\f\b\f\u0012\b\b\r\u0012\u0004\b\b(\u000e¢\u0006\u0002\u0010\u0013\u001a5\u0010\u0014\u001a\u00020\u00012\f\u0010\u0010\u001a\b\u0012\u0004\u0012\u00020\u00010\u00052\u0006\u0010\u0011\u001a\u00020\u0012H\u0007b\u0002\b\u000bb\f\b\f\u0012\b\b\r\u0012\u0004\b\b(\u000e¢\u0006\u0002\u0010\u0013\u001a5\u0010\u0015\u001a\u00020\u00012\f\u0010\u0010\u001a\b\u0012\u0004\u0012\u00020\u00010\u00052\u0006\u0010\u0011\u001a\u00020\u0012H\u0007b\u0002\b\u000bb\f\b\f\u0012\b\b\r\u0012\u0004\b\b(\u000e¢\u0006\u0002\u0010\u0013¨\u0006\u0016"}, d2 = {"ServerTopBar", "", "uiState", "Lcom/miami/game/feature/select/server/ui/model/SelectServerUiState;", "onBack", "Lkotlin/Function0;", "onFavorite", "onMobile", "onDesktop", "onLogo", "(Lcom/miami/game/feature/select/server/ui/model/SelectServerUiState;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;I)V", "Landroidx/compose/runtime/Composable;", "Landroidx/compose/runtime/ComposableTarget;", "applier", "androidx.compose.ui.UiComposable", "FavoriteButtonTopBar", "onClick", "isSelected", "", "(Lkotlin/jvm/functions/Function0;ZLandroidx/compose/runtime/Composer;I)V", "MobileButtonTopBar", "DesktopButtonTopBar", "select-server"}, k = 2, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class ServerTopBarKt {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit DesktopButtonTopBar$lambda$1(Function0 function0, boolean z, int i, Composer composer, int i2) {
+    static final Unit DesktopButtonTopBar$lambda$1(Function0 function0, boolean z, int i, Composer composer, int i2) {
         DesktopButtonTopBar(function0, z, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit FavoriteButtonTopBar$lambda$1(Function0 function0, boolean z, int i, Composer composer, int i2) {
+    static final Unit FavoriteButtonTopBar$lambda$1(Function0 function0, boolean z, int i, Composer composer, int i2) {
         FavoriteButtonTopBar(function0, z, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit MobileButtonTopBar$lambda$2(Function0 function0, boolean z, int i, Composer composer, int i2) {
+    static final Unit MobileButtonTopBar$lambda$2(Function0 function0, boolean z, int i, Composer composer, int i2) {
         MobileButtonTopBar(function0, z, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit ServerTopBar$lambda$1(SelectServerUiState selectServerUiState, Function0 function0, Function0 function02, Function0 function03, Function0 function04, Function0 function05, int i, Composer composer, int i2) {
+    static final Unit ServerTopBar$lambda$1(SelectServerUiState selectServerUiState, Function0 function0, Function0 function02, Function0 function03, Function0 function04, Function0 function05, int i, Composer composer, int i2) {
         ServerTopBar(selectServerUiState, function0, function02, function03, function04, function05, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
@@ -196,8 +190,8 @@ public final class ServerTopBarKt {
             boolean z = (i3 & 112) == 32;
             Object rememberedValue = startRestartGroup.rememberedValue();
             if (z || rememberedValue == Composer.Companion.getEmpty()) {
-                rememberedValue = new Function0() { // from class: com.miami.game.feature.select.server.ui.compose.ServerTopBarKt$$ExternalSyntheticLambda5
-                    @Override // kotlin.jvm.functions.Function0
+                rememberedValue = new Function0() {
+                    @Override
                     public final Object invoke() {
                         Unit ServerTopBar$lambda$0$0$0$0$0;
                         ServerTopBar$lambda$0$0$0$0$0 = ServerTopBarKt.ServerTopBar$lambda$0$0$0$0$0(Function0.this);
@@ -207,15 +201,15 @@ public final class ServerTopBarKt {
                 startRestartGroup.updateRememberedValue(rememberedValue);
             }
             ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-            ScalingButtonKt.ScalingButton((Function0) rememberedValue, null, ComposableSingletons$ServerTopBarKt.INSTANCE.m9879getLambda$1484463318$select_server(), startRestartGroup, RendererCapabilities.DECODER_SUPPORT_MASK, 2);
+            ScalingButtonKt.ScalingButton((Function0) rememberedValue, null, ComposableSingletons$ServerTopBarKt.INSTANCE.m9880getLambda$1484463318$select_server(), startRestartGroup, RendererCapabilities.DECODER_SUPPORT_MASK, 2);
             Painter painterResource = PainterResources_androidKt.painterResource(R.drawable.select_server_label, startRestartGroup, 0);
             Modifier m1010offsetVpY3zN4$default = OffsetKt.m1010offsetVpY3zN4$default(SizeKt.m1103height3ABfNKs(Modifier.Companion, Dp.m8160constructorimpl(30.0f)), Dp.m8160constructorimpl(-Dp.m8160constructorimpl(12.0f)), 0.0f, 2, null);
             ComposerKt.sourceInformationMarkerStart(startRestartGroup, -1754425077, "CC(remember):ServerTopBar.kt#9igjgp");
             boolean z2 = (i3 & 458752) == 131072;
             Object rememberedValue2 = startRestartGroup.rememberedValue();
             if (z2 || rememberedValue2 == Composer.Companion.getEmpty()) {
-                rememberedValue2 = new Function0() { // from class: com.miami.game.feature.select.server.ui.compose.ServerTopBarKt$$ExternalSyntheticLambda6
-                    @Override // kotlin.jvm.functions.Function0
+                rememberedValue2 = new Function0() {
+                    @Override
                     public final Object invoke() {
                         Unit ServerTopBar$lambda$0$0$0$1$0;
                         ServerTopBar$lambda$0$0$0$1$0 = ServerTopBarKt.ServerTopBar$lambda$0$0$0$1$0(Function0.this);
@@ -289,8 +283,8 @@ public final class ServerTopBarKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: com.miami.game.feature.select.server.ui.compose.ServerTopBarKt$$ExternalSyntheticLambda7
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return ServerTopBarKt.ServerTopBar$lambda$1(SelectServerUiState.this, onBack, onFavorite, onMobile, onDesktop, onLogo, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -298,13 +292,11 @@ public final class ServerTopBarKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit ServerTopBar$lambda$0$0$0$0$0(Function0 function0) {
         function0.invoke();
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit ServerTopBar$lambda$0$0$0$1$0(Function0 function0) {
         function0.invoke();
         return Unit.INSTANCE;
@@ -343,8 +335,8 @@ public final class ServerTopBarKt {
                 m5383getTransparent0d7_KjU = Color.Companion.m5383getTransparent0d7_KjU();
             }
             function0 = onClick;
-            ScalingButtonKt.ScalingButton(function0, null, ComposableLambdaKt.rememberComposableLambda(434062301, true, new Function3() { // from class: com.miami.game.feature.select.server.ui.compose.ServerTopBarKt$$ExternalSyntheticLambda8
-                @Override // kotlin.jvm.functions.Function3
+            ScalingButtonKt.ScalingButton(function0, null, ComposableLambdaKt.rememberComposableLambda(434062301, true, new Function3() {
+                @Override
                 public final Object invoke(Object obj, Object obj2, Object obj3) {
                     return ServerTopBarKt.FavoriteButtonTopBar$lambda$0(m5383getTransparent0d7_KjU, (BoxScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
                 }
@@ -355,8 +347,8 @@ public final class ServerTopBarKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: com.miami.game.feature.select.server.ui.compose.ServerTopBarKt$$ExternalSyntheticLambda9
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return ServerTopBarKt.FavoriteButtonTopBar$lambda$1(Function0.this, z, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -364,8 +356,7 @@ public final class ServerTopBarKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit FavoriteButtonTopBar$lambda$0(long j, BoxScope ScalingButton, Composer composer, int i) {
+    static final Unit FavoriteButtonTopBar$lambda$0(long j, BoxScope ScalingButton, Composer composer, int i) {
         Intrinsics.checkNotNullParameter(ScalingButton, "$this$ScalingButton");
         ComposerKt.sourceInformation(composer, "C98@3773L47,98@3757L248:ServerTopBar.kt#2ojkxh");
         if (!composer.shouldExecute((i & 17) != 16, i & 1)) {
@@ -414,8 +405,8 @@ public final class ServerTopBarKt {
             boolean z2 = (i2 & 14) == 4;
             Object rememberedValue = startRestartGroup.rememberedValue();
             if (z2 || rememberedValue == Composer.Companion.getEmpty()) {
-                rememberedValue = new Function0() { // from class: com.miami.game.feature.select.server.ui.compose.ServerTopBarKt$$ExternalSyntheticLambda0
-                    @Override // kotlin.jvm.functions.Function0
+                rememberedValue = new Function0() {
+                    @Override
                     public final Object invoke() {
                         Unit MobileButtonTopBar$lambda$0$0;
                         MobileButtonTopBar$lambda$0$0 = ServerTopBarKt.MobileButtonTopBar$lambda$0$0(Function0.this);
@@ -425,8 +416,8 @@ public final class ServerTopBarKt {
                 startRestartGroup.updateRememberedValue(rememberedValue);
             }
             ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-            ScalingButtonKt.ScalingButton((Function0) rememberedValue, null, ComposableLambdaKt.rememberComposableLambda(596446243, true, new Function3() { // from class: com.miami.game.feature.select.server.ui.compose.ServerTopBarKt$$ExternalSyntheticLambda1
-                @Override // kotlin.jvm.functions.Function3
+            ScalingButtonKt.ScalingButton((Function0) rememberedValue, null, ComposableLambdaKt.rememberComposableLambda(596446243, true, new Function3() {
+                @Override
                 public final Object invoke(Object obj, Object obj2, Object obj3) {
                     return ServerTopBarKt.MobileButtonTopBar$lambda$1(m5383getTransparent0d7_KjU, (BoxScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
                 }
@@ -439,8 +430,8 @@ public final class ServerTopBarKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: com.miami.game.feature.select.server.ui.compose.ServerTopBarKt$$ExternalSyntheticLambda2
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return ServerTopBarKt.MobileButtonTopBar$lambda$2(Function0.this, z, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -448,14 +439,12 @@ public final class ServerTopBarKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit MobileButtonTopBar$lambda$0$0(Function0 function0) {
         function0.invoke();
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit MobileButtonTopBar$lambda$1(long j, BoxScope ScalingButton, Composer composer, int i) {
+    static final Unit MobileButtonTopBar$lambda$1(long j, BoxScope ScalingButton, Composer composer, int i) {
         Intrinsics.checkNotNullParameter(ScalingButton, "$this$ScalingButton");
         ComposerKt.sourceInformation(composer, "C114@4320L22,113@4291L231:ServerTopBar.kt#2ojkxh");
         if (!composer.shouldExecute((i & 17) != 16, i & 1)) {
@@ -505,8 +494,8 @@ public final class ServerTopBarKt {
                 m5383getTransparent0d7_KjU = Color.Companion.m5383getTransparent0d7_KjU();
             }
             function0 = onClick;
-            ScalingButtonKt.ScalingButton(function0, null, ComposableLambdaKt.rememberComposableLambda(-1186374773, true, new Function3() { // from class: com.miami.game.feature.select.server.ui.compose.ServerTopBarKt$$ExternalSyntheticLambda3
-                @Override // kotlin.jvm.functions.Function3
+            ScalingButtonKt.ScalingButton(function0, null, ComposableLambdaKt.rememberComposableLambda(-1186374773, true, new Function3() {
+                @Override
                 public final Object invoke(Object obj, Object obj2, Object obj3) {
                     return ServerTopBarKt.DesktopButtonTopBar$lambda$0(m5383getTransparent0d7_KjU, (BoxScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
                 }
@@ -517,8 +506,8 @@ public final class ServerTopBarKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: com.miami.game.feature.select.server.ui.compose.ServerTopBarKt$$ExternalSyntheticLambda4
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return ServerTopBarKt.DesktopButtonTopBar$lambda$1(Function0.this, z, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -526,8 +515,7 @@ public final class ServerTopBarKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit DesktopButtonTopBar$lambda$0(long j, BoxScope ScalingButton, Composer composer, int i) {
+    static final Unit DesktopButtonTopBar$lambda$0(long j, BoxScope ScalingButton, Composer composer, int i) {
         Intrinsics.checkNotNullParameter(ScalingButton, "$this$ScalingButton");
         ComposerKt.sourceInformation(composer, "C128@4773L46,127@4744L262:ServerTopBar.kt#2ojkxh");
         if (!composer.shouldExecute((i & 17) != 16, i & 1)) {

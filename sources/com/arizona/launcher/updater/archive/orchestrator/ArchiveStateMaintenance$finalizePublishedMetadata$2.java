@@ -21,63 +21,53 @@ import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.Dispatchers;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: ArchiveStateMaintenance.kt */
 @Metadata(d1 = {"\u0000\u0006\n\u0000\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001H\n"}, d2 = {"<anonymous>", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveMetadataFinalizationResult;"}, k = 3, mv = {2, 4, 0}, xi = 48)
 @DebugMetadata(c = "com.arizona.launcher.updater.archive.orchestrator.ArchiveStateMaintenance$finalizePublishedMetadata$2", f = "ArchiveStateMaintenance.kt", i = {}, l = {38}, m = "invokeSuspend", n = {}, nl = {73}, s = {}, v = 2)
-/* loaded from: classes3.dex */
-public final class ArchiveStateMaintenance$finalizePublishedMetadata$2 extends SuspendLambda implements Function1<Continuation<? super ArchiveMetadataFinalizationResult>, Object> {
-    final /* synthetic */ ArchiveManifest $manifest;
+final class ArchiveStateMaintenance$finalizePublishedMetadata$2 extends SuspendLambda implements Function1<Continuation<? super ArchiveMetadataFinalizationResult>, Object> {
+    final ArchiveManifest $manifest;
     int label;
-    final /* synthetic */ ArchiveStateMaintenance this$0;
+    final ArchiveStateMaintenance this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ArchiveStateMaintenance$finalizePublishedMetadata$2(ArchiveStateMaintenance archiveStateMaintenance, ArchiveManifest archiveManifest, Continuation<? super ArchiveStateMaintenance$finalizePublishedMetadata$2> continuation) {
+    ArchiveStateMaintenance$finalizePublishedMetadata$2(ArchiveStateMaintenance archiveStateMaintenance, ArchiveManifest archiveManifest, Continuation<? super ArchiveStateMaintenance$finalizePublishedMetadata$2> continuation) {
         super(1, continuation);
         this.this$0 = archiveStateMaintenance;
         this.$manifest = archiveManifest;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Continuation<?> continuation) {
         return new ArchiveStateMaintenance$finalizePublishedMetadata$2(this.this$0, this.$manifest, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function1
+    @Override
     public final Object invoke(Continuation<? super ArchiveMetadataFinalizationResult> continuation) {
         return ((ArchiveStateMaintenance$finalizePublishedMetadata$2) create(continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* compiled from: ArchiveStateMaintenance.kt */
     @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveMetadataFinalizationResult;", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
     @DebugMetadata(c = "com.arizona.launcher.updater.archive.orchestrator.ArchiveStateMaintenance$finalizePublishedMetadata$2$1", f = "ArchiveStateMaintenance.kt", i = {}, l = {}, m = "invokeSuspend", n = {}, nl = {}, s = {}, v = 2)
-    /* renamed from: com.arizona.launcher.updater.archive.orchestrator.ArchiveStateMaintenance$finalizePublishedMetadata$2$1  reason: invalid class name */
-    /* loaded from: classes3.dex */
-    public static final class AnonymousClass1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super ArchiveMetadataFinalizationResult>, Object> {
-        final /* synthetic */ ArchiveManifest $manifest;
+    static final class AnonymousClass1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super ArchiveMetadataFinalizationResult>, Object> {
+        final ArchiveManifest $manifest;
         int label;
-        final /* synthetic */ ArchiveStateMaintenance this$0;
+        final ArchiveStateMaintenance this$0;
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         AnonymousClass1(ArchiveStateMaintenance archiveStateMaintenance, ArchiveManifest archiveManifest, Continuation<? super AnonymousClass1> continuation) {
             super(2, continuation);
             this.this$0 = archiveStateMaintenance;
             this.$manifest = archiveManifest;
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
             return new AnonymousClass1(this.this$0, this.$manifest, continuation);
         }
 
-        @Override // kotlin.jvm.functions.Function2
+        @Override
         public final Object invoke(CoroutineScope coroutineScope, Continuation<? super ArchiveMetadataFinalizationResult> continuation) {
             return ((AnonymousClass1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         public final Object invokeSuspend(Object obj) {
             DurableArchiveStateStore durableArchiveStateStore;
             List<ArchivePackage> packages;
@@ -122,7 +112,7 @@ public final class ArchiveStateMaintenance$finalizePublishedMetadata$2 extends S
         }
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;

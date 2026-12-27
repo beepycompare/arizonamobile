@@ -11,9 +11,7 @@ import kotlin.text.CharsKt;
 import kotlin.text.MatchResult;
 import kotlin.text.Regex;
 import ru.mrlargha.commonui.utils.emoji.ChatEmoji;
-/* compiled from: DecodeEmoji.kt */
 @Metadata(d1 = {"\u0000\u001a\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010$\n\u0002\u0010\u000e\n\u0002\u0010\b\n\u0002\b\u0004\u001a\n\u0010\u0007\u001a\u00020\u0005*\u00020\u0005\u001a\u0013\u0010\b\u001a\u0004\u0018\u00010\u0006*\u00020\u0005H\u0002¢\u0006\u0002\u0010\t\"\u000e\u0010\u0000\u001a\u00020\u0001X\u0082\u0004¢\u0006\u0002\n\u0000\"\u000e\u0010\u0002\u001a\u00020\u0001X\u0082\u0004¢\u0006\u0002\n\u0000\"\u001a\u0010\u0003\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u00060\u0004X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\n"}, d2 = {"unicodeEmojiRegex", "Lkotlin/text/Regex;", "namedEmojiRegex", "namedEmojiAliases", "", "", "", "decodeUnicodeEmojiPlaceholders", "resolveNamedEmojiCodePoint", "(Ljava/lang/String;)Ljava/lang/Integer;", "CommonUI"}, k = 2, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class DecodeEmojiKt {
     private static final Regex unicodeEmojiRegex = new Regex(":u([0-9a-fA-F]{4,6}):?");
     private static final Regex namedEmojiRegex = new Regex("(:{1,4})([A-Za-z][A-Za-z0-9_-]{1,32})\\1");
@@ -21,29 +19,27 @@ public final class DecodeEmojiKt {
 
     public static final String decodeUnicodeEmojiPlaceholders(String str) {
         Intrinsics.checkNotNullParameter(str, "<this>");
-        return namedEmojiRegex.replace(unicodeEmojiRegex.replace(str, new Function1() { // from class: ru.mrlargha.commonui.utils.ui.DecodeEmojiKt$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        return namedEmojiRegex.replace(unicodeEmojiRegex.replace(str, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return DecodeEmojiKt.decodeUnicodeEmojiPlaceholders$lambda$0((MatchResult) obj);
             }
-        }), new Function1() { // from class: ru.mrlargha.commonui.utils.ui.DecodeEmojiKt$$ExternalSyntheticLambda1
-            @Override // kotlin.jvm.functions.Function1
+        }), new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return DecodeEmojiKt.decodeUnicodeEmojiPlaceholders$lambda$1((MatchResult) obj);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final CharSequence decodeUnicodeEmojiPlaceholders$lambda$0(MatchResult m) {
+    static final CharSequence decodeUnicodeEmojiPlaceholders$lambda$0(MatchResult m) {
         Intrinsics.checkNotNullParameter(m, "m");
         char[] chars = Character.toChars(Integer.parseInt(m.getGroupValues().get(1), CharsKt.checkRadix(16)));
         Intrinsics.checkNotNullExpressionValue(chars, "toChars(...)");
         return new String(chars);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final CharSequence decodeUnicodeEmojiPlaceholders$lambda$1(MatchResult match) {
+    static final CharSequence decodeUnicodeEmojiPlaceholders$lambda$1(MatchResult match) {
         Intrinsics.checkNotNullParameter(match, "match");
         Integer resolveNamedEmojiCodePoint = resolveNamedEmojiCodePoint(match.getGroupValues().get(2));
         if (resolveNamedEmojiCodePoint != null) {

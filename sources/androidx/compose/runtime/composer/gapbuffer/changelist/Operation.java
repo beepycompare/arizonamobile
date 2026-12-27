@@ -35,15 +35,13 @@ import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.Reflection;
-/* compiled from: Operation.kt */
 @Metadata(d1 = {"\u0000è\u0001\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0007\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b)\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b1\u0018\u00002\u00020\u0001:&$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIB\u001d\b\u0004\u0012\b\b\u0002\u0010\u0002\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0003¢\u0006\u0004\b\u0005\u0010\u0006J0\u0010\u000e\u001a\u00020\u000f*\u00020\u00102\n\u0010\u0011\u001a\u0006\u0012\u0002\b\u00030\u00122\u0006\u0010\u0013\u001a\u00020\u00142\u0006\u0010\u0015\u001a\u00020\u00162\b\u0010\u0017\u001a\u0004\u0018\u00010\u0018J\u0016\u0010\u0019\u001a\u0004\u0018\u00010\u001a*\u00020\u00102\u0006\u0010\u0013\u001a\u00020\u0014H\u0014J2\u0010\u001b\u001a\u00020\u000f*\u00020\u00102\n\u0010\u0011\u001a\u0006\u0012\u0002\b\u00030\u00122\u0006\u0010\u0013\u001a\u00020\u00142\u0006\u0010\u0015\u001a\u00020\u00162\b\u0010\u0017\u001a\u0004\u0018\u00010\u0018H$J\u0014\u0010\u001c\u001a\u00020\u000b2\n\u0010\u001d\u001a\u00060\u0003j\u0002`\u001eH\u0016J\u001b\u0010\u001f\u001a\u00020\u000b2\n\u0010\u001d\u001a\u0006\u0012\u0002\b\u00030 H\u0016¢\u0006\u0004\b!\u0010\"J\b\u0010#\u001a\u00020\u000bH\u0016R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\bR\u0011\u0010\n\u001a\u00020\u000b8F¢\u0006\u0006\u001a\u0004\b\f\u0010\r\u0082\u0001%JKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmn¨\u0006o"}, d2 = {"Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation;", "", "ints", "", "objects", "<init>", "(II)V", "getInts", "()I", "getObjects", "name", "", "getName", "()Ljava/lang/String;", "executeWithComposeStackTrace", "", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationArgContainer;", "applier", "Landroidx/compose/runtime/Applier;", "slots", "Landroidx/compose/runtime/composer/gapbuffer/SlotWriter;", "rememberManager", "Landroidx/compose/runtime/composer/RememberManager;", "errorContext", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationErrorContext;", "getGroupAnchor", "Landroidx/compose/runtime/composer/gapbuffer/GapAnchor;", "execute", "intParamName", "parameter", "Landroidx/compose/runtime/composer/gapbuffer/changelist/IntParameter;", "objectParamName", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$ObjectParameter;", "objectParamName-PtL-UHM", "(I)Ljava/lang/String;", "toString", "ObjectParameter", "Ups", "Downs", "AdvanceSlotsBy", "SideEffect", "Remember", "RememberPausingScope", "StartResumingScope", "EndResumingScope", "AppendValue", "TrimParentValues", "UpdateValue", "UpdateAnchoredValue", "UpdateAuxData", "EnsureRootGroupStarted", "EnsureGroupStarted", "RemoveCurrentGroup", "MoveCurrentGroup", "EndCurrentGroup", "SkipToEndOfCurrentGroup", "EndCompositionScope", "UseCurrentNode", "UpdateNode", "RemoveNode", "MoveNode", "InsertSlots", "InsertSlotsWithFixups", "InsertNodeFixup", "PostInsertNodeFixup", "DeactivateCurrentGroup", "ResetSlots", "DetermineMovableContentNodeIndex", "CopyNodesToNewAnchorLocation", "CopySlotTableToAnchorLocation", "EndMovableContentPlacement", "ReleaseMovableGroupAtCurrent", "ApplyChangeList", "TestOperation", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$AdvanceSlotsBy;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$AppendValue;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$ApplyChangeList;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$CopyNodesToNewAnchorLocation;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$CopySlotTableToAnchorLocation;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$DeactivateCurrentGroup;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$DetermineMovableContentNodeIndex;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$Downs;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$EndCompositionScope;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$EndCurrentGroup;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$EndMovableContentPlacement;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$EndResumingScope;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$EnsureGroupStarted;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$EnsureRootGroupStarted;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$InsertNodeFixup;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$InsertSlots;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$InsertSlotsWithFixups;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$MoveCurrentGroup;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$MoveNode;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$PostInsertNodeFixup;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$ReleaseMovableGroupAtCurrent;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$Remember;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$RememberPausingScope;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$RemoveCurrentGroup;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$RemoveNode;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$ResetSlots;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$SideEffect;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$SkipToEndOfCurrentGroup;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$StartResumingScope;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$TestOperation;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$TrimParentValues;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$UpdateAnchoredValue;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$UpdateAuxData;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$UpdateNode;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$UpdateValue;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$Ups;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$UseCurrentNode;", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public abstract class Operation {
     public static final int $stable = 0;
     private final int ints;
     private final int objects;
 
-    public /* synthetic */ Operation(int i, int i2, DefaultConstructorMarker defaultConstructorMarker) {
+    public Operation(int i, int i2, DefaultConstructorMarker defaultConstructorMarker) {
         this(i, i2);
     }
 
@@ -58,7 +56,7 @@ public abstract class Operation {
         this.objects = i2;
     }
 
-    public /* synthetic */ Operation(int i, int i2, int i3, DefaultConstructorMarker defaultConstructorMarker) {
+    public Operation(int i, int i2, int i3, DefaultConstructorMarker defaultConstructorMarker) {
         this((i3 & 1) != 0 ? 0 : i, (i3 & 2) != 0 ? 0 : i2, null);
     }
 
@@ -88,7 +86,6 @@ public abstract class Operation {
         return "IntParameter(" + i + ')';
     }
 
-    /* renamed from: objectParamName-PtL-UHM  reason: not valid java name */
     public String mo4555objectParamNamePtLUHM(int i) {
         return "ObjectParameter(" + i + ')';
     }
@@ -97,39 +94,31 @@ public abstract class Operation {
         return getName();
     }
 
-    /* compiled from: Operation.kt */
     @Metadata(d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0005\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0000\b\u0087@\u0018\u0000*\u0004\b\u0000\u0010\u00012\u00020\u0002B\u000f\u0012\u0006\u0010\u0003\u001a\u00020\u0004¢\u0006\u0004\b\u0005\u0010\u0006J\u0014\u0010\t\u001a\u00020\n2\b\u0010\u000b\u001a\u0004\u0018\u00010\u0002HÖ\u0083\u0004J\n\u0010\f\u001a\u00020\u0004HÖ\u0081\u0004J\n\u0010\r\u001a\u00020\u000eHÖ\u0081\u0004R\u0011\u0010\u0003\u001a\u00020\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\b\u0088\u0001\u0003¨\u0006\u000f"}, d2 = {"Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$ObjectParameter;", ExifInterface.GPS_DIRECTION_TRUE, "", TypedValues.CycleType.S_WAVE_OFFSET, "", "constructor-impl", "(I)I", "getOffset", "()I", "equals", "", "other", "hashCode", "toString", "", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
     @JvmInline
-    /* loaded from: classes.dex */
     public static final class ObjectParameter<T> {
         private final int offset;
 
-        /* renamed from: box-impl  reason: not valid java name */
-        public static final /* synthetic */ ObjectParameter m4580boximpl(int i) {
+        public static final ObjectParameter m4580boximpl(int i) {
             return new ObjectParameter(i);
         }
 
-        /* renamed from: constructor-impl  reason: not valid java name */
         public static <T> int m4581constructorimpl(int i) {
             return i;
         }
 
-        /* renamed from: equals-impl  reason: not valid java name */
         public static boolean m4582equalsimpl(int i, Object obj) {
             return (obj instanceof ObjectParameter) && i == ((ObjectParameter) obj).m4586unboximpl();
         }
 
-        /* renamed from: equals-impl0  reason: not valid java name */
         public static final boolean m4583equalsimpl0(int i, int i2) {
             return i == i2;
         }
 
-        /* renamed from: hashCode-impl  reason: not valid java name */
         public static int m4584hashCodeimpl(int i) {
             return Integer.hashCode(i);
         }
 
-        /* renamed from: toString-impl  reason: not valid java name */
         public static String m4585toStringimpl(int i) {
             return "ObjectParameter(offset=" + i + ')';
         }
@@ -146,12 +135,11 @@ public abstract class Operation {
             return m4585toStringimpl(this.offset);
         }
 
-        /* renamed from: unbox-impl  reason: not valid java name */
-        public final /* synthetic */ int m4586unboximpl() {
+        public final int m4586unboximpl() {
             return this.offset;
         }
 
-        private /* synthetic */ ObjectParameter(int i) {
+        private ObjectParameter(int i) {
             this.offset = i;
         }
 
@@ -160,9 +148,7 @@ public abstract class Operation {
         }
     }
 
-    /* compiled from: Operation.kt */
     @Metadata(d1 = {"\u0000B\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bÇ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0014\u0010\b\u001a\u00020\t2\n\u0010\n\u001a\u00060\u0005j\u0002`\u000bH\u0016J2\u0010\f\u001a\u00020\r*\u00020\u000e2\n\u0010\u000f\u001a\u0006\u0012\u0002\b\u00030\u00102\u0006\u0010\u0011\u001a\u00020\u00122\u0006\u0010\u0013\u001a\u00020\u00142\b\u0010\u0015\u001a\u0004\u0018\u00010\u0016H\u0014R\u0012\u0010\u0004\u001a\u00020\u00058Æ\u0002¢\u0006\u0006\u001a\u0004\b\u0006\u0010\u0007¨\u0006\u0017"}, d2 = {"Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$Ups;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation;", "<init>", "()V", "Count", "", "getCount", "()I", "intParamName", "", "parameter", "Landroidx/compose/runtime/composer/gapbuffer/changelist/IntParameter;", "execute", "", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationArgContainer;", "applier", "Landroidx/compose/runtime/Applier;", "slots", "Landroidx/compose/runtime/composer/gapbuffer/SlotWriter;", "rememberManager", "Landroidx/compose/runtime/composer/RememberManager;", "errorContext", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationErrorContext;", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public static final class Ups extends Operation {
         public static final int $stable = 0;
         public static final Ups INSTANCE = new Ups();
@@ -175,7 +161,7 @@ public abstract class Operation {
             super(1, 0, 2, null);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
+        @Override
         public String intParamName(int i) {
             if (i == 0) {
                 return "count";
@@ -183,7 +169,7 @@ public abstract class Operation {
             return super.intParamName(i);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
+        @Override
         protected void execute(OperationArgContainer operationArgContainer, Applier<?> applier, SlotWriter slotWriter, RememberManager rememberManager, OperationErrorContext operationErrorContext) {
             int i = operationArgContainer.getInt(0);
             for (int i2 = 0; i2 < i; i2++) {
@@ -192,9 +178,7 @@ public abstract class Operation {
         }
     }
 
-    /* compiled from: Operation.kt */
     @Metadata(d1 = {"\u0000F\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0010\u0011\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bÇ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u001b\u0010\n\u001a\u00020\u000b2\n\u0010\f\u001a\u0006\u0012\u0002\b\u00030\u0005H\u0016¢\u0006\u0004\b\r\u0010\u000eJ2\u0010\u000f\u001a\u00020\u0010*\u00020\u00112\n\u0010\u0012\u001a\u0006\u0012\u0002\b\u00030\u00132\u0006\u0010\u0014\u001a\u00020\u00152\u0006\u0010\u0016\u001a\u00020\u00172\b\u0010\u0018\u001a\u0004\u0018\u00010\u0019H\u0014R \u0010\u0004\u001a\u0010\u0012\f\u0012\n\u0012\u0006\u0012\u0004\u0018\u00010\u00070\u00060\u00058Æ\u0002¢\u0006\u0006\u001a\u0004\b\b\u0010\t¨\u0006\u001a"}, d2 = {"Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$Downs;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation;", "<init>", "()V", "Nodes", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$ObjectParameter;", "", "", "getNodes-w8_IdGo", "()I", "objectParamName", "", "parameter", "objectParamName-PtL-UHM", "(I)Ljava/lang/String;", "execute", "", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationArgContainer;", "applier", "Landroidx/compose/runtime/Applier;", "slots", "Landroidx/compose/runtime/composer/gapbuffer/SlotWriter;", "rememberManager", "Landroidx/compose/runtime/composer/RememberManager;", "errorContext", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationErrorContext;", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public static final class Downs extends Operation {
         public static final int $stable = 0;
         public static final Downs INSTANCE = new Downs();
@@ -203,12 +187,11 @@ public abstract class Operation {
             super(0, 1, 1, null);
         }
 
-        /* renamed from: getNodes-w8_IdGo  reason: not valid java name */
         public final int m4568getNodesw8_IdGo() {
             return ObjectParameter.m4581constructorimpl(0);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
+        @Override
         protected void execute(OperationArgContainer operationArgContainer, Applier<?> applier, SlotWriter slotWriter, RememberManager rememberManager, OperationErrorContext operationErrorContext) {
             Intrinsics.checkNotNull(applier, "null cannot be cast to non-null type androidx.compose.runtime.Applier<kotlin.Any?>");
             for (Object obj : (Object[]) operationArgContainer.mo4601getObjectPtLUHM(ObjectParameter.m4581constructorimpl(0))) {
@@ -216,16 +199,13 @@ public abstract class Operation {
             }
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
-        /* renamed from: objectParamName-PtL-UHM */
+        @Override
         public String mo4555objectParamNamePtLUHM(int i) {
             return ObjectParameter.m4583equalsimpl0(i, ObjectParameter.m4581constructorimpl(0)) ? "nodes" : super.mo4555objectParamNamePtLUHM(i);
         }
     }
 
-    /* compiled from: Operation.kt */
     @Metadata(d1 = {"\u0000B\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bÇ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0014\u0010\b\u001a\u00020\t2\n\u0010\n\u001a\u00060\u0005j\u0002`\u000bH\u0016J2\u0010\f\u001a\u00020\r*\u00020\u000e2\n\u0010\u000f\u001a\u0006\u0012\u0002\b\u00030\u00102\u0006\u0010\u0011\u001a\u00020\u00122\u0006\u0010\u0013\u001a\u00020\u00142\b\u0010\u0015\u001a\u0004\u0018\u00010\u0016H\u0014R\u0012\u0010\u0004\u001a\u00020\u00058Æ\u0002¢\u0006\u0006\u001a\u0004\b\u0006\u0010\u0007¨\u0006\u0017"}, d2 = {"Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$AdvanceSlotsBy;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation;", "<init>", "()V", "Distance", "", "getDistance", "()I", "intParamName", "", "parameter", "Landroidx/compose/runtime/composer/gapbuffer/changelist/IntParameter;", "execute", "", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationArgContainer;", "applier", "Landroidx/compose/runtime/Applier;", "slots", "Landroidx/compose/runtime/composer/gapbuffer/SlotWriter;", "rememberManager", "Landroidx/compose/runtime/composer/RememberManager;", "errorContext", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationErrorContext;", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public static final class AdvanceSlotsBy extends Operation {
         public static final int $stable = 0;
         public static final AdvanceSlotsBy INSTANCE = new AdvanceSlotsBy();
@@ -238,7 +218,7 @@ public abstract class Operation {
             super(1, 0, 2, null);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
+        @Override
         public String intParamName(int i) {
             if (i == 0) {
                 return "distance";
@@ -246,15 +226,13 @@ public abstract class Operation {
             return super.intParamName(i);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
+        @Override
         protected void execute(OperationArgContainer operationArgContainer, Applier<?> applier, SlotWriter slotWriter, RememberManager rememberManager, OperationErrorContext operationErrorContext) {
             slotWriter.advanceBy(operationArgContainer.getInt(0));
         }
     }
 
-    /* compiled from: Operation.kt */
     @Metadata(d1 = {"\u0000B\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bÇ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u001b\u0010\n\u001a\u00020\u000b2\n\u0010\f\u001a\u0006\u0012\u0002\b\u00030\u0005H\u0016¢\u0006\u0004\b\r\u0010\u000eJ2\u0010\u000f\u001a\u00020\u0007*\u00020\u00102\n\u0010\u0011\u001a\u0006\u0012\u0002\b\u00030\u00122\u0006\u0010\u0013\u001a\u00020\u00142\u0006\u0010\u0015\u001a\u00020\u00162\b\u0010\u0017\u001a\u0004\u0018\u00010\u0018H\u0014R\u001e\u0010\u0004\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00070\u00060\u00058Æ\u0002¢\u0006\u0006\u001a\u0004\b\b\u0010\t¨\u0006\u0019"}, d2 = {"Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$SideEffect;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation;", "<init>", "()V", "Effect", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$ObjectParameter;", "Lkotlin/Function0;", "", "getEffect-w8_IdGo", "()I", "objectParamName", "", "parameter", "objectParamName-PtL-UHM", "(I)Ljava/lang/String;", "execute", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationArgContainer;", "applier", "Landroidx/compose/runtime/Applier;", "slots", "Landroidx/compose/runtime/composer/gapbuffer/SlotWriter;", "rememberManager", "Landroidx/compose/runtime/composer/RememberManager;", "errorContext", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationErrorContext;", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public static final class SideEffect extends Operation {
         public static final int $stable = 0;
         public static final SideEffect INSTANCE = new SideEffect();
@@ -263,26 +241,22 @@ public abstract class Operation {
             super(0, 1, 1, null);
         }
 
-        /* renamed from: getEffect-w8_IdGo  reason: not valid java name */
         public final int m4593getEffectw8_IdGo() {
             return ObjectParameter.m4581constructorimpl(0);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
-        /* renamed from: objectParamName-PtL-UHM */
+        @Override
         public String mo4555objectParamNamePtLUHM(int i) {
             return ObjectParameter.m4583equalsimpl0(i, ObjectParameter.m4581constructorimpl(0)) ? "effect" : super.mo4555objectParamNamePtLUHM(i);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
+        @Override
         protected void execute(OperationArgContainer operationArgContainer, Applier<?> applier, SlotWriter slotWriter, RememberManager rememberManager, OperationErrorContext operationErrorContext) {
             rememberManager.sideEffect((Function0) operationArgContainer.mo4601getObjectPtLUHM(ObjectParameter.m4581constructorimpl(0)));
         }
     }
 
-    /* compiled from: Operation.kt */
     @Metadata(d1 = {"\u0000B\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bÇ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u001b\u0010\t\u001a\u00020\n2\n\u0010\u000b\u001a\u0006\u0012\u0002\b\u00030\u0005H\u0016¢\u0006\u0004\b\f\u0010\rJ2\u0010\u000e\u001a\u00020\u000f*\u00020\u00102\n\u0010\u0011\u001a\u0006\u0012\u0002\b\u00030\u00122\u0006\u0010\u0013\u001a\u00020\u00142\u0006\u0010\u0015\u001a\u00020\u00162\b\u0010\u0017\u001a\u0004\u0018\u00010\u0018H\u0014R\u0018\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u00058Æ\u0002¢\u0006\u0006\u001a\u0004\b\u0007\u0010\b¨\u0006\u0019"}, d2 = {"Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$Remember;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation;", "<init>", "()V", "Value", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$ObjectParameter;", "Landroidx/compose/runtime/RememberObserverHolder;", "getValue-w8_IdGo", "()I", "objectParamName", "", "parameter", "objectParamName-PtL-UHM", "(I)Ljava/lang/String;", "execute", "", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationArgContainer;", "applier", "Landroidx/compose/runtime/Applier;", "slots", "Landroidx/compose/runtime/composer/gapbuffer/SlotWriter;", "rememberManager", "Landroidx/compose/runtime/composer/RememberManager;", "errorContext", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationErrorContext;", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public static final class Remember extends Operation {
         public static final int $stable = 0;
         public static final Remember INSTANCE = new Remember();
@@ -291,26 +265,22 @@ public abstract class Operation {
             super(0, 1, 1, null);
         }
 
-        /* renamed from: getValue-w8_IdGo  reason: not valid java name */
         public final int m4591getValuew8_IdGo() {
             return ObjectParameter.m4581constructorimpl(0);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
-        /* renamed from: objectParamName-PtL-UHM */
+        @Override
         public String mo4555objectParamNamePtLUHM(int i) {
             return ObjectParameter.m4583equalsimpl0(i, ObjectParameter.m4581constructorimpl(0)) ? "value" : super.mo4555objectParamNamePtLUHM(i);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
+        @Override
         protected void execute(OperationArgContainer operationArgContainer, Applier<?> applier, SlotWriter slotWriter, RememberManager rememberManager, OperationErrorContext operationErrorContext) {
             rememberManager.remembering((RememberObserverHolder) operationArgContainer.mo4601getObjectPtLUHM(ObjectParameter.m4581constructorimpl(0)));
         }
     }
 
-    /* compiled from: Operation.kt */
     @Metadata(d1 = {"\u0000B\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bÇ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u001b\u0010\t\u001a\u00020\n2\n\u0010\u000b\u001a\u0006\u0012\u0002\b\u00030\u0005H\u0016¢\u0006\u0004\b\f\u0010\rJ2\u0010\u000e\u001a\u00020\u000f*\u00020\u00102\n\u0010\u0011\u001a\u0006\u0012\u0002\b\u00030\u00122\u0006\u0010\u0013\u001a\u00020\u00142\u0006\u0010\u0015\u001a\u00020\u00162\b\u0010\u0017\u001a\u0004\u0018\u00010\u0018H\u0014R\u0018\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u00058Æ\u0002¢\u0006\u0006\u001a\u0004\b\u0007\u0010\b¨\u0006\u0019"}, d2 = {"Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$RememberPausingScope;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation;", "<init>", "()V", "Scope", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$ObjectParameter;", "Landroidx/compose/runtime/RecomposeScopeImpl;", "getScope-w8_IdGo", "()I", "objectParamName", "", "parameter", "objectParamName-PtL-UHM", "(I)Ljava/lang/String;", "execute", "", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationArgContainer;", "applier", "Landroidx/compose/runtime/Applier;", "slots", "Landroidx/compose/runtime/composer/gapbuffer/SlotWriter;", "rememberManager", "Landroidx/compose/runtime/composer/RememberManager;", "errorContext", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationErrorContext;", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public static final class RememberPausingScope extends Operation {
         public static final int $stable = 0;
         public static final RememberPausingScope INSTANCE = new RememberPausingScope();
@@ -319,26 +289,22 @@ public abstract class Operation {
             super(0, 1, 1, null);
         }
 
-        /* renamed from: getScope-w8_IdGo  reason: not valid java name */
         public final int m4592getScopew8_IdGo() {
             return ObjectParameter.m4581constructorimpl(0);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
-        /* renamed from: objectParamName-PtL-UHM */
+        @Override
         public String mo4555objectParamNamePtLUHM(int i) {
             return ObjectParameter.m4583equalsimpl0(i, ObjectParameter.m4581constructorimpl(0)) ? "scope" : super.mo4555objectParamNamePtLUHM(i);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
+        @Override
         protected void execute(OperationArgContainer operationArgContainer, Applier<?> applier, SlotWriter slotWriter, RememberManager rememberManager, OperationErrorContext operationErrorContext) {
             rememberManager.rememberPausingScope((RecomposeScopeImpl) operationArgContainer.mo4601getObjectPtLUHM(ObjectParameter.m4581constructorimpl(0)));
         }
     }
 
-    /* compiled from: Operation.kt */
     @Metadata(d1 = {"\u0000B\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bÇ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u001b\u0010\t\u001a\u00020\n2\n\u0010\u000b\u001a\u0006\u0012\u0002\b\u00030\u0005H\u0016¢\u0006\u0004\b\f\u0010\rJ2\u0010\u000e\u001a\u00020\u000f*\u00020\u00102\n\u0010\u0011\u001a\u0006\u0012\u0002\b\u00030\u00122\u0006\u0010\u0013\u001a\u00020\u00142\u0006\u0010\u0015\u001a\u00020\u00162\b\u0010\u0017\u001a\u0004\u0018\u00010\u0018H\u0014R\u0018\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u00058Æ\u0002¢\u0006\u0006\u001a\u0004\b\u0007\u0010\b¨\u0006\u0019"}, d2 = {"Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$StartResumingScope;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation;", "<init>", "()V", "Scope", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$ObjectParameter;", "Landroidx/compose/runtime/RecomposeScopeImpl;", "getScope-w8_IdGo", "()I", "objectParamName", "", "parameter", "objectParamName-PtL-UHM", "(I)Ljava/lang/String;", "execute", "", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationArgContainer;", "applier", "Landroidx/compose/runtime/Applier;", "slots", "Landroidx/compose/runtime/composer/gapbuffer/SlotWriter;", "rememberManager", "Landroidx/compose/runtime/composer/RememberManager;", "errorContext", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationErrorContext;", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public static final class StartResumingScope extends Operation {
         public static final int $stable = 0;
         public static final StartResumingScope INSTANCE = new StartResumingScope();
@@ -347,26 +313,22 @@ public abstract class Operation {
             super(0, 1, 1, null);
         }
 
-        /* renamed from: getScope-w8_IdGo  reason: not valid java name */
         public final int m4594getScopew8_IdGo() {
             return ObjectParameter.m4581constructorimpl(0);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
-        /* renamed from: objectParamName-PtL-UHM */
+        @Override
         public String mo4555objectParamNamePtLUHM(int i) {
             return ObjectParameter.m4583equalsimpl0(i, ObjectParameter.m4581constructorimpl(0)) ? "scope" : super.mo4555objectParamNamePtLUHM(i);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
+        @Override
         protected void execute(OperationArgContainer operationArgContainer, Applier<?> applier, SlotWriter slotWriter, RememberManager rememberManager, OperationErrorContext operationErrorContext) {
             rememberManager.startResumingScope((RecomposeScopeImpl) operationArgContainer.mo4601getObjectPtLUHM(ObjectParameter.m4581constructorimpl(0)));
         }
     }
 
-    /* compiled from: Operation.kt */
     @Metadata(d1 = {"\u0000B\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bÇ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u001b\u0010\t\u001a\u00020\n2\n\u0010\u000b\u001a\u0006\u0012\u0002\b\u00030\u0005H\u0016¢\u0006\u0004\b\f\u0010\rJ2\u0010\u000e\u001a\u00020\u000f*\u00020\u00102\n\u0010\u0011\u001a\u0006\u0012\u0002\b\u00030\u00122\u0006\u0010\u0013\u001a\u00020\u00142\u0006\u0010\u0015\u001a\u00020\u00162\b\u0010\u0017\u001a\u0004\u0018\u00010\u0018H\u0014R\u0018\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u00058Æ\u0002¢\u0006\u0006\u001a\u0004\b\u0007\u0010\b¨\u0006\u0019"}, d2 = {"Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$EndResumingScope;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation;", "<init>", "()V", "Scope", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$ObjectParameter;", "Landroidx/compose/runtime/RecomposeScopeImpl;", "getScope-w8_IdGo", "()I", "objectParamName", "", "parameter", "objectParamName-PtL-UHM", "(I)Ljava/lang/String;", "execute", "", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationArgContainer;", "applier", "Landroidx/compose/runtime/Applier;", "slots", "Landroidx/compose/runtime/composer/gapbuffer/SlotWriter;", "rememberManager", "Landroidx/compose/runtime/composer/RememberManager;", "errorContext", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationErrorContext;", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public static final class EndResumingScope extends Operation {
         public static final int $stable = 0;
         public static final EndResumingScope INSTANCE = new EndResumingScope();
@@ -375,26 +337,22 @@ public abstract class Operation {
             super(0, 1, 1, null);
         }
 
-        /* renamed from: getScope-w8_IdGo  reason: not valid java name */
         public final int m4571getScopew8_IdGo() {
             return ObjectParameter.m4581constructorimpl(0);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
-        /* renamed from: objectParamName-PtL-UHM */
+        @Override
         public String mo4555objectParamNamePtLUHM(int i) {
             return ObjectParameter.m4583equalsimpl0(i, ObjectParameter.m4581constructorimpl(0)) ? "scope" : super.mo4555objectParamNamePtLUHM(i);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
+        @Override
         protected void execute(OperationArgContainer operationArgContainer, Applier<?> applier, SlotWriter slotWriter, RememberManager rememberManager, OperationErrorContext operationErrorContext) {
             rememberManager.endResumingScope((RecomposeScopeImpl) operationArgContainer.mo4601getObjectPtLUHM(ObjectParameter.m4581constructorimpl(0)));
         }
     }
 
-    /* compiled from: Operation.kt */
     @Metadata(d1 = {"\u0000J\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bÇ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u001b\u0010\f\u001a\u00020\r2\n\u0010\u000e\u001a\u0006\u0012\u0002\b\u00030\u0005H\u0016¢\u0006\u0004\b\u000f\u0010\u0010J2\u0010\u0011\u001a\u00020\u0012*\u00020\u00132\n\u0010\u0014\u001a\u0006\u0012\u0002\b\u00030\u00152\u0006\u0010\u0016\u001a\u00020\u00172\u0006\u0010\u0018\u001a\u00020\u00192\b\u0010\u001a\u001a\u0004\u0018\u00010\u001bH\u0014R\u0018\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u00058Æ\u0002¢\u0006\u0006\u001a\u0004\b\u0007\u0010\bR\u001a\u0010\t\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\n0\u00058Æ\u0002¢\u0006\u0006\u001a\u0004\b\u000b\u0010\b¨\u0006\u001c"}, d2 = {"Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$AppendValue;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation;", "<init>", "()V", "Anchor", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$ObjectParameter;", "Landroidx/compose/runtime/composer/gapbuffer/GapAnchor;", "getAnchor-w8_IdGo", "()I", "Value", "", "getValue-w8_IdGo", "objectParamName", "", "parameter", "objectParamName-PtL-UHM", "(I)Ljava/lang/String;", "execute", "", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationArgContainer;", "applier", "Landroidx/compose/runtime/Applier;", "slots", "Landroidx/compose/runtime/composer/gapbuffer/SlotWriter;", "rememberManager", "Landroidx/compose/runtime/composer/RememberManager;", "errorContext", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationErrorContext;", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public static final class AppendValue extends Operation {
         public static final int $stable = 0;
         public static final AppendValue INSTANCE = new AppendValue();
@@ -403,23 +361,20 @@ public abstract class Operation {
             super(0, 2, 1, null);
         }
 
-        /* renamed from: getAnchor-w8_IdGo  reason: not valid java name */
         public final int m4556getAnchorw8_IdGo() {
             return ObjectParameter.m4581constructorimpl(0);
         }
 
-        /* renamed from: getValue-w8_IdGo  reason: not valid java name */
         public final int m4557getValuew8_IdGo() {
             return ObjectParameter.m4581constructorimpl(1);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
-        /* renamed from: objectParamName-PtL-UHM */
+        @Override
         public String mo4555objectParamNamePtLUHM(int i) {
             return ObjectParameter.m4583equalsimpl0(i, ObjectParameter.m4581constructorimpl(0)) ? "anchor" : ObjectParameter.m4583equalsimpl0(i, ObjectParameter.m4581constructorimpl(1)) ? "value" : super.mo4555objectParamNamePtLUHM(i);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
+        @Override
         protected void execute(OperationArgContainer operationArgContainer, Applier<?> applier, SlotWriter slotWriter, RememberManager rememberManager, OperationErrorContext operationErrorContext) {
             GapAnchor gapAnchor = (GapAnchor) operationArgContainer.mo4601getObjectPtLUHM(ObjectParameter.m4581constructorimpl(0));
             Object mo4601getObjectPtLUHM = operationArgContainer.mo4601getObjectPtLUHM(ObjectParameter.m4581constructorimpl(1));
@@ -430,9 +385,7 @@ public abstract class Operation {
         }
     }
 
-    /* compiled from: Operation.kt */
     @Metadata(d1 = {"\u0000B\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bÇ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0014\u0010\b\u001a\u00020\t2\n\u0010\n\u001a\u00060\u0005j\u0002`\u000bH\u0016J2\u0010\f\u001a\u00020\r*\u00020\u000e2\n\u0010\u000f\u001a\u0006\u0012\u0002\b\u00030\u00102\u0006\u0010\u0011\u001a\u00020\u00122\u0006\u0010\u0013\u001a\u00020\u00142\b\u0010\u0015\u001a\u0004\u0018\u00010\u0016H\u0014R\u0012\u0010\u0004\u001a\u00020\u00058Æ\u0002¢\u0006\u0006\u001a\u0004\b\u0006\u0010\u0007¨\u0006\u0017"}, d2 = {"Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$TrimParentValues;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation;", "<init>", "()V", "Count", "", "getCount", "()I", "intParamName", "", "parameter", "Landroidx/compose/runtime/composer/gapbuffer/changelist/IntParameter;", "execute", "", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationArgContainer;", "applier", "Landroidx/compose/runtime/Applier;", "slots", "Landroidx/compose/runtime/composer/gapbuffer/SlotWriter;", "rememberManager", "Landroidx/compose/runtime/composer/RememberManager;", "errorContext", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationErrorContext;", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public static final class TrimParentValues extends Operation {
         public static final int $stable = 0;
         public static final TrimParentValues INSTANCE = new TrimParentValues();
@@ -445,7 +398,7 @@ public abstract class Operation {
             super(1, 0, 2, null);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
+        @Override
         public String intParamName(int i) {
             if (i == 0) {
                 return "count";
@@ -453,7 +406,7 @@ public abstract class Operation {
             return super.intParamName(i);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
+        @Override
         protected void execute(OperationArgContainer operationArgContainer, Applier<?> applier, SlotWriter slotWriter, RememberManager rememberManager, OperationErrorContext operationErrorContext) {
             int i = operationArgContainer.getInt(0);
             int parent = slotWriter.getParent();
@@ -471,9 +424,7 @@ public abstract class Operation {
         }
     }
 
-    /* compiled from: Operation.kt */
     @Metadata(d1 = {"\u0000P\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bÇ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0014\u0010\f\u001a\u00020\r2\n\u0010\u000e\u001a\u00060\nj\u0002`\u000fH\u0016J\u001b\u0010\u0010\u001a\u00020\r2\n\u0010\u000e\u001a\u0006\u0012\u0002\b\u00030\u0005H\u0016¢\u0006\u0004\b\u0011\u0010\u0012J2\u0010\u0013\u001a\u00020\u0014*\u00020\u00152\n\u0010\u0016\u001a\u0006\u0012\u0002\b\u00030\u00172\u0006\u0010\u0018\u001a\u00020\u00192\u0006\u0010\u001a\u001a\u00020\u001b2\b\u0010\u001c\u001a\u0004\u0018\u00010\u001dH\u0014R\u001a\u0010\u0004\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00060\u00058Æ\u0002¢\u0006\u0006\u001a\u0004\b\u0007\u0010\bR\u0012\u0010\t\u001a\u00020\n8Æ\u0002¢\u0006\u0006\u001a\u0004\b\u000b\u0010\b¨\u0006\u001e"}, d2 = {"Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$UpdateValue;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation;", "<init>", "()V", "Value", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$ObjectParameter;", "", "getValue-w8_IdGo", "()I", "GroupSlotIndex", "", "getGroupSlotIndex", "intParamName", "", "parameter", "Landroidx/compose/runtime/composer/gapbuffer/changelist/IntParameter;", "objectParamName", "objectParamName-PtL-UHM", "(I)Ljava/lang/String;", "execute", "", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationArgContainer;", "applier", "Landroidx/compose/runtime/Applier;", "slots", "Landroidx/compose/runtime/composer/gapbuffer/SlotWriter;", "rememberManager", "Landroidx/compose/runtime/composer/RememberManager;", "errorContext", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationErrorContext;", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public static final class UpdateValue extends Operation {
         public static final int $stable = 0;
         public static final UpdateValue INSTANCE = new UpdateValue();
@@ -486,12 +437,11 @@ public abstract class Operation {
             super(1, 1, null);
         }
 
-        /* renamed from: getValue-w8_IdGo  reason: not valid java name */
         public final int m4600getValuew8_IdGo() {
             return ObjectParameter.m4581constructorimpl(0);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
+        @Override
         public String intParamName(int i) {
             if (i == 0) {
                 return "groupSlotIndex";
@@ -499,13 +449,12 @@ public abstract class Operation {
             return super.intParamName(i);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
-        /* renamed from: objectParamName-PtL-UHM */
+        @Override
         public String mo4555objectParamNamePtLUHM(int i) {
             return ObjectParameter.m4583equalsimpl0(i, ObjectParameter.m4581constructorimpl(0)) ? "value" : super.mo4555objectParamNamePtLUHM(i);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
+        @Override
         protected void execute(OperationArgContainer operationArgContainer, Applier<?> applier, SlotWriter slotWriter, RememberManager rememberManager, OperationErrorContext operationErrorContext) {
             Object mo4601getObjectPtLUHM = operationArgContainer.mo4601getObjectPtLUHM(ObjectParameter.m4581constructorimpl(0));
             int i = operationArgContainer.getInt(0);
@@ -521,9 +470,7 @@ public abstract class Operation {
         }
     }
 
-    /* compiled from: Operation.kt */
     @Metadata(d1 = {"\u0000X\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bÇ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0014\u0010\u000f\u001a\u00020\u00102\n\u0010\u0011\u001a\u00060\rj\u0002`\u0012H\u0016J\u001b\u0010\u0013\u001a\u00020\u00102\n\u0010\u0011\u001a\u0006\u0012\u0002\b\u00030\u0005H\u0016¢\u0006\u0004\b\u0014\u0010\u0015J2\u0010\u0016\u001a\u00020\u0017*\u00020\u00182\n\u0010\u0019\u001a\u0006\u0012\u0002\b\u00030\u001a2\u0006\u0010\u001b\u001a\u00020\u001c2\u0006\u0010\u001d\u001a\u00020\u001e2\b\u0010\u001f\u001a\u0004\u0018\u00010 H\u0014R\u001a\u0010\u0004\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00060\u00058Æ\u0002¢\u0006\u0006\u001a\u0004\b\u0007\u0010\bR\u0018\u0010\t\u001a\b\u0012\u0004\u0012\u00020\n0\u00058Æ\u0002¢\u0006\u0006\u001a\u0004\b\u000b\u0010\bR\u0012\u0010\f\u001a\u00020\r8Æ\u0002¢\u0006\u0006\u001a\u0004\b\u000e\u0010\b¨\u0006!"}, d2 = {"Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$UpdateAnchoredValue;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation;", "<init>", "()V", "Value", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$ObjectParameter;", "", "getValue-w8_IdGo", "()I", "Anchor", "Landroidx/compose/runtime/composer/gapbuffer/GapAnchor;", "getAnchor-w8_IdGo", "GroupSlotIndex", "", "getGroupSlotIndex", "intParamName", "", "parameter", "Landroidx/compose/runtime/composer/gapbuffer/changelist/IntParameter;", "objectParamName", "objectParamName-PtL-UHM", "(I)Ljava/lang/String;", "execute", "", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationArgContainer;", "applier", "Landroidx/compose/runtime/Applier;", "slots", "Landroidx/compose/runtime/composer/gapbuffer/SlotWriter;", "rememberManager", "Landroidx/compose/runtime/composer/RememberManager;", "errorContext", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationErrorContext;", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public static final class UpdateAnchoredValue extends Operation {
         public static final int $stable = 0;
         public static final UpdateAnchoredValue INSTANCE = new UpdateAnchoredValue();
@@ -536,17 +483,15 @@ public abstract class Operation {
             super(1, 2, null);
         }
 
-        /* renamed from: getValue-w8_IdGo  reason: not valid java name */
         public final int m4596getValuew8_IdGo() {
             return ObjectParameter.m4581constructorimpl(0);
         }
 
-        /* renamed from: getAnchor-w8_IdGo  reason: not valid java name */
         public final int m4595getAnchorw8_IdGo() {
             return ObjectParameter.m4581constructorimpl(1);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
+        @Override
         public String intParamName(int i) {
             if (i == 0) {
                 return "groupSlotIndex";
@@ -554,13 +499,12 @@ public abstract class Operation {
             return super.intParamName(i);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
-        /* renamed from: objectParamName-PtL-UHM */
+        @Override
         public String mo4555objectParamNamePtLUHM(int i) {
             return ObjectParameter.m4583equalsimpl0(i, ObjectParameter.m4581constructorimpl(0)) ? "value" : ObjectParameter.m4583equalsimpl0(i, ObjectParameter.m4581constructorimpl(1)) ? "anchor" : super.mo4555objectParamNamePtLUHM(i);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
+        @Override
         protected void execute(OperationArgContainer operationArgContainer, Applier<?> applier, SlotWriter slotWriter, RememberManager rememberManager, OperationErrorContext operationErrorContext) {
             Object mo4601getObjectPtLUHM = operationArgContainer.mo4601getObjectPtLUHM(ObjectParameter.m4581constructorimpl(0));
             GapAnchor gapAnchor = (GapAnchor) operationArgContainer.mo4601getObjectPtLUHM(ObjectParameter.m4581constructorimpl(1));
@@ -577,9 +521,7 @@ public abstract class Operation {
         }
     }
 
-    /* compiled from: Operation.kt */
     @Metadata(d1 = {"\u0000B\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bÇ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u001b\u0010\t\u001a\u00020\n2\n\u0010\u000b\u001a\u0006\u0012\u0002\b\u00030\u0005H\u0016¢\u0006\u0004\b\f\u0010\rJ2\u0010\u000e\u001a\u00020\u000f*\u00020\u00102\n\u0010\u0011\u001a\u0006\u0012\u0002\b\u00030\u00122\u0006\u0010\u0013\u001a\u00020\u00142\u0006\u0010\u0015\u001a\u00020\u00162\b\u0010\u0017\u001a\u0004\u0018\u00010\u0018H\u0014R\u001a\u0010\u0004\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00060\u00058Æ\u0002¢\u0006\u0006\u001a\u0004\b\u0007\u0010\b¨\u0006\u0019"}, d2 = {"Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$UpdateAuxData;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation;", "<init>", "()V", "Data", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$ObjectParameter;", "", "getData-w8_IdGo", "()I", "objectParamName", "", "parameter", "objectParamName-PtL-UHM", "(I)Ljava/lang/String;", "execute", "", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationArgContainer;", "applier", "Landroidx/compose/runtime/Applier;", "slots", "Landroidx/compose/runtime/composer/gapbuffer/SlotWriter;", "rememberManager", "Landroidx/compose/runtime/composer/RememberManager;", "errorContext", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationErrorContext;", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public static final class UpdateAuxData extends Operation {
         public static final int $stable = 0;
         public static final UpdateAuxData INSTANCE = new UpdateAuxData();
@@ -588,26 +530,22 @@ public abstract class Operation {
             super(0, 1, 1, null);
         }
 
-        /* renamed from: getData-w8_IdGo  reason: not valid java name */
         public final int m4597getDataw8_IdGo() {
             return ObjectParameter.m4581constructorimpl(0);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
-        /* renamed from: objectParamName-PtL-UHM */
+        @Override
         public String mo4555objectParamNamePtLUHM(int i) {
             return ObjectParameter.m4583equalsimpl0(i, ObjectParameter.m4581constructorimpl(0)) ? "data" : super.mo4555objectParamNamePtLUHM(i);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
+        @Override
         protected void execute(OperationArgContainer operationArgContainer, Applier<?> applier, SlotWriter slotWriter, RememberManager rememberManager, OperationErrorContext operationErrorContext) {
             slotWriter.updateAux(operationArgContainer.mo4601getObjectPtLUHM(ObjectParameter.m4581constructorimpl(0)));
         }
     }
 
-    /* compiled from: Operation.kt */
     @Metadata(d1 = {"\u0000.\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bÇ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J2\u0010\u0004\u001a\u00020\u0005*\u00020\u00062\n\u0010\u0007\u001a\u0006\u0012\u0002\b\u00030\b2\u0006\u0010\t\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\f2\b\u0010\r\u001a\u0004\u0018\u00010\u000eH\u0014¨\u0006\u000f"}, d2 = {"Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$EnsureRootGroupStarted;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation;", "<init>", "()V", "execute", "", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationArgContainer;", "applier", "Landroidx/compose/runtime/Applier;", "slots", "Landroidx/compose/runtime/composer/gapbuffer/SlotWriter;", "rememberManager", "Landroidx/compose/runtime/composer/RememberManager;", "errorContext", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationErrorContext;", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public static final class EnsureRootGroupStarted extends Operation {
         public static final int $stable = 0;
         public static final EnsureRootGroupStarted INSTANCE = new EnsureRootGroupStarted();
@@ -616,15 +554,13 @@ public abstract class Operation {
             super(0, 0, 3, null);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
+        @Override
         protected void execute(OperationArgContainer operationArgContainer, Applier<?> applier, SlotWriter slotWriter, RememberManager rememberManager, OperationErrorContext operationErrorContext) {
             slotWriter.ensureStarted(0);
         }
     }
 
-    /* compiled from: Operation.kt */
     @Metadata(d1 = {"\u0000B\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bÇ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u001b\u0010\t\u001a\u00020\n2\n\u0010\u000b\u001a\u0006\u0012\u0002\b\u00030\u0005H\u0016¢\u0006\u0004\b\f\u0010\rJ2\u0010\u000e\u001a\u00020\u000f*\u00020\u00102\n\u0010\u0011\u001a\u0006\u0012\u0002\b\u00030\u00122\u0006\u0010\u0013\u001a\u00020\u00142\u0006\u0010\u0015\u001a\u00020\u00162\b\u0010\u0017\u001a\u0004\u0018\u00010\u0018H\u0014R\u0018\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u00058Æ\u0002¢\u0006\u0006\u001a\u0004\b\u0007\u0010\b¨\u0006\u0019"}, d2 = {"Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$EnsureGroupStarted;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation;", "<init>", "()V", "Anchor", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$ObjectParameter;", "Landroidx/compose/runtime/composer/gapbuffer/GapAnchor;", "getAnchor-w8_IdGo", "()I", "objectParamName", "", "parameter", "objectParamName-PtL-UHM", "(I)Ljava/lang/String;", "execute", "", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationArgContainer;", "applier", "Landroidx/compose/runtime/Applier;", "slots", "Landroidx/compose/runtime/composer/gapbuffer/SlotWriter;", "rememberManager", "Landroidx/compose/runtime/composer/RememberManager;", "errorContext", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationErrorContext;", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public static final class EnsureGroupStarted extends Operation {
         public static final int $stable = 0;
         public static final EnsureGroupStarted INSTANCE = new EnsureGroupStarted();
@@ -633,26 +569,22 @@ public abstract class Operation {
             super(0, 1, 1, null);
         }
 
-        /* renamed from: getAnchor-w8_IdGo  reason: not valid java name */
         public final int m4572getAnchorw8_IdGo() {
             return ObjectParameter.m4581constructorimpl(0);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
-        /* renamed from: objectParamName-PtL-UHM */
+        @Override
         public String mo4555objectParamNamePtLUHM(int i) {
             return ObjectParameter.m4583equalsimpl0(i, ObjectParameter.m4581constructorimpl(0)) ? "anchor" : super.mo4555objectParamNamePtLUHM(i);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
+        @Override
         protected void execute(OperationArgContainer operationArgContainer, Applier<?> applier, SlotWriter slotWriter, RememberManager rememberManager, OperationErrorContext operationErrorContext) {
             slotWriter.ensureStarted((GapAnchor) operationArgContainer.mo4601getObjectPtLUHM(ObjectParameter.m4581constructorimpl(0)));
         }
     }
 
-    /* compiled from: Operation.kt */
     @Metadata(d1 = {"\u0000.\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bÇ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J2\u0010\u0004\u001a\u00020\u0005*\u00020\u00062\n\u0010\u0007\u001a\u0006\u0012\u0002\b\u00030\b2\u0006\u0010\t\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\f2\b\u0010\r\u001a\u0004\u0018\u00010\u000eH\u0014¨\u0006\u000f"}, d2 = {"Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$RemoveCurrentGroup;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation;", "<init>", "()V", "execute", "", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationArgContainer;", "applier", "Landroidx/compose/runtime/Applier;", "slots", "Landroidx/compose/runtime/composer/gapbuffer/SlotWriter;", "rememberManager", "Landroidx/compose/runtime/composer/RememberManager;", "errorContext", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationErrorContext;", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public static final class RemoveCurrentGroup extends Operation {
         public static final int $stable = 0;
         public static final RemoveCurrentGroup INSTANCE = new RemoveCurrentGroup();
@@ -661,15 +593,13 @@ public abstract class Operation {
             super(0, 0, 3, null);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
+        @Override
         protected void execute(OperationArgContainer operationArgContainer, Applier<?> applier, SlotWriter slotWriter, RememberManager rememberManager, OperationErrorContext operationErrorContext) {
             ComposerKt.removeCurrentGroup(slotWriter, rememberManager);
         }
     }
 
-    /* compiled from: Operation.kt */
     @Metadata(d1 = {"\u0000B\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bÇ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0014\u0010\b\u001a\u00020\t2\n\u0010\n\u001a\u00060\u0005j\u0002`\u000bH\u0016J2\u0010\f\u001a\u00020\r*\u00020\u000e2\n\u0010\u000f\u001a\u0006\u0012\u0002\b\u00030\u00102\u0006\u0010\u0011\u001a\u00020\u00122\u0006\u0010\u0013\u001a\u00020\u00142\b\u0010\u0015\u001a\u0004\u0018\u00010\u0016H\u0014R\u0012\u0010\u0004\u001a\u00020\u00058Æ\u0002¢\u0006\u0006\u001a\u0004\b\u0006\u0010\u0007¨\u0006\u0017"}, d2 = {"Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$MoveCurrentGroup;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation;", "<init>", "()V", "Offset", "", "getOffset", "()I", "intParamName", "", "parameter", "Landroidx/compose/runtime/composer/gapbuffer/changelist/IntParameter;", "execute", "", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationArgContainer;", "applier", "Landroidx/compose/runtime/Applier;", "slots", "Landroidx/compose/runtime/composer/gapbuffer/SlotWriter;", "rememberManager", "Landroidx/compose/runtime/composer/RememberManager;", "errorContext", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationErrorContext;", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public static final class MoveCurrentGroup extends Operation {
         public static final int $stable = 0;
         public static final MoveCurrentGroup INSTANCE = new MoveCurrentGroup();
@@ -682,7 +612,7 @@ public abstract class Operation {
             super(1, 0, 2, null);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
+        @Override
         public String intParamName(int i) {
             if (i == 0) {
                 return TypedValues.CycleType.S_WAVE_OFFSET;
@@ -690,15 +620,13 @@ public abstract class Operation {
             return super.intParamName(i);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
+        @Override
         protected void execute(OperationArgContainer operationArgContainer, Applier<?> applier, SlotWriter slotWriter, RememberManager rememberManager, OperationErrorContext operationErrorContext) {
             slotWriter.moveGroup(operationArgContainer.getInt(0));
         }
     }
 
-    /* compiled from: Operation.kt */
     @Metadata(d1 = {"\u0000.\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bÇ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J2\u0010\u0004\u001a\u00020\u0005*\u00020\u00062\n\u0010\u0007\u001a\u0006\u0012\u0002\b\u00030\b2\u0006\u0010\t\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\f2\b\u0010\r\u001a\u0004\u0018\u00010\u000eH\u0014¨\u0006\u000f"}, d2 = {"Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$EndCurrentGroup;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation;", "<init>", "()V", "execute", "", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationArgContainer;", "applier", "Landroidx/compose/runtime/Applier;", "slots", "Landroidx/compose/runtime/composer/gapbuffer/SlotWriter;", "rememberManager", "Landroidx/compose/runtime/composer/RememberManager;", "errorContext", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationErrorContext;", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public static final class EndCurrentGroup extends Operation {
         public static final int $stable = 0;
         public static final EndCurrentGroup INSTANCE = new EndCurrentGroup();
@@ -707,15 +635,13 @@ public abstract class Operation {
             super(0, 0, 3, null);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
+        @Override
         protected void execute(OperationArgContainer operationArgContainer, Applier<?> applier, SlotWriter slotWriter, RememberManager rememberManager, OperationErrorContext operationErrorContext) {
             slotWriter.endGroup();
         }
     }
 
-    /* compiled from: Operation.kt */
     @Metadata(d1 = {"\u0000.\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bÇ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J2\u0010\u0004\u001a\u00020\u0005*\u00020\u00062\n\u0010\u0007\u001a\u0006\u0012\u0002\b\u00030\b2\u0006\u0010\t\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\f2\b\u0010\r\u001a\u0004\u0018\u00010\u000eH\u0014¨\u0006\u000f"}, d2 = {"Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$SkipToEndOfCurrentGroup;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation;", "<init>", "()V", "execute", "", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationArgContainer;", "applier", "Landroidx/compose/runtime/Applier;", "slots", "Landroidx/compose/runtime/composer/gapbuffer/SlotWriter;", "rememberManager", "Landroidx/compose/runtime/composer/RememberManager;", "errorContext", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationErrorContext;", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public static final class SkipToEndOfCurrentGroup extends Operation {
         public static final int $stable = 0;
         public static final SkipToEndOfCurrentGroup INSTANCE = new SkipToEndOfCurrentGroup();
@@ -724,15 +650,13 @@ public abstract class Operation {
             super(0, 0, 3, null);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
+        @Override
         protected void execute(OperationArgContainer operationArgContainer, Applier<?> applier, SlotWriter slotWriter, RememberManager rememberManager, OperationErrorContext operationErrorContext) {
             slotWriter.skipToGroupEnd();
         }
     }
 
-    /* compiled from: Operation.kt */
     @Metadata(d1 = {"\u0000F\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\b\u0005\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bÇ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u001b\u0010\r\u001a\u00020\u000e2\n\u0010\u000f\u001a\u0006\u0012\u0002\b\u00030\u0005H\u0016¢\u0006\u0004\b\u0010\u0010\u0011J2\u0010\u0012\u001a\u00020\b*\u00020\u00132\n\u0010\u0014\u001a\u0006\u0012\u0002\b\u00030\u00152\u0006\u0010\u0016\u001a\u00020\u00172\u0006\u0010\u0018\u001a\u00020\u00192\b\u0010\u001a\u001a\u0004\u0018\u00010\u001bH\u0014R$\u0010\u0004\u001a\u0014\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u00020\u0007\u0012\u0004\u0012\u00020\b0\u00060\u00058Æ\u0002¢\u0006\u0006\u001a\u0004\b\t\u0010\nR\u0018\u0010\u000b\u001a\b\u0012\u0004\u0012\u00020\u00070\u00058Æ\u0002¢\u0006\u0006\u001a\u0004\b\f\u0010\n¨\u0006\u001c"}, d2 = {"Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$EndCompositionScope;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation;", "<init>", "()V", "Action", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$ObjectParameter;", "Lkotlin/Function1;", "Landroidx/compose/runtime/Composition;", "", "getAction-w8_IdGo", "()I", "Composition", "getComposition-w8_IdGo", "objectParamName", "", "parameter", "objectParamName-PtL-UHM", "(I)Ljava/lang/String;", "execute", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationArgContainer;", "applier", "Landroidx/compose/runtime/Applier;", "slots", "Landroidx/compose/runtime/composer/gapbuffer/SlotWriter;", "rememberManager", "Landroidx/compose/runtime/composer/RememberManager;", "errorContext", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationErrorContext;", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public static final class EndCompositionScope extends Operation {
         public static final int $stable = 0;
         public static final EndCompositionScope INSTANCE = new EndCompositionScope();
@@ -741,31 +665,26 @@ public abstract class Operation {
             super(0, 2, 1, null);
         }
 
-        /* renamed from: getAction-w8_IdGo  reason: not valid java name */
         public final int m4569getActionw8_IdGo() {
             return ObjectParameter.m4581constructorimpl(0);
         }
 
-        /* renamed from: getComposition-w8_IdGo  reason: not valid java name */
         public final int m4570getCompositionw8_IdGo() {
             return ObjectParameter.m4581constructorimpl(1);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
-        /* renamed from: objectParamName-PtL-UHM */
+        @Override
         public String mo4555objectParamNamePtLUHM(int i) {
             return ObjectParameter.m4583equalsimpl0(i, ObjectParameter.m4581constructorimpl(0)) ? "anchor" : ObjectParameter.m4583equalsimpl0(i, ObjectParameter.m4581constructorimpl(1)) ? "composition" : super.mo4555objectParamNamePtLUHM(i);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
+        @Override
         protected void execute(OperationArgContainer operationArgContainer, Applier<?> applier, SlotWriter slotWriter, RememberManager rememberManager, OperationErrorContext operationErrorContext) {
             ((Function1) operationArgContainer.mo4601getObjectPtLUHM(ObjectParameter.m4581constructorimpl(0))).invoke((Composition) operationArgContainer.mo4601getObjectPtLUHM(ObjectParameter.m4581constructorimpl(1)));
         }
     }
 
-    /* compiled from: Operation.kt */
     @Metadata(d1 = {"\u0000.\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bÇ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J2\u0010\u0004\u001a\u00020\u0005*\u00020\u00062\n\u0010\u0007\u001a\u0006\u0012\u0002\b\u00030\b2\u0006\u0010\t\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\f2\b\u0010\r\u001a\u0004\u0018\u00010\u000eH\u0014¨\u0006\u000f"}, d2 = {"Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$UseCurrentNode;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation;", "<init>", "()V", "execute", "", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationArgContainer;", "applier", "Landroidx/compose/runtime/Applier;", "slots", "Landroidx/compose/runtime/composer/gapbuffer/SlotWriter;", "rememberManager", "Landroidx/compose/runtime/composer/RememberManager;", "errorContext", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationErrorContext;", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public static final class UseCurrentNode extends Operation {
         public static final int $stable = 0;
         public static final UseCurrentNode INSTANCE = new UseCurrentNode();
@@ -774,15 +693,13 @@ public abstract class Operation {
             super(0, 0, 3, null);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
+        @Override
         protected void execute(OperationArgContainer operationArgContainer, Applier<?> applier, SlotWriter slotWriter, RememberManager rememberManager, OperationErrorContext operationErrorContext) {
             applier.reuse();
         }
     }
 
-    /* compiled from: Operation.kt */
     @Metadata(d1 = {"\u0000N\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bÇ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u001b\u0010\u000e\u001a\u00020\u000f2\n\u0010\u0010\u001a\u0006\u0012\u0002\b\u00030\u0005H\u0016¢\u0006\u0004\b\u0011\u0010\u0012J2\u0010\u0013\u001a\u00020\u000b*\u00020\u00142\n\u0010\u0015\u001a\u0006\u0012\u0002\b\u00030\u00162\u0006\u0010\u0017\u001a\u00020\u00182\u0006\u0010\u0019\u001a\u00020\u001a2\b\u0010\u001b\u001a\u0004\u0018\u00010\u001cH\u0014R\u001a\u0010\u0004\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00060\u00058Æ\u0002¢\u0006\u0006\u001a\u0004\b\u0007\u0010\bR3\u0010\t\u001a#\u0012\u001f\u0012\u001d\u0012\u0006\u0012\u0004\u0018\u00010\u0006\u0012\u0006\u0012\u0004\u0018\u00010\u0006\u0012\u0004\u0012\u00020\u000b0\n¢\u0006\u0002\b\f0\u00058Æ\u0002¢\u0006\u0006\u001a\u0004\b\r\u0010\b¨\u0006\u001d"}, d2 = {"Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$UpdateNode;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation;", "<init>", "()V", "Value", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$ObjectParameter;", "", "getValue-w8_IdGo", "()I", "Block", "Lkotlin/Function2;", "", "Lkotlin/ExtensionFunctionType;", "getBlock-w8_IdGo", "objectParamName", "", "parameter", "objectParamName-PtL-UHM", "(I)Ljava/lang/String;", "execute", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationArgContainer;", "applier", "Landroidx/compose/runtime/Applier;", "slots", "Landroidx/compose/runtime/composer/gapbuffer/SlotWriter;", "rememberManager", "Landroidx/compose/runtime/composer/RememberManager;", "errorContext", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationErrorContext;", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public static final class UpdateNode extends Operation {
         public static final int $stable = 0;
         public static final UpdateNode INSTANCE = new UpdateNode();
@@ -791,31 +708,26 @@ public abstract class Operation {
             super(0, 2, 1, null);
         }
 
-        /* renamed from: getValue-w8_IdGo  reason: not valid java name */
         public final int m4599getValuew8_IdGo() {
             return ObjectParameter.m4581constructorimpl(0);
         }
 
-        /* renamed from: getBlock-w8_IdGo  reason: not valid java name */
         public final int m4598getBlockw8_IdGo() {
             return ObjectParameter.m4581constructorimpl(1);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
-        /* renamed from: objectParamName-PtL-UHM */
+        @Override
         public String mo4555objectParamNamePtLUHM(int i) {
             return ObjectParameter.m4583equalsimpl0(i, ObjectParameter.m4581constructorimpl(0)) ? "value" : ObjectParameter.m4583equalsimpl0(i, ObjectParameter.m4581constructorimpl(1)) ? "block" : super.mo4555objectParamNamePtLUHM(i);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
+        @Override
         protected void execute(OperationArgContainer operationArgContainer, Applier<?> applier, SlotWriter slotWriter, RememberManager rememberManager, OperationErrorContext operationErrorContext) {
             applier.apply((Function2) operationArgContainer.mo4601getObjectPtLUHM(ObjectParameter.m4581constructorimpl(1)), operationArgContainer.mo4601getObjectPtLUHM(ObjectParameter.m4581constructorimpl(0)));
         }
     }
 
-    /* compiled from: Operation.kt */
     @Metadata(d1 = {"\u0000B\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0005\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bÇ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0014\u0010\n\u001a\u00020\u000b2\n\u0010\f\u001a\u00060\u0005j\u0002`\rH\u0016J2\u0010\u000e\u001a\u00020\u000f*\u00020\u00102\n\u0010\u0011\u001a\u0006\u0012\u0002\b\u00030\u00122\u0006\u0010\u0013\u001a\u00020\u00142\u0006\u0010\u0015\u001a\u00020\u00162\b\u0010\u0017\u001a\u0004\u0018\u00010\u0018H\u0014R\u0012\u0010\u0004\u001a\u00020\u00058Æ\u0002¢\u0006\u0006\u001a\u0004\b\u0006\u0010\u0007R\u0012\u0010\b\u001a\u00020\u00058Æ\u0002¢\u0006\u0006\u001a\u0004\b\t\u0010\u0007¨\u0006\u0019"}, d2 = {"Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$RemoveNode;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation;", "<init>", "()V", "RemoveIndex", "", "getRemoveIndex", "()I", "Count", "getCount", "intParamName", "", "parameter", "Landroidx/compose/runtime/composer/gapbuffer/changelist/IntParameter;", "execute", "", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationArgContainer;", "applier", "Landroidx/compose/runtime/Applier;", "slots", "Landroidx/compose/runtime/composer/gapbuffer/SlotWriter;", "rememberManager", "Landroidx/compose/runtime/composer/RememberManager;", "errorContext", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationErrorContext;", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public static final class RemoveNode extends Operation {
         public static final int $stable = 0;
         public static final RemoveNode INSTANCE = new RemoveNode();
@@ -832,7 +744,7 @@ public abstract class Operation {
             super(2, 0, 2, null);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
+        @Override
         public String intParamName(int i) {
             if (i == 0) {
                 return "removeIndex";
@@ -843,15 +755,13 @@ public abstract class Operation {
             return super.intParamName(i);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
+        @Override
         protected void execute(OperationArgContainer operationArgContainer, Applier<?> applier, SlotWriter slotWriter, RememberManager rememberManager, OperationErrorContext operationErrorContext) {
             applier.remove(operationArgContainer.getInt(0), operationArgContainer.getInt(1));
         }
     }
 
-    /* compiled from: Operation.kt */
     @Metadata(d1 = {"\u0000B\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0007\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bÇ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0014\u0010\f\u001a\u00020\r2\n\u0010\u000e\u001a\u00060\u0005j\u0002`\u000fH\u0016J2\u0010\u0010\u001a\u00020\u0011*\u00020\u00122\n\u0010\u0013\u001a\u0006\u0012\u0002\b\u00030\u00142\u0006\u0010\u0015\u001a\u00020\u00162\u0006\u0010\u0017\u001a\u00020\u00182\b\u0010\u0019\u001a\u0004\u0018\u00010\u001aH\u0014R\u0012\u0010\u0004\u001a\u00020\u00058Æ\u0002¢\u0006\u0006\u001a\u0004\b\u0006\u0010\u0007R\u0012\u0010\b\u001a\u00020\u00058Æ\u0002¢\u0006\u0006\u001a\u0004\b\t\u0010\u0007R\u0012\u0010\n\u001a\u00020\u00058Æ\u0002¢\u0006\u0006\u001a\u0004\b\u000b\u0010\u0007¨\u0006\u001b"}, d2 = {"Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$MoveNode;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation;", "<init>", "()V", HttpHeaders.FROM, "", "getFrom", "()I", "To", "getTo", "Count", "getCount", "intParamName", "", "parameter", "Landroidx/compose/runtime/composer/gapbuffer/changelist/IntParameter;", "execute", "", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationArgContainer;", "applier", "Landroidx/compose/runtime/Applier;", "slots", "Landroidx/compose/runtime/composer/gapbuffer/SlotWriter;", "rememberManager", "Landroidx/compose/runtime/composer/RememberManager;", "errorContext", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationErrorContext;", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public static final class MoveNode extends Operation {
         public static final int $stable = 0;
         public static final MoveNode INSTANCE = new MoveNode();
@@ -872,7 +782,7 @@ public abstract class Operation {
             super(3, 0, 2, null);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
+        @Override
         public String intParamName(int i) {
             if (i == 0) {
                 return "from";
@@ -886,15 +796,13 @@ public abstract class Operation {
             return super.intParamName(i);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
+        @Override
         protected void execute(OperationArgContainer operationArgContainer, Applier<?> applier, SlotWriter slotWriter, RememberManager rememberManager, OperationErrorContext operationErrorContext) {
             applier.move(operationArgContainer.getInt(0), operationArgContainer.getInt(1), operationArgContainer.getInt(2));
         }
     }
 
-    /* compiled from: Operation.kt */
     @Metadata(d1 = {"\u0000J\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bÇ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u001b\u0010\f\u001a\u00020\r2\n\u0010\u000e\u001a\u0006\u0012\u0002\b\u00030\u0005H\u0016¢\u0006\u0004\b\u000f\u0010\u0010J2\u0010\u0011\u001a\u00020\u0012*\u00020\u00132\n\u0010\u0014\u001a\u0006\u0012\u0002\b\u00030\u00152\u0006\u0010\u0016\u001a\u00020\u00172\u0006\u0010\u0018\u001a\u00020\u00192\b\u0010\u001a\u001a\u0004\u0018\u00010\u001bH\u0014R\u0018\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u00058Æ\u0002¢\u0006\u0006\u001a\u0004\b\u0007\u0010\bR\u0018\u0010\t\u001a\b\u0012\u0004\u0012\u00020\n0\u00058Æ\u0002¢\u0006\u0006\u001a\u0004\b\u000b\u0010\b¨\u0006\u001c"}, d2 = {"Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$InsertSlots;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation;", "<init>", "()V", "Anchor", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$ObjectParameter;", "Landroidx/compose/runtime/composer/gapbuffer/GapAnchor;", "getAnchor-w8_IdGo", "()I", "FromSlotTable", "Landroidx/compose/runtime/composer/gapbuffer/SlotTable;", "getFromSlotTable-w8_IdGo", "objectParamName", "", "parameter", "objectParamName-PtL-UHM", "(I)Ljava/lang/String;", "execute", "", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationArgContainer;", "applier", "Landroidx/compose/runtime/Applier;", "slots", "Landroidx/compose/runtime/composer/gapbuffer/SlotWriter;", "rememberManager", "Landroidx/compose/runtime/composer/RememberManager;", "errorContext", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationErrorContext;", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public static final class InsertSlots extends Operation {
         public static final int $stable = 0;
         public static final InsertSlots INSTANCE = new InsertSlots();
@@ -903,23 +811,20 @@ public abstract class Operation {
             super(0, 2, 1, null);
         }
 
-        /* renamed from: getAnchor-w8_IdGo  reason: not valid java name */
         public final int m4575getAnchorw8_IdGo() {
             return ObjectParameter.m4581constructorimpl(0);
         }
 
-        /* renamed from: getFromSlotTable-w8_IdGo  reason: not valid java name */
         public final int m4576getFromSlotTablew8_IdGo() {
             return ObjectParameter.m4581constructorimpl(1);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
-        /* renamed from: objectParamName-PtL-UHM */
+        @Override
         public String mo4555objectParamNamePtLUHM(int i) {
             return ObjectParameter.m4583equalsimpl0(i, ObjectParameter.m4581constructorimpl(0)) ? "anchor" : ObjectParameter.m4583equalsimpl0(i, ObjectParameter.m4581constructorimpl(1)) ? "from" : super.mo4555objectParamNamePtLUHM(i);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
+        @Override
         protected void execute(OperationArgContainer operationArgContainer, Applier<?> applier, SlotWriter slotWriter, RememberManager rememberManager, OperationErrorContext operationErrorContext) {
             SlotTable slotTable = (SlotTable) operationArgContainer.mo4601getObjectPtLUHM(ObjectParameter.m4581constructorimpl(1));
             slotWriter.beginInsert();
@@ -928,9 +833,7 @@ public abstract class Operation {
         }
     }
 
-    /* compiled from: Operation.kt */
     @Metadata(d1 = {"\u0000R\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bÇ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u001b\u0010\u000f\u001a\u00020\u00102\n\u0010\u0011\u001a\u0006\u0012\u0002\b\u00030\u0005H\u0016¢\u0006\u0004\b\u0012\u0010\u0013J2\u0010\u0014\u001a\u00020\u0015*\u00020\u00162\n\u0010\u0017\u001a\u0006\u0012\u0002\b\u00030\u00182\u0006\u0010\u0019\u001a\u00020\u001a2\u0006\u0010\u001b\u001a\u00020\u001c2\b\u0010\u001d\u001a\u0004\u0018\u00010\u001eH\u0014R\u0018\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u00058Æ\u0002¢\u0006\u0006\u001a\u0004\b\u0007\u0010\bR\u0018\u0010\t\u001a\b\u0012\u0004\u0012\u00020\n0\u00058Æ\u0002¢\u0006\u0006\u001a\u0004\b\u000b\u0010\bR\u0018\u0010\f\u001a\b\u0012\u0004\u0012\u00020\r0\u00058Æ\u0002¢\u0006\u0006\u001a\u0004\b\u000e\u0010\b¨\u0006\u001f"}, d2 = {"Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$InsertSlotsWithFixups;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation;", "<init>", "()V", "Anchor", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$ObjectParameter;", "Landroidx/compose/runtime/composer/gapbuffer/GapAnchor;", "getAnchor-w8_IdGo", "()I", "FromSlotTable", "Landroidx/compose/runtime/composer/gapbuffer/SlotTable;", "getFromSlotTable-w8_IdGo", "Fixups", "Landroidx/compose/runtime/composer/gapbuffer/changelist/FixupList;", "getFixups-w8_IdGo", "objectParamName", "", "parameter", "objectParamName-PtL-UHM", "(I)Ljava/lang/String;", "execute", "", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationArgContainer;", "applier", "Landroidx/compose/runtime/Applier;", "slots", "Landroidx/compose/runtime/composer/gapbuffer/SlotWriter;", "rememberManager", "Landroidx/compose/runtime/composer/RememberManager;", "errorContext", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationErrorContext;", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public static final class InsertSlotsWithFixups extends Operation {
         public static final int $stable = 0;
         public static final InsertSlotsWithFixups INSTANCE = new InsertSlotsWithFixups();
@@ -939,28 +842,24 @@ public abstract class Operation {
             super(0, 3, 1, null);
         }
 
-        /* renamed from: getAnchor-w8_IdGo  reason: not valid java name */
         public final int m4577getAnchorw8_IdGo() {
             return ObjectParameter.m4581constructorimpl(0);
         }
 
-        /* renamed from: getFromSlotTable-w8_IdGo  reason: not valid java name */
         public final int m4579getFromSlotTablew8_IdGo() {
             return ObjectParameter.m4581constructorimpl(1);
         }
 
-        /* renamed from: getFixups-w8_IdGo  reason: not valid java name */
         public final int m4578getFixupsw8_IdGo() {
             return ObjectParameter.m4581constructorimpl(2);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
-        /* renamed from: objectParamName-PtL-UHM */
+        @Override
         public String mo4555objectParamNamePtLUHM(int i) {
             return ObjectParameter.m4583equalsimpl0(i, ObjectParameter.m4581constructorimpl(0)) ? "anchor" : ObjectParameter.m4583equalsimpl0(i, ObjectParameter.m4581constructorimpl(1)) ? "from" : ObjectParameter.m4583equalsimpl0(i, ObjectParameter.m4581constructorimpl(2)) ? "fixups" : super.mo4555objectParamNamePtLUHM(i);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
+        @Override
         protected void execute(OperationArgContainer operationArgContainer, Applier<?> applier, SlotWriter slotWriter, RememberManager rememberManager, OperationErrorContext operationErrorContext) {
             OperationErrorContext access$withCurrentStackTrace;
             SlotTable slotTable = (SlotTable) operationArgContainer.mo4601getObjectPtLUHM(ObjectParameter.m4581constructorimpl(1));
@@ -986,9 +885,7 @@ public abstract class Operation {
         }
     }
 
-    /* compiled from: Operation.kt */
     @Metadata(d1 = {"\u0000^\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bÇ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0014\u0010\u0010\u001a\u00020\u00112\n\u0010\u0012\u001a\u00060\u000bj\u0002`\u0013H\u0016J\u001b\u0010\u0014\u001a\u00020\u00112\n\u0010\u0012\u001a\u0006\u0012\u0002\b\u00030\u0005H\u0016¢\u0006\u0004\b\u0015\u0010\u0016J\u0016\u0010\u0017\u001a\u0004\u0018\u00010\u000e*\u00020\u00182\u0006\u0010\u0019\u001a\u00020\u001aH\u0014J2\u0010\u001b\u001a\u00020\u001c*\u00020\u00182\n\u0010\u001d\u001a\u0006\u0012\u0002\b\u00030\u001e2\u0006\u0010\u0019\u001a\u00020\u001a2\u0006\u0010\u001f\u001a\u00020 2\b\u0010!\u001a\u0004\u0018\u00010\"H\u0014R \u0010\u0004\u001a\u0010\u0012\f\u0012\n\u0012\u0006\u0012\u0004\u0018\u00010\u00070\u00060\u00058Æ\u0002¢\u0006\u0006\u001a\u0004\b\b\u0010\tR\u0012\u0010\n\u001a\u00020\u000b8Æ\u0002¢\u0006\u0006\u001a\u0004\b\f\u0010\tR\u0018\u0010\r\u001a\b\u0012\u0004\u0012\u00020\u000e0\u00058Æ\u0002¢\u0006\u0006\u001a\u0004\b\u000f\u0010\t¨\u0006#"}, d2 = {"Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$InsertNodeFixup;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation;", "<init>", "()V", "Factory", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$ObjectParameter;", "Lkotlin/Function0;", "", "getFactory-w8_IdGo", "()I", "InsertIndex", "", "getInsertIndex", "GroupAnchor", "Landroidx/compose/runtime/composer/gapbuffer/GapAnchor;", "getGroupAnchor-w8_IdGo", "intParamName", "", "parameter", "Landroidx/compose/runtime/composer/gapbuffer/changelist/IntParameter;", "objectParamName", "objectParamName-PtL-UHM", "(I)Ljava/lang/String;", "getGroupAnchor", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationArgContainer;", "slots", "Landroidx/compose/runtime/composer/gapbuffer/SlotWriter;", "execute", "", "applier", "Landroidx/compose/runtime/Applier;", "rememberManager", "Landroidx/compose/runtime/composer/RememberManager;", "errorContext", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationErrorContext;", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public static final class InsertNodeFixup extends Operation {
         public static final int $stable = 0;
         public static final InsertNodeFixup INSTANCE = new InsertNodeFixup();
@@ -1001,17 +898,15 @@ public abstract class Operation {
             super(1, 2, null);
         }
 
-        /* renamed from: getFactory-w8_IdGo  reason: not valid java name */
         public final int m4573getFactoryw8_IdGo() {
             return ObjectParameter.m4581constructorimpl(0);
         }
 
-        /* renamed from: getGroupAnchor-w8_IdGo  reason: not valid java name */
         public final int m4574getGroupAnchorw8_IdGo() {
             return ObjectParameter.m4581constructorimpl(1);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
+        @Override
         public String intParamName(int i) {
             if (i == 0) {
                 return "insertIndex";
@@ -1019,18 +914,17 @@ public abstract class Operation {
             return super.intParamName(i);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
-        /* renamed from: objectParamName-PtL-UHM */
+        @Override
         public String mo4555objectParamNamePtLUHM(int i) {
             return ObjectParameter.m4583equalsimpl0(i, ObjectParameter.m4581constructorimpl(0)) ? "factory" : ObjectParameter.m4583equalsimpl0(i, ObjectParameter.m4581constructorimpl(1)) ? "groupAnchor" : super.mo4555objectParamNamePtLUHM(i);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
+        @Override
         protected GapAnchor getGroupAnchor(OperationArgContainer operationArgContainer, SlotWriter slotWriter) {
             return (GapAnchor) operationArgContainer.mo4601getObjectPtLUHM(ObjectParameter.m4581constructorimpl(1));
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
+        @Override
         protected void execute(OperationArgContainer operationArgContainer, Applier<?> applier, SlotWriter slotWriter, RememberManager rememberManager, OperationErrorContext operationErrorContext) {
             Object invoke = ((Function0) operationArgContainer.mo4601getObjectPtLUHM(ObjectParameter.m4581constructorimpl(0))).invoke();
             int i = operationArgContainer.getInt(0);
@@ -1041,9 +935,7 @@ public abstract class Operation {
         }
     }
 
-    /* compiled from: Operation.kt */
     @Metadata(d1 = {"\u0000R\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bÇ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0014\u0010\f\u001a\u00020\r2\n\u0010\u000e\u001a\u00060\u0005j\u0002`\u000fH\u0016J\u001b\u0010\u0010\u001a\u00020\r2\n\u0010\u000e\u001a\u0006\u0012\u0002\b\u00030\tH\u0016¢\u0006\u0004\b\u0011\u0010\u0012J\u0016\u0010\u0013\u001a\u0004\u0018\u00010\n*\u00020\u00142\u0006\u0010\u0015\u001a\u00020\u0016H\u0014J2\u0010\u0017\u001a\u00020\u0018*\u00020\u00142\n\u0010\u0019\u001a\u0006\u0012\u0002\b\u00030\u001a2\u0006\u0010\u0015\u001a\u00020\u00162\u0006\u0010\u001b\u001a\u00020\u001c2\b\u0010\u001d\u001a\u0004\u0018\u00010\u001eH\u0014R\u0012\u0010\u0004\u001a\u00020\u00058Æ\u0002¢\u0006\u0006\u001a\u0004\b\u0006\u0010\u0007R\u0018\u0010\b\u001a\b\u0012\u0004\u0012\u00020\n0\t8Æ\u0002¢\u0006\u0006\u001a\u0004\b\u000b\u0010\u0007¨\u0006\u001f"}, d2 = {"Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$PostInsertNodeFixup;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation;", "<init>", "()V", "InsertIndex", "", "getInsertIndex", "()I", "GroupAnchor", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$ObjectParameter;", "Landroidx/compose/runtime/composer/gapbuffer/GapAnchor;", "getGroupAnchor-w8_IdGo", "intParamName", "", "parameter", "Landroidx/compose/runtime/composer/gapbuffer/changelist/IntParameter;", "objectParamName", "objectParamName-PtL-UHM", "(I)Ljava/lang/String;", "getGroupAnchor", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationArgContainer;", "slots", "Landroidx/compose/runtime/composer/gapbuffer/SlotWriter;", "execute", "", "applier", "Landroidx/compose/runtime/Applier;", "rememberManager", "Landroidx/compose/runtime/composer/RememberManager;", "errorContext", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationErrorContext;", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public static final class PostInsertNodeFixup extends Operation {
         public static final int $stable = 0;
         public static final PostInsertNodeFixup INSTANCE = new PostInsertNodeFixup();
@@ -1056,12 +948,11 @@ public abstract class Operation {
             super(1, 1, null);
         }
 
-        /* renamed from: getGroupAnchor-w8_IdGo  reason: not valid java name */
         public final int m4587getGroupAnchorw8_IdGo() {
             return ObjectParameter.m4581constructorimpl(0);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
+        @Override
         public String intParamName(int i) {
             if (i == 0) {
                 return "insertIndex";
@@ -1069,18 +960,17 @@ public abstract class Operation {
             return super.intParamName(i);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
-        /* renamed from: objectParamName-PtL-UHM */
+        @Override
         public String mo4555objectParamNamePtLUHM(int i) {
             return ObjectParameter.m4583equalsimpl0(i, ObjectParameter.m4581constructorimpl(0)) ? "groupAnchor" : super.mo4555objectParamNamePtLUHM(i);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
+        @Override
         protected GapAnchor getGroupAnchor(OperationArgContainer operationArgContainer, SlotWriter slotWriter) {
             return (GapAnchor) operationArgContainer.mo4601getObjectPtLUHM(ObjectParameter.m4581constructorimpl(0));
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
+        @Override
         protected void execute(OperationArgContainer operationArgContainer, Applier<?> applier, SlotWriter slotWriter, RememberManager rememberManager, OperationErrorContext operationErrorContext) {
             int i = operationArgContainer.getInt(0);
             applier.up();
@@ -1089,9 +979,7 @@ public abstract class Operation {
         }
     }
 
-    /* compiled from: Operation.kt */
     @Metadata(d1 = {"\u0000.\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bÇ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J2\u0010\u0004\u001a\u00020\u0005*\u00020\u00062\n\u0010\u0007\u001a\u0006\u0012\u0002\b\u00030\b2\u0006\u0010\t\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\f2\b\u0010\r\u001a\u0004\u0018\u00010\u000eH\u0014¨\u0006\u000f"}, d2 = {"Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$DeactivateCurrentGroup;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation;", "<init>", "()V", "execute", "", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationArgContainer;", "applier", "Landroidx/compose/runtime/Applier;", "slots", "Landroidx/compose/runtime/composer/gapbuffer/SlotWriter;", "rememberManager", "Landroidx/compose/runtime/composer/RememberManager;", "errorContext", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationErrorContext;", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public static final class DeactivateCurrentGroup extends Operation {
         public static final int $stable = 0;
         public static final DeactivateCurrentGroup INSTANCE = new DeactivateCurrentGroup();
@@ -1100,15 +988,13 @@ public abstract class Operation {
             super(0, 0, 3, null);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
+        @Override
         protected void execute(OperationArgContainer operationArgContainer, Applier<?> applier, SlotWriter slotWriter, RememberManager rememberManager, OperationErrorContext operationErrorContext) {
             GapComposerKt.deactivateCurrentGroup(slotWriter, rememberManager);
         }
     }
 
-    /* compiled from: Operation.kt */
     @Metadata(d1 = {"\u0000.\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bÇ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J2\u0010\u0004\u001a\u00020\u0005*\u00020\u00062\n\u0010\u0007\u001a\u0006\u0012\u0002\b\u00030\b2\u0006\u0010\t\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\f2\b\u0010\r\u001a\u0004\u0018\u00010\u000eH\u0014¨\u0006\u000f"}, d2 = {"Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$ResetSlots;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation;", "<init>", "()V", "execute", "", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationArgContainer;", "applier", "Landroidx/compose/runtime/Applier;", "slots", "Landroidx/compose/runtime/composer/gapbuffer/SlotWriter;", "rememberManager", "Landroidx/compose/runtime/composer/RememberManager;", "errorContext", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationErrorContext;", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public static final class ResetSlots extends Operation {
         public static final int $stable = 0;
         public static final ResetSlots INSTANCE = new ResetSlots();
@@ -1117,15 +1003,13 @@ public abstract class Operation {
             super(0, 0, 3, null);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
+        @Override
         protected void execute(OperationArgContainer operationArgContainer, Applier<?> applier, SlotWriter slotWriter, RememberManager rememberManager, OperationErrorContext operationErrorContext) {
             slotWriter.reset();
         }
     }
 
-    /* compiled from: Operation.kt */
     @Metadata(d1 = {"\u0000J\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bÇ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u001b\u0010\f\u001a\u00020\r2\n\u0010\u000e\u001a\u0006\u0012\u0002\b\u00030\u0005H\u0016¢\u0006\u0004\b\u000f\u0010\u0010J2\u0010\u0011\u001a\u00020\u0012*\u00020\u00132\n\u0010\u0014\u001a\u0006\u0012\u0002\b\u00030\u00152\u0006\u0010\u0016\u001a\u00020\u00172\u0006\u0010\u0018\u001a\u00020\u00192\b\u0010\u001a\u001a\u0004\u0018\u00010\u001bH\u0014R\u0018\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u00058Æ\u0002¢\u0006\u0006\u001a\u0004\b\u0007\u0010\bR\u0018\u0010\t\u001a\b\u0012\u0004\u0012\u00020\n0\u00058Æ\u0002¢\u0006\u0006\u001a\u0004\b\u000b\u0010\b¨\u0006\u001c"}, d2 = {"Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$DetermineMovableContentNodeIndex;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation;", "<init>", "()V", "EffectiveNodeIndexOut", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$ObjectParameter;", "Landroidx/compose/runtime/internal/IntRef;", "getEffectiveNodeIndexOut-w8_IdGo", "()I", "Anchor", "Landroidx/compose/runtime/composer/gapbuffer/GapAnchor;", "getAnchor-w8_IdGo", "objectParamName", "", "parameter", "objectParamName-PtL-UHM", "(I)Ljava/lang/String;", "execute", "", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationArgContainer;", "applier", "Landroidx/compose/runtime/Applier;", "slots", "Landroidx/compose/runtime/composer/gapbuffer/SlotWriter;", "rememberManager", "Landroidx/compose/runtime/composer/RememberManager;", "errorContext", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationErrorContext;", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public static final class DetermineMovableContentNodeIndex extends Operation {
         public static final int $stable = 0;
         public static final DetermineMovableContentNodeIndex INSTANCE = new DetermineMovableContentNodeIndex();
@@ -1134,32 +1018,27 @@ public abstract class Operation {
             super(0, 2, 1, null);
         }
 
-        /* renamed from: getEffectiveNodeIndexOut-w8_IdGo  reason: not valid java name */
         public final int m4567getEffectiveNodeIndexOutw8_IdGo() {
             return ObjectParameter.m4581constructorimpl(0);
         }
 
-        /* renamed from: getAnchor-w8_IdGo  reason: not valid java name */
         public final int m4566getAnchorw8_IdGo() {
             return ObjectParameter.m4581constructorimpl(1);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
-        /* renamed from: objectParamName-PtL-UHM */
+        @Override
         public String mo4555objectParamNamePtLUHM(int i) {
             return ObjectParameter.m4583equalsimpl0(i, ObjectParameter.m4581constructorimpl(0)) ? "effectiveNodeIndexOut" : ObjectParameter.m4583equalsimpl0(i, ObjectParameter.m4581constructorimpl(1)) ? "anchor" : super.mo4555objectParamNamePtLUHM(i);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
+        @Override
         protected void execute(OperationArgContainer operationArgContainer, Applier<?> applier, SlotWriter slotWriter, RememberManager rememberManager, OperationErrorContext operationErrorContext) {
             Intrinsics.checkNotNull(applier, "null cannot be cast to non-null type androidx.compose.runtime.Applier<kotlin.Any?>");
             ((IntRef) operationArgContainer.mo4601getObjectPtLUHM(ObjectParameter.m4581constructorimpl(0))).setElement(OperationKt.access$positionToInsert(slotWriter, (GapAnchor) operationArgContainer.mo4601getObjectPtLUHM(ObjectParameter.m4581constructorimpl(1)), applier));
         }
     }
 
-    /* compiled from: Operation.kt */
     @Metadata(d1 = {"\u0000N\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010 \n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bÇ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u001b\u0010\r\u001a\u00020\u000e2\n\u0010\u000f\u001a\u0006\u0012\u0002\b\u00030\u0005H\u0016¢\u0006\u0004\b\u0010\u0010\u0011J2\u0010\u0012\u001a\u00020\u0013*\u00020\u00142\n\u0010\u0015\u001a\u0006\u0012\u0002\b\u00030\u00162\u0006\u0010\u0017\u001a\u00020\u00182\u0006\u0010\u0019\u001a\u00020\u001a2\b\u0010\u001b\u001a\u0004\u0018\u00010\u001cH\u0014R\u0018\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u00058Æ\u0002¢\u0006\u0006\u001a\u0004\b\u0007\u0010\bR \u0010\t\u001a\u0010\u0012\f\u0012\n\u0012\u0006\u0012\u0004\u0018\u00010\u000b0\n0\u00058Æ\u0002¢\u0006\u0006\u001a\u0004\b\f\u0010\b¨\u0006\u001d"}, d2 = {"Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$CopyNodesToNewAnchorLocation;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation;", "<init>", "()V", "EffectiveNodeIndex", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$ObjectParameter;", "Landroidx/compose/runtime/internal/IntRef;", "getEffectiveNodeIndex-w8_IdGo", "()I", "Nodes", "", "", "getNodes-w8_IdGo", "objectParamName", "", "parameter", "objectParamName-PtL-UHM", "(I)Ljava/lang/String;", "execute", "", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationArgContainer;", "applier", "Landroidx/compose/runtime/Applier;", "slots", "Landroidx/compose/runtime/composer/gapbuffer/SlotWriter;", "rememberManager", "Landroidx/compose/runtime/composer/RememberManager;", "errorContext", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationErrorContext;", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public static final class CopyNodesToNewAnchorLocation extends Operation {
         public static final int $stable = 0;
         public static final CopyNodesToNewAnchorLocation INSTANCE = new CopyNodesToNewAnchorLocation();
@@ -1168,23 +1047,20 @@ public abstract class Operation {
             super(0, 2, 1, null);
         }
 
-        /* renamed from: getEffectiveNodeIndex-w8_IdGo  reason: not valid java name */
         public final int m4560getEffectiveNodeIndexw8_IdGo() {
             return ObjectParameter.m4581constructorimpl(0);
         }
 
-        /* renamed from: getNodes-w8_IdGo  reason: not valid java name */
         public final int m4561getNodesw8_IdGo() {
             return ObjectParameter.m4581constructorimpl(1);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
-        /* renamed from: objectParamName-PtL-UHM */
+        @Override
         public String mo4555objectParamNamePtLUHM(int i) {
             return ObjectParameter.m4583equalsimpl0(i, ObjectParameter.m4581constructorimpl(0)) ? "effectiveNodeIndex" : ObjectParameter.m4583equalsimpl0(i, ObjectParameter.m4581constructorimpl(1)) ? "nodes" : super.mo4555objectParamNamePtLUHM(i);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
+        @Override
         protected void execute(OperationArgContainer operationArgContainer, Applier<?> applier, SlotWriter slotWriter, RememberManager rememberManager, OperationErrorContext operationErrorContext) {
             int element = ((IntRef) operationArgContainer.mo4601getObjectPtLUHM(ObjectParameter.m4581constructorimpl(0))).getElement();
             List list = (List) operationArgContainer.mo4601getObjectPtLUHM(ObjectParameter.m4581constructorimpl(1));
@@ -1199,9 +1075,7 @@ public abstract class Operation {
         }
     }
 
-    /* compiled from: Operation.kt */
     @Metadata(d1 = {"\u0000R\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bÇ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u001b\u0010\u0011\u001a\u00020\u00122\n\u0010\u0013\u001a\u0006\u0012\u0002\b\u00030\u0005H\u0016¢\u0006\u0004\b\u0014\u0010\u0015J2\u0010\u0016\u001a\u00020\u0017*\u00020\u00182\n\u0010\u0019\u001a\u0006\u0012\u0002\b\u00030\u001a2\u0006\u0010\u001b\u001a\u00020\u001c2\u0006\u0010\u001d\u001a\u00020\u001e2\b\u0010\u001f\u001a\u0004\u0018\u00010 H\u0014R\u001a\u0010\u0004\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00060\u00058Æ\u0002¢\u0006\u0006\u001a\u0004\b\u0007\u0010\bR\u0018\u0010\t\u001a\b\u0012\u0004\u0012\u00020\n0\u00058Æ\u0002¢\u0006\u0006\u001a\u0004\b\u000b\u0010\bR\u0018\u0010\f\u001a\b\u0012\u0004\u0012\u00020\r0\u00058Æ\u0002¢\u0006\u0006\u001a\u0004\b\u000e\u0010\bR\u0018\u0010\u000f\u001a\b\u0012\u0004\u0012\u00020\r0\u00058Æ\u0002¢\u0006\u0006\u001a\u0004\b\u0010\u0010\b¨\u0006!"}, d2 = {"Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$CopySlotTableToAnchorLocation;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation;", "<init>", "()V", "ResolvedState", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$ObjectParameter;", "Landroidx/compose/runtime/MovableContentState;", "getResolvedState-w8_IdGo", "()I", "ParentCompositionContext", "Landroidx/compose/runtime/CompositionContext;", "getParentCompositionContext-w8_IdGo", HttpHeaders.FROM, "Landroidx/compose/runtime/MovableContentStateReference;", "getFrom-w8_IdGo", "To", "getTo-w8_IdGo", "objectParamName", "", "parameter", "objectParamName-PtL-UHM", "(I)Ljava/lang/String;", "execute", "", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationArgContainer;", "applier", "Landroidx/compose/runtime/Applier;", "slots", "Landroidx/compose/runtime/composer/gapbuffer/SlotWriter;", "rememberManager", "Landroidx/compose/runtime/composer/RememberManager;", "errorContext", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationErrorContext;", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public static final class CopySlotTableToAnchorLocation extends Operation {
         public static final int $stable = 0;
         public static final CopySlotTableToAnchorLocation INSTANCE = new CopySlotTableToAnchorLocation();
@@ -1210,33 +1084,28 @@ public abstract class Operation {
             super(0, 4, 1, null);
         }
 
-        /* renamed from: getResolvedState-w8_IdGo  reason: not valid java name */
         public final int m4564getResolvedStatew8_IdGo() {
             return ObjectParameter.m4581constructorimpl(0);
         }
 
-        /* renamed from: getParentCompositionContext-w8_IdGo  reason: not valid java name */
         public final int m4563getParentCompositionContextw8_IdGo() {
             return ObjectParameter.m4581constructorimpl(1);
         }
 
-        /* renamed from: getFrom-w8_IdGo  reason: not valid java name */
         public final int m4562getFromw8_IdGo() {
             return ObjectParameter.m4581constructorimpl(2);
         }
 
-        /* renamed from: getTo-w8_IdGo  reason: not valid java name */
         public final int m4565getTow8_IdGo() {
             return ObjectParameter.m4581constructorimpl(3);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
-        /* renamed from: objectParamName-PtL-UHM */
+        @Override
         public String mo4555objectParamNamePtLUHM(int i) {
             return ObjectParameter.m4583equalsimpl0(i, ObjectParameter.m4581constructorimpl(0)) ? "resolvedState" : ObjectParameter.m4583equalsimpl0(i, ObjectParameter.m4581constructorimpl(1)) ? "resolvedCompositionContext" : ObjectParameter.m4583equalsimpl0(i, ObjectParameter.m4581constructorimpl(2)) ? "from" : ObjectParameter.m4583equalsimpl0(i, ObjectParameter.m4581constructorimpl(3)) ? TypedValues.TransitionType.S_TO : super.mo4555objectParamNamePtLUHM(i);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
+        @Override
         protected void execute(OperationArgContainer operationArgContainer, Applier<?> applier, SlotWriter slotWriter, RememberManager rememberManager, OperationErrorContext operationErrorContext) {
             MovableContentStateReference movableContentStateReference = (MovableContentStateReference) operationArgContainer.mo4601getObjectPtLUHM(ObjectParameter.m4581constructorimpl(2));
             MovableContentStateReference movableContentStateReference2 = (MovableContentStateReference) operationArgContainer.mo4601getObjectPtLUHM(ObjectParameter.m4581constructorimpl(3));
@@ -1254,9 +1123,7 @@ public abstract class Operation {
         }
     }
 
-    /* compiled from: Operation.kt */
     @Metadata(d1 = {"\u0000.\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bÇ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J2\u0010\u0004\u001a\u00020\u0005*\u00020\u00062\n\u0010\u0007\u001a\u0006\u0012\u0002\b\u00030\b2\u0006\u0010\t\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\f2\b\u0010\r\u001a\u0004\u0018\u00010\u000eH\u0014¨\u0006\u000f"}, d2 = {"Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$EndMovableContentPlacement;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation;", "<init>", "()V", "execute", "", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationArgContainer;", "applier", "Landroidx/compose/runtime/Applier;", "slots", "Landroidx/compose/runtime/composer/gapbuffer/SlotWriter;", "rememberManager", "Landroidx/compose/runtime/composer/RememberManager;", "errorContext", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationErrorContext;", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public static final class EndMovableContentPlacement extends Operation {
         public static final int $stable = 0;
         public static final EndMovableContentPlacement INSTANCE = new EndMovableContentPlacement();
@@ -1265,7 +1132,7 @@ public abstract class Operation {
             super(0, 0, 3, null);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
+        @Override
         protected void execute(OperationArgContainer operationArgContainer, Applier<?> applier, SlotWriter slotWriter, RememberManager rememberManager, OperationErrorContext operationErrorContext) {
             Intrinsics.checkNotNull(applier, "null cannot be cast to non-null type androidx.compose.runtime.Applier<kotlin.Any?>");
             OperationKt.access$positionToParentOf(slotWriter, applier, 0);
@@ -1273,9 +1140,7 @@ public abstract class Operation {
         }
     }
 
-    /* compiled from: Operation.kt */
     @Metadata(d1 = {"\u0000R\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bÇ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u001b\u0010\u000f\u001a\u00020\u00102\n\u0010\u0011\u001a\u0006\u0012\u0002\b\u00030\u0005H\u0016¢\u0006\u0004\b\u0012\u0010\u0013J2\u0010\u0014\u001a\u00020\u0015*\u00020\u00162\n\u0010\u0017\u001a\u0006\u0012\u0002\b\u00030\u00182\u0006\u0010\u0019\u001a\u00020\u001a2\u0006\u0010\u001b\u001a\u00020\u001c2\b\u0010\u001d\u001a\u0004\u0018\u00010\u001eH\u0014R\u0018\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u00058Æ\u0002¢\u0006\u0006\u001a\u0004\b\u0007\u0010\bR\u0018\u0010\t\u001a\b\u0012\u0004\u0012\u00020\n0\u00058Æ\u0002¢\u0006\u0006\u001a\u0004\b\u000b\u0010\bR\u0018\u0010\f\u001a\b\u0012\u0004\u0012\u00020\r0\u00058Æ\u0002¢\u0006\u0006\u001a\u0004\b\u000e\u0010\b¨\u0006\u001f"}, d2 = {"Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$ReleaseMovableGroupAtCurrent;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation;", "<init>", "()V", "Composition", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$ObjectParameter;", "Landroidx/compose/runtime/ControlledComposition;", "getComposition-w8_IdGo", "()I", "ParentCompositionContext", "Landroidx/compose/runtime/CompositionContext;", "getParentCompositionContext-w8_IdGo", "Reference", "Landroidx/compose/runtime/MovableContentStateReference;", "getReference-w8_IdGo", "objectParamName", "", "parameter", "objectParamName-PtL-UHM", "(I)Ljava/lang/String;", "execute", "", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationArgContainer;", "applier", "Landroidx/compose/runtime/Applier;", "slots", "Landroidx/compose/runtime/composer/gapbuffer/SlotWriter;", "rememberManager", "Landroidx/compose/runtime/composer/RememberManager;", "errorContext", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationErrorContext;", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public static final class ReleaseMovableGroupAtCurrent extends Operation {
         public static final int $stable = 0;
         public static final ReleaseMovableGroupAtCurrent INSTANCE = new ReleaseMovableGroupAtCurrent();
@@ -1284,37 +1149,31 @@ public abstract class Operation {
             super(0, 3, 1, null);
         }
 
-        /* renamed from: getComposition-w8_IdGo  reason: not valid java name */
         public final int m4588getCompositionw8_IdGo() {
             return ObjectParameter.m4581constructorimpl(0);
         }
 
-        /* renamed from: getParentCompositionContext-w8_IdGo  reason: not valid java name */
         public final int m4589getParentCompositionContextw8_IdGo() {
             return ObjectParameter.m4581constructorimpl(1);
         }
 
-        /* renamed from: getReference-w8_IdGo  reason: not valid java name */
         public final int m4590getReferencew8_IdGo() {
             return ObjectParameter.m4581constructorimpl(2);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
-        /* renamed from: objectParamName-PtL-UHM */
+        @Override
         public String mo4555objectParamNamePtLUHM(int i) {
             return ObjectParameter.m4583equalsimpl0(i, ObjectParameter.m4581constructorimpl(0)) ? "composition" : ObjectParameter.m4583equalsimpl0(i, ObjectParameter.m4581constructorimpl(1)) ? "parentCompositionContext" : ObjectParameter.m4583equalsimpl0(i, ObjectParameter.m4581constructorimpl(2)) ? TypedValues.Custom.S_REFERENCE : super.mo4555objectParamNamePtLUHM(i);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
+        @Override
         protected void execute(OperationArgContainer operationArgContainer, Applier<?> applier, SlotWriter slotWriter, RememberManager rememberManager, OperationErrorContext operationErrorContext) {
             MovableContentStateReference movableContentStateReference = (MovableContentStateReference) operationArgContainer.mo4601getObjectPtLUHM(ObjectParameter.m4581constructorimpl(2));
             ((CompositionContext) operationArgContainer.mo4601getObjectPtLUHM(ObjectParameter.m4581constructorimpl(1))).movableContentStateReleased$runtime(movableContentStateReference, ComposerKt.extractMovableContentAtCurrent((ControlledComposition) operationArgContainer.mo4601getObjectPtLUHM(ObjectParameter.m4581constructorimpl(0)), movableContentStateReference, slotWriter, null), applier);
         }
     }
 
-    /* compiled from: Operation.kt */
     @Metadata(d1 = {"\u0000J\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bÇ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u001b\u0010\f\u001a\u00020\r2\n\u0010\u000e\u001a\u0006\u0012\u0002\b\u00030\u0005H\u0016¢\u0006\u0004\b\u000f\u0010\u0010J2\u0010\u0011\u001a\u00020\u0012*\u00020\u00132\n\u0010\u0014\u001a\u0006\u0012\u0002\b\u00030\u00152\u0006\u0010\u0016\u001a\u00020\u00172\u0006\u0010\u0018\u001a\u00020\u00192\b\u0010\u001a\u001a\u0004\u0018\u00010\u001bH\u0014R\u0018\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u00058Æ\u0002¢\u0006\u0006\u001a\u0004\b\u0007\u0010\bR\u001a\u0010\t\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\n0\u00058Æ\u0002¢\u0006\u0006\u001a\u0004\b\u000b\u0010\b¨\u0006\u001c"}, d2 = {"Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$ApplyChangeList;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation;", "<init>", "()V", "Changes", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$ObjectParameter;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/ChangeList;", "getChanges-w8_IdGo", "()I", "EffectiveNodeIndex", "Landroidx/compose/runtime/internal/IntRef;", "getEffectiveNodeIndex-w8_IdGo", "objectParamName", "", "parameter", "objectParamName-PtL-UHM", "(I)Ljava/lang/String;", "execute", "", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationArgContainer;", "applier", "Landroidx/compose/runtime/Applier;", "slots", "Landroidx/compose/runtime/composer/gapbuffer/SlotWriter;", "rememberManager", "Landroidx/compose/runtime/composer/RememberManager;", "errorContext", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationErrorContext;", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public static final class ApplyChangeList extends Operation {
         public static final int $stable = 0;
         public static final ApplyChangeList INSTANCE = new ApplyChangeList();
@@ -1323,23 +1182,20 @@ public abstract class Operation {
             super(0, 2, 1, null);
         }
 
-        /* renamed from: getChanges-w8_IdGo  reason: not valid java name */
         public final int m4558getChangesw8_IdGo() {
             return ObjectParameter.m4581constructorimpl(0);
         }
 
-        /* renamed from: getEffectiveNodeIndex-w8_IdGo  reason: not valid java name */
         public final int m4559getEffectiveNodeIndexw8_IdGo() {
             return ObjectParameter.m4581constructorimpl(1);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
-        /* renamed from: objectParamName-PtL-UHM */
+        @Override
         public String mo4555objectParamNamePtLUHM(int i) {
             return ObjectParameter.m4583equalsimpl0(i, ObjectParameter.m4581constructorimpl(0)) ? "changes" : ObjectParameter.m4583equalsimpl0(i, ObjectParameter.m4581constructorimpl(1)) ? "effectiveNodeIndex" : super.mo4555objectParamNamePtLUHM(i);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
+        @Override
         protected void execute(OperationArgContainer operationArgContainer, Applier<?> applier, SlotWriter slotWriter, RememberManager rememberManager, OperationErrorContext operationErrorContext) {
             IntRef intRef = (IntRef) operationArgContainer.mo4601getObjectPtLUHM(ObjectParameter.m4581constructorimpl(1));
             int element = intRef != null ? intRef.getElement() : 0;
@@ -1351,9 +1207,7 @@ public abstract class Operation {
         }
     }
 
-    /* compiled from: Operation.kt */
     @Metadata(d1 = {"\u0000R\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\b\u0005\n\u0002\u0010 \n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0007\u0018\u00002\u00020\u0001BC\b\u0007\u0012\b\b\u0002\u0010\u0002\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0003\u0012$\b\u0002\u0010\u0005\u001a\u001e\u0012\b\u0012\u0006\u0012\u0002\b\u00030\u0007\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020\t\u0012\u0004\u0012\u00020\n0\u0006¢\u0006\u0004\b\u000b\u0010\fJ2\u0010\u001a\u001a\u00020\n*\u00020\u001b2\n\u0010\u001c\u001a\u0006\u0012\u0002\b\u00030\u00072\u0006\u0010\u001d\u001a\u00020\b2\u0006\u0010\u001e\u001a\u00020\t2\b\u0010\u001f\u001a\u0004\u0018\u00010 H\u0014J\b\u0010!\u001a\u00020\"H\u0016R-\u0010\u0005\u001a\u001e\u0012\b\u0012\u0006\u0012\u0002\b\u00030\u0007\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020\t\u0012\u0004\u0012\u00020\n0\u0006¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u001d\u0010\u000f\u001a\b\u0012\u0004\u0012\u00020\u00030\u0010¢\u0006\u000e\n\u0000\u0012\u0004\b\u0011\u0010\u0012\u001a\u0004\b\u0013\u0010\u0014R%\u0010\u0015\u001a\u0010\u0012\f\u0012\n\u0012\u0006\u0012\u0004\u0018\u00010\u00170\u00160\u0010¢\u0006\u000e\n\u0000\u0012\u0004\b\u0018\u0010\u0012\u001a\u0004\b\u0019\u0010\u0014¨\u0006#"}, d2 = {"Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$TestOperation;", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation;", "ints", "", "objects", "block", "Lkotlin/Function3;", "Landroidx/compose/runtime/Applier;", "Landroidx/compose/runtime/composer/gapbuffer/SlotWriter;", "Landroidx/compose/runtime/composer/RememberManager;", "", "<init>", "(IILkotlin/jvm/functions/Function3;)V", "getBlock", "()Lkotlin/jvm/functions/Function3;", "intParams", "", "getIntParams$annotations", "()V", "getIntParams", "()Ljava/util/List;", "objParams", "Landroidx/compose/runtime/composer/gapbuffer/changelist/Operation$ObjectParameter;", "", "getObjParams$annotations", "getObjParams", "execute", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationArgContainer;", "applier", "slots", "rememberManager", "errorContext", "Landroidx/compose/runtime/composer/gapbuffer/changelist/OperationErrorContext;", "toString", "", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public static final class TestOperation extends Operation {
         public static final int $stable = 8;
         private final Function3<Applier<?>, SlotWriter, RememberManager, Unit> block;
@@ -1364,13 +1218,12 @@ public abstract class Operation {
             this(0, 0, null, 7, null);
         }
 
-        public static /* synthetic */ void getIntParams$annotations() {
+        public static void getIntParams$annotations() {
         }
 
-        public static /* synthetic */ void getObjParams$annotations() {
+        public static void getObjParams$annotations() {
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
         public TestOperation(int i, int i2, Function3<? super Applier<?>, ? super SlotWriter, ? super RememberManager, Unit> function3) {
             super(i, i2, null);
             this.block = function3;
@@ -1386,9 +1239,9 @@ public abstract class Operation {
             this.objParams = arrayList2;
         }
 
-        public /* synthetic */ TestOperation(int i, int i2, Function3 function3, int i3, DefaultConstructorMarker defaultConstructorMarker) {
-            this((i3 & 1) != 0 ? 0 : i, (i3 & 2) != 0 ? 0 : i2, (i3 & 4) != 0 ? new Function3() { // from class: androidx.compose.runtime.composer.gapbuffer.changelist.Operation$TestOperation$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function3
+        public TestOperation(int i, int i2, Function3 function3, int i3, DefaultConstructorMarker defaultConstructorMarker) {
+            this((i3 & 1) != 0 ? 0 : i, (i3 & 2) != 0 ? 0 : i2, (i3 & 4) != 0 ? new Function3() {
+                @Override
                 public final Object invoke(Object obj, Object obj2, Object obj3) {
                     Unit unit;
                     Applier applier = (Applier) obj;
@@ -1412,12 +1265,12 @@ public abstract class Operation {
             return this.objParams;
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
+        @Override
         protected void execute(OperationArgContainer operationArgContainer, Applier<?> applier, SlotWriter slotWriter, RememberManager rememberManager, OperationErrorContext operationErrorContext) {
             this.block.invoke(applier, slotWriter, rememberManager);
         }
 
-        @Override // androidx.compose.runtime.composer.gapbuffer.changelist.Operation
+        @Override
         public String toString() {
             return "TestOperation(ints = " + getInts() + ", objects = " + getObjects() + ")@" + System_jvmKt.identityHashCode(this);
         }

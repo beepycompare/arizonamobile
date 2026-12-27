@@ -3,15 +3,13 @@ package com.airbnb.lottie.parser;
 import com.airbnb.lottie.parser.moshi.JsonReader;
 import com.airbnb.lottie.value.ScaleXY;
 import java.io.IOException;
-/* loaded from: classes3.dex */
 public class ScaleXYParser implements ValueParser<ScaleXY> {
     public static final ScaleXYParser INSTANCE = new ScaleXYParser();
 
     private ScaleXYParser() {
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // com.airbnb.lottie.parser.ValueParser
+    @Override
     public ScaleXY parse(JsonReader jsonReader, float f) throws IOException {
         boolean z = jsonReader.peek() == JsonReader.Token.BEGIN_ARRAY;
         if (z) {

@@ -6,7 +6,6 @@ import com.adjust.sdk.scheduler.ThreadScheduler;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.List;
-/* loaded from: classes3.dex */
 public class PurchaseVerificationHandler implements IPurchaseVerificationHandler {
     private static final double MILLISECONDS_TO_SECONDS_DIVISOR = 1000.0d;
     private static final String SCHEDULED_EXECUTOR_SOURCE = "PurchaseVerificationHandler";
@@ -25,17 +24,15 @@ public class PurchaseVerificationHandler implements IPurchaseVerificationHandler
         this.scheduler = new SingleThreadCachedScheduler(SCHEDULED_EXECUTOR_SOURCE);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void sendNextPurchaseVerificationPackage() {
-        this.scheduler.submit(new Runnable() { // from class: com.adjust.sdk.PurchaseVerificationHandler.2
-            @Override // java.lang.Runnable
+        this.scheduler.submit(new Runnable() {
+            @Override
             public final void run() {
                 PurchaseVerificationHandler.this.sendNextPurchaseVerificationPackageI();
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void sendNextPurchaseVerificationPackageI() {
         IActivityHandler iActivityHandler = this.activityHandlerWeakRef.get();
         if (iActivityHandler.getActivityState() == null || this.packageQueue.isEmpty()) {
@@ -50,8 +47,8 @@ public class PurchaseVerificationHandler implements IPurchaseVerificationHandler
         } else {
             long waitTime = waitTime();
             if (waitTime > 0) {
-                this.scheduler.schedule(new Runnable() { // from class: com.adjust.sdk.PurchaseVerificationHandler.3
-                    @Override // java.lang.Runnable
+                this.scheduler.schedule(new Runnable() {
+                    @Override
                     public final void run() {
                         PurchaseVerificationHandler.this.lastPackageRetryInMilli = 0L;
                         PurchaseVerificationHandler.this.sendNextPurchaseVerificationPackage();
@@ -64,7 +61,6 @@ public class PurchaseVerificationHandler implements IPurchaseVerificationHandler
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void sendPurchaseVerificationPackageI(ActivityPackage activityPackage) {
         this.packageQueue.add(activityPackage);
         this.logger.debug("Added purchase_verification %d", Integer.valueOf(this.packageQueue.size()));
@@ -116,7 +112,7 @@ public class PurchaseVerificationHandler implements IPurchaseVerificationHandler
         return 0L;
     }
 
-    @Override // com.adjust.sdk.IPurchaseVerificationHandler
+    @Override
     public void init(IActivityHandler iActivityHandler, boolean z, IActivityPackageSender iActivityPackageSender) {
         this.paused = !z;
         this.packageQueue = new ArrayList();
@@ -126,30 +122,30 @@ public class PurchaseVerificationHandler implements IPurchaseVerificationHandler
         this.lastPackageRetryInMilli = 0L;
     }
 
-    @Override // com.adjust.sdk.IPurchaseVerificationHandler
+    @Override
     public void pauseSending() {
         this.paused = true;
         this.isSendingPurchaseVerificationPackage = false;
         this.lastPackageRetryInMilli = 0L;
     }
 
-    @Override // com.adjust.sdk.IPurchaseVerificationHandler
+    @Override
     public void resumeSending() {
         this.paused = false;
         sendNextPurchaseVerificationPackage();
     }
 
-    @Override // com.adjust.sdk.IPurchaseVerificationHandler
+    @Override
     public void sendPurchaseVerificationPackage(final ActivityPackage activityPackage) {
-        this.scheduler.submit(new Runnable() { // from class: com.adjust.sdk.PurchaseVerificationHandler.1
-            @Override // java.lang.Runnable
+        this.scheduler.submit(new Runnable() {
+            @Override
             public final void run() {
                 PurchaseVerificationHandler.this.sendPurchaseVerificationPackageI(activityPackage);
             }
         });
     }
 
-    @Override // com.adjust.sdk.IPurchaseVerificationHandler
+    @Override
     public void teardown() {
         this.logger.verbose("PurchaseVerificationHandler teardown", new Object[0]);
         ThreadScheduler threadScheduler = this.scheduler;

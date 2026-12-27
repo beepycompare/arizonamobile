@@ -1,6 +1,4 @@
 package com.google.android.gms.internal.measurement;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzhg extends zzadu implements zzafd {
     private static final zzhg zzi;
     private static volatile zzafj zzj;
@@ -53,29 +51,29 @@ public final class zzhg extends zzadu implements zzafd {
         return this.zzh;
     }
 
-    public final /* synthetic */ void zzj(int i) {
+    final void zzj(int i) {
         this.zzb |= 1;
         this.zze = i;
     }
 
-    public final /* synthetic */ void zzk(zzii zziiVar) {
+    final void zzk(zzii zziiVar) {
         zziiVar.getClass();
         this.zzf = zziiVar;
         this.zzb |= 2;
     }
 
-    public final /* synthetic */ void zzl(zzii zziiVar) {
+    final void zzl(zzii zziiVar) {
         this.zzg = zziiVar;
         this.zzb |= 4;
     }
 
-    public final /* synthetic */ void zzm(boolean z) {
+    final void zzm(boolean z) {
         this.zzb |= 8;
         this.zzh = z;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzadu
-    public final Object zzg(int i, Object obj, Object obj2) {
+    @Override
+    protected final Object zzg(int i, Object obj, Object obj2) {
         zzafj zzafjVar;
         int i2 = i - 1;
         if (i2 != 0) {

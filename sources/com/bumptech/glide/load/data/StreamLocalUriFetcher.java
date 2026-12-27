@@ -9,7 +9,6 @@ import com.bumptech.glide.load.data.mediastore.MediaStoreUtil;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
-/* loaded from: classes4.dex */
 public class StreamLocalUriFetcher extends LocalUriFetcher<InputStream> {
     private static final int ID_CONTACTS_CONTACT = 3;
     private static final int ID_CONTACTS_LOOKUP = 1;
@@ -37,9 +36,7 @@ public class StreamLocalUriFetcher extends LocalUriFetcher<InputStream> {
         super(contentResolver, uri, z);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // com.bumptech.glide.load.data.LocalUriFetcher
+    @Override
     public InputStream loadResource(Uri uri, ContentResolver contentResolver) throws FileNotFoundException {
         InputStream loadResourceFromUri = loadResourceFromUri(uri, contentResolver);
         if (loadResourceFromUri != null) {
@@ -88,13 +85,12 @@ public class StreamLocalUriFetcher extends LocalUriFetcher<InputStream> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.bumptech.glide.load.data.LocalUriFetcher
+    @Override
     public void close(InputStream inputStream) throws IOException {
         inputStream.close();
     }
 
-    @Override // com.bumptech.glide.load.data.DataFetcher
+    @Override
     public Class<InputStream> getDataClass() {
         return InputStream.class;
     }

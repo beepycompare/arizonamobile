@@ -23,7 +23,6 @@ import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-/* loaded from: classes3.dex */
 public class DiskBasedCache implements Cache {
     private static final int CACHE_MAGIC = 538247942;
     private static final int DEFAULT_DISK_USAGE_BYTES = 5242880;
@@ -33,7 +32,6 @@ public class DiskBasedCache implements Cache {
     private final FileSupplier mRootDirectorySupplier;
     private long mTotalSize;
 
-    /* loaded from: classes3.dex */
     public interface FileSupplier {
         File get();
     }
@@ -41,8 +39,8 @@ public class DiskBasedCache implements Cache {
     public DiskBasedCache(final File file, int i) {
         this.mEntries = new LinkedHashMap(16, 0.75f, true);
         this.mTotalSize = 0L;
-        this.mRootDirectorySupplier = new FileSupplier() { // from class: com.android.volley.toolbox.DiskBasedCache.1
-            @Override // com.android.volley.toolbox.DiskBasedCache.FileSupplier
+        this.mRootDirectorySupplier = new FileSupplier() {
+            @Override
             public File get() {
                 return file;
             }
@@ -65,7 +63,7 @@ public class DiskBasedCache implements Cache {
         this(fileSupplier, (int) DEFAULT_DISK_USAGE_BYTES);
     }
 
-    @Override // com.android.volley.Cache
+    @Override
     public synchronized void clear() {
         File[] listFiles = this.mRootDirectorySupplier.get().listFiles();
         if (listFiles != null) {
@@ -78,7 +76,7 @@ public class DiskBasedCache implements Cache {
         VolleyLog.d("Cache cleared.", new Object[0]);
     }
 
-    @Override // com.android.volley.Cache
+    @Override
     public synchronized Cache.Entry get(String str) {
         CacheHeader cacheHeader = this.mEntries.get(str);
         if (cacheHeader == null) {
@@ -105,7 +103,7 @@ public class DiskBasedCache implements Cache {
         }
     }
 
-    @Override // com.android.volley.Cache
+    @Override
     public synchronized void initialize() {
         File file = this.mRootDirectorySupplier.get();
         if (!file.exists()) {
@@ -138,7 +136,7 @@ public class DiskBasedCache implements Cache {
         }
     }
 
-    @Override // com.android.volley.Cache
+    @Override
     public synchronized void invalidate(String str, boolean z) {
         Cache.Entry entry = get(str);
         if (entry != null) {
@@ -150,12 +148,12 @@ public class DiskBasedCache implements Cache {
         }
     }
 
-    @Override // com.android.volley.Cache
+    @Override
     public synchronized void put(String str, Cache.Entry entry) {
         BufferedOutputStream bufferedOutputStream;
         CacheHeader cacheHeader;
         if (this.mTotalSize + entry.data.length > this.mMaxCacheSizeInBytes) {
-            if (entry.data.length > this.mMaxCacheSizeInBytes * HYSTERESIS_FACTOR) {
+            if (entry.data.length > this.mMaxCacheSizeInBytes * 0.9f) {
                 return;
             }
         }
@@ -181,7 +179,7 @@ public class DiskBasedCache implements Cache {
         pruneIfNeeded();
     }
 
-    @Override // com.android.volley.Cache
+    @Override
     public synchronized void remove(String str) {
         boolean delete = getFileForKey(str).delete();
         removeEntry(str);
@@ -229,7 +227,7 @@ public class DiskBasedCache implements Cache {
             }
             it.remove();
             i++;
-            if (((float) this.mTotalSize) < this.mMaxCacheSizeInBytes * HYSTERESIS_FACTOR) {
+            if (((float) this.mTotalSize) < this.mMaxCacheSizeInBytes * 0.9f) {
                 break;
             }
         }
@@ -275,9 +273,7 @@ public class DiskBasedCache implements Cache {
         return new FileOutputStream(file);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes3.dex */
-    public static class CacheHeader {
+    static class CacheHeader {
         final List<Header> allResponseHeaders;
         final String etag;
         final String key;
@@ -351,9 +347,7 @@ public class DiskBasedCache implements Cache {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes3.dex */
-    public static class CountingInputStream extends FilterInputStream {
+    static class CountingInputStream extends FilterInputStream {
         private long bytesRead;
         private final long length;
 
@@ -362,7 +356,7 @@ public class DiskBasedCache implements Cache {
             this.length = j;
         }
 
-        @Override // java.io.FilterInputStream, java.io.InputStream
+        @Override
         public int read() throws IOException {
             int read = super.read();
             if (read != -1) {
@@ -371,7 +365,7 @@ public class DiskBasedCache implements Cache {
             return read;
         }
 
-        @Override // java.io.FilterInputStream, java.io.InputStream
+        @Override
         public int read(byte[] bArr, int i, int i2) throws IOException {
             int read = super.read(bArr, i, i2);
             if (read != -1) {

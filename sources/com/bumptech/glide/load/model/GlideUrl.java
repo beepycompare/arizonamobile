@@ -8,7 +8,6 @@ import java.net.MalformedURLException;
 import java.net.URL;
 import java.security.MessageDigest;
 import java.util.Map;
-/* loaded from: classes4.dex */
 public class GlideUrl implements Key {
     private static final String ALLOWED_URI_CHARS = "@#&=*+-_.,:!?()/~'%;$[]";
     private volatile byte[] cacheKeyBytes;
@@ -78,7 +77,7 @@ public class GlideUrl implements Key {
         return getCacheKey();
     }
 
-    @Override // com.bumptech.glide.load.Key
+    @Override
     public void updateDiskCacheKey(MessageDigest messageDigest) {
         messageDigest.update(getCacheKeyBytes());
     }
@@ -90,7 +89,7 @@ public class GlideUrl implements Key {
         return this.cacheKeyBytes;
     }
 
-    @Override // com.bumptech.glide.load.Key
+    @Override
     public boolean equals(Object obj) {
         if (obj instanceof GlideUrl) {
             GlideUrl glideUrl = (GlideUrl) obj;
@@ -101,7 +100,7 @@ public class GlideUrl implements Key {
         return false;
     }
 
-    @Override // com.bumptech.glide.load.Key
+    @Override
     public int hashCode() {
         if (this.hashCode == 0) {
             int hashCode = getCacheKey().hashCode();

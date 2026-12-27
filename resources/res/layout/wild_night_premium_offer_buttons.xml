@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="@dimen/_18sdp">
+    <ru.mrlargha.commonui.utils.ui.CustomCardView android:id="@+id/wild_night_premium_offer_buy" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" app:backgroundMainColor="@color/wild_night_text" app:corners="@dimen/_3sdp">
+        <LinearLayout android:gravity="center_vertical" android:layout_gravity="center" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="match_parent">
+            <ImageView android:id="@+id/wild_night_premium_offer_owned_icon" android:visibility="gone" android:layout_width="@dimen/_7sdp" android:layout_height="@dimen/_7sdp" android:src="@drawable/ic_battlepass_check" android:tint="@color/wild_night_premium_buy_text" android:contentDescription="@null" android:layout_marginEnd="@dimen/_3sdp"/>
+            <TextView android:textSize="@dimen/_8sdp" android:textColor="@color/wild_night_premium_buy_text" android:id="@+id/wild_night_premium_offer_buy_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:includeFontPadding="false" android:textAllCaps="true" android:fontFamily="@font/heading_now_65" app:autoSizeMaxTextSize="@dimen/_8sdp" app:autoSizeMinTextSize="@dimen/_5sdp" app:autoSizeStepGranularity="@dimen/_0_28sdp" app:autoSizeTextType="uniform"/>
+        </LinearLayout>
+    </ru.mrlargha.commonui.utils.ui.CustomCardView>
+    <ru.mrlargha.commonui.utils.ui.CustomCardView android:id="@+id/wild_night_premium_offer_gift" android:layout_width="@dimen/_18sdp" android:layout_height="match_parent" android:layout_marginStart="@dimen/_5sdp" app:backgroundMainColor="@color/wild_night_text" app:borderMainColor="@color/wild_night_card_border" app:borderWidth="@dimen/_1sdp" app:corners="@dimen/_3sdp">
+        <ImageView android:layout_gravity="center" android:layout_width="@dimen/_8sdp" android:layout_height="@dimen/_8sdp" android:src="@drawable/winter_bp_pink_ic_gift" android:tint="@color/wild_night_premium_buy_text" android:contentDescription="@string/wild_night_gift_premium"/>
+    </ru.mrlargha.commonui.utils.ui.CustomCardView>
+</LinearLayout>

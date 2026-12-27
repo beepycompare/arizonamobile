@@ -23,7 +23,6 @@ import androidx.core.view.accessibility.AccessibilityViewCommand;
 import com.google.android.material.R;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.theme.overlay.MaterialThemeOverlay;
-/* loaded from: classes4.dex */
 public class BottomSheetDragHandleView extends AppCompatImageView implements AccessibilityManager.AccessibilityStateChangeListener {
     private static final int DEF_STYLE_RES = R.style.Widget_Material3_BottomSheet_DragHandle;
     private final AccessibilityManager accessibilityManager;
@@ -38,7 +37,7 @@ public class BottomSheetDragHandleView extends AppCompatImageView implements Acc
     private boolean hasClickListener;
     private boolean hasTouchListener;
 
-    @Override // android.view.accessibility.AccessibilityManager.AccessibilityStateChangeListener
+    @Override
     public void onAccessibilityStateChanged(boolean z) {
     }
 
@@ -57,33 +56,33 @@ public class BottomSheetDragHandleView extends AppCompatImageView implements Acc
         this.clickToExpandActionLabel = getResources().getString(R.string.bottomsheet_action_expand_description);
         this.clickToHalfExpandActionLabel = getResources().getString(R.string.bottomsheet_action_half_expand_description);
         this.clickToCollapseActionLabel = getResources().getString(R.string.bottomsheet_action_collapse_description);
-        this.bottomSheetCallback = new BottomSheetBehavior.BottomSheetCallback() { // from class: com.google.android.material.bottomsheet.BottomSheetDragHandleView.1
-            @Override // com.google.android.material.bottomsheet.BottomSheetBehavior.BottomSheetCallback
+        this.bottomSheetCallback = new BottomSheetBehavior.BottomSheetCallback() {
+            @Override
             public void onSlide(View view, float f) {
             }
 
-            @Override // com.google.android.material.bottomsheet.BottomSheetBehavior.BottomSheetCallback
+            @Override
             public void onStateChanged(View view, int i2) {
                 BottomSheetDragHandleView.this.onBottomSheetStateChanged(i2);
             }
         };
-        GestureDetector.SimpleOnGestureListener simpleOnGestureListener = new GestureDetector.SimpleOnGestureListener() { // from class: com.google.android.material.bottomsheet.BottomSheetDragHandleView.2
-            @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+        GestureDetector.SimpleOnGestureListener simpleOnGestureListener = new GestureDetector.SimpleOnGestureListener() {
+            @Override
             public boolean onDown(MotionEvent motionEvent) {
                 return BottomSheetDragHandleView.this.isClickable();
             }
 
-            @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+            @Override
             public void onLongPress(MotionEvent motionEvent) {
                 BottomSheetDragHandleView.this.performLongClick(motionEvent.getX(), motionEvent.getY());
             }
 
-            @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnDoubleTapListener
+            @Override
             public boolean onSingleTapConfirmed(MotionEvent motionEvent) {
                 return BottomSheetDragHandleView.this.expandOrCollapseBottomSheetIfPossible();
             }
 
-            @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnDoubleTapListener
+            @Override
             public boolean onDoubleTap(MotionEvent motionEvent) {
                 if (BottomSheetDragHandleView.this.bottomSheetBehavior != null && BottomSheetDragHandleView.this.bottomSheetBehavior.isHideable()) {
                     BottomSheetDragHandleView.this.bottomSheetBehavior.setState(5);
@@ -99,8 +98,8 @@ public class BottomSheetDragHandleView extends AppCompatImageView implements Acc
         }
         this.gestureDetector = new GestureDetector(context2, simpleOnGestureListener, new Handler(Looper.getMainLooper()));
         this.accessibilityManager = (AccessibilityManager) context2.getSystemService("accessibility");
-        ViewCompat.setAccessibilityDelegate(this, new AccessibilityDelegateCompat() { // from class: com.google.android.material.bottomsheet.BottomSheetDragHandleView.3
-            @Override // androidx.core.view.AccessibilityDelegateCompat
+        ViewCompat.setAccessibilityDelegate(this, new AccessibilityDelegateCompat() {
+            @Override
             public void onPopulateAccessibilityEvent(View view, AccessibilityEvent accessibilityEvent) {
                 super.onPopulateAccessibilityEvent(view, accessibilityEvent);
                 if (accessibilityEvent.getEventType() == 1) {
@@ -108,7 +107,7 @@ public class BottomSheetDragHandleView extends AppCompatImageView implements Acc
                 }
             }
 
-            @Override // androidx.core.view.AccessibilityDelegateCompat
+            @Override
             public void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
                 String string;
                 super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfoCompat);
@@ -134,7 +133,7 @@ public class BottomSheetDragHandleView extends AppCompatImageView implements Acc
         });
     }
 
-    @Override // android.widget.ImageView, android.view.View
+    @Override
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
         setBottomSheetBehavior(findParentBottomSheetBehavior());
@@ -145,7 +144,7 @@ public class BottomSheetDragHandleView extends AppCompatImageView implements Acc
         }
     }
 
-    @Override // android.widget.ImageView, android.view.View
+    @Override
     protected void onDetachedFromWindow() {
         AccessibilityManager accessibilityManager = this.accessibilityManager;
         if (accessibilityManager != null) {
@@ -155,7 +154,7 @@ public class BottomSheetDragHandleView extends AppCompatImageView implements Acc
         super.onDetachedFromWindow();
     }
 
-    @Override // android.view.View
+    @Override
     public boolean onTouchEvent(MotionEvent motionEvent) {
         if (this.hasClickListener || this.hasTouchListener) {
             return super.onTouchEvent(motionEvent);
@@ -163,13 +162,13 @@ public class BottomSheetDragHandleView extends AppCompatImageView implements Acc
         return this.gestureDetector.onTouchEvent(motionEvent);
     }
 
-    @Override // android.view.View
+    @Override
     public void setOnTouchListener(View.OnTouchListener onTouchListener) {
         this.hasTouchListener = onTouchListener != null;
         super.setOnTouchListener(onTouchListener);
     }
 
-    @Override // android.view.View
+    @Override
     public void setOnClickListener(View.OnClickListener onClickListener) {
         this.hasClickListener = onClickListener != null;
         super.setOnClickListener(onClickListener);
@@ -192,7 +191,6 @@ public class BottomSheetDragHandleView extends AppCompatImageView implements Acc
         setClickable(hasAttachedBehavior());
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void onBottomSheetStateChanged(int i) {
         String str;
         if (i == 4) {
@@ -208,26 +206,22 @@ public class BottomSheetDragHandleView extends AppCompatImageView implements Acc
         } else {
             str = nextState != 6 ? null : this.clickToHalfExpandActionLabel;
         }
-        ViewCompat.replaceAccessibilityAction(this, AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_CLICK, str, new AccessibilityViewCommand() { // from class: com.google.android.material.bottomsheet.BottomSheetDragHandleView$$ExternalSyntheticLambda0
-            @Override // androidx.core.view.accessibility.AccessibilityViewCommand
+        ViewCompat.replaceAccessibilityAction(this, AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_CLICK, str, new AccessibilityViewCommand() {
+            @Override
             public final boolean perform(View view, AccessibilityViewCommand.CommandArguments commandArguments) {
-                return BottomSheetDragHandleView.this.m9574xa7b4c95f(view, commandArguments);
+                return BottomSheetDragHandleView.this.m9575xa7b4c95f(view, commandArguments);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$onBottomSheetStateChanged$0$com-google-android-material-bottomsheet-BottomSheetDragHandleView  reason: not valid java name */
-    public /* synthetic */ boolean m9574xa7b4c95f(View view, AccessibilityViewCommand.CommandArguments commandArguments) {
+    boolean m9575xa7b4c95f(View view, AccessibilityViewCommand.CommandArguments commandArguments) {
         return expandOrCollapseBottomSheetIfPossible();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public boolean hasAttachedBehavior() {
         return this.bottomSheetBehavior != null;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public boolean expandOrCollapseBottomSheetIfPossible() {
         if (hasAttachedBehavior()) {
             int nextState = getNextState();
@@ -263,10 +257,6 @@ public class BottomSheetDragHandleView extends AppCompatImageView implements Acc
         return -1;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r2v0, types: [com.google.android.material.bottomsheet.BottomSheetDragHandleView] */
-    /* JADX WARN: Type inference failed for: r2v1, types: [android.view.View] */
-    /* JADX WARN: Type inference failed for: r2v2, types: [android.view.View] */
     private BottomSheetBehavior<?> findParentBottomSheetBehavior() {
         while (true) {
             this = getParentView(this);
@@ -291,7 +281,7 @@ public class BottomSheetDragHandleView extends AppCompatImageView implements Acc
         return null;
     }
 
-    @Override // android.view.View, android.view.KeyEvent.Callback
+    @Override
     public boolean onKeyDown(int i, KeyEvent keyEvent) {
         if (isEnabled()) {
             if (i == 23 || i == 66) {

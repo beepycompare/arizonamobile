@@ -2,7 +2,6 @@ package com.airbnb.lottie.value;
 
 import android.graphics.PointF;
 import com.airbnb.lottie.utils.MiscUtils;
-/* loaded from: classes3.dex */
 public class LottieRelativePointValueCallback extends LottieValueCallback<PointF> {
     private final PointF point;
 
@@ -15,8 +14,7 @@ public class LottieRelativePointValueCallback extends LottieValueCallback<PointF
         this.point = new PointF();
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // com.airbnb.lottie.value.LottieValueCallback
+    @Override
     public final PointF getValue(LottieFrameInfo<PointF> lottieFrameInfo) {
         this.point.set(MiscUtils.lerp(lottieFrameInfo.getStartValue().x, lottieFrameInfo.getEndValue().x, lottieFrameInfo.getInterpolatedKeyframeProgress()), MiscUtils.lerp(lottieFrameInfo.getStartValue().y, lottieFrameInfo.getEndValue().y, lottieFrameInfo.getInterpolatedKeyframeProgress()));
         PointF offset = getOffset(lottieFrameInfo);

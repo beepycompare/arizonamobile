@@ -13,7 +13,6 @@ import androidx.media3.exoplayer.util.ReleasableExecutor;
 import com.google.common.base.Preconditions;
 import java.io.IOException;
 import java.util.concurrent.ExecutorService;
-/* loaded from: classes3.dex */
 public final class Loader implements LoaderErrorThrower {
     private static final int ACTION_TYPE_DONT_RETRY = 2;
     private static final int ACTION_TYPE_DONT_RETRY_FATAL = 3;
@@ -28,7 +27,6 @@ public final class Loader implements LoaderErrorThrower {
     public static final LoadErrorAction DONT_RETRY = new LoadErrorAction(2, C.TIME_UNSET);
     public static final LoadErrorAction DONT_RETRY_FATAL = new LoadErrorAction(3, C.TIME_UNSET);
 
-    /* loaded from: classes3.dex */
     public interface Callback<T extends Loadable> {
         void onLoadCanceled(T t, long j, long j2, boolean z);
 
@@ -40,26 +38,22 @@ public final class Loader implements LoaderErrorThrower {
         }
     }
 
-    /* loaded from: classes3.dex */
     public interface Loadable {
         void cancelLoad();
 
         void load() throws IOException;
     }
 
-    /* loaded from: classes3.dex */
     public interface ReleaseCallback {
         void onLoaderReleased();
     }
 
-    /* loaded from: classes3.dex */
     public static final class UnexpectedLoaderException extends IOException {
         public UnexpectedLoaderException(Throwable th) {
             super("Unexpected " + th.getClass().getSimpleName() + (th.getMessage() != null ? ": " + th.getMessage() : ""), th);
         }
     }
 
-    /* loaded from: classes3.dex */
     public static final class LoadErrorAction {
         private final long retryDelayMillis;
         private final int type;
@@ -76,8 +70,8 @@ public final class Loader implements LoaderErrorThrower {
     }
 
     public Loader(String str) {
-        this(ReleasableExecutor.from(Util.newSingleThreadExecutor(THREAD_NAME_PREFIX + str), new Consumer() { // from class: androidx.media3.exoplayer.upstream.Loader$$ExternalSyntheticLambda0
-            @Override // androidx.media3.common.util.Consumer
+        this(ReleasableExecutor.from(Util.newSingleThreadExecutor(THREAD_NAME_PREFIX + str), new Consumer() {
+            @Override
             public final void accept(Object obj) {
                 ((ExecutorService) obj).shutdown();
             }
@@ -130,12 +124,12 @@ public final class Loader implements LoaderErrorThrower {
         this.downloadExecutor.release();
     }
 
-    @Override // androidx.media3.exoplayer.upstream.LoaderErrorThrower
+    @Override
     public void maybeThrowError() throws IOException {
         maybeThrowError(Integer.MIN_VALUE);
     }
 
-    @Override // androidx.media3.exoplayer.upstream.LoaderErrorThrower
+    @Override
     public void maybeThrowError(int i) throws IOException {
         IOException iOException = this.fatalError;
         if (iOException != null) {
@@ -150,9 +144,7 @@ public final class Loader implements LoaderErrorThrower {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public final class LoadTask<T extends Loadable> extends Handler implements Runnable {
+    private final class LoadTask<T extends Loadable> extends Handler implements Runnable {
         private static final int MSG_FATAL_ERROR = 4;
         private static final int MSG_FINISH = 2;
         private static final int MSG_IO_EXCEPTION = 3;
@@ -220,7 +212,7 @@ public final class Loader implements LoaderErrorThrower {
             }
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             boolean z;
             try {
@@ -272,7 +264,7 @@ public final class Loader implements LoaderErrorThrower {
             }
         }
 
-        @Override // android.os.Handler
+        @Override
         public void handleMessage(Message message) {
             long retryDelayMillis;
             if (this.released) {
@@ -342,16 +334,14 @@ public final class Loader implements LoaderErrorThrower {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class ReleaseTask implements Runnable {
+    private static final class ReleaseTask implements Runnable {
         private final ReleaseCallback callback;
 
         public ReleaseTask(ReleaseCallback releaseCallback) {
             this.callback = releaseCallback;
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             this.callback.onLoaderReleased();
         }

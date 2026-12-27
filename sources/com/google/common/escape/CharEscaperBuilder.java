@@ -5,12 +5,10 @@ import java.util.HashMap;
 import java.util.Map;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class CharEscaperBuilder {
     private int max = -1;
     private final Map<Character, String> map = new HashMap();
 
-    /* loaded from: classes4.dex */
     private static class CharArrayDecorator extends CharEscaper {
         private final int replaceLength;
         private final char[][] replacements;
@@ -20,7 +18,7 @@ public final class CharEscaperBuilder {
             this.replaceLength = replacements.length;
         }
 
-        @Override // com.google.common.escape.CharEscaper, com.google.common.escape.Escaper
+        @Override
         public String escape(String s) {
             int length = s.length();
             for (int i = 0; i < length; i++) {
@@ -33,10 +31,9 @@ public final class CharEscaperBuilder {
             return s;
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // com.google.common.escape.CharEscaper
+        @Override
         @CheckForNull
-        public char[] escape(char c) {
+        protected char[] escape(char c) {
             if (c < this.replaceLength) {
                 return this.replacements[c];
             }

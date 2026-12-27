@@ -35,25 +35,20 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function4;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.ranges.IntRange;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: DatePicker.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class DatePickerKt$HorizontalMonthsList$1 implements Function2<Composer, Integer, Unit> {
-    final /* synthetic */ CalendarModel $calendarModel;
-    final /* synthetic */ DatePickerColors $colors;
-    final /* synthetic */ DatePickerFormatter $dateFormatter;
-    final /* synthetic */ CalendarMonth $firstMonth;
-    final /* synthetic */ LazyListState $lazyListState;
-    final /* synthetic */ Function1<Long, Unit> $onDateSelectionChange;
-    final /* synthetic */ SelectableDates $selectableDates;
-    final /* synthetic */ Long $selectedDateMillis;
-    final /* synthetic */ CalendarDate $today;
-    final /* synthetic */ IntRange $yearRange;
+final class DatePickerKt$HorizontalMonthsList$1 implements Function2<Composer, Integer, Unit> {
+    final CalendarModel $calendarModel;
+    final DatePickerColors $colors;
+    final DatePickerFormatter $dateFormatter;
+    final CalendarMonth $firstMonth;
+    final LazyListState $lazyListState;
+    final Function1<Long, Unit> $onDateSelectionChange;
+    final SelectableDates $selectableDates;
+    final Long $selectedDateMillis;
+    final CalendarDate $today;
+    final IntRange $yearRange;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Multi-variable type inference failed */
-    public DatePickerKt$HorizontalMonthsList$1(LazyListState lazyListState, IntRange intRange, CalendarModel calendarModel, CalendarMonth calendarMonth, Function1<? super Long, Unit> function1, CalendarDate calendarDate, Long l, DatePickerFormatter datePickerFormatter, SelectableDates selectableDates, DatePickerColors datePickerColors) {
+    DatePickerKt$HorizontalMonthsList$1(LazyListState lazyListState, IntRange intRange, CalendarModel calendarModel, CalendarMonth calendarMonth, Function1<? super Long, Unit> function1, CalendarDate calendarDate, Long l, DatePickerFormatter datePickerFormatter, SelectableDates selectableDates, DatePickerColors datePickerColors) {
         this.$lazyListState = lazyListState;
         this.$yearRange = intRange;
         this.$calendarModel = calendarModel;
@@ -66,18 +61,16 @@ public final class DatePickerKt$HorizontalMonthsList$1 implements Function2<Comp
         this.$colors = datePickerColors;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final float invoke$lambda$3$lambda$2$lambda$0() {
+    static final float invoke$lambda$3$lambda$2$lambda$0() {
         return 0.0f;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final float invoke$lambda$3$lambda$2$lambda$1() {
+    static final float invoke$lambda$3$lambda$2$lambda$1() {
         return 0.0f;
     }
 
-    @Override // kotlin.jvm.functions.Function2
-    public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    @Override
+    public Unit invoke(Composer composer, Integer num) {
         invoke(composer, num.intValue());
         return Unit.INSTANCE;
     }
@@ -95,8 +88,8 @@ public final class DatePickerKt$HorizontalMonthsList$1 implements Function2<Comp
         ComposerKt.sourceInformationMarkerStart(composer, -1976451760, "CC(remember):DatePicker.kt#9igjgp");
         Object rememberedValue = composer.rememberedValue();
         if (rememberedValue == Composer.Companion.getEmpty()) {
-            rememberedValue = new Function1() { // from class: androidx.compose.material3.DatePickerKt$HorizontalMonthsList$1$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function1
+            rememberedValue = new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return DatePickerKt$HorizontalMonthsList$1.invoke$lambda$3$lambda$2((SemanticsPropertyReceiver) obj);
                 }
@@ -120,8 +113,8 @@ public final class DatePickerKt$HorizontalMonthsList$1 implements Function2<Comp
         final DatePickerColors datePickerColors = this.$colors;
         Object rememberedValue2 = composer.rememberedValue();
         if (changedInstance || rememberedValue2 == Composer.Companion.getEmpty()) {
-            Function1 function12 = new Function1() { // from class: androidx.compose.material3.DatePickerKt$HorizontalMonthsList$1$$ExternalSyntheticLambda1
-                @Override // kotlin.jvm.functions.Function1
+            Function1 function12 = new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return DatePickerKt$HorizontalMonthsList$1.invoke$lambda$5$lambda$4(IntRange.this, calendarModel, calendarMonth, function1, calendarDate, l, datePickerFormatter, selectableDates, datePickerColors, (LazyListScope) obj);
                 }
@@ -136,15 +129,14 @@ public final class DatePickerKt$HorizontalMonthsList$1 implements Function2<Comp
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invoke$lambda$3$lambda$2(SemanticsPropertyReceiver semanticsPropertyReceiver) {
-        SemanticsPropertiesKt.setHorizontalScrollAxisRange(semanticsPropertyReceiver, new ScrollAxisRange(new Function0() { // from class: androidx.compose.material3.DatePickerKt$HorizontalMonthsList$1$$ExternalSyntheticLambda2
-            @Override // kotlin.jvm.functions.Function0
+    static final Unit invoke$lambda$3$lambda$2(SemanticsPropertyReceiver semanticsPropertyReceiver) {
+        SemanticsPropertiesKt.setHorizontalScrollAxisRange(semanticsPropertyReceiver, new ScrollAxisRange(new Function0() {
+            @Override
             public final Object invoke() {
                 return Float.valueOf(DatePickerKt$HorizontalMonthsList$1.invoke$lambda$3$lambda$2$lambda$0());
             }
-        }, new Function0() { // from class: androidx.compose.material3.DatePickerKt$HorizontalMonthsList$1$$ExternalSyntheticLambda3
-            @Override // kotlin.jvm.functions.Function0
+        }, new Function0() {
+            @Override
             public final Object invoke() {
                 return Float.valueOf(DatePickerKt$HorizontalMonthsList$1.invoke$lambda$3$lambda$2$lambda$1());
             }
@@ -152,11 +144,10 @@ public final class DatePickerKt$HorizontalMonthsList$1 implements Function2<Comp
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invoke$lambda$5$lambda$4(IntRange intRange, final CalendarModel calendarModel, final CalendarMonth calendarMonth, final Function1 function1, final CalendarDate calendarDate, final Long l, final DatePickerFormatter datePickerFormatter, final SelectableDates selectableDates, final DatePickerColors datePickerColors, LazyListScope lazyListScope) {
-        LazyListScope.items$default(lazyListScope, DatePickerKt.numberOfMonthsInRange(intRange), null, null, ComposableLambdaKt.composableLambdaInstance(72599078, true, new Function4<LazyItemScope, Integer, Composer, Integer, Unit>() { // from class: androidx.compose.material3.DatePickerKt$HorizontalMonthsList$1$2$1$1
-            @Override // kotlin.jvm.functions.Function4
-            public /* bridge */ /* synthetic */ Unit invoke(LazyItemScope lazyItemScope, Integer num, Composer composer, Integer num2) {
+    static final Unit invoke$lambda$5$lambda$4(IntRange intRange, final CalendarModel calendarModel, final CalendarMonth calendarMonth, final Function1 function1, final CalendarDate calendarDate, final Long l, final DatePickerFormatter datePickerFormatter, final SelectableDates selectableDates, final DatePickerColors datePickerColors, LazyListScope lazyListScope) {
+        LazyListScope.items$default(lazyListScope, DatePickerKt.numberOfMonthsInRange(intRange), null, null, ComposableLambdaKt.composableLambdaInstance(72599078, true, new Function4<LazyItemScope, Integer, Composer, Integer, Unit>() {
+            @Override
+            public Unit invoke(LazyItemScope lazyItemScope, Integer num, Composer composer, Integer num2) {
                 invoke(lazyItemScope, num.intValue(), composer, num2.intValue());
                 return Unit.INSTANCE;
             }

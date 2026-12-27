@@ -49,24 +49,19 @@ import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.reflect.KFunction;
 import okhttp3.internal.ws.WebSocketProtocol;
-/* compiled from: NewVersionAvailableDialog.kt */
 @Metadata(d1 = {"\u00002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\u001aC\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\f\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00010\u00052\f\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\u00010\u0005H\u0007b\u0002\b\bb\f\b\t\u0012\b\b\n\u0012\u0004\b\b(\u000b¢\u0006\u0002\u0010\u0007\u001aQ\u0010\f\u001a\u00020\u00012\u0006\u0010\r\u001a\u00020\u000e2\f\u0010\u000f\u001a\b\u0012\u0004\u0012\u00020\u00010\u00052\f\u0010\u0010\u001a\b\u0012\u0004\u0012\u00020\u00010\u0005H\u0001b\f\b\u0012\u0012\b\b\u0013\u0012\u0004\b\u0003\u0010\u0004b\u0002\b\bb\f\b\t\u0012\b\b\n\u0012\u0004\b\b(\u000b¢\u0006\u0002\u0010\u0011\u001aI\u0010\u0014\u001a\u00020\u00012\f\u0010\u000f\u001a\b\u0012\u0004\u0012\u00020\u00010\u00052\f\u0010\u0010\u001a\b\u0012\u0004\u0012\u00020\u00010\u0005H\u0001b\f\b\u0012\u0012\b\b\u0013\u0012\u0004\b\u0003\u0010\u0004b\u0002\b\bb\f\b\t\u0012\b\b\n\u0012\u0004\b\b(\u000b¢\u0006\u0002\u0010\u0015¨\u0006\u0016²\u0006\n\u0010\r\u001a\u00020\u000eX\u008a\u0084\u0002"}, d2 = {"NewVersionAvailableDialogRoute", "", "component", "Lcom/miami/game/feature/download/dialog/ui/common/CommonDialogComponent;", "onBackClick", "Lkotlin/Function0;", "navigateToDownloadScreen", "(Lcom/miami/game/feature/download/dialog/ui/common/CommonDialogComponent;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;I)V", "Landroidx/compose/runtime/Composable;", "Landroidx/compose/runtime/ComposableTarget;", "applier", "androidx.compose.ui.UiComposable", "NewVersionAvailableDialogScreen", "uiState", "Lcom/miami/game/feature/download/dialog/ui/common/model/CommonDialogUiState;", "onConfirm", "onDismiss", "(Lcom/miami/game/feature/download/dialog/ui/common/model/CommonDialogUiState;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;I)V", "Landroidx/annotation/VisibleForTesting;", "otherwise", "NewVersionAvailableDialogContent", "(Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;I)V", "dialogs"}, k = 2, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class NewVersionAvailableDialogKt {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit NewVersionAvailableDialogContent$lambda$1(Function0 function0, Function0 function02, int i, Composer composer, int i2) {
+    static final Unit NewVersionAvailableDialogContent$lambda$1(Function0 function0, Function0 function02, int i, Composer composer, int i2) {
         NewVersionAvailableDialogContent(function0, function02, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit NewVersionAvailableDialogRoute$lambda$4(CommonDialogComponent commonDialogComponent, Function0 function0, Function0 function02, int i, Composer composer, int i2) {
+    static final Unit NewVersionAvailableDialogRoute$lambda$4(CommonDialogComponent commonDialogComponent, Function0 function0, Function0 function02, int i, Composer composer, int i2) {
         NewVersionAvailableDialogRoute(commonDialogComponent, function0, function02, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit NewVersionAvailableDialogScreen$lambda$0(CommonDialogUiState commonDialogUiState, Function0 function0, Function0 function02, int i, Composer composer, int i2) {
+    static final Unit NewVersionAvailableDialogScreen$lambda$0(CommonDialogUiState commonDialogUiState, Function0 function0, Function0 function02, int i, Composer composer, int i2) {
         NewVersionAvailableDialogScreen(commonDialogUiState, function0, function02, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
@@ -141,8 +136,8 @@ public final class NewVersionAvailableDialogKt {
         }
         ScopeUpdateScope endRestartGroup = composer2.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: com.miami.game.feature.download.dialog.ui.download.NewVersionAvailableDialogKt$$ExternalSyntheticLambda5
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return NewVersionAvailableDialogKt.NewVersionAvailableDialogRoute$lambda$4(CommonDialogComponent.this, onBackClick, navigateToDownloadScreen, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -178,8 +173,8 @@ public final class NewVersionAvailableDialogKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: com.miami.game.feature.download.dialog.ui.download.NewVersionAvailableDialogKt$$ExternalSyntheticLambda2
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return NewVersionAvailableDialogKt.NewVersionAvailableDialogScreen$lambda$0(CommonDialogUiState.this, onConfirm, onDismiss, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -210,8 +205,8 @@ public final class NewVersionAvailableDialogKt {
                 ComposerKt.traceEventStart(960090197, i2, -1, "com.miami.game.feature.download.dialog.ui.download.NewVersionAvailableDialogContent (NewVersionAvailableDialog.kt:67)");
             }
             function0 = onDismiss;
-            DialogFrameKt.DialogFrame(Integer.valueOf(R.drawable.dialog_frame_background_download_icon), function0, null, ComposableLambdaKt.rememberComposableLambda(-706152386, true, new Function2() { // from class: com.miami.game.feature.download.dialog.ui.download.NewVersionAvailableDialogKt$$ExternalSyntheticLambda3
-                @Override // kotlin.jvm.functions.Function2
+            DialogFrameKt.DialogFrame(Integer.valueOf(R.drawable.dialog_frame_background_download_icon), function0, null, ComposableLambdaKt.rememberComposableLambda(-706152386, true, new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return NewVersionAvailableDialogKt.NewVersionAvailableDialogContent$lambda$0(Function0.this, onConfirm, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -222,8 +217,8 @@ public final class NewVersionAvailableDialogKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: com.miami.game.feature.download.dialog.ui.download.NewVersionAvailableDialogKt$$ExternalSyntheticLambda4
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return NewVersionAvailableDialogKt.NewVersionAvailableDialogContent$lambda$1(Function0.this, function0, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -231,8 +226,7 @@ public final class NewVersionAvailableDialogKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit NewVersionAvailableDialogContent$lambda$0(final Function0 function0, final Function0 function02, Composer composer, int i) {
+    static final Unit NewVersionAvailableDialogContent$lambda$0(final Function0 function0, final Function0 function02, Composer composer, int i) {
         ComposerKt.sourceInformation(composer, "C69@2525L10,69@2498L93,72@2619L85,71@2600L217,79@2826L419:NewVersionAvailableDialog.kt#as3uag");
         if (composer.shouldExecute((i & 3) != 2, i & 1)) {
             if (ComposerKt.isTraceInProgress()) {
@@ -270,8 +264,8 @@ public final class NewVersionAvailableDialogKt {
             boolean changed = composer.changed(function0);
             Object rememberedValue = composer.rememberedValue();
             if (changed || rememberedValue == Composer.Companion.getEmpty()) {
-                rememberedValue = new Function0() { // from class: com.miami.game.feature.download.dialog.ui.download.NewVersionAvailableDialogKt$$ExternalSyntheticLambda0
-                    @Override // kotlin.jvm.functions.Function0
+                rememberedValue = new Function0() {
+                    @Override
                     public final Object invoke() {
                         Unit NewVersionAvailableDialogContent$lambda$0$0$0$0;
                         NewVersionAvailableDialogContent$lambda$0$0$0$0 = NewVersionAvailableDialogKt.NewVersionAvailableDialogContent$lambda$0$0$0$0(Function0.this);
@@ -286,8 +280,8 @@ public final class NewVersionAvailableDialogKt {
             boolean changed2 = composer.changed(function02);
             Object rememberedValue2 = composer.rememberedValue();
             if (changed2 || rememberedValue2 == Composer.Companion.getEmpty()) {
-                rememberedValue2 = new Function0() { // from class: com.miami.game.feature.download.dialog.ui.download.NewVersionAvailableDialogKt$$ExternalSyntheticLambda1
-                    @Override // kotlin.jvm.functions.Function0
+                rememberedValue2 = new Function0() {
+                    @Override
                     public final Object invoke() {
                         Unit NewVersionAvailableDialogContent$lambda$0$0$1$0;
                         NewVersionAvailableDialogContent$lambda$0$0$1$0 = NewVersionAvailableDialogKt.NewVersionAvailableDialogContent$lambda$0$0$1$0(Function0.this);
@@ -313,13 +307,11 @@ public final class NewVersionAvailableDialogKt {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit NewVersionAvailableDialogContent$lambda$0$0$0$0(Function0 function0) {
         function0.invoke();
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit NewVersionAvailableDialogContent$lambda$0$0$1$0(Function0 function0) {
         function0.invoke();
         return Unit.INSTANCE;

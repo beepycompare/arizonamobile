@@ -1,74 +1,83 @@
 package androidx.compose.animation;
 
-import androidx.compose.animation.core.Animatable;
 import androidx.media3.extractor.ts.TsExtractor;
 import kotlin.Metadata;
-import kotlin.ResultKt;
 import kotlin.Unit;
 import kotlin.coroutines.Continuation;
-import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.coroutines.jvm.internal.DebugMetadata;
 import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.CoroutineScope;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: LookaheadAnimationVisualDebugHelper.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 1, 0}, xi = 48)
 @DebugMetadata(c = "androidx.compose.animation.LookaheadAnimationVisualDebugHelper$onDetach$1", f = "LookaheadAnimationVisualDebugHelper.kt", i = {}, l = {132, TsExtractor.TS_STREAM_TYPE_E_AC3}, m = "invokeSuspend", n = {}, s = {}, v = 1)
-/* loaded from: classes.dex */
-public final class LookaheadAnimationVisualDebugHelper$onDetach$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+final class LookaheadAnimationVisualDebugHelper$onDetach$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
     int label;
-    final /* synthetic */ LookaheadAnimationVisualDebugHelper this$0;
+    final LookaheadAnimationVisualDebugHelper this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public LookaheadAnimationVisualDebugHelper$onDetach$1(LookaheadAnimationVisualDebugHelper lookaheadAnimationVisualDebugHelper, Continuation<? super LookaheadAnimationVisualDebugHelper$onDetach$1> continuation) {
+    LookaheadAnimationVisualDebugHelper$onDetach$1(LookaheadAnimationVisualDebugHelper lookaheadAnimationVisualDebugHelper, Continuation<? super LookaheadAnimationVisualDebugHelper$onDetach$1> continuation) {
         super(2, continuation);
         this.this$0 = lookaheadAnimationVisualDebugHelper;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         return new LookaheadAnimationVisualDebugHelper$onDetach$1(this.this$0, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
         return ((LookaheadAnimationVisualDebugHelper$onDetach$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x0030, code lost:
-        if (r5.stop(r4) == r0) goto L14;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:14:0x0042, code lost:
-        if (r5.stop(r4) == r0) goto L14;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:15:0x0044, code lost:
-        return r0;
-     */
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final Object invokeSuspend(Object obj) {
-        Animatable animatable;
-        Animatable animatable2;
-        Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        int i = this.label;
-        if (i == 0) {
-            ResultKt.throwOnFailure(obj);
-            animatable = this.this$0.reverseProgress;
-            this.label = 1;
-        } else if (i != 1) {
-            if (i == 2) {
-                ResultKt.throwOnFailure(obj);
-                return Unit.INSTANCE;
-            }
-            throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-        } else {
-            ResultKt.throwOnFailure(obj);
-        }
-        animatable2 = this.this$0.restartProgress;
-        this.label = 2;
+    public final java.lang.Object invokeSuspend(java.lang.Object r5) {
+        /*
+            r4 = this;
+            java.lang.Object r0 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            int r1 = r4.label
+            r2 = 2
+            r3 = 1
+            if (r1 == 0) goto L1e
+            if (r1 == r3) goto L1a
+            if (r1 != r2) goto L12
+            kotlin.ResultKt.throwOnFailure(r5)
+            goto L45
+        L12:
+            java.lang.IllegalStateException r4 = new java.lang.IllegalStateException
+            java.lang.String r5 = "call to 'resume' before 'invoke' with coroutine"
+            r4.<init>(r5)
+            throw r4
+        L1a:
+            kotlin.ResultKt.throwOnFailure(r5)
+            goto L33
+        L1e:
+            kotlin.ResultKt.throwOnFailure(r5)
+            androidx.compose.animation.LookaheadAnimationVisualDebugHelper r5 = r4.this$0
+            androidx.compose.animation.core.Animatable r5 = androidx.compose.animation.LookaheadAnimationVisualDebugHelper.access$getReverseProgress$p(r5)
+            r1 = r4
+            kotlin.coroutines.Continuation r1 = (kotlin.coroutines.Continuation) r1
+            r4.label = r3
+            java.lang.Object r5 = r5.stop(r1)
+            if (r5 != r0) goto L33
+            goto L44
+        L33:
+            androidx.compose.animation.LookaheadAnimationVisualDebugHelper r5 = r4.this$0
+            androidx.compose.animation.core.Animatable r5 = androidx.compose.animation.LookaheadAnimationVisualDebugHelper.access$getRestartProgress$p(r5)
+            r1 = r4
+            kotlin.coroutines.Continuation r1 = (kotlin.coroutines.Continuation) r1
+            r4.label = r2
+            java.lang.Object r4 = r5.stop(r1)
+            if (r4 != r0) goto L45
+        L44:
+            return r0
+        L45:
+            kotlin.Unit r4 = kotlin.Unit.INSTANCE
+            return r4
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.animation.LookaheadAnimationVisualDebugHelper$onDetach$1.invokeSuspend(java.lang.Object):java.lang.Object");
     }
 }

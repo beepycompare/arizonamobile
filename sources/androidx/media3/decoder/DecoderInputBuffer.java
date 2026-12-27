@@ -9,7 +9,6 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 import java.nio.ByteBuffer;
 import org.checkerframework.checker.nullness.qual.EnsuresNonNull;
-/* loaded from: classes3.dex */
 public class DecoderInputBuffer extends Buffer {
     public static final int BUFFER_REPLACEMENT_MODE_DIRECT = 2;
     public static final int BUFFER_REPLACEMENT_MODE_DISABLED = 0;
@@ -26,7 +25,6 @@ public class DecoderInputBuffer extends Buffer {
     @Target({ElementType.TYPE_USE})
     @Documented
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes3.dex */
     public @interface BufferReplacementMode {
     }
 
@@ -34,7 +32,6 @@ public class DecoderInputBuffer extends Buffer {
         MediaLibraryInfo.registerModule("media3.decoder");
     }
 
-    /* loaded from: classes3.dex */
     public static final class InsufficientCapacityException extends IllegalStateException {
         public final int currentCapacity;
         public final int requiredCapacity;
@@ -109,7 +106,7 @@ public class DecoderInputBuffer extends Buffer {
         }
     }
 
-    @Override // androidx.media3.decoder.Buffer
+    @Override
     public void clear() {
         super.clear();
         ByteBuffer byteBuffer = this.data;

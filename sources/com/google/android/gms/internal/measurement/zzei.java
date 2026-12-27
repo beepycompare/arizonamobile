@@ -4,23 +4,18 @@ import android.os.Bundle;
 import android.os.RemoteException;
 import com.google.android.gms.common.internal.Preconditions;
 import java.util.Objects;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement-sdk-api@@23.2.0 */
-/* loaded from: classes4.dex */
-public final class zzei extends zzeo {
-    final /* synthetic */ Bundle zza;
-    final /* synthetic */ zzez zzb;
+final class zzei extends zzeo {
+    final Bundle zza;
+    final zzez zzb;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzei(zzez zzezVar, Bundle bundle) {
+    zzei(zzez zzezVar, Bundle bundle) {
         super(zzezVar, true);
         this.zza = bundle;
         Objects.requireNonNull(zzezVar);
         this.zzb = zzezVar;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzeo
+    @Override
     final void zza() throws RemoteException {
         ((zzcp) Preconditions.checkNotNull(this.zzb.zzS())).setDefaultEventParameters(this.zza);
     }

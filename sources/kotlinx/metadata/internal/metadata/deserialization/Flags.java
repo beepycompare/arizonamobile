@@ -2,7 +2,6 @@ package kotlinx.metadata.internal.metadata.deserialization;
 
 import kotlinx.metadata.internal.metadata.ProtoBuf;
 import kotlinx.metadata.internal.protobuf.Internal;
-/* loaded from: classes5.dex */
 public class Flags {
     public static final FlagField<ProtoBuf.Class.Kind> CLASS_KIND;
     public static final BooleanFlagField DECLARES_DEFAULT_VALUE;
@@ -47,61 +46,85 @@ public class Flags {
     public static final BooleanFlagField SUSPEND_TYPE;
     public static final FlagField<ProtoBuf.Visibility> VISIBILITY;
 
-    /* JADX WARN: Removed duplicated region for block: B:21:0x0036  */
-    /* JADX WARN: Removed duplicated region for block: B:22:0x003b  */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x0040  */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x0045  */
-    /* JADX WARN: Removed duplicated region for block: B:25:0x004a  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private static /* synthetic */ void $$$reportNull$$$0(int i) {
-        Object[] objArr = new Object[3];
-        if (i != 1) {
-            if (i == 2) {
-                objArr[0] = "kind";
-            } else if (i != 5) {
-                if (i != 6) {
-                    if (i != 8) {
-                        if (i != 9) {
-                            if (i != 11) {
-                                objArr[0] = "visibility";
-                            }
-                        }
-                    }
-                }
-                objArr[0] = "memberKind";
+    private static void $$$reportNull$$$0(int r5) {
+        /*
+            r0 = 3
+            java.lang.Object[] r0 = new java.lang.Object[r0]
+            r1 = 0
+            r2 = 2
+            r3 = 1
+            if (r5 == r3) goto L2b
+            if (r5 == r2) goto L26
+            r4 = 5
+            if (r5 == r4) goto L2b
+            r4 = 6
+            if (r5 == r4) goto L21
+            r4 = 8
+            if (r5 == r4) goto L2b
+            r4 = 9
+            if (r5 == r4) goto L21
+            r4 = 11
+            if (r5 == r4) goto L2b
+            java.lang.String r4 = "visibility"
+            r0[r1] = r4
+            goto L2f
+        L21:
+            java.lang.String r4 = "memberKind"
+            r0[r1] = r4
+            goto L2f
+        L26:
+            java.lang.String r4 = "kind"
+            r0[r1] = r4
+            goto L2f
+        L2b:
+            java.lang.String r4 = "modality"
+            r0[r1] = r4
+        L2f:
+            java.lang.String r1 = "kotlinx/metadata/internal/metadata/deserialization/Flags"
+            r0[r3] = r1
+            switch(r5) {
+                case 3: goto L4a;
+                case 4: goto L45;
+                case 5: goto L45;
+                case 6: goto L45;
+                case 7: goto L40;
+                case 8: goto L40;
+                case 9: goto L40;
+                case 10: goto L3b;
+                case 11: goto L3b;
+                default: goto L36;
             }
-            objArr[1] = "kotlinx/metadata/internal/metadata/deserialization/Flags";
-            switch (i) {
-                case 3:
-                    objArr[2] = "getConstructorFlags";
-                    break;
-                case 4:
-                case 5:
-                case 6:
-                    objArr[2] = "getFunctionFlags";
-                    break;
-                case 7:
-                case 8:
-                case 9:
-                    objArr[2] = "getPropertyFlags";
-                    break;
-                case 10:
-                case 11:
-                    objArr[2] = "getAccessorFlags";
-                    break;
-                default:
-                    objArr[2] = "getClassFlags";
-                    break;
-            }
-            throw new IllegalArgumentException(String.format("Argument for @NotNull parameter '%s' of %s.%s must not be null", objArr));
-        }
-        objArr[0] = "modality";
-        objArr[1] = "kotlinx/metadata/internal/metadata/deserialization/Flags";
-        switch (i) {
-        }
-        throw new IllegalArgumentException(String.format("Argument for @NotNull parameter '%s' of %s.%s must not be null", objArr));
+        L36:
+            java.lang.String r5 = "getClassFlags"
+            r0[r2] = r5
+            goto L4e
+        L3b:
+            java.lang.String r5 = "getAccessorFlags"
+            r0[r2] = r5
+            goto L4e
+        L40:
+            java.lang.String r5 = "getPropertyFlags"
+            r0[r2] = r5
+            goto L4e
+        L45:
+            java.lang.String r5 = "getFunctionFlags"
+            r0[r2] = r5
+            goto L4e
+        L4a:
+            java.lang.String r5 = "getConstructorFlags"
+            r0[r2] = r5
+        L4e:
+            java.lang.String r5 = "Argument for @NotNull parameter '%s' of %s.%s must not be null"
+            java.lang.String r5 = java.lang.String.format(r5, r0)
+            java.lang.IllegalArgumentException r0 = new java.lang.IllegalArgumentException
+            r0.<init>(r5)
+            throw r0
+        */
+        throw new UnsupportedOperationException("Method not decompiled: kotlinx.metadata.internal.metadata.deserialization.Flags.$$$reportNull$$$0(int):void");
     }
 
     protected Flags() {
@@ -257,7 +280,6 @@ public class Flags {
         return HAS_ANNOTATIONS.toFlags(Boolean.valueOf(z)) | VISIBILITY.toFlags(visibility);
     }
 
-    /* loaded from: classes5.dex */
     public static abstract class FlagField<E> {
         public final int bitWidth;
         public final int offset;
@@ -266,12 +288,10 @@ public class Flags {
 
         public abstract int toFlags(E e);
 
-        /* JADX WARN: Incorrect types in method signature: <E::Lkotlinx/metadata/internal/protobuf/Internal$EnumLite;>(Lkotlinx/metadata/internal/metadata/deserialization/Flags$FlagField<*>;[TE;)Lkotlinx/metadata/internal/metadata/deserialization/Flags$FlagField<TE;>; */
         public static FlagField after(FlagField flagField, Internal.EnumLite[] enumLiteArr) {
             return new EnumLiteFlagField(flagField.offset + flagField.bitWidth, enumLiteArr);
         }
 
-        /* JADX WARN: Incorrect types in method signature: <E::Lkotlinx/metadata/internal/protobuf/Internal$EnumLite;>([TE;)Lkotlinx/metadata/internal/metadata/deserialization/Flags$FlagField<TE;>; */
         public static FlagField first(Internal.EnumLite[] enumLiteArr) {
             return new EnumLiteFlagField(0, enumLiteArr);
         }
@@ -290,9 +310,8 @@ public class Flags {
         }
     }
 
-    /* loaded from: classes5.dex */
     public static class BooleanFlagField extends FlagField<Boolean> {
-        private static /* synthetic */ void $$$reportNull$$$0(int i) {
+        private static void $$$reportNull$$$0(int i) {
             throw new IllegalStateException(String.format("@NotNull method %s.%s must not return null", "kotlinx/metadata/internal/metadata/deserialization/Flags$BooleanFlagField", "get"));
         }
 
@@ -300,8 +319,7 @@ public class Flags {
             super(i, 1);
         }
 
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // kotlinx.metadata.internal.metadata.deserialization.Flags.FlagField
+        @Override
         public Boolean get(int i) {
             Boolean valueOf = Boolean.valueOf(((1 << this.offset) & i) != 0);
             if (valueOf == null) {
@@ -310,7 +328,7 @@ public class Flags {
             return valueOf;
         }
 
-        @Override // kotlinx.metadata.internal.metadata.deserialization.Flags.FlagField
+        @Override
         public int toFlags(Boolean bool) {
             if (bool.booleanValue()) {
                 return 1 << this.offset;
@@ -323,18 +341,15 @@ public class Flags {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes5.dex */
-    public static class EnumLiteFlagField<E extends Internal.EnumLite> extends FlagField<E> {
+    private static class EnumLiteFlagField<E extends Internal.EnumLite> extends FlagField<E> {
         private final E[] values;
 
-        private static /* synthetic */ void $$$reportNull$$$0(int i) {
+        private static void $$$reportNull$$$0(int i) {
             throw new IllegalArgumentException(String.format("Argument for @NotNull parameter '%s' of %s.%s must not be null", "enumEntries", "kotlinx/metadata/internal/metadata/deserialization/Flags$EnumLiteFlagField", "bitWidth"));
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // kotlinx.metadata.internal.metadata.deserialization.Flags.FlagField
-        public /* bridge */ /* synthetic */ int toFlags(Object obj) {
+        @Override
+        public int toFlags(Object obj) {
             return toFlags((EnumLiteFlagField<E>) ((Internal.EnumLite) obj));
         }
 
@@ -359,7 +374,7 @@ public class Flags {
             throw new IllegalStateException("Empty enum: " + eArr.getClass());
         }
 
-        @Override // kotlinx.metadata.internal.metadata.deserialization.Flags.FlagField
+        @Override
         public E get(int i) {
             E[] eArr;
             int i2 = (i & (((1 << this.bitWidth) - 1) << this.offset)) >> this.offset;

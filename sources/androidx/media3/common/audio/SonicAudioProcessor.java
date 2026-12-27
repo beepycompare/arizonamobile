@@ -5,7 +5,6 @@ import androidx.media3.common.util.Util;
 import com.google.common.base.Preconditions;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
-/* loaded from: classes2.dex */
 public final class SonicAudioProcessor implements AudioProcessor {
     private static final float CLOSE_THRESHOLD = 1.0E-4f;
     private static final int MIN_BYTES_FOR_DURATION_SCALING_CALCULATION = 1024;
@@ -30,8 +29,7 @@ public final class SonicAudioProcessor implements AudioProcessor {
         this(false);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public SonicAudioProcessor(boolean z) {
+    SonicAudioProcessor(boolean z) {
         this.speed = 1.0f;
         this.pitch = 1.0f;
         this.pendingInputAudioFormat = AudioProcessor.AudioFormat.NOT_SET;
@@ -94,12 +92,12 @@ public final class SonicAudioProcessor implements AudioProcessor {
         return this.inputBytes - ((Sonic) Preconditions.checkNotNull(this.sonic)).getPendingInputBytes();
     }
 
-    @Override // androidx.media3.common.audio.AudioProcessor
+    @Override
     public long getDurationAfterProcessorApplied(long j) {
         return getPlayoutDuration(j);
     }
 
-    @Override // androidx.media3.common.audio.AudioProcessor
+    @Override
     public AudioProcessor.AudioFormat configure(AudioProcessor.AudioFormat audioFormat) throws AudioProcessor.UnhandledAudioFormatException {
         if (audioFormat.encoding != 2 && audioFormat.encoding != 4) {
             throw new AudioProcessor.UnhandledAudioFormatException(audioFormat);
@@ -115,7 +113,7 @@ public final class SonicAudioProcessor implements AudioProcessor {
         return audioFormat2;
     }
 
-    @Override // androidx.media3.common.audio.AudioProcessor
+    @Override
     public boolean isActive() {
         if (this.pendingOutputAudioFormat.sampleRate != -1) {
             return this.shouldBeActiveWithDefaultParameters || !areParametersSetToDefaultValues();
@@ -127,7 +125,7 @@ public final class SonicAudioProcessor implements AudioProcessor {
         return Math.abs(this.speed - 1.0f) < 1.0E-4f && Math.abs(this.pitch - 1.0f) < 1.0E-4f && this.pendingOutputAudioFormat.sampleRate == this.pendingInputAudioFormat.sampleRate;
     }
 
-    @Override // androidx.media3.common.audio.AudioProcessor
+    @Override
     public void queueInput(ByteBuffer byteBuffer) {
         if (byteBuffer.hasRemaining()) {
             this.inputBytes += byteBuffer.remaining();
@@ -135,7 +133,7 @@ public final class SonicAudioProcessor implements AudioProcessor {
         }
     }
 
-    @Override // androidx.media3.common.audio.AudioProcessor
+    @Override
     public void queueEndOfStream() {
         Sonic sonic = this.sonic;
         if (sonic != null) {
@@ -144,7 +142,7 @@ public final class SonicAudioProcessor implements AudioProcessor {
         this.inputEnded = true;
     }
 
-    @Override // androidx.media3.common.audio.AudioProcessor
+    @Override
     public ByteBuffer getOutput() {
         int outputSize;
         Sonic sonic = this.sonic;
@@ -164,7 +162,7 @@ public final class SonicAudioProcessor implements AudioProcessor {
         return byteBuffer;
     }
 
-    @Override // androidx.media3.common.audio.AudioProcessor
+    @Override
     public boolean isEnded() {
         if (this.inputEnded) {
             Sonic sonic = this.sonic;
@@ -173,7 +171,7 @@ public final class SonicAudioProcessor implements AudioProcessor {
         return false;
     }
 
-    @Override // androidx.media3.common.audio.AudioProcessor
+    @Override
     public void flush(AudioProcessor.StreamMetadata streamMetadata) {
         if (isActive()) {
             this.inputAudioFormat = this.pendingInputAudioFormat;
@@ -193,7 +191,7 @@ public final class SonicAudioProcessor implements AudioProcessor {
         this.inputEnded = false;
     }
 
-    @Override // androidx.media3.common.audio.AudioProcessor
+    @Override
     public void reset() {
         this.speed = 1.0f;
         this.pitch = 1.0f;

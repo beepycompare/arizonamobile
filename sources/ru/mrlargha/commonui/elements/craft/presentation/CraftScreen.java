@@ -16,17 +16,14 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.TextView;
-import androidx.cardview.widget.CardView;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.constraintlayout.widget.Group;
 import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.card.MaterialCardView;
-import com.google.firebase.analytics.FirebaseAnalytics;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Iterator;
-import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.CancellationException;
@@ -61,8 +58,6 @@ import ru.mrlargha.commonui.elements.craft.domain.CategoryItem;
 import ru.mrlargha.commonui.elements.craft.domain.CraftItem;
 import ru.mrlargha.commonui.elements.craft.domain.CraftItemInfo;
 import ru.mrlargha.commonui.elements.craft.domain.CraftResponse;
-import ru.mrlargha.commonui.elements.craft.domain.CraftStart;
-import ru.mrlargha.commonui.elements.craft.domain.CraftSuccess;
 import ru.mrlargha.commonui.elements.craft.domain.CraftTuningItems;
 import ru.mrlargha.commonui.elements.craft.domain.ItemColor;
 import ru.mrlargha.commonui.elements.craft.domain.NeedItems;
@@ -78,16 +73,12 @@ import ru.mrlargha.commonui.elements.craft.presentation.adapter.CraftMenuAdapter
 import ru.mrlargha.commonui.elements.craft.presentation.adapter.NeedResourcesAdapter;
 import ru.mrlargha.commonui.elements.inventory.domain.models.InventoryItem;
 import ru.mrlargha.commonui.elements.keyboard.customKeyboard.KeyboardEditText;
-import ru.mrlargha.commonui.utils.ConstantsKt;
 import ru.mrlargha.commonui.utils.GsonStore;
 import ru.mrlargha.commonui.utils.ItemsInfo;
 import ru.mrlargha.commonui.utils.StringKt;
 import ru.mrlargha.commonui.utils.UtilsKt;
 import ru.mrlargha.commonui.utils.emoji.ChatEmoji;
-import ru.mrlargha.commonui.utils.ui.money.MoneyElementKt;
-/* compiled from: CraftScreen.kt */
 @Metadata(d1 = {"\u0000æ\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0013\n\u0002\u0010\"\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\t\n\u0002\b\t\n\u0002\u0010\r\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\b\u0004\u0018\u0000 \u007f2\u00020\u00012\u00020\u0002:\u0003\u007f\u0080\u0001B\u0017\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\u0006\u0010\u0005\u001a\u00020\u0006¢\u0006\u0004\b\u0007\u0010\bJ\u0010\u0010E\u001a\u00020F2\u0006\u0010G\u001a\u000203H\u0002J\u0018\u0010H\u001a\u00020F2\u0006\u0010I\u001a\u00020J2\u0006\u0010K\u001a\u00020\u0006H\u0016J\b\u0010L\u001a\u00020FH\u0002J\u0010\u0010M\u001a\u00020F2\u0006\u0010G\u001a\u000203H\u0002J\u0010\u0010N\u001a\u00020F2\u0006\u0010O\u001a\u000203H\u0002J\u0010\u0010P\u001a\u00020F2\u0006\u0010O\u001a\u000203H\u0002J\b\u0010Q\u001a\u00020FH\u0002J\b\u0010R\u001a\u00020FH\u0002J\b\u0010S\u001a\u00020FH\u0002J\b\u0010T\u001a\u00020FH\u0002J\u0010\u00109\u001a\u00020F2\u0006\u0010U\u001a\u00020:H\u0002J\u0010\u0010<\u001a\u00020F2\u0006\u0010U\u001a\u00020:H\u0002J\b\u0010V\u001a\u00020FH\u0002J\u0010\u0010W\u001a\u00020F2\u0006\u0010X\u001a\u00020\u0010H\u0002J\u001a\u0010Y\u001a\u00020\u00102\b\u0010Z\u001a\u0004\u0018\u00010\u00102\u0006\u0010[\u001a\u00020\u0010H\u0002J\u001e\u0010\\\u001a\u00020F2\u0006\u0010X\u001a\u00020\u00102\f\u0010]\u001a\b\u0012\u0004\u0012\u00020\u00060^H\u0002J\u0010\u0010_\u001a\u00020F2\u0006\u0010`\u001a\u000207H\u0002J\u0010\u0010a\u001a\u00020F2\u0006\u0010X\u001a\u00020\u0010H\u0002J\u0010\u0010b\u001a\u00020F2\u0006\u0010X\u001a\u00020$H\u0002J\u0010\u0010c\u001a\u00020F2\u0006\u0010d\u001a\u000203H\u0002J\u0018\u0010e\u001a\b\u0012\u0004\u0012\u00020f06*\b\u0012\u0004\u0012\u00020C06H\u0002J\u0010\u0010g\u001a\u00020F2\u0006\u0010h\u001a\u00020iH\u0002J\u0010\u0010j\u001a\u00020F2\u0006\u0010G\u001a\u000203H\u0002J\u0018\u0010k\u001a\u00020i2\u0006\u0010l\u001a\u00020\u00062\u0006\u0010m\u001a\u00020\u0006H\u0002J\u0010\u0010n\u001a\u00020F2\u0006\u0010o\u001a\u00020\u0006H\u0002J\u0016\u0010p\u001a\b\u0012\u0004\u0012\u000207062\u0006\u0010o\u001a\u00020\u0006H\u0002J\u0012\u0010q\u001a\u00020F2\b\u0010r\u001a\u0004\u0018\u00010sH\u0002J\u0010\u0010t\u001a\u00020F2\u0006\u0010o\u001a\u00020\u0006H\u0002J\b\u0010u\u001a\u00020FH\u0002J\u0010\u0010v\u001a\u00020F2\u0006\u0010X\u001a\u00020$H\u0002J\u0010\u0010w\u001a\u00020\u00062\u0006\u0010x\u001a\u00020\u0006H\u0002J\u0018\u0010y\u001a\u00020F2\u0006\u0010K\u001a\u00020\u00062\u0006\u0010I\u001a\u00020JH\u0002J\u0010\u0010z\u001a\u00020F2\u0006\u0010d\u001a\u000203H\u0016J\u0010\u0010{\u001a\u00020F2\u0006\u0010|\u001a\u00020}H\u0016J\b\u0010~\u001a\u00020FH\u0002R\u000e\u0010\t\u001a\u00020\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u000eX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u000f\u001a\u0004\u0018\u00010\u0010X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010\u0011\u001a\b\u0012\u0004\u0012\u00020\u00130\u0012X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010\u0014\u001a\b\u0012\u0004\u0012\u00020\u00150\u0012X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0017X\u0082.¢\u0006\u0002\n\u0000R\u000e\u0010\u0018\u001a\u00020\u0019X\u0082.¢\u0006\u0002\n\u0000R\u000e\u0010\u001a\u001a\u00020\u001bX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001c\u001a\u00020\u0006X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001d\u001a\u00020\u0006X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001e\u001a\u00020\u001fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010 \u001a\u00020\u0006X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010!\u001a\u00020\u0006X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\"\u001a\u00020\u0006X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010#\u001a\u0004\u0018\u00010$X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010%\u001a\u00020\u0006X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010&\u001a\u00020\u0006X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010'\u001a\u00020(X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010)\u001a\u00020(X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010*\u001a\u00020\u0006X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010+\u001a\u00020\u0006X\u0082D¢\u0006\u0002\n\u0000R\u000e\u0010,\u001a\u00020-X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010.\u001a\u00020/X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u00100\u001a\u000201X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u00102\u001a\u000203X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u00104\u001a\u000203X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u00105\u001a\b\u0012\u0004\u0012\u00020706X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u00108\u001a\b\u0012\u0004\u0012\u00020706X\u0082\u000e¢\u0006\u0002\n\u0000R\u0016\u00109\u001a\n ;*\u0004\u0018\u00010:0:X\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010<\u001a\n ;*\u0004\u0018\u00010:0:X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010=\u001a\b\u0012\u0004\u0012\u00020\u000606X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010>\u001a\u000203X\u0082\u000e¢\u0006\u0002\n\u0000R\u0016\u0010?\u001a\n\u0012\u0004\u0012\u00020@\u0018\u000106X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010A\u001a\u000203X\u0082\u000e¢\u0006\u0002\n\u0000R\u0016\u0010B\u001a\n\u0012\u0004\u0012\u00020C\u0018\u000106X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010D\u001a\u000203X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\u0081\u0001"}, d2 = {"Lru/mrlargha/commonui/elements/craft/presentation/CraftScreen;", "Lru/mrlargha/commonui/core/SAMPUIElement;", "Lru/mrlargha/commonui/elements/authorization/presentation/InterfaceController;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "<init>", "(Landroid/app/Activity;I)V", "craftScreen", "Landroid/widget/FrameLayout;", "binding", "Lru/mrlargha/commonui/databinding/CraftScreenBinding;", "frontendNotifier", "Lru/mrlargha/commonui/core/IBackendNotifier;", "craftResponse", "Lru/mrlargha/commonui/elements/craft/domain/CraftResponse;", "categoryMenu", "", "Lru/mrlargha/commonui/elements/craft/domain/CategoryItem;", "colorsList", "Lru/mrlargha/commonui/elements/craft/domain/ItemColor;", "craftItemsAdapter", "Lru/mrlargha/commonui/elements/craft/presentation/adapter/CraftItemsAdapter;", "craftMenuAdapter", "Lru/mrlargha/commonui/elements/craft/presentation/adapter/CraftMenuAdapter;", "needResourcesAdapter", "Lru/mrlargha/commonui/elements/craft/presentation/adapter/NeedResourcesAdapter;", "craftItemsSelectedPosition", "craftMenuSelectedId", "colorsTypeAdapter", "Lru/mrlargha/commonui/elements/craft/presentation/adapter/ColorsTypeAdapter;", "selectedColor", "selectedColorPosition", "currentNumber", "currentCraftedItem", "Lru/mrlargha/commonui/elements/craft/domain/CraftItemInfo;", "currentItem", "currentItemIndex", "incrementHandler", "Landroid/os/Handler;", "newHandler", "progress", "progressIncrement", "db", "Lru/mrlargha/commonui/domain/db/AppDatabase;", "inventoryCollectorJob", "Lkotlinx/coroutines/CompletableJob;", "inventoryScope", "Lkotlinx/coroutines/CoroutineScope;", "isEnabledCraft", "", "isCancelClicked", "pagingCraftList", "", "Lru/mrlargha/commonui/elements/craft/domain/CraftItem;", "showingList", "fadeUpAnimation", "Landroid/view/animation/Animation;", "kotlin.jvm.PlatformType", "fadeDownAnimation", "tuningItems", "isDisableAll", "inventoryList", "Lru/mrlargha/commonui/elements/inventory/domain/models/InventoryItem;", "isCraftProcess", "needList", "Lru/mrlargha/commonui/elements/craft/domain/NeedItems;", "isRemovedFromStore", "setEnableEtResourcesCount", "", "isEnable", "onBackendMessageHandled", "data", "", "subId", "getInventoryList", "isEnabledCraftItem", "editNumber", "isPlus", "incrementFaster", "resetCraftNumber", "updateItemCountField", "updateItemCounts", "resetCraftAttempts", "animation", "defaultScreen", "fillColorsList", "response", "mergeCraftResponse", "currentResponse", "incomingResponse", "updateMenuCategories", "updatedCategoryIds", "", "editCraftItemUi", "craftItem", "initMenuCategories", "initItemUi", "setColorSelectionVisible", "visible", "toUi", "Lru/mrlargha/commonui/elements/craft/domain/NeedItemsUi;", "startProgressBarAnimation", "time", "", "isEnableButtons", "getItemFromInventory", "item", "successAmount", "initCraftItems", "clickedPos", "getCraftItems", "setItemDescription", "description", "", "updateVisibleCraftItems", "clearColor", "refreshData", "getTuningItem", "itemId", "sendRequest", "setVisible", "onRemovedFromStore", "reason", "Lru/mrlargha/commonui/core/cache/UIElementEvictionReason;", "closeScreen", "Companion", "Spawner", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class CraftScreen extends SAMPUIElement implements InterfaceController {
     private static final String CRAFT_SCREEN_TAG = "CRAFT_SCREEN_TAG";
     public static final Companion Companion = new Companion(null);
@@ -131,11 +122,9 @@ public final class CraftScreen extends SAMPUIElement implements InterfaceControl
     private List<CraftItem> showingList;
     private List<Integer> tuningItems;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void _init_$lambda$4(View view) {
+    static final void _init_$lambda$4(View view) {
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public CraftScreen(final Activity targetActivity, int i) {
         super(targetActivity, i);
         String jsonFromAssets;
@@ -151,14 +140,14 @@ public final class CraftScreen extends SAMPUIElement implements InterfaceControl
         this.categoryMenu = new ArrayList();
         this.colorsList = new ArrayList();
         Activity activity = targetActivity;
-        this.needResourcesAdapter = new NeedResourcesAdapter(activity, new Function1() { // from class: ru.mrlargha.commonui.elements.craft.presentation.CraftScreen$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        this.needResourcesAdapter = new NeedResourcesAdapter(activity, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return CraftScreen.needResourcesAdapter$lambda$0(CraftScreen.this, ((Integer) obj).intValue());
             }
         });
-        this.colorsTypeAdapter = new ColorsTypeAdapter(new Function2() { // from class: ru.mrlargha.commonui.elements.craft.presentation.CraftScreen$$ExternalSyntheticLambda26
-            @Override // kotlin.jvm.functions.Function2
+        this.colorsTypeAdapter = new ColorsTypeAdapter(new Function2() {
+            @Override
             public final Object invoke(Object obj, Object obj2) {
                 return CraftScreen.colorsTypeAdapter$lambda$0(CraftScreen.this, targetActivity, (ItemColor) obj, ((Integer) obj2).intValue());
             }
@@ -181,81 +170,81 @@ public final class CraftScreen extends SAMPUIElement implements InterfaceControl
         frameLayout.setClickable(true);
         SAMPUIElement.addViewToConstraintLayout$default(this, frameLayout, -1, -1, false, 8, null);
         final WeakReference weakReference = new WeakReference(this);
-        UtilsKt.checkItemsName(activity, UtilsKt.isArizonaType(), new Function1() { // from class: ru.mrlargha.commonui.elements.craft.presentation.CraftScreen$$ExternalSyntheticLambda27
-            @Override // kotlin.jvm.functions.Function1
+        UtilsKt.checkItemsName(activity, UtilsKt.isArizonaType(), new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return CraftScreen._init_$lambda$0(weakReference, ((Boolean) obj).booleanValue());
             }
         });
         updateItemCountField();
-        bind.btnBack.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.craft.presentation.CraftScreen$$ExternalSyntheticLambda1
-            @Override // android.view.View.OnClickListener
+        bind.btnBack.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 CraftScreen._init_$lambda$1(CraftScreen.this, targetActivity, view);
             }
         });
-        bind.btnEnableCreateItem.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.craft.presentation.CraftScreen$$ExternalSyntheticLambda2
-            @Override // android.view.View.OnClickListener
+        bind.btnEnableCreateItem.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 CraftScreen._init_$lambda$2(CraftScreen.this, view);
             }
         });
-        bind.successLayout.btnAcceptCraft.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.craft.presentation.CraftScreen$$ExternalSyntheticLambda3
-            @Override // android.view.View.OnClickListener
+        bind.successLayout.btnAcceptCraft.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 CraftScreen._init_$lambda$3(CraftScreen.this, view);
             }
         });
-        bind.successLayout.ivBgCraftResult.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.craft.presentation.CraftScreen$$ExternalSyntheticLambda4
-            @Override // android.view.View.OnClickListener
+        bind.successLayout.ivBgCraftResult.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 CraftScreen._init_$lambda$4(view);
             }
         });
-        bind.btnCancelCraft.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.craft.presentation.CraftScreen$$ExternalSyntheticLambda5
-            @Override // android.view.View.OnClickListener
+        bind.btnCancelCraft.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 CraftScreen._init_$lambda$5(CraftScreen.this, view);
             }
         });
-        bind.cvColor.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.craft.presentation.CraftScreen$$ExternalSyntheticLambda6
-            @Override // android.view.View.OnClickListener
+        bind.cvColor.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 CraftScreen._init_$lambda$6(CraftScreen.this, targetActivity, view);
             }
         });
-        bind.ivPlus.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.craft.presentation.CraftScreen$$ExternalSyntheticLambda7
-            @Override // android.view.View.OnClickListener
+        bind.ivPlus.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 CraftScreen.this.editNumber(true);
             }
         });
-        bind.ivPlus.setOnLongClickListener(new View.OnLongClickListener() { // from class: ru.mrlargha.commonui.elements.craft.presentation.CraftScreen$$ExternalSyntheticLambda11
-            @Override // android.view.View.OnLongClickListener
+        bind.ivPlus.setOnLongClickListener(new View.OnLongClickListener() {
+            @Override
             public final boolean onLongClick(View view) {
                 return CraftScreen._init_$lambda$8(CraftScreen.this, view);
             }
         });
-        bind.ivPlus.setOnTouchListener(new View.OnTouchListener() { // from class: ru.mrlargha.commonui.elements.craft.presentation.CraftScreen$$ExternalSyntheticLambda20
-            @Override // android.view.View.OnTouchListener
+        bind.ivPlus.setOnTouchListener(new View.OnTouchListener() {
+            @Override
             public final boolean onTouch(View view, MotionEvent motionEvent) {
                 return CraftScreen._init_$lambda$9(CraftScreen.this, view, motionEvent);
             }
         });
-        bind.ivMinus.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.craft.presentation.CraftScreen$$ExternalSyntheticLambda21
-            @Override // android.view.View.OnClickListener
+        bind.ivMinus.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 CraftScreen._init_$lambda$10(CraftScreen.this, view);
             }
         });
-        bind.ivMinus.setOnLongClickListener(new View.OnLongClickListener() { // from class: ru.mrlargha.commonui.elements.craft.presentation.CraftScreen$$ExternalSyntheticLambda22
-            @Override // android.view.View.OnLongClickListener
+        bind.ivMinus.setOnLongClickListener(new View.OnLongClickListener() {
+            @Override
             public final boolean onLongClick(View view) {
                 return CraftScreen._init_$lambda$11(CraftScreen.this, view);
             }
         });
-        bind.ivMinus.setOnTouchListener(new View.OnTouchListener() { // from class: ru.mrlargha.commonui.elements.craft.presentation.CraftScreen$$ExternalSyntheticLambda23
-            @Override // android.view.View.OnTouchListener
+        bind.ivMinus.setOnTouchListener(new View.OnTouchListener() {
+            @Override
             public final boolean onTouch(View view, MotionEvent motionEvent) {
                 return CraftScreen._init_$lambda$12(CraftScreen.this, view, motionEvent);
             }
@@ -292,15 +281,15 @@ public final class CraftScreen extends SAMPUIElement implements InterfaceControl
         Intrinsics.checkNotNullExpressionValue(containerProgress, "containerProgress");
         containerProgress.setVisibility(0);
         getInventoryList();
-        bind.ivItemIcon.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.craft.presentation.CraftScreen$$ExternalSyntheticLambda24
-            @Override // android.view.View.OnClickListener
+        bind.ivItemIcon.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 r0.sendRequest(4, StringKt.toStringJson(new SendDataInfo(CraftScreen.this.currentItem)));
             }
         });
         if (!UtilsKt.isArizonaType()) {
-            bind.etResourcesCount.setOnEditorActionListener(new TextView.OnEditorActionListener() { // from class: ru.mrlargha.commonui.elements.craft.presentation.CraftScreen$$ExternalSyntheticLambda25
-                @Override // android.widget.TextView.OnEditorActionListener
+            bind.etResourcesCount.setOnEditorActionListener(new TextView.OnEditorActionListener() {
+                @Override
                 public final boolean onEditorAction(TextView textView, int i2, KeyEvent keyEvent) {
                     return CraftScreen._init_$lambda$14(CraftScreen.this, textView, i2, keyEvent);
                 }
@@ -310,19 +299,17 @@ public final class CraftScreen extends SAMPUIElement implements InterfaceControl
         }
     }
 
-    @Override // ru.mrlargha.commonui.elements.authorization.presentation.InterfaceController
-    public /* bridge */ void onRemovedFromAuthorizationFlow() {
+    @Override
+    public void onRemovedFromAuthorizationFlow() {
         super.onRemovedFromAuthorizationFlow();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit needResourcesAdapter$lambda$0(CraftScreen craftScreen, int i) {
+    static final Unit needResourcesAdapter$lambda$0(CraftScreen craftScreen, int i) {
         craftScreen.sendRequest(4, StringKt.toStringJson(new SendDataInfo(i)));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit colorsTypeAdapter$lambda$0(CraftScreen craftScreen, Activity activity, ItemColor item, int i) {
+    static final Unit colorsTypeAdapter$lambda$0(CraftScreen craftScreen, Activity activity, ItemColor item, int i) {
         Intrinsics.checkNotNullParameter(item, "item");
         Group groupCharacter = craftScreen.binding.groupCharacter;
         Intrinsics.checkNotNullExpressionValue(groupCharacter, "groupCharacter");
@@ -340,8 +327,7 @@ public final class CraftScreen extends SAMPUIElement implements InterfaceControl
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit _init_$lambda$0(WeakReference weakReference, boolean z) {
+    static final Unit _init_$lambda$0(WeakReference weakReference, boolean z) {
         CraftMenuAdapter craftMenuAdapter;
         CraftScreen craftScreen = (CraftScreen) weakReference.get();
         if (z && craftScreen != null && !craftScreen.isRemovedFromStore && craftScreen.craftItemsAdapter != null && (craftMenuAdapter = craftScreen.craftMenuAdapter) != null) {
@@ -357,8 +343,7 @@ public final class CraftScreen extends SAMPUIElement implements InterfaceControl
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void _init_$lambda$1(CraftScreen craftScreen, Activity activity, View view) {
+    static final void _init_$lambda$1(CraftScreen craftScreen, Activity activity, View view) {
         craftScreen.isCancelClicked = true;
         Group groupCharacter = craftScreen.binding.groupCharacter;
         Intrinsics.checkNotNullExpressionValue(groupCharacter, "groupCharacter");
@@ -376,8 +361,7 @@ public final class CraftScreen extends SAMPUIElement implements InterfaceControl
         craftScreen.isEnabledCraftItem(craftScreen.isEnabledCraft);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void _init_$lambda$2(CraftScreen craftScreen, View view) {
+    static final void _init_$lambda$2(CraftScreen craftScreen, View view) {
         Log.d(CRAFT_SCREEN_TAG, "click on enableCreate item  ");
         craftScreen.isCraftProcess = true;
         CraftItemsAdapter craftItemsAdapter = craftScreen.craftItemsAdapter;
@@ -389,8 +373,7 @@ public final class CraftScreen extends SAMPUIElement implements InterfaceControl
         craftScreen.sendRequest(2, StringKt.toStringJson(new SendCreateItem(craftScreen.craftMenuSelectedId, craftScreen.craftItemsSelectedPosition, craftScreen.selectedColorPosition, craftScreen.currentNumber)));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void _init_$lambda$3(CraftScreen craftScreen, View view) {
+    static final void _init_$lambda$3(CraftScreen craftScreen, View view) {
         ConstraintLayout parentLayout = craftScreen.binding.successLayout.parentLayout;
         Intrinsics.checkNotNullExpressionValue(parentLayout, "parentLayout");
         parentLayout.setVisibility(8);
@@ -400,8 +383,7 @@ public final class CraftScreen extends SAMPUIElement implements InterfaceControl
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void _init_$lambda$5(CraftScreen craftScreen, View view) {
+    static final void _init_$lambda$5(CraftScreen craftScreen, View view) {
         craftScreen.isCancelClicked = true;
         craftScreen.progress = 0;
         Button btnCancelCraft = craftScreen.binding.btnCancelCraft;
@@ -413,8 +395,7 @@ public final class CraftScreen extends SAMPUIElement implements InterfaceControl
         craftScreen.sendRequest(3, StringKt.toStringJson("0"));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void _init_$lambda$6(CraftScreen craftScreen, Activity activity, View view) {
+    static final void _init_$lambda$6(CraftScreen craftScreen, Activity activity, View view) {
         Group groupCharacter = craftScreen.binding.groupCharacter;
         Intrinsics.checkNotNullExpressionValue(groupCharacter, "groupCharacter");
         groupCharacter.setVisibility(8);
@@ -432,14 +413,12 @@ public final class CraftScreen extends SAMPUIElement implements InterfaceControl
         craftScreen.colorsTypeAdapter.notifyDataSetChanged();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean _init_$lambda$8(CraftScreen craftScreen, View view) {
+    static final boolean _init_$lambda$8(CraftScreen craftScreen, View view) {
         craftScreen.incrementFaster(true);
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean _init_$lambda$9(CraftScreen craftScreen, View view, MotionEvent motionEvent) {
+    static final boolean _init_$lambda$9(CraftScreen craftScreen, View view, MotionEvent motionEvent) {
         if (motionEvent.getAction() == 1) {
             craftScreen.newHandler.removeCallbacksAndMessages(null);
             return false;
@@ -447,23 +426,20 @@ public final class CraftScreen extends SAMPUIElement implements InterfaceControl
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void _init_$lambda$10(CraftScreen craftScreen, View view) {
+    static final void _init_$lambda$10(CraftScreen craftScreen, View view) {
         if (craftScreen.currentNumber > 1) {
             craftScreen.editNumber(false);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean _init_$lambda$11(CraftScreen craftScreen, View view) {
+    static final boolean _init_$lambda$11(CraftScreen craftScreen, View view) {
         if (craftScreen.currentNumber > 1) {
             craftScreen.incrementFaster(false);
         }
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean _init_$lambda$12(CraftScreen craftScreen, View view, MotionEvent motionEvent) {
+    static final boolean _init_$lambda$12(CraftScreen craftScreen, View view, MotionEvent motionEvent) {
         if (motionEvent.getAction() == 1) {
             craftScreen.newHandler.removeCallbacksAndMessages(null);
             return false;
@@ -471,8 +447,7 @@ public final class CraftScreen extends SAMPUIElement implements InterfaceControl
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean _init_$lambda$14(CraftScreen craftScreen, TextView textView, int i, KeyEvent keyEvent) {
+    static final boolean _init_$lambda$14(CraftScreen craftScreen, TextView textView, int i, KeyEvent keyEvent) {
         if (i == 6) {
             Integer intOrNull = StringsKt.toIntOrNull(textView.getText().toString());
             if (intOrNull != null) {
@@ -503,239 +478,27 @@ public final class CraftScreen extends SAMPUIElement implements InterfaceControl
         keyboardEditText.setTextIsSelectable(z);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:120:0x037c, code lost:
-        if (kotlin.jvm.internal.Intrinsics.areEqual(r10, r11 != null ? r11.getColors() : null) == false) goto L127;
-     */
-    @Override // ru.mrlargha.commonui.core.SAMPUIElement
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public void onBackendMessageHandled(String data, int i) {
-        CraftStart craftStart;
-        boolean z;
-        Object obj;
-        Intrinsics.checkNotNullParameter(data, "data");
-        boolean z2 = true;
-        if (i == 0) {
-            Object fromJson = GsonStore.INSTANCE.getGson().fromJson(data, (Class<Object>) CraftResponse.class);
-            Intrinsics.checkNotNullExpressionValue(fromJson, "fromJson(...)");
-            CraftResponse craftResponse = (CraftResponse) fromJson;
-            CraftResponse craftResponse2 = this.craftResponse;
-            List<CategoryItem> categories = craftResponse.getCategories();
-            if (categories == null) {
-                categories = CollectionsKt.emptyList();
-            }
-            LinkedHashSet linkedHashSet = new LinkedHashSet();
-            for (CategoryItem categoryItem : categories) {
-                linkedHashSet.add(Integer.valueOf(categoryItem.getCategory()));
-            }
-            LinkedHashSet linkedHashSet2 = linkedHashSet;
-            CraftResponse mergeCraftResponse = mergeCraftResponse(craftResponse2, craftResponse);
-            List<ItemColor> colors = craftResponse.getColors();
-            if (colors == null) {
-                colors = CollectionsKt.emptyList();
-            }
-            if (!colors.isEmpty()) {
-            }
-            z2 = false;
-            if (craftResponse2 == null) {
-                initMenuCategories(mergeCraftResponse);
-                this.craftResponse = mergeCraftResponse;
-            } else {
-                this.craftResponse = mergeCraftResponse;
-                updateMenuCategories(mergeCraftResponse, linkedHashSet2);
-            }
-            if (z2) {
-                fillColorsList(mergeCraftResponse);
-            }
-            ConstraintLayout craftContainer = this.binding.craftContainer;
-            Intrinsics.checkNotNullExpressionValue(craftContainer, "craftContainer");
-            craftContainer.setVisibility(0);
-            ProgressBar containerProgress = this.binding.containerProgress;
-            Intrinsics.checkNotNullExpressionValue(containerProgress, "containerProgress");
-            containerProgress.setVisibility(4);
-        } else if (i == 1) {
-            Object fromJson2 = GsonStore.INSTANCE.getGson().fromJson(data, (Class<Object>) CraftItemInfo.class);
-            Intrinsics.checkNotNullExpressionValue(fromJson2, "fromJson(...)");
-            CraftItemInfo craftItemInfo = (CraftItemInfo) fromJson2;
-            this.currentCraftedItem = craftItemInfo;
-            if (this.isCraftProcess) {
-                initItemUi(craftItemInfo);
-                return;
-            }
-            defaultScreen();
-            initItemUi(craftItemInfo);
-        } else if (i == 2) {
-            if (StringsKt.contains$default((CharSequence) data, (CharSequence) "\"time\":", false, 2, (Object) null)) {
-                setEnableEtResourcesCount(false);
-                Object fromJson3 = GsonStore.INSTANCE.getGson().fromJson(data, (Class<Object>) CraftStart.class);
-                Intrinsics.checkNotNullExpressionValue(fromJson3, "fromJson(...)");
-                long currentTimeMillis = System.currentTimeMillis() / 1000;
-                this.isDisableAll = true;
-                isEnableButtons(false);
-                Log.e("craft", "leftTime: " + CraftScreenKt.craftTimeConvert(getTargetActivity(), craftStart.getTime() - currentTimeMillis));
-                startProgressBarAnimation(((CraftStart) fromJson3).getTime() - currentTimeMillis);
-            }
-        } else if (i == 3) {
-            if (!UtilsKt.isArizonaType()) {
-                setEnableEtResourcesCount(true);
-            }
-            this.isCraftProcess = false;
-            List<NeedItems> list = this.needList;
-            if (list != null) {
-                List<NeedItemsUi> ui = toUi(list);
-                if (!(ui instanceof Collection) || !ui.isEmpty()) {
-                    for (NeedItemsUi needItemsUi : ui) {
-                        if (needItemsUi.getAmountHave() < needItemsUi.getAmountNeed()) {
-                            z = false;
-                            break;
-                        }
-                    }
-                }
-                z = true;
-                isEnabledCraftItem(z);
-                Log.i(CRAFT_SCREEN_TAG, "onBackendMessage: " + z);
-            }
-            if (this.isCancelClicked) {
-                this.isCancelClicked = false;
-                this.isDisableAll = false;
-                isEnableButtons(true);
-                CraftItemInfo craftItemInfo2 = this.currentCraftedItem;
-                if (craftItemInfo2 != null) {
-                    initItemUi(craftItemInfo2);
-                }
-                this.progress = 0;
-                this.binding.progressBar.setProgress(0);
-                this.incrementHandler.removeCallbacksAndMessages(null);
-            }
-        } else if (i == 4) {
-            int i2 = this.currentNumber;
-            if (i2 > 1) {
-                this.currentNumber = i2 - 1;
-            }
-            Log.e(CRAFT_SCREEN_TAG, "current number after 4-th update: " + this.currentNumber);
-            sendRequest(6, StringKt.toStringJson(new UpdateCount(this.craftMenuSelectedId, this.currentItemIndex, this.currentNumber)));
-            if (StringsKt.contains$default((CharSequence) data, (CharSequence) FirebaseAnalytics.Param.SUCCESS, false, 2, (Object) null)) {
-                isEnableButtons(true);
-                Object fromJson4 = GsonStore.INSTANCE.getGson().fromJson(data, (Class<Object>) CraftSuccess.class);
-                Intrinsics.checkNotNullExpressionValue(fromJson4, "fromJson(...)");
-                CraftSuccess craftSuccess = (CraftSuccess) fromJson4;
-                CraftItemInfo craftItemInfo3 = this.currentCraftedItem;
-                if (craftItemInfo3 != null) {
-                    refreshData(craftItemInfo3);
-                }
-                this.incrementHandler.removeCallbacksAndMessages(null);
-                int success = craftSuccess.getSuccess();
-                if (success == 0) {
-                    Animation fadeUpAnimation = this.fadeUpAnimation;
-                    Intrinsics.checkNotNullExpressionValue(fadeUpAnimation, "fadeUpAnimation");
-                    fadeUpAnimation(fadeUpAnimation);
-                    this.binding.ivBgFlashLight.startAnimation(this.fadeUpAnimation);
-                    ImageView ivBgFlashLight = this.binding.ivBgFlashLight;
-                    Intrinsics.checkNotNullExpressionValue(ivBgFlashLight, "ivBgFlashLight");
-                    ivBgFlashLight.setVisibility(0);
-                    this.isDisableAll = false;
-                    this.binding.ivBgFlashLight.setBackgroundResource(R.drawable.bg_failure_red);
-                    this.newHandler.postDelayed(new Runnable() { // from class: ru.mrlargha.commonui.elements.craft.presentation.CraftScreen$$ExternalSyntheticLambda18
-                        @Override // java.lang.Runnable
-                        public final void run() {
-                            CraftScreen.onBackendMessageHandled$lambda$4(CraftScreen.this);
-                        }
-                    }, 2000L);
-                } else if (success == 1) {
-                    if (craftSuccess.getCount() == 0) {
-                        this.isDisableAll = false;
-                        resetCraftAttempts();
-                    } else {
-                        this.binding.etResourcesCount.setText(String.valueOf(craftSuccess.getCount()));
-                    }
-                    CraftItemInfo craftItemInfo4 = this.currentCraftedItem;
-                    if (craftItemInfo4 != null && craftItemInfo4.getShowInfo() == 1) {
-                        TextView btnEnableCreateItem = this.binding.btnEnableCreateItem;
-                        Intrinsics.checkNotNullExpressionValue(btnEnableCreateItem, "btnEnableCreateItem");
-                        btnEnableCreateItem.setVisibility(8);
-                        Button btnCancelCraft = this.binding.btnCancelCraft;
-                        Intrinsics.checkNotNullExpressionValue(btnCancelCraft, "btnCancelCraft");
-                        btnCancelCraft.setVisibility(8);
-                        MaterialCardView cvColor = this.binding.cvColor;
-                        Intrinsics.checkNotNullExpressionValue(cvColor, "cvColor");
-                        cvColor.setVisibility(8);
-                        ConstraintLayout parentLayout = this.binding.successLayout.parentLayout;
-                        Intrinsics.checkNotNullExpressionValue(parentLayout, "parentLayout");
-                        parentLayout.setVisibility(0);
-                        this.binding.successLayout.ivBgCraftResult.setImageResource(R.drawable.bg_success_green);
-                        Bitmap iconFromArchive$default = UtilsKt.getIconFromArchive$default("items", this.currentItem, (String) null, 4, (Object) null);
-                        if (iconFromArchive$default != null) {
-                            ImageView ivItemIcon = this.binding.ivItemIcon;
-                            Intrinsics.checkNotNullExpressionValue(ivItemIcon, "ivItemIcon");
-                            UtilsKt.setImage(ivItemIcon, iconFromArchive$default);
-                        }
-                        Iterator<T> it = ConstantsKt.getColorList().iterator();
-                        while (true) {
-                            if (!it.hasNext()) {
-                                obj = null;
-                                break;
-                            }
-                            obj = it.next();
-                            if (((ItemColor) obj).getColor() == this.selectedColor) {
-                                break;
-                            }
-                        }
-                        ItemColor itemColor = (ItemColor) obj;
-                        ItemsInfo itemInfo = UtilsKt.getItemInfo(Integer.valueOf(this.currentItem));
-                        String name = itemInfo != null ? itemInfo.getName() : null;
-                        this.binding.successLayout.tvCraftItemName.setText(name != null ? name : "");
-                        CraftItemInfo craftItemInfo5 = this.currentCraftedItem;
-                        if (craftItemInfo5 != null && craftItemInfo5.getHasColor() == 1) {
-                            CardView viewTopRight = this.binding.successLayout.viewTopRight;
-                            Intrinsics.checkNotNullExpressionValue(viewTopRight, "viewTopRight");
-                            viewTopRight.setVisibility(0);
-                            this.binding.successLayout.viewTopRight.setCardBackgroundColor(UtilsKt.getColorTint(this.selectedColor));
-                            TextView textView = this.binding.successLayout.tvCraftItemName;
-                            if (name == null) {
-                                name = "(" + (itemColor != null ? itemColor.getName() : null) + ")";
-                            }
-                            textView.setText(name);
-                            return;
-                        }
-                        CardView viewTopRight2 = this.binding.successLayout.viewTopRight;
-                        Intrinsics.checkNotNullExpressionValue(viewTopRight2, "viewTopRight");
-                        viewTopRight2.setVisibility(8);
-                        return;
-                    }
-                    CraftItemInfo craftItemInfo6 = this.currentCraftedItem;
-                    if (craftItemInfo6 != null) {
-                        initItemUi(craftItemInfo6);
-                    }
-                    Animation fadeUpAnimation2 = this.fadeUpAnimation;
-                    Intrinsics.checkNotNullExpressionValue(fadeUpAnimation2, "fadeUpAnimation");
-                    fadeUpAnimation(fadeUpAnimation2);
-                    this.binding.ivBgFlashLight.startAnimation(this.fadeUpAnimation);
-                    ImageView ivBgFlashLight2 = this.binding.ivBgFlashLight;
-                    Intrinsics.checkNotNullExpressionValue(ivBgFlashLight2, "ivBgFlashLight");
-                    ivBgFlashLight2.setVisibility(0);
-                    this.binding.ivBgFlashLight.setBackgroundResource(R.drawable.bg_success_green);
-                    this.newHandler.postDelayed(new Runnable() { // from class: ru.mrlargha.commonui.elements.craft.presentation.CraftScreen$$ExternalSyntheticLambda19
-                        @Override // java.lang.Runnable
-                        public final void run() {
-                            CraftScreen.onBackendMessageHandled$lambda$8(CraftScreen.this);
-                        }
-                    }, 2000L);
-                }
-            }
-        }
+    public void onBackendMessageHandled(java.lang.String r10, int r11) {
+        /*
+            Method dump skipped, instructions count: 943
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: ru.mrlargha.commonui.elements.craft.presentation.CraftScreen.onBackendMessageHandled(java.lang.String, int):void");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void onBackendMessageHandled$lambda$4(CraftScreen craftScreen) {
+    static final void onBackendMessageHandled$lambda$4(CraftScreen craftScreen) {
         Animation fadeDownAnimation = craftScreen.fadeDownAnimation;
         Intrinsics.checkNotNullExpressionValue(fadeDownAnimation, "fadeDownAnimation");
         craftScreen.fadeDownAnimation(fadeDownAnimation);
         craftScreen.binding.ivBgFlashLight.startAnimation(craftScreen.fadeDownAnimation);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void onBackendMessageHandled$lambda$8(CraftScreen craftScreen) {
+    static final void onBackendMessageHandled$lambda$8(CraftScreen craftScreen) {
         Animation fadeDownAnimation = craftScreen.fadeDownAnimation;
         Intrinsics.checkNotNullExpressionValue(fadeDownAnimation, "fadeDownAnimation");
         craftScreen.fadeDownAnimation(fadeDownAnimation);
@@ -770,7 +533,6 @@ public final class CraftScreen extends SAMPUIElement implements InterfaceControl
         this.isEnabledCraft = false;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void editNumber(boolean z) {
         int i;
         Log.d("craft", "editNumber: " + this.currentNumber);
@@ -796,7 +558,6 @@ public final class CraftScreen extends SAMPUIElement implements InterfaceControl
         updateItemCounts();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void incrementFaster(final boolean z) {
         int i;
         int i2 = this.currentNumber;
@@ -809,8 +570,8 @@ public final class CraftScreen extends SAMPUIElement implements InterfaceControl
             }
             if (i2 < i) {
                 editNumber(z);
-                this.newHandler.postDelayed(new Runnable() { // from class: ru.mrlargha.commonui.elements.craft.presentation.CraftScreen$$ExternalSyntheticLambda8
-                    @Override // java.lang.Runnable
+                this.newHandler.postDelayed(new Runnable() {
+                    @Override
                     public final void run() {
                         CraftScreen.this.incrementFaster(z);
                     }
@@ -841,16 +602,16 @@ public final class CraftScreen extends SAMPUIElement implements InterfaceControl
     }
 
     private final void fadeUpAnimation(Animation animation) {
-        animation.setAnimationListener(new Animation.AnimationListener() { // from class: ru.mrlargha.commonui.elements.craft.presentation.CraftScreen$fadeUpAnimation$1
-            @Override // android.view.animation.Animation.AnimationListener
+        animation.setAnimationListener(new Animation.AnimationListener() {
+            @Override
             public void onAnimationEnd(Animation animation2) {
             }
 
-            @Override // android.view.animation.Animation.AnimationListener
+            @Override
             public void onAnimationRepeat(Animation animation2) {
             }
 
-            @Override // android.view.animation.Animation.AnimationListener
+            @Override
             public void onAnimationStart(Animation animation2) {
                 CraftScreenBinding craftScreenBinding;
                 craftScreenBinding = CraftScreen.this.binding;
@@ -862,12 +623,12 @@ public final class CraftScreen extends SAMPUIElement implements InterfaceControl
     }
 
     private final void fadeDownAnimation(Animation animation) {
-        animation.setAnimationListener(new Animation.AnimationListener() { // from class: ru.mrlargha.commonui.elements.craft.presentation.CraftScreen$fadeDownAnimation$1
-            @Override // android.view.animation.Animation.AnimationListener
+        animation.setAnimationListener(new Animation.AnimationListener() {
+            @Override
             public void onAnimationRepeat(Animation animation2) {
             }
 
-            @Override // android.view.animation.Animation.AnimationListener
+            @Override
             public void onAnimationStart(Animation animation2) {
                 CraftScreenBinding craftScreenBinding;
                 craftScreenBinding = CraftScreen.this.binding;
@@ -876,7 +637,7 @@ public final class CraftScreen extends SAMPUIElement implements InterfaceControl
                 ivBgFlashLight.setVisibility(0);
             }
 
-            @Override // android.view.animation.Animation.AnimationListener
+            @Override
             public void onAnimationEnd(Animation animation2) {
                 CraftScreenBinding craftScreenBinding;
                 craftScreenBinding = CraftScreen.this.binding;
@@ -980,16 +741,15 @@ public final class CraftScreen extends SAMPUIElement implements InterfaceControl
         final int i = this.craftMenuSelectedId;
         final List list = CollectionsKt.toList(craftResponse.getCategories());
         this.categoryMenu = CollectionsKt.toMutableList((Collection) list);
-        craftMenuAdapter2.submitList(list, new Runnable() { // from class: ru.mrlargha.commonui.elements.craft.presentation.CraftScreen$$ExternalSyntheticLambda17
-            @Override // java.lang.Runnable
+        craftMenuAdapter2.submitList(list, new Runnable() {
+            @Override
             public final void run() {
                 CraftScreen.updateMenuCategories$lambda$0(CraftScreen.this, craftMenuAdapter2, i, list, set);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void updateMenuCategories$lambda$0(final CraftScreen craftScreen, final CraftMenuAdapter craftMenuAdapter, final int i, List list, Set set) {
+    static final void updateMenuCategories$lambda$0(final CraftScreen craftScreen, final CraftMenuAdapter craftMenuAdapter, final int i, List list, Set set) {
         CraftMenuAdapter craftMenuAdapter2 = craftScreen.craftMenuAdapter;
         if (craftMenuAdapter2 == null) {
             Intrinsics.throwUninitializedPropertyAccessException("craftMenuAdapter");
@@ -1002,8 +762,8 @@ public final class CraftScreen extends SAMPUIElement implements InterfaceControl
                 craftScreen.updateVisibleCraftItems(selectedItemPosition);
             } else if (selectedItemPosition != -1 || craftMenuAdapter.getItemCount() <= 0) {
             } else {
-                craftScreen.binding.rvMenu.post(new Runnable() { // from class: ru.mrlargha.commonui.elements.craft.presentation.CraftScreen$$ExternalSyntheticLambda12
-                    @Override // java.lang.Runnable
+                craftScreen.binding.rvMenu.post(new Runnable() {
+                    @Override
                     public final void run() {
                         CraftScreen.updateMenuCategories$lambda$0$0(CraftScreen.this, craftMenuAdapter, i);
                     }
@@ -1012,7 +772,6 @@ public final class CraftScreen extends SAMPUIElement implements InterfaceControl
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void updateMenuCategories$lambda$0$0(CraftScreen craftScreen, CraftMenuAdapter craftMenuAdapter, int i) {
         RecyclerView.ViewHolder findViewHolderForAdapterPosition;
         View view;
@@ -1037,8 +796,8 @@ public final class CraftScreen extends SAMPUIElement implements InterfaceControl
     }
 
     private final void initMenuCategories(CraftResponse craftResponse) {
-        this.craftMenuAdapter = new CraftMenuAdapter(new Function2() { // from class: ru.mrlargha.commonui.elements.craft.presentation.CraftScreen$$ExternalSyntheticLambda9
-            @Override // kotlin.jvm.functions.Function2
+        this.craftMenuAdapter = new CraftMenuAdapter(new Function2() {
+            @Override
             public final Object invoke(Object obj, Object obj2) {
                 return CraftScreen.initMenuCategories$lambda$0(CraftScreen.this, ((Integer) obj).intValue(), ((Integer) obj2).intValue());
             }
@@ -1065,8 +824,8 @@ public final class CraftScreen extends SAMPUIElement implements InterfaceControl
             craftMenuAdapter2 = craftMenuAdapter4;
         }
         if (craftMenuAdapter2.getItemCount() > 0) {
-            this.binding.rvMenu.post(new Runnable() { // from class: ru.mrlargha.commonui.elements.craft.presentation.CraftScreen$$ExternalSyntheticLambda10
-                @Override // java.lang.Runnable
+            this.binding.rvMenu.post(new Runnable() {
+                @Override
                 public final void run() {
                     CraftScreen.initMenuCategories$lambda$1(CraftScreen.this);
                 }
@@ -1077,8 +836,7 @@ public final class CraftScreen extends SAMPUIElement implements InterfaceControl
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit initMenuCategories$lambda$0(CraftScreen craftScreen, int i, int i2) {
+    static final Unit initMenuCategories$lambda$0(CraftScreen craftScreen, int i, int i2) {
         if (craftScreen.isDisableAll || i2 == -1) {
             return Unit.INSTANCE;
         }
@@ -1120,8 +878,7 @@ public final class CraftScreen extends SAMPUIElement implements InterfaceControl
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void initMenuCategories$lambda$1(CraftScreen craftScreen) {
+    static final void initMenuCategories$lambda$1(CraftScreen craftScreen) {
         RecyclerView.ViewHolder findViewHolderForAdapterPosition;
         View view;
         CraftMenuAdapter craftMenuAdapter = craftScreen.craftMenuAdapter;
@@ -1135,61 +892,16 @@ public final class CraftScreen extends SAMPUIElement implements InterfaceControl
         view.performClick();
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:8:0x001c, code lost:
-        if (r0 != null) goto L7;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private final void initItemUi(CraftItemInfo craftItemInfo) {
-        boolean z;
-        this.binding.rvNeedResources.setAdapter(this.needResourcesAdapter);
-        String description = craftItemInfo.getDescription();
-        if (description != null) {
-            if (StringsKt.isBlank(description)) {
-                description = null;
-            }
-        }
-        description = (String) CollectionsKt.getOrNull(UtilsKt.getItemsDescription(getTargetActivity()), craftItemInfo.getItemType());
-        if (description == null) {
-            description = "";
-        }
-        setItemDescription(description);
-        this.binding.successChanceField.nameTextView.setText(getTargetActivity().getString(R.string.success_chance));
-        this.binding.successChanceField.valueTextView.setText(craftItemInfo.getChance() + " ");
-        this.binding.successChanceField.ivValueIcon.setImageResource(R.drawable.ic_percent_16);
-        this.binding.costField.valueTextView.setText(MoneyElementKt.toMoneyFormattedSpannable$default(craftItemInfo.getCost(), false, null, " ", null, 11, null));
-        this.binding.tvCost.setText(MoneyElementKt.toMoneyFormattedSpannable$default(craftItemInfo.getCost(), false, null, " ", null, 11, null));
-        this.binding.tvTotalCost.setText(MoneyElementKt.toMoneyFormattedSpannable$default(craftItemInfo.getTotalCost() > 0 ? craftItemInfo.getTotalCost() : craftItemInfo.getCost() * this.currentNumber, false, null, " ", null, 11, null));
-        this.binding.experienceField.valueTextView.setText("+" + craftItemInfo.getExp() + " ");
-        boolean isArizonaType = UtilsKt.isArizonaType();
-        CraftScreenBinding craftScreenBinding = this.binding;
-        if (isArizonaType) {
-            ImageView ivValueIcon = craftScreenBinding.costField.ivValueIcon;
-            Intrinsics.checkNotNullExpressionValue(ivValueIcon, "ivValueIcon");
-            ivValueIcon.setVisibility(8);
-        } else {
-            ImageView ivValueIcon2 = craftScreenBinding.costField.ivValueIcon;
-            Intrinsics.checkNotNullExpressionValue(ivValueIcon2, "ivValueIcon");
-            ivValueIcon2.setVisibility(0);
-            this.binding.costField.ivValueIcon.setImageResource(R.drawable.ic_rubble);
-        }
-        this.needList = craftItemInfo.getNeeds();
-        List<NeedItemsUi> ui = toUi(craftItemInfo.getNeeds());
-        List<NeedItemsUi> list = ui;
-        if (!(list instanceof Collection) || !list.isEmpty()) {
-            for (NeedItemsUi needItemsUi : list) {
-                if (needItemsUi.getAmountHave() < needItemsUi.getAmountNeed()) {
-                    z = false;
-                    break;
-                }
-            }
-        }
-        z = true;
-        isEnabledCraftItem(z);
-        this.needResourcesAdapter.submitList(ui);
-        this.needResourcesAdapter.notifyDataSetChanged();
-        setColorSelectionVisible(craftItemInfo.getHasColor() == 1);
+    private final void initItemUi(ru.mrlargha.commonui.elements.craft.domain.CraftItemInfo r14) {
+        /*
+            Method dump skipped, instructions count: 386
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: ru.mrlargha.commonui.elements.craft.presentation.CraftScreen.initItemUi(ru.mrlargha.commonui.elements.craft.domain.CraftItemInfo):void");
     }
 
     private final void setColorSelectionVisible(boolean z) {
@@ -1225,8 +937,8 @@ public final class CraftScreen extends SAMPUIElement implements InterfaceControl
         Intrinsics.checkNotNullExpressionValue(btnCancelCraft, "btnCancelCraft");
         btnCancelCraft.setVisibility(0);
         this.progress = 0;
-        this.incrementHandler.postDelayed(new Runnable() { // from class: ru.mrlargha.commonui.elements.craft.presentation.CraftScreen$startProgressBarAnimation$runnable$1
-            @Override // java.lang.Runnable
+        this.incrementHandler.postDelayed(new Runnable() {
+            @Override
             public void run() {
                 int i;
                 CraftScreenBinding craftScreenBinding;
@@ -1274,8 +986,8 @@ public final class CraftScreen extends SAMPUIElement implements InterfaceControl
     }
 
     private final void initCraftItems(int i) {
-        this.craftItemsAdapter = new CraftItemsAdapter(new Function2() { // from class: ru.mrlargha.commonui.elements.craft.presentation.CraftScreen$$ExternalSyntheticLambda14
-            @Override // kotlin.jvm.functions.Function2
+        this.craftItemsAdapter = new CraftItemsAdapter(new Function2() {
+            @Override
             public final Object invoke(Object obj, Object obj2) {
                 return CraftScreen.initCraftItems$lambda$0(CraftScreen.this, (CraftItem) obj, ((Integer) obj2).intValue());
             }
@@ -1308,8 +1020,8 @@ public final class CraftScreen extends SAMPUIElement implements InterfaceControl
             craftItemsAdapter2 = craftItemsAdapter5;
         }
         if (craftItemsAdapter2.getItemCount() > 0) {
-            this.binding.rvCraft.post(new Runnable() { // from class: ru.mrlargha.commonui.elements.craft.presentation.CraftScreen$$ExternalSyntheticLambda15
-                @Override // java.lang.Runnable
+            this.binding.rvCraft.post(new Runnable() {
+                @Override
                 public final void run() {
                     CraftScreen.initCraftItems$lambda$1(CraftScreen.this);
                 }
@@ -1317,8 +1029,7 @@ public final class CraftScreen extends SAMPUIElement implements InterfaceControl
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit initCraftItems$lambda$0(CraftScreen craftScreen, CraftItem item, int i) {
+    static final Unit initCraftItems$lambda$0(CraftScreen craftScreen, CraftItem item, int i) {
         Intrinsics.checkNotNullParameter(item, "item");
         if (!craftScreen.isCraftProcess) {
             if (i == -1) {
@@ -1371,8 +1082,7 @@ public final class CraftScreen extends SAMPUIElement implements InterfaceControl
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void initCraftItems$lambda$1(CraftScreen craftScreen) {
+    static final void initCraftItems$lambda$1(CraftScreen craftScreen) {
         RecyclerView.ViewHolder findViewHolderForAdapterPosition;
         View view;
         CraftItemsAdapter craftItemsAdapter = craftScreen.craftItemsAdapter;
@@ -1433,16 +1143,15 @@ public final class CraftScreen extends SAMPUIElement implements InterfaceControl
         final Integer valueOf = craftItem != null ? Integer.valueOf(craftItem.getItem()) : null;
         final List<CraftItem> craftItems = getCraftItems(i);
         this.pagingCraftList = craftItems;
-        craftItemsAdapter.submitList(craftItems, new Runnable() { // from class: ru.mrlargha.commonui.elements.craft.presentation.CraftScreen$$ExternalSyntheticLambda16
-            @Override // java.lang.Runnable
+        craftItemsAdapter.submitList(craftItems, new Runnable() {
+            @Override
             public final void run() {
                 CraftScreen.updateVisibleCraftItems$lambda$0(CraftScreen.this, craftItemsAdapter, i2, valueOf, selectedItemPosition, craftItems);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void updateVisibleCraftItems$lambda$0(final CraftScreen craftScreen, final CraftItemsAdapter craftItemsAdapter, final int i, Integer num, int i2, List list) {
+    static final void updateVisibleCraftItems$lambda$0(final CraftScreen craftScreen, final CraftItemsAdapter craftItemsAdapter, final int i, Integer num, int i2, List list) {
         int i3;
         CraftItemsAdapter craftItemsAdapter2 = craftScreen.craftItemsAdapter;
         if (craftItemsAdapter2 == null) {
@@ -1472,8 +1181,8 @@ public final class CraftScreen extends SAMPUIElement implements InterfaceControl
                 craftItemsAdapter.notifyItemChanged(i3);
                 craftScreen.editCraftItemUi((CraftItem) list.get(i3));
             } else if (craftItemsAdapter.getItemCount() > 0) {
-                craftScreen.binding.rvCraft.post(new Runnable() { // from class: ru.mrlargha.commonui.elements.craft.presentation.CraftScreen$$ExternalSyntheticLambda13
-                    @Override // java.lang.Runnable
+                craftScreen.binding.rvCraft.post(new Runnable() {
+                    @Override
                     public final void run() {
                         CraftScreen.updateVisibleCraftItems$lambda$0$1(CraftScreen.this, craftItemsAdapter, i);
                     }
@@ -1482,7 +1191,6 @@ public final class CraftScreen extends SAMPUIElement implements InterfaceControl
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void updateVisibleCraftItems$lambda$0$1(CraftScreen craftScreen, CraftItemsAdapter craftItemsAdapter, int i) {
         RecyclerView.ViewHolder findViewHolderForAdapterPosition;
         View view;
@@ -1539,7 +1247,6 @@ public final class CraftScreen extends SAMPUIElement implements InterfaceControl
         return this.tuningItems.get(i).intValue() != 0 ? this.tuningItems.get(i).intValue() : i;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void sendRequest(int i, String str) {
         Log.d("TAG_SEND", "data: " + str + " ====== subId: " + i);
         IBackendNotifier iBackendNotifier = this.frontendNotifier;
@@ -1549,12 +1256,12 @@ public final class CraftScreen extends SAMPUIElement implements InterfaceControl
         iBackendNotifier.clickedWrapper(id, -1, i, bytes);
     }
 
-    @Override // ru.mrlargha.commonui.elements.authorization.presentation.InterfaceController
+    @Override
     public void setVisible(boolean z) {
         this.binding.parentLayout.setVisibility(z ? 0 : 8);
     }
 
-    @Override // ru.mrlargha.commonui.core.SAMPUIElement
+    @Override
     public void onRemovedFromStore(UIElementEvictionReason reason) {
         Intrinsics.checkNotNullParameter(reason, "reason");
         this.isRemovedFromStore = true;
@@ -1588,11 +1295,9 @@ public final class CraftScreen extends SAMPUIElement implements InterfaceControl
         this.frontendNotifier.setUIElementVisible(UIElementID.CRAFT.getId(), false);
     }
 
-    /* compiled from: CraftScreen.kt */
     @Metadata(d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0007X\u0082T¢\u0006\u0002\n\u0000¨\u0006\t"}, d2 = {"Lru/mrlargha/commonui/elements/craft/presentation/CraftScreen$Companion;", "", "<init>", "()V", CraftScreen.CRAFT_SCREEN_TAG, "", "MAX_CRAFT_COUNT_RODINA", "", "MAX_CRAFT_COUNT_ARIZONA", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
@@ -1600,19 +1305,17 @@ public final class CraftScreen extends SAMPUIElement implements InterfaceControl
         }
     }
 
-    /* compiled from: CraftScreen.kt */
     @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\"\n\u0002\u0018\u0002\n\u0002\b\u0003\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0018\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\tH\u0016R\u001a\u0010\n\u001a\b\u0012\u0004\u0012\u00020\f0\u000bX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000e¨\u0006\u000f"}, d2 = {"Lru/mrlargha/commonui/elements/craft/presentation/CraftScreen$Spawner;", "Lru/mrlargha/commonui/core/UIElementAbstractSpawner;", "<init>", "()V", "create", "Lru/mrlargha/commonui/core/SAMPUIElement;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "correctIds", "", "Lru/mrlargha/commonui/core/UIElementID;", "getCorrectIds", "()Ljava/util/Set;", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Spawner extends UIElementAbstractSpawner {
         private final Set<UIElementID> correctIds = SetsKt.setOf(UIElementID.CRAFT);
 
-        @Override // ru.mrlargha.commonui.core.UIElementAbstractSpawner
+        @Override
         public SAMPUIElement create(Activity targetActivity, int i) {
             Intrinsics.checkNotNullParameter(targetActivity, "targetActivity");
             return new CraftScreen(targetActivity, i);
         }
 
-        @Override // ru.mrlargha.commonui.core.UIElementAbstractSpawner
+        @Override
         public Set<UIElementID> getCorrectIds() {
             return this.correctIds;
         }

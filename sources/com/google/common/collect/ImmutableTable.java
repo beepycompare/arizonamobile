@@ -18,71 +18,66 @@ import java.util.function.Function;
 import java.util.stream.Collector;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public abstract class ImmutableTable<R, C, V> extends AbstractTable<R, C, V> implements Serializable {
     private static final long serialVersionUID = 912559;
 
-    @Override // com.google.common.collect.Table
+    @Override
     public abstract ImmutableMap<C, Map<R, V>> columnMap();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.AbstractTable
+    @Override
     public abstract ImmutableSet<Table.Cell<R, C, V>> createCellSet();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.AbstractTable
+    @Override
     public abstract ImmutableCollection<V> createValues();
 
-    @Override // com.google.common.collect.Table
+    @Override
     public abstract ImmutableMap<R, Map<C, V>> rowMap();
 
     abstract Object writeReplace();
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.collect.Table
-    public /* bridge */ /* synthetic */ Map column(Object columnKey) {
+    @Override
+    public Map column(Object columnKey) {
         return column((ImmutableTable<R, C, V>) columnKey);
     }
 
-    @Override // com.google.common.collect.AbstractTable, com.google.common.collect.Table
-    public /* bridge */ /* synthetic */ boolean containsColumn(@CheckForNull Object columnKey) {
+    @Override
+    public boolean containsColumn(@CheckForNull Object columnKey) {
         return super.containsColumn(columnKey);
     }
 
-    @Override // com.google.common.collect.AbstractTable, com.google.common.collect.Table
-    public /* bridge */ /* synthetic */ boolean containsRow(@CheckForNull Object rowKey) {
+    @Override
+    public boolean containsRow(@CheckForNull Object rowKey) {
         return super.containsRow(rowKey);
     }
 
-    @Override // com.google.common.collect.AbstractTable, com.google.common.collect.Table
-    public /* bridge */ /* synthetic */ boolean equals(@CheckForNull Object obj) {
+    @Override
+    public boolean equals(@CheckForNull Object obj) {
         return super.equals(obj);
     }
 
-    @Override // com.google.common.collect.AbstractTable, com.google.common.collect.Table
+    @Override
     @CheckForNull
-    public /* bridge */ /* synthetic */ Object get(@CheckForNull Object rowKey, @CheckForNull Object columnKey) {
+    public Object get(@CheckForNull Object rowKey, @CheckForNull Object columnKey) {
         return super.get(rowKey, columnKey);
     }
 
-    @Override // com.google.common.collect.AbstractTable, com.google.common.collect.Table
-    public /* bridge */ /* synthetic */ int hashCode() {
+    @Override
+    public int hashCode() {
         return super.hashCode();
     }
 
-    @Override // com.google.common.collect.AbstractTable, com.google.common.collect.Table
-    public /* bridge */ /* synthetic */ boolean isEmpty() {
+    @Override
+    public boolean isEmpty() {
         return super.isEmpty();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.collect.Table
-    public /* bridge */ /* synthetic */ Map row(Object rowKey) {
+    @Override
+    public Map row(Object rowKey) {
         return row((ImmutableTable<R, C, V>) rowKey);
     }
 
-    @Override // com.google.common.collect.AbstractTable
-    public /* bridge */ /* synthetic */ String toString() {
+    @Override
+    public String toString() {
         return super.toString();
     }
 
@@ -109,8 +104,7 @@ public abstract class ImmutableTable<R, C, V> extends AbstractTable<R, C, V> imp
         return copyOf(table.cellSet());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <R, C, V> ImmutableTable<R, C, V> copyOf(Iterable<? extends Table.Cell<? extends R, ? extends C, ? extends V>> cells) {
+    static <R, C, V> ImmutableTable<R, C, V> copyOf(Iterable<? extends Table.Cell<? extends R, ? extends C, ? extends V>> cells) {
         Builder builder = builder();
         for (Table.Cell<? extends R, ? extends C, ? extends V> cell : cells) {
             builder.put(cell);
@@ -122,13 +116,11 @@ public abstract class ImmutableTable<R, C, V> extends AbstractTable<R, C, V> imp
         return new Builder<>();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <R, C, V> Table.Cell<R, C, V> cellOf(R rowKey, C columnKey, V value) {
+    static <R, C, V> Table.Cell<R, C, V> cellOf(R rowKey, C columnKey, V value) {
         return Tables.immutableCell(Preconditions.checkNotNull(rowKey, "rowKey"), Preconditions.checkNotNull(columnKey, "columnKey"), Preconditions.checkNotNull(value, "value"));
     }
 
     @DoNotMock
-    /* loaded from: classes4.dex */
     public static final class Builder<R, C, V> {
         private final List<Table.Cell<R, C, V>> cells = Lists.newArrayList();
         @CheckForNull
@@ -170,8 +162,7 @@ public abstract class ImmutableTable<R, C, V> extends AbstractTable<R, C, V> imp
             return this;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public Builder<R, C, V> combine(Builder<R, C, V> other) {
+        Builder<R, C, V> combine(Builder<R, C, V> other) {
             this.cells.addAll(other.cells);
             return this;
         }
@@ -192,86 +183,87 @@ public abstract class ImmutableTable<R, C, V> extends AbstractTable<R, C, V> imp
         }
     }
 
-    @Override // com.google.common.collect.AbstractTable, com.google.common.collect.Table
+    ImmutableTable() {
+    }
+
+    @Override
     public ImmutableSet<Table.Cell<R, C, V>> cellSet() {
         return (ImmutableSet) super.cellSet();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.AbstractTable
+    @Override
     public final UnmodifiableIterator<Table.Cell<R, C, V>> cellIterator() {
         throw new AssertionError("should never be called");
     }
 
-    @Override // com.google.common.collect.AbstractTable, com.google.common.collect.Table
+    @Override
     public ImmutableCollection<V> values() {
         return (ImmutableCollection) super.values();
     }
 
-    @Override // com.google.common.collect.AbstractTable
+    @Override
     final Iterator<V> valuesIterator() {
         throw new AssertionError("should never be called");
     }
 
-    @Override // com.google.common.collect.Table
+    @Override
     public ImmutableMap<R, V> column(C columnKey) {
         Preconditions.checkNotNull(columnKey, "columnKey");
         return (ImmutableMap) MoreObjects.firstNonNull((ImmutableMap) columnMap().get(columnKey), ImmutableMap.of());
     }
 
-    @Override // com.google.common.collect.AbstractTable, com.google.common.collect.Table
+    @Override
     public ImmutableSet<C> columnKeySet() {
         return columnMap().keySet();
     }
 
-    @Override // com.google.common.collect.Table
+    @Override
     public ImmutableMap<C, V> row(R rowKey) {
         Preconditions.checkNotNull(rowKey, "rowKey");
         return (ImmutableMap) MoreObjects.firstNonNull((ImmutableMap) rowMap().get(rowKey), ImmutableMap.of());
     }
 
-    @Override // com.google.common.collect.AbstractTable, com.google.common.collect.Table
+    @Override
     public ImmutableSet<R> rowKeySet() {
         return rowMap().keySet();
     }
 
-    @Override // com.google.common.collect.AbstractTable, com.google.common.collect.Table
+    @Override
     public boolean contains(@CheckForNull Object rowKey, @CheckForNull Object columnKey) {
         return get(rowKey, columnKey) != null;
     }
 
-    @Override // com.google.common.collect.AbstractTable, com.google.common.collect.Table
+    @Override
     public boolean containsValue(@CheckForNull Object value) {
         return values().contains(value);
     }
 
-    @Override // com.google.common.collect.AbstractTable, com.google.common.collect.Table
+    @Override
     @Deprecated
     public final void clear() {
         throw new UnsupportedOperationException();
     }
 
-    @Override // com.google.common.collect.AbstractTable, com.google.common.collect.Table
+    @Override
     @CheckForNull
     @Deprecated
     public final V put(R rowKey, C columnKey, V value) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // com.google.common.collect.AbstractTable, com.google.common.collect.Table
+    @Override
     @Deprecated
     public final void putAll(Table<? extends R, ? extends C, ? extends V> table) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // com.google.common.collect.AbstractTable, com.google.common.collect.Table
+    @Override
     @CheckForNull
     @Deprecated
     public final V remove(@CheckForNull Object rowKey, @CheckForNull Object columnKey) {
         throw new UnsupportedOperationException();
     }
 
-    /* loaded from: classes4.dex */
     static final class SerializedForm implements Serializable {
         private static final long serialVersionUID = 0;
         private final int[] cellColumnIndices;
@@ -288,8 +280,7 @@ public abstract class ImmutableTable<R, C, V> extends AbstractTable<R, C, V> imp
             this.cellColumnIndices = cellColumnIndices;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static SerializedForm create(ImmutableTable<?, ?, ?> table, int[] cellRowIndices, int[] cellColumnIndices) {
+        static SerializedForm create(ImmutableTable<?, ?, ?> table, int[] cellRowIndices, int[] cellColumnIndices) {
             return new SerializedForm(table.rowKeySet().toArray(), table.columnKeySet().toArray(), table.values().toArray(), cellRowIndices, cellColumnIndices);
         }
 

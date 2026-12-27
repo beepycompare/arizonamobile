@@ -6,15 +6,13 @@ import com.airbnb.lottie.model.animatable.AnimatableTransform;
 import com.airbnb.lottie.model.content.Repeater;
 import com.airbnb.lottie.parser.moshi.JsonReader;
 import java.io.IOException;
-/* loaded from: classes3.dex */
 class RepeaterParser {
     private static final JsonReader.Options NAMES = JsonReader.Options.of("nm", "c", "o", "tr", "hd");
 
     private RepeaterParser() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static Repeater parse(JsonReader jsonReader, LottieComposition lottieComposition) throws IOException {
+    static Repeater parse(JsonReader jsonReader, LottieComposition lottieComposition) throws IOException {
         String str = null;
         AnimatableFloatValue animatableFloatValue = null;
         AnimatableFloatValue animatableFloatValue2 = null;

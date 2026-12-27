@@ -6,10 +6,8 @@ import com.google.common.collect.Multiset;
 import com.google.common.collect.Multisets;
 import java.util.Arrays;
 import javax.annotation.CheckForNull;
-/* JADX INFO: Access modifiers changed from: package-private */
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
-public class ObjectCountHashMap<K> {
+class ObjectCountHashMap<K> {
     static final float DEFAULT_LOAD_FACTOR = 1.0f;
     static final int DEFAULT_SIZE = 3;
     private static final long HASH_MASK = -4294967296L;
@@ -37,28 +35,23 @@ public class ObjectCountHashMap<K> {
         return (entry & HASH_MASK) | (4294967295L & newNext);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int nextIndexAfterRemove(int oldNextIndex, int removedIndex) {
+    int nextIndexAfterRemove(int oldNextIndex, int removedIndex) {
         return oldNextIndex - 1;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <K> ObjectCountHashMap<K> create() {
+    static <K> ObjectCountHashMap<K> create() {
         return new ObjectCountHashMap<>();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <K> ObjectCountHashMap<K> createWithExpectedSize(int expectedSize) {
+    static <K> ObjectCountHashMap<K> createWithExpectedSize(int expectedSize) {
         return new ObjectCountHashMap<>(expectedSize);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ObjectCountHashMap() {
+    ObjectCountHashMap() {
         init(3, 1.0f);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ObjectCountHashMap(ObjectCountHashMap<? extends K> map) {
+    ObjectCountHashMap(ObjectCountHashMap<? extends K> map) {
         init(map.size(), 1.0f);
         int firstIndex = map.firstIndex();
         while (firstIndex != -1) {
@@ -67,18 +60,15 @@ public class ObjectCountHashMap<K> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ObjectCountHashMap(int capacity) {
+    ObjectCountHashMap(int capacity) {
         this(capacity, 1.0f);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ObjectCountHashMap(int expectedSize, float loadFactor) {
+    ObjectCountHashMap(int expectedSize, float loadFactor) {
         init(expectedSize, loadFactor);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void init(int expectedSize, float loadFactor) {
+    void init(int expectedSize, float loadFactor) {
         Preconditions.checkArgument(expectedSize >= 0, "Initial capacity must be non-negative");
         Preconditions.checkArgument(loadFactor > 0.0f, "Illegal load factor");
         int closedTableSize = Hashing.closedTableSize(expectedSize, loadFactor);
@@ -106,13 +96,11 @@ public class ObjectCountHashMap<K> {
         return this.table.length - 1;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int firstIndex() {
+    int firstIndex() {
         return this.size == 0 ? -1 : 0;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int nextIndex(int index) {
+    int nextIndex(int index) {
         int i = index + 1;
         if (i < this.size) {
             return i;
@@ -120,37 +108,31 @@ public class ObjectCountHashMap<K> {
         return -1;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int size() {
+    int size() {
         return this.size;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
     @ParametricNullness
-    public K getKey(int index) {
+    K getKey(int index) {
         Preconditions.checkElementIndex(index, this.size);
         return (K) this.keys[index];
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getValue(int index) {
+    int getValue(int index) {
         Preconditions.checkElementIndex(index, this.size);
         return this.values[index];
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setValue(int index, int newValue) {
+    void setValue(int index, int newValue) {
         Preconditions.checkElementIndex(index, this.size);
         this.values[index] = newValue;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Multiset.Entry<K> getEntry(int index) {
+    Multiset.Entry<K> getEntry(int index) {
         Preconditions.checkElementIndex(index, this.size);
         return new MapEntry(index);
     }
 
-    /* loaded from: classes4.dex */
     class MapEntry extends Multisets.AbstractEntry<K> {
         @ParametricNullness
         final K key;
@@ -161,7 +143,7 @@ public class ObjectCountHashMap<K> {
             this.lastKnownIndex = index;
         }
 
-        @Override // com.google.common.collect.Multiset.Entry
+        @Override
         @ParametricNullness
         public K getElement() {
             return this.key;
@@ -174,7 +156,7 @@ public class ObjectCountHashMap<K> {
             }
         }
 
-        @Override // com.google.common.collect.Multiset.Entry
+        @Override
         public int getCount() {
             updateLastKnownIndex();
             if (this.lastKnownIndex == -1) {
@@ -197,8 +179,7 @@ public class ObjectCountHashMap<K> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void ensureCapacity(int minCapacity) {
+    void ensureCapacity(int minCapacity) {
         if (minCapacity > this.entries.length) {
             resizeEntries(minCapacity);
         }
@@ -249,8 +230,7 @@ public class ObjectCountHashMap<K> {
         return 0;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void insertEntry(int entryIndex, @ParametricNullness K key, int value, int hash) {
+    void insertEntry(int entryIndex, @ParametricNullness K key, int value, int hash) {
         this.entries[entryIndex] = (hash << 32) | 4294967295L;
         this.keys[entryIndex] = key;
         this.values[entryIndex] = value;
@@ -269,8 +249,7 @@ public class ObjectCountHashMap<K> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void resizeEntries(int newCapacity) {
+    void resizeEntries(int newCapacity) {
         this.keys = Arrays.copyOf(this.keys, newCapacity);
         this.values = Arrays.copyOf(this.values, newCapacity);
         long[] jArr = this.entries;
@@ -302,8 +281,7 @@ public class ObjectCountHashMap<K> {
         this.table = newTable;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int indexOf(@CheckForNull Object key) {
+    int indexOf(@CheckForNull Object key) {
         int smearedHash = Hashing.smearedHash(key);
         int i = this.table[hashTableMask() & smearedHash];
         while (i != -1) {
@@ -362,13 +340,11 @@ public class ObjectCountHashMap<K> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int removeEntry(int entryIndex) {
+    int removeEntry(int entryIndex) {
         return remove(this.keys[entryIndex], getHash(this.entries[entryIndex]));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void moveLastEntry(int dstIndex) {
+    void moveLastEntry(int dstIndex) {
         int size = size() - 1;
         Object[] objArr = this.keys;
         if (dstIndex < size) {

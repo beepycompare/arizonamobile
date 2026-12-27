@@ -7,15 +7,13 @@ import android.view.View;
 import android.widget.EditText;
 import android.widget.TextView;
 import com.google.android.material.textfield.TextInputLayout;
-/* loaded from: classes4.dex */
 class TimePickerTextInputKeyController implements TextView.OnEditorActionListener, View.OnKeyListener {
     private final ChipTextInputComboView hourLayoutComboView;
     private boolean keyListenerRunning = false;
     private final ChipTextInputComboView minuteLayoutComboView;
     private final TimeModel time;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public TimePickerTextInputKeyController(ChipTextInputComboView chipTextInputComboView, ChipTextInputComboView chipTextInputComboView2, TimeModel timeModel) {
+    TimePickerTextInputKeyController(ChipTextInputComboView chipTextInputComboView, ChipTextInputComboView chipTextInputComboView2, TimeModel timeModel) {
         this.hourLayoutComboView = chipTextInputComboView;
         this.minuteLayoutComboView = chipTextInputComboView2;
         this.time = timeModel;
@@ -39,7 +37,7 @@ class TimePickerTextInputKeyController implements TextView.OnEditorActionListene
         this.time.selection = i;
     }
 
-    @Override // android.widget.TextView.OnEditorActionListener
+    @Override
     public boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
         boolean z = i == 5;
         if (z) {
@@ -48,7 +46,7 @@ class TimePickerTextInputKeyController implements TextView.OnEditorActionListene
         return z;
     }
 
-    @Override // android.view.View.OnKeyListener
+    @Override
     public boolean onKey(View view, int i, KeyEvent keyEvent) {
         boolean onHourKeyPress;
         if (this.keyListenerRunning) {

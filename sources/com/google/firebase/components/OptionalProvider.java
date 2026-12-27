@@ -2,30 +2,26 @@ package com.google.firebase.components;
 
 import com.google.firebase.inject.Deferred;
 import com.google.firebase.inject.Provider;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public class OptionalProvider<T> implements Provider<T>, Deferred<T> {
+class OptionalProvider<T> implements Provider<T>, Deferred<T> {
     private volatile Provider<T> delegate;
     private Deferred.DeferredHandler<T> handler;
-    private static final Deferred.DeferredHandler<Object> NOOP_HANDLER = new Deferred.DeferredHandler() { // from class: com.google.firebase.components.OptionalProvider$$ExternalSyntheticLambda0
-        @Override // com.google.firebase.inject.Deferred.DeferredHandler
+    private static final Deferred.DeferredHandler<Object> NOOP_HANDLER = new Deferred.DeferredHandler() {
+        @Override
         public final void handle(Provider provider) {
             OptionalProvider.lambda$static$0(provider);
         }
     };
-    private static final Provider<Object> EMPTY_PROVIDER = new Provider() { // from class: com.google.firebase.components.OptionalProvider$$ExternalSyntheticLambda1
-        @Override // com.google.firebase.inject.Provider
+    private static final Provider<Object> EMPTY_PROVIDER = new Provider() {
+        @Override
         public final Object get() {
             return OptionalProvider.lambda$static$1();
         }
     };
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ void lambda$static$0(Provider provider) {
+    static void lambda$static$0(Provider provider) {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ Object lambda$static$1() {
+    static Object lambda$static$1() {
         return null;
     }
 
@@ -34,23 +30,20 @@ public class OptionalProvider<T> implements Provider<T>, Deferred<T> {
         this.delegate = provider;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <T> OptionalProvider<T> empty() {
+    static <T> OptionalProvider<T> empty() {
         return new OptionalProvider<>(NOOP_HANDLER, EMPTY_PROVIDER);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <T> OptionalProvider<T> of(Provider<T> provider) {
+    static <T> OptionalProvider<T> of(Provider<T> provider) {
         return new OptionalProvider<>(null, provider);
     }
 
-    @Override // com.google.firebase.inject.Provider
+    @Override
     public T get() {
         return this.delegate.get();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void set(Provider<T> provider) {
+    void set(Provider<T> provider) {
         Deferred.DeferredHandler<T> deferredHandler;
         if (this.delegate != EMPTY_PROVIDER) {
             throw new IllegalStateException("provide() can be called only once.");
@@ -63,7 +56,7 @@ public class OptionalProvider<T> implements Provider<T>, Deferred<T> {
         deferredHandler.handle(provider);
     }
 
-    @Override // com.google.firebase.inject.Deferred
+    @Override
     public void whenAvailable(final Deferred.DeferredHandler<T> deferredHandler) {
         Provider<T> provider;
         Provider<T> provider2;
@@ -79,8 +72,8 @@ public class OptionalProvider<T> implements Provider<T>, Deferred<T> {
                 provider2 = provider;
             } else {
                 final Deferred.DeferredHandler<T> deferredHandler2 = this.handler;
-                this.handler = new Deferred.DeferredHandler() { // from class: com.google.firebase.components.OptionalProvider$$ExternalSyntheticLambda2
-                    @Override // com.google.firebase.inject.Deferred.DeferredHandler
+                this.handler = new Deferred.DeferredHandler() {
+                    @Override
                     public final void handle(Provider provider5) {
                         OptionalProvider.lambda$whenAvailable$2(Deferred.DeferredHandler.this, deferredHandler, provider5);
                     }
@@ -93,8 +86,7 @@ public class OptionalProvider<T> implements Provider<T>, Deferred<T> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ void lambda$whenAvailable$2(Deferred.DeferredHandler deferredHandler, Deferred.DeferredHandler deferredHandler2, Provider provider) {
+    static void lambda$whenAvailable$2(Deferred.DeferredHandler deferredHandler, Deferred.DeferredHandler deferredHandler2, Provider provider) {
         deferredHandler.handle(provider);
         deferredHandler2.handle(provider);
     }

@@ -1,17 +1,14 @@
 package com.google.android.gms.internal.measurement;
 
 import com.google.common.base.Function;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
-public final /* synthetic */ class zzqz implements Function {
-    static final /* synthetic */ zzqz zza = new zzqz();
+final class zzqz implements Function {
+    static final zzqz zza = new zzqz();
 
-    private /* synthetic */ zzqz() {
+    private zzqz() {
     }
 
-    @Override // com.google.common.base.Function
-    public final /* synthetic */ Object apply(Object obj) {
+    @Override
+    public final Object apply(Object obj) {
         zzmk zzmkVar = (zzmk) obj;
         if (zzmkVar.zza() == 29514) {
             zznn zzd = zzno.zzd();

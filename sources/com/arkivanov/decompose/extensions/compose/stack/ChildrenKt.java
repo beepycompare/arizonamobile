@@ -31,24 +31,19 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Intrinsics;
 import okhttp3.internal.ws.WebSocketProtocol;
-/* compiled from: Children.kt */
 @Metadata(d1 = {"\u0000R\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\"\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\u001a\u008b\u0001\u0010\u0000\u001a\u00020\u0001\"\b\b\u0000\u0010\u0002*\u00020\u0003\"\b\b\u0001\u0010\u0004*\u00020\u00032\u0012\u0010\u0005\u001a\u000e\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u0002H\u00040\u00062\b\b\u0002\u0010\u0007\u001a\u00020\b2\u0016\b\u0002\u0010\t\u001a\u0010\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u0002H\u0004\u0018\u00010\n22\u0010\u000b\u001a.\u0012\u001f\u0012\u001d\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u0002H\u00040\r¢\u0006\f\b\u000e\u0012\b\b\u000f\u0012\u0004\b\b(\u0010\u0012\u0004\u0012\u00020\u00010\f¢\u0006\u0002\b\u0011H\u0007¢\u0006\u0002\u0010\u0012\u001a\u0091\u0001\u0010\u0000\u001a\u00020\u0001\"\b\b\u0000\u0010\u0002*\u00020\u0003\"\b\b\u0001\u0010\u0004*\u00020\u00032\u0018\u0010\u0005\u001a\u0014\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u0002H\u00040\u00060\u00132\b\b\u0002\u0010\u0007\u001a\u00020\b2\u0016\b\u0002\u0010\t\u001a\u0010\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u0002H\u0004\u0018\u00010\n22\u0010\u000b\u001a.\u0012\u001f\u0012\u001d\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u0002H\u00040\r¢\u0006\f\b\u000e\u0012\b\b\u000f\u0012\u0004\b\b(\u0010\u0012\u0004\u0012\u00020\u00010\f¢\u0006\u0002\b\u0011H\u0007¢\u0006\u0002\u0010\u0014\u001a\u001a\u0010\u0015\u001a\b\u0012\u0004\u0012\u00020\u00170\u0016*\n\u0012\u0002\b\u0003\u0012\u0002\b\u00030\u0006H\u0002\u001a\u001f\u0010\u0018\u001a\u00020\u0001*\u00020\u00192\f\u0010\u001a\u001a\b\u0012\u0004\u0012\u00020\u00170\u0016H\u0003¢\u0006\u0002\u0010\u001b¨\u0006\u001c"}, d2 = {"Children", "", "C", "", ExifInterface.GPS_DIRECTION_TRUE, "stack", "Lcom/arkivanov/decompose/router/stack/ChildStack;", "modifier", "Landroidx/compose/ui/Modifier;", "animation", "Lcom/arkivanov/decompose/extensions/compose/stack/animation/StackAnimation;", FirebaseAnalytics.Param.CONTENT, "Lkotlin/Function1;", "Lcom/arkivanov/decompose/Child$Created;", "Lkotlin/ParameterName;", "name", "child", "Landroidx/compose/runtime/Composable;", "(Lcom/arkivanov/decompose/router/stack/ChildStack;Landroidx/compose/ui/Modifier;Lcom/arkivanov/decompose/extensions/compose/stack/animation/StackAnimation;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V", "Lcom/arkivanov/decompose/value/Value;", "(Lcom/arkivanov/decompose/value/Value;Landroidx/compose/ui/Modifier;Lcom/arkivanov/decompose/extensions/compose/stack/animation/StackAnimation;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V", "getKeys", "", "", "retainStates", "Landroidx/compose/runtime/saveable/SaveableStateHolder;", "currentKeys", "(Landroidx/compose/runtime/saveable/SaveableStateHolder;Ljava/util/Set;Landroidx/compose/runtime/Composer;I)V", "extensions-compose_release"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class ChildrenKt {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit Children$lambda$0(ChildStack childStack, Modifier modifier, StackAnimation stackAnimation, Function3 function3, int i, int i2, Composer composer, int i3) {
+    static final Unit Children$lambda$0(ChildStack childStack, Modifier modifier, StackAnimation stackAnimation, Function3 function3, int i, int i2, Composer composer, int i3) {
         Children(childStack, modifier, stackAnimation, function3, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), i2);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit Children$lambda$1(Value value, Modifier modifier, StackAnimation stackAnimation, Function3 function3, int i, int i2, Composer composer, int i3) {
+    static final Unit Children$lambda$1(Value value, Modifier modifier, StackAnimation stackAnimation, Function3 function3, int i, int i2, Composer composer, int i3) {
         Children(value, modifier, stackAnimation, function3, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), i2);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit retainStates$lambda$8(SaveableStateHolder saveableStateHolder, Set set, int i, Composer composer, int i2) {
+    static final Unit retainStates$lambda$8(SaveableStateHolder saveableStateHolder, Set set, int i, Composer composer, int i2) {
         retainStates(saveableStateHolder, set, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
@@ -119,9 +114,9 @@ public final class ChildrenKt {
             if (stackAnimation2 == null) {
                 stackAnimation2 = EmptyStackAnimationKt.emptyStackAnimation();
             }
-            stackAnimation2.invoke(stack, modifier3, ComposableLambdaKt.rememberComposableLambda(-1548770973, true, new Function3<Child.Created<? extends C, ? extends T>, Composer, Integer, Unit>() { // from class: com.arkivanov.decompose.extensions.compose.stack.ChildrenKt$Children$1
-                @Override // kotlin.jvm.functions.Function3
-                public /* bridge */ /* synthetic */ Unit invoke(Object obj, Composer composer2, Integer num) {
+            stackAnimation2.invoke(stack, modifier3, ComposableLambdaKt.rememberComposableLambda(-1548770973, true, new Function3<Child.Created<? extends C, ? extends T>, Composer, Integer, Unit>() {
+                @Override
+                public Unit invoke(Object obj, Composer composer2, Integer num) {
                     invoke((Child.Created) obj, composer2, num.intValue());
                     return Unit.INSTANCE;
                 }
@@ -134,9 +129,9 @@ public final class ChildrenKt {
                     SaveableStateHolder saveableStateHolder = SaveableStateHolder.this;
                     String key = child.getKey();
                     final Function3<Child.Created<? extends C, ? extends T>, Composer, Integer, Unit> function3 = content;
-                    saveableStateHolder.SaveableStateProvider(key, ComposableLambdaKt.rememberComposableLambda(-433908510, true, new Function2<Composer, Integer, Unit>() { // from class: com.arkivanov.decompose.extensions.compose.stack.ChildrenKt$Children$1.1
-                        @Override // kotlin.jvm.functions.Function2
-                        public /* bridge */ /* synthetic */ Unit invoke(Composer composer3, Integer num) {
+                    saveableStateHolder.SaveableStateProvider(key, ComposableLambdaKt.rememberComposableLambda(-433908510, true, new Function2<Composer, Integer, Unit>() {
+                        @Override
+                        public Unit invoke(Composer composer3, Integer num) {
                             invoke(composer3, num.intValue());
                             return Unit.INSTANCE;
                         }
@@ -171,8 +166,8 @@ public final class ChildrenKt {
         final StackAnimation<C, T> stackAnimation3 = stackAnimation;
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: com.arkivanov.decompose.extensions.compose.stack.ChildrenKt$$ExternalSyntheticLambda3
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return ChildrenKt.Children$lambda$0(ChildStack.this, modifier2, stackAnimation3, content, i, i2, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -233,8 +228,8 @@ public final class ChildrenKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: com.arkivanov.decompose.extensions.compose.stack.ChildrenKt$$ExternalSyntheticLambda2
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return ChildrenKt.Children$lambda$1(Value.this, modifier2, stackAnimation2, content, i, i2, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -278,8 +273,8 @@ public final class ChildrenKt {
             boolean changedInstance = startRestartGroup.changedInstance(keys) | startRestartGroup.changedInstance(set) | startRestartGroup.changedInstance(saveableStateHolder);
             Object rememberedValue2 = startRestartGroup.rememberedValue();
             if (changedInstance || rememberedValue2 == Composer.Companion.getEmpty()) {
-                rememberedValue2 = new Function1() { // from class: com.arkivanov.decompose.extensions.compose.stack.ChildrenKt$$ExternalSyntheticLambda0
-                    @Override // kotlin.jvm.functions.Function1
+                rememberedValue2 = new Function1() {
+                    @Override
                     public final Object invoke(Object obj) {
                         return ChildrenKt.retainStates$lambda$7$lambda$6(Keys.this, set, saveableStateHolder, (DisposableEffectScope) obj);
                     }
@@ -296,8 +291,8 @@ public final class ChildrenKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: com.arkivanov.decompose.extensions.compose.stack.ChildrenKt$$ExternalSyntheticLambda1
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return ChildrenKt.retainStates$lambda$8(SaveableStateHolder.this, set, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -305,8 +300,7 @@ public final class ChildrenKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final DisposableEffectResult retainStates$lambda$7$lambda$6(Keys keys, Set set, SaveableStateHolder saveableStateHolder, DisposableEffectScope DisposableEffect) {
+    static final DisposableEffectResult retainStates$lambda$7$lambda$6(Keys keys, Set set, SaveableStateHolder saveableStateHolder, DisposableEffectScope DisposableEffect) {
         Intrinsics.checkNotNullParameter(DisposableEffect, "$this$DisposableEffect");
         for (String str : keys.getSet()) {
             if (!set.contains(str)) {
@@ -314,8 +308,8 @@ public final class ChildrenKt {
             }
         }
         keys.setSet(set);
-        return new DisposableEffectResult() { // from class: com.arkivanov.decompose.extensions.compose.stack.ChildrenKt$retainStates$lambda$7$lambda$6$$inlined$onDispose$1
-            @Override // androidx.compose.runtime.DisposableEffectResult
+        return new DisposableEffectResult() {
+            @Override
             public void dispose() {
             }
         };

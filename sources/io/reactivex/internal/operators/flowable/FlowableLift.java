@@ -5,7 +5,6 @@ import io.reactivex.FlowableOperator;
 import io.reactivex.exceptions.Exceptions;
 import io.reactivex.plugins.RxJavaPlugins;
 import org.reactivestreams.Subscriber;
-/* loaded from: classes5.dex */
 public final class FlowableLift<R, T> extends AbstractFlowableWithUpstream<T, R> {
     final FlowableOperator<? extends R, ? super T> operator;
 
@@ -14,7 +13,7 @@ public final class FlowableLift<R, T> extends AbstractFlowableWithUpstream<T, R>
         this.operator = flowableOperator;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     public void subscribeActual(Subscriber<? super R> subscriber) {
         try {
             Subscriber<? super Object> apply = this.operator.apply(subscriber);

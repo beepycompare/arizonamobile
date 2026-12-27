@@ -7,9 +7,7 @@ import java.text.DecimalFormatSymbols;
 import java.util.Locale;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: AnimatedMoneyText.kt */
 @Metadata(d1 = {"\u0000<\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\u0018\u00002\u00020\u0001B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u000e\u0010\u000f\u001a\u00020\u00102\u0006\u0010\u0011\u001a\u00020\tJ\u0010\u0010\u0014\u001a\u00020\u00102\u0006\u0010\u0015\u001a\u00020\tH\u0002J\u0006\u0010\u0016\u001a\u00020\tR\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\tX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u000b\u001a\u0004\u0018\u00010\fX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u000eX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0013X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\u0017"}, d2 = {"Lru/mrlargha/commonui/elements/hud/AnimatedMoneyText;", "", "textView", "Landroid/widget/TextView;", "targetActivity", "Landroid/app/Activity;", "<init>", "(Landroid/widget/TextView;Landroid/app/Activity;)V", "currentRealValue", "", "currentVisualValue", "thread", "Ljava/lang/Thread;", "formatter", "Ljava/text/DecimalFormat;", "updateMoney", "", "money", "runnable", "Ljava/lang/Runnable;", "updateText", "toValue", "getCurrentVisualValue", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class AnimatedMoneyText {
     private int currentRealValue;
     private int currentVisualValue;
@@ -27,8 +25,8 @@ public final class AnimatedMoneyText {
         DecimalFormatSymbols decimalFormatSymbols = new DecimalFormatSymbols(Locale.getDefault());
         decimalFormatSymbols.setGroupingSeparator('.');
         this.formatter = new DecimalFormat("###,###.###", decimalFormatSymbols);
-        this.runnable = new Runnable() { // from class: ru.mrlargha.commonui.elements.hud.AnimatedMoneyText$$ExternalSyntheticLambda0
-            @Override // java.lang.Runnable
+        this.runnable = new Runnable() {
+            @Override
             public final void run() {
                 AnimatedMoneyText.runnable$lambda$0(AnimatedMoneyText.this);
             }
@@ -51,8 +49,7 @@ public final class AnimatedMoneyText {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void runnable$lambda$0(AnimatedMoneyText animatedMoneyText) {
+    static final void runnable$lambda$0(AnimatedMoneyText animatedMoneyText) {
         while (animatedMoneyText.currentVisualValue < animatedMoneyText.currentRealValue && !Thread.currentThread().isInterrupted()) {
             int i = animatedMoneyText.currentVisualValue;
             int ceil = i + ((int) Math.ceil(Math.abs(animatedMoneyText.currentRealValue - i) * 0.005d));
@@ -87,8 +84,8 @@ public final class AnimatedMoneyText {
     }
 
     private final void updateText(final int i) {
-        this.targetActivity.runOnUiThread(new Runnable() { // from class: ru.mrlargha.commonui.elements.hud.AnimatedMoneyText$$ExternalSyntheticLambda1
-            @Override // java.lang.Runnable
+        this.targetActivity.runOnUiThread(new Runnable() {
+            @Override
             public final void run() {
                 r0.textView.setText(AnimatedMoneyText.this.formatter.format(Integer.valueOf(i)));
             }

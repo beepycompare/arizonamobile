@@ -30,22 +30,17 @@ import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Intrinsics;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: Surface.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class SurfaceKt$Surface$1 implements Function2<Composer, Integer, Unit> {
-    final /* synthetic */ float $absoluteElevation;
-    final /* synthetic */ BorderStroke $border;
-    final /* synthetic */ long $color;
-    final /* synthetic */ Function2<Composer, Integer, Unit> $content;
-    final /* synthetic */ Modifier $modifier;
-    final /* synthetic */ float $shadowElevation;
-    final /* synthetic */ Shape $shape;
+final class SurfaceKt$Surface$1 implements Function2<Composer, Integer, Unit> {
+    final float $absoluteElevation;
+    final BorderStroke $border;
+    final long $color;
+    final Function2<Composer, Integer, Unit> $content;
+    final Modifier $modifier;
+    final float $shadowElevation;
+    final Shape $shape;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Multi-variable type inference failed */
-    public SurfaceKt$Surface$1(Modifier modifier, Shape shape, long j, float f, BorderStroke borderStroke, float f2, Function2<? super Composer, ? super Integer, Unit> function2) {
+    SurfaceKt$Surface$1(Modifier modifier, Shape shape, long j, float f, BorderStroke borderStroke, float f2, Function2<? super Composer, ? super Integer, Unit> function2) {
         this.$modifier = modifier;
         this.$shape = shape;
         this.$color = j;
@@ -55,8 +50,8 @@ public final class SurfaceKt$Surface$1 implements Function2<Composer, Integer, U
         this.$content = function2;
     }
 
-    @Override // kotlin.jvm.functions.Function2
-    public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    @Override
+    public Unit invoke(Composer composer, Integer num) {
         invoke(composer, num.intValue());
         return Unit.INSTANCE;
     }
@@ -83,8 +78,8 @@ public final class SurfaceKt$Surface$1 implements Function2<Composer, Integer, U
         ComposerKt.sourceInformationMarkerStart(composer, 1595987878, "CC(remember):Surface.kt#9igjgp");
         Object rememberedValue = composer.rememberedValue();
         if (rememberedValue == Composer.Companion.getEmpty()) {
-            rememberedValue = new Function1() { // from class: androidx.compose.material3.SurfaceKt$Surface$1$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function1
+            rememberedValue = new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return SurfaceKt$Surface$1.invoke$lambda$2$lambda$1((SemanticsPropertyReceiver) obj);
                 }
@@ -97,8 +92,8 @@ public final class SurfaceKt$Surface$1 implements Function2<Composer, Integer, U
         ComposerKt.sourceInformationMarkerStart(composer, 1595997128, "CC(remember):Surface.kt#9igjgp");
         SurfaceKt$Surface$1$3$1 rememberedValue2 = composer.rememberedValue();
         if (rememberedValue2 == Composer.Companion.getEmpty()) {
-            rememberedValue2 = new PointerInputEventHandler() { // from class: androidx.compose.material3.SurfaceKt$Surface$1$3$1
-                @Override // androidx.compose.ui.input.pointer.PointerInputEventHandler
+            rememberedValue2 = new PointerInputEventHandler() {
+                @Override
                 public final Object invoke(PointerInputScope pointerInputScope, Continuation<? super Unit> continuation) {
                     return Unit.INSTANCE;
                 }
@@ -149,8 +144,7 @@ public final class SurfaceKt$Surface$1 implements Function2<Composer, Integer, U
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invoke$lambda$2$lambda$1(SemanticsPropertyReceiver semanticsPropertyReceiver) {
+    static final Unit invoke$lambda$2$lambda$1(SemanticsPropertyReceiver semanticsPropertyReceiver) {
         SemanticsPropertiesKt.setContainer(semanticsPropertyReceiver, true);
         return Unit.INSTANCE;
     }

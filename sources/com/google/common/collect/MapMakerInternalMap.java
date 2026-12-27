@@ -29,32 +29,29 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReferenceArray;
 import java.util.concurrent.locks.ReentrantLock;
 import javax.annotation.CheckForNull;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S extends Segment<K, V, E, S>> extends AbstractMap<K, V> implements ConcurrentMap<K, V>, Serializable {
+class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S extends Segment<K, V, E, S>> extends AbstractMap<K, V> implements ConcurrentMap<K, V>, Serializable {
     static final int CONTAINS_VALUE_RETRIES = 3;
     static final int DRAIN_MAX = 16;
     static final int DRAIN_THRESHOLD = 63;
     static final int MAXIMUM_CAPACITY = 1073741824;
     static final int MAX_SEGMENTS = 65536;
-    static final WeakValueReference<Object, Object, DummyInternalEntry> UNSET_WEAK_VALUE_REFERENCE = new WeakValueReference<Object, Object, DummyInternalEntry>() { // from class: com.google.common.collect.MapMakerInternalMap.1
-        @Override // com.google.common.collect.MapMakerInternalMap.WeakValueReference
+    static final WeakValueReference<Object, Object, DummyInternalEntry> UNSET_WEAK_VALUE_REFERENCE = new WeakValueReference<Object, Object, DummyInternalEntry>() {
+        @Override
         public void clear() {
         }
 
-        @Override // com.google.common.collect.MapMakerInternalMap.WeakValueReference
+        @Override
         public WeakValueReference<Object, Object, DummyInternalEntry> copyFor(ReferenceQueue<Object> queue, DummyInternalEntry entry) {
             return this;
         }
 
-        @Override // com.google.common.collect.MapMakerInternalMap.WeakValueReference
+        @Override
         @CheckForNull
         public Object get() {
             return null;
         }
 
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // com.google.common.collect.MapMakerInternalMap.WeakValueReference
+        @Override
         @CheckForNull
         public DummyInternalEntry getEntry() {
             return null;
@@ -77,9 +74,7 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
     @LazyInit
     transient Collection<V> values;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public interface InternalEntry<K, V, E extends InternalEntry<K, V, E>> {
+    interface InternalEntry<K, V, E extends InternalEntry<K, V, E>> {
         int getHash();
 
         K getKey();
@@ -89,9 +84,7 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
         V getValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public interface InternalEntryHelper<K, V, E extends InternalEntry<K, V, E>, S extends Segment<K, V, E, S>> {
+    interface InternalEntryHelper<K, V, E extends InternalEntry<K, V, E>, S extends Segment<K, V, E, S>> {
         E copy(S segment, E entry, @CheckForNull E newNext);
 
         Strength keyStrength();
@@ -105,39 +98,31 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
         Strength valueStrength();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public enum Strength {
-        STRONG { // from class: com.google.common.collect.MapMakerInternalMap.Strength.1
-            @Override // com.google.common.collect.MapMakerInternalMap.Strength
+    enum Strength {
+        STRONG {
+            @Override
             Equivalence<Object> defaultEquivalence() {
                 return Equivalence.equals();
             }
         },
-        WEAK { // from class: com.google.common.collect.MapMakerInternalMap.Strength.2
-            @Override // com.google.common.collect.MapMakerInternalMap.Strength
+        WEAK {
+            @Override
             Equivalence<Object> defaultEquivalence() {
                 return Equivalence.identity();
             }
         };
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public abstract Equivalence<Object> defaultEquivalence();
+        abstract Equivalence<Object> defaultEquivalence();
     }
 
-    /* loaded from: classes4.dex */
     interface StrongValueEntry<K, V, E extends InternalEntry<K, V, E>> extends InternalEntry<K, V, E> {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public interface WeakValueEntry<K, V, E extends InternalEntry<K, V, E>> extends InternalEntry<K, V, E> {
+    interface WeakValueEntry<K, V, E extends InternalEntry<K, V, E>> extends InternalEntry<K, V, E> {
         WeakValueReference<K, V, E> getValueReference();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public interface WeakValueReference<K, V, E extends InternalEntry<K, V, E>> {
+    interface WeakValueReference<K, V, E extends InternalEntry<K, V, E>> {
         void clear();
 
         WeakValueReference<K, V, E> copyFor(ReferenceQueue<V> queue, E entry);
@@ -187,8 +172,7 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <K, V> MapMakerInternalMap<K, V, ? extends InternalEntry<K, V, ?>, ?> create(MapMaker builder) {
+    static <K, V> MapMakerInternalMap<K, V, ? extends InternalEntry<K, V, ?>, ?> create(MapMaker builder) {
         if (builder.getKeyStrength() == Strength.STRONG && builder.getValueStrength() == Strength.STRONG) {
             return new MapMakerInternalMap<>(builder, StrongKeyStrongValueEntry.Helper.instance());
         }
@@ -204,8 +188,7 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
         throw new AssertionError();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <K> MapMakerInternalMap<K, MapMaker.Dummy, ? extends InternalEntry<K, MapMaker.Dummy, ?>, ?> createWithDummyValues(MapMaker builder) {
+    static <K> MapMakerInternalMap<K, MapMaker.Dummy, ? extends InternalEntry<K, MapMaker.Dummy, ?>, ?> createWithDummyValues(MapMaker builder) {
         if (builder.getKeyStrength() == Strength.STRONG && builder.getValueStrength() == Strength.STRONG) {
             return new MapMakerInternalMap<>(builder, StrongKeyDummyValueEntry.Helper.instance());
         }
@@ -218,13 +201,11 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
         throw new AssertionError();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static abstract class AbstractStrongKeyEntry<K, V, E extends InternalEntry<K, V, E>> implements InternalEntry<K, V, E> {
+    static abstract class AbstractStrongKeyEntry<K, V, E extends InternalEntry<K, V, E>> implements InternalEntry<K, V, E> {
         final int hash;
         final K key;
 
-        @Override // com.google.common.collect.MapMakerInternalMap.InternalEntry
+        @Override
         @CheckForNull
         public E getNext() {
             return null;
@@ -235,12 +216,12 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
             this.hash = hash;
         }
 
-        @Override // com.google.common.collect.MapMakerInternalMap.InternalEntry
+        @Override
         public final K getKey() {
             return this.key;
         }
 
-        @Override // com.google.common.collect.MapMakerInternalMap.InternalEntry
+        @Override
         public final int getHash() {
             return this.hash;
         }
@@ -250,9 +231,7 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
         return (WeakValueReference<K, V, E>) UNSET_WEAK_VALUE_REFERENCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class StrongKeyStrongValueEntry<K, V> extends AbstractStrongKeyEntry<K, V, StrongKeyStrongValueEntry<K, V>> implements StrongValueEntry<K, V, StrongKeyStrongValueEntry<K, V>> {
+    static class StrongKeyStrongValueEntry<K, V> extends AbstractStrongKeyEntry<K, V, StrongKeyStrongValueEntry<K, V>> implements StrongValueEntry<K, V, StrongKeyStrongValueEntry<K, V>> {
         @CheckForNull
         private volatile V value;
 
@@ -261,15 +240,13 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
             this.value = null;
         }
 
-        @Override // com.google.common.collect.MapMakerInternalMap.InternalEntry
+        @Override
         @CheckForNull
         public final V getValue() {
             return this.value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
-        /* loaded from: classes4.dex */
-        public static final class LinkedStrongKeyStrongValueEntry<K, V> extends StrongKeyStrongValueEntry<K, V> {
+        private static final class LinkedStrongKeyStrongValueEntry<K, V> extends StrongKeyStrongValueEntry<K, V> {
             private final StrongKeyStrongValueEntry<K, V> next;
 
             LinkedStrongKeyStrongValueEntry(K key, int hash, StrongKeyStrongValueEntry<K, V> next) {
@@ -277,34 +254,30 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
                 this.next = next;
             }
 
-            @Override // com.google.common.collect.MapMakerInternalMap.AbstractStrongKeyEntry, com.google.common.collect.MapMakerInternalMap.InternalEntry
+            @Override
             public StrongKeyStrongValueEntry<K, V> getNext() {
                 return this.next;
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* loaded from: classes4.dex */
-        public static final class Helper<K, V> implements InternalEntryHelper<K, V, StrongKeyStrongValueEntry<K, V>, StrongKeyStrongValueSegment<K, V>> {
+        static final class Helper<K, V> implements InternalEntryHelper<K, V, StrongKeyStrongValueEntry<K, V>, StrongKeyStrongValueSegment<K, V>> {
             private static final Helper<?, ?> INSTANCE = new Helper<>();
 
             Helper() {
             }
 
-            @Override // com.google.common.collect.MapMakerInternalMap.InternalEntryHelper
-            public /* bridge */ /* synthetic */ InternalEntry copy(Segment segment, InternalEntry entry, @CheckForNull InternalEntry newNext) {
+            @Override
+            public InternalEntry copy(Segment segment, InternalEntry entry, @CheckForNull InternalEntry newNext) {
                 return copy((StrongKeyStrongValueSegment) ((StrongKeyStrongValueSegment) segment), (StrongKeyStrongValueEntry) ((StrongKeyStrongValueEntry) entry), (StrongKeyStrongValueEntry) ((StrongKeyStrongValueEntry) newNext));
             }
 
-            /* JADX WARN: Multi-variable type inference failed */
-            @Override // com.google.common.collect.MapMakerInternalMap.InternalEntryHelper
-            public /* bridge */ /* synthetic */ InternalEntry newEntry(Segment segment, Object key, int hash, @CheckForNull InternalEntry next) {
+            @Override
+            public InternalEntry newEntry(Segment segment, Object key, int hash, @CheckForNull InternalEntry next) {
                 return newEntry((StrongKeyStrongValueSegment<StrongKeyStrongValueSegment<K, V>, V>) segment, (StrongKeyStrongValueSegment<K, V>) key, hash, (StrongKeyStrongValueEntry<StrongKeyStrongValueSegment<K, V>, V>) next);
             }
 
-            /* JADX WARN: Multi-variable type inference failed */
-            @Override // com.google.common.collect.MapMakerInternalMap.InternalEntryHelper
-            public /* bridge */ /* synthetic */ void setValue(Segment segment, InternalEntry entry, Object value) {
+            @Override
+            public void setValue(Segment segment, InternalEntry entry, Object value) {
                 setValue((StrongKeyStrongValueSegment<K, StrongKeyStrongValueEntry<K, V>>) segment, (StrongKeyStrongValueEntry<K, StrongKeyStrongValueEntry<K, V>>) entry, (StrongKeyStrongValueEntry<K, V>) value);
             }
 
@@ -312,17 +285,17 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
                 return (Helper<K, V>) INSTANCE;
             }
 
-            @Override // com.google.common.collect.MapMakerInternalMap.InternalEntryHelper
+            @Override
             public Strength keyStrength() {
                 return Strength.STRONG;
             }
 
-            @Override // com.google.common.collect.MapMakerInternalMap.InternalEntryHelper
+            @Override
             public Strength valueStrength() {
                 return Strength.STRONG;
             }
 
-            @Override // com.google.common.collect.MapMakerInternalMap.InternalEntryHelper
+            @Override
             public StrongKeyStrongValueSegment<K, V> newSegment(MapMakerInternalMap<K, V, StrongKeyStrongValueEntry<K, V>, StrongKeyStrongValueSegment<K, V>> map, int initialCapacity) {
                 return new StrongKeyStrongValueSegment<>(map, initialCapacity);
             }
@@ -346,9 +319,7 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class StrongKeyWeakValueEntry<K, V> extends AbstractStrongKeyEntry<K, V, StrongKeyWeakValueEntry<K, V>> implements WeakValueEntry<K, V, StrongKeyWeakValueEntry<K, V>> {
+    static class StrongKeyWeakValueEntry<K, V> extends AbstractStrongKeyEntry<K, V, StrongKeyWeakValueEntry<K, V>> implements WeakValueEntry<K, V, StrongKeyWeakValueEntry<K, V>> {
         private volatile WeakValueReference<K, V, StrongKeyWeakValueEntry<K, V>> valueReference;
 
         private StrongKeyWeakValueEntry(K key, int hash) {
@@ -356,20 +327,18 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
             this.valueReference = MapMakerInternalMap.unsetWeakValueReference();
         }
 
-        @Override // com.google.common.collect.MapMakerInternalMap.InternalEntry
+        @Override
         @CheckForNull
         public final V getValue() {
             return this.valueReference.get();
         }
 
-        @Override // com.google.common.collect.MapMakerInternalMap.WeakValueEntry
+        @Override
         public final WeakValueReference<K, V, StrongKeyWeakValueEntry<K, V>> getValueReference() {
             return this.valueReference;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
-        /* loaded from: classes4.dex */
-        public static final class LinkedStrongKeyWeakValueEntry<K, V> extends StrongKeyWeakValueEntry<K, V> {
+        private static final class LinkedStrongKeyWeakValueEntry<K, V> extends StrongKeyWeakValueEntry<K, V> {
             private final StrongKeyWeakValueEntry<K, V> next;
 
             LinkedStrongKeyWeakValueEntry(K key, int hash, StrongKeyWeakValueEntry<K, V> next) {
@@ -377,35 +346,31 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
                 this.next = next;
             }
 
-            @Override // com.google.common.collect.MapMakerInternalMap.AbstractStrongKeyEntry, com.google.common.collect.MapMakerInternalMap.InternalEntry
+            @Override
             public StrongKeyWeakValueEntry<K, V> getNext() {
                 return this.next;
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* loaded from: classes4.dex */
-        public static final class Helper<K, V> implements InternalEntryHelper<K, V, StrongKeyWeakValueEntry<K, V>, StrongKeyWeakValueSegment<K, V>> {
+        static final class Helper<K, V> implements InternalEntryHelper<K, V, StrongKeyWeakValueEntry<K, V>, StrongKeyWeakValueSegment<K, V>> {
             private static final Helper<?, ?> INSTANCE = new Helper<>();
 
             Helper() {
             }
 
-            @Override // com.google.common.collect.MapMakerInternalMap.InternalEntryHelper
+            @Override
             @CheckForNull
-            public /* bridge */ /* synthetic */ InternalEntry copy(Segment segment, InternalEntry entry, @CheckForNull InternalEntry newNext) {
+            public InternalEntry copy(Segment segment, InternalEntry entry, @CheckForNull InternalEntry newNext) {
                 return copy((StrongKeyWeakValueSegment) ((StrongKeyWeakValueSegment) segment), (StrongKeyWeakValueEntry) ((StrongKeyWeakValueEntry) entry), (StrongKeyWeakValueEntry) ((StrongKeyWeakValueEntry) newNext));
             }
 
-            /* JADX WARN: Multi-variable type inference failed */
-            @Override // com.google.common.collect.MapMakerInternalMap.InternalEntryHelper
-            public /* bridge */ /* synthetic */ InternalEntry newEntry(Segment segment, Object key, int hash, @CheckForNull InternalEntry next) {
+            @Override
+            public InternalEntry newEntry(Segment segment, Object key, int hash, @CheckForNull InternalEntry next) {
                 return newEntry((StrongKeyWeakValueSegment<StrongKeyWeakValueSegment<K, V>, V>) segment, (StrongKeyWeakValueSegment<K, V>) key, hash, (StrongKeyWeakValueEntry<StrongKeyWeakValueSegment<K, V>, V>) next);
             }
 
-            /* JADX WARN: Multi-variable type inference failed */
-            @Override // com.google.common.collect.MapMakerInternalMap.InternalEntryHelper
-            public /* bridge */ /* synthetic */ void setValue(Segment segment, InternalEntry entry, Object value) {
+            @Override
+            public void setValue(Segment segment, InternalEntry entry, Object value) {
                 setValue((StrongKeyWeakValueSegment<K, StrongKeyWeakValueEntry<K, V>>) segment, (StrongKeyWeakValueEntry<K, StrongKeyWeakValueEntry<K, V>>) entry, (StrongKeyWeakValueEntry<K, V>) value);
             }
 
@@ -413,17 +378,17 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
                 return (Helper<K, V>) INSTANCE;
             }
 
-            @Override // com.google.common.collect.MapMakerInternalMap.InternalEntryHelper
+            @Override
             public Strength keyStrength() {
                 return Strength.STRONG;
             }
 
-            @Override // com.google.common.collect.MapMakerInternalMap.InternalEntryHelper
+            @Override
             public Strength valueStrength() {
                 return Strength.WEAK;
             }
 
-            @Override // com.google.common.collect.MapMakerInternalMap.InternalEntryHelper
+            @Override
             public StrongKeyWeakValueSegment<K, V> newSegment(MapMakerInternalMap<K, V, StrongKeyWeakValueEntry<K, V>, StrongKeyWeakValueSegment<K, V>> map, int initialCapacity) {
                 return new StrongKeyWeakValueSegment<>(map, initialCapacity);
             }
@@ -453,25 +418,21 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class StrongKeyDummyValueEntry<K> extends AbstractStrongKeyEntry<K, MapMaker.Dummy, StrongKeyDummyValueEntry<K>> implements StrongValueEntry<K, MapMaker.Dummy, StrongKeyDummyValueEntry<K>> {
+    static class StrongKeyDummyValueEntry<K> extends AbstractStrongKeyEntry<K, MapMaker.Dummy, StrongKeyDummyValueEntry<K>> implements StrongValueEntry<K, MapMaker.Dummy, StrongKeyDummyValueEntry<K>> {
         private StrongKeyDummyValueEntry(K key, int hash) {
             super(key, hash);
         }
 
-        @Override // com.google.common.collect.MapMakerInternalMap.InternalEntry
+        @Override
         public final MapMaker.Dummy getValue() {
             return MapMaker.Dummy.VALUE;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
-        /* loaded from: classes4.dex */
-        public static final class LinkedStrongKeyDummyValueEntry<K> extends StrongKeyDummyValueEntry<K> {
+        private static final class LinkedStrongKeyDummyValueEntry<K> extends StrongKeyDummyValueEntry<K> {
             private final StrongKeyDummyValueEntry<K> next;
 
-            @Override // com.google.common.collect.MapMakerInternalMap.StrongKeyDummyValueEntry, com.google.common.collect.MapMakerInternalMap.InternalEntry
-            public /* bridge */ /* synthetic */ Object getValue() {
+            @Override
+            public Object getValue() {
                 return super.getValue();
             }
 
@@ -480,13 +441,12 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
                 this.next = next;
             }
 
-            @Override // com.google.common.collect.MapMakerInternalMap.AbstractStrongKeyEntry, com.google.common.collect.MapMakerInternalMap.InternalEntry
+            @Override
             public StrongKeyDummyValueEntry<K> getNext() {
                 return this.next;
             }
         }
 
-        /* loaded from: classes4.dex */
         static final class Helper<K> implements InternalEntryHelper<K, MapMaker.Dummy, StrongKeyDummyValueEntry<K>, StrongKeyDummyValueSegment<K>> {
             private static final Helper<?> INSTANCE = new Helper<>();
 
@@ -496,19 +456,18 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
             Helper() {
             }
 
-            @Override // com.google.common.collect.MapMakerInternalMap.InternalEntryHelper
-            public /* bridge */ /* synthetic */ InternalEntry copy(Segment segment, InternalEntry entry, @CheckForNull InternalEntry newNext) {
+            @Override
+            public InternalEntry copy(Segment segment, InternalEntry entry, @CheckForNull InternalEntry newNext) {
                 return copy((StrongKeyDummyValueSegment) ((StrongKeyDummyValueSegment) segment), (StrongKeyDummyValueEntry) ((StrongKeyDummyValueEntry) entry), (StrongKeyDummyValueEntry) ((StrongKeyDummyValueEntry) newNext));
             }
 
-            /* JADX WARN: Multi-variable type inference failed */
-            @Override // com.google.common.collect.MapMakerInternalMap.InternalEntryHelper
-            public /* bridge */ /* synthetic */ InternalEntry newEntry(Segment segment, Object key, int hash, @CheckForNull InternalEntry next) {
+            @Override
+            public InternalEntry newEntry(Segment segment, Object key, int hash, @CheckForNull InternalEntry next) {
                 return newEntry((StrongKeyDummyValueSegment<StrongKeyDummyValueSegment<K>>) segment, (StrongKeyDummyValueSegment<K>) key, hash, (StrongKeyDummyValueEntry<StrongKeyDummyValueSegment<K>>) next);
             }
 
-            @Override // com.google.common.collect.MapMakerInternalMap.InternalEntryHelper
-            public /* bridge */ /* synthetic */ void setValue(Segment segment, InternalEntry entry, MapMaker.Dummy value) {
+            @Override
+            public void setValue(Segment segment, InternalEntry entry, MapMaker.Dummy value) {
                 setValue((StrongKeyDummyValueSegment) ((StrongKeyDummyValueSegment) segment), (StrongKeyDummyValueEntry) ((StrongKeyDummyValueEntry) entry), value);
             }
 
@@ -516,17 +475,17 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
                 return (Helper<K>) INSTANCE;
             }
 
-            @Override // com.google.common.collect.MapMakerInternalMap.InternalEntryHelper
+            @Override
             public Strength keyStrength() {
                 return Strength.STRONG;
             }
 
-            @Override // com.google.common.collect.MapMakerInternalMap.InternalEntryHelper
+            @Override
             public Strength valueStrength() {
                 return Strength.STRONG;
             }
 
-            @Override // com.google.common.collect.MapMakerInternalMap.InternalEntryHelper
+            @Override
             public StrongKeyDummyValueSegment<K> newSegment(MapMakerInternalMap<K, MapMaker.Dummy, StrongKeyDummyValueEntry<K>, StrongKeyDummyValueSegment<K>> map, int initialCapacity) {
                 return new StrongKeyDummyValueSegment<>(map, initialCapacity);
             }
@@ -544,12 +503,10 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static abstract class AbstractWeakKeyEntry<K, V, E extends InternalEntry<K, V, E>> extends WeakReference<K> implements InternalEntry<K, V, E> {
+    static abstract class AbstractWeakKeyEntry<K, V, E extends InternalEntry<K, V, E>> extends WeakReference<K> implements InternalEntry<K, V, E> {
         final int hash;
 
-        @Override // com.google.common.collect.MapMakerInternalMap.InternalEntry
+        @Override
         @CheckForNull
         public E getNext() {
             return null;
@@ -560,36 +517,32 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
             this.hash = hash;
         }
 
-        @Override // com.google.common.collect.MapMakerInternalMap.InternalEntry
+        @Override
         public final K getKey() {
             return (K) get();
         }
 
-        @Override // com.google.common.collect.MapMakerInternalMap.InternalEntry
+        @Override
         public final int getHash() {
             return this.hash;
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class WeakKeyDummyValueEntry<K> extends AbstractWeakKeyEntry<K, MapMaker.Dummy, WeakKeyDummyValueEntry<K>> implements StrongValueEntry<K, MapMaker.Dummy, WeakKeyDummyValueEntry<K>> {
+    static class WeakKeyDummyValueEntry<K> extends AbstractWeakKeyEntry<K, MapMaker.Dummy, WeakKeyDummyValueEntry<K>> implements StrongValueEntry<K, MapMaker.Dummy, WeakKeyDummyValueEntry<K>> {
         private WeakKeyDummyValueEntry(ReferenceQueue<K> queue, K key, int hash) {
             super(queue, key, hash);
         }
 
-        @Override // com.google.common.collect.MapMakerInternalMap.InternalEntry
+        @Override
         public final MapMaker.Dummy getValue() {
             return MapMaker.Dummy.VALUE;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
-        /* loaded from: classes4.dex */
-        public static final class LinkedWeakKeyDummyValueEntry<K> extends WeakKeyDummyValueEntry<K> {
+        private static final class LinkedWeakKeyDummyValueEntry<K> extends WeakKeyDummyValueEntry<K> {
             private final WeakKeyDummyValueEntry<K> next;
 
-            @Override // com.google.common.collect.MapMakerInternalMap.WeakKeyDummyValueEntry, com.google.common.collect.MapMakerInternalMap.InternalEntry
-            public /* bridge */ /* synthetic */ Object getValue() {
+            @Override
+            public Object getValue() {
                 return super.getValue();
             }
 
@@ -598,13 +551,12 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
                 this.next = next;
             }
 
-            @Override // com.google.common.collect.MapMakerInternalMap.AbstractWeakKeyEntry, com.google.common.collect.MapMakerInternalMap.InternalEntry
+            @Override
             public WeakKeyDummyValueEntry<K> getNext() {
                 return this.next;
             }
         }
 
-        /* loaded from: classes4.dex */
         static final class Helper<K> implements InternalEntryHelper<K, MapMaker.Dummy, WeakKeyDummyValueEntry<K>, WeakKeyDummyValueSegment<K>> {
             private static final Helper<?> INSTANCE = new Helper<>();
 
@@ -614,20 +566,19 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
             Helper() {
             }
 
-            @Override // com.google.common.collect.MapMakerInternalMap.InternalEntryHelper
+            @Override
             @CheckForNull
-            public /* bridge */ /* synthetic */ InternalEntry copy(Segment segment, InternalEntry entry, @CheckForNull InternalEntry newNext) {
+            public InternalEntry copy(Segment segment, InternalEntry entry, @CheckForNull InternalEntry newNext) {
                 return copy((WeakKeyDummyValueSegment) ((WeakKeyDummyValueSegment) segment), (WeakKeyDummyValueEntry) ((WeakKeyDummyValueEntry) entry), (WeakKeyDummyValueEntry) ((WeakKeyDummyValueEntry) newNext));
             }
 
-            /* JADX WARN: Multi-variable type inference failed */
-            @Override // com.google.common.collect.MapMakerInternalMap.InternalEntryHelper
-            public /* bridge */ /* synthetic */ InternalEntry newEntry(Segment segment, Object key, int hash, @CheckForNull InternalEntry next) {
+            @Override
+            public InternalEntry newEntry(Segment segment, Object key, int hash, @CheckForNull InternalEntry next) {
                 return newEntry((WeakKeyDummyValueSegment<WeakKeyDummyValueSegment<K>>) segment, (WeakKeyDummyValueSegment<K>) key, hash, (WeakKeyDummyValueEntry<WeakKeyDummyValueSegment<K>>) next);
             }
 
-            @Override // com.google.common.collect.MapMakerInternalMap.InternalEntryHelper
-            public /* bridge */ /* synthetic */ void setValue(Segment segment, InternalEntry entry, MapMaker.Dummy value) {
+            @Override
+            public void setValue(Segment segment, InternalEntry entry, MapMaker.Dummy value) {
                 setValue((WeakKeyDummyValueSegment) ((WeakKeyDummyValueSegment) segment), (WeakKeyDummyValueEntry) ((WeakKeyDummyValueEntry) entry), value);
             }
 
@@ -635,17 +586,17 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
                 return (Helper<K>) INSTANCE;
             }
 
-            @Override // com.google.common.collect.MapMakerInternalMap.InternalEntryHelper
+            @Override
             public Strength keyStrength() {
                 return Strength.WEAK;
             }
 
-            @Override // com.google.common.collect.MapMakerInternalMap.InternalEntryHelper
+            @Override
             public Strength valueStrength() {
                 return Strength.STRONG;
             }
 
-            @Override // com.google.common.collect.MapMakerInternalMap.InternalEntryHelper
+            @Override
             public WeakKeyDummyValueSegment<K> newSegment(MapMakerInternalMap<K, MapMaker.Dummy, WeakKeyDummyValueEntry<K>, WeakKeyDummyValueSegment<K>> map, int initialCapacity) {
                 return new WeakKeyDummyValueSegment<>(map, initialCapacity);
             }
@@ -668,9 +619,7 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class WeakKeyStrongValueEntry<K, V> extends AbstractWeakKeyEntry<K, V, WeakKeyStrongValueEntry<K, V>> implements StrongValueEntry<K, V, WeakKeyStrongValueEntry<K, V>> {
+    static class WeakKeyStrongValueEntry<K, V> extends AbstractWeakKeyEntry<K, V, WeakKeyStrongValueEntry<K, V>> implements StrongValueEntry<K, V, WeakKeyStrongValueEntry<K, V>> {
         @CheckForNull
         private volatile V value;
 
@@ -679,15 +628,13 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
             this.value = null;
         }
 
-        @Override // com.google.common.collect.MapMakerInternalMap.InternalEntry
+        @Override
         @CheckForNull
         public final V getValue() {
             return this.value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
-        /* loaded from: classes4.dex */
-        public static final class LinkedWeakKeyStrongValueEntry<K, V> extends WeakKeyStrongValueEntry<K, V> {
+        private static final class LinkedWeakKeyStrongValueEntry<K, V> extends WeakKeyStrongValueEntry<K, V> {
             private final WeakKeyStrongValueEntry<K, V> next;
 
             private LinkedWeakKeyStrongValueEntry(ReferenceQueue<K> queue, K key, int hash, WeakKeyStrongValueEntry<K, V> next) {
@@ -695,35 +642,31 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
                 this.next = next;
             }
 
-            @Override // com.google.common.collect.MapMakerInternalMap.AbstractWeakKeyEntry, com.google.common.collect.MapMakerInternalMap.InternalEntry
+            @Override
             public WeakKeyStrongValueEntry<K, V> getNext() {
                 return this.next;
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* loaded from: classes4.dex */
-        public static final class Helper<K, V> implements InternalEntryHelper<K, V, WeakKeyStrongValueEntry<K, V>, WeakKeyStrongValueSegment<K, V>> {
+        static final class Helper<K, V> implements InternalEntryHelper<K, V, WeakKeyStrongValueEntry<K, V>, WeakKeyStrongValueSegment<K, V>> {
             private static final Helper<?, ?> INSTANCE = new Helper<>();
 
             Helper() {
             }
 
-            @Override // com.google.common.collect.MapMakerInternalMap.InternalEntryHelper
+            @Override
             @CheckForNull
-            public /* bridge */ /* synthetic */ InternalEntry copy(Segment segment, InternalEntry entry, @CheckForNull InternalEntry newNext) {
+            public InternalEntry copy(Segment segment, InternalEntry entry, @CheckForNull InternalEntry newNext) {
                 return copy((WeakKeyStrongValueSegment) ((WeakKeyStrongValueSegment) segment), (WeakKeyStrongValueEntry) ((WeakKeyStrongValueEntry) entry), (WeakKeyStrongValueEntry) ((WeakKeyStrongValueEntry) newNext));
             }
 
-            /* JADX WARN: Multi-variable type inference failed */
-            @Override // com.google.common.collect.MapMakerInternalMap.InternalEntryHelper
-            public /* bridge */ /* synthetic */ InternalEntry newEntry(Segment segment, Object key, int hash, @CheckForNull InternalEntry next) {
+            @Override
+            public InternalEntry newEntry(Segment segment, Object key, int hash, @CheckForNull InternalEntry next) {
                 return newEntry((WeakKeyStrongValueSegment<WeakKeyStrongValueSegment<K, V>, V>) segment, (WeakKeyStrongValueSegment<K, V>) key, hash, (WeakKeyStrongValueEntry<WeakKeyStrongValueSegment<K, V>, V>) next);
             }
 
-            /* JADX WARN: Multi-variable type inference failed */
-            @Override // com.google.common.collect.MapMakerInternalMap.InternalEntryHelper
-            public /* bridge */ /* synthetic */ void setValue(Segment segment, InternalEntry entry, Object value) {
+            @Override
+            public void setValue(Segment segment, InternalEntry entry, Object value) {
                 setValue((WeakKeyStrongValueSegment<K, WeakKeyStrongValueEntry<K, V>>) segment, (WeakKeyStrongValueEntry<K, WeakKeyStrongValueEntry<K, V>>) entry, (WeakKeyStrongValueEntry<K, V>) value);
             }
 
@@ -731,17 +674,17 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
                 return (Helper<K, V>) INSTANCE;
             }
 
-            @Override // com.google.common.collect.MapMakerInternalMap.InternalEntryHelper
+            @Override
             public Strength keyStrength() {
                 return Strength.WEAK;
             }
 
-            @Override // com.google.common.collect.MapMakerInternalMap.InternalEntryHelper
+            @Override
             public Strength valueStrength() {
                 return Strength.STRONG;
             }
 
-            @Override // com.google.common.collect.MapMakerInternalMap.InternalEntryHelper
+            @Override
             public WeakKeyStrongValueSegment<K, V> newSegment(MapMakerInternalMap<K, V, WeakKeyStrongValueEntry<K, V>, WeakKeyStrongValueSegment<K, V>> map, int initialCapacity) {
                 return new WeakKeyStrongValueSegment<>(map, initialCapacity);
             }
@@ -770,9 +713,7 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class WeakKeyWeakValueEntry<K, V> extends AbstractWeakKeyEntry<K, V, WeakKeyWeakValueEntry<K, V>> implements WeakValueEntry<K, V, WeakKeyWeakValueEntry<K, V>> {
+    static class WeakKeyWeakValueEntry<K, V> extends AbstractWeakKeyEntry<K, V, WeakKeyWeakValueEntry<K, V>> implements WeakValueEntry<K, V, WeakKeyWeakValueEntry<K, V>> {
         private volatile WeakValueReference<K, V, WeakKeyWeakValueEntry<K, V>> valueReference;
 
         WeakKeyWeakValueEntry(ReferenceQueue<K> queue, K key, int hash) {
@@ -780,19 +721,17 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
             this.valueReference = MapMakerInternalMap.unsetWeakValueReference();
         }
 
-        @Override // com.google.common.collect.MapMakerInternalMap.InternalEntry
+        @Override
         public final V getValue() {
             return this.valueReference.get();
         }
 
-        @Override // com.google.common.collect.MapMakerInternalMap.WeakValueEntry
+        @Override
         public final WeakValueReference<K, V, WeakKeyWeakValueEntry<K, V>> getValueReference() {
             return this.valueReference;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
-        /* loaded from: classes4.dex */
-        public static final class LinkedWeakKeyWeakValueEntry<K, V> extends WeakKeyWeakValueEntry<K, V> {
+        private static final class LinkedWeakKeyWeakValueEntry<K, V> extends WeakKeyWeakValueEntry<K, V> {
             private final WeakKeyWeakValueEntry<K, V> next;
 
             LinkedWeakKeyWeakValueEntry(ReferenceQueue<K> queue, K key, int hash, WeakKeyWeakValueEntry<K, V> next) {
@@ -800,35 +739,31 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
                 this.next = next;
             }
 
-            @Override // com.google.common.collect.MapMakerInternalMap.AbstractWeakKeyEntry, com.google.common.collect.MapMakerInternalMap.InternalEntry
+            @Override
             public WeakKeyWeakValueEntry<K, V> getNext() {
                 return this.next;
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* loaded from: classes4.dex */
-        public static final class Helper<K, V> implements InternalEntryHelper<K, V, WeakKeyWeakValueEntry<K, V>, WeakKeyWeakValueSegment<K, V>> {
+        static final class Helper<K, V> implements InternalEntryHelper<K, V, WeakKeyWeakValueEntry<K, V>, WeakKeyWeakValueSegment<K, V>> {
             private static final Helper<?, ?> INSTANCE = new Helper<>();
 
             Helper() {
             }
 
-            @Override // com.google.common.collect.MapMakerInternalMap.InternalEntryHelper
+            @Override
             @CheckForNull
-            public /* bridge */ /* synthetic */ InternalEntry copy(Segment segment, InternalEntry entry, @CheckForNull InternalEntry newNext) {
+            public InternalEntry copy(Segment segment, InternalEntry entry, @CheckForNull InternalEntry newNext) {
                 return copy((WeakKeyWeakValueSegment) ((WeakKeyWeakValueSegment) segment), (WeakKeyWeakValueEntry) ((WeakKeyWeakValueEntry) entry), (WeakKeyWeakValueEntry) ((WeakKeyWeakValueEntry) newNext));
             }
 
-            /* JADX WARN: Multi-variable type inference failed */
-            @Override // com.google.common.collect.MapMakerInternalMap.InternalEntryHelper
-            public /* bridge */ /* synthetic */ InternalEntry newEntry(Segment segment, Object key, int hash, @CheckForNull InternalEntry next) {
+            @Override
+            public InternalEntry newEntry(Segment segment, Object key, int hash, @CheckForNull InternalEntry next) {
                 return newEntry((WeakKeyWeakValueSegment<WeakKeyWeakValueSegment<K, V>, V>) segment, (WeakKeyWeakValueSegment<K, V>) key, hash, (WeakKeyWeakValueEntry<WeakKeyWeakValueSegment<K, V>, V>) next);
             }
 
-            /* JADX WARN: Multi-variable type inference failed */
-            @Override // com.google.common.collect.MapMakerInternalMap.InternalEntryHelper
-            public /* bridge */ /* synthetic */ void setValue(Segment segment, InternalEntry entry, Object value) {
+            @Override
+            public void setValue(Segment segment, InternalEntry entry, Object value) {
                 setValue((WeakKeyWeakValueSegment<K, WeakKeyWeakValueEntry<K, V>>) segment, (WeakKeyWeakValueEntry<K, WeakKeyWeakValueEntry<K, V>>) entry, (WeakKeyWeakValueEntry<K, V>) value);
             }
 
@@ -836,17 +771,17 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
                 return (Helper<K, V>) INSTANCE;
             }
 
-            @Override // com.google.common.collect.MapMakerInternalMap.InternalEntryHelper
+            @Override
             public Strength keyStrength() {
                 return Strength.WEAK;
             }
 
-            @Override // com.google.common.collect.MapMakerInternalMap.InternalEntryHelper
+            @Override
             public Strength valueStrength() {
                 return Strength.WEAK;
             }
 
-            @Override // com.google.common.collect.MapMakerInternalMap.InternalEntryHelper
+            @Override
             public WeakKeyWeakValueSegment<K, V> newSegment(MapMakerInternalMap<K, V, WeakKeyWeakValueEntry<K, V>, WeakKeyWeakValueSegment<K, V>> map, int initialCapacity) {
                 return new WeakKeyWeakValueSegment<>(map, initialCapacity);
             }
@@ -877,38 +812,33 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class DummyInternalEntry implements InternalEntry<Object, Object, DummyInternalEntry> {
+    static final class DummyInternalEntry implements InternalEntry<Object, Object, DummyInternalEntry> {
         private DummyInternalEntry() {
             throw new AssertionError();
         }
 
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // com.google.common.collect.MapMakerInternalMap.InternalEntry
+        @Override
         public DummyInternalEntry getNext() {
             throw new AssertionError();
         }
 
-        @Override // com.google.common.collect.MapMakerInternalMap.InternalEntry
+        @Override
         public int getHash() {
             throw new AssertionError();
         }
 
-        @Override // com.google.common.collect.MapMakerInternalMap.InternalEntry
+        @Override
         public Object getKey() {
             throw new AssertionError();
         }
 
-        @Override // com.google.common.collect.MapMakerInternalMap.InternalEntry
+        @Override
         public Object getValue() {
             throw new AssertionError();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class WeakValueReferenceImpl<K, V, E extends InternalEntry<K, V, E>> extends WeakReference<V> implements WeakValueReference<K, V, E> {
+    static final class WeakValueReferenceImpl<K, V, E extends InternalEntry<K, V, E>> extends WeakReference<V> implements WeakValueReference<K, V, E> {
         final E entry;
 
         WeakValueReferenceImpl(ReferenceQueue<V> queue, V referent, E entry) {
@@ -916,12 +846,12 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
             this.entry = entry;
         }
 
-        @Override // com.google.common.collect.MapMakerInternalMap.WeakValueReference
+        @Override
         public E getEntry() {
             return this.entry;
         }
 
-        @Override // com.google.common.collect.MapMakerInternalMap.WeakValueReference
+        @Override
         public WeakValueReference<K, V, E> copyFor(ReferenceQueue<V> queue, E entry) {
             return new WeakValueReferenceImpl(queue, get(), entry);
         }
@@ -970,9 +900,7 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
         return new Segment[ssize];
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static abstract class Segment<K, V, E extends InternalEntry<K, V, E>, S extends Segment<K, V, E, S>> extends ReentrantLock {
+    static abstract class Segment<K, V, E extends InternalEntry<K, V, E>, S extends Segment<K, V, E, S>> extends ReentrantLock {
         volatile int count;
         final MapMakerInternalMap<K, V, E, S> map;
         int modCount;
@@ -1074,7 +1002,6 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
             }
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
         void drainKeyReferenceQueue(ReferenceQueue<K> keyReferenceQueue) {
             int i = 0;
             do {
@@ -1169,7 +1096,6 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
             }
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
         boolean containsValue(Object value) {
             try {
                 if (this.count != 0) {
@@ -1191,7 +1117,6 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
             }
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
         @CheckForNull
         V put(K key, int hash, V value, boolean onlyIfAbsent) {
             lock();
@@ -1234,7 +1159,6 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
             }
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
         void expand() {
             AtomicReferenceArray<E> atomicReferenceArray = this.table;
             int length = atomicReferenceArray.length();
@@ -1280,7 +1204,6 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
             this.count = i;
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
         boolean replace(K key, int hash, V oldValue, V newValue) {
             lock();
             try {
@@ -1314,7 +1237,6 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
             }
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
         @CheckForNull
         V replace(K key, int hash, V newValue) {
             lock();
@@ -1346,7 +1268,6 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
             }
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
         @CheckForNull
         V remove(Object key, int hash) {
             lock();
@@ -1374,52 +1295,70 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
             }
         }
 
-        /* JADX WARN: Code restructure failed: missing block: B:12:0x003d, code lost:
-            if (r8.map.valueEquivalence().equivalent(r11, r4.getValue()) == false) goto L20;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:13:0x003f, code lost:
-            r5 = true;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:15:0x0045, code lost:
-            if (isCollected(r4) == false) goto L22;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:16:0x0047, code lost:
-            r8.modCount++;
-            r0.set(r1, removeFromChain(r3, r4));
-            r8.count--;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:18:0x005b, code lost:
-            return r5;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:20:0x005f, code lost:
-            return false;
-         */
-        /* JADX WARN: Multi-variable type inference failed */
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        boolean remove(Object key, int hash, Object value) {
-            lock();
-            try {
-                preWriteCleanup();
-                AtomicReferenceArray<E> atomicReferenceArray = this.table;
-                int length = (atomicReferenceArray.length() - 1) & hash;
-                E e = atomicReferenceArray.get(length);
-                InternalEntry internalEntry = e;
-                while (true) {
-                    boolean z = false;
-                    if (internalEntry == null) {
-                        return false;
-                    }
-                    Object key2 = internalEntry.getKey();
-                    if (internalEntry.getHash() == hash && key2 != null && this.map.keyEquivalence.equivalent(key, key2)) {
-                        break;
-                    }
-                    internalEntry = internalEntry.getNext();
-                }
-            } finally {
-                unlock();
-            }
+        boolean remove(java.lang.Object r9, int r10, java.lang.Object r11) {
+            /*
+                r8 = this;
+                r8.lock()
+                r8.preWriteCleanup()     // Catch: java.lang.Throwable -> L69
+                java.util.concurrent.atomic.AtomicReferenceArray<E extends com.google.common.collect.MapMakerInternalMap$InternalEntry<K, V, E>> r0 = r8.table     // Catch: java.lang.Throwable -> L69
+                int r1 = r0.length()     // Catch: java.lang.Throwable -> L69
+                r2 = 1
+                int r1 = r1 - r2
+                r1 = r1 & r10
+                java.lang.Object r3 = r0.get(r1)     // Catch: java.lang.Throwable -> L69
+                com.google.common.collect.MapMakerInternalMap$InternalEntry r3 = (com.google.common.collect.MapMakerInternalMap.InternalEntry) r3     // Catch: java.lang.Throwable -> L69
+                r4 = r3
+            L16:
+                r5 = 0
+                if (r4 == 0) goto L65
+                java.lang.Object r6 = r4.getKey()     // Catch: java.lang.Throwable -> L69
+                int r7 = r4.getHash()     // Catch: java.lang.Throwable -> L69
+                if (r7 != r10) goto L60
+                if (r6 == 0) goto L60
+                com.google.common.collect.MapMakerInternalMap<K, V, E extends com.google.common.collect.MapMakerInternalMap$InternalEntry<K, V, E>, S extends com.google.common.collect.MapMakerInternalMap$Segment<K, V, E, S>> r7 = r8.map     // Catch: java.lang.Throwable -> L69
+                com.google.common.base.Equivalence<java.lang.Object> r7 = r7.keyEquivalence     // Catch: java.lang.Throwable -> L69
+                boolean r6 = r7.equivalent(r9, r6)     // Catch: java.lang.Throwable -> L69
+                if (r6 == 0) goto L60
+                java.lang.Object r9 = r4.getValue()     // Catch: java.lang.Throwable -> L69
+                com.google.common.collect.MapMakerInternalMap<K, V, E extends com.google.common.collect.MapMakerInternalMap$InternalEntry<K, V, E>, S extends com.google.common.collect.MapMakerInternalMap$Segment<K, V, E, S>> r10 = r8.map     // Catch: java.lang.Throwable -> L69
+                com.google.common.base.Equivalence r10 = r10.valueEquivalence()     // Catch: java.lang.Throwable -> L69
+                boolean r9 = r10.equivalent(r11, r9)     // Catch: java.lang.Throwable -> L69
+                if (r9 == 0) goto L41
+                r5 = r2
+                goto L47
+            L41:
+                boolean r9 = isCollected(r4)     // Catch: java.lang.Throwable -> L69
+                if (r9 == 0) goto L5c
+            L47:
+                int r9 = r8.modCount     // Catch: java.lang.Throwable -> L69
+                int r9 = r9 + r2
+                r8.modCount = r9     // Catch: java.lang.Throwable -> L69
+                com.google.common.collect.MapMakerInternalMap$InternalEntry r9 = r8.removeFromChain(r3, r4)     // Catch: java.lang.Throwable -> L69
+                int r10 = r8.count     // Catch: java.lang.Throwable -> L69
+                int r10 = r10 - r2
+                r0.set(r1, r9)     // Catch: java.lang.Throwable -> L69
+                r8.count = r10     // Catch: java.lang.Throwable -> L69
+                r8.unlock()
+                return r5
+            L5c:
+                r8.unlock()
+                return r5
+            L60:
+                com.google.common.collect.MapMakerInternalMap$InternalEntry r4 = r4.getNext()     // Catch: java.lang.Throwable -> L69
+                goto L16
+            L65:
+                r8.unlock()
+                return r5
+            L69:
+                r9 = move-exception
+                r8.unlock()
+                throw r9
+            */
+            throw new UnsupportedOperationException("Method not decompiled: com.google.common.collect.MapMakerInternalMap.Segment.remove(java.lang.Object, int, java.lang.Object):boolean");
         }
 
         void clear() {
@@ -1457,7 +1396,6 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
             return e;
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
         boolean reclaimKey(E entry, int hash) {
             lock();
             try {
@@ -1479,7 +1417,6 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
             }
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
         boolean reclaimValue(K key, int hash, WeakValueReference<K, V, E> valueReference) {
             lock();
             try {
@@ -1505,7 +1442,6 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
             }
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
         boolean clearValueForTesting(K key, int hash, WeakValueReference<K, V, ? extends InternalEntry<K, V, ?>> valueReference) {
             lock();
             try {
@@ -1529,7 +1465,6 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
             }
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
         boolean removeEntryForTesting(E entry) {
             int hash = entry.getHash();
             AtomicReferenceArray<E> atomicReferenceArray = this.table;
@@ -1590,11 +1525,8 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class StrongKeyStrongValueSegment<K, V> extends Segment<K, V, StrongKeyStrongValueEntry<K, V>, StrongKeyStrongValueSegment<K, V>> {
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.MapMakerInternalMap.Segment
+    static final class StrongKeyStrongValueSegment<K, V> extends Segment<K, V, StrongKeyStrongValueEntry<K, V>, StrongKeyStrongValueSegment<K, V>> {
+        @Override
         public StrongKeyStrongValueSegment<K, V> self() {
             return this;
         }
@@ -1603,20 +1535,17 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
             super(map, initialCapacity);
         }
 
-        @Override // com.google.common.collect.MapMakerInternalMap.Segment
+        @Override
         @CheckForNull
         public StrongKeyStrongValueEntry<K, V> castForTesting(@CheckForNull InternalEntry<K, V, ?> entry) {
             return (StrongKeyStrongValueEntry) entry;
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class StrongKeyWeakValueSegment<K, V> extends Segment<K, V, StrongKeyWeakValueEntry<K, V>, StrongKeyWeakValueSegment<K, V>> {
+    static final class StrongKeyWeakValueSegment<K, V> extends Segment<K, V, StrongKeyWeakValueEntry<K, V>, StrongKeyWeakValueSegment<K, V>> {
         private final ReferenceQueue<V> queueForValues;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.MapMakerInternalMap.Segment
+        @Override
         public StrongKeyWeakValueSegment<K, V> self() {
             return this;
         }
@@ -1626,28 +1555,28 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
             this.queueForValues = new ReferenceQueue<>();
         }
 
-        @Override // com.google.common.collect.MapMakerInternalMap.Segment
+        @Override
         ReferenceQueue<V> getValueReferenceQueueForTesting() {
             return this.queueForValues;
         }
 
-        @Override // com.google.common.collect.MapMakerInternalMap.Segment
+        @Override
         @CheckForNull
         public StrongKeyWeakValueEntry<K, V> castForTesting(@CheckForNull InternalEntry<K, V, ?> entry) {
             return (StrongKeyWeakValueEntry) entry;
         }
 
-        @Override // com.google.common.collect.MapMakerInternalMap.Segment
+        @Override
         public WeakValueReference<K, V, StrongKeyWeakValueEntry<K, V>> getWeakValueReferenceForTesting(InternalEntry<K, V, ?> e) {
             return castForTesting((InternalEntry) e).getValueReference();
         }
 
-        @Override // com.google.common.collect.MapMakerInternalMap.Segment
+        @Override
         public WeakValueReference<K, V, StrongKeyWeakValueEntry<K, V>> newWeakValueReferenceForTesting(InternalEntry<K, V, ?> e, V value) {
             return new WeakValueReferenceImpl(this.queueForValues, value, castForTesting((InternalEntry) e));
         }
 
-        @Override // com.google.common.collect.MapMakerInternalMap.Segment
+        @Override
         public void setWeakValueReferenceForTesting(InternalEntry<K, V, ?> e, WeakValueReference<K, V, ? extends InternalEntry<K, V, ?>> valueReference) {
             StrongKeyWeakValueEntry<K, V> castForTesting = castForTesting((InternalEntry) e);
             WeakValueReference weakValueReference = ((StrongKeyWeakValueEntry) castForTesting).valueReference;
@@ -1655,22 +1584,19 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
             weakValueReference.clear();
         }
 
-        @Override // com.google.common.collect.MapMakerInternalMap.Segment
+        @Override
         void maybeDrainReferenceQueues() {
             drainValueReferenceQueue(this.queueForValues);
         }
 
-        @Override // com.google.common.collect.MapMakerInternalMap.Segment
+        @Override
         void maybeClearReferenceQueues() {
             clearReferenceQueue((ReferenceQueue<V>) this.queueForValues);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class StrongKeyDummyValueSegment<K> extends Segment<K, MapMaker.Dummy, StrongKeyDummyValueEntry<K>, StrongKeyDummyValueSegment<K>> {
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.MapMakerInternalMap.Segment
+    static final class StrongKeyDummyValueSegment<K> extends Segment<K, MapMaker.Dummy, StrongKeyDummyValueEntry<K>, StrongKeyDummyValueSegment<K>> {
+        @Override
         public StrongKeyDummyValueSegment<K> self() {
             return this;
         }
@@ -1679,19 +1605,16 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
             super(map, initialCapacity);
         }
 
-        @Override // com.google.common.collect.MapMakerInternalMap.Segment
+        @Override
         public StrongKeyDummyValueEntry<K> castForTesting(InternalEntry<K, MapMaker.Dummy, ?> entry) {
             return (StrongKeyDummyValueEntry) entry;
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class WeakKeyStrongValueSegment<K, V> extends Segment<K, V, WeakKeyStrongValueEntry<K, V>, WeakKeyStrongValueSegment<K, V>> {
+    static final class WeakKeyStrongValueSegment<K, V> extends Segment<K, V, WeakKeyStrongValueEntry<K, V>, WeakKeyStrongValueSegment<K, V>> {
         private final ReferenceQueue<K> queueForKeys;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.MapMakerInternalMap.Segment
+        @Override
         public WeakKeyStrongValueSegment<K, V> self() {
             return this;
         }
@@ -1701,35 +1624,32 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
             this.queueForKeys = new ReferenceQueue<>();
         }
 
-        @Override // com.google.common.collect.MapMakerInternalMap.Segment
+        @Override
         ReferenceQueue<K> getKeyReferenceQueueForTesting() {
             return this.queueForKeys;
         }
 
-        @Override // com.google.common.collect.MapMakerInternalMap.Segment
+        @Override
         public WeakKeyStrongValueEntry<K, V> castForTesting(InternalEntry<K, V, ?> entry) {
             return (WeakKeyStrongValueEntry) entry;
         }
 
-        @Override // com.google.common.collect.MapMakerInternalMap.Segment
+        @Override
         void maybeDrainReferenceQueues() {
             drainKeyReferenceQueue(this.queueForKeys);
         }
 
-        @Override // com.google.common.collect.MapMakerInternalMap.Segment
+        @Override
         void maybeClearReferenceQueues() {
             clearReferenceQueue((ReferenceQueue<K>) this.queueForKeys);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class WeakKeyWeakValueSegment<K, V> extends Segment<K, V, WeakKeyWeakValueEntry<K, V>, WeakKeyWeakValueSegment<K, V>> {
+    static final class WeakKeyWeakValueSegment<K, V> extends Segment<K, V, WeakKeyWeakValueEntry<K, V>, WeakKeyWeakValueSegment<K, V>> {
         private final ReferenceQueue<K> queueForKeys;
         private final ReferenceQueue<V> queueForValues;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.MapMakerInternalMap.Segment
+        @Override
         public WeakKeyWeakValueSegment<K, V> self() {
             return this;
         }
@@ -1740,33 +1660,33 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
             this.queueForValues = new ReferenceQueue<>();
         }
 
-        @Override // com.google.common.collect.MapMakerInternalMap.Segment
+        @Override
         ReferenceQueue<K> getKeyReferenceQueueForTesting() {
             return this.queueForKeys;
         }
 
-        @Override // com.google.common.collect.MapMakerInternalMap.Segment
+        @Override
         ReferenceQueue<V> getValueReferenceQueueForTesting() {
             return this.queueForValues;
         }
 
-        @Override // com.google.common.collect.MapMakerInternalMap.Segment
+        @Override
         @CheckForNull
         public WeakKeyWeakValueEntry<K, V> castForTesting(@CheckForNull InternalEntry<K, V, ?> entry) {
             return (WeakKeyWeakValueEntry) entry;
         }
 
-        @Override // com.google.common.collect.MapMakerInternalMap.Segment
+        @Override
         public WeakValueReference<K, V, WeakKeyWeakValueEntry<K, V>> getWeakValueReferenceForTesting(InternalEntry<K, V, ?> e) {
             return castForTesting((InternalEntry) e).getValueReference();
         }
 
-        @Override // com.google.common.collect.MapMakerInternalMap.Segment
+        @Override
         public WeakValueReference<K, V, WeakKeyWeakValueEntry<K, V>> newWeakValueReferenceForTesting(InternalEntry<K, V, ?> e, V value) {
             return new WeakValueReferenceImpl(this.queueForValues, value, castForTesting((InternalEntry) e));
         }
 
-        @Override // com.google.common.collect.MapMakerInternalMap.Segment
+        @Override
         public void setWeakValueReferenceForTesting(InternalEntry<K, V, ?> e, WeakValueReference<K, V, ? extends InternalEntry<K, V, ?>> valueReference) {
             WeakKeyWeakValueEntry<K, V> castForTesting = castForTesting((InternalEntry) e);
             WeakValueReference weakValueReference = ((WeakKeyWeakValueEntry) castForTesting).valueReference;
@@ -1774,25 +1694,22 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
             weakValueReference.clear();
         }
 
-        @Override // com.google.common.collect.MapMakerInternalMap.Segment
+        @Override
         void maybeDrainReferenceQueues() {
             drainKeyReferenceQueue(this.queueForKeys);
             drainValueReferenceQueue(this.queueForValues);
         }
 
-        @Override // com.google.common.collect.MapMakerInternalMap.Segment
+        @Override
         void maybeClearReferenceQueues() {
             clearReferenceQueue((ReferenceQueue<K>) this.queueForKeys);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class WeakKeyDummyValueSegment<K> extends Segment<K, MapMaker.Dummy, WeakKeyDummyValueEntry<K>, WeakKeyDummyValueSegment<K>> {
+    static final class WeakKeyDummyValueSegment<K> extends Segment<K, MapMaker.Dummy, WeakKeyDummyValueEntry<K>, WeakKeyDummyValueSegment<K>> {
         private final ReferenceQueue<K> queueForKeys;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.MapMakerInternalMap.Segment
+        @Override
         public WeakKeyDummyValueSegment<K> self() {
             return this;
         }
@@ -1802,28 +1719,27 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
             this.queueForKeys = new ReferenceQueue<>();
         }
 
-        @Override // com.google.common.collect.MapMakerInternalMap.Segment
+        @Override
         ReferenceQueue<K> getKeyReferenceQueueForTesting() {
             return this.queueForKeys;
         }
 
-        @Override // com.google.common.collect.MapMakerInternalMap.Segment
+        @Override
         public WeakKeyDummyValueEntry<K> castForTesting(InternalEntry<K, MapMaker.Dummy, ?> entry) {
             return (WeakKeyDummyValueEntry) entry;
         }
 
-        @Override // com.google.common.collect.MapMakerInternalMap.Segment
+        @Override
         void maybeDrainReferenceQueues() {
             drainKeyReferenceQueue(this.queueForKeys);
         }
 
-        @Override // com.google.common.collect.MapMakerInternalMap.Segment
+        @Override
         void maybeClearReferenceQueues() {
             clearReferenceQueue((ReferenceQueue<K>) this.queueForKeys);
         }
     }
 
-    /* loaded from: classes4.dex */
     static final class CleanupMapTask implements Runnable {
         final WeakReference<MapMakerInternalMap<?, ?, ?, ?>> mapReference;
 
@@ -1831,7 +1747,7 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
             this.mapReference = new WeakReference<>(map);
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             MapMakerInternalMap<?, ?, ?, ?> mapMakerInternalMap = this.mapReference.get();
             if (mapMakerInternalMap == null) {
@@ -1855,7 +1771,7 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
         return this.entryHelper.valueStrength().defaultEquivalence();
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public boolean isEmpty() {
         Segment<K, V, E, S>[] segmentArr = this.segments;
         long j = 0;
@@ -1877,7 +1793,7 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
         return true;
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public int size() {
         long j = 0;
         for (Segment<K, V, E, S> segment : this.segments) {
@@ -1886,7 +1802,7 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
         return Ints.saturatedCast(j);
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     @CheckForNull
     public V get(@CheckForNull Object key) {
         if (key == null) {
@@ -1896,9 +1812,8 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
         return segmentFor(hash).get(key, hash);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
     @CheckForNull
-    public E getEntry(@CheckForNull Object key) {
+    E getEntry(@CheckForNull Object key) {
         if (key == null) {
             return null;
         }
@@ -1906,7 +1821,7 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
         return segmentFor(hash).getEntry(key, hash);
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public boolean containsKey(@CheckForNull Object key) {
         if (key == null) {
             return false;
@@ -1915,14 +1830,7 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
         return segmentFor(hash).containsKey(key, hash);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r10v0 */
-    /* JADX WARN: Type inference failed for: r10v1, types: [int] */
-    /* JADX WARN: Type inference failed for: r11v0, types: [com.google.common.collect.MapMakerInternalMap$Segment] */
-    /* JADX WARN: Type inference failed for: r13v0 */
-    /* JADX WARN: Type inference failed for: r13v1, types: [int] */
-    /* JADX WARN: Type inference failed for: r3v0, types: [com.google.common.collect.MapMakerInternalMap$Segment<K, V, E extends com.google.common.collect.MapMakerInternalMap$InternalEntry<K, V, E>, S extends com.google.common.collect.MapMakerInternalMap$Segment<K, V, E, S>>[]] */
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public boolean containsValue(@CheckForNull Object value) {
         boolean z = false;
         if (value == null) {
@@ -1964,7 +1872,7 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
         return z;
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     @CheckForNull
     public V put(K key, V value) {
         Preconditions.checkNotNull(key);
@@ -1973,7 +1881,7 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
         return segmentFor(hash).put(key, hash, value, false);
     }
 
-    @Override // java.util.Map, java.util.concurrent.ConcurrentMap
+    @Override
     @CheckForNull
     public V putIfAbsent(K key, V value) {
         Preconditions.checkNotNull(key);
@@ -1982,14 +1890,14 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
         return segmentFor(hash).put(key, hash, value, true);
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public void putAll(Map<? extends K, ? extends V> m) {
         for (Map.Entry<? extends K, ? extends V> entry : m.entrySet()) {
             put(entry.getKey(), entry.getValue());
         }
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     @CheckForNull
     public V remove(@CheckForNull Object key) {
         if (key == null) {
@@ -1999,7 +1907,7 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
         return segmentFor(hash).remove(key, hash);
     }
 
-    @Override // java.util.Map, java.util.concurrent.ConcurrentMap
+    @Override
     public boolean remove(@CheckForNull Object key, @CheckForNull Object value) {
         if (key == null || value == null) {
             return false;
@@ -2008,7 +1916,7 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
         return segmentFor(hash).remove(key, hash, value);
     }
 
-    @Override // java.util.Map, java.util.concurrent.ConcurrentMap
+    @Override
     public boolean replace(K key, @CheckForNull V oldValue, V newValue) {
         Preconditions.checkNotNull(key);
         Preconditions.checkNotNull(newValue);
@@ -2019,7 +1927,7 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
         return segmentFor(hash).replace(key, hash, oldValue, newValue);
     }
 
-    @Override // java.util.Map, java.util.concurrent.ConcurrentMap
+    @Override
     @CheckForNull
     public V replace(K key, V value) {
         Preconditions.checkNotNull(key);
@@ -2028,14 +1936,14 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
         return segmentFor(hash).replace(key, hash, value);
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public void clear() {
         for (Segment<K, V, E, S> segment : this.segments) {
             segment.clear();
         }
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public Set<K> keySet() {
         Set<K> set = this.keySet;
         if (set != null) {
@@ -2046,7 +1954,7 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
         return keySet;
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public Collection<V> values() {
         Collection<V> collection = this.values;
         if (collection != null) {
@@ -2057,7 +1965,7 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
         return values;
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public Set<Map.Entry<K, V>> entrySet() {
         Set<Map.Entry<K, V>> set = this.entrySet;
         if (set != null) {
@@ -2068,9 +1976,7 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
         return entrySet;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public abstract class HashIterator<T> implements Iterator<T> {
+    abstract class HashIterator<T> implements Iterator<T> {
         @CheckForNull
         Segment<K, V, E, S> currentSegment;
         @CheckForNull
@@ -2084,7 +1990,7 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
         int nextSegmentIndex;
         int nextTableIndex = -1;
 
-        @Override // java.util.Iterator
+        @Override
         public abstract T next();
 
         HashIterator() {
@@ -2165,7 +2071,7 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
             }
         }
 
-        @Override // java.util.Iterator
+        @Override
         public boolean hasNext() {
             return this.nextExternal != null;
         }
@@ -2180,7 +2086,7 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
             return this.lastReturned;
         }
 
-        @Override // java.util.Iterator
+        @Override
         public void remove() {
             CollectPreconditions.checkRemove(this.lastReturned != null);
             MapMakerInternalMap.this.remove(this.lastReturned.getKey());
@@ -2188,33 +2094,29 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
         }
     }
 
-    /* loaded from: classes4.dex */
     final class KeyIterator extends MapMakerInternalMap<K, V, E, S>.HashIterator<K> {
         KeyIterator() {
             super();
         }
 
-        @Override // com.google.common.collect.MapMakerInternalMap.HashIterator, java.util.Iterator
+        @Override
         public K next() {
             return nextEntry().getKey();
         }
     }
 
-    /* loaded from: classes4.dex */
     final class ValueIterator extends MapMakerInternalMap<K, V, E, S>.HashIterator<V> {
         ValueIterator() {
             super();
         }
 
-        @Override // com.google.common.collect.MapMakerInternalMap.HashIterator, java.util.Iterator
+        @Override
         public V next() {
             return nextEntry().getValue();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public final class WriteThroughEntry extends AbstractMapEntry<K, V> {
+    final class WriteThroughEntry extends AbstractMapEntry<K, V> {
         final K key;
         V value;
 
@@ -2223,17 +2125,17 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
             this.value = value;
         }
 
-        @Override // com.google.common.collect.AbstractMapEntry, java.util.Map.Entry
+        @Override
         public K getKey() {
             return this.key;
         }
 
-        @Override // com.google.common.collect.AbstractMapEntry, java.util.Map.Entry
+        @Override
         public V getValue() {
             return this.value;
         }
 
-        @Override // com.google.common.collect.AbstractMapEntry, java.util.Map.Entry
+        @Override
         public boolean equals(@CheckForNull Object object) {
             if (object instanceof Map.Entry) {
                 Map.Entry entry = (Map.Entry) object;
@@ -2244,12 +2146,12 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
             return false;
         }
 
-        @Override // com.google.common.collect.AbstractMapEntry, java.util.Map.Entry
+        @Override
         public int hashCode() {
             return this.value.hashCode() ^ this.key.hashCode();
         }
 
-        @Override // com.google.common.collect.AbstractMapEntry, java.util.Map.Entry
+        @Override
         public V setValue(V newValue) {
             V v = (V) MapMakerInternalMap.this.put(this.key, newValue);
             this.value = newValue;
@@ -2257,96 +2159,92 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
         }
     }
 
-    /* loaded from: classes4.dex */
     final class EntryIterator extends MapMakerInternalMap<K, V, E, S>.HashIterator<Map.Entry<K, V>> {
         EntryIterator() {
             super();
         }
 
-        @Override // com.google.common.collect.MapMakerInternalMap.HashIterator, java.util.Iterator
+        @Override
         public Map.Entry<K, V> next() {
             return nextEntry();
         }
     }
 
-    /* loaded from: classes4.dex */
     final class KeySet extends AbstractSet<K> {
         KeySet() {
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+        @Override
         public Iterator<K> iterator() {
             return new KeyIterator();
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public int size() {
             return MapMakerInternalMap.this.size();
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean isEmpty() {
             return MapMakerInternalMap.this.isEmpty();
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean contains(Object o) {
             return MapMakerInternalMap.this.containsKey(o);
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean remove(Object o) {
             return MapMakerInternalMap.this.remove(o) != null;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public void clear() {
             MapMakerInternalMap.this.clear();
         }
     }
 
-    /* loaded from: classes4.dex */
     final class Values extends AbstractCollection<V> {
         Values() {
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable
+        @Override
         public Iterator<V> iterator() {
             return new ValueIterator();
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public int size() {
             return MapMakerInternalMap.this.size();
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public boolean isEmpty() {
             return MapMakerInternalMap.this.isEmpty();
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public boolean contains(Object o) {
             return MapMakerInternalMap.this.containsValue(o);
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public void clear() {
             MapMakerInternalMap.this.clear();
         }
     }
 
-    /* loaded from: classes4.dex */
     final class EntrySet extends AbstractSet<Map.Entry<K, V>> {
         EntrySet() {
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+        @Override
         public Iterator<Map.Entry<K, V>> iterator() {
             return new EntryIterator();
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean contains(Object o) {
             Map.Entry entry;
             Object key;
@@ -2354,24 +2252,24 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
             return (o instanceof Map.Entry) && (key = (entry = (Map.Entry) o).getKey()) != null && (obj = MapMakerInternalMap.this.get(key)) != null && MapMakerInternalMap.this.valueEquivalence().equivalent(entry.getValue(), obj);
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean remove(Object o) {
             Map.Entry entry;
             Object key;
             return (o instanceof Map.Entry) && (key = (entry = (Map.Entry) o).getKey()) != null && MapMakerInternalMap.this.remove(key, entry.getValue());
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public int size() {
             return MapMakerInternalMap.this.size();
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean isEmpty() {
             return MapMakerInternalMap.this.isEmpty();
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public void clear() {
             MapMakerInternalMap.this.clear();
         }
@@ -2385,7 +2283,6 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
         throw new InvalidObjectException("Use SerializationProxy");
     }
 
-    /* loaded from: classes4.dex */
     static abstract class AbstractSerializationProxy<K, V> extends ForwardingConcurrentMap<K, V> implements Serializable {
         private static final long serialVersionUID = 3;
         final int concurrencyLevel;
@@ -2404,8 +2301,7 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
             this.delegate = delegate;
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // com.google.common.collect.ForwardingConcurrentMap, com.google.common.collect.ForwardingMap, com.google.common.collect.ForwardingObject
+        @Override
         public ConcurrentMap<K, V> delegate() {
             return this.delegate;
         }
@@ -2423,7 +2319,6 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
             return new MapMaker().initialCapacity(in.readInt()).setKeyStrength(this.keyStrength).setValueStrength(this.valueStrength).keyEquivalence(this.keyEquivalence).concurrencyLevel(this.concurrencyLevel);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
         void readEntries(ObjectInputStream in) throws IOException, ClassNotFoundException {
             while (true) {
                 Object readObject = in.readObject();
@@ -2435,7 +2330,6 @@ public class MapMakerInternalMap<K, V, E extends InternalEntry<K, V, E>, S exten
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class SerializationProxy<K, V> extends AbstractSerializationProxy<K, V> {
         private static final long serialVersionUID = 3;
 

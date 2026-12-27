@@ -1,26 +1,19 @@
 package okio;
 
 import com.google.firebase.analytics.FirebaseAnalytics;
-import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.RandomAccess;
 import kotlin.Metadata;
 import kotlin.collections.AbstractList;
-import kotlin.collections.ArraysKt;
-import kotlin.collections.CollectionsKt;
 import kotlin.jvm.JvmStatic;
 import kotlin.jvm.internal.DefaultConstructorMarker;
-import kotlin.jvm.internal.Intrinsics;
-/* compiled from: Options.kt */
 @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0011\n\u0000\n\u0002\u0010\u0015\n\u0002\b\b\n\u0002\u0010\b\n\u0002\b\u0006\u0018\u0000 \u00162\b\u0012\u0004\u0012\u00020\u00020\u00012\u00060\u0003j\u0002`\u0004:\u0001\u0016B!\b\u0002\u0012\u000e\u0010\u0005\u001a\n\u0012\u0006\b\u0001\u0012\u00020\u00020\u0006\u0012\u0006\u0010\u0007\u001a\u00020\b¢\u0006\u0004\b\t\u0010\nJ\u0011\u0010\u0014\u001a\u00020\u00022\u0006\u0010\u0015\u001a\u00020\u0011H\u0096\u0002R\u001e\u0010\u0005\u001a\n\u0012\u0006\b\u0001\u0012\u00020\u00020\u0006X\u0080\u0004¢\u0006\n\n\u0002\u0010\r\u001a\u0004\b\u000b\u0010\fR\u0014\u0010\u0007\u001a\u00020\bX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000fR\u0014\u0010\u0010\u001a\u00020\u00118VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u0012\u0010\u0013¨\u0006\u0017"}, d2 = {"Lokio/Options;", "Lkotlin/collections/AbstractList;", "Lokio/ByteString;", "Ljava/util/RandomAccess;", "Lkotlin/collections/RandomAccess;", "byteStrings", "", "trie", "", "<init>", "([Lokio/ByteString;[I)V", "getByteStrings$okio", "()[Lokio/ByteString;", "[Lokio/ByteString;", "getTrie$okio", "()[I", "size", "", "getSize", "()I", "get", FirebaseAnalytics.Param.INDEX, "Companion", "okio"}, k = 1, mv = {2, 2, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class Options extends AbstractList<ByteString> implements RandomAccess {
     public static final Companion Companion = new Companion(null);
     private final ByteString[] byteStrings;
     private final int[] trie;
 
-    public /* synthetic */ Options(ByteString[] byteStringArr, int[] iArr, DefaultConstructorMarker defaultConstructorMarker) {
+    public Options(ByteString[] byteStringArr, int[] iArr, DefaultConstructorMarker defaultConstructorMarker) {
         this(byteStringArr, iArr);
     }
 
@@ -34,39 +27,39 @@ public final class Options extends AbstractList<ByteString> implements RandomAcc
         this.trie = iArr;
     }
 
-    @Override // kotlin.collections.AbstractCollection, java.util.Collection, java.util.List
-    public final /* bridge */ boolean contains(Object obj) {
+    @Override
+    public final boolean contains(Object obj) {
         if (obj instanceof ByteString) {
             return contains((ByteString) obj);
         }
         return false;
     }
 
-    public /* bridge */ boolean contains(ByteString byteString) {
+    public boolean contains(ByteString byteString) {
         return super.contains((Object) byteString);
     }
 
-    @Override // kotlin.collections.AbstractList, java.util.List
-    public final /* bridge */ int indexOf(Object obj) {
+    @Override
+    public final int indexOf(Object obj) {
         if (obj instanceof ByteString) {
             return indexOf((ByteString) obj);
         }
         return -1;
     }
 
-    public /* bridge */ int indexOf(ByteString byteString) {
+    public int indexOf(ByteString byteString) {
         return super.indexOf((Object) byteString);
     }
 
-    @Override // kotlin.collections.AbstractList, java.util.List
-    public final /* bridge */ int lastIndexOf(Object obj) {
+    @Override
+    public final int lastIndexOf(Object obj) {
         if (obj instanceof ByteString) {
             return lastIndexOf((ByteString) obj);
         }
         return -1;
     }
 
-    public /* bridge */ int lastIndexOf(ByteString byteString) {
+    public int lastIndexOf(ByteString byteString) {
         return super.lastIndexOf((Object) byteString);
     }
 
@@ -78,92 +71,39 @@ public final class Options extends AbstractList<ByteString> implements RandomAcc
         return this.trie;
     }
 
-    @Override // kotlin.collections.AbstractList, kotlin.collections.AbstractCollection
+    @Override
     public int getSize() {
         return this.byteStrings.length;
     }
 
-    @Override // kotlin.collections.AbstractList, java.util.List
+    @Override
     public ByteString get(int i) {
         return this.byteStrings[i];
     }
 
-    /* compiled from: Options.kt */
     @Metadata(d1 = {"\u0000<\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0011\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\u0010 \n\u0002\b\u0007\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J!\u0010\u0004\u001a\u00020\u00052\u0012\u0010\u0006\u001a\n\u0012\u0006\b\u0001\u0012\u00020\b0\u0007\"\u00020\bH\u0007¢\u0006\u0002\u0010\tJT\u0010\n\u001a\u00020\u000b2\b\b\u0002\u0010\f\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u000f2\b\b\u0002\u0010\u0010\u001a\u00020\u00112\f\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\b0\u00122\b\b\u0002\u0010\u0013\u001a\u00020\u00112\b\b\u0002\u0010\u0014\u001a\u00020\u00112\f\u0010\u0015\u001a\b\u0012\u0004\u0012\u00020\u00110\u0012H\u0002R\u0018\u0010\u0016\u001a\u00020\r*\u00020\u000f8BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b\u0017\u0010\u0018¨\u0006\u0019"}, d2 = {"Lokio/Options$Companion;", "", "<init>", "()V", "of", "Lokio/Options;", "byteStrings", "", "Lokio/ByteString;", "([Lokio/ByteString;)Lokio/Options;", "buildTrieRecursive", "", "nodeOffset", "", "node", "Lokio/Buffer;", "byteStringOffset", "", "", "fromIndex", "toIndex", "indexes", "intCount", "getIntCount", "(Lokio/Buffer;)J", "okio"}, k = 1, mv = {2, 2, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
         private Companion() {
         }
 
-        /* JADX WARN: Code restructure failed: missing block: B:43:0x00ce, code lost:
-            continue;
-         */
-        @JvmStatic
+        @kotlin.jvm.JvmStatic
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        public final Options of(ByteString... byteStrings) {
-            Intrinsics.checkNotNullParameter(byteStrings, "byteStrings");
-            if (byteStrings.length == 0) {
-                return new Options(new ByteString[0], new int[]{0, -1}, null);
-            }
-            List mutableList = ArraysKt.toMutableList(byteStrings);
-            CollectionsKt.sort(mutableList);
-            int size = mutableList.size();
-            ArrayList arrayList = new ArrayList(size);
-            for (int i = 0; i < size; i++) {
-                arrayList.add(-1);
-            }
-            ArrayList arrayList2 = arrayList;
-            int length = byteStrings.length;
-            int i2 = 0;
-            int i3 = 0;
-            while (i2 < length) {
-                arrayList2.set(CollectionsKt.binarySearch$default(mutableList, byteStrings[i2], 0, 0, 6, (Object) null), Integer.valueOf(i3));
-                i2++;
-                i3++;
-            }
-            if (((ByteString) mutableList.get(0)).size() <= 0) {
-                throw new IllegalArgumentException("the empty byte string is not a supported option".toString());
-            }
-            int i4 = 0;
-            while (i4 < mutableList.size()) {
-                ByteString byteString = (ByteString) mutableList.get(i4);
-                int i5 = i4 + 1;
-                int i6 = i5;
-                while (i6 < mutableList.size()) {
-                    ByteString byteString2 = (ByteString) mutableList.get(i6);
-                    if (byteString2.startsWith(byteString)) {
-                        if (byteString2.size() == byteString.size()) {
-                            throw new IllegalArgumentException(("duplicate option: " + byteString2).toString());
-                        }
-                        if (((Number) arrayList2.get(i6)).intValue() > ((Number) arrayList2.get(i4)).intValue()) {
-                            mutableList.remove(i6);
-                            ((Number) arrayList2.remove(i6)).intValue();
-                        } else {
-                            i6++;
-                        }
-                    }
-                }
-                i4 = i5;
-            }
-            Buffer buffer = new Buffer();
-            buildTrieRecursive$default(this, 0L, buffer, 0, mutableList, 0, 0, arrayList2, 53, null);
-            int intCount = (int) getIntCount(buffer);
-            int[] iArr = new int[intCount];
-            for (int i7 = 0; i7 < intCount; i7++) {
-                iArr[i7] = buffer.readInt();
-            }
-            Object[] copyOf = Arrays.copyOf(byteStrings, byteStrings.length);
-            Intrinsics.checkNotNullExpressionValue(copyOf, "copyOf(...)");
-            return new Options((ByteString[]) copyOf, iArr, null);
+        public final okio.Options of(okio.ByteString... r17) {
+            /*
+                Method dump skipped, instructions count: 275
+                To view this dump add '--comments-level debug' option
+            */
+            throw new UnsupportedOperationException("Method not decompiled: okio.Options.Companion.of(okio.ByteString[]):okio.Options");
         }
 
-        static /* synthetic */ void buildTrieRecursive$default(Companion companion, long j, Buffer buffer, int i, List list, int i2, int i3, List list2, int i4, Object obj) {
+        static void buildTrieRecursive$default(Companion companion, long j, Buffer buffer, int i, List list, int i2, int i3, List list2, int i4, Object obj) {
             if ((i4 & 1) != 0) {
                 j = 0;
             }

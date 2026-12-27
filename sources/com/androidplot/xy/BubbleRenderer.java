@@ -14,28 +14,24 @@ import com.androidplot.util.SeriesUtils;
 import com.androidplot.xy.BubbleFormatter;
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
 import java.util.Iterator;
-/* loaded from: classes3.dex */
 public class BubbleRenderer<FormatterType extends BubbleFormatter> extends XYSeriesRenderer<BubbleSeries, FormatterType> {
     protected static final float MAX_BUBBLE_RADIUS_DEFAULT_DP = 25.0f;
     protected static final float MIN_BUBBLE_RADIUS_DEFAULT_DP = 9.0f;
     private Region bubbleBounds;
     private BubbleScaleMode bubbleScaleMode;
 
-    /* loaded from: classes3.dex */
     public enum BubbleScaleMode {
         LINEAR,
         SQUARE_ROOT
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.androidplot.ui.SeriesRenderer
-    protected /* bridge */ /* synthetic */ void doDrawLegendIcon(Canvas canvas, RectF rectF, Formatter formatter) {
+    @Override
+    protected void doDrawLegendIcon(Canvas canvas, RectF rectF, Formatter formatter) {
         doDrawLegendIcon(canvas, rectF, (RectF) ((BubbleFormatter) formatter));
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.androidplot.ui.SeriesRenderer
-    protected /* bridge */ /* synthetic */ void onRender(Canvas canvas, RectF rectF, Series series, Formatter formatter, RenderStack renderStack) {
+    @Override
+    protected void onRender(Canvas canvas, RectF rectF, Series series, Formatter formatter, RenderStack renderStack) {
         onRender(canvas, rectF, (BubbleSeries) series, (BubbleSeries) ((BubbleFormatter) formatter), renderStack);
     }
 

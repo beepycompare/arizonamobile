@@ -8,7 +8,6 @@ import io.reactivex.internal.disposables.DisposableHelper;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class ObservableThrottleLatest<T> extends AbstractObservableWithUpstream<T, T> {
     final boolean emitLast;
     final Scheduler scheduler;
@@ -23,12 +22,11 @@ public final class ObservableThrottleLatest<T> extends AbstractObservableWithUps
         this.emitLast = z;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     protected void subscribeActual(Observer<? super T> observer) {
         this.source.subscribe(new ThrottleLatestObserver(observer, this.timeout, this.unit, this.scheduler.createWorker(), this.emitLast));
     }
 
-    /* loaded from: classes5.dex */
     static final class ThrottleLatestObserver<T> extends AtomicInteger implements Observer<T>, Disposable, Runnable {
         private static final long serialVersionUID = -8296689127439125014L;
         volatile boolean cancelled;
@@ -52,7 +50,7 @@ public final class ObservableThrottleLatest<T> extends AbstractObservableWithUps
             this.emitLast = z;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -60,26 +58,26 @@ public final class ObservableThrottleLatest<T> extends AbstractObservableWithUps
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             this.latest.set(t);
             drain();
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             this.error = th;
             this.done = true;
             drain();
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             this.done = true;
             drain();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.cancelled = true;
             this.upstream.dispose();
@@ -89,12 +87,12 @@ public final class ObservableThrottleLatest<T> extends AbstractObservableWithUps
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.cancelled;
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             this.timerFired = true;
             drain();

@@ -9,27 +9,24 @@ import io.reactivex.plugins.RxJavaPlugins;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
-/* loaded from: classes6.dex */
 final class CallEnqueueObservable<T> extends Observable<Response<T>> {
     private final Call<T> originalCall;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public CallEnqueueObservable(Call<T> call) {
+    CallEnqueueObservable(Call<T> call) {
         this.originalCall = call;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     protected void subscribeActual(Observer<? super Response<T>> observer) {
-        Call<T> mo9840clone = this.originalCall.mo9840clone();
-        CallCallback callCallback = new CallCallback(mo9840clone, observer);
+        Call<T> mo9841clone = this.originalCall.mo9841clone();
+        CallCallback callCallback = new CallCallback(mo9841clone, observer);
         observer.onSubscribe(callCallback);
         if (callCallback.isDisposed()) {
             return;
         }
-        mo9840clone.enqueue(callCallback);
+        mo9841clone.enqueue(callCallback);
     }
 
-    /* loaded from: classes6.dex */
     private static final class CallCallback<T> implements Disposable, Callback<T> {
         private final Call<?> call;
         private volatile boolean disposed;
@@ -41,7 +38,7 @@ final class CallEnqueueObservable<T> extends Observable<Response<T>> {
             this.observer = observer;
         }
 
-        @Override // retrofit2.Callback
+        @Override
         public void onResponse(Call<T> call, Response<T> response) {
             if (this.disposed) {
                 return;
@@ -69,7 +66,7 @@ final class CallEnqueueObservable<T> extends Observable<Response<T>> {
             }
         }
 
-        @Override // retrofit2.Callback
+        @Override
         public void onFailure(Call<T> call, Throwable th) {
             if (call.isCanceled()) {
                 return;
@@ -82,13 +79,13 @@ final class CallEnqueueObservable<T> extends Observable<Response<T>> {
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.disposed = true;
             this.call.cancel();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.disposed;
         }

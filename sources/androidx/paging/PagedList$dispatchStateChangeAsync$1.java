@@ -13,37 +13,32 @@ import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.CoroutineScope;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: PagedList.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 1, 0}, xi = 48)
 @DebugMetadata(c = "androidx.paging.PagedList$dispatchStateChangeAsync$1", f = "PagedList.kt", i = {}, l = {}, m = "invokeSuspend", n = {}, s = {}, v = 1)
-/* loaded from: classes3.dex */
-public final class PagedList$dispatchStateChangeAsync$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-    final /* synthetic */ LoadState $state;
-    final /* synthetic */ LoadType $type;
+final class PagedList$dispatchStateChangeAsync$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+    final LoadState $state;
+    final LoadType $type;
     int label;
-    final /* synthetic */ PagedList<T> this$0;
+    final PagedList<T> this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public PagedList$dispatchStateChangeAsync$1(PagedList<T> pagedList, LoadType loadType, LoadState loadState, Continuation<? super PagedList$dispatchStateChangeAsync$1> continuation) {
+    PagedList$dispatchStateChangeAsync$1(PagedList<T> pagedList, LoadType loadType, LoadState loadState, Continuation<? super PagedList$dispatchStateChangeAsync$1> continuation) {
         super(2, continuation);
         this.this$0 = pagedList;
         this.$type = loadType;
         this.$state = loadState;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         return new PagedList$dispatchStateChangeAsync$1(this.this$0, this.$type, this.$state, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
         return ((PagedList$dispatchStateChangeAsync$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         List list;
         List<WeakReference> list2;
@@ -51,8 +46,8 @@ public final class PagedList$dispatchStateChangeAsync$1 extends SuspendLambda im
         if (this.label == 0) {
             ResultKt.throwOnFailure(obj);
             list = ((PagedList) this.this$0).loadStateListeners;
-            CollectionsKt.removeAll(list, new Function1() { // from class: androidx.paging.PagedList$dispatchStateChangeAsync$1$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function1
+            CollectionsKt.removeAll(list, new Function1() {
+                @Override
                 public final Object invoke(Object obj2) {
                     return Boolean.valueOf(PagedList$dispatchStateChangeAsync$1.invokeSuspend$lambda$0((WeakReference) obj2));
                 }
@@ -71,8 +66,7 @@ public final class PagedList$dispatchStateChangeAsync$1 extends SuspendLambda im
         throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean invokeSuspend$lambda$0(WeakReference weakReference) {
+    static final boolean invokeSuspend$lambda$0(WeakReference weakReference) {
         return weakReference.get() == null;
     }
 }

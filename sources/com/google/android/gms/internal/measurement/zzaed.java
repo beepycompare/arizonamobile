@@ -2,13 +2,9 @@ package com.google.android.gms.internal.measurement;
 
 import java.nio.ByteBuffer;
 import java.util.AbstractList;
-/* compiled from: com.google.android.gms:play-services-measurement-base@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzaed {
     public static final byte[] zza;
 
-    /* compiled from: com.google.android.gms:play-services-measurement-base@@23.2.0 */
-    /* loaded from: classes4.dex */
     public class zza<T> extends AbstractList<T> {
         private final zzaeb zza;
         private final zzaec<T> zzb;
@@ -18,12 +14,12 @@ public final class zzaed {
             this.zzb = zzaecVar;
         }
 
-        @Override // java.util.AbstractList, java.util.List
+        @Override
         public T get(int i) {
             return (T) this.zzb.zza(this.zza.zzf(i));
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+        @Override
         public int size() {
             return this.zza.size();
         }
@@ -40,8 +36,7 @@ public final class zzaed {
         return z ? 1231 : 1237;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int zzb(int i, byte[] bArr, int i2, int i3) {
+    static int zzb(int i, byte[] bArr, int i2, int i3) {
         for (int i4 = i2; i4 < i2 + i3; i4++) {
             i = (i * 31) + bArr[i4];
         }

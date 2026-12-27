@@ -9,12 +9,10 @@ import java.util.Map;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes3.dex */
 public abstract class AsyncHttpStack extends BaseHttpStack {
     private ExecutorService mBlockingExecutor;
     private ExecutorService mNonBlockingExecutor;
 
-    /* loaded from: classes3.dex */
     public interface OnRequestComplete {
         void onAuthError(AuthFailureError authFailureError);
 
@@ -41,24 +39,24 @@ public abstract class AsyncHttpStack extends BaseHttpStack {
         return this.mNonBlockingExecutor;
     }
 
-    @Override // com.android.volley.toolbox.BaseHttpStack
+    @Override
     public final HttpResponse executeRequest(Request<?> request, Map<String, String> map) throws IOException, AuthFailureError {
         final CountDownLatch countDownLatch = new CountDownLatch(1);
         final AtomicReference atomicReference = new AtomicReference();
-        executeRequest(request, map, new OnRequestComplete() { // from class: com.android.volley.toolbox.AsyncHttpStack.1
-            @Override // com.android.volley.toolbox.AsyncHttpStack.OnRequestComplete
+        executeRequest(request, map, new OnRequestComplete() {
+            @Override
             public void onSuccess(HttpResponse httpResponse) {
                 atomicReference.set(new Response(httpResponse, null, null));
                 countDownLatch.countDown();
             }
 
-            @Override // com.android.volley.toolbox.AsyncHttpStack.OnRequestComplete
+            @Override
             public void onAuthError(AuthFailureError authFailureError) {
                 atomicReference.set(new Response(null, null, authFailureError));
                 countDownLatch.countDown();
             }
 
-            @Override // com.android.volley.toolbox.AsyncHttpStack.OnRequestComplete
+            @Override
             public void onError(IOException iOException) {
                 atomicReference.set(new Response(null, iOException, null));
                 countDownLatch.countDown();
@@ -81,7 +79,6 @@ public abstract class AsyncHttpStack extends BaseHttpStack {
         }
     }
 
-    /* loaded from: classes3.dex */
     private static class Response {
         AuthFailureError authFailureError;
         HttpResponse httpResponse;

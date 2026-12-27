@@ -10,7 +10,6 @@ import com.airbnb.lottie.model.animatable.AnimatableFloatValue;
 import com.airbnb.lottie.model.animatable.AnimatableIntegerValue;
 import com.airbnb.lottie.model.layer.BaseLayer;
 import java.util.List;
-/* loaded from: classes3.dex */
 public class ShapeStroke implements ContentModel {
     private final LineCapType capType;
     private final AnimatableColorValue color;
@@ -23,7 +22,6 @@ public class ShapeStroke implements ContentModel {
     private final AnimatableIntegerValue opacity;
     private final AnimatableFloatValue width;
 
-    /* loaded from: classes3.dex */
     public enum LineCapType {
         BUTT,
         ROUND,
@@ -41,11 +39,9 @@ public class ShapeStroke implements ContentModel {
         }
     }
 
-    /* renamed from: com.airbnb.lottie.model.content.ShapeStroke$1  reason: invalid class name */
-    /* loaded from: classes3.dex */
-    static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$airbnb$lottie$model$content$ShapeStroke$LineCapType;
-        static final /* synthetic */ int[] $SwitchMap$com$airbnb$lottie$model$content$ShapeStroke$LineJoinType;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$airbnb$lottie$model$content$ShapeStroke$LineCapType;
+        static final int[] $SwitchMap$com$airbnb$lottie$model$content$ShapeStroke$LineJoinType;
 
         static {
             int[] iArr = new int[LineJoinType.values().length];
@@ -79,7 +75,6 @@ public class ShapeStroke implements ContentModel {
         }
     }
 
-    /* loaded from: classes3.dex */
     public enum LineJoinType {
         MITER,
         ROUND,
@@ -113,7 +108,7 @@ public class ShapeStroke implements ContentModel {
         this.hidden = z;
     }
 
-    @Override // com.airbnb.lottie.model.content.ContentModel
+    @Override
     public Content toContent(LottieDrawable lottieDrawable, LottieComposition lottieComposition, BaseLayer baseLayer) {
         return new StrokeContent(lottieDrawable, baseLayer, this);
     }

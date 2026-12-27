@@ -45,22 +45,18 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.FloatCompanionObject;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: FloatingActionButton.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 final class FloatingActionButtonKt$ExtendedFloatingActionButton$5 implements Function2<Composer, Integer, Unit> {
-    final /* synthetic */ float $endPadding;
-    final /* synthetic */ boolean $expanded;
-    final /* synthetic */ Function2<Composer, Integer, Unit> $icon;
-    final /* synthetic */ float $iconPadding;
-    final /* synthetic */ float $minHeight;
-    final /* synthetic */ float $minWidth;
-    final /* synthetic */ float $startPadding;
-    final /* synthetic */ Function2<Composer, Integer, Unit> $text;
+    final float $endPadding;
+    final boolean $expanded;
+    final Function2<Composer, Integer, Unit> $icon;
+    final float $iconPadding;
+    final float $minHeight;
+    final float $minWidth;
+    final float $startPadding;
+    final Function2<Composer, Integer, Unit> $text;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Multi-variable type inference failed */
-    public FloatingActionButtonKt$ExtendedFloatingActionButton$5(boolean z, float f, float f2, float f3, float f4, Function2<? super Composer, ? super Integer, Unit> function2, float f5, Function2<? super Composer, ? super Integer, Unit> function22) {
+    FloatingActionButtonKt$ExtendedFloatingActionButton$5(boolean z, float f, float f2, float f3, float f4, Function2<? super Composer, ? super Integer, Unit> function2, float f5, Function2<? super Composer, ? super Integer, Unit> function22) {
         this.$expanded = z;
         this.$minWidth = f;
         this.$minHeight = f2;
@@ -71,37 +67,33 @@ final class FloatingActionButtonKt$ExtendedFloatingActionButton$5 implements Fun
         this.$text = function22;
     }
 
-    @Override // kotlin.jvm.functions.Function2
-    public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    @Override
+    public Unit invoke(Composer composer, Integer num) {
         invoke(composer, num.intValue());
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final MeasureResult invoke$lambda$4$lambda$3(float f, State state, MeasureScope measureScope, Measurable measurable, Constraints constraints) {
+    static final MeasureResult invoke$lambda$4$lambda$3(float f, State state, MeasureScope measureScope, Measurable measurable, Constraints constraints) {
         int lerp = MathHelpersKt.lerp(measureScope.mo428roundToPx0680j_4(f), measurable.maxIntrinsicWidth(Constraints.m8112getMaxHeightimpl(constraints.m8119unboximpl())), ((Number) state.getValue()).floatValue());
         final Placeable mo6818measureBRTryo0 = measurable.mo6818measureBRTryo0(constraints.m8119unboximpl());
-        return MeasureScope.layout$default(measureScope, lerp, mo6818measureBRTryo0.getHeight(), null, new Function1() { // from class: androidx.compose.material3.FloatingActionButtonKt$ExtendedFloatingActionButton$5$$ExternalSyntheticLambda4
-            @Override // kotlin.jvm.functions.Function1
+        return MeasureScope.layout$default(measureScope, lerp, mo6818measureBRTryo0.getHeight(), null, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return FloatingActionButtonKt$ExtendedFloatingActionButton$5.invoke$lambda$4$lambda$3$lambda$2(Placeable.this, (Placeable.PlacementScope) obj);
             }
         }, 4, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invoke$lambda$4$lambda$3$lambda$2(Placeable placeable, Placeable.PlacementScope placementScope) {
+    static final Unit invoke$lambda$4$lambda$3$lambda$2(Placeable placeable, Placeable.PlacementScope placementScope) {
         Placeable.PlacementScope.place$default(placementScope, placeable, 0, 0, 0.0f, 4, null);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean invoke$lambda$12$lambda$6$lambda$5(Transition transition) {
+    static final boolean invoke$lambda$12$lambda$6$lambda$5(Transition transition) {
         return ((Number) transition.getCurrentState()).floatValue() == 0.0f && !transition.isRunning();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invoke$lambda$12$lambda$10$lambda$9(State state, GraphicsLayerScope graphicsLayerScope) {
+    static final Unit invoke$lambda$12$lambda$10$lambda$9(State state, GraphicsLayerScope graphicsLayerScope) {
         graphicsLayerScope.setAlpha(((Number) state.getValue()).floatValue());
         return Unit.INSTANCE;
     }
@@ -118,7 +110,7 @@ final class FloatingActionButtonKt$ExtendedFloatingActionButton$5 implements Fun
         final Transition updateTransition = TransitionKt.updateTransition(Float.valueOf(this.$expanded ? 1.0f : 0.0f), "expanded state", composer, 48, 0);
         final FiniteAnimationSpec value = MotionSchemeKt.value(MotionSchemeKeyTokens.FastSpatial, composer, 6);
         final FiniteAnimationSpec value2 = MotionSchemeKt.value(MotionSchemeKeyTokens.FastEffects, composer, 6);
-        Function3<Transition.Segment<Float>, Composer, Integer, FiniteAnimationSpec<Float>> function3 = new Function3<Transition.Segment<Float>, Composer, Integer, FiniteAnimationSpec<Float>>() { // from class: androidx.compose.material3.FloatingActionButtonKt$ExtendedFloatingActionButton$5$expandedWidthProgress$1
+        Function3<Transition.Segment<Float>, Composer, Integer, FiniteAnimationSpec<Float>> function3 = new Function3<Transition.Segment<Float>, Composer, Integer, FiniteAnimationSpec<Float>>() {
             public final FiniteAnimationSpec<Float> invoke(Transition.Segment<Float> segment, Composer composer2, int i2) {
                 composer2.startReplaceGroup(-1114419602);
                 if (ComposerKt.isTraceInProgress()) {
@@ -132,8 +124,8 @@ final class FloatingActionButtonKt$ExtendedFloatingActionButton$5 implements Fun
                 return finiteAnimationSpec;
             }
 
-            @Override // kotlin.jvm.functions.Function3
-            public /* bridge */ /* synthetic */ FiniteAnimationSpec<Float> invoke(Transition.Segment<Float> segment, Composer composer2, Integer num) {
+            @Override
+            public FiniteAnimationSpec<Float> invoke(Transition.Segment<Float> segment, Composer composer2, Integer num) {
                 return invoke(segment, composer2, num.intValue());
             }
         };
@@ -164,7 +156,7 @@ final class FloatingActionButtonKt$ExtendedFloatingActionButton$5 implements Fun
         final State createTransitionAnimation = TransitionKt.createTransitionAnimation(updateTransition, valueOf, Float.valueOf(floatValue2), function3.invoke(updateTransition.getSegment(), composer, 0), vectorConverter, "FloatAnimation", composer, 0);
         ComposerKt.sourceInformationMarkerEnd(composer);
         ComposerKt.sourceInformationMarkerEnd(composer);
-        Function3<Transition.Segment<Float>, Composer, Integer, FiniteAnimationSpec<Float>> function32 = new Function3<Transition.Segment<Float>, Composer, Integer, FiniteAnimationSpec<Float>>() { // from class: androidx.compose.material3.FloatingActionButtonKt$ExtendedFloatingActionButton$5$expandedAlphaProgress$1
+        Function3<Transition.Segment<Float>, Composer, Integer, FiniteAnimationSpec<Float>> function32 = new Function3<Transition.Segment<Float>, Composer, Integer, FiniteAnimationSpec<Float>>() {
             public final FiniteAnimationSpec<Float> invoke(Transition.Segment<Float> segment, Composer composer2, int i2) {
                 composer2.startReplaceGroup(-781713402);
                 if (ComposerKt.isTraceInProgress()) {
@@ -178,8 +170,8 @@ final class FloatingActionButtonKt$ExtendedFloatingActionButton$5 implements Fun
                 return finiteAnimationSpec;
             }
 
-            @Override // kotlin.jvm.functions.Function3
-            public /* bridge */ /* synthetic */ FiniteAnimationSpec<Float> invoke(Transition.Segment<Float> segment, Composer composer2, Integer num) {
+            @Override
+            public FiniteAnimationSpec<Float> invoke(Transition.Segment<Float> segment, Composer composer2, Integer num) {
                 return invoke(segment, composer2, num.intValue());
             }
         };
@@ -216,8 +208,8 @@ final class FloatingActionButtonKt$ExtendedFloatingActionButton$5 implements Fun
         final float f = this.$minWidth;
         Object rememberedValue = composer.rememberedValue();
         if (changed || rememberedValue == Composer.Companion.getEmpty()) {
-            rememberedValue = new Function3() { // from class: androidx.compose.material3.FloatingActionButtonKt$ExtendedFloatingActionButton$5$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function3
+            rememberedValue = new Function3() {
+                @Override
                 public final Object invoke(Object obj, Object obj2, Object obj3) {
                     return FloatingActionButtonKt$ExtendedFloatingActionButton$5.invoke$lambda$4$lambda$3(f, createTransitionAnimation, (MeasureScope) obj, (Measurable) obj2, (Constraints) obj3);
                 }
@@ -264,8 +256,8 @@ final class FloatingActionButtonKt$ExtendedFloatingActionButton$5 implements Fun
         boolean changed2 = composer.changed(updateTransition);
         Object rememberedValue2 = composer.rememberedValue();
         if (changed2 || rememberedValue2 == Composer.Companion.getEmpty()) {
-            rememberedValue2 = SnapshotStateKt.derivedStateOf(new Function0() { // from class: androidx.compose.material3.FloatingActionButtonKt$ExtendedFloatingActionButton$5$$ExternalSyntheticLambda1
-                @Override // kotlin.jvm.functions.Function0
+            rememberedValue2 = SnapshotStateKt.derivedStateOf(new Function0() {
+                @Override
                 public final Object invoke() {
                     return Boolean.valueOf(FloatingActionButtonKt$ExtendedFloatingActionButton$5.invoke$lambda$12$lambda$6$lambda$5(Transition.this));
                 }
@@ -280,8 +272,8 @@ final class FloatingActionButtonKt$ExtendedFloatingActionButton$5 implements Fun
             ComposerKt.sourceInformationMarkerStart(composer, -2076089374, "CC(remember):FloatingActionButton.kt#9igjgp");
             Object rememberedValue3 = composer.rememberedValue();
             if (rememberedValue3 == Composer.Companion.getEmpty()) {
-                rememberedValue3 = new Function1() { // from class: androidx.compose.material3.FloatingActionButtonKt$ExtendedFloatingActionButton$5$$ExternalSyntheticLambda2
-                    @Override // kotlin.jvm.functions.Function1
+                rememberedValue3 = new Function1() {
+                    @Override
                     public final Object invoke(Object obj) {
                         Unit unit;
                         SemanticsPropertyReceiver semanticsPropertyReceiver = (SemanticsPropertyReceiver) obj;
@@ -297,8 +289,8 @@ final class FloatingActionButtonKt$ExtendedFloatingActionButton$5 implements Fun
             boolean changed3 = composer.changed(createTransitionAnimation2);
             Object rememberedValue4 = composer.rememberedValue();
             if (changed3 || rememberedValue4 == Composer.Companion.getEmpty()) {
-                rememberedValue4 = new Function1() { // from class: androidx.compose.material3.FloatingActionButtonKt$ExtendedFloatingActionButton$5$$ExternalSyntheticLambda3
-                    @Override // kotlin.jvm.functions.Function1
+                rememberedValue4 = new Function1() {
+                    @Override
                     public final Object invoke(Object obj) {
                         return FloatingActionButtonKt$ExtendedFloatingActionButton$5.invoke$lambda$12$lambda$10$lambda$9(State.this, (GraphicsLayerScope) obj);
                     }

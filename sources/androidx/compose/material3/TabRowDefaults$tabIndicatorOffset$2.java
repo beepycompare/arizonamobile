@@ -15,19 +15,16 @@ import androidx.compose.ui.unit.IntOffset;
 import kotlin.Metadata;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function3;
-/* compiled from: TabRow.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 final class TabRowDefaults$tabIndicatorOffset$2 implements Function3<Modifier, Composer, Integer, Modifier> {
-    final /* synthetic */ TabPosition $currentTabPosition;
+    final TabPosition $currentTabPosition;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public TabRowDefaults$tabIndicatorOffset$2(TabPosition tabPosition) {
+    TabRowDefaults$tabIndicatorOffset$2(TabPosition tabPosition) {
         this.$currentTabPosition = tabPosition;
     }
 
-    @Override // kotlin.jvm.functions.Function3
-    public /* bridge */ /* synthetic */ Modifier invoke(Modifier modifier, Composer composer, Integer num) {
+    @Override
+    public Modifier invoke(Modifier modifier, Composer composer, Integer num) {
         return invoke(modifier, composer, num.intValue());
     }
 
@@ -44,8 +41,8 @@ final class TabRowDefaults$tabIndicatorOffset$2 implements Function3<Modifier, C
         boolean changed = composer.changed(m185animateDpAsStateAjpBEmI2);
         Object rememberedValue = composer.rememberedValue();
         if (changed || rememberedValue == Composer.Companion.getEmpty()) {
-            rememberedValue = new Function1() { // from class: androidx.compose.material3.TabRowDefaults$tabIndicatorOffset$2$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function1
+            rememberedValue = new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     IntOffset m8279boximpl;
                     State state = State.this;

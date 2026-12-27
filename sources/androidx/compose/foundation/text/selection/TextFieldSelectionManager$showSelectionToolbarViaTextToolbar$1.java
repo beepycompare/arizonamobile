@@ -16,33 +16,28 @@ import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.BuildersKt__Builders_commonKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineStart;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: TextFieldSelectionManager.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 1, 0}, xi = 48)
 @DebugMetadata(c = "androidx.compose.foundation.text.selection.TextFieldSelectionManager$showSelectionToolbarViaTextToolbar$1", f = "TextFieldSelectionManager.kt", i = {}, l = {1083}, m = "invokeSuspend", n = {}, s = {}, v = 1)
-/* loaded from: classes.dex */
-public final class TextFieldSelectionManager$showSelectionToolbarViaTextToolbar$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+final class TextFieldSelectionManager$showSelectionToolbarViaTextToolbar$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
     int label;
-    final /* synthetic */ TextFieldSelectionManager this$0;
+    final TextFieldSelectionManager this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public TextFieldSelectionManager$showSelectionToolbarViaTextToolbar$1(TextFieldSelectionManager textFieldSelectionManager, Continuation<? super TextFieldSelectionManager$showSelectionToolbarViaTextToolbar$1> continuation) {
+    TextFieldSelectionManager$showSelectionToolbarViaTextToolbar$1(TextFieldSelectionManager textFieldSelectionManager, Continuation<? super TextFieldSelectionManager$showSelectionToolbarViaTextToolbar$1> continuation) {
         super(2, continuation);
         this.this$0 = textFieldSelectionManager;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         return new TextFieldSelectionManager$showSelectionToolbarViaTextToolbar$1(this.this$0, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
         return ((TextFieldSelectionManager$showSelectionToolbarViaTextToolbar$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         Rect contentRect;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
@@ -64,40 +59,40 @@ public final class TextFieldSelectionManager$showSelectionToolbarViaTextToolbar$
         Function1<Object, Unit> readObserver = currentThreadSnapshot != null ? currentThreadSnapshot.getReadObserver() : null;
         Snapshot makeCurrentNonObservable = companion.makeCurrentNonObservable(currentThreadSnapshot);
         try {
-            Function0<Unit> function0 = textFieldSelectionManager.canShowCopyMenuItem$foundation() ? new Function0() { // from class: androidx.compose.foundation.text.selection.TextFieldSelectionManager$showSelectionToolbarViaTextToolbar$1$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function0
+            Function0<Unit> function0 = textFieldSelectionManager.canShowCopyMenuItem$foundation() ? new Function0() {
+                @Override
                 public final Object invoke() {
                     Unit invokeSuspend$lambda$0$0;
                     invokeSuspend$lambda$0$0 = TextFieldSelectionManager$showSelectionToolbarViaTextToolbar$1.invokeSuspend$lambda$0$0(TextFieldSelectionManager.this);
                     return invokeSuspend$lambda$0$0;
                 }
             } : null;
-            Function0<Unit> function02 = textFieldSelectionManager.canShowCutMenuItem$foundation() ? new Function0() { // from class: androidx.compose.foundation.text.selection.TextFieldSelectionManager$showSelectionToolbarViaTextToolbar$1$$ExternalSyntheticLambda1
-                @Override // kotlin.jvm.functions.Function0
+            Function0<Unit> function02 = textFieldSelectionManager.canShowCutMenuItem$foundation() ? new Function0() {
+                @Override
                 public final Object invoke() {
                     Unit invokeSuspend$lambda$0$1;
                     invokeSuspend$lambda$0$1 = TextFieldSelectionManager$showSelectionToolbarViaTextToolbar$1.invokeSuspend$lambda$0$1(TextFieldSelectionManager.this);
                     return invokeSuspend$lambda$0$1;
                 }
             } : null;
-            Function0<Unit> function03 = textFieldSelectionManager.canShowPasteMenuItem$foundation() ? new Function0() { // from class: androidx.compose.foundation.text.selection.TextFieldSelectionManager$showSelectionToolbarViaTextToolbar$1$$ExternalSyntheticLambda2
-                @Override // kotlin.jvm.functions.Function0
+            Function0<Unit> function03 = textFieldSelectionManager.canShowPasteMenuItem$foundation() ? new Function0() {
+                @Override
                 public final Object invoke() {
                     Unit invokeSuspend$lambda$0$2;
                     invokeSuspend$lambda$0$2 = TextFieldSelectionManager$showSelectionToolbarViaTextToolbar$1.invokeSuspend$lambda$0$2(TextFieldSelectionManager.this);
                     return invokeSuspend$lambda$0$2;
                 }
             } : null;
-            Function0<Unit> function04 = textFieldSelectionManager.canShowSelectAllMenuItem$foundation() ? new Function0() { // from class: androidx.compose.foundation.text.selection.TextFieldSelectionManager$showSelectionToolbarViaTextToolbar$1$$ExternalSyntheticLambda3
-                @Override // kotlin.jvm.functions.Function0
+            Function0<Unit> function04 = textFieldSelectionManager.canShowSelectAllMenuItem$foundation() ? new Function0() {
+                @Override
                 public final Object invoke() {
                     Unit invokeSuspend$lambda$0$3;
                     invokeSuspend$lambda$0$3 = TextFieldSelectionManager$showSelectionToolbarViaTextToolbar$1.invokeSuspend$lambda$0$3(TextFieldSelectionManager.this);
                     return invokeSuspend$lambda$0$3;
                 }
             } : null;
-            Function0<Unit> function05 = textFieldSelectionManager.canShowAutofillMenuItem$foundation() ? new Function0() { // from class: androidx.compose.foundation.text.selection.TextFieldSelectionManager$showSelectionToolbarViaTextToolbar$1$$ExternalSyntheticLambda4
-                @Override // kotlin.jvm.functions.Function0
+            Function0<Unit> function05 = textFieldSelectionManager.canShowAutofillMenuItem$foundation() ? new Function0() {
+                @Override
                 public final Object invoke() {
                     Unit invokeSuspend$lambda$0$4;
                     invokeSuspend$lambda$0$4 = TextFieldSelectionManager$showSelectionToolbarViaTextToolbar$1.invokeSuspend$lambda$0$4(TextFieldSelectionManager.this);
@@ -118,7 +113,6 @@ public final class TextFieldSelectionManager$showSelectionToolbarViaTextToolbar$
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit invokeSuspend$lambda$0$0(TextFieldSelectionManager textFieldSelectionManager) {
         CoroutineScope coroutineScope$foundation = textFieldSelectionManager.getCoroutineScope$foundation();
         if (coroutineScope$foundation != null) {
@@ -128,7 +122,6 @@ public final class TextFieldSelectionManager$showSelectionToolbarViaTextToolbar$
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit invokeSuspend$lambda$0$1(TextFieldSelectionManager textFieldSelectionManager) {
         CoroutineScope coroutineScope$foundation = textFieldSelectionManager.getCoroutineScope$foundation();
         if (coroutineScope$foundation != null) {
@@ -138,7 +131,6 @@ public final class TextFieldSelectionManager$showSelectionToolbarViaTextToolbar$
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit invokeSuspend$lambda$0$2(TextFieldSelectionManager textFieldSelectionManager) {
         CoroutineScope coroutineScope$foundation = textFieldSelectionManager.getCoroutineScope$foundation();
         if (coroutineScope$foundation != null) {
@@ -148,13 +140,11 @@ public final class TextFieldSelectionManager$showSelectionToolbarViaTextToolbar$
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit invokeSuspend$lambda$0$3(TextFieldSelectionManager textFieldSelectionManager) {
         textFieldSelectionManager.selectAll$foundation();
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit invokeSuspend$lambda$0$4(TextFieldSelectionManager textFieldSelectionManager) {
         textFieldSelectionManager.autofill$foundation();
         return Unit.INSTANCE;

@@ -12,9 +12,7 @@ import kotlin.text.RegexOption;
 import kotlin.text.StringsKt;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 import ru.mrlargha.commonui.utils.MapperKt;
-/* compiled from: DialogListItemTabs.kt */
 @Metadata(d1 = {"\u0000.\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0004\u001a \u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u00012\u0006\u0010\u0005\u001a\u00020\u0001H\u0000\u001a\u001a\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\t2\b\b\u0002\u0010\n\u001a\u00020\u0001H\u0000\u001a(\u0010\u000b\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\t2\u0006\u0010\u000e\u001a\u00020\t2\u0006\u0010\u000f\u001a\u00020\t2\u0006\u0010\u0010\u001a\u00020\tH\u0000\"\u000e\u0010\u0011\u001a\u00020\u0012X\u0082\u0004¢\u0006\u0002\n\u0000\"\u000e\u0010\u0013\u001a\u00020\tX\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010\u0014\u001a\u00020\u0001X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010\u0015\u001a\u00020\u0001X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u0016"}, d2 = {"resolveDialogListItemTabResponse", "", "confirmed", "", "tabCount", "selectedIndex", "parseDialogListItemTabs", "Lru/mrlargha/commonui/elements/dialogs/DialogListItemTabsContent;", "source", "", "maxTabs", "resolveInfoDialogContent", "Lru/mrlargha/commonui/elements/dialogs/ResolvedInfoDialogContent;", "caption", "info", "leftButtonText", "rightButtonText", "LIST_ITEM_TABS_REGEX", "Lkotlin/text/Regex;", "TAB_SEPARATOR", "DEFAULT_MAX_TABS", "NO_LIST_ITEM", "CommonUI"}, k = 2, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class DialogListItemTabsKt {
     private static final int DEFAULT_MAX_TABS = 2;
     private static final Regex LIST_ITEM_TABS_REGEX = new Regex("\\[\\[\\s*listitemTabs\\s*:\\s*titles\\s*=\\s*([^\\]]*)\\]\\]", RegexOption.IGNORE_CASE);
@@ -30,7 +28,7 @@ public final class DialogListItemTabsKt {
         return -1;
     }
 
-    public static /* synthetic */ DialogListItemTabsContent parseDialogListItemTabs$default(String str, int i, int i2, Object obj) {
+    public static DialogListItemTabsContent parseDialogListItemTabs$default(String str, int i, int i2, Object obj) {
         if ((i2 & 2) != 0) {
             i = 2;
         }

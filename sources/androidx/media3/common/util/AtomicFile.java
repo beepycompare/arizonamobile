@@ -8,7 +8,6 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
-/* loaded from: classes2.dex */
 public final class AtomicFile {
     private static final String TAG = "AtomicFile";
     private final File backupName;
@@ -72,7 +71,6 @@ public final class AtomicFile {
         }
     }
 
-    /* loaded from: classes2.dex */
     private static final class AtomicFileOutputStream extends OutputStream {
         private boolean closed = false;
         private final FileOutputStream fileOutputStream;
@@ -81,7 +79,7 @@ public final class AtomicFile {
             this.fileOutputStream = new FileOutputStream(file);
         }
 
-        @Override // java.io.OutputStream, java.io.Closeable, java.lang.AutoCloseable
+        @Override
         public void close() throws IOException {
             if (this.closed) {
                 return;
@@ -96,22 +94,22 @@ public final class AtomicFile {
             this.fileOutputStream.close();
         }
 
-        @Override // java.io.OutputStream, java.io.Flushable
+        @Override
         public void flush() throws IOException {
             this.fileOutputStream.flush();
         }
 
-        @Override // java.io.OutputStream
+        @Override
         public void write(int i) throws IOException {
             this.fileOutputStream.write(i);
         }
 
-        @Override // java.io.OutputStream
+        @Override
         public void write(byte[] bArr) throws IOException {
             this.fileOutputStream.write(bArr);
         }
 
-        @Override // java.io.OutputStream
+        @Override
         public void write(byte[] bArr, int i, int i2) throws IOException {
             this.fileOutputStream.write(bArr, i, i2);
         }

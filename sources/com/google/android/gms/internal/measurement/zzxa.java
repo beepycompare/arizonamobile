@@ -7,8 +7,6 @@ import java.util.Random;
 import kotlin.jvm.JvmStatic;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.Ref;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzxa {
     static {
         Math.abs(new Random().nextInt());

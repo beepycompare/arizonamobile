@@ -5,7 +5,6 @@ import com.google.common.base.Preconditions;
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
-/* loaded from: classes2.dex */
 public final class TeeDataSource implements DataSource {
     private long bytesRemaining;
     private final DataSink dataSink;
@@ -17,13 +16,13 @@ public final class TeeDataSource implements DataSource {
         this.dataSink = (DataSink) Preconditions.checkNotNull(dataSink);
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public void addTransferListener(TransferListener transferListener) {
         Preconditions.checkNotNull(transferListener);
         this.upstream.addTransferListener(transferListener);
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public long open(DataSpec dataSpec) throws IOException {
         long open = this.upstream.open(dataSpec);
         this.bytesRemaining = open;
@@ -41,7 +40,7 @@ public final class TeeDataSource implements DataSource {
         return this.bytesRemaining;
     }
 
-    @Override // androidx.media3.common.DataReader
+    @Override
     public int read(byte[] bArr, int i, int i2) throws IOException {
         if (this.bytesRemaining == 0) {
             return -1;
@@ -57,17 +56,17 @@ public final class TeeDataSource implements DataSource {
         return read;
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public Uri getUri() {
         return this.upstream.getUri();
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public Map<String, List<String>> getResponseHeaders() {
         return this.upstream.getResponseHeaders();
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public void close() throws IOException {
         try {
             this.upstream.close();

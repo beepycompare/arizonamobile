@@ -3,15 +3,12 @@ package io.appmetrica.analytics.network.internal;
 import android.content.Context;
 import android.os.Bundle;
 import io.appmetrica.analytics.coreutils.internal.services.SafePackageManager;
-/* loaded from: classes5.dex */
 public class NetworkClientServiceLocator {
     private static volatile NetworkClientServiceLocator b;
-
-    /* renamed from: a  reason: collision with root package name */
-    private final Bundle f1371a;
+    private final Bundle f1370a;
 
     NetworkClientServiceLocator(Bundle bundle) {
-        this.f1371a = bundle;
+        this.f1370a = bundle;
     }
 
     public static NetworkClientServiceLocator getInstance() {
@@ -23,7 +20,7 @@ public class NetworkClientServiceLocator {
     }
 
     public Bundle getApplicationMetaData() {
-        return this.f1371a;
+        return this.f1370a;
     }
 
     public static void init(Context context, SafePackageManager safePackageManager) {

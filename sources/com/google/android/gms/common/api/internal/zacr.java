@@ -7,20 +7,16 @@ import com.google.android.gms.common.api.PendingResult;
 import com.google.android.gms.common.api.Status;
 import com.google.android.gms.common.internal.Preconditions;
 import java.util.Objects;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
-public final class zacr extends com.google.android.gms.internal.base.zao {
-    final /* synthetic */ zacs zaa;
+final class zacr extends com.google.android.gms.internal.base.zao {
+    final zacs zaa;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public zacr(zacs zacsVar, Looper looper) {
         super(looper);
         Objects.requireNonNull(zacsVar);
         this.zaa = zacsVar;
     }
 
-    @Override // android.os.Handler
+    @Override
     public final void handleMessage(Message message) {
         int i = message.what;
         if (i == 0) {

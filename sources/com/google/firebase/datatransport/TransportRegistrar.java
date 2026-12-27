@@ -13,44 +13,40 @@ import com.google.firebase.components.Qualified;
 import com.google.firebase.platforminfo.LibraryVersionComponent;
 import java.util.Arrays;
 import java.util.List;
-/* loaded from: classes4.dex */
 public class TransportRegistrar implements ComponentRegistrar {
     private static final String LIBRARY_NAME = "fire-transport";
 
-    @Override // com.google.firebase.components.ComponentRegistrar
+    @Override
     public List<Component<?>> getComponents() {
-        return Arrays.asList(Component.builder(TransportFactory.class).name(LIBRARY_NAME).add(Dependency.required(Context.class)).factory(new ComponentFactory() { // from class: com.google.firebase.datatransport.TransportRegistrar$$ExternalSyntheticLambda0
-            @Override // com.google.firebase.components.ComponentFactory
+        return Arrays.asList(Component.builder(TransportFactory.class).name(LIBRARY_NAME).add(Dependency.required(Context.class)).factory(new ComponentFactory() {
+            @Override
             public final Object create(ComponentContainer componentContainer) {
                 return TransportRegistrar.lambda$getComponents$0(componentContainer);
             }
-        }).build(), Component.builder(Qualified.qualified(LegacyTransportBackend.class, TransportFactory.class)).add(Dependency.required(Context.class)).factory(new ComponentFactory() { // from class: com.google.firebase.datatransport.TransportRegistrar$$ExternalSyntheticLambda1
-            @Override // com.google.firebase.components.ComponentFactory
+        }).build(), Component.builder(Qualified.qualified(LegacyTransportBackend.class, TransportFactory.class)).add(Dependency.required(Context.class)).factory(new ComponentFactory() {
+            @Override
             public final Object create(ComponentContainer componentContainer) {
                 return TransportRegistrar.lambda$getComponents$1(componentContainer);
             }
-        }).build(), Component.builder(Qualified.qualified(TransportBackend.class, TransportFactory.class)).add(Dependency.required(Context.class)).factory(new ComponentFactory() { // from class: com.google.firebase.datatransport.TransportRegistrar$$ExternalSyntheticLambda2
-            @Override // com.google.firebase.components.ComponentFactory
+        }).build(), Component.builder(Qualified.qualified(TransportBackend.class, TransportFactory.class)).add(Dependency.required(Context.class)).factory(new ComponentFactory() {
+            @Override
             public final Object create(ComponentContainer componentContainer) {
                 return TransportRegistrar.lambda$getComponents$2(componentContainer);
             }
         }).build(), LibraryVersionComponent.create(LIBRARY_NAME, "19.0.0"));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ TransportFactory lambda$getComponents$0(ComponentContainer componentContainer) {
+    static TransportFactory lambda$getComponents$0(ComponentContainer componentContainer) {
         TransportRuntime.initialize((Context) componentContainer.get(Context.class));
         return TransportRuntime.getInstance().newFactory(CCTDestination.LEGACY_INSTANCE);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ TransportFactory lambda$getComponents$1(ComponentContainer componentContainer) {
+    static TransportFactory lambda$getComponents$1(ComponentContainer componentContainer) {
         TransportRuntime.initialize((Context) componentContainer.get(Context.class));
         return TransportRuntime.getInstance().newFactory(CCTDestination.LEGACY_INSTANCE);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ TransportFactory lambda$getComponents$2(ComponentContainer componentContainer) {
+    static TransportFactory lambda$getComponents$2(ComponentContainer componentContainer) {
         TransportRuntime.initialize((Context) componentContainer.get(Context.class));
         return TransportRuntime.getInstance().newFactory(CCTDestination.INSTANCE);
     }

@@ -1,7 +1,6 @@
 package com.google.firebase.installations.remote;
 
 import com.google.firebase.installations.remote.TokenResult;
-/* loaded from: classes4.dex */
 final class AutoValue_TokenResult extends TokenResult {
     private final TokenResult.ResponseCode responseCode;
     private final String token;
@@ -13,17 +12,17 @@ final class AutoValue_TokenResult extends TokenResult {
         this.responseCode = responseCode;
     }
 
-    @Override // com.google.firebase.installations.remote.TokenResult
+    @Override
     public String getToken() {
         return this.token;
     }
 
-    @Override // com.google.firebase.installations.remote.TokenResult
+    @Override
     public long getTokenExpirationTimestamp() {
         return this.tokenExpirationTimestamp;
     }
 
-    @Override // com.google.firebase.installations.remote.TokenResult
+    @Override
     public TokenResult.ResponseCode getResponseCode() {
         return this.responseCode;
     }
@@ -58,20 +57,18 @@ final class AutoValue_TokenResult extends TokenResult {
         return i ^ (responseCode != null ? responseCode.hashCode() : 0);
     }
 
-    @Override // com.google.firebase.installations.remote.TokenResult
+    @Override
     public TokenResult.Builder toBuilder() {
         return new Builder(this);
     }
 
-    /* loaded from: classes4.dex */
     static final class Builder extends TokenResult.Builder {
         private TokenResult.ResponseCode responseCode;
         private byte set$0;
         private String token;
         private long tokenExpirationTimestamp;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public Builder() {
+        Builder() {
         }
 
         private Builder(TokenResult tokenResult) {
@@ -81,26 +78,26 @@ final class AutoValue_TokenResult extends TokenResult {
             this.set$0 = (byte) 1;
         }
 
-        @Override // com.google.firebase.installations.remote.TokenResult.Builder
+        @Override
         public TokenResult.Builder setToken(String str) {
             this.token = str;
             return this;
         }
 
-        @Override // com.google.firebase.installations.remote.TokenResult.Builder
+        @Override
         public TokenResult.Builder setTokenExpirationTimestamp(long j) {
             this.tokenExpirationTimestamp = j;
             this.set$0 = (byte) (this.set$0 | 1);
             return this;
         }
 
-        @Override // com.google.firebase.installations.remote.TokenResult.Builder
+        @Override
         public TokenResult.Builder setResponseCode(TokenResult.ResponseCode responseCode) {
             this.responseCode = responseCode;
             return this;
         }
 
-        @Override // com.google.firebase.installations.remote.TokenResult.Builder
+        @Override
         public TokenResult build() {
             if (this.set$0 != 1) {
                 throw new IllegalStateException("Missing required properties: tokenExpirationTimestamp");

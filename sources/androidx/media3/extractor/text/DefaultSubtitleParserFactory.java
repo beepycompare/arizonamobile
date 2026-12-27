@@ -13,15 +13,14 @@ import androidx.media3.extractor.text.vobsub.VobsubParser;
 import androidx.media3.extractor.text.webvtt.Mp4WebvttParser;
 import androidx.media3.extractor.text.webvtt.WebvttParser;
 import java.util.Objects;
-/* loaded from: classes3.dex */
 public final class DefaultSubtitleParserFactory implements SubtitleParser.Factory {
-    @Override // androidx.media3.extractor.text.SubtitleParser.Factory
+    @Override
     public boolean supportsFormat(Format format) {
         String str = format.sampleMimeType;
         return Objects.equals(str, MimeTypes.TEXT_SSA) || Objects.equals(str, MimeTypes.TEXT_VTT) || Objects.equals(str, MimeTypes.APPLICATION_MP4VTT) || Objects.equals(str, MimeTypes.APPLICATION_SUBRIP) || Objects.equals(str, MimeTypes.APPLICATION_TX3G) || Objects.equals(str, MimeTypes.APPLICATION_PGS) || Objects.equals(str, MimeTypes.APPLICATION_VOBSUB) || Objects.equals(str, MimeTypes.APPLICATION_DVBSUBS) || Objects.equals(str, MimeTypes.APPLICATION_TTML);
     }
 
-    @Override // androidx.media3.extractor.text.SubtitleParser.Factory
+    @Override
     public int getCueReplacementBehavior(Format format) {
         String str = format.sampleMimeType;
         if (str != null) {
@@ -104,7 +103,7 @@ public final class DefaultSubtitleParserFactory implements SubtitleParser.Factor
         throw new IllegalArgumentException("Unsupported MIME type: " + str);
     }
 
-    @Override // androidx.media3.extractor.text.SubtitleParser.Factory
+    @Override
     public SubtitleParser create(Format format) {
         String str = format.sampleMimeType;
         if (str != null) {

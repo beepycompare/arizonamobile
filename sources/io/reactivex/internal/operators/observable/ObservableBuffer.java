@@ -12,7 +12,6 @@ import java.util.Collection;
 import java.util.Iterator;
 import java.util.concurrent.Callable;
 import java.util.concurrent.atomic.AtomicBoolean;
-/* loaded from: classes5.dex */
 public final class ObservableBuffer<T, U extends Collection<? super T>> extends AbstractObservableWithUpstream<T, U> {
     final Callable<U> bufferSupplier;
     final int count;
@@ -25,7 +24,7 @@ public final class ObservableBuffer<T, U extends Collection<? super T>> extends 
         this.bufferSupplier = callable;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     protected void subscribeActual(Observer<? super U> observer) {
         if (this.skip == this.count) {
             BufferExactObserver bufferExactObserver = new BufferExactObserver(observer, this.count, this.bufferSupplier);
@@ -38,7 +37,6 @@ public final class ObservableBuffer<T, U extends Collection<? super T>> extends 
         this.source.subscribe(new BufferSkipObserver(observer, this.count, this.skip, this.bufferSupplier));
     }
 
-    /* loaded from: classes5.dex */
     static final class BufferExactObserver<T, U extends Collection<? super T>> implements Observer<T>, Disposable {
         U buffer;
         final Callable<U> bufferSupplier;
@@ -71,7 +69,7 @@ public final class ObservableBuffer<T, U extends Collection<? super T>> extends 
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -79,17 +77,17 @@ public final class ObservableBuffer<T, U extends Collection<? super T>> extends 
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.upstream.dispose();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.upstream.isDisposed();
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             U u = this.buffer;
             if (u != null) {
@@ -104,13 +102,13 @@ public final class ObservableBuffer<T, U extends Collection<? super T>> extends 
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             this.buffer = null;
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             U u = this.buffer;
             if (u != null) {
@@ -123,7 +121,6 @@ public final class ObservableBuffer<T, U extends Collection<? super T>> extends 
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class BufferSkipObserver<T, U extends Collection<? super T>> extends AtomicBoolean implements Observer<T>, Disposable {
         private static final long serialVersionUID = -8223395059921494546L;
         final Callable<U> bufferSupplier;
@@ -141,7 +138,7 @@ public final class ObservableBuffer<T, U extends Collection<? super T>> extends 
             this.bufferSupplier = callable;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -149,18 +146,17 @@ public final class ObservableBuffer<T, U extends Collection<? super T>> extends 
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.upstream.dispose();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.upstream.isDisposed();
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             long j = this.index;
             this.index = 1 + j;
@@ -185,13 +181,13 @@ public final class ObservableBuffer<T, U extends Collection<? super T>> extends 
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             this.buffers.clear();
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             while (true) {
                 boolean isEmpty = this.buffers.isEmpty();

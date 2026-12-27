@@ -8,116 +8,92 @@ import android.view.accessibility.AccessibilityManager;
 import android.widget.EditText;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import com.google.android.material.internal.CheckableImageButton;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public abstract class EndIconDelegate {
+abstract class EndIconDelegate {
     final Context context;
     final CheckableImageButton endIconView;
     final EndCompoundLayout endLayout;
     final TextInputLayout textInputLayout;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void afterEditTextChanged(Editable editable) {
+    void afterEditTextChanged(Editable editable) {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void beforeEditTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    void beforeEditTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getIconContentDescriptionResId() {
+    int getIconContentDescriptionResId() {
         return 0;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getIconDrawableResId() {
+    int getIconDrawableResId() {
         return 0;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public View.OnFocusChangeListener getOnEditTextFocusChangeListener() {
+    View.OnFocusChangeListener getOnEditTextFocusChangeListener() {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public View.OnClickListener getOnIconClickListener() {
+    View.OnClickListener getOnIconClickListener() {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public View.OnFocusChangeListener getOnIconViewFocusChangeListener() {
+    View.OnFocusChangeListener getOnIconViewFocusChangeListener() {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public AccessibilityManager.TouchExplorationStateChangeListener getTouchExplorationStateChangeListener() {
+    AccessibilityManager.TouchExplorationStateChangeListener getTouchExplorationStateChangeListener() {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean isBoxBackgroundModeSupported(int i) {
+    boolean isBoxBackgroundModeSupported(int i) {
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean isIconActivable() {
+    boolean isIconActivable() {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean isIconActivated() {
+    boolean isIconActivated() {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean isIconCheckable() {
+    boolean isIconCheckable() {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean isIconChecked() {
+    boolean isIconChecked() {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void onEditTextAttached(EditText editText) {
+    void onEditTextAttached(EditText editText) {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
+    void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void onPopulateAccessibilityEvent(View view, AccessibilityEvent accessibilityEvent) {
+    void onPopulateAccessibilityEvent(View view, AccessibilityEvent accessibilityEvent) {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void onSuffixVisibilityChanged(boolean z) {
+    void onSuffixVisibilityChanged(boolean z) {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setUp() {
+    void setUp() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean shouldTintIconOnError() {
+    boolean shouldTintIconOnError() {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void tearDown() {
+    void tearDown() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public EndIconDelegate(EndCompoundLayout endCompoundLayout) {
+    EndIconDelegate(EndCompoundLayout endCompoundLayout) {
         this.textInputLayout = endCompoundLayout.textInputLayout;
         this.endLayout = endCompoundLayout;
         this.context = endCompoundLayout.getContext();
         this.endIconView = endCompoundLayout.getEndIconView();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void refreshIconState() {
+    final void refreshIconState() {
         this.endLayout.refreshIconState(false);
     }
 }

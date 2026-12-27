@@ -8,7 +8,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
 import ru.mrlargha.commonui.elements.radial_menu.PieSelector;
-/* loaded from: classes6.dex */
 public final class SelectorElementBinding implements ViewBinding {
     public final ConstraintLayout layout;
     public final PieSelector pie;
@@ -20,7 +19,7 @@ public final class SelectorElementBinding implements ViewBinding {
         this.pie = pie;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

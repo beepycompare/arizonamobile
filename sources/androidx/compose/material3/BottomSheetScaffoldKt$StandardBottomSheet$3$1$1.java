@@ -25,24 +25,19 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Intrinsics;
 import kotlinx.coroutines.BuildersKt__Builders_commonKt;
 import kotlinx.coroutines.CoroutineScope;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: BottomSheetScaffold.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class BottomSheetScaffoldKt$StandardBottomSheet$3$1$1 implements Function2<Composer, Integer, Unit> {
-    final /* synthetic */ String $dismissActionLabel;
-    final /* synthetic */ Function2<Composer, Integer, Unit> $dragHandle;
-    final /* synthetic */ String $expandActionLabel;
-    final /* synthetic */ String $partialExpandActionLabel;
-    final /* synthetic */ CoroutineScope $scope;
-    final /* synthetic */ boolean $sheetSwipeEnabled;
-    final /* synthetic */ SheetState $state;
+final class BottomSheetScaffoldKt$StandardBottomSheet$3$1$1 implements Function2<Composer, Integer, Unit> {
+    final String $dismissActionLabel;
+    final Function2<Composer, Integer, Unit> $dragHandle;
+    final String $expandActionLabel;
+    final String $partialExpandActionLabel;
+    final CoroutineScope $scope;
+    final boolean $sheetSwipeEnabled;
+    final SheetState $state;
 
-    /* compiled from: BottomSheetScaffold.kt */
     @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes.dex */
-    public /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+    public class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
 
         static {
             int[] iArr = new int[SheetValue.values().length];
@@ -58,9 +53,7 @@ public final class BottomSheetScaffoldKt$StandardBottomSheet$3$1$1 implements Fu
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Multi-variable type inference failed */
-    public BottomSheetScaffoldKt$StandardBottomSheet$3$1$1(SheetState sheetState, CoroutineScope coroutineScope, boolean z, String str, String str2, String str3, Function2<? super Composer, ? super Integer, Unit> function2) {
+    BottomSheetScaffoldKt$StandardBottomSheet$3$1$1(SheetState sheetState, CoroutineScope coroutineScope, boolean z, String str, String str2, String str3, Function2<? super Composer, ? super Integer, Unit> function2) {
         this.$state = sheetState;
         this.$scope = coroutineScope;
         this.$sheetSwipeEnabled = z;
@@ -70,8 +63,8 @@ public final class BottomSheetScaffoldKt$StandardBottomSheet$3$1$1 implements Fu
         this.$dragHandle = function2;
     }
 
-    @Override // kotlin.jvm.functions.Function2
-    public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    @Override
+    public Unit invoke(Composer composer, Integer num) {
         invoke(composer, num.intValue());
         return Unit.INSTANCE;
     }
@@ -92,8 +85,8 @@ public final class BottomSheetScaffoldKt$StandardBottomSheet$3$1$1 implements Fu
         final CoroutineScope coroutineScope = this.$scope;
         Object rememberedValue = composer.rememberedValue();
         if (changed || rememberedValue == Composer.Companion.getEmpty()) {
-            rememberedValue = new Function0() { // from class: androidx.compose.material3.BottomSheetScaffoldKt$StandardBottomSheet$3$1$1$$ExternalSyntheticLambda3
-                @Override // kotlin.jvm.functions.Function0
+            rememberedValue = new Function0() {
+                @Override
                 public final Object invoke() {
                     return BottomSheetScaffoldKt$StandardBottomSheet$3$1$1.invoke$lambda$1$lambda$0(SheetState.this, coroutineScope);
                 }
@@ -112,8 +105,8 @@ public final class BottomSheetScaffoldKt$StandardBottomSheet$3$1$1 implements Fu
         final CoroutineScope coroutineScope2 = this.$scope;
         Object rememberedValue2 = composer.rememberedValue();
         if (changed2 || rememberedValue2 == Composer.Companion.getEmpty()) {
-            Function1 function1 = new Function1() { // from class: androidx.compose.material3.BottomSheetScaffoldKt$StandardBottomSheet$3$1$1$$ExternalSyntheticLambda4
-                @Override // kotlin.jvm.functions.Function1
+            Function1 function1 = new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return BottomSheetScaffoldKt$StandardBottomSheet$3$1$1.invoke$lambda$7$lambda$6(SheetState.this, z, str, str2, str3, coroutineScope2, (SemanticsPropertyReceiver) obj);
                 }
@@ -165,8 +158,7 @@ public final class BottomSheetScaffoldKt$StandardBottomSheet$3$1$1 implements Fu
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invoke$lambda$1$lambda$0(SheetState sheetState, CoroutineScope coroutineScope) {
+    static final Unit invoke$lambda$1$lambda$0(SheetState sheetState, CoroutineScope coroutineScope) {
         int i = WhenMappings.$EnumSwitchMapping$0[sheetState.getCurrentValue().ordinal()];
         if (i == 1) {
             BuildersKt__Builders_commonKt.launch$default(coroutineScope, null, null, new BottomSheetScaffoldKt$StandardBottomSheet$3$1$1$1$1$1(sheetState, null), 3, null);
@@ -178,29 +170,28 @@ public final class BottomSheetScaffoldKt$StandardBottomSheet$3$1$1 implements Fu
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invoke$lambda$7$lambda$6(final SheetState sheetState, boolean z, String str, String str2, String str3, final CoroutineScope coroutineScope, SemanticsPropertyReceiver semanticsPropertyReceiver) {
+    static final Unit invoke$lambda$7$lambda$6(final SheetState sheetState, boolean z, String str, String str2, String str3, final CoroutineScope coroutineScope, SemanticsPropertyReceiver semanticsPropertyReceiver) {
         if (sheetState.getAnchoredDraggableState$material3().getAnchors().getSize() > 1 && z) {
             if (sheetState.getCurrentValue() == SheetValue.PartiallyExpanded) {
                 if (sheetState.getAnchoredDraggableState$material3().getConfirmValueChange$material3().invoke(SheetValue.Expanded).booleanValue()) {
-                    SemanticsPropertiesKt.expand(semanticsPropertyReceiver, str, new Function0() { // from class: androidx.compose.material3.BottomSheetScaffoldKt$StandardBottomSheet$3$1$1$$ExternalSyntheticLambda0
-                        @Override // kotlin.jvm.functions.Function0
+                    SemanticsPropertiesKt.expand(semanticsPropertyReceiver, str, new Function0() {
+                        @Override
                         public final Object invoke() {
                             return Boolean.valueOf(BottomSheetScaffoldKt$StandardBottomSheet$3$1$1.invoke$lambda$7$lambda$6$lambda$5$lambda$2(CoroutineScope.this, sheetState));
                         }
                     });
                 }
             } else if (sheetState.getAnchoredDraggableState$material3().getConfirmValueChange$material3().invoke(SheetValue.PartiallyExpanded).booleanValue()) {
-                SemanticsPropertiesKt.collapse(semanticsPropertyReceiver, str2, new Function0() { // from class: androidx.compose.material3.BottomSheetScaffoldKt$StandardBottomSheet$3$1$1$$ExternalSyntheticLambda1
-                    @Override // kotlin.jvm.functions.Function0
+                SemanticsPropertiesKt.collapse(semanticsPropertyReceiver, str2, new Function0() {
+                    @Override
                     public final Object invoke() {
                         return Boolean.valueOf(BottomSheetScaffoldKt$StandardBottomSheet$3$1$1.invoke$lambda$7$lambda$6$lambda$5$lambda$3(CoroutineScope.this, sheetState));
                     }
                 });
             }
             if (!sheetState.getSkipHiddenState$material3()) {
-                SemanticsPropertiesKt.dismiss(semanticsPropertyReceiver, str3, new Function0() { // from class: androidx.compose.material3.BottomSheetScaffoldKt$StandardBottomSheet$3$1$1$$ExternalSyntheticLambda2
-                    @Override // kotlin.jvm.functions.Function0
+                SemanticsPropertiesKt.dismiss(semanticsPropertyReceiver, str3, new Function0() {
+                    @Override
                     public final Object invoke() {
                         return Boolean.valueOf(BottomSheetScaffoldKt$StandardBottomSheet$3$1$1.invoke$lambda$7$lambda$6$lambda$5$lambda$4(CoroutineScope.this, sheetState));
                     }
@@ -210,20 +201,17 @@ public final class BottomSheetScaffoldKt$StandardBottomSheet$3$1$1 implements Fu
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean invoke$lambda$7$lambda$6$lambda$5$lambda$2(CoroutineScope coroutineScope, SheetState sheetState) {
+    static final boolean invoke$lambda$7$lambda$6$lambda$5$lambda$2(CoroutineScope coroutineScope, SheetState sheetState) {
         BuildersKt__Builders_commonKt.launch$default(coroutineScope, null, null, new BottomSheetScaffoldKt$StandardBottomSheet$3$1$1$2$1$1$1$1(sheetState, null), 3, null);
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean invoke$lambda$7$lambda$6$lambda$5$lambda$3(CoroutineScope coroutineScope, SheetState sheetState) {
+    static final boolean invoke$lambda$7$lambda$6$lambda$5$lambda$3(CoroutineScope coroutineScope, SheetState sheetState) {
         BuildersKt__Builders_commonKt.launch$default(coroutineScope, null, null, new BottomSheetScaffoldKt$StandardBottomSheet$3$1$1$2$1$1$2$1(sheetState, null), 3, null);
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean invoke$lambda$7$lambda$6$lambda$5$lambda$4(CoroutineScope coroutineScope, SheetState sheetState) {
+    static final boolean invoke$lambda$7$lambda$6$lambda$5$lambda$4(CoroutineScope coroutineScope, SheetState sheetState) {
         BuildersKt__Builders_commonKt.launch$default(coroutineScope, null, null, new BottomSheetScaffoldKt$StandardBottomSheet$3$1$1$2$1$1$3$1(sheetState, null), 3, null);
         return true;
     }

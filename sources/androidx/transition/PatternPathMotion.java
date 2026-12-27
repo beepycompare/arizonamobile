@@ -9,7 +9,6 @@ import android.util.AttributeSet;
 import androidx.core.content.res.TypedArrayUtils;
 import androidx.core.graphics.PathParser;
 import org.xmlpull.v1.XmlPullParser;
-/* loaded from: classes3.dex */
 public class PatternPathMotion extends PathMotion {
     private Path mOriginalPatternPath;
     private final Path mPatternPath;
@@ -70,7 +69,7 @@ public class PatternPathMotion extends PathMotion {
         this.mOriginalPatternPath = path;
     }
 
-    @Override // androidx.transition.PathMotion
+    @Override
     public Path getPath(float f, float f2, float f3, float f4) {
         float f5 = f3 - f;
         float f6 = f4 - f2;

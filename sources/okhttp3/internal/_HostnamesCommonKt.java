@@ -10,9 +10,7 @@ import kotlin.text.StringsKt;
 import okhttp3.internal.idn.IdnaMappingTableInstanceKt;
 import okhttp3.internal.idn.Punycode;
 import okio.Buffer;
-/* compiled from: -HostnamesCommon.kt */
 @Metadata(d1 = {"\u0000$\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0010\u0012\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\f\u001a\n\u0010\u0002\u001a\u00020\u0003*\u00020\u0004\u001a\f\u0010\u0005\u001a\u00020\u0003*\u00020\u0004H\u0000\u001a\f\u0010\u0006\u001a\u00020\u0003*\u00020\u0004H\u0000\u001a\"\u0010\u0007\u001a\u0004\u0018\u00010\b2\u0006\u0010\t\u001a\u00020\u00042\u0006\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\u000bH\u0000\u001a0\u0010\r\u001a\u00020\u00032\u0006\u0010\t\u001a\u00020\u00042\u0006\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\u000b2\u0006\u0010\u000e\u001a\u00020\b2\u0006\u0010\u000f\u001a\u00020\u000bH\u0000\u001a\u0010\u0010\u0010\u001a\u00020\u00042\u0006\u0010\u000e\u001a\u00020\bH\u0000\u001a\u0010\u0010\u0011\u001a\u00020\b2\u0006\u0010\u000e\u001a\u00020\bH\u0000\u001a\u0010\u0010\u0012\u001a\u00020\u00032\u0006\u0010\u000e\u001a\u00020\bH\u0002\u001a\u0010\u0010\u0013\u001a\u00020\u00042\u0006\u0010\u000e\u001a\u00020\bH\u0000\u001a\u000e\u0010\u0014\u001a\u0004\u0018\u00010\u0004*\u00020\u0004H\u0000\u001a\u0012\u0010\u0015\u001a\u0004\u0018\u00010\u00042\u0006\u0010\u0016\u001a\u00020\u0004H\u0000\"\u000e\u0010\u0000\u001a\u00020\u0001X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0017"}, d2 = {"VERIFY_AS_IP_ADDRESS", "Lkotlin/text/Regex;", "canParseAsIpAddress", "", "", "containsInvalidLabelLengths", "containsInvalidHostnameAsciiCodes", "decodeIpv6", "", "input", "pos", "", "limit", "decodeIpv4Suffix", "address", "addressOffset", "inet6AddressToAscii", "canonicalizeInetAddress", "isMappedIpv4Address", "inet4AddressToAscii", "toCanonicalHost", "idnToAscii", "host", "okhttp"}, k = 2, mv = {2, 2, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class _HostnamesCommonKt {
     private static final Regex VERIFY_AS_IP_ADDRESS = new Regex("([0-9a-fA-F]*:[0-9a-fA-F:.]*)|([\\d.]+)");
 
@@ -54,98 +52,127 @@ public final class _HostnamesCommonKt {
         return false;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:41:0x0095, code lost:
-        if (r11 == 16) goto L35;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:42:0x0097, code lost:
-        if (r12 != (-1)) goto L34;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:43:0x0099, code lost:
-        return null;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:44:0x009a, code lost:
-        kotlin.collections.ArraysKt.copyInto(r8, r8, 16 - (r11 - r12), r12, r11);
-        kotlin.collections.ArraysKt.fill(r8, (byte) 0, r12, (16 - r11) + r12);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:45:0x00a6, code lost:
-        return r8;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:31:0x006b  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final byte[] decodeIpv6(String str, int i, int i2) {
-        int i3;
-        String input = str;
-        Intrinsics.checkNotNullParameter(input, "input");
-        byte[] bArr = new byte[16];
-        int i4 = i;
-        int i5 = 0;
-        int i6 = -1;
-        int i7 = -1;
-        while (true) {
-            if (i4 < i2) {
-                if (i5 != 16) {
-                    int i8 = i4 + 2;
-                    if (i8 <= i2 && StringsKt.startsWith$default(input, "::", i4, false, 4, (Object) null)) {
-                        if (i6 == -1) {
-                            i5 += 2;
-                            if (i8 != i2) {
-                                input = str;
-                                i6 = i5;
-                                i7 = i8;
-                                int i9 = 0;
-                                i4 = i7;
-                                while (i4 < i2) {
-                                }
-                                i3 = i4 - i7;
-                                if (i3 == 0) {
-                                    break;
-                                }
-                                break;
-                            }
-                            i6 = i5;
-                            break;
-                        }
-                        return null;
-                    }
-                    if (i5 != 0) {
-                        if (StringsKt.startsWith$default(str, StringUtils.PROCESS_POSTFIX_DELIMITER, i4, false, 4, (Object) null)) {
-                            i4++;
-                        } else if (!StringsKt.startsWith$default(str, ".", i4, false, 4, (Object) null) || !decodeIpv4Suffix(str, i7, i2, bArr, i5 - 2)) {
-                            return null;
-                        } else {
-                            i5 += 2;
-                        }
-                    }
-                    input = str;
-                    i7 = i4;
-                    int i92 = 0;
-                    i4 = i7;
-                    while (i4 < i2) {
-                        int parseHexDigit = _UtilCommonKt.parseHexDigit(input.charAt(i4));
-                        if (parseHexDigit == -1) {
-                            break;
-                        }
-                        i92 = (i92 << 4) + parseHexDigit;
-                        i4++;
-                    }
-                    i3 = i4 - i7;
-                    if (i3 == 0 || i3 > 4) {
-                        break;
-                    }
-                    int i10 = i5 + 1;
-                    bArr[i5] = (byte) ((i92 >>> 8) & 255);
-                    i5 += 2;
-                    bArr[i10] = (byte) (i92 & 255);
-                } else {
-                    return null;
-                }
-            } else {
-                break;
-            }
-        }
-        return null;
+    public static final byte[] decodeIpv6(java.lang.String r16, int r17, int r18) {
+        /*
+            r0 = r16
+            r6 = r18
+            java.lang.String r1 = "input"
+            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r0, r1)
+            r7 = 16
+            byte[] r8 = new byte[r7]
+            r9 = 0
+            r10 = -1
+            r2 = r17
+            r11 = r9
+            r12 = r10
+            r13 = r12
+        L14:
+            r14 = 0
+            if (r2 >= r6) goto L95
+            if (r11 != r7) goto L1a
+            return r14
+        L1a:
+            int r15 = r2 + 2
+            if (r15 > r6) goto L38
+            r4 = 4
+            r5 = 0
+            java.lang.String r1 = "::"
+            r3 = 0
+            boolean r1 = kotlin.text.StringsKt.startsWith$default(r0, r1, r2, r3, r4, r5)
+            if (r1 == 0) goto L38
+            if (r12 == r10) goto L2c
+            return r14
+        L2c:
+            int r11 = r11 + 2
+            if (r15 != r6) goto L33
+            r12 = r11
+            goto L95
+        L33:
+            r0 = r16
+            r12 = r11
+            r13 = r15
+            goto L67
+        L38:
+            if (r11 == 0) goto L64
+            r4 = 4
+            r5 = 0
+            java.lang.String r1 = ":"
+            r3 = 0
+            r0 = r16
+            boolean r1 = kotlin.text.StringsKt.startsWith$default(r0, r1, r2, r3, r4, r5)
+            if (r1 == 0) goto L4a
+            int r2 = r2 + 1
+            goto L64
+        L4a:
+            r4 = 4
+            r5 = 0
+            java.lang.String r1 = "."
+            r3 = 0
+            r0 = r16
+            boolean r1 = kotlin.text.StringsKt.startsWith$default(r0, r1, r2, r3, r4, r5)
+            if (r1 == 0) goto L63
+            int r1 = r11 + (-2)
+            boolean r0 = decodeIpv4Suffix(r0, r13, r6, r8, r1)
+            if (r0 != 0) goto L60
+            return r14
+        L60:
+            int r11 = r11 + 2
+            goto L95
+        L63:
+            return r14
+        L64:
+            r0 = r16
+            r13 = r2
+        L67:
+            r1 = r9
+            r2 = r13
+        L69:
+            if (r2 >= r6) goto L7b
+            char r3 = r0.charAt(r2)
+            int r3 = okhttp3.internal._UtilCommonKt.parseHexDigit(r3)
+            if (r3 == r10) goto L7b
+            int r1 = r1 << 4
+            int r1 = r1 + r3
+            int r2 = r2 + 1
+            goto L69
+        L7b:
+            int r3 = r2 - r13
+            if (r3 == 0) goto L94
+            r4 = 4
+            if (r3 <= r4) goto L83
+            goto L94
+        L83:
+            int r3 = r11 + 1
+            int r4 = r1 >>> 8
+            r4 = r4 & 255(0xff, float:3.57E-43)
+            byte r4 = (byte) r4
+            r8[r11] = r4
+            int r11 = r11 + 2
+            r1 = r1 & 255(0xff, float:3.57E-43)
+            byte r1 = (byte) r1
+            r8[r3] = r1
+            goto L14
+        L94:
+            return r14
+        L95:
+            if (r11 == r7) goto La6
+            if (r12 != r10) goto L9a
+            return r14
+        L9a:
+            int r0 = r11 - r12
+            int r0 = 16 - r0
+            kotlin.collections.ArraysKt.copyInto(r8, r8, r0, r12, r11)
+            int r7 = r7 - r11
+            int r7 = r7 + r12
+            kotlin.collections.ArraysKt.fill(r8, r9, r12, r7)
+        La6:
+            return r8
+        */
+        throw new UnsupportedOperationException("Method not decompiled: okhttp3.internal._HostnamesCommonKt.decodeIpv6(java.lang.String, int, int):byte[]");
     }
 
     public static final boolean decodeIpv4Suffix(String input, int i, int i2, byte[] address, int i3) {

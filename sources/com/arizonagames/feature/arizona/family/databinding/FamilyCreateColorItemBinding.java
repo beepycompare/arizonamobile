@@ -8,7 +8,6 @@ import androidx.cardview.widget.CardView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.arizonagames.feature.arizona.family.R;
-/* loaded from: classes3.dex */
 public final class FamilyCreateColorItemBinding implements ViewBinding {
     public final CardView colorItem;
     public final ImageView doneArrow;
@@ -20,7 +19,7 @@ public final class FamilyCreateColorItemBinding implements ViewBinding {
         this.doneArrow = imageView;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public CardView getRoot() {
         return this.rootView;
     }

@@ -5,12 +5,11 @@ import com.google.common.collect.ImmutableMap;
 import java.util.concurrent.ConcurrentMap;
 import java.util.concurrent.ExecutionException;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public interface LoadingCache<K, V> extends Cache<K, V>, Function<K, V> {
     @Deprecated
     V apply(K key);
 
-    @Override // com.google.common.cache.Cache
+    @Override
     ConcurrentMap<K, V> asMap();
 
     V get(K key) throws ExecutionException;

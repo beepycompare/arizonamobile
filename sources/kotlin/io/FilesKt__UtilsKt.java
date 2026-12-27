@@ -18,12 +18,9 @@ import kotlin.collections.CollectionsKt;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.StringsKt;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: Utils.kt */
 @Metadata(d1 = {"\u0000P\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0015\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\b\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\b\u0004\u001aR\u0010\u0000\u001a\u00020\u00012\b\b\u0002\u0010\u0002\u001a\u00020\u00032\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u00032\n\b\u0002\u0010\u0005\u001a\u0004\u0018\u00010\u0001H\u0087\u0080\u0004b\u0016\b\u0006\u0012\b\b\u0007\u0012\u0004\b\b(\b\u0012\b\b\t\u0012\u0004\b\b(\nb\f\b\u000b\u0012\b\b\f\u0012\u0004\b\b(\r\u001aR\u0010\u000e\u001a\u00020\u00012\b\b\u0002\u0010\u0002\u001a\u00020\u00032\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u00032\n\b\u0002\u0010\u0005\u001a\u0004\u0018\u00010\u0001H\u0087\u0080\u0004b\u0016\b\u0006\u0012\b\b\u0007\u0012\u0004\b\b(\b\u0012\b\b\t\u0012\u0004\b\b(\nb\f\b\u000b\u0012\b\b\f\u0012\u0004\b\b(\u000f\u001a\u0016\u0010\u0017\u001a\u00020\u0003*\u00020\u00012\u0006\u0010\u0018\u001a\u00020\u0001H\u0086\u0080\u0004\u001a\u0016\u0010\u0019\u001a\u00020\u0001*\u00020\u00012\u0006\u0010\u0018\u001a\u00020\u0001H\u0086\u0080\u0004\u001a\u0016\u0010\u001a\u001a\u00020\u0001*\u00020\u00012\u0006\u0010\u0018\u001a\u00020\u0001H\u0086\u0080\u0004\u001a\u0018\u0010\u001b\u001a\u0004\u0018\u00010\u0001*\u00020\u00012\u0006\u0010\u0018\u001a\u00020\u0001H\u0086\u0080\u0004\u001a\u001d\u0010\u001c\u001a\u0004\u0018\u00010\u0003*\u00020\u00012\u0006\u0010\u0018\u001a\u00020\u0001H\u0082\u0080\u0004¢\u0006\u0002\b\u001d\u001a.\u0010\u001e\u001a\u00020\u0001*\u00020\u00012\u0006\u0010\u001f\u001a\u00020\u00012\b\b\u0002\u0010 \u001a\u00020!2\b\b\u0002\u0010\"\u001a\u00020#H\u0087\u0080\bb\u0002\b$\u001a@\u0010%\u001a\u00020!*\u00020\u00012\u0006\u0010\u001f\u001a\u00020\u00012\b\b\u0002\u0010 \u001a\u00020!2\u001a\b\u0002\u0010&\u001a\u0014\u0012\u0004\u0012\u00020\u0001\u0012\u0004\u0012\u00020(\u0012\u0004\u0012\u00020)0'H\u0087\u0080\bb\u0002\b$\u001a\u0012\u0010*\u001a\u00020!*\u00020\u0001H\u0087\u0080\bb\u0002\b$\u001a\u0016\u0010+\u001a\u00020!*\u00020\u00012\u0006\u0010,\u001a\u00020\u0001H\u0086\u0080\u0004\u001a\u0016\u0010+\u001a\u00020!*\u00020\u00012\u0006\u0010,\u001a\u00020\u0003H\u0086\u0080\u0004\u001a\u0016\u0010-\u001a\u00020!*\u00020\u00012\u0006\u0010,\u001a\u00020\u0001H\u0086\u0080\u0004\u001a\u0016\u0010-\u001a\u00020!*\u00020\u00012\u0006\u0010,\u001a\u00020\u0003H\u0086\u0080\u0004\u001a\u000e\u0010.\u001a\u00020\u0001*\u00020\u0001H\u0086\u0080\u0004\u001a\u0013\u0010.\u001a\u00020/*\u00020/H\u0082\u0080\u0004¢\u0006\u0002\b0\u001a\u001f\u0010.\u001a\b\u0012\u0004\u0012\u00020\u000101*\b\u0012\u0004\u0012\u00020\u000101H\u0082\u0080\u0004¢\u0006\u0002\b0\u001a\u0016\u00102\u001a\u00020\u0001*\u00020\u00012\u0006\u00103\u001a\u00020\u0001H\u0086\u0080\u0004\u001a\u0016\u00102\u001a\u00020\u0001*\u00020\u00012\u0006\u00103\u001a\u00020\u0003H\u0086\u0080\u0004\u001a\u0016\u00104\u001a\u00020\u0001*\u00020\u00012\u0006\u00103\u001a\u00020\u0001H\u0086\u0080\u0004\u001a\u0016\u00104\u001a\u00020\u0001*\u00020\u00012\u0006\u00103\u001a\u00020\u0003H\u0086\u0080\u0004\"\u0019\u0010\u0010\u001a\u00020\u0003*\u00020\u00018FX\u0086\u0084\b¢\u0006\u0006\u001a\u0004\b\u0011\u0010\u0012\"\u0019\u0010\u0013\u001a\u00020\u0003*\u00020\u00018FX\u0086\u0084\b¢\u0006\u0006\u001a\u0004\b\u0014\u0010\u0012\"\u0019\u0010\u0015\u001a\u00020\u0003*\u00020\u00018FX\u0086\u0084\b¢\u0006\u0006\u001a\u0004\b\u0016\u0010\u0012¨\u00065"}, d2 = {"createTempDir", "Ljava/io/File;", "prefix", "", "suffix", "directory", "Lkotlin/DeprecatedSinceKotlin;", "warningSince", "1.4", "errorSince", "2.3", "Lkotlin/Deprecated;", "message", "Avoid creating temporary directories in the default temp location with this function due to too wide permissions on the newly created directory. Use kotlin.io.path.createTempDirectory instead.", "createTempFile", "Avoid creating temporary files in the default temp location with this function due to too wide permissions on the newly created file. Use kotlin.io.path.createTempFile instead or resort to java.io.File.createTempFile.", "extension", "getExtension", "(Ljava/io/File;)Ljava/lang/String;", "invariantSeparatorsPath", "getInvariantSeparatorsPath", "nameWithoutExtension", "getNameWithoutExtension", "toRelativeString", TtmlNode.RUBY_BASE, "relativeTo", "relativeToOrSelf", "relativeToOrNull", "toRelativeStringOrNull", "toRelativeStringOrNull$FilesKt__UtilsKt", "copyTo", TypedValues.AttributesType.S_TARGET, "overwrite", "", "bufferSize", "", "Lkotlin/IgnorableReturnValue;", "copyRecursively", "onError", "Lkotlin/Function2;", "Ljava/io/IOException;", "Lkotlin/io/OnErrorAction;", "deleteRecursively", "startsWith", "other", "endsWith", "normalize", "Lkotlin/io/FilePathComponents;", "normalize$FilesKt__UtilsKt", "", "resolve", "relative", "resolveSibling", "kotlin-stdlib"}, k = 5, mv = {2, 4, 0}, xi = 49, xs = "kotlin/io/FilesKt")
-/* loaded from: classes5.dex */
-public class FilesKt__UtilsKt extends FilesKt__FileTreeWalkKt {
-    public static /* synthetic */ File createTempDir$default(String str, String str2, File file, int i, Object obj) {
+class FilesKt__UtilsKt extends FilesKt__FileTreeWalkKt {
+    public static File createTempDir$default(String str, String str2, File file, int i, Object obj) {
         if ((i & 1) != 0) {
             str = "tmp";
         }
@@ -49,7 +46,7 @@ public class FilesKt__UtilsKt extends FilesKt__FileTreeWalkKt {
         throw new IOException("Unable to create temporary directory " + createTempFile + '.');
     }
 
-    public static /* synthetic */ File createTempFile$default(String str, String str2, File file, int i, Object obj) {
+    public static File createTempFile$default(String str, String str2, File file, int i, Object obj) {
         if ((i & 1) != 0) {
             str = "tmp";
         }
@@ -168,7 +165,7 @@ public class FilesKt__UtilsKt extends FilesKt__FileTreeWalkKt {
         return null;
     }
 
-    public static /* synthetic */ File copyTo$default(File file, File file2, boolean z, int i, int i2, Object obj) {
+    public static File copyTo$default(File file, File file2, boolean z, int i, int i2, Object obj) {
         if ((i2 & 2) != 0) {
             z = false;
         }
@@ -217,13 +214,13 @@ public class FilesKt__UtilsKt extends FilesKt__FileTreeWalkKt {
         }
     }
 
-    public static /* synthetic */ boolean copyRecursively$default(File file, File file2, boolean z, Function2 function2, int i, Object obj) {
+    public static boolean copyRecursively$default(File file, File file2, boolean z, Function2 function2, int i, Object obj) {
         if ((i & 2) != 0) {
             z = false;
         }
         if ((i & 4) != 0) {
-            function2 = new Function2() { // from class: kotlin.io.FilesKt__UtilsKt$$ExternalSyntheticLambda1
-                @Override // kotlin.jvm.functions.Function2
+            function2 = new Function2() {
+                @Override
                 public final Object invoke(Object obj2, Object obj3) {
                     OnErrorAction copyRecursively$lambda$0$FilesKt__UtilsKt;
                     copyRecursively$lambda$0$FilesKt__UtilsKt = FilesKt__UtilsKt.copyRecursively$lambda$0$FilesKt__UtilsKt((File) obj2, (IOException) obj3);
@@ -234,7 +231,6 @@ public class FilesKt__UtilsKt extends FilesKt__FileTreeWalkKt {
         return FilesKt.copyRecursively(file, file2, z, function2);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final OnErrorAction copyRecursively$lambda$0$FilesKt__UtilsKt(File file, IOException exception) {
         Intrinsics.checkNotNullParameter(file, "<unused var>");
         Intrinsics.checkNotNullParameter(exception, "exception");
@@ -250,8 +246,8 @@ public class FilesKt__UtilsKt extends FilesKt__FileTreeWalkKt {
             return onError.invoke(file, new NoSuchFileException(file, null, "The source file doesn't exist.", 2, null)) != OnErrorAction.TERMINATE;
         }
         try {
-            Iterator<File> it = FilesKt.walkTopDown(file).onFail(new Function2() { // from class: kotlin.io.FilesKt__UtilsKt$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function2
+            Iterator<File> it = FilesKt.walkTopDown(file).onFail(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     Unit copyRecursively$lambda$1$FilesKt__UtilsKt;
                     copyRecursively$lambda$1$FilesKt__UtilsKt = FilesKt__UtilsKt.copyRecursively$lambda$1$FilesKt__UtilsKt(Function2.this, (File) obj, (IOException) obj2);
@@ -295,7 +291,6 @@ public class FilesKt__UtilsKt extends FilesKt__FileTreeWalkKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit copyRecursively$lambda$1$FilesKt__UtilsKt(Function2 function2, File f, IOException e) {
         Intrinsics.checkNotNullParameter(f, "f");
         Intrinsics.checkNotNullParameter(e, "e");

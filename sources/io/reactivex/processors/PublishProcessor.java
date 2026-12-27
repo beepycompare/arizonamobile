@@ -11,7 +11,6 @@ import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class PublishProcessor<T> extends FlowableProcessor<T> {
     Throwable error;
     final AtomicReference<PublishSubscription<T>[]> subscribers = new AtomicReference<>(EMPTY);
@@ -26,7 +25,7 @@ public final class PublishProcessor<T> extends FlowableProcessor<T> {
     PublishProcessor() {
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super T> subscriber) {
         PublishSubscription<T> publishSubscription = new PublishSubscription<>(subscriber, this);
         subscriber.onSubscribe(publishSubscription);
@@ -95,7 +94,7 @@ public final class PublishProcessor<T> extends FlowableProcessor<T> {
         } while (!MutatorMutex$$ExternalSyntheticBackportWithForwarding0.m(this.subscribers, publishSubscriptionArr, publishSubscriptionArr2));
     }
 
-    @Override // org.reactivestreams.Subscriber
+    @Override
     public void onSubscribe(Subscription subscription) {
         if (this.subscribers.get() == TERMINATED) {
             subscription.cancel();
@@ -104,7 +103,7 @@ public final class PublishProcessor<T> extends FlowableProcessor<T> {
         }
     }
 
-    @Override // org.reactivestreams.Subscriber
+    @Override
     public void onNext(T t) {
         ObjectHelper.requireNonNull(t, "onNext called with null. Null values are generally not allowed in 2.x operators and sources.");
         for (PublishSubscription<T> publishSubscription : this.subscribers.get()) {
@@ -112,7 +111,7 @@ public final class PublishProcessor<T> extends FlowableProcessor<T> {
         }
     }
 
-    @Override // org.reactivestreams.Subscriber
+    @Override
     public void onError(Throwable th) {
         ObjectHelper.requireNonNull(th, "onError called with null. Null values are generally not allowed in 2.x operators and sources.");
         PublishSubscription<T>[] publishSubscriptionArr = this.subscribers.get();
@@ -128,7 +127,7 @@ public final class PublishProcessor<T> extends FlowableProcessor<T> {
         }
     }
 
-    @Override // org.reactivestreams.Subscriber
+    @Override
     public void onComplete() {
         PublishSubscription<T>[] publishSubscriptionArr = this.subscribers.get();
         PublishSubscription<T>[] publishSubscriptionArr2 = TERMINATED;
@@ -158,12 +157,12 @@ public final class PublishProcessor<T> extends FlowableProcessor<T> {
         return true;
     }
 
-    @Override // io.reactivex.processors.FlowableProcessor
+    @Override
     public boolean hasSubscribers() {
         return this.subscribers.get().length != 0;
     }
 
-    @Override // io.reactivex.processors.FlowableProcessor
+    @Override
     public Throwable getThrowable() {
         if (this.subscribers.get() == TERMINATED) {
             return this.error;
@@ -171,19 +170,17 @@ public final class PublishProcessor<T> extends FlowableProcessor<T> {
         return null;
     }
 
-    @Override // io.reactivex.processors.FlowableProcessor
+    @Override
     public boolean hasThrowable() {
         return this.subscribers.get() == TERMINATED && this.error != null;
     }
 
-    @Override // io.reactivex.processors.FlowableProcessor
+    @Override
     public boolean hasComplete() {
         return this.subscribers.get() == TERMINATED && this.error == null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class PublishSubscription<T> extends AtomicLong implements Subscription {
+    static final class PublishSubscription<T> extends AtomicLong implements Subscription {
         private static final long serialVersionUID = 3562861878281475070L;
         final Subscriber<? super T> downstream;
         final PublishProcessor<T> parent;
@@ -221,14 +218,14 @@ public final class PublishProcessor<T> extends FlowableProcessor<T> {
             }
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             if (SubscriptionHelper.validate(j)) {
                 BackpressureHelper.addCancel(this, j);
             }
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             if (getAndSet(Long.MIN_VALUE) != Long.MIN_VALUE) {
                 this.parent.remove(this);

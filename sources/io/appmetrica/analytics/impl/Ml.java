@@ -1,17 +1,14 @@
 package io.appmetrica.analytics.impl;
-/* loaded from: classes5.dex */
 public final class Ml implements Vo {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final B0 f674a;
+    public final B0 f673a;
 
     public Ml(B0 b0) {
-        this.f674a = b0;
+        this.f673a = b0;
     }
 
-    @Override // io.appmetrica.analytics.impl.Vo
+    @Override
     public final To a(Void r3) {
-        this.f674a.getClass();
+        this.f673a.getClass();
         if (B0.a()) {
             return new To(this, true, "");
         }

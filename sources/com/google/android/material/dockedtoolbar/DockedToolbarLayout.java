@@ -16,7 +16,6 @@ import com.google.android.material.internal.ViewUtils;
 import com.google.android.material.shape.MaterialShapeDrawable;
 import com.google.android.material.shape.ShapeAppearanceModel;
 import com.google.android.material.theme.overlay.MaterialThemeOverlay;
-/* loaded from: classes4.dex */
 public class DockedToolbarLayout extends FrameLayout {
     private static final int DEF_STYLE_RES = R.style.Widget_Material3_DockedToolbar;
     private static final String TAG = "DockedToolbarLayout";
@@ -51,8 +50,8 @@ public class DockedToolbarLayout extends FrameLayout {
         if (obtainTintedStyledAttributes.hasValue(R.styleable.DockedToolbar_paddingBottomSystemWindowInsets)) {
             this.paddingBottomSystemWindowInsets = Boolean.valueOf(obtainTintedStyledAttributes.getBoolean(R.styleable.DockedToolbar_paddingBottomSystemWindowInsets, true));
         }
-        ViewUtils.doOnApplyWindowInsets(this, new ViewUtils.OnApplyWindowInsetsListener() { // from class: com.google.android.material.dockedtoolbar.DockedToolbarLayout.1
-            @Override // com.google.android.material.internal.ViewUtils.OnApplyWindowInsetsListener
+        ViewUtils.doOnApplyWindowInsets(this, new ViewUtils.OnApplyWindowInsetsListener() {
+            @Override
             public WindowInsetsCompat onApplyWindowInsets(View view, WindowInsetsCompat windowInsetsCompat, ViewUtils.RelativePadding relativePadding) {
                 if (DockedToolbarLayout.this.paddingTopSystemWindowInsets == null || DockedToolbarLayout.this.paddingBottomSystemWindowInsets == null || DockedToolbarLayout.this.paddingTopSystemWindowInsets.booleanValue() || DockedToolbarLayout.this.paddingBottomSystemWindowInsets.booleanValue()) {
                     Insets insets = windowInsetsCompat.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout() | WindowInsetsCompat.Type.ime());
@@ -85,12 +84,11 @@ public class DockedToolbarLayout extends FrameLayout {
         obtainTintedStyledAttributes.recycle();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public boolean hasGravity(ViewGroup.LayoutParams layoutParams, int i) {
         return layoutParams instanceof CoordinatorLayout.LayoutParams ? (((CoordinatorLayout.LayoutParams) layoutParams).gravity & i) == i : (layoutParams instanceof FrameLayout.LayoutParams) && (((FrameLayout.LayoutParams) layoutParams).gravity & i) == i;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
+    @Override
     protected void onMeasure(int i, int i2) {
         super.onMeasure(i, i2);
         if (View.MeasureSpec.getMode(i2) != 1073741824) {

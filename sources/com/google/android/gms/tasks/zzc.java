@@ -1,20 +1,17 @@
 package com.google.android.gms.tasks;
 
 import java.util.Objects;
-/* compiled from: com.google.android.gms:play-services-tasks@@18.4.0 */
-/* loaded from: classes4.dex */
 final class zzc implements Runnable {
-    final /* synthetic */ Task zza;
-    final /* synthetic */ zzd zzb;
+    final Task zza;
+    final zzd zzb;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzc(zzd zzdVar, Task task) {
+    zzc(zzd zzdVar, Task task) {
         this.zza = task;
         Objects.requireNonNull(zzdVar);
         this.zzb = zzdVar;
     }
 
-    @Override // java.lang.Runnable
+    @Override
     public final void run() {
         Task task = this.zza;
         boolean isCanceled = task.isCanceled();

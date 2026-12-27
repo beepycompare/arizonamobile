@@ -9,9 +9,7 @@ import kotlin.Unit;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: PullToRefresh.kt */
 @Metadata(d1 = {"\u0000B\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u000f\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\b\u0001\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001B5\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\f\u0010\u0005\u001a\b\u0012\u0004\u0012\u00020\u00070\u0006\u0012\u0006\u0010\b\u001a\u00020\u0004\u0012\u0006\u0010\t\u001a\u00020\n\u0012\u0006\u0010\u000b\u001a\u00020\f¢\u0006\u0004\b\r\u0010\u000eJ\b\u0010\u0018\u001a\u00020\u0002H\u0016J\u0010\u0010\u0019\u001a\u00020\u00072\u0006\u0010\u001a\u001a\u00020\u0002H\u0016J\f\u0010\u001b\u001a\u00020\u0007*\u00020\u001cH\u0016J\u0013\u0010\u001d\u001a\u00020\u00042\b\u0010\u001e\u001a\u0004\u0018\u00010\u001fH\u0096\u0002J\b\u0010 \u001a\u00020!H\u0016R\u0011\u0010\u0003\u001a\u00020\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0003\u0010\u000fR\u0017\u0010\u0005\u001a\b\u0012\u0004\u0012\u00020\u00070\u0006¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u0011R\u0011\u0010\b\u001a\u00020\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0012\u0010\u000fR\u0011\u0010\t\u001a\u00020\n¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0014R\u0013\u0010\u000b\u001a\u00020\f¢\u0006\n\n\u0002\u0010\u0017\u001a\u0004\b\u0015\u0010\u0016¨\u0006\""}, d2 = {"Landroidx/compose/material3/pulltorefresh/PullToRefreshElement;", "Landroidx/compose/ui/node/ModifierNodeElement;", "Landroidx/compose/material3/pulltorefresh/PullToRefreshModifierNode;", "isRefreshing", "", "onRefresh", "Lkotlin/Function0;", "", "enabled", RemoteConfigConstants.ResponseFieldKey.STATE, "Landroidx/compose/material3/pulltorefresh/PullToRefreshState;", "threshold", "Landroidx/compose/ui/unit/Dp;", "<init>", "(ZLkotlin/jvm/functions/Function0;ZLandroidx/compose/material3/pulltorefresh/PullToRefreshState;FLkotlin/jvm/internal/DefaultConstructorMarker;)V", "()Z", "getOnRefresh", "()Lkotlin/jvm/functions/Function0;", "getEnabled", "getState", "()Landroidx/compose/material3/pulltorefresh/PullToRefreshState;", "getThreshold-D9Ej5fM", "()F", "F", "create", "update", "node", "inspectableProperties", "Landroidx/compose/ui/platform/InspectorInfo;", "equals", "other", "", "hashCode", "", "material3"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class PullToRefreshElement extends ModifierNodeElement<PullToRefreshModifierNode> {
     public static final int $stable = 0;
     private final boolean enabled;
@@ -20,7 +18,7 @@ public final class PullToRefreshElement extends ModifierNodeElement<PullToRefres
     private final PullToRefreshState state;
     private final float threshold;
 
-    public /* synthetic */ PullToRefreshElement(boolean z, Function0 function0, boolean z2, PullToRefreshState pullToRefreshState, float f, DefaultConstructorMarker defaultConstructorMarker) {
+    public PullToRefreshElement(boolean z, Function0 function0, boolean z2, PullToRefreshState pullToRefreshState, float f, DefaultConstructorMarker defaultConstructorMarker) {
         this(z, function0, z2, pullToRefreshState, f);
     }
 
@@ -40,7 +38,6 @@ public final class PullToRefreshElement extends ModifierNodeElement<PullToRefres
         return this.state;
     }
 
-    /* renamed from: getThreshold-D9Ej5fM  reason: not valid java name */
     public final float m3547getThresholdD9Ej5fM() {
         return this.threshold;
     }
@@ -53,13 +50,12 @@ public final class PullToRefreshElement extends ModifierNodeElement<PullToRefres
         this.threshold = f;
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // androidx.compose.ui.node.ModifierNodeElement
+    @Override
     public PullToRefreshModifierNode create() {
         return new PullToRefreshModifierNode(this.isRefreshing, this.onRefresh, this.enabled, this.state, this.threshold, null);
     }
 
-    @Override // androidx.compose.ui.node.ModifierNodeElement
+    @Override
     public void update(PullToRefreshModifierNode pullToRefreshModifierNode) {
         pullToRefreshModifierNode.setOnRefresh(this.onRefresh);
         pullToRefreshModifierNode.setEnabled(this.enabled);
@@ -73,7 +69,7 @@ public final class PullToRefreshElement extends ModifierNodeElement<PullToRefres
         }
     }
 
-    @Override // androidx.compose.ui.node.ModifierNodeElement
+    @Override
     public void inspectableProperties(InspectorInfo inspectorInfo) {
         inspectorInfo.setName("PullToRefreshModifierNode");
         inspectorInfo.getProperties().set("isRefreshing", Boolean.valueOf(this.isRefreshing));
@@ -83,7 +79,7 @@ public final class PullToRefreshElement extends ModifierNodeElement<PullToRefres
         inspectorInfo.getProperties().set("threshold", Dp.m8158boximpl(this.threshold));
     }
 
-    @Override // androidx.compose.ui.node.ModifierNodeElement
+    @Override
     public boolean equals(Object obj) {
         if (this == obj) {
             return true;
@@ -95,7 +91,7 @@ public final class PullToRefreshElement extends ModifierNodeElement<PullToRefres
         return false;
     }
 
-    @Override // androidx.compose.ui.node.ModifierNodeElement
+    @Override
     public int hashCode() {
         return (((((((Boolean.hashCode(this.isRefreshing) * 31) + Boolean.hashCode(this.enabled)) * 31) + this.onRefresh.hashCode()) * 31) + this.state.hashCode()) * 31) + Dp.m8166hashCodeimpl(this.threshold);
     }

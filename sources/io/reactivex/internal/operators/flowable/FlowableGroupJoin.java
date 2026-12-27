@@ -24,16 +24,13 @@ import java.util.concurrent.atomic.AtomicReference;
 import org.reactivestreams.Publisher;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableGroupJoin<TLeft, TRight, TLeftEnd, TRightEnd, R> extends AbstractFlowableWithUpstream<TLeft, R> {
     final Function<? super TLeft, ? extends Publisher<TLeftEnd>> leftEnd;
     final Publisher<? extends TRight> other;
     final BiFunction<? super TLeft, ? super Flowable<TRight>, ? extends R> resultSelector;
     final Function<? super TRight, ? extends Publisher<TRightEnd>> rightEnd;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public interface JoinSupport {
+    interface JoinSupport {
         void innerClose(boolean z, LeftRightEndSubscriber leftRightEndSubscriber);
 
         void innerCloseError(Throwable th);
@@ -53,7 +50,7 @@ public final class FlowableGroupJoin<TLeft, TRight, TLeftEnd, TRightEnd, R> exte
         this.resultSelector = biFunction;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super R> subscriber) {
         GroupJoinSubscription groupJoinSubscription = new GroupJoinSubscription(subscriber, this.leftEnd, this.rightEnd, this.resultSelector);
         subscriber.onSubscribe(groupJoinSubscription);
@@ -65,7 +62,6 @@ public final class FlowableGroupJoin<TLeft, TRight, TLeftEnd, TRightEnd, R> exte
         this.other.subscribe(leftRightSubscriber2);
     }
 
-    /* loaded from: classes5.dex */
     static final class GroupJoinSubscription<TLeft, TRight, TLeftEnd, TRightEnd, R> extends AtomicInteger implements Subscription, JoinSupport {
         private static final long serialVersionUID = -6071216598687999801L;
         volatile boolean cancelled;
@@ -94,14 +90,14 @@ public final class FlowableGroupJoin<TLeft, TRight, TLeftEnd, TRightEnd, R> exte
             this.resultSelector = biFunction;
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             if (SubscriptionHelper.validate(j)) {
                 BackpressureHelper.add(this.requested, j);
             }
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             if (this.cancelled) {
                 return;
@@ -135,7 +131,6 @@ public final class FlowableGroupJoin<TLeft, TRight, TLeftEnd, TRightEnd, R> exte
             errorAll(subscriber);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
         void drain() {
             if (getAndIncrement() != 0) {
                 return;
@@ -244,7 +239,7 @@ public final class FlowableGroupJoin<TLeft, TRight, TLeftEnd, TRightEnd, R> exte
             spscLinkedArrayQueue.clear();
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableGroupJoin.JoinSupport
+        @Override
         public void innerError(Throwable th) {
             if (ExceptionHelper.addThrowable(this.error, th)) {
                 this.active.decrementAndGet();
@@ -254,14 +249,14 @@ public final class FlowableGroupJoin<TLeft, TRight, TLeftEnd, TRightEnd, R> exte
             RxJavaPlugins.onError(th);
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableGroupJoin.JoinSupport
+        @Override
         public void innerComplete(LeftRightSubscriber leftRightSubscriber) {
             this.disposables.delete(leftRightSubscriber);
             this.active.decrementAndGet();
             drain();
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableGroupJoin.JoinSupport
+        @Override
         public void innerValue(boolean z, Object obj) {
             synchronized (this) {
                 this.queue.offer(z ? LEFT_VALUE : RIGHT_VALUE, obj);
@@ -269,7 +264,7 @@ public final class FlowableGroupJoin<TLeft, TRight, TLeftEnd, TRightEnd, R> exte
             drain();
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableGroupJoin.JoinSupport
+        @Override
         public void innerClose(boolean z, LeftRightEndSubscriber leftRightEndSubscriber) {
             synchronized (this) {
                 this.queue.offer(z ? LEFT_CLOSE : RIGHT_CLOSE, leftRightEndSubscriber);
@@ -277,7 +272,7 @@ public final class FlowableGroupJoin<TLeft, TRight, TLeftEnd, TRightEnd, R> exte
             drain();
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableGroupJoin.JoinSupport
+        @Override
         public void innerCloseError(Throwable th) {
             if (ExceptionHelper.addThrowable(this.error, th)) {
                 drain();
@@ -287,92 +282,87 @@ public final class FlowableGroupJoin<TLeft, TRight, TLeftEnd, TRightEnd, R> exte
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class LeftRightSubscriber extends AtomicReference<Subscription> implements FlowableSubscriber<Object>, Disposable {
         private static final long serialVersionUID = 1883890389173668373L;
         final boolean isLeft;
         final JoinSupport parent;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public LeftRightSubscriber(JoinSupport joinSupport, boolean z) {
+        LeftRightSubscriber(JoinSupport joinSupport, boolean z) {
             this.parent = joinSupport;
             this.isLeft = z;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             SubscriptionHelper.cancel(this);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return get() == SubscriptionHelper.CANCELLED;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             SubscriptionHelper.setOnce(this, subscription, Long.MAX_VALUE);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(Object obj) {
             this.parent.innerValue(this.isLeft, obj);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             this.parent.innerError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             this.parent.innerComplete(this);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class LeftRightEndSubscriber extends AtomicReference<Subscription> implements FlowableSubscriber<Object>, Disposable {
+    static final class LeftRightEndSubscriber extends AtomicReference<Subscription> implements FlowableSubscriber<Object>, Disposable {
         private static final long serialVersionUID = 1883890389173668373L;
         final int index;
         final boolean isLeft;
         final JoinSupport parent;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public LeftRightEndSubscriber(JoinSupport joinSupport, boolean z, int i) {
+        LeftRightEndSubscriber(JoinSupport joinSupport, boolean z, int i) {
             this.parent = joinSupport;
             this.isLeft = z;
             this.index = i;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             SubscriptionHelper.cancel(this);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return get() == SubscriptionHelper.CANCELLED;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             SubscriptionHelper.setOnce(this, subscription, Long.MAX_VALUE);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(Object obj) {
             if (SubscriptionHelper.cancel(this)) {
                 this.parent.innerClose(this.isLeft, this);
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             this.parent.innerCloseError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             this.parent.innerClose(this.isLeft, this);
         }

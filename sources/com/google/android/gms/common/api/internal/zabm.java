@@ -3,20 +3,17 @@ package com.google.android.gms.common.api.internal;
 import android.util.Log;
 import com.google.android.gms.common.ConnectionResult;
 import java.util.Objects;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 final class zabm implements Runnable {
-    final /* synthetic */ ConnectionResult zaa;
-    final /* synthetic */ zabn zab;
+    final ConnectionResult zaa;
+    final zabn zab;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zabm(zabn zabnVar, ConnectionResult connectionResult) {
+    zabm(zabn zabnVar, ConnectionResult connectionResult) {
         this.zaa = connectionResult;
         Objects.requireNonNull(zabnVar);
         this.zab = zabnVar;
     }
 
-    @Override // java.lang.Runnable
+    @Override
     public final void run() {
         zabn zabnVar = this.zab;
         zabk zabkVar = (zabk) zabnVar.zaa.zaC().get(zabnVar.zaf());

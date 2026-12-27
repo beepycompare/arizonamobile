@@ -3,7 +3,6 @@ package com.google.common.collect;
 import java.util.NoSuchElementException;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public abstract class AbstractSequentialIterator<T> extends UnmodifiableIterator<T> {
     @CheckForNull
     private T nextOrNull;
@@ -11,17 +10,16 @@ public abstract class AbstractSequentialIterator<T> extends UnmodifiableIterator
     @CheckForNull
     protected abstract T computeNext(T previous);
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public AbstractSequentialIterator(@CheckForNull T firstOrNull) {
+    protected AbstractSequentialIterator(@CheckForNull T firstOrNull) {
         this.nextOrNull = firstOrNull;
     }
 
-    @Override // java.util.Iterator
+    @Override
     public final boolean hasNext() {
         return this.nextOrNull != null;
     }
 
-    @Override // java.util.Iterator
+    @Override
     public final T next() {
         T t = this.nextOrNull;
         if (t == null) {

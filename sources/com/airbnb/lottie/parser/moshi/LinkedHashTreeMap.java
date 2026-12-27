@@ -12,12 +12,10 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.NoSuchElementException;
 import java.util.Set;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes3.dex */
-public final class LinkedHashTreeMap<K, V> extends AbstractMap<K, V> implements Serializable {
-    static final /* synthetic */ boolean $assertionsDisabled = false;
-    private static final Comparator<Comparable> NATURAL_ORDER = new Comparator<Comparable>() { // from class: com.airbnb.lottie.parser.moshi.LinkedHashTreeMap.1
-        @Override // java.util.Comparator
+final class LinkedHashTreeMap<K, V> extends AbstractMap<K, V> implements Serializable {
+    static final boolean $assertionsDisabled = false;
+    private static final Comparator<Comparable> NATURAL_ORDER = new Comparator<Comparable>() {
+        @Override
         public int compare(Comparable comparable, Comparable comparable2) {
             return comparable.compareTo(comparable2);
         }
@@ -50,12 +48,12 @@ public final class LinkedHashTreeMap<K, V> extends AbstractMap<K, V> implements 
         this.threshold = (nodeArr.length / 2) + (nodeArr.length / 4);
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public int size() {
         return this.size;
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public V get(Object obj) {
         Node<K, V> findByObject = findByObject(obj);
         if (findByObject != null) {
@@ -64,12 +62,12 @@ public final class LinkedHashTreeMap<K, V> extends AbstractMap<K, V> implements 
         return null;
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public boolean containsKey(Object obj) {
         return findByObject(obj) != null;
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public V put(K k, V v) {
         if (k == null) {
             throw new NullPointerException("key == null");
@@ -80,7 +78,7 @@ public final class LinkedHashTreeMap<K, V> extends AbstractMap<K, V> implements 
         return v2;
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public void clear() {
         Arrays.fill(this.table, (Object) null);
         this.size = 0;
@@ -97,7 +95,7 @@ public final class LinkedHashTreeMap<K, V> extends AbstractMap<K, V> implements 
         node.next = node;
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public V remove(Object obj) {
         Node<K, V> removeInternalByKey = removeInternalByKey(obj);
         if (removeInternalByKey != null) {
@@ -164,7 +162,6 @@ public final class LinkedHashTreeMap<K, V> extends AbstractMap<K, V> implements 
         return null;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     Node<K, V> findByObject(Object obj) {
         if (obj != 0) {
             try {
@@ -347,7 +344,7 @@ public final class LinkedHashTreeMap<K, V> extends AbstractMap<K, V> implements 
         node2.height = Math.max(node.height, node4 != null ? node4.height : 0) + 1;
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public Set<Map.Entry<K, V>> entrySet() {
         LinkedHashTreeMap<K, V>.EntrySet entrySet = this.entrySet;
         if (entrySet != null) {
@@ -358,7 +355,7 @@ public final class LinkedHashTreeMap<K, V> extends AbstractMap<K, V> implements 
         return entrySet2;
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public Set<K> keySet() {
         LinkedHashTreeMap<K, V>.KeySet keySet = this.keySet;
         if (keySet != null) {
@@ -369,9 +366,7 @@ public final class LinkedHashTreeMap<K, V> extends AbstractMap<K, V> implements 
         return keySet2;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes3.dex */
-    public static final class Node<K, V> implements Map.Entry<K, V> {
+    static final class Node<K, V> implements Map.Entry<K, V> {
         final int hash;
         int height;
         final K key;
@@ -400,24 +395,24 @@ public final class LinkedHashTreeMap<K, V> extends AbstractMap<K, V> implements 
             node2.prev = this;
         }
 
-        @Override // java.util.Map.Entry
+        @Override
         public K getKey() {
             return this.key;
         }
 
-        @Override // java.util.Map.Entry
+        @Override
         public V getValue() {
             return this.value;
         }
 
-        @Override // java.util.Map.Entry
+        @Override
         public V setValue(V v) {
             V v2 = this.value;
             this.value = v;
             return v2;
         }
 
-        @Override // java.util.Map.Entry
+        @Override
         public boolean equals(Object obj) {
             if (obj instanceof Map.Entry) {
                 Map.Entry entry = (Map.Entry) obj;
@@ -436,7 +431,7 @@ public final class LinkedHashTreeMap<K, V> extends AbstractMap<K, V> implements 
             return false;
         }
 
-        @Override // java.util.Map.Entry
+        @Override
         public int hashCode() {
             K k = this.key;
             int hashCode = k == null ? 0 : k.hashCode();
@@ -523,9 +518,7 @@ public final class LinkedHashTreeMap<K, V> extends AbstractMap<K, V> implements 
         return nodeArr2;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes3.dex */
-    public static class AvlIterator<K, V> {
+    static class AvlIterator<K, V> {
         private Node<K, V> stackTop;
 
         AvlIterator() {
@@ -563,9 +556,7 @@ public final class LinkedHashTreeMap<K, V> extends AbstractMap<K, V> implements 
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes3.dex */
-    public static final class AvlBuilder<K, V> {
+    static final class AvlBuilder<K, V> {
         private int leavesSkipped;
         private int leavesToSkip;
         private int size;
@@ -648,9 +639,7 @@ public final class LinkedHashTreeMap<K, V> extends AbstractMap<K, V> implements 
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes3.dex */
-    public abstract class LinkedTreeMapIterator<T> implements Iterator<T> {
+    abstract class LinkedTreeMapIterator<T> implements Iterator<T> {
         int expectedModCount;
         Node<K, V> lastReturned = null;
         Node<K, V> next;
@@ -660,7 +649,7 @@ public final class LinkedHashTreeMap<K, V> extends AbstractMap<K, V> implements 
             this.expectedModCount = LinkedHashTreeMap.this.modCount;
         }
 
-        @Override // java.util.Iterator
+        @Override
         public final boolean hasNext() {
             return this.next != LinkedHashTreeMap.this.header;
         }
@@ -678,7 +667,7 @@ public final class LinkedHashTreeMap<K, V> extends AbstractMap<K, V> implements 
             return node;
         }
 
-        @Override // java.util.Iterator
+        @Override
         public final void remove() {
             Node<K, V> node = this.lastReturned;
             if (node == null) {
@@ -690,36 +679,35 @@ public final class LinkedHashTreeMap<K, V> extends AbstractMap<K, V> implements 
         }
     }
 
-    /* loaded from: classes3.dex */
     final class EntrySet extends AbstractSet<Map.Entry<K, V>> {
         EntrySet() {
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public int size() {
             return LinkedHashTreeMap.this.size;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+        @Override
         public Iterator<Map.Entry<K, V>> iterator() {
-            return new LinkedHashTreeMap<K, V>.LinkedTreeMapIterator<Map.Entry<K, V>>() { // from class: com.airbnb.lottie.parser.moshi.LinkedHashTreeMap.EntrySet.1
+            return new LinkedHashTreeMap<K, V>.LinkedTreeMapIterator<Map.Entry<K, V>>() {
                 {
                     LinkedHashTreeMap linkedHashTreeMap = LinkedHashTreeMap.this;
                 }
 
-                @Override // java.util.Iterator
+                @Override
                 public Map.Entry<K, V> next() {
                     return nextNode();
                 }
             };
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean contains(Object obj) {
             return (obj instanceof Map.Entry) && LinkedHashTreeMap.this.findByEntry((Map.Entry) obj) != null;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean remove(Object obj) {
             Node<K, V> findByEntry;
             if ((obj instanceof Map.Entry) && (findByEntry = LinkedHashTreeMap.this.findByEntry((Map.Entry) obj)) != null) {
@@ -729,47 +717,46 @@ public final class LinkedHashTreeMap<K, V> extends AbstractMap<K, V> implements 
             return false;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public void clear() {
             LinkedHashTreeMap.this.clear();
         }
     }
 
-    /* loaded from: classes3.dex */
     final class KeySet extends AbstractSet<K> {
         KeySet() {
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public int size() {
             return LinkedHashTreeMap.this.size;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+        @Override
         public Iterator<K> iterator() {
-            return new LinkedHashTreeMap<K, V>.LinkedTreeMapIterator<K>() { // from class: com.airbnb.lottie.parser.moshi.LinkedHashTreeMap.KeySet.1
+            return new LinkedHashTreeMap<K, V>.LinkedTreeMapIterator<K>() {
                 {
                     LinkedHashTreeMap linkedHashTreeMap = LinkedHashTreeMap.this;
                 }
 
-                @Override // java.util.Iterator
+                @Override
                 public K next() {
                     return nextNode().key;
                 }
             };
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean contains(Object obj) {
             return LinkedHashTreeMap.this.containsKey(obj);
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean remove(Object obj) {
             return LinkedHashTreeMap.this.removeInternalByKey(obj) != null;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public void clear() {
             LinkedHashTreeMap.this.clear();
         }

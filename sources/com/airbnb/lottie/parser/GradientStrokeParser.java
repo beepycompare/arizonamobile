@@ -15,7 +15,6 @@ import com.airbnb.lottie.value.Keyframe;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
-/* loaded from: classes3.dex */
 class GradientStrokeParser {
     private static final JsonReader.Options NAMES = JsonReader.Options.of("nm", "g", "o", "t", CmcdData.STREAMING_FORMAT_SS, "e", "w", "lc", "lj", "ml", "hd", "d");
     private static final JsonReader.Options GRADIENT_NAMES = JsonReader.Options.of(TtmlNode.TAG_P, "k");
@@ -24,8 +23,7 @@ class GradientStrokeParser {
     private GradientStrokeParser() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static GradientStroke parse(JsonReader jsonReader, LottieComposition lottieComposition) throws IOException {
+    static GradientStroke parse(JsonReader jsonReader, LottieComposition lottieComposition) throws IOException {
         AnimatableIntegerValue animatableIntegerValue;
         ArrayList arrayList = new ArrayList();
         GradientType gradientType = null;

@@ -16,19 +16,16 @@ import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.ranges.RangesKt;
-/* loaded from: classes5.dex */
 public final class Fj implements SdkEnvironmentProvider {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final Context f555a;
-    public final C0370kc b = new C0370kc();
+    public final Context f554a;
+    public final C0371kc b = new C0371kc();
     public final CopyOnWriteArrayList c = new CopyOnWriteArrayList();
     public SdkEnvironment d;
     public String e;
 
     public Fj(Context context) {
-        this.f555a = context;
-        this.d = new SdkEnvironment(new AppVersionInfo(PackageManagerUtils.getAppVersionName(context), PackageManagerUtils.getAppVersionCodeString(context)), FrameworkDetector.framework(), new ScreenInfo(0, 0, 0, 0.0f), new SdkInfo("8.2.0", "50163623", Gj.a()), "phone", C0370kc.a(context.getResources().getConfiguration()));
+        this.f554a = context;
+        this.d = new SdkEnvironment(new AppVersionInfo(PackageManagerUtils.getAppVersionName(context), PackageManagerUtils.getAppVersionCodeString(context)), FrameworkDetector.framework(), new ScreenInfo(0, 0, 0, 0.0f), new SdkInfo("8.2.0", "50163623", Gj.a()), "phone", C0371kc.a(context.getResources().getConfiguration()));
     }
 
     public final synchronized void a(ScreenInfo screenInfo) {
@@ -37,9 +34,9 @@ public final class Fj implements SdkEnvironmentProvider {
             if (!Intrinsics.areEqual(screenInfo, getSdkEnvironment().getScreenInfo())) {
                 String str = this.e;
                 if (str == null) {
-                    Context context = this.f555a;
+                    Context context = this.f554a;
                     Point point = new Point(screenInfo.getWidth(), screenInfo.getHeight());
-                    SafePackageManager safePackageManager = AbstractC0237f8.f981a;
+                    SafePackageManager safePackageManager = AbstractC0238f8.f980a;
                     try {
                         f = context.getResources().getDisplayMetrics().density;
                     } catch (Throwable unused) {
@@ -48,7 +45,7 @@ public final class Fj implements SdkEnvironmentProvider {
                     if (!Float.isNaN(f) && f != 0.0f) {
                         int i = point.x;
                         int i2 = point.y;
-                        if (AbstractC0237f8.a(context)) {
+                        if (AbstractC0238f8.a(context)) {
                             str = "tv";
                         } else {
                             float f2 = 160.0f * f;
@@ -79,7 +76,7 @@ public final class Fj implements SdkEnvironmentProvider {
         this.c.remove(ej);
     }
 
-    @Override // io.appmetrica.analytics.coreapi.internal.servicecomponents.SdkEnvironmentProvider
+    @Override
     public final SdkEnvironment getSdkEnvironment() {
         SdkEnvironment sdkEnvironment = this.d;
         if (sdkEnvironment != null) {
@@ -126,7 +123,7 @@ public final class Fj implements SdkEnvironmentProvider {
 
     public final synchronized void a(Configuration configuration) {
         this.b.getClass();
-        List a2 = C0370kc.a(configuration);
+        List a2 = C0371kc.a(configuration);
         if (!Intrinsics.areEqual(getSdkEnvironment().getLocales(), a2)) {
             this.d = SdkEnvironment.copy$default(getSdkEnvironment(), null, null, null, null, null, a2, 31, null);
             Iterator it = this.c.iterator();

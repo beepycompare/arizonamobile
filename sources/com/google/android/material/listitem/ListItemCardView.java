@@ -10,7 +10,6 @@ import com.google.android.material.internal.ThemeEnforcement;
 import com.google.android.material.theme.overlay.MaterialThemeOverlay;
 import java.util.Iterator;
 import java.util.LinkedHashSet;
-/* loaded from: classes4.dex */
 public class ListItemCardView extends MaterialCardView implements SwipeableListItem {
     private static final int[] SWIPED_STATE_SET = {R.attr.state_swiped};
     private boolean isSwiped;
@@ -18,7 +17,6 @@ public class ListItemCardView extends MaterialCardView implements SwipeableListI
     private boolean swipeEnabled;
     private final int swipeMaxOvershoot;
 
-    /* loaded from: classes4.dex */
     public static abstract class SwipeCallback {
         public abstract void onSwipe(int i);
 
@@ -48,24 +46,23 @@ public class ListItemCardView extends MaterialCardView implements SwipeableListI
         obtainTintedStyledAttributes.recycle();
     }
 
-    @Override // com.google.android.material.listitem.SwipeableListItem
+    @Override
     public int getSwipeMaxOvershoot() {
         return this.swipeMaxOvershoot;
     }
 
-    @Override // com.google.android.material.listitem.SwipeableListItem
+    @Override
     public void setSwipeEnabled(boolean z) {
         this.swipeEnabled = z;
     }
 
-    @Override // com.google.android.material.listitem.SwipeableListItem
+    @Override
     public boolean isSwipeEnabled() {
         return this.swipeEnabled;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.android.material.card.MaterialCardView, android.view.ViewGroup, android.view.View
-    public int[] onCreateDrawableState(int i) {
+    @Override
+    protected int[] onCreateDrawableState(int i) {
         int[] onCreateDrawableState = super.onCreateDrawableState(i + 1);
         if (this.isSwiped) {
             mergeDrawableStates(onCreateDrawableState, SWIPED_STATE_SET);
@@ -81,7 +78,7 @@ public class ListItemCardView extends MaterialCardView implements SwipeableListI
         this.swipeCallbacks.remove(swipeCallback);
     }
 
-    @Override // com.google.android.material.listitem.SwipeableListItem
+    @Override
     public void onSwipe(int i) {
         Iterator<SwipeCallback> it = this.swipeCallbacks.iterator();
         while (it.hasNext()) {
@@ -89,7 +86,7 @@ public class ListItemCardView extends MaterialCardView implements SwipeableListI
         }
     }
 
-    @Override // com.google.android.material.listitem.SwipeableListItem
+    @Override
     public <T extends View & RevealableListItem> void onSwipeStateChanged(int i, T t, int i2) {
         this.isSwiped = i != 3;
         refreshDrawableState();

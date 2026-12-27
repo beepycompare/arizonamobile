@@ -3,15 +3,13 @@ package com.bumptech.glide.util;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.Map;
-/* loaded from: classes4.dex */
 public class LruCache<T, Y> {
     private final Map<T, Entry<Y>> cache = new LinkedHashMap(100, 0.75f, true);
     private long currentSize;
     private final long initialMaxSize;
     private long maxSize;
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public int getSize(Y y) {
+    protected int getSize(Y y) {
         return 1;
     }
 
@@ -87,8 +85,7 @@ public class LruCache<T, Y> {
         trimToSize(0L);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public synchronized void trimToSize(long j) {
+    protected synchronized void trimToSize(long j) {
         while (this.currentSize > j) {
             Iterator<Map.Entry<T, Entry<Y>>> it = this.cache.entrySet().iterator();
             Map.Entry<T, Entry<Y>> next = it.next();
@@ -104,9 +101,7 @@ public class LruCache<T, Y> {
         trimToSize(this.maxSize);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class Entry<Y> {
+    static final class Entry<Y> {
         final int size;
         final Y value;
 

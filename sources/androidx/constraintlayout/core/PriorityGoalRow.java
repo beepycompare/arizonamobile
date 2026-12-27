@@ -3,7 +3,6 @@ package androidx.constraintlayout.core;
 import androidx.constraintlayout.core.ArrayRow;
 import java.util.Arrays;
 import java.util.Comparator;
-/* loaded from: classes2.dex */
 public class PriorityGoalRow extends ArrayRow {
     private static final boolean DEBUG = false;
     private static final float EPSILON = 1.0E-4f;
@@ -15,7 +14,6 @@ public class PriorityGoalRow extends ArrayRow {
     private SolverVariable[] mSortArray;
     private int mTableSize;
 
-    /* loaded from: classes2.dex */
     class GoalVariableAccessor {
         PriorityGoalRow mRow;
         SolverVariable mVariable;
@@ -124,7 +122,7 @@ public class PriorityGoalRow extends ArrayRow {
         }
     }
 
-    @Override // androidx.constraintlayout.core.ArrayRow, androidx.constraintlayout.core.LinearSystem.Row
+    @Override
     public void clear() {
         this.mNumGoals = 0;
         this.mConstantValue = 0.0f;
@@ -140,12 +138,12 @@ public class PriorityGoalRow extends ArrayRow {
         this.mCache = cache;
     }
 
-    @Override // androidx.constraintlayout.core.ArrayRow, androidx.constraintlayout.core.LinearSystem.Row
+    @Override
     public boolean isEmpty() {
         return this.mNumGoals == 0;
     }
 
-    @Override // androidx.constraintlayout.core.ArrayRow, androidx.constraintlayout.core.LinearSystem.Row
+    @Override
     public SolverVariable getPivotCandidate(LinearSystem linearSystem, boolean[] zArr) {
         int i = -1;
         for (int i2 = 0; i2 < this.mNumGoals; i2++) {
@@ -170,7 +168,7 @@ public class PriorityGoalRow extends ArrayRow {
         return this.mArrayGoals[i];
     }
 
-    @Override // androidx.constraintlayout.core.ArrayRow, androidx.constraintlayout.core.LinearSystem.Row
+    @Override
     public void addError(SolverVariable solverVariable) {
         this.mAccessor.init(solverVariable);
         this.mAccessor.reset();
@@ -204,8 +202,8 @@ public class PriorityGoalRow extends ArrayRow {
                 solverVariableArr[i5] = this.mArrayGoals[i5];
                 i5++;
             }
-            Arrays.sort(solverVariableArr, 0, i, new Comparator<SolverVariable>() { // from class: androidx.constraintlayout.core.PriorityGoalRow.1
-                @Override // java.util.Comparator
+            Arrays.sort(solverVariableArr, 0, i, new Comparator<SolverVariable>() {
+                @Override
                 public int compare(SolverVariable solverVariable2, SolverVariable solverVariable3) {
                     return solverVariable2.id - solverVariable3.id;
                 }
@@ -218,7 +216,6 @@ public class PriorityGoalRow extends ArrayRow {
         solverVariable.addToRow(this);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void removeGoal(SolverVariable solverVariable) {
         int i = 0;
         while (i < this.mNumGoals) {
@@ -242,7 +239,7 @@ public class PriorityGoalRow extends ArrayRow {
         }
     }
 
-    @Override // androidx.constraintlayout.core.ArrayRow, androidx.constraintlayout.core.LinearSystem.Row
+    @Override
     public void updateFromRow(LinearSystem linearSystem, ArrayRow arrayRow, boolean z) {
         SolverVariable solverVariable = arrayRow.mVariable;
         if (solverVariable == null) {
@@ -262,7 +259,7 @@ public class PriorityGoalRow extends ArrayRow {
         removeGoal(solverVariable);
     }
 
-    @Override // androidx.constraintlayout.core.ArrayRow
+    @Override
     public String toString() {
         String str = " goal -> (" + this.mConstantValue + ") : ";
         for (int i = 0; i < this.mNumGoals; i++) {

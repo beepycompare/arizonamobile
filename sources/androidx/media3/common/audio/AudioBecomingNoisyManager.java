@@ -8,14 +8,12 @@ import android.os.Looper;
 import androidx.media3.common.audio.AudioBecomingNoisyManager;
 import androidx.media3.common.util.Clock;
 import androidx.media3.common.util.HandlerWrapper;
-/* loaded from: classes2.dex */
 public final class AudioBecomingNoisyManager {
     private final HandlerWrapper backgroundHandler;
     private final Context context;
     private boolean isEnabled;
     private final AudioBecomingNoisyReceiver receiver;
 
-    /* loaded from: classes2.dex */
     public interface Listener {
         void onAudioBecomingNoisy();
     }
@@ -32,8 +30,8 @@ public final class AudioBecomingNoisyManager {
         }
         HandlerWrapper handlerWrapper = this.backgroundHandler;
         if (z) {
-            handlerWrapper.post(new Runnable() { // from class: androidx.media3.common.audio.AudioBecomingNoisyManager$$ExternalSyntheticLambda0
-                @Override // java.lang.Runnable
+            handlerWrapper.post(new Runnable() {
+                @Override
                 public final void run() {
                     AudioBecomingNoisyManager.this.m8816xc439ca36();
                 }
@@ -41,8 +39,8 @@ public final class AudioBecomingNoisyManager {
             this.isEnabled = true;
             return;
         }
-        handlerWrapper.post(new Runnable() { // from class: androidx.media3.common.audio.AudioBecomingNoisyManager$$ExternalSyntheticLambda1
-            @Override // java.lang.Runnable
+        handlerWrapper.post(new Runnable() {
+            @Override
             public final void run() {
                 AudioBecomingNoisyManager.this.m8817xc5701d15();
             }
@@ -50,21 +48,15 @@ public final class AudioBecomingNoisyManager {
         this.isEnabled = false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$setEnabled$0$androidx-media3-common-audio-AudioBecomingNoisyManager  reason: not valid java name */
-    public /* synthetic */ void m8816xc439ca36() {
+    void m8816xc439ca36() {
         this.context.registerReceiver(this.receiver, new IntentFilter("android.media.AUDIO_BECOMING_NOISY"));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$setEnabled$1$androidx-media3-common-audio-AudioBecomingNoisyManager  reason: not valid java name */
-    public /* synthetic */ void m8817xc5701d15() {
+    void m8817xc5701d15() {
         this.context.unregisterReceiver(this.receiver);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public final class AudioBecomingNoisyReceiver extends BroadcastReceiver {
+    private final class AudioBecomingNoisyReceiver extends BroadcastReceiver {
         private final HandlerWrapper eventHandler;
         private final Listener listener;
 
@@ -73,11 +65,11 @@ public final class AudioBecomingNoisyManager {
             this.listener = listener;
         }
 
-        @Override // android.content.BroadcastReceiver
+        @Override
         public void onReceive(Context context, Intent intent) {
             if ("android.media.AUDIO_BECOMING_NOISY".equals(intent.getAction())) {
-                this.eventHandler.post(new Runnable() { // from class: androidx.media3.common.audio.AudioBecomingNoisyManager$AudioBecomingNoisyReceiver$$ExternalSyntheticLambda0
-                    @Override // java.lang.Runnable
+                this.eventHandler.post(new Runnable() {
+                    @Override
                     public final void run() {
                         AudioBecomingNoisyManager.AudioBecomingNoisyReceiver.this.callListenerIfEnabled();
                     }
@@ -85,7 +77,6 @@ public final class AudioBecomingNoisyManager {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void callListenerIfEnabled() {
             if (AudioBecomingNoisyManager.this.isEnabled) {
                 this.listener.onAudioBecomingNoisy();

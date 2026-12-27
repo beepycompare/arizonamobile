@@ -35,7 +35,6 @@ import java.util.stream.Collector;
 import java.util.stream.Stream;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class Multimaps {
     private Multimaps() {
     }
@@ -52,7 +51,6 @@ public final class Multimaps {
         return new CustomMultimap(map, factory);
     }
 
-    /* loaded from: classes4.dex */
     private static class CustomMultimap<K, V> extends AbstractMapBasedMultimap<K, V> {
         private static final long serialVersionUID = 0;
         transient com.google.common.base.Supplier<? extends Collection<V>> factory;
@@ -62,22 +60,22 @@ public final class Multimaps {
             this.factory = (com.google.common.base.Supplier) Preconditions.checkNotNull(factory);
         }
 
-        @Override // com.google.common.collect.AbstractMapBasedMultimap, com.google.common.collect.AbstractMultimap
+        @Override
         Set<K> createKeySet() {
             return createMaybeNavigableKeySet();
         }
 
-        @Override // com.google.common.collect.AbstractMapBasedMultimap, com.google.common.collect.AbstractMultimap
+        @Override
         Map<K, Collection<V>> createAsMap() {
             return createMaybeNavigableAsMap();
         }
 
-        @Override // com.google.common.collect.AbstractMapBasedMultimap
+        @Override
         protected Collection<V> createCollection() {
             return this.factory.get();
         }
 
-        @Override // com.google.common.collect.AbstractMapBasedMultimap
+        @Override
         <E> Collection<E> unmodifiableCollectionSubclass(Collection<E> collection) {
             if (collection instanceof NavigableSet) {
                 return Sets.unmodifiableNavigableSet((NavigableSet) collection);
@@ -94,7 +92,7 @@ public final class Multimaps {
             return Collections.unmodifiableCollection(collection);
         }
 
-        @Override // com.google.common.collect.AbstractMapBasedMultimap
+        @Override
         Collection<V> wrapCollection(@ParametricNullness K key, Collection<V> collection) {
             if (collection instanceof List) {
                 return wrapList(key, (List) collection, null);
@@ -128,7 +126,6 @@ public final class Multimaps {
         return new CustomListMultimap(map, factory);
     }
 
-    /* loaded from: classes4.dex */
     private static class CustomListMultimap<K, V> extends AbstractListMultimap<K, V> {
         private static final long serialVersionUID = 0;
         transient com.google.common.base.Supplier<? extends List<V>> factory;
@@ -138,18 +135,17 @@ public final class Multimaps {
             this.factory = (com.google.common.base.Supplier) Preconditions.checkNotNull(factory);
         }
 
-        @Override // com.google.common.collect.AbstractMapBasedMultimap, com.google.common.collect.AbstractMultimap
+        @Override
         Set<K> createKeySet() {
             return createMaybeNavigableKeySet();
         }
 
-        @Override // com.google.common.collect.AbstractMapBasedMultimap, com.google.common.collect.AbstractMultimap
+        @Override
         Map<K, Collection<V>> createAsMap() {
             return createMaybeNavigableAsMap();
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // com.google.common.collect.AbstractListMultimap, com.google.common.collect.AbstractMapBasedMultimap
+        @Override
         public List<V> createCollection() {
             return this.factory.get();
         }
@@ -171,7 +167,6 @@ public final class Multimaps {
         return new CustomSetMultimap(map, factory);
     }
 
-    /* loaded from: classes4.dex */
     private static class CustomSetMultimap<K, V> extends AbstractSetMultimap<K, V> {
         private static final long serialVersionUID = 0;
         transient com.google.common.base.Supplier<? extends Set<V>> factory;
@@ -181,23 +176,22 @@ public final class Multimaps {
             this.factory = (com.google.common.base.Supplier) Preconditions.checkNotNull(factory);
         }
 
-        @Override // com.google.common.collect.AbstractMapBasedMultimap, com.google.common.collect.AbstractMultimap
+        @Override
         Set<K> createKeySet() {
             return createMaybeNavigableKeySet();
         }
 
-        @Override // com.google.common.collect.AbstractMapBasedMultimap, com.google.common.collect.AbstractMultimap
+        @Override
         Map<K, Collection<V>> createAsMap() {
             return createMaybeNavigableAsMap();
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // com.google.common.collect.AbstractSetMultimap, com.google.common.collect.AbstractMapBasedMultimap
+        @Override
         public Set<V> createCollection() {
             return this.factory.get();
         }
 
-        @Override // com.google.common.collect.AbstractSetMultimap, com.google.common.collect.AbstractMapBasedMultimap
+        @Override
         <E> Collection<E> unmodifiableCollectionSubclass(Collection<E> collection) {
             if (collection instanceof NavigableSet) {
                 return Sets.unmodifiableNavigableSet((NavigableSet) collection);
@@ -208,7 +202,7 @@ public final class Multimaps {
             return Collections.unmodifiableSet((Set) collection);
         }
 
-        @Override // com.google.common.collect.AbstractSetMultimap, com.google.common.collect.AbstractMapBasedMultimap
+        @Override
         Collection<V> wrapCollection(@ParametricNullness K key, Collection<V> collection) {
             if (collection instanceof NavigableSet) {
                 return new AbstractMapBasedMultimap.WrappedNavigableSet(key, (NavigableSet) collection, null);
@@ -236,7 +230,6 @@ public final class Multimaps {
         return new CustomSortedSetMultimap(map, factory);
     }
 
-    /* loaded from: classes4.dex */
     private static class CustomSortedSetMultimap<K, V> extends AbstractSortedSetMultimap<K, V> {
         private static final long serialVersionUID = 0;
         transient com.google.common.base.Supplier<? extends SortedSet<V>> factory;
@@ -249,23 +242,22 @@ public final class Multimaps {
             this.valueComparator = factory.get().comparator();
         }
 
-        @Override // com.google.common.collect.AbstractMapBasedMultimap, com.google.common.collect.AbstractMultimap
+        @Override
         Set<K> createKeySet() {
             return createMaybeNavigableKeySet();
         }
 
-        @Override // com.google.common.collect.AbstractMapBasedMultimap, com.google.common.collect.AbstractMultimap
+        @Override
         Map<K, Collection<V>> createAsMap() {
             return createMaybeNavigableAsMap();
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // com.google.common.collect.AbstractSortedSetMultimap, com.google.common.collect.AbstractSetMultimap, com.google.common.collect.AbstractMapBasedMultimap
+        @Override
         public SortedSet<V> createCollection() {
             return this.factory.get();
         }
 
-        @Override // com.google.common.collect.SortedSetMultimap
+        @Override
         @CheckForNull
         public Comparator<? super V> valueComparator() {
             return this.valueComparator;
@@ -307,9 +299,7 @@ public final class Multimaps {
         return (Multimap) Preconditions.checkNotNull(delegate);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class UnmodifiableMultimap<K, V> extends ForwardingMultimap<K, V> implements Serializable {
+    private static class UnmodifiableMultimap<K, V> extends ForwardingMultimap<K, V> implements Serializable {
         private static final long serialVersionUID = 0;
         final Multimap<K, V> delegate;
         @CheckForNull
@@ -332,23 +322,22 @@ public final class Multimaps {
             this.delegate = (Multimap) Preconditions.checkNotNull(delegate);
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // com.google.common.collect.ForwardingMultimap, com.google.common.collect.ForwardingObject
+        @Override
         public Multimap<K, V> delegate() {
             return this.delegate;
         }
 
-        @Override // com.google.common.collect.ForwardingMultimap, com.google.common.collect.Multimap
+        @Override
         public void clear() {
             throw new UnsupportedOperationException();
         }
 
-        @Override // com.google.common.collect.ForwardingMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
+        @Override
         public Map<K, Collection<V>> asMap() {
             Map<K, Collection<V>> map = this.map;
             if (map == null) {
-                Map<K, Collection<V>> unmodifiableMap = Collections.unmodifiableMap(Maps.transformValues(this.delegate.asMap(), new com.google.common.base.Function() { // from class: com.google.common.collect.Multimaps$UnmodifiableMultimap$$ExternalSyntheticLambda0
-                    @Override // com.google.common.base.Function
+                Map<K, Collection<V>> unmodifiableMap = Collections.unmodifiableMap(Maps.transformValues(this.delegate.asMap(), new com.google.common.base.Function() {
+                    @Override
                     public final Object apply(Object obj) {
                         Collection unmodifiableValueCollection;
                         unmodifiableValueCollection = Multimaps.unmodifiableValueCollection((Collection) obj);
@@ -361,7 +350,7 @@ public final class Multimaps {
             return map;
         }
 
-        @Override // com.google.common.collect.ForwardingMultimap, com.google.common.collect.Multimap
+        @Override
         public Collection<Map.Entry<K, V>> entries() {
             Collection<Map.Entry<K, V>> collection = this.entries;
             if (collection == null) {
@@ -372,12 +361,12 @@ public final class Multimaps {
             return collection;
         }
 
-        @Override // com.google.common.collect.ForwardingMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
+        @Override
         public Collection<V> get(@ParametricNullness K key) {
             return Multimaps.unmodifiableValueCollection(this.delegate.get(key));
         }
 
-        @Override // com.google.common.collect.ForwardingMultimap, com.google.common.collect.Multimap
+        @Override
         public Multiset<K> keys() {
             Multiset<K> multiset = this.keys;
             if (multiset == null) {
@@ -388,7 +377,7 @@ public final class Multimaps {
             return multiset;
         }
 
-        @Override // com.google.common.collect.ForwardingMultimap, com.google.common.collect.Multimap
+        @Override
         public Set<K> keySet() {
             Set<K> set = this.keySet;
             if (set == null) {
@@ -399,37 +388,37 @@ public final class Multimaps {
             return set;
         }
 
-        @Override // com.google.common.collect.ForwardingMultimap, com.google.common.collect.Multimap
+        @Override
         public boolean put(@ParametricNullness K key, @ParametricNullness V value) {
             throw new UnsupportedOperationException();
         }
 
-        @Override // com.google.common.collect.ForwardingMultimap, com.google.common.collect.Multimap
+        @Override
         public boolean putAll(@ParametricNullness K key, Iterable<? extends V> values) {
             throw new UnsupportedOperationException();
         }
 
-        @Override // com.google.common.collect.ForwardingMultimap, com.google.common.collect.Multimap
+        @Override
         public boolean putAll(Multimap<? extends K, ? extends V> multimap) {
             throw new UnsupportedOperationException();
         }
 
-        @Override // com.google.common.collect.ForwardingMultimap, com.google.common.collect.Multimap
+        @Override
         public boolean remove(@CheckForNull Object key, @CheckForNull Object value) {
             throw new UnsupportedOperationException();
         }
 
-        @Override // com.google.common.collect.ForwardingMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
+        @Override
         public Collection<V> removeAll(@CheckForNull Object key) {
             throw new UnsupportedOperationException();
         }
 
-        @Override // com.google.common.collect.ForwardingMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
+        @Override
         public Collection<V> replaceValues(@ParametricNullness K key, Iterable<? extends V> values) {
             throw new UnsupportedOperationException();
         }
 
-        @Override // com.google.common.collect.ForwardingMultimap, com.google.common.collect.Multimap
+        @Override
         public Collection<V> values() {
             Collection<V> collection = this.values;
             if (collection == null) {
@@ -441,19 +430,16 @@ public final class Multimaps {
         }
     }
 
-    /* loaded from: classes4.dex */
     private static class UnmodifiableListMultimap<K, V> extends UnmodifiableMultimap<K, V> implements ListMultimap<K, V> {
         private static final long serialVersionUID = 0;
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.common.collect.Multimaps.UnmodifiableMultimap, com.google.common.collect.ForwardingMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
-        public /* bridge */ /* synthetic */ Collection get(@ParametricNullness Object key) {
+        @Override
+        public Collection get(@ParametricNullness Object key) {
             return get((UnmodifiableListMultimap<K, V>) key);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.common.collect.Multimaps.UnmodifiableMultimap, com.google.common.collect.ForwardingMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
-        public /* bridge */ /* synthetic */ Collection replaceValues(@ParametricNullness Object key, Iterable values) {
+        @Override
+        public Collection replaceValues(@ParametricNullness Object key, Iterable values) {
             return replaceValues((UnmodifiableListMultimap<K, V>) key, values);
         }
 
@@ -461,41 +447,37 @@ public final class Multimaps {
             super(delegate);
         }
 
-        @Override // com.google.common.collect.Multimaps.UnmodifiableMultimap, com.google.common.collect.ForwardingMultimap, com.google.common.collect.ForwardingObject
+        @Override
         public ListMultimap<K, V> delegate() {
             return (ListMultimap) super.delegate();
         }
 
-        @Override // com.google.common.collect.Multimaps.UnmodifiableMultimap, com.google.common.collect.ForwardingMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
+        @Override
         public List<V> get(@ParametricNullness K key) {
             return Collections.unmodifiableList(delegate().get((ListMultimap<K, V>) key));
         }
 
-        @Override // com.google.common.collect.Multimaps.UnmodifiableMultimap, com.google.common.collect.ForwardingMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
+        @Override
         public List<V> removeAll(@CheckForNull Object key) {
             throw new UnsupportedOperationException();
         }
 
-        @Override // com.google.common.collect.Multimaps.UnmodifiableMultimap, com.google.common.collect.ForwardingMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
+        @Override
         public List<V> replaceValues(@ParametricNullness K key, Iterable<? extends V> values) {
             throw new UnsupportedOperationException();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class UnmodifiableSetMultimap<K, V> extends UnmodifiableMultimap<K, V> implements SetMultimap<K, V> {
+    private static class UnmodifiableSetMultimap<K, V> extends UnmodifiableMultimap<K, V> implements SetMultimap<K, V> {
         private static final long serialVersionUID = 0;
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.common.collect.Multimaps.UnmodifiableMultimap, com.google.common.collect.ForwardingMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
-        public /* bridge */ /* synthetic */ Collection get(@ParametricNullness Object key) {
+        @Override
+        public Collection get(@ParametricNullness Object key) {
             return get((UnmodifiableSetMultimap<K, V>) key);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.common.collect.Multimaps.UnmodifiableMultimap, com.google.common.collect.ForwardingMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
-        public /* bridge */ /* synthetic */ Collection replaceValues(@ParametricNullness Object key, Iterable values) {
+        @Override
+        public Collection replaceValues(@ParametricNullness Object key, Iterable values) {
             return replaceValues((UnmodifiableSetMultimap<K, V>) key, values);
         }
 
@@ -503,57 +485,52 @@ public final class Multimaps {
             super(delegate);
         }
 
-        @Override // com.google.common.collect.Multimaps.UnmodifiableMultimap, com.google.common.collect.ForwardingMultimap, com.google.common.collect.ForwardingObject
+        @Override
         public SetMultimap<K, V> delegate() {
             return (SetMultimap) super.delegate();
         }
 
-        @Override // com.google.common.collect.Multimaps.UnmodifiableMultimap, com.google.common.collect.ForwardingMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
+        @Override
         public Set<V> get(@ParametricNullness K key) {
             return Collections.unmodifiableSet(delegate().get((SetMultimap<K, V>) key));
         }
 
-        @Override // com.google.common.collect.Multimaps.UnmodifiableMultimap, com.google.common.collect.ForwardingMultimap, com.google.common.collect.Multimap
+        @Override
         public Set<Map.Entry<K, V>> entries() {
             return Maps.unmodifiableEntrySet(delegate().entries());
         }
 
-        @Override // com.google.common.collect.Multimaps.UnmodifiableMultimap, com.google.common.collect.ForwardingMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
+        @Override
         public Set<V> removeAll(@CheckForNull Object key) {
             throw new UnsupportedOperationException();
         }
 
-        @Override // com.google.common.collect.Multimaps.UnmodifiableMultimap, com.google.common.collect.ForwardingMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
+        @Override
         public Set<V> replaceValues(@ParametricNullness K key, Iterable<? extends V> values) {
             throw new UnsupportedOperationException();
         }
     }
 
-    /* loaded from: classes4.dex */
     private static class UnmodifiableSortedSetMultimap<K, V> extends UnmodifiableSetMultimap<K, V> implements SortedSetMultimap<K, V> {
         private static final long serialVersionUID = 0;
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.common.collect.Multimaps.UnmodifiableSetMultimap, com.google.common.collect.Multimaps.UnmodifiableMultimap, com.google.common.collect.ForwardingMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
-        public /* bridge */ /* synthetic */ Collection get(@ParametricNullness Object key) {
+        @Override
+        public Collection get(@ParametricNullness Object key) {
             return get((UnmodifiableSortedSetMultimap<K, V>) key);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.common.collect.Multimaps.UnmodifiableSetMultimap, com.google.common.collect.Multimaps.UnmodifiableMultimap, com.google.common.collect.ForwardingMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
-        public /* bridge */ /* synthetic */ Set get(@ParametricNullness Object key) {
+        @Override
+        public Set get(@ParametricNullness Object key) {
             return get((UnmodifiableSortedSetMultimap<K, V>) key);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.common.collect.Multimaps.UnmodifiableSetMultimap, com.google.common.collect.Multimaps.UnmodifiableMultimap, com.google.common.collect.ForwardingMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
-        public /* bridge */ /* synthetic */ Collection replaceValues(@ParametricNullness Object key, Iterable values) {
+        @Override
+        public Collection replaceValues(@ParametricNullness Object key, Iterable values) {
             return replaceValues((UnmodifiableSortedSetMultimap<K, V>) key, values);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.common.collect.Multimaps.UnmodifiableSetMultimap, com.google.common.collect.Multimaps.UnmodifiableMultimap, com.google.common.collect.ForwardingMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
-        public /* bridge */ /* synthetic */ Set replaceValues(@ParametricNullness Object key, Iterable values) {
+        @Override
+        public Set replaceValues(@ParametricNullness Object key, Iterable values) {
             return replaceValues((UnmodifiableSortedSetMultimap<K, V>) key, values);
         }
 
@@ -561,27 +538,27 @@ public final class Multimaps {
             super(delegate);
         }
 
-        @Override // com.google.common.collect.Multimaps.UnmodifiableSetMultimap, com.google.common.collect.Multimaps.UnmodifiableMultimap, com.google.common.collect.ForwardingMultimap, com.google.common.collect.ForwardingObject
+        @Override
         public SortedSetMultimap<K, V> delegate() {
             return (SortedSetMultimap) super.delegate();
         }
 
-        @Override // com.google.common.collect.Multimaps.UnmodifiableSetMultimap, com.google.common.collect.Multimaps.UnmodifiableMultimap, com.google.common.collect.ForwardingMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
+        @Override
         public SortedSet<V> get(@ParametricNullness K key) {
             return Collections.unmodifiableSortedSet(delegate().get((SortedSetMultimap<K, V>) key));
         }
 
-        @Override // com.google.common.collect.Multimaps.UnmodifiableSetMultimap, com.google.common.collect.Multimaps.UnmodifiableMultimap, com.google.common.collect.ForwardingMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
+        @Override
         public SortedSet<V> removeAll(@CheckForNull Object key) {
             throw new UnsupportedOperationException();
         }
 
-        @Override // com.google.common.collect.Multimaps.UnmodifiableSetMultimap, com.google.common.collect.Multimaps.UnmodifiableMultimap, com.google.common.collect.ForwardingMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
+        @Override
         public SortedSet<V> replaceValues(@ParametricNullness K key, Iterable<? extends V> values) {
             throw new UnsupportedOperationException();
         }
 
-        @Override // com.google.common.collect.SortedSetMultimap
+        @Override
         @CheckForNull
         public Comparator<? super V> valueComparator() {
             return delegate().valueComparator();
@@ -622,7 +599,6 @@ public final class Multimaps {
         return (ListMultimap) Preconditions.checkNotNull(delegate);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static <V> Collection<V> unmodifiableValueCollection(Collection<V> collection) {
         if (collection instanceof SortedSet) {
             return Collections.unmodifiableSortedSet((SortedSet) collection);
@@ -636,7 +612,6 @@ public final class Multimaps {
         return Collections.unmodifiableCollection(collection);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static <K, V> Collection<Map.Entry<K, V>> unmodifiableEntries(Collection<Map.Entry<K, V>> entries) {
         if (entries instanceof Set) {
             return Maps.unmodifiableEntrySet((Set) entries);
@@ -664,21 +639,17 @@ public final class Multimaps {
         return new MapMultimap(map);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class MapMultimap<K, V> extends AbstractMultimap<K, V> implements SetMultimap<K, V>, Serializable {
+    private static class MapMultimap<K, V> extends AbstractMultimap<K, V> implements SetMultimap<K, V>, Serializable {
         private static final long serialVersionUID = 7845222491160860175L;
         final Map<K, V> map;
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
-        public /* bridge */ /* synthetic */ Collection get(@ParametricNullness final Object key) {
+        @Override
+        public Collection get(@ParametricNullness final Object key) {
             return get((MapMultimap<K, V>) key);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
-        public /* bridge */ /* synthetic */ Collection replaceValues(@ParametricNullness Object key, Iterable values) {
+        @Override
+        public Collection replaceValues(@ParametricNullness Object key, Iterable values) {
             return replaceValues((MapMultimap<K, V>) key, values);
         }
 
@@ -686,46 +657,46 @@ public final class Multimaps {
             this.map = (Map) Preconditions.checkNotNull(map);
         }
 
-        @Override // com.google.common.collect.Multimap
+        @Override
         public int size() {
             return this.map.size();
         }
 
-        @Override // com.google.common.collect.Multimap
+        @Override
         public boolean containsKey(@CheckForNull Object key) {
             return this.map.containsKey(key);
         }
 
-        @Override // com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap
+        @Override
         public boolean containsValue(@CheckForNull Object value) {
             return this.map.containsValue(value);
         }
 
-        @Override // com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap
+        @Override
         public boolean containsEntry(@CheckForNull Object key, @CheckForNull Object value) {
             return this.map.entrySet().contains(Maps.immutableEntry(key, value));
         }
 
-        @Override // com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
+        @Override
         public Set<V> get(@ParametricNullness final K key) {
-            return new Sets.ImprovedAbstractSet<V>(this) { // from class: com.google.common.collect.Multimaps.MapMultimap.1
-                final /* synthetic */ MapMultimap this$0;
+            return new Sets.ImprovedAbstractSet<V>(this) {
+                final MapMultimap this$0;
 
                 {
                     this.this$0 = this;
                 }
 
-                @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+                @Override
                 public Iterator<V> iterator() {
-                    return new Iterator<V>() { // from class: com.google.common.collect.Multimaps.MapMultimap.1.1
+                    return new Iterator<V>() {
                         int i;
 
-                        @Override // java.util.Iterator
+                        @Override
                         public boolean hasNext() {
                             return this.i == 0 && AnonymousClass1.this.this$0.map.containsKey(key);
                         }
 
-                        @Override // java.util.Iterator
+                        @Override
                         @ParametricNullness
                         public V next() {
                             if (!hasNext()) {
@@ -735,7 +706,7 @@ public final class Multimaps {
                             return (V) NullnessCasts.uncheckedCastNullableTToT(AnonymousClass1.this.this$0.map.get(key));
                         }
 
-                        @Override // java.util.Iterator
+                        @Override
                         public void remove() {
                             CollectPreconditions.checkRemove(this.i == 1);
                             this.i = -1;
@@ -744,39 +715,39 @@ public final class Multimaps {
                     };
                 }
 
-                @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+                @Override
                 public int size() {
                     return this.this$0.map.containsKey(key) ? 1 : 0;
                 }
             };
         }
 
-        @Override // com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap
+        @Override
         public boolean put(@ParametricNullness K key, @ParametricNullness V value) {
             throw new UnsupportedOperationException();
         }
 
-        @Override // com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap
+        @Override
         public boolean putAll(@ParametricNullness K key, Iterable<? extends V> values) {
             throw new UnsupportedOperationException();
         }
 
-        @Override // com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap
+        @Override
         public boolean putAll(Multimap<? extends K, ? extends V> multimap) {
             throw new UnsupportedOperationException();
         }
 
-        @Override // com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
+        @Override
         public Set<V> replaceValues(@ParametricNullness K key, Iterable<? extends V> values) {
             throw new UnsupportedOperationException();
         }
 
-        @Override // com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap
+        @Override
         public boolean remove(@CheckForNull Object key, @CheckForNull Object value) {
             return this.map.entrySet().remove(Maps.immutableEntry(key, value));
         }
 
-        @Override // com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
+        @Override
         public Set<V> removeAll(@CheckForNull Object key) {
             HashSet hashSet = new HashSet(2);
             if (this.map.containsKey(key)) {
@@ -786,47 +757,47 @@ public final class Multimaps {
             return hashSet;
         }
 
-        @Override // com.google.common.collect.Multimap
+        @Override
         public void clear() {
             this.map.clear();
         }
 
-        @Override // com.google.common.collect.AbstractMultimap
+        @Override
         Set<K> createKeySet() {
             return this.map.keySet();
         }
 
-        @Override // com.google.common.collect.AbstractMultimap
+        @Override
         Collection<V> createValues() {
             return this.map.values();
         }
 
-        @Override // com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap
+        @Override
         public Set<Map.Entry<K, V>> entries() {
             return this.map.entrySet();
         }
 
-        @Override // com.google.common.collect.AbstractMultimap
+        @Override
         Collection<Map.Entry<K, V>> createEntries() {
             throw new AssertionError("unreachable");
         }
 
-        @Override // com.google.common.collect.AbstractMultimap
+        @Override
         Multiset<K> createKeys() {
             return new Keys(this);
         }
 
-        @Override // com.google.common.collect.AbstractMultimap
+        @Override
         Iterator<Map.Entry<K, V>> entryIterator() {
             return this.map.entrySet().iterator();
         }
 
-        @Override // com.google.common.collect.AbstractMultimap
+        @Override
         Map<K, Collection<V>> createAsMap() {
             return new AsMap(this);
         }
 
-        @Override // com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap
+        @Override
         public int hashCode() {
             return this.map.hashCode();
         }
@@ -850,9 +821,7 @@ public final class Multimaps {
         return new TransformedEntriesListMultimap(fromMap, transformer);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class TransformedEntriesMultimap<K, V1, V2> extends AbstractMultimap<K, V2> {
+    private static class TransformedEntriesMultimap<K, V1, V2> extends AbstractMultimap<K, V2> {
         final Multimap<K, V1> fromMultimap;
         final Maps.EntryTransformer<? super K, ? super V1, V2> transformer;
 
@@ -861,9 +830,7 @@ public final class Multimaps {
             this.transformer = (Maps.EntryTransformer) Preconditions.checkNotNull(transformer);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: transform */
-        public Collection<V2> m9709x893217c0(@ParametricNullness K key, Collection<V1> values) {
+        public Collection<V2> m9710x893217c0(@ParametricNullness K key, Collection<V1> values) {
             com.google.common.base.Function asValueToValueFunction = Maps.asValueToValueFunction(this.transformer, key);
             if (values instanceof List) {
                 return Lists.transform((List) values, asValueToValueFunction);
@@ -871,117 +838,110 @@ public final class Multimaps {
             return Collections2.transform(values, asValueToValueFunction);
         }
 
-        @Override // com.google.common.collect.AbstractMultimap
+        @Override
         Map<K, Collection<V2>> createAsMap() {
-            return Maps.transformEntries(this.fromMultimap.asMap(), new Maps.EntryTransformer() { // from class: com.google.common.collect.Multimaps$TransformedEntriesMultimap$$ExternalSyntheticLambda0
-                @Override // com.google.common.collect.Maps.EntryTransformer
+            return Maps.transformEntries(this.fromMultimap.asMap(), new Maps.EntryTransformer() {
+                @Override
                 public final Object transformEntry(Object obj, Object obj2) {
-                    return Multimaps.TransformedEntriesMultimap.this.m9709x893217c0(obj, (Collection) obj2);
+                    return Multimaps.TransformedEntriesMultimap.this.m9710x893217c0(obj, (Collection) obj2);
                 }
             });
         }
 
-        @Override // com.google.common.collect.Multimap
+        @Override
         public void clear() {
             this.fromMultimap.clear();
         }
 
-        @Override // com.google.common.collect.Multimap
+        @Override
         public boolean containsKey(@CheckForNull Object key) {
             return this.fromMultimap.containsKey(key);
         }
 
-        @Override // com.google.common.collect.AbstractMultimap
+        @Override
         Collection<Map.Entry<K, V2>> createEntries() {
             return new AbstractMultimap.Entries();
         }
 
-        @Override // com.google.common.collect.AbstractMultimap
+        @Override
         Iterator<Map.Entry<K, V2>> entryIterator() {
             return Iterators.transform(this.fromMultimap.entries().iterator(), Maps.asEntryToEntryFunction(this.transformer));
         }
 
-        @Override // com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
+        @Override
         public Collection<V2> get(@ParametricNullness final K key) {
-            return m9709x893217c0(key, this.fromMultimap.get(key));
+            return m9710x893217c0(key, this.fromMultimap.get(key));
         }
 
-        @Override // com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap
+        @Override
         public boolean isEmpty() {
             return this.fromMultimap.isEmpty();
         }
 
-        @Override // com.google.common.collect.AbstractMultimap
+        @Override
         Set<K> createKeySet() {
             return this.fromMultimap.keySet();
         }
 
-        @Override // com.google.common.collect.AbstractMultimap
+        @Override
         Multiset<K> createKeys() {
             return this.fromMultimap.keys();
         }
 
-        @Override // com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap
+        @Override
         public boolean put(@ParametricNullness K key, @ParametricNullness V2 value) {
             throw new UnsupportedOperationException();
         }
 
-        @Override // com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap
+        @Override
         public boolean putAll(@ParametricNullness K key, Iterable<? extends V2> values) {
             throw new UnsupportedOperationException();
         }
 
-        @Override // com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap
+        @Override
         public boolean putAll(Multimap<? extends K, ? extends V2> multimap) {
             throw new UnsupportedOperationException();
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap
+        @Override
         public boolean remove(@CheckForNull Object key, @CheckForNull Object value) {
             return get(key).remove(value);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
+        @Override
         public Collection<V2> removeAll(@CheckForNull Object key) {
-            return m9709x893217c0(key, this.fromMultimap.removeAll(key));
+            return m9710x893217c0(key, this.fromMultimap.removeAll(key));
         }
 
-        @Override // com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
+        @Override
         public Collection<V2> replaceValues(@ParametricNullness K key, Iterable<? extends V2> values) {
             throw new UnsupportedOperationException();
         }
 
-        @Override // com.google.common.collect.Multimap
+        @Override
         public int size() {
             return this.fromMultimap.size();
         }
 
-        @Override // com.google.common.collect.AbstractMultimap
+        @Override
         Collection<V2> createValues() {
             return Collections2.transform(this.fromMultimap.entries(), Maps.asEntryToValueFunction(this.transformer));
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class TransformedEntriesListMultimap<K, V1, V2> extends TransformedEntriesMultimap<K, V1, V2> implements ListMultimap<K, V2> {
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.common.collect.Multimaps.TransformedEntriesMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
-        public /* bridge */ /* synthetic */ Collection get(@ParametricNullness Object key) {
+    private static final class TransformedEntriesListMultimap<K, V1, V2> extends TransformedEntriesMultimap<K, V1, V2> implements ListMultimap<K, V2> {
+        @Override
+        public Collection get(@ParametricNullness Object key) {
             return get((TransformedEntriesListMultimap<K, V1, V2>) key);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.common.collect.Multimaps.TransformedEntriesMultimap, com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
-        public /* bridge */ /* synthetic */ Collection replaceValues(@ParametricNullness Object key, Iterable values) {
+        @Override
+        public Collection replaceValues(@ParametricNullness Object key, Iterable values) {
             return replaceValues((TransformedEntriesListMultimap<K, V1, V2>) key, values);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.common.collect.Multimaps.TransformedEntriesMultimap
-        /* bridge */ /* synthetic */ Collection transform(@ParametricNullness Object key, Collection values) {
+        @Override
+        Collection transform(@ParametricNullness Object key, Collection values) {
             return transform((TransformedEntriesListMultimap<K, V1, V2>) key, values);
         }
 
@@ -989,23 +949,22 @@ public final class Multimaps {
             super(fromMultimap, transformer);
         }
 
-        @Override // com.google.common.collect.Multimaps.TransformedEntriesMultimap
+        @Override
         List<V2> transform(@ParametricNullness K key, Collection<V1> values) {
             return Lists.transform((List) values, Maps.asValueToValueFunction(this.transformer, key));
         }
 
-        @Override // com.google.common.collect.Multimaps.TransformedEntriesMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
+        @Override
         public List<V2> get(@ParametricNullness K key) {
             return transform((TransformedEntriesListMultimap<K, V1, V2>) key, (Collection) this.fromMultimap.get(key));
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.common.collect.Multimaps.TransformedEntriesMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
+        @Override
         public List<V2> removeAll(@CheckForNull Object key) {
             return transform((TransformedEntriesListMultimap<K, V1, V2>) key, (Collection) this.fromMultimap.removeAll(key));
         }
 
-        @Override // com.google.common.collect.Multimaps.TransformedEntriesMultimap, com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
+        @Override
         public List<V2> replaceValues(@ParametricNullness K key, Iterable<? extends V2> values) {
             throw new UnsupportedOperationException();
         }
@@ -1026,40 +985,36 @@ public final class Multimaps {
         return builder.build();
     }
 
-    /* loaded from: classes4.dex */
     static class Keys<K, V> extends AbstractMultiset<K> {
         final Multimap<K, V> multimap;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public Keys(Multimap<K, V> multimap) {
+        Keys(Multimap<K, V> multimap) {
             this.multimap = multimap;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.AbstractMultiset
-        public Iterator<Multiset.Entry<K>> entryIterator() {
-            return new TransformedIterator<Map.Entry<K, Collection<V>>, Multiset.Entry<K>>(this.multimap.asMap().entrySet().iterator()) { // from class: com.google.common.collect.Multimaps.Keys.1
-                /* JADX INFO: Access modifiers changed from: package-private */
-                @Override // com.google.common.collect.TransformedIterator
-                public /* bridge */ /* synthetic */ Object transform(final Object backingEntry) {
+        @Override
+        Iterator<Multiset.Entry<K>> entryIterator() {
+            return new TransformedIterator<Map.Entry<K, Collection<V>>, Multiset.Entry<K>>(this.multimap.asMap().entrySet().iterator()) {
+                @Override
+                Object transform(final Object backingEntry) {
                     return transform((Map.Entry) ((Map.Entry) backingEntry));
                 }
 
                 Multiset.Entry<K> transform(final Map.Entry<K, Collection<V>> backingEntry) {
-                    return new Multisets.AbstractEntry<K>(this) { // from class: com.google.common.collect.Multimaps.Keys.1.1
-                        final /* synthetic */ AnonymousClass1 this$1;
+                    return new Multisets.AbstractEntry<K>(this) {
+                        final AnonymousClass1 this$1;
 
                         {
                             this.this$1 = this;
                         }
 
-                        @Override // com.google.common.collect.Multiset.Entry
+                        @Override
                         @ParametricNullness
                         public K getElement() {
                             return (K) backingEntry.getKey();
                         }
 
-                        @Override // com.google.common.collect.Multiset.Entry
+                        @Override
                         public int getCount() {
                             return ((Collection) backingEntry.getValue()).size();
                         }
@@ -1068,27 +1023,27 @@ public final class Multimaps {
             };
         }
 
-        @Override // com.google.common.collect.AbstractMultiset
+        @Override
         int distinctElements() {
             return this.multimap.asMap().size();
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, com.google.common.collect.Multiset
+        @Override
         public int size() {
             return this.multimap.size();
         }
 
-        @Override // com.google.common.collect.AbstractMultiset, java.util.AbstractCollection, java.util.Collection, com.google.common.collect.Multiset
+        @Override
         public boolean contains(@CheckForNull Object element) {
             return this.multimap.containsKey(element);
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, com.google.common.collect.Multiset
+        @Override
         public Iterator<K> iterator() {
             return Maps.keyIterator(this.multimap.entries().iterator());
         }
 
-        @Override // com.google.common.collect.Multiset
+        @Override
         public int count(@CheckForNull Object element) {
             Collection collection = (Collection) Maps.safeGet(this.multimap.asMap(), element);
             if (collection == null) {
@@ -1097,7 +1052,7 @@ public final class Multimaps {
             return collection.size();
         }
 
-        @Override // com.google.common.collect.AbstractMultiset, com.google.common.collect.Multiset
+        @Override
         public int remove(@CheckForNull Object element, int occurrences) {
             CollectPreconditions.checkNonnegative(occurrences, "occurrences");
             if (occurrences == 0) {
@@ -1120,33 +1075,34 @@ public final class Multimaps {
             return size;
         }
 
-        @Override // com.google.common.collect.AbstractMultiset, java.util.AbstractCollection, java.util.Collection
+        @Override
         public void clear() {
             this.multimap.clear();
         }
 
-        @Override // com.google.common.collect.AbstractMultiset, com.google.common.collect.Multiset
+        @Override
         public Set<K> elementSet() {
             return this.multimap.keySet();
         }
 
-        @Override // com.google.common.collect.AbstractMultiset
+        @Override
         Iterator<K> elementIterator() {
             throw new AssertionError("should never be called");
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static abstract class Entries<K, V> extends AbstractCollection<Map.Entry<K, V>> {
+    static abstract class Entries<K, V> extends AbstractCollection<Map.Entry<K, V>> {
         abstract Multimap<K, V> multimap();
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        Entries() {
+        }
+
+        @Override
         public int size() {
             return multimap().size();
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public boolean contains(@CheckForNull Object o) {
             if (o instanceof Map.Entry) {
                 Map.Entry entry = (Map.Entry) o;
@@ -1155,7 +1111,7 @@ public final class Multimaps {
             return false;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public boolean remove(@CheckForNull Object o) {
             if (o instanceof Map.Entry) {
                 Map.Entry entry = (Map.Entry) o;
@@ -1164,27 +1120,25 @@ public final class Multimaps {
             return false;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public void clear() {
             multimap().clear();
         }
     }
 
-    /* loaded from: classes4.dex */
     static final class AsMap<K, V> extends Maps.ViewCachingAbstractMap<K, Collection<V>> {
         private final Multimap<K, V> multimap;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public AsMap(Multimap<K, V> multimap) {
+        AsMap(Multimap<K, V> multimap) {
             this.multimap = (Multimap) Preconditions.checkNotNull(multimap);
         }
 
-        @Override // java.util.AbstractMap, java.util.Map
+        @Override
         public int size() {
             return this.multimap.keySet().size();
         }
 
-        @Override // com.google.common.collect.Maps.ViewCachingAbstractMap
+        @Override
         protected Set<Map.Entry<K, Collection<V>>> createEntrySet() {
             return new EntrySet();
         }
@@ -1193,34 +1147,30 @@ public final class Multimaps {
             this.multimap.keySet().remove(key);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* loaded from: classes4.dex */
-        public class EntrySet extends Maps.EntrySet<K, Collection<V>> {
+        class EntrySet extends Maps.EntrySet<K, Collection<V>> {
             EntrySet() {
             }
 
-            @Override // com.google.common.collect.Maps.EntrySet
+            @Override
             Map<K, Collection<V>> map() {
                 return AsMap.this;
             }
 
-            @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+            @Override
             public Iterator<Map.Entry<K, Collection<V>>> iterator() {
-                return Maps.asMapEntryIterator(AsMap.this.multimap.keySet(), new com.google.common.base.Function() { // from class: com.google.common.collect.Multimaps$AsMap$EntrySet$$ExternalSyntheticLambda0
-                    @Override // com.google.common.base.Function
+                return Maps.asMapEntryIterator(AsMap.this.multimap.keySet(), new com.google.common.base.Function() {
+                    @Override
                     public final Object apply(Object obj) {
-                        return Multimaps.AsMap.EntrySet.this.m9708xda360ac8(obj);
+                        return Multimaps.AsMap.EntrySet.this.m9709xda360ac8(obj);
                     }
                 });
             }
 
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* renamed from: lambda$iterator$0$com-google-common-collect-Multimaps$AsMap$EntrySet  reason: not valid java name */
-            public /* synthetic */ Collection m9708xda360ac8(Object obj) {
+            Collection m9709xda360ac8(Object obj) {
                 return AsMap.this.multimap.get(obj);
             }
 
-            @Override // com.google.common.collect.Maps.EntrySet, java.util.AbstractCollection, java.util.Collection, java.util.Set
+            @Override
             public boolean remove(@CheckForNull Object o) {
                 if (contains(o)) {
                     AsMap.this.removeValuesForKey(((Map.Entry) Objects.requireNonNull((Map.Entry) o)).getKey());
@@ -1230,7 +1180,7 @@ public final class Multimaps {
             }
         }
 
-        @Override // java.util.AbstractMap, java.util.Map
+        @Override
         @CheckForNull
         public Collection<V> get(@CheckForNull Object key) {
             if (containsKey(key)) {
@@ -1239,7 +1189,7 @@ public final class Multimaps {
             return null;
         }
 
-        @Override // java.util.AbstractMap, java.util.Map
+        @Override
         @CheckForNull
         public Collection<V> remove(@CheckForNull Object key) {
             if (containsKey(key)) {
@@ -1248,22 +1198,22 @@ public final class Multimaps {
             return null;
         }
 
-        @Override // com.google.common.collect.Maps.ViewCachingAbstractMap, java.util.AbstractMap, java.util.Map
+        @Override
         public Set<K> keySet() {
             return this.multimap.keySet();
         }
 
-        @Override // java.util.AbstractMap, java.util.Map
+        @Override
         public boolean isEmpty() {
             return this.multimap.isEmpty();
         }
 
-        @Override // java.util.AbstractMap, java.util.Map
+        @Override
         public boolean containsKey(@CheckForNull Object key) {
             return this.multimap.containsKey(key);
         }
 
-        @Override // java.util.AbstractMap, java.util.Map
+        @Override
         public void clear() {
             this.multimap.clear();
         }
@@ -1340,8 +1290,7 @@ public final class Multimaps {
         return new FilteredEntrySetMultimap(multimap.unfiltered(), Predicates.and(multimap.entryPredicate(), entryPredicate));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean equalsImpl(Multimap<?, ?> multimap, @CheckForNull Object object) {
+    static boolean equalsImpl(Multimap<?, ?> multimap, @CheckForNull Object object) {
         if (object == multimap) {
             return true;
         }

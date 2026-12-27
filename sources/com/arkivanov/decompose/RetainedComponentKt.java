@@ -22,21 +22,19 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.BooleanCompanionObject;
 import kotlin.jvm.internal.Intrinsics;
 import kotlinx.serialization.builtins.BuiltinSerializersKt;
-/* compiled from: RetainedComponent.kt */
 @Metadata(d1 = {"\u0000F\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\u001aW\u0010\u0000\u001a\u0002H\u0001\"\u0004\b\u0000\u0010\u0001*\u00020\u00022\b\b\u0002\u0010\u0003\u001a\u00020\u00042\b\b\u0002\u0010\u0005\u001a\u00020\u00062\b\b\u0002\u0010\u0007\u001a\u00020\u00062\u000e\b\u0002\u0010\b\u001a\b\u0012\u0004\u0012\u00020\u00060\t2\u0012\u0010\n\u001a\u000e\u0012\u0004\u0012\u00020\f\u0012\u0004\u0012\u0002H\u00010\u000b¢\u0006\u0002\u0010\r\u001aW\u0010\u0000\u001a\u0002H\u0001\"\u0004\b\u0000\u0010\u0001*\u00020\u000e2\b\b\u0002\u0010\u0003\u001a\u00020\u00042\b\b\u0002\u0010\u0005\u001a\u00020\u00062\b\b\u0002\u0010\u0007\u001a\u00020\u00062\u000e\b\u0002\u0010\b\u001a\b\u0012\u0004\u0012\u00020\u00060\t2\u0012\u0010\n\u001a\u000e\u0012\u0004\u0012\u00020\f\u0012\u0004\u0012\u0002H\u00010\u000b¢\u0006\u0002\u0010\u000f\u001as\u0010\u0000\u001a\u0002H\u0001\"\u0004\b\u0000\u0010\u0001\"\u0010\b\u0001\u0010\u0010*\u00020\u0011*\u00020\u0012*\u00020\u0013*\u0002H\u00102\u0006\u0010\u0003\u001a\u00020\u00042\b\u0010\u0014\u001a\u0004\u0018\u00010\u00152\u0006\u0010\u0007\u001a\u00020\u00062\f\u0010\b\u001a\b\u0012\u0004\u0012\u00020\u00060\t2\f\u0010\u0016\u001a\b\u0012\u0004\u0012\u00020\u00060\t2\u0012\u0010\n\u001a\u000e\u0012\u0004\u0012\u00020\f\u0012\u0004\u0012\u0002H\u00010\u000bH\u0000¢\u0006\u0002\u0010\u0017\"\u000e\u0010\u0018\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u0019"}, d2 = {"retainedComponent", ExifInterface.GPS_DIRECTION_TRUE, "Landroidx/activity/ComponentActivity;", "key", "", "handleBackButton", "", "discardSavedState", "isStateSavingAllowed", "Lkotlin/Function0;", "factory", "Lkotlin/Function1;", "Lcom/arkivanov/decompose/ComponentContext;", "(Landroidx/activity/ComponentActivity;Ljava/lang/String;ZZLkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;)Ljava/lang/Object;", "Landroidx/fragment/app/Fragment;", "(Landroidx/fragment/app/Fragment;Ljava/lang/String;ZZLkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;)Ljava/lang/Object;", "O", "Landroidx/lifecycle/LifecycleOwner;", "Landroidx/savedstate/SavedStateRegistryOwner;", "Landroidx/lifecycle/ViewModelStoreOwner;", "onBackPressedDispatcher", "Landroidx/activity/OnBackPressedDispatcher;", "isChangingConfigurations", "(Landroidx/lifecycle/LifecycleOwner;Ljava/lang/String;Landroidx/activity/OnBackPressedDispatcher;ZLkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;)Ljava/lang/Object;", "KEY_STATE_MARKER", "decompose_release"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class RetainedComponentKt {
     private static final String KEY_STATE_MARKER = "RetainedComponent_state_marker";
 
-    public static final boolean retainedComponent$lambda$0() {
+    static final boolean retainedComponent$lambda$0() {
         return true;
     }
 
-    public static final boolean retainedComponent$lambda$1() {
+    static final boolean retainedComponent$lambda$1() {
         return true;
     }
 
-    public static /* synthetic */ Object retainedComponent$default(ComponentActivity componentActivity, String str, boolean z, boolean z2, Function0 function0, Function1 function1, int i, Object obj) {
+    public static Object retainedComponent$default(ComponentActivity componentActivity, String str, boolean z, boolean z2, Function0 function0, Function1 function1, int i, Object obj) {
         if ((i & 1) != 0) {
             str = "RootRetainedComponent";
         }
@@ -47,8 +45,8 @@ public final class RetainedComponentKt {
             z2 = false;
         }
         if ((i & 8) != 0) {
-            function0 = new Function0() { // from class: com.arkivanov.decompose.RetainedComponentKt$$ExternalSyntheticLambda3
-                @Override // kotlin.jvm.functions.Function0
+            function0 = new Function0() {
+                @Override
                 public final Object invoke() {
                     return Boolean.valueOf(RetainedComponentKt.retainedComponent$lambda$0());
                 }
@@ -66,7 +64,7 @@ public final class RetainedComponentKt {
         return (T) retainedComponent(componentActivity, key, z ? componentActivity.getOnBackPressedDispatcher() : null, z2, isStateSavingAllowed, new RetainedComponentKt$retainedComponent$2(componentActivity), factory);
     }
 
-    public static /* synthetic */ Object retainedComponent$default(Fragment fragment, String str, boolean z, boolean z2, Function0 function0, Function1 function1, int i, Object obj) {
+    public static Object retainedComponent$default(Fragment fragment, String str, boolean z, boolean z2, Function0 function0, Function1 function1, int i, Object obj) {
         if ((i & 1) != 0) {
             str = "RootRetainedComponent";
         }
@@ -77,8 +75,8 @@ public final class RetainedComponentKt {
             z2 = false;
         }
         if ((i & 8) != 0) {
-            function0 = new Function0() { // from class: com.arkivanov.decompose.RetainedComponentKt$$ExternalSyntheticLambda2
-                @Override // kotlin.jvm.functions.Function0
+            function0 = new Function0() {
+                @Override
                 public final Object invoke() {
                     return Boolean.valueOf(RetainedComponentKt.retainedComponent$lambda$1());
                 }
@@ -93,15 +91,15 @@ public final class RetainedComponentKt {
         Intrinsics.checkNotNullParameter(key, "key");
         Intrinsics.checkNotNullParameter(isStateSavingAllowed, "isStateSavingAllowed");
         Intrinsics.checkNotNullParameter(factory, "factory");
-        return (T) retainedComponent(fragment, key, z ? fragment.requireActivity().getOnBackPressedDispatcher() : null, z2, isStateSavingAllowed, new Function0() { // from class: com.arkivanov.decompose.RetainedComponentKt$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function0
+        return (T) retainedComponent(fragment, key, z ? fragment.requireActivity().getOnBackPressedDispatcher() : null, z2, isStateSavingAllowed, new Function0() {
+            @Override
             public final Object invoke() {
                 return Boolean.valueOf(RetainedComponentKt.retainedComponent$lambda$2(Fragment.this));
             }
         }, factory);
     }
 
-    public static final boolean retainedComponent$lambda$2(Fragment fragment) {
+    static final boolean retainedComponent$lambda$2(Fragment fragment) {
         FragmentActivity activity = fragment.getActivity();
         if (activity != null) {
             return activity.isChangingConfigurations();
@@ -124,8 +122,8 @@ public final class RetainedComponentKt {
         StateKeeper stateKeeper = com.arkivanov.essenty.statekeeper.AndroidExtKt.stateKeeper(o2, key, z, isStateSavingAllowed);
         InstanceKeeper instanceKeeper$default = com.arkivanov.essenty.instancekeeper.AndroidExtKt.instanceKeeper$default(o, false, 1, null);
         boolean z2 = stateKeeper.consume(KEY_STATE_MARKER, BuiltinSerializersKt.serializer(BooleanCompanionObject.INSTANCE)) == null;
-        stateKeeper.register(KEY_STATE_MARKER, BuiltinSerializersKt.serializer(BooleanCompanionObject.INSTANCE), new Function0() { // from class: com.arkivanov.decompose.RetainedComponentKt$$ExternalSyntheticLambda4
-            @Override // kotlin.jvm.functions.Function0
+        stateKeeper.register(KEY_STATE_MARKER, BuiltinSerializersKt.serializer(BooleanCompanionObject.INSTANCE), new Function0() {
+            @Override
             public final Object invoke() {
                 return RetainedComponentKt.retainedComponent$lambda$4();
             }
@@ -140,39 +138,39 @@ public final class RetainedComponentKt {
             instanceKeeper$default.put(key, retainedComponentHolder2);
         }
         final RetainedComponentHolder retainedComponentHolder3 = (RetainedComponentHolder) retainedComponentHolder2;
-        LifecycleExtKt.subscribe(essentyLifecycle, new Function0() { // from class: com.arkivanov.decompose.RetainedComponentKt$$ExternalSyntheticLambda5
-            @Override // kotlin.jvm.functions.Function0
+        LifecycleExtKt.subscribe(essentyLifecycle, new Function0() {
+            @Override
             public final Object invoke() {
                 return RetainedComponentKt.retainedComponent$lambda$7(RetainedComponentHolder.this);
             }
-        }, new Function0() { // from class: com.arkivanov.decompose.RetainedComponentKt$$ExternalSyntheticLambda6
-            @Override // kotlin.jvm.functions.Function0
+        }, new Function0() {
+            @Override
             public final Object invoke() {
                 return RetainedComponentKt.retainedComponent$lambda$8(RetainedComponentHolder.this);
             }
-        }, new Function0() { // from class: com.arkivanov.decompose.RetainedComponentKt$$ExternalSyntheticLambda7
-            @Override // kotlin.jvm.functions.Function0
+        }, new Function0() {
+            @Override
             public final Object invoke() {
                 return RetainedComponentKt.retainedComponent$lambda$9(RetainedComponentHolder.this);
             }
-        }, new Function0() { // from class: com.arkivanov.decompose.RetainedComponentKt$$ExternalSyntheticLambda8
-            @Override // kotlin.jvm.functions.Function0
+        }, new Function0() {
+            @Override
             public final Object invoke() {
                 return RetainedComponentKt.retainedComponent$lambda$10(Function0.this, retainedComponentHolder3);
             }
-        }, new Function0() { // from class: com.arkivanov.decompose.RetainedComponentKt$$ExternalSyntheticLambda9
-            @Override // kotlin.jvm.functions.Function0
+        }, new Function0() {
+            @Override
             public final Object invoke() {
                 return RetainedComponentKt.retainedComponent$lambda$11(Function0.this, retainedComponentHolder3);
             }
-        }, new Function0() { // from class: com.arkivanov.decompose.RetainedComponentKt$$ExternalSyntheticLambda10
-            @Override // kotlin.jvm.functions.Function0
+        }, new Function0() {
+            @Override
             public final Object invoke() {
                 return RetainedComponentKt.retainedComponent$lambda$12(Function0.this, retainedComponentHolder3);
             }
         });
-        stateKeeper.register(key, SerializableContainer.Companion.serializer(), new Function0() { // from class: com.arkivanov.decompose.RetainedComponentKt$$ExternalSyntheticLambda11
-            @Override // kotlin.jvm.functions.Function0
+        stateKeeper.register(key, SerializableContainer.Companion.serializer(), new Function0() {
+            @Override
             public final Object invoke() {
                 SerializableContainer save;
                 save = RetainedComponentHolder.this.getStateKeeper().save();
@@ -181,8 +179,8 @@ public final class RetainedComponentKt {
         });
         if (onBackPressedDispatcher != null) {
             final DelegateOnBackPressedCallback delegateOnBackPressedCallback = new DelegateOnBackPressedCallback(retainedComponentHolder3.getOnBackPressedDispatcher());
-            retainedComponentHolder3.setOnBackEnabledChangedListener(new Function1() { // from class: com.arkivanov.decompose.RetainedComponentKt$$ExternalSyntheticLambda1
-                @Override // kotlin.jvm.functions.Function1
+            retainedComponentHolder3.setOnBackEnabledChangedListener(new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return RetainedComponentKt.retainedComponent$lambda$14(DelegateOnBackPressedCallback.this, ((Boolean) obj).booleanValue());
                 }
@@ -192,47 +190,47 @@ public final class RetainedComponentKt {
         return (T) retainedComponentHolder3.getComponent();
     }
 
-    public static final Boolean retainedComponent$lambda$4() {
+    static final Boolean retainedComponent$lambda$4() {
         return true;
     }
 
-    public static final Unit retainedComponent$lambda$7(RetainedComponentHolder retainedComponentHolder) {
+    static final Unit retainedComponent$lambda$7(RetainedComponentHolder retainedComponentHolder) {
         LifecycleRegistryExtKt.create(retainedComponentHolder.getLifecycle());
         return Unit.INSTANCE;
     }
 
-    public static final Unit retainedComponent$lambda$8(RetainedComponentHolder retainedComponentHolder) {
+    static final Unit retainedComponent$lambda$8(RetainedComponentHolder retainedComponentHolder) {
         LifecycleRegistryExtKt.start(retainedComponentHolder.getLifecycle());
         return Unit.INSTANCE;
     }
 
-    public static final Unit retainedComponent$lambda$9(RetainedComponentHolder retainedComponentHolder) {
+    static final Unit retainedComponent$lambda$9(RetainedComponentHolder retainedComponentHolder) {
         LifecycleRegistryExtKt.resume(retainedComponentHolder.getLifecycle());
         return Unit.INSTANCE;
     }
 
-    public static final Unit retainedComponent$lambda$10(Function0 function0, RetainedComponentHolder retainedComponentHolder) {
+    static final Unit retainedComponent$lambda$10(Function0 function0, RetainedComponentHolder retainedComponentHolder) {
         if (!((Boolean) function0.invoke()).booleanValue()) {
             LifecycleRegistryExtKt.pause(retainedComponentHolder.getLifecycle());
         }
         return Unit.INSTANCE;
     }
 
-    public static final Unit retainedComponent$lambda$11(Function0 function0, RetainedComponentHolder retainedComponentHolder) {
+    static final Unit retainedComponent$lambda$11(Function0 function0, RetainedComponentHolder retainedComponentHolder) {
         if (!((Boolean) function0.invoke()).booleanValue()) {
             LifecycleRegistryExtKt.stop(retainedComponentHolder.getLifecycle());
         }
         return Unit.INSTANCE;
     }
 
-    public static final Unit retainedComponent$lambda$12(Function0 function0, RetainedComponentHolder retainedComponentHolder) {
+    static final Unit retainedComponent$lambda$12(Function0 function0, RetainedComponentHolder retainedComponentHolder) {
         if (!((Boolean) function0.invoke()).booleanValue()) {
             LifecycleRegistryExtKt.destroy(retainedComponentHolder.getLifecycle());
         }
         return Unit.INSTANCE;
     }
 
-    public static final Unit retainedComponent$lambda$14(DelegateOnBackPressedCallback delegateOnBackPressedCallback, boolean z) {
+    static final Unit retainedComponent$lambda$14(DelegateOnBackPressedCallback delegateOnBackPressedCallback, boolean z) {
         delegateOnBackPressedCallback.setEnabled(z);
         return Unit.INSTANCE;
     }

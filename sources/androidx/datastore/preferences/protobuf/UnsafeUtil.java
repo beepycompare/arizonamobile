@@ -8,9 +8,7 @@ import java.security.PrivilegedExceptionAction;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import sun.misc.Unsafe;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes2.dex */
-public final class UnsafeUtil {
+final class UnsafeUtil {
     private static final long BOOLEAN_ARRAY_BASE_OFFSET;
     private static final long BOOLEAN_ARRAY_INDEX_SCALE;
     private static final long BUFFER_ADDRESS_OFFSET;
@@ -37,7 +35,7 @@ public final class UnsafeUtil {
     private static final boolean HAS_UNSAFE_BYTEBUFFER_OPERATIONS = supportsUnsafeByteBufferOperations();
     private static final boolean HAS_UNSAFE_ARRAY_OPERATIONS = supportsUnsafeArrayOperations();
 
-    static /* synthetic */ java.lang.reflect.Field access$100() {
+    static java.lang.reflect.Field access$100() {
         return bufferAddressField();
     }
 
@@ -64,13 +62,11 @@ public final class UnsafeUtil {
     private UnsafeUtil() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean hasUnsafeArrayOperations() {
+    static boolean hasUnsafeArrayOperations() {
         return HAS_UNSAFE_ARRAY_OPERATIONS;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean hasUnsafeByteBufferOperations() {
+    static boolean hasUnsafeByteBufferOperations() {
         return HAS_UNSAFE_BYTEBUFFER_OPERATIONS;
     }
 
@@ -78,8 +74,7 @@ public final class UnsafeUtil {
         return IS_ANDROID_64;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <T> T allocateInstance(Class<T> clazz) {
+    static <T> T allocateInstance(Class<T> clazz) {
         try {
             return (T) UNSAFE.allocateInstance(clazz);
         } catch (InstantiationException e) {
@@ -87,8 +82,7 @@ public final class UnsafeUtil {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static long objectFieldOffset(java.lang.reflect.Field field) {
+    static long objectFieldOffset(java.lang.reflect.Field field) {
         return MEMORY_ACCESSOR.objectFieldOffset(field);
     }
 
@@ -114,73 +108,59 @@ public final class UnsafeUtil {
         MEMORY_ACCESSOR.putByte(target, offset, value);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int getInt(Object target, long offset) {
+    static int getInt(Object target, long offset) {
         return MEMORY_ACCESSOR.getInt(target, offset);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void putInt(Object target, long offset, int value) {
+    static void putInt(Object target, long offset, int value) {
         MEMORY_ACCESSOR.putInt(target, offset, value);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static long getLong(Object target, long offset) {
+    static long getLong(Object target, long offset) {
         return MEMORY_ACCESSOR.getLong(target, offset);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void putLong(Object target, long offset, long value) {
+    static void putLong(Object target, long offset, long value) {
         MEMORY_ACCESSOR.putLong(target, offset, value);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean getBoolean(Object target, long offset) {
+    static boolean getBoolean(Object target, long offset) {
         return MEMORY_ACCESSOR.getBoolean(target, offset);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void putBoolean(Object target, long offset, boolean value) {
+    static void putBoolean(Object target, long offset, boolean value) {
         MEMORY_ACCESSOR.putBoolean(target, offset, value);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static float getFloat(Object target, long offset) {
+    static float getFloat(Object target, long offset) {
         return MEMORY_ACCESSOR.getFloat(target, offset);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void putFloat(Object target, long offset, float value) {
+    static void putFloat(Object target, long offset, float value) {
         MEMORY_ACCESSOR.putFloat(target, offset, value);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static double getDouble(Object target, long offset) {
+    static double getDouble(Object target, long offset) {
         return MEMORY_ACCESSOR.getDouble(target, offset);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void putDouble(Object target, long offset, double value) {
+    static void putDouble(Object target, long offset, double value) {
         MEMORY_ACCESSOR.putDouble(target, offset, value);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static Object getObject(Object target, long offset) {
+    static Object getObject(Object target, long offset) {
         return MEMORY_ACCESSOR.getObject(target, offset);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void putObject(Object target, long offset, Object value) {
+    static void putObject(Object target, long offset, Object value) {
         MEMORY_ACCESSOR.putObject(target, offset, value);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static byte getByte(byte[] target, long index) {
+    static byte getByte(byte[] target, long index) {
         return MEMORY_ACCESSOR.getByte(target, BYTE_ARRAY_BASE_OFFSET + index);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void putByte(byte[] target, long index, byte value) {
+    static void putByte(byte[] target, long index, byte value) {
         MEMORY_ACCESSOR.putByte(target, BYTE_ARRAY_BASE_OFFSET + index, value);
     }
 
@@ -232,13 +212,11 @@ public final class UnsafeUtil {
         MEMORY_ACCESSOR.putObject(target, OBJECT_ARRAY_BASE_OFFSET + (index * OBJECT_ARRAY_INDEX_SCALE), value);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void copyMemory(byte[] src, long srcIndex, long targetOffset, long length) {
+    static void copyMemory(byte[] src, long srcIndex, long targetOffset, long length) {
         MEMORY_ACCESSOR.copyMemory(src, srcIndex, targetOffset, length);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void copyMemory(long srcOffset, byte[] target, long targetIndex, long length) {
+    static void copyMemory(long srcOffset, byte[] target, long targetIndex, long length) {
         MEMORY_ACCESSOR.copyMemory(srcOffset, target, targetIndex, length);
     }
 
@@ -246,13 +224,11 @@ public final class UnsafeUtil {
         System.arraycopy(src, (int) srcIndex, target, (int) targetIndex, (int) length);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static byte getByte(long address) {
+    static byte getByte(long address) {
         return MEMORY_ACCESSOR.getByte(address);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void putByte(long address, byte value) {
+    static void putByte(long address, byte value) {
         MEMORY_ACCESSOR.putByte(address, value);
     }
 
@@ -264,8 +240,7 @@ public final class UnsafeUtil {
         MEMORY_ACCESSOR.putInt(address, value);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static long getLong(long address) {
+    static long getLong(long address) {
         return MEMORY_ACCESSOR.getLong(address);
     }
 
@@ -273,21 +248,18 @@ public final class UnsafeUtil {
         MEMORY_ACCESSOR.putLong(address, value);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static long addressOffset(ByteBuffer buffer) {
+    static long addressOffset(ByteBuffer buffer) {
         return MEMORY_ACCESSOR.getLong(buffer, BUFFER_ADDRESS_OFFSET);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static Object getStaticObject(java.lang.reflect.Field field) {
+    static Object getStaticObject(java.lang.reflect.Field field) {
         return MEMORY_ACCESSOR.getStaticObject(field);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static Unsafe getUnsafe() {
+    static Unsafe getUnsafe() {
         try {
-            return (Unsafe) AccessController.doPrivileged(new PrivilegedExceptionAction<Unsafe>() { // from class: androidx.datastore.preferences.protobuf.UnsafeUtil.1
-                @Override // java.security.PrivilegedExceptionAction
+            return (Unsafe) AccessController.doPrivileged(new PrivilegedExceptionAction<Unsafe>() {
+                @Override
                 public Unsafe run() throws Exception {
                     java.lang.reflect.Field[] declaredFields;
                     for (java.lang.reflect.Field field : Unsafe.class.getDeclaredFields()) {
@@ -429,9 +401,7 @@ public final class UnsafeUtil {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static abstract class MemoryAccessor {
+    private static abstract class MemoryAccessor {
         Unsafe unsafe;
 
         public abstract void copyMemory(long srcOffset, byte[] target, long targetIndex, long length);
@@ -548,19 +518,17 @@ public final class UnsafeUtil {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static final class JvmMemoryAccessor extends MemoryAccessor {
+    private static final class JvmMemoryAccessor extends MemoryAccessor {
         JvmMemoryAccessor(Unsafe unsafe) {
             super(unsafe);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.UnsafeUtil.MemoryAccessor
+        @Override
         public Object getStaticObject(java.lang.reflect.Field field) {
             return getObject(this.unsafe.staticFieldBase(field), this.unsafe.staticFieldOffset(field));
         }
 
-        @Override // androidx.datastore.preferences.protobuf.UnsafeUtil.MemoryAccessor
+        @Override
         public boolean supportsUnsafeArrayOperations() {
             if (super.supportsUnsafeArrayOperations()) {
                 try {
@@ -582,47 +550,47 @@ public final class UnsafeUtil {
             return false;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.UnsafeUtil.MemoryAccessor
+        @Override
         public byte getByte(Object target, long offset) {
             return this.unsafe.getByte(target, offset);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.UnsafeUtil.MemoryAccessor
+        @Override
         public void putByte(Object target, long offset, byte value) {
             this.unsafe.putByte(target, offset, value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.UnsafeUtil.MemoryAccessor
+        @Override
         public boolean getBoolean(Object target, long offset) {
             return this.unsafe.getBoolean(target, offset);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.UnsafeUtil.MemoryAccessor
+        @Override
         public void putBoolean(Object target, long offset, boolean value) {
             this.unsafe.putBoolean(target, offset, value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.UnsafeUtil.MemoryAccessor
+        @Override
         public float getFloat(Object target, long offset) {
             return this.unsafe.getFloat(target, offset);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.UnsafeUtil.MemoryAccessor
+        @Override
         public void putFloat(Object target, long offset, float value) {
             this.unsafe.putFloat(target, offset, value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.UnsafeUtil.MemoryAccessor
+        @Override
         public double getDouble(Object target, long offset) {
             return this.unsafe.getDouble(target, offset);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.UnsafeUtil.MemoryAccessor
+        @Override
         public void putDouble(Object target, long offset, double value) {
             this.unsafe.putDouble(target, offset, value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.UnsafeUtil.MemoryAccessor
+        @Override
         public boolean supportsUnsafeByteBufferOperations() {
             if (super.supportsUnsafeByteBufferOperations()) {
                 try {
@@ -644,51 +612,49 @@ public final class UnsafeUtil {
             return false;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.UnsafeUtil.MemoryAccessor
+        @Override
         public byte getByte(long address) {
             return this.unsafe.getByte(address);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.UnsafeUtil.MemoryAccessor
+        @Override
         public void putByte(long address, byte value) {
             this.unsafe.putByte(address, value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.UnsafeUtil.MemoryAccessor
+        @Override
         public int getInt(long address) {
             return this.unsafe.getInt(address);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.UnsafeUtil.MemoryAccessor
+        @Override
         public void putInt(long address, int value) {
             this.unsafe.putInt(address, value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.UnsafeUtil.MemoryAccessor
+        @Override
         public long getLong(long address) {
             return this.unsafe.getLong(address);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.UnsafeUtil.MemoryAccessor
+        @Override
         public void putLong(long address, long value) {
             this.unsafe.putLong(address, value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.UnsafeUtil.MemoryAccessor
+        @Override
         public void copyMemory(long srcOffset, byte[] target, long targetIndex, long length) {
             this.unsafe.copyMemory((Object) null, srcOffset, target, UnsafeUtil.BYTE_ARRAY_BASE_OFFSET + targetIndex, length);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.UnsafeUtil.MemoryAccessor
+        @Override
         public void copyMemory(byte[] src, long srcIndex, long targetOffset, long length) {
             this.unsafe.copyMemory(src, UnsafeUtil.BYTE_ARRAY_BASE_OFFSET + srcIndex, (Object) null, targetOffset, length);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static final class Android64MemoryAccessor extends MemoryAccessor {
-        @Override // androidx.datastore.preferences.protobuf.UnsafeUtil.MemoryAccessor
+    private static final class Android64MemoryAccessor extends MemoryAccessor {
+        @Override
         public boolean supportsUnsafeByteBufferOperations() {
             return false;
         }
@@ -697,7 +663,7 @@ public final class UnsafeUtil {
             super(unsafe);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.UnsafeUtil.MemoryAccessor
+        @Override
         public Object getStaticObject(java.lang.reflect.Field field) {
             try {
                 return field.get(null);
@@ -706,12 +672,12 @@ public final class UnsafeUtil {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.UnsafeUtil.MemoryAccessor
+        @Override
         public byte getByte(Object target, long offset) {
             return UnsafeUtil.IS_BIG_ENDIAN ? UnsafeUtil.getByteBigEndian(target, offset) : UnsafeUtil.getByteLittleEndian(target, offset);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.UnsafeUtil.MemoryAccessor
+        @Override
         public void putByte(Object target, long offset, byte value) {
             if (UnsafeUtil.IS_BIG_ENDIAN) {
                 UnsafeUtil.putByteBigEndian(target, offset, value);
@@ -720,12 +686,12 @@ public final class UnsafeUtil {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.UnsafeUtil.MemoryAccessor
+        @Override
         public boolean getBoolean(Object target, long offset) {
             return UnsafeUtil.IS_BIG_ENDIAN ? UnsafeUtil.getBooleanBigEndian(target, offset) : UnsafeUtil.getBooleanLittleEndian(target, offset);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.UnsafeUtil.MemoryAccessor
+        @Override
         public void putBoolean(Object target, long offset, boolean value) {
             if (UnsafeUtil.IS_BIG_ENDIAN) {
                 UnsafeUtil.putBooleanBigEndian(target, offset, value);
@@ -734,77 +700,75 @@ public final class UnsafeUtil {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.UnsafeUtil.MemoryAccessor
+        @Override
         public float getFloat(Object target, long offset) {
             return Float.intBitsToFloat(getInt(target, offset));
         }
 
-        @Override // androidx.datastore.preferences.protobuf.UnsafeUtil.MemoryAccessor
+        @Override
         public void putFloat(Object target, long offset, float value) {
             putInt(target, offset, Float.floatToIntBits(value));
         }
 
-        @Override // androidx.datastore.preferences.protobuf.UnsafeUtil.MemoryAccessor
+        @Override
         public double getDouble(Object target, long offset) {
             return Double.longBitsToDouble(getLong(target, offset));
         }
 
-        @Override // androidx.datastore.preferences.protobuf.UnsafeUtil.MemoryAccessor
+        @Override
         public void putDouble(Object target, long offset, double value) {
             putLong(target, offset, Double.doubleToLongBits(value));
         }
 
-        @Override // androidx.datastore.preferences.protobuf.UnsafeUtil.MemoryAccessor
+        @Override
         public byte getByte(long address) {
             throw new UnsupportedOperationException();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.UnsafeUtil.MemoryAccessor
+        @Override
         public void putByte(long address, byte value) {
             throw new UnsupportedOperationException();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.UnsafeUtil.MemoryAccessor
+        @Override
         public int getInt(long address) {
             throw new UnsupportedOperationException();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.UnsafeUtil.MemoryAccessor
+        @Override
         public void putInt(long address, int value) {
             throw new UnsupportedOperationException();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.UnsafeUtil.MemoryAccessor
+        @Override
         public long getLong(long address) {
             throw new UnsupportedOperationException();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.UnsafeUtil.MemoryAccessor
+        @Override
         public void putLong(long address, long value) {
             throw new UnsupportedOperationException();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.UnsafeUtil.MemoryAccessor
+        @Override
         public void copyMemory(long srcOffset, byte[] target, long targetIndex, long length) {
             throw new UnsupportedOperationException();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.UnsafeUtil.MemoryAccessor
+        @Override
         public void copyMemory(byte[] src, long srcIndex, long targetOffset, long length) {
             throw new UnsupportedOperationException();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static final class Android32MemoryAccessor extends MemoryAccessor {
+    private static final class Android32MemoryAccessor extends MemoryAccessor {
         private static final long SMALL_ADDRESS_MASK = -1;
 
         private static int smallAddress(long address) {
             return (int) address;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.UnsafeUtil.MemoryAccessor
+        @Override
         public boolean supportsUnsafeByteBufferOperations() {
             return false;
         }
@@ -813,7 +777,7 @@ public final class UnsafeUtil {
             super(unsafe);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.UnsafeUtil.MemoryAccessor
+        @Override
         public Object getStaticObject(java.lang.reflect.Field field) {
             try {
                 return field.get(null);
@@ -822,12 +786,12 @@ public final class UnsafeUtil {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.UnsafeUtil.MemoryAccessor
+        @Override
         public byte getByte(Object target, long offset) {
             return UnsafeUtil.IS_BIG_ENDIAN ? UnsafeUtil.getByteBigEndian(target, offset) : UnsafeUtil.getByteLittleEndian(target, offset);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.UnsafeUtil.MemoryAccessor
+        @Override
         public void putByte(Object target, long offset, byte value) {
             if (UnsafeUtil.IS_BIG_ENDIAN) {
                 UnsafeUtil.putByteBigEndian(target, offset, value);
@@ -836,12 +800,12 @@ public final class UnsafeUtil {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.UnsafeUtil.MemoryAccessor
+        @Override
         public boolean getBoolean(Object target, long offset) {
             return UnsafeUtil.IS_BIG_ENDIAN ? UnsafeUtil.getBooleanBigEndian(target, offset) : UnsafeUtil.getBooleanLittleEndian(target, offset);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.UnsafeUtil.MemoryAccessor
+        @Override
         public void putBoolean(Object target, long offset, boolean value) {
             if (UnsafeUtil.IS_BIG_ENDIAN) {
                 UnsafeUtil.putBooleanBigEndian(target, offset, value);
@@ -850,78 +814,75 @@ public final class UnsafeUtil {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.UnsafeUtil.MemoryAccessor
+        @Override
         public float getFloat(Object target, long offset) {
             return Float.intBitsToFloat(getInt(target, offset));
         }
 
-        @Override // androidx.datastore.preferences.protobuf.UnsafeUtil.MemoryAccessor
+        @Override
         public void putFloat(Object target, long offset, float value) {
             putInt(target, offset, Float.floatToIntBits(value));
         }
 
-        @Override // androidx.datastore.preferences.protobuf.UnsafeUtil.MemoryAccessor
+        @Override
         public double getDouble(Object target, long offset) {
             return Double.longBitsToDouble(getLong(target, offset));
         }
 
-        @Override // androidx.datastore.preferences.protobuf.UnsafeUtil.MemoryAccessor
+        @Override
         public void putDouble(Object target, long offset, double value) {
             putLong(target, offset, Double.doubleToLongBits(value));
         }
 
-        @Override // androidx.datastore.preferences.protobuf.UnsafeUtil.MemoryAccessor
+        @Override
         public byte getByte(long address) {
             throw new UnsupportedOperationException();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.UnsafeUtil.MemoryAccessor
+        @Override
         public void putByte(long address, byte value) {
             throw new UnsupportedOperationException();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.UnsafeUtil.MemoryAccessor
+        @Override
         public int getInt(long address) {
             throw new UnsupportedOperationException();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.UnsafeUtil.MemoryAccessor
+        @Override
         public void putInt(long address, int value) {
             throw new UnsupportedOperationException();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.UnsafeUtil.MemoryAccessor
+        @Override
         public long getLong(long address) {
             throw new UnsupportedOperationException();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.UnsafeUtil.MemoryAccessor
+        @Override
         public void putLong(long address, long value) {
             throw new UnsupportedOperationException();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.UnsafeUtil.MemoryAccessor
+        @Override
         public void copyMemory(long srcOffset, byte[] target, long targetIndex, long length) {
             throw new UnsupportedOperationException();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.UnsafeUtil.MemoryAccessor
+        @Override
         public void copyMemory(byte[] src, long srcIndex, long targetOffset, long length) {
             throw new UnsupportedOperationException();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static byte getByteBigEndian(Object target, long offset) {
         return (byte) ((getInt(target, (-4) & offset) >>> ((int) (((~offset) & 3) << 3))) & 255);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static byte getByteLittleEndian(Object target, long offset) {
         return (byte) ((getInt(target, (-4) & offset) >>> ((int) ((offset & 3) << 3))) & 255);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static void putByteBigEndian(Object target, long offset, byte value) {
         long j = (-4) & offset;
         int i = getInt(target, j);
@@ -929,34 +890,28 @@ public final class UnsafeUtil {
         putInt(target, j, ((255 & value) << i2) | (i & (~(255 << i2))));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static void putByteLittleEndian(Object target, long offset, byte value) {
         long j = (-4) & offset;
         int i = (((int) offset) & 3) << 3;
         putInt(target, j, ((255 & value) << i) | (getInt(target, j) & (~(255 << i))));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static boolean getBooleanBigEndian(Object target, long offset) {
         return getByteBigEndian(target, offset) != 0;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static boolean getBooleanLittleEndian(Object target, long offset) {
         return getByteLittleEndian(target, offset) != 0;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static void putBooleanBigEndian(Object target, long offset, boolean value) {
         putByteBigEndian(target, offset, value ? (byte) 1 : (byte) 0);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static void putBooleanLittleEndian(Object target, long offset, boolean value) {
         putByteLittleEndian(target, offset, value ? (byte) 1 : (byte) 0);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static void logMissingMethod(Throwable e) {
         Logger.getLogger(UnsafeUtil.class.getName()).log(Level.WARNING, "platform method missing - proto runtime falling back to safer methods: " + e);
     }

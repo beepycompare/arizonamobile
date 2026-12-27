@@ -7,7 +7,6 @@ import io.reactivex.MaybeObserver;
 import io.reactivex.disposables.Disposable;
 import io.reactivex.internal.disposables.DisposableHelper;
 import io.reactivex.internal.fuseable.HasUpstreamCompletableSource;
-/* loaded from: classes5.dex */
 public final class MaybeFromCompletable<T> extends Maybe<T> implements HasUpstreamCompletableSource {
     final CompletableSource source;
 
@@ -15,17 +14,16 @@ public final class MaybeFromCompletable<T> extends Maybe<T> implements HasUpstre
         this.source = completableSource;
     }
 
-    @Override // io.reactivex.internal.fuseable.HasUpstreamCompletableSource
+    @Override
     public CompletableSource source() {
         return this.source;
     }
 
-    @Override // io.reactivex.Maybe
+    @Override
     protected void subscribeActual(MaybeObserver<? super T> maybeObserver) {
         this.source.subscribe(new FromCompletableObserver(maybeObserver));
     }
 
-    /* loaded from: classes5.dex */
     static final class FromCompletableObserver<T> implements CompletableObserver, Disposable {
         final MaybeObserver<? super T> downstream;
         Disposable upstream;
@@ -34,18 +32,18 @@ public final class MaybeFromCompletable<T> extends Maybe<T> implements HasUpstre
             this.downstream = maybeObserver;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.upstream.dispose();
             this.upstream = DisposableHelper.DISPOSED;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.upstream.isDisposed();
         }
 
-        @Override // io.reactivex.CompletableObserver
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -53,13 +51,13 @@ public final class MaybeFromCompletable<T> extends Maybe<T> implements HasUpstre
             }
         }
 
-        @Override // io.reactivex.CompletableObserver, io.reactivex.MaybeObserver
+        @Override
         public void onComplete() {
             this.upstream = DisposableHelper.DISPOSED;
             this.downstream.onComplete();
         }
 
-        @Override // io.reactivex.CompletableObserver
+        @Override
         public void onError(Throwable th) {
             this.upstream = DisposableHelper.DISPOSED;
             this.downstream.onError(th);

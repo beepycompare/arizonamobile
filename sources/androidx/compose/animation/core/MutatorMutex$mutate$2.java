@@ -17,41 +17,34 @@ import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.Job;
 import kotlinx.coroutines.sync.Mutex;
 import okhttp3.internal.ws.WebSocketProtocol;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* JADX INFO: Add missing generic type declarations: [R] */
-/* compiled from: InternalMutatorMutex.kt */
 @Metadata(d1 = {"\u0000\b\n\u0002\b\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u0002H\u0001\"\u0004\b\u0000\u0010\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "R", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 1, 0}, xi = 48)
 @DebugMetadata(c = "androidx.compose.animation.core.MutatorMutex$mutate$2", f = "InternalMutatorMutex.kt", i = {0, 0, 1, 1}, l = {178, WebSocketProtocol.PAYLOAD_SHORT}, m = "invokeSuspend", n = {"mutator", "$this$withLock_u24default$iv", "mutator", "$this$withLock_u24default$iv"}, s = {"L$0", "L$1", "L$0", "L$1"}, v = 1)
-/* loaded from: classes.dex */
-public final class MutatorMutex$mutate$2<R> extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super R>, Object> {
-    final /* synthetic */ Function1<Continuation<? super R>, Object> $block;
-    final /* synthetic */ MutatePriority $priority;
-    private /* synthetic */ Object L$0;
+final class MutatorMutex$mutate$2<R> extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super R>, Object> {
+    final Function1<Continuation<? super R>, Object> $block;
+    final MutatePriority $priority;
+    private Object L$0;
     Object L$1;
     Object L$2;
     Object L$3;
     int label;
-    final /* synthetic */ MutatorMutex this$0;
+    final MutatorMutex this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public MutatorMutex$mutate$2(MutatePriority mutatePriority, MutatorMutex mutatorMutex, Function1<? super Continuation<? super R>, ? extends Object> function1, Continuation<? super MutatorMutex$mutate$2> continuation) {
+    MutatorMutex$mutate$2(MutatePriority mutatePriority, MutatorMutex mutatorMutex, Function1<? super Continuation<? super R>, ? extends Object> function1, Continuation<? super MutatorMutex$mutate$2> continuation) {
         super(2, continuation);
         this.$priority = mutatePriority;
         this.this$0 = mutatorMutex;
         this.$block = function1;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         MutatorMutex$mutate$2 mutatorMutex$mutate$2 = new MutatorMutex$mutate$2(this.$priority, this.this$0, this.$block, continuation);
         mutatorMutex$mutate$2.L$0 = obj;
         return mutatorMutex$mutate$2;
     }
 
-    @Override // kotlin.jvm.functions.Function2
-    public /* bridge */ /* synthetic */ Object invoke(CoroutineScope coroutineScope, Object obj) {
+    @Override
+    public Object invoke(CoroutineScope coroutineScope, Object obj) {
         return invoke(coroutineScope, (Continuation) ((Continuation) obj));
     }
 
@@ -59,8 +52,7 @@ public final class MutatorMutex$mutate$2<R> extends SuspendLambda implements Fun
         return ((MutatorMutex$mutate$2) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    /* JADX WARN: Type inference failed for: r1v0, types: [int, kotlinx.coroutines.sync.Mutex] */
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         MutatorMutex.Mutator mutator;
         Mutex mutex;

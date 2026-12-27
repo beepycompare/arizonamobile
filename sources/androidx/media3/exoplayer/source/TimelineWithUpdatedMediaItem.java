@@ -2,7 +2,6 @@ package androidx.media3.exoplayer.source;
 
 import androidx.media3.common.MediaItem;
 import androidx.media3.common.Timeline;
-/* loaded from: classes3.dex */
 public final class TimelineWithUpdatedMediaItem extends ForwardingTimeline {
     private final MediaItem updatedMediaItem;
 
@@ -18,7 +17,7 @@ public final class TimelineWithUpdatedMediaItem extends ForwardingTimeline {
         this.updatedMediaItem = mediaItem;
     }
 
-    @Override // androidx.media3.exoplayer.source.ForwardingTimeline, androidx.media3.common.Timeline
+    @Override
     public Timeline.Window getWindow(int i, Timeline.Window window, long j) {
         super.getWindow(i, window, j);
         window.mediaItem = this.updatedMediaItem;

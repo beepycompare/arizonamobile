@@ -1,7 +1,6 @@
 package com.google.firebase.crashlytics.internal.model;
 
 import com.google.firebase.crashlytics.internal.model.CrashlyticsReport;
-/* loaded from: classes4.dex */
 final class AutoValue_CrashlyticsReport_Session_Event_RolloutAssignment extends CrashlyticsReport.Session.Event.RolloutAssignment {
     private final String parameterKey;
     private final String parameterValue;
@@ -15,22 +14,22 @@ final class AutoValue_CrashlyticsReport_Session_Event_RolloutAssignment extends 
         this.templateVersion = j;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.RolloutAssignment
+    @Override
     public CrashlyticsReport.Session.Event.RolloutAssignment.RolloutVariant getRolloutVariant() {
         return this.rolloutVariant;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.RolloutAssignment
+    @Override
     public String getParameterKey() {
         return this.parameterKey;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.RolloutAssignment
+    @Override
     public String getParameterValue() {
         return this.parameterValue;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.RolloutAssignment
+    @Override
     public long getTemplateVersion() {
         return this.templateVersion;
     }
@@ -57,16 +56,17 @@ final class AutoValue_CrashlyticsReport_Session_Event_RolloutAssignment extends 
         return ((int) (j ^ (j >>> 32))) ^ ((((((this.rolloutVariant.hashCode() ^ 1000003) * 1000003) ^ this.parameterKey.hashCode()) * 1000003) ^ this.parameterValue.hashCode()) * 1000003);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class Builder extends CrashlyticsReport.Session.Event.RolloutAssignment.Builder {
+    static final class Builder extends CrashlyticsReport.Session.Event.RolloutAssignment.Builder {
         private String parameterKey;
         private String parameterValue;
         private CrashlyticsReport.Session.Event.RolloutAssignment.RolloutVariant rolloutVariant;
         private byte set$0;
         private long templateVersion;
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.RolloutAssignment.Builder
+        Builder() {
+        }
+
+        @Override
         public CrashlyticsReport.Session.Event.RolloutAssignment.Builder setRolloutVariant(CrashlyticsReport.Session.Event.RolloutAssignment.RolloutVariant rolloutVariant) {
             if (rolloutVariant == null) {
                 throw new NullPointerException("Null rolloutVariant");
@@ -75,7 +75,7 @@ final class AutoValue_CrashlyticsReport_Session_Event_RolloutAssignment extends 
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.RolloutAssignment.Builder
+        @Override
         public CrashlyticsReport.Session.Event.RolloutAssignment.Builder setParameterKey(String str) {
             if (str == null) {
                 throw new NullPointerException("Null parameterKey");
@@ -84,7 +84,7 @@ final class AutoValue_CrashlyticsReport_Session_Event_RolloutAssignment extends 
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.RolloutAssignment.Builder
+        @Override
         public CrashlyticsReport.Session.Event.RolloutAssignment.Builder setParameterValue(String str) {
             if (str == null) {
                 throw new NullPointerException("Null parameterValue");
@@ -93,14 +93,14 @@ final class AutoValue_CrashlyticsReport_Session_Event_RolloutAssignment extends 
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.RolloutAssignment.Builder
+        @Override
         public CrashlyticsReport.Session.Event.RolloutAssignment.Builder setTemplateVersion(long j) {
             this.templateVersion = j;
             this.set$0 = (byte) (this.set$0 | 1);
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.RolloutAssignment.Builder
+        @Override
         public CrashlyticsReport.Session.Event.RolloutAssignment build() {
             if (this.set$0 != 1 || this.rolloutVariant == null || this.parameterKey == null || this.parameterValue == null) {
                 StringBuilder sb = new StringBuilder();

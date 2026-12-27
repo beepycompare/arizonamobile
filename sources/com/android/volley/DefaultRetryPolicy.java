@@ -1,5 +1,4 @@
 package com.android.volley;
-/* loaded from: classes3.dex */
 public class DefaultRetryPolicy implements RetryPolicy {
     public static final float DEFAULT_BACKOFF_MULT = 1.0f;
     public static final int DEFAULT_MAX_RETRIES = 1;
@@ -19,12 +18,12 @@ public class DefaultRetryPolicy implements RetryPolicy {
         this.mBackoffMultiplier = f;
     }
 
-    @Override // com.android.volley.RetryPolicy
+    @Override
     public int getCurrentTimeout() {
         return this.mCurrentTimeoutMs;
     }
 
-    @Override // com.android.volley.RetryPolicy
+    @Override
     public int getCurrentRetryCount() {
         return this.mCurrentRetryCount;
     }
@@ -33,7 +32,7 @@ public class DefaultRetryPolicy implements RetryPolicy {
         return this.mBackoffMultiplier;
     }
 
-    @Override // com.android.volley.RetryPolicy
+    @Override
     public void retry(VolleyError volleyError) throws VolleyError {
         this.mCurrentRetryCount++;
         int i = this.mCurrentTimeoutMs;

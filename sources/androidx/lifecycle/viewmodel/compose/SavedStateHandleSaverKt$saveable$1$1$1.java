@@ -7,15 +7,11 @@ import kotlin.Metadata;
 import kotlin.jvm.internal.FunctionAdapter;
 import kotlin.jvm.internal.FunctionReferenceImpl;
 import kotlin.jvm.internal.Intrinsics;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: SavedStateHandleSaver.android.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes2.dex */
-public final /* synthetic */ class SavedStateHandleSaverKt$saveable$1$1$1 implements SaverScope, FunctionAdapter {
-    final /* synthetic */ SavedStateHandle.Companion $tmp0;
+final class SavedStateHandleSaverKt$saveable$1$1$1 implements SaverScope, FunctionAdapter {
+    final SavedStateHandle.Companion $tmp0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public SavedStateHandleSaverKt$saveable$1$1$1(SavedStateHandle.Companion companion) {
+    SavedStateHandleSaverKt$saveable$1$1$1(SavedStateHandle.Companion companion) {
         this.$tmp0 = companion;
     }
 
@@ -26,7 +22,7 @@ public final /* synthetic */ class SavedStateHandleSaverKt$saveable$1$1$1 implem
         return false;
     }
 
-    @Override // kotlin.jvm.internal.FunctionAdapter
+    @Override
     public final Function<?> getFunctionDelegate() {
         return new FunctionReferenceImpl(1, this.$tmp0, SavedStateHandle.Companion.class, "validateValue", "validateValue(Ljava/lang/Object;)Z", 0);
     }
@@ -35,7 +31,7 @@ public final /* synthetic */ class SavedStateHandleSaverKt$saveable$1$1$1 implem
         return getFunctionDelegate().hashCode();
     }
 
-    @Override // androidx.compose.runtime.saveable.SaverScope
+    @Override
     public final boolean canBeSaved(Object obj) {
         return this.$tmp0.validateValue(obj);
     }

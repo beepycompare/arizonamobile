@@ -20,13 +20,11 @@ import java.io.StringReader;
 import java.io.Writer;
 import java.lang.reflect.Type;
 import java.util.HashMap;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
-/* loaded from: classes5.dex */
 public final class Gson {
     private static final String JSON_NON_EXECUTABLE_PREFIX = ")]}'\n";
     final List<TypeAdapterFactory> builderFactories;
@@ -59,8 +57,7 @@ public final class Gson {
         this(GsonBuilder.DEFAULT);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Gson(GsonBuilder gsonBuilder) {
+    Gson(GsonBuilder gsonBuilder) {
         this.threadLocalAdapterResults = new ThreadLocal<>();
         this.typeTokenCache = new ConcurrentHashMap();
         this.excluder = gsonBuilder.excluder;
@@ -120,60 +117,83 @@ public final class Gson {
         return this.htmlSafe;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:17:0x0051, code lost:
-        r2.setDelegate(r4);
-        r0.put(r7, r4);
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r0v7, types: [java.util.Map] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public <T> TypeAdapter<T> getAdapter(TypeToken<T> typeToken) {
-        boolean z;
-        Objects.requireNonNull(typeToken, "type must not be null");
-        TypeAdapter<T> typeAdapter = (TypeAdapter<T>) this.typeTokenCache.get(typeToken);
-        if (typeAdapter != null) {
-            return typeAdapter;
-        }
-        Map<TypeToken<?>, TypeAdapter<?>> map = this.threadLocalAdapterResults.get();
-        if (map == null) {
-            map = new HashMap<>();
-            this.threadLocalAdapterResults.set(map);
-            z = true;
-        } else {
-            TypeAdapter<T> typeAdapter2 = (TypeAdapter<T>) map.get(typeToken);
-            if (typeAdapter2 != null) {
-                return typeAdapter2;
-            }
-            z = false;
-        }
-        try {
-            FutureTypeAdapter futureTypeAdapter = new FutureTypeAdapter();
-            map.put(typeToken, futureTypeAdapter);
-            Iterator<TypeAdapterFactory> it = this.factories.iterator();
-            TypeAdapter<T> typeAdapter3 = null;
-            while (true) {
-                if (!it.hasNext()) {
-                    break;
-                }
-                typeAdapter3 = it.next().create(this, typeToken);
-                if (typeAdapter3 != null) {
-                    break;
-                }
-            }
-            if (typeAdapter3 != null) {
-                if (z) {
-                    this.typeTokenCache.putAll(map);
-                }
-                return typeAdapter3;
-            }
-            throw new IllegalArgumentException("GSON (2.14.0) cannot handle " + typeToken);
-        } finally {
-            if (z) {
-                this.threadLocalAdapterResults.remove();
-            }
-        }
+    public <T> com.google.gson.TypeAdapter<T> getAdapter(com.google.gson.reflect.TypeToken<T> r7) {
+        /*
+            r6 = this;
+            java.lang.String r0 = "type must not be null"
+            java.util.Objects.requireNonNull(r7, r0)
+            java.util.concurrent.ConcurrentMap<com.google.gson.reflect.TypeToken<?>, com.google.gson.TypeAdapter<?>> r0 = r6.typeTokenCache
+            java.lang.Object r0 = r0.get(r7)
+            com.google.gson.TypeAdapter r0 = (com.google.gson.TypeAdapter) r0
+            if (r0 == 0) goto L10
+            return r0
+        L10:
+            java.lang.ThreadLocal<java.util.Map<com.google.gson.reflect.TypeToken<?>, com.google.gson.TypeAdapter<?>>> r0 = r6.threadLocalAdapterResults
+            java.lang.Object r0 = r0.get()
+            java.util.Map r0 = (java.util.Map) r0
+            if (r0 != 0) goto L26
+            java.util.HashMap r0 = new java.util.HashMap
+            r0.<init>()
+            java.lang.ThreadLocal<java.util.Map<com.google.gson.reflect.TypeToken<?>, com.google.gson.TypeAdapter<?>>> r1 = r6.threadLocalAdapterResults
+            r1.set(r0)
+            r1 = 1
+            goto L30
+        L26:
+            java.lang.Object r1 = r0.get(r7)
+            com.google.gson.TypeAdapter r1 = (com.google.gson.TypeAdapter) r1
+            if (r1 == 0) goto L2f
+            return r1
+        L2f:
+            r1 = 0
+        L30:
+            com.google.gson.Gson$FutureTypeAdapter r2 = new com.google.gson.Gson$FutureTypeAdapter     // Catch: java.lang.Throwable -> L7d
+            r2.<init>()     // Catch: java.lang.Throwable -> L7d
+            r0.put(r7, r2)     // Catch: java.lang.Throwable -> L7d
+            java.util.List<com.google.gson.TypeAdapterFactory> r3 = r6.factories     // Catch: java.lang.Throwable -> L7d
+            java.util.Iterator r3 = r3.iterator()     // Catch: java.lang.Throwable -> L7d
+            r4 = 0
+        L3f:
+            boolean r5 = r3.hasNext()     // Catch: java.lang.Throwable -> L7d
+            if (r5 == 0) goto L57
+            java.lang.Object r4 = r3.next()     // Catch: java.lang.Throwable -> L7d
+            com.google.gson.TypeAdapterFactory r4 = (com.google.gson.TypeAdapterFactory) r4     // Catch: java.lang.Throwable -> L7d
+            com.google.gson.TypeAdapter r4 = r4.create(r6, r7)     // Catch: java.lang.Throwable -> L7d
+            if (r4 == 0) goto L3f
+            r2.setDelegate(r4)     // Catch: java.lang.Throwable -> L7d
+            r0.put(r7, r4)     // Catch: java.lang.Throwable -> L7d
+        L57:
+            if (r1 == 0) goto L5e
+            java.lang.ThreadLocal<java.util.Map<com.google.gson.reflect.TypeToken<?>, com.google.gson.TypeAdapter<?>>> r2 = r6.threadLocalAdapterResults
+            r2.remove()
+        L5e:
+            if (r4 == 0) goto L68
+            if (r1 == 0) goto L67
+            java.util.concurrent.ConcurrentMap<com.google.gson.reflect.TypeToken<?>, com.google.gson.TypeAdapter<?>> r6 = r6.typeTokenCache
+            r6.putAll(r0)
+        L67:
+            return r4
+        L68:
+            java.lang.IllegalArgumentException r6 = new java.lang.IllegalArgumentException
+            java.lang.StringBuilder r0 = new java.lang.StringBuilder
+            java.lang.String r1 = "GSON (2.14.0) cannot handle "
+            r0.<init>(r1)
+            java.lang.StringBuilder r7 = r0.append(r7)
+            java.lang.String r7 = r7.toString()
+            r6.<init>(r7)
+            throw r6
+        L7d:
+            r7 = move-exception
+            if (r1 == 0) goto L85
+            java.lang.ThreadLocal<java.util.Map<com.google.gson.reflect.TypeToken<?>, com.google.gson.TypeAdapter<?>>> r6 = r6.threadLocalAdapterResults
+            r6.remove()
+        L85:
+            throw r7
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.gson.Gson.getAdapter(com.google.gson.reflect.TypeToken):com.google.gson.TypeAdapter");
     }
 
     public <T> TypeAdapter<T> getAdapter(Class<T> cls) {
@@ -456,9 +476,7 @@ public final class Gson {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static class FutureTypeAdapter<T> extends SerializationDelegatingTypeAdapter<T> {
+    static class FutureTypeAdapter<T> extends SerializationDelegatingTypeAdapter<T> {
         private TypeAdapter<T> delegate = null;
 
         FutureTypeAdapter() {
@@ -479,17 +497,17 @@ public final class Gson {
             throw new IllegalStateException("Adapter for type with cyclic dependency has been used before dependency has been resolved");
         }
 
-        @Override // com.google.gson.internal.bind.SerializationDelegatingTypeAdapter
+        @Override
         public TypeAdapter<T> getSerializationDelegate() {
             return delegate();
         }
 
-        @Override // com.google.gson.TypeAdapter
+        @Override
         public T read(JsonReader jsonReader) throws IOException {
             return delegate().read(jsonReader);
         }
 
-        @Override // com.google.gson.TypeAdapter
+        @Override
         public void write(JsonWriter jsonWriter, T t) throws IOException {
             delegate().write(jsonWriter, t);
         }

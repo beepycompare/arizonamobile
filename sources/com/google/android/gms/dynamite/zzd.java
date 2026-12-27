@@ -1,15 +1,12 @@
 package com.google.android.gms.dynamite;
 
 import dalvik.system.PathClassLoader;
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
 final class zzd extends PathClassLoader {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzd(String str, ClassLoader classLoader) {
+    zzd(String str, ClassLoader classLoader) {
         super(str, classLoader);
     }
 
-    @Override // java.lang.ClassLoader
+    @Override
     protected final Class loadClass(String str, boolean z) throws ClassNotFoundException {
         if (!str.startsWith("java.") && !str.startsWith("android.")) {
             try {

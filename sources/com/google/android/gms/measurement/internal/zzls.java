@@ -1,6 +1,4 @@
 package com.google.android.gms.measurement.internal;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public enum zzls {
     GOOGLE_ANALYTICS(0),
     GOOGLE_SIGNAL(1),
@@ -8,7 +6,7 @@ public enum zzls {
     SGTM_CLIENT(3),
     GOOGLE_SIGNAL_PENDING(4),
     UNKNOWN(99);
-    
+
     private final int zzg;
 
     zzls(int i) {

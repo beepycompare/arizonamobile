@@ -1,6 +1,4 @@
 package com.google.android.gms.internal.common;
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
 final class zzo extends zzn {
     static final zzp zza = new zzo();
 
@@ -8,7 +6,7 @@ final class zzo extends zzn {
         super("CharMatcher.none()");
     }
 
-    @Override // com.google.android.gms.internal.common.zzp
+    @Override
     public final boolean zza(char c) {
         throw null;
     }

@@ -8,7 +8,6 @@ import android.content.res.Resources;
 import android.os.Build;
 import android.view.LayoutInflater;
 import androidx.appcompat.R;
-/* loaded from: classes.dex */
 public class ContextThemeWrapper extends ContextWrapper {
     private static Configuration sEmptyConfig;
     private LayoutInflater mInflater;
@@ -31,7 +30,7 @@ public class ContextThemeWrapper extends ContextWrapper {
         this.mTheme = theme;
     }
 
-    @Override // android.content.ContextWrapper
+    @Override
     protected void attachBaseContext(Context context) {
         super.attachBaseContext(context);
     }
@@ -46,7 +45,7 @@ public class ContextThemeWrapper extends ContextWrapper {
         this.mOverrideConfiguration = new Configuration(configuration);
     }
 
-    @Override // android.content.ContextWrapper, android.content.Context
+    @Override
     public Resources getResources() {
         return getResourcesInternal();
     }
@@ -62,7 +61,7 @@ public class ContextThemeWrapper extends ContextWrapper {
         return this.mResources;
     }
 
-    @Override // android.content.ContextWrapper, android.content.Context
+    @Override
     public void setTheme(int i) {
         if (this.mThemeResource != i) {
             this.mThemeResource = i;
@@ -74,7 +73,7 @@ public class ContextThemeWrapper extends ContextWrapper {
         return this.mThemeResource;
     }
 
-    @Override // android.content.ContextWrapper, android.content.Context
+    @Override
     public Resources.Theme getTheme() {
         Resources.Theme theme = this.mTheme;
         if (theme != null) {
@@ -87,7 +86,7 @@ public class ContextThemeWrapper extends ContextWrapper {
         return this.mTheme;
     }
 
-    @Override // android.content.ContextWrapper, android.content.Context
+    @Override
     public Object getSystemService(String str) {
         if ("layout_inflater".equals(str)) {
             if (this.mInflater == null) {
@@ -114,7 +113,7 @@ public class ContextThemeWrapper extends ContextWrapper {
         onApplyThemeResource(this.mTheme, this.mThemeResource, z);
     }
 
-    @Override // android.content.ContextWrapper, android.content.Context
+    @Override
     public AssetManager getAssets() {
         return getResources().getAssets();
     }

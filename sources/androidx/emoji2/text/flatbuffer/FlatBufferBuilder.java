@@ -6,9 +6,8 @@ import java.nio.BufferUnderflowException;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.util.Arrays;
-/* loaded from: classes2.dex */
 public class FlatBufferBuilder {
-    static final /* synthetic */ boolean $assertionsDisabled = false;
+    static final boolean $assertionsDisabled = false;
     ByteBuffer bb;
     ByteBufferFactory bb_factory;
     boolean finished;
@@ -24,7 +23,6 @@ public class FlatBufferBuilder {
     int vtable_in_use;
     int[] vtables;
 
-    /* loaded from: classes2.dex */
     public static abstract class ByteBufferFactory {
         public abstract ByteBuffer newByteBuffer(int i);
 
@@ -91,11 +89,10 @@ public class FlatBufferBuilder {
         return this;
     }
 
-    /* loaded from: classes2.dex */
     public static final class HeapByteBufferFactory extends ByteBufferFactory {
         public static final HeapByteBufferFactory INSTANCE = new HeapByteBufferFactory();
 
-        @Override // androidx.emoji2.text.flatbuffer.FlatBufferBuilder.ByteBufferFactory
+        @Override
         public ByteBuffer newByteBuffer(int i) {
             return ByteBuffer.allocate(i).order(ByteOrder.LITTLE_ENDIAN);
         }
@@ -595,7 +592,6 @@ public class FlatBufferBuilder {
         return new ByteBufferBackedInputStream(duplicate);
     }
 
-    /* loaded from: classes2.dex */
     static class ByteBufferBackedInputStream extends InputStream {
         ByteBuffer buf;
 
@@ -603,7 +599,7 @@ public class FlatBufferBuilder {
             this.buf = byteBuffer;
         }
 
-        @Override // java.io.InputStream
+        @Override
         public int read() throws IOException {
             try {
                 return this.buf.get() & 255;

@@ -1,6 +1,4 @@
 package com.google.android.gms.internal.measurement;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public enum zzyz {
     STRING('s', zzzb.GENERAL, "-#", true),
     BOOLEAN('b', zzzb.BOOLEAN, "-", true),
@@ -12,7 +10,7 @@ public enum zzyz {
     EXPONENT('e', zzzb.FLOAT, "-#0+ (", true),
     GENERAL('g', zzzb.FLOAT, "-0+ ,(", true),
     EXPONENT_HEX('a', zzzb.FLOAT, "-#0+ ", true);
-    
+
     private static final zzyz[] zzk = new zzyz[26];
     private final char zzl;
     private final zzzb zzm;
@@ -56,8 +54,7 @@ public enum zzyz {
         return this.zzm;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final int zzd() {
+    final int zzd() {
         return this.zzn;
     }
 

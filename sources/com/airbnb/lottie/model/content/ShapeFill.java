@@ -9,7 +9,6 @@ import com.airbnb.lottie.model.animatable.AnimatableColorValue;
 import com.airbnb.lottie.model.animatable.AnimatableIntegerValue;
 import com.airbnb.lottie.model.layer.BaseLayer;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* loaded from: classes3.dex */
 public class ShapeFill implements ContentModel {
     private final AnimatableColorValue color;
     private final boolean fillEnabled;
@@ -47,7 +46,7 @@ public class ShapeFill implements ContentModel {
         return this.hidden;
     }
 
-    @Override // com.airbnb.lottie.model.content.ContentModel
+    @Override
     public Content toContent(LottieDrawable lottieDrawable, LottieComposition lottieComposition, BaseLayer baseLayer) {
         return new FillContent(lottieDrawable, baseLayer, this);
     }

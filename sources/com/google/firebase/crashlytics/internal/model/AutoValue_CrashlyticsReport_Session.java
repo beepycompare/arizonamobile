@@ -3,7 +3,6 @@ package com.google.firebase.crashlytics.internal.model;
 import com.google.firebase.crashlytics.internal.model.CrashlyticsReport;
 import com.google.firebase.encoders.annotations.Encodable;
 import java.util.List;
-/* loaded from: classes4.dex */
 final class AutoValue_CrashlyticsReport_Session extends CrashlyticsReport.Session {
     private final CrashlyticsReport.Session.Application app;
     private final String appQualitySessionId;
@@ -33,63 +32,63 @@ final class AutoValue_CrashlyticsReport_Session extends CrashlyticsReport.Sessio
         this.generatorType = i;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session
+    @Override
     public String getGenerator() {
         return this.generator;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session
+    @Override
     @Encodable.Ignore
     public String getIdentifier() {
         return this.identifier;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session
+    @Override
     public String getAppQualitySessionId() {
         return this.appQualitySessionId;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session
+    @Override
     public long getStartedAt() {
         return this.startedAt;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session
+    @Override
     public Long getEndedAt() {
         return this.endedAt;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session
+    @Override
     public boolean isCrashed() {
         return this.crashed;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session
+    @Override
     public CrashlyticsReport.Session.Application getApp() {
         return this.app;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session
+    @Override
     public CrashlyticsReport.Session.User getUser() {
         return this.user;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session
+    @Override
     public CrashlyticsReport.Session.OperatingSystem getOs() {
         return this.os;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session
+    @Override
     public CrashlyticsReport.Session.Device getDevice() {
         return this.device;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session
+    @Override
     public List<CrashlyticsReport.Session.Event> getEvents() {
         return this.events;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session
+    @Override
     public int getGeneratorType() {
         return this.generatorType;
     }
@@ -135,14 +134,12 @@ final class AutoValue_CrashlyticsReport_Session extends CrashlyticsReport.Sessio
         return this.generatorType ^ ((hashCode6 ^ (list != null ? list.hashCode() : 0)) * 1000003);
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session
+    @Override
     public CrashlyticsReport.Session.Builder toBuilder() {
         return new Builder(this);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class Builder extends CrashlyticsReport.Session.Builder {
+    static final class Builder extends CrashlyticsReport.Session.Builder {
         private CrashlyticsReport.Session.Application app;
         private String appQualitySessionId;
         private boolean crashed;
@@ -157,8 +154,7 @@ final class AutoValue_CrashlyticsReport_Session extends CrashlyticsReport.Sessio
         private long startedAt;
         private CrashlyticsReport.Session.User user;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public Builder() {
+        Builder() {
         }
 
         private Builder(CrashlyticsReport.Session session) {
@@ -177,7 +173,7 @@ final class AutoValue_CrashlyticsReport_Session extends CrashlyticsReport.Sessio
             this.set$0 = (byte) 7;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Builder
+        @Override
         public CrashlyticsReport.Session.Builder setGenerator(String str) {
             if (str == null) {
                 throw new NullPointerException("Null generator");
@@ -186,7 +182,7 @@ final class AutoValue_CrashlyticsReport_Session extends CrashlyticsReport.Sessio
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Builder
+        @Override
         public CrashlyticsReport.Session.Builder setIdentifier(String str) {
             if (str == null) {
                 throw new NullPointerException("Null identifier");
@@ -195,33 +191,33 @@ final class AutoValue_CrashlyticsReport_Session extends CrashlyticsReport.Sessio
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Builder
+        @Override
         public CrashlyticsReport.Session.Builder setAppQualitySessionId(String str) {
             this.appQualitySessionId = str;
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Builder
+        @Override
         public CrashlyticsReport.Session.Builder setStartedAt(long j) {
             this.startedAt = j;
             this.set$0 = (byte) (this.set$0 | 1);
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Builder
+        @Override
         public CrashlyticsReport.Session.Builder setEndedAt(Long l) {
             this.endedAt = l;
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Builder
+        @Override
         public CrashlyticsReport.Session.Builder setCrashed(boolean z) {
             this.crashed = z;
             this.set$0 = (byte) (this.set$0 | 2);
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Builder
+        @Override
         public CrashlyticsReport.Session.Builder setApp(CrashlyticsReport.Session.Application application) {
             if (application == null) {
                 throw new NullPointerException("Null app");
@@ -230,38 +226,38 @@ final class AutoValue_CrashlyticsReport_Session extends CrashlyticsReport.Sessio
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Builder
+        @Override
         public CrashlyticsReport.Session.Builder setUser(CrashlyticsReport.Session.User user) {
             this.user = user;
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Builder
+        @Override
         public CrashlyticsReport.Session.Builder setOs(CrashlyticsReport.Session.OperatingSystem operatingSystem) {
             this.os = operatingSystem;
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Builder
+        @Override
         public CrashlyticsReport.Session.Builder setDevice(CrashlyticsReport.Session.Device device) {
             this.device = device;
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Builder
+        @Override
         public CrashlyticsReport.Session.Builder setEvents(List<CrashlyticsReport.Session.Event> list) {
             this.events = list;
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Builder
+        @Override
         public CrashlyticsReport.Session.Builder setGeneratorType(int i) {
             this.generatorType = i;
             this.set$0 = (byte) (this.set$0 | 4);
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Builder
+        @Override
         public CrashlyticsReport.Session build() {
             if (this.set$0 != 7 || this.generator == null || this.identifier == null || this.app == null) {
                 StringBuilder sb = new StringBuilder();

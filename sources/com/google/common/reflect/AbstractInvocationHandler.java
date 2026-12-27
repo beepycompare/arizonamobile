@@ -6,14 +6,13 @@ import java.lang.reflect.Proxy;
 import java.util.Arrays;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public abstract class AbstractInvocationHandler implements InvocationHandler {
     private static final Object[] NO_ARGS = new Object[0];
 
     @CheckForNull
     protected abstract Object handleInvocation(Object proxy, Method method, Object[] args) throws Throwable;
 
-    @Override // java.lang.reflect.InvocationHandler
+    @Override
     @CheckForNull
     public final Object invoke(Object proxy, Method method, @CheckForNull Object[] args) throws Throwable {
         if (args == null) {

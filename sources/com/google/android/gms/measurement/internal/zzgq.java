@@ -9,8 +9,6 @@ import com.google.android.gms.common.internal.TelemetryLoggingOptions;
 import com.google.android.gms.tasks.OnFailureListener;
 import java.util.Arrays;
 import java.util.concurrent.atomic.AtomicLong;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzgq {
     private static zzgq zza;
     private final zzic zzb;
@@ -22,8 +20,7 @@ public final class zzgq {
         this.zzb = zzicVar;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static zzgq zza(zzic zzicVar) {
+    static zzgq zza(zzic zzicVar) {
         if (zza == null) {
             zza = new zzgq(zzicVar.zzaZ(), zzicVar);
         }
@@ -36,16 +33,15 @@ public final class zzgq {
         if (atomicLong.get() != -1 && elapsedRealtime - atomicLong.get() <= 1800000) {
             return;
         }
-        this.zzc.log(new TelemetryData(0, Arrays.asList(new MethodInvocation(36301, i2, 0, j, j2, null, null, 0, i3)))).addOnFailureListener(new OnFailureListener() { // from class: com.google.android.gms.measurement.internal.zzgp
-            @Override // com.google.android.gms.tasks.OnFailureListener
-            public final /* synthetic */ void onFailure(Exception exc) {
+        this.zzc.log(new TelemetryData(0, Arrays.asList(new MethodInvocation(36301, i2, 0, j, j2, null, null, 0, i3)))).addOnFailureListener(new OnFailureListener() {
+            @Override
+            public final void onFailure(Exception exc) {
                 zzgq.this.zzc(elapsedRealtime, exc);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzc(long j, Exception exc) {
+    final void zzc(long j, Exception exc) {
         this.zzd.set(j);
     }
 }

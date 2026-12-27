@@ -7,7 +7,6 @@ import io.reactivex.internal.subscriptions.DeferredScalarSubscription;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.Callable;
 import org.reactivestreams.Subscriber;
-/* loaded from: classes5.dex */
 public final class FlowableFromCallable<T> extends Flowable<T> implements Callable<T> {
     final Callable<? extends T> callable;
 
@@ -15,8 +14,7 @@ public final class FlowableFromCallable<T> extends Flowable<T> implements Callab
         this.callable = callable;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // io.reactivex.Flowable
+    @Override
     public void subscribeActual(Subscriber<? super T> subscriber) {
         DeferredScalarSubscription deferredScalarSubscription = new DeferredScalarSubscription(subscriber);
         subscriber.onSubscribe(deferredScalarSubscription);
@@ -32,7 +30,7 @@ public final class FlowableFromCallable<T> extends Flowable<T> implements Callab
         }
     }
 
-    @Override // java.util.concurrent.Callable
+    @Override
     public T call() throws Exception {
         return (T) ObjectHelper.requireNonNull(this.callable.call(), "The callable returned a null value");
     }

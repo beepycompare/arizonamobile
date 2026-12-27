@@ -18,7 +18,6 @@ import androidx.media3.exoplayer.trackselection.ExoTrackSelection;
 import androidx.media3.exoplayer.upstream.Allocator;
 import com.google.common.base.Preconditions;
 import java.util.ArrayList;
-/* loaded from: classes3.dex */
 public final class SilenceMediaSource extends BaseMediaSource {
     private static final int CHANNEL_COUNT = 2;
     private static final Format FORMAT;
@@ -30,24 +29,23 @@ public final class SilenceMediaSource extends BaseMediaSource {
     private final long durationUs;
     private MediaItem mediaItem;
 
-    @Override // androidx.media3.exoplayer.source.MediaSource
+    @Override
     public boolean canUpdateMediaItem(MediaItem mediaItem) {
         return true;
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource
+    @Override
     public void maybeThrowSourceInfoRefreshError() {
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource
+    @Override
     public void releasePeriod(MediaPeriod mediaPeriod) {
     }
 
-    @Override // androidx.media3.exoplayer.source.BaseMediaSource
+    @Override
     protected void releaseSourceInternal() {
     }
 
-    /* loaded from: classes3.dex */
     public static final class Factory {
         private long durationUs;
         private Object tag;
@@ -85,66 +83,65 @@ public final class SilenceMediaSource extends BaseMediaSource {
         this.mediaItem = mediaItem;
     }
 
-    @Override // androidx.media3.exoplayer.source.BaseMediaSource
+    @Override
     protected void prepareSourceInternal(TransferListener transferListener) {
         refreshSourceInfo(new SinglePeriodTimeline(this.durationUs, true, false, false, (Object) null, getMediaItem()));
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource
+    @Override
     public MediaPeriod createPeriod(MediaSource.MediaPeriodId mediaPeriodId, Allocator allocator, long j) {
         return new SilenceMediaPeriod(this.durationUs);
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource
+    @Override
     public synchronized MediaItem getMediaItem() {
         return this.mediaItem;
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource
+    @Override
     public synchronized void updateMediaItem(MediaItem mediaItem) {
         this.mediaItem = mediaItem;
     }
 
-    /* loaded from: classes3.dex */
     private static final class SilenceMediaPeriod implements MediaPeriod {
         private static final TrackGroupArray TRACKS = new TrackGroupArray(new TrackGroup(SilenceMediaSource.FORMAT));
         private final long durationUs;
         private final ArrayList<SampleStream> sampleStreams = new ArrayList<>();
 
-        @Override // androidx.media3.exoplayer.source.MediaPeriod, androidx.media3.exoplayer.source.SequenceableLoader
+        @Override
         public boolean continueLoading(LoadingInfo loadingInfo) {
             return false;
         }
 
-        @Override // androidx.media3.exoplayer.source.MediaPeriod
+        @Override
         public void discardBuffer(long j, boolean z) {
         }
 
-        @Override // androidx.media3.exoplayer.source.MediaPeriod, androidx.media3.exoplayer.source.SequenceableLoader
+        @Override
         public long getBufferedPositionUs() {
             return Long.MIN_VALUE;
         }
 
-        @Override // androidx.media3.exoplayer.source.MediaPeriod, androidx.media3.exoplayer.source.SequenceableLoader
+        @Override
         public long getNextLoadPositionUs() {
             return Long.MIN_VALUE;
         }
 
-        @Override // androidx.media3.exoplayer.source.MediaPeriod, androidx.media3.exoplayer.source.SequenceableLoader
+        @Override
         public boolean isLoading() {
             return false;
         }
 
-        @Override // androidx.media3.exoplayer.source.MediaPeriod
+        @Override
         public void maybeThrowPrepareError() {
         }
 
-        @Override // androidx.media3.exoplayer.source.MediaPeriod
+        @Override
         public long readDiscontinuity() {
             return C.TIME_UNSET;
         }
 
-        @Override // androidx.media3.exoplayer.source.MediaPeriod, androidx.media3.exoplayer.source.SequenceableLoader
+        @Override
         public void reevaluateBuffer(long j) {
         }
 
@@ -152,17 +149,17 @@ public final class SilenceMediaSource extends BaseMediaSource {
             this.durationUs = j;
         }
 
-        @Override // androidx.media3.exoplayer.source.MediaPeriod
+        @Override
         public void prepare(MediaPeriod.Callback callback, long j) {
             callback.onPrepared(this);
         }
 
-        @Override // androidx.media3.exoplayer.source.MediaPeriod
+        @Override
         public TrackGroupArray getTrackGroups() {
             return TRACKS;
         }
 
-        @Override // androidx.media3.exoplayer.source.MediaPeriod
+        @Override
         public long selectTracks(ExoTrackSelection[] exoTrackSelectionArr, boolean[] zArr, SampleStream[] sampleStreamArr, boolean[] zArr2, long j) {
             long constrainSeekPosition = constrainSeekPosition(j);
             for (int i = 0; i < exoTrackSelectionArr.length; i++) {
@@ -182,7 +179,7 @@ public final class SilenceMediaSource extends BaseMediaSource {
             return constrainSeekPosition;
         }
 
-        @Override // androidx.media3.exoplayer.source.MediaPeriod
+        @Override
         public long seekToUs(long j) {
             long constrainSeekPosition = constrainSeekPosition(j);
             for (int i = 0; i < this.sampleStreams.size(); i++) {
@@ -191,7 +188,7 @@ public final class SilenceMediaSource extends BaseMediaSource {
             return constrainSeekPosition;
         }
 
-        @Override // androidx.media3.exoplayer.source.MediaPeriod
+        @Override
         public long getAdjustedSeekPositionUs(long j, SeekParameters seekParameters) {
             return constrainSeekPosition(j);
         }
@@ -201,18 +198,17 @@ public final class SilenceMediaSource extends BaseMediaSource {
         }
     }
 
-    /* loaded from: classes3.dex */
     private static final class SilenceSampleStream implements SampleStream {
         private final long durationBytes;
         private long positionBytes;
         private boolean sentFormat;
 
-        @Override // androidx.media3.exoplayer.source.SampleStream
+        @Override
         public boolean isReady() {
             return true;
         }
 
-        @Override // androidx.media3.exoplayer.source.SampleStream
+        @Override
         public void maybeThrowError() {
         }
 
@@ -224,7 +220,7 @@ public final class SilenceMediaSource extends BaseMediaSource {
             this.positionBytes = Util.constrainValue(SilenceMediaSource.getAudioByteCount(j), 0L, this.durationBytes);
         }
 
-        @Override // androidx.media3.exoplayer.source.SampleStream
+        @Override
         public int readData(FormatHolder formatHolder, DecoderInputBuffer decoderInputBuffer, int i) {
             if (!this.sentFormat || (i & 2) != 0) {
                 formatHolder.format = SilenceMediaSource.FORMAT;
@@ -251,7 +247,7 @@ public final class SilenceMediaSource extends BaseMediaSource {
             return -4;
         }
 
-        @Override // androidx.media3.exoplayer.source.SampleStream
+        @Override
         public int skipData(long j) {
             long j2 = this.positionBytes;
             seekTo(j);
@@ -259,12 +255,10 @@ public final class SilenceMediaSource extends BaseMediaSource {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static long getAudioByteCount(long j) {
         return Util.getPcmFrameSize(2, 2) * Util.durationUsToSampleCount(j, SAMPLE_RATE_HZ);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static long getAudioPositionUs(long j) {
         return Util.sampleCountToDurationUs(j / Util.getPcmFrameSize(2, 2), SAMPLE_RATE_HZ);
     }

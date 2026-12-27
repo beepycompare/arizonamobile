@@ -6,8 +6,6 @@ import com.google.android.gms.common.api.Api;
 import com.google.android.gms.common.api.Api.AnyClient;
 import com.google.android.gms.common.api.internal.ListenerHolder;
 import com.google.android.gms.tasks.TaskCompletionSource;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public abstract class RegisterListenerMethod<A extends Api.AnyClient, L> {
     private final ListenerHolder zaa;
     private final Feature[] zab;
@@ -18,8 +16,7 @@ public abstract class RegisterListenerMethod<A extends Api.AnyClient, L> {
         this(listenerHolder, null, false, 0);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public RegisterListenerMethod(ListenerHolder<L> listenerHolder, Feature[] featureArr, boolean z, int i) {
+    protected RegisterListenerMethod(ListenerHolder<L> listenerHolder, Feature[] featureArr, boolean z, int i) {
         this.zaa = listenerHolder;
         this.zab = featureArr;
         this.zac = z;
@@ -38,8 +35,7 @@ public abstract class RegisterListenerMethod<A extends Api.AnyClient, L> {
         return this.zab;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public abstract void registerListener(A a2, TaskCompletionSource<Void> taskCompletionSource) throws RemoteException;
+    protected abstract void registerListener(A a2, TaskCompletionSource<Void> taskCompletionSource) throws RemoteException;
 
     public final boolean zaa() {
         return this.zac;

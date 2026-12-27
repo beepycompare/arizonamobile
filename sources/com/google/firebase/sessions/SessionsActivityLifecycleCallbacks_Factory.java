@@ -2,7 +2,6 @@ package com.google.firebase.sessions;
 
 import com.google.firebase.sessions.dagger.internal.Factory;
 import com.google.firebase.sessions.dagger.internal.Provider;
-/* loaded from: classes5.dex */
 public final class SessionsActivityLifecycleCallbacks_Factory implements Factory<SessionsActivityLifecycleCallbacks> {
     private final Provider<SharedSessionRepository> sharedSessionRepositoryProvider;
 
@@ -10,7 +9,7 @@ public final class SessionsActivityLifecycleCallbacks_Factory implements Factory
         this.sharedSessionRepositoryProvider = provider;
     }
 
-    @Override // javax.inject.Provider, jakarta.inject.Provider
+    @Override
     public SessionsActivityLifecycleCallbacks get() {
         return newInstance(this.sharedSessionRepositoryProvider.get());
     }

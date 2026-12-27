@@ -4,37 +4,30 @@ import android.os.IBinder;
 import android.os.IInterface;
 import android.os.Parcel;
 import android.os.RemoteException;
-/* compiled from: BaseProxy.java */
-/* loaded from: classes4.dex */
 public class a implements IInterface {
-
-    /* renamed from: a  reason: collision with root package name */
-    private final IBinder f208a;
+    private final IBinder f207a;
     private final String b = "com.google.android.finsky.externalreferrer.IGetInstallReferrerService";
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public a(IBinder iBinder) {
-        this.f208a = iBinder;
+    protected a(IBinder iBinder) {
+        this.f207a = iBinder;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final Parcel a() {
+    protected final Parcel a() {
         Parcel obtain = Parcel.obtain();
         obtain.writeInterfaceToken(this.b);
         return obtain;
     }
 
-    @Override // android.os.IInterface
+    @Override
     public final IBinder asBinder() {
-        return this.f208a;
+        return this.f207a;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final Parcel b(Parcel parcel) throws RemoteException {
+    protected final Parcel b(Parcel parcel) throws RemoteException {
         Parcel obtain = Parcel.obtain();
         try {
             try {
-                this.f208a.transact(1, parcel, obtain, 0);
+                this.f207a.transact(1, parcel, obtain, 0);
                 obtain.readException();
                 return obtain;
             } catch (RuntimeException e) {

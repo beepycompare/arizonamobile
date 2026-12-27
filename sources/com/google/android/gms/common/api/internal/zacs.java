@@ -13,8 +13,6 @@ import com.google.android.gms.common.api.Status;
 import com.google.android.gms.common.api.TransformedResult;
 import com.google.android.gms.common.internal.Preconditions;
 import java.lang.ref.WeakReference;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class zacs<R extends Result> extends TransformedResult<R> implements ResultCallback<R> {
     private final WeakReference zag;
     private final zacr zah;
@@ -53,8 +51,6 @@ public final class zacs<R extends Result> extends TransformedResult<R> implement
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: zak */
     public final void zac(Status status) {
         synchronized (this.zae) {
             this.zaf = status;
@@ -77,7 +73,6 @@ public final class zacs<R extends Result> extends TransformedResult<R> implement
         return (this.zac == null || ((GoogleApiClient) this.zag.get()) == null) ? false : true;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void zan(Result result) {
         if (result instanceof Releasable) {
             try {
@@ -90,7 +85,7 @@ public final class zacs<R extends Result> extends TransformedResult<R> implement
         }
     }
 
-    @Override // com.google.android.gms.common.api.TransformedResult
+    @Override
     public final void andFinally(ResultCallbacks<? super R> resultCallbacks) {
         synchronized (this.zae) {
             boolean z = true;
@@ -104,7 +99,7 @@ public final class zacs<R extends Result> extends TransformedResult<R> implement
         }
     }
 
-    @Override // com.google.android.gms.common.api.ResultCallback
+    @Override
     public final void onResult(Result result) {
         synchronized (this.zae) {
             if (!result.getStatus().isSuccess()) {
@@ -118,7 +113,7 @@ public final class zacs<R extends Result> extends TransformedResult<R> implement
         }
     }
 
-    @Override // com.google.android.gms.common.api.TransformedResult
+    @Override
     public final <S extends Result> TransformedResult<S> then(ResultTransform<? super R, ? extends S> resultTransform) {
         zacs zacsVar;
         synchronized (this.zae) {
@@ -143,33 +138,27 @@ public final class zacs<R extends Result> extends TransformedResult<R> implement
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zab() {
+    final void zab() {
         this.zac = null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ ResultTransform zad() {
+    final ResultTransform zad() {
         return this.zaa;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ zacs zae() {
+    final zacs zae() {
         return this.zab;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ Object zaf() {
+    final Object zaf() {
         return this.zae;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ WeakReference zag() {
+    final WeakReference zag() {
         return this.zag;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ zacr zah() {
+    final zacr zah() {
         return this.zah;
     }
 }

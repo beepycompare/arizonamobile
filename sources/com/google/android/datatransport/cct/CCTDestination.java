@@ -8,7 +8,6 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.regex.Pattern;
-/* loaded from: classes4.dex */
 public final class CCTDestination implements EncodedDestination {
     private static final String DEFAULT_API_KEY;
     static final String DEFAULT_END_POINT;
@@ -39,17 +38,17 @@ public final class CCTDestination implements EncodedDestination {
         this.apiKey = str2;
     }
 
-    @Override // com.google.android.datatransport.runtime.Destination
+    @Override
     public String getName() {
         return DESTINATION_NAME;
     }
 
-    @Override // com.google.android.datatransport.runtime.Destination
+    @Override
     public byte[] getExtras() {
         return asByteArray();
     }
 
-    @Override // com.google.android.datatransport.runtime.EncodedDestination
+    @Override
     public Set<Encoding> getSupportedEncodings() {
         return SUPPORTED_ENCODINGS;
     }

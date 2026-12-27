@@ -2,9 +2,7 @@ package com.google.firebase.installations;
 
 import com.google.android.gms.tasks.TaskCompletionSource;
 import com.google.firebase.installations.local.PersistedInstallationEntry;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public class GetAuthTokenListener implements StateListener {
+class GetAuthTokenListener implements StateListener {
     private final TaskCompletionSource<InstallationTokenResult> resultTaskCompletionSource;
     private final Utils utils;
 
@@ -13,7 +11,7 @@ public class GetAuthTokenListener implements StateListener {
         this.resultTaskCompletionSource = taskCompletionSource;
     }
 
-    @Override // com.google.firebase.installations.StateListener
+    @Override
     public boolean onStateReached(PersistedInstallationEntry persistedInstallationEntry) {
         if (!persistedInstallationEntry.isRegistered() || this.utils.isAuthTokenExpired(persistedInstallationEntry)) {
             return false;
@@ -22,7 +20,7 @@ public class GetAuthTokenListener implements StateListener {
         return true;
     }
 
-    @Override // com.google.firebase.installations.StateListener
+    @Override
     public boolean onException(Exception exc) {
         this.resultTaskCompletionSource.trySetException(exc);
         return true;

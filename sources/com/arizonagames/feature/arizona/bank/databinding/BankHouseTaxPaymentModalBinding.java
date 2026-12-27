@@ -10,7 +10,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.arizonagames.feature.arizona.bank.R;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-/* loaded from: classes3.dex */
 public final class BankHouseTaxPaymentModalBinding implements ViewBinding {
     public final TextView bankHouseTaxPaymentBankAccount;
     public final CustomCardView bankHouseTaxPaymentCash;
@@ -30,7 +29,7 @@ public final class BankHouseTaxPaymentModalBinding implements ViewBinding {
         this.bankHouseTaxPaymentPay = customCardView3;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

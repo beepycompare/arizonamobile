@@ -3,10 +3,7 @@ package com.google.android.gms.internal.measurement;
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement-base@@23.2.0 */
-/* loaded from: classes4.dex */
-public interface zzafo {
+interface zzafo {
     void zzA(List list) throws IOException;
 
     void zzB(List list) throws IOException;

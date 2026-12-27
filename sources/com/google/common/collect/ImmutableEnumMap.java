@@ -9,20 +9,16 @@ import java.lang.Enum;
 import java.util.EnumMap;
 import java.util.Map;
 import javax.annotation.CheckForNull;
-/* JADX INFO: Access modifiers changed from: package-private */
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
-public final class ImmutableEnumMap<K extends Enum<K>, V> extends ImmutableMap.IteratorBasedImmutableMap<K, V> {
+final class ImmutableEnumMap<K extends Enum<K>, V> extends ImmutableMap.IteratorBasedImmutableMap<K, V> {
     private final transient EnumMap<K, V> delegate;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.ImmutableMap
-    public boolean isPartialView() {
+    @Override
+    boolean isPartialView() {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <K extends Enum<K>, V> ImmutableMap<K, V> asImmutable(EnumMap<K, V> map) {
+    static <K extends Enum<K>, V> ImmutableMap<K, V> asImmutable(EnumMap<K, V> map) {
         int size = map.size();
         if (size != 0) {
             if (size == 1) {
@@ -39,29 +35,28 @@ public final class ImmutableEnumMap<K extends Enum<K>, V> extends ImmutableMap.I
         Preconditions.checkArgument(!delegate.isEmpty());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.ImmutableMap
-    public UnmodifiableIterator<K> keyIterator() {
+    @Override
+    UnmodifiableIterator<K> keyIterator() {
         return Iterators.unmodifiableIterator(this.delegate.keySet().iterator());
     }
 
-    @Override // java.util.Map
+    @Override
     public int size() {
         return this.delegate.size();
     }
 
-    @Override // com.google.common.collect.ImmutableMap, java.util.Map
+    @Override
     public boolean containsKey(@CheckForNull Object key) {
         return this.delegate.containsKey(key);
     }
 
-    @Override // com.google.common.collect.ImmutableMap, java.util.Map
+    @Override
     @CheckForNull
     public V get(@CheckForNull Object key) {
         return this.delegate.get(key);
     }
 
-    @Override // com.google.common.collect.ImmutableMap, java.util.Map
+    @Override
     public boolean equals(@CheckForNull Object object) {
         if (object == this) {
             return true;
@@ -72,14 +67,13 @@ public final class ImmutableEnumMap<K extends Enum<K>, V> extends ImmutableMap.I
         return this.delegate.equals(object);
     }
 
-    @Override // com.google.common.collect.ImmutableMap.IteratorBasedImmutableMap
+    @Override
     UnmodifiableIterator<Map.Entry<K, V>> entryIterator() {
         return Maps.unmodifiableEntryIterator(this.delegate.entrySet().iterator());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.ImmutableMap.IteratorBasedImmutableMap, com.google.common.collect.ImmutableMap
-    public Object writeReplace() {
+    @Override
+    Object writeReplace() {
         return new EnumSerializedForm(this.delegate);
     }
 
@@ -87,7 +81,6 @@ public final class ImmutableEnumMap<K extends Enum<K>, V> extends ImmutableMap.I
         throw new InvalidObjectException("Use EnumSerializedForm");
     }
 
-    /* loaded from: classes4.dex */
     private static class EnumSerializedForm<K extends Enum<K>, V> implements Serializable {
         private static final long serialVersionUID = 0;
         final EnumMap<K, V> delegate;

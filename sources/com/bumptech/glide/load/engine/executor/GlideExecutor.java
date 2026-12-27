@@ -18,7 +18,6 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Function;
-/* loaded from: classes4.dex */
 public final class GlideExecutor implements ExecutorService {
     static final String DEFAULT_ANIMATION_EXECUTOR_NAME = "animation";
     static final String DEFAULT_DISK_CACHE_EXECUTOR_NAME = "disk-cache";
@@ -93,67 +92,67 @@ public final class GlideExecutor implements ExecutorService {
         this.delegate = executorService;
     }
 
-    @Override // java.util.concurrent.Executor
+    @Override
     public void execute(Runnable runnable) {
         this.delegate.execute(runnable);
     }
 
-    @Override // java.util.concurrent.ExecutorService
+    @Override
     public Future<?> submit(Runnable runnable) {
         return this.delegate.submit(runnable);
     }
 
-    @Override // java.util.concurrent.ExecutorService
+    @Override
     public <T> List<Future<T>> invokeAll(Collection<? extends Callable<T>> collection) throws InterruptedException {
         return this.delegate.invokeAll(collection);
     }
 
-    @Override // java.util.concurrent.ExecutorService
+    @Override
     public <T> List<Future<T>> invokeAll(Collection<? extends Callable<T>> collection, long j, TimeUnit timeUnit) throws InterruptedException {
         return this.delegate.invokeAll(collection, j, timeUnit);
     }
 
-    @Override // java.util.concurrent.ExecutorService
+    @Override
     public <T> T invokeAny(Collection<? extends Callable<T>> collection) throws InterruptedException, ExecutionException {
         return (T) this.delegate.invokeAny(collection);
     }
 
-    @Override // java.util.concurrent.ExecutorService
+    @Override
     public <T> T invokeAny(Collection<? extends Callable<T>> collection, long j, TimeUnit timeUnit) throws InterruptedException, ExecutionException, TimeoutException {
         return (T) this.delegate.invokeAny(collection, j, timeUnit);
     }
 
-    @Override // java.util.concurrent.ExecutorService
+    @Override
     public <T> Future<T> submit(Runnable runnable, T t) {
         return this.delegate.submit(runnable, t);
     }
 
-    @Override // java.util.concurrent.ExecutorService
+    @Override
     public <T> Future<T> submit(Callable<T> callable) {
         return this.delegate.submit(callable);
     }
 
-    @Override // java.util.concurrent.ExecutorService
+    @Override
     public void shutdown() {
         this.delegate.shutdown();
     }
 
-    @Override // java.util.concurrent.ExecutorService
+    @Override
     public List<Runnable> shutdownNow() {
         return this.delegate.shutdownNow();
     }
 
-    @Override // java.util.concurrent.ExecutorService
+    @Override
     public boolean isShutdown() {
         return this.delegate.isShutdown();
     }
 
-    @Override // java.util.concurrent.ExecutorService
+    @Override
     public boolean isTerminated() {
         return this.delegate.isTerminated();
     }
 
-    @Override // java.util.concurrent.ExecutorService
+    @Override
     public boolean awaitTermination(long j, TimeUnit timeUnit) throws InterruptedException {
         return this.delegate.awaitTermination(j, timeUnit);
     }
@@ -169,11 +168,10 @@ public final class GlideExecutor implements ExecutorService {
         return bestThreadCount;
     }
 
-    /* loaded from: classes4.dex */
     public interface UncaughtThrowableStrategy {
         public static final UncaughtThrowableStrategy DEFAULT;
-        public static final UncaughtThrowableStrategy IGNORE = new UncaughtThrowableStrategy() { // from class: com.bumptech.glide.load.engine.executor.GlideExecutor.UncaughtThrowableStrategy.1
-            @Override // com.bumptech.glide.load.engine.executor.GlideExecutor.UncaughtThrowableStrategy
+        public static final UncaughtThrowableStrategy IGNORE = new UncaughtThrowableStrategy() {
+            @Override
             public void handle(Throwable th) {
             }
         };
@@ -183,8 +181,8 @@ public final class GlideExecutor implements ExecutorService {
         void handle(Throwable th);
 
         static {
-            UncaughtThrowableStrategy uncaughtThrowableStrategy = new UncaughtThrowableStrategy() { // from class: com.bumptech.glide.load.engine.executor.GlideExecutor.UncaughtThrowableStrategy.2
-                @Override // com.bumptech.glide.load.engine.executor.GlideExecutor.UncaughtThrowableStrategy
+            UncaughtThrowableStrategy uncaughtThrowableStrategy = new UncaughtThrowableStrategy() {
+                @Override
                 public void handle(Throwable th) {
                     if (th == null || !Log.isLoggable(GlideExecutor.TAG, 6)) {
                         return;
@@ -193,8 +191,8 @@ public final class GlideExecutor implements ExecutorService {
                 }
             };
             LOG = uncaughtThrowableStrategy;
-            THROW = new UncaughtThrowableStrategy() { // from class: com.bumptech.glide.load.engine.executor.GlideExecutor.UncaughtThrowableStrategy.3
-                @Override // com.bumptech.glide.load.engine.executor.GlideExecutor.UncaughtThrowableStrategy
+            THROW = new UncaughtThrowableStrategy() {
+                @Override
                 public void handle(Throwable th) {
                     if (th != null) {
                         throw new RuntimeException("Request threw uncaught throwable", th);
@@ -205,15 +203,14 @@ public final class GlideExecutor implements ExecutorService {
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class DefaultPriorityThreadFactory implements ThreadFactory {
         private DefaultPriorityThreadFactory() {
         }
 
-        @Override // java.util.concurrent.ThreadFactory
+        @Override
         public Thread newThread(Runnable runnable) {
-            return new Thread(runnable) { // from class: com.bumptech.glide.load.engine.executor.GlideExecutor.DefaultPriorityThreadFactory.1
-                @Override // java.lang.Thread, java.lang.Runnable
+            return new Thread(runnable) {
+                @Override
                 public void run() {
                     Process.setThreadPriority(9);
                     super.run();
@@ -222,9 +219,7 @@ public final class GlideExecutor implements ExecutorService {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class DefaultThreadFactory implements ThreadFactory {
+    private static final class DefaultThreadFactory implements ThreadFactory {
         private final ThreadFactory delegate;
         private final String name;
         final boolean preventNetworkOperations;
@@ -238,10 +233,10 @@ public final class GlideExecutor implements ExecutorService {
             this.preventNetworkOperations = z;
         }
 
-        @Override // java.util.concurrent.ThreadFactory
+        @Override
         public Thread newThread(final Runnable runnable) {
-            Thread newThread = this.delegate.newThread(new Runnable() { // from class: com.bumptech.glide.load.engine.executor.GlideExecutor.DefaultThreadFactory.1
-                @Override // java.lang.Runnable
+            Thread newThread = this.delegate.newThread(new Runnable() {
+                @Override
                 public void run() {
                     if (DefaultThreadFactory.this.preventNetworkOperations) {
                         StrictMode.setThreadPolicy(new StrictMode.ThreadPolicy.Builder().detectNetwork().penaltyDeath().build());
@@ -258,7 +253,6 @@ public final class GlideExecutor implements ExecutorService {
         }
     }
 
-    /* loaded from: classes4.dex */
     public static final class Builder {
         public static final long NO_THREAD_TIMEOUT = 0;
         private int corePoolSize;
@@ -313,8 +307,8 @@ public final class GlideExecutor implements ExecutorService {
             }
             DefaultThreadFactory defaultThreadFactory = new DefaultThreadFactory(this.threadFactory, this.name, this.uncaughtThrowableStrategy, this.preventNetworkOperations);
             if (this.onExecuteDecorator != null) {
-                threadPoolExecutor = new ThreadPoolExecutor(this.corePoolSize, this.maximumPoolSize, this.threadTimeoutMillis, TimeUnit.MILLISECONDS, new PriorityBlockingQueue(), defaultThreadFactory) { // from class: com.bumptech.glide.load.engine.executor.GlideExecutor.Builder.1
-                    @Override // java.util.concurrent.ThreadPoolExecutor, java.util.concurrent.Executor
+                threadPoolExecutor = new ThreadPoolExecutor(this.corePoolSize, this.maximumPoolSize, this.threadTimeoutMillis, TimeUnit.MILLISECONDS, new PriorityBlockingQueue(), defaultThreadFactory) {
+                    @Override
                     public void execute(Runnable runnable) {
                         super.execute((Runnable) Builder.this.onExecuteDecorator.apply(runnable));
                     }

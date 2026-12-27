@@ -11,15 +11,13 @@ import java.security.NoSuchAlgorithmException;
 import java.util.Arrays;
 @Immutable
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 final class MessageDigestHashFunction extends AbstractHashFunction implements Serializable {
     private final int bytes;
     private final MessageDigest prototype;
     private final boolean supportsClone;
     private final String toString;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public MessageDigestHashFunction(String algorithmName, String toString) {
+    MessageDigestHashFunction(String algorithmName, String toString) {
         MessageDigest messageDigest = getMessageDigest(algorithmName);
         this.prototype = messageDigest;
         this.bytes = messageDigest.getDigestLength();
@@ -46,7 +44,7 @@ final class MessageDigestHashFunction extends AbstractHashFunction implements Se
         }
     }
 
-    @Override // com.google.common.hash.HashFunction
+    @Override
     public int bits() {
         return this.bytes * 8;
     }
@@ -63,7 +61,7 @@ final class MessageDigestHashFunction extends AbstractHashFunction implements Se
         }
     }
 
-    @Override // com.google.common.hash.HashFunction
+    @Override
     public Hasher newHasher() {
         if (this.supportsClone) {
             try {
@@ -74,7 +72,6 @@ final class MessageDigestHashFunction extends AbstractHashFunction implements Se
         return new MessageDigestHasher(getMessageDigest(this.prototype.getAlgorithm()), this.bytes);
     }
 
-    /* loaded from: classes4.dex */
     private static final class SerializedForm implements Serializable {
         private static final long serialVersionUID = 0;
         private final String algorithmName;
@@ -100,7 +97,6 @@ final class MessageDigestHashFunction extends AbstractHashFunction implements Se
         throw new InvalidObjectException("Use SerializedForm");
     }
 
-    /* loaded from: classes4.dex */
     private static final class MessageDigestHasher extends AbstractByteHasher {
         private final int bytes;
         private final MessageDigest digest;
@@ -111,19 +107,19 @@ final class MessageDigestHashFunction extends AbstractHashFunction implements Se
             this.bytes = bytes;
         }
 
-        @Override // com.google.common.hash.AbstractByteHasher
+        @Override
         protected void update(byte b) {
             checkNotDone();
             this.digest.update(b);
         }
 
-        @Override // com.google.common.hash.AbstractByteHasher
+        @Override
         protected void update(byte[] b, int off, int len) {
             checkNotDone();
             this.digest.update(b, off, len);
         }
 
-        @Override // com.google.common.hash.AbstractByteHasher
+        @Override
         protected void update(ByteBuffer bytes) {
             checkNotDone();
             this.digest.update(bytes);
@@ -133,7 +129,7 @@ final class MessageDigestHashFunction extends AbstractHashFunction implements Se
             Preconditions.checkState(!this.done, "Cannot re-use a Hasher after calling hash() on it");
         }
 
-        @Override // com.google.common.hash.Hasher
+        @Override
         public HashCode hash() {
             checkNotDone();
             this.done = true;

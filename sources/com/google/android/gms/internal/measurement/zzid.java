@@ -3,8 +3,6 @@ package com.google.android.gms.internal.measurement;
 import androidx.compose.runtime.composer.linkbuffer.GroupFlagsKt;
 import io.appmetrica.analytics.coreutils.internal.system.ConstantDeviceInfo;
 import java.util.List;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzid extends zzadu implements zzafd {
     private static final zzid zzaw;
     private static volatile zzafj zzax;
@@ -240,125 +238,105 @@ public final class zzid extends zzadu implements zzafd {
         return zzhoVar == null ? zzho.zzc() : zzhoVar;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzaG(int i) {
+    final void zzaG(int i) {
         this.zzb |= 1;
         this.zzf = 1;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzaH(int i, zzhs zzhsVar) {
+    final void zzaH(int i, zzhs zzhsVar) {
         zzhsVar.getClass();
         zzcE();
         this.zzg.set(i, zzhsVar);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzaI(zzhs zzhsVar) {
+    final void zzaI(zzhs zzhsVar) {
         zzhsVar.getClass();
         zzcE();
         this.zzg.add(zzhsVar);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzaJ(Iterable iterable) {
+    final void zzaJ(Iterable iterable) {
         zzcE();
         zzacb.zzcg(iterable, this.zzg);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzaK() {
+    final void zzaK() {
         this.zzg = zzcy();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzaL(int i) {
+    final void zzaL(int i) {
         zzcE();
         this.zzg.remove(i);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzaM(int i, zziu zziuVar) {
+    final void zzaM(int i, zziu zziuVar) {
         zziuVar.getClass();
         zzcF();
         this.zzh.set(i, zziuVar);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzaN(zziu zziuVar) {
+    final void zzaN(zziu zziuVar) {
         zziuVar.getClass();
         zzcF();
         this.zzh.add(zziuVar);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzaO(Iterable iterable) {
+    final void zzaO(Iterable iterable) {
         zzcF();
         zzacb.zzcg(iterable, this.zzh);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzaP(int i) {
+    final void zzaP(int i) {
         zzcF();
         this.zzh.remove(i);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzaQ(long j) {
+    final void zzaQ(long j) {
         this.zzb |= 2;
         this.zzi = j;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzaR() {
+    final void zzaR() {
         this.zzb &= -3;
         this.zzi = 0L;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzaS(long j) {
+    final void zzaS(long j) {
         this.zzb |= 4;
         this.zzj = j;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzaT(long j) {
+    final void zzaT(long j) {
         this.zzb |= 8;
         this.zzk = j;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzaU(long j) {
+    final void zzaU(long j) {
         this.zzb |= 16;
         this.zzl = j;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzaV() {
+    final void zzaV() {
         this.zzb &= -17;
         this.zzl = 0L;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzaW(long j) {
+    final void zzaW(long j) {
         this.zzb |= 32;
         this.zzm = j;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzaX() {
+    final void zzaX() {
         this.zzb &= -33;
         this.zzm = 0L;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzaY(String str) {
+    final void zzaY(String str) {
         this.zzb |= 64;
         this.zzn = ConstantDeviceInfo.APP_PLATFORM;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzaZ(String str) {
+    final void zzaZ(String str) {
         str.getClass();
         this.zzb |= 128;
         this.zzo = str;
@@ -475,40 +453,34 @@ public final class zzid extends zzadu implements zzafd {
         return this.zzf;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzbA(long j) {
+    final void zzbA(long j) {
         this.zzb |= 536870912;
         this.zzL = j;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzbB(String str) {
+    final void zzbB(String str) {
         str.getClass();
         this.zzb |= Integer.MIN_VALUE;
         this.zzN = str;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzbC() {
+    final void zzbC() {
         this.zzb &= Integer.MAX_VALUE;
         this.zzN = zzaw.zzN;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzbD(int i) {
+    final void zzbD(int i) {
         this.zze |= 2;
         this.zzP = i;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzbE(zzig zzigVar) {
+    final void zzbE(zzig zzigVar) {
         zzigVar.getClass();
         this.zzR = zzigVar;
         this.zze |= 8;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzbF(Iterable iterable) {
+    final void zzbF(Iterable iterable) {
         zzaeb zzaebVar = this.zzS;
         if (!zzaebVar.zza()) {
             int size = zzaebVar.size();
@@ -517,39 +489,33 @@ public final class zzid extends zzadu implements zzafd {
         zzacb.zzcg(iterable, this.zzS);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzbG(long j) {
+    final void zzbG(long j) {
         this.zze |= 16;
         this.zzT = j;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzbH(long j) {
+    final void zzbH(long j) {
         this.zze |= 32;
         this.zzU = j;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzbI(String str) {
+    final void zzbI(String str) {
         this.zze |= 128;
         this.zzW = str;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzbJ(String str) {
+    final void zzbJ(String str) {
         str.getClass();
         this.zze |= 8192;
         this.zzac = str;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzbK() {
+    final void zzbK() {
         this.zze &= -8193;
         this.zzac = zzaw.zzac;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzbL(Iterable iterable) {
+    final void zzbL(Iterable iterable) {
         zzaef zzaefVar = this.zzad;
         if (!zzaefVar.zza()) {
             this.zzad = zzadu.zzcz(zzaefVar);
@@ -557,232 +523,196 @@ public final class zzid extends zzadu implements zzafd {
         zzacb.zzcg(iterable, this.zzad);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzbM(String str) {
+    final void zzbM(String str) {
         str.getClass();
         this.zze |= 16384;
         this.zzae = str;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzbN(long j) {
+    final void zzbN(long j) {
         this.zze |= 32768;
         this.zzaf = j;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzbO(boolean z) {
+    final void zzbO(boolean z) {
         this.zze |= 65536;
         this.zzag = z;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzbP(String str) {
+    final void zzbP(String str) {
         this.zze |= 131072;
         this.zzah = str;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzbQ(boolean z) {
+    final void zzbQ(boolean z) {
         this.zze |= 262144;
         this.zzai = z;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzbR(String str) {
+    final void zzbR(String str) {
         str.getClass();
         this.zze |= 524288;
         this.zzaj = str;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzbS(int i) {
+    final void zzbS(int i) {
         this.zze |= 1048576;
         this.zzak = i;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzbT(zzhe zzheVar) {
+    final void zzbT(zzhe zzheVar) {
         zzheVar.getClass();
         this.zzam = zzheVar;
         this.zze |= 4194304;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzbU(int i) {
+    final void zzbU(int i) {
         this.zze |= 8388608;
         this.zzan = i;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzbV(zzha zzhaVar) {
+    final void zzbV(zzha zzhaVar) {
         zzhaVar.getClass();
         this.zzao = zzhaVar;
         this.zze |= 16777216;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzbW(zzis zzisVar) {
+    final void zzbW(zzis zzisVar) {
         this.zzaq = zzisVar;
         this.zze |= 67108864;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzbX(long j) {
+    final void zzbX(long j) {
         this.zze |= 134217728;
         this.zzar = j;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzbY(zzho zzhoVar) {
+    final void zzbY(zzho zzhoVar) {
         zzhoVar.getClass();
         this.zzat = zzhoVar;
         this.zze |= 536870912;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzbZ(String str) {
+    final void zzbZ(String str) {
         str.getClass();
         this.zze |= 1073741824;
         this.zzau = str;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzba(String str) {
+    final void zzba(String str) {
         str.getClass();
         this.zzb |= 256;
         this.zzp = str;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzbb() {
+    final void zzbb() {
         this.zzb &= -257;
         this.zzp = zzaw.zzp;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzbc(String str) {
+    final void zzbc(String str) {
         str.getClass();
         this.zzb |= 512;
         this.zzq = str;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzbd(int i) {
+    final void zzbd(int i) {
         this.zzb |= 1024;
         this.zzr = i;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzbe(String str) {
+    final void zzbe(String str) {
         str.getClass();
         this.zzb |= 2048;
         this.zzs = str;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzbf(String str) {
+    final void zzbf(String str) {
         str.getClass();
         this.zzb |= 4096;
         this.zzt = str;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzbg(String str) {
+    final void zzbg(String str) {
         str.getClass();
         this.zzb |= 8192;
         this.zzu = str;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzbh(long j) {
+    final void zzbh(long j) {
         this.zzb |= 16384;
         this.zzv = j;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzbi(long j) {
+    final void zzbi(long j) {
         this.zzb |= 32768;
         this.zzw = 161000L;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzbj(String str) {
+    final void zzbj(String str) {
         str.getClass();
         this.zzb |= 65536;
         this.zzx = str;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzbk() {
+    final void zzbk() {
         this.zzb &= -65537;
         this.zzx = zzaw.zzx;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzbl(boolean z) {
+    final void zzbl(boolean z) {
         this.zzb |= 131072;
         this.zzy = z;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzbm() {
+    final void zzbm() {
         this.zzb &= -131073;
         this.zzy = false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzbn(String str) {
+    final void zzbn(String str) {
         str.getClass();
         this.zzb |= 262144;
         this.zzz = str;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzbo() {
+    final void zzbo() {
         this.zzb &= -262145;
         this.zzz = zzaw.zzz;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzbp(long j) {
+    final void zzbp(long j) {
         this.zzb |= 524288;
         this.zzA = j;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzbq(int i) {
+    final void zzbq(int i) {
         this.zzb |= 1048576;
         this.zzB = i;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzbr(String str) {
+    final void zzbr(String str) {
         this.zzb |= 2097152;
         this.zzC = str;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzbs() {
+    final void zzbs() {
         this.zzb &= -2097153;
         this.zzC = zzaw.zzC;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzbt(String str) {
+    final void zzbt(String str) {
         str.getClass();
         this.zzb |= 4194304;
         this.zzD = str;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzbu(boolean z) {
+    final void zzbu(boolean z) {
         this.zzb |= 8388608;
         this.zzE = z;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzbv(Iterable iterable) {
+    final void zzbv(Iterable iterable) {
         zzaef zzaefVar = this.zzF;
         if (!zzaefVar.zza()) {
             this.zzF = zzadu.zzcz(zzaefVar);
@@ -790,26 +720,22 @@ public final class zzid extends zzadu implements zzafd {
         zzacb.zzcg(iterable, this.zzF);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzbw() {
+    final void zzbw() {
         this.zzF = zzcy();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzbx(String str) {
+    final void zzbx(String str) {
         str.getClass();
         this.zzb |= 16777216;
         this.zzG = str;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzby(int i) {
+    final void zzby(int i) {
         this.zzb |= GroupFlagsKt.HasAuxSlotFlag;
         this.zzH = i;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzbz() {
+    final void zzbz() {
         this.zzb &= -268435457;
         this.zzK = zzaw.zzK;
     }
@@ -818,8 +744,7 @@ public final class zzid extends zzadu implements zzafd {
         return this.zzg;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzca(Iterable iterable) {
+    final void zzca(Iterable iterable) {
         zzaef zzaefVar = this.zzav;
         if (!zzaefVar.zza()) {
             this.zzav = zzadu.zzcz(zzaefVar);
@@ -915,9 +840,8 @@ public final class zzid extends zzadu implements zzafd {
         return this.zzs;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.android.gms.internal.measurement.zzadu
-    public final Object zzg(int i, Object obj, Object obj2) {
+    @Override
+    protected final Object zzg(int i, Object obj, Object obj2) {
         zzafj zzafjVar;
         int i2 = i - 1;
         if (i2 != 0) {

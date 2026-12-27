@@ -7,9 +7,7 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import android.support.v4.media.MediaDescriptionCompatApi21;
 import android.support.v4.media.MediaDescriptionCompatApi23;
-import android.support.v4.media.session.MediaSessionCompat;
 import android.text.TextUtils;
-/* loaded from: classes.dex */
 public final class MediaDescriptionCompat implements Parcelable {
     public static final long BT_FOLDER_TYPE_ALBUMS = 2;
     public static final long BT_FOLDER_TYPE_ARTISTS = 3;
@@ -18,15 +16,13 @@ public final class MediaDescriptionCompat implements Parcelable {
     public static final long BT_FOLDER_TYPE_PLAYLISTS = 5;
     public static final long BT_FOLDER_TYPE_TITLES = 1;
     public static final long BT_FOLDER_TYPE_YEARS = 6;
-    public static final Parcelable.Creator<MediaDescriptionCompat> CREATOR = new Parcelable.Creator<MediaDescriptionCompat>() { // from class: android.support.v4.media.MediaDescriptionCompat.1
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // android.os.Parcelable.Creator
+    public static final Parcelable.Creator<MediaDescriptionCompat> CREATOR = new Parcelable.Creator<MediaDescriptionCompat>() {
+        @Override
         public MediaDescriptionCompat createFromParcel(Parcel parcel) {
             return MediaDescriptionCompat.fromMediaDescription(MediaDescriptionCompatApi21.fromParcel(parcel));
         }
 
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // android.os.Parcelable.Creator
+        @Override
         public MediaDescriptionCompat[] newArray(int i) {
             return new MediaDescriptionCompat[i];
         }
@@ -48,7 +44,7 @@ public final class MediaDescriptionCompat implements Parcelable {
     private final CharSequence mSubtitle;
     private final CharSequence mTitle;
 
-    @Override // android.os.Parcelable
+    @Override
     public int describeContents() {
         return 0;
     }
@@ -108,7 +104,7 @@ public final class MediaDescriptionCompat implements Parcelable {
         return this.mMediaUri;
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public void writeToParcel(Parcel parcel, int i) {
         MediaDescriptionCompatApi21.writeToParcel(getMediaDescription(), parcel, i);
     }
@@ -136,56 +132,68 @@ public final class MediaDescriptionCompat implements Parcelable {
         return obj;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:18:0x0063  */
-    /* JADX WARN: Removed duplicated region for block: B:19:0x0067  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static MediaDescriptionCompat fromMediaDescription(Object obj) {
-        Uri uri;
-        Bundle bundle = null;
-        if (obj != null) {
-            Builder builder = new Builder();
-            builder.setMediaId(MediaDescriptionCompatApi21.getMediaId(obj));
-            builder.setTitle(MediaDescriptionCompatApi21.getTitle(obj));
-            builder.setSubtitle(MediaDescriptionCompatApi21.getSubtitle(obj));
-            builder.setDescription(MediaDescriptionCompatApi21.getDescription(obj));
-            builder.setIconBitmap(MediaDescriptionCompatApi21.getIconBitmap(obj));
-            builder.setIconUri(MediaDescriptionCompatApi21.getIconUri(obj));
-            Bundle extras = MediaDescriptionCompatApi21.getExtras(obj);
-            if (extras != null) {
-                MediaSessionCompat.ensureClassLoader(extras);
-                uri = (Uri) extras.getParcelable(DESCRIPTION_KEY_MEDIA_URI);
-            } else {
-                uri = null;
-            }
-            if (uri != null) {
-                if (!extras.containsKey(DESCRIPTION_KEY_NULL_BUNDLE_FLAG) || extras.size() != 2) {
-                    extras.remove(DESCRIPTION_KEY_MEDIA_URI);
-                    extras.remove(DESCRIPTION_KEY_NULL_BUNDLE_FLAG);
-                }
-                builder.setExtras(bundle);
-                if (uri == null) {
-                    builder.setMediaUri(uri);
-                } else {
-                    builder.setMediaUri(MediaDescriptionCompatApi23.getMediaUri(obj));
-                }
-                MediaDescriptionCompat build = builder.build();
-                build.mDescriptionObj = obj;
-                return build;
-            }
-            bundle = extras;
-            builder.setExtras(bundle);
-            if (uri == null) {
-            }
-            MediaDescriptionCompat build2 = builder.build();
-            build2.mDescriptionObj = obj;
-            return build2;
-        }
-        return null;
+    public static android.support.v4.media.MediaDescriptionCompat fromMediaDescription(java.lang.Object r8) {
+        /*
+            r0 = 0
+            if (r8 == 0) goto L74
+            android.support.v4.media.MediaDescriptionCompat$Builder r1 = new android.support.v4.media.MediaDescriptionCompat$Builder
+            r1.<init>()
+            java.lang.String r2 = android.support.v4.media.MediaDescriptionCompatApi21.getMediaId(r8)
+            r1.setMediaId(r2)
+            java.lang.CharSequence r2 = android.support.v4.media.MediaDescriptionCompatApi21.getTitle(r8)
+            r1.setTitle(r2)
+            java.lang.CharSequence r2 = android.support.v4.media.MediaDescriptionCompatApi21.getSubtitle(r8)
+            r1.setSubtitle(r2)
+            java.lang.CharSequence r2 = android.support.v4.media.MediaDescriptionCompatApi21.getDescription(r8)
+            r1.setDescription(r2)
+            android.graphics.Bitmap r2 = android.support.v4.media.MediaDescriptionCompatApi21.getIconBitmap(r8)
+            r1.setIconBitmap(r2)
+            android.net.Uri r2 = android.support.v4.media.MediaDescriptionCompatApi21.getIconUri(r8)
+            r1.setIconUri(r2)
+            android.os.Bundle r2 = android.support.v4.media.MediaDescriptionCompatApi21.getExtras(r8)
+            java.lang.String r3 = "android.support.v4.media.description.MEDIA_URI"
+            if (r2 == 0) goto L44
+            android.support.v4.media.session.MediaSessionCompat.ensureClassLoader(r2)
+            android.os.Parcelable r4 = r2.getParcelable(r3)
+            android.net.Uri r4 = (android.net.Uri) r4
+            goto L45
+        L44:
+            r4 = r0
+        L45:
+            if (r4 == 0) goto L5d
+            java.lang.String r5 = "android.support.v4.media.description.NULL_BUNDLE_FLAG"
+            boolean r6 = r2.containsKey(r5)
+            if (r6 == 0) goto L57
+            int r6 = r2.size()
+            r7 = 2
+            if (r6 != r7) goto L57
+            goto L5e
+        L57:
+            r2.remove(r3)
+            r2.remove(r5)
+        L5d:
+            r0 = r2
+        L5e:
+            r1.setExtras(r0)
+            if (r4 == 0) goto L67
+            r1.setMediaUri(r4)
+            goto L6e
+        L67:
+            android.net.Uri r0 = android.support.v4.media.MediaDescriptionCompatApi23.getMediaUri(r8)
+            r1.setMediaUri(r0)
+        L6e:
+            android.support.v4.media.MediaDescriptionCompat r0 = r1.build()
+            r0.mDescriptionObj = r8
+        L74:
+            return r0
+        */
+        throw new UnsupportedOperationException("Method not decompiled: android.support.v4.media.MediaDescriptionCompat.fromMediaDescription(java.lang.Object):android.support.v4.media.MediaDescriptionCompat");
     }
 
-    /* loaded from: classes.dex */
     public static final class Builder {
         private CharSequence mDescription;
         private Bundle mExtras;

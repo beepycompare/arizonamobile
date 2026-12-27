@@ -9,7 +9,6 @@ import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 import com.bumptech.glide.util.Preconditions;
-/* loaded from: classes4.dex */
 public class FixedSizeDrawable extends Drawable {
     private final RectF bounds;
     private final Matrix matrix;
@@ -31,14 +30,14 @@ public class FixedSizeDrawable extends Drawable {
         this.bounds = new RectF();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void setBounds(int i, int i2, int i3, int i4) {
         super.setBounds(i, i2, i3, i4);
         this.bounds.set(i, i2, i3, i4);
         updateMatrix();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void setBounds(Rect rect) {
         super.setBounds(rect);
         this.bounds.set(rect);
@@ -49,101 +48,101 @@ public class FixedSizeDrawable extends Drawable {
         this.matrix.setRectToRect(this.wrappedRect, this.bounds, Matrix.ScaleToFit.CENTER);
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void setChangingConfigurations(int i) {
         this.wrapped.setChangingConfigurations(i);
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getChangingConfigurations() {
         return this.wrapped.getChangingConfigurations();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     @Deprecated
     public void setDither(boolean z) {
         this.wrapped.setDither(z);
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void setFilterBitmap(boolean z) {
         this.wrapped.setFilterBitmap(z);
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public Drawable.Callback getCallback() {
         return this.wrapped.getCallback();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getAlpha() {
         return this.wrapped.getAlpha();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void setColorFilter(int i, PorterDuff.Mode mode) {
         this.wrapped.setColorFilter(i, mode);
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void clearColorFilter() {
         this.wrapped.clearColorFilter();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public Drawable getCurrent() {
         return this.wrapped.getCurrent();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public boolean setVisible(boolean z, boolean z2) {
         return this.wrapped.setVisible(z, z2);
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getIntrinsicWidth() {
         return this.state.width;
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getIntrinsicHeight() {
         return this.state.height;
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getMinimumWidth() {
         return this.wrapped.getMinimumWidth();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getMinimumHeight() {
         return this.wrapped.getMinimumHeight();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public boolean getPadding(Rect rect) {
         return this.wrapped.getPadding(rect);
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void invalidateSelf() {
         super.invalidateSelf();
         this.wrapped.invalidateSelf();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void unscheduleSelf(Runnable runnable) {
         super.unscheduleSelf(runnable);
         this.wrapped.unscheduleSelf(runnable);
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void scheduleSelf(Runnable runnable, long j) {
         super.scheduleSelf(runnable, j);
         this.wrapped.scheduleSelf(runnable, j);
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void draw(Canvas canvas) {
         canvas.save();
         canvas.concat(this.matrix);
@@ -151,22 +150,22 @@ public class FixedSizeDrawable extends Drawable {
         canvas.restore();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void setAlpha(int i) {
         this.wrapped.setAlpha(i);
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void setColorFilter(ColorFilter colorFilter) {
         this.wrapped.setColorFilter(colorFilter);
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getOpacity() {
         return this.wrapped.getOpacity();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public Drawable mutate() {
         if (!this.mutated && super.mutate() == this) {
             this.wrapped = this.wrapped.mutate();
@@ -176,18 +175,17 @@ public class FixedSizeDrawable extends Drawable {
         return this;
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public Drawable.ConstantState getConstantState() {
         return this.state;
     }
 
-    /* loaded from: classes4.dex */
     static final class State extends Drawable.ConstantState {
         final int height;
         final int width;
         private final Drawable.ConstantState wrapped;
 
-        @Override // android.graphics.drawable.Drawable.ConstantState
+        @Override
         public int getChangingConfigurations() {
             return 0;
         }
@@ -202,12 +200,12 @@ public class FixedSizeDrawable extends Drawable {
             this.height = i2;
         }
 
-        @Override // android.graphics.drawable.Drawable.ConstantState
+        @Override
         public Drawable newDrawable() {
             return new FixedSizeDrawable(this, this.wrapped.newDrawable());
         }
 
-        @Override // android.graphics.drawable.Drawable.ConstantState
+        @Override
         public Drawable newDrawable(Resources resources) {
             return new FixedSizeDrawable(this, this.wrapped.newDrawable(resources));
         }

@@ -8,15 +8,13 @@ import com.airbnb.lottie.model.animatable.AnimatableValue;
 import com.airbnb.lottie.model.content.PolystarShape;
 import com.airbnb.lottie.parser.moshi.JsonReader;
 import java.io.IOException;
-/* loaded from: classes3.dex */
 class PolystarShapeParser {
     private static final JsonReader.Options NAMES = JsonReader.Options.of("nm", "sy", "pt", TtmlNode.TAG_P, "r", "or", "os", "ir", "is", "hd", "d");
 
     private PolystarShapeParser() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static PolystarShape parse(JsonReader jsonReader, LottieComposition lottieComposition, int i) throws IOException {
+    static PolystarShape parse(JsonReader jsonReader, LottieComposition lottieComposition, int i) throws IOException {
         boolean z = false;
         boolean z2 = i == 3;
         String str = null;

@@ -31,6 +31,7 @@ import kotlinx.coroutines.CoroutineScopeKt;
 import kotlinx.coroutines.Dispatchers;
 import kotlinx.coroutines.Job;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
+import ru.mrlargha.feature.battlepassWinter2025.data.ArizonaBattlePassContract;
 import ru.mrlargha.feature.battlepassWinter2025.data.BattlePassLevelSetData;
 import ru.mrlargha.feature.battlepassWinter2025.data.BattlePassPremiumData;
 import ru.mrlargha.feature.battlepassWinter2025.data.MainBattlePassInfo;
@@ -38,9 +39,7 @@ import ru.mrlargha.feature.battlepassWinter2025.databinding.WinterBattlepassBuyP
 import ru.mrlargha.feature.battlepassWinter2025.databinding.WinterBattlepassConvertBattlecoinsLayoutBinding;
 import ru.mrlargha.feature.battlepassWinter2025.databinding.WinterBattlepassLayoutBinding;
 import ru.mrlargha.feature.battlepassWinter2025.databinding.WinterBattlepassLevelSetsLayoutBinding;
-/* compiled from: BattlePassPurchaseController.kt */
-@Metadata(d1 = {"\u0000\u0092\u0001\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\b\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\r\n\u0002\b\u0006\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\t\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0012\n\u0002\u0010\u0007\n\u0002\b\u0007\b\u0000\u0018\u0000 U2\u00020\u0001:\u0001UB\u0091\u0001\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\u0006\u0010\b\u001a\u00020\t\u0012\u0006\u0010\n\u001a\u00020\u000b\u0012\u0006\u0010\f\u001a\u00020\r\u0012\u0006\u0010\u000e\u001a\u00020\r\u0012\u0018\u0010\u000f\u001a\u0014\u0012\u0004\u0012\u00020\u0011\u0012\u0004\u0012\u00020\r\u0012\u0004\u0012\u00020\u00120\u0010\u00126\u0010\u0013\u001a2\u0012\u0013\u0012\u00110\u0014¢\u0006\f\b\u0015\u0012\b\b\u0016\u0012\u0004\b\b(\u0017\u0012\u0013\u0012\u00110\u0014¢\u0006\f\b\u0015\u0012\b\b\u0016\u0012\u0004\b\b(\u0018\u0012\u0004\u0012\u00020\u00120\u0010¢\u0006\u0004\b\u0019\u0010\u001aJ\u0006\u0010$\u001a\u00020\u0012J\u0010\u0010%\u001a\u00020\u00122\b\u0010&\u001a\u0004\u0018\u00010'J\b\u0010(\u001a\u00020)H\u0002J\u000e\u0010*\u001a\u00020\u00122\u0006\u0010+\u001a\u00020\u0014J\u000e\u0010,\u001a\u00020\u00122\u0006\u0010-\u001a\u00020\u0014J\u0014\u0010.\u001a\u00020\u00122\f\u0010/\u001a\b\u0012\u0004\u0012\u00020100J\u0014\u00102\u001a\u00020\u00122\f\u00103\u001a\b\u0012\u0004\u0012\u00020400J\u000e\u00105\u001a\u00020\u00122\u0006\u00106\u001a\u000207J0\u00108\u001a\u00020\u00122\u0006\u00109\u001a\u00020:2\u0006\u0010;\u001a\u00020<2\u0006\u0010=\u001a\u00020:2\u0006\u0010>\u001a\u00020:2\u0006\u0010?\u001a\u000201H\u0002J*\u0010@\u001a\u00020\u00122\b\u0010A\u001a\u0004\u0018\u00010:2\u0006\u0010>\u001a\u00020:2\u0006\u00109\u001a\u00020:2\u0006\u0010B\u001a\u000204H\u0002J\u0010\u0010C\u001a\u00020\u00122\u0006\u0010D\u001a\u000207H\u0002J\u0010\u0010E\u001a\u00020\r2\u0006\u0010F\u001a\u000207H\u0002J\u0012\u0010G\u001a\u00020\u00122\b\u0010H\u001a\u0004\u0018\u00010\rH\u0002J\b\u0010I\u001a\u00020\u0012H\u0002J\u0010\u0010J\u001a\u00020\u00122\u0006\u0010K\u001a\u00020\u000bH\u0002J$\u0010L\u001a\u00020\u0012*\u00020:2\u0006\u0010M\u001a\u00020\r2\u0006\u0010N\u001a\u00020O2\u0006\u0010P\u001a\u00020\u000bH\u0002J\u0014\u0010Q\u001a\u00020\u0012*\u00020:2\u0006\u0010R\u001a\u00020\u000bH\u0002J\u0010\u0010S\u001a\u00020\r2\u0006\u0010T\u001a\u00020\u0014H\u0002R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000R \u0010\u000f\u001a\u0014\u0012\u0004\u0012\u00020\u0011\u0012\u0004\u0012\u00020\r\u0012\u0004\u0012\u00020\u00120\u0010X\u0082\u0004¢\u0006\u0002\n\u0000R>\u0010\u0013\u001a2\u0012\u0013\u0012\u00110\u0014¢\u0006\f\b\u0015\u0012\b\b\u0016\u0012\u0004\b\b(\u0017\u0012\u0013\u0012\u00110\u0014¢\u0006\f\b\u0015\u0012\b\b\u0016\u0012\u0004\b\b(\u0018\u0012\u0004\u0012\u00020\u00120\u0010X\u0082\u0004¢\u0006\u0002\n\u0000R\u001e\u0010\u001c\u001a\u00020\u000b2\u0006\u0010\u001b\u001a\u00020\u000b@BX\u0086\u000e¢\u0006\b\n\u0000\u001a\u0004\b\u001c\u0010\u001dR\u001e\u0010\u001e\u001a\u00020\u000b2\u0006\u0010\u001b\u001a\u00020\u000b@BX\u0086\u000e¢\u0006\b\n\u0000\u001a\u0004\b\u001e\u0010\u001dR\u0010\u0010\u001f\u001a\u0004\u0018\u00010 X\u0082\u000e¢\u0006\u0002\n\u0000R\u0012\u0010!\u001a\u0004\u0018\u00010\u0014X\u0082\u000e¢\u0006\u0004\n\u0002\u0010\"R\u0010\u0010#\u001a\u0004\u0018\u00010\rX\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006V"}, d2 = {"Lru/mrlargha/feature/battlepassWinter2025/BattlePassPurchaseController;", "", "targetActivity", "Landroid/app/Activity;", "binding", "Lru/mrlargha/feature/battlepassWinter2025/databinding/WinterBattlepassLayoutBinding;", "premiumAction", "Lru/mrlargha/feature/battlepassWinter2025/BattlePassPremiumActionViews;", "scope", "Lkotlinx/coroutines/CoroutineScope;", "isArizona", "", "levelSetBuyText", "", "levelSetUnavailableText", "loadArizonaPremiumImage", "Lkotlin/Function2;", "Landroid/widget/ImageView;", "", "notifyClick", "", "Lkotlin/ParameterName;", "name", TtmlNode.ATTR_ID, "subId", "<init>", "(Landroid/app/Activity;Lru/mrlargha/feature/battlepassWinter2025/databinding/WinterBattlepassLayoutBinding;Lru/mrlargha/feature/battlepassWinter2025/BattlePassPremiumActionViews;Lkotlinx/coroutines/CoroutineScope;ZLjava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;)V", "value", "isLevelPageLocked", "()Z", "isPremiumPageLocked", "blockTimerJob", "Lkotlinx/coroutines/Job;", "currentBattlePassLevel", "Ljava/lang/Integer;", "blockTimerText", "setupLevelBuyPage", "setupBuyPremiumPage", "info", "Lru/mrlargha/feature/battlepassWinter2025/data/MainBattlePassInfo;", "buildRodinaPremiumRewardsText", "", "updatePremiumButtonsVisibility", "premium", "updateLevelSetButtonsAvailability", FirebaseAnalytics.Param.LEVEL, "updateBattlePassPremium", "premiumList", "", "Lru/mrlargha/feature/battlepassWinter2025/data/BattlePassPremiumData;", "updateLevelSetsInfo", "levelSets", "Lru/mrlargha/feature/battlepassWinter2025/data/BattlePassLevelSetData;", "checkAvailableBp", "targetUnixTime", "", "bindPremiumPrice", "discountText", "Landroid/widget/TextView;", "discountPercentBox", "Landroid/view/View;", "discountPercentText", "priceText", "premiumData", "setupLevelSetText", "lvlText", "levelData", "startLeftTimer", "remainingMillis", "setLeftTime", "leftTime", "updateBlockTime", "time", "refreshLevelSetButtonStates", "updateMinimumLevelLockVisuals", "isLocked", "setLevelSetButtonState", "text", "visualAlpha", "", "enabled", "setLevelSetButtonAvailability", "isAvailable", "formatRubPrice", FirebaseAnalytics.Param.PRICE, "Companion", "battle-pass"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
+@Metadata(d1 = {"\u0000\u0092\u0001\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\b\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\r\n\u0002\b\u0006\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\t\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0012\n\u0002\u0010\u0007\n\u0002\b\u0007\b\u0000\u0018\u0000 U2\u00020\u0001:\u0001UB\u0091\u0001\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\u0006\u0010\b\u001a\u00020\t\u0012\u0006\u0010\n\u001a\u00020\u000b\u0012\u0006\u0010\f\u001a\u00020\r\u0012\u0006\u0010\u000e\u001a\u00020\r\u0012\u0018\u0010\u000f\u001a\u0014\u0012\u0004\u0012\u00020\u0011\u0012\u0004\u0012\u00020\r\u0012\u0004\u0012\u00020\u00120\u0010\u00126\u0010\u0013\u001a2\u0012\u0013\u0012\u00110\u0014¢\u0006\f\b\u0015\u0012\b\b\u0016\u0012\u0004\b\b(\u0017\u0012\u0013\u0012\u00110\u0014¢\u0006\f\b\u0015\u0012\b\b\u0016\u0012\u0004\b\b(\u0018\u0012\u0004\u0012\u00020\u00120\u0010¢\u0006\u0004\b\u0019\u0010\u001aJ\u0006\u0010$\u001a\u00020\u0012J\u0010\u0010%\u001a\u00020\u00122\b\u0010&\u001a\u0004\u0018\u00010'J\b\u0010(\u001a\u00020)H\u0002J\u000e\u0010*\u001a\u00020\u00122\u0006\u0010+\u001a\u00020\u0014J\u000e\u0010,\u001a\u00020\u00122\u0006\u0010-\u001a\u00020\u0014J\u0014\u0010.\u001a\u00020\u00122\f\u0010/\u001a\b\u0012\u0004\u0012\u00020100J\u0014\u00102\u001a\u00020\u00122\f\u00103\u001a\b\u0012\u0004\u0012\u00020400J\u000e\u00105\u001a\u00020\u00122\u0006\u00106\u001a\u000207J0\u00108\u001a\u00020\u00122\u0006\u00109\u001a\u00020:2\u0006\u0010;\u001a\u00020<2\u0006\u0010=\u001a\u00020:2\u0006\u0010>\u001a\u00020:2\u0006\u0010?\u001a\u000201H\u0002J*\u0010@\u001a\u00020\u00122\b\u0010A\u001a\u0004\u0018\u00010:2\u0006\u0010>\u001a\u00020:2\u0006\u00109\u001a\u00020:2\u0006\u0010B\u001a\u000204H\u0002J\u0010\u0010C\u001a\u00020\u00122\u0006\u0010D\u001a\u000207H\u0002J\u0010\u0010E\u001a\u00020\r2\u0006\u0010F\u001a\u000207H\u0002J\u0012\u0010G\u001a\u00020\u00122\b\u0010H\u001a\u0004\u0018\u00010\rH\u0002J\b\u0010I\u001a\u00020\u0012H\u0002J\u0010\u0010J\u001a\u00020\u00122\u0006\u0010K\u001a\u00020\u000bH\u0002J$\u0010L\u001a\u00020\u0012*\u00020:2\u0006\u0010M\u001a\u00020\r2\u0006\u0010N\u001a\u00020O2\u0006\u0010P\u001a\u00020\u000bH\u0002J\u0014\u0010Q\u001a\u00020\u0012*\u00020:2\u0006\u0010R\u001a\u00020\u000bH\u0002J\u0010\u0010S\u001a\u00020\r2\u0006\u0010T\u001a\u00020\u0014H\u0002R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000R \u0010\u000f\u001a\u0014\u0012\u0004\u0012\u00020\u0011\u0012\u0004\u0012\u00020\r\u0012\u0004\u0012\u00020\u00120\u0010X\u0082\u0004¢\u0006\u0002\n\u0000R>\u0010\u0013\u001a2\u0012\u0013\u0012\u00110\u0014¢\u0006\f\b\u0015\u0012\b\b\u0016\u0012\u0004\b\b(\u0017\u0012\u0013\u0012\u00110\u0014¢\u0006\f\b\u0015\u0012\b\b\u0016\u0012\u0004\b\b(\u0018\u0012\u0004\u0012\u00020\u00120\u0010X\u0082\u0004¢\u0006\u0002\n\u0000R\u001e\u0010\u001c\u001a\u00020\u000b2\u0006\u0010\u001b\u001a\u00020\u000b@BX\u0086\u000e¢\u0006\b\n\u0000\u001a\u0004\b\u001c\u0010\u001dR\u001e\u0010\u001e\u001a\u00020\u000b2\u0006\u0010\u001b\u001a\u00020\u000b@BX\u0086\u000e¢\u0006\b\n\u0000\u001a\u0004\b\u001e\u0010\u001dR\u0010\u0010\u001f\u001a\u0004\u0018\u00010 X\u0082\u000e¢\u0006\u0002\n\u0000R\u0012\u0010!\u001a\u0004\u0018\u00010\u0014X\u0082\u000e¢\u0006\u0004\n\u0002\u0010\"R\u0010\u0010#\u001a\u0004\u0018\u00010\rX\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006V"}, d2 = {"Lru/mrlargha/feature/battlepassWinter2025/BattlePassPurchaseController;", "", "targetActivity", "Landroid/app/Activity;", "binding", "Lru/mrlargha/feature/battlepassWinter2025/databinding/WinterBattlepassLayoutBinding;", "premiumAction", "Lru/mrlargha/feature/battlepassWinter2025/BattlePassPremiumActionViews;", "scope", "Lkotlinx/coroutines/CoroutineScope;", "isArizona", "", "levelSetBuyText", "", "levelSetUnavailableText", "loadArizonaPremiumImage", "Lkotlin/Function2;", "Landroid/widget/ImageView;", "", "notifyClick", "", "Lkotlin/ParameterName;", "name", TtmlNode.ATTR_ID, "subId", "<init>", "(Landroid/app/Activity;Lru/mrlargha/feature/battlepassWinter2025/databinding/WinterBattlepassLayoutBinding;Lru/mrlargha/feature/battlepassWinter2025/BattlePassPremiumActionViews;Lkotlinx/coroutines/CoroutineScope;ZLjava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;)V", "value", "isLevelPageLocked", "()Z", "isPremiumPageLocked", "blockTimerJob", "Lkotlinx/coroutines/Job;", "currentBattlePassLevel", "Ljava/lang/Integer;", "blockTimerText", "setupLevelBuyPage", "setupBuyPremiumPage", "info", "Lru/mrlargha/feature/battlepassWinter2025/data/MainBattlePassInfo;", "buildRodinaPremiumRewardsText", "", "updatePremiumButtonsVisibility", ArizonaBattlePassContract.PAGE_PREMIUM, "updateLevelSetButtonsAvailability", FirebaseAnalytics.Param.LEVEL, "updateBattlePassPremium", "premiumList", "", "Lru/mrlargha/feature/battlepassWinter2025/data/BattlePassPremiumData;", "updateLevelSetsInfo", "levelSets", "Lru/mrlargha/feature/battlepassWinter2025/data/BattlePassLevelSetData;", "checkAvailableBp", "targetUnixTime", "", "bindPremiumPrice", "discountText", "Landroid/widget/TextView;", "discountPercentBox", "Landroid/view/View;", "discountPercentText", "priceText", "premiumData", "setupLevelSetText", "lvlText", "levelData", "startLeftTimer", "remainingMillis", "setLeftTime", "leftTime", "updateBlockTime", "time", "refreshLevelSetButtonStates", "updateMinimumLevelLockVisuals", "isLocked", "setLevelSetButtonState", "text", "visualAlpha", "", "enabled", "setLevelSetButtonAvailability", "isAvailable", "formatRubPrice", FirebaseAnalytics.Param.PRICE, "Companion", "battle-pass"}, k = 1, mv = {2, 4, 0}, xi = 48)
 public final class BattlePassPurchaseController {
     @Deprecated
     public static final String BUY_TEXT = "Купить";
@@ -85,7 +84,6 @@ public final class BattlePassPurchaseController {
     private static final Companion Companion = new Companion(null);
     private static final List<String> ARIZONA_PREMIUM_IMAGE_IDS = CollectionsKt.listOf((Object[]) new String[]{"1001", "1002", "1003"});
 
-    /* JADX WARN: Multi-variable type inference failed */
     public BattlePassPurchaseController(Activity targetActivity, WinterBattlepassLayoutBinding binding, BattlePassPremiumActionViews premiumAction, CoroutineScope scope, boolean z, String levelSetBuyText, String levelSetUnavailableText, Function2<? super ImageView, ? super String, Unit> loadArizonaPremiumImage, Function2<? super Integer, ? super Integer, Unit> notifyClick) {
         Intrinsics.checkNotNullParameter(targetActivity, "targetActivity");
         Intrinsics.checkNotNullParameter(binding, "binding");
@@ -117,26 +115,26 @@ public final class BattlePassPurchaseController {
 
     public final void setupLevelBuyPage() {
         WinterBattlepassLevelSetsLayoutBinding winterBattlepassLevelSetsLayoutBinding = this.binding.battlepassLevelSetsPage;
-        winterBattlepassLevelSetsLayoutBinding.silverPriceButton.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.battlepassWinter2025.BattlePassPurchaseController$$ExternalSyntheticLambda0
-            @Override // android.view.View.OnClickListener
+        winterBattlepassLevelSetsLayoutBinding.silverPriceButton.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 BattlePassPurchaseController.setupLevelBuyPage$lambda$0$0(BattlePassPurchaseController.this, view);
             }
         });
-        winterBattlepassLevelSetsLayoutBinding.goldPriceButton.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.battlepassWinter2025.BattlePassPurchaseController$$ExternalSyntheticLambda1
-            @Override // android.view.View.OnClickListener
+        winterBattlepassLevelSetsLayoutBinding.goldPriceButton.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 BattlePassPurchaseController.setupLevelBuyPage$lambda$0$1(BattlePassPurchaseController.this, view);
             }
         });
-        winterBattlepassLevelSetsLayoutBinding.epicPriceButton.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.battlepassWinter2025.BattlePassPurchaseController$$ExternalSyntheticLambda2
-            @Override // android.view.View.OnClickListener
+        winterBattlepassLevelSetsLayoutBinding.epicPriceButton.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 BattlePassPurchaseController.setupLevelBuyPage$lambda$0$2(BattlePassPurchaseController.this, view);
             }
         });
-        winterBattlepassLevelSetsLayoutBinding.legendaryPriceButton.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.battlepassWinter2025.BattlePassPurchaseController$$ExternalSyntheticLambda3
-            @Override // android.view.View.OnClickListener
+        winterBattlepassLevelSetsLayoutBinding.legendaryPriceButton.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 BattlePassPurchaseController.setupLevelBuyPage$lambda$0$3(BattlePassPurchaseController.this, view);
             }
@@ -152,22 +150,18 @@ public final class BattlePassPurchaseController {
         refreshLevelSetButtonStates();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupLevelBuyPage$lambda$0$0(BattlePassPurchaseController battlePassPurchaseController, View view) {
         battlePassPurchaseController.notifyClick.invoke(0, 7);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupLevelBuyPage$lambda$0$1(BattlePassPurchaseController battlePassPurchaseController, View view) {
         battlePassPurchaseController.notifyClick.invoke(1, 7);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupLevelBuyPage$lambda$0$2(BattlePassPurchaseController battlePassPurchaseController, View view) {
         battlePassPurchaseController.notifyClick.invoke(2, 7);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupLevelBuyPage$lambda$0$3(BattlePassPurchaseController battlePassPurchaseController, View view) {
         battlePassPurchaseController.notifyClick.invoke(3, 7);
     }
@@ -208,8 +202,8 @@ public final class BattlePassPurchaseController {
         if (mainBattlePassInfo != null) {
             int premium = mainBattlePassInfo.getPremium();
             if (premium == 0) {
-                winterBattlepassBuyPremiumLayoutBinding.premiumPriceButton.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.battlepassWinter2025.BattlePassPurchaseController$$ExternalSyntheticLambda4
-                    @Override // android.view.View.OnClickListener
+                winterBattlepassBuyPremiumLayoutBinding.premiumPriceButton.setOnClickListener(new View.OnClickListener() {
+                    @Override
                     public final void onClick(View view) {
                         BattlePassPurchaseController.setupBuyPremiumPage$lambda$0$0$0(BattlePassPurchaseController.this, view);
                     }
@@ -222,8 +216,8 @@ public final class BattlePassPurchaseController {
                 winterBattlepassBuyPremiumLayoutBinding.premiumPriceButton.setAlpha(0.5f);
             }
         }
-        winterBattlepassBuyPremiumLayoutBinding.premiumPlusPriceButton.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.battlepassWinter2025.BattlePassPurchaseController$$ExternalSyntheticLambda5
-            @Override // android.view.View.OnClickListener
+        winterBattlepassBuyPremiumLayoutBinding.premiumPlusPriceButton.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 BattlePassPurchaseController.setupBuyPremiumPage$lambda$0$1(BattlePassPurchaseController.this, view);
             }
@@ -242,8 +236,8 @@ public final class BattlePassPurchaseController {
             Intrinsics.checkNotNullExpressionValue(component1, "component1(...)");
             ImageView imageView = (ImageView) component1;
             this.loadArizonaPremiumImage.invoke(imageView, (String) pair.component2());
-            imageView.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.battlepassWinter2025.BattlePassPurchaseController$$ExternalSyntheticLambda6
-                @Override // android.view.View.OnClickListener
+            imageView.setOnClickListener(new View.OnClickListener() {
+                @Override
                 public final void onClick(View view) {
                     BattlePassPurchaseController.setupBuyPremiumPage$lambda$0$2$0(BattlePassPurchaseController.this, i, view);
                 }
@@ -252,17 +246,14 @@ public final class BattlePassPurchaseController {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupBuyPremiumPage$lambda$0$0$0(BattlePassPurchaseController battlePassPurchaseController, View view) {
         battlePassPurchaseController.notifyClick.invoke(0, 6);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupBuyPremiumPage$lambda$0$1(BattlePassPurchaseController battlePassPurchaseController, View view) {
         battlePassPurchaseController.notifyClick.invoke(1, 6);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupBuyPremiumPage$lambda$0$2$0(BattlePassPurchaseController battlePassPurchaseController, int i, View view) {
         battlePassPurchaseController.notifyClick.invoke(Integer.valueOf(i + 1), 32);
     }
@@ -427,12 +418,10 @@ public final class BattlePassPurchaseController {
         this.blockTimerJob = launch$default;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final String setLeftTime(long j) {
         return ((j / DurationKt.MILLIS_IN_HOUR) % 24) + StringUtils.PROCESS_POSTFIX_DELIMITER + ((j / 60000) % 60) + StringUtils.PROCESS_POSTFIX_DELIMITER + ((j / 1000) % 60);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void updateBlockTime(String str) {
         this.blockTimerText = str;
         refreshLevelSetButtonStates();
@@ -528,11 +517,9 @@ public final class BattlePassPurchaseController {
         return i + " RUB";
     }
 
-    /* compiled from: BattlePassPurchaseController.kt */
     @Metadata(d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0010\u0007\n\u0000\n\u0002\u0010 \n\u0002\u0010\u000e\n\u0002\b\f\b\u0082\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0086T¢\u0006\u0002\n\u0000R\u0017\u0010\n\u001a\b\u0012\u0004\u0012\u00020\f0\u000b¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u000e\u0010\u000f\u001a\u00020\fX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\fX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\fX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\fX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\fX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0014\u001a\u00020\fX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0015\u001a\u00020\fX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\fX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0017\u001a\u00020\fX\u0086T¢\u0006\u0002\n\u0000¨\u0006\u0018"}, d2 = {"Lru/mrlargha/feature/battlepassWinter2025/BattlePassPurchaseController$Companion;", "", "<init>", "()V", "FRONTEND_LEVEL_SETS_MINIMUM_SIZE", "", "FRONTEND_PREMIUM_MINIMUM_SIZE", "MIN_LEVEL_TO_BUY_LEVELS", "LOCKED_ICON_ALPHA", "", "ARIZONA_PREMIUM_IMAGE_IDS", "", "", "getARIZONA_PREMIUM_IMAGE_IDS", "()Ljava/util/List;", "RODINA_PASS_TEXT", "PREMIUM_PAGE_BUY_TEXT", "PREMIUM_NAV_BUY_TEXT", "PREMIUM_PLUS_BUY_TEXT", "PREMIUM_BOUGHT_TEXT", "BUY_TEXT", "UNAVAILABLE_TEXT", "PREMIUM_COUNT_MISMATCH_MESSAGE", "LEVEL_COUNT_MISMATCH_MESSAGE", "battle-pass"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     private static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

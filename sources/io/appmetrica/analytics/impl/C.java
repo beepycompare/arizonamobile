@@ -3,21 +3,17 @@ package io.appmetrica.analytics.impl;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Lambda;
-/* loaded from: classes5.dex */
 public final class C extends Lambda implements Function1 {
+    public final C0565s f487a;
 
-    /* renamed from: a  reason: collision with root package name */
-    public final /* synthetic */ C0564s f488a;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public C(C0564s c0564s) {
+    public C(C0565s c0565s) {
         super(1);
-        this.f488a = c0564s;
+        this.f487a = c0565s;
     }
 
-    @Override // kotlin.jvm.functions.Function1
+    @Override
     public final Object invoke(Object obj) {
-        this.f488a.g = (byte[]) obj;
+        this.f487a.g = (byte[]) obj;
         return Unit.INSTANCE;
     }
 }

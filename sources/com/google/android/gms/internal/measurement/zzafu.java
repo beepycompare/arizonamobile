@@ -4,20 +4,16 @@ import java.util.AbstractSet;
 import java.util.Iterator;
 import java.util.Map;
 import java.util.Objects;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement-base@@23.2.0 */
-/* loaded from: classes4.dex */
-public final class zzafu extends AbstractSet {
-    final /* synthetic */ zzafv zza;
+final class zzafu extends AbstractSet {
+    final zzafv zza;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public /* synthetic */ zzafu(zzafv zzafvVar, byte[] bArr) {
+    zzafu(zzafv zzafvVar, byte[] bArr) {
         Objects.requireNonNull(zzafvVar);
         this.zza = zzafvVar;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final /* bridge */ /* synthetic */ boolean add(Object obj) {
+    @Override
+    public final boolean add(Object obj) {
         Map.Entry entry = (Map.Entry) obj;
         if (contains(entry)) {
             return false;
@@ -26,12 +22,12 @@ public final class zzafu extends AbstractSet {
         return true;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override
     public final void clear() {
         this.zza.clear();
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override
     public final boolean contains(Object obj) {
         Map.Entry entry = (Map.Entry) obj;
         Object obj2 = this.zza.get(entry.getKey());
@@ -42,12 +38,12 @@ public final class zzafu extends AbstractSet {
         return true;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    @Override
     public final Iterator iterator() {
         return new zzaft(this.zza, null);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override
     public final boolean remove(Object obj) {
         Map.Entry entry = (Map.Entry) obj;
         if (contains(entry)) {
@@ -57,7 +53,7 @@ public final class zzafu extends AbstractSet {
         return false;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override
     public final int size() {
         return this.zza.size();
     }

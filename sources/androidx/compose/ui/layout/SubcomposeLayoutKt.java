@@ -21,23 +21,21 @@ import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function2;
-/* compiled from: SubcomposeLayout.kt */
 @Metadata(d1 = {"\u0000M\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\b\u0003\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000b\n\u0000*\u0001\u0013\u001a6\u0010\u0000\u001a\u00020\u00012\b\b\u0002\u0010\u0002\u001a\u00020\u00032\u001d\u0010\u0004\u001a\u0019\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u0007\u0012\u0004\u0012\u00020\b0\u0005¢\u0006\u0002\b\tH\u0007¢\u0006\u0002\u0010\n\u001a>\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u000b\u001a\u00020\f2\b\b\u0002\u0010\u0002\u001a\u00020\u00032\u001d\u0010\u0004\u001a\u0019\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u0007\u0012\u0004\u0012\u00020\b0\u0005¢\u0006\u0002\b\tH\u0007¢\u0006\u0002\u0010\r\u001a\u000e\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\u0011\"\u0010\u0010\u0012\u001a\u00020\u0013X\u0082\u0004¢\u0006\u0004\n\u0002\u0010\u0014\"\u000e\u0010\u0015\u001a\u00020\u0016X\u0082\u0004¢\u0006\u0002\n\u0000\"\u000e\u0010\u0017\u001a\u00020\u0018X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u0019"}, d2 = {"SubcomposeLayout", "", "modifier", "Landroidx/compose/ui/Modifier;", "measurePolicy", "Lkotlin/Function2;", "Landroidx/compose/ui/layout/SubcomposeMeasureScope;", "Landroidx/compose/ui/unit/Constraints;", "Landroidx/compose/ui/layout/MeasureResult;", "Lkotlin/ExtensionFunctionType;", "(Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V", RemoteConfigConstants.ResponseFieldKey.STATE, "Landroidx/compose/ui/layout/SubcomposeLayoutState;", "(Landroidx/compose/ui/layout/SubcomposeLayoutState;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V", "SubcomposeSlotReusePolicy", "Landroidx/compose/ui/layout/SubcomposeSlotReusePolicy;", "maxSlotsToRetainForReuse", "", "ReusedSlotId", "androidx/compose/ui/layout/SubcomposeLayoutKt$ReusedSlotId$1", "Landroidx/compose/ui/layout/SubcomposeLayoutKt$ReusedSlotId$1;", "UnspecifiedSlotId", "", "ExtraLoggingEnabled", "", "ui"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class SubcomposeLayoutKt {
     private static final boolean ExtraLoggingEnabled = false;
-    private static final SubcomposeLayoutKt$ReusedSlotId$1 ReusedSlotId = new Object() { // from class: androidx.compose.ui.layout.SubcomposeLayoutKt$ReusedSlotId$1
+    private static final SubcomposeLayoutKt$ReusedSlotId$1 ReusedSlotId = new Object() {
         public String toString() {
             return "ReusedSlotId";
         }
     };
     private static final Object UnspecifiedSlotId = new Object();
 
-    public static final /* synthetic */ SubcomposeLayoutKt$ReusedSlotId$1 access$getReusedSlotId$p() {
+    public static final SubcomposeLayoutKt$ReusedSlotId$1 access$getReusedSlotId$p() {
         return ReusedSlotId;
     }
 
-    public static final /* synthetic */ Object access$getUnspecifiedSlotId$p() {
+    public static final Object access$getUnspecifiedSlotId$p() {
         return UnspecifiedSlotId;
     }
 
@@ -84,16 +82,13 @@ public final class SubcomposeLayoutKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.ui.layout.SubcomposeLayoutKt$SubcomposeLayout$2
-                /* JADX INFO: Access modifiers changed from: package-private */
-                /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-                /* JADX WARN: Multi-variable type inference failed */
+            endRestartGroup.updateScope(new Function2<Composer, Integer, Unit>() {
                 {
                     super(2);
                 }
 
-                @Override // kotlin.jvm.functions.Function2
-                public /* bridge */ /* synthetic */ Unit invoke(Composer composer2, Integer num) {
+                @Override
+                public Unit invoke(Composer composer2, Integer num) {
                     invoke(composer2, num.intValue());
                     return Unit.INSTANCE;
                 }
@@ -164,19 +159,17 @@ public final class SubcomposeLayoutKt {
                 boolean changedInstance = startRestartGroup.changedInstance(subcomposeLayoutState);
                 Object rememberedValue = startRestartGroup.rememberedValue();
                 if (changedInstance || rememberedValue == Composer.Companion.getEmpty()) {
-                    rememberedValue = (Function0) new Function0<Unit>() { // from class: androidx.compose.ui.layout.SubcomposeLayoutKt$SubcomposeLayout$4$1
-                        /* JADX INFO: Access modifiers changed from: package-private */
+                    rememberedValue = (Function0) new Function0<Unit>() {
                         {
                             super(0);
                         }
 
-                        @Override // kotlin.jvm.functions.Function0
-                        public /* bridge */ /* synthetic */ Unit invoke() {
+                        @Override
+                        public Unit invoke() {
                             invoke2();
                             return Unit.INSTANCE;
                         }
 
-                        /* renamed from: invoke  reason: avoid collision after fix types in other method */
                         public final void invoke2() {
                             SubcomposeLayoutState.this.forceRecomposeChildren$ui();
                         }
@@ -197,16 +190,13 @@ public final class SubcomposeLayoutKt {
         final Modifier modifier2 = modifier;
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.ui.layout.SubcomposeLayoutKt$SubcomposeLayout$5
-                /* JADX INFO: Access modifiers changed from: package-private */
-                /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-                /* JADX WARN: Multi-variable type inference failed */
+            endRestartGroup.updateScope(new Function2<Composer, Integer, Unit>() {
                 {
                     super(2);
                 }
 
-                @Override // kotlin.jvm.functions.Function2
-                public /* bridge */ /* synthetic */ Unit invoke(Composer composer2, Integer num) {
+                @Override
+                public Unit invoke(Composer composer2, Integer num) {
                     invoke(composer2, num.intValue());
                     return Unit.INSTANCE;
                 }

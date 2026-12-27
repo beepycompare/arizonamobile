@@ -5,8 +5,6 @@ import android.os.Parcelable;
 import com.google.android.gms.common.internal.Preconditions;
 import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzah extends AbstractSafeParcelable {
     public static final Parcelable.Creator<zzah> CREATOR = new zzai();
     public String zza;
@@ -21,8 +19,7 @@ public final class zzah extends AbstractSafeParcelable {
     public final long zzj;
     public final zzbh zzk;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzah(zzah zzahVar) {
+    zzah(zzah zzahVar) {
         Preconditions.checkNotNull(zzahVar);
         this.zza = zzahVar.zza;
         this.zzb = zzahVar.zzb;
@@ -37,7 +34,7 @@ public final class zzah extends AbstractSafeParcelable {
         this.zzk = zzahVar.zzk;
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public final void writeToParcel(Parcel parcel, int i) {
         int beginObjectHeader = SafeParcelWriter.beginObjectHeader(parcel);
         SafeParcelWriter.writeString(parcel, 2, this.zza, false);
@@ -54,8 +51,7 @@ public final class zzah extends AbstractSafeParcelable {
         SafeParcelWriter.finishObjectHeader(parcel, beginObjectHeader);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzah(String str, String str2, zzpl zzplVar, long j, boolean z, String str3, zzbh zzbhVar, long j2, zzbh zzbhVar2, long j3, zzbh zzbhVar3) {
+    zzah(String str, String str2, zzpl zzplVar, long j, boolean z, String str3, zzbh zzbhVar, long j2, zzbh zzbhVar2, long j3, zzbh zzbhVar3) {
         this.zza = str;
         this.zzb = str2;
         this.zzc = zzplVar;

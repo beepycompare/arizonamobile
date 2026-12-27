@@ -1,6 +1,4 @@
 package com.google.android.gms.internal.measurement;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzahp implements zzaho {
     @Deprecated
     public static final zzom zza;
@@ -16,22 +14,22 @@ public final class zzahp implements zzaho {
         zzc = zzc2.zza("measurement.audience.use_bundle_timestamp_for_event_count_filters", false);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzaho
+    @Override
     public final boolean zza() {
         return true;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzaho
+    @Override
     public final boolean zzb() {
         return ((Boolean) zza.get()).booleanValue();
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzaho
+    @Override
     public final boolean zzc() {
         return ((Boolean) zzb.get()).booleanValue();
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzaho
+    @Override
     public final boolean zzd() {
         return ((Boolean) zzc.get()).booleanValue();
     }

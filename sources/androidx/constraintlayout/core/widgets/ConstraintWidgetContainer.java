@@ -6,14 +6,11 @@ import androidx.constraintlayout.core.SolverVariable;
 import androidx.constraintlayout.core.widgets.ConstraintWidget;
 import androidx.constraintlayout.core.widgets.analyzer.BasicMeasure;
 import androidx.constraintlayout.core.widgets.analyzer.DependencyGraph;
-import androidx.constraintlayout.core.widgets.analyzer.Direct;
-import androidx.constraintlayout.core.widgets.analyzer.Grouping;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Iterator;
-/* loaded from: classes2.dex */
 public class ConstraintWidgetContainer extends WidgetContainer {
     private static final boolean DEBUG = false;
     static final boolean DEBUG_GRAPH = false;
@@ -233,12 +230,12 @@ public class ConstraintWidgetContainer extends WidgetContainer {
         return (this.mOptimizationLevel & i) == i;
     }
 
-    @Override // androidx.constraintlayout.core.widgets.ConstraintWidget
+    @Override
     public String getType() {
         return "ConstraintLayout";
     }
 
-    @Override // androidx.constraintlayout.core.widgets.WidgetContainer, androidx.constraintlayout.core.widgets.ConstraintWidget
+    @Override
     public void reset() {
         this.mSystem.reset();
         this.mPaddingLeft = 0;
@@ -257,8 +254,7 @@ public class ConstraintWidgetContainer extends WidgetContainer {
         return this.mHeightMeasuredTooSmall;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void addVerticalWrapMinVariable(ConstraintAnchor constraintAnchor) {
+    void addVerticalWrapMinVariable(ConstraintAnchor constraintAnchor) {
         WeakReference<ConstraintAnchor> weakReference = this.mVerticalWrapMin;
         if (weakReference == null || weakReference.get() == null || constraintAnchor.getFinalValue() > this.mVerticalWrapMin.get().getFinalValue()) {
             this.mVerticalWrapMin = new WeakReference<>(constraintAnchor);
@@ -272,8 +268,7 @@ public class ConstraintWidgetContainer extends WidgetContainer {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void addVerticalWrapMaxVariable(ConstraintAnchor constraintAnchor) {
+    void addVerticalWrapMaxVariable(ConstraintAnchor constraintAnchor) {
         WeakReference<ConstraintAnchor> weakReference = this.mVerticalWrapMax;
         if (weakReference == null || weakReference.get() == null || constraintAnchor.getFinalValue() > this.mVerticalWrapMax.get().getFinalValue()) {
             this.mVerticalWrapMax = new WeakReference<>(constraintAnchor);
@@ -422,7 +417,7 @@ public class ConstraintWidgetContainer extends WidgetContainer {
         return z;
     }
 
-    @Override // androidx.constraintlayout.core.widgets.ConstraintWidget
+    @Override
     public void updateFromRuns(boolean z, boolean z2) {
         super.updateFromRuns(z, z2);
         int size = this.mChildren.size();
@@ -532,320 +527,17 @@ public class ConstraintWidgetContainer extends WidgetContainer {
         return measure.measuredNeedsSolverPass;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:129:0x022f  */
-    /* JADX WARN: Removed duplicated region for block: B:130:0x0236  */
-    /* JADX WARN: Removed duplicated region for block: B:136:0x0253 A[ADDED_TO_REGION] */
-    /* JADX WARN: Removed duplicated region for block: B:155:0x02d8  */
-    /* JADX WARN: Removed duplicated region for block: B:158:0x02f5  */
-    /* JADX WARN: Removed duplicated region for block: B:160:0x0304  */
-    /* JADX WARN: Removed duplicated region for block: B:175:0x034c  */
-    /* JADX WARN: Removed duplicated region for block: B:176:0x034f  */
-    /* JADX WARN: Type inference failed for: r18v2 */
-    /* JADX WARN: Type inference failed for: r18v3 */
-    /* JADX WARN: Type inference failed for: r18v5 */
-    /* JADX WARN: Type inference failed for: r18v6 */
-    /* JADX WARN: Type inference failed for: r18v7 */
-    /* JADX WARN: Type inference failed for: r18v8 */
-    /* JADX WARN: Type inference failed for: r18v9 */
-    /* JADX WARN: Type inference failed for: r2v12 */
-    /* JADX WARN: Type inference failed for: r2v13, types: [boolean] */
-    /* JADX WARN: Type inference failed for: r2v34 */
-    @Override // androidx.constraintlayout.core.widgets.WidgetContainer
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
     public void layout() {
-        int i;
-        int i2;
-        boolean z;
-        int i3;
-        boolean z2;
-        char c;
-        boolean z3;
-        boolean z4;
-        int max;
-        int max2;
-        int i4;
-        ?? r2;
-        int i5 = 0;
-        this.mX = 0;
-        this.mY = 0;
-        this.mWidthMeasuredTooSmall = false;
-        this.mHeightMeasuredTooSmall = false;
-        int size = this.mChildren.size();
-        int max3 = Math.max(0, getWidth());
-        int max4 = Math.max(0, getHeight());
-        boolean z5 = true;
-        ConstraintWidget.DimensionBehaviour dimensionBehaviour = this.mListDimensionBehaviors[1];
-        ConstraintWidget.DimensionBehaviour dimensionBehaviour2 = this.mListDimensionBehaviors[0];
-        Metrics metrics = this.mMetrics;
-        if (metrics != null) {
-            metrics.layouts++;
-        }
-        if (this.mPass == 0 && Optimizer.enabled(this.mOptimizationLevel, 1)) {
-            Direct.solvingPass(this, getMeasurer());
-            for (int i6 = 0; i6 < size; i6++) {
-                ConstraintWidget constraintWidget = this.mChildren.get(i6);
-                if (constraintWidget.isMeasureRequested() && !(constraintWidget instanceof Guideline) && !(constraintWidget instanceof Barrier) && !(constraintWidget instanceof VirtualLayout) && !constraintWidget.isInVirtualLayout()) {
-                    ConstraintWidget.DimensionBehaviour dimensionBehaviour3 = constraintWidget.getDimensionBehaviour(0);
-                    ConstraintWidget.DimensionBehaviour dimensionBehaviour4 = constraintWidget.getDimensionBehaviour(1);
-                    if (dimensionBehaviour3 != ConstraintWidget.DimensionBehaviour.MATCH_CONSTRAINT || constraintWidget.mMatchConstraintDefaultWidth == 1 || dimensionBehaviour4 != ConstraintWidget.DimensionBehaviour.MATCH_CONSTRAINT || constraintWidget.mMatchConstraintDefaultHeight == 1) {
-                        measure(0, constraintWidget, this.mMeasurer, new BasicMeasure.Measure(), BasicMeasure.Measure.SELF_DIMENSIONS);
-                    }
-                }
-            }
-        }
-        char c2 = 2;
-        if (size <= 2 || !((dimensionBehaviour2 == ConstraintWidget.DimensionBehaviour.WRAP_CONTENT || dimensionBehaviour == ConstraintWidget.DimensionBehaviour.WRAP_CONTENT) && Optimizer.enabled(this.mOptimizationLevel, 1024) && Grouping.simpleSolvingPass(this, getMeasurer()))) {
-            i = max4;
-            i2 = max3;
-            z = false;
-        } else {
-            if (dimensionBehaviour2 == ConstraintWidget.DimensionBehaviour.WRAP_CONTENT) {
-                if (max3 < getWidth() && max3 > 0) {
-                    setWidth(max3);
-                    this.mWidthMeasuredTooSmall = true;
-                } else {
-                    max3 = getWidth();
-                }
-            }
-            if (dimensionBehaviour == ConstraintWidget.DimensionBehaviour.WRAP_CONTENT) {
-                if (max4 < getHeight() && max4 > 0) {
-                    setHeight(max4);
-                    this.mHeightMeasuredTooSmall = true;
-                } else {
-                    max4 = getHeight();
-                }
-            }
-            i = max4;
-            i2 = max3;
-            z = true;
-        }
-        boolean z6 = optimizeFor(64) || optimizeFor(128);
-        this.mSystem.graphOptimizer = false;
-        this.mSystem.newgraphOptimizer = false;
-        if (this.mOptimizationLevel != 0 && z6) {
-            this.mSystem.newgraphOptimizer = true;
-        }
-        ArrayList<ConstraintWidget> arrayList = this.mChildren;
-        boolean z7 = getHorizontalDimensionBehaviour() == ConstraintWidget.DimensionBehaviour.WRAP_CONTENT || getVerticalDimensionBehaviour() == ConstraintWidget.DimensionBehaviour.WRAP_CONTENT;
-        resetChains();
-        for (int i7 = 0; i7 < size; i7++) {
-            ConstraintWidget constraintWidget2 = this.mChildren.get(i7);
-            if (constraintWidget2 instanceof WidgetContainer) {
-                ((WidgetContainer) constraintWidget2).layout();
-            }
-        }
-        boolean optimizeFor = optimizeFor(64);
-        boolean z8 = z;
-        int i8 = 0;
-        boolean z9 = true;
-        while (z9) {
-            int i9 = i8 + 1;
-            try {
-                this.mSystem.reset();
-                resetChains();
-                createObjectVariables(this.mSystem);
-                int i10 = i5;
-                while (i10 < size) {
-                    i3 = i5;
-                    try {
-                        c = c2;
-                    } catch (Exception e) {
-                        e = e;
-                        c = c2;
-                    }
-                    try {
-                        this.mChildren.get(i10).createObjectVariables(this.mSystem);
-                        i10++;
-                        i5 = i3;
-                        c2 = c;
-                    } catch (Exception e2) {
-                        e = e2;
-                        z2 = z5;
-                        e.printStackTrace();
-                        System.out.println("EXCEPTION : " + e);
-                        LinearSystem linearSystem = this.mSystem;
-                        if (z9) {
-                        }
-                        if (z7) {
-                        }
-                        z4 = z3;
-                        max = Math.max(this.mMinWidth, getWidth());
-                        if (max > getWidth()) {
-                        }
-                        max2 = Math.max(this.mMinHeight, getHeight());
-                        if (max2 > getHeight()) {
-                        }
-                        if (!z8) {
-                        }
-                        i4 = 8;
-                        if (i9 <= i4) {
-                        }
-                        i8 = i9;
-                        i5 = i3;
-                        c2 = c;
-                        z5 = true;
-                    }
-                }
-                i3 = i5;
-                c = c2;
-                z9 = addChildrenToSolver(this.mSystem);
-                WeakReference<ConstraintAnchor> weakReference = this.mVerticalWrapMin;
-                if (weakReference == null || weakReference.get() == null) {
-                    z2 = z5;
-                } else {
-                    z2 = z5;
-                    try {
-                        addMinWrap(this.mVerticalWrapMin.get(), this.mSystem.createObjectVariable(this.mTop));
-                        this.mVerticalWrapMin = null;
-                        z2 = z2;
-                    } catch (Exception e3) {
-                        e = e3;
-                        e.printStackTrace();
-                        System.out.println("EXCEPTION : " + e);
-                        LinearSystem linearSystem2 = this.mSystem;
-                        if (z9) {
-                        }
-                        if (z7) {
-                        }
-                        z4 = z3;
-                        max = Math.max(this.mMinWidth, getWidth());
-                        if (max > getWidth()) {
-                        }
-                        max2 = Math.max(this.mMinHeight, getHeight());
-                        if (max2 > getHeight()) {
-                        }
-                        if (!z8) {
-                        }
-                        i4 = 8;
-                        if (i9 <= i4) {
-                        }
-                        i8 = i9;
-                        i5 = i3;
-                        c2 = c;
-                        z5 = true;
-                    }
-                }
-                WeakReference<ConstraintAnchor> weakReference2 = this.mVerticalWrapMax;
-                if (weakReference2 != null && weakReference2.get() != null) {
-                    addMaxWrap(this.mVerticalWrapMax.get(), this.mSystem.createObjectVariable(this.mBottom));
-                    this.mVerticalWrapMax = null;
-                }
-                WeakReference<ConstraintAnchor> weakReference3 = this.mHorizontalWrapMin;
-                if (weakReference3 != null && weakReference3.get() != null) {
-                    addMinWrap(this.mHorizontalWrapMin.get(), this.mSystem.createObjectVariable(this.mLeft));
-                    this.mHorizontalWrapMin = null;
-                }
-                WeakReference<ConstraintAnchor> weakReference4 = this.mHorizontalWrapMax;
-                if (weakReference4 != null && weakReference4.get() != null) {
-                    addMaxWrap(this.mHorizontalWrapMax.get(), this.mSystem.createObjectVariable(this.mRight));
-                    this.mHorizontalWrapMax = null;
-                }
-                if (z9) {
-                    this.mSystem.minimize();
-                }
-            } catch (Exception e4) {
-                e = e4;
-                i3 = i5;
-                z2 = z5;
-                c = c2;
-            }
-            LinearSystem linearSystem22 = this.mSystem;
-            if (z9) {
-                z3 = updateChildrenFromSolver(linearSystem22, Optimizer.sFlags);
-            } else {
-                updateFromSolver(linearSystem22, optimizeFor);
-                for (int i11 = i3; i11 < size; i11++) {
-                    this.mChildren.get(i11).updateFromSolver(this.mSystem, optimizeFor);
-                }
-                z3 = i3;
-            }
-            if (z7 || i9 >= 8 || !Optimizer.sFlags[c]) {
-                z4 = z3;
-            } else {
-                int i12 = i3;
-                int i13 = i12;
-                int i14 = i13;
-                while (i12 < size) {
-                    ConstraintWidget constraintWidget3 = this.mChildren.get(i12);
-                    i13 = Math.max(i13, constraintWidget3.mX + constraintWidget3.getWidth());
-                    i14 = Math.max(i14, constraintWidget3.mY + constraintWidget3.getHeight());
-                    i12++;
-                    z3 = z3;
-                }
-                z4 = z3;
-                int max5 = Math.max(this.mMinWidth, i13);
-                int max6 = Math.max(this.mMinHeight, i14);
-                if (dimensionBehaviour2 == ConstraintWidget.DimensionBehaviour.WRAP_CONTENT && getWidth() < max5) {
-                    setWidth(max5);
-                    this.mListDimensionBehaviors[i3] = ConstraintWidget.DimensionBehaviour.WRAP_CONTENT;
-                    z8 = z2;
-                    z4 = z8;
-                }
-                if (dimensionBehaviour == ConstraintWidget.DimensionBehaviour.WRAP_CONTENT && getHeight() < max6) {
-                    setHeight(max6);
-                    this.mListDimensionBehaviors[z2] = ConstraintWidget.DimensionBehaviour.WRAP_CONTENT;
-                    z8 = z2;
-                    z4 = z8;
-                }
-            }
-            max = Math.max(this.mMinWidth, getWidth());
-            if (max > getWidth()) {
-                setWidth(max);
-                this.mListDimensionBehaviors[i3] = ConstraintWidget.DimensionBehaviour.FIXED;
-                z8 = z2;
-                z4 = z8;
-            }
-            max2 = Math.max(this.mMinHeight, getHeight());
-            if (max2 > getHeight()) {
-                setHeight(max2);
-                this.mListDimensionBehaviors[z2] = ConstraintWidget.DimensionBehaviour.FIXED;
-                z8 = z2;
-                z4 = z8;
-            }
-            if (!z8) {
-                if (this.mListDimensionBehaviors[i3] != ConstraintWidget.DimensionBehaviour.WRAP_CONTENT || i2 <= 0 || getWidth() <= i2) {
-                    r2 = z2;
-                } else {
-                    boolean z10 = z2;
-                    this.mWidthMeasuredTooSmall = z10;
-                    this.mListDimensionBehaviors[i3] = ConstraintWidget.DimensionBehaviour.FIXED;
-                    setWidth(i2);
-                    z8 = z10 ? 1 : 0;
-                    z4 = z8;
-                    r2 = z10;
-                }
-                if (this.mListDimensionBehaviors[r2] == ConstraintWidget.DimensionBehaviour.WRAP_CONTENT && i > 0 && getHeight() > i) {
-                    this.mHeightMeasuredTooSmall = r2;
-                    this.mListDimensionBehaviors[r2] = ConstraintWidget.DimensionBehaviour.FIXED;
-                    setHeight(i);
-                    i4 = 8;
-                    z8 = true;
-                    z4 = true;
-                    z9 = i9 <= i4 ? i3 : z4;
-                    i8 = i9;
-                    i5 = i3;
-                    c2 = c;
-                    z5 = true;
-                }
-            }
-            i4 = 8;
-            if (i9 <= i4) {
-            }
-            i8 = i9;
-            i5 = i3;
-            c2 = c;
-            z5 = true;
-        }
-        int i15 = i5;
-        this.mChildren = arrayList;
-        if (z8) {
-            this.mListDimensionBehaviors[i15] = dimensionBehaviour2;
-            this.mListDimensionBehaviors[1] = dimensionBehaviour;
-        }
-        resetSolverVariables(this.mSystem.getCache());
+        /*
+            Method dump skipped, instructions count: 886
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.constraintlayout.core.widgets.ConstraintWidgetContainer.layout():void");
     }
 
     public ArrayList<Guideline> getVerticalGuidelines() {
@@ -887,8 +579,7 @@ public class ConstraintWidgetContainer extends WidgetContainer {
         this.mVerticalChainsSize = 0;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void addChain(ConstraintWidget constraintWidget, int i) {
+    void addChain(ConstraintWidget constraintWidget, int i) {
         if (i == 0) {
             addHorizontalChain(constraintWidget);
         } else if (i == 1) {
@@ -920,7 +611,7 @@ public class ConstraintWidgetContainer extends WidgetContainer {
         this.mPass = i;
     }
 
-    @Override // androidx.constraintlayout.core.widgets.ConstraintWidget
+    @Override
     public void getSceneString(StringBuilder sb) {
         sb.append(this.stringId + ":{\n");
         sb.append("  actualWidth:" + this.mWidth);

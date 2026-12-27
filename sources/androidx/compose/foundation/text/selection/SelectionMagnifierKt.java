@@ -20,20 +20,18 @@ import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
-/* compiled from: SelectionMagnifier.kt */
 @Metadata(d1 = {"\u0000<\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\u001aC\u0010\u000f\u001a\u00020\u0010*\u00020\u00102\f\u0010\u0011\u001a\b\u0012\u0004\u0012\u00020\u00040\u00122'\u0010\u0013\u001a#\u0012\u0019\u0012\u0017\u0012\u0004\u0012\u00020\u00040\u0012¢\u0006\f\b\u0015\u0012\b\b\u0016\u0012\u0004\b\b(\u0017\u0012\u0004\u0012\u00020\u00100\u0014H\u0000\u001a!\u0010\u0018\u001a\b\u0012\u0004\u0012\u00020\u00040\u00192\f\u0010\u001a\u001a\b\u0012\u0004\u0012\u00020\u00040\u0012H\u0003¢\u0006\u0002\u0010\u001b\"\u000e\u0010\u0000\u001a\u00020\u0001X\u0082\u0004¢\u0006\u0002\n\u0000\" \u0010\u0002\u001a\u000e\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00010\u0003X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006\"\u0016\u0010\u0007\u001a\u00020\u0004X\u0080\u0004¢\u0006\n\n\u0002\u0010\n\u001a\u0004\b\b\u0010\t\"\u001a\u0010\u000b\u001a\b\u0012\u0004\u0012\u00020\u00040\fX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000e¨\u0006\u001c²\u0006\n\u0010\u0017\u001a\u00020\u0004X\u008a\u0084\u0002²\u0006\n\u0010\u001d\u001a\u00020\u0004X\u008a\u0084\u0002"}, d2 = {"UnspecifiedAnimationVector2D", "Landroidx/compose/animation/core/AnimationVector2D;", "UnspecifiedSafeOffsetVectorConverter", "Landroidx/compose/animation/core/TwoWayConverter;", "Landroidx/compose/ui/geometry/Offset;", "getUnspecifiedSafeOffsetVectorConverter", "()Landroidx/compose/animation/core/TwoWayConverter;", "OffsetDisplacementThreshold", "getOffsetDisplacementThreshold", "()J", "J", "MagnifierSpringSpec", "Landroidx/compose/animation/core/SpringSpec;", "getMagnifierSpringSpec", "()Landroidx/compose/animation/core/SpringSpec;", "animatedSelectionMagnifier", "Landroidx/compose/ui/Modifier;", "magnifierCenter", "Lkotlin/Function0;", "platformMagnifier", "Lkotlin/Function1;", "Lkotlin/ParameterName;", "name", "animatedCenter", "rememberAnimatedMagnifierPosition", "Landroidx/compose/runtime/State;", "targetCalculation", "(Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;I)Landroidx/compose/runtime/State;", "foundation", "targetValue"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class SelectionMagnifierKt {
     private static final SpringSpec<Offset> MagnifierSpringSpec;
     private static final long OffsetDisplacementThreshold;
     private static final AnimationVector2D UnspecifiedAnimationVector2D = new AnimationVector2D(Float.NaN, Float.NaN);
-    private static final TwoWayConverter<Offset, AnimationVector2D> UnspecifiedSafeOffsetVectorConverter = VectorConvertersKt.TwoWayConverter(new Function1() { // from class: androidx.compose.foundation.text.selection.SelectionMagnifierKt$$ExternalSyntheticLambda1
-        @Override // kotlin.jvm.functions.Function1
+    private static final TwoWayConverter<Offset, AnimationVector2D> UnspecifiedSafeOffsetVectorConverter = VectorConvertersKt.TwoWayConverter(new Function1() {
+        @Override
         public final Object invoke(Object obj) {
             return SelectionMagnifierKt.UnspecifiedSafeOffsetVectorConverter$lambda$0((Offset) obj);
         }
-    }, new Function1() { // from class: androidx.compose.foundation.text.selection.SelectionMagnifierKt$$ExternalSyntheticLambda2
-        @Override // kotlin.jvm.functions.Function1
+    }, new Function1() {
+        @Override
         public final Object invoke(Object obj) {
             Offset m5092boximpl;
             AnimationVector2D animationVector2D = (AnimationVector2D) obj;
@@ -52,8 +50,7 @@ public final class SelectionMagnifierKt {
         return UnspecifiedSafeOffsetVectorConverter;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final AnimationVector2D UnspecifiedSafeOffsetVectorConverter$lambda$0(Offset offset) {
+    static final AnimationVector2D UnspecifiedSafeOffsetVectorConverter$lambda$0(Offset offset) {
         if ((offset.m5113unboximpl() & 9223372034707292159L) != InlineClassHelperKt.UnspecifiedPackedFloats) {
             return new AnimationVector2D(Float.intBitsToFloat((int) (offset.m5113unboximpl() >> 32)), Float.intBitsToFloat((int) (offset.m5113unboximpl() & 4294967295L)));
         }
@@ -69,16 +66,15 @@ public final class SelectionMagnifierKt {
     }
 
     public static final Modifier animatedSelectionMagnifier(Modifier modifier, final Function0<Offset> function0, final Function1<? super Function0<Offset>, ? extends Modifier> function1) {
-        return ComposedModifierKt.composed$default(modifier, null, new Function3() { // from class: androidx.compose.foundation.text.selection.SelectionMagnifierKt$$ExternalSyntheticLambda3
-            @Override // kotlin.jvm.functions.Function3
+        return ComposedModifierKt.composed$default(modifier, null, new Function3() {
+            @Override
             public final Object invoke(Object obj, Object obj2, Object obj3) {
                 return SelectionMagnifierKt.animatedSelectionMagnifier$lambda$0(Function0.this, function1, (Modifier) obj, (Composer) obj2, ((Integer) obj3).intValue());
             }
         }, 1, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Modifier animatedSelectionMagnifier$lambda$0(Function0 function0, Function1 function1, Modifier modifier, Composer composer, int i) {
+    static final Modifier animatedSelectionMagnifier$lambda$0(Function0 function0, Function1 function1, Modifier modifier, Composer composer, int i) {
         composer.startReplaceGroup(759876635);
         ComposerKt.sourceInformation(composer, "C64@2538L70,65@2647L18:SelectionMagnifier.kt#eksfi3");
         if (ComposerKt.isTraceInProgress()) {
@@ -89,8 +85,8 @@ public final class SelectionMagnifierKt {
         boolean changed = composer.changed(rememberAnimatedMagnifierPosition);
         Object rememberedValue = composer.rememberedValue();
         if (changed || rememberedValue == Composer.Companion.getEmpty()) {
-            rememberedValue = new Function0() { // from class: androidx.compose.foundation.text.selection.SelectionMagnifierKt$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function0
+            rememberedValue = new Function0() {
+                @Override
                 public final Object invoke() {
                     Offset animatedSelectionMagnifier$lambda$0$1$0;
                     animatedSelectionMagnifier$lambda$0$1$0 = SelectionMagnifierKt.animatedSelectionMagnifier$lambda$0$1$0(State.this);
@@ -108,7 +104,6 @@ public final class SelectionMagnifierKt {
         return modifier2;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Offset animatedSelectionMagnifier$lambda$0$1$0(State state) {
         return Offset.m5092boximpl(animatedSelectionMagnifier$lambda$0$0(state));
     }
@@ -157,7 +152,6 @@ public final class SelectionMagnifierKt {
         return state.getValue().m5113unboximpl();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final long rememberAnimatedMagnifierPosition$lambda$1(State<Offset> state) {
         return state.getValue().m5113unboximpl();
     }

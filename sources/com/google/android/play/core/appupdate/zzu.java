@@ -1,8 +1,6 @@
 package com.google.android.play.core.appupdate;
 
 import com.google.android.play.core.appupdate.internal.zzaf;
-/* compiled from: com.google.android.play:app-update@@2.1.0 */
-/* loaded from: classes4.dex */
 public final class zzu implements zzaf {
     private final zzaf zza;
 
@@ -10,8 +8,8 @@ public final class zzu implements zzaf {
         this.zza = zzafVar;
     }
 
-    @Override // com.google.android.play.core.appupdate.internal.zzaf
-    public final /* bridge */ /* synthetic */ Object zza() {
+    @Override
+    public final Object zza() {
         return new zzt(((zzk) this.zza).zzb());
     }
 }

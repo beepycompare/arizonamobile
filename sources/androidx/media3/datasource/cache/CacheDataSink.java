@@ -10,7 +10,6 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
-/* loaded from: classes2.dex */
 public final class CacheDataSink implements DataSink {
     public static final int DEFAULT_BUFFER_SIZE = 20480;
     public static final long DEFAULT_FRAGMENT_SIZE = 5242880;
@@ -27,7 +26,6 @@ public final class CacheDataSink implements DataSink {
     private OutputStream outputStream;
     private long outputStreamBytesWritten;
 
-    /* loaded from: classes2.dex */
     public static final class Factory implements DataSink.Factory {
         private Cache cache;
         private long fragmentSize = CacheDataSink.DEFAULT_FRAGMENT_SIZE;
@@ -48,13 +46,12 @@ public final class CacheDataSink implements DataSink {
             return this;
         }
 
-        @Override // androidx.media3.datasource.DataSink.Factory
+        @Override
         public DataSink createDataSink() {
             return new CacheDataSink((Cache) Preconditions.checkNotNull(this.cache), this.fragmentSize, this.bufferSize);
         }
     }
 
-    /* loaded from: classes2.dex */
     public static final class CacheDataSinkException extends Cache.CacheException {
         public CacheDataSinkException(IOException iOException) {
             super(iOException);
@@ -76,7 +73,7 @@ public final class CacheDataSink implements DataSink {
         this.bufferSize = i;
     }
 
-    @Override // androidx.media3.datasource.DataSink
+    @Override
     public void open(DataSpec dataSpec) throws CacheDataSinkException {
         Preconditions.checkNotNull(dataSpec.key);
         if (dataSpec.length == -1 && dataSpec.isFlagSet(2)) {
@@ -93,7 +90,7 @@ public final class CacheDataSink implements DataSink {
         }
     }
 
-    @Override // androidx.media3.datasource.DataSink
+    @Override
     public void write(byte[] bArr, int i, int i2) throws CacheDataSinkException {
         DataSpec dataSpec = this.dataSpec;
         if (dataSpec == null) {
@@ -118,7 +115,7 @@ public final class CacheDataSink implements DataSink {
         }
     }
 
-    @Override // androidx.media3.datasource.DataSink
+    @Override
     public void close() throws CacheDataSinkException {
         if (this.dataSpec == null) {
             return;

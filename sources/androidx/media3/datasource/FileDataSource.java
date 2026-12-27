@@ -11,14 +11,12 @@ import com.google.common.base.Preconditions;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.RandomAccessFile;
-/* loaded from: classes2.dex */
 public final class FileDataSource extends BaseDataSource {
     private long bytesRemaining;
     private RandomAccessFile file;
     private boolean opened;
     private Uri uri;
 
-    /* loaded from: classes2.dex */
     public static class FileDataSourceException extends DataSourceException {
         @Deprecated
         public FileDataSourceException(Exception exc) {
@@ -39,7 +37,6 @@ public final class FileDataSource extends BaseDataSource {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static final class Factory implements DataSource.Factory {
         private TransferListener listener;
 
@@ -48,7 +45,7 @@ public final class FileDataSource extends BaseDataSource {
             return this;
         }
 
-        @Override // androidx.media3.datasource.DataSource.Factory
+        @Override
         public FileDataSource createDataSource() {
             FileDataSource fileDataSource = new FileDataSource();
             TransferListener transferListener = this.listener;
@@ -63,7 +60,7 @@ public final class FileDataSource extends BaseDataSource {
         super(false);
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public long open(DataSpec dataSpec) throws FileDataSourceException {
         Uri uri = dataSpec.uri;
         this.uri = uri;
@@ -85,7 +82,7 @@ public final class FileDataSource extends BaseDataSource {
         }
     }
 
-    @Override // androidx.media3.common.DataReader
+    @Override
     public int read(byte[] bArr, int i, int i2) throws FileDataSourceException {
         if (i2 == 0) {
             return 0;
@@ -105,12 +102,12 @@ public final class FileDataSource extends BaseDataSource {
         }
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public Uri getUri() {
         return this.uri;
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public void close() throws FileDataSourceException {
         this.uri = null;
         try {

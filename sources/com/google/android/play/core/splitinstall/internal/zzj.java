@@ -5,8 +5,6 @@ import java.io.IOException;
 import java.io.RandomAccessFile;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
-/* compiled from: com.google.android.play:feature-delivery@@2.1.0 */
-/* loaded from: classes4.dex */
 public final class zzj {
     public static long zza(ByteBuffer byteBuffer) {
         zzg(byteBuffer);
@@ -18,8 +16,7 @@ public final class zzj {
         return zze(byteBuffer, byteBuffer.position() + 12);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static Pair zzc(RandomAccessFile randomAccessFile) throws IOException {
+    static Pair zzc(RandomAccessFile randomAccessFile) throws IOException {
         if (randomAccessFile.length() < 22) {
             return null;
         }

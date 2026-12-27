@@ -23,9 +23,7 @@ import kotlin.enums.EnumEntriesKt;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: FrameworkSQLiteOpenHelper.android.kt */
 @Metadata(d1 = {"\u0000@\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\t\b\u0000\u0018\u0000 $2\u00020\u0001:\u0003#$%B7\b\u0007\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\b\u0010\u0004\u001a\u0004\u0018\u00010\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\b\b\u0002\u0010\b\u001a\u00020\t\u0012\b\b\u0002\u0010\n\u001a\u00020\t¢\u0006\u0004\b\u000b\u0010\fJ\u0010\u0010\u0019\u001a\u00020\u001a2\u0006\u0010\u001b\u001a\u00020\tH\u0016J\b\u0010\"\u001a\u00020\u001aH\u0016R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u0004\u001a\u0004\u0018\u00010\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\r\u001a\b\u0012\u0004\u0012\u00020\u000f0\u000eX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\tX\u0082\u000e¢\u0006\u0002\n\u0000R\u001b\u0010\u0011\u001a\u00020\u000f8BX\u0082\u0084\u0002¢\u0006\f\u001a\u0004\b\u0014\u0010\u0015*\u0004\b\u0012\u0010\u0013R\u0016\u0010\u0016\u001a\u0004\u0018\u00010\u00058VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u0017\u0010\u0018R\u0014\u0010\u001c\u001a\u00020\u001d8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u001e\u0010\u001fR\u0014\u0010 \u001a\u00020\u001d8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b!\u0010\u001f¨\u0006&"}, d2 = {"Landroidx/sqlite/db/framework/FrameworkSQLiteOpenHelper;", "Landroidx/sqlite/db/SupportSQLiteOpenHelper;", "context", "Landroid/content/Context;", "name", "", "callback", "Landroidx/sqlite/db/SupportSQLiteOpenHelper$Callback;", "useNoBackupDirectory", "", "allowDataLossOnRecovery", "<init>", "(Landroid/content/Context;Ljava/lang/String;Landroidx/sqlite/db/SupportSQLiteOpenHelper$Callback;ZZ)V", "lazyDelegate", "Lkotlin/Lazy;", "Landroidx/sqlite/db/framework/FrameworkSQLiteOpenHelper$OpenHelper;", "writeAheadLoggingEnabled", "delegate", "getDelegate$delegate", "(Landroidx/sqlite/db/framework/FrameworkSQLiteOpenHelper;)Ljava/lang/Object;", "getDelegate", "()Landroidx/sqlite/db/framework/FrameworkSQLiteOpenHelper$OpenHelper;", "databaseName", "getDatabaseName", "()Ljava/lang/String;", "setWriteAheadLoggingEnabled", "", "enabled", "writableDatabase", "Landroidx/sqlite/db/SupportSQLiteDatabase;", "getWritableDatabase", "()Landroidx/sqlite/db/SupportSQLiteDatabase;", "readableDatabase", "getReadableDatabase", "close", "OpenHelper", "Companion", "DBRefHolder", "sqlite-framework"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class FrameworkSQLiteOpenHelper implements SupportSQLiteOpenHelper {
     public static final Companion Companion = new Companion(null);
     private static final String TAG = "SupportSQLite";
@@ -37,14 +35,12 @@ public final class FrameworkSQLiteOpenHelper implements SupportSQLiteOpenHelper 
     private final boolean useNoBackupDirectory;
     private boolean writeAheadLoggingEnabled;
 
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
     public FrameworkSQLiteOpenHelper(Context context, String str, SupportSQLiteOpenHelper.Callback callback) {
         this(context, str, callback, false, false, 24, null);
         Intrinsics.checkNotNullParameter(context, "context");
         Intrinsics.checkNotNullParameter(callback, "callback");
     }
 
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
     public FrameworkSQLiteOpenHelper(Context context, String str, SupportSQLiteOpenHelper.Callback callback, boolean z) {
         this(context, str, callback, z, false, 16, null);
         Intrinsics.checkNotNullParameter(context, "context");
@@ -59,20 +55,19 @@ public final class FrameworkSQLiteOpenHelper implements SupportSQLiteOpenHelper 
         this.callback = callback;
         this.useNoBackupDirectory = z;
         this.allowDataLossOnRecovery = z2;
-        this.lazyDelegate = LazyKt.lazy(new Function0() { // from class: androidx.sqlite.db.framework.FrameworkSQLiteOpenHelper$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function0
+        this.lazyDelegate = LazyKt.lazy(new Function0() {
+            @Override
             public final Object invoke() {
                 return FrameworkSQLiteOpenHelper.lazyDelegate$lambda$0(FrameworkSQLiteOpenHelper.this);
             }
         });
     }
 
-    public /* synthetic */ FrameworkSQLiteOpenHelper(Context context, String str, SupportSQLiteOpenHelper.Callback callback, boolean z, boolean z2, int i, DefaultConstructorMarker defaultConstructorMarker) {
+    public FrameworkSQLiteOpenHelper(Context context, String str, SupportSQLiteOpenHelper.Callback callback, boolean z, boolean z2, int i, DefaultConstructorMarker defaultConstructorMarker) {
         this(context, str, callback, (i & 8) != 0 ? false : z, (i & 16) != 0 ? false : z2);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final OpenHelper lazyDelegate$lambda$0(FrameworkSQLiteOpenHelper frameworkSQLiteOpenHelper) {
+    static final OpenHelper lazyDelegate$lambda$0(FrameworkSQLiteOpenHelper frameworkSQLiteOpenHelper) {
         OpenHelper openHelper;
         if (frameworkSQLiteOpenHelper.name != null && frameworkSQLiteOpenHelper.useNoBackupDirectory) {
             openHelper = new OpenHelper(frameworkSQLiteOpenHelper.context, new File(SupportSQLiteCompat.Api21Impl.getNoBackupFilesDir(frameworkSQLiteOpenHelper.context), frameworkSQLiteOpenHelper.name).getAbsolutePath(), new DBRefHolder(null), frameworkSQLiteOpenHelper.callback, frameworkSQLiteOpenHelper.allowDataLossOnRecovery);
@@ -87,12 +82,12 @@ public final class FrameworkSQLiteOpenHelper implements SupportSQLiteOpenHelper 
         return this.lazyDelegate.getValue();
     }
 
-    @Override // androidx.sqlite.db.SupportSQLiteOpenHelper
+    @Override
     public String getDatabaseName() {
         return this.name;
     }
 
-    @Override // androidx.sqlite.db.SupportSQLiteOpenHelper
+    @Override
     public void setWriteAheadLoggingEnabled(boolean z) {
         if (this.lazyDelegate.isInitialized()) {
             getDelegate().setWriteAheadLoggingEnabled(z);
@@ -100,28 +95,25 @@ public final class FrameworkSQLiteOpenHelper implements SupportSQLiteOpenHelper 
         this.writeAheadLoggingEnabled = z;
     }
 
-    @Override // androidx.sqlite.db.SupportSQLiteOpenHelper
+    @Override
     public SupportSQLiteDatabase getWritableDatabase() {
         return getDelegate().getSupportDatabase(true);
     }
 
-    @Override // androidx.sqlite.db.SupportSQLiteOpenHelper
+    @Override
     public SupportSQLiteDatabase getReadableDatabase() {
         return getDelegate().getSupportDatabase(false);
     }
 
-    @Override // androidx.sqlite.db.SupportSQLiteOpenHelper, java.io.Closeable, java.lang.AutoCloseable
+    @Override
     public void close() {
         if (this.lazyDelegate.isInitialized()) {
             getDelegate().close();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: FrameworkSQLiteOpenHelper.android.kt */
     @Metadata(d1 = {"\u0000Z\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\f\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\n\b\u0002\u0018\u0000 02\u00020\u0001:\u0003./0B1\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\b\u0010\u0004\u001a\u0004\u0018\u00010\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\u0006\u0010\b\u001a\u00020\t\u0012\u0006\u0010\n\u001a\u00020\u000b¢\u0006\u0004\b\f\u0010\rJ\u000e\u0010\u001a\u001a\u00020\u001b2\u0006\u0010\u001c\u001a\u00020\u000bJ\u0010\u0010\u001d\u001a\u00020\u001e2\u0006\u0010\u001c\u001a\u00020\u000bH\u0002J\u0010\u0010\u001f\u001a\u00020\u001e2\u0006\u0010\u001c\u001a\u00020\u000bH\u0002J\u000e\u0010 \u001a\u00020!2\u0006\u0010\"\u001a\u00020\u001eJ\u0010\u0010#\u001a\u00020$2\u0006\u0010\"\u001a\u00020\u001eH\u0016J \u0010%\u001a\u00020$2\u0006\u0010\"\u001a\u00020\u001e2\u0006\u0010&\u001a\u00020'2\u0006\u0010(\u001a\u00020'H\u0016J\u0010\u0010)\u001a\u00020$2\u0006\u0010*\u001a\u00020\u001eH\u0016J \u0010+\u001a\u00020$2\u0006\u0010*\u001a\u00020\u001e2\u0006\u0010&\u001a\u00020'2\u0006\u0010(\u001a\u00020'H\u0016J\u0010\u0010,\u001a\u00020$2\u0006\u0010*\u001a\u00020\u001eH\u0016J\b\u0010-\u001a\u00020$H\u0016R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000fR\u0011\u0010\u0006\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u0011R\u0011\u0010\b\u001a\u00020\t¢\u0006\b\n\u0000\u001a\u0004\b\u0012\u0010\u0013R\u0011\u0010\n\u001a\u00020\u000b¢\u0006\b\n\u0000\u001a\u0004\b\u0014\u0010\u0015R\u000e\u0010\u0016\u001a\u00020\u000bX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0017\u001a\u00020\u0018X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0019\u001a\u00020\u000bX\u0082\u000e¢\u0006\u0002\n\u0000¨\u00061"}, d2 = {"Landroidx/sqlite/db/framework/FrameworkSQLiteOpenHelper$OpenHelper;", "Landroid/database/sqlite/SQLiteOpenHelper;", "context", "Landroid/content/Context;", "name", "", "dbRef", "Landroidx/sqlite/db/framework/FrameworkSQLiteOpenHelper$DBRefHolder;", "callback", "Landroidx/sqlite/db/SupportSQLiteOpenHelper$Callback;", "allowDataLossOnRecovery", "", "<init>", "(Landroid/content/Context;Ljava/lang/String;Landroidx/sqlite/db/framework/FrameworkSQLiteOpenHelper$DBRefHolder;Landroidx/sqlite/db/SupportSQLiteOpenHelper$Callback;Z)V", "getContext", "()Landroid/content/Context;", "getDbRef", "()Landroidx/sqlite/db/framework/FrameworkSQLiteOpenHelper$DBRefHolder;", "getCallback", "()Landroidx/sqlite/db/SupportSQLiteOpenHelper$Callback;", "getAllowDataLossOnRecovery", "()Z", "migrated", "lock", "Landroidx/sqlite/util/ProcessLock;", NotificationStatsPayloadFactory.API_EVENT_OPENED, "getSupportDatabase", "Landroidx/sqlite/db/SupportSQLiteDatabase;", "writable", "innerGetDatabase", "Landroid/database/sqlite/SQLiteDatabase;", "getWritableOrReadableDatabase", "getWrappedDb", "Landroidx/sqlite/db/framework/FrameworkSQLiteDatabase;", "sqLiteDatabase", "onCreate", "", "onUpgrade", "oldVersion", "", "newVersion", "onConfigure", "db", "onDowngrade", "onOpen", "close", "CallbackException", "CallbackName", "Companion", "sqlite-framework"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public static final class OpenHelper extends SQLiteOpenHelper {
+    private static final class OpenHelper extends SQLiteOpenHelper {
         public static final Companion Companion = new Companion(null);
         private final boolean allowDataLossOnRecovery;
         private final SupportSQLiteOpenHelper.Callback callback;
@@ -131,11 +123,9 @@ public final class FrameworkSQLiteOpenHelper implements SupportSQLiteOpenHelper 
         private boolean migrated;
         private boolean opened;
 
-        /* compiled from: FrameworkSQLiteOpenHelper.android.kt */
         @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
-        /* loaded from: classes3.dex */
-        public static final /* synthetic */ class WhenMappings {
-            public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+        public static final class WhenMappings {
+            public static final int[] $EnumSwitchMapping$0;
 
             static {
                 int[] iArr = new int[CallbackName.values().length];
@@ -179,10 +169,9 @@ public final class FrameworkSQLiteOpenHelper implements SupportSQLiteOpenHelper 
             return this.allowDataLossOnRecovery;
         }
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         public OpenHelper(Context context, String str, final DBRefHolder dbRef, final SupportSQLiteOpenHelper.Callback callback, boolean z) {
-            super(context, str, null, callback.version, new DatabaseErrorHandler() { // from class: androidx.sqlite.db.framework.FrameworkSQLiteOpenHelper$OpenHelper$$ExternalSyntheticLambda0
-                @Override // android.database.DatabaseErrorHandler
+            super(context, str, null, callback.version, new DatabaseErrorHandler() {
+                @Override
                 public final void onCorruption(SQLiteDatabase sQLiteDatabase) {
                     FrameworkSQLiteOpenHelper.OpenHelper._init_$lambda$0(SupportSQLiteOpenHelper.Callback.this, dbRef, sQLiteDatabase);
                 }
@@ -204,8 +193,7 @@ public final class FrameworkSQLiteOpenHelper implements SupportSQLiteOpenHelper 
             this.lock = new ProcessLock(str2, context.getCacheDir(), false);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static final void _init_$lambda$0(SupportSQLiteOpenHelper.Callback callback, DBRefHolder dBRefHolder, SQLiteDatabase sQLiteDatabase) {
+        static final void _init_$lambda$0(SupportSQLiteOpenHelper.Callback callback, DBRefHolder dBRefHolder, SQLiteDatabase sQLiteDatabase) {
             Companion companion = Companion;
             Intrinsics.checkNotNull(sQLiteDatabase);
             callback.onCorruption(companion.getWrappedDb(dBRefHolder, sQLiteDatabase));
@@ -294,7 +282,7 @@ public final class FrameworkSQLiteOpenHelper implements SupportSQLiteOpenHelper 
             return Companion.getWrappedDb(this.dbRef, sqLiteDatabase);
         }
 
-        @Override // android.database.sqlite.SQLiteOpenHelper
+        @Override
         public void onCreate(SQLiteDatabase sqLiteDatabase) {
             Intrinsics.checkNotNullParameter(sqLiteDatabase, "sqLiteDatabase");
             try {
@@ -304,7 +292,7 @@ public final class FrameworkSQLiteOpenHelper implements SupportSQLiteOpenHelper 
             }
         }
 
-        @Override // android.database.sqlite.SQLiteOpenHelper
+        @Override
         public void onUpgrade(SQLiteDatabase sqLiteDatabase, int i, int i2) {
             Intrinsics.checkNotNullParameter(sqLiteDatabase, "sqLiteDatabase");
             this.migrated = true;
@@ -315,7 +303,7 @@ public final class FrameworkSQLiteOpenHelper implements SupportSQLiteOpenHelper 
             }
         }
 
-        @Override // android.database.sqlite.SQLiteOpenHelper
+        @Override
         public void onConfigure(SQLiteDatabase db) {
             Intrinsics.checkNotNullParameter(db, "db");
             if (!this.migrated && this.callback.version != db.getVersion()) {
@@ -328,7 +316,7 @@ public final class FrameworkSQLiteOpenHelper implements SupportSQLiteOpenHelper 
             }
         }
 
-        @Override // android.database.sqlite.SQLiteOpenHelper
+        @Override
         public void onDowngrade(SQLiteDatabase db, int i, int i2) {
             Intrinsics.checkNotNullParameter(db, "db");
             this.migrated = true;
@@ -339,7 +327,7 @@ public final class FrameworkSQLiteOpenHelper implements SupportSQLiteOpenHelper 
             }
         }
 
-        @Override // android.database.sqlite.SQLiteOpenHelper
+        @Override
         public void onOpen(SQLiteDatabase db) {
             Intrinsics.checkNotNullParameter(db, "db");
             if (!this.migrated) {
@@ -352,7 +340,7 @@ public final class FrameworkSQLiteOpenHelper implements SupportSQLiteOpenHelper 
             this.opened = true;
         }
 
-        @Override // android.database.sqlite.SQLiteOpenHelper, java.lang.AutoCloseable
+        @Override
         public void close() {
             try {
                 ProcessLock.lock$default(this.lock, false, 1, null);
@@ -364,11 +352,8 @@ public final class FrameworkSQLiteOpenHelper implements SupportSQLiteOpenHelper 
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
-        /* compiled from: FrameworkSQLiteOpenHelper.android.kt */
         @Metadata(d1 = {"\u0000\u001c\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0003\n\u0002\b\u0007\b\u0002\u0018\u00002\u00060\u0001j\u0002`\u0002B\u0017\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\u0006\u0010\u0005\u001a\u00020\u0006¢\u0006\u0004\b\u0007\u0010\bR\u0011\u0010\u0003\u001a\u00020\u0004¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u0014\u0010\u0005\u001a\u00020\u0006X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\f¨\u0006\r"}, d2 = {"Landroidx/sqlite/db/framework/FrameworkSQLiteOpenHelper$OpenHelper$CallbackException;", "Ljava/lang/RuntimeException;", "Lkotlin/RuntimeException;", "callbackName", "Landroidx/sqlite/db/framework/FrameworkSQLiteOpenHelper$OpenHelper$CallbackName;", "cause", "", "<init>", "(Landroidx/sqlite/db/framework/FrameworkSQLiteOpenHelper$OpenHelper$CallbackName;Ljava/lang/Throwable;)V", "getCallbackName", "()Landroidx/sqlite/db/framework/FrameworkSQLiteOpenHelper$OpenHelper$CallbackName;", "getCause", "()Ljava/lang/Throwable;", "sqlite-framework"}, k = 1, mv = {2, 1, 0}, xi = 48)
-        /* loaded from: classes3.dex */
-        public static final class CallbackException extends RuntimeException {
+        private static final class CallbackException extends RuntimeException {
             private final CallbackName callbackName;
             private final Throwable cause;
 
@@ -376,12 +361,11 @@ public final class FrameworkSQLiteOpenHelper implements SupportSQLiteOpenHelper 
                 return this.callbackName;
             }
 
-            @Override // java.lang.Throwable
+            @Override
             public Throwable getCause() {
                 return this.cause;
             }
 
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
             public CallbackException(CallbackName callbackName, Throwable cause) {
                 super(cause);
                 Intrinsics.checkNotNullParameter(callbackName, "callbackName");
@@ -391,21 +375,17 @@ public final class FrameworkSQLiteOpenHelper implements SupportSQLiteOpenHelper 
             }
         }
 
-        /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-        /* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-        /* compiled from: FrameworkSQLiteOpenHelper.android.kt */
         @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\b\b\b\u0080\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003j\u0002\b\u0004j\u0002\b\u0005j\u0002\b\u0006j\u0002\b\u0007j\u0002\b\b¨\u0006\t"}, d2 = {"Landroidx/sqlite/db/framework/FrameworkSQLiteOpenHelper$OpenHelper$CallbackName;", "", "<init>", "(Ljava/lang/String;I)V", "ON_CONFIGURE", "ON_CREATE", "ON_UPGRADE", "ON_DOWNGRADE", "ON_OPEN", "sqlite-framework"}, k = 1, mv = {2, 1, 0}, xi = 48)
-        /* loaded from: classes3.dex */
         public static final class CallbackName {
-            private static final /* synthetic */ EnumEntries $ENTRIES;
-            private static final /* synthetic */ CallbackName[] $VALUES;
+            private static final EnumEntries $ENTRIES;
+            private static final CallbackName[] $VALUES;
             public static final CallbackName ON_CONFIGURE = new CallbackName("ON_CONFIGURE", 0);
             public static final CallbackName ON_CREATE = new CallbackName("ON_CREATE", 1);
             public static final CallbackName ON_UPGRADE = new CallbackName("ON_UPGRADE", 2);
             public static final CallbackName ON_DOWNGRADE = new CallbackName("ON_DOWNGRADE", 3);
             public static final CallbackName ON_OPEN = new CallbackName("ON_OPEN", 4);
 
-            private static final /* synthetic */ CallbackName[] $values() {
+            private static final CallbackName[] $values() {
                 return new CallbackName[]{ON_CONFIGURE, ON_CREATE, ON_UPGRADE, ON_DOWNGRADE, ON_OPEN};
             }
 
@@ -431,11 +411,9 @@ public final class FrameworkSQLiteOpenHelper implements SupportSQLiteOpenHelper 
             }
         }
 
-        /* compiled from: FrameworkSQLiteOpenHelper.android.kt */
         @Metadata(d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0016\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\t¨\u0006\n"}, d2 = {"Landroidx/sqlite/db/framework/FrameworkSQLiteOpenHelper$OpenHelper$Companion;", "", "<init>", "()V", "getWrappedDb", "Landroidx/sqlite/db/framework/FrameworkSQLiteDatabase;", "refHolder", "Landroidx/sqlite/db/framework/FrameworkSQLiteOpenHelper$DBRefHolder;", "sqLiteDatabase", "Landroid/database/sqlite/SQLiteDatabase;", "sqlite-framework"}, k = 1, mv = {2, 1, 0}, xi = 48)
-        /* loaded from: classes3.dex */
         public static final class Companion {
-            public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+            public Companion(DefaultConstructorMarker defaultConstructorMarker) {
                 this();
             }
 
@@ -456,11 +434,9 @@ public final class FrameworkSQLiteOpenHelper implements SupportSQLiteOpenHelper 
         }
     }
 
-    /* compiled from: FrameworkSQLiteOpenHelper.android.kt */
     @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u0006"}, d2 = {"Landroidx/sqlite/db/framework/FrameworkSQLiteOpenHelper$Companion;", "", "<init>", "()V", "TAG", "", "sqlite-framework"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
@@ -468,11 +444,8 @@ public final class FrameworkSQLiteOpenHelper implements SupportSQLiteOpenHelper 
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: FrameworkSQLiteOpenHelper.android.kt */
     @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\b\u0002\u0018\u00002\u00020\u0001B\u0011\u0012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\u0004\b\u0004\u0010\u0005R\u001c\u0010\u0002\u001a\u0004\u0018\u00010\u0003X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0006\u0010\u0007\"\u0004\b\b\u0010\u0005¨\u0006\t"}, d2 = {"Landroidx/sqlite/db/framework/FrameworkSQLiteOpenHelper$DBRefHolder;", "", "db", "Landroidx/sqlite/db/framework/FrameworkSQLiteDatabase;", "<init>", "(Landroidx/sqlite/db/framework/FrameworkSQLiteDatabase;)V", "getDb", "()Landroidx/sqlite/db/framework/FrameworkSQLiteDatabase;", "setDb", "sqlite-framework"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public static final class DBRefHolder {
+    private static final class DBRefHolder {
         private FrameworkSQLiteDatabase db;
 
         public DBRefHolder(FrameworkSQLiteDatabase frameworkSQLiteDatabase) {

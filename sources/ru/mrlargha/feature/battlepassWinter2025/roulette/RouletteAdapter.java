@@ -17,9 +17,7 @@ import ru.mrlargha.feature.arizona.cases.pages.adapters.CasesSameCasesAdapter;
 import ru.mrlargha.feature.battlepassWinter2025.R;
 import ru.mrlargha.feature.battlepassWinter2025.roulette.RouletteAdapter;
 import ru.mrlargha.feature.battlepassWinter2025.roulette.data.PossiblePrise;
-/* compiled from: RouletteAdapter.kt */
 @Metadata(d1 = {"\u0000H\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u000e\n\u0002\b\u0005\u0018\u0000 $2\b\u0012\u0004\u0012\u00020\u00020\u0001:\u0003\"#$B\u0015\u0012\f\u0010\u0003\u001a\b\u0012\u0004\u0012\u00020\u00050\u0004¢\u0006\u0004\b\u0006\u0010\u0007J\"\u0010\u000f\u001a\u00020\u00052\u0006\u0010\u0010\u001a\u00020\tH\u0007b\u0010\b\u0011\u0012\f\b\u0012\u0012\b\b\fJ\u0004\b\b(\u0013J\u001a\u0010\u0014\u001a\u00020\u0005H\u0007b\u0010\b\u0011\u0012\f\b\u0012\u0012\b\b\fJ\u0004\b\b(\u0013J\b\u0010\u0015\u001a\u00020\u0016H\u0016J\u0018\u0010\u0017\u001a\u00020\u00022\u0006\u0010\u0018\u001a\u00020\u00192\u0006\u0010\u001a\u001a\u00020\u0016H\u0016J\u0018\u0010\u001b\u001a\u00020\u00052\u0006\u0010\u001c\u001a\u00020\u00022\u0006\u0010\u001d\u001a\u00020\u0016H\u0016J\u0010\u0010\u001e\u001a\u00020\u00162\u0006\u0010\u001f\u001a\u00020 H\u0002J\u0010\u0010!\u001a\u00020\u00162\u0006\u0010\u001d\u001a\u00020\u0016H\u0016R\u0014\u0010\u0003\u001a\b\u0012\u0004\u0012\u00020\u00050\u0004X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\b\u001a\u0004\u0018\u00010\tX\u0082\u000e¢\u0006\u0002\n\u0000R\u001a\u0010\n\u001a\u00020\u000bX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\n\u0010\f\"\u0004\b\r\u0010\u000e¨\u0006%"}, d2 = {"Lru/mrlargha/feature/battlepassWinter2025/roulette/RouletteAdapter;", "Landroidx/recyclerview/widget/RecyclerView$Adapter;", "Landroidx/recyclerview/widget/RecyclerView$ViewHolder;", "onSellPrise", "Lkotlin/Function0;", "", "<init>", "(Lkotlin/jvm/functions/Function0;)V", "prise", "Lru/mrlargha/feature/battlepassWinter2025/roulette/PriseModel;", "isPremium", "", "()Z", "setPremium", "(Z)V", "changePrise", "targetPrise", "Landroid/annotation/SuppressLint;", "value", "NotifyDataSetChanged", "notifyAdapter", "getItemCount", "", "onCreateViewHolder", "parent", "Landroid/view/ViewGroup;", "viewType", "onBindViewHolder", "holder", "position", "rarityBg", "rarity", "", "getItemViewType", "PriseViewHolder", "InfoPriseViewHolder", "Companion", "battle-pass"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class RouletteAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     public static final Companion Companion = new Companion(null);
     public static final int INFO_PRISE_TYPE = 2;
@@ -29,7 +27,7 @@ public final class RouletteAdapter extends RecyclerView.Adapter<RecyclerView.Vie
     private final Function0<Unit> onSellPrise;
     private PriseModel prise;
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public int getItemCount() {
         return 3000;
     }
@@ -57,7 +55,7 @@ public final class RouletteAdapter extends RecyclerView.Adapter<RecyclerView.Vie
         notifyDataSetChanged();
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup parent, int i) {
         InfoPriseViewHolder infoPriseViewHolder;
         Intrinsics.checkNotNullParameter(parent, "parent");
@@ -83,7 +81,7 @@ public final class RouletteAdapter extends RecyclerView.Adapter<RecyclerView.Vie
         return new PriseViewHolder(this, inflate);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public void onBindViewHolder(RecyclerView.ViewHolder holder, int i) {
         Intrinsics.checkNotNullParameter(holder, "holder");
         if (holder instanceof InfoPriseViewHolder) {
@@ -93,15 +91,12 @@ public final class RouletteAdapter extends RecyclerView.Adapter<RecyclerView.Vie
         }
     }
 
-    /* compiled from: RouletteAdapter.kt */
     @Metadata(d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0004\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0010\u0010\r\u001a\u00020\u000e2\b\u0010\u000f\u001a\u0004\u0018\u00010\u0010R\u0019\u0010\u0006\u001a\n \b*\u0004\u0018\u00010\u00070\u0007¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u0019\u0010\u000b\u001a\n \b*\u0004\u0018\u00010\u00070\u0007¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\n¨\u0006\u0011"}, d2 = {"Lru/mrlargha/feature/battlepassWinter2025/roulette/RouletteAdapter$PriseViewHolder;", "Landroidx/recyclerview/widget/RecyclerView$ViewHolder;", "itemView", "Landroid/view/View;", "<init>", "(Lru/mrlargha/feature/battlepassWinter2025/roulette/RouletteAdapter;Landroid/view/View;)V", "imageView", "Landroid/widget/ImageView;", "kotlin.jvm.PlatformType", "getImageView", "()Landroid/widget/ImageView;", "bgView", "getBgView", "bind", "", "prise", "Lru/mrlargha/feature/battlepassWinter2025/roulette/PriseModel;", "battle-pass"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public final class PriseViewHolder extends RecyclerView.ViewHolder {
         private final ImageView bgView;
         private final ImageView imageView;
-        final /* synthetic */ RouletteAdapter this$0;
+        final RouletteAdapter this$0;
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         public PriseViewHolder(RouletteAdapter rouletteAdapter, View itemView) {
             super(itemView);
             Intrinsics.checkNotNullParameter(itemView, "itemView");
@@ -138,7 +133,6 @@ public final class RouletteAdapter extends RecyclerView.Adapter<RecyclerView.Vie
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final int rarityBg(String str) {
         switch (str.hashCode()) {
             case -976943172:
@@ -170,13 +164,10 @@ public final class RouletteAdapter extends RecyclerView.Adapter<RecyclerView.Vie
         return ru.mrlargha.commonui.R.drawable.rarity_default;
     }
 
-    /* compiled from: RouletteAdapter.kt */
     @Metadata(d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0004\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0010\u0010\u0006\u001a\u00020\u00072\b\u0010\b\u001a\u0004\u0018\u00010\t¨\u0006\n"}, d2 = {"Lru/mrlargha/feature/battlepassWinter2025/roulette/RouletteAdapter$InfoPriseViewHolder;", "Landroidx/recyclerview/widget/RecyclerView$ViewHolder;", "view", "Landroid/view/View;", "<init>", "(Lru/mrlargha/feature/battlepassWinter2025/roulette/RouletteAdapter;Landroid/view/View;)V", "bind", "", "prise", "Lru/mrlargha/feature/battlepassWinter2025/roulette/PriseModel;", "battle-pass"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public final class InfoPriseViewHolder extends RecyclerView.ViewHolder {
-        final /* synthetic */ RouletteAdapter this$0;
+        final RouletteAdapter this$0;
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         public InfoPriseViewHolder(RouletteAdapter rouletteAdapter, View view) {
             super(view);
             Intrinsics.checkNotNullParameter(view, "view");
@@ -190,8 +181,8 @@ public final class RouletteAdapter extends RecyclerView.Adapter<RecyclerView.Vie
                 final LinearLayout linearLayout2 = (LinearLayout) this.itemView.findViewById(R.id.selled_prise);
                 linearLayout.setVisibility(0);
                 linearLayout2.setVisibility(8);
-                linearLayout.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.battlepassWinter2025.roulette.RouletteAdapter$InfoPriseViewHolder$$ExternalSyntheticLambda0
-                    @Override // android.view.View.OnClickListener
+                linearLayout.setOnClickListener(new View.OnClickListener() {
+                    @Override
                     public final void onClick(View view) {
                         RouletteAdapter.InfoPriseViewHolder.bind$lambda$0$0(RouletteAdapter.this, linearLayout, linearLayout2, view);
                     }
@@ -205,7 +196,6 @@ public final class RouletteAdapter extends RecyclerView.Adapter<RecyclerView.Vie
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public static final void bind$lambda$0$0(RouletteAdapter rouletteAdapter, LinearLayout linearLayout, LinearLayout linearLayout2, View view) {
             rouletteAdapter.onSellPrise.invoke();
             linearLayout.setVisibility(8);
@@ -213,16 +203,14 @@ public final class RouletteAdapter extends RecyclerView.Adapter<RecyclerView.Vie
         }
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public int getItemViewType(int i) {
         return (i != 3 || this.prise == null) ? 1 : 2;
     }
 
-    /* compiled from: RouletteAdapter.kt */
     @Metadata(d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0003\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000¨\u0006\b"}, d2 = {"Lru/mrlargha/feature/battlepassWinter2025/roulette/RouletteAdapter$Companion;", "", "<init>", "()V", "ITEM_COUNT", "", "INFO_PRISE_TYPE", "PRISE_TYPE", "battle-pass"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

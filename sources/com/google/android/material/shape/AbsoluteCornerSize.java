@@ -2,7 +2,6 @@ package com.google.android.material.shape;
 
 import android.graphics.RectF;
 import java.util.Arrays;
-/* loaded from: classes4.dex */
 public final class AbsoluteCornerSize implements CornerSize {
     private final float size;
 
@@ -10,7 +9,7 @@ public final class AbsoluteCornerSize implements CornerSize {
         this.size = f;
     }
 
-    @Override // com.google.android.material.shape.CornerSize
+    @Override
     public float getCornerSize(RectF rectF) {
         return this.size;
     }

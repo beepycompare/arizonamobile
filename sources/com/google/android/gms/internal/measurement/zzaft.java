@@ -3,16 +3,13 @@ package com.google.android.gms.internal.measurement;
 import java.util.Iterator;
 import java.util.Map;
 import java.util.Objects;
-/* compiled from: com.google.android.gms:play-services-measurement-base@@23.2.0 */
-/* loaded from: classes4.dex */
 final class zzaft implements Iterator {
-    final /* synthetic */ zzafv zza;
+    final zzafv zza;
     private int zzb;
     private boolean zzc;
     private Iterator zzd;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public /* synthetic */ zzaft(zzafv zzafvVar, byte[] bArr) {
+    zzaft(zzafv zzafvVar, byte[] bArr) {
         Objects.requireNonNull(zzafvVar);
         this.zza = zzafvVar;
         this.zzb = -1;
@@ -25,7 +22,7 @@ final class zzaft implements Iterator {
         return this.zzd;
     }
 
-    @Override // java.util.Iterator
+    @Override
     public final boolean hasNext() {
         int i = this.zzb + 1;
         zzafv zzafvVar = this.zza;
@@ -35,8 +32,8 @@ final class zzaft implements Iterator {
         return true;
     }
 
-    @Override // java.util.Iterator
-    public final /* bridge */ /* synthetic */ Object next() {
+    @Override
+    public final Object next() {
         this.zzc = true;
         int i = this.zzb + 1;
         this.zzb = i;
@@ -44,7 +41,7 @@ final class zzaft implements Iterator {
         return i < zzafvVar.zzj() ? (zzafs) zzafvVar.zzi()[i] : (Map.Entry) zza().next();
     }
 
-    @Override // java.util.Iterator
+    @Override
     public final void remove() {
         if (!this.zzc) {
             throw new IllegalStateException("remove() was called before next()");

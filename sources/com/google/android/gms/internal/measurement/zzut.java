@@ -11,10 +11,7 @@ import com.google.common.util.concurrent.MoreExecutors;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.Executor;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
-public class zzut {
+class zzut {
     private final String zza;
     private final ListenableFuture zzb;
     private final zzuv zzc;
@@ -25,21 +22,20 @@ public class zzut {
     private final ExecutionSequencer zzd = ExecutionSequencer.create();
     private final zzwb zzh = zzwb.zzb();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzut(zzuv zzuvVar, zzvc zzvcVar, ListenableFuture listenableFuture, boolean z, String str) {
+    zzut(zzuv zzuvVar, zzvc zzvcVar, ListenableFuture listenableFuture, boolean z, String str) {
         this.zzc = zzuvVar;
         this.zzb = listenableFuture;
         this.zza = zzuvVar.zzc();
         final zzui zzuiVar = (zzui) zzuvVar;
-        this.zze = new zzvm(new AsyncCallable() { // from class: com.google.android.gms.internal.measurement.zzuh
-            @Override // com.google.common.util.concurrent.AsyncCallable
-            public final /* synthetic */ ListenableFuture call() {
+        this.zze = new zzvm(new AsyncCallable() {
+            @Override
+            public final ListenableFuture call() {
                 return zzui.this.zzd();
             }
         }, MoreExecutors.directExecutor());
-        zza(new AsyncFunction() { // from class: com.google.android.gms.internal.measurement.zzuq
-            @Override // com.google.common.util.concurrent.AsyncFunction
-            public final /* synthetic */ ListenableFuture apply(Object obj) {
+        zza(new AsyncFunction() {
+            @Override
+            public final ListenableFuture apply(Object obj) {
                 return zzut.this.zzc((zzth) obj);
             }
         });
@@ -52,9 +48,9 @@ public class zzut {
     }
 
     public final ListenableFuture zzb(final Function function, final Executor executor) {
-        final AsyncFunction zzc = zzxa.zzc(new AsyncFunction() { // from class: com.google.android.gms.internal.measurement.zzuo
-            @Override // com.google.common.util.concurrent.AsyncFunction
-            public final /* synthetic */ ListenableFuture apply(Object obj) {
+        final AsyncFunction zzc = zzxa.zzc(new AsyncFunction() {
+            @Override
+            public final ListenableFuture apply(Object obj) {
                 return Futures.immediateFuture(Function.this.apply(obj));
             }
         });
@@ -65,21 +61,21 @@ public class zzut {
         try {
             final ListenableFuture zza2 = this.zzf.zza();
             ExecutionSequencer executionSequencer = this.zzd;
-            executionSequencer.submitAsync(new AsyncCallable() { // from class: com.google.android.gms.internal.measurement.zzum
-                @Override // com.google.common.util.concurrent.AsyncCallable
-                public final /* synthetic */ ListenableFuture call() {
+            executionSequencer.submitAsync(new AsyncCallable() {
+                @Override
+                public final ListenableFuture call() {
                     return ListenableFuture.this;
                 }
             }, MoreExecutors.directExecutor());
-            ListenableFuture submitAsync = executionSequencer.submitAsync(zzxa.zzb(new AsyncCallable() { // from class: com.google.android.gms.internal.measurement.zzun
-                @Override // com.google.common.util.concurrent.AsyncCallable
-                public final /* synthetic */ ListenableFuture call() {
+            ListenableFuture submitAsync = executionSequencer.submitAsync(zzxa.zzb(new AsyncCallable() {
+                @Override
+                public final ListenableFuture call() {
                     final zzut zzutVar = zzut.this;
                     final AsyncFunction asyncFunction = zzc;
                     final Executor executor2 = executor;
-                    return Futures.transformAsync(zza2, zzxa.zzc(new AsyncFunction() { // from class: com.google.android.gms.internal.measurement.zzup
-                        @Override // com.google.common.util.concurrent.AsyncFunction
-                        public final /* synthetic */ ListenableFuture apply(Object obj) {
+                    return Futures.transformAsync(zza2, zzxa.zzc(new AsyncFunction() {
+                        @Override
+                        public final ListenableFuture apply(Object obj) {
                             return zzut.this.zzd(asyncFunction, executor2, obj);
                         }
                     }), MoreExecutors.directExecutor());
@@ -101,48 +97,39 @@ public class zzut {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ ListenableFuture zzc(zzth zzthVar) {
+    final ListenableFuture zzc(zzth zzthVar) {
         return this.zze.zza();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ ListenableFuture zzd(AsyncFunction asyncFunction, Executor executor, Object obj) {
+    final ListenableFuture zzd(AsyncFunction asyncFunction, Executor executor, Object obj) {
         return this.zzc.zzb(asyncFunction, executor, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ String zze() {
+    final String zze() {
         return this.zza;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ zzuv zzf() {
+    final zzuv zzf() {
         return this.zzc;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ zzvm zzg() {
+    final zzvm zzg() {
         return this.zze;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ Object zzh() {
+    final Object zzh() {
         return this.zzg;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ zzwb zzi() {
+    final zzwb zzi() {
         return this.zzh;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ List zzj() {
+    final List zzj() {
         return this.zzi;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzk(List list) {
+    final void zzk(List list) {
         this.zzi = list;
     }
 }

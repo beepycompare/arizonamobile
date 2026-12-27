@@ -1,7 +1,6 @@
 package com.google.android.datatransport.runtime.time;
 
 import java.util.concurrent.atomic.AtomicLong;
-/* loaded from: classes4.dex */
 public class TestClock implements Clock {
     private final AtomicLong timestamp;
 
@@ -9,7 +8,7 @@ public class TestClock implements Clock {
         this.timestamp = new AtomicLong(j);
     }
 
-    @Override // com.google.android.datatransport.runtime.time.Clock
+    @Override
     public long getTime() {
         return this.timestamp.get();
     }

@@ -40,7 +40,6 @@ import java.util.Map;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes4.dex */
 public class FirebaseApp {
     public static final String DEFAULT_APP_NAME = "[DEFAULT]";
     private static final String LOG_TAG = "FirebaseApp";
@@ -57,7 +56,6 @@ public class FirebaseApp {
     private final List<BackgroundStateChangeListener> backgroundStateChangeListeners = new CopyOnWriteArrayList();
     private final List<FirebaseAppLifecycleListener> lifecycleListeners = new CopyOnWriteArrayList();
 
-    /* loaded from: classes4.dex */
     public interface BackgroundStateChangeListener {
         void onBackgroundStateChanged(boolean z);
     }
@@ -227,31 +225,27 @@ public class FirebaseApp {
         ComponentRuntime build = processor.build();
         this.componentRuntime = build;
         FirebaseTrace.popTrace();
-        this.dataCollectionConfigStorage = new Lazy<>(new Provider() { // from class: com.google.firebase.FirebaseApp$$ExternalSyntheticLambda0
-            @Override // com.google.firebase.inject.Provider
+        this.dataCollectionConfigStorage = new Lazy<>(new Provider() {
+            @Override
             public final Object get() {
-                return FirebaseApp.this.m9734lambda$new$0$comgooglefirebaseFirebaseApp(context);
+                return FirebaseApp.this.m9735lambda$new$0$comgooglefirebaseFirebaseApp(context);
             }
         });
         this.defaultHeartBeatController = build.getProvider(DefaultHeartBeatController.class);
-        addBackgroundStateChangeListener(new BackgroundStateChangeListener() { // from class: com.google.firebase.FirebaseApp$$ExternalSyntheticLambda1
-            @Override // com.google.firebase.FirebaseApp.BackgroundStateChangeListener
+        addBackgroundStateChangeListener(new BackgroundStateChangeListener() {
+            @Override
             public final void onBackgroundStateChanged(boolean z) {
-                FirebaseApp.this.m9735lambda$new$1$comgooglefirebaseFirebaseApp(z);
+                FirebaseApp.this.m9736lambda$new$1$comgooglefirebaseFirebaseApp(z);
             }
         });
         FirebaseTrace.popTrace();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$new$0$com-google-firebase-FirebaseApp  reason: not valid java name */
-    public /* synthetic */ DataCollectionConfigStorage m9734lambda$new$0$comgooglefirebaseFirebaseApp(Context context) {
+    DataCollectionConfigStorage m9735lambda$new$0$comgooglefirebaseFirebaseApp(Context context) {
         return new DataCollectionConfigStorage(context, getPersistenceKey(), (Publisher) this.componentRuntime.get(Publisher.class));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$new$1$com-google-firebase-FirebaseApp  reason: not valid java name */
-    public /* synthetic */ void m9735lambda$new$1$comgooglefirebaseFirebaseApp(boolean z) {
+    void m9736lambda$new$1$comgooglefirebaseFirebaseApp(boolean z) {
         if (z) {
             return;
         }
@@ -270,7 +264,6 @@ public class FirebaseApp {
         this.componentRuntime.initializeAllComponentsForTests();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void notifyBackgroundStateChangeListeners(boolean z) {
         Log.d(LOG_TAG, "Notifying background state change listeners.");
         for (BackgroundStateChangeListener backgroundStateChangeListener : this.backgroundStateChangeListeners) {
@@ -334,7 +327,6 @@ public class FirebaseApp {
         return arrayList;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void initializeAllApis() {
         if (UserManagerCompat.isUserUnlocked(this.applicationContext)) {
             Log.i(LOG_TAG, "Device unlocked: initializing all Firebase APIs for app " + getName());
@@ -350,9 +342,7 @@ public class FirebaseApp {
         return str.trim();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class UserUnlockReceiver extends BroadcastReceiver {
+    private static class UserUnlockReceiver extends BroadcastReceiver {
         private static AtomicReference<UserUnlockReceiver> INSTANCE = new AtomicReference<>();
         private final Context applicationContext;
 
@@ -360,7 +350,6 @@ public class FirebaseApp {
             this.applicationContext = context;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public static void ensureReceiverRegistered(Context context) {
             if (INSTANCE.get() == null) {
                 UserUnlockReceiver userUnlockReceiver = new UserUnlockReceiver(context);
@@ -370,7 +359,7 @@ public class FirebaseApp {
             }
         }
 
-        @Override // android.content.BroadcastReceiver
+        @Override
         public void onReceive(Context context, Intent intent) {
             synchronized (FirebaseApp.LOCK) {
                 for (FirebaseApp firebaseApp : FirebaseApp.INSTANCES.values()) {
@@ -385,15 +374,12 @@ public class FirebaseApp {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class GlobalBackgroundStateListener implements BackgroundDetector.BackgroundStateChangeListener {
+    private static class GlobalBackgroundStateListener implements BackgroundDetector.BackgroundStateChangeListener {
         private static AtomicReference<GlobalBackgroundStateListener> INSTANCE = new AtomicReference<>();
 
         private GlobalBackgroundStateListener() {
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public static void ensureBackgroundStateListenerRegistered(Context context) {
             if (PlatformVersion.isAtLeastIceCreamSandwich() && (context.getApplicationContext() instanceof Application)) {
                 Application application = (Application) context.getApplicationContext();
@@ -407,7 +393,7 @@ public class FirebaseApp {
             }
         }
 
-        @Override // com.google.android.gms.common.api.internal.BackgroundDetector.BackgroundStateChangeListener
+        @Override
         public void onBackgroundStateChanged(boolean z) {
             synchronized (FirebaseApp.LOCK) {
                 Iterator it = new ArrayList(FirebaseApp.INSTANCES.values()).iterator();

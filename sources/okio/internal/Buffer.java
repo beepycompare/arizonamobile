@@ -5,7 +5,6 @@ import androidx.collection.SieveCacheKt;
 import androidx.constraintlayout.core.motion.utils.TypedValues;
 import androidx.exifinterface.media.ExifInterface;
 import androidx.media3.exoplayer.upstream.CmcdData;
-import androidx.media3.extractor.ts.PsExtractor;
 import com.google.common.base.Ascii;
 import java.io.EOFException;
 import kotlin.Metadata;
@@ -15,7 +14,7 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.Typography;
 import okio.Buffer;
 import okio.ByteString;
-import okio.C0772SegmentedByteString;
+import okio.C0773SegmentedByteString;
 import okio.Options;
 import okio.Segment;
 import okio.SegmentPool;
@@ -24,10 +23,7 @@ import okio.Sink;
 import okio.Source;
 import okio.Utf8;
 import okio._JvmPlatformKt;
-/* compiled from: Buffer.kt */
 @Metadata(d1 = {"\u0000\u0086\u0001\n\u0000\n\u0002\u0010\u0012\n\u0002\b\u0003\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u000e\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010\u0005\n\u0000\n\u0002\u0010\n\n\u0002\b\u0005\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u0016\n\u0002\b\u000f\n\u0002\u0018\u0002\n\u0002\b\f\n\u0002\u0018\u0002\n\u0002\b\u000e\n\u0002\u0010\u0000\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\n\u001a0\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u00052\u0006\u0010\u000b\u001a\u00020\u00012\u0006\u0010\f\u001a\u00020\u00052\u0006\u0010\r\u001a\u00020\u0005H\u0000\u001a\u0014\u0010\u000e\u001a\u00020\u000f*\u00020\u00102\u0006\u0010\u0011\u001a\u00020\u0012H\u0000\u001a?\u0010\u0013\u001a\u0002H\u0014\"\u0004\b\u0000\u0010\u0014*\u00020\u00102\u0006\u0010\u0015\u001a\u00020\u00122\u001a\u0010\u0016\u001a\u0016\u0012\u0006\u0012\u0004\u0018\u00010\t\u0012\u0004\u0012\u00020\u0012\u0012\u0004\u0012\u0002H\u00140\u0017H\u0080\bø\u0001\u0000¢\u0006\u0002\u0010\u0018\u001a\u001e\u0010\u0019\u001a\u00020\u0005*\u00020\u00102\u0006\u0010\u001a\u001a\u00020\u001b2\b\b\u0002\u0010\u001c\u001a\u00020\u0007H\u0000\u001a%\u0010\u001d\u001a\u00020\u0010*\u00020\u00102\u0006\u0010\u001e\u001a\u00020\u00102\u0006\u0010\u001f\u001a\u00020\u00122\u0006\u0010 \u001a\u00020\u0012H\u0080\b\u001a\r\u0010!\u001a\u00020\u0012*\u00020\u0010H\u0080\b\u001a\r\u0010\"\u001a\u00020#*\u00020\u0010H\u0080\b\u001a\r\u0010$\u001a\u00020%*\u00020\u0010H\u0080\b\u001a\r\u0010&\u001a\u00020\u0005*\u00020\u0010H\u0080\b\u001a\r\u0010'\u001a\u00020\u0012*\u00020\u0010H\u0080\b\u001a\u0015\u0010(\u001a\u00020#*\u00020\u00102\u0006\u0010)\u001a\u00020\u0012H\u0080\b\u001a\r\u0010*\u001a\u00020+*\u00020\u0010H\u0080\b\u001a\u0015\u0010,\u001a\u00020+*\u00020\u00102\u0006\u0010 \u001a\u00020\u0012H\u0080\b\u001a)\u0010-\u001a\u00020\u0010*\u00020\u00102\u0006\u0010.\u001a\u00020/2\b\b\u0002\u0010\u001f\u001a\u00020\u00052\b\b\u0002\u0010 \u001a\u00020\u0005H\u0080\b\u001a\u0015\u00100\u001a\u00020\u0010*\u00020\u00102\u0006\u00101\u001a\u00020\u0012H\u0080\b\u001a\u0010\u00102\u001a\u00020\u00052\u0006\u00101\u001a\u00020\u0012H\u0002\u001a\u0015\u00105\u001a\u00020\u0010*\u00020\u00102\u0006\u00101\u001a\u00020\u0012H\u0080\b\u001a\u0015\u00106\u001a\u00020\t*\u00020\u00102\u0006\u00107\u001a\u00020\u0005H\u0080\b\u001a\u0015\u0010-\u001a\u00020\u0010*\u00020\u00102\u0006\u00108\u001a\u00020\u0001H\u0080\b\u001a%\u0010-\u001a\u00020\u0010*\u00020\u00102\u0006\u00108\u001a\u00020\u00012\u0006\u0010\u001f\u001a\u00020\u00052\u0006\u0010 \u001a\u00020\u0005H\u0080\b\u001a\r\u00109\u001a\u00020\u0001*\u00020\u0010H\u0080\b\u001a\u0015\u00109\u001a\u00020\u0001*\u00020\u00102\u0006\u0010 \u001a\u00020\u0012H\u0080\b\u001a\u0015\u0010:\u001a\u00020\u0005*\u00020\u00102\u0006\u0010;\u001a\u00020\u0001H\u0080\b\u001a\u0015\u0010<\u001a\u00020+*\u00020\u00102\u0006\u0010;\u001a\u00020\u0001H\u0080\b\u001a%\u0010:\u001a\u00020\u0005*\u00020\u00102\u0006\u0010;\u001a\u00020\u00012\u0006\u0010\u001f\u001a\u00020\u00052\u0006\u0010 \u001a\u00020\u0005H\u0080\b\u001a\r\u0010?\u001a\u00020\u0012*\u00020\u0010H\u0080\b\u001a\r\u0010@\u001a\u00020\u0012*\u00020\u0010H\u0080\b\u001a\r\u0010A\u001a\u00020/*\u00020\u0010H\u0080\b\u001a\u0015\u0010A\u001a\u00020/*\u00020\u00102\u0006\u0010 \u001a\u00020\u0012H\u0080\b\u001a\u0015\u0010B\u001a\u00020\u0005*\u00020\u00102\u0006\u0010\u001a\u001a\u00020\u001bH\u0080\b\u001a\u001d\u0010<\u001a\u00020+*\u00020\u00102\u0006\u0010;\u001a\u00020\u00102\u0006\u0010 \u001a\u00020\u0012H\u0080\b\u001a\u0015\u0010C\u001a\u00020\u0012*\u00020\u00102\u0006\u0010;\u001a\u00020DH\u0080\b\u001a\u0015\u0010E\u001a\u00020\u000f*\u00020\u00102\u0006\u0010 \u001a\u00020\u0012H\u0080\b\u001a\u000f\u0010F\u001a\u0004\u0018\u00010\u000f*\u00020\u0010H\u0080\b\u001a\u0015\u0010G\u001a\u00020\u000f*\u00020\u00102\u0006\u0010H\u001a\u00020\u0012H\u0080\b\u001a\r\u0010I\u001a\u00020\u0005*\u00020\u0010H\u0080\b\u001a%\u0010J\u001a\u00020\u0010*\u00020\u00102\u0006\u0010K\u001a\u00020\u000f2\u0006\u0010L\u001a\u00020\u00052\u0006\u0010M\u001a\u00020\u0005H\u0080\b\u001a\u0015\u0010N\u001a\u00020\u0010*\u00020\u00102\u0006\u0010O\u001a\u00020\u0005H\u0080\b\u001a\u0015\u0010P\u001a\u00020\u0012*\u00020\u00102\u0006\u00108\u001a\u00020QH\u0080\b\u001a\u001d\u0010-\u001a\u00020\u0010*\u00020\u00102\u0006\u00108\u001a\u00020Q2\u0006\u0010 \u001a\u00020\u0012H\u0080\b\u001a\u0015\u0010R\u001a\u00020\u0010*\u00020\u00102\u0006\u0010S\u001a\u00020\u0005H\u0080\b\u001a\u0015\u0010T\u001a\u00020\u0010*\u00020\u00102\u0006\u0010U\u001a\u00020\u0005H\u0080\b\u001a\u0015\u0010V\u001a\u00020\u0010*\u00020\u00102\u0006\u0010W\u001a\u00020\u0005H\u0080\b\u001a\u0015\u0010X\u001a\u00020\u0010*\u00020\u00102\u0006\u00101\u001a\u00020\u0012H\u0080\b\u001a\u001d\u0010-\u001a\u00020+*\u00020\u00102\u0006\u00108\u001a\u00020\u00102\u0006\u0010 \u001a\u00020\u0012H\u0080\b\u001a\u001d\u0010:\u001a\u00020\u0012*\u00020\u00102\u0006\u0010;\u001a\u00020\u00102\u0006\u0010 \u001a\u00020\u0012H\u0080\b\u001a%\u0010Y\u001a\u00020\u0012*\u00020\u00102\u0006\u0010S\u001a\u00020#2\u0006\u0010\u0015\u001a\u00020\u00122\u0006\u0010Z\u001a\u00020\u0012H\u0080\b\u001a:\u0010Y\u001a\u00020\u0012*\u00020\u00102\u0006\u0010\u000b\u001a\u00020/2\u0006\u0010\u0015\u001a\u00020\u00122\b\b\u0002\u0010Z\u001a\u00020\u00122\b\b\u0002\u0010\f\u001a\u00020\u00052\b\b\u0002\u0010 \u001a\u00020\u0005H\u0000\u001a\u001d\u0010[\u001a\u00020\u0012*\u00020\u00102\u0006\u0010\\\u001a\u00020/2\u0006\u0010\u0015\u001a\u00020\u0012H\u0080\b\u001a-\u0010]\u001a\u00020\u0007*\u00020\u00102\u0006\u0010\u001f\u001a\u00020\u00122\u0006\u0010\u000b\u001a\u00020/2\u0006\u0010\f\u001a\u00020\u00052\u0006\u0010 \u001a\u00020\u0005H\u0080\b\u001a\u0017\u0010^\u001a\u00020\u0007*\u00020\u00102\b\u0010_\u001a\u0004\u0018\u00010`H\u0080\b\u001a\r\u0010a\u001a\u00020\u0005*\u00020\u0010H\u0080\b\u001a\r\u0010b\u001a\u00020\u0010*\u00020\u0010H\u0080\b\u001a\r\u0010c\u001a\u00020/*\u00020\u0010H\u0080\b\u001a\u0015\u0010c\u001a\u00020/*\u00020\u00102\u0006\u0010 \u001a\u00020\u0005H\u0080\b\u001a\u0014\u0010d\u001a\u00020e*\u00020\u00102\u0006\u0010f\u001a\u00020eH\u0000\u001a\u0014\u0010g\u001a\u00020e*\u00020\u00102\u0006\u0010f\u001a\u00020eH\u0000\u001a\r\u0010h\u001a\u00020\u0005*\u00020eH\u0080\b\u001a\u0015\u0010i\u001a\u00020\u0005*\u00020e2\u0006\u0010\u001f\u001a\u00020\u0012H\u0080\b\u001a\u0015\u0010j\u001a\u00020\u0012*\u00020e2\u0006\u0010k\u001a\u00020\u0012H\u0080\b\u001a\u0015\u0010l\u001a\u00020\u0012*\u00020e2\u0006\u0010m\u001a\u00020\u0005H\u0080\b\u001a\r\u0010n\u001a\u00020+*\u00020eH\u0080\b\"\u0014\u0010\u0000\u001a\u00020\u0001X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0002\u0010\u0003\"\u000e\u0010\u0004\u001a\u00020\u0005X\u0080T¢\u0006\u0002\n\u0000\"\u000e\u00103\u001a\u000204X\u0082\u0004¢\u0006\u0002\n\u0000\"\u000e\u0010=\u001a\u00020\u0012X\u0080T¢\u0006\u0002\n\u0000\"\u000e\u0010>\u001a\u00020\u0012X\u0080T¢\u0006\u0002\n\u0000\u0082\u0002\u0007\n\u0005\b\u009920\u0001¨\u0006o"}, d2 = {"HEX_DIGIT_BYTES", "", "getHEX_DIGIT_BYTES", "()[B", "SEGMENTING_THRESHOLD", "", "rangeEquals", "", "segment", "Lokio/Segment;", "segmentPos", "bytes", "bytesOffset", "bytesLimit", "readUtf8Line", "", "Lokio/Buffer;", "newline", "", "seek", ExifInterface.GPS_DIRECTION_TRUE, "fromIndex", "lambda", "Lkotlin/Function2;", "(Lokio/Buffer;JLkotlin/jvm/functions/Function2;)Ljava/lang/Object;", "selectPrefix", "options", "Lokio/Options;", "selectTruncated", "commonCopyTo", "out", TypedValues.CycleType.S_WAVE_OFFSET, "byteCount", "commonCompleteSegmentByteCount", "commonReadByte", "", "commonReadShort", "", "commonReadInt", "commonReadLong", "commonGet", "pos", "commonClear", "", "commonSkip", "commonWrite", "byteString", "Lokio/ByteString;", "commonWriteDecimalLong", "v", "countDigitsIn", "DigitCountToLargestValue", "", "commonWriteHexadecimalUnsignedLong", "commonWritableSegment", "minimumCapacity", "source", "commonReadByteArray", "commonRead", "sink", "commonReadFully", "OVERFLOW_ZONE", "OVERFLOW_DIGIT_START", "commonReadDecimalLong", "commonReadHexadecimalUnsignedLong", "commonReadByteString", "commonSelect", "commonReadAll", "Lokio/Sink;", "commonReadUtf8", "commonReadUtf8Line", "commonReadUtf8LineStrict", "limit", "commonReadUtf8CodePoint", "commonWriteUtf8", TypedValues.Custom.S_STRING, "beginIndex", "endIndex", "commonWriteUtf8CodePoint", "codePoint", "commonWriteAll", "Lokio/Source;", "commonWriteByte", "b", "commonWriteShort", CmcdData.STREAMING_FORMAT_SS, "commonWriteInt", CmcdData.OBJECT_TYPE_INIT_SEGMENT, "commonWriteLong", "commonIndexOf", "toIndex", "commonIndexOfElement", "targetBytes", "commonRangeEquals", "commonEquals", "other", "", "commonHashCode", "commonCopy", "commonSnapshot", "commonReadUnsafe", "Lokio/Buffer$UnsafeCursor;", "unsafeCursor", "commonReadAndWriteUnsafe", "commonNext", "commonSeek", "commonResizeBuffer", "newSize", "commonExpandBuffer", "minByteCount", "commonClose", "okio"}, k = 2, mv = {2, 2, 0}, xi = 48)
-/* renamed from: okio.internal.-Buffer */
-/* loaded from: classes6.dex */
 public final class Buffer {
     public static final long OVERFLOW_DIGIT_START = -7;
     public static final long OVERFLOW_ZONE = -922337203685477580L;
@@ -106,7 +102,7 @@ public final class Buffer {
         }
     }
 
-    public static /* synthetic */ int selectPrefix$default(okio.Buffer buffer, Options options, boolean z, int i, Object obj) {
+    public static int selectPrefix$default(okio.Buffer buffer, Options options, boolean z, int i, Object obj) {
         if ((i & 2) != 0) {
             z = false;
         }
@@ -432,7 +428,7 @@ public final class Buffer {
         }
     }
 
-    public static /* synthetic */ okio.Buffer commonWrite$default(okio.Buffer buffer, ByteString byteString, int i, int i2, int i3, Object obj) {
+    public static okio.Buffer commonWrite$default(okio.Buffer buffer, ByteString byteString, int i, int i2, int i3, Object obj) {
         if ((i3 & 2) != 0) {
             i = 0;
         }
@@ -621,173 +617,125 @@ public final class Buffer {
         return min;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:107:0x00a5, code lost:
-        r19.setSize$okio(r19.size() - r1);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:108:0x00ae, code lost:
-        if (r2 == false) goto L58;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:109:0x00b0, code lost:
-        r14 = 2;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:110:0x00b2, code lost:
-        r14 = 1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:111:0x00b3, code lost:
-        if (r1 >= r14) goto L54;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:113:0x00bb, code lost:
-        if (r19.size() == r17) goto L52;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:114:0x00bd, code lost:
-        if (r2 == false) goto L51;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:115:0x00bf, code lost:
-        r1 = "Expected a digit";
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:116:0x00c2, code lost:
-        r1 = "Expected a digit or '-'";
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:118:0x00ea, code lost:
-        throw new java.lang.NumberFormatException(r1 + " but was 0x" + okio.SegmentedByteString.toHexString(r19.getByte(r17)));
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:120:0x00f0, code lost:
-        throw new java.io.EOFException();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:121:0x00f1, code lost:
-        if (r2 == false) goto L56;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:122:0x00f3, code lost:
-        return r8;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:124:0x00f5, code lost:
-        return -r8;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final long commonReadDecimalLong(okio.Buffer buffer) {
-        long j;
-        byte b;
-        Intrinsics.checkNotNullParameter(buffer, "<this>");
-        long j2 = 0;
-        if (buffer.size() == 0) {
-            throw new EOFException();
-        }
-        int i = 0;
-        boolean z = false;
-        long j3 = 0;
-        long j4 = -7;
-        boolean z2 = false;
-        loop0: while (true) {
-            Segment segment = buffer.head;
-            Intrinsics.checkNotNull(segment);
-            byte[] bArr = segment.data;
-            int i2 = segment.pos;
-            int i3 = segment.limit;
-            while (i2 < i3) {
-                b = bArr[i2];
-                if (b >= 48 && b <= 57) {
-                    int i4 = 48 - b;
-                    int i5 = (j3 > OVERFLOW_ZONE ? 1 : (j3 == OVERFLOW_ZONE ? 0 : -1));
-                    if (i5 < 0) {
-                        break loop0;
-                    }
-                    j = j2;
-                    if (i5 == 0 && i4 < j4) {
-                        break loop0;
-                    }
-                    j3 = (j3 * 10) + i4;
-                } else {
-                    j = j2;
-                    if (b != 45 || i != 0) {
-                        z2 = true;
-                        break;
-                    }
-                    j4--;
-                    z = true;
-                }
-                i2++;
-                i++;
-                j2 = j;
-            }
-            j = j2;
-            if (i2 == i3) {
-                buffer.head = segment.pop();
-                SegmentPool.recycle(segment);
-            } else {
-                segment.pos = i2;
-            }
-            if (z2 || buffer.head == null) {
-                break;
-            }
-            j2 = j;
-        }
-        okio.Buffer writeByte = new okio.Buffer().writeDecimalLong(j3).writeByte((int) b);
-        if (!z) {
-            writeByte.readByte();
-        }
-        throw new NumberFormatException("Number too large: " + writeByte.readUtf8());
+    public static final long commonReadDecimalLong(okio.Buffer r19) {
+        /*
+            Method dump skipped, instructions count: 252
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: okio.internal.Buffer.commonReadDecimalLong(okio.Buffer):long");
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:80:0x0096  */
-    /* JADX WARN: Removed duplicated region for block: B:81:0x00a0  */
-    /* JADX WARN: Removed duplicated region for block: B:83:0x00a4  */
-    /* JADX WARN: Removed duplicated region for block: B:90:0x00a8 A[EDGE_INSN: B:90:0x00a8->B:85:0x00a8 ?: BREAK  , SYNTHETIC] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final long commonReadHexadecimalUnsignedLong(okio.Buffer buffer) {
-        int i;
-        Intrinsics.checkNotNullParameter(buffer, "<this>");
-        if (buffer.size() == 0) {
-            throw new EOFException();
-        }
-        int i2 = 0;
-        boolean z = false;
-        long j = 0;
-        do {
-            Segment segment = buffer.head;
-            Intrinsics.checkNotNull(segment);
-            byte[] bArr = segment.data;
-            int i3 = segment.pos;
-            int i4 = segment.limit;
-            while (i3 < i4) {
-                byte b = bArr[i3];
-                if (b >= 48 && b <= 57) {
-                    i = b - 48;
-                } else if (b >= 97 && b <= 102) {
-                    i = b - 87;
-                } else if (b >= 65 && b <= 70) {
-                    i = b - 55;
-                } else if (i2 == 0) {
-                    throw new NumberFormatException("Expected leading [0-9a-fA-F] character but was 0x" + SegmentedByteString.toHexString(b));
-                } else {
-                    z = true;
-                    if (i3 != i4) {
-                        buffer.head = segment.pop();
-                        SegmentPool.recycle(segment);
-                    } else {
-                        segment.pos = i3;
-                    }
-                    if (!z) {
-                        break;
-                    }
-                }
-                if (((-1152921504606846976L) & j) != 0) {
-                    throw new NumberFormatException("Number too large: " + new okio.Buffer().writeHexadecimalUnsignedLong(j).writeByte((int) b).readUtf8());
-                }
-                j = (j << 4) | i;
-                i3++;
-                i2++;
-            }
-            if (i3 != i4) {
-            }
-            if (!z) {
-            }
-        } while (buffer.head != null);
-        buffer.setSize$okio(buffer.size() - i2);
-        return j;
+    public static final long commonReadHexadecimalUnsignedLong(okio.Buffer r14) {
+        /*
+            java.lang.String r0 = "<this>"
+            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r14, r0)
+            long r0 = r14.size()
+            r2 = 0
+            int r0 = (r0 > r2 ? 1 : (r0 == r2 ? 0 : -1))
+            if (r0 == 0) goto Lb2
+            r0 = 0
+            r1 = r0
+            r4 = r2
+        L12:
+            okio.Segment r6 = r14.head
+            kotlin.jvm.internal.Intrinsics.checkNotNull(r6)
+            byte[] r7 = r6.data
+            int r8 = r6.pos
+            int r9 = r6.limit
+        L1d:
+            if (r8 >= r9) goto L94
+            r10 = r7[r8]
+            r11 = 48
+            if (r10 < r11) goto L2c
+            r11 = 57
+            if (r10 > r11) goto L2c
+            int r11 = r10 + (-48)
+            goto L41
+        L2c:
+            r11 = 97
+            if (r10 < r11) goto L37
+            r11 = 102(0x66, float:1.43E-43)
+            if (r10 > r11) goto L37
+            int r11 = r10 + (-87)
+            goto L41
+        L37:
+            r11 = 65
+            if (r10 < r11) goto L77
+            r11 = 70
+            if (r10 > r11) goto L77
+            int r11 = r10 + (-55)
+        L41:
+            r12 = -1152921504606846976(0xf000000000000000, double:-3.105036184601418E231)
+            long r12 = r12 & r4
+            int r12 = (r12 > r2 ? 1 : (r12 == r2 ? 0 : -1))
+            if (r12 != 0) goto L51
+            r10 = 4
+            long r4 = r4 << r10
+            long r10 = (long) r11
+            long r4 = r4 | r10
+            int r8 = r8 + 1
+            int r0 = r0 + 1
+            goto L1d
+        L51:
+            okio.Buffer r14 = new okio.Buffer
+            r14.<init>()
+            okio.Buffer r14 = r14.writeHexadecimalUnsignedLong(r4)
+            okio.Buffer r14 = r14.writeByte(r10)
+            java.lang.NumberFormatException r0 = new java.lang.NumberFormatException
+            java.lang.StringBuilder r1 = new java.lang.StringBuilder
+            java.lang.String r2 = "Number too large: "
+            r1.<init>(r2)
+            java.lang.String r14 = r14.readUtf8()
+            java.lang.StringBuilder r14 = r1.append(r14)
+            java.lang.String r14 = r14.toString()
+            r0.<init>(r14)
+            throw r0
+        L77:
+            if (r0 == 0) goto L7b
+            r1 = 1
+            goto L94
+        L7b:
+            java.lang.NumberFormatException r14 = new java.lang.NumberFormatException
+            java.lang.StringBuilder r0 = new java.lang.StringBuilder
+            java.lang.String r1 = "Expected leading [0-9a-fA-F] character but was 0x"
+            r0.<init>(r1)
+            java.lang.String r1 = okio.SegmentedByteString.toHexString(r10)
+            java.lang.StringBuilder r0 = r0.append(r1)
+            java.lang.String r0 = r0.toString()
+            r14.<init>(r0)
+            throw r14
+        L94:
+            if (r8 != r9) goto La0
+            okio.Segment r7 = r6.pop()
+            r14.head = r7
+            okio.SegmentPool.recycle(r6)
+            goto La2
+        La0:
+            r6.pos = r8
+        La2:
+            if (r1 != 0) goto La8
+            okio.Segment r6 = r14.head
+            if (r6 != 0) goto L12
+        La8:
+            long r1 = r14.size()
+            long r6 = (long) r0
+            long r1 = r1 - r6
+            r14.setSize$okio(r1)
+            return r4
+        Lb2:
+            java.io.EOFException r14 = new java.io.EOFException
+            r14.<init>()
+            throw r14
+        */
+        throw new UnsupportedOperationException("Method not decompiled: okio.internal.Buffer.commonReadHexadecimalUnsignedLong(okio.Buffer):long");
     }
 
     public static final ByteString commonReadByteString(okio.Buffer buffer) {
@@ -979,7 +927,7 @@ public final class Buffer {
                     } else {
                         if (charAt2 < 2048) {
                             Segment writableSegment$okio2 = buffer.writableSegment$okio(2);
-                            writableSegment$okio2.data[writableSegment$okio2.limit] = (byte) ((charAt2 >> 6) | PsExtractor.AUDIO_STREAM);
+                            writableSegment$okio2.data[writableSegment$okio2.limit] = (byte) ((charAt2 >> 6) | 192);
                             writableSegment$okio2.data[writableSegment$okio2.limit + 1] = (byte) ((charAt2 & '?') | 128);
                             writableSegment$okio2.limit += 2;
                             buffer.setSize$okio(buffer.size() + 2);
@@ -1025,7 +973,7 @@ public final class Buffer {
             return buffer;
         } else if (i < 2048) {
             Segment writableSegment$okio = buffer.writableSegment$okio(2);
-            writableSegment$okio.data[writableSegment$okio.limit] = (byte) ((i >> 6) | PsExtractor.AUDIO_STREAM);
+            writableSegment$okio.data[writableSegment$okio.limit] = (byte) ((i >> 6) | 192);
             writableSegment$okio.data[writableSegment$okio.limit + 1] = (byte) ((i & 63) | 128);
             writableSegment$okio.limit += 2;
             buffer.setSize$okio(buffer.size() + 2);
@@ -1279,7 +1227,7 @@ public final class Buffer {
         return (i - segment.pos) + j3;
     }
 
-    public static /* synthetic */ long commonIndexOf$default(okio.Buffer buffer, ByteString byteString, long j, long j2, int i, int i2, int i3, Object obj) {
+    public static long commonIndexOf$default(okio.Buffer buffer, ByteString byteString, long j, long j2, int i, int i2, int i3, Object obj) {
         if ((i3 & 4) != 0) {
             j2 = Long.MAX_VALUE;
         }
@@ -1513,7 +1461,7 @@ public final class Buffer {
             i5++;
             segment2 = segment2.next;
         }
-        return new C0772SegmentedByteString(bArr, iArr);
+        return new C0773SegmentedByteString(bArr, iArr);
     }
 
     public static final Buffer.UnsafeCursor commonReadUnsafe(okio.Buffer buffer, Buffer.UnsafeCursor unsafeCursor) {

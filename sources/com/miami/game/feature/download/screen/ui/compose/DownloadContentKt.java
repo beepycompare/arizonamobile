@@ -44,19 +44,13 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.StringsKt;
-/* compiled from: DownloadContent.kt */
 @Metadata(d1 = {"\u0000 \n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\u001a5\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\f\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00010\u0005H\u0007b\u0002\b\u0007b\f\b\b\u0012\b\b\t\u0012\u0004\b\b(\n¢\u0006\u0002\u0010\u0006¨\u0006\u000b"}, d2 = {"DownloadContent", "", "uiState", "Lcom/miami/game/feature/download/screen/ui/model/DownloadScreenUiState;", "onSoundClick", "Lkotlin/Function0;", "(Lcom/miami/game/feature/download/screen/ui/model/DownloadScreenUiState;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;I)V", "Landroidx/compose/runtime/Composable;", "Landroidx/compose/runtime/ComposableTarget;", "applier", "androidx.compose.ui.UiComposable", "download-screen"}, k = 2, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class DownloadContentKt {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit DownloadContent$lambda$1(DownloadScreenUiState downloadScreenUiState, Function0 function0, int i, Composer composer, int i2) {
+    static final Unit DownloadContent$lambda$1(DownloadScreenUiState downloadScreenUiState, Function0 function0, int i, Composer composer, int i2) {
         DownloadContent(downloadScreenUiState, function0, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
 
-    /* JADX WARN: Type inference failed for: r2v11 */
-    /* JADX WARN: Type inference failed for: r2v13, types: [int, boolean] */
-    /* JADX WARN: Type inference failed for: r2v37 */
     public static final void DownloadContent(final DownloadScreenUiState uiState, final Function0<Unit> onSoundClick, Composer composer, final int i) {
         int i2;
         int i3;
@@ -134,8 +128,8 @@ public final class DownloadContentKt {
                 z = r2;
                 i4 = i2;
                 i5 = 4;
-                ScalingButtonKt.ScalingButton(onSoundClick, boxScopeInstance.align(Modifier.Companion, Alignment.Companion.getTopEnd()), ComposableLambdaKt.rememberComposableLambda(-2005235955, r2, new Function3() { // from class: com.miami.game.feature.download.screen.ui.compose.DownloadContentKt$$ExternalSyntheticLambda0
-                    @Override // kotlin.jvm.functions.Function3
+                ScalingButtonKt.ScalingButton(onSoundClick, boxScopeInstance.align(Modifier.Companion, Alignment.Companion.getTopEnd()), ComposableLambdaKt.rememberComposableLambda(-2005235955, r2, new Function3() {
+                    @Override
                     public final Object invoke(Object obj, Object obj2, Object obj3) {
                         Unit DownloadContent$lambda$0$0;
                         DownloadContent$lambda$0$0 = DownloadContentKt.DownloadContent$lambda$0$0(DownloadScreenUiState.this, (BoxScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
@@ -196,8 +190,8 @@ public final class DownloadContentKt {
             boolean z2 = (i4 & 14) == i6 ? z : false;
             Object rememberedValue = startRestartGroup.rememberedValue();
             if (z2 || rememberedValue == Composer.Companion.getEmpty()) {
-                rememberedValue = new Function0() { // from class: com.miami.game.feature.download.screen.ui.compose.DownloadContentKt$$ExternalSyntheticLambda1
-                    @Override // kotlin.jvm.functions.Function0
+                rememberedValue = new Function0() {
+                    @Override
                     public final Object invoke() {
                         float DownloadContent$lambda$0$1$0$0;
                         DownloadContent$lambda$0$1$0$0 = DownloadContentKt.DownloadContent$lambda$0$1$0$0(DownloadScreenUiState.this);
@@ -226,8 +220,8 @@ public final class DownloadContentKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: com.miami.game.feature.download.screen.ui.compose.DownloadContentKt$$ExternalSyntheticLambda2
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return DownloadContentKt.DownloadContent$lambda$1(DownloadScreenUiState.this, onSoundClick, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -235,7 +229,6 @@ public final class DownloadContentKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit DownloadContent$lambda$0$0(DownloadScreenUiState downloadScreenUiState, BoxScope ScalingButton, Composer composer, int i) {
         int i2;
         Intrinsics.checkNotNullParameter(ScalingButton, "$this$ScalingButton");
@@ -259,7 +252,6 @@ public final class DownloadContentKt {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final float DownloadContent$lambda$0$1$0$0(DownloadScreenUiState downloadScreenUiState) {
         return (float) downloadScreenUiState.getPercentageProgress();
     }

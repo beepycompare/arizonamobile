@@ -32,21 +32,16 @@ import ru.mrlargha.commonui.elements.donate.presentation.models.DonateItemModelU
 import ru.mrlargha.commonui.elements.donate.presentation.pages.DonatePage;
 import ru.mrlargha.commonui.elements.donate.utils.DonateUtilsKt;
 import ru.mrlargha.commonui.utils.StringKt;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: DonateScreen.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
-@DebugMetadata(c = "ru.mrlargha.commonui.elements.donate.presentation.DonateScreen$setupCollectors$1$2", f = "DonateScreen.kt", i = {}, l = {371}, m = "invokeSuspend", n = {}, nl = {415}, s = {}, v = 2)
-/* loaded from: classes6.dex */
-public final class DonateScreen$setupCollectors$1$2 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-    final /* synthetic */ long $currentSessionGeneration;
-    final /* synthetic */ DonateStates $sessionStates;
-    final /* synthetic */ DonateScreenBinding $this_with;
+@DebugMetadata(c = "ru.mrlargha.commonui.elements.donate.presentation.DonateScreen$setupCollectors$1$2", f = "DonateScreen.kt", i = {}, l = {373}, m = "invokeSuspend", n = {}, nl = {417}, s = {}, v = 2)
+final class DonateScreen$setupCollectors$1$2 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+    final long $currentSessionGeneration;
+    final DonateStates $sessionStates;
+    final DonateScreenBinding $this_with;
     int label;
-    final /* synthetic */ DonateScreen this$0;
+    final DonateScreen this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public DonateScreen$setupCollectors$1$2(DonateStates donateStates, DonateScreen donateScreen, long j, DonateScreenBinding donateScreenBinding, Continuation<? super DonateScreen$setupCollectors$1$2> continuation) {
+    DonateScreen$setupCollectors$1$2(DonateStates donateStates, DonateScreen donateScreen, long j, DonateScreenBinding donateScreenBinding, Continuation<? super DonateScreen$setupCollectors$1$2> continuation) {
         super(2, continuation);
         this.$sessionStates = donateStates;
         this.this$0 = donateScreen;
@@ -54,30 +49,25 @@ public final class DonateScreen$setupCollectors$1$2 extends SuspendLambda implem
         this.$this_with = donateScreenBinding;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         return new DonateScreen$setupCollectors$1$2(this.$sessionStates, this.this$0, this.$currentSessionGeneration, this.$this_with, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
         return ((DonateScreen$setupCollectors$1$2) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* compiled from: DonateScreen.kt */
     @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
-    @DebugMetadata(c = "ru.mrlargha.commonui.elements.donate.presentation.DonateScreen$setupCollectors$1$2$1", f = "DonateScreen.kt", i = {}, l = {372}, m = "invokeSuspend", n = {}, nl = {-1}, s = {}, v = 2)
-    /* renamed from: ru.mrlargha.commonui.elements.donate.presentation.DonateScreen$setupCollectors$1$2$1  reason: invalid class name */
-    /* loaded from: classes6.dex */
-    public static final class AnonymousClass1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-        final /* synthetic */ long $currentSessionGeneration;
-        final /* synthetic */ DonateStates $sessionStates;
-        final /* synthetic */ DonateScreenBinding $this_with;
+    @DebugMetadata(c = "ru.mrlargha.commonui.elements.donate.presentation.DonateScreen$setupCollectors$1$2$1", f = "DonateScreen.kt", i = {}, l = {374}, m = "invokeSuspend", n = {}, nl = {-1}, s = {}, v = 2)
+    static final class AnonymousClass1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+        final long $currentSessionGeneration;
+        final DonateStates $sessionStates;
+        final DonateScreenBinding $this_with;
         int label;
-        final /* synthetic */ DonateScreen this$0;
+        final DonateScreen this$0;
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         AnonymousClass1(DonateStates donateStates, DonateScreen donateScreen, long j, DonateScreenBinding donateScreenBinding, Continuation<? super AnonymousClass1> continuation) {
             super(2, continuation);
             this.$sessionStates = donateStates;
@@ -86,17 +76,17 @@ public final class DonateScreen$setupCollectors$1$2 extends SuspendLambda implem
             this.$this_with = donateScreenBinding;
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
             return new AnonymousClass1(this.$sessionStates, this.this$0, this.$currentSessionGeneration, this.$this_with, continuation);
         }
 
-        @Override // kotlin.jvm.functions.Function2
+        @Override
         public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
             return ((AnonymousClass1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         public final Object invokeSuspend(Object obj) {
             Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
             int i = this.label;
@@ -108,9 +98,9 @@ public final class DonateScreen$setupCollectors$1$2 extends SuspendLambda implem
                 final long j = this.$currentSessionGeneration;
                 final DonateScreenBinding donateScreenBinding = this.$this_with;
                 this.label = 1;
-                if (itemState.collect(new FlowCollector() { // from class: ru.mrlargha.commonui.elements.donate.presentation.DonateScreen.setupCollectors.1.2.1.1
-                    @Override // kotlinx.coroutines.flow.FlowCollector
-                    public /* bridge */ /* synthetic */ Object emit(Object obj2, Continuation continuation) {
+                if (itemState.collect(new FlowCollector() {
+                    @Override
+                    public Object emit(Object obj2, Continuation continuation) {
                         return emit((UiState) obj2, (Continuation<? super Unit>) continuation);
                     }
 
@@ -196,7 +186,7 @@ public final class DonateScreen$setupCollectors$1$2 extends SuspendLambda implem
         }
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;

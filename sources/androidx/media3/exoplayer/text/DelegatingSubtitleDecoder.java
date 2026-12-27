@@ -3,7 +3,6 @@ package androidx.media3.exoplayer.text;
 import androidx.media3.extractor.text.SimpleSubtitleDecoder;
 import androidx.media3.extractor.text.Subtitle;
 import androidx.media3.extractor.text.SubtitleParser;
-/* loaded from: classes3.dex */
 final class DelegatingSubtitleDecoder extends SimpleSubtitleDecoder {
     private final SubtitleParser subtitleParser;
 
@@ -12,7 +11,7 @@ final class DelegatingSubtitleDecoder extends SimpleSubtitleDecoder {
         this.subtitleParser = subtitleParser;
     }
 
-    @Override // androidx.media3.extractor.text.SimpleSubtitleDecoder
+    @Override
     protected Subtitle decode(byte[] bArr, int i, boolean z) {
         if (z) {
             this.subtitleParser.reset();

@@ -3,16 +3,14 @@ package com.google.android.gms.common.moduleinstall.internal;
 import android.os.Parcelable;
 import com.google.android.gms.common.Feature;
 import java.util.Comparator;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
-final /* synthetic */ class zab implements Comparator {
-    static final /* synthetic */ zab zaa = new zab();
+final class zab implements Comparator {
+    static final zab zaa = new zab();
 
-    private /* synthetic */ zab() {
+    private zab() {
     }
 
-    @Override // java.util.Comparator
-    public final /* synthetic */ int compare(Object obj, Object obj2) {
+    @Override
+    public final int compare(Object obj, Object obj2) {
         Feature feature = (Feature) obj2;
         Feature feature2 = (Feature) obj;
         Parcelable.Creator<ApiFeatureRequest> creator = ApiFeatureRequest.CREATOR;

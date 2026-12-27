@@ -3,18 +3,14 @@ package androidx.compose.foundation.style;
 import androidx.compose.ui.state.ToggleableState;
 import com.google.firebase.remoteconfig.RemoteConfigConstants;
 import kotlin.Metadata;
-/* compiled from: StyleState.kt */
 @Metadata(d1 = {"\u0000$\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0003\bÁ\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u00012\u00020\u0003B\t\b\u0002¢\u0006\u0004\b\u0004\u0010\u0005J\u0015\u0010\u0006\u001a\u00020\u00022\u0006\u0010\u0007\u001a\u00020\bH\u0010¢\u0006\u0002\b\tJ\u001d\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\u00022\u0006\u0010\u0007\u001a\u00020\bH\u0010¢\u0006\u0002\b\r¨\u0006\u000e"}, d2 = {"Landroidx/compose/foundation/style/PredefinedToggleStateKey;", "Landroidx/compose/foundation/style/StyleStateKey;", "Landroidx/compose/ui/state/ToggleableState;", "Landroidx/compose/foundation/style/PredefinedKey;", "<init>", "()V", "getValueFrom", RemoteConfigConstants.ResponseFieldKey.STATE, "Landroidx/compose/foundation/style/MutableStyleState;", "getValueFrom$foundation", "setValueTo", "", "value", "setValueTo$foundation", "foundation"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class PredefinedToggleStateKey extends StyleStateKey<ToggleableState> implements PredefinedKey {
     public static final PredefinedToggleStateKey INSTANCE = new PredefinedToggleStateKey();
     public static final int $stable = 8;
 
-    /* compiled from: StyleState.kt */
     @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
 
         static {
             int[] iArr = new int[ToggleableState.values().length];
@@ -34,8 +30,7 @@ public final class PredefinedToggleStateKey extends StyleStateKey<ToggleableStat
         super(ToggleableState.Off);
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // androidx.compose.foundation.style.StyleStateKey
+    @Override
     public ToggleableState getValueFrom$foundation(MutableStyleState mutableStyleState) {
         int predefinedState$foundation = mutableStyleState.getPredefinedState$foundation() & 96;
         if (predefinedState$foundation != 0) {
@@ -47,7 +42,7 @@ public final class PredefinedToggleStateKey extends StyleStateKey<ToggleableStat
         return ToggleableState.Off;
     }
 
-    @Override // androidx.compose.foundation.style.StyleStateKey
+    @Override
     public void setValueTo$foundation(ToggleableState toggleableState, MutableStyleState mutableStyleState) {
         int predefinedState$foundation = mutableStyleState.getPredefinedState$foundation() & (-97);
         int i = WhenMappings.$EnumSwitchMapping$0[toggleableState.ordinal()];

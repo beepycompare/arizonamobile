@@ -3,7 +3,6 @@ package com.bumptech.glide.signature;
 import com.bumptech.glide.load.Key;
 import java.nio.ByteBuffer;
 import java.security.MessageDigest;
-/* loaded from: classes4.dex */
 public class MediaStoreSignature implements Key {
     private final long dateModified;
     private final String mimeType;
@@ -15,7 +14,7 @@ public class MediaStoreSignature implements Key {
         this.orientation = i;
     }
 
-    @Override // com.bumptech.glide.load.Key
+    @Override
     public boolean equals(Object obj) {
         if (this == obj) {
             return true;
@@ -27,13 +26,13 @@ public class MediaStoreSignature implements Key {
         return this.dateModified == mediaStoreSignature.dateModified && this.orientation == mediaStoreSignature.orientation && this.mimeType.equals(mediaStoreSignature.mimeType);
     }
 
-    @Override // com.bumptech.glide.load.Key
+    @Override
     public int hashCode() {
         long j = this.dateModified;
         return (((this.mimeType.hashCode() * 31) + ((int) (j ^ (j >>> 32)))) * 31) + this.orientation;
     }
 
-    @Override // com.bumptech.glide.load.Key
+    @Override
     public void updateDiskCacheKey(MessageDigest messageDigest) {
         messageDigest.update(ByteBuffer.allocate(12).putLong(this.dateModified).putInt(this.orientation).array());
         messageDigest.update(this.mimeType.getBytes(CHARSET));

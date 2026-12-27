@@ -12,7 +12,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.ByteBuffer;
 import java.util.List;
-/* loaded from: classes4.dex */
 public class StreamGifDecoder implements ResourceDecoder<InputStream, GifDrawable> {
     private static final String TAG = "StreamGifDecoder";
     private final ArrayPool byteArrayPool;
@@ -25,12 +24,12 @@ public class StreamGifDecoder implements ResourceDecoder<InputStream, GifDrawabl
         this.byteArrayPool = arrayPool;
     }
 
-    @Override // com.bumptech.glide.load.ResourceDecoder
+    @Override
     public boolean handles(InputStream inputStream, Options options) throws IOException {
         return !((Boolean) options.get(GifOptions.DISABLE_ANIMATION)).booleanValue() && ImageHeaderParserUtils.getType(this.parsers, inputStream, this.byteArrayPool) == ImageHeaderParser.ImageType.GIF;
     }
 
-    @Override // com.bumptech.glide.load.ResourceDecoder
+    @Override
     public Resource<GifDrawable> decode(InputStream inputStream, int i, int i2, Options options) throws IOException {
         byte[] inputStreamToBytes = inputStreamToBytes(inputStream);
         if (inputStreamToBytes == null) {

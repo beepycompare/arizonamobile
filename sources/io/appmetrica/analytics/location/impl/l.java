@@ -1,11 +1,8 @@
 package io.appmetrica.analytics.location.impl;
-/* loaded from: classes5.dex */
 public final class l {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final long f1342a;
+    public final long f1341a;
 
     public l(long j) {
-        this.f1342a = j;
+        this.f1341a = j;
     }
 }

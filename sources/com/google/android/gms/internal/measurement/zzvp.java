@@ -2,16 +2,13 @@ package com.google.android.gms.internal.measurement;
 
 import com.google.common.collect.ImmutableList;
 import java.util.UUID;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 final class zzvp extends zzww {
     private final ImmutableList zza;
     private final ImmutableList zzb;
     private final UUID zzc;
     private final long zzd;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public /* synthetic */ zzvp(ImmutableList immutableList, ImmutableList immutableList2, UUID uuid, long j, byte[] bArr) {
+    zzvp(ImmutableList immutableList, ImmutableList immutableList2, UUID uuid, long j, byte[] bArr) {
         this.zza = immutableList;
         this.zzb = immutableList2;
         this.zzc = uuid;
@@ -37,22 +34,22 @@ final class zzvp extends zzww {
         return ((int) (j ^ (j >>> 32))) ^ (hashCode * 1000003);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzww
+    @Override
     public final ImmutableList zza() {
         return this.zza;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzww
+    @Override
     public final ImmutableList zzb() {
         return this.zzb;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzww
+    @Override
     public final UUID zzc() {
         return this.zzc;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzww
+    @Override
     public final long zzd() {
         return this.zzd;
     }

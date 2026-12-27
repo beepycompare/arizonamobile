@@ -9,7 +9,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.arizonagames.feature.arizona.bank.R;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-/* loaded from: classes3.dex */
 public final class BankLotteryRewardItemBinding implements ViewBinding {
     public final CustomCardView bankLotteryRewardCard;
     public final TextView bankLotteryRewardEnchant;
@@ -19,9 +18,10 @@ public final class BankLotteryRewardItemBinding implements ViewBinding {
     public final CustomCardView bankLotteryRewardPlaceCard;
     public final TextView bankLotteryRewardSubtitle;
     public final TextView bankLotteryRewardTitle;
+    public final CustomCardView bankLotteryRewardYouCard;
     private final CustomCardView rootView;
 
-    private BankLotteryRewardItemBinding(CustomCardView customCardView, CustomCardView customCardView2, TextView textView, CustomCardView customCardView3, ImageView imageView, TextView textView2, CustomCardView customCardView4, TextView textView3, TextView textView4) {
+    private BankLotteryRewardItemBinding(CustomCardView customCardView, CustomCardView customCardView2, TextView textView, CustomCardView customCardView3, ImageView imageView, TextView textView2, CustomCardView customCardView4, TextView textView3, TextView textView4, CustomCardView customCardView5) {
         this.rootView = customCardView;
         this.bankLotteryRewardCard = customCardView2;
         this.bankLotteryRewardEnchant = textView;
@@ -31,9 +31,10 @@ public final class BankLotteryRewardItemBinding implements ViewBinding {
         this.bankLotteryRewardPlaceCard = customCardView4;
         this.bankLotteryRewardSubtitle = textView3;
         this.bankLotteryRewardTitle = textView4;
+        this.bankLotteryRewardYouCard = customCardView5;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public CustomCardView getRoot() {
         return this.rootView;
     }
@@ -73,7 +74,11 @@ public final class BankLotteryRewardItemBinding implements ViewBinding {
                                 i = R.id.bank_lottery_reward_title;
                                 TextView textView4 = (TextView) ViewBindings.findChildViewById(view, i);
                                 if (textView4 != null) {
-                                    return new BankLotteryRewardItemBinding(customCardView, customCardView, textView, customCardView2, imageView, textView2, customCardView3, textView3, textView4);
+                                    i = R.id.bank_lottery_reward_you_card;
+                                    CustomCardView customCardView4 = (CustomCardView) ViewBindings.findChildViewById(view, i);
+                                    if (customCardView4 != null) {
+                                        return new BankLotteryRewardItemBinding(customCardView, customCardView, textView, customCardView2, imageView, textView2, customCardView3, textView3, textView4, customCardView4);
+                                    }
                                 }
                             }
                         }

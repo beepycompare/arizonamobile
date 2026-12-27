@@ -14,37 +14,32 @@ import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
 import kotlinx.coroutines.DelayKt;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: BankOtherPageController.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
 @DebugMetadata(c = "com.arizonagames.feature.arizona.bank.pages.BankOtherPageController$restartChestTimer$2", f = "BankOtherPageController.kt", i = {0, 0}, l = {248}, m = "invokeSuspend", n = {"$this$launch", "nowEpochSeconds"}, nl = {250}, s = {"L$0", "J$0"}, v = 2)
-/* loaded from: classes3.dex */
-public final class BankOtherPageController$restartChestTimer$2 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+final class BankOtherPageController$restartChestTimer$2 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
     long J$0;
-    private /* synthetic */ Object L$0;
+    private Object L$0;
     int label;
-    final /* synthetic */ BankOtherPageController this$0;
+    final BankOtherPageController this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public BankOtherPageController$restartChestTimer$2(BankOtherPageController bankOtherPageController, Continuation<? super BankOtherPageController$restartChestTimer$2> continuation) {
+    BankOtherPageController$restartChestTimer$2(BankOtherPageController bankOtherPageController, Continuation<? super BankOtherPageController$restartChestTimer$2> continuation) {
         super(2, continuation);
         this.this$0 = bankOtherPageController;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         BankOtherPageController$restartChestTimer$2 bankOtherPageController$restartChestTimer$2 = new BankOtherPageController$restartChestTimer$2(this.this$0, continuation);
         bankOtherPageController$restartChestTimer$2.L$0 = obj;
         return bankOtherPageController$restartChestTimer$2;
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
         return ((BankOtherPageController$restartChestTimer$2) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         long currentEpochSeconds;
         List list;

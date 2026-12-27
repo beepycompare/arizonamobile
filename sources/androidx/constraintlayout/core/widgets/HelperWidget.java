@@ -5,16 +5,15 @@ import androidx.constraintlayout.core.widgets.analyzer.WidgetGroup;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
-/* loaded from: classes2.dex */
 public class HelperWidget extends ConstraintWidget implements Helper {
     public ConstraintWidget[] mWidgets = new ConstraintWidget[4];
     public int mWidgetsCount = 0;
 
-    @Override // androidx.constraintlayout.core.widgets.Helper
+    @Override
     public void updateConstraints(ConstraintWidgetContainer constraintWidgetContainer) {
     }
 
-    @Override // androidx.constraintlayout.core.widgets.Helper
+    @Override
     public void add(ConstraintWidget constraintWidget) {
         if (constraintWidget == this || constraintWidget == null) {
             return;
@@ -30,7 +29,7 @@ public class HelperWidget extends ConstraintWidget implements Helper {
         this.mWidgetsCount = i2 + 1;
     }
 
-    @Override // androidx.constraintlayout.core.widgets.ConstraintWidget
+    @Override
     public void copy(ConstraintWidget constraintWidget, HashMap<ConstraintWidget, ConstraintWidget> hashMap) {
         super.copy(constraintWidget, hashMap);
         HelperWidget helperWidget = (HelperWidget) constraintWidget;
@@ -41,7 +40,7 @@ public class HelperWidget extends ConstraintWidget implements Helper {
         }
     }
 
-    @Override // androidx.constraintlayout.core.widgets.Helper
+    @Override
     public void removeAllIds() {
         this.mWidgetsCount = 0;
         Arrays.fill(this.mWidgets, (Object) null);

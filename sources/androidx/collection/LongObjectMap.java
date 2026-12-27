@@ -13,9 +13,7 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* compiled from: LongObjectMap.kt */
 @Metadata(d1 = {"\u0000j\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0007\n\u0002\u0010\u0016\n\u0002\b\u0006\n\u0002\u0010\u0011\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\t\n\u0002\b\r\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\r\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0000\b6\u0018\u0000*\u0004\b\u0000\u0010\u00012\u00020\u0002B\u0007\b\u0004¢\u0006\u0002\u0010\u0003J&\u0010\u0017\u001a\u00020\u00182\u0018\u0010\u0019\u001a\u0014\u0012\u0004\u0012\u00020\u001b\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00020\u00180\u001aH\u0086\bø\u0001\u0000J\u0006\u0010\u001c\u001a\u00020\u0018J&\u0010\u001c\u001a\u00020\u00182\u0018\u0010\u0019\u001a\u0014\u0012\u0004\u0012\u00020\u001b\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00020\u00180\u001aH\u0086\bø\u0001\u0000J\u0011\u0010\u001d\u001a\u00020\u00182\u0006\u0010\u001e\u001a\u00020\u001bH\u0086\nJ\u000e\u0010\u001f\u001a\u00020\u00182\u0006\u0010\u001e\u001a\u00020\u001bJ\u0013\u0010 \u001a\u00020\u00182\u0006\u0010!\u001a\u00028\u0000¢\u0006\u0002\u0010\"J\u0006\u0010#\u001a\u00020\u0005J&\u0010#\u001a\u00020\u00052\u0018\u0010\u0019\u001a\u0014\u0012\u0004\u0012\u00020\u001b\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00020\u00180\u001aH\u0086\bø\u0001\u0000J\u0013\u0010$\u001a\u00020\u00182\b\u0010%\u001a\u0004\u0018\u00010\u0002H\u0096\u0002J\u0016\u0010&\u001a\u00020\u00052\u0006\u0010\u001e\u001a\u00020\u001bH\u0080\b¢\u0006\u0002\b'JD\u0010(\u001a\u00020)26\u0010*\u001a2\u0012\u0013\u0012\u00110\u001b¢\u0006\f\b+\u0012\b\b,\u0012\u0004\b\b(\u001e\u0012\u0013\u0012\u00118\u0000¢\u0006\f\b+\u0012\b\b,\u0012\u0004\b\b(!\u0012\u0004\u0012\u00020)0\u001aH\u0086\bø\u0001\u0000J/\u0010-\u001a\u00020)2!\u0010*\u001a\u001d\u0012\u0013\u0012\u00110\u0005¢\u0006\f\b+\u0012\b\b,\u0012\u0004\b\b(/\u0012\u0004\u0012\u00020)0.H\u0081\bø\u0001\u0000J/\u00100\u001a\u00020)2!\u0010*\u001a\u001d\u0012\u0013\u0012\u00110\u001b¢\u0006\f\b+\u0012\b\b,\u0012\u0004\b\b(\u001e\u0012\u0004\u0012\u00020)0.H\u0086\bø\u0001\u0000J/\u00101\u001a\u00020)2!\u0010*\u001a\u001d\u0012\u0013\u0012\u00118\u0000¢\u0006\f\b+\u0012\b\b,\u0012\u0004\b\b(!\u0012\u0004\u0012\u00020)0.H\u0086\bø\u0001\u0000J\u0018\u00102\u001a\u0004\u0018\u00018\u00002\u0006\u0010\u001e\u001a\u00020\u001bH\u0086\u0002¢\u0006\u0002\u00103J\u001b\u00104\u001a\u00028\u00002\u0006\u0010\u001e\u001a\u00020\u001b2\u0006\u00105\u001a\u00028\u0000¢\u0006\u0002\u00106J'\u00107\u001a\u00028\u00002\u0006\u0010\u001e\u001a\u00020\u001b2\f\u00105\u001a\b\u0012\u0004\u0012\u00028\u000008H\u0086\bø\u0001\u0000¢\u0006\u0002\u00109J\b\u0010:\u001a\u00020\u0005H\u0016J\u0006\u0010;\u001a\u00020\u0018J\u0006\u0010<\u001a\u00020\u0018J:\u0010=\u001a\u00020>2\b\b\u0002\u0010?\u001a\u00020@2\b\b\u0002\u0010A\u001a\u00020@2\b\b\u0002\u0010B\u001a\u00020@2\b\b\u0002\u0010C\u001a\u00020\u00052\b\b\u0002\u0010D\u001a\u00020@H\u0007Jx\u0010=\u001a\u00020>2\b\b\u0002\u0010?\u001a\u00020@2\b\b\u0002\u0010A\u001a\u00020@2\b\b\u0002\u0010B\u001a\u00020@2\b\b\u0002\u0010C\u001a\u00020\u00052\b\b\u0002\u0010D\u001a\u00020@28\b\u0004\u0010E\u001a2\u0012\u0013\u0012\u00110\u001b¢\u0006\f\b+\u0012\b\b,\u0012\u0004\b\b(\u001e\u0012\u0013\u0012\u00118\u0000¢\u0006\f\b+\u0012\b\b,\u0012\u0004\b\b(!\u0012\u0004\u0012\u00020@0\u001aH\u0087\bø\u0001\u0000J\u0006\u0010F\u001a\u00020\u0018J\b\u0010G\u001a\u00020>H\u0016R\u0018\u0010\u0004\u001a\u00020\u00058\u0000@\u0000X\u0081\u000e¢\u0006\b\n\u0000\u0012\u0004\b\u0006\u0010\u0003R\u0018\u0010\u0007\u001a\u00020\u00058\u0000@\u0000X\u0081\u000e¢\u0006\b\n\u0000\u0012\u0004\b\b\u0010\u0003R\u0011\u0010\t\u001a\u00020\u00058F¢\u0006\u0006\u001a\u0004\b\n\u0010\u000bR\u0018\u0010\f\u001a\u00020\r8\u0000@\u0000X\u0081\u000e¢\u0006\b\n\u0000\u0012\u0004\b\u000e\u0010\u0003R\u0018\u0010\u000f\u001a\u00020\r8\u0000@\u0000X\u0081\u000e¢\u0006\b\n\u0000\u0012\u0004\b\u0010\u0010\u0003R\u0011\u0010\u0011\u001a\u00020\u00058F¢\u0006\u0006\u001a\u0004\b\u0012\u0010\u000bR\"\u0010\u0013\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00020\u00148\u0000@\u0000X\u0081\u000e¢\u0006\n\n\u0002\u0010\u0016\u0012\u0004\b\u0015\u0010\u0003\u0082\u0001\u0001H\u0082\u0002\u0007\n\u0005\b\u009920\u0001¨\u0006I"}, d2 = {"Landroidx/collection/LongObjectMap;", ExifInterface.GPS_MEASUREMENT_INTERRUPTED, "", "()V", "_capacity", "", "get_capacity$collection$annotations", "_size", "get_size$collection$annotations", "capacity", "getCapacity", "()I", UserMetadata.KEYDATA_FILENAME, "", "getKeys$annotations", TtmlNode.TAG_METADATA, "getMetadata$annotations", "size", "getSize", "values", "", "getValues$annotations", "[Ljava/lang/Object;", TtmlNode.COMBINE_ALL, "", "predicate", "Lkotlin/Function2;", "", "any", "contains", "key", "containsKey", "containsValue", "value", "(Ljava/lang/Object;)Z", "count", "equals", "other", "findKeyIndex", "findKeyIndex$collection", "forEach", "", "block", "Lkotlin/ParameterName;", "name", "forEachIndexed", "Lkotlin/Function1;", FirebaseAnalytics.Param.INDEX, "forEachKey", "forEachValue", "get", "(J)Ljava/lang/Object;", "getOrDefault", "defaultValue", "(JLjava/lang/Object;)Ljava/lang/Object;", "getOrElse", "Lkotlin/Function0;", "(JLkotlin/jvm/functions/Function0;)Ljava/lang/Object;", "hashCode", "isEmpty", "isNotEmpty", "joinToString", "", "separator", "", "prefix", "postfix", "limit", "truncated", "transform", "none", "toString", "Landroidx/collection/MutableLongObjectMap;", "collection"}, k = 1, mv = {1, 9, 0}, xi = 48)
-/* loaded from: classes.dex */
 public abstract class LongObjectMap<V> {
     public int _capacity;
     public int _size;
@@ -23,23 +21,23 @@ public abstract class LongObjectMap<V> {
     public long[] metadata;
     public Object[] values;
 
-    public /* synthetic */ LongObjectMap(DefaultConstructorMarker defaultConstructorMarker) {
+    public LongObjectMap(DefaultConstructorMarker defaultConstructorMarker) {
         this();
     }
 
-    public static /* synthetic */ void getKeys$annotations() {
+    public static void getKeys$annotations() {
     }
 
-    public static /* synthetic */ void getMetadata$annotations() {
+    public static void getMetadata$annotations() {
     }
 
-    public static /* synthetic */ void getValues$annotations() {
+    public static void getValues$annotations() {
     }
 
-    public static /* synthetic */ void get_capacity$collection$annotations() {
+    public static void get_capacity$collection$annotations() {
     }
 
-    public static /* synthetic */ void get_size$collection$annotations() {
+    public static void get_size$collection$annotations() {
     }
 
     public final String joinToString() {
@@ -236,7 +234,7 @@ public abstract class LongObjectMap<V> {
         return containsKey(j);
     }
 
-    public static /* synthetic */ String joinToString$default(LongObjectMap longObjectMap, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3, int i, CharSequence charSequence4, int i2, Object obj) {
+    public static String joinToString$default(LongObjectMap longObjectMap, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3, int i, CharSequence charSequence4, int i2, Object obj) {
         if (obj == null) {
             if ((i2 & 1) != 0) {
             }
@@ -334,7 +332,7 @@ public abstract class LongObjectMap<V> {
         return sb2;
     }
 
-    public static /* synthetic */ String joinToString$default(LongObjectMap longObjectMap, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3, int i, CharSequence charSequence4, Function2 transform, int i2, Object obj) {
+    public static String joinToString$default(LongObjectMap longObjectMap, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3, int i, CharSequence charSequence4, Function2 transform, int i2, Object obj) {
         long[] jArr;
         long[] jArr2;
         int i3;
@@ -595,87 +593,177 @@ public abstract class LongObjectMap<V> {
         return sb2;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x0063, code lost:
-        if (((r4 & ((~r4) << 6)) & (-9187201950435737472L)) == 0) goto L17;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:12:0x0065, code lost:
-        r10 = -1;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final V get(long j) {
-        int i;
-        int hashCode = Long.hashCode(j) * ScatterMapKt.MurmurHashC1;
-        int i2 = hashCode ^ (hashCode << 16);
-        int i3 = i2 & 127;
-        int i4 = this._capacity;
-        int i5 = (i2 >>> 7) & i4;
-        int i6 = 0;
-        loop0: while (true) {
-            long[] jArr = this.metadata;
-            int i7 = i5 >> 3;
-            int i8 = (i5 & 7) << 3;
-            long j2 = ((jArr[i7 + 1] << (64 - i8)) & ((-i8) >> 63)) | (jArr[i7] >>> i8);
-            long j3 = (i3 * ScatterMapKt.BitmaskLsb) ^ j2;
-            long j4 = (~j3) & (j3 - ScatterMapKt.BitmaskLsb) & (-9187201950435737472L);
-            while (true) {
-                if (j4 == 0) {
-                    break;
-                }
-                i = ((Long.numberOfTrailingZeros(j4) >> 3) + i5) & i4;
-                if (this.keys[i] == j) {
-                    break loop0;
-                }
-                j4 &= j4 - 1;
-            }
-            i6 += 8;
-            i5 = (i5 + i6) & i4;
-        }
-        if (i >= 0) {
-            return (V) this.values[i];
-        }
-        return null;
+    public final V get(long r15) {
+        /*
+            r14 = this;
+            int r0 = java.lang.Long.hashCode(r15)
+            r1 = -862048943(0xffffffffcc9e2d51, float:-8.293031E7)
+            int r0 = r0 * r1
+            int r1 = r0 << 16
+            r0 = r0 ^ r1
+            r1 = r0 & 127(0x7f, float:1.78E-43)
+            int r2 = r14._capacity
+            int r0 = r0 >>> 7
+            r0 = r0 & r2
+            r3 = 0
+        L13:
+            long[] r4 = r14.metadata
+            int r5 = r0 >> 3
+            r6 = r0 & 7
+            int r6 = r6 << 3
+            r7 = r4[r5]
+            long r7 = r7 >>> r6
+            int r5 = r5 + 1
+            r9 = r4[r5]
+            int r4 = 64 - r6
+            long r4 = r9 << r4
+            long r9 = (long) r6
+            long r9 = -r9
+            r6 = 63
+            long r9 = r9 >> r6
+            long r4 = r4 & r9
+            long r4 = r4 | r7
+            long r6 = (long) r1
+            r8 = 72340172838076673(0x101010101010101, double:7.748604185489348E-304)
+            long r6 = r6 * r8
+            long r6 = r6 ^ r4
+            long r8 = r6 - r8
+            long r6 = ~r6
+            long r6 = r6 & r8
+            r8 = -9187201950435737472(0x8080808080808080, double:-2.937446524422997E-306)
+            long r6 = r6 & r8
+        L3f:
+            r10 = 0
+            int r12 = (r6 > r10 ? 1 : (r6 == r10 ? 0 : -1))
+            if (r12 == 0) goto L5c
+            int r10 = java.lang.Long.numberOfTrailingZeros(r6)
+            int r10 = r10 >> 3
+            int r10 = r10 + r0
+            r10 = r10 & r2
+            long[] r11 = r14.keys
+            r12 = r11[r10]
+            int r11 = (r12 > r15 ? 1 : (r12 == r15 ? 0 : -1))
+            if (r11 != 0) goto L56
+            goto L66
+        L56:
+            r10 = 1
+            long r10 = r6 - r10
+            long r6 = r6 & r10
+            goto L3f
+        L5c:
+            long r6 = ~r4
+            r12 = 6
+            long r6 = r6 << r12
+            long r4 = r4 & r6
+            long r4 = r4 & r8
+            int r4 = (r4 > r10 ? 1 : (r4 == r10 ? 0 : -1))
+            if (r4 == 0) goto L6f
+            r10 = -1
+        L66:
+            if (r10 < 0) goto L6d
+            java.lang.Object[] r14 = r14.values
+            r14 = r14[r10]
+            return r14
+        L6d:
+            r14 = 0
+            return r14
+        L6f:
+            int r3 = r3 + 8
+            int r0 = r0 + r3
+            r0 = r0 & r2
+            goto L13
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.collection.LongObjectMap.get(long):java.lang.Object");
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x0063, code lost:
-        if (((r4 & ((~r4) << 6)) & (-9187201950435737472L)) == 0) goto L17;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:12:0x0065, code lost:
-        r10 = -1;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final V getOrDefault(long j, V v) {
-        int i;
-        int hashCode = Long.hashCode(j) * ScatterMapKt.MurmurHashC1;
-        int i2 = hashCode ^ (hashCode << 16);
-        int i3 = i2 & 127;
-        int i4 = this._capacity;
-        int i5 = (i2 >>> 7) & i4;
-        int i6 = 0;
-        loop0: while (true) {
-            long[] jArr = this.metadata;
-            int i7 = i5 >> 3;
-            int i8 = (i5 & 7) << 3;
-            long j2 = ((jArr[i7 + 1] << (64 - i8)) & ((-i8) >> 63)) | (jArr[i7] >>> i8);
-            long j3 = (i3 * ScatterMapKt.BitmaskLsb) ^ j2;
-            long j4 = (~j3) & (j3 - ScatterMapKt.BitmaskLsb) & (-9187201950435737472L);
-            while (true) {
-                if (j4 == 0) {
-                    break;
-                }
-                i = ((Long.numberOfTrailingZeros(j4) >> 3) + i5) & i4;
-                if (this.keys[i] == j) {
-                    break loop0;
-                }
-                j4 &= j4 - 1;
-            }
-            i6 += 8;
-            i5 = (i5 + i6) & i4;
-        }
-        return i >= 0 ? (V) this.values[i] : v;
+    public final V getOrDefault(long r15, V r17) {
+        /*
+            r14 = this;
+            int r0 = java.lang.Long.hashCode(r15)
+            r1 = -862048943(0xffffffffcc9e2d51, float:-8.293031E7)
+            int r0 = r0 * r1
+            int r1 = r0 << 16
+            r0 = r0 ^ r1
+            r1 = r0 & 127(0x7f, float:1.78E-43)
+            int r2 = r14._capacity
+            int r0 = r0 >>> 7
+            r0 = r0 & r2
+            r3 = 0
+        L13:
+            long[] r4 = r14.metadata
+            int r5 = r0 >> 3
+            r6 = r0 & 7
+            int r6 = r6 << 3
+            r7 = r4[r5]
+            long r7 = r7 >>> r6
+            int r5 = r5 + 1
+            r9 = r4[r5]
+            int r4 = 64 - r6
+            long r4 = r9 << r4
+            long r9 = (long) r6
+            long r9 = -r9
+            r6 = 63
+            long r9 = r9 >> r6
+            long r4 = r4 & r9
+            long r4 = r4 | r7
+            long r6 = (long) r1
+            r8 = 72340172838076673(0x101010101010101, double:7.748604185489348E-304)
+            long r6 = r6 * r8
+            long r6 = r6 ^ r4
+            long r8 = r6 - r8
+            long r6 = ~r6
+            long r6 = r6 & r8
+            r8 = -9187201950435737472(0x8080808080808080, double:-2.937446524422997E-306)
+            long r6 = r6 & r8
+        L3f:
+            r10 = 0
+            int r12 = (r6 > r10 ? 1 : (r6 == r10 ? 0 : -1))
+            if (r12 == 0) goto L5c
+            int r10 = java.lang.Long.numberOfTrailingZeros(r6)
+            int r10 = r10 >> 3
+            int r10 = r10 + r0
+            r10 = r10 & r2
+            long[] r11 = r14.keys
+            r12 = r11[r10]
+            int r11 = (r12 > r15 ? 1 : (r12 == r15 ? 0 : -1))
+            if (r11 != 0) goto L56
+            goto L66
+        L56:
+            r10 = 1
+            long r10 = r6 - r10
+            long r6 = r6 & r10
+            goto L3f
+        L5c:
+            long r6 = ~r4
+            r12 = 6
+            long r6 = r6 << r12
+            long r4 = r4 & r6
+            long r4 = r4 & r8
+            int r4 = (r4 > r10 ? 1 : (r4 == r10 ? 0 : -1))
+            if (r4 == 0) goto L6e
+            r10 = -1
+        L66:
+            if (r10 < 0) goto L6d
+            java.lang.Object[] r14 = r14.values
+            r14 = r14[r10]
+            return r14
+        L6d:
+            return r17
+        L6e:
+            int r3 = r3 + 8
+            int r0 = r0 + r3
+            r0 = r0 & r2
+            goto L13
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.collection.LongObjectMap.getOrDefault(long, java.lang.Object):java.lang.Object");
     }
 
     public final boolean all(Function2<? super Long, ? super V, Boolean> predicate) {
@@ -781,44 +869,91 @@ public abstract class LongObjectMap<V> {
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x0066, code lost:
-        if (((r6 & ((~r6) << 6)) & (-9187201950435737472L)) == 0) goto L16;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:12:0x0068, code lost:
-        r10 = -1;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final boolean containsKey(long j) {
-        int i;
-        int hashCode = Long.hashCode(j) * ScatterMapKt.MurmurHashC1;
-        int i2 = hashCode ^ (hashCode << 16);
-        int i3 = i2 & 127;
-        int i4 = this._capacity;
-        int i5 = (i2 >>> 7) & i4;
-        int i6 = 0;
-        loop0: while (true) {
-            long[] jArr = this.metadata;
-            int i7 = i5 >> 3;
-            int i8 = (i5 & 7) << 3;
-            long j2 = ((jArr[i7 + 1] << (64 - i8)) & ((-i8) >> 63)) | (jArr[i7] >>> i8);
-            long j3 = (i3 * ScatterMapKt.BitmaskLsb) ^ j2;
-            long j4 = (~j3) & (j3 - ScatterMapKt.BitmaskLsb) & (-9187201950435737472L);
-            while (true) {
-                if (j4 == 0) {
-                    break;
-                }
-                i = ((Long.numberOfTrailingZeros(j4) >> 3) + i5) & i4;
-                if (this.keys[i] == j) {
-                    break loop0;
-                }
-                j4 &= j4 - 1;
-            }
-            i6 += 8;
-            i5 = (i5 + i6) & i4;
-        }
-        return i >= 0;
+    public final boolean containsKey(long r18) {
+        /*
+            r17 = this;
+            r0 = r17
+            int r1 = java.lang.Long.hashCode(r18)
+            r2 = -862048943(0xffffffffcc9e2d51, float:-8.293031E7)
+            int r1 = r1 * r2
+            int r2 = r1 << 16
+            r1 = r1 ^ r2
+            r2 = r1 & 127(0x7f, float:1.78E-43)
+            int r3 = r0._capacity
+            int r1 = r1 >>> 7
+            r1 = r1 & r3
+            r4 = 0
+            r5 = r4
+        L16:
+            long[] r6 = r0.metadata
+            int r7 = r1 >> 3
+            r8 = r1 & 7
+            int r8 = r8 << 3
+            r9 = r6[r7]
+            long r9 = r9 >>> r8
+            r11 = 1
+            int r7 = r7 + r11
+            r12 = r6[r7]
+            int r6 = 64 - r8
+            long r6 = r12 << r6
+            long r12 = (long) r8
+            long r12 = -r12
+            r8 = 63
+            long r12 = r12 >> r8
+            long r6 = r6 & r12
+            long r6 = r6 | r9
+            long r8 = (long) r2
+            r12 = 72340172838076673(0x101010101010101, double:7.748604185489348E-304)
+            long r8 = r8 * r12
+            long r8 = r8 ^ r6
+            long r12 = r8 - r12
+            long r8 = ~r8
+            long r8 = r8 & r12
+            r12 = -9187201950435737472(0x8080808080808080, double:-2.937446524422997E-306)
+            long r8 = r8 & r12
+        L42:
+            r14 = 0
+            int r10 = (r8 > r14 ? 1 : (r8 == r14 ? 0 : -1))
+            if (r10 == 0) goto L5f
+            int r10 = java.lang.Long.numberOfTrailingZeros(r8)
+            int r10 = r10 >> 3
+            int r10 = r10 + r1
+            r10 = r10 & r3
+            long[] r14 = r0.keys
+            r15 = r14[r10]
+            int r14 = (r15 > r18 ? 1 : (r15 == r18 ? 0 : -1))
+            if (r14 != 0) goto L59
+            goto L69
+        L59:
+            r14 = 1
+            long r14 = r8 - r14
+            long r8 = r8 & r14
+            goto L42
+        L5f:
+            long r8 = ~r6
+            r10 = 6
+            long r8 = r8 << r10
+            long r6 = r6 & r8
+            long r6 = r6 & r12
+            int r6 = (r6 > r14 ? 1 : (r6 == r14 ? 0 : -1))
+            if (r6 == 0) goto L6d
+            r10 = -1
+        L69:
+            if (r10 < 0) goto L6c
+            return r11
+        L6c:
+            return r4
+        L6d:
+            int r5 = r5 + 8
+            int r1 = r1 + r5
+            r1 = r1 & r3
+            goto L16
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.collection.LongObjectMap.containsKey(long):boolean");
     }
 
     public final boolean containsValue(V v) {

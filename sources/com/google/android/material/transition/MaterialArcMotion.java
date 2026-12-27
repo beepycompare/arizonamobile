@@ -3,9 +3,8 @@ package com.google.android.material.transition;
 import android.graphics.Path;
 import android.graphics.PointF;
 import androidx.transition.PathMotion;
-/* loaded from: classes4.dex */
 public final class MaterialArcMotion extends PathMotion {
-    @Override // androidx.transition.PathMotion
+    @Override
     public Path getPath(float f, float f2, float f3, float f4) {
         Path path = new Path();
         path.moveTo(f, f2);

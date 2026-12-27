@@ -11,7 +11,6 @@ import io.reactivex.functions.Function;
 import io.reactivex.internal.disposables.DisposableHelper;
 import io.reactivex.internal.functions.ObjectHelper;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class SingleFlatMapCompletable<T> extends Completable {
     final Function<? super T, ? extends CompletableSource> mapper;
     final SingleSource<T> source;
@@ -21,14 +20,13 @@ public final class SingleFlatMapCompletable<T> extends Completable {
         this.mapper = function;
     }
 
-    @Override // io.reactivex.Completable
+    @Override
     protected void subscribeActual(CompletableObserver completableObserver) {
         FlatMapCompletableObserver flatMapCompletableObserver = new FlatMapCompletableObserver(completableObserver, this.mapper);
         completableObserver.onSubscribe(flatMapCompletableObserver);
         this.source.subscribe(flatMapCompletableObserver);
     }
 
-    /* loaded from: classes5.dex */
     static final class FlatMapCompletableObserver<T> extends AtomicReference<Disposable> implements SingleObserver<T>, CompletableObserver, Disposable {
         private static final long serialVersionUID = -2177128922851101253L;
         final CompletableObserver downstream;
@@ -39,22 +37,22 @@ public final class SingleFlatMapCompletable<T> extends Completable {
             this.mapper = function;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             DisposableHelper.dispose(this);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return DisposableHelper.isDisposed(get());
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onSubscribe(Disposable disposable) {
             DisposableHelper.replace(this, disposable);
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onSuccess(T t) {
             try {
                 CompletableSource completableSource = (CompletableSource) ObjectHelper.requireNonNull(this.mapper.apply(t), "The mapper returned a null CompletableSource");
@@ -68,12 +66,12 @@ public final class SingleFlatMapCompletable<T> extends Completable {
             }
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onError(Throwable th) {
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.CompletableObserver, io.reactivex.MaybeObserver
+        @Override
         public void onComplete() {
             this.downstream.onComplete();
         }

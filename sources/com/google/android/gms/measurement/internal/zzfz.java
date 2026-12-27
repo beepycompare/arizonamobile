@@ -6,22 +6,19 @@ import android.os.Parcel;
 import android.os.RemoteException;
 import java.util.ArrayList;
 import java.util.List;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzfz extends com.google.android.gms.internal.measurement.zzbl implements zzgb {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzfz(IBinder iBinder) {
+    zzfz(IBinder iBinder) {
         super(iBinder, "com.google.android.gms.measurement.internal.IMeasurementService");
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzgb
+    @Override
     public final void zzA(zzr zzrVar) throws RemoteException {
         Parcel zza = zza();
         com.google.android.gms.internal.measurement.zzbn.zzc(zza, zzrVar);
         zzc(27, zza);
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzgb
+    @Override
     public final void zzB(zzr zzrVar, zzoo zzooVar, zzgh zzghVar) throws RemoteException {
         Parcel zza = zza();
         com.google.android.gms.internal.measurement.zzbn.zzc(zza, zzrVar);
@@ -30,7 +27,7 @@ public final class zzfz extends com.google.android.gms.internal.measurement.zzbl
         zzc(29, zza);
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzgb
+    @Override
     public final void zzC(zzr zzrVar, zzaf zzafVar) throws RemoteException {
         Parcel zza = zza();
         com.google.android.gms.internal.measurement.zzbn.zzc(zza, zzrVar);
@@ -38,7 +35,7 @@ public final class zzfz extends com.google.android.gms.internal.measurement.zzbl
         zzc(30, zza);
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzgb
+    @Override
     public final void zzD(zzr zzrVar, Bundle bundle, zzge zzgeVar) throws RemoteException {
         Parcel zza = zza();
         com.google.android.gms.internal.measurement.zzbn.zzc(zza, zzrVar);
@@ -47,7 +44,7 @@ public final class zzfz extends com.google.android.gms.internal.measurement.zzbl
         zzc(31, zza);
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzgb
+    @Override
     public final void zze(zzbh zzbhVar, zzr zzrVar) throws RemoteException {
         Parcel zza = zza();
         com.google.android.gms.internal.measurement.zzbn.zzc(zza, zzbhVar);
@@ -55,7 +52,7 @@ public final class zzfz extends com.google.android.gms.internal.measurement.zzbl
         zzc(1, zza);
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzgb
+    @Override
     public final void zzf(zzpl zzplVar, zzr zzrVar) throws RemoteException {
         Parcel zza = zza();
         com.google.android.gms.internal.measurement.zzbn.zzc(zza, zzplVar);
@@ -63,26 +60,26 @@ public final class zzfz extends com.google.android.gms.internal.measurement.zzbl
         zzc(2, zza);
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzgb
+    @Override
     public final void zzg(zzr zzrVar) throws RemoteException {
         Parcel zza = zza();
         com.google.android.gms.internal.measurement.zzbn.zzc(zza, zzrVar);
         zzc(4, zza);
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzgb
+    @Override
     public final void zzh(zzbh zzbhVar, String str, String str2) throws RemoteException {
         throw null;
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzgb
+    @Override
     public final void zzi(zzr zzrVar) throws RemoteException {
         Parcel zza = zza();
         com.google.android.gms.internal.measurement.zzbn.zzc(zza, zzrVar);
         zzc(6, zza);
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzgb
+    @Override
     public final List zzj(zzr zzrVar, boolean z) throws RemoteException {
         Parcel zza = zza();
         com.google.android.gms.internal.measurement.zzbn.zzc(zza, zzrVar);
@@ -93,7 +90,7 @@ public final class zzfz extends com.google.android.gms.internal.measurement.zzbl
         return createTypedArrayList;
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzgb
+    @Override
     public final byte[] zzk(zzbh zzbhVar, String str) throws RemoteException {
         Parcel zza = zza();
         com.google.android.gms.internal.measurement.zzbn.zzc(zza, zzbhVar);
@@ -104,7 +101,7 @@ public final class zzfz extends com.google.android.gms.internal.measurement.zzbl
         return createByteArray;
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzgb
+    @Override
     public final void zzl(long j, String str, String str2, String str3) throws RemoteException {
         Parcel zza = zza();
         zza.writeLong(j);
@@ -114,7 +111,7 @@ public final class zzfz extends com.google.android.gms.internal.measurement.zzbl
         zzc(10, zza);
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzgb
+    @Override
     public final String zzm(zzr zzrVar) throws RemoteException {
         Parcel zza = zza();
         com.google.android.gms.internal.measurement.zzbn.zzc(zza, zzrVar);
@@ -124,7 +121,7 @@ public final class zzfz extends com.google.android.gms.internal.measurement.zzbl
         return readString;
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzgb
+    @Override
     public final void zzn(zzah zzahVar, zzr zzrVar) throws RemoteException {
         Parcel zza = zza();
         com.google.android.gms.internal.measurement.zzbn.zzc(zza, zzahVar);
@@ -132,12 +129,12 @@ public final class zzfz extends com.google.android.gms.internal.measurement.zzbl
         zzc(12, zza);
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzgb
+    @Override
     public final void zzo(zzah zzahVar) throws RemoteException {
         throw null;
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzgb
+    @Override
     public final List zzp(String str, String str2, boolean z, zzr zzrVar) throws RemoteException {
         Parcel zza = zza();
         zza.writeString(str);
@@ -151,7 +148,7 @@ public final class zzfz extends com.google.android.gms.internal.measurement.zzbl
         return createTypedArrayList;
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzgb
+    @Override
     public final List zzq(String str, String str2, String str3, boolean z) throws RemoteException {
         Parcel zza = zza();
         zza.writeString(null);
@@ -165,7 +162,7 @@ public final class zzfz extends com.google.android.gms.internal.measurement.zzbl
         return createTypedArrayList;
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzgb
+    @Override
     public final List zzr(String str, String str2, zzr zzrVar) throws RemoteException {
         Parcel zza = zza();
         zza.writeString(str);
@@ -177,7 +174,7 @@ public final class zzfz extends com.google.android.gms.internal.measurement.zzbl
         return createTypedArrayList;
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzgb
+    @Override
     public final List zzs(String str, String str2, String str3) throws RemoteException {
         Parcel zza = zza();
         zza.writeString(null);
@@ -189,14 +186,14 @@ public final class zzfz extends com.google.android.gms.internal.measurement.zzbl
         return createTypedArrayList;
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzgb
+    @Override
     public final void zzt(zzr zzrVar) throws RemoteException {
         Parcel zza = zza();
         com.google.android.gms.internal.measurement.zzbn.zzc(zza, zzrVar);
         zzc(18, zza);
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzgb
+    @Override
     public final void zzu(Bundle bundle, zzr zzrVar) throws RemoteException {
         Parcel zza = zza();
         com.google.android.gms.internal.measurement.zzbn.zzc(zza, bundle);
@@ -204,14 +201,14 @@ public final class zzfz extends com.google.android.gms.internal.measurement.zzbl
         zzc(19, zza);
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzgb
+    @Override
     public final void zzv(zzr zzrVar) throws RemoteException {
         Parcel zza = zza();
         com.google.android.gms.internal.measurement.zzbn.zzc(zza, zzrVar);
         zzc(20, zza);
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzgb
+    @Override
     public final zzao zzw(zzr zzrVar) throws RemoteException {
         Parcel zza = zza();
         com.google.android.gms.internal.measurement.zzbn.zzc(zza, zzrVar);
@@ -221,19 +218,19 @@ public final class zzfz extends com.google.android.gms.internal.measurement.zzbl
         return zzaoVar;
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzgb
+    @Override
     public final List zzx(zzr zzrVar, Bundle bundle) throws RemoteException {
         throw null;
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzgb
+    @Override
     public final void zzy(zzr zzrVar) throws RemoteException {
         Parcel zza = zza();
         com.google.android.gms.internal.measurement.zzbn.zzc(zza, zzrVar);
         zzc(25, zza);
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzgb
+    @Override
     public final void zzz(zzr zzrVar) throws RemoteException {
         Parcel zza = zza();
         com.google.android.gms.internal.measurement.zzbn.zzc(zza, zzrVar);

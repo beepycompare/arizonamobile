@@ -9,10 +9,8 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.util.Objects;
 import java.util.concurrent.CountDownLatch;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 final class zaa implements Runnable {
-    final /* synthetic */ ImageManager zaa;
+    final ImageManager zaa;
     private final Uri zab;
     private final AssetFileDescriptor zac;
 
@@ -23,7 +21,7 @@ final class zaa implements Runnable {
         this.zac = assetFileDescriptor;
     }
 
-    @Override // java.lang.Runnable
+    @Override
     public final void run() {
         Asserts.checkNotMainThread("LoadBitmapFromDiskRunnable can't be executed in the main thread");
         AssetFileDescriptor assetFileDescriptor = this.zac;

@@ -12,7 +12,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.arizona.cases.R;
-/* loaded from: classes6.dex */
 public final class ArizonaCasesMainPageBinding implements ViewBinding {
     public final FrameLayout animateContainer;
     public final LinearLayout availableUntilConateiner;
@@ -56,7 +55,7 @@ public final class ArizonaCasesMainPageBinding implements ViewBinding {
         this.tvTenX = textView6;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

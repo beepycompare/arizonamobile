@@ -1,15 +1,14 @@
 package io.appmetrica.analytics.impl;
 
 import java.util.List;
-/* loaded from: classes5.dex */
 public final class Z9 extends Kb {
     public Z9(Li li) {
         super(li);
     }
 
-    @Override // io.appmetrica.analytics.impl.Kb, io.appmetrica.analytics.impl.Ra
-    public final void a(List<AbstractC0298hh> list) {
-        list.add(this.f748a.u);
+    @Override
+    public final void a(List<AbstractC0299hh> list) {
+        list.add(this.f747a.u);
         super.a(list);
     }
 }

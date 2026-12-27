@@ -11,7 +11,6 @@ import io.reactivex.internal.functions.Functions;
 import io.reactivex.observers.LambdaConsumerIntrospection;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class LambdaObserver<T> extends AtomicReference<Disposable> implements Observer<T>, Disposable, LambdaConsumerIntrospection {
     private static final long serialVersionUID = -7251123623727029452L;
     final Action onComplete;
@@ -26,7 +25,7 @@ public final class LambdaObserver<T> extends AtomicReference<Disposable> impleme
         this.onSubscribe = consumer3;
     }
 
-    @Override // io.reactivex.Observer
+    @Override
     public void onSubscribe(Disposable disposable) {
         if (DisposableHelper.setOnce(this, disposable)) {
             try {
@@ -39,7 +38,7 @@ public final class LambdaObserver<T> extends AtomicReference<Disposable> impleme
         }
     }
 
-    @Override // io.reactivex.Observer
+    @Override
     public void onNext(T t) {
         if (isDisposed()) {
             return;
@@ -53,7 +52,7 @@ public final class LambdaObserver<T> extends AtomicReference<Disposable> impleme
         }
     }
 
-    @Override // io.reactivex.Observer
+    @Override
     public void onError(Throwable th) {
         if (!isDisposed()) {
             lazySet(DisposableHelper.DISPOSED);
@@ -69,7 +68,7 @@ public final class LambdaObserver<T> extends AtomicReference<Disposable> impleme
         RxJavaPlugins.onError(th);
     }
 
-    @Override // io.reactivex.Observer
+    @Override
     public void onComplete() {
         if (isDisposed()) {
             return;
@@ -83,17 +82,17 @@ public final class LambdaObserver<T> extends AtomicReference<Disposable> impleme
         }
     }
 
-    @Override // io.reactivex.disposables.Disposable
+    @Override
     public void dispose() {
         DisposableHelper.dispose(this);
     }
 
-    @Override // io.reactivex.disposables.Disposable
+    @Override
     public boolean isDisposed() {
         return get() == DisposableHelper.DISPOSED;
     }
 
-    @Override // io.reactivex.observers.LambdaConsumerIntrospection
+    @Override
     public boolean hasCustomOnError() {
         return this.onError != Functions.ON_ERROR_MISSING;
     }

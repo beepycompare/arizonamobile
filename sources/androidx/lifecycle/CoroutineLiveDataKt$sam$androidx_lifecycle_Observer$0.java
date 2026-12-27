@@ -5,14 +5,11 @@ import kotlin.Metadata;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.FunctionAdapter;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: CoroutineLiveData.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes2.dex */
 final class CoroutineLiveDataKt$sam$androidx_lifecycle_Observer$0 implements Observer, FunctionAdapter {
-    private final /* synthetic */ Function1 function;
+    private final Function1 function;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public CoroutineLiveDataKt$sam$androidx_lifecycle_Observer$0(Function1 function) {
+    CoroutineLiveDataKt$sam$androidx_lifecycle_Observer$0(Function1 function) {
         Intrinsics.checkNotNullParameter(function, "function");
         this.function = function;
     }
@@ -24,7 +21,7 @@ final class CoroutineLiveDataKt$sam$androidx_lifecycle_Observer$0 implements Obs
         return false;
     }
 
-    @Override // kotlin.jvm.internal.FunctionAdapter
+    @Override
     public final Function<?> getFunctionDelegate() {
         return this.function;
     }
@@ -33,8 +30,8 @@ final class CoroutineLiveDataKt$sam$androidx_lifecycle_Observer$0 implements Obs
         return getFunctionDelegate().hashCode();
     }
 
-    @Override // androidx.lifecycle.Observer
-    public final /* synthetic */ void onChanged(Object obj) {
+    @Override
+    public final void onChanged(Object obj) {
         this.function.invoke(obj);
     }
 }

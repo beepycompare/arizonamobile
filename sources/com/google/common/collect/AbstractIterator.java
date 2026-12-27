@@ -4,15 +4,12 @@ import com.google.common.base.Preconditions;
 import java.util.NoSuchElementException;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public abstract class AbstractIterator<T> extends UnmodifiableIterator<T> {
     @CheckForNull
     private T next;
     private State state = State.NOT_READY;
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public enum State {
+    private enum State {
         READY,
         NOT_READY,
         DONE,
@@ -22,14 +19,16 @@ public abstract class AbstractIterator<T> extends UnmodifiableIterator<T> {
     @CheckForNull
     protected abstract T computeNext();
 
-    /* JADX INFO: Access modifiers changed from: protected */
+    protected AbstractIterator() {
+    }
+
     @CheckForNull
-    public final T endOfData() {
+    protected final T endOfData() {
         this.state = State.DONE;
         return null;
     }
 
-    @Override // java.util.Iterator
+    @Override
     public final boolean hasNext() {
         Preconditions.checkState(this.state != State.FAILED);
         int ordinal = this.state.ordinal();
@@ -52,7 +51,7 @@ public abstract class AbstractIterator<T> extends UnmodifiableIterator<T> {
         return false;
     }
 
-    @Override // java.util.Iterator
+    @Override
     @ParametricNullness
     public final T next() {
         if (!hasNext()) {

@@ -7,7 +7,6 @@ import java.util.Iterator;
 import java.util.Map;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public class Joiner {
     private final String separator;
 
@@ -90,24 +89,24 @@ public class Joiner {
 
     public Joiner useForNull(final String nullText) {
         Preconditions.checkNotNull(nullText);
-        return new Joiner(this, this) { // from class: com.google.common.base.Joiner.1
-            final /* synthetic */ Joiner this$0;
+        return new Joiner(this, this) {
+            final Joiner this$0;
 
             {
                 this.this$0 = this;
             }
 
-            @Override // com.google.common.base.Joiner
+            @Override
             CharSequence toString(@CheckForNull Object part) {
                 return part == null ? nullText : this.this$0.toString(part);
             }
 
-            @Override // com.google.common.base.Joiner
+            @Override
             public Joiner useForNull(String nullText2) {
                 throw new UnsupportedOperationException("already specified useForNull");
             }
 
-            @Override // com.google.common.base.Joiner
+            @Override
             public Joiner skipNulls() {
                 throw new UnsupportedOperationException("already specified useForNull");
             }
@@ -115,8 +114,8 @@ public class Joiner {
     }
 
     public Joiner skipNulls() {
-        return new Joiner(this) { // from class: com.google.common.base.Joiner.2
-            @Override // com.google.common.base.Joiner
+        return new Joiner(this) {
+            @Override
             public <A extends Appendable> A appendTo(A appendable, Iterator<? extends Object> parts) throws IOException {
                 Preconditions.checkNotNull(appendable, "appendable");
                 Preconditions.checkNotNull(parts, "parts");
@@ -140,12 +139,12 @@ public class Joiner {
                 return appendable;
             }
 
-            @Override // com.google.common.base.Joiner
+            @Override
             public Joiner useForNull(String nullText) {
                 throw new UnsupportedOperationException("already specified skipNulls");
             }
 
-            @Override // com.google.common.base.Joiner
+            @Override
             public MapJoiner withKeyValueSeparator(String kvs) {
                 throw new UnsupportedOperationException("can't use .skipNulls() with maps");
             }
@@ -160,7 +159,6 @@ public class Joiner {
         return new MapJoiner(keyValueSeparator);
     }
 
-    /* loaded from: classes4.dex */
     public static final class MapJoiner {
         private final Joiner joiner;
         private final String keyValueSeparator;
@@ -237,13 +235,13 @@ public class Joiner {
 
     private static Iterable<Object> iterable(@CheckForNull final Object first, @CheckForNull final Object second, final Object[] rest) {
         Preconditions.checkNotNull(rest);
-        return new AbstractList<Object>() { // from class: com.google.common.base.Joiner.3
-            @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+        return new AbstractList<Object>() {
+            @Override
             public int size() {
                 return rest.length + 2;
             }
 
-            @Override // java.util.AbstractList, java.util.List
+            @Override
             @CheckForNull
             public Object get(int index) {
                 if (index != 0) {

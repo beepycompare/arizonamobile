@@ -7,9 +7,8 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.pm.ServiceInfo;
 import android.os.IBinder;
-/* loaded from: classes.dex */
 public final class AppLocalesMetadataHolderService extends Service {
-    @Override // android.app.Service
+    @Override
     public IBinder onBind(Intent intent) {
         throw new UnsupportedOperationException();
     }
@@ -18,7 +17,6 @@ public final class AppLocalesMetadataHolderService extends Service {
         return context.getPackageManager().getServiceInfo(new ComponentName(context, AppLocalesMetadataHolderService.class), Api24Impl.getDisabledComponentFlag() | 128);
     }
 
-    /* loaded from: classes.dex */
     private static class Api24Impl {
         static int getDisabledComponentFlag() {
             return 512;

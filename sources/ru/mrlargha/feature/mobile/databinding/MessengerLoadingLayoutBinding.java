@@ -8,7 +8,6 @@ import android.widget.RelativeLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.mobile.R;
-/* loaded from: classes6.dex */
 public final class MessengerLoadingLayoutBinding implements ViewBinding {
     public final ProgressBar loader;
     private final RelativeLayout rootView;
@@ -18,7 +17,7 @@ public final class MessengerLoadingLayoutBinding implements ViewBinding {
         this.loader = progressBar;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public RelativeLayout getRoot() {
         return this.rootView;
     }

@@ -4,7 +4,6 @@ import androidx.datastore.preferences.protobuf.GeneratedMessageLite;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.ByteBuffer;
-/* loaded from: classes2.dex */
 public final class Empty extends GeneratedMessageLite<Empty, Builder> implements EmptyOrBuilder {
     private static final Empty DEFAULT_INSTANCE;
     private static volatile Parser<Empty> PARSER;
@@ -68,9 +67,8 @@ public final class Empty extends GeneratedMessageLite<Empty, Builder> implements
         return DEFAULT_INSTANCE.createBuilder(prototype);
     }
 
-    /* loaded from: classes2.dex */
     public static final class Builder extends GeneratedMessageLite.Builder<Empty, Builder> implements EmptyOrBuilder {
-        /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
+        Builder(AnonymousClass1 anonymousClass1) {
             this();
         }
 
@@ -79,10 +77,8 @@ public final class Empty extends GeneratedMessageLite<Empty, Builder> implements
         }
     }
 
-    /* renamed from: androidx.datastore.preferences.protobuf.Empty$1  reason: invalid class name */
-    /* loaded from: classes2.dex */
-    static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke;
 
         static {
             int[] iArr = new int[GeneratedMessageLite.MethodToInvoke.values().length];
@@ -118,7 +114,7 @@ public final class Empty extends GeneratedMessageLite<Empty, Builder> implements
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite
+    @Override
     protected final Object dynamicMethod(GeneratedMessageLite.MethodToInvoke method, Object arg0, Object arg1) {
         Parser parser;
         switch (AnonymousClass1.$SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[method.ordinal()]) {

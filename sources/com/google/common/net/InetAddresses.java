@@ -21,7 +21,6 @@ import java.util.Objects;
 import javax.annotation.CheckForNull;
 import kotlin.UShort;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class InetAddresses {
     private static final int IPV4_PART_COUNT = 4;
     private static final char IPV6_DELIMITER = ':';
@@ -53,88 +52,85 @@ public final class InetAddresses {
         return ipStringToBytes(ipString, null) != null;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class Scope {
+    private static final class Scope {
         private String scope;
 
         private Scope() {
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:21:0x0032, code lost:
-        if (r3 == false) goto L36;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:22:0x0034, code lost:
-        if (r2 == false) goto L30;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:23:0x0036, code lost:
-        r9 = convertDottedQuadToHex(r9);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:24:0x003a, code lost:
-        if (r9 != null) goto L30;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:25:0x003c, code lost:
-        return null;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:26:0x003d, code lost:
-        if (r1 == (-1)) goto L34;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:27:0x003f, code lost:
-        if (r10 == null) goto L33;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:28:0x0041, code lost:
-        r10.scope = r9.substring(r1 + 1);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:29:0x004a, code lost:
-        r9 = r9.substring(0, r1);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:31:0x0052, code lost:
-        return textToNumericFormatV6(r9);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:32:0x0053, code lost:
-        if (r2 == false) goto L41;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:33:0x0055, code lost:
-        if (r1 == (-1)) goto L39;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:34:0x0057, code lost:
-        return null;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:36:0x005c, code lost:
-        return textToNumericFormatV4(r9);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:37:0x005d, code lost:
-        return null;
-     */
-    @CheckForNull
+    @javax.annotation.CheckForNull
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private static byte[] ipStringToBytes(String ipStringParam, Scope scope) {
-        int i = 0;
-        boolean z = false;
-        boolean z2 = false;
-        while (true) {
-            if (i >= ipStringParam.length()) {
-                i = -1;
-                break;
-            }
-            char charAt = ipStringParam.charAt(i);
-            if (charAt == '.') {
-                z = true;
-            } else if (charAt == ':') {
-                if (z) {
-                    return null;
-                }
-                z2 = true;
-            } else if (charAt == '%') {
-                break;
-            } else if (Character.digit(charAt, 16) == -1) {
-                return null;
-            }
-            i++;
-        }
+    private static byte[] ipStringToBytes(java.lang.String r9, com.google.common.net.InetAddresses.Scope r10) {
+        /*
+            r0 = 0
+            r1 = r0
+            r2 = r1
+            r3 = r2
+        L4:
+            int r4 = r9.length()
+            r5 = 0
+            r6 = -1
+            if (r1 >= r4) goto L31
+            char r4 = r9.charAt(r1)
+            r7 = 46
+            r8 = 1
+            if (r4 != r7) goto L17
+            r2 = r8
+            goto L2e
+        L17:
+            r7 = 58
+            if (r4 != r7) goto L20
+            if (r2 == 0) goto L1e
+            return r5
+        L1e:
+            r3 = r8
+            goto L2e
+        L20:
+            r7 = 37
+            if (r4 != r7) goto L25
+            goto L32
+        L25:
+            r7 = 16
+            int r4 = java.lang.Character.digit(r4, r7)
+            if (r4 != r6) goto L2e
+            return r5
+        L2e:
+            int r1 = r1 + 1
+            goto L4
+        L31:
+            r1 = r6
+        L32:
+            if (r3 == 0) goto L53
+            if (r2 == 0) goto L3d
+            java.lang.String r9 = convertDottedQuadToHex(r9)
+            if (r9 != 0) goto L3d
+            return r5
+        L3d:
+            if (r1 == r6) goto L4e
+            if (r10 == 0) goto L4a
+            int r2 = r1 + 1
+            java.lang.String r2 = r9.substring(r2)
+            com.google.common.net.InetAddresses.Scope.access$102(r10, r2)
+        L4a:
+            java.lang.String r9 = r9.substring(r0, r1)
+        L4e:
+            byte[] r9 = textToNumericFormatV6(r9)
+            return r9
+        L53:
+            if (r2 == 0) goto L5d
+            if (r1 == r6) goto L58
+            return r5
+        L58:
+            byte[] r9 = textToNumericFormatV4(r9)
+            return r9
+        L5d:
+            return r5
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.common.net.InetAddresses.ipStringToBytes(java.lang.String, com.google.common.net.InetAddresses$Scope):byte[]");
     }
 
     @CheckForNull
@@ -444,7 +440,6 @@ public final class InetAddresses {
         return getInet4Address(Arrays.copyOfRange(ip.getAddress(), 2, 6));
     }
 
-    /* loaded from: classes4.dex */
     public static final class TeredoInfo {
         private final Inet4Address client;
         private final int flags;

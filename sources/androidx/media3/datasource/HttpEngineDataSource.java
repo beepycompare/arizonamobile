@@ -30,7 +30,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.Executor;
-/* loaded from: classes2.dex */
 public final class HttpEngineDataSource extends BaseDataSource implements HttpDataSource {
     public static final int DEFAULT_CONNECT_TIMEOUT_MILLIS = 8000;
     public static final int DEFAULT_READ_TIMEOUT_MILLIS = 8000;
@@ -59,7 +58,6 @@ public final class HttpEngineDataSource extends BaseDataSource implements HttpDa
     private boolean transferStarted;
     private final String userAgent;
 
-    /* loaded from: classes2.dex */
     public static final class Factory implements HttpDataSource.Factory {
         private Predicate<String> contentTypePredicate;
         private final Executor executor;
@@ -74,8 +72,8 @@ public final class HttpEngineDataSource extends BaseDataSource implements HttpDa
         private int connectTimeoutMs = 8000;
         private int readTimeoutMs = 8000;
 
-        @Override // androidx.media3.datasource.HttpDataSource.Factory
-        public /* bridge */ /* synthetic */ HttpDataSource.Factory setDefaultRequestProperties(Map map) {
+        @Override
+        public HttpDataSource.Factory setDefaultRequestProperties(Map map) {
             return setDefaultRequestProperties((Map<String, String>) map);
         }
 
@@ -84,7 +82,7 @@ public final class HttpEngineDataSource extends BaseDataSource implements HttpDa
             this.executor = executor;
         }
 
-        @Override // androidx.media3.datasource.HttpDataSource.Factory
+        @Override
         public final Factory setDefaultRequestProperties(Map<String, String> map) {
             this.defaultRequestProperties.clearAndSet(map);
             return this;
@@ -135,7 +133,7 @@ public final class HttpEngineDataSource extends BaseDataSource implements HttpDa
             return this;
         }
 
-        @Override // androidx.media3.datasource.HttpDataSource.Factory, androidx.media3.datasource.DataSource.Factory
+        @Override
         public HttpDataSource createDataSource() {
             HttpEngineDataSource httpEngineDataSource = new HttpEngineDataSource(this.httpEngine, this.executor, this.requestPriority, this.connectTimeoutMs, this.readTimeoutMs, this.resetTimeoutOnRedirects, this.handleSetCookieRequests, this.userAgent, this.defaultRequestProperties, this.contentTypePredicate, this.keepPostFor302Redirects);
             TransferListener transferListener = this.transferListener;
@@ -146,7 +144,6 @@ public final class HttpEngineDataSource extends BaseDataSource implements HttpDa
         }
     }
 
-    /* loaded from: classes2.dex */
     public static final class OpenException extends HttpDataSource.HttpDataSourceException {
         public final int httpEngineConnectionStatus;
 
@@ -184,22 +181,22 @@ public final class HttpEngineDataSource extends BaseDataSource implements HttpDa
         this.operation = new ConditionVariable();
     }
 
-    @Override // androidx.media3.datasource.HttpDataSource
+    @Override
     public void setRequestProperty(String str, String str2) {
         this.requestProperties.set(str, str2);
     }
 
-    @Override // androidx.media3.datasource.HttpDataSource
+    @Override
     public void clearRequestProperty(String str) {
         this.requestProperties.remove(str);
     }
 
-    @Override // androidx.media3.datasource.HttpDataSource
+    @Override
     public void clearAllRequestProperties() {
         this.requestProperties.clear();
     }
 
-    @Override // androidx.media3.datasource.HttpDataSource
+    @Override
     public int getResponseCode() {
         UrlResponseInfo urlResponseInfo = this.responseInfo;
         if (urlResponseInfo == null || urlResponseInfo.getHttpStatusCode() <= 0) {
@@ -208,13 +205,13 @@ public final class HttpEngineDataSource extends BaseDataSource implements HttpDa
         return this.responseInfo.getHttpStatusCode();
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public Map<String, List<String>> getResponseHeaders() {
         UrlResponseInfo urlResponseInfo = this.responseInfo;
         return urlResponseInfo == null ? Collections.emptyMap() : urlResponseInfo.getHeaders().getAsMap();
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public Uri getUri() {
         UrlResponseInfo urlResponseInfo = this.responseInfo;
         if (urlResponseInfo != null) {
@@ -227,7 +224,7 @@ public final class HttpEngineDataSource extends BaseDataSource implements HttpDa
         return null;
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public long open(DataSpec dataSpec) throws HttpDataSource.HttpDataSourceException {
         byte[] bArr;
         String firstHeader;
@@ -309,7 +306,7 @@ public final class HttpEngineDataSource extends BaseDataSource implements HttpDa
         }
     }
 
-    @Override // androidx.media3.common.DataReader
+    @Override
     public int read(byte[] bArr, int i, int i2) throws HttpDataSource.HttpDataSourceException {
         Preconditions.checkState(this.transferStarted);
         if (i2 == 0) {
@@ -382,7 +379,7 @@ public final class HttpEngineDataSource extends BaseDataSource implements HttpDa
         return 0;
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public synchronized void close() {
         UrlRequestWrapper urlRequestWrapper = this.currentUrlRequestWrapper;
         if (urlRequestWrapper != null) {
@@ -411,7 +408,6 @@ public final class HttpEngineDataSource extends BaseDataSource implements HttpDa
         return urlRequestWrapper.getUrlRequestCallback();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public UrlRequestWrapper buildRequestWrapper(DataSpec dataSpec) throws IOException {
         UrlRequestCallback urlRequestCallback = new UrlRequestCallback();
         return new UrlRequestWrapper(buildRequestBuilder(dataSpec, urlRequestCallback).build(), urlRequestCallback);
@@ -457,7 +453,6 @@ public final class HttpEngineDataSource extends BaseDataSource implements HttpDa
         return z;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void resetConnectTimeout() {
         this.currentConnectTimeoutMs = this.clock.elapsedRealtime() + this.connectTimeoutMs;
     }
@@ -571,9 +566,7 @@ public final class HttpEngineDataSource extends BaseDataSource implements HttpDa
         return min;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static final class UrlRequestWrapper {
+    private static final class UrlRequestWrapper {
         private final UrlRequest urlRequest;
         private final UrlRequestCallback urlRequestCallback;
 
@@ -602,7 +595,7 @@ public final class HttpEngineDataSource extends BaseDataSource implements HttpDa
         public int getStatus() throws InterruptedException {
             final ConditionVariable conditionVariable = new ConditionVariable();
             final int[] iArr = new int[1];
-            this.urlRequest.getStatus(new UrlRequest.StatusListener() { // from class: androidx.media3.datasource.HttpEngineDataSource.UrlRequestWrapper.1
+            this.urlRequest.getStatus(new UrlRequest.StatusListener() {
                 public void onStatus(int i) {
                     iArr[0] = i;
                     conditionVariable.open();
@@ -613,9 +606,7 @@ public final class HttpEngineDataSource extends BaseDataSource implements HttpDa
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public final class UrlRequestCallback implements UrlRequest.Callback {
+    final class UrlRequestCallback implements UrlRequest.Callback {
         private volatile boolean isClosed = false;
 
         UrlRequestCallback() {

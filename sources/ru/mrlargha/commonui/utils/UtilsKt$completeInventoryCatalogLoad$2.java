@@ -15,41 +15,35 @@ import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.CoroutineScope;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: Utils.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
 @DebugMetadata(c = "ru.mrlargha.commonui.utils.UtilsKt$completeInventoryCatalogLoad$2", f = "Utils.kt", i = {}, l = {}, m = "invokeSuspend", n = {}, nl = {}, s = {}, v = 2)
-/* loaded from: classes6.dex */
-public final class UtilsKt$completeInventoryCatalogLoad$2 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-    final /* synthetic */ List<Function1<Boolean, Unit>> $callbacks;
-    final /* synthetic */ boolean $success;
-    private /* synthetic */ Object L$0;
+final class UtilsKt$completeInventoryCatalogLoad$2 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+    final List<Function1<Boolean, Unit>> $callbacks;
+    final boolean $success;
+    private Object L$0;
     int label;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public UtilsKt$completeInventoryCatalogLoad$2(List<? extends Function1<? super Boolean, Unit>> list, boolean z, Continuation<? super UtilsKt$completeInventoryCatalogLoad$2> continuation) {
+    UtilsKt$completeInventoryCatalogLoad$2(List<? extends Function1<? super Boolean, Unit>> list, boolean z, Continuation<? super UtilsKt$completeInventoryCatalogLoad$2> continuation) {
         super(2, continuation);
         this.$callbacks = list;
         this.$success = z;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         UtilsKt$completeInventoryCatalogLoad$2 utilsKt$completeInventoryCatalogLoad$2 = new UtilsKt$completeInventoryCatalogLoad$2(this.$callbacks, this.$success, continuation);
         utilsKt$completeInventoryCatalogLoad$2.L$0 = obj;
         return utilsKt$completeInventoryCatalogLoad$2;
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
         return ((UtilsKt$completeInventoryCatalogLoad$2) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
-        Object m9974constructorimpl;
+        Object m9975constructorimpl;
         CoroutineScope coroutineScope = (CoroutineScope) this.L$0;
         IntrinsicsKt.getCOROUTINE_SUSPENDED();
         if (this.label != 0) {
@@ -63,14 +57,14 @@ public final class UtilsKt$completeInventoryCatalogLoad$2 extends SuspendLambda 
             try {
                 Result.Companion companion = Result.Companion;
                 function1.invoke(Boxing.boxBoolean(z));
-                m9974constructorimpl = Result.m9974constructorimpl(Unit.INSTANCE);
+                m9975constructorimpl = Result.m9975constructorimpl(Unit.INSTANCE);
             } catch (Throwable th) {
                 Result.Companion companion2 = Result.Companion;
-                m9974constructorimpl = Result.m9974constructorimpl(ResultKt.createFailure(th));
+                m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
             }
-            Throwable m9977exceptionOrNullimpl = Result.m9977exceptionOrNullimpl(m9974constructorimpl);
-            if (m9977exceptionOrNullimpl != null) {
-                Log.e("InventoryCatalog", "Inventory catalog callback failed", m9977exceptionOrNullimpl);
+            Throwable m9978exceptionOrNullimpl = Result.m9978exceptionOrNullimpl(m9975constructorimpl);
+            if (m9978exceptionOrNullimpl != null) {
+                Log.e("InventoryCatalog", "Inventory catalog callback failed", m9978exceptionOrNullimpl);
             }
         }
         return Unit.INSTANCE;

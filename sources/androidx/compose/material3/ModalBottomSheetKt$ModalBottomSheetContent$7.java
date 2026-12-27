@@ -33,23 +33,18 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Intrinsics;
 import kotlinx.coroutines.CoroutineScope;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: ModalBottomSheet.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class ModalBottomSheetKt$ModalBottomSheetContent$7 implements Function2<Composer, Integer, Unit> {
-    final /* synthetic */ Function0<Unit> $animateToDismiss;
-    final /* synthetic */ Function3<ColumnScope, Composer, Integer, Unit> $content;
-    final /* synthetic */ Function2<Composer, Integer, WindowInsets> $contentWindowInsets;
-    final /* synthetic */ Function2<Composer, Integer, Unit> $dragHandle;
-    final /* synthetic */ Animatable<Float, AnimationVector1D> $predictiveBackProgress;
-    final /* synthetic */ CoroutineScope $scope;
-    final /* synthetic */ boolean $sheetGesturesEnabled;
-    final /* synthetic */ SheetState $sheetState;
+final class ModalBottomSheetKt$ModalBottomSheetContent$7 implements Function2<Composer, Integer, Unit> {
+    final Function0<Unit> $animateToDismiss;
+    final Function3<ColumnScope, Composer, Integer, Unit> $content;
+    final Function2<Composer, Integer, WindowInsets> $contentWindowInsets;
+    final Function2<Composer, Integer, Unit> $dragHandle;
+    final Animatable<Float, AnimationVector1D> $predictiveBackProgress;
+    final CoroutineScope $scope;
+    final boolean $sheetGesturesEnabled;
+    final SheetState $sheetState;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Multi-variable type inference failed */
-    public ModalBottomSheetKt$ModalBottomSheetContent$7(Function2<? super Composer, ? super Integer, ? extends WindowInsets> function2, Animatable<Float, AnimationVector1D> animatable, SheetState sheetState, Function2<? super Composer, ? super Integer, Unit> function22, Function3<? super ColumnScope, ? super Composer, ? super Integer, Unit> function3, Function0<Unit> function0, CoroutineScope coroutineScope, boolean z) {
+    ModalBottomSheetKt$ModalBottomSheetContent$7(Function2<? super Composer, ? super Integer, ? extends WindowInsets> function2, Animatable<Float, AnimationVector1D> animatable, SheetState sheetState, Function2<? super Composer, ? super Integer, Unit> function22, Function3<? super ColumnScope, ? super Composer, ? super Integer, Unit> function3, Function0<Unit> function0, CoroutineScope coroutineScope, boolean z) {
         this.$contentWindowInsets = function2;
         this.$predictiveBackProgress = animatable;
         this.$sheetState = sheetState;
@@ -60,8 +55,8 @@ public final class ModalBottomSheetKt$ModalBottomSheetContent$7 implements Funct
         this.$sheetGesturesEnabled = z;
     }
 
-    @Override // kotlin.jvm.functions.Function2
-    public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    @Override
+    public Unit invoke(Composer composer, Integer num) {
         invoke(composer, num.intValue());
         return Unit.INSTANCE;
     }
@@ -81,8 +76,8 @@ public final class ModalBottomSheetKt$ModalBottomSheetContent$7 implements Funct
         final Animatable<Float, AnimationVector1D> animatable = this.$predictiveBackProgress;
         Object rememberedValue = composer.rememberedValue();
         if (changedInstance || rememberedValue == Composer.Companion.getEmpty()) {
-            rememberedValue = new Function1() { // from class: androidx.compose.material3.ModalBottomSheetKt$ModalBottomSheetContent$7$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function1
+            rememberedValue = new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return ModalBottomSheetKt$ModalBottomSheetContent$7.invoke$lambda$1$lambda$0(Animatable.this, (GraphicsLayerScope) obj);
                 }
@@ -152,8 +147,7 @@ public final class ModalBottomSheetKt$ModalBottomSheetContent$7 implements Funct
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invoke$lambda$1$lambda$0(Animatable animatable, GraphicsLayerScope graphicsLayerScope) {
+    static final Unit invoke$lambda$1$lambda$0(Animatable animatable, GraphicsLayerScope graphicsLayerScope) {
         float calculatePredictiveBackScaleX;
         float calculatePredictiveBackScaleY;
         long j;

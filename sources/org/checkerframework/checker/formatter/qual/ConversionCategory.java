@@ -10,7 +10,6 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.StringJoiner;
 import org.checkerframework.dataflow.qual.Pure;
-/* loaded from: classes6.dex */
 public enum ConversionCategory {
     GENERAL("bBhHsS", null),
     CHAR("cC", Character.class, Byte.class, Short.class, Integer.class),
@@ -21,7 +20,7 @@ public enum ConversionCategory {
     INT_AND_TIME(null, Long.class),
     NULL(null, new Class[0]),
     UNUSED(null, null);
-    
+
     private static final ConversionCategory[] conversionCategoriesForIntersect;
     private static final ConversionCategory[] conversionCategoriesForUnion;
     private static final ConversionCategory[] conversionCategoriesWithChar;
@@ -160,7 +159,7 @@ public enum ConversionCategory {
         return false;
     }
 
-    @Override // java.lang.Enum
+    @Override
     @Pure
     public String toString() {
         StringBuilder sb = new StringBuilder();

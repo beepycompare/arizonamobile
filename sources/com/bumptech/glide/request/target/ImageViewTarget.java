@@ -4,7 +4,6 @@ import android.graphics.drawable.Animatable;
 import android.graphics.drawable.Drawable;
 import android.widget.ImageView;
 import com.bumptech.glide.request.transition.Transition;
-/* loaded from: classes4.dex */
 public abstract class ImageViewTarget<Z> extends ViewTarget<ImageView, Z> implements Transition.ViewAdapter {
     private Animatable animatable;
 
@@ -19,31 +18,31 @@ public abstract class ImageViewTarget<Z> extends ViewTarget<ImageView, Z> implem
         super(imageView, z);
     }
 
-    @Override // com.bumptech.glide.request.transition.Transition.ViewAdapter
+    @Override
     public Drawable getCurrentDrawable() {
         return ((ImageView) this.view).getDrawable();
     }
 
-    @Override // com.bumptech.glide.request.transition.Transition.ViewAdapter
+    @Override
     public void setDrawable(Drawable drawable) {
         ((ImageView) this.view).setImageDrawable(drawable);
     }
 
-    @Override // com.bumptech.glide.request.target.ViewTarget, com.bumptech.glide.request.target.BaseTarget, com.bumptech.glide.request.target.Target
+    @Override
     public void onLoadStarted(Drawable drawable) {
         super.onLoadStarted(drawable);
         setResourceInternal(null);
         setDrawable(drawable);
     }
 
-    @Override // com.bumptech.glide.request.target.BaseTarget, com.bumptech.glide.request.target.Target
+    @Override
     public void onLoadFailed(Drawable drawable) {
         super.onLoadFailed(drawable);
         setResourceInternal(null);
         setDrawable(drawable);
     }
 
-    @Override // com.bumptech.glide.request.target.ViewTarget, com.bumptech.glide.request.target.BaseTarget, com.bumptech.glide.request.target.Target
+    @Override
     public void onLoadCleared(Drawable drawable) {
         super.onLoadCleared(drawable);
         Animatable animatable = this.animatable;
@@ -54,7 +53,7 @@ public abstract class ImageViewTarget<Z> extends ViewTarget<ImageView, Z> implem
         setDrawable(drawable);
     }
 
-    @Override // com.bumptech.glide.request.target.Target
+    @Override
     public void onResourceReady(Z z, Transition<? super Z> transition) {
         if (transition == null || !transition.transition(z, this)) {
             setResourceInternal(z);
@@ -63,7 +62,7 @@ public abstract class ImageViewTarget<Z> extends ViewTarget<ImageView, Z> implem
         }
     }
 
-    @Override // com.bumptech.glide.request.target.BaseTarget, com.bumptech.glide.manager.LifecycleListener
+    @Override
     public void onStart() {
         Animatable animatable = this.animatable;
         if (animatable != null) {
@@ -71,7 +70,7 @@ public abstract class ImageViewTarget<Z> extends ViewTarget<ImageView, Z> implem
         }
     }
 
-    @Override // com.bumptech.glide.request.target.BaseTarget, com.bumptech.glide.manager.LifecycleListener
+    @Override
     public void onStop() {
         Animatable animatable = this.animatable;
         if (animatable != null) {

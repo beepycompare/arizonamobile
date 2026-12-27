@@ -24,7 +24,6 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
-/* loaded from: classes.dex */
 public class MenuBuilder implements SupportMenu {
     private static final String ACTION_VIEW_STATES_KEY = "android:menu:actionviewstates";
     private static final String EXPANDED_ACTION_VIEW_ID = "android:menu:expandedactionview";
@@ -58,14 +57,12 @@ public class MenuBuilder implements SupportMenu {
     private ArrayList<MenuItemImpl> mNonActionItems = new ArrayList<>();
     private boolean mIsActionItemsStale = true;
 
-    /* loaded from: classes.dex */
     public interface Callback {
         boolean onMenuItemSelected(MenuBuilder menuBuilder, MenuItem menuItem);
 
         void onMenuModeChange(MenuBuilder menuBuilder);
     }
 
-    /* loaded from: classes.dex */
     public interface ItemInvoker {
         boolean invokeItem(MenuItemImpl menuItemImpl);
     }
@@ -241,8 +238,7 @@ public class MenuBuilder implements SupportMenu {
         findItem.expandActionView();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public String getActionViewStatesKey() {
+    protected String getActionViewStatesKey() {
         return ACTION_VIEW_STATES_KEY;
     }
 
@@ -250,8 +246,7 @@ public class MenuBuilder implements SupportMenu {
         this.mCallback = callback;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public MenuItem addInternal(int i, int i2, int i3, CharSequence charSequence) {
+    protected MenuItem addInternal(int i, int i2, int i3, CharSequence charSequence) {
         int ordering = getOrdering(i3);
         MenuItemImpl createNewMenuItem = createNewMenuItem(i, i2, i3, ordering, charSequence, this.mDefaultShowAsAction);
         ContextMenu.ContextMenuInfo contextMenuInfo = this.mCurrentMenuInfo;
@@ -268,37 +263,37 @@ public class MenuBuilder implements SupportMenu {
         return new MenuItemImpl(this, i, i2, i3, i4, charSequence, i5);
     }
 
-    @Override // android.view.Menu
+    @Override
     public MenuItem add(CharSequence charSequence) {
         return addInternal(0, 0, 0, charSequence);
     }
 
-    @Override // android.view.Menu
+    @Override
     public MenuItem add(int i) {
         return addInternal(0, 0, 0, this.mResources.getString(i));
     }
 
-    @Override // android.view.Menu
+    @Override
     public MenuItem add(int i, int i2, int i3, CharSequence charSequence) {
         return addInternal(i, i2, i3, charSequence);
     }
 
-    @Override // android.view.Menu
+    @Override
     public MenuItem add(int i, int i2, int i3, int i4) {
         return addInternal(i, i2, i3, this.mResources.getString(i4));
     }
 
-    @Override // android.view.Menu
+    @Override
     public SubMenu addSubMenu(CharSequence charSequence) {
         return addSubMenu(0, 0, 0, charSequence);
     }
 
-    @Override // android.view.Menu
+    @Override
     public SubMenu addSubMenu(int i) {
         return addSubMenu(0, 0, 0, this.mResources.getString(i));
     }
 
-    @Override // android.view.Menu
+    @Override
     public SubMenu addSubMenu(int i, int i2, int i3, CharSequence charSequence) {
         MenuItemImpl menuItemImpl = (MenuItemImpl) addInternal(i, i2, i3, charSequence);
         SubMenuBuilder subMenuBuilder = new SubMenuBuilder(this.mContext, this, menuItemImpl);
@@ -306,12 +301,12 @@ public class MenuBuilder implements SupportMenu {
         return subMenuBuilder;
     }
 
-    @Override // android.view.Menu
+    @Override
     public SubMenu addSubMenu(int i, int i2, int i3, int i4) {
         return addSubMenu(i, i2, i3, this.mResources.getString(i4));
     }
 
-    @Override // androidx.core.internal.view.SupportMenu, android.view.Menu
+    @Override
     public void setGroupDividerEnabled(boolean z) {
         this.mGroupDividerEnabled = z;
     }
@@ -320,7 +315,7 @@ public class MenuBuilder implements SupportMenu {
         return this.mGroupDividerEnabled;
     }
 
-    @Override // android.view.Menu
+    @Override
     public int addIntentOptions(int i, int i2, int i3, ComponentName componentName, Intent[] intentArr, Intent intent, int i4, MenuItem[] menuItemArr) {
         PackageManager packageManager = this.mContext.getPackageManager();
         List<ResolveInfo> queryIntentActivityOptions = packageManager.queryIntentActivityOptions(componentName, intentArr, intent, 0);
@@ -340,12 +335,12 @@ public class MenuBuilder implements SupportMenu {
         return size;
     }
 
-    @Override // android.view.Menu
+    @Override
     public void removeItem(int i) {
         removeItemAtInt(findItemIndex(i), true);
     }
 
-    @Override // android.view.Menu
+    @Override
     public void removeGroup(int i) {
         int findGroupIndex = findGroupIndex(i);
         if (findGroupIndex >= 0) {
@@ -388,7 +383,7 @@ public class MenuBuilder implements SupportMenu {
         onItemsChanged(true);
     }
 
-    @Override // android.view.Menu
+    @Override
     public void clear() {
         MenuItemImpl menuItemImpl = this.mExpandedItem;
         if (menuItemImpl != null) {
@@ -398,8 +393,7 @@ public class MenuBuilder implements SupportMenu {
         onItemsChanged(true);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setExclusiveItemChecked(MenuItem menuItem) {
+    void setExclusiveItemChecked(MenuItem menuItem) {
         int groupId = menuItem.getGroupId();
         int size = this.mItems.size();
         stopDispatchingItemsChanged();
@@ -412,7 +406,7 @@ public class MenuBuilder implements SupportMenu {
         startDispatchingItemsChanged();
     }
 
-    @Override // android.view.Menu
+    @Override
     public void setGroupCheckable(int i, boolean z, boolean z2) {
         int size = this.mItems.size();
         for (int i2 = 0; i2 < size; i2++) {
@@ -424,7 +418,7 @@ public class MenuBuilder implements SupportMenu {
         }
     }
 
-    @Override // android.view.Menu
+    @Override
     public void setGroupVisible(int i, boolean z) {
         int size = this.mItems.size();
         boolean z2 = false;
@@ -439,7 +433,7 @@ public class MenuBuilder implements SupportMenu {
         }
     }
 
-    @Override // android.view.Menu
+    @Override
     public void setGroupEnabled(int i, boolean z) {
         int size = this.mItems.size();
         for (int i2 = 0; i2 < size; i2++) {
@@ -450,7 +444,7 @@ public class MenuBuilder implements SupportMenu {
         }
     }
 
-    @Override // android.view.Menu
+    @Override
     public boolean hasVisibleItems() {
         if (this.mOverrideVisibleItems) {
             return true;
@@ -464,7 +458,7 @@ public class MenuBuilder implements SupportMenu {
         return false;
     }
 
-    @Override // android.view.Menu
+    @Override
     public MenuItem findItem(int i) {
         MenuItem findItem;
         int size = size();
@@ -508,22 +502,22 @@ public class MenuBuilder implements SupportMenu {
         return -1;
     }
 
-    @Override // android.view.Menu
+    @Override
     public int size() {
         return this.mItems.size();
     }
 
-    @Override // android.view.Menu
+    @Override
     public MenuItem getItem(int i) {
         return this.mItems.get(i);
     }
 
-    @Override // android.view.Menu
+    @Override
     public boolean isShortcutKey(int i, KeyEvent keyEvent) {
         return findItemWithShortcutForKey(i, keyEvent) != null;
     }
 
-    @Override // android.view.Menu
+    @Override
     public void setQwertyMode(boolean z) {
         this.mQwertyMode = z;
         onItemsChanged(false);
@@ -540,8 +534,7 @@ public class MenuBuilder implements SupportMenu {
         throw new IllegalArgumentException("order does not contain a valid category.");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean isQwertyMode() {
+    boolean isQwertyMode() {
         return this.mQwertyMode;
     }
 
@@ -553,21 +546,32 @@ public class MenuBuilder implements SupportMenu {
         onItemsChanged(false);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:6:0x0019, code lost:
-        if (androidx.core.view.ViewConfigurationCompat.shouldShowMenuShortcutsWhenKeyboardPresent(android.view.ViewConfiguration.get(r2.mContext), r2.mContext) != false) goto L6;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private void setShortcutsVisibleInner(boolean z) {
-        boolean z2;
-        if (z) {
-            z2 = true;
-            if (this.mResources.getConfiguration().keyboard != 1) {
-            }
-        }
-        z2 = false;
-        this.mShortcutsVisible = z2;
+    private void setShortcutsVisibleInner(boolean r3) {
+        /*
+            r2 = this;
+            if (r3 == 0) goto L1c
+            android.content.res.Resources r3 = r2.mResources
+            android.content.res.Configuration r3 = r3.getConfiguration()
+            int r3 = r3.keyboard
+            r0 = 1
+            if (r3 == r0) goto L1c
+            android.content.Context r3 = r2.mContext
+            android.view.ViewConfiguration r3 = android.view.ViewConfiguration.get(r3)
+            android.content.Context r1 = r2.mContext
+            boolean r3 = androidx.core.view.ViewConfigurationCompat.shouldShowMenuShortcutsWhenKeyboardPresent(r3, r1)
+            if (r3 == 0) goto L1c
+            goto L1d
+        L1c:
+            r0 = 0
+        L1d:
+            r2.mShortcutsVisible = r0
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.appcompat.view.menu.MenuBuilder.setShortcutsVisibleInner(boolean):void");
     }
 
     public boolean isShortcutsVisible() {
@@ -582,8 +586,7 @@ public class MenuBuilder implements SupportMenu {
         return this.mContext;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean dispatchMenuItemSelected(MenuBuilder menuBuilder, MenuItem menuItem) {
+    boolean dispatchMenuItemSelected(MenuBuilder menuBuilder, MenuItem menuItem) {
         Callback callback = this.mCallback;
         return callback != null && callback.onMenuItemSelected(menuBuilder, menuItem);
     }
@@ -604,7 +607,7 @@ public class MenuBuilder implements SupportMenu {
         return 0;
     }
 
-    @Override // android.view.Menu
+    @Override
     public boolean performShortcut(int i, KeyEvent keyEvent, int i2) {
         MenuItemImpl findItemWithShortcutForKey = findItemWithShortcutForKey(i, keyEvent);
         boolean performItemAction = findItemWithShortcutForKey != null ? performItemAction(findItemWithShortcutForKey, i2) : false;
@@ -663,7 +666,7 @@ public class MenuBuilder implements SupportMenu {
         return null;
     }
 
-    @Override // android.view.Menu
+    @Override
     public boolean performIdentifierAction(int i, int i2) {
         return performItemAction(findItem(i), i2);
     }
@@ -728,7 +731,7 @@ public class MenuBuilder implements SupportMenu {
         this.mIsClosing = false;
     }
 
-    @Override // android.view.Menu
+    @Override
     public void close() {
         close(true);
     }
@@ -769,14 +772,12 @@ public class MenuBuilder implements SupportMenu {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void onItemVisibleChanged(MenuItemImpl menuItemImpl) {
+    void onItemVisibleChanged(MenuItemImpl menuItemImpl) {
         this.mIsVisibleItemsStale = true;
         onItemsChanged(true);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void onItemActionRequestChanged(MenuItemImpl menuItemImpl) {
+    void onItemActionRequestChanged(MenuItemImpl menuItemImpl) {
         this.mIsActionItemsStale = true;
         onItemsChanged(true);
     }
@@ -875,32 +876,27 @@ public class MenuBuilder implements SupportMenu {
         onItemsChanged(false);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public MenuBuilder setHeaderTitleInt(CharSequence charSequence) {
+    protected MenuBuilder setHeaderTitleInt(CharSequence charSequence) {
         setHeaderInternal(0, charSequence, 0, null, null);
         return this;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public MenuBuilder setHeaderTitleInt(int i) {
+    protected MenuBuilder setHeaderTitleInt(int i) {
         setHeaderInternal(i, null, 0, null, null);
         return this;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public MenuBuilder setHeaderIconInt(Drawable drawable) {
+    protected MenuBuilder setHeaderIconInt(Drawable drawable) {
         setHeaderInternal(0, null, 0, drawable, null);
         return this;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public MenuBuilder setHeaderIconInt(int i) {
+    protected MenuBuilder setHeaderIconInt(int i) {
         setHeaderInternal(0, null, i, null, null);
         return this;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public MenuBuilder setHeaderViewInt(View view) {
+    protected MenuBuilder setHeaderViewInt(View view) {
         setHeaderInternal(0, null, 0, null, view);
         return this;
     }
@@ -925,8 +921,7 @@ public class MenuBuilder implements SupportMenu {
         this.mOptionalIconsVisible = z;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean getOptionalIconsVisible() {
+    boolean getOptionalIconsVisible() {
         return this.mOptionalIconsVisible;
     }
 

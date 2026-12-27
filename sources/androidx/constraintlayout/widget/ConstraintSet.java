@@ -20,7 +20,6 @@ import androidx.constraintlayout.core.widgets.HelperWidget;
 import androidx.constraintlayout.motion.widget.Debug;
 import androidx.constraintlayout.motion.widget.MotionLayout;
 import androidx.constraintlayout.motion.widget.MotionScene;
-import androidx.constraintlayout.motion.widget.ViewTransition;
 import androidx.constraintlayout.widget.ConstraintAttribute;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.constraintlayout.widget.Constraints;
@@ -38,11 +37,9 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
-import java.util.Locale;
 import java.util.Set;
 import org.xmlpull.v1.XmlPullParser;
 import org.xmlpull.v1.XmlPullParserException;
-/* loaded from: classes2.dex */
 public class ConstraintSet {
     private static final int ALPHA = 43;
     private static final int ANIMATE_CIRCLE_ANGLE_TO = 82;
@@ -208,8 +205,8 @@ public class ConstraintSet {
         sMapToConstant.append(R.styleable.Constraint_layout_constraintBottom_toTopOf, 4);
         sMapToConstant.append(R.styleable.Constraint_layout_constraintBottom_toBottomOf, 3);
         sMapToConstant.append(R.styleable.Constraint_layout_constraintBaseline_toBaselineOf, 1);
-        sMapToConstant.append(R.styleable.Constraint_layout_constraintBaseline_toTopOf, BASELINE_TO_TOP);
-        sMapToConstant.append(R.styleable.Constraint_layout_constraintBaseline_toBottomOf, BASELINE_TO_BOTTOM);
+        sMapToConstant.append(R.styleable.Constraint_layout_constraintBaseline_toTopOf, 91);
+        sMapToConstant.append(R.styleable.Constraint_layout_constraintBaseline_toBottomOf, 92);
         sMapToConstant.append(R.styleable.Constraint_layout_editor_absoluteX, 6);
         sMapToConstant.append(R.styleable.Constraint_layout_editor_absoluteY, 7);
         sMapToConstant.append(R.styleable.Constraint_layout_constraintGuide_begin, 17);
@@ -289,7 +286,7 @@ public class ConstraintSet {
         sMapToConstant.append(R.styleable.Constraint_pathMotionArc, PATH_MOTION_ARC);
         sMapToConstant.append(R.styleable.Constraint_layout_constraintTag, CONSTRAINT_TAG);
         sMapToConstant.append(R.styleable.Constraint_visibilityMode, 78);
-        sMapToConstant.append(R.styleable.Constraint_layout_constrainedWidth, CONSTRAINED_WIDTH);
+        sMapToConstant.append(R.styleable.Constraint_layout_constrainedWidth, 80);
         sMapToConstant.append(R.styleable.Constraint_layout_constrainedHeight, CONSTRAINED_HEIGHT);
         sMapToConstant.append(R.styleable.Constraint_polarRelativeTo, ANIMATE_CIRCLE_ANGLE_TO);
         sMapToConstant.append(R.styleable.Constraint_transformPivotTarget, TRANSFORM_PIVOT_TARGET);
@@ -366,7 +363,7 @@ public class ConstraintSet {
         sOverrideMapToConstant.append(R.styleable.ConstraintOverride_pathMotionArc, PATH_MOTION_ARC);
         sOverrideMapToConstant.append(R.styleable.ConstraintOverride_layout_constraintTag, CONSTRAINT_TAG);
         sOverrideMapToConstant.append(R.styleable.ConstraintOverride_visibilityMode, 78);
-        sOverrideMapToConstant.append(R.styleable.ConstraintOverride_layout_constrainedWidth, CONSTRAINED_WIDTH);
+        sOverrideMapToConstant.append(R.styleable.ConstraintOverride_layout_constrainedWidth, 80);
         sOverrideMapToConstant.append(R.styleable.ConstraintOverride_layout_constrainedHeight, CONSTRAINED_HEIGHT);
         sOverrideMapToConstant.append(R.styleable.ConstraintOverride_polarRelativeTo, ANIMATE_CIRCLE_ANGLE_TO);
         sOverrideMapToConstant.append(R.styleable.ConstraintOverride_transformPivotTarget, TRANSFORM_PIVOT_TARGET);
@@ -488,76 +485,95 @@ public class ConstraintSet {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Removed duplicated region for block: B:21:0x0032  */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x0040  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static void parseDimensionConstraints(Object obj, TypedArray typedArray, int i, int i2) {
-        int dimensionPixelSize;
-        boolean z;
-        if (obj == null) {
-            return;
-        }
-        int i3 = typedArray.peekValue(i).type;
-        if (i3 == 3) {
-            parseDimensionConstraintsString(obj, typedArray.getString(i), i2);
-            return;
-        }
-        int i4 = 0;
-        if (i3 == 5) {
-            dimensionPixelSize = typedArray.getDimensionPixelSize(i, 0);
-        } else {
-            dimensionPixelSize = typedArray.getInt(i, 0);
-            if (dimensionPixelSize == -4) {
-                z = true;
-                i4 = -2;
-            } else if (dimensionPixelSize == -3 || (dimensionPixelSize != -2 && dimensionPixelSize != -1)) {
-                z = false;
-            }
-            if (!(obj instanceof ConstraintLayout.LayoutParams)) {
-                ConstraintLayout.LayoutParams layoutParams = (ConstraintLayout.LayoutParams) obj;
-                if (i2 == 0) {
-                    layoutParams.width = i4;
-                    layoutParams.constrainedWidth = z;
-                    return;
-                }
-                layoutParams.height = i4;
-                layoutParams.constrainedHeight = z;
-                return;
-            } else if (obj instanceof Layout) {
-                Layout layout = (Layout) obj;
-                if (i2 == 0) {
-                    layout.mWidth = i4;
-                    layout.constrainedWidth = z;
-                    return;
-                }
-                layout.mHeight = i4;
-                layout.constrainedHeight = z;
-                return;
-            } else if (obj instanceof Constraint.Delta) {
-                Constraint.Delta delta = (Constraint.Delta) obj;
-                if (i2 == 0) {
-                    delta.add(23, i4);
-                    delta.add(CONSTRAINED_WIDTH, z);
-                    return;
-                }
-                delta.add(21, i4);
-                delta.add(CONSTRAINED_HEIGHT, z);
-                return;
-            } else {
-                return;
-            }
-        }
-        i4 = dimensionPixelSize;
-        z = false;
-        if (!(obj instanceof ConstraintLayout.LayoutParams)) {
-        }
+    static void parseDimensionConstraints(java.lang.Object r4, android.content.res.TypedArray r5, int r6, int r7) {
+        /*
+            if (r4 != 0) goto L4
+            goto L6f
+        L4:
+            android.util.TypedValue r0 = r5.peekValue(r6)
+            int r0 = r0.type
+            r1 = 3
+            if (r0 == r1) goto L70
+            r1 = 5
+            r2 = 0
+            if (r0 == r1) goto L27
+            int r5 = r5.getInt(r6, r2)
+            r6 = -4
+            r0 = -2
+            if (r5 == r6) goto L23
+            r6 = -3
+            if (r5 == r6) goto L21
+            if (r5 == r0) goto L2b
+            r6 = -1
+            if (r5 == r6) goto L2b
+        L21:
+            r5 = r2
+            goto L2e
+        L23:
+            r2 = 1
+            r5 = r2
+            r2 = r0
+            goto L2e
+        L27:
+            int r5 = r5.getDimensionPixelSize(r6, r2)
+        L2b:
+            r3 = r2
+            r2 = r5
+            r5 = r3
+        L2e:
+            boolean r6 = r4 instanceof androidx.constraintlayout.widget.ConstraintLayout.LayoutParams
+            if (r6 == 0) goto L40
+            androidx.constraintlayout.widget.ConstraintLayout$LayoutParams r4 = (androidx.constraintlayout.widget.ConstraintLayout.LayoutParams) r4
+            if (r7 != 0) goto L3b
+            r4.width = r2
+            r4.constrainedWidth = r5
+            return
+        L3b:
+            r4.height = r2
+            r4.constrainedHeight = r5
+            return
+        L40:
+            boolean r6 = r4 instanceof androidx.constraintlayout.widget.ConstraintSet.Layout
+            if (r6 == 0) goto L52
+            androidx.constraintlayout.widget.ConstraintSet$Layout r4 = (androidx.constraintlayout.widget.ConstraintSet.Layout) r4
+            if (r7 != 0) goto L4d
+            r4.mWidth = r2
+            r4.constrainedWidth = r5
+            return
+        L4d:
+            r4.mHeight = r2
+            r4.constrainedHeight = r5
+            return
+        L52:
+            boolean r6 = r4 instanceof androidx.constraintlayout.widget.ConstraintSet.Constraint.Delta
+            if (r6 == 0) goto L6f
+            androidx.constraintlayout.widget.ConstraintSet$Constraint$Delta r4 = (androidx.constraintlayout.widget.ConstraintSet.Constraint.Delta) r4
+            if (r7 != 0) goto L65
+            r6 = 23
+            r4.add(r6, r2)
+            r6 = 80
+            r4.add(r6, r5)
+            return
+        L65:
+            r6 = 21
+            r4.add(r6, r2)
+            r6 = 81
+            r4.add(r6, r5)
+        L6f:
+            return
+        L70:
+            java.lang.String r5 = r5.getString(r6)
+            parseDimensionConstraintsString(r4, r5, r7)
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.constraintlayout.widget.ConstraintSet.parseDimensionConstraints(java.lang.Object, android.content.res.TypedArray, int, int):void");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void parseDimensionRatioString(ConstraintLayout.LayoutParams layoutParams, String str) {
+    static void parseDimensionRatioString(ConstraintLayout.LayoutParams layoutParams, String str) {
         float f = Float.NaN;
         int i = -1;
         if (str != null) {
@@ -739,28 +755,41 @@ public class ConstraintSet {
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:8:0x0015, code lost:
-        r2 = r2 + 1;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public boolean matchesLabels(String... strArr) {
-        int length = strArr.length;
-        int i = 0;
-        while (i < length) {
-            String str = strArr[i];
-            for (String str2 : this.mMatchLabels) {
-                if (str2.equals(str)) {
-                    break;
-                }
-            }
-            return false;
-        }
-        return true;
+    public boolean matchesLabels(java.lang.String... r9) {
+        /*
+            r8 = this;
+            int r0 = r9.length
+            r1 = 0
+            r2 = r1
+        L3:
+            if (r2 >= r0) goto L1c
+            r3 = r9[r2]
+            java.lang.String[] r4 = r8.mMatchLabels
+            int r5 = r4.length
+            r6 = r1
+        Lb:
+            if (r6 >= r5) goto L1b
+            r7 = r4[r6]
+            boolean r7 = r7.equals(r3)
+            if (r7 == 0) goto L18
+            int r2 = r2 + 1
+            goto L3
+        L18:
+            int r6 = r6 + 1
+            goto Lb
+        L1b:
+            return r1
+        L1c:
+            r8 = 1
+            return r8
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.constraintlayout.widget.ConstraintSet.matchesLabels(java.lang.String[]):boolean");
     }
 
-    /* loaded from: classes2.dex */
     public static class Layout {
         private static final int BARRIER_ALLOWS_GONE_WIDGETS = 75;
         private static final int BARRIER_DIRECTION = 72;
@@ -1015,11 +1044,11 @@ public class ConstraintSet {
             sMapToConstant.append(R.styleable.Layout_layout_constraintHorizontal_bias, 20);
             sMapToConstant.append(R.styleable.Layout_layout_constraintVertical_bias, 36);
             sMapToConstant.append(R.styleable.Layout_layout_constraintDimensionRatio, 5);
-            sMapToConstant.append(R.styleable.Layout_layout_constraintLeft_creator, UNUSED);
-            sMapToConstant.append(R.styleable.Layout_layout_constraintTop_creator, UNUSED);
-            sMapToConstant.append(R.styleable.Layout_layout_constraintRight_creator, UNUSED);
-            sMapToConstant.append(R.styleable.Layout_layout_constraintBottom_creator, UNUSED);
-            sMapToConstant.append(R.styleable.Layout_layout_constraintBaseline_creator, UNUSED);
+            sMapToConstant.append(R.styleable.Layout_layout_constraintLeft_creator, 91);
+            sMapToConstant.append(R.styleable.Layout_layout_constraintTop_creator, 91);
+            sMapToConstant.append(R.styleable.Layout_layout_constraintRight_creator, 91);
+            sMapToConstant.append(R.styleable.Layout_layout_constraintBottom_creator, 91);
+            sMapToConstant.append(R.styleable.Layout_layout_constraintBaseline_creator, 91);
             sMapToConstant.append(R.styleable.Layout_android_layout_marginLeft, 23);
             sMapToConstant.append(R.styleable.Layout_android_layout_marginRight, 27);
             sMapToConstant.append(R.styleable.Layout_android_layout_marginStart, 30);
@@ -1200,64 +1229,64 @@ public class ConstraintSet {
                                 continue;
                             default:
                                 switch (i2) {
-                                    case WIDTH_PERCENT /* 69 */:
+                                    case WIDTH_PERCENT:
                                         this.widthPercent = obtainStyledAttributes.getFloat(index, 1.0f);
                                         continue;
-                                    case HEIGHT_PERCENT /* 70 */:
+                                    case HEIGHT_PERCENT:
                                         this.heightPercent = obtainStyledAttributes.getFloat(index, 1.0f);
                                         continue;
                                     case 71:
                                         Log.e(ConstraintSet.TAG, "CURRENTLY UNSUPPORTED");
                                         continue;
-                                    case BARRIER_DIRECTION /* 72 */:
+                                    case BARRIER_DIRECTION:
                                         this.mBarrierDirection = obtainStyledAttributes.getInt(index, this.mBarrierDirection);
                                         continue;
-                                    case BARRIER_MARGIN /* 73 */:
+                                    case BARRIER_MARGIN:
                                         this.mBarrierMargin = obtainStyledAttributes.getDimensionPixelSize(index, this.mBarrierMargin);
                                         continue;
-                                    case CONSTRAINT_REFERENCED_IDS /* 74 */:
+                                    case CONSTRAINT_REFERENCED_IDS:
                                         this.mReferenceIdString = obtainStyledAttributes.getString(index);
                                         continue;
                                     case 75:
                                         this.mBarrierAllowsGoneWidgets = obtainStyledAttributes.getBoolean(index, this.mBarrierAllowsGoneWidgets);
                                         continue;
-                                    case LAYOUT_WRAP_BEHAVIOR /* 76 */:
+                                    case LAYOUT_WRAP_BEHAVIOR:
                                         this.mWrapBehavior = obtainStyledAttributes.getInt(index, this.mWrapBehavior);
                                         continue;
-                                    case BASELINE_TO_TOP /* 77 */:
+                                    case BASELINE_TO_TOP:
                                         this.baselineToTop = ConstraintSet.lookupID(obtainStyledAttributes, index, this.baselineToTop);
                                         continue;
                                     case 78:
                                         this.baselineToBottom = ConstraintSet.lookupID(obtainStyledAttributes, index, this.baselineToBottom);
                                         continue;
-                                    case GONE_BASELINE_MARGIN /* 79 */:
+                                    case GONE_BASELINE_MARGIN:
                                         this.goneBaselineMargin = obtainStyledAttributes.getDimensionPixelSize(index, this.goneBaselineMargin);
                                         continue;
-                                    case BASELINE_MARGIN /* 80 */:
+                                    case 80:
                                         this.baselineMargin = obtainStyledAttributes.getDimensionPixelSize(index, this.baselineMargin);
                                         continue;
-                                    case WIDTH_DEFAULT /* 81 */:
+                                    case WIDTH_DEFAULT:
                                         this.widthDefault = obtainStyledAttributes.getInt(index, this.widthDefault);
                                         continue;
-                                    case HEIGHT_DEFAULT /* 82 */:
+                                    case HEIGHT_DEFAULT:
                                         this.heightDefault = obtainStyledAttributes.getInt(index, this.heightDefault);
                                         continue;
-                                    case HEIGHT_MAX /* 83 */:
+                                    case HEIGHT_MAX:
                                         this.heightMax = obtainStyledAttributes.getDimensionPixelSize(index, this.heightMax);
                                         continue;
-                                    case WIDTH_MAX /* 84 */:
+                                    case WIDTH_MAX:
                                         this.widthMax = obtainStyledAttributes.getDimensionPixelSize(index, this.widthMax);
                                         continue;
                                     case 85:
                                         this.heightMin = obtainStyledAttributes.getDimensionPixelSize(index, this.heightMin);
                                         continue;
-                                    case WIDTH_MIN /* 86 */:
+                                    case WIDTH_MIN:
                                         this.widthMin = obtainStyledAttributes.getDimensionPixelSize(index, this.widthMin);
                                         continue;
-                                    case CONSTRAINED_WIDTH /* 87 */:
+                                    case CONSTRAINED_WIDTH:
                                         this.constrainedWidth = obtainStyledAttributes.getBoolean(index, this.constrainedWidth);
                                         continue;
-                                    case CONSTRAINED_HEIGHT /* 88 */:
+                                    case CONSTRAINED_HEIGHT:
                                         this.constrainedHeight = obtainStyledAttributes.getBoolean(index, this.constrainedHeight);
                                         continue;
                                     case 89:
@@ -1266,7 +1295,7 @@ public class ConstraintSet {
                                     case 90:
                                         this.guidelineUseRtl = obtainStyledAttributes.getBoolean(index, this.guidelineUseRtl);
                                         continue;
-                                    case UNUSED /* 91 */:
+                                    case 91:
                                         Log.w(ConstraintSet.TAG, "unused attribute 0x" + Integer.toHexString(index) + "   " + sMapToConstant.get(index));
                                         continue;
                                     default:
@@ -1317,7 +1346,6 @@ public class ConstraintSet {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static class Transform {
         private static final int ELEVATION = 11;
         private static final int ROTATION = 1;
@@ -1431,7 +1459,6 @@ public class ConstraintSet {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static class PropertySet {
         public boolean mApply = false;
         public int visibility = 0;
@@ -1468,7 +1495,6 @@ public class ConstraintSet {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static class Motion {
         private static final int ANIMATE_CIRCLE_ANGLE_TO = 6;
         private static final int ANIMATE_RELATIVE_TO = 5;
@@ -1596,7 +1622,6 @@ public class ConstraintSet {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static class Constraint {
         Delta mDelta;
         String mTargetString;
@@ -1607,9 +1632,7 @@ public class ConstraintSet {
         public final Transform transform = new Transform();
         public HashMap<String, ConstraintAttribute> mCustomConstraints = new HashMap<>();
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* loaded from: classes2.dex */
-        public static class Delta {
+        static class Delta {
             private static final int INITIAL_BOOLEAN = 4;
             private static final int INITIAL_FLOAT = 10;
             private static final int INITIAL_INT = 10;
@@ -1758,27 +1781,22 @@ public class ConstraintSet {
             return constraintAttribute2;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setStringValue(String str, String str2) {
             get(str, ConstraintAttribute.AttributeType.STRING_TYPE).setStringValue(str2);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setFloatValue(String str, float f) {
             get(str, ConstraintAttribute.AttributeType.FLOAT_TYPE).setFloatValue(f);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setIntValue(String str, int i) {
             get(str, ConstraintAttribute.AttributeType.INT_TYPE).setIntValue(i);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setColorValue(String str, int i) {
             get(str, ConstraintAttribute.AttributeType.COLOR_TYPE).setColorValue(i);
         }
 
-        /* renamed from: clone */
         public Constraint m8646clone() {
             Constraint constraint = new Constraint();
             constraint.layout.copyFrom(this.layout);
@@ -1790,7 +1808,6 @@ public class ConstraintSet {
             return constraint;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void fillFromConstraints(ConstraintHelper constraintHelper, int i, Constraints.LayoutParams layoutParams) {
             fillFromConstraints(i, layoutParams);
             if (constraintHelper instanceof Barrier) {
@@ -1802,7 +1819,6 @@ public class ConstraintSet {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void fillFromConstraints(int i, Constraints.LayoutParams layoutParams) {
             fillFrom(i, layoutParams);
             this.propertySet.alpha = layoutParams.alpha;
@@ -1820,7 +1836,6 @@ public class ConstraintSet {
             this.transform.applyElevation = layoutParams.applyElevation;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void fillFrom(int i, ConstraintLayout.LayoutParams layoutParams) {
             this.mViewId = i;
             this.layout.leftToLeft = layoutParams.leftToLeft;
@@ -2075,8 +2090,7 @@ public class ConstraintSet {
         constraint.applyTo(layoutParams);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void applyToInternal(ConstraintLayout constraintLayout, boolean z) {
+    void applyToInternal(ConstraintLayout constraintLayout, boolean z) {
         View findViewById;
         int childCount = constraintLayout.getChildCount();
         HashSet hashSet = new HashSet(this.mConstraints.keySet());
@@ -3207,156 +3221,18 @@ public class ConstraintSet {
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:117:0x01b4, code lost:
-        continue;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:44:0x00a6 A[Catch: IOException -> 0x01ba, XmlPullParserException -> 0x01bf, TryCatch #2 {IOException -> 0x01ba, XmlPullParserException -> 0x01bf, blocks: (B:3:0x0004, B:78:0x01b4, B:12:0x0017, B:13:0x0025, B:15:0x002a, B:18:0x0033, B:26:0x004d, B:21:0x003c, B:24:0x0045, B:27:0x005b, B:31:0x006b, B:33:0x0073, B:35:0x007e, B:44:0x00a6, B:45:0x00ad, B:46:0x00c7, B:38:0x0087, B:40:0x008f, B:41:0x009c, B:47:0x00c8, B:49:0x00d0, B:50:0x00e1, B:53:0x00eb, B:54:0x00f6, B:55:0x0110, B:56:0x0111, B:59:0x011b, B:60:0x0126, B:61:0x0140, B:62:0x0141, B:64:0x0149, B:65:0x0153, B:68:0x015d, B:69:0x0167, B:70:0x0181, B:71:0x0182, B:74:0x018c, B:75:0x0196, B:76:0x01b0, B:77:0x01b1), top: B:85:0x0004 }] */
-    /* JADX WARN: Removed duplicated region for block: B:89:0x00ad A[SYNTHETIC] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public void load(Context context, XmlPullParser xmlPullParser) {
-        Constraint fillFromAttributeList;
-        try {
-            int eventType = xmlPullParser.getEventType();
-            Constraint constraint = null;
-            while (eventType != 1) {
-                if (eventType == 0) {
-                    xmlPullParser.getName();
-                } else if (eventType == 2) {
-                    String name = xmlPullParser.getName();
-                    switch (name.hashCode()) {
-                        case -2025855158:
-                            if (!name.equals("Layout")) {
-                                continue;
-                            } else if (constraint == null) {
-                                throw new RuntimeException(ERROR_MESSAGE + xmlPullParser.getLineNumber());
-                            } else {
-                                constraint.layout.fillFromAttributeList(context, Xml.asAttributeSet(xmlPullParser));
-                                break;
-                            }
-                        case -1984451626:
-                            if (!name.equals(TypedValues.MotionType.NAME)) {
-                                continue;
-                            } else if (constraint == null) {
-                                throw new RuntimeException(ERROR_MESSAGE + xmlPullParser.getLineNumber());
-                            } else {
-                                constraint.motion.fillFromAttributeList(context, Xml.asAttributeSet(xmlPullParser));
-                                break;
-                            }
-                        case -1962203927:
-                            if (!name.equals(ViewTransition.CONSTRAINT_OVERRIDE)) {
-                                break;
-                            } else {
-                                fillFromAttributeList = fillFromAttributeList(context, Xml.asAttributeSet(xmlPullParser), true);
-                                constraint = fillFromAttributeList;
-                                break;
-                            }
-                        case -1269513683:
-                            if (!name.equals("PropertySet")) {
-                                continue;
-                            } else if (constraint == null) {
-                                throw new RuntimeException(ERROR_MESSAGE + xmlPullParser.getLineNumber());
-                            } else {
-                                constraint.propertySet.fillFromAttributeList(context, Xml.asAttributeSet(xmlPullParser));
-                                break;
-                            }
-                        case -1238332596:
-                            if (!name.equals("Transform")) {
-                                continue;
-                            } else if (constraint == null) {
-                                throw new RuntimeException(ERROR_MESSAGE + xmlPullParser.getLineNumber());
-                            } else {
-                                constraint.transform.fillFromAttributeList(context, Xml.asAttributeSet(xmlPullParser));
-                                break;
-                            }
-                        case -71750448:
-                            if (!name.equals("Guideline")) {
-                                break;
-                            } else {
-                                fillFromAttributeList = fillFromAttributeList(context, Xml.asAttributeSet(xmlPullParser), false);
-                                fillFromAttributeList.layout.mIsGuideline = true;
-                                fillFromAttributeList.layout.mApply = true;
-                                constraint = fillFromAttributeList;
-                                break;
-                            }
-                        case 366511058:
-                            if (!name.equals(ViewTransition.CUSTOM_METHOD)) {
-                                continue;
-                            }
-                            if (constraint != null) {
-                                throw new RuntimeException(ERROR_MESSAGE + xmlPullParser.getLineNumber());
-                            }
-                            ConstraintAttribute.parse(context, xmlPullParser, constraint.mCustomConstraints);
-                            break;
-                        case 1331510167:
-                            if (!name.equals("Barrier")) {
-                                break;
-                            } else {
-                                fillFromAttributeList = fillFromAttributeList(context, Xml.asAttributeSet(xmlPullParser), false);
-                                fillFromAttributeList.layout.mHelperType = 1;
-                                constraint = fillFromAttributeList;
-                                break;
-                            }
-                        case 1791837707:
-                            if (!name.equals(ViewTransition.CUSTOM_ATTRIBUTE)) {
-                                continue;
-                            } else if (constraint != null) {
-                            }
-                            break;
-                        case 1803088381:
-                            if (!name.equals("Constraint")) {
-                                break;
-                            } else {
-                                fillFromAttributeList = fillFromAttributeList(context, Xml.asAttributeSet(xmlPullParser), false);
-                                constraint = fillFromAttributeList;
-                                break;
-                            }
-                    }
-                } else if (eventType == 3) {
-                    String lowerCase = xmlPullParser.getName().toLowerCase(Locale.ROOT);
-                    switch (lowerCase.hashCode()) {
-                        case -2075718416:
-                            if (!lowerCase.equals("guideline")) {
-                                break;
-                            }
-                            this.mConstraints.put(Integer.valueOf(constraint.mViewId), constraint);
-                            constraint = null;
-                            break;
-                        case -190376483:
-                            if (!lowerCase.equals("constraint")) {
-                                break;
-                            } else {
-                                this.mConstraints.put(Integer.valueOf(constraint.mViewId), constraint);
-                                constraint = null;
-                                break;
-                            }
-                        case 426575017:
-                            if (!lowerCase.equals("constraintoverride")) {
-                                break;
-                            } else {
-                                this.mConstraints.put(Integer.valueOf(constraint.mViewId), constraint);
-                                constraint = null;
-                                break;
-                            }
-                        case 2146106725:
-                            if (!lowerCase.equals("constraintset")) {
-                                break;
-                            } else {
-                                return;
-                            }
-                    }
-                }
-                eventType = xmlPullParser.next();
-            }
-        } catch (IOException e) {
-            Log.e(TAG, "Error parsing XML resource", e);
-        } catch (XmlPullParserException e2) {
-            Log.e(TAG, "Error parsing XML resource", e2);
-        }
+    public void load(android.content.Context r10, org.xmlpull.v1.XmlPullParser r11) {
+        /*
+            Method dump skipped, instructions count: 512
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.constraintlayout.widget.ConstraintSet.load(android.content.Context, org.xmlpull.v1.XmlPullParser):void");
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static int lookupID(TypedArray typedArray, int i, int i2) {
         int resourceId = typedArray.getResourceId(i, i2);
         return resourceId == -1 ? typedArray.getInt(i, -1) : resourceId;
@@ -3406,11 +3282,11 @@ public class ConstraintSet {
                 case 35:
                 case 36:
                 case 61:
-                case QUANTIZE_MOTION_INTERPOLATOR_TYPE /* 88 */:
+                case QUANTIZE_MOTION_INTERPOLATOR_TYPE:
                 case 89:
                 case 90:
-                case BASELINE_TO_TOP /* 91 */:
-                case BASELINE_TO_BOTTOM /* 92 */:
+                case 91:
+                case 92:
                 default:
                     Log.w(TAG, "Unknown attribute 0x" + Integer.toHexString(index) + "   " + sMapToConstant.get(index));
                     break;
@@ -3539,16 +3415,16 @@ public class ConstraintSet {
                 case 55:
                     delta.add(55, typedArray.getInt(index, constraint.layout.heightDefault));
                     break;
-                case WIDTH_MAX /* 56 */:
+                case WIDTH_MAX:
                     delta.add(WIDTH_MAX, typedArray.getDimensionPixelSize(index, constraint.layout.widthMax));
                     break;
-                case HEIGHT_MAX /* 57 */:
+                case HEIGHT_MAX:
                     delta.add(HEIGHT_MAX, typedArray.getDimensionPixelSize(index, constraint.layout.heightMax));
                     break;
-                case WIDTH_MIN /* 58 */:
+                case WIDTH_MIN:
                     delta.add(WIDTH_MIN, typedArray.getDimensionPixelSize(index, constraint.layout.widthMin));
                     break;
-                case HEIGHT_MIN /* 59 */:
+                case HEIGHT_MIN:
                     delta.add(HEIGHT_MIN, typedArray.getDimensionPixelSize(index, constraint.layout.heightMin));
                     break;
                 case 60:
@@ -3577,61 +3453,61 @@ public class ConstraintSet {
                 case 67:
                     delta.add(67, typedArray.getFloat(index, constraint.motion.mPathRotate));
                     break;
-                case PROGRESS /* 68 */:
+                case PROGRESS:
                     delta.add(PROGRESS, typedArray.getFloat(index, constraint.propertySet.mProgress));
                     break;
-                case WIDTH_PERCENT /* 69 */:
+                case WIDTH_PERCENT:
                     delta.add(WIDTH_PERCENT, typedArray.getFloat(index, 1.0f));
                     break;
-                case HEIGHT_PERCENT /* 70 */:
+                case HEIGHT_PERCENT:
                     delta.add(HEIGHT_PERCENT, typedArray.getFloat(index, 1.0f));
                     break;
                 case 71:
                     Log.e(TAG, "CURRENTLY UNSUPPORTED");
                     break;
-                case BARRIER_DIRECTION /* 72 */:
+                case BARRIER_DIRECTION:
                     delta.add(BARRIER_DIRECTION, typedArray.getInt(index, constraint.layout.mBarrierDirection));
                     break;
-                case BARRIER_MARGIN /* 73 */:
+                case BARRIER_MARGIN:
                     delta.add(BARRIER_MARGIN, typedArray.getDimensionPixelSize(index, constraint.layout.mBarrierMargin));
                     break;
-                case CONSTRAINT_REFERENCED_IDS /* 74 */:
+                case CONSTRAINT_REFERENCED_IDS:
                     delta.add(CONSTRAINT_REFERENCED_IDS, typedArray.getString(index));
                     break;
                 case 75:
                     delta.add(75, typedArray.getBoolean(index, constraint.layout.mBarrierAllowsGoneWidgets));
                     break;
-                case PATH_MOTION_ARC /* 76 */:
+                case PATH_MOTION_ARC:
                     delta.add(PATH_MOTION_ARC, typedArray.getInt(index, constraint.motion.mPathMotionArc));
                     break;
-                case CONSTRAINT_TAG /* 77 */:
+                case CONSTRAINT_TAG:
                     delta.add(CONSTRAINT_TAG, typedArray.getString(index));
                     break;
                 case 78:
                     delta.add(78, typedArray.getInt(index, constraint.propertySet.mVisibilityMode));
                     break;
-                case MOTION_STAGGER /* 79 */:
+                case MOTION_STAGGER:
                     delta.add(MOTION_STAGGER, typedArray.getFloat(index, constraint.motion.mMotionStagger));
                     break;
-                case CONSTRAINED_WIDTH /* 80 */:
-                    delta.add(CONSTRAINED_WIDTH, typedArray.getBoolean(index, constraint.layout.constrainedWidth));
+                case 80:
+                    delta.add(80, typedArray.getBoolean(index, constraint.layout.constrainedWidth));
                     break;
-                case CONSTRAINED_HEIGHT /* 81 */:
+                case CONSTRAINED_HEIGHT:
                     delta.add(CONSTRAINED_HEIGHT, typedArray.getBoolean(index, constraint.layout.constrainedHeight));
                     break;
-                case ANIMATE_CIRCLE_ANGLE_TO /* 82 */:
+                case ANIMATE_CIRCLE_ANGLE_TO:
                     delta.add(ANIMATE_CIRCLE_ANGLE_TO, typedArray.getInteger(index, constraint.motion.mAnimateCircleAngleTo));
                     break;
-                case TRANSFORM_PIVOT_TARGET /* 83 */:
+                case TRANSFORM_PIVOT_TARGET:
                     delta.add(TRANSFORM_PIVOT_TARGET, lookupID(typedArray, index, constraint.transform.transformPivotTarget));
                     break;
-                case QUANTIZE_MOTION_STEPS /* 84 */:
+                case QUANTIZE_MOTION_STEPS:
                     delta.add(QUANTIZE_MOTION_STEPS, typedArray.getInteger(index, constraint.motion.mQuantizeMotionSteps));
                     break;
                 case 85:
                     delta.add(85, typedArray.getFloat(index, constraint.motion.mQuantizeMotionPhase));
                     break;
-                case QUANTIZE_MOTION_INTERPOLATOR /* 86 */:
+                case QUANTIZE_MOTION_INTERPOLATOR:
                     TypedValue peekValue = typedArray.peekValue(index);
                     if (peekValue.type == 1) {
                         constraint.motion.mQuantizeInterpolatorID = typedArray.getResourceId(index, -1);
@@ -3662,25 +3538,25 @@ public class ConstraintSet {
                         delta.add(QUANTIZE_MOTION_INTERPOLATOR_TYPE, constraint.motion.mQuantizeInterpolatorType);
                         break;
                     }
-                case UNUSED /* 87 */:
+                case UNUSED:
                     Log.w(TAG, "unused attribute 0x" + Integer.toHexString(index) + "   " + sMapToConstant.get(index));
                     break;
-                case BASELINE_MARGIN /* 93 */:
+                case BASELINE_MARGIN:
                     delta.add(BASELINE_MARGIN, typedArray.getDimensionPixelSize(index, constraint.layout.baselineMargin));
                     break;
-                case GONE_BASELINE_MARGIN /* 94 */:
+                case GONE_BASELINE_MARGIN:
                     delta.add(GONE_BASELINE_MARGIN, typedArray.getDimensionPixelSize(index, constraint.layout.goneBaselineMargin));
                     break;
-                case LAYOUT_CONSTRAINT_WIDTH /* 95 */:
+                case LAYOUT_CONSTRAINT_WIDTH:
                     parseDimensionConstraints(delta, typedArray, index, 0);
                     break;
                 case 96:
                     parseDimensionConstraints(delta, typedArray, index, 1);
                     break;
-                case LAYOUT_WRAP_BEHAVIOR /* 97 */:
+                case LAYOUT_WRAP_BEHAVIOR:
                     delta.add(LAYOUT_WRAP_BEHAVIOR, typedArray.getInt(index, constraint.layout.mWrapBehavior));
                     break;
-                case MOTION_TARGET /* 98 */:
+                case MOTION_TARGET:
                     if (MotionLayout.IS_IN_EDIT_MODE) {
                         constraint.mViewId = typedArray.getResourceId(index, constraint.mViewId);
                         if (constraint.mViewId == -1) {
@@ -3696,14 +3572,13 @@ public class ConstraintSet {
                         constraint.mViewId = typedArray.getResourceId(index, constraint.mViewId);
                         break;
                     }
-                case GUIDELINE_USE_RTL /* 99 */:
+                case GUIDELINE_USE_RTL:
                     delta.add(GUIDELINE_USE_RTL, typedArray.getBoolean(index, constraint.layout.guidelineUseRtl));
                     break;
             }
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static void setDeltaValue(Constraint constraint, int i, float f) {
         if (i == 19) {
             constraint.layout.guidePercent = f;
@@ -3763,13 +3638,13 @@ public class ConstraintSet {
                             case 67:
                                 constraint.motion.mPathRotate = f;
                                 return;
-                            case PROGRESS /* 68 */:
+                            case PROGRESS:
                                 constraint.propertySet.mProgress = f;
                                 return;
-                            case WIDTH_PERCENT /* 69 */:
+                            case WIDTH_PERCENT:
                                 constraint.layout.widthPercent = f;
                                 return;
-                            case HEIGHT_PERCENT /* 70 */:
+                            case HEIGHT_PERCENT:
                                 constraint.layout.heightPercent = f;
                                 return;
                             default:
@@ -3783,7 +3658,6 @@ public class ConstraintSet {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static void setDeltaValue(Constraint constraint, int i, int i2) {
         if (i == 6) {
             constraint.layout.editorAbsoluteX = i2;
@@ -3849,19 +3723,19 @@ public class ConstraintSet {
                 case 66:
                     constraint.motion.mDrawPath = i2;
                     return;
-                case PATH_MOTION_ARC /* 76 */:
+                case PATH_MOTION_ARC:
                     constraint.motion.mPathMotionArc = i2;
                     return;
                 case 78:
                     constraint.propertySet.mVisibilityMode = i2;
                     return;
-                case BASELINE_MARGIN /* 93 */:
+                case BASELINE_MARGIN:
                     constraint.layout.baselineMargin = i2;
                     return;
-                case GONE_BASELINE_MARGIN /* 94 */:
+                case GONE_BASELINE_MARGIN:
                     constraint.layout.goneBaselineMargin = i2;
                     return;
-                case LAYOUT_WRAP_BEHAVIOR /* 97 */:
+                case LAYOUT_WRAP_BEHAVIOR:
                     constraint.layout.mWrapBehavior = i2;
                     return;
                 default:
@@ -3886,34 +3760,34 @@ public class ConstraintSet {
                                 case 55:
                                     constraint.layout.heightDefault = i2;
                                     return;
-                                case WIDTH_MAX /* 56 */:
+                                case WIDTH_MAX:
                                     constraint.layout.widthMax = i2;
                                     return;
-                                case HEIGHT_MAX /* 57 */:
+                                case HEIGHT_MAX:
                                     constraint.layout.heightMax = i2;
                                     return;
-                                case WIDTH_MIN /* 58 */:
+                                case WIDTH_MIN:
                                     constraint.layout.widthMin = i2;
                                     return;
-                                case HEIGHT_MIN /* 59 */:
+                                case HEIGHT_MIN:
                                     constraint.layout.heightMin = i2;
                                     return;
                                 default:
                                     switch (i) {
-                                        case ANIMATE_CIRCLE_ANGLE_TO /* 82 */:
+                                        case ANIMATE_CIRCLE_ANGLE_TO:
                                             constraint.motion.mAnimateCircleAngleTo = i2;
                                             return;
-                                        case TRANSFORM_PIVOT_TARGET /* 83 */:
+                                        case TRANSFORM_PIVOT_TARGET:
                                             constraint.transform.transformPivotTarget = i2;
                                             return;
-                                        case QUANTIZE_MOTION_STEPS /* 84 */:
+                                        case QUANTIZE_MOTION_STEPS:
                                             constraint.motion.mQuantizeMotionSteps = i2;
                                             return;
                                         default:
                                             switch (i) {
-                                                case UNUSED /* 87 */:
+                                                case UNUSED:
                                                     return;
-                                                case QUANTIZE_MOTION_INTERPOLATOR_TYPE /* 88 */:
+                                                case QUANTIZE_MOTION_INTERPOLATOR_TYPE:
                                                     constraint.motion.mQuantizeInterpolatorType = i2;
                                                     return;
                                                 case 89:
@@ -3932,7 +3806,6 @@ public class ConstraintSet {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static void setDeltaValue(Constraint constraint, int i, String str) {
         if (i == 5) {
             constraint.layout.dimensionRatio = str;
@@ -3952,14 +3825,13 @@ public class ConstraintSet {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static void setDeltaValue(Constraint constraint, int i, boolean z) {
         if (i == 44) {
             constraint.transform.applyElevation = z;
         } else if (i == 75) {
             constraint.layout.mBarrierAllowsGoneWidgets = z;
         } else if (i != UNUSED) {
-            if (i == CONSTRAINED_WIDTH) {
+            if (i == 80) {
                 constraint.layout.constrainedWidth = z;
             } else if (i == CONSTRAINED_HEIGHT) {
                 constraint.layout.constrainedHeight = z;
@@ -4151,16 +4023,16 @@ public class ConstraintSet {
                 case 55:
                     constraint.layout.heightDefault = typedArray.getInt(index, constraint.layout.heightDefault);
                     break;
-                case WIDTH_MAX /* 56 */:
+                case WIDTH_MAX:
                     constraint.layout.widthMax = typedArray.getDimensionPixelSize(index, constraint.layout.widthMax);
                     break;
-                case HEIGHT_MAX /* 57 */:
+                case HEIGHT_MAX:
                     constraint.layout.heightMax = typedArray.getDimensionPixelSize(index, constraint.layout.heightMax);
                     break;
-                case WIDTH_MIN /* 58 */:
+                case WIDTH_MIN:
                     constraint.layout.widthMin = typedArray.getDimensionPixelSize(index, constraint.layout.widthMin);
                     break;
-                case HEIGHT_MIN /* 59 */:
+                case HEIGHT_MIN:
                     constraint.layout.heightMin = typedArray.getDimensionPixelSize(index, constraint.layout.heightMin);
                     break;
                 case 60:
@@ -4192,61 +4064,61 @@ public class ConstraintSet {
                 case 67:
                     constraint.motion.mPathRotate = typedArray.getFloat(index, constraint.motion.mPathRotate);
                     break;
-                case PROGRESS /* 68 */:
+                case PROGRESS:
                     constraint.propertySet.mProgress = typedArray.getFloat(index, constraint.propertySet.mProgress);
                     break;
-                case WIDTH_PERCENT /* 69 */:
+                case WIDTH_PERCENT:
                     constraint.layout.widthPercent = typedArray.getFloat(index, 1.0f);
                     break;
-                case HEIGHT_PERCENT /* 70 */:
+                case HEIGHT_PERCENT:
                     constraint.layout.heightPercent = typedArray.getFloat(index, 1.0f);
                     break;
                 case 71:
                     Log.e(TAG, "CURRENTLY UNSUPPORTED");
                     break;
-                case BARRIER_DIRECTION /* 72 */:
+                case BARRIER_DIRECTION:
                     constraint.layout.mBarrierDirection = typedArray.getInt(index, constraint.layout.mBarrierDirection);
                     break;
-                case BARRIER_MARGIN /* 73 */:
+                case BARRIER_MARGIN:
                     constraint.layout.mBarrierMargin = typedArray.getDimensionPixelSize(index, constraint.layout.mBarrierMargin);
                     break;
-                case CONSTRAINT_REFERENCED_IDS /* 74 */:
+                case CONSTRAINT_REFERENCED_IDS:
                     constraint.layout.mReferenceIdString = typedArray.getString(index);
                     break;
                 case 75:
                     constraint.layout.mBarrierAllowsGoneWidgets = typedArray.getBoolean(index, constraint.layout.mBarrierAllowsGoneWidgets);
                     break;
-                case PATH_MOTION_ARC /* 76 */:
+                case PATH_MOTION_ARC:
                     constraint.motion.mPathMotionArc = typedArray.getInt(index, constraint.motion.mPathMotionArc);
                     break;
-                case CONSTRAINT_TAG /* 77 */:
+                case CONSTRAINT_TAG:
                     constraint.layout.mConstraintTag = typedArray.getString(index);
                     break;
                 case 78:
                     constraint.propertySet.mVisibilityMode = typedArray.getInt(index, constraint.propertySet.mVisibilityMode);
                     break;
-                case MOTION_STAGGER /* 79 */:
+                case MOTION_STAGGER:
                     constraint.motion.mMotionStagger = typedArray.getFloat(index, constraint.motion.mMotionStagger);
                     break;
-                case CONSTRAINED_WIDTH /* 80 */:
+                case 80:
                     constraint.layout.constrainedWidth = typedArray.getBoolean(index, constraint.layout.constrainedWidth);
                     break;
-                case CONSTRAINED_HEIGHT /* 81 */:
+                case CONSTRAINED_HEIGHT:
                     constraint.layout.constrainedHeight = typedArray.getBoolean(index, constraint.layout.constrainedHeight);
                     break;
-                case ANIMATE_CIRCLE_ANGLE_TO /* 82 */:
+                case ANIMATE_CIRCLE_ANGLE_TO:
                     constraint.motion.mAnimateCircleAngleTo = typedArray.getInteger(index, constraint.motion.mAnimateCircleAngleTo);
                     break;
-                case TRANSFORM_PIVOT_TARGET /* 83 */:
+                case TRANSFORM_PIVOT_TARGET:
                     constraint.transform.transformPivotTarget = lookupID(typedArray, index, constraint.transform.transformPivotTarget);
                     break;
-                case QUANTIZE_MOTION_STEPS /* 84 */:
+                case QUANTIZE_MOTION_STEPS:
                     constraint.motion.mQuantizeMotionSteps = typedArray.getInteger(index, constraint.motion.mQuantizeMotionSteps);
                     break;
                 case 85:
                     constraint.motion.mQuantizeMotionPhase = typedArray.getFloat(index, constraint.motion.mQuantizeMotionPhase);
                     break;
-                case QUANTIZE_MOTION_INTERPOLATOR /* 86 */:
+                case QUANTIZE_MOTION_INTERPOLATOR:
                     TypedValue peekValue = typedArray.peekValue(index);
                     if (peekValue.type == 1) {
                         constraint.motion.mQuantizeInterpolatorID = typedArray.getResourceId(index, -1);
@@ -4270,34 +4142,34 @@ public class ConstraintSet {
                         constraint.motion.mQuantizeInterpolatorType = typedArray.getInteger(index, constraint.motion.mQuantizeInterpolatorID);
                         break;
                     }
-                case UNUSED /* 87 */:
+                case UNUSED:
                     Log.w(TAG, "unused attribute 0x" + Integer.toHexString(index) + "   " + sMapToConstant.get(index));
                     break;
-                case QUANTIZE_MOTION_INTERPOLATOR_TYPE /* 88 */:
+                case QUANTIZE_MOTION_INTERPOLATOR_TYPE:
                 case 89:
                 case 90:
                 default:
                     Log.w(TAG, "Unknown attribute 0x" + Integer.toHexString(index) + "   " + sMapToConstant.get(index));
                     break;
-                case BASELINE_TO_TOP /* 91 */:
+                case 91:
                     constraint.layout.baselineToTop = lookupID(typedArray, index, constraint.layout.baselineToTop);
                     break;
-                case BASELINE_TO_BOTTOM /* 92 */:
+                case 92:
                     constraint.layout.baselineToBottom = lookupID(typedArray, index, constraint.layout.baselineToBottom);
                     break;
-                case BASELINE_MARGIN /* 93 */:
+                case BASELINE_MARGIN:
                     constraint.layout.baselineMargin = typedArray.getDimensionPixelSize(index, constraint.layout.baselineMargin);
                     break;
-                case GONE_BASELINE_MARGIN /* 94 */:
+                case GONE_BASELINE_MARGIN:
                     constraint.layout.goneBaselineMargin = typedArray.getDimensionPixelSize(index, constraint.layout.goneBaselineMargin);
                     break;
-                case LAYOUT_CONSTRAINT_WIDTH /* 95 */:
+                case LAYOUT_CONSTRAINT_WIDTH:
                     parseDimensionConstraints(constraint.layout, typedArray, index, 0);
                     break;
                 case 96:
                     parseDimensionConstraints(constraint.layout, typedArray, index, 1);
                     break;
-                case LAYOUT_WRAP_BEHAVIOR /* 97 */:
+                case LAYOUT_WRAP_BEHAVIOR:
                     constraint.layout.mWrapBehavior = typedArray.getInt(index, constraint.layout.mWrapBehavior);
                     break;
             }
@@ -4426,7 +4298,6 @@ public class ConstraintSet {
         writer.write("\n---------------------------------------------\n");
     }
 
-    /* loaded from: classes2.dex */
     class WriteXmlEngine {
         private static final String SPACE = "\n       ";
         Context mContext;
@@ -4683,7 +4554,6 @@ public class ConstraintSet {
         }
     }
 
-    /* loaded from: classes2.dex */
     class WriteJsonEngine {
         private static final String SPACE = "       ";
         Context mContext;

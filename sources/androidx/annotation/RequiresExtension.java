@@ -11,7 +11,6 @@ import kotlin.annotation.AnnotationTarget;
 import kotlin.annotation.MustBeDocumented;
 import kotlin.annotation.Repeatable;
 import kotlin.jvm.internal.RepeatableContainer;
-/* compiled from: RequiresExtension.jvm.kt */
 @Target({ElementType.ANNOTATION_TYPE, ElementType.TYPE, ElementType.METHOD, ElementType.CONSTRUCTOR, ElementType.FIELD, ElementType.PACKAGE})
 @kotlin.annotation.Target(allowedTargets = {AnnotationTarget.ANNOTATION_CLASS, AnnotationTarget.CLASS, AnnotationTarget.FUNCTION, AnnotationTarget.PROPERTY_GETTER, AnnotationTarget.PROPERTY_SETTER, AnnotationTarget.CONSTRUCTOR, AnnotationTarget.FIELD, AnnotationTarget.FILE})
 @Retention(RetentionPolicy.CLASS)
@@ -21,17 +20,14 @@ import kotlin.jvm.internal.RepeatableContainer;
 @Repeatable
 @Documented
 @java.lang.annotation.Repeatable(Container.class)
-/* loaded from: classes.dex */
 public @interface RequiresExtension {
 
-    /* compiled from: RequiresExtension.jvm.kt */
     @Target({ElementType.TYPE, ElementType.FIELD, ElementType.METHOD, ElementType.CONSTRUCTOR, ElementType.ANNOTATION_TYPE})
     @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
     @kotlin.annotation.Target(allowedTargets = {AnnotationTarget.ANNOTATION_CLASS, AnnotationTarget.CLASS, AnnotationTarget.FUNCTION, AnnotationTarget.PROPERTY_GETTER, AnnotationTarget.PROPERTY_SETTER, AnnotationTarget.CONSTRUCTOR, AnnotationTarget.FIELD, AnnotationTarget.FILE})
     @Retention(RetentionPolicy.CLASS)
     @kotlin.annotation.Retention(AnnotationRetention.BINARY)
     @RepeatableContainer
-    /* loaded from: classes.dex */
     public @interface Container {
         RequiresExtension[] value();
     }

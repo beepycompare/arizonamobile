@@ -3,7 +3,6 @@ package androidx.media3.extractor.metadata.id3;
 import androidx.media3.common.MediaMetadata;
 import java.util.Arrays;
 import java.util.Objects;
-/* loaded from: classes3.dex */
 public final class ApicFrame extends Id3Frame {
     public static final String ID = "APIC";
     public final String description;
@@ -19,7 +18,7 @@ public final class ApicFrame extends Id3Frame {
         this.pictureData = bArr;
     }
 
-    @Override // androidx.media3.common.Metadata.Entry
+    @Override
     public void populateMediaMetadata(MediaMetadata.Builder builder) {
         builder.maybeSetArtworkData(this.pictureData, this.pictureType);
     }
@@ -45,7 +44,7 @@ public final class ApicFrame extends Id3Frame {
         return ((hashCode + (str2 != null ? str2.hashCode() : 0)) * 31) + Arrays.hashCode(this.pictureData);
     }
 
-    @Override // androidx.media3.extractor.metadata.id3.Id3Frame
+    @Override
     public String toString() {
         return this.id + ": mimeType=" + this.mimeType + ", description=" + this.description;
     }

@@ -7,7 +7,6 @@ import io.reactivex.internal.fuseable.QueueDisposable;
 import io.reactivex.internal.fuseable.SimpleQueue;
 import io.reactivex.internal.util.QueueDrainHelper;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class InnerQueuedObserver<T> extends AtomicReference<Disposable> implements Observer<T>, Disposable {
     private static final long serialVersionUID = -5417183359794346637L;
     volatile boolean done;
@@ -21,7 +20,7 @@ public final class InnerQueuedObserver<T> extends AtomicReference<Disposable> im
         this.prefetch = i;
     }
 
-    @Override // io.reactivex.Observer
+    @Override
     public void onSubscribe(Disposable disposable) {
         if (DisposableHelper.setOnce(this, disposable)) {
             if (disposable instanceof QueueDisposable) {
@@ -43,7 +42,7 @@ public final class InnerQueuedObserver<T> extends AtomicReference<Disposable> im
         }
     }
 
-    @Override // io.reactivex.Observer
+    @Override
     public void onNext(T t) {
         int i = this.fusionMode;
         InnerQueuedObserverSupport<T> innerQueuedObserverSupport = this.parent;
@@ -54,22 +53,22 @@ public final class InnerQueuedObserver<T> extends AtomicReference<Disposable> im
         }
     }
 
-    @Override // io.reactivex.Observer
+    @Override
     public void onError(Throwable th) {
         this.parent.innerError(this, th);
     }
 
-    @Override // io.reactivex.Observer
+    @Override
     public void onComplete() {
         this.parent.innerComplete(this);
     }
 
-    @Override // io.reactivex.disposables.Disposable
+    @Override
     public void dispose() {
         DisposableHelper.dispose(this);
     }
 
-    @Override // io.reactivex.disposables.Disposable
+    @Override
     public boolean isDisposed() {
         return DisposableHelper.isDisposed(get());
     }

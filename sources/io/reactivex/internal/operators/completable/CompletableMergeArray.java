@@ -8,7 +8,6 @@ import io.reactivex.disposables.Disposable;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
-/* loaded from: classes5.dex */
 public final class CompletableMergeArray extends Completable {
     final CompletableSource[] sources;
 
@@ -16,7 +15,7 @@ public final class CompletableMergeArray extends Completable {
         this.sources = completableSourceArr;
     }
 
-    @Override // io.reactivex.Completable
+    @Override
     public void subscribeActual(CompletableObserver completableObserver) {
         CompletableSource[] completableSourceArr;
         CompositeDisposable compositeDisposable = new CompositeDisposable();
@@ -36,7 +35,6 @@ public final class CompletableMergeArray extends Completable {
         innerCompletableObserver.onComplete();
     }
 
-    /* loaded from: classes5.dex */
     static final class InnerCompletableObserver extends AtomicInteger implements CompletableObserver {
         private static final long serialVersionUID = -8360547806504310570L;
         final CompletableObserver downstream;
@@ -50,12 +48,12 @@ public final class CompletableMergeArray extends Completable {
             lazySet(i);
         }
 
-        @Override // io.reactivex.CompletableObserver
+        @Override
         public void onSubscribe(Disposable disposable) {
             this.set.add(disposable);
         }
 
-        @Override // io.reactivex.CompletableObserver
+        @Override
         public void onError(Throwable th) {
             this.set.dispose();
             if (this.once.compareAndSet(false, true)) {
@@ -65,7 +63,7 @@ public final class CompletableMergeArray extends Completable {
             }
         }
 
-        @Override // io.reactivex.CompletableObserver, io.reactivex.MaybeObserver
+        @Override
         public void onComplete() {
             if (decrementAndGet() == 0 && this.once.compareAndSet(false, true)) {
                 this.downstream.onComplete();

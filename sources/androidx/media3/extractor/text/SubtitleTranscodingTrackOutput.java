@@ -4,8 +4,6 @@ import androidx.media3.common.C;
 import androidx.media3.common.DataReader;
 import androidx.media3.common.Format;
 import androidx.media3.common.MimeTypes;
-import androidx.media3.common.util.Consumer;
-import androidx.media3.common.util.Log;
 import androidx.media3.common.util.ParsableByteArray;
 import androidx.media3.common.util.Util;
 import androidx.media3.extractor.TrackOutput;
@@ -13,9 +11,7 @@ import androidx.media3.extractor.text.SubtitleParser;
 import com.google.common.base.Preconditions;
 import java.io.EOFException;
 import java.io.IOException;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes3.dex */
-public final class SubtitleTranscodingTrackOutput implements TrackOutput {
+final class SubtitleTranscodingTrackOutput implements TrackOutput {
     private static final String TAG = "SubtitleTranscodingTO";
     private Format currentFormat;
     private SubtitleParser currentSubtitleParser;
@@ -44,7 +40,7 @@ public final class SubtitleTranscodingTrackOutput implements TrackOutput {
         this.shouldSuppressParsingErrors = z;
     }
 
-    @Override // androidx.media3.extractor.TrackOutput
+    @Override
     public void format(Format format) {
         Preconditions.checkNotNull(format.sampleMimeType);
         Preconditions.checkArgument(MimeTypes.getTrackType(format.sampleMimeType) == 3);
@@ -61,7 +57,7 @@ public final class SubtitleTranscodingTrackOutput implements TrackOutput {
         }
     }
 
-    @Override // androidx.media3.extractor.TrackOutput
+    @Override
     public int sampleData(DataReader dataReader, int i, boolean z, int i2) throws IOException {
         if (this.currentSubtitleParser == null) {
             return this.delegate.sampleData(dataReader, i, z, i2);
@@ -78,7 +74,7 @@ public final class SubtitleTranscodingTrackOutput implements TrackOutput {
         }
     }
 
-    @Override // androidx.media3.extractor.TrackOutput
+    @Override
     public void sampleData(ParsableByteArray parsableByteArray, int i, int i2) {
         if (this.currentSubtitleParser == null) {
             this.delegate.sampleData(parsableByteArray, i, i2);
@@ -89,57 +85,70 @@ public final class SubtitleTranscodingTrackOutput implements TrackOutput {
         this.sampleDataEnd += i;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:24:0x0045  */
-    /* JADX WARN: Removed duplicated region for block: B:31:? A[RETURN, SYNTHETIC] */
-    @Override // androidx.media3.extractor.TrackOutput
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public void sampleMetadata(final long j, final int i, int i2, int i3, TrackOutput.CryptoData cryptoData) {
-        int i4;
-        int i5;
-        if (this.currentSubtitleParser == null) {
-            this.delegate.sampleMetadata(j, i, i2, i3, cryptoData);
-            return;
-        }
-        Preconditions.checkArgument(cryptoData == null, "DRM on subtitles is not supported");
-        int i6 = (this.sampleDataEnd - i3) - i2;
-        try {
-            i4 = i6;
-            try {
-                this.currentSubtitleParser.parse(this.sampleData, i4, i2, SubtitleParser.OutputOptions.allCues(), new Consumer() { // from class: androidx.media3.extractor.text.SubtitleTranscodingTrackOutput$$ExternalSyntheticLambda0
-                    @Override // androidx.media3.common.util.Consumer
-                    public final void accept(Object obj) {
-                        SubtitleTranscodingTrackOutput.this.m9020xa18018cd(j, i, (CuesWithTiming) obj);
-                    }
-                });
-            } catch (RuntimeException e) {
-                e = e;
-                RuntimeException runtimeException = e;
-                if (this.shouldSuppressParsingErrors) {
-                    Log.w(TAG, "Parsing subtitles failed, ignoring sample.", runtimeException);
-                    i5 = i4 + i2;
-                    this.sampleDataStart = i5;
-                    if (i5 != this.sampleDataEnd) {
-                    }
-                } else {
-                    throw runtimeException;
-                }
-            }
-        } catch (RuntimeException e2) {
-            e = e2;
-            i4 = i6;
-        }
-        i5 = i4 + i2;
-        this.sampleDataStart = i5;
-        if (i5 != this.sampleDataEnd) {
-            this.sampleDataStart = 0;
-            this.sampleDataEnd = 0;
-        }
+    public void sampleMetadata(final long r5, final int r7, int r8, int r9, androidx.media3.extractor.TrackOutput.CryptoData r10) {
+        /*
+            r4 = this;
+            androidx.media3.extractor.text.SubtitleParser r0 = r4.currentSubtitleParser
+            if (r0 != 0) goto La
+            androidx.media3.extractor.TrackOutput r4 = r4.delegate
+            r4.sampleMetadata(r5, r7, r8, r9, r10)
+            return
+        La:
+            r1 = 0
+            if (r10 != 0) goto Lf
+            r10 = 1
+            goto L10
+        Lf:
+            r10 = r1
+        L10:
+            java.lang.String r0 = "DRM on subtitles is not supported"
+            com.google.common.base.Preconditions.checkArgument(r10, r0)
+            int r10 = r4.sampleDataEnd
+            int r10 = r10 - r9
+            int r10 = r10 - r8
+            r2 = r5
+            androidx.media3.extractor.text.SubtitleParser r5 = r4.currentSubtitleParser     // Catch: java.lang.RuntimeException -> L2f
+            byte[] r6 = r4.sampleData     // Catch: java.lang.RuntimeException -> L2f
+            androidx.media3.extractor.text.SubtitleParser$OutputOptions r9 = androidx.media3.extractor.text.SubtitleParser.OutputOptions.allCues()     // Catch: java.lang.RuntimeException -> L2f
+            r0 = r7
+            r7 = r10
+            androidx.media3.extractor.text.SubtitleTranscodingTrackOutput$$ExternalSyntheticLambda0 r10 = new androidx.media3.extractor.text.SubtitleTranscodingTrackOutput$$ExternalSyntheticLambda0     // Catch: java.lang.RuntimeException -> L2d
+            r10.<init>()     // Catch: java.lang.RuntimeException -> L2d
+            r5.parse(r6, r7, r8, r9, r10)     // Catch: java.lang.RuntimeException -> L2d
+            goto L3d
+        L2d:
+            r0 = move-exception
+            goto L31
+        L2f:
+            r0 = move-exception
+            r7 = r10
+        L31:
+            r5 = r0
+            boolean r6 = r4.shouldSuppressParsingErrors
+            if (r6 == 0) goto L4a
+            java.lang.String r6 = "SubtitleTranscodingTO"
+            java.lang.String r9 = "Parsing subtitles failed, ignoring sample."
+            androidx.media3.common.util.Log.w(r6, r9, r5)
+        L3d:
+            int r10 = r7 + r8
+            r4.sampleDataStart = r10
+            int r5 = r4.sampleDataEnd
+            if (r10 != r5) goto L49
+            r4.sampleDataStart = r1
+            r4.sampleDataEnd = r1
+        L49:
+            return
+        L4a:
+            throw r5
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.extractor.text.SubtitleTranscodingTrackOutput.sampleMetadata(long, int, int, int, androidx.media3.extractor.TrackOutput$CryptoData):void");
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: outputSample */
     public void m9020xa18018cd(CuesWithTiming cuesWithTiming, long j, int i) {
         Preconditions.checkNotNull(this.currentFormat);
         byte[] encode = this.cueEncoder.encode(cuesWithTiming.cues, cuesWithTiming.durationUs);

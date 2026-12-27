@@ -2,8 +2,6 @@ package com.google.android.play.core.install;
 
 import android.content.Intent;
 import com.google.android.play.core.appupdate.internal.zzm;
-/* compiled from: com.google.android.play:app-update@@2.1.0 */
-/* loaded from: classes4.dex */
 public abstract class InstallState {
     public static InstallState zza(int i, long j, long j2, int i2, String str) {
         return new zza(i, j, j2, i2, str);

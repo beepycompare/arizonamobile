@@ -10,7 +10,6 @@ import androidx.cardview.widget.CardView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.starter_pack.R;
-/* loaded from: classes6.dex */
 public final class StarterpackItemBinding implements ViewBinding {
     public final CardView bg;
     public final ImageView imagePrise;
@@ -26,7 +25,7 @@ public final class StarterpackItemBinding implements ViewBinding {
         this.tvTitle = textView;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

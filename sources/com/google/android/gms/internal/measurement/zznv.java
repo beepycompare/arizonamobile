@@ -1,13 +1,9 @@
 package com.google.android.gms.internal.measurement;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
-public final class zznv extends zzqo {
+final class zznv extends zzqo {
     private final zznd zza;
     private final zzqr zzb;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zznv(zznd zzndVar, zzqr zzqrVar) {
+    zznv(zznd zzndVar, zzqr zzqrVar) {
         this.zza = zzndVar;
         this.zzb = zzqrVar;
     }
@@ -41,15 +37,13 @@ public final class zznv extends zzqo {
         return sb.toString();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.gms.internal.measurement.zzqo
-    public final zznd zza() {
+    @Override
+    final zznd zza() {
         return this.zza;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.gms.internal.measurement.zzqo
-    public final zzqr zzb() {
+    @Override
+    final zzqr zzb() {
         return this.zzb;
     }
 

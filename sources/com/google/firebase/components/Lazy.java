@@ -1,7 +1,6 @@
 package com.google.firebase.components;
 
 import com.google.firebase.inject.Provider;
-/* loaded from: classes4.dex */
 public class Lazy<T> implements Provider<T> {
     private static final Object UNINITIALIZED = new Object();
     private volatile Object instance;
@@ -17,7 +16,7 @@ public class Lazy<T> implements Provider<T> {
         this.provider = provider;
     }
 
-    @Override // com.google.firebase.inject.Provider
+    @Override
     public T get() {
         T t;
         T t2 = (T) this.instance;

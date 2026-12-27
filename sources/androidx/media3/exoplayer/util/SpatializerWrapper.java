@@ -18,7 +18,6 @@ import com.google.common.collect.ImmutableList;
 import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.Executor;
-/* loaded from: classes3.dex */
 public class SpatializerWrapper {
     private final Handler handler;
     private final Spatializer.OnSpatializerStateChangedListener listener;
@@ -44,21 +43,21 @@ public class SpatializerWrapper {
         }
         final Handler handler = new Handler((Looper) Preconditions.checkNotNull(Looper.myLooper()));
         this.handler = handler;
-        Spatializer.OnSpatializerStateChangedListener onSpatializerStateChangedListener = new Spatializer.OnSpatializerStateChangedListener() { // from class: androidx.media3.exoplayer.util.SpatializerWrapper.1
-            @Override // android.media.Spatializer.OnSpatializerStateChangedListener
+        Spatializer.OnSpatializerStateChangedListener onSpatializerStateChangedListener = new Spatializer.OnSpatializerStateChangedListener() {
+            @Override
             public void onSpatializerEnabledChanged(Spatializer spatializer2, boolean z) {
                 runnable.run();
             }
 
-            @Override // android.media.Spatializer.OnSpatializerStateChangedListener
+            @Override
             public void onSpatializerAvailableChanged(Spatializer spatializer2, boolean z) {
                 runnable.run();
             }
         };
         this.listener = onSpatializerStateChangedListener;
         Objects.requireNonNull(handler);
-        spatializer.addOnSpatializerStateChangedListener(new Executor() { // from class: androidx.media3.exoplayer.util.SpatializerWrapper$$ExternalSyntheticLambda0
-            @Override // java.util.concurrent.Executor
+        spatializer.addOnSpatializerStateChangedListener(new Executor() {
+            @Override
             public final void execute(Runnable runnable2) {
                 handler.post(runnable2);
             }

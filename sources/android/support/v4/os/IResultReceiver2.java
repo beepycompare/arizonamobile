@@ -7,24 +7,22 @@ import android.os.IInterface;
 import android.os.Parcel;
 import android.os.RemoteException;
 import kotlin.text.Typography;
-/* loaded from: classes.dex */
 public interface IResultReceiver2 extends IInterface {
     public static final String DESCRIPTOR = "android$support$v4$os$IResultReceiver2".replace((char) Typography.dollar, '.');
     public static final int VERSION = 1;
 
-    /* loaded from: classes.dex */
     public static class Default implements IResultReceiver2 {
-        @Override // android.os.IInterface
+        @Override
         public IBinder asBinder() {
             return null;
         }
 
-        @Override // android.support.v4.os.IResultReceiver2
+        @Override
         public int getInterfaceVersion() {
             return 0;
         }
 
-        @Override // android.support.v4.os.IResultReceiver2
+        @Override
         public void send(int i, Bundle bundle) throws RemoteException {
         }
     }
@@ -33,12 +31,11 @@ public interface IResultReceiver2 extends IInterface {
 
     void send(int i, Bundle bundle) throws RemoteException;
 
-    /* loaded from: classes.dex */
     public static abstract class Stub extends Binder implements IResultReceiver2 {
         static final int TRANSACTION_getInterfaceVersion = 16777215;
         static final int TRANSACTION_send = 1;
 
-        @Override // android.os.IInterface
+        @Override
         public IBinder asBinder() {
             return this;
         }
@@ -58,7 +55,7 @@ public interface IResultReceiver2 extends IInterface {
             return new Proxy(iBinder);
         }
 
-        @Override // android.os.Binder
+        @Override
         public boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) throws RemoteException {
             String str = DESCRIPTOR;
             if (i >= 1 && i <= 16777215) {
@@ -79,7 +76,6 @@ public interface IResultReceiver2 extends IInterface {
             }
         }
 
-        /* loaded from: classes.dex */
         private static class Proxy implements IResultReceiver2 {
             private int mCachedVersion = -1;
             private IBinder mRemote;
@@ -88,7 +84,7 @@ public interface IResultReceiver2 extends IInterface {
                 this.mRemote = iBinder;
             }
 
-            @Override // android.os.IInterface
+            @Override
             public IBinder asBinder() {
                 return this.mRemote;
             }
@@ -97,7 +93,7 @@ public interface IResultReceiver2 extends IInterface {
                 return DESCRIPTOR;
             }
 
-            @Override // android.support.v4.os.IResultReceiver2
+            @Override
             public void send(int i, Bundle bundle) throws RemoteException {
                 Parcel obtain = Parcel.obtain();
                 try {
@@ -113,7 +109,7 @@ public interface IResultReceiver2 extends IInterface {
                 }
             }
 
-            @Override // android.support.v4.os.IResultReceiver2
+            @Override
             public int getInterfaceVersion() throws RemoteException {
                 if (this.mCachedVersion == -1) {
                     Parcel obtain = Parcel.obtain();

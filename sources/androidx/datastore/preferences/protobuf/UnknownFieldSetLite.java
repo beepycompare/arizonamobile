@@ -3,7 +3,6 @@ package androidx.datastore.preferences.protobuf;
 import androidx.datastore.preferences.protobuf.Writer;
 import java.io.IOException;
 import java.util.Arrays;
-/* loaded from: classes2.dex */
 public final class UnknownFieldSetLite {
     private static final UnknownFieldSetLite DEFAULT_INSTANCE = new UnknownFieldSetLite(0, new int[0], new Object[0], false);
     private static final int MIN_CAPACITY = 8;
@@ -17,13 +16,11 @@ public final class UnknownFieldSetLite {
         return DEFAULT_INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static UnknownFieldSetLite newInstance() {
+    static UnknownFieldSetLite newInstance() {
         return new UnknownFieldSetLite();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static UnknownFieldSetLite mutableCopyOf(UnknownFieldSetLite first, UnknownFieldSetLite second) {
+    static UnknownFieldSetLite mutableCopyOf(UnknownFieldSetLite first, UnknownFieldSetLite second) {
         int i = first.count + second.count;
         int[] copyOf = Arrays.copyOf(first.tags, i);
         System.arraycopy(second.tags, 0, copyOf, first.count, second.count);
@@ -85,8 +82,7 @@ public final class UnknownFieldSetLite {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void writeAsMessageSetTo(Writer writer) throws IOException {
+    void writeAsMessageSetTo(Writer writer) throws IOException {
         if (writer.fieldOrder() == Writer.FieldOrder.DESCENDING) {
             for (int i = this.count - 1; i >= 0; i--) {
                 writer.writeMessageSetItem(WireFormat.getTagFieldNumber(this.tags[i]), this.objects[i]);
@@ -233,15 +229,13 @@ public final class UnknownFieldSetLite {
         return ((((527 + i) * 31) + hashCode(this.tags, i)) * 31) + hashCode(this.objects, this.count);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void printWithIndent(StringBuilder buffer, int indent) {
+    final void printWithIndent(StringBuilder buffer, int indent) {
         for (int i = 0; i < this.count; i++) {
             MessageLiteToString.printField(buffer, indent, String.valueOf(WireFormat.getTagFieldNumber(this.tags[i])), this.objects[i]);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void storeField(int tag, Object value) {
+    void storeField(int tag, Object value) {
         checkMutable();
         ensureCapacity(this.count + 1);
         int[] iArr = this.tags;
@@ -267,8 +261,7 @@ public final class UnknownFieldSetLite {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean mergeFieldFrom(final int tag, final CodedInputStream input) throws IOException {
+    boolean mergeFieldFrom(final int tag, final CodedInputStream input) throws IOException {
         checkMutable();
         int tagFieldNumber = WireFormat.getTagFieldNumber(tag);
         int tagWireType = WireFormat.getTagWireType(tag);
@@ -298,8 +291,7 @@ public final class UnknownFieldSetLite {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public UnknownFieldSetLite mergeVarintField(int fieldNumber, int value) {
+    UnknownFieldSetLite mergeVarintField(int fieldNumber, int value) {
         checkMutable();
         if (fieldNumber == 0) {
             throw new IllegalArgumentException("Zero is not a valid field number.");
@@ -308,8 +300,7 @@ public final class UnknownFieldSetLite {
         return this;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public UnknownFieldSetLite mergeLengthDelimitedField(final int fieldNumber, final ByteString value) {
+    UnknownFieldSetLite mergeLengthDelimitedField(final int fieldNumber, final ByteString value) {
         checkMutable();
         if (fieldNumber == 0) {
             throw new IllegalArgumentException("Zero is not a valid field number.");
@@ -329,8 +320,7 @@ public final class UnknownFieldSetLite {
         return this;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public UnknownFieldSetLite mergeFrom(UnknownFieldSetLite other) {
+    UnknownFieldSetLite mergeFrom(UnknownFieldSetLite other) {
         if (other.equals(getDefaultInstance())) {
             return this;
         }

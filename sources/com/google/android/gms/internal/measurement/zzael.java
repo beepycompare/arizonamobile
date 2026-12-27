@@ -1,13 +1,11 @@
 package com.google.android.gms.internal.measurement;
-/* compiled from: com.google.android.gms:play-services-measurement-base@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzael extends zzaem {
-    @Override // com.google.android.gms.internal.measurement.zzaem
+    @Override
     public final boolean equals(Object obj) {
         throw null;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzaem
+    @Override
     public final int hashCode() {
         throw null;
     }

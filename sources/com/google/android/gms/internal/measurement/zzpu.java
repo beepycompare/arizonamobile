@@ -2,16 +2,13 @@ package com.google.android.gms.internal.measurement;
 
 import com.google.common.base.Function;
 import com.google.common.util.concurrent.ListenableFuture;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzpu {
-    public static final /* synthetic */ int zza = 0;
+    public static final int zza = 0;
     private static final zzvb zzb = new zzvb(zznu.zzb());
     private static final Object zzc = new Object();
     private static volatile zztt zzd = null;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static ListenableFuture zza(zzlk zzlkVar, final String str, String str2) {
+    static ListenableFuture zza(zzlk zzlkVar, final String str, String str2) {
         zztq zzh = zztr.zzh();
         zzrz zza2 = zzsa.zza(zzlkVar.zzc());
         zza2.zzb("phenotype");
@@ -35,11 +32,11 @@ public final class zzpu {
                 }
             }
         }
-        return zzttVar.zza(zzg).zzb(new Function(str, "") { // from class: com.google.android.gms.internal.measurement.zzpt
-            private final /* synthetic */ String zza;
+        return zzttVar.zza(zzg).zzb(new Function(str, "") {
+            private final String zza;
 
-            @Override // com.google.common.base.Function
-            public final /* synthetic */ Object apply(Object obj) {
+            @Override
+            public final Object apply(Object obj) {
                 zznu zznuVar = (zznu) obj;
                 int i = zzpu.zza;
                 String str3 = this.zza;

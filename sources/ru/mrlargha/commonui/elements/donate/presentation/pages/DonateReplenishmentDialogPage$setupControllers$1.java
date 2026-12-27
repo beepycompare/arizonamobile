@@ -20,35 +20,30 @@ import kotlinx.coroutines.flow.MutableStateFlow;
 import ru.mrlargha.commonui.elements.donate.presentation.models.DonateBoostModelUi;
 import ru.mrlargha.commonui.elements.donate.presentation.models.DonateRateType;
 import ru.mrlargha.commonui.elements.donate.utils.DonateUtilsKt;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: DonateReplenishmentDialogPage.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
 @DebugMetadata(c = "ru.mrlargha.commonui.elements.donate.presentation.pages.DonateReplenishmentDialogPage$setupControllers$1", f = "DonateReplenishmentDialogPage.kt", i = {}, l = {335}, m = "invokeSuspend", n = {}, nl = {-1}, s = {}, v = 2)
-/* loaded from: classes6.dex */
-public final class DonateReplenishmentDialogPage$setupControllers$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-    final /* synthetic */ DonateBoostModelUi $model;
+final class DonateReplenishmentDialogPage$setupControllers$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+    final DonateBoostModelUi $model;
     int label;
-    final /* synthetic */ DonateReplenishmentDialogPage this$0;
+    final DonateReplenishmentDialogPage this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public DonateReplenishmentDialogPage$setupControllers$1(DonateReplenishmentDialogPage donateReplenishmentDialogPage, DonateBoostModelUi donateBoostModelUi, Continuation<? super DonateReplenishmentDialogPage$setupControllers$1> continuation) {
+    DonateReplenishmentDialogPage$setupControllers$1(DonateReplenishmentDialogPage donateReplenishmentDialogPage, DonateBoostModelUi donateBoostModelUi, Continuation<? super DonateReplenishmentDialogPage$setupControllers$1> continuation) {
         super(2, continuation);
         this.this$0 = donateReplenishmentDialogPage;
         this.$model = donateBoostModelUi;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         return new DonateReplenishmentDialogPage$setupControllers$1(this.this$0, this.$model, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
         return ((DonateReplenishmentDialogPage$setupControllers$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         MutableStateFlow mutableStateFlow;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
@@ -59,26 +54,19 @@ public final class DonateReplenishmentDialogPage$setupControllers$1 extends Susp
             final DonateBoostModelUi donateBoostModelUi = this.$model;
             final DonateReplenishmentDialogPage donateReplenishmentDialogPage = this.this$0;
             this.label = 1;
-            if (mutableStateFlow.collect(new FlowCollector() { // from class: ru.mrlargha.commonui.elements.donate.presentation.pages.DonateReplenishmentDialogPage$setupControllers$1.1
+            if (mutableStateFlow.collect(new FlowCollector() {
 
-                /* JADX INFO: Access modifiers changed from: package-private */
-                /* compiled from: DonateReplenishmentDialogPage.kt */
                 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
                 @DebugMetadata(c = "ru.mrlargha.commonui.elements.donate.presentation.pages.DonateReplenishmentDialogPage$setupControllers$1$1$1", f = "DonateReplenishmentDialogPage.kt", i = {}, l = {}, m = "invokeSuspend", n = {}, nl = {}, s = {}, v = 2)
-                /* renamed from: ru.mrlargha.commonui.elements.donate.presentation.pages.DonateReplenishmentDialogPage$setupControllers$1$1$1  reason: invalid class name and collision with other inner class name */
-                /* loaded from: classes6.dex */
-                public static final class C00791 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-                    final /* synthetic */ Pair<Long, Integer> $it;
-                    final /* synthetic */ DonateBoostModelUi $model;
+                static final class C00791 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+                    final Pair<Long, Integer> $it;
+                    final DonateBoostModelUi $model;
                     int label;
-                    final /* synthetic */ DonateReplenishmentDialogPage this$0;
+                    final DonateReplenishmentDialogPage this$0;
 
-                    /* compiled from: DonateReplenishmentDialogPage.kt */
                     @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-                    /* renamed from: ru.mrlargha.commonui.elements.donate.presentation.pages.DonateReplenishmentDialogPage$setupControllers$1$1$1$WhenMappings */
-                    /* loaded from: classes6.dex */
-                    public static final /* synthetic */ class WhenMappings {
-                        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+                    public static final class WhenMappings {
+                        public static final int[] $EnumSwitchMapping$0;
 
                         static {
                             int[] iArr = new int[DonateRateType.values().length];
@@ -102,7 +90,6 @@ public final class DonateReplenishmentDialogPage$setupControllers$1 extends Susp
                         }
                     }
 
-                    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
                     C00791(Pair<Long, Integer> pair, DonateBoostModelUi donateBoostModelUi, DonateReplenishmentDialogPage donateReplenishmentDialogPage, Continuation<? super C00791> continuation) {
                         super(2, continuation);
                         this.$it = pair;
@@ -110,17 +97,17 @@ public final class DonateReplenishmentDialogPage$setupControllers$1 extends Susp
                         this.this$0 = donateReplenishmentDialogPage;
                     }
 
-                    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+                    @Override
                     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
                         return new C00791(this.$it, this.$model, this.this$0, continuation);
                     }
 
-                    @Override // kotlin.jvm.functions.Function2
+                    @Override
                     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
                         return ((C00791) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
                     }
 
-                    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+                    @Override
                     public final Object invokeSuspend(Object obj) {
                         DonateRateType donateRateType;
                         DonateRateType donateRateType2;
@@ -153,8 +140,8 @@ public final class DonateReplenishmentDialogPage$setupControllers$1 extends Susp
                     }
                 }
 
-                @Override // kotlinx.coroutines.flow.FlowCollector
-                public /* bridge */ /* synthetic */ Object emit(Object obj2, Continuation continuation) {
+                @Override
+                public Object emit(Object obj2, Continuation continuation) {
                     return emit((Pair) obj2, (Continuation<? super Unit>) continuation);
                 }
 

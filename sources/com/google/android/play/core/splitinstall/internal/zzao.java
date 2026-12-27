@@ -1,10 +1,7 @@
 package com.google.android.play.core.splitinstall.internal;
 
 import android.os.Build;
-/* compiled from: com.google.android.play:feature-delivery@@2.1.0 */
-/* loaded from: classes4.dex */
 public final class zzao {
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
     public static zzan zza() {
         switch (Build.VERSION.SDK_INT) {
             case 24:

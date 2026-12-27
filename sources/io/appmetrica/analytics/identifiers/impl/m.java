@@ -2,14 +2,11 @@ package io.appmetrica.analytics.identifiers.impl;
 
 import android.os.IBinder;
 import android.os.Parcel;
-/* loaded from: classes5.dex */
 public final class m implements o {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final IBinder f412a;
+    public final IBinder f411a;
 
     public m(IBinder iBinder) {
-        this.f412a = iBinder;
+        this.f411a = iBinder;
     }
 
     public final String a() {
@@ -17,7 +14,7 @@ public final class m implements o {
         Parcel obtain2 = Parcel.obtain();
         try {
             obtain.writeInterfaceToken("com.uodis.opendevice.aidl.OpenDeviceIdentifierService");
-            this.f412a.transact(1, obtain, obtain2, 0);
+            this.f411a.transact(1, obtain, obtain2, 0);
             obtain2.readException();
             return obtain2.readString();
         } finally {
@@ -26,9 +23,9 @@ public final class m implements o {
         }
     }
 
-    @Override // android.os.IInterface
+    @Override
     public final IBinder asBinder() {
-        return this.f412a;
+        return this.f411a;
     }
 
     public final boolean b() {
@@ -36,7 +33,7 @@ public final class m implements o {
         Parcel obtain2 = Parcel.obtain();
         try {
             obtain.writeInterfaceToken("com.uodis.opendevice.aidl.OpenDeviceIdentifierService");
-            this.f412a.transact(2, obtain, obtain2, 0);
+            this.f411a.transact(2, obtain, obtain2, 0);
             obtain2.readException();
             return obtain2.readInt() != 0;
         } finally {

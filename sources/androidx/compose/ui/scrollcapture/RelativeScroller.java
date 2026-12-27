@@ -2,24 +2,18 @@ package androidx.compose.ui.scrollcapture;
 
 import androidx.constraintlayout.core.motion.utils.TypedValues;
 import kotlin.Metadata;
-import kotlin.ResultKt;
 import kotlin.Unit;
 import kotlin.coroutines.Continuation;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
-import kotlin.coroutines.jvm.internal.Boxing;
 import kotlin.jvm.functions.Function2;
 import kotlin.math.MathKt;
 import kotlin.ranges.RangesKt;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: ComposeScrollCaptureCallback.android.kt */
 @Metadata(d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0007\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0010\u0002\n\u0002\b\n\b\u0002\u0018\u00002\u00020\u0001B3\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\"\u0010\u0004\u001a\u001e\b\u0001\u0012\u0004\u0012\u00020\u0006\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00060\u0007\u0012\u0006\u0012\u0004\u0018\u00010\u00010\u0005¢\u0006\u0004\b\b\u0010\tJ\u0006\u0010\u000f\u001a\u00020\u0010J\u001e\u0010\u0011\u001a\u00020\u00102\u0006\u0010\u0012\u001a\u00020\u00032\u0006\u0010\u0013\u001a\u00020\u0003H\u0086@¢\u0006\u0002\u0010\u0014J\u000e\u0010\u0015\u001a\u00020\u00032\u0006\u0010\u0016\u001a\u00020\u0003J\u0016\u0010\u0017\u001a\u00020\u00102\u0006\u0010\u0016\u001a\u00020\u0006H\u0086@¢\u0006\u0002\u0010\u0018J\u0016\u0010\u0004\u001a\u00020\u00102\u0006\u0010\u0019\u001a\u00020\u0006H\u0082@¢\u0006\u0002\u0010\u0018R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R,\u0010\u0004\u001a\u001e\b\u0001\u0012\u0004\u0012\u00020\u0006\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00060\u0007\u0012\u0006\u0012\u0004\u0018\u00010\u00010\u0005X\u0082\u0004¢\u0006\u0004\n\u0002\u0010\nR\u001e\u0010\f\u001a\u00020\u00062\u0006\u0010\u000b\u001a\u00020\u0006@BX\u0086\u000e¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000e¨\u0006\u001a"}, d2 = {"Landroidx/compose/ui/scrollcapture/RelativeScroller;", "", "viewportSize", "", "scrollBy", "Lkotlin/Function2;", "", "Lkotlin/coroutines/Continuation;", "<init>", "(ILkotlin/jvm/functions/Function2;)V", "Lkotlin/jvm/functions/Function2;", "value", "scrollAmount", "getScrollAmount", "()F", "reset", "", "scrollRangeToCenter", "min", "max", "(IILkotlin/coroutines/Continuation;)Ljava/lang/Object;", "mapOffsetToViewport", TypedValues.CycleType.S_WAVE_OFFSET, "scrollTo", "(FLkotlin/coroutines/Continuation;)Ljava/lang/Object;", "delta", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
-public final class RelativeScroller {
+final class RelativeScroller {
     private float scrollAmount;
     private final Function2<Float, Continuation<? super Float>, Object> scrollBy;
     private final int viewportSize;
 
-    /* JADX WARN: Multi-variable type inference failed */
     public RelativeScroller(int i, Function2<? super Float, ? super Continuation<? super Float>, ? extends Object> function2) {
         this.viewportSize = i;
         this.scrollBy = function2;
@@ -59,47 +53,59 @@ public final class RelativeScroller {
         return scrollBy == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? scrollBy : Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0024  */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0032  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final Object scrollBy(float f, Continuation<? super Unit> continuation) {
-        RelativeScroller$scrollBy$1 relativeScroller$scrollBy$1;
-        int i;
-        if (continuation instanceof RelativeScroller$scrollBy$1) {
-            relativeScroller$scrollBy$1 = (RelativeScroller$scrollBy$1) continuation;
-            if ((relativeScroller$scrollBy$1.label & Integer.MIN_VALUE) != 0) {
-                relativeScroller$scrollBy$1.label -= Integer.MIN_VALUE;
-                Object obj = relativeScroller$scrollBy$1.result;
-                Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                i = relativeScroller$scrollBy$1.label;
-                if (i != 0) {
-                    ResultKt.throwOnFailure(obj);
-                    Function2<Float, Continuation<? super Float>, Object> function2 = this.scrollBy;
-                    Float boxFloat = Boxing.boxFloat(f);
-                    relativeScroller$scrollBy$1.label = 1;
-                    obj = function2.invoke(boxFloat, relativeScroller$scrollBy$1);
-                    if (obj == coroutine_suspended) {
-                        return coroutine_suspended;
-                    }
-                } else if (i != 1) {
-                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                } else {
-                    ResultKt.throwOnFailure(obj);
-                }
-                this.scrollAmount += ((Number) obj).floatValue();
-                return Unit.INSTANCE;
-            }
-        }
-        relativeScroller$scrollBy$1 = new RelativeScroller$scrollBy$1(this, continuation);
-        Object obj2 = relativeScroller$scrollBy$1.result;
-        Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i = relativeScroller$scrollBy$1.label;
-        if (i != 0) {
-        }
-        this.scrollAmount += ((Number) obj2).floatValue();
-        return Unit.INSTANCE;
+    public final java.lang.Object scrollBy(float r5, kotlin.coroutines.Continuation<? super kotlin.Unit> r6) {
+        /*
+            r4 = this;
+            boolean r0 = r6 instanceof androidx.compose.ui.scrollcapture.RelativeScroller$scrollBy$1
+            if (r0 == 0) goto L14
+            r0 = r6
+            androidx.compose.ui.scrollcapture.RelativeScroller$scrollBy$1 r0 = (androidx.compose.ui.scrollcapture.RelativeScroller$scrollBy$1) r0
+            int r1 = r0.label
+            r2 = -2147483648(0xffffffff80000000, float:-0.0)
+            r1 = r1 & r2
+            if (r1 == 0) goto L14
+            int r6 = r0.label
+            int r6 = r6 - r2
+            r0.label = r6
+            goto L19
+        L14:
+            androidx.compose.ui.scrollcapture.RelativeScroller$scrollBy$1 r0 = new androidx.compose.ui.scrollcapture.RelativeScroller$scrollBy$1
+            r0.<init>(r4, r6)
+        L19:
+            java.lang.Object r6 = r0.result
+            java.lang.Object r1 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            int r2 = r0.label
+            r3 = 1
+            if (r2 == 0) goto L32
+            if (r2 != r3) goto L2a
+            kotlin.ResultKt.throwOnFailure(r6)
+            goto L44
+        L2a:
+            java.lang.IllegalStateException r4 = new java.lang.IllegalStateException
+            java.lang.String r5 = "call to 'resume' before 'invoke' with coroutine"
+            r4.<init>(r5)
+            throw r4
+        L32:
+            kotlin.ResultKt.throwOnFailure(r6)
+            kotlin.jvm.functions.Function2<java.lang.Float, kotlin.coroutines.Continuation<? super java.lang.Float>, java.lang.Object> r6 = r4.scrollBy
+            java.lang.Float r5 = kotlin.coroutines.jvm.internal.Boxing.boxFloat(r5)
+            r0.label = r3
+            java.lang.Object r6 = r6.invoke(r5, r0)
+            if (r6 != r1) goto L44
+            return r1
+        L44:
+            java.lang.Number r6 = (java.lang.Number) r6
+            float r5 = r6.floatValue()
+            float r6 = r4.scrollAmount
+            float r6 = r6 + r5
+            r4.scrollAmount = r6
+            kotlin.Unit r4 = kotlin.Unit.INSTANCE
+            return r4
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.ui.scrollcapture.RelativeScroller.scrollBy(float, kotlin.coroutines.Continuation):java.lang.Object");
     }
 }

@@ -15,41 +15,36 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Intrinsics;
 import kotlinx.coroutines.CoroutineScope;
 import timber.log.Timber;
-/* compiled from: NotificationStatsSender.kt */
 @Metadata(d1 = {"\u0000\u000e\n\u0000\n\u0002\u0010\"\n\u0002\u0010\u000e\n\u0002\u0018\u0002\u0010\u0000\u001a\b\u0012\u0004\u0012\u00020\u00020\u0001*\u00020\u0003H\n"}, d2 = {"<anonymous>", "", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
 @DebugMetadata(c = "com.miami.game.core.firebase.notification.HttpNotificationStatsSender$send$2", f = "NotificationStatsSender.kt", i = {}, l = {}, m = "invokeSuspend", n = {}, nl = {}, s = {}, v = 2)
-/* loaded from: classes5.dex */
 final class HttpNotificationStatsSender$send$2 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Set<? extends String>>, Object> {
-    final /* synthetic */ List<NotificationInteractionEvent> $events;
+    final List<NotificationInteractionEvent> $events;
     int label;
-    final /* synthetic */ HttpNotificationStatsSender this$0;
+    final HttpNotificationStatsSender this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public HttpNotificationStatsSender$send$2(List<NotificationInteractionEvent> list, HttpNotificationStatsSender httpNotificationStatsSender, Continuation<? super HttpNotificationStatsSender$send$2> continuation) {
+    HttpNotificationStatsSender$send$2(List<NotificationInteractionEvent> list, HttpNotificationStatsSender httpNotificationStatsSender, Continuation<? super HttpNotificationStatsSender$send$2> continuation) {
         super(2, continuation);
         this.$events = list;
         this.this$0 = httpNotificationStatsSender;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         return new HttpNotificationStatsSender$send$2(this.$events, this.this$0, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
-    public /* bridge */ /* synthetic */ Object invoke(CoroutineScope coroutineScope, Continuation<? super Set<? extends String>> continuation) {
+    @Override
+    public Object invoke(CoroutineScope coroutineScope, Continuation<? super Set<? extends String>> continuation) {
         return invoke2(coroutineScope, (Continuation<? super Set<String>>) continuation);
     }
 
-    /* renamed from: invoke  reason: avoid collision after fix types in other method */
     public final Object invoke2(CoroutineScope coroutineScope, Continuation<? super Set<String>> continuation) {
         return ((HttpNotificationStatsSender$send$2) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
-        Object m9974constructorimpl;
+        Object m9975constructorimpl;
         NotificationStatsPayloadFactory notificationStatsPayloadFactory;
         IntrinsicsKt.getCOROUTINE_SUSPENDED();
         if (this.label != 0) {
@@ -66,23 +61,23 @@ final class HttpNotificationStatsSender$send$2 extends SuspendLambda implements 
                 String jSONObject = notificationStatsPayloadFactory.create(notificationInteractionEvent).toString();
                 Intrinsics.checkNotNullExpressionValue(jSONObject, "toString(...)");
                 httpNotificationStatsSender.post(jSONObject);
-                m9974constructorimpl = Result.m9974constructorimpl(Unit.INSTANCE);
+                m9975constructorimpl = Result.m9975constructorimpl(Unit.INSTANCE);
             } catch (Throwable th) {
                 Result.Companion companion2 = Result.Companion;
-                m9974constructorimpl = Result.m9974constructorimpl(ResultKt.createFailure(th));
+                m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
             }
-            if (Result.m9981isSuccessimpl(m9974constructorimpl)) {
-                Unit unit = (Unit) m9974constructorimpl;
+            if (Result.m9982isSuccessimpl(m9975constructorimpl)) {
+                Unit unit = (Unit) m9975constructorimpl;
                 createSetBuilder.add(notificationInteractionEvent.getEventId());
                 Timber.Forest forest = Timber.Forest;
                 NotificationInteractionType type = notificationInteractionEvent.getType();
                 forest.d("Notification stats event sent: type=" + type + ", notifRef=" + notificationInteractionEvent.getNotifRef(), new Object[0]);
             }
-            Throwable m9977exceptionOrNullimpl = Result.m9977exceptionOrNullimpl(m9974constructorimpl);
-            if (m9977exceptionOrNullimpl != null) {
+            Throwable m9978exceptionOrNullimpl = Result.m9978exceptionOrNullimpl(m9975constructorimpl);
+            if (m9978exceptionOrNullimpl != null) {
                 Timber.Forest forest2 = Timber.Forest;
                 NotificationInteractionType type2 = notificationInteractionEvent.getType();
-                forest2.w(m9977exceptionOrNullimpl, "Failed to send notification stats event: type=" + type2 + ", notifRef=" + notificationInteractionEvent.getNotifRef(), new Object[0]);
+                forest2.w(m9978exceptionOrNullimpl, "Failed to send notification stats event: type=" + type2 + ", notifRef=" + notificationInteractionEvent.getNotifRef(), new Object[0]);
             }
         }
         return SetsKt.build(createSetBuilder);

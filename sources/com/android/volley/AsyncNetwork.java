@@ -4,13 +4,11 @@ import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes3.dex */
 public abstract class AsyncNetwork implements Network {
     private ExecutorService mBlockingExecutor;
     private ExecutorService mNonBlockingExecutor;
     private ScheduledExecutorService mNonBlockingScheduledExecutor;
 
-    /* loaded from: classes3.dex */
     public interface OnRequestComplete {
         void onError(VolleyError volleyError);
 
@@ -19,19 +17,22 @@ public abstract class AsyncNetwork implements Network {
 
     public abstract void performRequest(Request<?> request, OnRequestComplete onRequestComplete);
 
-    @Override // com.android.volley.Network
+    protected AsyncNetwork() {
+    }
+
+    @Override
     public NetworkResponse performRequest(Request<?> request) throws VolleyError {
         final CountDownLatch countDownLatch = new CountDownLatch(1);
         final AtomicReference atomicReference = new AtomicReference();
         final AtomicReference atomicReference2 = new AtomicReference();
-        performRequest(request, new OnRequestComplete() { // from class: com.android.volley.AsyncNetwork.1
-            @Override // com.android.volley.AsyncNetwork.OnRequestComplete
+        performRequest(request, new OnRequestComplete() {
+            @Override
             public void onSuccess(NetworkResponse networkResponse) {
                 atomicReference.set(networkResponse);
                 countDownLatch.countDown();
             }
 
-            @Override // com.android.volley.AsyncNetwork.OnRequestComplete
+            @Override
             public void onError(VolleyError volleyError) {
                 atomicReference2.set(volleyError);
                 countDownLatch.countDown();
@@ -65,8 +66,7 @@ public abstract class AsyncNetwork implements Network {
         this.mNonBlockingScheduledExecutor = scheduledExecutorService;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public ExecutorService getBlockingExecutor() {
+    protected ExecutorService getBlockingExecutor() {
         return this.mBlockingExecutor;
     }
 

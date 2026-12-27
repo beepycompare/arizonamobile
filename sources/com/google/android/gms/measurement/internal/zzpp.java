@@ -49,12 +49,9 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicLong;
 import javax.security.auth.x500.X500Principal;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 import org.checkerframework.checker.nullness.qual.EnsuresNonNull;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzpp extends zzjf {
-    public static final /* synthetic */ int zza = 0;
+    public static final int zza = 0;
     private static final String[] zzb = {"firebase_", "google_", "ga_"};
     private static final String[] zzc = {"_err"};
     private SecureRandom zzd;
@@ -64,15 +61,13 @@ public final class zzpp extends zzjf {
     private Boolean zzh;
     private Integer zzi;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzpp(zzic zzicVar) {
+    zzpp(zzic zzicVar) {
         super(zzicVar);
         this.zzi = null;
         this.zze = new AtomicLong(0L);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static MessageDigest zzQ() {
+    static MessageDigest zzQ() {
         MessageDigest messageDigest;
         for (int i = 0; i < 2; i++) {
             try {
@@ -86,8 +81,7 @@ public final class zzpp extends zzjf {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static long zzR(byte[] bArr) {
+    static long zzR(byte[] bArr) {
         Preconditions.checkNotNull(bArr);
         int length = bArr.length;
         int i = 0;
@@ -100,14 +94,12 @@ public final class zzpp extends zzjf {
         return j;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean zzS(Context context, boolean z) {
+    static boolean zzS(Context context, boolean z) {
         Preconditions.checkNotNull(context);
         return zzT(context, "com.google.android.gms.measurement.AppMeasurementJobService");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean zzT(Context context, String str) {
+    static boolean zzT(Context context, String str) {
         ServiceInfo serviceInfo;
         try {
             PackageManager packageManager = context.getPackageManager();
@@ -203,8 +195,7 @@ public final class zzpp extends zzjf {
         return str.equals("*") || Arrays.asList(str.split(StringUtils.COMMA)).contains(str2);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean zzac(String str) {
+    static boolean zzac(String str) {
         return !TextUtils.isEmpty(str) && str.startsWith("_");
     }
 
@@ -263,8 +254,7 @@ public final class zzpp extends zzjf {
         return arrayList;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean zzax(Context context) {
+    static boolean zzax(Context context) {
         ActivityInfo receiverInfo;
         Preconditions.checkNotNull(context);
         try {
@@ -306,14 +296,12 @@ public final class zzpp extends zzjf {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean zzh(String str) {
+    static boolean zzh(String str) {
         Preconditions.checkNotEmpty(str);
         return str.charAt(0) != '_' || str.equals("_ep");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final boolean zzA(String str, String str2, int i, Object obj) {
+    final boolean zzA(String str, String str2, int i, Object obj) {
         if (obj != null && !(obj instanceof Long) && !(obj instanceof Float) && !(obj instanceof Integer) && !(obj instanceof Byte) && !(obj instanceof Short) && !(obj instanceof Boolean) && !(obj instanceof Double)) {
             if (!(obj instanceof String) && !(obj instanceof Character) && !(obj instanceof CharSequence)) {
                 return false;
@@ -386,8 +374,7 @@ public final class zzpp extends zzjf {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final boolean zzC(String str) {
+    final boolean zzC(String str) {
         if (TextUtils.isEmpty(str)) {
             this.zzu.zzaW().zzd().zza("Missing google_app_id. Firebase Analytics disabled. See https://goo.gl/NAOOOI");
             return false;
@@ -400,8 +387,7 @@ public final class zzpp extends zzjf {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final boolean zzD(String str, String str2) {
+    final boolean zzD(String str, String str2) {
         boolean isEmpty = TextUtils.isEmpty(str);
         boolean isEmpty2 = TextUtils.isEmpty(str2);
         if (!isEmpty && !isEmpty2) {
@@ -428,103 +414,19 @@ public final class zzpp extends zzjf {
         return str;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:48:0x00d1  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    final int zzF(String str, String str2, String str3, Object obj, Bundle bundle, List list, boolean z, boolean z2) {
-        int i;
-        int zzf;
-        Parcelable[] parcelableArr;
-        int size;
-        zzg();
-        if (zzz(obj)) {
-            if (!z2) {
-                return 21;
-            }
-            if (!zzaD(str3, zzjn.zzc)) {
-                return 20;
-            }
-            zznl zzt = this.zzu.zzt();
-            zzt.zzg();
-            zzt.zzb();
-            if (zzt.zzK() && zzt.zzu.zzk().zzak() < 200900) {
-                return 25;
-            }
-            zzic zzicVar = this.zzu;
-            zzicVar.zzc();
-            boolean z3 = obj instanceof Parcelable[];
-            if (z3) {
-                size = ((Parcelable[]) obj).length;
-            } else if (obj instanceof ArrayList) {
-                size = ((ArrayList) obj).size();
-            }
-            if (size > 200) {
-                zzicVar.zzaW().zzh().zzd("Parameter array is too long; discarded. Value kind, name, array length", "param", str3, Integer.valueOf(size));
-                zzicVar.zzc();
-                if (z3) {
-                    Parcelable[] parcelableArr2 = (Parcelable[]) obj;
-                    if (parcelableArr2.length > 200) {
-                        bundle.putParcelableArray(str3, (Parcelable[]) Arrays.copyOf(parcelableArr2, 200));
-                    }
-                } else if (obj instanceof ArrayList) {
-                    ArrayList arrayList = (ArrayList) obj;
-                    if (arrayList.size() > 200) {
-                        bundle.putParcelableArrayList(str3, new ArrayList<>(arrayList.subList(0, 200)));
-                    }
-                }
-                i = 17;
-                if (!zzac(str2) || zzac(str3)) {
-                    zzf = this.zzu.zzc().zzf(null, false);
-                } else {
-                    zzf = this.zzu.zzc().zze(null, false);
-                }
-                if (!zzA("param", str3, zzf, obj)) {
-                    if (!z2) {
-                        return 4;
-                    }
-                    if (obj instanceof Bundle) {
-                        zzB(str, str2, str3, (Bundle) obj, list, z);
-                        return i;
-                    } else if (obj instanceof Parcelable[]) {
-                        for (Parcelable parcelable : (Parcelable[]) obj) {
-                            if (parcelable instanceof Bundle) {
-                                zzB(str, str2, str3, (Bundle) parcelable, list, z);
-                            } else {
-                                this.zzu.zzaW().zzh().zzc("All Parcelable[] elements must be of type Bundle. Value type, name", parcelable.getClass(), str3);
-                                return 4;
-                            }
-                        }
-                    } else if (!(obj instanceof ArrayList)) {
-                        return 4;
-                    } else {
-                        ArrayList arrayList2 = (ArrayList) obj;
-                        int size2 = arrayList2.size();
-                        for (int i2 = 0; i2 < size2; i2++) {
-                            Object obj2 = arrayList2.get(i2);
-                            if (obj2 instanceof Bundle) {
-                                zzB(str, str2, str3, (Bundle) obj2, list, z);
-                            } else {
-                                this.zzu.zzaW().zzh().zzc("All ArrayList elements must be of type Bundle. Value type, name", obj2 != null ? obj2.getClass() : AbstractJsonLexerKt.NULL, str3);
-                                return 4;
-                            }
-                        }
-                    }
-                }
-                return i;
-            }
-        }
-        i = 0;
-        if (!zzac(str2)) {
-        }
-        zzf = this.zzu.zzc().zzf(null, false);
-        if (!zzA("param", str3, zzf, obj)) {
-        }
-        return i;
+    final int zzF(java.lang.String r13, java.lang.String r14, java.lang.String r15, java.lang.Object r16, android.os.Bundle r17, java.util.List r18, boolean r19, boolean r20) {
+        /*
+            Method dump skipped, instructions count: 351
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.gms.measurement.internal.zzpp.zzF(java.lang.String, java.lang.String, java.lang.String, java.lang.Object, android.os.Bundle, java.util.List, boolean, boolean):int");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final Object zzG(String str, Object obj) {
+    final Object zzG(String str, Object obj) {
         int zze;
         if ("_ev".equals(str)) {
             return zzaB(this.zzu.zzc().zzf(null, false), obj, true, true, null);
@@ -537,8 +439,7 @@ public final class zzpp extends zzjf {
         return zzaB(zze, obj, false, true, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final Bundle zzH(String str, String str2, Bundle bundle, List list, boolean z) {
+    final Bundle zzH(String str, String str2, Bundle bundle, List list, boolean z) {
         int zzt;
         List list2 = list;
         boolean zzaD = zzaD(str2, zzjm.zzg);
@@ -588,8 +489,7 @@ public final class zzpp extends zzjf {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zzI(zzgv zzgvVar, int i) {
+    final void zzI(zzgv zzgvVar, int i) {
         Bundle bundle = zzgvVar.zze;
         int i2 = 0;
         boolean z = false;
@@ -611,8 +511,7 @@ public final class zzpp extends zzjf {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zzJ(Parcelable[] parcelableArr, int i) {
+    final void zzJ(Parcelable[] parcelableArr, int i) {
         Preconditions.checkNotNull(parcelableArr);
         for (Parcelable parcelable : parcelableArr) {
             Bundle bundle = (Bundle) parcelable;
@@ -637,8 +536,7 @@ public final class zzpp extends zzjf {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zzK(Bundle bundle, Bundle bundle2) {
+    final void zzK(Bundle bundle, Bundle bundle2) {
         if (bundle2 == null) {
             return;
         }
@@ -662,8 +560,7 @@ public final class zzpp extends zzjf {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final int zzM(String str, Object obj) {
+    final int zzM(String str, Object obj) {
         boolean zzA;
         if ("_ldl".equals(str)) {
             zzA = zzA("user property referrer", str, zzaC(str), obj);
@@ -673,13 +570,11 @@ public final class zzpp extends zzjf {
         return zzA ? 0 : 7;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final Object zzN(String str, Object obj) {
+    final Object zzN(String str, Object obj) {
         return "_ldl".equals(str) ? zzaB(zzaC(str), obj, true, false, null) : zzaB(zzaC(str), obj, false, false, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zzO(Bundle bundle, String str, Object obj) {
+    final void zzO(Bundle bundle, String str, Object obj) {
         if (bundle == null) {
             return;
         }
@@ -698,8 +593,7 @@ public final class zzpp extends zzjf {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zzP(zzpo zzpoVar, String str, int i, String str2, String str3, int i2) {
+    final void zzP(zzpo zzpoVar, String str, int i, String str2, String str3, int i2) {
         Bundle bundle = new Bundle();
         zzaA(bundle, i);
         if (!TextUtils.isEmpty(str2) && !TextUtils.isEmpty(str3)) {
@@ -711,30 +605,26 @@ public final class zzpp extends zzjf {
         zzpoVar.zza(str, "_err", bundle);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final boolean zzU() {
+    final boolean zzU() {
         zzg();
         return zzX() == 1;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final MeasurementManagerFutures zzV() {
+    final MeasurementManagerFutures zzV() {
         if (this.zzg == null) {
             this.zzg = MeasurementManagerFutures.from(this.zzu.zzaZ());
         }
         return this.zzg;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final int zzW() {
+    final int zzW() {
         if (Build.VERSION.SDK_INT < 30 || SdkExtensions.getExtensionVersion(30) <= 3) {
             return 0;
         }
         return SdkExtensions.getExtensionVersion(1000000);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final long zzX() {
+    final long zzX() {
         long j;
         zzg();
         if (zzZ(this.zzu.zzv().zzj())) {
@@ -817,23 +707,20 @@ public final class zzpp extends zzjf {
         return this.zzh.booleanValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final boolean zzZ(String str) {
+    final boolean zzZ(String str) {
         return zzaE((String) zzfy.zzaq.zzb(null), str);
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzjf
+    @Override
     protected final boolean zza() {
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final boolean zzaa(String str) {
+    final boolean zzaa(String str) {
         return zzaE((String) zzfy.zzbg.zzb(null), str) || zzaE((String) zzfy.zzbh.zzb(null), str) || zzaE((String) zzfy.zzbi.zzb(null), str);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final boolean zzab(String str) {
+    final boolean zzab(String str) {
         zzg();
         zzic zzicVar = this.zzu;
         if (Wrappers.packageManager(zzicVar.zzaZ()).checkCallingOrSelfPermission(str) == 0) {
@@ -843,8 +730,7 @@ public final class zzpp extends zzjf {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final boolean zzad(String str, String str2) {
+    final boolean zzad(String str, String str2) {
         if (TextUtils.isEmpty(str2)) {
             if (TextUtils.isEmpty(str)) {
                 return false;
@@ -857,8 +743,7 @@ public final class zzpp extends zzjf {
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final Bundle zzae(Bundle bundle, String str) {
+    final Bundle zzae(Bundle bundle, String str) {
         Bundle bundle2 = new Bundle();
         if (bundle != null) {
             for (String str2 : bundle.keySet()) {
@@ -874,8 +759,7 @@ public final class zzpp extends zzjf {
         return bundle2;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final zzbh zzaf(String str, String str2, Bundle bundle, String str3, long j, long j2, boolean z, boolean z2) {
+    final zzbh zzaf(String str, String str2, Bundle bundle, String str3, long j, long j2, boolean z, boolean z2) {
         if (TextUtils.isEmpty(str2)) {
             return null;
         }
@@ -894,8 +778,7 @@ public final class zzpp extends zzjf {
         return new zzbh(str2, new zzbf(zzH), str3, j, j2);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final boolean zzag(Context context, String str) {
+    final boolean zzag(Context context, String str) {
         X500Principal x500Principal = new X500Principal("CN=Android Debug,O=Android,C=US");
         try {
             PackageInfo packageInfo = Wrappers.packageManager(context).getPackageInfo(str, 64);
@@ -912,8 +795,7 @@ public final class zzpp extends zzjf {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final byte[] zzah(Parcelable parcelable) {
+    final byte[] zzah(Parcelable parcelable) {
         if (parcelable == null) {
             return null;
         }
@@ -950,8 +832,7 @@ public final class zzpp extends zzjf {
         return (j + (j2 * 60000)) / 86400000;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zzan(Bundle bundle, long j) {
+    final void zzan(Bundle bundle, long j) {
         long j2 = bundle.getLong("_et");
         if (j2 != 0) {
             this.zzu.zzaW().zze().zzb("Params already contained engagement", Long.valueOf(j2));
@@ -1050,14 +931,13 @@ public final class zzpp extends zzjf {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final String zzaz() {
+    final String zzaz() {
         byte[] bArr = new byte[16];
         zzf().nextBytes(bArr);
         return String.format(Locale.US, "%032x", new BigInteger(1, bArr));
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzjf
+    @Override
     protected final void zzbb() {
         zzg();
         SecureRandom secureRandom = new SecureRandom();
@@ -1092,9 +972,8 @@ public final class zzpp extends zzjf {
         return andIncrement;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
     @EnsuresNonNull({"this.secureRandom"})
-    public final SecureRandom zzf() {
+    final SecureRandom zzf() {
         zzg();
         if (this.zzd == null) {
             this.zzd = new SecureRandom();
@@ -1102,8 +981,7 @@ public final class zzpp extends zzjf {
         return this.zzd;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final Bundle zzi(Uri uri) {
+    final Bundle zzi(Uri uri) {
         String str;
         String str2;
         String str3;
@@ -1231,8 +1109,7 @@ public final class zzpp extends zzjf {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final boolean zzj(Intent intent) {
+    final boolean zzj(Intent intent) {
         String stringExtra = intent.getStringExtra("android.intent.extra.REFERRER_NAME");
         if ("android-app://com.google.android.googlequicksearchbox/https/www.google.com".equals(stringExtra) || "android-app://com.google.appcrawler".equals(stringExtra)) {
             return true;
@@ -1251,8 +1128,7 @@ public final class zzpp extends zzjf {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final boolean zzk(String str, String str2) {
+    final boolean zzk(String str, String str2) {
         if (str2 == null) {
             this.zzu.zzaW().zzd().zzb("Name is required and can't be null. Type", str);
             return false;
@@ -1280,8 +1156,7 @@ public final class zzpp extends zzjf {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final boolean zzl(String str, String str2) {
+    final boolean zzl(String str, String str2) {
         if (str2 == null) {
             this.zzu.zzaW().zzd().zzb("Name is required and can't be null. Type", str);
             return false;
@@ -1312,8 +1187,7 @@ public final class zzpp extends zzjf {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final boolean zzm(String str, String[] strArr, String[] strArr2, String str2) {
+    final boolean zzm(String str, String[] strArr, String[] strArr2, String str2) {
         if (str2 == null) {
             this.zzu.zzaW().zzd().zzb("Name is required and can't be null. Type", str);
             return false;
@@ -1336,8 +1210,7 @@ public final class zzpp extends zzjf {
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final boolean zzn(String str, int i, String str2) {
+    final boolean zzn(String str, int i, String str2) {
         if (str2 == null) {
             this.zzu.zzaW().zzd().zzb("Name is required and can't be null. Type", str);
             return false;
@@ -1349,8 +1222,7 @@ public final class zzpp extends zzjf {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final int zzp(String str) {
+    final int zzp(String str) {
         if (zzl("event", str)) {
             zzic zzicVar = this.zzu;
             if (zzm("event", zzjm.zza, zzicVar.zzc().zzp(null, zzfy.zzbf) ? zzjm.zzc : zzjm.zzb, str)) {
@@ -1369,8 +1241,7 @@ public final class zzpp extends zzjf {
         return zzaD(str, zzjm.zzd);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final int zzs(String str) {
+    final int zzs(String str) {
         if (zzl("user property", str)) {
             if (zzm("user property", zzjo.zza, null, str)) {
                 this.zzu.zzc();
@@ -1403,8 +1274,7 @@ public final class zzpp extends zzjf {
         return 3;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final boolean zzz(Object obj) {
+    final boolean zzz(Object obj) {
         return (obj instanceof Parcelable[]) || (obj instanceof ArrayList) || (obj instanceof Bundle);
     }
 }

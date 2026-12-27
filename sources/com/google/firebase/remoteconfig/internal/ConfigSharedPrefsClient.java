@@ -13,7 +13,6 @@ import java.util.Map;
 import java.util.Objects;
 import org.json.JSONException;
 import org.json.JSONObject;
-/* loaded from: classes5.dex */
 public class ConfigSharedPrefsClient {
     private static final String BACKOFF_END_TIME_IN_MILLIS_KEY = "backoff_end_time_in_millis";
     private static final int CUSTOM_SIGNALS_MAX_COUNT = 100;
@@ -56,18 +55,15 @@ public class ConfigSharedPrefsClient {
         return this.frcSharedPrefs.getInt(LAST_FETCH_STATUS_KEY, 0);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Date getLastSuccessfulFetchTime() {
+    Date getLastSuccessfulFetchTime() {
         return new Date(this.frcSharedPrefs.getLong(LAST_SUCCESSFUL_FETCH_TIME_IN_MILLIS_KEY, -1L));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public String getLastFetchETag() {
+    String getLastFetchETag() {
         return this.frcSharedPrefs.getString(LAST_FETCH_ETAG_KEY, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public long getLastTemplateVersion() {
+    long getLastTemplateVersion() {
         return this.frcSharedPrefs.getLong(LAST_TEMPLATE_VERSION, 0L);
     }
 
@@ -99,43 +95,37 @@ public class ConfigSharedPrefsClient {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void updateLastFetchAsSuccessfulAt(Date date) {
+    void updateLastFetchAsSuccessfulAt(Date date) {
         synchronized (this.frcInfoLock) {
             this.frcSharedPrefs.edit().putInt(LAST_FETCH_STATUS_KEY, -1).putLong(LAST_SUCCESSFUL_FETCH_TIME_IN_MILLIS_KEY, date.getTime()).apply();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void updateLastFetchAsFailed() {
+    void updateLastFetchAsFailed() {
         synchronized (this.frcInfoLock) {
             this.frcSharedPrefs.edit().putInt(LAST_FETCH_STATUS_KEY, 1).apply();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void updateLastFetchAsThrottled() {
+    void updateLastFetchAsThrottled() {
         synchronized (this.frcInfoLock) {
             this.frcSharedPrefs.edit().putInt(LAST_FETCH_STATUS_KEY, 2).apply();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setLastFetchETag(String str) {
+    void setLastFetchETag(String str) {
         synchronized (this.frcInfoLock) {
             this.frcSharedPrefs.edit().putString(LAST_FETCH_ETAG_KEY, str).apply();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setLastTemplateVersion(long j) {
+    void setLastTemplateVersion(long j) {
         synchronized (this.frcInfoLock) {
             this.frcSharedPrefs.edit().putLong(LAST_TEMPLATE_VERSION, j).apply();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public BackoffMetadata getBackoffMetadata() {
+    BackoffMetadata getBackoffMetadata() {
         BackoffMetadata backoffMetadata;
         synchronized (this.backoffMetadataLock) {
             backoffMetadata = new BackoffMetadata(this.frcSharedPrefs.getInt(NUM_FAILED_FETCHES_KEY, 0), new Date(this.frcSharedPrefs.getLong(BACKOFF_END_TIME_IN_MILLIS_KEY, -1L)));
@@ -143,8 +133,7 @@ public class ConfigSharedPrefsClient {
         return backoffMetadata;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setBackoffMetadata(int i, Date date) {
+    void setBackoffMetadata(int i, Date date) {
         synchronized (this.backoffMetadataLock) {
             this.frcSharedPrefs.edit().putInt(NUM_FAILED_FETCHES_KEY, i).putLong(BACKOFF_END_TIME_IN_MILLIS_KEY, date.getTime()).apply();
         }
@@ -197,14 +186,11 @@ public class ConfigSharedPrefsClient {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void resetBackoff() {
+    void resetBackoff() {
         setBackoffMetadata(0, NO_BACKOFF_TIME);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static class BackoffMetadata {
+    static class BackoffMetadata {
         private Date backoffEndTime;
         private int numFailedFetches;
 
@@ -213,13 +199,11 @@ public class ConfigSharedPrefsClient {
             this.backoffEndTime = date;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public int getNumFailedFetches() {
+        int getNumFailedFetches() {
             return this.numFailedFetches;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public Date getBackoffEndTime() {
+        Date getBackoffEndTime() {
             return this.backoffEndTime;
         }
     }
@@ -232,8 +216,7 @@ public class ConfigSharedPrefsClient {
         return realtimeBackoffMetadata;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setRealtimeBackoffMetadata(int i, Date date) {
+    void setRealtimeBackoffMetadata(int i, Date date) {
         synchronized (this.realtimeBackoffMetadataLock) {
             this.frcSharedPrefs.edit().putInt(NUM_FAILED_REALTIME_STREAMS_KEY, i).putLong(REALTIME_BACKOFF_END_TIME_IN_MILLIS_KEY, date.getTime()).apply();
         }
@@ -245,12 +228,10 @@ public class ConfigSharedPrefsClient {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void resetRealtimeBackoff() {
+    void resetRealtimeBackoff() {
         setRealtimeBackoffMetadata(0, NO_BACKOFF_TIME);
     }
 
-    /* loaded from: classes5.dex */
     public static class RealtimeBackoffMetadata {
         private Date backoffEndTime;
         private int numFailedStreams;
@@ -260,13 +241,11 @@ public class ConfigSharedPrefsClient {
             this.backoffEndTime = date;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public int getNumFailedStreams() {
+        int getNumFailedStreams() {
             return this.numFailedStreams;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public Date getBackoffEndTime() {
+        Date getBackoffEndTime() {
             return this.backoffEndTime;
         }
     }

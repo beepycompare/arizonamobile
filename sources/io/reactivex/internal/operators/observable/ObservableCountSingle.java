@@ -9,7 +9,6 @@ import io.reactivex.disposables.Disposable;
 import io.reactivex.internal.disposables.DisposableHelper;
 import io.reactivex.internal.fuseable.FuseToObservable;
 import io.reactivex.plugins.RxJavaPlugins;
-/* loaded from: classes5.dex */
 public final class ObservableCountSingle<T> extends Single<Long> implements FuseToObservable<Long> {
     final ObservableSource<T> source;
 
@@ -17,17 +16,16 @@ public final class ObservableCountSingle<T> extends Single<Long> implements Fuse
         this.source = observableSource;
     }
 
-    @Override // io.reactivex.Single
+    @Override
     public void subscribeActual(SingleObserver<? super Long> singleObserver) {
         this.source.subscribe(new CountObserver(singleObserver));
     }
 
-    @Override // io.reactivex.internal.fuseable.FuseToObservable
+    @Override
     public Observable<Long> fuseToObservable() {
         return RxJavaPlugins.onAssembly(new ObservableCount(this.source));
     }
 
-    /* loaded from: classes5.dex */
     static final class CountObserver implements Observer<Object>, Disposable {
         long count;
         final SingleObserver<? super Long> downstream;
@@ -37,7 +35,7 @@ public final class ObservableCountSingle<T> extends Single<Long> implements Fuse
             this.downstream = singleObserver;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -45,29 +43,29 @@ public final class ObservableCountSingle<T> extends Single<Long> implements Fuse
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.upstream.dispose();
             this.upstream = DisposableHelper.DISPOSED;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.upstream.isDisposed();
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(Object obj) {
             this.count++;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             this.upstream = DisposableHelper.DISPOSED;
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             this.upstream = DisposableHelper.DISPOSED;
             this.downstream.onSuccess(Long.valueOf(this.count));

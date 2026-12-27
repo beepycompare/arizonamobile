@@ -37,23 +37,19 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.ranges.IntRange;
 import kotlinx.coroutines.BuildersKt__Builders_commonKt;
 import kotlinx.coroutines.CoroutineScope;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: DatePicker.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class DatePickerKt$DatePickerContent$2$4$2 implements Function3<AnimatedVisibilityScope, Composer, Integer, Unit> {
-    final /* synthetic */ CalendarModel $calendarModel;
-    final /* synthetic */ DatePickerColors $colors;
-    final /* synthetic */ CoroutineScope $coroutineScope;
-    final /* synthetic */ CalendarMonth $displayedMonth;
-    final /* synthetic */ long $displayedMonthMillis;
-    final /* synthetic */ LazyListState $monthsListState;
-    final /* synthetic */ SelectableDates $selectableDates;
-    final /* synthetic */ MutableState<Boolean> $yearPickerVisible$delegate;
-    final /* synthetic */ IntRange $yearRange;
+final class DatePickerKt$DatePickerContent$2$4$2 implements Function3<AnimatedVisibilityScope, Composer, Integer, Unit> {
+    final CalendarModel $calendarModel;
+    final DatePickerColors $colors;
+    final CoroutineScope $coroutineScope;
+    final CalendarMonth $displayedMonth;
+    final long $displayedMonthMillis;
+    final LazyListState $monthsListState;
+    final SelectableDates $selectableDates;
+    final MutableState<Boolean> $yearPickerVisible$delegate;
+    final IntRange $yearRange;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public DatePickerKt$DatePickerContent$2$4$2(long j, MutableState<Boolean> mutableState, CoroutineScope coroutineScope, LazyListState lazyListState, IntRange intRange, CalendarMonth calendarMonth, SelectableDates selectableDates, CalendarModel calendarModel, DatePickerColors datePickerColors) {
+    DatePickerKt$DatePickerContent$2$4$2(long j, MutableState<Boolean> mutableState, CoroutineScope coroutineScope, LazyListState lazyListState, IntRange intRange, CalendarMonth calendarMonth, SelectableDates selectableDates, CalendarModel calendarModel, DatePickerColors datePickerColors) {
         this.$displayedMonthMillis = j;
         this.$yearPickerVisible$delegate = mutableState;
         this.$coroutineScope = coroutineScope;
@@ -65,8 +61,8 @@ public final class DatePickerKt$DatePickerContent$2$4$2 implements Function3<Ani
         this.$colors = datePickerColors;
     }
 
-    @Override // kotlin.jvm.functions.Function3
-    public /* bridge */ /* synthetic */ Unit invoke(AnimatedVisibilityScope animatedVisibilityScope, Composer composer, Integer num) {
+    @Override
+    public Unit invoke(AnimatedVisibilityScope animatedVisibilityScope, Composer composer, Integer num) {
         invoke(animatedVisibilityScope, composer, num.intValue());
         return Unit.INSTANCE;
     }
@@ -83,8 +79,8 @@ public final class DatePickerKt$DatePickerContent$2$4$2 implements Function3<Ani
         boolean changed = composer.changed(m3533getString2EP1pXo);
         Object rememberedValue = composer.rememberedValue();
         if (changed || rememberedValue == Composer.Companion.getEmpty()) {
-            rememberedValue = new Function1() { // from class: androidx.compose.material3.DatePickerKt$DatePickerContent$2$4$2$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function1
+            rememberedValue = new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return DatePickerKt$DatePickerContent$2$4$2.invoke$lambda$1$lambda$0(m3533getString2EP1pXo, (SemanticsPropertyReceiver) obj);
                 }
@@ -136,8 +132,8 @@ public final class DatePickerKt$DatePickerContent$2$4$2 implements Function3<Ani
         boolean changed2 = composer.changed(mutableState) | composer.changedInstance(coroutineScope) | composer.changed(lazyListState) | composer.changedInstance(intRange) | composer.changed(calendarMonth);
         Object rememberedValue2 = composer.rememberedValue();
         if (changed2 || rememberedValue2 == Composer.Companion.getEmpty()) {
-            Object obj = new Function1() { // from class: androidx.compose.material3.DatePickerKt$DatePickerContent$2$4$2$$ExternalSyntheticLambda1
-                @Override // kotlin.jvm.functions.Function1
+            Object obj = new Function1() {
+                @Override
                 public final Object invoke(Object obj2) {
                     return DatePickerKt$DatePickerContent$2$4$2.invoke$lambda$4$lambda$3$lambda$2(CoroutineScope.this, mutableState, lazyListState, intRange, calendarMonth, ((Integer) obj2).intValue());
                 }
@@ -159,14 +155,12 @@ public final class DatePickerKt$DatePickerContent$2$4$2 implements Function3<Ani
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invoke$lambda$1$lambda$0(String str, SemanticsPropertyReceiver semanticsPropertyReceiver) {
+    static final Unit invoke$lambda$1$lambda$0(String str, SemanticsPropertyReceiver semanticsPropertyReceiver) {
         SemanticsPropertiesKt.setPaneTitle(semanticsPropertyReceiver, str);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invoke$lambda$4$lambda$3$lambda$2(CoroutineScope coroutineScope, MutableState mutableState, LazyListState lazyListState, IntRange intRange, CalendarMonth calendarMonth, int i) {
+    static final Unit invoke$lambda$4$lambda$3$lambda$2(CoroutineScope coroutineScope, MutableState mutableState, LazyListState lazyListState, IntRange intRange, CalendarMonth calendarMonth, int i) {
         boolean DatePickerContent$lambda$26;
         DatePickerContent$lambda$26 = DatePickerKt.DatePickerContent$lambda$26(mutableState);
         DatePickerKt.DatePickerContent$lambda$27(mutableState, !DatePickerContent$lambda$26);

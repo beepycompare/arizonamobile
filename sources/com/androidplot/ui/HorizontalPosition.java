@@ -1,18 +1,14 @@
 package com.androidplot.ui;
 
 import com.androidplot.ui.PositionMetric;
-/* loaded from: classes3.dex */
 public class HorizontalPosition extends PositionMetric<HorizontalPositioning> {
     public HorizontalPosition(float f, HorizontalPositioning horizontalPositioning) {
         super(f, horizontalPositioning);
         validatePair(f, horizontalPositioning);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: com.androidplot.ui.HorizontalPosition$1  reason: invalid class name */
-    /* loaded from: classes3.dex */
-    public static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$androidplot$ui$HorizontalPositioning;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$androidplot$ui$HorizontalPositioning;
 
         static {
             int[] iArr = new int[HorizontalPositioning.values().length];
@@ -44,8 +40,7 @@ public class HorizontalPosition extends PositionMetric<HorizontalPositioning> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.androidplot.ui.LayoutMetric
+    @Override
     public void validatePair(float f, HorizontalPositioning horizontalPositioning) {
         switch (AnonymousClass1.$SwitchMap$com$androidplot$ui$HorizontalPositioning[horizontalPositioning.ordinal()]) {
             case 1:
@@ -63,7 +58,7 @@ public class HorizontalPosition extends PositionMetric<HorizontalPositioning> {
         }
     }
 
-    @Override // com.androidplot.ui.LayoutMetric
+    @Override
     public float getPixelValue(float f) {
         switch (AnonymousClass1.$SwitchMap$com$androidplot$ui$HorizontalPositioning[((HorizontalPositioning) getLayoutType()).ordinal()]) {
             case 1:
@@ -83,7 +78,7 @@ public class HorizontalPosition extends PositionMetric<HorizontalPositioning> {
         }
     }
 
-    @Override // com.androidplot.ui.PositionMetric, com.androidplot.ui.LayoutMetric
+    @Override
     public void setLayoutType(HorizontalPositioning horizontalPositioning) {
         super.setLayoutType((Enum) horizontalPositioning);
     }

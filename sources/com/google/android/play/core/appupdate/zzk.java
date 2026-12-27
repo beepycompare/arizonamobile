@@ -3,8 +3,6 @@ package com.google.android.play.core.appupdate;
 import android.content.Context;
 import com.google.android.play.core.appupdate.internal.zzae;
 import com.google.android.play.core.appupdate.internal.zzaf;
-/* compiled from: com.google.android.play:app-update@@2.1.0 */
-/* loaded from: classes4.dex */
 public final class zzk implements zzaf {
     private final zzi zza;
 
@@ -12,8 +10,8 @@ public final class zzk implements zzaf {
         this.zza = zziVar;
     }
 
-    @Override // com.google.android.play.core.appupdate.internal.zzaf
-    public final /* synthetic */ Object zza() {
+    @Override
+    public final Object zza() {
         Context zza = this.zza.zza();
         zzae.zza(zza);
         return zza;

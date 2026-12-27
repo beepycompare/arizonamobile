@@ -8,7 +8,6 @@ import android.widget.TextView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.employment.center.R;
-/* loaded from: classes6.dex */
 public final class EmploymentCenterSalaryItemBinding implements ViewBinding {
     public final LinearLayout item;
     private final LinearLayout rootView;
@@ -22,7 +21,7 @@ public final class EmploymentCenterSalaryItemBinding implements ViewBinding {
         this.value = textView2;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

@@ -3,11 +3,10 @@ package com.google.gson;
 import com.google.gson.internal.LinkedTreeMap;
 import java.util.Map;
 import java.util.Set;
-/* loaded from: classes5.dex */
 public final class JsonObject extends JsonElement {
     private final LinkedTreeMap<String, JsonElement> members = new LinkedTreeMap<>(false);
 
-    @Override // com.google.gson.JsonElement
+    @Override
     public JsonObject deepCopy() {
         JsonObject jsonObject = new JsonObject();
         for (Map.Entry<String, JsonElement> entry : this.members.entrySet()) {

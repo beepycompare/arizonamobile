@@ -9,7 +9,6 @@ import io.reactivex.internal.fuseable.FuseToFlowable;
 import io.reactivex.internal.subscriptions.SubscriptionHelper;
 import io.reactivex.plugins.RxJavaPlugins;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableSingleMaybe<T> extends Maybe<T> implements FuseToFlowable<T> {
     final Flowable<T> source;
 
@@ -17,17 +16,16 @@ public final class FlowableSingleMaybe<T> extends Maybe<T> implements FuseToFlow
         this.source = flowable;
     }
 
-    @Override // io.reactivex.Maybe
+    @Override
     protected void subscribeActual(MaybeObserver<? super T> maybeObserver) {
         this.source.subscribe((FlowableSubscriber) new SingleElementSubscriber(maybeObserver));
     }
 
-    @Override // io.reactivex.internal.fuseable.FuseToFlowable
+    @Override
     public Flowable<T> fuseToFlowable() {
         return RxJavaPlugins.onAssembly(new FlowableSingle(this.source, null, false));
     }
 
-    /* loaded from: classes5.dex */
     static final class SingleElementSubscriber<T> implements FlowableSubscriber<T>, Disposable {
         boolean done;
         final MaybeObserver<? super T> downstream;
@@ -38,7 +36,7 @@ public final class FlowableSingleMaybe<T> extends Maybe<T> implements FuseToFlow
             this.downstream = maybeObserver;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
@@ -47,7 +45,7 @@ public final class FlowableSingleMaybe<T> extends Maybe<T> implements FuseToFlow
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             if (this.done) {
                 return;
@@ -62,7 +60,7 @@ public final class FlowableSingleMaybe<T> extends Maybe<T> implements FuseToFlow
             this.value = t;
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             if (this.done) {
                 RxJavaPlugins.onError(th);
@@ -73,7 +71,7 @@ public final class FlowableSingleMaybe<T> extends Maybe<T> implements FuseToFlow
             this.downstream.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;
@@ -90,13 +88,13 @@ public final class FlowableSingleMaybe<T> extends Maybe<T> implements FuseToFlow
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.upstream.cancel();
             this.upstream = SubscriptionHelper.CANCELLED;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.upstream == SubscriptionHelper.CANCELLED;
         }

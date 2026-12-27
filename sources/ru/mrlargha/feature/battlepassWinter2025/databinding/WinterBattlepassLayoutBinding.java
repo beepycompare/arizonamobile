@@ -13,7 +13,6 @@ import androidx.viewbinding.ViewBindings;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
 import ru.mrlargha.feature.battlepassWinter2025.R;
-/* loaded from: classes6.dex */
 public final class WinterBattlepassLayoutBinding implements ViewBinding {
     public final ImageView backButton;
     public final ConstraintLayout battlePassMainPageContainer;
@@ -145,7 +144,7 @@ public final class WinterBattlepassLayoutBinding implements ViewBinding {
         this.winterBattlepassWelcome = winterBattlepassWelcomeLayoutBinding;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

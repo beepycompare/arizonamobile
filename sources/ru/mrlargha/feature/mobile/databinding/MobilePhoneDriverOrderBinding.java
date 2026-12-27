@@ -9,7 +9,6 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.mobile.R;
-/* loaded from: classes6.dex */
 public final class MobilePhoneDriverOrderBinding implements ViewBinding {
     public final TextView driverClientName;
     public final TextView driverDistnace;
@@ -27,7 +26,7 @@ public final class MobilePhoneDriverOrderBinding implements ViewBinding {
         this.driverStar = appCompatImageView;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

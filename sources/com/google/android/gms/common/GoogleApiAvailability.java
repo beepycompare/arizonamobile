@@ -42,8 +42,6 @@ import com.google.android.gms.tasks.Tasks;
 import com.miami.game.core.settings.game_test.GameTestScriptModelKt;
 import java.util.ArrayList;
 import java.util.Arrays;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public class GoogleApiAvailability extends GoogleApiAvailabilityLight {
     public static final String GOOGLE_PLAY_SERVICES_PACKAGE = "com.google.android.gms";
     private String zac;
@@ -71,7 +69,7 @@ public class GoogleApiAvailability extends GoogleApiAvailabilityLight {
         return zaj(googleApi, googleApiArr).onSuccessTask(zab.zaa);
     }
 
-    @Override // com.google.android.gms.common.GoogleApiAvailabilityLight
+    @Override
     public int getClientVersion(Context context) {
         return super.getClientVersion(context);
     }
@@ -80,27 +78,27 @@ public class GoogleApiAvailability extends GoogleApiAvailabilityLight {
         return getErrorDialog(activity, i, i2, (DialogInterface.OnCancelListener) null);
     }
 
-    @Override // com.google.android.gms.common.GoogleApiAvailabilityLight
+    @Override
     public Intent getErrorResolutionIntent(Context context, int i, String str) {
         return super.getErrorResolutionIntent(context, i, str);
     }
 
-    @Override // com.google.android.gms.common.GoogleApiAvailabilityLight
+    @Override
     public PendingIntent getErrorResolutionPendingIntent(Context context, int i, int i2) {
         return super.getErrorResolutionPendingIntent(context, i, i2);
     }
 
-    @Override // com.google.android.gms.common.GoogleApiAvailabilityLight
+    @Override
     public final String getErrorString(int i) {
         return super.getErrorString(i);
     }
 
-    @Override // com.google.android.gms.common.GoogleApiAvailabilityLight
+    @Override
     public int isGooglePlayServicesAvailable(Context context) {
         return super.isGooglePlayServicesAvailable(context);
     }
 
-    @Override // com.google.android.gms.common.GoogleApiAvailabilityLight
+    @Override
     public final boolean isUserResolvableError(int i) {
         return super.isUserResolvableError(i);
     }
@@ -134,9 +132,7 @@ public class GoogleApiAvailability extends GoogleApiAvailabilityLight {
         zac(context, i, null, getErrorResolutionPendingIntent(context, i, 0, "n"));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Multi-variable type inference failed */
-    public final Dialog zaa(Context context, int i, zaj zajVar, DialogInterface.OnCancelListener onCancelListener, DialogInterface.OnClickListener onClickListener) {
+    final Dialog zaa(Context context, int i, zaj zajVar, DialogInterface.OnCancelListener onCancelListener, DialogInterface.OnClickListener onClickListener) {
         if (i == 0) {
             return null;
         }
@@ -276,8 +272,7 @@ public class GoogleApiAvailability extends GoogleApiAvailabilityLight {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zah(Activity activity, Dialog dialog, String str, DialogInterface.OnCancelListener onCancelListener) {
+    final void zah(Activity activity, Dialog dialog, String str, DialogInterface.OnCancelListener onCancelListener) {
         try {
             if (activity instanceof FragmentActivity) {
                 SupportErrorDialogFragment.newInstance(dialog, onCancelListener).show(((FragmentActivity) activity).getSupportFragmentManager(), str);
@@ -288,8 +283,7 @@ public class GoogleApiAvailability extends GoogleApiAvailabilityLight {
         ErrorDialogFragment.newInstance(dialog, onCancelListener).show(activity.getFragmentManager(), str);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zai(Context context) {
+    final void zai(Context context) {
         new zad(this, context).sendEmptyMessageDelayed(1, GameTestScriptModelKt.DEFAULT_LOGIN_AND_SPAWN_TIMEOUT_MS);
     }
 
@@ -304,7 +298,7 @@ public class GoogleApiAvailability extends GoogleApiAvailabilityLight {
         return getErrorResolutionPendingIntent(context, connectionResult.getErrorCode(), 0);
     }
 
-    @Override // com.google.android.gms.common.GoogleApiAvailabilityLight
+    @Override
     public int isGooglePlayServicesAvailable(Context context, int i) {
         return super.isGooglePlayServicesAvailable(context, i);
     }

@@ -10,7 +10,6 @@ import io.reactivex.internal.observers.BasicFuseableObserver;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.Collection;
 import java.util.concurrent.Callable;
-/* loaded from: classes5.dex */
 public final class ObservableDistinct<T, K> extends AbstractObservableWithUpstream<T, T> {
     final Callable<? extends Collection<? super K>> collectionSupplier;
     final Function<? super T, K> keySelector;
@@ -21,7 +20,7 @@ public final class ObservableDistinct<T, K> extends AbstractObservableWithUpstre
         this.collectionSupplier = callable;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     protected void subscribeActual(Observer<? super T> observer) {
         try {
             this.source.subscribe(new DistinctObserver(observer, this.keySelector, (Collection) ObjectHelper.requireNonNull(this.collectionSupplier.call(), "The collectionSupplier returned a null collection. Null values are generally not allowed in 2.x operators and sources.")));
@@ -31,7 +30,6 @@ public final class ObservableDistinct<T, K> extends AbstractObservableWithUpstre
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class DistinctObserver<T, K> extends BasicFuseableObserver<T, T> {
         final Collection<? super K> collection;
         final Function<? super T, K> keySelector;
@@ -42,7 +40,7 @@ public final class ObservableDistinct<T, K> extends AbstractObservableWithUpstre
             this.collection = collection;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             if (this.done) {
                 return;
@@ -62,7 +60,7 @@ public final class ObservableDistinct<T, K> extends AbstractObservableWithUpstre
             this.downstream.onNext(null);
         }
 
-        @Override // io.reactivex.internal.observers.BasicFuseableObserver, io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             if (this.done) {
                 RxJavaPlugins.onError(th);
@@ -73,7 +71,7 @@ public final class ObservableDistinct<T, K> extends AbstractObservableWithUpstre
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.internal.observers.BasicFuseableObserver, io.reactivex.Observer
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;
@@ -83,12 +81,12 @@ public final class ObservableDistinct<T, K> extends AbstractObservableWithUpstre
             this.downstream.onComplete();
         }
 
-        @Override // io.reactivex.internal.fuseable.QueueFuseable
+        @Override
         public int requestFusion(int i) {
             return transitiveBoundaryFusion(i);
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public T poll() throws Exception {
             T poll;
             do {
@@ -100,7 +98,7 @@ public final class ObservableDistinct<T, K> extends AbstractObservableWithUpstre
             return poll;
         }
 
-        @Override // io.reactivex.internal.observers.BasicFuseableObserver, io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public void clear() {
             this.collection.clear();
             super.clear();

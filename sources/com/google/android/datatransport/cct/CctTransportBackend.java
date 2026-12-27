@@ -56,9 +56,7 @@ import java.util.Map;
 import java.util.TimeZone;
 import java.util.zip.GZIPInputStream;
 import java.util.zip.GZIPOutputStream;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public final class CctTransportBackend implements TransportBackend {
+final class CctTransportBackend implements TransportBackend {
     private static final String ACCEPT_ENCODING_HEADER_KEY = "Accept-Encoding";
     static final String API_KEY_HEADER_KEY = "X-Goog-Api-Key";
     private static final int CONNECTION_TIME_OUT = 30000;
@@ -110,8 +108,7 @@ public final class CctTransportBackend implements TransportBackend {
         this.readTimeout = i;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public CctTransportBackend(Context context, Clock clock, Clock clock2) {
+    CctTransportBackend(Context context, Clock clock, Clock clock2) {
         this(context, clock, clock2, READ_TIME_OUT);
     }
 
@@ -133,7 +130,7 @@ public final class CctTransportBackend implements TransportBackend {
         }
     }
 
-    @Override // com.google.android.datatransport.runtime.backends.TransportBackend
+    @Override
     public EventInternal decorate(EventInternal eventInternal) {
         NetworkInfo activeNetworkInfo = this.connectivityManager.getActiveNetworkInfo();
         return eventInternal.toBuilder().addMetadata(KEY_SDK_VERSION, Build.VERSION.SDK_INT).addMetadata("model", Build.MODEL).addMetadata(KEY_HARDWARE, Build.HARDWARE).addMetadata(KEY_DEVICE, Build.DEVICE).addMetadata(KEY_PRODUCT, Build.PRODUCT).addMetadata(KEY_OS_BUILD, Build.ID).addMetadata("manufacturer", Build.MANUFACTURER).addMetadata(KEY_FINGERPRINT, Build.FINGERPRINT).addMetadata(KEY_TIMEZONE_OFFSET, getTzOffset()).addMetadata(KEY_NETWORK_TYPE, getNetTypeValue(activeNetworkInfo)).addMetadata(KEY_MOBILE_SUBTYPE, getNetSubtypeValue(activeNetworkInfo)).addMetadata(KEY_COUNTRY, Locale.getDefault().getCountry()).addMetadata("locale", Locale.getDefault().getLanguage()).addMetadata(KEY_MCC_MNC, getMccMncOrEmpty(this.applicationContext)).addMetadata(KEY_APPLICATION_BUILD, Integer.toString(getPackageVersionCode(this.applicationContext))).build();
@@ -218,7 +215,6 @@ public final class CctTransportBackend implements TransportBackend {
         return BatchedLogRequest.create(arrayList2);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public HttpResponse doSend(HttpRequest httpRequest) throws IOException {
         Logging.i(LOG_TAG, "Making request to: %s", httpRequest.url);
         HttpURLConnection httpURLConnection = (HttpURLConnection) httpRequest.url.openConnection();
@@ -307,7 +303,7 @@ public final class CctTransportBackend implements TransportBackend {
         return GZIP_CONTENT_ENCODING.equals(str) ? new GZIPInputStream(inputStream) : inputStream;
     }
 
-    @Override // com.google.android.datatransport.runtime.backends.TransportBackend
+    @Override
     public BackendResponse send(BackendRequest backendRequest) {
         BatchedLogRequest requestBody = getRequestBody(backendRequest);
         URL url = this.endPoint;
@@ -323,15 +319,15 @@ public final class CctTransportBackend implements TransportBackend {
             }
         }
         try {
-            HttpResponse httpResponse = (HttpResponse) Retries.retry(5, new HttpRequest(url, requestBody, r3), new Function() { // from class: com.google.android.datatransport.cct.CctTransportBackend$$ExternalSyntheticLambda0
-                @Override // com.google.android.datatransport.runtime.retries.Function
+            HttpResponse httpResponse = (HttpResponse) Retries.retry(5, new HttpRequest(url, requestBody, r3), new Function() {
+                @Override
                 public final Object apply(Object obj) {
                     CctTransportBackend.HttpResponse doSend;
                     doSend = CctTransportBackend.this.doSend((CctTransportBackend.HttpRequest) obj);
                     return doSend;
                 }
-            }, new RetryStrategy() { // from class: com.google.android.datatransport.cct.CctTransportBackend$$ExternalSyntheticLambda1
-                @Override // com.google.android.datatransport.runtime.retries.RetryStrategy
+            }, new RetryStrategy() {
+                @Override
                 public final Object shouldRetry(Object obj, Object obj2) {
                     return CctTransportBackend.lambda$send$0((CctTransportBackend.HttpRequest) obj, (CctTransportBackend.HttpResponse) obj2);
                 }
@@ -352,8 +348,7 @@ public final class CctTransportBackend implements TransportBackend {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ HttpRequest lambda$send$0(HttpRequest httpRequest, HttpResponse httpResponse) {
+    static HttpRequest lambda$send$0(HttpRequest httpRequest, HttpResponse httpResponse) {
         if (httpResponse.redirectUrl != null) {
             Logging.d(LOG_TAG, "Following redirect to: %s", httpResponse.redirectUrl);
             return httpRequest.withUrl(httpResponse.redirectUrl);
@@ -366,9 +361,7 @@ public final class CctTransportBackend implements TransportBackend {
         return TimeZone.getDefault().getOffset(Calendar.getInstance().getTimeInMillis()) / 1000;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class HttpResponse {
+    static final class HttpResponse {
         final int code;
         final long nextRequestMillis;
         final URL redirectUrl;
@@ -380,9 +373,7 @@ public final class CctTransportBackend implements TransportBackend {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class HttpRequest {
+    static final class HttpRequest {
         final String apiKey;
         final BatchedLogRequest requestBody;
         final URL url;

@@ -5,8 +5,6 @@ import com.google.common.collect.ImmutableMap;
 import java.io.IOException;
 import java.util.Collection;
 import java.util.Map;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zznd {
     private static final zznd zza = new zznd(zzmw.zzb(), zzmq.zzi());
     private final zzmw zzb;

@@ -17,9 +17,7 @@ import androidx.fragment.app.SpecialEffectsController;
 import androidx.fragment.app.strictmode.FragmentStrictMode;
 import androidx.lifecycle.Lifecycle;
 import androidx.lifecycle.ViewModelStoreOwner;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes2.dex */
-public class FragmentStateManager {
+class FragmentStateManager {
     static final String ARGUMENTS_KEY = "arguments";
     static final String CHILD_FRAGMENT_MANAGER_KEY = "childFragmentManager";
     static final String FRAGMENT_STATE_KEY = "state";
@@ -34,15 +32,13 @@ public class FragmentStateManager {
     private boolean mMovingToState = false;
     private int mFragmentManagerState = -1;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public FragmentStateManager(FragmentLifecycleCallbacksDispatcher fragmentLifecycleCallbacksDispatcher, FragmentStore fragmentStore, Fragment fragment) {
+    FragmentStateManager(FragmentLifecycleCallbacksDispatcher fragmentLifecycleCallbacksDispatcher, FragmentStore fragmentStore, Fragment fragment) {
         this.mDispatcher = fragmentLifecycleCallbacksDispatcher;
         this.mFragmentStore = fragmentStore;
         this.mFragment = fragment;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public FragmentStateManager(FragmentLifecycleCallbacksDispatcher fragmentLifecycleCallbacksDispatcher, FragmentStore fragmentStore, ClassLoader classLoader, FragmentFactory fragmentFactory, Bundle bundle) {
+    FragmentStateManager(FragmentLifecycleCallbacksDispatcher fragmentLifecycleCallbacksDispatcher, FragmentStore fragmentStore, ClassLoader classLoader, FragmentFactory fragmentFactory, Bundle bundle) {
         this.mDispatcher = fragmentLifecycleCallbacksDispatcher;
         this.mFragmentStore = fragmentStore;
         Fragment instantiate = ((FragmentState) bundle.getParcelable("state")).instantiate(fragmentFactory, classLoader);
@@ -58,8 +54,7 @@ public class FragmentStateManager {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public FragmentStateManager(FragmentLifecycleCallbacksDispatcher fragmentLifecycleCallbacksDispatcher, FragmentStore fragmentStore, Fragment fragment, Bundle bundle) {
+    FragmentStateManager(FragmentLifecycleCallbacksDispatcher fragmentLifecycleCallbacksDispatcher, FragmentStore fragmentStore, Fragment fragment, Bundle bundle) {
         this.mDispatcher = fragmentLifecycleCallbacksDispatcher;
         this.mFragmentStore = fragmentStore;
         this.mFragment = fragment;
@@ -74,13 +69,11 @@ public class FragmentStateManager {
         fragment.mArguments = bundle.getBundle(ARGUMENTS_KEY);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Fragment getFragment() {
+    Fragment getFragment() {
         return this.mFragment;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setFragmentManagerState(int i) {
+    void setFragmentManagerState(int i) {
         this.mFragmentManagerState = i;
     }
 
@@ -137,11 +130,8 @@ public class FragmentStateManager {
         return i;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: androidx.fragment.app.FragmentStateManager$2  reason: invalid class name */
-    /* loaded from: classes2.dex */
-    public static /* synthetic */ class AnonymousClass2 {
-        static final /* synthetic */ int[] $SwitchMap$androidx$lifecycle$Lifecycle$State;
+    static class AnonymousClass2 {
+        static final int[] $SwitchMap$androidx$lifecycle$Lifecycle$State;
 
         static {
             int[] iArr = new int[Lifecycle.State.values().length];
@@ -165,8 +155,7 @@ public class FragmentStateManager {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void moveToExpectedState() {
+    void moveToExpectedState() {
         if (this.mMovingToState) {
             if (FragmentManager.isLoggingEnabled(2)) {
                 Log.v("FragmentManager", "Ignoring re-entrant call to moveToExpectedState() for " + getFragment());
@@ -299,8 +288,7 @@ public class FragmentStateManager {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void ensureInflatedView() {
+    void ensureInflatedView() {
         if (this.mFragment.mFromLayout && this.mFragment.mInLayout && !this.mFragment.mPerformedCreateView) {
             if (FragmentManager.isLoggingEnabled(3)) {
                 Log.d("FragmentManager", "moveto CREATE_VIEW: " + this.mFragment);
@@ -323,8 +311,7 @@ public class FragmentStateManager {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void restoreState(ClassLoader classLoader) {
+    void restoreState(ClassLoader classLoader) {
         if (this.mFragment.mSavedFragmentState == null) {
             return;
         }
@@ -454,12 +441,12 @@ public class FragmentStateManager {
                 ViewCompat.requestApplyInsets(fragment3.mView);
             } else {
                 final View view = fragment3.mView;
-                view.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() { // from class: androidx.fragment.app.FragmentStateManager.1
-                    @Override // android.view.View.OnAttachStateChangeListener
+                view.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
+                    @Override
                     public void onViewDetachedFromWindow(View view2) {
                     }
 
-                    @Override // android.view.View.OnAttachStateChangeListener
+                    @Override
                     public void onViewAttachedToWindow(View view2) {
                         view.removeOnAttachStateChangeListener(this);
                         ViewCompat.requestApplyInsets(view);
@@ -551,8 +538,7 @@ public class FragmentStateManager {
         this.mDispatcher.dispatchOnFragmentStopped(this.mFragment, false);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Bundle saveState() {
+    Bundle saveState() {
         Bundle bundle = new Bundle();
         if (this.mFragment.mState == -1 && this.mFragment.mSavedFragmentState != null) {
             bundle.putAll(this.mFragment.mSavedFragmentState);
@@ -590,8 +576,7 @@ public class FragmentStateManager {
         return bundle;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Fragment.SavedState saveInstanceState() {
+    Fragment.SavedState saveInstanceState() {
         if (this.mFragment.mState > -1) {
             return new Fragment.SavedState(saveState());
         }
@@ -697,8 +682,7 @@ public class FragmentStateManager {
         this.mFragment.initState();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void addViewToContainer() {
+    void addViewToContainer() {
         Fragment findViewFragment = FragmentManager.findViewFragment(this.mFragment.mContainer);
         Fragment parentFragment = this.mFragment.getParentFragment();
         if (findViewFragment != null && !findViewFragment.equals(parentFragment)) {

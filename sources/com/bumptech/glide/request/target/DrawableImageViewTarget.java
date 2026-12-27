@@ -2,7 +2,6 @@ package com.bumptech.glide.request.target;
 
 import android.graphics.drawable.Drawable;
 import android.widget.ImageView;
-/* loaded from: classes4.dex */
 public class DrawableImageViewTarget extends ImageViewTarget<Drawable> {
     public DrawableImageViewTarget(ImageView imageView) {
         super(imageView);
@@ -13,8 +12,7 @@ public class DrawableImageViewTarget extends ImageViewTarget<Drawable> {
         super(imageView, z);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.bumptech.glide.request.target.ImageViewTarget
+    @Override
     public void setResource(Drawable drawable) {
         ((ImageView) this.view).setImageDrawable(drawable);
     }

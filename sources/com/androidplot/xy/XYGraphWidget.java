@@ -29,7 +29,6 @@ import java.util.EnumSet;
 import java.util.Iterator;
 import java.util.Map;
 import ru.mrlargha.commonui.elements.hud.presentation.view.TrainSpeedGaugeView;
-/* loaded from: classes3.dex */
 public class XYGraphWidget extends Widget {
     private static final float DEFAULT_LINE_LABEL_TEXT_SIZE_PX = PixelUtils.spToPix(15.0f);
     private static final float FUDGE = 1.0E-5f;
@@ -67,7 +66,6 @@ public class XYGraphWidget extends Widget {
     private Paint rangeSubGridLinePaint;
     private RenderStack<? extends XYSeries, ? extends XYSeriesFormatter> renderStack;
 
-    /* loaded from: classes3.dex */
     public interface CursorLabelFormatter {
         Paint getBackgroundPaint();
 
@@ -76,7 +74,6 @@ public class XYGraphWidget extends Widget {
         Paint getTextPaint();
     }
 
-    /* loaded from: classes3.dex */
     public static class LineLabelRenderer {
         public void drawLabel(Canvas canvas, LineLabelStyle lineLabelStyle, Number number, float f, float f2, boolean z) {
             int save = canvas.save();
@@ -94,7 +91,6 @@ public class XYGraphWidget extends Widget {
         }
     }
 
-    /* loaded from: classes3.dex */
     public static class LineLabelStyle {
         private Paint paint = new Paint();
         private float rotation = 0.0f;
@@ -132,14 +128,13 @@ public class XYGraphWidget extends Widget {
         }
     }
 
-    /* loaded from: classes3.dex */
     public enum Edge {
         NONE(0),
         LEFT(1),
         RIGHT(2),
         TOP(4),
         BOTTOM(8);
-        
+
         private final int value;
 
         Edge(int i) {
@@ -228,59 +223,51 @@ public class XYGraphWidget extends Widget {
         AttrUtils.setColor(typedArray, getGridBackgroundPaint(), R.styleable.xy_XYPlot_gridBackgroundColor);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public XYCoords screenToSeries(PointF pointF) {
+    protected XYCoords screenToSeries(PointF pointF) {
         if (this.plot.getBounds().isFullyDefined()) {
             return new RectRegion(this.gridRect).transform((Number) Float.valueOf(pointF.x), (Number) Float.valueOf(pointF.y), this.plot.getBounds(), false, true);
         }
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public Number screenToSeriesX(PointF pointF) {
+    protected Number screenToSeriesX(PointF pointF) {
         return screenToSeriesX(pointF.x);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public Number screenToSeriesY(PointF pointF) {
+    protected Number screenToSeriesY(PointF pointF) {
         return screenToSeriesY(pointF.y);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public Number screenToSeriesX(float f) {
+    protected Number screenToSeriesX(float f) {
         if (this.plot.getBounds().xRegion.isDefined()) {
             return new Region(Float.valueOf(this.gridRect.left), Float.valueOf(this.gridRect.right)).transform(f, this.plot.getBounds().getxRegion());
         }
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public Number screenToSeriesY(float f) {
+    protected Number screenToSeriesY(float f) {
         if (this.plot.getBounds().getyRegion().isDefined()) {
             return new Region(Float.valueOf(this.gridRect.top), Float.valueOf(this.gridRect.bottom)).transform(f, this.plot.getBounds().getyRegion(), true);
         }
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public PointF seriesToScreen(XYCoords xYCoords) {
+    protected PointF seriesToScreen(XYCoords xYCoords) {
         if (this.plot.getBounds().isFullyDefined()) {
             return this.plot.getBounds().transform(xYCoords, this.gridRect, false, true);
         }
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public float seriesToScreenX(Number number) {
+    protected float seriesToScreenX(Number number) {
         return (float) this.plot.getBounds().getxRegion().transform(number.doubleValue(), this.gridRect.left, this.gridRect.right, false);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public float seriesToScreenY(Number number) {
+    protected float seriesToScreenY(Number number) {
         return (float) this.plot.getBounds().getyRegion().transform(number.doubleValue(), this.gridRect.bottom, this.gridRect.top, true);
     }
 
-    @Override // com.androidplot.ui.widget.Widget
+    @Override
     protected void onResize(RectF rectF, RectF rectF2) {
         recalculateSizes(rectF2);
     }
@@ -293,7 +280,7 @@ public class XYGraphWidget extends Widget {
         this.labelRect = RectFUtils.applyInsets(rectF, this.lineLabelInsets);
     }
 
-    @Override // com.androidplot.ui.widget.Widget
+    @Override
     protected void doOnDraw(Canvas canvas, RectF rectF) {
         if (this.gridRect.height() <= 0.0f || this.gridRect.width() <= 0.0f) {
             return;

@@ -13,11 +13,9 @@ import kotlin.Metadata;
 import kotlin.collections.CollectionsKt;
 import kotlin.jvm.internal.Intrinsics;
 import okio.Path;
-/* compiled from: JvmSystemFileSystem.kt */
 @Metadata(d1 = {"\u0000N\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0005\n\u0002\u0010\u000e\n\u0002\b\u0003\b\u0010\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0010\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u0005H\u0016J\u0012\u0010\u0007\u001a\u0004\u0018\u00010\b2\u0006\u0010\u0006\u001a\u00020\u0005H\u0016J\u0016\u0010\t\u001a\b\u0012\u0004\u0012\u00020\u00050\n2\u0006\u0010\u000b\u001a\u00020\u0005H\u0016J\u0018\u0010\f\u001a\n\u0012\u0004\u0012\u00020\u0005\u0018\u00010\n2\u0006\u0010\u000b\u001a\u00020\u0005H\u0016J \u0010\t\u001a\n\u0012\u0004\u0012\u00020\u0005\u0018\u00010\n2\u0006\u0010\u000b\u001a\u00020\u00052\u0006\u0010\r\u001a\u00020\u000eH\u0002J\u0010\u0010\u000f\u001a\u00020\u00102\u0006\u0010\u0011\u001a\u00020\u0005H\u0016J \u0010\u0012\u001a\u00020\u00102\u0006\u0010\u0011\u001a\u00020\u00052\u0006\u0010\u0013\u001a\u00020\u000e2\u0006\u0010\u0014\u001a\u00020\u000eH\u0016J\u0010\u0010\u0015\u001a\u00020\u00162\u0006\u0010\u0011\u001a\u00020\u0005H\u0016J\u0018\u0010\u0017\u001a\u00020\u00182\u0006\u0010\u0011\u001a\u00020\u00052\u0006\u0010\u0013\u001a\u00020\u000eH\u0016J\u0018\u0010\u0019\u001a\u00020\u00182\u0006\u0010\u0011\u001a\u00020\u00052\u0006\u0010\u0014\u001a\u00020\u000eH\u0016J\u0018\u0010\u001a\u001a\u00020\u001b2\u0006\u0010\u000b\u001a\u00020\u00052\u0006\u0010\u0013\u001a\u00020\u000eH\u0016J\u0018\u0010\u001c\u001a\u00020\u001b2\u0006\u0010\u0015\u001a\u00020\u00052\u0006\u0010\u001d\u001a\u00020\u0005H\u0016J\u0018\u0010\u001e\u001a\u00020\u001b2\u0006\u0010\u0006\u001a\u00020\u00052\u0006\u0010\u0014\u001a\u00020\u000eH\u0016J\u0018\u0010\u001f\u001a\u00020\u001b2\u0006\u0010\u0015\u001a\u00020\u00052\u0006\u0010\u001d\u001a\u00020\u0005H\u0016J\b\u0010 \u001a\u00020!H\u0016J\f\u0010\"\u001a\u00020\u001b*\u00020\u0005H\u0002J\f\u0010#\u001a\u00020\u001b*\u00020\u0005H\u0002¨\u0006$"}, d2 = {"Lokio/JvmSystemFileSystem;", "Lokio/FileSystem;", "<init>", "()V", "canonicalize", "Lokio/Path;", "path", "metadataOrNull", "Lokio/FileMetadata;", "list", "", "dir", "listOrNull", "throwOnFailure", "", "openReadOnly", "Lokio/FileHandle;", UtilsKt.SCHEME_FILE, "openReadWrite", "mustCreate", "mustExist", "source", "Lokio/Source;", "sink", "Lokio/Sink;", "appendingSink", "createDirectory", "", "atomicMove", TypedValues.AttributesType.S_TARGET, "delete", "createSymlink", "toString", "", "requireExist", "requireCreate", "okio"}, k = 1, mv = {2, 2, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public class JvmSystemFileSystem extends FileSystem {
-    @Override // okio.FileSystem
+    @Override
     public Path canonicalize(Path path) {
         Intrinsics.checkNotNullParameter(path, "path");
         File canonicalFile = path.toFile().getCanonicalFile();
@@ -29,7 +27,7 @@ public class JvmSystemFileSystem extends FileSystem {
         return Path.Companion.get$default(companion, canonicalFile, false, 1, (Object) null);
     }
 
-    @Override // okio.FileSystem
+    @Override
     public FileMetadata metadataOrNull(Path path) {
         Intrinsics.checkNotNullParameter(path, "path");
         File file = path.toFile();
@@ -43,7 +41,7 @@ public class JvmSystemFileSystem extends FileSystem {
         return null;
     }
 
-    @Override // okio.FileSystem
+    @Override
     public List<Path> list(Path dir) {
         Intrinsics.checkNotNullParameter(dir, "dir");
         List<Path> list = list(dir, true);
@@ -51,7 +49,7 @@ public class JvmSystemFileSystem extends FileSystem {
         return list;
     }
 
-    @Override // okio.FileSystem
+    @Override
     public List<Path> listOrNull(Path dir) {
         Intrinsics.checkNotNullParameter(dir, "dir");
         return list(dir, false);
@@ -79,13 +77,13 @@ public class JvmSystemFileSystem extends FileSystem {
         return arrayList2;
     }
 
-    @Override // okio.FileSystem
+    @Override
     public FileHandle openReadOnly(Path file) {
         Intrinsics.checkNotNullParameter(file, "file");
         return new JvmFileHandle(false, new RandomAccessFile(file.toFile(), "r"));
     }
 
-    @Override // okio.FileSystem
+    @Override
     public FileHandle openReadWrite(Path file, boolean z, boolean z2) {
         Intrinsics.checkNotNullParameter(file, "file");
         if (z && z2) {
@@ -100,13 +98,13 @@ public class JvmSystemFileSystem extends FileSystem {
         return new JvmFileHandle(true, new RandomAccessFile(file.toFile(), "rw"));
     }
 
-    @Override // okio.FileSystem
+    @Override
     public Source source(Path file) {
         Intrinsics.checkNotNullParameter(file, "file");
         return Okio.source(file.toFile());
     }
 
-    @Override // okio.FileSystem
+    @Override
     public Sink sink(Path file, boolean z) {
         Sink sink$default;
         Intrinsics.checkNotNullParameter(file, "file");
@@ -117,7 +115,7 @@ public class JvmSystemFileSystem extends FileSystem {
         return sink$default;
     }
 
-    @Override // okio.FileSystem
+    @Override
     public Sink appendingSink(Path file, boolean z) {
         Intrinsics.checkNotNullParameter(file, "file");
         if (z) {
@@ -126,7 +124,7 @@ public class JvmSystemFileSystem extends FileSystem {
         return Okio.sink(file.toFile(), true);
     }
 
-    @Override // okio.FileSystem
+    @Override
     public void createDirectory(Path dir, boolean z) {
         Intrinsics.checkNotNullParameter(dir, "dir");
         if (dir.toFile().mkdir()) {
@@ -141,7 +139,7 @@ public class JvmSystemFileSystem extends FileSystem {
         }
     }
 
-    @Override // okio.FileSystem
+    @Override
     public void atomicMove(Path source, Path target) {
         Intrinsics.checkNotNullParameter(source, "source");
         Intrinsics.checkNotNullParameter(target, "target");
@@ -150,7 +148,7 @@ public class JvmSystemFileSystem extends FileSystem {
         }
     }
 
-    @Override // okio.FileSystem
+    @Override
     public void delete(Path path, boolean z) {
         Intrinsics.checkNotNullParameter(path, "path");
         if (Thread.interrupted()) {
@@ -168,7 +166,7 @@ public class JvmSystemFileSystem extends FileSystem {
         }
     }
 
-    @Override // okio.FileSystem
+    @Override
     public void createSymlink(Path source, Path target) {
         Intrinsics.checkNotNullParameter(source, "source");
         Intrinsics.checkNotNullParameter(target, "target");

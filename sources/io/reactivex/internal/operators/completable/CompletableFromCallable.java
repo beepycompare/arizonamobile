@@ -7,7 +7,6 @@ import io.reactivex.disposables.Disposables;
 import io.reactivex.exceptions.Exceptions;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.Callable;
-/* loaded from: classes5.dex */
 public final class CompletableFromCallable extends Completable {
     final Callable<?> callable;
 
@@ -15,7 +14,7 @@ public final class CompletableFromCallable extends Completable {
         this.callable = callable;
     }
 
-    @Override // io.reactivex.Completable
+    @Override
     protected void subscribeActual(CompletableObserver completableObserver) {
         Disposable empty = Disposables.empty();
         completableObserver.onSubscribe(empty);

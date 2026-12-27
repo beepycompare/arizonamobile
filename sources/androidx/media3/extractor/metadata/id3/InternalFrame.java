@@ -1,7 +1,6 @@
 package androidx.media3.extractor.metadata.id3;
 
 import java.util.Objects;
-/* loaded from: classes3.dex */
 public final class InternalFrame extends Id3Frame {
     public static final String ID = "----";
     public final String description;
@@ -37,7 +36,7 @@ public final class InternalFrame extends Id3Frame {
         return hashCode2 + (str3 != null ? str3.hashCode() : 0);
     }
 
-    @Override // androidx.media3.extractor.metadata.id3.Id3Frame
+    @Override
     public String toString() {
         return this.id + ": domain=" + this.domain + ", description=" + this.description;
     }

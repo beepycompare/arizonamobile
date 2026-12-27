@@ -28,9 +28,7 @@ import ru.mrlargha.commonui.elements.inventory.presentation.adapter.DraggedItem;
 import ru.mrlargha.commonui.utils.InventoryDragState;
 import ru.mrlargha.commonui.utils.ItemsInfo;
 import ru.mrlargha.commonui.utils.UtilsKt;
-/* compiled from: SendItemsViewHolder.kt */
 @Metadata(d1 = {"\u0000Y\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u000b\n\u0002\b\u0002*\u0001\u0019\u0018\u00002\u00020\u0001BG\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0012\u0010\u0004\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u00070\u0005\u0012\u0012\u0010\b\u001a\u000e\u0012\u0004\u0012\u00020\t\u0012\u0004\u0012\u00020\u00070\u0005\u0012\u0006\u0010\n\u001a\u00020\u000b\u0012\u0006\u0010\f\u001a\u00020\r¢\u0006\u0004\b\u000e\u0010\u000fJ\u0016\u0010\u001e\u001a\u00020\u00072\u0006\u0010\u001f\u001a\u00020\u00062\u0006\u0010 \u001a\u00020!J\u0006\u0010\"\u001a\u00020\u0007R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\u0004\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u00070\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\b\u001a\u000e\u0012\u0004\u0012\u00020\t\u0012\u0004\u0012\u00020\u00070\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0011X\u0082D¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0011X\u0082D¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\u0011X\u0082\u000e¢\u0006\u0002\n\u0000R\u0011\u0010\u0014\u001a\u00020\u0015¢\u0006\b\n\u0000\u001a\u0004\b\u0016\u0010\u0017R\u0010\u0010\u0018\u001a\u00020\u0019X\u0082\u0004¢\u0006\u0004\n\u0002\u0010\u001aR\u0010\u0010\u001b\u001a\u0004\u0018\u00010\u001cX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u001d\u001a\u0004\u0018\u00010\u001cX\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006#"}, d2 = {"Lru/mrlargha/commonui/elements/trade/presentation/viewholder/SendItemsViewHolder;", "Landroidx/recyclerview/widget/RecyclerView$ViewHolder;", "binding", "Lru/mrlargha/commonui/databinding/ItemInventoryBinding;", "onItemClicked", "Lkotlin/Function1;", "Lru/mrlargha/commonui/elements/inventory/domain/models/InventoryItem;", "", "onItemDropped", "Lru/mrlargha/commonui/elements/inventory/presentation/adapter/DraggedItem;", "context", "Landroid/content/Context;", "recyclerView", "Landroidx/recyclerview/widget/RecyclerView;", "<init>", "(Lru/mrlargha/commonui/databinding/ItemInventoryBinding;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Landroid/content/Context;Landroidx/recyclerview/widget/RecyclerView;)V", "scrollSpeed", "", "edgeHeight", "scrollDirection", "scrollHandler", "Landroid/os/Handler;", "getScrollHandler", "()Landroid/os/Handler;", "scrollRunnable", "ru/mrlargha/commonui/elements/trade/presentation/viewholder/SendItemsViewHolder$scrollRunnable$1", "Lru/mrlargha/commonui/elements/trade/presentation/viewholder/SendItemsViewHolder$scrollRunnable$1;", "loadImageJob", "Lkotlinx/coroutines/Job;", "effectLoadJob", "bind", "itemVal", "isDragEnabled", "", "recycle", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class SendItemsViewHolder extends RecyclerView.ViewHolder {
     private final ItemInventoryBinding binding;
     private final Context context;
@@ -45,9 +43,6 @@ public final class SendItemsViewHolder extends RecyclerView.ViewHolder {
     private final SendItemsViewHolder$scrollRunnable$1 scrollRunnable;
     private final int scrollSpeed;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r2v5, types: [ru.mrlargha.commonui.elements.trade.presentation.viewholder.SendItemsViewHolder$scrollRunnable$1] */
     public SendItemsViewHolder(ItemInventoryBinding binding, Function1<? super InventoryItem, Unit> onItemClicked, Function1<? super DraggedItem, Unit> onItemDropped, Context context, RecyclerView recyclerView) {
         super(binding.getRoot());
         Intrinsics.checkNotNullParameter(binding, "binding");
@@ -64,8 +59,8 @@ public final class SendItemsViewHolder extends RecyclerView.ViewHolder {
         this.edgeHeight = 100;
         this.scrollDirection = 1;
         this.scrollHandler = new Handler(Looper.getMainLooper());
-        this.scrollRunnable = new Runnable() { // from class: ru.mrlargha.commonui.elements.trade.presentation.viewholder.SendItemsViewHolder$scrollRunnable$1
-            @Override // java.lang.Runnable
+        this.scrollRunnable = new Runnable() {
+            @Override
             public void run() {
                 RecyclerView recyclerView2;
                 int i;
@@ -93,24 +88,24 @@ public final class SendItemsViewHolder extends RecyclerView.ViewHolder {
         if (job != null) {
             Job.cancel$default(job, (CancellationException) null, 1, (Object) null);
         }
-        itemInventoryBinding.getRoot().setOnLongClickListener(new View.OnLongClickListener() { // from class: ru.mrlargha.commonui.elements.trade.presentation.viewholder.SendItemsViewHolder$$ExternalSyntheticLambda0
-            @Override // android.view.View.OnLongClickListener
+        itemInventoryBinding.getRoot().setOnLongClickListener(new View.OnLongClickListener() {
+            @Override
             public final boolean onLongClick(View view) {
                 boolean bind$lambda$0$0;
                 bind$lambda$0$0 = SendItemsViewHolder.bind$lambda$0$0(InventoryItem.this, z, view);
                 return bind$lambda$0$0;
             }
         });
-        itemInventoryBinding.getRoot().setOnDragListener(new View.OnDragListener() { // from class: ru.mrlargha.commonui.elements.trade.presentation.viewholder.SendItemsViewHolder$$ExternalSyntheticLambda1
-            @Override // android.view.View.OnDragListener
+        itemInventoryBinding.getRoot().setOnDragListener(new View.OnDragListener() {
+            @Override
             public final boolean onDrag(View view, DragEvent dragEvent) {
                 boolean bind$lambda$0$1;
                 bind$lambda$0$1 = SendItemsViewHolder.bind$lambda$0$1(SendItemsViewHolder.this, view, dragEvent);
                 return bind$lambda$0$1;
             }
         });
-        itemInventoryBinding.getRoot().setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.trade.presentation.viewholder.SendItemsViewHolder$$ExternalSyntheticLambda2
-            @Override // android.view.View.OnClickListener
+        itemInventoryBinding.getRoot().setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 SendItemsViewHolder.bind$lambda$0$2(InventoryItem.this, this, view);
             }
@@ -151,7 +146,6 @@ public final class SendItemsViewHolder extends RecyclerView.ViewHolder {
         this.effectLoadJob = UtilKt.setInventoryItemEffect(itemInventoryBinding, itemVal);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final boolean bind$lambda$0$0(InventoryItem inventoryItem, boolean z, View view) {
         if (inventoryItem.getItem() == null || !z) {
             return false;
@@ -161,7 +155,6 @@ public final class SendItemsViewHolder extends RecyclerView.ViewHolder {
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final boolean bind$lambda$0$1(SendItemsViewHolder sendItemsViewHolder, View view, DragEvent dragEvent) {
         int action = dragEvent.getAction();
         if (action == 1) {
@@ -212,7 +205,6 @@ public final class SendItemsViewHolder extends RecyclerView.ViewHolder {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void bind$lambda$0$2(InventoryItem inventoryItem, SendItemsViewHolder sendItemsViewHolder, View view) {
         Integer available = inventoryItem.getAvailable();
         if ((available != null && available.intValue() == 0) || inventoryItem.getItem() == null) {

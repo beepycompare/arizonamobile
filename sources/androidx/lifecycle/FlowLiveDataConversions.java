@@ -10,9 +10,7 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlinx.coroutines.flow.Flow;
 import kotlinx.coroutines.flow.FlowKt;
 import kotlinx.coroutines.flow.StateFlow;
-/* compiled from: FlowLiveData.kt */
 @Metadata(d1 = {"\u0000\"\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\u001a2\u0010\u0000\u001a\b\u0012\u0004\u0012\u0002H\u00020\u0001\"\u0004\b\u0000\u0010\u0002*\b\u0012\u0004\u0012\u0002H\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u0007H\u0007\u001a\u001c\u0010\b\u001a\b\u0012\u0004\u0012\u0002H\u00020\u0003\"\u0004\b\u0000\u0010\u0002*\b\u0012\u0004\u0012\u0002H\u00020\u0001\u001a0\u0010\u0000\u001a\b\u0012\u0004\u0012\u0002H\u00020\u0001\"\u0004\b\u0000\u0010\u0002*\b\u0012\u0004\u0012\u0002H\u00020\u00032\u0006\u0010\t\u001a\u00020\n2\b\b\u0002\u0010\u0004\u001a\u00020\u0005H\u0007¨\u0006\u000b"}, d2 = {"asLiveData", "Landroidx/lifecycle/LiveData;", ExifInterface.GPS_DIRECTION_TRUE, "Lkotlinx/coroutines/flow/Flow;", "context", "Lkotlin/coroutines/CoroutineContext;", "timeoutInMs", "", "asFlow", "timeout", "Ljava/time/Duration;", "lifecycle-livedata"}, k = 2, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class FlowLiveDataConversions {
     public static final <T> LiveData<T> asLiveData(Flow<? extends T> flow) {
         Intrinsics.checkNotNullParameter(flow, "<this>");
@@ -25,7 +23,7 @@ public final class FlowLiveDataConversions {
         return asLiveData$default(flow, context, 0L, 2, (Object) null);
     }
 
-    public static /* synthetic */ LiveData asLiveData$default(Flow flow, CoroutineContext coroutineContext, long j, int i, Object obj) {
+    public static LiveData asLiveData$default(Flow flow, CoroutineContext coroutineContext, long j, int i, Object obj) {
         if ((i & 1) != 0) {
             coroutineContext = EmptyCoroutineContext.INSTANCE;
         }
@@ -35,7 +33,6 @@ public final class FlowLiveDataConversions {
         return asLiveData(flow, coroutineContext, j);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public static final <T> LiveData<T> asLiveData(Flow<? extends T> flow, CoroutineContext context, long j) {
         Intrinsics.checkNotNullParameter(flow, "<this>");
         Intrinsics.checkNotNullParameter(context, "context");
@@ -55,7 +52,7 @@ public final class FlowLiveDataConversions {
         return FlowKt.conflate(FlowKt.callbackFlow(new FlowLiveDataConversions$asFlow$1(liveData, null)));
     }
 
-    public static /* synthetic */ LiveData asLiveData$default(Flow flow, Duration duration, CoroutineContext coroutineContext, int i, Object obj) {
+    public static LiveData asLiveData$default(Flow flow, Duration duration, CoroutineContext coroutineContext, int i, Object obj) {
         if ((i & 2) != 0) {
             coroutineContext = EmptyCoroutineContext.INSTANCE;
         }

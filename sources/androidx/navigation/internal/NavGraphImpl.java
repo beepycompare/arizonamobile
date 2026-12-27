@@ -24,9 +24,7 @@ import kotlin.sequences.SequencesKt;
 import kotlin.text.StringsKt;
 import kotlinx.serialization.KSerializer;
 import kotlinx.serialization.SerializersKt;
-/* compiled from: NavGraphImpl.kt */
 @Metadata(d1 = {"\u0000z\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0005\n\u0002\u0010\u000e\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0010\u001e\n\u0000\n\u0002\u0010\u0011\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010)\n\u0002\b\u0013\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\b\u0000\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J/\u0010\u0019\u001a\u0004\u0018\u00010\u001a2\u0006\u0010\u001b\u001a\u00020\u00142\u0006\u0010\u001c\u001a\u00020\u001d2\u0006\u0010\u001e\u001a\u00020\u001d2\u0006\u0010\u001f\u001a\u00020\nH\u0001¢\u0006\u0002\b J9\u0010!\u001a\u0004\u0018\u00010\u001a2\b\u0010\"\u001a\u0004\u0018\u00010\u001a2\u0006\u0010#\u001a\u00020$2\u0006\u0010\u001c\u001a\u00020\u001d2\u0006\u0010\u001e\u001a\u00020\u001d2\u0006\u0010\u001f\u001a\u00020\nH\u0001¢\u0006\u0002\b%J!\u0010&\u001a\u0004\u0018\u00010\u001a2\b\u0010'\u001a\u0004\u0018\u00010\u001a2\u0006\u0010#\u001a\u00020$H\u0001¢\u0006\u0002\b(J\u0015\u0010)\u001a\u00020*2\u0006\u0010+\u001a\u00020\nH\u0000¢\u0006\u0002\b,J\u001d\u0010-\u001a\u00020*2\u000e\u0010\b\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\n0.H\u0000¢\u0006\u0002\b/J#\u0010-\u001a\u00020*2\u0012\u0010\b\u001a\n\u0012\u0006\b\u0001\u0012\u00020\n00\"\u00020\nH\u0000¢\u0006\u0004\b/\u00101J\u0017\u00102\u001a\u0004\u0018\u00010\n2\u0006\u00103\u001a\u00020\u000eH\u0000¢\u0006\u0002\b4J5\u00105\u001a\u0004\u0018\u00010\n2\u0006\u00103\u001a\u00020\u000e2\b\u0010\u001f\u001a\u0004\u0018\u00010\n2\u0006\u0010\u001c\u001a\u00020\u001d2\n\b\u0002\u00106\u001a\u0004\u0018\u00010\nH\u0000¢\u0006\u0002\b7J\u0019\u00102\u001a\u0004\u0018\u00010\n2\b\u0010\u001b\u001a\u0004\u0018\u00010\u0014H\u0000¢\u0006\u0002\b4J\u001b\u00102\u001a\u0004\u0018\u00010\n2\n\u0010\u001b\u001a\u0006\u0012\u0002\b\u000308H\u0000¢\u0006\u0002\b4J!\u00102\u001a\u0004\u0018\u00010\n\"\u0004\b\u0000\u001092\b\u0010\u001b\u001a\u0004\u0018\u0001H9H\u0000¢\u0006\u0004\b4\u0010:J\u001f\u00102\u001a\u0004\u0018\u00010\n2\u0006\u0010\u001b\u001a\u00020\u00142\u0006\u0010;\u001a\u00020\u001dH\u0001¢\u0006\u0002\b4J\u0013\u0010<\u001a\b\u0012\u0004\u0012\u00020\n0=H\u0000¢\u0006\u0002\b>J\u0015\u0010?\u001a\u00020*2\u0006\u0010@\u001a\u00020\u0003H\u0000¢\u0006\u0002\bAJ\u0015\u0010B\u001a\u00020*2\u0006\u0010+\u001a\u00020\nH\u0000¢\u0006\u0002\bCJ\r\u0010D\u001a\u00020*H\u0000¢\u0006\u0002\bEJ\u0015\u0010F\u001a\u00020\u00142\u0006\u0010G\u001a\u00020\u0014H\u0000¢\u0006\u0002\bHJ\u0015\u0010L\u001a\u00020*2\u0006\u0010\r\u001a\u00020\u000eH\u0000¢\u0006\u0002\bMJ\u0015\u0010L\u001a\u00020*2\u0006\u0010N\u001a\u00020\u0014H\u0000¢\u0006\u0002\bMJ%\u0010L\u001a\u00020*\"\b\b\u0000\u00109*\u00020\u00012\f\u0010N\u001a\b\u0012\u0004\u0012\u0002H908H\u0000¢\u0006\u0002\bMJ!\u0010L\u001a\u00020*\"\b\b\u0000\u00109*\u00020\u00012\u0006\u0010N\u001a\u0002H9H\u0000¢\u0006\u0004\bM\u0010OJ5\u0010L\u001a\u00020*\"\u0004\b\u0000\u001092\f\u0010P\u001a\b\u0012\u0004\u0012\u0002H90Q2\u0012\u0010R\u001a\u000e\u0012\u0004\u0012\u00020\n\u0012\u0004\u0012\u00020\u00140SH\u0000¢\u0006\u0002\bMR\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007R\u001c\u0010\b\u001a\b\u0012\u0004\u0012\u00020\n0\t8AX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u001a\u0010\r\u001a\u00020\u000eX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u000f\u0010\u0010\"\u0004\b\u0011\u0010\u0012R\u001c\u0010\u0013\u001a\u0004\u0018\u00010\u0014X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0015\u0010\u0016\"\u0004\b\u0017\u0010\u0018R$\u0010I\u001a\u00020\u000e2\u0006\u0010\r\u001a\u00020\u000e8@@@X\u0080\u000e¢\u0006\f\u001a\u0004\bJ\u0010\u0010\"\u0004\bK\u0010\u0012R(\u0010T\u001a\u0004\u0018\u00010\u00142\b\u0010N\u001a\u0004\u0018\u00010\u0014@@X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bU\u0010\u0016\"\u0004\bV\u0010\u0018R\u0014\u0010W\u001a\u00020\u00148AX\u0080\u0004¢\u0006\u0006\u001a\u0004\bX\u0010\u0016¨\u0006Y"}, d2 = {"Landroidx/navigation/internal/NavGraphImpl;", "", "graph", "Landroidx/navigation/NavGraph;", "<init>", "(Landroidx/navigation/NavGraph;)V", "getGraph", "()Landroidx/navigation/NavGraph;", "nodes", "Landroidx/collection/SparseArrayCompat;", "Landroidx/navigation/NavDestination;", "getNodes$navigation_common_release", "()Landroidx/collection/SparseArrayCompat;", "startDestId", "", "getStartDestId$navigation_common_release", "()I", "setStartDestId$navigation_common_release", "(I)V", "startDestIdName", "", "getStartDestIdName$navigation_common_release", "()Ljava/lang/String;", "setStartDestIdName$navigation_common_release", "(Ljava/lang/String;)V", "matchRouteComprehensive", "Landroidx/navigation/NavDestination$DeepLinkMatch;", "route", "searchChildren", "", "searchParent", "lastVisited", "matchRouteComprehensive$navigation_common_release", "matchDeepLinkComprehensive", "bestMatch", "navDeepLinkRequest", "Landroidx/navigation/NavDeepLinkRequest;", "matchDeepLinkComprehensive$navigation_common_release", "matchDeepLink", "superBestMatch", "matchDeepLink$navigation_common_release", "addDestination", "", "node", "addDestination$navigation_common_release", "addDestinations", "", "addDestinations$navigation_common_release", "", "([Landroidx/navigation/NavDestination;)V", "findNode", "resId", "findNode$navigation_common_release", "findNodeComprehensive", "matchingDest", "findNodeComprehensive$navigation_common_release", "Lkotlin/reflect/KClass;", ExifInterface.GPS_DIRECTION_TRUE, "(Ljava/lang/Object;)Landroidx/navigation/NavDestination;", "searchParents", "iterator", "", "iterator$navigation_common_release", "addAll", "other", "addAll$navigation_common_release", "remove", "remove$navigation_common_release", "clear", "clear$navigation_common_release", "getDisplayName", "superName", "getDisplayName$navigation_common_release", "startDestinationId", "getStartDestinationId$navigation_common_release", "setStartDestinationId$navigation_common_release", "setStartDestination", "setStartDestination$navigation_common_release", "startDestRoute", "(Ljava/lang/Object;)V", "serializer", "Lkotlinx/serialization/KSerializer;", "parseRoute", "Lkotlin/Function1;", "startDestinationRoute", "getStartDestinationRoute$navigation_common_release", "setStartDestinationRoute$navigation_common_release", "startDestDisplayName", "getStartDestDisplayName$navigation_common_release", "navigation-common_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class NavGraphImpl {
     private final NavGraph graph;
     private final SparseArrayCompat<NavDestination> nodes;
@@ -172,58 +170,90 @@ public final class NavGraphImpl {
         return findNodeComprehensive$navigation_common_release$default(this, i, this.graph, false, null, 8, null);
     }
 
-    public static /* synthetic */ NavDestination findNodeComprehensive$navigation_common_release$default(NavGraphImpl navGraphImpl, int i, NavDestination navDestination, boolean z, NavDestination navDestination2, int i2, Object obj) {
+    public static NavDestination findNodeComprehensive$navigation_common_release$default(NavGraphImpl navGraphImpl, int i, NavDestination navDestination, boolean z, NavDestination navDestination2, int i2, Object obj) {
         if ((i2 & 8) != 0) {
             navDestination2 = null;
         }
         return navGraphImpl.findNodeComprehensive$navigation_common_release(i, navDestination, z, navDestination2);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x0022, code lost:
-        if (r0 != null) goto L7;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final NavDestination findNodeComprehensive$navigation_common_release(int i, NavDestination navDestination, boolean z, NavDestination navDestination2) {
-        NavDestination navDestination3;
-        NavDestination navDestination4 = this.nodes.get(i);
-        if (navDestination2 != null) {
-            if (!Intrinsics.areEqual(navDestination4, navDestination2) || !Intrinsics.areEqual(navDestination4.getParent(), navDestination2.getParent())) {
-                navDestination4 = null;
-                if (z) {
-                    Iterator it = SequencesKt.asSequence(SparseArrayKt.valueIterator(this.nodes)).iterator();
-                    while (true) {
-                        if (!it.hasNext()) {
-                            navDestination4 = null;
-                            break;
-                        }
-                        NavDestination navDestination5 = (NavDestination) it.next();
-                        if (!(navDestination5 instanceof NavGraph) || Intrinsics.areEqual(navDestination5, navDestination)) {
-                            navDestination3 = null;
-                            continue;
-                        } else {
-                            navDestination3 = ((NavGraph) navDestination5).findNodeComprehensive(i, this.graph, true, navDestination2);
-                            continue;
-                        }
-                        if (navDestination3 != null) {
-                            navDestination4 = navDestination3;
-                            break;
-                        }
-                    }
-                }
-                if (navDestination4 == null) {
-                    if (this.graph.getParent() == null || Intrinsics.areEqual(this.graph.getParent(), navDestination)) {
-                        return null;
-                    }
-                    NavGraph parent = this.graph.getParent();
-                    Intrinsics.checkNotNull(parent);
-                    return parent.findNodeComprehensive(i, this.graph, z, navDestination2);
-                }
-                return navDestination4;
-            }
-            return navDestination4;
-        }
+    public final androidx.navigation.NavDestination findNodeComprehensive$navigation_common_release(int r6, androidx.navigation.NavDestination r7, boolean r8, androidx.navigation.NavDestination r9) {
+        /*
+            r5 = this;
+            androidx.collection.SparseArrayCompat<androidx.navigation.NavDestination> r0 = r5.nodes
+            java.lang.Object r0 = r0.get(r6)
+            androidx.navigation.NavDestination r0 = (androidx.navigation.NavDestination) r0
+            r1 = 0
+            if (r9 == 0) goto L22
+            boolean r2 = kotlin.jvm.internal.Intrinsics.areEqual(r0, r9)
+            if (r2 == 0) goto L20
+            androidx.navigation.NavGraph r2 = r0.getParent()
+            androidx.navigation.NavGraph r3 = r9.getParent()
+            boolean r2 = kotlin.jvm.internal.Intrinsics.areEqual(r2, r3)
+            if (r2 == 0) goto L20
+            goto L24
+        L20:
+            r0 = r1
+            goto L25
+        L22:
+            if (r0 == 0) goto L25
+        L24:
+            return r0
+        L25:
+            if (r8 == 0) goto L5d
+            androidx.collection.SparseArrayCompat<androidx.navigation.NavDestination> r0 = r5.nodes
+            java.util.Iterator r0 = androidx.collection.SparseArrayKt.valueIterator(r0)
+            kotlin.sequences.Sequence r0 = kotlin.sequences.SequencesKt.asSequence(r0)
+            java.util.Iterator r0 = r0.iterator()
+        L35:
+            boolean r2 = r0.hasNext()
+            if (r2 == 0) goto L5c
+            java.lang.Object r2 = r0.next()
+            androidx.navigation.NavDestination r2 = (androidx.navigation.NavDestination) r2
+            boolean r3 = r2 instanceof androidx.navigation.NavGraph
+            if (r3 == 0) goto L57
+            boolean r3 = kotlin.jvm.internal.Intrinsics.areEqual(r2, r7)
+            if (r3 != 0) goto L57
+            androidx.navigation.NavGraph r2 = (androidx.navigation.NavGraph) r2
+            androidx.navigation.NavGraph r3 = r5.graph
+            androidx.navigation.NavDestination r3 = (androidx.navigation.NavDestination) r3
+            r4 = 1
+            androidx.navigation.NavDestination r2 = r2.findNodeComprehensive(r6, r3, r4, r9)
+            goto L58
+        L57:
+            r2 = r1
+        L58:
+            if (r2 == 0) goto L35
+            r0 = r2
+            goto L5d
+        L5c:
+            r0 = r1
+        L5d:
+            if (r0 != 0) goto L86
+            androidx.navigation.NavGraph r0 = r5.graph
+            androidx.navigation.NavGraph r0 = r0.getParent()
+            if (r0 == 0) goto L85
+            androidx.navigation.NavGraph r0 = r5.graph
+            androidx.navigation.NavGraph r0 = r0.getParent()
+            boolean r7 = kotlin.jvm.internal.Intrinsics.areEqual(r0, r7)
+            if (r7 != 0) goto L85
+            androidx.navigation.NavGraph r7 = r5.graph
+            androidx.navigation.NavGraph r7 = r7.getParent()
+            kotlin.jvm.internal.Intrinsics.checkNotNull(r7)
+            androidx.navigation.NavGraph r5 = r5.graph
+            androidx.navigation.NavDestination r5 = (androidx.navigation.NavDestination) r5
+            androidx.navigation.NavDestination r5 = r7.findNodeComprehensive(r6, r5, r8, r9)
+            return r5
+        L85:
+            return r1
+        L86:
+            return r0
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.navigation.internal.NavGraphImpl.findNodeComprehensive$navigation_common_release(int, androidx.navigation.NavDestination, boolean, androidx.navigation.NavDestination):androidx.navigation.NavDestination");
     }
 
     public final NavDestination findNode$navigation_common_release(String str) {
@@ -338,16 +368,15 @@ public final class NavGraphImpl {
 
     public final <T> void setStartDestination$navigation_common_release(KClass<T> startDestRoute) {
         Intrinsics.checkNotNullParameter(startDestRoute, "startDestRoute");
-        setStartDestination$navigation_common_release(SerializersKt.serializer(startDestRoute), new Function1() { // from class: androidx.navigation.internal.NavGraphImpl$$ExternalSyntheticLambda1
-            @Override // kotlin.jvm.functions.Function1
+        setStartDestination$navigation_common_release(SerializersKt.serializer(startDestRoute), new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return NavGraphImpl.setStartDestination$lambda$12((NavDestination) obj);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final String setStartDestination$lambda$12(NavDestination startDestination) {
+    static final String setStartDestination$lambda$12(NavDestination startDestination) {
         Intrinsics.checkNotNullParameter(startDestination, "startDestination");
         String route = startDestination.getRoute();
         Intrinsics.checkNotNull(route);
@@ -356,16 +385,15 @@ public final class NavGraphImpl {
 
     public final <T> void setStartDestination$navigation_common_release(final T startDestRoute) {
         Intrinsics.checkNotNullParameter(startDestRoute, "startDestRoute");
-        setStartDestination$navigation_common_release(SerializersKt.serializer(Reflection.getOrCreateKotlinClass(startDestRoute.getClass())), new Function1() { // from class: androidx.navigation.internal.NavGraphImpl$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        setStartDestination$navigation_common_release(SerializersKt.serializer(Reflection.getOrCreateKotlinClass(startDestRoute.getClass())), new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return NavGraphImpl.setStartDestination$lambda$14(startDestRoute, (NavDestination) obj);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final String setStartDestination$lambda$14(Object obj, NavDestination startDestination) {
+    static final String setStartDestination$lambda$14(Object obj, NavDestination startDestination) {
         Intrinsics.checkNotNullParameter(startDestination, "startDestination");
         Map<String, NavArgument> arguments = startDestination.getArguments();
         LinkedHashMap linkedHashMap = new LinkedHashMap(MapsKt.mapCapacity(arguments.size()));

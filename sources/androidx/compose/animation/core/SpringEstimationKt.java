@@ -3,9 +3,7 @@ package androidx.compose.animation.core;
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
 import kotlin.Metadata;
 import kotlin.jvm.functions.Function1;
-/* compiled from: SpringEstimation.kt */
 @Metadata(d1 = {"\u0000(\n\u0000\n\u0002\u0010\t\n\u0002\b\u0002\n\u0002\u0010\u0007\n\u0002\b\u0004\n\u0002\u0010\u0006\n\u0002\b\u0010\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\u001a0\u0010\u0002\u001a\u00020\u00012\u0006\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u00042\u0006\u0010\u0006\u001a\u00020\u00042\u0006\u0010\u0007\u001a\u00020\u00042\u0006\u0010\b\u001a\u00020\u0004H\u0007\u001a0\u0010\u0002\u001a\u00020\u00012\u0006\u0010\u0003\u001a\u00020\t2\u0006\u0010\u0005\u001a\u00020\t2\u0006\u0010\u0006\u001a\u00020\t2\u0006\u0010\u0007\u001a\u00020\t2\u0006\u0010\b\u001a\u00020\tH\u0007\u001a8\u0010\u0002\u001a\u00020\u00012\u0006\u0010\n\u001a\u00020\t2\u0006\u0010\u000b\u001a\u00020\t2\u0006\u0010\f\u001a\u00020\t2\u0006\u0010\u0006\u001a\u00020\t2\u0006\u0010\u0007\u001a\u00020\t2\u0006\u0010\b\u001a\u00020\tH\u0007\u001a0\u0010\r\u001a\u00020\t2\u0006\u0010\u000e\u001a\u00020\t2\u0006\u0010\u000f\u001a\u00020\t2\u0006\u0010\u0010\u001a\u00020\t2\u0006\u0010\u0011\u001a\u00020\t2\u0006\u0010\b\u001a\u00020\tH\u0002\u001a(\u0010\u0012\u001a\u00020\t2\u0006\u0010\u000e\u001a\u00020\t2\u0006\u0010\u0010\u001a\u00020\t2\u0006\u0010\u0011\u001a\u00020\t2\u0006\u0010\b\u001a\u00020\tH\u0002\u001a0\u0010\u0013\u001a\u00020\t2\u0006\u0010\u000e\u001a\u00020\t2\u0006\u0010\u0014\u001a\u00020\t2\u0006\u0010\u0010\u001a\u00020\t2\u0006\u0010\u0011\u001a\u00020\t2\u0006\u0010\b\u001a\u00020\tH\u0002\u001a@\u0010\u0015\u001a\u00020\u00012\u0006\u0010\u000e\u001a\u00020\t2\u0006\u0010\u000f\u001a\u00020\t2\u0006\u0010\u0014\u001a\u00020\t2\u0006\u0010\u0005\u001a\u00020\t2\u0006\u0010\u0006\u001a\u00020\t2\u0006\u0010\u0016\u001a\u00020\t2\u0006\u0010\b\u001a\u00020\tH\u0002\u001a9\u0010\u0017\u001a\u00020\t2\u0006\u0010\u0018\u001a\u00020\t2\u0012\u0010\u0019\u001a\u000e\u0012\u0004\u0012\u00020\t\u0012\u0004\u0012\u00020\t0\u001a2\u0012\u0010\u001b\u001a\u000e\u0012\u0004\u0012\u00020\t\u0012\u0004\u0012\u00020\t0\u001aH\u0082\b\u001a\r\u0010\u001c\u001a\u00020\u001d*\u00020\tH\u0082\b\"\u000e\u0010\u0000\u001a\u00020\u0001X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u001e"}, d2 = {"MAX_LONG_MILLIS", "", "estimateAnimationDurationMillis", "stiffness", "", "dampingRatio", "initialVelocity", "initialDisplacement", "delta", "", "springConstant", "dampingCoefficient", "mass", "estimateUnderDamped", "firstRootReal", "firstRootImaginary", "p0", "v0", "estimateCriticallyDamped", "estimateOverDamped", "secondRootReal", "estimateDurationInternal", "initialPosition", "iterateNewtonsMethod", "x", "fn", "Lkotlin/Function1;", "fnPrime", "isNotFinite", "", "animation-core"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class SpringEstimationKt {
     private static final long MAX_LONG_MILLIS = 9223372036854L;
 
@@ -94,54 +92,16 @@ public final class SpringEstimationKt {
         return log;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:33:0x00b9 A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:34:0x00ba  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private static final double estimateOverDamped(double d, double d2, double d3, double d4, double d5) {
-        double d6;
-        double d7 = d5;
-        double d8 = d - d2;
-        double d9 = ((d * d3) - d4) / d8;
-        double d10 = d3 - d9;
-        double log = Math.log(Math.abs(d7 / d10)) / d;
-        double log2 = Math.log(Math.abs(d7 / d9)) / d2;
-        if ((Double.doubleToRawLongBits(log) & Long.MAX_VALUE) < 9218868437227405312L) {
-            if ((Double.doubleToRawLongBits(log2) & Long.MAX_VALUE) < 9218868437227405312L) {
-                log = Math.max(log, log2);
-            }
-        } else {
-            log = log2;
-        }
-        double d11 = d10 * d;
-        double log3 = Math.log(d11 / ((-d9) * d2)) / (d2 - d);
-        if (!Double.isNaN(log3) && log3 > FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE) {
-            if (log3 <= FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE || (-estimateOverDamped$xInflection(d10, d, log3, d9, d2)) >= d7) {
-                log = Math.log((-((d9 * d2) * d2)) / (d11 * d)) / d8;
-                d6 = d9 * d2;
-                if (Math.abs((Math.exp(d * log) * d11) + (Math.exp(d2 * log) * d6)) >= 1.0E-4d) {
-                    return log;
-                }
-                double d12 = Double.MAX_VALUE;
-                int i = 0;
-                while (d12 > 0.001d && i < 100) {
-                    i++;
-                    double d13 = d * log;
-                    double d14 = d2 * log;
-                    double exp = log - ((((Math.exp(d13) * d10) + (Math.exp(d14) * d9)) + d7) / ((Math.exp(d13) * d11) + (Math.exp(d14) * d6)));
-                    d12 = Math.abs(log - exp);
-                    log = exp;
-                }
-                return log;
-            } else if (d9 > FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE && d10 < FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE) {
-                log = 0.0d;
-            }
-        }
-        d7 = -d7;
-        d6 = d9 * d2;
-        if (Math.abs((Math.exp(d * log) * d11) + (Math.exp(d2 * log) * d6)) >= 1.0E-4d) {
-        }
+    private static final double estimateOverDamped(double r24, double r26, double r28, double r30, double r32) {
+        /*
+            Method dump skipped, instructions count: 255
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.animation.core.SpringEstimationKt.estimateOverDamped(double, double, double, double, double):double");
     }
 
     private static final double estimateOverDamped$xInflection(double d, double d2, double d3, double d4, double d5) {

@@ -4,7 +4,6 @@ import android.util.Pair;
 import android.util.SparseArray;
 import androidx.collection.SieveCacheKt;
 import androidx.media3.common.C;
-import androidx.media3.common.DataReader;
 import androidx.media3.common.DrmInitData;
 import androidx.media3.common.Format;
 import androidx.media3.common.Metadata;
@@ -17,7 +16,6 @@ import androidx.media3.common.util.Util;
 import androidx.media3.container.Mp4Box;
 import androidx.media3.container.NalUnitUtil;
 import androidx.media3.container.ReorderingBufferQueue;
-import androidx.media3.extractor.Ac4Util;
 import androidx.media3.extractor.CeaUtil;
 import androidx.media3.extractor.ChunkIndex;
 import androidx.media3.extractor.ChunkIndexMerger;
@@ -51,7 +49,6 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
-/* loaded from: classes3.dex */
 public class FragmentedMp4Extractor implements Extractor {
     private static final int EXTRA_TRACKS_BASE_ID = 100;
     public static final int FLAG_EMIT_RAW_SUBTITLE_DATA = 32;
@@ -111,8 +108,8 @@ public class FragmentedMp4Extractor implements Extractor {
     private final SparseArray<TrackBundle> trackBundles;
     private boolean upfrontSidxScanComplete;
     @Deprecated
-    public static final ExtractorsFactory FACTORY = new ExtractorsFactory() { // from class: androidx.media3.extractor.mp4.FragmentedMp4Extractor$$ExternalSyntheticLambda1
-        @Override // androidx.media3.extractor.ExtractorsFactory
+    public static final ExtractorsFactory FACTORY = new ExtractorsFactory() {
+        @Override
         public final Extractor[] createExtractors() {
             return FragmentedMp4Extractor.lambda$static$1();
         }
@@ -123,7 +120,6 @@ public class FragmentedMp4Extractor implements Extractor {
     @Target({ElementType.TYPE_USE})
     @Documented
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes3.dex */
     public @interface Flags {
     }
 
@@ -140,31 +136,28 @@ public class FragmentedMp4Extractor implements Extractor {
         return i == 1751411826 || i == 1835296868 || i == 1836476516 || i == 1936286840 || i == 1937011556 || i == 1937011827 || i == 1668576371 || i == 1937011555 || i == 1937011578 || i == 1937013298 || i == 1937007471 || i == 1668232756 || i == 1937011571 || i == 1952867444 || i == 1952868452 || i == 1953196132 || i == 1953654136 || i == 1953658222 || i == 1886614376 || i == 1935763834 || i == 1935763823 || i == 1936027235 || i == 1970628964 || i == 1935828848 || i == 1936158820 || i == 1701606260 || i == 1835362404 || i == 1701671783 || i == 1969517665 || i == 1801812339 || i == 1768715124;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public Track modifyTrack(Track track) {
+    protected Track modifyTrack(Track track) {
         return track;
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public void release() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ Extractor[] lambda$newFactory$0(SubtitleParser.Factory factory) {
+    static Extractor[] lambda$newFactory$0(SubtitleParser.Factory factory) {
         return new Extractor[]{new FragmentedMp4Extractor(factory)};
     }
 
     public static ExtractorsFactory newFactory(final SubtitleParser.Factory factory) {
-        return new ExtractorsFactory() { // from class: androidx.media3.extractor.mp4.FragmentedMp4Extractor$$ExternalSyntheticLambda2
-            @Override // androidx.media3.extractor.ExtractorsFactory
+        return new ExtractorsFactory() {
+            @Override
             public final Extractor[] createExtractors() {
                 return FragmentedMp4Extractor.lambda$newFactory$0(SubtitleParser.Factory.this);
             }
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ Extractor[] lambda$static$1() {
+    static Extractor[] lambda$static$1() {
         return new Extractor[]{new FragmentedMp4Extractor(SubtitleParser.Factory.UNSUPPORTED, 32)};
     }
 
@@ -231,8 +224,8 @@ public class FragmentedMp4Extractor implements Extractor {
         this.extractorOutput = ExtractorOutput.PLACEHOLDER;
         this.emsgTrackOutputs = new TrackOutput[0];
         this.ceaTrackOutputs = new TrackOutput[0];
-        this.reorderingBufferQueue = new ReorderingBufferQueue(new ReorderingBufferQueue.OutputConsumer() { // from class: androidx.media3.extractor.mp4.FragmentedMp4Extractor$$ExternalSyntheticLambda3
-            @Override // androidx.media3.container.ReorderingBufferQueue.OutputConsumer
+        this.reorderingBufferQueue = new ReorderingBufferQueue(new ReorderingBufferQueue.OutputConsumer() {
+            @Override
             public final void consume(long j, ParsableByteArray parsableByteArray) {
                 FragmentedMp4Extractor.this.m9016x40e97494(j, parsableByteArray);
             }
@@ -241,25 +234,23 @@ public class FragmentedMp4Extractor implements Extractor {
         this.seekPositionBeforeSidxProcessing = -1L;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$new$2$androidx-media3-extractor-mp4-FragmentedMp4Extractor  reason: not valid java name */
-    public /* synthetic */ void m9016x40e97494(long j, ParsableByteArray parsableByteArray) {
+    void m9016x40e97494(long j, ParsableByteArray parsableByteArray) {
         CeaUtil.consume(j, parsableByteArray, this.ceaTrackOutputs);
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public boolean sniff(ExtractorInput extractorInput) throws IOException {
         SniffFailure sniffFragmented = Sniffer.sniffFragmented(extractorInput);
         this.lastSniffFailures = sniffFragmented != null ? ImmutableList.of(sniffFragmented) : ImmutableList.of();
         return sniffFragmented == null;
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public ImmutableList<SniffFailure> getSniffFailureDetails() {
         return this.lastSniffFailures;
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public void init(ExtractorOutput extractorOutput) {
         this.extractorOutput = (this.flags & 32) == 0 ? new SubtitleTranscodingExtractorOutput(extractorOutput, this.subtitleParserFactory) : extractorOutput;
         enterReadingAtomHeaderState();
@@ -273,7 +264,7 @@ public class FragmentedMp4Extractor implements Extractor {
         }
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public void seek(long j, long j2) {
         int size = this.trackBundles.size();
         for (int i = 0; i < size; i++) {
@@ -287,7 +278,7 @@ public class FragmentedMp4Extractor implements Extractor {
         enterReadingAtomHeaderState();
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public int read(ExtractorInput extractorInput, PositionHolder positionHolder) throws IOException {
         while (true) {
             int i = this.parserState;
@@ -515,8 +506,8 @@ public class FragmentedMp4Extractor implements Extractor {
             j = j2;
             z = false;
         }
-        List<TrackSampleTable> parseTraks = BoxParser.parseTraks(containerBox, gaplessInfoHolder, j, drmInitDataFromAtoms, z, false, new Function() { // from class: androidx.media3.extractor.mp4.FragmentedMp4Extractor$$ExternalSyntheticLambda0
-            @Override // com.google.common.base.Function
+        List<TrackSampleTable> parseTraks = BoxParser.parseTraks(containerBox, gaplessInfoHolder, j, drmInitDataFromAtoms, z, false, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 return FragmentedMp4Extractor.this.modifyTrack((Track) obj);
             }
@@ -1139,154 +1130,16 @@ public class FragmentedMp4Extractor implements Extractor {
         trackBundle.fragment.fillEncryptionData(extractorInput);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:48:0x010e, code lost:
-        if ((r5.nalUnitLengthFieldLength + r14) <= (r16.sampleSize - r16.sampleBytesWritten)) goto L48;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private boolean readSample(ExtractorInput extractorInput) throws IOException {
-        int sampleData;
-        int numberOfBytesInNalUnitHeader;
-        TrackBundle trackBundle = this.currentTrackBundle;
-        if (trackBundle == null) {
-            trackBundle = getNextTrackBundle(this.trackBundles);
-            if (trackBundle == null) {
-                int position = (int) (this.endOfMdatPosition - extractorInput.getPosition());
-                if (position < 0) {
-                    throw ParserException.createForMalformedContainer("Offset to end of mdat was negative.", null);
-                }
-                extractorInput.skipFully(position);
-                enterReadingAtomHeaderState();
-                return false;
-            }
-            int currentSampleOffset = (int) (trackBundle.getCurrentSampleOffset() - extractorInput.getPosition());
-            if (currentSampleOffset < 0) {
-                Log.w(TAG, "Ignoring negative offset to sample data.");
-                currentSampleOffset = 0;
-            }
-            extractorInput.skipFully(currentSampleOffset);
-            this.currentTrackBundle = trackBundle;
-        }
-        if (this.parserState == 3) {
-            this.sampleSize = trackBundle.getCurrentSampleSize();
-            this.isSampleDependedOn = !canReadWithinGopSampleDependencies(trackBundle.moovSampleTable.track.format);
-            if (trackBundle.currentSampleIndex < trackBundle.firstSampleToOutputIndex) {
-                extractorInput.skipFully(this.sampleSize);
-                trackBundle.skipSampleEncryptionData();
-                if (!trackBundle.next()) {
-                    this.currentTrackBundle = null;
-                }
-                this.parserState = 3;
-                return true;
-            }
-            if (trackBundle.moovSampleTable.track.sampleTransformation == 1) {
-                this.sampleSize -= 8;
-                extractorInput.skipFully(8);
-            }
-            boolean equals = MimeTypes.AUDIO_AC4.equals(trackBundle.moovSampleTable.track.format.sampleMimeType);
-            int i = this.sampleSize;
-            if (equals) {
-                this.sampleBytesWritten = trackBundle.outputSampleEncryptionData(i, 7);
-                Ac4Util.getAc4SampleHeader(this.sampleSize, this.scratch);
-                trackBundle.output.sampleData(this.scratch, 7);
-                this.sampleBytesWritten += 7;
-            } else {
-                this.sampleBytesWritten = trackBundle.outputSampleEncryptionData(i, 0);
-            }
-            this.sampleSize += this.sampleBytesWritten;
-            this.parserState = 4;
-            this.sampleCurrentNalBytesRemaining = 0;
-        }
-        Track track = trackBundle.moovSampleTable.track;
-        TrackOutput trackOutput = trackBundle.output;
-        long currentSamplePresentationTimeUs = trackBundle.getCurrentSamplePresentationTimeUs();
-        TimestampAdjuster timestampAdjuster = this.timestampAdjuster;
-        if (timestampAdjuster != null) {
-            currentSamplePresentationTimeUs = timestampAdjuster.adjustSampleTimestamp(currentSamplePresentationTimeUs);
-        }
-        if (track.nalUnitLengthFieldLength == 0) {
-            while (true) {
-                int i2 = this.sampleBytesWritten;
-                int i3 = this.sampleSize;
-                if (i2 >= i3) {
-                    break;
-                }
-                this.sampleBytesWritten += trackOutput.sampleData((DataReader) extractorInput, i3 - i2, false);
-            }
-        } else {
-            byte[] data = this.nalPrefix.getData();
-            data[0] = 0;
-            data[1] = 0;
-            data[2] = 0;
-            int i4 = 4 - track.nalUnitLengthFieldLength;
-            while (this.sampleBytesWritten < this.sampleSize) {
-                int i5 = this.sampleCurrentNalBytesRemaining;
-                if (i5 == 0) {
-                    if (this.ceaTrackOutputs.length > 0 || !this.isSampleDependedOn) {
-                        numberOfBytesInNalUnitHeader = NalUnitUtil.numberOfBytesInNalUnitHeader(track.format);
-                    }
-                    numberOfBytesInNalUnitHeader = 0;
-                    extractorInput.readFully(data, i4, track.nalUnitLengthFieldLength + numberOfBytesInNalUnitHeader);
-                    this.nalPrefix.setPosition(0);
-                    int readInt = this.nalPrefix.readInt();
-                    if (readInt < 0) {
-                        throw ParserException.createForMalformedContainer("Invalid NAL length", null);
-                    }
-                    this.sampleCurrentNalBytesRemaining = readInt - numberOfBytesInNalUnitHeader;
-                    this.nalStartCode.setPosition(0);
-                    trackOutput.sampleData(this.nalStartCode, 4);
-                    this.sampleBytesWritten += 4;
-                    this.sampleSize += i4;
-                    this.processSeiNalUnitPayload = this.ceaTrackOutputs.length > 0 && numberOfBytesInNalUnitHeader > 0 && NalUnitUtil.isNalUnitSei(track.format, data, 4);
-                    trackOutput.sampleData(this.nalPrefix, numberOfBytesInNalUnitHeader);
-                    this.sampleBytesWritten += numberOfBytesInNalUnitHeader;
-                    if (numberOfBytesInNalUnitHeader > 0 && !this.isSampleDependedOn && NalUnitUtil.isDependedOn(data, 4, numberOfBytesInNalUnitHeader, track.format)) {
-                        this.isSampleDependedOn = true;
-                    }
-                } else {
-                    if (this.processSeiNalUnitPayload) {
-                        this.nalUnitWithoutHeaderBuffer.reset(i5);
-                        extractorInput.readFully(this.nalUnitWithoutHeaderBuffer.getData(), 0, this.sampleCurrentNalBytesRemaining);
-                        trackOutput.sampleData(this.nalUnitWithoutHeaderBuffer, this.sampleCurrentNalBytesRemaining);
-                        sampleData = this.sampleCurrentNalBytesRemaining;
-                        int unescapeStream = NalUnitUtil.unescapeStream(this.nalUnitWithoutHeaderBuffer.getData(), this.nalUnitWithoutHeaderBuffer.limit());
-                        this.nalUnitWithoutHeaderBuffer.setPosition(0);
-                        this.nalUnitWithoutHeaderBuffer.setLimit(unescapeStream);
-                        int i6 = track.format.maxNumReorderSamples;
-                        ReorderingBufferQueue reorderingBufferQueue = this.reorderingBufferQueue;
-                        if (i6 == -1) {
-                            if (reorderingBufferQueue.getMaxSize() != 0) {
-                                this.reorderingBufferQueue.setMaxSize(0);
-                            }
-                        } else if (reorderingBufferQueue.getMaxSize() != track.format.maxNumReorderSamples) {
-                            this.reorderingBufferQueue.setMaxSize(track.format.maxNumReorderSamples);
-                        }
-                        this.reorderingBufferQueue.add(currentSamplePresentationTimeUs, this.nalUnitWithoutHeaderBuffer);
-                        if ((trackBundle.getCurrentSampleFlags() & 4) != 0) {
-                            this.reorderingBufferQueue.flush();
-                        }
-                    } else {
-                        sampleData = trackOutput.sampleData((DataReader) extractorInput, i5, false);
-                    }
-                    this.sampleBytesWritten += sampleData;
-                    this.sampleCurrentNalBytesRemaining -= sampleData;
-                }
-            }
-        }
-        int currentSampleFlags = trackBundle.getCurrentSampleFlags();
-        if (!this.isSampleDependedOn) {
-            currentSampleFlags |= 67108864;
-        }
-        int i7 = currentSampleFlags;
-        TrackEncryptionBox encryptionBoxIfEncrypted = trackBundle.getEncryptionBoxIfEncrypted();
-        trackOutput.sampleMetadata(currentSamplePresentationTimeUs, i7, this.sampleSize, 0, encryptionBoxIfEncrypted != null ? encryptionBoxIfEncrypted.cryptoData : null);
-        outputPendingMetadataSamples(currentSamplePresentationTimeUs);
-        if (!trackBundle.next()) {
-            this.currentTrackBundle = null;
-        }
-        this.parserState = 3;
-        return true;
+    private boolean readSample(androidx.media3.extractor.ExtractorInput r17) throws java.io.IOException {
+        /*
+            Method dump skipped, instructions count: 567
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.extractor.mp4.FragmentedMp4Extractor.readSample(androidx.media3.extractor.ExtractorInput):boolean");
     }
 
     private boolean canReadWithinGopSampleDependencies(Format format) {
@@ -1353,9 +1206,7 @@ public class FragmentedMp4Extractor implements Extractor {
         return new DrmInitData(arrayList);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class MetadataSampleInfo {
+    private static final class MetadataSampleInfo {
         public final boolean sampleTimeIsRelative;
         public final long sampleTimeUs;
         public final int size;
@@ -1367,9 +1218,7 @@ public class FragmentedMp4Extractor implements Extractor {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class TrackBundle {
+    private static final class TrackBundle {
         private static final int SINGLE_SUBSAMPLE_ENCRYPTION_DATA_LENGTH = 8;
         private final Format baseFormat;
         public int currentSampleInTrackRun;

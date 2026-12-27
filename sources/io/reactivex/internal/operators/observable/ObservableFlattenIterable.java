@@ -8,7 +8,6 @@ import io.reactivex.functions.Function;
 import io.reactivex.internal.disposables.DisposableHelper;
 import io.reactivex.internal.functions.ObjectHelper;
 import io.reactivex.plugins.RxJavaPlugins;
-/* loaded from: classes5.dex */
 public final class ObservableFlattenIterable<T, R> extends AbstractObservableWithUpstream<T, R> {
     final Function<? super T, ? extends Iterable<? extends R>> mapper;
 
@@ -17,12 +16,11 @@ public final class ObservableFlattenIterable<T, R> extends AbstractObservableWit
         this.mapper = function;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     protected void subscribeActual(Observer<? super R> observer) {
         this.source.subscribe(new FlattenIterableObserver(observer, this.mapper));
     }
 
-    /* loaded from: classes5.dex */
     static final class FlattenIterableObserver<T, R> implements Observer<T>, Disposable {
         final Observer<? super R> downstream;
         final Function<? super T, ? extends Iterable<? extends R>> mapper;
@@ -33,7 +31,7 @@ public final class ObservableFlattenIterable<T, R> extends AbstractObservableWit
             this.mapper = function;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -41,7 +39,7 @@ public final class ObservableFlattenIterable<T, R> extends AbstractObservableWit
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             if (this.upstream == DisposableHelper.DISPOSED) {
                 return;
@@ -72,7 +70,7 @@ public final class ObservableFlattenIterable<T, R> extends AbstractObservableWit
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             if (this.upstream == DisposableHelper.DISPOSED) {
                 RxJavaPlugins.onError(th);
@@ -82,7 +80,7 @@ public final class ObservableFlattenIterable<T, R> extends AbstractObservableWit
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             if (this.upstream == DisposableHelper.DISPOSED) {
                 return;
@@ -91,12 +89,12 @@ public final class ObservableFlattenIterable<T, R> extends AbstractObservableWit
             this.downstream.onComplete();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.upstream.isDisposed();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.upstream.dispose();
             this.upstream = DisposableHelper.DISPOSED;

@@ -4,8 +4,6 @@ import android.text.TextUtils;
 import android.util.Log;
 import com.google.android.gms.common.internal.Preconditions;
 import org.checkerframework.checker.nullness.qual.EnsuresNonNull;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzgu extends zzjf {
     private char zza;
     private long zzb;
@@ -20,8 +18,7 @@ public final class zzgu extends zzjf {
     private final zzgs zzk;
     private final zzgs zzl;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzgu(zzic zzicVar) {
+    zzgu(zzic zzicVar) {
         super(zzicVar);
         this.zza = (char) 0;
         this.zzb = -1L;
@@ -36,16 +33,14 @@ public final class zzgu extends zzjf {
         this.zzl = new zzgs(this, 2, false, false);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public static Object zzl(String str) {
+    protected static Object zzl(String str) {
         if (str == null) {
             return null;
         }
         return new zzgt(str);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static String zzo(boolean z, String str, Object obj, Object obj2, Object obj3) {
+    static String zzo(boolean z, String str, Object obj, Object obj2, Object obj3) {
         String zzp = zzp(z, obj);
         String zzp2 = zzp(z, obj2);
         String zzp3 = zzp(z, obj3);
@@ -142,7 +137,7 @@ public final class zzgu extends zzjf {
         return (TextUtils.isEmpty(str) || (lastIndexOf = str.lastIndexOf(46)) == -1) ? "" : str.substring(0, lastIndexOf);
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzjf
+    @Override
     protected final boolean zza() {
         return false;
     }
@@ -183,8 +178,7 @@ public final class zzgu extends zzjf {
         return this.zzl;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void zzm(int i, boolean z, boolean z2, String str, Object obj, Object obj2, Object obj3) {
+    protected final void zzm(int i, boolean z, boolean z2, String str, Object obj, Object obj2, Object obj3) {
         if (!z && Log.isLoggable(zzn(), i)) {
             Log.println(i, zzn(), zzo(false, str, obj, obj2, obj3));
         }
@@ -205,9 +199,8 @@ public final class zzgu extends zzjf {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
     @EnsuresNonNull({"logTagDoNotUseDirectly"})
-    public final String zzn() {
+    protected final String zzn() {
         String str;
         synchronized (this) {
             if (this.zzc == null) {
@@ -219,23 +212,19 @@ public final class zzgu extends zzjf {
         return str;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ char zzr() {
+    final char zzr() {
         return this.zza;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzs(char c) {
+    final void zzs(char c) {
         this.zza = c;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ long zzt() {
+    final long zzt() {
         return this.zzb;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzu(long j) {
+    final void zzu(long j) {
         this.zzb = 161000L;
     }
 }

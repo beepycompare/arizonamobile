@@ -11,7 +11,6 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableSkipLastTimed<T> extends AbstractFlowableWithUpstream<T, T> {
     final int bufferSize;
     final boolean delayError;
@@ -28,12 +27,11 @@ public final class FlowableSkipLastTimed<T> extends AbstractFlowableWithUpstream
         this.delayError = z;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super T> subscriber) {
         this.source.subscribe((FlowableSubscriber) new SkipLastTimedSubscriber(subscriber, this.time, this.unit, this.scheduler, this.bufferSize, this.delayError));
     }
 
-    /* loaded from: classes5.dex */
     static final class SkipLastTimedSubscriber<T> extends AtomicInteger implements FlowableSubscriber<T>, Subscription {
         private static final long serialVersionUID = -5677354903406201275L;
         volatile boolean cancelled;
@@ -57,7 +55,7 @@ public final class FlowableSkipLastTimed<T> extends AbstractFlowableWithUpstream
             this.delayError = z;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
@@ -66,26 +64,26 @@ public final class FlowableSkipLastTimed<T> extends AbstractFlowableWithUpstream
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             this.queue.offer(Long.valueOf(this.scheduler.now(this.unit)), t);
             drain();
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             this.error = th;
             this.done = true;
             drain();
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             this.done = true;
             drain();
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             if (SubscriptionHelper.validate(j)) {
                 BackpressureHelper.add(this.requested, j);
@@ -93,7 +91,7 @@ public final class FlowableSkipLastTimed<T> extends AbstractFlowableWithUpstream
             }
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             if (this.cancelled) {
                 return;

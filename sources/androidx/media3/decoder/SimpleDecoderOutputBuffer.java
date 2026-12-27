@@ -4,7 +4,6 @@ import androidx.media3.decoder.DecoderOutputBuffer;
 import com.google.common.base.Preconditions;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
-/* loaded from: classes3.dex */
 public class SimpleDecoderOutputBuffer extends DecoderOutputBuffer {
     public ByteBuffer data;
     private final DecoderOutputBuffer.Owner<SimpleDecoderOutputBuffer> owner;
@@ -37,7 +36,7 @@ public class SimpleDecoderOutputBuffer extends DecoderOutputBuffer {
         return order;
     }
 
-    @Override // androidx.media3.decoder.DecoderOutputBuffer, androidx.media3.decoder.Buffer
+    @Override
     public void clear() {
         super.clear();
         ByteBuffer byteBuffer = this.data;
@@ -46,7 +45,7 @@ public class SimpleDecoderOutputBuffer extends DecoderOutputBuffer {
         }
     }
 
-    @Override // androidx.media3.decoder.DecoderOutputBuffer
+    @Override
     public void release() {
         this.owner.releaseOutputBuffer(this);
     }

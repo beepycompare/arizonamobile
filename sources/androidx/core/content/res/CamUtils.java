@@ -2,24 +2,20 @@ package androidx.core.content.res;
 
 import android.graphics.Color;
 import androidx.core.graphics.ColorUtils;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes2.dex */
-public final class CamUtils {
+final class CamUtils {
     static final float[][] XYZ_TO_CAM16RGB = {new float[]{0.401288f, 0.650173f, -0.051461f}, new float[]{-0.250268f, 1.204414f, 0.045854f}, new float[]{-0.002079f, 0.048952f, 0.953127f}};
     static final float[][] CAM16RGB_TO_XYZ = {new float[]{1.8620678f, -1.0112547f, 0.14918678f}, new float[]{0.38752654f, 0.62144744f, -0.00897398f}, new float[]{-0.0158415f, -0.03412294f, 1.0499644f}};
     static final float[] WHITE_POINT_D65 = {95.047f, 100.0f, 108.883f};
     static final float[][] SRGB_TO_XYZ = {new float[]{0.41233894f, 0.35762063f, 0.18051042f}, new float[]{0.2126f, 0.7152f, 0.0722f}, new float[]{0.01932141f, 0.11916382f, 0.9503448f}};
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static float lerp(float f, float f2, float f3) {
+    static float lerp(float f, float f2, float f3) {
         return f + ((f2 - f) * f3);
     }
 
     private CamUtils() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int intFromLStar(float f) {
+    static int intFromLStar(float f) {
         if (f < 1.0f) {
             return -16777216;
         }
@@ -38,8 +34,7 @@ public final class CamUtils {
         return ColorUtils.XYZToColor(f5 * fArr[0], f3 * fArr[1], f4 * fArr[2]);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static float lStarFromInt(int i) {
+    static float lStarFromInt(int i) {
         return lStarFromY(yFromInt(i));
     }
 
@@ -56,8 +51,7 @@ public final class CamUtils {
         return (linearized * fArr[0]) + (linearized2 * fArr[1]) + (linearized3 * fArr[2]);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void xyzFromInt(int i, float[] fArr) {
+    static void xyzFromInt(int i, float[] fArr) {
         float linearized = linearized(Color.red(i));
         float linearized2 = linearized(Color.green(i));
         float linearized3 = linearized(Color.blue(i));
@@ -70,8 +64,7 @@ public final class CamUtils {
         fArr[2] = (linearized * fArr5[0]) + (linearized2 * fArr5[1]) + (linearized3 * fArr5[2]);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static float yFromLStar(float f) {
+    static float yFromLStar(float f) {
         return (f > 8.0f ? (float) Math.pow((f + 16.0d) / 116.0d, 3.0d) : f / 903.2963f) * 100.0f;
     }
 

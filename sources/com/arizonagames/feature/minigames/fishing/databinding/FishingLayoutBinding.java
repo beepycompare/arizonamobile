@@ -11,7 +11,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.arizonagames.feature.minigames.fishing.R;
-/* loaded from: classes.dex */
 public final class FishingLayoutBinding implements ViewBinding {
     public final TextView description;
     public final ImageView exitButton;
@@ -33,7 +32,7 @@ public final class FishingLayoutBinding implements ViewBinding {
         this.rcContainer = constraintLayout3;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

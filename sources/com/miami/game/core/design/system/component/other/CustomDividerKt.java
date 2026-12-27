@@ -15,12 +15,9 @@ import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.collections.CollectionsKt;
 import kotlin.jvm.functions.Function2;
-/* compiled from: CustomDivider.kt */
 @Metadata(d1 = {"\u0000\u001a\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\u001a)\u0010\u0000\u001a\u00020\u00012\b\b\u0002\u0010\u0002\u001a\u00020\u0003H\u0007b\u0002\b\u0005b\f\b\u0006\u0012\b\b\u0007\u0012\u0004\b\b(\b¢\u0006\u0002\u0010\u0004¨\u0006\t"}, d2 = {"CustomDivider", "", "modifier", "Landroidx/compose/ui/Modifier;", "(Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V", "Landroidx/compose/runtime/Composable;", "Landroidx/compose/runtime/ComposableTarget;", "applier", "androidx.compose.ui.UiComposable", "design-system"}, k = 2, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class CustomDividerKt {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit CustomDivider$lambda$0(Modifier modifier, int i, int i2, Composer composer, int i3) {
+    static final Unit CustomDivider$lambda$0(Modifier modifier, int i, int i2, Composer composer, int i3) {
         CustomDivider(modifier, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), i2);
         return Unit.INSTANCE;
     }
@@ -57,8 +54,8 @@ public final class CustomDividerKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: com.miami.game.core.design.system.component.other.CustomDividerKt$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj2, Object obj3) {
                     return CustomDividerKt.CustomDivider$lambda$0(Modifier.this, i, i2, (Composer) obj2, ((Integer) obj3).intValue());
                 }

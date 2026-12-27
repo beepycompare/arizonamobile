@@ -15,7 +15,6 @@ import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-/* loaded from: classes5.dex */
 public final class ObjectTypeAdapter extends TypeAdapter<Object> {
     private static final TypeAdapterFactory DOUBLE_FACTORY = newFactory(ToNumberPolicy.DOUBLE);
     private final Gson gson;
@@ -27,8 +26,8 @@ public final class ObjectTypeAdapter extends TypeAdapter<Object> {
     }
 
     private static TypeAdapterFactory newFactory(final ToNumberStrategy toNumberStrategy) {
-        return new TypeAdapterFactory() { // from class: com.google.gson.internal.bind.ObjectTypeAdapter.1
-            @Override // com.google.gson.TypeAdapterFactory
+        return new TypeAdapterFactory() {
+            @Override
             public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> typeToken) {
                 if (typeToken.getRawType() == Object.class) {
                     return new ObjectTypeAdapter(gson, ToNumberStrategy.this);
@@ -45,11 +44,8 @@ public final class ObjectTypeAdapter extends TypeAdapter<Object> {
         return newFactory(toNumberStrategy);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: com.google.gson.internal.bind.ObjectTypeAdapter$2  reason: invalid class name */
-    /* loaded from: classes5.dex */
-    public static /* synthetic */ class AnonymousClass2 {
-        static final /* synthetic */ int[] $SwitchMap$com$google$gson$stream$JsonToken;
+    static class AnonymousClass2 {
+        static final int[] $SwitchMap$com$google$gson$stream$JsonToken;
 
         static {
             int[] iArr = new int[JsonToken.values().length];
@@ -112,7 +108,7 @@ public final class ObjectTypeAdapter extends TypeAdapter<Object> {
         return jsonReader.nextString();
     }
 
-    @Override // com.google.gson.TypeAdapter
+    @Override
     public Object read(JsonReader jsonReader) throws IOException {
         JsonToken peek = jsonReader.peek();
         Object tryBeginNesting = tryBeginNesting(jsonReader, peek);
@@ -152,7 +148,7 @@ public final class ObjectTypeAdapter extends TypeAdapter<Object> {
         }
     }
 
-    @Override // com.google.gson.TypeAdapter
+    @Override
     public void write(JsonWriter jsonWriter, Object obj) throws IOException {
         if (obj == null) {
             jsonWriter.nullValue();

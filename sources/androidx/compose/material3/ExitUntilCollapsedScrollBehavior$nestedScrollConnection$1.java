@@ -1,27 +1,17 @@
 package androidx.compose.material3;
 
-import androidx.compose.animation.core.AnimationSpec;
-import androidx.compose.animation.core.DecayAnimationSpec;
 import androidx.compose.ui.geometry.Offset;
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection;
-import androidx.compose.ui.unit.Velocity;
 import kotlin.Metadata;
-import kotlin.ResultKt;
-import kotlin.coroutines.Continuation;
-import kotlin.coroutines.intrinsics.IntrinsicsKt;
-/* compiled from: AppBar.kt */
 @Metadata(d1 = {"\u0000#\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0003*\u0001\u0000\b\n\u0018\u00002\u00020\u0001J\u001f\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u00032\u0006\u0010\u0005\u001a\u00020\u0006H\u0016¢\u0006\u0004\b\u0007\u0010\bJ'\u0010\t\u001a\u00020\u00032\u0006\u0010\n\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u00032\u0006\u0010\u0005\u001a\u00020\u0006H\u0016¢\u0006\u0004\b\u000b\u0010\fJ \u0010\r\u001a\u00020\u000e2\u0006\u0010\n\u001a\u00020\u000e2\u0006\u0010\u0004\u001a\u00020\u000eH\u0096@¢\u0006\u0004\b\u000f\u0010\u0010¨\u0006\u0011"}, d2 = {"androidx/compose/material3/ExitUntilCollapsedScrollBehavior$nestedScrollConnection$1", "Landroidx/compose/ui/input/nestedscroll/NestedScrollConnection;", "onPreScroll", "Landroidx/compose/ui/geometry/Offset;", "available", "source", "Landroidx/compose/ui/input/nestedscroll/NestedScrollSource;", "onPreScroll-OzD1aCk", "(JI)J", "onPostScroll", "consumed", "onPostScroll-DzOQY0M", "(JJI)J", "onPostFling", "Landroidx/compose/ui/unit/Velocity;", "onPostFling-RZ2iAVY", "(JJLkotlin/coroutines/Continuation;)Ljava/lang/Object;", "material3"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class ExitUntilCollapsedScrollBehavior$nestedScrollConnection$1 implements NestedScrollConnection {
-    final /* synthetic */ ExitUntilCollapsedScrollBehavior this$0;
+    final ExitUntilCollapsedScrollBehavior this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ExitUntilCollapsedScrollBehavior$nestedScrollConnection$1(ExitUntilCollapsedScrollBehavior exitUntilCollapsedScrollBehavior) {
+    ExitUntilCollapsedScrollBehavior$nestedScrollConnection$1(ExitUntilCollapsedScrollBehavior exitUntilCollapsedScrollBehavior) {
         this.this$0 = exitUntilCollapsedScrollBehavior;
     }
 
-    @Override // androidx.compose.ui.input.nestedscroll.NestedScrollConnection
-    /* renamed from: onPreScroll-OzD1aCk */
+    @Override
     public long mo1150onPreScrollOzD1aCk(long j, int i) {
         if (this.this$0.getCanScroll().invoke().booleanValue()) {
             int i2 = (int) (4294967295L & j);
@@ -37,8 +27,7 @@ public final class ExitUntilCollapsedScrollBehavior$nestedScrollConnection$1 imp
         return Offset.Companion.m5119getZeroF1C5BW0();
     }
 
-    @Override // androidx.compose.ui.input.nestedscroll.NestedScrollConnection
-    /* renamed from: onPostScroll-DzOQY0M */
+    @Override
     public long mo603onPostScrollDzOQY0M(long j, long j2, int i) {
         if (this.this$0.getCanScroll().invoke().booleanValue()) {
             TopAppBarState state = this.this$0.getState();
@@ -60,82 +49,91 @@ public final class ExitUntilCollapsedScrollBehavior$nestedScrollConnection$1 imp
         return Offset.Companion.m5119getZeroF1C5BW0();
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:20:0x005b, code lost:
-        if (r0 == r1) goto L19;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0026  */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x003e  */
-    /* JADX WARN: Removed duplicated region for block: B:25:0x0085  */
-    @Override // androidx.compose.ui.input.nestedscroll.NestedScrollConnection
-    /* renamed from: onPostFling-RZ2iAVY */
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public Object mo602onPostFlingRZ2iAVY(long j, long j2, Continuation<? super Velocity> continuation) {
-        ExitUntilCollapsedScrollBehavior$nestedScrollConnection$1$onPostFling$1 exitUntilCollapsedScrollBehavior$nestedScrollConnection$1$onPostFling$1;
-        Object obj;
-        Object coroutine_suspended;
-        int i;
-        long j3;
-        if (continuation instanceof ExitUntilCollapsedScrollBehavior$nestedScrollConnection$1$onPostFling$1) {
-            exitUntilCollapsedScrollBehavior$nestedScrollConnection$1$onPostFling$1 = (ExitUntilCollapsedScrollBehavior$nestedScrollConnection$1$onPostFling$1) continuation;
-            if ((exitUntilCollapsedScrollBehavior$nestedScrollConnection$1$onPostFling$1.label & Integer.MIN_VALUE) != 0) {
-                exitUntilCollapsedScrollBehavior$nestedScrollConnection$1$onPostFling$1.label -= Integer.MIN_VALUE;
-                ExitUntilCollapsedScrollBehavior$nestedScrollConnection$1$onPostFling$1 exitUntilCollapsedScrollBehavior$nestedScrollConnection$1$onPostFling$12 = exitUntilCollapsedScrollBehavior$nestedScrollConnection$1$onPostFling$1;
-                obj = exitUntilCollapsedScrollBehavior$nestedScrollConnection$1$onPostFling$12.result;
-                coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                i = exitUntilCollapsedScrollBehavior$nestedScrollConnection$1$onPostFling$12.label;
-                if (i != 0) {
-                    ResultKt.throwOnFailure(obj);
-                    if (Velocity.m8399getYimpl(j2) > 0.0f) {
-                        this.this$0.getState().setContentOffset(0.0f);
-                    }
-                    exitUntilCollapsedScrollBehavior$nestedScrollConnection$1$onPostFling$12.J$0 = j2;
-                    exitUntilCollapsedScrollBehavior$nestedScrollConnection$1$onPostFling$12.label = 1;
-                    obj = super.mo602onPostFlingRZ2iAVY(j, j2, exitUntilCollapsedScrollBehavior$nestedScrollConnection$1$onPostFling$12);
-                } else if (i != 1) {
-                    if (i == 2) {
-                        j3 = exitUntilCollapsedScrollBehavior$nestedScrollConnection$1$onPostFling$12.J$0;
-                        ResultKt.throwOnFailure(obj);
-                        return Velocity.m8389boximpl(Velocity.m8402plusAH228Gc(j3, ((Velocity) obj).m8407unboximpl()));
-                    }
-                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                } else {
-                    j2 = exitUntilCollapsedScrollBehavior$nestedScrollConnection$1$onPostFling$12.J$0;
-                    ResultKt.throwOnFailure(obj);
-                }
-                long m8407unboximpl = ((Velocity) obj).m8407unboximpl();
-                TopAppBarState state = this.this$0.getState();
-                float m8399getYimpl = Velocity.m8399getYimpl(j2);
-                DecayAnimationSpec<Float> flingAnimationSpec = this.this$0.getFlingAnimationSpec();
-                AnimationSpec<Float> snapAnimationSpec = this.this$0.getSnapAnimationSpec();
-                exitUntilCollapsedScrollBehavior$nestedScrollConnection$1$onPostFling$12.J$0 = m8407unboximpl;
-                exitUntilCollapsedScrollBehavior$nestedScrollConnection$1$onPostFling$12.label = 2;
-                obj = AppBarKt.settleAppBar(state, m8399getYimpl, flingAnimationSpec, snapAnimationSpec, exitUntilCollapsedScrollBehavior$nestedScrollConnection$1$onPostFling$12);
-                if (obj != coroutine_suspended) {
-                    j3 = m8407unboximpl;
-                    return Velocity.m8389boximpl(Velocity.m8402plusAH228Gc(j3, ((Velocity) obj).m8407unboximpl()));
-                }
-                return coroutine_suspended;
-            }
-        }
-        exitUntilCollapsedScrollBehavior$nestedScrollConnection$1$onPostFling$1 = new ExitUntilCollapsedScrollBehavior$nestedScrollConnection$1$onPostFling$1(this, continuation);
-        ExitUntilCollapsedScrollBehavior$nestedScrollConnection$1$onPostFling$1 exitUntilCollapsedScrollBehavior$nestedScrollConnection$1$onPostFling$122 = exitUntilCollapsedScrollBehavior$nestedScrollConnection$1$onPostFling$1;
-        obj = exitUntilCollapsedScrollBehavior$nestedScrollConnection$1$onPostFling$122.result;
-        coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i = exitUntilCollapsedScrollBehavior$nestedScrollConnection$1$onPostFling$122.label;
-        if (i != 0) {
-        }
-        long m8407unboximpl2 = ((Velocity) obj).m8407unboximpl();
-        TopAppBarState state2 = this.this$0.getState();
-        float m8399getYimpl2 = Velocity.m8399getYimpl(j2);
-        DecayAnimationSpec<Float> flingAnimationSpec2 = this.this$0.getFlingAnimationSpec();
-        AnimationSpec<Float> snapAnimationSpec2 = this.this$0.getSnapAnimationSpec();
-        exitUntilCollapsedScrollBehavior$nestedScrollConnection$1$onPostFling$122.J$0 = m8407unboximpl2;
-        exitUntilCollapsedScrollBehavior$nestedScrollConnection$1$onPostFling$122.label = 2;
-        obj = AppBarKt.settleAppBar(state2, m8399getYimpl2, flingAnimationSpec2, snapAnimationSpec2, exitUntilCollapsedScrollBehavior$nestedScrollConnection$1$onPostFling$122);
-        if (obj != coroutine_suspended) {
-        }
-        return coroutine_suspended;
+    public java.lang.Object mo602onPostFlingRZ2iAVY(long r6, long r8, kotlin.coroutines.Continuation<? super androidx.compose.ui.unit.Velocity> r10) {
+        /*
+            r5 = this;
+            boolean r0 = r10 instanceof androidx.compose.material3.ExitUntilCollapsedScrollBehavior$nestedScrollConnection$1$onPostFling$1
+            if (r0 == 0) goto L14
+            r0 = r10
+            androidx.compose.material3.ExitUntilCollapsedScrollBehavior$nestedScrollConnection$1$onPostFling$1 r0 = (androidx.compose.material3.ExitUntilCollapsedScrollBehavior$nestedScrollConnection$1$onPostFling$1) r0
+            int r1 = r0.label
+            r2 = -2147483648(0xffffffff80000000, float:-0.0)
+            r1 = r1 & r2
+            if (r1 == 0) goto L14
+            int r10 = r0.label
+            int r10 = r10 - r2
+            r0.label = r10
+            goto L19
+        L14:
+            androidx.compose.material3.ExitUntilCollapsedScrollBehavior$nestedScrollConnection$1$onPostFling$1 r0 = new androidx.compose.material3.ExitUntilCollapsedScrollBehavior$nestedScrollConnection$1$onPostFling$1
+            r0.<init>(r5, r10)
+        L19:
+            r10 = r0
+            java.lang.Object r0 = r10.result
+            java.lang.Object r1 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            int r2 = r10.label
+            r3 = 2
+            r4 = 1
+            if (r2 == 0) goto L3e
+            if (r2 == r4) goto L38
+            if (r2 != r3) goto L30
+            long r5 = r10.J$0
+            kotlin.ResultKt.throwOnFailure(r0)
+            goto L86
+        L30:
+            java.lang.IllegalStateException r5 = new java.lang.IllegalStateException
+            java.lang.String r6 = "call to 'resume' before 'invoke' with coroutine"
+            r5.<init>(r6)
+            throw r5
+        L38:
+            long r8 = r10.J$0
+            kotlin.ResultKt.throwOnFailure(r0)
+            goto L5e
+        L3e:
+            kotlin.ResultKt.throwOnFailure(r0)
+            float r0 = androidx.compose.ui.unit.Velocity.m8399getYimpl(r8)
+            r2 = 0
+            int r0 = (r0 > r2 ? 1 : (r0 == r2 ? 0 : -1))
+            if (r0 <= 0) goto L53
+            androidx.compose.material3.ExitUntilCollapsedScrollBehavior r0 = r5.this$0
+            androidx.compose.material3.TopAppBarState r0 = r0.getState()
+            r0.setContentOffset(r2)
+        L53:
+            r10.J$0 = r8
+            r10.label = r4
+            java.lang.Object r0 = super.mo602onPostFlingRZ2iAVY(r6, r8, r10)
+            if (r0 != r1) goto L5e
+            goto L84
+        L5e:
+            androidx.compose.ui.unit.Velocity r0 = (androidx.compose.ui.unit.Velocity) r0
+            long r6 = r0.m8407unboximpl()
+            androidx.compose.material3.ExitUntilCollapsedScrollBehavior r0 = r5.this$0
+            androidx.compose.material3.TopAppBarState r0 = r0.getState()
+            float r8 = androidx.compose.ui.unit.Velocity.m8399getYimpl(r8)
+            androidx.compose.material3.ExitUntilCollapsedScrollBehavior r9 = r5.this$0
+            androidx.compose.animation.core.DecayAnimationSpec r9 = r9.getFlingAnimationSpec()
+            androidx.compose.material3.ExitUntilCollapsedScrollBehavior r5 = r5.this$0
+            androidx.compose.animation.core.AnimationSpec r5 = r5.getSnapAnimationSpec()
+            r10.J$0 = r6
+            r10.label = r3
+            java.lang.Object r0 = androidx.compose.material3.AppBarKt.access$settleAppBar(r0, r8, r9, r5, r10)
+            if (r0 != r1) goto L85
+        L84:
+            return r1
+        L85:
+            r5 = r6
+        L86:
+            androidx.compose.ui.unit.Velocity r0 = (androidx.compose.ui.unit.Velocity) r0
+            long r7 = r0.m8407unboximpl()
+            long r5 = androidx.compose.ui.unit.Velocity.m8402plusAH228Gc(r5, r7)
+            androidx.compose.ui.unit.Velocity r5 = androidx.compose.ui.unit.Velocity.m8389boximpl(r5)
+            return r5
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.material3.ExitUntilCollapsedScrollBehavior$nestedScrollConnection$1.mo602onPostFlingRZ2iAVY(long, long, kotlin.coroutines.Continuation):java.lang.Object");
     }
 }

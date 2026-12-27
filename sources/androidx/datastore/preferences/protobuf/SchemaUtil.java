@@ -6,10 +6,8 @@ import java.io.IOException;
 import java.util.Iterator;
 import java.util.List;
 import java.util.RandomAccess;
-/* JADX INFO: Access modifiers changed from: package-private */
 @CheckReturnValue
-/* loaded from: classes2.dex */
-public final class SchemaUtil {
+final class SchemaUtil {
     private static final int DEFAULT_LOOK_UP_START_NUMBER = 40;
     private static final Class<?> GENERATED_MESSAGE_CLASS = getGeneratedMessageClass();
     private static final UnknownFieldSchema<?, ?> UNKNOWN_FIELD_SET_FULL_SCHEMA = getUnknownFieldSetSchema();
@@ -296,8 +294,7 @@ public final class SchemaUtil {
         writer.writeGroupList(fieldNumber, value, schema);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int computeSizeInt64ListNoTag(List<Long> list) {
+    static int computeSizeInt64ListNoTag(List<Long> list) {
         int size = list.size();
         int i = 0;
         if (size == 0) {
@@ -320,8 +317,7 @@ public final class SchemaUtil {
         return i3;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int computeSizeInt64List(int fieldNumber, List<Long> list, boolean packed) {
+    static int computeSizeInt64List(int fieldNumber, List<Long> list, boolean packed) {
         if (list.size() == 0) {
             return 0;
         }
@@ -332,8 +328,7 @@ public final class SchemaUtil {
         return computeSizeInt64ListNoTag + (list.size() * CodedOutputStream.computeTagSize(fieldNumber));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int computeSizeUInt64ListNoTag(List<Long> list) {
+    static int computeSizeUInt64ListNoTag(List<Long> list) {
         int size = list.size();
         int i = 0;
         if (size == 0) {
@@ -356,8 +351,7 @@ public final class SchemaUtil {
         return i3;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int computeSizeUInt64List(int fieldNumber, List<Long> list, boolean packed) {
+    static int computeSizeUInt64List(int fieldNumber, List<Long> list, boolean packed) {
         int size = list.size();
         if (size == 0) {
             return 0;
@@ -369,8 +363,7 @@ public final class SchemaUtil {
         return computeSizeUInt64ListNoTag + (size * CodedOutputStream.computeTagSize(fieldNumber));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int computeSizeSInt64ListNoTag(List<Long> list) {
+    static int computeSizeSInt64ListNoTag(List<Long> list) {
         int size = list.size();
         int i = 0;
         if (size == 0) {
@@ -393,8 +386,7 @@ public final class SchemaUtil {
         return i3;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int computeSizeSInt64List(int fieldNumber, List<Long> list, boolean packed) {
+    static int computeSizeSInt64List(int fieldNumber, List<Long> list, boolean packed) {
         int size = list.size();
         if (size == 0) {
             return 0;
@@ -406,8 +398,7 @@ public final class SchemaUtil {
         return computeSizeSInt64ListNoTag + (size * CodedOutputStream.computeTagSize(fieldNumber));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int computeSizeEnumListNoTag(List<Integer> list) {
+    static int computeSizeEnumListNoTag(List<Integer> list) {
         int size = list.size();
         int i = 0;
         if (size == 0) {
@@ -430,8 +421,7 @@ public final class SchemaUtil {
         return i3;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int computeSizeEnumList(int fieldNumber, List<Integer> list, boolean packed) {
+    static int computeSizeEnumList(int fieldNumber, List<Integer> list, boolean packed) {
         int size = list.size();
         if (size == 0) {
             return 0;
@@ -443,8 +433,7 @@ public final class SchemaUtil {
         return computeSizeEnumListNoTag + (size * CodedOutputStream.computeTagSize(fieldNumber));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int computeSizeInt32ListNoTag(List<Integer> list) {
+    static int computeSizeInt32ListNoTag(List<Integer> list) {
         int size = list.size();
         int i = 0;
         if (size == 0) {
@@ -467,8 +456,7 @@ public final class SchemaUtil {
         return i3;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int computeSizeInt32List(int fieldNumber, List<Integer> list, boolean packed) {
+    static int computeSizeInt32List(int fieldNumber, List<Integer> list, boolean packed) {
         int size = list.size();
         if (size == 0) {
             return 0;
@@ -480,8 +468,7 @@ public final class SchemaUtil {
         return computeSizeInt32ListNoTag + (size * CodedOutputStream.computeTagSize(fieldNumber));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int computeSizeUInt32ListNoTag(List<Integer> list) {
+    static int computeSizeUInt32ListNoTag(List<Integer> list) {
         int size = list.size();
         int i = 0;
         if (size == 0) {
@@ -504,8 +491,7 @@ public final class SchemaUtil {
         return i3;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int computeSizeUInt32List(int fieldNumber, List<Integer> list, boolean packed) {
+    static int computeSizeUInt32List(int fieldNumber, List<Integer> list, boolean packed) {
         int size = list.size();
         if (size == 0) {
             return 0;
@@ -517,8 +503,7 @@ public final class SchemaUtil {
         return computeSizeUInt32ListNoTag + (size * CodedOutputStream.computeTagSize(fieldNumber));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int computeSizeSInt32ListNoTag(List<Integer> list) {
+    static int computeSizeSInt32ListNoTag(List<Integer> list) {
         int size = list.size();
         int i = 0;
         if (size == 0) {
@@ -541,8 +526,7 @@ public final class SchemaUtil {
         return i3;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int computeSizeSInt32List(int fieldNumber, List<Integer> list, boolean packed) {
+    static int computeSizeSInt32List(int fieldNumber, List<Integer> list, boolean packed) {
         int size = list.size();
         if (size == 0) {
             return 0;
@@ -554,13 +538,11 @@ public final class SchemaUtil {
         return computeSizeSInt32ListNoTag + (size * CodedOutputStream.computeTagSize(fieldNumber));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int computeSizeFixed32ListNoTag(List<?> list) {
+    static int computeSizeFixed32ListNoTag(List<?> list) {
         return list.size() * 4;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int computeSizeFixed32List(int fieldNumber, List<?> list, boolean packed) {
+    static int computeSizeFixed32List(int fieldNumber, List<?> list, boolean packed) {
         int size = list.size();
         if (size == 0) {
             return 0;
@@ -571,13 +553,11 @@ public final class SchemaUtil {
         return size * CodedOutputStream.computeFixed32Size(fieldNumber, 0);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int computeSizeFixed64ListNoTag(List<?> list) {
+    static int computeSizeFixed64ListNoTag(List<?> list) {
         return list.size() * 8;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int computeSizeFixed64List(int fieldNumber, List<?> list, boolean packed) {
+    static int computeSizeFixed64List(int fieldNumber, List<?> list, boolean packed) {
         int size = list.size();
         if (size == 0) {
             return 0;
@@ -588,13 +568,11 @@ public final class SchemaUtil {
         return size * CodedOutputStream.computeFixed64Size(fieldNumber, 0L);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int computeSizeBoolListNoTag(List<?> list) {
+    static int computeSizeBoolListNoTag(List<?> list) {
         return list.size();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int computeSizeBoolList(int fieldNumber, List<?> list, boolean packed) {
+    static int computeSizeBoolList(int fieldNumber, List<?> list, boolean packed) {
         int size = list.size();
         if (size == 0) {
             return 0;
@@ -605,8 +583,7 @@ public final class SchemaUtil {
         return size * CodedOutputStream.computeBoolSize(fieldNumber, true);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int computeSizeStringList(int fieldNumber, List<?> list) {
+    static int computeSizeStringList(int fieldNumber, List<?> list) {
         int computeStringSizeNoTag;
         int computeStringSizeNoTag2;
         int size = list.size();
@@ -642,8 +619,7 @@ public final class SchemaUtil {
         return computeTagSize;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int computeSizeMessage(int fieldNumber, Object value, Schema schema) {
+    static int computeSizeMessage(int fieldNumber, Object value, Schema schema) {
         if (value instanceof LazyFieldLite) {
             return CodedOutputStream.computeLazyFieldSize(fieldNumber, (LazyFieldLite) value);
         }
@@ -669,8 +645,7 @@ public final class SchemaUtil {
         return computeTagSize;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int computeSizeMessageList(int fieldNumber, List<?> list, Schema schema) {
+    static int computeSizeMessageList(int fieldNumber, List<?> list, Schema schema) {
         int computeMessageSizeNoTag;
         int size = list.size();
         if (size == 0) {
@@ -689,8 +664,7 @@ public final class SchemaUtil {
         return computeTagSize;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int computeSizeByteStringList(int fieldNumber, List<ByteString> list) {
+    static int computeSizeByteStringList(int fieldNumber, List<ByteString> list) {
         int size = list.size();
         if (size == 0) {
             return 0;
@@ -714,8 +688,7 @@ public final class SchemaUtil {
         return i;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int computeSizeGroupList(int fieldNumber, List<MessageLite> list, Schema schema) {
+    static int computeSizeGroupList(int fieldNumber, List<MessageLite> list, Schema schema) {
         int size = list.size();
         if (size == 0) {
             return 0;
@@ -813,21 +786,18 @@ public final class SchemaUtil {
         return sb.toString();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean safeEquals(Object a2, Object b) {
+    static boolean safeEquals(Object a2, Object b) {
         if (a2 != b) {
             return a2 != null && a2.equals(b);
         }
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <T> void mergeMap(MapFieldSchema mapFieldSchema, T message, T o, long offset) {
+    static <T> void mergeMap(MapFieldSchema mapFieldSchema, T message, T o, long offset) {
         UnsafeUtil.putObject(message, offset, mapFieldSchema.mergeFrom(UnsafeUtil.getObject(message, offset), UnsafeUtil.getObject(o, offset)));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <T, FT extends FieldSet.FieldDescriptorLite<FT>> void mergeExtensions(ExtensionSchema<FT> schema, T message, T other) {
+    static <T, FT extends FieldSet.FieldDescriptorLite<FT>> void mergeExtensions(ExtensionSchema<FT> schema, T message, T other) {
         FieldSet<FT> extensions = schema.getExtensions(other);
         if (extensions.isEmpty()) {
             return;
@@ -835,13 +805,11 @@ public final class SchemaUtil {
         schema.getMutableExtensions(message).mergeFrom(extensions);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <T, UT, UB> void mergeUnknownFields(UnknownFieldSchema<UT, UB> schema, T message, T other) {
+    static <T, UT, UB> void mergeUnknownFields(UnknownFieldSchema<UT, UB> schema, T message, T other) {
         schema.setToMessage(message, schema.merge(schema.getFromMessage(message), schema.getFromMessage(other)));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <UT, UB> UB filterUnknownEnumList(Object containerMessage, int number, List<Integer> enumList, Internal.EnumLiteMap<?> enumMap, UB unknownFields, UnknownFieldSchema<UT, UB> unknownFieldSchema) {
+    static <UT, UB> UB filterUnknownEnumList(Object containerMessage, int number, List<Integer> enumList, Internal.EnumLiteMap<?> enumMap, UB unknownFields, UnknownFieldSchema<UT, UB> unknownFieldSchema) {
         if (enumMap == null) {
             return unknownFields;
         }
@@ -875,8 +843,7 @@ public final class SchemaUtil {
         return unknownFields;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <UT, UB> UB filterUnknownEnumList(Object containerMessage, int number, List<Integer> enumList, Internal.EnumVerifier enumVerifier, UB unknownFields, UnknownFieldSchema<UT, UB> unknownFieldSchema) {
+    static <UT, UB> UB filterUnknownEnumList(Object containerMessage, int number, List<Integer> enumList, Internal.EnumVerifier enumVerifier, UB unknownFields, UnknownFieldSchema<UT, UB> unknownFieldSchema) {
         if (enumVerifier == null) {
             return unknownFields;
         }
@@ -910,8 +877,7 @@ public final class SchemaUtil {
         return unknownFields;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <UT, UB> UB storeUnknownEnum(Object containerMessage, int number, int enumValue, UB unknownFields, UnknownFieldSchema<UT, UB> unknownFieldSchema) {
+    static <UT, UB> UB storeUnknownEnum(Object containerMessage, int number, int enumValue, UB unknownFields, UnknownFieldSchema<UT, UB> unknownFieldSchema) {
         if (unknownFields == null) {
             unknownFields = unknownFieldSchema.getBuilderFromMessage(containerMessage);
         }

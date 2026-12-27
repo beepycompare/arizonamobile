@@ -7,7 +7,6 @@ import io.reactivex.CompletableSource;
 import io.reactivex.disposables.Disposable;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class CompletableCache extends Completable implements CompletableObserver {
     static final InnerCompletableCache[] EMPTY = new InnerCompletableCache[0];
     static final InnerCompletableCache[] TERMINATED = new InnerCompletableCache[0];
@@ -16,7 +15,7 @@ public final class CompletableCache extends Completable implements CompletableOb
     final AtomicBoolean once = new AtomicBoolean();
     final CompletableSource source;
 
-    @Override // io.reactivex.CompletableObserver
+    @Override
     public void onSubscribe(Disposable disposable) {
     }
 
@@ -24,7 +23,7 @@ public final class CompletableCache extends Completable implements CompletableOb
         this.source = completableSource;
     }
 
-    @Override // io.reactivex.Completable
+    @Override
     protected void subscribeActual(CompletableObserver completableObserver) {
         InnerCompletableCache innerCompletableCache = new InnerCompletableCache(completableObserver);
         completableObserver.onSubscribe(innerCompletableCache);
@@ -46,7 +45,7 @@ public final class CompletableCache extends Completable implements CompletableOb
         }
     }
 
-    @Override // io.reactivex.CompletableObserver
+    @Override
     public void onError(Throwable th) {
         InnerCompletableCache[] andSet;
         this.error = th;
@@ -57,7 +56,7 @@ public final class CompletableCache extends Completable implements CompletableOb
         }
     }
 
-    @Override // io.reactivex.CompletableObserver, io.reactivex.MaybeObserver
+    @Override
     public void onComplete() {
         InnerCompletableCache[] andSet;
         for (InnerCompletableCache innerCompletableCache : this.observers.getAndSet(TERMINATED)) {
@@ -117,9 +116,7 @@ public final class CompletableCache extends Completable implements CompletableOb
         } while (!MutatorMutex$$ExternalSyntheticBackportWithForwarding0.m(this.observers, innerCompletableCacheArr, innerCompletableCacheArr2));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public final class InnerCompletableCache extends AtomicBoolean implements Disposable {
+    final class InnerCompletableCache extends AtomicBoolean implements Disposable {
         private static final long serialVersionUID = 8943152917179642732L;
         final CompletableObserver downstream;
 
@@ -127,12 +124,12 @@ public final class CompletableCache extends Completable implements CompletableOb
             this.downstream = completableObserver;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return get();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             if (compareAndSet(false, true)) {
                 CompletableCache.this.remove(this);

@@ -1,25 +1,27 @@
 package com.google.android.material.transition;
 
 import androidx.transition.Transition;
-/* loaded from: classes4.dex */
 abstract class TransitionListenerAdapter implements Transition.TransitionListener {
-    @Override // androidx.transition.Transition.TransitionListener
+    @Override
     public void onTransitionCancel(Transition transition) {
     }
 
-    @Override // androidx.transition.Transition.TransitionListener
+    @Override
     public void onTransitionEnd(Transition transition) {
     }
 
-    @Override // androidx.transition.Transition.TransitionListener
+    @Override
     public void onTransitionPause(Transition transition) {
     }
 
-    @Override // androidx.transition.Transition.TransitionListener
+    @Override
     public void onTransitionResume(Transition transition) {
     }
 
-    @Override // androidx.transition.Transition.TransitionListener
+    @Override
     public void onTransitionStart(Transition transition) {
+    }
+
+    TransitionListenerAdapter() {
     }
 }

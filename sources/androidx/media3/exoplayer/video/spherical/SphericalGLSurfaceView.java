@@ -23,7 +23,6 @@ import java.util.Iterator;
 import java.util.concurrent.CopyOnWriteArrayList;
 import javax.microedition.khronos.egl.EGLConfig;
 import javax.microedition.khronos.opengles.GL10;
-/* loaded from: classes3.dex */
 public final class SphericalGLSurfaceView extends GLSurfaceView {
     private static final int FIELD_OF_VIEW_DEGREES = 90;
     private static final float PX_PER_DEGREES = 25.0f;
@@ -43,7 +42,6 @@ public final class SphericalGLSurfaceView extends GLSurfaceView {
     private boolean useSensorRotation;
     private final CopyOnWriteArrayList<VideoSurfaceListener> videoSurfaceListeners;
 
-    /* loaded from: classes3.dex */
     public interface VideoSurfaceListener {
         void onVideoSurfaceCreated(Surface surface);
 
@@ -103,34 +101,32 @@ public final class SphericalGLSurfaceView extends GLSurfaceView {
         updateOrientationListenerRegistration();
     }
 
-    @Override // android.opengl.GLSurfaceView
+    @Override
     public void onResume() {
         super.onResume();
         this.isStarted = true;
         updateOrientationListenerRegistration();
     }
 
-    @Override // android.opengl.GLSurfaceView
+    @Override
     public void onPause() {
         this.isStarted = false;
         updateOrientationListenerRegistration();
         super.onPause();
     }
 
-    @Override // android.opengl.GLSurfaceView, android.view.SurfaceView, android.view.View
+    @Override
     protected void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        this.mainHandler.post(new Runnable() { // from class: androidx.media3.exoplayer.video.spherical.SphericalGLSurfaceView$$ExternalSyntheticLambda0
-            @Override // java.lang.Runnable
+        this.mainHandler.post(new Runnable() {
+            @Override
             public final void run() {
                 SphericalGLSurfaceView.this.m9013x99583d2c();
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$onDetachedFromWindow$0$androidx-media3-exoplayer-video-spherical-SphericalGLSurfaceView  reason: not valid java name */
-    public /* synthetic */ void m9013x99583d2c() {
+    void m9013x99583d2c() {
         Surface surface = this.surface;
         if (surface != null) {
             Iterator<VideoSurfaceListener> it = this.videoSurfaceListeners.iterator();
@@ -158,19 +154,16 @@ public final class SphericalGLSurfaceView extends GLSurfaceView {
         this.isOrientationListenerRegistered = z;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void onSurfaceTextureAvailable(final SurfaceTexture surfaceTexture) {
-        this.mainHandler.post(new Runnable() { // from class: androidx.media3.exoplayer.video.spherical.SphericalGLSurfaceView$$ExternalSyntheticLambda1
-            @Override // java.lang.Runnable
+        this.mainHandler.post(new Runnable() {
+            @Override
             public final void run() {
                 SphericalGLSurfaceView.this.m9014x24c550f4(surfaceTexture);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$onSurfaceTextureAvailable$1$androidx-media3-exoplayer-video-spherical-SphericalGLSurfaceView  reason: not valid java name */
-    public /* synthetic */ void m9014x24c550f4(SurfaceTexture surfaceTexture) {
+    void m9014x24c550f4(SurfaceTexture surfaceTexture) {
         SurfaceTexture surfaceTexture2 = this.surfaceTexture;
         Surface surface = this.surface;
         Surface surface2 = new Surface(surfaceTexture);
@@ -192,7 +185,6 @@ public final class SphericalGLSurfaceView extends GLSurfaceView {
         }
     }
 
-    /* loaded from: classes3.dex */
     final class Renderer implements GLSurfaceView.Renderer, TouchTracker.Listener, OrientationListener.Listener {
         private final float[] deviceOrientationMatrix;
         private float deviceRoll;
@@ -219,19 +211,19 @@ public final class SphericalGLSurfaceView extends GLSurfaceView {
             this.deviceRoll = SphericalGLSurfaceView.UPRIGHT_ROLL;
         }
 
-        @Override // android.opengl.GLSurfaceView.Renderer
+        @Override
         public synchronized void onSurfaceCreated(GL10 gl10, EGLConfig eGLConfig) {
             SphericalGLSurfaceView.this.onSurfaceTextureAvailable(this.scene.init());
         }
 
-        @Override // android.opengl.GLSurfaceView.Renderer
+        @Override
         public void onSurfaceChanged(GL10 gl10, int i, int i2) {
             GLES20.glViewport(0, 0, i, i2);
             float f = i / i2;
             Matrix.perspectiveM(this.projectionMatrix, 0, calculateFieldOfViewInYDirection(f), f, 0.1f, SphericalGLSurfaceView.Z_FAR);
         }
 
-        @Override // android.opengl.GLSurfaceView.Renderer
+        @Override
         public void onDrawFrame(GL10 gl10) {
             synchronized (this) {
                 Matrix.multiplyMM(this.tempMatrix, 0, this.deviceOrientationMatrix, 0, this.touchYawMatrix, 0);
@@ -241,7 +233,7 @@ public final class SphericalGLSurfaceView extends GLSurfaceView {
             this.scene.drawFrame(this.viewProjectionMatrix, false);
         }
 
-        @Override // androidx.media3.exoplayer.video.spherical.OrientationListener.Listener
+        @Override
         public synchronized void onOrientationChange(float[] fArr, float f) {
             float[] fArr2 = this.deviceOrientationMatrix;
             System.arraycopy(fArr, 0, fArr2, 0, fArr2.length);
@@ -253,14 +245,14 @@ public final class SphericalGLSurfaceView extends GLSurfaceView {
             Matrix.setRotateM(this.touchPitchMatrix, 0, -this.touchPitch, (float) Math.cos(this.deviceRoll), (float) Math.sin(this.deviceRoll), 0.0f);
         }
 
-        @Override // androidx.media3.exoplayer.video.spherical.TouchTracker.Listener
+        @Override
         public synchronized void onScrollChange(PointF pointF) {
             this.touchPitch = pointF.y;
             updatePitchMatrix();
             Matrix.setRotateM(this.touchYawMatrix, 0, -pointF.x, 0.0f, 1.0f, 0.0f);
         }
 
-        @Override // androidx.media3.exoplayer.video.spherical.TouchTracker.Listener
+        @Override
         public boolean onSingleTapUp(MotionEvent motionEvent) {
             return SphericalGLSurfaceView.this.performClick();
         }

@@ -11,74 +11,66 @@ import java.util.Set;
 import javax.annotation.CheckForNull;
 @Immutable(containerOf = {"N", ExifInterface.GPS_MEASUREMENT_INTERRUPTED})
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class ImmutableValueGraph<N, V> extends StandardValueGraph<N, V> {
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.graph.StandardValueGraph, com.google.common.graph.BaseGraph, com.google.common.graph.Graph
-    public /* bridge */ /* synthetic */ Set adjacentNodes(Object node) {
+    @Override
+    public Set adjacentNodes(Object node) {
         return super.adjacentNodes(node);
     }
 
-    @Override // com.google.common.graph.StandardValueGraph, com.google.common.graph.BaseGraph, com.google.common.graph.Graph
-    public /* bridge */ /* synthetic */ boolean allowsSelfLoops() {
+    @Override
+    public boolean allowsSelfLoops() {
         return super.allowsSelfLoops();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.graph.StandardValueGraph, com.google.common.graph.ValueGraph
+    @Override
     @CheckForNull
-    public /* bridge */ /* synthetic */ Object edgeValueOrDefault(EndpointPair endpoints, @CheckForNull Object defaultValue) {
+    public Object edgeValueOrDefault(EndpointPair endpoints, @CheckForNull Object defaultValue) {
         return super.edgeValueOrDefault(endpoints, defaultValue);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.graph.StandardValueGraph, com.google.common.graph.ValueGraph
+    @Override
     @CheckForNull
-    public /* bridge */ /* synthetic */ Object edgeValueOrDefault(Object nodeU, Object nodeV, @CheckForNull Object defaultValue) {
+    public Object edgeValueOrDefault(Object nodeU, Object nodeV, @CheckForNull Object defaultValue) {
         return super.edgeValueOrDefault(nodeU, nodeV, defaultValue);
     }
 
-    @Override // com.google.common.graph.StandardValueGraph, com.google.common.graph.AbstractValueGraph, com.google.common.graph.AbstractBaseGraph, com.google.common.graph.BaseGraph
-    public /* bridge */ /* synthetic */ boolean hasEdgeConnecting(EndpointPair endpoints) {
+    @Override
+    public boolean hasEdgeConnecting(EndpointPair endpoints) {
         return super.hasEdgeConnecting(endpoints);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.graph.StandardValueGraph, com.google.common.graph.AbstractValueGraph, com.google.common.graph.AbstractBaseGraph, com.google.common.graph.BaseGraph
-    public /* bridge */ /* synthetic */ boolean hasEdgeConnecting(Object nodeU, Object nodeV) {
+    @Override
+    public boolean hasEdgeConnecting(Object nodeU, Object nodeV) {
         return super.hasEdgeConnecting(nodeU, nodeV);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.graph.StandardValueGraph, com.google.common.graph.AbstractValueGraph, com.google.common.graph.AbstractBaseGraph, com.google.common.graph.BaseGraph
-    public /* bridge */ /* synthetic */ Set incidentEdges(Object node) {
+    @Override
+    public Set incidentEdges(Object node) {
         return super.incidentEdges(node);
     }
 
-    @Override // com.google.common.graph.StandardValueGraph, com.google.common.graph.BaseGraph, com.google.common.graph.Graph
-    public /* bridge */ /* synthetic */ boolean isDirected() {
+    @Override
+    public boolean isDirected() {
         return super.isDirected();
     }
 
-    @Override // com.google.common.graph.StandardValueGraph, com.google.common.graph.BaseGraph, com.google.common.graph.Graph
-    public /* bridge */ /* synthetic */ ElementOrder nodeOrder() {
+    @Override
+    public ElementOrder nodeOrder() {
         return super.nodeOrder();
     }
 
-    @Override // com.google.common.graph.StandardValueGraph, com.google.common.graph.BaseGraph, com.google.common.graph.Graph
-    public /* bridge */ /* synthetic */ Set nodes() {
+    @Override
+    public Set nodes() {
         return super.nodes();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.graph.StandardValueGraph, com.google.common.graph.BaseGraph, com.google.common.graph.PredecessorsFunction, com.google.common.graph.Graph
-    public /* bridge */ /* synthetic */ Set predecessors(Object node) {
+    @Override
+    public Set predecessors(Object node) {
         return super.predecessors((ImmutableValueGraph<N, V>) node);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.graph.StandardValueGraph, com.google.common.graph.BaseGraph, com.google.common.graph.SuccessorsFunction, com.google.common.graph.Graph
-    public /* bridge */ /* synthetic */ Set successors(Object node) {
+    @Override
+    public Set successors(Object node) {
         return super.successors((ImmutableValueGraph<N, V>) node);
     }
 
@@ -98,12 +90,12 @@ public final class ImmutableValueGraph<N, V> extends StandardValueGraph<N, V> {
         return (ImmutableValueGraph) Preconditions.checkNotNull(graph);
     }
 
-    @Override // com.google.common.graph.AbstractValueGraph, com.google.common.graph.AbstractBaseGraph, com.google.common.graph.BaseGraph
+    @Override
     public ElementOrder<N> incidentEdgeOrder() {
         return ElementOrder.stable();
     }
 
-    @Override // com.google.common.graph.AbstractValueGraph, com.google.common.graph.ValueGraph
+    @Override
     public ImmutableGraph<N> asGraph() {
         return new ImmutableGraph<>(this);
     }
@@ -117,8 +109,8 @@ public final class ImmutableValueGraph<N, V> extends StandardValueGraph<N, V> {
     }
 
     private static <N, V> GraphConnections<N, V> connectionsOf(final ValueGraph<N, V> graph, final N node) {
-        Function function = new Function() { // from class: com.google.common.graph.ImmutableValueGraph$$ExternalSyntheticLambda0
-            @Override // com.google.common.base.Function
+        Function function = new Function() {
+            @Override
             public final Object apply(Object obj) {
                 Object requireNonNull;
                 requireNonNull = Objects.requireNonNull(ValueGraph.this.edgeValueOrDefault(node, obj, null));
@@ -131,12 +123,10 @@ public final class ImmutableValueGraph<N, V> extends StandardValueGraph<N, V> {
         return UndirectedGraphConnections.ofImmutable(Maps.asMap(graph.adjacentNodes(node), function));
     }
 
-    /* loaded from: classes4.dex */
     public static class Builder<N, V> {
         private final MutableValueGraph<N, V> mutableValueGraph;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public Builder(ValueGraphBuilder<N, V> graphBuilder) {
+        Builder(ValueGraphBuilder<N, V> graphBuilder) {
             this.mutableValueGraph = graphBuilder.copy().incidentEdgeOrder(ElementOrder.stable()).build();
         }
 

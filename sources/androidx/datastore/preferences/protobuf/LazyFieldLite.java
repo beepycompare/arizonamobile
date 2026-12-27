@@ -1,7 +1,6 @@
 package androidx.datastore.preferences.protobuf;
 
 import java.io.IOException;
-/* loaded from: classes2.dex */
 public class LazyFieldLite {
     private ByteString delayedBytes;
     private ExtensionRegistryLite extensionRegistry;
@@ -183,8 +182,7 @@ public class LazyFieldLite {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void writeTo(Writer writer, int fieldNumber) throws IOException {
+    void writeTo(Writer writer, int fieldNumber) throws IOException {
         if (this.memoizedBytes != null) {
             writer.writeBytes(fieldNumber, this.memoizedBytes);
             return;

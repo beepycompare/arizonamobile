@@ -1,9 +1,8 @@
 package com.google.gson;
-/* loaded from: classes5.dex */
 public final class JsonNull extends JsonElement {
     public static final JsonNull INSTANCE = new JsonNull();
 
-    @Override // com.google.gson.JsonElement
+    @Override
     public JsonNull deepCopy() {
         return INSTANCE;
     }

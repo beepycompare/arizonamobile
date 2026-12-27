@@ -13,112 +13,113 @@ import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.flow.Flow;
 import kotlinx.coroutines.flow.FlowCollector;
 import kotlinx.coroutines.flow.FlowKt;
-import kotlinx.coroutines.flow.MutableSharedFlow;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: CachedPageEventFlow.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 1, 0}, xi = 48)
 @DebugMetadata(c = "androidx.paging.CachedPageEventFlow$job$1", f = "CachedPageEventFlow.kt", i = {}, l = {73}, m = "invokeSuspend", n = {}, s = {}, v = 1)
-/* loaded from: classes3.dex */
-public final class CachedPageEventFlow$job$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-    final /* synthetic */ Flow<PageEvent<T>> $src;
+final class CachedPageEventFlow$job$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+    final Flow<PageEvent<T>> $src;
     int label;
-    final /* synthetic */ CachedPageEventFlow<T> this$0;
+    final CachedPageEventFlow<T> this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public CachedPageEventFlow$job$1(Flow<? extends PageEvent<T>> flow, CachedPageEventFlow<T> cachedPageEventFlow, Continuation<? super CachedPageEventFlow$job$1> continuation) {
+    CachedPageEventFlow$job$1(Flow<? extends PageEvent<T>> flow, CachedPageEventFlow<T> cachedPageEventFlow, Continuation<? super CachedPageEventFlow$job$1> continuation) {
         super(2, continuation);
         this.$src = flow;
         this.this$0 = cachedPageEventFlow;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         return new CachedPageEventFlow$job$1(this.$src, this.this$0, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
         return ((CachedPageEventFlow$job$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* compiled from: CachedPageEventFlow.kt */
     @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
-    /* renamed from: androidx.paging.CachedPageEventFlow$job$1$1  reason: invalid class name */
-    /* loaded from: classes3.dex */
-    public static final class AnonymousClass1<T> implements FlowCollector {
-        final /* synthetic */ CachedPageEventFlow<T> this$0;
+    static final class AnonymousClass1<T> implements FlowCollector {
+        final CachedPageEventFlow<T> this$0;
 
         AnonymousClass1(CachedPageEventFlow<T> cachedPageEventFlow) {
             this.this$0 = cachedPageEventFlow;
         }
 
-        @Override // kotlinx.coroutines.flow.FlowCollector
-        public /* bridge */ /* synthetic */ Object emit(Object obj, Continuation continuation) {
+        @Override
+        public Object emit(Object obj, Continuation continuation) {
             return emit((IndexedValue) ((IndexedValue) obj), (Continuation<? super Unit>) continuation);
         }
 
-        /* JADX WARN: Code restructure failed: missing block: B:17:0x004e, code lost:
-            if (r7.emit(r6, r0) == r1) goto L19;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:20:0x0060, code lost:
-            if (r5.record(r6, r0) != r1) goto L11;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:21:0x0062, code lost:
-            return r1;
-         */
-        /* JADX WARN: Removed duplicated region for block: B:10:0x0025  */
-        /* JADX WARN: Removed duplicated region for block: B:16:0x003d  */
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        public final Object emit(IndexedValue<? extends PageEvent<T>> indexedValue, Continuation<? super Unit> continuation) {
-            CachedPageEventFlow$job$1$1$emit$1 cachedPageEventFlow$job$1$1$emit$1;
-            int i;
-            MutableSharedFlow mutableSharedFlow;
-            FlattenedPageController flattenedPageController;
-            if (continuation instanceof CachedPageEventFlow$job$1$1$emit$1) {
-                cachedPageEventFlow$job$1$1$emit$1 = (CachedPageEventFlow$job$1$1$emit$1) continuation;
-                if ((cachedPageEventFlow$job$1$1$emit$1.label & Integer.MIN_VALUE) != 0) {
-                    cachedPageEventFlow$job$1$1$emit$1.label -= Integer.MIN_VALUE;
-                    Object obj = cachedPageEventFlow$job$1$1$emit$1.result;
-                    Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                    i = cachedPageEventFlow$job$1$1$emit$1.label;
-                    if (i != 0) {
-                        ResultKt.throwOnFailure(obj);
-                        mutableSharedFlow = ((CachedPageEventFlow) this.this$0).mutableSharedSrc;
-                        cachedPageEventFlow$job$1$1$emit$1.L$0 = indexedValue;
-                        cachedPageEventFlow$job$1$1$emit$1.label = 1;
-                    } else if (i != 1) {
-                        if (i == 2) {
-                            ResultKt.throwOnFailure(obj);
-                            return Unit.INSTANCE;
-                        }
-                        throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                    } else {
-                        indexedValue = (IndexedValue) cachedPageEventFlow$job$1$1$emit$1.L$0;
-                        ResultKt.throwOnFailure(obj);
-                    }
-                    flattenedPageController = ((CachedPageEventFlow) this.this$0).pageController;
-                    cachedPageEventFlow$job$1$1$emit$1.L$0 = null;
-                    cachedPageEventFlow$job$1$1$emit$1.label = 2;
-                }
-            }
-            cachedPageEventFlow$job$1$1$emit$1 = new CachedPageEventFlow$job$1$1$emit$1(this, continuation);
-            Object obj2 = cachedPageEventFlow$job$1$1$emit$1.result;
-            Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-            i = cachedPageEventFlow$job$1$1$emit$1.label;
-            if (i != 0) {
-            }
-            flattenedPageController = ((CachedPageEventFlow) this.this$0).pageController;
-            cachedPageEventFlow$job$1$1$emit$1.L$0 = null;
-            cachedPageEventFlow$job$1$1$emit$1.label = 2;
+        public final java.lang.Object emit(kotlin.collections.IndexedValue<? extends androidx.paging.PageEvent<T>> r6, kotlin.coroutines.Continuation<? super kotlin.Unit> r7) {
+            /*
+                r5 = this;
+                boolean r0 = r7 instanceof androidx.paging.CachedPageEventFlow$job$1$1$emit$1
+                if (r0 == 0) goto L14
+                r0 = r7
+                androidx.paging.CachedPageEventFlow$job$1$1$emit$1 r0 = (androidx.paging.CachedPageEventFlow$job$1$1$emit$1) r0
+                int r1 = r0.label
+                r2 = -2147483648(0xffffffff80000000, float:-0.0)
+                r1 = r1 & r2
+                if (r1 == 0) goto L14
+                int r7 = r0.label
+                int r7 = r7 - r2
+                r0.label = r7
+                goto L19
+            L14:
+                androidx.paging.CachedPageEventFlow$job$1$1$emit$1 r0 = new androidx.paging.CachedPageEventFlow$job$1$1$emit$1
+                r0.<init>(r5, r7)
+            L19:
+                java.lang.Object r7 = r0.result
+                java.lang.Object r1 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+                int r2 = r0.label
+                r3 = 2
+                r4 = 1
+                if (r2 == 0) goto L3d
+                if (r2 == r4) goto L35
+                if (r2 != r3) goto L2d
+                kotlin.ResultKt.throwOnFailure(r7)
+                goto L63
+            L2d:
+                java.lang.IllegalStateException r5 = new java.lang.IllegalStateException
+                java.lang.String r6 = "call to 'resume' before 'invoke' with coroutine"
+                r5.<init>(r6)
+                throw r5
+            L35:
+                java.lang.Object r6 = r0.L$0
+                kotlin.collections.IndexedValue r6 = (kotlin.collections.IndexedValue) r6
+                kotlin.ResultKt.throwOnFailure(r7)
+                goto L51
+            L3d:
+                kotlin.ResultKt.throwOnFailure(r7)
+                androidx.paging.CachedPageEventFlow<T> r7 = r5.this$0
+                kotlinx.coroutines.flow.MutableSharedFlow r7 = androidx.paging.CachedPageEventFlow.access$getMutableSharedSrc$p(r7)
+                r0.L$0 = r6
+                r0.label = r4
+                java.lang.Object r7 = r7.emit(r6, r0)
+                if (r7 != r1) goto L51
+                goto L62
+            L51:
+                androidx.paging.CachedPageEventFlow<T> r5 = r5.this$0
+                androidx.paging.FlattenedPageController r5 = androidx.paging.CachedPageEventFlow.access$getPageController$p(r5)
+                r7 = 0
+                r0.L$0 = r7
+                r0.label = r3
+                java.lang.Object r5 = r5.record(r6, r0)
+                if (r5 != r1) goto L63
+            L62:
+                return r1
+            L63:
+                kotlin.Unit r5 = kotlin.Unit.INSTANCE
+                return r5
+            */
+            throw new UnsupportedOperationException("Method not decompiled: androidx.paging.CachedPageEventFlow$job$1.AnonymousClass1.emit(kotlin.collections.IndexedValue, kotlin.coroutines.Continuation):java.lang.Object");
         }
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;

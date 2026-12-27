@@ -7,7 +7,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.UnsupportedEncodingException;
 import java.nio.charset.Charset;
-/* loaded from: classes4.dex */
 class StrictLineReader implements Closeable {
     private static final byte CR = 13;
     private static final byte LF = 10;
@@ -17,8 +16,7 @@ class StrictLineReader implements Closeable {
     private final InputStream in;
     private int pos;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public StrictLineReader(InputStream inputStream, Charset charset) {
+    StrictLineReader(InputStream inputStream, Charset charset) {
         this(inputStream, 8192, charset);
     }
 
@@ -37,7 +35,7 @@ class StrictLineReader implements Closeable {
         this.buf = new byte[i];
     }
 
-    @Override // java.io.Closeable, java.lang.AutoCloseable
+    @Override
     public void close() throws IOException {
         synchronized (this.in) {
             if (this.buf != null) {
@@ -47,8 +45,7 @@ class StrictLineReader implements Closeable {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public String readLine() throws IOException {
+    String readLine() throws IOException {
         int i;
         byte[] bArr;
         int i2;
@@ -80,8 +77,8 @@ class StrictLineReader implements Closeable {
                     return str2;
                 }
             }
-            ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream((this.end - this.pos) + 80) { // from class: com.bumptech.glide.disklrucache.StrictLineReader.1
-                @Override // java.io.ByteArrayOutputStream
+            ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream((this.end - this.pos) + 80) {
+                @Override
                 public String toString() {
                     try {
                         return new String(this.buf, 0, (this.count <= 0 || this.buf[this.count + (-1)] != 13) ? this.count : this.count - 1, StrictLineReader.this.charset.name());
@@ -114,8 +111,7 @@ class StrictLineReader implements Closeable {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean hasUnterminatedLine() {
+    boolean hasUnterminatedLine() {
         return this.end == -1;
     }
 

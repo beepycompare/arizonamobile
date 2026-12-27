@@ -12,7 +12,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-/* loaded from: classes6.dex */
 public final class ItemInventoryBinding implements ViewBinding {
     public final CardView cvColoredItem;
     public final CustomCardView holdBorder;
@@ -48,7 +47,7 @@ public final class ItemInventoryBinding implements ViewBinding {
         this.viewCenter = viewCenter;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public CardView getRoot() {
         return this.rootView;
     }

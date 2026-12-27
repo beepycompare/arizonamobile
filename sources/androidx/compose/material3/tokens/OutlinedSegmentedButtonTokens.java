@@ -2,9 +2,7 @@ package androidx.compose.material3.tokens;
 
 import androidx.compose.ui.unit.Dp;
 import kotlin.Metadata;
-/* compiled from: OutlinedSegmentedButtonTokens.kt */
 @Metadata(d1 = {"\u00004\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0007\n\u0002\b\n\n\u0002\u0018\u0002\n\u0002\b\u0019\n\u0002\u0018\u0002\n\u0002\b\u0015\bÁ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u0013\u0010\u0004\u001a\u00020\u0005¢\u0006\n\n\u0002\u0010\b\u001a\u0004\b\u0006\u0010\u0007R\u0011\u0010\t\u001a\u00020\n¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u0014\u0010\r\u001a\u00020\u000eX\u0086D¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0007R\u0011\u0010\u0010\u001a\u00020\n¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\fR\u0014\u0010\u0012\u001a\u00020\u000eX\u0086D¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0007R\u0011\u0010\u0014\u001a\u00020\n¢\u0006\b\n\u0000\u001a\u0004\b\u0015\u0010\fR\u0014\u0010\u0016\u001a\u00020\u000eX\u0086D¢\u0006\b\n\u0000\u001a\u0004\b\u0017\u0010\u0007R\u0011\u0010\u0018\u001a\u00020\u0019¢\u0006\b\n\u0000\u001a\u0004\b\u001a\u0010\u001bR\u0011\u0010\u001c\u001a\u00020\n¢\u0006\b\n\u0000\u001a\u0004\b\u001d\u0010\fR\u0013\u0010\u001e\u001a\u00020\u0005¢\u0006\n\n\u0002\u0010\b\u001a\u0004\b\u001f\u0010\u0007R\u0011\u0010 \u001a\u00020\n¢\u0006\b\n\u0000\u001a\u0004\b!\u0010\fR\u0011\u0010\"\u001a\u00020\n¢\u0006\b\n\u0000\u001a\u0004\b#\u0010\fR\u0011\u0010$\u001a\u00020\n¢\u0006\b\n\u0000\u001a\u0004\b%\u0010\fR\u0011\u0010&\u001a\u00020\n¢\u0006\b\n\u0000\u001a\u0004\b'\u0010\fR\u0011\u0010(\u001a\u00020\n¢\u0006\b\n\u0000\u001a\u0004\b)\u0010\fR\u0011\u0010*\u001a\u00020\n¢\u0006\b\n\u0000\u001a\u0004\b+\u0010\fR\u0011\u0010,\u001a\u00020\n¢\u0006\b\n\u0000\u001a\u0004\b-\u0010\fR\u0011\u0010.\u001a\u00020\n¢\u0006\b\n\u0000\u001a\u0004\b/\u0010\fR\u0011\u00100\u001a\u00020\n¢\u0006\b\n\u0000\u001a\u0004\b1\u0010\fR\u0011\u00102\u001a\u000203¢\u0006\b\n\u0000\u001a\u0004\b4\u00105R\u0011\u00106\u001a\u00020\n¢\u0006\b\n\u0000\u001a\u0004\b7\u0010\fR\u0011\u00108\u001a\u00020\n¢\u0006\b\n\u0000\u001a\u0004\b9\u0010\fR\u0011\u0010:\u001a\u00020\n¢\u0006\b\n\u0000\u001a\u0004\b;\u0010\fR\u0011\u0010<\u001a\u00020\n¢\u0006\b\n\u0000\u001a\u0004\b=\u0010\fR\u0011\u0010>\u001a\u00020\n¢\u0006\b\n\u0000\u001a\u0004\b?\u0010\fR\u0011\u0010@\u001a\u00020\n¢\u0006\b\n\u0000\u001a\u0004\bA\u0010\fR\u0011\u0010B\u001a\u00020\n¢\u0006\b\n\u0000\u001a\u0004\bC\u0010\fR\u0011\u0010D\u001a\u00020\n¢\u0006\b\n\u0000\u001a\u0004\bE\u0010\fR\u0013\u0010F\u001a\u00020\u0005¢\u0006\n\n\u0002\u0010\b\u001a\u0004\bG\u0010\u0007¨\u0006H"}, d2 = {"Landroidx/compose/material3/tokens/OutlinedSegmentedButtonTokens;", "", "<init>", "()V", "ContainerHeight", "Landroidx/compose/ui/unit/Dp;", "getContainerHeight-D9Ej5fM", "()F", "F", "DisabledIconColor", "Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;", "getDisabledIconColor", "()Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;", "DisabledIconOpacity", "", "getDisabledIconOpacity", "DisabledLabelTextColor", "getDisabledLabelTextColor", "DisabledLabelTextOpacity", "getDisabledLabelTextOpacity", "DisabledOutlineColor", "getDisabledOutlineColor", "DisabledOutlineOpacity", "getDisabledOutlineOpacity", "LabelTextFont", "Landroidx/compose/material3/tokens/TypographyKeyTokens;", "getLabelTextFont", "()Landroidx/compose/material3/tokens/TypographyKeyTokens;", "OutlineColor", "getOutlineColor", "OutlineWidth", "getOutlineWidth-D9Ej5fM", "SelectedContainerColor", "getSelectedContainerColor", "SelectedFocusIconColor", "getSelectedFocusIconColor", "SelectedFocusLabelTextColor", "getSelectedFocusLabelTextColor", "SelectedHoverIconColor", "getSelectedHoverIconColor", "SelectedHoverLabelTextColor", "getSelectedHoverLabelTextColor", "SelectedLabelTextColor", "getSelectedLabelTextColor", "SelectedPressedIconColor", "getSelectedPressedIconColor", "SelectedPressedLabelTextColor", "getSelectedPressedLabelTextColor", "SelectedIconColor", "getSelectedIconColor", "Shape", "Landroidx/compose/material3/tokens/ShapeKeyTokens;", "getShape", "()Landroidx/compose/material3/tokens/ShapeKeyTokens;", "UnselectedFocusIconColor", "getUnselectedFocusIconColor", "UnselectedFocusLabelTextColor", "getUnselectedFocusLabelTextColor", "UnselectedHoverIconColor", "getUnselectedHoverIconColor", "UnselectedHoverLabelTextColor", "getUnselectedHoverLabelTextColor", "UnselectedLabelTextColor", "getUnselectedLabelTextColor", "UnselectedPressedIconColor", "getUnselectedPressedIconColor", "UnselectedPressedLabelTextColor", "getUnselectedPressedLabelTextColor", "UnselectedIconColor", "getUnselectedIconColor", "IconSize", "getIconSize-D9Ej5fM", "material3"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class OutlinedSegmentedButtonTokens {
     public static final int $stable = 0;
     public static final OutlinedSegmentedButtonTokens INSTANCE = new OutlinedSegmentedButtonTokens();
@@ -41,7 +39,6 @@ public final class OutlinedSegmentedButtonTokens {
     private OutlinedSegmentedButtonTokens() {
     }
 
-    /* renamed from: getContainerHeight-D9Ej5fM  reason: not valid java name */
     public final float m4039getContainerHeightD9Ej5fM() {
         return ContainerHeight;
     }
@@ -78,7 +75,6 @@ public final class OutlinedSegmentedButtonTokens {
         return OutlineColor;
     }
 
-    /* renamed from: getOutlineWidth-D9Ej5fM  reason: not valid java name */
     public final float m4041getOutlineWidthD9Ej5fM() {
         return OutlineWidth;
     }
@@ -155,7 +151,6 @@ public final class OutlinedSegmentedButtonTokens {
         return UnselectedIconColor;
     }
 
-    /* renamed from: getIconSize-D9Ej5fM  reason: not valid java name */
     public final float m4040getIconSizeD9Ej5fM() {
         return IconSize;
     }

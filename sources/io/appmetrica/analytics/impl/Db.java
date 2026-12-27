@@ -3,7 +3,6 @@ package io.appmetrica.analytics.impl;
 import androidx.core.view.InputDeviceCompat;
 import androidx.fragment.app.FragmentTransaction;
 import java.util.HashMap;
-/* loaded from: classes5.dex */
 public enum Db {
     EVENT_TYPE_UNDEFINED(-1, "Unrecognized action"),
     EVENT_TYPE_INIT(0, "First initialization event"),
@@ -17,10 +16,8 @@ public enum Db {
     EVENT_TYPE_SEND_AD_REVENUE_EVENT(40977, "Send ad revenue event"),
     EVENT_TYPE_SEND_ECOMMERCE_EVENT(41000, "Send e-commerce event"),
     EVENT_TYPE_PURGE_BUFFER(256, "Forcible buffer clearing"),
-    /* JADX INFO: Fake field, exist only in values array */
     EVENT_TYPE_STARTUP(1536, "Sending the startup due to lack of data"),
     EVENT_TYPE_SEND_REFERRER(FragmentTransaction.TRANSIT_FRAGMENT_OPEN, "Send referrer"),
-    /* JADX INFO: Fake field, exist only in values array */
     EVENT_TYPE_REQUEST_REFERRER(InputDeviceCompat.SOURCE_TOUCHSCREEN, "Request referrer"),
     EVENT_TYPE_APP_ENVIRONMENT_UPDATED(5376, "App Environment Updated"),
     EVENT_TYPE_APP_ENVIRONMENT_CLEARED(5632, "App Environment Cleared"),
@@ -41,26 +38,23 @@ public enum Db {
     EVENT_TYPE_APP_UPDATE(8224, "App update event"),
     EVENT_TYPE_PERMISSIONS(12288, "Permissions changed event"),
     EVENT_TYPE_APP_FEATURES(12289, "Features, required by application"),
-    /* JADX INFO: Fake field, exist only in values array */
     EVENT_TYPE_UPDATE_PRE_ACTIVATION_CONFIG(16384, "Update pre-activation config"),
     EVENT_TYPE_CLEANUP(12290, "Cleanup database"),
     EVENT_TYPE_WEBVIEW_SYNC(12320, "Counter init event");
-    
-    public static final HashMap K = new HashMap();
 
-    /* renamed from: a  reason: collision with root package name */
-    public final int f516a;
+    public static final HashMap K = new HashMap();
+    public final int f515a;
     public final String b;
 
     static {
         Db[] values;
         for (Db db : values()) {
-            K.put(Integer.valueOf(db.f516a), db);
+            K.put(Integer.valueOf(db.f515a), db);
         }
     }
 
     Db(int i, String str) {
-        this.f516a = i;
+        this.f515a = i;
         this.b = str;
     }
 

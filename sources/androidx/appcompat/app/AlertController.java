@@ -35,9 +35,7 @@ import androidx.appcompat.widget.LinearLayoutCompat;
 import androidx.core.view.ViewCompat;
 import androidx.core.widget.NestedScrollView;
 import java.lang.ref.WeakReference;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes.dex */
-public class AlertController {
+class AlertController {
     ListAdapter mAdapter;
     private int mAlertDialogLayout;
     private final int mButtonIconDimen;
@@ -82,8 +80,8 @@ public class AlertController {
     private int mIconId = 0;
     int mCheckedItem = -1;
     private int mButtonPanelLayoutHint = 0;
-    private final View.OnClickListener mButtonHandler = new View.OnClickListener() { // from class: androidx.appcompat.app.AlertController.1
-        @Override // android.view.View.OnClickListener
+    private final View.OnClickListener mButtonHandler = new View.OnClickListener() {
+        @Override
         public void onClick(View view) {
             Message obtain;
             if (view == AlertController.this.mButtonPositive && AlertController.this.mButtonPositiveMessage != null) {
@@ -100,7 +98,6 @@ public class AlertController {
         }
     };
 
-    /* loaded from: classes.dex */
     private static final class ButtonHandler extends Handler {
         private static final int MSG_DISMISS_DIALOG = 1;
         private WeakReference<DialogInterface> mDialog;
@@ -109,7 +106,7 @@ public class AlertController {
             this.mDialog = new WeakReference<>(dialogInterface);
         }
 
-        @Override // android.os.Handler
+        @Override
         public void handleMessage(Message message) {
             int i = message.what;
             if (i == -3 || i == -2 || i == -1) {
@@ -323,7 +320,6 @@ public class AlertController {
         return (ViewGroup) view;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     private void setupView() {
         View findViewById;
         ListAdapter listAdapter;
@@ -398,47 +394,41 @@ public class AlertController {
         }
     }
 
-    /* renamed from: androidx.appcompat.app.AlertController$2  reason: invalid class name */
-    /* loaded from: classes.dex */
     class AnonymousClass2 implements NestedScrollView.OnScrollChangeListener {
-        final /* synthetic */ View val$bottom;
-        final /* synthetic */ View val$top;
+        final View val$bottom;
+        final View val$top;
 
         AnonymousClass2(View view, View view2) {
             this.val$top = view;
             this.val$bottom = view2;
         }
 
-        @Override // androidx.core.widget.NestedScrollView.OnScrollChangeListener
+        @Override
         public void onScrollChange(NestedScrollView nestedScrollView, int i, int i2, int i3, int i4) {
             AlertController.manageScrollIndicators(nestedScrollView, this.val$top, this.val$bottom);
         }
     }
 
-    /* renamed from: androidx.appcompat.app.AlertController$3  reason: invalid class name */
-    /* loaded from: classes.dex */
     class AnonymousClass3 implements Runnable {
-        final /* synthetic */ View val$bottom;
-        final /* synthetic */ View val$top;
+        final View val$bottom;
+        final View val$top;
 
         AnonymousClass3(View view, View view2) {
             this.val$top = view;
             this.val$bottom = view2;
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             AlertController.manageScrollIndicators(AlertController.this.mScrollView, this.val$top, this.val$bottom);
         }
     }
 
-    /* renamed from: androidx.appcompat.app.AlertController$4  reason: invalid class name */
-    /* loaded from: classes.dex */
     class AnonymousClass4 implements AbsListView.OnScrollListener {
-        final /* synthetic */ View val$bottom;
-        final /* synthetic */ View val$top;
+        final View val$bottom;
+        final View val$top;
 
-        @Override // android.widget.AbsListView.OnScrollListener
+        @Override
         public void onScrollStateChanged(AbsListView absListView, int i) {
         }
 
@@ -447,24 +437,22 @@ public class AlertController {
             this.val$bottom = view2;
         }
 
-        @Override // android.widget.AbsListView.OnScrollListener
+        @Override
         public void onScroll(AbsListView absListView, int i, int i2, int i3) {
             AlertController.manageScrollIndicators(absListView, this.val$top, this.val$bottom);
         }
     }
 
-    /* renamed from: androidx.appcompat.app.AlertController$5  reason: invalid class name */
-    /* loaded from: classes.dex */
     class AnonymousClass5 implements Runnable {
-        final /* synthetic */ View val$bottom;
-        final /* synthetic */ View val$top;
+        final View val$bottom;
+        final View val$top;
 
         AnonymousClass5(View view, View view2) {
             this.val$top = view;
             this.val$bottom = view2;
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             AlertController.manageScrollIndicators(AlertController.this.mListView, this.val$top, this.val$bottom);
         }
@@ -633,7 +621,6 @@ public class AlertController {
         button.setLayoutParams(layoutParams);
     }
 
-    /* loaded from: classes.dex */
     public static class RecycleListView extends ListView {
         private final int mPaddingBottomNoButtons;
         private final int mPaddingTopNoTitle;
@@ -657,7 +644,6 @@ public class AlertController {
         }
     }
 
-    /* loaded from: classes.dex */
     public static class AlertParams {
         public ListAdapter mAdapter;
         public boolean[] mCheckedItems;
@@ -703,7 +689,6 @@ public class AlertController {
         public boolean mRecycleOnMeasure = true;
         public boolean mCancelable = true;
 
-        /* loaded from: classes.dex */
         public interface OnPrepareListViewListener {
             void onPrepareListView(ListView listView);
         }
@@ -780,8 +765,8 @@ public class AlertController {
             final RecycleListView recycleListView = (RecycleListView) this.mInflater.inflate(alertController.mListLayout, (ViewGroup) null);
             if (this.mIsMultiChoice) {
                 if (this.mCursor == null) {
-                    listAdapter = new ArrayAdapter<CharSequence>(this.mContext, alertController.mMultiChoiceItemLayout, 16908308, this.mItems) { // from class: androidx.appcompat.app.AlertController.AlertParams.1
-                        @Override // android.widget.ArrayAdapter, android.widget.Adapter
+                    listAdapter = new ArrayAdapter<CharSequence>(this.mContext, alertController.mMultiChoiceItemLayout, 16908308, this.mItems) {
+                        @Override
                         public View getView(int i2, View view, ViewGroup viewGroup) {
                             View view2 = super.getView(i2, view, viewGroup);
                             if (AlertParams.this.mCheckedItems != null && AlertParams.this.mCheckedItems[i2]) {
@@ -791,7 +776,7 @@ public class AlertController {
                         }
                     };
                 } else {
-                    listAdapter = new CursorAdapter(this.mContext, this.mCursor, false) { // from class: androidx.appcompat.app.AlertController.AlertParams.2
+                    listAdapter = new CursorAdapter(this.mContext, this.mCursor, false) {
                         private final int mIsCheckedIndex;
                         private final int mLabelIndex;
 
@@ -801,13 +786,13 @@ public class AlertController {
                             this.mIsCheckedIndex = cursor.getColumnIndexOrThrow(AlertParams.this.mIsCheckedColumn);
                         }
 
-                        @Override // android.widget.CursorAdapter
+                        @Override
                         public void bindView(View view, Context context, Cursor cursor) {
                             ((CheckedTextView) view.findViewById(16908308)).setText(cursor.getString(this.mLabelIndex));
                             recycleListView.setItemChecked(cursor.getPosition(), cursor.getInt(this.mIsCheckedIndex) == 1);
                         }
 
-                        @Override // android.widget.CursorAdapter
+                        @Override
                         public View newView(Context context, Cursor cursor, ViewGroup viewGroup) {
                             return AlertParams.this.mInflater.inflate(alertController.mMultiChoiceItemLayout, viewGroup, false);
                         }
@@ -836,8 +821,8 @@ public class AlertController {
             alertController.mAdapter = listAdapter;
             alertController.mCheckedItem = this.mCheckedItem;
             if (this.mOnClickListener != null) {
-                recycleListView.setOnItemClickListener(new AdapterView.OnItemClickListener() { // from class: androidx.appcompat.app.AlertController.AlertParams.3
-                    @Override // android.widget.AdapterView.OnItemClickListener
+                recycleListView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+                    @Override
                     public void onItemClick(AdapterView<?> adapterView, View view, int i3, long j) {
                         AlertParams.this.mOnClickListener.onClick(alertController.mDialog, i3);
                         if (AlertParams.this.mIsSingleChoice) {
@@ -847,8 +832,8 @@ public class AlertController {
                     }
                 });
             } else if (this.mOnCheckboxClickListener != null) {
-                recycleListView.setOnItemClickListener(new AdapterView.OnItemClickListener() { // from class: androidx.appcompat.app.AlertController.AlertParams.4
-                    @Override // android.widget.AdapterView.OnItemClickListener
+                recycleListView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+                    @Override
                     public void onItemClick(AdapterView<?> adapterView, View view, int i3, long j) {
                         if (AlertParams.this.mCheckedItems != null) {
                             AlertParams.this.mCheckedItems[i3] = recycleListView.isItemChecked(i3);
@@ -870,15 +855,13 @@ public class AlertController {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes.dex */
-    public static class CheckedItemAdapter extends ArrayAdapter<CharSequence> {
-        @Override // android.widget.ArrayAdapter, android.widget.Adapter
+    private static class CheckedItemAdapter extends ArrayAdapter<CharSequence> {
+        @Override
         public long getItemId(int i) {
             return i;
         }
 
-        @Override // android.widget.BaseAdapter, android.widget.Adapter
+        @Override
         public boolean hasStableIds() {
             return true;
         }

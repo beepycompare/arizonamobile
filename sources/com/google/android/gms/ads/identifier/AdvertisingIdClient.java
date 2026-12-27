@@ -4,10 +4,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.os.RemoteException;
-import android.os.SystemClock;
 import android.util.Log;
-import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.arizona.launcher.updater.archive.download.ArchiveNetworkMonitorKt;
 import com.google.android.gms.common.BlockingServiceConnection;
 import com.google.android.gms.common.GoogleApiAvailabilityLight;
 import com.google.android.gms.common.GooglePlayServicesNotAvailableException;
@@ -22,9 +19,7 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.ParametersAreNonnullByDefault;
-/* compiled from: com.google.android.gms:play-services-ads-identifier@@18.3.0 */
 @ParametersAreNonnullByDefault
-/* loaded from: classes4.dex */
 public class AdvertisingIdClient {
     private static final Object zzg = new Object();
     private static volatile AdvertisingIdClient zzh;
@@ -36,8 +31,6 @@ public class AdvertisingIdClient {
     final long zzf;
     private final Context zzi;
 
-    /* compiled from: com.google.android.gms:play-services-ads-identifier@@18.3.0 */
-    /* loaded from: classes4.dex */
     public static final class Info {
         private final String zza;
         private final boolean zzb;
@@ -70,117 +63,19 @@ public class AdvertisingIdClient {
     }
 
     public AdvertisingIdClient(Context context) {
-        this(context, ArchiveNetworkMonitorKt.ARCHIVE_NETWORK_RECONNECT_TIMEOUT_MS, false, false);
+        this(context, 30000L, false, false);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:41:0x00a4  */
-    /* JADX WARN: Removed duplicated region for block: B:51:0x00bc  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static Info getAdvertisingIdInfo(Context context) throws IOException, IllegalStateException, GooglePlayServicesNotAvailableException, GooglePlayServicesRepairableException {
-        Context context2;
-        AdvertisingIdClient advertisingIdClient;
-        zzd zzdVar;
-        Throwable th;
-        int i;
-        long j;
-        int i2;
-        Info zzf;
-        long elapsedRealtime;
-        AdvertisingIdClient advertisingIdClient2 = zzh;
-        if (advertisingIdClient2 == null) {
-            synchronized (zzg) {
-                advertisingIdClient2 = zzh;
-                if (advertisingIdClient2 == null) {
-                    Log.d("AdvertisingIdClient", "Creating AdvertisingIdClient");
-                    context2 = context;
-                    advertisingIdClient2 = new AdvertisingIdClient(context2);
-                    zzh = advertisingIdClient2;
-                } else {
-                    context2 = context;
-                }
-            }
-        } else {
-            context2 = context;
-        }
-        Log.d("AdvertisingIdClient", "AdvertisingIdClient already created.");
-        zzd zza = zzd.zza(context2);
-        long elapsedRealtime2 = SystemClock.elapsedRealtime();
-        try {
-            zzf = advertisingIdClient2.zzf(-1);
-            elapsedRealtime = SystemClock.elapsedRealtime() - elapsedRealtime2;
-            advertisingIdClient = advertisingIdClient2;
-        } catch (Throwable th2) {
-            th = th2;
-            advertisingIdClient = advertisingIdClient2;
-        }
-        try {
-            advertisingIdClient.zzd(zzf, true, 0.0f, elapsedRealtime, "", null);
-            try {
-                try {
-                    zza.zzb(35401, 0, elapsedRealtime2, SystemClock.elapsedRealtime(), (int) (SystemClock.elapsedRealtime() - elapsedRealtime2));
-                    zzdVar = zza;
-                    elapsedRealtime2 = elapsedRealtime2;
-                    try {
-                        StringBuilder sb = new StringBuilder(String.valueOf(elapsedRealtime).length() + 25);
-                        sb.append("GetInfoInternal elapse ");
-                        sb.append(elapsedRealtime);
-                        sb.append(AccessibilityNodeInfoCompat.MathInfoCompat.MATH_TAG_STRING_LITERAL);
-                        Log.i("AdvertisingIdClient", sb.toString());
-                        return zzf;
-                    } catch (Throwable th3) {
-                        th = th3;
-                        th = th;
-                        advertisingIdClient.zzd(null, true, 0.0f, -1L, "", th);
-                        if (th instanceof IOException) {
-                            i = 1;
-                        } else if (th instanceof GooglePlayServicesNotAvailableException) {
-                            i = 9;
-                        } else if (th instanceof GooglePlayServicesRepairableException) {
-                            i = 16;
-                        } else if (!(th instanceof IllegalStateException)) {
-                            j = elapsedRealtime2;
-                            i2 = -1;
-                            zzdVar.zzb(35401, i2, j, SystemClock.elapsedRealtime(), (int) (SystemClock.elapsedRealtime() - j));
-                            throw th;
-                        } else {
-                            i = 8;
-                        }
-                        j = elapsedRealtime2;
-                        i2 = i;
-                        zzdVar.zzb(35401, i2, j, SystemClock.elapsedRealtime(), (int) (SystemClock.elapsedRealtime() - j));
-                        throw th;
-                    }
-                } catch (Throwable th4) {
-                    th = th4;
-                    zzdVar = zza;
-                    elapsedRealtime2 = elapsedRealtime2;
-                    th = th;
-                    advertisingIdClient.zzd(null, true, 0.0f, -1L, "", th);
-                    if (th instanceof IOException) {
-                    }
-                    j = elapsedRealtime2;
-                    i2 = i;
-                    zzdVar.zzb(35401, i2, j, SystemClock.elapsedRealtime(), (int) (SystemClock.elapsedRealtime() - j));
-                    throw th;
-                }
-            } catch (Throwable th5) {
-                th = th5;
-                zzdVar = zza;
-            }
-        } catch (Throwable th6) {
-            th = th6;
-            zzdVar = zza;
-            th = th;
-            advertisingIdClient.zzd(null, true, 0.0f, -1L, "", th);
-            if (th instanceof IOException) {
-            }
-            j = elapsedRealtime2;
-            i2 = i;
-            zzdVar.zzb(35401, i2, j, SystemClock.elapsedRealtime(), (int) (SystemClock.elapsedRealtime() - j));
-            throw th;
-        }
+    public static com.google.android.gms.ads.identifier.AdvertisingIdClient.Info getAdvertisingIdInfo(android.content.Context r17) throws java.io.IOException, java.lang.IllegalStateException, com.google.android.gms.common.GooglePlayServicesNotAvailableException, com.google.android.gms.common.GooglePlayServicesRepairableException {
+        /*
+            Method dump skipped, instructions count: 209
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.gms.ads.identifier.AdvertisingIdClient.getAdvertisingIdInfo(android.content.Context):com.google.android.gms.ads.identifier.AdvertisingIdClient$Info");
     }
 
     public static boolean getIsAdIdFakeForDebugLogging(Context context) throws IOException, GooglePlayServicesNotAvailableException, GooglePlayServicesRepairableException {

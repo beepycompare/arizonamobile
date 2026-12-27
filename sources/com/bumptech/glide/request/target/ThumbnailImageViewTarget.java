@@ -3,7 +3,6 @@ package com.bumptech.glide.request.target;
 import android.graphics.drawable.Drawable;
 import android.view.ViewGroup;
 import android.widget.ImageView;
-/* loaded from: classes4.dex */
 public abstract class ThumbnailImageViewTarget<T> extends ImageViewTarget<T> {
     protected abstract Drawable getDrawable(T t);
 
@@ -16,7 +15,7 @@ public abstract class ThumbnailImageViewTarget<T> extends ImageViewTarget<T> {
         super(imageView, z);
     }
 
-    @Override // com.bumptech.glide.request.target.ImageViewTarget
+    @Override
     protected void setResource(T t) {
         ViewGroup.LayoutParams layoutParams = ((ImageView) this.view).getLayoutParams();
         Drawable drawable = getDrawable(t);

@@ -5,21 +5,20 @@ import android.os.SystemClock;
 import android.view.View;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
-/* loaded from: classes3.dex */
 public class EditTextPreferenceDialogFragmentCompat extends PreferenceDialogFragmentCompat {
     private static final String SAVE_STATE_TEXT = "EditTextPreferenceDialogFragment.text";
     private static final int SHOW_REQUEST_TIMEOUT = 1000;
     private EditText mEditText;
     private CharSequence mText;
-    private final Runnable mShowSoftInputRunnable = new Runnable() { // from class: androidx.preference.EditTextPreferenceDialogFragmentCompat.1
-        @Override // java.lang.Runnable
+    private final Runnable mShowSoftInputRunnable = new Runnable() {
+        @Override
         public void run() {
             EditTextPreferenceDialogFragmentCompat.this.scheduleShowSoftInputInner();
         }
     };
     private long mShowRequestTime = -1;
 
-    @Override // androidx.preference.PreferenceDialogFragmentCompat
+    @Override
     protected boolean needInputMethod() {
         return true;
     }
@@ -32,7 +31,7 @@ public class EditTextPreferenceDialogFragmentCompat extends PreferenceDialogFrag
         return editTextPreferenceDialogFragmentCompat;
     }
 
-    @Override // androidx.preference.PreferenceDialogFragmentCompat, androidx.fragment.app.DialogFragment, androidx.fragment.app.Fragment
+    @Override
     public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         if (bundle == null) {
@@ -42,15 +41,14 @@ public class EditTextPreferenceDialogFragmentCompat extends PreferenceDialogFrag
         }
     }
 
-    @Override // androidx.preference.PreferenceDialogFragmentCompat, androidx.fragment.app.DialogFragment, androidx.fragment.app.Fragment
+    @Override
     public void onSaveInstanceState(Bundle bundle) {
         super.onSaveInstanceState(bundle);
         bundle.putCharSequence(SAVE_STATE_TEXT, this.mText);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.preference.PreferenceDialogFragmentCompat
-    public void onBindDialogView(View view) {
+    @Override
+    protected void onBindDialogView(View view) {
         super.onBindDialogView(view);
         EditText editText = (EditText) view.findViewById(16908291);
         this.mEditText = editText;
@@ -79,7 +77,7 @@ public class EditTextPreferenceDialogFragmentCompat extends PreferenceDialogFrag
         this.mShowRequestTime = z ? SystemClock.currentThreadTimeMillis() : -1L;
     }
 
-    @Override // androidx.preference.PreferenceDialogFragmentCompat
+    @Override
     protected void scheduleShowSoftInput() {
         setPendingShowSoftInputRequest(true);
         scheduleShowSoftInputInner();
@@ -99,7 +97,7 @@ public class EditTextPreferenceDialogFragmentCompat extends PreferenceDialogFrag
         }
     }
 
-    @Override // androidx.preference.PreferenceDialogFragmentCompat
+    @Override
     public void onDialogClosed(boolean z) {
         if (z) {
             String obj = this.mEditText.getText().toString();

@@ -12,7 +12,6 @@ import android.os.Build;
 import android.os.Parcel;
 import android.os.Parcelable;
 import android.util.AttributeSet;
-import android.util.Log;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
@@ -40,7 +39,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
-/* loaded from: classes3.dex */
 public class SlidingPaneLayout extends ViewGroup implements Openable {
     private static final String ACCESSIBILITY_CLASS_NAME = "androidx.slidingpanelayout.widget.SlidingPaneLayout";
     public static final int LOCK_MODE_LOCKED = 3;
@@ -78,7 +76,6 @@ public class SlidingPaneLayout extends ViewGroup implements Openable {
     private int mSliderFadeColor;
     private final Rect mTmpRect;
 
-    /* loaded from: classes3.dex */
     public interface PanelSlideListener {
         void onPanelClosed(View view);
 
@@ -87,17 +84,16 @@ public class SlidingPaneLayout extends ViewGroup implements Openable {
         void onPanelSlide(View view, float f);
     }
 
-    /* loaded from: classes3.dex */
     public static class SimplePanelSlideListener implements PanelSlideListener {
-        @Override // androidx.slidingpanelayout.widget.SlidingPaneLayout.PanelSlideListener
+        @Override
         public void onPanelClosed(View view) {
         }
 
-        @Override // androidx.slidingpanelayout.widget.SlidingPaneLayout.PanelSlideListener
+        @Override
         public void onPanelOpened(View view) {
         }
 
-        @Override // androidx.slidingpanelayout.widget.SlidingPaneLayout.PanelSlideListener
+        @Override
         public void onPanelSlide(View view, float f) {
         }
     }
@@ -130,8 +126,8 @@ public class SlidingPaneLayout extends ViewGroup implements Openable {
         this.mFirstLayout = true;
         this.mTmpRect = new Rect();
         this.mPostedRunnables = new ArrayList<>();
-        this.mOnFoldingFeatureChangeListener = new FoldingFeatureObserver.OnFoldingFeatureChangeListener() { // from class: androidx.slidingpanelayout.widget.SlidingPaneLayout.1
-            @Override // androidx.slidingpanelayout.widget.FoldingFeatureObserver.OnFoldingFeatureChangeListener
+        this.mOnFoldingFeatureChangeListener = new FoldingFeatureObserver.OnFoldingFeatureChangeListener() {
+            @Override
             public void onFoldingFeatureChange(FoldingFeature foldingFeature) {
                 SlidingPaneLayout.this.mFoldingFeature = foldingFeature;
                 ChangeBounds changeBounds = new ChangeBounds();
@@ -281,7 +277,7 @@ public class SlidingPaneLayout extends ViewGroup implements Openable {
         return view.isOpaque();
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     public void addView(View view, int i, ViewGroup.LayoutParams layoutParams) {
         if (getChildCount() == 1) {
             super.addView(new TouchBlocker(view), i, layoutParams);
@@ -290,7 +286,7 @@ public class SlidingPaneLayout extends ViewGroup implements Openable {
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.ViewManager
+    @Override
     public void removeView(View view) {
         if (view.getParent() instanceof TouchBlocker) {
             super.removeView((View) view.getParent());
@@ -299,7 +295,7 @@ public class SlidingPaneLayout extends ViewGroup implements Openable {
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void onAttachedToWindow() {
         Activity activityOrNull;
         super.onAttachedToWindow();
@@ -310,7 +306,7 @@ public class SlidingPaneLayout extends ViewGroup implements Openable {
         this.mFoldingFeatureObserver.registerLayoutStateChangeCallback(activityOrNull);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         this.mFirstLayout = true;
@@ -332,155 +328,17 @@ public class SlidingPaneLayout extends ViewGroup implements Openable {
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:22:0x0087, code lost:
-        if (r7.width == 0) goto L15;
-     */
-    @Override // android.view.View
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    protected void onMeasure(int i, int i2) {
-        int paddingTop;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int makeMeasureSpec;
-        int mode = View.MeasureSpec.getMode(i);
-        int size = View.MeasureSpec.getSize(i);
-        int mode2 = View.MeasureSpec.getMode(i2);
-        int size2 = View.MeasureSpec.getSize(i2);
-        if (mode2 != Integer.MIN_VALUE) {
-            i3 = mode2 != 1073741824 ? 0 : (size2 - getPaddingTop()) - getPaddingBottom();
-            paddingTop = i3;
-        } else {
-            paddingTop = (size2 - getPaddingTop()) - getPaddingBottom();
-            i3 = 0;
-        }
-        int max = Math.max((size - getPaddingLeft()) - getPaddingRight(), 0);
-        int childCount = getChildCount();
-        if (childCount > 2) {
-            Log.e(TAG, "onMeasure: More than two child views are not supported.");
-        }
-        this.mSlideableView = null;
-        int i8 = 0;
-        boolean z = false;
-        int i9 = max;
-        float f = 0.0f;
-        while (true) {
-            i4 = 8;
-            if (i8 >= childCount) {
-                break;
-            }
-            View childAt = getChildAt(i8);
-            LayoutParams layoutParams = (LayoutParams) childAt.getLayoutParams();
-            int i10 = max;
-            if (childAt.getVisibility() == 8) {
-                layoutParams.dimWhenOffset = false;
-            } else {
-                if (layoutParams.weight > 0.0f) {
-                    f += layoutParams.weight;
-                }
-                int max2 = Math.max(i10 - (layoutParams.leftMargin + layoutParams.rightMargin), 0);
-                i7 = i8;
-                if (layoutParams.width == -2) {
-                    makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(max2, mode == 0 ? mode : Integer.MIN_VALUE);
-                } else if (layoutParams.width == -1) {
-                    makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(max2, mode);
-                } else {
-                    makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(layoutParams.width, 1073741824);
-                }
-                childAt.measure(makeMeasureSpec, getChildMeasureSpec(i2, getPaddingTop() + getPaddingBottom(), layoutParams.height));
-                int measuredWidth = childAt.getMeasuredWidth();
-                int measuredHeight = childAt.getMeasuredHeight();
-                if (measuredHeight > i3) {
-                    if (mode2 == Integer.MIN_VALUE) {
-                        i3 = Math.min(measuredHeight, paddingTop);
-                    } else if (mode2 == 0) {
-                        i3 = measuredHeight;
-                    }
-                }
-                i9 -= measuredWidth;
-                if (i7 != 0) {
-                    boolean z2 = i9 < 0;
-                    layoutParams.slideable = z2;
-                    z |= z2;
-                    if (layoutParams.slideable) {
-                        this.mSlideableView = childAt;
-                    }
-                }
-                i8 = i7 + 1;
-                max = i10;
-            }
-            i7 = i8;
-            i8 = i7 + 1;
-            max = i10;
-        }
-        int i11 = max;
-        if (z || f > 0.0f) {
-            int i12 = 0;
-            while (i12 < childCount) {
-                View childAt2 = getChildAt(i12);
-                if (childAt2.getVisibility() != i4) {
-                    LayoutParams layoutParams2 = (LayoutParams) childAt2.getLayoutParams();
-                    int measuredWidth2 = (layoutParams2.width != 0 || layoutParams2.weight <= 0.0f) ? childAt2.getMeasuredWidth() : 0;
-                    if (z) {
-                        i5 = i11 - (layoutParams2.leftMargin + layoutParams2.rightMargin);
-                        i6 = View.MeasureSpec.makeMeasureSpec(i5, 1073741824);
-                    } else if (layoutParams2.weight > 0.0f) {
-                        i5 = ((int) ((layoutParams2.weight * Math.max(0, i9)) / f)) + measuredWidth2;
-                        i6 = View.MeasureSpec.makeMeasureSpec(i5, 1073741824);
-                    } else {
-                        i5 = measuredWidth2;
-                        i6 = 0;
-                    }
-                    int measureChildHeight = measureChildHeight(childAt2, i2, getPaddingTop() + getPaddingBottom());
-                    if (measuredWidth2 != i5) {
-                        childAt2.measure(i6, measureChildHeight);
-                        int measuredHeight2 = childAt2.getMeasuredHeight();
-                        if (measuredHeight2 > i3) {
-                            if (mode2 == Integer.MIN_VALUE) {
-                                i3 = Math.min(measuredHeight2, paddingTop);
-                            } else if (mode2 == 0) {
-                                i3 = measuredHeight2;
-                            }
-                        }
-                    }
-                }
-                i12++;
-                i4 = 8;
-            }
-        }
-        ArrayList<Rect> splitViewPositions = splitViewPositions();
-        if (splitViewPositions != null && !z) {
-            for (int i13 = 0; i13 < childCount; i13++) {
-                View childAt3 = getChildAt(i13);
-                if (childAt3.getVisibility() != 8) {
-                    Rect rect = splitViewPositions.get(i13);
-                    LayoutParams layoutParams3 = (LayoutParams) childAt3.getLayoutParams();
-                    int i14 = layoutParams3.leftMargin + layoutParams3.rightMargin;
-                    int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(childAt3.getMeasuredHeight(), 1073741824);
-                    childAt3.measure(View.MeasureSpec.makeMeasureSpec(rect.width(), Integer.MIN_VALUE), makeMeasureSpec2);
-                    if ((childAt3.getMeasuredWidthAndState() & 16777216) == 1 || (getMinimumWidth(childAt3) != 0 && rect.width() < getMinimumWidth(childAt3))) {
-                        childAt3.measure(View.MeasureSpec.makeMeasureSpec(i11 - i14, 1073741824), makeMeasureSpec2);
-                        if (i13 != 0) {
-                            layoutParams3.slideable = true;
-                            this.mSlideableView = childAt3;
-                            z = true;
-                        }
-                    } else {
-                        childAt3.measure(View.MeasureSpec.makeMeasureSpec(rect.width(), 1073741824), makeMeasureSpec2);
-                    }
-                }
-            }
-        }
-        setMeasuredDimension(size, i3 + getPaddingTop() + getPaddingBottom());
-        this.mCanSlide = z;
-        if (this.mDragHelper.getViewDragState() == 0 || z) {
-            return;
-        }
-        this.mDragHelper.abort();
+    protected void onMeasure(int r20, int r21) {
+        /*
+            Method dump skipped, instructions count: 553
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.slidingpanelayout.widget.SlidingPaneLayout.onMeasure(int, int):void");
     }
 
     private static int getMinimumWidth(View view) {
@@ -498,75 +356,20 @@ public class SlidingPaneLayout extends ViewGroup implements Openable {
         return View.MeasureSpec.makeMeasureSpec(view.getMeasuredHeight(), 1073741824);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:42:0x00a9  */
-    /* JADX WARN: Removed duplicated region for block: B:43:0x00af  */
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        boolean isLayoutRtlSupport = isLayoutRtlSupport();
-        int i9 = i3 - i;
-        int paddingRight = isLayoutRtlSupport ? getPaddingRight() : getPaddingLeft();
-        int paddingLeft = isLayoutRtlSupport ? getPaddingLeft() : getPaddingRight();
-        int paddingTop = getPaddingTop();
-        int childCount = getChildCount();
-        if (this.mFirstLayout) {
-            this.mSlideOffset = (this.mCanSlide && this.mPreservedOpenState) ? 0.0f : 1.0f;
-        }
-        int i10 = paddingRight;
-        for (int i11 = 0; i11 < childCount; i11++) {
-            View childAt = getChildAt(i11);
-            if (childAt.getVisibility() != 8) {
-                LayoutParams layoutParams = (LayoutParams) childAt.getLayoutParams();
-                int measuredWidth = childAt.getMeasuredWidth();
-                if (layoutParams.slideable) {
-                    int i12 = i9 - paddingLeft;
-                    int min = (Math.min(paddingRight, i12) - i10) - (layoutParams.leftMargin + layoutParams.rightMargin);
-                    this.mSlideRange = min;
-                    int i13 = isLayoutRtlSupport ? layoutParams.rightMargin : layoutParams.leftMargin;
-                    layoutParams.dimWhenOffset = ((i10 + i13) + min) + (measuredWidth / 2) > i12;
-                    int i14 = (int) (min * this.mSlideOffset);
-                    i10 += i13 + i14;
-                    this.mSlideOffset = i14 / this.mSlideRange;
-                } else if (!this.mCanSlide || (i5 = this.mParallaxBy) == 0) {
-                    i10 = paddingRight;
-                } else {
-                    i6 = (int) ((1.0f - this.mSlideOffset) * i5);
-                    i10 = paddingRight;
-                    if (isLayoutRtlSupport) {
-                        i7 = i10 - i6;
-                        i8 = i7 + measuredWidth;
-                    } else {
-                        i8 = (i9 - i10) + i6;
-                        i7 = i8 - measuredWidth;
-                    }
-                    childAt.layout(i7, paddingTop, i8, childAt.getMeasuredHeight() + paddingTop);
-                    FoldingFeature foldingFeature = this.mFoldingFeature;
-                    paddingRight += childAt.getWidth() + Math.abs((foldingFeature == null && foldingFeature.getOrientation() == FoldingFeature.Orientation.VERTICAL && this.mFoldingFeature.isSeparating()) ? this.mFoldingFeature.getBounds().width() : 0);
-                }
-                i6 = 0;
-                if (isLayoutRtlSupport) {
-                }
-                childAt.layout(i7, paddingTop, i8, childAt.getMeasuredHeight() + paddingTop);
-                FoldingFeature foldingFeature2 = this.mFoldingFeature;
-                paddingRight += childAt.getWidth() + Math.abs((foldingFeature2 == null && foldingFeature2.getOrientation() == FoldingFeature.Orientation.VERTICAL && this.mFoldingFeature.isSeparating()) ? this.mFoldingFeature.getBounds().width() : 0);
-            }
-        }
-        if (this.mFirstLayout) {
-            if (this.mCanSlide && this.mParallaxBy != 0) {
-                parallaxOtherViews(this.mSlideOffset);
-            }
-            updateObscuredViewsVisibility(this.mSlideableView);
-        }
-        this.mFirstLayout = false;
+    protected void onLayout(boolean r19, int r20, int r21, int r22, int r23) {
+        /*
+            Method dump skipped, instructions count: 259
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.slidingpanelayout.widget.SlidingPaneLayout.onLayout(boolean, int, int, int, int):void");
     }
 
-    @Override // android.view.View
+    @Override
     protected void onSizeChanged(int i, int i2, int i3, int i4) {
         super.onSizeChanged(i, i2, i3, i4);
         if (i != i3) {
@@ -574,7 +377,7 @@ public class SlidingPaneLayout extends ViewGroup implements Openable {
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.ViewParent
+    @Override
     public void requestChildFocus(View view, View view2) {
         super.requestChildFocus(view, view2);
         if (isInTouchMode() || this.mCanSlide) {
@@ -583,7 +386,7 @@ public class SlidingPaneLayout extends ViewGroup implements Openable {
         this.mPreservedOpenState = view == this.mSlideableView;
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     public boolean onInterceptTouchEvent(MotionEvent motionEvent) {
         boolean z;
         View childAt;
@@ -625,7 +428,7 @@ public class SlidingPaneLayout extends ViewGroup implements Openable {
         }
     }
 
-    @Override // android.view.View
+    @Override
     public boolean onTouchEvent(MotionEvent motionEvent) {
         if (!this.mCanSlide) {
             return super.onTouchEvent(motionEvent);
@@ -679,7 +482,7 @@ public class SlidingPaneLayout extends ViewGroup implements Openable {
         openPane();
     }
 
-    @Override // androidx.customview.widget.Openable
+    @Override
     public void open() {
         openPane();
     }
@@ -693,7 +496,7 @@ public class SlidingPaneLayout extends ViewGroup implements Openable {
         closePane();
     }
 
-    @Override // androidx.customview.widget.Openable
+    @Override
     public void close() {
         closePane();
     }
@@ -702,7 +505,7 @@ public class SlidingPaneLayout extends ViewGroup implements Openable {
         return closePane(0);
     }
 
-    @Override // androidx.customview.widget.Openable
+    @Override
     public boolean isOpen() {
         return !this.mCanSlide || this.mSlideOffset == 0.0f;
     }
@@ -735,7 +538,7 @@ public class SlidingPaneLayout extends ViewGroup implements Openable {
         dispatchOnPanelSlide(this.mSlideableView);
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     protected boolean drawChild(Canvas canvas, View view, long j) {
         boolean isLayoutRtlSupport = isLayoutRtlSupport() ^ isOpen();
         ViewDragHelper viewDragHelper = this.mDragHelper;
@@ -806,7 +609,7 @@ public class SlidingPaneLayout extends ViewGroup implements Openable {
         return false;
     }
 
-    @Override // android.view.View
+    @Override
     public void computeScroll() {
         if (this.mDragHelper.continueSettling(true)) {
             if (!this.mCanSlide) {
@@ -843,7 +646,7 @@ public class SlidingPaneLayout extends ViewGroup implements Openable {
         setShadowDrawableRight(ContextCompat.getDrawable(getContext(), i));
     }
 
-    @Override // android.view.View
+    @Override
     public void draw(Canvas canvas) {
         Drawable drawable;
         int i;
@@ -921,12 +724,12 @@ public class SlidingPaneLayout extends ViewGroup implements Openable {
         return this.mCanSlide && ((LayoutParams) view.getLayoutParams()).dimWhenOffset && this.mSlideOffset > 0.0f;
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     protected ViewGroup.LayoutParams generateDefaultLayoutParams() {
         return new LayoutParams();
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     protected ViewGroup.LayoutParams generateLayoutParams(ViewGroup.LayoutParams layoutParams) {
         if (layoutParams instanceof ViewGroup.MarginLayoutParams) {
             return new LayoutParams((ViewGroup.MarginLayoutParams) layoutParams);
@@ -934,17 +737,17 @@ public class SlidingPaneLayout extends ViewGroup implements Openable {
         return new LayoutParams(layoutParams);
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     protected boolean checkLayoutParams(ViewGroup.LayoutParams layoutParams) {
         return (layoutParams instanceof LayoutParams) && super.checkLayoutParams(layoutParams);
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     public ViewGroup.LayoutParams generateLayoutParams(AttributeSet attributeSet) {
         return new LayoutParams(getContext(), attributeSet);
     }
 
-    @Override // android.view.View
+    @Override
     protected Parcelable onSaveInstanceState() {
         SavedState savedState = new SavedState(super.onSaveInstanceState());
         savedState.isOpen = isSlideable() ? isOpen() : this.mPreservedOpenState;
@@ -952,7 +755,7 @@ public class SlidingPaneLayout extends ViewGroup implements Openable {
         return savedState;
     }
 
-    @Override // android.view.View
+    @Override
     protected void onRestoreInstanceState(Parcelable parcelable) {
         if (!(parcelable instanceof SavedState)) {
             super.onRestoreInstanceState(parcelable);
@@ -969,12 +772,11 @@ public class SlidingPaneLayout extends ViewGroup implements Openable {
         setLockMode(savedState.mLockMode);
     }
 
-    /* loaded from: classes3.dex */
     private class DragHelperCallback extends ViewDragHelper.Callback {
         DragHelperCallback() {
         }
 
-        @Override // androidx.customview.widget.ViewDragHelper.Callback
+        @Override
         public boolean tryCaptureView(View view, int i) {
             if (isDraggable()) {
                 return ((LayoutParams) view.getLayoutParams()).slideable;
@@ -982,7 +784,7 @@ public class SlidingPaneLayout extends ViewGroup implements Openable {
             return false;
         }
 
-        @Override // androidx.customview.widget.ViewDragHelper.Callback
+        @Override
         public void onViewDragStateChanged(int i) {
             if (SlidingPaneLayout.this.mDragHelper.getViewDragState() == 0) {
                 int i2 = (SlidingPaneLayout.this.mSlideOffset > 1.0f ? 1 : (SlidingPaneLayout.this.mSlideOffset == 1.0f ? 0 : -1));
@@ -999,18 +801,18 @@ public class SlidingPaneLayout extends ViewGroup implements Openable {
             }
         }
 
-        @Override // androidx.customview.widget.ViewDragHelper.Callback
+        @Override
         public void onViewCaptured(View view, int i) {
             SlidingPaneLayout.this.setAllChildrenVisible();
         }
 
-        @Override // androidx.customview.widget.ViewDragHelper.Callback
+        @Override
         public void onViewPositionChanged(View view, int i, int i2, int i3, int i4) {
             SlidingPaneLayout.this.onPanelDragged(i);
             SlidingPaneLayout.this.invalidate();
         }
 
-        @Override // androidx.customview.widget.ViewDragHelper.Callback
+        @Override
         public void onViewReleased(View view, float f, float f2) {
             int paddingLeft;
             LayoutParams layoutParams = (LayoutParams) view.getLayoutParams();
@@ -1033,12 +835,12 @@ public class SlidingPaneLayout extends ViewGroup implements Openable {
             SlidingPaneLayout.this.invalidate();
         }
 
-        @Override // androidx.customview.widget.ViewDragHelper.Callback
+        @Override
         public int getViewHorizontalDragRange(View view) {
             return SlidingPaneLayout.this.mSlideRange;
         }
 
-        @Override // androidx.customview.widget.ViewDragHelper.Callback
+        @Override
         public int clampViewPositionHorizontal(View view, int i, int i2) {
             LayoutParams layoutParams = (LayoutParams) SlidingPaneLayout.this.mSlideableView.getLayoutParams();
             boolean isLayoutRtlSupport = SlidingPaneLayout.this.isLayoutRtlSupport();
@@ -1051,19 +853,19 @@ public class SlidingPaneLayout extends ViewGroup implements Openable {
             return Math.min(Math.max(i, paddingLeft), SlidingPaneLayout.this.mSlideRange + paddingLeft);
         }
 
-        @Override // androidx.customview.widget.ViewDragHelper.Callback
+        @Override
         public int clampViewPositionVertical(View view, int i, int i2) {
             return view.getTop();
         }
 
-        @Override // androidx.customview.widget.ViewDragHelper.Callback
+        @Override
         public void onEdgeTouched(int i, int i2) {
             if (isDraggable()) {
                 SlidingPaneLayout.this.mDragHelper.captureChildView(SlidingPaneLayout.this.mSlideableView, i2);
             }
         }
 
-        @Override // androidx.customview.widget.ViewDragHelper.Callback
+        @Override
         public void onEdgeDragStarted(int i, int i2) {
             if (isDraggable()) {
                 SlidingPaneLayout.this.mDragHelper.captureChildView(SlidingPaneLayout.this.mSlideableView, i2);
@@ -1081,7 +883,6 @@ public class SlidingPaneLayout extends ViewGroup implements Openable {
         }
     }
 
-    /* loaded from: classes3.dex */
     public static class LayoutParams extends ViewGroup.MarginLayoutParams {
         private static final int[] ATTRS = {16843137};
         Paint dimPaint;
@@ -1124,22 +925,19 @@ public class SlidingPaneLayout extends ViewGroup implements Openable {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes3.dex */
-    public static class SavedState extends AbsSavedState {
-        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.ClassLoaderCreator<SavedState>() { // from class: androidx.slidingpanelayout.widget.SlidingPaneLayout.SavedState.1
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.ClassLoaderCreator
+    static class SavedState extends AbsSavedState {
+        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.ClassLoaderCreator<SavedState>() {
+            @Override
             public SavedState createFromParcel(Parcel parcel, ClassLoader classLoader) {
                 return new SavedState(parcel, null);
             }
 
-            @Override // android.os.Parcelable.Creator
+            @Override
             public SavedState createFromParcel(Parcel parcel) {
                 return new SavedState(parcel, null);
             }
 
-            @Override // android.os.Parcelable.Creator
+            @Override
             public SavedState[] newArray(int i) {
                 return new SavedState[i];
             }
@@ -1157,7 +955,7 @@ public class SlidingPaneLayout extends ViewGroup implements Openable {
             this.mLockMode = parcel.readInt();
         }
 
-        @Override // androidx.customview.view.AbsSavedState, android.os.Parcelable
+        @Override
         public void writeToParcel(Parcel parcel, int i) {
             super.writeToParcel(parcel, i);
             parcel.writeInt(this.isOpen ? 1 : 0);
@@ -1165,14 +963,13 @@ public class SlidingPaneLayout extends ViewGroup implements Openable {
         }
     }
 
-    /* loaded from: classes2.dex */
     class AccessibilityDelegate extends AccessibilityDelegateCompat {
         private final Rect mTmpRect = new Rect();
 
         AccessibilityDelegate() {
         }
 
-        @Override // androidx.core.view.AccessibilityDelegateCompat
+        @Override
         public void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
             AccessibilityNodeInfoCompat obtain = AccessibilityNodeInfoCompat.obtain(accessibilityNodeInfoCompat);
             super.onInitializeAccessibilityNodeInfo(view, obtain);
@@ -1194,13 +991,13 @@ public class SlidingPaneLayout extends ViewGroup implements Openable {
             }
         }
 
-        @Override // androidx.core.view.AccessibilityDelegateCompat
+        @Override
         public void onInitializeAccessibilityEvent(View view, AccessibilityEvent accessibilityEvent) {
             super.onInitializeAccessibilityEvent(view, accessibilityEvent);
             accessibilityEvent.setClassName(SlidingPaneLayout.ACCESSIBILITY_CLASS_NAME);
         }
 
-        @Override // androidx.core.view.AccessibilityDelegateCompat
+        @Override
         public boolean onRequestSendAccessibilityEvent(ViewGroup viewGroup, View view, AccessibilityEvent accessibilityEvent) {
             if (filter(view)) {
                 return false;
@@ -1232,15 +1029,13 @@ public class SlidingPaneLayout extends ViewGroup implements Openable {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static class TouchBlocker extends FrameLayout {
-        @Override // android.view.View
+    private static class TouchBlocker extends FrameLayout {
+        @Override
         public boolean onGenericMotionEvent(MotionEvent motionEvent) {
             return true;
         }
 
-        @Override // android.view.View
+        @Override
         public boolean onTouchEvent(MotionEvent motionEvent) {
             return true;
         }
@@ -1251,7 +1046,6 @@ public class SlidingPaneLayout extends ViewGroup implements Openable {
         }
     }
 
-    /* loaded from: classes3.dex */
     private class DisableLayerRunnable implements Runnable {
         final View mChildView;
 
@@ -1259,7 +1053,7 @@ public class SlidingPaneLayout extends ViewGroup implements Openable {
             this.mChildView = view;
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             if (this.mChildView.getParent() == SlidingPaneLayout.this) {
                 this.mChildView.setLayerType(0, null);

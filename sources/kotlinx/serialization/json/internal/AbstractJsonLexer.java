@@ -17,9 +17,7 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.StringsKt;
 import kotlinx.serialization.json.JsonConfiguration;
-/* compiled from: AbstractJsonLexer.kt */
 @Metadata(d1 = {"\u0000~\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\r\n\u0002\b\u0003\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\u0010\f\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0005\n\u0002\u0010\u0005\n\u0002\b\u0005\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010\u0001\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0014\n\u0002\u0018\u0002\n\u0002\b\u0014\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0010\t\n\u0002\b\u000b\b \u0018\u00002\u00020\u0001B\u0011\bF\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u000e\u0010\u0010\u001a\u00020\u0011*\u00020\u0012H\u0084\u0088\u0004J\n\u0010\u0013\u001a\u00020\u0014H\u0096\u0080\u0004J\n\u0010\u0015\u001a\u00020\u0011H\u0086\u0080\u0004J\u0012\u0010\u0016\u001a\u00020\r2\u0006\u0010\u0017\u001a\u00020\rH¦\u0080\u0004J\n\u0010\u0018\u001a\u00020\u0011H¦\u0080\u0004J\n\u0010\u0019\u001a\u00020\u001aH¦\u0080\u0004J\n\u0010\u001b\u001a\u00020\u0011H\u0086\u0080\u0004J\u0012\u0010\u001c\u001a\u00020\u00112\u0006\u0010\u001d\u001a\u00020\u0012H\u0084\u0080\u0004J\n\u0010\u001e\u001a\u00020\u0014H\u0086\u0080\u0004J\u0012\u0010\u0019\u001a\u00020\u001a2\u0006\u0010(\u001a\u00020\u001aH\u0087\u0080\bJ\u0012\u0010\u0019\u001a\u00020\u00142\u0006\u0010(\u001a\u00020\u0012H¦\u0080\u0004J\u0012\u0010)\u001a\u00020\u00142\u0006\u0010(\u001a\u00020\u0012H\u0084\u0080\u0004J^\u0010*\u001a\u00020+2\u0006\u0010,\u001a\u00020\u001a2\b\b\u0002\u0010-\u001a\u00020\u001128\b\u0002\u0010.\u001a2\u0012\u0013\u0012\u00110 ¢\u0006\f\b0\u0012\b\b1\u0012\u0004\b\b((\u0012\u0013\u0012\u00110 ¢\u0006\f\b0\u0012\b\b1\u0012\u0004\b\b(\b\u0012\u0004\u0012\u00020 0/H\u0080\u0088\u0004ø\u0001\u0000¢\u0006\u0002\b2J\n\u00103\u001a\u00020\u001aH\u0096\u0080\u0004J\u0014\u00104\u001a\u00020\u00112\b\b\u0002\u00105\u001a\u00020\u0011H\u0086\u0080\u0004J\n\u00106\u001a\u00020\rH¦\u0080\u0004J\u001c\u00107\u001a\u0004\u0018\u00010 2\u0006\u00108\u001a\u00020 2\u0006\u00109\u001a\u00020\u0011H¦\u0080\u0004J\u0014\u0010:\u001a\u0004\u0018\u00010 2\u0006\u00109\u001a\u00020\u0011H\u0086\u0080\u0004J\n\u0010;\u001a\u00020\u0014H\u0086\u0080\u0004J\u001a\u0010<\u001a\u00020\r2\u0006\u0010=\u001a\u00020\u00122\u0006\u0010>\u001a\u00020\rH\u0096\u0080\u0004J\u001a\u0010?\u001a\u00020 2\u0006\u0010>\u001a\u00020\r2\u0006\u0010@\u001a\u00020\rH\u0096\u0080\u0004J\n\u0010A\u001a\u00020 H¦\u0080\u0004J\u001a\u0010B\u001a\u00020\u00112\u0006\u00109\u001a\u00020\u00112\u0006\u0010=\u001a\u00020\u0012H\u0082\u0080\u0004J5\u0010C\u001a\u00020\u00142\u0006\u00109\u001a\u00020\u00112!\u0010D\u001a\u001d\u0012\u0013\u0012\u00110 ¢\u0006\f\b0\u0012\b\b1\u0012\u0004\b\b(F\u0012\u0004\u0012\u00020\u00140EH\u0096\u0080\u0004JE\u0010G\u001a\u00020\u00142\u0006\u0010H\u001a\u00020\r2\u0006\u0010I\u001a\u00020\r2\u0006\u0010J\u001a\u00020\u00112!\u0010D\u001a\u001d\u0012\u0013\u0012\u00110 ¢\u0006\f\b0\u0012\b\b1\u0012\u0004\b\b(F\u0012\u0004\u0012\u00020\u00140EH\u0082\u0080\u0004J\n\u0010K\u001a\u00020 H\u0086\u0080\u0004J\"\u0010K\u001a\u00020 2\u0006\u0010\b\u001a\u00020\t2\u0006\u0010L\u001a\u00020\r2\u0006\u0010M\u001a\u00020\rH\u0085\u0080\u0004J\u001a\u0010N\u001a\u00020\r2\u0006\u0010O\u001a\u00020\r2\u0006\u0010M\u001a\u00020\rH\u0082\u0080\u0004J\u001a\u0010P\u001a\u00020 2\u0006\u0010O\u001a\u00020\r2\u0006\u0010\f\u001a\u00020\rH\u0082\u0080\u0004J\n\u0010Q\u001a\u00020 H\u0082\u0080\u0004J\n\u0010R\u001a\u00020 H\u0086\u0080\u0004J\n\u0010S\u001a\u00020\u0011H\u0082\u0080\u0004J\n\u0010T\u001a\u00020 H\u0086\u0080\u0004J\u001a\u0010U\u001a\u00020\u00142\u0006\u0010H\u001a\u00020\r2\u0006\u0010I\u001a\u00020\rH\u0094\u0080\u0004J\u0012\u0010V\u001a\u00020\r2\u0006\u0010L\u001a\u00020\rH\u0082\u0080\u0004J\u001a\u0010W\u001a\u00020\r2\u0006\u0010\b\u001a\u00020\t2\u0006\u0010>\u001a\u00020\rH\u0082\u0080\u0004J2\u0010X\u001a\u00020\u00142\u0006\u0010Y\u001a\u00020\u00112\b\b\u0002\u0010\u0017\u001a\u00020\r2\f\u0010.\u001a\b\u0012\u0004\u0012\u00020 0ZH\u0080\u0088\u0004ø\u0001\u0000¢\u0006\u0002\b[J\u001a\u0010\\\u001a\u00020\r2\u0006\u0010\b\u001a\u00020\t2\u0006\u0010\f\u001a\u00020\rH\u0082\u0080\u0004J\u0012\u0010]\u001a\u00020\u00142\u0006\u0010^\u001a\u00020\u0011H\u0086\u0080\u0004J\n\u0010_\u001a\u00020 H\u0096\u0080\u0004J\u0012\u0010`\u001a\u00020\u00142\u0006\u0010a\u001a\u00020 H\u0086\u0080\u0004J(\u0010*\u001a\u00020+2\u0006\u0010.\u001a\u00020 2\b\b\u0002\u0010\u0017\u001a\u00020\r2\n\b\u0002\u0010b\u001a\u0004\u0018\u00010 H\u0086\u0080\u0004J\n\u0010c\u001a\u00020dH\u0086\u0080\u0004J\n\u0010e\u001a\u00020dH\u0086\u0080\u0004J\n\u0010f\u001a\u00020\u0011H\u0086\u0080\u0004J\n\u0010g\u001a\u00020\u0011H\u0086\u0080\u0004J\u0012\u0010f\u001a\u00020\u00112\u0006\u0010h\u001a\u00020\rH\u0083\u0080\u0004J\u001a\u0010i\u001a\u00020\u00142\u0006\u0010j\u001a\u00020 2\u0006\u0010M\u001a\u00020\rH\u0082\u0080\u0004J#\u0010k\u001a\u0002Hl\"\u0004\b\u0000\u0010l2\f\u0010m\u001a\b\u0012\u0004\u0012\u0002Hl0ZH\u0082\u0088\u0004¢\u0006\u0002\u0010nR\u0015\u0010\u0002\u001a\u00020\u0003X\u0080\u0084\b¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007R\u0013\u0010\b\u001a\u00020\tX¤\u0084\b¢\u0006\u0006\u001a\u0004\b\n\u0010\u000bR\u0013\u0010\f\u001a\u00020\r8\u0000@\u0000X\u0081\u008e\b¢\u0006\u0002\n\u0000R\u0011\u0010\u000e\u001a\u00020\u000f8\u0006X\u0087\u0084\b¢\u0006\u0002\n\u0000R\u0011\u0010\u001f\u001a\u0004\u0018\u00010 X\u0082\u008e\b¢\u0006\u0002\n\u0000R\u001f\u0010!\u001a\u00060\"j\u0002`#X\u0084\u008e\b¢\u0006\u000e\n\u0000\u001a\u0004\b$\u0010%\"\u0004\b&\u0010'\u0082\u0002\u0007\n\u0005\b\u009920\u0001¨\u0006o"}, d2 = {"Lkotlinx/serialization/json/internal/AbstractJsonLexer;", "", "configuration", "Lkotlinx/serialization/json/JsonConfiguration;", "<init>", "(Lkotlinx/serialization/json/JsonConfiguration;)V", "getConfiguration$kotlinx_serialization_json", "()Lkotlinx/serialization/json/JsonConfiguration;", "source", "", "getSource", "()Ljava/lang/CharSequence;", "currentPosition", "", "path", "Lkotlinx/serialization/json/internal/JsonPath;", "isWs", "", "", "ensureHaveChars", "", "isNotEof", "prefetchOrEof", "position", "canConsumeValue", "consumeNextToken", "", "tryConsumeComma", "isValidValueStart", "c", "expectEof", "peekedString", "", "escapedString", "Ljava/lang/StringBuilder;", "Lkotlin/text/StringBuilder;", "getEscapedString", "()Ljava/lang/StringBuilder;", "setEscapedString", "(Ljava/lang/StringBuilder;)V", "expected", "unexpectedToken", "fail", "", "expectedToken", "wasConsumed", "message", "Lkotlin/Function2;", "Lkotlin/ParameterName;", "name", "fail$kotlinx_serialization_json", "peekNextToken", "tryConsumeNull", "doConsume", "skipWhitespaces", "peekLeadingMatchingValue", "keyToMatch", "isLenient", "peekString", "discardPeeked", "indexOf", "char", "startPos", "substring", "endPos", "consumeKeyString", "insideString", "consumeStringChunked", "consumeChunk", "Lkotlin/Function1;", "stringChunk", "writeRange", "fromIndex", "toIndex", "currentChunkHasEscape", "consumeString", "startPosition", UpdateServiceContract.BundleKey.CURRENT, "appendEscape", "lastPosition", "decodedString", "takePeeked", "consumeStringLenientNotNull", "wasUnquotedString", "consumeStringLenient", "appendRange", "appendEsc", "appendHex", "require", "condition", "Lkotlin/Function0;", "require$kotlinx_serialization_json", "fromHexChar", "skipElement", "allowLenientStrings", "toString", "failOnUnknownKey", "key", "hint", "consumeNumericLiteral", "", "consumeNumericLiteralFully", "consumeBoolean", "consumeBooleanLenient", TtmlNode.START, "consumeBooleanLiteral", "literalSuffix", "withPositionRollback", ExifInterface.GPS_DIRECTION_TRUE, "action", "(Lkotlin/jvm/functions/Function0;)Ljava/lang/Object;", "kotlinx-serialization-json"}, k = 1, mv = {2, 3, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public abstract class AbstractJsonLexer {
     private final JsonConfiguration configuration;
     public int currentPosition;
@@ -40,7 +38,7 @@ public abstract class AbstractJsonLexer {
 
     public abstract CharSequence getSource();
 
-    public final boolean isValidValueStart(char c) {
+    protected final boolean isValidValueStart(char c) {
         return (c == ',' || c == ':' || c == ']' || c == '}') ? false : true;
     }
 
@@ -87,7 +85,7 @@ public abstract class AbstractJsonLexer {
         throw new KotlinNothingValueException();
     }
 
-    public final StringBuilder getEscapedString() {
+    protected final StringBuilder getEscapedString() {
         return this.escapedString;
     }
 
@@ -109,7 +107,7 @@ public abstract class AbstractJsonLexer {
         return consumeNextToken;
     }
 
-    public final void unexpectedToken(char c) {
+    protected final void unexpectedToken(char c) {
         int i = this.currentPosition;
         if (i > 0 && c == '\"') {
             try {
@@ -132,15 +130,15 @@ public abstract class AbstractJsonLexer {
         throw new KotlinNothingValueException();
     }
 
-    public static /* synthetic */ Void fail$kotlinx_serialization_json$default(AbstractJsonLexer abstractJsonLexer, byte b, boolean z, Function2 message, int i, Object obj) {
+    public static Void fail$kotlinx_serialization_json$default(AbstractJsonLexer abstractJsonLexer, byte b, boolean z, Function2 message, int i, Object obj) {
         int i2;
         if (obj == null) {
             if ((i & 2) != 0) {
                 z = true;
             }
             if ((i & 4) != 0) {
-                message = new Function2<String, String, String>() { // from class: kotlinx.serialization.json.internal.AbstractJsonLexer$fail$1
-                    @Override // kotlin.jvm.functions.Function2
+                message = new Function2<String, String, String>() {
+                    @Override
                     public final String invoke(String expected, String source) {
                         Intrinsics.checkNotNullParameter(expected, "expected");
                         Intrinsics.checkNotNullParameter(source, "source");
@@ -185,7 +183,7 @@ public abstract class AbstractJsonLexer {
         }
     }
 
-    public static /* synthetic */ boolean tryConsumeNull$default(AbstractJsonLexer abstractJsonLexer, boolean z, int i, Object obj) {
+    public static boolean tryConsumeNull$default(AbstractJsonLexer abstractJsonLexer, boolean z, int i, Object obj) {
         if (obj == null) {
             if ((i & 1) != 0) {
                 z = true;
@@ -316,7 +314,7 @@ public abstract class AbstractJsonLexer {
         return consumeKeyString();
     }
 
-    public final String consumeString(CharSequence source, int i, int i2) {
+    protected final String consumeString(CharSequence source, int i, int i2) {
         String decodedString;
         AbstractJsonLexer abstractJsonLexer;
         Intrinsics.checkNotNullParameter(source, "source");
@@ -478,7 +476,7 @@ public abstract class AbstractJsonLexer {
         return i2;
     }
 
-    public static /* synthetic */ void require$kotlinx_serialization_json$default(AbstractJsonLexer abstractJsonLexer, boolean z, int i, Function0 message, int i2, Object obj) {
+    public static void require$kotlinx_serialization_json$default(AbstractJsonLexer abstractJsonLexer, boolean z, int i, Function0 message, int i2, Object obj) {
         if (obj != null) {
             throw new UnsupportedOperationException("Super calls with default arguments not supported in this target, function: require");
         }
@@ -586,7 +584,7 @@ public abstract class AbstractJsonLexer {
         throw new KotlinNothingValueException();
     }
 
-    public static /* synthetic */ Void fail$default(AbstractJsonLexer abstractJsonLexer, String str, int i, String str2, int i2, Object obj) {
+    public static Void fail$default(AbstractJsonLexer abstractJsonLexer, String str, int i, String str2, int i2, Object obj) {
         if (obj == null) {
             if ((i2 & 2) != 0) {
                 i = abstractJsonLexer.currentPosition;
@@ -604,190 +602,16 @@ public abstract class AbstractJsonLexer {
         throw JsonExceptionsKt.decodingExceptionOf(this, message, i, this.path.getPath(), str, getSource());
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:185:0x0115, code lost:
-        fail$default(r18, "Unexpected symbol '" + r15 + "' in numeric literal", r2, null, 4, null);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:186:0x0133, code lost:
-        throw new kotlin.KotlinNothingValueException();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:187:0x0134, code lost:
-        if (r2 == r1) goto L94;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:188:0x0136, code lost:
-        r4 = true;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:189:0x0138, code lost:
-        r4 = false;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:190:0x0139, code lost:
-        if (r1 == r2) goto L92;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:191:0x013b, code lost:
-        if (r9 == false) goto L62;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:193:0x013f, code lost:
-        if (r1 == (r2 - 1)) goto L92;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:194:0x0141, code lost:
-        if (r0 == false) goto L71;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:195:0x0143, code lost:
-        if (r4 == false) goto L69;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:197:0x014f, code lost:
-        if (getSource().charAt(r2) != '\"') goto L67;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:198:0x0151, code lost:
-        r2 = r2 + 1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:199:0x0154, code lost:
-        fail$default(r18, "Expected closing quotation mark", r2, null, 4, null);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:200:0x0163, code lost:
-        throw new kotlin.KotlinNothingValueException();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:201:0x0164, code lost:
-        fail$default(r18, "EOF", 0, null, 6, null);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:202:0x0174, code lost:
-        throw new kotlin.KotlinNothingValueException();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:203:0x0175, code lost:
-        r18.currentPosition = r2;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:204:0x0179, code lost:
-        if (r8 == false) goto L84;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:205:0x017b, code lost:
-        r1 = r10 * consumeNumericLiteral$calculateExponent(r12, r14);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:206:0x0185, code lost:
-        if (r1 > 9.223372036854776E18d) goto L82;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:208:0x018b, code lost:
-        if (r1 < (-9.223372036854776E18d)) goto L82;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:210:0x0193, code lost:
-        if (java.lang.Math.floor(r1) != r1) goto L80;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:211:0x0195, code lost:
-        r10 = (long) r1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:212:0x0197, code lost:
-        fail$default(r18, "Can't convert " + r1 + " to Long", 0, null, 6, null);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:213:0x01b8, code lost:
-        throw new kotlin.KotlinNothingValueException();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:214:0x01b9, code lost:
-        fail$default(r18, "Numeric value overflow", 0, null, 6, null);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:215:0x01c9, code lost:
-        throw new kotlin.KotlinNothingValueException();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:216:0x01ca, code lost:
-        if (r9 == false) goto L86;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:217:0x01cc, code lost:
-        return r10;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:219:0x01d1, code lost:
-        if (r10 == Long.MIN_VALUE) goto L90;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:221:0x01d4, code lost:
-        return -r10;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:222:0x01d5, code lost:
-        fail$default(r18, "Numeric value overflow", 0, null, 6, null);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:223:0x01e5, code lost:
-        throw new kotlin.KotlinNothingValueException();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:224:0x01e6, code lost:
-        fail$default(r18, "Expected numeric literal", r2, null, 4, null);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:225:0x01f5, code lost:
-        throw new kotlin.KotlinNothingValueException();
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
     public final long consumeNumericLiteral() {
-        boolean z;
-        int prefetchOrEof = prefetchOrEof(skipWhitespaces());
-        if (prefetchOrEof >= getSource().length() || prefetchOrEof == -1) {
-            fail$default(this, "EOF", 0, null, 6, null);
-            throw new KotlinNothingValueException();
-        }
-        if (getSource().charAt(prefetchOrEof) == '\"') {
-            prefetchOrEof++;
-            if (prefetchOrEof == getSource().length()) {
-                fail$default(this, "EOF", 0, null, 6, null);
-                throw new KotlinNothingValueException();
-            }
-            z = true;
-        } else {
-            z = false;
-        }
-        int i = prefetchOrEof;
-        boolean z2 = false;
-        boolean z3 = false;
-        long j = 0;
-        long j2 = 0;
-        loop0: while (true) {
-            boolean z4 = false;
-            while (i != getSource().length()) {
-                char charAt = getSource().charAt(i);
-                if ((charAt == 'e' || charAt == 'E') && !z2) {
-                    if (i == prefetchOrEof) {
-                        fail$default(this, "Unexpected symbol '" + charAt + "' in numeric literal", i, null, 4, null);
-                        throw new KotlinNothingValueException();
-                    }
-                    i++;
-                    z2 = true;
-                } else if (charAt == '-' && z2) {
-                    if (i == prefetchOrEof) {
-                        fail$default(this, "Unexpected symbol '-' in numeric literal", i, null, 4, null);
-                        throw new KotlinNothingValueException();
-                    }
-                    i++;
-                } else if (charAt != '+' || !z2) {
-                    if (charAt != '-') {
-                        if (AbstractJsonLexerKt.charToTokenClass(charAt) != 0) {
-                            break loop0;
-                        }
-                        int i2 = i + 1;
-                        int i3 = charAt - '0';
-                        if (i3 < 0 || i3 >= 10) {
-                            break loop0;
-                        }
-                        if (z2) {
-                            j2 = (j2 * 10) + i3;
-                        } else {
-                            j = (j * 10) - i3;
-                            if (j > 0) {
-                                fail$default(this, "Numeric value overflow", 0, null, 6, null);
-                                throw new KotlinNothingValueException();
-                            }
-                        }
-                        i = i2;
-                    } else if (i != prefetchOrEof) {
-                        fail$default(this, "Unexpected symbol '-' in numeric literal", i, null, 4, null);
-                        throw new KotlinNothingValueException();
-                    } else {
-                        i++;
-                        z3 = true;
-                    }
-                } else if (i == prefetchOrEof) {
-                    fail$default(this, "Unexpected symbol '+' in numeric literal", i, null, 4, null);
-                    throw new KotlinNothingValueException();
-                } else {
-                    i++;
-                }
-                z4 = true;
-            }
-            break loop0;
-        }
+        /*
+            Method dump skipped, instructions count: 519
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: kotlinx.serialization.json.internal.AbstractJsonLexer.consumeNumericLiteral():long");
     }
 
     private static final double consumeNumericLiteral$calculateExponent(long j, boolean z) {

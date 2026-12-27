@@ -6,7 +6,6 @@ import androidx.window.sidecar.SidecarInterface;
 import androidx.window.sidecar.SidecarWindowLayoutInfo;
 import java.util.Map;
 import java.util.WeakHashMap;
-/* loaded from: classes3.dex */
 public class DistinctElementSidecarCallback implements SidecarInterface.SidecarCallback {
     private final Map<IBinder, SidecarWindowLayoutInfo> mActivityWindowLayoutInfo;
     private final SidecarAdapter mAdapter;
@@ -14,8 +13,7 @@ public class DistinctElementSidecarCallback implements SidecarInterface.SidecarC
     private SidecarDeviceState mLastDeviceState;
     private final Object mLock;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public DistinctElementSidecarCallback(SidecarAdapter sidecarAdapter, SidecarInterface.SidecarCallback sidecarCallback) {
+    DistinctElementSidecarCallback(SidecarAdapter sidecarAdapter, SidecarInterface.SidecarCallback sidecarCallback) {
         this.mLock = new Object();
         this.mActivityWindowLayoutInfo = new WeakHashMap();
         this.mAdapter = sidecarAdapter;

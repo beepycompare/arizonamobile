@@ -1,8 +1,6 @@
 package com.google.android.gms.internal.measurement;
 
 import java.util.Map;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zznu extends zzadu implements zzafd {
     private static final zznu zze;
     private static volatile zzafj zzf;
@@ -27,15 +25,15 @@ public final class zznu extends zzadu implements zzafd {
         return zznrVar2 != null ? zznrVar2 : zznrVar;
     }
 
-    public final /* synthetic */ Map zzc() {
+    final Map zzc() {
         if (!this.zzb.zze()) {
             this.zzb = this.zzb.zzc();
         }
         return this.zzb;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzadu
-    public final Object zzg(int i, Object obj, Object obj2) {
+    @Override
+    protected final Object zzg(int i, Object obj, Object obj2) {
         zzafj zzafjVar;
         int i2 = i - 1;
         if (i2 != 0) {

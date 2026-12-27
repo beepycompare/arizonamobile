@@ -2,7 +2,6 @@ package com.airbnb.lottie.parser;
 
 import com.airbnb.lottie.model.animatable.AnimatableColorValue;
 import com.airbnb.lottie.model.animatable.AnimatableFloatValue;
-/* loaded from: classes3.dex */
 public class DropShadowEffect {
     private final AnimatableColorValue color;
     private final AnimatableFloatValue direction;
@@ -10,8 +9,7 @@ public class DropShadowEffect {
     private final AnimatableFloatValue opacity;
     private final AnimatableFloatValue radius;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public DropShadowEffect(AnimatableColorValue animatableColorValue, AnimatableFloatValue animatableFloatValue, AnimatableFloatValue animatableFloatValue2, AnimatableFloatValue animatableFloatValue3, AnimatableFloatValue animatableFloatValue4) {
+    DropShadowEffect(AnimatableColorValue animatableColorValue, AnimatableFloatValue animatableFloatValue, AnimatableFloatValue animatableFloatValue2, AnimatableFloatValue animatableFloatValue3, AnimatableFloatValue animatableFloatValue4) {
         this.color = animatableColorValue;
         this.opacity = animatableFloatValue;
         this.direction = animatableFloatValue2;

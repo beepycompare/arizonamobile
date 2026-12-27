@@ -2,12 +2,11 @@ package io.appmetrica.analytics.impl;
 
 import android.text.TextUtils;
 import io.appmetrica.analytics.coreutils.internal.StringUtils;
-/* loaded from: classes5.dex */
 public final class Bn implements Wo {
-    @Override // io.appmetrica.analytics.impl.Wo
-    public final byte[] a(C0290h9 c0290h9, Eh eh) {
-        if (!TextUtils.isEmpty(c0290h9.b)) {
-            return StringUtils.getUTF8Bytes(c0290h9.b);
+    @Override
+    public final byte[] a(C0291h9 c0291h9, Eh eh) {
+        if (!TextUtils.isEmpty(c0291h9.b)) {
+            return StringUtils.getUTF8Bytes(c0291h9.b);
         }
         return new byte[0];
     }

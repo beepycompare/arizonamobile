@@ -14,12 +14,9 @@ import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Ref;
 import kotlin.ranges.RangesKt;
-/* compiled from: ShortNavigationBar.kt */
 @Metadata(d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0002\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J)\u0010\u0004\u001a\u00020\u0005*\u00020\u00062\f\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\t0\b2\u0006\u0010\n\u001a\u00020\u000bH\u0016¢\u0006\u0004\b\f\u0010\r¨\u0006\u000e"}, d2 = {"Landroidx/compose/material3/CenteredContentMeasurePolicy;", "Landroidx/compose/ui/layout/MeasurePolicy;", "<init>", "()V", "measure", "Landroidx/compose/ui/layout/MeasureResult;", "Landroidx/compose/ui/layout/MeasureScope;", "measurables", "", "Landroidx/compose/ui/layout/Measurable;", "constraints", "Landroidx/compose/ui/unit/Constraints;", "measure-3p2s80s", "(Landroidx/compose/ui/layout/MeasureScope;Ljava/util/List;J)Landroidx/compose/ui/layout/MeasureResult;", "material3"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 final class CenteredContentMeasurePolicy implements MeasurePolicy {
-    @Override // androidx.compose.ui.layout.MeasurePolicy
-    /* renamed from: measure-3p2s80s */
+    @Override
     public MeasureResult mo41measure3p2s80s(MeasureScope measureScope, List<? extends Measurable> list, long j) {
         int calculateCenteredContentHorizontalPadding;
         final ArrayList arrayList;
@@ -28,8 +25,8 @@ final class CenteredContentMeasurePolicy implements MeasurePolicy {
         int m8114getMinHeightimpl = Constraints.m8114getMinHeightimpl(j);
         int size = list.size();
         if (size < 1) {
-            return MeasureScope.layout$default(measureScope, m8113getMaxWidthimpl, m8114getMinHeightimpl, null, new Function1() { // from class: androidx.compose.material3.CenteredContentMeasurePolicy$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function1
+            return MeasureScope.layout$default(measureScope, m8113getMaxWidthimpl, m8114getMinHeightimpl, null, new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     Unit unit;
                     Placeable.PlacementScope placementScope = (Placeable.PlacementScope) obj;
@@ -78,16 +75,15 @@ final class CenteredContentMeasurePolicy implements MeasurePolicy {
             }
             arrayList = arrayList4;
         }
-        return MeasureScope.layout$default(measureScope, m8113getMaxWidthimpl, m8114getMinHeightimpl, null, new Function1() { // from class: androidx.compose.material3.CenteredContentMeasurePolicy$$ExternalSyntheticLambda1
-            @Override // kotlin.jvm.functions.Function1
+        return MeasureScope.layout$default(measureScope, m8113getMaxWidthimpl, m8114getMinHeightimpl, null, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return CenteredContentMeasurePolicy.measure_3p2s80s$lambda$5(Ref.IntRef.this, arrayList, (Placeable.PlacementScope) obj);
             }
         }, 4, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit measure_3p2s80s$lambda$5(Ref.IntRef intRef, List list, Placeable.PlacementScope placementScope) {
+    static final Unit measure_3p2s80s$lambda$5(Ref.IntRef intRef, List list, Placeable.PlacementScope placementScope) {
         int i = intRef.element;
         int size = list.size();
         int i2 = i;

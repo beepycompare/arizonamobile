@@ -1,11 +1,8 @@
 package io.appmetrica.analytics.impl;
 
 import io.appmetrica.analytics.ModuleEvent;
-/* loaded from: classes5.dex */
-public abstract /* synthetic */ class Y8 {
-
-    /* renamed from: a  reason: collision with root package name */
-    public static final /* synthetic */ int[] f859a;
+public abstract class Y8 {
+    public static final int[] f858a;
 
     static {
         int[] iArr = new int[ModuleEvent.Category.values().length];
@@ -17,6 +14,6 @@ public abstract /* synthetic */ class Y8 {
             iArr[ModuleEvent.Category.SYSTEM.ordinal()] = 2;
         } catch (NoSuchFieldError unused2) {
         }
-        f859a = iArr;
+        f858a = iArr;
     }
 }

@@ -10,7 +10,6 @@ import java.net.URL;
 import java.nio.charset.Charset;
 import java.util.List;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class Resources {
     private Resources() {
     }
@@ -19,16 +18,14 @@ public final class Resources {
         return new UrlByteSource(url);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class UrlByteSource extends ByteSource {
+    private static final class UrlByteSource extends ByteSource {
         private final URL url;
 
         private UrlByteSource(URL url) {
             this.url = (URL) Preconditions.checkNotNull(url);
         }
 
-        @Override // com.google.common.io.ByteSource
+        @Override
         public InputStream openStream() throws IOException {
             return this.url.openStream();
         }
@@ -56,16 +53,16 @@ public final class Resources {
     }
 
     public static List<String> readLines(URL url, Charset charset) throws IOException {
-        return (List) readLines(url, charset, new LineProcessor<List<String>>() { // from class: com.google.common.io.Resources.1
+        return (List) readLines(url, charset, new LineProcessor<List<String>>() {
             final List<String> result = Lists.newArrayList();
 
-            @Override // com.google.common.io.LineProcessor
+            @Override
             public boolean processLine(String line) {
                 this.result.add(line);
                 return true;
             }
 
-            @Override // com.google.common.io.LineProcessor
+            @Override
             public List<String> getResult() {
                 return this.result;
             }

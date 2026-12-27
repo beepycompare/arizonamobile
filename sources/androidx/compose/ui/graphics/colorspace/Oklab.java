@@ -6,9 +6,7 @@ import androidx.media3.exoplayer.upstream.CmcdData;
 import androidx.media3.extractor.text.ttml.TtmlNode;
 import kotlin.Metadata;
 import kotlin.jvm.internal.DefaultConstructorMarker;
-/* compiled from: Oklab.kt */
 @Metadata(d1 = {"\u0000@\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\u0007\n\u0002\b\u0003\n\u0002\u0010\u0014\n\u0002\b\u0002\n\u0002\u0010\t\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\n\b\u0001\u0018\u0000 $2\u00020\u0001:\u0001$B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u0010\u0010\u000b\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\u0005H\u0016J\u0010\u0010\u000e\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\u0005H\u0016J\u0010\u0010\u000f\u001a\u00020\u00102\u0006\u0010\u0011\u001a\u00020\u0010H\u0016J%\u0010\u0012\u001a\u00020\u00132\u0006\u0010\u0014\u001a\u00020\f2\u0006\u0010\u0015\u001a\u00020\f2\u0006\u0010\u0016\u001a\u00020\fH\u0010¢\u0006\u0002\b\u0017J%\u0010\u0018\u001a\u00020\f2\u0006\u0010\u0014\u001a\u00020\f2\u0006\u0010\u0015\u001a\u00020\f2\u0006\u0010\u0016\u001a\u00020\fH\u0010¢\u0006\u0002\b\u0019J7\u0010\u001a\u001a\u00020\u001b2\u0006\u0010\u001c\u001a\u00020\f2\u0006\u0010\u001d\u001a\u00020\f2\u0006\u0010\u001e\u001a\u00020\f2\u0006\u0010\u001f\u001a\u00020\f2\u0006\u0010 \u001a\u00020\u0001H\u0010¢\u0006\u0004\b!\u0010\"J\u0010\u0010#\u001a\u00020\u00102\u0006\u0010\u0011\u001a\u00020\u0010H\u0016R\u0014\u0010\b\u001a\u00020\t8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\b\u0010\n¨\u0006%"}, d2 = {"Landroidx/compose/ui/graphics/colorspace/Oklab;", "Landroidx/compose/ui/graphics/colorspace/ColorSpace;", "name", "", TtmlNode.ATTR_ID, "", "<init>", "(Ljava/lang/String;I)V", "isWideGamut", "", "()Z", "getMinValue", "", "component", "getMaxValue", "toXyz", "", "v", "toXy", "", "v0", "v1", "v2", "toXy$ui_graphics", "toZ", "toZ$ui_graphics", "xyzaToColor", "Landroidx/compose/ui/graphics/Color;", "x", "y", "z", CmcdData.OBJECT_TYPE_AUDIO_ONLY, "colorSpace", "xyzaToColor-JlNiLsg$ui_graphics", "(FFFFLandroidx/compose/ui/graphics/colorspace/ColorSpace;)J", "fromXyz", "Companion", "ui-graphics"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class Oklab extends ColorSpace {
     public static final int $stable = 0;
     public static final Companion Companion = new Companion(null);
@@ -17,17 +15,17 @@ public final class Oklab extends ColorSpace {
     private static final float[] M1;
     private static final float[] M2;
 
-    @Override // androidx.compose.ui.graphics.colorspace.ColorSpace
+    @Override
     public float getMaxValue(int i) {
         return i == 0 ? 1.0f : 0.5f;
     }
 
-    @Override // androidx.compose.ui.graphics.colorspace.ColorSpace
+    @Override
     public float getMinValue(int i) {
         return i == 0 ? 0.0f : -0.5f;
     }
 
-    @Override // androidx.compose.ui.graphics.colorspace.ColorSpace
+    @Override
     public boolean isWideGamut() {
         return true;
     }
@@ -36,7 +34,7 @@ public final class Oklab extends ColorSpace {
         super(str, ColorModel.Companion.m5784getLabxdoWZVw(), i, null);
     }
 
-    @Override // androidx.compose.ui.graphics.colorspace.ColorSpace
+    @Override
     public float[] toXyz(float[] fArr) {
         float f = fArr[0];
         if (f < 0.0f) {
@@ -68,7 +66,7 @@ public final class Oklab extends ColorSpace {
         return fArr;
     }
 
-    @Override // androidx.compose.ui.graphics.colorspace.ColorSpace
+    @Override
     public long toXy$ui_graphics(float f, float f2, float f3) {
         if (f < 0.0f) {
             f = 0.0f;
@@ -97,7 +95,7 @@ public final class Oklab extends ColorSpace {
         return (Float.floatToRawIntBits(((fArr2[0] * f8) + (fArr2[3] * f9)) + (fArr2[6] * f10)) << 32) | (Float.floatToRawIntBits((fArr2[1] * f8) + (fArr2[4] * f9) + (fArr2[7] * f10)) & 4294967295L);
     }
 
-    @Override // androidx.compose.ui.graphics.colorspace.ColorSpace
+    @Override
     public float toZ$ui_graphics(float f, float f2, float f3) {
         if (f < 0.0f) {
             f = 0.0f;
@@ -125,8 +123,7 @@ public final class Oklab extends ColorSpace {
         return (fArr2[2] * f8) + (fArr2[5] * f9) + (fArr2[8] * f7 * f7 * f7);
     }
 
-    @Override // androidx.compose.ui.graphics.colorspace.ColorSpace
-    /* renamed from: xyzaToColor-JlNiLsg$ui_graphics */
+    @Override
     public long mo5788xyzaToColorJlNiLsg$ui_graphics(float f, float f2, float f3, float f4, ColorSpace colorSpace) {
         float[] fArr = M1;
         float f5 = (fArr[2] * f) + (fArr[5] * f2) + (fArr[8] * f3);
@@ -137,7 +134,7 @@ public final class Oklab extends ColorSpace {
         return ColorKt.Color((fArr2[0] * fastCbrt) + (fArr2[3] * fastCbrt2) + (fArr2[6] * fastCbrt3), (fArr2[1] * fastCbrt) + (fArr2[4] * fastCbrt2) + (fArr2[7] * fastCbrt3), (fArr2[2] * fastCbrt) + (fArr2[5] * fastCbrt2) + (fArr2[8] * fastCbrt3), f4, colorSpace);
     }
 
-    @Override // androidx.compose.ui.graphics.colorspace.ColorSpace
+    @Override
     public float[] fromXyz(float[] fArr) {
         ColorSpaceKt.mul3x3Float3(M1, fArr);
         fArr[0] = MathHelpersKt.fastCbrt(fArr[0]);
@@ -147,11 +144,9 @@ public final class Oklab extends ColorSpace {
         return fArr;
     }
 
-    /* compiled from: Oklab.kt */
     @Metadata(d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u0014\n\u0002\b\u0004\b\u0080\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\t"}, d2 = {"Landroidx/compose/ui/graphics/colorspace/Oklab$Companion;", "", "<init>", "()V", "M1", "", "M2", "InverseM1", "InverseM2", "ui-graphics"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes2.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

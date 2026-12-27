@@ -5,8 +5,6 @@ import android.os.Build;
 import java.io.File;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
-/* compiled from: com.google.android.play:feature-delivery@@2.1.0 */
-/* loaded from: classes4.dex */
 public class SplitInstallHelper {
     private static final com.google.android.play.core.splitinstall.internal.zzu zza = new com.google.android.play.core.splitinstall.internal.zzu("SplitInstallHelper");
 

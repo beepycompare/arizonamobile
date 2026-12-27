@@ -22,7 +22,6 @@ import androidx.core.util.Preconditions;
 import androidx.tracing.Trace;
 import java.io.IOException;
 import java.util.List;
-/* loaded from: classes2.dex */
 public class TypefaceCompat {
     public static final boolean DOWNLOADABLE_FALLBACK_DEBUG = false;
     public static final boolean DOWNLOADABLE_FONT_TRACING = true;
@@ -236,7 +235,6 @@ public class TypefaceCompat {
         sTypefaceCache.evictAll();
     }
 
-    /* loaded from: classes2.dex */
     public static class ResourcesCallbackAdapter extends FontsContractCompat.FontRequestCallback {
         private ResourcesCompat.FontCallback mFontCallback;
 
@@ -244,7 +242,7 @@ public class TypefaceCompat {
             this.mFontCallback = fontCallback;
         }
 
-        @Override // androidx.core.provider.FontsContractCompat.FontRequestCallback
+        @Override
         public void onTypefaceRetrieved(Typeface typeface) {
             ResourcesCompat.FontCallback fontCallback = this.mFontCallback;
             if (fontCallback != null) {
@@ -252,7 +250,7 @@ public class TypefaceCompat {
             }
         }
 
-        @Override // androidx.core.provider.FontsContractCompat.FontRequestCallback
+        @Override
         public void onTypefaceRequestFailed(int i) {
             ResourcesCompat.FontCallback fontCallback = this.mFontCallback;
             if (fontCallback != null) {

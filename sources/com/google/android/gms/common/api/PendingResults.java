@@ -4,8 +4,6 @@ import android.os.Looper;
 import com.google.android.gms.common.api.internal.OptionalPendingResultImpl;
 import com.google.android.gms.common.api.internal.StatusPendingResult;
 import com.google.android.gms.common.internal.Preconditions;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class PendingResults {
     private PendingResults() {
     }

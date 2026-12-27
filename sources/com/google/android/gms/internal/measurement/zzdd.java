@@ -7,8 +7,6 @@ import android.os.Parcelable;
 import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import java.util.Objects;
-/* compiled from: com.google.android.gms:play-services-measurement-base@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzdd extends AbstractSafeParcelable {
     public static final Parcelable.Creator<zzdd> CREATOR = new zzde();
     public final int zza;
@@ -40,7 +38,7 @@ public final class zzdd extends AbstractSafeParcelable {
         return this.zza;
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public final void writeToParcel(Parcel parcel, int i) {
         int i2 = this.zza;
         int beginObjectHeader = SafeParcelWriter.beginObjectHeader(parcel);

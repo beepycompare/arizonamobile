@@ -3,14 +3,12 @@ package com.google.android.gms.internal.measurement;
 import android.os.Bundle;
 import android.os.Parcel;
 import android.os.RemoteException;
-/* compiled from: com.google.android.gms:play-services-measurement-base@@23.2.0 */
-/* loaded from: classes4.dex */
 public abstract class zzcx extends zzbm implements zzcy {
     public zzcx() {
         super("com.google.android.gms.measurement.api.internal.IEventHandlerProxy");
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzbm
+    @Override
     protected final boolean zza(int i, Parcel parcel, Parcel parcel2, int i2) throws RemoteException {
         if (i == 1) {
             long readLong = parcel.readLong();

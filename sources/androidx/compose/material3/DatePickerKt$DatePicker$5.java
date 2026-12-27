@@ -8,22 +8,18 @@ import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: DatePicker.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class DatePickerKt$DatePicker$5 implements Function2<Composer, Integer, Unit> {
-    final /* synthetic */ DatePickerColors $colors;
-    final /* synthetic */ DatePickerState $state;
+final class DatePickerKt$DatePicker$5 implements Function2<Composer, Integer, Unit> {
+    final DatePickerColors $colors;
+    final DatePickerState $state;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public DatePickerKt$DatePicker$5(DatePickerState datePickerState, DatePickerColors datePickerColors) {
+    DatePickerKt$DatePicker$5(DatePickerState datePickerState, DatePickerColors datePickerColors) {
         this.$state = datePickerState;
         this.$colors = datePickerColors;
     }
 
-    @Override // kotlin.jvm.functions.Function2
-    public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    @Override
+    public Unit invoke(Composer composer, Integer num) {
         invoke(composer, num.intValue());
         return Unit.INSTANCE;
     }
@@ -44,8 +40,8 @@ public final class DatePickerKt$DatePicker$5 implements Function2<Composer, Inte
         final DatePickerState datePickerState = this.$state;
         Object rememberedValue = composer.rememberedValue();
         if (changed || rememberedValue == Composer.Companion.getEmpty()) {
-            rememberedValue = new Function1() { // from class: androidx.compose.material3.DatePickerKt$DatePicker$5$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function1
+            rememberedValue = new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return DatePickerKt$DatePicker$5.invoke$lambda$1$lambda$0(DatePickerState.this, (DisplayMode) obj);
                 }
@@ -59,8 +55,7 @@ public final class DatePickerKt$DatePicker$5 implements Function2<Composer, Inte
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invoke$lambda$1$lambda$0(DatePickerState datePickerState, DisplayMode displayMode) {
+    static final Unit invoke$lambda$1$lambda$0(DatePickerState datePickerState, DisplayMode displayMode) {
         datePickerState.mo2442setDisplayModevCnGnXg(displayMode.m2479unboximpl());
         return Unit.INSTANCE;
     }

@@ -9,7 +9,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.mobile.R;
-/* loaded from: classes6.dex */
 public final class MobileRentAccessoryPageBinding implements ViewBinding {
     public final ImageView btnAdd;
     public final ImageView btnBack;
@@ -33,7 +32,7 @@ public final class MobileRentAccessoryPageBinding implements ViewBinding {
         this.rvCategories = recyclerView;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

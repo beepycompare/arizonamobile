@@ -5,12 +5,8 @@ import android.os.IBinder;
 import android.os.IInterface;
 import android.os.Parcel;
 import android.os.RemoteException;
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
 public interface IAccountAccessor extends IInterface {
 
-    /* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-    /* loaded from: classes4.dex */
     public static abstract class Stub extends com.google.android.gms.internal.common.zzb implements IAccountAccessor {
         public Stub() {
             super("com.google.android.gms.common.internal.IAccountAccessor");
@@ -24,7 +20,7 @@ public interface IAccountAccessor extends IInterface {
             return queryLocalInterface instanceof IAccountAccessor ? (IAccountAccessor) queryLocalInterface : new zzt(iBinder);
         }
 
-        @Override // com.google.android.gms.internal.common.zzb
+        @Override
         protected final boolean zza(int i, Parcel parcel, Parcel parcel2, int i2) throws RemoteException {
             if (i == 2) {
                 Account zzb = zzb();

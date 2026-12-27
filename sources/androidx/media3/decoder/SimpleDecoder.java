@@ -6,7 +6,6 @@ import androidx.media3.decoder.DecoderInputBuffer;
 import androidx.media3.decoder.DecoderOutputBuffer;
 import com.google.common.base.Preconditions;
 import java.util.ArrayDeque;
-/* loaded from: classes3.dex */
 public abstract class SimpleDecoder<I extends DecoderInputBuffer, O extends DecoderOutputBuffer, E extends DecoderException> implements Decoder<I, O, E> {
     private int availableInputBufferCount;
     private final I[] availableInputBuffers;
@@ -31,14 +30,12 @@ public abstract class SimpleDecoder<I extends DecoderInputBuffer, O extends Deco
 
     protected abstract E decode(I i, O o, boolean z);
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // androidx.media3.decoder.Decoder
-    public /* bridge */ /* synthetic */ void queueInputBuffer(Object obj) throws DecoderException {
+    @Override
+    public void queueInputBuffer(Object obj) throws DecoderException {
         queueInputBuffer((SimpleDecoder<I, O, E>) ((DecoderInputBuffer) obj));
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public SimpleDecoder(I[] iArr, O[] oArr) {
+    protected SimpleDecoder(I[] iArr, O[] oArr) {
         this.availableInputBuffers = iArr;
         this.availableInputBufferCount = iArr.length;
         for (int i = 0; i < this.availableInputBufferCount; i++) {
@@ -49,8 +46,8 @@ public abstract class SimpleDecoder<I extends DecoderInputBuffer, O extends Deco
         for (int i2 = 0; i2 < this.availableOutputBufferCount; i2++) {
             this.availableOutputBuffers[i2] = createOutputBuffer();
         }
-        Thread thread = new Thread("ExoPlayer:SimpleDecoder") { // from class: androidx.media3.decoder.SimpleDecoder.1
-            @Override // java.lang.Thread, java.lang.Runnable
+        Thread thread = new Thread("ExoPlayer:SimpleDecoder") {
+            @Override
             public void run() {
                 SimpleDecoder.this.run();
             }
@@ -59,8 +56,7 @@ public abstract class SimpleDecoder<I extends DecoderInputBuffer, O extends Deco
         thread.start();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void setInitialInputBufferSize(int i) {
+    protected final void setInitialInputBufferSize(int i) {
         Preconditions.checkState(this.availableInputBufferCount == this.availableInputBuffers.length);
         for (I i2 : this.availableInputBuffers) {
             i2.ensureSpaceForWrite(i);
@@ -76,7 +72,7 @@ public abstract class SimpleDecoder<I extends DecoderInputBuffer, O extends Deco
         return z;
     }
 
-    @Override // androidx.media3.decoder.Decoder
+    @Override
     public final void setOutputStartTimeUs(long j) {
         boolean z;
         synchronized (this.lock) {
@@ -91,7 +87,7 @@ public abstract class SimpleDecoder<I extends DecoderInputBuffer, O extends Deco
         }
     }
 
-    @Override // androidx.media3.decoder.Decoder
+    @Override
     public final I dequeueInputBuffer() throws DecoderException {
         I i;
         synchronized (this.lock) {
@@ -121,7 +117,7 @@ public abstract class SimpleDecoder<I extends DecoderInputBuffer, O extends Deco
         }
     }
 
-    @Override // androidx.media3.decoder.Decoder
+    @Override
     public final O dequeueOutputBuffer() throws DecoderException {
         synchronized (this.lock) {
             maybeThrowException();
@@ -132,15 +128,14 @@ public abstract class SimpleDecoder<I extends DecoderInputBuffer, O extends Deco
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void releaseOutputBuffer(O o) {
+    protected void releaseOutputBuffer(O o) {
         synchronized (this.lock) {
             releaseOutputBufferInternal(o);
             maybeNotifyDecodeLoop();
         }
     }
 
-    @Override // androidx.media3.decoder.Decoder
+    @Override
     public final void flush() {
         synchronized (this.lock) {
             this.flushed = true;
@@ -159,7 +154,7 @@ public abstract class SimpleDecoder<I extends DecoderInputBuffer, O extends Deco
         }
     }
 
-    @Override // androidx.media3.decoder.Decoder
+    @Override
     public void release() {
         synchronized (this.lock) {
             this.released = true;
@@ -185,7 +180,6 @@ public abstract class SimpleDecoder<I extends DecoderInputBuffer, O extends Deco
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void run() {
         do {
             try {

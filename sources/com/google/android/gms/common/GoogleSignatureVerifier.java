@@ -1,26 +1,11 @@
 package com.google.android.gms.common;
 
 import android.content.Context;
-import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageInfo;
-import android.content.pm.PackageManager;
-import android.content.pm.Signature;
-import android.content.pm.SigningInfo;
-import android.os.Build;
-import android.os.RemoteException;
-import android.os.StrictMode;
 import android.util.Log;
-import androidx.media3.extractor.ts.TsExtractor;
 import com.google.android.gms.common.internal.Preconditions;
-import com.google.android.gms.common.util.AndroidUtilsLight;
-import com.google.android.gms.dynamite.DynamiteModule;
-import com.google.android.gms.internal.common.zzah;
-import com.google.android.gms.internal.common.zzal;
-import java.util.Arrays;
 import java.util.Set;
 import javax.annotation.Nullable;
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
 public class GoogleSignatureVerifier {
     @Nullable
     private static GoogleSignatureVerifier zza;
@@ -46,133 +31,139 @@ public class GoogleSignatureVerifier {
         return zza;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Code restructure failed: missing block: B:56:0x00c4, code lost:
-        r5 = r9;
-     */
-    @Deprecated
+    @java.lang.Deprecated
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final boolean zza(PackageInfo packageInfo, boolean z) {
-        zzah zzahVar;
-        zzah zzj;
-        if (packageInfo == null) {
-            return false;
-        }
-        if (z && ("com.android.vending".equals(packageInfo.packageName) || "com.google.android.gms".equals(packageInfo.packageName))) {
-            ApplicationInfo applicationInfo = packageInfo.applicationInfo;
-            z = (applicationInfo == null || (applicationInfo.flags & TsExtractor.TS_STREAM_TYPE_AC3) == 0) ? false : true;
-        }
-        try {
-            if (z) {
-                zzahVar = zzn.zzc;
-            } else {
-                zzahVar = zzn.zzb;
-            }
-            int i = AndroidUtilsLight.zza;
-            if (Build.VERSION.SDK_INT >= 28) {
-                com.google.android.gms.internal.common.zzr.zza(Build.VERSION.SDK_INT >= 28);
-                SigningInfo signingInfo = packageInfo.signingInfo;
-                if (signingInfo != null && !signingInfo.hasMultipleSigners() && signingInfo.getSigningCertificateHistory() != null) {
-                    int i2 = zzah.zzd;
-                    com.google.android.gms.internal.common.zzad zzadVar = new com.google.android.gms.internal.common.zzad();
-                    for (Signature signature : signingInfo.getSigningCertificateHistory()) {
-                        zzadVar.zzb(signature.toByteArray());
-                    }
-                    zzj = zzadVar.zzd();
-                }
-                zzj = zzah.zzj();
-            } else {
-                byte[] bArr = null;
-                if (packageInfo.signatures != null && packageInfo.signatures.length == 1) {
-                    bArr = packageInfo.signatures[0].toByteArray();
-                }
-                zzj = bArr != null ? zzah.zzk(bArr) : zzah.zzj();
-            }
-            if (!zzj.isEmpty()) {
-                zzah zzh = zzj.zzh();
-                int size = zzh.size();
-                int i3 = 0;
-                while (i3 < size) {
-                    byte[] bArr2 = (byte[]) zzh.get(i3);
-                    zzal listIterator = zzahVar.listIterator(0);
-                    while (true) {
-                        int i4 = i3 + 1;
-                        if (listIterator.hasNext()) {
-                            if (Arrays.equals(bArr2, (byte[]) listIterator.next())) {
-                                return true;
-                            }
-                        }
-                    }
-                }
-                return false;
-            }
-            throw new IllegalArgumentException("Unable to obtain package certificate history.");
-        } catch (IllegalArgumentException unused) {
-            Log.i("GoogleSignatureVerifier", "package info is not set correctly");
-            return (z ? zzc(packageInfo, zzn.zza) : zzc(packageInfo, zzn.zza[0])) != null;
-        }
+    static final boolean zza(android.content.pm.PackageInfo r10, boolean r11) {
+        /*
+            Method dump skipped, instructions count: 239
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.gms.common.GoogleSignatureVerifier.zza(android.content.pm.PackageInfo, boolean):boolean");
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:46:0x00c1  */
-    /* JADX WARN: Type inference failed for: r8v4, types: [android.os.StrictMode$ThreadPolicy] */
-    /* JADX WARN: Type inference failed for: r8v6, types: [int] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private final zzy zzb(@Nullable String str, boolean z, boolean z2) {
-        zzy zzc;
-        if (str == null) {
-            return zzy.zzc("null pkg");
-        }
-        if (!str.equals(this.zzc)) {
-            int i = zzo.zzh;
-            StrictMode.ThreadPolicy allowThreadDiskReads = StrictMode.allowThreadDiskReads();
-            try {
-                try {
-                    zzo.zzb();
-                } finally {
-                    StrictMode.setThreadPolicy(allowThreadDiskReads);
-                }
-            } catch (RemoteException | DynamiteModule.LoadingException e) {
-                Log.e("GoogleCertificates", "Failed to get Google certificates from remote", e);
-            }
-            try {
-                if (zzo.zzg.zzg()) {
-                    zzv zzvVar = new zzv(null);
-                    zzvVar.zza(str);
-                    zzvVar.zzb(GooglePlayServicesUtilLight.honorsDebugCertificates(this.zzb));
-                    zzvVar.zzc(true);
-                    zzc = zzo.zzc(zzvVar.zzd());
-                    if (zzc.zza) {
-                        this.zzc = str;
-                    }
-                    return zzc;
-                }
-                PackageInfo packageInfo = this.zzb.getPackageManager().getPackageInfo(str, allowThreadDiskReads >= 28 ? 134217792 : 64);
-                boolean honorsDebugCertificates = GooglePlayServicesUtilLight.honorsDebugCertificates(this.zzb);
-                if (packageInfo == null) {
-                    zzc = zzy.zzc("null pkg");
-                } else if (packageInfo.signatures == null || packageInfo.signatures.length != 1) {
-                    zzc = zzy.zzc("single cert required");
-                } else {
-                    zzk zzkVar = new zzk(packageInfo.signatures[0].toByteArray());
-                    String str2 = packageInfo.packageName;
-                    zzy zzd2 = zzo.zzd(str2, zzkVar, honorsDebugCertificates, false);
-                    zzc = (!zzd2.zza || packageInfo.applicationInfo == null || (packageInfo.applicationInfo.flags & 2) == 0 || !zzo.zzd(str2, zzkVar, false, true).zza) ? zzd2 : zzy.zzc("debuggable release cert app rejected");
-                }
-                if (zzc.zza) {
-                }
-                return zzc;
-            } catch (PackageManager.NameNotFoundException e2) {
-                return zzy.zzd("no pkg ".concat(str), e2);
-            }
-            allowThreadDiskReads = Build.VERSION.SDK_INT;
-        } else {
-            return zzy.zzb();
-        }
+    private final com.google.android.gms.common.zzy zzb(@javax.annotation.Nullable java.lang.String r6, boolean r7, boolean r8) {
+        /*
+            r5 = this;
+            java.lang.String r7 = "null pkg"
+            if (r6 != 0) goto L9
+            com.google.android.gms.common.zzy r5 = com.google.android.gms.common.zzy.zzc(r7)
+            return r5
+        L9:
+            java.lang.String r8 = r5.zzc
+            boolean r8 = r6.equals(r8)
+            if (r8 != 0) goto Ld4
+            int r8 = com.google.android.gms.common.zzo.zzh
+            android.os.StrictMode$ThreadPolicy r8 = android.os.StrictMode.allowThreadDiskReads()
+            r0 = 1
+            com.google.android.gms.common.zzo.zzb()     // Catch: java.lang.Throwable -> L45 android.os.RemoteException -> L48 com.google.android.gms.dynamite.DynamiteModule.LoadingException -> L4a
+            com.google.android.gms.common.internal.zzad r1 = com.google.android.gms.common.zzo.zzg     // Catch: java.lang.Throwable -> L45 android.os.RemoteException -> L48 com.google.android.gms.dynamite.DynamiteModule.LoadingException -> L4a
+            boolean r1 = r1.zzg()     // Catch: java.lang.Throwable -> L45 android.os.RemoteException -> L48 com.google.android.gms.dynamite.DynamiteModule.LoadingException -> L4a
+            android.os.StrictMode.setThreadPolicy(r8)
+            if (r1 == 0) goto L55
+            com.google.android.gms.common.zzv r7 = new com.google.android.gms.common.zzv
+            r8 = 0
+            r7.<init>(r8)
+            r7.zza(r6)
+            android.content.Context r8 = r5.zzb
+            boolean r8 = com.google.android.gms.common.GooglePlayServicesUtilLight.honorsDebugCertificates(r8)
+            r7.zzb(r8)
+            r7.zzc(r0)
+            com.google.android.gms.common.zzw r7 = r7.zzd()
+            com.google.android.gms.common.zzy r7 = com.google.android.gms.common.zzo.zzc(r7)
+            goto Lbd
+        L45:
+            r5 = move-exception
+            goto Ld0
+        L48:
+            r1 = move-exception
+            goto L4b
+        L4a:
+            r1 = move-exception
+        L4b:
+            java.lang.String r2 = "GoogleCertificates"
+            java.lang.String r3 = "Failed to get Google certificates from remote"
+            android.util.Log.e(r2, r3, r1)     // Catch: java.lang.Throwable -> L45
+            android.os.StrictMode.setThreadPolicy(r8)
+        L55:
+            int r8 = android.os.Build.VERSION.SDK_INT
+            r1 = 28
+            if (r8 < r1) goto L5f
+            r8 = 134217792(0x8000040, float:3.8518893E-34)
+            goto L61
+        L5f:
+            r8 = 64
+        L61:
+            android.content.Context r1 = r5.zzb     // Catch: android.content.pm.PackageManager.NameNotFoundException -> Lc4
+            android.content.pm.PackageManager r1 = r1.getPackageManager()     // Catch: android.content.pm.PackageManager.NameNotFoundException -> Lc4
+            android.content.pm.PackageInfo r8 = r1.getPackageInfo(r6, r8)     // Catch: android.content.pm.PackageManager.NameNotFoundException -> Lc4
+            android.content.Context r1 = r5.zzb
+            boolean r1 = com.google.android.gms.common.GooglePlayServicesUtilLight.honorsDebugCertificates(r1)
+            if (r8 != 0) goto L78
+            com.google.android.gms.common.zzy r7 = com.google.android.gms.common.zzy.zzc(r7)
+            goto Lbd
+        L78:
+            android.content.pm.Signature[] r7 = r8.signatures
+            if (r7 == 0) goto Lb7
+            android.content.pm.Signature[] r7 = r8.signatures
+            int r7 = r7.length
+            if (r7 == r0) goto L82
+            goto Lb7
+        L82:
+            com.google.android.gms.common.zzk r7 = new com.google.android.gms.common.zzk
+            android.content.pm.Signature[] r2 = r8.signatures
+            r3 = 0
+            r2 = r2[r3]
+            byte[] r2 = r2.toByteArray()
+            r7.<init>(r2)
+            java.lang.String r2 = r8.packageName
+            com.google.android.gms.common.zzy r1 = com.google.android.gms.common.zzo.zzd(r2, r7, r1, r3)
+            boolean r4 = r1.zza
+            if (r4 == 0) goto Lb5
+            android.content.pm.ApplicationInfo r4 = r8.applicationInfo
+            if (r4 == 0) goto Lb5
+            android.content.pm.ApplicationInfo r8 = r8.applicationInfo
+            int r8 = r8.flags
+            r8 = r8 & 2
+            if (r8 == 0) goto Lb5
+            com.google.android.gms.common.zzy r7 = com.google.android.gms.common.zzo.zzd(r2, r7, r3, r0)
+            boolean r7 = r7.zza
+            if (r7 == 0) goto Lb5
+            java.lang.String r7 = "debuggable release cert app rejected"
+            com.google.android.gms.common.zzy r7 = com.google.android.gms.common.zzy.zzc(r7)
+            goto Lbd
+        Lb5:
+            r7 = r1
+            goto Lbd
+        Lb7:
+            java.lang.String r7 = "single cert required"
+            com.google.android.gms.common.zzy r7 = com.google.android.gms.common.zzy.zzc(r7)
+        Lbd:
+            boolean r8 = r7.zza
+            if (r8 == 0) goto Lc3
+            r5.zzc = r6
+        Lc3:
+            return r7
+        Lc4:
+            r5 = move-exception
+            java.lang.String r7 = "no pkg "
+            java.lang.String r6 = r7.concat(r6)
+            com.google.android.gms.common.zzy r5 = com.google.android.gms.common.zzy.zzd(r6, r5)
+            return r5
+        Ld0:
+            android.os.StrictMode.setThreadPolicy(r8)
+            throw r5
+        Ld4:
+            com.google.android.gms.common.zzy r5 = com.google.android.gms.common.zzy.zzb()
+            return r5
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.gms.common.GoogleSignatureVerifier.zzb(java.lang.String, boolean, boolean):com.google.android.gms.common.zzy");
     }
 
     @Nullable

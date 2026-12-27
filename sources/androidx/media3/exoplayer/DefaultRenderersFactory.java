@@ -8,7 +8,6 @@ import androidx.media3.common.util.Log;
 import androidx.media3.exoplayer.audio.AudioRendererEventListener;
 import androidx.media3.exoplayer.audio.AudioSink;
 import androidx.media3.exoplayer.audio.DefaultAudioSink;
-import androidx.media3.exoplayer.audio.MediaCodecAudioRenderer;
 import androidx.media3.exoplayer.image.BitmapFactoryImageDecoder;
 import androidx.media3.exoplayer.image.ImageDecoder;
 import androidx.media3.exoplayer.image.ImageRenderer;
@@ -22,14 +21,12 @@ import androidx.media3.exoplayer.text.TextRenderer;
 import androidx.media3.exoplayer.video.MediaCodecVideoRenderer;
 import androidx.media3.exoplayer.video.VideoRendererEventListener;
 import androidx.media3.exoplayer.video.spherical.CameraMotionRenderer;
-import com.google.common.base.Preconditions;
 import java.lang.annotation.Documented;
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 import java.util.ArrayList;
-/* loaded from: classes3.dex */
 public class DefaultRenderersFactory implements RenderersFactory {
     public static final long DEFAULT_ALLOWED_VIDEO_JOINING_TIME_MS = 5000;
     public static final int EXTENSION_RENDERER_MODE_OFF = 0;
@@ -55,7 +52,6 @@ public class DefaultRenderersFactory implements RenderersFactory {
     @Target({ElementType.TYPE_USE})
     @Documented
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes3.dex */
     public @interface ExtensionRendererMode {
     }
 
@@ -142,7 +138,7 @@ public class DefaultRenderersFactory implements RenderersFactory {
         return this;
     }
 
-    @Override // androidx.media3.exoplayer.RenderersFactory
+    @Override
     public Renderer[] createRenderers(Handler handler, VideoRendererEventListener videoRendererEventListener, AudioRendererEventListener audioRendererEventListener, TextOutput textOutput, MetadataOutput metadataOutput) {
         Handler handler2;
         ArrayList<Renderer> arrayList = new ArrayList<>();
@@ -222,166 +218,16 @@ public class DefaultRenderersFactory implements RenderersFactory {
         }
     }
 
-    /* JADX WARN: Can't wrap try/catch for region: R(10:(2:15|16)|17|18|19|20|21|(5:22|23|24|25|26)|(5:28|29|30|31|32)|34|35) */
-    /* JADX WARN: Can't wrap try/catch for region: R(24:3|(1:5)|6|(5:7|8|9|10|11)|12|13|14|15|16|17|18|19|20|21|22|23|24|(2:25|26)|28|29|30|31|32|(2:34|35)) */
-    /* JADX WARN: Code restructure failed: missing block: B:49:0x0167, code lost:
-        r5 = r11;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:53:0x0172, code lost:
-        r11 = r5;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    protected void buildAudioRenderers(Context context, int i, MediaCodecSelector mediaCodecSelector, boolean z, AudioSink audioSink, Handler handler, AudioRendererEventListener audioRendererEventListener, ArrayList<Renderer> arrayList) {
-        int i2;
-        int i3;
-        int i4;
-        arrayList.add(new MediaCodecAudioRenderer(context, getCodecAdapterFactory(), mediaCodecSelector, z, handler, audioRendererEventListener, audioSink));
-        if (i == 0) {
-            return;
-        }
-        int size = arrayList.size();
-        if (i == 2) {
-            size--;
-        }
-        try {
-            try {
-                i2 = size + 1;
-                try {
-                    arrayList.add(size, (Renderer) Class.forName("androidx.media3.decoder.midi.MidiRenderer").getConstructor(Context.class, Handler.class, AudioRendererEventListener.class, AudioSink.class).newInstance(context, handler, audioRendererEventListener, audioSink));
-                    Log.i(TAG, "Loaded MidiRenderer.");
-                } catch (ClassNotFoundException unused) {
-                    size = i2;
-                    i2 = size;
-                    try {
-                        i3 = i2 + 1;
-                    } catch (ClassNotFoundException unused2) {
-                    }
-                    try {
-                        try {
-                            arrayList.add(i2, (Renderer) Class.forName("androidx.media3.decoder.opus.LibopusAudioRenderer").getConstructor(Handler.class, AudioRendererEventListener.class, AudioSink.class).newInstance(handler, audioRendererEventListener, audioSink));
-                            Log.i(TAG, "Loaded LibopusAudioRenderer.");
-                        } catch (ClassNotFoundException unused3) {
-                            i2 = i3;
-                            i3 = i2;
-                            i4 = i3 + 1;
-                            arrayList.add(i3, (Renderer) Class.forName("androidx.media3.decoder.flac.LibflacAudioRenderer").getConstructor(Handler.class, AudioRendererEventListener.class, AudioSink.class).newInstance(handler, audioRendererEventListener, audioSink));
-                            Log.i(TAG, "Loaded LibflacAudioRenderer.");
-                            try {
-                                int i5 = i4 + 1;
-                                arrayList.add(i4, (Renderer) Class.forName("androidx.media3.decoder.ffmpeg.FfmpegAudioRenderer").getConstructor(Handler.class, AudioRendererEventListener.class, AudioSink.class).newInstance(handler, audioRendererEventListener, audioSink));
-                                Log.i(TAG, "Loaded FfmpegAudioRenderer.");
-                                try {
-                                    Class<?> cls = Class.forName("androidx.media3.decoder.iamf.IamfAudioRenderer$Builder");
-                                    Object newInstance = cls.getConstructor(AudioSink.class).newInstance(audioSink);
-                                    cls.getMethod("setEventHandlerAndListener", Handler.class, AudioRendererEventListener.class).invoke(newInstance, handler, audioRendererEventListener);
-                                    Renderer renderer = (Renderer) cls.getMethod("build", new Class[0]).invoke(newInstance, new Object[0]);
-                                    Preconditions.checkNotNull(renderer);
-                                    int i6 = i5 + 1;
-                                    arrayList.add(i5, renderer);
-                                    Log.i(TAG, "Loaded IamfAudioRenderer.");
-                                    arrayList.add(i6, (Renderer) Class.forName("androidx.media3.decoder.mpegh.MpeghAudioRenderer").getConstructor(Handler.class, AudioRendererEventListener.class, AudioSink.class).newInstance(handler, audioRendererEventListener, audioSink));
-                                    Log.i(TAG, "Loaded MpeghAudioRenderer.");
-                                } catch (Exception e) {
-                                    throw new IllegalStateException("Error instantiating IAMF extension", e);
-                                }
-                            } catch (Exception e2) {
-                                throw new IllegalStateException("Error instantiating FFmpeg extension", e2);
-                            }
-                        }
-                        i4 = i3 + 1;
-                        arrayList.add(i3, (Renderer) Class.forName("androidx.media3.decoder.flac.LibflacAudioRenderer").getConstructor(Handler.class, AudioRendererEventListener.class, AudioSink.class).newInstance(handler, audioRendererEventListener, audioSink));
-                        Log.i(TAG, "Loaded LibflacAudioRenderer.");
-                        try {
-                            int i52 = i4 + 1;
-                            arrayList.add(i4, (Renderer) Class.forName("androidx.media3.decoder.ffmpeg.FfmpegAudioRenderer").getConstructor(Handler.class, AudioRendererEventListener.class, AudioSink.class).newInstance(handler, audioRendererEventListener, audioSink));
-                            Log.i(TAG, "Loaded FfmpegAudioRenderer.");
-                        } catch (ClassNotFoundException unused4) {
-                        }
-                        try {
-                            Class<?> cls2 = Class.forName("androidx.media3.decoder.iamf.IamfAudioRenderer$Builder");
-                            Object newInstance2 = cls2.getConstructor(AudioSink.class).newInstance(audioSink);
-                            cls2.getMethod("setEventHandlerAndListener", Handler.class, AudioRendererEventListener.class).invoke(newInstance2, handler, audioRendererEventListener);
-                            Renderer renderer2 = (Renderer) cls2.getMethod("build", new Class[0]).invoke(newInstance2, new Object[0]);
-                            Preconditions.checkNotNull(renderer2);
-                            int i62 = i52 + 1;
-                            arrayList.add(i52, renderer2);
-                            Log.i(TAG, "Loaded IamfAudioRenderer.");
-                        } catch (ReflectiveOperationException unused5) {
-                        }
-                        arrayList.add(i62, (Renderer) Class.forName("androidx.media3.decoder.mpegh.MpeghAudioRenderer").getConstructor(Handler.class, AudioRendererEventListener.class, AudioSink.class).newInstance(handler, audioRendererEventListener, audioSink));
-                        Log.i(TAG, "Loaded MpeghAudioRenderer.");
-                    } catch (Exception e3) {
-                        throw new IllegalStateException("Error instantiating FLAC extension", e3);
-                    }
-                }
-            } catch (Exception e4) {
-                throw new IllegalStateException("Error instantiating MIDI extension", e4);
-            }
-        } catch (ClassNotFoundException unused6) {
-        }
-        try {
-            i3 = i2 + 1;
-            arrayList.add(i2, (Renderer) Class.forName("androidx.media3.decoder.opus.LibopusAudioRenderer").getConstructor(Handler.class, AudioRendererEventListener.class, AudioSink.class).newInstance(handler, audioRendererEventListener, audioSink));
-            Log.i(TAG, "Loaded LibopusAudioRenderer.");
-            i4 = i3 + 1;
-            try {
-                arrayList.add(i3, (Renderer) Class.forName("androidx.media3.decoder.flac.LibflacAudioRenderer").getConstructor(Handler.class, AudioRendererEventListener.class, AudioSink.class).newInstance(handler, audioRendererEventListener, audioSink));
-                Log.i(TAG, "Loaded LibflacAudioRenderer.");
-            } catch (ClassNotFoundException unused7) {
-                i3 = i4;
-                i4 = i3;
-                int i522 = i4 + 1;
-                arrayList.add(i4, (Renderer) Class.forName("androidx.media3.decoder.ffmpeg.FfmpegAudioRenderer").getConstructor(Handler.class, AudioRendererEventListener.class, AudioSink.class).newInstance(handler, audioRendererEventListener, audioSink));
-                Log.i(TAG, "Loaded FfmpegAudioRenderer.");
-                Class<?> cls22 = Class.forName("androidx.media3.decoder.iamf.IamfAudioRenderer$Builder");
-                Object newInstance22 = cls22.getConstructor(AudioSink.class).newInstance(audioSink);
-                cls22.getMethod("setEventHandlerAndListener", Handler.class, AudioRendererEventListener.class).invoke(newInstance22, handler, audioRendererEventListener);
-                Renderer renderer22 = (Renderer) cls22.getMethod("build", new Class[0]).invoke(newInstance22, new Object[0]);
-                Preconditions.checkNotNull(renderer22);
-                int i622 = i522 + 1;
-                arrayList.add(i522, renderer22);
-                Log.i(TAG, "Loaded IamfAudioRenderer.");
-                arrayList.add(i622, (Renderer) Class.forName("androidx.media3.decoder.mpegh.MpeghAudioRenderer").getConstructor(Handler.class, AudioRendererEventListener.class, AudioSink.class).newInstance(handler, audioRendererEventListener, audioSink));
-                Log.i(TAG, "Loaded MpeghAudioRenderer.");
-            }
-            int i5222 = i4 + 1;
-            try {
-                arrayList.add(i4, (Renderer) Class.forName("androidx.media3.decoder.ffmpeg.FfmpegAudioRenderer").getConstructor(Handler.class, AudioRendererEventListener.class, AudioSink.class).newInstance(handler, audioRendererEventListener, audioSink));
-                Log.i(TAG, "Loaded FfmpegAudioRenderer.");
-            } catch (ClassNotFoundException unused8) {
-                i4 = i5222;
-                i5222 = i4;
-                Class<?> cls222 = Class.forName("androidx.media3.decoder.iamf.IamfAudioRenderer$Builder");
-                Object newInstance222 = cls222.getConstructor(AudioSink.class).newInstance(audioSink);
-                cls222.getMethod("setEventHandlerAndListener", Handler.class, AudioRendererEventListener.class).invoke(newInstance222, handler, audioRendererEventListener);
-                Renderer renderer222 = (Renderer) cls222.getMethod("build", new Class[0]).invoke(newInstance222, new Object[0]);
-                Preconditions.checkNotNull(renderer222);
-                int i6222 = i5222 + 1;
-                arrayList.add(i5222, renderer222);
-                Log.i(TAG, "Loaded IamfAudioRenderer.");
-                arrayList.add(i6222, (Renderer) Class.forName("androidx.media3.decoder.mpegh.MpeghAudioRenderer").getConstructor(Handler.class, AudioRendererEventListener.class, AudioSink.class).newInstance(handler, audioRendererEventListener, audioSink));
-                Log.i(TAG, "Loaded MpeghAudioRenderer.");
-            }
-            Class<?> cls2222 = Class.forName("androidx.media3.decoder.iamf.IamfAudioRenderer$Builder");
-            Object newInstance2222 = cls2222.getConstructor(AudioSink.class).newInstance(audioSink);
-            cls2222.getMethod("setEventHandlerAndListener", Handler.class, AudioRendererEventListener.class).invoke(newInstance2222, handler, audioRendererEventListener);
-            Renderer renderer2222 = (Renderer) cls2222.getMethod("build", new Class[0]).invoke(newInstance2222, new Object[0]);
-            Preconditions.checkNotNull(renderer2222);
-            int i62222 = i5222 + 1;
-            arrayList.add(i5222, renderer2222);
-            Log.i(TAG, "Loaded IamfAudioRenderer.");
-            try {
-                arrayList.add(i62222, (Renderer) Class.forName("androidx.media3.decoder.mpegh.MpeghAudioRenderer").getConstructor(Handler.class, AudioRendererEventListener.class, AudioSink.class).newInstance(handler, audioRendererEventListener, audioSink));
-                Log.i(TAG, "Loaded MpeghAudioRenderer.");
-            } catch (ClassNotFoundException unused9) {
-            } catch (Exception e5) {
-                throw new IllegalStateException("Error instantiating MPEG-H extension", e5);
-            }
-        } catch (Exception e6) {
-            throw new IllegalStateException("Error instantiating Opus extension", e6);
-        }
+    protected void buildAudioRenderers(android.content.Context r17, int r18, androidx.media3.exoplayer.mediacodec.MediaCodecSelector r19, boolean r20, androidx.media3.exoplayer.audio.AudioSink r21, android.os.Handler r22, androidx.media3.exoplayer.audio.AudioRendererEventListener r23, java.util.ArrayList<androidx.media3.exoplayer.Renderer> r24) {
+        /*
+            Method dump skipped, instructions count: 424
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.exoplayer.DefaultRenderersFactory.buildAudioRenderers(android.content.Context, int, androidx.media3.exoplayer.mediacodec.MediaCodecSelector, boolean, androidx.media3.exoplayer.audio.AudioSink, android.os.Handler, androidx.media3.exoplayer.audio.AudioRendererEventListener, java.util.ArrayList):void");
     }
 
     protected void buildTextRenderers(Context context, TextOutput textOutput, Looper looper, int i, ArrayList<Renderer> arrayList) {
@@ -411,7 +257,7 @@ public class DefaultRenderersFactory implements RenderersFactory {
         return new DefaultAudioSink.Builder(context).setEnableFloatOutput(z).setEnableAudioOutputPlaybackParameters(z2).build();
     }
 
-    @Override // androidx.media3.exoplayer.RenderersFactory
+    @Override
     public Renderer createSecondaryRenderer(Renderer renderer, Handler handler, VideoRendererEventListener videoRendererEventListener, AudioRendererEventListener audioRendererEventListener, TextOutput textOutput, MetadataOutput metadataOutput) {
         if (renderer.getTrackType() == 2) {
             return buildSecondaryVideoRenderer(renderer, this.context, this.extensionRendererMode, this.mediaCodecSelector, this.enableDecoderFallback, handler, videoRendererEventListener, this.allowedVideoJoiningTimeMs);

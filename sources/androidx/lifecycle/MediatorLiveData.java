@@ -3,7 +3,6 @@ package androidx.lifecycle;
 import androidx.arch.core.internal.SafeIterableMap;
 import java.util.Iterator;
 import java.util.Map;
-/* loaded from: classes2.dex */
 public class MediatorLiveData<T> extends MutableLiveData<T> {
     private SafeIterableMap<LiveData<?>, Source<?>> mSources;
 
@@ -37,25 +36,22 @@ public class MediatorLiveData<T> extends MutableLiveData<T> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.lifecycle.LiveData
-    public void onActive() {
+    @Override
+    protected void onActive() {
         Iterator<Map.Entry<LiveData<?>, Source<?>>> it = this.mSources.iterator();
         while (it.hasNext()) {
             it.next().getValue().plug();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.lifecycle.LiveData
-    public void onInactive() {
+    @Override
+    protected void onInactive() {
         Iterator<Map.Entry<LiveData<?>, Source<?>>> it = this.mSources.iterator();
         while (it.hasNext()) {
             it.next().getValue().unplug();
         }
     }
 
-    /* loaded from: classes2.dex */
     private static class Source<V> implements Observer<V> {
         final LiveData<V> mLiveData;
         final Observer<? super V> mObserver;
@@ -74,7 +70,7 @@ public class MediatorLiveData<T> extends MutableLiveData<T> {
             this.mLiveData.removeObserver(this);
         }
 
-        @Override // androidx.lifecycle.Observer
+        @Override
         public void onChanged(V v) {
             if (this.mVersion != this.mLiveData.getVersion()) {
                 this.mVersion = this.mLiveData.getVersion();

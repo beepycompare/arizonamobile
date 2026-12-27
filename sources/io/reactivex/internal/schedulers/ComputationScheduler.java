@@ -11,7 +11,6 @@ import io.reactivex.internal.schedulers.SchedulerMultiWorkerSupport;
 import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class ComputationScheduler extends Scheduler implements SchedulerMultiWorkerSupport {
     private static final String KEY_COMPUTATION_PRIORITY = "rx2.computation-priority";
     static final String KEY_MAX_THREADS = "rx2.computation-threads";
@@ -38,9 +37,7 @@ public final class ComputationScheduler extends Scheduler implements SchedulerMu
         fixedSchedulerPool.shutdown();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class FixedSchedulerPool implements SchedulerMultiWorkerSupport {
+    static final class FixedSchedulerPool implements SchedulerMultiWorkerSupport {
         final int cores;
         final PoolWorker[] eventLoops;
         long n;
@@ -70,7 +67,7 @@ public final class ComputationScheduler extends Scheduler implements SchedulerMu
             }
         }
 
-        @Override // io.reactivex.internal.schedulers.SchedulerMultiWorkerSupport
+        @Override
         public void createWorkers(int i, SchedulerMultiWorkerSupport.WorkerCallback workerCallback) {
             int i2 = this.cores;
             if (i2 == 0) {
@@ -101,28 +98,28 @@ public final class ComputationScheduler extends Scheduler implements SchedulerMu
         start();
     }
 
-    @Override // io.reactivex.Scheduler
+    @Override
     public Scheduler.Worker createWorker() {
         return new EventLoopWorker(this.pool.get().getEventLoop());
     }
 
-    @Override // io.reactivex.internal.schedulers.SchedulerMultiWorkerSupport
+    @Override
     public void createWorkers(int i, SchedulerMultiWorkerSupport.WorkerCallback workerCallback) {
         ObjectHelper.verifyPositive(i, "number > 0 required");
         this.pool.get().createWorkers(i, workerCallback);
     }
 
-    @Override // io.reactivex.Scheduler
+    @Override
     public Disposable scheduleDirect(Runnable runnable, long j, TimeUnit timeUnit) {
         return this.pool.get().getEventLoop().scheduleDirect(runnable, j, timeUnit);
     }
 
-    @Override // io.reactivex.Scheduler
+    @Override
     public Disposable schedulePeriodicallyDirect(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
         return this.pool.get().getEventLoop().schedulePeriodicallyDirect(runnable, j, j2, timeUnit);
     }
 
-    @Override // io.reactivex.Scheduler
+    @Override
     public void start() {
         FixedSchedulerPool fixedSchedulerPool = new FixedSchedulerPool(MAX_THREADS, this.threadFactory);
         if (MutatorMutex$$ExternalSyntheticBackportWithForwarding0.m(this.pool, NONE, fixedSchedulerPool)) {
@@ -131,7 +128,7 @@ public final class ComputationScheduler extends Scheduler implements SchedulerMu
         fixedSchedulerPool.shutdown();
     }
 
-    @Override // io.reactivex.Scheduler
+    @Override
     public void shutdown() {
         FixedSchedulerPool fixedSchedulerPool;
         FixedSchedulerPool fixedSchedulerPool2;
@@ -145,9 +142,7 @@ public final class ComputationScheduler extends Scheduler implements SchedulerMu
         fixedSchedulerPool.shutdown();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class EventLoopWorker extends Scheduler.Worker {
+    static final class EventLoopWorker extends Scheduler.Worker {
         private final ListCompositeDisposable both;
         volatile boolean disposed;
         private final PoolWorker poolWorker;
@@ -166,7 +161,7 @@ public final class ComputationScheduler extends Scheduler implements SchedulerMu
             listCompositeDisposable2.add(compositeDisposable);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             if (this.disposed) {
                 return;
@@ -175,12 +170,12 @@ public final class ComputationScheduler extends Scheduler implements SchedulerMu
             this.both.dispose();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.disposed;
         }
 
-        @Override // io.reactivex.Scheduler.Worker
+        @Override
         public Disposable schedule(Runnable runnable) {
             if (this.disposed) {
                 return EmptyDisposable.INSTANCE;
@@ -188,7 +183,7 @@ public final class ComputationScheduler extends Scheduler implements SchedulerMu
             return this.poolWorker.scheduleActual(runnable, 0L, TimeUnit.MILLISECONDS, this.serial);
         }
 
-        @Override // io.reactivex.Scheduler.Worker
+        @Override
         public Disposable schedule(Runnable runnable, long j, TimeUnit timeUnit) {
             if (this.disposed) {
                 return EmptyDisposable.INSTANCE;
@@ -197,9 +192,7 @@ public final class ComputationScheduler extends Scheduler implements SchedulerMu
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class PoolWorker extends NewThreadWorker {
+    static final class PoolWorker extends NewThreadWorker {
         PoolWorker(ThreadFactory threadFactory) {
             super(threadFactory);
         }

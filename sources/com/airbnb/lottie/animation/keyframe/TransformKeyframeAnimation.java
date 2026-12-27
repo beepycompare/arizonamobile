@@ -11,7 +11,6 @@ import com.airbnb.lottie.value.Keyframe;
 import com.airbnb.lottie.value.LottieValueCallback;
 import com.airbnb.lottie.value.ScaleXY;
 import java.util.Collections;
-/* loaded from: classes3.dex */
 public class TransformKeyframeAnimation {
     private BaseKeyframeAnimation<PointF, PointF> anchorPoint;
     private final boolean autoOrient;
@@ -130,8 +129,8 @@ public class TransformKeyframeAnimation {
         FloatKeyframeAnimation floatKeyframeAnimation3 = this.rotationX;
         if (floatKeyframeAnimation3 != null) {
             floatKeyframeAnimation3.addUpdateListener(animationListener);
-            this.rotationX.addUpdateListener(new BaseKeyframeAnimation.AnimationListener() { // from class: com.airbnb.lottie.animation.keyframe.TransformKeyframeAnimation$$ExternalSyntheticLambda0
-                @Override // com.airbnb.lottie.animation.keyframe.BaseKeyframeAnimation.AnimationListener
+            this.rotationX.addUpdateListener(new BaseKeyframeAnimation.AnimationListener() {
+                @Override
                 public final void onValueChanged() {
                     TransformKeyframeAnimation.this.m9359xd9082fe7();
                 }
@@ -140,8 +139,8 @@ public class TransformKeyframeAnimation {
         FloatKeyframeAnimation floatKeyframeAnimation4 = this.rotationY;
         if (floatKeyframeAnimation4 != null) {
             floatKeyframeAnimation4.addUpdateListener(animationListener);
-            this.rotationY.addUpdateListener(new BaseKeyframeAnimation.AnimationListener() { // from class: com.airbnb.lottie.animation.keyframe.TransformKeyframeAnimation$$ExternalSyntheticLambda1
-                @Override // com.airbnb.lottie.animation.keyframe.BaseKeyframeAnimation.AnimationListener
+            this.rotationY.addUpdateListener(new BaseKeyframeAnimation.AnimationListener() {
+                @Override
                 public final void onValueChanged() {
                     TransformKeyframeAnimation.this.m9360x26c7a7e8();
                 }
@@ -150,8 +149,8 @@ public class TransformKeyframeAnimation {
         FloatKeyframeAnimation floatKeyframeAnimation5 = this.rotationZ;
         if (floatKeyframeAnimation5 != null) {
             floatKeyframeAnimation5.addUpdateListener(animationListener);
-            this.rotationZ.addUpdateListener(new BaseKeyframeAnimation.AnimationListener() { // from class: com.airbnb.lottie.animation.keyframe.TransformKeyframeAnimation$$ExternalSyntheticLambda2
-                @Override // com.airbnb.lottie.animation.keyframe.BaseKeyframeAnimation.AnimationListener
+            this.rotationZ.addUpdateListener(new BaseKeyframeAnimation.AnimationListener() {
+                @Override
                 public final void onValueChanged() {
                     TransformKeyframeAnimation.this.m9361x74871fe9();
                 }
@@ -159,21 +158,15 @@ public class TransformKeyframeAnimation {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$addListener$0$com-airbnb-lottie-animation-keyframe-TransformKeyframeAnimation  reason: not valid java name */
-    public /* synthetic */ void m9359xd9082fe7() {
+    void m9359xd9082fe7() {
         this.rotation3DCacheDirty = true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$addListener$1$com-airbnb-lottie-animation-keyframe-TransformKeyframeAnimation  reason: not valid java name */
-    public /* synthetic */ void m9360x26c7a7e8() {
+    void m9360x26c7a7e8() {
         this.rotation3DCacheDirty = true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$addListener$2$com-airbnb-lottie-animation-keyframe-TransformKeyframeAnimation  reason: not valid java name */
-    public /* synthetic */ void m9361x74871fe9() {
+    void m9361x74871fe9() {
         this.rotation3DCacheDirty = true;
     }
 

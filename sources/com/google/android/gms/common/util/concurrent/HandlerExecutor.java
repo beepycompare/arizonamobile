@@ -4,8 +4,6 @@ import android.os.Handler;
 import android.os.Looper;
 import com.google.android.gms.internal.common.zzg;
 import java.util.concurrent.Executor;
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
 public class HandlerExecutor implements Executor {
     private final Handler zza;
 
@@ -13,7 +11,7 @@ public class HandlerExecutor implements Executor {
         this.zza = new zzg(looper);
     }
 
-    @Override // java.util.concurrent.Executor
+    @Override
     public final void execute(Runnable runnable) {
         this.zza.post(runnable);
     }

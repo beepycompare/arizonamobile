@@ -9,7 +9,6 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-/* loaded from: classes3.dex */
 public class PixelUtils {
     private static DisplayMetrics metrics;
     public static final Map<String, Integer> dimensionConstantLookup = initDimensionConstantLookup();
@@ -68,9 +67,7 @@ public class PixelUtils {
         throw new NumberFormatException();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static class InternalDimension {
+    private static class InternalDimension {
         int unit;
         float value;
 

@@ -19,7 +19,6 @@ import java.util.concurrent.atomic.AtomicReferenceArray;
 import org.reactivestreams.Publisher;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableWithLatestFromMany<T, R> extends AbstractFlowableWithUpstream<T, R> {
     final Function<? super Object[], R> combiner;
     final Publisher<?>[] otherArray;
@@ -39,7 +38,7 @@ public final class FlowableWithLatestFromMany<T, R> extends AbstractFlowableWith
         this.combiner = function;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super R> subscriber) {
         int length;
         Publisher<?>[] publisherArr = this.otherArray;
@@ -73,7 +72,6 @@ public final class FlowableWithLatestFromMany<T, R> extends AbstractFlowableWith
         this.source.subscribe((FlowableSubscriber) withLatestFromSubscriber);
     }
 
-    /* loaded from: classes5.dex */
     static final class WithLatestFromSubscriber<T, R> extends AtomicInteger implements ConditionalSubscriber<T>, Subscription {
         private static final long serialVersionUID = 1577321883966341961L;
         final Function<? super Object[], R> combiner;
@@ -107,12 +105,12 @@ public final class FlowableWithLatestFromMany<T, R> extends AbstractFlowableWith
             }
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             SubscriptionHelper.deferredSetOnce(this.upstream, this.requested, subscription);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             if (tryOnNext(t) || this.done) {
                 return;
@@ -120,7 +118,7 @@ public final class FlowableWithLatestFromMany<T, R> extends AbstractFlowableWith
             this.upstream.get().request(1L);
         }
 
-        @Override // io.reactivex.internal.fuseable.ConditionalSubscriber
+        @Override
         public boolean tryOnNext(T t) {
             if (this.done) {
                 return false;
@@ -149,7 +147,7 @@ public final class FlowableWithLatestFromMany<T, R> extends AbstractFlowableWith
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             if (this.done) {
                 RxJavaPlugins.onError(th);
@@ -160,7 +158,7 @@ public final class FlowableWithLatestFromMany<T, R> extends AbstractFlowableWith
             HalfSerializer.onError(this.downstream, th, this, this.error);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;
@@ -170,12 +168,12 @@ public final class FlowableWithLatestFromMany<T, R> extends AbstractFlowableWith
             HalfSerializer.onComplete(this.downstream, this, this.error);
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             SubscriptionHelper.deferredRequest(this.upstream, this.requested, j);
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             SubscriptionHelper.cancel(this.upstream);
             for (WithLatestInnerSubscriber withLatestInnerSubscriber : this.subscribers) {
@@ -214,9 +212,7 @@ public final class FlowableWithLatestFromMany<T, R> extends AbstractFlowableWith
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class WithLatestInnerSubscriber extends AtomicReference<Subscription> implements FlowableSubscriber<Object> {
+    static final class WithLatestInnerSubscriber extends AtomicReference<Subscription> implements FlowableSubscriber<Object> {
         private static final long serialVersionUID = 3256684027868224024L;
         boolean hasValue;
         final int index;
@@ -227,12 +223,12 @@ public final class FlowableWithLatestFromMany<T, R> extends AbstractFlowableWith
             this.index = i;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             SubscriptionHelper.setOnce(this, subscription, Long.MAX_VALUE);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(Object obj) {
             if (!this.hasValue) {
                 this.hasValue = true;
@@ -240,12 +236,12 @@ public final class FlowableWithLatestFromMany<T, R> extends AbstractFlowableWith
             this.parent.innerNext(this.index, obj);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             this.parent.innerError(this.index, th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             this.parent.innerComplete(this.index, this.hasValue);
         }
@@ -255,12 +251,11 @@ public final class FlowableWithLatestFromMany<T, R> extends AbstractFlowableWith
         }
     }
 
-    /* loaded from: classes5.dex */
     final class SingletonArrayFunc implements Function<T, R> {
         SingletonArrayFunc() {
         }
 
-        @Override // io.reactivex.functions.Function
+        @Override
         public R apply(T t) throws Exception {
             return (R) ObjectHelper.requireNonNull(FlowableWithLatestFromMany.this.combiner.apply(new Object[]{t}), "The combiner returned a null value");
         }

@@ -15,7 +15,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
-/* loaded from: classes2.dex */
 public class State {
     static final int CONSTRAINT_RATIO = 2;
     static final int CONSTRAINT_SPREAD = 0;
@@ -33,7 +32,6 @@ public class State {
     protected HashMap<Object, HelperReference> mHelperReferences = new HashMap<>();
     HashMap<String, ArrayList<String>> mTags = new HashMap<>();
 
-    /* loaded from: classes2.dex */
     public enum Constraint {
         LEFT_TO_LEFT,
         LEFT_TO_RIGHT,
@@ -57,7 +55,6 @@ public class State {
         CIRCULAR_CONSTRAINT
     }
 
-    /* loaded from: classes2.dex */
     public enum Direction {
         LEFT,
         RIGHT,
@@ -67,7 +64,6 @@ public class State {
         BOTTOM
     }
 
-    /* loaded from: classes2.dex */
     public enum Helper {
         HORIZONTAL_CHAIN,
         VERTICAL_CHAIN,
@@ -83,12 +79,11 @@ public class State {
         FLOW
     }
 
-    /* loaded from: classes2.dex */
     public enum Chain {
         SPREAD,
         SPREAD_INSIDE,
         PACKED;
-        
+
         public static Map<String, Chain> chainMap = new HashMap();
         public static Map<String, Integer> valueMap = new HashMap();
 
@@ -118,12 +113,11 @@ public class State {
         }
     }
 
-    /* loaded from: classes2.dex */
     public enum Wrap {
         NONE,
         CHAIN,
         ALIGNED;
-        
+
         public static Map<String, Wrap> wrapMap = new HashMap();
         public static Map<String, Integer> valueMap = new HashMap();
 
@@ -165,8 +159,7 @@ public class State {
         this.mReferences.put(num, constraintReference);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public CorePixelDp getDpToPixel() {
+    CorePixelDp getDpToPixel() {
         return this.mDpToPixel;
     }
 
@@ -244,8 +237,7 @@ public class State {
         return this;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Reference reference(Object obj) {
+    Reference reference(Object obj) {
         return this.mReferences.get(obj);
     }
 

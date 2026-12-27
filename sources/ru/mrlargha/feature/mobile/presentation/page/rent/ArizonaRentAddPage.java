@@ -53,9 +53,7 @@ import ru.mrlargha.feature.mobile.presentation.page.rent.adapters.ArizonaRentRea
 import ru.mrlargha.feature.mobile.presentation.page.rent.models.ArizonaRentCreateAdModel;
 import ru.mrlargha.feature.mobile.presentation.page.rent.models.ArizonaRentLimitModel;
 import ru.mrlargha.feature.mobile.presentation.page.rent.models.ArizonaRentRealEstateModel;
-/* compiled from: ArizonaRentAddPage.kt */
 @Metadata(d1 = {"\u0000|\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\b\f\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\u0018\u0000 72\u00020\u0001:\u00017B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0018\u0010\u001a\u001a\u00020\u001b2\u0006\u0010\u001c\u001a\u00020\u001d2\u0006\u0010\u001e\u001a\u00020\u001fH\u0016J\u0010\u0010 \u001a\u00020\u001b2\u0006\u0010!\u001a\u00020\"H\u0002J\u0016\u0010#\u001a\u00020\u001b2\f\u0010\u001e\u001a\b\u0012\u0004\u0012\u00020\u00180$H\u0002J\b\u0010%\u001a\u00020\u001bH\u0016J\b\u0010&\u001a\u00020\u001bH\u0016J\b\u0010'\u001a\u00020\u001bH\u0002J\b\u0010(\u001a\u00020\u001bH\u0002J\b\u0010)\u001a\u00020\u001bH\u0002J\b\u0010*\u001a\u00020\u001bH\u0002J\b\u0010+\u001a\u00020\u001bH\u0002J\b\u0010,\u001a\u00020\u001bH\u0002J\b\u0010-\u001a\u00020\u000bH\u0002J\u0018\u0010.\u001a\u00020\u001b2\u0006\u0010/\u001a\u00020\u000b2\u0006\u00100\u001a\u000201H\u0002J\b\u00102\u001a\u00020\u0016H\u0002J\b\u00103\u001a\u00020\u001bH\u0002J\b\u00104\u001a\u000205H\u0002J\b\u00106\u001a\u00020\u001bH\u0002R\u0014\u0010\u0004\u001a\u00020\u0005X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u000e¢\u0006\u0002\n\u0000R\u001a\u0010\f\u001a\u000e\u0012\u0004\u0012\u00020\u000e\u0012\u0004\u0012\u00020\u000e0\rX\u0082\u000e¢\u0006\u0002\n\u0000R\u001a\u0010\u000f\u001a\u000e\u0012\u0004\u0012\u00020\u000e\u0012\u0004\u0012\u00020\u000e0\rX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0011X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0012\u001a\b\u0012\u0004\u0012\u00020\u00140\u0013X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u0015\u001a\u0004\u0018\u00010\u0016X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0017\u001a\u00020\u0018X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0019\u001a\u00020\u000bX\u0082\u000e¢\u0006\u0002\n\u0000¨\u00068"}, d2 = {"Lru/mrlargha/feature/mobile/presentation/page/rent/ArizonaRentAddPage;", "Lru/mrlargha/feature/mobile/presentation/MobilePage;", "<init>", "()V", "view", "Landroid/view/View;", "getView", "()Landroid/view/View;", "binding", "Lru/mrlargha/feature/mobile/databinding/MpArizonaRentAddPageBinding;", "isFully", "", "inputFormat", "Lkotlin/Pair;", "", "inputFormatCost", "scope", "Lkotlinx/coroutines/CoroutineScope;", "adState", "Lkotlinx/coroutines/flow/MutableStateFlow;", "Lru/mrlargha/feature/mobile/presentation/page/rent/models/ArizonaRentCreateAdModel;", "adJob", "Lkotlinx/coroutines/Job;", "currentRealEstate", "Lru/mrlargha/feature/mobile/presentation/page/rent/models/ArizonaRentRealEstateModel;", "isFirstOpen", "sendEvent", "", "subId", "Lru/mrlargha/feature/mobile/presentation/MobilePhoneGetSubIds;", "data", "", "setLimits", CommonUrlParts.MODEL, "Lru/mrlargha/feature/mobile/presentation/page/rent/models/ArizonaRentLimitModel;", "setAvailableRealEstateList", "", "hidePage", "renderPage", "initialize", "setDefaultPage", "setupListeners", "setDefaultButtons", "checkIsFully", "checkIsRoom", "checkToFrom", "isError", "showError", "customCardView", "Lru/mrlargha/commonui/utils/ui/CustomCardView;", "checkSelectedRealEstate", "setupControllers", "updateLimitData", "Lru/mrlargha/commonui/utils/ui/EditTextValidationBuilder;", "checkEditTexts", "Companion", "mobile"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class ArizonaRentAddPage extends MobilePage {
     private Job adJob;
     private final MutableStateFlow<ArizonaRentCreateAdModel> adState;
@@ -74,11 +72,9 @@ public final class ArizonaRentAddPage extends MobilePage {
     private static Pair<Integer, Integer> DATA_INPUT_LIMIT_COST_FULLY = TuplesKt.to(200000, 50000000);
     private static Pair<Integer, Integer> DATA_INPUT_LIMIT_COST_ROOM = TuplesKt.to(10000, 1000000);
 
-    /* compiled from: ArizonaRentAddPage.kt */
     @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
 
         static {
             int[] iArr = new int[MobilePhoneGetSubIds.values().length];
@@ -116,12 +112,12 @@ public final class ArizonaRentAddPage extends MobilePage {
         btnAdd.setVisibility(8);
     }
 
-    @Override // ru.mrlargha.feature.mobile.presentation.MobilePage
+    @Override
     public View getView() {
         return this.view;
     }
 
-    @Override // ru.mrlargha.feature.mobile.presentation.MobilePage
+    @Override
     public void sendEvent(MobilePhoneGetSubIds subId, String data) {
         Intrinsics.checkNotNullParameter(subId, "subId");
         Intrinsics.checkNotNullParameter(data, "data");
@@ -142,8 +138,8 @@ public final class ArizonaRentAddPage extends MobilePage {
         MAX_CHAR_COUNT = arizonaRentLimitModel.getDescMax();
         DATA_INPUT_LIMIT_FULLY = TuplesKt.to(Integer.valueOf(arizonaRentLimitModel.getFullValueMin()), Integer.valueOf(arizonaRentLimitModel.getFullValueMax()));
         DATA_INPUT_LIMIT_ROOM = TuplesKt.to(Integer.valueOf(arizonaRentLimitModel.getRoomValueMin()), Integer.valueOf(arizonaRentLimitModel.getRoomValueMax()));
-        DATA_INPUT_LIMIT_COST_FULLY = TuplesKt.to(Integer.valueOf(arizonaRentLimitModel.m12044getFullostMin()), Integer.valueOf(arizonaRentLimitModel.getFullCostMax()));
-        DATA_INPUT_LIMIT_COST_ROOM = TuplesKt.to(Integer.valueOf(arizonaRentLimitModel.m12045getRoomostMin()), Integer.valueOf(arizonaRentLimitModel.getRoomCostMax()));
+        DATA_INPUT_LIMIT_COST_FULLY = TuplesKt.to(Integer.valueOf(arizonaRentLimitModel.m12059getFullostMin()), Integer.valueOf(arizonaRentLimitModel.getFullCostMax()));
+        DATA_INPUT_LIMIT_COST_ROOM = TuplesKt.to(Integer.valueOf(arizonaRentLimitModel.m12060getRoomostMin()), Integer.valueOf(arizonaRentLimitModel.getRoomCostMax()));
     }
 
     private final void setAvailableRealEstateList(List<ArizonaRentRealEstateModel> list) {
@@ -158,14 +154,14 @@ public final class ArizonaRentAddPage extends MobilePage {
         mpArizonaRentAddPageBinding.spinnerRealEstate.setPopupBackgroundResource(R.drawable.mp_arizona_rent_spinner_bg);
     }
 
-    @Override // ru.mrlargha.feature.mobile.presentation.MobilePage
+    @Override
     public void hidePage() {
         LinearLayout root = this.binding.getRoot();
         Intrinsics.checkNotNullExpressionValue(root, "getRoot(...)");
         root.setVisibility(8);
     }
 
-    @Override // ru.mrlargha.feature.mobile.presentation.MobilePage, ru.mrlargha.feature.mobile.presentation.MobileController
+    @Override
     public void renderPage() {
         super.renderPage();
         LinearLayout root = this.binding.getRoot();
@@ -211,22 +207,22 @@ public final class ArizonaRentAddPage extends MobilePage {
         EasyAnimation easyAnimation = EasyAnimation.INSTANCE;
         ImageView btnBack = mpArizonaRentAddPageBinding.topBar.btnBack;
         Intrinsics.checkNotNullExpressionValue(btnBack, "btnBack");
-        EasyAnimation.animateClick$default(easyAnimation, btnBack, 0L, null, new Function0() { // from class: ru.mrlargha.feature.mobile.presentation.page.rent.ArizonaRentAddPage$$ExternalSyntheticLambda3
-            @Override // kotlin.jvm.functions.Function0
+        EasyAnimation.animateClick$default(easyAnimation, btnBack, 0L, null, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit unit;
                 unit = ArizonaRentAddPage.setupListeners$lambda$0$0(ArizonaRentAddPage.this);
                 return unit;
             }
         }, 3, null);
-        mpArizonaRentAddPageBinding.btnFully.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.mobile.presentation.page.rent.ArizonaRentAddPage$$ExternalSyntheticLambda4
-            @Override // android.view.View.OnClickListener
+        mpArizonaRentAddPageBinding.btnFully.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 ArizonaRentAddPage.setupListeners$lambda$0$1(ArizonaRentAddPage.this, view);
             }
         });
-        mpArizonaRentAddPageBinding.btnRoom.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.mobile.presentation.page.rent.ArizonaRentAddPage$$ExternalSyntheticLambda5
-            @Override // android.view.View.OnClickListener
+        mpArizonaRentAddPageBinding.btnRoom.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 ArizonaRentAddPage.setupListeners$lambda$0$2(ArizonaRentAddPage.this, view);
             }
@@ -237,8 +233,8 @@ public final class ArizonaRentAddPage extends MobilePage {
         Intrinsics.checkNotNullExpressionValue(descContainer, "descContainer");
         TextView tvDescError = mpArizonaRentAddPageBinding.tvDescError;
         Intrinsics.checkNotNullExpressionValue(tvDescError, "tvDescError");
-        ArizonaRentResponseKt.onChangeListeners$default(etDesc, false, 0, 0, descContainer, tvDescError, new Function1() { // from class: ru.mrlargha.feature.mobile.presentation.page.rent.ArizonaRentAddPage$$ExternalSyntheticLambda6
-            @Override // kotlin.jvm.functions.Function1
+        ArizonaRentResponseKt.onChangeListeners$default(etDesc, false, 0, 0, descContainer, tvDescError, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 Unit unit;
                 unit = ArizonaRentAddPage.setupListeners$lambda$0$3(MpArizonaRentAddPageBinding.this, this, (Editable) obj);
@@ -253,8 +249,8 @@ public final class ArizonaRentAddPage extends MobilePage {
         Intrinsics.checkNotNullExpressionValue(costContainer, "costContainer");
         TextView tvCostError = mpArizonaRentAddPageBinding.tvCostError;
         Intrinsics.checkNotNullExpressionValue(tvCostError, "tvCostError");
-        ArizonaRentResponseKt.onChangeListeners$default(etCost, false, intValue2, intValue, costContainer, tvCostError, new Function1() { // from class: ru.mrlargha.feature.mobile.presentation.page.rent.ArizonaRentAddPage$$ExternalSyntheticLambda7
-            @Override // kotlin.jvm.functions.Function1
+        ArizonaRentResponseKt.onChangeListeners$default(etCost, false, intValue2, intValue, costContainer, tvCostError, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 Unit unit;
                 unit = ArizonaRentAddPage.setupListeners$lambda$0$4(ArizonaRentAddPage.this, (Editable) obj);
@@ -269,8 +265,8 @@ public final class ArizonaRentAddPage extends MobilePage {
         Intrinsics.checkNotNullExpressionValue(fromContainer, "fromContainer");
         TextView tvDataError = mpArizonaRentAddPageBinding.tvDataError;
         Intrinsics.checkNotNullExpressionValue(tvDataError, "tvDataError");
-        ArizonaRentResponseKt.onChangeListeners$default(etFrom, false, intValue4, intValue3, fromContainer, tvDataError, new Function1() { // from class: ru.mrlargha.feature.mobile.presentation.page.rent.ArizonaRentAddPage$$ExternalSyntheticLambda8
-            @Override // kotlin.jvm.functions.Function1
+        ArizonaRentResponseKt.onChangeListeners$default(etFrom, false, intValue4, intValue3, fromContainer, tvDataError, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 Unit unit;
                 unit = ArizonaRentAddPage.setupListeners$lambda$0$5(ArizonaRentAddPage.this, (Editable) obj);
@@ -285,21 +281,21 @@ public final class ArizonaRentAddPage extends MobilePage {
         Intrinsics.checkNotNullExpressionValue(toContainer, "toContainer");
         TextView tvDataError2 = mpArizonaRentAddPageBinding.tvDataError;
         Intrinsics.checkNotNullExpressionValue(tvDataError2, "tvDataError");
-        ArizonaRentResponseKt.onChangeListeners$default(etTo, false, intValue6, intValue5, toContainer, tvDataError2, new Function1() { // from class: ru.mrlargha.feature.mobile.presentation.page.rent.ArizonaRentAddPage$$ExternalSyntheticLambda9
-            @Override // kotlin.jvm.functions.Function1
+        ArizonaRentResponseKt.onChangeListeners$default(etTo, false, intValue6, intValue5, toContainer, tvDataError2, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 Unit unit;
                 unit = ArizonaRentAddPage.setupListeners$lambda$0$6(ArizonaRentAddPage.this, (Editable) obj);
                 return unit;
             }
         }, 1, null);
-        mpArizonaRentAddPageBinding.spinnerRealEstate.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() { // from class: ru.mrlargha.feature.mobile.presentation.page.rent.ArizonaRentAddPage$setupListeners$1$8
-            @Override // android.widget.AdapterView.OnItemSelectedListener
+        mpArizonaRentAddPageBinding.spinnerRealEstate.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
             public void onNothingSelected(AdapterView<?> parent) {
                 Intrinsics.checkNotNullParameter(parent, "parent");
             }
 
-            @Override // android.widget.AdapterView.OnItemSelectedListener
+            @Override
             public void onItemSelected(AdapterView<?> parent, View view, int i, long j) {
                 CoroutineScope coroutineScope;
                 Intrinsics.checkNotNullParameter(parent, "parent");
@@ -307,33 +303,29 @@ public final class ArizonaRentAddPage extends MobilePage {
                 BuildersKt__Builders_commonKt.launch$default(coroutineScope, null, null, new ArizonaRentAddPage$setupListeners$1$8$onItemSelected$1(mpArizonaRentAddPageBinding, ArizonaRentAddPage.this, null), 3, null);
             }
         });
-        mpArizonaRentAddPageBinding.btnCreateAd.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.mobile.presentation.page.rent.ArizonaRentAddPage$$ExternalSyntheticLambda10
-            @Override // android.view.View.OnClickListener
+        mpArizonaRentAddPageBinding.btnCreateAd.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 ArizonaRentAddPage.setupListeners$lambda$0$7(ArizonaRentAddPage.this, view);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit setupListeners$lambda$0$0(ArizonaRentAddPage arizonaRentAddPage) {
         arizonaRentAddPage.navigateTo(MobilePhonePage.ARIZONA_RENT.getId());
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupListeners$lambda$0$1(ArizonaRentAddPage arizonaRentAddPage, View view) {
         arizonaRentAddPage.isFirstOpen = false;
         arizonaRentAddPage.checkIsFully();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupListeners$lambda$0$2(ArizonaRentAddPage arizonaRentAddPage, View view) {
         arizonaRentAddPage.isFirstOpen = false;
         arizonaRentAddPage.checkIsRoom();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit setupListeners$lambda$0$3(final MpArizonaRentAddPageBinding mpArizonaRentAddPageBinding, final ArizonaRentAddPage arizonaRentAddPage, Editable editable) {
         String valueOf = String.valueOf(editable);
         int length = valueOf.length();
@@ -355,8 +347,8 @@ public final class ArizonaRentAddPage extends MobilePage {
         }
         CustomEditText etDesc = mpArizonaRentAddPageBinding.etDesc;
         Intrinsics.checkNotNullExpressionValue(etDesc, "etDesc");
-        ArizonaRentResponseKt.checkAvailableData$default(etDesc, null, null, false, new Function1() { // from class: ru.mrlargha.feature.mobile.presentation.page.rent.ArizonaRentAddPage$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        ArizonaRentResponseKt.checkAvailableData$default(etDesc, null, null, false, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 Unit unit;
                 unit = ArizonaRentAddPage.setupListeners$lambda$0$3$0(ArizonaRentAddPage.this, mpArizonaRentAddPageBinding, (EditTextCheckResult) obj);
@@ -366,40 +358,34 @@ public final class ArizonaRentAddPage extends MobilePage {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit setupListeners$lambda$0$3$0(ArizonaRentAddPage arizonaRentAddPage, MpArizonaRentAddPageBinding mpArizonaRentAddPageBinding, EditTextCheckResult result) {
         Intrinsics.checkNotNullParameter(result, "result");
         BuildersKt__Builders_commonKt.launch$default(arizonaRentAddPage.scope, null, null, new ArizonaRentAddPage$setupListeners$1$4$1$1(result, arizonaRentAddPage, mpArizonaRentAddPageBinding, null), 3, null);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit setupListeners$lambda$0$4(ArizonaRentAddPage arizonaRentAddPage, Editable editable) {
         BuildersKt__Builders_commonKt.launch$default(arizonaRentAddPage.scope, null, null, new ArizonaRentAddPage$setupListeners$1$5$1(arizonaRentAddPage, editable, null), 3, null);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit setupListeners$lambda$0$5(ArizonaRentAddPage arizonaRentAddPage, Editable editable) {
         BuildersKt__Builders_commonKt.launch$default(arizonaRentAddPage.scope, null, null, new ArizonaRentAddPage$setupListeners$1$6$1(arizonaRentAddPage, editable, null), 3, null);
         arizonaRentAddPage.checkToFrom();
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit setupListeners$lambda$0$6(ArizonaRentAddPage arizonaRentAddPage, Editable editable) {
         BuildersKt__Builders_commonKt.launch$default(arizonaRentAddPage.scope, null, null, new ArizonaRentAddPage$setupListeners$1$7$1(arizonaRentAddPage, editable, null), 3, null);
         arizonaRentAddPage.checkToFrom();
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupListeners$lambda$0$7(ArizonaRentAddPage arizonaRentAddPage, View view) {
         Log.e("TAG", "setupListeners: " + arizonaRentAddPage.adState.getValue().getCost());
         MobilePage.sendFrontendMessage$default(arizonaRentAddPage, MobilePHoneSendSubIds.RENT_ADD_AD.getSubIds(), 0, StringKt.toStringJson(arizonaRentAddPage.adState.getValue()), 2, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void setDefaultButtons() {
         MpArizonaRentAddPageBinding mpArizonaRentAddPageBinding = this.binding;
         mpArizonaRentAddPageBinding.btnRoom.setEnabled(true);
@@ -460,7 +446,6 @@ public final class ArizonaRentAddPage extends MobilePage {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void isError(boolean z, CustomCardView customCardView) {
         if (z) {
             customCardView.setBorder(SupportMenu.CATEGORY_MASK);
@@ -469,7 +454,6 @@ public final class ArizonaRentAddPage extends MobilePage {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final Job checkSelectedRealEstate() {
         Job launch$default;
         launch$default = BuildersKt__Builders_commonKt.launch$default(this.scope, null, null, new ArizonaRentAddPage$checkSelectedRealEstate$1$1(this, this.binding, null), 3, null);
@@ -487,7 +471,6 @@ public final class ArizonaRentAddPage extends MobilePage {
         this.adJob = launch$default;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final EditTextValidationBuilder updateLimitData() {
         MpArizonaRentAddPageBinding mpArizonaRentAddPageBinding = this.binding;
         Log.d("arizona_rent", "updateLimitData: " + this.inputFormat);
@@ -496,7 +479,6 @@ public final class ArizonaRentAddPage extends MobilePage {
         return mpArizonaRentAddPageBinding.etFrom.getEditTextValidationBuilder().setMaxInputCount(this.inputFormat.getSecond().intValue()).setMinInputCount(this.inputFormat.getFirst().intValue());
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void checkEditTexts() {
         MpArizonaRentAddPageBinding mpArizonaRentAddPageBinding = this.binding;
         CustomEditText etCost = mpArizonaRentAddPageBinding.etCost;
@@ -505,8 +487,8 @@ public final class ArizonaRentAddPage extends MobilePage {
         Intrinsics.checkNotNullExpressionValue(costContainer, "costContainer");
         TextView tvCostError = mpArizonaRentAddPageBinding.tvCostError;
         Intrinsics.checkNotNullExpressionValue(tvCostError, "tvCostError");
-        ArizonaRentResponseKt.checkValidate(etCost, costContainer, tvCostError, new Function1() { // from class: ru.mrlargha.feature.mobile.presentation.page.rent.ArizonaRentAddPage$$ExternalSyntheticLambda11
-            @Override // kotlin.jvm.functions.Function1
+        ArizonaRentResponseKt.checkValidate(etCost, costContainer, tvCostError, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 Unit checkEditTexts$lambda$0$0;
                 checkEditTexts$lambda$0$0 = ArizonaRentAddPage.checkEditTexts$lambda$0$0((Editable) obj);
@@ -519,8 +501,8 @@ public final class ArizonaRentAddPage extends MobilePage {
         Intrinsics.checkNotNullExpressionValue(toContainer, "toContainer");
         TextView tvDataError = mpArizonaRentAddPageBinding.tvDataError;
         Intrinsics.checkNotNullExpressionValue(tvDataError, "tvDataError");
-        ArizonaRentResponseKt.checkValidate(etTo, toContainer, tvDataError, new Function1() { // from class: ru.mrlargha.feature.mobile.presentation.page.rent.ArizonaRentAddPage$$ExternalSyntheticLambda1
-            @Override // kotlin.jvm.functions.Function1
+        ArizonaRentResponseKt.checkValidate(etTo, toContainer, tvDataError, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 Unit checkEditTexts$lambda$0$1;
                 checkEditTexts$lambda$0$1 = ArizonaRentAddPage.checkEditTexts$lambda$0$1((Editable) obj);
@@ -533,8 +515,8 @@ public final class ArizonaRentAddPage extends MobilePage {
         Intrinsics.checkNotNullExpressionValue(fromContainer, "fromContainer");
         TextView tvDataError2 = mpArizonaRentAddPageBinding.tvDataError;
         Intrinsics.checkNotNullExpressionValue(tvDataError2, "tvDataError");
-        ArizonaRentResponseKt.checkValidate(etFrom, fromContainer, tvDataError2, new Function1() { // from class: ru.mrlargha.feature.mobile.presentation.page.rent.ArizonaRentAddPage$$ExternalSyntheticLambda2
-            @Override // kotlin.jvm.functions.Function1
+        ArizonaRentResponseKt.checkValidate(etFrom, fromContainer, tvDataError2, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 Unit checkEditTexts$lambda$0$2;
                 checkEditTexts$lambda$0$2 = ArizonaRentAddPage.checkEditTexts$lambda$0$2((Editable) obj);
@@ -543,26 +525,21 @@ public final class ArizonaRentAddPage extends MobilePage {
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit checkEditTexts$lambda$0$0(Editable editable) {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit checkEditTexts$lambda$0$1(Editable editable) {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit checkEditTexts$lambda$0$2(Editable editable) {
         return Unit.INSTANCE;
     }
 
-    /* compiled from: ArizonaRentAddPage.kt */
     @Metadata(d1 = {"\u0000\u001c\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u000e\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u001a\u0010\u0004\u001a\u00020\u0005X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0006\u0010\u0007\"\u0004\b\b\u0010\tR&\u0010\n\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u00050\u000bX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\f\u0010\r\"\u0004\b\u000e\u0010\u000fR&\u0010\u0010\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u00050\u000bX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0011\u0010\r\"\u0004\b\u0012\u0010\u000fR&\u0010\u0013\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u00050\u000bX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0014\u0010\r\"\u0004\b\u0015\u0010\u000fR&\u0010\u0016\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u00050\u000bX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0017\u0010\r\"\u0004\b\u0018\u0010\u000f¨\u0006\u0019"}, d2 = {"Lru/mrlargha/feature/mobile/presentation/page/rent/ArizonaRentAddPage$Companion;", "", "<init>", "()V", "MAX_CHAR_COUNT", "", "getMAX_CHAR_COUNT", "()I", "setMAX_CHAR_COUNT", "(I)V", "DATA_INPUT_LIMIT_FULLY", "Lkotlin/Pair;", "getDATA_INPUT_LIMIT_FULLY", "()Lkotlin/Pair;", "setDATA_INPUT_LIMIT_FULLY", "(Lkotlin/Pair;)V", "DATA_INPUT_LIMIT_ROOM", "getDATA_INPUT_LIMIT_ROOM", "setDATA_INPUT_LIMIT_ROOM", "DATA_INPUT_LIMIT_COST_FULLY", "getDATA_INPUT_LIMIT_COST_FULLY", "setDATA_INPUT_LIMIT_COST_FULLY", "DATA_INPUT_LIMIT_COST_ROOM", "getDATA_INPUT_LIMIT_COST_ROOM", "setDATA_INPUT_LIMIT_COST_ROOM", "mobile"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

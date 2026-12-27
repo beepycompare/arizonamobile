@@ -3,53 +3,30 @@ package androidx.compose.material3;
 import androidx.compose.animation.core.Animatable;
 import androidx.compose.animation.core.AnimatableKt;
 import androidx.compose.animation.core.AnimationSpec;
-import androidx.compose.foundation.layout.BoxKt;
-import androidx.compose.foundation.layout.BoxScopeInstance;
-import androidx.compose.material3.internal.Strings;
-import androidx.compose.material3.internal.Strings_androidKt;
-import androidx.compose.runtime.Applier;
-import androidx.compose.runtime.ComposablesKt;
 import androidx.compose.runtime.Composer;
 import androidx.compose.runtime.ComposerKt;
-import androidx.compose.runtime.CompositionLocalMap;
 import androidx.compose.runtime.EffectsKt;
 import androidx.compose.runtime.RecomposeScopeImplKt;
 import androidx.compose.runtime.ScopeUpdateScope;
 import androidx.compose.runtime.State;
-import androidx.compose.runtime.Updater;
-import androidx.compose.runtime.internal.ComposableLambdaKt;
-import androidx.compose.ui.Alignment;
-import androidx.compose.ui.ComposedModifierKt;
 import androidx.compose.ui.Modifier;
-import androidx.compose.ui.layout.MeasurePolicy;
-import androidx.compose.ui.node.ComposeUiNode;
 import androidx.compose.ui.platform.AccessibilityManager;
 import androidx.compose.ui.platform.CompositionLocalsKt;
-import androidx.compose.ui.util.ListUtilsKt;
 import androidx.media3.exoplayer.RendererCapabilities;
 import com.arizona.launcher.UpdateServiceContract;
 import com.google.firebase.analytics.FirebaseAnalytics;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.List;
 import kotlin.Metadata;
 import kotlin.NoWhenBranchMatchedException;
 import kotlin.Unit;
-import kotlin.collections.CollectionsKt;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
-import kotlin.jvm.internal.Intrinsics;
-/* compiled from: SnackbarHost.kt */
 @Metadata(d1 = {"\u0000Z\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\t\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0007\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\u001a:\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\u0019\b\u0002\u0010\u0006\u001a\u0013\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020\u00010\u0007¢\u0006\u0002\b\tH\u0007¢\u0006\u0002\u0010\n\u001a\u001e\u0010\u000b\u001a\u00020\f*\u00020\r2\u0006\u0010\u000e\u001a\u00020\u000f2\b\u0010\u0010\u001a\u0004\u0018\u00010\u0011H\u0000\u001a:\u0010\u0012\u001a\u00020\u00012\b\u0010\u0013\u001a\u0004\u0018\u00010\b2\b\b\u0002\u0010\u0004\u001a\u00020\u00052\u0017\u0010\u0014\u001a\u0013\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020\u00010\u0007¢\u0006\u0002\b\tH\u0003¢\u0006\u0002\u0010\u0015\u001a9\u0010\u001a\u001a\b\u0012\u0004\u0012\u00020\u001c0\u001b2\f\u0010\u001d\u001a\b\u0012\u0004\u0012\u00020\u001c0\u001e2\u0006\u0010\u001f\u001a\u00020\u000f2\u000e\b\u0002\u0010 \u001a\b\u0012\u0004\u0012\u00020\u00010\u0017H\u0003¢\u0006\u0002\u0010!\u001a)\u0010\"\u001a\b\u0012\u0004\u0012\u00020\u001c0\u001b2\f\u0010\u001d\u001a\b\u0012\u0004\u0012\u00020\u001c0\u001e2\u0006\u0010\u001f\u001a\u00020\u000fH\u0003¢\u0006\u0002\u0010#*b\b\u0002\u0010\u0016\"-\u0012\u001e\u0012\u001c\u0012\u0004\u0012\u00020\u00010\u0017¢\u0006\u0002\b\t¢\u0006\f\b\u0018\u0012\b\b\u0019\u0012\u0004\b\b(\u0014\u0012\u0004\u0012\u00020\u00010\u0007¢\u0006\u0002\b\t2-\u0012\u001e\u0012\u001c\u0012\u0004\u0012\u00020\u00010\u0017¢\u0006\u0002\b\t¢\u0006\f\b\u0018\u0012\b\b\u0019\u0012\u0004\b\b(\u0014\u0012\u0004\u0012\u00020\u00010\u0007¢\u0006\u0002\b\t¨\u0006$"}, d2 = {"SnackbarHost", "", "hostState", "Landroidx/compose/material3/SnackbarHostState;", "modifier", "Landroidx/compose/ui/Modifier;", "snackbar", "Lkotlin/Function1;", "Landroidx/compose/material3/SnackbarData;", "Landroidx/compose/runtime/Composable;", "(Landroidx/compose/material3/SnackbarHostState;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V", "toMillis", "", "Landroidx/compose/material3/SnackbarDuration;", "hasAction", "", "accessibilityManager", "Landroidx/compose/ui/platform/AccessibilityManager;", "FadeInFadeOutWithScale", UpdateServiceContract.BundleKey.CURRENT, FirebaseAnalytics.Param.CONTENT, "(Landroidx/compose/material3/SnackbarData;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V", "FadeInFadeOutTransition", "Lkotlin/Function0;", "Lkotlin/ParameterName;", "name", "animatedOpacity", "Landroidx/compose/runtime/State;", "", "animation", "Landroidx/compose/animation/core/AnimationSpec;", "visible", "onAnimationFinish", "(Landroidx/compose/animation/core/AnimationSpec;ZLkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)Landroidx/compose/runtime/State;", "animatedScale", "(Landroidx/compose/animation/core/AnimationSpec;ZLandroidx/compose/runtime/Composer;I)Landroidx/compose/runtime/State;", "material3"}, k = 2, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class SnackbarHostKt {
 
-    /* compiled from: SnackbarHost.kt */
     @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes.dex */
-    public /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+    public class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
 
         static {
             int[] iArr = new int[SnackbarDuration.values().length];
@@ -69,14 +46,12 @@ public final class SnackbarHostKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit FadeInFadeOutWithScale$lambda$7(SnackbarData snackbarData, Modifier modifier, Function3 function3, int i, int i2, Composer composer, int i3) {
+    static final Unit FadeInFadeOutWithScale$lambda$7(SnackbarData snackbarData, Modifier modifier, Function3 function3, int i, int i2, Composer composer, int i3) {
         FadeInFadeOutWithScale(snackbarData, modifier, function3, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), i2);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit SnackbarHost$lambda$1(SnackbarHostState snackbarHostState, Modifier modifier, Function3 function3, int i, int i2, Composer composer, int i3) {
+    static final Unit SnackbarHost$lambda$1(SnackbarHostState snackbarHostState, Modifier modifier, Function3 function3, int i, int i2, Composer composer, int i3) {
         SnackbarHost(snackbarHostState, modifier, function3, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), i2);
         return Unit.INSTANCE;
     }
@@ -145,8 +120,8 @@ public final class SnackbarHostKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.material3.SnackbarHostKt$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return SnackbarHostKt.SnackbarHost$lambda$1(SnackbarHostState.this, modifier2, function32, i, i2, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -170,200 +145,26 @@ public final class SnackbarHostKt {
         return accessibilityManager == null ? j2 : accessibilityManager.calculateRecommendedTimeoutMillis(j2, true, true, z);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:26:0x004b  */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x004e  */
-    /* JADX WARN: Removed duplicated region for block: B:36:0x0066  */
-    /* JADX WARN: Removed duplicated region for block: B:37:0x0068  */
-    /* JADX WARN: Removed duplicated region for block: B:40:0x0071  */
-    /* JADX WARN: Removed duplicated region for block: B:80:0x0277  */
-    /* JADX WARN: Removed duplicated region for block: B:83:0x0281  */
-    /* JADX WARN: Removed duplicated region for block: B:88:? A[RETURN, SYNTHETIC] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private static final void FadeInFadeOutWithScale(final SnackbarData snackbarData, Modifier modifier, final Function3<? super SnackbarData, ? super Composer, ? super Integer, Unit> function3, Composer composer, final int i, final int i2) {
-        int i3;
-        Object obj;
-        Modifier.Companion companion;
-        ScopeUpdateScope endRestartGroup;
-        Composer startRestartGroup = composer.startRestartGroup(-977568115);
-        ComposerKt.sourceInformation(startRestartGroup, "C(FadeInFadeOutWithScale)N(current,modifier,content)327@12796L36,328@12849L48,380@15021L162:SnackbarHost.kt#uh7d8r");
-        if ((i2 & 1) != 0) {
-            i3 = i | 6;
-        } else if ((i & 6) == 0) {
-            i3 = (startRestartGroup.changed(snackbarData) ? 4 : 2) | i;
-        } else {
-            i3 = i;
-        }
-        int i4 = i2 & 2;
-        if (i4 != 0) {
-            i3 |= 48;
-        } else if ((i & 48) == 0) {
-            obj = modifier;
-            i3 |= startRestartGroup.changed(obj) ? 32 : 16;
-            if ((i2 & 4) == 0) {
-                i3 |= RendererCapabilities.DECODER_SUPPORT_MASK;
-            } else if ((i & RendererCapabilities.DECODER_SUPPORT_MASK) == 0) {
-                i3 |= startRestartGroup.changedInstance(function3) ? 256 : 128;
-            }
-            if (startRestartGroup.shouldExecute((i3 & 147) == 146, i3 & 1)) {
-                startRestartGroup.skipToGroupEnd();
-                companion = obj;
-            } else {
-                companion = i4 != 0 ? Modifier.Companion : obj;
-                if (ComposerKt.isTraceInProgress()) {
-                    ComposerKt.traceEventStart(-977568115, i3, -1, "androidx.compose.material3.FadeInFadeOutWithScale (SnackbarHost.kt:326)");
-                }
-                Strings.Companion companion2 = Strings.Companion;
-                String m3533getString2EP1pXo = Strings_androidKt.m3533getString2EP1pXo(Strings.m3454constructorimpl(R.string.m3c_snackbar_pane_title), startRestartGroup, 0);
-                ComposerKt.sourceInformationMarkerStart(startRestartGroup, 1154887069, "CC(remember):SnackbarHost.kt#9igjgp");
-                Object rememberedValue = startRestartGroup.rememberedValue();
-                if (rememberedValue == Composer.Companion.getEmpty()) {
-                    rememberedValue = new FadeInFadeOutState();
-                    startRestartGroup.updateRememberedValue(rememberedValue);
-                }
-                FadeInFadeOutState fadeInFadeOutState = (FadeInFadeOutState) rememberedValue;
-                ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-                if (!Intrinsics.areEqual(snackbarData, fadeInFadeOutState.getCurrent())) {
-                    startRestartGroup.startReplaceGroup(1154891761);
-                    ComposerKt.sourceInformation(startRestartGroup, "*337@13248L1752");
-                    fadeInFadeOutState.setCurrent(snackbarData);
-                    List items = fadeInFadeOutState.getItems();
-                    ArrayList arrayList = new ArrayList(items.size());
-                    int size = items.size();
-                    for (int i5 = 0; i5 < size; i5++) {
-                        arrayList.add((SnackbarData) ((FadeInFadeOutAnimationItem) items.get(i5)).getKey());
-                    }
-                    List mutableList = CollectionsKt.toMutableList((Collection) arrayList);
-                    if (!mutableList.contains(snackbarData)) {
-                        mutableList.add(snackbarData);
-                    }
-                    fadeInFadeOutState.getItems().clear();
-                    List fastFilterNotNull = ListUtilsKt.fastFilterNotNull(mutableList);
-                    List items2 = fadeInFadeOutState.getItems();
-                    int size2 = fastFilterNotNull.size();
-                    int i6 = 0;
-                    while (i6 < size2) {
-                        SnackbarData snackbarData2 = (SnackbarData) fastFilterNotNull.get(i6);
-                        items2.add(new FadeInFadeOutAnimationItem(snackbarData2, ComposableLambdaKt.rememberComposableLambda(-1952400805, true, new SnackbarHostKt$FadeInFadeOutWithScale$1$1(snackbarData2, snackbarData, fadeInFadeOutState, m3533getString2EP1pXo), startRestartGroup, 54)));
-                        i6++;
-                        m3533getString2EP1pXo = m3533getString2EP1pXo;
-                    }
-                    startRestartGroup.endReplaceGroup();
-                } else {
-                    startRestartGroup.startReplaceGroup(1443908949);
-                    startRestartGroup.endReplaceGroup();
-                }
-                ComposerKt.sourceInformationMarkerStart(startRestartGroup, 733328855, "CC(Box)P(2,1,3)71@3423L130:Box.kt#2w3rfo");
-                MeasurePolicy maybeCachedBoxMeasurePolicy = BoxKt.maybeCachedBoxMeasurePolicy(Alignment.Companion.getTopStart(), false);
-                ComposerKt.sourceInformationMarkerStart(startRestartGroup, -1323940314, "CC(Layout)P(!1,2)79@3206L23,82@3357L359:Layout.kt#80mrfh");
-                int currentCompositeKeyHash = ComposablesKt.getCurrentCompositeKeyHash(startRestartGroup, 0);
-                CompositionLocalMap currentCompositionLocalMap = startRestartGroup.getCurrentCompositionLocalMap();
-                Modifier materializeModifier = ComposedModifierKt.materializeModifier(startRestartGroup, companion);
-                Function0<ComposeUiNode> constructor = ComposeUiNode.Companion.getConstructor();
-                ComposerKt.sourceInformationMarkerStart(startRestartGroup, -692256719, "CC(ReusableComposeNode)P(1,2)355@14017L9:Composables.kt#9igjgp");
-                if (!(startRestartGroup.getApplier() instanceof Applier)) {
-                    ComposablesKt.invalidApplier();
-                }
-                startRestartGroup.startReusableNode();
-                if (startRestartGroup.getInserting()) {
-                    startRestartGroup.createNode(constructor);
-                } else {
-                    startRestartGroup.useNode();
-                }
-                Composer m4467constructorimpl = Updater.m4467constructorimpl(startRestartGroup);
-                Updater.m4475setimpl(m4467constructorimpl, maybeCachedBoxMeasurePolicy, ComposeUiNode.Companion.getSetMeasurePolicy());
-                Updater.m4475setimpl(m4467constructorimpl, currentCompositionLocalMap, ComposeUiNode.Companion.getSetResolvedCompositionLocals());
-                Function2<ComposeUiNode, Integer, Unit> setCompositeKeyHash = ComposeUiNode.Companion.getSetCompositeKeyHash();
-                if (m4467constructorimpl.getInserting() || !Intrinsics.areEqual(m4467constructorimpl.rememberedValue(), Integer.valueOf(currentCompositeKeyHash))) {
-                    m4467constructorimpl.updateRememberedValue(Integer.valueOf(currentCompositeKeyHash));
-                    m4467constructorimpl.apply(Integer.valueOf(currentCompositeKeyHash), setCompositeKeyHash);
-                }
-                Updater.m4475setimpl(m4467constructorimpl, materializeModifier, ComposeUiNode.Companion.getSetModifier());
-                ComposerKt.sourceInformationMarkerStart(startRestartGroup, -2146730711, "C72@3468L9:Box.kt#2w3rfo");
-                BoxScopeInstance boxScopeInstance = BoxScopeInstance.INSTANCE;
-                ComposerKt.sourceInformationMarkerStart(startRestartGroup, 1595840844, "C381@15059L21:SnackbarHost.kt#uh7d8r");
-                fadeInFadeOutState.setScope(ComposablesKt.getCurrentRecomposeScope(startRestartGroup, 0));
-                startRestartGroup.startReplaceGroup(-1888182177);
-                ComposerKt.sourceInformation(startRestartGroup, "");
-                List items3 = fadeInFadeOutState.getItems();
-                int size3 = items3.size();
-                for (int i7 = 0; i7 < size3; i7++) {
-                    FadeInFadeOutAnimationItem fadeInFadeOutAnimationItem = (FadeInFadeOutAnimationItem) items3.get(i7);
-                    final SnackbarData snackbarData3 = (SnackbarData) fadeInFadeOutAnimationItem.component1();
-                    Function3<Function2<? super Composer, ? super Integer, Unit>, Composer, Integer, Unit> component2 = fadeInFadeOutAnimationItem.component2();
-                    startRestartGroup.startMovableGroup(1325010085, snackbarData3);
-                    ComposerKt.sourceInformation(startRestartGroup, "382@15154L19,382@15146L27");
-                    component2.invoke(ComposableLambdaKt.rememberComposableLambda(-1893791890, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.SnackbarHostKt$FadeInFadeOutWithScale$2$1$1
-                        @Override // kotlin.jvm.functions.Function2
-                        public /* bridge */ /* synthetic */ Unit invoke(Composer composer2, Integer num) {
-                            invoke(composer2, num.intValue());
-                            return Unit.INSTANCE;
-                        }
-
-                        public final void invoke(Composer composer2, int i8) {
-                            ComposerKt.sourceInformation(composer2, "C382@15156L15:SnackbarHost.kt#uh7d8r");
-                            if (!composer2.shouldExecute((i8 & 3) != 2, i8 & 1)) {
-                                composer2.skipToGroupEnd();
-                                return;
-                            }
-                            if (ComposerKt.isTraceInProgress()) {
-                                ComposerKt.traceEventStart(-1893791890, i8, -1, "androidx.compose.material3.FadeInFadeOutWithScale.<anonymous>.<anonymous>.<anonymous>.<anonymous> (SnackbarHost.kt:382)");
-                            }
-                            Function3<SnackbarData, Composer, Integer, Unit> function32 = function3;
-                            SnackbarData snackbarData4 = snackbarData3;
-                            Intrinsics.checkNotNull(snackbarData4);
-                            function32.invoke(snackbarData4, composer2, 0);
-                            if (ComposerKt.isTraceInProgress()) {
-                                ComposerKt.traceEventEnd();
-                            }
-                        }
-                    }, startRestartGroup, 54), startRestartGroup, 6);
-                    startRestartGroup.endMovableGroup();
-                }
-                startRestartGroup.endReplaceGroup();
-                ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-                ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-                startRestartGroup.endNode();
-                ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-                ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-                ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-                if (ComposerKt.isTraceInProgress()) {
-                    ComposerKt.traceEventEnd();
-                }
-            }
-            endRestartGroup = startRestartGroup.endRestartGroup();
-            if (endRestartGroup == null) {
-                final Modifier modifier2 = companion;
-                endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.material3.SnackbarHostKt$$ExternalSyntheticLambda2
-                    @Override // kotlin.jvm.functions.Function2
-                    public final Object invoke(Object obj2, Object obj3) {
-                        return SnackbarHostKt.FadeInFadeOutWithScale$lambda$7(SnackbarData.this, modifier2, function3, i, i2, (Composer) obj2, ((Integer) obj3).intValue());
-                    }
-                });
-                return;
-            }
-            return;
-        }
-        obj = modifier;
-        if ((i2 & 4) == 0) {
-        }
-        if (startRestartGroup.shouldExecute((i3 & 147) == 146, i3 & 1)) {
-        }
-        endRestartGroup = startRestartGroup.endRestartGroup();
-        if (endRestartGroup == null) {
-        }
+    private static final void FadeInFadeOutWithScale(final androidx.compose.material3.SnackbarData r16, androidx.compose.ui.Modifier r17, final kotlin.jvm.functions.Function3<? super androidx.compose.material3.SnackbarData, ? super androidx.compose.runtime.Composer, ? super java.lang.Integer, kotlin.Unit> r18, androidx.compose.runtime.Composer r19, final int r20, final int r21) {
+        /*
+            Method dump skipped, instructions count: 653
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.material3.SnackbarHostKt.FadeInFadeOutWithScale(androidx.compose.material3.SnackbarData, androidx.compose.ui.Modifier, kotlin.jvm.functions.Function3, androidx.compose.runtime.Composer, int, int):void");
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final State<Float> animatedOpacity(AnimationSpec<Float> animationSpec, boolean z, Function0<Unit> function0, Composer composer, int i, int i2) {
         ComposerKt.sourceInformationMarkerStart(composer, 1431889134, "C(animatedOpacity)N(animation,visible,onAnimationFinish)404@15795L2,406@15833L49,407@15911L111,407@15887L135:SnackbarHost.kt#uh7d8r");
         if ((i2 & 4) != 0) {
             ComposerKt.sourceInformationMarkerStart(composer, 1655927408, "CC(remember):SnackbarHost.kt#9igjgp");
             Object rememberedValue = composer.rememberedValue();
             if (rememberedValue == Composer.Companion.getEmpty()) {
-                rememberedValue = new Function0() { // from class: androidx.compose.material3.SnackbarHostKt$$ExternalSyntheticLambda1
-                    @Override // kotlin.jvm.functions.Function0
+                rememberedValue = new Function0() {
+                    @Override
                     public final Object invoke() {
                         Unit unit;
                         unit = Unit.INSTANCE;
@@ -405,7 +206,6 @@ public final class SnackbarHostKt {
         return asState;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final State<Float> animatedScale(AnimationSpec<Float> animationSpec, boolean z, Composer composer, int i) {
         ComposerKt.sourceInformationMarkerStart(composer, 1966809761, "C(animatedScale)N(animation,visible)416@16174L51,417@16254L85,417@16230L109:SnackbarHost.kt#uh7d8r");
         if (ComposerKt.isTraceInProgress()) {

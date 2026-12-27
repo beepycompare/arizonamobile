@@ -2,19 +2,16 @@ package com.google.android.gms.common.internal;
 
 import android.content.Intent;
 import com.google.android.gms.common.api.internal.LifecycleFragment;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 final class zai extends zaj {
-    final /* synthetic */ Intent zaa;
-    final /* synthetic */ LifecycleFragment zab;
+    final Intent zaa;
+    final LifecycleFragment zab;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zai(Intent intent, LifecycleFragment lifecycleFragment, int i) {
+    zai(Intent intent, LifecycleFragment lifecycleFragment, int i) {
         this.zaa = intent;
         this.zab = lifecycleFragment;
     }
 
-    @Override // com.google.android.gms.common.internal.zaj
+    @Override
     public final void zaa() {
         Intent intent = this.zaa;
         if (intent != null) {

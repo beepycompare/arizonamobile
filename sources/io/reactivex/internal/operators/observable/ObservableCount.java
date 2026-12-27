@@ -4,18 +4,16 @@ import io.reactivex.ObservableSource;
 import io.reactivex.Observer;
 import io.reactivex.disposables.Disposable;
 import io.reactivex.internal.disposables.DisposableHelper;
-/* loaded from: classes5.dex */
 public final class ObservableCount<T> extends AbstractObservableWithUpstream<T, Long> {
     public ObservableCount(ObservableSource<T> observableSource) {
         super(observableSource);
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     public void subscribeActual(Observer<? super Long> observer) {
         this.source.subscribe(new CountObserver(observer));
     }
 
-    /* loaded from: classes5.dex */
     static final class CountObserver implements Observer<Object>, Disposable {
         long count;
         final Observer<? super Long> downstream;
@@ -25,7 +23,7 @@ public final class ObservableCount<T> extends AbstractObservableWithUpstream<T, 
             this.downstream = observer;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -33,27 +31,27 @@ public final class ObservableCount<T> extends AbstractObservableWithUpstream<T, 
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.upstream.dispose();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.upstream.isDisposed();
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(Object obj) {
             this.count++;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             this.downstream.onNext(Long.valueOf(this.count));
             this.downstream.onComplete();

@@ -27,9 +27,7 @@ import java.util.Map;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.ranges.RangesKt;
-/* compiled from: Measurer.kt */
 @Metadata(d1 = {"\u0000¶\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u0007\n\u0002\b\u0005\n\u0002\u0010%\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0015\n\u0000\n\u0002\u0010\u0011\n\u0002\u0010\b\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\b\t\n\u0002\u0018\u0002\n\u0000\b\u0011\u0018\u00002\u00020\u00012\u00020\u0002B\r\u0012\u0006\u0010\u0003\u001a\u00020\u0004¢\u0006\u0002\u0010\u0005J\u0010\u00102\u001a\u0002032\b\u00104\u001a\u0004\u0018\u00010\u001eJ\u001a\u00105\u001a\u0002032\u0006\u00106\u001a\u000207H\u0004ø\u0001\u0000¢\u0006\u0004\b8\u00109J\b\u0010:\u001a\u000203H\u0016J\b\u0010;\u001a\u000203H\u0016J \u0010<\u001a\u00020\u00072\u0006\u0010=\u001a\u00020\u00172\u0006\u0010>\u001a\u00020\u00172\u0006\u0010?\u001a\u00020\u0007H\u0016J\u0018\u0010@\u001a\u0002032\u0006\u0010A\u001a\u00020B2\u0006\u0010@\u001a\u00020CH\u0016J\"\u0010D\u001a\u00020E2\u0006\u0010A\u001a\u00020B2\u0006\u00106\u001a\u000207H\u0002ø\u0001\u0000¢\u0006\u0004\bF\u0010GJH\u0010H\u001a\u00020I2\u0006\u0010J\u001a\u00020K2\u0006\u0010L\u001a\u00020\u00172\u0006\u0010M\u001a\u00020\u00172\u0006\u0010N\u001a\u00020\u00172\u0006\u0010O\u001a\u00020I2\u0006\u0010P\u001a\u00020I2\u0006\u0010Q\u001a\u00020\u00172\u0006\u0010R\u001a\u00020\u0014H\u0002JR\u0010S\u001a\u00020T2\u0006\u00106\u001a\u0002072\u0006\u0010U\u001a\u00020V2\u0006\u0010W\u001a\u00020X2\f\u0010Y\u001a\b\u0012\u0004\u0012\u00020$0Z2\u0012\u0010[\u001a\u000e\u0012\u0004\u0012\u00020$\u0012\u0004\u0012\u00020%0\u000f2\u0006\u0010\\\u001a\u00020\u0017ø\u0001\u0000¢\u0006\u0004\b]\u0010^J\r\u0010_\u001a\u000203H\u0000¢\u0006\u0002\b`J\u001f\u0010a\u001a\u000203*\b\u0012\u0004\u0012\u00020\u00170\u00162\u0006\u0010@\u001a\u00020CH\u0002¢\u0006\u0002\u0010bJ,\u0010c\u001a\u000203*\u00020d2\f\u0010Y\u001a\b\u0012\u0004\u0012\u00020$0Z2\u0012\u0010[\u001a\u000e\u0012\u0004\u0012\u00020$\u0012\u0004\u0012\u00020%0\u000fR\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u000e¢\u0006\u0002\n\u0000R\u001a\u0010\b\u001a\u00020\tX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\n\u0010\u000b\"\u0004\b\f\u0010\rR \u0010\u000e\u001a\u000e\u0012\u0004\u0012\u00020\u0007\u0012\u0004\u0012\u00020\u00100\u000fX\u0084\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0012R\u000e\u0010\u0013\u001a\u00020\u0014X\u0082\u0004¢\u0006\u0002\n\u0000R \u0010\u0015\u001a\u0014\u0012\u0004\u0012\u00020\u0007\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00170\u00160\u000fX\u0082\u0004¢\u0006\u0002\n\u0000R\u0011\u0010\u0018\u001a\u00020\u00178F¢\u0006\u0006\u001a\u0004\b\u0019\u0010\u001aR\u0011\u0010\u001b\u001a\u00020\u00178F¢\u0006\u0006\u001a\u0004\b\u001c\u0010\u001aR\u001c\u0010\u001d\u001a\u0004\u0018\u00010\u001eX\u0084\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u001f\u0010 \"\u0004\b!\u0010\"R&\u0010#\u001a\u000e\u0012\u0004\u0012\u00020$\u0012\u0004\u0012\u00020%0\u000fX\u0084\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b&\u0010\u0012\"\u0004\b'\u0010(R\u0014\u0010)\u001a\u00020*X\u0084\u0004¢\u0006\b\n\u0000\u001a\u0004\b+\u0010,R\u0014\u0010-\u001a\u00020.X\u0084\u0004¢\u0006\b\n\u0000\u001a\u0004\b/\u00100R\u000e\u00101\u001a\u00020\u0014X\u0082\u0004¢\u0006\u0002\n\u0000\u0082\u0002\u0007\n\u0005\b¡\u001e0\u0001¨\u0006e"}, d2 = {"Landroidx/constraintlayout/compose/Measurer2;", "Landroidx/constraintlayout/core/widgets/analyzer/BasicMeasure$Measurer;", "Landroidx/constraintlayout/compose/DesignInfoProvider;", "density", "Landroidx/compose/ui/unit/Density;", "(Landroidx/compose/ui/unit/Density;)V", "computedLayoutResult", "", "forcedScaleFactor", "", "getForcedScaleFactor", "()F", "setForcedScaleFactor", "(F)V", "frameCache", "", "Landroidx/constraintlayout/core/state/WidgetFrame;", "getFrameCache", "()Ljava/util/Map;", "heightConstraintsHolder", "", "lastMeasures", "", "", "layoutCurrentHeight", "getLayoutCurrentHeight", "()I", "layoutCurrentWidth", "getLayoutCurrentWidth", "layoutInformationReceiver", "Landroidx/constraintlayout/compose/LayoutInformationReceiver;", "getLayoutInformationReceiver", "()Landroidx/constraintlayout/compose/LayoutInformationReceiver;", "setLayoutInformationReceiver", "(Landroidx/constraintlayout/compose/LayoutInformationReceiver;)V", "placeables", "Landroidx/compose/ui/layout/Measurable;", "Landroidx/compose/ui/layout/Placeable;", "getPlaceables", "setPlaceables", "(Ljava/util/Map;)V", "root", "Landroidx/constraintlayout/core/widgets/ConstraintWidgetContainer;", "getRoot", "()Landroidx/constraintlayout/core/widgets/ConstraintWidgetContainer;", RemoteConfigConstants.ResponseFieldKey.STATE, "Landroidx/constraintlayout/compose/State;", "getState", "()Landroidx/constraintlayout/compose/State;", "widthConstraintsHolder", "addLayoutInformationReceiver", "", "layoutReceiver", "applyRootSize", "constraints", "Landroidx/compose/ui/unit/Constraints;", "applyRootSize-BRTryo0", "(J)V", "computeLayoutResult", "didMeasures", "getDesignInfo", "startX", "startY", "args", "measure", "constraintWidget", "Landroidx/constraintlayout/core/widgets/ConstraintWidget;", "Landroidx/constraintlayout/core/widgets/analyzer/BasicMeasure$Measure;", "measureWidget", "Landroidx/collection/IntIntPair;", "measureWidget-yQShABA", "(Landroidx/constraintlayout/core/widgets/ConstraintWidget;J)J", "obtainConstraints", "", "dimensionBehaviour", "Landroidx/constraintlayout/core/widgets/ConstraintWidget$DimensionBehaviour;", TypedValues.Custom.S_DIMENSION, "matchConstraintDefaultDimension", "measureStrategy", "otherDimensionResolved", "currentDimensionResolved", "rootMaxConstraint", "outConstraints", "performMeasure", "Landroidx/compose/ui/unit/IntSize;", "layoutDirection", "Landroidx/compose/ui/unit/LayoutDirection;", "constraintSet", "Landroidx/constraintlayout/compose/ConstraintSet;", "measurables", "", "placeableMap", "optimizationLevel", "performMeasure-DjhGOtQ", "(JLandroidx/compose/ui/unit/LayoutDirection;Landroidx/constraintlayout/compose/ConstraintSet;Ljava/util/List;Ljava/util/Map;I)J", "resetMeasureState", "resetMeasureState$constraintlayout_compose_release", "copyFrom", "([Ljava/lang/Integer;Landroidx/constraintlayout/core/widgets/analyzer/BasicMeasure$Measure;)V", "performLayout", "Landroidx/compose/ui/layout/Placeable$PlacementScope;", "constraintlayout-compose_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public class Measurer2 implements BasicMeasure.Measurer, DesignInfoProvider {
     public static final int $stable = 8;
     private String computedLayoutResult = "";
@@ -43,11 +41,9 @@ public class Measurer2 implements BasicMeasure.Measurer, DesignInfoProvider {
     private final State state;
     private final int[] widthConstraintsHolder;
 
-    /* compiled from: Measurer.kt */
     @Metadata(k = 3, mv = {1, 8, 0}, xi = 48)
-    /* loaded from: classes2.dex */
-    public /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+    public class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
 
         static {
             int[] iArr = new int[ConstraintWidget.DimensionBehaviour.values().length];
@@ -71,7 +67,7 @@ public class Measurer2 implements BasicMeasure.Measurer, DesignInfoProvider {
         }
     }
 
-    @Override // androidx.constraintlayout.core.widgets.analyzer.BasicMeasure.Measurer
+    @Override
     public void didMeasures() {
     }
 
@@ -88,8 +84,7 @@ public class Measurer2 implements BasicMeasure.Measurer, DesignInfoProvider {
         this.forcedScaleFactor = Float.NaN;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final LayoutInformationReceiver getLayoutInformationReceiver() {
+    protected final LayoutInformationReceiver getLayoutInformationReceiver() {
         return this.layoutInformationReceiver;
     }
 
@@ -97,28 +92,23 @@ public class Measurer2 implements BasicMeasure.Measurer, DesignInfoProvider {
         this.layoutInformationReceiver = layoutInformationReceiver;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final ConstraintWidgetContainer getRoot() {
+    protected final ConstraintWidgetContainer getRoot() {
         return this.root;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final Map<Measurable, Placeable> getPlaceables() {
+    protected final Map<Measurable, Placeable> getPlaceables() {
         return this.placeables;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void setPlaceables(Map<Measurable, Placeable> map) {
+    protected final void setPlaceables(Map<Measurable, Placeable> map) {
         this.placeables = map;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final Map<String, WidgetFrame> getFrameCache() {
+    protected final Map<String, WidgetFrame> getFrameCache() {
         return this.frameCache;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final State getState() {
+    protected final State getState() {
         return this.state;
     }
 
@@ -138,12 +128,12 @@ public class Measurer2 implements BasicMeasure.Measurer, DesignInfoProvider {
         return this.root.getHeight();
     }
 
-    @Override // androidx.constraintlayout.compose.DesignInfoProvider
+    @Override
     public String getDesignInfo(int i, int i2, String str) {
         return ToolingUtilsKt.parseConstraintsToJson(this.root, this.state, i, i2, str);
     }
 
-    @Override // androidx.constraintlayout.core.widgets.analyzer.BasicMeasure.Measurer
+    @Override
     public void measure(ConstraintWidget constraintWidget, BasicMeasure.Measure measure) {
         boolean z;
         String str = constraintWidget.stringId;
@@ -306,7 +296,6 @@ public class Measurer2 implements BasicMeasure.Measurer, DesignInfoProvider {
         numArr[2] = Integer.valueOf(measure.measuredBaseline);
     }
 
-    /* renamed from: performMeasure-DjhGOtQ  reason: not valid java name */
     public final long m8560performMeasureDjhGOtQ(long j, LayoutDirection layoutDirection, ConstraintSet constraintSet, List<? extends Measurable> list, Map<Measurable, Placeable> map, int i) {
         androidx.constraintlayout.core.state.Dimension min;
         androidx.constraintlayout.core.state.Dimension min2;
@@ -357,9 +346,7 @@ public class Measurer2 implements BasicMeasure.Measurer, DesignInfoProvider {
         this.frameCache.clear();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    /* renamed from: applyRootSize-BRTryo0  reason: not valid java name */
-    public final void m8559applyRootSizeBRTryo0(long j) {
+    protected final void m8559applyRootSizeBRTryo0(long j) {
         this.root.setWidth(Constraints.m8113getMaxWidthimpl(j));
         this.root.setHeight(Constraints.m8112getMaxHeightimpl(j));
         this.forcedScaleFactor = Float.NaN;
@@ -428,8 +415,6 @@ public class Measurer2 implements BasicMeasure.Measurer, DesignInfoProvider {
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* renamed from: measureWidget-yQShABA  reason: not valid java name */
     private final long m8558measureWidgetyQShABA(ConstraintWidget constraintWidget, long j) {
         int i;
         Object companionWidget = constraintWidget.getCompanionWidget();

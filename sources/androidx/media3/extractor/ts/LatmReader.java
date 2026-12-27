@@ -13,7 +13,6 @@ import androidx.media3.extractor.ts.TsPayloadReader;
 import com.google.common.base.Preconditions;
 import java.util.Collections;
 import org.checkerframework.checker.nullness.qual.RequiresNonNull;
-/* loaded from: classes3.dex */
 public final class LatmReader implements ElementaryStreamReader {
     private static final int INITIAL_BUFFER_SIZE = 1024;
     private static final int STATE_FINDING_SYNC_1 = 0;
@@ -46,7 +45,7 @@ public final class LatmReader implements ElementaryStreamReader {
     private boolean streamMuxRead;
     private long timeUs;
 
-    @Override // androidx.media3.extractor.ts.ElementaryStreamReader
+    @Override
     public void packetFinished(boolean z) {
     }
 
@@ -60,26 +59,26 @@ public final class LatmReader implements ElementaryStreamReader {
         this.timeUs = C.TIME_UNSET;
     }
 
-    @Override // androidx.media3.extractor.ts.ElementaryStreamReader
+    @Override
     public void seek() {
         this.state = 0;
         this.timeUs = C.TIME_UNSET;
         this.streamMuxRead = false;
     }
 
-    @Override // androidx.media3.extractor.ts.ElementaryStreamReader
+    @Override
     public void createTracks(ExtractorOutput extractorOutput, TsPayloadReader.TrackIdGenerator trackIdGenerator) {
         trackIdGenerator.generateNewId();
         this.output = extractorOutput.track(trackIdGenerator.getTrackId(), 1);
         this.formatId = trackIdGenerator.getFormatId();
     }
 
-    @Override // androidx.media3.extractor.ts.ElementaryStreamReader
+    @Override
     public void packetStarted(long j, int i) {
         this.timeUs = j;
     }
 
-    @Override // androidx.media3.extractor.ts.ElementaryStreamReader
+    @Override
     public void consume(ParsableByteArray parsableByteArray) throws ParserException {
         Preconditions.checkNotNull(this.output);
         while (parsableByteArray.bytesLeft() > 0) {

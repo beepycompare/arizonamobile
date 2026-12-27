@@ -8,7 +8,6 @@ import android.content.pm.ServiceInfo;
 import android.util.Log;
 import java.util.ArrayDeque;
 import java.util.Queue;
-/* loaded from: classes4.dex */
 public class ServiceStarter {
     static final String ACTION_MESSAGING_EVENT = "com.google.firebase.MESSAGING_EVENT";
     static final int ERROR_ILLEGAL_STATE_EXCEPTION = 402;
@@ -25,8 +24,7 @@ public class ServiceStarter {
     private Boolean hasAccessNetworkStatePermission = null;
     private final Queue<Intent> messagingEvents = new ArrayDeque();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static synchronized ServiceStarter getInstance() {
+    static synchronized ServiceStarter getInstance() {
         ServiceStarter serviceStarter;
         synchronized (ServiceStarter.class) {
             if (instance == null) {
@@ -40,8 +38,7 @@ public class ServiceStarter {
     private ServiceStarter() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Intent getMessagingEvent() {
+    Intent getMessagingEvent() {
         return this.messagingEvents.poll();
     }
 
@@ -108,8 +105,7 @@ public class ServiceStarter {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean hasWakeLockPermission(Context context) {
+    boolean hasWakeLockPermission(Context context) {
         if (this.hasWakeLockPermission == null) {
             this.hasWakeLockPermission = Boolean.valueOf(context.checkCallingOrSelfPermission("android.permission.WAKE_LOCK") == 0);
         }
@@ -119,8 +115,7 @@ public class ServiceStarter {
         return this.hasWakeLockPermission.booleanValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean hasAccessNetworkStatePermission(Context context) {
+    boolean hasAccessNetworkStatePermission(Context context) {
         if (this.hasAccessNetworkStatePermission == null) {
             this.hasAccessNetworkStatePermission = Boolean.valueOf(context.checkCallingOrSelfPermission("android.permission.ACCESS_NETWORK_STATE") == 0);
         }

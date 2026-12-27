@@ -6,26 +6,21 @@ import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function2;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: Snackbar.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class SnackbarKt$Snackbar$dismissActionComposable$1 implements Function2<Composer, Integer, Unit> {
-    final /* synthetic */ SnackbarData $snackbarData;
+final class SnackbarKt$Snackbar$dismissActionComposable$1 implements Function2<Composer, Integer, Unit> {
+    final SnackbarData $snackbarData;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public SnackbarKt$Snackbar$dismissActionComposable$1(SnackbarData snackbarData) {
+    SnackbarKt$Snackbar$dismissActionComposable$1(SnackbarData snackbarData) {
         this.$snackbarData = snackbarData;
     }
 
-    @Override // kotlin.jvm.functions.Function2
-    public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    @Override
+    public Unit invoke(Composer composer, Integer num) {
         invoke(composer, num.intValue());
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invoke$lambda$1$lambda$0(SnackbarData snackbarData) {
+    static final Unit invoke$lambda$1$lambda$0(SnackbarData snackbarData) {
         snackbarData.dismiss();
         return Unit.INSTANCE;
     }
@@ -44,8 +39,8 @@ public final class SnackbarKt$Snackbar$dismissActionComposable$1 implements Func
         final SnackbarData snackbarData = this.$snackbarData;
         Object rememberedValue = composer.rememberedValue();
         if (changed || rememberedValue == Composer.Companion.getEmpty()) {
-            rememberedValue = new Function0() { // from class: androidx.compose.material3.SnackbarKt$Snackbar$dismissActionComposable$1$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function0
+            rememberedValue = new Function0() {
+                @Override
                 public final Object invoke() {
                     return SnackbarKt$Snackbar$dismissActionComposable$1.invoke$lambda$1$lambda$0(SnackbarData.this);
                 }

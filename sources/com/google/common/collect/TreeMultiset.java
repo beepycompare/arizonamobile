@@ -20,23 +20,20 @@ import java.util.Objects;
 import java.util.Set;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class TreeMultiset<E> extends AbstractSortedMultiset<E> implements Serializable {
     private static final long serialVersionUID = 1;
     private final transient AvlNode<E> header;
     private final transient GeneralRange<E> range;
     private final transient Reference<AvlNode<E>> rootReference;
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public enum Aggregate {
-        SIZE { // from class: com.google.common.collect.TreeMultiset.Aggregate.1
-            @Override // com.google.common.collect.TreeMultiset.Aggregate
+    private enum Aggregate {
+        SIZE {
+            @Override
             int nodeAggregate(AvlNode<?> node) {
                 return ((AvlNode) node).elemCount;
             }
 
-            @Override // com.google.common.collect.TreeMultiset.Aggregate
+            @Override
             long treeAggregate(@CheckForNull AvlNode<?> root) {
                 if (root == null) {
                     return 0L;
@@ -44,13 +41,13 @@ public final class TreeMultiset<E> extends AbstractSortedMultiset<E> implements 
                 return ((AvlNode) root).totalCount;
             }
         },
-        DISTINCT { // from class: com.google.common.collect.TreeMultiset.Aggregate.2
-            @Override // com.google.common.collect.TreeMultiset.Aggregate
+        DISTINCT {
+            @Override
             int nodeAggregate(AvlNode<?> node) {
                 return 1;
             }
 
-            @Override // com.google.common.collect.TreeMultiset.Aggregate
+            @Override
             long treeAggregate(@CheckForNull AvlNode<?> root) {
                 if (root == null) {
                     return 0L;
@@ -64,63 +61,62 @@ public final class TreeMultiset<E> extends AbstractSortedMultiset<E> implements 
         abstract long treeAggregate(@CheckForNull AvlNode<?> root);
     }
 
-    @Override // com.google.common.collect.AbstractSortedMultiset, com.google.common.collect.SortedMultiset, com.google.common.collect.SortedIterable
-    public /* bridge */ /* synthetic */ Comparator comparator() {
+    @Override
+    public Comparator comparator() {
         return super.comparator();
     }
 
-    @Override // com.google.common.collect.AbstractMultiset, java.util.AbstractCollection, java.util.Collection, com.google.common.collect.Multiset
-    public /* bridge */ /* synthetic */ boolean contains(@CheckForNull Object element) {
+    @Override
+    public boolean contains(@CheckForNull Object element) {
         return super.contains(element);
     }
 
-    @Override // com.google.common.collect.AbstractSortedMultiset, com.google.common.collect.SortedMultiset
-    public /* bridge */ /* synthetic */ SortedMultiset descendingMultiset() {
+    @Override
+    public SortedMultiset descendingMultiset() {
         return super.descendingMultiset();
     }
 
-    @Override // com.google.common.collect.AbstractSortedMultiset, com.google.common.collect.AbstractMultiset, com.google.common.collect.Multiset
-    public /* bridge */ /* synthetic */ NavigableSet elementSet() {
+    @Override
+    public NavigableSet elementSet() {
         return super.elementSet();
     }
 
-    @Override // com.google.common.collect.AbstractMultiset, com.google.common.collect.Multiset
-    public /* bridge */ /* synthetic */ Set entrySet() {
+    @Override
+    public Set entrySet() {
         return super.entrySet();
     }
 
-    @Override // com.google.common.collect.AbstractSortedMultiset, com.google.common.collect.SortedMultiset
+    @Override
     @CheckForNull
-    public /* bridge */ /* synthetic */ Multiset.Entry firstEntry() {
+    public Multiset.Entry firstEntry() {
         return super.firstEntry();
     }
 
-    @Override // com.google.common.collect.AbstractMultiset, java.util.AbstractCollection, java.util.Collection
-    public /* bridge */ /* synthetic */ boolean isEmpty() {
+    @Override
+    public boolean isEmpty() {
         return super.isEmpty();
     }
 
-    @Override // com.google.common.collect.AbstractSortedMultiset, com.google.common.collect.SortedMultiset
+    @Override
     @CheckForNull
-    public /* bridge */ /* synthetic */ Multiset.Entry lastEntry() {
+    public Multiset.Entry lastEntry() {
         return super.lastEntry();
     }
 
-    @Override // com.google.common.collect.AbstractSortedMultiset, com.google.common.collect.SortedMultiset
+    @Override
     @CheckForNull
-    public /* bridge */ /* synthetic */ Multiset.Entry pollFirstEntry() {
+    public Multiset.Entry pollFirstEntry() {
         return super.pollFirstEntry();
     }
 
-    @Override // com.google.common.collect.AbstractSortedMultiset, com.google.common.collect.SortedMultiset
+    @Override
     @CheckForNull
-    public /* bridge */ /* synthetic */ Multiset.Entry pollLastEntry() {
+    public Multiset.Entry pollLastEntry() {
         return super.pollLastEntry();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.collect.AbstractSortedMultiset, com.google.common.collect.SortedMultiset
-    public /* bridge */ /* synthetic */ SortedMultiset subMultiset(@ParametricNullness Object fromElement, BoundType fromBoundType, @ParametricNullness Object toElement, BoundType toBoundType) {
+    @Override
+    public SortedMultiset subMultiset(@ParametricNullness Object fromElement, BoundType fromBoundType, @ParametricNullness Object toElement, BoundType toBoundType) {
         return super.subMultiset(fromElement, fromBoundType, toElement, toBoundType);
     }
 
@@ -193,11 +189,8 @@ public final class TreeMultiset<E> extends AbstractSortedMultiset<E> implements 
         return treeAggregate + aggregateBelowRange;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: com.google.common.collect.TreeMultiset$4  reason: invalid class name */
-    /* loaded from: classes4.dex */
-    public static /* synthetic */ class AnonymousClass4 {
-        static final /* synthetic */ int[] $SwitchMap$com$google$common$collect$BoundType;
+    static class AnonymousClass4 {
+        static final int[] $SwitchMap$com$google$common$collect$BoundType;
 
         static {
             int[] iArr = new int[BoundType.values().length];
@@ -240,12 +233,12 @@ public final class TreeMultiset<E> extends AbstractSortedMultiset<E> implements 
         return treeAggregate + aggregateAboveRange;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, com.google.common.collect.Multiset
+    @Override
     public int size() {
         return Ints.saturatedCast(aggregateForEntries(Aggregate.SIZE));
     }
 
-    @Override // com.google.common.collect.AbstractMultiset
+    @Override
     int distinctElements() {
         return Ints.saturatedCast(aggregateForEntries(Aggregate.DISTINCT));
     }
@@ -257,7 +250,7 @@ public final class TreeMultiset<E> extends AbstractSortedMultiset<E> implements 
         return ((AvlNode) node).distinctElements;
     }
 
-    @Override // com.google.common.collect.Multiset
+    @Override
     public int count(@CheckForNull Object element) {
         try {
             AvlNode<E> avlNode = this.rootReference.get();
@@ -269,7 +262,7 @@ public final class TreeMultiset<E> extends AbstractSortedMultiset<E> implements 
         return 0;
     }
 
-    @Override // com.google.common.collect.AbstractMultiset, com.google.common.collect.Multiset
+    @Override
     public int add(@ParametricNullness E element, int occurrences) {
         CollectPreconditions.checkNonnegative(occurrences, "occurrences");
         if (occurrences == 0) {
@@ -290,7 +283,7 @@ public final class TreeMultiset<E> extends AbstractSortedMultiset<E> implements 
         return iArr[0];
     }
 
-    @Override // com.google.common.collect.AbstractMultiset, com.google.common.collect.Multiset
+    @Override
     public int remove(@CheckForNull Object element, int occurrences) {
         CollectPreconditions.checkNonnegative(occurrences, "occurrences");
         if (occurrences == 0) {
@@ -308,7 +301,7 @@ public final class TreeMultiset<E> extends AbstractSortedMultiset<E> implements 
         return 0;
     }
 
-    @Override // com.google.common.collect.AbstractMultiset, com.google.common.collect.Multiset
+    @Override
     public int setCount(@ParametricNullness E element, int count) {
         CollectPreconditions.checkNonnegative(count, "count");
         if (!this.range.contains(element)) {
@@ -327,7 +320,7 @@ public final class TreeMultiset<E> extends AbstractSortedMultiset<E> implements 
         return iArr[0];
     }
 
-    @Override // com.google.common.collect.AbstractMultiset, com.google.common.collect.Multiset
+    @Override
     public boolean setCount(@ParametricNullness E element, int oldCount, int newCount) {
         CollectPreconditions.checkNonnegative(newCount, "newCount");
         CollectPreconditions.checkNonnegative(oldCount, "oldCount");
@@ -347,7 +340,7 @@ public final class TreeMultiset<E> extends AbstractSortedMultiset<E> implements 
         }
     }
 
-    @Override // com.google.common.collect.AbstractMultiset, java.util.AbstractCollection, java.util.Collection
+    @Override
     public void clear() {
         if (this.range.hasLowerBound() || this.range.hasUpperBound()) {
             Iterators.clear(entryIterator());
@@ -371,22 +364,21 @@ public final class TreeMultiset<E> extends AbstractSortedMultiset<E> implements 
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public Multiset.Entry<E> wrapEntry(final AvlNode<E> baseEntry) {
-        return new Multisets.AbstractEntry<E>(this) { // from class: com.google.common.collect.TreeMultiset.1
-            final /* synthetic */ TreeMultiset this$0;
+        return new Multisets.AbstractEntry<E>(this) {
+            final TreeMultiset this$0;
 
             {
                 this.this$0 = this;
             }
 
-            @Override // com.google.common.collect.Multiset.Entry
+            @Override
             @ParametricNullness
             public E getElement() {
                 return (E) baseEntry.getElement();
             }
 
-            @Override // com.google.common.collect.Multiset.Entry
+            @Override
             public int getCount() {
                 int count = baseEntry.getCount();
                 return count == 0 ? this.this$0.count(getElement()) : count;
@@ -394,7 +386,6 @@ public final class TreeMultiset<E> extends AbstractSortedMultiset<E> implements 
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     @CheckForNull
     public AvlNode<E> firstNode() {
         AvlNode<E> succ;
@@ -420,7 +411,6 @@ public final class TreeMultiset<E> extends AbstractSortedMultiset<E> implements 
         return succ;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     @CheckForNull
     public AvlNode<E> lastNode() {
         AvlNode<E> pred;
@@ -446,15 +436,14 @@ public final class TreeMultiset<E> extends AbstractSortedMultiset<E> implements 
         return pred;
     }
 
-    @Override // com.google.common.collect.AbstractMultiset
+    @Override
     Iterator<E> elementIterator() {
         return Multisets.elementIterator(entryIterator());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.AbstractMultiset
-    public Iterator<Multiset.Entry<E>> entryIterator() {
-        return new Iterator<Multiset.Entry<E>>() { // from class: com.google.common.collect.TreeMultiset.2
+    @Override
+    Iterator<Multiset.Entry<E>> entryIterator() {
+        return new Iterator<Multiset.Entry<E>>() {
             @CheckForNull
             AvlNode<E> current;
             @CheckForNull
@@ -464,7 +453,7 @@ public final class TreeMultiset<E> extends AbstractSortedMultiset<E> implements 
                 this.current = TreeMultiset.this.firstNode();
             }
 
-            @Override // java.util.Iterator
+            @Override
             public boolean hasNext() {
                 if (this.current == null) {
                     return false;
@@ -476,7 +465,7 @@ public final class TreeMultiset<E> extends AbstractSortedMultiset<E> implements 
                 return true;
             }
 
-            @Override // java.util.Iterator
+            @Override
             public Multiset.Entry<E> next() {
                 if (hasNext()) {
                     Multiset.Entry<E> wrapEntry = TreeMultiset.this.wrapEntry((AvlNode) Objects.requireNonNull(this.current));
@@ -491,7 +480,7 @@ public final class TreeMultiset<E> extends AbstractSortedMultiset<E> implements 
                 throw new NoSuchElementException();
             }
 
-            @Override // java.util.Iterator
+            @Override
             public void remove() {
                 Preconditions.checkState(this.prevEntry != null, "no calls to next() since the last call to remove()");
                 TreeMultiset.this.setCount(this.prevEntry.getElement(), 0);
@@ -500,9 +489,9 @@ public final class TreeMultiset<E> extends AbstractSortedMultiset<E> implements 
         };
     }
 
-    @Override // com.google.common.collect.AbstractSortedMultiset
+    @Override
     Iterator<Multiset.Entry<E>> descendingEntryIterator() {
-        return new Iterator<Multiset.Entry<E>>() { // from class: com.google.common.collect.TreeMultiset.3
+        return new Iterator<Multiset.Entry<E>>() {
             @CheckForNull
             AvlNode<E> current;
             @CheckForNull
@@ -512,7 +501,7 @@ public final class TreeMultiset<E> extends AbstractSortedMultiset<E> implements 
                 this.current = TreeMultiset.this.lastNode();
             }
 
-            @Override // java.util.Iterator
+            @Override
             public boolean hasNext() {
                 if (this.current == null) {
                     return false;
@@ -524,7 +513,7 @@ public final class TreeMultiset<E> extends AbstractSortedMultiset<E> implements 
                 return true;
             }
 
-            @Override // java.util.Iterator
+            @Override
             public Multiset.Entry<E> next() {
                 if (!hasNext()) {
                     throw new NoSuchElementException();
@@ -540,7 +529,7 @@ public final class TreeMultiset<E> extends AbstractSortedMultiset<E> implements 
                 return wrapEntry;
             }
 
-            @Override // java.util.Iterator
+            @Override
             public void remove() {
                 Preconditions.checkState(this.prevEntry != null, "no calls to next() since the last call to remove()");
                 TreeMultiset.this.setCount(this.prevEntry.getElement(), 0);
@@ -549,24 +538,22 @@ public final class TreeMultiset<E> extends AbstractSortedMultiset<E> implements 
         };
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, com.google.common.collect.Multiset
+    @Override
     public Iterator<E> iterator() {
         return Multisets.iteratorImpl(this);
     }
 
-    @Override // com.google.common.collect.SortedMultiset
+    @Override
     public SortedMultiset<E> headMultiset(@ParametricNullness E upperBound, BoundType boundType) {
         return new TreeMultiset(this.rootReference, this.range.intersect(GeneralRange.upTo(comparator(), upperBound, boundType)), this.header);
     }
 
-    @Override // com.google.common.collect.SortedMultiset
+    @Override
     public SortedMultiset<E> tailMultiset(@ParametricNullness E lowerBound, BoundType boundType) {
         return new TreeMultiset(this.rootReference, this.range.intersect(GeneralRange.downTo(comparator(), lowerBound, boundType)), this.header);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class Reference<T> {
+    private static final class Reference<T> {
         @CheckForNull
         private T value;
 
@@ -590,9 +577,7 @@ public final class TreeMultiset<E> extends AbstractSortedMultiset<E> implements 
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class AvlNode<E> {
+    private static final class AvlNode<E> {
         private int distinctElements;
         @CheckForNull
         private final E elem;
@@ -624,17 +609,14 @@ public final class TreeMultiset<E> extends AbstractSortedMultiset<E> implements 
             this.elemCount = 1;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public AvlNode<E> pred() {
             return (AvlNode) Objects.requireNonNull(this.pred);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public AvlNode<E> succ() {
             return (AvlNode) Objects.requireNonNull(this.succ);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
         int count(Comparator<? super E> comparator, @ParametricNullness E e) {
             int compare = comparator.compare(e, getElement());
             if (compare < 0) {
@@ -673,7 +655,6 @@ public final class TreeMultiset<E> extends AbstractSortedMultiset<E> implements 
             return this;
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
         AvlNode<E> add(Comparator<? super E> comparator, @ParametricNullness E e, int count, int[] result) {
             int compare = comparator.compare(e, getElement());
             if (compare < 0) {
@@ -720,7 +701,6 @@ public final class TreeMultiset<E> extends AbstractSortedMultiset<E> implements 
             return this;
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
         @CheckForNull
         AvlNode<E> remove(Comparator<? super E> comparator, @ParametricNullness E e, int count, int[] result) {
             int compare = comparator.compare(e, getElement());
@@ -770,7 +750,6 @@ public final class TreeMultiset<E> extends AbstractSortedMultiset<E> implements 
             }
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
         @CheckForNull
         AvlNode<E> setCount(Comparator<? super E> comparator, @ParametricNullness E e, int count, int[] result) {
             int i;
@@ -814,7 +793,6 @@ public final class TreeMultiset<E> extends AbstractSortedMultiset<E> implements 
             }
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
         @CheckForNull
         AvlNode<E> setCount(Comparator<? super E> comparator, @ParametricNullness E e, int expectedCount, int newCount, int[] result) {
             int compare = comparator.compare(e, getElement());
@@ -1001,8 +979,6 @@ public final class TreeMultiset<E> extends AbstractSortedMultiset<E> implements 
             return ((AvlNode) node).height;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
-        /* JADX WARN: Multi-variable type inference failed */
         @CheckForNull
         public AvlNode<E> ceiling(Comparator<? super E> comparator, @ParametricNullness E e) {
             int compare = comparator.compare(e, getElement());
@@ -1021,8 +997,6 @@ public final class TreeMultiset<E> extends AbstractSortedMultiset<E> implements 
             return this;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
-        /* JADX WARN: Multi-variable type inference failed */
         @CheckForNull
         public AvlNode<E> floor(Comparator<? super E> comparator, @ParametricNullness E e) {
             int compare = comparator.compare(e, getElement());
@@ -1055,13 +1029,11 @@ public final class TreeMultiset<E> extends AbstractSortedMultiset<E> implements 
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static <T> void successor(AvlNode<T> a2, AvlNode<T> b) {
         ((AvlNode) a2).succ = b;
         ((AvlNode) b).pred = a2;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static <T> void successor(AvlNode<T> a2, AvlNode<T> b, AvlNode<T> c) {
         successor(a2, b);
         successor(b, c);

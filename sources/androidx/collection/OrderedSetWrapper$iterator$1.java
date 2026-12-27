@@ -10,35 +10,30 @@ import kotlin.coroutines.jvm.internal.DebugMetadata;
 import kotlin.coroutines.jvm.internal.RestrictedSuspendLambda;
 import kotlin.jvm.functions.Function2;
 import kotlin.sequences.SequenceScope;
-/* JADX INFO: Add missing generic type declarations: [E] */
-/* compiled from: OrderedScatterSet.kt */
 @Metadata(d1 = {"\u0000\f\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002*\b\u0012\u0004\u0012\u0002H\u00020\u0003H\u008a@"}, d2 = {"<anonymous>", "", ExifInterface.LONGITUDE_EAST, "Lkotlin/sequences/SequenceScope;"}, k = 3, mv = {1, 9, 0}, xi = 48)
 @DebugMetadata(c = "androidx.collection.OrderedSetWrapper$iterator$1", f = "OrderedScatterSet.kt", i = {0, 0, 0, 0}, l = {1454}, m = "invokeSuspend", n = {"$this$iterator", "elements$iv", "nodes$iv", "previousNode$iv"}, s = {"L$0", "L$1", "L$2", "I$0"})
-/* loaded from: classes.dex */
 final class OrderedSetWrapper$iterator$1<E> extends RestrictedSuspendLambda implements Function2<SequenceScope<? super E>, Continuation<? super Unit>, Object> {
     int I$0;
-    private /* synthetic */ Object L$0;
+    private Object L$0;
     Object L$1;
     Object L$2;
     int label;
-    final /* synthetic */ OrderedSetWrapper<E> this$0;
+    final OrderedSetWrapper<E> this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public OrderedSetWrapper$iterator$1(OrderedSetWrapper<E> orderedSetWrapper, Continuation<? super OrderedSetWrapper$iterator$1> continuation) {
+    OrderedSetWrapper$iterator$1(OrderedSetWrapper<E> orderedSetWrapper, Continuation<? super OrderedSetWrapper$iterator$1> continuation) {
         super(2, continuation);
         this.this$0 = orderedSetWrapper;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         OrderedSetWrapper$iterator$1 orderedSetWrapper$iterator$1 = new OrderedSetWrapper$iterator$1(this.this$0, continuation);
         orderedSetWrapper$iterator$1.L$0 = obj;
         return orderedSetWrapper$iterator$1;
     }
 
-    @Override // kotlin.jvm.functions.Function2
-    public /* bridge */ /* synthetic */ Object invoke(Object obj, Continuation<? super Unit> continuation) {
+    @Override
+    public Object invoke(Object obj, Continuation<? super Unit> continuation) {
         return invoke((SequenceScope) ((SequenceScope) obj), continuation);
     }
 
@@ -46,7 +41,7 @@ final class OrderedSetWrapper$iterator$1<E> extends RestrictedSuspendLambda impl
         return ((OrderedSetWrapper$iterator$1) create(sequenceScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         OrderedScatterSet orderedScatterSet;
         int i;

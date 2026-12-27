@@ -7,7 +7,6 @@ import androidx.media3.common.util.BundleCollectionUtil;
 import com.google.common.base.Function;
 import com.google.common.base.Preconditions;
 import java.util.ArrayList;
-/* loaded from: classes3.dex */
 public final class CueDecoder {
     static final String BUNDLE_FIELD_CUES = "c";
     static final String BUNDLE_FIELD_DURATION_US = "d";
@@ -18,8 +17,8 @@ public final class CueDecoder {
         obtain.setDataPosition(0);
         Bundle readBundle = obtain.readBundle(Bundle.class.getClassLoader());
         obtain.recycle();
-        return new CuesWithTiming(BundleCollectionUtil.fromBundleList(new Function() { // from class: androidx.media3.extractor.text.CueDecoder$$ExternalSyntheticLambda0
-            @Override // com.google.common.base.Function
+        return new CuesWithTiming(BundleCollectionUtil.fromBundleList(new Function() {
+            @Override
             public final Object apply(Object obj) {
                 Cue fromBundle;
                 fromBundle = Cue.fromBundle((Bundle) obj);

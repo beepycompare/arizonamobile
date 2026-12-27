@@ -10,7 +10,6 @@ import io.reactivex.functions.Predicate;
 import io.reactivex.internal.disposables.DisposableHelper;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class ForEachWhileObserver<T> extends AtomicReference<Disposable> implements Observer<T>, Disposable {
     private static final long serialVersionUID = -4403180040475402120L;
     boolean done;
@@ -24,12 +23,12 @@ public final class ForEachWhileObserver<T> extends AtomicReference<Disposable> i
         this.onComplete = action;
     }
 
-    @Override // io.reactivex.Observer
+    @Override
     public void onSubscribe(Disposable disposable) {
         DisposableHelper.setOnce(this, disposable);
     }
 
-    @Override // io.reactivex.Observer
+    @Override
     public void onNext(T t) {
         if (this.done) {
             return;
@@ -47,7 +46,7 @@ public final class ForEachWhileObserver<T> extends AtomicReference<Disposable> i
         }
     }
 
-    @Override // io.reactivex.Observer
+    @Override
     public void onError(Throwable th) {
         if (this.done) {
             RxJavaPlugins.onError(th);
@@ -62,7 +61,7 @@ public final class ForEachWhileObserver<T> extends AtomicReference<Disposable> i
         }
     }
 
-    @Override // io.reactivex.Observer
+    @Override
     public void onComplete() {
         if (this.done) {
             return;
@@ -76,12 +75,12 @@ public final class ForEachWhileObserver<T> extends AtomicReference<Disposable> i
         }
     }
 
-    @Override // io.reactivex.disposables.Disposable
+    @Override
     public void dispose() {
         DisposableHelper.dispose(this);
     }
 
-    @Override // io.reactivex.disposables.Disposable
+    @Override
     public boolean isDisposed() {
         return DisposableHelper.isDisposed(get());
     }

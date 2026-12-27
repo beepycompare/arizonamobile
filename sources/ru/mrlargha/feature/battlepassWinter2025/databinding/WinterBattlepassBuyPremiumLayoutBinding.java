@@ -12,7 +12,6 @@ import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
 import ru.mrlargha.commonui.utils.ui.GradientText.ArizonaGradientTextView;
 import ru.mrlargha.feature.battlepassWinter2025.R;
-/* loaded from: classes6.dex */
 public final class WinterBattlepassBuyPremiumLayoutBinding implements ViewBinding {
     public final LinearLayout arizonaBlockOne;
     public final LinearLayout arizonaPremiumExtraBenefit;
@@ -80,7 +79,7 @@ public final class WinterBattlepassBuyPremiumLayoutBinding implements ViewBindin
         this.vipText = arizonaGradientTextView5;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

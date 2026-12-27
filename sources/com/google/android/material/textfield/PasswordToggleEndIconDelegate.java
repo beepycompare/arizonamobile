@@ -4,22 +4,17 @@ import android.text.method.PasswordTransformationMethod;
 import android.view.View;
 import android.widget.EditText;
 import com.google.android.material.R;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public class PasswordToggleEndIconDelegate extends EndIconDelegate {
+class PasswordToggleEndIconDelegate extends EndIconDelegate {
     private EditText editText;
     private int iconResId;
     private final View.OnClickListener onIconClickListener;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.material.textfield.EndIconDelegate
-    public boolean isIconCheckable() {
+    @Override
+    boolean isIconCheckable() {
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$new$0$com-google-android-material-textfield-PasswordToggleEndIconDelegate  reason: not valid java name */
-    public /* synthetic */ void m9693x4cc26475(View view) {
+    void m9694x4cc26475(View view) {
         EditText editText = this.editText;
         if (editText == null) {
             return;
@@ -38,14 +33,13 @@ public class PasswordToggleEndIconDelegate extends EndIconDelegate {
         refreshIconState();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public PasswordToggleEndIconDelegate(EndCompoundLayout endCompoundLayout, int i) {
+    PasswordToggleEndIconDelegate(EndCompoundLayout endCompoundLayout, int i) {
         super(endCompoundLayout);
         this.iconResId = R.drawable.design_password_eye;
-        this.onIconClickListener = new View.OnClickListener() { // from class: com.google.android.material.textfield.PasswordToggleEndIconDelegate$$ExternalSyntheticLambda0
-            @Override // android.view.View.OnClickListener
+        this.onIconClickListener = new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
-                PasswordToggleEndIconDelegate.this.m9693x4cc26475(view);
+                PasswordToggleEndIconDelegate.this.m9694x4cc26475(view);
             }
         };
         if (i != 0) {
@@ -53,57 +47,49 @@ public class PasswordToggleEndIconDelegate extends EndIconDelegate {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.material.textfield.EndIconDelegate
-    public void setUp() {
+    @Override
+    void setUp() {
         if (isInputTypePassword(this.editText)) {
             this.editText.setTransformationMethod(PasswordTransformationMethod.getInstance());
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.material.textfield.EndIconDelegate
-    public void tearDown() {
+    @Override
+    void tearDown() {
         EditText editText = this.editText;
         if (editText != null) {
             editText.setTransformationMethod(PasswordTransformationMethod.getInstance());
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.material.textfield.EndIconDelegate
-    public int getIconDrawableResId() {
+    @Override
+    int getIconDrawableResId() {
         return this.iconResId;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.material.textfield.EndIconDelegate
-    public int getIconContentDescriptionResId() {
+    @Override
+    int getIconContentDescriptionResId() {
         return R.string.password_toggle_content_description;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.material.textfield.EndIconDelegate
-    public boolean isIconChecked() {
+    @Override
+    boolean isIconChecked() {
         return !hasPasswordTransformation();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.material.textfield.EndIconDelegate
-    public View.OnClickListener getOnIconClickListener() {
+    @Override
+    View.OnClickListener getOnIconClickListener() {
         return this.onIconClickListener;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.material.textfield.EndIconDelegate
-    public void onEditTextAttached(EditText editText) {
+    @Override
+    void onEditTextAttached(EditText editText) {
         this.editText = editText;
         refreshIconState();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.material.textfield.EndIconDelegate
-    public void beforeEditTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    @Override
+    void beforeEditTextChanged(CharSequence charSequence, int i, int i2, int i3) {
         refreshIconState();
     }
 

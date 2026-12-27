@@ -2,15 +2,11 @@ package com.google.android.gms.internal.measurement;
 
 import com.google.common.base.Ascii;
 import java.io.IOException;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement-base@@23.2.0 */
-/* loaded from: classes4.dex */
-public final class zzach {
-    public static final /* synthetic */ int zza = 0;
+final class zzach {
+    public static final int zza = 0;
     private static volatile int zzb = 100;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int zza(byte[] bArr, int i, zzacg zzacgVar) {
+    static int zza(byte[] bArr, int i, zzacg zzacgVar) {
         int i2 = i + 1;
         byte b = bArr[i];
         if (b >= 0) {
@@ -20,8 +16,7 @@ public final class zzach {
         return zzb(b, bArr, i2, zzacgVar);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int zzb(int i, byte[] bArr, int i2, zzacg zzacgVar) {
+    static int zzb(int i, byte[] bArr, int i2, zzacg zzacgVar) {
         byte b = bArr[i2];
         int i3 = i2 + 1;
         int i4 = i & 127;
@@ -61,8 +56,7 @@ public final class zzach {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int zzc(byte[] bArr, int i, zzacg zzacgVar) {
+    static int zzc(byte[] bArr, int i, zzacg zzacgVar) {
         byte b;
         long j = bArr[i];
         int i2 = i + 1;
@@ -85,19 +79,16 @@ public final class zzach {
         return i3;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int zzd(byte[] bArr, int i) {
+    static int zzd(byte[] bArr, int i) {
         int i2 = (bArr[i + 1] & 255) << 8;
         return ((bArr[i + 3] & 255) << 24) | i2 | (bArr[i] & 255) | ((bArr[i + 2] & 255) << 16);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static long zze(byte[] bArr, int i) {
+    static long zze(byte[] bArr, int i) {
         return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24) | ((bArr[i + 4] & 255) << 32) | ((bArr[i + 5] & 255) << 40) | ((bArr[i + 6] & 255) << 48) | ((bArr[i + 7] & 255) << 56);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int zzf(byte[] bArr, int i, zzacg zzacgVar) throws zzaeh {
+    static int zzf(byte[] bArr, int i, zzacg zzacgVar) throws zzaeh {
         int zza2 = zza(bArr, i, zzacgVar);
         int i2 = zzacgVar.zza;
         if (i2 >= 0) {
@@ -111,8 +102,7 @@ public final class zzach {
         throw new zzaeh("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int zzg(byte[] bArr, int i, zzacg zzacgVar) throws zzaeh {
+    static int zzg(byte[] bArr, int i, zzacg zzacgVar) throws zzaeh {
         int zza2 = zza(bArr, i, zzacgVar);
         int i2 = zzacgVar.zza;
         if (i2 < 0) {
@@ -129,8 +119,7 @@ public final class zzach {
         throw new zzaeh("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int zzh(zzafp zzafpVar, byte[] bArr, int i, int i2, zzacg zzacgVar) throws IOException {
+    static int zzh(zzafp zzafpVar, byte[] bArr, int i, int i2, zzacg zzacgVar) throws IOException {
         Object zza2 = zzafpVar.zza();
         int zzj = zzj(zza2, zzafpVar, bArr, i, i2, zzacgVar);
         zzafpVar.zzk(zza2);
@@ -138,8 +127,7 @@ public final class zzach {
         return zzj;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int zzi(zzafp zzafpVar, byte[] bArr, int i, int i2, int i3, zzacg zzacgVar) throws IOException {
+    static int zzi(zzafp zzafpVar, byte[] bArr, int i, int i2, int i3, zzacg zzacgVar) throws IOException {
         Object zza2 = zzafpVar.zza();
         int zzk = zzk(zza2, zzafpVar, bArr, i, i2, i3, zzacgVar);
         zzafpVar.zzk(zza2);
@@ -147,8 +135,7 @@ public final class zzach {
         return zzk;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int zzj(Object obj, zzafp zzafpVar, byte[] bArr, int i, int i2, zzacg zzacgVar) throws IOException {
+    static int zzj(Object obj, zzafp zzafpVar, byte[] bArr, int i, int i2, zzacg zzacgVar) throws IOException {
         int i3 = i + 1;
         int i4 = bArr[i];
         if (i4 < 0) {
@@ -169,8 +156,7 @@ public final class zzach {
         return i7;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int zzk(Object obj, zzafp zzafpVar, byte[] bArr, int i, int i2, int i3, zzacg zzacgVar) throws IOException {
+    static int zzk(Object obj, zzafp zzafpVar, byte[] bArr, int i, int i2, int i3, zzacg zzacgVar) throws IOException {
         int i4 = zzacgVar.zze + 1;
         zzacgVar.zze = i4;
         zzq(i4);
@@ -180,8 +166,7 @@ public final class zzach {
         return zzi;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int zzl(int i, byte[] bArr, int i2, int i3, zzaef zzaefVar, zzacg zzacgVar) {
+    static int zzl(int i, byte[] bArr, int i2, int i3, zzaef zzaefVar, zzacg zzacgVar) {
         zzadv zzadvVar = (zzadv) zzaefVar;
         int zza2 = zza(bArr, i2, zzacgVar);
         zzadvVar.zzh(zzacgVar.zza);
@@ -196,8 +181,7 @@ public final class zzach {
         return zza2;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int zzm(byte[] bArr, int i, zzaef zzaefVar, zzacg zzacgVar) throws IOException {
+    static int zzm(byte[] bArr, int i, zzaef zzaefVar, zzacg zzacgVar) throws IOException {
         zzadv zzadvVar = (zzadv) zzaefVar;
         int zza2 = zza(bArr, i, zzacgVar);
         int i2 = zzacgVar.zza + zza2;
@@ -211,8 +195,7 @@ public final class zzach {
         throw new zzaeh("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int zzn(zzafp zzafpVar, int i, byte[] bArr, int i2, int i3, zzaef zzaefVar, zzacg zzacgVar) throws IOException {
+    static int zzn(zzafp zzafpVar, int i, byte[] bArr, int i2, int i3, zzaef zzaefVar, zzacg zzacgVar) throws IOException {
         int zzh = zzh(zzafpVar, bArr, i2, i3, zzacgVar);
         zzaefVar.add(zzacgVar.zzc);
         while (zzh < i3) {
@@ -226,8 +209,7 @@ public final class zzach {
         return zzh;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int zzo(int i, byte[] bArr, int i2, int i3, zzaga zzagaVar, zzacg zzacgVar) throws zzaeh {
+    static int zzo(int i, byte[] bArr, int i2, int i3, zzaga zzagaVar, zzacg zzacgVar) throws zzaeh {
         if ((i >>> 3) != 0) {
             int i4 = i & 7;
             if (i4 == 0) {
@@ -290,8 +272,7 @@ public final class zzach {
         throw new zzaeh("Protocol message contained an invalid tag (zero).");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int zzp(int i, byte[] bArr, int i2, int i3, zzacg zzacgVar) throws zzaeh {
+    static int zzp(int i, byte[] bArr, int i2, int i3, zzacg zzacgVar) throws zzaeh {
         if ((i >>> 3) != 0) {
             int i4 = i & 7;
             if (i4 != 0) {

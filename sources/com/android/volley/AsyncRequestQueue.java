@@ -18,7 +18,6 @@ import java.util.concurrent.ScheduledThreadPoolExecutor;
 import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
-/* loaded from: classes3.dex */
 public class AsyncRequestQueue extends RequestQueue {
     private static final int DEFAULT_BLOCKING_THREAD_POOL_SIZE = 4;
     private final AsyncCache mAsyncCache;
@@ -32,7 +31,6 @@ public class AsyncRequestQueue extends RequestQueue {
     private final List<Request<?>> mRequestsAwaitingCacheInitialization;
     private final WaitingRequestManager mWaitingRequestManager;
 
-    /* loaded from: classes3.dex */
     public static abstract class ExecutorFactory {
         public abstract ExecutorService createBlockingExecutor(BlockingQueue<Runnable> blockingQueue);
 
@@ -52,7 +50,7 @@ public class AsyncRequestQueue extends RequestQueue {
         this.mExecutorFactory = executorFactory;
     }
 
-    @Override // com.android.volley.RequestQueue
+    @Override
     public void start() {
         stop();
         this.mNonBlockingExecutor = this.mExecutorFactory.createNonBlockingExecutor(getBlockingQueue());
@@ -62,11 +60,11 @@ public class AsyncRequestQueue extends RequestQueue {
         this.mNetwork.setNonBlockingExecutor(this.mNonBlockingExecutor);
         this.mNetwork.setNonBlockingScheduledExecutor(this.mNonBlockingScheduledExecutor);
         if (this.mAsyncCache != null) {
-            this.mNonBlockingExecutor.execute(new Runnable() { // from class: com.android.volley.AsyncRequestQueue.1
-                @Override // java.lang.Runnable
+            this.mNonBlockingExecutor.execute(new Runnable() {
+                @Override
                 public void run() {
-                    AsyncRequestQueue.this.mAsyncCache.initialize(new AsyncCache.OnWriteCompleteCallback() { // from class: com.android.volley.AsyncRequestQueue.1.1
-                        @Override // com.android.volley.AsyncCache.OnWriteCompleteCallback
+                    AsyncRequestQueue.this.mAsyncCache.initialize(new AsyncCache.OnWriteCompleteCallback() {
+                        @Override
                         public void onWriteComplete() {
                             AsyncRequestQueue.this.onCacheInitializationComplete();
                         }
@@ -74,12 +72,12 @@ public class AsyncRequestQueue extends RequestQueue {
                 }
             });
         } else {
-            this.mBlockingExecutor.execute(new Runnable() { // from class: com.android.volley.AsyncRequestQueue.2
-                @Override // java.lang.Runnable
+            this.mBlockingExecutor.execute(new Runnable() {
+                @Override
                 public void run() {
                     AsyncRequestQueue.this.getCache().initialize();
-                    AsyncRequestQueue.this.mNonBlockingExecutor.execute(new Runnable() { // from class: com.android.volley.AsyncRequestQueue.2.1
-                        @Override // java.lang.Runnable
+                    AsyncRequestQueue.this.mNonBlockingExecutor.execute(new Runnable() {
+                        @Override
                         public void run() {
                             AsyncRequestQueue.this.onCacheInitializationComplete();
                         }
@@ -89,7 +87,7 @@ public class AsyncRequestQueue extends RequestQueue {
         }
     }
 
-    @Override // com.android.volley.RequestQueue
+    @Override
     public void stop() {
         ExecutorService executorService = this.mNonBlockingExecutor;
         if (executorService != null) {
@@ -108,7 +106,7 @@ public class AsyncRequestQueue extends RequestQueue {
         }
     }
 
-    @Override // com.android.volley.RequestQueue
+    @Override
     <T> void beginRequest(Request<T> request) {
         if (!this.mIsCacheInitialized) {
             synchronized (this.mCacheInitializationLock) {
@@ -130,7 +128,6 @@ public class AsyncRequestQueue extends RequestQueue {
         sendRequestOverNetwork(request);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void onCacheInitializationComplete() {
         ArrayList<Request> arrayList;
         synchronized (this.mCacheInitializationLock) {
@@ -143,20 +140,17 @@ public class AsyncRequestQueue extends RequestQueue {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.android.volley.RequestQueue
-    public <T> void sendRequestOverNetwork(Request<T> request) {
+    @Override
+    <T> void sendRequestOverNetwork(Request<T> request) {
         this.mNonBlockingExecutor.execute(new NetworkTask(request));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public class CacheTask<T> extends RequestTask<T> {
+    private class CacheTask<T> extends RequestTask<T> {
         CacheTask(Request<T> request) {
             super(request);
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             if (this.mRequest.isCanceled()) {
                 this.mRequest.finish("cache-discard-canceled");
@@ -166,8 +160,8 @@ public class AsyncRequestQueue extends RequestQueue {
             AsyncCache asyncCache = AsyncRequestQueue.this.mAsyncCache;
             AsyncRequestQueue asyncRequestQueue = AsyncRequestQueue.this;
             if (asyncCache != null) {
-                asyncRequestQueue.mAsyncCache.get(this.mRequest.getCacheKey(), new AsyncCache.OnGetCompleteCallback() { // from class: com.android.volley.AsyncRequestQueue.CacheTask.1
-                    @Override // com.android.volley.AsyncCache.OnGetCompleteCallback
+                asyncRequestQueue.mAsyncCache.get(this.mRequest.getCacheKey(), new AsyncCache.OnGetCompleteCallback() {
+                    @Override
                     public void onGetComplete(Cache.Entry entry) {
                         AsyncRequestQueue.this.handleEntry(entry, CacheTask.this.mRequest);
                     }
@@ -178,7 +172,6 @@ public class AsyncRequestQueue extends RequestQueue {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void handleEntry(Cache.Entry entry, Request<?> request) {
         if (entry == null) {
             request.addMarker("cache-miss");
@@ -201,9 +194,7 @@ public class AsyncRequestQueue extends RequestQueue {
         this.mBlockingExecutor.execute(new CacheParseTask(request, entry, currentTimeMillis));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public class CacheParseTask<T> extends RequestTask<T> {
+    private class CacheParseTask<T> extends RequestTask<T> {
         Cache.Entry entry;
         long startTimeMillis;
 
@@ -213,7 +204,7 @@ public class AsyncRequestQueue extends RequestQueue {
             this.startTimeMillis = j;
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             this.mRequest.addMarker("cache-hit");
             Response<T> parseNetworkResponse = this.mRequest.parseNetworkResponse(new NetworkResponse(200, this.entry.data, false, 0L, this.entry.allResponseHeaders));
@@ -228,8 +219,8 @@ public class AsyncRequestQueue extends RequestQueue {
             boolean maybeAddToWaitingRequests = AsyncRequestQueue.this.mWaitingRequestManager.maybeAddToWaitingRequests(this.mRequest);
             AsyncRequestQueue asyncRequestQueue = AsyncRequestQueue.this;
             if (!maybeAddToWaitingRequests) {
-                asyncRequestQueue.getResponseDelivery().postResponse(this.mRequest, parseNetworkResponse, new Runnable() { // from class: com.android.volley.AsyncRequestQueue.CacheParseTask.1
-                    @Override // java.lang.Runnable
+                asyncRequestQueue.getResponseDelivery().postResponse(this.mRequest, parseNetworkResponse, new Runnable() {
+                    @Override
                     public void run() {
                         AsyncRequestQueue.this.sendRequestOverNetwork(CacheParseTask.this.mRequest);
                     }
@@ -240,7 +231,6 @@ public class AsyncRequestQueue extends RequestQueue {
         }
     }
 
-    /* loaded from: classes3.dex */
     private class ParseErrorTask<T> extends RequestTask<T> {
         VolleyError volleyError;
 
@@ -249,21 +239,19 @@ public class AsyncRequestQueue extends RequestQueue {
             this.volleyError = volleyError;
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             AsyncRequestQueue.this.getResponseDelivery().postError(this.mRequest, this.mRequest.parseNetworkError(this.volleyError));
             this.mRequest.notifyListenerResponseNotUsable();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public class NetworkTask<T> extends RequestTask<T> {
+    private class NetworkTask<T> extends RequestTask<T> {
         NetworkTask(Request<T> request) {
             super(request);
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             if (this.mRequest.isCanceled()) {
                 this.mRequest.finish("network-discard-cancelled");
@@ -272,8 +260,8 @@ public class AsyncRequestQueue extends RequestQueue {
             }
             final long elapsedRealtime = SystemClock.elapsedRealtime();
             this.mRequest.addMarker("network-queue-take");
-            AsyncRequestQueue.this.mNetwork.performRequest(this.mRequest, new AsyncNetwork.OnRequestComplete() { // from class: com.android.volley.AsyncRequestQueue.NetworkTask.1
-                @Override // com.android.volley.AsyncNetwork.OnRequestComplete
+            AsyncRequestQueue.this.mNetwork.performRequest(this.mRequest, new AsyncNetwork.OnRequestComplete() {
+                @Override
                 public void onSuccess(NetworkResponse networkResponse) {
                     NetworkTask.this.mRequest.addMarker("network-http-complete");
                     if (!networkResponse.notModified || !NetworkTask.this.mRequest.hasHadResponseDelivered()) {
@@ -284,7 +272,7 @@ public class AsyncRequestQueue extends RequestQueue {
                     NetworkTask.this.mRequest.notifyListenerResponseNotUsable();
                 }
 
-                @Override // com.android.volley.AsyncNetwork.OnRequestComplete
+                @Override
                 public void onError(VolleyError volleyError) {
                     volleyError.setNetworkTimeMs(SystemClock.elapsedRealtime() - elapsedRealtime);
                     AsyncRequestQueue.this.mBlockingExecutor.execute(new ParseErrorTask(NetworkTask.this.mRequest, volleyError));
@@ -293,7 +281,6 @@ public class AsyncRequestQueue extends RequestQueue {
         }
     }
 
-    /* loaded from: classes3.dex */
     private class NetworkParseTask<T> extends RequestTask<T> {
         NetworkResponse networkResponse;
 
@@ -302,7 +289,7 @@ public class AsyncRequestQueue extends RequestQueue {
             this.networkResponse = networkResponse;
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             Response<T> parseNetworkResponse = this.mRequest.parseNetworkResponse(this.networkResponse);
             this.mRequest.addMarker("network-parse-complete");
@@ -320,7 +307,6 @@ public class AsyncRequestQueue extends RequestQueue {
         }
     }
 
-    /* loaded from: classes3.dex */
     private class CachePutTask<T> extends RequestTask<T> {
         Response<?> response;
 
@@ -329,13 +315,13 @@ public class AsyncRequestQueue extends RequestQueue {
             this.response = response;
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             AsyncCache asyncCache = AsyncRequestQueue.this.mAsyncCache;
             AsyncRequestQueue asyncRequestQueue = AsyncRequestQueue.this;
             if (asyncCache != null) {
-                asyncRequestQueue.mAsyncCache.put(this.mRequest.getCacheKey(), this.response.cacheEntry, new AsyncCache.OnWriteCompleteCallback() { // from class: com.android.volley.AsyncRequestQueue.CachePutTask.1
-                    @Override // com.android.volley.AsyncCache.OnWriteCompleteCallback
+                asyncRequestQueue.mAsyncCache.put(this.mRequest.getCacheKey(), this.response.cacheEntry, new AsyncCache.OnWriteCompleteCallback() {
+                    @Override
                     public void onWriteComplete() {
                         AsyncRequestQueue.this.finishRequest(CachePutTask.this.mRequest, CachePutTask.this.response, true);
                     }
@@ -347,7 +333,6 @@ public class AsyncRequestQueue extends RequestQueue {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void finishRequest(Request<?> request, Response<?> response, boolean z) {
         if (z) {
             request.addMarker("network-cache-written");
@@ -358,8 +343,8 @@ public class AsyncRequestQueue extends RequestQueue {
     }
 
     private static PriorityBlockingQueue<Runnable> getBlockingQueue() {
-        return new PriorityBlockingQueue<>(11, new Comparator<Runnable>() { // from class: com.android.volley.AsyncRequestQueue.3
-            @Override // java.util.Comparator
+        return new PriorityBlockingQueue<>(11, new Comparator<Runnable>() {
+            @Override
             public int compare(Runnable runnable, Runnable runnable2) {
                 if (!(runnable instanceof RequestTask)) {
                     return runnable2 instanceof RequestTask ? -1 : 0;
@@ -372,7 +357,6 @@ public class AsyncRequestQueue extends RequestQueue {
         });
     }
 
-    /* loaded from: classes3.dex */
     public static class Builder {
         private final AsyncNetwork mNetwork;
         private AsyncCache mAsyncCache = null;
@@ -408,18 +392,18 @@ public class AsyncRequestQueue extends RequestQueue {
         }
 
         private ExecutorFactory getDefaultExecutorFactory() {
-            return new ExecutorFactory() { // from class: com.android.volley.AsyncRequestQueue.Builder.1
-                @Override // com.android.volley.AsyncRequestQueue.ExecutorFactory
+            return new ExecutorFactory() {
+                @Override
                 public ExecutorService createNonBlockingExecutor(BlockingQueue<Runnable> blockingQueue) {
                     return getNewThreadPoolExecutor(1, "Non-BlockingExecutor", blockingQueue);
                 }
 
-                @Override // com.android.volley.AsyncRequestQueue.ExecutorFactory
+                @Override
                 public ExecutorService createBlockingExecutor(BlockingQueue<Runnable> blockingQueue) {
                     return getNewThreadPoolExecutor(4, "BlockingExecutor", blockingQueue);
                 }
 
-                @Override // com.android.volley.AsyncRequestQueue.ExecutorFactory
+                @Override
                 public ScheduledExecutorService createNonBlockingScheduledExecutor() {
                     return new ScheduledThreadPoolExecutor(0, getThreadFactory("ScheduledExecutor"));
                 }
@@ -429,8 +413,8 @@ public class AsyncRequestQueue extends RequestQueue {
                 }
 
                 private ThreadFactory getThreadFactory(final String str) {
-                    return new ThreadFactory() { // from class: com.android.volley.AsyncRequestQueue.Builder.1.1
-                        @Override // java.util.concurrent.ThreadFactory
+                    return new ThreadFactory() {
+                        @Override
                         public Thread newThread(Runnable runnable) {
                             Thread newThread = Executors.defaultThreadFactory().newThread(runnable);
                             newThread.setName("Volley-" + str);
@@ -459,37 +443,36 @@ public class AsyncRequestQueue extends RequestQueue {
         }
     }
 
-    /* loaded from: classes3.dex */
     private static class ThrowingCache implements Cache {
         private ThrowingCache() {
         }
 
-        @Override // com.android.volley.Cache
+        @Override
         public Cache.Entry get(String str) {
             throw new UnsupportedOperationException();
         }
 
-        @Override // com.android.volley.Cache
+        @Override
         public void put(String str, Cache.Entry entry) {
             throw new UnsupportedOperationException();
         }
 
-        @Override // com.android.volley.Cache
+        @Override
         public void initialize() {
             throw new UnsupportedOperationException();
         }
 
-        @Override // com.android.volley.Cache
+        @Override
         public void invalidate(String str, boolean z) {
             throw new UnsupportedOperationException();
         }
 
-        @Override // com.android.volley.Cache
+        @Override
         public void remove(String str) {
             throw new UnsupportedOperationException();
         }
 
-        @Override // com.android.volley.Cache
+        @Override
         public void clear() {
             throw new UnsupportedOperationException();
         }

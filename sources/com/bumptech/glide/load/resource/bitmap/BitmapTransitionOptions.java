@@ -6,7 +6,6 @@ import com.bumptech.glide.TransitionOptions;
 import com.bumptech.glide.request.transition.BitmapTransitionFactory;
 import com.bumptech.glide.request.transition.DrawableCrossFadeFactory;
 import com.bumptech.glide.request.transition.TransitionFactory;
-/* loaded from: classes4.dex */
 public final class BitmapTransitionOptions extends TransitionOptions<BitmapTransitionOptions, Bitmap> {
     public static BitmapTransitionOptions withCrossFade() {
         return new BitmapTransitionOptions().crossFade();
@@ -52,12 +51,12 @@ public final class BitmapTransitionOptions extends TransitionOptions<BitmapTrans
         return transitionUsing(builder.build());
     }
 
-    @Override // com.bumptech.glide.TransitionOptions
+    @Override
     public boolean equals(Object obj) {
         return (obj instanceof BitmapTransitionOptions) && super.equals(obj);
     }
 
-    @Override // com.bumptech.glide.TransitionOptions
+    @Override
     public int hashCode() {
         return super.hashCode();
     }

@@ -23,7 +23,6 @@ import java.util.concurrent.atomic.AtomicReference;
 import org.reactivestreams.Publisher;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowablePublishAlt<T> extends ConnectableFlowable<T> implements HasUpstreamPublisher<T>, ResettableConnectable {
     final int bufferSize;
     final AtomicReference<PublishConnection<T>> current = new AtomicReference<>();
@@ -34,7 +33,7 @@ public final class FlowablePublishAlt<T> extends ConnectableFlowable<T> implemen
         this.bufferSize = i;
     }
 
-    @Override // io.reactivex.internal.fuseable.HasUpstreamPublisher
+    @Override
     public Publisher<T> source() {
         return this.source;
     }
@@ -43,7 +42,7 @@ public final class FlowablePublishAlt<T> extends ConnectableFlowable<T> implemen
         return this.bufferSize;
     }
 
-    @Override // io.reactivex.flowables.ConnectableFlowable
+    @Override
     public void connect(Consumer<? super Disposable> consumer) {
         PublishConnection<T> publishConnection;
         while (true) {
@@ -72,7 +71,7 @@ public final class FlowablePublishAlt<T> extends ConnectableFlowable<T> implemen
         }
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super T> subscriber) {
         PublishConnection<T> publishConnection;
         while (true) {
@@ -105,12 +104,11 @@ public final class FlowablePublishAlt<T> extends ConnectableFlowable<T> implemen
         }
     }
 
-    @Override // io.reactivex.internal.disposables.ResettableConnectable
+    @Override
     public void resetIf(Disposable disposable) {
         MutatorMutex$$ExternalSyntheticBackportWithForwarding0.m(this.current, (PublishConnection) disposable, null);
     }
 
-    /* loaded from: classes5.dex */
     static final class PublishConnection<T> extends AtomicInteger implements FlowableSubscriber<T>, Disposable {
         static final InnerSubscription[] EMPTY = new InnerSubscription[0];
         static final InnerSubscription[] TERMINATED = new InnerSubscription[0];
@@ -131,19 +129,19 @@ public final class FlowablePublishAlt<T> extends ConnectableFlowable<T> implemen
             this.bufferSize = i;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.subscribers.getAndSet(TERMINATED);
             MutatorMutex$$ExternalSyntheticBackportWithForwarding0.m(this.current, this, null);
             SubscriptionHelper.cancel(this.upstream);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.subscribers.get() == TERMINATED;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.setOnce(this.upstream, subscription)) {
                 if (subscription instanceof QueueSubscription) {
@@ -167,7 +165,7 @@ public final class FlowablePublishAlt<T> extends ConnectableFlowable<T> implemen
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             if (this.sourceMode == 0 && !this.queue.offer(t)) {
                 onError(new MissingBackpressureException("Prefetch queue is full?!"));
@@ -176,7 +174,7 @@ public final class FlowablePublishAlt<T> extends ConnectableFlowable<T> implemen
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             if (this.done) {
                 RxJavaPlugins.onError(th);
@@ -187,7 +185,7 @@ public final class FlowablePublishAlt<T> extends ConnectableFlowable<T> implemen
             drain();
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             this.done = true;
             drain();
@@ -347,9 +345,7 @@ public final class FlowablePublishAlt<T> extends ConnectableFlowable<T> implemen
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class InnerSubscription<T> extends AtomicLong implements Subscription {
+    static final class InnerSubscription<T> extends AtomicLong implements Subscription {
         private static final long serialVersionUID = 2845000326761540265L;
         final Subscriber<? super T> downstream;
         long emitted;
@@ -360,13 +356,13 @@ public final class FlowablePublishAlt<T> extends ConnectableFlowable<T> implemen
             this.parent = publishConnection;
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             BackpressureHelper.addCancel(this, j);
             this.parent.drain();
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             if (getAndSet(Long.MIN_VALUE) != Long.MIN_VALUE) {
                 this.parent.remove(this);

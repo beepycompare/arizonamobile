@@ -9,18 +9,16 @@ import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableOnBackpressureLatest<T> extends AbstractFlowableWithUpstream<T, T> {
     public FlowableOnBackpressureLatest(Flowable<T> flowable) {
         super(flowable);
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super T> subscriber) {
         this.source.subscribe((FlowableSubscriber) new BackpressureLatestSubscriber(subscriber));
     }
 
-    /* loaded from: classes5.dex */
     static final class BackpressureLatestSubscriber<T> extends AtomicInteger implements FlowableSubscriber<T>, Subscription {
         private static final long serialVersionUID = 163080509307634843L;
         volatile boolean cancelled;
@@ -35,7 +33,7 @@ public final class FlowableOnBackpressureLatest<T> extends AbstractFlowableWithU
             this.downstream = subscriber;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
@@ -44,26 +42,26 @@ public final class FlowableOnBackpressureLatest<T> extends AbstractFlowableWithU
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             this.current.lazySet(t);
             drain();
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             this.error = th;
             this.done = true;
             drain();
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             this.done = true;
             drain();
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             if (SubscriptionHelper.validate(j)) {
                 BackpressureHelper.add(this.requested, j);
@@ -71,7 +69,7 @@ public final class FlowableOnBackpressureLatest<T> extends AbstractFlowableWithU
             }
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             if (this.cancelled) {
                 return;

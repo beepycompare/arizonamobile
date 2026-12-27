@@ -6,9 +6,7 @@ import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: OnFirstVisibleModifier.kt */
 @Metadata(d1 = {"\u0000D\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0000\n\u0002\u0010\u0007\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\b\u000e\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\b\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001B/\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\u0006\u0010\u0005\u001a\u00020\u0006\u0012\b\u0010\u0007\u001a\u0004\u0018\u00010\b\u0012\f\u0010\t\u001a\b\u0012\u0004\u0012\u00020\u000b0\n¢\u0006\u0004\b\f\u0010\rJ\b\u0010\u0016\u001a\u00020\u0002H\u0016J\u0010\u0010\u0017\u001a\u00020\u000b2\u0006\u0010\u0018\u001a\u00020\u0002H\u0016J\f\u0010\u0019\u001a\u00020\u000b*\u00020\u001aH\u0016J\u0013\u0010\u001b\u001a\u00020\u001c2\b\u0010\u001d\u001a\u0004\u0018\u00010\u001eH\u0096\u0002J\b\u0010\u001f\u001a\u00020 H\u0016R\u0011\u0010\u0003\u001a\u00020\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000fR\u0011\u0010\u0005\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u0011R\u0013\u0010\u0007\u001a\u0004\u0018\u00010\b¢\u0006\b\n\u0000\u001a\u0004\b\u0012\u0010\u0013R\u0017\u0010\t\u001a\b\u0012\u0004\u0012\u00020\u000b0\n¢\u0006\b\n\u0000\u001a\u0004\b\u0014\u0010\u0015¨\u0006!"}, d2 = {"Landroidx/compose/ui/layout/OnFirstVisibleElement;", "Landroidx/compose/ui/node/ModifierNodeElement;", "Landroidx/compose/ui/layout/OnFirstVisibleNode;", "minDurationMs", "", "minFractionVisible", "", "viewportBounds", "Landroidx/compose/ui/layout/LayoutBoundsHolder;", "callback", "Lkotlin/Function0;", "", "<init>", "(JFLandroidx/compose/ui/layout/LayoutBoundsHolder;Lkotlin/jvm/functions/Function0;)V", "getMinDurationMs", "()J", "getMinFractionVisible", "()F", "getViewportBounds", "()Landroidx/compose/ui/layout/LayoutBoundsHolder;", "getCallback", "()Lkotlin/jvm/functions/Function0;", "create", "update", "node", "inspectableProperties", "Landroidx/compose/ui/platform/InspectorInfo;", "equals", "", "other", "", "hashCode", "", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
 final class OnFirstVisibleElement extends ModifierNodeElement<OnFirstVisibleNode> {
     private final Function0<Unit> callback;
     private final long minDurationMs;
@@ -38,12 +36,12 @@ final class OnFirstVisibleElement extends ModifierNodeElement<OnFirstVisibleNode
         return this.callback;
     }
 
-    @Override // androidx.compose.ui.node.ModifierNodeElement
+    @Override
     public OnFirstVisibleNode create() {
         return new OnFirstVisibleNode(this.minDurationMs, this.minFractionVisible, this.viewportBounds, this.callback);
     }
 
-    @Override // androidx.compose.ui.node.ModifierNodeElement
+    @Override
     public void update(OnFirstVisibleNode onFirstVisibleNode) {
         onFirstVisibleNode.setMinDurationMs(this.minDurationMs);
         onFirstVisibleNode.setMinFractionVisible(this.minFractionVisible);
@@ -52,7 +50,7 @@ final class OnFirstVisibleElement extends ModifierNodeElement<OnFirstVisibleNode
         onFirstVisibleNode.forceUpdate();
     }
 
-    @Override // androidx.compose.ui.node.ModifierNodeElement
+    @Override
     public void inspectableProperties(InspectorInfo inspectorInfo) {
         inspectorInfo.setName("onFirstVisible");
         inspectorInfo.getProperties().set("minDurationMs", Long.valueOf(this.minDurationMs));
@@ -61,7 +59,7 @@ final class OnFirstVisibleElement extends ModifierNodeElement<OnFirstVisibleNode
         inspectorInfo.getProperties().set("callback", this.callback);
     }
 
-    @Override // androidx.compose.ui.node.ModifierNodeElement
+    @Override
     public boolean equals(Object obj) {
         if (this == obj) {
             return true;
@@ -73,7 +71,7 @@ final class OnFirstVisibleElement extends ModifierNodeElement<OnFirstVisibleNode
         return false;
     }
 
-    @Override // androidx.compose.ui.node.ModifierNodeElement
+    @Override
     public int hashCode() {
         int hashCode = ((Long.hashCode(this.minDurationMs) * 31) + Float.hashCode(this.minFractionVisible)) * 31;
         LayoutBoundsHolder layoutBoundsHolder = this.viewportBounds;

@@ -1,33 +1,31 @@
 package com.google.android.gms.internal.measurement;
-/* compiled from: com.google.android.gms:play-services-measurement-base@@23.2.0 */
-/* loaded from: classes4.dex */
 final class zzads implements zzadj {
-    @Override // java.lang.Comparable
-    public final /* bridge */ /* synthetic */ int compareTo(Object obj) {
+    @Override
+    public final int compareTo(Object obj) {
         throw null;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzadj
+    @Override
     public final int zza() {
         throw null;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzadj
+    @Override
     public final zzagm zzb() {
         throw null;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzadj
+    @Override
     public final zzagn zzc() {
         throw null;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzadj
+    @Override
     public final boolean zzd() {
         throw null;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzadj
+    @Override
     public final boolean zze() {
         throw null;
     }

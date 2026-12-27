@@ -4,14 +4,11 @@ import android.util.Log;
 import androidx.datastore.core.DataStore;
 import androidx.savedstate.serialization.ClassDiscriminatorModeKt;
 import com.google.firebase.annotations.concurrent.Background;
-import com.google.firebase.sessions.api.FirebaseSessionsDependencies;
-import com.google.firebase.sessions.api.SessionSubscriber;
 import com.google.firebase.sessions.settings.SessionsSettings;
 import java.util.Map;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 import kotlin.Metadata;
-import kotlin.NoWhenBranchMatchedException;
 import kotlin.ResultKt;
 import kotlin.Unit;
 import kotlin.coroutines.Continuation;
@@ -32,10 +29,8 @@ import kotlinx.coroutines.CoroutineScopeKt;
 import kotlinx.coroutines.flow.Flow;
 import kotlinx.coroutines.flow.FlowCollector;
 import kotlinx.coroutines.flow.FlowKt;
-/* compiled from: SharedSessionRepository.kt */
 @Singleton
 @Metadata(d1 = {"\u0000X\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0010\u000b\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u000b\b\u0001\u0018\u00002\u00020\u0001:\u00010BI\b\u0007\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\u0006\u0010\b\u001a\u00020\t\u0012\f\u0010\n\u001a\b\u0012\u0004\u0012\u00020\f0\u000b\u0012\u0006\u0010\r\u001a\u00020\u000e\u0012\b\b\u0001\u0010\u000f\u001a\u00020\u0010¢\u0006\u0004\b\u0011\u0010\u0012J\b\u0010%\u001a\u00020&H\u0016J\b\u0010'\u001a\u00020&H\u0016J\u001e\u0010(\u001a\u00020&2\u0006\u0010)\u001a\u00020$2\u0006\u0010*\u001a\u00020\u001eH\u0082@¢\u0006\u0002\u0010+J\u0010\u0010,\u001a\u00020\u00192\u0006\u0010-\u001a\u00020\fH\u0002J\u0010\u0010.\u001a\u00020\u00192\u0006\u0010-\u001a\u00020\fH\u0002J\u0010\u0010/\u001a\u00020\u00192\u0006\u0010-\u001a\u00020\fH\u0002R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\n\u001a\b\u0012\u0004\u0012\u00020\f0\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u000eX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0010X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\u0013\u001a\u00020\fX\u0080.¢\u0006\u000e\n\u0000\u001a\u0004\b\u0014\u0010\u0015\"\u0004\b\u0016\u0010\u0017R\u001e\u0010\u001a\u001a\u00020\u00192\u0006\u0010\u0018\u001a\u00020\u0019@RX\u0096\u000e¢\u0006\b\n\u0000\u001a\u0004\b\u001a\u0010\u001bR\u000e\u0010\u001c\u001a\u00020\u0019X\u0082\u000e¢\u0006\u0002\n\u0000R\u001a\u0010\u001d\u001a\u00020\u001eX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u001f\u0010 \"\u0004\b!\u0010\"R\u000e\u0010#\u001a\u00020$X\u0082\u000e¢\u0006\u0002\n\u0000¨\u00061"}, d2 = {"Lcom/google/firebase/sessions/SharedSessionRepositoryImpl;", "Lcom/google/firebase/sessions/SharedSessionRepository;", "sessionsSettings", "Lcom/google/firebase/sessions/settings/SessionsSettings;", "sessionGenerator", "Lcom/google/firebase/sessions/SessionGenerator;", "sessionFirelogPublisher", "Lcom/google/firebase/sessions/SessionFirelogPublisher;", "timeProvider", "Lcom/google/firebase/sessions/TimeProvider;", "sessionDataStore", "Landroidx/datastore/core/DataStore;", "Lcom/google/firebase/sessions/SessionData;", "processDataManager", "Lcom/google/firebase/sessions/ProcessDataManager;", "backgroundDispatcher", "Lkotlin/coroutines/CoroutineContext;", "<init>", "(Lcom/google/firebase/sessions/settings/SessionsSettings;Lcom/google/firebase/sessions/SessionGenerator;Lcom/google/firebase/sessions/SessionFirelogPublisher;Lcom/google/firebase/sessions/TimeProvider;Landroidx/datastore/core/DataStore;Lcom/google/firebase/sessions/ProcessDataManager;Lkotlin/coroutines/CoroutineContext;)V", "localSessionData", "getLocalSessionData$com_google_firebase_firebase_sessions", "()Lcom/google/firebase/sessions/SessionData;", "setLocalSessionData$com_google_firebase_firebase_sessions", "(Lcom/google/firebase/sessions/SessionData;)V", "value", "", "isInForeground", "()Z", "pendingForegroundCheck", "previousNotificationType", "Lcom/google/firebase/sessions/SharedSessionRepositoryImpl$NotificationType;", "getPreviousNotificationType$com_google_firebase_firebase_sessions", "()Lcom/google/firebase/sessions/SharedSessionRepositoryImpl$NotificationType;", "setPreviousNotificationType$com_google_firebase_firebase_sessions", "(Lcom/google/firebase/sessions/SharedSessionRepositoryImpl$NotificationType;)V", "previousSessionId", "", "appBackground", "", "appForeground", "notifySubscribers", "sessionId", ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "(Ljava/lang/String;Lcom/google/firebase/sessions/SharedSessionRepositoryImpl$NotificationType;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "isSessionExpired", "sessionData", "isColdStart", "isMyProcessStale", "NotificationType", "com.google.firebase-firebase-sessions"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class SharedSessionRepositoryImpl implements SharedSessionRepository {
     private final CoroutineContext backgroundDispatcher;
     private boolean isInForeground;
@@ -50,11 +45,9 @@ public final class SharedSessionRepositoryImpl implements SharedSessionRepositor
     private final SessionsSettings sessionsSettings;
     private final TimeProvider timeProvider;
 
-    /* compiled from: SharedSessionRepository.kt */
     @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes5.dex */
-    public /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+    public class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
 
         static {
             int[] iArr = new int[NotificationType.values().length];
@@ -105,23 +98,19 @@ public final class SharedSessionRepositoryImpl implements SharedSessionRepositor
         this.localSessionData = sessionData;
     }
 
-    @Override // com.google.firebase.sessions.SharedSessionRepository
+    @Override
     public boolean isInForeground() {
         return this.isInForeground;
     }
 
-    /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-    /* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-    /* compiled from: SharedSessionRepository.kt */
     @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\b\u0005\b\u0080\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003j\u0002\b\u0004j\u0002\b\u0005¨\u0006\u0006"}, d2 = {"Lcom/google/firebase/sessions/SharedSessionRepositoryImpl$NotificationType;", "", "<init>", "(Ljava/lang/String;I)V", "GENERAL", "FALLBACK", "com.google.firebase-firebase-sessions"}, k = 1, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class NotificationType {
-        private static final /* synthetic */ EnumEntries $ENTRIES;
-        private static final /* synthetic */ NotificationType[] $VALUES;
+        private static final EnumEntries $ENTRIES;
+        private static final NotificationType[] $VALUES;
         public static final NotificationType GENERAL = new NotificationType("GENERAL", 0);
         public static final NotificationType FALLBACK = new NotificationType("FALLBACK", 1);
 
-        private static final /* synthetic */ NotificationType[] $values() {
+        private static final NotificationType[] $values() {
             return new NotificationType[]{GENERAL, FALLBACK};
         }
 
@@ -156,11 +145,8 @@ public final class SharedSessionRepositoryImpl implements SharedSessionRepositor
         this.previousNotificationType = notificationType;
     }
 
-    /* compiled from: SharedSessionRepository.kt */
     @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 0, 0}, xi = 48)
     @DebugMetadata(c = "com.google.firebase.sessions.SharedSessionRepositoryImpl$1", f = "SharedSessionRepository.kt", i = {}, l = {96}, m = "invokeSuspend", n = {}, s = {})
-    /* renamed from: com.google.firebase.sessions.SharedSessionRepositoryImpl$1  reason: invalid class name */
-    /* loaded from: classes5.dex */
     static final class AnonymousClass1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
         int label;
 
@@ -168,28 +154,28 @@ public final class SharedSessionRepositoryImpl implements SharedSessionRepositor
             super(2, continuation);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
             return new AnonymousClass1(continuation);
         }
 
-        @Override // kotlin.jvm.functions.Function2
+        @Override
         public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
             return ((AnonymousClass1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         public final Object invokeSuspend(Object obj) {
             Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
             int i = this.label;
             if (i == 0) {
                 ResultKt.throwOnFailure(obj);
-                Flow m11541catch = FlowKt.m11541catch(SharedSessionRepositoryImpl.this.sessionDataStore.getData(), new C00671(SharedSessionRepositoryImpl.this, null));
+                Flow m11542catch = FlowKt.m11542catch(SharedSessionRepositoryImpl.this.sessionDataStore.getData(), new C00671(SharedSessionRepositoryImpl.this, null));
                 final SharedSessionRepositoryImpl sharedSessionRepositoryImpl = SharedSessionRepositoryImpl.this;
                 this.label = 1;
-                if (m11541catch.collect(new FlowCollector() { // from class: com.google.firebase.sessions.SharedSessionRepositoryImpl.1.2
-                    @Override // kotlinx.coroutines.flow.FlowCollector
-                    public /* bridge */ /* synthetic */ Object emit(Object obj2, Continuation continuation) {
+                if (m11542catch.collect(new FlowCollector() {
+                    @Override
+                    public Object emit(Object obj2, Continuation continuation) {
                         return emit((SessionData) obj2, (Continuation<? super Unit>) continuation);
                     }
 
@@ -213,25 +199,20 @@ public final class SharedSessionRepositoryImpl implements SharedSessionRepositor
             return Unit.INSTANCE;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* compiled from: SharedSessionRepository.kt */
         @Metadata(d1 = {"\u0000\u0014\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0003\u0010\u0000\u001a\u00020\u0001*\b\u0012\u0004\u0012\u00020\u00030\u00022\u0006\u0010\u0004\u001a\u00020\u0005H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/flow/FlowCollector;", "Lcom/google/firebase/sessions/SessionData;", "it", ""}, k = 3, mv = {2, 0, 0}, xi = 48)
         @DebugMetadata(c = "com.google.firebase.sessions.SharedSessionRepositoryImpl$1$1", f = "SharedSessionRepository.kt", i = {}, l = {94}, m = "invokeSuspend", n = {}, s = {})
-        /* renamed from: com.google.firebase.sessions.SharedSessionRepositoryImpl$1$1  reason: invalid class name and collision with other inner class name */
-        /* loaded from: classes5.dex */
-        public static final class C00671 extends SuspendLambda implements Function3<FlowCollector<? super SessionData>, Throwable, Continuation<? super Unit>, Object> {
-            private /* synthetic */ Object L$0;
-            /* synthetic */ Object L$1;
+        static final class C00671 extends SuspendLambda implements Function3<FlowCollector<? super SessionData>, Throwable, Continuation<? super Unit>, Object> {
+            private Object L$0;
+            Object L$1;
             int label;
-            final /* synthetic */ SharedSessionRepositoryImpl this$0;
+            final SharedSessionRepositoryImpl this$0;
 
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
             C00671(SharedSessionRepositoryImpl sharedSessionRepositoryImpl, Continuation<? super C00671> continuation) {
                 super(3, continuation);
                 this.this$0 = sharedSessionRepositoryImpl;
             }
 
-            @Override // kotlin.jvm.functions.Function3
+            @Override
             public final Object invoke(FlowCollector<? super SessionData> flowCollector, Throwable th, Continuation<? super Unit> continuation) {
                 C00671 c00671 = new C00671(this.this$0, continuation);
                 c00671.L$0 = flowCollector;
@@ -239,7 +220,7 @@ public final class SharedSessionRepositoryImpl implements SharedSessionRepositor
                 return c00671.invokeSuspend(Unit.INSTANCE);
             }
 
-            @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+            @Override
             public final Object invokeSuspend(Object obj) {
                 Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
                 int i = this.label;
@@ -262,7 +243,7 @@ public final class SharedSessionRepositoryImpl implements SharedSessionRepositor
         }
     }
 
-    @Override // com.google.firebase.sessions.SharedSessionRepository
+    @Override
     public void appBackground() {
         this.isInForeground = false;
         if (this.localSessionData == null) {
@@ -273,7 +254,7 @@ public final class SharedSessionRepositoryImpl implements SharedSessionRepositor
         BuildersKt__Builders_commonKt.launch$default(CoroutineScopeKt.CoroutineScope(this.backgroundDispatcher), null, null, new SharedSessionRepositoryImpl$appBackground$1(this, null), 3, null);
     }
 
-    @Override // com.google.firebase.sessions.SharedSessionRepository
+    @Override
     public void appForeground() {
         this.isInForeground = true;
         if (this.localSessionData == null) {
@@ -288,77 +269,122 @@ public final class SharedSessionRepositoryImpl implements SharedSessionRepositor
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0024  */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x003c  */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x006f  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final Object notifySubscribers(String str, NotificationType notificationType, Continuation<? super Unit> continuation) {
-        SharedSessionRepositoryImpl$notifySubscribers$1 sharedSessionRepositoryImpl$notifySubscribers$1;
-        int i;
-        String str2;
-        if (continuation instanceof SharedSessionRepositoryImpl$notifySubscribers$1) {
-            sharedSessionRepositoryImpl$notifySubscribers$1 = (SharedSessionRepositoryImpl$notifySubscribers$1) continuation;
-            if ((sharedSessionRepositoryImpl$notifySubscribers$1.label & Integer.MIN_VALUE) != 0) {
-                sharedSessionRepositoryImpl$notifySubscribers$1.label -= Integer.MIN_VALUE;
-                Object obj = sharedSessionRepositoryImpl$notifySubscribers$1.result;
-                Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                i = sharedSessionRepositoryImpl$notifySubscribers$1.label;
-                if (i != 0) {
-                    ResultKt.throwOnFailure(obj);
-                    this.previousNotificationType = notificationType;
-                    if (Intrinsics.areEqual(this.previousSessionId, str)) {
-                        return Unit.INSTANCE;
-                    }
-                    this.previousSessionId = str;
-                    FirebaseSessionsDependencies firebaseSessionsDependencies = FirebaseSessionsDependencies.INSTANCE;
-                    sharedSessionRepositoryImpl$notifySubscribers$1.L$0 = str;
-                    sharedSessionRepositoryImpl$notifySubscribers$1.L$1 = notificationType;
-                    sharedSessionRepositoryImpl$notifySubscribers$1.label = 1;
-                    obj = firebaseSessionsDependencies.getRegisteredSubscribers$com_google_firebase_firebase_sessions(sharedSessionRepositoryImpl$notifySubscribers$1);
-                    if (obj == coroutine_suspended) {
-                        return coroutine_suspended;
-                    }
-                } else if (i != 1) {
-                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                } else {
-                    notificationType = (NotificationType) sharedSessionRepositoryImpl$notifySubscribers$1.L$1;
-                    str = (String) sharedSessionRepositoryImpl$notifySubscribers$1.L$0;
-                    ResultKt.throwOnFailure(obj);
-                }
-                for (SessionSubscriber sessionSubscriber : ((Map) obj).values()) {
-                    sessionSubscriber.onSessionChanged(new SessionSubscriber.SessionDetails(str));
-                    int i2 = WhenMappings.$EnumSwitchMapping$0[notificationType.ordinal()];
-                    if (i2 == 1) {
-                        str2 = "Notified " + sessionSubscriber.getSessionSubscriberName() + " of new session " + str;
-                    } else if (i2 != 2) {
-                        throw new NoWhenBranchMatchedException();
-                    } else {
-                        str2 = "Notified " + sessionSubscriber.getSessionSubscriberName() + " of new fallback session " + str;
-                    }
-                    Log.d(FirebaseSessions.TAG, str2);
-                }
-                return Unit.INSTANCE;
-            }
-        }
-        sharedSessionRepositoryImpl$notifySubscribers$1 = new SharedSessionRepositoryImpl$notifySubscribers$1(this, continuation);
-        Object obj2 = sharedSessionRepositoryImpl$notifySubscribers$1.result;
-        Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i = sharedSessionRepositoryImpl$notifySubscribers$1.label;
-        if (i != 0) {
-        }
-        while (r4.hasNext()) {
-        }
-        return Unit.INSTANCE;
+    public final java.lang.Object notifySubscribers(java.lang.String r5, com.google.firebase.sessions.SharedSessionRepositoryImpl.NotificationType r6, kotlin.coroutines.Continuation<? super kotlin.Unit> r7) {
+        /*
+            r4 = this;
+            boolean r0 = r7 instanceof com.google.firebase.sessions.SharedSessionRepositoryImpl$notifySubscribers$1
+            if (r0 == 0) goto L14
+            r0 = r7
+            com.google.firebase.sessions.SharedSessionRepositoryImpl$notifySubscribers$1 r0 = (com.google.firebase.sessions.SharedSessionRepositoryImpl$notifySubscribers$1) r0
+            int r1 = r0.label
+            r2 = -2147483648(0xffffffff80000000, float:-0.0)
+            r1 = r1 & r2
+            if (r1 == 0) goto L14
+            int r7 = r0.label
+            int r7 = r7 - r2
+            r0.label = r7
+            goto L19
+        L14:
+            com.google.firebase.sessions.SharedSessionRepositoryImpl$notifySubscribers$1 r0 = new com.google.firebase.sessions.SharedSessionRepositoryImpl$notifySubscribers$1
+            r0.<init>(r4, r7)
+        L19:
+            java.lang.Object r7 = r0.result
+            java.lang.Object r1 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            int r2 = r0.label
+            r3 = 1
+            if (r2 == 0) goto L3c
+            if (r2 != r3) goto L34
+            java.lang.Object r4 = r0.L$1
+            r6 = r4
+            com.google.firebase.sessions.SharedSessionRepositoryImpl$NotificationType r6 = (com.google.firebase.sessions.SharedSessionRepositoryImpl.NotificationType) r6
+            java.lang.Object r4 = r0.L$0
+            r5 = r4
+            java.lang.String r5 = (java.lang.String) r5
+            kotlin.ResultKt.throwOnFailure(r7)
+            goto L5d
+        L34:
+            java.lang.IllegalStateException r4 = new java.lang.IllegalStateException
+            java.lang.String r5 = "call to 'resume' before 'invoke' with coroutine"
+            r4.<init>(r5)
+            throw r4
+        L3c:
+            kotlin.ResultKt.throwOnFailure(r7)
+            r4.previousNotificationType = r6
+            java.lang.String r7 = r4.previousSessionId
+            boolean r7 = kotlin.jvm.internal.Intrinsics.areEqual(r7, r5)
+            if (r7 == 0) goto L4c
+            kotlin.Unit r4 = kotlin.Unit.INSTANCE
+            return r4
+        L4c:
+            r4.previousSessionId = r5
+            com.google.firebase.sessions.api.FirebaseSessionsDependencies r4 = com.google.firebase.sessions.api.FirebaseSessionsDependencies.INSTANCE
+            r0.L$0 = r5
+            r0.L$1 = r6
+            r0.label = r3
+            java.lang.Object r7 = r4.getRegisteredSubscribers$com_google_firebase_firebase_sessions(r0)
+            if (r7 != r1) goto L5d
+            return r1
+        L5d:
+            java.util.Map r7 = (java.util.Map) r7
+            java.util.Collection r4 = r7.values()
+            java.lang.Iterable r4 = (java.lang.Iterable) r4
+            java.util.Iterator r4 = r4.iterator()
+        L69:
+            boolean r7 = r4.hasNext()
+            if (r7 == 0) goto Lcf
+            java.lang.Object r7 = r4.next()
+            com.google.firebase.sessions.api.SessionSubscriber r7 = (com.google.firebase.sessions.api.SessionSubscriber) r7
+            com.google.firebase.sessions.api.SessionSubscriber$SessionDetails r0 = new com.google.firebase.sessions.api.SessionSubscriber$SessionDetails
+            r0.<init>(r5)
+            r7.onSessionChanged(r0)
+            int[] r0 = com.google.firebase.sessions.SharedSessionRepositoryImpl.WhenMappings.$EnumSwitchMapping$0
+            int r1 = r6.ordinal()
+            r0 = r0[r1]
+            java.lang.String r1 = "Notified "
+            if (r0 == r3) goto Lae
+            r2 = 2
+            if (r0 != r2) goto La8
+            java.lang.StringBuilder r0 = new java.lang.StringBuilder
+            r0.<init>(r1)
+            com.google.firebase.sessions.api.SessionSubscriber$Name r7 = r7.getSessionSubscriberName()
+            java.lang.StringBuilder r7 = r0.append(r7)
+            java.lang.String r0 = " of new fallback session "
+            java.lang.StringBuilder r7 = r7.append(r0)
+            java.lang.StringBuilder r7 = r7.append(r5)
+            java.lang.String r7 = r7.toString()
+            goto Lc9
+        La8:
+            kotlin.NoWhenBranchMatchedException r4 = new kotlin.NoWhenBranchMatchedException
+            r4.<init>()
+            throw r4
+        Lae:
+            java.lang.StringBuilder r0 = new java.lang.StringBuilder
+            r0.<init>(r1)
+            com.google.firebase.sessions.api.SessionSubscriber$Name r7 = r7.getSessionSubscriberName()
+            java.lang.StringBuilder r7 = r0.append(r7)
+            java.lang.String r0 = " of new session "
+            java.lang.StringBuilder r7 = r7.append(r0)
+            java.lang.StringBuilder r7 = r7.append(r5)
+            java.lang.String r7 = r7.toString()
+        Lc9:
+            java.lang.String r0 = "FirebaseSessions"
+            android.util.Log.d(r0, r7)
+            goto L69
+        Lcf:
+            kotlin.Unit r4 = kotlin.Unit.INSTANCE
+            return r4
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.firebase.sessions.SharedSessionRepositoryImpl.notifySubscribers(java.lang.String, com.google.firebase.sessions.SharedSessionRepositoryImpl$NotificationType, kotlin.coroutines.Continuation):java.lang.Object");
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final boolean isSessionExpired(SessionData sessionData) {
         Time backgroundTime = sessionData.getBackgroundTime();
         if (backgroundTime != null) {
-            boolean z = Duration.m11350compareToLRDsOJo(this.timeProvider.currentTime().m9820minus5sfh64U(backgroundTime), this.sessionsSettings.m9824getSessionRestartTimeoutUwyO8pc()) > 0;
+            boolean z = Duration.m11351compareToLRDsOJo(this.timeProvider.currentTime().m9821minus5sfh64U(backgroundTime), this.sessionsSettings.m9825getSessionRestartTimeoutUwyO8pc()) > 0;
             if (z) {
                 Log.d(FirebaseSessions.TAG, "Session " + sessionData.getSessionDetails().getSessionId() + " is expired");
             }
@@ -368,7 +394,6 @@ public final class SharedSessionRepositoryImpl implements SharedSessionRepositor
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final boolean isColdStart(SessionData sessionData) {
         Map<String, ProcessData> processDataMap = sessionData.getProcessDataMap();
         if (processDataMap != null) {
@@ -382,7 +407,6 @@ public final class SharedSessionRepositoryImpl implements SharedSessionRepositor
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final boolean isMyProcessStale(SessionData sessionData) {
         Map<String, ProcessData> processDataMap = sessionData.getProcessDataMap();
         ProcessDataManager processDataManager = this.processDataManager;

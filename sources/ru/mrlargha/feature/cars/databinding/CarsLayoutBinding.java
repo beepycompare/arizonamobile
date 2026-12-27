@@ -12,7 +12,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
 import ru.mrlargha.feature.cars.R;
-/* loaded from: classes6.dex */
 public final class CarsLayoutBinding implements ViewBinding {
     public final TextView bonusTitle;
     public final TextView carName;
@@ -78,7 +77,7 @@ public final class CarsLayoutBinding implements ViewBinding {
         this.textBonus = textView5;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

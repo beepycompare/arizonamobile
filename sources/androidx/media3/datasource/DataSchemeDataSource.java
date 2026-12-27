@@ -9,7 +9,6 @@ import io.appmetrica.analytics.coreutils.internal.StringUtils;
 import java.io.IOException;
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
-/* loaded from: classes2.dex */
 public final class DataSchemeDataSource extends BaseDataSource {
     public static final String SCHEME_DATA = "data";
     private int bytesRemaining;
@@ -21,7 +20,7 @@ public final class DataSchemeDataSource extends BaseDataSource {
         super(false);
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public long open(DataSpec dataSpec) throws IOException {
         transferInitializing(dataSpec);
         this.dataSpec = dataSpec;
@@ -56,7 +55,7 @@ public final class DataSchemeDataSource extends BaseDataSource {
         return dataSpec.length != -1 ? dataSpec.length : this.bytesRemaining;
     }
 
-    @Override // androidx.media3.common.DataReader
+    @Override
     public int read(byte[] bArr, int i, int i2) {
         if (i2 == 0) {
             return 0;
@@ -73,7 +72,7 @@ public final class DataSchemeDataSource extends BaseDataSource {
         return min;
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public Uri getUri() {
         DataSpec dataSpec = this.dataSpec;
         if (dataSpec != null) {
@@ -82,7 +81,7 @@ public final class DataSchemeDataSource extends BaseDataSource {
         return null;
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public void close() {
         if (this.data != null) {
             this.data = null;

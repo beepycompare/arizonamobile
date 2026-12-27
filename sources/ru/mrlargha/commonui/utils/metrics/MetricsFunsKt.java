@@ -51,9 +51,7 @@ import retrofit2.converter.gson.GsonConverterFactory;
 import ru.mrlargha.commonui.utils.PurchaseData;
 import ru.mrlargha.commonui.utils.TrackUsAPI;
 import ru.mrlargha.commonui.utils.UtilsKt;
-/* compiled from: metricsFuns.kt */
 @Metadata(d1 = {"\u0000.\n\u0000\n\u0002\u0010\b\n\u0002\b\b\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0005\n\u0002\u0010\u000b\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\b\u001a\u001e\u0010\t\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u0001\u001a\u000e\u0010\u0010\u001a\u00020\n2\u0006\u0010\u0011\u001a\u00020\u000e\u001a\u0018\u0010\u0012\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\u000eH\u0002\u001a\u0015\u0010\u0013\u001a\u00020\u0014*\u00020\u00012\u0006\u0010\u0015\u001a\u00020\u0001H\u0082\u0004\u001a\u0016\u0010\u0016\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\u000e\u001a\u0016\u0010\u0017\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\f2\u0006\u0010\u0018\u001a\u00020\u000e\u001a\u0016\u0010\u0019\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\f2\u0006\u0010\u0018\u001a\u00020\u000e\u001a\u0016\u0010\u001c\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\f2\u0006\u0010\u0018\u001a\u00020\u000e\u001a\u0016\u0010\u001d\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\f2\u0006\u0010\u0018\u001a\u00020\u000e\u001a\u0016\u0010\u001e\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\f2\u0006\u0010\u0018\u001a\u00020\u000e\u001a\u0016\u0010\u001f\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\f2\u0006\u0010 \u001a\u00020\u0001\u001a\u000e\u0010!\u001a\u00020\u000e2\u0006\u0010\"\u001a\u00020\u000e\"\u000e\u0010\u0000\u001a\u00020\u0001X\u0086T¢\u0006\u0002\n\u0000\"\u000e\u0010\u0002\u001a\u00020\u0001X\u0086T¢\u0006\u0002\n\u0000\"\u000e\u0010\u0003\u001a\u00020\u0001X\u0086T¢\u0006\u0002\n\u0000\"\u000e\u0010\u0004\u001a\u00020\u0001X\u0086T¢\u0006\u0002\n\u0000\"\u000e\u0010\u0005\u001a\u00020\u0001X\u0086T¢\u0006\u0002\n\u0000\"\u000e\u0010\u0006\u001a\u00020\u0001X\u0086T¢\u0006\u0002\n\u0000\"\u000e\u0010\u0007\u001a\u00020\u0001X\u0086T¢\u0006\u0002\n\u0000\"\u000e\u0010\b\u001a\u00020\u0001X\u0086T¢\u0006\u0002\n\u0000\"\u000e\u0010\u001a\u001a\u00020\u001bX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006#"}, d2 = {"DEFAULT_ANALYTICS", "", "TRACK_US", "APP_METRIKA", "APP_ADJUST", "APP_METRIKA_COMMERCE", "ADVGAME", "ADMITAD", "ADVGAME_NEW", "sendDataAnalytics", "", "context", "Landroid/content/Context;", "event", "", "analyticsType", "sendPurchaseToAppMetrika", "data", "handleAdjustAnalytics", "hasFlag", "", "flag", "sendAnalytics", "sendTrackUsRequest", "action", "sendAppMetricaAnalytics", "client", "Lokhttp3/OkHttpClient;", "sendAdmitadAnalytics", "sendAdvgameAnalytics", "sendAdvertiseAnalytics", "sendAdjustAnalytics", "eventId", "toNormalReferrer", "raw", "CommonUI"}, k = 2, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class MetricsFunsKt {
     public static final int ADMITAD = 64;
     public static final int ADVGAME = 32;
@@ -210,14 +208,14 @@ public final class MetricsFunsKt {
             OkHttpClient.Builder builder = new OkHttpClient.Builder();
             builder.connectTimeout(30L, TimeUnit.SECONDS).writeTimeout(30L, TimeUnit.SECONDS).readTimeout(60L, TimeUnit.SECONDS).protocols(CollectionsKt.listOf(Protocol.HTTP_1_1));
             builder.addInterceptor(httpLoggingInterceptor);
-            ((TrackUsAPI) new Retrofit.Builder().baseUrl("https://track-us.bidease.com/").addConverterFactory(GsonConverterFactory.create()).client(builder.build()).build().create(TrackUsAPI.class)).sendTrackUsReq(str3, action, "0", "1", "SampleManager", str6, deviceName, "Android", str5, "ru", "image").enqueue(new Callback<ResponseBody>() { // from class: ru.mrlargha.commonui.utils.metrics.MetricsFunsKt$sendTrackUsRequest$1
-                @Override // retrofit2.Callback
+            ((TrackUsAPI) new Retrofit.Builder().baseUrl("https://track-us.bidease.com/").addConverterFactory(GsonConverterFactory.create()).client(builder.build()).build().create(TrackUsAPI.class)).sendTrackUsReq(str3, action, "0", "1", "SampleManager", str6, deviceName, "Android", str5, "ru", "image").enqueue(new Callback<ResponseBody>() {
+                @Override
                 public void onResponse(Call<ResponseBody> call, Response<ResponseBody> response) {
                     Intrinsics.checkNotNullParameter(call, "call");
                     Intrinsics.checkNotNullParameter(response, "response");
                 }
 
-                @Override // retrofit2.Callback
+                @Override
                 public void onFailure(Call<ResponseBody> call, Throwable t) {
                     Intrinsics.checkNotNullParameter(call, "call");
                     Intrinsics.checkNotNullParameter(t, "t");
@@ -287,15 +285,15 @@ public final class MetricsFunsKt {
         Intrinsics.checkNotNullParameter(action, "action");
         HttpUrl httpUrl = HttpUrl.Companion.get("https://ad.admitad.com/r?" + action);
         Log.d("admitad", "url: " + httpUrl);
-        client.newCall(new Request.Builder().url(httpUrl).get().build()).enqueue(new okhttp3.Callback() { // from class: ru.mrlargha.commonui.utils.metrics.MetricsFunsKt$sendAdmitadAnalytics$1
-            @Override // okhttp3.Callback
+        client.newCall(new Request.Builder().url(httpUrl).get().build()).enqueue(new okhttp3.Callback() {
+            @Override
             public void onFailure(okhttp3.Call call, IOException e) {
                 Intrinsics.checkNotNullParameter(call, "call");
                 Intrinsics.checkNotNullParameter(e, "e");
                 Log.e("Admitad", "track fail", e);
             }
 
-            @Override // okhttp3.Callback
+            @Override
             public void onResponse(okhttp3.Call call, okhttp3.Response response) {
                 Intrinsics.checkNotNullParameter(call, "call");
                 Intrinsics.checkNotNullParameter(response, "response");
@@ -356,15 +354,15 @@ public final class MetricsFunsKt {
         }
         HttpUrl build = new HttpUrl.Builder().scheme(Constants.SCHEME).host("trckcppro.com").addPathSegment("api").addPathSegment("postback").addPathSegment("").addQueryParameter("click_id", str2).addQueryParameter("goal", str3).addQueryParameter("status", str4).addQueryParameter("order_id", str5).build();
         Log.d("Advgame", "url: " + build);
-        client.newCall(new Request.Builder().url(build).get().build()).enqueue(new okhttp3.Callback() { // from class: ru.mrlargha.commonui.utils.metrics.MetricsFunsKt$sendAdvgameAnalytics$1
-            @Override // okhttp3.Callback
+        client.newCall(new Request.Builder().url(build).get().build()).enqueue(new okhttp3.Callback() {
+            @Override
             public void onFailure(okhttp3.Call call, IOException e) {
                 Intrinsics.checkNotNullParameter(call, "call");
                 Intrinsics.checkNotNullParameter(e, "e");
                 Log.e("Advgame", "track fail", e);
             }
 
-            @Override // okhttp3.Callback
+            @Override
             public void onResponse(okhttp3.Call call, okhttp3.Response response) {
                 Intrinsics.checkNotNullParameter(call, "call");
                 Intrinsics.checkNotNullParameter(response, "response");
@@ -436,15 +434,15 @@ public final class MetricsFunsKt {
         } else {
             str2 = "2c0713f72b75426b";
         }
-        client.newCall(new Request.Builder().url(new HttpUrl.Builder().scheme(Constants.SCHEME).host("advertiseru.net").addPathSegment("postback").addPathSegment(str2).addQueryParameter("token", "0b31d2ebdf374ea02f71aa271b35c8d0").addQueryParameter("uid", str5).addQueryParameter("ac", str).build()).get().build()).enqueue(new okhttp3.Callback() { // from class: ru.mrlargha.commonui.utils.metrics.MetricsFunsKt$sendAdvertiseAnalytics$1
-            @Override // okhttp3.Callback
+        client.newCall(new Request.Builder().url(new HttpUrl.Builder().scheme(Constants.SCHEME).host("advertiseru.net").addPathSegment("postback").addPathSegment(str2).addQueryParameter("token", "0b31d2ebdf374ea02f71aa271b35c8d0").addQueryParameter("uid", str5).addQueryParameter("ac", str).build()).get().build()).enqueue(new okhttp3.Callback() {
+            @Override
             public void onFailure(okhttp3.Call call, IOException e) {
                 Intrinsics.checkNotNullParameter(call, "call");
                 Intrinsics.checkNotNullParameter(e, "e");
                 Log.e("Advertise", "track fail", e);
             }
 
-            @Override // okhttp3.Callback
+            @Override
             public void onResponse(okhttp3.Call call, okhttp3.Response response) {
                 Intrinsics.checkNotNullParameter(call, "call");
                 Intrinsics.checkNotNullParameter(response, "response");

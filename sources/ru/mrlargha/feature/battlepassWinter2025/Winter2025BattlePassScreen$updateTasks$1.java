@@ -1,150 +1,162 @@
 package ru.mrlargha.feature.battlepassWinter2025;
 
-import androidx.media3.exoplayer.analytics.AnalyticsListener;
-import java.util.Collection;
 import java.util.List;
 import kotlin.Metadata;
 import kotlin.ResultKt;
 import kotlin.Unit;
-import kotlin.collections.CollectionsKt;
 import kotlin.coroutines.Continuation;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.coroutines.jvm.internal.DebugMetadata;
-import kotlin.coroutines.jvm.internal.SpillingKt;
 import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.CoroutineScope;
 import ru.mrlargha.feature.battlepassWinter2025.data.CommonTaskInfo;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: Winter2025BattlePass.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
-@DebugMetadata(c = "ru.mrlargha.feature.battlepassWinter2025.Winter2025BattlePassScreen$updateTasks$1", f = "Winter2025BattlePass.kt", i = {2}, l = {AnalyticsListener.EVENT_AUDIO_TRACK_RELEASED, 1036, 1040}, m = "invokeSuspend", n = {"commonList"}, nl = {AnalyticsListener.EVENT_RENDERER_READY_CHANGED, 1037, 1043}, s = {"L$0"}, v = 2)
-/* loaded from: classes6.dex */
-public final class Winter2025BattlePassScreen$updateTasks$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+@DebugMetadata(c = "ru.mrlargha.feature.battlepassWinter2025.Winter2025BattlePassScreen$updateTasks$1", f = "Winter2025BattlePass.kt", i = {2}, l = {1408, 1412, 1416}, m = "invokeSuspend", n = {"commonList"}, nl = {1409, 1413, 1419}, s = {"L$0"}, v = 2)
+final class Winter2025BattlePassScreen$updateTasks$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
     Object L$0;
     int label;
-    final /* synthetic */ Winter2025BattlePassScreen this$0;
+    final Winter2025BattlePassScreen this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public Winter2025BattlePassScreen$updateTasks$1(Winter2025BattlePassScreen winter2025BattlePassScreen, Continuation<? super Winter2025BattlePassScreen$updateTasks$1> continuation) {
+    Winter2025BattlePassScreen$updateTasks$1(Winter2025BattlePassScreen winter2025BattlePassScreen, Continuation<? super Winter2025BattlePassScreen$updateTasks$1> continuation) {
         super(2, continuation);
         this.this$0 = winter2025BattlePassScreen;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         return new Winter2025BattlePassScreen$updateTasks$1(this.this$0, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
         return ((Winter2025BattlePassScreen$updateTasks$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:15:0x004a, code lost:
-        if (r7 == r0) goto L16;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:21:0x0071, code lost:
-        if (r7 == r0) goto L16;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:25:0x00ae, code lost:
-        if (kotlinx.coroutines.BuildersKt.withContext(kotlinx.coroutines.Dispatchers.getMain(), new ru.mrlargha.feature.battlepassWinter2025.Winter2025BattlePassScreen$updateTasks$1.AnonymousClass1(r6.this$0, r7, null), r6) == r0) goto L16;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:26:0x00b0, code lost:
-        return r0;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x0060  */
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final Object invokeSuspend(Object obj) {
-        List list;
-        WinterBattlePassApi winterBattlePassApi;
-        List list2;
-        WinterBattlePassApi winterBattlePassApi2;
-        List list3;
-        List list4;
-        Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        int i = this.label;
-        if (i == 0) {
-            ResultKt.throwOnFailure(obj);
-            list = this.this$0._taskUsualData;
-            if (list.isEmpty()) {
-                winterBattlePassApi = this.this$0.api;
-                this.label = 1;
-                obj = winterBattlePassApi.getCommonTasks("battlepass_task_everyday", this);
-            }
-            list2 = this.this$0._taskPremData;
-            if (list2.isEmpty()) {
-                winterBattlePassApi2 = this.this$0.api;
-                this.label = 2;
-                obj = winterBattlePassApi2.getPremiumTasks("battlepass_task_premium", this);
-            }
-            list3 = this.this$0._taskUsualData;
-            list4 = this.this$0._taskPremData;
-            List plus = CollectionsKt.plus((Collection) list3, (Iterable) list4);
-            this.L$0 = SpillingKt.nullOutSpilledVariable(plus);
-            this.label = 3;
-        } else if (i == 1) {
-            ResultKt.throwOnFailure(obj);
-        } else if (i != 2) {
-            if (i == 3) {
-                List list5 = (List) this.L$0;
-                ResultKt.throwOnFailure(obj);
-                return Unit.INSTANCE;
-            }
-            throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-        } else {
-            ResultKt.throwOnFailure(obj);
-            this.this$0._taskPremData = (List) obj;
-            list3 = this.this$0._taskUsualData;
-            list4 = this.this$0._taskPremData;
-            List plus2 = CollectionsKt.plus((Collection) list3, (Iterable) list4);
-            this.L$0 = SpillingKt.nullOutSpilledVariable(plus2);
-            this.label = 3;
-        }
-        this.this$0._taskUsualData = (List) obj;
-        list2 = this.this$0._taskPremData;
-        if (list2.isEmpty()) {
-        }
-        list3 = this.this$0._taskUsualData;
-        list4 = this.this$0._taskPremData;
-        List plus22 = CollectionsKt.plus((Collection) list3, (Iterable) list4);
-        this.L$0 = SpillingKt.nullOutSpilledVariable(plus22);
-        this.label = 3;
+    public final java.lang.Object invokeSuspend(java.lang.Object r7) {
+        /*
+            r6 = this;
+            java.lang.Object r0 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            int r1 = r6.label
+            r2 = 3
+            r3 = 2
+            r4 = 1
+            if (r1 == 0) goto L2a
+            if (r1 == r4) goto L26
+            if (r1 == r3) goto L22
+            if (r1 != r2) goto L1a
+            java.lang.Object r6 = r6.L$0
+            java.util.List r6 = (java.util.List) r6
+            kotlin.ResultKt.throwOnFailure(r7)
+            goto Lb1
+        L1a:
+            java.lang.IllegalStateException r6 = new java.lang.IllegalStateException
+            java.lang.String r7 = "call to 'resume' before 'invoke' with coroutine"
+            r6.<init>(r7)
+            throw r6
+        L22:
+            kotlin.ResultKt.throwOnFailure(r7)
+            goto L74
+        L26:
+            kotlin.ResultKt.throwOnFailure(r7)
+            goto L4d
+        L2a:
+            kotlin.ResultKt.throwOnFailure(r7)
+            ru.mrlargha.feature.battlepassWinter2025.Winter2025BattlePassScreen r7 = r6.this$0
+            java.util.List r7 = ru.mrlargha.feature.battlepassWinter2025.Winter2025BattlePassScreen.access$get_taskUsualData$p(r7)
+            boolean r7 = r7.isEmpty()
+            if (r7 == 0) goto L54
+            ru.mrlargha.feature.battlepassWinter2025.Winter2025BattlePassScreen r7 = r6.this$0
+            ru.mrlargha.feature.battlepassWinter2025.WinterBattlePassApi r7 = ru.mrlargha.feature.battlepassWinter2025.Winter2025BattlePassScreen.access$getApi$p(r7)
+            r1 = r6
+            kotlin.coroutines.Continuation r1 = (kotlin.coroutines.Continuation) r1
+            r6.label = r4
+            java.lang.String r4 = "battlepass_task_everyday"
+            java.lang.Object r7 = r7.getCommonTasks(r4, r1)
+            if (r7 != r0) goto L4d
+            goto Lb0
+        L4d:
+            java.util.List r7 = (java.util.List) r7
+            ru.mrlargha.feature.battlepassWinter2025.Winter2025BattlePassScreen r1 = r6.this$0
+            ru.mrlargha.feature.battlepassWinter2025.Winter2025BattlePassScreen.access$set_taskUsualData$p(r1, r7)
+        L54:
+            ru.mrlargha.feature.battlepassWinter2025.Winter2025BattlePassScreen r7 = r6.this$0
+            java.util.List r7 = ru.mrlargha.feature.battlepassWinter2025.Winter2025BattlePassScreen.access$get_taskPremData$p(r7)
+            boolean r7 = r7.isEmpty()
+            if (r7 == 0) goto L7b
+            ru.mrlargha.feature.battlepassWinter2025.Winter2025BattlePassScreen r7 = r6.this$0
+            ru.mrlargha.feature.battlepassWinter2025.WinterBattlePassApi r7 = ru.mrlargha.feature.battlepassWinter2025.Winter2025BattlePassScreen.access$getApi$p(r7)
+            r1 = r6
+            kotlin.coroutines.Continuation r1 = (kotlin.coroutines.Continuation) r1
+            r6.label = r3
+            java.lang.String r3 = "battlepass_task_premium"
+            java.lang.Object r7 = r7.getPremiumTasks(r3, r1)
+            if (r7 != r0) goto L74
+            goto Lb0
+        L74:
+            java.util.List r7 = (java.util.List) r7
+            ru.mrlargha.feature.battlepassWinter2025.Winter2025BattlePassScreen r1 = r6.this$0
+            ru.mrlargha.feature.battlepassWinter2025.Winter2025BattlePassScreen.access$set_taskPremData$p(r1, r7)
+        L7b:
+            ru.mrlargha.feature.battlepassWinter2025.Winter2025BattlePassScreen r7 = r6.this$0
+            java.util.List r7 = ru.mrlargha.feature.battlepassWinter2025.Winter2025BattlePassScreen.access$get_taskUsualData$p(r7)
+            java.util.Collection r7 = (java.util.Collection) r7
+            ru.mrlargha.feature.battlepassWinter2025.Winter2025BattlePassScreen r1 = r6.this$0
+            java.util.List r1 = ru.mrlargha.feature.battlepassWinter2025.Winter2025BattlePassScreen.access$get_taskPremData$p(r1)
+            java.lang.Iterable r1 = (java.lang.Iterable) r1
+            java.util.List r7 = kotlin.collections.CollectionsKt.plus(r7, r1)
+            kotlinx.coroutines.MainCoroutineDispatcher r1 = kotlinx.coroutines.Dispatchers.getMain()
+            kotlin.coroutines.CoroutineContext r1 = (kotlin.coroutines.CoroutineContext) r1
+            ru.mrlargha.feature.battlepassWinter2025.Winter2025BattlePassScreen$updateTasks$1$1 r3 = new ru.mrlargha.feature.battlepassWinter2025.Winter2025BattlePassScreen$updateTasks$1$1
+            ru.mrlargha.feature.battlepassWinter2025.Winter2025BattlePassScreen r4 = r6.this$0
+            r5 = 0
+            r3.<init>(r4, r7, r5)
+            kotlin.jvm.functions.Function2 r3 = (kotlin.jvm.functions.Function2) r3
+            r4 = r6
+            kotlin.coroutines.Continuation r4 = (kotlin.coroutines.Continuation) r4
+            java.lang.Object r7 = kotlin.coroutines.jvm.internal.SpillingKt.nullOutSpilledVariable(r7)
+            r6.L$0 = r7
+            r6.label = r2
+            java.lang.Object r6 = kotlinx.coroutines.BuildersKt.withContext(r1, r3, r4)
+            if (r6 != r0) goto Lb1
+        Lb0:
+            return r0
+        Lb1:
+            kotlin.Unit r6 = kotlin.Unit.INSTANCE
+            return r6
+        */
+        throw new UnsupportedOperationException("Method not decompiled: ru.mrlargha.feature.battlepassWinter2025.Winter2025BattlePassScreen$updateTasks$1.invokeSuspend(java.lang.Object):java.lang.Object");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* compiled from: Winter2025BattlePass.kt */
     @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
     @DebugMetadata(c = "ru.mrlargha.feature.battlepassWinter2025.Winter2025BattlePassScreen$updateTasks$1$1", f = "Winter2025BattlePass.kt", i = {}, l = {}, m = "invokeSuspend", n = {}, nl = {}, s = {}, v = 2)
-    /* renamed from: ru.mrlargha.feature.battlepassWinter2025.Winter2025BattlePassScreen$updateTasks$1$1  reason: invalid class name */
-    /* loaded from: classes6.dex */
-    public static final class AnonymousClass1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-        final /* synthetic */ List<CommonTaskInfo> $commonList;
+    static final class AnonymousClass1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+        final List<CommonTaskInfo> $commonList;
         int label;
-        final /* synthetic */ Winter2025BattlePassScreen this$0;
+        final Winter2025BattlePassScreen this$0;
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         AnonymousClass1(Winter2025BattlePassScreen winter2025BattlePassScreen, List<CommonTaskInfo> list, Continuation<? super AnonymousClass1> continuation) {
             super(2, continuation);
             this.this$0 = winter2025BattlePassScreen;
             this.$commonList = list;
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
             return new AnonymousClass1(this.this$0, this.$commonList, continuation);
         }
 
-        @Override // kotlin.jvm.functions.Function2
+        @Override
         public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
             return ((AnonymousClass1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         public final Object invokeSuspend(Object obj) {
             IntrinsicsKt.getCOROUTINE_SUSPENDED();
             if (this.label == 0) {

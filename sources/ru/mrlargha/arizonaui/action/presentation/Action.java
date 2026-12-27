@@ -18,14 +18,11 @@ import ru.mrlargha.arizonaui.databinding.ActionBinding;
 import ru.mrlargha.commonui.core.SAMPUIElement;
 import ru.mrlargha.commonui.core.UIElementAbstractSpawner;
 import ru.mrlargha.commonui.core.UIElementID;
-/* compiled from: Action.kt */
 @Metadata(d1 = {"\u0000B\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0006\u0018\u00002\u00020\u00012\u00020\u0002:\u0001\u001eB\u0017\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\u0006\u0010\u0005\u001a\u00020\u0006¢\u0006\u0004\b\u0007\u0010\bJ\u000e\u0010\u0011\u001a\u00020\u00122\u0006\u0010\u0013\u001a\u00020\u0014J\u000e\u0010\u0015\u001a\u00020\u00122\u0006\u0010\u0016\u001a\u00020\u0006J\u0010\u0010\u0017\u001a\u00020\u00122\u0006\u0010\u0018\u001a\u00020\u0019H\u0016J\u0006\u0010\u001a\u001a\u00020\u0012J\u0018\u0010\u001b\u001a\u00020\u00122\u0006\u0010\u001c\u001a\u00020\u00142\u0006\u0010\u001d\u001a\u00020\u0006H\u0016R\u0011\u0010\t\u001a\u00020\n¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u0011\u0010\r\u001a\u00020\u000e¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010¨\u0006\u001f"}, d2 = {"Lru/mrlargha/arizonaui/action/presentation/Action;", "Lru/mrlargha/commonui/core/SAMPUIElement;", "Landroidx/lifecycle/DefaultLifecycleObserver;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "<init>", "(Landroid/app/Activity;I)V", "action", "Landroid/widget/RelativeLayout;", "getAction", "()Landroid/widget/RelativeLayout;", "actionBinding", "Lru/mrlargha/arizonaui/databinding/ActionBinding;", "getActionBinding", "()Lru/mrlargha/arizonaui/databinding/ActionBinding;", "setAction", "", "text", "", "setProgress", "time", "onPause", "owner", "Landroidx/lifecycle/LifecycleOwner;", "hideView", "onBackendMessageHandled", "data", "subId", "Spawner", "ArizonaUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class Action extends SAMPUIElement implements DefaultLifecycleObserver {
     private final RelativeLayout action;
     private final ActionBinding actionBinding;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public Action(Activity targetActivity, int i) {
         super(targetActivity, i);
         Intrinsics.checkNotNullParameter(targetActivity, "targetActivity");
@@ -40,28 +37,28 @@ public final class Action extends SAMPUIElement implements DefaultLifecycleObser
         setVisibility(false);
     }
 
-    @Override // androidx.lifecycle.DefaultLifecycleObserver
-    public /* bridge */ void onCreate(LifecycleOwner lifecycleOwner) {
+    @Override
+    public void onCreate(LifecycleOwner lifecycleOwner) {
         super.onCreate(lifecycleOwner);
     }
 
-    @Override // androidx.lifecycle.DefaultLifecycleObserver
-    public /* bridge */ void onDestroy(LifecycleOwner lifecycleOwner) {
+    @Override
+    public void onDestroy(LifecycleOwner lifecycleOwner) {
         super.onDestroy(lifecycleOwner);
     }
 
-    @Override // androidx.lifecycle.DefaultLifecycleObserver
-    public /* bridge */ void onResume(LifecycleOwner lifecycleOwner) {
+    @Override
+    public void onResume(LifecycleOwner lifecycleOwner) {
         super.onResume(lifecycleOwner);
     }
 
-    @Override // androidx.lifecycle.DefaultLifecycleObserver
-    public /* bridge */ void onStart(LifecycleOwner lifecycleOwner) {
+    @Override
+    public void onStart(LifecycleOwner lifecycleOwner) {
         super.onStart(lifecycleOwner);
     }
 
-    @Override // androidx.lifecycle.DefaultLifecycleObserver
-    public /* bridge */ void onStop(LifecycleOwner lifecycleOwner) {
+    @Override
+    public void onStop(LifecycleOwner lifecycleOwner) {
         super.onStop(lifecycleOwner);
     }
 
@@ -91,18 +88,18 @@ public final class Action extends SAMPUIElement implements DefaultLifecycleObser
         final long j = i * 1000;
         final long j2 = j / 100;
         final Ref.IntRef intRef = new Ref.IntRef();
-        getTargetActivity().runOnUiThread(new Runnable() { // from class: ru.mrlargha.arizonaui.action.presentation.Action$$ExternalSyntheticLambda0
-            @Override // java.lang.Runnable
+        getTargetActivity().runOnUiThread(new Runnable() {
+            @Override
             public final void run() {
-                new CountDownTimer(j, j2) { // from class: ru.mrlargha.arizonaui.action.presentation.Action$setProgress$1$1
-                    @Override // android.os.CountDownTimer
+                new CountDownTimer(j, j2) {
+                    @Override
                     public void onTick(long j3) {
                         r5.getActionBinding().actionPgb.setProgress(r6.element);
                         r5.getActionBinding().actionPercent.setText(r6.element + "%");
                         r6.element++;
                     }
 
-                    @Override // android.os.CountDownTimer
+                    @Override
                     public void onFinish() {
                         r5.hideView();
                     }
@@ -111,7 +108,7 @@ public final class Action extends SAMPUIElement implements DefaultLifecycleObser
         });
     }
 
-    @Override // androidx.lifecycle.DefaultLifecycleObserver
+    @Override
     public void onPause(LifecycleOwner owner) {
         Intrinsics.checkNotNullParameter(owner, "owner");
         hideView();
@@ -122,7 +119,7 @@ public final class Action extends SAMPUIElement implements DefaultLifecycleObser
         setVisibility(false);
     }
 
-    @Override // ru.mrlargha.commonui.core.SAMPUIElement
+    @Override
     public void onBackendMessageHandled(String data, int i) {
         Intrinsics.checkNotNullParameter(data, "data");
         if (i == 0) {
@@ -133,19 +130,17 @@ public final class Action extends SAMPUIElement implements DefaultLifecycleObser
         }
     }
 
-    /* compiled from: Action.kt */
     @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\"\n\u0002\u0018\u0002\n\u0002\b\u0003\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0018\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\tH\u0016R\u001a\u0010\n\u001a\b\u0012\u0004\u0012\u00020\f0\u000bX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000e¨\u0006\u000f"}, d2 = {"Lru/mrlargha/arizonaui/action/presentation/Action$Spawner;", "Lru/mrlargha/commonui/core/UIElementAbstractSpawner;", "<init>", "()V", "create", "Lru/mrlargha/commonui/core/SAMPUIElement;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "correctIds", "", "Lru/mrlargha/commonui/core/UIElementID;", "getCorrectIds", "()Ljava/util/Set;", "ArizonaUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Spawner extends UIElementAbstractSpawner {
         private final Set<UIElementID> correctIds = SetsKt.setOf(UIElementID.ARIZONA_ACTION);
 
-        @Override // ru.mrlargha.commonui.core.UIElementAbstractSpawner
+        @Override
         public SAMPUIElement create(Activity targetActivity, int i) {
             Intrinsics.checkNotNullParameter(targetActivity, "targetActivity");
             return new Action(targetActivity, i);
         }
 
-        @Override // ru.mrlargha.commonui.core.UIElementAbstractSpawner
+        @Override
         public Set<UIElementID> getCorrectIds() {
             return this.correctIds;
         }

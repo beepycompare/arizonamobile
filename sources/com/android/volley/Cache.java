@@ -3,7 +3,6 @@ package com.android.volley;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
-/* loaded from: classes3.dex */
 public interface Cache {
     void clear();
 
@@ -17,7 +16,6 @@ public interface Cache {
 
     void remove(String str);
 
-    /* loaded from: classes3.dex */
     public static class Entry {
         public List<Header> allResponseHeaders;
         public byte[] data;
@@ -32,8 +30,7 @@ public interface Cache {
             return isExpired(System.currentTimeMillis());
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public boolean isExpired(long j) {
+        boolean isExpired(long j) {
             return this.ttl < j;
         }
 
@@ -41,8 +38,7 @@ public interface Cache {
             return refreshNeeded(System.currentTimeMillis());
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public boolean refreshNeeded(long j) {
+        boolean refreshNeeded(long j) {
             return this.softTtl < j;
         }
     }

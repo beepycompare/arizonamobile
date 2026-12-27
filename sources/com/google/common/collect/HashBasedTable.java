@@ -8,129 +8,123 @@ import java.util.Map;
 import java.util.Set;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public class HashBasedTable<R, C, V> extends StandardTable<R, C, V> {
     private static final long serialVersionUID = 0;
 
-    @Override // com.google.common.collect.StandardTable, com.google.common.collect.AbstractTable, com.google.common.collect.Table
-    public /* bridge */ /* synthetic */ Set cellSet() {
+    @Override
+    public Set cellSet() {
         return super.cellSet();
     }
 
-    @Override // com.google.common.collect.StandardTable, com.google.common.collect.AbstractTable, com.google.common.collect.Table
-    public /* bridge */ /* synthetic */ void clear() {
+    @Override
+    public void clear() {
         super.clear();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.collect.StandardTable, com.google.common.collect.Table
-    public /* bridge */ /* synthetic */ Map column(Object columnKey) {
+    @Override
+    public Map column(Object columnKey) {
         return super.column(columnKey);
     }
 
-    @Override // com.google.common.collect.StandardTable, com.google.common.collect.AbstractTable, com.google.common.collect.Table
-    public /* bridge */ /* synthetic */ Set columnKeySet() {
+    @Override
+    public Set columnKeySet() {
         return super.columnKeySet();
     }
 
-    @Override // com.google.common.collect.StandardTable, com.google.common.collect.Table
-    public /* bridge */ /* synthetic */ Map columnMap() {
+    @Override
+    public Map columnMap() {
         return super.columnMap();
     }
 
-    @Override // com.google.common.collect.StandardTable, com.google.common.collect.AbstractTable, com.google.common.collect.Table
-    public /* bridge */ /* synthetic */ boolean contains(@CheckForNull Object rowKey, @CheckForNull Object columnKey) {
+    @Override
+    public boolean contains(@CheckForNull Object rowKey, @CheckForNull Object columnKey) {
         return super.contains(rowKey, columnKey);
     }
 
-    @Override // com.google.common.collect.StandardTable, com.google.common.collect.AbstractTable, com.google.common.collect.Table
-    public /* bridge */ /* synthetic */ boolean containsColumn(@CheckForNull Object columnKey) {
+    @Override
+    public boolean containsColumn(@CheckForNull Object columnKey) {
         return super.containsColumn(columnKey);
     }
 
-    @Override // com.google.common.collect.StandardTable, com.google.common.collect.AbstractTable, com.google.common.collect.Table
-    public /* bridge */ /* synthetic */ boolean containsRow(@CheckForNull Object rowKey) {
+    @Override
+    public boolean containsRow(@CheckForNull Object rowKey) {
         return super.containsRow(rowKey);
     }
 
-    @Override // com.google.common.collect.StandardTable, com.google.common.collect.AbstractTable, com.google.common.collect.Table
-    public /* bridge */ /* synthetic */ boolean containsValue(@CheckForNull Object value) {
+    @Override
+    public boolean containsValue(@CheckForNull Object value) {
         return super.containsValue(value);
     }
 
-    @Override // com.google.common.collect.AbstractTable, com.google.common.collect.Table
-    public /* bridge */ /* synthetic */ boolean equals(@CheckForNull Object obj) {
+    @Override
+    public boolean equals(@CheckForNull Object obj) {
         return super.equals(obj);
     }
 
-    @Override // com.google.common.collect.StandardTable, com.google.common.collect.AbstractTable, com.google.common.collect.Table
+    @Override
     @CheckForNull
-    public /* bridge */ /* synthetic */ Object get(@CheckForNull Object rowKey, @CheckForNull Object columnKey) {
+    public Object get(@CheckForNull Object rowKey, @CheckForNull Object columnKey) {
         return super.get(rowKey, columnKey);
     }
 
-    @Override // com.google.common.collect.AbstractTable, com.google.common.collect.Table
-    public /* bridge */ /* synthetic */ int hashCode() {
+    @Override
+    public int hashCode() {
         return super.hashCode();
     }
 
-    @Override // com.google.common.collect.StandardTable, com.google.common.collect.AbstractTable, com.google.common.collect.Table
-    public /* bridge */ /* synthetic */ boolean isEmpty() {
+    @Override
+    public boolean isEmpty() {
         return super.isEmpty();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.collect.StandardTable, com.google.common.collect.AbstractTable, com.google.common.collect.Table
+    @Override
     @CheckForNull
-    public /* bridge */ /* synthetic */ Object put(Object rowKey, Object columnKey, Object value) {
+    public Object put(Object rowKey, Object columnKey, Object value) {
         return super.put(rowKey, columnKey, value);
     }
 
-    @Override // com.google.common.collect.AbstractTable, com.google.common.collect.Table
-    public /* bridge */ /* synthetic */ void putAll(Table table) {
+    @Override
+    public void putAll(Table table) {
         super.putAll(table);
     }
 
-    @Override // com.google.common.collect.StandardTable, com.google.common.collect.AbstractTable, com.google.common.collect.Table
+    @Override
     @CheckForNull
-    public /* bridge */ /* synthetic */ Object remove(@CheckForNull Object rowKey, @CheckForNull Object columnKey) {
+    public Object remove(@CheckForNull Object rowKey, @CheckForNull Object columnKey) {
         return super.remove(rowKey, columnKey);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.collect.StandardTable, com.google.common.collect.Table
-    public /* bridge */ /* synthetic */ Map row(Object rowKey) {
+    @Override
+    public Map row(Object rowKey) {
         return super.row(rowKey);
     }
 
-    @Override // com.google.common.collect.StandardTable, com.google.common.collect.AbstractTable, com.google.common.collect.Table
-    public /* bridge */ /* synthetic */ Set rowKeySet() {
+    @Override
+    public Set rowKeySet() {
         return super.rowKeySet();
     }
 
-    @Override // com.google.common.collect.StandardTable, com.google.common.collect.Table
-    public /* bridge */ /* synthetic */ Map rowMap() {
+    @Override
+    public Map rowMap() {
         return super.rowMap();
     }
 
-    @Override // com.google.common.collect.StandardTable, com.google.common.collect.Table
-    public /* bridge */ /* synthetic */ int size() {
+    @Override
+    public int size() {
         return super.size();
     }
 
-    @Override // com.google.common.collect.AbstractTable
-    public /* bridge */ /* synthetic */ String toString() {
+    @Override
+    public String toString() {
         return super.toString();
     }
 
-    @Override // com.google.common.collect.StandardTable, com.google.common.collect.AbstractTable, com.google.common.collect.Table
-    public /* bridge */ /* synthetic */ Collection values() {
+    @Override
+    public Collection values() {
         return super.values();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class Factory<C, V> implements Supplier<Map<C, V>>, Serializable {
+    private static class Factory<C, V> implements Supplier<Map<C, V>>, Serializable {
         private static final long serialVersionUID = 0;
         final int expectedSize;
 
@@ -138,7 +132,7 @@ public class HashBasedTable<R, C, V> extends StandardTable<R, C, V> {
             this.expectedSize = expectedSize;
         }
 
-        @Override // com.google.common.base.Supplier
+        @Override
         public Map<C, V> get() {
             return Maps.newLinkedHashMapWithExpectedSize(this.expectedSize);
         }

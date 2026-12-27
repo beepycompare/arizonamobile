@@ -9,12 +9,10 @@ import android.util.AttributeSet;
 import android.widget.EditText;
 import androidx.core.content.res.TypedArrayUtils;
 import androidx.preference.Preference;
-/* loaded from: classes3.dex */
 public class EditTextPreference extends DialogPreference {
     private OnBindEditTextListener mOnBindEditTextListener;
     private String mText;
 
-    /* loaded from: classes3.dex */
     public interface OnBindEditTextListener {
         void onBindEditText(EditText editText);
     }
@@ -55,24 +53,23 @@ public class EditTextPreference extends DialogPreference {
         return this.mText;
     }
 
-    @Override // androidx.preference.Preference
+    @Override
     protected Object onGetDefaultValue(TypedArray typedArray, int i) {
         return typedArray.getString(i);
     }
 
-    @Override // androidx.preference.Preference
+    @Override
     protected void onSetInitialValue(Object obj) {
         setText(getPersistedString((String) obj));
     }
 
-    @Override // androidx.preference.Preference
+    @Override
     public boolean shouldDisableDependents() {
         return TextUtils.isEmpty(this.mText) || super.shouldDisableDependents();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.preference.Preference
-    public Parcelable onSaveInstanceState() {
+    @Override
+    protected Parcelable onSaveInstanceState() {
         Parcelable onSaveInstanceState = super.onSaveInstanceState();
         if (isPersistent()) {
             return onSaveInstanceState;
@@ -82,9 +79,8 @@ public class EditTextPreference extends DialogPreference {
         return savedState;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.preference.Preference
-    public void onRestoreInstanceState(Parcelable parcelable) {
+    @Override
+    protected void onRestoreInstanceState(Parcelable parcelable) {
         if (parcelable == null || !parcelable.getClass().equals(SavedState.class)) {
             super.onRestoreInstanceState(parcelable);
             return;
@@ -98,23 +94,18 @@ public class EditTextPreference extends DialogPreference {
         this.mOnBindEditTextListener = onBindEditTextListener;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public OnBindEditTextListener getOnBindEditTextListener() {
+    OnBindEditTextListener getOnBindEditTextListener() {
         return this.mOnBindEditTextListener;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static class SavedState extends Preference.BaseSavedState {
-        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.Creator<SavedState>() { // from class: androidx.preference.EditTextPreference.SavedState.1
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.Creator
+    private static class SavedState extends Preference.BaseSavedState {
+        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.Creator<SavedState>() {
+            @Override
             public SavedState createFromParcel(Parcel parcel) {
                 return new SavedState(parcel);
             }
 
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.Creator
+            @Override
             public SavedState[] newArray(int i) {
                 return new SavedState[i];
             }
@@ -130,14 +121,13 @@ public class EditTextPreference extends DialogPreference {
             super(parcelable);
         }
 
-        @Override // android.view.AbsSavedState, android.os.Parcelable
+        @Override
         public void writeToParcel(Parcel parcel, int i) {
             super.writeToParcel(parcel, i);
             parcel.writeString(this.mText);
         }
     }
 
-    /* loaded from: classes3.dex */
     public static final class SimpleSummaryProvider implements Preference.SummaryProvider<EditTextPreference> {
         private static SimpleSummaryProvider sSimpleSummaryProvider;
 
@@ -151,7 +141,7 @@ public class EditTextPreference extends DialogPreference {
             return sSimpleSummaryProvider;
         }
 
-        @Override // androidx.preference.Preference.SummaryProvider
+        @Override
         public CharSequence provideSummary(EditTextPreference editTextPreference) {
             if (TextUtils.isEmpty(editTextPreference.getText())) {
                 return editTextPreference.getContext().getString(R.string.not_set);

@@ -10,39 +10,33 @@ import kotlin.coroutines.jvm.internal.DebugMetadata;
 import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Ref;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: DataStoreImpl.kt */
 @Metadata(d1 = {"\u0000\u0006\n\u0000\n\u0002\u0010\u0002\u0010\u0000\u001a\u00020\u0001H\n"}, d2 = {"<anonymous>", ""}, k = 3, mv = {2, 0, 0}, xi = 48)
 @DebugMetadata(c = "androidx.datastore.core.DataStoreImpl$readDataOrHandleCorruption$3", f = "DataStoreImpl.kt", i = {}, l = {TypedValues.CycleType.TYPE_ALPHA, 404, 406}, m = "invokeSuspend", n = {}, s = {}, v = 1)
-/* loaded from: classes2.dex */
-public final class DataStoreImpl$readDataOrHandleCorruption$3 extends SuspendLambda implements Function1<Continuation<? super Unit>, Object> {
-    final /* synthetic */ Ref.ObjectRef<T> $newData;
-    final /* synthetic */ Ref.IntRef $version;
+final class DataStoreImpl$readDataOrHandleCorruption$3 extends SuspendLambda implements Function1<Continuation<? super Unit>, Object> {
+    final Ref.ObjectRef<T> $newData;
+    final Ref.IntRef $version;
     Object L$0;
     int label;
-    final /* synthetic */ DataStoreImpl<T> this$0;
+    final DataStoreImpl<T> this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public DataStoreImpl$readDataOrHandleCorruption$3(Ref.ObjectRef<T> objectRef, DataStoreImpl<T> dataStoreImpl, Ref.IntRef intRef, Continuation<? super DataStoreImpl$readDataOrHandleCorruption$3> continuation) {
+    DataStoreImpl$readDataOrHandleCorruption$3(Ref.ObjectRef<T> objectRef, DataStoreImpl<T> dataStoreImpl, Ref.IntRef intRef, Continuation<? super DataStoreImpl$readDataOrHandleCorruption$3> continuation) {
         super(1, continuation);
         this.$newData = objectRef;
         this.this$0 = dataStoreImpl;
         this.$version = intRef;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Continuation<?> continuation) {
         return new DataStoreImpl$readDataOrHandleCorruption$3(this.$newData, this.this$0, this.$version, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function1
+    @Override
     public final Object invoke(Continuation<? super Unit> continuation) {
         return ((DataStoreImpl$readDataOrHandleCorruption$3) create(continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         Object obj2;
         Ref.IntRef intRef;

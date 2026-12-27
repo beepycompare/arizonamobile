@@ -13,33 +13,28 @@ import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.BuildersKt__Builders_commonKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.DelayKt;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: NotificationsViewModel.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
 @DebugMetadata(c = "com.arizona.launcher.ui.notifications.NotificationsViewModel$initial$1", f = "NotificationsViewModel.kt", i = {}, l = {58}, m = "invokeSuspend", n = {}, nl = {59}, s = {}, v = 2)
-/* loaded from: classes3.dex */
-public final class NotificationsViewModel$initial$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+final class NotificationsViewModel$initial$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
     int label;
-    final /* synthetic */ NotificationsViewModel this$0;
+    final NotificationsViewModel this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public NotificationsViewModel$initial$1(NotificationsViewModel notificationsViewModel, Continuation<? super NotificationsViewModel$initial$1> continuation) {
+    NotificationsViewModel$initial$1(NotificationsViewModel notificationsViewModel, Continuation<? super NotificationsViewModel$initial$1> continuation) {
         super(2, continuation);
         this.this$0 = notificationsViewModel;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         return new NotificationsViewModel$initial$1(this.this$0, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
         return ((NotificationsViewModel$initial$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         boolean z;
         Object loadNotifications;
@@ -70,33 +65,28 @@ public final class NotificationsViewModel$initial$1 extends SuspendLambda implem
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* compiled from: NotificationsViewModel.kt */
     @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
     @DebugMetadata(c = "com.arizona.launcher.ui.notifications.NotificationsViewModel$initial$1$1", f = "NotificationsViewModel.kt", i = {}, l = {61}, m = "invokeSuspend", n = {}, nl = {RectListKt.BitOffsetForGesturable}, s = {}, v = 2)
-    /* renamed from: com.arizona.launcher.ui.notifications.NotificationsViewModel$initial$1$1  reason: invalid class name */
-    /* loaded from: classes3.dex */
-    public static final class AnonymousClass1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+    static final class AnonymousClass1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
         int label;
-        final /* synthetic */ NotificationsViewModel this$0;
+        final NotificationsViewModel this$0;
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         AnonymousClass1(NotificationsViewModel notificationsViewModel, Continuation<? super AnonymousClass1> continuation) {
             super(2, continuation);
             this.this$0 = notificationsViewModel;
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
             return new AnonymousClass1(this.this$0, continuation);
         }
 
-        @Override // kotlin.jvm.functions.Function2
+        @Override
         public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
             return ((AnonymousClass1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         public final Object invokeSuspend(Object obj) {
             Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
             int i = this.label;

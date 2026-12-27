@@ -9,7 +9,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.arizonagames.feature.arizona.bank.R;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-/* loaded from: classes3.dex */
 public final class BankTransferModalBinding implements ViewBinding {
     public final CustomCardView bankTransferBack;
     public final ImageView bankTransferClose;
@@ -25,7 +24,7 @@ public final class BankTransferModalBinding implements ViewBinding {
         this.bankTransferSubmit = customCardView2;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

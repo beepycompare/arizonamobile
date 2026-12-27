@@ -8,7 +8,6 @@ import java.math.BigInteger;
 import java.util.NoSuchElementException;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public abstract class DiscreteDomain<C extends Comparable> {
     final boolean supportsFastOffset;
 
@@ -24,7 +23,6 @@ public abstract class DiscreteDomain<C extends Comparable> {
         return IntegerDomain.INSTANCE;
     }
 
-    /* loaded from: classes4.dex */
     private static final class IntegerDomain extends DiscreteDomain<Integer> implements Serializable {
         private static final IntegerDomain INSTANCE = new IntegerDomain();
         private static final long serialVersionUID = 0;
@@ -33,7 +31,7 @@ public abstract class DiscreteDomain<C extends Comparable> {
             super(true);
         }
 
-        @Override // com.google.common.collect.DiscreteDomain
+        @Override
         @CheckForNull
         public Integer next(Integer value) {
             int intValue = value.intValue();
@@ -43,7 +41,7 @@ public abstract class DiscreteDomain<C extends Comparable> {
             return Integer.valueOf(intValue + 1);
         }
 
-        @Override // com.google.common.collect.DiscreteDomain
+        @Override
         @CheckForNull
         public Integer previous(Integer value) {
             int intValue = value.intValue();
@@ -53,24 +51,23 @@ public abstract class DiscreteDomain<C extends Comparable> {
             return Integer.valueOf(intValue - 1);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.DiscreteDomain
+        @Override
         public Integer offset(Integer origin, long distance) {
             CollectPreconditions.checkNonnegative(distance, "distance");
             return Integer.valueOf(Ints.checkedCast(origin.longValue() + distance));
         }
 
-        @Override // com.google.common.collect.DiscreteDomain
+        @Override
         public long distance(Integer start, Integer end) {
             return end.intValue() - start.intValue();
         }
 
-        @Override // com.google.common.collect.DiscreteDomain
+        @Override
         public Integer minValue() {
             return Integer.MIN_VALUE;
         }
 
-        @Override // com.google.common.collect.DiscreteDomain
+        @Override
         public Integer maxValue() {
             return Integer.MAX_VALUE;
         }
@@ -88,7 +85,6 @@ public abstract class DiscreteDomain<C extends Comparable> {
         return LongDomain.INSTANCE;
     }
 
-    /* loaded from: classes4.dex */
     private static final class LongDomain extends DiscreteDomain<Long> implements Serializable {
         private static final LongDomain INSTANCE = new LongDomain();
         private static final long serialVersionUID = 0;
@@ -97,7 +93,7 @@ public abstract class DiscreteDomain<C extends Comparable> {
             super(true);
         }
 
-        @Override // com.google.common.collect.DiscreteDomain
+        @Override
         @CheckForNull
         public Long next(Long value) {
             long longValue = value.longValue();
@@ -107,7 +103,7 @@ public abstract class DiscreteDomain<C extends Comparable> {
             return Long.valueOf(longValue + 1);
         }
 
-        @Override // com.google.common.collect.DiscreteDomain
+        @Override
         @CheckForNull
         public Long previous(Long value) {
             long longValue = value.longValue();
@@ -117,8 +113,7 @@ public abstract class DiscreteDomain<C extends Comparable> {
             return Long.valueOf(longValue - 1);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.DiscreteDomain
+        @Override
         public Long offset(Long origin, long distance) {
             CollectPreconditions.checkNonnegative(distance, "distance");
             long longValue = origin.longValue() + distance;
@@ -128,7 +123,7 @@ public abstract class DiscreteDomain<C extends Comparable> {
             return Long.valueOf(longValue);
         }
 
-        @Override // com.google.common.collect.DiscreteDomain
+        @Override
         public long distance(Long start, Long end) {
             long longValue = end.longValue() - start.longValue();
             if (end.longValue() <= start.longValue() || longValue >= 0) {
@@ -140,12 +135,12 @@ public abstract class DiscreteDomain<C extends Comparable> {
             return Long.MAX_VALUE;
         }
 
-        @Override // com.google.common.collect.DiscreteDomain
+        @Override
         public Long minValue() {
             return Long.MIN_VALUE;
         }
 
-        @Override // com.google.common.collect.DiscreteDomain
+        @Override
         public Long maxValue() {
             return Long.MAX_VALUE;
         }
@@ -163,7 +158,6 @@ public abstract class DiscreteDomain<C extends Comparable> {
         return BigIntegerDomain.INSTANCE;
     }
 
-    /* loaded from: classes4.dex */
     private static final class BigIntegerDomain extends DiscreteDomain<BigInteger> implements Serializable {
         private static final long serialVersionUID = 0;
         private static final BigIntegerDomain INSTANCE = new BigIntegerDomain();
@@ -174,24 +168,23 @@ public abstract class DiscreteDomain<C extends Comparable> {
             super(true);
         }
 
-        @Override // com.google.common.collect.DiscreteDomain
+        @Override
         public BigInteger next(BigInteger value) {
             return value.add(BigInteger.ONE);
         }
 
-        @Override // com.google.common.collect.DiscreteDomain
+        @Override
         public BigInteger previous(BigInteger value) {
             return value.subtract(BigInteger.ONE);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.DiscreteDomain
+        @Override
         public BigInteger offset(BigInteger origin, long distance) {
             CollectPreconditions.checkNonnegative(distance, "distance");
             return origin.add(BigInteger.valueOf(distance));
         }
 
-        @Override // com.google.common.collect.DiscreteDomain
+        @Override
         public long distance(BigInteger start, BigInteger end) {
             return end.subtract(start).max(MIN_LONG).min(MAX_LONG).longValue();
         }
@@ -213,8 +206,7 @@ public abstract class DiscreteDomain<C extends Comparable> {
         this.supportsFastOffset = supportsFastOffset;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public C offset(C origin, long distance) {
+    C offset(C origin, long distance) {
         CollectPreconditions.checkNonnegative(distance, "distance");
         C c = origin;
         for (long j = 0; j < distance; j++) {

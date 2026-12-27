@@ -5,11 +5,10 @@ import android.content.Context;
 import io.appmetrica.analytics.internal.PreloadInfoContentProvider;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
-/* loaded from: classes5.dex */
 public final class F3 implements R6 {
-    @Override // io.appmetrica.analytics.impl.R6
+    @Override
     public final void a(Context context) {
-        CountDownLatch countDownLatch = Q5.f731a;
+        CountDownLatch countDownLatch = Q5.f730a;
         if (countDownLatch != null) {
             countDownLatch.await(1L, TimeUnit.SECONDS);
             try {
@@ -20,7 +19,7 @@ public final class F3 implements R6 {
                 }
             } catch (Throwable unused) {
             }
-            Q5.f731a = null;
+            Q5.f730a = null;
         }
     }
 }

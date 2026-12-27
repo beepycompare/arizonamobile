@@ -5,13 +5,13 @@ import java.util.Collection;
 import java.util.Iterator;
 import java.util.List;
 import java.util.ListIterator;
-import java.util.Objects;
 import java.util.RandomAccess;
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
 public abstract class zzah extends zzac implements List, RandomAccess {
     private static final zzal zza = new zzae(zzaj.zza, 0);
-    public static final /* synthetic */ int zzd = 0;
+    public static final int zzd = 0;
+
+    zzah() {
+    }
 
     public static zzah zzj() {
         return zzaj.zza;
@@ -56,68 +56,94 @@ public abstract class zzah extends zzac implements List, RandomAccess {
         return zzq(array2, length);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static zzah zzq(Object[] objArr, int i) {
+    static zzah zzq(Object[] objArr, int i) {
         if (i == 0) {
             return zzaj.zza;
         }
         return new zzaj(objArr, i);
     }
 
-    @Override // java.util.List
+    @Override
     @Deprecated
     public final void add(int i, Object obj) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // java.util.List
+    @Override
     @Deprecated
     public final boolean addAll(int i, Collection collection) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override
     public boolean contains(Object obj) {
         return indexOf(obj) >= 0;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:23:0x003f  */
-    @Override // java.util.Collection, java.util.List
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof List) {
-            List list = (List) obj;
-            int size = size();
-            if (size != list.size()) {
-                return false;
-            }
-            if (list instanceof RandomAccess) {
-                for (int i = 0; i < size; i++) {
-                    if (!Objects.equals(get(i), list.get(i))) {
-                        return false;
-                    }
-                }
-                return true;
-            }
-            Iterator it = list.iterator();
-            for (Object obj2 : this) {
-                if (!it.hasNext() || !Objects.equals(obj2, it.next())) {
-                    return false;
-                }
-                while (r6.hasNext()) {
-                }
-            }
-            return !it.hasNext();
-        }
-        return false;
+    public final boolean equals(java.lang.Object r7) {
+        /*
+            r6 = this;
+            r0 = 1
+            if (r7 != r6) goto L4
+            return r0
+        L4:
+            boolean r1 = r7 instanceof java.util.List
+            r2 = 0
+            if (r1 != 0) goto La
+            return r2
+        La:
+            java.util.List r7 = (java.util.List) r7
+            int r1 = r6.size()
+            int r3 = r7.size()
+            if (r1 == r3) goto L17
+            return r2
+        L17:
+            boolean r3 = r7 instanceof java.util.RandomAccess
+            if (r3 == 0) goto L31
+            r3 = r2
+        L1c:
+            if (r3 >= r1) goto L30
+            java.lang.Object r4 = r6.get(r3)
+            java.lang.Object r5 = r7.get(r3)
+            boolean r4 = java.util.Objects.equals(r4, r5)
+            if (r4 != 0) goto L2d
+            return r2
+        L2d:
+            int r3 = r3 + 1
+            goto L1c
+        L30:
+            return r0
+        L31:
+            java.util.Iterator r6 = r6.iterator()
+            java.util.Iterator r7 = r7.iterator()
+        L39:
+            boolean r1 = r6.hasNext()
+            if (r1 == 0) goto L55
+            boolean r1 = r7.hasNext()
+            if (r1 != 0) goto L46
+            return r2
+        L46:
+            java.lang.Object r1 = r6.next()
+            java.lang.Object r3 = r7.next()
+            boolean r1 = java.util.Objects.equals(r1, r3)
+            if (r1 != 0) goto L39
+            return r2
+        L55:
+            boolean r6 = r7.hasNext()
+            if (r6 != 0) goto L5c
+            return r0
+        L5c:
+            return r2
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.gms.internal.common.zzah.equals(java.lang.Object):boolean");
     }
 
-    @Override // java.util.Collection, java.util.List
+    @Override
     public final int hashCode() {
         int size = size();
         int i = 1;
@@ -140,8 +166,8 @@ public abstract class zzah extends zzac implements List, RandomAccess {
         return -1;
     }
 
-    @Override // com.google.android.gms.internal.common.zzac, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable
-    public final /* synthetic */ Iterator iterator() {
+    @Override
+    public final Iterator iterator() {
         return listIterator(0);
     }
 
@@ -157,35 +183,35 @@ public abstract class zzah extends zzac implements List, RandomAccess {
         return -1;
     }
 
-    @Override // java.util.List
-    public final /* synthetic */ ListIterator listIterator() {
+    @Override
+    public final ListIterator listIterator() {
         return listIterator(0);
     }
 
-    @Override // java.util.List
+    @Override
     @Deprecated
     public final Object remove(int i) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // java.util.List
+    @Override
     @Deprecated
     public final Object set(int i, Object obj) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // com.google.android.gms.internal.common.zzac
+    @Override
     public final zzak zza() {
         return listIterator(0);
     }
 
-    @Override // com.google.android.gms.internal.common.zzac
+    @Override
     @Deprecated
     public final zzah zze() {
         return this;
     }
 
-    @Override // com.google.android.gms.internal.common.zzac
+    @Override
     int zzg(Object[] objArr, int i) {
         int size = size();
         for (int i2 = 0; i2 < size; i2++) {
@@ -198,8 +224,7 @@ public abstract class zzah extends zzac implements List, RandomAccess {
         return size() <= 1 ? this : new zzaf(this);
     }
 
-    @Override // java.util.List
-    /* renamed from: zzi */
+    @Override
     public zzah subList(int i, int i2) {
         zzr.zzd(i, i2, size());
         int i3 = i2 - i;
@@ -212,8 +237,7 @@ public abstract class zzah extends zzac implements List, RandomAccess {
         return zzaj.zza;
     }
 
-    @Override // java.util.List
-    /* renamed from: zzr */
+    @Override
     public final zzal listIterator(int i) {
         zzr.zzc(i, size(), FirebaseAnalytics.Param.INDEX);
         return isEmpty() ? zza : new zzae(this, i);

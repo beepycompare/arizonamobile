@@ -23,10 +23,8 @@ import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.collections.CollectionsKt;
 import kotlin.jvm.functions.Function0;
-/* compiled from: RecordingInputConnection.android.kt */
 @Deprecated(message = "Only exists to support the legacy TextInputService APIs. It is not used by any Compose code. A copy of this class in foundation is used by the legacy BasicTextField.")
 @Metadata(d1 = {"\u0000\u0090\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0007\n\u0002\u0010\b\n\u0002\b\t\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0010\r\n\u0002\b\r\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\b\u0001\u0018\u00002\u00020\u0001B\u001f\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007¢\u0006\u0004\b\b\u0010\tJ\u0017\u0010\u001c\u001a\u00020\u00072\f\u0010\u001d\u001a\b\u0012\u0004\u0012\u00020\u001f0\u001eH\u0082\bJ\u0016\u0010 \u001a\u00020\u001f2\u0006\u0010!\u001a\u00020\u00032\u0006\u0010\"\u001a\u00020#J\u0010\u0010$\u001a\u00020\u001f2\u0006\u0010%\u001a\u00020\u001aH\u0002J\b\u0010&\u001a\u00020\u0007H\u0016J\b\u0010'\u001a\u00020\u0007H\u0002J\b\u0010(\u001a\u00020\u0007H\u0016J\b\u0010)\u001a\u00020\u0007H\u0002J\b\u0010*\u001a\u00020\u001fH\u0016J\u001a\u0010+\u001a\u00020\u00072\b\u0010,\u001a\u0004\u0018\u00010-2\u0006\u0010.\u001a\u00020\u000fH\u0016J\u0018\u0010/\u001a\u00020\u00072\u0006\u00100\u001a\u00020\u000f2\u0006\u00101\u001a\u00020\u000fH\u0016J\u001a\u00102\u001a\u00020\u00072\b\u0010,\u001a\u0004\u0018\u00010-2\u0006\u0010.\u001a\u00020\u000fH\u0016J\u0018\u00103\u001a\u00020\u00072\u0006\u00104\u001a\u00020\u000f2\u0006\u00105\u001a\u00020\u000fH\u0016J\u0018\u00106\u001a\u00020\u00072\u0006\u00104\u001a\u00020\u000f2\u0006\u00105\u001a\u00020\u000fH\u0016J\u0018\u00107\u001a\u00020\u00072\u0006\u00100\u001a\u00020\u000f2\u0006\u00101\u001a\u00020\u000fH\u0016J\b\u00108\u001a\u00020\u0007H\u0016J\u0010\u00109\u001a\u00020\u00072\u0006\u0010:\u001a\u00020;H\u0016J\u0018\u0010<\u001a\u00020-2\u0006\u0010=\u001a\u00020\u000f2\u0006\u0010>\u001a\u00020\u000fH\u0016J\u0018\u0010?\u001a\u00020-2\u0006\u0010=\u001a\u00020\u000f2\u0006\u0010>\u001a\u00020\u000fH\u0016J\u0012\u0010@\u001a\u0004\u0018\u00010-2\u0006\u0010>\u001a\u00020\u000fH\u0016J\u0010\u0010A\u001a\u00020\u00072\u0006\u0010B\u001a\u00020\u000fH\u0016J\u001a\u0010C\u001a\u00020D2\b\u0010E\u001a\u0004\u0018\u00010F2\u0006\u0010>\u001a\u00020\u000fH\u0016J\u0010\u0010G\u001a\u00020\u00072\u0006\u0010H\u001a\u00020\u000fH\u0016J\u0010\u0010I\u001a\u00020\u001f2\u0006\u0010J\u001a\u00020\u000fH\u0002J\u0010\u0010K\u001a\u00020\u00072\u0006\u0010L\u001a\u00020\u000fH\u0016J\u0012\u0010M\u001a\u00020\u00072\b\u0010,\u001a\u0004\u0018\u00010NH\u0016J\u0012\u0010O\u001a\u00020\u00072\b\u0010P\u001a\u0004\u0018\u00010QH\u0016J\n\u0010R\u001a\u0004\u0018\u00010SH\u0016J\u0010\u0010T\u001a\u00020\u00072\u0006\u0010U\u001a\u00020\u000fH\u0016J\u0010\u0010V\u001a\u00020\u00072\u0006\u0010W\u001a\u00020\u0007H\u0016J\u0010\u0010X\u001a\u00020\u000f2\u0006\u0010Y\u001a\u00020\u000fH\u0016J\u001c\u0010Z\u001a\u00020\u00072\b\u0010[\u001a\u0004\u0018\u00010\\2\b\u0010]\u001a\u0004\u0018\u00010^H\u0016J\"\u0010_\u001a\u00020\u00072\u0006\u0010`\u001a\u00020a2\u0006\u0010>\u001a\u00020\u000f2\b\u0010b\u001a\u0004\u0018\u00010^H\u0016J\u0010\u0010c\u001a\u00020\u001f2\u0006\u0010d\u001a\u00020\\H\u0002R\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u0011\u0010\u0006\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u000e\u0010\u000e\u001a\u00020\u000fX\u0082\u000e¢\u0006\u0002\n\u0000R$\u0010\u0011\u001a\u00020\u00032\u0006\u0010\u0010\u001a\u00020\u0003@@X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0012\u0010\u0013\"\u0004\b\u0014\u0010\u0015R\u000e\u0010\u0016\u001a\u00020\u000fX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0017\u001a\u00020\u0007X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010\u0018\u001a\b\u0012\u0004\u0012\u00020\u001a0\u0019X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001b\u001a\u00020\u0007X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006e"}, d2 = {"Landroidx/compose/ui/text/input/RecordingInputConnection;", "Landroid/view/inputmethod/InputConnection;", "initState", "Landroidx/compose/ui/text/input/TextFieldValue;", "eventCallback", "Landroidx/compose/ui/text/input/InputEventCallback2;", "autoCorrect", "", "<init>", "(Landroidx/compose/ui/text/input/TextFieldValue;Landroidx/compose/ui/text/input/InputEventCallback2;Z)V", "getEventCallback", "()Landroidx/compose/ui/text/input/InputEventCallback2;", "getAutoCorrect", "()Z", "batchDepth", "", "value", "mTextFieldValue", "getMTextFieldValue$ui", "()Landroidx/compose/ui/text/input/TextFieldValue;", "setMTextFieldValue$ui", "(Landroidx/compose/ui/text/input/TextFieldValue;)V", "currentExtractedTextRequestToken", "extractedTextMonitorMode", "editCommands", "", "Landroidx/compose/ui/text/input/EditCommand;", "isActive", "ensureActive", "block", "Lkotlin/Function0;", "", "updateInputState", RemoteConfigConstants.ResponseFieldKey.STATE, "inputMethodManager", "Landroidx/compose/ui/text/input/InputMethodManager;", "addEditCommandWithBatch", "editCommand", "beginBatchEdit", "beginBatchEditInternal", "endBatchEdit", "endBatchEditInternal", "closeConnection", "commitText", "text", "", "newCursorPosition", "setComposingRegion", TtmlNode.START, TtmlNode.END, "setComposingText", "deleteSurroundingTextInCodePoints", "beforeLength", "afterLength", "deleteSurroundingText", "setSelection", "finishComposingText", "sendKeyEvent", "event", "Landroid/view/KeyEvent;", "getTextBeforeCursor", "maxChars", "flags", "getTextAfterCursor", "getSelectedText", "requestCursorUpdates", "cursorUpdateMode", "getExtractedText", "Landroid/view/inputmethod/ExtractedText;", "request", "Landroid/view/inputmethod/ExtractedTextRequest;", "performContextMenuAction", TtmlNode.ATTR_ID, "sendSynthesizedKeyEvent", "code", "performEditorAction", "editorAction", "commitCompletion", "Landroid/view/inputmethod/CompletionInfo;", "commitCorrection", "correctionInfo", "Landroid/view/inputmethod/CorrectionInfo;", "getHandler", "Landroid/os/Handler;", "clearMetaKeyStates", "states", "reportFullscreenMode", "enabled", "getCursorCapsMode", "reqModes", "performPrivateCommand", "action", "", "data", "Landroid/os/Bundle;", "commitContent", "inputContentInfo", "Landroid/view/inputmethod/InputContentInfo;", "opts", "logDebug", "message", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class RecordingInputConnection implements InputConnection {
     public static final int $stable = 8;
     private final boolean autoCorrect;
@@ -41,12 +39,12 @@ public final class RecordingInputConnection implements InputConnection {
     private final void logDebug(String str) {
     }
 
-    @Override // android.view.inputmethod.InputConnection
+    @Override
     public Handler getHandler() {
         return null;
     }
 
-    @Override // android.view.inputmethod.InputConnection
+    @Override
     public boolean reportFullscreenMode(boolean z) {
         return false;
     }
@@ -108,7 +106,7 @@ public final class RecordingInputConnection implements InputConnection {
         return true;
     }
 
-    @Override // android.view.inputmethod.InputConnection
+    @Override
     public boolean endBatchEdit() {
         return endBatchEditInternal();
     }
@@ -123,7 +121,7 @@ public final class RecordingInputConnection implements InputConnection {
         return this.batchDepth > 0;
     }
 
-    @Override // android.view.inputmethod.InputConnection
+    @Override
     public void closeConnection() {
         this.editCommands.clear();
         this.batchDepth = 0;
@@ -131,17 +129,17 @@ public final class RecordingInputConnection implements InputConnection {
         this.eventCallback.onConnectionClosed(this);
     }
 
-    @Override // android.view.inputmethod.InputConnection
+    @Override
     public CharSequence getTextBeforeCursor(int i, int i2) {
         return TextFieldValueKt.getTextBeforeSelection(this.mTextFieldValue, i).toString();
     }
 
-    @Override // android.view.inputmethod.InputConnection
+    @Override
     public CharSequence getTextAfterCursor(int i, int i2) {
         return TextFieldValueKt.getTextAfterSelection(this.mTextFieldValue, i).toString();
     }
 
-    @Override // android.view.inputmethod.InputConnection
+    @Override
     public CharSequence getSelectedText(int i) {
         if (TextRange.m7602getCollapsedimpl(this.mTextFieldValue.m7858getSelectiond9O1mEE())) {
             return null;
@@ -149,7 +147,7 @@ public final class RecordingInputConnection implements InputConnection {
         return TextFieldValueKt.getSelectedText(this.mTextFieldValue).toString();
     }
 
-    @Override // android.view.inputmethod.InputConnection
+    @Override
     public ExtractedText getExtractedText(ExtractedTextRequest extractedTextRequest, int i) {
         boolean z = (i & 1) != 0;
         this.extractedTextMonitorMode = z;
@@ -164,18 +162,18 @@ public final class RecordingInputConnection implements InputConnection {
         sendKeyEvent(new KeyEvent(1, i));
     }
 
-    @Override // android.view.inputmethod.InputConnection
+    @Override
     public int getCursorCapsMode(int i) {
         return TextUtils.getCapsMode(this.mTextFieldValue.getText(), TextRange.m7606getMinimpl(this.mTextFieldValue.m7858getSelectiond9O1mEE()), i);
     }
 
-    @Override // android.view.inputmethod.InputConnection
+    @Override
     public boolean beginBatchEdit() {
         boolean z = this.isActive;
         return z ? beginBatchEditInternal() : z;
     }
 
-    @Override // android.view.inputmethod.InputConnection
+    @Override
     public boolean commitText(CharSequence charSequence, int i) {
         boolean z = this.isActive;
         if (z) {
@@ -184,7 +182,7 @@ public final class RecordingInputConnection implements InputConnection {
         return z;
     }
 
-    @Override // android.view.inputmethod.InputConnection
+    @Override
     public boolean setComposingRegion(int i, int i2) {
         boolean z = this.isActive;
         if (z) {
@@ -193,7 +191,7 @@ public final class RecordingInputConnection implements InputConnection {
         return z;
     }
 
-    @Override // android.view.inputmethod.InputConnection
+    @Override
     public boolean setComposingText(CharSequence charSequence, int i) {
         boolean z = this.isActive;
         if (z) {
@@ -202,7 +200,7 @@ public final class RecordingInputConnection implements InputConnection {
         return z;
     }
 
-    @Override // android.view.inputmethod.InputConnection
+    @Override
     public boolean deleteSurroundingTextInCodePoints(int i, int i2) {
         boolean z = this.isActive;
         if (z) {
@@ -212,7 +210,7 @@ public final class RecordingInputConnection implements InputConnection {
         return z;
     }
 
-    @Override // android.view.inputmethod.InputConnection
+    @Override
     public boolean deleteSurroundingText(int i, int i2) {
         boolean z = this.isActive;
         if (z) {
@@ -222,7 +220,7 @@ public final class RecordingInputConnection implements InputConnection {
         return z;
     }
 
-    @Override // android.view.inputmethod.InputConnection
+    @Override
     public boolean setSelection(int i, int i2) {
         boolean z = this.isActive;
         if (z) {
@@ -232,7 +230,7 @@ public final class RecordingInputConnection implements InputConnection {
         return z;
     }
 
-    @Override // android.view.inputmethod.InputConnection
+    @Override
     public boolean finishComposingText() {
         boolean z = this.isActive;
         if (z) {
@@ -242,7 +240,7 @@ public final class RecordingInputConnection implements InputConnection {
         return z;
     }
 
-    @Override // android.view.inputmethod.InputConnection
+    @Override
     public boolean sendKeyEvent(KeyEvent keyEvent) {
         boolean z = this.isActive;
         if (z) {
@@ -252,7 +250,7 @@ public final class RecordingInputConnection implements InputConnection {
         return z;
     }
 
-    @Override // android.view.inputmethod.InputConnection
+    @Override
     public boolean requestCursorUpdates(int i) {
         boolean z;
         boolean z2;
@@ -298,7 +296,7 @@ public final class RecordingInputConnection implements InputConnection {
         return z5;
     }
 
-    @Override // android.view.inputmethod.InputConnection
+    @Override
     public boolean performContextMenuAction(int i) {
         boolean z = this.isActive;
         if (z) {
@@ -321,7 +319,7 @@ public final class RecordingInputConnection implements InputConnection {
         return z;
     }
 
-    @Override // android.view.inputmethod.InputConnection
+    @Override
     public boolean performEditorAction(int i) {
         int m7789getDefaulteUduSuo;
         boolean z = this.isActive;
@@ -360,7 +358,7 @@ public final class RecordingInputConnection implements InputConnection {
         return z;
     }
 
-    @Override // android.view.inputmethod.InputConnection
+    @Override
     public boolean commitCompletion(CompletionInfo completionInfo) {
         boolean z = this.isActive;
         if (z) {
@@ -369,13 +367,13 @@ public final class RecordingInputConnection implements InputConnection {
         return z;
     }
 
-    @Override // android.view.inputmethod.InputConnection
+    @Override
     public boolean commitCorrection(CorrectionInfo correctionInfo) {
         boolean z = this.isActive;
         return z ? this.autoCorrect : z;
     }
 
-    @Override // android.view.inputmethod.InputConnection
+    @Override
     public boolean clearMetaKeyStates(int i) {
         boolean z = this.isActive;
         if (z) {
@@ -384,7 +382,7 @@ public final class RecordingInputConnection implements InputConnection {
         return z;
     }
 
-    @Override // android.view.inputmethod.InputConnection
+    @Override
     public boolean performPrivateCommand(String str, Bundle bundle) {
         boolean z = this.isActive;
         if (z) {
@@ -393,7 +391,7 @@ public final class RecordingInputConnection implements InputConnection {
         return z;
     }
 
-    @Override // android.view.inputmethod.InputConnection
+    @Override
     public boolean commitContent(InputContentInfo inputContentInfo, int i, Bundle bundle) {
         boolean z = this.isActive;
         if (z) {

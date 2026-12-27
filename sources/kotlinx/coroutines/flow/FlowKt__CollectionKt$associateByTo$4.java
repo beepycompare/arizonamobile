@@ -2,111 +2,106 @@ package kotlinx.coroutines.flow;
 
 import java.util.Map;
 import kotlin.Metadata;
-import kotlin.ResultKt;
 import kotlin.Unit;
 import kotlin.coroutines.Continuation;
-import kotlin.coroutines.intrinsics.IntrinsicsKt;
-import kotlin.coroutines.jvm.internal.SpillingKt;
 import kotlin.jvm.functions.Function2;
-/* JADX WARN: Incorrect field signature: TM; */
-/* compiled from: Collection.kt */
 @Metadata(k = 3, mv = {2, 2, 0}, xi = 176)
-/* loaded from: classes5.dex */
 public final class FlowKt__CollectionKt$associateByTo$4<T> implements FlowCollector {
-    final /* synthetic */ Map $destination;
-    final /* synthetic */ Function2<T, Continuation<? super K>, Object> $keySelector;
-    final /* synthetic */ Function2<T, Continuation<? super V>, Object> $valueTransform;
+    final Map $destination;
+    final Function2<T, Continuation<? super K>, Object> $keySelector;
+    final Function2<T, Continuation<? super V>, Object> $valueTransform;
 
-    /* JADX WARN: Incorrect types in method signature: (TM;Lkotlin/jvm/functions/Function2<-TT;-Lkotlin/coroutines/Continuation<-TK;>;+Ljava/lang/Object;>;Lkotlin/jvm/functions/Function2<-TT;-Lkotlin/coroutines/Continuation<-TV;>;+Ljava/lang/Object;>;)V */
     public FlowKt__CollectionKt$associateByTo$4(Map map, Function2 function2, Function2 function22) {
         this.$destination = map;
         this.$keySelector = function2;
         this.$valueTransform = function22;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0025  */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x0047  */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x0074  */
-    @Override // kotlinx.coroutines.flow.FlowCollector
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final Object emit(T t, Continuation<? super Unit> continuation) {
-        FlowKt__CollectionKt$associateByTo$4$emit$1 flowKt__CollectionKt$associateByTo$4$emit$1;
-        Object coroutine_suspended;
-        int i;
-        Object obj;
-        Map map;
-        Object invoke;
-        Object obj2;
-        if (continuation instanceof FlowKt__CollectionKt$associateByTo$4$emit$1) {
-            flowKt__CollectionKt$associateByTo$4$emit$1 = (FlowKt__CollectionKt$associateByTo$4$emit$1) continuation;
-            if ((flowKt__CollectionKt$associateByTo$4$emit$1.label & Integer.MIN_VALUE) != 0) {
-                flowKt__CollectionKt$associateByTo$4$emit$1.label -= Integer.MIN_VALUE;
-                Object obj3 = flowKt__CollectionKt$associateByTo$4$emit$1.result;
-                coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                i = flowKt__CollectionKt$associateByTo$4$emit$1.label;
-                if (i != 0) {
-                    ResultKt.throwOnFailure(obj3);
-                    Map map2 = this.$destination;
-                    Function2<T, Continuation<? super K>, Object> function2 = this.$keySelector;
-                    flowKt__CollectionKt$associateByTo$4$emit$1.L$0 = t;
-                    flowKt__CollectionKt$associateByTo$4$emit$1.L$1 = map2;
-                    flowKt__CollectionKt$associateByTo$4$emit$1.label = 1;
-                    Object invoke2 = function2.invoke(t, flowKt__CollectionKt$associateByTo$4$emit$1);
-                    if (invoke2 != coroutine_suspended) {
-                        obj = t;
-                        map = map2;
-                        obj3 = invoke2;
-                    }
-                    return coroutine_suspended;
-                } else if (i != 1) {
-                    if (i == 2) {
-                        obj2 = flowKt__CollectionKt$associateByTo$4$emit$1.L$2;
-                        map = (Map) flowKt__CollectionKt$associateByTo$4$emit$1.L$1;
-                        Object obj4 = flowKt__CollectionKt$associateByTo$4$emit$1.L$0;
-                        ResultKt.throwOnFailure(obj3);
-                        map.put(obj2, obj3);
-                        return Unit.INSTANCE;
-                    }
-                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                } else {
-                    map = (Map) flowKt__CollectionKt$associateByTo$4$emit$1.L$1;
-                    obj = flowKt__CollectionKt$associateByTo$4$emit$1.L$0;
-                    ResultKt.throwOnFailure(obj3);
-                }
-                Function2<T, Continuation<? super V>, Object> function22 = this.$valueTransform;
-                flowKt__CollectionKt$associateByTo$4$emit$1.L$0 = SpillingKt.nullOutSpilledVariable(obj);
-                flowKt__CollectionKt$associateByTo$4$emit$1.L$1 = map;
-                flowKt__CollectionKt$associateByTo$4$emit$1.L$2 = obj3;
-                flowKt__CollectionKt$associateByTo$4$emit$1.label = 2;
-                invoke = function22.invoke(obj, flowKt__CollectionKt$associateByTo$4$emit$1);
-                if (invoke != coroutine_suspended) {
-                    Object obj5 = obj3;
-                    obj3 = invoke;
-                    obj2 = obj5;
-                    map.put(obj2, obj3);
-                    return Unit.INSTANCE;
-                }
-                return coroutine_suspended;
-            }
-        }
-        flowKt__CollectionKt$associateByTo$4$emit$1 = new FlowKt__CollectionKt$associateByTo$4$emit$1(this, continuation);
-        Object obj32 = flowKt__CollectionKt$associateByTo$4$emit$1.result;
-        coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i = flowKt__CollectionKt$associateByTo$4$emit$1.label;
-        if (i != 0) {
-        }
-        Function2<T, Continuation<? super V>, Object> function222 = this.$valueTransform;
-        flowKt__CollectionKt$associateByTo$4$emit$1.L$0 = SpillingKt.nullOutSpilledVariable(obj);
-        flowKt__CollectionKt$associateByTo$4$emit$1.L$1 = map;
-        flowKt__CollectionKt$associateByTo$4$emit$1.L$2 = obj32;
-        flowKt__CollectionKt$associateByTo$4$emit$1.label = 2;
-        invoke = function222.invoke(obj, flowKt__CollectionKt$associateByTo$4$emit$1);
-        if (invoke != coroutine_suspended) {
-        }
-        return coroutine_suspended;
+    public final java.lang.Object emit(T r7, kotlin.coroutines.Continuation<? super kotlin.Unit> r8) {
+        /*
+            r6 = this;
+            boolean r0 = r8 instanceof kotlinx.coroutines.flow.FlowKt__CollectionKt$associateByTo$4$emit$1
+            if (r0 == 0) goto L14
+            r0 = r8
+            kotlinx.coroutines.flow.FlowKt__CollectionKt$associateByTo$4$emit$1 r0 = (kotlinx.coroutines.flow.FlowKt__CollectionKt$associateByTo$4$emit$1) r0
+            int r1 = r0.label
+            r2 = -2147483648(0xffffffff80000000, float:-0.0)
+            r1 = r1 & r2
+            if (r1 == 0) goto L14
+            int r8 = r0.label
+            int r8 = r8 - r2
+            r0.label = r8
+            goto L19
+        L14:
+            kotlinx.coroutines.flow.FlowKt__CollectionKt$associateByTo$4$emit$1 r0 = new kotlinx.coroutines.flow.FlowKt__CollectionKt$associateByTo$4$emit$1
+            r0.<init>(r6, r8)
+        L19:
+            java.lang.Object r8 = r0.result
+            java.lang.Object r1 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            int r2 = r0.label
+            r3 = 2
+            r4 = 1
+            if (r2 == 0) goto L47
+            if (r2 == r4) goto L3d
+            if (r2 != r3) goto L35
+            java.lang.Object r6 = r0.L$2
+            java.lang.Object r7 = r0.L$1
+            java.util.Map r7 = (java.util.Map) r7
+            java.lang.Object r0 = r0.L$0
+            kotlin.ResultKt.throwOnFailure(r8)
+            goto L77
+        L35:
+            java.lang.IllegalStateException r6 = new java.lang.IllegalStateException
+            java.lang.String r7 = "call to 'resume' before 'invoke' with coroutine"
+            r6.<init>(r7)
+            throw r6
+        L3d:
+            java.lang.Object r7 = r0.L$1
+            java.util.Map r7 = (java.util.Map) r7
+            java.lang.Object r2 = r0.L$0
+            kotlin.ResultKt.throwOnFailure(r8)
+            goto L5f
+        L47:
+            kotlin.ResultKt.throwOnFailure(r8)
+            java.util.Map r8 = r6.$destination
+            kotlin.jvm.functions.Function2<T, kotlin.coroutines.Continuation<? super K>, java.lang.Object> r2 = r6.$keySelector
+            r0.L$0 = r7
+            r0.L$1 = r8
+            r0.label = r4
+            java.lang.Object r2 = r2.invoke(r7, r0)
+            if (r2 != r1) goto L5b
+            goto L73
+        L5b:
+            r5 = r2
+            r2 = r7
+            r7 = r8
+            r8 = r5
+        L5f:
+            kotlin.jvm.functions.Function2<T, kotlin.coroutines.Continuation<? super V>, java.lang.Object> r6 = r6.$valueTransform
+            java.lang.Object r4 = kotlin.coroutines.jvm.internal.SpillingKt.nullOutSpilledVariable(r2)
+            r0.L$0 = r4
+            r0.L$1 = r7
+            r0.L$2 = r8
+            r0.label = r3
+            java.lang.Object r6 = r6.invoke(r2, r0)
+            if (r6 != r1) goto L74
+        L73:
+            return r1
+        L74:
+            r5 = r8
+            r8 = r6
+            r6 = r5
+        L77:
+            r7.put(r6, r8)
+            kotlin.Unit r6 = kotlin.Unit.INSTANCE
+            return r6
+        */
+        throw new UnsupportedOperationException("Method not decompiled: kotlinx.coroutines.flow.FlowKt__CollectionKt$associateByTo$4.emit(java.lang.Object, kotlin.coroutines.Continuation):java.lang.Object");
     }
 
     public final Object emit$$forInline(T t, Continuation<? super Unit> continuation) {

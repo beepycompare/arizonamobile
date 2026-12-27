@@ -7,10 +7,8 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.TreeMap;
-/* JADX INFO: Access modifiers changed from: package-private */
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
-public class StandardNetwork<N, E> extends AbstractNetwork<N, E> {
+class StandardNetwork<N, E> extends AbstractNetwork<N, E> {
     private final boolean allowsParallelEdges;
     private final boolean allowsSelfLoops;
     private final ElementOrder<E> edgeOrder;
@@ -19,25 +17,21 @@ public class StandardNetwork<N, E> extends AbstractNetwork<N, E> {
     final MapIteratorCache<N, NetworkConnections<N, E>> nodeConnections;
     private final ElementOrder<N> nodeOrder;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.graph.Network, com.google.common.graph.PredecessorsFunction, com.google.common.graph.Graph
-    public /* bridge */ /* synthetic */ Iterable predecessors(Object node) {
+    @Override
+    public Iterable predecessors(Object node) {
         return predecessors((StandardNetwork<N, E>) node);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.graph.Network, com.google.common.graph.SuccessorsFunction, com.google.common.graph.Graph
-    public /* bridge */ /* synthetic */ Iterable successors(Object node) {
+    @Override
+    public Iterable successors(Object node) {
         return successors((StandardNetwork<N, E>) node);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public StandardNetwork(NetworkBuilder<? super N, ? super E> builder) {
+    StandardNetwork(NetworkBuilder<? super N, ? super E> builder) {
         this(builder, builder.nodeOrder.createMap(builder.expectedNodeCount.or((Optional<Integer>) 10).intValue()), builder.edgeOrder.createMap(builder.expectedEdgeCount.or((Optional<Integer>) 20).intValue()));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public StandardNetwork(NetworkBuilder<? super N, ? super E> builder, Map<N, NetworkConnections<N, E>> nodeConnections, Map<E, N> edgeToReferenceNode) {
+    StandardNetwork(NetworkBuilder<? super N, ? super E> builder, Map<N, NetworkConnections<N, E>> nodeConnections, Map<E, N> edgeToReferenceNode) {
         MapIteratorCache<N, NetworkConnections<N, E>> mapIteratorCache;
         this.isDirected = builder.directed;
         this.allowsParallelEdges = builder.allowsParallelEdges;
@@ -53,58 +47,58 @@ public class StandardNetwork<N, E> extends AbstractNetwork<N, E> {
         this.edgeToReferenceNode = new MapIteratorCache<>(edgeToReferenceNode);
     }
 
-    @Override // com.google.common.graph.Network
+    @Override
     public Set<N> nodes() {
         return this.nodeConnections.unmodifiableKeySet();
     }
 
-    @Override // com.google.common.graph.Network
+    @Override
     public Set<E> edges() {
         return this.edgeToReferenceNode.unmodifiableKeySet();
     }
 
-    @Override // com.google.common.graph.Network
+    @Override
     public boolean isDirected() {
         return this.isDirected;
     }
 
-    @Override // com.google.common.graph.Network
+    @Override
     public boolean allowsParallelEdges() {
         return this.allowsParallelEdges;
     }
 
-    @Override // com.google.common.graph.Network
+    @Override
     public boolean allowsSelfLoops() {
         return this.allowsSelfLoops;
     }
 
-    @Override // com.google.common.graph.Network
+    @Override
     public ElementOrder<N> nodeOrder() {
         return this.nodeOrder;
     }
 
-    @Override // com.google.common.graph.Network
+    @Override
     public ElementOrder<E> edgeOrder() {
         return this.edgeOrder;
     }
 
-    @Override // com.google.common.graph.Network
+    @Override
     public Set<E> incidentEdges(N node) {
         return (Set<E>) nodeInvalidatableSet(checkedConnections(node).incidentEdges(), node);
     }
 
-    @Override // com.google.common.graph.Network
+    @Override
     public EndpointPair<N> incidentNodes(E edge) {
         N checkedReferenceNode = checkedReferenceNode(edge);
         return EndpointPair.of(this, checkedReferenceNode, ((NetworkConnections) Objects.requireNonNull(this.nodeConnections.get(checkedReferenceNode))).adjacentNode(edge));
     }
 
-    @Override // com.google.common.graph.Network
+    @Override
     public Set<N> adjacentNodes(N node) {
         return (Set<N>) nodeInvalidatableSet(checkedConnections(node).adjacentNodes(), node);
     }
 
-    @Override // com.google.common.graph.AbstractNetwork, com.google.common.graph.Network
+    @Override
     public Set<E> edgesConnecting(N nodeU, N nodeV) {
         NetworkConnections<N, E> checkedConnections = checkedConnections(nodeU);
         if (!this.allowsSelfLoops && nodeU == nodeV) {
@@ -114,22 +108,22 @@ public class StandardNetwork<N, E> extends AbstractNetwork<N, E> {
         return (Set<E>) nodePairInvalidatableSet(checkedConnections.edgesConnecting(nodeV), nodeU, nodeV);
     }
 
-    @Override // com.google.common.graph.Network
+    @Override
     public Set<E> inEdges(N node) {
         return (Set<E>) nodeInvalidatableSet(checkedConnections(node).inEdges(), node);
     }
 
-    @Override // com.google.common.graph.Network
+    @Override
     public Set<E> outEdges(N node) {
         return (Set<E>) nodeInvalidatableSet(checkedConnections(node).outEdges(), node);
     }
 
-    @Override // com.google.common.graph.Network, com.google.common.graph.PredecessorsFunction, com.google.common.graph.Graph
+    @Override
     public Set<N> predecessors(N node) {
         return (Set<N>) nodeInvalidatableSet(checkedConnections(node).predecessors(), node);
     }
 
-    @Override // com.google.common.graph.Network, com.google.common.graph.SuccessorsFunction, com.google.common.graph.Graph
+    @Override
     public Set<N> successors(N node) {
         return (Set<N>) nodeInvalidatableSet(checkedConnections(node).successors(), node);
     }
@@ -152,13 +146,11 @@ public class StandardNetwork<N, E> extends AbstractNetwork<N, E> {
         throw new IllegalArgumentException(String.format("Edge %s is not an element of this graph.", edge));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final boolean containsNode(N node) {
+    final boolean containsNode(N node) {
         return this.nodeConnections.containsKey(node);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final boolean containsEdge(E edge) {
+    final boolean containsEdge(E edge) {
         return this.edgeToReferenceNode.containsKey(edge);
     }
 }

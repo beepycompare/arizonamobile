@@ -24,7 +24,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 @Deprecated
-/* loaded from: classes3.dex */
 public final class ConcatenatingMediaSource extends CompositeMediaSource<MediaSourceHolder> {
     private static final int MSG_ADD = 1;
     private static final int MSG_MOVE = 3;
@@ -46,11 +45,11 @@ public final class ConcatenatingMediaSource extends CompositeMediaSource<MediaSo
     private boolean timelineUpdateScheduled;
     private final boolean useLazyPreparation;
 
-    @Override // androidx.media3.exoplayer.source.CompositeMediaSource, androidx.media3.exoplayer.source.BaseMediaSource
+    @Override
     protected void enableInternal() {
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource
+    @Override
     public boolean isSingleWindow() {
         return false;
     }
@@ -84,7 +83,7 @@ public final class ConcatenatingMediaSource extends CompositeMediaSource<MediaSo
         addMediaSources(Arrays.asList(mediaSourceArr));
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource
+    @Override
     public synchronized Timeline getInitialTimeline() {
         ShuffleOrder shuffleOrder;
         int length = this.shuffleOrder.getLength();
@@ -182,17 +181,16 @@ public final class ConcatenatingMediaSource extends CompositeMediaSource<MediaSo
         setPublicShuffleOrder(shuffleOrder, handler, runnable);
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource
+    @Override
     public MediaItem getMediaItem() {
         return PLACEHOLDER_MEDIA_ITEM;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.media3.exoplayer.source.CompositeMediaSource, androidx.media3.exoplayer.source.BaseMediaSource
-    public synchronized void prepareSourceInternal(TransferListener transferListener) {
+    @Override
+    protected synchronized void prepareSourceInternal(TransferListener transferListener) {
         super.prepareSourceInternal(transferListener);
-        this.playbackThreadHandler = new Handler(new Handler.Callback() { // from class: androidx.media3.exoplayer.source.ConcatenatingMediaSource$$ExternalSyntheticLambda0
-            @Override // android.os.Handler.Callback
+        this.playbackThreadHandler = new Handler(new Handler.Callback() {
+            @Override
             public final boolean handleMessage(Message message) {
                 boolean handleMessage;
                 handleMessage = ConcatenatingMediaSource.this.handleMessage(message);
@@ -208,7 +206,7 @@ public final class ConcatenatingMediaSource extends CompositeMediaSource<MediaSo
         }
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource
+    @Override
     public MediaPeriod createPeriod(MediaSource.MediaPeriodId mediaPeriodId, Allocator allocator, long j) {
         Object mediaSourceHolderUid = getMediaSourceHolderUid(mediaPeriodId.periodUid);
         MediaSource.MediaPeriodId copyWithPeriodUid = mediaPeriodId.copyWithPeriodUid(getChildPeriodUid(mediaPeriodId.periodUid));
@@ -226,7 +224,7 @@ public final class ConcatenatingMediaSource extends CompositeMediaSource<MediaSo
         return createPeriod;
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource
+    @Override
     public void releasePeriod(MediaPeriod mediaPeriod) {
         MediaSourceHolder mediaSourceHolder = (MediaSourceHolder) Preconditions.checkNotNull(this.mediaSourceByMediaPeriod.remove(mediaPeriod));
         mediaSourceHolder.mediaSource.releasePeriod(mediaPeriod);
@@ -237,16 +235,14 @@ public final class ConcatenatingMediaSource extends CompositeMediaSource<MediaSo
         maybeReleaseChildSource(mediaSourceHolder);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.media3.exoplayer.source.CompositeMediaSource, androidx.media3.exoplayer.source.BaseMediaSource
-    public void disableInternal() {
+    @Override
+    protected void disableInternal() {
         super.disableInternal();
         this.enabledMediaSourceHolders.clear();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.media3.exoplayer.source.CompositeMediaSource, androidx.media3.exoplayer.source.BaseMediaSource
-    public synchronized void releaseSourceInternal() {
+    @Override
+    protected synchronized void releaseSourceInternal() {
         super.releaseSourceInternal();
         this.mediaSourceHolders.clear();
         this.enabledMediaSourceHolders.clear();
@@ -262,14 +258,12 @@ public final class ConcatenatingMediaSource extends CompositeMediaSource<MediaSo
         dispatchOnCompletionActions(this.pendingOnCompletionActions);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.media3.exoplayer.source.CompositeMediaSource
+    @Override
     public void onChildSourceInfoRefreshed(MediaSourceHolder mediaSourceHolder, MediaSource mediaSource, Timeline timeline) {
         updateMediaSourceInternal(mediaSourceHolder, timeline);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.media3.exoplayer.source.CompositeMediaSource
+    @Override
     public MediaSource.MediaPeriodId getMediaPeriodIdForChildMediaPeriodId(MediaSourceHolder mediaSourceHolder, MediaSource.MediaPeriodId mediaPeriodId) {
         for (int i = 0; i < mediaSourceHolder.activeMediaPeriodIds.size(); i++) {
             if (mediaSourceHolder.activeMediaPeriodIds.get(i).windowSequenceNumber == mediaPeriodId.windowSequenceNumber) {
@@ -279,8 +273,7 @@ public final class ConcatenatingMediaSource extends CompositeMediaSource<MediaSo
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.media3.exoplayer.source.CompositeMediaSource
+    @Override
     public int getWindowIndexForChildWindowIndex(MediaSourceHolder mediaSourceHolder, int i) {
         return i + mediaSourceHolder.firstWindowIndexInChild;
     }
@@ -358,7 +351,6 @@ public final class ConcatenatingMediaSource extends CompositeMediaSource<MediaSo
         return handlerAndRunnable;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public boolean handleMessage(Message message) {
         switch (message.what) {
             case 1:
@@ -539,9 +531,7 @@ public final class ConcatenatingMediaSource extends CompositeMediaSource<MediaSo
         return ConcatenatedTimeline.getConcatenatedUid(mediaSourceHolder.uid, obj);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes3.dex */
-    public static final class MediaSourceHolder {
+    static final class MediaSourceHolder {
         public int childIndex;
         public int firstWindowIndexInChild;
         public boolean isRemoved;
@@ -561,9 +551,7 @@ public final class ConcatenatingMediaSource extends CompositeMediaSource<MediaSo
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class MessageData<T> {
+    private static final class MessageData<T> {
         public final T customData;
         public final int index;
         public final HandlerAndRunnable onCompletionAction;
@@ -575,9 +563,7 @@ public final class ConcatenatingMediaSource extends CompositeMediaSource<MediaSo
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class ConcatenatedTimeline extends AbstractConcatenatedTimeline {
+    private static final class ConcatenatedTimeline extends AbstractConcatenatedTimeline {
         private final HashMap<Object, Integer> childIndexByUid;
         private final int[] firstPeriodInChildIndices;
         private final int[] firstWindowInChildIndices;
@@ -611,17 +597,17 @@ public final class ConcatenatingMediaSource extends CompositeMediaSource<MediaSo
             this.periodCount = i2;
         }
 
-        @Override // androidx.media3.exoplayer.AbstractConcatenatedTimeline
+        @Override
         protected int getChildIndexByPeriodIndex(int i) {
             return Util.binarySearchFloor(this.firstPeriodInChildIndices, i + 1, false, false);
         }
 
-        @Override // androidx.media3.exoplayer.AbstractConcatenatedTimeline
+        @Override
         protected int getChildIndexByWindowIndex(int i) {
             return Util.binarySearchFloor(this.firstWindowInChildIndices, i + 1, false, false);
         }
 
-        @Override // androidx.media3.exoplayer.AbstractConcatenatedTimeline
+        @Override
         protected int getChildIndexByChildUid(Object obj) {
             Integer num = this.childIndexByUid.get(obj);
             if (num == null) {
@@ -630,72 +616,69 @@ public final class ConcatenatingMediaSource extends CompositeMediaSource<MediaSo
             return num.intValue();
         }
 
-        @Override // androidx.media3.exoplayer.AbstractConcatenatedTimeline
+        @Override
         protected Timeline getTimelineByChildIndex(int i) {
             return this.timelines[i];
         }
 
-        @Override // androidx.media3.exoplayer.AbstractConcatenatedTimeline
+        @Override
         protected int getFirstPeriodIndexByChildIndex(int i) {
             return this.firstPeriodInChildIndices[i];
         }
 
-        @Override // androidx.media3.exoplayer.AbstractConcatenatedTimeline
+        @Override
         protected int getFirstWindowIndexByChildIndex(int i) {
             return this.firstWindowInChildIndices[i];
         }
 
-        @Override // androidx.media3.exoplayer.AbstractConcatenatedTimeline
+        @Override
         protected Object getChildUidByChildIndex(int i) {
             return this.uids[i];
         }
 
-        @Override // androidx.media3.common.Timeline
+        @Override
         public int getWindowCount() {
             return this.windowCount;
         }
 
-        @Override // androidx.media3.common.Timeline
+        @Override
         public int getPeriodCount() {
             return this.periodCount;
         }
     }
 
-    /* loaded from: classes3.dex */
     private static final class FakeMediaSource extends BaseMediaSource {
-        @Override // androidx.media3.exoplayer.source.MediaSource
+        @Override
         public void maybeThrowSourceInfoRefreshError() {
         }
 
-        @Override // androidx.media3.exoplayer.source.BaseMediaSource
+        @Override
         protected void prepareSourceInternal(TransferListener transferListener) {
         }
 
-        @Override // androidx.media3.exoplayer.source.MediaSource
+        @Override
         public void releasePeriod(MediaPeriod mediaPeriod) {
         }
 
-        @Override // androidx.media3.exoplayer.source.BaseMediaSource
+        @Override
         protected void releaseSourceInternal() {
         }
 
         private FakeMediaSource() {
         }
 
-        @Override // androidx.media3.exoplayer.source.MediaSource
+        @Override
         public MediaItem getMediaItem() {
             return ConcatenatingMediaSource.PLACEHOLDER_MEDIA_ITEM;
         }
 
-        @Override // androidx.media3.exoplayer.source.MediaSource
+        @Override
         public MediaPeriod createPeriod(MediaSource.MediaPeriodId mediaPeriodId, Allocator allocator, long j) {
             throw new UnsupportedOperationException();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class HandlerAndRunnable {
+    private static final class HandlerAndRunnable {
         private final Handler handler;
         private final Runnable runnable;
 

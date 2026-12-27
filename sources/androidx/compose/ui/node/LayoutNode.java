@@ -55,9 +55,7 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.Ref;
-/* compiled from: LayoutNode.kt */
 @Metadata(d1 = {"\u0000\u0084\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\b\n\u0002\b\f\n\u0002\u0018\u0002\n\u0002\b\u001e\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\f\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0010\u000e\n\u0002\b\u0016\n\u0002\u0018\u0002\n\u0002\b\u0014\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0001\n\u0000\n\u0002\u0010\u0003\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u000e\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u0007\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\r\n\u0002\u0018\u0002\n\u0002\b\r\n\u0002\u0018\u0002\n\u0002\b\u001a\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0018\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u001a\n\u0002\u0018\u0002\n\u0002\b\u0016\b\u0001\u0018\u0000 £\u00032\u00020\u00012\u00020\u00022\u00020\u00032\u00020\u00042\u00020\u00052\u00020\u00062\u00020\u00072\u00020\b:\b¢\u0003£\u0003¤\u0003¥\u0003B\u001b\u0012\b\b\u0002\u0010\t\u001a\u00020\n\u0012\b\b\u0002\u0010\u000b\u001a\u00020\f¢\u0006\u0004\b\r\u0010\u000eJ\b\u0010?\u001a\u00020@H\u0002J\b\u0010G\u001a\u00020@H\u0002J\r\u0010K\u001a\u00020@H\u0000¢\u0006\u0002\bLJ\u001d\u0010M\u001a\u00020@2\u0012\u0010N\u001a\u000e\u0012\u0004\u0012\u00020\u0000\u0012\u0004\u0012\u00020@0OH\u0086\bJ#\u0010P\u001a\u00020@2\u0018\u0010N\u001a\u0014\u0012\u0004\u0012\u00020\f\u0012\u0004\u0012\u00020\u0000\u0012\u0004\u0012\u00020@0QH\u0086\bJ\u0015\u0010d\u001a\n\u0018\u00010ej\u0004\u0018\u0001`fH\u0017¢\u0006\u0002\u0010gJ\u001d\u0010y\u001a\u00020@2\u0006\u0010z\u001a\u00020\f2\u0006\u0010{\u001a\u00020\u0000H\u0000¢\u0006\u0002\b|J\u0010\u0010}\u001a\u00020~2\u0006\u0010{\u001a\u00020\u0000H\u0002J\u000e\u0010\u007f\u001a\u00020@H\u0000¢\u0006\u0003\b\u0080\u0001J \u0010\u0081\u0001\u001a\u00020@2\u0006\u0010z\u001a\u00020\f2\u0007\u0010\u0082\u0001\u001a\u00020\fH\u0000¢\u0006\u0003\b\u0083\u0001J\u000f\u0010\u0084\u0001\u001a\u00020@H\u0000¢\u0006\u0003\b\u0085\u0001J\u0012\u0010\u0086\u0001\u001a\u00020@2\u0007\u0010\u0087\u0001\u001a\u00020\u0000H\u0002J*\u0010\u0088\u0001\u001a\u00020@2\u0007\u0010\u0089\u0001\u001a\u00020\f2\u0007\u0010\u008a\u0001\u001a\u00020\f2\u0007\u0010\u0082\u0001\u001a\u00020\fH\u0000¢\u0006\u0003\b\u008b\u0001J\t\u0010\u008c\u0001\u001a\u00020\nH\u0016J\u000f\u0010\u0090\u0001\u001a\u00020@H\u0000¢\u0006\u0003\b\u0091\u0001J\u000f\u0010\u0092\u0001\u001a\u00020@H\u0000¢\u0006\u0003\b\u0093\u0001J\n\u0010\u009a\u0001\u001a\u00030\u0095\u0001H\u0002J\u0017\u0010\u009b\u0001\u001a\u00020@2\u0006\u0010Y\u001a\u00020XH\u0000¢\u0006\u0003\b\u009c\u0001J\u000f\u0010\u009d\u0001\u001a\u00020@H\u0000¢\u0006\u0003\b\u009e\u0001J\t\u0010¦\u0001\u001a\u00020~H\u0016J\u0013\u0010©\u0001\u001a\u00020~2\b\b\u0002\u0010i\u001a\u00020\fH\u0002J\n\u0010²\u0001\u001a\u00030±\u0001H\u0002J\u0010\u0010³\u0001\u001a\u00020\f2\u0007\u0010´\u0001\u001a\u00020\fJ\u0010\u0010µ\u0001\u001a\u00020\f2\u0007\u0010¶\u0001\u001a\u00020\fJ\u0010\u0010·\u0001\u001a\u00020\f2\u0007\u0010´\u0001\u001a\u00020\fJ\u0010\u0010¸\u0001\u001a\u00020\f2\u0007\u0010¶\u0001\u001a\u00020\fJ\u0010\u0010¹\u0001\u001a\u00020\f2\u0007\u0010´\u0001\u001a\u00020\fJ\u0010\u0010º\u0001\u001a\u00020\f2\u0007\u0010¶\u0001\u001a\u00020\fJ\u0010\u0010»\u0001\u001a\u00020\f2\u0007\u0010´\u0001\u001a\u00020\fJ\u0010\u0010¼\u0001\u001a\u00020\f2\u0007\u0010¶\u0001\u001a\u00020\fJ\u0012\u0010Ù\u0001\u001a\u00030Ú\u00012\b\u0010Û\u0001\u001a\u00030Ü\u0001J\t\u0010Ý\u0001\u001a\u00020@H\u0002J\u000f\u0010\u0097\u0002\u001a\u00020@H\u0000¢\u0006\u0003\b\u0098\u0002J\u0013\u0010£\u0002\u001a\u00020@2\b\u0010\u009e\u0002\u001a\u00030\u009a\u0002H\u0002J\t\u0010¤\u0002\u001a\u00020@H\u0002J\u000f\u0010¥\u0002\u001a\u00020@H\u0000¢\u0006\u0003\b¦\u0002J!\u0010¹\u0002\u001a\u00020@2\u0007\u0010º\u0002\u001a\u00020\f2\u0007\u0010»\u0002\u001a\u00020\fH\u0000¢\u0006\u0003\b¼\u0002J\u000f\u0010½\u0002\u001a\u00020@H\u0000¢\u0006\u0003\b¾\u0002J\u000f\u0010¿\u0002\u001a\u00020@H\u0000¢\u0006\u0003\bÀ\u0002J%\u0010Á\u0002\u001a\u00020@2\b\u0010Â\u0002\u001a\u00030Ã\u00022\n\u0010Ä\u0002\u001a\u0005\u0018\u00010Å\u0002H\u0000¢\u0006\u0003\bÆ\u0002J=\u0010Ç\u0002\u001a\u00020@2\b\u0010È\u0002\u001a\u00030É\u00022\b\u0010Ê\u0002\u001a\u00030Ë\u00022\n\b\u0002\u0010Ì\u0002\u001a\u00030Í\u00022\t\b\u0002\u0010Î\u0002\u001a\u00020\nH\u0000¢\u0006\u0006\bÏ\u0002\u0010Ð\u0002J=\u0010Ñ\u0002\u001a\u00020@2\b\u0010È\u0002\u001a\u00030É\u00022\b\u0010Ò\u0002\u001a\u00030Ë\u00022\n\b\u0002\u0010Ì\u0002\u001a\u00030Í\u00022\t\b\u0002\u0010Î\u0002\u001a\u00020\nH\u0000¢\u0006\u0006\bÓ\u0002\u0010Ð\u0002J\u0018\u0010Ô\u0002\u001a\u00020@2\u0007\u0010Õ\u0002\u001a\u00020\u0000H\u0000¢\u0006\u0003\bÖ\u0002J0\u0010×\u0002\u001a\u00020@2\t\b\u0002\u0010Ø\u0002\u001a\u00020\n2\t\b\u0002\u0010Ù\u0002\u001a\u00020\n2\t\b\u0002\u0010Ú\u0002\u001a\u00020\nH\u0000¢\u0006\u0003\bÛ\u0002J0\u0010Ü\u0002\u001a\u00020@2\t\b\u0002\u0010Ø\u0002\u001a\u00020\n2\t\b\u0002\u0010Ù\u0002\u001a\u00020\n2\t\b\u0002\u0010Ú\u0002\u001a\u00020\nH\u0000¢\u0006\u0003\bÝ\u0002J\u000f\u0010Þ\u0002\u001a\u00020@H\u0000¢\u0006\u0003\bß\u0002J\u000f\u0010à\u0002\u001a\u00020@H\u0000¢\u0006\u0003\bá\u0002J\u0019\u0010â\u0002\u001a\u00020@2\b\u0010ã\u0002\u001a\u00030þ\u0001H\u0000¢\u0006\u0003\bä\u0002J*\u0010x\u001a\u0003Hå\u0002\"\u0005\b\u0000\u0010å\u00022\u000e\u0010N\u001a\n\u0012\u0005\u0012\u0003Hå\u00020æ\u0002H\u0080\b¢\u0006\u0006\bç\u0002\u0010è\u0002J\u001a\u0010é\u0002\u001a\u00020@2\t\b\u0002\u0010Ø\u0002\u001a\u00020\nH\u0000¢\u0006\u0003\bê\u0002J\u001a\u0010ë\u0002\u001a\u00020@2\t\b\u0002\u0010Ø\u0002\u001a\u00020\nH\u0000¢\u0006\u0003\bì\u0002J\u000f\u0010í\u0002\u001a\u00020@H\u0000¢\u0006\u0003\bî\u0002J\u0010\u0010ï\u0002\u001a\t\u0012\u0005\u0012\u00030ð\u00020:H\u0016J\u000f\u0010ñ\u0002\u001a\u00020@H\u0000¢\u0006\u0003\bò\u0002J\u001d\u0010ó\u0002\u001a\u00020\n2\f\b\u0002\u0010ô\u0002\u001a\u0005\u0018\u00010õ\u0002H\u0000¢\u0006\u0003\bö\u0002J\u001d\u0010÷\u0002\u001a\u00020\n2\f\b\u0002\u0010ô\u0002\u001a\u0005\u0018\u00010õ\u0002H\u0000¢\u0006\u0003\bø\u0002J\u000f\u0010\u0081\u0003\u001a\u00020@H\u0000¢\u0006\u0003\b\u0082\u0003J\u000f\u0010\u0083\u0003\u001a\u00020@H\u0000¢\u0006\u0003\b\u0084\u0003J\u000f\u0010\u0085\u0003\u001a\u00020@H\u0000¢\u0006\u0003\b\u0086\u0003J\u0012\u0010\u0087\u0003\u001a\u00020@2\t\b\u0002\u0010\u0088\u0003\u001a\u00020\nJ\u0007\u0010\u0089\u0003\u001a\u00020@J\u0012\u0010\u008a\u0003\u001a\u00020@2\t\b\u0002\u0010\u0088\u0003\u001a\u00020\nJ\u000f\u0010\u008b\u0003\u001a\u00020@H\u0000¢\u0006\u0003\b\u008c\u0003J\t\u0010\u008d\u0003\u001a\u00020@H\u0016J\t\u0010\u008e\u0003\u001a\u00020@H\u0016J%\u0010\u008f\u0003\u001a\u00020@2\u0013\u0010N\u001a\u000f\u0012\u0005\u0012\u00030\u0090\u0003\u0012\u0004\u0012\u00020@0OH\u0080\b¢\u0006\u0003\b\u0091\u0003J%\u0010\u0092\u0003\u001a\u00020@2\u0013\u0010N\u001a\u000f\u0012\u0005\u0012\u00030þ\u0001\u0012\u0004\u0012\u00020@0OH\u0080\b¢\u0006\u0003\b\u0093\u0003J\u000f\u0010\u0094\u0003\u001a\u00020@H\u0000¢\u0006\u0003\b\u0095\u0003J\t\u0010\u0096\u0003\u001a\u00020@H\u0002J\u000f\u0010\u0097\u0003\u001a\u00020@H\u0000¢\u0006\u0003\b\u0098\u0003J\t\u0010\u009f\u0003\u001a\u00020@H\u0016J\t\u0010 \u0003\u001a\u00020@H\u0016J\t\u0010¡\u0003\u001a\u00020@H\u0016R\u000e\u0010\t\u001a\u00020\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\u000b\u001a\u00020\fX\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u000f\u0010\u0010\"\u0004\b\u0011\u0010\u0012R\u001a\u0010\u0013\u001a\u00020\nX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0014\u0010\u0015\"\u0004\b\u0016\u0010\u0017R\u001c\u0010\u0018\u001a\u00020\u0019X\u0080\u000e¢\u0006\u0010\n\u0002\u0010\u001e\u001a\u0004\b\u001a\u0010\u001b\"\u0004\b\u001c\u0010\u001dR\u001a\u0010\u001f\u001a\u00020\nX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b \u0010\u0015\"\u0004\b!\u0010\u0017R\u001a\u0010\"\u001a\u00020\nX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b#\u0010\u0015\"\u0004\b$\u0010\u0017R\u001a\u0010%\u001a\u00020\nX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b&\u0010\u0015\"\u0004\b'\u0010\u0017R\u001a\u0010(\u001a\u00020\fX\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b)\u0010\u0010\"\u0004\b*\u0010\u0012R\u001a\u0010+\u001a\u00020\nX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b,\u0010\u0015\"\u0004\b-\u0010\u0017R(\u0010/\u001a\u0004\u0018\u00010\u00002\b\u0010.\u001a\u0004\u0018\u00010\u0000@BX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b0\u00101\"\u0004\b2\u00103R\u0013\u00104\u001a\u0004\u0018\u00010\n8F¢\u0006\u0006\u001a\u0004\b4\u00105R\u000e\u00106\u001a\u00020\fX\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u00107\u001a\b\u0012\u0004\u0012\u00020\u000008X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u00109\u001a\b\u0012\u0004\u0012\u00020\u00000:8@X\u0080\u0004¢\u0006\u0006\u001a\u0004\b;\u0010<R\u0016\u0010=\u001a\n\u0012\u0004\u0012\u00020\u0000\u0018\u00010>X\u0082\u000e¢\u0006\u0002\n\u0000R\u001a\u0010A\u001a\b\u0012\u0004\u0012\u00020B0:8@X\u0080\u0004¢\u0006\u0006\u001a\u0004\bC\u0010<R\u001a\u0010D\u001a\b\u0012\u0004\u0012\u00020B0:8@X\u0080\u0004¢\u0006\u0006\u001a\u0004\bE\u0010<R\u000e\u0010F\u001a\u00020\nX\u0082\u000e¢\u0006\u0002\n\u0000R\u001a\u0010H\u001a\b\u0012\u0004\u0012\u00020\u00000>8@X\u0080\u0004¢\u0006\u0006\u001a\u0004\bI\u0010JR\u001a\u0010R\u001a\b\u0012\u0004\u0012\u00020\u00000:8@X\u0080\u0004¢\u0006\u0006\u001a\u0004\bS\u0010<R\u0010\u0010T\u001a\u0004\u0018\u00010\u0000X\u0082\u000e¢\u0006\u0002\n\u0000R\u0016\u0010U\u001a\u0004\u0018\u00010\u00008@X\u0080\u0004¢\u0006\u0006\u001a\u0004\bV\u00101R\"\u0010Y\u001a\u0004\u0018\u00010X2\b\u0010W\u001a\u0004\u0018\u00010X@BX\u0080\u000e¢\u0006\b\n\u0000\u001a\u0004\bZ\u0010[R$\u0010\\\u001a\n\u0018\u00010]j\u0004\u0018\u0001`^X\u0080\u000e¢\u0006\u0010\n\u0002\u0010c\u001a\u0004\b_\u0010`\"\u0004\ba\u0010bR\u0014\u0010h\u001a\u00020\n8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\bh\u0010\u0015R\u001a\u0010i\u001a\u00020\fX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bj\u0010\u0010\"\u0004\bk\u0010\u0012R\u0014\u0010l\u001a\u00020m8@X\u0080\u0004¢\u0006\u0006\u001a\u0004\bn\u0010oR\u0016\u0010p\u001a\u0004\u0018\u00010q8@X\u0080\u0004¢\u0006\u0006\u001a\u0004\br\u0010sR\u0014\u0010t\u001a\u00020u8@X\u0080\u0004¢\u0006\u0006\u001a\u0004\bv\u0010wR\u000e\u0010x\u001a\u00020\nX\u0082\u000e¢\u0006\u0002\n\u0000R\u001d\u0010\u008d\u0001\u001a\u00020\nX\u0080\u000e¢\u0006\u0010\n\u0000\u001a\u0005\b\u008e\u0001\u0010\u0015\"\u0005\b\u008f\u0001\u0010\u0017R\u0012\u0010\u0094\u0001\u001a\u0005\u0018\u00010\u0095\u0001X\u0082\u000e¢\u0006\u0002\n\u0000R\u001a\u0010\u0096\u0001\u001a\u0005\u0018\u00010\u0095\u00018VX\u0096\u0004¢\u0006\b\u001a\u0006\b\u0097\u0001\u0010\u0098\u0001R\u000f\u0010\u0099\u0001\u001a\u00020\nX\u0082\u000e¢\u0006\u0002\n\u0000R\u0015\u0010\u009f\u0001\u001a\b\u0012\u0004\u0012\u00020\u00000>X\u0082\u0004¢\u0006\u0002\n\u0000R\u000f\u0010 \u0001\u001a\u00020\nX\u0082\u000e¢\u0006\u0002\n\u0000R$\u0010¡\u0001\u001a\b\u0012\u0004\u0012\u00020\u00000>8@X\u0081\u0004¢\u0006\u000f\u0012\u0006\b¢\u0001\u0010£\u0001\u001a\u0005\b¤\u0001\u0010JR\u0016\u0010¥\u0001\u001a\u00020\n8VX\u0096\u0004¢\u0006\u0007\u001a\u0005\b¥\u0001\u0010\u0015R\u0016\u0010§\u0001\u001a\u00020\n8@X\u0080\u0004¢\u0006\u0007\u001a\u0005\b¨\u0001\u0010\u0015R+\u0010«\u0001\u001a\u00030ª\u00012\u0007\u0010W\u001a\u00030ª\u0001@VX\u0096\u000e¢\u0006\u0012\n\u0000\u001a\u0006\b¬\u0001\u0010\u00ad\u0001\"\u0006\b®\u0001\u0010¯\u0001R\u0012\u0010°\u0001\u001a\u0005\u0018\u00010±\u0001X\u0082\u000e¢\u0006\u0002\n\u0000R+\u0010¾\u0001\u001a\u00030½\u00012\u0007\u0010W\u001a\u00030½\u0001@VX\u0096\u000e¢\u0006\u0012\n\u0000\u001a\u0006\b¿\u0001\u0010À\u0001\"\u0006\bÁ\u0001\u0010Â\u0001R+\u0010Ä\u0001\u001a\u00030Ã\u00012\u0007\u0010W\u001a\u00030Ã\u0001@VX\u0096\u000e¢\u0006\u0012\n\u0000\u001a\u0006\bÅ\u0001\u0010Æ\u0001\"\u0006\bÇ\u0001\u0010È\u0001R+\u0010Ê\u0001\u001a\u00030É\u00012\u0007\u0010W\u001a\u00030É\u0001@VX\u0096\u000e¢\u0006\u0012\n\u0000\u001a\u0006\bË\u0001\u0010Ì\u0001\"\u0006\bÍ\u0001\u0010Î\u0001R+\u0010Ð\u0001\u001a\u00030Ï\u00012\u0007\u0010W\u001a\u00030Ï\u0001@VX\u0096\u000e¢\u0006\u0012\n\u0000\u001a\u0006\bÑ\u0001\u0010Ò\u0001\"\u0006\bÓ\u0001\u0010Ô\u0001R\u001a\u0010Õ\u0001\u001a\u0005\u0018\u00010Ö\u00018BX\u0082\u0004¢\u0006\b\u001a\u0006\b×\u0001\u0010Ø\u0001R\u0016\u0010¶\u0001\u001a\u00020\f8VX\u0096\u0004¢\u0006\u0007\u001a\u0005\bÞ\u0001\u0010\u0010R\u0016\u0010´\u0001\u001a\u00020\f8VX\u0096\u0004¢\u0006\u0007\u001a\u0005\bß\u0001\u0010\u0010R\u0016\u0010à\u0001\u001a\u00020\n8@X\u0080\u0004¢\u0006\u0007\u001a\u0005\bá\u0001\u0010\u0015R\u0018\u0010â\u0001\u001a\u00030ã\u00018@X\u0080\u0004¢\u0006\b\u001a\u0006\bä\u0001\u0010å\u0001R\u0016\u0010æ\u0001\u001a\u00020\n8VX\u0096\u0004¢\u0006\u0007\u001a\u0005\bæ\u0001\u0010\u0015R\u0013\u0010ç\u0001\u001a\u00020\n8F¢\u0006\u0007\u001a\u0005\bç\u0001\u0010\u0015R\u0016\u0010è\u0001\u001a\u00020\f8@X\u0080\u0004¢\u0006\u0007\u001a\u0005\bé\u0001\u0010\u0010R\u0018\u0010ê\u0001\u001a\u00030ë\u00018@X\u0080\u0004¢\u0006\b\u001a\u0006\bì\u0001\u0010í\u0001R\u0018\u0010î\u0001\u001a\u00030ë\u00018@X\u0080\u0004¢\u0006\b\u001a\u0006\bï\u0001\u0010í\u0001R \u0010ð\u0001\u001a\u00030ë\u0001X\u0080\u000e¢\u0006\u0012\n\u0000\u001a\u0006\bñ\u0001\u0010í\u0001\"\u0006\bò\u0001\u0010ó\u0001R\u0010\u0010ô\u0001\u001a\u00030ë\u0001X\u0082\u000e¢\u0006\u0002\n\u0000R)\u0010õ\u0001\u001a\u00020\n8\u0000@\u0000X\u0081\u000e¢\u0006\u0018\n\u0000\u0012\u0006\bö\u0001\u0010£\u0001\u001a\u0005\b÷\u0001\u0010\u0015\"\u0005\bø\u0001\u0010\u0017R\u0018\u0010ù\u0001\u001a\u00030ú\u0001X\u0080\u0004¢\u0006\n\n\u0000\u001a\u0006\bû\u0001\u0010ü\u0001R\u0018\u0010ý\u0001\u001a\u00030þ\u00018@X\u0080\u0004¢\u0006\b\u001a\u0006\bÿ\u0001\u0010\u0080\u0002R\u0018\u0010\u0081\u0002\u001a\u00030\u0082\u0002X\u0080\u0004¢\u0006\n\n\u0000\u001a\u0006\b\u0083\u0002\u0010\u0084\u0002R\u0018\u0010\u0085\u0002\u001a\u00030þ\u00018@X\u0080\u0004¢\u0006\b\u001a\u0006\b\u0086\u0002\u0010\u0080\u0002R\u0018\u0010\u0087\u0002\u001a\u00030\u0088\u00028BX\u0082\u0004¢\u0006\b\u001a\u0006\b\u0089\u0002\u0010\u008a\u0002R\"\u0010\u008b\u0002\u001a\u0005\u0018\u00010\u008c\u0002X\u0080\u000e¢\u0006\u0012\n\u0000\u001a\u0006\b\u008d\u0002\u0010\u008e\u0002\"\u0006\b\u008f\u0002\u0010\u0090\u0002R\u0012\u0010\u0091\u0002\u001a\u0005\u0018\u00010þ\u0001X\u0082\u000e¢\u0006\u0002\n\u0000R\u001d\u0010\u0092\u0002\u001a\u00020\nX\u0080\u000e¢\u0006\u0010\n\u0000\u001a\u0005\b\u0093\u0002\u0010\u0015\"\u0005\b\u0094\u0002\u0010\u0017R\u001a\u0010\u0095\u0002\u001a\u0005\u0018\u00010þ\u00018@X\u0080\u0004¢\u0006\b\u001a\u0006\b\u0096\u0002\u0010\u0080\u0002R\u0010\u0010\u0099\u0002\u001a\u00030\u009a\u0002X\u0082\u000e¢\u0006\u0002\n\u0000R\u0012\u0010\u009b\u0002\u001a\u0005\u0018\u00010\u009a\u0002X\u0082\u000e¢\u0006\u0002\n\u0000R\u0016\u0010\u009c\u0002\u001a\u00020\n8@X\u0080\u0004¢\u0006\u0007\u001a\u0005\b\u009d\u0002\u0010\u0015R+\u0010\u009e\u0002\u001a\u00030\u009a\u00022\u0007\u0010W\u001a\u00030\u009a\u00028V@VX\u0096\u000e¢\u0006\u0010\u001a\u0006\b\u009f\u0002\u0010 \u0002\"\u0006\b¡\u0002\u0010¢\u0002R\u0018\u0010§\u0002\u001a\u00030¨\u00028VX\u0096\u0004¢\u0006\b\u001a\u0006\b©\u0002\u0010ª\u0002R-\u0010«\u0002\u001a\u0010\u0012\u0004\u0012\u00020X\u0012\u0004\u0012\u00020@\u0018\u00010OX\u0080\u000e¢\u0006\u0012\n\u0000\u001a\u0006\b¬\u0002\u0010\u00ad\u0002\"\u0006\b®\u0002\u0010¯\u0002R-\u0010°\u0002\u001a\u0010\u0012\u0004\u0012\u00020X\u0012\u0004\u0012\u00020@\u0018\u00010OX\u0080\u000e¢\u0006\u0012\n\u0000\u001a\u0006\b±\u0002\u0010\u00ad\u0002\"\u0006\b²\u0002\u0010¯\u0002R\u001d\u0010³\u0002\u001a\u00020\nX\u0080\u000e¢\u0006\u0010\n\u0000\u001a\u0005\b´\u0002\u0010\u0015\"\u0005\bµ\u0002\u0010\u0017R'\u0010¶\u0002\u001a\u00020\f2\u0006\u0010W\u001a\u00020\f@FX\u0086\u000e¢\u0006\u0010\n\u0000\u001a\u0005\b·\u0002\u0010\u0010\"\u0005\b¸\u0002\u0010\u0012R\u0016\u0010ù\u0002\u001a\u00020\n8@X\u0080\u0004¢\u0006\u0007\u001a\u0005\bú\u0002\u0010\u0015R\u0016\u0010û\u0002\u001a\u00020\n8@X\u0080\u0004¢\u0006\u0007\u001a\u0005\bü\u0002\u0010\u0015R\u0016\u0010ý\u0002\u001a\u00020\n8@X\u0080\u0004¢\u0006\u0007\u001a\u0005\bþ\u0002\u0010\u0015R\u0016\u0010ÿ\u0002\u001a\u00020\n8@X\u0080\u0004¢\u0006\u0007\u001a\u0005\b\u0080\u0003\u0010\u0015R\u0019\u0010\u0099\u0003\u001a\u0004\u0018\u00010\u00058VX\u0096\u0004¢\u0006\b\u001a\u0006\b\u009a\u0003\u0010\u009b\u0003R\u001c\u0010\u009c\u0003\u001a\b\u0012\u0004\u0012\u00020\u00050:8VX\u0096\u0004¢\u0006\u0007\u001a\u0005\b\u009d\u0003\u0010<R \u0010\u009e\u0003\u001a\u00020\n2\u0006\u0010W\u001a\u00020\n@RX\u0096\u000e¢\u0006\t\n\u0000\u001a\u0005\b\u009e\u0003\u0010\u0015¨\u0006¦\u0003"}, d2 = {"Landroidx/compose/ui/node/LayoutNode;", "Landroidx/compose/runtime/ComposeNodeLifecycleCallback;", "Landroidx/compose/ui/layout/Remeasurement;", "Landroidx/compose/ui/node/OwnerScope;", "Landroidx/compose/ui/layout/LayoutInfo;", "Landroidx/compose/ui/semantics/SemanticsInfo;", "Landroidx/compose/ui/node/ComposeUiNode;", "Landroidx/compose/ui/node/InteroperableComposeUiNode;", "Landroidx/compose/ui/node/Owner$OnLayoutCompletedListener;", "isVirtual", "", "semanticsId", "", "<init>", "(ZI)V", "getSemanticsId", "()I", "setSemanticsId", "(I)V", "hasPositionalLayerTransformationsInOffsetFromRoot", "getHasPositionalLayerTransformationsInOffsetFromRoot$ui", "()Z", "setHasPositionalLayerTransformationsInOffsetFromRoot$ui", "(Z)V", "outerToInnerOffset", "Landroidx/compose/ui/unit/IntOffset;", "getOuterToInnerOffset-nOcc-ac$ui", "()J", "setOuterToInnerOffset--gyyYBs$ui", "(J)V", "J", "outerToInnerOffsetDirty", "getOuterToInnerOffsetDirty$ui", "setOuterToInnerOffsetDirty$ui", "rectInParentDirty", "getRectInParentDirty$ui", "setRectInParentDirty$ui", "addedToRectList", "getAddedToRectList$ui", "setAddedToRectList$ui", "compositeKeyHash", "getCompositeKeyHash", "setCompositeKeyHash", "isVirtualLookaheadRoot", "isVirtualLookaheadRoot$ui", "setVirtualLookaheadRoot$ui", "newRoot", "lookaheadRoot", "getLookaheadRoot$ui", "()Landroidx/compose/ui/node/LayoutNode;", "setLookaheadRoot", "(Landroidx/compose/ui/node/LayoutNode;)V", "isPlacedInLookahead", "()Ljava/lang/Boolean;", "virtualChildrenCount", "_foldedChildren", "Landroidx/compose/ui/node/MutableVectorWithMutationTracking;", "foldedChildren", "", "getFoldedChildren$ui", "()Ljava/util/List;", "_unfoldedChildren", "Landroidx/compose/runtime/collection/MutableVector;", "recreateUnfoldedChildrenIfDirty", "", "childMeasurables", "Landroidx/compose/ui/layout/Measurable;", "getChildMeasurables$ui", "childLookaheadMeasurables", "getChildLookaheadMeasurables$ui", "unfoldedVirtualChildrenListDirty", "invalidateUnfoldedVirtualChildren", "_children", "get_children$ui", "()Landroidx/compose/runtime/collection/MutableVector;", "updateChildrenIfDirty", "updateChildrenIfDirty$ui", "forEachChild", "block", "Lkotlin/Function1;", "forEachChildIndexed", "Lkotlin/Function2;", "children", "getChildren$ui", "_foldedParent", "parent", "getParent$ui", "value", "Landroidx/compose/ui/node/Owner;", "owner", "getOwner$ui", "()Landroidx/compose/ui/node/Owner;", "interopViewFactoryHolder", "Landroidx/compose/ui/viewinterop/AndroidViewHolder;", "Landroidx/compose/ui/viewinterop/InteropViewFactoryHolder;", "getInteropViewFactoryHolder$ui", "()Landroidx/compose/ui/viewinterop/AndroidViewHolder;", "setInteropViewFactoryHolder$ui", "(Landroidx/compose/ui/viewinterop/AndroidViewHolder;)V", "Landroidx/compose/ui/viewinterop/AndroidViewHolder;", "getInteropView", "Landroid/view/View;", "Landroidx/compose/ui/viewinterop/InteropView;", "()Landroid/view/View;", "isAttached", "depth", "getDepth$ui", "setDepth$ui", "layoutState", "Landroidx/compose/ui/node/LayoutNode$LayoutState;", "getLayoutState$ui", "()Landroidx/compose/ui/node/LayoutNode$LayoutState;", "lookaheadPassDelegate", "Landroidx/compose/ui/node/LookaheadPassDelegate;", "getLookaheadPassDelegate$ui", "()Landroidx/compose/ui/node/LookaheadPassDelegate;", "measurePassDelegate", "Landroidx/compose/ui/node/MeasurePassDelegate;", "getMeasurePassDelegate$ui", "()Landroidx/compose/ui/node/MeasurePassDelegate;", "ignoreRemeasureRequests", "insertAt", FirebaseAnalytics.Param.INDEX, "instance", "insertAt$ui", "exceptionMessageForParentingOrOwnership", "", "onZSortedChildrenInvalidated", "onZSortedChildrenInvalidated$ui", "removeAt", "count", "removeAt$ui", "removeAll", "removeAll$ui", "onChildRemoved", "child", "move", "from", TypedValues.TransitionType.S_TO, "move$ui", "isTransparent", "isSemanticsInvalidated", "isSemanticsInvalidated$ui", "setSemanticsInvalidated$ui", "requestAutofill", "requestAutofill$ui", "invalidateSemantics", "invalidateSemantics$ui", "_semanticsConfiguration", "Landroidx/compose/ui/semantics/SemanticsConfiguration;", "semanticsConfiguration", "getSemanticsConfiguration", "()Landroidx/compose/ui/semantics/SemanticsConfiguration;", "isCurrentlyCalculatingSemanticsConfiguration", "calculateSemanticsConfiguration", "attach", "attach$ui", "detach", "detach$ui", "_zSortedChildren", "zSortedChildrenInvalidated", "zSortedChildren", "getZSortedChildren$annotations", "()V", "getZSortedChildren", "isValidOwnerScope", "toString", "hasFixedInnerContentConstraints", "getHasFixedInnerContentConstraints$ui", "debugTreeToString", "Landroidx/compose/ui/layout/MeasurePolicy;", "measurePolicy", "getMeasurePolicy", "()Landroidx/compose/ui/layout/MeasurePolicy;", "setMeasurePolicy", "(Landroidx/compose/ui/layout/MeasurePolicy;)V", "intrinsicsPolicy", "Landroidx/compose/ui/node/IntrinsicsPolicy;", "getOrCreateIntrinsicsPolicy", "minLookaheadIntrinsicWidth", "height", "minLookaheadIntrinsicHeight", "width", "maxLookaheadIntrinsicWidth", "maxLookaheadIntrinsicHeight", "minIntrinsicWidth", "minIntrinsicHeight", "maxIntrinsicWidth", "maxIntrinsicHeight", "Landroidx/compose/ui/unit/Density;", "density", "getDensity", "()Landroidx/compose/ui/unit/Density;", "setDensity", "(Landroidx/compose/ui/unit/Density;)V", "Landroidx/compose/ui/unit/LayoutDirection;", "layoutDirection", "getLayoutDirection", "()Landroidx/compose/ui/unit/LayoutDirection;", "setLayoutDirection", "(Landroidx/compose/ui/unit/LayoutDirection;)V", "Landroidx/compose/ui/platform/ViewConfiguration;", "viewConfiguration", "getViewConfiguration", "()Landroidx/compose/ui/platform/ViewConfiguration;", "setViewConfiguration", "(Landroidx/compose/ui/platform/ViewConfiguration;)V", "Landroidx/compose/runtime/CompositionLocalMap;", "compositionLocalMap", "getCompositionLocalMap", "()Landroidx/compose/runtime/CompositionLocalMap;", "setCompositionLocalMap", "(Landroidx/compose/runtime/CompositionLocalMap;)V", "traceContext", "Landroidx/compose/runtime/tooling/CompositionErrorContext;", "getTraceContext", "()Landroidx/compose/runtime/tooling/CompositionErrorContext;", "rethrowWithComposeStackTrace", "", "e", "", "onDensityOrLayoutDirectionChanged", "getWidth", "getHeight", "alignmentLinesRequired", "getAlignmentLinesRequired$ui", "mDrawScope", "Landroidx/compose/ui/node/LayoutNodeDrawScope;", "getMDrawScope$ui", "()Landroidx/compose/ui/node/LayoutNodeDrawScope;", "isPlaced", "isPlacedByParent", "placeOrder", "getPlaceOrder$ui", "measuredByParent", "Landroidx/compose/ui/node/LayoutNode$UsageByParent;", "getMeasuredByParent$ui", "()Landroidx/compose/ui/node/LayoutNode$UsageByParent;", "measuredByParentInLookahead", "getMeasuredByParentInLookahead$ui", "intrinsicsUsageByParent", "getIntrinsicsUsageByParent$ui", "setIntrinsicsUsageByParent$ui", "(Landroidx/compose/ui/node/LayoutNode$UsageByParent;)V", "previousIntrinsicsUsageByParent", "canMultiMeasure", "getCanMultiMeasure$ui$annotations", "getCanMultiMeasure$ui", "setCanMultiMeasure$ui", "nodes", "Landroidx/compose/ui/node/NodeChain;", "getNodes$ui", "()Landroidx/compose/ui/node/NodeChain;", "innerCoordinator", "Landroidx/compose/ui/node/NodeCoordinator;", "getInnerCoordinator$ui", "()Landroidx/compose/ui/node/NodeCoordinator;", "layoutDelegate", "Landroidx/compose/ui/node/LayoutNodeLayoutDelegate;", "getLayoutDelegate$ui", "()Landroidx/compose/ui/node/LayoutNodeLayoutDelegate;", "outerCoordinator", "getOuterCoordinator$ui", "zIndex", "", "getZIndex", "()F", "subcompositionsState", "Landroidx/compose/ui/layout/LayoutNodeSubcompositionsState;", "getSubcompositionsState$ui", "()Landroidx/compose/ui/layout/LayoutNodeSubcompositionsState;", "setSubcompositionsState$ui", "(Landroidx/compose/ui/layout/LayoutNodeSubcompositionsState;)V", "_innerLayerCoordinator", "innerLayerCoordinatorIsDirty", "getInnerLayerCoordinatorIsDirty$ui", "setInnerLayerCoordinatorIsDirty$ui", "innerLayerCoordinator", "getInnerLayerCoordinator$ui", "invalidateLayer", "invalidateLayer$ui", "_modifier", "Landroidx/compose/ui/Modifier;", "pendingModifier", "applyingModifierOnAttach", "getApplyingModifierOnAttach$ui", "modifier", "getModifier", "()Landroidx/compose/ui/Modifier;", "setModifier", "(Landroidx/compose/ui/Modifier;)V", "applyModifier", "resetModifierState", "invalidateParentData", "invalidateParentData$ui", "coordinates", "Landroidx/compose/ui/layout/LayoutCoordinates;", "getCoordinates", "()Landroidx/compose/ui/layout/LayoutCoordinates;", "onAttach", "getOnAttach$ui", "()Lkotlin/jvm/functions/Function1;", "setOnAttach$ui", "(Lkotlin/jvm/functions/Function1;)V", "onDetach", "getOnDetach$ui", "setOnDetach$ui", "needsOnGloballyPositionedDispatch", "getNeedsOnGloballyPositionedDispatch$ui", "setNeedsOnGloballyPositionedDispatch$ui", "globallyPositionedObservers", "getGloballyPositionedObservers", "setGloballyPositionedObservers", "place", "x", "y", "place$ui", "replace", "replace$ui", "lookaheadReplace", "lookaheadReplace$ui", "draw", "canvas", "Landroidx/compose/ui/graphics/Canvas;", "graphicsLayer", "Landroidx/compose/ui/graphics/layer/GraphicsLayer;", "draw$ui", "hitTest", "pointerPosition", "Landroidx/compose/ui/geometry/Offset;", "hitTestResult", "Landroidx/compose/ui/node/HitTestResult;", "pointerType", "Landroidx/compose/ui/input/pointer/PointerType;", "isInLayer", "hitTest-6fMxITs$ui", "(JLandroidx/compose/ui/node/HitTestResult;IZ)V", "hitTestSemantics", "hitSemanticsEntities", "hitTestSemantics-6fMxITs$ui", "rescheduleRemeasureOrRelayout", "it", "rescheduleRemeasureOrRelayout$ui", "requestRemeasure", "forceRequest", "scheduleMeasureAndLayout", "invalidateIntrinsics", "requestRemeasure$ui", "requestLookaheadRemeasure", "requestLookaheadRemeasure$ui", "invalidateMeasurements", "invalidateMeasurements$ui", "invalidateOnPositioned", "invalidateOnPositioned$ui", "onCoordinatorRectChanged", "coordinator", "onCoordinatorRectChanged$ui", ExifInterface.GPS_DIRECTION_TRUE, "Lkotlin/Function0;", "ignoreRemeasureRequests$ui", "(Lkotlin/jvm/functions/Function0;)Ljava/lang/Object;", "requestRelayout", "requestRelayout$ui", "requestLookaheadRelayout", "requestLookaheadRelayout$ui", "dispatchOnPositionedCallbacks", "dispatchOnPositionedCallbacks$ui", "getModifierInfo", "Landroidx/compose/ui/layout/ModifierInfo;", "invalidateLayers", "invalidateLayers$ui", "lookaheadRemeasure", "constraints", "Landroidx/compose/ui/unit/Constraints;", "lookaheadRemeasure-_Sx5XlM$ui", "remeasure", "remeasure-_Sx5XlM$ui", "measurePending", "getMeasurePending$ui", "layoutPending", "getLayoutPending$ui", "lookaheadMeasurePending", "getLookaheadMeasurePending$ui", "lookaheadLayoutPending", "getLookaheadLayoutPending$ui", "markLayoutPending", "markLayoutPending$ui", "markMeasurePending", "markMeasurePending$ui", "markLookaheadLayoutPending", "markLookaheadLayoutPending$ui", "invalidateSubtree", "isRootOfInvalidation", "invalidateMeasurementForSubtree", "invalidateDrawForSubtree", "markLookaheadMeasurePending", "markLookaheadMeasurePending$ui", "forceRemeasure", "onLayoutComplete", "forEachCoordinator", "Landroidx/compose/ui/node/LayoutModifierNodeCoordinator;", "forEachCoordinator$ui", "forEachCoordinatorIncludingInner", "forEachCoordinatorIncludingInner$ui", "clearSubtreeIntrinsicsUsage", "clearSubtreeIntrinsicsUsage$ui", "clearSubtreePlacementIntrinsicsUsage", "resetSubtreeIntrinsicsUsage", "resetSubtreeIntrinsicsUsage$ui", "parentInfo", "getParentInfo", "()Landroidx/compose/ui/semantics/SemanticsInfo;", "childrenInfo", "getChildrenInfo", "isDeactivated", "onReuse", "onDeactivate", "onRelease", "NoIntrinsicsMeasurePolicy", "Companion", "LayoutState", "UsageByParent", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class LayoutNode implements ComposeNodeLifecycleCallback, Remeasurement, OwnerScope, LayoutInfo, SemanticsInfo, ComposeUiNode, InteroperableComposeUiNode, Owner.OnLayoutCompletedListener {
     public static final int NotPlacedPlaceOrder = Integer.MAX_VALUE;
     private final MutableVectorWithMutationTracking<LayoutNode> _foldedChildren;
@@ -107,64 +105,58 @@ public final class LayoutNode implements ComposeNodeLifecycleCallback, Remeasure
     private boolean zSortedChildrenInvalidated;
     public static final Companion Companion = new Companion(null);
     public static final int $stable = 8;
-    private static final NoIntrinsicsMeasurePolicy ErrorMeasurePolicy = new NoIntrinsicsMeasurePolicy() { // from class: androidx.compose.ui.node.LayoutNode$Companion$ErrorMeasurePolicy$1
-        @Override // androidx.compose.ui.layout.MeasurePolicy
-        /* renamed from: measure-3p2s80s */
-        public /* bridge */ /* synthetic */ MeasureResult mo41measure3p2s80s(MeasureScope measureScope, List list, long j) {
+    private static final NoIntrinsicsMeasurePolicy ErrorMeasurePolicy = new NoIntrinsicsMeasurePolicy() {
+        @Override
+        public MeasureResult mo41measure3p2s80s(MeasureScope measureScope, List list, long j) {
             return (MeasureResult) m7051measure3p2s80s(measureScope, (List<? extends Measurable>) list, j);
         }
 
-        /* renamed from: measure-3p2s80s  reason: not valid java name */
         public Void m7051measure3p2s80s(MeasureScope measureScope, List<? extends Measurable> list, long j) {
             throw new IllegalStateException("Undefined measure and it is required".toString());
         }
     };
-    private static final Function0<LayoutNode> Constructor = new Function0<LayoutNode>() { // from class: androidx.compose.ui.node.LayoutNode$Companion$Constructor$1
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // kotlin.jvm.functions.Function0
+    private static final Function0<LayoutNode> Constructor = new Function0<LayoutNode>() {
+        @Override
         public final LayoutNode invoke() {
             return new LayoutNode(false, 0, 3, null);
         }
     };
-    private static final ViewConfiguration DummyViewConfiguration = new ViewConfiguration() { // from class: androidx.compose.ui.node.LayoutNode$Companion$DummyViewConfiguration$1
-        @Override // androidx.compose.ui.platform.ViewConfiguration
+    private static final ViewConfiguration DummyViewConfiguration = new ViewConfiguration() {
+        @Override
         public long getDoubleTapMinTimeMillis() {
             return 40L;
         }
 
-        @Override // androidx.compose.ui.platform.ViewConfiguration
+        @Override
         public long getDoubleTapTimeoutMillis() {
             return 300L;
         }
 
-        @Override // androidx.compose.ui.platform.ViewConfiguration
+        @Override
         public long getLongPressTimeoutMillis() {
             return 400L;
         }
 
-        @Override // androidx.compose.ui.platform.ViewConfiguration
+        @Override
         public float getTouchSlop() {
             return 16.0f;
         }
 
-        @Override // androidx.compose.ui.platform.ViewConfiguration
-        /* renamed from: getMinimumTouchTargetSize-MYxV2XQ  reason: not valid java name */
+        @Override
         public long mo7050getMinimumTouchTargetSizeMYxV2XQ() {
             return DpSize.Companion.m8268getZeroMYxV2XQ();
         }
     };
-    private static final Comparator<LayoutNode> ZComparator = new Comparator() { // from class: androidx.compose.ui.node.LayoutNode$$ExternalSyntheticLambda0
-        @Override // java.util.Comparator
+    private static final Comparator<LayoutNode> ZComparator = new Comparator() {
+        @Override
         public final int compare(Object obj, Object obj2) {
             return LayoutNode.ZComparator$lambda$0((LayoutNode) obj, (LayoutNode) obj2);
         }
     };
 
-    /* compiled from: LayoutNode.kt */
     @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes2.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
 
         static {
             int[] iArr = new int[LayoutState.values().length];
@@ -181,10 +173,10 @@ public final class LayoutNode implements ComposeNodeLifecycleCallback, Remeasure
     }
 
     @Deprecated(message = "Temporary API to support ConstraintLayout prototyping.")
-    public static /* synthetic */ void getCanMultiMeasure$ui$annotations() {
+    public static void getCanMultiMeasure$ui$annotations() {
     }
 
-    public static /* synthetic */ void getZSortedChildren$annotations() {
+    public static void getZSortedChildren$annotations() {
     }
 
     public LayoutNode(boolean z, int i) {
@@ -194,19 +186,17 @@ public final class LayoutNode implements ComposeNodeLifecycleCallback, Remeasure
         this.outerToInnerOffset = IntOffset.Companion.m8298getMaxnOccac();
         this.outerToInnerOffsetDirty = true;
         this.rectInParentDirty = true;
-        this._foldedChildren = new MutableVectorWithMutationTracking<>(new MutableVector(new LayoutNode[16], 0), new Function0<Unit>() { // from class: androidx.compose.ui.node.LayoutNode$_foldedChildren$1
-            /* JADX INFO: Access modifiers changed from: package-private */
+        this._foldedChildren = new MutableVectorWithMutationTracking<>(new MutableVector(new LayoutNode[16], 0), new Function0<Unit>() {
             {
                 super(0);
             }
 
-            @Override // kotlin.jvm.functions.Function0
-            public /* bridge */ /* synthetic */ Unit invoke() {
+            @Override
+            public Unit invoke() {
                 invoke2();
                 return Unit.INSTANCE;
             }
 
-            /* renamed from: invoke  reason: avoid collision after fix types in other method */
             public final void invoke2() {
                 LayoutNode.this.getLayoutDelegate$ui().markChildrenDirty();
             }
@@ -227,11 +217,11 @@ public final class LayoutNode implements ComposeNodeLifecycleCallback, Remeasure
         this._modifier = Modifier.Companion;
     }
 
-    public /* synthetic */ LayoutNode(boolean z, int i, int i2, DefaultConstructorMarker defaultConstructorMarker) {
+    public LayoutNode(boolean z, int i, int i2, DefaultConstructorMarker defaultConstructorMarker) {
         this((i2 & 1) != 0 ? false : z, (i2 & 2) != 0 ? SemanticsModifierKt.generateSemanticsId() : i);
     }
 
-    @Override // androidx.compose.ui.layout.LayoutInfo
+    @Override
     public int getSemanticsId() {
         return this.semanticsId;
     }
@@ -248,12 +238,10 @@ public final class LayoutNode implements ComposeNodeLifecycleCallback, Remeasure
         this.hasPositionalLayerTransformationsInOffsetFromRoot = z;
     }
 
-    /* renamed from: getOuterToInnerOffset-nOcc-ac$ui */
     public final long m7044getOuterToInnerOffsetnOccac$ui() {
         return this.outerToInnerOffset;
     }
 
-    /* renamed from: setOuterToInnerOffset--gyyYBs$ui */
     public final void m7049setOuterToInnerOffsetgyyYBs$ui(long j) {
         this.outerToInnerOffset = j;
     }
@@ -282,12 +270,12 @@ public final class LayoutNode implements ComposeNodeLifecycleCallback, Remeasure
         this.addedToRectList = z;
     }
 
-    @Override // androidx.compose.ui.node.ComposeUiNode
+    @Override
     public int getCompositeKeyHash() {
         return this.compositeKeyHash;
     }
 
-    @Override // androidx.compose.ui.node.ComposeUiNode
+    @Override
     public void setCompositeKeyHash(int i) {
         this.compositeKeyHash = i;
     }
@@ -437,7 +425,7 @@ public final class LayoutNode implements ComposeNodeLifecycleCallback, Remeasure
         this.interopViewFactoryHolder = androidViewHolder;
     }
 
-    @Override // androidx.compose.ui.node.InteroperableComposeUiNode
+    @Override
     public View getInteropView() {
         AndroidViewHolder androidViewHolder = this.interopViewFactoryHolder;
         if (androidViewHolder != null) {
@@ -446,7 +434,7 @@ public final class LayoutNode implements ComposeNodeLifecycleCallback, Remeasure
         return null;
     }
 
-    @Override // androidx.compose.ui.layout.LayoutInfo
+    @Override
     public boolean isAttached() {
         return this.owner != null;
     }
@@ -584,7 +572,7 @@ public final class LayoutNode implements ComposeNodeLifecycleCallback, Remeasure
         invalidateMeasurements$ui();
     }
 
-    @Override // androidx.compose.ui.semantics.SemanticsInfo
+    @Override
     public boolean isTransparent() {
         return getOuterCoordinator$ui().isTransparent();
     }
@@ -620,7 +608,7 @@ public final class LayoutNode implements ComposeNodeLifecycleCallback, Remeasure
         requireOwner.onSemanticsChange();
     }
 
-    @Override // androidx.compose.ui.semantics.SemanticsInfo
+    @Override
     public SemanticsConfiguration getSemanticsConfiguration() {
         if (isAttached() && !isDeactivated() && this.nodes.m7095hasH91voCI$ui(NodeKind.m7135constructorimpl(8))) {
             return this._semanticsConfiguration;
@@ -628,7 +616,6 @@ public final class LayoutNode implements ComposeNodeLifecycleCallback, Remeasure
         return null;
     }
 
-    /* JADX WARN: Type inference failed for: r1v0, types: [androidx.compose.ui.semantics.SemanticsConfiguration, T] */
     private final SemanticsConfiguration calculateSemanticsConfiguration() {
         this.isCurrentlyCalculatingSemanticsConfiguration = true;
         final Ref.ObjectRef objectRef = new Ref.ObjectRef();
@@ -636,21 +623,17 @@ public final class LayoutNode implements ComposeNodeLifecycleCallback, Remeasure
         OwnerSnapshotObserver snapshotObserver = LayoutNodeKt.requireOwner(this).getSnapshotObserver();
         Function1 function1 = snapshotObserver.onCommitAffectingSemantics;
         SnapshotStateObserver snapshotStateObserver = snapshotObserver.observer;
-        snapshotStateObserver.observeReads(this, function1, new Function0<Unit>() { // from class: androidx.compose.ui.node.LayoutNode$calculateSemanticsConfiguration$1
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        snapshotStateObserver.observeReads(this, function1, new Function0<Unit>() {
             {
                 super(0);
             }
 
-            @Override // kotlin.jvm.functions.Function0
-            public /* bridge */ /* synthetic */ Unit invoke() {
+            @Override
+            public Unit invoke() {
                 invoke2();
                 return Unit.INSTANCE;
             }
 
-            /* JADX WARN: Type inference failed for: r5v7, types: [androidx.compose.ui.semantics.SemanticsConfiguration, T] */
-            /* renamed from: invoke  reason: avoid collision after fix types in other method */
             public final void invoke2() {
                 NodeChain nodes$ui = LayoutNode.this.getNodes$ui();
                 int m7135constructorimpl = NodeKind.m7135constructorimpl(8);
@@ -708,137 +691,16 @@ public final class LayoutNode implements ComposeNodeLifecycleCallback, Remeasure
         return (SemanticsConfiguration) objectRef.element;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:101:0x0042  */
-    /* JADX WARN: Removed duplicated region for block: B:112:0x0090  */
-    /* JADX WARN: Removed duplicated region for block: B:117:0x00ad  */
-    /* JADX WARN: Removed duplicated region for block: B:118:0x00b2  */
-    /* JADX WARN: Removed duplicated region for block: B:121:0x00ba  */
-    /* JADX WARN: Removed duplicated region for block: B:122:0x00bd  */
-    /* JADX WARN: Removed duplicated region for block: B:125:0x00c5  */
-    /* JADX WARN: Removed duplicated region for block: B:128:0x00d1  */
-    /* JADX WARN: Removed duplicated region for block: B:129:0x00d5  */
-    /* JADX WARN: Removed duplicated region for block: B:141:0x00fd  */
-    /* JADX WARN: Removed duplicated region for block: B:144:0x0110 A[LOOP:0: B:143:0x010e->B:144:0x0110, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:147:0x0120  */
-    /* JADX WARN: Removed duplicated region for block: B:150:0x012a  */
-    /* JADX WARN: Removed duplicated region for block: B:153:0x0131  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final void attach$ui(Owner owner) {
-        boolean z;
-        LayoutNode parent$ui;
-        Modifier modifier;
-        LayoutNode layoutNode;
-        int size;
-        Function1<? super Owner, Unit> function1;
-        if (!(this.owner == null)) {
-            InlineClassHelperKt.throwIllegalStateException("Cannot attach " + this + " as it already is attached.  Tree: " + debugTreeToString$default(this, 0, 1, null));
-        }
-        LayoutNode layoutNode2 = this._foldedParent;
-        if (layoutNode2 != null) {
-            if (!Intrinsics.areEqual(layoutNode2 != null ? layoutNode2.owner : null, owner)) {
-                z = false;
-                if (!z) {
-                    StringBuilder append = new StringBuilder("Attaching to a different owner(").append(owner).append(") than the parent's owner(");
-                    LayoutNode parent$ui2 = getParent$ui();
-                    StringBuilder append2 = append.append(parent$ui2 != null ? parent$ui2.owner : null).append("). This tree: ").append(debugTreeToString$default(this, 0, 1, null)).append(" Parent tree: ");
-                    LayoutNode layoutNode3 = this._foldedParent;
-                    InlineClassHelperKt.throwIllegalStateException(append2.append(layoutNode3 != null ? debugTreeToString$default(layoutNode3, 0, 1, null) : null).toString());
-                }
-                parent$ui = getParent$ui();
-                if (parent$ui == null) {
-                    getMeasurePassDelegate$ui().setPlaced$ui(true);
-                    owner.getRectManager().recalculateRectIfDirty(this);
-                    LookaheadPassDelegate lookaheadPassDelegate$ui = getLookaheadPassDelegate$ui();
-                    if (lookaheadPassDelegate$ui != null) {
-                        lookaheadPassDelegate$ui.onAttachedToNullParent();
-                    }
-                }
-                getOuterCoordinator$ui().setWrappedBy$ui(parent$ui == null ? parent$ui.getInnerCoordinator$ui() : null);
-                this.owner = owner;
-                this.depth = (parent$ui == null ? parent$ui.depth : -1) + 1;
-                modifier = this.pendingModifier;
-                if (modifier != null) {
-                    applyModifier(modifier);
-                }
-                this.pendingModifier = null;
-                owner.onPreAttach(this);
-                if (this.isVirtualLookaheadRoot) {
-                    LayoutNode layoutNode4 = this._foldedParent;
-                    if (layoutNode4 == null || (layoutNode = layoutNode4.lookaheadRoot) == null) {
-                        layoutNode = this.lookaheadRoot;
-                    }
-                    setLookaheadRoot(layoutNode);
-                    if (this.lookaheadRoot == null && this.nodes.m7095hasH91voCI$ui(NodeKind.m7135constructorimpl(512))) {
-                        setLookaheadRoot(this);
-                    }
-                } else {
-                    setLookaheadRoot(this);
-                }
-                if (!isDeactivated()) {
-                    this.nodes.markAsAttached();
-                }
-                MutableVector<LayoutNode> vector = this._foldedChildren.getVector();
-                LayoutNode[] layoutNodeArr = vector.content;
-                size = vector.getSize();
-                for (int i = 0; i < size; i++) {
-                    layoutNodeArr[i].attach$ui(owner);
-                }
-                if (!isDeactivated()) {
-                    this.nodes.runAttachLifecycle();
-                }
-                invalidateMeasurements$ui();
-                if (parent$ui != null) {
-                    parent$ui.invalidateMeasurements$ui();
-                }
-                function1 = this.onAttach;
-                if (function1 != null) {
-                    function1.invoke(owner);
-                }
-                this.layoutDelegate.updateParentData();
-                if (!isDeactivated() && this.nodes.m7095hasH91voCI$ui(NodeKind.m7135constructorimpl(8))) {
-                    invalidateSemantics$ui();
-                }
-                owner.onPostAttach(this);
-            }
-        }
-        z = true;
-        if (!z) {
-        }
-        parent$ui = getParent$ui();
-        if (parent$ui == null) {
-        }
-        getOuterCoordinator$ui().setWrappedBy$ui(parent$ui == null ? parent$ui.getInnerCoordinator$ui() : null);
-        this.owner = owner;
-        this.depth = (parent$ui == null ? parent$ui.depth : -1) + 1;
-        modifier = this.pendingModifier;
-        if (modifier != null) {
-        }
-        this.pendingModifier = null;
-        owner.onPreAttach(this);
-        if (this.isVirtualLookaheadRoot) {
-        }
-        if (!isDeactivated()) {
-        }
-        MutableVector<LayoutNode> vector2 = this._foldedChildren.getVector();
-        LayoutNode[] layoutNodeArr2 = vector2.content;
-        size = vector2.getSize();
-        while (i < size) {
-        }
-        if (!isDeactivated()) {
-        }
-        invalidateMeasurements$ui();
-        if (parent$ui != null) {
-        }
-        function1 = this.onAttach;
-        if (function1 != null) {
-        }
-        this.layoutDelegate.updateParentData();
-        if (!isDeactivated()) {
-            invalidateSemantics$ui();
-        }
-        owner.onPostAttach(this);
+    public final void attach$ui(androidx.compose.ui.node.Owner r7) {
+        /*
+            Method dump skipped, instructions count: 340
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.ui.node.LayoutNode.attach$ui(androidx.compose.ui.node.Owner):void");
     }
 
     public final void detach$ui() {
@@ -909,7 +771,7 @@ public final class LayoutNode implements ComposeNodeLifecycleCallback, Remeasure
         return this._zSortedChildren;
     }
 
-    @Override // androidx.compose.ui.node.OwnerScope
+    @Override
     public boolean isValidOwnerScope() {
         return isAttached();
     }
@@ -923,7 +785,7 @@ public final class LayoutNode implements ComposeNodeLifecycleCallback, Remeasure
         return Constraints.m8111getHasFixedWidthimpl(m7119getLastMeasurementConstraintsmsEJaDk$ui) && Constraints.m8110getHasFixedHeightimpl(m7119getLastMeasurementConstraintsmsEJaDk$ui);
     }
 
-    static /* synthetic */ String debugTreeToString$default(LayoutNode layoutNode, int i, int i2, Object obj) {
+    static String debugTreeToString$default(LayoutNode layoutNode, int i, int i2, Object obj) {
         if ((i2 & 1) != 0) {
             i = 0;
         }
@@ -953,9 +815,7 @@ public final class LayoutNode implements ComposeNodeLifecycleCallback, Remeasure
         return sb2;
     }
 
-    /* compiled from: LayoutNode.kt */
     @Metadata(d1 = {"\u0000.\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0010\u0001\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0005\b!\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\"\u0010\u0006\u001a\u00020\u0007*\u00020\b2\f\u0010\t\u001a\b\u0012\u0004\u0012\u00020\u000b0\n2\u0006\u0010\f\u001a\u00020\rH\u0016J\"\u0010\u000e\u001a\u00020\u0007*\u00020\b2\f\u0010\t\u001a\b\u0012\u0004\u0012\u00020\u000b0\n2\u0006\u0010\u000f\u001a\u00020\rH\u0016J\"\u0010\u0010\u001a\u00020\u0007*\u00020\b2\f\u0010\t\u001a\b\u0012\u0004\u0012\u00020\u000b0\n2\u0006\u0010\f\u001a\u00020\rH\u0016J\"\u0010\u0011\u001a\u00020\u0007*\u00020\b2\f\u0010\t\u001a\b\u0012\u0004\u0012\u00020\u000b0\n2\u0006\u0010\u000f\u001a\u00020\rH\u0016R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0012"}, d2 = {"Landroidx/compose/ui/node/LayoutNode$NoIntrinsicsMeasurePolicy;", "Landroidx/compose/ui/layout/MeasurePolicy;", "error", "", "<init>", "(Ljava/lang/String;)V", "minIntrinsicWidth", "", "Landroidx/compose/ui/layout/IntrinsicMeasureScope;", "measurables", "", "Landroidx/compose/ui/layout/IntrinsicMeasurable;", "height", "", "minIntrinsicHeight", "width", "maxIntrinsicWidth", "maxIntrinsicHeight", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes2.dex */
     public static abstract class NoIntrinsicsMeasurePolicy implements MeasurePolicy {
         public static final int $stable = 0;
         private final String error;
@@ -964,53 +824,49 @@ public final class LayoutNode implements ComposeNodeLifecycleCallback, Remeasure
             this.error = str;
         }
 
-        @Override // androidx.compose.ui.layout.MeasurePolicy
-        public /* bridge */ /* synthetic */ int maxIntrinsicHeight(IntrinsicMeasureScope intrinsicMeasureScope, List list, int i) {
+        @Override
+        public int maxIntrinsicHeight(IntrinsicMeasureScope intrinsicMeasureScope, List list, int i) {
             return ((Number) m7052maxIntrinsicHeight(intrinsicMeasureScope, (List<? extends IntrinsicMeasurable>) list, i)).intValue();
         }
 
-        @Override // androidx.compose.ui.layout.MeasurePolicy
-        public /* bridge */ /* synthetic */ int maxIntrinsicWidth(IntrinsicMeasureScope intrinsicMeasureScope, List list, int i) {
+        @Override
+        public int maxIntrinsicWidth(IntrinsicMeasureScope intrinsicMeasureScope, List list, int i) {
             return ((Number) m7053maxIntrinsicWidth(intrinsicMeasureScope, (List<? extends IntrinsicMeasurable>) list, i)).intValue();
         }
 
-        @Override // androidx.compose.ui.layout.MeasurePolicy
-        public /* bridge */ /* synthetic */ int minIntrinsicHeight(IntrinsicMeasureScope intrinsicMeasureScope, List list, int i) {
+        @Override
+        public int minIntrinsicHeight(IntrinsicMeasureScope intrinsicMeasureScope, List list, int i) {
             return ((Number) m7054minIntrinsicHeight(intrinsicMeasureScope, (List<? extends IntrinsicMeasurable>) list, i)).intValue();
         }
 
-        @Override // androidx.compose.ui.layout.MeasurePolicy
-        public /* bridge */ /* synthetic */ int minIntrinsicWidth(IntrinsicMeasureScope intrinsicMeasureScope, List list, int i) {
+        @Override
+        public int minIntrinsicWidth(IntrinsicMeasureScope intrinsicMeasureScope, List list, int i) {
             return ((Number) m7055minIntrinsicWidth(intrinsicMeasureScope, (List<? extends IntrinsicMeasurable>) list, i)).intValue();
         }
 
-        /* renamed from: minIntrinsicWidth */
         public Void m7055minIntrinsicWidth(IntrinsicMeasureScope intrinsicMeasureScope, List<? extends IntrinsicMeasurable> list, int i) {
             throw new IllegalStateException(this.error.toString());
         }
 
-        /* renamed from: minIntrinsicHeight */
         public Void m7054minIntrinsicHeight(IntrinsicMeasureScope intrinsicMeasureScope, List<? extends IntrinsicMeasurable> list, int i) {
             throw new IllegalStateException(this.error.toString());
         }
 
-        /* renamed from: maxIntrinsicWidth */
         public Void m7053maxIntrinsicWidth(IntrinsicMeasureScope intrinsicMeasureScope, List<? extends IntrinsicMeasurable> list, int i) {
             throw new IllegalStateException(this.error.toString());
         }
 
-        /* renamed from: maxIntrinsicHeight */
         public Void m7052maxIntrinsicHeight(IntrinsicMeasureScope intrinsicMeasureScope, List<? extends IntrinsicMeasurable> list, int i) {
             throw new IllegalStateException(this.error.toString());
         }
     }
 
-    @Override // androidx.compose.ui.node.ComposeUiNode
+    @Override
     public MeasurePolicy getMeasurePolicy() {
         return this.measurePolicy;
     }
 
-    @Override // androidx.compose.ui.node.ComposeUiNode
+    @Override
     public void setMeasurePolicy(MeasurePolicy measurePolicy) {
         if (Intrinsics.areEqual(this.measurePolicy, measurePolicy)) {
             return;
@@ -1065,12 +921,12 @@ public final class LayoutNode implements ComposeNodeLifecycleCallback, Remeasure
         return getOrCreateIntrinsicsPolicy().maxIntrinsicHeight(i);
     }
 
-    @Override // androidx.compose.ui.layout.LayoutInfo, androidx.compose.ui.node.ComposeUiNode
+    @Override
     public Density getDensity() {
         return this.density;
     }
 
-    @Override // androidx.compose.ui.node.ComposeUiNode
+    @Override
     public void setDensity(Density density) {
         if (Intrinsics.areEqual(this.density, density)) {
             return;
@@ -1082,12 +938,12 @@ public final class LayoutNode implements ComposeNodeLifecycleCallback, Remeasure
         }
     }
 
-    @Override // androidx.compose.ui.layout.LayoutInfo, androidx.compose.ui.node.ComposeUiNode
+    @Override
     public LayoutDirection getLayoutDirection() {
         return this.layoutDirection;
     }
 
-    @Override // androidx.compose.ui.node.ComposeUiNode
+    @Override
     public void setLayoutDirection(LayoutDirection layoutDirection) {
         if (this.layoutDirection != layoutDirection) {
             this.layoutDirection = layoutDirection;
@@ -1098,12 +954,12 @@ public final class LayoutNode implements ComposeNodeLifecycleCallback, Remeasure
         }
     }
 
-    @Override // androidx.compose.ui.layout.LayoutInfo, androidx.compose.ui.node.ComposeUiNode
+    @Override
     public ViewConfiguration getViewConfiguration() {
         return this.viewConfiguration;
     }
 
-    @Override // androidx.compose.ui.node.ComposeUiNode
+    @Override
     public void setViewConfiguration(ViewConfiguration viewConfiguration) {
         if (Intrinsics.areEqual(this.viewConfiguration, viewConfiguration)) {
             return;
@@ -1155,12 +1011,12 @@ public final class LayoutNode implements ComposeNodeLifecycleCallback, Remeasure
         }
     }
 
-    @Override // androidx.compose.ui.node.ComposeUiNode
+    @Override
     public CompositionLocalMap getCompositionLocalMap() {
         return this.compositionLocalMap;
     }
 
-    @Override // androidx.compose.ui.node.ComposeUiNode
+    @Override
     public void setCompositionLocalMap(CompositionLocalMap compositionLocalMap) {
         this.compositionLocalMap = compositionLocalMap;
         setDensity((Density) compositionLocalMap.get(CompositionLocalsKt.getLocalDensity()));
@@ -1243,12 +1099,12 @@ public final class LayoutNode implements ComposeNodeLifecycleCallback, Remeasure
         invalidateLayers$ui();
     }
 
-    @Override // androidx.compose.ui.layout.LayoutInfo
+    @Override
     public int getWidth() {
         return this.layoutDelegate.getWidth$ui();
     }
 
-    @Override // androidx.compose.ui.layout.LayoutInfo
+    @Override
     public int getHeight() {
         return this.layoutDelegate.getHeight$ui();
     }
@@ -1264,7 +1120,7 @@ public final class LayoutNode implements ComposeNodeLifecycleCallback, Remeasure
         return LayoutNodeKt.requireOwner(this).getSharedDrawScope();
     }
 
-    @Override // androidx.compose.ui.layout.LayoutInfo
+    @Override
     public boolean isPlaced() {
         return getMeasurePassDelegate$ui().isPlaced$ui();
     }
@@ -1385,12 +1241,12 @@ public final class LayoutNode implements ComposeNodeLifecycleCallback, Remeasure
         return this.pendingModifier != null;
     }
 
-    @Override // androidx.compose.ui.node.ComposeUiNode
+    @Override
     public Modifier getModifier() {
         return this._modifier;
     }
 
-    @Override // androidx.compose.ui.node.ComposeUiNode
+    @Override
     public void setModifier(Modifier modifier) {
         if (!(!this.isVirtual || getModifier() == Modifier.Companion)) {
             InlineClassHelperKt.throwIllegalArgumentException("Modifiers are not supported on virtual LayoutNodes");
@@ -1434,7 +1290,7 @@ public final class LayoutNode implements ComposeNodeLifecycleCallback, Remeasure
         this.layoutDelegate.invalidateParentData();
     }
 
-    @Override // androidx.compose.ui.layout.LayoutInfo
+    @Override
     public LayoutCoordinates getCoordinates() {
         return getInnerCoordinator$ui();
     }
@@ -1521,8 +1377,7 @@ public final class LayoutNode implements ComposeNodeLifecycleCallback, Remeasure
         }
     }
 
-    /* renamed from: hitTest-6fMxITs$ui$default */
-    public static /* synthetic */ void m7040hitTest6fMxITs$ui$default(LayoutNode layoutNode, long j, HitTestResult hitTestResult, int i, boolean z, int i2, Object obj) {
+    public static void m7040hitTest6fMxITs$ui$default(LayoutNode layoutNode, long j, HitTestResult hitTestResult, int i, boolean z, int i2, Object obj) {
         if ((i2 & 4) != 0) {
             i = PointerType.Companion.m6766getUnknownT8wyACA();
         }
@@ -1533,13 +1388,11 @@ public final class LayoutNode implements ComposeNodeLifecycleCallback, Remeasure
         layoutNode.m7045hitTest6fMxITs$ui(j, hitTestResult, i3, z);
     }
 
-    /* renamed from: hitTest-6fMxITs$ui */
     public final void m7045hitTest6fMxITs$ui(long j, HitTestResult hitTestResult, int i, boolean z) {
         getOuterCoordinator$ui().m7122hitTestqzLsGqo(NodeCoordinator.Companion.getPointerInputSource(), NodeCoordinator.m7103fromParentPosition8S9VItk$default(getOuterCoordinator$ui(), j, false, 2, null), hitTestResult, i, z);
     }
 
-    /* renamed from: hitTestSemantics-6fMxITs$ui$default */
-    public static /* synthetic */ void m7041hitTestSemantics6fMxITs$ui$default(LayoutNode layoutNode, long j, HitTestResult hitTestResult, int i, boolean z, int i2, Object obj) {
+    public static void m7041hitTestSemantics6fMxITs$ui$default(LayoutNode layoutNode, long j, HitTestResult hitTestResult, int i, boolean z, int i2, Object obj) {
         if ((i2 & 4) != 0) {
             i = PointerType.Companion.m6765getTouchT8wyACA();
         }
@@ -1550,7 +1403,6 @@ public final class LayoutNode implements ComposeNodeLifecycleCallback, Remeasure
         layoutNode.m7046hitTestSemantics6fMxITs$ui(j, hitTestResult, i3, z);
     }
 
-    /* renamed from: hitTestSemantics-6fMxITs$ui */
     public final void m7046hitTestSemantics6fMxITs$ui(long j, HitTestResult hitTestResult, int i, boolean z) {
         getOuterCoordinator$ui().m7122hitTestqzLsGqo(NodeCoordinator.Companion.getSemanticsSource(), NodeCoordinator.m7103fromParentPosition8S9VItk$default(getOuterCoordinator$ui(), j, false, 2, null), hitTestResult, PointerType.Companion.m6765getTouchT8wyACA(), z);
     }
@@ -1577,7 +1429,7 @@ public final class LayoutNode implements ComposeNodeLifecycleCallback, Remeasure
         throw new IllegalStateException("Unexpected state " + layoutNode.getLayoutState$ui());
     }
 
-    public static /* synthetic */ void requestRemeasure$ui$default(LayoutNode layoutNode, boolean z, boolean z2, boolean z3, int i, Object obj) {
+    public static void requestRemeasure$ui$default(LayoutNode layoutNode, boolean z, boolean z2, boolean z3, int i, Object obj) {
         if ((i & 1) != 0) {
             z = false;
         }
@@ -1601,7 +1453,7 @@ public final class LayoutNode implements ComposeNodeLifecycleCallback, Remeasure
         }
     }
 
-    public static /* synthetic */ void requestLookaheadRemeasure$ui$default(LayoutNode layoutNode, boolean z, boolean z2, boolean z3, int i, Object obj) {
+    public static void requestLookaheadRemeasure$ui$default(LayoutNode layoutNode, boolean z, boolean z2, boolean z3, int i, Object obj) {
         if ((i & 1) != 0) {
             z = false;
         }
@@ -1685,7 +1537,7 @@ public final class LayoutNode implements ComposeNodeLifecycleCallback, Remeasure
         return invoke;
     }
 
-    public static /* synthetic */ void requestRelayout$ui$default(LayoutNode layoutNode, boolean z, int i, Object obj) {
+    public static void requestRelayout$ui$default(LayoutNode layoutNode, boolean z, int i, Object obj) {
         if ((i & 1) != 0) {
             z = false;
         }
@@ -1700,7 +1552,7 @@ public final class LayoutNode implements ComposeNodeLifecycleCallback, Remeasure
         Owner.onRequestRelayout$default(owner, this, false, z, 2, null);
     }
 
-    public static /* synthetic */ void requestLookaheadRelayout$ui$default(LayoutNode layoutNode, boolean z, int i, Object obj) {
+    public static void requestLookaheadRelayout$ui$default(LayoutNode layoutNode, boolean z, int i, Object obj) {
         if ((i & 1) != 0) {
             z = false;
         }
@@ -1766,20 +1618,18 @@ public final class LayoutNode implements ComposeNodeLifecycleCallback, Remeasure
         }
     }
 
-    @Override // androidx.compose.ui.layout.LayoutInfo
+    @Override
     public List<ModifierInfo> getModifierInfo() {
         return this.nodes.getModifierInfo();
     }
 
-    /* renamed from: lookaheadRemeasure-_Sx5XlM$ui$default */
-    public static /* synthetic */ boolean m7042lookaheadRemeasure_Sx5XlM$ui$default(LayoutNode layoutNode, Constraints constraints, int i, Object obj) {
+    public static boolean m7042lookaheadRemeasure_Sx5XlM$ui$default(LayoutNode layoutNode, Constraints constraints, int i, Object obj) {
         if ((i & 1) != 0) {
             constraints = layoutNode.layoutDelegate.m7059getLastLookaheadConstraintsDWUhwKw();
         }
         return layoutNode.m7047lookaheadRemeasure_Sx5XlM$ui(constraints);
     }
 
-    /* renamed from: lookaheadRemeasure-_Sx5XlM$ui */
     public final boolean m7047lookaheadRemeasure_Sx5XlM$ui(Constraints constraints) {
         if (constraints == null || this.lookaheadRoot == null) {
             return false;
@@ -1789,15 +1639,13 @@ public final class LayoutNode implements ComposeNodeLifecycleCallback, Remeasure
         return lookaheadPassDelegate$ui.m7079remeasureBRTryo0(constraints.m8119unboximpl());
     }
 
-    /* renamed from: remeasure-_Sx5XlM$ui$default */
-    public static /* synthetic */ boolean m7043remeasure_Sx5XlM$ui$default(LayoutNode layoutNode, Constraints constraints, int i, Object obj) {
+    public static boolean m7043remeasure_Sx5XlM$ui$default(LayoutNode layoutNode, Constraints constraints, int i, Object obj) {
         if ((i & 1) != 0) {
             constraints = layoutNode.layoutDelegate.m7058getLastConstraintsDWUhwKw();
         }
         return layoutNode.m7048remeasure_Sx5XlM$ui(constraints);
     }
 
-    /* renamed from: remeasure-_Sx5XlM$ui */
     public final boolean m7048remeasure_Sx5XlM$ui(Constraints constraints) {
         if (constraints != null) {
             if (this.intrinsicsUsageByParent == UsageByParent.NotUsed) {
@@ -1836,7 +1684,7 @@ public final class LayoutNode implements ComposeNodeLifecycleCallback, Remeasure
         this.layoutDelegate.markLookaheadLayoutPending$ui();
     }
 
-    public static /* synthetic */ void invalidateSubtree$default(LayoutNode layoutNode, boolean z, int i, Object obj) {
+    public static void invalidateSubtree$default(LayoutNode layoutNode, boolean z, int i, Object obj) {
         if ((i & 1) != 0) {
             z = true;
         }
@@ -1922,7 +1770,7 @@ public final class LayoutNode implements ComposeNodeLifecycleCallback, Remeasure
         }
     }
 
-    public static /* synthetic */ void invalidateDrawForSubtree$default(LayoutNode layoutNode, boolean z, int i, Object obj) {
+    public static void invalidateDrawForSubtree$default(LayoutNode layoutNode, boolean z, int i, Object obj) {
         if ((i & 1) != 0) {
             z = true;
         }
@@ -2000,7 +1848,7 @@ public final class LayoutNode implements ComposeNodeLifecycleCallback, Remeasure
         this.layoutDelegate.markLookaheadMeasurePending$ui();
     }
 
-    @Override // androidx.compose.ui.layout.Remeasurement
+    @Override
     public void forceRemeasure() {
         LayoutNode layoutNode;
         if (this.lookaheadRoot != null) {
@@ -2021,7 +1869,7 @@ public final class LayoutNode implements ComposeNodeLifecycleCallback, Remeasure
         }
     }
 
-    @Override // androidx.compose.ui.node.Owner.OnLayoutCompletedListener
+    @Override
     public void onLayoutComplete() {
         NodeCoordinator innerCoordinator$ui = getInnerCoordinator$ui();
         int m7135constructorimpl = NodeKind.m7135constructorimpl(4194304);
@@ -2118,22 +1966,22 @@ public final class LayoutNode implements ComposeNodeLifecycleCallback, Remeasure
         }
     }
 
-    @Override // androidx.compose.ui.layout.LayoutInfo
+    @Override
     public SemanticsInfo getParentInfo() {
         return getParent$ui();
     }
 
-    @Override // androidx.compose.ui.semantics.SemanticsInfo
+    @Override
     public List<SemanticsInfo> getChildrenInfo() {
         return getChildren$ui();
     }
 
-    @Override // androidx.compose.ui.layout.LayoutInfo
+    @Override
     public boolean isDeactivated() {
         return this.isDeactivated;
     }
 
-    @Override // androidx.compose.runtime.ComposeNodeLifecycleCallback
+    @Override
     public void onReuse() {
         RectManager rectManager;
         RectManager rectManager2;
@@ -2181,7 +2029,7 @@ public final class LayoutNode implements ComposeNodeLifecycleCallback, Remeasure
         rectManager.recalculateRectIfDirty(this);
     }
 
-    @Override // androidx.compose.runtime.ComposeNodeLifecycleCallback
+    @Override
     public void onDeactivate() {
         AndroidViewHolder androidViewHolder = this.interopViewFactoryHolder;
         if (androidViewHolder != null) {
@@ -2203,7 +2051,7 @@ public final class LayoutNode implements ComposeNodeLifecycleCallback, Remeasure
         }
     }
 
-    @Override // androidx.compose.runtime.ComposeNodeLifecycleCallback
+    @Override
     public void onRelease() {
         AndroidViewHolder androidViewHolder = this.interopViewFactoryHolder;
         if (androidViewHolder != null) {
@@ -2219,15 +2067,13 @@ public final class LayoutNode implements ComposeNodeLifecycleCallback, Remeasure
         }
     }
 
-    /* compiled from: LayoutNode.kt */
     @Metadata(d1 = {"\u0000:\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0080\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0006\u001a\u00020\u0007X\u0080T¢\u0006\b\n\u0000\u0012\u0004\b\b\u0010\u0003R\u001a\u0010\t\u001a\b\u0012\u0004\u0012\u00020\u000b0\nX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u0014\u0010\u000e\u001a\u00020\u000fX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u0011R$\u0010\u0012\u001a\u0012\u0012\u0004\u0012\u00020\u000b0\u0013j\b\u0012\u0004\u0012\u00020\u000b`\u0014X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0015\u0010\u0016¨\u0006\u0017"}, d2 = {"Landroidx/compose/ui/node/LayoutNode$Companion;", "", "<init>", "()V", "ErrorMeasurePolicy", "Landroidx/compose/ui/node/LayoutNode$NoIntrinsicsMeasurePolicy;", "NotPlacedPlaceOrder", "", "getNotPlacedPlaceOrder$ui$annotations", "Constructor", "Lkotlin/Function0;", "Landroidx/compose/ui/node/LayoutNode;", "getConstructor$ui", "()Lkotlin/jvm/functions/Function0;", "DummyViewConfiguration", "Landroidx/compose/ui/platform/ViewConfiguration;", "getDummyViewConfiguration$ui", "()Landroidx/compose/ui/platform/ViewConfiguration;", "ZComparator", "Ljava/util/Comparator;", "Lkotlin/Comparator;", "getZComparator$ui", "()Ljava/util/Comparator;", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes2.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
-        public static /* synthetic */ void getNotPlacedPlaceOrder$ui$annotations() {
+        public static void getNotPlacedPlaceOrder$ui$annotations() {
         }
 
         private Companion() {
@@ -2246,26 +2092,24 @@ public final class LayoutNode implements ComposeNodeLifecycleCallback, Remeasure
         }
     }
 
-    public static final int ZComparator$lambda$0(LayoutNode layoutNode, LayoutNode layoutNode2) {
+    static final int ZComparator$lambda$0(LayoutNode layoutNode, LayoutNode layoutNode2) {
         if (layoutNode.getZIndex() == layoutNode2.getZIndex()) {
             return Intrinsics.compare(layoutNode.getPlaceOrder$ui(), layoutNode2.getPlaceOrder$ui());
         }
         return Float.compare(layoutNode.getZIndex(), layoutNode2.getZIndex());
     }
 
-    /* compiled from: LayoutNode.kt */
     @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\b\b\b\u0080\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003j\u0002\b\u0004j\u0002\b\u0005j\u0002\b\u0006j\u0002\b\u0007j\u0002\b\b¨\u0006\t"}, d2 = {"Landroidx/compose/ui/node/LayoutNode$LayoutState;", "", "<init>", "(Ljava/lang/String;I)V", "Measuring", "LookaheadMeasuring", "LayingOut", "LookaheadLayingOut", "Idle", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes2.dex */
     public static final class LayoutState {
-        private static final /* synthetic */ EnumEntries $ENTRIES;
-        private static final /* synthetic */ LayoutState[] $VALUES;
+        private static final EnumEntries $ENTRIES;
+        private static final LayoutState[] $VALUES;
         public static final LayoutState Measuring = new LayoutState("Measuring", 0);
         public static final LayoutState LookaheadMeasuring = new LayoutState("LookaheadMeasuring", 1);
         public static final LayoutState LayingOut = new LayoutState("LayingOut", 2);
         public static final LayoutState LookaheadLayingOut = new LayoutState("LookaheadLayingOut", 3);
         public static final LayoutState Idle = new LayoutState("Idle", 4);
 
-        private static final /* synthetic */ LayoutState[] $values() {
+        private static final LayoutState[] $values() {
             return new LayoutState[]{Measuring, LookaheadMeasuring, LayingOut, LookaheadLayingOut, Idle};
         }
 
@@ -2292,17 +2136,15 @@ public final class LayoutNode implements ComposeNodeLifecycleCallback, Remeasure
         }
     }
 
-    /* compiled from: LayoutNode.kt */
     @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\b\u0006\b\u0080\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003j\u0002\b\u0004j\u0002\b\u0005j\u0002\b\u0006¨\u0006\u0007"}, d2 = {"Landroidx/compose/ui/node/LayoutNode$UsageByParent;", "", "<init>", "(Ljava/lang/String;I)V", "InMeasureBlock", "InLayoutBlock", "NotUsed", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes2.dex */
     public static final class UsageByParent {
-        private static final /* synthetic */ EnumEntries $ENTRIES;
-        private static final /* synthetic */ UsageByParent[] $VALUES;
+        private static final EnumEntries $ENTRIES;
+        private static final UsageByParent[] $VALUES;
         public static final UsageByParent InMeasureBlock = new UsageByParent("InMeasureBlock", 0);
         public static final UsageByParent InLayoutBlock = new UsageByParent("InLayoutBlock", 1);
         public static final UsageByParent NotUsed = new UsageByParent("NotUsed", 2);
 
-        private static final /* synthetic */ UsageByParent[] $values() {
+        private static final UsageByParent[] $values() {
             return new UsageByParent[]{InMeasureBlock, InLayoutBlock, NotUsed};
         }
 

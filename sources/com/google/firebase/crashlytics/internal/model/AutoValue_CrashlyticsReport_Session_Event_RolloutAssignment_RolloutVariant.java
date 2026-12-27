@@ -1,7 +1,6 @@
 package com.google.firebase.crashlytics.internal.model;
 
 import com.google.firebase.crashlytics.internal.model.CrashlyticsReport;
-/* loaded from: classes4.dex */
 final class AutoValue_CrashlyticsReport_Session_Event_RolloutAssignment_RolloutVariant extends CrashlyticsReport.Session.Event.RolloutAssignment.RolloutVariant {
     private final String rolloutId;
     private final String variantId;
@@ -11,12 +10,12 @@ final class AutoValue_CrashlyticsReport_Session_Event_RolloutAssignment_RolloutV
         this.variantId = str2;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.RolloutAssignment.RolloutVariant
+    @Override
     public String getRolloutId() {
         return this.rolloutId;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.RolloutAssignment.RolloutVariant
+    @Override
     public String getVariantId() {
         return this.variantId;
     }
@@ -42,13 +41,14 @@ final class AutoValue_CrashlyticsReport_Session_Event_RolloutAssignment_RolloutV
         return this.variantId.hashCode() ^ ((this.rolloutId.hashCode() ^ 1000003) * 1000003);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class Builder extends CrashlyticsReport.Session.Event.RolloutAssignment.RolloutVariant.Builder {
+    static final class Builder extends CrashlyticsReport.Session.Event.RolloutAssignment.RolloutVariant.Builder {
         private String rolloutId;
         private String variantId;
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.RolloutAssignment.RolloutVariant.Builder
+        Builder() {
+        }
+
+        @Override
         public CrashlyticsReport.Session.Event.RolloutAssignment.RolloutVariant.Builder setRolloutId(String str) {
             if (str == null) {
                 throw new NullPointerException("Null rolloutId");
@@ -57,7 +57,7 @@ final class AutoValue_CrashlyticsReport_Session_Event_RolloutAssignment_RolloutV
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.RolloutAssignment.RolloutVariant.Builder
+        @Override
         public CrashlyticsReport.Session.Event.RolloutAssignment.RolloutVariant.Builder setVariantId(String str) {
             if (str == null) {
                 throw new NullPointerException("Null variantId");
@@ -66,7 +66,7 @@ final class AutoValue_CrashlyticsReport_Session_Event_RolloutAssignment_RolloutV
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.RolloutAssignment.RolloutVariant.Builder
+        @Override
         public CrashlyticsReport.Session.Event.RolloutAssignment.RolloutVariant build() {
             if (this.rolloutId == null || this.variantId == null) {
                 StringBuilder sb = new StringBuilder();

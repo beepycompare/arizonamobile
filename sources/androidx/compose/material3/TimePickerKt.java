@@ -4,22 +4,18 @@ import androidx.collection.IntList;
 import androidx.collection.IntListKt;
 import androidx.collection.MutableIntList;
 import androidx.compose.animation.CrossfadeKt;
-import androidx.compose.animation.core.AnimationSpec;
 import androidx.compose.foundation.BackgroundKt;
 import androidx.compose.foundation.BorderKt;
 import androidx.compose.foundation.BorderStroke;
 import androidx.compose.foundation.BorderStrokeKt;
 import androidx.compose.foundation.FocusableKt;
-import androidx.compose.foundation.interaction.InteractionSourceKt;
 import androidx.compose.foundation.interaction.MutableInteractionSource;
 import androidx.compose.foundation.layout.Arrangement;
 import androidx.compose.foundation.layout.BoxKt;
 import androidx.compose.foundation.layout.BoxScopeInstance;
 import androidx.compose.foundation.layout.ColumnKt;
 import androidx.compose.foundation.layout.ColumnScopeInstance;
-import androidx.compose.foundation.layout.OffsetKt;
 import androidx.compose.foundation.layout.PaddingKt;
-import androidx.compose.foundation.layout.PaddingValues;
 import androidx.compose.foundation.layout.RowKt;
 import androidx.compose.foundation.layout.RowScope;
 import androidx.compose.foundation.layout.RowScopeInstance;
@@ -28,10 +24,8 @@ import androidx.compose.foundation.layout.SpacerKt;
 import androidx.compose.foundation.selection.SelectableGroupKt;
 import androidx.compose.foundation.shape.CornerBasedShape;
 import androidx.compose.foundation.shape.RoundedCornerShapeKt;
-import androidx.compose.foundation.text.BasicTextFieldKt;
 import androidx.compose.foundation.text.KeyboardActions;
 import androidx.compose.foundation.text.KeyboardOptions;
-import androidx.compose.material3.internal.AccessibilityServiceStateProvider_androidKt;
 import androidx.compose.material3.internal.Strings;
 import androidx.compose.material3.internal.Strings_androidKt;
 import androidx.compose.material3.tokens.MotionSchemeKeyTokens;
@@ -60,12 +54,9 @@ import androidx.compose.ui.ComposedModifierKt;
 import androidx.compose.ui.Modifier;
 import androidx.compose.ui.ZIndexModifierKt;
 import androidx.compose.ui.draw.DrawModifierKt;
-import androidx.compose.ui.focus.FocusRequester;
-import androidx.compose.ui.focus.FocusRequesterModifierKt;
 import androidx.compose.ui.geometry.Offset;
 import androidx.compose.ui.geometry.Rect;
 import androidx.compose.ui.graphics.BlendMode;
-import androidx.compose.ui.graphics.Brush;
 import androidx.compose.ui.graphics.Color;
 import androidx.compose.ui.graphics.Shape;
 import androidx.compose.ui.graphics.drawscope.ContentDrawScope;
@@ -84,11 +75,9 @@ import androidx.compose.ui.semantics.Role;
 import androidx.compose.ui.semantics.SemanticsModifierKt;
 import androidx.compose.ui.semantics.SemanticsPropertiesKt;
 import androidx.compose.ui.semantics.SemanticsPropertyReceiver;
-import androidx.compose.ui.text.TextLayoutResult;
 import androidx.compose.ui.text.TextRange;
 import androidx.compose.ui.text.TextStyle;
 import androidx.compose.ui.text.input.TextFieldValue;
-import androidx.compose.ui.text.input.VisualTransformation;
 import androidx.compose.ui.text.style.LineHeightStyle;
 import androidx.compose.ui.text.style.TextAlign;
 import androidx.compose.ui.unit.Density;
@@ -100,18 +89,12 @@ import androidx.compose.ui.unit.LayoutDirection;
 import androidx.media3.common.C;
 import androidx.media3.exoplayer.RendererCapabilities;
 import androidx.media3.extractor.text.ttml.TtmlNode;
-import androidx.profileinstaller.ProfileVerifier;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.google.firebase.remoteconfig.RemoteConfigConstants;
 import io.appmetrica.analytics.coreutils.internal.StringUtils;
 import kotlin.Metadata;
-import kotlin.Pair;
-import kotlin.ResultKt;
-import kotlin.TuplesKt;
 import kotlin.Unit;
-import kotlin.coroutines.Continuation;
 import kotlin.coroutines.EmptyCoroutineContext;
-import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
@@ -122,11 +105,8 @@ import kotlin.ranges.RangesKt;
 import kotlin.text.CharsKt;
 import kotlinx.coroutines.BuildersKt__Builders_commonKt;
 import kotlinx.coroutines.CoroutineScope;
-import kotlinx.coroutines.DelayKt;
 import okhttp3.internal.ws.WebSocketProtocol;
-/* compiled from: TimePicker.kt */
 @Metadata(d1 = {"\u0000Ü\u0001\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\t\n\u0002\u0010\u0007\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0010\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u000e\n\u0002\b\u0011\n\u0002\u0010\u0006\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u000e\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\u001a5\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u00072\b\b\u0002\u0010\b\u001a\u00020\tH\u0007¢\u0006\u0004\b\n\u0010\u000b\u001a)\u0010\f\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u0007H\u0007¢\u0006\u0002\u0010\r\u001a+\u0010\u000e\u001a\u00020\u00032\b\b\u0002\u0010\u000f\u001a\u00020\u00102\b\b\u0002\u0010\u0011\u001a\u00020\u00102\b\b\u0002\u0010\u0012\u001a\u00020\u0013H\u0007¢\u0006\u0002\u0010\u0014\u001a \u0010\u0017\u001a\u00020\u00032\u0006\u0010\u000f\u001a\u00020\u00102\u0006\u0010\u0011\u001a\u00020\u00102\u0006\u0010\u0012\u001a\u00020\u0013H\u0007\u001a3\u0010\u001b\u001a\u00020\u0001*\u00020\u00032\u0006\u0010\u001c\u001a\u00020\u001d2\u0006\u0010\u001e\u001a\u00020\u001d2\u0006\u0010\u001f\u001a\u00020\u001d2\u0006\u0010 \u001a\u00020!H\u0002¢\u0006\u0004\b\"\u0010#\u001aJ\u0010$\u001a\u00020\u0001*\u00020%2\u0006\u0010\u001c\u001a\u00020\u001d2\u0006\u0010\u001e\u001a\u00020\u001d2\u0006\u0010\u001f\u001a\u00020\u001d2\u0006\u0010&\u001a\u00020\u00132\u0006\u0010 \u001a\u00020!2\f\u0010'\u001a\b\u0012\u0004\u0012\u00020\u001d0(H\u0082@¢\u0006\u0004\b)\u0010*\u001a1\u0010/\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020%2\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u00072\u0006\u0010&\u001a\u00020\u0013H\u0001¢\u0006\u0002\u00100\u001a1\u00101\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020%2\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u00072\u0006\u0010&\u001a\u00020\u0013H\u0001¢\u0006\u0002\u00100\u001a%\u00102\u001a\u00020\u00012\u0006\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\u0002\u001a\u00020\u0003H\u0003¢\u0006\u0002\u00103\u001a\u001d\u00104\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0006\u001a\u00020\u0007H\u0003¢\u0006\u0002\u00105\u001a\u001d\u00106\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0006\u001a\u00020\u0007H\u0003¢\u0006\u0002\u00105\u001a\u001d\u00107\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0006\u001a\u00020\u0007H\u0003¢\u0006\u0002\u00105\u001a%\u00108\u001a\u00020\u00012\u0006\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0006\u001a\u00020\u0007H\u0003¢\u0006\u0002\u00109\u001a%\u0010:\u001a\u00020\u00012\u0006\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0006\u001a\u00020\u0007H\u0003¢\u0006\u0002\u00109\u001a=\u0010;\u001a\u00020\u00012\u0006\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010<\u001a\u00020=2\u0006\u0010>\u001a\u00020?2\u0006\u0010@\u001a\u00020?H\u0003¢\u0006\u0002\u0010A\u001aQ\u0010B\u001a\u00020\u00012\u0006\u0010C\u001a\u00020\u00132\u0006\u0010D\u001a\u00020?2\f\u0010E\u001a\b\u0012\u0004\u0012\u00020\u00010F2\u0006\u0010\u0006\u001a\u00020\u00072\u001c\u0010G\u001a\u0018\u0012\u0004\u0012\u00020I\u0012\u0004\u0012\u00020\u00010H¢\u0006\u0002\bJ¢\u0006\u0002\bKH\u0003¢\u0006\u0002\u0010L\u001a\u0015\u0010M\u001a\u00020\u00012\u0006\u0010\u0004\u001a\u00020\u0005H\u0003¢\u0006\u0002\u0010N\u001a7\u0010O\u001a\u00020\u00012\u0006\u0010\u0004\u001a\u00020\u00052\u0006\u0010P\u001a\u00020\u00102\u0006\u0010\u0002\u001a\u00020\u00032\u0006\u0010Q\u001a\u00020R2\u0006\u0010\u0006\u001a\u00020\u0007H\u0003¢\u0006\u0004\bS\u0010T\u001a-\u0010U\u001a\u00020\u00012\u0006\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0002\u001a\u00020%2\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010&\u001a\u00020\u0013H\u0001¢\u0006\u0002\u0010V\u001a\u001c\u0010W\u001a\u00020\u0005*\u00020\u00052\u0006\u0010\u0002\u001a\u00020%2\u0006\u0010\u0006\u001a\u00020\u0007H\u0002\u001a-\u0010X\u001a\u00020\u00012\u0006\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0002\u001a\u00020%2\u0006\u0010P\u001a\u00020\u00102\u0006\u0010&\u001a\u00020\u0013H\u0003¢\u0006\u0002\u0010Y\u001ah\u0010Z\u001a\u00020\u00012\u0006\u0010Q\u001a\u00020R2\u0006\u0010\u0002\u001a\u00020\u00032\u0006\u0010P\u001a\u00020[2\u0006\u0010\\\u001a\u00020[2\u0006\u0010]\u001a\u00020\u00102\f\u0010^\u001a\b\u0012\u0004\u0012\u00020\u00130_2!\u0010`\u001a\u001d\u0012\u0013\u0012\u00110[¢\u0006\f\ba\u0012\b\bb\u0012\u0004\b\b(P\u0012\u0004\u0012\u00020\u00010HH\u0002¢\u0006\u0004\bc\u0010d\u001a_\u0010e\u001a\u00020\u00012\u0006\u0010\u0004\u001a\u00020\u00052\u0006\u0010P\u001a\u00020[2\u0012\u0010f\u001a\u000e\u0012\u0004\u0012\u00020[\u0012\u0004\u0012\u00020\u00010H2\u0006\u0010\u0002\u001a\u00020\u00032\u0006\u0010Q\u001a\u00020R2\b\b\u0002\u0010g\u001a\u00020h2\b\b\u0002\u0010i\u001a\u00020j2\u0006\u0010\u0006\u001a\u00020\u0007H\u0003¢\u0006\u0004\bk\u0010l\u001a4\u0010m\u001a\u00020\u00012\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0001\u0010n\u001a\u00020\u001d2\u0011\u0010G\u001a\r\u0012\u0004\u0012\u00020\u00010F¢\u0006\u0002\bJH\u0003¢\u0006\u0002\u0010o\u001a'\u0010p\u001a\u00020q2\u0006\u0010Q\u001a\u00020R2\u0006\u0010\u0012\u001a\u00020\u00132\u0006\u0010r\u001a\u00020\u0010H\u0001¢\u0006\u0004\bs\u0010t\u001a(\u0010u\u001a\u00020\u001d2\u0006\u0010v\u001a\u00020\u001d2\u0006\u0010w\u001a\u00020\u001d2\u0006\u0010x\u001a\u00020\u00102\u0006\u0010y\u001a\u00020\u0010H\u0002\u001a\u0018\u0010z\u001a\u00020\u001d2\u0006\u0010\u001e\u001a\u00020\u001d2\u0006\u0010\u001c\u001a\u00020\u001dH\u0002\u001a\u0016\u0010\u009d\u0001\u001a\u00020\u0005*\u00020\u00052\u0007\u0010\u009d\u0001\u001a\u00020\u0013H\u0003\"\u0015\u0010\u0015\u001a\u00020\u0013*\u00020\u00038F¢\u0006\u0006\u001a\u0004\b\u0015\u0010\u0016\"\u0018\u0010\u0018\u001a\u00020\u0010*\u00020\u00038@X\u0080\u0004¢\u0006\u0006\u001a\u0004\b\u0019\u0010\u001a\"\u0018\u0010+\u001a\u00020,*\u00020%8@X\u0080\u0004¢\u0006\u0006\u001a\u0004\b-\u0010.\"\u001a\u0010{\u001a\u00020\t8AX\u0080\u0004¢\u0006\f\u0012\u0004\b|\u0010}\u001a\u0004\b~\u0010\u007f\"\u000f\u0010\u0080\u0001\u001a\u00020\u001dX\u0082T¢\u0006\u0002\n\u0000\"\u000f\u0010\u0081\u0001\u001a\u00020\u001dX\u0082T¢\u0006\u0002\n\u0000\"\u0010\u0010\u0082\u0001\u001a\u00030\u0083\u0001X\u0082T¢\u0006\u0002\n\u0000\"\u000f\u0010\u0084\u0001\u001a\u00020\u001dX\u0082T¢\u0006\u0002\n\u0000\"\u000f\u0010\u0085\u0001\u001a\u00020\u001dX\u0082T¢\u0006\u0002\n\u0000\"\u000f\u0010\u0086\u0001\u001a\u00020\u001dX\u0082T¢\u0006\u0002\n\u0000\"\u000f\u0010\u0087\u0001\u001a\u00020\u001dX\u0082\u0004¢\u0006\u0002\n\u0000\"\u000f\u0010\u0088\u0001\u001a\u00020\u001dX\u0082\u0004¢\u0006\u0002\n\u0000\"\u0013\u0010\u0089\u0001\u001a\u00030\u008a\u0001X\u0082\u0004¢\u0006\u0005\n\u0003\u0010\u008b\u0001\"\u0013\u0010\u008c\u0001\u001a\u00030\u008a\u0001X\u0082\u0004¢\u0006\u0005\n\u0003\u0010\u008b\u0001\"\u0013\u0010\u008d\u0001\u001a\u00030\u008a\u0001X\u0082\u0004¢\u0006\u0005\n\u0003\u0010\u008b\u0001\"\u0013\u0010\u008e\u0001\u001a\u00030\u008a\u0001X\u0082\u0004¢\u0006\u0005\n\u0003\u0010\u008b\u0001\"\u0013\u0010\u008f\u0001\u001a\u00030\u008a\u0001X\u0082\u0004¢\u0006\u0005\n\u0003\u0010\u008b\u0001\"\u0013\u0010\u0090\u0001\u001a\u00030\u008a\u0001X\u0082\u0004¢\u0006\u0005\n\u0003\u0010\u008b\u0001\"\u0013\u0010\u0091\u0001\u001a\u00030\u008a\u0001X\u0082\u0004¢\u0006\u0005\n\u0003\u0010\u008b\u0001\"\u0010\u0010\u0092\u0001\u001a\u00030\u0093\u0001X\u0082\u0004¢\u0006\u0002\n\u0000\"\u0010\u0010\u0094\u0001\u001a\u00030\u0093\u0001X\u0082\u0004¢\u0006\u0002\n\u0000\"\u0010\u0010\u0095\u0001\u001a\u00030\u0093\u0001X\u0082\u0004¢\u0006\u0002\n\u0000\"\u0013\u0010\u0096\u0001\u001a\u00030\u008a\u0001X\u0082\u0004¢\u0006\u0005\n\u0003\u0010\u008b\u0001\"\u0013\u0010\u0097\u0001\u001a\u00030\u008a\u0001X\u0082\u0004¢\u0006\u0005\n\u0003\u0010\u008b\u0001\"\u0013\u0010\u0098\u0001\u001a\u00030\u008a\u0001X\u0082\u0004¢\u0006\u0005\n\u0003\u0010\u008b\u0001\"\u0013\u0010\u0099\u0001\u001a\u00030\u008a\u0001X\u0082\u0004¢\u0006\u0005\n\u0003\u0010\u008b\u0001\"\u001b\u0010\u009a\u0001\u001a\u00030\u008a\u0001X\u0080\u0004¢\u0006\r\n\u0003\u0010\u008b\u0001\u001a\u0006\b\u009b\u0001\u0010\u009c\u0001¨\u0006\u009e\u0001²\u0006\u000b\u0010\u009f\u0001\u001a\u00020\u0013X\u008a\u0084\u0002²\u0006\u000b\u0010 \u0001\u001a\u00020[X\u008a\u008e\u0002²\u0006\u000b\u0010¡\u0001\u001a\u00020[X\u008a\u008e\u0002²\u0006\u000b\u0010 \u001a\u00030¢\u0001X\u008a\u008e\u0002²\u0006\u000b\u0010£\u0001\u001a\u00020!X\u008a\u008e\u0002²\u0006\f\u0010¤\u0001\u001a\u00030¥\u0001X\u008a\u008e\u0002²\u0006\u000b\u0010¦\u0001\u001a\u00020\u0013X\u008a\u0084\u0002"}, d2 = {"TimePicker", "", RemoteConfigConstants.ResponseFieldKey.STATE, "Landroidx/compose/material3/TimePickerState;", "modifier", "Landroidx/compose/ui/Modifier;", "colors", "Landroidx/compose/material3/TimePickerColors;", "layoutType", "Landroidx/compose/material3/TimePickerLayoutType;", "TimePicker-mT9BvqQ", "(Landroidx/compose/material3/TimePickerState;Landroidx/compose/ui/Modifier;Landroidx/compose/material3/TimePickerColors;ILandroidx/compose/runtime/Composer;II)V", "TimeInput", "(Landroidx/compose/material3/TimePickerState;Landroidx/compose/ui/Modifier;Landroidx/compose/material3/TimePickerColors;Landroidx/compose/runtime/Composer;II)V", "rememberTimePickerState", "initialHour", "", "initialMinute", "is24Hour", "", "(IIZLandroidx/compose/runtime/Composer;II)Landroidx/compose/material3/TimePickerState;", "isPm", "(Landroidx/compose/material3/TimePickerState;)Z", "TimePickerState", "hourForDisplay", "getHourForDisplay", "(Landroidx/compose/material3/TimePickerState;)I", "moveSelector", "x", "", "y", "maxDist", TtmlNode.CENTER, "Landroidx/compose/ui/unit/IntOffset;", "moveSelector-d3b8Pxo", "(Landroidx/compose/material3/TimePickerState;FFFJ)V", "onTap", "Landroidx/compose/material3/AnalogTimePickerState;", "autoSwitchToMinute", "animationSpec", "Landroidx/compose/animation/core/AnimationSpec;", "onTap-uYHVD98", "(Landroidx/compose/material3/AnalogTimePickerState;FFFZJLandroidx/compose/animation/core/AnimationSpec;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "selectorPos", "Landroidx/compose/ui/unit/DpOffset;", "getSelectorPos", "(Landroidx/compose/material3/AnalogTimePickerState;)J", "VerticalTimePicker", "(Landroidx/compose/material3/AnalogTimePickerState;Landroidx/compose/ui/Modifier;Landroidx/compose/material3/TimePickerColors;ZLandroidx/compose/runtime/Composer;II)V", "HorizontalTimePicker", "TimeInputImpl", "(Landroidx/compose/ui/Modifier;Landroidx/compose/material3/TimePickerColors;Landroidx/compose/material3/TimePickerState;Landroidx/compose/runtime/Composer;I)V", "HorizontalClockDisplay", "(Landroidx/compose/material3/TimePickerState;Landroidx/compose/material3/TimePickerColors;Landroidx/compose/runtime/Composer;I)V", "VerticalClockDisplay", "ClockDisplayNumbers", "HorizontalPeriodToggle", "(Landroidx/compose/ui/Modifier;Landroidx/compose/material3/TimePickerState;Landroidx/compose/material3/TimePickerColors;Landroidx/compose/runtime/Composer;I)V", "VerticalPeriodToggle", "PeriodToggleImpl", "measurePolicy", "Landroidx/compose/ui/layout/MeasurePolicy;", "startShape", "Landroidx/compose/ui/graphics/Shape;", "endShape", "(Landroidx/compose/ui/Modifier;Landroidx/compose/material3/TimePickerState;Landroidx/compose/material3/TimePickerColors;Landroidx/compose/ui/layout/MeasurePolicy;Landroidx/compose/ui/graphics/Shape;Landroidx/compose/ui/graphics/Shape;Landroidx/compose/runtime/Composer;I)V", "ToggleItem", "checked", "shape", "onClick", "Lkotlin/Function0;", FirebaseAnalytics.Param.CONTENT, "Lkotlin/Function1;", "Landroidx/compose/foundation/layout/RowScope;", "Landroidx/compose/runtime/Composable;", "Lkotlin/ExtensionFunctionType;", "(ZLandroidx/compose/ui/graphics/Shape;Lkotlin/jvm/functions/Function0;Landroidx/compose/material3/TimePickerColors;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;I)V", "DisplaySeparator", "(Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;I)V", "TimeSelector", "value", "selection", "Landroidx/compose/material3/TimePickerSelectionMode;", "TimeSelector-SAnMeKU", "(Landroidx/compose/ui/Modifier;ILandroidx/compose/material3/TimePickerState;ILandroidx/compose/material3/TimePickerColors;Landroidx/compose/runtime/Composer;I)V", "ClockFace", "(Landroidx/compose/ui/Modifier;Landroidx/compose/material3/AnalogTimePickerState;Landroidx/compose/material3/TimePickerColors;ZLandroidx/compose/runtime/Composer;I)V", "drawSelector", "ClockText", "(Landroidx/compose/ui/Modifier;Landroidx/compose/material3/AnalogTimePickerState;IZLandroidx/compose/runtime/Composer;I)V", "timeInputOnChange", "Landroidx/compose/ui/text/input/TextFieldValue;", "prevValue", "max", "userOverride", "Landroidx/compose/ui/node/Ref;", "onNewValue", "Lkotlin/ParameterName;", "name", "timeInputOnChange-_K77t-0", "(ILandroidx/compose/material3/TimePickerState;Landroidx/compose/ui/text/input/TextFieldValue;Landroidx/compose/ui/text/input/TextFieldValue;ILandroidx/compose/ui/node/Ref;Lkotlin/jvm/functions/Function1;)V", "TimePickerTextField", "onValueChange", "keyboardOptions", "Landroidx/compose/foundation/text/KeyboardOptions;", "keyboardActions", "Landroidx/compose/foundation/text/KeyboardActions;", "TimePickerTextField-1vLObsk", "(Landroidx/compose/ui/Modifier;Landroidx/compose/ui/text/input/TextFieldValue;Lkotlin/jvm/functions/Function1;Landroidx/compose/material3/TimePickerState;ILandroidx/compose/foundation/text/KeyboardOptions;Landroidx/compose/foundation/text/KeyboardActions;Landroidx/compose/material3/TimePickerColors;Landroidx/compose/runtime/Composer;II)V", "CircularLayout", "radiusToSizeRatio", "(Landroidx/compose/ui/Modifier;FLkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V", "numberContentDescription", "", "number", "numberContentDescription-dSwYdS4", "(IZILandroidx/compose/runtime/Composer;I)Ljava/lang/String;", "dist", "x1", "y1", "x2", "y2", "atan", "defaultTimePickerLayoutType", "getDefaultTimePickerLayoutType$annotations", "()V", "getDefaultTimePickerLayoutType", "(Landroidx/compose/runtime/Composer;I)I", "FullCircle", "HalfCircle", "QuarterCircle", "", "RadiansPerMinute", "RadiansPerHour", "SeparatorZIndex", "OuterCircleToSizeRatio", "InnerCircleToSizeRatio", "ClockDisplayBottomMargin", "Landroidx/compose/ui/unit/Dp;", "F", "ClockFaceBottomMargin", "DisplaySeparatorWidth", "SupportLabelTop", "TimeInputBottomPadding", "MaxDistance", "MinimumInteractiveSize", "Minutes", "Landroidx/collection/IntList;", "Hours", "ExtraHours", "PeriodToggleMargin", "TimePickerMaxHeight", "TimePickerMidHeight", "ClockDialMidContainerSize", "ClockDialMinContainerSize", "getClockDialMinContainerSize", "()F", "visible", "material3", "a11yServicesEnabled", "hourValue", "minuteValue", "Landroidx/compose/ui/geometry/Offset;", "parentCenter", "boundsInParent", "Landroidx/compose/ui/geometry/Rect;", "selected"}, k = 2, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class TimePickerKt {
     private static final float ClockDialMidContainerSize;
     private static final float ClockDialMinContainerSize;
@@ -152,427 +132,121 @@ public final class TimePickerKt {
     private static final float MinimumInteractiveSize = Dp.m8160constructorimpl(48.0f);
     private static final IntList Minutes = IntListKt.intListOf(0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55);
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit CircularLayout$lambda$96(Modifier modifier, float f, Function2 function2, int i, int i2, Composer composer, int i3) {
+    static final Unit CircularLayout$lambda$96(Modifier modifier, float f, Function2 function2, int i, int i2, Composer composer, int i3) {
         CircularLayout(modifier, f, function2, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), i2);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit ClockDisplayNumbers$lambda$35(TimePickerState timePickerState, TimePickerColors timePickerColors, int i, Composer composer, int i2) {
+    static final Unit ClockDisplayNumbers$lambda$35(TimePickerState timePickerState, TimePickerColors timePickerColors, int i, Composer composer, int i2) {
         ClockDisplayNumbers(timePickerState, timePickerColors, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit ClockFace$lambda$60(Modifier modifier, AnalogTimePickerState analogTimePickerState, TimePickerColors timePickerColors, boolean z, int i, Composer composer, int i2) {
+    static final Unit ClockFace$lambda$60(Modifier modifier, AnalogTimePickerState analogTimePickerState, TimePickerColors timePickerColors, boolean z, int i, Composer composer, int i2) {
         ClockFace(modifier, analogTimePickerState, timePickerColors, z, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit ClockText$lambda$84(Modifier modifier, AnalogTimePickerState analogTimePickerState, int i, boolean z, int i2, Composer composer, int i3) {
+    static final Unit ClockText$lambda$84(Modifier modifier, AnalogTimePickerState analogTimePickerState, int i, boolean z, int i2, Composer composer, int i3) {
         ClockText(modifier, analogTimePickerState, i, z, composer, RecomposeScopeImplKt.updateChangedFlags(i2 | 1));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit DisplaySeparator$lambda$54(Modifier modifier, int i, Composer composer, int i2) {
+    static final Unit DisplaySeparator$lambda$54(Modifier modifier, int i, Composer composer, int i2) {
         DisplaySeparator(modifier, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit HorizontalClockDisplay$lambda$31(TimePickerState timePickerState, TimePickerColors timePickerColors, int i, Composer composer, int i2) {
+    static final Unit HorizontalClockDisplay$lambda$31(TimePickerState timePickerState, TimePickerColors timePickerColors, int i, Composer composer, int i2) {
         HorizontalClockDisplay(timePickerState, timePickerColors, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit HorizontalPeriodToggle$lambda$37(Modifier modifier, TimePickerState timePickerState, TimePickerColors timePickerColors, int i, Composer composer, int i2) {
+    static final Unit HorizontalPeriodToggle$lambda$37(Modifier modifier, TimePickerState timePickerState, TimePickerColors timePickerColors, int i, Composer composer, int i2) {
         HorizontalPeriodToggle(modifier, timePickerState, timePickerColors, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit HorizontalTimePicker$lambda$15(AnalogTimePickerState analogTimePickerState, Modifier modifier, TimePickerColors timePickerColors, boolean z, int i, int i2, Composer composer, int i3) {
+    static final Unit HorizontalTimePicker$lambda$15(AnalogTimePickerState analogTimePickerState, Modifier modifier, TimePickerColors timePickerColors, boolean z, int i, int i2, Composer composer, int i3) {
         HorizontalTimePicker(analogTimePickerState, modifier, timePickerColors, z, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), i2);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit PeriodToggleImpl$lambda$47(Modifier modifier, TimePickerState timePickerState, TimePickerColors timePickerColors, MeasurePolicy measurePolicy, Shape shape, Shape shape2, int i, Composer composer, int i2) {
+    static final Unit PeriodToggleImpl$lambda$47(Modifier modifier, TimePickerState timePickerState, TimePickerColors timePickerColors, MeasurePolicy measurePolicy, Shape shape, Shape shape2, int i, Composer composer, int i2) {
         PeriodToggleImpl(modifier, timePickerState, timePickerColors, measurePolicy, shape, shape2, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit TimeInput$lambda$5(TimePickerState timePickerState, Modifier modifier, TimePickerColors timePickerColors, int i, int i2, Composer composer, int i3) {
+    static final Unit TimeInput$lambda$5(TimePickerState timePickerState, Modifier modifier, TimePickerColors timePickerColors, int i, int i2, Composer composer, int i3) {
         TimeInput(timePickerState, modifier, timePickerColors, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), i2);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit TimeInputImpl$lambda$28(Modifier modifier, TimePickerColors timePickerColors, TimePickerState timePickerState, int i, Composer composer, int i2) {
+    static final Unit TimeInputImpl$lambda$28(Modifier modifier, TimePickerColors timePickerColors, TimePickerState timePickerState, int i, Composer composer, int i2) {
         TimeInputImpl(modifier, timePickerColors, timePickerState, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit TimePickerTextField_1vLObsk$lambda$94(Modifier modifier, TextFieldValue textFieldValue, Function1 function1, TimePickerState timePickerState, int i, KeyboardOptions keyboardOptions, KeyboardActions keyboardActions, TimePickerColors timePickerColors, int i2, int i3, Composer composer, int i4) {
+    static final Unit TimePickerTextField_1vLObsk$lambda$94(Modifier modifier, TextFieldValue textFieldValue, Function1 function1, TimePickerState timePickerState, int i, KeyboardOptions keyboardOptions, KeyboardActions keyboardActions, TimePickerColors timePickerColors, int i2, int i3, Composer composer, int i4) {
         m3198TimePickerTextField1vLObsk(modifier, textFieldValue, function1, timePickerState, i, keyboardOptions, keyboardActions, timePickerColors, composer, RecomposeScopeImplKt.updateChangedFlags(i2 | 1), i3);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit TimePicker_mT9BvqQ$lambda$4(TimePickerState timePickerState, Modifier modifier, TimePickerColors timePickerColors, int i, int i2, int i3, Composer composer, int i4) {
+    static final Unit TimePicker_mT9BvqQ$lambda$4(TimePickerState timePickerState, Modifier modifier, TimePickerColors timePickerColors, int i, int i2, int i3, Composer composer, int i4) {
         m3197TimePickermT9BvqQ(timePickerState, modifier, timePickerColors, i, composer, RecomposeScopeImplKt.updateChangedFlags(i2 | 1), i3);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit TimeSelector_SAnMeKU$lambda$59(Modifier modifier, int i, TimePickerState timePickerState, int i2, TimePickerColors timePickerColors, int i3, Composer composer, int i4) {
+    static final Unit TimeSelector_SAnMeKU$lambda$59(Modifier modifier, int i, TimePickerState timePickerState, int i2, TimePickerColors timePickerColors, int i3, Composer composer, int i4) {
         m3199TimeSelectorSAnMeKU(modifier, i, timePickerState, i2, timePickerColors, composer, RecomposeScopeImplKt.updateChangedFlags(i3 | 1));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit ToggleItem$lambda$50(boolean z, Shape shape, Function0 function0, TimePickerColors timePickerColors, Function3 function3, int i, Composer composer, int i2) {
+    static final Unit ToggleItem$lambda$50(boolean z, Shape shape, Function0 function0, TimePickerColors timePickerColors, Function3 function3, int i, Composer composer, int i2) {
         ToggleItem(z, shape, function0, timePickerColors, function3, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit VerticalClockDisplay$lambda$34(TimePickerState timePickerState, TimePickerColors timePickerColors, int i, Composer composer, int i2) {
+    static final Unit VerticalClockDisplay$lambda$34(TimePickerState timePickerState, TimePickerColors timePickerColors, int i, Composer composer, int i2) {
         VerticalClockDisplay(timePickerState, timePickerColors, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit VerticalPeriodToggle$lambda$39(Modifier modifier, TimePickerState timePickerState, TimePickerColors timePickerColors, int i, Composer composer, int i2) {
+    static final Unit VerticalPeriodToggle$lambda$39(Modifier modifier, TimePickerState timePickerState, TimePickerColors timePickerColors, int i, Composer composer, int i2) {
         VerticalPeriodToggle(modifier, timePickerState, timePickerColors, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit VerticalTimePicker$lambda$11(AnalogTimePickerState analogTimePickerState, Modifier modifier, TimePickerColors timePickerColors, boolean z, int i, int i2, Composer composer, int i3) {
+    static final Unit VerticalTimePicker$lambda$11(AnalogTimePickerState analogTimePickerState, Modifier modifier, TimePickerColors timePickerColors, boolean z, int i, int i2, Composer composer, int i3) {
         VerticalTimePicker(analogTimePickerState, modifier, timePickerColors, z, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), i2);
         return Unit.INSTANCE;
     }
 
-    public static /* synthetic */ void getDefaultTimePickerLayoutType$annotations() {
+    public static void getDefaultTimePickerLayoutType$annotations() {
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:115:0x01b5  */
-    /* JADX WARN: Removed duplicated region for block: B:116:0x01d6  */
-    /* JADX WARN: Removed duplicated region for block: B:119:0x01fc  */
-    /* JADX WARN: Removed duplicated region for block: B:121:0x0203  */
-    /* JADX WARN: Removed duplicated region for block: B:124:0x0210  */
-    /* JADX WARN: Removed duplicated region for block: B:126:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:29:0x0053  */
-    /* JADX WARN: Removed duplicated region for block: B:37:0x0068  */
-    /* JADX WARN: Removed duplicated region for block: B:40:0x006e  */
-    /* JADX WARN: Removed duplicated region for block: B:48:0x0083  */
-    /* JADX WARN: Removed duplicated region for block: B:51:0x008b  */
-    /* JADX WARN: Removed duplicated region for block: B:52:0x008d  */
-    /* JADX WARN: Removed duplicated region for block: B:55:0x0096  */
-    /* JADX WARN: Removed duplicated region for block: B:81:0x00ef  */
-    /* JADX WARN: Removed duplicated region for block: B:84:0x0113  */
-    /* renamed from: TimePicker-mT9BvqQ  reason: not valid java name */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final void m3197TimePickermT9BvqQ(final TimePickerState timePickerState, Modifier modifier, TimePickerColors timePickerColors, int i, Composer composer, final int i2, final int i3) {
-        int i4;
-        Object obj;
-        Object obj2;
-        int i5;
-        Composer composer2;
-        final Modifier modifier2;
-        final TimePickerColors timePickerColors2;
-        final int i6;
-        ScopeUpdateScope endRestartGroup;
-        Modifier.Companion companion;
-        TimePickerColors timePickerColors3;
-        int i7;
-        TimePickerColors timePickerColors4;
-        int m3182layoutTypesDNSZnc;
-        Object rememberedValue;
-        boolean z;
-        Object rememberedValue2;
-        AnalogTimePickerState analogTimePickerState;
-        boolean changedInstance;
-        TimePickerKt$TimePicker$1$1 rememberedValue3;
-        TimePickerColors timePickerColors5;
-        Modifier modifier3;
-        int i8;
-        int i9;
-        Composer startRestartGroup = composer.startRestartGroup(-619286452);
-        ComposerKt.sourceInformation(startRestartGroup, "C(TimePicker)N(state,modifier,colors,layoutType:c#material3.TimePickerLayoutType)225@11775L35,226@11834L27,228@11885L62,230@11994L181,230@11953L222:TimePicker.kt#uh7d8r");
-        if ((i3 & 1) != 0) {
-            i4 = i2 | 6;
-        } else if ((i2 & 6) == 0) {
-            i4 = ((i2 & 8) == 0 ? startRestartGroup.changed(timePickerState) : startRestartGroup.changedInstance(timePickerState) ? 4 : 2) | i2;
-        } else {
-            i4 = i2;
-        }
-        int i10 = i3 & 2;
-        if (i10 != 0) {
-            i4 |= 48;
-        } else if ((i2 & 48) == 0) {
-            obj = modifier;
-            i4 |= startRestartGroup.changed(obj) ? 32 : 16;
-            if ((i2 & RendererCapabilities.DECODER_SUPPORT_MASK) != 0) {
-                if ((i3 & 4) == 0) {
-                    obj2 = timePickerColors;
-                    if (startRestartGroup.changed(obj2)) {
-                        i9 = 256;
-                        i4 |= i9;
-                    }
-                } else {
-                    obj2 = timePickerColors;
-                }
-                i9 = 128;
-                i4 |= i9;
-            } else {
-                obj2 = timePickerColors;
-            }
-            if ((i2 & 3072) != 0) {
-                if ((i3 & 8) == 0) {
-                    i5 = i;
-                    if (startRestartGroup.changed(i5)) {
-                        i8 = 2048;
-                        i4 |= i8;
-                    }
-                } else {
-                    i5 = i;
-                }
-                i8 = 1024;
-                i4 |= i8;
-            } else {
-                i5 = i;
-            }
-            if (!startRestartGroup.shouldExecute((i4 & 1171) == 1170, i4 & 1)) {
-                startRestartGroup.startDefaults();
-                ComposerKt.sourceInformation(startRestartGroup, "222@11658L8,223@11726L12");
-                if ((i2 & 1) != 0 && !startRestartGroup.getDefaultsInvalid()) {
-                    startRestartGroup.skipToGroupEnd();
-                    if ((i3 & 4) != 0) {
-                        i4 &= -897;
-                    }
-                    if ((i3 & 8) != 0) {
-                        i4 &= -7169;
-                    }
-                    i7 = i4;
-                    companion = obj;
-                    timePickerColors4 = obj2;
-                } else {
-                    companion = i10 != 0 ? Modifier.Companion : obj;
-                    if ((i3 & 4) != 0) {
-                        timePickerColors3 = TimePickerDefaults.INSTANCE.colors(startRestartGroup, 6);
-                        i4 &= -897;
-                    } else {
-                        timePickerColors3 = obj2;
-                    }
-                    if ((i3 & 8) != 0) {
-                        i7 = i4 & (-7169);
-                        timePickerColors4 = timePickerColors3;
-                        m3182layoutTypesDNSZnc = TimePickerDefaults.INSTANCE.m3182layoutTypesDNSZnc(startRestartGroup, 6);
-                        startRestartGroup.endDefaults();
-                        if (ComposerKt.isTraceInProgress()) {
-                            ComposerKt.traceEventStart(-619286452, i7, -1, "androidx.compose.material3.TimePicker (TimePicker.kt:224)");
-                        }
-                        State<Boolean> rememberAccessibilityServiceState = AccessibilityServiceStateProvider_androidKt.rememberAccessibilityServiceState(false, false, false, startRestartGroup, 0, 7);
-                        ComposerKt.sourceInformationMarkerStart(startRestartGroup, 1866184775, "CC(remember):TimePicker.kt#9igjgp");
-                        rememberedValue = startRestartGroup.rememberedValue();
-                        if (rememberedValue == Composer.Companion.getEmpty()) {
-                            rememberedValue = new Ref();
-                            startRestartGroup.updateRememberedValue(rememberedValue);
-                        }
-                        Ref ref = (Ref) rememberedValue;
-                        ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-                        ComposerKt.sourceInformationMarkerStart(startRestartGroup, 1866186442, "CC(remember):TimePicker.kt#9igjgp");
-                        int i11 = i7 & 14;
-                        z = i11 != 4 || ((i7 & 8) != 0 && startRestartGroup.changed(timePickerState));
-                        rememberedValue2 = startRestartGroup.rememberedValue();
-                        if (!z || rememberedValue2 == Composer.Companion.getEmpty()) {
-                            rememberedValue2 = new AnalogTimePickerState(timePickerState, ref);
-                            startRestartGroup.updateRememberedValue(rememberedValue2);
-                        }
-                        analogTimePickerState = (AnalogTimePickerState) rememberedValue2;
-                        ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-                        Integer valueOf = Integer.valueOf(timePickerState.getHour());
-                        Integer valueOf2 = Integer.valueOf(timePickerState.getMinute());
-                        ComposerKt.sourceInformationMarkerStart(startRestartGroup, 1866190049, "CC(remember):TimePicker.kt#9igjgp");
-                        changedInstance = (i11 != 4 || ((i7 & 8) != 0 && startRestartGroup.changedInstance(timePickerState))) | startRestartGroup.changedInstance(ref) | startRestartGroup.changedInstance(analogTimePickerState);
-                        rememberedValue3 = startRestartGroup.rememberedValue();
-                        if (!changedInstance || rememberedValue3 == Composer.Companion.getEmpty()) {
-                            rememberedValue3 = new TimePickerKt$TimePicker$1$1(ref, analogTimePickerState, timePickerState, null);
-                            startRestartGroup.updateRememberedValue(rememberedValue3);
-                        }
-                        ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-                        EffectsKt.LaunchedEffect(valueOf, valueOf2, (Function2) rememberedValue3, startRestartGroup, 0);
-                        if (!TimePickerLayoutType.m3214equalsimpl0(m3182layoutTypesDNSZnc, TimePickerLayoutType.Companion.m3219getVerticalQJTpgSE())) {
-                            startRestartGroup.startReplaceGroup(2017551219);
-                            ComposerKt.sourceInformation(startRestartGroup, "239@12240L179");
-                            timePickerColors5 = timePickerColors4;
-                            modifier3 = companion;
-                            VerticalTimePicker(analogTimePickerState, modifier3, timePickerColors5, !TimePicker_mT9BvqQ$lambda$0(rememberAccessibilityServiceState), startRestartGroup, i7 & 1008, 0);
-                            composer2 = startRestartGroup;
-                            composer2.endReplaceGroup();
-                        } else {
-                            timePickerColors5 = timePickerColors4;
-                            modifier3 = companion;
-                            startRestartGroup.startReplaceGroup(2017750673);
-                            ComposerKt.sourceInformation(startRestartGroup, "246@12441L181");
-                            HorizontalTimePicker(analogTimePickerState, modifier3, timePickerColors5, !TimePicker_mT9BvqQ$lambda$0(rememberAccessibilityServiceState), startRestartGroup, i7 & 1008, 0);
-                            composer2 = startRestartGroup;
-                            composer2.endReplaceGroup();
-                        }
-                        if (ComposerKt.isTraceInProgress()) {
-                            ComposerKt.traceEventEnd();
-                        }
-                        modifier2 = modifier3;
-                        timePickerColors2 = timePickerColors5;
-                        i6 = m3182layoutTypesDNSZnc;
-                    } else {
-                        i7 = i4;
-                        timePickerColors4 = timePickerColors3;
-                    }
-                }
-                m3182layoutTypesDNSZnc = i5;
-                startRestartGroup.endDefaults();
-                if (ComposerKt.isTraceInProgress()) {
-                }
-                State<Boolean> rememberAccessibilityServiceState2 = AccessibilityServiceStateProvider_androidKt.rememberAccessibilityServiceState(false, false, false, startRestartGroup, 0, 7);
-                ComposerKt.sourceInformationMarkerStart(startRestartGroup, 1866184775, "CC(remember):TimePicker.kt#9igjgp");
-                rememberedValue = startRestartGroup.rememberedValue();
-                if (rememberedValue == Composer.Companion.getEmpty()) {
-                }
-                Ref ref2 = (Ref) rememberedValue;
-                ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-                ComposerKt.sourceInformationMarkerStart(startRestartGroup, 1866186442, "CC(remember):TimePicker.kt#9igjgp");
-                int i112 = i7 & 14;
-                if (i112 != 4) {
-                }
-                rememberedValue2 = startRestartGroup.rememberedValue();
-                if (!z) {
-                }
-                rememberedValue2 = new AnalogTimePickerState(timePickerState, ref2);
-                startRestartGroup.updateRememberedValue(rememberedValue2);
-                analogTimePickerState = (AnalogTimePickerState) rememberedValue2;
-                ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-                Integer valueOf3 = Integer.valueOf(timePickerState.getHour());
-                Integer valueOf22 = Integer.valueOf(timePickerState.getMinute());
-                ComposerKt.sourceInformationMarkerStart(startRestartGroup, 1866190049, "CC(remember):TimePicker.kt#9igjgp");
-                changedInstance = (i112 != 4 || ((i7 & 8) != 0 && startRestartGroup.changedInstance(timePickerState))) | startRestartGroup.changedInstance(ref2) | startRestartGroup.changedInstance(analogTimePickerState);
-                rememberedValue3 = startRestartGroup.rememberedValue();
-                if (!changedInstance) {
-                }
-                rememberedValue3 = new TimePickerKt$TimePicker$1$1(ref2, analogTimePickerState, timePickerState, null);
-                startRestartGroup.updateRememberedValue(rememberedValue3);
-                ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-                EffectsKt.LaunchedEffect(valueOf3, valueOf22, (Function2) rememberedValue3, startRestartGroup, 0);
-                if (!TimePickerLayoutType.m3214equalsimpl0(m3182layoutTypesDNSZnc, TimePickerLayoutType.Companion.m3219getVerticalQJTpgSE())) {
-                }
-                if (ComposerKt.isTraceInProgress()) {
-                }
-                modifier2 = modifier3;
-                timePickerColors2 = timePickerColors5;
-                i6 = m3182layoutTypesDNSZnc;
-            } else {
-                composer2 = startRestartGroup;
-                composer2.skipToGroupEnd();
-                modifier2 = obj;
-                timePickerColors2 = obj2;
-                i6 = i5;
-            }
-            endRestartGroup = composer2.endRestartGroup();
-            if (endRestartGroup == null) {
-                endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.material3.TimePickerKt$$ExternalSyntheticLambda8
-                    @Override // kotlin.jvm.functions.Function2
-                    public final Object invoke(Object obj3, Object obj4) {
-                        return TimePickerKt.TimePicker_mT9BvqQ$lambda$4(TimePickerState.this, modifier2, timePickerColors2, i6, i2, i3, (Composer) obj3, ((Integer) obj4).intValue());
-                    }
-                });
-                return;
-            }
-            return;
-        }
-        obj = modifier;
-        if ((i2 & RendererCapabilities.DECODER_SUPPORT_MASK) != 0) {
-        }
-        if ((i2 & 3072) != 0) {
-        }
-        if (!startRestartGroup.shouldExecute((i4 & 1171) == 1170, i4 & 1)) {
-        }
-        endRestartGroup = composer2.endRestartGroup();
-        if (endRestartGroup == null) {
-        }
+    public static final void m3197TimePickermT9BvqQ(final androidx.compose.material3.TimePickerState r17, androidx.compose.ui.Modifier r18, androidx.compose.material3.TimePickerColors r19, int r20, androidx.compose.runtime.Composer r21, final int r22, final int r23) {
+        /*
+            Method dump skipped, instructions count: 539
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.material3.TimePickerKt.m3197TimePickermT9BvqQ(androidx.compose.material3.TimePickerState, androidx.compose.ui.Modifier, androidx.compose.material3.TimePickerColors, int, androidx.compose.runtime.Composer, int, int):void");
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:47:0x0081, code lost:
-        if ((r12 & 4) != 0) goto L39;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final void TimeInput(final TimePickerState timePickerState, Modifier modifier, TimePickerColors timePickerColors, Composer composer, final int i, final int i2) {
-        int i3;
-        Composer startRestartGroup = composer.startRestartGroup(-760850373);
-        ComposerKt.sourceInformation(startRestartGroup, "C(TimeInput)N(state,modifier,colors)275@13528L38:TimePicker.kt#uh7d8r");
-        if ((i2 & 1) != 0) {
-            i3 = i | 6;
-        } else if ((i & 6) == 0) {
-            i3 = ((i & 8) == 0 ? startRestartGroup.changed(timePickerState) : startRestartGroup.changedInstance(timePickerState) ? 4 : 2) | i;
-        } else {
-            i3 = i;
-        }
-        int i4 = i2 & 2;
-        if (i4 != 0) {
-            i3 |= 48;
-        } else if ((i & 48) == 0) {
-            i3 |= startRestartGroup.changed(modifier) ? 32 : 16;
-        }
-        if ((i & RendererCapabilities.DECODER_SUPPORT_MASK) == 0) {
-            i3 |= ((i2 & 4) == 0 && startRestartGroup.changed(timePickerColors)) ? 256 : 128;
-        }
-        if (startRestartGroup.shouldExecute((i3 & 147) != 146, i3 & 1)) {
-            startRestartGroup.startDefaults();
-            ComposerKt.sourceInformation(startRestartGroup, "273@13510L8");
-            if ((i & 1) == 0 || startRestartGroup.getDefaultsInvalid()) {
-                if (i4 != 0) {
-                    modifier = Modifier.Companion;
-                }
-                if ((i2 & 4) != 0) {
-                    timePickerColors = TimePickerDefaults.INSTANCE.colors(startRestartGroup, 6);
-                    i3 &= -897;
-                }
-                startRestartGroup.endDefaults();
-                if (ComposerKt.isTraceInProgress()) {
-                    ComposerKt.traceEventStart(-760850373, i3, -1, "androidx.compose.material3.TimeInput (TimePicker.kt:274)");
-                }
-                TimeInputImpl(modifier, timePickerColors, timePickerState, startRestartGroup, ((i3 >> 3) & WebSocketProtocol.PAYLOAD_SHORT) | ((i3 << 6) & 896));
-                if (ComposerKt.isTraceInProgress()) {
-                    ComposerKt.traceEventEnd();
-                }
-            } else {
-                startRestartGroup.skipToGroupEnd();
-            }
-        } else {
-            startRestartGroup.skipToGroupEnd();
-        }
-        final Modifier modifier2 = modifier;
-        final TimePickerColors timePickerColors2 = timePickerColors;
-        ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
-        if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.material3.TimePickerKt$$ExternalSyntheticLambda18
-                @Override // kotlin.jvm.functions.Function2
-                public final Object invoke(Object obj, Object obj2) {
-                    return TimePickerKt.TimeInput$lambda$5(TimePickerState.this, modifier2, timePickerColors2, i, i2, (Composer) obj, ((Integer) obj2).intValue());
-                }
-            });
-        }
+    public static final void TimeInput(final androidx.compose.material3.TimePickerState r7, androidx.compose.ui.Modifier r8, androidx.compose.material3.TimePickerColors r9, androidx.compose.runtime.Composer r10, final int r11, final int r12) {
+        /*
+            Method dump skipped, instructions count: 209
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.material3.TimePickerKt.TimeInput(androidx.compose.material3.TimePickerState, androidx.compose.ui.Modifier, androidx.compose.material3.TimePickerColors, androidx.compose.runtime.Composer, int, int):void");
     }
 
     public static final TimePickerState rememberTimePickerState(final int i, final int i2, final boolean z, Composer composer, int i3, int i4) {
@@ -600,8 +274,8 @@ public final class TimePickerKt {
         boolean z4 = z3 | z2;
         Object rememberedValue = composer.rememberedValue();
         if (z4 || rememberedValue == Composer.Companion.getEmpty()) {
-            rememberedValue = new Function0() { // from class: androidx.compose.material3.TimePickerKt$$ExternalSyntheticLambda25
-                @Override // kotlin.jvm.functions.Function0
+            rememberedValue = new Function0() {
+                @Override
                 public final Object invoke() {
                     return TimePickerKt.rememberTimePickerState$lambda$7$lambda$6(i, i2, z);
                 }
@@ -617,8 +291,7 @@ public final class TimePickerKt {
         return timePickerStateImpl;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final TimePickerStateImpl rememberTimePickerState$lambda$7$lambda$6(int i, int i2, boolean z) {
+    static final TimePickerStateImpl rememberTimePickerState$lambda$7$lambda$6(int i, int i2, boolean z) {
         return new TimePickerStateImpl(i, i2, z);
     }
 
@@ -640,8 +313,6 @@ public final class TimePickerKt {
         return isPm(timePickerState) ? timePickerState.getHour() - 12 : timePickerState.getHour();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: moveSelector-d3b8Pxo  reason: not valid java name */
     public static final void m3205moveSelectord3b8Pxo(TimePickerState timePickerState, float f, float f2, float f3, long j) {
         if (TimePickerSelectionMode.m3223equalsimpl0(timePickerState.mo2147getSelectionyecRtBI(), TimePickerSelectionMode.Companion.m3227getHouryecRtBI()) && timePickerState.is24hour()) {
             float dist = dist(f, f2, IntOffset.m8288getXimpl(j), IntOffset.m8289getYimpl(j));
@@ -653,106 +324,16 @@ public final class TimePickerKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* JADX WARN: Code restructure failed: missing block: B:21:0x00a4, code lost:
-        if (r13.rotateTo(r0 * r3, r20, true, r1) == r2) goto L25;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0027  */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x004b  */
-    /* JADX WARN: Removed duplicated region for block: B:29:0x00c8  */
-    /* JADX WARN: Removed duplicated region for block: B:32:0x00d0  */
-    /* renamed from: onTap-uYHVD98  reason: not valid java name */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final Object m3207onTapuYHVD98(AnalogTimePickerState analogTimePickerState, float f, float f2, float f3, boolean z, long j, AnimationSpec<Float> animationSpec, Continuation<? super Unit> continuation) {
-        TimePickerKt$onTap$1 timePickerKt$onTap$1;
-        Object coroutine_suspended;
-        int i;
-        float f4;
-        float rint;
-        boolean z2;
-        AnalogTimePickerState analogTimePickerState2;
-        boolean z3;
-        if (continuation instanceof TimePickerKt$onTap$1) {
-            timePickerKt$onTap$1 = (TimePickerKt$onTap$1) continuation;
-            if ((timePickerKt$onTap$1.label & Integer.MIN_VALUE) != 0) {
-                timePickerKt$onTap$1.label -= Integer.MIN_VALUE;
-                Object obj = timePickerKt$onTap$1.result;
-                coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                i = timePickerKt$onTap$1.label;
-                if (i != 0) {
-                    ResultKt.throwOnFailure(obj);
-                    float atan = atan(f2 - IntOffset.m8289getYimpl(j), f - IntOffset.m8288getXimpl(j));
-                    if (TimePickerSelectionMode.m3223equalsimpl0(analogTimePickerState.mo2147getSelectionyecRtBI(), TimePickerSelectionMode.Companion.m3228getMinuteyecRtBI())) {
-                        f4 = RadiansPerMinute;
-                        rint = ((float) Math.rint((atan / RadiansPerMinute) / 5.0f)) * 5.0f;
-                    } else {
-                        f4 = RadiansPerHour;
-                        rint = (float) Math.rint(atan / RadiansPerHour);
-                    }
-                    m3205moveSelectord3b8Pxo(analogTimePickerState, f, f2, f3, j);
-                    timePickerKt$onTap$1.L$0 = analogTimePickerState;
-                    z2 = z;
-                    timePickerKt$onTap$1.Z$0 = z2;
-                    timePickerKt$onTap$1.label = 1;
-                } else if (i != 1) {
-                    if (i == 2) {
-                        z3 = timePickerKt$onTap$1.Z$0;
-                        analogTimePickerState2 = (AnalogTimePickerState) timePickerKt$onTap$1.L$0;
-                        ResultKt.throwOnFailure(obj);
-                        AnalogTimePickerState analogTimePickerState3 = analogTimePickerState2;
-                        z2 = z3;
-                        analogTimePickerState = analogTimePickerState3;
-                        if (z2) {
-                            analogTimePickerState.mo2149setSelection6_8s6DQ(TimePickerSelectionMode.Companion.m3228getMinuteyecRtBI());
-                        }
-                        return Unit.INSTANCE;
-                    }
-                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                } else {
-                    boolean z4 = timePickerKt$onTap$1.Z$0;
-                    AnalogTimePickerState analogTimePickerState4 = (AnalogTimePickerState) timePickerKt$onTap$1.L$0;
-                    ResultKt.throwOnFailure(obj);
-                    z2 = z4;
-                    analogTimePickerState = analogTimePickerState4;
-                }
-                if (TimePickerSelectionMode.m3223equalsimpl0(analogTimePickerState.mo2147getSelectionyecRtBI(), TimePickerSelectionMode.Companion.m3227getHouryecRtBI()) && z2) {
-                    timePickerKt$onTap$1.L$0 = analogTimePickerState;
-                    timePickerKt$onTap$1.Z$0 = z2;
-                    timePickerKt$onTap$1.label = 2;
-                    if (DelayKt.delay(100L, timePickerKt$onTap$1) != coroutine_suspended) {
-                        boolean z5 = z2;
-                        analogTimePickerState2 = analogTimePickerState;
-                        z3 = z5;
-                        AnalogTimePickerState analogTimePickerState32 = analogTimePickerState2;
-                        z2 = z3;
-                        analogTimePickerState = analogTimePickerState32;
-                    }
-                    return coroutine_suspended;
-                }
-                if (z2) {
-                }
-                return Unit.INSTANCE;
-            }
-        }
-        timePickerKt$onTap$1 = new TimePickerKt$onTap$1(continuation);
-        Object obj2 = timePickerKt$onTap$1.result;
-        coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i = timePickerKt$onTap$1.label;
-        if (i != 0) {
-        }
-        if (TimePickerSelectionMode.m3223equalsimpl0(analogTimePickerState.mo2147getSelectionyecRtBI(), TimePickerSelectionMode.Companion.m3227getHouryecRtBI())) {
-            timePickerKt$onTap$1.L$0 = analogTimePickerState;
-            timePickerKt$onTap$1.Z$0 = z2;
-            timePickerKt$onTap$1.label = 2;
-            if (DelayKt.delay(100L, timePickerKt$onTap$1) != coroutine_suspended) {
-            }
-            return coroutine_suspended;
-        }
-        if (z2) {
-        }
-        return Unit.INSTANCE;
+    public static final java.lang.Object m3207onTapuYHVD98(androidx.compose.material3.AnalogTimePickerState r13, float r14, float r15, float r16, boolean r17, long r18, androidx.compose.animation.core.AnimationSpec<java.lang.Float> r20, kotlin.coroutines.Continuation<? super kotlin.Unit> r21) {
+        /*
+            Method dump skipped, instructions count: 220
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.material3.TimePickerKt.m3207onTapuYHVD98(androidx.compose.material3.AnalogTimePickerState, float, float, float, boolean, long, androidx.compose.animation.core.AnimationSpec, kotlin.coroutines.Continuation):java.lang.Object");
     }
 
     public static final long getSelectorPos(AnalogTimePickerState analogTimePickerState) {
@@ -767,379 +348,36 @@ public final class TimePickerKt {
         return DpOffset.m8216constructorimpl((Float.floatToRawIntBits(Dp.m8160constructorimpl(Dp.m8160constructorimpl(((float) Math.cos(analogTimePickerState.getCurrentAngle())) * m8160constructorimpl3) + Dp.m8160constructorimpl(analogTimePickerState.m2146getCurrentDiameterD9Ej5fM() / 2.0f))) << 32) | (Float.floatToRawIntBits(Dp.m8160constructorimpl(Dp.m8160constructorimpl(m8160constructorimpl3 * ((float) Math.sin(analogTimePickerState.getCurrentAngle()))) + Dp.m8160constructorimpl(analogTimePickerState.m2146getCurrentDiameterD9Ej5fM() / 2.0f))) & 4294967295L));
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:26:0x0049  */
-    /* JADX WARN: Removed duplicated region for block: B:34:0x005e  */
-    /* JADX WARN: Removed duplicated region for block: B:37:0x0064  */
-    /* JADX WARN: Removed duplicated region for block: B:38:0x0067  */
-    /* JADX WARN: Removed duplicated region for block: B:48:0x0084  */
-    /* JADX WARN: Removed duplicated region for block: B:49:0x0086  */
-    /* JADX WARN: Removed duplicated region for block: B:52:0x008f  */
-    /* JADX WARN: Removed duplicated region for block: B:90:0x0215  */
-    /* JADX WARN: Removed duplicated region for block: B:93:0x0220  */
-    /* JADX WARN: Removed duplicated region for block: B:95:? A[RETURN, SYNTHETIC] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final void VerticalTimePicker(final AnalogTimePickerState analogTimePickerState, Modifier modifier, TimePickerColors timePickerColors, final boolean z, Composer composer, final int i, final int i2) {
-        int i3;
-        Object obj;
-        Object obj2;
-        boolean z2;
-        final Modifier modifier2;
-        final TimePickerColors timePickerColors2;
-        ScopeUpdateScope endRestartGroup;
-        int i4;
-        TimePickerColors timePickerColors3;
-        Modifier modifier3;
-        int i5;
-        Composer startRestartGroup = composer.startRestartGroup(1249591487);
-        ComposerKt.sourceInformation(startRestartGroup, "C(VerticalTimePicker)N(state,modifier,colors,autoSwitchToMinute)959@41242L27,958@41196L544:TimePicker.kt#uh7d8r");
-        if ((i2 & 1) != 0) {
-            i3 = i | 6;
-        } else if ((i & 6) == 0) {
-            i3 = (startRestartGroup.changedInstance(analogTimePickerState) ? 4 : 2) | i;
-        } else {
-            i3 = i;
-        }
-        int i6 = i2 & 2;
-        if (i6 != 0) {
-            i3 |= 48;
-        } else if ((i & 48) == 0) {
-            obj = modifier;
-            i3 |= startRestartGroup.changed(obj) ? 32 : 16;
-            if ((i & RendererCapabilities.DECODER_SUPPORT_MASK) != 0) {
-                if ((i2 & 4) == 0) {
-                    obj2 = timePickerColors;
-                    if (startRestartGroup.changed(obj2)) {
-                        i5 = 256;
-                        i3 |= i5;
-                    }
-                } else {
-                    obj2 = timePickerColors;
-                }
-                i5 = 128;
-                i3 |= i5;
-            } else {
-                obj2 = timePickerColors;
-            }
-            if ((i2 & 8) == 0) {
-                i3 |= 3072;
-            } else if ((i & 3072) == 0) {
-                z2 = z;
-                i3 |= startRestartGroup.changed(z2) ? 2048 : 1024;
-                if (startRestartGroup.shouldExecute((i3 & 1171) != 1170, i3 & 1)) {
-                    startRestartGroup.startDefaults();
-                    ComposerKt.sourceInformation(startRestartGroup, "955@41145L8");
-                    if ((i & 1) != 0 && !startRestartGroup.getDefaultsInvalid()) {
-                        startRestartGroup.skipToGroupEnd();
-                        if ((i2 & 4) != 0) {
-                            i3 &= -897;
-                        }
-                        i4 = i3;
-                        timePickerColors3 = obj2;
-                        modifier3 = obj;
-                    } else {
-                        Modifier.Companion companion = i6 != 0 ? Modifier.Companion : obj;
-                        if ((i2 & 4) != 0) {
-                            modifier3 = companion;
-                            i4 = i3 & (-897);
-                            timePickerColors3 = TimePickerDefaults.INSTANCE.colors(startRestartGroup, 6);
-                        } else {
-                            Modifier modifier4 = companion;
-                            i4 = i3;
-                            timePickerColors3 = obj2;
-                            modifier3 = modifier4;
-                        }
-                    }
-                    startRestartGroup.endDefaults();
-                    if (ComposerKt.isTraceInProgress()) {
-                        ComposerKt.traceEventStart(1249591487, i4, -1, "androidx.compose.material3.VerticalTimePicker (TimePicker.kt:957)");
-                    }
-                    ComposerKt.sourceInformationMarkerStart(startRestartGroup, -1733414662, "CC(remember):TimePicker.kt#9igjgp");
-                    Object rememberedValue = startRestartGroup.rememberedValue();
-                    if (rememberedValue == Composer.Companion.getEmpty()) {
-                        rememberedValue = new Function1() { // from class: androidx.compose.material3.TimePickerKt$$ExternalSyntheticLambda13
-                            @Override // kotlin.jvm.functions.Function1
-                            public final Object invoke(Object obj3) {
-                                return TimePickerKt.VerticalTimePicker$lambda$9$lambda$8((SemanticsPropertyReceiver) obj3);
-                            }
-                        };
-                        startRestartGroup.updateRememberedValue(rememberedValue);
-                    }
-                    ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-                    Modifier semantics$default = SemanticsModifierKt.semantics$default(modifier3, false, (Function1) rememberedValue, 1, null);
-                    Alignment.Horizontal centerHorizontally = Alignment.Companion.getCenterHorizontally();
-                    ComposerKt.sourceInformationMarkerStart(startRestartGroup, -483455358, "CC(Column)P(2,3,1)87@4442L61,88@4508L133:Column.kt#2w3rfo");
-                    MeasurePolicy columnMeasurePolicy = ColumnKt.columnMeasurePolicy(Arrangement.INSTANCE.getTop(), centerHorizontally, startRestartGroup, 48);
-                    ComposerKt.sourceInformationMarkerStart(startRestartGroup, -1323940314, "CC(Layout)P(!1,2)79@3206L23,82@3357L359:Layout.kt#80mrfh");
-                    int currentCompositeKeyHash = ComposablesKt.getCurrentCompositeKeyHash(startRestartGroup, 0);
-                    CompositionLocalMap currentCompositionLocalMap = startRestartGroup.getCurrentCompositionLocalMap();
-                    Modifier materializeModifier = ComposedModifierKt.materializeModifier(startRestartGroup, semantics$default);
-                    Function0<ComposeUiNode> constructor = ComposeUiNode.Companion.getConstructor();
-                    ComposerKt.sourceInformationMarkerStart(startRestartGroup, -692256719, "CC(ReusableComposeNode)P(1,2)355@14017L9:Composables.kt#9igjgp");
-                    if (!(startRestartGroup.getApplier() instanceof Applier)) {
-                        ComposablesKt.invalidApplier();
-                    }
-                    startRestartGroup.startReusableNode();
-                    if (startRestartGroup.getInserting()) {
-                        startRestartGroup.createNode(constructor);
-                    } else {
-                        startRestartGroup.useNode();
-                    }
-                    Composer m4467constructorimpl = Updater.m4467constructorimpl(startRestartGroup);
-                    Updater.m4475setimpl(m4467constructorimpl, columnMeasurePolicy, ComposeUiNode.Companion.getSetMeasurePolicy());
-                    Updater.m4475setimpl(m4467constructorimpl, currentCompositionLocalMap, ComposeUiNode.Companion.getSetResolvedCompositionLocals());
-                    Function2<ComposeUiNode, Integer, Unit> setCompositeKeyHash = ComposeUiNode.Companion.getSetCompositeKeyHash();
-                    if (m4467constructorimpl.getInserting() || !Intrinsics.areEqual(m4467constructorimpl.rememberedValue(), Integer.valueOf(currentCompositeKeyHash))) {
-                        m4467constructorimpl.updateRememberedValue(Integer.valueOf(currentCompositeKeyHash));
-                        m4467constructorimpl.apply(Integer.valueOf(currentCompositeKeyHash), setCompositeKeyHash);
-                    }
-                    Updater.m4475setimpl(m4467constructorimpl, materializeModifier, ComposeUiNode.Companion.getSetModifier());
-                    ComposerKt.sourceInformationMarkerStart(startRestartGroup, -384672921, "C89@4556L9:Column.kt#2w3rfo");
-                    ColumnScopeInstance columnScopeInstance = ColumnScopeInstance.INSTANCE;
-                    ComposerKt.sourceInformationMarkerStart(startRestartGroup, 1720573003, "C962@41347L52,963@41408L60,964@41477L191,970@41677L57:TimePicker.kt#uh7d8r");
-                    VerticalClockDisplay(analogTimePickerState, timePickerColors3, startRestartGroup, (i4 & 14) | ((i4 >> 3) & 112));
-                    SpacerKt.Spacer(SizeKt.m1103height3ABfNKs(Modifier.Companion, ClockDisplayBottomMargin), startRestartGroup, 6);
-                    ClockFace(SizeKt.m1117size3ABfNKs(Modifier.Companion, TimePickerTokens.INSTANCE.m4257getClockDialContainerSizeD9Ej5fM()), analogTimePickerState, timePickerColors3, z2, startRestartGroup, ((i4 << 3) & 112) | 6 | (i4 & 896) | (i4 & 7168));
-                    SpacerKt.Spacer(SizeKt.m1103height3ABfNKs(Modifier.Companion, ClockFaceBottomMargin), startRestartGroup, 6);
-                    ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-                    ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-                    startRestartGroup.endNode();
-                    ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-                    ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-                    ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-                    if (ComposerKt.isTraceInProgress()) {
-                        ComposerKt.traceEventEnd();
-                    }
-                    timePickerColors2 = timePickerColors3;
-                    modifier2 = modifier3;
-                } else {
-                    startRestartGroup.skipToGroupEnd();
-                    modifier2 = obj;
-                    timePickerColors2 = obj2;
-                }
-                endRestartGroup = startRestartGroup.endRestartGroup();
-                if (endRestartGroup != null) {
-                    endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.material3.TimePickerKt$$ExternalSyntheticLambda14
-                        @Override // kotlin.jvm.functions.Function2
-                        public final Object invoke(Object obj3, Object obj4) {
-                            return TimePickerKt.VerticalTimePicker$lambda$11(AnalogTimePickerState.this, modifier2, timePickerColors2, z, i, i2, (Composer) obj3, ((Integer) obj4).intValue());
-                        }
-                    });
-                    return;
-                }
-                return;
-            }
-            z2 = z;
-            if (startRestartGroup.shouldExecute((i3 & 1171) != 1170, i3 & 1)) {
-            }
-            endRestartGroup = startRestartGroup.endRestartGroup();
-            if (endRestartGroup != null) {
-            }
-        }
-        obj = modifier;
-        if ((i & RendererCapabilities.DECODER_SUPPORT_MASK) != 0) {
-        }
-        if ((i2 & 8) == 0) {
-        }
-        z2 = z;
-        if (startRestartGroup.shouldExecute((i3 & 1171) != 1170, i3 & 1)) {
-        }
-        endRestartGroup = startRestartGroup.endRestartGroup();
-        if (endRestartGroup != null) {
-        }
+    public static final void VerticalTimePicker(final androidx.compose.material3.AnalogTimePickerState r16, androidx.compose.ui.Modifier r17, androidx.compose.material3.TimePickerColors r18, final boolean r19, androidx.compose.runtime.Composer r20, final int r21, final int r22) {
+        /*
+            Method dump skipped, instructions count: 560
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.material3.TimePickerKt.VerticalTimePicker(androidx.compose.material3.AnalogTimePickerState, androidx.compose.ui.Modifier, androidx.compose.material3.TimePickerColors, boolean, androidx.compose.runtime.Composer, int, int):void");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit VerticalTimePicker$lambda$9$lambda$8(SemanticsPropertyReceiver semanticsPropertyReceiver) {
+    static final Unit VerticalTimePicker$lambda$9$lambda$8(SemanticsPropertyReceiver semanticsPropertyReceiver) {
         SemanticsPropertiesKt.setTraversalGroup(semanticsPropertyReceiver, true);
         return Unit.INSTANCE;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:26:0x0049  */
-    /* JADX WARN: Removed duplicated region for block: B:34:0x005e  */
-    /* JADX WARN: Removed duplicated region for block: B:37:0x0064  */
-    /* JADX WARN: Removed duplicated region for block: B:38:0x0067  */
-    /* JADX WARN: Removed duplicated region for block: B:48:0x0084  */
-    /* JADX WARN: Removed duplicated region for block: B:49:0x0086  */
-    /* JADX WARN: Removed duplicated region for block: B:52:0x008f  */
-    /* JADX WARN: Removed duplicated region for block: B:90:0x0206  */
-    /* JADX WARN: Removed duplicated region for block: B:93:0x0211  */
-    /* JADX WARN: Removed duplicated region for block: B:95:? A[RETURN, SYNTHETIC] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final void HorizontalTimePicker(final AnalogTimePickerState analogTimePickerState, Modifier modifier, TimePickerColors timePickerColors, final boolean z, Composer composer, final int i, final int i2) {
-        int i3;
-        Object obj;
-        Object obj2;
-        boolean z2;
-        final Modifier modifier2;
-        final TimePickerColors timePickerColors2;
-        ScopeUpdateScope endRestartGroup;
-        int i4;
-        TimePickerColors timePickerColors3;
-        Modifier modifier3;
-        int i5;
-        Composer startRestartGroup = composer.startRestartGroup(1432307537);
-        ComposerKt.sourceInformation(startRestartGroup, "C(HorizontalTimePicker)N(state,modifier,colors,autoSwitchToMinute)982@42004L27,981@41961L418:TimePicker.kt#uh7d8r");
-        if ((i2 & 1) != 0) {
-            i3 = i | 6;
-        } else if ((i & 6) == 0) {
-            i3 = (startRestartGroup.changedInstance(analogTimePickerState) ? 4 : 2) | i;
-        } else {
-            i3 = i;
-        }
-        int i6 = i2 & 2;
-        if (i6 != 0) {
-            i3 |= 48;
-        } else if ((i & 48) == 0) {
-            obj = modifier;
-            i3 |= startRestartGroup.changed(obj) ? 32 : 16;
-            if ((i & RendererCapabilities.DECODER_SUPPORT_MASK) != 0) {
-                if ((i2 & 4) == 0) {
-                    obj2 = timePickerColors;
-                    if (startRestartGroup.changed(obj2)) {
-                        i5 = 256;
-                        i3 |= i5;
-                    }
-                } else {
-                    obj2 = timePickerColors;
-                }
-                i5 = 128;
-                i3 |= i5;
-            } else {
-                obj2 = timePickerColors;
-            }
-            if ((i2 & 8) == 0) {
-                i3 |= 3072;
-            } else if ((i & 3072) == 0) {
-                z2 = z;
-                i3 |= startRestartGroup.changed(z2) ? 2048 : 1024;
-                if (startRestartGroup.shouldExecute((i3 & 1171) != 1170, i3 & 1)) {
-                    startRestartGroup.startDefaults();
-                    ComposerKt.sourceInformation(startRestartGroup, "978@41910L8");
-                    if ((i & 1) != 0 && !startRestartGroup.getDefaultsInvalid()) {
-                        startRestartGroup.skipToGroupEnd();
-                        if ((i2 & 4) != 0) {
-                            i3 &= -897;
-                        }
-                        i4 = i3;
-                        timePickerColors3 = obj2;
-                        modifier3 = obj;
-                    } else {
-                        Modifier.Companion companion = i6 != 0 ? Modifier.Companion : obj;
-                        if ((i2 & 4) != 0) {
-                            modifier3 = companion;
-                            i4 = i3 & (-897);
-                            timePickerColors3 = TimePickerDefaults.INSTANCE.colors(startRestartGroup, 6);
-                        } else {
-                            Modifier modifier4 = companion;
-                            i4 = i3;
-                            timePickerColors3 = obj2;
-                            modifier3 = modifier4;
-                        }
-                    }
-                    startRestartGroup.endDefaults();
-                    if (ComposerKt.isTraceInProgress()) {
-                        ComposerKt.traceEventStart(1432307537, i4, -1, "androidx.compose.material3.HorizontalTimePicker (TimePicker.kt:980)");
-                    }
-                    ComposerKt.sourceInformationMarkerStart(startRestartGroup, 2058016684, "CC(remember):TimePicker.kt#9igjgp");
-                    Object rememberedValue = startRestartGroup.rememberedValue();
-                    if (rememberedValue == Composer.Companion.getEmpty()) {
-                        rememberedValue = new Function1() { // from class: androidx.compose.material3.TimePickerKt$$ExternalSyntheticLambda29
-                            @Override // kotlin.jvm.functions.Function1
-                            public final Object invoke(Object obj3) {
-                                return TimePickerKt.HorizontalTimePicker$lambda$13$lambda$12((SemanticsPropertyReceiver) obj3);
-                            }
-                        };
-                        startRestartGroup.updateRememberedValue(rememberedValue);
-                    }
-                    ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-                    Modifier semantics$default = SemanticsModifierKt.semantics$default(modifier3, false, (Function1) rememberedValue, 1, null);
-                    Alignment.Vertical centerVertically = Alignment.Companion.getCenterVertically();
-                    ComposerKt.sourceInformationMarkerStart(startRestartGroup, 693286680, "CC(Row)P(2,1,3)99@5124L58,100@5187L130:Row.kt#2w3rfo");
-                    MeasurePolicy rowMeasurePolicy = RowKt.rowMeasurePolicy(Arrangement.INSTANCE.getStart(), centerVertically, startRestartGroup, 48);
-                    ComposerKt.sourceInformationMarkerStart(startRestartGroup, -1323940314, "CC(Layout)P(!1,2)79@3206L23,82@3357L359:Layout.kt#80mrfh");
-                    int currentCompositeKeyHash = ComposablesKt.getCurrentCompositeKeyHash(startRestartGroup, 0);
-                    CompositionLocalMap currentCompositionLocalMap = startRestartGroup.getCurrentCompositionLocalMap();
-                    Modifier materializeModifier = ComposedModifierKt.materializeModifier(startRestartGroup, semantics$default);
-                    Function0<ComposeUiNode> constructor = ComposeUiNode.Companion.getConstructor();
-                    ComposerKt.sourceInformationMarkerStart(startRestartGroup, -692256719, "CC(ReusableComposeNode)P(1,2)355@14017L9:Composables.kt#9igjgp");
-                    if (!(startRestartGroup.getApplier() instanceof Applier)) {
-                        ComposablesKt.invalidApplier();
-                    }
-                    startRestartGroup.startReusableNode();
-                    if (startRestartGroup.getInserting()) {
-                        startRestartGroup.createNode(constructor);
-                    } else {
-                        startRestartGroup.useNode();
-                    }
-                    Composer m4467constructorimpl = Updater.m4467constructorimpl(startRestartGroup);
-                    Updater.m4475setimpl(m4467constructorimpl, rowMeasurePolicy, ComposeUiNode.Companion.getSetMeasurePolicy());
-                    Updater.m4475setimpl(m4467constructorimpl, currentCompositionLocalMap, ComposeUiNode.Companion.getSetResolvedCompositionLocals());
-                    Function2<ComposeUiNode, Integer, Unit> setCompositeKeyHash = ComposeUiNode.Companion.getSetCompositeKeyHash();
-                    if (m4467constructorimpl.getInserting() || !Intrinsics.areEqual(m4467constructorimpl.rememberedValue(), Integer.valueOf(currentCompositeKeyHash))) {
-                        m4467constructorimpl.updateRememberedValue(Integer.valueOf(currentCompositeKeyHash));
-                        m4467constructorimpl.apply(Integer.valueOf(currentCompositeKeyHash), setCompositeKeyHash);
-                    }
-                    Updater.m4475setimpl(m4467constructorimpl, materializeModifier, ComposeUiNode.Companion.getSetModifier());
-                    ComposerKt.sourceInformationMarkerStart(startRestartGroup, -407735110, "C101@5232L9:Row.kt#2w3rfo");
-                    RowScopeInstance rowScopeInstance = RowScopeInstance.INSTANCE;
-                    ComposerKt.sourceInformationMarkerStart(startRestartGroup, 1443384930, "C985@42105L37,986@42151L59,987@42219L154:TimePicker.kt#uh7d8r");
-                    HorizontalClockDisplay(analogTimePickerState, timePickerColors3, startRestartGroup, (i4 & 14) | ((i4 >> 3) & 112));
-                    SpacerKt.Spacer(SizeKt.m1122width3ABfNKs(Modifier.Companion, ClockDisplayBottomMargin), startRestartGroup, 6);
-                    ClockFace(Modifier.Companion.then(new ClockFaceSizeModifier()), analogTimePickerState, timePickerColors3, z2, startRestartGroup, ((i4 << 3) & 112) | (i4 & 896) | (i4 & 7168));
-                    ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-                    ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-                    startRestartGroup.endNode();
-                    ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-                    ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-                    ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-                    if (ComposerKt.isTraceInProgress()) {
-                        ComposerKt.traceEventEnd();
-                    }
-                    timePickerColors2 = timePickerColors3;
-                    modifier2 = modifier3;
-                } else {
-                    startRestartGroup.skipToGroupEnd();
-                    modifier2 = obj;
-                    timePickerColors2 = obj2;
-                }
-                endRestartGroup = startRestartGroup.endRestartGroup();
-                if (endRestartGroup != null) {
-                    endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.material3.TimePickerKt$$ExternalSyntheticLambda30
-                        @Override // kotlin.jvm.functions.Function2
-                        public final Object invoke(Object obj3, Object obj4) {
-                            return TimePickerKt.HorizontalTimePicker$lambda$15(AnalogTimePickerState.this, modifier2, timePickerColors2, z, i, i2, (Composer) obj3, ((Integer) obj4).intValue());
-                        }
-                    });
-                    return;
-                }
-                return;
-            }
-            z2 = z;
-            if (startRestartGroup.shouldExecute((i3 & 1171) != 1170, i3 & 1)) {
-            }
-            endRestartGroup = startRestartGroup.endRestartGroup();
-            if (endRestartGroup != null) {
-            }
-        }
-        obj = modifier;
-        if ((i & RendererCapabilities.DECODER_SUPPORT_MASK) != 0) {
-        }
-        if ((i2 & 8) == 0) {
-        }
-        z2 = z;
-        if (startRestartGroup.shouldExecute((i3 & 1171) != 1170, i3 & 1)) {
-        }
-        endRestartGroup = startRestartGroup.endRestartGroup();
-        if (endRestartGroup != null) {
-        }
+    public static final void HorizontalTimePicker(final androidx.compose.material3.AnalogTimePickerState r16, androidx.compose.ui.Modifier r17, androidx.compose.material3.TimePickerColors r18, final boolean r19, androidx.compose.runtime.Composer r20, final int r21, final int r22) {
+        /*
+            Method dump skipped, instructions count: 545
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.material3.TimePickerKt.HorizontalTimePicker(androidx.compose.material3.AnalogTimePickerState, androidx.compose.ui.Modifier, androidx.compose.material3.TimePickerColors, boolean, androidx.compose.runtime.Composer, int, int):void");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit HorizontalTimePicker$lambda$13$lambda$12(SemanticsPropertyReceiver semanticsPropertyReceiver) {
+    static final Unit HorizontalTimePicker$lambda$13$lambda$12(SemanticsPropertyReceiver semanticsPropertyReceiver) {
         SemanticsPropertiesKt.setTraversalGroup(semanticsPropertyReceiver, true);
         return Unit.INSTANCE;
     }
@@ -1181,8 +419,8 @@ public final class TimePickerKt {
             boolean z = i4 == 256 || ((i3 & 512) != 0 && startRestartGroup.changedInstance(timePickerState2));
             Object rememberedValue = startRestartGroup.rememberedValue();
             if (z || rememberedValue == Composer.Companion.getEmpty()) {
-                rememberedValue = new Function0() { // from class: androidx.compose.material3.TimePickerKt$$ExternalSyntheticLambda11
-                    @Override // kotlin.jvm.functions.Function0
+                rememberedValue = new Function0() {
+                    @Override
                     public final Object invoke() {
                         return TimePickerKt.TimeInputImpl$lambda$17$lambda$16(TimePickerState.this);
                     }
@@ -1197,8 +435,8 @@ public final class TimePickerKt {
             boolean z2 = i4 == 256 || ((i3 & 512) != 0 && startRestartGroup.changedInstance(timePickerState2));
             Object rememberedValue2 = startRestartGroup.rememberedValue();
             if (z2 || rememberedValue2 == Composer.Companion.getEmpty()) {
-                rememberedValue2 = new Function0() { // from class: androidx.compose.material3.TimePickerKt$$ExternalSyntheticLambda22
-                    @Override // kotlin.jvm.functions.Function0
+                rememberedValue2 = new Function0() {
+                    @Override
                     public final Object invoke() {
                         return TimePickerKt.TimeInputImpl$lambda$21$lambda$20(TimePickerState.this);
                     }
@@ -1326,8 +564,8 @@ public final class TimePickerKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.material3.TimePickerKt$$ExternalSyntheticLambda31
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return TimePickerKt.TimeInputImpl$lambda$28(Modifier.this, timePickerColors2, timePickerState2, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -1335,36 +573,30 @@ public final class TimePickerKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final TextFieldValue TimeInputImpl$hourTextValue(TimePickerState timePickerState) {
         return new TextFieldValue(CalendarLocale_jvmKt.toLocalString$default(getHourForDisplay(timePickerState), 2, 0, false, null, 14, null), 0L, (TextRange) null, 6, (DefaultConstructorMarker) null);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final TextFieldValue TimeInputImpl$minuteTextValue(TimePickerState timePickerState) {
         return new TextFieldValue(CalendarLocale_jvmKt.toLocalString$default(timePickerState.getMinute(), 2, 0, false, null, 14, null), 0L, (TextRange) null, 6, (DefaultConstructorMarker) null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final MutableState TimeInputImpl$lambda$17$lambda$16(TimePickerState timePickerState) {
+    static final MutableState TimeInputImpl$lambda$17$lambda$16(TimePickerState timePickerState) {
         MutableState mutableStateOf$default;
         mutableStateOf$default = SnapshotStateKt__SnapshotStateKt.mutableStateOf$default(TimeInputImpl$hourTextValue(timePickerState), null, 2, null);
         return mutableStateOf$default;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final TextFieldValue TimeInputImpl$lambda$18(MutableState<TextFieldValue> mutableState) {
         return mutableState.getValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final MutableState TimeInputImpl$lambda$21$lambda$20(TimePickerState timePickerState) {
+    static final MutableState TimeInputImpl$lambda$21$lambda$20(TimePickerState timePickerState) {
         MutableState mutableStateOf$default;
         mutableStateOf$default = SnapshotStateKt__SnapshotStateKt.mutableStateOf$default(TimeInputImpl$minuteTextValue(timePickerState), null, 2, null);
         return mutableStateOf$default;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final TextFieldValue TimeInputImpl$lambda$22(MutableState<TextFieldValue> mutableState) {
         return mutableState.getValue();
     }
@@ -1475,8 +707,8 @@ public final class TimePickerKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.material3.TimePickerKt$$ExternalSyntheticLambda19
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return TimePickerKt.HorizontalClockDisplay$lambda$31(TimePickerState.this, timePickerColors, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -1590,8 +822,8 @@ public final class TimePickerKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.material3.TimePickerKt$$ExternalSyntheticLambda12
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return TimePickerKt.VerticalClockDisplay$lambda$34(TimePickerState.this, timePickerColors, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -1617,9 +849,9 @@ public final class TimePickerKt {
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventStart(-934561141, i2, -1, "androidx.compose.material3.ClockDisplayNumbers (TimePicker.kt:1173)");
             }
-            CompositionLocalKt.CompositionLocalProvider(new ProvidedValue[]{TextKt.getLocalTextStyle().provides(TypographyKt.getValue(TimePickerTokens.INSTANCE.getTimeSelectorLabelTextFont(), startRestartGroup, 6)), CompositionLocalsKt.getLocalLayoutDirection().provides(LayoutDirection.Ltr)}, ComposableLambdaKt.rememberComposableLambda(-477913269, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.TimePickerKt$ClockDisplayNumbers$1
-                @Override // kotlin.jvm.functions.Function2
-                public /* bridge */ /* synthetic */ Unit invoke(Composer composer2, Integer num) {
+            CompositionLocalKt.CompositionLocalProvider(new ProvidedValue[]{TextKt.getLocalTextStyle().provides(TypographyKt.getValue(TimePickerTokens.INSTANCE.getTimeSelectorLabelTextFont(), startRestartGroup, 6)), CompositionLocalsKt.getLocalLayoutDirection().provides(LayoutDirection.Ltr)}, ComposableLambdaKt.rememberComposableLambda(-477913269, true, new Function2<Composer, Integer, Unit>() {
+                @Override
+                public Unit invoke(Composer composer2, Integer num) {
                     invoke(composer2, num.intValue());
                     return Unit.INSTANCE;
                 }
@@ -1686,8 +918,8 @@ public final class TimePickerKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.material3.TimePickerKt$$ExternalSyntheticLambda32
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return TimePickerKt.ClockDisplayNumbers$lambda$35(TimePickerState.this, timePickerColors, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -1742,8 +974,8 @@ public final class TimePickerKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.material3.TimePickerKt$$ExternalSyntheticLambda36
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return TimePickerKt.HorizontalPeriodToggle$lambda$37(Modifier.this, timePickerState2, timePickerColors2, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -1798,8 +1030,8 @@ public final class TimePickerKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.material3.TimePickerKt$$ExternalSyntheticLambda27
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return TimePickerKt.VerticalPeriodToggle$lambda$39(Modifier.this, timePickerState2, timePickerColors2, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -1807,8 +1039,6 @@ public final class TimePickerKt {
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r0v13 */
     private static final void PeriodToggleImpl(final Modifier modifier, final TimePickerState timePickerState, final TimePickerColors timePickerColors, final MeasurePolicy measurePolicy, final Shape shape, final Shape shape2, Composer composer, final int i) {
         int i2;
         Shape shape3;
@@ -1854,8 +1084,8 @@ public final class TimePickerKt {
             boolean changed = startRestartGroup.changed(m3533getString2EP1pXo);
             Object rememberedValue = startRestartGroup.rememberedValue();
             if (changed || rememberedValue == Composer.Companion.getEmpty()) {
-                rememberedValue = new Function1() { // from class: androidx.compose.material3.TimePickerKt$$ExternalSyntheticLambda20
-                    @Override // kotlin.jvm.functions.Function1
+                rememberedValue = new Function1() {
+                    @Override
                     public final Object invoke(Object obj) {
                         return TimePickerKt.PeriodToggleImpl$lambda$41$lambda$40(m3533getString2EP1pXo, (SemanticsPropertyReceiver) obj);
                     }
@@ -1895,8 +1125,8 @@ public final class TimePickerKt {
             boolean z3 = i3 == 32 || ((i2 & 64) != 0 && startRestartGroup.changedInstance(timePickerState));
             Object rememberedValue2 = startRestartGroup.rememberedValue();
             if (z3 || rememberedValue2 == Composer.Companion.getEmpty()) {
-                rememberedValue2 = new Function0() { // from class: androidx.compose.material3.TimePickerKt$$ExternalSyntheticLambda21
-                    @Override // kotlin.jvm.functions.Function0
+                rememberedValue2 = new Function0() {
+                    @Override
                     public final Object invoke() {
                         return TimePickerKt.PeriodToggleImpl$lambda$46$lambda$43$lambda$42(TimePickerState.this);
                     }
@@ -1914,8 +1144,8 @@ public final class TimePickerKt {
             }
             Object rememberedValue3 = startRestartGroup.rememberedValue();
             if (z || rememberedValue3 == Composer.Companion.getEmpty()) {
-                rememberedValue3 = new Function0() { // from class: androidx.compose.material3.TimePickerKt$$ExternalSyntheticLambda23
-                    @Override // kotlin.jvm.functions.Function0
+                rememberedValue3 = new Function0() {
+                    @Override
                     public final Object invoke() {
                         return TimePickerKt.PeriodToggleImpl$lambda$46$lambda$45$lambda$44(TimePickerState.this);
                     }
@@ -1934,8 +1164,8 @@ public final class TimePickerKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.material3.TimePickerKt$$ExternalSyntheticLambda24
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return TimePickerKt.PeriodToggleImpl$lambda$47(Modifier.this, timePickerState, timePickerColors, measurePolicy, shape, shape2, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -1943,23 +1173,20 @@ public final class TimePickerKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit PeriodToggleImpl$lambda$41$lambda$40(String str, SemanticsPropertyReceiver semanticsPropertyReceiver) {
+    static final Unit PeriodToggleImpl$lambda$41$lambda$40(String str, SemanticsPropertyReceiver semanticsPropertyReceiver) {
         SemanticsPropertiesKt.setTraversalGroup(semanticsPropertyReceiver, true);
         SemanticsPropertiesKt.setContentDescription(semanticsPropertyReceiver, str);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit PeriodToggleImpl$lambda$46$lambda$43$lambda$42(TimePickerState timePickerState) {
+    static final Unit PeriodToggleImpl$lambda$46$lambda$43$lambda$42(TimePickerState timePickerState) {
         if (isPm(timePickerState)) {
             timePickerState.setHour(timePickerState.getHour() - 12);
         }
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit PeriodToggleImpl$lambda$46$lambda$45$lambda$44(TimePickerState timePickerState) {
+    static final Unit PeriodToggleImpl$lambda$46$lambda$45$lambda$44(TimePickerState timePickerState) {
         if (!isPm(timePickerState)) {
             timePickerState.setHour(timePickerState.getHour() + 12);
         }
@@ -2002,8 +1229,8 @@ public final class TimePickerKt {
             boolean z2 = (i2 & 14) == 4;
             Object rememberedValue = startRestartGroup.rememberedValue();
             if (z2 || rememberedValue == Composer.Companion.getEmpty()) {
-                rememberedValue = new Function1() { // from class: androidx.compose.material3.TimePickerKt$$ExternalSyntheticLambda16
-                    @Override // kotlin.jvm.functions.Function1
+                rememberedValue = new Function1() {
+                    @Override
                     public final Object invoke(Object obj) {
                         return TimePickerKt.ToggleItem$lambda$49$lambda$48(z, (SemanticsPropertyReceiver) obj);
                     }
@@ -2019,8 +1246,8 @@ public final class TimePickerKt {
         }
         ScopeUpdateScope endRestartGroup = composer2.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.material3.TimePickerKt$$ExternalSyntheticLambda17
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return TimePickerKt.ToggleItem$lambda$50(z, shape, function0, timePickerColors, function3, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -2028,13 +1255,11 @@ public final class TimePickerKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit ToggleItem$lambda$49$lambda$48(boolean z, SemanticsPropertyReceiver semanticsPropertyReceiver) {
+    static final Unit ToggleItem$lambda$49$lambda$48(boolean z, SemanticsPropertyReceiver semanticsPropertyReceiver) {
         SemanticsPropertiesKt.setSelected(semanticsPropertyReceiver, z);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void DisplaySeparator(final Modifier modifier, Composer composer, final int i) {
         int i2;
         Composer composer2;
@@ -2059,8 +1284,8 @@ public final class TimePickerKt {
             ComposerKt.sourceInformationMarkerStart(startRestartGroup, 113388544, "CC(remember):TimePicker.kt#9igjgp");
             Object rememberedValue = startRestartGroup.rememberedValue();
             if (rememberedValue == Composer.Companion.getEmpty()) {
-                rememberedValue = new Function1() { // from class: androidx.compose.material3.TimePickerKt$$ExternalSyntheticLambda9
-                    @Override // kotlin.jvm.functions.Function1
+                rememberedValue = new Function1() {
+                    @Override
                     public final Object invoke(Object obj) {
                         Unit unit;
                         SemanticsPropertyReceiver semanticsPropertyReceiver = (SemanticsPropertyReceiver) obj;
@@ -2116,8 +1341,8 @@ public final class TimePickerKt {
         }
         ScopeUpdateScope endRestartGroup = composer2.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.material3.TimePickerKt$$ExternalSyntheticLambda10
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return TimePickerKt.DisplaySeparator$lambda$54(Modifier.this, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -2125,10 +1350,6 @@ public final class TimePickerKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r5v14 */
-    /* renamed from: TimeSelector-SAnMeKU  reason: not valid java name */
     public static final void m3199TimeSelectorSAnMeKU(final Modifier modifier, final int i, final TimePickerState timePickerState, final int i2, final TimePickerColors timePickerColors, Composer composer, final int i3) {
         int i4;
         Composer composer2;
@@ -2174,8 +1395,8 @@ public final class TimePickerKt {
             boolean changed = startRestartGroup.changed(m3533getString2EP1pXo);
             Object rememberedValue = startRestartGroup.rememberedValue();
             if (changed || rememberedValue == Composer.Companion.getEmpty()) {
-                rememberedValue = new Function1() { // from class: androidx.compose.material3.TimePickerKt$$ExternalSyntheticLambda37
-                    @Override // kotlin.jvm.functions.Function1
+                rememberedValue = new Function1() {
+                    @Override
                     public final Object invoke(Object obj) {
                         return TimePickerKt.TimeSelector_SAnMeKU$lambda$56$lambda$55(m3533getString2EP1pXo, (SemanticsPropertyReceiver) obj);
                     }
@@ -2189,8 +1410,8 @@ public final class TimePickerKt {
             boolean z = ((i4 & 7168) == 2048) | ((i4 & 896) == 256 || ((i4 & 512) != 0 && startRestartGroup.changedInstance(timePickerState)));
             Object rememberedValue2 = startRestartGroup.rememberedValue();
             if (z || rememberedValue2 == Composer.Companion.getEmpty()) {
-                rememberedValue2 = new Function0() { // from class: androidx.compose.material3.TimePickerKt$$ExternalSyntheticLambda1
-                    @Override // kotlin.jvm.functions.Function0
+                rememberedValue2 = new Function0() {
+                    @Override
                     public final Object invoke() {
                         return TimePickerKt.TimeSelector_SAnMeKU$lambda$58$lambda$57(i2, timePickerState);
                     }
@@ -2206,8 +1427,8 @@ public final class TimePickerKt {
         }
         ScopeUpdateScope endRestartGroup = composer2.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.material3.TimePickerKt$$ExternalSyntheticLambda2
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return TimePickerKt.TimeSelector_SAnMeKU$lambda$59(Modifier.this, i, timePickerState, i2, timePickerColors, i3, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -2215,15 +1436,13 @@ public final class TimePickerKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit TimeSelector_SAnMeKU$lambda$56$lambda$55(String str, SemanticsPropertyReceiver semanticsPropertyReceiver) {
+    static final Unit TimeSelector_SAnMeKU$lambda$56$lambda$55(String str, SemanticsPropertyReceiver semanticsPropertyReceiver) {
         SemanticsPropertiesKt.m7397setRolekuIjeqM(semanticsPropertyReceiver, Role.Companion.m7383getRadioButtono7Vup1c());
         SemanticsPropertiesKt.setContentDescription(semanticsPropertyReceiver, str);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit TimeSelector_SAnMeKU$lambda$58$lambda$57(int i, TimePickerState timePickerState) {
+    static final Unit TimeSelector_SAnMeKU$lambda$58$lambda$57(int i, TimePickerState timePickerState) {
         if (!TimePickerSelectionMode.m3223equalsimpl0(i, timePickerState.mo2147getSelectionyecRtBI())) {
             timePickerState.mo2149setSelection6_8s6DQ(i);
         }
@@ -2263,8 +1482,8 @@ public final class TimePickerKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.material3.TimePickerKt$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return TimePickerKt.ClockFace$lambda$60(Modifier.this, analogTimePickerState2, timePickerColors, z, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -2273,16 +1492,15 @@ public final class TimePickerKt {
     }
 
     private static final Modifier drawSelector(Modifier modifier, final AnalogTimePickerState analogTimePickerState, final TimePickerColors timePickerColors) {
-        return DrawModifierKt.drawWithContent(modifier, new Function1() { // from class: androidx.compose.material3.TimePickerKt$$ExternalSyntheticLambda15
-            @Override // kotlin.jvm.functions.Function1
+        return DrawModifierKt.drawWithContent(modifier, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return TimePickerKt.drawSelector$lambda$61(AnalogTimePickerState.this, timePickerColors, (ContentDrawScope) obj);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit drawSelector$lambda$61(AnalogTimePickerState analogTimePickerState, TimePickerColors timePickerColors, ContentDrawScope contentDrawScope) {
+    static final Unit drawSelector$lambda$61(AnalogTimePickerState analogTimePickerState, TimePickerColors timePickerColors, ContentDrawScope contentDrawScope) {
         float f = contentDrawScope.mo434toPx0680j_4(DpOffset.m8221getXD9Ej5fM(getSelectorPos(analogTimePickerState)));
         float f2 = contentDrawScope.mo434toPx0680j_4(DpOffset.m8223getYD9Ej5fM(getSelectorPos(analogTimePickerState)));
         long m5095constructorimpl = Offset.m5095constructorimpl((Float.floatToRawIntBits(f2) & 4294967295L) | (Float.floatToRawIntBits(f) << 32));
@@ -2298,7 +1516,6 @@ public final class TimePickerKt {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void ClockText(final Modifier modifier, final AnalogTimePickerState analogTimePickerState, final int i, final boolean z, Composer composer, final int i2) {
         int i3;
         Composer composer2;
@@ -2372,8 +1589,8 @@ public final class TimePickerKt {
             boolean changed = startRestartGroup.changed(analogTimePickerState);
             Object rememberedValue5 = startRestartGroup.rememberedValue();
             if (changed || rememberedValue5 == Composer.Companion.getEmpty()) {
-                rememberedValue5 = SnapshotStateKt.derivedStateOf(new Function0() { // from class: androidx.compose.material3.TimePickerKt$$ExternalSyntheticLambda3
-                    @Override // kotlin.jvm.functions.Function0
+                rememberedValue5 = SnapshotStateKt.derivedStateOf(new Function0() {
+                    @Override
                     public final Object invoke() {
                         return Boolean.valueOf(TimePickerKt.ClockText$lambda$74$lambda$73(AnalogTimePickerState.this, density, mutableState3));
                     }
@@ -2386,8 +1603,8 @@ public final class TimePickerKt {
             ComposerKt.sourceInformationMarkerStart(startRestartGroup, -1151471560, "CC(remember):TimePicker.kt#9igjgp");
             Object rememberedValue6 = startRestartGroup.rememberedValue();
             if (rememberedValue6 == Composer.Companion.getEmpty()) {
-                rememberedValue6 = new Function1() { // from class: androidx.compose.material3.TimePickerKt$$ExternalSyntheticLambda4
-                    @Override // kotlin.jvm.functions.Function1
+                rememberedValue6 = new Function1() {
+                    @Override
                     public final Object invoke(Object obj) {
                         return TimePickerKt.ClockText$lambda$77$lambda$76(MutableState.this, mutableState3, mutableState, (LayoutCoordinates) obj);
                     }
@@ -2400,8 +1617,8 @@ public final class TimePickerKt {
             boolean changedInstance = startRestartGroup.changedInstance(coroutineScope) | startRestartGroup.changedInstance(analogTimePickerState) | startRestartGroup.changed(mo434toPx0680j_4) | ((i4 & 7168) == 2048) | startRestartGroup.changed(state);
             Object rememberedValue7 = startRestartGroup.rememberedValue();
             if (changedInstance || rememberedValue7 == Composer.Companion.getEmpty()) {
-                Function1 function1 = new Function1() { // from class: androidx.compose.material3.TimePickerKt$$ExternalSyntheticLambda5
-                    @Override // kotlin.jvm.functions.Function1
+                Function1 function1 = new Function1() {
+                    @Override
                     public final Object invoke(Object obj) {
                         return TimePickerKt.ClockText$lambda$80$lambda$79(CoroutineScope.this, analogTimePickerState, mo434toPx0680j_4, z, mutableState, mutableState2, state, (SemanticsPropertyReceiver) obj);
                     }
@@ -2445,8 +1662,8 @@ public final class TimePickerKt {
             boolean changed2 = startRestartGroup.changed(m3206numberContentDescriptiondSwYdS4);
             Object rememberedValue8 = startRestartGroup.rememberedValue();
             if (changed2 || rememberedValue8 == Composer.Companion.getEmpty()) {
-                rememberedValue8 = new Function1() { // from class: androidx.compose.material3.TimePickerKt$$ExternalSyntheticLambda6
-                    @Override // kotlin.jvm.functions.Function1
+                rememberedValue8 = new Function1() {
+                    @Override
                     public final Object invoke(Object obj) {
                         return TimePickerKt.ClockText$lambda$83$lambda$82$lambda$81(m3206numberContentDescriptiondSwYdS4, (SemanticsPropertyReceiver) obj);
                     }
@@ -2468,8 +1685,8 @@ public final class TimePickerKt {
         }
         ScopeUpdateScope endRestartGroup = composer2.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.material3.TimePickerKt$$ExternalSyntheticLambda7
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return TimePickerKt.ClockText$lambda$84(Modifier.this, analogTimePickerState, i, z, i2, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -2477,7 +1694,6 @@ public final class TimePickerKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final long ClockText$lambda$64(MutableState<Offset> mutableState) {
         return mutableState.getValue().m5113unboximpl();
     }
@@ -2486,7 +1702,6 @@ public final class TimePickerKt {
         mutableState.setValue(Offset.m5092boximpl(j));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final long ClockText$lambda$67(MutableState<IntOffset> mutableState) {
         return mutableState.getValue().m8297unboximpl();
     }
@@ -2499,16 +1714,14 @@ public final class TimePickerKt {
         return mutableState.getValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean ClockText$lambda$74$lambda$73(AnalogTimePickerState analogTimePickerState, Density density, MutableState mutableState) {
+    static final boolean ClockText$lambda$74$lambda$73(AnalogTimePickerState analogTimePickerState, Density density, MutableState mutableState) {
         long selectorPos = getSelectorPos(analogTimePickerState);
         float mo434toPx0680j_4 = density.mo434toPx0680j_4(DpOffset.m8221getXD9Ej5fM(selectorPos));
         float mo434toPx0680j_42 = density.mo434toPx0680j_4(DpOffset.m8223getYD9Ej5fM(selectorPos));
         return ClockText$lambda$70(mutableState).m5129containsk4lQ0M(Offset.m5095constructorimpl((Float.floatToRawIntBits(mo434toPx0680j_42) & 4294967295L) | (Float.floatToRawIntBits(mo434toPx0680j_4) << 32)));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit ClockText$lambda$77$lambda$76(MutableState mutableState, MutableState mutableState2, MutableState mutableState3, LayoutCoordinates layoutCoordinates) {
+    static final Unit ClockText$lambda$77$lambda$76(MutableState mutableState, MutableState mutableState2, MutableState mutableState3, LayoutCoordinates layoutCoordinates) {
         LayoutCoordinates parentCoordinates = layoutCoordinates.getParentCoordinates();
         ClockText$lambda$68(mutableState, parentCoordinates != null ? IntSizeKt.m8337getCenterozmzZPI(parentCoordinates.mo6826getSizeYbymL2g()) : IntOffset.Companion.m8299getZeronOccac());
         mutableState2.setValue(LayoutCoordinatesKt.boundsInParent(layoutCoordinates));
@@ -2516,10 +1729,9 @@ public final class TimePickerKt {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit ClockText$lambda$80$lambda$79(final CoroutineScope coroutineScope, final AnalogTimePickerState analogTimePickerState, final float f, final boolean z, final MutableState mutableState, final MutableState mutableState2, State state, SemanticsPropertyReceiver semanticsPropertyReceiver) {
-        SemanticsPropertiesKt.onClick$default(semanticsPropertyReceiver, null, new Function0() { // from class: androidx.compose.material3.TimePickerKt$$ExternalSyntheticLambda28
-            @Override // kotlin.jvm.functions.Function0
+    static final Unit ClockText$lambda$80$lambda$79(final CoroutineScope coroutineScope, final AnalogTimePickerState analogTimePickerState, final float f, final boolean z, final MutableState mutableState, final MutableState mutableState2, State state, SemanticsPropertyReceiver semanticsPropertyReceiver) {
+        SemanticsPropertiesKt.onClick$default(semanticsPropertyReceiver, null, new Function0() {
+            @Override
             public final Object invoke() {
                 return Boolean.valueOf(TimePickerKt.ClockText$lambda$80$lambda$79$lambda$78(CoroutineScope.this, analogTimePickerState, f, z, mutableState, mutableState2));
             }
@@ -2528,20 +1740,16 @@ public final class TimePickerKt {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean ClockText$lambda$80$lambda$79$lambda$78(CoroutineScope coroutineScope, AnalogTimePickerState analogTimePickerState, float f, boolean z, MutableState mutableState, MutableState mutableState2) {
+    static final boolean ClockText$lambda$80$lambda$79$lambda$78(CoroutineScope coroutineScope, AnalogTimePickerState analogTimePickerState, float f, boolean z, MutableState mutableState, MutableState mutableState2) {
         BuildersKt__Builders_commonKt.launch$default(coroutineScope, null, null, new TimePickerKt$ClockText$2$1$1$1(analogTimePickerState, f, z, mutableState, mutableState2, null), 3, null);
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit ClockText$lambda$83$lambda$82$lambda$81(String str, SemanticsPropertyReceiver semanticsPropertyReceiver) {
+    static final Unit ClockText$lambda$83$lambda$82$lambda$81(String str, SemanticsPropertyReceiver semanticsPropertyReceiver) {
         SemanticsPropertiesKt.setContentDescription(semanticsPropertyReceiver, str);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: timeInputOnChange-_K77t-0  reason: not valid java name */
     public static final void m3208timeInputOnChange_K77t0(int i, TimePickerState timePickerState, TextFieldValue textFieldValue, TextFieldValue textFieldValue2, int i2, Ref<Boolean> ref, Function1<? super TextFieldValue, Unit> function1) {
         int parseInt;
         int i3 = 0;
@@ -2594,440 +1802,23 @@ public final class TimePickerKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* JADX WARN: Code restructure failed: missing block: B:162:0x06c5, code lost:
-        if (r8.changedInstance(r5) != false) goto L110;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:170:0x06d7  */
-    /* JADX WARN: Removed duplicated region for block: B:171:0x06d9  */
-    /* JADX WARN: Removed duplicated region for block: B:179:0x0706  */
-    /* JADX WARN: Removed duplicated region for block: B:181:0x070c  */
-    /* JADX WARN: Removed duplicated region for block: B:184:0x0718  */
-    /* JADX WARN: Removed duplicated region for block: B:186:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:36:0x0070  */
-    /* JADX WARN: Removed duplicated region for block: B:37:0x0073  */
-    /* JADX WARN: Removed duplicated region for block: B:49:0x0090  */
-    /* JADX WARN: Removed duplicated region for block: B:50:0x0093  */
-    /* JADX WARN: Removed duplicated region for block: B:59:0x00a9  */
-    /* JADX WARN: Removed duplicated region for block: B:60:0x00ab  */
-    /* JADX WARN: Removed duplicated region for block: B:70:0x00c5  */
-    /* JADX WARN: Removed duplicated region for block: B:71:0x00ca  */
-    /* JADX WARN: Removed duplicated region for block: B:80:0x00e3  */
-    /* JADX WARN: Removed duplicated region for block: B:81:0x00e6  */
-    /* JADX WARN: Removed duplicated region for block: B:90:0x0100  */
-    /* JADX WARN: Removed duplicated region for block: B:91:0x0102  */
-    /* JADX WARN: Removed duplicated region for block: B:94:0x010b  */
-    /* renamed from: TimePickerTextField-1vLObsk  reason: not valid java name */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final void m3198TimePickerTextField1vLObsk(final Modifier modifier, final TextFieldValue textFieldValue, final Function1<? super TextFieldValue, Unit> function1, TimePickerState timePickerState, final int i, KeyboardOptions keyboardOptions, KeyboardActions keyboardActions, final TimePickerColors timePickerColors, Composer composer, final int i2, final int i3) {
-        int i4;
-        int i5;
-        Object obj;
-        int i6;
-        Object obj2;
-        final KeyboardActions keyboardActions2;
-        final KeyboardOptions keyboardOptions2;
-        ScopeUpdateScope endRestartGroup;
-        int i7;
-        int i8;
-        Composer composer2;
-        final MutableInteractionSource mutableInteractionSource;
-        FocusRequester focusRequester;
-        int m3454constructorimpl;
-        int m3454constructorimpl2;
-        boolean z;
-        boolean z2;
-        TimePickerKt$TimePickerTextField$2$1 rememberedValue;
-        int minute;
-        TimePickerState timePickerState2 = timePickerState;
-        Composer startRestartGroup = composer.startRestartGroup(1299172990);
-        ComposerKt.sourceInformation(startRestartGroup, "C(TimePickerTextField)N(modifier,value,onValueChange,state,selection:c#material3.TimePickerSelectionMode,keyboardOptions,keyboardActions,colors)1867@72322L39,1868@72387L29,1870@72477L243,1876@72773L3414,1962@76225L103,1962@76193L135:TimePicker.kt#uh7d8r");
-        if ((i3 & 1) != 0) {
-            i4 = i2 | 6;
-        } else if ((i2 & 6) == 0) {
-            i4 = (startRestartGroup.changed(modifier) ? 4 : 2) | i2;
-        } else {
-            i4 = i2;
-        }
-        if ((i3 & 2) != 0) {
-            i4 |= 48;
-        } else if ((i2 & 48) == 0) {
-            i4 |= startRestartGroup.changed(textFieldValue) ? 32 : 16;
-        }
-        if ((i3 & 4) != 0) {
-            i4 |= RendererCapabilities.DECODER_SUPPORT_MASK;
-        } else if ((i2 & RendererCapabilities.DECODER_SUPPORT_MASK) == 0) {
-            i4 |= startRestartGroup.changedInstance(function1) ? 256 : 128;
-            if ((i3 & 8) == 0) {
-                i4 |= 3072;
-            } else if ((i2 & 3072) == 0) {
-                i4 |= (i2 & 4096) == 0 ? startRestartGroup.changed(timePickerState2) : startRestartGroup.changedInstance(timePickerState2) ? 2048 : 1024;
-            }
-            if ((i3 & 16) == 0) {
-                i4 |= 24576;
-            } else if ((i2 & 24576) == 0) {
-                i4 |= startRestartGroup.changed(i) ? 16384 : 8192;
-            }
-            i5 = i3 & 32;
-            if (i5 == 0) {
-                i4 |= ProfileVerifier.CompilationStatus.RESULT_CODE_ERROR_CANT_WRITE_PROFILE_VERIFICATION_RESULT_CACHE_FILE;
-            } else if ((196608 & i2) == 0) {
-                obj = keyboardOptions;
-                i4 |= startRestartGroup.changed(obj) ? 131072 : 65536;
-                i6 = i3 & 64;
-                if (i6 != 0) {
-                    i4 |= 1572864;
-                    obj2 = keyboardActions;
-                } else {
-                    obj2 = keyboardActions;
-                    if ((i2 & 1572864) == 0) {
-                        i4 |= startRestartGroup.changed(obj2) ? 1048576 : 524288;
-                    }
-                }
-                if ((i3 & 128) != 0) {
-                    i4 |= 12582912;
-                } else if ((i2 & 12582912) == 0) {
-                    i4 |= startRestartGroup.changed(timePickerColors) ? 8388608 : 4194304;
-                }
-                if (!startRestartGroup.shouldExecute((4793491 & i4) != 4793490, i4 & 1)) {
-                    startRestartGroup.skipToGroupEnd();
-                    keyboardActions2 = obj2;
-                    keyboardOptions2 = obj;
-                } else {
-                    KeyboardOptions keyboardOptions3 = i5 != 0 ? KeyboardOptions.Companion.getDefault() : obj;
-                    KeyboardActions keyboardActions3 = i6 != 0 ? KeyboardActions.Companion.getDefault() : obj2;
-                    if (ComposerKt.isTraceInProgress()) {
-                        ComposerKt.traceEventStart(1299172990, i4, -1, "androidx.compose.material3.TimePickerTextField (TimePicker.kt:1866)");
-                    }
-                    ComposerKt.sourceInformationMarkerStart(startRestartGroup, -1330225659, "CC(remember):TimePicker.kt#9igjgp");
-                    Object rememberedValue2 = startRestartGroup.rememberedValue();
-                    if (rememberedValue2 == Composer.Companion.getEmpty()) {
-                        rememberedValue2 = InteractionSourceKt.MutableInteractionSource();
-                        startRestartGroup.updateRememberedValue(rememberedValue2);
-                    }
-                    MutableInteractionSource mutableInteractionSource2 = (MutableInteractionSource) rememberedValue2;
-                    ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-                    ComposerKt.sourceInformationMarkerStart(startRestartGroup, -1330223589, "CC(remember):TimePicker.kt#9igjgp");
-                    Object rememberedValue3 = startRestartGroup.rememberedValue();
-                    if (rememberedValue3 == Composer.Companion.getEmpty()) {
-                        rememberedValue3 = new FocusRequester();
-                        startRestartGroup.updateRememberedValue(rememberedValue3);
-                    }
-                    FocusRequester focusRequester2 = (FocusRequester) rememberedValue3;
-                    ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-                    final TextFieldColors m2793colors0hiis_0 = OutlinedTextFieldDefaults.INSTANCE.m2793colors0hiis_0(timePickerColors.m3180timeSelectorContentColorvNxB06k$material3(true), 0L, 0L, 0L, timePickerColors.m3179timeSelectorContainerColorvNxB06k$material3(true), timePickerColors.m3179timeSelectorContainerColorvNxB06k$material3(true), 0L, 0L, 0L, 0L, null, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, 0L, startRestartGroup, 0, 0, 0, 0, 3072, 2147483598, 4095);
-                    boolean m3223equalsimpl0 = TimePickerSelectionMode.m3223equalsimpl0(i, timePickerState2.mo2147getSelectionyecRtBI());
-                    ComposerKt.sourceInformationMarkerStart(startRestartGroup, -483455358, "CC(Column)P(2,3,1)87@4442L61,88@4508L133:Column.kt#2w3rfo");
-                    MeasurePolicy columnMeasurePolicy = ColumnKt.columnMeasurePolicy(Arrangement.INSTANCE.getTop(), Alignment.Companion.getStart(), startRestartGroup, 0);
-                    ComposerKt.sourceInformationMarkerStart(startRestartGroup, -1323940314, "CC(Layout)P(!1,2)79@3206L23,82@3357L359:Layout.kt#80mrfh");
-                    int currentCompositeKeyHash = ComposablesKt.getCurrentCompositeKeyHash(startRestartGroup, 0);
-                    CompositionLocalMap currentCompositionLocalMap = startRestartGroup.getCurrentCompositionLocalMap();
-                    Modifier materializeModifier = ComposedModifierKt.materializeModifier(startRestartGroup, modifier);
-                    Function0<ComposeUiNode> constructor = ComposeUiNode.Companion.getConstructor();
-                    ComposerKt.sourceInformationMarkerStart(startRestartGroup, -692256719, "CC(ReusableComposeNode)P(1,2)355@14017L9:Composables.kt#9igjgp");
-                    if (!(startRestartGroup.getApplier() instanceof Applier)) {
-                        ComposablesKt.invalidApplier();
-                    }
-                    startRestartGroup.startReusableNode();
-                    if (startRestartGroup.getInserting()) {
-                        startRestartGroup.createNode(constructor);
-                    } else {
-                        startRestartGroup.useNode();
-                    }
-                    Composer m4467constructorimpl = Updater.m4467constructorimpl(startRestartGroup);
-                    Updater.m4475setimpl(m4467constructorimpl, columnMeasurePolicy, ComposeUiNode.Companion.getSetMeasurePolicy());
-                    Updater.m4475setimpl(m4467constructorimpl, currentCompositionLocalMap, ComposeUiNode.Companion.getSetResolvedCompositionLocals());
-                    Function2<ComposeUiNode, Integer, Unit> setCompositeKeyHash = ComposeUiNode.Companion.getSetCompositeKeyHash();
-                    if (m4467constructorimpl.getInserting() || !Intrinsics.areEqual(m4467constructorimpl.rememberedValue(), Integer.valueOf(currentCompositeKeyHash))) {
-                        m4467constructorimpl.updateRememberedValue(Integer.valueOf(currentCompositeKeyHash));
-                        m4467constructorimpl.apply(Integer.valueOf(currentCompositeKeyHash), setCompositeKeyHash);
-                    }
-                    Updater.m4475setimpl(m4467constructorimpl, materializeModifier, ComposeUiNode.Companion.getSetModifier());
-                    ComposerKt.sourceInformationMarkerStart(startRestartGroup, -384672921, "C89@4556L9:Column.kt#2w3rfo");
-                    ColumnScopeInstance columnScopeInstance = ColumnScopeInstance.INSTANCE;
-                    ComposerKt.sourceInformationMarkerStart(startRestartGroup, 2023499365, "C1893@73347L240,1901@73597L2050,1948@75744L2,1950@75783L244,1957@76094L5,1958@76165L5,1947@75657L524:TimePicker.kt#uh7d8r");
-                    if (!m3223equalsimpl0) {
-                        startRestartGroup.startReplaceGroup(2023424468);
-                        ComposerKt.sourceInformation(startRestartGroup, "1878@72840L450");
-                        Modifier m1119sizeVpY3zN4 = SizeKt.m1119sizeVpY3zN4(Modifier.Companion, TimeInputTokens.INSTANCE.m4255getTimeFieldContainerWidthD9Ej5fM(), TimeInputTokens.INSTANCE.m4254getTimeFieldContainerHeightD9Ej5fM());
-                        if (TimePickerSelectionMode.m3223equalsimpl0(i, TimePickerSelectionMode.Companion.m3227getHouryecRtBI())) {
-                            minute = getHourForDisplay(timePickerState2);
-                        } else {
-                            minute = timePickerState2.getMinute();
-                        }
-                        int i9 = i4 >> 3;
-                        int i10 = (i9 & 7168) | (i9 & 896) | 6 | ((i4 >> 9) & 57344);
-                        int i11 = i4;
-                        int i12 = minute;
-                        i7 = i11;
-                        composer2 = startRestartGroup;
-                        mutableInteractionSource = mutableInteractionSource2;
-                        focusRequester = focusRequester2;
-                        m3199TimeSelectorSAnMeKU(m1119sizeVpY3zN4, i12, timePickerState2, i, timePickerColors, composer2, i10);
-                        i8 = i;
-                        composer2.endReplaceGroup();
-                    } else {
-                        i7 = i4;
-                        i8 = i;
-                        composer2 = startRestartGroup;
-                        mutableInteractionSource = mutableInteractionSource2;
-                        focusRequester = focusRequester2;
-                        composer2.startReplaceGroup(2023879982);
-                        composer2.endReplaceGroup();
-                    }
-                    if (TimePickerSelectionMode.m3223equalsimpl0(i8, TimePickerSelectionMode.Companion.m3228getMinuteyecRtBI())) {
-                        Strings.Companion companion = Strings.Companion;
-                        m3454constructorimpl = Strings.m3454constructorimpl(R.string.m3c_time_picker_minute_text_field);
-                    } else {
-                        Strings.Companion companion2 = Strings.Companion;
-                        m3454constructorimpl = Strings.m3454constructorimpl(R.string.m3c_time_picker_hour_text_field);
-                    }
-                    final String m3533getString2EP1pXo = Strings_androidKt.m3533getString2EP1pXo(m3454constructorimpl, composer2, 0);
-                    Modifier visible = visible(Modifier.Companion, m3223equalsimpl0);
-                    ComposerKt.sourceInformationMarkerStart(composer2, 733328855, "CC(Box)P(2,1,3)71@3423L130:Box.kt#2w3rfo");
-                    MeasurePolicy maybeCachedBoxMeasurePolicy = BoxKt.maybeCachedBoxMeasurePolicy(Alignment.Companion.getTopStart(), false);
-                    ComposerKt.sourceInformationMarkerStart(composer2, -1323940314, "CC(Layout)P(!1,2)79@3206L23,82@3357L359:Layout.kt#80mrfh");
-                    int currentCompositeKeyHash2 = ComposablesKt.getCurrentCompositeKeyHash(composer2, 0);
-                    CompositionLocalMap currentCompositionLocalMap2 = composer2.getCurrentCompositionLocalMap();
-                    Modifier materializeModifier2 = ComposedModifierKt.materializeModifier(composer2, visible);
-                    Function0<ComposeUiNode> constructor2 = ComposeUiNode.Companion.getConstructor();
-                    ComposerKt.sourceInformationMarkerStart(composer2, -692256719, "CC(ReusableComposeNode)P(1,2)355@14017L9:Composables.kt#9igjgp");
-                    if (!(composer2.getApplier() instanceof Applier)) {
-                        ComposablesKt.invalidApplier();
-                    }
-                    composer2.startReusableNode();
-                    if (composer2.getInserting()) {
-                        composer2.createNode(constructor2);
-                    } else {
-                        composer2.useNode();
-                    }
-                    Composer m4467constructorimpl2 = Updater.m4467constructorimpl(composer2);
-                    Updater.m4475setimpl(m4467constructorimpl2, maybeCachedBoxMeasurePolicy, ComposeUiNode.Companion.getSetMeasurePolicy());
-                    Updater.m4475setimpl(m4467constructorimpl2, currentCompositionLocalMap2, ComposeUiNode.Companion.getSetResolvedCompositionLocals());
-                    Function2<ComposeUiNode, Integer, Unit> setCompositeKeyHash2 = ComposeUiNode.Companion.getSetCompositeKeyHash();
-                    if (m4467constructorimpl2.getInserting() || !Intrinsics.areEqual(m4467constructorimpl2.rememberedValue(), Integer.valueOf(currentCompositeKeyHash2))) {
-                        m4467constructorimpl2.updateRememberedValue(Integer.valueOf(currentCompositeKeyHash2));
-                        m4467constructorimpl2.apply(Integer.valueOf(currentCompositeKeyHash2), setCompositeKeyHash2);
-                    }
-                    Updater.m4475setimpl(m4467constructorimpl2, materializeModifier2, ComposeUiNode.Companion.getSetModifier());
-                    ComposerKt.sourceInformationMarkerStart(composer2, -2146730711, "C72@3468L9:Box.kt#2w3rfo");
-                    BoxScopeInstance boxScopeInstance = BoxScopeInstance.INSTANCE;
-                    ComposerKt.sourceInformationMarkerStart(composer2, 1787852671, "C1908@73940L48,1912@74190L7,1919@74491L11,1920@74559L11,1924@74721L916,1902@73643L1994:TimePicker.kt#uh7d8r");
-                    Modifier m1119sizeVpY3zN42 = SizeKt.m1119sizeVpY3zN4(FocusRequesterModifierKt.focusRequester(Modifier.Companion, focusRequester), TimeInputTokens.INSTANCE.m4255getTimeFieldContainerWidthD9Ej5fM(), TimeInputTokens.INSTANCE.m4254getTimeFieldContainerHeightD9Ej5fM());
-                    ComposerKt.sourceInformationMarkerStart(composer2, 1443153546, "CC(remember):TimePicker.kt#9igjgp");
-                    boolean changed = composer2.changed(m3533getString2EP1pXo);
-                    Object rememberedValue4 = composer2.rememberedValue();
-                    if (changed || rememberedValue4 == Composer.Companion.getEmpty()) {
-                        rememberedValue4 = new Function1() { // from class: androidx.compose.material3.TimePickerKt$$ExternalSyntheticLambda33
-                            @Override // kotlin.jvm.functions.Function1
-                            public final Object invoke(Object obj3) {
-                                return TimePickerKt.TimePickerTextField_1vLObsk$lambda$92$lambda$89$lambda$88$lambda$87(m3533getString2EP1pXo, (SemanticsPropertyReceiver) obj3);
-                            }
-                        };
-                        composer2.updateRememberedValue(rememberedValue4);
-                    }
-                    ComposerKt.sourceInformationMarkerEnd(composer2);
-                    Modifier semantics$default = SemanticsModifierKt.semantics$default(m1119sizeVpY3zN42, false, (Function1) rememberedValue4, 1, null);
-                    ComposerKt.sourceInformationMarkerStart(composer2, 2023513938, "CC(<get-current>):CompositionLocal.kt#9igjgp");
-                    Object consume = composer2.consume(TextKt.getLocalTextStyle());
-                    ComposerKt.sourceInformationMarkerEnd(composer2);
-                    int i13 = i7 >> 3;
-                    int i14 = i7 << 3;
-                    FocusRequester focusRequester3 = focusRequester;
-                    int i15 = i7;
-                    Composer composer3 = composer2;
-                    KeyboardOptions keyboardOptions4 = keyboardOptions3;
-                    KeyboardActions keyboardActions4 = keyboardActions3;
-                    BasicTextFieldKt.BasicTextField(textFieldValue, function1, semantics$default, true, false, (TextStyle) consume, keyboardOptions4, keyboardActions4, true, 0, 0, (VisualTransformation) null, (Function1<? super TextLayoutResult, Unit>) null, mutableInteractionSource, Brush.Companion.m5304verticalGradient8A3gB4$default(Brush.Companion, new Pair[]{TuplesKt.to(Float.valueOf(0.0f), Color.m5338boximpl(Color.Companion.m5383getTransparent0d7_KjU())), TuplesKt.to(Float.valueOf(0.1f), Color.m5338boximpl(Color.Companion.m5383getTransparent0d7_KjU())), TuplesKt.to(Float.valueOf(0.1f), Color.m5338boximpl(MaterialTheme.INSTANCE.getColorScheme(composer2, 6).m2322getPrimary0d7_KjU())), TuplesKt.to(Float.valueOf(0.9f), Color.m5338boximpl(MaterialTheme.INSTANCE.getColorScheme(composer2, 6).m2322getPrimary0d7_KjU())), TuplesKt.to(Float.valueOf(0.9f), Color.m5338boximpl(Color.Companion.m5383getTransparent0d7_KjU())), TuplesKt.to(Float.valueOf(1.0f), Color.m5338boximpl(Color.Companion.m5383getTransparent0d7_KjU()))}, 0.0f, 0.0f, 0, 14, (Object) null), (Function3<? super Function2<? super Composer, ? super Integer, Unit>, ? super Composer, ? super Integer, Unit>) ComposableLambdaKt.rememberComposableLambda(1007938103, true, new Function3<Function2<? super Composer, ? super Integer, ? extends Unit>, Composer, Integer, Unit>() { // from class: androidx.compose.material3.TimePickerKt$TimePickerTextField$1$1$2
-                        @Override // kotlin.jvm.functions.Function3
-                        public /* bridge */ /* synthetic */ Unit invoke(Function2<? super Composer, ? super Integer, ? extends Unit> function2, Composer composer4, Integer num) {
-                            invoke((Function2<? super Composer, ? super Integer, Unit>) function2, composer4, num.intValue());
-                            return Unit.INSTANCE;
-                        }
-
-                        public final void invoke(Function2<? super Composer, ? super Integer, Unit> function2, Composer composer4, int i16) {
-                            Function2<? super Composer, ? super Integer, Unit> function22;
-                            int i17;
-                            ComposerKt.sourceInformation(composer4, "CN(it)1934@75201L403,1925@74765L858:TimePicker.kt#uh7d8r");
-                            if ((i16 & 6) == 0) {
-                                function22 = function2;
-                                i17 = i16 | (composer4.changedInstance(function22) ? 4 : 2);
-                            } else {
-                                function22 = function2;
-                                i17 = i16;
-                            }
-                            if (!composer4.shouldExecute((i17 & 19) != 18, i17 & 1)) {
-                                composer4.skipToGroupEnd();
-                                return;
-                            }
-                            if (ComposerKt.isTraceInProgress()) {
-                                ComposerKt.traceEventStart(1007938103, i17, -1, "androidx.compose.material3.TimePickerTextField.<anonymous>.<anonymous>.<anonymous> (TimePicker.kt:1925)");
-                            }
-                            OutlinedTextFieldDefaults outlinedTextFieldDefaults = OutlinedTextFieldDefaults.INSTANCE;
-                            String text = TextFieldValue.this.getText();
-                            VisualTransformation none = VisualTransformation.Companion.getNone();
-                            PaddingValues m1043PaddingValues0680j_4 = PaddingKt.m1043PaddingValues0680j_4(Dp.m8160constructorimpl(0.0f));
-                            TextFieldColors textFieldColors = m2793colors0hiis_0;
-                            final MutableInteractionSource mutableInteractionSource3 = mutableInteractionSource;
-                            final TextFieldColors textFieldColors2 = m2793colors0hiis_0;
-                            outlinedTextFieldDefaults.DecorationBox(text, function22, true, true, none, mutableInteractionSource, false, null, null, null, null, null, null, null, textFieldColors, m1043PaddingValues0680j_4, ComposableLambdaKt.rememberComposableLambda(769667466, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.TimePickerKt$TimePickerTextField$1$1$2.1
-                                @Override // kotlin.jvm.functions.Function2
-                                public /* bridge */ /* synthetic */ Unit invoke(Composer composer5, Integer num) {
-                                    invoke(composer5, num.intValue());
-                                    return Unit.INSTANCE;
-                                }
-
-                                public final void invoke(Composer composer5, int i18) {
-                                    ComposerKt.sourceInformation(composer5, "C1939@75496L5,1935@75253L329:TimePicker.kt#uh7d8r");
-                                    if (!composer5.shouldExecute((i18 & 3) != 2, i18 & 1)) {
-                                        composer5.skipToGroupEnd();
-                                        return;
-                                    }
-                                    if (ComposerKt.isTraceInProgress()) {
-                                        ComposerKt.traceEventStart(769667466, i18, -1, "androidx.compose.material3.TimePickerTextField.<anonymous>.<anonymous>.<anonymous>.<anonymous> (TimePicker.kt:1935)");
-                                    }
-                                    OutlinedTextFieldDefaults.INSTANCE.m2791Container4EFweAY(true, false, MutableInteractionSource.this, null, textFieldColors2, ShapesKt.getValue(TimeInputTokens.INSTANCE.getTimeFieldContainerShape(), composer5, 6), 0.0f, 0.0f, composer5, 100663734, 200);
-                                    if (ComposerKt.isTraceInProgress()) {
-                                        ComposerKt.traceEventEnd();
-                                    }
-                                }
-                            }, composer4, 54), composer4, ((i17 << 3) & 112) | 224640, 14352384, 16320);
-                            if (ComposerKt.isTraceInProgress()) {
-                                ComposerKt.traceEventEnd();
-                            }
-                        }
-                    }, composer2, 54), composer3, (i13 & 112) | (i13 & 14) | 100666368 | (3670016 & i14) | (i14 & 29360128), 199680, 7696);
-                    ComposerKt.sourceInformationMarkerEnd(composer3);
-                    ComposerKt.sourceInformationMarkerEnd(composer3);
-                    composer3.endNode();
-                    ComposerKt.sourceInformationMarkerEnd(composer3);
-                    ComposerKt.sourceInformationMarkerEnd(composer3);
-                    ComposerKt.sourceInformationMarkerEnd(composer3);
-                    Modifier m1010offsetVpY3zN4$default = OffsetKt.m1010offsetVpY3zN4$default(Modifier.Companion, 0.0f, SupportLabelTop, 1, null);
-                    ComposerKt.sourceInformationMarkerStart(composer3, 1173743318, "CC(remember):TimePicker.kt#9igjgp");
-                    Object rememberedValue5 = composer3.rememberedValue();
-                    if (rememberedValue5 == Composer.Companion.getEmpty()) {
-                        rememberedValue5 = new Function1() { // from class: androidx.compose.material3.TimePickerKt$$ExternalSyntheticLambda34
-                            @Override // kotlin.jvm.functions.Function1
-                            public final Object invoke(Object obj3) {
-                                Unit unit;
-                                SemanticsPropertyReceiver semanticsPropertyReceiver = (SemanticsPropertyReceiver) obj3;
-                                unit = Unit.INSTANCE;
-                                return unit;
-                            }
-                        };
-                        composer3.updateRememberedValue(rememberedValue5);
-                    }
-                    ComposerKt.sourceInformationMarkerEnd(composer3);
-                    Modifier clearAndSetSemantics = SemanticsModifierKt.clearAndSetSemantics(m1010offsetVpY3zN4$default, (Function1) rememberedValue5);
-                    if (TimePickerSelectionMode.m3223equalsimpl0(i, TimePickerSelectionMode.Companion.m3227getHouryecRtBI())) {
-                        Strings.Companion companion3 = Strings.Companion;
-                        m3454constructorimpl2 = Strings.m3454constructorimpl(R.string.m3c_time_picker_hour);
-                    } else {
-                        Strings.Companion companion4 = Strings.Companion;
-                        m3454constructorimpl2 = Strings.m3454constructorimpl(R.string.m3c_time_picker_minute);
-                    }
-                    TextKt.m3157TextNvy7gAk(Strings_androidKt.m3533getString2EP1pXo(m3454constructorimpl2, composer3, 0), clearAndSetSemantics, ColorSchemeKt.getValue(TimeInputTokens.INSTANCE.getTimeFieldSupportingTextColor(), composer3, 6), null, 0L, null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, TypographyKt.getValue(TimeInputTokens.INSTANCE.getTimeFieldSupportingTextFont(), composer3, 6), composer3, 0, 0, 131064);
-                    startRestartGroup = composer3;
-                    ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-                    ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-                    startRestartGroup.endNode();
-                    ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-                    ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-                    ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-                    TimePickerSelectionMode m3220boximpl = TimePickerSelectionMode.m3220boximpl(timePickerState.mo2147getSelectionyecRtBI());
-                    ComposerKt.sourceInformationMarkerStart(startRestartGroup, -1330100699, "CC(remember):TimePicker.kt#9igjgp");
-                    if ((i15 & 7168) != 2048) {
-                        if ((i15 & 4096) != 0) {
-                            timePickerState2 = timePickerState;
-                        } else {
-                            timePickerState2 = timePickerState;
-                        }
-                        z = false;
-                        z2 = ((i15 & 57344) != 16384) | z;
-                        rememberedValue = startRestartGroup.rememberedValue();
-                        if (!z2 || rememberedValue == Composer.Companion.getEmpty()) {
-                            rememberedValue = new TimePickerKt$TimePickerTextField$2$1(timePickerState2, i, focusRequester3, null);
-                            startRestartGroup.updateRememberedValue(rememberedValue);
-                        }
-                        ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-                        EffectsKt.LaunchedEffect(m3220boximpl, (Function2) rememberedValue, startRestartGroup, 0);
-                        if (ComposerKt.isTraceInProgress()) {
-                            ComposerKt.traceEventEnd();
-                        }
-                        keyboardActions2 = keyboardActions4;
-                        keyboardOptions2 = keyboardOptions4;
-                    } else {
-                        timePickerState2 = timePickerState;
-                    }
-                    z = true;
-                    z2 = ((i15 & 57344) != 16384) | z;
-                    rememberedValue = startRestartGroup.rememberedValue();
-                    if (!z2) {
-                    }
-                    rememberedValue = new TimePickerKt$TimePickerTextField$2$1(timePickerState2, i, focusRequester3, null);
-                    startRestartGroup.updateRememberedValue(rememberedValue);
-                    ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-                    EffectsKt.LaunchedEffect(m3220boximpl, (Function2) rememberedValue, startRestartGroup, 0);
-                    if (ComposerKt.isTraceInProgress()) {
-                    }
-                    keyboardActions2 = keyboardActions4;
-                    keyboardOptions2 = keyboardOptions4;
-                }
-                endRestartGroup = startRestartGroup.endRestartGroup();
-                if (endRestartGroup != null) {
-                    final TimePickerState timePickerState3 = timePickerState2;
-                    endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.material3.TimePickerKt$$ExternalSyntheticLambda35
-                        @Override // kotlin.jvm.functions.Function2
-                        public final Object invoke(Object obj3, Object obj4) {
-                            return TimePickerKt.TimePickerTextField_1vLObsk$lambda$94(Modifier.this, textFieldValue, function1, timePickerState3, i, keyboardOptions2, keyboardActions2, timePickerColors, i2, i3, (Composer) obj3, ((Integer) obj4).intValue());
-                        }
-                    });
-                    return;
-                }
-                return;
-            }
-            obj = keyboardOptions;
-            i6 = i3 & 64;
-            if (i6 != 0) {
-            }
-            if ((i3 & 128) != 0) {
-            }
-            if (!startRestartGroup.shouldExecute((4793491 & i4) != 4793490, i4 & 1)) {
-            }
-            endRestartGroup = startRestartGroup.endRestartGroup();
-            if (endRestartGroup != null) {
-            }
-        }
-        if ((i3 & 8) == 0) {
-        }
-        if ((i3 & 16) == 0) {
-        }
-        i5 = i3 & 32;
-        if (i5 == 0) {
-        }
-        obj = keyboardOptions;
-        i6 = i3 & 64;
-        if (i6 != 0) {
-        }
-        if ((i3 & 128) != 0) {
-        }
-        if (!startRestartGroup.shouldExecute((4793491 & i4) != 4793490, i4 & 1)) {
-        }
-        endRestartGroup = startRestartGroup.endRestartGroup();
-        if (endRestartGroup != null) {
-        }
+    public static final void m3198TimePickerTextField1vLObsk(final androidx.compose.ui.Modifier r114, final androidx.compose.ui.text.input.TextFieldValue r115, final kotlin.jvm.functions.Function1<? super androidx.compose.ui.text.input.TextFieldValue, kotlin.Unit> r116, androidx.compose.material3.TimePickerState r117, final int r118, androidx.compose.foundation.text.KeyboardOptions r119, androidx.compose.foundation.text.KeyboardActions r120, final androidx.compose.material3.TimePickerColors r121, androidx.compose.runtime.Composer r122, final int r123, final int r124) {
+        /*
+            Method dump skipped, instructions count: 1840
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.material3.TimePickerKt.m3198TimePickerTextField1vLObsk(androidx.compose.ui.Modifier, androidx.compose.ui.text.input.TextFieldValue, kotlin.jvm.functions.Function1, androidx.compose.material3.TimePickerState, int, androidx.compose.foundation.text.KeyboardOptions, androidx.compose.foundation.text.KeyboardActions, androidx.compose.material3.TimePickerColors, androidx.compose.runtime.Composer, int, int):void");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit TimePickerTextField_1vLObsk$lambda$92$lambda$89$lambda$88$lambda$87(String str, SemanticsPropertyReceiver semanticsPropertyReceiver) {
+    static final Unit TimePickerTextField_1vLObsk$lambda$92$lambda$89$lambda$88$lambda$87(String str, SemanticsPropertyReceiver semanticsPropertyReceiver) {
         SemanticsPropertiesKt.setContentDescription(semanticsPropertyReceiver, str);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void CircularLayout(Modifier modifier, final float f, final Function2<? super Composer, ? super Integer, Unit> function2, Composer composer, final int i, final int i2) {
         int i3;
         Composer startRestartGroup = composer.startRestartGroup(-1041042571);
@@ -3105,8 +1896,8 @@ public final class TimePickerKt {
         final Modifier modifier2 = modifier;
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.material3.TimePickerKt$$ExternalSyntheticLambda26
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return TimePickerKt.CircularLayout$lambda$96(Modifier.this, f, function2, i, i2, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -3114,7 +1905,6 @@ public final class TimePickerKt {
         }
     }
 
-    /* renamed from: numberContentDescription-dSwYdS4  reason: not valid java name */
     public static final String m3206numberContentDescriptiondSwYdS4(int i, boolean z, int i2, Composer composer, int i3) {
         int m3454constructorimpl;
         ComposerKt.sourceInformationMarkerStart(composer, 194237364, "C(numberContentDescription)N(selection:c#material3.TimePickerSelectionMode,is24Hour,number)2029@78784L21:TimePicker.kt#uh7d8r");
@@ -3143,7 +1933,6 @@ public final class TimePickerKt {
         return (float) Math.hypot(i - f, i2 - f2);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final float atan(float f, float f2) {
         float atan2 = ((float) Math.atan2(f, f2)) - 1.5707964f;
         return atan2 < 0.0f ? atan2 + FullCircle : atan2;
@@ -3167,19 +1956,17 @@ public final class TimePickerKt {
     }
 
     private static final Modifier visible(Modifier modifier, final boolean z) {
-        return modifier.then(new VisibleModifier(z, InspectableValueKt.isDebugInspectorInfoEnabled() ? new Function1<InspectorInfo, Unit>() { // from class: androidx.compose.material3.TimePickerKt$visible$$inlined$debugInspectorInfo$1
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        return modifier.then(new VisibleModifier(z, InspectableValueKt.isDebugInspectorInfoEnabled() ? new Function1<InspectorInfo, Unit>() {
             {
                 super(1);
             }
 
-            @Override // kotlin.jvm.functions.Function1
-            public /* bridge */ /* synthetic */ Unit invoke(InspectorInfo inspectorInfo) {
+            @Override
+            public Unit invoke(InspectorInfo inspectorInfo) {
                 invoke2(inspectorInfo);
                 return Unit.INSTANCE;
             }
 
-            /* renamed from: invoke  reason: avoid collision after fix types in other method */
             public final void invoke2(InspectorInfo inspectorInfo) {
                 inspectorInfo.setName("visible");
                 inspectorInfo.getProperties().set("visible", Boolean.valueOf(z));

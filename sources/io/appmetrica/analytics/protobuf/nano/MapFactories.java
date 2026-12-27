@@ -2,22 +2,19 @@ package io.appmetrica.analytics.protobuf.nano;
 
 import java.util.HashMap;
 import java.util.Map;
-/* loaded from: classes5.dex */
 public final class MapFactories {
     private static volatile MapFactory mapFactory = new DefaultMapFactory();
 
-    /* loaded from: classes5.dex */
     public static class DefaultMapFactory implements MapFactory {
         private DefaultMapFactory() {
         }
 
-        @Override // io.appmetrica.analytics.protobuf.nano.MapFactories.MapFactory
+        @Override
         public <K, V> Map<K, V> forMap(Map<K, V> map) {
             return map == null ? new HashMap() : map;
         }
     }
 
-    /* loaded from: classes5.dex */
     public interface MapFactory {
         <K, V> Map<K, V> forMap(Map<K, V> map);
     }

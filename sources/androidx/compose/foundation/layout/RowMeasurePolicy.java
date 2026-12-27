@@ -16,9 +16,7 @@ import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: Row.kt */
 @Metadata(d1 = {"\u0000\u0084\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0010\u0015\n\u0002\b\u0004\n\u0002\u0010\u0011\n\u0002\b\r\n\u0002\u0010\u000b\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0000\b\u0081\b\u0018\u00002\u00020\u00012\u00020\u0002B\u0017\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\u0006\u0010\u0005\u001a\u00020\u0006¢\u0006\u0004\b\u0007\u0010\bJ\f\u0010\t\u001a\u00020\n*\u00020\u000bH\u0016J\f\u0010\f\u001a\u00020\n*\u00020\u000bH\u0016J)\u0010\r\u001a\u00020\u000e*\u00020\u000f2\f\u0010\u0010\u001a\b\u0012\u0004\u0012\u00020\u00120\u00112\u0006\u0010\u0013\u001a\u00020\u0014H\u0016¢\u0006\u0004\b\u0015\u0010\u0016J(\u0010\u0017\u001a\u00020\u00182\u0006\u0010\u0019\u001a\u00020\n2\u0006\u0010\u001a\u001a\u00020\u001b2\u0006\u0010\u001c\u001a\u00020\u001b2\u0006\u0010\u001d\u001a\u00020\u000fH\u0016Jg\u0010\u001e\u001a\u00020\u000e2\u000e\u0010\u001f\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u000b0 2\u0006\u0010\u001d\u001a\u00020\u000f2\u0006\u0010!\u001a\u00020\n2\u0006\u0010\u001c\u001a\u00020\u001b2\u0006\u0010\u0019\u001a\u00020\n2\u0006\u0010\"\u001a\u00020\n2\b\u0010#\u001a\u0004\u0018\u00010\u001b2\u0006\u0010$\u001a\u00020\n2\u0006\u0010%\u001a\u00020\n2\u0006\u0010&\u001a\u00020\nH\u0016¢\u0006\u0002\u0010'J7\u0010(\u001a\u00020\u00142\u0006\u0010)\u001a\u00020\n2\u0006\u0010*\u001a\u00020\n2\u0006\u0010+\u001a\u00020\n2\u0006\u0010,\u001a\u00020\n2\u0006\u0010-\u001a\u00020.H\u0016¢\u0006\u0004\b/\u00100J*\u00101\u001a\u00020\n2\u0006\u00102\u001a\u00020\u000b2\b\u00103\u001a\u0004\u0018\u0001042\u0006\u0010\"\u001a\u00020\n2\u0006\u0010!\u001a\u00020\nH\u0002J\"\u00105\u001a\u00020\n*\u0002062\f\u0010\u0010\u001a\b\u0012\u0004\u0012\u0002070\u00112\u0006\u00108\u001a\u00020\nH\u0016J\"\u00109\u001a\u00020\n*\u0002062\f\u0010\u0010\u001a\b\u0012\u0004\u0012\u0002070\u00112\u0006\u0010:\u001a\u00020\nH\u0016J\"\u0010;\u001a\u00020\n*\u0002062\f\u0010\u0010\u001a\b\u0012\u0004\u0012\u0002070\u00112\u0006\u00108\u001a\u00020\nH\u0016J\"\u0010<\u001a\u00020\n*\u0002062\f\u0010\u0010\u001a\b\u0012\u0004\u0012\u0002070\u00112\u0006\u0010:\u001a\u00020\nH\u0016J\t\u0010=\u001a\u00020\u0004HÂ\u0003J\t\u0010>\u001a\u00020\u0006HÂ\u0003J\u001d\u0010?\u001a\u00020\u00002\b\b\u0002\u0010\u0003\u001a\u00020\u00042\b\b\u0002\u0010\u0005\u001a\u00020\u0006HÆ\u0001J\u0014\u0010@\u001a\u00020.2\b\u0010A\u001a\u0004\u0018\u00010BHÖ\u0083\u0004J\n\u0010C\u001a\u00020\nHÖ\u0081\u0004J\n\u0010D\u001a\u00020EHÖ\u0081\u0004R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0006X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006F"}, d2 = {"Landroidx/compose/foundation/layout/RowMeasurePolicy;", "Landroidx/compose/ui/layout/MeasurePolicy;", "Landroidx/compose/foundation/layout/RowColumnMeasurePolicy;", "horizontalArrangement", "Landroidx/compose/foundation/layout/Arrangement$Horizontal;", "verticalAlignment", "Landroidx/compose/ui/Alignment$Vertical;", "<init>", "(Landroidx/compose/foundation/layout/Arrangement$Horizontal;Landroidx/compose/ui/Alignment$Vertical;)V", "mainAxisSize", "", "Landroidx/compose/ui/layout/Placeable;", "crossAxisSize", "measure", "Landroidx/compose/ui/layout/MeasureResult;", "Landroidx/compose/ui/layout/MeasureScope;", "measurables", "", "Landroidx/compose/ui/layout/Measurable;", "constraints", "Landroidx/compose/ui/unit/Constraints;", "measure-3p2s80s", "(Landroidx/compose/ui/layout/MeasureScope;Ljava/util/List;J)Landroidx/compose/ui/layout/MeasureResult;", "populateMainAxisPositions", "", "mainAxisLayoutSize", "childrenMainAxisSize", "", "mainAxisPositions", "measureScope", "placeHelper", "placeables", "", "beforeCrossAxisAlignmentLine", "crossAxisLayoutSize", "crossAxisOffset", "currentLineIndex", "startIndex", "endIndex", "([Landroidx/compose/ui/layout/Placeable;Landroidx/compose/ui/layout/MeasureScope;I[III[IIII)Landroidx/compose/ui/layout/MeasureResult;", "createConstraints", "mainAxisMin", "crossAxisMin", "mainAxisMax", "crossAxisMax", "isPrioritizing", "", "createConstraints-xF2OJ5Q", "(IIIIZ)J", "getCrossAxisPosition", "placeable", "parentData", "Landroidx/compose/foundation/layout/RowColumnParentData;", "minIntrinsicWidth", "Landroidx/compose/ui/layout/IntrinsicMeasureScope;", "Landroidx/compose/ui/layout/IntrinsicMeasurable;", "height", "minIntrinsicHeight", "width", "maxIntrinsicWidth", "maxIntrinsicHeight", "component1", "component2", "copy", "equals", "other", "", "hashCode", "toString", "", "foundation-layout"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class RowMeasurePolicy implements MeasurePolicy, RowColumnMeasurePolicy {
     public static final int $stable = 0;
     private final Arrangement.Horizontal horizontalArrangement;
@@ -32,7 +30,7 @@ public final class RowMeasurePolicy implements MeasurePolicy, RowColumnMeasurePo
         return this.verticalAlignment;
     }
 
-    public static /* synthetic */ RowMeasurePolicy copy$default(RowMeasurePolicy rowMeasurePolicy, Arrangement.Horizontal horizontal, Alignment.Vertical vertical, int i, Object obj) {
+    public static RowMeasurePolicy copy$default(RowMeasurePolicy rowMeasurePolicy, Arrangement.Horizontal horizontal, Alignment.Vertical vertical, int i, Object obj) {
         if ((i & 1) != 0) {
             horizontal = rowMeasurePolicy.horizontalArrangement;
         }
@@ -70,33 +68,32 @@ public final class RowMeasurePolicy implements MeasurePolicy, RowColumnMeasurePo
         this.verticalAlignment = vertical;
     }
 
-    @Override // androidx.compose.foundation.layout.RowColumnMeasurePolicy
+    @Override
     public int mainAxisSize(Placeable placeable) {
         return placeable.getWidth();
     }
 
-    @Override // androidx.compose.foundation.layout.RowColumnMeasurePolicy
+    @Override
     public int crossAxisSize(Placeable placeable) {
         return placeable.getHeight();
     }
 
-    @Override // androidx.compose.ui.layout.MeasurePolicy
-    /* renamed from: measure-3p2s80s */
+    @Override
     public MeasureResult mo41measure3p2s80s(MeasureScope measureScope, List<? extends Measurable> list, long j) {
         MeasureResult measure;
         measure = RowColumnMeasurePolicyKt.measure(this, Constraints.m8115getMinWidthimpl(j), Constraints.m8114getMinHeightimpl(j), Constraints.m8113getMaxWidthimpl(j), Constraints.m8112getMaxHeightimpl(j), measureScope.mo428roundToPx0680j_4(this.horizontalArrangement.mo748getSpacingD9Ej5fM()), measureScope, list, new Placeable[list.size()], 0, list.size(), (r28 & 1024) != 0 ? null : null, (r28 & 2048) != 0 ? 0 : 0);
         return measure;
     }
 
-    @Override // androidx.compose.foundation.layout.RowColumnMeasurePolicy
+    @Override
     public void populateMainAxisPositions(int i, int[] iArr, int[] iArr2, MeasureScope measureScope) {
         this.horizontalArrangement.arrange(measureScope, i, iArr, measureScope.getLayoutDirection(), iArr2);
     }
 
-    @Override // androidx.compose.foundation.layout.RowColumnMeasurePolicy
+    @Override
     public MeasureResult placeHelper(final Placeable[] placeableArr, MeasureScope measureScope, final int i, final int[] iArr, int i2, final int i3, int[] iArr2, int i4, int i5, int i6) {
-        return MeasureScope.layout$default(measureScope, i2, i3, null, new Function1() { // from class: androidx.compose.foundation.layout.RowMeasurePolicy$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        return MeasureScope.layout$default(measureScope, i2, i3, null, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 Unit placeHelper$lambda$0$0;
                 placeHelper$lambda$0$0 = RowMeasurePolicy.placeHelper$lambda$0$0(placeableArr, this, i3, i, iArr, (Placeable.PlacementScope) obj);
@@ -105,8 +102,7 @@ public final class RowMeasurePolicy implements MeasurePolicy, RowColumnMeasurePo
         }, 4, null);
     }
 
-    @Override // androidx.compose.foundation.layout.RowColumnMeasurePolicy
-    /* renamed from: createConstraints-xF2OJ5Q */
+    @Override
     public long mo774createConstraintsxF2OJ5Q(int i, int i2, int i3, int i4, boolean z) {
         return RowKt.createRowConstraints(z, i, i2, i3, i4);
     }
@@ -119,27 +115,26 @@ public final class RowMeasurePolicy implements MeasurePolicy, RowColumnMeasurePo
         return this.verticalAlignment.align(crossAxisSize(placeable), i);
     }
 
-    @Override // androidx.compose.ui.layout.MeasurePolicy
+    @Override
     public int minIntrinsicWidth(IntrinsicMeasureScope intrinsicMeasureScope, List<? extends IntrinsicMeasurable> list, int i) {
         return IntrinsicMeasureBlocks.INSTANCE.HorizontalMinWidth(list, i, intrinsicMeasureScope.mo428roundToPx0680j_4(this.horizontalArrangement.mo748getSpacingD9Ej5fM()));
     }
 
-    @Override // androidx.compose.ui.layout.MeasurePolicy
+    @Override
     public int minIntrinsicHeight(IntrinsicMeasureScope intrinsicMeasureScope, List<? extends IntrinsicMeasurable> list, int i) {
         return IntrinsicMeasureBlocks.INSTANCE.HorizontalMinHeight(list, i, intrinsicMeasureScope.mo428roundToPx0680j_4(this.horizontalArrangement.mo748getSpacingD9Ej5fM()));
     }
 
-    @Override // androidx.compose.ui.layout.MeasurePolicy
+    @Override
     public int maxIntrinsicWidth(IntrinsicMeasureScope intrinsicMeasureScope, List<? extends IntrinsicMeasurable> list, int i) {
         return IntrinsicMeasureBlocks.INSTANCE.HorizontalMaxWidth(list, i, intrinsicMeasureScope.mo428roundToPx0680j_4(this.horizontalArrangement.mo748getSpacingD9Ej5fM()));
     }
 
-    @Override // androidx.compose.ui.layout.MeasurePolicy
+    @Override
     public int maxIntrinsicHeight(IntrinsicMeasureScope intrinsicMeasureScope, List<? extends IntrinsicMeasurable> list, int i) {
         return IntrinsicMeasureBlocks.INSTANCE.HorizontalMaxHeight(list, i, intrinsicMeasureScope.mo428roundToPx0680j_4(this.horizontalArrangement.mo748getSpacingD9Ej5fM()));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit placeHelper$lambda$0$0(Placeable[] placeableArr, RowMeasurePolicy rowMeasurePolicy, int i, int i2, int[] iArr, Placeable.PlacementScope placementScope) {
         int length = placeableArr.length;
         int i3 = 0;

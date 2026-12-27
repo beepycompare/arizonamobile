@@ -11,7 +11,6 @@ import com.airbnb.lottie.model.animatable.AnimatablePointValue;
 import com.airbnb.lottie.model.content.ShapeStroke;
 import com.airbnb.lottie.model.layer.BaseLayer;
 import java.util.List;
-/* loaded from: classes3.dex */
 public class GradientStroke implements ContentModel {
     private final ShapeStroke.LineCapType capType;
     private final AnimatableFloatValue dashOffset;
@@ -95,7 +94,7 @@ public class GradientStroke implements ContentModel {
         return this.hidden;
     }
 
-    @Override // com.airbnb.lottie.model.content.ContentModel
+    @Override
     public Content toContent(LottieDrawable lottieDrawable, LottieComposition lottieComposition, BaseLayer baseLayer) {
         return new GradientStrokeContent(lottieDrawable, baseLayer, this);
     }

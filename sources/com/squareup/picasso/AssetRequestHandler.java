@@ -8,27 +8,24 @@ import com.squareup.picasso.Picasso;
 import com.squareup.picasso.RequestHandler;
 import java.io.IOException;
 import okio.Okio;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes5.dex */
-public class AssetRequestHandler extends RequestHandler {
+class AssetRequestHandler extends RequestHandler {
     protected static final String ANDROID_ASSET = "android_asset";
     private static final int ASSET_PREFIX_LENGTH = "file:///android_asset/".length();
     private AssetManager assetManager;
     private final Context context;
     private final Object lock = new Object();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public AssetRequestHandler(Context context) {
+    AssetRequestHandler(Context context) {
         this.context = context;
     }
 
-    @Override // com.squareup.picasso.RequestHandler
+    @Override
     public boolean canHandleRequest(Request request) {
         Uri uri = request.uri;
         return UtilsKt.SCHEME_FILE.equals(uri.getScheme()) && !uri.getPathSegments().isEmpty() && "android_asset".equals(uri.getPathSegments().get(0));
     }
 
-    @Override // com.squareup.picasso.RequestHandler
+    @Override
     public RequestHandler.Result load(Request request, int i) throws IOException {
         if (this.assetManager == null) {
             synchronized (this.lock) {

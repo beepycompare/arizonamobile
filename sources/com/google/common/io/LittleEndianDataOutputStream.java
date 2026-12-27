@@ -8,56 +8,55 @@ import java.io.FilterOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class LittleEndianDataOutputStream extends FilterOutputStream implements DataOutput {
     public LittleEndianDataOutputStream(OutputStream out) {
         super(new DataOutputStream((OutputStream) Preconditions.checkNotNull(out)));
     }
 
-    @Override // java.io.FilterOutputStream, java.io.OutputStream, java.io.DataOutput
+    @Override
     public void write(byte[] b, int off, int len) throws IOException {
         this.out.write(b, off, len);
     }
 
-    @Override // java.io.DataOutput
+    @Override
     public void writeBoolean(boolean v) throws IOException {
         ((DataOutputStream) this.out).writeBoolean(v);
     }
 
-    @Override // java.io.DataOutput
+    @Override
     public void writeByte(int v) throws IOException {
         ((DataOutputStream) this.out).writeByte(v);
     }
 
-    @Override // java.io.DataOutput
+    @Override
     @Deprecated
     public void writeBytes(String s) throws IOException {
         ((DataOutputStream) this.out).writeBytes(s);
     }
 
-    @Override // java.io.DataOutput
+    @Override
     public void writeChar(int v) throws IOException {
         writeShort(v);
     }
 
-    @Override // java.io.DataOutput
+    @Override
     public void writeChars(String s) throws IOException {
         for (int i = 0; i < s.length(); i++) {
             writeChar(s.charAt(i));
         }
     }
 
-    @Override // java.io.DataOutput
+    @Override
     public void writeDouble(double v) throws IOException {
         writeLong(Double.doubleToLongBits(v));
     }
 
-    @Override // java.io.DataOutput
+    @Override
     public void writeFloat(float v) throws IOException {
         writeInt(Float.floatToIntBits(v));
     }
 
-    @Override // java.io.DataOutput
+    @Override
     public void writeInt(int v) throws IOException {
         this.out.write(v & 255);
         this.out.write((v >> 8) & 255);
@@ -65,24 +64,24 @@ public final class LittleEndianDataOutputStream extends FilterOutputStream imple
         this.out.write((v >> 24) & 255);
     }
 
-    @Override // java.io.DataOutput
+    @Override
     public void writeLong(long v) throws IOException {
         byte[] byteArray = Longs.toByteArray(Long.reverseBytes(v));
         write(byteArray, 0, byteArray.length);
     }
 
-    @Override // java.io.DataOutput
+    @Override
     public void writeShort(int v) throws IOException {
         this.out.write(v & 255);
         this.out.write((v >> 8) & 255);
     }
 
-    @Override // java.io.DataOutput
+    @Override
     public void writeUTF(String str) throws IOException {
         ((DataOutputStream) this.out).writeUTF(str);
     }
 
-    @Override // java.io.FilterOutputStream, java.io.OutputStream, java.io.Closeable, java.lang.AutoCloseable
+    @Override
     public void close() throws IOException {
         this.out.close();
     }

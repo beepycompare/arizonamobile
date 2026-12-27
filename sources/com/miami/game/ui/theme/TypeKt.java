@@ -27,9 +27,7 @@ import androidx.compose.ui.unit.TextUnitKt;
 import com.miami.game.core.fonts.resources.R;
 import kotlin.Metadata;
 import kotlin.jvm.internal.DefaultConstructorMarker;
-/* compiled from: Type.kt */
 @Metadata(d1 = {"\u0000\u001e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\u001a\u001b\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u0007H\u0007b\u0002\b\n¢\u0006\u0004\b\b\u0010\t\"\u0011\u0010\u0000\u001a\u00020\u0001¢\u0006\b\n\u0000\u001a\u0004\b\u0002\u0010\u0003¨\u0006\u000b"}, d2 = {"Typography", "Landroidx/compose/material3/Typography;", "getTypography", "()Landroidx/compose/material3/Typography;", "dpToSp", "Landroidx/compose/ui/unit/TextUnit;", "dp", "Landroidx/compose/ui/unit/Dp;", "dpToSp-8Feqmps", "(FLandroidx/compose/runtime/Composer;I)J", "Landroidx/compose/runtime/Composable;", "design-system"}, k = 2, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class TypeKt {
     private static final Typography Typography;
 
@@ -59,8 +57,7 @@ public final class TypeKt {
         Typography = new Typography(null, null, textStyle5, null, null, new TextStyle(Color.Companion.m5385getWhite0d7_KjU(), TextUnitKt.getSp(16), (FontWeight) null, (FontStyle) null, (FontSynthesis) null, FontFamily7, (String) null, TextUnitKt.getSp(-0.2d), (BaselineShift) null, (TextGeometricTransform) null, (LocaleList) null, 0L, (TextDecoration) null, (Shadow) null, (DrawStyle) null, 0, 0, TextUnitKt.getSp(16), (TextIndent) null, (PlatformTextStyle) null, (LineHeightStyle) null, 0, 0, (TextMotion) null, 16645980, (DefaultConstructorMarker) null), null, null, null, textStyle, textStyle2, textStyle3, null, textStyle6, textStyle4, 4571, null);
     }
 
-    /* renamed from: dpToSp-8Feqmps  reason: not valid java name */
-    public static final long m9923dpToSp8Feqmps(float f, Composer composer, int i) {
+    public static final long m9924dpToSp8Feqmps(float f, Composer composer, int i) {
         ComposerKt.sourceInformationMarkerStart(composer, 927535330, "C(dpToSp)N(dp:c#ui.unit.Dp)73@2421L7:Type.kt#3dgxrl");
         if (ComposerKt.isTraceInProgress()) {
             ComposerKt.traceEventStart(927535330, i, -1, "com.miami.game.ui.theme.dpToSp (Type.kt:73)");

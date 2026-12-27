@@ -47,7 +47,6 @@ import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.util.List;
 import java.util.Objects;
-/* loaded from: classes3.dex */
 public class MediaCodecAudioRenderer extends MediaCodecRenderer implements MediaClock {
     private static final String TAG = "MediaCodecAudioRenderer";
     private static final String VIVO_BITS_PER_SAMPLE_KEY = "v-bits-per-sample";
@@ -77,7 +76,7 @@ public class MediaCodecAudioRenderer extends MediaCodecRenderer implements Media
         return false;
     }
 
-    @Override // androidx.media3.exoplayer.BaseRenderer, androidx.media3.exoplayer.Renderer
+    @Override
     public MediaClock getMediaClock() {
         return this;
     }
@@ -117,12 +116,12 @@ public class MediaCodecAudioRenderer extends MediaCodecRenderer implements Media
         this.nextBufferToWritePresentationTimeUs = C.TIME_UNSET;
     }
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public String getName() {
         return TAG;
     }
 
-    @Override // androidx.media3.exoplayer.mediacodec.MediaCodecRenderer
+    @Override
     protected int supportsFormat(MediaCodecSelector mediaCodecSelector, Format format) throws MediaCodecUtil.DecoderQueryException {
         int i;
         boolean z;
@@ -184,7 +183,7 @@ public class MediaCodecAudioRenderer extends MediaCodecRenderer implements Media
         return 0;
     }
 
-    @Override // androidx.media3.exoplayer.mediacodec.MediaCodecRenderer
+    @Override
     protected List<MediaCodecInfo> getDecoderInfos(MediaCodecSelector mediaCodecSelector, Format format, boolean z) throws MediaCodecUtil.DecoderQueryException {
         return MediaCodecUtil.getDecoderInfosSortedByFormatSupport(this.context, getDecoderInfos(mediaCodecSelector, format, z, this.audioSink), format);
     }
@@ -200,7 +199,7 @@ public class MediaCodecAudioRenderer extends MediaCodecRenderer implements Media
         return MediaCodecUtil.getDecoderInfosSoftMatch(mediaCodecSelector, format, z, false);
     }
 
-    @Override // androidx.media3.exoplayer.mediacodec.MediaCodecRenderer
+    @Override
     protected boolean shouldUseBypass(Format format) {
         if (getConfiguration().offloadModePreferred != 0) {
             int audioOffloadSupport = getAudioOffloadSupport(format);
@@ -216,7 +215,7 @@ public class MediaCodecAudioRenderer extends MediaCodecRenderer implements Media
         return this.audioSink.supportsFormat(format);
     }
 
-    @Override // androidx.media3.exoplayer.mediacodec.MediaCodecRenderer
+    @Override
     protected MediaCodecAdapter.Configuration getMediaCodecConfiguration(MediaCodecInfo mediaCodecInfo, Format format, MediaCrypto mediaCrypto, float f) {
         this.codecMaxInputSize = getCodecMaxInputSize(mediaCodecInfo, format, getStreamFormats());
         this.codecNeedsDiscardChannelsWorkaround = codecNeedsDiscardChannelsWorkaround(mediaCodecInfo.name);
@@ -226,7 +225,7 @@ public class MediaCodecAudioRenderer extends MediaCodecRenderer implements Media
         return MediaCodecAdapter.Configuration.createForAudioDecoding(mediaCodecInfo, mediaFormat, format, mediaCrypto, this.loudnessCodecController);
     }
 
-    @Override // androidx.media3.exoplayer.mediacodec.MediaCodecRenderer
+    @Override
     protected DecoderReuseEvaluation canReuseCodec(MediaCodecInfo mediaCodecInfo, Format format, Format format2, boolean z) {
         DecoderReuseEvaluation canReuseCodec = mediaCodecInfo.canReuseCodec(format, format2);
         int i = canReuseCodec.discardReasons;
@@ -240,7 +239,7 @@ public class MediaCodecAudioRenderer extends MediaCodecRenderer implements Media
         return new DecoderReuseEvaluation(mediaCodecInfo.name, format, format2, i2 != 0 ? 0 : canReuseCodec.result, i2);
     }
 
-    @Override // androidx.media3.exoplayer.mediacodec.MediaCodecRenderer
+    @Override
     protected long getDurationToProgressUs(long j, long j2, boolean z) {
         boolean z2 = this.audioSink.hasPendingData() && this.nextBufferToWritePresentationTimeUs != C.TIME_UNSET;
         if (!this.isStarted) {
@@ -253,7 +252,7 @@ public class MediaCodecAudioRenderer extends MediaCodecRenderer implements Media
         return 10000L;
     }
 
-    @Override // androidx.media3.exoplayer.mediacodec.MediaCodecRenderer
+    @Override
     protected float getCodecOperatingRateV23(float f, Format format, Format[] formatArr) {
         int i = -1;
         for (Format format2 : formatArr) {
@@ -268,23 +267,23 @@ public class MediaCodecAudioRenderer extends MediaCodecRenderer implements Media
         return i * f;
     }
 
-    @Override // androidx.media3.exoplayer.mediacodec.MediaCodecRenderer
+    @Override
     protected void onCodecInitialized(String str, MediaCodecAdapter.Configuration configuration, long j, long j2) {
         this.eventDispatcher.decoderInitialized(str, j, j2);
     }
 
-    @Override // androidx.media3.exoplayer.mediacodec.MediaCodecRenderer
+    @Override
     protected void onCodecReleased(String str) {
         this.eventDispatcher.decoderReleased(str);
     }
 
-    @Override // androidx.media3.exoplayer.mediacodec.MediaCodecRenderer
+    @Override
     protected void onCodecError(Exception exc) {
         Log.e(TAG, "Audio codec error", exc);
         this.eventDispatcher.audioCodecError(exc);
     }
 
-    @Override // androidx.media3.exoplayer.mediacodec.MediaCodecRenderer
+    @Override
     protected DecoderReuseEvaluation onInputFormatChanged(FormatHolder formatHolder) throws ExoPlaybackException {
         Format format = (Format) Preconditions.checkNotNull(formatHolder.format);
         this.inputFormat = format;
@@ -293,7 +292,7 @@ public class MediaCodecAudioRenderer extends MediaCodecRenderer implements Media
         return onInputFormatChanged;
     }
 
-    @Override // androidx.media3.exoplayer.mediacodec.MediaCodecRenderer
+    @Override
     protected void onOutputFormatChanged(Format format, MediaFormat mediaFormat) throws ExoPlaybackException {
         int pcmEncoding;
         Format format2 = this.decryptOnlyCodecFormat;
@@ -338,7 +337,7 @@ public class MediaCodecAudioRenderer extends MediaCodecRenderer implements Media
         this.allowPositionDiscontinuity = true;
     }
 
-    @Override // androidx.media3.exoplayer.mediacodec.MediaCodecRenderer, androidx.media3.exoplayer.BaseRenderer
+    @Override
     protected void onEnabled(boolean z, boolean z2) throws ExoPlaybackException {
         super.onEnabled(z, z2);
         this.eventDispatcher.enabled(this.decoderCounters);
@@ -354,7 +353,7 @@ public class MediaCodecAudioRenderer extends MediaCodecRenderer implements Media
         this.audioSink.setListener(new AudioSinkListener());
     }
 
-    @Override // androidx.media3.exoplayer.mediacodec.MediaCodecRenderer, androidx.media3.exoplayer.BaseRenderer
+    @Override
     protected void onPositionReset(long j, boolean z, boolean z2) throws ExoPlaybackException {
         super.onPositionReset(j, z, z2);
         this.audioSink.flush();
@@ -365,14 +364,14 @@ public class MediaCodecAudioRenderer extends MediaCodecRenderer implements Media
         this.allowPositionDiscontinuity = true;
     }
 
-    @Override // androidx.media3.exoplayer.mediacodec.MediaCodecRenderer, androidx.media3.exoplayer.BaseRenderer
+    @Override
     protected void onStarted() {
         super.onStarted();
         this.audioSink.play();
         this.isStarted = true;
     }
 
-    @Override // androidx.media3.exoplayer.mediacodec.MediaCodecRenderer, androidx.media3.exoplayer.BaseRenderer
+    @Override
     protected void onStopped() {
         updateCurrentPosition();
         this.isStarted = false;
@@ -381,7 +380,7 @@ public class MediaCodecAudioRenderer extends MediaCodecRenderer implements Media
         this.hasReportedAudioPositionAdvancing = false;
     }
 
-    @Override // androidx.media3.exoplayer.mediacodec.MediaCodecRenderer, androidx.media3.exoplayer.BaseRenderer
+    @Override
     protected void onDisabled() {
         this.audioSinkNeedsReset = true;
         this.inputFormat = null;
@@ -402,7 +401,7 @@ public class MediaCodecAudioRenderer extends MediaCodecRenderer implements Media
         }
     }
 
-    @Override // androidx.media3.exoplayer.mediacodec.MediaCodecRenderer, androidx.media3.exoplayer.BaseRenderer
+    @Override
     protected void onReset() {
         this.hasPendingReportedSkippedSilence = false;
         this.hasReportedAudioPositionAdvancing = false;
@@ -417,9 +416,8 @@ public class MediaCodecAudioRenderer extends MediaCodecRenderer implements Media
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.media3.exoplayer.BaseRenderer
-    public void onRelease() {
+    @Override
+    protected void onRelease() {
         LoudnessCodecController loudnessCodecController;
         this.audioSink.release();
         if (Build.VERSION.SDK_INT < 35 || (loudnessCodecController = this.loudnessCodecController) == null) {
@@ -428,17 +426,17 @@ public class MediaCodecAudioRenderer extends MediaCodecRenderer implements Media
         loudnessCodecController.release();
     }
 
-    @Override // androidx.media3.exoplayer.mediacodec.MediaCodecRenderer, androidx.media3.exoplayer.Renderer
+    @Override
     public boolean isEnded() {
         return super.isEnded() && this.audioSink.isEnded();
     }
 
-    @Override // androidx.media3.exoplayer.mediacodec.MediaCodecRenderer, androidx.media3.exoplayer.Renderer
+    @Override
     public boolean isReady() {
         return this.audioSink.hasPendingData();
     }
 
-    @Override // androidx.media3.exoplayer.MediaClock
+    @Override
     public long getPositionUs() {
         if (getState() == 2) {
             updateCurrentPosition();
@@ -446,30 +444,30 @@ public class MediaCodecAudioRenderer extends MediaCodecRenderer implements Media
         return this.currentPositionUs;
     }
 
-    @Override // androidx.media3.exoplayer.MediaClock
+    @Override
     public boolean hasSkippedSilenceSinceLastCall() {
         boolean z = this.hasPendingReportedSkippedSilence;
         this.hasPendingReportedSkippedSilence = false;
         return z;
     }
 
-    @Override // androidx.media3.exoplayer.MediaClock
+    @Override
     public void setPlaybackParameters(PlaybackParameters playbackParameters) {
         this.audioSink.setPlaybackParameters(playbackParameters);
     }
 
-    @Override // androidx.media3.exoplayer.MediaClock
+    @Override
     public PlaybackParameters getPlaybackParameters() {
         return this.audioSink.getPlaybackParameters();
     }
 
-    @Override // androidx.media3.exoplayer.mediacodec.MediaCodecRenderer
+    @Override
     protected void onProcessedStreamChange() {
         super.onProcessedStreamChange();
         this.audioSink.handleDiscontinuity();
     }
 
-    @Override // androidx.media3.exoplayer.mediacodec.MediaCodecRenderer
+    @Override
     protected boolean processOutputBuffer(long j, long j2, MediaCodecAdapter mediaCodecAdapter, ByteBuffer byteBuffer, int i, int i2, int i3, long j3, boolean z, boolean z2, Format format) throws ExoPlaybackException {
         Preconditions.checkNotNull(byteBuffer);
         this.nextBufferToWritePresentationTimeUs = C.TIME_UNSET;
@@ -502,12 +500,12 @@ public class MediaCodecAudioRenderer extends MediaCodecRenderer implements Media
         }
     }
 
-    @Override // androidx.media3.exoplayer.mediacodec.MediaCodecRenderer
+    @Override
     protected void onCodecParametersChanged(CodecParameters codecParameters) {
         this.eventDispatcher.audioCodecParametersChanged(codecParameters);
     }
 
-    @Override // androidx.media3.exoplayer.mediacodec.MediaCodecRenderer
+    @Override
     protected void renderToEndOfStream() throws ExoPlaybackException {
         try {
             this.audioSink.playToEndOfStream();
@@ -519,12 +517,12 @@ public class MediaCodecAudioRenderer extends MediaCodecRenderer implements Media
         }
     }
 
-    @Override // androidx.media3.exoplayer.mediacodec.MediaCodecRenderer
+    @Override
     protected void onOutputStreamOffsetUsChanged(long j) {
         this.audioSink.setOutputStreamOffsetUs(j);
     }
 
-    @Override // androidx.media3.exoplayer.mediacodec.MediaCodecRenderer, androidx.media3.exoplayer.BaseRenderer, androidx.media3.exoplayer.PlayerMessage.Target
+    @Override
     public void handleMessage(int i, Object obj) throws ExoPlaybackException {
         if (i == 2) {
             this.audioSink.setVolume(((Float) Preconditions.checkNotNull(obj)).floatValue());
@@ -550,7 +548,7 @@ public class MediaCodecAudioRenderer extends MediaCodecRenderer implements Media
         }
     }
 
-    @Override // androidx.media3.exoplayer.mediacodec.MediaCodecRenderer
+    @Override
     protected void handleInputBufferSupplementalData(DecoderInputBuffer decoderInputBuffer) {
         if (Build.VERSION.SDK_INT < 29 || decoderInputBuffer.format == null || !Objects.equals(decoderInputBuffer.format.sampleMimeType, MimeTypes.AUDIO_OPUS) || !isBypassEnabled()) {
             return;
@@ -660,38 +658,37 @@ public class MediaCodecAudioRenderer extends MediaCodecRenderer implements Media
         return str.equals("OMX.google.opus.decoder") || str.equals("c2.android.opus.decoder") || str.equals("OMX.google.vorbis.decoder") || str.equals("c2.android.vorbis.decoder");
     }
 
-    /* loaded from: classes3.dex */
     private final class AudioSinkListener implements AudioSink.Listener {
         private AudioSinkListener() {
         }
 
-        @Override // androidx.media3.exoplayer.audio.AudioSink.Listener
+        @Override
         public void onPositionDiscontinuity() {
             MediaCodecAudioRenderer.this.onPositionDiscontinuity();
         }
 
-        @Override // androidx.media3.exoplayer.audio.AudioSink.Listener
+        @Override
         public void onSilenceSkipped() {
             MediaCodecAudioRenderer.this.hasPendingReportedSkippedSilence = true;
         }
 
-        @Override // androidx.media3.exoplayer.audio.AudioSink.Listener
+        @Override
         public void onPositionAdvancing(long j) {
             MediaCodecAudioRenderer.this.hasReportedAudioPositionAdvancing = true;
             MediaCodecAudioRenderer.this.eventDispatcher.positionAdvancing(j);
         }
 
-        @Override // androidx.media3.exoplayer.audio.AudioSink.Listener
+        @Override
         public void onUnderrun(int i, long j, long j2) {
             MediaCodecAudioRenderer.this.eventDispatcher.underrun(i, j, j2);
         }
 
-        @Override // androidx.media3.exoplayer.audio.AudioSink.Listener
+        @Override
         public void onSkipSilenceEnabledChanged(boolean z) {
             MediaCodecAudioRenderer.this.eventDispatcher.skipSilenceEnabledChanged(z);
         }
 
-        @Override // androidx.media3.exoplayer.audio.AudioSink.Listener
+        @Override
         public void onOffloadBufferEmptying() {
             Renderer.WakeupListener wakeupListener = MediaCodecAudioRenderer.this.getWakeupListener();
             if (wakeupListener != null) {
@@ -699,7 +696,7 @@ public class MediaCodecAudioRenderer extends MediaCodecRenderer implements Media
             }
         }
 
-        @Override // androidx.media3.exoplayer.audio.AudioSink.Listener
+        @Override
         public void onOffloadBufferFull() {
             Renderer.WakeupListener wakeupListener = MediaCodecAudioRenderer.this.getWakeupListener();
             if (wakeupListener != null) {
@@ -707,28 +704,28 @@ public class MediaCodecAudioRenderer extends MediaCodecRenderer implements Media
             }
         }
 
-        @Override // androidx.media3.exoplayer.audio.AudioSink.Listener
+        @Override
         public void onAudioSinkError(Exception exc) {
             Log.e(MediaCodecAudioRenderer.TAG, "Audio sink error", exc);
             MediaCodecAudioRenderer.this.eventDispatcher.audioSinkError(exc);
         }
 
-        @Override // androidx.media3.exoplayer.audio.AudioSink.Listener
+        @Override
         public void onAudioCapabilitiesChanged() {
             MediaCodecAudioRenderer.this.onRendererCapabilitiesChanged();
         }
 
-        @Override // androidx.media3.exoplayer.audio.AudioSink.Listener
+        @Override
         public void onAudioTrackInitialized(AudioSink.AudioTrackConfig audioTrackConfig) {
             MediaCodecAudioRenderer.this.eventDispatcher.audioTrackInitialized(audioTrackConfig);
         }
 
-        @Override // androidx.media3.exoplayer.audio.AudioSink.Listener
+        @Override
         public void onAudioTrackReleased(AudioSink.AudioTrackConfig audioTrackConfig) {
             MediaCodecAudioRenderer.this.eventDispatcher.audioTrackReleased(audioTrackConfig);
         }
 
-        @Override // androidx.media3.exoplayer.audio.AudioSink.Listener
+        @Override
         public void onAudioSessionIdChanged(int i) {
             if (Build.VERSION.SDK_INT >= 35 && MediaCodecAudioRenderer.this.loudnessCodecController != null) {
                 MediaCodecAudioRenderer.this.loudnessCodecController.setAudioSessionId(i);

@@ -11,9 +11,7 @@ import com.google.android.material.R;
 import com.google.android.material.timepicker.TimeModel;
 import java.util.Collection;
 import java.util.Iterator;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public class MonthAdapter extends BaseAdapter {
+class MonthAdapter extends BaseAdapter {
     private static final int NO_DAY_NUMBER = -1;
     final CalendarConstraints calendarConstraints;
     CalendarStyle calendarStyle;
@@ -24,13 +22,12 @@ public class MonthAdapter extends BaseAdapter {
     static final int MAXIMUM_WEEKS = UtcDates.getUtcCalendar().getMaximum(4);
     private static final int MAXIMUM_GRID_CELLS = (UtcDates.getUtcCalendar().getMaximum(5) + UtcDates.getUtcCalendar().getMaximum(7)) - 1;
 
-    @Override // android.widget.BaseAdapter, android.widget.Adapter
+    @Override
     public boolean hasStableIds() {
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public MonthAdapter(Month month, DateSelector<?> dateSelector, CalendarConstraints calendarConstraints, DayViewDecorator dayViewDecorator) {
+    MonthAdapter(Month month, DateSelector<?> dateSelector, CalendarConstraints calendarConstraints, DayViewDecorator dayViewDecorator) {
         this.month = month;
         this.dateSelector = dateSelector;
         this.calendarConstraints = calendarConstraints;
@@ -38,7 +35,7 @@ public class MonthAdapter extends BaseAdapter {
         this.previouslySelectedDates = dateSelector.getSelectedDays();
     }
 
-    @Override // android.widget.Adapter
+    @Override
     public Long getItem(int i) {
         if (i < firstPositionInMonth() || i > lastPositionInMonth()) {
             return null;
@@ -46,17 +43,17 @@ public class MonthAdapter extends BaseAdapter {
         return Long.valueOf(this.month.getDay(positionToDay(i)));
     }
 
-    @Override // android.widget.Adapter
+    @Override
     public long getItemId(int i) {
         return i / this.month.daysInWeek;
     }
 
-    @Override // android.widget.Adapter
+    @Override
     public int getCount() {
         return MAXIMUM_GRID_CELLS;
     }
 
-    @Override // android.widget.Adapter
+    @Override
     public TextView getView(int i, View view, ViewGroup viewGroup) {
         int i2;
         initializeStyles(viewGroup.getContext());
@@ -188,13 +185,11 @@ public class MonthAdapter extends BaseAdapter {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int firstPositionInMonth() {
+    int firstPositionInMonth() {
         return this.month.daysFromStartOfWeekToFirstOfMonth(this.calendarConstraints.getFirstDayOfWeek());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int lastPositionInMonth() {
+    int lastPositionInMonth() {
         return (firstPositionInMonth() + this.month.daysInMonth) - 1;
     }
 
@@ -202,34 +197,28 @@ public class MonthAdapter extends BaseAdapter {
         return (i - firstPositionInMonth()) + 1;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int dayToPosition(int i) {
+    int dayToPosition(int i) {
         return firstPositionInMonth() + (i - 1);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean withinMonth(int i) {
+    boolean withinMonth(int i) {
         return i >= firstPositionInMonth() && i <= lastPositionInMonth();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean isFirstInRow(int i) {
+    boolean isFirstInRow(int i) {
         return i % this.month.daysInWeek == 0;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean isLastInRow(int i) {
+    boolean isLastInRow(int i) {
         return (i + 1) % this.month.daysInWeek == 0;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean isDayPositionValid(int i) {
+    boolean isDayPositionValid(int i) {
         Long item = getItem(i);
         return item != null && this.calendarConstraints.getDateValidator().isValid(item.longValue());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int findNextValidDayPosition(int i) {
+    int findNextValidDayPosition(int i) {
         do {
             i++;
             if (i > lastPositionInMonth()) {
@@ -239,8 +228,7 @@ public class MonthAdapter extends BaseAdapter {
         return i;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int findPreviousValidDayPosition(int i) {
+    int findPreviousValidDayPosition(int i) {
         while (true) {
             i--;
             if (i < firstPositionInMonth()) {
@@ -252,18 +240,15 @@ public class MonthAdapter extends BaseAdapter {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int findFirstValidDayPosition() {
+    int findFirstValidDayPosition() {
         return findNextValidDayPosition(firstPositionInMonth() - 1);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int findLastValidDayPosition() {
+    int findLastValidDayPosition() {
         return findPreviousValidDayPosition(lastPositionInMonth() + 1);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int findNearestValidDayPositionInRow(int i) {
+    int findNearestValidDayPositionInRow(int i) {
         if (isDayPositionValid(i)) {
             return i;
         }

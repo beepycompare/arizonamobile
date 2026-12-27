@@ -1,54 +1,58 @@
 package io.appmetrica.analytics.impl;
 
 import io.appmetrica.analytics.coreapi.internal.data.Converter;
-import io.appmetrica.analytics.protobuf.nano.InvalidProtocolBufferNanoException;
 import io.appmetrica.analytics.protobuf.nano.MessageNano;
 import kotlin.jvm.internal.DefaultConstructorMarker;
-/* loaded from: classes5.dex */
 public final class H7 implements Converter {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final G7 f579a;
+    public final G7 f578a;
 
     public H7() {
         this(null, 1, null);
     }
 
     public final byte[] a(I7 i7) {
-        return MessageNano.toByteArray(this.f579a.fromModel(i7));
+        return MessageNano.toByteArray(this.f578a.fromModel(i7));
     }
 
-    @Override // io.appmetrica.analytics.coreapi.internal.data.Converter
+    @Override
     public final Object fromModel(Object obj) {
-        return MessageNano.toByteArray(this.f579a.fromModel((I7) obj));
+        return MessageNano.toByteArray(this.f578a.fromModel((I7) obj));
     }
 
     public H7(G7 g7) {
-        this.f579a = g7;
+        this.f578a = g7;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:4:0x000d, code lost:
-        if (r2 == null) goto L2;
-     */
-    @Override // io.appmetrica.analytics.coreapi.internal.data.Converter
-    /* renamed from: a */
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final I7 toModel(byte[] bArr) {
-        F7 f7;
-        if (bArr != null) {
-            try {
-                f7 = (F7) MessageNano.mergeFrom(new F7(), bArr);
-            } catch (InvalidProtocolBufferNanoException unused) {
-                f7 = new F7();
-            }
-        }
-        f7 = new F7();
-        return this.f579a.toModel(f7);
+    public final io.appmetrica.analytics.impl.I7 toModel(byte[] r2) {
+        /*
+            r1 = this;
+            if (r2 == 0) goto Lf
+            io.appmetrica.analytics.impl.F7 r0 = new io.appmetrica.analytics.impl.F7     // Catch: io.appmetrica.analytics.protobuf.nano.InvalidProtocolBufferNanoException -> L15
+            r0.<init>()     // Catch: io.appmetrica.analytics.protobuf.nano.InvalidProtocolBufferNanoException -> L15
+            io.appmetrica.analytics.protobuf.nano.MessageNano r2 = io.appmetrica.analytics.protobuf.nano.MessageNano.mergeFrom(r0, r2)     // Catch: io.appmetrica.analytics.protobuf.nano.InvalidProtocolBufferNanoException -> L15
+            io.appmetrica.analytics.impl.F7 r2 = (io.appmetrica.analytics.impl.F7) r2     // Catch: io.appmetrica.analytics.protobuf.nano.InvalidProtocolBufferNanoException -> L15
+            if (r2 != 0) goto L1a
+        Lf:
+            io.appmetrica.analytics.impl.F7 r2 = new io.appmetrica.analytics.impl.F7     // Catch: io.appmetrica.analytics.protobuf.nano.InvalidProtocolBufferNanoException -> L15
+            r2.<init>()     // Catch: io.appmetrica.analytics.protobuf.nano.InvalidProtocolBufferNanoException -> L15
+            goto L1a
+        L15:
+            io.appmetrica.analytics.impl.F7 r2 = new io.appmetrica.analytics.impl.F7
+            r2.<init>()
+        L1a:
+            io.appmetrica.analytics.impl.G7 r1 = r1.f578a
+            io.appmetrica.analytics.impl.I7 r1 = r1.toModel(r2)
+            return r1
+        */
+        throw new UnsupportedOperationException("Method not decompiled: io.appmetrica.analytics.impl.H7.toModel(byte[]):io.appmetrica.analytics.impl.I7");
     }
 
-    public /* synthetic */ H7(G7 g7, int i, DefaultConstructorMarker defaultConstructorMarker) {
+    public H7(G7 g7, int i, DefaultConstructorMarker defaultConstructorMarker) {
         this((i & 1) != 0 ? new G7(null, 1, null) : g7);
     }
 }

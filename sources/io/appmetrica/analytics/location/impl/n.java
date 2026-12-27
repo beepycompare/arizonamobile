@@ -5,25 +5,22 @@ import android.location.LocationListener;
 import android.os.Bundle;
 import io.appmetrica.analytics.coreapi.internal.backport.Consumer;
 import java.util.Iterator;
-/* loaded from: classes5.dex */
 public final class n implements LocationListener {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final p f1344a;
+    public final p f1343a;
 
     public n(p pVar) {
-        this.f1344a = pVar;
+        this.f1343a = pVar;
     }
 
-    @Override // android.location.LocationListener
+    @Override
     public final void onLocationChanged(Location location) {
         if (location != null) {
-            p pVar = this.f1344a;
+            p pVar = this.f1343a;
             pVar.getClass();
             String provider = location.getProvider();
             t tVar = (t) pVar.e.get(provider);
             if (tVar == null) {
-                t tVar2 = new t(pVar.f1346a.f1339a);
+                t tVar2 = new t(pVar.f1345a.f1338a);
                 tVar2.c.add(pVar.c);
                 for (Consumer consumer : pVar.d) {
                     tVar2.c.add(consumer);
@@ -31,12 +28,12 @@ public final class n implements LocationListener {
                 pVar.e.put(provider, tVar2);
                 tVar = tVar2;
             } else {
-                tVar.f1348a = pVar.f1346a.f1339a;
+                tVar.f1347a = pVar.f1345a.f1338a;
             }
             if (tVar.d != null) {
-                boolean didTimePassMillis = tVar.b.didTimePassMillis(tVar.e, tVar.f1348a.getUpdateTimeInterval(), "isSavedLocationOutdated");
+                boolean didTimePassMillis = tVar.b.didTimePassMillis(tVar.e, tVar.f1347a.getUpdateTimeInterval(), "isSavedLocationOutdated");
                 boolean z = true;
-                boolean z2 = location.distanceTo(tVar.d) > tVar.f1348a.getUpdateDistanceInterval();
+                boolean z2 = location.distanceTo(tVar.d) > tVar.f1347a.getUpdateDistanceInterval();
                 if (tVar.d != null && location.getTime() - tVar.d.getTime() < 0) {
                     z = false;
                 }
@@ -53,15 +50,15 @@ public final class n implements LocationListener {
         }
     }
 
-    @Override // android.location.LocationListener
+    @Override
     public final void onProviderDisabled(String str) {
     }
 
-    @Override // android.location.LocationListener
+    @Override
     public final void onProviderEnabled(String str) {
     }
 
-    @Override // android.location.LocationListener
+    @Override
     public final void onStatusChanged(String str, int i, Bundle bundle) {
     }
 }

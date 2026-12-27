@@ -30,32 +30,28 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentMap;
 import java.util.concurrent.CopyOnWriteArraySet;
 import javax.annotation.CheckForNull;
-/* JADX INFO: Access modifiers changed from: package-private */
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
-public final class SubscriberRegistry {
+final class SubscriberRegistry {
     private final EventBus bus;
     private final ConcurrentMap<Class<?>, CopyOnWriteArraySet<Subscriber>> subscribers = Maps.newConcurrentMap();
-    private static final LoadingCache<Class<?>, ImmutableList<Method>> subscriberMethodsCache = CacheBuilder.newBuilder().weakKeys().build(new CacheLoader<Class<?>, ImmutableList<Method>>() { // from class: com.google.common.eventbus.SubscriberRegistry.1
-        @Override // com.google.common.cache.CacheLoader
+    private static final LoadingCache<Class<?>, ImmutableList<Method>> subscriberMethodsCache = CacheBuilder.newBuilder().weakKeys().build(new CacheLoader<Class<?>, ImmutableList<Method>>() {
+        @Override
         public ImmutableList<Method> load(Class<?> concreteClass) throws Exception {
             return SubscriberRegistry.getAnnotatedMethodsNotCached(concreteClass);
         }
     });
-    private static final LoadingCache<Class<?>, ImmutableSet<Class<?>>> flattenHierarchyCache = CacheBuilder.newBuilder().weakKeys().build(new CacheLoader<Class<?>, ImmutableSet<Class<?>>>() { // from class: com.google.common.eventbus.SubscriberRegistry.2
-        @Override // com.google.common.cache.CacheLoader
+    private static final LoadingCache<Class<?>, ImmutableSet<Class<?>>> flattenHierarchyCache = CacheBuilder.newBuilder().weakKeys().build(new CacheLoader<Class<?>, ImmutableSet<Class<?>>>() {
+        @Override
         public ImmutableSet<Class<?>> load(Class<?> concreteClass) {
             return ImmutableSet.copyOf((Collection) TypeToken.of((Class) concreteClass).getTypes().rawTypes());
         }
     });
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public SubscriberRegistry(EventBus bus) {
+    SubscriberRegistry(EventBus bus) {
         this.bus = (EventBus) Preconditions.checkNotNull(bus);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void register(Object listener) {
+    void register(Object listener) {
         for (Map.Entry<Class<?>, Collection<Subscriber>> entry : findAllSubscribers(listener).asMap().entrySet()) {
             Class<?> key = entry.getKey();
             Collection<Subscriber> value = entry.getValue();
@@ -68,29 +64,55 @@ public final class SubscriberRegistry {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Removed duplicated region for block: B:5:0x0016  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public void unregister(Object listener) {
-        for (Map.Entry<Class<?>, Collection<Subscriber>> entry : findAllSubscribers(listener).asMap().entrySet()) {
-            Collection<Subscriber> value = entry.getValue();
-            CopyOnWriteArraySet<Subscriber> copyOnWriteArraySet = this.subscribers.get(entry.getKey());
-            if (copyOnWriteArraySet == null || !copyOnWriteArraySet.removeAll(value)) {
-                throw new IllegalArgumentException("missing event subscriber for an annotated method. Is " + listener + " registered?");
-            }
-            while (r0.hasNext()) {
-            }
-        }
+    void unregister(java.lang.Object r5) {
+        /*
+            r4 = this;
+            com.google.common.collect.Multimap r0 = r4.findAllSubscribers(r5)
+            java.util.Map r0 = r0.asMap()
+            java.util.Set r0 = r0.entrySet()
+            java.util.Iterator r0 = r0.iterator()
+        L10:
+            boolean r1 = r0.hasNext()
+            if (r1 == 0) goto L54
+            java.lang.Object r1 = r0.next()
+            java.util.Map$Entry r1 = (java.util.Map.Entry) r1
+            java.lang.Object r2 = r1.getKey()
+            java.lang.Class r2 = (java.lang.Class) r2
+            java.lang.Object r1 = r1.getValue()
+            java.util.Collection r1 = (java.util.Collection) r1
+            java.util.concurrent.ConcurrentMap<java.lang.Class<?>, java.util.concurrent.CopyOnWriteArraySet<com.google.common.eventbus.Subscriber>> r3 = r4.subscribers
+            java.lang.Object r2 = r3.get(r2)
+            java.util.concurrent.CopyOnWriteArraySet r2 = (java.util.concurrent.CopyOnWriteArraySet) r2
+            if (r2 == 0) goto L39
+            boolean r1 = r2.removeAll(r1)
+            if (r1 == 0) goto L39
+            goto L10
+        L39:
+            java.lang.IllegalArgumentException r4 = new java.lang.IllegalArgumentException
+            java.lang.StringBuilder r0 = new java.lang.StringBuilder
+            java.lang.String r1 = "missing event subscriber for an annotated method. Is "
+            r0.<init>(r1)
+            java.lang.StringBuilder r5 = r0.append(r5)
+            java.lang.String r0 = " registered?"
+            java.lang.StringBuilder r5 = r5.append(r0)
+            java.lang.String r5 = r5.toString()
+            r4.<init>(r5)
+            throw r4
+        L54:
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.common.eventbus.SubscriberRegistry.unregister(java.lang.Object):void");
     }
 
     Set<Subscriber> getSubscribersForTesting(Class<?> eventType) {
         return (Set) MoreObjects.firstNonNull(this.subscribers.get(eventType), ImmutableSet.of());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Iterator<Subscriber> getSubscribers(Object event) {
+    Iterator<Subscriber> getSubscribers(Object event) {
         ImmutableSet<Class<?>> flattenHierarchy = flattenHierarchy(event.getClass());
         ArrayList newArrayListWithCapacity = Lists.newArrayListWithCapacity(flattenHierarchy.size());
         UnmodifiableIterator<Class<?>> it = flattenHierarchy.iterator();
@@ -122,7 +144,6 @@ public final class SubscriberRegistry {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static ImmutableList<Method> getAnnotatedMethodsNotCached(Class<?> clazz) {
         Method[] declaredMethods;
         Set<Class> rawTypes = TypeToken.of((Class) clazz).getTypes().rawTypes();
@@ -151,9 +172,7 @@ public final class SubscriberRegistry {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class MethodIdentifier {
+    private static final class MethodIdentifier {
         private final String name;
         private final List<Class<?>> parameterTypes;
 

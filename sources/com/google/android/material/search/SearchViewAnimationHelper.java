@@ -46,9 +46,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public class SearchViewAnimationHelper {
+class SearchViewAnimationHelper {
     private static final float CONTENT_FROM_SCALE = 0.95f;
     private static final int DEFAULT_DURATION_MS = 100;
     private static final TimeInterpolator DEFAULT_INTERPOLATOR = AnimationUtils.LINEAR_INTERPOLATOR;
@@ -94,9 +92,7 @@ public class SearchViewAnimationHelper {
     private final Toolbar toolbar;
     private final FrameLayout toolbarContainer;
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public interface AnimationDelegate {
+    private interface AnimationDelegate {
         AnimatorSet getExpandCollapseAnimatorSet(boolean z);
 
         List<SpringAnimation> getExpandCollapseSpringAnimations(boolean z);
@@ -110,8 +106,7 @@ public class SearchViewAnimationHelper {
         void startButtonsTranslationAnimation();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public SearchViewAnimationHelper(Context context, SearchView searchView, boolean z) {
+    SearchViewAnimationHelper(Context context, SearchView searchView, boolean z) {
         AnimationDelegate defaultAnimationDelegate;
         this.context = context;
         this.searchView = searchView;
@@ -144,13 +139,11 @@ public class SearchViewAnimationHelper {
         this.animationDelegate = defaultAnimationDelegate;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setSearchBar(SearchBar searchBar) {
+    void setSearchBar(SearchBar searchBar) {
         this.searchBar = searchBar;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void show() {
+    void show() {
         cancelPendingAnimations();
         if (this.searchBar != null) {
             startShowAnimationExpand();
@@ -159,8 +152,7 @@ public class SearchViewAnimationHelper {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public AnimatorSet hide() {
+    AnimatorSet hide() {
         cancelPendingAnimations();
         if (this.searchBar != null) {
             return startHideAnimationCollapse();
@@ -191,31 +183,29 @@ public class SearchViewAnimationHelper {
         EditText editText = this.editText;
         editText.setSelection(editText.getText().length());
         this.rootView.setVisibility(4);
-        this.rootView.post(new Runnable() { // from class: com.google.android.material.search.SearchViewAnimationHelper$$ExternalSyntheticLambda1
-            @Override // java.lang.Runnable
+        this.rootView.post(new Runnable() {
+            @Override
             public final void run() {
-                SearchViewAnimationHelper.this.m9660x94743afc();
+                SearchViewAnimationHelper.this.m9661x94743afc();
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$startShowAnimationExpand$0$com-google-android-material-search-SearchViewAnimationHelper  reason: not valid java name */
-    public /* synthetic */ void m9660x94743afc() {
+    void m9661x94743afc() {
         final AnimationCoordinator animationCoordinator = new AnimationCoordinator();
         animationCoordinator.addAnimator(getExpandCollapseAnimatorSet(true));
         for (SpringAnimation springAnimation : getExpandCollapseSpringAnimations(true)) {
             animationCoordinator.addDynamicAnimation(springAnimation);
         }
-        animationCoordinator.addListener(new AnimationCoordinator.Listener() { // from class: com.google.android.material.search.SearchViewAnimationHelper.1
-            @Override // com.google.android.material.animation.AnimationCoordinator.Listener
+        animationCoordinator.addListener(new AnimationCoordinator.Listener() {
+            @Override
             public void onAnimationsStart() {
                 SearchViewAnimationHelper.this.animationDelegate.onAnimationStart(r2);
                 SearchViewAnimationHelper.this.rootView.setVisibility(0);
                 SearchViewAnimationHelper.this.searchBar.stopOnLoadAnimation();
             }
 
-            @Override // com.google.android.material.animation.AnimationCoordinator.Listener
+            @Override
             public void onAnimationsEnd() {
                 SearchViewAnimationHelper.this.animationDelegate.onAnimationEnd(r2);
                 if (!SearchViewAnimationHelper.this.searchView.isAdjustNothingSoftInputMode()) {
@@ -241,14 +231,14 @@ public class SearchViewAnimationHelper {
         for (SpringAnimation springAnimation : getExpandCollapseSpringAnimations(false)) {
             animationCoordinator.addDynamicAnimation(springAnimation);
         }
-        animationCoordinator.addListener(new AnimationCoordinator.Listener() { // from class: com.google.android.material.search.SearchViewAnimationHelper.2
-            @Override // com.google.android.material.animation.AnimationCoordinator.Listener
+        animationCoordinator.addListener(new AnimationCoordinator.Listener() {
+            @Override
             public void onAnimationsStart() {
                 SearchViewAnimationHelper.this.animationDelegate.onAnimationStart(r2);
                 SearchViewAnimationHelper.this.searchView.setTransitionState(SearchView.TransitionState.HIDING);
             }
 
-            @Override // com.google.android.material.animation.AnimationCoordinator.Listener
+            @Override
             public void onAnimationsEnd() {
                 SearchViewAnimationHelper.this.animationDelegate.onAnimationEnd(r2);
                 SearchViewAnimationHelper.this.rootView.setVisibility(8);
@@ -270,36 +260,34 @@ public class SearchViewAnimationHelper {
         if (this.searchView.isAdjustNothingSoftInputMode()) {
             final SearchView searchView = this.searchView;
             Objects.requireNonNull(searchView);
-            searchView.postDelayed(new Runnable() { // from class: com.google.android.material.search.SearchViewAnimationHelper$$ExternalSyntheticLambda3
-                @Override // java.lang.Runnable
+            searchView.postDelayed(new Runnable() {
+                @Override
                 public final void run() {
                     SearchView.this.requestFocusAndShowKeyboardIfNeeded();
                 }
             }, 150L);
         }
         this.rootView.setVisibility(4);
-        this.rootView.post(new Runnable() { // from class: com.google.android.material.search.SearchViewAnimationHelper$$ExternalSyntheticLambda4
-            @Override // java.lang.Runnable
+        this.rootView.post(new Runnable() {
+            @Override
             public final void run() {
-                SearchViewAnimationHelper.this.m9661x4df249eb();
+                SearchViewAnimationHelper.this.m9662x4df249eb();
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$startShowAnimationTranslate$1$com-google-android-material-search-SearchViewAnimationHelper  reason: not valid java name */
-    public /* synthetic */ void m9661x4df249eb() {
+    void m9662x4df249eb() {
         ClippableRoundedCornerLayout clippableRoundedCornerLayout = this.rootView;
         clippableRoundedCornerLayout.setTranslationY(clippableRoundedCornerLayout.getHeight());
         final AnimatorSet translateAnimatorSet = getTranslateAnimatorSet(true);
-        translateAnimatorSet.addListener(new AnimatorListenerAdapter() { // from class: com.google.android.material.search.SearchViewAnimationHelper.3
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        translateAnimatorSet.addListener(new AnimatorListenerAdapter() {
+            @Override
             public void onAnimationStart(Animator animator) {
                 SearchViewAnimationHelper.this.rootView.setVisibility(0);
                 SearchViewAnimationHelper.this.searchView.setTransitionState(SearchView.TransitionState.SHOWING);
             }
 
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+            @Override
             public void onAnimationEnd(Animator animator) {
                 if (!SearchViewAnimationHelper.this.searchView.isAdjustNothingSoftInputMode()) {
                     SearchViewAnimationHelper.this.searchView.requestFocusAndShowKeyboardIfNeeded();
@@ -319,13 +307,13 @@ public class SearchViewAnimationHelper {
             this.editText.clearFocus();
         }
         final AnimatorSet translateAnimatorSet = getTranslateAnimatorSet(false);
-        translateAnimatorSet.addListener(new AnimatorListenerAdapter() { // from class: com.google.android.material.search.SearchViewAnimationHelper.4
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        translateAnimatorSet.addListener(new AnimatorListenerAdapter() {
+            @Override
             public void onAnimationStart(Animator animator) {
                 SearchViewAnimationHelper.this.searchView.setTransitionState(SearchView.TransitionState.HIDING);
             }
 
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+            @Override
             public void onAnimationEnd(Animator animator) {
                 SearchViewAnimationHelper.this.rootView.setVisibility(8);
                 if (!SearchViewAnimationHelper.this.searchView.isAdjustNothingSoftInputMode()) {
@@ -369,7 +357,6 @@ public class SearchViewAnimationHelper {
         return this.animationDelegate.getExpandCollapseSpringAnimations(z);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public Animator getClearButtonAnimator(boolean z) {
         ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
         ofFloat.setDuration(z ? 50L : HIDE_CLEAR_BUTTON_ALPHA_DURATION_MS);
@@ -408,8 +395,8 @@ public class SearchViewAnimationHelper {
             return;
         }
         ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.google.android.material.search.SearchViewAnimationHelper$$ExternalSyntheticLambda5
-            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+            @Override
             public final void onAnimationUpdate(ValueAnimator valueAnimator) {
                 imageButton.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
             }
@@ -421,8 +408,8 @@ public class SearchViewAnimationHelper {
         if (drawable instanceof DrawerArrowDrawable) {
             final DrawerArrowDrawable drawerArrowDrawable = (DrawerArrowDrawable) drawable;
             ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.google.android.material.search.SearchViewAnimationHelper$$ExternalSyntheticLambda0
-                @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+            ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+                @Override
                 public final void onAnimationUpdate(ValueAnimator valueAnimator) {
                     DrawerArrowDrawable.this.setProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 }
@@ -435,8 +422,8 @@ public class SearchViewAnimationHelper {
         if (drawable instanceof FadeThroughDrawable) {
             final FadeThroughDrawable fadeThroughDrawable = (FadeThroughDrawable) drawable;
             ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.google.android.material.search.SearchViewAnimationHelper$$ExternalSyntheticLambda2
-                @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+            ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+                @Override
                 public final void onAnimationUpdate(ValueAnimator valueAnimator) {
                     FadeThroughDrawable.this.setProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 }
@@ -454,7 +441,6 @@ public class SearchViewAnimationHelper {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public boolean shouldInflateDummyToolbar() {
         return this.searchBar.getMenuResId() != -1 && this.searchView.isMenuItemsAnimated() && hasVisibleMenuItems(this.searchBar.getMenu());
     }
@@ -471,7 +457,6 @@ public class SearchViewAnimationHelper {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setMenuItemsNotClickable(Toolbar toolbar) {
         ActionMenuView actionMenuView = ToolbarUtils.getActionMenuView(toolbar);
         if (actionMenuView != null) {
@@ -484,8 +469,7 @@ public class SearchViewAnimationHelper {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void startBackProgress(BackEventCompat backEventCompat) {
+    void startBackProgress(BackEventCompat backEventCompat) {
         this.backHelper.startBackProgress(backEventCompat, this.searchBar);
     }
 
@@ -535,17 +519,14 @@ public class SearchViewAnimationHelper {
         this.backProgressAnimatorSet = null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public MaterialMainContainerBackHelper getBackHelper() {
+    MaterialMainContainerBackHelper getBackHelper() {
         return this.backHelper;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setBackgroundAlpha(float f) {
         this.backgroundView.getBackground().mutate().setAlpha((int) (f * 255.0f));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setContentViewsAlpha(float f) {
         this.clearButton.setAlpha(f);
         this.divider.setAlpha(f);
@@ -561,7 +542,6 @@ public class SearchViewAnimationHelper {
         actionMenuView.setAlpha(f);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public int getTranslationXBetweenViews(View view, View view2) {
         if (view == null) {
             int marginStart = ((ViewGroup.MarginLayoutParams) view2.getLayoutParams()).getMarginStart();
@@ -572,7 +552,6 @@ public class SearchViewAnimationHelper {
         return getViewLeftFromSearchViewParent(view) - getViewLeftFromSearchViewParent(view2);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public int getViewLeftFromSearchViewParent(View view) {
         int left = view.getLeft();
         for (ViewParent parent = view.getParent(); (parent instanceof View) && parent != this.searchView.getParent(); parent = parent.getParent()) {
@@ -581,7 +560,6 @@ public class SearchViewAnimationHelper {
         return left;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public int getViewTopFromSearchViewParent(View view) {
         int top = view.getTop();
         for (ViewParent parent = view.getParent(); (parent instanceof View) && parent != this.searchView.getParent(); parent = parent.getParent()) {
@@ -590,13 +568,11 @@ public class SearchViewAnimationHelper {
         return top;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public class DefaultAnimationDelegate implements AnimationDelegate {
+    private class DefaultAnimationDelegate implements AnimationDelegate {
         private DefaultAnimationDelegate() {
         }
 
-        @Override // com.google.android.material.search.SearchViewAnimationHelper.AnimationDelegate
+        @Override
         public void setUpDummyToolbarIfNeeded() {
             Menu menu = SearchViewAnimationHelper.this.dummyToolbar.getMenu();
             if (menu != null) {
@@ -614,7 +590,7 @@ public class SearchViewAnimationHelper {
             searchViewAnimationHelper.dummyToolbar.setVisibility(8);
         }
 
-        @Override // com.google.android.material.search.SearchViewAnimationHelper.AnimationDelegate
+        @Override
         public AnimatorSet getExpandCollapseAnimatorSet(boolean z) {
             AnimatorSet animatorSet = new AnimatorSet();
             if (SearchViewAnimationHelper.this.backProgressAnimatorSet == null) {
@@ -624,17 +600,17 @@ public class SearchViewAnimationHelper {
             return animatorSet;
         }
 
-        @Override // com.google.android.material.search.SearchViewAnimationHelper.AnimationDelegate
+        @Override
         public List<SpringAnimation> getExpandCollapseSpringAnimations(boolean z) {
             return new ArrayList();
         }
 
-        @Override // com.google.android.material.search.SearchViewAnimationHelper.AnimationDelegate
+        @Override
         public void onAnimationStart(boolean z) {
             SearchViewAnimationHelper.this.setContentViewsAlpha(z ? 0.0f : 1.0f);
         }
 
-        @Override // com.google.android.material.search.SearchViewAnimationHelper.AnimationDelegate
+        @Override
         public void onAnimationEnd(boolean z) {
             SearchViewAnimationHelper.this.setContentViewsAlpha(z ? 1.0f : 0.0f);
             SearchViewAnimationHelper.this.editText.setAlpha(1.0f);
@@ -649,7 +625,7 @@ public class SearchViewAnimationHelper {
             SearchViewAnimationHelper.this.backHelper.clearExpandedCornerRadii();
         }
 
-        @Override // com.google.android.material.search.SearchViewAnimationHelper.AnimationDelegate
+        @Override
         public void startButtonsTranslationAnimation() {
             getButtonsTranslationAnimator(false).start();
         }
@@ -677,10 +653,10 @@ public class SearchViewAnimationHelper {
             final float cornerSize = SearchViewAnimationHelper.this.searchBar.getCornerSize();
             final float[] maxCornerRadii = maxCornerRadii(SearchViewAnimationHelper.this.rootView.getCornerRadii(), SearchViewAnimationHelper.this.backHelper.getExpandedCornerRadii());
             ValueAnimator ofObject = ValueAnimator.ofObject(new RectEvaluator(rect), initialHideFromClipBounds, initialHideToClipBounds);
-            ofObject.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.google.android.material.search.SearchViewAnimationHelper$DefaultAnimationDelegate$$ExternalSyntheticLambda1
-                @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+            ofObject.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+                @Override
                 public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                    SearchViewAnimationHelper.DefaultAnimationDelegate.this.m9668x8b5d297b(cornerSize, maxCornerRadii, rect, valueAnimator);
+                    SearchViewAnimationHelper.DefaultAnimationDelegate.this.m9669x8b5d297b(cornerSize, maxCornerRadii, rect, valueAnimator);
                 }
             });
             ofObject.setDuration(z ? 300L : 250L);
@@ -688,9 +664,7 @@ public class SearchViewAnimationHelper {
             return ofObject;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$getRootViewAnimator$0$com-google-android-material-search-SearchViewAnimationHelper$DefaultAnimationDelegate  reason: not valid java name */
-        public /* synthetic */ void m9668x8b5d297b(float f, float[] fArr, Rect rect, ValueAnimator valueAnimator) {
+        void m9669x8b5d297b(float f, float[] fArr, Rect rect, ValueAnimator valueAnimator) {
             SearchViewAnimationHelper.this.rootView.updateClipBoundsAndCornerRadii(rect, lerpCornerRadii(f, fArr, valueAnimator.getAnimatedFraction()));
         }
 
@@ -743,18 +717,16 @@ public class SearchViewAnimationHelper {
             }
             final Rect rect = new Rect(0, 0, SearchViewAnimationHelper.this.editText.getWidth(), SearchViewAnimationHelper.this.editText.getHeight());
             ValueAnimator ofInt = ValueAnimator.ofInt(SearchViewAnimationHelper.this.searchBar.getTextView().getWidth(), SearchViewAnimationHelper.this.editText.getWidth());
-            ofInt.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.google.android.material.search.SearchViewAnimationHelper$DefaultAnimationDelegate$$ExternalSyntheticLambda2
-                @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+            ofInt.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+                @Override
                 public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                    SearchViewAnimationHelper.DefaultAnimationDelegate.this.m9666xb169caa7(rect, valueAnimator);
+                    SearchViewAnimationHelper.DefaultAnimationDelegate.this.m9667xb169caa7(rect, valueAnimator);
                 }
             });
             animatorSet.playTogether(ofInt);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$addEditTextClipAnimator$1$com-google-android-material-search-SearchViewAnimationHelper$DefaultAnimationDelegate  reason: not valid java name */
-        public /* synthetic */ void m9666xb169caa7(Rect rect, ValueAnimator valueAnimator) {
+        void m9667xb169caa7(Rect rect, ValueAnimator valueAnimator) {
             rect.right = ((Integer) valueAnimator.getAnimatedValue()).intValue();
             SearchViewAnimationHelper.this.editText.setClipBounds(rect);
         }
@@ -764,18 +736,16 @@ public class SearchViewAnimationHelper {
                 return;
             }
             ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.google.android.material.search.SearchViewAnimationHelper$DefaultAnimationDelegate$$ExternalSyntheticLambda0
-                @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+            ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+                @Override
                 public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                    SearchViewAnimationHelper.DefaultAnimationDelegate.this.m9667x8539623c(valueAnimator);
+                    SearchViewAnimationHelper.DefaultAnimationDelegate.this.m9668x8539623c(valueAnimator);
                 }
             });
             animatorSet.playTogether(ofFloat);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$addTextFadeAnimatorIfNeeded$2$com-google-android-material-search-SearchViewAnimationHelper$DefaultAnimationDelegate  reason: not valid java name */
-        public /* synthetic */ void m9667x8539623c(ValueAnimator valueAnimator) {
+        void m9668x8539623c(ValueAnimator valueAnimator) {
             SearchViewAnimationHelper.this.editText.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
             SearchViewAnimationHelper.this.searchBar.getTextView().setAlpha(1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue());
         }
@@ -882,17 +852,15 @@ public class SearchViewAnimationHelper {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public class ContainedAnimationDelegate implements AnimationDelegate {
-        @Override // com.google.android.material.search.SearchViewAnimationHelper.AnimationDelegate
+    class ContainedAnimationDelegate implements AnimationDelegate {
+        @Override
         public void startButtonsTranslationAnimation() {
         }
 
         ContainedAnimationDelegate() {
         }
 
-        @Override // com.google.android.material.search.SearchViewAnimationHelper.AnimationDelegate
+        @Override
         public void setUpDummyToolbarIfNeeded() {
             setUpDummyTextViewIfNeeded();
             if (SearchViewAnimationHelper.this.searchBar.getBackground() != null && SearchViewAnimationHelper.this.searchBar.getBackground().getConstantState() != null) {
@@ -916,19 +884,19 @@ public class SearchViewAnimationHelper {
             SearchViewAnimationHelper.this.dummyTextView.setVisibility(0);
         }
 
-        @Override // com.google.android.material.search.SearchViewAnimationHelper.AnimationDelegate
+        @Override
         public AnimatorSet getExpandCollapseAnimatorSet(boolean z) {
             AnimatorSet animatorSet = new AnimatorSet();
             animatorSet.playTogether(getBackgroundAlphaAnimator(z), getContentAlphaAnimator(z), getToolbarAlphaAnimator(z), getDummyTextViewWidthAnimator(z), SearchViewAnimationHelper.this.getClearButtonAnimator(z), getSearchBarSiblingsTranslationAnimator(z));
             return animatorSet;
         }
 
-        @Override // com.google.android.material.search.SearchViewAnimationHelper.AnimationDelegate
+        @Override
         public List<SpringAnimation> getExpandCollapseSpringAnimations(boolean z) {
             return Arrays.asList(getToolbarWidthSpringAnimation(z), getToolbarTranslationXSpringAnimation(z), getDummyToolbarWidthSpringAnimation(z), getDummyToolbarTranslationXSpringAnimation(z), getToolbarContainerTranslationYSpringAnimation(z), getEditTextTranslationXSpringAnimation(z), getDummyTextTranslationXSpringAnimation(z));
         }
 
-        @Override // com.google.android.material.search.SearchViewAnimationHelper.AnimationDelegate
+        @Override
         public void onAnimationStart(boolean z) {
             SearchViewAnimationHelper searchViewAnimationHelper = SearchViewAnimationHelper.this;
             if (z) {
@@ -943,7 +911,7 @@ public class SearchViewAnimationHelper {
             SearchViewAnimationHelper.this.dummyToolbar.setVisibility(0);
         }
 
-        @Override // com.google.android.material.search.SearchViewAnimationHelper.AnimationDelegate
+        @Override
         public void onAnimationEnd(boolean z) {
             SearchViewAnimationHelper searchViewAnimationHelper = SearchViewAnimationHelper.this;
             if (z) {
@@ -964,18 +932,16 @@ public class SearchViewAnimationHelper {
             alphaValueAnimator.setStartDelay(z ? 0L : SearchViewAnimationHelper.this.durationShort1);
             SearchViewAnimationHelper searchViewAnimationHelper = SearchViewAnimationHelper.this;
             alphaValueAnimator.setInterpolator(z ? searchViewAnimationHelper.standardDecelerateInterpolator : searchViewAnimationHelper.standardAccelerateInterpolator);
-            alphaValueAnimator.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.google.android.material.search.SearchViewAnimationHelper$ContainedAnimationDelegate$$ExternalSyntheticLambda2
-                @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+            alphaValueAnimator.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+                @Override
                 public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                    SearchViewAnimationHelper.ContainedAnimationDelegate.this.m9662xdc9a02e0(valueAnimator);
+                    SearchViewAnimationHelper.ContainedAnimationDelegate.this.m9663xdc9a02e0(valueAnimator);
                 }
             });
             return alphaValueAnimator;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$getBackgroundAlphaAnimator$0$com-google-android-material-search-SearchViewAnimationHelper$ContainedAnimationDelegate  reason: not valid java name */
-        public /* synthetic */ void m9662xdc9a02e0(ValueAnimator valueAnimator) {
+        void m9663xdc9a02e0(ValueAnimator valueAnimator) {
             SearchViewAnimationHelper.this.setBackgroundAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
         }
 
@@ -994,25 +960,23 @@ public class SearchViewAnimationHelper {
             alphaValueAnimator.setDuration(SearchViewAnimationHelper.this.durationShort2);
             SearchViewAnimationHelper searchViewAnimationHelper = SearchViewAnimationHelper.this;
             alphaValueAnimator.setInterpolator(z ? searchViewAnimationHelper.standardDecelerateInterpolator : searchViewAnimationHelper.standardAccelerateInterpolator);
-            alphaValueAnimator.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.google.android.material.search.SearchViewAnimationHelper$ContainedAnimationDelegate$$ExternalSyntheticLambda1
-                @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+            alphaValueAnimator.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+                @Override
                 public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                    SearchViewAnimationHelper.ContainedAnimationDelegate.this.m9664x2edc5246(valueAnimator);
+                    SearchViewAnimationHelper.ContainedAnimationDelegate.this.m9665x2edc5246(valueAnimator);
                 }
             });
             return alphaValueAnimator;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$getToolbarAlphaAnimator$1$com-google-android-material-search-SearchViewAnimationHelper$ContainedAnimationDelegate  reason: not valid java name */
-        public /* synthetic */ void m9664x2edc5246(ValueAnimator valueAnimator) {
+        void m9665x2edc5246(ValueAnimator valueAnimator) {
             SearchViewAnimationHelper.this.toolbar.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
         }
 
         private ValueAnimator getAlphaValueAnimator(boolean z) {
             float[] fArr = {1.0f, 0.0f};
             if (z) {
-                // fill-array-data instruction
+
                 fArr[0] = 0.0f;
                 fArr[1] = 1.0f;
                 return ValueAnimator.ofFloat(fArr);
@@ -1028,18 +992,16 @@ public class SearchViewAnimationHelper {
             ofInt.setDuration(SearchViewAnimationHelper.this.durationShort2);
             SearchViewAnimationHelper searchViewAnimationHelper3 = SearchViewAnimationHelper.this;
             ofInt.setInterpolator(z ? searchViewAnimationHelper3.standardDecelerateInterpolator : searchViewAnimationHelper3.standardAccelerateInterpolator);
-            ofInt.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.google.android.material.search.SearchViewAnimationHelper$ContainedAnimationDelegate$$ExternalSyntheticLambda3
-                @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+            ofInt.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+                @Override
                 public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                    SearchViewAnimationHelper.ContainedAnimationDelegate.this.m9663x67b2b750(valueAnimator);
+                    SearchViewAnimationHelper.ContainedAnimationDelegate.this.m9664x67b2b750(valueAnimator);
                 }
             });
             return ofInt;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$getDummyTextViewWidthAnimator$2$com-google-android-material-search-SearchViewAnimationHelper$ContainedAnimationDelegate  reason: not valid java name */
-        public /* synthetic */ void m9663x67b2b750(ValueAnimator valueAnimator) {
+        void m9664x67b2b750(ValueAnimator valueAnimator) {
             setWidth(SearchViewAnimationHelper.this.dummyTextView, ((Integer) valueAnimator.getAnimatedValue()).intValue());
         }
 
@@ -1123,18 +1085,16 @@ public class SearchViewAnimationHelper {
                 width = toolbarWidth;
             }
             SpringAnimation springAnimation = getSpringAnimation(toolbar, getWidthViewProperty(), i, width);
-            springAnimation.addEndListener(new DynamicAnimation.OnAnimationEndListener() { // from class: com.google.android.material.search.SearchViewAnimationHelper$ContainedAnimationDelegate$$ExternalSyntheticLambda0
-                @Override // androidx.dynamicanimation.animation.DynamicAnimation.OnAnimationEndListener
+            springAnimation.addEndListener(new DynamicAnimation.OnAnimationEndListener() {
+                @Override
                 public final void onAnimationEnd(DynamicAnimation dynamicAnimation, boolean z2, float f, float f2) {
-                    SearchViewAnimationHelper.ContainedAnimationDelegate.this.m9665xf6aa07b8(z, toolbar, dynamicAnimation, z2, f, f2);
+                    SearchViewAnimationHelper.ContainedAnimationDelegate.this.m9666xf6aa07b8(z, toolbar, dynamicAnimation, z2, f, f2);
                 }
             });
             return springAnimation;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$getToolbarWidthSpringAnimation$3$com-google-android-material-search-SearchViewAnimationHelper$ContainedAnimationDelegate  reason: not valid java name */
-        public /* synthetic */ void m9665xf6aa07b8(boolean z, Toolbar toolbar, DynamicAnimation dynamicAnimation, boolean z2, float f, float f2) {
+        void m9666xf6aa07b8(boolean z, Toolbar toolbar, DynamicAnimation dynamicAnimation, boolean z2, float f, float f2) {
             if (z) {
                 setWidth(toolbar, -1);
             }
@@ -1220,7 +1180,6 @@ public class SearchViewAnimationHelper {
             return viewTopFromSearchViewParent - searchViewAnimationHelper2.getViewTopFromSearchViewParent(searchViewAnimationHelper2.toolbar);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setWidth(View view, int i) {
             ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
             layoutParams.width = i;
@@ -1228,13 +1187,13 @@ public class SearchViewAnimationHelper {
         }
 
         private FloatPropertyCompat<View> getWidthViewProperty() {
-            return new FloatPropertyCompat<View>("width") { // from class: com.google.android.material.search.SearchViewAnimationHelper.ContainedAnimationDelegate.1
-                @Override // androidx.dynamicanimation.animation.FloatPropertyCompat
+            return new FloatPropertyCompat<View>("width") {
+                @Override
                 public float getValue(View view) {
                     return view.getWidth();
                 }
 
-                @Override // androidx.dynamicanimation.animation.FloatPropertyCompat
+                @Override
                 public void setValue(View view, float f) {
                     ContainedAnimationDelegate.this.setWidth(view, (int) f);
                 }

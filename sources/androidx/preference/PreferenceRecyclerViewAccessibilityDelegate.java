@@ -7,7 +7,6 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.RecyclerViewAccessibilityDelegate;
 @Deprecated
-/* loaded from: classes3.dex */
 public class PreferenceRecyclerViewAccessibilityDelegate extends RecyclerViewAccessibilityDelegate {
     final AccessibilityDelegateCompat mDefaultItemDelegate;
     final AccessibilityDelegateCompat mItemDelegate;
@@ -16,8 +15,8 @@ public class PreferenceRecyclerViewAccessibilityDelegate extends RecyclerViewAcc
     public PreferenceRecyclerViewAccessibilityDelegate(RecyclerView recyclerView) {
         super(recyclerView);
         this.mDefaultItemDelegate = super.getItemDelegate();
-        this.mItemDelegate = new AccessibilityDelegateCompat() { // from class: androidx.preference.PreferenceRecyclerViewAccessibilityDelegate.1
-            @Override // androidx.core.view.AccessibilityDelegateCompat
+        this.mItemDelegate = new AccessibilityDelegateCompat() {
+            @Override
             public void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
                 Preference item;
                 PreferenceRecyclerViewAccessibilityDelegate.this.mDefaultItemDelegate.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfoCompat);
@@ -28,7 +27,7 @@ public class PreferenceRecyclerViewAccessibilityDelegate extends RecyclerViewAcc
                 }
             }
 
-            @Override // androidx.core.view.AccessibilityDelegateCompat
+            @Override
             public boolean performAccessibilityAction(View view, int i, Bundle bundle) {
                 return PreferenceRecyclerViewAccessibilityDelegate.this.mDefaultItemDelegate.performAccessibilityAction(view, i, bundle);
             }
@@ -36,7 +35,7 @@ public class PreferenceRecyclerViewAccessibilityDelegate extends RecyclerViewAcc
         this.mRecyclerView = recyclerView;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerViewAccessibilityDelegate
+    @Override
     public AccessibilityDelegateCompat getItemDelegate() {
         return this.mItemDelegate;
     }

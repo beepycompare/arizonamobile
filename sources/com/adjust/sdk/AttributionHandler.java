@@ -8,7 +8,6 @@ import com.adjust.sdk.scheduler.ThreadScheduler;
 import com.adjust.sdk.scheduler.TimerOnce;
 import java.lang.ref.WeakReference;
 import org.json.JSONObject;
-/* loaded from: classes3.dex */
 public class AttributionHandler implements IAttributionHandler, IActivityPackageSender.ResponseDataCallbackSubscriber {
     private static final String ATTRIBUTION_TIMER_NAME = "Attribution timer";
     private WeakReference<IActivityHandler> activityHandlerWeakRef;
@@ -17,8 +16,8 @@ public class AttributionHandler implements IAttributionHandler, IActivityPackage
     private boolean paused;
     private ILogger logger = AdjustFactory.getLogger();
     private ThreadScheduler scheduler = new SingleThreadCachedScheduler("AttributionHandler");
-    private TimerOnce timer = new TimerOnce(new Runnable() { // from class: com.adjust.sdk.AttributionHandler.1
-        @Override // java.lang.Runnable
+    private TimerOnce timer = new TimerOnce(new Runnable() {
+        @Override
         public final void run() {
             AttributionHandler.this.sendAttributionRequest();
         }
@@ -52,7 +51,6 @@ public class AttributionHandler implements IAttributionHandler, IActivityPackage
         iActivityHandler.setAskingAttribution(false);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void checkAttributionResponseI(IActivityHandler iActivityHandler, AttributionResponseData attributionResponseData) {
         checkAttributionI(iActivityHandler, attributionResponseData);
         checkDeeplinkInAttributionResponseI(attributionResponseData);
@@ -78,20 +76,17 @@ public class AttributionHandler implements IAttributionHandler, IActivityPackage
         sessionResponseData.deeplink = Uri.parse(optString);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void checkSdkClickResponseI(IActivityHandler iActivityHandler, SdkClickResponseData sdkClickResponseData) {
         checkAttributionI(iActivityHandler, sdkClickResponseData);
         iActivityHandler.launchSdkClickResponseTasks(sdkClickResponseData);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void checkSessionResponseI(IActivityHandler iActivityHandler, SessionResponseData sessionResponseData) {
         checkAttributionI(iActivityHandler, sessionResponseData);
         checkDeeplinkInSessionResponseI(sessionResponseData);
         iActivityHandler.launchSessionResponseTasks(sessionResponseData);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void getAttributionI(long j) {
         if (this.timer.getFireIn() > j) {
             return;
@@ -102,17 +97,15 @@ public class AttributionHandler implements IAttributionHandler, IActivityPackage
         this.timer.startIn(j);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void sendAttributionRequest() {
-        this.scheduler.submit(new Runnable() { // from class: com.adjust.sdk.AttributionHandler.6
-            @Override // java.lang.Runnable
+        this.scheduler.submit(new Runnable() {
+            @Override
             public final void run() {
                 AttributionHandler.this.sendAttributionRequestI();
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void sendAttributionRequestI() {
         if (this.activityHandlerWeakRef.get().getActivityState().isGdprForgotten) {
             return;
@@ -127,8 +120,8 @@ public class AttributionHandler implements IAttributionHandler, IActivityPackage
     }
 
     public void checkAttributionResponse(final AttributionResponseData attributionResponseData) {
-        this.scheduler.submit(new Runnable() { // from class: com.adjust.sdk.AttributionHandler.5
-            @Override // java.lang.Runnable
+        this.scheduler.submit(new Runnable() {
+            @Override
             public final void run() {
                 IActivityHandler iActivityHandler = (IActivityHandler) AttributionHandler.this.activityHandlerWeakRef.get();
                 if (iActivityHandler == null) {
@@ -139,10 +132,10 @@ public class AttributionHandler implements IAttributionHandler, IActivityPackage
         });
     }
 
-    @Override // com.adjust.sdk.IAttributionHandler
+    @Override
     public void checkSdkClickResponse(final SdkClickResponseData sdkClickResponseData) {
-        this.scheduler.submit(new Runnable() { // from class: com.adjust.sdk.AttributionHandler.4
-            @Override // java.lang.Runnable
+        this.scheduler.submit(new Runnable() {
+            @Override
             public final void run() {
                 IActivityHandler iActivityHandler = (IActivityHandler) AttributionHandler.this.activityHandlerWeakRef.get();
                 if (iActivityHandler == null) {
@@ -153,10 +146,10 @@ public class AttributionHandler implements IAttributionHandler, IActivityPackage
         });
     }
 
-    @Override // com.adjust.sdk.IAttributionHandler
+    @Override
     public void checkSessionResponse(final SessionResponseData sessionResponseData) {
-        this.scheduler.submit(new Runnable() { // from class: com.adjust.sdk.AttributionHandler.3
-            @Override // java.lang.Runnable
+        this.scheduler.submit(new Runnable() {
+            @Override
             public final void run() {
                 IActivityHandler iActivityHandler = (IActivityHandler) AttributionHandler.this.activityHandlerWeakRef.get();
                 if (iActivityHandler == null) {
@@ -167,10 +160,10 @@ public class AttributionHandler implements IAttributionHandler, IActivityPackage
         });
     }
 
-    @Override // com.adjust.sdk.IAttributionHandler
+    @Override
     public void getAttribution() {
-        this.scheduler.submit(new Runnable() { // from class: com.adjust.sdk.AttributionHandler.2
-            @Override // java.lang.Runnable
+        this.scheduler.submit(new Runnable() {
+            @Override
             public final void run() {
                 AttributionHandler.this.lastInitiatedBy = "sdk";
                 AttributionHandler.this.getAttributionI(0L);
@@ -178,17 +171,17 @@ public class AttributionHandler implements IAttributionHandler, IActivityPackage
         });
     }
 
-    @Override // com.adjust.sdk.IAttributionHandler
+    @Override
     public void init(IActivityHandler iActivityHandler, boolean z, IActivityPackageSender iActivityPackageSender) {
         this.activityHandlerWeakRef = new WeakReference<>(iActivityHandler);
         this.paused = !z;
         this.activityPackageSender = iActivityPackageSender;
     }
 
-    @Override // com.adjust.sdk.network.IActivityPackageSender.ResponseDataCallbackSubscriber
+    @Override
     public void onResponseDataCallback(final ResponseData responseData) {
-        this.scheduler.submit(new Runnable() { // from class: com.adjust.sdk.AttributionHandler.7
-            @Override // java.lang.Runnable
+        this.scheduler.submit(new Runnable() {
+            @Override
             public final void run() {
                 IActivityHandler iActivityHandler = (IActivityHandler) AttributionHandler.this.activityHandlerWeakRef.get();
                 if (iActivityHandler == null) {
@@ -204,17 +197,17 @@ public class AttributionHandler implements IAttributionHandler, IActivityPackage
         });
     }
 
-    @Override // com.adjust.sdk.IAttributionHandler
+    @Override
     public void pauseSending() {
         this.paused = true;
     }
 
-    @Override // com.adjust.sdk.IAttributionHandler
+    @Override
     public void resumeSending() {
         this.paused = false;
     }
 
-    @Override // com.adjust.sdk.IAttributionHandler
+    @Override
     public void teardown() {
         this.logger.verbose("AttributionHandler teardown", new Object[0]);
         TimerOnce timerOnce = this.timer;

@@ -1,8 +1,6 @@
 package com.google.android.gms.internal.measurement;
 
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzmi extends zzadu implements zzafd {
     private static final zzmi zzh;
     private static volatile zzafj zzi;
@@ -58,40 +56,34 @@ public final class zzmi extends zzadu implements zzafd {
         return this.zze == 5 ? (zzacr) this.zzf : zzacr.zza;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzj(String str) {
+    final void zzj(String str) {
         str.getClass();
         this.zzb |= 1;
         this.zzg = str;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzk(long j) {
+    final void zzk(long j) {
         this.zze = 1;
         this.zzf = Long.valueOf(j);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzl(boolean z) {
+    final void zzl(boolean z) {
         this.zze = 2;
         this.zzf = Boolean.valueOf(z);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzm(double d) {
+    final void zzm(double d) {
         this.zze = 3;
         this.zzf = Double.valueOf(d);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzn(String str) {
+    final void zzn(String str) {
         str.getClass();
         this.zze = 4;
         this.zzf = str;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzo(zzacr zzacrVar) {
+    final void zzo(zzacr zzacrVar) {
         zzacrVar.getClass();
         this.zze = 5;
         this.zzf = zzacrVar;
@@ -121,9 +113,8 @@ public final class zzmi extends zzadu implements zzafd {
         return 6;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.android.gms.internal.measurement.zzadu
-    public final Object zzg(int i, Object obj, Object obj2) {
+    @Override
+    protected final Object zzg(int i, Object obj, Object obj2) {
         zzafj zzafjVar;
         int i2 = i - 1;
         if (i2 != 0) {

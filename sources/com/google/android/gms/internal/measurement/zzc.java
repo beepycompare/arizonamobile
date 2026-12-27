@@ -5,8 +5,6 @@ import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
 import java.util.concurrent.Callable;
-/* compiled from: com.google.android.gms:play-services-measurement@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzc {
     final zzf zza;
     zzg zzb;
@@ -19,15 +17,15 @@ public final class zzc {
         this.zzb = zzfVar.zzb.zzc();
         this.zzc = new zzab();
         this.zzd = new zzz();
-        zzfVar.zzd.zza("internal.registerCallback", new Callable() { // from class: com.google.android.gms.internal.measurement.zzb
-            @Override // java.util.concurrent.Callable
-            public final /* synthetic */ Object call() {
+        zzfVar.zzd.zza("internal.registerCallback", new Callable() {
+            @Override
+            public final Object call() {
                 return zzc.this.zzg();
             }
         });
-        zzfVar.zzd.zza("internal.eventLogger", new Callable() { // from class: com.google.android.gms.internal.measurement.zza
-            @Override // java.util.concurrent.Callable
-            public final /* synthetic */ Object call() {
+        zzfVar.zzd.zza("internal.eventLogger", new Callable() {
+            @Override
+            public final Object call() {
                 return new zzk(zzc.this.zzc);
             }
         });
@@ -108,8 +106,7 @@ public final class zzc {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ zzai zzg() {
+    final zzai zzg() {
         return new zzv(this.zzd);
     }
 }

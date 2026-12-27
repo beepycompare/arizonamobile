@@ -2,14 +2,11 @@ package io.appmetrica.analytics.impl;
 
 import io.appmetrica.analytics.coreapi.internal.permission.PermissionStrategy;
 import io.appmetrica.analytics.modulesapi.internal.common.AskForPermissionStrategyModuleProvider;
-/* loaded from: classes5.dex */
 public final class S7 implements AskForPermissionStrategyModuleProvider {
+    public final C0710xe f764a = new C0710xe();
 
-    /* renamed from: a  reason: collision with root package name */
-    public final C0709xe f765a = new C0709xe();
-
-    @Override // io.appmetrica.analytics.modulesapi.internal.common.AskForPermissionStrategyModuleProvider
+    @Override
     public final PermissionStrategy getAskForPermissionStrategy() {
-        return this.f765a;
+        return this.f764a;
     }
 }

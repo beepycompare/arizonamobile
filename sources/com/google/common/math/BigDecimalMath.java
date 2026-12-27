@@ -3,7 +3,6 @@ package com.google.common.math;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public class BigDecimalMath {
     private BigDecimalMath() {
     }
@@ -12,33 +11,28 @@ public class BigDecimalMath {
         return BigDecimalToDoubleRounder.INSTANCE.roundToDouble(x, mode);
     }
 
-    /* loaded from: classes4.dex */
     private static class BigDecimalToDoubleRounder extends ToDoubleRounder<BigDecimal> {
         static final BigDecimalToDoubleRounder INSTANCE = new BigDecimalToDoubleRounder();
 
         private BigDecimalToDoubleRounder() {
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.math.ToDoubleRounder
+        @Override
         public double roundToDoubleArbitrarily(BigDecimal bigDecimal) {
             return bigDecimal.doubleValue();
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.math.ToDoubleRounder
+        @Override
         public int sign(BigDecimal bigDecimal) {
             return bigDecimal.signum();
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.math.ToDoubleRounder
+        @Override
         public BigDecimal toX(double d, RoundingMode mode) {
             return new BigDecimal(d);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.math.ToDoubleRounder
+        @Override
         public BigDecimal minus(BigDecimal a2, BigDecimal b) {
             return a2.subtract(b);
         }

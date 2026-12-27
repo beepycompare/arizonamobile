@@ -37,7 +37,6 @@ import java.util.concurrent.atomic.AtomicIntegerArray;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicLongArray;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* loaded from: classes5.dex */
 public final class TypeAdapters {
     public static final TypeAdapter<AtomicBoolean> ATOMIC_BOOLEAN;
     public static final TypeAdapterFactory ATOMIC_BOOLEAN_FACTORY;
@@ -96,9 +95,7 @@ public final class TypeAdapters {
     public static final TypeAdapter<UUID> UUID;
     public static final TypeAdapterFactory UUID_FACTORY;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public interface FactorySupplier {
+    interface FactorySupplier {
         TypeAdapterFactory get();
     }
 
@@ -107,22 +104,21 @@ public final class TypeAdapters {
     }
 
     static {
-        TypeAdapter<Class> nullSafe = new TypeAdapter<Class>() { // from class: com.google.gson.internal.bind.TypeAdapters.1
-            @Override // com.google.gson.TypeAdapter
+        TypeAdapter<Class> nullSafe = new TypeAdapter<Class>() {
+            @Override
             public void write(JsonWriter jsonWriter, Class cls) throws IOException {
                 throw new UnsupportedOperationException("Attempted to serialize java.lang.Class: " + cls.getName() + ". Forgot to register a type adapter?\nSee " + TroubleshootingGuide.createUrl("java-lang-class-unsupported"));
             }
 
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // com.google.gson.TypeAdapter
+            @Override
             public Class read(JsonReader jsonReader) throws IOException {
                 throw new UnsupportedOperationException("Attempted to deserialize a java.lang.Class. Forgot to register a type adapter?\nSee " + TroubleshootingGuide.createUrl("java-lang-class-unsupported"));
             }
         }.nullSafe();
         CLASS = nullSafe;
         CLASS_FACTORY = newFactory(Class.class, nullSafe);
-        TypeAdapter<BitSet> nullSafe2 = new TypeAdapter<BitSet>() { // from class: com.google.gson.internal.bind.TypeAdapters.2
-            @Override // com.google.gson.TypeAdapter
+        TypeAdapter<BitSet> nullSafe2 = new TypeAdapter<BitSet>() {
+            @Override
             public BitSet read(JsonReader jsonReader) throws IOException {
                 BitSet bitSet = new BitSet();
                 jsonReader.beginArray();
@@ -153,7 +149,7 @@ public final class TypeAdapters {
                 return bitSet;
             }
 
-            @Override // com.google.gson.TypeAdapter
+            @Override
             public void write(JsonWriter jsonWriter, BitSet bitSet) throws IOException {
                 jsonWriter.beginArray();
                 int length = bitSet.length();
@@ -165,9 +161,8 @@ public final class TypeAdapters {
         }.nullSafe();
         BIT_SET = nullSafe2;
         BIT_SET_FACTORY = newFactory(BitSet.class, nullSafe2);
-        TypeAdapter<Boolean> typeAdapter = new TypeAdapter<Boolean>() { // from class: com.google.gson.internal.bind.TypeAdapters.3
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // com.google.gson.TypeAdapter
+        TypeAdapter<Boolean> typeAdapter = new TypeAdapter<Boolean>() {
+            @Override
             public Boolean read(JsonReader jsonReader) throws IOException {
                 JsonToken peek = jsonReader.peek();
                 if (peek == JsonToken.NULL) {
@@ -180,15 +175,14 @@ public final class TypeAdapters {
                 }
             }
 
-            @Override // com.google.gson.TypeAdapter
+            @Override
             public void write(JsonWriter jsonWriter, Boolean bool) throws IOException {
                 jsonWriter.value(bool);
             }
         };
         BOOLEAN = typeAdapter;
-        BOOLEAN_AS_STRING = new TypeAdapter<Boolean>() { // from class: com.google.gson.internal.bind.TypeAdapters.4
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // com.google.gson.TypeAdapter
+        BOOLEAN_AS_STRING = new TypeAdapter<Boolean>() {
+            @Override
             public Boolean read(JsonReader jsonReader) throws IOException {
                 if (jsonReader.peek() == JsonToken.NULL) {
                     jsonReader.nextNull();
@@ -197,15 +191,14 @@ public final class TypeAdapters {
                 return Boolean.valueOf(jsonReader.nextString());
             }
 
-            @Override // com.google.gson.TypeAdapter
+            @Override
             public void write(JsonWriter jsonWriter, Boolean bool) throws IOException {
                 jsonWriter.value(bool == null ? AbstractJsonLexerKt.NULL : bool.toString());
             }
         };
         BOOLEAN_FACTORY = newFactory(Boolean.TYPE, Boolean.class, typeAdapter);
-        TypeAdapter<Number> typeAdapter2 = new TypeAdapter<Number>() { // from class: com.google.gson.internal.bind.TypeAdapters.5
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // com.google.gson.TypeAdapter
+        TypeAdapter<Number> typeAdapter2 = new TypeAdapter<Number>() {
+            @Override
             public Number read(JsonReader jsonReader) throws IOException {
                 if (jsonReader.peek() == JsonToken.NULL) {
                     jsonReader.nextNull();
@@ -222,7 +215,7 @@ public final class TypeAdapters {
                 }
             }
 
-            @Override // com.google.gson.TypeAdapter
+            @Override
             public void write(JsonWriter jsonWriter, Number number) throws IOException {
                 if (number == null) {
                     jsonWriter.nullValue();
@@ -233,9 +226,8 @@ public final class TypeAdapters {
         };
         BYTE = typeAdapter2;
         BYTE_FACTORY = newFactory(Byte.TYPE, Byte.class, typeAdapter2);
-        TypeAdapter<Number> typeAdapter3 = new TypeAdapter<Number>() { // from class: com.google.gson.internal.bind.TypeAdapters.6
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // com.google.gson.TypeAdapter
+        TypeAdapter<Number> typeAdapter3 = new TypeAdapter<Number>() {
+            @Override
             public Number read(JsonReader jsonReader) throws IOException {
                 if (jsonReader.peek() == JsonToken.NULL) {
                     jsonReader.nextNull();
@@ -252,7 +244,7 @@ public final class TypeAdapters {
                 }
             }
 
-            @Override // com.google.gson.TypeAdapter
+            @Override
             public void write(JsonWriter jsonWriter, Number number) throws IOException {
                 if (number == null) {
                     jsonWriter.nullValue();
@@ -263,9 +255,8 @@ public final class TypeAdapters {
         };
         SHORT = typeAdapter3;
         SHORT_FACTORY = newFactory(Short.TYPE, Short.class, typeAdapter3);
-        TypeAdapter<Number> typeAdapter4 = new TypeAdapter<Number>() { // from class: com.google.gson.internal.bind.TypeAdapters.7
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // com.google.gson.TypeAdapter
+        TypeAdapter<Number> typeAdapter4 = new TypeAdapter<Number>() {
+            @Override
             public Number read(JsonReader jsonReader) throws IOException {
                 if (jsonReader.peek() == JsonToken.NULL) {
                     jsonReader.nextNull();
@@ -278,7 +269,7 @@ public final class TypeAdapters {
                 }
             }
 
-            @Override // com.google.gson.TypeAdapter
+            @Override
             public void write(JsonWriter jsonWriter, Number number) throws IOException {
                 if (number == null) {
                     jsonWriter.nullValue();
@@ -289,8 +280,8 @@ public final class TypeAdapters {
         };
         INTEGER = typeAdapter4;
         INTEGER_FACTORY = newFactory(Integer.TYPE, Integer.class, typeAdapter4);
-        TypeAdapter<AtomicInteger> nullSafe3 = new TypeAdapter<AtomicInteger>() { // from class: com.google.gson.internal.bind.TypeAdapters.8
-            @Override // com.google.gson.TypeAdapter
+        TypeAdapter<AtomicInteger> nullSafe3 = new TypeAdapter<AtomicInteger>() {
+            @Override
             public AtomicInteger read(JsonReader jsonReader) throws IOException {
                 try {
                     return new AtomicInteger(jsonReader.nextInt());
@@ -299,28 +290,28 @@ public final class TypeAdapters {
                 }
             }
 
-            @Override // com.google.gson.TypeAdapter
+            @Override
             public void write(JsonWriter jsonWriter, AtomicInteger atomicInteger) throws IOException {
                 jsonWriter.value(atomicInteger.get());
             }
         }.nullSafe();
         ATOMIC_INTEGER = nullSafe3;
         ATOMIC_INTEGER_FACTORY = newFactory(AtomicInteger.class, nullSafe3);
-        TypeAdapter<AtomicBoolean> nullSafe4 = new TypeAdapter<AtomicBoolean>() { // from class: com.google.gson.internal.bind.TypeAdapters.10
-            @Override // com.google.gson.TypeAdapter
+        TypeAdapter<AtomicBoolean> nullSafe4 = new TypeAdapter<AtomicBoolean>() {
+            @Override
             public AtomicBoolean read(JsonReader jsonReader) throws IOException {
                 return new AtomicBoolean(jsonReader.nextBoolean());
             }
 
-            @Override // com.google.gson.TypeAdapter
+            @Override
             public void write(JsonWriter jsonWriter, AtomicBoolean atomicBoolean) throws IOException {
                 jsonWriter.value(atomicBoolean.get());
             }
         }.nullSafe();
         ATOMIC_BOOLEAN = nullSafe4;
         ATOMIC_BOOLEAN_FACTORY = newFactory(AtomicBoolean.class, nullSafe4);
-        TypeAdapter<AtomicIntegerArray> nullSafe5 = new TypeAdapter<AtomicIntegerArray>() { // from class: com.google.gson.internal.bind.TypeAdapters.11
-            @Override // com.google.gson.TypeAdapter
+        TypeAdapter<AtomicIntegerArray> nullSafe5 = new TypeAdapter<AtomicIntegerArray>() {
+            @Override
             public AtomicIntegerArray read(JsonReader jsonReader) throws IOException {
                 ArrayList arrayList = new ArrayList();
                 jsonReader.beginArray();
@@ -340,7 +331,7 @@ public final class TypeAdapters {
                 return atomicIntegerArray;
             }
 
-            @Override // com.google.gson.TypeAdapter
+            @Override
             public void write(JsonWriter jsonWriter, AtomicIntegerArray atomicIntegerArray) throws IOException {
                 jsonWriter.beginArray();
                 int length = atomicIntegerArray.length();
@@ -352,9 +343,8 @@ public final class TypeAdapters {
         }.nullSafe();
         ATOMIC_INTEGER_ARRAY = nullSafe5;
         ATOMIC_INTEGER_ARRAY_FACTORY = newFactory(AtomicIntegerArray.class, nullSafe5);
-        LONG = new TypeAdapter<Number>() { // from class: com.google.gson.internal.bind.TypeAdapters.13
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // com.google.gson.TypeAdapter
+        LONG = new TypeAdapter<Number>() {
+            @Override
             public Number read(JsonReader jsonReader) throws IOException {
                 if (jsonReader.peek() == JsonToken.NULL) {
                     jsonReader.nextNull();
@@ -367,7 +357,7 @@ public final class TypeAdapters {
                 }
             }
 
-            @Override // com.google.gson.TypeAdapter
+            @Override
             public void write(JsonWriter jsonWriter, Number number) throws IOException {
                 if (number == null) {
                     jsonWriter.nullValue();
@@ -376,9 +366,8 @@ public final class TypeAdapters {
                 }
             }
         };
-        LONG_AS_STRING = new TypeAdapter<Number>() { // from class: com.google.gson.internal.bind.TypeAdapters.14
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // com.google.gson.TypeAdapter
+        LONG_AS_STRING = new TypeAdapter<Number>() {
+            @Override
             public Number read(JsonReader jsonReader) throws IOException {
                 if (jsonReader.peek() == JsonToken.NULL) {
                     jsonReader.nextNull();
@@ -387,7 +376,7 @@ public final class TypeAdapters {
                 return Long.valueOf(jsonReader.nextLong());
             }
 
-            @Override // com.google.gson.TypeAdapter
+            @Override
             public void write(JsonWriter jsonWriter, Number number) throws IOException {
                 if (number == null) {
                     jsonWriter.nullValue();
@@ -400,9 +389,8 @@ public final class TypeAdapters {
         FLOAT_STRICT = new FloatAdapter(true);
         DOUBLE = new DoubleAdapter(false);
         DOUBLE_STRICT = new DoubleAdapter(true);
-        TypeAdapter<Character> typeAdapter5 = new TypeAdapter<Character>() { // from class: com.google.gson.internal.bind.TypeAdapters.15
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // com.google.gson.TypeAdapter
+        TypeAdapter<Character> typeAdapter5 = new TypeAdapter<Character>() {
+            @Override
             public Character read(JsonReader jsonReader) throws IOException {
                 if (jsonReader.peek() == JsonToken.NULL) {
                     jsonReader.nextNull();
@@ -415,15 +403,15 @@ public final class TypeAdapters {
                 return Character.valueOf(nextString.charAt(0));
             }
 
-            @Override // com.google.gson.TypeAdapter
+            @Override
             public void write(JsonWriter jsonWriter, Character ch) throws IOException {
                 jsonWriter.value(ch == null ? null : String.valueOf(ch));
             }
         };
         CHARACTER = typeAdapter5;
         CHARACTER_FACTORY = newFactory(Character.TYPE, Character.class, typeAdapter5);
-        TypeAdapter<String> typeAdapter6 = new TypeAdapter<String>() { // from class: com.google.gson.internal.bind.TypeAdapters.16
-            @Override // com.google.gson.TypeAdapter
+        TypeAdapter<String> typeAdapter6 = new TypeAdapter<String>() {
+            @Override
             public String read(JsonReader jsonReader) throws IOException {
                 JsonToken peek = jsonReader.peek();
                 if (peek == JsonToken.NULL) {
@@ -436,14 +424,14 @@ public final class TypeAdapters {
                 }
             }
 
-            @Override // com.google.gson.TypeAdapter
+            @Override
             public void write(JsonWriter jsonWriter, String str) throws IOException {
                 jsonWriter.value(str);
             }
         };
         STRING = typeAdapter6;
-        TypeAdapter<BigDecimal> typeAdapter7 = new TypeAdapter<BigDecimal>() { // from class: com.google.gson.internal.bind.TypeAdapters.17
-            @Override // com.google.gson.TypeAdapter
+        TypeAdapter<BigDecimal> typeAdapter7 = new TypeAdapter<BigDecimal>() {
+            @Override
             public BigDecimal read(JsonReader jsonReader) throws IOException {
                 if (jsonReader.peek() == JsonToken.NULL) {
                     jsonReader.nextNull();
@@ -457,15 +445,15 @@ public final class TypeAdapters {
                 }
             }
 
-            @Override // com.google.gson.TypeAdapter
+            @Override
             public void write(JsonWriter jsonWriter, BigDecimal bigDecimal) throws IOException {
                 jsonWriter.value(bigDecimal);
             }
         };
         BIG_DECIMAL = typeAdapter7;
         BIG_DECIMAL_FACTORY = newFactory(BigDecimal.class, typeAdapter7);
-        TypeAdapter<BigInteger> typeAdapter8 = new TypeAdapter<BigInteger>() { // from class: com.google.gson.internal.bind.TypeAdapters.18
-            @Override // com.google.gson.TypeAdapter
+        TypeAdapter<BigInteger> typeAdapter8 = new TypeAdapter<BigInteger>() {
+            @Override
             public BigInteger read(JsonReader jsonReader) throws IOException {
                 if (jsonReader.peek() == JsonToken.NULL) {
                     jsonReader.nextNull();
@@ -479,16 +467,15 @@ public final class TypeAdapters {
                 }
             }
 
-            @Override // com.google.gson.TypeAdapter
+            @Override
             public void write(JsonWriter jsonWriter, BigInteger bigInteger) throws IOException {
                 jsonWriter.value(bigInteger);
             }
         };
         BIG_INTEGER = typeAdapter8;
         BIG_INTEGER_FACTORY = newFactory(BigInteger.class, typeAdapter8);
-        TypeAdapter<LazilyParsedNumber> typeAdapter9 = new TypeAdapter<LazilyParsedNumber>() { // from class: com.google.gson.internal.bind.TypeAdapters.19
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // com.google.gson.TypeAdapter
+        TypeAdapter<LazilyParsedNumber> typeAdapter9 = new TypeAdapter<LazilyParsedNumber>() {
+            @Override
             public LazilyParsedNumber read(JsonReader jsonReader) throws IOException {
                 if (jsonReader.peek() == JsonToken.NULL) {
                     jsonReader.nextNull();
@@ -497,7 +484,7 @@ public final class TypeAdapters {
                 return new LazilyParsedNumber(jsonReader.nextString());
             }
 
-            @Override // com.google.gson.TypeAdapter
+            @Override
             public void write(JsonWriter jsonWriter, LazilyParsedNumber lazilyParsedNumber) throws IOException {
                 jsonWriter.value(lazilyParsedNumber);
             }
@@ -505,8 +492,8 @@ public final class TypeAdapters {
         LAZILY_PARSED_NUMBER = typeAdapter9;
         LAZILY_PARSED_NUMBER_FACTORY = newFactory(LazilyParsedNumber.class, typeAdapter9);
         STRING_FACTORY = newFactory(String.class, typeAdapter6);
-        TypeAdapter<StringBuilder> typeAdapter10 = new TypeAdapter<StringBuilder>() { // from class: com.google.gson.internal.bind.TypeAdapters.20
-            @Override // com.google.gson.TypeAdapter
+        TypeAdapter<StringBuilder> typeAdapter10 = new TypeAdapter<StringBuilder>() {
+            @Override
             public StringBuilder read(JsonReader jsonReader) throws IOException {
                 if (jsonReader.peek() == JsonToken.NULL) {
                     jsonReader.nextNull();
@@ -515,15 +502,15 @@ public final class TypeAdapters {
                 return new StringBuilder(jsonReader.nextString());
             }
 
-            @Override // com.google.gson.TypeAdapter
+            @Override
             public void write(JsonWriter jsonWriter, StringBuilder sb) throws IOException {
                 jsonWriter.value(sb == null ? null : sb.toString());
             }
         };
         STRING_BUILDER = typeAdapter10;
         STRING_BUILDER_FACTORY = newFactory(StringBuilder.class, typeAdapter10);
-        TypeAdapter<StringBuffer> typeAdapter11 = new TypeAdapter<StringBuffer>() { // from class: com.google.gson.internal.bind.TypeAdapters.21
-            @Override // com.google.gson.TypeAdapter
+        TypeAdapter<StringBuffer> typeAdapter11 = new TypeAdapter<StringBuffer>() {
+            @Override
             public StringBuffer read(JsonReader jsonReader) throws IOException {
                 if (jsonReader.peek() == JsonToken.NULL) {
                     jsonReader.nextNull();
@@ -532,15 +519,15 @@ public final class TypeAdapters {
                 return new StringBuffer(jsonReader.nextString());
             }
 
-            @Override // com.google.gson.TypeAdapter
+            @Override
             public void write(JsonWriter jsonWriter, StringBuffer stringBuffer) throws IOException {
                 jsonWriter.value(stringBuffer == null ? null : stringBuffer.toString());
             }
         };
         STRING_BUFFER = typeAdapter11;
         STRING_BUFFER_FACTORY = newFactory(StringBuffer.class, typeAdapter11);
-        TypeAdapter<URL> typeAdapter12 = new TypeAdapter<URL>() { // from class: com.google.gson.internal.bind.TypeAdapters.22
-            @Override // com.google.gson.TypeAdapter
+        TypeAdapter<URL> typeAdapter12 = new TypeAdapter<URL>() {
+            @Override
             public URL read(JsonReader jsonReader) throws IOException {
                 if (jsonReader.peek() == JsonToken.NULL) {
                     jsonReader.nextNull();
@@ -553,15 +540,15 @@ public final class TypeAdapters {
                 return new URL(nextString);
             }
 
-            @Override // com.google.gson.TypeAdapter
+            @Override
             public void write(JsonWriter jsonWriter, URL url) throws IOException {
                 jsonWriter.value(url == null ? null : url.toExternalForm());
             }
         };
         URL = typeAdapter12;
         URL_FACTORY = newFactory(URL.class, typeAdapter12);
-        TypeAdapter<URI> typeAdapter13 = new TypeAdapter<URI>() { // from class: com.google.gson.internal.bind.TypeAdapters.23
-            @Override // com.google.gson.TypeAdapter
+        TypeAdapter<URI> typeAdapter13 = new TypeAdapter<URI>() {
+            @Override
             public URI read(JsonReader jsonReader) throws IOException {
                 if (jsonReader.peek() == JsonToken.NULL) {
                     jsonReader.nextNull();
@@ -578,15 +565,15 @@ public final class TypeAdapters {
                 }
             }
 
-            @Override // com.google.gson.TypeAdapter
+            @Override
             public void write(JsonWriter jsonWriter, URI uri) throws IOException {
                 jsonWriter.value(uri == null ? null : uri.toASCIIString());
             }
         };
         URI = typeAdapter13;
         URI_FACTORY = newFactory(URI.class, typeAdapter13);
-        TypeAdapter<InetAddress> typeAdapter14 = new TypeAdapter<InetAddress>() { // from class: com.google.gson.internal.bind.TypeAdapters.24
-            @Override // com.google.gson.TypeAdapter
+        TypeAdapter<InetAddress> typeAdapter14 = new TypeAdapter<InetAddress>() {
+            @Override
             public InetAddress read(JsonReader jsonReader) throws IOException {
                 if (jsonReader.peek() == JsonToken.NULL) {
                     jsonReader.nextNull();
@@ -595,15 +582,15 @@ public final class TypeAdapters {
                 return InetAddress.getByName(jsonReader.nextString());
             }
 
-            @Override // com.google.gson.TypeAdapter
+            @Override
             public void write(JsonWriter jsonWriter, InetAddress inetAddress) throws IOException {
                 jsonWriter.value(inetAddress == null ? null : inetAddress.getHostAddress());
             }
         };
         INET_ADDRESS = typeAdapter14;
         INET_ADDRESS_FACTORY = newTypeHierarchyFactory(InetAddress.class, typeAdapter14);
-        TypeAdapter<UUID> typeAdapter15 = new TypeAdapter<UUID>() { // from class: com.google.gson.internal.bind.TypeAdapters.25
-            @Override // com.google.gson.TypeAdapter
+        TypeAdapter<UUID> typeAdapter15 = new TypeAdapter<UUID>() {
+            @Override
             public UUID read(JsonReader jsonReader) throws IOException {
                 if (jsonReader.peek() == JsonToken.NULL) {
                     jsonReader.nextNull();
@@ -617,15 +604,15 @@ public final class TypeAdapters {
                 }
             }
 
-            @Override // com.google.gson.TypeAdapter
+            @Override
             public void write(JsonWriter jsonWriter, UUID uuid) throws IOException {
                 jsonWriter.value(uuid == null ? null : uuid.toString());
             }
         };
         UUID = typeAdapter15;
         UUID_FACTORY = newFactory(UUID.class, typeAdapter15);
-        TypeAdapter<Currency> nullSafe6 = new TypeAdapter<Currency>() { // from class: com.google.gson.internal.bind.TypeAdapters.26
-            @Override // com.google.gson.TypeAdapter
+        TypeAdapter<Currency> nullSafe6 = new TypeAdapter<Currency>() {
+            @Override
             public Currency read(JsonReader jsonReader) throws IOException {
                 String nextString = jsonReader.nextString();
                 try {
@@ -635,30 +622,28 @@ public final class TypeAdapters {
                 }
             }
 
-            @Override // com.google.gson.TypeAdapter
+            @Override
             public void write(JsonWriter jsonWriter, Currency currency) throws IOException {
                 jsonWriter.value(currency.getCurrencyCode());
             }
         }.nullSafe();
         CURRENCY = nullSafe6;
         CURRENCY_FACTORY = newFactory(Currency.class, nullSafe6);
-        IntegerFieldsTypeAdapter<Calendar> integerFieldsTypeAdapter = new IntegerFieldsTypeAdapter<Calendar>("year", "month", "dayOfMonth", "hourOfDay", "minute", "second") { // from class: com.google.gson.internal.bind.TypeAdapters.27
-            /* JADX INFO: Access modifiers changed from: package-private */
-            @Override // com.google.gson.internal.bind.TypeAdapters.IntegerFieldsTypeAdapter
+        IntegerFieldsTypeAdapter<Calendar> integerFieldsTypeAdapter = new IntegerFieldsTypeAdapter<Calendar>("year", "month", "dayOfMonth", "hourOfDay", "minute", "second") {
+            @Override
             public Calendar create(long[] jArr) {
                 return new GregorianCalendar(TypeAdapters.toIntExact(jArr[0]), TypeAdapters.toIntExact(jArr[1]), TypeAdapters.toIntExact(jArr[2]), TypeAdapters.toIntExact(jArr[3]), TypeAdapters.toIntExact(jArr[4]), TypeAdapters.toIntExact(jArr[5]));
             }
 
-            /* JADX INFO: Access modifiers changed from: package-private */
-            @Override // com.google.gson.internal.bind.TypeAdapters.IntegerFieldsTypeAdapter
+            @Override
             public long[] integerValues(Calendar calendar) {
                 return new long[]{calendar.get(1), calendar.get(2), calendar.get(5), calendar.get(11), calendar.get(12), calendar.get(13)};
             }
         };
         CALENDAR = integerFieldsTypeAdapter;
         CALENDAR_FACTORY = newFactoryForMultipleTypes(Calendar.class, GregorianCalendar.class, integerFieldsTypeAdapter);
-        TypeAdapter<Locale> typeAdapter16 = new TypeAdapter<Locale>() { // from class: com.google.gson.internal.bind.TypeAdapters.28
-            @Override // com.google.gson.TypeAdapter
+        TypeAdapter<Locale> typeAdapter16 = new TypeAdapter<Locale>() {
+            @Override
             public Locale read(JsonReader jsonReader) throws IOException {
                 if (jsonReader.peek() == JsonToken.NULL) {
                     jsonReader.nextNull();
@@ -677,7 +662,7 @@ public final class TypeAdapters {
                 return new Locale(nextToken, nextToken2, nextToken3);
             }
 
-            @Override // com.google.gson.TypeAdapter
+            @Override
             public void write(JsonWriter jsonWriter, Locale locale) throws IOException {
                 jsonWriter.value(locale == null ? null : locale.toString());
             }
@@ -690,11 +675,8 @@ public final class TypeAdapters {
         ENUM_FACTORY = EnumTypeAdapter.FACTORY;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: com.google.gson.internal.bind.TypeAdapters$34  reason: invalid class name */
-    /* loaded from: classes5.dex */
-    public static /* synthetic */ class AnonymousClass34 {
-        static final /* synthetic */ int[] $SwitchMap$com$google$gson$stream$JsonToken;
+    static class AnonymousClass34 {
+        static final int[] $SwitchMap$com$google$gson$stream$JsonToken;
 
         static {
             int[] iArr = new int[JsonToken.values().length];
@@ -716,13 +698,13 @@ public final class TypeAdapters {
 
     public static TypeAdapter<AtomicLong> atomicLongAdapter(final TypeAdapter<Number> typeAdapter) {
         Objects.requireNonNull(typeAdapter);
-        return new TypeAdapter<AtomicLong>() { // from class: com.google.gson.internal.bind.TypeAdapters.9
-            @Override // com.google.gson.TypeAdapter
+        return new TypeAdapter<AtomicLong>() {
+            @Override
             public AtomicLong read(JsonReader jsonReader) throws IOException {
                 return new AtomicLong(((Number) TypeAdapter.this.read(jsonReader)).longValue());
             }
 
-            @Override // com.google.gson.TypeAdapter
+            @Override
             public void write(JsonWriter jsonWriter, AtomicLong atomicLong) throws IOException {
                 TypeAdapter.this.write(jsonWriter, Long.valueOf(atomicLong.get()));
             }
@@ -731,8 +713,8 @@ public final class TypeAdapters {
 
     public static TypeAdapter<AtomicLongArray> atomicLongArrayAdapter(final TypeAdapter<Number> typeAdapter) {
         Objects.requireNonNull(typeAdapter);
-        return new TypeAdapter<AtomicLongArray>() { // from class: com.google.gson.internal.bind.TypeAdapters.12
-            @Override // com.google.gson.TypeAdapter
+        return new TypeAdapter<AtomicLongArray>() {
+            @Override
             public AtomicLongArray read(JsonReader jsonReader) throws IOException {
                 ArrayList arrayList = new ArrayList();
                 jsonReader.beginArray();
@@ -748,7 +730,7 @@ public final class TypeAdapters {
                 return atomicLongArray;
             }
 
-            @Override // com.google.gson.TypeAdapter
+            @Override
             public void write(JsonWriter jsonWriter, AtomicLongArray atomicLongArray) throws IOException {
                 jsonWriter.beginArray();
                 int length = atomicLongArray.length();
@@ -760,7 +742,6 @@ public final class TypeAdapters {
         }.nullSafe();
     }
 
-    /* loaded from: classes5.dex */
     private static class FloatAdapter extends TypeAdapter<Number> {
         private final boolean strict;
 
@@ -768,8 +749,7 @@ public final class TypeAdapters {
             this.strict = z;
         }
 
-        @Override // com.google.gson.TypeAdapter
-        /* renamed from: read */
+        @Override
         public Number read2(JsonReader jsonReader) throws IOException {
             if (jsonReader.peek() == JsonToken.NULL) {
                 jsonReader.nextNull();
@@ -778,7 +758,7 @@ public final class TypeAdapters {
             return Float.valueOf((float) jsonReader.nextDouble());
         }
 
-        @Override // com.google.gson.TypeAdapter
+        @Override
         public void write(JsonWriter jsonWriter, Number number) throws IOException {
             if (number == null) {
                 jsonWriter.nullValue();
@@ -795,7 +775,6 @@ public final class TypeAdapters {
         }
     }
 
-    /* loaded from: classes5.dex */
     private static class DoubleAdapter extends TypeAdapter<Number> {
         private final boolean strict;
 
@@ -803,8 +782,7 @@ public final class TypeAdapters {
             this.strict = z;
         }
 
-        @Override // com.google.gson.TypeAdapter
-        /* renamed from: read */
+        @Override
         public Number read2(JsonReader jsonReader) throws IOException {
             if (jsonReader.peek() == JsonToken.NULL) {
                 jsonReader.nextNull();
@@ -813,7 +791,7 @@ public final class TypeAdapters {
             return Double.valueOf(jsonReader.nextDouble());
         }
 
-        @Override // com.google.gson.TypeAdapter
+        @Override
         public void write(JsonWriter jsonWriter, Number number) throws IOException {
             if (number == null) {
                 jsonWriter.nullValue();
@@ -827,14 +805,12 @@ public final class TypeAdapters {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static void checkValidFloatingPoint(double d) {
         if (Double.isNaN(d) || Double.isInfinite(d)) {
             throw new IllegalArgumentException(d + " is not a valid double value as per JSON specification. To override this behavior, use GsonBuilder.serializeSpecialFloatingPointValues() method.");
         }
     }
 
-    /* loaded from: classes5.dex */
     static abstract class IntegerFieldsTypeAdapter<T> extends TypeAdapter<T> {
         private final List<String> fields;
 
@@ -842,12 +818,11 @@ public final class TypeAdapters {
 
         abstract long[] integerValues(T t);
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public IntegerFieldsTypeAdapter(String... strArr) {
+        IntegerFieldsTypeAdapter(String... strArr) {
             this.fields = Arrays.asList(strArr);
         }
 
-        @Override // com.google.gson.TypeAdapter
+        @Override
         public T read(JsonReader jsonReader) throws IOException {
             if (jsonReader.peek() == JsonToken.NULL) {
                 jsonReader.nextNull();
@@ -867,7 +842,7 @@ public final class TypeAdapters {
             return create(jArr);
         }
 
-        @Override // com.google.gson.TypeAdapter
+        @Override
         public void write(JsonWriter jsonWriter, T t) throws IOException {
             if (t == null) {
                 jsonWriter.nullValue();
@@ -883,7 +858,6 @@ public final class TypeAdapters {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static int toIntExact(long j) {
         int i = (int) j;
         if (i == j) {
@@ -901,8 +875,8 @@ public final class TypeAdapters {
     }
 
     public static <TT> TypeAdapterFactory newFactory(final TypeToken<TT> typeToken, final TypeAdapter<TT> typeAdapter) {
-        return new TypeAdapterFactory() { // from class: com.google.gson.internal.bind.TypeAdapters.29
-            @Override // com.google.gson.TypeAdapterFactory
+        return new TypeAdapterFactory() {
+            @Override
             public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> typeToken2) {
                 if (typeToken2.equals(TypeToken.this)) {
                     return typeAdapter;
@@ -913,8 +887,8 @@ public final class TypeAdapters {
     }
 
     public static <TT> TypeAdapterFactory newFactory(final Class<TT> cls, final TypeAdapter<TT> typeAdapter) {
-        return new TypeAdapterFactory() { // from class: com.google.gson.internal.bind.TypeAdapters.30
-            @Override // com.google.gson.TypeAdapterFactory
+        return new TypeAdapterFactory() {
+            @Override
             public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> typeToken) {
                 if (typeToken.getRawType() == cls) {
                     return typeAdapter;
@@ -929,8 +903,8 @@ public final class TypeAdapters {
     }
 
     public static <TT> TypeAdapterFactory newFactory(final Class<TT> cls, final Class<TT> cls2, final TypeAdapter<? super TT> typeAdapter) {
-        return new TypeAdapterFactory() { // from class: com.google.gson.internal.bind.TypeAdapters.31
-            @Override // com.google.gson.TypeAdapterFactory
+        return new TypeAdapterFactory() {
+            @Override
             public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> typeToken) {
                 Class<? super T> rawType = typeToken.getRawType();
                 if (rawType == cls || rawType == cls2) {
@@ -946,8 +920,8 @@ public final class TypeAdapters {
     }
 
     public static <TT> TypeAdapterFactory newFactoryForMultipleTypes(final Class<TT> cls, final Class<? extends TT> cls2, final TypeAdapter<? super TT> typeAdapter) {
-        return new TypeAdapterFactory() { // from class: com.google.gson.internal.bind.TypeAdapters.32
-            @Override // com.google.gson.TypeAdapterFactory
+        return new TypeAdapterFactory() {
+            @Override
             public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> typeToken) {
                 Class<? super T> rawType = typeToken.getRawType();
                 if (rawType == cls || rawType == cls2) {
@@ -963,18 +937,18 @@ public final class TypeAdapters {
     }
 
     public static <T1> TypeAdapterFactory newTypeHierarchyFactory(final Class<T1> cls, final TypeAdapter<T1> typeAdapter) {
-        return new TypeAdapterFactory() { // from class: com.google.gson.internal.bind.TypeAdapters.33
-            @Override // com.google.gson.TypeAdapterFactory
+        return new TypeAdapterFactory() {
+            @Override
             public <T2> TypeAdapter<T2> create(Gson gson, TypeToken<T2> typeToken) {
                 final Class<? super T2> rawType = typeToken.getRawType();
                 if (cls.isAssignableFrom(rawType)) {
-                    return (TypeAdapter<T2>) new TypeAdapter<T1>() { // from class: com.google.gson.internal.bind.TypeAdapters.33.1
-                        @Override // com.google.gson.TypeAdapter
+                    return (TypeAdapter<T2>) new TypeAdapter<T1>() {
+                        @Override
                         public void write(JsonWriter jsonWriter, T1 t1) throws IOException {
                             typeAdapter.write(jsonWriter, t1);
                         }
 
-                        @Override // com.google.gson.TypeAdapter
+                        @Override
                         public T1 read(JsonReader jsonReader) throws IOException {
                             T1 t1 = (T1) typeAdapter.read(jsonReader);
                             if (t1 == null || rawType.isInstance(t1)) {

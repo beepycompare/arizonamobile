@@ -13,7 +13,6 @@ import com.airbnb.lottie.utils.MiscUtils;
 import com.airbnb.lottie.value.LottieValueCallback;
 import java.util.ArrayList;
 import java.util.List;
-/* loaded from: classes3.dex */
 public class ShapeContent implements PathContent, BaseKeyframeAnimation.AnimationListener, KeyPathElementContent {
     private final boolean hidden;
     private boolean isPathValid;
@@ -34,7 +33,7 @@ public class ShapeContent implements PathContent, BaseKeyframeAnimation.Animatio
         createAnimation.addUpdateListener(this);
     }
 
-    @Override // com.airbnb.lottie.animation.keyframe.BaseKeyframeAnimation.AnimationListener
+    @Override
     public void onValueChanged() {
         invalidate();
     }
@@ -44,7 +43,7 @@ public class ShapeContent implements PathContent, BaseKeyframeAnimation.Animatio
         this.lottieDrawable.invalidateSelf();
     }
 
-    @Override // com.airbnb.lottie.animation.content.Content
+    @Override
     public void setContents(List<Content> list, List<Content> list2) {
         ArrayList arrayList = null;
         for (int i = 0; i < list.size(); i++) {
@@ -68,7 +67,7 @@ public class ShapeContent implements PathContent, BaseKeyframeAnimation.Animatio
         this.shapeAnimation.setShapeModifiers(arrayList);
     }
 
-    @Override // com.airbnb.lottie.animation.content.PathContent
+    @Override
     public Path getPath() {
         if (this.isPathValid && !this.shapeAnimation.hasValueCallback()) {
             return this.path;
@@ -90,17 +89,17 @@ public class ShapeContent implements PathContent, BaseKeyframeAnimation.Animatio
         return this.path;
     }
 
-    @Override // com.airbnb.lottie.animation.content.Content
+    @Override
     public String getName() {
         return this.name;
     }
 
-    @Override // com.airbnb.lottie.model.KeyPathElement
+    @Override
     public void resolveKeyPath(KeyPath keyPath, int i, List<KeyPath> list, KeyPath keyPath2) {
         MiscUtils.resolveKeyPath(keyPath, i, list, keyPath2, this);
     }
 
-    @Override // com.airbnb.lottie.model.KeyPathElement
+    @Override
     public <T> void addValueCallback(T t, LottieValueCallback<T> lottieValueCallback) {
         if (t == LottieProperty.PATH) {
             this.shapeAnimation.setValueCallback(lottieValueCallback);

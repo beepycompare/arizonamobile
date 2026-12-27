@@ -21,7 +21,6 @@ import androidx.media3.extractor.text.ttml.TtmlNode;
 import io.appmetrica.analytics.coreutils.internal.StringUtils;
 import java.util.Arrays;
 import java.util.HashMap;
-/* loaded from: classes2.dex */
 public abstract class ConstraintHelper extends View {
     protected static final String CHILD_TAG = "CONSTRAINT_LAYOUT_HELPER_CHILD";
     protected int mCount;
@@ -37,11 +36,10 @@ public abstract class ConstraintHelper extends View {
     public void applyHelperParams() {
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void applyLayoutFeaturesInConstraintSet(ConstraintLayout constraintLayout) {
+    protected void applyLayoutFeaturesInConstraintSet(ConstraintLayout constraintLayout) {
     }
 
-    @Override // android.view.View
+    @Override
     public void onDraw(Canvas canvas) {
     }
 
@@ -90,8 +88,7 @@ public abstract class ConstraintHelper extends View {
         init(attributeSet);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void init(AttributeSet attributeSet) {
+    protected void init(AttributeSet attributeSet) {
         if (attributeSet != null) {
             TypedArray obtainStyledAttributes = getContext().obtainStyledAttributes(attributeSet, R.styleable.ConstraintLayout_Layout);
             int indexCount = obtainStyledAttributes.getIndexCount();
@@ -111,9 +108,8 @@ public abstract class ConstraintHelper extends View {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // android.view.View
-    public void onAttachedToWindow() {
+    @Override
+    protected void onAttachedToWindow() {
         super.onAttachedToWindow();
         String str = this.mReferenceIds;
         if (str != null) {
@@ -204,7 +200,7 @@ public abstract class ConstraintHelper extends View {
         this.mCount = i3 + 1;
     }
 
-    @Override // android.view.View
+    @Override
     protected void onMeasure(int i, int i2) {
         if (this.mUseViewMeasure) {
             super.onMeasure(i, i2);
@@ -343,8 +339,7 @@ public abstract class ConstraintHelper extends View {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void applyLayoutFeatures(ConstraintLayout constraintLayout) {
+    protected void applyLayoutFeatures(ConstraintLayout constraintLayout) {
         int visibility = getVisibility();
         float elevation = getElevation();
         for (int i = 0; i < this.mCount; i++) {
@@ -358,8 +353,7 @@ public abstract class ConstraintHelper extends View {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void applyLayoutFeatures() {
+    protected void applyLayoutFeatures() {
         ViewParent parent = getParent();
         if (parent == null || !(parent instanceof ConstraintLayout)) {
             return;
@@ -400,8 +394,7 @@ public abstract class ConstraintHelper extends View {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public View[] getViews(ConstraintLayout constraintLayout) {
+    protected View[] getViews(ConstraintLayout constraintLayout) {
         View[] viewArr = this.mViews;
         if (viewArr == null || viewArr.length != this.mCount) {
             this.mViews = new View[this.mCount];
@@ -449,7 +442,7 @@ public abstract class ConstraintHelper extends View {
         return i != split.length ? Arrays.copyOf(iArr, i) : iArr;
     }
 
-    @Override // android.view.View
+    @Override
     public void setTag(int i, Object obj) {
         super.setTag(i, obj);
         if (obj == null && this.mReferenceIds == null) {

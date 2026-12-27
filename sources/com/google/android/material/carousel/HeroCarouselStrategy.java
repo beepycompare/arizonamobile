@@ -3,13 +3,12 @@ package com.google.android.material.carousel;
 import android.view.View;
 import androidx.core.math.MathUtils;
 import androidx.recyclerview.widget.RecyclerView;
-/* loaded from: classes4.dex */
 public class HeroCarouselStrategy extends CarouselStrategy {
     private int keylineCount = 0;
     private static final int[] SMALL_COUNTS = {1};
     private static final int[] MEDIUM_COUNTS = {0, 1};
 
-    @Override // com.google.android.material.carousel.CarouselStrategy
+    @Override
     public KeylineState onFirstChildMeasuredWithMargins(Carousel carousel, View view) {
         int[] iArr;
         int[] iArr2;
@@ -55,7 +54,7 @@ public class HeroCarouselStrategy extends CarouselStrategy {
         return CarouselStrategyHelper.createKeylineState(view.getContext(), f, containerHeight, findLowestCostArrangement, i);
     }
 
-    @Override // com.google.android.material.carousel.CarouselStrategy
+    @Override
     public boolean shouldRefreshKeylineState(Carousel carousel, int i) {
         if (carousel.getCarouselAlignment() == 1) {
             return (i < this.keylineCount && carousel.getItemCount() >= this.keylineCount) || (i >= this.keylineCount && carousel.getItemCount() < this.keylineCount);

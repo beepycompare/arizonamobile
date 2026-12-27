@@ -12,11 +12,10 @@ import java.util.function.Function;
 import java.util.stream.Collector;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public abstract class ImmutableBiMap<K, V> extends ImmutableMap<K, V> implements BiMap<K, V> {
     private static final long serialVersionUID = 912559;
 
-    @Override // com.google.common.collect.BiMap
+    @Override
     public abstract ImmutableBiMap<V, K> inverse();
 
     public static <T, K, V> Collector<T, ?, ImmutableBiMap<K, V>> toImmutableBiMap(Function<? super T, ? extends K> keyFunction, Function<? super T, ? extends V> valueFunction) {
@@ -136,11 +135,9 @@ public abstract class ImmutableBiMap<K, V> extends ImmutableMap<K, V> implements
         return new Builder<>(expectedSize);
     }
 
-    /* loaded from: classes4.dex */
     public static final class Builder<K, V> extends ImmutableMap.Builder<K, V> {
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.common.collect.ImmutableMap.Builder
-        public /* bridge */ /* synthetic */ ImmutableMap.Builder put(Object key, Object value) {
+        @Override
+        public ImmutableMap.Builder put(Object key, Object value) {
             return put((Builder<K, V>) key, value);
         }
 
@@ -151,49 +148,48 @@ public abstract class ImmutableBiMap<K, V> extends ImmutableMap<K, V> implements
             super(size);
         }
 
-        @Override // com.google.common.collect.ImmutableMap.Builder
+        @Override
         public Builder<K, V> put(K key, V value) {
             super.put((Builder<K, V>) key, (K) value);
             return this;
         }
 
-        @Override // com.google.common.collect.ImmutableMap.Builder
+        @Override
         public Builder<K, V> put(Map.Entry<? extends K, ? extends V> entry) {
             super.put((Map.Entry) entry);
             return this;
         }
 
-        @Override // com.google.common.collect.ImmutableMap.Builder
+        @Override
         public Builder<K, V> putAll(Map<? extends K, ? extends V> map) {
             super.putAll((Map) map);
             return this;
         }
 
-        @Override // com.google.common.collect.ImmutableMap.Builder
+        @Override
         public Builder<K, V> putAll(Iterable<? extends Map.Entry<? extends K, ? extends V>> entries) {
             super.putAll((Iterable) entries);
             return this;
         }
 
-        @Override // com.google.common.collect.ImmutableMap.Builder
+        @Override
         public Builder<K, V> orderEntriesByValue(Comparator<? super V> valueComparator) {
             super.orderEntriesByValue((Comparator) valueComparator);
             return this;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.ImmutableMap.Builder
+        @Override
         public Builder<K, V> combine(ImmutableMap.Builder<K, V> builder) {
             super.combine((ImmutableMap.Builder) builder);
             return this;
         }
 
-        @Override // com.google.common.collect.ImmutableMap.Builder
+        @Override
         public ImmutableBiMap<K, V> build() {
             return buildOrThrow();
         }
 
-        @Override // com.google.common.collect.ImmutableMap.Builder
+        @Override
         public ImmutableBiMap<K, V> buildOrThrow() {
             if (this.size == 0) {
                 return ImmutableBiMap.of();
@@ -208,7 +204,7 @@ public abstract class ImmutableBiMap<K, V> extends ImmutableMap<K, V> implements
             return new RegularImmutableBiMap(this.alternatingKeysAndValues, this.size);
         }
 
-        @Override // com.google.common.collect.ImmutableMap.Builder
+        @Override
         @Deprecated
         public ImmutableBiMap<K, V> buildKeepingLast() {
             throw new UnsupportedOperationException("Not supported for bimaps");
@@ -229,43 +225,41 @@ public abstract class ImmutableBiMap<K, V> extends ImmutableMap<K, V> implements
         return new Builder(entries instanceof Collection ? ((Collection) entries).size() : 4).putAll((Iterable) entries).build();
     }
 
-    @Override // com.google.common.collect.ImmutableMap, java.util.Map, com.google.common.collect.BiMap
+    ImmutableBiMap() {
+    }
+
+    @Override
     public ImmutableSet<V> values() {
         return inverse().keySet();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.ImmutableMap
+    @Override
     public final ImmutableSet<V> createValues() {
         throw new AssertionError("should never be called");
     }
 
-    @Override // com.google.common.collect.BiMap
+    @Override
     @CheckForNull
     @Deprecated
     public final V forcePut(K key, V value) {
         throw new UnsupportedOperationException();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class SerializedForm<K, V> extends ImmutableMap.SerializedForm<K, V> {
+    private static class SerializedForm<K, V> extends ImmutableMap.SerializedForm<K, V> {
         private static final long serialVersionUID = 0;
 
         SerializedForm(ImmutableBiMap<K, V> bimap) {
             super(bimap);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.ImmutableMap.SerializedForm
+        @Override
         public Builder<K, V> makeBuilder(int size) {
             return new Builder<>(size);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.ImmutableMap
-    public Object writeReplace() {
+    @Override
+    Object writeReplace() {
         return new SerializedForm(this);
     }
 

@@ -12,7 +12,6 @@ import io.reactivex.internal.queue.SpscLinkedArrayQueue;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class UnicastSubject<T> extends Subject<T> {
     final boolean delayError;
     volatile boolean disposed;
@@ -72,7 +71,7 @@ public final class UnicastSubject<T> extends Subject<T> {
         this.wip = new UnicastQueueDisposable();
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     protected void subscribeActual(Observer<? super T> observer) {
         if (!this.once.get() && this.once.compareAndSet(false, true)) {
             observer.onSubscribe(this.wip);
@@ -96,14 +95,14 @@ public final class UnicastSubject<T> extends Subject<T> {
         runnable.run();
     }
 
-    @Override // io.reactivex.Observer
+    @Override
     public void onSubscribe(Disposable disposable) {
         if (this.done || this.disposed) {
             disposable.dispose();
         }
     }
 
-    @Override // io.reactivex.Observer
+    @Override
     public void onNext(T t) {
         ObjectHelper.requireNonNull(t, "onNext called with null. Null values are generally not allowed in 2.x operators and sources.");
         if (this.done || this.disposed) {
@@ -113,7 +112,7 @@ public final class UnicastSubject<T> extends Subject<T> {
         drain();
     }
 
-    @Override // io.reactivex.Observer
+    @Override
     public void onError(Throwable th) {
         ObjectHelper.requireNonNull(th, "onError called with null. Null values are generally not allowed in 2.x operators and sources.");
         if (this.done || this.disposed) {
@@ -126,7 +125,7 @@ public final class UnicastSubject<T> extends Subject<T> {
         drain();
     }
 
-    @Override // io.reactivex.Observer
+    @Override
     public void onComplete() {
         if (this.done || this.disposed) {
             return;
@@ -233,12 +232,12 @@ public final class UnicastSubject<T> extends Subject<T> {
         }
     }
 
-    @Override // io.reactivex.subjects.Subject
+    @Override
     public boolean hasObservers() {
         return this.downstream.get() != null;
     }
 
-    @Override // io.reactivex.subjects.Subject
+    @Override
     public Throwable getThrowable() {
         if (this.done) {
             return this.error;
@@ -246,24 +245,23 @@ public final class UnicastSubject<T> extends Subject<T> {
         return null;
     }
 
-    @Override // io.reactivex.subjects.Subject
+    @Override
     public boolean hasThrowable() {
         return this.done && this.error != null;
     }
 
-    @Override // io.reactivex.subjects.Subject
+    @Override
     public boolean hasComplete() {
         return this.done && this.error == null;
     }
 
-    /* loaded from: classes5.dex */
     final class UnicastQueueDisposable extends BasicIntQueueDisposable<T> {
         private static final long serialVersionUID = 7926949470189395511L;
 
         UnicastQueueDisposable() {
         }
 
-        @Override // io.reactivex.internal.fuseable.QueueFuseable
+        @Override
         public int requestFusion(int i) {
             if ((i & 2) != 0) {
                 UnicastSubject.this.enableOperatorFusion = true;
@@ -272,22 +270,22 @@ public final class UnicastSubject<T> extends Subject<T> {
             return 0;
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public T poll() throws Exception {
             return UnicastSubject.this.queue.poll();
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public boolean isEmpty() {
             return UnicastSubject.this.queue.isEmpty();
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public void clear() {
             UnicastSubject.this.queue.clear();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             if (UnicastSubject.this.disposed) {
                 return;
@@ -304,7 +302,7 @@ public final class UnicastSubject<T> extends Subject<T> {
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return UnicastSubject.this.disposed;
         }

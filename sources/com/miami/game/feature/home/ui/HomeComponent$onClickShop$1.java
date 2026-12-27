@@ -19,41 +19,36 @@ import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.Dispatchers;
 import kotlinx.coroutines.flow.MutableStateFlow;
 import timber.log.Timber;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: HomeComponent.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
 @DebugMetadata(c = "com.miami.game.feature.home.ui.HomeComponent$onClickShop$1", f = "HomeComponent.kt", i = {0, 0}, l = {299}, m = "invokeSuspend", n = {"$this$launch", "$this$invokeSuspend_u24lambda_u240"}, nl = {301}, s = {"L$0", "L$1"}, v = 2)
-/* loaded from: classes5.dex */
-public final class HomeComponent$onClickShop$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-    final /* synthetic */ Context $context;
-    private /* synthetic */ Object L$0;
+final class HomeComponent$onClickShop$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+    final Context $context;
+    private Object L$0;
     Object L$1;
     int label;
-    final /* synthetic */ HomeComponent this$0;
+    final HomeComponent this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public HomeComponent$onClickShop$1(HomeComponent homeComponent, Context context, Continuation<? super HomeComponent$onClickShop$1> continuation) {
+    HomeComponent$onClickShop$1(HomeComponent homeComponent, Context context, Continuation<? super HomeComponent$onClickShop$1> continuation) {
         super(2, continuation);
         this.this$0 = homeComponent;
         this.$context = context;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         HomeComponent$onClickShop$1 homeComponent$onClickShop$1 = new HomeComponent$onClickShop$1(this.this$0, this.$context, continuation);
         homeComponent$onClickShop$1.L$0 = obj;
         return homeComponent$onClickShop$1;
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
         return ((HomeComponent$onClickShop$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
-        Object m9974constructorimpl;
+        Object m9975constructorimpl;
         MutableStateFlow mutableStateFlow;
         Object withContext;
         CoroutineScope coroutineScope = (CoroutineScope) this.L$0;
@@ -79,17 +74,17 @@ public final class HomeComponent$onClickShop$1 extends SuspendLambda implements 
                 ResultKt.throwOnFailure(obj);
                 withContext = obj;
             }
-            m9974constructorimpl = Result.m9974constructorimpl(Boxing.boxBoolean(((Boolean) withContext).booleanValue()));
+            m9975constructorimpl = Result.m9975constructorimpl(Boxing.boxBoolean(((Boolean) withContext).booleanValue()));
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            m9974constructorimpl = Result.m9974constructorimpl(ResultKt.createFailure(th));
+            m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
         }
-        Throwable m9977exceptionOrNullimpl = Result.m9977exceptionOrNullimpl(m9974constructorimpl);
-        if (m9977exceptionOrNullimpl != null) {
-            Timber.Forest.e(m9977exceptionOrNullimpl, "Failed to check shop availability", new Object[0]);
-            m9974constructorimpl = Boxing.boxBoolean(false);
+        Throwable m9978exceptionOrNullimpl = Result.m9978exceptionOrNullimpl(m9975constructorimpl);
+        if (m9978exceptionOrNullimpl != null) {
+            Timber.Forest.e(m9978exceptionOrNullimpl, "Failed to check shop availability", new Object[0]);
+            m9975constructorimpl = Boxing.boxBoolean(false);
         }
-        boolean booleanValue = ((Boolean) m9974constructorimpl).booleanValue();
+        boolean booleanValue = ((Boolean) m9975constructorimpl).booleanValue();
         mutableStateFlow = this.this$0.stateStore;
         while (true) {
             Object value = mutableStateFlow.getValue();

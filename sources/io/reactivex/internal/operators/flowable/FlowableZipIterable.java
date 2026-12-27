@@ -11,7 +11,6 @@ import io.reactivex.plugins.RxJavaPlugins;
 import java.util.Iterator;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableZipIterable<T, U, V> extends AbstractFlowableWithUpstream<T, V> {
     final Iterable<U> other;
     final BiFunction<? super T, ? super U, ? extends V> zipper;
@@ -22,7 +21,7 @@ public final class FlowableZipIterable<T, U, V> extends AbstractFlowableWithUpst
         this.zipper = biFunction;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     public void subscribeActual(Subscriber<? super V> subscriber) {
         try {
             Iterator it = (Iterator) ObjectHelper.requireNonNull(this.other.iterator(), "The iterator returned by other is null");
@@ -42,7 +41,6 @@ public final class FlowableZipIterable<T, U, V> extends AbstractFlowableWithUpst
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class ZipIterableSubscriber<T, U, V> implements FlowableSubscriber<T>, Subscription {
         boolean done;
         final Subscriber<? super V> downstream;
@@ -56,7 +54,7 @@ public final class FlowableZipIterable<T, U, V> extends AbstractFlowableWithUpst
             this.zipper = biFunction;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
@@ -64,7 +62,7 @@ public final class FlowableZipIterable<T, U, V> extends AbstractFlowableWithUpst
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             if (this.done) {
                 return;
@@ -97,7 +95,7 @@ public final class FlowableZipIterable<T, U, V> extends AbstractFlowableWithUpst
             this.downstream.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             if (this.done) {
                 RxJavaPlugins.onError(th);
@@ -107,7 +105,7 @@ public final class FlowableZipIterable<T, U, V> extends AbstractFlowableWithUpst
             this.downstream.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;
@@ -116,12 +114,12 @@ public final class FlowableZipIterable<T, U, V> extends AbstractFlowableWithUpst
             this.downstream.onComplete();
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             this.upstream.request(j);
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             this.upstream.cancel();
         }

@@ -27,7 +27,6 @@ import androidx.core.view.NestedScrollingParent3;
 import androidx.core.view.NestedScrollingParentHelper;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
-/* loaded from: classes.dex */
 public class ActionBarOverlayLayout extends ViewGroup implements DecorContentParent, NestedScrollingParent, NestedScrollingParent2, NestedScrollingParent3 {
     private static final int ACTION_BAR_ANIMATE_DELAY = 600;
     private static final String TAG = "ActionBarOverlayLayout";
@@ -67,7 +66,6 @@ public class ActionBarOverlayLayout extends ViewGroup implements DecorContentPar
     private static final WindowInsetsCompat NON_EMPTY_SYSTEM_WINDOW_INSETS = new WindowInsetsCompat.Builder().setSystemWindowInsets(Insets.of(0, 1, 0, 1)).build();
     private static final Rect ZERO_INSETS = new Rect();
 
-    /* loaded from: classes.dex */
     public interface ActionBarVisibilityCallback {
         void enableContentAnimations(boolean z);
 
@@ -82,31 +80,29 @@ public class ActionBarOverlayLayout extends ViewGroup implements DecorContentPar
         void showForSystem();
     }
 
-    @Override // android.view.ViewGroup, android.view.ViewParent, androidx.core.view.NestedScrollingParent
+    @Override
     public boolean onNestedPreFling(View view, float f, float f2) {
         return false;
     }
 
-    @Override // android.view.ViewGroup, android.view.ViewParent, androidx.core.view.NestedScrollingParent
+    @Override
     public void onNestedPreScroll(View view, int i, int i2, int[] iArr) {
     }
 
     public void setShowingForActionMode(boolean z) {
     }
 
-    @Override // androidx.appcompat.widget.DecorContentParent
+    @Override
     public void setUiOptions(int i) {
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     public boolean shouldDelayChildPressedState() {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes.dex */
-    public static final class NoSystemUiLayoutFlagView extends View {
-        @Override // android.view.View
+    private static final class NoSystemUiLayoutFlagView extends View {
+        @Override
         public int getWindowSystemUiVisibility() {
             return 0;
         }
@@ -136,29 +132,29 @@ public class ActionBarOverlayLayout extends ViewGroup implements DecorContentPar
         this.mLastBaseInnerInsets = WindowInsetsCompat.CONSUMED;
         this.mInnerInsets = WindowInsetsCompat.CONSUMED;
         this.mLastInnerInsets = WindowInsetsCompat.CONSUMED;
-        this.mTopAnimatorListener = new AnimatorListenerAdapter() { // from class: androidx.appcompat.widget.ActionBarOverlayLayout.1
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        this.mTopAnimatorListener = new AnimatorListenerAdapter() {
+            @Override
             public void onAnimationEnd(Animator animator) {
                 ActionBarOverlayLayout.this.mCurrentActionBarTopAnimator = null;
                 ActionBarOverlayLayout.this.mAnimatingForFling = false;
             }
 
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+            @Override
             public void onAnimationCancel(Animator animator) {
                 ActionBarOverlayLayout.this.mCurrentActionBarTopAnimator = null;
                 ActionBarOverlayLayout.this.mAnimatingForFling = false;
             }
         };
-        this.mRemoveActionBarHideOffset = new Runnable() { // from class: androidx.appcompat.widget.ActionBarOverlayLayout.2
-            @Override // java.lang.Runnable
+        this.mRemoveActionBarHideOffset = new Runnable() {
+            @Override
             public void run() {
                 ActionBarOverlayLayout.this.haltActionBarHideOffsetAnimations();
                 ActionBarOverlayLayout actionBarOverlayLayout = ActionBarOverlayLayout.this;
                 actionBarOverlayLayout.mCurrentActionBarTopAnimator = actionBarOverlayLayout.mActionBarTop.animate().translationY(0.0f).setListener(ActionBarOverlayLayout.this.mTopAnimatorListener);
             }
         };
-        this.mAddActionBarHideOffset = new Runnable() { // from class: androidx.appcompat.widget.ActionBarOverlayLayout.3
-            @Override // java.lang.Runnable
+        this.mAddActionBarHideOffset = new Runnable() {
+            @Override
             public void run() {
                 ActionBarOverlayLayout.this.haltActionBarHideOffsetAnimations();
                 ActionBarOverlayLayout actionBarOverlayLayout = ActionBarOverlayLayout.this;
@@ -182,7 +178,7 @@ public class ActionBarOverlayLayout extends ViewGroup implements DecorContentPar
         this.mFlingEstimator = new OverScroller(context);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         haltActionBarHideOffsetAnimations();
@@ -212,14 +208,14 @@ public class ActionBarOverlayLayout extends ViewGroup implements DecorContentPar
         this.mHasNonEmbeddedTabs = z;
     }
 
-    @Override // android.view.View
+    @Override
     protected void onConfigurationChanged(Configuration configuration) {
         super.onConfigurationChanged(configuration);
         init(getContext());
         ViewCompat.requestApplyInsets(this);
     }
 
-    @Override // android.view.View
+    @Override
     @Deprecated
     public void onWindowSystemUiVisibilityChanged(int i) {
         super.onWindowSystemUiVisibilityChanged(i);
@@ -243,7 +239,7 @@ public class ActionBarOverlayLayout extends ViewGroup implements DecorContentPar
         ViewCompat.requestApplyInsets(this);
     }
 
-    @Override // android.view.View
+    @Override
     protected void onWindowVisibilityChanged(int i) {
         super.onWindowVisibilityChanged(i);
         this.mWindowVisibility = i;
@@ -277,7 +273,7 @@ public class ActionBarOverlayLayout extends ViewGroup implements DecorContentPar
         return true;
     }
 
-    @Override // android.view.View
+    @Override
     protected boolean fitSystemWindows(Rect rect) {
         return super.fitSystemWindows(rect);
     }
@@ -287,7 +283,7 @@ public class ActionBarOverlayLayout extends ViewGroup implements DecorContentPar
         return !this.mTmpRect.equals(ZERO_INSETS);
     }
 
-    @Override // android.view.View
+    @Override
     public WindowInsets onApplyWindowInsets(WindowInsets windowInsets) {
         pullChildren();
         WindowInsetsCompat windowInsetsCompat = WindowInsetsCompat.toWindowInsetsCompat(windowInsets, this);
@@ -311,28 +307,27 @@ public class ActionBarOverlayLayout extends ViewGroup implements DecorContentPar
         return windowInsetsCompat.consumeDisplayCutout().consumeSystemWindowInsets().consumeStableInsets().toWindowInsets();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // android.view.ViewGroup
+    @Override
     public LayoutParams generateDefaultLayoutParams() {
         return new LayoutParams(-1, -1);
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     public LayoutParams generateLayoutParams(AttributeSet attributeSet) {
         return new LayoutParams(getContext(), attributeSet);
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     protected ViewGroup.LayoutParams generateLayoutParams(ViewGroup.LayoutParams layoutParams) {
         return new LayoutParams(layoutParams);
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     protected boolean checkLayoutParams(ViewGroup.LayoutParams layoutParams) {
         return layoutParams instanceof LayoutParams;
     }
 
-    @Override // android.view.View
+    @Override
     protected void onMeasure(int i, int i2) {
         int measuredHeight;
         pullChildren();
@@ -374,7 +369,7 @@ public class ActionBarOverlayLayout extends ViewGroup implements DecorContentPar
         setMeasuredDimension(View.resolveSizeAndState(Math.max(max3 + getPaddingLeft() + getPaddingRight(), getSuggestedMinimumWidth()), i, combineMeasuredStates2), View.resolveSizeAndState(Math.max(max4 + getPaddingTop() + getPaddingBottom(), getSuggestedMinimumHeight()), i2, combineMeasuredStates2 << 16));
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
         int childCount = getChildCount();
         int paddingLeft = getPaddingLeft();
@@ -392,7 +387,7 @@ public class ActionBarOverlayLayout extends ViewGroup implements DecorContentPar
         }
     }
 
-    @Override // android.view.View
+    @Override
     public void draw(Canvas canvas) {
         super.draw(canvas);
         if (this.mWindowContentOverlay != null) {
@@ -402,45 +397,45 @@ public class ActionBarOverlayLayout extends ViewGroup implements DecorContentPar
         }
     }
 
-    @Override // androidx.core.view.NestedScrollingParent3
+    @Override
     public void onNestedScroll(View view, int i, int i2, int i3, int i4, int i5, int[] iArr) {
         onNestedScroll(view, i, i2, i3, i4, i5);
     }
 
-    @Override // androidx.core.view.NestedScrollingParent2
+    @Override
     public boolean onStartNestedScroll(View view, View view2, int i, int i2) {
         return i2 == 0 && onStartNestedScroll(view, view2, i);
     }
 
-    @Override // androidx.core.view.NestedScrollingParent2
+    @Override
     public void onNestedScrollAccepted(View view, View view2, int i, int i2) {
         if (i2 == 0) {
             onNestedScrollAccepted(view, view2, i);
         }
     }
 
-    @Override // androidx.core.view.NestedScrollingParent2
+    @Override
     public void onStopNestedScroll(View view, int i) {
         if (i == 0) {
             onStopNestedScroll(view);
         }
     }
 
-    @Override // androidx.core.view.NestedScrollingParent2
+    @Override
     public void onNestedScroll(View view, int i, int i2, int i3, int i4, int i5) {
         if (i5 == 0) {
             onNestedScroll(view, i, i2, i3, i4);
         }
     }
 
-    @Override // androidx.core.view.NestedScrollingParent2
+    @Override
     public void onNestedPreScroll(View view, int i, int i2, int[] iArr, int i3) {
         if (i3 == 0) {
             onNestedPreScroll(view, i, i2, iArr);
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.ViewParent, androidx.core.view.NestedScrollingParent
+    @Override
     public boolean onStartNestedScroll(View view, View view2, int i) {
         if ((i & 2) == 0 || this.mActionBarTop.getVisibility() != 0) {
             return false;
@@ -448,7 +443,7 @@ public class ActionBarOverlayLayout extends ViewGroup implements DecorContentPar
         return this.mHideOnContentScroll;
     }
 
-    @Override // android.view.ViewGroup, android.view.ViewParent, androidx.core.view.NestedScrollingParent
+    @Override
     public void onNestedScrollAccepted(View view, View view2, int i) {
         this.mParentHelper.onNestedScrollAccepted(view, view2, i);
         this.mHideOnContentScrollReference = getActionBarHideOffset();
@@ -459,14 +454,14 @@ public class ActionBarOverlayLayout extends ViewGroup implements DecorContentPar
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.ViewParent, androidx.core.view.NestedScrollingParent
+    @Override
     public void onNestedScroll(View view, int i, int i2, int i3, int i4) {
         int i5 = this.mHideOnContentScrollReference + i2;
         this.mHideOnContentScrollReference = i5;
         setActionBarHideOffset(i5);
     }
 
-    @Override // android.view.ViewGroup, android.view.ViewParent, androidx.core.view.NestedScrollingParent
+    @Override
     public void onStopNestedScroll(View view) {
         if (this.mHideOnContentScroll && !this.mAnimatingForFling) {
             if (this.mHideOnContentScrollReference <= this.mActionBarTop.getHeight()) {
@@ -481,7 +476,7 @@ public class ActionBarOverlayLayout extends ViewGroup implements DecorContentPar
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.ViewParent, androidx.core.view.NestedScrollingParent
+    @Override
     public boolean onNestedFling(View view, float f, float f2, boolean z) {
         if (this.mHideOnContentScroll && z) {
             if (shouldHideActionBarOnFling(f2)) {
@@ -495,7 +490,7 @@ public class ActionBarOverlayLayout extends ViewGroup implements DecorContentPar
         return false;
     }
 
-    @Override // android.view.ViewGroup, androidx.core.view.NestedScrollingParent
+    @Override
     public int getNestedScrollAxes() {
         return this.mParentHelper.getNestedScrollAxes();
     }
@@ -580,25 +575,25 @@ public class ActionBarOverlayLayout extends ViewGroup implements DecorContentPar
         return this.mFlingEstimator.getFinalY() > this.mActionBarTop.getHeight();
     }
 
-    @Override // androidx.appcompat.widget.DecorContentParent
+    @Override
     public void setWindowCallback(Window.Callback callback) {
         pullChildren();
         this.mDecorToolbar.setWindowCallback(callback);
     }
 
-    @Override // androidx.appcompat.widget.DecorContentParent
+    @Override
     public void setWindowTitle(CharSequence charSequence) {
         pullChildren();
         this.mDecorToolbar.setWindowTitle(charSequence);
     }
 
-    @Override // androidx.appcompat.widget.DecorContentParent
+    @Override
     public CharSequence getTitle() {
         pullChildren();
         return this.mDecorToolbar.getTitle();
     }
 
-    @Override // androidx.appcompat.widget.DecorContentParent
+    @Override
     public void initFeature(int i) {
         pullChildren();
         if (i == 2) {
@@ -611,97 +606,96 @@ public class ActionBarOverlayLayout extends ViewGroup implements DecorContentPar
         }
     }
 
-    @Override // androidx.appcompat.widget.DecorContentParent
+    @Override
     public boolean hasIcon() {
         pullChildren();
         return this.mDecorToolbar.hasIcon();
     }
 
-    @Override // androidx.appcompat.widget.DecorContentParent
+    @Override
     public boolean hasLogo() {
         pullChildren();
         return this.mDecorToolbar.hasLogo();
     }
 
-    @Override // androidx.appcompat.widget.DecorContentParent
+    @Override
     public void setIcon(int i) {
         pullChildren();
         this.mDecorToolbar.setIcon(i);
     }
 
-    @Override // androidx.appcompat.widget.DecorContentParent
+    @Override
     public void setIcon(Drawable drawable) {
         pullChildren();
         this.mDecorToolbar.setIcon(drawable);
     }
 
-    @Override // androidx.appcompat.widget.DecorContentParent
+    @Override
     public void setLogo(int i) {
         pullChildren();
         this.mDecorToolbar.setLogo(i);
     }
 
-    @Override // androidx.appcompat.widget.DecorContentParent
+    @Override
     public boolean canShowOverflowMenu() {
         pullChildren();
         return this.mDecorToolbar.canShowOverflowMenu();
     }
 
-    @Override // androidx.appcompat.widget.DecorContentParent
+    @Override
     public boolean isOverflowMenuShowing() {
         pullChildren();
         return this.mDecorToolbar.isOverflowMenuShowing();
     }
 
-    @Override // androidx.appcompat.widget.DecorContentParent
+    @Override
     public boolean isOverflowMenuShowPending() {
         pullChildren();
         return this.mDecorToolbar.isOverflowMenuShowPending();
     }
 
-    @Override // androidx.appcompat.widget.DecorContentParent
+    @Override
     public boolean showOverflowMenu() {
         pullChildren();
         return this.mDecorToolbar.showOverflowMenu();
     }
 
-    @Override // androidx.appcompat.widget.DecorContentParent
+    @Override
     public boolean hideOverflowMenu() {
         pullChildren();
         return this.mDecorToolbar.hideOverflowMenu();
     }
 
-    @Override // androidx.appcompat.widget.DecorContentParent
+    @Override
     public void setMenuPrepared() {
         pullChildren();
         this.mDecorToolbar.setMenuPrepared();
     }
 
-    @Override // androidx.appcompat.widget.DecorContentParent
+    @Override
     public void setMenu(Menu menu, MenuPresenter.Callback callback) {
         pullChildren();
         this.mDecorToolbar.setMenu(menu, callback);
     }
 
-    @Override // androidx.appcompat.widget.DecorContentParent
+    @Override
     public void saveToolbarHierarchyState(SparseArray<Parcelable> sparseArray) {
         pullChildren();
         this.mDecorToolbar.saveHierarchyState(sparseArray);
     }
 
-    @Override // androidx.appcompat.widget.DecorContentParent
+    @Override
     public void restoreToolbarHierarchyState(SparseArray<Parcelable> sparseArray) {
         pullChildren();
         this.mDecorToolbar.restoreHierarchyState(sparseArray);
     }
 
-    @Override // androidx.appcompat.widget.DecorContentParent
+    @Override
     public void dismissPopups() {
         pullChildren();
         this.mDecorToolbar.dismissPopupMenus();
     }
 
-    /* loaded from: classes.dex */
     public static class LayoutParams extends ViewGroup.MarginLayoutParams {
         public LayoutParams(Context context, AttributeSet attributeSet) {
             super(context, attributeSet);

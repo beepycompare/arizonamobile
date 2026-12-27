@@ -3,15 +3,13 @@ package com.airbnb.lottie.parser;
 import com.airbnb.lottie.model.content.MergePaths;
 import com.airbnb.lottie.parser.moshi.JsonReader;
 import java.io.IOException;
-/* loaded from: classes3.dex */
 class MergePathsParser {
     private static final JsonReader.Options NAMES = JsonReader.Options.of("nm", "mm", "hd");
 
     private MergePathsParser() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static MergePaths parse(JsonReader jsonReader) throws IOException {
+    static MergePaths parse(JsonReader jsonReader) throws IOException {
         String str = null;
         boolean z = false;
         MergePaths.MergePathsMode mergePathsMode = null;

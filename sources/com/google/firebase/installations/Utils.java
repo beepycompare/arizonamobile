@@ -6,7 +6,6 @@ import com.google.firebase.installations.time.Clock;
 import com.google.firebase.installations.time.SystemClock;
 import java.util.concurrent.TimeUnit;
 import java.util.regex.Pattern;
-/* loaded from: classes4.dex */
 public final class Utils {
     private static final String APP_ID_IDENTIFICATION_SUBSTRING = ":";
     private static Utils singleton;
@@ -41,13 +40,11 @@ public final class Utils {
         return this.clock.currentTimeMillis();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean isValidAppIdFormat(String str) {
+    static boolean isValidAppIdFormat(String str) {
         return str.contains(":");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean isValidApiKeyFormat(String str) {
+    static boolean isValidApiKeyFormat(String str) {
         return API_KEY_FORMAT.matcher(str).matches();
     }
 

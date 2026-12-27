@@ -15,13 +15,11 @@ import android.graphics.PorterDuffXfermode;
 import android.graphics.RadialGradient;
 import android.graphics.RectF;
 import android.graphics.Shader;
-import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.util.AttributeSet;
 import android.widget.FrameLayout;
 import androidx.constraintlayout.motion.widget.Key;
 import androidx.core.content.ContextCompat;
-import androidx.core.graphics.drawable.DrawableCompat;
 import androidx.media3.exoplayer.upstream.CmcdData;
 import com.arizona.launcher.UpdateActivity;
 import io.appmetrica.analytics.coreutils.internal.StringUtils;
@@ -37,9 +35,7 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.ranges.RangesKt;
 import kotlin.text.StringsKt;
 import ru.mrlargha.commonui.R;
-/* compiled from: CustomCardView.kt */
 @Metadata(d1 = {"\u0000´\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0014\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0007\n\u0002\b\u0005\n\u0002\u0010\b\n\u0002\b\u0007\n\u0002\u0010\u000e\n\u0002\b\n\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0010\u0015\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\f\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u000e\n\u0002\u0018\u0002\n\u0002\b\f\n\u0002\u0018\u0002\n\u0002\b\u0015\u0018\u0000 \u0097\u00012\u00020\u0001:\u0006\u0095\u0001\u0096\u0001\u0097\u0001B\u0019\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\b\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\b\u0010K\u001a\u00020LH\u0002J\b\u0010M\u001a\u00020\u0010H\u0002J\u0014\u0010N\u001a\u00020L2\f\b\u0001\u0010O\u001a\u00020\u001a:\u0002\bPJ?\u0010N\u001a\u00020L2\f\b\u0001\u0010O\u001a\u00020\u001a:\u0002\bP2\f\b\u0001\u0010Q\u001a\u00020\u001a:\u0002\bP2\n\b\u0002\u0010R\u001a\u0004\u0018\u00010\u001a2\n\b\u0002\u0010\u001e\u001a\u0004\u0018\u00010S¢\u0006\u0002\u0010TJ+\u0010N\u001a\u00020L2\u0006\u0010U\u001a\u00020E2\n\b\u0002\u0010R\u001a\u0004\u0018\u00010\u001a2\n\b\u0002\u0010\u001e\u001a\u0004\u0018\u00010S¢\u0006\u0002\u0010VJ\u000e\u0010W\u001a\u00020L2\u0006\u0010X\u001a\u00020\u001aJ\u0014\u0010Y\u001a\u00020L2\f\b\u0001\u0010O\u001a\u00020\u001a:\u0002\bPJ3\u0010Y\u001a\u00020L2\f\b\u0001\u0010O\u001a\u00020\u001a:\u0002\bP2\f\b\u0001\u0010Q\u001a\u00020\u001a:\u0002\bP2\n\b\u0002\u0010R\u001a\u0004\u0018\u00010\u001a¢\u0006\u0002\u0010ZJ\u000e\u0010[\u001a\u00020L2\u0006\u0010X\u001a\u00020\u001aJ\u0010\u0010\\\u001a\u00020L2\b\u0010]\u001a\u0004\u0018\u000101J\u0014\u0010^\u001a\u00020L2\f\b\u0001\u0010_\u001a\u00020\u001a:\u0002\b`J\u0006\u0010a\u001a\u00020LJ\u000e\u0010b\u001a\u00020L2\u0006\u0010X\u001a\u00020\u001aJ\u0010\u0010c\u001a\u00020L2\b\u0010d\u001a\u0004\u0018\u00010\u000eJ\u0010\u0010e\u001a\u00020L2\b\u0010f\u001a\u0004\u0018\u00010gJ\u000e\u0010h\u001a\u00020L2\u0006\u0010i\u001a\u00020\u0014J\u0016\u0010h\u001a\u00020L2\u0006\u0010j\u001a\u00020\u00142\u0006\u0010k\u001a\u00020\u0014J\u0016\u0010l\u001a\u00020L2\u0006\u0010m\u001a\u00020\u00142\u0006\u0010n\u001a\u00020\u0014J\u000e\u0010o\u001a\u00020L2\u0006\u0010p\u001a\u00020\u0014J\u0014\u0010q\u001a\u00020L2\f\b\u0001\u0010r\u001a\u00020\u001a:\u0002\bPJ\u0006\u0010s\u001a\u00020LJ\u000e\u0010t\u001a\u00020L2\u0006\u0010u\u001a\u00020vJ\u000e\u0010w\u001a\u00020L2\u0006\u0010x\u001a\u00020\u0014J\u0006\u0010y\u001a\u00020LJ\u0015\u0010z\u001a\u00020L2\u0006\u0010i\u001a\u00020\u0014H\u0000¢\u0006\u0002\b{J\u000e\u0010|\u001a\u00020L2\u0006\u0010}\u001a\u00020\u0014J\u0019\u0010~\u001a\u00020L2\u0006\u0010\u007f\u001a\u00020-2\t\b\u0002\u0010\u0080\u0001\u001a\u00020\u0014J\u0013\u0010\u0081\u0001\u001a\u00020L2\b\u0010\u0082\u0001\u001a\u00030\u0083\u0001H\u0016J\u0013\u0010\u0084\u0001\u001a\u00020L2\b\u0010\u0082\u0001\u001a\u00030\u0083\u0001H\u0014J-\u0010\u0085\u0001\u001a\u00020L2\u0007\u0010\u0086\u0001\u001a\u00020\u001a2\u0007\u0010\u0087\u0001\u001a\u00020\u001a2\u0007\u0010\u0088\u0001\u001a\u00020\u001a2\u0007\u0010\u0089\u0001\u001a\u00020\u001aH\u0014J\t\u0010\u008a\u0001\u001a\u00020LH\u0002J\t\u0010\u008b\u0001\u001a\u00020LH\u0002J\u0012\u0010\u008c\u0001\u001a\u00020L2\u0007\u0010\u008d\u0001\u001a\u00020\tH\u0002J\u001c\u0010\u008e\u0001\u001a\u00020L2\b\u0010\u0082\u0001\u001a\u00030\u0083\u00012\u0007\u0010\u008f\u0001\u001a\u00020\fH\u0002J\u000b\u0010\u0090\u0001\u001a\u0004\u0018\u00010JH\u0002J\u000b\u0010\u0091\u0001\u001a\u0004\u0018\u00010HH\u0002J\t\u0010\u0092\u0001\u001a\u00020LH\u0002J\r\u0010\u0093\u0001\u001a\u00020-*\u000201H\u0002J\r\u0010\u0094\u0001\u001a\u00020<*\u00020\u001aH\u0002R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u000eX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0010X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\u0012X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\u0014X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0015\u001a\u00020\u0014X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0014X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0017\u001a\u00020\u0014X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0018\u001a\u00020\u0014X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0019\u001a\u00020\u001aX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001b\u001a\u00020\u001aX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001c\u001a\u00020\u001aX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001d\u001a\u00020\u001aX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001e\u001a\u00020\u001aX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001f\u001a\u00020\u0014X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010 \u001a\u0004\u0018\u00010\u000eX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010!\u001a\u0004\u0018\u00010\"X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010#\u001a\u00020\u0014X\u0082\u000e¢\u0006\u0002\n\u0000R\u001a\u0010$\u001a\u00020\u001aX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b%\u0010&\"\u0004\b'\u0010(R\u000e\u0010)\u001a\u00020\u001aX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010*\u001a\u00020\u001aX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010+\u001a\u00020\u001aX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010,\u001a\u00020-X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010.\u001a\u00020-X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010/\u001a\u00020-X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u00100\u001a\u0004\u0018\u000101X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u00102\u001a\u00020\u001aX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u00103\u001a\u00020\u0014X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u00104\u001a\u00020\u0014X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u00105\u001a\u00020\u0014X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u00106\u001a\u00020\u0014X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u00107\u001a\u00020\u0014X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u00108\u001a\u00020\u0014X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u00109\u001a\u00020\u001aX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010:\u001a\u00020-X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010;\u001a\u00020<X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010=\u001a\u00020-X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010>\u001a\u00020-X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010?\u001a\u00020-X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010@\u001a\u00020-X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010A\u001a\u00020-X\u0082\u0004¢\u0006\u0002\n\u0000R\u0012\u0010B\u001a\u0004\u0018\u00010\u0014X\u0082\u000e¢\u0006\u0004\n\u0002\u0010CR\u000e\u0010D\u001a\u00020EX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010F\u001a\u00020-X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010G\u001a\u0004\u0018\u00010HX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010I\u001a\u0004\u0018\u00010JX\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\u0098\u0001"}, d2 = {"Lru/mrlargha/commonui/utils/ui/CustomCardView;", "Landroid/widget/FrameLayout;", "context", "Landroid/content/Context;", "attrs", "Landroid/util/AttributeSet;", "<init>", "(Landroid/content/Context;Landroid/util/AttributeSet;)V", "paint", "Landroid/graphics/Paint;", "patternPaint", "path", "Landroid/graphics/Path;", "patternMatrix", "Landroid/graphics/Matrix;", "radii", "", "typedArray", "Landroid/content/res/TypedArray;", "topLeft", "", "topRight", "bottomRight", "bottomLeft", "corners", "bgMainColor", "", "bgSecondColor", "gradientAngle", "bgTransparency", "gradientType", "gradientRadius", "radialGradientTransform", "gradientList", "", "borderWidth", "borderMainColor", "getBorderMainColor", "()I", "setBorderMainColor", "(I)V", "borderSecondColor", "borderGradientAngle", "borderTransparency", "hasBorderSecondColor", "", "hasSecondColor", "hasGradientList", "patternDrawable", "Landroid/graphics/drawable/Drawable;", "patternTransparency", "initialPatternScale", "patternScaleX", "patternScaleY", "patternOffsetX", "patternOffsetY", "patternRotation", "patternTintColor", "hasPatternTintColor", "patternTileMode", "Landroid/graphics/Shader$TileMode;", "hasTopLeft", "hasTopRight", "hasBottomLeft", "hasBottomRight", "hasBorder", "percentWidth", "Ljava/lang/Float;", "gradientColorList", "", "isAlphaSet", "patternBitmap", "Landroid/graphics/Bitmap;", "patternShader", "Landroid/graphics/BitmapShader;", "setGradientColorList", "", "getFloatGradient", "setBackground", "mainColor", "Landroidx/annotation/ColorInt;", "secondColor", "angle", "Lru/mrlargha/commonui/utils/ui/CustomCardView$GradientType;", "(IILjava/lang/Integer;Lru/mrlargha/commonui/utils/ui/CustomCardView$GradientType;)V", "colorList", "([ILjava/lang/Integer;Lru/mrlargha/commonui/utils/ui/CustomCardView$GradientType;)V", "setBackgroundAlpha", "alpha", "setBorder", "(IILjava/lang/Integer;)V", "setBorderAlpha", "setPattern", "drawable", "setPatternResource", "drawableRes", "Landroidx/annotation/DrawableRes;", "clearPattern", "setPatternAlpha", "setRadialGradientTransform", "transform", "setPatternBlendMode", UpdateActivity.UPDATE_MODE, "Landroid/graphics/PorterDuff$Mode;", "setPatternScale", "scale", "scaleX", "scaleY", "setPatternOffset", "offsetX", "offsetY", "setPatternRotation", Key.ROTATION, "setPatternTint", "tintColor", "clearPatternTint", "setPatternTileMode", "tileMode", "Lru/mrlargha/commonui/utils/ui/CustomCardView$PatternTileMode;", "setPercentWidth", "percent", "resetPercentWidth", "rescaleDimensions", "rescaleDimensions$CommonUI", "setCorners", "radius", "changeValidate", "isValidate", "inValidateAlpha", "draw", "canvas", "Landroid/graphics/Canvas;", "onDraw", "onSizeChanged", "w", CmcdData.STREAMING_FORMAT_HLS, "oldw", "oldh", "setGradient", "setLinearGradientType", "setBorderGradient", "borderGradient", "drawPattern", "shapePath", "getPatternShader", "createPatternBitmap", "invalidatePatternCache", "hasIntrinsicSize", "toPatternTileMode", "GradientType", "PatternTileMode", "Companion", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class CustomCardView extends FrameLayout {
     public static final Companion Companion = new Companion(null);
     private static final int MIN_PATTERN_BITMAP_SIZE = 1;
@@ -93,7 +89,6 @@ public final class CustomCardView extends FrameLayout {
     private final float topRight;
     private final TypedArray typedArray;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public CustomCardView(Context context, AttributeSet attributeSet) {
         super(context, attributeSet);
         Intrinsics.checkNotNullParameter(context, "context");
@@ -220,7 +215,7 @@ public final class CustomCardView extends FrameLayout {
         invalidate();
     }
 
-    public static /* synthetic */ void setBackground$default(CustomCardView customCardView, int i, int i2, Integer num, GradientType gradientType, int i3, Object obj) {
+    public static void setBackground$default(CustomCardView customCardView, int i, int i2, Integer num, GradientType gradientType, int i3, Object obj) {
         if ((i3 & 4) != 0) {
             num = null;
         }
@@ -244,7 +239,7 @@ public final class CustomCardView extends FrameLayout {
         invalidate();
     }
 
-    public static /* synthetic */ void setBackground$default(CustomCardView customCardView, int[] iArr, Integer num, GradientType gradientType, int i, Object obj) {
+    public static void setBackground$default(CustomCardView customCardView, int[] iArr, Integer num, GradientType gradientType, int i, Object obj) {
         if ((i & 2) != 0) {
             num = null;
         }
@@ -279,7 +274,7 @@ public final class CustomCardView extends FrameLayout {
         invalidate();
     }
 
-    public static /* synthetic */ void setBorder$default(CustomCardView customCardView, int i, int i2, Integer num, int i3, Object obj) {
+    public static void setBorder$default(CustomCardView customCardView, int i, int i2, Integer num, int i3, Object obj) {
         if ((i3 & 4) != 0) {
             num = null;
         }
@@ -404,7 +399,7 @@ public final class CustomCardView extends FrameLayout {
         invalidate();
     }
 
-    public static /* synthetic */ void changeValidate$default(CustomCardView customCardView, boolean z, float f, int i, Object obj) {
+    public static void changeValidate$default(CustomCardView customCardView, boolean z, float f, int i, Object obj) {
         if ((i & 2) != 0) {
             f = 0.5f;
         }
@@ -419,7 +414,7 @@ public final class CustomCardView extends FrameLayout {
         setEnabled(z);
     }
 
-    @Override // android.view.View
+    @Override
     public void draw(Canvas canvas) {
         Intrinsics.checkNotNullParameter(canvas, "canvas");
         int save = canvas.save();
@@ -431,7 +426,7 @@ public final class CustomCardView extends FrameLayout {
         canvas.restoreToCount(save);
     }
 
-    @Override // android.view.View
+    @Override
     protected void onDraw(Canvas canvas) {
         RectF rectF;
         Intrinsics.checkNotNullParameter(canvas, "canvas");
@@ -463,7 +458,7 @@ public final class CustomCardView extends FrameLayout {
         canvas.drawPath(path, paint);
     }
 
-    @Override // android.view.View
+    @Override
     protected void onSizeChanged(int i, int i2, int i3, int i4) {
         super.onSizeChanged(i, i2, i3, i4);
         Drawable drawable = this.patternDrawable;
@@ -595,83 +590,121 @@ public final class CustomCardView extends FrameLayout {
         return bitmapShader;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:45:0x008f  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x0092  */
-    /* JADX WARN: Removed duplicated region for block: B:48:0x0097  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private final Bitmap createPatternBitmap() {
-        Drawable mutate;
-        int i;
-        Integer valueOf;
-        Drawable newDrawable;
-        Bitmap bitmap;
-        Drawable drawable = this.patternDrawable;
-        if (drawable == null) {
-            return null;
-        }
-        if (!this.hasPatternTintColor && (drawable instanceof BitmapDrawable) && (bitmap = ((BitmapDrawable) drawable).getBitmap()) != null) {
-            if (bitmap.isRecycled()) {
-                bitmap = null;
-            }
-            if (bitmap != null) {
-                return bitmap;
-            }
-        }
-        Drawable.ConstantState constantState = drawable.getConstantState();
-        if (constantState == null || (newDrawable = constantState.newDrawable(getResources())) == null || (mutate = newDrawable.mutate()) == null) {
-            mutate = drawable.mutate();
-            Intrinsics.checkNotNullExpressionValue(mutate, "mutate(...)");
-        }
-        if (this.hasPatternTintColor) {
-            DrawableCompat.setTint(mutate, this.patternTintColor);
-        }
-        Integer valueOf2 = Integer.valueOf(mutate.getIntrinsicWidth());
-        if (valueOf2.intValue() <= 0) {
-            valueOf2 = null;
-        }
-        int i2 = 1;
-        if (valueOf2 == null) {
-            valueOf2 = Integer.valueOf(getWidth());
-            if (valueOf2.intValue() <= 0) {
-                valueOf2 = null;
-            }
-            if (valueOf2 == null) {
-                i = 1;
-                valueOf = Integer.valueOf(mutate.getIntrinsicHeight());
-                if (valueOf.intValue() <= 0) {
-                    valueOf = null;
-                }
-                if (valueOf == null) {
-                    i2 = valueOf.intValue();
-                } else {
-                    Integer valueOf3 = Integer.valueOf(getHeight());
-                    Integer num = valueOf3.intValue() > 0 ? valueOf3 : null;
-                    if (num != null) {
-                        i2 = num.intValue();
-                    }
-                }
-                Bitmap createBitmap = Bitmap.createBitmap(i, i2, Bitmap.Config.ARGB_8888);
-                Intrinsics.checkNotNullExpressionValue(createBitmap, "createBitmap(...)");
-                Canvas canvas = new Canvas(createBitmap);
-                mutate.setBounds(0, 0, i, i2);
-                mutate.draw(canvas);
-                return createBitmap;
-            }
-        }
-        i = valueOf2.intValue();
-        valueOf = Integer.valueOf(mutate.getIntrinsicHeight());
-        if (valueOf.intValue() <= 0) {
-        }
-        if (valueOf == null) {
-        }
-        Bitmap createBitmap2 = Bitmap.createBitmap(i, i2, Bitmap.Config.ARGB_8888);
-        Intrinsics.checkNotNullExpressionValue(createBitmap2, "createBitmap(...)");
-        Canvas canvas2 = new Canvas(createBitmap2);
-        mutate.setBounds(0, 0, i, i2);
-        mutate.draw(canvas2);
-        return createBitmap2;
+    private final android.graphics.Bitmap createPatternBitmap() {
+        /*
+            r6 = this;
+            android.graphics.drawable.Drawable r0 = r6.patternDrawable
+            r1 = 0
+            if (r0 != 0) goto L6
+            return r1
+        L6:
+            boolean r2 = r6.hasPatternTintColor
+            if (r2 != 0) goto L22
+            boolean r2 = r0 instanceof android.graphics.drawable.BitmapDrawable
+            if (r2 == 0) goto L22
+            r2 = r0
+            android.graphics.drawable.BitmapDrawable r2 = (android.graphics.drawable.BitmapDrawable) r2
+            android.graphics.Bitmap r2 = r2.getBitmap()
+            if (r2 == 0) goto L22
+            boolean r3 = r2.isRecycled()
+            if (r3 != 0) goto L1e
+            goto L1f
+        L1e:
+            r2 = r1
+        L1f:
+            if (r2 == 0) goto L22
+            return r2
+        L22:
+            android.graphics.drawable.Drawable$ConstantState r2 = r0.getConstantState()
+            if (r2 == 0) goto L39
+            android.content.res.Resources r3 = r6.getResources()
+            android.graphics.drawable.Drawable r2 = r2.newDrawable(r3)
+            if (r2 == 0) goto L39
+            android.graphics.drawable.Drawable r2 = r2.mutate()
+            if (r2 == 0) goto L39
+            goto L42
+        L39:
+            android.graphics.drawable.Drawable r2 = r0.mutate()
+            java.lang.String r0 = "mutate(...)"
+            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r2, r0)
+        L42:
+            boolean r0 = r6.hasPatternTintColor
+            if (r0 == 0) goto L4b
+            int r0 = r6.patternTintColor
+            androidx.core.graphics.drawable.DrawableCompat.setTint(r2, r0)
+        L4b:
+            int r0 = r2.getIntrinsicWidth()
+            java.lang.Integer r0 = java.lang.Integer.valueOf(r0)
+            r3 = r0
+            java.lang.Number r3 = (java.lang.Number) r3
+            int r3 = r3.intValue()
+            if (r3 <= 0) goto L5d
+            goto L5e
+        L5d:
+            r0 = r1
+        L5e:
+            r3 = 1
+            if (r0 == 0) goto L66
+        L61:
+            int r0 = r0.intValue()
+            goto L7d
+        L66:
+            int r0 = r6.getWidth()
+            java.lang.Integer r0 = java.lang.Integer.valueOf(r0)
+            r4 = r0
+            java.lang.Number r4 = (java.lang.Number) r4
+            int r4 = r4.intValue()
+            if (r4 <= 0) goto L78
+            goto L79
+        L78:
+            r0 = r1
+        L79:
+            if (r0 == 0) goto L7c
+            goto L61
+        L7c:
+            r0 = r3
+        L7d:
+            int r4 = r2.getIntrinsicHeight()
+            java.lang.Integer r4 = java.lang.Integer.valueOf(r4)
+            r5 = r4
+            java.lang.Number r5 = (java.lang.Number) r5
+            int r5 = r5.intValue()
+            if (r5 <= 0) goto L8f
+            goto L90
+        L8f:
+            r4 = r1
+        L90:
+            if (r4 == 0) goto L97
+            int r3 = r4.intValue()
+            goto Laf
+        L97:
+            int r6 = r6.getHeight()
+            java.lang.Integer r6 = java.lang.Integer.valueOf(r6)
+            r4 = r6
+            java.lang.Number r4 = (java.lang.Number) r4
+            int r4 = r4.intValue()
+            if (r4 <= 0) goto La9
+            r1 = r6
+        La9:
+            if (r1 == 0) goto Laf
+            int r3 = r1.intValue()
+        Laf:
+            android.graphics.Bitmap$Config r6 = android.graphics.Bitmap.Config.ARGB_8888
+            android.graphics.Bitmap r6 = android.graphics.Bitmap.createBitmap(r0, r3, r6)
+            java.lang.String r1 = "createBitmap(...)"
+            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r6, r1)
+            android.graphics.Canvas r1 = new android.graphics.Canvas
+            r1.<init>(r6)
+            r4 = 0
+            r2.setBounds(r4, r4, r0, r3)
+            r2.draw(r1)
+            return r6
+        */
+        throw new UnsupportedOperationException("Method not decompiled: ru.mrlargha.commonui.utils.ui.CustomCardView.createPatternBitmap():android.graphics.Bitmap");
     }
 
     private final void invalidatePatternCache() {
@@ -693,19 +726,15 @@ public final class CustomCardView extends FrameLayout {
         return Shader.TileMode.MIRROR;
     }
 
-    /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-    /* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-    /* compiled from: CustomCardView.kt */
     @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0000\n\u0002\u0010\b\n\u0002\b\u0007\b\u0086\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\u0011\b\u0002\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007j\u0002\b\bj\u0002\b\t¨\u0006\n"}, d2 = {"Lru/mrlargha/commonui/utils/ui/CustomCardView$GradientType;", "", "value", "", "<init>", "(Ljava/lang/String;II)V", "getValue", "()I", "LINEAR", "RADIAL", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class GradientType {
-        private static final /* synthetic */ EnumEntries $ENTRIES;
-        private static final /* synthetic */ GradientType[] $VALUES;
+        private static final EnumEntries $ENTRIES;
+        private static final GradientType[] $VALUES;
         public static final GradientType LINEAR = new GradientType("LINEAR", 0, 0);
         public static final GradientType RADIAL = new GradientType("RADIAL", 1, 1);
         private final int value;
 
-        private static final /* synthetic */ GradientType[] $values() {
+        private static final GradientType[] $values() {
             return new GradientType[]{LINEAR, RADIAL};
         }
 
@@ -736,20 +765,16 @@ public final class CustomCardView extends FrameLayout {
         }
     }
 
-    /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-    /* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-    /* compiled from: CustomCardView.kt */
     @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0000\n\u0002\u0018\u0002\n\u0002\b\b\b\u0086\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\u0011\b\u0002\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007j\u0002\b\bj\u0002\b\tj\u0002\b\n¨\u0006\u000b"}, d2 = {"Lru/mrlargha/commonui/utils/ui/CustomCardView$PatternTileMode;", "", "shaderTileMode", "Landroid/graphics/Shader$TileMode;", "<init>", "(Ljava/lang/String;ILandroid/graphics/Shader$TileMode;)V", "getShaderTileMode", "()Landroid/graphics/Shader$TileMode;", "REPEAT", "MIRROR", "CLAMP", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class PatternTileMode {
-        private static final /* synthetic */ EnumEntries $ENTRIES;
-        private static final /* synthetic */ PatternTileMode[] $VALUES;
+        private static final EnumEntries $ENTRIES;
+        private static final PatternTileMode[] $VALUES;
         private final Shader.TileMode shaderTileMode;
         public static final PatternTileMode REPEAT = new PatternTileMode("REPEAT", 0, Shader.TileMode.REPEAT);
         public static final PatternTileMode MIRROR = new PatternTileMode("MIRROR", 1, Shader.TileMode.MIRROR);
         public static final PatternTileMode CLAMP = new PatternTileMode("CLAMP", 2, Shader.TileMode.CLAMP);
 
-        private static final /* synthetic */ PatternTileMode[] $values() {
+        private static final PatternTileMode[] $values() {
             return new PatternTileMode[]{REPEAT, MIRROR, CLAMP};
         }
 
@@ -780,11 +805,9 @@ public final class CustomCardView extends FrameLayout {
         }
     }
 
-    /* compiled from: CustomCardView.kt */
     @Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u0007\n\u0000\n\u0002\u0010\b\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082T¢\u0006\u0002\n\u0000¨\u0006\b"}, d2 = {"Lru/mrlargha/commonui/utils/ui/CustomCardView$Companion;", "", "<init>", "()V", "MIN_PATTERN_SCALE", "", "MIN_PATTERN_BITMAP_SIZE", "", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

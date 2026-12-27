@@ -20,17 +20,13 @@ import kotlin.collections.SetsKt;
 import kotlin.jvm.JvmStatic;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: FragmentStrictMode.kt */
 @Metadata(d1 = {"\u0000X\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\bÆ\u0002\u0018\u00002\u00020\u0001:\u0003123B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0012\u0010\u000b\u001a\u00020\u00062\b\u0010\f\u001a\u0004\u0018\u00010\rH\u0002J\u0018\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\u00062\u0006\u0010\u0011\u001a\u00020\u0012H\u0002J\u0010\u0010\u0013\u001a\u00020\u000f2\u0006\u0010\u0011\u001a\u00020\u0012H\u0002J\u0018\u0010\u0014\u001a\u00020\u000f2\u0006\u0010\f\u001a\u00020\r2\u0006\u0010\u0015\u001a\u00020\u0004H\u0007J\u001a\u0010\u0016\u001a\u00020\u000f2\u0006\u0010\f\u001a\u00020\r2\b\u0010\u0017\u001a\u0004\u0018\u00010\u0018H\u0007J\u0010\u0010\u0019\u001a\u00020\u000f2\u0006\u0010\f\u001a\u00020\rH\u0007J\u0010\u0010\u001a\u001a\u00020\u000f2\u0006\u0010\f\u001a\u00020\rH\u0007J\u0010\u0010\u001b\u001a\u00020\u000f2\u0006\u0010\f\u001a\u00020\rH\u0007J\u0010\u0010\u001c\u001a\u00020\u000f2\u0006\u0010\u0011\u001a\u00020\u0012H\u0007J\u0010\u0010\u001d\u001a\u00020\u000f2\u0006\u0010\f\u001a\u00020\rH\u0007J \u0010\u001e\u001a\u00020\u000f2\u0006\u0010\u001f\u001a\u00020\r2\u0006\u0010 \u001a\u00020\r2\u0006\u0010!\u001a\u00020\"H\u0007J\u0018\u0010#\u001a\u00020\u000f2\u0006\u0010\f\u001a\u00020\r2\u0006\u0010$\u001a\u00020%H\u0007J\u0018\u0010&\u001a\u00020\u000f2\u0006\u0010\f\u001a\u00020\r2\u0006\u0010\u0017\u001a\u00020\u0018H\u0007J \u0010'\u001a\u00020\u000f2\u0006\u0010\f\u001a\u00020\r2\u0006\u0010(\u001a\u00020\r2\u0006\u0010)\u001a\u00020\"H\u0007J\u0018\u0010*\u001a\u00020\u000f2\u0006\u0010\f\u001a\u00020\r2\u0006\u0010+\u001a\u00020,H\u0002J0\u0010-\u001a\u00020%2\u0006\u0010\u0010\u001a\u00020\u00062\u000e\u0010.\u001a\n\u0012\u0006\b\u0001\u0012\u00020\r0/2\u000e\u00100\u001a\n\u0012\u0006\b\u0001\u0012\u00020\u00120/H\u0002R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u001a\u0010\u0005\u001a\u00020\u0006X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0007\u0010\b\"\u0004\b\t\u0010\n¨\u00064"}, d2 = {"Landroidx/fragment/app/strictmode/FragmentStrictMode;", "", "()V", "TAG", "", "defaultPolicy", "Landroidx/fragment/app/strictmode/FragmentStrictMode$Policy;", "getDefaultPolicy", "()Landroidx/fragment/app/strictmode/FragmentStrictMode$Policy;", "setDefaultPolicy", "(Landroidx/fragment/app/strictmode/FragmentStrictMode$Policy;)V", "getNearestPolicy", "fragment", "Landroidx/fragment/app/Fragment;", "handlePolicyViolation", "", "policy", "violation", "Landroidx/fragment/app/strictmode/Violation;", "logIfDebuggingEnabled", "onFragmentReuse", "previousFragmentId", "onFragmentTagUsage", TtmlNode.RUBY_CONTAINER, "Landroid/view/ViewGroup;", "onGetRetainInstanceUsage", "onGetTargetFragmentRequestCodeUsage", "onGetTargetFragmentUsage", "onPolicyViolation", "onSetRetainInstanceUsage", "onSetTargetFragmentUsage", "violatingFragment", "targetFragment", "requestCode", "", "onSetUserVisibleHint", "isVisibleToUser", "", "onWrongFragmentContainer", "onWrongNestedHierarchy", "expectedParentFragment", "containerId", "runOnHostThread", "runnable", "Ljava/lang/Runnable;", "shouldHandlePolicyViolation", "fragmentClass", "Ljava/lang/Class;", "violationClass", "Flag", "OnViolationListener", "Policy", "fragment_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class FragmentStrictMode {
     private static final String TAG = "FragmentStrictMode";
     public static final FragmentStrictMode INSTANCE = new FragmentStrictMode();
     private static Policy defaultPolicy = Policy.LAX;
 
-    /* compiled from: FragmentStrictMode.kt */
     @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\b\u000b\b\u0080\u0001\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002j\u0002\b\u0003j\u0002\b\u0004j\u0002\b\u0005j\u0002\b\u0006j\u0002\b\u0007j\u0002\b\bj\u0002\b\tj\u0002\b\nj\u0002\b\u000b¨\u0006\f"}, d2 = {"Landroidx/fragment/app/strictmode/FragmentStrictMode$Flag;", "", "(Ljava/lang/String;I)V", "PENALTY_LOG", "PENALTY_DEATH", "DETECT_FRAGMENT_REUSE", "DETECT_FRAGMENT_TAG_USAGE", "DETECT_WRONG_NESTED_HIERARCHY", "DETECT_RETAIN_INSTANCE_USAGE", "DETECT_SET_USER_VISIBLE_HINT", "DETECT_TARGET_FRAGMENT_USAGE", "DETECT_WRONG_FRAGMENT_CONTAINER", "fragment_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
-    /* loaded from: classes2.dex */
     public enum Flag {
         PENALTY_LOG,
         PENALTY_DEATH,
@@ -43,9 +39,7 @@ public final class FragmentStrictMode {
         DETECT_WRONG_FRAGMENT_CONTAINER
     }
 
-    /* compiled from: FragmentStrictMode.kt */
     @Metadata(d1 = {"\u0000\u0016\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bæ\u0080\u0001\u0018\u00002\u00020\u0001J\u0010\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u0005H&ø\u0001\u0000\u0082\u0002\u0006\n\u0004\b!0\u0001¨\u0006\u0006À\u0006\u0001"}, d2 = {"Landroidx/fragment/app/strictmode/FragmentStrictMode$OnViolationListener;", "", "onViolation", "", "violation", "Landroidx/fragment/app/strictmode/Violation;", "fragment_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
-    /* loaded from: classes2.dex */
     public interface OnViolationListener {
         void onViolation(Violation violation);
     }
@@ -78,7 +72,6 @@ public final class FragmentStrictMode {
         return defaultPolicy;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     @JvmStatic
     public static final void onFragmentReuse(Fragment fragment, String previousFragmentId) {
         Intrinsics.checkNotNullParameter(fragment, "fragment");
@@ -92,7 +85,6 @@ public final class FragmentStrictMode {
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     @JvmStatic
     public static final void onFragmentTagUsage(Fragment fragment, ViewGroup viewGroup) {
         Intrinsics.checkNotNullParameter(fragment, "fragment");
@@ -105,7 +97,6 @@ public final class FragmentStrictMode {
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     @JvmStatic
     public static final void onWrongNestedHierarchy(Fragment fragment, Fragment expectedParentFragment, int i) {
         Intrinsics.checkNotNullParameter(fragment, "fragment");
@@ -119,7 +110,6 @@ public final class FragmentStrictMode {
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     @JvmStatic
     public static final void onSetRetainInstanceUsage(Fragment fragment) {
         Intrinsics.checkNotNullParameter(fragment, "fragment");
@@ -132,7 +122,6 @@ public final class FragmentStrictMode {
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     @JvmStatic
     public static final void onGetRetainInstanceUsage(Fragment fragment) {
         Intrinsics.checkNotNullParameter(fragment, "fragment");
@@ -145,7 +134,6 @@ public final class FragmentStrictMode {
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     @JvmStatic
     public static final void onSetUserVisibleHint(Fragment fragment, boolean z) {
         Intrinsics.checkNotNullParameter(fragment, "fragment");
@@ -158,7 +146,6 @@ public final class FragmentStrictMode {
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     @JvmStatic
     public static final void onSetTargetFragmentUsage(Fragment violatingFragment, Fragment targetFragment, int i) {
         Intrinsics.checkNotNullParameter(violatingFragment, "violatingFragment");
@@ -172,7 +159,6 @@ public final class FragmentStrictMode {
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     @JvmStatic
     public static final void onGetTargetFragmentUsage(Fragment fragment) {
         Intrinsics.checkNotNullParameter(fragment, "fragment");
@@ -185,7 +171,6 @@ public final class FragmentStrictMode {
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     @JvmStatic
     public static final void onGetTargetFragmentRequestCodeUsage(Fragment fragment) {
         Intrinsics.checkNotNullParameter(fragment, "fragment");
@@ -198,7 +183,6 @@ public final class FragmentStrictMode {
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     @JvmStatic
     public static final void onWrongFragmentContainer(Fragment fragment, ViewGroup container) {
         Intrinsics.checkNotNullParameter(fragment, "fragment");
@@ -212,7 +196,6 @@ public final class FragmentStrictMode {
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public final void onPolicyViolation(Violation violation) {
         Intrinsics.checkNotNullParameter(violation, "violation");
         logIfDebuggingEnabled(violation);
@@ -247,16 +230,16 @@ public final class FragmentStrictMode {
             Log.d(TAG, "Policy violation in " + name, violation);
         }
         if (policy.getListener$fragment_release() != null) {
-            runOnHostThread(fragment, new Runnable() { // from class: androidx.fragment.app.strictmode.FragmentStrictMode$$ExternalSyntheticLambda0
-                @Override // java.lang.Runnable
+            runOnHostThread(fragment, new Runnable() {
+                @Override
                 public final void run() {
                     FragmentStrictMode.handlePolicyViolation$lambda$0(FragmentStrictMode.Policy.this, violation);
                 }
             });
         }
         if (policy.getFlags$fragment_release().contains(Flag.PENALTY_DEATH)) {
-            runOnHostThread(fragment, new Runnable() { // from class: androidx.fragment.app.strictmode.FragmentStrictMode$$ExternalSyntheticLambda1
-                @Override // java.lang.Runnable
+            runOnHostThread(fragment, new Runnable() {
+                @Override
                 public final void run() {
                     FragmentStrictMode.handlePolicyViolation$lambda$1(name, violation);
                 }
@@ -264,15 +247,13 @@ public final class FragmentStrictMode {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void handlePolicyViolation$lambda$0(Policy policy, Violation violation) {
+    static final void handlePolicyViolation$lambda$0(Policy policy, Violation violation) {
         Intrinsics.checkNotNullParameter(policy, "$policy");
         Intrinsics.checkNotNullParameter(violation, "$violation");
         policy.getListener$fragment_release().onViolation(violation);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void handlePolicyViolation$lambda$1(String str, Violation violation) {
+    static final void handlePolicyViolation$lambda$1(String str, Violation violation) {
         Intrinsics.checkNotNullParameter(violation, "$violation");
         Log.e(TAG, "Policy violation with PENALTY_DEATH in " + str, violation);
         throw violation;
@@ -293,9 +274,7 @@ public final class FragmentStrictMode {
         runnable.run();
     }
 
-    /* compiled from: FragmentStrictMode.kt */
     @Metadata(d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\"\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010$\n\u0002\u0010\u000e\n\u0002\u0010#\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u000b\u0018\u0000 \u00162\u00020\u0001:\u0002\u0015\u0016BA\b\u0000\u0012\f\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00040\u0003\u0012\b\u0010\u0005\u001a\u0004\u0018\u00010\u0006\u0012 \u0010\u0007\u001a\u001c\u0012\u0004\u0012\u00020\t\u0012\u0012\u0012\u0010\u0012\f\u0012\n\u0012\u0006\b\u0001\u0012\u00020\f0\u000b0\n0\b¢\u0006\u0002\u0010\rR\u001a\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00040\u0003X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000fR\u0016\u0010\u0005\u001a\u0004\u0018\u00010\u0006X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u0011R.\u0010\u0012\u001a\u001c\u0012\u0004\u0012\u00020\t\u0012\u0012\u0012\u0010\u0012\f\u0012\n\u0012\u0006\b\u0001\u0012\u00020\f0\u000b0\u00030\bX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0014¨\u0006\u0017"}, d2 = {"Landroidx/fragment/app/strictmode/FragmentStrictMode$Policy;", "", "flags", "", "Landroidx/fragment/app/strictmode/FragmentStrictMode$Flag;", ServiceSpecificExtraArgs.CastExtraArgs.LISTENER, "Landroidx/fragment/app/strictmode/FragmentStrictMode$OnViolationListener;", "allowedViolations", "", "", "", "Ljava/lang/Class;", "Landroidx/fragment/app/strictmode/Violation;", "(Ljava/util/Set;Landroidx/fragment/app/strictmode/FragmentStrictMode$OnViolationListener;Ljava/util/Map;)V", "getFlags$fragment_release", "()Ljava/util/Set;", "getListener$fragment_release", "()Landroidx/fragment/app/strictmode/FragmentStrictMode$OnViolationListener;", "mAllowedViolations", "getMAllowedViolations$fragment_release", "()Ljava/util/Map;", "Builder", "Companion", "fragment_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
-    /* loaded from: classes2.dex */
     public static final class Policy {
         public static final Companion Companion = new Companion(null);
         public static final Policy LAX = new Policy(SetsKt.emptySet(), null, MapsKt.emptyMap());
@@ -303,7 +282,6 @@ public final class FragmentStrictMode {
         private final OnViolationListener listener;
         private final Map<String, Set<Class<? extends Violation>>> mAllowedViolations;
 
-        /* JADX WARN: Multi-variable type inference failed */
         public Policy(Set<? extends Flag> flags, OnViolationListener onViolationListener, Map<String, ? extends Set<Class<? extends Violation>>> allowedViolations) {
             Intrinsics.checkNotNullParameter(flags, "flags");
             Intrinsics.checkNotNullParameter(allowedViolations, "allowedViolations");
@@ -328,9 +306,7 @@ public final class FragmentStrictMode {
             return this.mAllowedViolations;
         }
 
-        /* compiled from: FragmentStrictMode.kt */
         @Metadata(d1 = {"\u0000@\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010#\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010%\n\u0002\u0010\u000e\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u000b\u0018\u00002\u00020\u0001B\u0005¢\u0006\u0002\u0010\u0002J(\u0010\r\u001a\u00020\u00002\u000e\u0010\u000e\u001a\n\u0012\u0006\b\u0001\u0012\u00020\u000f0\u000b2\u000e\u0010\u0010\u001a\n\u0012\u0006\b\u0001\u0012\u00020\f0\u000bH\u0007J \u0010\r\u001a\u00020\u00002\u0006\u0010\u000e\u001a\u00020\n2\u000e\u0010\u0010\u001a\n\u0012\u0006\b\u0001\u0012\u00020\f0\u000bH\u0007J\u0006\u0010\u0011\u001a\u00020\u0012J\b\u0010\u0013\u001a\u00020\u0000H\u0007J\b\u0010\u0014\u001a\u00020\u0000H\u0007J\b\u0010\u0015\u001a\u00020\u0000H\u0007J\b\u0010\u0016\u001a\u00020\u0000H\u0007J\b\u0010\u0017\u001a\u00020\u0000H\u0007J\b\u0010\u0018\u001a\u00020\u0000H\u0007J\b\u0010\u0019\u001a\u00020\u0000H\u0007J\b\u0010\u001a\u001a\u00020\u0000H\u0007J\u0010\u0010\u001b\u001a\u00020\u00002\u0006\u0010\u0006\u001a\u00020\u0007H\u0007J\b\u0010\u001c\u001a\u00020\u0000H\u0007R\u0014\u0010\u0003\u001a\b\u0012\u0004\u0012\u00020\u00050\u0004X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u0006\u001a\u0004\u0018\u00010\u0007X\u0082\u000e¢\u0006\u0002\n\u0000R(\u0010\b\u001a\u001c\u0012\u0004\u0012\u00020\n\u0012\u0012\u0012\u0010\u0012\f\u0012\n\u0012\u0006\b\u0001\u0012\u00020\f0\u000b0\u00040\tX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u001d"}, d2 = {"Landroidx/fragment/app/strictmode/FragmentStrictMode$Policy$Builder;", "", "()V", "flags", "", "Landroidx/fragment/app/strictmode/FragmentStrictMode$Flag;", ServiceSpecificExtraArgs.CastExtraArgs.LISTENER, "Landroidx/fragment/app/strictmode/FragmentStrictMode$OnViolationListener;", "mAllowedViolations", "", "", "Ljava/lang/Class;", "Landroidx/fragment/app/strictmode/Violation;", "allowViolation", "fragmentClass", "Landroidx/fragment/app/Fragment;", "violationClass", "build", "Landroidx/fragment/app/strictmode/FragmentStrictMode$Policy;", "detectFragmentReuse", "detectFragmentTagUsage", "detectRetainInstanceUsage", "detectSetUserVisibleHint", "detectTargetFragmentUsage", "detectWrongFragmentContainer", "detectWrongNestedHierarchy", "penaltyDeath", "penaltyListener", "penaltyLog", "fragment_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
-        /* loaded from: classes2.dex */
         public static final class Builder {
             private OnViolationListener listener;
             private final Set<Flag> flags = new LinkedHashSet();
@@ -415,11 +391,9 @@ public final class FragmentStrictMode {
             }
         }
 
-        /* compiled from: FragmentStrictMode.kt */
         @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\b\u0080\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002R\u0010\u0010\u0003\u001a\u00020\u00048\u0006X\u0087\u0004¢\u0006\u0002\n\u0000¨\u0006\u0005"}, d2 = {"Landroidx/fragment/app/strictmode/FragmentStrictMode$Policy$Companion;", "", "()V", "LAX", "Landroidx/fragment/app/strictmode/FragmentStrictMode$Policy;", "fragment_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
-        /* loaded from: classes2.dex */
         public static final class Companion {
-            public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+            public Companion(DefaultConstructorMarker defaultConstructorMarker) {
                 this();
             }
 

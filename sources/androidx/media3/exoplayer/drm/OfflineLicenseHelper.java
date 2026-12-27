@@ -20,7 +20,6 @@ import com.google.common.base.Preconditions;
 import com.google.common.util.concurrent.SettableFuture;
 import java.util.Map;
 import java.util.concurrent.ExecutionException;
-/* loaded from: classes3.dex */
 public final class OfflineLicenseHelper {
     private static final Format FORMAT_WITH_EMPTY_DRM_INIT_DATA = new Format.Builder().setDrmInitData(new DrmInitData(new DrmInitData.SchemeData[0])).build();
     private final ConditionVariable drmListenerConditionVariable;
@@ -64,23 +63,23 @@ public final class OfflineLicenseHelper {
         handlerThread.start();
         this.handler = new Handler(handlerThread.getLooper());
         this.drmListenerConditionVariable = new ConditionVariable();
-        eventDispatcher.addEventListener(new Handler(handlerThread.getLooper()), new DrmSessionEventListener() { // from class: androidx.media3.exoplayer.drm.OfflineLicenseHelper.1
-            @Override // androidx.media3.exoplayer.drm.DrmSessionEventListener
+        eventDispatcher.addEventListener(new Handler(handlerThread.getLooper()), new DrmSessionEventListener() {
+            @Override
             public void onDrmKeysLoaded(int i, MediaSource.MediaPeriodId mediaPeriodId, KeyRequestInfo keyRequestInfo) {
                 OfflineLicenseHelper.this.drmListenerConditionVariable.open();
             }
 
-            @Override // androidx.media3.exoplayer.drm.DrmSessionEventListener
+            @Override
             public void onDrmSessionManagerError(int i, MediaSource.MediaPeriodId mediaPeriodId, Exception exc) {
                 OfflineLicenseHelper.this.drmListenerConditionVariable.open();
             }
 
-            @Override // androidx.media3.exoplayer.drm.DrmSessionEventListener
+            @Override
             public void onDrmKeysRestored(int i, MediaSource.MediaPeriodId mediaPeriodId) {
                 OfflineLicenseHelper.this.drmListenerConditionVariable.open();
             }
 
-            @Override // androidx.media3.exoplayer.drm.DrmSessionEventListener
+            @Override
             public void onDrmKeysRemoved(int i, MediaSource.MediaPeriodId mediaPeriodId) {
                 OfflineLicenseHelper.this.drmListenerConditionVariable.open();
             }
@@ -108,8 +107,8 @@ public final class OfflineLicenseHelper {
         try {
             final DrmSession acquireFirstSessionOnHandlerThread = acquireFirstSessionOnHandlerThread(1, bArr, FORMAT_WITH_EMPTY_DRM_INIT_DATA);
             final SettableFuture create = SettableFuture.create();
-            this.handler.post(new Runnable() { // from class: androidx.media3.exoplayer.drm.OfflineLicenseHelper$$ExternalSyntheticLambda0
-                @Override // java.lang.Runnable
+            this.handler.post(new Runnable() {
+                @Override
                 public final void run() {
                     OfflineLicenseHelper.this.m8924xc6195285(create, acquireFirstSessionOnHandlerThread);
                 }
@@ -129,9 +128,7 @@ public final class OfflineLicenseHelper {
         return pair;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$getLicenseDurationRemainingSec$0$androidx-media3-exoplayer-drm-OfflineLicenseHelper  reason: not valid java name */
-    public /* synthetic */ void m8924xc6195285(SettableFuture settableFuture, DrmSession drmSession) {
+    void m8924xc6195285(SettableFuture settableFuture, DrmSession drmSession) {
         try {
             settableFuture.set((Pair) Preconditions.checkNotNull(WidevineUtil.getLicenseDurationRemainingSec(drmSession)));
         } finally {
@@ -148,8 +145,8 @@ public final class OfflineLicenseHelper {
     private byte[] acquireSessionAndGetOfflineLicenseKeySetIdOnHandlerThread(int i, byte[] bArr, Format format) throws DrmSession.DrmSessionException {
         final DrmSession acquireFirstSessionOnHandlerThread = acquireFirstSessionOnHandlerThread(i, bArr, format);
         final SettableFuture create = SettableFuture.create();
-        this.handler.post(new Runnable() { // from class: androidx.media3.exoplayer.drm.OfflineLicenseHelper$$ExternalSyntheticLambda4
-            @Override // java.lang.Runnable
+        this.handler.post(new Runnable() {
+            @Override
             public final void run() {
                 OfflineLicenseHelper.this.m8923x4ec00c9e(create, acquireFirstSessionOnHandlerThread);
             }
@@ -165,9 +162,7 @@ public final class OfflineLicenseHelper {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$acquireSessionAndGetOfflineLicenseKeySetIdOnHandlerThread$1$androidx-media3-exoplayer-drm-OfflineLicenseHelper  reason: not valid java name */
-    public /* synthetic */ void m8923x4ec00c9e(SettableFuture settableFuture, DrmSession drmSession) {
+    void m8923x4ec00c9e(SettableFuture settableFuture, DrmSession drmSession) {
         try {
             settableFuture.set(drmSession.getOfflineLicenseKeySetId());
         } finally {
@@ -181,8 +176,8 @@ public final class OfflineLicenseHelper {
         Preconditions.checkNotNull(format.drmInitData);
         final SettableFuture create = SettableFuture.create();
         this.drmListenerConditionVariable.close();
-        this.handler.post(new Runnable() { // from class: androidx.media3.exoplayer.drm.OfflineLicenseHelper$$ExternalSyntheticLambda1
-            @Override // java.lang.Runnable
+        this.handler.post(new Runnable() {
+            @Override
             public final void run() {
                 OfflineLicenseHelper.this.m8921xf4292904(i, bArr, create, format);
             }
@@ -191,8 +186,8 @@ public final class OfflineLicenseHelper {
             final DrmSession drmSession = (DrmSession) create.get();
             this.drmListenerConditionVariable.block();
             final SettableFuture create2 = SettableFuture.create();
-            this.handler.post(new Runnable() { // from class: androidx.media3.exoplayer.drm.OfflineLicenseHelper$$ExternalSyntheticLambda2
-                @Override // java.lang.Runnable
+            this.handler.post(new Runnable() {
+                @Override
                 public final void run() {
                     OfflineLicenseHelper.this.m8922x2201c363(drmSession, create2);
                 }
@@ -210,9 +205,7 @@ public final class OfflineLicenseHelper {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$acquireFirstSessionOnHandlerThread$2$androidx-media3-exoplayer-drm-OfflineLicenseHelper  reason: not valid java name */
-    public /* synthetic */ void m8921xf4292904(int i, byte[] bArr, SettableFuture settableFuture, Format format) {
+    void m8921xf4292904(int i, byte[] bArr, SettableFuture settableFuture, Format format) {
         try {
             this.drmSessionManager.setPlayer((Looper) Preconditions.checkNotNull(Looper.myLooper()), PlayerId.UNSET);
             this.drmSessionManager.prepare();
@@ -223,9 +216,7 @@ public final class OfflineLicenseHelper {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$acquireFirstSessionOnHandlerThread$3$androidx-media3-exoplayer-drm-OfflineLicenseHelper  reason: not valid java name */
-    public /* synthetic */ void m8922x2201c363(DrmSession drmSession, SettableFuture settableFuture) {
+    void m8922x2201c363(DrmSession drmSession, SettableFuture settableFuture) {
         try {
             DrmSession.DrmSessionException error = drmSession.getError();
             if (drmSession.getState() == 1) {
@@ -242,8 +233,8 @@ public final class OfflineLicenseHelper {
 
     private void releaseManagerOnHandlerThread() {
         final SettableFuture create = SettableFuture.create();
-        this.handler.post(new Runnable() { // from class: androidx.media3.exoplayer.drm.OfflineLicenseHelper$$ExternalSyntheticLambda3
-            @Override // java.lang.Runnable
+        this.handler.post(new Runnable() {
+            @Override
             public final void run() {
                 OfflineLicenseHelper.this.m8925xf255d686(create);
             }
@@ -255,9 +246,7 @@ public final class OfflineLicenseHelper {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$releaseManagerOnHandlerThread$4$androidx-media3-exoplayer-drm-OfflineLicenseHelper  reason: not valid java name */
-    public /* synthetic */ void m8925xf255d686(SettableFuture settableFuture) {
+    void m8925xf255d686(SettableFuture settableFuture) {
         try {
             this.drmSessionManager.release();
             settableFuture.set(null);

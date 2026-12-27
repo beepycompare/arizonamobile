@@ -3,7 +3,6 @@ package com.google.common.base;
 import com.google.common.base.CharMatcher;
 import java.util.BitSet;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 final class SmallCharMatcher extends CharMatcher.NamedFastMatcher {
     private static final int C1 = -862048943;
     private static final int C2 = 461845907;
@@ -39,8 +38,7 @@ final class SmallCharMatcher extends CharMatcher.NamedFastMatcher {
         return highestOneBit;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static CharMatcher from(BitSet chars, String description) {
+    static CharMatcher from(BitSet chars, String description) {
         int i;
         int cardinality = chars.cardinality();
         boolean z = chars.get(0);
@@ -66,7 +64,7 @@ final class SmallCharMatcher extends CharMatcher.NamedFastMatcher {
         return new SmallCharMatcher(cArr, j, z, description);
     }
 
-    @Override // com.google.common.base.CharMatcher
+    @Override
     public boolean matches(char c) {
         if (c == 0) {
             return this.containsZero;
@@ -90,7 +88,7 @@ final class SmallCharMatcher extends CharMatcher.NamedFastMatcher {
         return false;
     }
 
-    @Override // com.google.common.base.CharMatcher
+    @Override
     void setBits(BitSet table) {
         char[] cArr;
         if (this.containsZero) {

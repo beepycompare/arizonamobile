@@ -4,8 +4,6 @@ import android.database.AbstractWindowedCursor;
 import android.database.CrossProcessCursor;
 import android.database.Cursor;
 import android.database.CursorWindow;
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
 public class CursorWrapper extends android.database.CursorWrapper implements CrossProcessCursor {
     private AbstractWindowedCursor zza;
 
@@ -22,22 +20,22 @@ public class CursorWrapper extends android.database.CursorWrapper implements Cro
         this.zza = (AbstractWindowedCursor) cursor;
     }
 
-    @Override // android.database.CrossProcessCursor
+    @Override
     public void fillWindow(int i, CursorWindow cursorWindow) {
         this.zza.fillWindow(i, cursorWindow);
     }
 
-    @Override // android.database.CrossProcessCursor
+    @Override
     public CursorWindow getWindow() {
         return this.zza.getWindow();
     }
 
-    @Override // android.database.CursorWrapper
-    public final /* synthetic */ Cursor getWrappedCursor() {
+    @Override
+    public final Cursor getWrappedCursor() {
         return this.zza;
     }
 
-    @Override // android.database.CrossProcessCursor
+    @Override
     public final boolean onMove(int i, int i2) {
         return this.zza.onMove(i, i2);
     }

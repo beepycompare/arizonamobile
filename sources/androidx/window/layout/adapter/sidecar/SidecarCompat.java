@@ -33,9 +33,7 @@ import kotlin.Unit;
 import kotlin.collections.CollectionsKt;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: SidecarCompat.kt */
 @Metadata(d1 = {"\u0000X\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010%\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0010\u000b\n\u0002\b\u0005\b\u0000\u0018\u0000 '2\u00020\u0001:\u0004$%&'B\u001b\b\u0007\u0012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007B\u0011\b\u0016\u0012\u0006\u0010\b\u001a\u00020\t¢\u0006\u0004\b\u0006\u0010\nJ\u0010\u0010\u0016\u001a\u00020\u00172\u0006\u0010\u0014\u001a\u00020\u0018H\u0016J\u0010\u0010\u0019\u001a\u00020\u001a2\u0006\u0010\u001b\u001a\u00020\u0010H\u0007J\u0010\u0010\u001c\u001a\u00020\u00172\u0006\u0010\u001b\u001a\u00020\u0010H\u0016J\u0016\u0010\u001d\u001a\u00020\u00172\u0006\u0010\u001e\u001a\u00020\u000f2\u0006\u0010\u001b\u001a\u00020\u0010J\u0010\u0010\u001f\u001a\u00020\u00172\u0006\u0010\u001b\u001a\u00020\u0010H\u0002J\u0010\u0010 \u001a\u00020\u00172\u0006\u0010\u001b\u001a\u00020\u0010H\u0016J\u0010\u0010!\u001a\u00020\u00172\u0006\u0010\u001b\u001a\u00020\u0010H\u0002J\b\u0010\"\u001a\u00020#H\u0017R\u0015\u0010\u0002\u001a\u0004\u0018\u00010\u00038G¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\r\u001a\u000e\u0012\u0004\u0012\u00020\u000f\u0012\u0004\u0012\u00020\u00100\u000eX\u0082\u0004¢\u0006\u0002\n\u0000R \u0010\u0011\u001a\u0014\u0012\u0004\u0012\u00020\u0010\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00130\u00120\u000eX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u0014\u001a\u0004\u0018\u00010\u0015X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006("}, d2 = {"Landroidx/window/layout/adapter/sidecar/SidecarCompat;", "Landroidx/window/layout/adapter/sidecar/ExtensionInterfaceCompat;", "sidecar", "Landroidx/window/sidecar/SidecarInterface;", "sidecarAdapter", "Landroidx/window/layout/adapter/sidecar/SidecarAdapter;", "<init>", "(Landroidx/window/sidecar/SidecarInterface;Landroidx/window/layout/adapter/sidecar/SidecarAdapter;)V", "context", "Landroid/content/Context;", "(Landroid/content/Context;)V", "getSidecar", "()Landroidx/window/sidecar/SidecarInterface;", "windowListenerRegisteredContexts", "", "Landroid/os/IBinder;", "Landroid/app/Activity;", "componentCallbackMap", "Landroidx/core/util/Consumer;", "Landroid/content/res/Configuration;", "extensionCallback", "Landroidx/window/layout/adapter/sidecar/SidecarCompat$DistinctElementCallback;", "setExtensionCallback", "", "Landroidx/window/layout/adapter/sidecar/ExtensionInterfaceCompat$ExtensionCallbackInterface;", "getWindowLayoutInfo", "Landroidx/window/layout/WindowLayoutInfo;", "activity", "onWindowLayoutChangeListenerAdded", "register", "windowToken", "registerConfigurationChangeListener", "onWindowLayoutChangeListenerRemoved", "unregisterComponentCallback", "validateExtensionInterface", "", "FirstAttachAdapter", "TranslatingCallback", "DistinctElementCallback", "Companion", "window_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class SidecarCompat implements ExtensionInterfaceCompat {
     public static final Companion Companion = new Companion(null);
     private static final String TAG = "SidecarCompat";
@@ -57,13 +55,12 @@ public final class SidecarCompat implements ExtensionInterfaceCompat {
         return this.sidecar;
     }
 
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
     public SidecarCompat(Context context) {
         this(Companion.getSidecarCompat$window_release(context), new SidecarAdapter(null, 1, null));
         Intrinsics.checkNotNullParameter(context, "context");
     }
 
-    @Override // androidx.window.layout.adapter.sidecar.ExtensionInterfaceCompat
+    @Override
     public void setExtensionCallback(ExtensionInterfaceCompat.ExtensionCallbackInterface extensionCallback) {
         Intrinsics.checkNotNullParameter(extensionCallback, "extensionCallback");
         this.extensionCallback = new DistinctElementCallback(extensionCallback);
@@ -90,7 +87,7 @@ public final class SidecarCompat implements ExtensionInterfaceCompat {
         return sidecarAdapter.translate(windowLayoutInfo, sidecarDeviceState);
     }
 
-    @Override // androidx.window.layout.adapter.sidecar.ExtensionInterfaceCompat
+    @Override
     public void onWindowLayoutChangeListenerAdded(Activity activity) {
         Intrinsics.checkNotNullParameter(activity, "activity");
         IBinder activityWindowToken$window_release = Companion.getActivityWindowToken$window_release(activity);
@@ -122,8 +119,8 @@ public final class SidecarCompat implements ExtensionInterfaceCompat {
 
     private final void registerConfigurationChangeListener(final Activity activity) {
         if (this.componentCallbackMap.get(activity) == null && (activity instanceof OnConfigurationChangedProvider)) {
-            Consumer<Configuration> consumer = new Consumer() { // from class: androidx.window.layout.adapter.sidecar.SidecarCompat$$ExternalSyntheticLambda0
-                @Override // androidx.core.util.Consumer
+            Consumer<Configuration> consumer = new Consumer() {
+                @Override
                 public final void accept(Object obj) {
                     SidecarCompat.registerConfigurationChangeListener$lambda$0(SidecarCompat.this, activity, (Configuration) obj);
                 }
@@ -133,15 +130,14 @@ public final class SidecarCompat implements ExtensionInterfaceCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void registerConfigurationChangeListener$lambda$0(SidecarCompat sidecarCompat, Activity activity, Configuration configuration) {
+    static final void registerConfigurationChangeListener$lambda$0(SidecarCompat sidecarCompat, Activity activity, Configuration configuration) {
         DistinctElementCallback distinctElementCallback = sidecarCompat.extensionCallback;
         if (distinctElementCallback != null) {
             distinctElementCallback.onWindowLayoutChanged(activity, sidecarCompat.getWindowLayoutInfo(activity));
         }
     }
 
-    @Override // androidx.window.layout.adapter.sidecar.ExtensionInterfaceCompat
+    @Override
     public void onWindowLayoutChangeListenerRemoved(Activity activity) {
         SidecarInterface sidecarInterface;
         Intrinsics.checkNotNullParameter(activity, "activity");
@@ -177,7 +173,7 @@ public final class SidecarCompat implements ExtensionInterfaceCompat {
         this.componentCallbackMap.remove(activity);
     }
 
-    @Override // androidx.window.layout.adapter.sidecar.ExtensionInterfaceCompat
+    @Override
     public boolean validateExtensionInterface() {
         Class<?> cls;
         Class<?> cls2;
@@ -252,14 +248,12 @@ public final class SidecarCompat implements ExtensionInterfaceCompat {
         }
     }
 
-    /* compiled from: SidecarCompat.kt */
     @Metadata(d1 = {"\u0000.\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0002\u0018\u00002\u00020\u0001B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u0010\u0010\u000b\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\u000eH\u0016J\u0010\u0010\u000f\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\u000eH\u0016R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u001c\u0010\b\u001a\u0010\u0012\f\u0012\n \n*\u0004\u0018\u00010\u00050\u00050\tX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0010"}, d2 = {"Landroidx/window/layout/adapter/sidecar/SidecarCompat$FirstAttachAdapter;", "Landroid/view/View$OnAttachStateChangeListener;", "sidecarCompat", "Landroidx/window/layout/adapter/sidecar/SidecarCompat;", "activity", "Landroid/app/Activity;", "<init>", "(Landroidx/window/layout/adapter/sidecar/SidecarCompat;Landroid/app/Activity;)V", "activityWeakReference", "Ljava/lang/ref/WeakReference;", "kotlin.jvm.PlatformType", "onViewAttachedToWindow", "", "view", "Landroid/view/View;", "onViewDetachedFromWindow", "window_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     private static final class FirstAttachAdapter implements View.OnAttachStateChangeListener {
         private final WeakReference<Activity> activityWeakReference;
         private final SidecarCompat sidecarCompat;
 
-        @Override // android.view.View.OnAttachStateChangeListener
+        @Override
         public void onViewDetachedFromWindow(View view) {
             Intrinsics.checkNotNullParameter(view, "view");
         }
@@ -271,7 +265,7 @@ public final class SidecarCompat implements ExtensionInterfaceCompat {
             this.activityWeakReference = new WeakReference<>(activity);
         }
 
-        @Override // android.view.View.OnAttachStateChangeListener
+        @Override
         public void onViewAttachedToWindow(View view) {
             Intrinsics.checkNotNullParameter(view, "view");
             view.removeOnAttachStateChangeListener(this);
@@ -284,9 +278,7 @@ public final class SidecarCompat implements ExtensionInterfaceCompat {
         }
     }
 
-    /* compiled from: SidecarCompat.kt */
     @Metadata(d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0080\u0004\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0010\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u0007H\u0016J\u0018\u0010\b\u001a\u00020\u00052\u0006\u0010\t\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\fH\u0016¨\u0006\r"}, d2 = {"Landroidx/window/layout/adapter/sidecar/SidecarCompat$TranslatingCallback;", "Landroidx/window/sidecar/SidecarInterface$SidecarCallback;", "<init>", "(Landroidx/window/layout/adapter/sidecar/SidecarCompat;)V", "onDeviceStateChanged", "", "newDeviceState", "Landroidx/window/sidecar/SidecarDeviceState;", "onWindowLayoutChanged", "windowToken", "Landroid/os/IBinder;", "newLayout", "Landroidx/window/sidecar/SidecarWindowLayoutInfo;", "window_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public final class TranslatingCallback implements SidecarInterface.SidecarCallback {
         public TranslatingCallback() {
         }
@@ -331,11 +323,8 @@ public final class SidecarCompat implements ExtensionInterfaceCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: SidecarCompat.kt */
     @Metadata(d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0004\b\u0002\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0001¢\u0006\u0004\b\u0003\u0010\u0004J\u0018\u0010\u000b\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\t2\u0006\u0010\u000e\u001a\u00020\nH\u0016J\u000e\u0010\u000f\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\tR\u000e\u0010\u0002\u001a\u00020\u0001X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0006X\u0082\u0004¢\u0006\u0002\n\u0000R\u001c\u0010\u0007\u001a\u000e\u0012\u0004\u0012\u00020\t\u0012\u0004\u0012\u00020\n0\b8\u0002X\u0083\u0004¢\u0006\u0002\n\u0000¨\u0006\u0010"}, d2 = {"Landroidx/window/layout/adapter/sidecar/SidecarCompat$DistinctElementCallback;", "Landroidx/window/layout/adapter/sidecar/ExtensionInterfaceCompat$ExtensionCallbackInterface;", "callbackInterface", "<init>", "(Landroidx/window/layout/adapter/sidecar/ExtensionInterfaceCompat$ExtensionCallbackInterface;)V", "globalLock", "Ljava/util/concurrent/locks/ReentrantLock;", "activityWindowLayoutInfo", "Ljava/util/WeakHashMap;", "Landroid/app/Activity;", "Landroidx/window/layout/WindowLayoutInfo;", "onWindowLayoutChanged", "", "activity", "newLayout", "clearWindowLayoutInfo", "window_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public static final class DistinctElementCallback implements ExtensionInterfaceCompat.ExtensionCallbackInterface {
+    private static final class DistinctElementCallback implements ExtensionInterfaceCompat.ExtensionCallbackInterface {
         private final WeakHashMap<Activity, WindowLayoutInfo> activityWindowLayoutInfo;
         private final ExtensionInterfaceCompat.ExtensionCallbackInterface callbackInterface;
         private final ReentrantLock globalLock;
@@ -347,7 +336,7 @@ public final class SidecarCompat implements ExtensionInterfaceCompat {
             this.activityWindowLayoutInfo = new WeakHashMap<>();
         }
 
-        @Override // androidx.window.layout.adapter.sidecar.ExtensionInterfaceCompat.ExtensionCallbackInterface
+        @Override
         public void onWindowLayoutChanged(Activity activity, WindowLayoutInfo newLayout) {
             Intrinsics.checkNotNullParameter(activity, "activity");
             Intrinsics.checkNotNullParameter(newLayout, "newLayout");
@@ -378,11 +367,9 @@ public final class SidecarCompat implements ExtensionInterfaceCompat {
         }
     }
 
-    /* compiled from: SidecarCompat.kt */
     @Metadata(d1 = {"\u00006\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0017\u0010\n\u001a\u0004\u0018\u00010\u000b2\u0006\u0010\f\u001a\u00020\rH\u0000¢\u0006\u0002\b\u000eJ\u0019\u0010\u000f\u001a\u0004\u0018\u00010\u00102\b\u0010\u0011\u001a\u0004\u0018\u00010\u0012H\u0000¢\u0006\u0002\b\u0013R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u0013\u0010\u0006\u001a\u0004\u0018\u00010\u00078F¢\u0006\u0006\u001a\u0004\b\b\u0010\t¨\u0006\u0014"}, d2 = {"Landroidx/window/layout/adapter/sidecar/SidecarCompat$Companion;", "", "<init>", "()V", "TAG", "", "sidecarVersion", "Landroidx/window/core/Version;", "getSidecarVersion", "()Landroidx/window/core/Version;", "getSidecarCompat", "Landroidx/window/sidecar/SidecarInterface;", "context", "Landroid/content/Context;", "getSidecarCompat$window_release", "getActivityWindowToken", "Landroid/os/IBinder;", "activity", "Landroid/app/Activity;", "getActivityWindowToken$window_release", "window_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

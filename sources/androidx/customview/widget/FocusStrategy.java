@@ -4,15 +4,12 @@ import android.graphics.Rect;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
-/* loaded from: classes2.dex */
 class FocusStrategy {
 
-    /* loaded from: classes2.dex */
     public interface BoundsAdapter<T> {
         void obtainBounds(T t, Rect rect);
     }
 
-    /* loaded from: classes2.dex */
     public interface CollectionAdapter<T, V> {
         V get(T t, int i);
 
@@ -63,7 +60,6 @@ class FocusStrategy {
         return arrayList.get(size - 1);
     }
 
-    /* loaded from: classes2.dex */
     private static class SequentialComparator<T> implements Comparator<T> {
         private final BoundsAdapter<T> mAdapter;
         private final boolean mIsLayoutRtl;
@@ -75,7 +71,7 @@ class FocusStrategy {
             this.mAdapter = boundsAdapter;
         }
 
-        @Override // java.util.Comparator
+        @Override
         public int compare(T t, T t2) {
             Rect rect = this.mTemp1;
             Rect rect2 = this.mTemp2;

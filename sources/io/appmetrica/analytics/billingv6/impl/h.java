@@ -5,25 +5,21 @@ import java.util.Map;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.Lambda;
-/* loaded from: classes5.dex */
 public final class h extends Lambda implements Function0 {
+    public final Map f300a;
+    public final Map b;
+    public final i c;
 
-    /* renamed from: a  reason: collision with root package name */
-    public final /* synthetic */ Map f301a;
-    public final /* synthetic */ Map b;
-    public final /* synthetic */ i c;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public h(LinkedHashMap linkedHashMap, Map map, i iVar) {
         super(0);
-        this.f301a = linkedHashMap;
+        this.f300a = linkedHashMap;
         this.b = map;
         this.c = iVar;
     }
 
-    @Override // kotlin.jvm.functions.Function0
+    @Override
     public final Object invoke() {
-        Map map = this.f301a;
+        Map map = this.f300a;
         Map map2 = this.b;
         i iVar = this.c;
         m.a(map, map2, iVar.d, iVar.c.getBillingInfoManager());

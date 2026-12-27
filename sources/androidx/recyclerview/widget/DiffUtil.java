@@ -9,16 +9,14 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.Iterator;
 import java.util.List;
-/* loaded from: classes3.dex */
 public class DiffUtil {
-    private static final Comparator<Diagonal> DIAGONAL_COMPARATOR = new Comparator<Diagonal>() { // from class: androidx.recyclerview.widget.DiffUtil.1
-        @Override // java.util.Comparator
+    private static final Comparator<Diagonal> DIAGONAL_COMPARATOR = new Comparator<Diagonal>() {
+        @Override
         public int compare(Diagonal diagonal, Diagonal diagonal2) {
             return diagonal.x - diagonal2.x;
         }
     };
 
-    /* loaded from: classes3.dex */
     public static abstract class Callback {
         public abstract boolean areContentsTheSame(int i, int i2);
 
@@ -33,7 +31,6 @@ public class DiffUtil {
         public abstract int getOldListSize();
     }
 
-    /* loaded from: classes3.dex */
     public static abstract class ItemCallback<T> {
         public abstract boolean areContentsTheSame(T t, T t2);
 
@@ -176,9 +173,7 @@ public class DiffUtil {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes3.dex */
-    public static class Diagonal {
+    static class Diagonal {
         public final int size;
         public final int x;
         public final int y;
@@ -198,9 +193,7 @@ public class DiffUtil {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes3.dex */
-    public static class Snake {
+    static class Snake {
         public int endX;
         public int endY;
         public boolean reverse;
@@ -237,9 +230,7 @@ public class DiffUtil {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes3.dex */
-    public static class Range {
+    static class Range {
         int newListEnd;
         int newListStart;
         int oldListEnd;
@@ -264,7 +255,6 @@ public class DiffUtil {
         }
     }
 
-    /* loaded from: classes3.dex */
     public static class DiffResult {
         private static final int FLAG_CHANGED = 2;
         private static final int FLAG_MASK = 15;
@@ -475,9 +465,7 @@ public class DiffUtil {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static class PostponedUpdate {
+    private static class PostponedUpdate {
         int currentPos;
         int posInOwnerList;
         boolean removal;
@@ -489,9 +477,7 @@ public class DiffUtil {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes3.dex */
-    public static class CenteredArray {
+    static class CenteredArray {
         private final int[] mData;
         private final int mMid;
 

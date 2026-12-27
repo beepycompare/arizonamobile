@@ -10,10 +10,8 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.CountDownLatch;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 final class zac implements Runnable {
-    final /* synthetic */ ImageManager zaa;
+    final ImageManager zaa;
     private final Uri zab;
     private final Bitmap zac;
     private final CountDownLatch zad;
@@ -26,7 +24,7 @@ final class zac implements Runnable {
         this.zad = countDownLatch;
     }
 
-    @Override // java.lang.Runnable
+    @Override
     public final void run() {
         Object obj;
         HashSet hashSet;

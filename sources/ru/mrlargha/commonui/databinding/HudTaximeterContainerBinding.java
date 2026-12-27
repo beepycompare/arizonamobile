@@ -9,7 +9,6 @@ import android.widget.TextView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class HudTaximeterContainerBinding implements ViewBinding {
     public final LinearLayout btnNext;
     public final ImageView ivDopIcon;
@@ -37,7 +36,7 @@ public final class HudTaximeterContainerBinding implements ViewBinding {
         this.tvType = tvType;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

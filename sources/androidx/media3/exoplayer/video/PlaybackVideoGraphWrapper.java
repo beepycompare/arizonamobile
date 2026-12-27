@@ -40,11 +40,10 @@ import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.CopyOnWriteArraySet;
 import java.util.concurrent.Executor;
-/* loaded from: classes3.dex */
 public final class PlaybackVideoGraphWrapper implements VideoGraph.Listener {
     public static final long LATE_US_TO_DROP_INPUT_FRAME = 15000;
-    private static final Executor NO_OP_EXECUTOR = new Executor() { // from class: androidx.media3.exoplayer.video.PlaybackVideoGraphWrapper$$ExternalSyntheticLambda1
-        @Override // java.util.concurrent.Executor
+    private static final Executor NO_OP_EXECUTOR = new Executor() {
+        @Override
         public final void execute(Runnable runnable) {
             PlaybackVideoGraphWrapper.lambda$static$0(runnable);
         }
@@ -84,7 +83,6 @@ public final class PlaybackVideoGraphWrapper implements VideoGraph.Listener {
     private final VideoGraph.Factory videoGraphFactory;
     private Format videoGraphOutputFormat;
 
-    /* loaded from: classes3.dex */
     public interface Listener {
         default void onEnded(long j) {
         }
@@ -105,11 +103,9 @@ public final class PlaybackVideoGraphWrapper implements VideoGraph.Listener {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ void lambda$static$0(Runnable runnable) {
+    static void lambda$static$0(Runnable runnable) {
     }
 
-    /* loaded from: classes3.dex */
     public static final class Builder {
         private boolean built;
         private final Context context;
@@ -181,13 +177,13 @@ public final class PlaybackVideoGraphWrapper implements VideoGraph.Listener {
         VideoFrameReleaseEarlyTimeForecaster videoFrameReleaseEarlyTimeForecaster = builder.videoFrameReleaseEarlyTimeForecaster;
         this.videoFrameReleaseEarlyTimeForecaster = videoFrameReleaseEarlyTimeForecaster;
         this.defaultVideoSink = new DefaultVideoSink(builder.videoFrameReleaseControl, videoFrameReleaseEarlyTimeForecaster, clock);
-        this.videoFrameHandler = new VideoSink.VideoFrameHandler() { // from class: androidx.media3.exoplayer.video.PlaybackVideoGraphWrapper.1
-            @Override // androidx.media3.exoplayer.video.VideoSink.VideoFrameHandler
+        this.videoFrameHandler = new VideoSink.VideoFrameHandler() {
+            @Override
             public void render(long j) {
                 ((VideoGraph) Preconditions.checkNotNull(PlaybackVideoGraphWrapper.this.videoGraph)).renderOutputFrame(j);
             }
 
-            @Override // androidx.media3.exoplayer.video.VideoSink.VideoFrameHandler
+            @Override
             public void skip() {
                 ((VideoGraph) Preconditions.checkNotNull(PlaybackVideoGraphWrapper.this.videoGraph)).renderOutputFrame(-2L);
             }
@@ -290,19 +286,19 @@ public final class PlaybackVideoGraphWrapper implements VideoGraph.Listener {
         this.state = 2;
     }
 
-    @Override // androidx.media3.common.VideoGraph.Listener
+    @Override
     public void onOutputSizeChanged(int i, int i2) {
         this.videoGraphOutputFormat = this.videoGraphOutputFormat.buildUpon().setWidth(i).setHeight(i2).build();
         onOutputStreamChanged();
     }
 
-    @Override // androidx.media3.common.VideoGraph.Listener
+    @Override
     public void onOutputFrameRateChanged(float f) {
         this.videoGraphOutputFormat = this.videoGraphOutputFormat.buildUpon().setFrameRate(f).build();
         onOutputStreamChanged();
     }
 
-    @Override // androidx.media3.common.VideoGraph.Listener
+    @Override
     public void onOutputFrameAvailableForRendering(long j, boolean z) {
         if (this.pendingFlushCount > 0) {
             return;
@@ -334,7 +330,7 @@ public final class PlaybackVideoGraphWrapper implements VideoGraph.Listener {
         signalEndOfVideoGraphOutputStream();
     }
 
-    @Override // androidx.media3.common.VideoGraph.Listener
+    @Override
     public void onEnded(long j) {
         Iterator<Listener> it = this.listeners.iterator();
         while (it.hasNext()) {
@@ -342,7 +338,7 @@ public final class PlaybackVideoGraphWrapper implements VideoGraph.Listener {
         }
     }
 
-    @Override // androidx.media3.common.VideoGraph.Listener
+    @Override
     public void onError(VideoFrameProcessingException videoFrameProcessingException) {
         Iterator<Listener> it = this.listeners.iterator();
         while (it.hasNext()) {
@@ -350,7 +346,6 @@ public final class PlaybackVideoGraphWrapper implements VideoGraph.Listener {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public boolean registerInput(Format format, int i) throws VideoSink.VideoSinkException {
         PlaybackVideoGraphWrapper playbackVideoGraphWrapper;
         if (i == 0) {
@@ -432,28 +427,23 @@ public final class PlaybackVideoGraphWrapper implements VideoGraph.Listener {
         this.defaultVideoSink.clearOutputSurfaceInfo();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public boolean isReady(boolean z) {
         return this.defaultVideoSink.isReady(z && this.pendingFlushCount == 0);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void signalEndOfVideoGraphOutputStream() {
         this.defaultVideoSink.signalEndOfCurrentInputStream();
         this.hasSignaledEndOfVideoGraphOutputStream = true;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public boolean isEnded() {
         return this.pendingFlushCount == 0 && this.hasSignaledEndOfVideoGraphOutputStream && this.defaultVideoSink.isEnded();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void render(long j, long j2) throws VideoSink.VideoSinkException {
         this.defaultVideoSink.render(j, j2);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void flush(boolean z) {
         TimedValueQueue<StreamChangeInfo> timedValueQueue;
         if (isInitialized()) {
@@ -478,8 +468,8 @@ public final class PlaybackVideoGraphWrapper implements VideoGraph.Listener {
                 this.finalFramePresentationTimeUs = C.TIME_UNSET;
                 this.hasSignaledEndOfVideoGraphOutputStream = false;
             }
-            ((HandlerWrapper) Preconditions.checkNotNull(this.handler)).post(new Runnable() { // from class: androidx.media3.exoplayer.video.PlaybackVideoGraphWrapper$$ExternalSyntheticLambda0
-                @Override // java.lang.Runnable
+            ((HandlerWrapper) Preconditions.checkNotNull(this.handler)).post(new Runnable() {
+                @Override
                 public final void run() {
                     PlaybackVideoGraphWrapper.this.m8998x92e2e5d9();
                 }
@@ -487,46 +477,37 @@ public final class PlaybackVideoGraphWrapper implements VideoGraph.Listener {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$flush$1$androidx-media3-exoplayer-video-PlaybackVideoGraphWrapper  reason: not valid java name */
-    public /* synthetic */ void m8998x92e2e5d9() {
+    void m8998x92e2e5d9() {
         this.pendingFlushCount--;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void joinPlayback(boolean z) {
         this.defaultVideoSink.join(z);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void allowReleaseFirstFrameBeforeStarted() {
         this.defaultVideoSink.allowReleaseFirstFrameBeforeStarted();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setVideoFrameMetadataListener(VideoFrameMetadataListener videoFrameMetadataListener) {
         this.videoFrameMetadataListener = videoFrameMetadataListener;
         this.defaultVideoSink.setVideoFrameMetadataListener(videoFrameMetadataListener);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setPlaybackSpeed(float f) {
         this.videoFrameReleaseEarlyTimeForecaster.setPlaybackSpeed(f);
         this.defaultVideoSink.setPlaybackSpeed(f);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setChangeFrameRateStrategy(int i) {
         this.defaultVideoSink.setChangeFrameRateStrategy(i);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public boolean shouldRenderToInputVideoSink() {
         int i = this.totalVideoInputCount;
         return i != -1 && i == this.registeredVideoInputCount;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public ColorInfo getAdjustedInputColorInfo(ColorInfo colorInfo) {
         return (colorInfo == null || !colorInfo.isDataSpaceValid() || this.isInputSdrToneMapped) ? ColorInfo.SDR_BT709_LIMITED : colorInfo;
     }
@@ -535,9 +516,7 @@ public final class PlaybackVideoGraphWrapper implements VideoGraph.Listener {
         this.defaultVideoSink.onInputStreamChanged(1, this.videoGraphOutputFormat, this.outputStreamStartPositionUs, this.outputStreamFirstFrameReleaseInstruction, ImmutableList.of());
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public final class InputVideoSink implements VideoSink, Listener {
+    private final class InputVideoSink implements VideoSink, Listener {
         private static final int MAX_CONSECUTIVE_FRAMES_TO_DROP = 2;
         private int consecutiveDroppedFrames;
         private long inputBufferTimestampAdjustmentUs;
@@ -557,27 +536,27 @@ public final class PlaybackVideoGraphWrapper implements VideoGraph.Listener {
             this.videoFrameProcessorMaxPendingFrameCount = Util.getMaxPendingFramesCountForMediaCodecDecoders(context);
         }
 
-        @Override // androidx.media3.exoplayer.video.VideoSink
+        @Override
         public void startRendering() {
             if (PlaybackVideoGraphWrapper.this.enablePlaylistMode) {
                 PlaybackVideoGraphWrapper.this.startRendering();
             }
         }
 
-        @Override // androidx.media3.exoplayer.video.VideoSink
+        @Override
         public void stopRendering() {
             if (PlaybackVideoGraphWrapper.this.enablePlaylistMode) {
                 PlaybackVideoGraphWrapper.this.stopRendering();
             }
         }
 
-        @Override // androidx.media3.exoplayer.video.VideoSink
+        @Override
         public void setListener(VideoSink.Listener listener, Executor executor) {
             this.listener = listener;
             this.listenerExecutor = executor;
         }
 
-        @Override // androidx.media3.exoplayer.video.VideoSink
+        @Override
         public boolean initialize(Format format) throws VideoSink.VideoSinkException {
             Preconditions.checkState(!isInitialized());
             boolean registerInput = PlaybackVideoGraphWrapper.this.registerInput(format, this.inputIndex);
@@ -585,12 +564,12 @@ public final class PlaybackVideoGraphWrapper implements VideoGraph.Listener {
             return registerInput;
         }
 
-        @Override // androidx.media3.exoplayer.video.VideoSink
+        @Override
         public boolean isInitialized() {
             return this.isInitialized;
         }
 
-        @Override // androidx.media3.exoplayer.video.VideoSink
+        @Override
         public void redraw() {
             if (isInitialized()) {
                 boolean z = this.signaledEndOfStream;
@@ -604,7 +583,7 @@ public final class PlaybackVideoGraphWrapper implements VideoGraph.Listener {
             }
         }
 
-        @Override // androidx.media3.exoplayer.video.VideoSink
+        @Override
         public void flush(boolean z) {
             if (isInitialized()) {
                 ((VideoGraph) Preconditions.checkNotNull(PlaybackVideoGraphWrapper.this.videoGraph)).flush();
@@ -614,12 +593,12 @@ public final class PlaybackVideoGraphWrapper implements VideoGraph.Listener {
             this.signaledEndOfStream = false;
         }
 
-        @Override // androidx.media3.exoplayer.video.VideoSink
+        @Override
         public boolean isReady(boolean z) {
             return PlaybackVideoGraphWrapper.this.isReady(z && isInitialized());
         }
 
-        @Override // androidx.media3.exoplayer.video.VideoSink
+        @Override
         public void signalEndOfCurrentInputStream() {
             PlaybackVideoGraphWrapper.this.finalFramePresentationTimeUs = this.lastFramePresentationTimeUs;
             if (PlaybackVideoGraphWrapper.this.lastOutputFramePresentationTimeUs >= PlaybackVideoGraphWrapper.this.finalFramePresentationTimeUs) {
@@ -627,7 +606,7 @@ public final class PlaybackVideoGraphWrapper implements VideoGraph.Listener {
             }
         }
 
-        @Override // androidx.media3.exoplayer.video.VideoSink
+        @Override
         public void signalEndOfInput() {
             if (!this.signaledEndOfStream && isInitialized()) {
                 ((VideoGraph) Preconditions.checkNotNull(PlaybackVideoGraphWrapper.this.videoGraph)).signalEndOfInput(this.inputIndex);
@@ -635,12 +614,12 @@ public final class PlaybackVideoGraphWrapper implements VideoGraph.Listener {
             }
         }
 
-        @Override // androidx.media3.exoplayer.video.VideoSink
+        @Override
         public boolean isEnded() {
             return isInitialized() && PlaybackVideoGraphWrapper.this.isEnded();
         }
 
-        @Override // androidx.media3.exoplayer.video.VideoSink
+        @Override
         public void onInputStreamChanged(int i, Format format, long j, int i2, List<Effect> list) {
             Preconditions.checkState(isInitialized());
             this.videoEffects = ImmutableList.copyOf((Collection) list);
@@ -656,7 +635,7 @@ public final class PlaybackVideoGraphWrapper implements VideoGraph.Listener {
             }
         }
 
-        @Override // androidx.media3.exoplayer.video.VideoSink
+        @Override
         public void allowReleaseFirstFrameBeforeStarted() {
             if (PlaybackVideoGraphWrapper.this.pendingStreamChanges.size() == 0) {
                 PlaybackVideoGraphWrapper.this.allowReleaseFirstFrameBeforeStarted();
@@ -685,27 +664,27 @@ public final class PlaybackVideoGraphWrapper implements VideoGraph.Listener {
             }
         }
 
-        @Override // androidx.media3.exoplayer.video.VideoSink
+        @Override
         public Surface getInputSurface() {
             Preconditions.checkState(isInitialized());
             return ((VideoGraph) Preconditions.checkNotNull(PlaybackVideoGraphWrapper.this.videoGraph)).getInputSurface(this.inputIndex);
         }
 
-        @Override // androidx.media3.exoplayer.video.VideoSink
+        @Override
         public void setVideoFrameMetadataListener(VideoFrameMetadataListener videoFrameMetadataListener) {
             if (this.inputIndex == 0) {
                 PlaybackVideoGraphWrapper.this.setVideoFrameMetadataListener(videoFrameMetadataListener);
             }
         }
 
-        @Override // androidx.media3.exoplayer.video.VideoSink
+        @Override
         public void setPlaybackSpeed(float f) {
             if (this.inputIndex == 0) {
                 PlaybackVideoGraphWrapper.this.setPlaybackSpeed(f);
             }
         }
 
-        @Override // androidx.media3.exoplayer.video.VideoSink
+        @Override
         public void setVideoEffects(List<Effect> list) {
             if (this.videoEffects.equals(list)) {
                 return;
@@ -717,29 +696,29 @@ public final class PlaybackVideoGraphWrapper implements VideoGraph.Listener {
             }
         }
 
-        @Override // androidx.media3.exoplayer.video.VideoSink
+        @Override
         public void setBufferTimestampAdjustmentUs(long j) {
             this.inputBufferTimestampAdjustmentUs = j;
         }
 
-        @Override // androidx.media3.exoplayer.video.VideoSink
+        @Override
         public void setOutputSurfaceInfo(Surface surface, Size size) {
             PlaybackVideoGraphWrapper.this.setOutputSurfaceInfo(surface, size);
         }
 
-        @Override // androidx.media3.exoplayer.video.VideoSink
+        @Override
         public void clearOutputSurfaceInfo() {
             PlaybackVideoGraphWrapper.this.clearOutputSurfaceInfo();
         }
 
-        @Override // androidx.media3.exoplayer.video.VideoSink
+        @Override
         public void setChangeFrameRateStrategy(int i) {
             if (this.inputIndex == 0) {
                 PlaybackVideoGraphWrapper.this.setChangeFrameRateStrategy(i);
             }
         }
 
-        @Override // androidx.media3.exoplayer.video.VideoSink
+        @Override
         public boolean handleInputFrame(long j, VideoSink.VideoFrameHandler videoFrameHandler) {
             int i;
             Preconditions.checkState(isInitialized());
@@ -759,7 +738,7 @@ public final class PlaybackVideoGraphWrapper implements VideoGraph.Listener {
             return true;
         }
 
-        @Override // androidx.media3.exoplayer.video.VideoSink
+        @Override
         public boolean handleInputBitmap(Bitmap bitmap, TimestampIterator timestampIterator) {
             Preconditions.checkState(isInitialized());
             if (PlaybackVideoGraphWrapper.this.shouldRenderToInputVideoSink()) {
@@ -775,87 +754,85 @@ public final class PlaybackVideoGraphWrapper implements VideoGraph.Listener {
             return false;
         }
 
-        @Override // androidx.media3.exoplayer.video.VideoSink
+        @Override
         public void render(long j, long j2) throws VideoSink.VideoSinkException {
             PlaybackVideoGraphWrapper.this.render(j + this.inputBufferTimestampAdjustmentUs, j2);
         }
 
-        @Override // androidx.media3.exoplayer.video.VideoSink
+        @Override
         public void join(boolean z) {
             if (PlaybackVideoGraphWrapper.this.enablePlaylistMode) {
                 PlaybackVideoGraphWrapper.this.joinPlayback(z);
             }
         }
 
-        @Override // androidx.media3.exoplayer.video.VideoSink
+        @Override
         public void release() {
             PlaybackVideoGraphWrapper.this.release();
         }
 
-        @Override // androidx.media3.exoplayer.video.PlaybackVideoGraphWrapper.Listener
+        @Override
         public void onFrameAvailableForRendering() {
             final VideoSink.Listener listener = this.listener;
             Executor executor = this.listenerExecutor;
             Objects.requireNonNull(listener);
-            executor.execute(new Runnable() { // from class: androidx.media3.exoplayer.video.PlaybackVideoGraphWrapper$InputVideoSink$$ExternalSyntheticLambda4
-                @Override // java.lang.Runnable
+            executor.execute(new Runnable() {
+                @Override
                 public final void run() {
                     VideoSink.Listener.this.onFrameAvailableForRendering();
                 }
             });
         }
 
-        @Override // androidx.media3.exoplayer.video.PlaybackVideoGraphWrapper.Listener
+        @Override
         public void onFirstFrameRendered() {
             final VideoSink.Listener listener = this.listener;
             Executor executor = this.listenerExecutor;
             Objects.requireNonNull(listener);
-            executor.execute(new Runnable() { // from class: androidx.media3.exoplayer.video.PlaybackVideoGraphWrapper$InputVideoSink$$ExternalSyntheticLambda2
-                @Override // java.lang.Runnable
+            executor.execute(new Runnable() {
+                @Override
                 public final void run() {
                     VideoSink.Listener.this.onFirstFrameRendered();
                 }
             });
         }
 
-        @Override // androidx.media3.exoplayer.video.PlaybackVideoGraphWrapper.Listener
+        @Override
         public void onFrameDropped() {
             final VideoSink.Listener listener = this.listener;
             Executor executor = this.listenerExecutor;
             Objects.requireNonNull(listener);
-            executor.execute(new Runnable() { // from class: androidx.media3.exoplayer.video.PlaybackVideoGraphWrapper$InputVideoSink$$ExternalSyntheticLambda1
-                @Override // java.lang.Runnable
+            executor.execute(new Runnable() {
+                @Override
                 public final void run() {
                     VideoSink.Listener.this.onFrameDropped();
                 }
             });
         }
 
-        @Override // androidx.media3.exoplayer.video.PlaybackVideoGraphWrapper.Listener
+        @Override
         public void onVideoSizeChanged(final VideoSize videoSize) {
             final VideoSink.Listener listener = this.listener;
-            this.listenerExecutor.execute(new Runnable() { // from class: androidx.media3.exoplayer.video.PlaybackVideoGraphWrapper$InputVideoSink$$ExternalSyntheticLambda3
-                @Override // java.lang.Runnable
+            this.listenerExecutor.execute(new Runnable() {
+                @Override
                 public final void run() {
                     VideoSink.Listener.this.onVideoSizeChanged(videoSize);
                 }
             });
         }
 
-        @Override // androidx.media3.exoplayer.video.PlaybackVideoGraphWrapper.Listener
+        @Override
         public void onError(final VideoFrameProcessingException videoFrameProcessingException) {
             final VideoSink.Listener listener = this.listener;
-            this.listenerExecutor.execute(new Runnable() { // from class: androidx.media3.exoplayer.video.PlaybackVideoGraphWrapper$InputVideoSink$$ExternalSyntheticLambda0
-                @Override // java.lang.Runnable
+            this.listenerExecutor.execute(new Runnable() {
+                @Override
                 public final void run() {
                     PlaybackVideoGraphWrapper.InputVideoSink.this.m8999x167f068a(listener, videoFrameProcessingException);
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$onError$1$androidx-media3-exoplayer-video-PlaybackVideoGraphWrapper$InputVideoSink  reason: not valid java name */
-        public /* synthetic */ void m8999x167f068a(VideoSink.Listener listener, VideoFrameProcessingException videoFrameProcessingException) {
+        void m8999x167f068a(VideoSink.Listener listener, VideoFrameProcessingException videoFrameProcessingException) {
             listener.onError(new VideoSink.VideoSinkException(videoFrameProcessingException, (Format) Preconditions.checkNotNull(this.inputFormat)));
         }
 
@@ -864,13 +841,11 @@ public final class PlaybackVideoGraphWrapper implements VideoGraph.Listener {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public final class DefaultVideoSinkListener implements VideoSink.Listener {
+    private final class DefaultVideoSinkListener implements VideoSink.Listener {
         private DefaultVideoSinkListener() {
         }
 
-        @Override // androidx.media3.exoplayer.video.VideoSink.Listener
+        @Override
         public void onFirstFrameRendered() {
             Iterator it = PlaybackVideoGraphWrapper.this.listeners.iterator();
             while (it.hasNext()) {
@@ -878,7 +853,7 @@ public final class PlaybackVideoGraphWrapper implements VideoGraph.Listener {
             }
         }
 
-        @Override // androidx.media3.exoplayer.video.VideoSink.Listener
+        @Override
         public void onFrameDropped() {
             Iterator it = PlaybackVideoGraphWrapper.this.listeners.iterator();
             while (it.hasNext()) {
@@ -886,7 +861,7 @@ public final class PlaybackVideoGraphWrapper implements VideoGraph.Listener {
             }
         }
 
-        @Override // androidx.media3.exoplayer.video.VideoSink.Listener
+        @Override
         public void onVideoSizeChanged(VideoSize videoSize) {
             Iterator it = PlaybackVideoGraphWrapper.this.listeners.iterator();
             while (it.hasNext()) {
@@ -894,7 +869,7 @@ public final class PlaybackVideoGraphWrapper implements VideoGraph.Listener {
             }
         }
 
-        @Override // androidx.media3.exoplayer.video.VideoSink.Listener
+        @Override
         public void onError(VideoSink.VideoSinkException videoSinkException) {
             Iterator it = PlaybackVideoGraphWrapper.this.listeners.iterator();
             while (it.hasNext()) {
@@ -903,9 +878,7 @@ public final class PlaybackVideoGraphWrapper implements VideoGraph.Listener {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class StreamChangeInfo {
+    private static final class StreamChangeInfo {
         public final int firstFrameReleaseInstruction;
         public final long fromTimestampUs;
         public final long startPositionUs;
@@ -917,7 +890,6 @@ public final class PlaybackVideoGraphWrapper implements VideoGraph.Listener {
         }
     }
 
-    /* loaded from: classes3.dex */
     private static final class ShiftingTimestampIterator implements TimestampIterator {
         private final long shift;
         private final TimestampIterator timestampIterator;
@@ -927,34 +899,32 @@ public final class PlaybackVideoGraphWrapper implements VideoGraph.Listener {
             this.shift = j;
         }
 
-        @Override // androidx.media3.common.util.TimestampIterator
+        @Override
         public boolean hasNext() {
             return this.timestampIterator.hasNext();
         }
 
-        @Override // androidx.media3.common.util.TimestampIterator
+        @Override
         public long next() {
             return this.timestampIterator.next() + this.shift;
         }
 
-        @Override // androidx.media3.common.util.TimestampIterator
+        @Override
         public TimestampIterator copyOf() {
             return new ShiftingTimestampIterator(this.timestampIterator.copyOf(), this.shift);
         }
 
-        @Override // androidx.media3.common.util.TimestampIterator
+        @Override
         public long getLastTimestampUs() {
             long lastTimestampUs = this.timestampIterator.getLastTimestampUs();
             return lastTimestampUs == C.TIME_UNSET ? C.TIME_UNSET : lastTimestampUs + this.shift;
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class ReflectiveSingleInputVideoGraphFactory implements VideoGraph.Factory {
+    private static final class ReflectiveSingleInputVideoGraphFactory implements VideoGraph.Factory {
         private final VideoFrameProcessor.Factory videoFrameProcessorFactory;
 
-        @Override // androidx.media3.common.VideoGraph.Factory
+        @Override
         public boolean supportsMultipleInputs() {
             return false;
         }
@@ -963,7 +933,7 @@ public final class PlaybackVideoGraphWrapper implements VideoGraph.Listener {
             this.videoFrameProcessorFactory = new ReflectiveDefaultVideoFrameProcessorFactory(z);
         }
 
-        @Override // androidx.media3.common.VideoGraph.Factory
+        @Override
         public VideoGraph create(Context context, ColorInfo colorInfo, DebugViewProvider debugViewProvider, VideoGraph.Listener listener, Executor executor, long j, boolean z) {
             try {
                 return ((VideoGraph.Factory) Class.forName("androidx.media3.effect.SingleInputVideoGraph$Factory").getConstructor(VideoFrameProcessor.Factory.class).newInstance(this.videoFrameProcessorFactory)).create(context, colorInfo, debugViewProvider, listener, executor, j, z);
@@ -973,18 +943,16 @@ public final class PlaybackVideoGraphWrapper implements VideoGraph.Listener {
         }
     }
 
-    /* loaded from: classes3.dex */
     private static final class ReflectiveDefaultVideoFrameProcessorFactory implements VideoFrameProcessor.Factory {
-        private static final Supplier<Class<?>> DEFAULT_VIDEO_FRAME_PROCESSOR_FACTORY_BUILDER_CLASS = Suppliers.memoize(new Supplier() { // from class: androidx.media3.exoplayer.video.PlaybackVideoGraphWrapper$ReflectiveDefaultVideoFrameProcessorFactory$$ExternalSyntheticLambda0
-            @Override // com.google.common.base.Supplier
+        private static final Supplier<Class<?>> DEFAULT_VIDEO_FRAME_PROCESSOR_FACTORY_BUILDER_CLASS = Suppliers.memoize(new Supplier() {
+            @Override
             public final Object get() {
                 return PlaybackVideoGraphWrapper.ReflectiveDefaultVideoFrameProcessorFactory.lambda$static$0();
             }
         });
         private final boolean enableReplayableCache;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static /* synthetic */ Class lambda$static$0() {
+        static Class lambda$static$0() {
             try {
                 return Class.forName("androidx.media3.effect.DefaultVideoFrameProcessor$Factory$Builder");
             } catch (Exception e) {
@@ -996,7 +964,7 @@ public final class PlaybackVideoGraphWrapper implements VideoGraph.Listener {
             this.enableReplayableCache = z;
         }
 
-        @Override // androidx.media3.common.VideoFrameProcessor.Factory
+        @Override
         public VideoFrameProcessor create(Context context, DebugViewProvider debugViewProvider, ColorInfo colorInfo, boolean z, Executor executor, VideoFrameProcessor.Listener listener) throws VideoFrameProcessingException {
             try {
                 Class<?> cls = DEFAULT_VIDEO_FRAME_PROCESSOR_FACTORY_BUILDER_CLASS.get();

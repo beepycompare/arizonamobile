@@ -7,81 +7,79 @@ import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import androidx.appcompat.view.menu.MenuItemImpl;
 import com.google.android.material.R;
-/* loaded from: classes4.dex */
 public class NavigationBarDividerView extends FrameLayout implements NavigationBarMenuItemView {
     private boolean dividersEnabled;
     private boolean expanded;
     boolean onlyShowWhenExpanded;
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
+    @Override
     public MenuItemImpl getItemData() {
         return null;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
+    @Override
     public boolean prefersCondensedTitle() {
         return false;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
+    @Override
     public void setCheckable(boolean z) {
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
+    @Override
     public void setChecked(boolean z) {
     }
 
-    @Override // android.view.View, androidx.appcompat.view.menu.MenuView.ItemView
+    @Override
     public void setEnabled(boolean z) {
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
+    @Override
     public void setIcon(Drawable drawable) {
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
+    @Override
     public void setShortcut(boolean z, char c) {
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
+    @Override
     public void setTitle(CharSequence charSequence) {
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
+    @Override
     public boolean showsIcon() {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public NavigationBarDividerView(Context context) {
+    NavigationBarDividerView(Context context) {
         super(context);
         LayoutInflater.from(context).inflate(R.layout.m3_navigation_menu_divider, (ViewGroup) this, true);
         updateVisibility();
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
+    @Override
     public void initialize(MenuItemImpl menuItemImpl, int i) {
         updateVisibility();
     }
 
-    @Override // com.google.android.material.navigation.NavigationBarMenuItemView
+    @Override
     public void setExpanded(boolean z) {
         this.expanded = z;
         updateVisibility();
     }
 
-    @Override // com.google.android.material.navigation.NavigationBarMenuItemView
+    @Override
     public boolean isExpanded() {
         return this.expanded;
     }
 
-    @Override // com.google.android.material.navigation.NavigationBarMenuItemView
+    @Override
     public void setOnlyShowWhenExpanded(boolean z) {
         this.onlyShowWhenExpanded = z;
         updateVisibility();
     }
 
-    @Override // com.google.android.material.navigation.NavigationBarMenuItemView
+    @Override
     public boolean isOnlyVisibleWhenExpanded() {
         return this.onlyShowWhenExpanded;
     }
@@ -95,12 +93,12 @@ public class NavigationBarDividerView extends FrameLayout implements NavigationB
         updateVisibility();
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    @Override
     protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
         super.onLayout(z, i, i2, i3, i4);
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
+    @Override
     protected void onMeasure(int i, int i2) {
         super.onMeasure(i, i2);
     }

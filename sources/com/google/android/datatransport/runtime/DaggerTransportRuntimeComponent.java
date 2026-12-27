@@ -30,9 +30,7 @@ import com.google.android.datatransport.runtime.time.TimeModule_EventClockFactor
 import com.google.android.datatransport.runtime.time.TimeModule_UptimeClockFactory;
 import java.util.concurrent.Executor;
 import javax.inject.Provider;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public final class DaggerTransportRuntimeComponent {
+final class DaggerTransportRuntimeComponent {
     private DaggerTransportRuntimeComponent() {
     }
 
@@ -40,28 +38,25 @@ public final class DaggerTransportRuntimeComponent {
         return new Builder();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class Builder implements TransportRuntimeComponent.Builder {
+    private static final class Builder implements TransportRuntimeComponent.Builder {
         private Context setApplicationContext;
 
         private Builder() {
         }
 
-        @Override // com.google.android.datatransport.runtime.TransportRuntimeComponent.Builder
+        @Override
         public Builder setApplicationContext(Context context) {
             this.setApplicationContext = (Context) Preconditions.checkNotNull(context);
             return this;
         }
 
-        @Override // com.google.android.datatransport.runtime.TransportRuntimeComponent.Builder
+        @Override
         public TransportRuntimeComponent build() {
             Preconditions.checkBuilderRequirement(this.setApplicationContext, Context.class);
             return new TransportRuntimeComponentImpl(this.setApplicationContext);
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class TransportRuntimeComponentImpl extends TransportRuntimeComponent {
         private Provider<SchedulerConfig> configProvider;
         private Provider creationContextFactoryProvider;
@@ -111,12 +106,12 @@ public final class DaggerTransportRuntimeComponent {
             this.transportRuntimeProvider = DoubleCheck.provider(TransportRuntime_Factory.create(TimeModule_EventClockFactory.create(), TimeModule_UptimeClockFactory.create(), this.defaultSchedulerProvider, this.uploaderProvider, this.workInitializerProvider));
         }
 
-        @Override // com.google.android.datatransport.runtime.TransportRuntimeComponent
+        @Override
         TransportRuntime getTransportRuntime() {
             return this.transportRuntimeProvider.get();
         }
 
-        @Override // com.google.android.datatransport.runtime.TransportRuntimeComponent
+        @Override
         EventStore getEventStore() {
             return this.sQLiteEventStoreProvider.get();
         }

@@ -17,11 +17,9 @@ import kotlin.coroutines.jvm.internal.RestrictedSuspendLambda;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
-/* compiled from: PointerInteropFilter.android.kt */
 @Metadata(d1 = {"\u00002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0000\u001a*\u0010\u0000\u001a\u00020\u0001*\u00020\u00012\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u00032\u0012\u0010\u0004\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u00070\u0005\u001a\u0014\u0010\u0000\u001a\u00020\u0001*\u00020\u00012\u0006\u0010\b\u001a\u00020\tH\u0000\u001a-\u0010\n\u001a\u00020\u0001*\u00020\u00012!\u0010\u000b\u001a\u001d\u0012\u0013\u0012\u00110\u0006¢\u0006\f\b\f\u0012\b\b\r\u0012\u0004\b\b(\u000e\u0012\u0004\u0012\u00020\u000f0\u0005¨\u0006\u0010"}, d2 = {"pointerInteropFilter", "Landroidx/compose/ui/Modifier;", "requestDisallowInterceptTouchEvent", "Landroidx/compose/ui/input/pointer/RequestDisallowInterceptTouchEvent;", "onTouchEvent", "Lkotlin/Function1;", "Landroid/view/MotionEvent;", "", "view", "Landroidx/compose/ui/viewinterop/AndroidViewHolder;", "motionEventSpy", "watcher", "Lkotlin/ParameterName;", "name", "motionEvent", "", "ui"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class PointerInteropFilter_androidKt {
-    public static /* synthetic */ Modifier pointerInteropFilter$default(Modifier modifier, RequestDisallowInterceptTouchEvent requestDisallowInterceptTouchEvent, Function1 function1, int i, Object obj) {
+    public static Modifier pointerInteropFilter$default(Modifier modifier, RequestDisallowInterceptTouchEvent requestDisallowInterceptTouchEvent, Function1 function1, int i, Object obj) {
         if ((i & 1) != 0) {
             requestDisallowInterceptTouchEvent = null;
         }
@@ -30,13 +28,12 @@ public final class PointerInteropFilter_androidKt {
 
     public static final Modifier pointerInteropFilter(Modifier modifier, final AndroidViewHolder androidViewHolder) {
         PointerInteropFilter pointerInteropFilter = new PointerInteropFilter();
-        pointerInteropFilter.setOnTouchEvent(new Function1<MotionEvent, Boolean>() { // from class: androidx.compose.ui.input.pointer.PointerInteropFilter_androidKt$pointerInteropFilter$3
-            /* JADX INFO: Access modifiers changed from: package-private */
+        pointerInteropFilter.setOnTouchEvent(new Function1<MotionEvent, Boolean>() {
             {
                 super(1);
             }
 
-            @Override // kotlin.jvm.functions.Function1
+            @Override
             public final Boolean invoke(MotionEvent motionEvent) {
                 boolean dispatchTouchEvent;
                 int actionMasked = motionEvent.getActionMasked();
@@ -65,49 +62,36 @@ public final class PointerInteropFilter_androidKt {
     }
 
     public static final Modifier motionEventSpy(Modifier modifier, final Function1<? super MotionEvent, Unit> function1) {
-        return SuspendingPointerInputFilterKt.pointerInput(modifier, function1, new PointerInputEventHandler() { // from class: androidx.compose.ui.input.pointer.PointerInteropFilter_androidKt$motionEventSpy$1
+        return SuspendingPointerInputFilterKt.pointerInput(modifier, function1, new PointerInputEventHandler() {
 
-            /* compiled from: PointerInteropFilter.android.kt */
             @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Landroidx/compose/ui/input/pointer/AwaitPointerEventScope;"}, k = 3, mv = {2, 1, 0}, xi = 48)
             @DebugMetadata(c = "androidx.compose.ui.input.pointer.PointerInteropFilter_androidKt$motionEventSpy$1$1", f = "PointerInteropFilter.android.kt", i = {0}, l = {389}, m = "invokeSuspend", n = {"$this$awaitPointerEventScope"}, s = {"L$0"}, v = 1)
-            /* renamed from: androidx.compose.ui.input.pointer.PointerInteropFilter_androidKt$motionEventSpy$1$1  reason: invalid class name */
-            /* loaded from: classes2.dex */
             static final class AnonymousClass1 extends RestrictedSuspendLambda implements Function2<AwaitPointerEventScope, Continuation<? super Unit>, Object> {
-                final /* synthetic */ Function1<MotionEvent, Unit> $watcher;
-                private /* synthetic */ Object L$0;
+                final Function1<MotionEvent, Unit> $watcher;
+                private Object L$0;
                 int label;
 
-                /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-                /* JADX WARN: Multi-variable type inference failed */
                 AnonymousClass1(Function1<? super MotionEvent, Unit> function1, Continuation<? super AnonymousClass1> continuation) {
                     super(2, continuation);
                     this.$watcher = function1;
                 }
 
-                @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+                @Override
                 public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
                     AnonymousClass1 anonymousClass1 = new AnonymousClass1(this.$watcher, continuation);
                     anonymousClass1.L$0 = obj;
                     return anonymousClass1;
                 }
 
-                @Override // kotlin.jvm.functions.Function2
+                @Override
                 public final Object invoke(AwaitPointerEventScope awaitPointerEventScope, Continuation<? super Unit> continuation) {
                     return ((AnonymousClass1) create(awaitPointerEventScope, continuation)).invokeSuspend(Unit.INSTANCE);
                 }
 
-                /*  JADX ERROR: JadxOverflowException in pass: RegionMakerVisitor
-                    jadx.core.utils.exceptions.JadxOverflowException: Regions count limit reached
-                    	at jadx.core.utils.ErrorsCounter.addError(ErrorsCounter.java:56)
-                    	at jadx.core.utils.ErrorsCounter.error(ErrorsCounter.java:30)
-                    	at jadx.core.dex.attributes.nodes.NotificationAttrNode.addError(NotificationAttrNode.java:18)
-                    */
-                /* JADX WARN: Removed duplicated region for block: B:11:0x0032 A[RETURN] */
-                /* JADX WARN: Removed duplicated region for block: B:14:0x003b  */
-                /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:10:0x0030 -> B:12:0x0033). Please submit an issue!!! */
-                @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+                @Override
                 /*
                     Code decompiled incorrectly, please refer to instructions dump.
+                    To view partially-correct add '--show-bad-code' argument
                 */
                 public final java.lang.Object invokeSuspend(java.lang.Object r5) {
                     /*
@@ -152,7 +136,7 @@ public final class PointerInteropFilter_androidKt {
                 }
             }
 
-            @Override // androidx.compose.ui.input.pointer.PointerInputEventHandler
+            @Override
             public final Object invoke(PointerInputScope pointerInputScope, Continuation<? super Unit> continuation) {
                 pointerInputScope.setInterceptOutOfBoundsChildEvents(true);
                 Object awaitPointerEventScope = pointerInputScope.awaitPointerEventScope(new AnonymousClass1(function1, null), continuation);
@@ -162,34 +146,29 @@ public final class PointerInteropFilter_androidKt {
     }
 
     public static final Modifier pointerInteropFilter(Modifier modifier, final RequestDisallowInterceptTouchEvent requestDisallowInterceptTouchEvent, final Function1<? super MotionEvent, Boolean> function1) {
-        return ComposedModifierKt.composed(modifier, InspectableValueKt.isDebugInspectorInfoEnabled() ? new Function1<InspectorInfo, Unit>() { // from class: androidx.compose.ui.input.pointer.PointerInteropFilter_androidKt$pointerInteropFilter$$inlined$debugInspectorInfo$1
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        return ComposedModifierKt.composed(modifier, InspectableValueKt.isDebugInspectorInfoEnabled() ? new Function1<InspectorInfo, Unit>() {
             {
                 super(1);
             }
 
-            @Override // kotlin.jvm.functions.Function1
-            public /* bridge */ /* synthetic */ Unit invoke(InspectorInfo inspectorInfo) {
+            @Override
+            public Unit invoke(InspectorInfo inspectorInfo) {
                 invoke2(inspectorInfo);
                 return Unit.INSTANCE;
             }
 
-            /* renamed from: invoke  reason: avoid collision after fix types in other method */
             public final void invoke2(InspectorInfo inspectorInfo) {
                 inspectorInfo.setName("pointerInteropFilter");
                 inspectorInfo.getProperties().set("requestDisallowInterceptTouchEvent", RequestDisallowInterceptTouchEvent.this);
                 inspectorInfo.getProperties().set("onTouchEvent", function1);
             }
-        } : InspectableValueKt.getNoInspectorInfo(), new Function3<Modifier, Composer, Integer, Modifier>() { // from class: androidx.compose.ui.input.pointer.PointerInteropFilter_androidKt$pointerInteropFilter$2
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-            /* JADX WARN: Multi-variable type inference failed */
+        } : InspectableValueKt.getNoInspectorInfo(), new Function3<Modifier, Composer, Integer, Modifier>() {
             {
                 super(3);
             }
 
-            @Override // kotlin.jvm.functions.Function3
-            public /* bridge */ /* synthetic */ Modifier invoke(Modifier modifier2, Composer composer, Integer num) {
+            @Override
+            public Modifier invoke(Modifier modifier2, Composer composer, Integer num) {
                 return invoke(modifier2, composer, num.intValue());
             }
 

@@ -2,7 +2,6 @@ package com.androidplot.util;
 
 import java.util.HashMap;
 import java.util.List;
-/* loaded from: classes3.dex */
 public class LayerHash<KeyType, ValueType> implements Layerable<KeyType> {
     private HashMap<KeyType, ValueType> hash = new HashMap<>();
     private LinkedLayerList<KeyType> zlist = new LinkedLayerList<>();
@@ -41,7 +40,7 @@ public class LayerHash<KeyType, ValueType> implements Layerable<KeyType> {
         }
     }
 
-    @Override // com.androidplot.util.Layerable
+    @Override
     public synchronized boolean moveToTop(KeyType keytype) {
         if (this.hash.containsKey(keytype)) {
             return this.zlist.moveToTop(keytype);
@@ -49,7 +48,7 @@ public class LayerHash<KeyType, ValueType> implements Layerable<KeyType> {
         return false;
     }
 
-    @Override // com.androidplot.util.Layerable
+    @Override
     public synchronized boolean moveAbove(KeyType keytype, KeyType keytype2) {
         if (keytype == keytype2) {
             throw new IllegalArgumentException("Illegal argument to moveAbove(A, B); A cannot be equal to B.");
@@ -60,7 +59,7 @@ public class LayerHash<KeyType, ValueType> implements Layerable<KeyType> {
         return false;
     }
 
-    @Override // com.androidplot.util.Layerable
+    @Override
     public synchronized boolean moveBeneath(KeyType keytype, KeyType keytype2) {
         if (keytype == keytype2) {
             throw new IllegalArgumentException("Illegal argument to moveBeaneath(A, B); A cannot be equal to B.");
@@ -71,7 +70,7 @@ public class LayerHash<KeyType, ValueType> implements Layerable<KeyType> {
         return false;
     }
 
-    @Override // com.androidplot.util.Layerable
+    @Override
     public synchronized boolean moveToBottom(KeyType keytype) {
         if (this.hash.containsKey(keytype)) {
             return this.zlist.moveToBottom(keytype);
@@ -79,7 +78,7 @@ public class LayerHash<KeyType, ValueType> implements Layerable<KeyType> {
         return false;
     }
 
-    @Override // com.androidplot.util.Layerable
+    @Override
     public synchronized boolean moveUp(KeyType keytype) {
         if (this.hash.containsKey(keytype)) {
             return this.zlist.moveUp(keytype);
@@ -87,7 +86,7 @@ public class LayerHash<KeyType, ValueType> implements Layerable<KeyType> {
         return false;
     }
 
-    @Override // com.androidplot.util.Layerable
+    @Override
     public synchronized boolean moveDown(KeyType keytype) {
         if (this.hash.containsKey(keytype)) {
             return this.zlist.moveDown(keytype);
@@ -95,7 +94,7 @@ public class LayerHash<KeyType, ValueType> implements Layerable<KeyType> {
         return false;
     }
 
-    @Override // com.androidplot.util.Layerable
+    @Override
     public List<KeyType> elements() {
         return this.zlist;
     }

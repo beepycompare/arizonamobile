@@ -9,7 +9,6 @@ import io.reactivex.exceptions.Exceptions;
 import io.reactivex.internal.disposables.EmptyDisposable;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.atomic.AtomicBoolean;
-/* loaded from: classes5.dex */
 public final class MaybeAmb<T> extends Maybe<T> {
     private final MaybeSource<? extends T>[] sources;
     private final Iterable<? extends MaybeSource<? extends T>> sourcesIterable;
@@ -19,7 +18,7 @@ public final class MaybeAmb<T> extends Maybe<T> {
         this.sourcesIterable = iterable;
     }
 
-    @Override // io.reactivex.Maybe
+    @Override
     protected void subscribeActual(MaybeObserver<? super T> maybeObserver) {
         int length;
         MaybeSource<? extends T>[] maybeSourceArr = this.sources;
@@ -75,7 +74,6 @@ public final class MaybeAmb<T> extends Maybe<T> {
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class AmbMaybeObserver<T> implements MaybeObserver<T> {
         final MaybeObserver<? super T> downstream;
         final CompositeDisposable set;
@@ -88,13 +86,13 @@ public final class MaybeAmb<T> extends Maybe<T> {
             this.winner = atomicBoolean;
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onSubscribe(Disposable disposable) {
             this.upstream = disposable;
             this.set.add(disposable);
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onSuccess(T t) {
             if (this.winner.compareAndSet(false, true)) {
                 this.set.delete(this.upstream);
@@ -103,7 +101,7 @@ public final class MaybeAmb<T> extends Maybe<T> {
             }
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onError(Throwable th) {
             if (this.winner.compareAndSet(false, true)) {
                 this.set.delete(this.upstream);
@@ -114,7 +112,7 @@ public final class MaybeAmb<T> extends Maybe<T> {
             RxJavaPlugins.onError(th);
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onComplete() {
             if (this.winner.compareAndSet(false, true)) {
                 this.set.delete(this.upstream);

@@ -4,17 +4,15 @@ import kotlin.Deprecated;
 import kotlin.DeprecationLevel;
 import kotlin.Metadata;
 @Metadata(d1 = {"kotlinx/datetime/DayOfWeekKt__DayOfWeekJvmKt", "kotlinx/datetime/DayOfWeekKt__DayOfWeekKt"}, k = 4, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class DayOfWeekKt {
     @Deprecated(level = DeprecationLevel.HIDDEN, message = "This overload is only kept for binary compatibility")
-    public static final /* synthetic */ java.time.DayOfWeek DayOfWeek(int i) {
+    public static final java.time.DayOfWeek DayOfWeek(int i) {
         java.time.DayOfWeek javaDayOfWeek;
-        javaDayOfWeek = ConvertersKt.toJavaDayOfWeek(m11591DayOfWeek(i));
+        javaDayOfWeek = ConvertersKt.toJavaDayOfWeek(m11592DayOfWeek(i));
         return javaDayOfWeek;
     }
 
-    /* renamed from: DayOfWeek  reason: collision with other method in class */
-    public static final DayOfWeek m11591DayOfWeek(int i) {
+    public static final DayOfWeek m11592DayOfWeek(int i) {
         return DayOfWeekKt__DayOfWeekKt.DayOfWeek(i);
     }
 

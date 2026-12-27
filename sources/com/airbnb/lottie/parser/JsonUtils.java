@@ -6,15 +6,13 @@ import com.airbnb.lottie.parser.moshi.JsonReader;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-/* loaded from: classes3.dex */
 class JsonUtils {
     private static final JsonReader.Options POINT_NAMES = JsonReader.Options.of("x", "y");
 
     private JsonUtils() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int jsonToColor(JsonReader jsonReader) throws IOException {
+    static int jsonToColor(JsonReader jsonReader) throws IOException {
         jsonReader.beginArray();
         int nextDouble = (int) (jsonReader.nextDouble() * 255.0d);
         int nextDouble2 = (int) (jsonReader.nextDouble() * 255.0d);
@@ -26,8 +24,7 @@ class JsonUtils {
         return Color.argb(255, nextDouble, nextDouble2, nextDouble3);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static List<PointF> jsonToPoints(JsonReader jsonReader, float f) throws IOException {
+    static List<PointF> jsonToPoints(JsonReader jsonReader, float f) throws IOException {
         ArrayList arrayList = new ArrayList();
         jsonReader.beginArray();
         while (jsonReader.peek() == JsonReader.Token.BEGIN_ARRAY) {
@@ -39,11 +36,8 @@ class JsonUtils {
         return arrayList;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: com.airbnb.lottie.parser.JsonUtils$1  reason: invalid class name */
-    /* loaded from: classes3.dex */
-    public static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$airbnb$lottie$parser$moshi$JsonReader$Token;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$airbnb$lottie$parser$moshi$JsonReader$Token;
 
         static {
             int[] iArr = new int[JsonReader.Token.values().length];
@@ -63,8 +57,7 @@ class JsonUtils {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static PointF jsonToPoint(JsonReader jsonReader, float f) throws IOException {
+    static PointF jsonToPoint(JsonReader jsonReader, float f) throws IOException {
         int i = AnonymousClass1.$SwitchMap$com$airbnb$lottie$parser$moshi$JsonReader$Token[jsonReader.peek().ordinal()];
         if (i != 1) {
             if (i != 2) {
@@ -117,8 +110,7 @@ class JsonUtils {
         return new PointF(f2 * f, f3 * f);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static float valueFromObject(JsonReader jsonReader) throws IOException {
+    static float valueFromObject(JsonReader jsonReader) throws IOException {
         JsonReader.Token peek = jsonReader.peek();
         int i = AnonymousClass1.$SwitchMap$com$airbnb$lottie$parser$moshi$JsonReader$Token[peek.ordinal()];
         if (i != 1) {

@@ -10,7 +10,6 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.arizonaui.R;
-/* loaded from: classes6.dex */
 public final class Ap2022ClaimAwardScreenBinding implements ViewBinding {
     public final TextView awardTitle;
     public final Button claimAwardToInventoryButton;
@@ -30,7 +29,7 @@ public final class Ap2022ClaimAwardScreenBinding implements ViewBinding {
         this.textView14 = textView2;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

@@ -3,7 +3,6 @@ package com.squareup.picasso;
 import java.io.BufferedInputStream;
 import java.io.IOException;
 import java.io.InputStream;
-/* loaded from: classes5.dex */
 final class MarkableInputStream extends InputStream {
     private static final int DEFAULT_BUFFER_SIZE = 4096;
     private static final int DEFAULT_LIMIT_INCREMENT = 1024;
@@ -15,8 +14,7 @@ final class MarkableInputStream extends InputStream {
     private long offset;
     private long reset;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public MarkableInputStream(InputStream inputStream) {
+    MarkableInputStream(InputStream inputStream) {
         this(inputStream, 4096);
     }
 
@@ -32,7 +30,7 @@ final class MarkableInputStream extends InputStream {
         this.limitIncrement = i2;
     }
 
-    @Override // java.io.InputStream
+    @Override
     public void mark(int i) {
         this.defaultMark = savePosition(i);
     }
@@ -67,7 +65,7 @@ final class MarkableInputStream extends InputStream {
         }
     }
 
-    @Override // java.io.InputStream
+    @Override
     public void reset() throws IOException {
         reset(this.defaultMark);
     }
@@ -94,7 +92,7 @@ final class MarkableInputStream extends InputStream {
         }
     }
 
-    @Override // java.io.InputStream
+    @Override
     public int read() throws IOException {
         if (!this.allowExpire) {
             long j = this.limit;
@@ -109,7 +107,7 @@ final class MarkableInputStream extends InputStream {
         return read;
     }
 
-    @Override // java.io.InputStream
+    @Override
     public int read(byte[] bArr) throws IOException {
         if (!this.allowExpire) {
             long j = this.offset;
@@ -124,7 +122,7 @@ final class MarkableInputStream extends InputStream {
         return read;
     }
 
-    @Override // java.io.InputStream
+    @Override
     public int read(byte[] bArr, int i, int i2) throws IOException {
         if (!this.allowExpire) {
             long j = this.offset;
@@ -140,7 +138,7 @@ final class MarkableInputStream extends InputStream {
         return read;
     }
 
-    @Override // java.io.InputStream
+    @Override
     public long skip(long j) throws IOException {
         if (!this.allowExpire) {
             long j2 = this.offset;
@@ -153,17 +151,17 @@ final class MarkableInputStream extends InputStream {
         return skip;
     }
 
-    @Override // java.io.InputStream
+    @Override
     public int available() throws IOException {
         return this.in.available();
     }
 
-    @Override // java.io.InputStream, java.io.Closeable, java.lang.AutoCloseable
+    @Override
     public void close() throws IOException {
         this.in.close();
     }
 
-    @Override // java.io.InputStream
+    @Override
     public boolean markSupported() {
         return this.in.markSupported();
     }

@@ -32,7 +32,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Queue;
 import java.util.Set;
-/* loaded from: classes4.dex */
 public final class Downsampler {
     static final String TAG = "Downsampler";
     private final BitmapPool bitmapPool;
@@ -49,19 +48,18 @@ public final class Downsampler {
     private static final String WBMP_MIME_TYPE = "image/vnd.wap.wbmp";
     private static final String ICO_MIME_TYPE = "image/x-ico";
     private static final Set<String> NO_DOWNSAMPLE_PRE_N_MIME_TYPES = Collections.unmodifiableSet(new HashSet(Arrays.asList(WBMP_MIME_TYPE, ICO_MIME_TYPE)));
-    private static final DecodeCallbacks EMPTY_CALLBACKS = new DecodeCallbacks() { // from class: com.bumptech.glide.load.resource.bitmap.Downsampler.1
-        @Override // com.bumptech.glide.load.resource.bitmap.Downsampler.DecodeCallbacks
+    private static final DecodeCallbacks EMPTY_CALLBACKS = new DecodeCallbacks() {
+        @Override
         public void onDecodeComplete(BitmapPool bitmapPool, Bitmap bitmap) {
         }
 
-        @Override // com.bumptech.glide.load.resource.bitmap.Downsampler.DecodeCallbacks
+        @Override
         public void onObtainBounds() {
         }
     };
     private static final Set<ImageHeaderParser.ImageType> TYPES_THAT_USE_POOL_PRE_KITKAT = Collections.unmodifiableSet(EnumSet.of(ImageHeaderParser.ImageType.JPEG, ImageHeaderParser.ImageType.PNG_A, ImageHeaderParser.ImageType.PNG));
     private static final Queue<BitmapFactory.Options> OPTIONS_QUEUE = Util.createQueue(0);
 
-    /* loaded from: classes4.dex */
     public interface DecodeCallbacks {
         void onDecodeComplete(BitmapPool bitmapPool, Bitmap bitmap) throws IOException;
 

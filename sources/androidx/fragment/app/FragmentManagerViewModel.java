@@ -9,11 +9,9 @@ import java.util.Collection;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes2.dex */
-public final class FragmentManagerViewModel extends ViewModel {
-    private static final ViewModelProvider.Factory FACTORY = new ViewModelProvider.Factory() { // from class: androidx.fragment.app.FragmentManagerViewModel.1
-        @Override // androidx.lifecycle.ViewModelProvider.Factory
+final class FragmentManagerViewModel extends ViewModel {
+    private static final ViewModelProvider.Factory FACTORY = new ViewModelProvider.Factory() {
+        @Override
         public <T extends ViewModel> T create(Class<T> cls) {
             return new FragmentManagerViewModel(true);
         }
@@ -27,37 +25,31 @@ public final class FragmentManagerViewModel extends ViewModel {
     private boolean mHasSavedSnapshot = false;
     private boolean mIsStateSaved = false;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static FragmentManagerViewModel getInstance(ViewModelStore viewModelStore) {
+    static FragmentManagerViewModel getInstance(ViewModelStore viewModelStore) {
         return (FragmentManagerViewModel) new ViewModelProvider(viewModelStore, FACTORY).get(FragmentManagerViewModel.class);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public FragmentManagerViewModel(boolean z) {
+    FragmentManagerViewModel(boolean z) {
         this.mStateAutomaticallySaved = z;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setIsStateSaved(boolean z) {
+    void setIsStateSaved(boolean z) {
         this.mIsStateSaved = z;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.lifecycle.ViewModel
-    public void onCleared() {
+    @Override
+    protected void onCleared() {
         if (FragmentManager.isLoggingEnabled(3)) {
             Log.d("FragmentManager", "onCleared called for " + this);
         }
         this.mHasBeenCleared = true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean isCleared() {
+    boolean isCleared() {
         return this.mHasBeenCleared;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void addRetainedFragment(Fragment fragment) {
+    void addRetainedFragment(Fragment fragment) {
         if (this.mIsStateSaved) {
             if (FragmentManager.isLoggingEnabled(2)) {
                 Log.v("FragmentManager", "Ignoring addRetainedFragment as the state is already saved");
@@ -71,18 +63,15 @@ public final class FragmentManagerViewModel extends ViewModel {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Fragment findRetainedFragmentByWho(String str) {
+    Fragment findRetainedFragmentByWho(String str) {
         return this.mRetainedFragments.get(str);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Collection<Fragment> getRetainedFragments() {
+    Collection<Fragment> getRetainedFragments() {
         return new ArrayList(this.mRetainedFragments.values());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean shouldDestroy(Fragment fragment) {
+    boolean shouldDestroy(Fragment fragment) {
         if (this.mRetainedFragments.containsKey(fragment.mWho)) {
             if (this.mStateAutomaticallySaved) {
                 return this.mHasBeenCleared;
@@ -92,8 +81,7 @@ public final class FragmentManagerViewModel extends ViewModel {
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void removeRetainedFragment(Fragment fragment) {
+    void removeRetainedFragment(Fragment fragment) {
         if (this.mIsStateSaved) {
             if (FragmentManager.isLoggingEnabled(2)) {
                 Log.v("FragmentManager", "Ignoring removeRetainedFragment as the state is already saved");
@@ -104,8 +92,7 @@ public final class FragmentManagerViewModel extends ViewModel {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public FragmentManagerViewModel getChildNonConfig(Fragment fragment) {
+    FragmentManagerViewModel getChildNonConfig(Fragment fragment) {
         FragmentManagerViewModel fragmentManagerViewModel = this.mChildNonConfigs.get(fragment.mWho);
         if (fragmentManagerViewModel == null) {
             FragmentManagerViewModel fragmentManagerViewModel2 = new FragmentManagerViewModel(this.mStateAutomaticallySaved);
@@ -115,8 +102,7 @@ public final class FragmentManagerViewModel extends ViewModel {
         return fragmentManagerViewModel;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ViewModelStore getViewModelStore(Fragment fragment) {
+    ViewModelStore getViewModelStore(Fragment fragment) {
         ViewModelStore viewModelStore = this.mViewModelStores.get(fragment.mWho);
         if (viewModelStore == null) {
             ViewModelStore viewModelStore2 = new ViewModelStore();
@@ -126,16 +112,14 @@ public final class FragmentManagerViewModel extends ViewModel {
         return viewModelStore;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void clearNonConfigState(Fragment fragment, boolean z) {
+    void clearNonConfigState(Fragment fragment, boolean z) {
         if (FragmentManager.isLoggingEnabled(3)) {
             Log.d("FragmentManager", "Clearing non-config state for " + fragment);
         }
         clearNonConfigStateInternal(fragment.mWho, z);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void clearNonConfigState(String str, boolean z) {
+    void clearNonConfigState(String str, boolean z) {
         if (FragmentManager.isLoggingEnabled(3)) {
             Log.d("FragmentManager", "Clearing non-config state for saved state of Fragment " + str);
         }
@@ -163,9 +147,8 @@ public final class FragmentManagerViewModel extends ViewModel {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
     @Deprecated
-    public void restoreFromSnapshot(FragmentManagerNonConfig fragmentManagerNonConfig) {
+    void restoreFromSnapshot(FragmentManagerNonConfig fragmentManagerNonConfig) {
         this.mRetainedFragments.clear();
         this.mChildNonConfigs.clear();
         this.mViewModelStores.clear();
@@ -194,9 +177,8 @@ public final class FragmentManagerViewModel extends ViewModel {
         this.mHasSavedSnapshot = false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
     @Deprecated
-    public FragmentManagerNonConfig getSnapshot() {
+    FragmentManagerNonConfig getSnapshot() {
         if (this.mRetainedFragments.isEmpty() && this.mChildNonConfigs.isEmpty() && this.mViewModelStores.isEmpty()) {
             return null;
         }

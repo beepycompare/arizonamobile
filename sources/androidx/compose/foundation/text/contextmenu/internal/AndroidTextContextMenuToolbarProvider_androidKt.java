@@ -38,18 +38,14 @@ import kotlin.Unit;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
-/* compiled from: AndroidTextContextMenuToolbarProvider.android.kt */
 @Metadata(d1 = {"\u00004\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\u001a*\u0010\u0000\u001a\u00020\u00012\b\b\u0002\u0010\u0002\u001a\u00020\u00032\u0011\u0010\u0004\u001a\r\u0012\u0004\u0012\u00020\u00010\u0005¢\u0006\u0002\b\u0006H\u0001¢\u0006\u0002\u0010\u0007\u001a@\u0010\u0000\u001a\u00020\u00012\b\b\u0002\u0010\u0002\u001a\u00020\u00032\u0014\u0010\b\u001a\u0010\u0012\u0004\u0012\u00020\n\u0012\u0004\u0012\u00020\n\u0018\u00010\t2\u0011\u0010\u0004\u001a\r\u0012\u0004\u0012\u00020\u00010\u0005¢\u0006\u0002\b\u0006H\u0001¢\u0006\u0002\u0010\u000b\u001a3\u0010\f\u001a\u00020\r2\f\u0010\u000e\u001a\b\u0012\u0004\u0012\u00020\u000f0\u00052\u0016\b\u0002\u0010\b\u001a\u0010\u0012\u0004\u0012\u00020\n\u0012\u0004\u0012\u00020\n\u0018\u00010\tH\u0001¢\u0006\u0002\u0010\u0010¨\u0006\u0011²\u0006\f\u0010\u0012\u001a\u0004\u0018\u00010\u000fX\u008a\u008e\u0002"}, d2 = {"ProvidePlatformTextContextMenuToolbar", "", "modifier", "Landroidx/compose/ui/Modifier;", FirebaseAnalytics.Param.CONTENT, "Lkotlin/Function0;", "Landroidx/compose/runtime/Composable;", "(Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V", "callbackInjector", "Lkotlin/Function1;", "Landroidx/compose/foundation/text/contextmenu/internal/TextActionModeCallback;", "(Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V", "platformTextContextMenuToolbarProvider", "Landroidx/compose/foundation/text/contextmenu/provider/TextContextMenuProvider;", "coordinatesProvider", "Landroidx/compose/ui/layout/LayoutCoordinates;", "(Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)Landroidx/compose/foundation/text/contextmenu/provider/TextContextMenuProvider;", "foundation", "layoutCoordinates"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class AndroidTextContextMenuToolbarProvider_androidKt {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit ProvidePlatformTextContextMenuToolbar$lambda$0(Modifier modifier, Function2 function2, int i, int i2, Composer composer, int i3) {
+    static final Unit ProvidePlatformTextContextMenuToolbar$lambda$0(Modifier modifier, Function2 function2, int i, int i2, Composer composer, int i3) {
         ProvidePlatformTextContextMenuToolbar(modifier, function2, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), i2);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit ProvidePlatformTextContextMenuToolbar$lambda$6(Modifier modifier, Function1 function1, Function2 function2, int i, int i2, Composer composer, int i3) {
+    static final Unit ProvidePlatformTextContextMenuToolbar$lambda$6(Modifier modifier, Function1 function1, Function2 function2, int i, int i2, Composer composer, int i3) {
         ProvidePlatformTextContextMenuToolbar(modifier, function1, function2, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), i2);
         return Unit.INSTANCE;
     }
@@ -90,8 +86,8 @@ public final class AndroidTextContextMenuToolbarProvider_androidKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.foundation.text.contextmenu.internal.AndroidTextContextMenuToolbarProvider_androidKt$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return AndroidTextContextMenuToolbarProvider_androidKt.ProvidePlatformTextContextMenuToolbar$lambda$0(Modifier.this, function22, i, i2, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -137,8 +133,8 @@ public final class AndroidTextContextMenuToolbarProvider_androidKt {
             ComposerKt.sourceInformationMarkerStart(startRestartGroup, -1176082077, "CC(remember):AndroidTextContextMenuToolbarProvider.android.kt#9igjgp");
             Object rememberedValue2 = startRestartGroup.rememberedValue();
             if (rememberedValue2 == Composer.Companion.getEmpty()) {
-                rememberedValue2 = new Function0() { // from class: androidx.compose.foundation.text.contextmenu.internal.AndroidTextContextMenuToolbarProvider_androidKt$$ExternalSyntheticLambda3
-                    @Override // kotlin.jvm.functions.Function0
+                rememberedValue2 = new Function0() {
+                    @Override
                     public final Object invoke() {
                         LayoutCoordinates ProvidePlatformTextContextMenuToolbar$lambda$4$0;
                         ProvidePlatformTextContextMenuToolbar$lambda$4$0 = AndroidTextContextMenuToolbarProvider_androidKt.ProvidePlatformTextContextMenuToolbar$lambda$4$0(MutableState.this);
@@ -148,8 +144,8 @@ public final class AndroidTextContextMenuToolbarProvider_androidKt {
                 startRestartGroup.updateRememberedValue(rememberedValue2);
             }
             ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-            CompositionLocalKt.CompositionLocalProvider(TextContextMenuProviderKt.getLocalTextContextMenuToolbarProvider().provides(platformTextContextMenuToolbarProvider((Function0) rememberedValue2, function1, startRestartGroup, (i3 & 112) | 6, 0)), ComposableLambdaKt.rememberComposableLambda(-291176396, true, new Function2() { // from class: androidx.compose.foundation.text.contextmenu.internal.AndroidTextContextMenuToolbarProvider_androidKt$$ExternalSyntheticLambda4
-                @Override // kotlin.jvm.functions.Function2
+            CompositionLocalKt.CompositionLocalProvider(TextContextMenuProviderKt.getLocalTextContextMenuToolbarProvider().provides(platformTextContextMenuToolbarProvider((Function0) rememberedValue2, function1, startRestartGroup, (i3 & 112) | 6, 0)), ComposableLambdaKt.rememberComposableLambda(-291176396, true, new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return AndroidTextContextMenuToolbarProvider_androidKt.ProvidePlatformTextContextMenuToolbar$lambda$5(Modifier.this, mutableState, function2, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -161,8 +157,8 @@ public final class AndroidTextContextMenuToolbarProvider_androidKt {
         final Modifier modifier2 = modifier;
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.foundation.text.contextmenu.internal.AndroidTextContextMenuToolbarProvider_androidKt$$ExternalSyntheticLambda5
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return AndroidTextContextMenuToolbarProvider_androidKt.ProvidePlatformTextContextMenuToolbar$lambda$6(Modifier.this, function1, function2, i, i2, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -174,7 +170,6 @@ public final class AndroidTextContextMenuToolbarProvider_androidKt {
         return mutableState.getValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final LayoutCoordinates ProvidePlatformTextContextMenuToolbar$lambda$4$0(MutableState mutableState) {
         LayoutCoordinates ProvidePlatformTextContextMenuToolbar$lambda$2 = ProvidePlatformTextContextMenuToolbar$lambda$2(mutableState);
         if (ProvidePlatformTextContextMenuToolbar$lambda$2 != null) {
@@ -184,8 +179,7 @@ public final class AndroidTextContextMenuToolbarProvider_androidKt {
         throw new KotlinNothingValueException();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit ProvidePlatformTextContextMenuToolbar$lambda$5(Modifier modifier, final MutableState mutableState, Function2 function2, Composer composer, int i) {
+    static final Unit ProvidePlatformTextContextMenuToolbar$lambda$5(Modifier modifier, final MutableState mutableState, Function2 function2, Composer composer, int i) {
         ComposerKt.sourceInformation(composer, "C100@4472L26,98@4370L173:AndroidTextContextMenuToolbarProvider.android.kt#18dpbw");
         if (!composer.shouldExecute((i & 3) != 2, i & 1)) {
             composer.skipToGroupEnd();
@@ -196,8 +190,8 @@ public final class AndroidTextContextMenuToolbarProvider_androidKt {
             ComposerKt.sourceInformationMarkerStart(composer, -647638706, "CC(remember):AndroidTextContextMenuToolbarProvider.android.kt#9igjgp");
             Object rememberedValue = composer.rememberedValue();
             if (rememberedValue == Composer.Companion.getEmpty()) {
-                rememberedValue = new Function1() { // from class: androidx.compose.foundation.text.contextmenu.internal.AndroidTextContextMenuToolbarProvider_androidKt$$ExternalSyntheticLambda1
-                    @Override // kotlin.jvm.functions.Function1
+                rememberedValue = new Function1() {
+                    @Override
                     public final Object invoke(Object obj) {
                         Unit ProvidePlatformTextContextMenuToolbar$lambda$5$0$0;
                         ProvidePlatformTextContextMenuToolbar$lambda$5$0$0 = AndroidTextContextMenuToolbarProvider_androidKt.ProvidePlatformTextContextMenuToolbar$lambda$5$0$0(MutableState.this, (LayoutCoordinates) obj);
@@ -248,7 +242,6 @@ public final class AndroidTextContextMenuToolbarProvider_androidKt {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit ProvidePlatformTextContextMenuToolbar$lambda$5$0$0(MutableState mutableState, LayoutCoordinates layoutCoordinates) {
         mutableState.setValue(layoutCoordinates);
         return Unit.INSTANCE;
@@ -279,8 +272,8 @@ public final class AndroidTextContextMenuToolbarProvider_androidKt {
         boolean changedInstance = composer.changedInstance(androidTextContextMenuToolbarProvider);
         Object rememberedValue2 = composer.rememberedValue();
         if (changedInstance || rememberedValue2 == Composer.Companion.getEmpty()) {
-            rememberedValue2 = new Function1() { // from class: androidx.compose.foundation.text.contextmenu.internal.AndroidTextContextMenuToolbarProvider_androidKt$$ExternalSyntheticLambda2
-                @Override // kotlin.jvm.functions.Function1
+            rememberedValue2 = new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     DisposableEffectResult platformTextContextMenuToolbarProvider$lambda$1$0;
                     platformTextContextMenuToolbarProvider$lambda$1$0 = AndroidTextContextMenuToolbarProvider_androidKt.platformTextContextMenuToolbarProvider$lambda$1$0(AndroidTextContextMenuToolbarProvider.this, (DisposableEffectScope) obj);
@@ -298,11 +291,10 @@ public final class AndroidTextContextMenuToolbarProvider_androidKt {
         return androidTextContextMenuToolbarProvider;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final DisposableEffectResult platformTextContextMenuToolbarProvider$lambda$1$0(final AndroidTextContextMenuToolbarProvider androidTextContextMenuToolbarProvider, DisposableEffectScope disposableEffectScope) {
         androidTextContextMenuToolbarProvider.start();
-        return new DisposableEffectResult() { // from class: androidx.compose.foundation.text.contextmenu.internal.AndroidTextContextMenuToolbarProvider_androidKt$platformTextContextMenuToolbarProvider$lambda$1$0$$inlined$onDispose$1
-            @Override // androidx.compose.runtime.DisposableEffectResult
+        return new DisposableEffectResult() {
+            @Override
             public void dispose() {
                 AndroidTextContextMenuToolbarProvider.this.dispose();
             }

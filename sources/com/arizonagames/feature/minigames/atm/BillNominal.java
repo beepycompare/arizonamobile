@@ -5,26 +5,19 @@ import kotlin.Metadata;
 import kotlin.NoWhenBranchMatchedException;
 import kotlin.enums.EnumEntries;
 import kotlin.enums.EnumEntriesKt;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: AtmScreen.kt */
 @Metadata(d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\b\b\n\u0002\u0010\b\n\u0002\b\u0002\b\u0082\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u000e\u0010\t\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\nj\u0002\b\u0004j\u0002\b\u0005j\u0002\b\u0006j\u0002\b\u0007j\u0002\b\b¨\u0006\f"}, d2 = {"Lcom/arizonagames/feature/minigames/atm/BillNominal;", "", "<init>", "(Ljava/lang/String;I)V", "ONE", "TEN", "FIFTY", "HUNDRED", "EXTRA", "billDrawableRes", "", ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "atm"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class BillNominal {
-    private static final /* synthetic */ EnumEntries $ENTRIES;
-    private static final /* synthetic */ BillNominal[] $VALUES;
+final class BillNominal {
+    private static final EnumEntries $ENTRIES;
+    private static final BillNominal[] $VALUES;
     public static final BillNominal ONE = new BillNominal("ONE", 0);
     public static final BillNominal TEN = new BillNominal("TEN", 1);
     public static final BillNominal FIFTY = new BillNominal("FIFTY", 2);
     public static final BillNominal HUNDRED = new BillNominal("HUNDRED", 3);
     public static final BillNominal EXTRA = new BillNominal("EXTRA", 4);
 
-    /* compiled from: AtmScreen.kt */
     @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
 
         static {
             int[] iArr = new int[BillNominal.values().length];
@@ -52,7 +45,7 @@ public final class BillNominal {
         }
     }
 
-    private static final /* synthetic */ BillNominal[] $values() {
+    private static final BillNominal[] $values() {
         return new BillNominal[]{ONE, TEN, FIFTY, HUNDRED, EXTRA};
     }
 
@@ -114,13 +107,31 @@ public final class BillNominal {
                 return R.drawable.atm_evidence_biomaterial_2;
             }
             return R.drawable.atm_evidence_biomaterial_1;
-        } else {
+        } else if (i == 3) {
             int i4 = WhenMappings.$EnumSwitchMapping$0[ordinal()];
             if (i4 != 1) {
                 if (i4 != 2) {
                     if (i4 != 3) {
                         if (i4 != 4) {
                             if (i4 != 5) {
+                                throw new NoWhenBranchMatchedException();
+                            }
+                            return R.drawable.atm_seals_item_red;
+                        }
+                        return R.drawable.atm_seals_item_green;
+                    }
+                    return R.drawable.atm_seals_item_yellow;
+                }
+                return R.drawable.atm_seals_item_blue;
+            }
+            return R.drawable.atm_seals_item_red;
+        } else {
+            int i5 = WhenMappings.$EnumSwitchMapping$0[ordinal()];
+            if (i5 != 1) {
+                if (i5 != 2) {
+                    if (i5 != 3) {
+                        if (i5 != 4) {
+                            if (i5 != 5) {
                                 throw new NoWhenBranchMatchedException();
                             }
                             return R.drawable.atm_chicken_item_1;

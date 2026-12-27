@@ -12,31 +12,26 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Iterator;
 import java.util.List;
-/* compiled from: com.google.android.play:feature-delivery@@2.1.0 */
-/* loaded from: classes4.dex */
 final class zzbc {
     private static final com.google.android.play.core.splitinstall.internal.zzu zzb = new com.google.android.play.core.splitinstall.internal.zzu("SplitInstallService");
     private static final Intent zzc = new Intent("com.google.android.play.core.splitinstall.BIND_SPLIT_INSTALL_SERVICE").setPackage("com.android.vending");
     com.google.android.play.core.splitinstall.internal.zzaf zza;
     private final String zzd;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzbc(Context context, String str) {
+    zzbc(Context context, String str) {
         this.zzd = str;
         if (zzbu.zza(context)) {
             this.zza = new com.google.android.play.core.splitinstall.internal.zzaf(zzbr.zza(context), zzb, "SplitInstallService", zzc, zzak.zza, null);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* bridge */ /* synthetic */ Bundle zzb(com.google.android.play.core.splitinstall.internal.zzn zznVar) {
+    static Bundle zzb(com.google.android.play.core.splitinstall.internal.zzn zznVar) {
         Bundle zzo = zzo();
         zzo.putParcelableArrayList("event_timestamps", new ArrayList<>(zznVar.zza()));
         return zzo;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* bridge */ /* synthetic */ ArrayList zzm(Collection collection) {
+    static ArrayList zzm(Collection collection) {
         ArrayList arrayList = new ArrayList(collection.size());
         Iterator it = collection.iterator();
         while (it.hasNext()) {
@@ -47,8 +42,7 @@ final class zzbc {
         return arrayList;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* bridge */ /* synthetic */ ArrayList zzn(Collection collection) {
+    static ArrayList zzn(Collection collection) {
         ArrayList arrayList = new ArrayList(collection.size());
         Iterator it = collection.iterator();
         while (it.hasNext()) {
@@ -59,7 +53,6 @@ final class zzbc {
         return arrayList;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static Bundle zzo() {
         Bundle bundle = new Bundle();
         bundle.putInt("playcore_version_code", 11004);

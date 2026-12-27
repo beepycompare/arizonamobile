@@ -8,7 +8,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
 import ru.mrlargha.feature.employment.center.R;
-/* loaded from: classes6.dex */
 public final class EmploymentCenterLabelItemBinding implements ViewBinding {
     public final CustomCardView item;
     private final CustomCardView rootView;
@@ -20,7 +19,7 @@ public final class EmploymentCenterLabelItemBinding implements ViewBinding {
         this.text = textView;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public CustomCardView getRoot() {
         return this.rootView;
     }

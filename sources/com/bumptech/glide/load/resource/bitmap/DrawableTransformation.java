@@ -9,7 +9,6 @@ import com.bumptech.glide.load.Transformation;
 import com.bumptech.glide.load.engine.Resource;
 import com.bumptech.glide.load.engine.bitmap_recycle.BitmapPool;
 import java.security.MessageDigest;
-/* loaded from: classes4.dex */
 public class DrawableTransformation implements Transformation<Drawable> {
     private final boolean isRequired;
     private final Transformation<Bitmap> wrapped;
@@ -23,7 +22,7 @@ public class DrawableTransformation implements Transformation<Drawable> {
         this.isRequired = z;
     }
 
-    @Override // com.bumptech.glide.load.Transformation
+    @Override
     public Resource<Drawable> transform(Context context, Resource<Drawable> resource, int i, int i2) {
         BitmapPool bitmapPool = Glide.get(context).getBitmapPool();
         Drawable drawable = resource.get();
@@ -46,7 +45,7 @@ public class DrawableTransformation implements Transformation<Drawable> {
         return LazyBitmapDrawableResource.obtain(context.getResources(), resource);
     }
 
-    @Override // com.bumptech.glide.load.Key
+    @Override
     public boolean equals(Object obj) {
         if (obj instanceof DrawableTransformation) {
             return this.wrapped.equals(((DrawableTransformation) obj).wrapped);
@@ -54,12 +53,12 @@ public class DrawableTransformation implements Transformation<Drawable> {
         return false;
     }
 
-    @Override // com.bumptech.glide.load.Key
+    @Override
     public int hashCode() {
         return this.wrapped.hashCode();
     }
 
-    @Override // com.bumptech.glide.load.Key
+    @Override
     public void updateDiskCacheKey(MessageDigest messageDigest) {
         this.wrapped.updateDiskCacheKey(messageDigest);
     }

@@ -18,27 +18,21 @@ import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: ServerTopBar.kt */
 @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class ComposableSingletons$ServerTopBarKt {
     public static final ComposableSingletons$ServerTopBarKt INSTANCE = new ComposableSingletons$ServerTopBarKt();
-
-    /* renamed from: lambda$-1484463318  reason: not valid java name */
-    private static Function3<BoxScope, Composer, Integer, Unit> f63lambda$1484463318 = ComposableLambdaKt.composableLambdaInstance(-1484463318, false, new Function3() { // from class: com.miami.game.feature.select.server.ui.compose.ComposableSingletons$ServerTopBarKt$$ExternalSyntheticLambda0
-        @Override // kotlin.jvm.functions.Function3
+    private static Function3<BoxScope, Composer, Integer, Unit> f63lambda$1484463318 = ComposableLambdaKt.composableLambdaInstance(-1484463318, false, new Function3() {
+        @Override
         public final Object invoke(Object obj, Object obj2, Object obj3) {
             return ComposableSingletons$ServerTopBarKt.lambda__1484463318$lambda$0((BoxScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
         }
     });
 
-    /* renamed from: getLambda$-1484463318$select_server  reason: not valid java name */
-    public final Function3<BoxScope, Composer, Integer, Unit> m9879getLambda$1484463318$select_server() {
+    public final Function3<BoxScope, Composer, Integer, Unit> m9880getLambda$1484463318$select_server() {
         return f63lambda$1484463318;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit lambda__1484463318$lambda$0(BoxScope ScalingButton, Composer composer, int i) {
+    static final Unit lambda__1484463318$lambda$0(BoxScope ScalingButton, Composer composer, int i) {
         Intrinsics.checkNotNullParameter(ScalingButton, "$this$ScalingButton");
         ComposerKt.sourceInformation(composer, "C52@1934L84,51@1903L290:ServerTopBar.kt#2ojkxh");
         if (!composer.shouldExecute((i & 17) != 16, i & 1)) {

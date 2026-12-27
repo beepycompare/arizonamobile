@@ -9,7 +9,6 @@ import androidx.media3.common.util.Clock;
 import androidx.media3.exoplayer.analytics.PlayerId;
 import androidx.media3.exoplayer.audio.AudioSink;
 import java.nio.ByteBuffer;
-/* loaded from: classes3.dex */
 public class ForwardingAudioSink implements AudioSink {
     private final AudioSink sink;
 
@@ -17,187 +16,187 @@ public class ForwardingAudioSink implements AudioSink {
         this.sink = audioSink;
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public void setListener(AudioSink.Listener listener) {
         this.sink.setListener(listener);
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public void setPlayerId(PlayerId playerId) {
         this.sink.setPlayerId(playerId);
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public void setClock(Clock clock) {
         this.sink.setClock(clock);
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public boolean supportsFormat(Format format) {
         return this.sink.supportsFormat(format);
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public int getFormatSupport(Format format) {
         return this.sink.getFormatSupport(format);
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public AudioOffloadSupport getFormatOffloadSupport(Format format) {
         return this.sink.getFormatOffloadSupport(format);
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public long getCurrentPositionUs(boolean z) {
         return this.sink.getCurrentPositionUs(z);
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public void configure(Format format, int i, int[] iArr) throws AudioSink.ConfigurationException {
         this.sink.configure(format, i, iArr);
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public void play() {
         this.sink.play();
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public void handleDiscontinuity() {
         this.sink.handleDiscontinuity();
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public boolean handleBuffer(ByteBuffer byteBuffer, long j, int i) throws AudioSink.InitializationException, AudioSink.WriteException {
         return this.sink.handleBuffer(byteBuffer, j, i);
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public void playToEndOfStream() throws AudioSink.WriteException {
         this.sink.playToEndOfStream();
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public boolean isEnded() {
         return this.sink.isEnded();
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public boolean hasPendingData() {
         return this.sink.hasPendingData();
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public void setPlaybackParameters(PlaybackParameters playbackParameters) {
         this.sink.setPlaybackParameters(playbackParameters);
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public PlaybackParameters getPlaybackParameters() {
         return this.sink.getPlaybackParameters();
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public void setSkipSilenceEnabled(boolean z) {
         this.sink.setSkipSilenceEnabled(z);
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public boolean getSkipSilenceEnabled() {
         return this.sink.getSkipSilenceEnabled();
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public void setAudioAttributes(AudioAttributes audioAttributes) {
         this.sink.setAudioAttributes(audioAttributes);
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public AudioAttributes getAudioAttributes() {
         return this.sink.getAudioAttributes();
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public AudioCapabilities getAudioCapabilities() {
         return this.sink.getAudioCapabilities();
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public void setAudioSessionId(int i) {
         this.sink.setAudioSessionId(i);
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public void setAuxEffectInfo(AuxEffectInfo auxEffectInfo) {
         this.sink.setAuxEffectInfo(auxEffectInfo);
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public void setPreferredDevice(AudioDeviceInfo audioDeviceInfo) {
         this.sink.setPreferredDevice(audioDeviceInfo);
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public void setVirtualDeviceId(int i) {
         this.sink.setVirtualDeviceId(i);
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public void setOutputStreamOffsetUs(long j) {
         this.sink.setOutputStreamOffsetUs(j);
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public long getAudioTrackBufferSizeUs() {
         return this.sink.getAudioTrackBufferSizeUs();
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public void enableTunnelingV21() {
         this.sink.enableTunnelingV21();
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public void disableTunneling() {
         this.sink.disableTunneling();
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public void setOffloadMode(int i) {
         this.sink.setOffloadMode(i);
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public void setOffloadDelayPadding(int i, int i2) {
         this.sink.setOffloadDelayPadding(i, i2);
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public void setAudioOutputProvider(AudioOutputProvider audioOutputProvider) {
         this.sink.setAudioOutputProvider(audioOutputProvider);
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public void setVolume(float f) {
         this.sink.setVolume(f);
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public void pause() {
         this.sink.pause();
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public void flush() {
         this.sink.flush();
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public void reset() {
         this.sink.reset();
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public void release() {
         this.sink.release();
     }

@@ -7,18 +7,15 @@ import io.appmetrica.analytics.logger.common.impl.b;
 import io.appmetrica.analytics.logger.common.impl.c;
 import io.appmetrica.analytics.logger.common.impl.d;
 import java.util.Iterator;
-/* loaded from: classes5.dex */
 public abstract class BaseReleaseLogger {
     private static volatile String d = "";
-
-    /* renamed from: a  reason: collision with root package name */
-    private final String f1356a;
+    private final String f1355a;
     private volatile boolean b = false;
     private final c c;
 
     public BaseReleaseLogger(String str, String str2) {
         this.c = new c(new d(str), new a(), new b());
-        this.f1356a = str2;
+        this.f1355a = str2;
     }
 
     public static void init(Context context) {
@@ -33,7 +30,7 @@ public abstract class BaseReleaseLogger {
             Iterator it = cVar.c.a(a.a(prefix, str, objArr)).iterator();
             while (it.hasNext()) {
                 String str2 = (String) it.next();
-                String str3 = cVar.f1358a.f1359a;
+                String str3 = cVar.f1357a.f1358a;
                 if (str2 == null) {
                     str2 = "";
                 }
@@ -43,7 +40,7 @@ public abstract class BaseReleaseLogger {
     }
 
     public String getPrefix() {
-        return d + this.f1356a;
+        return d + this.f1355a;
     }
 
     public void info(String str, Object... objArr) {
@@ -54,7 +51,7 @@ public abstract class BaseReleaseLogger {
             Iterator it = cVar.c.a(a.a(prefix, str, objArr)).iterator();
             while (it.hasNext()) {
                 String str2 = (String) it.next();
-                String str3 = cVar.f1358a.f1359a;
+                String str3 = cVar.f1357a.f1358a;
                 if (str2 == null) {
                     str2 = "";
                 }
@@ -75,7 +72,7 @@ public abstract class BaseReleaseLogger {
             Iterator it = cVar.c.a(a.a(prefix, str, objArr)).iterator();
             while (it.hasNext()) {
                 String str2 = (String) it.next();
-                String str3 = cVar.f1358a.f1359a;
+                String str3 = cVar.f1357a.f1358a;
                 if (str2 == null) {
                     str2 = "";
                 }
@@ -96,7 +93,7 @@ public abstract class BaseReleaseLogger {
             Iterator it = cVar.c.a(a.a(prefix, sb.append(str).append("\n").append(Log.getStackTraceString(th)).toString(), objArr)).iterator();
             while (it.hasNext()) {
                 String str2 = (String) it.next();
-                String str3 = cVar.f1358a.f1359a;
+                String str3 = cVar.f1357a.f1358a;
                 if (str2 == null) {
                     str2 = "";
                 }

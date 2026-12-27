@@ -29,28 +29,23 @@ import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function3;
 import kotlinx.coroutines.CoroutineScope;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: LazyList.kt */
 @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class LazyListKt$rememberLazyListMeasurePolicy$1$1 implements LazyLayoutMeasurePolicy {
-    final /* synthetic */ int $beyondBoundsItemCount;
-    final /* synthetic */ PaddingValues $contentPadding;
-    final /* synthetic */ CoroutineScope $coroutineScope;
-    final /* synthetic */ GraphicsContext $graphicsContext;
-    final /* synthetic */ Alignment.Horizontal $horizontalAlignment;
-    final /* synthetic */ Arrangement.Horizontal $horizontalArrangement;
-    final /* synthetic */ boolean $isVertical;
-    final /* synthetic */ Function0<LazyListItemProvider> $itemProviderLambda;
-    final /* synthetic */ boolean $reverseLayout;
-    final /* synthetic */ LazyListState $state;
-    final /* synthetic */ StickyItemsPlacement $stickyItemsPlacement;
-    final /* synthetic */ Alignment.Vertical $verticalAlignment;
-    final /* synthetic */ Arrangement.Vertical $verticalArrangement;
+final class LazyListKt$rememberLazyListMeasurePolicy$1$1 implements LazyLayoutMeasurePolicy {
+    final int $beyondBoundsItemCount;
+    final PaddingValues $contentPadding;
+    final CoroutineScope $coroutineScope;
+    final GraphicsContext $graphicsContext;
+    final Alignment.Horizontal $horizontalAlignment;
+    final Arrangement.Horizontal $horizontalArrangement;
+    final boolean $isVertical;
+    final Function0<LazyListItemProvider> $itemProviderLambda;
+    final boolean $reverseLayout;
+    final LazyListState $state;
+    final StickyItemsPlacement $stickyItemsPlacement;
+    final Alignment.Vertical $verticalAlignment;
+    final Arrangement.Vertical $verticalArrangement;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Multi-variable type inference failed */
-    public LazyListKt$rememberLazyListMeasurePolicy$1$1(LazyListState lazyListState, boolean z, PaddingValues paddingValues, boolean z2, Function0<? extends LazyListItemProvider> function0, Arrangement.Vertical vertical, Arrangement.Horizontal horizontal, int i, CoroutineScope coroutineScope, GraphicsContext graphicsContext, StickyItemsPlacement stickyItemsPlacement, Alignment.Horizontal horizontal2, Alignment.Vertical vertical2) {
+    LazyListKt$rememberLazyListMeasurePolicy$1$1(LazyListState lazyListState, boolean z, PaddingValues paddingValues, boolean z2, Function0<? extends LazyListItemProvider> function0, Arrangement.Vertical vertical, Arrangement.Horizontal horizontal, int i, CoroutineScope coroutineScope, GraphicsContext graphicsContext, StickyItemsPlacement stickyItemsPlacement, Alignment.Horizontal horizontal2, Alignment.Vertical vertical2) {
         this.$state = lazyListState;
         this.$isVertical = z;
         this.$contentPadding = paddingValues;
@@ -66,8 +61,7 @@ public final class LazyListKt$rememberLazyListMeasurePolicy$1$1 implements LazyL
         this.$verticalAlignment = vertical2;
     }
 
-    @Override // androidx.compose.foundation.lazy.layout.LazyLayoutMeasurePolicy
-    /* renamed from: measure-0kLqBqw  reason: not valid java name */
+    @Override
     public final MeasureResult mo1174measure0kLqBqw(final LazyLayoutMeasureScope lazyLayoutMeasureScope, final long j) {
         int i;
         int i2;
@@ -153,20 +147,19 @@ public final class LazyListKt$rememberLazyListMeasurePolicy$1$1 implements LazyL
         final Alignment.Vertical vertical2 = this.$verticalAlignment;
         final boolean z7 = this.$reverseLayout;
         final LazyListState lazyListState = this.$state;
-        LazyListMeasuredItemProvider lazyListMeasuredItemProvider = new LazyListMeasuredItemProvider(m8132offsetNN6EwU, z6, invoke, lazyLayoutMeasureScope, itemCount, i10, horizontal2, vertical2, z7, i3, i9, j2, lazyListState) { // from class: androidx.compose.foundation.lazy.LazyListKt$rememberLazyListMeasurePolicy$1$1$measuredItemProvider$1
-            final /* synthetic */ int $afterContentPadding;
-            final /* synthetic */ int $beforeContentPadding;
-            final /* synthetic */ Alignment.Horizontal $horizontalAlignment;
-            final /* synthetic */ boolean $isVertical;
-            final /* synthetic */ int $itemsCount;
-            final /* synthetic */ boolean $reverseLayout;
-            final /* synthetic */ int $spaceBetweenItems;
-            final /* synthetic */ LazyListState $state;
-            final /* synthetic */ LazyLayoutMeasureScope $this_LazyLayoutMeasurePolicy;
-            final /* synthetic */ Alignment.Vertical $verticalAlignment;
-            final /* synthetic */ long $visualItemOffset;
+        LazyListMeasuredItemProvider lazyListMeasuredItemProvider = new LazyListMeasuredItemProvider(m8132offsetNN6EwU, z6, invoke, lazyLayoutMeasureScope, itemCount, i10, horizontal2, vertical2, z7, i3, i9, j2, lazyListState) {
+            final int $afterContentPadding;
+            final int $beforeContentPadding;
+            final Alignment.Horizontal $horizontalAlignment;
+            final boolean $isVertical;
+            final int $itemsCount;
+            final boolean $reverseLayout;
+            final int $spaceBetweenItems;
+            final LazyListState $state;
+            final LazyLayoutMeasureScope $this_LazyLayoutMeasurePolicy;
+            final Alignment.Vertical $verticalAlignment;
+            final long $visualItemOffset;
 
-            /* JADX INFO: Access modifiers changed from: package-private */
             {
                 this.$isVertical = z6;
                 this.$this_LazyLayoutMeasurePolicy = lazyLayoutMeasureScope;
@@ -181,8 +174,7 @@ public final class LazyListKt$rememberLazyListMeasurePolicy$1$1 implements LazyL
                 this.$state = lazyListState;
             }
 
-            @Override // androidx.compose.foundation.lazy.LazyListMeasuredItemProvider
-            /* renamed from: createItem-X9ElhV4  reason: not valid java name */
+            @Override
             public LazyListMeasuredItem mo1175createItemX9ElhV4(int i12, Object obj, Object obj2, List<? extends Placeable> list, long j3) {
                 return new LazyListMeasuredItem(i12, list, this.$isVertical, this.$horizontalAlignment, this.$verticalAlignment, this.$this_LazyLayoutMeasurePolicy.getLayoutDirection(), this.$reverseLayout, this.$beforeContentPadding, this.$afterContentPadding, i12 == this.$itemsCount + (-1) ? 0 : this.$spaceBetweenItems, this.$visualItemOffset, obj, obj2, this.$state.getItemAnimator$foundation(), j3, null);
             }
@@ -204,8 +196,8 @@ public final class LazyListKt$rememberLazyListMeasurePolicy$1$1 implements LazyL
                 scrollToBeConsumed$foundation = this.$state.getScrollDeltaBetweenPasses$foundation();
             }
             LazyListMeasuredItemProvider lazyListMeasuredItemProvider2 = lazyListMeasuredItemProvider;
-            LazyListMeasureResult m1179measureLazyListpIk1_oM = LazyListMeasureKt.m1179measureLazyListpIk1_oM(itemCount, lazyListMeasuredItemProvider2, i11, i3, i9, i10, updateScrollPositionIfTheFirstItemWasMoved$foundation, firstVisibleItemScrollOffset, scrollToBeConsumed$foundation, m8132offsetNN6EwU, this.$isVertical, this.$verticalArrangement, this.$horizontalArrangement, this.$reverseLayout, lazyLayoutMeasureScope, this.$state.getItemAnimator$foundation(), this.$beyondBoundsItemCount, calculateLazyLayoutPinnedIndices, z, lazyLayoutMeasureScope.isLookingAhead(), this.$coroutineScope, this.$state.m1190getPlacementScopeInvalidatorzYiylxw$foundation(), this.$graphicsContext, this.$stickyItemsPlacement, !this.$state.getSkipItemPlacementAnimation$foundation(), new Function3() { // from class: androidx.compose.foundation.lazy.LazyListKt$rememberLazyListMeasurePolicy$1$1$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function3
+            LazyListMeasureResult m1179measureLazyListpIk1_oM = LazyListMeasureKt.m1179measureLazyListpIk1_oM(itemCount, lazyListMeasuredItemProvider2, i11, i3, i9, i10, updateScrollPositionIfTheFirstItemWasMoved$foundation, firstVisibleItemScrollOffset, scrollToBeConsumed$foundation, m8132offsetNN6EwU, this.$isVertical, this.$verticalArrangement, this.$horizontalArrangement, this.$reverseLayout, lazyLayoutMeasureScope, this.$state.getItemAnimator$foundation(), this.$beyondBoundsItemCount, calculateLazyLayoutPinnedIndices, z, lazyLayoutMeasureScope.isLookingAhead(), this.$coroutineScope, this.$state.m1190getPlacementScopeInvalidatorzYiylxw$foundation(), this.$graphicsContext, this.$stickyItemsPlacement, !this.$state.getSkipItemPlacementAnimation$foundation(), new Function3() {
+                @Override
                 public final Object invoke(Object obj, Object obj2, Object obj3) {
                     MeasureResult layout;
                     Function1 function1 = (Function1) obj3;

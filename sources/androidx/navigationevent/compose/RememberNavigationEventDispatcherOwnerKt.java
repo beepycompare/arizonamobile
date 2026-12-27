@@ -10,9 +10,7 @@ import androidx.navigationevent.NavigationEventDispatcherOwner;
 import kotlin.Metadata;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
-/* compiled from: RememberNavigationEventDispatcherOwner.kt */
 @Metadata(d1 = {"\u0000\u0010\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\u001a#\u0010\u0000\u001a\u00020\u00012\b\b\u0002\u0010\u0002\u001a\u00020\u00032\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0001H\u0007¢\u0006\u0002\u0010\u0005¨\u0006\u0006"}, d2 = {"rememberNavigationEventDispatcherOwner", "Landroidx/navigationevent/NavigationEventDispatcherOwner;", "enabled", "", "parent", "(ZLandroidx/navigationevent/NavigationEventDispatcherOwner;Landroidx/compose/runtime/Composer;II)Landroidx/navigationevent/NavigationEventDispatcherOwner;", "navigationevent-compose"}, k = 2, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class RememberNavigationEventDispatcherOwnerKt {
     public static final NavigationEventDispatcherOwner rememberNavigationEventDispatcherOwner(boolean z, NavigationEventDispatcherOwner navigationEventDispatcherOwner, Composer composer, int i, int i2) {
         ComposerKt.sourceInformationMarkerStart(composer, -336636597, "C(rememberNavigationEventDispatcherOwner)N(enabled,parent)61@3115L7,67@3406L325,76@3761L39,76@3737L63,79@3907L43,79@3873L77,81@3963L124:RememberNavigationEventDispatcherOwner.kt#wc8b4r");
@@ -56,8 +54,8 @@ public final class RememberNavigationEventDispatcherOwnerKt {
             boolean changedInstance2 = composer.changedInstance(navigationEventDispatcher);
             Object rememberedValue3 = composer.rememberedValue();
             if (changedInstance2 || rememberedValue3 == Composer.Companion.getEmpty()) {
-                rememberedValue3 = new Function1() { // from class: androidx.navigationevent.compose.RememberNavigationEventDispatcherOwnerKt$$ExternalSyntheticLambda0
-                    @Override // kotlin.jvm.functions.Function1
+                rememberedValue3 = new Function1() {
+                    @Override
                     public final Object invoke(Object obj) {
                         return RememberNavigationEventDispatcherOwnerKt.rememberNavigationEventDispatcherOwner$lambda$5$lambda$4(NavigationEventDispatcher.this, (DisposableEffectScope) obj);
                     }
@@ -84,10 +82,9 @@ public final class RememberNavigationEventDispatcherOwnerKt {
         throw new IllegalStateException("No NavigationEventDispatcherOwner provided in LocalNavigationEventDispatcherOwner. If you intended to create a root dispatcher, explicitly pass null as the parent.".toString());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final DisposableEffectResult rememberNavigationEventDispatcherOwner$lambda$5$lambda$4(final NavigationEventDispatcher navigationEventDispatcher, DisposableEffectScope disposableEffectScope) {
-        return new DisposableEffectResult() { // from class: androidx.navigationevent.compose.RememberNavigationEventDispatcherOwnerKt$rememberNavigationEventDispatcherOwner$lambda$5$lambda$4$$inlined$onDispose$1
-            @Override // androidx.compose.runtime.DisposableEffectResult
+    static final DisposableEffectResult rememberNavigationEventDispatcherOwner$lambda$5$lambda$4(final NavigationEventDispatcher navigationEventDispatcher, DisposableEffectScope disposableEffectScope) {
+        return new DisposableEffectResult() {
+            @Override
             public void dispose() {
                 NavigationEventDispatcher.this.dispose();
             }

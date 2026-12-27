@@ -6,12 +6,10 @@ import dagger.hilt.EntryPoints;
 import dagger.hilt.android.internal.builders.ServiceComponentBuilder;
 import dagger.hilt.internal.GeneratedComponentManager;
 import dagger.hilt.internal.Preconditions;
-/* loaded from: classes5.dex */
 public final class ServiceComponentManager implements GeneratedComponentManager<Object> {
     private Object component;
     private final Service service;
 
-    /* loaded from: classes5.dex */
     public interface ServiceComponentBuilderEntryPoint {
         ServiceComponentBuilder serviceComponentBuilder();
     }
@@ -20,7 +18,7 @@ public final class ServiceComponentManager implements GeneratedComponentManager<
         this.service = service;
     }
 
-    @Override // dagger.hilt.internal.GeneratedComponentManager
+    @Override
     public Object generatedComponent() {
         if (this.component == null) {
             this.component = createComponent();

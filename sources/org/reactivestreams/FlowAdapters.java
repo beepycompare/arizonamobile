@@ -2,7 +2,6 @@ package org.reactivestreams;
 
 import java.util.Objects;
 import java.util.concurrent.Flow;
-/* loaded from: classes6.dex */
 public final class FlowAdapters {
     private FlowAdapters() {
         throw new IllegalStateException("No instances!");
@@ -74,7 +73,6 @@ public final class FlowAdapters {
         return new ReactiveToFlowSubscriber(subscriber);
     }
 
-    /* loaded from: classes6.dex */
     static final class FlowToReactiveSubscription implements Flow.Subscription {
         final Subscription reactiveStreams;
 
@@ -82,18 +80,17 @@ public final class FlowAdapters {
             this.reactiveStreams = subscription;
         }
 
-        @Override // java.util.concurrent.Flow.Subscription
+        @Override
         public void request(long j) {
             this.reactiveStreams.request(j);
         }
 
-        @Override // java.util.concurrent.Flow.Subscription
+        @Override
         public void cancel() {
             this.reactiveStreams.cancel();
         }
     }
 
-    /* loaded from: classes6.dex */
     static final class ReactiveToFlowSubscription implements Subscription {
         final Flow.Subscription flow;
 
@@ -101,18 +98,17 @@ public final class FlowAdapters {
             this.flow = subscription;
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             this.flow.request(j);
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             this.flow.cancel();
         }
     }
 
-    /* loaded from: classes6.dex */
     static final class FlowToReactiveSubscriber<T> implements Flow.Subscriber<T> {
         final Subscriber<? super T> reactiveStreams;
 
@@ -120,28 +116,27 @@ public final class FlowAdapters {
             this.reactiveStreams = subscriber;
         }
 
-        @Override // java.util.concurrent.Flow.Subscriber
+        @Override
         public void onSubscribe(Flow.Subscription subscription) {
             this.reactiveStreams.onSubscribe(subscription == null ? null : new ReactiveToFlowSubscription(subscription));
         }
 
-        @Override // java.util.concurrent.Flow.Subscriber
+        @Override
         public void onNext(T t) {
             this.reactiveStreams.onNext(t);
         }
 
-        @Override // java.util.concurrent.Flow.Subscriber
+        @Override
         public void onError(Throwable th) {
             this.reactiveStreams.onError(th);
         }
 
-        @Override // java.util.concurrent.Flow.Subscriber
+        @Override
         public void onComplete() {
             this.reactiveStreams.onComplete();
         }
     }
 
-    /* loaded from: classes6.dex */
     static final class ReactiveToFlowSubscriber<T> implements Subscriber<T> {
         final Flow.Subscriber<? super T> flow;
 
@@ -149,28 +144,27 @@ public final class FlowAdapters {
             this.flow = subscriber;
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             this.flow.onSubscribe(subscription == null ? null : new FlowToReactiveSubscription(subscription));
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             this.flow.onNext(t);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             this.flow.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             this.flow.onComplete();
         }
     }
 
-    /* loaded from: classes6.dex */
     static final class ReactiveToFlowProcessor<T, U> implements Processor<T, U> {
         final Flow.Processor<? super T, ? extends U> flow;
 
@@ -178,33 +172,32 @@ public final class FlowAdapters {
             this.flow = processor;
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             this.flow.onSubscribe(subscription == null ? null : new FlowToReactiveSubscription(subscription));
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             this.flow.onNext(t);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             this.flow.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             this.flow.onComplete();
         }
 
-        @Override // org.reactivestreams.Publisher
+        @Override
         public void subscribe(Subscriber<? super U> subscriber) {
             this.flow.subscribe(subscriber == null ? null : new FlowToReactiveSubscriber(subscriber));
         }
     }
 
-    /* loaded from: classes6.dex */
     static final class FlowToReactiveProcessor<T, U> implements Flow.Processor<T, U> {
         final Processor<? super T, ? extends U> reactiveStreams;
 
@@ -212,33 +205,32 @@ public final class FlowAdapters {
             this.reactiveStreams = processor;
         }
 
-        @Override // java.util.concurrent.Flow.Subscriber
+        @Override
         public void onSubscribe(Flow.Subscription subscription) {
             this.reactiveStreams.onSubscribe(subscription == null ? null : new ReactiveToFlowSubscription(subscription));
         }
 
-        @Override // java.util.concurrent.Flow.Subscriber
+        @Override
         public void onNext(T t) {
             this.reactiveStreams.onNext(t);
         }
 
-        @Override // java.util.concurrent.Flow.Subscriber
+        @Override
         public void onError(Throwable th) {
             this.reactiveStreams.onError(th);
         }
 
-        @Override // java.util.concurrent.Flow.Subscriber
+        @Override
         public void onComplete() {
             this.reactiveStreams.onComplete();
         }
 
-        @Override // java.util.concurrent.Flow.Publisher
+        @Override
         public void subscribe(Flow.Subscriber<? super U> subscriber) {
             this.reactiveStreams.subscribe(subscriber == null ? null : new ReactiveToFlowSubscriber(subscriber));
         }
     }
 
-    /* loaded from: classes6.dex */
     static final class ReactivePublisherFromFlow<T> implements Publisher<T> {
         final Flow.Publisher<? extends T> flow;
 
@@ -246,13 +238,12 @@ public final class FlowAdapters {
             this.flow = publisher;
         }
 
-        @Override // org.reactivestreams.Publisher
+        @Override
         public void subscribe(Subscriber<? super T> subscriber) {
             this.flow.subscribe(subscriber == null ? null : new FlowToReactiveSubscriber(subscriber));
         }
     }
 
-    /* loaded from: classes6.dex */
     static final class FlowPublisherFromReactive<T> implements Flow.Publisher<T> {
         final Publisher<? extends T> reactiveStreams;
 
@@ -260,7 +251,7 @@ public final class FlowAdapters {
             this.reactiveStreams = publisher;
         }
 
-        @Override // java.util.concurrent.Flow.Publisher
+        @Override
         public void subscribe(Flow.Subscriber<? super T> subscriber) {
             this.reactiveStreams.subscribe(subscriber == null ? null : new ReactiveToFlowSubscriber(subscriber));
         }

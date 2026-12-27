@@ -1,7 +1,6 @@
 package com.google.firebase.crashlytics.internal.model;
 
 import com.google.firebase.crashlytics.internal.model.CrashlyticsReport;
-/* loaded from: classes4.dex */
 final class AutoValue_CrashlyticsReport_Session_Event extends CrashlyticsReport.Session.Event {
     private final CrashlyticsReport.Session.Event.Application app;
     private final CrashlyticsReport.Session.Event.Device device;
@@ -19,32 +18,32 @@ final class AutoValue_CrashlyticsReport_Session_Event extends CrashlyticsReport.
         this.rollouts = rolloutsState;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event
+    @Override
     public long getTimestamp() {
         return this.timestamp;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event
+    @Override
     public String getType() {
         return this.type;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event
+    @Override
     public CrashlyticsReport.Session.Event.Application getApp() {
         return this.app;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event
+    @Override
     public CrashlyticsReport.Session.Event.Device getDevice() {
         return this.device;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event
+    @Override
     public CrashlyticsReport.Session.Event.Log getLog() {
         return this.log;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event
+    @Override
     public CrashlyticsReport.Session.Event.RolloutsState getRollouts() {
         return this.rollouts;
     }
@@ -77,14 +76,12 @@ final class AutoValue_CrashlyticsReport_Session_Event extends CrashlyticsReport.
         return hashCode2 ^ (rolloutsState != null ? rolloutsState.hashCode() : 0);
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event
+    @Override
     public CrashlyticsReport.Session.Event.Builder toBuilder() {
         return new Builder(this);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class Builder extends CrashlyticsReport.Session.Event.Builder {
+    static final class Builder extends CrashlyticsReport.Session.Event.Builder {
         private CrashlyticsReport.Session.Event.Application app;
         private CrashlyticsReport.Session.Event.Device device;
         private CrashlyticsReport.Session.Event.Log log;
@@ -93,8 +90,7 @@ final class AutoValue_CrashlyticsReport_Session_Event extends CrashlyticsReport.
         private long timestamp;
         private String type;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public Builder() {
+        Builder() {
         }
 
         private Builder(CrashlyticsReport.Session.Event event) {
@@ -107,14 +103,14 @@ final class AutoValue_CrashlyticsReport_Session_Event extends CrashlyticsReport.
             this.set$0 = (byte) 1;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Builder
+        @Override
         public CrashlyticsReport.Session.Event.Builder setTimestamp(long j) {
             this.timestamp = j;
             this.set$0 = (byte) (this.set$0 | 1);
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Builder
+        @Override
         public CrashlyticsReport.Session.Event.Builder setType(String str) {
             if (str == null) {
                 throw new NullPointerException("Null type");
@@ -123,7 +119,7 @@ final class AutoValue_CrashlyticsReport_Session_Event extends CrashlyticsReport.
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Builder
+        @Override
         public CrashlyticsReport.Session.Event.Builder setApp(CrashlyticsReport.Session.Event.Application application) {
             if (application == null) {
                 throw new NullPointerException("Null app");
@@ -132,7 +128,7 @@ final class AutoValue_CrashlyticsReport_Session_Event extends CrashlyticsReport.
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Builder
+        @Override
         public CrashlyticsReport.Session.Event.Builder setDevice(CrashlyticsReport.Session.Event.Device device) {
             if (device == null) {
                 throw new NullPointerException("Null device");
@@ -141,19 +137,19 @@ final class AutoValue_CrashlyticsReport_Session_Event extends CrashlyticsReport.
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Builder
+        @Override
         public CrashlyticsReport.Session.Event.Builder setLog(CrashlyticsReport.Session.Event.Log log) {
             this.log = log;
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Builder
+        @Override
         public CrashlyticsReport.Session.Event.Builder setRollouts(CrashlyticsReport.Session.Event.RolloutsState rolloutsState) {
             this.rollouts = rolloutsState;
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Builder
+        @Override
         public CrashlyticsReport.Session.Event build() {
             if (this.set$0 != 1 || this.type == null || this.app == null || this.device == null) {
                 StringBuilder sb = new StringBuilder();

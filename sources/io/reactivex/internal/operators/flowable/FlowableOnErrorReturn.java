@@ -8,7 +8,6 @@ import io.reactivex.functions.Function;
 import io.reactivex.internal.functions.ObjectHelper;
 import io.reactivex.internal.subscribers.SinglePostCompleteSubscriber;
 import org.reactivestreams.Subscriber;
-/* loaded from: classes5.dex */
 public final class FlowableOnErrorReturn<T> extends AbstractFlowableWithUpstream<T, T> {
     final Function<? super Throwable, ? extends T> valueSupplier;
 
@@ -17,12 +16,11 @@ public final class FlowableOnErrorReturn<T> extends AbstractFlowableWithUpstream
         this.valueSupplier = function;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super T> subscriber) {
         this.source.subscribe((FlowableSubscriber) new OnErrorReturnSubscriber(subscriber, this.valueSupplier));
     }
 
-    /* loaded from: classes5.dex */
     static final class OnErrorReturnSubscriber<T> extends SinglePostCompleteSubscriber<T, T> {
         private static final long serialVersionUID = -3740826063558713822L;
         final Function<? super Throwable, ? extends T> valueSupplier;
@@ -32,13 +30,13 @@ public final class FlowableOnErrorReturn<T> extends AbstractFlowableWithUpstream
             this.valueSupplier = function;
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             this.produced++;
             this.downstream.onNext(t);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             try {
                 complete(ObjectHelper.requireNonNull(this.valueSupplier.apply(th), "The valueSupplier returned a null value"));
@@ -48,7 +46,7 @@ public final class FlowableOnErrorReturn<T> extends AbstractFlowableWithUpstream
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             this.downstream.onComplete();
         }

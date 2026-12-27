@@ -1,6 +1,4 @@
 package io.reactivex.internal.subscribers;
-/* compiled from: QueueDrainSubscriber.java */
-/* loaded from: classes5.dex */
 class QueueDrainSubscriberPad0 {
     volatile long p1;
     volatile long p10;
@@ -17,4 +15,7 @@ class QueueDrainSubscriberPad0 {
     volatile long p7;
     volatile long p8;
     volatile long p9;
+
+    QueueDrainSubscriberPad0() {
+    }
 }

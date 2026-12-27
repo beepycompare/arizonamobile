@@ -28,9 +28,7 @@ import kotlin.Unit;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.DefaultConstructorMarker;
-/* compiled from: ComposeView.android.kt */
 @Metadata(d1 = {"\u0000v\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0012\n\u0002\u0018\u0002\n\u0002\b\u001e\n\u0002\u0018\u0002\n\u0002\b\u0004\b'\u0018\u00002\u00020\u0001B'\b\u0007\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005\u0012\b\b\u0002\u0010\u0006\u001a\u00020\u0007¢\u0006\u0004\b\b\u0010\tJ\u0010\u0010\u001f\u001a\u00020 2\b\u0010!\u001a\u0004\u0018\u00010\fJ\u000e\u0010%\u001a\u00020 2\u0006\u0010&\u001a\u00020'J\r\u00107\u001a\u00020 H'¢\u0006\u0002\u00108J\u0006\u00109\u001a\u00020 J\u0010\u00109\u001a\u00020 2\u0006\u0010\u0018\u001a\u00020\u0017H\u0007J\b\u0010;\u001a\u00020 H\u0002J\f\u0010>\u001a\u00020\f*\u00020\fH\u0002J\b\u0010?\u001a\u00020\fH\u0002J\b\u0010@\u001a\u00020 H\u0002J\b\u0010A\u001a\u00020\u0017H\u0002J\u0018\u0010B\u001a\u00020\u00172\u0006\u0010C\u001a\u00020D2\u0006\u0010E\u001a\u00020\u0017H\u0002J\u0006\u0010F\u001a\u00020 J\b\u0010I\u001a\u00020 H\u0014J\b\u0010J\u001a\u00020 H\u0002J\u0018\u0010K\u001a\u00020 2\u0006\u0010L\u001a\u00020\u00072\u0006\u0010M\u001a\u00020\u0007H\u0004J\u001d\u0010N\u001a\u00020 2\u0006\u0010L\u001a\u00020\u00072\u0006\u0010M\u001a\u00020\u0007H\u0010¢\u0006\u0002\bOJ0\u0010P\u001a\u00020 2\u0006\u0010Q\u001a\u00020)2\u0006\u0010R\u001a\u00020\u00072\u0006\u0010S\u001a\u00020\u00072\u0006\u0010T\u001a\u00020\u00072\u0006\u0010U\u001a\u00020\u0007H\u0004J5\u0010V\u001a\u00020 2\u0006\u0010Q\u001a\u00020)2\u0006\u0010R\u001a\u00020\u00072\u0006\u0010S\u001a\u00020\u00072\u0006\u0010T\u001a\u00020\u00072\u0006\u0010U\u001a\u00020\u0007H\u0010¢\u0006\u0002\bWJ\u0010\u0010X\u001a\u00020 2\u0006\u0010Y\u001a\u00020\u0007H\u0016J\b\u0010[\u001a\u00020)H\u0016J\u0010\u0010\\\u001a\u00020 2\u0006\u0010[\u001a\u00020)H\u0016J\u0012\u0010]\u001a\u00020 2\b\u0010^\u001a\u0004\u0018\u00010DH\u0016J\u001a\u0010]\u001a\u00020 2\b\u0010^\u001a\u0004\u0018\u00010D2\u0006\u0010_\u001a\u00020\u0007H\u0016J\"\u0010]\u001a\u00020 2\b\u0010^\u001a\u0004\u0018\u00010D2\u0006\u0010`\u001a\u00020\u00072\u0006\u0010a\u001a\u00020\u0007H\u0016J\u001c\u0010]\u001a\u00020 2\b\u0010^\u001a\u0004\u0018\u00010D2\b\u0010b\u001a\u0004\u0018\u00010cH\u0016J$\u0010]\u001a\u00020 2\b\u0010^\u001a\u0004\u0018\u00010D2\u0006\u0010_\u001a\u00020\u00072\b\u0010b\u001a\u0004\u0018\u00010cH\u0016J$\u0010d\u001a\u00020)2\b\u0010^\u001a\u0004\u0018\u00010D2\u0006\u0010_\u001a\u00020\u00072\b\u0010b\u001a\u0004\u0018\u00010cH\u0014J,\u0010d\u001a\u00020)2\b\u0010^\u001a\u0004\u0018\u00010D2\u0006\u0010_\u001a\u00020\u00072\b\u0010b\u001a\u0004\u0018\u00010c2\u0006\u0010e\u001a\u00020)H\u0014J\b\u0010f\u001a\u00020)H\u0016R\u0016\u0010\n\u001a\n\u0012\u0004\u0012\u00020\f\u0018\u00010\u000bX\u0082\u000e¢\u0006\u0002\n\u0000R\"\u0010\u000f\u001a\u0004\u0018\u00010\u000e2\b\u0010\r\u001a\u0004\u0018\u00010\u000e@BX\u0082\u000e¢\u0006\b\n\u0000\"\u0004\b\u0010\u0010\u0011R\u0010\u0010\u0012\u001a\u0004\u0018\u00010\u0013X\u0082\u000e¢\u0006\u0002\n\u0000R\"\u0010\u0014\u001a\u0004\u0018\u00010\f2\b\u0010\r\u001a\u0004\u0018\u00010\f@BX\u0082\u000e¢\u0006\b\n\u0000\"\u0004\b\u0015\u0010\u0016R0\u0010\u0018\u001a\u0004\u0018\u00010\u00172\b\u0010\r\u001a\u0004\u0018\u00010\u00178\u0000@@X\u0081\u000e¢\u0006\u0014\n\u0000\u0012\u0004\b\u0019\u0010\u001a\u001a\u0004\b\u001b\u0010\u001c\"\u0004\b\u001d\u0010\u001eR\u001c\u0010\"\u001a\n\u0012\u0004\u0012\u00020 \u0018\u00010#X\u0082\u000e¢\u0006\b\n\u0000\u0012\u0004\b$\u0010\u001aR\u0014\u0010(\u001a\u00020)8TX\u0094\u0004¢\u0006\u0006\u001a\u0004\b*\u0010+R,\u0010,\u001a\u00020)2\u0006\u0010\r\u001a\u00020)8\u0006@FX\u0087\u000e¢\u0006\u0014\n\u0000\u0012\u0004\b-\u0010\u001a\u001a\u0004\b.\u0010+\"\u0004\b/\u00100R$\u00102\u001a\u0002012\u0006\u0010\r\u001a\u0002018F@FX\u0086\u000e¢\u0006\f\u001a\u0004\b3\u00104\"\u0004\b5\u00106R\u000e\u0010:\u001a\u00020)X\u0082\u000e¢\u0006\u0002\n\u0000R\u0018\u0010<\u001a\u00020)*\u00020\f8BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b<\u0010=R\u0011\u0010G\u001a\u00020)8F¢\u0006\u0006\u001a\u0004\bH\u0010+R\u000e\u0010Z\u001a\u00020)X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006g"}, d2 = {"Landroidx/compose/ui/platform/AbstractComposeView;", "Landroid/view/ViewGroup;", "context", "Landroid/content/Context;", "attrs", "Landroid/util/AttributeSet;", "defStyleAttr", "", "<init>", "(Landroid/content/Context;Landroid/util/AttributeSet;I)V", "cachedViewTreeCompositionContext", "Ljava/lang/ref/WeakReference;", "Landroidx/compose/runtime/CompositionContext;", "value", "Landroid/os/IBinder;", "previousAttachedWindowToken", "setPreviousAttachedWindowToken", "(Landroid/os/IBinder;)V", "composition", "Landroidx/compose/runtime/Composition;", "parentContext", "setParentContext", "(Landroidx/compose/runtime/CompositionContext;)V", "Landroidx/compose/ui/platform/ComposeViewContext;", "composeViewContext", "getComposeViewContext$ui$annotations", "()V", "getComposeViewContext$ui", "()Landroidx/compose/ui/platform/ComposeViewContext;", "setComposeViewContext$ui", "(Landroidx/compose/ui/platform/ComposeViewContext;)V", "setParentCompositionContext", "", "parent", "disposeViewCompositionStrategy", "Lkotlin/Function0;", "getDisposeViewCompositionStrategy$annotations", "setViewCompositionStrategy", "strategy", "Landroidx/compose/ui/platform/ViewCompositionStrategy;", "shouldCreateCompositionOnAttachedToWindow", "", "getShouldCreateCompositionOnAttachedToWindow", "()Z", "showLayoutBounds", "getShowLayoutBounds$annotations", "getShowLayoutBounds", "setShowLayoutBounds", "(Z)V", "Landroidx/compose/ui/platform/AutoClearFocusBehavior;", "autoClearFocusBehavior", "getAutoClearFocusBehavior-4UtRPd4", "()I", "setAutoClearFocusBehavior-17tfJxM", "(I)V", "Content", "(Landroidx/compose/runtime/Composer;I)V", "createComposition", "creatingComposition", "checkAddView", "isAlive", "(Landroidx/compose/runtime/CompositionContext;)Z", "cacheIfAlive", "resolveParentCompositionContext", "ensureCompositionCreated", "resolveComposeViewContext", "updateAutoCreatedComposeViewContext", "contextView", "Landroid/view/View;", "existingContext", "disposeComposition", "hasComposition", "getHasComposition", "onAttachedToWindow", "attachedToWindow", "onMeasure", "widthMeasureSpec", "heightMeasureSpec", "internalOnMeasure", "internalOnMeasure$ui", "onLayout", "changed", TtmlNode.LEFT, "top", TtmlNode.RIGHT, "bottom", "internalOnLayout", "internalOnLayout$ui", "onRtlPropertiesChanged", "layoutDirection", "isTransitionGroupSet", "isTransitionGroup", "setTransitionGroup", "addView", "child", FirebaseAnalytics.Param.INDEX, "width", "height", "params", "Landroid/view/ViewGroup$LayoutParams;", "addViewInLayout", "preventRequestLayout", "shouldDelayChildPressedState", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public abstract class AbstractComposeView extends ViewGroup {
     public static final int $stable = 8;
     private WeakReference<CompositionContext> cachedViewTreeCompositionContext;
@@ -51,13 +49,13 @@ public abstract class AbstractComposeView extends ViewGroup {
         this(context, attributeSet, 0, 4, null);
     }
 
-    public static /* synthetic */ void getComposeViewContext$ui$annotations() {
+    public static void getComposeViewContext$ui$annotations() {
     }
 
-    private static /* synthetic */ void getDisposeViewCompositionStrategy$annotations() {
+    private static void getDisposeViewCompositionStrategy$annotations() {
     }
 
-    public static /* synthetic */ void getShowLayoutBounds$annotations() {
+    public static void getShowLayoutBounds$annotations() {
     }
 
     public abstract void Content(Composer composer, int i);
@@ -66,7 +64,7 @@ public abstract class AbstractComposeView extends ViewGroup {
         return true;
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     public boolean shouldDelayChildPressedState() {
         return false;
     }
@@ -79,7 +77,7 @@ public abstract class AbstractComposeView extends ViewGroup {
         this.disposeViewCompositionStrategy = ViewCompositionStrategy.Companion.getDefault().installFor(this);
     }
 
-    public /* synthetic */ AbstractComposeView(Context context, AttributeSet attributeSet, int i, int i2, DefaultConstructorMarker defaultConstructorMarker) {
+    public AbstractComposeView(Context context, AttributeSet attributeSet, int i, int i2, DefaultConstructorMarker defaultConstructorMarker) {
         this(context, (i2 & 2) != 0 ? null : attributeSet, (i2 & 4) != 0 ? 0 : i);
     }
 
@@ -153,14 +151,12 @@ public abstract class AbstractComposeView extends ViewGroup {
         }
     }
 
-    /* renamed from: getAutoClearFocusBehavior-4UtRPd4  reason: not valid java name */
     public final int m7239getAutoClearFocusBehavior4UtRPd4() {
         Object tag = getTag(R.id.auto_clear_focus_behavior_tag);
         AutoClearFocusBehavior autoClearFocusBehavior = tag instanceof AutoClearFocusBehavior ? (AutoClearFocusBehavior) tag : null;
         return autoClearFocusBehavior != null ? autoClearFocusBehavior.m7275unboximpl() : AutoClearFocusBehavior.Companion.m7277getDefault4UtRPd4();
     }
 
-    /* renamed from: setAutoClearFocusBehavior-17tfJxM  reason: not valid java name */
     public final void m7240setAutoClearFocusBehavior17tfJxM(int i) {
         setTag(R.id.auto_clear_focus_behavior_tag, AutoClearFocusBehavior.m7269boximpl(i));
     }
@@ -229,14 +225,13 @@ public abstract class AbstractComposeView extends ViewGroup {
                 if (composeViewContext == null) {
                     composeViewContext = resolveComposeViewContext();
                 }
-                this.composition = Wrapper_androidKt.setContent(this, composeViewContext, ComposableLambdaKt.composableLambdaInstance(1003123809, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.ui.platform.AbstractComposeView$ensureCompositionCreated$1$1
-                    /* JADX INFO: Access modifiers changed from: package-private */
+                this.composition = Wrapper_androidKt.setContent(this, composeViewContext, ComposableLambdaKt.composableLambdaInstance(1003123809, true, new Function2<Composer, Integer, Unit>() {
                     {
                         super(2);
                     }
 
-                    @Override // kotlin.jvm.functions.Function2
-                    public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+                    @Override
+                    public Unit invoke(Composer composer, Integer num) {
                         invoke(composer, num.intValue());
                         return Unit.INSTANCE;
                     }
@@ -264,59 +259,93 @@ public abstract class AbstractComposeView extends ViewGroup {
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:13:0x002c  */
-    /* JADX WARN: Removed duplicated region for block: B:39:0x007c  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private final ComposeViewContext resolveComposeViewContext() {
-        ComposeViewContext composeViewContext;
-        View findViewTreeComposeViewRoot;
-        ComposeViewContext composeViewContext2;
-        ViewModelStoreOwner viewModelStoreOwner;
-        if (getChildCount() != 0) {
-            View childAt = getChildAt(0);
-            AndroidComposeView androidComposeView = childAt instanceof AndroidComposeView ? (AndroidComposeView) childAt : null;
-            if (androidComposeView != null) {
-                composeViewContext = androidComposeView.getComposeViewContext();
-                findViewTreeComposeViewRoot = ComposeView_androidKt.findViewTreeComposeViewRoot(this);
-                composeViewContext2 = ComposeView_androidKt.getComposeViewContext(findViewTreeComposeViewRoot);
-                if (composeViewContext2 != null) {
-                    CompositionContext resolveParentCompositionContext = resolveParentCompositionContext();
-                    LifecycleOwner lifecycleOwner = ViewTreeLifecycleOwner.get(findViewTreeComposeViewRoot);
-                    if (lifecycleOwner == null) {
-                        lifecycleOwner = composeViewContext != null ? composeViewContext.getLifecycleOwner$ui() : null;
-                        if (lifecycleOwner == null) {
-                            throw new IllegalStateException("Composed into the View which doesn't propagate ViewTreeLifecycleOwner!");
-                        }
-                    }
-                    LifecycleOwner lifecycleOwner2 = lifecycleOwner;
-                    SavedStateRegistryOwner savedStateRegistryOwner = ViewTreeSavedStateRegistryOwner.get(findViewTreeComposeViewRoot);
-                    if (savedStateRegistryOwner == null) {
-                        savedStateRegistryOwner = composeViewContext != null ? composeViewContext.getSavedStateRegistryOwner$ui() : null;
-                        if (savedStateRegistryOwner == null) {
-                            throw new IllegalStateException("Composed into the View which doesn't propagate ViewTreeSavedStateRegistryOwner!");
-                        }
-                    }
-                    SavedStateRegistryOwner savedStateRegistryOwner2 = savedStateRegistryOwner;
-                    ViewModelStoreOwner viewModelStoreOwner2 = ViewTreeViewModelStoreOwner.get(findViewTreeComposeViewRoot);
-                    if (viewModelStoreOwner2 == null) {
-                        viewModelStoreOwner = composeViewContext != null ? composeViewContext.getViewModelStoreOwner$ui() : null;
-                    } else {
-                        viewModelStoreOwner = viewModelStoreOwner2;
-                    }
-                    ComposeViewContext composeViewContext3 = new ComposeViewContext(findViewTreeComposeViewRoot, resolveParentCompositionContext, lifecycleOwner2, savedStateRegistryOwner2, viewModelStoreOwner);
-                    ComposeView_androidKt.setComposeViewContext(findViewTreeComposeViewRoot, composeViewContext3);
-                    return composeViewContext3;
-                }
-                return updateAutoCreatedComposeViewContext(findViewTreeComposeViewRoot, composeViewContext2);
-            }
-        }
-        composeViewContext = null;
-        findViewTreeComposeViewRoot = ComposeView_androidKt.findViewTreeComposeViewRoot(this);
-        composeViewContext2 = ComposeView_androidKt.getComposeViewContext(findViewTreeComposeViewRoot);
-        if (composeViewContext2 != null) {
-        }
+    private final androidx.compose.ui.platform.ComposeViewContext resolveComposeViewContext() {
+        /*
+            r9 = this;
+            r0 = r9
+            android.view.ViewGroup r0 = (android.view.ViewGroup) r0
+            int r0 = r0.getChildCount()
+            r1 = 0
+            if (r0 != 0) goto Lc
+        La:
+            r0 = r1
+            goto L1f
+        Lc:
+            r0 = 0
+            android.view.View r0 = r9.getChildAt(r0)
+            boolean r2 = r0 instanceof androidx.compose.ui.platform.AndroidComposeView
+            if (r2 == 0) goto L18
+            androidx.compose.ui.platform.AndroidComposeView r0 = (androidx.compose.ui.platform.AndroidComposeView) r0
+            goto L19
+        L18:
+            r0 = r1
+        L19:
+            if (r0 == 0) goto La
+            androidx.compose.ui.platform.ComposeViewContext r0 = r0.getComposeViewContext()
+        L1f:
+            r2 = r9
+            android.view.View r2 = (android.view.View) r2
+            android.view.View r4 = androidx.compose.ui.platform.ComposeView_androidKt.access$findViewTreeComposeViewRoot(r2)
+            androidx.compose.ui.platform.ComposeViewContext r2 = androidx.compose.ui.platform.ComposeView_androidKt.getComposeViewContext(r4)
+            if (r2 != 0) goto L7c
+            androidx.compose.runtime.CompositionContext r5 = r9.resolveParentCompositionContext()
+            androidx.lifecycle.LifecycleOwner r9 = androidx.lifecycle.ViewTreeLifecycleOwner.get(r4)
+            if (r9 != 0) goto L49
+            if (r0 == 0) goto L3d
+            androidx.lifecycle.LifecycleOwner r9 = r0.getLifecycleOwner$ui()
+            goto L3e
+        L3d:
+            r9 = r1
+        L3e:
+            if (r9 == 0) goto L41
+            goto L49
+        L41:
+            java.lang.IllegalStateException r9 = new java.lang.IllegalStateException
+            java.lang.String r0 = "Composed into the View which doesn't propagate ViewTreeLifecycleOwner!"
+            r9.<init>(r0)
+            throw r9
+        L49:
+            r6 = r9
+            androidx.savedstate.SavedStateRegistryOwner r9 = androidx.savedstate.ViewTreeSavedStateRegistryOwner.get(r4)
+            if (r9 != 0) goto L63
+            if (r0 == 0) goto L57
+            androidx.savedstate.SavedStateRegistryOwner r9 = r0.getSavedStateRegistryOwner$ui()
+            goto L58
+        L57:
+            r9 = r1
+        L58:
+            if (r9 == 0) goto L5b
+            goto L63
+        L5b:
+            java.lang.IllegalStateException r9 = new java.lang.IllegalStateException
+            java.lang.String r0 = "Composed into the View which doesn't propagate ViewTreeSavedStateRegistryOwner!"
+            r9.<init>(r0)
+            throw r9
+        L63:
+            r7 = r9
+            androidx.lifecycle.ViewModelStoreOwner r9 = androidx.lifecycle.ViewTreeViewModelStoreOwner.get(r4)
+            if (r9 != 0) goto L72
+            if (r0 == 0) goto L70
+            androidx.lifecycle.ViewModelStoreOwner r1 = r0.getViewModelStoreOwner$ui()
+        L70:
+            r8 = r1
+            goto L73
+        L72:
+            r8 = r9
+        L73:
+            androidx.compose.ui.platform.ComposeViewContext r3 = new androidx.compose.ui.platform.ComposeViewContext
+            r3.<init>(r4, r5, r6, r7, r8)
+            androidx.compose.ui.platform.ComposeView_androidKt.setComposeViewContext(r4, r3)
+            return r3
+        L7c:
+            androidx.compose.ui.platform.ComposeViewContext r9 = r9.updateAutoCreatedComposeViewContext(r4, r2)
+            return r9
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.ui.platform.AbstractComposeView.resolveComposeViewContext():androidx.compose.ui.platform.ComposeViewContext");
     }
 
     private final ComposeViewContext updateAutoCreatedComposeViewContext(View view, ComposeViewContext composeViewContext) {
@@ -360,13 +389,12 @@ public abstract class AbstractComposeView extends ViewGroup {
         return this.composition != null;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // android.view.ViewGroup, android.view.View
-    public void onAttachedToWindow() {
+    @Override
+    protected void onAttachedToWindow() {
         super.onAttachedToWindow();
         if (WindowRecomposer_androidKt.getContentChild(this).getParent() == null) {
-            getHandler().postAtFrontOfQueue(new Runnable() { // from class: androidx.compose.ui.platform.AbstractComposeView$$ExternalSyntheticLambda0
-                @Override // java.lang.Runnable
+            getHandler().postAtFrontOfQueue(new Runnable() {
+                @Override
                 public final void run() {
                     AbstractComposeView.this.attachedToWindow();
                 }
@@ -376,7 +404,6 @@ public abstract class AbstractComposeView extends ViewGroup {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void attachedToWindow() {
         View findViewTreeComposeViewRoot;
         if (isAttachedToWindow()) {
@@ -401,7 +428,7 @@ public abstract class AbstractComposeView extends ViewGroup {
         }
     }
 
-    @Override // android.view.View
+    @Override
     protected final void onMeasure(int i, int i2) {
         ensureCompositionCreated();
         internalOnMeasure$ui(i, i2);
@@ -417,7 +444,7 @@ public abstract class AbstractComposeView extends ViewGroup {
         setMeasuredDimension(childAt.getMeasuredWidth() + getPaddingLeft() + getPaddingRight(), childAt.getMeasuredHeight() + getPaddingTop() + getPaddingBottom());
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         internalOnLayout$ui(z, i, i2, i3, i4);
     }
@@ -429,7 +456,7 @@ public abstract class AbstractComposeView extends ViewGroup {
         }
     }
 
-    @Override // android.view.View
+    @Override
     public void onRtlPropertiesChanged(int i) {
         View childAt = getChildAt(0);
         if (childAt != null) {
@@ -437,54 +464,54 @@ public abstract class AbstractComposeView extends ViewGroup {
         }
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     public boolean isTransitionGroup() {
         return !this.isTransitionGroupSet || super.isTransitionGroup();
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     public void setTransitionGroup(boolean z) {
         super.setTransitionGroup(z);
         this.isTransitionGroupSet = true;
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     public void addView(View view) {
         checkAddView();
         super.addView(view);
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     public void addView(View view, int i) {
         checkAddView();
         super.addView(view, i);
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     public void addView(View view, int i, int i2) {
         checkAddView();
         super.addView(view, i, i2);
     }
 
-    @Override // android.view.ViewGroup, android.view.ViewManager
+    @Override
     public void addView(View view, ViewGroup.LayoutParams layoutParams) {
         checkAddView();
         super.addView(view, layoutParams);
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     public void addView(View view, int i, ViewGroup.LayoutParams layoutParams) {
         checkAddView();
         super.addView(view, i, layoutParams);
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     protected boolean addViewInLayout(View view, int i, ViewGroup.LayoutParams layoutParams) {
         checkAddView();
         return super.addViewInLayout(view, i, layoutParams);
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     protected boolean addViewInLayout(View view, int i, ViewGroup.LayoutParams layoutParams, boolean z) {
         checkAddView();
         return super.addViewInLayout(view, i, layoutParams, z);

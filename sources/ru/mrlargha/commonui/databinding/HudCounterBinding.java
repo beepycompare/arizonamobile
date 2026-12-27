@@ -8,7 +8,6 @@ import android.widget.ImageView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class HudCounterBinding implements ViewBinding {
     public final HudCounterItemBinding firstItem;
     public final ImageView ivBg;
@@ -22,7 +21,7 @@ public final class HudCounterBinding implements ViewBinding {
         this.secondItem = secondItem;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

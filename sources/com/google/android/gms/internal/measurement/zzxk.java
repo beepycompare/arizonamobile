@@ -2,14 +2,14 @@ package com.google.android.gms.internal.measurement;
 
 import androidx.collection.SieveCacheKt;
 import java.util.concurrent.atomic.AtomicLong;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 final class zzxk extends zzyq {
     private static final zzyf zza = new zzxj();
     private final AtomicLong zzb = new AtomicLong(SieveCacheKt.NodeLinkMask);
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static zzyq zza(zzzj zzzjVar, zzyd zzydVar) {
+    zzxk() {
+    }
+
+    static zzyq zza(zzzj zzzjVar, zzyd zzydVar) {
         Integer num = (Integer) zzzjVar.zzd(zzxx.zzb);
         if (num == null) {
             return null;
@@ -18,7 +18,7 @@ final class zzxk extends zzyq {
         return zzxkVar.zzb.incrementAndGet() >= ((long) num.intValue()) ? zzxkVar : zzc;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzyq
+    @Override
     public final void zzb() {
         this.zzb.set(0L);
     }

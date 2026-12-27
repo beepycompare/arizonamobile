@@ -14,7 +14,6 @@ import io.reactivex.observers.DisposableObserver;
 import io.reactivex.observers.SerializedObserver;
 import java.util.Collection;
 import java.util.concurrent.Callable;
-/* loaded from: classes5.dex */
 public final class ObservableBufferExactBoundary<T, U extends Collection<? super T>, B> extends AbstractObservableWithUpstream<T, U> {
     final ObservableSource<B> boundary;
     final Callable<U> bufferSupplier;
@@ -25,12 +24,11 @@ public final class ObservableBufferExactBoundary<T, U extends Collection<? super
         this.bufferSupplier = callable;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     protected void subscribeActual(Observer<? super U> observer) {
         this.source.subscribe(new BufferExactBoundaryObserver(new SerializedObserver(observer), this.bufferSupplier, this.boundary));
     }
 
-    /* loaded from: classes5.dex */
     static final class BufferExactBoundaryObserver<T, U extends Collection<? super T>, B> extends QueueDrainObserver<T, U, U> implements Observer<T>, Disposable {
         final ObservableSource<B> boundary;
         U buffer;
@@ -38,9 +36,8 @@ public final class ObservableBufferExactBoundary<T, U extends Collection<? super
         Disposable other;
         Disposable upstream;
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // io.reactivex.internal.observers.QueueDrainObserver, io.reactivex.internal.util.ObservableQueueDrain
-        public /* bridge */ /* synthetic */ void accept(Observer observer, Object obj) {
+        @Override
+        public void accept(Observer observer, Object obj) {
             accept((Observer<? super Observer>) observer, (Observer) ((Collection) obj));
         }
 
@@ -50,7 +47,7 @@ public final class ObservableBufferExactBoundary<T, U extends Collection<? super
             this.boundary = observableSource;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -72,7 +69,7 @@ public final class ObservableBufferExactBoundary<T, U extends Collection<? super
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             synchronized (this) {
                 U u = this.buffer;
@@ -83,13 +80,13 @@ public final class ObservableBufferExactBoundary<T, U extends Collection<? super
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             dispose();
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             synchronized (this) {
                 U u = this.buffer;
@@ -105,7 +102,7 @@ public final class ObservableBufferExactBoundary<T, U extends Collection<? super
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             if (this.cancelled) {
                 return;
@@ -118,7 +115,7 @@ public final class ObservableBufferExactBoundary<T, U extends Collection<? super
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.cancelled;
         }
@@ -146,7 +143,6 @@ public final class ObservableBufferExactBoundary<T, U extends Collection<? super
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class BufferBoundaryObserver<T, U extends Collection<? super T>, B> extends DisposableObserver<B> {
         final BufferExactBoundaryObserver<T, U, B> parent;
 
@@ -154,17 +150,17 @@ public final class ObservableBufferExactBoundary<T, U extends Collection<? super
             this.parent = bufferExactBoundaryObserver;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(B b) {
             this.parent.next();
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             this.parent.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             this.parent.onComplete();
         }

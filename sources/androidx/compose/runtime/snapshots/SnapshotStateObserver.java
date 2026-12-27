@@ -40,9 +40,7 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.TypeIntrinsics;
-/* compiled from: SnapshotStateObserver.kt */
 @Metadata(d1 = {"\u0000j\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\"\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u0001\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\t\n\u0002\b\u0014\b\u0007\u0018\u00002\u00020\u0001:\u0001>B0\u0012'\u0010\u0002\u001a#\u0012\u0019\u0012\u0017\u0012\u0004\u0012\u00020\u00050\u0004¢\u0006\f\b\u0006\u0012\b\b\u0007\u0012\u0004\b\b(\b\u0012\u0004\u0012\u00020\u00050\u0003¢\u0006\u0004\b\t\u0010\nJ\b\u0010\u0015\u001a\u00020\u0010H\u0002J\b\u0010\u0016\u001a\u00020\u0005H\u0002J\u0016\u0010\u0017\u001a\u00020\u00052\f\u0010\u0018\u001a\b\u0012\u0004\u0012\u00020\u00010\u0013H\u0002J\u0010\u0010\u0019\u001a\n\u0012\u0004\u0012\u00020\u0001\u0018\u00010\u0013H\u0002J\b\u0010\u001a\u001a\u00020\u001bH\u0002J\u001d\u0010#\u001a\u00020\u00052\u0012\u0010$\u001a\u000e\u0012\u0004\u0012\u00020\u001f\u0012\u0004\u0012\u00020\u00050\u0003H\u0082\bJ\u001d\u0010%\u001a\u00020\u00052\u0012\u0010$\u001a\u000e\u0012\u0004\u0012\u00020\u001f\u0012\u0004\u0012\u00020\u00100\u0003H\u0082\bJ?\u0010,\u001a\u00020\u0005\"\b\b\u0000\u0010-*\u00020\u00012\u0006\u0010.\u001a\u0002H-2\u0012\u0010/\u001a\u000e\u0012\u0004\u0012\u0002H-\u0012\u0004\u0012\u00020\u00050\u00032\f\u0010$\u001a\b\u0012\u0004\u0012\u00020\u00050\u0004¢\u0006\u0002\u00100J/\u00101\u001a\u0002H-\"\u0004\b\u0000\u0010-2\f\u0010$\u001a\b\u0012\u0004\u0012\u0002H-0\u0004H\u0082\b\u0082\u0002\n\n\b\b\u0001\u0012\u0002\u0010\u0001 \u0001¢\u0006\u0002\u00102J\u0016\u00103\u001a\u00020\u00052\f\u0010$\u001a\b\u0012\u0004\u0012\u00020\u00050\u0004H\u0007J\u000e\u00104\u001a\u00020\u00052\u0006\u0010.\u001a\u00020\u0001J)\u00105\u001a\u00020\u00052!\u00106\u001a\u001d\u0012\u0013\u0012\u00110\u0001¢\u0006\f\b\u0006\u0012\b\b\u0007\u0012\u0004\b\b(.\u0012\u0004\u0012\u00020\u00100\u0003J\u0006\u00107\u001a\u00020\u0005J\u0006\u00108\u001a\u00020\u0005J\u001e\u00109\u001a\u00020\u00052\f\u0010:\u001a\b\u0012\u0004\u0012\u00020\u00010\u00132\u0006\u0010;\u001a\u00020\u0014H\u0007J\u0006\u00104\u001a\u00020\u0005J&\u0010<\u001a\u00020\u001f\"\b\b\u0000\u0010-*\u00020\u00012\u0012\u0010=\u001a\u000e\u0012\u0004\u0012\u0002H-\u0012\u0004\u0012\u00020\u00050\u0003H\u0002R/\u0010\u0002\u001a#\u0012\u0019\u0012\u0017\u0012\u0004\u0012\u00020\u00050\u0004¢\u0006\f\b\u0006\u0012\b\b\u0007\u0012\u0004\b\b(\b\u0012\u0004\u0012\u00020\u00050\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R$\u0010\u000b\u001a\u0016\u0012\u0006\u0012\u0004\u0018\u00010\u00010\fj\n\u0012\u0006\u0012\u0004\u0018\u00010\u0001`\rX\u0082\u0004¢\u0006\u0004\n\u0002\u0010\u000eR\u000e\u0010\u000f\u001a\u00020\u0010X\u0082\u000e¢\u0006\u0002\n\u0000R&\u0010\u0011\u001a\u001a\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00010\u0013\u0012\u0004\u0012\u00020\u0014\u0012\u0004\u0012\u00020\u00050\u0012X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\u001c\u001a\u000e\u0012\u0004\u0012\u00020\u0001\u0012\u0004\u0012\u00020\u00050\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u001d\u001a\b\u0012\u0004\u0012\u00020\u001f0\u001eX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010 \u001a\u00060\u0001j\u0002`!X\u0082\u0004¢\u0006\u0004\n\u0002\u0010\"R\u0010\u0010&\u001a\u0004\u0018\u00010'X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010(\u001a\u00020\u0010X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010)\u001a\u0004\u0018\u00010\u001fX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010*\u001a\u00020+X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006?"}, d2 = {"Landroidx/compose/runtime/snapshots/SnapshotStateObserver;", "", "onChangedExecutor", "Lkotlin/Function1;", "Lkotlin/Function0;", "", "Lkotlin/ParameterName;", "name", "callback", "<init>", "(Lkotlin/jvm/functions/Function1;)V", "pendingChanges", "Ljava/util/concurrent/atomic/AtomicReference;", "Landroidx/compose/runtime/internal/AtomicReference;", "Ljava/util/concurrent/atomic/AtomicReference;", "sendingNotifications", "", "applyObserver", "Lkotlin/Function2;", "", "Landroidx/compose/runtime/snapshots/Snapshot;", "drainChanges", "sendNotifications", "addChanges", "set", "removeChanges", "report", "", "readObserver", "observedScopeMaps", "Landroidx/compose/runtime/collection/MutableVector;", "Landroidx/compose/runtime/snapshots/SnapshotStateObserver$ObservedScopeMap;", "observedScopeMapsLock", "Landroidx/compose/runtime/platform/SynchronizedObject;", "Ljava/lang/Object;", "forEachScopeMap", "block", "removeScopeMapIf", "applyUnsubscribe", "Landroidx/compose/runtime/snapshots/ObserverHandle;", "isPaused", "currentMap", "currentMapThreadId", "", "observeReads", ExifInterface.GPS_DIRECTION_TRUE, "scope", "onValueChangedForScope", "(Ljava/lang/Object;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;)V", "withScopeMapLock", "(Lkotlin/jvm/functions/Function0;)Ljava/lang/Object;", "withNoObservations", "clear", "clearIf", "predicate", TtmlNode.START, "stop", "notifyChanges", "changes", "snapshot", "ensureMap", "onChanged", "ObservedScopeMap", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class SnapshotStateObserver {
     public static final int $stable = 8;
     private ObserverHandle applyUnsubscribe;
@@ -51,14 +49,14 @@ public final class SnapshotStateObserver {
     private final Function1<Function0<Unit>, Unit> onChangedExecutor;
     private boolean sendingNotifications;
     private final AtomicReference<Object> pendingChanges = new AtomicReference<>(null);
-    private final Function2<Set<? extends Object>, Snapshot, Unit> applyObserver = new Function2() { // from class: androidx.compose.runtime.snapshots.SnapshotStateObserver$$ExternalSyntheticLambda1
-        @Override // kotlin.jvm.functions.Function2
+    private final Function2<Set<? extends Object>, Snapshot, Unit> applyObserver = new Function2() {
+        @Override
         public final Object invoke(Object obj, Object obj2) {
             return SnapshotStateObserver.applyObserver$lambda$0(SnapshotStateObserver.this, (Set) obj, (Snapshot) obj2);
         }
     };
-    private final Function1<Object, Unit> readObserver = new Function1() { // from class: androidx.compose.runtime.snapshots.SnapshotStateObserver$$ExternalSyntheticLambda2
-        @Override // kotlin.jvm.functions.Function1
+    private final Function1<Object, Unit> readObserver = new Function1() {
+        @Override
         public final Object invoke(Object obj) {
             return SnapshotStateObserver.readObserver$lambda$0(SnapshotStateObserver.this, obj);
         }
@@ -67,13 +65,11 @@ public final class SnapshotStateObserver {
     private final Object observedScopeMapsLock = new Object();
     private long currentMapThreadId = -1;
 
-    /* JADX WARN: Multi-variable type inference failed */
     public SnapshotStateObserver(Function1<? super Function0<Unit>, Unit> function1) {
         this.onChangedExecutor = function1;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit applyObserver$lambda$0(SnapshotStateObserver snapshotStateObserver, Set set, Snapshot snapshot) {
+    static final Unit applyObserver$lambda$0(SnapshotStateObserver snapshotStateObserver, Set set, Snapshot snapshot) {
         snapshotStateObserver.addChanges(set);
         if (snapshotStateObserver.drainChanges()) {
             snapshotStateObserver.sendNotifications();
@@ -111,16 +107,15 @@ public final class SnapshotStateObserver {
     }
 
     private final void sendNotifications() {
-        this.onChangedExecutor.invoke(new Function0() { // from class: androidx.compose.runtime.snapshots.SnapshotStateObserver$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function0
+        this.onChangedExecutor.invoke(new Function0() {
+            @Override
             public final Object invoke() {
                 return SnapshotStateObserver.sendNotifications$lambda$0(SnapshotStateObserver.this);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit sendNotifications$lambda$0(SnapshotStateObserver snapshotStateObserver) {
+    static final Unit sendNotifications$lambda$0(SnapshotStateObserver snapshotStateObserver) {
         do {
             synchronized (snapshotStateObserver.observedScopeMapsLock) {
                 if (!snapshotStateObserver.sendingNotifications) {
@@ -139,7 +134,6 @@ public final class SnapshotStateObserver {
         return Unit.INSTANCE;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     private final void addChanges(Set<? extends Object> set) {
         Object obj;
         List plus;
@@ -192,8 +186,7 @@ public final class SnapshotStateObserver {
         throw new KotlinNothingValueException();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit readObserver$lambda$0(SnapshotStateObserver snapshotStateObserver, Object obj) {
+    static final Unit readObserver$lambda$0(SnapshotStateObserver snapshotStateObserver, Object obj) {
         if (!snapshotStateObserver.isPaused) {
             synchronized (snapshotStateObserver.observedScopeMapsLock) {
                 ObservedScopeMap observedScopeMap = snapshotStateObserver.currentMap;
@@ -236,13 +229,6 @@ public final class SnapshotStateObserver {
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r11v0 */
-    /* JADX WARN: Type inference failed for: r11v10 */
-    /* JADX WARN: Type inference failed for: r11v3 */
-    /* JADX WARN: Type inference failed for: r11v5 */
-    /* JADX WARN: Type inference failed for: r11v6 */
-    /* JADX WARN: Type inference failed for: r11v9 */
     public final <T> void observeReads(T t, Function1<? super T, Unit> function1, Function0<Unit> function0) {
         ObservedScopeMap ensureMap;
         boolean z;
@@ -489,11 +475,8 @@ public final class SnapshotStateObserver {
         return observedScopeMap2;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: SnapshotStateObserver.kt */
     @Metadata(d1 = {"\u0000t\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\"\n\u0002\b\u0004\b\u0002\u0018\u00002\u00020\u0001B\u001b\u0012\u0012\u0010\u0002\u001a\u000e\u0012\u0004\u0012\u00020\u0001\u0012\u0004\u0012\u00020\u00040\u0003¢\u0006\u0004\b\u0005\u0010\u0006J\u000e\u0010'\u001a\u00020\u00042\u0006\u0010(\u001a\u00020\u0001J.\u0010'\u001a\u00020\u00042\u0006\u0010(\u001a\u00020\u00012\u0006\u0010\f\u001a\u00020\r2\u0006\u0010\t\u001a\u00020\u00012\f\u0010)\u001a\b\u0012\u0004\u0012\u00020\u00010\u000bH\u0002J7\u0010*\u001a\u00020\u00042\u0006\u0010+\u001a\u00020\u00012\u0014\b\b\u0010,\u001a\u000e\u0012\u0004\u0012\u00020\u0001\u0012\u0004\u0012\u00020\u00040\u00032\u000e\b\b\u0010-\u001a\b\u0012\u0004\u0012\u00020\u00040.H\u0086\bJ\u0010\u0010/\u001a\u00020\u00042\u0006\u0010+\u001a\u00020\u0001H\u0002J\u000e\u00100\u001a\u00020\u00042\u0006\u0010+\u001a\u00020\u0001J)\u00101\u001a\u00020\u00042!\u00102\u001a\u001d\u0012\u0013\u0012\u00110\u0001¢\u0006\f\b3\u0012\b\b4\u0012\u0004\b\b(+\u0012\u0004\u0012\u00020\u001d0\u0003J\u0006\u00105\u001a\u00020\u001dJ\u0018\u00106\u001a\u00020\u00042\u0006\u0010+\u001a\u00020\u00012\u0006\u0010(\u001a\u00020\u0001H\u0002J\u0006\u00107\u001a\u00020\u0004J\u0014\u00108\u001a\u00020\u001d2\f\u00109\u001a\b\u0012\u0004\u0012\u00020\u00010:J\u0012\u0010;\u001a\u00020\u00042\n\u0010<\u001a\u0006\u0012\u0002\b\u00030\u0017J\u0006\u0010=\u001a\u00020\u0004R\u001d\u0010\u0002\u001a\u000e\u0012\u0004\u0012\u00020\u0001\u0012\u0004\u0012\u00020\u00040\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0010\u0010\t\u001a\u0004\u0018\u00010\u0001X\u0082\u000e¢\u0006\u0002\n\u0000R\u0016\u0010\n\u001a\n\u0012\u0004\u0012\u00020\u0001\u0018\u00010\u000bX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u000e¢\u0006\u0002\n\u0000R\u001c\u0010\u000e\u001a\u000e\u0012\u0004\u0012\u00020\u0001\u0012\u0004\u0012\u00020\u00010\u000fX\u0082\u0004¢\u0006\u0004\n\u0002\u0010\u0010R \u0010\u0011\u001a\u0014\u0012\u0004\u0012\u00020\u0001\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00010\u000b0\u0012X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0013\u001a\b\u0012\u0004\u0012\u00020\u00010\u0014X\u0082\u0004¢\u0006\u0002\n\u0000R\u0018\u0010\u0015\u001a\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030\u00170\u0016X\u0082\u0004¢\u0006\u0002\n\u0000R\u0011\u0010\u0018\u001a\u00020\u0019¢\u0006\b\n\u0000\u001a\u0004\b\u001a\u0010\u001bR\u001a\u0010\u001c\u001a\u00020\u001dX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u001e\u0010\u001f\"\u0004\b \u0010!R\u000e\u0010\"\u001a\u00020\rX\u0082\u000e¢\u0006\u0002\n\u0000R \u0010#\u001a\u0012\u0012\u0004\u0012\u00020\u0001\u0012\b\u0012\u0006\u0012\u0002\b\u00030\u00170\u000fX\u0082\u0004¢\u0006\u0004\n\u0002\u0010\u0010R6\u0010$\u001a*\u0012\b\u0012\u0006\u0012\u0002\b\u00030\u0017\u0012\u0006\u0012\u0004\u0018\u00010\u00010%j\u0014\u0012\b\u0012\u0006\u0012\u0002\b\u00030\u0017\u0012\u0006\u0012\u0004\u0018\u00010\u0001`&X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006>"}, d2 = {"Landroidx/compose/runtime/snapshots/SnapshotStateObserver$ObservedScopeMap;", "", "onChanged", "Lkotlin/Function1;", "", "<init>", "(Lkotlin/jvm/functions/Function1;)V", "getOnChanged", "()Lkotlin/jvm/functions/Function1;", "currentScope", "currentScopeReads", "Landroidx/collection/MutableObjectIntMap;", "currentToken", "", "valueToScopes", "Landroidx/compose/runtime/collection/ScopeMap;", "Landroidx/collection/MutableScatterMap;", "scopeToValues", "Landroidx/collection/MutableScatterMap;", "invalidated", "Landroidx/collection/MutableScatterSet;", "statesToReread", "Landroidx/compose/runtime/collection/MutableVector;", "Landroidx/compose/runtime/DerivedState;", "derivedStateObserver", "Landroidx/compose/runtime/DerivedStateObserver;", "getDerivedStateObserver", "()Landroidx/compose/runtime/DerivedStateObserver;", "readingDerivedStates", "", "getReadingDerivedStates", "()Z", "setReadingDerivedStates", "(Z)V", "deriveStateScopeCount", "dependencyToDerivedStates", "recordedDerivedStateValues", "Ljava/util/HashMap;", "Lkotlin/collections/HashMap;", "recordRead", "value", "recordedValues", "observe", "scope", "readObserver", "block", "Lkotlin/Function0;", "clearObsoleteStateReads", "clearScopeObservations", "removeScopeIf", "predicate", "Lkotlin/ParameterName;", "name", "hasScopeObservations", "removeObservation", "clear", "recordInvalidation", "changes", "", "rereadDerivedState", "derivedState", "notifyInvalidatedScopes", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
-    public static final class ObservedScopeMap {
+    private static final class ObservedScopeMap {
         private Object currentScope;
         private MutableObjectIntMap<Object> currentScopeReads;
         private int deriveStateScopeCount;
@@ -504,15 +487,15 @@ public final class SnapshotStateObserver {
         private final MutableScatterMap<Object, MutableObjectIntMap<Object>> scopeToValues = new MutableScatterMap<>(0, 1, null);
         private final MutableScatterSet<Object> invalidated = new MutableScatterSet<>(0, 1, null);
         private final MutableVector<DerivedState<?>> statesToReread = new MutableVector<>(new DerivedState[16], 0);
-        private final DerivedStateObserver derivedStateObserver = new DerivedStateObserver() { // from class: androidx.compose.runtime.snapshots.SnapshotStateObserver$ObservedScopeMap$derivedStateObserver$1
-            @Override // androidx.compose.runtime.DerivedStateObserver
+        private final DerivedStateObserver derivedStateObserver = new DerivedStateObserver() {
+            @Override
             public void start(DerivedState<?> derivedState) {
                 int i;
                 i = SnapshotStateObserver.ObservedScopeMap.this.deriveStateScopeCount;
                 SnapshotStateObserver.ObservedScopeMap.this.deriveStateScopeCount = i + 1;
             }
 
-            @Override // androidx.compose.runtime.DerivedStateObserver
+            @Override
             public void done(DerivedState<?> derivedState) {
                 int i;
                 i = SnapshotStateObserver.ObservedScopeMap.this.deriveStateScopeCount;
@@ -684,7 +667,6 @@ public final class SnapshotStateObserver {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public final void clearObsoleteStateReads(Object obj) {
             int i = this.currentToken;
             MutableObjectIntMap<Object> mutableObjectIntMap = this.currentScopeReads;
@@ -764,118 +746,16 @@ public final class SnapshotStateObserver {
             }
         }
 
-        /* JADX WARN: Removed duplicated region for block: B:32:0x00b7  */
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        public final void removeScopeIf(Function1<Object, Boolean> function1) {
-            long[] jArr;
-            long[] jArr2;
-            long j;
-            char c;
-            long j2;
-            int i;
-            long j3;
-            MutableScatterMap<Object, MutableObjectIntMap<Object>> mutableScatterMap = this.scopeToValues;
-            long[] jArr3 = mutableScatterMap.metadata;
-            int length = jArr3.length - 2;
-            if (length < 0) {
-                return;
-            }
-            int i2 = 0;
-            while (true) {
-                long j4 = jArr3[i2];
-                char c2 = 7;
-                long j5 = -9187201950435737472L;
-                if ((((~j4) << 7) & j4 & (-9187201950435737472L)) != -9187201950435737472L) {
-                    int i3 = 8;
-                    int i4 = 8 - ((~(i2 - length)) >>> 31);
-                    int i5 = 0;
-                    while (i5 < i4) {
-                        if ((j4 & 255) < 128) {
-                            int i6 = (i2 << 3) + i5;
-                            c = c2;
-                            Object obj = mutableScatterMap.keys[i6];
-                            j2 = j5;
-                            MutableObjectIntMap mutableObjectIntMap = (MutableObjectIntMap) mutableScatterMap.values[i6];
-                            Boolean invoke = function1.invoke(obj);
-                            if (invoke.booleanValue()) {
-                                MutableObjectIntMap mutableObjectIntMap2 = mutableObjectIntMap;
-                                Object[] objArr = mutableObjectIntMap2.keys;
-                                int[] iArr = mutableObjectIntMap2.values;
-                                long[] jArr4 = mutableObjectIntMap2.metadata;
-                                int i7 = i3;
-                                int length2 = jArr4.length - 2;
-                                if (length2 >= 0) {
-                                    jArr2 = jArr3;
-                                    j = j4;
-                                    int i8 = 0;
-                                    while (true) {
-                                        long j6 = jArr4[i8];
-                                        long[] jArr5 = jArr4;
-                                        if ((((~j6) << c) & j6 & j2) != j2) {
-                                            int i9 = 8 - ((~(i8 - length2)) >>> 31);
-                                            for (int i10 = 0; i10 < i9; i10++) {
-                                                if ((j6 & 255) < 128) {
-                                                    int i11 = (i8 << 3) + i10;
-                                                    j3 = j6;
-                                                    Object obj2 = objArr[i11];
-                                                    int i12 = iArr[i11];
-                                                    removeObservation(obj, obj2);
-                                                } else {
-                                                    j3 = j6;
-                                                }
-                                                j6 = j3 >> i7;
-                                            }
-                                            if (i9 != i7) {
-                                                break;
-                                            }
-                                        }
-                                        if (i8 == length2) {
-                                            break;
-                                        }
-                                        i8++;
-                                        jArr4 = jArr5;
-                                        i7 = 8;
-                                    }
-                                    if (invoke.booleanValue()) {
-                                        mutableScatterMap.removeValueAt(i6);
-                                    }
-                                    i = 8;
-                                }
-                            }
-                            jArr2 = jArr3;
-                            j = j4;
-                            if (invoke.booleanValue()) {
-                            }
-                            i = 8;
-                        } else {
-                            jArr2 = jArr3;
-                            j = j4;
-                            c = c2;
-                            j2 = j5;
-                            i = i3;
-                        }
-                        i5++;
-                        i3 = i;
-                        j4 = j >> i;
-                        c2 = c;
-                        j5 = j2;
-                        jArr3 = jArr2;
-                    }
-                    jArr = jArr3;
-                    if (i4 != i3) {
-                        return;
-                    }
-                } else {
-                    jArr = jArr3;
-                }
-                if (i2 == length) {
-                    return;
-                }
-                i2++;
-                jArr3 = jArr;
-            }
+        public final void removeScopeIf(kotlin.jvm.functions.Function1<java.lang.Object, java.lang.Boolean> r34) {
+            /*
+                Method dump skipped, instructions count: 230
+                To view this dump add '--comments-level debug' option
+            */
+            throw new UnsupportedOperationException("Method not decompiled: androidx.compose.runtime.snapshots.SnapshotStateObserver.ObservedScopeMap.removeScopeIf(kotlin.jvm.functions.Function1):void");
         }
 
         public final boolean hasScopeObservations() {
@@ -898,11 +778,6 @@ public final class SnapshotStateObserver {
             this.recordedDerivedStateValues.clear();
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        /* JADX WARN: Type inference failed for: r12v0 */
-        /* JADX WARN: Type inference failed for: r12v1, types: [int] */
-        /* JADX WARN: Type inference failed for: r8v6 */
-        /* JADX WARN: Type inference failed for: r8v7, types: [int] */
         public final boolean recordInvalidation(Set<? extends Object> set) {
             boolean z;
             Iterator it;

@@ -4,8 +4,6 @@ import android.os.Bundle;
 import io.appmetrica.analytics.coreutils.internal.StringUtils;
 import java.util.EnumMap;
 import java.util.Map;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzjl {
     public static final zzjl zza = new zzjl(null, null, 100);
     private final EnumMap zzb;
@@ -26,8 +24,7 @@ public final class zzjl {
         return new zzjl(enumMap, -10);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static String zzd(int i) {
+    static String zzd(int i) {
         return i != -30 ? i != -20 ? i != -10 ? i != 0 ? i != 30 ? i != 90 ? i != 100 ? "OTHER" : "UNKNOWN" : "REMOTE_CONFIG" : "1P_INIT" : "1P_API" : "MANIFEST" : "API" : "TCF";
     }
 
@@ -59,8 +56,7 @@ public final class zzjl {
         return new zzjl(enumMap, i);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static zzji zzg(String str) {
+    static zzji zzg(String str) {
         if (str == null) {
             return zzji.UNINITIALIZED;
         }
@@ -73,8 +69,7 @@ public final class zzjl {
         return zzji.UNINITIALIZED;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static zzji zzh(Boolean bool) {
+    static zzji zzh(Boolean bool) {
         if (bool == null) {
             return zzji.UNINITIALIZED;
         }
@@ -84,8 +79,7 @@ public final class zzjl {
         return zzji.DENIED;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static String zzi(zzji zzjiVar) {
+    static String zzi(zzji zzjiVar) {
         int ordinal = zzjiVar.ordinal();
         if (ordinal != 2) {
             if (ordinal != 3) {
@@ -96,8 +90,7 @@ public final class zzjl {
         return "denied";
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static char zzm(zzji zzjiVar) {
+    static char zzm(zzji zzjiVar) {
         if (zzjiVar != null) {
             int ordinal = zzjiVar.ordinal();
             if (ordinal != 1) {
@@ -246,41 +239,67 @@ public final class zzjl {
         return false;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:23:0x0044  */
-    /* JADX WARN: Removed duplicated region for block: B:29:0x0047 A[SYNTHETIC] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final zzjl zzs(zzjl zzjlVar) {
-        zzjk[] zzb;
-        EnumMap enumMap = new EnumMap(zzjk.class);
-        for (zzjk zzjkVar : zzjj.STORAGE.zzb()) {
-            zzji zzjiVar = (zzji) this.zzb.get(zzjkVar);
-            zzji zzjiVar2 = (zzji) zzjlVar.zzb.get(zzjkVar);
-            if (zzjiVar != null) {
-                if (zzjiVar2 != null) {
-                    zzji zzjiVar3 = zzji.UNINITIALIZED;
-                    if (zzjiVar != zzjiVar3) {
-                        if (zzjiVar2 != zzjiVar3) {
-                            zzji zzjiVar4 = zzji.POLICY;
-                            if (zzjiVar != zzjiVar4) {
-                                if (zzjiVar2 != zzjiVar4) {
-                                    zzji zzjiVar5 = zzji.DENIED;
-                                    zzjiVar = (zzjiVar == zzjiVar5 || zzjiVar2 == zzjiVar5) ? zzjiVar5 : zzji.GRANTED;
-                                }
-                            }
-                        }
-                    }
-                }
-                if (zzjiVar == null) {
-                    enumMap.put((EnumMap) zzjkVar, (zzjk) zzjiVar);
-                }
-            }
-            zzjiVar = zzjiVar2;
-            if (zzjiVar == null) {
-            }
-        }
-        return new zzjl(enumMap, 100);
+    public final com.google.android.gms.measurement.internal.zzjl zzs(com.google.android.gms.measurement.internal.zzjl r9) {
+        /*
+            r8 = this;
+            java.util.EnumMap r0 = new java.util.EnumMap
+            java.lang.Class<com.google.android.gms.measurement.internal.zzjk> r1 = com.google.android.gms.measurement.internal.zzjk.class
+            r0.<init>(r1)
+            com.google.android.gms.measurement.internal.zzjj r1 = com.google.android.gms.measurement.internal.zzjj.STORAGE
+            com.google.android.gms.measurement.internal.zzjk[] r1 = r1.zzb()
+            int r2 = r1.length
+            r3 = 0
+        Lf:
+            if (r3 >= r2) goto L4a
+            r4 = r1[r3]
+            java.util.EnumMap r5 = r8.zzb
+            java.lang.Object r5 = r5.get(r4)
+            com.google.android.gms.measurement.internal.zzji r5 = (com.google.android.gms.measurement.internal.zzji) r5
+            java.util.EnumMap r6 = r9.zzb
+            java.lang.Object r6 = r6.get(r4)
+            com.google.android.gms.measurement.internal.zzji r6 = (com.google.android.gms.measurement.internal.zzji) r6
+            if (r5 != 0) goto L26
+            goto L33
+        L26:
+            if (r6 == 0) goto L42
+            com.google.android.gms.measurement.internal.zzji r7 = com.google.android.gms.measurement.internal.zzji.UNINITIALIZED
+            if (r5 != r7) goto L2d
+            goto L33
+        L2d:
+            if (r6 == r7) goto L42
+            com.google.android.gms.measurement.internal.zzji r7 = com.google.android.gms.measurement.internal.zzji.POLICY
+            if (r5 != r7) goto L35
+        L33:
+            r5 = r6
+            goto L42
+        L35:
+            if (r6 == r7) goto L42
+            com.google.android.gms.measurement.internal.zzji r7 = com.google.android.gms.measurement.internal.zzji.DENIED
+            if (r5 == r7) goto L41
+            if (r6 != r7) goto L3e
+            goto L41
+        L3e:
+            com.google.android.gms.measurement.internal.zzji r5 = com.google.android.gms.measurement.internal.zzji.GRANTED
+            goto L42
+        L41:
+            r5 = r7
+        L42:
+            if (r5 == 0) goto L47
+            r0.put(r4, r5)
+        L47:
+            int r3 = r3 + 1
+            goto Lf
+        L4a:
+            com.google.android.gms.measurement.internal.zzjl r8 = new com.google.android.gms.measurement.internal.zzjl
+            r9 = 100
+            r8.<init>(r0, r9)
+            return r8
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.gms.measurement.internal.zzjl.zzs(com.google.android.gms.measurement.internal.zzjl):com.google.android.gms.measurement.internal.zzjl");
     }
 
     public final zzjl zzt(zzjl zzjlVar) {
@@ -305,8 +324,7 @@ public final class zzjl {
         this.zzc = i;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static zzji zzj(char c) {
+    static zzji zzj(char c) {
         if (c != '+') {
             if (c != '0') {
                 if (c == '1') {

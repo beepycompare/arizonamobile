@@ -20,15 +20,13 @@ import androidx.core.os.HandlerCompat;
 import com.google.firebase.remoteconfig.RemoteConfigConstants;
 import kotlin.Metadata;
 import kotlin.jvm.functions.Function1;
-/* compiled from: BasicSecureTextField.android.kt */
 @Metadata(d1 = {"\u0000(\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0010\u0002\n\u0002\b\u0002\u001a\r\u0010\u0002\u001a\u00020\u0003H\u0001¢\u0006\u0002\u0010\u0004\u001a\b\u0010\u0010\u001a\u00020\u0011H\u0001\"\u000e\u0010\u0000\u001a\u00020\u0001X\u0082T¢\u0006\u0002\n\u0000\"\u001a\u0010\u0005\u001a\u000e\u0012\u0004\u0012\u00020\u0007\u0012\u0004\u0012\u00020\b0\u0006X\u0082\u0004¢\u0006\u0002\n\u0000\"0\u0010\t\u001a\u000e\u0012\u0004\u0012\u00020\u0007\u0012\u0004\u0012\u00020\b0\u00068\u0000@\u0000X\u0081\u000e¢\u0006\u0014\n\u0000\u0012\u0004\b\n\u0010\u000b\u001a\u0004\b\f\u0010\r\"\u0004\b\u000e\u0010\u000f¨\u0006\u0012²\u0006\n\u0010\u0013\u001a\u00020\u0003X\u008a\u008e\u0002"}, d2 = {"TAG", "", "platformAllowsRevealLastTyped", "", "(Landroidx/compose/runtime/Composer;I)Z", "DefaultContentResolverForSecureTextField", "Lkotlin/Function1;", "Landroid/content/Context;", "Landroidx/compose/foundation/text/ContentResolverForSecureTextField;", "contentResolverForSecureTextField", "getContentResolverForSecureTextField$annotations", "()V", "getContentResolverForSecureTextField", "()Lkotlin/jvm/functions/Function1;", "setContentResolverForSecureTextField", "(Lkotlin/jvm/functions/Function1;)V", "resetContentResolverForSecureTextField", "", "foundation", RemoteConfigConstants.ResponseFieldKey.STATE}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class BasicSecureTextField_androidKt {
     private static final Function1<Context, ContentResolverForSecureTextField> DefaultContentResolverForSecureTextField;
     private static final String TAG = "BasicSecureTextField";
     private static Function1<? super Context, ? extends ContentResolverForSecureTextField> contentResolverForSecureTextField;
 
-    public static /* synthetic */ void getContentResolverForSecureTextField$annotations() {
+    public static void getContentResolverForSecureTextField$annotations() {
     }
 
     public static final boolean platformAllowsRevealLastTyped(Composer composer, int i) {
@@ -64,8 +62,8 @@ public final class BasicSecureTextField_androidKt {
         Object rememberedValue3 = composer.rememberedValue();
         if (changed3 || rememberedValue3 == Composer.Companion.getEmpty()) {
             final Handler createAsync = HandlerCompat.createAsync(Looper.getMainLooper());
-            rememberedValue3 = new ContentObserver(createAsync) { // from class: androidx.compose.foundation.text.BasicSecureTextField_androidKt$platformAllowsRevealLastTyped$settingsObserver$1$1
-                @Override // android.database.ContentObserver
+            rememberedValue3 = new ContentObserver(createAsync) {
+                @Override
                 public void onChange(boolean z) {
                     BasicSecureTextField_androidKt.platformAllowsRevealLastTyped$lambda$3(mutableState, ContentResolverForSecureTextField.this.getShowPassword());
                 }
@@ -78,8 +76,8 @@ public final class BasicSecureTextField_androidKt {
         boolean changedInstance = composer.changedInstance(contentResolverForSecureTextField2) | composer.changedInstance(basicSecureTextField_androidKt$platformAllowsRevealLastTyped$settingsObserver$1$1);
         Object rememberedValue4 = composer.rememberedValue();
         if (changedInstance || rememberedValue4 == Composer.Companion.getEmpty()) {
-            rememberedValue4 = new Function1() { // from class: androidx.compose.foundation.text.BasicSecureTextField_androidKt$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function1
+            rememberedValue4 = new Function1() {
+                @Override
                 public final Object invoke(Object obj3) {
                     DisposableEffectResult platformAllowsRevealLastTyped$lambda$5$0;
                     platformAllowsRevealLastTyped$lambda$5$0 = BasicSecureTextField_androidKt.platformAllowsRevealLastTyped$lambda$5$0(ContentResolverForSecureTextField.this, basicSecureTextField_androidKt$platformAllowsRevealLastTyped$settingsObserver$1$1, (DisposableEffectScope) obj3);
@@ -102,16 +100,14 @@ public final class BasicSecureTextField_androidKt {
         return mutableState.getValue().booleanValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void platformAllowsRevealLastTyped$lambda$3(MutableState<Boolean> mutableState, boolean z) {
         mutableState.setValue(Boolean.valueOf(z));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final DisposableEffectResult platformAllowsRevealLastTyped$lambda$5$0(final ContentResolverForSecureTextField contentResolverForSecureTextField2, final BasicSecureTextField_androidKt$platformAllowsRevealLastTyped$settingsObserver$1$1 basicSecureTextField_androidKt$platformAllowsRevealLastTyped$settingsObserver$1$1, DisposableEffectScope disposableEffectScope) {
         contentResolverForSecureTextField2.registerContentObserver(Settings.System.getUriFor("show_password"), false, basicSecureTextField_androidKt$platformAllowsRevealLastTyped$settingsObserver$1$1);
-        return new DisposableEffectResult() { // from class: androidx.compose.foundation.text.BasicSecureTextField_androidKt$platformAllowsRevealLastTyped$lambda$5$0$$inlined$onDispose$1
-            @Override // androidx.compose.runtime.DisposableEffectResult
+        return new DisposableEffectResult() {
+            @Override
             public void dispose() {
                 ContentResolverForSecureTextField.this.unregisterContentObserver(basicSecureTextField_androidKt$platformAllowsRevealLastTyped$settingsObserver$1$1);
             }
@@ -119,8 +115,8 @@ public final class BasicSecureTextField_androidKt {
     }
 
     static {
-        Function1<Context, ContentResolverForSecureTextField> function1 = new Function1() { // from class: androidx.compose.foundation.text.BasicSecureTextField_androidKt$$ExternalSyntheticLambda1
-            @Override // kotlin.jvm.functions.Function1
+        Function1<Context, ContentResolverForSecureTextField> function1 = new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return BasicSecureTextField_androidKt.DefaultContentResolverForSecureTextField$lambda$0((Context) obj);
             }
@@ -129,22 +125,20 @@ public final class BasicSecureTextField_androidKt {
         contentResolverForSecureTextField = function1;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Type inference failed for: r0v0, types: [androidx.compose.foundation.text.BasicSecureTextField_androidKt$DefaultContentResolverForSecureTextField$1$1] */
-    public static final BasicSecureTextField_androidKt$DefaultContentResolverForSecureTextField$1$1 DefaultContentResolverForSecureTextField$lambda$0(Context context) {
+    static final BasicSecureTextField_androidKt$DefaultContentResolverForSecureTextField$1$1 DefaultContentResolverForSecureTextField$lambda$0(Context context) {
         final ContentResolver contentResolver = context.getContentResolver();
-        return new ContentResolverForSecureTextField() { // from class: androidx.compose.foundation.text.BasicSecureTextField_androidKt$DefaultContentResolverForSecureTextField$1$1
-            @Override // androidx.compose.foundation.text.ContentResolverForSecureTextField
+        return new ContentResolverForSecureTextField() {
+            @Override
             public void registerContentObserver(Uri uri, boolean z, ContentObserver contentObserver) {
                 contentResolver.registerContentObserver(uri, z, contentObserver);
             }
 
-            @Override // androidx.compose.foundation.text.ContentResolverForSecureTextField
+            @Override
             public void unregisterContentObserver(ContentObserver contentObserver) {
                 contentResolver.unregisterContentObserver(contentObserver);
             }
 
-            @Override // androidx.compose.foundation.text.ContentResolverForSecureTextField
+            @Override
             public boolean getShowPassword() {
                 try {
                     return Settings.System.getInt(contentResolver, "show_password") > 0;

@@ -23,9 +23,7 @@ import kotlinx.coroutines.BuildersKt__Builders_commonKt;
 import kotlinx.coroutines.CoroutineScopeKt;
 import kotlinx.coroutines.Dispatchers;
 import ru.mrlargha.commonui.utils.ui.money.MoneyElementKt;
-/* compiled from: TerritoryAdapter.kt */
 @Metadata(d1 = {"\u0000L\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010!\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\r\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001B/\u0012\u0012\u0010\u0003\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u00060\u0004\u0012\u0012\u0010\u0007\u001a\u000e\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020\u00060\u0004¢\u0006\u0004\b\t\u0010\nJ\u0018\u0010\u0014\u001a\u00020\u00022\u0006\u0010\u0015\u001a\u00020\u00162\u0006\u0010\u0017\u001a\u00020\u0018H\u0016J\u0018\u0010\u0019\u001a\u00020\u00062\u0006\u0010\u001a\u001a\u00020\u00022\u0006\u0010\u001b\u001a\u00020\u0018H\u0016J\b\u0010\u001c\u001a\u00020\u0018H\u0016J\u0014\u0010\u001d\u001a\u00020\u00062\f\u0010\u001e\u001a\b\u0012\u0004\u0012\u00020\u00130\u0012J\u0014\u0010\u001f\u001a\u00020\u00062\f\u0010 \u001a\b\u0012\u0004\u0012\u00020\b0\u0012J\u0006\u0010!\u001a\u00020\u0006J\u0006\u0010\"\u001a\u00020\u0006J\u0006\u0010#\u001a\u00020\u0006J\u0006\u0010$\u001a\u00020\u0006R\u001a\u0010\u0003\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u00060\u0004X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\u0007\u001a\u000e\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020\u00060\u0004X\u0082\u0004¢\u0006\u0002\n\u0000R\u0017\u0010\u000b\u001a\b\u0012\u0004\u0012\u00020\b0\f¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u000e\u0010\u000f\u001a\u00020\u0010X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010\u0011\u001a\b\u0012\u0004\u0012\u00020\u00130\u0012X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006%"}, d2 = {"Lcom/arizonagames/feature/arizona/family/adapters/TerritoryAdapter;", "Landroidx/recyclerview/widget/RecyclerView$Adapter;", "Lcom/arizonagames/feature/arizona/family/adapters/TerritoriesItemViewHolder;", "onClick", "Lkotlin/Function1;", "Lcom/arizonagames/feature/arizona/family/data/FrameMapData;", "", "onGPS", "Lcom/arizonagames/feature/arizona/family/data/GangZoneItem;", "<init>", "(Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)V", "itemsList", "", "getItemsList", "()Ljava/util/List;", "isRequestSend", "", "uniqData", "", "Lcom/arizonagames/feature/arizona/family/data/UniqCellItem;", "onCreateViewHolder", "parent", "Landroid/view/ViewGroup;", "viewType", "", "onBindViewHolder", "holder", "position", "getItemCount", "addUniq", "data", "addAllItems", "items", "sort1", "sort2", "sort3", "clearList", "family"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class TerritoryAdapter extends RecyclerView.Adapter<TerritoriesItemViewHolder> {
     private boolean isRequestSend;
     private final List<GangZoneItem> itemsList;
@@ -33,11 +31,9 @@ public final class TerritoryAdapter extends RecyclerView.Adapter<TerritoriesItem
     private final Function1<GangZoneItem, Unit> onGPS;
     private List<UniqCellItem> uniqData;
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void onBindViewHolder$lambda$0$0(View view) {
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public TerritoryAdapter(Function1<? super FrameMapData, Unit> onClick, Function1<? super GangZoneItem, Unit> onGPS) {
         Intrinsics.checkNotNullParameter(onClick, "onClick");
         Intrinsics.checkNotNullParameter(onGPS, "onGPS");
@@ -51,7 +47,7 @@ public final class TerritoryAdapter extends RecyclerView.Adapter<TerritoriesItem
         return this.itemsList;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public TerritoriesItemViewHolder onCreateViewHolder(ViewGroup parent, int i) {
         Intrinsics.checkNotNullParameter(parent, "parent");
         View inflate = LayoutInflater.from(parent.getContext()).inflate(R.layout.family_territories_item, parent, false);
@@ -59,7 +55,7 @@ public final class TerritoryAdapter extends RecyclerView.Adapter<TerritoriesItem
         return new TerritoriesItemViewHolder(inflate);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public void onBindViewHolder(TerritoriesItemViewHolder holder, int i) {
         Object obj;
         Intrinsics.checkNotNullParameter(holder, "holder");
@@ -70,8 +66,8 @@ public final class TerritoryAdapter extends RecyclerView.Adapter<TerritoriesItem
         FamilyTerritoriesItemBinding binding = holder.getBinding();
         binding.uniq.setVisibility(4);
         binding.infoBtn.setVisibility(4);
-        binding.infoBtn.setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.arizona.family.adapters.TerritoryAdapter$$ExternalSyntheticLambda0
-            @Override // android.view.View.OnClickListener
+        binding.infoBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 TerritoryAdapter.onBindViewHolder$lambda$0$0(view);
             }
@@ -91,8 +87,8 @@ public final class TerritoryAdapter extends RecyclerView.Adapter<TerritoriesItem
         if (uniqCellItem != null) {
             binding.uniq.setVisibility(0);
             binding.infoBtn.setVisibility(0);
-            binding.infoBtn.setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.arizona.family.adapters.TerritoryAdapter$$ExternalSyntheticLambda1
-                @Override // android.view.View.OnClickListener
+            binding.infoBtn.setOnClickListener(new View.OnClickListener() {
+                @Override
                 public final void onClick(View view) {
                     TerritoryAdapter.onBindViewHolder$lambda$0$2$0(GangZoneItem.this, uniqCellItem, this, view);
                 }
@@ -101,25 +97,23 @@ public final class TerritoryAdapter extends RecyclerView.Adapter<TerritoriesItem
         binding.title.setText(binding.getRoot().getContext().getString(R.string.family_zone_number, Integer.valueOf(gangZoneItem.getId())));
         binding.coins.setText(String.valueOf(gangZoneItem.getFamily_moneta()));
         binding.money.setText(MoneyElementKt.toMoneyFormattedSpannable$default(gangZoneItem.getFamily_money(), false, null, null, null, 15, null));
-        binding.gpsButton.setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.arizona.family.adapters.TerritoryAdapter$$ExternalSyntheticLambda2
-            @Override // android.view.View.OnClickListener
+        binding.gpsButton.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 TerritoryAdapter.onBindViewHolder$lambda$0$3(TerritoryAdapter.this, gangZoneItem, view);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void onBindViewHolder$lambda$0$2$0(GangZoneItem gangZoneItem, UniqCellItem uniqCellItem, TerritoryAdapter territoryAdapter, View view) {
-        territoryAdapter.onClick.invoke(new FrameMapData(gangZoneItem.getId(), gangZoneItem.getFamily_name(), Integer.valueOf(gangZoneItem.getFamily_flag()), Integer.valueOf(gangZoneItem.getFamily_logo()), Long.valueOf(gangZoneItem.getFamily_money()), Integer.valueOf(gangZoneItem.getFamily_moneta()), uniqCellItem.getName()));
+        territoryAdapter.onClick.invoke(new FrameMapData(gangZoneItem.getId(), Integer.valueOf(gangZoneItem.getFamily_id()), gangZoneItem.getFamily_name(), Integer.valueOf(gangZoneItem.getFamily_flag()), Integer.valueOf(gangZoneItem.getFamily_logo()), Long.valueOf(gangZoneItem.getFamily_money()), Integer.valueOf(gangZoneItem.getFamily_moneta()), uniqCellItem.getName()));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void onBindViewHolder$lambda$0$3(TerritoryAdapter territoryAdapter, GangZoneItem gangZoneItem, View view) {
         territoryAdapter.onGPS.invoke(gangZoneItem);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public int getItemCount() {
         return this.itemsList.size();
     }
@@ -142,8 +136,8 @@ public final class TerritoryAdapter extends RecyclerView.Adapter<TerritoriesItem
     public final void sort1() {
         List<GangZoneItem> list = this.itemsList;
         if (list.size() > 1) {
-            CollectionsKt.sortWith(list, new Comparator() { // from class: com.arizonagames.feature.arizona.family.adapters.TerritoryAdapter$sort1$$inlined$sortBy$1
-                @Override // java.util.Comparator
+            CollectionsKt.sortWith(list, new Comparator() {
+                @Override
                 public final int compare(T t, T t2) {
                     return ComparisonsKt.compareValues(Integer.valueOf(((GangZoneItem) t).getId()), Integer.valueOf(((GangZoneItem) t2).getId()));
                 }
@@ -155,8 +149,8 @@ public final class TerritoryAdapter extends RecyclerView.Adapter<TerritoriesItem
     public final void sort2() {
         List<GangZoneItem> list = this.itemsList;
         if (list.size() > 1) {
-            CollectionsKt.sortWith(list, new Comparator() { // from class: com.arizonagames.feature.arizona.family.adapters.TerritoryAdapter$sort2$$inlined$sortByDescending$1
-                @Override // java.util.Comparator
+            CollectionsKt.sortWith(list, new Comparator() {
+                @Override
                 public final int compare(T t, T t2) {
                     return ComparisonsKt.compareValues(Integer.valueOf(((GangZoneItem) t2).getFamily_moneta()), Integer.valueOf(((GangZoneItem) t).getFamily_moneta()));
                 }
@@ -168,8 +162,8 @@ public final class TerritoryAdapter extends RecyclerView.Adapter<TerritoriesItem
     public final void sort3() {
         List<GangZoneItem> list = this.itemsList;
         if (list.size() > 1) {
-            CollectionsKt.sortWith(list, new Comparator() { // from class: com.arizonagames.feature.arizona.family.adapters.TerritoryAdapter$sort3$$inlined$sortByDescending$1
-                @Override // java.util.Comparator
+            CollectionsKt.sortWith(list, new Comparator() {
+                @Override
                 public final int compare(T t, T t2) {
                     return ComparisonsKt.compareValues(Long.valueOf(((GangZoneItem) t2).getFamily_money()), Long.valueOf(((GangZoneItem) t).getFamily_money()));
                 }

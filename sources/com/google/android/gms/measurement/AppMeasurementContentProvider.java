@@ -8,11 +8,9 @@ import android.database.Cursor;
 import android.net.Uri;
 import com.google.android.gms.common.internal.Preconditions;
 import com.google.android.gms.measurement.internal.zzic;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
 @Deprecated
-/* loaded from: classes4.dex */
 public class AppMeasurementContentProvider extends ContentProvider {
-    @Override // android.content.ContentProvider
+    @Override
     public void attachInfo(Context context, ProviderInfo providerInfo) {
         super.attachInfo(context, providerInfo);
         if ("com.google.android.gms.measurement.google_measurement_service".equals(providerInfo.authority)) {
@@ -20,22 +18,22 @@ public class AppMeasurementContentProvider extends ContentProvider {
         }
     }
 
-    @Override // android.content.ContentProvider
+    @Override
     public int delete(Uri uri, String str, String[] strArr) {
         return 0;
     }
 
-    @Override // android.content.ContentProvider
+    @Override
     public String getType(Uri uri) {
         return null;
     }
 
-    @Override // android.content.ContentProvider
+    @Override
     public Uri insert(Uri uri, ContentValues contentValues) {
         return null;
     }
 
-    @Override // android.content.ContentProvider
+    @Override
     public boolean onCreate() {
         Context context = getContext();
         Preconditions.checkNotNull(context);
@@ -43,12 +41,12 @@ public class AppMeasurementContentProvider extends ContentProvider {
         return false;
     }
 
-    @Override // android.content.ContentProvider
+    @Override
     public Cursor query(Uri uri, String[] strArr, String str, String[] strArr2, String str2) {
         return null;
     }
 
-    @Override // android.content.ContentProvider
+    @Override
     public int update(Uri uri, ContentValues contentValues, String str, String[] strArr) {
         return 0;
     }

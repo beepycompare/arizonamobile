@@ -4,7 +4,6 @@ import android.graphics.Path;
 import android.graphics.PointF;
 import java.util.ArrayList;
 import java.util.Collection;
-/* loaded from: classes2.dex */
 public final class PathUtils {
     public static Collection<PathSegment> flatten(Path path) {
         return flatten(path, 0.5f);
@@ -33,9 +32,7 @@ public final class PathUtils {
     private PathUtils() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class Api26Impl {
+    static class Api26Impl {
         private Api26Impl() {
         }
 

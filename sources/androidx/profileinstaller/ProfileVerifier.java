@@ -3,7 +3,6 @@ package androidx.profileinstaller;
 import android.content.Context;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
-import android.content.res.AssetFileDescriptor;
 import android.os.Build;
 import androidx.concurrent.futures.ResolvableFuture;
 import com.google.common.util.concurrent.ListenableFuture;
@@ -16,7 +15,6 @@ import java.io.IOException;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.util.Objects;
-/* loaded from: classes3.dex */
 public final class ProfileVerifier {
     private static final String CUR_PROFILES_BASE_DIR = "/data/misc/profiles/cur/0/";
     private static final String PROFILE_FILE_NAME = "primary.prof";
@@ -34,110 +32,16 @@ public final class ProfileVerifier {
         return writeProfileVerification(context, false);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Can't wrap try/catch for region: R(20:24|(1:90)(1:28)|29|(1:89)(1:33)|34|35|36|(2:75|76)(1:38)|39|(8:46|(1:50)|(1:57)|58|(2:65|66)|62|63|64)|(1:72)(1:(1:74))|(1:50)|(3:52|55|57)|58|(1:60)|65|66|62|63|64) */
-    /* JADX WARN: Code restructure failed: missing block: B:70:0x00cf, code lost:
-        r5 = androidx.profileinstaller.ProfileVerifier.CompilationStatus.RESULT_CODE_ERROR_NO_PROFILE_EMBEDDED;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:92:0x0102, code lost:
-        r14 = androidx.profileinstaller.ProfileVerifier.CompilationStatus.RESULT_CODE_ERROR_CANT_WRITE_PROFILE_VERIFICATION_RESULT_CACHE_FILE;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static CompilationStatus writeProfileVerification(Context context, boolean z) {
-        boolean z2;
-        Cache readFromFile;
-        Cache cache;
-        CompilationStatus compilationStatus;
-        if (z || (compilationStatus = sCompilationStatus) == null) {
-            synchronized (SYNC_OBJ) {
-                if (!z) {
-                    CompilationStatus compilationStatus2 = sCompilationStatus;
-                    if (compilationStatus2 != null) {
-                        return compilationStatus2;
-                    }
-                }
-                int i = 0;
-                try {
-                    AssetFileDescriptor openFd = context.getAssets().openFd("dexopt/baseline.prof");
-                    try {
-                        z2 = openFd.getLength() > 0;
-                        if (openFd != null) {
-                            openFd.close();
-                        }
-                    } catch (Throwable th) {
-                        if (openFd != null) {
-                            try {
-                                openFd.close();
-                            } catch (Throwable th2) {
-                                th.addSuppressed(th2);
-                            }
-                        }
-                        throw th;
-                    }
-                } catch (IOException unused) {
-                    z2 = false;
-                }
-                if (Build.VERSION.SDK_INT >= 28 && Build.VERSION.SDK_INT != 30) {
-                    File file = new File(new File(REF_PROFILES_BASE_DIR, context.getPackageName()), PROFILE_FILE_NAME);
-                    long length = file.length();
-                    boolean z3 = file.exists() && length > 0;
-                    File file2 = new File(new File(CUR_PROFILES_BASE_DIR, context.getPackageName()), PROFILE_FILE_NAME);
-                    long length2 = file2.length();
-                    boolean z4 = file2.exists() && length2 > 0;
-                    try {
-                        long packageLastUpdateTime = getPackageLastUpdateTime(context);
-                        File file3 = new File(context.getFilesDir(), PROFILE_INSTALLED_CACHE_FILE_NAME);
-                        if (file3.exists()) {
-                            try {
-                                readFromFile = Cache.readFromFile(file3);
-                            } catch (IOException unused2) {
-                                return setCompilationStatus(131072, z3, z4, z2);
-                            }
-                        } else {
-                            readFromFile = null;
-                        }
-                        if (readFromFile != null && readFromFile.mPackageLastUpdateTime == packageLastUpdateTime && readFromFile.mResultCode != 2) {
-                            i = readFromFile.mResultCode;
-                            if (z && z4 && i != 1) {
-                                i = 2;
-                            }
-                            if (readFromFile != null && readFromFile.mResultCode == 2 && i == 1 && length < readFromFile.mInstalledCurrentProfileSize) {
-                                i = 3;
-                            }
-                            int i2 = i;
-                            cache = new Cache(1, i2, packageLastUpdateTime, length2);
-                            if (readFromFile != null || !readFromFile.equals(cache)) {
-                                cache.writeOnFile(file3);
-                            }
-                            return setCompilationStatus(i2, z3, z4, z2);
-                        }
-                        if (z3) {
-                            i = 1;
-                        } else if (z4) {
-                            i = 2;
-                        }
-                        if (z) {
-                            i = 2;
-                        }
-                        if (readFromFile != null) {
-                            i = 3;
-                        }
-                        int i22 = i;
-                        cache = new Cache(1, i22, packageLastUpdateTime, length2);
-                        if (readFromFile != null) {
-                        }
-                        cache.writeOnFile(file3);
-                        return setCompilationStatus(i22, z3, z4, z2);
-                    } catch (PackageManager.NameNotFoundException unused3) {
-                        return setCompilationStatus(65536, z3, z4, z2);
-                    }
-                }
-                return setCompilationStatus(262144, false, false, z2);
-            }
-        }
-        return compilationStatus;
+    static androidx.profileinstaller.ProfileVerifier.CompilationStatus writeProfileVerification(android.content.Context r19, boolean r20) {
+        /*
+            Method dump skipped, instructions count: 284
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.profileinstaller.ProfileVerifier.writeProfileVerification(android.content.Context, boolean):androidx.profileinstaller.ProfileVerifier$CompilationStatus");
     }
 
     private static CompilationStatus setCompilationStatus(int i, boolean z, boolean z2, boolean z3) {
@@ -159,9 +63,7 @@ public final class ProfileVerifier {
         return sFuture;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes3.dex */
-    public static class Cache {
+    static class Cache {
         private static final int SCHEMA = 1;
         final long mInstalledCurrentProfileSize;
         final long mPackageLastUpdateTime;
@@ -228,7 +130,6 @@ public final class ProfileVerifier {
         }
     }
 
-    /* loaded from: classes3.dex */
     public static class CompilationStatus {
         public static final int RESULT_CODE_COMPILED_WITH_PROFILE = 1;
         public static final int RESULT_CODE_COMPILED_WITH_PROFILE_NON_MATCHING = 3;
@@ -248,7 +149,6 @@ public final class ProfileVerifier {
         final int mResultCode;
 
         @Retention(RetentionPolicy.SOURCE)
-        /* loaded from: classes3.dex */
         public @interface ResultCode {
         }
 
@@ -276,9 +176,7 @@ public final class ProfileVerifier {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static class Api33Impl {
+    private static class Api33Impl {
         private Api33Impl() {
         }
 

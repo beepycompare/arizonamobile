@@ -2,9 +2,7 @@ package okhttp3.internal.idn;
 
 import androidx.constraintlayout.core.motion.utils.TypedValues;
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.List;
-import java.util.NoSuchElementException;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.ranges.IntProgression;
@@ -14,9 +12,7 @@ import kotlin.text.StringsKt;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 import okio.Buffer;
 import okio.ByteString;
-/* compiled from: Punycode.kt */
 @Metadata(d1 = {"\u0000<\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\t\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0010 \n\u0002\b\u0004\bÆ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0010\u0010\u0014\u001a\u0004\u0018\u00010\u00052\u0006\u0010\u0015\u001a\u00020\u0005J(\u0010\u0016\u001a\u00020\u00172\u0006\u0010\u0015\u001a\u00020\u00052\u0006\u0010\u0018\u001a\u00020\r2\u0006\u0010\u0019\u001a\u00020\r2\u0006\u0010\u001a\u001a\u00020\u001bH\u0002J\u0010\u0010\u001c\u001a\u0004\u0018\u00010\u00052\u0006\u0010\u0015\u001a\u00020\u0005J(\u0010\u001d\u001a\u00020\u00172\u0006\u0010\u0015\u001a\u00020\u00052\u0006\u0010\u0018\u001a\u00020\r2\u0006\u0010\u0019\u001a\u00020\r2\u0006\u0010\u001a\u001a\u00020\u001bH\u0002J \u0010\u001e\u001a\u00020\r2\u0006\u0010\u001f\u001a\u00020\r2\u0006\u0010 \u001a\u00020\r2\u0006\u0010!\u001a\u00020\u0017H\u0002J\u001c\u0010\"\u001a\u00020\u0017*\u00020\u00052\u0006\u0010\u0018\u001a\u00020\r2\u0006\u0010\u0019\u001a\u00020\rH\u0002J\"\u0010#\u001a\b\u0012\u0004\u0012\u00020\r0$*\u00020\u00052\u0006\u0010\u0018\u001a\u00020\r2\u0006\u0010\u0019\u001a\u00020\rH\u0002R\u0014\u0010\u0004\u001a\u00020\u0005X\u0086D¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007R\u0011\u0010\b\u001a\u00020\t¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u000e\u0010\f\u001a\u00020\rX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\rX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\rX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\rX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\rX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\rX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\rX\u0082T¢\u0006\u0002\n\u0000R\u0018\u0010%\u001a\u00020\r*\u00020\r8BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b&\u0010'¨\u0006("}, d2 = {"Lokhttp3/internal/idn/Punycode;", "", "<init>", "()V", "PREFIX_STRING", "", "getPREFIX_STRING", "()Ljava/lang/String;", "PREFIX", "Lokio/ByteString;", "getPREFIX", "()Lokio/ByteString;", "BASE", "", "TMIN", "TMAX", "SKEW", "DAMP", "INITIAL_BIAS", "INITIAL_N", "encode", TypedValues.Custom.S_STRING, "encodeLabel", "", "pos", "limit", "result", "Lokio/Buffer;", "decode", "decodeLabel", "adapt", "delta", "numpoints", "first", "requiresEncode", "codePoints", "", "punycodeDigit", "getPunycodeDigit", "(I)I", "okhttp"}, k = 1, mv = {2, 2, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class Punycode {
     private static final int BASE = 36;
     private static final int DAMP = 700;
@@ -61,127 +57,16 @@ public final class Punycode {
         return buffer.readUtf8();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:37:0x00a4  */
-    /* JADX WARN: Removed duplicated region for block: B:78:0x00a3 A[SYNTHETIC] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private final boolean encodeLabel(String str, int i, int i2, Buffer buffer) {
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7 = 1;
-        if (!requiresEncode(str, i, i2)) {
-            buffer.writeUtf8(str, i, i2);
-            return true;
-        }
-        buffer.write(PREFIX);
-        List<Integer> codePoints = codePoints(str, i, i2);
-        Iterator<Integer> it = codePoints.iterator();
-        int i8 = 0;
-        while (true) {
-            i3 = 128;
-            if (!it.hasNext()) {
-                break;
-            }
-            int intValue = it.next().intValue();
-            if (intValue < 128) {
-                buffer.writeByte(intValue);
-                i8++;
-            }
-        }
-        if (i8 > 0) {
-            buffer.writeByte(45);
-        }
-        int i9 = INITIAL_BIAS;
-        int i10 = 0;
-        int i11 = i8;
-        while (i11 < codePoints.size()) {
-            Iterator<T> it2 = codePoints.iterator();
-            if (!it2.hasNext()) {
-                throw new NoSuchElementException();
-            }
-            Object next = it2.next();
-            if (!it2.hasNext()) {
-                int intValue2 = ((Number) next).intValue();
-                i4 = (intValue2 - i3) * (i11 + 1);
-                if (i10 <= Integer.MAX_VALUE - i4) {
-                }
-            } else {
-                int intValue3 = ((Number) next).intValue();
-                if (intValue3 < i3) {
-                    intValue3 = Integer.MAX_VALUE;
-                }
-                do {
-                    Object next2 = it2.next();
-                    int intValue4 = ((Number) next2).intValue();
-                    if (intValue4 < i3) {
-                        intValue4 = Integer.MAX_VALUE;
-                    }
-                    if (intValue3 > intValue4) {
-                        next = next2;
-                        intValue3 = intValue4;
-                    }
-                } while (it2.hasNext());
-                int intValue22 = ((Number) next).intValue();
-                i4 = (intValue22 - i3) * (i11 + 1);
-                if (i10 <= Integer.MAX_VALUE - i4) {
-                    return false;
-                }
-                int i12 = i10 + i4;
-                for (Integer num : codePoints) {
-                    int intValue5 = num.intValue();
-                    if (intValue5 < intValue22) {
-                        if (i12 == Integer.MAX_VALUE) {
-                            return false;
-                        }
-                        i12++;
-                    } else if (intValue5 == intValue22) {
-                        IntProgression step = RangesKt.step(RangesKt.until(36, Integer.MAX_VALUE), 36);
-                        int first = step.getFirst();
-                        int last = step.getLast();
-                        int step2 = step.getStep();
-                        if ((step2 > 0 && first <= last) || (step2 < 0 && last <= first)) {
-                            i6 = i12;
-                            while (true) {
-                                if (first <= i9) {
-                                    i5 = i7;
-                                } else {
-                                    i5 = i7;
-                                    i7 = first >= i9 + 26 ? 26 : first - i9;
-                                }
-                                if (i6 < i7) {
-                                    break;
-                                }
-                                int i13 = i6 - i7;
-                                int i14 = 36 - i7;
-                                buffer.writeByte(getPunycodeDigit(i7 + (i13 % i14)));
-                                i6 = i13 / i14;
-                                if (first == last) {
-                                    break;
-                                }
-                                first += step2;
-                                i7 = i5;
-                            }
-                        } else {
-                            i5 = i7;
-                            i6 = i12;
-                        }
-                        buffer.writeByte(getPunycodeDigit(i6));
-                        int i15 = i11 + 1;
-                        i9 = adapt(i12, i15, i11 == i8 ? i5 : false);
-                        i11 = i15;
-                        i12 = 0;
-                        i7 = i5;
-                    }
-                }
-                i10 = i12 + 1;
-                i3 = intValue22 + 1;
-            }
-        }
-        return i7;
+    private final boolean encodeLabel(java.lang.String r20, int r21, int r22, okio.Buffer r23) {
+        /*
+            Method dump skipped, instructions count: 312
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: okhttp3.internal.idn.Punycode.encodeLabel(java.lang.String, int, int, okio.Buffer):boolean");
     }
 
     public final String decode(String string) {
@@ -205,7 +90,6 @@ public final class Punycode {
         return buffer.readUtf8();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     private final boolean decodeLabel(String str, int i, int i2, Buffer buffer) {
         int i3;
         int i4;
@@ -336,10 +220,6 @@ public final class Punycode {
         return false;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r0v0, types: [char] */
-    /* JADX WARN: Type inference failed for: r0v3 */
-    /* JADX WARN: Type inference failed for: r0v6, types: [int] */
     private final List<Integer> codePoints(String str, int i, int i2) {
         ArrayList arrayList = new ArrayList();
         while (i < i2) {

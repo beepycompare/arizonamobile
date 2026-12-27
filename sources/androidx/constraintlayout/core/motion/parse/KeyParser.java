@@ -9,18 +9,13 @@ import androidx.constraintlayout.core.parser.CLParser;
 import androidx.constraintlayout.core.parser.CLParsingException;
 import io.appmetrica.analytics.coreutils.internal.StringUtils;
 import java.util.Arrays;
-/* loaded from: classes2.dex */
 public class KeyParser {
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public interface DataType {
+    private interface DataType {
         int get(int i);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public interface Ids {
+    private interface Ids {
         int get(String str);
     }
 
@@ -60,13 +55,13 @@ public class KeyParser {
     }
 
     public static TypedBundle parseAttributes(String str) {
-        return parse(str, new Ids() { // from class: androidx.constraintlayout.core.motion.parse.KeyParser$$ExternalSyntheticLambda0
-            @Override // androidx.constraintlayout.core.motion.parse.KeyParser.Ids
+        return parse(str, new Ids() {
+            @Override
             public final int get(String str2) {
                 return TypedValues.AttributesType.getId(str2);
             }
-        }, new DataType() { // from class: androidx.constraintlayout.core.motion.parse.KeyParser$$ExternalSyntheticLambda1
-            @Override // androidx.constraintlayout.core.motion.parse.KeyParser.DataType
+        }, new DataType() {
+            @Override
             public final int get(int i) {
                 return TypedValues.AttributesType.getType(i);
             }

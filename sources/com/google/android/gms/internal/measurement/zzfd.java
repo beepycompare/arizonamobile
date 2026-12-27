@@ -1,8 +1,6 @@
 package com.google.android.gms.internal.measurement;
 
 import java.util.List;
-/* compiled from: com.google.android.gms:play-services-measurement@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzfd extends zzadu implements zzafd {
     private static final zzfd zzj;
     private static volatile zzafj zzk;
@@ -54,8 +52,7 @@ public final class zzfd extends zzadu implements zzafd {
         return (zzff) this.zzg.get(i);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzj(int i, zzfn zzfnVar) {
+    final void zzj(int i, zzfn zzfnVar) {
         zzfnVar.getClass();
         zzaef zzaefVar = this.zzf;
         if (!zzaefVar.zza()) {
@@ -64,8 +61,7 @@ public final class zzfd extends zzadu implements zzafd {
         this.zzf.set(i, zzfnVar);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzk(int i, zzff zzffVar) {
+    final void zzk(int i, zzff zzffVar) {
         zzffVar.getClass();
         zzaef zzaefVar = this.zzg;
         if (!zzaefVar.zza()) {
@@ -74,9 +70,8 @@ public final class zzfd extends zzadu implements zzafd {
         this.zzg.set(i, zzffVar);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.android.gms.internal.measurement.zzadu
-    public final Object zzg(int i, Object obj, Object obj2) {
+    @Override
+    protected final Object zzg(int i, Object obj, Object obj2) {
         zzafj zzafjVar;
         int i2 = i - 1;
         if (i2 != 0) {

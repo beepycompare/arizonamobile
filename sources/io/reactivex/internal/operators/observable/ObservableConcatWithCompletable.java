@@ -7,7 +7,6 @@ import io.reactivex.Observer;
 import io.reactivex.disposables.Disposable;
 import io.reactivex.internal.disposables.DisposableHelper;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class ObservableConcatWithCompletable<T> extends AbstractObservableWithUpstream<T, T> {
     final CompletableSource other;
 
@@ -16,12 +15,11 @@ public final class ObservableConcatWithCompletable<T> extends AbstractObservable
         this.other = completableSource;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     protected void subscribeActual(Observer<? super T> observer) {
         this.source.subscribe(new ConcatWithObserver(observer, this.other));
     }
 
-    /* loaded from: classes5.dex */
     static final class ConcatWithObserver<T> extends AtomicReference<Disposable> implements Observer<T>, CompletableObserver, Disposable {
         private static final long serialVersionUID = -1953724749712440952L;
         final Observer<? super T> downstream;
@@ -33,7 +31,7 @@ public final class ObservableConcatWithCompletable<T> extends AbstractObservable
             this.other = completableSource;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (!DisposableHelper.setOnce(this, disposable) || this.inCompletable) {
                 return;
@@ -41,17 +39,17 @@ public final class ObservableConcatWithCompletable<T> extends AbstractObservable
             this.downstream.onSubscribe(this);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             this.downstream.onNext(t);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             if (this.inCompletable) {
                 this.downstream.onComplete();
@@ -64,12 +62,12 @@ public final class ObservableConcatWithCompletable<T> extends AbstractObservable
             completableSource.subscribe(this);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             DisposableHelper.dispose(this);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return DisposableHelper.isDisposed(get());
         }

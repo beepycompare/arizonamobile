@@ -3,10 +3,8 @@ package com.google.android.gms.internal.measurement;
 import android.content.Context;
 import android.net.Uri;
 import androidx.collection.ArrayMap;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzlg {
-    public static final /* synthetic */ int zza = 0;
+    public static final int zza = 0;
     private static final ArrayMap zzb = new ArrayMap();
 
     public static synchronized Uri zza(String str) {

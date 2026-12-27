@@ -3,7 +3,6 @@ package com.bumptech.glide.load.engine.prefill;
 import android.graphics.Bitmap;
 import com.bumptech.glide.util.Preconditions;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* loaded from: classes4.dex */
 public final class PreFillType {
     static final Bitmap.Config DEFAULT_CONFIG = Bitmap.Config.RGB_565;
     private final Bitmap.Config config;
@@ -18,23 +17,19 @@ public final class PreFillType {
         this.weight = i3;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getWidth() {
+    int getWidth() {
         return this.width;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getHeight() {
+    int getHeight() {
         return this.height;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Bitmap.Config getConfig() {
+    Bitmap.Config getConfig() {
         return this.config;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getWeight() {
+    int getWeight() {
         return this.weight;
     }
 
@@ -56,7 +51,6 @@ public final class PreFillType {
         return "PreFillSize{width=" + this.width + ", height=" + this.height + ", config=" + this.config + ", weight=" + this.weight + AbstractJsonLexerKt.END_OBJ;
     }
 
-    /* loaded from: classes4.dex */
     public static class Builder {
         private Bitmap.Config config;
         private final int height;
@@ -84,8 +78,7 @@ public final class PreFillType {
             return this;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public Bitmap.Config getConfig() {
+        Bitmap.Config getConfig() {
             return this.config;
         }
 
@@ -97,8 +90,7 @@ public final class PreFillType {
             return this;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public PreFillType build() {
+        PreFillType build() {
             return new PreFillType(this.width, this.height, this.config, this.weight);
         }
     }

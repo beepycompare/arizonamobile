@@ -5,7 +5,6 @@ import com.google.firebase.sessions.TimeProvider;
 import com.google.firebase.sessions.dagger.internal.Factory;
 import com.google.firebase.sessions.dagger.internal.Provider;
 import kotlin.coroutines.CoroutineContext;
-/* loaded from: classes5.dex */
 public final class SettingsCacheImpl_Factory implements Factory<SettingsCacheImpl> {
     private final Provider<CoroutineContext> backgroundDispatcherProvider;
     private final Provider<DataStore<SessionConfigs>> sessionConfigsDataStoreProvider;
@@ -17,7 +16,7 @@ public final class SettingsCacheImpl_Factory implements Factory<SettingsCacheImp
         this.sessionConfigsDataStoreProvider = provider3;
     }
 
-    @Override // javax.inject.Provider, jakarta.inject.Provider
+    @Override
     public SettingsCacheImpl get() {
         return newInstance(this.backgroundDispatcherProvider.get(), this.timeProvider.get(), this.sessionConfigsDataStoreProvider.get());
     }

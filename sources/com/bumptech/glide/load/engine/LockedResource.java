@@ -4,12 +4,9 @@ import androidx.core.util.Pools;
 import com.bumptech.glide.util.Preconditions;
 import com.bumptech.glide.util.pool.FactoryPools;
 import com.bumptech.glide.util.pool.StateVerifier;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public final class LockedResource<Z> implements Resource<Z>, FactoryPools.Poolable {
-    private static final Pools.Pool<LockedResource<?>> POOL = FactoryPools.threadSafe(20, new FactoryPools.Factory<LockedResource<?>>() { // from class: com.bumptech.glide.load.engine.LockedResource.1
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // com.bumptech.glide.util.pool.FactoryPools.Factory
+final class LockedResource<Z> implements Resource<Z>, FactoryPools.Poolable {
+    private static final Pools.Pool<LockedResource<?>> POOL = FactoryPools.threadSafe(20, new FactoryPools.Factory<LockedResource<?>>() {
+        @Override
         public LockedResource<?> create() {
             return new LockedResource<>();
         }
@@ -19,8 +16,7 @@ public final class LockedResource<Z> implements Resource<Z>, FactoryPools.Poolab
     private final StateVerifier stateVerifier = StateVerifier.newInstance();
     private Resource<Z> toWrap;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <Z> LockedResource<Z> obtain(Resource<Z> resource) {
+    static <Z> LockedResource<Z> obtain(Resource<Z> resource) {
         LockedResource<Z> lockedResource = (LockedResource) Preconditions.checkNotNull(POOL.acquire());
         lockedResource.init(resource);
         return lockedResource;
@@ -40,8 +36,7 @@ public final class LockedResource<Z> implements Resource<Z>, FactoryPools.Poolab
         POOL.release(this);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public synchronized void unlock() {
+    synchronized void unlock() {
         this.stateVerifier.throwIfRecycled();
         if (!this.isLocked) {
             throw new IllegalStateException("Already unlocked");
@@ -52,22 +47,22 @@ public final class LockedResource<Z> implements Resource<Z>, FactoryPools.Poolab
         }
     }
 
-    @Override // com.bumptech.glide.load.engine.Resource
+    @Override
     public Class<Z> getResourceClass() {
         return this.toWrap.getResourceClass();
     }
 
-    @Override // com.bumptech.glide.load.engine.Resource
+    @Override
     public Z get() {
         return this.toWrap.get();
     }
 
-    @Override // com.bumptech.glide.load.engine.Resource
+    @Override
     public int getSize() {
         return this.toWrap.getSize();
     }
 
-    @Override // com.bumptech.glide.load.engine.Resource
+    @Override
     public synchronized void recycle() {
         this.stateVerifier.throwIfRecycled();
         this.isRecycled = true;
@@ -77,7 +72,7 @@ public final class LockedResource<Z> implements Resource<Z>, FactoryPools.Poolab
         }
     }
 
-    @Override // com.bumptech.glide.util.pool.FactoryPools.Poolable
+    @Override
     public StateVerifier getVerifier() {
         return this.stateVerifier;
     }

@@ -7,7 +7,6 @@ import io.reactivex.Observer;
 import io.reactivex.disposables.Disposable;
 import io.reactivex.internal.disposables.DisposableHelper;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class ObservableConcatWithMaybe<T> extends AbstractObservableWithUpstream<T, T> {
     final MaybeSource<? extends T> other;
 
@@ -16,12 +15,11 @@ public final class ObservableConcatWithMaybe<T> extends AbstractObservableWithUp
         this.other = maybeSource;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     protected void subscribeActual(Observer<? super T> observer) {
         this.source.subscribe(new ConcatWithObserver(observer, this.other));
     }
 
-    /* loaded from: classes5.dex */
     static final class ConcatWithObserver<T> extends AtomicReference<Disposable> implements Observer<T>, MaybeObserver<T>, Disposable {
         private static final long serialVersionUID = -1953724749712440952L;
         final Observer<? super T> downstream;
@@ -33,7 +31,7 @@ public final class ObservableConcatWithMaybe<T> extends AbstractObservableWithUp
             this.other = maybeSource;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (!DisposableHelper.setOnce(this, disposable) || this.inMaybe) {
                 return;
@@ -41,23 +39,23 @@ public final class ObservableConcatWithMaybe<T> extends AbstractObservableWithUp
             this.downstream.onSubscribe(this);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             this.downstream.onNext(t);
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onSuccess(T t) {
             this.downstream.onNext(t);
             this.downstream.onComplete();
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             if (this.inMaybe) {
                 this.downstream.onComplete();
@@ -70,12 +68,12 @@ public final class ObservableConcatWithMaybe<T> extends AbstractObservableWithUp
             maybeSource.subscribe(this);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             DisposableHelper.dispose(this);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return DisposableHelper.isDisposed(get());
         }

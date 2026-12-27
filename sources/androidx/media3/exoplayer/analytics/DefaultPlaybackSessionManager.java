@@ -13,10 +13,9 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Random;
 import org.checkerframework.checker.nullness.qual.RequiresNonNull;
-/* loaded from: classes3.dex */
 public final class DefaultPlaybackSessionManager implements PlaybackSessionManager {
-    public static final Supplier<String> DEFAULT_SESSION_ID_GENERATOR = new Supplier() { // from class: androidx.media3.exoplayer.analytics.DefaultPlaybackSessionManager$$ExternalSyntheticLambda0
-        @Override // com.google.common.base.Supplier
+    public static final Supplier<String> DEFAULT_SESSION_ID_GENERATOR = new Supplier() {
+        @Override
         public final Object get() {
             String generateDefaultSessionId;
             generateDefaultSessionId = DefaultPlaybackSessionManager.generateDefaultSessionId();
@@ -47,17 +46,17 @@ public final class DefaultPlaybackSessionManager implements PlaybackSessionManag
         this.lastRemovedCurrentWindowSequenceNumber = -1L;
     }
 
-    @Override // androidx.media3.exoplayer.analytics.PlaybackSessionManager
+    @Override
     public void setListener(PlaybackSessionManager.Listener listener) {
         this.listener = listener;
     }
 
-    @Override // androidx.media3.exoplayer.analytics.PlaybackSessionManager
+    @Override
     public synchronized String getSessionForMediaPeriodId(Timeline timeline, MediaSource.MediaPeriodId mediaPeriodId) {
         return getOrAddSession(timeline.getPeriodByUid(mediaPeriodId.periodUid, this.period).windowIndex, mediaPeriodId).sessionId;
     }
 
-    @Override // androidx.media3.exoplayer.analytics.PlaybackSessionManager
+    @Override
     public synchronized boolean belongsToSession(AnalyticsListener.EventTime eventTime, String str) {
         SessionDescriptor sessionDescriptor = this.sessions.get(str);
         if (sessionDescriptor == null) {
@@ -67,7 +66,7 @@ public final class DefaultPlaybackSessionManager implements PlaybackSessionManag
         return sessionDescriptor.belongsToSession(eventTime.windowIndex, eventTime.mediaPeriodId);
     }
 
-    @Override // androidx.media3.exoplayer.analytics.PlaybackSessionManager
+    @Override
     public synchronized void updateSessions(AnalyticsListener.EventTime eventTime) {
         Preconditions.checkNotNull(this.listener);
         if (eventTime.timeline.isEmpty()) {
@@ -105,7 +104,7 @@ public final class DefaultPlaybackSessionManager implements PlaybackSessionManag
         }
     }
 
-    @Override // androidx.media3.exoplayer.analytics.PlaybackSessionManager
+    @Override
     public synchronized void updateSessionsWithTimelineChange(AnalyticsListener.EventTime eventTime) {
         Preconditions.checkNotNull(this.listener);
         Timeline timeline = this.currentTimeline;
@@ -126,7 +125,7 @@ public final class DefaultPlaybackSessionManager implements PlaybackSessionManag
         updateCurrentSession(eventTime);
     }
 
-    @Override // androidx.media3.exoplayer.analytics.PlaybackSessionManager
+    @Override
     public synchronized void updateSessionsWithDiscontinuity(AnalyticsListener.EventTime eventTime, int i) {
         Preconditions.checkNotNull(this.listener);
         boolean z = i == 0;
@@ -147,12 +146,12 @@ public final class DefaultPlaybackSessionManager implements PlaybackSessionManag
         updateCurrentSession(eventTime);
     }
 
-    @Override // androidx.media3.exoplayer.analytics.PlaybackSessionManager
+    @Override
     public synchronized String getActiveSessionId() {
         return this.currentSessionId;
     }
 
-    @Override // androidx.media3.exoplayer.analytics.PlaybackSessionManager
+    @Override
     public synchronized void finishAllSessions(AnalyticsListener.EventTime eventTime) {
         PlaybackSessionManager.Listener listener;
         String str = this.currentSessionId;
@@ -199,7 +198,6 @@ public final class DefaultPlaybackSessionManager implements PlaybackSessionManag
         this.currentSessionId = null;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public long getMinWindowSequenceNumber() {
         SessionDescriptor sessionDescriptor = this.sessions.get(this.currentSessionId);
         if (sessionDescriptor == null || sessionDescriptor.windowSequenceNumber == -1) {
@@ -233,16 +231,13 @@ public final class DefaultPlaybackSessionManager implements PlaybackSessionManag
         return sessionDescriptor;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static String generateDefaultSessionId() {
         byte[] bArr = new byte[12];
         RANDOM.nextBytes(bArr);
         return Base64.encodeToString(bArr, 10);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public final class SessionDescriptor {
+    private final class SessionDescriptor {
         private MediaSource.MediaPeriodId adMediaPeriodId;
         private boolean isActive;
         private boolean isCreated;

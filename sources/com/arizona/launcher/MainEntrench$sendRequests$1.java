@@ -1,34 +1,19 @@
 package com.arizona.launcher;
 
-import android.util.Log;
 import com.android.volley.RequestQueue;
-import com.android.volley.Response;
-import com.android.volley.VolleyError;
-import com.android.volley.toolbox.StringRequest;
-import com.arizona.launcher.util.FlavorUtilKt;
-import com.google.common.net.HttpHeaders;
-import java.util.Map;
 import kotlin.Metadata;
-import kotlin.ResultKt;
-import kotlin.TuplesKt;
 import kotlin.Unit;
-import kotlin.collections.MapsKt;
 import kotlin.coroutines.Continuation;
-import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.coroutines.jvm.internal.DebugMetadata;
-import kotlin.coroutines.jvm.internal.SpillingKt;
 import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.CoroutineScope;
-import kotlinx.coroutines.DelayKt;
-/* compiled from: MainEntrench.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
-@DebugMetadata(c = "com.arizona.launcher.MainEntrench$sendRequests$1", f = "MainEntrench.kt", i = {0, 0}, l = {1292}, m = "invokeSuspend", n = {"request", "it"}, nl = {1293}, s = {"L$2", "I$2"}, v = 2)
-/* loaded from: classes3.dex */
+@DebugMetadata(c = "com.arizona.launcher.MainEntrench$sendRequests$1", f = "MainEntrench.kt", i = {0, 0}, l = {1306}, m = "invokeSuspend", n = {"request", "it"}, nl = {1307}, s = {"L$2", "I$2"}, v = 2)
 final class MainEntrench$sendRequests$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-    final /* synthetic */ int $iterations;
-    final /* synthetic */ RequestQueue $queue;
-    final /* synthetic */ String $url;
+    final int $iterations;
+    final RequestQueue $queue;
+    final String $url;
     int I$0;
     int I$1;
     int I$2;
@@ -37,94 +22,91 @@ final class MainEntrench$sendRequests$1 extends SuspendLambda implements Functio
     Object L$2;
     int label;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public MainEntrench$sendRequests$1(int i, RequestQueue requestQueue, String str, Continuation<? super MainEntrench$sendRequests$1> continuation) {
+    MainEntrench$sendRequests$1(int i, RequestQueue requestQueue, String str, Continuation<? super MainEntrench$sendRequests$1> continuation) {
         super(2, continuation);
         this.$iterations = i;
         this.$queue = requestQueue;
         this.$url = str;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         return new MainEntrench$sendRequests$1(this.$iterations, this.$queue, this.$url, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
         return ((MainEntrench$sendRequests$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0037  */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0069  */
-    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:11:0x0064 -> B:13:0x0067). Please submit an issue!!! */
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final Object invokeSuspend(Object obj) {
-        RequestQueue requestQueue;
-        int i;
-        final String str;
-        int i2;
-        Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        int i3 = this.label;
-        if (i3 == 0) {
-            ResultKt.throwOnFailure(obj);
-            int i4 = this.$iterations;
-            requestQueue = this.$queue;
-            i = 0;
-            str = this.$url;
-            i2 = i4;
-            if (i < i2) {
-            }
-        } else if (i3 != 1) {
-            throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-        } else {
-            i = this.I$1;
-            i2 = this.I$0;
-            MainEntrench$sendRequests$1$1$request$1 mainEntrench$sendRequests$1$1$request$1 = (MainEntrench$sendRequests$1$1$request$1) this.L$2;
-            str = (String) this.L$1;
-            requestQueue = (RequestQueue) this.L$0;
-            ResultKt.throwOnFailure(obj);
-            i++;
-            if (i < i2) {
-                final Response.Listener listener = new Response.Listener() { // from class: com.arizona.launcher.MainEntrench$sendRequests$1$$ExternalSyntheticLambda0
-                    @Override // com.android.volley.Response.Listener
-                    public final void onResponse(Object obj2) {
-                        String str2 = (String) obj2;
-                        Log.d("MainEntrench", "PRE-Check LOG – OK");
-                    }
-                };
-                final Response.ErrorListener errorListener = new Response.ErrorListener() { // from class: com.arizona.launcher.MainEntrench$sendRequests$1$$ExternalSyntheticLambda1
-                    @Override // com.android.volley.Response.ErrorListener
-                    public final void onErrorResponse(VolleyError volleyError) {
-                        Log.w("MainEntrench", "PRE-Check LOG – NOT OK");
-                    }
-                };
-                StringRequest stringRequest = new StringRequest(str, listener, errorListener) { // from class: com.arizona.launcher.MainEntrench$sendRequests$1$1$request$1
-                    @Override // com.android.volley.Request
-                    public Map<String, String> getHeaders() {
-                        return MapsKt.mutableMapOf(TuplesKt.to(HttpHeaders.USER_AGENT, "Arizona Mobile: " + FlavorUtilKt.isArizona()));
-                    }
-                };
-                requestQueue.add(stringRequest);
-                this.L$0 = requestQueue;
-                this.L$1 = str;
-                this.L$2 = SpillingKt.nullOutSpilledVariable(stringRequest);
-                this.I$0 = i2;
-                this.I$1 = i;
-                this.I$2 = i;
-                this.label = 1;
-                if (DelayKt.delay(300L, this) == coroutine_suspended) {
-                    return coroutine_suspended;
-                }
-                i++;
-                if (i < i2) {
-                    return Unit.INSTANCE;
-                }
-            }
-        }
+    public final java.lang.Object invokeSuspend(java.lang.Object r9) {
+        /*
+            r8 = this;
+            java.lang.Object r0 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            int r1 = r8.label
+            r2 = 1
+            if (r1 == 0) goto L27
+            if (r1 != r2) goto L1f
+            int r1 = r8.I$1
+            int r3 = r8.I$0
+            java.lang.Object r4 = r8.L$2
+            com.arizona.launcher.MainEntrench$sendRequests$1$1$request$1 r4 = (com.arizona.launcher.MainEntrench$sendRequests$1$1$request$1) r4
+            java.lang.Object r4 = r8.L$1
+            java.lang.String r4 = (java.lang.String) r4
+            java.lang.Object r5 = r8.L$0
+            com.android.volley.RequestQueue r5 = (com.android.volley.RequestQueue) r5
+            kotlin.ResultKt.throwOnFailure(r9)
+            goto L67
+        L1f:
+            java.lang.IllegalStateException r8 = new java.lang.IllegalStateException
+            java.lang.String r9 = "call to 'resume' before 'invoke' with coroutine"
+            r8.<init>(r9)
+            throw r8
+        L27:
+            kotlin.ResultKt.throwOnFailure(r9)
+            int r9 = r8.$iterations
+            com.android.volley.RequestQueue r1 = r8.$queue
+            java.lang.String r3 = r8.$url
+            r4 = 0
+            r5 = r1
+            r1 = r4
+            r4 = r3
+            r3 = r9
+        L35:
+            if (r1 >= r3) goto L69
+            com.arizona.launcher.MainEntrench$sendRequests$1$$ExternalSyntheticLambda0 r9 = new com.arizona.launcher.MainEntrench$sendRequests$1$$ExternalSyntheticLambda0
+            r9.<init>()
+            com.arizona.launcher.MainEntrench$sendRequests$1$$ExternalSyntheticLambda1 r6 = new com.arizona.launcher.MainEntrench$sendRequests$1$$ExternalSyntheticLambda1
+            r6.<init>()
+            com.arizona.launcher.MainEntrench$sendRequests$1$1$request$1 r7 = new com.arizona.launcher.MainEntrench$sendRequests$1$1$request$1
+            r7.<init>(r4, r9, r6)
+            r9 = r7
+            com.android.volley.Request r9 = (com.android.volley.Request) r9
+            r5.add(r9)
+            r8.L$0 = r5
+            r8.L$1 = r4
+            java.lang.Object r9 = kotlin.coroutines.jvm.internal.SpillingKt.nullOutSpilledVariable(r7)
+            r8.L$2 = r9
+            r8.I$0 = r3
+            r8.I$1 = r1
+            r8.I$2 = r1
+            r8.label = r2
+            r6 = 300(0x12c, double:1.48E-321)
+            java.lang.Object r9 = kotlinx.coroutines.DelayKt.delay(r6, r8)
+            if (r9 != r0) goto L67
+            return r0
+        L67:
+            int r1 = r1 + r2
+            goto L35
+        L69:
+            kotlin.Unit r8 = kotlin.Unit.INSTANCE
+            return r8
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.arizona.launcher.MainEntrench$sendRequests$1.invokeSuspend(java.lang.Object):java.lang.Object");
     }
 }

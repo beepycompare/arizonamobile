@@ -9,7 +9,6 @@ import com.google.android.material.R;
 import com.google.android.material.timepicker.ClockHandView;
 import com.google.android.material.timepicker.TimePickerView;
 import ru.mrlargha.feature.battlepassWinter2025.roulette.RouletteView;
-/* loaded from: classes4.dex */
 class TimePickerClockPresenter implements ClockHandView.OnRotateListener, TimePickerView.OnSelectionChange, TimePickerView.OnPeriodChangeListener, ClockHandView.OnActionUpListener, TimePickerPresenter {
     private static final int DEGREES_PER_HOUR = 30;
     private static final int DEGREES_PER_MINUTE = 6;
@@ -28,7 +27,7 @@ class TimePickerClockPresenter implements ClockHandView.OnRotateListener, TimePi
         initialize();
     }
 
-    @Override // com.google.android.material.timepicker.TimePickerPresenter
+    @Override
     public void initialize() {
         if (this.time.format == 0) {
             this.timePickerView.showToggle();
@@ -41,7 +40,7 @@ class TimePickerClockPresenter implements ClockHandView.OnRotateListener, TimePi
         invalidate();
     }
 
-    @Override // com.google.android.material.timepicker.TimePickerPresenter
+    @Override
     public void invalidate() {
         this.hourRotation = getHourRotation();
         this.minuteRotation = this.time.minute * 6;
@@ -49,12 +48,12 @@ class TimePickerClockPresenter implements ClockHandView.OnRotateListener, TimePi
         updateTime();
     }
 
-    @Override // com.google.android.material.timepicker.TimePickerPresenter
+    @Override
     public void show() {
         this.timePickerView.setVisibility(0);
     }
 
-    @Override // com.google.android.material.timepicker.TimePickerPresenter
+    @Override
     public void hide() {
         this.timePickerView.setVisibility(8);
     }
@@ -63,7 +62,7 @@ class TimePickerClockPresenter implements ClockHandView.OnRotateListener, TimePi
         return this.time.format == 1 ? HOUR_CLOCK_24_VALUES : HOUR_CLOCK_VALUES;
     }
 
-    @Override // com.google.android.material.timepicker.ClockHandView.OnRotateListener
+    @Override
     public void onRotate(float f, boolean z) {
         if (this.broadcasting || z) {
             return;
@@ -96,12 +95,12 @@ class TimePickerClockPresenter implements ClockHandView.OnRotateListener, TimePi
         this.timePickerView.performHapticFeedback(4);
     }
 
-    @Override // com.google.android.material.timepicker.TimePickerView.OnSelectionChange
+    @Override
     public void onSelectionChanged(int i) {
         setSelection(i, true);
     }
 
-    @Override // com.google.android.material.timepicker.TimePickerView.OnPeriodChangeListener
+    @Override
     public void onPeriodChange(int i) {
         this.time.setPeriod(i);
     }
@@ -114,15 +113,15 @@ class TimePickerClockPresenter implements ClockHandView.OnRotateListener, TimePi
         updateCurrentLevel();
         this.timePickerView.setHandRotation(z2 ? this.minuteRotation : this.hourRotation, z);
         this.timePickerView.setActiveSelection(i);
-        this.timePickerView.setMinuteHourDelegate(new ClickActionDelegate(this.timePickerView.getContext(), R.string.material_hour_selection) { // from class: com.google.android.material.timepicker.TimePickerClockPresenter.1
-            @Override // com.google.android.material.timepicker.ClickActionDelegate, androidx.core.view.AccessibilityDelegateCompat
+        this.timePickerView.setMinuteHourDelegate(new ClickActionDelegate(this.timePickerView.getContext(), R.string.material_hour_selection) {
+            @Override
             public void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
                 super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfoCompat);
                 accessibilityNodeInfoCompat.setContentDescription(view.getResources().getString(TimePickerClockPresenter.this.time.getHourContentDescriptionResId(), String.valueOf(TimePickerClockPresenter.this.time.getHourForDisplay())));
             }
         });
-        this.timePickerView.setHourClickDelegate(new ClickActionDelegate(this.timePickerView.getContext(), R.string.material_minute_selection) { // from class: com.google.android.material.timepicker.TimePickerClockPresenter.2
-            @Override // com.google.android.material.timepicker.ClickActionDelegate, androidx.core.view.AccessibilityDelegateCompat
+        this.timePickerView.setHourClickDelegate(new ClickActionDelegate(this.timePickerView.getContext(), R.string.material_minute_selection) {
+            @Override
             public void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
                 super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfoCompat);
                 accessibilityNodeInfoCompat.setContentDescription(view.getResources().getString(R.string.material_minute_suffix, String.valueOf(TimePickerClockPresenter.this.time.minute)));
@@ -138,7 +137,7 @@ class TimePickerClockPresenter implements ClockHandView.OnRotateListener, TimePi
         this.timePickerView.setCurrentLevel(i);
     }
 
-    @Override // com.google.android.material.timepicker.ClockHandView.OnActionUpListener
+    @Override
     public void onActionUp(float f, boolean z) {
         this.broadcasting = true;
         int i = this.time.minute;

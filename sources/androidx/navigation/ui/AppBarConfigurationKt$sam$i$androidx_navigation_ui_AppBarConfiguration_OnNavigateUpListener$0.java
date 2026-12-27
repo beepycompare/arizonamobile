@@ -6,11 +6,9 @@ import kotlin.Metadata;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.FunctionAdapter;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: AppBarConfiguration.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 176)
-/* loaded from: classes3.dex */
 public final class AppBarConfigurationKt$sam$i$androidx_navigation_ui_AppBarConfiguration_OnNavigateUpListener$0 implements AppBarConfiguration.OnNavigateUpListener, FunctionAdapter {
-    private final /* synthetic */ Function0 function;
+    private final Function0 function;
 
     public AppBarConfigurationKt$sam$i$androidx_navigation_ui_AppBarConfiguration_OnNavigateUpListener$0(Function0 function) {
         Intrinsics.checkNotNullParameter(function, "function");
@@ -24,7 +22,7 @@ public final class AppBarConfigurationKt$sam$i$androidx_navigation_ui_AppBarConf
         return false;
     }
 
-    @Override // kotlin.jvm.internal.FunctionAdapter
+    @Override
     public final Function<?> getFunctionDelegate() {
         return this.function;
     }
@@ -33,8 +31,8 @@ public final class AppBarConfigurationKt$sam$i$androidx_navigation_ui_AppBarConf
         return getFunctionDelegate().hashCode();
     }
 
-    @Override // androidx.navigation.ui.AppBarConfiguration.OnNavigateUpListener
-    public final /* synthetic */ boolean onNavigateUp() {
+    @Override
+    public final boolean onNavigateUp() {
         return ((Boolean) this.function.invoke()).booleanValue();
     }
 }

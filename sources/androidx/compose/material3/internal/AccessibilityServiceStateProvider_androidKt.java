@@ -22,23 +22,16 @@ import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: AccessibilityServiceStateProvider.android.kt */
 @Metadata(d1 = {"\u00004\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0002\b\u0005\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0002\u001a1\u0010\u0000\u001a\b\u0012\u0004\u0012\u00020\u00020\u00012\b\b\u0002\u0010\u0003\u001a\u00020\u00022\b\b\u0002\u0010\u0004\u001a\u00020\u00022\b\b\u0002\u0010\u0005\u001a\u00020\u0002H\u0001¢\u0006\u0002\u0010\u0006\u001a;\u0010\u0007\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\n2\u0014\b\u0002\u0010\u000b\u001a\u000e\u0012\u0004\u0012\u00020\r\u0012\u0004\u0012\u00020\b0\f2\u000e\b\u0002\u0010\u000e\u001a\b\u0012\u0004\u0012\u00020\b0\u000fH\u0003¢\u0006\u0002\u0010\u0010\"\u000e\u0010\u0011\u001a\u00020\u0012X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010\u0013\u001a\u00020\u0012X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u0014"}, d2 = {"rememberAccessibilityServiceState", "Landroidx/compose/runtime/State;", "", "listenToTouchExplorationState", "listenToSwitchAccessState", "listenToVoiceAccessState", "(ZZZLandroidx/compose/runtime/Composer;II)Landroidx/compose/runtime/State;", "ObserveState", "", "lifecycleOwner", "Landroidx/lifecycle/LifecycleOwner;", "handleEvent", "Lkotlin/Function1;", "Landroidx/lifecycle/Lifecycle$Event;", "onDispose", "Lkotlin/Function0;", "(Landroidx/lifecycle/LifecycleOwner;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)V", "SwitchAccessActivityName", "", "VoiceAccessActivityName", "material3"}, k = 2, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class AccessibilityServiceStateProvider_androidKt {
     private static final String SwitchAccessActivityName = "SwitchAccess";
     private static final String VoiceAccessActivityName = "VoiceAccess";
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit ObserveState$lambda$13(LifecycleOwner lifecycleOwner, Function1 function1, Function0 function0, int i, int i2, Composer composer, int i3) {
+    static final Unit ObserveState$lambda$13(LifecycleOwner lifecycleOwner, Function1 function1, Function0 function0, int i, int i2, Composer composer, int i3) {
         ObserveState(lifecycleOwner, function1, function0, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), i2);
         return Unit.INSTANCE;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r15v0, types: [androidx.compose.runtime.Composer] */
-    /* JADX WARN: Type inference failed for: r1v9 */
-    /* JADX WARN: Type inference failed for: r4v6 */
     public static final State<Boolean> rememberAccessibilityServiceState(boolean z, boolean z2, boolean z3, Composer composer, int i, int i2) {
         ComposerKt.sourceInformationMarkerStart(composer, 432241692, "C(rememberAccessibilityServiceState)N(listenToTouchExplorationState,listenToSwitchAccessState,listenToVoiceAccessState)47@1997L7,52@2152L406,65@2623L7,66@2654L144,71@2820L45,64@2564L308:AccessibilityServiceStateProvider.android.kt#mqatfk");
         boolean z4 = true;
@@ -79,8 +72,8 @@ public final class AccessibilityServiceStateProvider_androidKt {
         boolean changed = composer.changed(listener) | composer.changedInstance(accessibilityManager);
         Object rememberedValue2 = composer.rememberedValue();
         if (changed || rememberedValue2 == Composer.Companion.getEmpty()) {
-            rememberedValue2 = new Function1() { // from class: androidx.compose.material3.internal.AccessibilityServiceStateProvider_androidKt$$ExternalSyntheticLambda5
-                @Override // kotlin.jvm.functions.Function1
+            rememberedValue2 = new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return AccessibilityServiceStateProvider_androidKt.rememberAccessibilityServiceState$lambda$2$lambda$1(Listener.this, accessibilityManager, (Lifecycle.Event) obj);
                 }
@@ -93,8 +86,8 @@ public final class AccessibilityServiceStateProvider_androidKt {
         boolean changed2 = composer.changed(listener) | composer.changedInstance(accessibilityManager);
         Object rememberedValue3 = composer.rememberedValue();
         if (changed2 || rememberedValue3 == Composer.Companion.getEmpty()) {
-            rememberedValue3 = new Function0() { // from class: androidx.compose.material3.internal.AccessibilityServiceStateProvider_androidKt$$ExternalSyntheticLambda6
-                @Override // kotlin.jvm.functions.Function0
+            rememberedValue3 = new Function0() {
+                @Override
                 public final Object invoke() {
                     return AccessibilityServiceStateProvider_androidKt.rememberAccessibilityServiceState$lambda$4$lambda$3(Listener.this, accessibilityManager);
                 }
@@ -110,16 +103,14 @@ public final class AccessibilityServiceStateProvider_androidKt {
         return listener;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit rememberAccessibilityServiceState$lambda$2$lambda$1(Listener listener, AccessibilityManager accessibilityManager, Lifecycle.Event event) {
+    static final Unit rememberAccessibilityServiceState$lambda$2$lambda$1(Listener listener, AccessibilityManager accessibilityManager, Lifecycle.Event event) {
         if (event == Lifecycle.Event.ON_RESUME) {
             listener.register(accessibilityManager);
         }
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit rememberAccessibilityServiceState$lambda$4$lambda$3(Listener listener, AccessibilityManager accessibilityManager) {
+    static final Unit rememberAccessibilityServiceState$lambda$4$lambda$3(Listener listener, AccessibilityManager accessibilityManager) {
         listener.unregister(accessibilityManager);
         return Unit.INSTANCE;
     }
@@ -154,8 +145,8 @@ public final class AccessibilityServiceStateProvider_androidKt {
                 ComposerKt.sourceInformationMarkerStart(startRestartGroup, -166148907, "CC(remember):AccessibilityServiceStateProvider.android.kt#9igjgp");
                 Object rememberedValue = startRestartGroup.rememberedValue();
                 if (rememberedValue == Composer.Companion.getEmpty()) {
-                    rememberedValue = new Function1() { // from class: androidx.compose.material3.internal.AccessibilityServiceStateProvider_androidKt$$ExternalSyntheticLambda1
-                        @Override // kotlin.jvm.functions.Function1
+                    rememberedValue = new Function1() {
+                        @Override
                         public final Object invoke(Object obj) {
                             Unit unit;
                             Lifecycle.Event event = (Lifecycle.Event) obj;
@@ -172,8 +163,8 @@ public final class AccessibilityServiceStateProvider_androidKt {
                 ComposerKt.sourceInformationMarkerStart(startRestartGroup, -166147883, "CC(remember):AccessibilityServiceStateProvider.android.kt#9igjgp");
                 Object rememberedValue2 = startRestartGroup.rememberedValue();
                 if (rememberedValue2 == Composer.Companion.getEmpty()) {
-                    rememberedValue2 = new Function0() { // from class: androidx.compose.material3.internal.AccessibilityServiceStateProvider_androidKt$$ExternalSyntheticLambda2
-                        @Override // kotlin.jvm.functions.Function0
+                    rememberedValue2 = new Function0() {
+                        @Override
                         public final Object invoke() {
                             Unit unit;
                             unit = Unit.INSTANCE;
@@ -192,8 +183,8 @@ public final class AccessibilityServiceStateProvider_androidKt {
             boolean changedInstance = ((i3 & 112) == 32) | startRestartGroup.changedInstance(lifecycleOwner) | ((i3 & 896) == 256);
             Object rememberedValue3 = startRestartGroup.rememberedValue();
             if (changedInstance || rememberedValue3 == Composer.Companion.getEmpty()) {
-                rememberedValue3 = new Function1() { // from class: androidx.compose.material3.internal.AccessibilityServiceStateProvider_androidKt$$ExternalSyntheticLambda3
-                    @Override // kotlin.jvm.functions.Function1
+                rememberedValue3 = new Function1() {
+                    @Override
                     public final Object invoke(Object obj) {
                         return AccessibilityServiceStateProvider_androidKt.ObserveState$lambda$12$lambda$11(LifecycleOwner.this, function1, function0, (DisposableEffectScope) obj);
                     }
@@ -210,8 +201,8 @@ public final class AccessibilityServiceStateProvider_androidKt {
         final Function0<Unit> function02 = function0;
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.material3.internal.AccessibilityServiceStateProvider_androidKt$$ExternalSyntheticLambda4
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return AccessibilityServiceStateProvider_androidKt.ObserveState$lambda$13(LifecycleOwner.this, function12, function02, i, i2, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -219,17 +210,16 @@ public final class AccessibilityServiceStateProvider_androidKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final DisposableEffectResult ObserveState$lambda$12$lambda$11(final LifecycleOwner lifecycleOwner, final Function1 function1, final Function0 function0, DisposableEffectScope disposableEffectScope) {
-        final LifecycleEventObserver lifecycleEventObserver = new LifecycleEventObserver() { // from class: androidx.compose.material3.internal.AccessibilityServiceStateProvider_androidKt$$ExternalSyntheticLambda0
-            @Override // androidx.lifecycle.LifecycleEventObserver
+    static final DisposableEffectResult ObserveState$lambda$12$lambda$11(final LifecycleOwner lifecycleOwner, final Function1 function1, final Function0 function0, DisposableEffectScope disposableEffectScope) {
+        final LifecycleEventObserver lifecycleEventObserver = new LifecycleEventObserver() {
+            @Override
             public final void onStateChanged(LifecycleOwner lifecycleOwner2, Lifecycle.Event event) {
                 Function1.this.invoke(event);
             }
         };
         lifecycleOwner.getLifecycle().addObserver(lifecycleEventObserver);
-        return new DisposableEffectResult() { // from class: androidx.compose.material3.internal.AccessibilityServiceStateProvider_androidKt$ObserveState$lambda$12$lambda$11$$inlined$onDispose$1
-            @Override // androidx.compose.runtime.DisposableEffectResult
+        return new DisposableEffectResult() {
+            @Override
             public void dispose() {
                 Function0.this.invoke();
                 lifecycleOwner.getLifecycle().removeObserver(lifecycleEventObserver);

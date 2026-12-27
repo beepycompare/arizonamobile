@@ -19,9 +19,7 @@ import com.google.android.material.R;
 import com.google.android.material.internal.EdgeToEdgeUtils;
 import com.google.android.material.motion.MaterialBackOrchestrator;
 import com.google.android.material.sidesheet.SheetCallback;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public abstract class SheetDialog<C extends SheetCallback> extends AppCompatDialog {
+abstract class SheetDialog<C extends SheetCallback> extends AppCompatDialog {
     private static final int COORDINATOR_LAYOUT_ID = R.id.coordinator;
     private static final int TOUCH_OUTSIDE_ID = R.id.touch_outside;
     private MaterialBackOrchestrator backOrchestrator;
@@ -45,8 +43,7 @@ public abstract class SheetDialog<C extends SheetCallback> extends AppCompatDial
 
     abstract int getStateOnStart();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public SheetDialog(Context context, int i, int i2, int i3) {
+    SheetDialog(Context context, int i, int i2, int i3) {
         super(context, getThemeResId(context, i, i2, i3));
         this.cancelable = true;
         this.canceledOnTouchOutside = true;
@@ -54,24 +51,23 @@ public abstract class SheetDialog<C extends SheetCallback> extends AppCompatDial
         supportRequestWindowFeature(1);
     }
 
-    @Override // androidx.appcompat.app.AppCompatDialog, androidx.activity.ComponentDialog, android.app.Dialog
+    @Override
     public void setContentView(int i) {
         super.setContentView(wrapInSheet(i, null, null));
     }
 
-    @Override // androidx.appcompat.app.AppCompatDialog, androidx.activity.ComponentDialog, android.app.Dialog
+    @Override
     public void setContentView(View view) {
         super.setContentView(wrapInSheet(0, view, null));
     }
 
-    @Override // androidx.appcompat.app.AppCompatDialog, androidx.activity.ComponentDialog, android.app.Dialog
+    @Override
     public void setContentView(View view, ViewGroup.LayoutParams layoutParams) {
         super.setContentView(wrapInSheet(0, view, layoutParams));
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.appcompat.app.AppCompatDialog, androidx.activity.ComponentDialog, android.app.Dialog
-    public void onCreate(Bundle bundle) {
+    @Override
+    protected void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         Window window = getWindow();
         if (window != null) {
@@ -81,7 +77,7 @@ public abstract class SheetDialog<C extends SheetCallback> extends AppCompatDial
         }
     }
 
-    @Override // android.app.Dialog
+    @Override
     public void setCancelable(boolean z) {
         super.setCancelable(z);
         if (this.cancelable != z) {
@@ -119,9 +115,8 @@ public abstract class SheetDialog<C extends SheetCallback> extends AppCompatDial
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.activity.ComponentDialog, android.app.Dialog
-    public void onStart() {
+    @Override
+    protected void onStart() {
         super.onStart();
         Sheet<C> sheet = this.behavior;
         if (sheet == null || sheet.getState() != 5) {
@@ -130,7 +125,7 @@ public abstract class SheetDialog<C extends SheetCallback> extends AppCompatDial
         this.behavior.setState(getStateOnStart());
     }
 
-    @Override // android.app.Dialog, android.view.Window.Callback
+    @Override
     public void onAttachedToWindow() {
         super.onAttachedToWindow();
         maybeUpdateWindowAnimationsBasedOnLayoutDirection();
@@ -138,7 +133,7 @@ public abstract class SheetDialog<C extends SheetCallback> extends AppCompatDial
         updateListeningForBackCallbacks();
     }
 
-    @Override // android.app.Dialog, android.view.Window.Callback
+    @Override
     public void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         MaterialBackOrchestrator materialBackOrchestrator = this.backOrchestrator;
@@ -147,7 +142,7 @@ public abstract class SheetDialog<C extends SheetCallback> extends AppCompatDial
         }
     }
 
-    @Override // android.app.Dialog, android.content.DialogInterface
+    @Override
     public void cancel() {
         Sheet<C> behavior = getBehavior();
         if (!this.dismissWithAnimation || behavior.getState() == 5) {
@@ -157,7 +152,7 @@ public abstract class SheetDialog<C extends SheetCallback> extends AppCompatDial
         }
     }
 
-    @Override // android.app.Dialog
+    @Override
     public void setCanceledOnTouchOutside(boolean z) {
         super.setCanceledOnTouchOutside(z);
         if (z && !this.cancelable) {
@@ -207,8 +202,7 @@ public abstract class SheetDialog<C extends SheetCallback> extends AppCompatDial
         return this.sheet;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Sheet<C> getBehavior() {
+    Sheet<C> getBehavior() {
         if (this.behavior == null) {
             ensureContainerAndBehavior();
         }
@@ -228,14 +222,14 @@ public abstract class SheetDialog<C extends SheetCallback> extends AppCompatDial
         } else {
             sheet.addView(view, layoutParams);
         }
-        this.coordinator.findViewById(TOUCH_OUTSIDE_ID).setOnClickListener(new View.OnClickListener() { // from class: com.google.android.material.sidesheet.SheetDialog$$ExternalSyntheticLambda0
-            @Override // android.view.View.OnClickListener
+        this.coordinator.findViewById(TOUCH_OUTSIDE_ID).setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view2) {
-                SheetDialog.this.m9669x401f75dd(view2);
+                SheetDialog.this.m9670x401f75dd(view2);
             }
         });
-        ViewCompat.setAccessibilityDelegate(getSheet(), new AccessibilityDelegateCompat() { // from class: com.google.android.material.sidesheet.SheetDialog.1
-            @Override // androidx.core.view.AccessibilityDelegateCompat
+        ViewCompat.setAccessibilityDelegate(getSheet(), new AccessibilityDelegateCompat() {
+            @Override
             public void onInitializeAccessibilityNodeInfo(View view2, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
                 super.onInitializeAccessibilityNodeInfo(view2, accessibilityNodeInfoCompat);
                 if (SheetDialog.this.cancelable) {
@@ -246,7 +240,7 @@ public abstract class SheetDialog<C extends SheetCallback> extends AppCompatDial
                 accessibilityNodeInfoCompat.setDismissable(false);
             }
 
-            @Override // androidx.core.view.AccessibilityDelegateCompat
+            @Override
             public boolean performAccessibilityAction(View view2, int i2, Bundle bundle) {
                 if (i2 == 1048576 && SheetDialog.this.cancelable) {
                     SheetDialog.this.cancel();
@@ -258,9 +252,7 @@ public abstract class SheetDialog<C extends SheetCallback> extends AppCompatDial
         return this.container;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$wrapInSheet$0$com-google-android-material-sidesheet-SheetDialog  reason: not valid java name */
-    public /* synthetic */ void m9669x401f75dd(View view) {
+    void m9670x401f75dd(View view) {
         if (this.cancelable && isShowing() && shouldWindowCloseOnTouchOutside()) {
             cancel();
         }

@@ -2,12 +2,10 @@ package com.google.android.material.navigation;
 
 import android.content.Context;
 import android.content.res.ColorStateList;
-import android.content.res.TypedArray;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.os.Parcel;
 import android.os.Parcelable;
-import android.util.AttributeSet;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
@@ -15,22 +13,13 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import androidx.appcompat.view.SupportMenuInflater;
-import androidx.appcompat.view.menu.MenuBuilder;
 import androidx.appcompat.view.menu.MenuView;
-import androidx.appcompat.widget.TintTypedArray;
 import androidx.customview.view.AbsSavedState;
-import com.google.android.material.R;
 import com.google.android.material.badge.BadgeDrawable;
-import com.google.android.material.drawable.DrawableUtils;
-import com.google.android.material.internal.ThemeEnforcement;
-import com.google.android.material.resources.MaterialResources;
-import com.google.android.material.shape.MaterialShapeDrawable;
 import com.google.android.material.shape.MaterialShapeUtils;
 import com.google.android.material.shape.ShapeAppearanceModel;
-import com.google.android.material.theme.overlay.MaterialThemeOverlay;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
-/* loaded from: classes4.dex */
 public abstract class NavigationBarView extends FrameLayout {
     public static final int ACTIVE_INDICATOR_WIDTH_MATCH_PARENT = -1;
     public static final int ACTIVE_INDICATOR_WIDTH_WRAP_CONTENT = -2;
@@ -52,26 +41,21 @@ public abstract class NavigationBarView extends FrameLayout {
     private OnItemSelectedListener selectedListener;
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes4.dex */
     public @interface ItemGravity {
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes4.dex */
     public @interface ItemIconGravity {
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes4.dex */
     public @interface LabelVisibility {
     }
 
-    /* loaded from: classes4.dex */
     public interface OnItemReselectedListener {
         void onNavigationItemReselected(MenuItem menuItem);
     }
 
-    /* loaded from: classes4.dex */
     public interface OnItemSelectedListener {
         boolean onNavigationItemSelected(MenuItem menuItem);
     }
@@ -88,159 +72,25 @@ public abstract class NavigationBarView extends FrameLayout {
         return false;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:61:0x0249  */
-    /* JADX WARN: Removed duplicated region for block: B:62:0x024b  */
-    /* JADX WARN: Removed duplicated region for block: B:66:0x0259  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public NavigationBarView(Context context, AttributeSet attributeSet, int i, int i2) {
-        super(MaterialThemeOverlay.wrap(context, attributeSet, i, i2), attributeSet, i);
-        NavigationBarPresenter navigationBarPresenter = new NavigationBarPresenter();
-        this.presenter = navigationBarPresenter;
-        Context context2 = getContext();
-        TintTypedArray obtainTintedStyledAttributes = ThemeEnforcement.obtainTintedStyledAttributes(context2, attributeSet, R.styleable.NavigationBarView, i, i2, R.styleable.NavigationBarView_itemTextAppearanceInactive, R.styleable.NavigationBarView_itemTextAppearanceActive);
-        NavigationBarMenu navigationBarMenu = new NavigationBarMenu(context2, getClass(), getMaxItemCount(), isSubMenuSupported());
-        this.menu = navigationBarMenu;
-        NavigationBarMenuView createNavigationBarMenuView = createNavigationBarMenuView(context2);
-        this.menuView = createNavigationBarMenuView;
-        createNavigationBarMenuView.setMinimumHeight(getSuggestedMinimumHeight());
-        createNavigationBarMenuView.setCollapsedMaxItemCount(getCollapsedMaxItemCount());
-        navigationBarPresenter.setMenuView(createNavigationBarMenuView);
-        navigationBarPresenter.setId(1);
-        createNavigationBarMenuView.setPresenter(navigationBarPresenter);
-        navigationBarMenu.addMenuPresenter(navigationBarPresenter);
-        navigationBarPresenter.initForMenu(getContext(), navigationBarMenu);
-        if (obtainTintedStyledAttributes.hasValue(R.styleable.NavigationBarView_itemIconTint)) {
-            createNavigationBarMenuView.setIconTintList(obtainTintedStyledAttributes.getColorStateList(R.styleable.NavigationBarView_itemIconTint));
-        } else {
-            createNavigationBarMenuView.setIconTintList(createNavigationBarMenuView.createDefaultColorStateList(16842808));
-        }
-        setItemIconSize(obtainTintedStyledAttributes.getDimensionPixelSize(R.styleable.NavigationBarView_itemIconSize, getResources().getDimensionPixelSize(R.dimen.mtrl_navigation_bar_item_default_icon_size)));
-        if (obtainTintedStyledAttributes.hasValue(R.styleable.NavigationBarView_itemTextAppearanceInactive)) {
-            setItemTextAppearanceInactive(obtainTintedStyledAttributes.getResourceId(R.styleable.NavigationBarView_itemTextAppearanceInactive, 0));
-        }
-        if (obtainTintedStyledAttributes.hasValue(R.styleable.NavigationBarView_itemTextAppearanceActive)) {
-            setItemTextAppearanceActive(obtainTintedStyledAttributes.getResourceId(R.styleable.NavigationBarView_itemTextAppearanceActive, 0));
-        }
-        if (obtainTintedStyledAttributes.hasValue(R.styleable.NavigationBarView_horizontalItemTextAppearanceInactive)) {
-            setHorizontalItemTextAppearanceInactive(obtainTintedStyledAttributes.getResourceId(R.styleable.NavigationBarView_horizontalItemTextAppearanceInactive, 0));
-        }
-        if (obtainTintedStyledAttributes.hasValue(R.styleable.NavigationBarView_horizontalItemTextAppearanceActive)) {
-            setHorizontalItemTextAppearanceActive(obtainTintedStyledAttributes.getResourceId(R.styleable.NavigationBarView_horizontalItemTextAppearanceActive, 0));
-        }
-        setItemTextAppearanceActiveBoldEnabled(obtainTintedStyledAttributes.getBoolean(R.styleable.NavigationBarView_itemTextAppearanceActiveBoldEnabled, true));
-        if (obtainTintedStyledAttributes.hasValue(R.styleable.NavigationBarView_itemTextColor)) {
-            setItemTextColor(obtainTintedStyledAttributes.getColorStateList(R.styleable.NavigationBarView_itemTextColor));
-        }
-        Drawable background = getBackground();
-        ColorStateList colorStateListOrNull = DrawableUtils.getColorStateListOrNull(background);
-        if (background == null || colorStateListOrNull != null) {
-            MaterialShapeDrawable materialShapeDrawable = new MaterialShapeDrawable(ShapeAppearanceModel.builder(context2, attributeSet, i, i2).build());
-            if (colorStateListOrNull != null) {
-                materialShapeDrawable.setFillColor(colorStateListOrNull);
-            }
-            materialShapeDrawable.initializeElevationOverlay(context2);
-            setBackground(materialShapeDrawable);
-        }
-        if (obtainTintedStyledAttributes.hasValue(R.styleable.NavigationBarView_itemPaddingTop)) {
-            setItemPaddingTop(obtainTintedStyledAttributes.getDimensionPixelSize(R.styleable.NavigationBarView_itemPaddingTop, 0));
-        }
-        if (obtainTintedStyledAttributes.hasValue(R.styleable.NavigationBarView_itemPaddingBottom)) {
-            setItemPaddingBottom(obtainTintedStyledAttributes.getDimensionPixelSize(R.styleable.NavigationBarView_itemPaddingBottom, 0));
-        }
-        if (obtainTintedStyledAttributes.hasValue(R.styleable.NavigationBarView_activeIndicatorLabelPadding)) {
-            setActiveIndicatorLabelPadding(obtainTintedStyledAttributes.getDimensionPixelSize(R.styleable.NavigationBarView_activeIndicatorLabelPadding, 0));
-        }
-        if (obtainTintedStyledAttributes.hasValue(R.styleable.NavigationBarView_iconLabelHorizontalSpacing)) {
-            setIconLabelHorizontalSpacing(obtainTintedStyledAttributes.getDimensionPixelSize(R.styleable.NavigationBarView_iconLabelHorizontalSpacing, 0));
-        }
-        if (obtainTintedStyledAttributes.hasValue(R.styleable.NavigationBarView_elevation)) {
-            setElevation(obtainTintedStyledAttributes.getDimensionPixelSize(R.styleable.NavigationBarView_elevation, 0));
-        }
-        getBackground().mutate().setTintList(MaterialResources.getColorStateList(context2, obtainTintedStyledAttributes, R.styleable.NavigationBarView_backgroundTint));
-        int i3 = -1;
-        setLabelVisibilityMode(obtainTintedStyledAttributes.getInteger(R.styleable.NavigationBarView_labelVisibilityMode, -1));
-        setItemIconGravity(obtainTintedStyledAttributes.getInteger(R.styleable.NavigationBarView_itemIconGravity, 0));
-        setItemGravity(obtainTintedStyledAttributes.getInteger(R.styleable.NavigationBarView_itemGravity, 49));
-        int resourceId = obtainTintedStyledAttributes.getResourceId(R.styleable.NavigationBarView_itemBackground, 0);
-        if (resourceId != 0) {
-            createNavigationBarMenuView.setItemBackgroundRes(resourceId);
-        } else {
-            setItemRippleColor(MaterialResources.getColorStateList(context2, obtainTintedStyledAttributes, R.styleable.NavigationBarView_itemRippleColor));
-        }
-        setMeasureBottomPaddingFromLabelBaseline(obtainTintedStyledAttributes.getBoolean(R.styleable.NavigationBarView_measureBottomPaddingFromLabelBaseline, true));
-        setLabelFontScalingEnabled(obtainTintedStyledAttributes.getBoolean(R.styleable.NavigationBarView_labelFontScalingEnabled, false));
-        setLabelMaxLines(obtainTintedStyledAttributes.getInteger(R.styleable.NavigationBarView_labelMaxLines, 1));
-        int resourceId2 = obtainTintedStyledAttributes.getResourceId(R.styleable.NavigationBarView_itemActiveIndicatorStyle, 0);
-        if (resourceId2 != 0) {
-            setItemActiveIndicatorEnabled(true);
-            TypedArray obtainStyledAttributes = context2.obtainStyledAttributes(resourceId2, R.styleable.NavigationBarActiveIndicator);
-            int dimensionPixelSize = obtainStyledAttributes.getDimensionPixelSize(R.styleable.NavigationBarActiveIndicator_android_width, 0);
-            setItemActiveIndicatorWidth(dimensionPixelSize);
-            setItemActiveIndicatorHeight(obtainStyledAttributes.getDimensionPixelSize(R.styleable.NavigationBarActiveIndicator_android_height, 0));
-            int dimensionPixelOffset = obtainStyledAttributes.getDimensionPixelOffset(R.styleable.NavigationBarActiveIndicator_marginHorizontal, 0);
-            setItemActiveIndicatorMarginHorizontal(dimensionPixelOffset);
-            String string = obtainStyledAttributes.getString(R.styleable.NavigationBarActiveIndicator_expandedWidth);
-            if (string != null) {
-                if (!String.valueOf(-1).equals(string)) {
-                    if (!String.valueOf(-2).equals(string)) {
-                        i3 = obtainStyledAttributes.getDimensionPixelSize(R.styleable.NavigationBarActiveIndicator_expandedWidth, -2);
-                    }
-                }
-                setItemActiveIndicatorExpandedWidth(i3);
-                setItemActiveIndicatorExpandedHeight(obtainStyledAttributes.getDimensionPixelSize(R.styleable.NavigationBarActiveIndicator_expandedHeight, dimensionPixelSize));
-                setItemActiveIndicatorExpandedMarginHorizontal(obtainStyledAttributes.getDimensionPixelOffset(R.styleable.NavigationBarActiveIndicator_expandedMarginHorizontal, dimensionPixelOffset));
-                int dimensionPixelSize2 = getResources().getDimensionPixelSize(R.dimen.m3_navigation_item_leading_trailing_space);
-                int dimensionPixelOffset2 = obtainStyledAttributes.getDimensionPixelOffset(R.styleable.NavigationBarActiveIndicator_expandedActiveIndicatorPaddingStart, dimensionPixelSize2);
-                int dimensionPixelOffset3 = obtainStyledAttributes.getDimensionPixelOffset(R.styleable.NavigationBarActiveIndicator_expandedActiveIndicatorPaddingEnd, dimensionPixelSize2);
-                setItemActiveIndicatorExpandedPadding(getLayoutDirection() != 1 ? dimensionPixelOffset3 : dimensionPixelOffset2, obtainStyledAttributes.getDimensionPixelOffset(R.styleable.NavigationBarActiveIndicator_expandedActiveIndicatorPaddingTop, 0), getLayoutDirection() != 1 ? dimensionPixelOffset3 : dimensionPixelOffset2, obtainStyledAttributes.getDimensionPixelOffset(R.styleable.NavigationBarActiveIndicator_expandedActiveIndicatorPaddingBottom, 0));
-                setItemActiveIndicatorColor(MaterialResources.getColorStateList(context2, obtainStyledAttributes, R.styleable.NavigationBarActiveIndicator_android_color));
-                setItemActiveIndicatorShapeAppearance(ShapeAppearanceModel.builder(context2, obtainStyledAttributes.getResourceId(R.styleable.NavigationBarActiveIndicator_shapeAppearance, 0), 0).build());
-                obtainStyledAttributes.recycle();
-            }
-            i3 = -2;
-            setItemActiveIndicatorExpandedWidth(i3);
-            setItemActiveIndicatorExpandedHeight(obtainStyledAttributes.getDimensionPixelSize(R.styleable.NavigationBarActiveIndicator_expandedHeight, dimensionPixelSize));
-            setItemActiveIndicatorExpandedMarginHorizontal(obtainStyledAttributes.getDimensionPixelOffset(R.styleable.NavigationBarActiveIndicator_expandedMarginHorizontal, dimensionPixelOffset));
-            int dimensionPixelSize22 = getResources().getDimensionPixelSize(R.dimen.m3_navigation_item_leading_trailing_space);
-            int dimensionPixelOffset22 = obtainStyledAttributes.getDimensionPixelOffset(R.styleable.NavigationBarActiveIndicator_expandedActiveIndicatorPaddingStart, dimensionPixelSize22);
-            int dimensionPixelOffset32 = obtainStyledAttributes.getDimensionPixelOffset(R.styleable.NavigationBarActiveIndicator_expandedActiveIndicatorPaddingEnd, dimensionPixelSize22);
-            setItemActiveIndicatorExpandedPadding(getLayoutDirection() != 1 ? dimensionPixelOffset32 : dimensionPixelOffset22, obtainStyledAttributes.getDimensionPixelOffset(R.styleable.NavigationBarActiveIndicator_expandedActiveIndicatorPaddingTop, 0), getLayoutDirection() != 1 ? dimensionPixelOffset32 : dimensionPixelOffset22, obtainStyledAttributes.getDimensionPixelOffset(R.styleable.NavigationBarActiveIndicator_expandedActiveIndicatorPaddingBottom, 0));
-            setItemActiveIndicatorColor(MaterialResources.getColorStateList(context2, obtainStyledAttributes, R.styleable.NavigationBarActiveIndicator_android_color));
-            setItemActiveIndicatorShapeAppearance(ShapeAppearanceModel.builder(context2, obtainStyledAttributes.getResourceId(R.styleable.NavigationBarActiveIndicator_shapeAppearance, 0), 0).build());
-            obtainStyledAttributes.recycle();
-        }
-        if (obtainTintedStyledAttributes.hasValue(R.styleable.NavigationBarView_menu)) {
-            inflateMenu(obtainTintedStyledAttributes.getResourceId(R.styleable.NavigationBarView_menu, 0));
-        }
-        obtainTintedStyledAttributes.recycle();
-        if (!shouldAddMenuView()) {
-            addView(createNavigationBarMenuView);
-        }
-        navigationBarMenu.setCallback(new MenuBuilder.Callback() { // from class: com.google.android.material.navigation.NavigationBarView.1
-            @Override // androidx.appcompat.view.menu.MenuBuilder.Callback
-            public void onMenuModeChange(MenuBuilder menuBuilder) {
-            }
-
-            @Override // androidx.appcompat.view.menu.MenuBuilder.Callback
-            public boolean onMenuItemSelected(MenuBuilder menuBuilder, MenuItem menuItem) {
-                if (NavigationBarView.this.reselectedListener == null || menuItem.getItemId() != NavigationBarView.this.getSelectedItemId()) {
-                    return (NavigationBarView.this.selectedListener == null || NavigationBarView.this.selectedListener.onNavigationItemSelected(menuItem)) ? false : true;
-                }
-                NavigationBarView.this.reselectedListener.onNavigationItemReselected(menuItem);
-                return true;
-            }
-        });
+    public NavigationBarView(android.content.Context r10, android.util.AttributeSet r11, int r12, int r13) {
+        /*
+            Method dump skipped, instructions count: 678
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.material.navigation.NavigationBarView.<init>(android.content.Context, android.util.AttributeSet, int, int):void");
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
         MaterialShapeUtils.setParentAbsoluteElevation(this);
     }
 
-    @Override // android.view.View
+    @Override
     public void setElevation(float f) {
         super.setElevation(f);
         MaterialShapeUtils.setElevation(this, f);
@@ -570,7 +420,7 @@ public abstract class NavigationBarView extends FrameLayout {
         return this.presenter;
     }
 
-    @Override // android.view.View
+    @Override
     protected Parcelable onSaveInstanceState() {
         SavedState savedState = new SavedState(super.onSaveInstanceState());
         savedState.menuPresenterState = new Bundle();
@@ -578,7 +428,7 @@ public abstract class NavigationBarView extends FrameLayout {
         return savedState;
     }
 
-    @Override // android.view.View
+    @Override
     protected void onRestoreInstanceState(Parcelable parcelable) {
         if (!(parcelable instanceof SavedState)) {
             super.onRestoreInstanceState(parcelable);
@@ -589,22 +439,19 @@ public abstract class NavigationBarView extends FrameLayout {
         this.menu.restorePresenterStates(savedState.menuPresenterState);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class SavedState extends AbsSavedState {
-        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.ClassLoaderCreator<SavedState>() { // from class: com.google.android.material.navigation.NavigationBarView.SavedState.1
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.ClassLoaderCreator
+    static class SavedState extends AbsSavedState {
+        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.ClassLoaderCreator<SavedState>() {
+            @Override
             public SavedState createFromParcel(Parcel parcel, ClassLoader classLoader) {
                 return new SavedState(parcel, classLoader);
             }
 
-            @Override // android.os.Parcelable.Creator
+            @Override
             public SavedState createFromParcel(Parcel parcel) {
                 return new SavedState(parcel, null);
             }
 
-            @Override // android.os.Parcelable.Creator
+            @Override
             public SavedState[] newArray(int i) {
                 return new SavedState[i];
             }
@@ -620,7 +467,7 @@ public abstract class NavigationBarView extends FrameLayout {
             readFromParcel(parcel, classLoader == null ? getClass().getClassLoader() : classLoader);
         }
 
-        @Override // androidx.customview.view.AbsSavedState, android.os.Parcelable
+        @Override
         public void writeToParcel(Parcel parcel, int i) {
             super.writeToParcel(parcel, i);
             parcel.writeBundle(this.menuPresenterState);

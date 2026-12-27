@@ -17,7 +17,6 @@ import com.androidplot.ui.SizeMode;
 import com.androidplot.ui.VerticalPositioning;
 import com.androidplot.util.DisplayDimensions;
 import com.androidplot.util.PixelUtils;
-/* loaded from: classes3.dex */
 public abstract class Widget implements BoxModelable, Resizable {
     private Paint backgroundPaint;
     private Paint borderPaint;
@@ -32,7 +31,6 @@ public abstract class Widget implements BoxModelable, Resizable {
     private Size size;
     private DisplayDimensions widgetDimensions;
 
-    /* loaded from: classes3.dex */
     public enum Rotation {
         NINETY_DEGREES,
         NEGATIVE_NINETY_DEGREES,
@@ -134,102 +132,102 @@ public abstract class Widget implements BoxModelable, Resizable {
         return this.size.getHeight().getPixelValue(f);
     }
 
-    @Override // com.androidplot.ui.BoxModelable
+    @Override
     public RectF getMarginatedRect(RectF rectF) {
         return this.boxModel.getMarginatedRect(rectF);
     }
 
-    @Override // com.androidplot.ui.BoxModelable
+    @Override
     public RectF getPaddedRect(RectF rectF) {
         return this.boxModel.getPaddedRect(rectF);
     }
 
-    @Override // com.androidplot.ui.BoxModelable
+    @Override
     public void setMarginRight(float f) {
         this.boxModel.setMarginRight(f);
     }
 
-    @Override // com.androidplot.ui.BoxModelable
+    @Override
     public void setMargins(float f, float f2, float f3, float f4) {
         this.boxModel.setMargins(f, f2, f3, f4);
     }
 
-    @Override // com.androidplot.ui.BoxModelable
+    @Override
     public void setPadding(float f, float f2, float f3, float f4) {
         this.boxModel.setPadding(f, f2, f3, f4);
     }
 
-    @Override // com.androidplot.ui.BoxModelable
+    @Override
     public float getMarginTop() {
         return this.boxModel.getMarginTop();
     }
 
-    @Override // com.androidplot.ui.BoxModelable
+    @Override
     public void setMarginTop(float f) {
         this.boxModel.setMarginTop(f);
     }
 
-    @Override // com.androidplot.ui.BoxModelable
+    @Override
     public float getMarginBottom() {
         return this.boxModel.getMarginBottom();
     }
 
-    @Override // com.androidplot.ui.BoxModelable
+    @Override
     public float getPaddingLeft() {
         return this.boxModel.getPaddingLeft();
     }
 
-    @Override // com.androidplot.ui.BoxModelable
+    @Override
     public void setPaddingLeft(float f) {
         this.boxModel.setPaddingLeft(f);
     }
 
-    @Override // com.androidplot.ui.BoxModelable
+    @Override
     public float getPaddingTop() {
         return this.boxModel.getPaddingTop();
     }
 
-    @Override // com.androidplot.ui.BoxModelable
+    @Override
     public void setPaddingTop(float f) {
         this.boxModel.setPaddingTop(f);
     }
 
-    @Override // com.androidplot.ui.BoxModelable
+    @Override
     public float getPaddingRight() {
         return this.boxModel.getPaddingRight();
     }
 
-    @Override // com.androidplot.ui.BoxModelable
+    @Override
     public void setPaddingRight(float f) {
         this.boxModel.setPaddingRight(f);
     }
 
-    @Override // com.androidplot.ui.BoxModelable
+    @Override
     public float getPaddingBottom() {
         return this.boxModel.getPaddingBottom();
     }
 
-    @Override // com.androidplot.ui.BoxModelable
+    @Override
     public void setPaddingBottom(float f) {
         this.boxModel.setPaddingBottom(f);
     }
 
-    @Override // com.androidplot.ui.BoxModelable
+    @Override
     public void setMarginBottom(float f) {
         this.boxModel.setMarginBottom(f);
     }
 
-    @Override // com.androidplot.ui.BoxModelable
+    @Override
     public float getMarginLeft() {
         return this.boxModel.getMarginLeft();
     }
 
-    @Override // com.androidplot.ui.BoxModelable
+    @Override
     public void setMarginLeft(float f) {
         this.boxModel.setMarginLeft(f);
     }
 
-    @Override // com.androidplot.ui.BoxModelable
+    @Override
     public float getMarginRight() {
         return this.boxModel.getMarginRight();
     }
@@ -246,7 +244,7 @@ public abstract class Widget implements BoxModelable, Resizable {
         this.widgetDimensions = new DisplayDimensions(rectF, marginatedRect, getPaddedRect(marginatedRect));
     }
 
-    @Override // com.androidplot.ui.Resizable
+    @Override
     public synchronized void layout(DisplayDimensions displayDimensions) {
         this.plotDimensions = displayDimensions;
         refreshLayout();
@@ -256,7 +254,6 @@ public abstract class Widget implements BoxModelable, Resizable {
         return PixelUtils.sub(new PointF(positionMetrics.getXPositionMetric().getPixelValue(rectF.width()) + rectF.left, positionMetrics.getYPositionMetric().getPixelValue(rectF.height()) + rectF.top), getAnchorOffset(f2, f, positionMetrics.getAnchor()));
     }
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
     public static PointF getAnchorOffset(float f, float f2, Anchor anchor) {
         PointF pointF = new PointF();
         switch (AnonymousClass1.$SwitchMap$com$androidplot$ui$Anchor[anchor.ordinal()]) {
@@ -350,12 +347,9 @@ public abstract class Widget implements BoxModelable, Resizable {
         return rectF;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: com.androidplot.ui.widget.Widget$1  reason: invalid class name */
-    /* loaded from: classes3.dex */
-    public static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$androidplot$ui$Anchor;
-        static final /* synthetic */ int[] $SwitchMap$com$androidplot$ui$widget$Widget$Rotation;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$androidplot$ui$Anchor;
+        static final int[] $SwitchMap$com$androidplot$ui$widget$Widget$Rotation;
 
         static {
             int[] iArr = new int[Rotation.values().length];

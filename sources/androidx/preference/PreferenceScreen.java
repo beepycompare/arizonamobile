@@ -4,13 +4,11 @@ import android.content.Context;
 import android.util.AttributeSet;
 import androidx.core.content.res.TypedArrayUtils;
 import androidx.preference.PreferenceManager;
-/* loaded from: classes3.dex */
 public final class PreferenceScreen extends PreferenceGroup {
     private boolean mShouldUseGeneratedIds;
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.preference.PreferenceGroup
-    public boolean isOnSameScreenAsChildren() {
+    @Override
+    protected boolean isOnSameScreenAsChildren() {
         return false;
     }
 
@@ -19,9 +17,8 @@ public final class PreferenceScreen extends PreferenceGroup {
         this.mShouldUseGeneratedIds = true;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.preference.Preference
-    public void onClick() {
+    @Override
+    protected void onClick() {
         PreferenceManager.OnNavigateToScreenListener onNavigateToScreenListener;
         if (getIntent() != null || getFragment() != null || getPreferenceCount() == 0 || (onNavigateToScreenListener = getPreferenceManager().getOnNavigateToScreenListener()) == null) {
             return;

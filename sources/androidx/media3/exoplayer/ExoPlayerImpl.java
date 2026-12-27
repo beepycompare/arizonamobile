@@ -99,9 +99,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.CopyOnWriteArraySet;
 import java.util.function.IntConsumer;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes3.dex */
-public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
+final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
     private static final String TAG = "ExoPlayerImpl";
     private final AnalyticsCollector analyticsCollector;
     private final Context applicationContext;
@@ -245,8 +243,8 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
             this.clock = clock2;
             Player player2 = player == null ? this : player;
             this.wrappingPlayer = player2;
-            this.listeners = new ListenerSet<>(looper2, clock2, new ListenerSet.IterationFinishedEvent() { // from class: androidx.media3.exoplayer.ExoPlayerImpl$$ExternalSyntheticLambda18
-                @Override // androidx.media3.common.util.ListenerSet.IterationFinishedEvent
+            this.listeners = new ListenerSet<>(looper2, clock2, new ListenerSet.IterationFinishedEvent() {
+                @Override
                 public final void invoke(Object obj, FlagSet flagSet) {
                     ExoPlayerImpl.this.m8843lambda$new$0$androidxmedia3exoplayerExoPlayerImpl((Player.Listener) obj, flagSet);
                 }
@@ -263,8 +261,8 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
             this.permanentAvailableCommands = build;
             this.availableCommands = new Player.Commands.Builder().addAll(build).add(4).add(10).build();
             this.playbackInfoUpdateHandler = clock2.createHandler(looper2, null);
-            ExoPlayerImplInternal.PlaybackInfoUpdateListener playbackInfoUpdateListener = new ExoPlayerImplInternal.PlaybackInfoUpdateListener() { // from class: androidx.media3.exoplayer.ExoPlayerImpl$$ExternalSyntheticLambda19
-                @Override // androidx.media3.exoplayer.ExoPlayerImplInternal.PlaybackInfoUpdateListener
+            ExoPlayerImplInternal.PlaybackInfoUpdateListener playbackInfoUpdateListener = new ExoPlayerImplInternal.PlaybackInfoUpdateListener() {
+                @Override
                 public final void onPlaybackInfoUpdate(ExoPlayerImplInternal.PlaybackInfoUpdate playbackInfoUpdate) {
                     ExoPlayerImpl.this.m8845lambda$new$2$androidxmedia3exoplayerExoPlayerImpl(playbackInfoUpdate);
                 }
@@ -293,15 +291,15 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
             if (Build.VERSION.SDK_INT >= 31) {
                 Api31.registerMediaMetricsListener(this.applicationContext, this, builder.usePlatformDiagnostics, playerId);
             }
-            BackgroundThreadStateHandler<Integer> backgroundThreadStateHandler = new BackgroundThreadStateHandler<>(0, playbackLooper, looper2, clock2, new BackgroundThreadStateHandler.StateChangeListener() { // from class: androidx.media3.exoplayer.ExoPlayerImpl$$ExternalSyntheticLambda20
-                @Override // androidx.media3.common.util.BackgroundThreadStateHandler.StateChangeListener
+            BackgroundThreadStateHandler<Integer> backgroundThreadStateHandler = new BackgroundThreadStateHandler<>(0, playbackLooper, looper2, clock2, new BackgroundThreadStateHandler.StateChangeListener() {
+                @Override
                 public final void onStateChanged(Object obj, Object obj2) {
                     ExoPlayerImpl.this.onAudioSessionIdChanged(((Integer) obj).intValue(), ((Integer) obj2).intValue());
                 }
             });
             this.audioSessionIdState = backgroundThreadStateHandler;
-            backgroundThreadStateHandler.runInBackground(new Runnable() { // from class: androidx.media3.exoplayer.ExoPlayerImpl$$ExternalSyntheticLambda21
-                @Override // java.lang.Runnable
+            backgroundThreadStateHandler.runInBackground(new Runnable() {
+                @Override
                 public final void run() {
                     ExoPlayerImpl.this.m8846lambda$new$3$androidxmedia3exoplayerExoPlayerImpl();
                 }
@@ -313,8 +311,8 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
             if (builder.suppressPlaybackOnUnsuitableOutput) {
                 SuitableOutputChecker suitableOutputChecker = builder.suitableOutputChecker;
                 this.suitableOutputChecker = suitableOutputChecker;
-                suitableOutputChecker.enable(new SuitableOutputChecker.Callback() { // from class: androidx.media3.exoplayer.ExoPlayerImpl$$ExternalSyntheticLambda23
-                    @Override // androidx.media3.exoplayer.SuitableOutputChecker.Callback
+                suitableOutputChecker.enable(new SuitableOutputChecker.Callback() {
+                    @Override
                     public final void onSelectedOutputSuitabilityChanged(boolean z) {
                         ExoPlayerImpl.this.onSelectedOutputSuitabilityChanged(z);
                     }
@@ -369,26 +367,20 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$new$0$androidx-media3-exoplayer-ExoPlayerImpl  reason: not valid java name */
-    public /* synthetic */ void m8843lambda$new$0$androidxmedia3exoplayerExoPlayerImpl(Player.Listener listener, FlagSet flagSet) {
+    void m8843lambda$new$0$androidxmedia3exoplayerExoPlayerImpl(Player.Listener listener, FlagSet flagSet) {
         listener.onEvents(this.wrappingPlayer, new Player.Events(flagSet));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$new$2$androidx-media3-exoplayer-ExoPlayerImpl  reason: not valid java name */
-    public /* synthetic */ void m8845lambda$new$2$androidxmedia3exoplayerExoPlayerImpl(final ExoPlayerImplInternal.PlaybackInfoUpdate playbackInfoUpdate) {
-        this.playbackInfoUpdateHandler.post(new Runnable() { // from class: androidx.media3.exoplayer.ExoPlayerImpl$$ExternalSyntheticLambda13
-            @Override // java.lang.Runnable
+    void m8845lambda$new$2$androidxmedia3exoplayerExoPlayerImpl(final ExoPlayerImplInternal.PlaybackInfoUpdate playbackInfoUpdate) {
+        this.playbackInfoUpdateHandler.post(new Runnable() {
+            @Override
             public final void run() {
                 ExoPlayerImpl.this.m8844lambda$new$1$androidxmedia3exoplayerExoPlayerImpl(playbackInfoUpdate);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$new$3$androidx-media3-exoplayer-ExoPlayerImpl  reason: not valid java name */
-    public /* synthetic */ void m8846lambda$new$3$androidxmedia3exoplayerExoPlayerImpl() {
+    void m8846lambda$new$3$androidxmedia3exoplayerExoPlayerImpl() {
         int generateAudioSessionIdV21 = Util.generateAudioSessionIdV21(this.applicationContext);
         if (this.audioSessionIdState.get().intValue() != generateAudioSessionIdV21) {
             this.audioSessionIdState.setStateInBackground(Integer.valueOf(generateAudioSessionIdV21));
@@ -397,63 +389,63 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         }
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public boolean isSleepingForOffload() {
         verifyApplicationThread();
         return this.playbackInfo.sleepingForOffload;
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public Looper getPlaybackLooper() {
         return this.internalPlayer.getPlaybackLooper();
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public Looper getApplicationLooper() {
         return this.applicationLooper;
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public Clock getClock() {
         return this.clock;
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void addAudioOffloadListener(ExoPlayer.AudioOffloadListener audioOffloadListener) {
         this.audioOffloadListeners.add(audioOffloadListener);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void removeAudioOffloadListener(ExoPlayer.AudioOffloadListener audioOffloadListener) {
         verifyApplicationThread();
         this.audioOffloadListeners.remove(audioOffloadListener);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public Player.Commands getAvailableCommands() {
         verifyApplicationThread();
         return this.availableCommands;
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public int getPlaybackState() {
         verifyApplicationThread();
         return this.playbackInfo.playbackState;
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public int getPlaybackSuppressionReason() {
         verifyApplicationThread();
         return this.playbackInfo.playbackSuppressionReason;
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public ExoPlaybackException getPlayerError() {
         verifyApplicationThread();
         return this.playbackInfo.playbackError;
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void prepare() {
         verifyApplicationThread();
         if (this.playbackInfo.playbackState != 1) {
@@ -466,7 +458,7 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         updatePlaybackInfo(maskPlaybackState, 1, false, 5, C.TIME_UNSET, -1, false);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     @Deprecated
     public void prepare(MediaSource mediaSource) {
         verifyApplicationThread();
@@ -474,7 +466,7 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         prepare();
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     @Deprecated
     public void prepare(MediaSource mediaSource, boolean z, boolean z2) {
         verifyApplicationThread();
@@ -482,79 +474,79 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         prepare();
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void setMediaItems(List<MediaItem> list, boolean z) {
         verifyApplicationThread();
         setMediaSources(createMediaSources(list), z);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void setMediaItems(List<MediaItem> list, int i, long j) {
         verifyApplicationThread();
         setMediaSources(createMediaSources(list), i, j);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setMediaSource(MediaSource mediaSource) {
         verifyApplicationThread();
         setMediaSources(Collections.singletonList(mediaSource));
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setMediaSource(MediaSource mediaSource, long j) {
         verifyApplicationThread();
         setMediaSources(Collections.singletonList(mediaSource), 0, j);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setMediaSource(MediaSource mediaSource, boolean z) {
         verifyApplicationThread();
         setMediaSources(Collections.singletonList(mediaSource), z);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setMediaSources(List<MediaSource> list) {
         verifyApplicationThread();
         setMediaSources(list, true);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setMediaSources(List<MediaSource> list, boolean z) {
         verifyApplicationThread();
         setMediaSourcesInternal(list, -1, C.TIME_UNSET, z);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setMediaSources(List<MediaSource> list, int i, long j) {
         verifyApplicationThread();
         setMediaSourcesInternal(list, i, j, false);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void addMediaItems(int i, List<MediaItem> list) {
         verifyApplicationThread();
         addMediaSources(i, createMediaSources(list));
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void addMediaSource(MediaSource mediaSource) {
         verifyApplicationThread();
         addMediaSources(Collections.singletonList(mediaSource));
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void addMediaSource(int i, MediaSource mediaSource) {
         verifyApplicationThread();
         addMediaSources(i, Collections.singletonList(mediaSource));
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void addMediaSources(List<MediaSource> list) {
         verifyApplicationThread();
         addMediaSources(this.mediaSourceHolderSnapshots.size(), list);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void addMediaSources(int i, List<MediaSource> list) {
         verifyApplicationThread();
         Preconditions.checkArgument(i >= 0);
@@ -566,7 +558,7 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         }
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void removeMediaItems(int i, int i2) {
         verifyApplicationThread();
         Preconditions.checkArgument(i >= 0 && i2 >= i);
@@ -579,7 +571,7 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         updatePlaybackInfo(removeMediaItemsInternal, 0, !removeMediaItemsInternal.periodId.periodUid.equals(this.playbackInfo.periodId.periodUid), 4, getCurrentPositionUsInternal(removeMediaItemsInternal), -1, false);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void moveMediaItems(int i, int i2, int i3) {
         verifyApplicationThread();
         Preconditions.checkArgument(i >= 0 && i <= i2 && i3 >= 0);
@@ -600,7 +592,7 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         updatePlaybackInfo(maskTimelineAndPosition, 0, false, 5, C.TIME_UNSET, -1, false);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void replaceMediaItems(int i, int i2, List<MediaItem> list) {
         verifyApplicationThread();
         Preconditions.checkArgument(i >= 0 && i2 >= i);
@@ -622,7 +614,7 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         updatePlaybackInfo(removeMediaItemsInternal, 0, !removeMediaItemsInternal.periodId.periodUid.equals(this.playbackInfo.periodId.periodUid), 4, getCurrentPositionUsInternal(removeMediaItemsInternal), -1, false);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setShuffleOrder(ShuffleOrder shuffleOrder) {
         verifyApplicationThread();
         Preconditions.checkArgument(shuffleOrder.getLength() == this.mediaSourceHolderSnapshots.size());
@@ -634,13 +626,13 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         updatePlaybackInfo(maskTimelineAndPosition, 0, false, 5, C.TIME_UNSET, -1, false);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public ShuffleOrder getShuffleOrder() {
         verifyApplicationThread();
         return this.shuffleOrder;
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setPauseAtEndOfMediaItems(boolean z) {
         verifyApplicationThread();
         if (this.pauseAtEndOfMediaItems == z) {
@@ -650,32 +642,32 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         this.internalPlayer.setPauseAtEndOfWindow(z);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public boolean getPauseAtEndOfMediaItems() {
         verifyApplicationThread();
         return this.pauseAtEndOfMediaItems;
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void setPlayWhenReady(boolean z) {
         verifyApplicationThread();
         updatePlayWhenReady(z, 1);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public boolean getPlayWhenReady() {
         verifyApplicationThread();
         return this.playbackInfo.playWhenReady;
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void setRepeatMode(final int i) {
         verifyApplicationThread();
         if (this.repeatMode != i) {
             this.repeatMode = i;
             this.internalPlayer.setRepeatMode(i);
-            this.listeners.queueEvent(8, new ListenerSet.Event() { // from class: androidx.media3.exoplayer.ExoPlayerImpl$$ExternalSyntheticLambda14
-                @Override // androidx.media3.common.util.ListenerSet.Event
+            this.listeners.queueEvent(8, new ListenerSet.Event() {
+                @Override
                 public final void invoke(Object obj) {
                     ((Player.Listener) obj).onRepeatModeChanged(i);
                 }
@@ -685,20 +677,20 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         }
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public int getRepeatMode() {
         verifyApplicationThread();
         return this.repeatMode;
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void setShuffleModeEnabled(final boolean z) {
         verifyApplicationThread();
         if (this.shuffleModeEnabled != z) {
             this.shuffleModeEnabled = z;
             this.internalPlayer.setShuffleModeEnabled(z);
-            this.listeners.queueEvent(9, new ListenerSet.Event() { // from class: androidx.media3.exoplayer.ExoPlayerImpl$$ExternalSyntheticLambda16
-                @Override // androidx.media3.common.util.ListenerSet.Event
+            this.listeners.queueEvent(9, new ListenerSet.Event() {
+                @Override
                 public final void invoke(Object obj) {
                     ((Player.Listener) obj).onShuffleModeEnabledChanged(z);
                 }
@@ -708,13 +700,13 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         }
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public boolean getShuffleModeEnabled() {
         verifyApplicationThread();
         return this.shuffleModeEnabled;
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setPreloadConfiguration(ExoPlayer.PreloadConfiguration preloadConfiguration) {
         verifyApplicationThread();
         if (this.preloadConfiguration.equals(preloadConfiguration)) {
@@ -724,20 +716,19 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         this.internalPlayer.setPreloadConfiguration(preloadConfiguration);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public ExoPlayer.PreloadConfiguration getPreloadConfiguration() {
         return this.preloadConfiguration;
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public boolean isLoading() {
         verifyApplicationThread();
         return this.playbackInfo.isLoading;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.media3.common.BasePlayer
-    public void seekTo(int i, long j, int i2, boolean z) {
+    @Override
+    protected void seekTo(int i, long j, int i2, boolean z) {
         verifyApplicationThread();
         if (i == -1) {
             return;
@@ -765,25 +756,25 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         }
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public long getSeekBackIncrement() {
         verifyApplicationThread();
         return this.seekBackIncrementMs;
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public long getSeekForwardIncrement() {
         verifyApplicationThread();
         return this.seekForwardIncrementMs;
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public long getMaxSeekToPreviousPosition() {
         verifyApplicationThread();
         return this.maxSeekToPreviousPositionMs;
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void setPlaybackParameters(PlaybackParameters playbackParameters) {
         verifyApplicationThread();
         if (playbackParameters == null) {
@@ -798,13 +789,13 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         updatePlaybackInfo(copyWithPlaybackParameters, 0, false, 5, C.TIME_UNSET, -1, false);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public PlaybackParameters getPlaybackParameters() {
         verifyApplicationThread();
         return this.playbackInfo.playbackParameters;
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setSeekParameters(SeekParameters seekParameters) {
         verifyApplicationThread();
         if (seekParameters == null) {
@@ -817,13 +808,13 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         this.internalPlayer.setSeekParameters(seekParameters);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public SeekParameters getSeekParameters() {
         verifyApplicationThread();
         return this.seekParameters;
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setMaxSeekToPreviousPositionMs(final long j) {
         verifyApplicationThread();
         Preconditions.checkArgument(j >= 0);
@@ -831,15 +822,15 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
             return;
         }
         this.maxSeekToPreviousPositionMs = j;
-        this.listeners.sendEvent(18, new ListenerSet.Event() { // from class: androidx.media3.exoplayer.ExoPlayerImpl$$ExternalSyntheticLambda17
-            @Override // androidx.media3.common.util.ListenerSet.Event
+        this.listeners.sendEvent(18, new ListenerSet.Event() {
+            @Override
             public final void invoke(Object obj) {
                 ((Player.Listener) obj).onMaxSeekToPreviousPositionChanged(j);
             }
         });
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setSeekBackIncrementMs(final long j) {
         verifyApplicationThread();
         Preconditions.checkArgument(j > 0);
@@ -847,15 +838,15 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
             return;
         }
         this.seekBackIncrementMs = j;
-        this.listeners.sendEvent(16, new ListenerSet.Event() { // from class: androidx.media3.exoplayer.ExoPlayerImpl$$ExternalSyntheticLambda12
-            @Override // androidx.media3.common.util.ListenerSet.Event
+        this.listeners.sendEvent(16, new ListenerSet.Event() {
+            @Override
             public final void invoke(Object obj) {
                 ((Player.Listener) obj).onSeekBackIncrementChanged(j);
             }
         });
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setSeekForwardIncrementMs(final long j) {
         verifyApplicationThread();
         Preconditions.checkArgument(j > 0);
@@ -863,15 +854,15 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
             return;
         }
         this.seekForwardIncrementMs = j;
-        this.listeners.sendEvent(17, new ListenerSet.Event() { // from class: androidx.media3.exoplayer.ExoPlayerImpl$$ExternalSyntheticLambda24
-            @Override // androidx.media3.common.util.ListenerSet.Event
+        this.listeners.sendEvent(17, new ListenerSet.Event() {
+            @Override
             public final void invoke(Object obj) {
                 ((Player.Listener) obj).onSeekForwardIncrementChanged(j);
             }
         });
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setForegroundMode(boolean z) {
         verifyApplicationThread();
         if (this.foregroundMode != z) {
@@ -883,14 +874,14 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         }
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void stop() {
         verifyApplicationThread();
         stopInternal(null);
         this.currentCueGroup = new CueGroup(ImmutableList.of(), this.playbackInfo.positionUs);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void release() {
         Log.i(TAG, "Release " + Integer.toHexString(System.identityHashCode(this)) + " [AndroidXMedia3/1.10.1] [" + Util.DEVICE_DEBUG_INFO + "] [" + MediaLibraryInfo.registeredModules() + "]");
         verifyApplicationThread();
@@ -910,8 +901,8 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         }
         this.stuckPlayerDetector.release();
         if (!this.internalPlayer.release()) {
-            this.listeners.sendEvent(10, new ListenerSet.Event() { // from class: androidx.media3.exoplayer.ExoPlayerImpl$$ExternalSyntheticLambda10
-                @Override // androidx.media3.common.util.ListenerSet.Event
+            this.listeners.sendEvent(10, new ListenerSet.Event() {
+                @Override
                 public final void invoke(Object obj) {
                     ((Player.Listener) obj).onPlayerError(ExoPlaybackException.createForUnexpected(new ExoTimeoutException(1), 1003));
                 }
@@ -944,19 +935,19 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         this.playerReleased = true;
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public boolean isReleased() {
         verifyApplicationThread();
         return this.playerReleased;
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public PlayerMessage createMessage(PlayerMessage.Target target) {
         verifyApplicationThread();
         return createMessageInternal(target);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public int getCurrentPeriodIndex() {
         verifyApplicationThread();
         if (this.playbackInfo.timeline.isEmpty()) {
@@ -969,7 +960,7 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         return this.playbackInfo.timeline.getIndexOfPeriod(this.playbackInfo.periodId.periodUid);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public int getCurrentMediaItemIndex() {
         verifyApplicationThread();
         int currentWindowIndexInternal = getCurrentWindowIndexInternal(this.playbackInfo);
@@ -979,7 +970,7 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         return currentWindowIndexInternal;
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public long getDuration() {
         verifyApplicationThread();
         if (isPlayingAd()) {
@@ -990,13 +981,13 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         return getContentDuration();
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public long getCurrentPosition() {
         verifyApplicationThread();
         return Util.usToMs(getCurrentPositionUsInternal(this.playbackInfo));
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public long getBufferedPosition() {
         verifyApplicationThread();
         if (isPlayingAd()) {
@@ -1008,19 +999,19 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         return getContentBufferedPosition();
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public long getTotalBufferedDuration() {
         verifyApplicationThread();
         return Util.usToMs(this.playbackInfo.totalBufferedDurationUs);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public boolean isPlayingAd() {
         verifyApplicationThread();
         return this.playbackInfo.periodId.isAd();
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public int getCurrentAdGroupIndex() {
         verifyApplicationThread();
         if (isPlayingAd()) {
@@ -1029,7 +1020,7 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         return -1;
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public int getCurrentAdIndexInAdGroup() {
         verifyApplicationThread();
         if (isPlayingAd()) {
@@ -1038,13 +1029,13 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         return -1;
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public long getContentPosition() {
         verifyApplicationThread();
         return getContentPositionInternal(this.playbackInfo);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public long getContentBufferedPosition() {
         verifyApplicationThread();
         if (this.playbackInfo.timeline.isEmpty()) {
@@ -1064,62 +1055,62 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         return Util.usToMs(periodPositionUsToWindowPositionUs(this.playbackInfo.timeline, this.playbackInfo.loadingMediaPeriodId, j));
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public int getRendererCount() {
         verifyApplicationThread();
         return this.renderers.length;
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public int getRendererType(int i) {
         verifyApplicationThread();
         return this.renderers[i].getTrackType();
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public Renderer getRenderer(int i) {
         verifyApplicationThread();
         return this.renderers[i];
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public Renderer getSecondaryRenderer(int i) {
         verifyApplicationThread();
         return this.secondaryRenderers[i];
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public TrackSelector getTrackSelector() {
         verifyApplicationThread();
         return this.trackSelector;
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public TrackGroupArray getCurrentTrackGroups() {
         verifyApplicationThread();
         return this.playbackInfo.trackGroups;
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public TrackSelectionArray getCurrentTrackSelections() {
         verifyApplicationThread();
         return new TrackSelectionArray(this.playbackInfo.trackSelectorResult.selections);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public Tracks getCurrentTracks() {
         verifyApplicationThread();
         return this.playbackInfo.trackSelectorResult.tracks;
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public TrackSelectionParameters getTrackSelectionParameters() {
         verifyApplicationThread();
         TrackSelectionParameters parameters = this.trackSelector.getParameters();
         return this.scrubbingModeEnabled ? parameters.buildUpon().setDisabledTrackTypes(this.disabledTrackTypesWithoutScrubbingMode).build() : parameters;
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void setTrackSelectionParameters(final TrackSelectionParameters trackSelectionParameters) {
         TrackSelectionParameters trackSelectionParameters2;
         verifyApplicationThread();
@@ -1137,8 +1128,8 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
             if (trackSelectionParameters3.equals(trackSelectionParameters)) {
                 return;
             }
-            this.listeners.sendEvent(19, new ListenerSet.Event() { // from class: androidx.media3.exoplayer.ExoPlayerImpl$$ExternalSyntheticLambda27
-                @Override // androidx.media3.common.util.ListenerSet.Event
+            this.listeners.sendEvent(19, new ListenerSet.Event() {
+                @Override
                 public final void invoke(Object obj) {
                     ((Player.Listener) obj).onTrackSelectionParametersChanged(TrackSelectionParameters.this);
                 }
@@ -1146,19 +1137,19 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         }
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public MediaMetadata getMediaMetadata() {
         verifyApplicationThread();
         return this.mediaMetadata;
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public MediaMetadata getPlaylistMetadata() {
         verifyApplicationThread();
         return this.playlistMetadata;
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void setPlaylistMetadata(MediaMetadata mediaMetadata) {
         verifyApplicationThread();
         Preconditions.checkNotNull(mediaMetadata);
@@ -1166,27 +1157,25 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
             return;
         }
         this.playlistMetadata = mediaMetadata;
-        this.listeners.sendEvent(15, new ListenerSet.Event() { // from class: androidx.media3.exoplayer.ExoPlayerImpl$$ExternalSyntheticLambda15
-            @Override // androidx.media3.common.util.ListenerSet.Event
+        this.listeners.sendEvent(15, new ListenerSet.Event() {
+            @Override
             public final void invoke(Object obj) {
                 ExoPlayerImpl.this.m8848xaa6f66ed((Player.Listener) obj);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$setPlaylistMetadata$11$androidx-media3-exoplayer-ExoPlayerImpl  reason: not valid java name */
-    public /* synthetic */ void m8848xaa6f66ed(Player.Listener listener) {
+    void m8848xaa6f66ed(Player.Listener listener) {
         listener.onPlaylistMetadataChanged(this.playlistMetadata);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public Timeline getCurrentTimeline() {
         verifyApplicationThread();
         return this.playbackInfo.timeline;
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setVideoEffects(List<Effect> list) {
         verifyApplicationThread();
         try {
@@ -1197,20 +1186,20 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         }
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setVideoScalingMode(int i) {
         verifyApplicationThread();
         this.videoScalingMode = i;
         sendRendererMessage(2, 4, Integer.valueOf(i));
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public int getVideoScalingMode() {
         verifyApplicationThread();
         return this.videoScalingMode;
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setVideoChangeFrameRateStrategy(int i) {
         verifyApplicationThread();
         if (this.videoChangeFrameRateStrategy == i) {
@@ -1220,25 +1209,25 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         sendRendererMessage(2, 5, Integer.valueOf(i));
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public int getVideoChangeFrameRateStrategy() {
         verifyApplicationThread();
         return this.videoChangeFrameRateStrategy;
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public VideoSize getVideoSize() {
         verifyApplicationThread();
         return this.videoSize;
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public Size getSurfaceSize() {
         verifyApplicationThread();
         return this.surfaceSize;
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void clearVideoSurface() {
         verifyApplicationThread();
         removeSurfaceCallbacks();
@@ -1246,7 +1235,7 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         maybeNotifySurfaceSizeChanged(0, 0);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void clearVideoSurface(Surface surface) {
         verifyApplicationThread();
         if (surface == null || surface != this.videoOutput) {
@@ -1255,7 +1244,7 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         clearVideoSurface();
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void setVideoSurface(Surface surface) {
         verifyApplicationThread();
         removeSurfaceCallbacks();
@@ -1264,7 +1253,7 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         maybeNotifySurfaceSizeChanged(i, i);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void setVideoSurfaceHolder(SurfaceHolder surfaceHolder) {
         verifyApplicationThread();
         if (surfaceHolder == null) {
@@ -1286,7 +1275,7 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         maybeNotifySurfaceSizeChanged(0, 0);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void clearVideoSurfaceHolder(SurfaceHolder surfaceHolder) {
         verifyApplicationThread();
         if (surfaceHolder == null || surfaceHolder != this.surfaceHolder) {
@@ -1295,7 +1284,7 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         clearVideoSurface();
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void setVideoSurfaceView(SurfaceView surfaceView) {
         verifyApplicationThread();
         if (surfaceView instanceof VideoDecoderOutputBufferRenderer) {
@@ -1314,13 +1303,13 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         }
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void clearVideoSurfaceView(SurfaceView surfaceView) {
         verifyApplicationThread();
         clearVideoSurfaceHolder(surfaceView == null ? null : surfaceView.getHolder());
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void setVideoTextureView(TextureView textureView) {
         verifyApplicationThread();
         if (textureView == null) {
@@ -1343,7 +1332,7 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         maybeNotifySurfaceSizeChanged(textureView.getWidth(), textureView.getHeight());
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void clearVideoTextureView(TextureView textureView) {
         verifyApplicationThread();
         if (textureView == null || textureView != this.textureView) {
@@ -1352,7 +1341,7 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         clearVideoSurface();
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void setAudioAttributes(final AudioAttributes audioAttributes, boolean z) {
         verifyApplicationThread();
         if (this.playerReleased) {
@@ -1365,8 +1354,8 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
             if (streamVolumeManager != null) {
                 streamVolumeManager.setStreamType(audioAttributes.getVolumeControlStream());
             }
-            this.listeners.queueEvent(20, new ListenerSet.Event() { // from class: androidx.media3.exoplayer.ExoPlayerImpl$$ExternalSyntheticLambda26
-                @Override // androidx.media3.common.util.ListenerSet.Event
+            this.listeners.queueEvent(20, new ListenerSet.Event() {
+                @Override
                 public final void invoke(Object obj) {
                     ((Player.Listener) obj).onAudioAttributesChanged(AudioAttributes.this);
                 }
@@ -1376,79 +1365,76 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         this.listeners.flushEvents();
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public AudioAttributes getAudioAttributes() {
         verifyApplicationThread();
         return this.audioAttributes;
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setAudioSessionId(final int i) {
         verifyApplicationThread();
         if (this.audioSessionIdState.get().intValue() == i) {
             return;
         }
-        this.audioSessionIdState.updateStateAsync(new Function() { // from class: androidx.media3.exoplayer.ExoPlayerImpl$$ExternalSyntheticLambda8
-            @Override // com.google.common.base.Function
+        this.audioSessionIdState.updateStateAsync(new Function() {
+            @Override
             public final Object apply(Object obj) {
                 return ExoPlayerImpl.lambda$setAudioSessionId$13(i, (Integer) obj);
             }
-        }, new Function() { // from class: androidx.media3.exoplayer.ExoPlayerImpl$$ExternalSyntheticLambda9
-            @Override // com.google.common.base.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 return ExoPlayerImpl.this.m8847x12b41e76(i, (Integer) obj);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ Integer lambda$setAudioSessionId$13(int i, Integer num) {
+    static Integer lambda$setAudioSessionId$13(int i, Integer num) {
         if (i == 0) {
             i = num.intValue();
         }
         return Integer.valueOf(i);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$setAudioSessionId$14$androidx-media3-exoplayer-ExoPlayerImpl  reason: not valid java name */
-    public /* synthetic */ Integer m8847x12b41e76(int i, Integer num) {
+    Integer m8847x12b41e76(int i, Integer num) {
         if (i == 0) {
             i = Util.generateAudioSessionIdV21(this.applicationContext);
         }
         return Integer.valueOf(i);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public int getAudioSessionId() {
         verifyApplicationThread();
         return this.audioSessionIdState.get().intValue();
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setAuxEffectInfo(AuxEffectInfo auxEffectInfo) {
         verifyApplicationThread();
         sendRendererMessage(1, 6, auxEffectInfo);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void clearAuxEffectInfo() {
         verifyApplicationThread();
         setAuxEffectInfo(new AuxEffectInfo(0, 0.0f));
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setPreferredAudioDevice(AudioDeviceInfo audioDeviceInfo) {
         verifyApplicationThread();
         sendRendererMessage(1, 12, audioDeviceInfo);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setVirtualDeviceId(int i) {
         verifyApplicationThread();
         sendRendererMessage(1, 19, Integer.valueOf(i));
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void setVolume(float f) {
         verifyApplicationThread();
         final float constrainValue = Util.constrainValue(f, 0.0f, 1.0f);
@@ -1462,21 +1448,21 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         this.unmuteVolume = f2;
         this.volume = constrainValue;
         this.internalPlayer.setVolume(constrainValue);
-        this.listeners.sendEvent(22, new ListenerSet.Event() { // from class: androidx.media3.exoplayer.ExoPlayerImpl$$ExternalSyntheticLambda6
-            @Override // androidx.media3.common.util.ListenerSet.Event
+        this.listeners.sendEvent(22, new ListenerSet.Event() {
+            @Override
             public final void invoke(Object obj) {
                 ((Player.Listener) obj).onVolumeChanged(constrainValue);
             }
         });
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public float getVolume() {
         verifyApplicationThread();
         return this.volume;
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void mute() {
         verifyApplicationThread();
         if (this.volume != 0.0f) {
@@ -1484,7 +1470,7 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         }
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void unmute() {
         verifyApplicationThread();
         if (this.volume == 0.0f) {
@@ -1495,13 +1481,13 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         }
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public boolean getSkipSilenceEnabled() {
         verifyApplicationThread();
         return this.skipSilenceEnabled;
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setSkipSilenceEnabled(final boolean z) {
         verifyApplicationThread();
         if (this.skipSilenceEnabled == z) {
@@ -1509,15 +1495,15 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         }
         this.skipSilenceEnabled = z;
         sendRendererMessage(1, 9, Boolean.valueOf(z));
-        this.listeners.sendEvent(23, new ListenerSet.Event() { // from class: androidx.media3.exoplayer.ExoPlayerImpl$$ExternalSyntheticLambda5
-            @Override // androidx.media3.common.util.ListenerSet.Event
+        this.listeners.sendEvent(23, new ListenerSet.Event() {
+            @Override
             public final void invoke(Object obj) {
                 ((Player.Listener) obj).onSkipSilenceEnabledChanged(z);
             }
         });
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setScrubbingModeEnabled(boolean z) {
         TrackSelectionParameters build;
         verifyApplicationThread();
@@ -1542,13 +1528,13 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         maybeUpdatePlaybackSuppressionReason();
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public boolean isScrubbingModeEnabled() {
         verifyApplicationThread();
         return this.scrubbingModeEnabled;
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setScrubbingModeParameters(ScrubbingModeParameters scrubbingModeParameters) {
         verifyApplicationThread();
         if (this.scrubbingModeParameters.equals(scrubbingModeParameters)) {
@@ -1566,30 +1552,30 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         }
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public ScrubbingModeParameters getScrubbingModeParameters() {
         verifyApplicationThread();
         return this.scrubbingModeParameters;
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public AnalyticsCollector getAnalyticsCollector() {
         verifyApplicationThread();
         return this.analyticsCollector;
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void addAnalyticsListener(AnalyticsListener analyticsListener) {
         this.analyticsCollector.addListener((AnalyticsListener) Preconditions.checkNotNull(analyticsListener));
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void removeAnalyticsListener(AnalyticsListener analyticsListener) {
         verifyApplicationThread();
         this.analyticsCollector.removeListener((AnalyticsListener) Preconditions.checkNotNull(analyticsListener));
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setHandleAudioBecomingNoisy(boolean z) {
         verifyApplicationThread();
         if (this.playerReleased) {
@@ -1598,7 +1584,7 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         this.audioBecomingNoisyManager.setEnabled(z);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setPriority(int i) {
         verifyApplicationThread();
         if (this.priority == i) {
@@ -1613,7 +1599,7 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         sendRendererMessage(16, Integer.valueOf(i));
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setPriorityTaskManager(PriorityTaskManager priorityTaskManager) {
         verifyApplicationThread();
         if (Objects.equals(this.priorityTaskManager, priorityTaskManager)) {
@@ -1631,38 +1617,38 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         this.priorityTaskManager = priorityTaskManager;
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public Format getVideoFormat() {
         verifyApplicationThread();
         return this.videoFormat;
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public Format getAudioFormat() {
         verifyApplicationThread();
         return this.audioFormat;
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public DecoderCounters getVideoDecoderCounters() {
         verifyApplicationThread();
         return this.videoDecoderCounters;
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public DecoderCounters getAudioDecoderCounters() {
         verifyApplicationThread();
         return this.audioDecoderCounters;
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setVideoFrameMetadataListener(VideoFrameMetadataListener videoFrameMetadataListener) {
         verifyApplicationThread();
         this.videoFrameMetadataListener = videoFrameMetadataListener;
         createMessageInternal(this.frameMetadataListener).setType(7).setPayload(videoFrameMetadataListener).send();
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void clearVideoFrameMetadataListener(VideoFrameMetadataListener videoFrameMetadataListener) {
         verifyApplicationThread();
         if (this.videoFrameMetadataListener != videoFrameMetadataListener) {
@@ -1671,14 +1657,14 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         createMessageInternal(this.frameMetadataListener).setType(7).setPayload(null).send();
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setCameraMotionListener(CameraMotionListener cameraMotionListener) {
         verifyApplicationThread();
         this.cameraMotionListener = cameraMotionListener;
         createMessageInternal(this.frameMetadataListener).setType(8).setPayload(cameraMotionListener).send();
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void clearCameraMotionListener(CameraMotionListener cameraMotionListener) {
         verifyApplicationThread();
         if (this.cameraMotionListener != cameraMotionListener) {
@@ -1687,24 +1673,24 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         createMessageInternal(this.frameMetadataListener).setType(8).setPayload(null).send();
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public CueGroup getCurrentCues() {
         verifyApplicationThread();
         return this.currentCueGroup;
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void addListener(Player.Listener listener) {
         this.listeners.add((Player.Listener) Preconditions.checkNotNull(listener));
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void removeListener(Player.Listener listener) {
         verifyApplicationThread();
         this.listeners.remove((Player.Listener) Preconditions.checkNotNull(listener));
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setWakeMode(int i) {
         verifyApplicationThread();
         if (i == 0) {
@@ -1720,13 +1706,13 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         }
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public DeviceInfo getDeviceInfo() {
         verifyApplicationThread();
         return this.deviceInfo;
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public int getDeviceVolume() {
         verifyApplicationThread();
         StreamVolumeManager streamVolumeManager = this.streamVolumeManager;
@@ -1736,7 +1722,7 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         return 0;
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public boolean isDeviceMuted() {
         verifyApplicationThread();
         StreamVolumeManager streamVolumeManager = this.streamVolumeManager;
@@ -1746,7 +1732,7 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         return false;
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     @Deprecated
     public void setDeviceVolume(int i) {
         verifyApplicationThread();
@@ -1756,7 +1742,7 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         }
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void setDeviceVolume(int i, int i2) {
         verifyApplicationThread();
         StreamVolumeManager streamVolumeManager = this.streamVolumeManager;
@@ -1765,7 +1751,7 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         }
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     @Deprecated
     public void increaseDeviceVolume() {
         verifyApplicationThread();
@@ -1775,7 +1761,7 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         }
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void increaseDeviceVolume(int i) {
         verifyApplicationThread();
         StreamVolumeManager streamVolumeManager = this.streamVolumeManager;
@@ -1784,7 +1770,7 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         }
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     @Deprecated
     public void decreaseDeviceVolume() {
         verifyApplicationThread();
@@ -1794,7 +1780,7 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         }
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void decreaseDeviceVolume(int i) {
         verifyApplicationThread();
         StreamVolumeManager streamVolumeManager = this.streamVolumeManager;
@@ -1803,7 +1789,7 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         }
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     @Deprecated
     public void setDeviceMuted(boolean z) {
         verifyApplicationThread();
@@ -1813,7 +1799,7 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         }
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void setDeviceMuted(boolean z, int i) {
         verifyApplicationThread();
         StreamVolumeManager streamVolumeManager = this.streamVolumeManager;
@@ -1822,7 +1808,7 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         }
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public boolean isTunnelingEnabled() {
         RendererConfiguration[] rendererConfigurationArr;
         verifyApplicationThread();
@@ -1834,20 +1820,20 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         return false;
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setImageOutput(ImageOutput imageOutput) {
         verifyApplicationThread();
         sendRendererMessage(4, 15, imageOutput);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setAudioCodecParameters(CodecParameters codecParameters) {
         verifyApplicationThread();
         Preconditions.checkNotNull(codecParameters);
         sendRendererMessage(1, 21, codecParameters);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void addAudioCodecParametersChangeListener(CodecParametersChangeListener codecParametersChangeListener, List<String> list) {
         verifyApplicationThread();
         Preconditions.checkNotNull(codecParametersChangeListener);
@@ -1855,21 +1841,21 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         this.audioListenerManager.addListener(codecParametersChangeListener, list);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void removeAudioCodecParametersChangeListener(CodecParametersChangeListener codecParametersChangeListener) {
         verifyApplicationThread();
         Preconditions.checkNotNull(codecParametersChangeListener);
         this.audioListenerManager.removeListener(codecParametersChangeListener);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setVideoCodecParameters(CodecParameters codecParameters) {
         verifyApplicationThread();
         Preconditions.checkNotNull(codecParameters);
         sendRendererMessage(2, 21, codecParameters);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void addVideoCodecParametersChangeListener(CodecParametersChangeListener codecParametersChangeListener, List<String> list) {
         verifyApplicationThread();
         Preconditions.checkNotNull(codecParametersChangeListener);
@@ -1877,15 +1863,14 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         this.videoListenerManager.addListener(codecParametersChangeListener, list);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void removeVideoCodecParametersChangeListener(CodecParametersChangeListener codecParametersChangeListener) {
         verifyApplicationThread();
         Preconditions.checkNotNull(codecParametersChangeListener);
         this.videoListenerManager.removeListener(codecParametersChangeListener);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setThrowsWhenUsingWrongThread(boolean z) {
+    void setThrowsWhenUsingWrongThread(boolean z) {
         this.throwsWhenUsingWrongThread = z;
         this.listeners.setThrowsWhenUsingWrongThread(z);
         AnalyticsCollector analyticsCollector = this.analyticsCollector;
@@ -1894,7 +1879,6 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void stopInternal(ExoPlaybackException exoPlaybackException) {
         PlaybackInfo playbackInfo = this.playbackInfo;
         PlaybackInfo copyWithLoadingMediaPeriodId = playbackInfo.copyWithLoadingMediaPeriodId(playbackInfo.periodId);
@@ -1948,8 +1932,6 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         return arrayList;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: handlePlaybackInfo */
     public void m8844lambda$new$1$androidxmedia3exoplayerExoPlayerImpl(ExoPlayerImplInternal.PlaybackInfoUpdate playbackInfoUpdate) {
         int i;
         long j;
@@ -2030,8 +2012,8 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
             updatePriorityTaskManagerForIsLoadingChange(playbackInfo.isLoading);
         }
         if (!equals) {
-            this.listeners.queueEvent(0, new ListenerSet.Event() { // from class: androidx.media3.exoplayer.ExoPlayerImpl$$ExternalSyntheticLambda0
-                @Override // androidx.media3.common.util.ListenerSet.Event
+            this.listeners.queueEvent(0, new ListenerSet.Event() {
+                @Override
                 public final void invoke(Object obj) {
                     Player.Listener listener = (Player.Listener) obj;
                     listener.onTimelineChanged(PlaybackInfo.this.timeline, i);
@@ -2041,31 +2023,31 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         if (z) {
             final Player.PositionInfo previousPositionInfo = getPreviousPositionInfo(i2, playbackInfo2, i3);
             final Player.PositionInfo positionInfo = getPositionInfo(j);
-            this.listeners.queueEvent(11, new ListenerSet.Event() { // from class: androidx.media3.exoplayer.ExoPlayerImpl$$ExternalSyntheticLambda31
-                @Override // androidx.media3.common.util.ListenerSet.Event
+            this.listeners.queueEvent(11, new ListenerSet.Event() {
+                @Override
                 public final void invoke(Object obj) {
                     ExoPlayerImpl.lambda$updatePlaybackInfo$18(i2, previousPositionInfo, positionInfo, (Player.Listener) obj);
                 }
             });
         }
         if (booleanValue) {
-            this.listeners.queueEvent(1, new ListenerSet.Event() { // from class: androidx.media3.exoplayer.ExoPlayerImpl$$ExternalSyntheticLambda32
-                @Override // androidx.media3.common.util.ListenerSet.Event
+            this.listeners.queueEvent(1, new ListenerSet.Event() {
+                @Override
                 public final void invoke(Object obj) {
                     ((Player.Listener) obj).onMediaItemTransition(MediaItem.this, intValue);
                 }
             });
         }
         if (playbackInfo2.playbackError != playbackInfo.playbackError) {
-            this.listeners.queueEvent(10, new ListenerSet.Event() { // from class: androidx.media3.exoplayer.ExoPlayerImpl$$ExternalSyntheticLambda33
-                @Override // androidx.media3.common.util.ListenerSet.Event
+            this.listeners.queueEvent(10, new ListenerSet.Event() {
+                @Override
                 public final void invoke(Object obj) {
                     ((Player.Listener) obj).onPlayerErrorChanged(PlaybackInfo.this.playbackError);
                 }
             });
             if (playbackInfo.playbackError != null) {
-                this.listeners.queueEvent(10, new ListenerSet.Event() { // from class: androidx.media3.exoplayer.ExoPlayerImpl$$ExternalSyntheticLambda34
-                    @Override // androidx.media3.common.util.ListenerSet.Event
+                this.listeners.queueEvent(10, new ListenerSet.Event() {
+                    @Override
                     public final void invoke(Object obj) {
                         ((Player.Listener) obj).onPlayerError(PlaybackInfo.this.playbackError);
                     }
@@ -2074,8 +2056,8 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         }
         if (playbackInfo2.trackSelectorResult != playbackInfo.trackSelectorResult) {
             this.trackSelector.onSelectionActivated(playbackInfo.trackSelectorResult.info);
-            this.listeners.queueEvent(2, new ListenerSet.Event() { // from class: androidx.media3.exoplayer.ExoPlayerImpl$$ExternalSyntheticLambda35
-                @Override // androidx.media3.common.util.ListenerSet.Event
+            this.listeners.queueEvent(2, new ListenerSet.Event() {
+                @Override
                 public final void invoke(Object obj) {
                     ((Player.Listener) obj).onTracksChanged(PlaybackInfo.this.trackSelectorResult.tracks);
                 }
@@ -2083,64 +2065,64 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         }
         if (!equals2) {
             final MediaMetadata mediaMetadata = this.mediaMetadata;
-            this.listeners.queueEvent(14, new ListenerSet.Event() { // from class: androidx.media3.exoplayer.ExoPlayerImpl$$ExternalSyntheticLambda1
-                @Override // androidx.media3.common.util.ListenerSet.Event
+            this.listeners.queueEvent(14, new ListenerSet.Event() {
+                @Override
                 public final void invoke(Object obj) {
                     ((Player.Listener) obj).onMediaMetadataChanged(MediaMetadata.this);
                 }
             });
         }
         if (z5) {
-            this.listeners.queueEvent(3, new ListenerSet.Event() { // from class: androidx.media3.exoplayer.ExoPlayerImpl$$ExternalSyntheticLambda2
-                @Override // androidx.media3.common.util.ListenerSet.Event
+            this.listeners.queueEvent(3, new ListenerSet.Event() {
+                @Override
                 public final void invoke(Object obj) {
                     ExoPlayerImpl.lambda$updatePlaybackInfo$24(PlaybackInfo.this, (Player.Listener) obj);
                 }
             });
         }
         if (z4 || z3) {
-            this.listeners.queueEvent(-1, new ListenerSet.Event() { // from class: androidx.media3.exoplayer.ExoPlayerImpl$$ExternalSyntheticLambda3
-                @Override // androidx.media3.common.util.ListenerSet.Event
+            this.listeners.queueEvent(-1, new ListenerSet.Event() {
+                @Override
                 public final void invoke(Object obj) {
                     ((Player.Listener) obj).onPlayerStateChanged(r0.playWhenReady, PlaybackInfo.this.playbackState);
                 }
             });
         }
         if (z4) {
-            this.listeners.queueEvent(4, new ListenerSet.Event() { // from class: androidx.media3.exoplayer.ExoPlayerImpl$$ExternalSyntheticLambda4
-                @Override // androidx.media3.common.util.ListenerSet.Event
+            this.listeners.queueEvent(4, new ListenerSet.Event() {
+                @Override
                 public final void invoke(Object obj) {
                     ((Player.Listener) obj).onPlaybackStateChanged(PlaybackInfo.this.playbackState);
                 }
             });
         }
         if (z3 || playbackInfo2.playWhenReadyChangeReason != playbackInfo.playWhenReadyChangeReason) {
-            this.listeners.queueEvent(5, new ListenerSet.Event() { // from class: androidx.media3.exoplayer.ExoPlayerImpl$$ExternalSyntheticLambda11
-                @Override // androidx.media3.common.util.ListenerSet.Event
+            this.listeners.queueEvent(5, new ListenerSet.Event() {
+                @Override
                 public final void invoke(Object obj) {
                     ((Player.Listener) obj).onPlayWhenReadyChanged(r0.playWhenReady, PlaybackInfo.this.playWhenReadyChangeReason);
                 }
             });
         }
         if (playbackInfo2.playbackSuppressionReason != playbackInfo.playbackSuppressionReason) {
-            this.listeners.queueEvent(6, new ListenerSet.Event() { // from class: androidx.media3.exoplayer.ExoPlayerImpl$$ExternalSyntheticLambda22
-                @Override // androidx.media3.common.util.ListenerSet.Event
+            this.listeners.queueEvent(6, new ListenerSet.Event() {
+                @Override
                 public final void invoke(Object obj) {
                     ((Player.Listener) obj).onPlaybackSuppressionReasonChanged(PlaybackInfo.this.playbackSuppressionReason);
                 }
             });
         }
         if (playbackInfo2.isPlaying() != playbackInfo.isPlaying()) {
-            this.listeners.queueEvent(7, new ListenerSet.Event() { // from class: androidx.media3.exoplayer.ExoPlayerImpl$$ExternalSyntheticLambda29
-                @Override // androidx.media3.common.util.ListenerSet.Event
+            this.listeners.queueEvent(7, new ListenerSet.Event() {
+                @Override
                 public final void invoke(Object obj) {
                     ((Player.Listener) obj).onIsPlayingChanged(PlaybackInfo.this.isPlaying());
                 }
             });
         }
         if (!playbackInfo2.playbackParameters.equals(playbackInfo.playbackParameters)) {
-            this.listeners.queueEvent(12, new ListenerSet.Event() { // from class: androidx.media3.exoplayer.ExoPlayerImpl$$ExternalSyntheticLambda30
-                @Override // androidx.media3.common.util.ListenerSet.Event
+            this.listeners.queueEvent(12, new ListenerSet.Event() {
+                @Override
                 public final void invoke(Object obj) {
                     ((Player.Listener) obj).onPlaybackParametersChanged(PlaybackInfo.this.playbackParameters);
                 }
@@ -2156,14 +2138,12 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ void lambda$updatePlaybackInfo$18(int i, Player.PositionInfo positionInfo, Player.PositionInfo positionInfo2, Player.Listener listener) {
+    static void lambda$updatePlaybackInfo$18(int i, Player.PositionInfo positionInfo, Player.PositionInfo positionInfo2, Player.Listener listener) {
         listener.onPositionDiscontinuity(i);
         listener.onPositionDiscontinuity(positionInfo, positionInfo2, i);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ void lambda$updatePlaybackInfo$24(PlaybackInfo playbackInfo, Player.Listener listener) {
+    static void lambda$updatePlaybackInfo$24(PlaybackInfo playbackInfo, Player.Listener listener) {
         listener.onLoadingChanged(playbackInfo.isLoading);
         listener.onIsLoadingChanged(playbackInfo.isLoading);
     }
@@ -2287,17 +2267,15 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         if (availableCommands.equals(commands)) {
             return;
         }
-        this.listeners.queueEvent(13, new ListenerSet.Event() { // from class: androidx.media3.exoplayer.ExoPlayerImpl$$ExternalSyntheticLambda28
-            @Override // androidx.media3.common.util.ListenerSet.Event
+        this.listeners.queueEvent(13, new ListenerSet.Event() {
+            @Override
             public final void invoke(Object obj) {
                 ExoPlayerImpl.this.m8849xe2cbb286((Player.Listener) obj);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$updateAvailableCommands$31$androidx-media3-exoplayer-ExoPlayerImpl  reason: not valid java name */
-    public /* synthetic */ void m8849xe2cbb286(Player.Listener listener) {
+    void m8849xe2cbb286(Player.Listener listener) {
         listener.onAvailableCommandsChanged(this.availableCommands);
     }
 
@@ -2525,7 +2503,6 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         return new PlayerMessage(exoPlayerImplInternal, target, timeline, currentWindowIndexInternal, this.clock, this.internalPlayer.getPlaybackLooper());
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public MediaMetadata buildUpdatedMediaMetadata() {
         Timeline currentTimeline = getCurrentTimeline();
         if (currentTimeline.isEmpty()) {
@@ -2556,14 +2533,12 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setSurfaceTextureInternal(SurfaceTexture surfaceTexture) {
         Surface surface = new Surface(surfaceTexture);
         setVideoOutputInternal(surface);
         this.ownedSurface = surface;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setVideoOutputInternal(Object obj) {
         Object obj2 = this.videoOutput;
         boolean z = (obj2 == null || obj2 == obj) ? false : true;
@@ -2596,14 +2571,13 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         maybeNotifySurfaceSizeChanged(0, 0);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void maybeNotifySurfaceSizeChanged(final int i, final int i2) {
         if (i == this.surfaceSize.getWidth() && i2 == this.surfaceSize.getHeight()) {
             return;
         }
         this.surfaceSize = new Size(i, i2);
-        this.listeners.sendEvent(24, new ListenerSet.Event() { // from class: androidx.media3.exoplayer.ExoPlayerImpl$$ExternalSyntheticLambda7
-            @Override // androidx.media3.common.util.ListenerSet.Event
+        this.listeners.sendEvent(24, new ListenerSet.Event() {
+            @Override
             public final void invoke(Object obj) {
                 ((Player.Listener) obj).onSurfaceSizeChanged(i, i2);
             }
@@ -2615,7 +2589,6 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         updatePlayWhenReady(this.playbackInfo.playWhenReady, this.playbackInfo.playWhenReadyChangeReason);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void updatePlayWhenReady(boolean z, int i) {
         int computePlaybackSuppressionReason = computePlaybackSuppressionReason(z);
         if (this.playbackInfo.playWhenReady == z && this.playbackInfo.playbackSuppressionReason == computePlaybackSuppressionReason && this.playbackInfo.playWhenReadyChangeReason == i) {
@@ -2643,7 +2616,6 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         return 3;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void updateWakeAndWifiLock() {
         int playbackState = getPlaybackState();
         boolean z = false;
@@ -2681,7 +2653,6 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         sendRendererMessage(-1, i, obj);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void sendRendererMessage(int i, int i2, Object obj) {
         Renderer[] rendererArr;
         Renderer[] rendererArr2;
@@ -2733,7 +2704,6 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         updatePlaybackInfo(this.playbackInfo.copyWithTimeline(createMaskingTimeline()), 0, false, 4, C.TIME_UNSET, -1, false);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void onSelectedOutputSuitabilityChanged(boolean z) {
         if (this.playerReleased) {
             return;
@@ -2748,20 +2718,18 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         maybeUpdatePlaybackSuppressionReason();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void onAudioSessionIdChanged(int i, final int i2) {
         verifyApplicationThread();
         sendRendererMessage(1, 10, Integer.valueOf(i2));
         sendRendererMessage(2, 10, Integer.valueOf(i2));
-        this.listeners.sendEvent(21, new ListenerSet.Event() { // from class: androidx.media3.exoplayer.ExoPlayerImpl$$ExternalSyntheticLambda25
-            @Override // androidx.media3.common.util.ListenerSet.Event
+        this.listeners.sendEvent(21, new ListenerSet.Event() {
+            @Override
             public final void invoke(Object obj) {
                 ((Player.Listener) obj).onAudioSessionIdChanged(i2);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static DeviceInfo createDeviceInfo(StreamVolumeManager streamVolumeManager) {
         return new DeviceInfo.Builder(0).setMinVolume(streamVolumeManager != null ? streamVolumeManager.getMinVolume() : 0).setMaxVolume(streamVolumeManager != null ? streamVolumeManager.getMaxVolume() : 0).build();
     }
@@ -2775,7 +2743,6 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         return buildUpon.build();
     }
 
-    /* loaded from: classes3.dex */
     private final class CodecParameterListenerManager {
         private CodecParameters lastNotifiedParameters;
         private final Map<CodecParametersChangeListener, List<String>> listeners;
@@ -2787,21 +2754,18 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
             this.lastNotifiedParameters = CodecParameters.EMPTY;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addListener(CodecParametersChangeListener codecParametersChangeListener, List<String> list) {
             this.listeners.put(codecParametersChangeListener, list);
             updateAndSendSubscribedKeysToRenderer();
             codecParametersChangeListener.onCodecParametersChanged(createFilteredCodecParameters(this.lastNotifiedParameters, list));
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void removeListener(CodecParametersChangeListener codecParametersChangeListener) {
             if (this.listeners.remove(codecParametersChangeListener) != null) {
                 updateAndSendSubscribedKeysToRenderer();
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void onParametersChanged(CodecParameters codecParameters) {
             for (Map.Entry entry : new HashMap(this.listeners).entrySet()) {
                 CodecParametersChangeListener codecParametersChangeListener = (CodecParametersChangeListener) entry.getKey();
@@ -2834,9 +2798,7 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class MediaSourceHolderSnapshot implements MediaSourceInfoHolder {
+    private static final class MediaSourceHolderSnapshot implements MediaSourceInfoHolder {
         private final MediaSource mediaSource;
         private Timeline timeline;
         private final Object uid;
@@ -2847,12 +2809,12 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
             this.timeline = maskingMediaSource.getTimeline();
         }
 
-        @Override // androidx.media3.exoplayer.MediaSourceInfoHolder
+        @Override
         public Object getUid() {
             return this.uid;
         }
 
-        @Override // androidx.media3.exoplayer.MediaSourceInfoHolder
+        @Override
         public Timeline getTimeline() {
             return this.timeline;
         }
@@ -2862,50 +2824,48 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public final class ComponentListener implements VideoRendererEventListener, AudioRendererEventListener, TextOutput, MetadataOutput, SurfaceHolder.Callback, TextureView.SurfaceTextureListener, SphericalGLSurfaceView.VideoSurfaceListener, AudioBecomingNoisyManager.Listener, StreamVolumeManager.Listener, ExoPlayer.AudioOffloadListener, StuckPlayerDetector.Callback {
-        @Override // android.view.TextureView.SurfaceTextureListener
+    private final class ComponentListener implements VideoRendererEventListener, AudioRendererEventListener, TextOutput, MetadataOutput, SurfaceHolder.Callback, TextureView.SurfaceTextureListener, SphericalGLSurfaceView.VideoSurfaceListener, AudioBecomingNoisyManager.Listener, StreamVolumeManager.Listener, ExoPlayer.AudioOffloadListener, StuckPlayerDetector.Callback {
+        @Override
         public void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
         }
 
         private ComponentListener() {
         }
 
-        @Override // androidx.media3.exoplayer.video.VideoRendererEventListener
+        @Override
         public void onVideoEnabled(DecoderCounters decoderCounters) {
             ExoPlayerImpl.this.videoDecoderCounters = decoderCounters;
             ExoPlayerImpl.this.analyticsCollector.onVideoEnabled(decoderCounters);
         }
 
-        @Override // androidx.media3.exoplayer.video.VideoRendererEventListener
+        @Override
         public void onVideoDecoderInitialized(String str, long j, long j2) {
             ExoPlayerImpl.this.analyticsCollector.onVideoDecoderInitialized(str, j, j2);
         }
 
-        @Override // androidx.media3.exoplayer.video.VideoRendererEventListener
+        @Override
         public void onVideoInputFormatChanged(Format format, DecoderReuseEvaluation decoderReuseEvaluation) {
             ExoPlayerImpl.this.videoFormat = format;
             ExoPlayerImpl.this.analyticsCollector.onVideoInputFormatChanged(format, decoderReuseEvaluation);
         }
 
-        @Override // androidx.media3.exoplayer.video.VideoRendererEventListener
+        @Override
         public void onDroppedFrames(int i, long j) {
             ExoPlayerImpl.this.analyticsCollector.onDroppedFrames(i, j);
         }
 
-        @Override // androidx.media3.exoplayer.video.VideoRendererEventListener
+        @Override
         public void onVideoSizeChanged(final VideoSize videoSize) {
             ExoPlayerImpl.this.videoSize = videoSize;
-            ExoPlayerImpl.this.listeners.sendEvent(25, new ListenerSet.Event() { // from class: androidx.media3.exoplayer.ExoPlayerImpl$ComponentListener$$ExternalSyntheticLambda7
-                @Override // androidx.media3.common.util.ListenerSet.Event
+            ExoPlayerImpl.this.listeners.sendEvent(25, new ListenerSet.Event() {
+                @Override
                 public final void invoke(Object obj) {
                     ((Player.Listener) obj).onVideoSizeChanged(VideoSize.this);
                 }
             });
         }
 
-        @Override // androidx.media3.exoplayer.video.VideoRendererEventListener
+        @Override
         public void onRenderedFirstFrame(Object obj, long j) {
             ExoPlayerImpl.this.analyticsCollector.onRenderedFirstFrame(obj, j);
             if (ExoPlayerImpl.this.videoOutput == obj) {
@@ -2913,113 +2873,113 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
             }
         }
 
-        @Override // androidx.media3.exoplayer.video.VideoRendererEventListener
+        @Override
         public void onVideoDecoderReleased(String str) {
             ExoPlayerImpl.this.analyticsCollector.onVideoDecoderReleased(str);
         }
 
-        @Override // androidx.media3.exoplayer.video.VideoRendererEventListener
+        @Override
         public void onVideoDisabled(DecoderCounters decoderCounters) {
             ExoPlayerImpl.this.analyticsCollector.onVideoDisabled(decoderCounters);
             ExoPlayerImpl.this.videoFormat = null;
             ExoPlayerImpl.this.videoDecoderCounters = null;
         }
 
-        @Override // androidx.media3.exoplayer.video.VideoRendererEventListener
+        @Override
         public void onVideoFrameProcessingOffset(long j, int i) {
             ExoPlayerImpl.this.analyticsCollector.onVideoFrameProcessingOffset(j, i);
         }
 
-        @Override // androidx.media3.exoplayer.video.VideoRendererEventListener
+        @Override
         public void onVideoCodecError(Exception exc) {
             ExoPlayerImpl.this.analyticsCollector.onVideoCodecError(exc);
         }
 
-        @Override // androidx.media3.exoplayer.audio.AudioRendererEventListener
+        @Override
         public void onAudioEnabled(DecoderCounters decoderCounters) {
             ExoPlayerImpl.this.audioDecoderCounters = decoderCounters;
             ExoPlayerImpl.this.analyticsCollector.onAudioEnabled(decoderCounters);
         }
 
-        @Override // androidx.media3.exoplayer.audio.AudioRendererEventListener
+        @Override
         public void onAudioDecoderInitialized(String str, long j, long j2) {
             ExoPlayerImpl.this.analyticsCollector.onAudioDecoderInitialized(str, j, j2);
         }
 
-        @Override // androidx.media3.exoplayer.audio.AudioRendererEventListener
+        @Override
         public void onAudioInputFormatChanged(Format format, DecoderReuseEvaluation decoderReuseEvaluation) {
             ExoPlayerImpl.this.audioFormat = format;
             ExoPlayerImpl.this.analyticsCollector.onAudioInputFormatChanged(format, decoderReuseEvaluation);
         }
 
-        @Override // androidx.media3.exoplayer.audio.AudioRendererEventListener
+        @Override
         public void onAudioPositionAdvancing(long j) {
             ExoPlayerImpl.this.analyticsCollector.onAudioPositionAdvancing(j);
         }
 
-        @Override // androidx.media3.exoplayer.audio.AudioRendererEventListener
+        @Override
         public void onAudioUnderrun(int i, long j, long j2) {
             ExoPlayerImpl.this.analyticsCollector.onAudioUnderrun(i, j, j2);
         }
 
-        @Override // androidx.media3.exoplayer.audio.AudioRendererEventListener
+        @Override
         public void onAudioDecoderReleased(String str) {
             ExoPlayerImpl.this.analyticsCollector.onAudioDecoderReleased(str);
         }
 
-        @Override // androidx.media3.exoplayer.audio.AudioRendererEventListener
+        @Override
         public void onAudioDisabled(DecoderCounters decoderCounters) {
             ExoPlayerImpl.this.analyticsCollector.onAudioDisabled(decoderCounters);
             ExoPlayerImpl.this.audioFormat = null;
             ExoPlayerImpl.this.audioDecoderCounters = null;
         }
 
-        @Override // androidx.media3.exoplayer.audio.AudioRendererEventListener
+        @Override
         public void onSkipSilenceEnabledChanged(final boolean z) {
             if (ExoPlayerImpl.this.skipSilenceEnabled == z) {
                 return;
             }
             ExoPlayerImpl.this.skipSilenceEnabled = z;
-            ExoPlayerImpl.this.listeners.sendEvent(23, new ListenerSet.Event() { // from class: androidx.media3.exoplayer.ExoPlayerImpl$ComponentListener$$ExternalSyntheticLambda5
-                @Override // androidx.media3.common.util.ListenerSet.Event
+            ExoPlayerImpl.this.listeners.sendEvent(23, new ListenerSet.Event() {
+                @Override
                 public final void invoke(Object obj) {
                     ((Player.Listener) obj).onSkipSilenceEnabledChanged(z);
                 }
             });
         }
 
-        @Override // androidx.media3.exoplayer.audio.AudioRendererEventListener
+        @Override
         public void onAudioSinkError(Exception exc) {
             ExoPlayerImpl.this.analyticsCollector.onAudioSinkError(exc);
         }
 
-        @Override // androidx.media3.exoplayer.audio.AudioRendererEventListener
+        @Override
         public void onAudioCodecError(Exception exc) {
             ExoPlayerImpl.this.analyticsCollector.onAudioCodecError(exc);
         }
 
-        @Override // androidx.media3.exoplayer.audio.AudioRendererEventListener
+        @Override
         public void onAudioTrackInitialized(AudioSink.AudioTrackConfig audioTrackConfig) {
             ExoPlayerImpl.this.analyticsCollector.onAudioTrackInitialized(audioTrackConfig);
         }
 
-        @Override // androidx.media3.exoplayer.audio.AudioRendererEventListener
+        @Override
         public void onAudioTrackReleased(AudioSink.AudioTrackConfig audioTrackConfig) {
             ExoPlayerImpl.this.analyticsCollector.onAudioTrackReleased(audioTrackConfig);
         }
 
-        @Override // androidx.media3.exoplayer.audio.AudioRendererEventListener
+        @Override
         public void onAudioSessionIdChanged(final int i) {
-            ExoPlayerImpl.this.audioSessionIdState.updateStateAsync(new Function() { // from class: androidx.media3.exoplayer.ExoPlayerImpl$ComponentListener$$ExternalSyntheticLambda1
-                @Override // com.google.common.base.Function
+            ExoPlayerImpl.this.audioSessionIdState.updateStateAsync(new Function() {
+                @Override
                 public final Object apply(Object obj) {
                     Integer valueOf;
                     Integer num = (Integer) obj;
                     valueOf = Integer.valueOf(i);
                     return valueOf;
                 }
-            }, new Function() { // from class: androidx.media3.exoplayer.ExoPlayerImpl$ComponentListener$$ExternalSyntheticLambda2
-                @Override // com.google.common.base.Function
+            }, new Function() {
+                @Override
                 public final Object apply(Object obj) {
                     Integer valueOf;
                     Integer num = (Integer) obj;
@@ -3029,53 +2989,53 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
             });
         }
 
-        @Override // androidx.media3.exoplayer.audio.AudioRendererEventListener
+        @Override
         public void onAudioCodecParametersChanged(CodecParameters codecParameters) {
             ExoPlayerImpl.this.audioListenerManager.onParametersChanged(codecParameters);
         }
 
-        @Override // androidx.media3.exoplayer.video.VideoRendererEventListener
+        @Override
         public void onVideoCodecParametersChanged(CodecParameters codecParameters) {
             ExoPlayerImpl.this.videoListenerManager.onParametersChanged(codecParameters);
         }
 
-        @Override // androidx.media3.exoplayer.text.TextOutput
+        @Override
         public void onCues(final List<Cue> list) {
-            ExoPlayerImpl.this.listeners.sendEvent(27, new ListenerSet.Event() { // from class: androidx.media3.exoplayer.ExoPlayerImpl$ComponentListener$$ExternalSyntheticLambda6
-                @Override // androidx.media3.common.util.ListenerSet.Event
+            ExoPlayerImpl.this.listeners.sendEvent(27, new ListenerSet.Event() {
+                @Override
                 public final void invoke(Object obj) {
                     ((Player.Listener) obj).onCues(list);
                 }
             });
         }
 
-        @Override // androidx.media3.exoplayer.text.TextOutput
+        @Override
         public void onCues(final CueGroup cueGroup) {
             ExoPlayerImpl.this.currentCueGroup = cueGroup;
-            ExoPlayerImpl.this.listeners.sendEvent(27, new ListenerSet.Event() { // from class: androidx.media3.exoplayer.ExoPlayerImpl$ComponentListener$$ExternalSyntheticLambda0
-                @Override // androidx.media3.common.util.ListenerSet.Event
+            ExoPlayerImpl.this.listeners.sendEvent(27, new ListenerSet.Event() {
+                @Override
                 public final void invoke(Object obj) {
                     ((Player.Listener) obj).onCues(CueGroup.this);
                 }
             });
         }
 
-        @Override // androidx.media3.exoplayer.metadata.MetadataOutput
+        @Override
         public void onMetadata(final Metadata metadata) {
             ExoPlayerImpl exoPlayerImpl = ExoPlayerImpl.this;
             exoPlayerImpl.staticAndDynamicMediaMetadata = exoPlayerImpl.staticAndDynamicMediaMetadata.buildUpon().populateFromMetadata(metadata).build();
             MediaMetadata buildUpdatedMediaMetadata = ExoPlayerImpl.this.buildUpdatedMediaMetadata();
             if (!buildUpdatedMediaMetadata.equals(ExoPlayerImpl.this.mediaMetadata)) {
                 ExoPlayerImpl.this.mediaMetadata = buildUpdatedMediaMetadata;
-                ExoPlayerImpl.this.listeners.queueEvent(14, new ListenerSet.Event() { // from class: androidx.media3.exoplayer.ExoPlayerImpl$ComponentListener$$ExternalSyntheticLambda3
-                    @Override // androidx.media3.common.util.ListenerSet.Event
+                ExoPlayerImpl.this.listeners.queueEvent(14, new ListenerSet.Event() {
+                    @Override
                     public final void invoke(Object obj) {
                         ExoPlayerImpl.ComponentListener.this.m8850x2c83eab9((Player.Listener) obj);
                     }
                 });
             }
-            ExoPlayerImpl.this.listeners.queueEvent(28, new ListenerSet.Event() { // from class: androidx.media3.exoplayer.ExoPlayerImpl$ComponentListener$$ExternalSyntheticLambda4
-                @Override // androidx.media3.common.util.ListenerSet.Event
+            ExoPlayerImpl.this.listeners.queueEvent(28, new ListenerSet.Event() {
+                @Override
                 public final void invoke(Object obj) {
                     ((Player.Listener) obj).onMetadata(Metadata.this);
                 }
@@ -3083,25 +3043,23 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
             ExoPlayerImpl.this.listeners.flushEvents();
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$onMetadata$6$androidx-media3-exoplayer-ExoPlayerImpl$ComponentListener  reason: not valid java name */
-        public /* synthetic */ void m8850x2c83eab9(Player.Listener listener) {
+        void m8850x2c83eab9(Player.Listener listener) {
             listener.onMediaMetadataChanged(ExoPlayerImpl.this.mediaMetadata);
         }
 
-        @Override // android.view.SurfaceHolder.Callback
+        @Override
         public void surfaceCreated(SurfaceHolder surfaceHolder) {
             if (ExoPlayerImpl.this.surfaceHolderSurfaceIsVideoOutput) {
                 ExoPlayerImpl.this.setVideoOutputInternal(surfaceHolder.getSurface());
             }
         }
 
-        @Override // android.view.SurfaceHolder.Callback
+        @Override
         public void surfaceChanged(SurfaceHolder surfaceHolder, int i, int i2, int i3) {
             ExoPlayerImpl.this.maybeNotifySurfaceSizeChanged(i2, i3);
         }
 
-        @Override // android.view.SurfaceHolder.Callback
+        @Override
         public void surfaceDestroyed(SurfaceHolder surfaceHolder) {
             if (ExoPlayerImpl.this.surfaceHolderSurfaceIsVideoOutput) {
                 ExoPlayerImpl.this.setVideoOutputInternal(null);
@@ -3109,78 +3067,76 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
             ExoPlayerImpl.this.maybeNotifySurfaceSizeChanged(0, 0);
         }
 
-        @Override // android.view.TextureView.SurfaceTextureListener
+        @Override
         public void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
             ExoPlayerImpl.this.setSurfaceTextureInternal(surfaceTexture);
             ExoPlayerImpl.this.maybeNotifySurfaceSizeChanged(i, i2);
         }
 
-        @Override // android.view.TextureView.SurfaceTextureListener
+        @Override
         public void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
             ExoPlayerImpl.this.maybeNotifySurfaceSizeChanged(i, i2);
         }
 
-        @Override // android.view.TextureView.SurfaceTextureListener
+        @Override
         public boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
             ExoPlayerImpl.this.setVideoOutputInternal(null);
             ExoPlayerImpl.this.maybeNotifySurfaceSizeChanged(0, 0);
             return true;
         }
 
-        @Override // androidx.media3.exoplayer.video.spherical.SphericalGLSurfaceView.VideoSurfaceListener
+        @Override
         public void onVideoSurfaceCreated(Surface surface) {
             ExoPlayerImpl.this.setVideoOutputInternal(surface);
         }
 
-        @Override // androidx.media3.exoplayer.video.spherical.SphericalGLSurfaceView.VideoSurfaceListener
+        @Override
         public void onVideoSurfaceDestroyed(Surface surface) {
             ExoPlayerImpl.this.setVideoOutputInternal(null);
         }
 
-        @Override // androidx.media3.common.audio.AudioBecomingNoisyManager.Listener
+        @Override
         public void onAudioBecomingNoisy() {
             ExoPlayerImpl.this.updatePlayWhenReady(false, 3);
         }
 
-        @Override // androidx.media3.exoplayer.StreamVolumeManager.Listener
+        @Override
         public void onStreamTypeChanged(int i) {
             final DeviceInfo createDeviceInfo = ExoPlayerImpl.createDeviceInfo(ExoPlayerImpl.this.streamVolumeManager);
             if (createDeviceInfo.equals(ExoPlayerImpl.this.deviceInfo)) {
                 return;
             }
             ExoPlayerImpl.this.deviceInfo = createDeviceInfo;
-            ExoPlayerImpl.this.listeners.sendEvent(29, new ListenerSet.Event() { // from class: androidx.media3.exoplayer.ExoPlayerImpl$ComponentListener$$ExternalSyntheticLambda8
-                @Override // androidx.media3.common.util.ListenerSet.Event
+            ExoPlayerImpl.this.listeners.sendEvent(29, new ListenerSet.Event() {
+                @Override
                 public final void invoke(Object obj) {
                     ((Player.Listener) obj).onDeviceInfoChanged(DeviceInfo.this);
                 }
             });
         }
 
-        @Override // androidx.media3.exoplayer.StreamVolumeManager.Listener
+        @Override
         public void onStreamVolumeChanged(final int i, final boolean z) {
-            ExoPlayerImpl.this.listeners.sendEvent(30, new ListenerSet.Event() { // from class: androidx.media3.exoplayer.ExoPlayerImpl$ComponentListener$$ExternalSyntheticLambda9
-                @Override // androidx.media3.common.util.ListenerSet.Event
+            ExoPlayerImpl.this.listeners.sendEvent(30, new ListenerSet.Event() {
+                @Override
                 public final void invoke(Object obj) {
                     ((Player.Listener) obj).onDeviceVolumeChanged(i, z);
                 }
             });
         }
 
-        @Override // androidx.media3.exoplayer.ExoPlayer.AudioOffloadListener
+        @Override
         public void onSleepingForOffloadChanged(boolean z) {
             ExoPlayerImpl.this.updateWakeAndWifiLock();
         }
 
-        @Override // androidx.media3.common.util.StuckPlayerDetector.Callback
+        @Override
         public void onStuckPlayerDetected(StuckPlayerException stuckPlayerException) {
             ExoPlayerImpl.this.stopInternal(ExoPlaybackException.createForUnexpected(stuckPlayerException, 1003));
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class FrameMetadataListener implements VideoFrameMetadataListener, CameraMotionListener, PlayerMessage.Target {
+    private static final class FrameMetadataListener implements VideoFrameMetadataListener, CameraMotionListener, PlayerMessage.Target {
         public static final int MSG_SET_CAMERA_MOTION_LISTENER = 8;
         public static final int MSG_SET_SPHERICAL_SURFACE_VIEW = 10000;
         public static final int MSG_SET_VIDEO_FRAME_METADATA_LISTENER = 7;
@@ -3192,7 +3148,7 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         private FrameMetadataListener() {
         }
 
-        @Override // androidx.media3.exoplayer.PlayerMessage.Target
+        @Override
         public void handleMessage(int i, Object obj) {
             if (i == 7) {
                 this.videoFrameMetadataListener = (VideoFrameMetadataListener) obj;
@@ -3211,7 +3167,7 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
             }
         }
 
-        @Override // androidx.media3.exoplayer.video.VideoFrameMetadataListener
+        @Override
         public void onVideoFrameAboutToBeRendered(long j, long j2, Format format, MediaFormat mediaFormat) {
             VideoFrameMetadataListener videoFrameMetadataListener = this.internalVideoFrameMetadataListener;
             if (videoFrameMetadataListener != null) {
@@ -3223,7 +3179,7 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
             }
         }
 
-        @Override // androidx.media3.exoplayer.video.spherical.CameraMotionListener
+        @Override
         public void onCameraMotion(long j, float[] fArr) {
             CameraMotionListener cameraMotionListener = this.internalCameraMotionListener;
             if (cameraMotionListener != null) {
@@ -3235,7 +3191,7 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
             }
         }
 
-        @Override // androidx.media3.exoplayer.video.spherical.CameraMotionListener
+        @Override
         public void onCameraMotionReset() {
             CameraMotionListener cameraMotionListener = this.internalCameraMotionListener;
             if (cameraMotionListener != null) {
@@ -3248,22 +3204,20 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         }
     }
 
-    /* loaded from: classes3.dex */
     private static final class Api31 {
         private Api31() {
         }
 
         public static void registerMediaMetricsListener(final Context context, final ExoPlayerImpl exoPlayerImpl, final boolean z, final PlayerId playerId) {
-            exoPlayerImpl.getClock().createHandler(exoPlayerImpl.getPlaybackLooper(), null).post(new Runnable() { // from class: androidx.media3.exoplayer.ExoPlayerImpl$Api31$$ExternalSyntheticLambda0
-                @Override // java.lang.Runnable
+            exoPlayerImpl.getClock().createHandler(exoPlayerImpl.getPlaybackLooper(), null).post(new Runnable() {
+                @Override
                 public final void run() {
                     ExoPlayerImpl.Api31.lambda$registerMediaMetricsListener$0(context, z, exoPlayerImpl, playerId);
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static /* synthetic */ void lambda$registerMediaMetricsListener$0(Context context, boolean z, ExoPlayerImpl exoPlayerImpl, PlayerId playerId) {
+        static void lambda$registerMediaMetricsListener$0(Context context, boolean z, ExoPlayerImpl exoPlayerImpl, PlayerId playerId) {
             MediaMetricsListener create = MediaMetricsListener.create(context);
             if (create == null) {
                 Log.w(ExoPlayerImpl.TAG, "MediaMetricsService unavailable.");
@@ -3276,16 +3230,14 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public final class VirtualDeviceIdChangeListener {
+    private final class VirtualDeviceIdChangeListener {
         private final WeakReference<Context> contextReference;
         private final IntConsumer listener;
 
         private VirtualDeviceIdChangeListener(Context context) {
             this.contextReference = new WeakReference<>(context);
-            IntConsumer intConsumer = new IntConsumer() { // from class: androidx.media3.exoplayer.ExoPlayerImpl$VirtualDeviceIdChangeListener$$ExternalSyntheticLambda0
-                @Override // java.util.function.IntConsumer
+            IntConsumer intConsumer = new IntConsumer() {
+                @Override
                 public final void accept(int i) {
                     ExoPlayerImpl.VirtualDeviceIdChangeListener.this.onVirtualDeviceIdChanged(i);
                 }
@@ -3296,7 +3248,6 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
             context.registerDeviceIdChangeListener(new ExoPlayerImpl$VirtualDeviceIdChangeListener$$ExternalSyntheticLambda1(createHandler), intConsumer);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void release() {
             Context context = this.contextReference.get();
             if (context == null) {
@@ -3305,7 +3256,6 @@ public final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
             context.unregisterDeviceIdChangeListener(this.listener);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void onVirtualDeviceIdChanged(int i) {
             if (ExoPlayerImpl.this.playerReleased) {
                 return;

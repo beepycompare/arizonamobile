@@ -10,7 +10,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.arizonaui.R;
-/* loaded from: classes6.dex */
 public final class MyHouseMenuItemBinding implements ViewBinding {
     public final ImageView arrow;
     public final RecyclerView childMenuRc;
@@ -28,7 +27,7 @@ public final class MyHouseMenuItemBinding implements ViewBinding {
         this.title = textView;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

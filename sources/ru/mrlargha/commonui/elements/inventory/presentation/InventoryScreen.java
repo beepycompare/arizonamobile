@@ -108,9 +108,7 @@ import ru.mrlargha.commonui.utils.recycle_view.GridEdgeSpacingItemDecoration;
 import ru.mrlargha.commonui.utils.ui.ArizonaRetrofit;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
 import ru.mrlargha.commonui.utils.ui.money.MoneyElementKt;
-/* compiled from: InventoryScreen.kt */
 @Metadata(d1 = {"\u0000ì\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0007\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0018\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\u0011\n\u0002\u0010 \n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0015\n\u0002\u0010\u000e\n\u0002\b\u001e\n\u0002\u0010\t\n\u0002\b\u000f\n\u0002\u0018\u0002\n\u0002\b\r\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u000f*\u0002\u0013#\u0018\u0000 ã\u00012\u00020\u00012\u00020\u0002:\u0004â\u0001ã\u0001B\u0017\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\u0006\u0010\u0005\u001a\u00020\u0006¢\u0006\u0004\b\u0007\u0010\bJ\b\u0010\\\u001a\u00020]H\u0002J\b\u0010^\u001a\u00020]H\u0002J\u0018\u0010_\u001a\u00020]2\u0006\u0010`\u001a\u00020\u00062\u0006\u0010a\u001a\u00020\u0006H\u0002J\u0010\u0010b\u001a\u00020]2\u0006\u0010c\u001a\u00020&H\u0002J\u0010\u0010d\u001a\u00020]2\u0006\u0010c\u001a\u00020&H\u0002J\b\u0010e\u001a\u00020]H\u0002J\b\u0010f\u001a\u00020]H\u0002J\b\u0010g\u001a\u00020]H\u0002J\b\u0010h\u001a\u00020]H\u0002J\b\u0010i\u001a\u00020]H\u0002J\u0010\u0010j\u001a\u00020]2\u0006\u0010k\u001a\u00020\u0010H\u0002J\u0010\u0010l\u001a\u00020]2\u0006\u0010k\u001a\u00020\u0010H\u0002J\b\u0010m\u001a\u00020]H\u0002J\u0018\u0010n\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00060o2\u0006\u0010p\u001a\u00020\u0006H\u0002J\u0017\u0010q\u001a\u00020r2\b\u0010s\u001a\u0004\u0018\u00010\u0006H\u0002¢\u0006\u0002\u0010tJ\u0010\u0010u\u001a\u00020]2\u0006\u0010p\u001a\u00020\u0006H\u0002J\u0010\u0010v\u001a\u00020\u00102\u0006\u0010w\u001a\u00020xH\u0002J\b\u0010y\u001a\u00020]H\u0002J\u0018\u0010z\u001a\u00020\u00102\u0006\u0010{\u001a\u00020\u00062\u0006\u0010w\u001a\u00020xH\u0002J\u0010\u0010|\u001a\u00020]2\u0006\u0010}\u001a\u00020\u0010H\u0002J\u0010\u0010~\u001a\u00020]2\u0006\u0010\u007f\u001a\u00020\u0006H\u0002J\t\u0010\u0080\u0001\u001a\u00020]H\u0002J\t\u0010\u0081\u0001\u001a\u00020\u0010H\u0002J\u0011\u0010\u0082\u0001\u001a\u00020\u00102\u0006\u0010\u007f\u001a\u00020\u0006H\u0002J\t\u0010\u0083\u0001\u001a\u00020\u0010H\u0002J\u0011\u0010\u0084\u0001\u001a\u00020]2\u0006\u0010{\u001a\u00020\u0006H\u0002J\u000f\u0010\u0085\u0001\u001a\b\u0012\u0004\u0012\u00020\u00190oH\u0002J\t\u0010\u0086\u0001\u001a\u00020\u0006H\u0002J\t\u0010\u0087\u0001\u001a\u00020\u0006H\u0002J\u0014\u0010\u0088\u0001\u001a\u0004\u0018\u00010\u00192\u0007\u0010\u0089\u0001\u001a\u00020\u0006H\u0002J\u0012\u0010\u008a\u0001\u001a\u00020]2\u0007\u0010\u008b\u0001\u001a\u00020\u0010H\u0002J\u0013\u0010\u008c\u0001\u001a\u00020]2\b\u0010\u008d\u0001\u001a\u00030\u008e\u0001H\u0002J\t\u0010\u008f\u0001\u001a\u00020]H\u0002J\t\u0010\u0090\u0001\u001a\u00020]H\u0002J\u0011\u0010\u0091\u0001\u001a\u00020]2\u0006\u0010c\u001a\u00020\u0019H\u0002J\t\u0010\u0092\u0001\u001a\u00020]H\u0002J\t\u0010\u0093\u0001\u001a\u00020]H\u0002J\u0018\u0010\u0094\u0001\u001a\u00020]2\r\u0010\u0095\u0001\u001a\b\u0012\u0004\u0012\u00020\u00190\u0018H\u0002J\u0018\u0010\u0096\u0001\u001a\u00020]2\r\u0010\u0095\u0001\u001a\b\u0012\u0004\u0012\u00020\u00190\u0018H\u0002J\t\u0010\u0097\u0001\u001a\u00020]H\u0002J\u001b\u0010\u0098\u0001\u001a\u00020]2\u0007\u0010\u0099\u0001\u001a\u00020r2\u0007\u0010\u009a\u0001\u001a\u00020\u0006H\u0002J\t\u0010\u009b\u0001\u001a\u00020]H\u0002J\t\u0010\u009c\u0001\u001a\u00020]H\u0002J$\u0010\u009d\u0001\u001a\u00020]2\u0007\u0010\u009e\u0001\u001a\u00020\u00062\u0007\u0010\u009f\u0001\u001a\u00020\u00062\u0007\u0010 \u0001\u001a\u00020\u0006H\u0002J\u0018\u0010¡\u0001\u001a\u00020]2\r\u0010\u0095\u0001\u001a\b\u0012\u0004\u0012\u0002090\u0018H\u0002J\t\u0010¢\u0001\u001a\u00020]H\u0002J\t\u0010£\u0001\u001a\u00020]H\u0002J\t\u0010¤\u0001\u001a\u00020]H\u0002J\u001b\u0010¥\u0001\u001a\u00020]2\b\u0010\u008d\u0001\u001a\u00030\u008e\u00012\u0006\u0010`\u001a\u00020\u0006H\u0016J\u0012\u0010¦\u0001\u001a\u00020]2\u0007\u0010§\u0001\u001a\u00020\u0006H\u0002J\u0012\u0010¨\u0001\u001a\u00020]2\u0007\u0010§\u0001\u001a\u00020\u0006H\u0002J\u0012\u0010©\u0001\u001a\u00020\u00102\u0007\u0010ª\u0001\u001a\u00020\u0006H\u0002J\u0013\u0010«\u0001\u001a\u00020]2\b\u0010¬\u0001\u001a\u00030\u00ad\u0001H\u0002J\t\u0010®\u0001\u001a\u00020]H\u0002J\t\u0010¯\u0001\u001a\u00020]H\u0002J\t\u0010°\u0001\u001a\u00020]H\u0002J\t\u0010±\u0001\u001a\u00020]H\u0002J\u0012\u0010²\u0001\u001a\u00020]2\u0007\u0010³\u0001\u001a\u00020\u0006H\u0002J\u0012\u0010´\u0001\u001a\u00020]2\u0007\u0010³\u0001\u001a\u00020\u0006H\u0002J\u0018\u0010µ\u0001\u001a\u00020]2\r\u0010\u0095\u0001\u001a\b\u0012\u0004\u0012\u00020\u00060\u0018H\u0002J\u0018\u0010¶\u0001\u001a\u00020]2\r\u0010\u0095\u0001\u001a\b\u0012\u0004\u0012\u00020\u00190\u0018H\u0002J\u0013\u0010·\u0001\u001a\u00020]2\b\u0010\u008d\u0001\u001a\u00030\u008e\u0001H\u0002J\u0011\u0010¸\u0001\u001a\u00020]2\b\u0010\u008d\u0001\u001a\u00030\u008e\u0001J\u0013\u0010¹\u0001\u001a\u00020]2\b\u0010c\u001a\u0004\u0018\u00010\u0019H\u0002J\t\u0010º\u0001\u001a\u00020]H\u0002J\u0019\u0010»\u0001\u001a\b\u0012\u0004\u0012\u00020\u00190o2\b\u0010¼\u0001\u001a\u00030½\u0001H\u0002J\u0013\u0010¾\u0001\u001a\u00020]2\b\u0010¼\u0001\u001a\u00030½\u0001H\u0002J\u001a\u0010¿\u0001\u001a\u00020]2\u0006\u0010c\u001a\u00020\u00192\u0007\u0010À\u0001\u001a\u00020\u0010H\u0002J\u0012\u0010Á\u0001\u001a\u00020]2\u0007\u0010À\u0001\u001a\u00020\u0010H\u0002J\u0012\u0010Â\u0001\u001a\u00020]2\u0007\u0010À\u0001\u001a\u00020\u0010H\u0002J\u001a\u0010Ã\u0001\u001a\u00020]2\u0006\u0010c\u001a\u00020\u00192\u0007\u0010À\u0001\u001a\u00020\u0010H\u0002J\u001a\u0010Ä\u0001\u001a\u00020]2\u0006\u0010c\u001a\u00020\u00192\u0007\u0010À\u0001\u001a\u00020\u0010H\u0002J\u0012\u0010Å\u0001\u001a\u00020]2\u0007\u0010À\u0001\u001a\u00020\u0010H\u0002J\u001a\u0010Æ\u0001\u001a\u00020]2\u0006\u0010c\u001a\u00020\u00192\u0007\u0010À\u0001\u001a\u00020\u0010H\u0002J\u0012\u0010Ç\u0001\u001a\u00020]2\u0007\u0010À\u0001\u001a\u00020\u0010H\u0002J\u0012\u0010È\u0001\u001a\u00020]2\u0007\u0010À\u0001\u001a\u00020\u0010H\u0002J\u0013\u0010É\u0001\u001a\u00020]2\b\u0010Ê\u0001\u001a\u00030Ë\u0001H\u0002J\t\u0010Ì\u0001\u001a\u00020]H\u0002J\u001b\u0010Í\u0001\u001a\u00020]2\u0007\u0010\u008d\u0001\u001a\u00020\u00062\u0007\u0010Î\u0001\u001a\u00020\u0006H\u0016J\u001c\u0010Í\u0001\u001a\u00020]2\u0007\u0010\u008d\u0001\u001a\u00020\u00062\b\u0010Î\u0001\u001a\u00030\u00ad\u0001H\u0016J(\u0010Ï\u0001\u001a\u00020]2\b\u0010\u0099\u0001\u001a\u00030Ð\u00012\b\u0010Ñ\u0001\u001a\u00030\u008e\u00012\t\b\u0002\u0010Ò\u0001\u001a\u00020\u0006H\u0002J\u0013\u0010Ó\u0001\u001a\u00020]2\b\u0010Ô\u0001\u001a\u00030Õ\u0001H\u0002J\u0012\u0010Ö\u0001\u001a\u00020\u00062\u0007\u0010×\u0001\u001a\u00020\u0006H\u0002J\u001b\u0010Ø\u0001\u001a\u00020]2\u0007\u0010Ù\u0001\u001a\u00020\u00192\u0007\u0010Ú\u0001\u001a\u00020\u0019H\u0002J\t\u0010Û\u0001\u001a\u00020]H\u0002J\u0013\u0010Ü\u0001\u001a\u00020\u0010*\b\u0012\u0004\u0012\u00020\u00190\u0018H\u0002J\t\u0010Ý\u0001\u001a\u00020]H\u0002J\u001b\u0010Þ\u0001\u001a\u00020]2\b\u0010\u008d\u0001\u001a\u00030\u008e\u00012\u0006\u0010`\u001a\u00020\u0006H\u0002J\u0012\u0010ß\u0001\u001a\u00020]2\u0007\u0010à\u0001\u001a\u00020\u0010H\u0016J\u0012\u0010á\u0001\u001a\u00020]2\u0007\u0010à\u0001\u001a\u00020\u0010H\u0016R\u000e\u0010\t\u001a\u00020\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u000eX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0010X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\u0010X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0012\u001a\u00020\u0013X\u0082\u0004¢\u0006\u0004\n\u0002\u0010\u0014R\u000e\u0010\u0015\u001a\u00020\u0016X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0017\u001a\b\u0012\u0004\u0012\u00020\u00190\u0018X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001a\u001a\u00020\u001bX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001c\u001a\u00020\u001bX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001d\u001a\u00020\u0010X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001e\u001a\u00020\u0010X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001f\u001a\u00020 X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010!\u001a\u00020\u0006X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\"\u001a\u00020#X\u0082\u0004¢\u0006\u0004\n\u0002\u0010$R\u0014\u0010%\u001a\b\u0012\u0004\u0012\u00020&0\u0018X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010'\u001a\u00020(X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010)\u001a\u00020*X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010+\u001a\u00020,X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b-\u0010.R\u0014\u0010/\u001a\u000200X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b1\u00102R\u0014\u00103\u001a\u000200X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b4\u00102R\u0014\u00105\u001a\u00020*X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b6\u00107R\u0014\u00108\u001a\b\u0012\u0004\u0012\u0002090\u0018X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010:\u001a\b\u0012\u0004\u0012\u00020\u00190\u0018X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010;\u001a\b\u0012\u0004\u0012\u00020\u00190\u0018X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010<\u001a\b\u0012\u0004\u0012\u00020\u00190\u0018X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010=\u001a\u00020\u0006X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010>\u001a\u000200X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010?\u001a\u00020*X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010@\u001a\b\u0012\u0004\u0012\u00020\u00190\u0018X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010A\u001a\b\u0012\u0004\u0012\u00020\u00190\u0018X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010B\u001a\b\u0012\u0004\u0012\u00020\u00190\u0018X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010C\u001a\u000200X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010D\u001a\u000200X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010E\u001a\u000200X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010F\u001a\b\u0012\u0004\u0012\u00020\u00190\u0018X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010G\u001a\u00020*X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010H\u001a\u00020\u0010X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010I\u001a\u00020\u0010X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010J\u001a\u00020\u0010X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010K\u001a\u00020\u0010X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010L\u001a\u00020\u0010X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010M\u001a\u00020\u0010X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010N\u001a\u00020\u0006X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010O\u001a\u00020\u0010X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010P\u001a\u0004\u0018\u00010\u0019X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010Q\u001a\u00020RX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010S\u001a\u00020\u0006X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010T\u001a\u00020\u0006X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010U\u001a\u0004\u0018\u00010\u0019X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010V\u001a\u0004\u0018\u00010\u0019X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010W\u001a\u00020\u0010X\u0082\u000e¢\u0006\u0002\n\u0000R\u0011\u0010X\u001a\u00020Y¢\u0006\b\n\u0000\u001a\u0004\bZ\u0010[¨\u0006ä\u0001"}, d2 = {"Lru/mrlargha/commonui/elements/inventory/presentation/InventoryScreen;", "Lru/mrlargha/commonui/elements/inventory/presentation/BaseInventory;", "Lru/mrlargha/commonui/elements/authorization/presentation/InterfaceController;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "<init>", "(Landroid/app/Activity;I)V", "inventoryScreen", "Landroidx/constraintlayout/widget/ConstraintLayout;", "binding", "Lru/mrlargha/commonui/databinding/MainInventoryBinding;", "mainInventoryEdgeSpacingDecoration", "Lru/mrlargha/commonui/utils/recycle_view/GridEdgeSpacingItemDecoration;", "isMainInventoryEdgeSpacingAttached", "", "isMainInventoryVerticalScrollEnabled", "mainInventoryLayoutManager", "ru/mrlargha/commonui/elements/inventory/presentation/InventoryScreen$mainInventoryLayoutManager$1", "Lru/mrlargha/commonui/elements/inventory/presentation/InventoryScreen$mainInventoryLayoutManager$1;", "person", "Lru/mrlargha/commonui/elements/inventory/presentation/section/person_section/InventoryPersonSection;", "mainInventoryList", "", "Lru/mrlargha/commonui/elements/inventory/domain/models/InventoryItem;", "mainInventorySwipeStartX", "", "mainInventorySwipeStartY", "isMainInventorySwipeHandled", "isMainInventoryItemDragging", "mainInventoryDragPageHandler", "Landroid/os/Handler;", "pendingMainInventoryDragPageDirection", "mainInventoryDragPageRunnable", "ru/mrlargha/commonui/elements/inventory/presentation/InventoryScreen$mainInventoryDragPageRunnable$1", "Lru/mrlargha/commonui/elements/inventory/presentation/InventoryScreen$mainInventoryDragPageRunnable$1;", "menuItemList", "Lru/mrlargha/commonui/elements/inventory/domain/models/InventoryMenuData;", "inventoryMenuAdapter", "Lru/mrlargha/commonui/elements/inventory/presentation/adapter/InventoryMenuAdapter;", "mainInventoryAdapter", "Lru/mrlargha/commonui/elements/inventory/presentation/adapter/MainInventoryAdapter;", "subInventoryAdapter", "Lru/mrlargha/commonui/elements/inventory/presentation/adapter/SubInventoryAdapter;", "getSubInventoryAdapter", "()Lru/mrlargha/commonui/elements/inventory/presentation/adapter/SubInventoryAdapter;", "accessoriesInventoryAdapter", "Lru/mrlargha/commonui/elements/inventory/presentation/adapter/UpgradesInventoryAdapter;", "getAccessoriesInventoryAdapter", "()Lru/mrlargha/commonui/elements/inventory/presentation/adapter/UpgradesInventoryAdapter;", "upgradesInventoryAdapter", "getUpgradesInventoryAdapter", "walletInventoryAdapter", "getWalletInventoryAdapter", "()Lru/mrlargha/commonui/elements/inventory/presentation/adapter/MainInventoryAdapter;", "guardInfoList", "Lru/mrlargha/commonui/elements/inventory/domain/models/GuardInfo;", "guardAccessoriesList", "guardInventoryList", "guardWeaponList", "guardNumber", "guardSubInventoryAdapter", "guardInventoryAdapter", "vehicleSubList", "vehicleTechnicalList", "vehicleVisualList", "vehicleAccessoriesAdapter", "vehicleTechAdapter", "vehicleVisualAdapter", "warehouseList", "warehouseAdapter", "isAccessoriesListVisible", "isUpgradesListVisible", "isWalletListVisible", "isTechnicalListVisible", "isVisualListVisible", "isMainInventoryTabsEnabled", "currentMainInventoryPage", "isMainInventoryTabsUpdating", "selectedInventoryItem", "db", "Lru/mrlargha/commonui/domain/db/AppDatabase;", "currentWarehouse", "vehicleVisibilityState", "currentModSkin", "currentSkin", "clickedMenuButtons", "client", "Lru/mrlargha/commonui/utils/ui/ArizonaRetrofit;", "getClient", "()Lru/mrlargha/commonui/utils/ui/ArizonaRetrofit;", "initRetrofit", "", "initClickListeners", "sendRequestToClicks", "subId", "button", "menuClickHandlerArz", "item", "menuClickHandlerRod", "initViewSize", "observeClickBtnInventoryGuard", "initAdapters", "initMainInventoryTabs", "submitMainInventory", "updateMainInventoryEdgeSpacing", "isEnabled", "updateMainInventoryVerticalScroll", "syncMainInventoryTabs", "getVisibleMainInventoryPages", "", "pageCount", "createMainInventoryTab", "Landroid/view/View;", "pageIndex", "(Ljava/lang/Integer;)Landroid/view/View;", "updateMainInventoryPaginationArrows", "handleMainInventoryPageSwipe", "event", "Landroid/view/MotionEvent;", "resetMainInventorySwipe", "handleMainInventoryArrowTouch", TypedValues.CycleType.S_WAVE_OFFSET, "setMainInventoryDragActive", "isActive", "handleMainInventoryDragPageEdge", "direction", "cancelMainInventoryDragPageSwitch", "canSwipeMainInventoryPages", "canDragSwitchMainInventoryPage", "isMainInventoryPagingAvailable", "switchMainInventoryPage", "getCurrentMainInventoryPageItems", "getMainInventoryPageCount", "getMainInventoryType", "getMainInventoryDropTarget", "position", "updateMainInventoryTabsVisibility", "isVisible", "saveMainInventoryTabsMode", "data", "", "refreshMainInventoryTabsMode", "defaultInventoryScreen", "showSelectorDialog", "btnTechnicalPressed", "btnVisualPressed", "addItemsVehicleTechList", "list", "addItemsVehicleVisList", "guardsTypeClickListeners", "setItemBackground", "view", "res", "setVisibilityBtnGuards", "defaultGuardScreen", "editMainUi", "viewParent", "margin", "viewItem", "guardInfoSetUi", "observeGuardAccessories", "initObservers", "refreshItemVisibility", "onBackendMessageHandled", "getArzWarehouseType", TtmlNode.ATTR_ID, "getRodWarehouseType", "isWarehouseType", ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "applyWarehouseMoney", "money", "", "resetWarehouseMoney", "showGuardScreen", "showVehicleScreen", "showWarehouseScreen", "getAndShowMenuButtonsArz", "bits", "getAndShowMenuButtonsRod", "addMenuCategories", "addInfoToDatabase", "setSkinType", "addAccessPages", "updateInfoToDatabase", "addLockedItems", "editResponseInfo", "inventoryList", "Lru/mrlargha/commonui/elements/inventory/domain/InventoryResponse;", "updateWalletInventoryList", "colorItem", "isColorItem", "changeGuardSubList", "changeGunImprovementsItem", "changeGunSkinItem", "changeCaseArmorItem", "changeSkinItem", "changeVehicleSubList", "changeVisualVehicleList", "changeTechVehicleList", "addTopBars", "skin", "Lru/mrlargha/commonui/elements/inventory/domain/models/Skin;", "getUserInfo", "onUpdateData", "value", "observeUserSkin", "Landroid/widget/ImageView;", ImagesContract.URL, "defaultImage", "addVehicleInfo", "userBars", "Lru/mrlargha/commonui/elements/inventory/domain/models/VehicleInfoBars;", "getVehicleOilColorRes", "oilLevel", "sendGuardData", "fromItem", "toItem", "resetInventoryHold", "clearHold", "closeAllInventoryScreens", "sendRequestTo", "setVisibility", "visible", "setVisible", "Spawner", "Companion", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class InventoryScreen extends BaseInventory implements InterfaceController {
     private static final float MAIN_INVENTORY_DISABLED_ARROW_ALPHA = 0.25f;
     private static final long MAIN_INVENTORY_DRAG_PAGE_SWITCH_DELAY_MS = 1000;
@@ -180,24 +178,19 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
     private static final int MAIN_INVENTORY_PAGE_BACKGROUND_COLOR = -1307832560;
     private static final int MAIN_INVENTORY_PAGE_SELECTED_TEXT_COLOR = -15592170;
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void initClickListeners$lambda$0$4(View view) {
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void initClickListeners$lambda$0$5(View view) {
     }
 
     private final void setSkinType(String str) {
     }
 
-    @Override // ru.mrlargha.commonui.core.SAMPUIElement
+    @Override
     public void onUpdateData(int i, long j) {
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Type inference failed for: r5v4, types: [ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$mainInventoryLayoutManager$1] */
-    /* JADX WARN: Type inference failed for: r5v9, types: [ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$mainInventoryDragPageRunnable$1] */
     public InventoryScreen(final Activity targetActivity, int i) {
         super(targetActivity, i);
         UpgradesInventoryAdapter.Companion.Type type;
@@ -211,8 +204,8 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
         this.binding = bind;
         this.mainInventoryEdgeSpacingDecoration = new GridEdgeSpacingItemDecoration(targetActivity.getResources().getDimensionPixelSize(R.dimen._20sdp), targetActivity.getResources().getDimensionPixelSize(R.dimen._24sdp));
         this.isMainInventoryVerticalScrollEnabled = true;
-        this.mainInventoryLayoutManager = new GridLayoutManager(targetActivity) { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$mainInventoryLayoutManager$1
-            @Override // androidx.recyclerview.widget.LinearLayoutManager, androidx.recyclerview.widget.RecyclerView.LayoutManager
+        this.mainInventoryLayoutManager = new GridLayoutManager(targetActivity) {
+            @Override
             public boolean canScrollVertically() {
                 boolean z;
                 z = this.isMainInventoryVerticalScrollEnabled;
@@ -224,8 +217,8 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
         this.person = new InventoryPersonSection(this, personSection);
         this.mainInventoryList = new ArrayList();
         this.mainInventoryDragPageHandler = new Handler(Looper.getMainLooper());
-        this.mainInventoryDragPageRunnable = new Runnable() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$mainInventoryDragPageRunnable$1
-            @Override // java.lang.Runnable
+        this.mainInventoryDragPageRunnable = new Runnable() {
+            @Override
             public void run() {
                 int i2;
                 boolean canDragSwitchMainInventoryPage;
@@ -250,14 +243,14 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
             }
         };
         this.menuItemList = new ArrayList();
-        this.inventoryMenuAdapter = new InventoryMenuAdapter(new Function1() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$$ExternalSyntheticLambda4
-            @Override // kotlin.jvm.functions.Function1
+        this.inventoryMenuAdapter = new InventoryMenuAdapter(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return InventoryScreen.inventoryMenuAdapter$lambda$0(InventoryScreen.this, (InventoryMenuData) obj);
             }
         });
-        Function1 function1 = new Function1() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$$ExternalSyntheticLambda16
-            @Override // kotlin.jvm.functions.Function1
+        Function1 function1 = new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return InventoryScreen.mainInventoryAdapter$lambda$0(InventoryScreen.this, (DraggedItem) obj);
             }
@@ -265,50 +258,50 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
         RecyclerView rvMainInventory = bind.rvMainInventory;
         Intrinsics.checkNotNullExpressionValue(rvMainInventory, "rvMainInventory");
         Activity activity = targetActivity;
-        this.mainInventoryAdapter = new MainInventoryAdapter(new MainInventoryAdapter.Params(function1, rvMainInventory, activity, new Function1() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$$ExternalSyntheticLambda28
-            @Override // kotlin.jvm.functions.Function1
+        this.mainInventoryAdapter = new MainInventoryAdapter(new MainInventoryAdapter.Params(function1, rvMainInventory, activity, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return InventoryScreen.mainInventoryAdapter$lambda$1(InventoryScreen.this, (InventoryItem) obj);
             }
-        }, new Function1() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$$ExternalSyntheticLambda37
-            @Override // kotlin.jvm.functions.Function1
+        }, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return InventoryScreen.mainInventoryAdapter$lambda$2(InventoryScreen.this, (InventoryItem) obj);
             }
-        }, new InventoryScreen$mainInventoryAdapter$4(this), new Function1() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$$ExternalSyntheticLambda38
-            @Override // kotlin.jvm.functions.Function1
+        }, new InventoryScreen$mainInventoryAdapter$4(this), new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return InventoryScreen.mainInventoryAdapter$lambda$3(InventoryScreen.this, (InventoryItem) obj);
             }
         }));
-        this.subInventoryAdapter = new SubInventoryAdapter(new Function1() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$$ExternalSyntheticLambda39
-            @Override // kotlin.jvm.functions.Function1
+        this.subInventoryAdapter = new SubInventoryAdapter(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return InventoryScreen.subInventoryAdapter$lambda$0(InventoryScreen.this, (DraggedItem) obj);
             }
-        }, activity, new Function1() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$$ExternalSyntheticLambda40
-            @Override // kotlin.jvm.functions.Function1
+        }, activity, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return InventoryScreen.subInventoryAdapter$lambda$1((InventoryItem) obj);
             }
-        }, new Function1() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$$ExternalSyntheticLambda41
-            @Override // kotlin.jvm.functions.Function1
+        }, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return InventoryScreen.subInventoryAdapter$lambda$2(InventoryScreen.this, (InventoryItem) obj);
             }
         });
-        this.accessoriesInventoryAdapter = new UpgradesInventoryAdapter(UpgradesInventoryAdapter.Companion.Type.ACCESS, new Function1() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$$ExternalSyntheticLambda42
-            @Override // kotlin.jvm.functions.Function1
+        this.accessoriesInventoryAdapter = new UpgradesInventoryAdapter(UpgradesInventoryAdapter.Companion.Type.ACCESS, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return InventoryScreen.accessoriesInventoryAdapter$lambda$0(InventoryScreen.this, (DraggedItem) obj);
             }
-        }, activity, new Function1() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$$ExternalSyntheticLambda43
-            @Override // kotlin.jvm.functions.Function1
+        }, activity, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return InventoryScreen.accessoriesInventoryAdapter$lambda$1((InventoryItem) obj);
             }
-        }, new Function1() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$$ExternalSyntheticLambda5
-            @Override // kotlin.jvm.functions.Function1
+        }, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return InventoryScreen.accessoriesInventoryAdapter$lambda$2(InventoryScreen.this, (InventoryItem) obj);
             }
@@ -318,36 +311,36 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
         } else {
             type = UpgradesInventoryAdapter.Companion.Type.NONE;
         }
-        this.upgradesInventoryAdapter = new UpgradesInventoryAdapter(type, new Function1() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$$ExternalSyntheticLambda6
-            @Override // kotlin.jvm.functions.Function1
+        this.upgradesInventoryAdapter = new UpgradesInventoryAdapter(type, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return InventoryScreen.upgradesInventoryAdapter$lambda$0(InventoryScreen.this, (DraggedItem) obj);
             }
-        }, activity, new Function1() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$$ExternalSyntheticLambda7
-            @Override // kotlin.jvm.functions.Function1
+        }, activity, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return InventoryScreen.upgradesInventoryAdapter$lambda$1((InventoryItem) obj);
             }
-        }, new Function1() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$$ExternalSyntheticLambda8
-            @Override // kotlin.jvm.functions.Function1
+        }, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return InventoryScreen.upgradesInventoryAdapter$lambda$2(InventoryScreen.this, (InventoryItem) obj);
             }
         });
         RecyclerView rvWalletInventory = bind.personSection.rvWalletInventory;
         Intrinsics.checkNotNullExpressionValue(rvWalletInventory, "rvWalletInventory");
-        this.walletInventoryAdapter = new MainInventoryAdapter(new MainInventoryAdapter.Params(new Function1() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$$ExternalSyntheticLambda9
-            @Override // kotlin.jvm.functions.Function1
+        this.walletInventoryAdapter = new MainInventoryAdapter(new MainInventoryAdapter.Params(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return InventoryScreen.walletInventoryAdapter$lambda$0(InventoryScreen.this, (DraggedItem) obj);
             }
-        }, rvWalletInventory, activity, new Function1() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$$ExternalSyntheticLambda10
-            @Override // kotlin.jvm.functions.Function1
+        }, rvWalletInventory, activity, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return InventoryScreen.walletInventoryAdapter$lambda$1((InventoryItem) obj);
             }
-        }, new Function1() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$$ExternalSyntheticLambda12
-            @Override // kotlin.jvm.functions.Function1
+        }, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return InventoryScreen.walletInventoryAdapter$lambda$2(InventoryScreen.this, (InventoryItem) obj);
             }
@@ -356,37 +349,37 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
         this.guardAccessoriesList = new ArrayList();
         this.guardInventoryList = new ArrayList();
         this.guardWeaponList = new ArrayList();
-        this.guardSubInventoryAdapter = new UpgradesInventoryAdapter(null, new Function1() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$$ExternalSyntheticLambda13
-            @Override // kotlin.jvm.functions.Function1
+        this.guardSubInventoryAdapter = new UpgradesInventoryAdapter(null, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return InventoryScreen.guardSubInventoryAdapter$lambda$0(InventoryScreen.this, (DraggedItem) obj);
             }
-        }, activity, new Function1() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$$ExternalSyntheticLambda14
-            @Override // kotlin.jvm.functions.Function1
+        }, activity, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return InventoryScreen.guardSubInventoryAdapter$lambda$1((InventoryItem) obj);
             }
-        }, new Function1() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$$ExternalSyntheticLambda15
-            @Override // kotlin.jvm.functions.Function1
+        }, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return InventoryScreen.guardSubInventoryAdapter$lambda$2(InventoryScreen.this, (InventoryItem) obj);
             }
         }, 1, null);
-        Function1 function12 = new Function1() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$$ExternalSyntheticLambda17
-            @Override // kotlin.jvm.functions.Function1
+        Function1 function12 = new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return InventoryScreen.guardInventoryAdapter$lambda$0(InventoryScreen.this, (DraggedItem) obj);
             }
         };
         RecyclerView rvGuardInventory = bind.rvGuardInventory;
         Intrinsics.checkNotNullExpressionValue(rvGuardInventory, "rvGuardInventory");
-        this.guardInventoryAdapter = new MainInventoryAdapter(new MainInventoryAdapter.Params(function12, rvGuardInventory, activity, new Function1() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$$ExternalSyntheticLambda18
-            @Override // kotlin.jvm.functions.Function1
+        this.guardInventoryAdapter = new MainInventoryAdapter(new MainInventoryAdapter.Params(function12, rvGuardInventory, activity, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return InventoryScreen.guardInventoryAdapter$lambda$1((InventoryItem) obj);
             }
-        }, new Function1() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$$ExternalSyntheticLambda19
-            @Override // kotlin.jvm.functions.Function1
+        }, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return InventoryScreen.guardInventoryAdapter$lambda$2(InventoryScreen.this, (InventoryItem) obj);
             }
@@ -394,70 +387,70 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
         this.vehicleSubList = new ArrayList();
         this.vehicleTechnicalList = new ArrayList();
         this.vehicleVisualList = new ArrayList();
-        this.vehicleAccessoriesAdapter = new UpgradesInventoryAdapter(null, new Function1() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$$ExternalSyntheticLambda20
-            @Override // kotlin.jvm.functions.Function1
+        this.vehicleAccessoriesAdapter = new UpgradesInventoryAdapter(null, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return InventoryScreen.vehicleAccessoriesAdapter$lambda$0(InventoryScreen.this, (DraggedItem) obj);
             }
-        }, activity, new Function1() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$$ExternalSyntheticLambda21
-            @Override // kotlin.jvm.functions.Function1
+        }, activity, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return InventoryScreen.vehicleAccessoriesAdapter$lambda$1((InventoryItem) obj);
             }
-        }, new Function1() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$$ExternalSyntheticLambda23
-            @Override // kotlin.jvm.functions.Function1
+        }, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return InventoryScreen.vehicleAccessoriesAdapter$lambda$2(InventoryScreen.this, (InventoryItem) obj);
             }
         }, 1, null);
-        this.vehicleTechAdapter = new UpgradesInventoryAdapter(null, new Function1() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$$ExternalSyntheticLambda24
-            @Override // kotlin.jvm.functions.Function1
+        this.vehicleTechAdapter = new UpgradesInventoryAdapter(null, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return InventoryScreen.vehicleTechAdapter$lambda$0(InventoryScreen.this, (DraggedItem) obj);
             }
-        }, activity, new Function1() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$$ExternalSyntheticLambda25
-            @Override // kotlin.jvm.functions.Function1
+        }, activity, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return InventoryScreen.vehicleTechAdapter$lambda$1((InventoryItem) obj);
             }
-        }, new Function1() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$$ExternalSyntheticLambda26
-            @Override // kotlin.jvm.functions.Function1
+        }, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return InventoryScreen.vehicleTechAdapter$lambda$2(InventoryScreen.this, (InventoryItem) obj);
             }
         }, 1, null);
-        this.vehicleVisualAdapter = new UpgradesInventoryAdapter(null, new Function1() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$$ExternalSyntheticLambda27
-            @Override // kotlin.jvm.functions.Function1
+        this.vehicleVisualAdapter = new UpgradesInventoryAdapter(null, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return InventoryScreen.vehicleVisualAdapter$lambda$0(InventoryScreen.this, (DraggedItem) obj);
             }
-        }, activity, new Function1() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$$ExternalSyntheticLambda29
-            @Override // kotlin.jvm.functions.Function1
+        }, activity, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return InventoryScreen.vehicleVisualAdapter$lambda$1((InventoryItem) obj);
             }
-        }, new Function1() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$$ExternalSyntheticLambda30
-            @Override // kotlin.jvm.functions.Function1
+        }, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return InventoryScreen.vehicleVisualAdapter$lambda$2(InventoryScreen.this, (InventoryItem) obj);
             }
         }, 1, null);
         this.warehouseList = new ArrayList();
-        Function1 function13 = new Function1() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$$ExternalSyntheticLambda31
-            @Override // kotlin.jvm.functions.Function1
+        Function1 function13 = new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return InventoryScreen.warehouseAdapter$lambda$0(InventoryScreen.this, (DraggedItem) obj);
             }
         };
         RecyclerView rvWarehouse = bind.layoutWarehouse.rvWarehouse;
         Intrinsics.checkNotNullExpressionValue(rvWarehouse, "rvWarehouse");
-        this.warehouseAdapter = new MainInventoryAdapter(new MainInventoryAdapter.Params(function13, rvWarehouse, activity, new Function1() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$$ExternalSyntheticLambda32
-            @Override // kotlin.jvm.functions.Function1
+        this.warehouseAdapter = new MainInventoryAdapter(new MainInventoryAdapter.Params(function13, rvWarehouse, activity, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return InventoryScreen.warehouseAdapter$lambda$1((InventoryItem) obj);
             }
-        }, new Function1() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$$ExternalSyntheticLambda34
-            @Override // kotlin.jvm.functions.Function1
+        }, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return InventoryScreen.warehouseAdapter$lambda$2(InventoryScreen.this, (InventoryItem) obj);
             }
@@ -505,23 +498,23 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
         Intrinsics.checkNotNullExpressionValue(rvWalletInventory2, "rvWalletInventory");
         rvWalletInventory2.setVisibility(8);
         bind.layoutGuards.btnGuardTypeOne.setBackgroundResource(R.drawable.btn_guard_1_white);
-        bind.layoutGuards.layoutGuardInfo.setOnDragListener(new View.OnDragListener() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$$ExternalSyntheticLambda35
-            @Override // android.view.View.OnDragListener
+        bind.layoutGuards.layoutGuardInfo.setOnDragListener(new View.OnDragListener() {
+            @Override
             public final boolean onDrag(View view, DragEvent dragEvent) {
                 return InventoryScreen._init_$lambda$0(InventoryScreen.this, view, dragEvent);
             }
         });
         BaseInventory.Companion.setCurrentBackendId(i);
-        bind.getRoot().post(new Runnable() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$$ExternalSyntheticLambda36
-            @Override // java.lang.Runnable
+        bind.getRoot().post(new Runnable() {
+            @Override
             public final void run() {
-                InventoryScreen.this.binding.getRoot().getViewTreeObserver().addOnWindowAttachListener(new ViewTreeObserver.OnWindowAttachListener() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$2$1
-                    @Override // android.view.ViewTreeObserver.OnWindowAttachListener
+                InventoryScreen.this.binding.getRoot().getViewTreeObserver().addOnWindowAttachListener(new ViewTreeObserver.OnWindowAttachListener() {
+                    @Override
                     public void onWindowAttached() {
                         Log.e("inventory", "🚪 View attached to window");
                     }
 
-                    @Override // android.view.ViewTreeObserver.OnWindowAttachListener
+                    @Override
                     public void onWindowDetached() {
                         Log.e("inventory", "🚪 View detached from window");
                     }
@@ -530,13 +523,12 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
         });
     }
 
-    @Override // ru.mrlargha.commonui.elements.authorization.presentation.InterfaceController
-    public /* bridge */ void onRemovedFromAuthorizationFlow() {
+    @Override
+    public void onRemovedFromAuthorizationFlow() {
         super.onRemovedFromAuthorizationFlow();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit inventoryMenuAdapter$lambda$0(InventoryScreen inventoryScreen, InventoryMenuData it) {
+    static final Unit inventoryMenuAdapter$lambda$0(InventoryScreen inventoryScreen, InventoryMenuData it) {
         Intrinsics.checkNotNullParameter(it, "it");
         if (UtilsKt.isArizonaType()) {
             inventoryScreen.menuClickHandlerArz(it);
@@ -546,8 +538,7 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit mainInventoryAdapter$lambda$0(InventoryScreen inventoryScreen, DraggedItem currentItem) {
+    static final Unit mainInventoryAdapter$lambda$0(InventoryScreen inventoryScreen, DraggedItem currentItem) {
         Intrinsics.checkNotNullParameter(currentItem, "currentItem");
         InventoryItem mainInventoryDropTarget = inventoryScreen.getMainInventoryDropTarget(currentItem.getPosition());
         if (mainInventoryDropTarget != null) {
@@ -557,15 +548,13 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit mainInventoryAdapter$lambda$1(InventoryScreen inventoryScreen, InventoryItem it) {
+    static final Unit mainInventoryAdapter$lambda$1(InventoryScreen inventoryScreen, InventoryItem it) {
         Intrinsics.checkNotNullParameter(it, "it");
         inventoryScreen.colorItem(it, true);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit mainInventoryAdapter$lambda$2(InventoryScreen inventoryScreen, InventoryItem it) {
+    static final Unit mainInventoryAdapter$lambda$2(InventoryScreen inventoryScreen, InventoryItem it) {
         Intrinsics.checkNotNullParameter(it, "it");
         if (it.getItem() != null) {
             inventoryScreen.sendRequestTo(StringKt.toStringJson(new ChangeToSlot(it.getSlot(), it.getInventoryType())), 2);
@@ -574,34 +563,30 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit mainInventoryAdapter$lambda$3(InventoryScreen inventoryScreen, InventoryItem it) {
+    static final Unit mainInventoryAdapter$lambda$3(InventoryScreen inventoryScreen, InventoryItem it) {
         Intrinsics.checkNotNullParameter(it, "it");
         inventoryScreen.colorItem(it, false);
         return Unit.INSTANCE;
     }
 
-    @Override // ru.mrlargha.commonui.elements.inventory.presentation.BaseInventory
+    @Override
     public SubInventoryAdapter getSubInventoryAdapter() {
         return this.subInventoryAdapter;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit subInventoryAdapter$lambda$0(InventoryScreen inventoryScreen, DraggedItem currentItem) {
+    static final Unit subInventoryAdapter$lambda$0(InventoryScreen inventoryScreen, DraggedItem currentItem) {
         Intrinsics.checkNotNullParameter(currentItem, "currentItem");
         inventoryScreen.sendData(currentItem.getItemInfo(), inventoryScreen.getSubCaseArmorSkinList().get(currentItem.getPosition()));
         inventoryScreen.colorItem(currentItem.getItemInfo(), false);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit subInventoryAdapter$lambda$1(InventoryItem it) {
+    static final Unit subInventoryAdapter$lambda$1(InventoryItem it) {
         Intrinsics.checkNotNullParameter(it, "it");
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit subInventoryAdapter$lambda$2(InventoryScreen inventoryScreen, InventoryItem it) {
+    static final Unit subInventoryAdapter$lambda$2(InventoryScreen inventoryScreen, InventoryItem it) {
         Intrinsics.checkNotNullParameter(it, "it");
         if (it.getItem() != null) {
             inventoryScreen.sendRequestTo(StringKt.toStringJson(new ChangeToSlot(it.getSlot(), it.getInventoryType())), 2);
@@ -610,27 +595,24 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
         return Unit.INSTANCE;
     }
 
-    @Override // ru.mrlargha.commonui.elements.inventory.presentation.BaseInventory
+    @Override
     public UpgradesInventoryAdapter getAccessoriesInventoryAdapter() {
         return this.accessoriesInventoryAdapter;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit accessoriesInventoryAdapter$lambda$0(InventoryScreen inventoryScreen, DraggedItem currentItem) {
+    static final Unit accessoriesInventoryAdapter$lambda$0(InventoryScreen inventoryScreen, DraggedItem currentItem) {
         Intrinsics.checkNotNullParameter(currentItem, "currentItem");
         inventoryScreen.sendData(currentItem.getItemInfo(), inventoryScreen.getSubAccessoriesList().get(currentItem.getPosition()));
         inventoryScreen.colorItem(currentItem.getItemInfo(), false);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit accessoriesInventoryAdapter$lambda$1(InventoryItem it) {
+    static final Unit accessoriesInventoryAdapter$lambda$1(InventoryItem it) {
         Intrinsics.checkNotNullParameter(it, "it");
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit accessoriesInventoryAdapter$lambda$2(InventoryScreen inventoryScreen, InventoryItem it) {
+    static final Unit accessoriesInventoryAdapter$lambda$2(InventoryScreen inventoryScreen, InventoryItem it) {
         Intrinsics.checkNotNullParameter(it, "it");
         if (it.getItem() != null) {
             inventoryScreen.sendRequestTo(StringKt.toStringJson(new ChangeToSlot(it.getSlot(), it.getInventoryType())), 2);
@@ -639,27 +621,24 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
         return Unit.INSTANCE;
     }
 
-    @Override // ru.mrlargha.commonui.elements.inventory.presentation.BaseInventory
+    @Override
     public UpgradesInventoryAdapter getUpgradesInventoryAdapter() {
         return this.upgradesInventoryAdapter;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit upgradesInventoryAdapter$lambda$0(InventoryScreen inventoryScreen, DraggedItem currentItem) {
+    static final Unit upgradesInventoryAdapter$lambda$0(InventoryScreen inventoryScreen, DraggedItem currentItem) {
         Intrinsics.checkNotNullParameter(currentItem, "currentItem");
         inventoryScreen.sendData(currentItem.getItemInfo(), inventoryScreen.getSubUpgradesList().get(currentItem.getPosition()));
         inventoryScreen.colorItem(currentItem.getItemInfo(), false);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit upgradesInventoryAdapter$lambda$1(InventoryItem it) {
+    static final Unit upgradesInventoryAdapter$lambda$1(InventoryItem it) {
         Intrinsics.checkNotNullParameter(it, "it");
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit upgradesInventoryAdapter$lambda$2(InventoryScreen inventoryScreen, InventoryItem it) {
+    static final Unit upgradesInventoryAdapter$lambda$2(InventoryScreen inventoryScreen, InventoryItem it) {
         Intrinsics.checkNotNullParameter(it, "it");
         if (it.getItem() != null) {
             inventoryScreen.sendRequestTo(StringKt.toStringJson(new ChangeToSlot(it.getSlot(), it.getInventoryType())), 2);
@@ -668,34 +647,30 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
         return Unit.INSTANCE;
     }
 
-    @Override // ru.mrlargha.commonui.elements.inventory.presentation.BaseInventory
+    @Override
     public MainInventoryAdapter getWalletInventoryAdapter() {
         return this.walletInventoryAdapter;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit walletInventoryAdapter$lambda$0(InventoryScreen inventoryScreen, DraggedItem currentItem) {
+    static final Unit walletInventoryAdapter$lambda$0(InventoryScreen inventoryScreen, DraggedItem currentItem) {
         Intrinsics.checkNotNullParameter(currentItem, "currentItem");
         inventoryScreen.sendData(currentItem.getItemInfo(), inventoryScreen.getWalletInventoryList().get(currentItem.getPosition()));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit walletInventoryAdapter$lambda$1(InventoryItem it) {
+    static final Unit walletInventoryAdapter$lambda$1(InventoryItem it) {
         Intrinsics.checkNotNullParameter(it, "it");
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit walletInventoryAdapter$lambda$2(InventoryScreen inventoryScreen, InventoryItem it) {
+    static final Unit walletInventoryAdapter$lambda$2(InventoryScreen inventoryScreen, InventoryItem it) {
         Intrinsics.checkNotNullParameter(it, "it");
         inventoryScreen.sendRequestTo(StringKt.toStringJson(new ChangeToSlot(it.getSlot(), it.getInventoryType())), 2);
         inventoryScreen.showSelectorDialog(it);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit guardSubInventoryAdapter$lambda$0(InventoryScreen inventoryScreen, DraggedItem currentItem) {
+    static final Unit guardSubInventoryAdapter$lambda$0(InventoryScreen inventoryScreen, DraggedItem currentItem) {
         Intrinsics.checkNotNullParameter(currentItem, "currentItem");
         GuardInfo guardInfo = (GuardInfo) CollectionsKt.getOrNull(inventoryScreen.guardInfoList, inventoryScreen.guardNumber);
         if (guardInfo != null) {
@@ -705,22 +680,19 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit guardSubInventoryAdapter$lambda$1(InventoryItem it) {
+    static final Unit guardSubInventoryAdapter$lambda$1(InventoryItem it) {
         Intrinsics.checkNotNullParameter(it, "it");
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit guardSubInventoryAdapter$lambda$2(InventoryScreen inventoryScreen, InventoryItem it) {
+    static final Unit guardSubInventoryAdapter$lambda$2(InventoryScreen inventoryScreen, InventoryItem it) {
         Intrinsics.checkNotNullParameter(it, "it");
         inventoryScreen.sendRequestTo(StringKt.toStringJson(new ChangeToSlotGuard(it.getSlot(), it.getInventoryType(), it.getId())), 2);
         inventoryScreen.showSelectorDialog(it);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit guardInventoryAdapter$lambda$0(InventoryScreen inventoryScreen, DraggedItem currentItem) {
+    static final Unit guardInventoryAdapter$lambda$0(InventoryScreen inventoryScreen, DraggedItem currentItem) {
         Intrinsics.checkNotNullParameter(currentItem, "currentItem");
         GuardInfo guardInfo = (GuardInfo) CollectionsKt.getOrNull(inventoryScreen.guardInfoList, inventoryScreen.guardNumber);
         if (guardInfo != null) {
@@ -732,44 +704,38 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit guardInventoryAdapter$lambda$1(InventoryItem it) {
+    static final Unit guardInventoryAdapter$lambda$1(InventoryItem it) {
         Intrinsics.checkNotNullParameter(it, "it");
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit guardInventoryAdapter$lambda$2(InventoryScreen inventoryScreen, InventoryItem it) {
+    static final Unit guardInventoryAdapter$lambda$2(InventoryScreen inventoryScreen, InventoryItem it) {
         Intrinsics.checkNotNullParameter(it, "it");
         inventoryScreen.sendRequestTo(StringKt.toStringJson(new ChangeToSlotGuard(it.getSlot(), it.getInventoryType(), it.getId())), 2);
         inventoryScreen.showSelectorDialog(it);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit vehicleAccessoriesAdapter$lambda$0(InventoryScreen inventoryScreen, DraggedItem currentItem) {
+    static final Unit vehicleAccessoriesAdapter$lambda$0(InventoryScreen inventoryScreen, DraggedItem currentItem) {
         Intrinsics.checkNotNullParameter(currentItem, "currentItem");
         inventoryScreen.sendData(currentItem.getItemInfo(), inventoryScreen.vehicleSubList.get(currentItem.getPosition()));
         inventoryScreen.colorItem(currentItem.getItemInfo(), false);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit vehicleAccessoriesAdapter$lambda$1(InventoryItem it) {
+    static final Unit vehicleAccessoriesAdapter$lambda$1(InventoryItem it) {
         Intrinsics.checkNotNullParameter(it, "it");
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit vehicleAccessoriesAdapter$lambda$2(InventoryScreen inventoryScreen, InventoryItem it) {
+    static final Unit vehicleAccessoriesAdapter$lambda$2(InventoryScreen inventoryScreen, InventoryItem it) {
         Intrinsics.checkNotNullParameter(it, "it");
         inventoryScreen.sendRequestTo(StringKt.toStringJson(new ChangeToSlot(it.getSlot(), it.getInventoryType())), 2);
         inventoryScreen.showSelectorDialog(it);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit vehicleTechAdapter$lambda$0(InventoryScreen inventoryScreen, DraggedItem currentItem) {
+    static final Unit vehicleTechAdapter$lambda$0(InventoryScreen inventoryScreen, DraggedItem currentItem) {
         Intrinsics.checkNotNullParameter(currentItem, "currentItem");
         if (currentItem.getPosition() < 10) {
             inventoryScreen.sendData(currentItem.getItemInfo(), inventoryScreen.vehicleTechnicalList.get(currentItem.getPosition()));
@@ -778,22 +744,19 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit vehicleTechAdapter$lambda$1(InventoryItem it) {
+    static final Unit vehicleTechAdapter$lambda$1(InventoryItem it) {
         Intrinsics.checkNotNullParameter(it, "it");
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit vehicleTechAdapter$lambda$2(InventoryScreen inventoryScreen, InventoryItem it) {
+    static final Unit vehicleTechAdapter$lambda$2(InventoryScreen inventoryScreen, InventoryItem it) {
         Intrinsics.checkNotNullParameter(it, "it");
         inventoryScreen.sendRequestTo(StringKt.toStringJson(new ChangeToSlot(it.getSlot(), it.getInventoryType())), 2);
         inventoryScreen.showSelectorDialog(it);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit vehicleVisualAdapter$lambda$0(InventoryScreen inventoryScreen, DraggedItem currentItem) {
+    static final Unit vehicleVisualAdapter$lambda$0(InventoryScreen inventoryScreen, DraggedItem currentItem) {
         Intrinsics.checkNotNullParameter(currentItem, "currentItem");
         if (currentItem.getPosition() < 10) {
             inventoryScreen.sendData(currentItem.getItemInfo(), inventoryScreen.vehicleVisualList.get(currentItem.getPosition()));
@@ -802,22 +765,19 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit vehicleVisualAdapter$lambda$1(InventoryItem it) {
+    static final Unit vehicleVisualAdapter$lambda$1(InventoryItem it) {
         Intrinsics.checkNotNullParameter(it, "it");
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit vehicleVisualAdapter$lambda$2(InventoryScreen inventoryScreen, InventoryItem it) {
+    static final Unit vehicleVisualAdapter$lambda$2(InventoryScreen inventoryScreen, InventoryItem it) {
         Intrinsics.checkNotNullParameter(it, "it");
         inventoryScreen.sendRequestTo(StringKt.toStringJson(new ChangeToSlot(it.getSlot(), it.getInventoryType())), 2);
         inventoryScreen.showSelectorDialog(it);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit warehouseAdapter$lambda$0(InventoryScreen inventoryScreen, DraggedItem currentItem) {
+    static final Unit warehouseAdapter$lambda$0(InventoryScreen inventoryScreen, DraggedItem currentItem) {
         Intrinsics.checkNotNullParameter(currentItem, "currentItem");
         InventoryItem inventoryItem = (InventoryItem) CollectionsKt.getOrNull(inventoryScreen.warehouseList, currentItem.getPosition());
         if (inventoryItem != null) {
@@ -827,14 +787,12 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit warehouseAdapter$lambda$1(InventoryItem it) {
+    static final Unit warehouseAdapter$lambda$1(InventoryItem it) {
         Intrinsics.checkNotNullParameter(it, "it");
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit warehouseAdapter$lambda$2(InventoryScreen inventoryScreen, InventoryItem it) {
+    static final Unit warehouseAdapter$lambda$2(InventoryScreen inventoryScreen, InventoryItem it) {
         Intrinsics.checkNotNullParameter(it, "it");
         inventoryScreen.sendRequestTo(StringKt.toStringJson(new ChangeToSlot(it.getSlot(), it.getInventoryType())), 2);
         inventoryScreen.showSelectorDialog(it);
@@ -845,8 +803,7 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
         return this.client;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean _init_$lambda$0(InventoryScreen inventoryScreen, View view, DragEvent dragEvent) {
+    static final boolean _init_$lambda$0(InventoryScreen inventoryScreen, View view, DragEvent dragEvent) {
         Integer id;
         int action = dragEvent.getAction();
         if (action == 1) {
@@ -880,16 +837,15 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
     }
 
     private final void initRetrofit() {
-        UtilsKt.checkItemsName(getTargetActivity(), UtilsKt.isArizonaType(), new Function1() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$$ExternalSyntheticLambda60
-            @Override // kotlin.jvm.functions.Function1
+        UtilsKt.checkItemsName(getTargetActivity(), UtilsKt.isArizonaType(), new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return InventoryScreen.initRetrofit$lambda$0(InventoryScreen.this, ((Boolean) obj).booleanValue());
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit initRetrofit$lambda$0(InventoryScreen inventoryScreen, boolean z) {
+    static final Unit initRetrofit$lambda$0(InventoryScreen inventoryScreen, boolean z) {
         ProgressBar progressBar = inventoryScreen.binding.progressBar;
         Intrinsics.checkNotNullExpressionValue(progressBar, "progressBar");
         progressBar.setVisibility(8);
@@ -899,86 +855,86 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
 
     private final void initClickListeners() {
         final MainInventoryBinding mainInventoryBinding = this.binding;
-        mainInventoryBinding.layoutGuards.btnGuardMenu.btnGuardMenu.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$$ExternalSyntheticLambda45
-            @Override // android.view.View.OnClickListener
+        mainInventoryBinding.layoutGuards.btnGuardMenu.btnGuardMenu.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 InventoryScreen.initClickListeners$lambda$0$0(InventoryScreen.this, view);
             }
         });
-        this.binding.btnBack.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$$ExternalSyntheticLambda50
-            @Override // android.view.View.OnClickListener
+        this.binding.btnBack.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 InventoryScreen.initClickListeners$lambda$0$1(InventoryScreen.this, view);
             }
         });
-        this.binding.layoutGuards.btnGuardInventory.btnGuardInventory.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$$ExternalSyntheticLambda51
-            @Override // android.view.View.OnClickListener
+        this.binding.layoutGuards.btnGuardInventory.btnGuardInventory.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 InventoryScreen.this.observeClickBtnInventoryGuard();
             }
         });
-        this.binding.layoutGuards.layoutGuardInfo.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$$ExternalSyntheticLambda52
-            @Override // android.view.View.OnClickListener
+        this.binding.layoutGuards.layoutGuardInfo.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 InventoryScreen.initClickListeners$lambda$0$3(InventoryScreen.this, view);
             }
         });
-        this.binding.layoutGuards.parentLayout.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$$ExternalSyntheticLambda53
-            @Override // android.view.View.OnClickListener
+        this.binding.layoutGuards.parentLayout.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 InventoryScreen.initClickListeners$lambda$0$4(view);
             }
         });
-        this.binding.parentLayout.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$$ExternalSyntheticLambda54
-            @Override // android.view.View.OnClickListener
+        this.binding.parentLayout.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 InventoryScreen.initClickListeners$lambda$0$5(view);
             }
         });
-        this.binding.layoutVehicle.btnVehicleTechnical.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$$ExternalSyntheticLambda56
-            @Override // android.view.View.OnClickListener
+        this.binding.layoutVehicle.btnVehicleTechnical.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 InventoryScreen.initClickListeners$lambda$0$6(InventoryScreen.this, view);
             }
         });
-        mainInventoryBinding.layoutVehicle.btnVehicleVisual.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$$ExternalSyntheticLambda57
-            @Override // android.view.View.OnClickListener
+        mainInventoryBinding.layoutVehicle.btnVehicleVisual.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 InventoryScreen.initClickListeners$lambda$0$7(InventoryScreen.this, mainInventoryBinding, view);
             }
         });
-        mainInventoryBinding.btnStats.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$$ExternalSyntheticLambda58
-            @Override // android.view.View.OnClickListener
+        mainInventoryBinding.btnStats.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 InventoryScreen.this.sendRequestToClicks(6, 0);
             }
         });
-        mainInventoryBinding.btnPassport.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$$ExternalSyntheticLambda59
-            @Override // android.view.View.OnClickListener
+        mainInventoryBinding.btnPassport.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 InventoryScreen.this.sendRequestToClicks(6, 1);
             }
         });
-        mainInventoryBinding.btnMedbook.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$$ExternalSyntheticLambda46
-            @Override // android.view.View.OnClickListener
+        mainInventoryBinding.btnMedbook.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 InventoryScreen.this.sendRequestToClicks(6, 2);
             }
         });
-        mainInventoryBinding.btnVipStatus.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$$ExternalSyntheticLambda47
-            @Override // android.view.View.OnClickListener
+        mainInventoryBinding.btnVipStatus.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 InventoryScreen.this.sendRequestToClicks(6, 3);
             }
         });
-        mainInventoryBinding.btnSortItems.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$$ExternalSyntheticLambda48
-            @Override // android.view.View.OnClickListener
+        mainInventoryBinding.btnSortItems.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 InventoryScreen.this.sendRequestToClicks(6, 4);
             }
         });
-        this.binding.layoutWarehouse.etStoreMoney.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$$ExternalSyntheticLambda49
-            @Override // android.view.View.OnClickListener
+        this.binding.layoutWarehouse.etStoreMoney.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 InventoryScreen.this.sendRequestTo("", 3);
             }
@@ -987,7 +943,6 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
         initViewSize();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void initClickListeners$lambda$0$0(InventoryScreen inventoryScreen, View view) {
         GuardInfo guardInfo;
         int size = inventoryScreen.guardInfoList.size();
@@ -1000,7 +955,6 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
         inventoryScreen.getNotifier().clickedWrapper(UIElementID.INVENTORY_SECURITY_SCREEN.getId(), -1, 3, bytes);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void initClickListeners$lambda$0$1(InventoryScreen inventoryScreen, View view) {
         RecyclerView rvGuardInventory = inventoryScreen.binding.rvGuardInventory;
         Intrinsics.checkNotNullExpressionValue(rvGuardInventory, "rvGuardInventory");
@@ -1020,7 +974,6 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
         inventoryScreen.inventoryMenuAdapter.resetSelectItemPosition();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void initClickListeners$lambda$0$3(InventoryScreen inventoryScreen, View view) {
         GuardInfo guardInfo = (GuardInfo) CollectionsKt.getOrNull(inventoryScreen.guardInfoList, inventoryScreen.guardNumber);
         if (guardInfo != null) {
@@ -1028,7 +981,6 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void initClickListeners$lambda$0$6(InventoryScreen inventoryScreen, View view) {
         Log.e("inventory", "initClickListeners: " + inventoryScreen.isTechnicalListVisible);
         if (inventoryScreen.isTechnicalListVisible) {
@@ -1052,7 +1004,6 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void initClickListeners$lambda$0$7(InventoryScreen inventoryScreen, MainInventoryBinding mainInventoryBinding, View view) {
         if (inventoryScreen.isVisualListVisible) {
             view.setBackgroundResource(R.drawable.btn_visual_grey);
@@ -1076,7 +1027,6 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void sendRequestToClicks(int i, int i2) {
         IBackendNotifier notifier = getNotifier();
         int id = UIElementID.INVENTORY.getId();
@@ -1197,7 +1147,6 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
         this.binding.layoutGuards.layoutGuardInfo.setLayoutParams(layoutParams);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void observeClickBtnInventoryGuard() {
         AppCompatTextView appCompatTextView = this.binding.tvInventory;
         Activity targetActivity = getTargetActivity();
@@ -1242,44 +1191,44 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
 
     private final void initMainInventoryTabs() {
         this.binding.inventoryPagination.tabMainInventoryPages.removeAllViews();
-        this.binding.inventoryPagination.getRoot().setOnTouchListener(new View.OnTouchListener() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$$ExternalSyntheticLambda62
-            @Override // android.view.View.OnTouchListener
+        this.binding.inventoryPagination.getRoot().setOnTouchListener(new View.OnTouchListener() {
+            @Override
             public final boolean onTouch(View view, MotionEvent motionEvent) {
                 return InventoryScreen.initMainInventoryTabs$lambda$0(InventoryScreen.this, view, motionEvent);
             }
         });
-        this.binding.inventoryPagination.buttonPreviousPage.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$$ExternalSyntheticLambda63
-            @Override // android.view.View.OnClickListener
+        this.binding.inventoryPagination.buttonPreviousPage.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 InventoryScreen.this.switchMainInventoryPage(-1);
             }
         });
-        this.binding.inventoryPagination.buttonPreviousPage.setOnTouchListener(new View.OnTouchListener() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$$ExternalSyntheticLambda64
-            @Override // android.view.View.OnTouchListener
+        this.binding.inventoryPagination.buttonPreviousPage.setOnTouchListener(new View.OnTouchListener() {
+            @Override
             public final boolean onTouch(View view, MotionEvent motionEvent) {
                 return InventoryScreen.initMainInventoryTabs$lambda$2(InventoryScreen.this, view, motionEvent);
             }
         });
-        this.binding.inventoryPagination.buttonNextPage.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$$ExternalSyntheticLambda1
-            @Override // android.view.View.OnClickListener
+        this.binding.inventoryPagination.buttonNextPage.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 InventoryScreen.this.switchMainInventoryPage(1);
             }
         });
-        this.binding.inventoryPagination.buttonNextPage.setOnTouchListener(new View.OnTouchListener() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$$ExternalSyntheticLambda2
-            @Override // android.view.View.OnTouchListener
+        this.binding.inventoryPagination.buttonNextPage.setOnTouchListener(new View.OnTouchListener() {
+            @Override
             public final boolean onTouch(View view, MotionEvent motionEvent) {
                 return InventoryScreen.initMainInventoryTabs$lambda$4(InventoryScreen.this, view, motionEvent);
             }
         });
-        this.binding.inventoryPagination.getRoot().setOnDragListener(new View.OnDragListener() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$$ExternalSyntheticLambda3
-            @Override // android.view.View.OnDragListener
+        this.binding.inventoryPagination.getRoot().setOnDragListener(new View.OnDragListener() {
+            @Override
             public final boolean onDrag(View view, DragEvent dragEvent) {
                 return InventoryScreen.initMainInventoryTabs$lambda$5(InventoryScreen.this, view, dragEvent);
             }
         });
-        this.binding.rvMainInventory.addOnItemTouchListener(new RecyclerView.SimpleOnItemTouchListener() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$initMainInventoryTabs$7
-            @Override // androidx.recyclerview.widget.RecyclerView.SimpleOnItemTouchListener, androidx.recyclerview.widget.RecyclerView.OnItemTouchListener
+        this.binding.rvMainInventory.addOnItemTouchListener(new RecyclerView.SimpleOnItemTouchListener() {
+            @Override
             public boolean onInterceptTouchEvent(RecyclerView rv, MotionEvent event) {
                 boolean handleMainInventoryPageSwipe;
                 Intrinsics.checkNotNullParameter(rv, "rv");
@@ -1288,7 +1237,7 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
                 return handleMainInventoryPageSwipe;
             }
 
-            @Override // androidx.recyclerview.widget.RecyclerView.SimpleOnItemTouchListener, androidx.recyclerview.widget.RecyclerView.OnItemTouchListener
+            @Override
             public void onTouchEvent(RecyclerView rv, MotionEvent event) {
                 Intrinsics.checkNotNullParameter(rv, "rv");
                 Intrinsics.checkNotNullParameter(event, "event");
@@ -1299,26 +1248,22 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean initMainInventoryTabs$lambda$0(InventoryScreen inventoryScreen, View view, MotionEvent motionEvent) {
+    static final boolean initMainInventoryTabs$lambda$0(InventoryScreen inventoryScreen, View view, MotionEvent motionEvent) {
         Intrinsics.checkNotNull(motionEvent);
         return inventoryScreen.handleMainInventoryPageSwipe(motionEvent);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean initMainInventoryTabs$lambda$2(InventoryScreen inventoryScreen, View view, MotionEvent motionEvent) {
+    static final boolean initMainInventoryTabs$lambda$2(InventoryScreen inventoryScreen, View view, MotionEvent motionEvent) {
         Intrinsics.checkNotNull(motionEvent);
         return inventoryScreen.handleMainInventoryArrowTouch(-1, motionEvent);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean initMainInventoryTabs$lambda$4(InventoryScreen inventoryScreen, View view, MotionEvent motionEvent) {
+    static final boolean initMainInventoryTabs$lambda$4(InventoryScreen inventoryScreen, View view, MotionEvent motionEvent) {
         Intrinsics.checkNotNull(motionEvent);
         return inventoryScreen.handleMainInventoryArrowTouch(1, motionEvent);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean initMainInventoryTabs$lambda$5(InventoryScreen inventoryScreen, View view, DragEvent dragEvent) {
+    static final boolean initMainInventoryTabs$lambda$5(InventoryScreen inventoryScreen, View view, DragEvent dragEvent) {
         int action = dragEvent.getAction();
         if (action != 1) {
             if (action != 4) {
@@ -1335,38 +1280,46 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
         return z;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:10:0x002e  */
-    /* JADX WARN: Removed duplicated region for block: B:12:0x0036  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
     private final void submitMainInventory() {
-        boolean z;
-        syncMainInventoryTabs();
-        boolean isMainInventoryPagingAvailable = isMainInventoryPagingAvailable();
-        updateMainInventoryEdgeSpacing(!isMainInventoryPagingAvailable);
-        updateMainInventoryVerticalScroll(!isMainInventoryPagingAvailable);
-        if (isMainInventoryPagingAvailable) {
-            ConstraintLayout parentLayout = this.binding.parentLayout;
-            Intrinsics.checkNotNullExpressionValue(parentLayout, "parentLayout");
-            if (parentLayout.getVisibility() == 0) {
-                z = true;
-                updateMainInventoryTabsVisibility(z);
-                MainInventoryAdapter mainInventoryAdapter = this.mainInventoryAdapter;
-                if (!isMainInventoryPagingAvailable) {
-                    mainInventoryAdapter.submitList(getCurrentMainInventoryPageItems());
-                    return;
-                } else {
-                    mainInventoryAdapter.submit(CollectionsKt.toList(this.mainInventoryList));
-                    return;
-                }
-            }
-        }
-        z = false;
-        updateMainInventoryTabsVisibility(z);
-        MainInventoryAdapter mainInventoryAdapter2 = this.mainInventoryAdapter;
-        if (!isMainInventoryPagingAvailable) {
-        }
+        /*
+            r3 = this;
+            r3.syncMainInventoryTabs()
+            boolean r0 = r3.isMainInventoryPagingAvailable()
+            r1 = r0 ^ 1
+            r3.updateMainInventoryEdgeSpacing(r1)
+            r1 = r0 ^ 1
+            r3.updateMainInventoryVerticalScroll(r1)
+            if (r0 == 0) goto L26
+            ru.mrlargha.commonui.databinding.MainInventoryBinding r1 = r3.binding
+            androidx.constraintlayout.widget.ConstraintLayout r1 = r1.parentLayout
+            java.lang.String r2 = "parentLayout"
+            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r1, r2)
+            android.view.View r1 = (android.view.View) r1
+            int r1 = r1.getVisibility()
+            if (r1 != 0) goto L26
+            r1 = 1
+            goto L27
+        L26:
+            r1 = 0
+        L27:
+            r3.updateMainInventoryTabsVisibility(r1)
+            ru.mrlargha.commonui.elements.inventory.presentation.adapter.MainInventoryAdapter r1 = r3.mainInventoryAdapter
+            if (r0 == 0) goto L36
+            java.util.List r3 = r3.getCurrentMainInventoryPageItems()
+            r1.submitList(r3)
+            return
+        L36:
+            java.util.List<ru.mrlargha.commonui.elements.inventory.domain.models.InventoryItem> r3 = r3.mainInventoryList
+            java.lang.Iterable r3 = (java.lang.Iterable) r3
+            java.util.List r3 = kotlin.collections.CollectionsKt.toList(r3)
+            r1.submit(r3)
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen.submitMainInventory():void");
     }
 
     private final void updateMainInventoryEdgeSpacing(boolean z) {
@@ -1444,8 +1397,8 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
         inflate.getRoot().setSelected(z);
         if (num != null) {
             final int intValue = num.intValue();
-            inflate.getRoot().setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$$ExternalSyntheticLambda44
-                @Override // android.view.View.OnClickListener
+            inflate.getRoot().setOnClickListener(new View.OnClickListener() {
+                @Override
                 public final void onClick(View view) {
                     InventoryScreen.createMainInventoryTab$lambda$0$0(InventoryScreen.this, intValue, view);
                 }
@@ -1456,7 +1409,6 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
         return root;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void createMainInventoryTab$lambda$0$0(InventoryScreen inventoryScreen, int i, View view) {
         int i2;
         if (inventoryScreen.isMainInventoryTabsUpdating || (i2 = inventoryScreen.currentMainInventoryPage) == i) {
@@ -1474,44 +1426,79 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
         customCardView2.setAlpha(customCardView2.isEnabled() ? 1.0f : 0.25f);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* JADX WARN: Code restructure failed: missing block: B:13:0x0018, code lost:
-        if (r0 != 3) goto L14;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final boolean handleMainInventoryPageSwipe(MotionEvent motionEvent) {
-        if (!canSwipeMainInventoryPages()) {
-            resetMainInventorySwipe();
-            return false;
-        }
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked == 0) {
-            this.mainInventorySwipeStartX = motionEvent.getX();
-            this.mainInventorySwipeStartY = motionEvent.getY();
-            this.isMainInventorySwipeHandled = false;
-        } else {
-            if (actionMasked != 1) {
-                if (actionMasked == 2) {
-                    if (this.isMainInventorySwipeHandled) {
-                        return true;
-                    }
-                    float x = motionEvent.getX() - this.mainInventorySwipeStartX;
-                    float y = motionEvent.getY() - this.mainInventorySwipeStartY;
-                    if (Math.abs(x) >= getTargetActivity().getResources().getDimensionPixelSize(R.dimen._24sdp) && Math.abs(x) > Math.abs(y) * MAIN_INVENTORY_SWIPE_HORIZONTAL_RATIO) {
-                        this.isMainInventorySwipeHandled = true;
-                        switchMainInventoryPage(x < 0.0f ? 1 : -1);
-                        return true;
-                    }
-                }
-            }
-            resetMainInventorySwipe();
-        }
-        return false;
+    public final boolean handleMainInventoryPageSwipe(android.view.MotionEvent r6) {
+        /*
+            r5 = this;
+            boolean r0 = r5.canSwipeMainInventoryPages()
+            r1 = 0
+            if (r0 != 0) goto Lb
+            r5.resetMainInventorySwipe()
+            return r1
+        Lb:
+            int r0 = r6.getActionMasked()
+            if (r0 == 0) goto L66
+            r2 = 1
+            if (r0 == r2) goto L62
+            r3 = 2
+            if (r0 == r3) goto L1b
+            r6 = 3
+            if (r0 == r6) goto L62
+            goto L74
+        L1b:
+            boolean r0 = r5.isMainInventorySwipeHandled
+            if (r0 == 0) goto L20
+            return r2
+        L20:
+            float r0 = r6.getX()
+            float r3 = r5.mainInventorySwipeStartX
+            float r0 = r0 - r3
+            float r6 = r6.getY()
+            float r3 = r5.mainInventorySwipeStartY
+            float r6 = r6 - r3
+            android.app.Activity r3 = r5.getTargetActivity()
+            android.content.res.Resources r3 = r3.getResources()
+            int r4 = ru.mrlargha.commonui.R.dimen._24sdp
+            int r3 = r3.getDimensionPixelSize(r4)
+            float r4 = java.lang.Math.abs(r0)
+            float r3 = (float) r3
+            int r3 = (r4 > r3 ? 1 : (r4 == r3 ? 0 : -1))
+            if (r3 < 0) goto L74
+            float r3 = java.lang.Math.abs(r0)
+            float r6 = java.lang.Math.abs(r6)
+            r4 = 1067450368(0x3fa00000, float:1.25)
+            float r6 = r6 * r4
+            int r6 = (r3 > r6 ? 1 : (r3 == r6 ? 0 : -1))
+            if (r6 <= 0) goto L74
+            r5.isMainInventorySwipeHandled = r2
+            r6 = 0
+            int r6 = (r0 > r6 ? 1 : (r0 == r6 ? 0 : -1))
+            if (r6 >= 0) goto L5d
+            r6 = r2
+            goto L5e
+        L5d:
+            r6 = -1
+        L5e:
+            r5.switchMainInventoryPage(r6)
+            return r2
+        L62:
+            r5.resetMainInventorySwipe()
+            goto L74
+        L66:
+            float r0 = r6.getX()
+            r5.mainInventorySwipeStartX = r0
+            float r6 = r6.getY()
+            r5.mainInventorySwipeStartY = r6
+            r5.isMainInventorySwipeHandled = r1
+        L74:
+            return r1
+        */
+        throw new UnsupportedOperationException("Method not decompiled: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen.handleMainInventoryPageSwipe(android.view.MotionEvent):boolean");
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void resetMainInventorySwipe() {
         this.mainInventorySwipeStartX = 0.0f;
         this.mainInventorySwipeStartY = 0.0f;
@@ -1541,7 +1528,6 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
         resetMainInventorySwipe();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void handleMainInventoryDragPageEdge(int i) {
         if (!canDragSwitchMainInventoryPage(i)) {
             cancelMainInventoryDragPageSwitch();
@@ -1553,7 +1539,6 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void cancelMainInventoryDragPageSwitch() {
         this.pendingMainInventoryDragPageDirection = 0;
         this.mainInventoryDragPageHandler.removeCallbacks(this.mainInventoryDragPageRunnable);
@@ -1568,7 +1553,6 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final boolean canDragSwitchMainInventoryPage(int i) {
         if (i != 0 && this.isMainInventoryItemDragging && canSwipeMainInventoryPages()) {
             int mainInventoryPageCount = getMainInventoryPageCount();
@@ -1587,7 +1571,6 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void switchMainInventoryPage(int i) {
         if (i == 0) {
             return;
@@ -1824,34 +1807,33 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
     }
 
     private final void guardsTypeClickListeners() {
-        this.binding.layoutGuards.btnGuardTypeOne.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$$ExternalSyntheticLambda0
-            @Override // android.view.View.OnClickListener
+        this.binding.layoutGuards.btnGuardTypeOne.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 InventoryScreen.guardsTypeClickListeners$lambda$0(InventoryScreen.this, view);
             }
         });
-        this.binding.layoutGuards.btnGuardTypeTwo.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$$ExternalSyntheticLambda11
-            @Override // android.view.View.OnClickListener
+        this.binding.layoutGuards.btnGuardTypeTwo.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 InventoryScreen.guardsTypeClickListeners$lambda$1(InventoryScreen.this, view);
             }
         });
-        this.binding.layoutGuards.btnGuardTypeThree.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$$ExternalSyntheticLambda22
-            @Override // android.view.View.OnClickListener
+        this.binding.layoutGuards.btnGuardTypeThree.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 InventoryScreen.guardsTypeClickListeners$lambda$2(InventoryScreen.this, view);
             }
         });
-        this.binding.layoutGuards.btnGuardTypeFour.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$$ExternalSyntheticLambda33
-            @Override // android.view.View.OnClickListener
+        this.binding.layoutGuards.btnGuardTypeFour.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 InventoryScreen.guardsTypeClickListeners$lambda$3(InventoryScreen.this, view);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void guardsTypeClickListeners$lambda$0(InventoryScreen inventoryScreen, View view) {
+    static final void guardsTypeClickListeners$lambda$0(InventoryScreen inventoryScreen, View view) {
         inventoryScreen.guardNumber = 0;
         Intrinsics.checkNotNull(view);
         inventoryScreen.setItemBackground(view, R.drawable.btn_guard_1_white);
@@ -1867,8 +1849,7 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
         inventoryScreen.guardInfoSetUi(inventoryScreen.guardInfoList);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void guardsTypeClickListeners$lambda$1(InventoryScreen inventoryScreen, View view) {
+    static final void guardsTypeClickListeners$lambda$1(InventoryScreen inventoryScreen, View view) {
         inventoryScreen.guardNumber = 1;
         Intrinsics.checkNotNull(view);
         inventoryScreen.setItemBackground(view, R.drawable.btn_guard_2_white);
@@ -1884,8 +1865,7 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
         inventoryScreen.guardInfoSetUi(inventoryScreen.guardInfoList);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void guardsTypeClickListeners$lambda$2(InventoryScreen inventoryScreen, View view) {
+    static final void guardsTypeClickListeners$lambda$2(InventoryScreen inventoryScreen, View view) {
         inventoryScreen.guardNumber = 2;
         Intrinsics.checkNotNull(view);
         inventoryScreen.setItemBackground(view, R.drawable.btn_guard_3_white);
@@ -1901,8 +1881,7 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
         inventoryScreen.guardInfoSetUi(inventoryScreen.guardInfoList);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void guardsTypeClickListeners$lambda$3(InventoryScreen inventoryScreen, View view) {
+    static final void guardsTypeClickListeners$lambda$3(InventoryScreen inventoryScreen, View view) {
         inventoryScreen.guardNumber = 3;
         Intrinsics.checkNotNull(view);
         inventoryScreen.setItemBackground(view, R.drawable.btn_guard_4_white);
@@ -2100,7 +2079,7 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
         getWalletInventoryAdapter().submitList(CollectionsKt.toList(getWalletInventoryList()));
     }
 
-    @Override // ru.mrlargha.commonui.core.SAMPUIElement
+    @Override
     public void onBackendMessageHandled(String data, int i) {
         Integer id;
         ArrayList arrayList;
@@ -2155,15 +2134,15 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
                 this.mainInventoryAdapter.setMaxItems(inventoryResponse.getMaxSlot());
                 if (inventoryResponse.getItems().get(0).getSlot() == 0) {
                     this.mainInventoryList.clear();
-                    new Handler().postDelayed(new Runnable() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$$ExternalSyntheticLambda55
-                        @Override // java.lang.Runnable
+                    new Handler().postDelayed(new Runnable() {
+                        @Override
                         public final void run() {
                             InventoryScreen.onBackendMessageHandled$lambda$0(InventoryScreen.this);
                         }
                     }, 1000L);
                 }
-                CollectionsKt.removeAll((List) this.mainInventoryList, new Function1() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$$ExternalSyntheticLambda61
-                    @Override // kotlin.jvm.functions.Function1
+                CollectionsKt.removeAll((List) this.mainInventoryList, new Function1() {
+                    @Override
                     public final Object invoke(Object obj6) {
                         return Boolean.valueOf(InventoryScreen.onBackendMessageHandled$lambda$1((InventoryItem) obj6));
                     }
@@ -2203,8 +2182,8 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
                     }
                     List<InventoryItem> editResponseInfo = editResponseInfo(inventoryResponse);
                     if (UtilsKt.isArizonaType()) {
-                        mutableList2 = CollectionsKt.toMutableList((Collection) CollectionsKt.sortedWith(editResponseInfo, new Comparator() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$onBackendMessageHandled$$inlined$sortedBy$1
-                            @Override // java.util.Comparator
+                        mutableList2 = CollectionsKt.toMutableList((Collection) CollectionsKt.sortedWith(editResponseInfo, new Comparator() {
+                            @Override
                             public final int compare(T t, T t2) {
                                 return ComparisonsKt.compareValues(Integer.valueOf(((InventoryItem) t).getSlot()), Integer.valueOf(((InventoryItem) t2).getSlot()));
                             }
@@ -3122,15 +3101,13 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void onBackendMessageHandled$lambda$0(InventoryScreen inventoryScreen) {
+    static final void onBackendMessageHandled$lambda$0(InventoryScreen inventoryScreen) {
         inventoryScreen.addLockedItems();
         inventoryScreen.mainInventoryAdapter.notifyDataSetChanged();
         inventoryScreen.addInfoToDatabase(inventoryScreen.mainInventoryList);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean onBackendMessageHandled$lambda$1(InventoryItem it) {
+    static final boolean onBackendMessageHandled$lambda$1(InventoryItem it) {
         Intrinsics.checkNotNullParameter(it, "it");
         return it.isLocked();
     }
@@ -3461,8 +3438,8 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
         }
         List<InventoryItem> walletInventoryList = getWalletInventoryList();
         if (walletInventoryList.size() > 1) {
-            CollectionsKt.sortWith(walletInventoryList, new Comparator() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.InventoryScreen$updateWalletInventoryList$$inlined$sortBy$1
-                @Override // java.util.Comparator
+            CollectionsKt.sortWith(walletInventoryList, new Comparator() {
+                @Override
                 public final int compare(T t, T t2) {
                     return ComparisonsKt.compareValues(Integer.valueOf(((InventoryItem) t).getSlot()), Integer.valueOf(((InventoryItem) t2).getSlot()));
                 }
@@ -3740,7 +3717,7 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
         this.binding.tvFoodCount.setText(String.valueOf(ConstantsKt.getSatietyBar()));
     }
 
-    @Override // ru.mrlargha.commonui.core.SAMPUIElement
+    @Override
     public void onUpdateData(int i, int i2) {
         if (i == 0) {
             ConstantsKt.setHealthBar(i2);
@@ -3752,7 +3729,7 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
         }
     }
 
-    static /* synthetic */ void observeUserSkin$default(InventoryScreen inventoryScreen, ImageView imageView, String str, int i, int i2, Object obj) {
+    static void observeUserSkin$default(InventoryScreen inventoryScreen, ImageView imageView, String str, int i, int i2, Object obj) {
         if ((i2 & 4) != 0) {
             i = R.drawable.default_char_skin_cropped;
         }
@@ -3788,7 +3765,7 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
     }
 
     private final int getVehicleOilColorRes(int i) {
-        if (i >= VEHICLE_OIL_GOOD_LEVEL) {
+        if (i >= 80) {
             return R.color.inventory_vehicle_oil_good;
         }
         if (i >= 40) {
@@ -3870,7 +3847,6 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
         this.clickedMenuButtons = false;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void sendRequestTo(String str, int i) {
         Log.d("TAG_DATA", "backID: " + BaseInventory.Companion.getCurrentBackendId() + " ======= data: " + str);
         IBackendNotifier notifier = getNotifier();
@@ -3880,25 +3856,23 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
         notifier.clickedWrapper(currentBackendId, -1, i, bytes);
     }
 
-    /* compiled from: InventoryScreen.kt */
     @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\"\n\u0002\u0018\u0002\n\u0002\b\u0003\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0018\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\tH\u0016R\u001a\u0010\n\u001a\b\u0012\u0004\u0012\u00020\f0\u000bX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000e¨\u0006\u000f"}, d2 = {"Lru/mrlargha/commonui/elements/inventory/presentation/InventoryScreen$Spawner;", "Lru/mrlargha/commonui/core/UIElementAbstractSpawner;", "<init>", "()V", "create", "Lru/mrlargha/commonui/core/SAMPUIElement;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "correctIds", "", "Lru/mrlargha/commonui/core/UIElementID;", "getCorrectIds", "()Ljava/util/Set;", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Spawner extends UIElementAbstractSpawner {
         private final Set<UIElementID> correctIds = SetsKt.setOf(UIElementID.INVENTORY);
 
-        @Override // ru.mrlargha.commonui.core.UIElementAbstractSpawner
+        @Override
         public SAMPUIElement create(Activity targetActivity, int i) {
             Intrinsics.checkNotNullParameter(targetActivity, "targetActivity");
             return new InventoryScreen(targetActivity, i);
         }
 
-        @Override // ru.mrlargha.commonui.core.UIElementAbstractSpawner
+        @Override
         public Set<UIElementID> getCorrectIds() {
             return this.correctIds;
         }
     }
 
-    @Override // ru.mrlargha.commonui.core.SAMPUIElement
+    @Override
     public void setVisibility(boolean z) {
         if (!z) {
             resetInventoryHold();
@@ -3906,7 +3880,7 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
         super.setVisibility(z);
     }
 
-    @Override // ru.mrlargha.commonui.elements.authorization.presentation.InterfaceController
+    @Override
     public void setVisible(boolean z) {
         int i;
         Log.d("Inventory", "setVisible: " + z);
@@ -3934,11 +3908,9 @@ public final class InventoryScreen extends BaseInventory implements InterfaceCon
         updateMainInventoryTabsVisibility(false);
     }
 
-    /* compiled from: InventoryScreen.kt */
     @Metadata(d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0006\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u0007\n\u0002\b\u0002\n\u0002\u0010\t\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0004\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\fX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u000eX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u000eX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0011X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0005X\u0082D¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\u0005X\u0082D¢\u0006\u0002\n\u0000R\u001a\u0010\u0014\u001a\u00020\u0015X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0014\u0010\u0016\"\u0004\b\u0017\u0010\u0018¨\u0006\u0019"}, d2 = {"Lru/mrlargha/commonui/elements/inventory/presentation/InventoryScreen$Companion;", "", "<init>", "()V", "VEHICLE_OIL_MIDDLE_LEVEL", "", "VEHICLE_OIL_GOOD_LEVEL", "MAIN_INVENTORY_PAGE_SIZE", "MAIN_INVENTORY_SPAN_COUNT", "MAIN_INVENTORY_MIN_PAGE_COUNT", "MAIN_INVENTORY_MAX_VISIBLE_PAGE_BUTTONS", "MAIN_INVENTORY_ELLIPSIS", "", "MAIN_INVENTORY_DISABLED_ARROW_ALPHA", "", "MAIN_INVENTORY_SWIPE_HORIZONTAL_RATIO", "MAIN_INVENTORY_DRAG_PAGE_SWITCH_DELAY_MS", "", "MAIN_INVENTORY_PAGE_BACKGROUND_COLOR", "MAIN_INVENTORY_PAGE_SELECTED_TEXT_COLOR", "isDialogVisible", "", "()Z", "setDialogVisible", "(Z)V", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

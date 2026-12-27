@@ -1,13 +1,12 @@
 package androidx.transition;
 
 import android.view.View;
-/* loaded from: classes3.dex */
 public abstract class VisibilityPropagation extends TransitionPropagation {
     private static final String PROPNAME_VISIBILITY = "android:visibilityPropagation:visibility";
     private static final String PROPNAME_VIEW_CENTER = "android:visibilityPropagation:center";
     private static final String[] VISIBILITY_PROPAGATION_VALUES = {PROPNAME_VISIBILITY, PROPNAME_VIEW_CENTER};
 
-    @Override // androidx.transition.TransitionPropagation
+    @Override
     public void captureValues(TransitionValues transitionValues) {
         View view = transitionValues.view;
         Integer num = (Integer) transitionValues.values.get("android:visibility:visibility");
@@ -25,7 +24,7 @@ public abstract class VisibilityPropagation extends TransitionPropagation {
         transitionValues.values.put(PROPNAME_VIEW_CENTER, iArr);
     }
 
-    @Override // androidx.transition.TransitionPropagation
+    @Override
     public String[] getPropagationProperties() {
         return VISIBILITY_PROPAGATION_VALUES;
     }

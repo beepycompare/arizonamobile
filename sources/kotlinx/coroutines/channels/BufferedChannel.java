@@ -6,8 +6,6 @@ import androidx.media3.exoplayer.upstream.CmcdData;
 import androidx.media3.extractor.text.ttml.TtmlNode;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.NoSuchElementException;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.atomic.AtomicLongFieldUpdater;
 import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
@@ -19,14 +17,12 @@ import kotlin.ReplaceWith;
 import kotlin.Result;
 import kotlin.ResultKt;
 import kotlin.Unit;
-import kotlin.collections.CollectionsKt;
 import kotlin.coroutines.Continuation;
 import kotlin.coroutines.CoroutineContext;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.coroutines.jvm.internal.Boxing;
 import kotlin.coroutines.jvm.internal.CoroutineStackFrame;
 import kotlin.coroutines.jvm.internal.DebugProbesKt;
-import kotlin.coroutines.jvm.internal.SpillingKt;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
@@ -36,12 +32,10 @@ import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.TypeIntrinsics;
 import kotlin.reflect.KFunction;
-import kotlin.text.StringsKt;
 import kotlinx.coroutines.CancellableContinuation;
 import kotlinx.coroutines.CancellableContinuationImpl;
 import kotlinx.coroutines.CancellableContinuationKt;
 import kotlinx.coroutines.DebugKt;
-import kotlinx.coroutines.DebugStringsKt;
 import kotlinx.coroutines.Waiter;
 import kotlinx.coroutines.internal.ConcurrentLinkedListKt;
 import kotlinx.coroutines.internal.ConcurrentLinkedListNode;
@@ -59,34 +53,31 @@ import kotlinx.coroutines.selects.SelectClause2Impl;
 import kotlinx.coroutines.selects.SelectImplementation;
 import kotlinx.coroutines.selects.SelectInstance;
 import kotlinx.coroutines.selects.TrySelectDetailedResult;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* compiled from: BufferedChannel.kt */
 @Metadata(d1 = {"\u0000Ò\u0001\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\t\n\u0002\b\b\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\f\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b#\n\u0002\u0018\u0002\n\u0002\b\u000f\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0011\n\u0002\u0010\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\r\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b1\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\n\b\u0010\u0018\u0000*\u0004\b\u0000\u0010\u00012\b\u0012\u0004\u0012\u0002H\u00010\u0002:\u0004ê\u0001ë\u0001B3\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\"\b\u0002\u0010\u0005\u001a\u001c\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00020\u0007\u0018\u00010\u0006j\n\u0012\u0004\u0012\u00028\u0000\u0018\u0001`\b¢\u0006\u0004\b\t\u0010\nJ\u0016\u0010 \u001a\u00020\u00072\u0006\u0010!\u001a\u00028\u0000H\u0096@¢\u0006\u0002\u0010\"J\u0016\u0010#\u001a\u00020\u00072\u0006\u0010!\u001a\u00028\u0000H\u0082@¢\u0006\u0002\u0010\"J4\u0010$\u001a\u00020\u00072\f\u0010%\u001a\b\u0012\u0004\u0012\u00028\u00000\u001d2\u0006\u0010&\u001a\u00020\u00042\u0006\u0010!\u001a\u00028\u00002\u0006\u0010'\u001a\u00020\u0010H\u0082@¢\u0006\u0002\u0010(J\"\u0010)\u001a\u00020\u0007*\u00020*2\f\u0010%\u001a\b\u0012\u0004\u0012\u00028\u00000\u001d2\u0006\u0010&\u001a\u00020\u0004H\u0002J#\u0010+\u001a\u00020\u00072\u0006\u0010!\u001a\u00028\u00002\f\u0010,\u001a\b\u0012\u0004\u0012\u00020\u00070-H\u0002¢\u0006\u0002\u0010.J\u001d\u0010/\u001a\b\u0012\u0004\u0012\u00020\u0007002\u0006\u0010!\u001a\u00028\u0000H\u0016¢\u0006\u0004\b1\u00102J\u0018\u00103\u001a\u00020\u00192\u0006\u0010!\u001a\u00028\u0000H\u0090@¢\u0006\u0004\b4\u0010\"Jê\u0001\u00105\u001a\u0002H6\"\u0004\b\u0001\u001062\u0006\u0010!\u001a\u00028\u00002\b\u00107\u001a\u0004\u0018\u0001082\f\u00109\u001a\b\u0012\u0004\u0012\u0002H60:2<\u0010;\u001a8\u0012\u0019\u0012\u0017\u0012\u0004\u0012\u00028\u00000\u001d¢\u0006\f\b=\u0012\b\b>\u0012\u0004\b\b(?\u0012\u0013\u0012\u00110\u0004¢\u0006\f\b=\u0012\b\b>\u0012\u0004\b\b(@\u0012\u0004\u0012\u0002H60<2\f\u0010A\u001a\b\u0012\u0004\u0012\u0002H60:2h\b\u0002\u0010B\u001ab\u0012\u0019\u0012\u0017\u0012\u0004\u0012\u00028\u00000\u001d¢\u0006\f\b=\u0012\b\b>\u0012\u0004\b\b(?\u0012\u0013\u0012\u00110\u0004¢\u0006\f\b=\u0012\b\b>\u0012\u0004\b\b(@\u0012\u0013\u0012\u00118\u0000¢\u0006\f\b=\u0012\b\b>\u0012\u0004\b\b(!\u0012\u0013\u0012\u00110\u0010¢\u0006\f\b=\u0012\b\b>\u0012\u0004\b\b('\u0012\u0004\u0012\u0002H60CH\u0084\b¢\u0006\u0002\u0010DJX\u0010E\u001a\u00020\u00072\f\u0010%\u001a\b\u0012\u0004\u0012\u00028\u00000\u001d2\u0006\u0010&\u001a\u00020\u00042\u0006\u0010!\u001a\u00028\u00002\u0006\u0010'\u001a\u00020\u00102\u0006\u00107\u001a\u00020*2\f\u00109\u001a\b\u0012\u0004\u0012\u00020\u00070:2\f\u0010A\u001a\b\u0012\u0004\u0012\u00020\u00070:H\u0082\b¢\u0006\u0002\u0010FJE\u0010G\u001a\u00020\u00042\f\u0010%\u001a\b\u0012\u0004\u0012\u00028\u00000\u001d2\u0006\u0010&\u001a\u00020\u00042\u0006\u0010!\u001a\u00028\u00002\u0006\u0010'\u001a\u00020\u00102\b\u00107\u001a\u0004\u0018\u0001082\u0006\u0010H\u001a\u00020\u0019H\u0002¢\u0006\u0002\u0010IJE\u0010J\u001a\u00020\u00042\f\u0010%\u001a\b\u0012\u0004\u0012\u00028\u00000\u001d2\u0006\u0010&\u001a\u00020\u00042\u0006\u0010!\u001a\u00028\u00002\u0006\u0010'\u001a\u00020\u00102\b\u00107\u001a\u0004\u0018\u0001082\u0006\u0010H\u001a\u00020\u0019H\u0002¢\u0006\u0002\u0010IJ\u0010\u0010K\u001a\u00020\u00192\u0006\u0010L\u001a\u00020\u0010H\u0003J\u0010\u0010M\u001a\u00020\u00192\u0006\u0010N\u001a\u00020\u0010H\u0002J\r\u0010K\u001a\u00020\u0019H\u0010¢\u0006\u0002\bOJ\u0019\u0010P\u001a\u00020\u0019*\u0002082\u0006\u0010!\u001a\u00028\u0000H\u0002¢\u0006\u0002\u0010QJ\b\u0010R\u001a\u00020\u0007H\u0014J\b\u0010S\u001a\u00020\u0007H\u0014J\u000e\u0010T\u001a\u00028\u0000H\u0096@¢\u0006\u0002\u0010UJ,\u0010V\u001a\u00028\u00002\f\u0010%\u001a\b\u0012\u0004\u0012\u00028\u00000\u001d2\u0006\u0010&\u001a\u00020\u00042\u0006\u0010W\u001a\u00020\u0010H\u0082@¢\u0006\u0002\u0010XJ\"\u0010Y\u001a\u00020\u0007*\u00020*2\f\u0010%\u001a\b\u0012\u0004\u0012\u00028\u00000\u001d2\u0006\u0010&\u001a\u00020\u0004H\u0002J\u0016\u0010Z\u001a\u00020\u00072\f\u0010,\u001a\b\u0012\u0004\u0012\u00028\u00000-H\u0002J\u0016\u0010[\u001a\b\u0012\u0004\u0012\u00028\u000000H\u0096@¢\u0006\u0004\b\\\u0010UJ4\u0010]\u001a\b\u0012\u0004\u0012\u00028\u0000002\f\u0010%\u001a\b\u0012\u0004\u0012\u00028\u00000\u001d2\u0006\u0010&\u001a\u00020\u00042\u0006\u0010W\u001a\u00020\u0010H\u0082@¢\u0006\u0004\b^\u0010XJ\u001c\u0010_\u001a\u00020\u00072\u0012\u0010,\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00028\u0000000-H\u0002J\u0015\u0010`\u001a\b\u0012\u0004\u0012\u00028\u000000H\u0016¢\u0006\u0004\ba\u0010bJ\u0010\u0010c\u001a\u00020\u00072\u0006\u0010d\u001a\u00020\u0010H\u0004J÷\u0001\u0010e\u001a\u0002H6\"\u0004\b\u0001\u001062\b\u00107\u001a\u0004\u0018\u0001082!\u0010f\u001a\u001d\u0012\u0013\u0012\u00118\u0000¢\u0006\f\b=\u0012\b\b>\u0012\u0004\b\b(!\u0012\u0004\u0012\u0002H60\u00062Q\u0010;\u001aM\u0012\u0019\u0012\u0017\u0012\u0004\u0012\u00028\u00000\u001d¢\u0006\f\b=\u0012\b\b>\u0012\u0004\b\b(?\u0012\u0013\u0012\u00110\u0004¢\u0006\f\b=\u0012\b\b>\u0012\u0004\b\b(@\u0012\u0013\u0012\u00110\u0010¢\u0006\f\b=\u0012\b\b>\u0012\u0004\b\b(W\u0012\u0004\u0012\u0002H60g2\f\u0010A\u001a\b\u0012\u0004\u0012\u0002H60:2S\b\u0002\u0010B\u001aM\u0012\u0019\u0012\u0017\u0012\u0004\u0012\u00028\u00000\u001d¢\u0006\f\b=\u0012\b\b>\u0012\u0004\b\b(?\u0012\u0013\u0012\u00110\u0004¢\u0006\f\b=\u0012\b\b>\u0012\u0004\b\b(@\u0012\u0013\u0012\u00110\u0010¢\u0006\f\b=\u0012\b\b>\u0012\u0004\b\b(W\u0012\u0004\u0012\u0002H60gH\u0082\b¢\u0006\u0002\u0010hJ`\u0010i\u001a\u00020\u00072\f\u0010%\u001a\b\u0012\u0004\u0012\u00028\u00000\u001d2\u0006\u0010&\u001a\u00020\u00042\u0006\u0010W\u001a\u00020\u00102\u0006\u00107\u001a\u00020*2!\u0010f\u001a\u001d\u0012\u0013\u0012\u00118\u0000¢\u0006\f\b=\u0012\b\b>\u0012\u0004\b\b(!\u0012\u0004\u0012\u00020\u00070\u00062\f\u0010A\u001a\b\u0012\u0004\u0012\u00020\u00070:H\u0082\bJ2\u0010j\u001a\u0004\u0018\u0001082\f\u0010%\u001a\b\u0012\u0004\u0012\u00028\u00000\u001d2\u0006\u0010&\u001a\u00020\u00042\u0006\u0010W\u001a\u00020\u00102\b\u00107\u001a\u0004\u0018\u000108H\u0002J2\u0010k\u001a\u0004\u0018\u0001082\f\u0010%\u001a\b\u0012\u0004\u0012\u00028\u00000\u001d2\u0006\u0010&\u001a\u00020\u00042\u0006\u0010W\u001a\u00020\u00102\b\u00107\u001a\u0004\u0018\u000108H\u0002J\"\u0010l\u001a\u00020\u0019*\u0002082\f\u0010%\u001a\b\u0012\u0004\u0012\u00028\u00000\u001d2\u0006\u0010&\u001a\u00020\u0004H\u0002J\b\u0010m\u001a\u00020\u0007H\u0002J&\u0010n\u001a\u00020\u00192\f\u0010%\u001a\b\u0012\u0004\u0012\u00028\u00000\u001d2\u0006\u0010&\u001a\u00020\u00042\u0006\u0010o\u001a\u00020\u0010H\u0002J&\u0010p\u001a\u00020\u00192\f\u0010%\u001a\b\u0012\u0004\u0012\u00028\u00000\u001d2\u0006\u0010&\u001a\u00020\u00042\u0006\u0010o\u001a\u00020\u0010H\u0002J\u0012\u0010q\u001a\u00020\u00072\b\b\u0002\u0010r\u001a\u00020\u0010H\u0002J\u0015\u0010s\u001a\u00020\u00072\u0006\u0010t\u001a\u00020\u0010H\u0000¢\u0006\u0002\buJ\u001e\u0010|\u001a\u00020\u00072\n\u0010}\u001a\u0006\u0012\u0002\b\u00030~2\b\u0010!\u001a\u0004\u0018\u000108H\u0014J\"\u0010\u007f\u001a\u00020\u00072\u0006\u0010!\u001a\u00028\u00002\n\u0010}\u001a\u0006\u0012\u0002\b\u00030~H\u0002¢\u0006\u0003\u0010\u0080\u0001J!\u0010\u0081\u0001\u001a\u0004\u0018\u0001082\t\u0010\u0082\u0001\u001a\u0004\u0018\u0001082\t\u0010\u0083\u0001\u001a\u0004\u0018\u000108H\u0002J \u0010\u008f\u0001\u001a\u00020\u00072\n\u0010}\u001a\u0006\u0012\u0002\b\u00030~2\t\u0010\u0082\u0001\u001a\u0004\u0018\u000108H\u0002J\u0015\u0010\u0090\u0001\u001a\u00020\u00072\n\u0010}\u001a\u0006\u0012\u0002\b\u00030~H\u0002J!\u0010\u0091\u0001\u001a\u0004\u0018\u0001082\t\u0010\u0082\u0001\u001a\u0004\u0018\u0001082\t\u0010\u0083\u0001\u001a\u0004\u0018\u000108H\u0002J!\u0010\u0092\u0001\u001a\u0004\u0018\u0001082\t\u0010\u0082\u0001\u001a\u0004\u0018\u0001082\t\u0010\u0083\u0001\u001a\u0004\u0018\u000108H\u0002J!\u0010\u0093\u0001\u001a\u0004\u0018\u0001082\t\u0010\u0082\u0001\u001a\u0004\u0018\u0001082\t\u0010\u0083\u0001\u001a\u0004\u0018\u000108H\u0002J\u0011\u0010\u009b\u0001\u001a\t\u0012\u0004\u0012\u00028\u00000\u009c\u0001H\u0096\u0002J\t\u0010¦\u0001\u001a\u00020\u0007H\u0014J\u0015\u0010§\u0001\u001a\u00020\u00192\n\u0010¨\u0001\u001a\u0005\u0018\u00010\u0097\u0001H\u0016J\u0013\u0010©\u0001\u001a\u00020\u00192\n\u0010¨\u0001\u001a\u0005\u0018\u00010\u0097\u0001J\u0007\u0010©\u0001\u001a\u00020\u0007J \u0010©\u0001\u001a\u00020\u00072\u0011\u0010¨\u0001\u001a\f\u0018\u00010ª\u0001j\u0005\u0018\u0001`«\u0001¢\u0006\u0003\u0010¬\u0001J\u001b\u0010\u00ad\u0001\u001a\u00020\u00192\n\u0010¨\u0001\u001a\u0005\u0018\u00010\u0097\u0001H\u0010¢\u0006\u0003\b®\u0001J\u001e\u0010¯\u0001\u001a\u00020\u00192\n\u0010¨\u0001\u001a\u0005\u0018\u00010\u0097\u00012\u0007\u0010©\u0001\u001a\u00020\u0019H\u0014J\t\u0010°\u0001\u001a\u00020\u0007H\u0002J1\u0010±\u0001\u001a\u00020\u00072&\u0010²\u0001\u001a!\u0012\u0017\u0012\u0015\u0018\u00010\u0097\u0001¢\u0006\r\b=\u0012\t\b>\u0012\u0005\b\b(¨\u0001\u0012\u0004\u0012\u00020\u00070\u0006H\u0016J\t\u0010³\u0001\u001a\u00020\u0007H\u0002J\t\u0010´\u0001\u001a\u00020\u0007H\u0002J\t\u0010µ\u0001\u001a\u00020\u0007H\u0002J\t\u0010¶\u0001\u001a\u00020\u0007H\u0002J\u0018\u0010¸\u0001\u001a\b\u0012\u0004\u0012\u00028\u00000\u001d2\u0007\u0010¹\u0001\u001a\u00020\u0010H\u0002J\u0012\u0010º\u0001\u001a\u00020\u00072\u0007\u0010¹\u0001\u001a\u00020\u0010H\u0002J\u000f\u0010»\u0001\u001a\b\u0012\u0004\u0012\u00028\u00000\u001dH\u0002J\u0018\u0010¼\u0001\u001a\u00020\u00102\r\u0010½\u0001\u001a\b\u0012\u0004\u0012\u00028\u00000\u001dH\u0002J\u0018\u0010¾\u0001\u001a\u00020\u00072\r\u0010½\u0001\u001a\b\u0012\u0004\u0012\u00028\u00000\u001dH\u0002J \u0010¿\u0001\u001a\u00020\u00072\r\u0010½\u0001\u001a\b\u0012\u0004\u0012\u00028\u00000\u001d2\u0006\u0010\u000f\u001a\u00020\u0010H\u0002J\r\u0010À\u0001\u001a\u00020\u0007*\u00020*H\u0002J\r\u0010Á\u0001\u001a\u00020\u0007*\u00020*H\u0002J\u0016\u0010Â\u0001\u001a\u00020\u0007*\u00020*2\u0007\u0010Ã\u0001\u001a\u00020\u0019H\u0002J\u001b\u0010Ë\u0001\u001a\u00020\u00192\u0007\u0010Ì\u0001\u001a\u00020\u00102\u0007\u0010È\u0001\u001a\u00020\u0019H\u0002J\u000f\u0010Ï\u0001\u001a\u00020\u0019H\u0000¢\u0006\u0003\bÐ\u0001J'\u0010Ñ\u0001\u001a\u00020\u00192\f\u0010%\u001a\b\u0012\u0004\u0012\u00028\u00000\u001d2\u0006\u0010&\u001a\u00020\u00042\u0006\u0010t\u001a\u00020\u0010H\u0002J)\u0010Ò\u0001\u001a\n\u0012\u0004\u0012\u00028\u0000\u0018\u00010\u001d2\u0007\u0010Ó\u0001\u001a\u00020\u00102\r\u0010Ô\u0001\u001a\b\u0012\u0004\u0012\u00028\u00000\u001dH\u0002J)\u0010Õ\u0001\u001a\n\u0012\u0004\u0012\u00028\u0000\u0018\u00010\u001d2\u0007\u0010Ó\u0001\u001a\u00020\u00102\r\u0010Ô\u0001\u001a\b\u0012\u0004\u0012\u00028\u00000\u001dH\u0002J2\u0010Ö\u0001\u001a\n\u0012\u0004\u0012\u00028\u0000\u0018\u00010\u001d2\u0007\u0010Ó\u0001\u001a\u00020\u00102\r\u0010Ô\u0001\u001a\b\u0012\u0004\u0012\u00028\u00000\u001d2\u0007\u0010×\u0001\u001a\u00020\u0010H\u0002J!\u0010Ø\u0001\u001a\u00020\u00072\u0007\u0010Ó\u0001\u001a\u00020\u00102\r\u0010Ô\u0001\u001a\b\u0012\u0004\u0012\u00028\u00000\u001dH\u0002J\u0012\u0010Ù\u0001\u001a\u00020\u00072\u0007\u0010Ú\u0001\u001a\u00020\u0010H\u0002J\u0012\u0010Û\u0001\u001a\u00020\u00072\u0007\u0010Ú\u0001\u001a\u00020\u0010H\u0002J\n\u0010Ü\u0001\u001a\u00030Ý\u0001H\u0016J\u0010\u0010Þ\u0001\u001a\u00030Ý\u0001H\u0000¢\u0006\u0003\bß\u0001J\u0007\u0010à\u0001\u001a\u00020\u0007Js\u0010á\u0001\u001aR\u0012\u0015\u0012\u00130\u0097\u0001¢\u0006\r\b=\u0012\t\b>\u0012\u0005\b\b(¨\u0001\u0012\u0019\u0012\u0017\u0012\u0004\u0012\u00028\u000000¢\u0006\f\b=\u0012\b\b>\u0012\u0004\b\b(!\u0012\u0015\u0012\u00130\u0098\u0001¢\u0006\r\b=\u0012\t\b>\u0012\u0005\b\b(ã\u0001\u0012\u0004\u0012\u00020\u00070â\u0001*\u0018\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00020\u00070\u0006j\b\u0012\u0004\u0012\u00028\u0000`\bH\u0002J4\u0010ä\u0001\u001a\u00020\u00072\b\u0010¨\u0001\u001a\u00030\u0097\u00012\f\u0010!\u001a\b\u0012\u0004\u0012\u00028\u0000002\b\u0010ã\u0001\u001a\u00030\u0098\u0001H\u0002¢\u0006\u0006\bå\u0001\u0010æ\u0001JM\u0010ç\u0001\u001a\u001e\u0012\u0005\u0012\u00030\u0097\u0001\u0012\u0006\u0012\u0004\u0018\u000108\u0012\u0005\u0012\u00030\u0098\u0001\u0012\u0004\u0012\u00020\u00070g*\u0018\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00020\u00070\u0006j\b\u0012\u0004\u0012\u00028\u0000`\b2\u0006\u0010!\u001a\u00028\u0000H\u0002¢\u0006\u0003\u0010è\u0001Jm\u0010ç\u0001\u001aL\u0012\u0015\u0012\u00130\u0097\u0001¢\u0006\r\b=\u0012\t\b>\u0012\u0005\b\b(¨\u0001\u0012\u0013\u0012\u00118\u0000¢\u0006\f\b=\u0012\b\b>\u0012\u0004\b\b(!\u0012\u0015\u0012\u00130\u0098\u0001¢\u0006\r\b=\u0012\t\b>\u0012\u0005\b\b(ã\u0001\u0012\u0004\u0012\u00020\u00070â\u0001*\u0018\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00020\u00070\u0006j\b\u0012\u0004\u0012\u00028\u0000`\bH\u0002J+\u0010é\u0001\u001a\u00020\u00072\b\u0010¨\u0001\u001a\u00030\u0097\u00012\u0006\u0010!\u001a\u00028\u00002\b\u0010ã\u0001\u001a\u00030\u0098\u0001H\u0002¢\u0006\u0003\u0010æ\u0001R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082\u0004¢\u0006\u0002\n\u0000R*\u0010\u0005\u001a\u001c\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00020\u0007\u0018\u00010\u0006j\n\u0012\u0004\u0012\u00028\u0000\u0018\u0001`\b8\u0000X\u0081\u0004¢\u0006\u0002\n\u0000R\t\u0010\u000b\u001a\u00020\fX\u0082\u0004R\t\u0010\r\u001a\u00020\fX\u0082\u0004R\t\u0010\u000e\u001a\u00020\fX\u0082\u0004R\u0014\u0010\u000f\u001a\u00020\u00108@X\u0080\u0004¢\u0006\u0006\u001a\u0004\b\u0011\u0010\u0012R\u0014\u0010\u0013\u001a\u00020\u00108@X\u0080\u0004¢\u0006\u0006\u001a\u0004\b\u0014\u0010\u0012R\u0014\u0010\u0015\u001a\u00020\u00108BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b\u0016\u0010\u0012R\t\u0010\u0017\u001a\u00020\fX\u0082\u0004R\u0014\u0010\u0018\u001a\u00020\u00198BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b\u0018\u0010\u001aR\u0015\u0010\u001b\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00028\u00000\u001d0\u001cX\u0082\u0004R\u0015\u0010\u001e\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00028\u00000\u001d0\u001cX\u0082\u0004R\u0015\u0010\u001f\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00028\u00000\u001d0\u001cX\u0082\u0004R,\u0010v\u001a\u0014\u0012\u0004\u0012\u00028\u0000\u0012\n\u0012\b\u0012\u0004\u0012\u00028\u00000\u00000w8VX\u0096\u0004¢\u0006\f\u0012\u0004\bx\u0010y\u001a\u0004\bz\u0010{R%\u0010\u0084\u0001\u001a\t\u0012\u0004\u0012\u00028\u00000\u0085\u00018VX\u0096\u0004¢\u0006\u000f\u0012\u0005\b\u0086\u0001\u0010y\u001a\u0006\b\u0087\u0001\u0010\u0088\u0001R+\u0010\u0089\u0001\u001a\u000f\u0012\n\u0012\b\u0012\u0004\u0012\u00028\u0000000\u0085\u00018VX\u0096\u0004¢\u0006\u000f\u0012\u0005\b\u008a\u0001\u0010y\u001a\u0006\b\u008b\u0001\u0010\u0088\u0001R'\u0010\u008c\u0001\u001a\u000b\u0012\u0006\u0012\u0004\u0018\u00018\u00000\u0085\u00018VX\u0096\u0004¢\u0006\u000f\u0012\u0005\b\u008d\u0001\u0010y\u001a\u0006\b\u008e\u0001\u0010\u0088\u0001R\u008a\u0001\u0010\u0094\u0001\u001av\u0012\u0017\u0012\u0015\u0012\u0002\b\u00030~¢\u0006\f\b=\u0012\b\b>\u0012\u0004\b\b(}\u0012\u0016\u0012\u0014\u0018\u000108¢\u0006\r\b=\u0012\t\b>\u0012\u0005\b\b(\u0095\u0001\u0012\u0016\u0012\u0014\u0018\u000108¢\u0006\r\b=\u0012\t\b>\u0012\u0005\b\b(\u0096\u0001\u0012 \u0012\u001e\u0012\u0005\u0012\u00030\u0097\u0001\u0012\u0006\u0012\u0004\u0018\u000108\u0012\u0005\u0012\u00030\u0098\u0001\u0012\u0004\u0012\u00020\u00070g\u0018\u00010gj\u0005\u0018\u0001`\u0099\u0001X\u0082\u0004¢\u0006\t\n\u0000\u0012\u0005\b\u009a\u0001\u0010yR\u0012\u0010\u009d\u0001\u001a\n\u0012\u0006\u0012\u0004\u0018\u0001080\u001cX\u0082\u0004R\u001a\u0010\u009e\u0001\u001a\u0005\u0018\u00010\u0097\u00018DX\u0084\u0004¢\u0006\b\u001a\u0006\b\u009f\u0001\u0010 \u0001R\u0018\u0010¡\u0001\u001a\u00030\u0097\u00018DX\u0084\u0004¢\u0006\b\u001a\u0006\b¢\u0001\u0010 \u0001R\u0018\u0010£\u0001\u001a\u00030\u0097\u00018BX\u0082\u0004¢\u0006\b\u001a\u0006\b¤\u0001\u0010 \u0001R\u0012\u0010¥\u0001\u001a\n\u0012\u0006\u0012\u0004\u0018\u0001080\u001cX\u0082\u0004R\u0016\u0010·\u0001\u001a\u00020\u00198TX\u0094\u0004¢\u0006\u0007\u001a\u0005\b·\u0001\u0010\u001aR\u001d\u0010Ä\u0001\u001a\u00020\u00198VX\u0097\u0004¢\u0006\u000e\u0012\u0005\bÅ\u0001\u0010y\u001a\u0005\bÄ\u0001\u0010\u001aR\u001b\u0010Æ\u0001\u001a\u00020\u0019*\u00020\u00108BX\u0082\u0004¢\u0006\b\u001a\u0006\bÆ\u0001\u0010Ç\u0001R\u001d\u0010È\u0001\u001a\u00020\u00198VX\u0097\u0004¢\u0006\u000e\u0012\u0005\bÉ\u0001\u0010y\u001a\u0005\bÈ\u0001\u0010\u001aR\u001b\u0010Ê\u0001\u001a\u00020\u0019*\u00020\u00108BX\u0082\u0004¢\u0006\b\u001a\u0006\bÊ\u0001\u0010Ç\u0001R\u001d\u0010Í\u0001\u001a\u00020\u00198VX\u0097\u0004¢\u0006\u000e\u0012\u0005\bÎ\u0001\u0010y\u001a\u0005\bÍ\u0001\u0010\u001a¨\u0006ì\u0001"}, d2 = {"Lkotlinx/coroutines/channels/BufferedChannel;", ExifInterface.LONGITUDE_EAST, "Lkotlinx/coroutines/channels/Channel;", "capacity", "", "onUndeliveredElement", "Lkotlin/Function1;", "", "Lkotlinx/coroutines/internal/OnUndeliveredElement;", "<init>", "(ILkotlin/jvm/functions/Function1;)V", "sendersAndCloseStatus", "Lkotlinx/atomicfu/AtomicLong;", "receivers", "bufferEnd", "sendersCounter", "", "getSendersCounter$kotlinx_coroutines_core", "()J", "receiversCounter", "getReceiversCounter$kotlinx_coroutines_core", "bufferEndCounter", "getBufferEndCounter", "completedExpandBuffersAndPauseFlag", "isRendezvousOrUnlimited", "", "()Z", "sendSegment", "Lkotlinx/atomicfu/AtomicRef;", "Lkotlinx/coroutines/channels/ChannelSegment;", "receiveSegment", "bufferEndSegment", "send", "element", "(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "onClosedSend", "sendOnNoWaiterSuspend", "segment", FirebaseAnalytics.Param.INDEX, CmcdData.STREAMING_FORMAT_SS, "(Lkotlinx/coroutines/channels/ChannelSegment;ILjava/lang/Object;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;", "prepareSenderForSuspension", "Lkotlinx/coroutines/Waiter;", "onClosedSendOnNoWaiterSuspend", "cont", "Lkotlinx/coroutines/CancellableContinuation;", "(Ljava/lang/Object;Lkotlinx/coroutines/CancellableContinuation;)V", "trySend", "Lkotlinx/coroutines/channels/ChannelResult;", "trySend-JP2dKIU", "(Ljava/lang/Object;)Ljava/lang/Object;", "sendBroadcast", "sendBroadcast$kotlinx_coroutines_core", "sendImpl", "R", "waiter", "", "onRendezvousOrBuffered", "Lkotlin/Function0;", "onSuspend", "Lkotlin/Function2;", "Lkotlin/ParameterName;", "name", "segm", CmcdData.OBJECT_TYPE_INIT_SEGMENT, "onClosed", "onNoWaiterSuspend", "Lkotlin/Function4;", "(Ljava/lang/Object;Ljava/lang/Object;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function4;)Ljava/lang/Object;", "sendImplOnNoWaiter", "(Lkotlinx/coroutines/channels/ChannelSegment;ILjava/lang/Object;JLkotlinx/coroutines/Waiter;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;)V", "updateCellSend", "closed", "(Lkotlinx/coroutines/channels/ChannelSegment;ILjava/lang/Object;JLjava/lang/Object;Z)I", "updateCellSendSlow", "shouldSendSuspend", "curSendersAndCloseStatus", "bufferOrRendezvousSend", "curSenders", "shouldSendSuspend$kotlinx_coroutines_core", "tryResumeReceiver", "(Ljava/lang/Object;Ljava/lang/Object;)Z", "onReceiveEnqueued", "onReceiveDequeued", "receive", "(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "receiveOnNoWaiterSuspend", "r", "(Lkotlinx/coroutines/channels/ChannelSegment;IJLkotlin/coroutines/Continuation;)Ljava/lang/Object;", "prepareReceiverForSuspension", "onClosedReceiveOnNoWaiterSuspend", "receiveCatching", "receiveCatching-JP2dKIU", "receiveCatchingOnNoWaiterSuspend", "receiveCatchingOnNoWaiterSuspend-GKJJFZk", "onClosedReceiveCatchingOnNoWaiterSuspend", "tryReceive", "tryReceive-PtdJZtk", "()Ljava/lang/Object;", "dropFirstElementUntilTheSpecifiedCellIsInTheBuffer", "globalCellIndex", "receiveImpl", "onElementRetrieved", "Lkotlin/Function3;", "(Ljava/lang/Object;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function3;)Ljava/lang/Object;", "receiveImplOnNoWaiter", "updateCellReceive", "updateCellReceiveSlow", "tryResumeSender", "expandBuffer", "updateCellExpandBuffer", "b", "updateCellExpandBufferSlow", "incCompletedExpandBufferAttempts", "nAttempts", "waitExpandBufferCompletion", "globalIndex", "waitExpandBufferCompletion$kotlinx_coroutines_core", "onSend", "Lkotlinx/coroutines/selects/SelectClause2;", "getOnSend$annotations", "()V", "getOnSend", "()Lkotlinx/coroutines/selects/SelectClause2;", "registerSelectForSend", "select", "Lkotlinx/coroutines/selects/SelectInstance;", "onClosedSelectOnSend", "(Ljava/lang/Object;Lkotlinx/coroutines/selects/SelectInstance;)V", "processResultSelectSend", "ignoredParam", "selectResult", "onReceive", "Lkotlinx/coroutines/selects/SelectClause1;", "getOnReceive$annotations", "getOnReceive", "()Lkotlinx/coroutines/selects/SelectClause1;", "onReceiveCatching", "getOnReceiveCatching$annotations", "getOnReceiveCatching", "onReceiveOrNull", "getOnReceiveOrNull$annotations", "getOnReceiveOrNull", "registerSelectForReceive", "onClosedSelectOnReceive", "processResultSelectReceive", "processResultSelectReceiveOrNull", "processResultSelectReceiveCatching", "onUndeliveredElementReceiveCancellationConstructor", "param", "internalResult", "", "Lkotlin/coroutines/CoroutineContext;", "Lkotlinx/coroutines/selects/OnCancellationConstructor;", "getOnUndeliveredElementReceiveCancellationConstructor$annotations", "iterator", "Lkotlinx/coroutines/channels/ChannelIterator;", "_closeCause", "closeCause", "getCloseCause", "()Ljava/lang/Throwable;", "sendException", "getSendException", "receiveException", "getReceiveException", "closeHandler", "onClosedIdempotent", "close", "cause", "cancel", "Ljava/util/concurrent/CancellationException;", "Lkotlinx/coroutines/CancellationException;", "(Ljava/util/concurrent/CancellationException;)V", "cancelImpl", "cancelImpl$kotlinx_coroutines_core", "closeOrCancelImpl", "invokeCloseHandler", "invokeOnClose", "handler", "markClosed", "markCancelled", "markCancellationStarted", "completeCloseOrCancel", "isConflatedDropOldest", "completeClose", "sendersCur", "completeCancel", "closeLinkedList", "markAllEmptyCellsAsClosed", "lastSegment", "removeUnprocessedElements", "cancelSuspendedReceiveRequests", "resumeReceiverOnClosedChannel", "resumeSenderOnCancelledChannel", "resumeWaiterOnClosedChannel", "receiver", "isClosedForSend", "isClosedForSend$annotations", "isClosedForSend0", "(J)Z", "isClosedForReceive", "isClosedForReceive$annotations", "isClosedForReceive0", "isClosed", "sendersAndCloseStatusCur", "isEmpty", "isEmpty$annotations", "hasElements", "hasElements$kotlinx_coroutines_core", "isCellNonEmpty", "findSegmentSend", TtmlNode.ATTR_ID, "startFrom", "findSegmentReceive", "findSegmentBufferEnd", "currentBufferEndCounter", "moveSegmentBufferEndToSpecifiedOrLast", "updateSendersCounterIfLower", "value", "updateReceiversCounterIfLower", "toString", "", "toStringDebug", "toStringDebug$kotlinx_coroutines_core", "checkSegmentStructureInvariants", "bindCancellationFunResult", "Lkotlin/reflect/KFunction3;", "context", "onCancellationChannelResultImplDoNotCall", "onCancellationChannelResultImplDoNotCall-5_sEAP8", "(Ljava/lang/Throwable;Ljava/lang/Object;Lkotlin/coroutines/CoroutineContext;)V", "bindCancellationFun", "(Lkotlin/jvm/functions/Function1;Ljava/lang/Object;)Lkotlin/jvm/functions/Function3;", "onCancellationImplDoNotCall", "SendBroadcast", "BufferedChannelIterator", "kotlinx-coroutines-core"}, k = 1, mv = {2, 2, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public class BufferedChannel<E> implements Channel<E> {
-    private volatile /* synthetic */ Object _closeCause$volatile;
-    private volatile /* synthetic */ long bufferEnd$volatile;
-    private volatile /* synthetic */ Object bufferEndSegment$volatile;
+    private volatile Object _closeCause$volatile;
+    private volatile long bufferEnd$volatile;
+    private volatile Object bufferEndSegment$volatile;
     private final int capacity;
-    private volatile /* synthetic */ Object closeHandler$volatile;
-    private volatile /* synthetic */ long completedExpandBuffersAndPauseFlag$volatile;
+    private volatile Object closeHandler$volatile;
+    private volatile long completedExpandBuffersAndPauseFlag$volatile;
     public final Function1<E, Unit> onUndeliveredElement;
     private final Function3<SelectInstance<?>, Object, Object, Function3<Throwable, Object, CoroutineContext, Unit>> onUndeliveredElementReceiveCancellationConstructor;
-    private volatile /* synthetic */ Object receiveSegment$volatile;
-    private volatile /* synthetic */ long receivers$volatile;
-    private volatile /* synthetic */ Object sendSegment$volatile;
-    private volatile /* synthetic */ long sendersAndCloseStatus$volatile;
-    private static final /* synthetic */ AtomicLongFieldUpdater sendersAndCloseStatus$volatile$FU = AtomicLongFieldUpdater.newUpdater(BufferedChannel.class, "sendersAndCloseStatus$volatile");
-    private static final /* synthetic */ AtomicLongFieldUpdater receivers$volatile$FU = AtomicLongFieldUpdater.newUpdater(BufferedChannel.class, "receivers$volatile");
-    private static final /* synthetic */ AtomicLongFieldUpdater bufferEnd$volatile$FU = AtomicLongFieldUpdater.newUpdater(BufferedChannel.class, "bufferEnd$volatile");
-    private static final /* synthetic */ AtomicLongFieldUpdater completedExpandBuffersAndPauseFlag$volatile$FU = AtomicLongFieldUpdater.newUpdater(BufferedChannel.class, "completedExpandBuffersAndPauseFlag$volatile");
-    private static final /* synthetic */ AtomicReferenceFieldUpdater sendSegment$volatile$FU = AtomicReferenceFieldUpdater.newUpdater(BufferedChannel.class, Object.class, "sendSegment$volatile");
-    private static final /* synthetic */ AtomicReferenceFieldUpdater receiveSegment$volatile$FU = AtomicReferenceFieldUpdater.newUpdater(BufferedChannel.class, Object.class, "receiveSegment$volatile");
-    private static final /* synthetic */ AtomicReferenceFieldUpdater bufferEndSegment$volatile$FU = AtomicReferenceFieldUpdater.newUpdater(BufferedChannel.class, Object.class, "bufferEndSegment$volatile");
-    private static final /* synthetic */ AtomicReferenceFieldUpdater _closeCause$volatile$FU = AtomicReferenceFieldUpdater.newUpdater(BufferedChannel.class, Object.class, "_closeCause$volatile");
-    private static final /* synthetic */ AtomicReferenceFieldUpdater closeHandler$volatile$FU = AtomicReferenceFieldUpdater.newUpdater(BufferedChannel.class, Object.class, "closeHandler$volatile");
+    private volatile Object receiveSegment$volatile;
+    private volatile long receivers$volatile;
+    private volatile Object sendSegment$volatile;
+    private volatile long sendersAndCloseStatus$volatile;
+    private static final AtomicLongFieldUpdater sendersAndCloseStatus$volatile$FU = AtomicLongFieldUpdater.newUpdater(BufferedChannel.class, "sendersAndCloseStatus$volatile");
+    private static final AtomicLongFieldUpdater receivers$volatile$FU = AtomicLongFieldUpdater.newUpdater(BufferedChannel.class, "receivers$volatile");
+    private static final AtomicLongFieldUpdater bufferEnd$volatile$FU = AtomicLongFieldUpdater.newUpdater(BufferedChannel.class, "bufferEnd$volatile");
+    private static final AtomicLongFieldUpdater completedExpandBuffersAndPauseFlag$volatile$FU = AtomicLongFieldUpdater.newUpdater(BufferedChannel.class, "completedExpandBuffersAndPauseFlag$volatile");
+    private static final AtomicReferenceFieldUpdater sendSegment$volatile$FU = AtomicReferenceFieldUpdater.newUpdater(BufferedChannel.class, Object.class, "sendSegment$volatile");
+    private static final AtomicReferenceFieldUpdater receiveSegment$volatile$FU = AtomicReferenceFieldUpdater.newUpdater(BufferedChannel.class, Object.class, "receiveSegment$volatile");
+    private static final AtomicReferenceFieldUpdater bufferEndSegment$volatile$FU = AtomicReferenceFieldUpdater.newUpdater(BufferedChannel.class, Object.class, "bufferEndSegment$volatile");
+    private static final AtomicReferenceFieldUpdater _closeCause$volatile$FU = AtomicReferenceFieldUpdater.newUpdater(BufferedChannel.class, Object.class, "_closeCause$volatile");
+    private static final AtomicReferenceFieldUpdater closeHandler$volatile$FU = AtomicReferenceFieldUpdater.newUpdater(BufferedChannel.class, Object.class, "closeHandler$volatile");
 
-    private final /* synthetic */ Object getAndUpdate$atomicfu$ATOMIC_FIELD_UPDATER$Any(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, Object obj, Function1<Object, ? extends Object> function1) {
+    private final Object getAndUpdate$atomicfu$ATOMIC_FIELD_UPDATER$Any(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, Object obj, Function1<Object, ? extends Object> function1) {
         Object obj2;
         do {
             obj2 = atomicReferenceFieldUpdater.get(obj);
@@ -94,115 +85,115 @@ public class BufferedChannel<E> implements Channel<E> {
         return obj2;
     }
 
-    private final /* synthetic */ long getBufferEnd$volatile() {
+    private final long getBufferEnd$volatile() {
         return this.bufferEnd$volatile;
     }
 
-    private final /* synthetic */ Object getBufferEndSegment$volatile() {
+    private final Object getBufferEndSegment$volatile() {
         return this.bufferEndSegment$volatile;
     }
 
-    private final /* synthetic */ Object getCloseHandler$volatile() {
+    private final Object getCloseHandler$volatile() {
         return this.closeHandler$volatile;
     }
 
-    private final /* synthetic */ long getCompletedExpandBuffersAndPauseFlag$volatile() {
+    private final long getCompletedExpandBuffersAndPauseFlag$volatile() {
         return this.completedExpandBuffersAndPauseFlag$volatile;
     }
 
-    public static /* synthetic */ void getOnReceive$annotations() {
+    public static void getOnReceive$annotations() {
     }
 
-    public static /* synthetic */ void getOnReceiveCatching$annotations() {
+    public static void getOnReceiveCatching$annotations() {
     }
 
-    public static /* synthetic */ void getOnReceiveOrNull$annotations() {
+    public static void getOnReceiveOrNull$annotations() {
     }
 
-    public static /* synthetic */ void getOnSend$annotations() {
+    public static void getOnSend$annotations() {
     }
 
-    private static /* synthetic */ void getOnUndeliveredElementReceiveCancellationConstructor$annotations() {
+    private static void getOnUndeliveredElementReceiveCancellationConstructor$annotations() {
     }
 
-    private final /* synthetic */ Object getReceiveSegment$volatile() {
+    private final Object getReceiveSegment$volatile() {
         return this.receiveSegment$volatile;
     }
 
-    private final /* synthetic */ long getReceivers$volatile() {
+    private final long getReceivers$volatile() {
         return this.receivers$volatile;
     }
 
-    private final /* synthetic */ Object getSendSegment$volatile() {
+    private final Object getSendSegment$volatile() {
         return this.sendSegment$volatile;
     }
 
-    private final /* synthetic */ long getSendersAndCloseStatus$volatile() {
+    private final long getSendersAndCloseStatus$volatile() {
         return this.sendersAndCloseStatus$volatile;
     }
 
-    private final /* synthetic */ Object get_closeCause$volatile() {
+    private final Object get_closeCause$volatile() {
         return this._closeCause$volatile;
     }
 
-    public static /* synthetic */ void isClosedForReceive$annotations() {
+    public static void isClosedForReceive$annotations() {
     }
 
-    public static /* synthetic */ void isClosedForSend$annotations() {
+    public static void isClosedForSend$annotations() {
     }
 
-    public static /* synthetic */ void isEmpty$annotations() {
+    public static void isEmpty$annotations() {
     }
 
-    private final /* synthetic */ void loop$atomicfu$ATOMIC_FIELD_UPDATER$Any(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, Object obj, Function1<Object, Unit> function1) {
+    private final void loop$atomicfu$ATOMIC_FIELD_UPDATER$Any(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, Object obj, Function1<Object, Unit> function1) {
         while (true) {
             function1.invoke(atomicReferenceFieldUpdater.get(obj));
         }
     }
 
-    private final /* synthetic */ void loop$atomicfu$ATOMIC_FIELD_UPDATER$Long(AtomicLongFieldUpdater atomicLongFieldUpdater, Object obj, Function1<? super Long, Unit> function1) {
+    private final void loop$atomicfu$ATOMIC_FIELD_UPDATER$Long(AtomicLongFieldUpdater atomicLongFieldUpdater, Object obj, Function1<? super Long, Unit> function1) {
         while (true) {
             function1.invoke(Long.valueOf(atomicLongFieldUpdater.get(obj)));
         }
     }
 
-    private final /* synthetic */ void setBufferEnd$volatile(long j) {
+    private final void setBufferEnd$volatile(long j) {
         this.bufferEnd$volatile = j;
     }
 
-    private final /* synthetic */ void setBufferEndSegment$volatile(Object obj) {
+    private final void setBufferEndSegment$volatile(Object obj) {
         this.bufferEndSegment$volatile = obj;
     }
 
-    private final /* synthetic */ void setCloseHandler$volatile(Object obj) {
+    private final void setCloseHandler$volatile(Object obj) {
         this.closeHandler$volatile = obj;
     }
 
-    private final /* synthetic */ void setCompletedExpandBuffersAndPauseFlag$volatile(long j) {
+    private final void setCompletedExpandBuffersAndPauseFlag$volatile(long j) {
         this.completedExpandBuffersAndPauseFlag$volatile = j;
     }
 
-    private final /* synthetic */ void setReceiveSegment$volatile(Object obj) {
+    private final void setReceiveSegment$volatile(Object obj) {
         this.receiveSegment$volatile = obj;
     }
 
-    private final /* synthetic */ void setReceivers$volatile(long j) {
+    private final void setReceivers$volatile(long j) {
         this.receivers$volatile = j;
     }
 
-    private final /* synthetic */ void setSendSegment$volatile(Object obj) {
+    private final void setSendSegment$volatile(Object obj) {
         this.sendSegment$volatile = obj;
     }
 
-    private final /* synthetic */ void setSendersAndCloseStatus$volatile(long j) {
+    private final void setSendersAndCloseStatus$volatile(long j) {
         this.sendersAndCloseStatus$volatile = j;
     }
 
-    private final /* synthetic */ void set_closeCause$volatile(Object obj) {
+    private final void set_closeCause$volatile(Object obj) {
         this._closeCause$volatile = obj;
     }
 
-    private final /* synthetic */ void update$atomicfu$ATOMIC_FIELD_UPDATER$Long(AtomicLongFieldUpdater atomicLongFieldUpdater, Object obj, Function1<? super Long, Long> function1) {
+    private final void update$atomicfu$ATOMIC_FIELD_UPDATER$Long(AtomicLongFieldUpdater atomicLongFieldUpdater, Object obj, Function1<? super Long, Long> function1) {
         while (true) {
             long j = atomicLongFieldUpdater.get(obj);
             AtomicLongFieldUpdater atomicLongFieldUpdater2 = atomicLongFieldUpdater;
@@ -228,18 +219,17 @@ public class BufferedChannel<E> implements Channel<E> {
     protected void onReceiveEnqueued() {
     }
 
-    @Override // kotlinx.coroutines.channels.ReceiveChannel
+    @Override
     public Object receive(Continuation<? super E> continuation) {
         return receive$suspendImpl(this, continuation);
     }
 
-    @Override // kotlinx.coroutines.channels.ReceiveChannel
-    /* renamed from: receiveCatching-JP2dKIU  reason: not valid java name */
-    public Object mo11515receiveCatchingJP2dKIU(Continuation<? super ChannelResult<? extends E>> continuation) {
-        return m11513receiveCatchingJP2dKIU$suspendImpl(this, continuation);
+    @Override
+    public Object mo11516receiveCatchingJP2dKIU(Continuation<? super ChannelResult<? extends E>> continuation) {
+        return m11514receiveCatchingJP2dKIU$suspendImpl(this, continuation);
     }
 
-    @Override // kotlinx.coroutines.channels.SendChannel
+    @Override
     public Object send(E e, Continuation<? super Unit> continuation) {
         return send$suspendImpl(this, e, continuation);
     }
@@ -248,7 +238,6 @@ public class BufferedChannel<E> implements Channel<E> {
         return sendBroadcast$suspendImpl(this, e, continuation);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public BufferedChannel(int i, Function1<? super E, Unit> function1) {
         long initialBufferEnd;
         Symbol symbol;
@@ -266,8 +255,8 @@ public class BufferedChannel<E> implements Channel<E> {
                 Intrinsics.checkNotNull(channelSegment, "null cannot be cast to non-null type kotlinx.coroutines.channels.ChannelSegment<E of kotlinx.coroutines.channels.BufferedChannel>");
             }
             this.bufferEndSegment$volatile = channelSegment;
-            this.onUndeliveredElementReceiveCancellationConstructor = function1 != 0 ? new Function3() { // from class: kotlinx.coroutines.channels.BufferedChannel$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function3
+            this.onUndeliveredElementReceiveCancellationConstructor = function1 != 0 ? new Function3() {
+                @Override
                 public final Object invoke(Object obj, Object obj2, Object obj3) {
                     Function3 onUndeliveredElementReceiveCancellationConstructor$lambda$0$0;
                     onUndeliveredElementReceiveCancellationConstructor$lambda$0$0 = BufferedChannel.onUndeliveredElementReceiveCancellationConstructor$lambda$0$0(BufferedChannel.this, (SelectInstance) obj, obj2, obj3);
@@ -281,33 +270,33 @@ public class BufferedChannel<E> implements Channel<E> {
         throw new IllegalArgumentException(("Invalid channel capacity: " + i + ", should be >=0").toString());
     }
 
-    public /* synthetic */ BufferedChannel(int i, Function1 function1, int i2, DefaultConstructorMarker defaultConstructorMarker) {
+    public BufferedChannel(int i, Function1 function1, int i2, DefaultConstructorMarker defaultConstructorMarker) {
         this(i, (i2 & 2) != 0 ? null : function1);
     }
 
-    public static final /* synthetic */ AtomicReferenceFieldUpdater access$getReceiveSegment$volatile$FU() {
+    public static final AtomicReferenceFieldUpdater access$getReceiveSegment$volatile$FU() {
         return receiveSegment$volatile$FU;
     }
 
-    public static final /* synthetic */ AtomicLongFieldUpdater access$getReceivers$volatile$FU() {
+    public static final AtomicLongFieldUpdater access$getReceivers$volatile$FU() {
         return receivers$volatile$FU;
     }
 
-    @Override // kotlinx.coroutines.channels.SendChannel
+    @Override
     @Deprecated(level = DeprecationLevel.ERROR, message = "Deprecated in the favour of 'trySend' method", replaceWith = @ReplaceWith(expression = "trySend(element).isSuccess", imports = {}))
-    public /* bridge */ boolean offer(E e) {
+    public boolean offer(E e) {
         return super.offer(e);
     }
 
-    @Override // kotlinx.coroutines.channels.ReceiveChannel
+    @Override
     @Deprecated(level = DeprecationLevel.ERROR, message = "Deprecated in the favour of 'tryReceive'. Please note that the provided replacement does not rethrow channel's close cause as 'poll' did, for the precise replacement please refer to the 'poll' documentation", replaceWith = @ReplaceWith(expression = "tryReceive().getOrNull()", imports = {}))
-    public /* bridge */ E poll() {
+    public E poll() {
         return (E) super.poll();
     }
 
-    @Override // kotlinx.coroutines.channels.ReceiveChannel
+    @Override
     @Deprecated(level = DeprecationLevel.ERROR, message = "Deprecated in favor of 'receiveCatching'. Please note that the provided replacement does not rethrow channel's close cause as 'receiveOrNull' did, for the detailed replacement please refer to the 'receiveOrNull' documentation", replaceWith = @ReplaceWith(expression = "receiveCatching().getOrNull()", imports = {}))
-    public /* bridge */ Object receiveOrNull(Continuation<? super E> continuation) {
+    public Object receiveOrNull(Continuation<? super E> continuation) {
         return super.receiveOrNull(continuation);
     }
 
@@ -328,12 +317,10 @@ public class BufferedChannel<E> implements Channel<E> {
         return bufferEndCounter == 0 || bufferEndCounter == Long.MAX_VALUE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void prepareSenderForSuspension(Waiter waiter, ChannelSegment<E> channelSegment, int i) {
         waiter.invokeOnCancellation(channelSegment, i + BufferedChannelKt.SEGMENT_SIZE);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void onClosedSendOnNoWaiterSuspend(E e, CancellableContinuation<? super Unit> cancellableContinuation) {
         Function1<E, Unit> function1 = this.onUndeliveredElement;
         if (function1 != null) {
@@ -345,18 +332,17 @@ public class BufferedChannel<E> implements Channel<E> {
             sendException = StackTraceRecoveryKt.recoverFromStackFrame(sendException, (CoroutineStackFrame) cancellableContinuation2);
         }
         Result.Companion companion = Result.Companion;
-        cancellableContinuation2.resumeWith(Result.m9974constructorimpl(ResultKt.createFailure(sendException)));
+        cancellableContinuation2.resumeWith(Result.m9975constructorimpl(ResultKt.createFailure(sendException)));
     }
 
-    @Override // kotlinx.coroutines.channels.SendChannel
-    /* renamed from: trySend-JP2dKIU */
+    @Override
     public Object mo9057trySendJP2dKIU(E e) {
         Symbol symbol;
         ChannelSegment channelSegment;
         int i;
         BufferedChannel<E> bufferedChannel;
         if (shouldSendSuspend(sendersAndCloseStatus$volatile$FU.get(this))) {
-            return ChannelResult.Companion.m11536failurePtdJZtk();
+            return ChannelResult.Companion.m11537failurePtdJZtk();
         }
         symbol = BufferedChannelKt.INTERRUPTED_SEND;
         ChannelSegment channelSegment2 = (ChannelSegment) sendSegment$volatile$FU.get(this);
@@ -372,7 +358,7 @@ public class BufferedChannel<E> implements Channel<E> {
                     bufferedChannel = this;
                     i = i2;
                 } else if (isClosedForSend0) {
-                    return ChannelResult.Companion.m11535closedJP2dKIU(this.getSendException());
+                    return ChannelResult.Companion.m11536closedJP2dKIU(this.getSendException());
                 }
             } else {
                 channelSegment = channelSegment2;
@@ -385,21 +371,21 @@ public class BufferedChannel<E> implements Channel<E> {
             channelSegment2 = channelSegment;
             if (updateCellSend == 0) {
                 channelSegment2.cleanPrev();
-                return ChannelResult.Companion.m11537successJP2dKIU(Unit.INSTANCE);
+                return ChannelResult.Companion.m11538successJP2dKIU(Unit.INSTANCE);
             } else if (updateCellSend == 1) {
-                return ChannelResult.Companion.m11537successJP2dKIU(Unit.INSTANCE);
+                return ChannelResult.Companion.m11538successJP2dKIU(Unit.INSTANCE);
             } else {
                 if (updateCellSend == 2) {
                     if (isClosedForSend0) {
                         channelSegment2.onSlotCleaned();
-                        return ChannelResult.Companion.m11535closedJP2dKIU(bufferedChannel2.getSendException());
+                        return ChannelResult.Companion.m11536closedJP2dKIU(bufferedChannel2.getSendException());
                     }
                     Waiter waiter = symbol instanceof Waiter ? (Waiter) symbol : null;
                     if (waiter != null) {
                         bufferedChannel2.prepareSenderForSuspension(waiter, channelSegment2, i);
                     }
                     channelSegment2.onSlotCleaned();
-                    return ChannelResult.Companion.m11536failurePtdJZtk();
+                    return ChannelResult.Companion.m11537failurePtdJZtk();
                 } else if (updateCellSend == 3) {
                     throw new IllegalStateException("unexpected".toString());
                 } else {
@@ -407,7 +393,7 @@ public class BufferedChannel<E> implements Channel<E> {
                         if (j < bufferedChannel2.getReceiversCounter$kotlinx_coroutines_core()) {
                             channelSegment2.cleanPrev();
                         }
-                        return ChannelResult.Companion.m11535closedJP2dKIU(bufferedChannel2.getSendException());
+                        return ChannelResult.Companion.m11536closedJP2dKIU(bufferedChannel2.getSendException());
                     }
                     if (updateCellSend == 5) {
                         channelSegment2.cleanPrev();
@@ -419,20 +405,16 @@ public class BufferedChannel<E> implements Channel<E> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: BufferedChannel.kt */
     @Metadata(d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0002\b\u0005\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\b\u0002\u0018\u00002\u00020\u0001B\u0015\u0012\f\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00040\u0003¢\u0006\u0004\b\u0005\u0010\u0006J\u001d\u0010\t\u001a\u00020\n2\n\u0010\u000b\u001a\u0006\u0012\u0002\b\u00030\f2\u0006\u0010\r\u001a\u00020\u000eH\u0096\u0001R\u0017\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00040\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\b¨\u0006\u000f"}, d2 = {"Lkotlinx/coroutines/channels/BufferedChannel$SendBroadcast;", "Lkotlinx/coroutines/Waiter;", "cont", "Lkotlinx/coroutines/CancellableContinuation;", "", "<init>", "(Lkotlinx/coroutines/CancellableContinuation;)V", "getCont", "()Lkotlinx/coroutines/CancellableContinuation;", "invokeOnCancellation", "", "segment", "Lkotlinx/coroutines/internal/Segment;", FirebaseAnalytics.Param.INDEX, "", "kotlinx-coroutines-core"}, k = 1, mv = {2, 2, 0}, xi = 48)
-    /* loaded from: classes5.dex */
-    public static final class SendBroadcast implements Waiter {
-        private final /* synthetic */ CancellableContinuationImpl<Boolean> $$delegate_0;
+    private static final class SendBroadcast implements Waiter {
+        private final CancellableContinuationImpl<Boolean> $$delegate_0;
         private final CancellableContinuation<Boolean> cont;
 
-        @Override // kotlinx.coroutines.Waiter
+        @Override
         public void invokeOnCancellation(Segment<?> segment, int i) {
             this.$$delegate_0.invokeOnCancellation(segment, i);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
         public SendBroadcast(CancellableContinuation<? super Boolean> cancellableContinuation) {
             Intrinsics.checkNotNull(cancellableContinuation, "null cannot be cast to non-null type kotlinx.coroutines.CancellableContinuationImpl<kotlin.Boolean>");
             this.$$delegate_0 = (CancellableContinuationImpl) cancellableContinuation;
@@ -444,13 +426,13 @@ public class BufferedChannel<E> implements Channel<E> {
         }
     }
 
-    public static /* synthetic */ Object sendImpl$default(BufferedChannel bufferedChannel, Object obj, Object obj2, Function0 function0, Function2 function2, Function0 function02, Function4 function4, int i, Object obj3) {
+    public static Object sendImpl$default(BufferedChannel bufferedChannel, Object obj, Object obj2, Function0 function0, Function2 function2, Function0 function02, Function4 function4, int i, Object obj3) {
         if (obj3 != null) {
             throw new UnsupportedOperationException("Super calls with default arguments not supported in this target, function: sendImpl");
         }
-        BufferedChannel$sendImpl$1 bufferedChannel$sendImpl$1 = (i & 32) != 0 ? new Function4() { // from class: kotlinx.coroutines.channels.BufferedChannel$sendImpl$1
-            @Override // kotlin.jvm.functions.Function4
-            public /* bridge */ /* synthetic */ Object invoke(Object obj4, Object obj5, Object obj6, Object obj7) {
+        BufferedChannel$sendImpl$1 bufferedChannel$sendImpl$1 = (i & 32) != 0 ? new Function4() {
+            @Override
+            public Object invoke(Object obj4, Object obj5, Object obj6, Object obj7) {
                 return invoke((ChannelSegment<int>) obj4, ((Number) obj5).intValue(), (int) obj6, ((Number) obj7).longValue());
             }
 
@@ -624,7 +606,6 @@ public class BufferedChannel<E> implements Channel<E> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final int updateCellSend(ChannelSegment<E> channelSegment, int i, E e, long j, Object obj, boolean z) {
         Symbol symbol;
         Symbol symbol2;
@@ -760,9 +741,9 @@ public class BufferedChannel<E> implements Channel<E> {
         if (obj instanceof ReceiveCatching) {
             Intrinsics.checkNotNull(obj, "null cannot be cast to non-null type kotlinx.coroutines.channels.ReceiveCatching<E of kotlinx.coroutines.channels.BufferedChannel>");
             CancellableContinuationImpl<ChannelResult<? extends E>> cancellableContinuationImpl = ((ReceiveCatching) obj).cont;
-            ChannelResult m11522boximpl = ChannelResult.m11522boximpl(ChannelResult.Companion.m11537successJP2dKIU(e));
+            ChannelResult m11523boximpl = ChannelResult.m11523boximpl(ChannelResult.Companion.m11538successJP2dKIU(e));
             Function1<E, Unit> function1 = this.onUndeliveredElement;
-            tryResume02 = BufferedChannelKt.tryResume0(cancellableContinuationImpl, m11522boximpl, (Function3) (function1 != null ? bindCancellationFunResult(function1) : null));
+            tryResume02 = BufferedChannelKt.tryResume0(cancellableContinuationImpl, m11523boximpl, (Function3) (function1 != null ? bindCancellationFunResult(function1) : null));
             return tryResume02;
         } else if (obj instanceof BufferedChannelIterator) {
             Intrinsics.checkNotNull(obj, "null cannot be cast to non-null type kotlinx.coroutines.channels.BufferedChannel.BufferedChannelIterator<E of kotlinx.coroutines.channels.BufferedChannel>");
@@ -778,265 +759,47 @@ public class BufferedChannel<E> implements Channel<E> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void prepareReceiverForSuspension(Waiter waiter, ChannelSegment<E> channelSegment, int i) {
         onReceiveEnqueued();
         waiter.invokeOnCancellation(channelSegment, i);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void onClosedReceiveOnNoWaiterSuspend(CancellableContinuation<? super E> cancellableContinuation) {
         Result.Companion companion = Result.Companion;
-        cancellableContinuation.resumeWith(Result.m9974constructorimpl(ResultKt.createFailure(getReceiveException())));
+        cancellableContinuation.resumeWith(Result.m9975constructorimpl(ResultKt.createFailure(getReceiveException())));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0025  */
-    /* JADX WARN: Removed duplicated region for block: B:15:0x0059  */
-    /* renamed from: receiveCatching-JP2dKIU$suspendImpl  reason: not valid java name */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static /* synthetic */ <E> Object m11513receiveCatchingJP2dKIU$suspendImpl(BufferedChannel<E> bufferedChannel, Continuation<? super ChannelResult<? extends E>> continuation) {
-        BufferedChannel$receiveCatching$1 bufferedChannel$receiveCatching$1;
-        int i;
-        Symbol symbol;
-        Symbol symbol2;
-        Symbol symbol3;
-        if (continuation instanceof BufferedChannel$receiveCatching$1) {
-            bufferedChannel$receiveCatching$1 = (BufferedChannel$receiveCatching$1) continuation;
-            if ((bufferedChannel$receiveCatching$1.label & Integer.MIN_VALUE) != 0) {
-                bufferedChannel$receiveCatching$1.label -= Integer.MIN_VALUE;
-                BufferedChannel$receiveCatching$1 bufferedChannel$receiveCatching$12 = bufferedChannel$receiveCatching$1;
-                Object obj = bufferedChannel$receiveCatching$12.result;
-                Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                i = bufferedChannel$receiveCatching$12.label;
-                if (i == 0) {
-                    if (i == 1) {
-                        int i2 = bufferedChannel$receiveCatching$12.I$3;
-                        int i3 = bufferedChannel$receiveCatching$12.I$2;
-                        long j = bufferedChannel$receiveCatching$12.J$2;
-                        int i4 = bufferedChannel$receiveCatching$12.I$1;
-                        long j2 = bufferedChannel$receiveCatching$12.J$1;
-                        long j3 = bufferedChannel$receiveCatching$12.J$0;
-                        int i5 = bufferedChannel$receiveCatching$12.I$0;
-                        ChannelSegment channelSegment = (ChannelSegment) bufferedChannel$receiveCatching$12.L$4;
-                        Object obj2 = bufferedChannel$receiveCatching$12.L$3;
-                        ChannelSegment channelSegment2 = (ChannelSegment) bufferedChannel$receiveCatching$12.L$2;
-                        BufferedChannel bufferedChannel2 = (BufferedChannel) bufferedChannel$receiveCatching$12.L$1;
-                        BufferedChannel bufferedChannel3 = (BufferedChannel) bufferedChannel$receiveCatching$12.L$0;
-                        ResultKt.throwOnFailure(obj);
-                        return ((ChannelResult) obj).m11534unboximpl();
-                    }
-                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                }
-                ResultKt.throwOnFailure(obj);
-                ChannelSegment<E> channelSegment3 = (ChannelSegment) access$getReceiveSegment$volatile$FU().get(bufferedChannel);
-                while (!bufferedChannel.isClosedForReceive()) {
-                    long andIncrement = access$getReceivers$volatile$FU().getAndIncrement(bufferedChannel);
-                    long j4 = andIncrement / BufferedChannelKt.SEGMENT_SIZE;
-                    int i6 = (int) (andIncrement % BufferedChannelKt.SEGMENT_SIZE);
-                    if (channelSegment3.id != j4) {
-                        ChannelSegment<E> findSegmentReceive = bufferedChannel.findSegmentReceive(j4, channelSegment3);
-                        if (findSegmentReceive == null) {
-                            continue;
-                        } else {
-                            channelSegment3 = findSegmentReceive;
-                        }
-                    }
-                    Object updateCellReceive = bufferedChannel.updateCellReceive(channelSegment3, i6, andIncrement, null);
-                    symbol = BufferedChannelKt.SUSPEND;
-                    if (updateCellReceive != symbol) {
-                        symbol2 = BufferedChannelKt.FAILED;
-                        if (updateCellReceive != symbol2) {
-                            symbol3 = BufferedChannelKt.SUSPEND_NO_WAITER;
-                            if (updateCellReceive == symbol3) {
-                                bufferedChannel$receiveCatching$12.L$0 = SpillingKt.nullOutSpilledVariable(bufferedChannel);
-                                bufferedChannel$receiveCatching$12.L$1 = SpillingKt.nullOutSpilledVariable(bufferedChannel);
-                                bufferedChannel$receiveCatching$12.L$2 = SpillingKt.nullOutSpilledVariable(channelSegment3);
-                                bufferedChannel$receiveCatching$12.L$3 = SpillingKt.nullOutSpilledVariable(updateCellReceive);
-                                bufferedChannel$receiveCatching$12.L$4 = SpillingKt.nullOutSpilledVariable(channelSegment3);
-                                bufferedChannel$receiveCatching$12.I$0 = 0;
-                                bufferedChannel$receiveCatching$12.J$0 = andIncrement;
-                                bufferedChannel$receiveCatching$12.J$1 = j4;
-                                bufferedChannel$receiveCatching$12.I$1 = i6;
-                                bufferedChannel$receiveCatching$12.J$2 = andIncrement;
-                                bufferedChannel$receiveCatching$12.I$2 = i6;
-                                bufferedChannel$receiveCatching$12.I$3 = 0;
-                                bufferedChannel$receiveCatching$12.label = 1;
-                                Object m11514receiveCatchingOnNoWaiterSuspendGKJJFZk = bufferedChannel.m11514receiveCatchingOnNoWaiterSuspendGKJJFZk(channelSegment3, i6, andIncrement, bufferedChannel$receiveCatching$12);
-                                return m11514receiveCatchingOnNoWaiterSuspendGKJJFZk == coroutine_suspended ? coroutine_suspended : m11514receiveCatchingOnNoWaiterSuspendGKJJFZk;
-                            }
-                            channelSegment3.cleanPrev();
-                            return ChannelResult.Companion.m11537successJP2dKIU(updateCellReceive);
-                        } else if (andIncrement < bufferedChannel.getSendersCounter$kotlinx_coroutines_core()) {
-                            channelSegment3.cleanPrev();
-                        }
-                    } else {
-                        throw new IllegalStateException("unexpected".toString());
-                    }
-                }
-                return ChannelResult.Companion.m11535closedJP2dKIU(bufferedChannel.getCloseCause());
-            }
-        }
-        bufferedChannel$receiveCatching$1 = new BufferedChannel$receiveCatching$1(bufferedChannel, continuation);
-        BufferedChannel$receiveCatching$1 bufferedChannel$receiveCatching$122 = bufferedChannel$receiveCatching$1;
-        Object obj3 = bufferedChannel$receiveCatching$122.result;
-        Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i = bufferedChannel$receiveCatching$122.label;
-        if (i == 0) {
-        }
+    static <E> java.lang.Object m11514receiveCatchingJP2dKIU$suspendImpl(kotlinx.coroutines.channels.BufferedChannel<E> r13, kotlin.coroutines.Continuation<? super kotlinx.coroutines.channels.ChannelResult<? extends E>> r14) {
+        /*
+            Method dump skipped, instructions count: 267
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: kotlinx.coroutines.channels.BufferedChannel.m11514receiveCatchingJP2dKIU$suspendImpl(kotlinx.coroutines.channels.BufferedChannel, kotlin.coroutines.Continuation):java.lang.Object");
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0024  */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x003d  */
-    /* renamed from: receiveCatchingOnNoWaiterSuspend-GKJJFZk  reason: not valid java name */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final Object m11514receiveCatchingOnNoWaiterSuspendGKJJFZk(ChannelSegment<E> channelSegment, int i, long j, Continuation<? super ChannelResult<? extends E>> continuation) {
-        BufferedChannel$receiveCatchingOnNoWaiterSuspend$1 bufferedChannel$receiveCatchingOnNoWaiterSuspend$1;
-        int i2;
-        Symbol symbol;
-        Symbol symbol2;
-        ChannelResult m11522boximpl;
-        ChannelSegment channelSegment2;
-        Symbol symbol3;
-        Symbol symbol4;
-        Symbol symbol5;
-        if (continuation instanceof BufferedChannel$receiveCatchingOnNoWaiterSuspend$1) {
-            bufferedChannel$receiveCatchingOnNoWaiterSuspend$1 = (BufferedChannel$receiveCatchingOnNoWaiterSuspend$1) continuation;
-            if ((bufferedChannel$receiveCatchingOnNoWaiterSuspend$1.label & Integer.MIN_VALUE) != 0) {
-                bufferedChannel$receiveCatchingOnNoWaiterSuspend$1.label -= Integer.MIN_VALUE;
-                Object obj = bufferedChannel$receiveCatchingOnNoWaiterSuspend$1.result;
-                Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                i2 = bufferedChannel$receiveCatchingOnNoWaiterSuspend$1.label;
-                if (i2 != 0) {
-                    ResultKt.throwOnFailure(obj);
-                    bufferedChannel$receiveCatchingOnNoWaiterSuspend$1.L$0 = channelSegment;
-                    bufferedChannel$receiveCatchingOnNoWaiterSuspend$1.I$0 = i;
-                    bufferedChannel$receiveCatchingOnNoWaiterSuspend$1.J$0 = j;
-                    bufferedChannel$receiveCatchingOnNoWaiterSuspend$1.I$1 = 0;
-                    bufferedChannel$receiveCatchingOnNoWaiterSuspend$1.label = 1;
-                    BufferedChannel$receiveCatchingOnNoWaiterSuspend$1 bufferedChannel$receiveCatchingOnNoWaiterSuspend$12 = bufferedChannel$receiveCatchingOnNoWaiterSuspend$1;
-                    CancellableContinuationImpl orCreateCancellableContinuation = CancellableContinuationKt.getOrCreateCancellableContinuation(IntrinsicsKt.intercepted(bufferedChannel$receiveCatchingOnNoWaiterSuspend$12));
-                    try {
-                        Intrinsics.checkNotNull(orCreateCancellableContinuation, "null cannot be cast to non-null type kotlinx.coroutines.CancellableContinuationImpl<kotlinx.coroutines.channels.ChannelResult<E of kotlinx.coroutines.channels.BufferedChannel>>");
-                        ReceiveCatching receiveCatching = new ReceiveCatching(orCreateCancellableContinuation);
-                        Object updateCellReceive = updateCellReceive(channelSegment, i, j, receiveCatching);
-                        symbol = BufferedChannelKt.SUSPEND;
-                        if (updateCellReceive != symbol) {
-                            symbol2 = BufferedChannelKt.FAILED;
-                            KFunction kFunction = null;
-                            if (updateCellReceive == symbol2) {
-                                if (j < getSendersCounter$kotlinx_coroutines_core()) {
-                                    channelSegment.cleanPrev();
-                                }
-                                ChannelSegment channelSegment3 = (ChannelSegment) access$getReceiveSegment$volatile$FU().get(this);
-                                while (true) {
-                                    if (isClosedForReceive()) {
-                                        onClosedReceiveCatchingOnNoWaiterSuspend(orCreateCancellableContinuation);
-                                        break;
-                                    }
-                                    long andIncrement = access$getReceivers$volatile$FU().getAndIncrement(this);
-                                    long j2 = andIncrement / BufferedChannelKt.SEGMENT_SIZE;
-                                    int i3 = (int) (andIncrement % BufferedChannelKt.SEGMENT_SIZE);
-                                    if (channelSegment3.id != j2) {
-                                        ChannelSegment findSegmentReceive = findSegmentReceive(j2, channelSegment3);
-                                        if (findSegmentReceive != null) {
-                                            channelSegment2 = findSegmentReceive;
-                                        }
-                                    } else {
-                                        channelSegment2 = channelSegment3;
-                                    }
-                                    Object updateCellReceive2 = updateCellReceive(channelSegment2, i3, andIncrement, receiveCatching);
-                                    ChannelSegment channelSegment4 = channelSegment2;
-                                    symbol3 = BufferedChannelKt.SUSPEND;
-                                    if (updateCellReceive2 != symbol3) {
-                                        symbol4 = BufferedChannelKt.FAILED;
-                                        if (updateCellReceive2 != symbol4) {
-                                            symbol5 = BufferedChannelKt.SUSPEND_NO_WAITER;
-                                            if (updateCellReceive2 == symbol5) {
-                                                throw new IllegalStateException("unexpected".toString());
-                                            }
-                                            channelSegment4.cleanPrev();
-                                            m11522boximpl = ChannelResult.m11522boximpl(ChannelResult.Companion.m11537successJP2dKIU(updateCellReceive2));
-                                            Function1<E, Unit> function1 = this.onUndeliveredElement;
-                                            if (function1 != null) {
-                                                kFunction = bindCancellationFunResult(function1);
-                                            }
-                                        } else {
-                                            if (andIncrement < getSendersCounter$kotlinx_coroutines_core()) {
-                                                channelSegment4.cleanPrev();
-                                            }
-                                            channelSegment3 = channelSegment4;
-                                        }
-                                    } else {
-                                        if (!(receiveCatching instanceof Waiter)) {
-                                            receiveCatching = null;
-                                        }
-                                        if (receiveCatching != null) {
-                                            prepareReceiverForSuspension(receiveCatching, channelSegment4, i3);
-                                        }
-                                    }
-                                }
-                            } else {
-                                channelSegment.cleanPrev();
-                                m11522boximpl = ChannelResult.m11522boximpl(ChannelResult.Companion.m11537successJP2dKIU(updateCellReceive));
-                                Function1<E, Unit> function12 = this.onUndeliveredElement;
-                                if (function12 != null) {
-                                    kFunction = bindCancellationFunResult(function12);
-                                }
-                            }
-                            orCreateCancellableContinuation.resume((CancellableContinuationImpl) m11522boximpl, (Function3<? super Throwable, ? super CancellableContinuationImpl, ? super CoroutineContext, Unit>) kFunction);
-                        } else {
-                            prepareReceiverForSuspension(receiveCatching, channelSegment, i);
-                        }
-                        obj = orCreateCancellableContinuation.getResult();
-                        if (obj == IntrinsicsKt.getCOROUTINE_SUSPENDED()) {
-                            DebugProbesKt.probeCoroutineSuspended(bufferedChannel$receiveCatchingOnNoWaiterSuspend$12);
-                        }
-                        if (obj == coroutine_suspended) {
-                            return coroutine_suspended;
-                        }
-                    } catch (Throwable th) {
-                        orCreateCancellableContinuation.releaseClaimedReusableContinuation$kotlinx_coroutines_core();
-                        throw th;
-                    }
-                } else if (i2 != 1) {
-                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                } else {
-                    int i4 = bufferedChannel$receiveCatchingOnNoWaiterSuspend$1.I$1;
-                    long j3 = bufferedChannel$receiveCatchingOnNoWaiterSuspend$1.J$0;
-                    int i5 = bufferedChannel$receiveCatchingOnNoWaiterSuspend$1.I$0;
-                    ChannelSegment channelSegment5 = (ChannelSegment) bufferedChannel$receiveCatchingOnNoWaiterSuspend$1.L$0;
-                    ResultKt.throwOnFailure(obj);
-                }
-                return ((ChannelResult) obj).m11534unboximpl();
-            }
-        }
-        bufferedChannel$receiveCatchingOnNoWaiterSuspend$1 = new BufferedChannel$receiveCatchingOnNoWaiterSuspend$1(this, continuation);
-        Object obj2 = bufferedChannel$receiveCatchingOnNoWaiterSuspend$1.result;
-        Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i2 = bufferedChannel$receiveCatchingOnNoWaiterSuspend$1.label;
-        if (i2 != 0) {
-        }
-        return ((ChannelResult) obj2).m11534unboximpl();
+    public final java.lang.Object m11515receiveCatchingOnNoWaiterSuspendGKJJFZk(kotlinx.coroutines.channels.ChannelSegment<E> r11, int r12, long r13, kotlin.coroutines.Continuation<? super kotlinx.coroutines.channels.ChannelResult<? extends E>> r15) {
+        /*
+            Method dump skipped, instructions count: 332
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: kotlinx.coroutines.channels.BufferedChannel.m11515receiveCatchingOnNoWaiterSuspendGKJJFZk(kotlinx.coroutines.channels.ChannelSegment, int, long, kotlin.coroutines.Continuation):java.lang.Object");
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void onClosedReceiveCatchingOnNoWaiterSuspend(CancellableContinuation<? super ChannelResult<? extends E>> cancellableContinuation) {
         Result.Companion companion = Result.Companion;
-        cancellableContinuation.resumeWith(Result.m9974constructorimpl(ChannelResult.m11522boximpl(ChannelResult.Companion.m11535closedJP2dKIU(getCloseCause()))));
+        cancellableContinuation.resumeWith(Result.m9975constructorimpl(ChannelResult.m11523boximpl(ChannelResult.Companion.m11536closedJP2dKIU(getCloseCause()))));
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // kotlinx.coroutines.channels.ReceiveChannel
-    /* renamed from: tryReceive-PtdJZtk  reason: not valid java name */
-    public Object mo11516tryReceivePtdJZtk() {
+    @Override
+    public Object mo11517tryReceivePtdJZtk() {
         Symbol symbol;
         ChannelSegment channelSegment;
         int i;
@@ -1047,7 +810,7 @@ public class BufferedChannel<E> implements Channel<E> {
         long j = receivers$volatile$FU.get(this);
         long j2 = sendersAndCloseStatus$volatile$FU.get(this);
         if (isClosedForReceive0(j2)) {
-            return ChannelResult.Companion.m11535closedJP2dKIU(getCloseCause());
+            return ChannelResult.Companion.m11536closedJP2dKIU(getCloseCause());
         }
         if (j < (j2 & 1152921504606846975L)) {
             symbol = BufferedChannelKt.INTERRUPTED_RCV;
@@ -1082,7 +845,7 @@ public class BufferedChannel<E> implements Channel<E> {
                             throw new IllegalStateException("unexpected".toString());
                         }
                         channelSegment2.cleanPrev();
-                        return ChannelResult.Companion.m11537successJP2dKIU(updateCellReceive);
+                        return ChannelResult.Companion.m11538successJP2dKIU(updateCellReceive);
                     }
                     if (andIncrement < bufferedChannel2.getSendersCounter$kotlinx_coroutines_core()) {
                         channelSegment2.cleanPrev();
@@ -1095,16 +858,15 @@ public class BufferedChannel<E> implements Channel<E> {
                     }
                     bufferedChannel2.waitExpandBufferCompletion$kotlinx_coroutines_core(andIncrement);
                     channelSegment2.onSlotCleaned();
-                    return ChannelResult.Companion.m11536failurePtdJZtk();
+                    return ChannelResult.Companion.m11537failurePtdJZtk();
                 }
             }
-            return ChannelResult.Companion.m11535closedJP2dKIU(this.getCloseCause());
+            return ChannelResult.Companion.m11536closedJP2dKIU(this.getCloseCause());
         }
-        return ChannelResult.Companion.m11536failurePtdJZtk();
+        return ChannelResult.Companion.m11537failurePtdJZtk();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void dropFirstElementUntilTheSpecifiedCellIsInTheBuffer(long j) {
+    protected final void dropFirstElementUntilTheSpecifiedCellIsInTheBuffer(long j) {
         ChannelSegment<E> channelSegment;
         Symbol symbol;
         UndeliveredElementException callUndeliveredElementCatchingException$default;
@@ -1149,7 +911,7 @@ public class BufferedChannel<E> implements Channel<E> {
         }
     }
 
-    static /* synthetic */ Object receiveImpl$default(BufferedChannel bufferedChannel, Object obj, Function1 function1, Function3 function3, Function0 function0, Function3 function32, int i, Object obj2) {
+    static Object receiveImpl$default(BufferedChannel bufferedChannel, Object obj, Function1 function1, Function3 function3, Function0 function0, Function3 function32, int i, Object obj2) {
         ChannelSegment channelSegment;
         Symbol symbol;
         Symbol symbol2;
@@ -1158,9 +920,9 @@ public class BufferedChannel<E> implements Channel<E> {
             throw new UnsupportedOperationException("Super calls with default arguments not supported in this target, function: receiveImpl");
         }
         if ((i & 16) != 0) {
-            function32 = new Function3() { // from class: kotlinx.coroutines.channels.BufferedChannel$receiveImpl$1
-                @Override // kotlin.jvm.functions.Function3
-                public /* bridge */ /* synthetic */ Object invoke(Object obj3, Object obj4, Object obj5) {
+            function32 = new Function3() {
+                @Override
+                public Object invoke(Object obj3, Object obj4, Object obj5) {
                     return invoke((ChannelSegment) obj3, ((Number) obj4).intValue(), ((Number) obj5).longValue());
                 }
 
@@ -1329,7 +1091,6 @@ public class BufferedChannel<E> implements Channel<E> {
         prepareReceiverForSuspension(waiter, channelSegment, i);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final Object updateCellReceive(ChannelSegment<E> channelSegment, int i, long j, Object obj) {
         Symbol symbol;
         Symbol symbol2;
@@ -1580,7 +1341,7 @@ public class BufferedChannel<E> implements Channel<E> {
         }
     }
 
-    static /* synthetic */ void incCompletedExpandBufferAttempts$default(BufferedChannel bufferedChannel, long j, int i, Object obj) {
+    static void incCompletedExpandBufferAttempts$default(BufferedChannel bufferedChannel, long j, int i, Object obj) {
         if (obj != null) {
             throw new UnsupportedOperationException("Super calls with default arguments not supported in this target, function: incCompletedExpandBufferAttempts");
         }
@@ -1655,7 +1416,7 @@ public class BufferedChannel<E> implements Channel<E> {
         }
     }
 
-    @Override // kotlinx.coroutines.channels.SendChannel
+    @Override
     public SelectClause2<E, BufferedChannel<E>> getOnSend() {
         BufferedChannel$onSend$1 bufferedChannel$onSend$1 = BufferedChannel$onSend$1.INSTANCE;
         Intrinsics.checkNotNull(bufferedChannel$onSend$1, "null cannot be cast to non-null type kotlin.Function3<@[ParameterName(name = \"clauseObject\")] kotlin.Any, @[ParameterName(name = \"select\")] kotlinx.coroutines.selects.SelectInstance<*>, @[ParameterName(name = \"param\")] kotlin.Any?, kotlin.Unit>");
@@ -1672,7 +1433,6 @@ public class BufferedChannel<E> implements Channel<E> {
         selectInstance.selectInRegistrationPhase(BufferedChannelKt.getCHANNEL_CLOSED());
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final Object processResultSelectSend(Object obj, Object obj2) {
         if (obj2 != BufferedChannelKt.getCHANNEL_CLOSED()) {
             return this;
@@ -1680,7 +1440,7 @@ public class BufferedChannel<E> implements Channel<E> {
         throw getSendException();
     }
 
-    @Override // kotlinx.coroutines.channels.ReceiveChannel
+    @Override
     public SelectClause1<E> getOnReceive() {
         BufferedChannel$onReceive$1 bufferedChannel$onReceive$1 = BufferedChannel$onReceive$1.INSTANCE;
         Intrinsics.checkNotNull(bufferedChannel$onReceive$1, "null cannot be cast to non-null type kotlin.Function3<@[ParameterName(name = \"clauseObject\")] kotlin.Any, @[ParameterName(name = \"select\")] kotlinx.coroutines.selects.SelectInstance<*>, @[ParameterName(name = \"param\")] kotlin.Any?, kotlin.Unit>");
@@ -1689,7 +1449,7 @@ public class BufferedChannel<E> implements Channel<E> {
         return new SelectClause1Impl(this, (Function3) TypeIntrinsics.beforeCheckcastToFunctionOfArity(bufferedChannel$onReceive$1, 3), (Function3) TypeIntrinsics.beforeCheckcastToFunctionOfArity(bufferedChannel$onReceive$2, 3), this.onUndeliveredElementReceiveCancellationConstructor);
     }
 
-    @Override // kotlinx.coroutines.channels.ReceiveChannel
+    @Override
     public SelectClause1<ChannelResult<E>> getOnReceiveCatching() {
         BufferedChannel$onReceiveCatching$1 bufferedChannel$onReceiveCatching$1 = BufferedChannel$onReceiveCatching$1.INSTANCE;
         Intrinsics.checkNotNull(bufferedChannel$onReceiveCatching$1, "null cannot be cast to non-null type kotlin.Function3<@[ParameterName(name = \"clauseObject\")] kotlin.Any, @[ParameterName(name = \"select\")] kotlinx.coroutines.selects.SelectInstance<*>, @[ParameterName(name = \"param\")] kotlin.Any?, kotlin.Unit>");
@@ -1698,7 +1458,7 @@ public class BufferedChannel<E> implements Channel<E> {
         return new SelectClause1Impl(this, (Function3) TypeIntrinsics.beforeCheckcastToFunctionOfArity(bufferedChannel$onReceiveCatching$1, 3), (Function3) TypeIntrinsics.beforeCheckcastToFunctionOfArity(bufferedChannel$onReceiveCatching$2, 3), this.onUndeliveredElementReceiveCancellationConstructor);
     }
 
-    @Override // kotlinx.coroutines.channels.ReceiveChannel
+    @Override
     public SelectClause1<E> getOnReceiveOrNull() {
         BufferedChannel$onReceiveOrNull$1 bufferedChannel$onReceiveOrNull$1 = BufferedChannel$onReceiveOrNull$1.INSTANCE;
         Intrinsics.checkNotNull(bufferedChannel$onReceiveOrNull$1, "null cannot be cast to non-null type kotlin.Function3<@[ParameterName(name = \"clauseObject\")] kotlin.Any, @[ParameterName(name = \"select\")] kotlinx.coroutines.selects.SelectInstance<*>, @[ParameterName(name = \"param\")] kotlin.Any?, kotlin.Unit>");
@@ -1711,7 +1471,6 @@ public class BufferedChannel<E> implements Channel<E> {
         selectInstance.selectInRegistrationPhase(BufferedChannelKt.getCHANNEL_CLOSED());
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final Object processResultSelectReceive(Object obj, Object obj2) {
         if (obj2 != BufferedChannelKt.getCHANNEL_CLOSED()) {
             return obj2;
@@ -1719,7 +1478,6 @@ public class BufferedChannel<E> implements Channel<E> {
         throw getReceiveException();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final Object processResultSelectReceiveOrNull(Object obj, Object obj2) {
         if (obj2 == BufferedChannelKt.getCHANNEL_CLOSED()) {
             if (getCloseCause() == null) {
@@ -1730,15 +1488,13 @@ public class BufferedChannel<E> implements Channel<E> {
         return obj2;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final Object processResultSelectReceiveCatching(Object obj, Object obj2) {
-        return ChannelResult.m11522boximpl(obj2 == BufferedChannelKt.getCHANNEL_CLOSED() ? ChannelResult.Companion.m11535closedJP2dKIU(getCloseCause()) : ChannelResult.Companion.m11537successJP2dKIU(obj2));
+        return ChannelResult.m11523boximpl(obj2 == BufferedChannelKt.getCHANNEL_CLOSED() ? ChannelResult.Companion.m11536closedJP2dKIU(getCloseCause()) : ChannelResult.Companion.m11538successJP2dKIU(obj2));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Function3 onUndeliveredElementReceiveCancellationConstructor$lambda$0$0(final BufferedChannel bufferedChannel, final SelectInstance selectInstance, Object obj, final Object obj2) {
-        return new Function3() { // from class: kotlinx.coroutines.channels.BufferedChannel$$ExternalSyntheticLambda1
-            @Override // kotlin.jvm.functions.Function3
+        return new Function3() {
+            @Override
             public final Object invoke(Object obj3, Object obj4, Object obj5) {
                 Unit onUndeliveredElementReceiveCancellationConstructor$lambda$0$0$0;
                 onUndeliveredElementReceiveCancellationConstructor$lambda$0$0$0 = BufferedChannel.onUndeliveredElementReceiveCancellationConstructor$lambda$0$0$0(obj2, bufferedChannel, selectInstance, (Throwable) obj3, obj4, (CoroutineContext) obj5);
@@ -1747,7 +1503,6 @@ public class BufferedChannel<E> implements Channel<E> {
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit onUndeliveredElementReceiveCancellationConstructor$lambda$0$0$0(Object obj, BufferedChannel bufferedChannel, SelectInstance selectInstance, Throwable th, Object obj2, CoroutineContext coroutineContext) {
         if (obj != BufferedChannelKt.getCHANNEL_CLOSED()) {
             OnUndeliveredElementKt.callUndeliveredElement(bufferedChannel.onUndeliveredElement, obj, selectInstance.getContext());
@@ -1755,16 +1510,13 @@ public class BufferedChannel<E> implements Channel<E> {
         return Unit.INSTANCE;
     }
 
-    @Override // kotlinx.coroutines.channels.ReceiveChannel
+    @Override
     public ChannelIterator<E> iterator() {
         return new BufferedChannelIterator();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: BufferedChannel.kt */
     @Metadata(d1 = {"\u0000B\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\t\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0002\b\b\b\u0082\u0004\u0018\u00002\b\u0012\u0004\u0012\u00028\u00000\u00012\u00020\u0002B\u0007¢\u0006\u0004\b\u0003\u0010\u0004J\u000e\u0010\n\u001a\u00020\tH\u0096B¢\u0006\u0002\u0010\u000bJ\b\u0010\f\u001a\u00020\tH\u0002J,\u0010\r\u001a\u00020\t2\f\u0010\u000e\u001a\b\u0012\u0004\u0012\u00028\u00000\u000f2\u0006\u0010\u0010\u001a\u00020\u00112\u0006\u0010\u0012\u001a\u00020\u0013H\u0082@¢\u0006\u0002\u0010\u0014J\u001c\u0010\u0015\u001a\u00020\u00162\n\u0010\u000e\u001a\u0006\u0012\u0002\b\u00030\u00172\u0006\u0010\u0010\u001a\u00020\u0011H\u0016J\b\u0010\u0018\u001a\u00020\u0016H\u0002J\u000e\u0010\u0019\u001a\u00028\u0000H\u0096\u0002¢\u0006\u0002\u0010\u001aJ\u0013\u0010\u001b\u001a\u00020\t2\u0006\u0010\u001c\u001a\u00028\u0000¢\u0006\u0002\u0010\u001dJ\u0006\u0010\u001e\u001a\u00020\u0016R\u0010\u0010\u0005\u001a\u0004\u0018\u00010\u0006X\u0082\u000e¢\u0006\u0002\n\u0000R\u0016\u0010\u0007\u001a\n\u0012\u0004\u0012\u00020\t\u0018\u00010\bX\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\u001f"}, d2 = {"Lkotlinx/coroutines/channels/BufferedChannel$BufferedChannelIterator;", "Lkotlinx/coroutines/channels/ChannelIterator;", "Lkotlinx/coroutines/Waiter;", "<init>", "(Lkotlinx/coroutines/channels/BufferedChannel;)V", "receiveResult", "", "continuation", "Lkotlinx/coroutines/CancellableContinuationImpl;", "", "hasNext", "(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "onClosedHasNext", "hasNextOnNoWaiterSuspend", "segment", "Lkotlinx/coroutines/channels/ChannelSegment;", FirebaseAnalytics.Param.INDEX, "", "r", "", "(Lkotlinx/coroutines/channels/ChannelSegment;IJLkotlin/coroutines/Continuation;)Ljava/lang/Object;", "invokeOnCancellation", "", "Lkotlinx/coroutines/internal/Segment;", "onClosedHasNextNoWaiterSuspend", "next", "()Ljava/lang/Object;", "tryResumeHasNext", "element", "(Ljava/lang/Object;)Z", "tryResumeHasNextOnClosedChannel", "kotlinx-coroutines-core"}, k = 1, mv = {2, 2, 0}, xi = 48)
-    /* loaded from: classes5.dex */
-    public final class BufferedChannelIterator implements ChannelIterator<E>, Waiter {
+    private final class BufferedChannelIterator implements ChannelIterator<E>, Waiter {
         private CancellableContinuationImpl<? super Boolean> continuation;
         private Object receiveResult;
 
@@ -1774,13 +1526,13 @@ public class BufferedChannel<E> implements Channel<E> {
             this.receiveResult = symbol;
         }
 
-        @Override // kotlinx.coroutines.channels.ChannelIterator
+        @Override
         @Deprecated(level = DeprecationLevel.HIDDEN, message = "Since 1.3.0, binary compatibility with versions <= 1.2.x")
-        public /* bridge */ /* synthetic */ Object next(Continuation continuation) {
+        public Object next(Continuation continuation) {
             return super.next(continuation);
         }
 
-        @Override // kotlinx.coroutines.channels.ChannelIterator
+        @Override
         public Object hasNext(Continuation<? super Boolean> continuation) {
             Symbol symbol;
             ChannelSegment<E> channelSegment;
@@ -1843,112 +1595,132 @@ public class BufferedChannel<E> implements Channel<E> {
             throw StackTraceRecoveryKt.recoverStackTrace(closeCause);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
-        /* JADX WARN: Code restructure failed: missing block: B:38:0x00aa, code lost:
-            if (r11 != null) goto L39;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:39:0x00ac, code lost:
-            r13 = r0.bindCancellationFun(r11, r10);
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:40:0x00b0, code lost:
-            r6.resume((kotlinx.coroutines.CancellableContinuationImpl) r9, (kotlin.jvm.functions.Function3<? super java.lang.Throwable, ? super kotlinx.coroutines.CancellableContinuationImpl, ? super kotlin.coroutines.CoroutineContext, kotlin.Unit>) r13);
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:44:0x00cf, code lost:
-            if (r11 != null) goto L39;
-         */
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        public final Object hasNextOnNoWaiterSuspend(ChannelSegment<E> channelSegment, int i, long j, Continuation<? super Boolean> continuation) {
-            Symbol symbol;
-            Symbol symbol2;
-            Boolean boxBoolean;
-            Function1<E, Unit> function1;
-            ChannelSegment channelSegment2;
-            Symbol symbol3;
-            Symbol symbol4;
-            Symbol symbol5;
-            BufferedChannel<E> bufferedChannel = BufferedChannel.this;
-            CancellableContinuationImpl orCreateCancellableContinuation = CancellableContinuationKt.getOrCreateCancellableContinuation(IntrinsicsKt.intercepted(continuation));
-            try {
-                this.continuation = orCreateCancellableContinuation;
-                BufferedChannelIterator bufferedChannelIterator = this;
-                Object updateCellReceive = bufferedChannel.updateCellReceive(channelSegment, i, j, bufferedChannelIterator);
-                symbol = BufferedChannelKt.SUSPEND;
-                if (updateCellReceive != symbol) {
-                    symbol2 = BufferedChannelKt.FAILED;
-                    Function3 function3 = null;
-                    if (updateCellReceive == symbol2) {
-                        if (j < bufferedChannel.getSendersCounter$kotlinx_coroutines_core()) {
-                            channelSegment.cleanPrev();
-                        }
-                        ChannelSegment channelSegment3 = (ChannelSegment) BufferedChannel.access$getReceiveSegment$volatile$FU().get(bufferedChannel);
-                        while (true) {
-                            if (bufferedChannel.isClosedForReceive()) {
-                                onClosedHasNextNoWaiterSuspend();
-                                break;
-                            }
-                            long andIncrement = BufferedChannel.access$getReceivers$volatile$FU().getAndIncrement(bufferedChannel);
-                            long j2 = andIncrement / BufferedChannelKt.SEGMENT_SIZE;
-                            int i2 = (int) (andIncrement % BufferedChannelKt.SEGMENT_SIZE);
-                            if (channelSegment3.id != j2) {
-                                channelSegment2 = bufferedChannel.findSegmentReceive(j2, channelSegment3);
-                                if (channelSegment2 == null) {
-                                }
-                            } else {
-                                channelSegment2 = channelSegment3;
-                            }
-                            updateCellReceive = bufferedChannel.updateCellReceive(channelSegment2, i2, andIncrement, bufferedChannelIterator);
-                            symbol3 = BufferedChannelKt.SUSPEND;
-                            if (updateCellReceive != symbol3) {
-                                symbol4 = BufferedChannelKt.FAILED;
-                                if (updateCellReceive != symbol4) {
-                                    symbol5 = BufferedChannelKt.SUSPEND_NO_WAITER;
-                                    if (updateCellReceive == symbol5) {
-                                        throw new IllegalStateException("unexpected".toString());
-                                    }
-                                    channelSegment2.cleanPrev();
-                                    this.receiveResult = updateCellReceive;
-                                    this.continuation = null;
-                                    boxBoolean = Boxing.boxBoolean(true);
-                                    function1 = bufferedChannel.onUndeliveredElement;
-                                } else {
-                                    if (andIncrement < bufferedChannel.getSendersCounter$kotlinx_coroutines_core()) {
-                                        channelSegment2.cleanPrev();
-                                    }
-                                    channelSegment3 = channelSegment2;
-                                }
-                            } else {
-                                if (!(bufferedChannelIterator instanceof Waiter)) {
-                                    bufferedChannelIterator = null;
-                                }
-                                if (bufferedChannelIterator != null) {
-                                    bufferedChannel.prepareReceiverForSuspension(bufferedChannelIterator, channelSegment2, i2);
-                                }
-                            }
-                        }
-                    } else {
-                        channelSegment.cleanPrev();
-                        this.receiveResult = updateCellReceive;
-                        this.continuation = null;
-                        boxBoolean = Boxing.boxBoolean(true);
-                        function1 = bufferedChannel.onUndeliveredElement;
-                    }
-                } else {
-                    bufferedChannel.prepareReceiverForSuspension(bufferedChannelIterator, channelSegment, i);
-                }
-                Object result = orCreateCancellableContinuation.getResult();
-                if (result == IntrinsicsKt.getCOROUTINE_SUSPENDED()) {
-                    DebugProbesKt.probeCoroutineSuspended(continuation);
-                }
-                return result;
-            } catch (Throwable th) {
-                orCreateCancellableContinuation.releaseClaimedReusableContinuation$kotlinx_coroutines_core();
-                throw th;
-            }
+        public final java.lang.Object hasNextOnNoWaiterSuspend(kotlinx.coroutines.channels.ChannelSegment<E> r10, int r11, long r12, kotlin.coroutines.Continuation<? super java.lang.Boolean> r14) {
+            /*
+                r9 = this;
+                kotlinx.coroutines.channels.BufferedChannel<E> r0 = kotlinx.coroutines.channels.BufferedChannel.this
+                kotlin.coroutines.Continuation r1 = kotlin.coroutines.intrinsics.IntrinsicsKt.intercepted(r14)
+                kotlinx.coroutines.CancellableContinuationImpl r6 = kotlinx.coroutines.CancellableContinuationKt.getOrCreateCancellableContinuation(r1)
+                access$setContinuation$p(r9, r6)     // Catch: java.lang.Throwable -> Le0
+                r5 = r9
+                kotlinx.coroutines.Waiter r5 = (kotlinx.coroutines.Waiter) r5     // Catch: java.lang.Throwable -> Le0
+                r1 = r10
+                r2 = r11
+                r3 = r12
+                java.lang.Object r10 = kotlinx.coroutines.channels.BufferedChannel.access$updateCellReceive(r0, r1, r2, r3, r5)     // Catch: java.lang.Throwable -> Le0
+                kotlinx.coroutines.internal.Symbol r11 = kotlinx.coroutines.channels.BufferedChannelKt.access$getSUSPEND$p()     // Catch: java.lang.Throwable -> Le0
+                if (r10 != r11) goto L22
+                kotlinx.coroutines.channels.BufferedChannel.access$prepareReceiverForSuspension(r0, r5, r1, r2)     // Catch: java.lang.Throwable -> Le0
+                goto Ld2
+            L22:
+                kotlinx.coroutines.internal.Symbol r11 = kotlinx.coroutines.channels.BufferedChannelKt.access$getFAILED$p()     // Catch: java.lang.Throwable -> Le0
+                r12 = 1
+                r13 = 0
+                if (r10 != r11) goto Lc0
+                long r10 = r0.getSendersCounter$kotlinx_coroutines_core()     // Catch: java.lang.Throwable -> Le0
+                int r10 = (r3 > r10 ? 1 : (r3 == r10 ? 0 : -1))
+                if (r10 >= 0) goto L35
+                r1.cleanPrev()     // Catch: java.lang.Throwable -> Le0
+            L35:
+                java.util.concurrent.atomic.AtomicReferenceFieldUpdater r10 = kotlinx.coroutines.channels.BufferedChannel.access$getReceiveSegment$volatile$FU()     // Catch: java.lang.Throwable -> Le0
+                java.lang.Object r10 = r10.get(r0)     // Catch: java.lang.Throwable -> Le0
+                kotlinx.coroutines.channels.ChannelSegment r10 = (kotlinx.coroutines.channels.ChannelSegment) r10     // Catch: java.lang.Throwable -> Le0
+            L3f:
+                boolean r11 = r0.isClosedForReceive()     // Catch: java.lang.Throwable -> Le0
+                if (r11 == 0) goto L4a
+                access$onClosedHasNextNoWaiterSuspend(r9)     // Catch: java.lang.Throwable -> Le0
+                goto Ld2
+            L4a:
+                java.util.concurrent.atomic.AtomicLongFieldUpdater r11 = kotlinx.coroutines.channels.BufferedChannel.access$getReceivers$volatile$FU()     // Catch: java.lang.Throwable -> Le0
+                long r3 = r11.getAndIncrement(r0)     // Catch: java.lang.Throwable -> Le0
+                int r11 = kotlinx.coroutines.channels.BufferedChannelKt.SEGMENT_SIZE     // Catch: java.lang.Throwable -> Le0
+                long r1 = (long) r11     // Catch: java.lang.Throwable -> Le0
+                long r1 = r3 / r1
+                int r11 = kotlinx.coroutines.channels.BufferedChannelKt.SEGMENT_SIZE     // Catch: java.lang.Throwable -> Le0
+                long r7 = (long) r11     // Catch: java.lang.Throwable -> Le0
+                long r7 = r3 % r7
+                int r11 = (int) r7     // Catch: java.lang.Throwable -> Le0
+                long r7 = r10.id     // Catch: java.lang.Throwable -> Le0
+                int r7 = (r7 > r1 ? 1 : (r7 == r1 ? 0 : -1))
+                if (r7 == 0) goto L6a
+                kotlinx.coroutines.channels.ChannelSegment r1 = kotlinx.coroutines.channels.BufferedChannel.access$findSegmentReceive(r0, r1, r10)     // Catch: java.lang.Throwable -> Le0
+                if (r1 != 0) goto L6b
+                goto L3f
+            L6a:
+                r1 = r10
+            L6b:
+                r2 = r11
+                java.lang.Object r10 = kotlinx.coroutines.channels.BufferedChannel.access$updateCellReceive(r0, r1, r2, r3, r5)     // Catch: java.lang.Throwable -> Le0
+                kotlinx.coroutines.internal.Symbol r11 = kotlinx.coroutines.channels.BufferedChannelKt.access$getSUSPEND$p()     // Catch: java.lang.Throwable -> Le0
+                if (r10 != r11) goto L82
+                boolean r9 = r5 instanceof kotlinx.coroutines.Waiter     // Catch: java.lang.Throwable -> Le0
+                if (r9 == 0) goto L7b
+                goto L7c
+            L7b:
+                r5 = r13
+            L7c:
+                if (r5 == 0) goto Ld2
+                kotlinx.coroutines.channels.BufferedChannel.access$prepareReceiverForSuspension(r0, r5, r1, r2)     // Catch: java.lang.Throwable -> Le0
+                goto Ld2
+            L82:
+                kotlinx.coroutines.internal.Symbol r11 = kotlinx.coroutines.channels.BufferedChannelKt.access$getFAILED$p()     // Catch: java.lang.Throwable -> Le0
+                if (r10 != r11) goto L95
+                long r10 = r0.getSendersCounter$kotlinx_coroutines_core()     // Catch: java.lang.Throwable -> Le0
+                int r10 = (r3 > r10 ? 1 : (r3 == r10 ? 0 : -1))
+                if (r10 >= 0) goto L93
+                r1.cleanPrev()     // Catch: java.lang.Throwable -> Le0
+            L93:
+                r10 = r1
+                goto L3f
+            L95:
+                kotlinx.coroutines.internal.Symbol r11 = kotlinx.coroutines.channels.BufferedChannelKt.access$getSUSPEND_NO_WAITER$p()     // Catch: java.lang.Throwable -> Le0
+                if (r10 == r11) goto Lb4
+                r1.cleanPrev()     // Catch: java.lang.Throwable -> Le0
+                access$setReceiveResult$p(r9, r10)     // Catch: java.lang.Throwable -> Le0
+                access$setContinuation$p(r9, r13)     // Catch: java.lang.Throwable -> Le0
+                java.lang.Boolean r9 = kotlin.coroutines.jvm.internal.Boxing.boxBoolean(r12)     // Catch: java.lang.Throwable -> Le0
+                kotlin.jvm.functions.Function1<E, kotlin.Unit> r11 = r0.onUndeliveredElement     // Catch: java.lang.Throwable -> Le0
+                if (r11 == 0) goto Lb0
+            Lac:
+                kotlin.jvm.functions.Function3 r13 = kotlinx.coroutines.channels.BufferedChannel.access$bindCancellationFun(r0, r11, r10)     // Catch: java.lang.Throwable -> Le0
+            Lb0:
+                r6.resume(r9, r13)     // Catch: java.lang.Throwable -> Le0
+                goto Ld2
+            Lb4:
+                java.lang.IllegalStateException r9 = new java.lang.IllegalStateException     // Catch: java.lang.Throwable -> Le0
+                java.lang.String r10 = "unexpected"
+                java.lang.String r10 = r10.toString()     // Catch: java.lang.Throwable -> Le0
+                r9.<init>(r10)     // Catch: java.lang.Throwable -> Le0
+                throw r9     // Catch: java.lang.Throwable -> Le0
+            Lc0:
+                r1.cleanPrev()     // Catch: java.lang.Throwable -> Le0
+                access$setReceiveResult$p(r9, r10)     // Catch: java.lang.Throwable -> Le0
+                access$setContinuation$p(r9, r13)     // Catch: java.lang.Throwable -> Le0
+                java.lang.Boolean r9 = kotlin.coroutines.jvm.internal.Boxing.boxBoolean(r12)     // Catch: java.lang.Throwable -> Le0
+                kotlin.jvm.functions.Function1<E, kotlin.Unit> r11 = r0.onUndeliveredElement     // Catch: java.lang.Throwable -> Le0
+                if (r11 == 0) goto Lb0
+                goto Lac
+            Ld2:
+                java.lang.Object r9 = r6.getResult()
+                java.lang.Object r10 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+                if (r9 != r10) goto Ldf
+                kotlin.coroutines.jvm.internal.DebugProbesKt.probeCoroutineSuspended(r14)
+            Ldf:
+                return r9
+            Le0:
+                r0 = move-exception
+                r9 = r0
+                r6.releaseClaimedReusableContinuation$kotlinx_coroutines_core()
+                throw r9
+            */
+            throw new UnsupportedOperationException("Method not decompiled: kotlinx.coroutines.channels.BufferedChannel.BufferedChannelIterator.hasNextOnNoWaiterSuspend(kotlinx.coroutines.channels.ChannelSegment, int, long, kotlin.coroutines.Continuation):java.lang.Object");
         }
 
-        @Override // kotlinx.coroutines.Waiter
+        @Override
         public void invokeOnCancellation(Segment<?> segment, int i) {
             CancellableContinuationImpl<? super Boolean> cancellableContinuationImpl = this.continuation;
             if (cancellableContinuationImpl != null) {
@@ -1956,7 +1728,6 @@ public class BufferedChannel<E> implements Channel<E> {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public final void onClosedHasNextNoWaiterSuspend() {
             CancellableContinuationImpl<? super Boolean> cancellableContinuationImpl = this.continuation;
             Intrinsics.checkNotNull(cancellableContinuationImpl);
@@ -1965,7 +1736,7 @@ public class BufferedChannel<E> implements Channel<E> {
             Throwable closeCause = BufferedChannel.this.getCloseCause();
             if (closeCause == null) {
                 Result.Companion companion = Result.Companion;
-                cancellableContinuationImpl.resumeWith(Result.m9974constructorimpl(false));
+                cancellableContinuationImpl.resumeWith(Result.m9975constructorimpl(false));
                 return;
             }
             CancellableContinuationImpl<? super Boolean> cancellableContinuationImpl2 = cancellableContinuationImpl;
@@ -1973,10 +1744,10 @@ public class BufferedChannel<E> implements Channel<E> {
                 closeCause = StackTraceRecoveryKt.recoverFromStackFrame(closeCause, cancellableContinuationImpl2);
             }
             Result.Companion companion2 = Result.Companion;
-            cancellableContinuationImpl2.resumeWith(Result.m9974constructorimpl(ResultKt.createFailure(closeCause)));
+            cancellableContinuationImpl2.resumeWith(Result.m9975constructorimpl(ResultKt.createFailure(closeCause)));
         }
 
-        @Override // kotlinx.coroutines.channels.ChannelIterator
+        @Override
         public E next() {
             Symbol symbol;
             Symbol symbol2;
@@ -2013,7 +1784,7 @@ public class BufferedChannel<E> implements Channel<E> {
             Throwable closeCause = BufferedChannel.this.getCloseCause();
             if (closeCause == null) {
                 Result.Companion companion = Result.Companion;
-                cancellableContinuationImpl.resumeWith(Result.m9974constructorimpl(false));
+                cancellableContinuationImpl.resumeWith(Result.m9975constructorimpl(false));
                 return;
             }
             CancellableContinuationImpl<? super Boolean> cancellableContinuationImpl2 = cancellableContinuationImpl;
@@ -2021,43 +1792,40 @@ public class BufferedChannel<E> implements Channel<E> {
                 closeCause = StackTraceRecoveryKt.recoverFromStackFrame(closeCause, cancellableContinuationImpl2);
             }
             Result.Companion companion2 = Result.Companion;
-            cancellableContinuationImpl2.resumeWith(Result.m9974constructorimpl(ResultKt.createFailure(closeCause)));
+            cancellableContinuationImpl2.resumeWith(Result.m9975constructorimpl(ResultKt.createFailure(closeCause)));
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final Throwable getCloseCause() {
+    protected final Throwable getCloseCause() {
         return (Throwable) _closeCause$volatile$FU.get(this);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final Throwable getSendException() {
+    protected final Throwable getSendException() {
         Throwable closeCause = getCloseCause();
         return closeCause == null ? new ClosedSendChannelException(ChannelsKt.DEFAULT_CLOSE_MESSAGE) : closeCause;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final Throwable getReceiveException() {
         Throwable closeCause = getCloseCause();
         return closeCause == null ? new ClosedReceiveChannelException(ChannelsKt.DEFAULT_CLOSE_MESSAGE) : closeCause;
     }
 
-    @Override // kotlinx.coroutines.channels.SendChannel
+    @Override
     public boolean close(Throwable th) {
         return closeOrCancelImpl(th, false);
     }
 
-    @Override // kotlinx.coroutines.channels.ReceiveChannel
+    @Override
     public final boolean cancel(Throwable th) {
         return cancelImpl$kotlinx_coroutines_core(th);
     }
 
-    @Override // kotlinx.coroutines.channels.ReceiveChannel
+    @Override
     public final void cancel() {
         cancelImpl$kotlinx_coroutines_core(null);
     }
 
-    @Override // kotlinx.coroutines.channels.ReceiveChannel
+    @Override
     public final void cancel(CancellationException cancellationException) {
         cancelImpl$kotlinx_coroutines_core(cancellationException);
     }
@@ -2103,9 +1871,8 @@ public class BufferedChannel<E> implements Channel<E> {
         ((Function1) obj).invoke(getCloseCause());
     }
 
-    @Override // kotlinx.coroutines.channels.SendChannel
-    /* renamed from: invokeOnClose */
-    public void mo11582invokeOnClose(Function1<? super Throwable, Unit> function1) {
+    @Override
+    public void mo11583invokeOnClose(Function1<? super Throwable, Unit> function1) {
         Symbol symbol;
         Symbol symbol2;
         AtomicReferenceFieldUpdater atomicReferenceFieldUpdater;
@@ -2252,98 +2019,138 @@ public class BufferedChannel<E> implements Channel<E> {
         return -1L;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:50:0x00b3, code lost:
-        r12 = (kotlinx.coroutines.channels.ChannelSegment) r12.getPrev();
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private final void removeUnprocessedElements(ChannelSegment<E> channelSegment) {
-        Symbol symbol;
-        Symbol symbol2;
-        Symbol symbol3;
-        Symbol symbol4;
-        Symbol symbol5;
-        Function1<E, Unit> function1 = this.onUndeliveredElement;
-        UndeliveredElementException undeliveredElementException = null;
-        Object m11561constructorimpl$default = InlineList.m11561constructorimpl$default(null, 1, null);
-        loop0: do {
-            int i = BufferedChannelKt.SEGMENT_SIZE - 1;
-            while (true) {
-                if (-1 >= i) {
-                    break;
-                }
-                long j = (channelSegment.id * BufferedChannelKt.SEGMENT_SIZE) + i;
-                while (true) {
-                    Object state$kotlinx_coroutines_core = channelSegment.getState$kotlinx_coroutines_core(i);
-                    symbol = BufferedChannelKt.DONE_RCV;
-                    if (state$kotlinx_coroutines_core == symbol) {
-                        break loop0;
-                    } else if (state$kotlinx_coroutines_core != BufferedChannelKt.BUFFERED) {
-                        symbol2 = BufferedChannelKt.IN_BUFFER;
-                        if (state$kotlinx_coroutines_core == symbol2 || state$kotlinx_coroutines_core == null) {
-                            if (channelSegment.casState$kotlinx_coroutines_core(i, state$kotlinx_coroutines_core, BufferedChannelKt.getCHANNEL_CLOSED())) {
-                                channelSegment.onSlotCleaned();
-                                break;
-                            }
-                        } else if (!(state$kotlinx_coroutines_core instanceof Waiter) && !(state$kotlinx_coroutines_core instanceof WaiterEB)) {
-                            symbol3 = BufferedChannelKt.RESUMING_BY_EB;
-                            if (state$kotlinx_coroutines_core == symbol3) {
-                                break loop0;
-                            }
-                            symbol4 = BufferedChannelKt.RESUMING_BY_RCV;
-                            if (state$kotlinx_coroutines_core == symbol4) {
-                                break loop0;
-                            }
-                            symbol5 = BufferedChannelKt.RESUMING_BY_EB;
-                            if (state$kotlinx_coroutines_core != symbol5) {
-                                break;
-                            }
-                        } else if (j < getReceiversCounter$kotlinx_coroutines_core()) {
-                            break loop0;
-                        } else {
-                            Waiter waiter = state$kotlinx_coroutines_core instanceof WaiterEB ? ((WaiterEB) state$kotlinx_coroutines_core).waiter : (Waiter) state$kotlinx_coroutines_core;
-                            if (channelSegment.casState$kotlinx_coroutines_core(i, state$kotlinx_coroutines_core, BufferedChannelKt.getCHANNEL_CLOSED())) {
-                                if (function1 != null) {
-                                    undeliveredElementException = OnUndeliveredElementKt.callUndeliveredElementCatchingException(function1, channelSegment.getElement$kotlinx_coroutines_core(i), undeliveredElementException);
-                                }
-                                m11561constructorimpl$default = InlineList.m11566plusFjFbRPM(m11561constructorimpl$default, waiter);
-                                channelSegment.cleanElement$kotlinx_coroutines_core(i);
-                                channelSegment.onSlotCleaned();
-                            }
-                        }
-                    } else if (j < getReceiversCounter$kotlinx_coroutines_core()) {
-                        break loop0;
-                    } else if (channelSegment.casState$kotlinx_coroutines_core(i, state$kotlinx_coroutines_core, BufferedChannelKt.getCHANNEL_CLOSED())) {
-                        if (function1 != null) {
-                            undeliveredElementException = OnUndeliveredElementKt.callUndeliveredElementCatchingException(function1, channelSegment.getElement$kotlinx_coroutines_core(i), undeliveredElementException);
-                        }
-                        channelSegment.cleanElement$kotlinx_coroutines_core(i);
-                        channelSegment.onSlotCleaned();
-                    }
-                }
-                i--;
-            }
-        } while (channelSegment != null);
-        if (m11561constructorimpl$default != null) {
-            if (!(m11561constructorimpl$default instanceof ArrayList)) {
-                resumeSenderOnCancelledChannel((Waiter) m11561constructorimpl$default);
-            } else {
-                Intrinsics.checkNotNull(m11561constructorimpl$default, "null cannot be cast to non-null type java.util.ArrayList<E of kotlinx.coroutines.internal.InlineList>");
-                ArrayList arrayList = (ArrayList) m11561constructorimpl$default;
-                for (int size = arrayList.size() - 1; -1 < size; size--) {
-                    resumeSenderOnCancelledChannel((Waiter) arrayList.get(size));
-                }
-            }
-        }
-        if (undeliveredElementException != null) {
-            throw undeliveredElementException;
-        }
+    private final void removeUnprocessedElements(kotlinx.coroutines.channels.ChannelSegment<E> r12) {
+        /*
+            r11 = this;
+            kotlin.jvm.functions.Function1<E, kotlin.Unit> r0 = r11.onUndeliveredElement
+            r1 = 0
+            r2 = 1
+            java.lang.Object r3 = kotlinx.coroutines.internal.InlineList.m11562constructorimpl$default(r1, r2, r1)
+        L8:
+            int r4 = kotlinx.coroutines.channels.BufferedChannelKt.SEGMENT_SIZE
+            int r4 = r4 - r2
+        Lb:
+            r5 = -1
+            if (r5 >= r4) goto Lb3
+            long r6 = r12.id
+            int r8 = kotlinx.coroutines.channels.BufferedChannelKt.SEGMENT_SIZE
+            long r8 = (long) r8
+            long r6 = r6 * r8
+            long r8 = (long) r4
+            long r6 = r6 + r8
+        L16:
+            java.lang.Object r8 = r12.getState$kotlinx_coroutines_core(r4)
+            kotlinx.coroutines.internal.Symbol r9 = kotlinx.coroutines.channels.BufferedChannelKt.access$getDONE_RCV$p()
+            if (r8 == r9) goto Lbb
+            kotlinx.coroutines.internal.Symbol r9 = kotlinx.coroutines.channels.BufferedChannelKt.BUFFERED
+            if (r8 != r9) goto L48
+            long r9 = r11.getReceiversCounter$kotlinx_coroutines_core()
+            int r9 = (r6 > r9 ? 1 : (r6 == r9 ? 0 : -1))
+            if (r9 < 0) goto Lbb
+            kotlinx.coroutines.internal.Symbol r9 = kotlinx.coroutines.channels.BufferedChannelKt.getCHANNEL_CLOSED()
+            boolean r8 = r12.casState$kotlinx_coroutines_core(r4, r8, r9)
+            if (r8 == 0) goto L16
+            if (r0 == 0) goto L40
+            java.lang.Object r5 = r12.getElement$kotlinx_coroutines_core(r4)
+            kotlinx.coroutines.internal.UndeliveredElementException r1 = kotlinx.coroutines.internal.OnUndeliveredElementKt.callUndeliveredElementCatchingException(r0, r5, r1)
+        L40:
+            r12.cleanElement$kotlinx_coroutines_core(r4)
+            r12.onSlotCleaned()
+            goto Laf
+        L48:
+            kotlinx.coroutines.internal.Symbol r9 = kotlinx.coroutines.channels.BufferedChannelKt.access$getIN_BUFFER$p()
+            if (r8 == r9) goto La2
+            if (r8 != 0) goto L51
+            goto La2
+        L51:
+            boolean r9 = r8 instanceof kotlinx.coroutines.Waiter
+            if (r9 != 0) goto L6e
+            boolean r9 = r8 instanceof kotlinx.coroutines.channels.WaiterEB
+            if (r9 == 0) goto L5a
+            goto L6e
+        L5a:
+            kotlinx.coroutines.internal.Symbol r9 = kotlinx.coroutines.channels.BufferedChannelKt.access$getRESUMING_BY_EB$p()
+            if (r8 == r9) goto Lbb
+            kotlinx.coroutines.internal.Symbol r9 = kotlinx.coroutines.channels.BufferedChannelKt.access$getRESUMING_BY_RCV$p()
+            if (r8 != r9) goto L67
+            goto Lbb
+        L67:
+            kotlinx.coroutines.internal.Symbol r9 = kotlinx.coroutines.channels.BufferedChannelKt.access$getRESUMING_BY_EB$p()
+            if (r8 == r9) goto L16
+            goto Laf
+        L6e:
+            long r9 = r11.getReceiversCounter$kotlinx_coroutines_core()
+            int r9 = (r6 > r9 ? 1 : (r6 == r9 ? 0 : -1))
+            if (r9 < 0) goto Lbb
+            boolean r9 = r8 instanceof kotlinx.coroutines.channels.WaiterEB
+            if (r9 == 0) goto L80
+            r9 = r8
+            kotlinx.coroutines.channels.WaiterEB r9 = (kotlinx.coroutines.channels.WaiterEB) r9
+            kotlinx.coroutines.Waiter r9 = r9.waiter
+            goto L83
+        L80:
+            r9 = r8
+            kotlinx.coroutines.Waiter r9 = (kotlinx.coroutines.Waiter) r9
+        L83:
+            kotlinx.coroutines.internal.Symbol r10 = kotlinx.coroutines.channels.BufferedChannelKt.getCHANNEL_CLOSED()
+            boolean r8 = r12.casState$kotlinx_coroutines_core(r4, r8, r10)
+            if (r8 == 0) goto L16
+            if (r0 == 0) goto L97
+            java.lang.Object r5 = r12.getElement$kotlinx_coroutines_core(r4)
+            kotlinx.coroutines.internal.UndeliveredElementException r1 = kotlinx.coroutines.internal.OnUndeliveredElementKt.callUndeliveredElementCatchingException(r0, r5, r1)
+        L97:
+            java.lang.Object r3 = kotlinx.coroutines.internal.InlineList.m11567plusFjFbRPM(r3, r9)
+            r12.cleanElement$kotlinx_coroutines_core(r4)
+            r12.onSlotCleaned()
+            goto Laf
+        La2:
+            kotlinx.coroutines.internal.Symbol r9 = kotlinx.coroutines.channels.BufferedChannelKt.getCHANNEL_CLOSED()
+            boolean r8 = r12.casState$kotlinx_coroutines_core(r4, r8, r9)
+            if (r8 == 0) goto L16
+            r12.onSlotCleaned()
+        Laf:
+            int r4 = r4 + (-1)
+            goto Lb
+        Lb3:
+            kotlinx.coroutines.internal.ConcurrentLinkedListNode r12 = r12.getPrev()
+            kotlinx.coroutines.channels.ChannelSegment r12 = (kotlinx.coroutines.channels.ChannelSegment) r12
+            if (r12 != 0) goto L8
+        Lbb:
+            if (r3 == 0) goto Le1
+            boolean r12 = r3 instanceof java.util.ArrayList
+            if (r12 != 0) goto Lc7
+            kotlinx.coroutines.Waiter r3 = (kotlinx.coroutines.Waiter) r3
+            r11.resumeSenderOnCancelledChannel(r3)
+            goto Le1
+        Lc7:
+            java.lang.String r12 = "null cannot be cast to non-null type java.util.ArrayList<E of kotlinx.coroutines.internal.InlineList>"
+            kotlin.jvm.internal.Intrinsics.checkNotNull(r3, r12)
+            java.util.ArrayList r3 = (java.util.ArrayList) r3
+            int r12 = r3.size()
+            int r12 = r12 - r2
+        Ld3:
+            if (r5 >= r12) goto Le1
+            java.lang.Object r0 = r3.get(r12)
+            kotlinx.coroutines.Waiter r0 = (kotlinx.coroutines.Waiter) r0
+            r11.resumeSenderOnCancelledChannel(r0)
+            int r12 = r12 + (-1)
+            goto Ld3
+        Le1:
+            if (r1 != 0) goto Le4
+            return
+        Le4:
+            throw r1
+        */
+        throw new UnsupportedOperationException("Method not decompiled: kotlinx.coroutines.channels.BufferedChannel.removeUnprocessedElements(kotlinx.coroutines.channels.ChannelSegment):void");
     }
 
     private final void cancelSuspendedReceiveRequests(ChannelSegment<E> channelSegment, long j) {
         Symbol symbol;
-        Object m11561constructorimpl$default = InlineList.m11561constructorimpl$default(null, 1, null);
+        Object m11562constructorimpl$default = InlineList.m11562constructorimpl$default(null, 1, null);
         loop0: while (channelSegment != null) {
             for (int i = BufferedChannelKt.SEGMENT_SIZE - 1; -1 < i; i--) {
                 if ((channelSegment.id * BufferedChannelKt.SEGMENT_SIZE) + i < j) {
@@ -2356,14 +2163,14 @@ public class BufferedChannel<E> implements Channel<E> {
                         if (state$kotlinx_coroutines_core != symbol) {
                             if (state$kotlinx_coroutines_core instanceof WaiterEB) {
                                 if (channelSegment.casState$kotlinx_coroutines_core(i, state$kotlinx_coroutines_core, BufferedChannelKt.getCHANNEL_CLOSED())) {
-                                    m11561constructorimpl$default = InlineList.m11566plusFjFbRPM(m11561constructorimpl$default, ((WaiterEB) state$kotlinx_coroutines_core).waiter);
+                                    m11562constructorimpl$default = InlineList.m11567plusFjFbRPM(m11562constructorimpl$default, ((WaiterEB) state$kotlinx_coroutines_core).waiter);
                                     channelSegment.onCancelledRequest(i, true);
                                     break;
                                 }
                             } else if (!(state$kotlinx_coroutines_core instanceof Waiter)) {
                                 break;
                             } else if (channelSegment.casState$kotlinx_coroutines_core(i, state$kotlinx_coroutines_core, BufferedChannelKt.getCHANNEL_CLOSED())) {
-                                m11561constructorimpl$default = InlineList.m11566plusFjFbRPM(m11561constructorimpl$default, state$kotlinx_coroutines_core);
+                                m11562constructorimpl$default = InlineList.m11567plusFjFbRPM(m11562constructorimpl$default, state$kotlinx_coroutines_core);
                                 channelSegment.onCancelledRequest(i, true);
                                 break;
                             }
@@ -2377,13 +2184,13 @@ public class BufferedChannel<E> implements Channel<E> {
             }
             channelSegment = (ChannelSegment) channelSegment.getPrev();
         }
-        if (m11561constructorimpl$default != null) {
-            if (!(m11561constructorimpl$default instanceof ArrayList)) {
-                resumeReceiverOnClosedChannel((Waiter) m11561constructorimpl$default);
+        if (m11562constructorimpl$default != null) {
+            if (!(m11562constructorimpl$default instanceof ArrayList)) {
+                resumeReceiverOnClosedChannel((Waiter) m11562constructorimpl$default);
                 return;
             }
-            Intrinsics.checkNotNull(m11561constructorimpl$default, "null cannot be cast to non-null type java.util.ArrayList<E of kotlinx.coroutines.internal.InlineList>");
-            ArrayList arrayList = (ArrayList) m11561constructorimpl$default;
+            Intrinsics.checkNotNull(m11562constructorimpl$default, "null cannot be cast to non-null type java.util.ArrayList<E of kotlinx.coroutines.internal.InlineList>");
+            ArrayList arrayList = (ArrayList) m11562constructorimpl$default;
             for (int size = arrayList.size() - 1; -1 < size; size--) {
                 resumeReceiverOnClosedChannel((Waiter) arrayList.get(size));
             }
@@ -2401,14 +2208,14 @@ public class BufferedChannel<E> implements Channel<E> {
     private final void resumeWaiterOnClosedChannel(Waiter waiter, boolean z) {
         if (waiter instanceof SendBroadcast) {
             Result.Companion companion = Result.Companion;
-            ((SendBroadcast) waiter).getCont().resumeWith(Result.m9974constructorimpl(false));
+            ((SendBroadcast) waiter).getCont().resumeWith(Result.m9975constructorimpl(false));
         } else if (waiter instanceof CancellableContinuation) {
             Continuation continuation = (Continuation) waiter;
             Result.Companion companion2 = Result.Companion;
-            continuation.resumeWith(Result.m9974constructorimpl(ResultKt.createFailure(z ? getReceiveException() : getSendException())));
+            continuation.resumeWith(Result.m9975constructorimpl(ResultKt.createFailure(z ? getReceiveException() : getSendException())));
         } else if (waiter instanceof ReceiveCatching) {
             Result.Companion companion3 = Result.Companion;
-            ((ReceiveCatching) waiter).cont.resumeWith(Result.m9974constructorimpl(ChannelResult.m11522boximpl(ChannelResult.Companion.m11535closedJP2dKIU(getCloseCause()))));
+            ((ReceiveCatching) waiter).cont.resumeWith(Result.m9975constructorimpl(ChannelResult.m11523boximpl(ChannelResult.Companion.m11536closedJP2dKIU(getCloseCause()))));
         } else if (waiter instanceof BufferedChannelIterator) {
             ((BufferedChannelIterator) waiter).tryResumeHasNextOnClosedChannel();
         } else if (!(waiter instanceof SelectInstance)) {
@@ -2418,17 +2225,16 @@ public class BufferedChannel<E> implements Channel<E> {
         }
     }
 
-    @Override // kotlinx.coroutines.channels.SendChannel
+    @Override
     public boolean isClosedForSend() {
         return isClosedForSend0(sendersAndCloseStatus$volatile$FU.get(this));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final boolean isClosedForSend0(long j) {
         return isClosed(j, false);
     }
 
-    @Override // kotlinx.coroutines.channels.ReceiveChannel
+    @Override
     public boolean isClosedForReceive() {
         return isClosedForReceive0(sendersAndCloseStatus$volatile$FU.get(this));
     }
@@ -2453,7 +2259,7 @@ public class BufferedChannel<E> implements Channel<E> {
         }
     }
 
-    @Override // kotlinx.coroutines.channels.ReceiveChannel
+    @Override
     public boolean isEmpty() {
         if (isClosedForReceive() || hasElements$kotlinx_coroutines_core()) {
             return false;
@@ -2526,7 +2332,6 @@ public class BufferedChannel<E> implements Channel<E> {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final ChannelSegment<E> findSegmentSend(long j, ChannelSegment<E> channelSegment) {
         Object findSegmentInternal;
         AtomicReferenceFieldUpdater atomicReferenceFieldUpdater = sendSegment$volatile$FU;
@@ -2534,34 +2339,34 @@ public class BufferedChannel<E> implements Channel<E> {
         Function2 function2 = (Function2) BufferedChannelKt.createSegmentFunction();
         loop0: while (true) {
             findSegmentInternal = ConcurrentLinkedListKt.findSegmentInternal(channelSegment2, j, function2);
-            if (!SegmentOrClosed.m11578isClosedimpl(findSegmentInternal)) {
-                Segment m11576getSegmentimpl = SegmentOrClosed.m11576getSegmentimpl(findSegmentInternal);
+            if (!SegmentOrClosed.m11579isClosedimpl(findSegmentInternal)) {
+                Segment m11577getSegmentimpl = SegmentOrClosed.m11577getSegmentimpl(findSegmentInternal);
                 while (true) {
                     Segment segment = (Segment) atomicReferenceFieldUpdater.get(this);
-                    if (segment.id >= m11576getSegmentimpl.id) {
+                    if (segment.id >= m11577getSegmentimpl.id) {
                         break loop0;
-                    } else if (!m11576getSegmentimpl.tryIncPointers$kotlinx_coroutines_core()) {
+                    } else if (!m11577getSegmentimpl.tryIncPointers$kotlinx_coroutines_core()) {
                         break;
-                    } else if (AbstractResolvableFuture$SafeAtomicHelper$$ExternalSyntheticBackportWithForwarding0.m(atomicReferenceFieldUpdater, this, segment, m11576getSegmentimpl)) {
+                    } else if (AbstractResolvableFuture$SafeAtomicHelper$$ExternalSyntheticBackportWithForwarding0.m(atomicReferenceFieldUpdater, this, segment, m11577getSegmentimpl)) {
                         if (segment.decPointers$kotlinx_coroutines_core()) {
                             segment.remove();
                         }
-                    } else if (m11576getSegmentimpl.decPointers$kotlinx_coroutines_core()) {
-                        m11576getSegmentimpl.remove();
+                    } else if (m11577getSegmentimpl.decPointers$kotlinx_coroutines_core()) {
+                        m11577getSegmentimpl.remove();
                     }
                 }
             } else {
                 break;
             }
         }
-        if (SegmentOrClosed.m11578isClosedimpl(findSegmentInternal)) {
+        if (SegmentOrClosed.m11579isClosedimpl(findSegmentInternal)) {
             completeCloseOrCancel();
             if (channelSegment.id * BufferedChannelKt.SEGMENT_SIZE < getReceiversCounter$kotlinx_coroutines_core()) {
                 channelSegment.cleanPrev();
             }
             return null;
         }
-        ChannelSegment<E> channelSegment3 = (ChannelSegment) SegmentOrClosed.m11576getSegmentimpl(findSegmentInternal);
+        ChannelSegment<E> channelSegment3 = (ChannelSegment) SegmentOrClosed.m11577getSegmentimpl(findSegmentInternal);
         if (channelSegment3.id > j) {
             updateSendersCounterIfLower(channelSegment3.id * BufferedChannelKt.SEGMENT_SIZE);
             if (channelSegment3.id * BufferedChannelKt.SEGMENT_SIZE < getReceiversCounter$kotlinx_coroutines_core()) {
@@ -2575,7 +2380,6 @@ public class BufferedChannel<E> implements Channel<E> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final ChannelSegment<E> findSegmentReceive(long j, ChannelSegment<E> channelSegment) {
         Object findSegmentInternal;
         AtomicReferenceFieldUpdater atomicReferenceFieldUpdater = receiveSegment$volatile$FU;
@@ -2583,34 +2387,34 @@ public class BufferedChannel<E> implements Channel<E> {
         Function2 function2 = (Function2) BufferedChannelKt.createSegmentFunction();
         loop0: while (true) {
             findSegmentInternal = ConcurrentLinkedListKt.findSegmentInternal(channelSegment2, j, function2);
-            if (!SegmentOrClosed.m11578isClosedimpl(findSegmentInternal)) {
-                Segment m11576getSegmentimpl = SegmentOrClosed.m11576getSegmentimpl(findSegmentInternal);
+            if (!SegmentOrClosed.m11579isClosedimpl(findSegmentInternal)) {
+                Segment m11577getSegmentimpl = SegmentOrClosed.m11577getSegmentimpl(findSegmentInternal);
                 while (true) {
                     Segment segment = (Segment) atomicReferenceFieldUpdater.get(this);
-                    if (segment.id >= m11576getSegmentimpl.id) {
+                    if (segment.id >= m11577getSegmentimpl.id) {
                         break loop0;
-                    } else if (!m11576getSegmentimpl.tryIncPointers$kotlinx_coroutines_core()) {
+                    } else if (!m11577getSegmentimpl.tryIncPointers$kotlinx_coroutines_core()) {
                         break;
-                    } else if (AbstractResolvableFuture$SafeAtomicHelper$$ExternalSyntheticBackportWithForwarding0.m(atomicReferenceFieldUpdater, this, segment, m11576getSegmentimpl)) {
+                    } else if (AbstractResolvableFuture$SafeAtomicHelper$$ExternalSyntheticBackportWithForwarding0.m(atomicReferenceFieldUpdater, this, segment, m11577getSegmentimpl)) {
                         if (segment.decPointers$kotlinx_coroutines_core()) {
                             segment.remove();
                         }
-                    } else if (m11576getSegmentimpl.decPointers$kotlinx_coroutines_core()) {
-                        m11576getSegmentimpl.remove();
+                    } else if (m11577getSegmentimpl.decPointers$kotlinx_coroutines_core()) {
+                        m11577getSegmentimpl.remove();
                     }
                 }
             } else {
                 break;
             }
         }
-        if (SegmentOrClosed.m11578isClosedimpl(findSegmentInternal)) {
+        if (SegmentOrClosed.m11579isClosedimpl(findSegmentInternal)) {
             completeCloseOrCancel();
             if (channelSegment.id * BufferedChannelKt.SEGMENT_SIZE < getSendersCounter$kotlinx_coroutines_core()) {
                 channelSegment.cleanPrev();
             }
             return null;
         }
-        ChannelSegment<E> channelSegment3 = (ChannelSegment) SegmentOrClosed.m11576getSegmentimpl(findSegmentInternal);
+        ChannelSegment<E> channelSegment3 = (ChannelSegment) SegmentOrClosed.m11577getSegmentimpl(findSegmentInternal);
         if (!isRendezvousOrUnlimited() && j <= getBufferEndCounter() / BufferedChannelKt.SEGMENT_SIZE) {
             AtomicReferenceFieldUpdater atomicReferenceFieldUpdater2 = bufferEndSegment$volatile$FU;
             ChannelSegment<E> channelSegment4 = channelSegment3;
@@ -2647,33 +2451,33 @@ public class BufferedChannel<E> implements Channel<E> {
         Function2 function2 = (Function2) BufferedChannelKt.createSegmentFunction();
         loop0: while (true) {
             findSegmentInternal = ConcurrentLinkedListKt.findSegmentInternal(channelSegment2, j, function2);
-            if (!SegmentOrClosed.m11578isClosedimpl(findSegmentInternal)) {
-                Segment m11576getSegmentimpl = SegmentOrClosed.m11576getSegmentimpl(findSegmentInternal);
+            if (!SegmentOrClosed.m11579isClosedimpl(findSegmentInternal)) {
+                Segment m11577getSegmentimpl = SegmentOrClosed.m11577getSegmentimpl(findSegmentInternal);
                 while (true) {
                     Segment segment = (Segment) atomicReferenceFieldUpdater.get(this);
-                    if (segment.id >= m11576getSegmentimpl.id) {
+                    if (segment.id >= m11577getSegmentimpl.id) {
                         break loop0;
-                    } else if (!m11576getSegmentimpl.tryIncPointers$kotlinx_coroutines_core()) {
+                    } else if (!m11577getSegmentimpl.tryIncPointers$kotlinx_coroutines_core()) {
                         break;
-                    } else if (AbstractResolvableFuture$SafeAtomicHelper$$ExternalSyntheticBackportWithForwarding0.m(atomicReferenceFieldUpdater, this, segment, m11576getSegmentimpl)) {
+                    } else if (AbstractResolvableFuture$SafeAtomicHelper$$ExternalSyntheticBackportWithForwarding0.m(atomicReferenceFieldUpdater, this, segment, m11577getSegmentimpl)) {
                         if (segment.decPointers$kotlinx_coroutines_core()) {
                             segment.remove();
                         }
-                    } else if (m11576getSegmentimpl.decPointers$kotlinx_coroutines_core()) {
-                        m11576getSegmentimpl.remove();
+                    } else if (m11577getSegmentimpl.decPointers$kotlinx_coroutines_core()) {
+                        m11577getSegmentimpl.remove();
                     }
                 }
             } else {
                 break;
             }
         }
-        if (SegmentOrClosed.m11578isClosedimpl(findSegmentInternal)) {
+        if (SegmentOrClosed.m11579isClosedimpl(findSegmentInternal)) {
             completeCloseOrCancel();
             moveSegmentBufferEndToSpecifiedOrLast(j, channelSegment);
             incCompletedExpandBufferAttempts$default(this, 0L, 1, null);
             return null;
         }
-        ChannelSegment<E> channelSegment3 = (ChannelSegment) SegmentOrClosed.m11576getSegmentimpl(findSegmentInternal);
+        ChannelSegment<E> channelSegment3 = (ChannelSegment) SegmentOrClosed.m11577getSegmentimpl(findSegmentInternal);
         if (channelSegment3.id > j) {
             if (bufferEnd$volatile$FU.compareAndSet(this, j2 + 1, BufferedChannelKt.SEGMENT_SIZE * channelSegment3.id)) {
                 incCompletedExpandBufferAttempts((channelSegment3.id * BufferedChannelKt.SEGMENT_SIZE) - j2);
@@ -2688,43 +2492,65 @@ public class BufferedChannel<E> implements Channel<E> {
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:38:0x0011, code lost:
-        continue;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private final void moveSegmentBufferEndToSpecifiedOrLast(long j, ChannelSegment<E> channelSegment) {
-        ChannelSegment<E> channelSegment2;
-        ChannelSegment<E> channelSegment3;
-        while (channelSegment.id < j && (channelSegment3 = (ChannelSegment) channelSegment.getNext()) != null) {
-            channelSegment = channelSegment3;
-        }
-        while (true) {
-            if (!channelSegment.isRemoved() || (channelSegment2 = (ChannelSegment) channelSegment.getNext()) == null) {
-                AtomicReferenceFieldUpdater atomicReferenceFieldUpdater = bufferEndSegment$volatile$FU;
-                ChannelSegment<E> channelSegment4 = channelSegment;
-                while (true) {
-                    Segment segment = (Segment) atomicReferenceFieldUpdater.get(this);
-                    if (segment.id >= channelSegment4.id) {
-                        return;
-                    }
-                    if (!channelSegment4.tryIncPointers$kotlinx_coroutines_core()) {
-                        break;
-                    } else if (AbstractResolvableFuture$SafeAtomicHelper$$ExternalSyntheticBackportWithForwarding0.m(atomicReferenceFieldUpdater, this, segment, channelSegment4)) {
-                        if (segment.decPointers$kotlinx_coroutines_core()) {
-                            segment.remove();
-                            return;
-                        }
-                        return;
-                    } else if (channelSegment4.decPointers$kotlinx_coroutines_core()) {
-                        channelSegment4.remove();
-                    }
-                }
-            } else {
-                channelSegment = channelSegment2;
-            }
-        }
+    private final void moveSegmentBufferEndToSpecifiedOrLast(long r6, kotlinx.coroutines.channels.ChannelSegment<E> r8) {
+        /*
+            r5 = this;
+        L0:
+            long r0 = r8.id
+            int r0 = (r0 > r6 ? 1 : (r0 == r6 ? 0 : -1))
+            if (r0 >= 0) goto L11
+            kotlinx.coroutines.internal.ConcurrentLinkedListNode r0 = r8.getNext()
+            kotlinx.coroutines.channels.ChannelSegment r0 = (kotlinx.coroutines.channels.ChannelSegment) r0
+            if (r0 != 0) goto Lf
+            goto L11
+        Lf:
+            r8 = r0
+            goto L0
+        L11:
+            boolean r6 = r8.isRemoved()
+            if (r6 == 0) goto L22
+            kotlinx.coroutines.internal.ConcurrentLinkedListNode r6 = r8.getNext()
+            kotlinx.coroutines.channels.ChannelSegment r6 = (kotlinx.coroutines.channels.ChannelSegment) r6
+            if (r6 != 0) goto L20
+            goto L22
+        L20:
+            r8 = r6
+            goto L11
+        L22:
+            java.util.concurrent.atomic.AtomicReferenceFieldUpdater r6 = getBufferEndSegment$volatile$FU()
+            r7 = r8
+            kotlinx.coroutines.internal.Segment r7 = (kotlinx.coroutines.internal.Segment) r7
+        L29:
+            java.lang.Object r0 = r6.get(r5)
+            kotlinx.coroutines.internal.Segment r0 = (kotlinx.coroutines.internal.Segment) r0
+            long r1 = r0.id
+            long r3 = r7.id
+            int r1 = (r1 > r3 ? 1 : (r1 == r3 ? 0 : -1))
+            if (r1 < 0) goto L38
+            return
+        L38:
+            boolean r1 = r7.tryIncPointers$kotlinx_coroutines_core()
+            if (r1 != 0) goto L3f
+            goto L11
+        L3f:
+            boolean r1 = androidx.concurrent.futures.AbstractResolvableFuture$SafeAtomicHelper$$ExternalSyntheticBackportWithForwarding0.m(r6, r5, r0, r7)
+            if (r1 == 0) goto L4f
+            boolean r5 = r0.decPointers$kotlinx_coroutines_core()
+            if (r5 == 0) goto L4e
+            r0.remove()
+        L4e:
+            return
+        L4f:
+            boolean r0 = r7.decPointers$kotlinx_coroutines_core()
+            if (r0 == 0) goto L29
+            r7.remove()
+            goto L29
+        */
+        throw new UnsupportedOperationException("Method not decompiled: kotlinx.coroutines.channels.BufferedChannel.moveSegmentBufferEndToSpecifiedOrLast(long, kotlinx.coroutines.channels.ChannelSegment):void");
     }
 
     private final void updateSendersCounterIfLower(long j) {
@@ -2762,413 +2588,79 @@ public class BufferedChannel<E> implements Channel<E> {
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:90:0x01e5, code lost:
-        r3 = (kotlinx.coroutines.channels.ChannelSegment) r3.getNext();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:91:0x01ec, code lost:
-        if (r3 != null) goto L109;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:108:0x01e5 A[EDGE_INSN: B:108:0x01e5->B:90:0x01e5 ?: BREAK  , SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:28:0x00d0  */
-    /* JADX WARN: Removed duplicated region for block: B:94:0x01f7  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public String toString() {
-        int i;
-        int i2;
-        Symbol symbol;
-        String str;
-        Symbol symbol2;
-        Symbol symbol3;
-        Symbol symbol4;
-        Symbol symbol5;
-        Symbol symbol6;
-        Symbol symbol7;
-        ChannelSegment channelSegment;
-        StringBuilder sb = new StringBuilder();
-        int i3 = (int) (sendersAndCloseStatus$volatile$FU.get(this) >> 60);
-        if (i3 == 2) {
-            sb.append("closed,");
-        } else if (i3 == 3) {
-            sb.append("cancelled,");
-        }
-        sb.append("capacity=" + this.capacity + AbstractJsonLexerKt.COMMA);
-        sb.append("data=[");
-        int i4 = 0;
-        ChannelSegment[] channelSegmentArr = {receiveSegment$volatile$FU.get(this), sendSegment$volatile$FU.get(this), bufferEndSegment$volatile$FU.get(this)};
-        ArrayList arrayList = new ArrayList();
-        for (Object obj : CollectionsKt.listOf((Object[]) channelSegmentArr)) {
-            ChannelSegment channelSegment2 = (ChannelSegment) obj;
-            channelSegment = BufferedChannelKt.NULL_SEGMENT;
-            if (channelSegment2 != channelSegment) {
-                arrayList.add(obj);
-            }
-        }
-        Iterator it = arrayList.iterator();
-        if (!it.hasNext()) {
-            throw new NoSuchElementException();
-        }
-        Object next = it.next();
-        if (!it.hasNext()) {
-            ChannelSegment channelSegment3 = (ChannelSegment) next;
-            long receiversCounter$kotlinx_coroutines_core = getReceiversCounter$kotlinx_coroutines_core();
-            long sendersCounter$kotlinx_coroutines_core = getSendersCounter$kotlinx_coroutines_core();
-            loop2: while (true) {
-                i = BufferedChannelKt.SEGMENT_SIZE;
-                i2 = i4;
-                while (true) {
-                    if (i2 >= i) {
-                        break;
-                    }
-                    long j = (channelSegment3.id * BufferedChannelKt.SEGMENT_SIZE) + i2;
-                    int i5 = (j > sendersCounter$kotlinx_coroutines_core ? 1 : (j == sendersCounter$kotlinx_coroutines_core ? 0 : -1));
-                    if (i5 >= 0 && j >= receiversCounter$kotlinx_coroutines_core) {
-                        break loop2;
-                    }
-                    Object state$kotlinx_coroutines_core = channelSegment3.getState$kotlinx_coroutines_core(i2);
-                    Object element$kotlinx_coroutines_core = channelSegment3.getElement$kotlinx_coroutines_core(i2);
-                    if (state$kotlinx_coroutines_core instanceof CancellableContinuation) {
-                        if (sendersCounter$kotlinx_coroutines_core <= j && j < receiversCounter$kotlinx_coroutines_core) {
-                            str = "receive";
-                        } else if (receiversCounter$kotlinx_coroutines_core <= j && i5 < 0) {
-                            str = "send";
-                        } else {
-                            str = "cont";
-                        }
-                    } else if (state$kotlinx_coroutines_core instanceof SelectInstance) {
-                        if (sendersCounter$kotlinx_coroutines_core <= j && j < receiversCounter$kotlinx_coroutines_core) {
-                            str = "onReceive";
-                        } else if (receiversCounter$kotlinx_coroutines_core <= j && i5 < 0) {
-                            str = "onSend";
-                        } else {
-                            str = "select";
-                        }
-                    } else if (state$kotlinx_coroutines_core instanceof ReceiveCatching) {
-                        str = "receiveCatching";
-                    } else if (state$kotlinx_coroutines_core instanceof SendBroadcast) {
-                        str = "sendBroadcast";
-                    } else if (state$kotlinx_coroutines_core instanceof WaiterEB) {
-                        str = "EB(" + state$kotlinx_coroutines_core + ')';
-                    } else {
-                        symbol = BufferedChannelKt.RESUMING_BY_RCV;
-                        if (!Intrinsics.areEqual(state$kotlinx_coroutines_core, symbol)) {
-                            symbol2 = BufferedChannelKt.RESUMING_BY_EB;
-                            if (!Intrinsics.areEqual(state$kotlinx_coroutines_core, symbol2)) {
-                                if (state$kotlinx_coroutines_core != null) {
-                                    symbol3 = BufferedChannelKt.IN_BUFFER;
-                                    if (!Intrinsics.areEqual(state$kotlinx_coroutines_core, symbol3)) {
-                                        symbol4 = BufferedChannelKt.DONE_RCV;
-                                        if (!Intrinsics.areEqual(state$kotlinx_coroutines_core, symbol4)) {
-                                            symbol5 = BufferedChannelKt.POISONED;
-                                            if (!Intrinsics.areEqual(state$kotlinx_coroutines_core, symbol5)) {
-                                                symbol6 = BufferedChannelKt.INTERRUPTED_RCV;
-                                                if (!Intrinsics.areEqual(state$kotlinx_coroutines_core, symbol6)) {
-                                                    symbol7 = BufferedChannelKt.INTERRUPTED_SEND;
-                                                    if (!Intrinsics.areEqual(state$kotlinx_coroutines_core, symbol7) && !Intrinsics.areEqual(state$kotlinx_coroutines_core, BufferedChannelKt.getCHANNEL_CLOSED())) {
-                                                        str = state$kotlinx_coroutines_core.toString();
-                                                    }
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-                                i2++;
-                            }
-                        }
-                        str = "resuming_sender";
-                    }
-                    if (element$kotlinx_coroutines_core != null) {
-                        sb.append("(" + str + AbstractJsonLexerKt.COMMA + element$kotlinx_coroutines_core + "),");
-                    } else {
-                        sb.append(str + AbstractJsonLexerKt.COMMA);
-                    }
-                    i2++;
-                }
-                i4 = 0;
-            }
-            if (StringsKt.last(sb) == ',') {
-                Intrinsics.checkNotNullExpressionValue(sb.deleteCharAt(sb.length() - 1), "deleteCharAt(...)");
-            }
-            sb.append("]");
-            return sb.toString();
-        }
-        long j2 = ((ChannelSegment) next).id;
-        do {
-            Object next2 = it.next();
-            long j3 = ((ChannelSegment) next2).id;
-            if (j2 > j3) {
-                next = next2;
-                j2 = j3;
-            }
-        } while (it.hasNext());
-        ChannelSegment channelSegment32 = (ChannelSegment) next;
-        long receiversCounter$kotlinx_coroutines_core2 = getReceiversCounter$kotlinx_coroutines_core();
-        long sendersCounter$kotlinx_coroutines_core2 = getSendersCounter$kotlinx_coroutines_core();
-        loop2: while (true) {
-            i = BufferedChannelKt.SEGMENT_SIZE;
-            i2 = i4;
-            while (true) {
-                if (i2 >= i) {
-                }
-                i2++;
-            }
-            i4 = 0;
-        }
-        if (StringsKt.last(sb) == ',') {
-        }
-        sb.append("]");
-        return sb.toString();
+    public java.lang.String toString() {
+        /*
+            Method dump skipped, instructions count: 536
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: kotlinx.coroutines.channels.BufferedChannel.toString():java.lang.String");
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:33:0x017f  */
-    /* JADX WARN: Removed duplicated region for block: B:34:0x0182  */
-    /* JADX WARN: Removed duplicated region for block: B:37:0x019d  */
-    /* JADX WARN: Removed duplicated region for block: B:38:0x01a2  */
-    /* JADX WARN: Removed duplicated region for block: B:41:0x01b7  */
-    /* JADX WARN: Removed duplicated region for block: B:60:0x0235  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final String toStringDebug$kotlinx_coroutines_core() {
-        ChannelSegment channelSegment;
-        int i;
-        int i2;
-        String str;
-        ChannelSegment channelSegment2;
-        StringBuilder sb = new StringBuilder();
-        sb.append("S=" + getSendersCounter$kotlinx_coroutines_core() + ",R=" + getReceiversCounter$kotlinx_coroutines_core() + ",B=" + getBufferEndCounter() + ",B'=" + completedExpandBuffersAndPauseFlag$volatile$FU.get(this) + ",C=" + ((int) (sendersAndCloseStatus$volatile$FU.get(this) >> 60)) + AbstractJsonLexerKt.COMMA);
-        int i3 = (int) (sendersAndCloseStatus$volatile$FU.get(this) >> 60);
-        if (i3 == 1) {
-            sb.append("CANCELLATION_STARTED,");
-        } else if (i3 == 2) {
-            sb.append("CLOSED,");
-        } else if (i3 == 3) {
-            sb.append("CANCELLED,");
-        }
-        sb.append("SEND_SEGM=" + DebugStringsKt.getHexAddress(sendSegment$volatile$FU.get(this)) + ",RCV_SEGM=" + DebugStringsKt.getHexAddress(receiveSegment$volatile$FU.get(this)));
-        if (!isRendezvousOrUnlimited()) {
-            sb.append(",EB_SEGM=" + DebugStringsKt.getHexAddress(bufferEndSegment$volatile$FU.get(this)));
-        }
-        sb.append("  ");
-        ChannelSegment[] channelSegmentArr = {receiveSegment$volatile$FU.get(this), sendSegment$volatile$FU.get(this), bufferEndSegment$volatile$FU.get(this)};
-        ArrayList arrayList = new ArrayList();
-        for (Object obj : CollectionsKt.listOf((Object[]) channelSegmentArr)) {
-            ChannelSegment channelSegment3 = (ChannelSegment) obj;
-            channelSegment2 = BufferedChannelKt.NULL_SEGMENT;
-            if (channelSegment3 != channelSegment2) {
-                arrayList.add(obj);
-            }
-        }
-        Iterator it = arrayList.iterator();
-        if (!it.hasNext()) {
-            throw new NoSuchElementException();
-        }
-        Object next = it.next();
-        if (!it.hasNext()) {
-            channelSegment = (ChannelSegment) next;
-            do {
-                StringBuilder append = new StringBuilder().append(DebugStringsKt.getHexAddress(channelSegment)).append("=[").append(!channelSegment.isRemoved() ? "*" : "").append(channelSegment.id).append(",prev=");
-                ChannelSegment channelSegment4 = (ChannelSegment) channelSegment.getPrev();
-                sb.append(append.append(channelSegment4 == null ? DebugStringsKt.getHexAddress(channelSegment4) : null).append(AbstractJsonLexerKt.COMMA).toString());
-                i = BufferedChannelKt.SEGMENT_SIZE;
-                for (i2 = 0; i2 < i; i2++) {
-                    Object state$kotlinx_coroutines_core = channelSegment.getState$kotlinx_coroutines_core(i2);
-                    Object element$kotlinx_coroutines_core = channelSegment.getElement$kotlinx_coroutines_core(i2);
-                    if (state$kotlinx_coroutines_core instanceof CancellableContinuation) {
-                        str = "cont";
-                    } else if (state$kotlinx_coroutines_core instanceof SelectInstance) {
-                        str = "select";
-                    } else if (state$kotlinx_coroutines_core instanceof ReceiveCatching) {
-                        str = "receiveCatching";
-                    } else if (state$kotlinx_coroutines_core instanceof SendBroadcast) {
-                        str = "send(broadcast)";
-                    } else {
-                        str = state$kotlinx_coroutines_core instanceof WaiterEB ? "EB(" + state$kotlinx_coroutines_core + ')' : String.valueOf(state$kotlinx_coroutines_core);
-                    }
-                    sb.append("[" + i2 + "]=(" + str + AbstractJsonLexerKt.COMMA + element$kotlinx_coroutines_core + "),");
-                }
-                StringBuilder sb2 = new StringBuilder("next=");
-                ChannelSegment channelSegment5 = (ChannelSegment) channelSegment.getNext();
-                sb.append(sb2.append(channelSegment5 != null ? DebugStringsKt.getHexAddress(channelSegment5) : null).append("]  ").toString());
-                channelSegment = (ChannelSegment) channelSegment.getNext();
-            } while (channelSegment != null);
-            return sb.toString();
-        }
-        long j = ((ChannelSegment) next).id;
-        do {
-            Object next2 = it.next();
-            long j2 = ((ChannelSegment) next2).id;
-            if (j > j2) {
-                next = next2;
-                j = j2;
-            }
-        } while (it.hasNext());
-        channelSegment = (ChannelSegment) next;
-        do {
-            StringBuilder append2 = new StringBuilder().append(DebugStringsKt.getHexAddress(channelSegment)).append("=[").append(!channelSegment.isRemoved() ? "*" : "").append(channelSegment.id).append(",prev=");
-            ChannelSegment channelSegment42 = (ChannelSegment) channelSegment.getPrev();
-            sb.append(append2.append(channelSegment42 == null ? DebugStringsKt.getHexAddress(channelSegment42) : null).append(AbstractJsonLexerKt.COMMA).toString());
-            i = BufferedChannelKt.SEGMENT_SIZE;
-            while (i2 < i) {
-            }
-            StringBuilder sb22 = new StringBuilder("next=");
-            ChannelSegment channelSegment52 = (ChannelSegment) channelSegment.getNext();
-            sb.append(sb22.append(channelSegment52 != null ? DebugStringsKt.getHexAddress(channelSegment52) : null).append("]  ").toString());
-            channelSegment = (ChannelSegment) channelSegment.getNext();
-        } while (channelSegment != null);
-        return sb.toString();
+    public final java.lang.String toStringDebug$kotlinx_coroutines_core() {
+        /*
+            Method dump skipped, instructions count: 606
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: kotlinx.coroutines.channels.BufferedChannel.toStringDebug$kotlinx_coroutines_core():java.lang.String");
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:30:0x00d1 A[LOOP:2: B:30:0x00d1->B:81:0x01da, LOOP_START, PHI: r1 
-      PHI: (r1v16 kotlinx.coroutines.channels.ChannelSegment) = (r1v14 kotlinx.coroutines.channels.ChannelSegment), (r1v18 kotlinx.coroutines.channels.ChannelSegment) binds: [B:29:0x00cf, B:81:0x01da] A[DONT_GENERATE, DONT_INLINE]] */
-    /* JADX WARN: Removed duplicated region for block: B:83:0x01e7  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
     public final void checkSegmentStructureInvariants() {
-        ChannelSegment channelSegment;
-        Symbol symbol;
-        Symbol symbol2;
-        Symbol symbol3;
-        Symbol symbol4;
-        ChannelSegment channelSegment2;
-        ChannelSegment channelSegment3;
-        if (isRendezvousOrUnlimited()) {
-            Object obj = bufferEndSegment$volatile$FU.get(this);
-            channelSegment3 = BufferedChannelKt.NULL_SEGMENT;
-            if (obj != channelSegment3) {
-                throw new IllegalStateException(("bufferEndSegment must be NULL_SEGMENT for rendezvous and unlimited channels; they do not manipulate it.\nChannel state: " + this).toString());
-            }
-        } else if (((ChannelSegment) receiveSegment$volatile$FU.get(this)).id > ((ChannelSegment) bufferEndSegment$volatile$FU.get(this)).id) {
-            throw new IllegalStateException(("bufferEndSegment should not have lower id than receiveSegment.\nChannel state: " + this).toString());
-        }
-        ChannelSegment[] channelSegmentArr = {receiveSegment$volatile$FU.get(this), sendSegment$volatile$FU.get(this), bufferEndSegment$volatile$FU.get(this)};
-        ArrayList arrayList = new ArrayList();
-        for (Object obj2 : CollectionsKt.listOf((Object[]) channelSegmentArr)) {
-            ChannelSegment channelSegment4 = (ChannelSegment) obj2;
-            channelSegment2 = BufferedChannelKt.NULL_SEGMENT;
-            if (channelSegment4 != channelSegment2) {
-                arrayList.add(obj2);
-            }
-        }
-        Iterator it = arrayList.iterator();
-        if (!it.hasNext()) {
-            throw new NoSuchElementException();
-        }
-        Object next = it.next();
-        if (!it.hasNext()) {
-            channelSegment = (ChannelSegment) next;
-            if (channelSegment.getPrev() == 0) {
-                throw new IllegalStateException(("All processed segments should be unreachable from the data structure, but the `prev` link of the leftmost segment is non-null.\nChannel state: " + this).toString());
-            }
-            while (channelSegment.getNext() != 0) {
-                S next2 = channelSegment.getNext();
-                Intrinsics.checkNotNull(next2);
-                if (((ChannelSegment) next2).getPrev() != 0) {
-                    S next3 = channelSegment.getNext();
-                    Intrinsics.checkNotNull(next3);
-                    if (((ChannelSegment) next3).getPrev() != channelSegment) {
-                        throw new IllegalStateException(("The `segment.next.prev === segment` invariant is violated.\nChannel state: " + this).toString());
-                    }
-                }
-                int i = BufferedChannelKt.SEGMENT_SIZE;
-                int i2 = 0;
-                for (int i3 = 0; i3 < i; i3++) {
-                    Object state$kotlinx_coroutines_core = channelSegment.getState$kotlinx_coroutines_core(i3);
-                    if (!Intrinsics.areEqual(state$kotlinx_coroutines_core, BufferedChannelKt.BUFFERED) && !(state$kotlinx_coroutines_core instanceof Waiter)) {
-                        symbol = BufferedChannelKt.INTERRUPTED_RCV;
-                        if (!Intrinsics.areEqual(state$kotlinx_coroutines_core, symbol)) {
-                            symbol2 = BufferedChannelKt.INTERRUPTED_SEND;
-                            if (!Intrinsics.areEqual(state$kotlinx_coroutines_core, symbol2) && !Intrinsics.areEqual(state$kotlinx_coroutines_core, BufferedChannelKt.getCHANNEL_CLOSED())) {
-                                symbol3 = BufferedChannelKt.POISONED;
-                                if (!Intrinsics.areEqual(state$kotlinx_coroutines_core, symbol3)) {
-                                    symbol4 = BufferedChannelKt.DONE_RCV;
-                                    if (!Intrinsics.areEqual(state$kotlinx_coroutines_core, symbol4)) {
-                                        throw new IllegalStateException(("Unexpected segment cell state: " + state$kotlinx_coroutines_core + ".\nChannel state: " + this).toString());
-                                    }
-                                }
-                                if (channelSegment.getElement$kotlinx_coroutines_core(i3) != null) {
-                                    throw new IllegalStateException("Check failed.");
-                                }
-                            }
-                        }
-                        if (channelSegment.getElement$kotlinx_coroutines_core(i3) != null) {
-                            throw new IllegalStateException("Check failed.");
-                        }
-                        i2++;
-                    }
-                }
-                if (i2 == BufferedChannelKt.SEGMENT_SIZE && channelSegment != receiveSegment$volatile$FU.get(this) && channelSegment != sendSegment$volatile$FU.get(this) && channelSegment != bufferEndSegment$volatile$FU.get(this)) {
-                    throw new IllegalStateException(("Logically removed segment is reachable.\nChannel state: " + this).toString());
-                }
-                S next4 = channelSegment.getNext();
-                Intrinsics.checkNotNull(next4);
-                channelSegment = (ChannelSegment) next4;
-            }
-            return;
-        }
-        long j = ((ChannelSegment) next).id;
-        do {
-            Object next5 = it.next();
-            long j2 = ((ChannelSegment) next5).id;
-            if (j > j2) {
-                next = next5;
-                j = j2;
-            }
-        } while (it.hasNext());
-        channelSegment = (ChannelSegment) next;
-        if (channelSegment.getPrev() == 0) {
-        }
+        /*
+            Method dump skipped, instructions count: 543
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: kotlinx.coroutines.channels.BufferedChannel.checkSegmentStructureInvariants():void");
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final KFunction<Unit> bindCancellationFunResult(Function1<? super E, Unit> function1) {
         return new BufferedChannel$bindCancellationFunResult$1(this);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: onCancellationChannelResultImplDoNotCall-5_sEAP8  reason: not valid java name */
-    public final void m11512onCancellationChannelResultImplDoNotCall5_sEAP8(Throwable th, Object obj, CoroutineContext coroutineContext) {
+    public final void m11513onCancellationChannelResultImplDoNotCall5_sEAP8(Throwable th, Object obj, CoroutineContext coroutineContext) {
         Function1<E, Unit> function1 = this.onUndeliveredElement;
         Intrinsics.checkNotNull(function1);
-        Object m11527getOrNullimpl = ChannelResult.m11527getOrNullimpl(obj);
-        Intrinsics.checkNotNull(m11527getOrNullimpl);
-        OnUndeliveredElementKt.callUndeliveredElement(function1, m11527getOrNullimpl, coroutineContext);
+        Object m11528getOrNullimpl = ChannelResult.m11528getOrNullimpl(obj);
+        Intrinsics.checkNotNull(m11528getOrNullimpl);
+        OnUndeliveredElementKt.callUndeliveredElement(function1, m11528getOrNullimpl, coroutineContext);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final Function3<Throwable, Object, CoroutineContext, Unit> bindCancellationFun(final Function1<? super E, Unit> function1, final E e) {
-        return new Function3() { // from class: kotlinx.coroutines.channels.BufferedChannel$$ExternalSyntheticLambda2
-            @Override // kotlin.jvm.functions.Function3
+        return new Function3() {
+            @Override
             public final Object invoke(Object obj, Object obj2, Object obj3) {
                 return BufferedChannel.bindCancellationFun$lambda$0(Function1.this, e, (Throwable) obj, obj2, (CoroutineContext) obj3);
             }
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit bindCancellationFun$lambda$0(Function1 function1, Object obj, Throwable th, Object obj2, CoroutineContext coroutineContext) {
+    static final Unit bindCancellationFun$lambda$0(Function1 function1, Object obj, Throwable th, Object obj2, CoroutineContext coroutineContext) {
         OnUndeliveredElementKt.callUndeliveredElement(function1, obj, coroutineContext);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final KFunction<Unit> bindCancellationFun(Function1<? super E, Unit> function1) {
         return new BufferedChannel$bindCancellationFun$2(this);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void onCancellationImplDoNotCall(Throwable th, E e, CoroutineContext coroutineContext) {
         Function1<E, Unit> function1 = this.onUndeliveredElement;
         Intrinsics.checkNotNull(function1);
         OnUndeliveredElementKt.callUndeliveredElement(function1, e, coroutineContext);
     }
 
-    static /* synthetic */ <E> Object send$suspendImpl(BufferedChannel<E> bufferedChannel, E e, Continuation<? super Unit> continuation) {
+    static <E> Object send$suspendImpl(BufferedChannel<E> bufferedChannel, E e, Continuation<? super Unit> continuation) {
         ChannelSegment<E> channelSegment;
         ChannelSegment<E> channelSegment2 = (ChannelSegment) sendSegment$volatile$FU.get(bufferedChannel);
         while (true) {
@@ -3235,7 +2727,6 @@ public class BufferedChannel<E> implements Channel<E> {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final Object onClosedSend(E e, Continuation<? super Unit> continuation) {
         UndeliveredElementException callUndeliveredElementCatchingException$default;
         CancellableContinuationImpl cancellableContinuationImpl = new CancellableContinuationImpl(IntrinsicsKt.intercepted(continuation), 1);
@@ -3250,7 +2741,7 @@ public class BufferedChannel<E> implements Channel<E> {
             if (DebugKt.getRECOVER_STACK_TRACES() && (cancellableContinuationImpl3 instanceof CoroutineStackFrame)) {
                 undeliveredElementException = StackTraceRecoveryKt.recoverFromStackFrame(undeliveredElementException, cancellableContinuationImpl3);
             }
-            cancellableContinuationImpl3.resumeWith(Result.m9974constructorimpl(ResultKt.createFailure(undeliveredElementException)));
+            cancellableContinuationImpl3.resumeWith(Result.m9975constructorimpl(ResultKt.createFailure(undeliveredElementException)));
         } else {
             CancellableContinuationImpl cancellableContinuationImpl4 = cancellableContinuationImpl2;
             Throwable sendException = getSendException();
@@ -3258,7 +2749,7 @@ public class BufferedChannel<E> implements Channel<E> {
             if (DebugKt.getRECOVER_STACK_TRACES() && (cancellableContinuationImpl4 instanceof CoroutineStackFrame)) {
                 sendException = StackTraceRecoveryKt.recoverFromStackFrame(sendException, cancellableContinuationImpl4);
             }
-            cancellableContinuationImpl4.resumeWith(Result.m9974constructorimpl(ResultKt.createFailure(sendException)));
+            cancellableContinuationImpl4.resumeWith(Result.m9975constructorimpl(ResultKt.createFailure(sendException)));
         }
         Object result = cancellableContinuationImpl.getResult();
         if (result == IntrinsicsKt.getCOROUTINE_SUSPENDED()) {
@@ -3267,188 +2758,146 @@ public class BufferedChannel<E> implements Channel<E> {
         return result == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? result : Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* JADX WARN: Removed duplicated region for block: B:60:0x0107  */
-    /* JADX WARN: Removed duplicated region for block: B:63:0x0110 A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:64:0x0111  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final Object sendOnNoWaiterSuspend(ChannelSegment<E> channelSegment, int i, E e, long j, Continuation<? super Unit> continuation) {
-        CancellableContinuationImpl cancellableContinuationImpl;
-        Unit unit;
-        Object result;
-        CancellableContinuationImpl orCreateCancellableContinuation = CancellableContinuationKt.getOrCreateCancellableContinuation(IntrinsicsKt.intercepted(continuation));
-        try {
-            CancellableContinuationImpl cancellableContinuationImpl2 = orCreateCancellableContinuation;
-            int updateCellSend = updateCellSend(channelSegment, i, e, j, cancellableContinuationImpl2, false);
-            if (updateCellSend == 0) {
-                channelSegment.cleanPrev();
-                cancellableContinuationImpl = orCreateCancellableContinuation;
-                Result.Companion companion = Result.Companion;
-                unit = Unit.INSTANCE;
-            } else if (updateCellSend != 1) {
-                if (updateCellSend != 2) {
-                    if (updateCellSend != 4) {
-                        if (updateCellSend != 5) {
-                            throw new IllegalStateException("unexpected".toString());
-                        }
-                        channelSegment.cleanPrev();
-                        ChannelSegment channelSegment2 = (ChannelSegment) sendSegment$volatile$FU.get(this);
-                        while (true) {
-                            long andIncrement = sendersAndCloseStatus$volatile$FU.getAndIncrement(this);
-                            long j2 = 1152921504606846975L & andIncrement;
-                            boolean isClosedForSend0 = isClosedForSend0(andIncrement);
-                            long j3 = j2 / BufferedChannelKt.SEGMENT_SIZE;
-                            int i2 = (int) (j2 % BufferedChannelKt.SEGMENT_SIZE);
-                            if (channelSegment2.id != j3) {
-                                ChannelSegment findSegmentSend = findSegmentSend(j3, channelSegment2);
-                                if (findSegmentSend != null) {
-                                    channelSegment2 = findSegmentSend;
-                                } else if (isClosedForSend0) {
-                                    break;
-                                }
-                            }
-                            int updateCellSend2 = updateCellSend(channelSegment2, i2, e, j2, cancellableContinuationImpl2, isClosedForSend0);
-                            if (updateCellSend2 == 0) {
-                                channelSegment2.cleanPrev();
-                                cancellableContinuationImpl = orCreateCancellableContinuation;
-                                Result.Companion companion2 = Result.Companion;
-                                unit = Unit.INSTANCE;
-                                break;
-                            } else if (updateCellSend2 == 1) {
-                                cancellableContinuationImpl = orCreateCancellableContinuation;
-                                Result.Companion companion3 = Result.Companion;
-                                unit = Unit.INSTANCE;
-                                break;
-                            } else if (updateCellSend2 != 2) {
-                                if (updateCellSend2 == 3) {
-                                    throw new IllegalStateException("unexpected".toString());
-                                }
-                                if (updateCellSend2 != 4) {
-                                    if (updateCellSend2 == 5) {
-                                        channelSegment2.cleanPrev();
-                                    }
-                                } else if (j2 < getReceiversCounter$kotlinx_coroutines_core()) {
-                                    channelSegment2.cleanPrev();
-                                }
-                            } else if (isClosedForSend0) {
-                                channelSegment2.onSlotCleaned();
-                            } else {
-                                if (!(cancellableContinuationImpl2 instanceof Waiter)) {
-                                    cancellableContinuationImpl2 = null;
-                                }
-                                if (cancellableContinuationImpl2 != null) {
-                                    prepareSenderForSuspension(cancellableContinuationImpl2, channelSegment2, i2);
-                                }
-                            }
-                        }
-                    } else if (j < getReceiversCounter$kotlinx_coroutines_core()) {
-                        channelSegment.cleanPrev();
-                    }
-                    onClosedSendOnNoWaiterSuspend(e, orCreateCancellableContinuation);
-                } else {
-                    prepareSenderForSuspension(cancellableContinuationImpl2, channelSegment, i);
-                }
-                result = orCreateCancellableContinuation.getResult();
-                if (result == IntrinsicsKt.getCOROUTINE_SUSPENDED()) {
-                    DebugProbesKt.probeCoroutineSuspended(continuation);
-                }
-                return result != IntrinsicsKt.getCOROUTINE_SUSPENDED() ? result : Unit.INSTANCE;
-            } else {
-                cancellableContinuationImpl = orCreateCancellableContinuation;
-                Result.Companion companion4 = Result.Companion;
-                unit = Unit.INSTANCE;
-            }
-            cancellableContinuationImpl.resumeWith(Result.m9974constructorimpl(unit));
-            result = orCreateCancellableContinuation.getResult();
-            if (result == IntrinsicsKt.getCOROUTINE_SUSPENDED()) {
-            }
-            if (result != IntrinsicsKt.getCOROUTINE_SUSPENDED()) {
-            }
-        } catch (Throwable th) {
-            orCreateCancellableContinuation.releaseClaimedReusableContinuation$kotlinx_coroutines_core();
-            throw th;
-        }
+    public final java.lang.Object sendOnNoWaiterSuspend(kotlinx.coroutines.channels.ChannelSegment<E> r17, int r18, E r19, long r20, kotlin.coroutines.Continuation<? super kotlin.Unit> r22) {
+        /*
+            Method dump skipped, instructions count: 281
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: kotlinx.coroutines.channels.BufferedChannel.sendOnNoWaiterSuspend(kotlinx.coroutines.channels.ChannelSegment, int, java.lang.Object, long, kotlin.coroutines.Continuation):java.lang.Object");
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:42:0x00b1, code lost:
-        r14 = kotlin.Result.Companion;
-        r1.resumeWith(kotlin.Result.m9974constructorimpl(kotlin.coroutines.jvm.internal.Boxing.boxBoolean(true)));
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    static /* synthetic */ <E> Object sendBroadcast$suspendImpl(BufferedChannel<E> bufferedChannel, E e, Continuation<? super Boolean> continuation) {
-        ChannelSegment channelSegment;
-        BufferedChannel<E> bufferedChannel2;
-        E e2;
-        CancellableContinuationImpl cancellableContinuationImpl = new CancellableContinuationImpl(IntrinsicsKt.intercepted(continuation), 1);
-        cancellableContinuationImpl.initCancellability();
-        CancellableContinuationImpl cancellableContinuationImpl2 = cancellableContinuationImpl;
-        if (bufferedChannel.onUndeliveredElement != null) {
-            throw new IllegalStateException("the `onUndeliveredElement` feature is unsupported for `sendBroadcast(e)`".toString());
-        }
-        SendBroadcast sendBroadcast = new SendBroadcast(cancellableContinuationImpl2);
-        ChannelSegment channelSegment2 = (ChannelSegment) sendSegment$volatile$FU.get(bufferedChannel);
-        while (true) {
-            long andIncrement = sendersAndCloseStatus$volatile$FU.getAndIncrement(bufferedChannel);
-            long j = andIncrement & 1152921504606846975L;
-            boolean isClosedForSend0 = bufferedChannel.isClosedForSend0(andIncrement);
-            long j2 = j / BufferedChannelKt.SEGMENT_SIZE;
-            int i = (int) (j % BufferedChannelKt.SEGMENT_SIZE);
-            if (channelSegment2.id != j2) {
-                ChannelSegment findSegmentSend = bufferedChannel.findSegmentSend(j2, channelSegment2);
-                if (findSegmentSend != null) {
-                    channelSegment = findSegmentSend;
-                    e2 = e;
-                    bufferedChannel2 = bufferedChannel;
-                } else if (isClosedForSend0) {
-                    break;
-                }
-            } else {
-                channelSegment = channelSegment2;
-                bufferedChannel2 = bufferedChannel;
-                e2 = e;
-            }
-            int updateCellSend = bufferedChannel2.updateCellSend(channelSegment, i, e2, j, sendBroadcast, isClosedForSend0);
-            ChannelSegment channelSegment3 = channelSegment;
-            if (updateCellSend == 0) {
-                channelSegment3.cleanPrev();
-                break;
-            } else if (updateCellSend == 1) {
-                break;
-            } else if (updateCellSend != 2) {
-                if (updateCellSend == 3) {
-                    throw new IllegalStateException("unexpected".toString());
-                }
-                if (updateCellSend != 4) {
-                    if (updateCellSend == 5) {
-                        channelSegment3.cleanPrev();
-                    }
-                    channelSegment2 = channelSegment3;
-                } else if (j < bufferedChannel.getReceiversCounter$kotlinx_coroutines_core()) {
-                    channelSegment3.cleanPrev();
-                }
-            } else if (isClosedForSend0) {
-                channelSegment3.onSlotCleaned();
-            } else {
-                SendBroadcast sendBroadcast2 = sendBroadcast instanceof Waiter ? sendBroadcast : null;
-                if (sendBroadcast2 != null) {
-                    bufferedChannel.prepareSenderForSuspension(sendBroadcast2, channelSegment3, i);
-                }
-            }
-        }
-        Result.Companion companion = Result.Companion;
-        cancellableContinuationImpl2.resumeWith(Result.m9974constructorimpl(Boxing.boxBoolean(false)));
-        Object result = cancellableContinuationImpl.getResult();
-        if (result == IntrinsicsKt.getCOROUTINE_SUSPENDED()) {
-            DebugProbesKt.probeCoroutineSuspended(continuation);
-        }
-        return result;
+    static <E> java.lang.Object sendBroadcast$suspendImpl(kotlinx.coroutines.channels.BufferedChannel<E> r14, E r15, kotlin.coroutines.Continuation<? super java.lang.Boolean> r16) {
+        /*
+            kotlinx.coroutines.CancellableContinuationImpl r0 = new kotlinx.coroutines.CancellableContinuationImpl
+            kotlin.coroutines.Continuation r1 = kotlin.coroutines.intrinsics.IntrinsicsKt.intercepted(r16)
+            r2 = 1
+            r0.<init>(r1, r2)
+            r0.initCancellability()
+            r1 = r0
+            kotlinx.coroutines.CancellableContinuation r1 = (kotlinx.coroutines.CancellableContinuation) r1
+            kotlin.jvm.functions.Function1<E, kotlin.Unit> r3 = r14.onUndeliveredElement
+            if (r3 != 0) goto Lce
+            kotlinx.coroutines.channels.BufferedChannel$SendBroadcast r10 = new kotlinx.coroutines.channels.BufferedChannel$SendBroadcast
+            r10.<init>(r1)
+            java.util.concurrent.atomic.AtomicReferenceFieldUpdater r3 = access$getSendSegment$volatile$FU()
+            java.lang.Object r3 = r3.get(r14)
+            kotlinx.coroutines.channels.ChannelSegment r3 = (kotlinx.coroutines.channels.ChannelSegment) r3
+        L23:
+            java.util.concurrent.atomic.AtomicLongFieldUpdater r4 = access$getSendersAndCloseStatus$volatile$FU()
+            long r4 = r4.getAndIncrement(r14)
+            r6 = 1152921504606846975(0xfffffffffffffff, double:1.2882297539194265E-231)
+            long r8 = r4 & r6
+            boolean r11 = access$isClosedForSend0(r14, r4)
+            int r4 = kotlinx.coroutines.channels.BufferedChannelKt.SEGMENT_SIZE
+            long r4 = (long) r4
+            long r4 = r8 / r4
+            int r6 = kotlinx.coroutines.channels.BufferedChannelKt.SEGMENT_SIZE
+            long r6 = (long) r6
+            long r6 = r8 % r6
+            int r6 = (int) r6
+            long r12 = r3.id
+            int r7 = (r12 > r4 ? 1 : (r12 == r4 ? 0 : -1))
+            r12 = 0
+            if (r7 == 0) goto L55
+            kotlinx.coroutines.channels.ChannelSegment r4 = access$findSegmentSend(r14, r4, r3)
+            if (r4 != 0) goto L51
+            if (r11 == 0) goto L23
+            goto L90
+        L51:
+            r5 = r4
+            r7 = r15
+            r4 = r14
+            goto L58
+        L55:
+            r5 = r3
+            r4 = r14
+            r7 = r15
+        L58:
+            int r3 = access$updateCellSend(r4, r5, r6, r7, r8, r10, r11)
+            r4 = r5
+            if (r3 == 0) goto Lae
+            if (r3 == r2) goto Lb1
+            r7 = 2
+            if (r3 == r7) goto L8b
+            r6 = 3
+            if (r3 == r6) goto L7f
+            r6 = 4
+            if (r3 == r6) goto L73
+            r6 = 5
+            if (r3 == r6) goto L6e
+            goto L71
+        L6e:
+            r4.cleanPrev()
+        L71:
+            r3 = r4
+            goto L23
+        L73:
+            long r14 = r14.getReceiversCounter$kotlinx_coroutines_core()
+            int r14 = (r8 > r14 ? 1 : (r8 == r14 ? 0 : -1))
+            if (r14 >= 0) goto L90
+            r4.cleanPrev()
+            goto L90
+        L7f:
+            java.lang.IllegalStateException r14 = new java.lang.IllegalStateException
+            java.lang.String r15 = "unexpected"
+            java.lang.String r15 = r15.toString()
+            r14.<init>(r15)
+            throw r14
+        L8b:
+            if (r11 == 0) goto La0
+            r4.onSlotCleaned()
+        L90:
+            kotlin.coroutines.Continuation r1 = (kotlin.coroutines.Continuation) r1
+            kotlin.Result$Companion r14 = kotlin.Result.Companion
+            java.lang.Boolean r14 = kotlin.coroutines.jvm.internal.Boxing.boxBoolean(r12)
+            java.lang.Object r14 = kotlin.Result.m9975constructorimpl(r14)
+            r1.resumeWith(r14)
+            goto Lc0
+        La0:
+            boolean r15 = r10 instanceof kotlinx.coroutines.Waiter
+            if (r15 == 0) goto La7
+            kotlinx.coroutines.Waiter r10 = (kotlinx.coroutines.Waiter) r10
+            goto La8
+        La7:
+            r10 = 0
+        La8:
+            if (r10 == 0) goto Lc0
+            access$prepareSenderForSuspension(r14, r10, r4, r6)
+            goto Lc0
+        Lae:
+            r4.cleanPrev()
+        Lb1:
+            kotlin.coroutines.Continuation r1 = (kotlin.coroutines.Continuation) r1
+            kotlin.Result$Companion r14 = kotlin.Result.Companion
+            java.lang.Boolean r14 = kotlin.coroutines.jvm.internal.Boxing.boxBoolean(r2)
+            java.lang.Object r14 = kotlin.Result.m9975constructorimpl(r14)
+            r1.resumeWith(r14)
+        Lc0:
+            java.lang.Object r14 = r0.getResult()
+            java.lang.Object r15 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            if (r14 != r15) goto Lcd
+            kotlin.coroutines.jvm.internal.DebugProbesKt.probeCoroutineSuspended(r16)
+        Lcd:
+            return r14
+        Lce:
+            java.lang.IllegalStateException r14 = new java.lang.IllegalStateException
+            java.lang.String r15 = "the `onUndeliveredElement` feature is unsupported for `sendBroadcast(e)`"
+            java.lang.String r15 = r15.toString()
+            r14.<init>(r15)
+            throw r14
+        */
+        throw new UnsupportedOperationException("Method not decompiled: kotlinx.coroutines.channels.BufferedChannel.sendBroadcast$suspendImpl(kotlinx.coroutines.channels.BufferedChannel, java.lang.Object, kotlin.coroutines.Continuation):java.lang.Object");
     }
 
-    static /* synthetic */ <E> Object receive$suspendImpl(BufferedChannel<E> bufferedChannel, Continuation<? super E> continuation) {
+    static <E> Object receive$suspendImpl(BufferedChannel<E> bufferedChannel, Continuation<? super E> continuation) {
         ChannelSegment<E> channelSegment;
         Symbol symbol;
         Symbol symbol2;
@@ -3493,7 +2942,6 @@ public class BufferedChannel<E> implements Channel<E> {
         throw StackTraceRecoveryKt.recoverStackTrace(bufferedChannel.getReceiveException());
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final Object receiveOnNoWaiterSuspend(ChannelSegment<E> channelSegment, int i, long j, Continuation<? super E> continuation) {
         Symbol symbol;
         Symbol symbol2;
@@ -3582,9 +3030,7 @@ public class BufferedChannel<E> implements Channel<E> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    /* JADX WARN: Multi-variable type inference failed */
-    public void registerSelectForSend(SelectInstance<?> selectInstance, Object obj) {
+    protected void registerSelectForSend(SelectInstance<?> selectInstance, Object obj) {
         ChannelSegment channelSegment;
         ChannelSegment channelSegment2 = (ChannelSegment) sendSegment$volatile$FU.get(this);
         while (true) {
@@ -3648,7 +3094,6 @@ public class BufferedChannel<E> implements Channel<E> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void registerSelectForReceive(SelectInstance<?> selectInstance, Object obj) {
         ChannelSegment channelSegment;
         Symbol symbol;

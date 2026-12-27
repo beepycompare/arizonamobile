@@ -10,9 +10,7 @@ import kotlin.Metadata;
 import kotlin.coroutines.Continuation;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: blur.kt */
 @Metadata(d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0004\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\b\u0007\u0018\u00002\u00020\u0001B\u001b\u0012\b\b\u0002\u0010\u0002\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0003¢\u0006\u0004\b\u0005\u0010\u0006J\u001e\u0010\u000b\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\f2\u0006\u0010\u000e\u001a\u00020\u000fH\u0096@¢\u0006\u0002\u0010\u0010J\u0018\u0010\u0011\u001a\u00020\f2\u0006\u0010\u0012\u001a\u00020\f2\u0006\u0010\u0002\u001a\u00020\u0003H\u0002R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0007\u001a\u00020\bX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nÊ\u0001\f\b\u0014\u0012\b\b\u0015\u0012\u0004\b\u0003\u0010\u0000¨\u0006\u0013"}, d2 = {"Lcom/miami/game/core/design/system/component/coil/blur/CoilBlurTransformation;", "Lcoil3/transform/Transformation;", "radius", "", "sampling", "<init>", "(II)V", "cacheKey", "", "getCacheKey", "()Ljava/lang/String;", "transform", "Landroid/graphics/Bitmap;", "input", "size", "Lcoil3/size/Size;", "(Landroid/graphics/Bitmap;Lcoil3/size/Size;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "stackBlur", "sentBitmap", "design-system", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class CoilBlurTransformation extends Transformation {
     public static final int $stable = 8;
     private final String cacheKey;
@@ -29,16 +27,16 @@ public final class CoilBlurTransformation extends Transformation {
         this.cacheKey = "coil-blur-" + i + "-" + i2;
     }
 
-    public /* synthetic */ CoilBlurTransformation(int i, int i2, int i3, DefaultConstructorMarker defaultConstructorMarker) {
+    public CoilBlurTransformation(int i, int i2, int i3, DefaultConstructorMarker defaultConstructorMarker) {
         this((i3 & 1) != 0 ? 10 : i, (i3 & 2) != 0 ? 2 : i2);
     }
 
-    @Override // coil3.transform.Transformation
+    @Override
     public String getCacheKey() {
         return this.cacheKey;
     }
 
-    @Override // coil3.transform.Transformation
+    @Override
     public Object transform(Bitmap bitmap, Size size, Continuation<? super Bitmap> continuation) {
         Bitmap createBitmap = Bitmap.createBitmap(bitmap.getWidth() / this.sampling, bitmap.getHeight() / this.sampling, Bitmap.Config.ARGB_8888);
         Intrinsics.checkNotNullExpressionValue(createBitmap, "createBitmap(...)");

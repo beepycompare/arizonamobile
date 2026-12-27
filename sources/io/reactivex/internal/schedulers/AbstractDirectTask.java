@@ -6,7 +6,6 @@ import io.reactivex.schedulers.SchedulerRunnableIntrospection;
 import java.util.concurrent.Future;
 import java.util.concurrent.FutureTask;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 abstract class AbstractDirectTask extends AtomicReference<Future<?>> implements Disposable, SchedulerRunnableIntrospection {
     private static final long serialVersionUID = 1811839108042568751L;
     protected final Runnable runnable;
@@ -14,12 +13,11 @@ abstract class AbstractDirectTask extends AtomicReference<Future<?>> implements 
     protected static final FutureTask<Void> FINISHED = new FutureTask<>(Functions.EMPTY_RUNNABLE, null);
     protected static final FutureTask<Void> DISPOSED = new FutureTask<>(Functions.EMPTY_RUNNABLE, null);
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public AbstractDirectTask(Runnable runnable) {
+    AbstractDirectTask(Runnable runnable) {
         this.runnable = runnable;
     }
 
-    @Override // io.reactivex.disposables.Disposable
+    @Override
     public final void dispose() {
         FutureTask<Void> futureTask;
         Future<?> future = get();
@@ -29,7 +27,7 @@ abstract class AbstractDirectTask extends AtomicReference<Future<?>> implements 
         future.cancel(this.runner != Thread.currentThread());
     }
 
-    @Override // io.reactivex.disposables.Disposable
+    @Override
     public final boolean isDisposed() {
         Future<?> future = get();
         return future == FINISHED || future == DISPOSED;
@@ -49,7 +47,7 @@ abstract class AbstractDirectTask extends AtomicReference<Future<?>> implements 
         } while (!compareAndSet(future2, future));
     }
 
-    @Override // io.reactivex.schedulers.SchedulerRunnableIntrospection
+    @Override
     public Runnable getWrappedRunnable() {
         return this.runnable;
     }

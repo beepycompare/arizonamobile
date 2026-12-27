@@ -2,8 +2,6 @@ package com.google.android.gms.measurement.internal;
 
 import android.os.Bundle;
 import java.util.Map;
-/* compiled from: com.google.android.gms:play-services-measurement@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzpj {
     private final long zza;
     private final com.google.android.gms.internal.measurement.zzib zzb;
@@ -15,8 +13,7 @@ public final class zzpj {
     private final long zzh;
     private final int zzi;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public /* synthetic */ zzpj(long j, com.google.android.gms.internal.measurement.zzib zzibVar, String str, Map map, zzls zzlsVar, long j2, long j3, long j4, int i, byte[] bArr) {
+    zzpj(long j, com.google.android.gms.internal.measurement.zzib zzibVar, String str, Map map, zzls zzlsVar, long j2, long j3, long j4, int i, byte[] bArr) {
         this.zza = j;
         this.zzb = zzibVar;
         this.zzc = str;

@@ -12,7 +12,6 @@ import android.view.Window;
 import android.view.WindowManager;
 import android.view.accessibility.AccessibilityEvent;
 import java.util.List;
-/* loaded from: classes.dex */
 public class WindowCallbackWrapper implements Window.Callback {
     final Window.Callback mWrapped;
 
@@ -23,127 +22,127 @@ public class WindowCallbackWrapper implements Window.Callback {
         this.mWrapped = callback;
     }
 
-    @Override // android.view.Window.Callback
+    @Override
     public boolean dispatchKeyEvent(KeyEvent keyEvent) {
         return this.mWrapped.dispatchKeyEvent(keyEvent);
     }
 
-    @Override // android.view.Window.Callback
+    @Override
     public boolean dispatchKeyShortcutEvent(KeyEvent keyEvent) {
         return this.mWrapped.dispatchKeyShortcutEvent(keyEvent);
     }
 
-    @Override // android.view.Window.Callback
+    @Override
     public boolean dispatchTouchEvent(MotionEvent motionEvent) {
         return this.mWrapped.dispatchTouchEvent(motionEvent);
     }
 
-    @Override // android.view.Window.Callback
+    @Override
     public boolean dispatchTrackballEvent(MotionEvent motionEvent) {
         return this.mWrapped.dispatchTrackballEvent(motionEvent);
     }
 
-    @Override // android.view.Window.Callback
+    @Override
     public boolean dispatchGenericMotionEvent(MotionEvent motionEvent) {
         return this.mWrapped.dispatchGenericMotionEvent(motionEvent);
     }
 
-    @Override // android.view.Window.Callback
+    @Override
     public boolean dispatchPopulateAccessibilityEvent(AccessibilityEvent accessibilityEvent) {
         return this.mWrapped.dispatchPopulateAccessibilityEvent(accessibilityEvent);
     }
 
-    @Override // android.view.Window.Callback
+    @Override
     public View onCreatePanelView(int i) {
         return this.mWrapped.onCreatePanelView(i);
     }
 
-    @Override // android.view.Window.Callback
+    @Override
     public boolean onCreatePanelMenu(int i, Menu menu) {
         return this.mWrapped.onCreatePanelMenu(i, menu);
     }
 
-    @Override // android.view.Window.Callback
+    @Override
     public boolean onPreparePanel(int i, View view, Menu menu) {
         return this.mWrapped.onPreparePanel(i, view, menu);
     }
 
-    @Override // android.view.Window.Callback
+    @Override
     public boolean onMenuOpened(int i, Menu menu) {
         return this.mWrapped.onMenuOpened(i, menu);
     }
 
-    @Override // android.view.Window.Callback
+    @Override
     public boolean onMenuItemSelected(int i, MenuItem menuItem) {
         return this.mWrapped.onMenuItemSelected(i, menuItem);
     }
 
-    @Override // android.view.Window.Callback
+    @Override
     public void onWindowAttributesChanged(WindowManager.LayoutParams layoutParams) {
         this.mWrapped.onWindowAttributesChanged(layoutParams);
     }
 
-    @Override // android.view.Window.Callback
+    @Override
     public void onContentChanged() {
         this.mWrapped.onContentChanged();
     }
 
-    @Override // android.view.Window.Callback
+    @Override
     public void onWindowFocusChanged(boolean z) {
         this.mWrapped.onWindowFocusChanged(z);
     }
 
-    @Override // android.view.Window.Callback
+    @Override
     public void onAttachedToWindow() {
         this.mWrapped.onAttachedToWindow();
     }
 
-    @Override // android.view.Window.Callback
+    @Override
     public void onDetachedFromWindow() {
         this.mWrapped.onDetachedFromWindow();
     }
 
-    @Override // android.view.Window.Callback
+    @Override
     public void onPanelClosed(int i, Menu menu) {
         this.mWrapped.onPanelClosed(i, menu);
     }
 
-    @Override // android.view.Window.Callback
+    @Override
     public boolean onSearchRequested(SearchEvent searchEvent) {
         return Api23Impl.onSearchRequested(this.mWrapped, searchEvent);
     }
 
-    @Override // android.view.Window.Callback
+    @Override
     public boolean onSearchRequested() {
         return this.mWrapped.onSearchRequested();
     }
 
-    @Override // android.view.Window.Callback
+    @Override
     public android.view.ActionMode onWindowStartingActionMode(ActionMode.Callback callback) {
         return this.mWrapped.onWindowStartingActionMode(callback);
     }
 
-    @Override // android.view.Window.Callback
+    @Override
     public android.view.ActionMode onWindowStartingActionMode(ActionMode.Callback callback, int i) {
         return Api23Impl.onWindowStartingActionMode(this.mWrapped, callback, i);
     }
 
-    @Override // android.view.Window.Callback
+    @Override
     public void onActionModeStarted(android.view.ActionMode actionMode) {
         this.mWrapped.onActionModeStarted(actionMode);
     }
 
-    @Override // android.view.Window.Callback
+    @Override
     public void onActionModeFinished(android.view.ActionMode actionMode) {
         this.mWrapped.onActionModeFinished(actionMode);
     }
 
-    @Override // android.view.Window.Callback
+    @Override
     public void onProvideKeyboardShortcuts(List<KeyboardShortcutGroup> list, Menu menu, int i) {
         Api24Impl.onProvideKeyboardShortcuts(this.mWrapped, list, menu, i);
     }
 
-    @Override // android.view.Window.Callback
+    @Override
     public void onPointerCaptureChanged(boolean z) {
         Api26Impl.onPointerCaptureChanged(this.mWrapped, z);
     }
@@ -152,7 +151,6 @@ public class WindowCallbackWrapper implements Window.Callback {
         return this.mWrapped;
     }
 
-    /* loaded from: classes.dex */
     static class Api23Impl {
         private Api23Impl() {
         }
@@ -166,7 +164,6 @@ public class WindowCallbackWrapper implements Window.Callback {
         }
     }
 
-    /* loaded from: classes.dex */
     static class Api24Impl {
         private Api24Impl() {
         }
@@ -176,7 +173,6 @@ public class WindowCallbackWrapper implements Window.Callback {
         }
     }
 
-    /* loaded from: classes.dex */
     static class Api26Impl {
         private Api26Impl() {
         }

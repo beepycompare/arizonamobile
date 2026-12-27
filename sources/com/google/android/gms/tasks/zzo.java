@@ -3,20 +3,17 @@ package com.google.android.gms.tasks;
 import java.util.Objects;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.Executor;
-/* compiled from: com.google.android.gms:play-services-tasks@@18.4.0 */
-/* loaded from: classes4.dex */
 final class zzo implements Runnable {
-    final /* synthetic */ Task zza;
-    final /* synthetic */ zzp zzb;
+    final Task zza;
+    final zzp zzb;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzo(zzp zzpVar, Task task) {
+    zzo(zzp zzpVar, Task task) {
         this.zza = task;
         Objects.requireNonNull(zzpVar);
         this.zzb = zzpVar;
     }
 
-    @Override // java.lang.Runnable
+    @Override
     public final void run() {
         try {
             Task then = this.zzb.zzc().then(this.zza.getResult());

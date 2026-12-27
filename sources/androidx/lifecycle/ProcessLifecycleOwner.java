@@ -13,9 +13,7 @@ import kotlin.Metadata;
 import kotlin.jvm.JvmStatic;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: ProcessLifecycleOwner.kt */
 @Metadata(d1 = {"\u0000L\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\r\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\u0018\u0000 '2\u00020\u0001:\u0002'(B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\r\u0010\u0012\u001a\u00020\u0013H\u0000¢\u0006\u0002\b\u0014J\r\u0010\u0015\u001a\u00020\u0013H\u0000¢\u0006\u0002\b\u0016J\r\u0010\u0017\u001a\u00020\u0013H\u0000¢\u0006\u0002\b\u0018J\r\u0010\u0019\u001a\u00020\u0013H\u0000¢\u0006\u0002\b\u001aJ\r\u0010\u001b\u001a\u00020\u0013H\u0000¢\u0006\u0002\b\u001cJ\r\u0010\u001d\u001a\u00020\u0013H\u0000¢\u0006\u0002\b\u001eJ\u0015\u0010\u001f\u001a\u00020\u00132\u0006\u0010 \u001a\u00020!H\u0000¢\u0006\u0002\b\"R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\bX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\bX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\n\u001a\u0004\u0018\u00010\u000bX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u000fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0011X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010#\u001a\u00020$8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b%\u0010&¨\u0006)"}, d2 = {"Landroidx/lifecycle/ProcessLifecycleOwner;", "Landroidx/lifecycle/LifecycleOwner;", "<init>", "()V", "startedCounter", "", "resumedCounter", "pauseSent", "", "stopSent", "handler", "Landroid/os/Handler;", "registry", "Landroidx/lifecycle/LifecycleRegistry;", "delayedPauseRunnable", "Ljava/lang/Runnable;", "initializationListener", "Landroidx/lifecycle/ReportFragment$ActivityInitializationListener;", "activityStarted", "", "activityStarted$lifecycle_process", "activityResumed", "activityResumed$lifecycle_process", "activityPaused", "activityPaused$lifecycle_process", "activityStopped", "activityStopped$lifecycle_process", "dispatchPauseIfNeeded", "dispatchPauseIfNeeded$lifecycle_process", "dispatchStopIfNeeded", "dispatchStopIfNeeded$lifecycle_process", "attach", "context", "Landroid/content/Context;", "attach$lifecycle_process", "lifecycle", "Landroidx/lifecycle/Lifecycle;", "getLifecycle", "()Landroidx/lifecycle/Lifecycle;", "Companion", "Api29Impl", "lifecycle-process"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class ProcessLifecycleOwner implements LifecycleOwner {
     public static final long TIMEOUT_MS = 700;
     private Handler handler;
@@ -26,23 +24,23 @@ public final class ProcessLifecycleOwner implements LifecycleOwner {
     private boolean pauseSent = true;
     private boolean stopSent = true;
     private final LifecycleRegistry registry = new LifecycleRegistry(this);
-    private final Runnable delayedPauseRunnable = new Runnable() { // from class: androidx.lifecycle.ProcessLifecycleOwner$$ExternalSyntheticLambda0
-        @Override // java.lang.Runnable
+    private final Runnable delayedPauseRunnable = new Runnable() {
+        @Override
         public final void run() {
             ProcessLifecycleOwner.delayedPauseRunnable$lambda$0(ProcessLifecycleOwner.this);
         }
     };
-    private final ReportFragment.ActivityInitializationListener initializationListener = new ReportFragment.ActivityInitializationListener() { // from class: androidx.lifecycle.ProcessLifecycleOwner$initializationListener$1
-        @Override // androidx.lifecycle.ReportFragment.ActivityInitializationListener
+    private final ReportFragment.ActivityInitializationListener initializationListener = new ReportFragment.ActivityInitializationListener() {
+        @Override
         public void onCreate() {
         }
 
-        @Override // androidx.lifecycle.ReportFragment.ActivityInitializationListener
+        @Override
         public void onStart() {
             ProcessLifecycleOwner.this.activityStarted$lifecycle_process();
         }
 
-        @Override // androidx.lifecycle.ReportFragment.ActivityInitializationListener
+        @Override
         public void onResume() {
             ProcessLifecycleOwner.this.activityResumed$lifecycle_process();
         }
@@ -56,21 +54,18 @@ public final class ProcessLifecycleOwner implements LifecycleOwner {
     private ProcessLifecycleOwner() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void delayedPauseRunnable$lambda$0(ProcessLifecycleOwner processLifecycleOwner) {
+    static final void delayedPauseRunnable$lambda$0(ProcessLifecycleOwner processLifecycleOwner) {
         processLifecycleOwner.dispatchPauseIfNeeded$lifecycle_process();
         processLifecycleOwner.dispatchStopIfNeeded$lifecycle_process();
     }
 
-    /* compiled from: ProcessLifecycleOwner.kt */
     @Metadata(d1 = {"\u0000.\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\t\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\b\u0010\t\u001a\u00020\nH\u0007J\u0015\u0010\u000b\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\u000eH\u0001¢\u0006\u0002\b\u000fR\u0016\u0010\u0004\u001a\u00020\u00058\u0000X\u0081T¢\u0006\b\n\u0000\u0012\u0004\b\u0006\u0010\u0003R\u000e\u0010\u0007\u001a\u00020\bX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0010"}, d2 = {"Landroidx/lifecycle/ProcessLifecycleOwner$Companion;", "", "<init>", "()V", "TIMEOUT_MS", "", "getTIMEOUT_MS$lifecycle_process$annotations", "newInstance", "Landroidx/lifecycle/ProcessLifecycleOwner;", "get", "Landroidx/lifecycle/LifecycleOwner;", "init", "", "context", "Landroid/content/Context;", "init$lifecycle_process", "lifecycle-process"}, k = 1, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes2.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
-        public static /* synthetic */ void getTIMEOUT_MS$lifecycle_process$annotations() {
+        public static void getTIMEOUT_MS$lifecycle_process$annotations() {
         }
 
         private Companion() {
@@ -147,19 +142,19 @@ public final class ProcessLifecycleOwner implements LifecycleOwner {
         this.registry.handleLifecycleEvent(Lifecycle.Event.ON_CREATE);
         Context applicationContext = context.getApplicationContext();
         Intrinsics.checkNotNull(applicationContext, "null cannot be cast to non-null type android.app.Application");
-        ((Application) applicationContext).registerActivityLifecycleCallbacks(new EmptyActivityLifecycleCallbacks() { // from class: androidx.lifecycle.ProcessLifecycleOwner$attach$1
-            @Override // android.app.Application.ActivityLifecycleCallbacks
+        ((Application) applicationContext).registerActivityLifecycleCallbacks(new EmptyActivityLifecycleCallbacks() {
+            @Override
             public void onActivityPreCreated(Activity activity, Bundle bundle) {
                 Intrinsics.checkNotNullParameter(activity, "activity");
                 final ProcessLifecycleOwner processLifecycleOwner = ProcessLifecycleOwner.this;
-                ProcessLifecycleOwner.Api29Impl.registerActivityLifecycleCallbacks(activity, new EmptyActivityLifecycleCallbacks() { // from class: androidx.lifecycle.ProcessLifecycleOwner$attach$1$onActivityPreCreated$1
-                    @Override // android.app.Application.ActivityLifecycleCallbacks
+                ProcessLifecycleOwner.Api29Impl.registerActivityLifecycleCallbacks(activity, new EmptyActivityLifecycleCallbacks() {
+                    @Override
                     public void onActivityPostStarted(Activity activity2) {
                         Intrinsics.checkNotNullParameter(activity2, "activity");
                         ProcessLifecycleOwner.this.activityStarted$lifecycle_process();
                     }
 
-                    @Override // android.app.Application.ActivityLifecycleCallbacks
+                    @Override
                     public void onActivityPostResumed(Activity activity2) {
                         Intrinsics.checkNotNullParameter(activity2, "activity");
                         ProcessLifecycleOwner.this.activityResumed$lifecycle_process();
@@ -167,7 +162,7 @@ public final class ProcessLifecycleOwner implements LifecycleOwner {
                 });
             }
 
-            @Override // androidx.lifecycle.EmptyActivityLifecycleCallbacks, android.app.Application.ActivityLifecycleCallbacks
+            @Override
             public void onActivityCreated(Activity activity, Bundle bundle) {
                 ReportFragment.ActivityInitializationListener activityInitializationListener;
                 Intrinsics.checkNotNullParameter(activity, "activity");
@@ -178,13 +173,13 @@ public final class ProcessLifecycleOwner implements LifecycleOwner {
                 }
             }
 
-            @Override // androidx.lifecycle.EmptyActivityLifecycleCallbacks, android.app.Application.ActivityLifecycleCallbacks
+            @Override
             public void onActivityPaused(Activity activity) {
                 Intrinsics.checkNotNullParameter(activity, "activity");
                 ProcessLifecycleOwner.this.activityPaused$lifecycle_process();
             }
 
-            @Override // androidx.lifecycle.EmptyActivityLifecycleCallbacks, android.app.Application.ActivityLifecycleCallbacks
+            @Override
             public void onActivityStopped(Activity activity) {
                 Intrinsics.checkNotNullParameter(activity, "activity");
                 ProcessLifecycleOwner.this.activityStopped$lifecycle_process();
@@ -192,14 +187,12 @@ public final class ProcessLifecycleOwner implements LifecycleOwner {
         });
     }
 
-    @Override // androidx.lifecycle.LifecycleOwner
+    @Override
     public Lifecycle getLifecycle() {
         return this.registry;
     }
 
-    /* compiled from: ProcessLifecycleOwner.kt */
     @Metadata(d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bÁ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0018\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\tH\u0007¨\u0006\n"}, d2 = {"Landroidx/lifecycle/ProcessLifecycleOwner$Api29Impl;", "", "<init>", "()V", "registerActivityLifecycleCallbacks", "", "activity", "Landroid/app/Activity;", "callback", "Landroid/app/Application$ActivityLifecycleCallbacks;", "lifecycle-process"}, k = 1, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes2.dex */
     public static final class Api29Impl {
         public static final Api29Impl INSTANCE = new Api29Impl();
 

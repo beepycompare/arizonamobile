@@ -1,13 +1,10 @@
 package com.google.android.gms.internal.common;
 
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
 final class zzm extends zzl {
     private final char zza;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzm(char c) {
+    zzm(char c) {
         this.zza = c;
     }
 
@@ -32,7 +29,7 @@ final class zzm extends zzl {
         return sb.toString();
     }
 
-    @Override // com.google.android.gms.internal.common.zzp
+    @Override
     public final boolean zza(char c) {
         return c == this.zza;
     }

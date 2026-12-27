@@ -16,24 +16,19 @@ import kotlin.Unit;
 import kotlin.collections.CollectionsKt;
 import kotlin.jvm.functions.Function1;
 import kotlin.ranges.RangesKt;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: SearchBar.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class SearchBarKt$DockedSearchBarLayout$2$2$1 implements MultiContentMeasurePolicy {
-    final /* synthetic */ float $maxHeight;
-    final /* synthetic */ float $minHeight;
-    final /* synthetic */ SearchBarState $state;
+final class SearchBarKt$DockedSearchBarLayout$2$2$1 implements MultiContentMeasurePolicy {
+    final float $maxHeight;
+    final float $minHeight;
+    final SearchBarState $state;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public SearchBarKt$DockedSearchBarLayout$2$2$1(SearchBarState searchBarState, float f, float f2) {
+    SearchBarKt$DockedSearchBarLayout$2$2$1(SearchBarState searchBarState, float f, float f2) {
         this.$state = searchBarState;
         this.$maxHeight = f;
         this.$minHeight = f2;
     }
 
-    @Override // androidx.compose.ui.layout.MultiContentMeasurePolicy
-    /* renamed from: measure-3p2s80s */
+    @Override
     public final MeasureResult mo924measure3p2s80s(MeasureScope measureScope, List<? extends List<? extends Measurable>> list, long j) {
         IntRect collapsedBounds;
         Integer valueOf;
@@ -143,16 +138,15 @@ public final class SearchBarKt$DockedSearchBarLayout$2$2$1 implements MultiConte
             num = valueOf7;
         }
         Integer num5 = num;
-        return MeasureScope.layout$default(measureScope, ConstraintsKt.m8130constrainWidthK40F9xA(m8128constrainN9IONVI, Math.max(intValue, num5 != null ? num5.intValue() : 0)), ConstraintsKt.m8129constrainHeightK40F9xA(m8128constrainN9IONVI, intValue3), null, new Function1() { // from class: androidx.compose.material3.SearchBarKt$DockedSearchBarLayout$2$2$1$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        return MeasureScope.layout$default(measureScope, ConstraintsKt.m8130constrainWidthK40F9xA(m8128constrainN9IONVI, Math.max(intValue, num5 != null ? num5.intValue() : 0)), ConstraintsKt.m8129constrainHeightK40F9xA(m8128constrainN9IONVI, intValue3), null, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return SearchBarKt$DockedSearchBarLayout$2$2$1.measure_3p2s80s$lambda$8(arrayList2, arrayList4, intValue2, (Placeable.PlacementScope) obj);
             }
         }, 4, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit measure_3p2s80s$lambda$8(List list, List list2, int i, Placeable.PlacementScope placementScope) {
+    static final Unit measure_3p2s80s$lambda$8(List list, List list2, int i, Placeable.PlacementScope placementScope) {
         int size = list.size();
         for (int i2 = 0; i2 < size; i2++) {
             Placeable.PlacementScope.place$default(placementScope, (Placeable) list.get(i2), 0, 0, 0.0f, 4, null);

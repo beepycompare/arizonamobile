@@ -45,9 +45,7 @@ import ru.mrlargha.commonui.utils.GsonStore;
 import ru.mrlargha.commonui.utils.ItemsInfo;
 import ru.mrlargha.commonui.utils.StringKt;
 import ru.mrlargha.commonui.utils.UtilsKt;
-/* compiled from: LavkaTypeScreen.kt */
 @Metadata(d1 = {"\u0000p\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u000e\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0006\u0018\u00002\u00020\u00012\u00020\u0002:\u00016B\u0017\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\u0006\u0010\u0005\u001a\u00020\u0006¢\u0006\u0004\b\u0007\u0010\bJ\u0010\u0010\u0013\u001a\u00020\u00142\u0006\u0010\u0015\u001a\u00020\u0016H\u0016J\u0018\u0010)\u001a\u00020\u00142\u0006\u0010*\u001a\u00020+2\u0006\u0010,\u001a\u00020\u0006H\u0016J\u0010\u0010-\u001a\u00020\u00142\u0006\u0010.\u001a\u00020\u0016H\u0002J\u0016\u0010/\u001a\b\u0012\u0004\u0012\u00020\u001b0\u001a2\u0006\u00100\u001a\u000201H\u0002J\u0010\u00102\u001a\u00020\u00142\u0006\u00100\u001a\u000201H\u0002J\b\u00103\u001a\u00020\u0014H\u0002J\u0018\u00104\u001a\u00020\u00142\u0006\u0010,\u001a\u00020\u00062\u0006\u0010*\u001a\u00020+H\u0002J\b\u00105\u001a\u00020\u0014H\u0002R\u000e\u0010\t\u001a\u00020\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u000eX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0010X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\u0012X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0017\u001a\u00020\u0018X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\u0019\u001a\b\u0012\u0004\u0012\u00020\u001b0\u001a8BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b\u001c\u0010\u001dR\u0014\u0010\u001e\u001a\b\u0012\u0004\u0012\u00020\u001b0\u001aX\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010\u001f\u001a\b\u0012\u0004\u0012\u00020\u001b0\u001aX\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010 \u001a\b\u0012\u0004\u0012\u00020\u001b0\u001aX\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010!\u001a\b\u0012\u0004\u0012\u00020\u001b0\u001aX\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010\"\u001a\b\u0012\u0004\u0012\u00020\u001b0\u001aX\u0082\u000e¢\u0006\u0002\n\u0000R\u0011\u0010#\u001a\u00020$¢\u0006\b\n\u0000\u001a\u0004\b%\u0010&R\u000e\u0010'\u001a\u00020\u0006X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010(\u001a\u00020\u0006X\u0082\u000e¢\u0006\u0002\n\u0000¨\u00067"}, d2 = {"Lru/mrlargha/commonui/elements/shop/LavkaTypeScreen;", "Lru/mrlargha/commonui/core/SAMPUIElement;", "Lru/mrlargha/commonui/elements/authorization/presentation/InterfaceController;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "<init>", "(Landroid/app/Activity;I)V", "lavkaTypeScreen", "Landroidx/constraintlayout/widget/ConstraintLayout;", "binding", "Lru/mrlargha/commonui/databinding/LavkaTypeScreenBinding;", "frontendNotifier", "Lru/mrlargha/commonui/core/IBackendNotifier;", "inventoryAdapter", "Lru/mrlargha/commonui/elements/inventory/presentation/adapter/MainInventoryAdapter;", "lavkaAdapter", "Lru/mrlargha/commonui/elements/shop/adapter/LavkaTypeAdapter;", "setVisible", "", "visible", "", "db", "Lru/mrlargha/commonui/domain/db/AppDatabase;", "inventoryList", "", "Lru/mrlargha/commonui/elements/inventory/domain/models/InventoryItem;", "getInventoryList", "()Ljava/util/List;", "inventoryItemsList", "buyItemsList", "sellItemsList", "pawnShopList", "lavkaItems", "handler", "Landroid/os/Handler;", "getHandler", "()Landroid/os/Handler;", "screenType", "currentPage", "onBackendMessageHandled", "data", "", "subId", "editUiVisibility", "isBuy", "arzInitObservers", "inventoryResponse", "Lru/mrlargha/commonui/elements/inventory/domain/InventoryResponse;", "rodInitObservers", "addLockedItems", "sendData", "closeScreen", "Spawner", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class LavkaTypeScreen extends SAMPUIElement implements InterfaceController {
     private final LavkaTypeScreenBinding binding;
     private List<InventoryItem> buyItemsList;
@@ -64,7 +62,6 @@ public final class LavkaTypeScreen extends SAMPUIElement implements InterfaceCon
     private int screenType;
     private List<InventoryItem> sellItemsList;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public LavkaTypeScreen(final Activity targetActivity, final int i) {
         super(targetActivity, i);
         Intrinsics.checkNotNullParameter(targetActivity, "targetActivity");
@@ -76,8 +73,8 @@ public final class LavkaTypeScreen extends SAMPUIElement implements InterfaceCon
         Intrinsics.checkNotNullExpressionValue(bind, "bind(...)");
         this.binding = bind;
         this.frontendNotifier = (IBackendNotifier) targetActivity;
-        Function1 function1 = new Function1() { // from class: ru.mrlargha.commonui.elements.shop.LavkaTypeScreen$$ExternalSyntheticLambda1
-            @Override // kotlin.jvm.functions.Function1
+        Function1 function1 = new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return LavkaTypeScreen.inventoryAdapter$lambda$0((DraggedItem) obj);
             }
@@ -85,25 +82,25 @@ public final class LavkaTypeScreen extends SAMPUIElement implements InterfaceCon
         RecyclerView rvInventory = bind.rvInventory;
         Intrinsics.checkNotNullExpressionValue(rvInventory, "rvInventory");
         Activity activity = targetActivity;
-        MainInventoryAdapter mainInventoryAdapter = new MainInventoryAdapter(new MainInventoryAdapter.Params(function1, rvInventory, activity, new Function1() { // from class: ru.mrlargha.commonui.elements.shop.LavkaTypeScreen$$ExternalSyntheticLambda2
-            @Override // kotlin.jvm.functions.Function1
+        MainInventoryAdapter mainInventoryAdapter = new MainInventoryAdapter(new MainInventoryAdapter.Params(function1, rvInventory, activity, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return LavkaTypeScreen.inventoryAdapter$lambda$1((InventoryItem) obj);
             }
-        }, new Function1() { // from class: ru.mrlargha.commonui.elements.shop.LavkaTypeScreen$$ExternalSyntheticLambda3
-            @Override // kotlin.jvm.functions.Function1
+        }, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return LavkaTypeScreen.inventoryAdapter$lambda$2(LavkaTypeScreen.this, (InventoryItem) obj);
             }
         }, null, null, 96, null));
         this.inventoryAdapter = mainInventoryAdapter;
-        LavkaTypeAdapter lavkaTypeAdapter = new LavkaTypeAdapter(new Function1() { // from class: ru.mrlargha.commonui.elements.shop.LavkaTypeScreen$$ExternalSyntheticLambda4
-            @Override // kotlin.jvm.functions.Function1
+        LavkaTypeAdapter lavkaTypeAdapter = new LavkaTypeAdapter(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return LavkaTypeScreen.lavkaAdapter$lambda$0(LavkaTypeScreen.this, (InventoryItem) obj);
             }
-        }, new Function0() { // from class: ru.mrlargha.commonui.elements.shop.LavkaTypeScreen$$ExternalSyntheticLambda5
-            @Override // kotlin.jvm.functions.Function0
+        }, new Function0() {
+            @Override
             public final Object invoke() {
                 return LavkaTypeScreen.lavkaAdapter$lambda$1(targetActivity, i, this);
             }
@@ -117,20 +114,20 @@ public final class LavkaTypeScreen extends SAMPUIElement implements InterfaceCon
         this.lavkaItems = new ArrayList();
         this.handler = new Handler();
         SAMPUIElement.addViewToConstraintLayout$default(this, constraintLayout, -1, -1, false, 8, null);
-        bind.btnBack.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.shop.LavkaTypeScreen$$ExternalSyntheticLambda6
-            @Override // android.view.View.OnClickListener
+        bind.btnBack.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 LavkaTypeScreen.this.closeScreen();
             }
         });
-        bind.btnBuy.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.shop.LavkaTypeScreen$$ExternalSyntheticLambda7
-            @Override // android.view.View.OnClickListener
+        bind.btnBuy.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 LavkaTypeScreen._init_$lambda$1(LavkaTypeScreen.this, view);
             }
         });
-        bind.btnSell.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.shop.LavkaTypeScreen$$ExternalSyntheticLambda8
-            @Override // android.view.View.OnClickListener
+        bind.btnSell.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 LavkaTypeScreen._init_$lambda$2(LavkaTypeScreen.this, view);
             }
@@ -142,25 +139,22 @@ public final class LavkaTypeScreen extends SAMPUIElement implements InterfaceCon
         this.currentPage = 0;
     }
 
-    @Override // ru.mrlargha.commonui.elements.authorization.presentation.InterfaceController
-    public /* bridge */ void onRemovedFromAuthorizationFlow() {
+    @Override
+    public void onRemovedFromAuthorizationFlow() {
         super.onRemovedFromAuthorizationFlow();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit inventoryAdapter$lambda$0(DraggedItem draggedItem) {
+    static final Unit inventoryAdapter$lambda$0(DraggedItem draggedItem) {
         Intrinsics.checkNotNullParameter(draggedItem, "<unused var>");
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit inventoryAdapter$lambda$1(InventoryItem it) {
+    static final Unit inventoryAdapter$lambda$1(InventoryItem it) {
         Intrinsics.checkNotNullParameter(it, "it");
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit inventoryAdapter$lambda$2(LavkaTypeScreen lavkaTypeScreen, InventoryItem it) {
+    static final Unit inventoryAdapter$lambda$2(LavkaTypeScreen lavkaTypeScreen, InventoryItem it) {
         Intrinsics.checkNotNullParameter(it, "it");
         Integer available = it.getAvailable();
         if (available == null || available.intValue() != 0) {
@@ -174,8 +168,7 @@ public final class LavkaTypeScreen extends SAMPUIElement implements InterfaceCon
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit lavkaAdapter$lambda$0(LavkaTypeScreen lavkaTypeScreen, InventoryItem it) {
+    static final Unit lavkaAdapter$lambda$0(LavkaTypeScreen lavkaTypeScreen, InventoryItem it) {
         Intrinsics.checkNotNullParameter(it, "it");
         int slot = it.getSlot();
         int inventoryType = it.getInventoryType();
@@ -186,14 +179,13 @@ public final class LavkaTypeScreen extends SAMPUIElement implements InterfaceCon
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit lavkaAdapter$lambda$1(Activity activity, int i, LavkaTypeScreen lavkaTypeScreen) {
+    static final Unit lavkaAdapter$lambda$1(Activity activity, int i, LavkaTypeScreen lavkaTypeScreen) {
         Toast.makeText(activity.getApplicationContext(), activity.getString(R.string.common_interface_error, new Object[]{Integer.valueOf(i)}), 1).show();
         lavkaTypeScreen.getNotifier().setUIElementVisible(i, false);
         return Unit.INSTANCE;
     }
 
-    @Override // ru.mrlargha.commonui.elements.authorization.presentation.InterfaceController
+    @Override
     public void setVisible(boolean z) {
         this.binding.parentLayout.setVisibility(z ? 0 : 8);
     }
@@ -208,8 +200,7 @@ public final class LavkaTypeScreen extends SAMPUIElement implements InterfaceCon
         return this.handler;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void _init_$lambda$1(LavkaTypeScreen lavkaTypeScreen, View view) {
+    static final void _init_$lambda$1(LavkaTypeScreen lavkaTypeScreen, View view) {
         lavkaTypeScreen.sendData(3, StringKt.toStringJson(new BlockType(0)));
         lavkaTypeScreen.currentPage = 0;
         if (UtilsKt.isArizonaType()) {
@@ -219,8 +210,7 @@ public final class LavkaTypeScreen extends SAMPUIElement implements InterfaceCon
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void _init_$lambda$2(LavkaTypeScreen lavkaTypeScreen, View view) {
+    static final void _init_$lambda$2(LavkaTypeScreen lavkaTypeScreen, View view) {
         lavkaTypeScreen.sendData(3, StringKt.toStringJson(new BlockType(1)));
         lavkaTypeScreen.currentPage = 1;
         if (UtilsKt.isArizonaType()) {
@@ -230,7 +220,7 @@ public final class LavkaTypeScreen extends SAMPUIElement implements InterfaceCon
         }
     }
 
-    @Override // ru.mrlargha.commonui.core.SAMPUIElement
+    @Override
     public void onBackendMessageHandled(String data, int i) {
         Object obj;
         Object obj2;
@@ -403,8 +393,8 @@ public final class LavkaTypeScreen extends SAMPUIElement implements InterfaceCon
                 this.lavkaAdapter.notifyItemChanged(i6);
             }
         } else if (i == 3) {
-            this.handler.postDelayed(new Runnable() { // from class: ru.mrlargha.commonui.elements.shop.LavkaTypeScreen$$ExternalSyntheticLambda0
-                @Override // java.lang.Runnable
+            this.handler.postDelayed(new Runnable() {
+                @Override
                 public final void run() {
                     LavkaTypeScreen.this.addLockedItems();
                 }
@@ -536,7 +526,6 @@ public final class LavkaTypeScreen extends SAMPUIElement implements InterfaceCon
         this.lavkaAdapter.notifyDataSetChanged();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void addLockedItems() {
         List<InventoryItem> inventoryList = getInventoryList();
         this.inventoryItemsList = inventoryList;
@@ -571,25 +560,22 @@ public final class LavkaTypeScreen extends SAMPUIElement implements InterfaceCon
         iBackendNotifier.clickedWrapper(id, -1, i, bytes);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void closeScreen() {
         this.frontendNotifier.setUIElementVisible(UIElementID.ARIZONA_GLOVO.getId(), false);
         getNotifier().requestRemoveUIElement(this);
     }
 
-    /* compiled from: LavkaTypeScreen.kt */
     @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\"\n\u0002\u0018\u0002\n\u0002\b\u0003\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0018\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\tH\u0016R\u001a\u0010\n\u001a\b\u0012\u0004\u0012\u00020\f0\u000bX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000e¨\u0006\u000f"}, d2 = {"Lru/mrlargha/commonui/elements/shop/LavkaTypeScreen$Spawner;", "Lru/mrlargha/commonui/core/UIElementAbstractSpawner;", "<init>", "()V", "create", "Lru/mrlargha/commonui/core/SAMPUIElement;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "correctIds", "", "Lru/mrlargha/commonui/core/UIElementID;", "getCorrectIds", "()Ljava/util/Set;", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Spawner extends UIElementAbstractSpawner {
         private final Set<UIElementID> correctIds = SetsKt.setOf(UIElementID.ARIZONA_GLOVO);
 
-        @Override // ru.mrlargha.commonui.core.UIElementAbstractSpawner
+        @Override
         public SAMPUIElement create(Activity targetActivity, int i) {
             Intrinsics.checkNotNullParameter(targetActivity, "targetActivity");
             return new LavkaTypeScreen(targetActivity, i);
         }
 
-        @Override // ru.mrlargha.commonui.core.UIElementAbstractSpawner
+        @Override
         public Set<UIElementID> getCorrectIds() {
             return this.correctIds;
         }

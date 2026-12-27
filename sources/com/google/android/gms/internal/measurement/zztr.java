@@ -3,9 +3,10 @@ package com.google.android.gms.internal.measurement;
 import android.net.Uri;
 import com.google.common.base.Optional;
 import com.google.common.collect.ImmutableList;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public abstract class zztr {
+    zztr() {
+    }
+
     public static zztq zzh() {
         zztd zztdVar = new zztd();
         zztdVar.zzd(zztw.zza());
@@ -26,6 +27,5 @@ public abstract class zztr {
 
     public abstract boolean zzf();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract boolean zzg();
+    abstract boolean zzg();
 }

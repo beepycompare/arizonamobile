@@ -29,9 +29,7 @@ import kotlin.math.MathKt;
 import kotlin.text.StringsKt;
 import ru.mrlargha.commonui.R;
 import ru.mrlargha.feature.battlepassWinter2025.roulette.RouletteView;
-/* compiled from: PieSelector.kt */
 @Metadata(d1 = {"\u0000¢\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0007\n\u0000\n\u0002\u0010\u0006\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u000b\n\u0002\b\u0011\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u000e\n\u0002\b\r\u0018\u00002\u00020\u0001:\u0002lmB+\b\u0007\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005\u0012\b\b\u0002\u0010\u0006\u001a\u00020\u0007\u001a\u0002\b\n¢\u0006\u0004\b\b\u0010\tJ\u0010\u0010A\u001a\u00020B2\u0006\u0010C\u001a\u00020DH\u0014J\u0018\u0010E\u001a\u00020B2\u0006\u0010F\u001a\u00020\u00072\u0006\u0010G\u001a\u00020\u0007H\u0014J(\u0010H\u001a\u00020B2\u0006\u0010I\u001a\u00020\u00072\u0006\u0010J\u001a\u00020\u00072\u0006\u0010K\u001a\u00020\u00072\u0006\u0010L\u001a\u00020\u0007H\u0014J\u0010\u0010M\u001a\u00020'2\u0006\u0010N\u001a\u00020OH\u0016J\u0014\u0010P\u001a\u00020B2\f\u0010Q\u001a\b\u0012\u0004\u0012\u00020S0RJ\u0014\u0010T\u001a\u00020B2\f\u0010U\u001a\b\u0012\u0004\u0012\u00020V0RJ\u0018\u0010W\u001a\u00020X2\u0006\u0010Y\u001a\u00020\u00162\u0006\u0010Z\u001a\u00020\u0016H\u0002J\u0018\u0010[\u001a\u00020\\2\u0006\u0010]\u001a\u00020\u00122\u0006\u0010^\u001a\u00020\u0007H\u0002J\u0018\u0010_\u001a\u00020\u00072\u0006\u0010`\u001a\u00020a2\u0006\u0010b\u001a\u00020\u0014H\u0002J.\u0010c\u001a\u00020B2\f\u0010d\u001a\b\u0012\u0004\u0012\u00020a0R2\u0006\u0010e\u001a\u00020\u00162\u0006\u0010b\u001a\u00020\u00142\u0006\u0010C\u001a\u00020DH\u0002J\u001e\u0010f\u001a\u00020\u00072\f\u0010d\u001a\b\u0012\u0004\u0012\u00020a0R2\u0006\u0010b\u001a\u00020\u0014H\u0002J\u0018\u0010W\u001a\u00020X2\u0006\u0010Y\u001a\u00020\u00072\u0006\u0010Z\u001a\u00020\u0016H\u0002J\u0018\u0010g\u001a\u00020\"2\u0006\u0010h\u001a\u00020X2\u0006\u0010i\u001a\u00020XH\u0002J\f\u0010j\u001a\u00020\u0016*\u00020\u0016H\u0002J\u0014\u0010k\u001a\u00020\u0007*\u00020X2\u0006\u0010i\u001a\u00020XH\u0002R\u000e\u0010\u000b\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\u0012X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\u0014X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0015\u001a\u00020\u0016X\u0082D¢\u0006\u0002\n\u0000R\u000e\u0010\u0017\u001a\u00020\u0018X\u0082D¢\u0006\u0002\n\u0000R\u000e\u0010\u0019\u001a\u00020\u0016X\u0082D¢\u0006\u0002\n\u0000R\u000e\u0010\u001a\u001a\u00020\u0018X\u0082D¢\u0006\u0002\n\u0000R\u000e\u0010\u001b\u001a\u00020\u0016X\u0082D¢\u0006\u0002\n\u0000R\u000e\u0010\u001c\u001a\u00020\u0016X\u0082D¢\u0006\u0002\n\u0000R\u000e\u0010\u001d\u001a\u00020\u0016X\u0082D¢\u0006\u0002\n\u0000R\u000e\u0010\u001e\u001a\u00020\u0016X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001f\u001a\u00020\u0007X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010 \u001a\u00020\u0007X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010!\u001a\u00020\"X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010#\u001a\u00020\"X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010$\u001a\u00020\"X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010%\u001a\u00020\u0016X\u0082D¢\u0006\u0002\n\u0000R\u000e\u0010&\u001a\u00020'X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010(\u001a\u00020'X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010)\u001a\u00020\u00078BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b*\u0010+R\u0014\u0010,\u001a\u00020\u00078BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b-\u0010+R\u000e\u0010.\u001a\u00020\u0014X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010/\u001a\u00020\u0014X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u00100\u001a\u00020\u0014X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u00101\u001a\u00020\u0014X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u00102\u001a\u00020\u0014X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u00103\u001a\u00020\u0014X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u00104\u001a\u00020\u0014X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u00105\u001a\u00020\u0014X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u00106\u001a\u00020\u0014X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u00107\u001a\u00020\u0014X\u0082\u0004¢\u0006\u0002\n\u0000R\u001c\u00108\u001a\u0004\u0018\u000109X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b:\u0010;\"\u0004\b<\u0010=R\u0018\u0010>\u001a\f\u0012\b\u0012\u00060@R\u00020\u00000?X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006n"}, d2 = {"Lru/mrlargha/commonui/elements/radial_menu/PieSelector;", "Landroid/view/View;", "context", "Landroid/content/Context;", "attrs", "Landroid/util/AttributeSet;", "defStyleAttr", "", "<init>", "(Landroid/content/Context;Landroid/util/AttributeSet;I)V", "Lkotlin/jvm/JvmOverloads;", "sectorBackgroundColor", "innerCircleColor", "cancelSectorBackgroundColor", "selectionArcColor", "statusOnArcColor", "statusOffArcColor", "dotsDrawable", "Landroid/graphics/drawable/Drawable;", "emptyPaint", "Landroid/graphics/Paint;", "innerRadiusRatio", "", "selectorArcMultiplier", "", "bitmapDistanceMultiplier", "bitmapDimensionMultiplier", "captionMultiplier", "titleMultiplier", "centerBitmapDimensionMultiplier", "paddingInCenter", "sectorBitmapSize", "centerBitmapSize", "viewRect", "Landroid/graphics/Rect;", "selectorArcRect", "innerArcRect", "spaceAngle", "isInSelectingMode", "", "isCenterSelected", "_innerRadius", "get_innerRadius", "()I", "_outerRadius", "get_outerRadius", "sectorPaint", "innerCirclePaint", "cancelSectorPaint", "sectorBackgroundPaint", "cancelSectorBackgroundPaint", "selectionArcPaint", "statusOnArcPaint", "statusOffArcPaint", "titlePaint", "captionPaint", ServiceSpecificExtraArgs.CastExtraArgs.LISTENER, "Lru/mrlargha/commonui/elements/radial_menu/PieSelector$SectorSelectedLister;", "getListener", "()Lru/mrlargha/commonui/elements/radial_menu/PieSelector$SectorSelectedLister;", "setListener", "(Lru/mrlargha/commonui/elements/radial_menu/PieSelector$SectorSelectedLister;)V", "sectors", "", "Lru/mrlargha/commonui/elements/radial_menu/PieSelector$Sector;", "onDraw", "", "canvas", "Landroid/graphics/Canvas;", "onMeasure", "widthMeasureSpec", "heightMeasureSpec", "onSizeChanged", "w", CmcdData.STREAMING_FORMAT_HLS, "oldw", "oldh", "onTouchEvent", "event", "Landroid/view/MotionEvent;", "setSectorsList", "newSectors", "", "Lru/mrlargha/commonui/elements/radial_menu/SectorData;", "updateSectorsList", "updateSectorData", "Lru/mrlargha/commonui/elements/radial_menu/UpdateSectorData;", "polarToDec", "Landroid/graphics/Point;", "radius", "angle", "drawableToBitmap", "Landroid/graphics/Bitmap;", "drawable", TypedValues.Custom.S_DIMENSION, "getTextHeight", "text", "", "paint", "drawTextLinesCentered", "lines", "y", "getStringListHeight", "Rect", "p1", "p2", "toRad", "distanceTo", "SectorSelectedLister", "Sector", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class PieSelector extends View {
     private final double bitmapDimensionMultiplier;
     private final float bitmapDistanceMultiplier;
@@ -70,9 +68,7 @@ public final class PieSelector extends View {
     private final Paint titlePaint;
     private Rect viewRect;
 
-    /* compiled from: PieSelector.kt */
     @Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\bf\u0018\u00002\u00020\u0001J\u0010\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u0005H&J\b\u0010\u0006\u001a\u00020\u0003H&J\b\u0010\u0007\u001a\u00020\u0003H&¨\u0006\bÀ\u0006\u0003"}, d2 = {"Lru/mrlargha/commonui/elements/radial_menu/PieSelector$SectorSelectedLister;", "", "onSectorSelected", "", "data", "Lru/mrlargha/commonui/elements/radial_menu/SectorData;", "onCanceled", "onCenterClicked", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public interface SectorSelectedLister {
         void onCanceled();
 
@@ -81,19 +77,16 @@ public final class PieSelector extends View {
         void onSectorSelected(SectorData sectorData);
     }
 
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
     public PieSelector(Context context) {
         this(context, null, 0, 6, null);
         Intrinsics.checkNotNullParameter(context, "context");
     }
 
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
     public PieSelector(Context context, AttributeSet attributeSet) {
         this(context, attributeSet, 0, 4, null);
         Intrinsics.checkNotNullParameter(context, "context");
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public PieSelector(Context context, AttributeSet attributeSet, int i) {
         super(context, attributeSet, i);
         Intrinsics.checkNotNullParameter(context, "context");
@@ -181,16 +174,14 @@ public final class PieSelector extends View {
         setSectorsList(CollectionsKt.listOf((Object[]) new SectorData[]{new SectorData(0, R.drawable.bag_bg, "Приветствовать 1", "Нажмите для\nиспользования 1", null, 0, 48, null), new SectorData(1, R.drawable.bag_bg, "Приветствовать 2", "Нажмите для\nиспользования 2", null, 0, 48, null), new SectorData(2, R.drawable.bag_bg, "Приветствовать 3", "Нажмите для\nиспользования 3", null, 0, 48, null), new SectorData(3, R.drawable.bag_bg, "Приветствовать 4", "Нажмите для\nиспользования 4", null, 0, 48, null), new SectorData(4, R.drawable.bag_bg, "Приветствовать 5", "Нажмите для\nиспользования 5", null, 0, 48, null), new SectorData(5, R.drawable.bag_bg, "Приветствовать 6", "Нажмите для\nиспользования 6", null, 0, 48, null), new SectorData(6, R.drawable.bag_bg, "Приветствовать 7", "Нажмите для\nиспользования 7", null, 0, 48, null), new SectorData(7, R.drawable.bag_bg, "Приветствовать 8", "Нажмите для\nиспользования 8", null, 0, 48, null)}));
     }
 
-    public /* synthetic */ PieSelector(Context context, AttributeSet attributeSet, int i, int i2, DefaultConstructorMarker defaultConstructorMarker) {
+    public PieSelector(Context context, AttributeSet attributeSet, int i, int i2, DefaultConstructorMarker defaultConstructorMarker) {
         this(context, (i2 & 2) != 0 ? null : attributeSet, (i2 & 4) != 0 ? 0 : i);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final int get_innerRadius() {
         return (int) (Math.min(this.viewRect.right, this.viewRect.bottom) * this.innerRadiusRatio);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final int get_outerRadius() {
         return (Math.min(this.viewRect.right, this.viewRect.bottom) - (get_innerRadius() * 2)) / 2;
     }
@@ -203,11 +194,8 @@ public final class PieSelector extends View {
         this.listener = sectorSelectedLister;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: PieSelector.kt */
     @Metadata(d1 = {"\u0000V\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0007\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000b\n\u0002\b\r\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\b\u0082\u0004\u0018\u00002\u00020\u0001B1\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0006\u0012\u0006\u0010\u0007\u001a\u00020\b\u0012\b\b\u0002\u0010\t\u001a\u00020\n¢\u0006\u0004\b\u000b\u0010\fJ\u0006\u0010(\u001a\u00020)J\u000e\u0010*\u001a\u00020)2\u0006\u0010+\u001a\u00020,R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u000eR\u0011\u0010\u0005\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u0011R\u001a\u0010\u0007\u001a\u00020\bX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0012\u0010\u0013\"\u0004\b\u0014\u0010\u0015R\u0011\u0010\t\u001a\u00020\n¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\u0016R\u000e\u0010\u0017\u001a\u00020\u0018X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0019\u001a\u00020\u0018X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001a\u001a\u00020\u0018X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u001b\u001a\u0004\u0018\u00010\u001cX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001d\u001a\u00020\u001eX\u0082\u000e¢\u0006\u0002\n\u0000R\u001a\u0010\u001f\u001a\u00020\nX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b \u0010\u0016\"\u0004\b!\u0010\"R\u0016\u0010#\u001a\u00070$¢\u0006\u0002\b%¢\u0006\b\n\u0000\u001a\u0004\b&\u0010'¨\u0006-"}, d2 = {"Lru/mrlargha/commonui/elements/radial_menu/PieSelector$Sector;", "", "startAngle", "", "sweepAngle", "sectorData", "Lru/mrlargha/commonui/elements/radial_menu/SectorData;", "status", "", "isCancelSector", "", "<init>", "(Lru/mrlargha/commonui/elements/radial_menu/PieSelector;FFLru/mrlargha/commonui/elements/radial_menu/SectorData;IZ)V", "getStartAngle", "()F", "getSweepAngle", "getSectorData", "()Lru/mrlargha/commonui/elements/radial_menu/SectorData;", "getStatus", "()I", "setStatus", "(I)V", "()Z", "sectorPath", "Landroid/graphics/Path;", "selectorPath", "statusPath", "resizedBitmap", "Landroid/graphics/Bitmap;", "bitmapPoint", "Landroid/graphics/PointF;", "selected", "getSelected", "setSelected", "(Z)V", "sectorDrawable", "Landroid/graphics/drawable/Drawable;", "Lorg/jspecify/annotations/Nullable;", "getSectorDrawable", "()Landroid/graphics/drawable/Drawable;", "updateGeometry", "", "draw", "canvas", "Landroid/graphics/Canvas;", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
-    public final class Sector {
+    private final class Sector {
         private PointF bitmapPoint;
         private final boolean isCancelSector;
         private Bitmap resizedBitmap;
@@ -220,7 +208,7 @@ public final class PieSelector extends View {
         private int status;
         private final Path statusPath;
         private final float sweepAngle;
-        final /* synthetic */ PieSelector this$0;
+        final PieSelector this$0;
 
         public Sector(PieSelector pieSelector, float f, float f2, SectorData sectorData, int i, boolean z) {
             Intrinsics.checkNotNullParameter(sectorData, "sectorData");
@@ -240,7 +228,7 @@ public final class PieSelector extends View {
             updateGeometry();
         }
 
-        public /* synthetic */ Sector(PieSelector pieSelector, float f, float f2, SectorData sectorData, int i, boolean z, int i2, DefaultConstructorMarker defaultConstructorMarker) {
+        public Sector(PieSelector pieSelector, float f, float f2, SectorData sectorData, int i, boolean z, int i2, DefaultConstructorMarker defaultConstructorMarker) {
             this(pieSelector, f, f2, sectorData, i, (i2 & 16) != 0 ? false : z);
         }
 
@@ -353,7 +341,7 @@ public final class PieSelector extends View {
         }
     }
 
-    @Override // android.view.View
+    @Override
     protected void onDraw(Canvas canvas) {
         Intrinsics.checkNotNullParameter(canvas, "canvas");
         canvas.drawCircle(this.viewRect.exactCenterX(), this.viewRect.exactCenterY(), get_innerRadius(), this.innerCirclePaint);
@@ -377,13 +365,13 @@ public final class PieSelector extends View {
         drawTextLinesCentered(StringsKt.split$default((CharSequence) sectorData.getCaption(), new String[]{"\n"}, false, 0, 6, (Object) null), this.viewRect.exactCenterY() + (this.paddingInCenter * 2.0f) + getStringListHeight(split$default, this.titlePaint), this.captionPaint, canvas);
     }
 
-    @Override // android.view.View
+    @Override
     protected void onMeasure(int i, int i2) {
         super.onMeasure(i, i2);
         setMeasuredDimension(i, i);
     }
 
-    @Override // android.view.View
+    @Override
     protected void onSizeChanged(int i, int i2, int i3, int i4) {
         super.onSizeChanged(i, i2, i3, i4);
         Rect rect = new Rect(0, 0, i, i2);
@@ -400,7 +388,7 @@ public final class PieSelector extends View {
         }
     }
 
-    @Override // android.view.View
+    @Override
     public boolean onTouchEvent(MotionEvent event) {
         Intrinsics.checkNotNullParameter(event, "event");
         Point point = new Point((int) (event.getX() - (this.viewRect.width() / 2)), (int) ((-event.getY()) + (this.viewRect.height() / 2)));
@@ -472,12 +460,10 @@ public final class PieSelector extends View {
         invalidate();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final Point polarToDec(float f, float f2) {
         return new Point(Math.abs(MathKt.roundToInt(((float) Math.cos(toRad(f2))) * f) + (this.viewRect.right / 2)), Math.abs(MathKt.roundToInt(f * ((float) Math.sin(toRad(f2)))) + (this.viewRect.bottom / 2)));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final Bitmap drawableToBitmap(Drawable drawable, int i) {
         Bitmap createBitmap = Bitmap.createBitmap(i, i, Bitmap.Config.ARGB_8888);
         Intrinsics.checkNotNullExpressionValue(createBitmap, "createBitmap(...)");
@@ -522,7 +508,6 @@ public final class PieSelector extends View {
         return i;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final Point polarToDec(int i, float f) {
         return polarToDec(i, f);
     }

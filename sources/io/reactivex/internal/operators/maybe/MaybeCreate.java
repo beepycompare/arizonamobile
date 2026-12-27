@@ -11,7 +11,6 @@ import io.reactivex.internal.disposables.CancellableDisposable;
 import io.reactivex.internal.disposables.DisposableHelper;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class MaybeCreate<T> extends Maybe<T> {
     final MaybeOnSubscribe<T> source;
 
@@ -19,7 +18,7 @@ public final class MaybeCreate<T> extends Maybe<T> {
         this.source = maybeOnSubscribe;
     }
 
-    @Override // io.reactivex.Maybe
+    @Override
     protected void subscribeActual(MaybeObserver<? super T> maybeObserver) {
         Emitter emitter = new Emitter(maybeObserver);
         maybeObserver.onSubscribe(emitter);
@@ -31,7 +30,6 @@ public final class MaybeCreate<T> extends Maybe<T> {
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class Emitter<T> extends AtomicReference<Disposable> implements MaybeEmitter<T>, Disposable {
         private static final long serialVersionUID = -2467358622224974244L;
         final MaybeObserver<? super T> downstream;
@@ -40,7 +38,7 @@ public final class MaybeCreate<T> extends Maybe<T> {
             this.downstream = maybeObserver;
         }
 
-        @Override // io.reactivex.MaybeEmitter
+        @Override
         public void onSuccess(T t) {
             Disposable andSet;
             if (get() == DisposableHelper.DISPOSED || (andSet = getAndSet(DisposableHelper.DISPOSED)) == DisposableHelper.DISPOSED) {
@@ -64,7 +62,7 @@ public final class MaybeCreate<T> extends Maybe<T> {
             }
         }
 
-        @Override // io.reactivex.MaybeEmitter
+        @Override
         public void onError(Throwable th) {
             if (tryOnError(th)) {
                 return;
@@ -72,7 +70,7 @@ public final class MaybeCreate<T> extends Maybe<T> {
             RxJavaPlugins.onError(th);
         }
 
-        @Override // io.reactivex.MaybeEmitter
+        @Override
         public boolean tryOnError(Throwable th) {
             Disposable andSet;
             if (th == null) {
@@ -90,7 +88,7 @@ public final class MaybeCreate<T> extends Maybe<T> {
             }
         }
 
-        @Override // io.reactivex.MaybeEmitter
+        @Override
         public void onComplete() {
             Disposable andSet;
             if (get() == DisposableHelper.DISPOSED || (andSet = getAndSet(DisposableHelper.DISPOSED)) == DisposableHelper.DISPOSED) {
@@ -105,27 +103,27 @@ public final class MaybeCreate<T> extends Maybe<T> {
             }
         }
 
-        @Override // io.reactivex.MaybeEmitter
+        @Override
         public void setDisposable(Disposable disposable) {
             DisposableHelper.set(this, disposable);
         }
 
-        @Override // io.reactivex.MaybeEmitter
+        @Override
         public void setCancellable(Cancellable cancellable) {
             setDisposable(new CancellableDisposable(cancellable));
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             DisposableHelper.dispose(this);
         }
 
-        @Override // io.reactivex.MaybeEmitter, io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return DisposableHelper.isDisposed(get());
         }
 
-        @Override // java.util.concurrent.atomic.AtomicReference
+        @Override
         public String toString() {
             return String.format("%s{%s}", getClass().getSimpleName(), super.toString());
         }

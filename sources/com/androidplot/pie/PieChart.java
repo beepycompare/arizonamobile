@@ -13,7 +13,6 @@ import com.androidplot.ui.SizeMode;
 import com.androidplot.ui.VerticalPositioning;
 import com.androidplot.util.AttrUtils;
 import com.androidplot.util.PixelUtils;
-/* loaded from: classes3.dex */
 public class PieChart extends Plot<Segment, SegmentFormatter, PieRenderer, SegmentBundle, SegmentRegistry> {
     private static final int DEFAULT_LEGEND_WIDGET_H_DP = 30;
     private static final int DEFAULT_LEGEND_WIDGET_ICON_SIZE_DP = 18;
@@ -27,8 +26,7 @@ public class PieChart extends Plot<Segment, SegmentFormatter, PieRenderer, Segme
     private PieLegendWidget legend;
     private PieWidget pie;
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.androidplot.Plot
+    @Override
     public SegmentRegistry getRegistryInstance() {
         return new SegmentRegistry();
     }
@@ -45,7 +43,7 @@ public class PieChart extends Plot<Segment, SegmentFormatter, PieRenderer, Segme
         super(context, attributeSet);
     }
 
-    @Override // com.androidplot.Plot
+    @Override
     protected void onPreInit() {
         PieWidget pieWidget = new PieWidget(getLayoutManager(), this, new Size(PixelUtils.dpToPix(18.0f), SizeMode.FILL, PixelUtils.dpToPix(10.0f), SizeMode.FILL));
         this.pie = pieWidget;
@@ -58,7 +56,7 @@ public class PieChart extends Plot<Segment, SegmentFormatter, PieRenderer, Segme
         this.pie.setPadding(dpToPix, dpToPix, dpToPix, dpToPix);
     }
 
-    @Override // com.androidplot.Plot
+    @Override
     protected void processAttrs(TypedArray typedArray) {
         AttrUtils.configureLinePaint(typedArray, getBorderPaint(), R.styleable.pie_PieChart_pieBorderColor, R.styleable.pie_PieChart_pieBorderThickness);
     }

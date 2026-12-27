@@ -16,16 +16,11 @@ import coil3.size.Precision;
 import coil3.util.BitmapsKt;
 import coil3.util.IntPair;
 import kotlin.Metadata;
-import kotlin.ResultKt;
-import kotlin.coroutines.Continuation;
-import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.io.CloseableKt;
-import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.math.MathKt;
 import kotlin.ranges.RangesKt;
-import kotlinx.coroutines.InterruptibleKt;
 import kotlinx.coroutines.sync.Semaphore;
 import kotlinx.coroutines.sync.SemaphoreKt;
 import okio.Buffer;
@@ -33,9 +28,7 @@ import okio.BufferedSource;
 import okio.ForwardingSource;
 import okio.Okio;
 import okio.Source;
-/* compiled from: BitmapFactoryDecoder.kt */
 @Metadata(d1 = {"\u0000>\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\u0018\u0000 \u00172\u00020\u0001:\u0003\u0015\u0016\u0017B+\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\b\b\u0002\u0010\u0006\u001a\u00020\u0007\u0012\b\b\u0002\u0010\b\u001a\u00020\t¢\u0006\u0004\b\n\u0010\u000bJ\u000e\u0010\f\u001a\u00020\rH\u0096@¢\u0006\u0002\u0010\u000eJ\f\u0010\f\u001a\u00020\r*\u00020\u000fH\u0002J\u0014\u0010\u0010\u001a\u00020\u0011*\u00020\u000f2\u0006\u0010\u0012\u001a\u00020\u0013H\u0002J\u0014\u0010\u0014\u001a\u00020\u0011*\u00020\u000f2\u0006\u0010\u0012\u001a\u00020\u0013H\u0002R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0018"}, d2 = {"Lcoil3/decode/BitmapFactoryDecoder;", "Lcoil3/decode/Decoder;", "source", "Lcoil3/decode/ImageSource;", "options", "Lcoil3/request/Options;", "parallelismLock", "Lkotlinx/coroutines/sync/Semaphore;", "exifOrientationStrategy", "Lcoil3/decode/ExifOrientationStrategy;", "<init>", "(Lcoil3/decode/ImageSource;Lcoil3/request/Options;Lkotlinx/coroutines/sync/Semaphore;Lcoil3/decode/ExifOrientationStrategy;)V", "decode", "Lcoil3/decode/DecodeResult;", "(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "Landroid/graphics/BitmapFactory$Options;", "configureConfig", "", "exifData", "Lcoil3/decode/ExifData;", "configureScale", "Factory", "ExceptionCatchingSource", "Companion", "coil-core_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class BitmapFactoryDecoder implements Decoder {
     public static final Companion Companion = new Companion(null);
     public static final int DEFAULT_MAX_PARALLELISM = 4;
@@ -51,122 +44,107 @@ public final class BitmapFactoryDecoder implements Decoder {
         this.exifOrientationStrategy = exifOrientationStrategy;
     }
 
-    public /* synthetic */ BitmapFactoryDecoder(ImageSource imageSource, Options options, Semaphore semaphore, ExifOrientationStrategy exifOrientationStrategy, int i, DefaultConstructorMarker defaultConstructorMarker) {
+    public BitmapFactoryDecoder(ImageSource imageSource, Options options, Semaphore semaphore, ExifOrientationStrategy exifOrientationStrategy, int i, DefaultConstructorMarker defaultConstructorMarker) {
         this(imageSource, options, (i & 4) != 0 ? SemaphoreKt.Semaphore$default(Integer.MAX_VALUE, 0, 2, null) : semaphore, (i & 8) != 0 ? ExifOrientationStrategy.RESPECT_PERFORMANCE : exifOrientationStrategy);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0026  */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x004b  */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x0073  */
-    @Override // coil3.decode.Decoder
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public Object decode(Continuation<? super DecodeResult> continuation) {
-        BitmapFactoryDecoder$decode$1 bitmapFactoryDecoder$decode$1;
-        Object coroutine_suspended;
-        int i;
-        Semaphore semaphore;
-        int i2;
-        Throwable th;
-        Semaphore semaphore2;
-        Object runInterruptible$default;
-        try {
-            if (continuation instanceof BitmapFactoryDecoder$decode$1) {
-                bitmapFactoryDecoder$decode$1 = (BitmapFactoryDecoder$decode$1) continuation;
-                if ((bitmapFactoryDecoder$decode$1.label & Integer.MIN_VALUE) != 0) {
-                    bitmapFactoryDecoder$decode$1.label -= Integer.MIN_VALUE;
-                    Object obj = bitmapFactoryDecoder$decode$1.result;
-                    coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                    i = bitmapFactoryDecoder$decode$1.label;
-                    if (i != 0) {
-                        ResultKt.throwOnFailure(obj);
-                        semaphore = this.parallelismLock;
-                        bitmapFactoryDecoder$decode$1.L$0 = semaphore;
-                        bitmapFactoryDecoder$decode$1.I$0 = 0;
-                        bitmapFactoryDecoder$decode$1.label = 1;
-                        if (semaphore.acquire(bitmapFactoryDecoder$decode$1) != coroutine_suspended) {
-                            i2 = 0;
-                        }
-                        return coroutine_suspended;
-                    } else if (i != 1) {
-                        if (i == 2) {
-                            int i3 = bitmapFactoryDecoder$decode$1.I$1;
-                            int i4 = bitmapFactoryDecoder$decode$1.I$0;
-                            semaphore2 = (Semaphore) bitmapFactoryDecoder$decode$1.L$0;
-                            try {
-                                ResultKt.throwOnFailure(obj);
-                                DecodeResult decodeResult = (DecodeResult) obj;
-                                semaphore2.release();
-                                return decodeResult;
-                            } catch (Throwable th2) {
-                                th = th2;
-                                semaphore2.release();
-                                throw th;
-                            }
-                        }
-                        throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                    } else {
-                        i2 = bitmapFactoryDecoder$decode$1.I$0;
-                        ResultKt.throwOnFailure(obj);
-                        semaphore = (Semaphore) bitmapFactoryDecoder$decode$1.L$0;
-                    }
-                    Function0 function0 = new Function0() { // from class: coil3.decode.BitmapFactoryDecoder$$ExternalSyntheticLambda0
-                        @Override // kotlin.jvm.functions.Function0
-                        public final Object invoke() {
-                            DecodeResult decode;
-                            decode = BitmapFactoryDecoder.this.decode(new BitmapFactory.Options());
-                            return decode;
-                        }
-                    };
-                    bitmapFactoryDecoder$decode$1.L$0 = semaphore;
-                    bitmapFactoryDecoder$decode$1.I$0 = i2;
-                    bitmapFactoryDecoder$decode$1.I$1 = 0;
-                    bitmapFactoryDecoder$decode$1.label = 2;
-                    runInterruptible$default = InterruptibleKt.runInterruptible$default(null, function0, bitmapFactoryDecoder$decode$1, 1, null);
-                    if (runInterruptible$default != coroutine_suspended) {
-                        Semaphore semaphore3 = semaphore;
-                        obj = runInterruptible$default;
-                        semaphore2 = semaphore3;
-                        DecodeResult decodeResult2 = (DecodeResult) obj;
-                        semaphore2.release();
-                        return decodeResult2;
-                    }
-                    return coroutine_suspended;
-                }
-            }
-            Function0 function02 = new Function0() { // from class: coil3.decode.BitmapFactoryDecoder$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function0
-                public final Object invoke() {
-                    DecodeResult decode;
-                    decode = BitmapFactoryDecoder.this.decode(new BitmapFactory.Options());
-                    return decode;
-                }
-            };
-            bitmapFactoryDecoder$decode$1.L$0 = semaphore;
-            bitmapFactoryDecoder$decode$1.I$0 = i2;
-            bitmapFactoryDecoder$decode$1.I$1 = 0;
-            bitmapFactoryDecoder$decode$1.label = 2;
-            runInterruptible$default = InterruptibleKt.runInterruptible$default(null, function02, bitmapFactoryDecoder$decode$1, 1, null);
-            if (runInterruptible$default != coroutine_suspended) {
-            }
-            return coroutine_suspended;
-        } catch (Throwable th3) {
-            Semaphore semaphore4 = semaphore;
-            th = th3;
-            semaphore2 = semaphore4;
-            semaphore2.release();
-            throw th;
-        }
-        bitmapFactoryDecoder$decode$1 = new BitmapFactoryDecoder$decode$1(this, continuation);
-        Object obj2 = bitmapFactoryDecoder$decode$1.result;
-        coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i = bitmapFactoryDecoder$decode$1.label;
-        if (i != 0) {
-        }
+    public java.lang.Object decode(kotlin.coroutines.Continuation<? super coil3.decode.DecodeResult> r9) {
+        /*
+            r8 = this;
+            boolean r0 = r9 instanceof coil3.decode.BitmapFactoryDecoder$decode$1
+            if (r0 == 0) goto L14
+            r0 = r9
+            coil3.decode.BitmapFactoryDecoder$decode$1 r0 = (coil3.decode.BitmapFactoryDecoder$decode$1) r0
+            int r1 = r0.label
+            r2 = -2147483648(0xffffffff80000000, float:-0.0)
+            r1 = r1 & r2
+            if (r1 == 0) goto L14
+            int r9 = r0.label
+            int r9 = r9 - r2
+            r0.label = r9
+            goto L19
+        L14:
+            coil3.decode.BitmapFactoryDecoder$decode$1 r0 = new coil3.decode.BitmapFactoryDecoder$decode$1
+            r0.<init>(r8, r9)
+        L19:
+            java.lang.Object r9 = r0.result
+            java.lang.Object r1 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            int r2 = r0.label
+            r3 = 0
+            r4 = 2
+            r5 = 1
+            if (r2 == 0) goto L4b
+            if (r2 == r5) goto L40
+            if (r2 != r4) goto L38
+            int r8 = r0.I$1
+            int r8 = r0.I$0
+            java.lang.Object r8 = r0.L$0
+            kotlinx.coroutines.sync.Semaphore r8 = (kotlinx.coroutines.sync.Semaphore) r8
+            kotlin.ResultKt.throwOnFailure(r9)     // Catch: java.lang.Throwable -> L36
+            goto L76
+        L36:
+            r9 = move-exception
+            goto L80
+        L38:
+            java.lang.IllegalStateException r8 = new java.lang.IllegalStateException
+            java.lang.String r9 = "call to 'resume' before 'invoke' with coroutine"
+            r8.<init>(r9)
+            throw r8
+        L40:
+            int r2 = r0.I$0
+            java.lang.Object r6 = r0.L$0
+            kotlinx.coroutines.sync.Semaphore r6 = (kotlinx.coroutines.sync.Semaphore) r6
+            kotlin.ResultKt.throwOnFailure(r9)
+            r9 = r6
+            goto L5e
+        L4b:
+            kotlin.ResultKt.throwOnFailure(r9)
+            kotlinx.coroutines.sync.Semaphore r9 = r8.parallelismLock
+            r0.L$0 = r9
+            r0.I$0 = r3
+            r0.label = r5
+            java.lang.Object r2 = r9.acquire(r0)
+            if (r2 != r1) goto L5d
+            goto L72
+        L5d:
+            r2 = r3
+        L5e:
+            coil3.decode.BitmapFactoryDecoder$$ExternalSyntheticLambda0 r6 = new coil3.decode.BitmapFactoryDecoder$$ExternalSyntheticLambda0     // Catch: java.lang.Throwable -> L7c
+            r6.<init>()     // Catch: java.lang.Throwable -> L7c
+            r0.L$0 = r9     // Catch: java.lang.Throwable -> L7c
+            r0.I$0 = r2     // Catch: java.lang.Throwable -> L7c
+            r0.I$1 = r3     // Catch: java.lang.Throwable -> L7c
+            r0.label = r4     // Catch: java.lang.Throwable -> L7c
+            r8 = 0
+            java.lang.Object r8 = kotlinx.coroutines.InterruptibleKt.runInterruptible$default(r8, r6, r0, r5, r8)     // Catch: java.lang.Throwable -> L7c
+            if (r8 != r1) goto L73
+        L72:
+            return r1
+        L73:
+            r7 = r9
+            r9 = r8
+            r8 = r7
+        L76:
+            coil3.decode.DecodeResult r9 = (coil3.decode.DecodeResult) r9     // Catch: java.lang.Throwable -> L36
+            r8.release()
+            return r9
+        L7c:
+            r8 = move-exception
+            r7 = r9
+            r9 = r8
+            r8 = r7
+        L80:
+            r8.release()
+            throw r9
+        */
+        throw new UnsupportedOperationException("Method not decompiled: coil3.decode.BitmapFactoryDecoder.decode(kotlin.coroutines.Continuation):java.lang.Object");
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final DecodeResult decode(BitmapFactory.Options options) {
         ExceptionCatchingSource exceptionCatchingSource = new ExceptionCatchingSource(this.source.source());
         BufferedSource buffer = Okio.buffer(exceptionCatchingSource);
@@ -253,9 +231,7 @@ public final class BitmapFactoryDecoder implements Decoder {
         }
     }
 
-    /* compiled from: BitmapFactoryDecoder.kt */
     @Metadata(d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0018\u00002\u00020\u0001B\u001b\u0012\b\b\u0002\u0010\u0002\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J \u0010\b\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u000fH\u0016R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0010"}, d2 = {"Lcoil3/decode/BitmapFactoryDecoder$Factory;", "Lcoil3/decode/Decoder$Factory;", "parallelismLock", "Lkotlinx/coroutines/sync/Semaphore;", "exifOrientationStrategy", "Lcoil3/decode/ExifOrientationStrategy;", "<init>", "(Lkotlinx/coroutines/sync/Semaphore;Lcoil3/decode/ExifOrientationStrategy;)V", "create", "Lcoil3/decode/Decoder;", "result", "Lcoil3/fetch/SourceFetchResult;", "options", "Lcoil3/request/Options;", "imageLoader", "Lcoil3/ImageLoader;", "coil-core_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class Factory implements Decoder.Factory {
         private final ExifOrientationStrategy exifOrientationStrategy;
         private final Semaphore parallelismLock;
@@ -269,21 +245,18 @@ public final class BitmapFactoryDecoder implements Decoder {
             this.exifOrientationStrategy = exifOrientationStrategy;
         }
 
-        public /* synthetic */ Factory(Semaphore semaphore, ExifOrientationStrategy exifOrientationStrategy, int i, DefaultConstructorMarker defaultConstructorMarker) {
+        public Factory(Semaphore semaphore, ExifOrientationStrategy exifOrientationStrategy, int i, DefaultConstructorMarker defaultConstructorMarker) {
             this((i & 1) != 0 ? SemaphoreKt.Semaphore$default(4, 0, 2, null) : semaphore, (i & 2) != 0 ? ExifOrientationStrategy.RESPECT_PERFORMANCE : exifOrientationStrategy);
         }
 
-        @Override // coil3.decode.Decoder.Factory
+        @Override
         public Decoder create(SourceFetchResult sourceFetchResult, Options options, ImageLoader imageLoader) {
             return new BitmapFactoryDecoder(sourceFetchResult.getSource(), options, this.parallelismLock, this.exifOrientationStrategy);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: BitmapFactoryDecoder.kt */
     @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0002\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0018\u0010\f\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\rH\u0016R.\u0010\t\u001a\n\u0018\u00010\u0007j\u0004\u0018\u0001`\b2\u000e\u0010\u0006\u001a\n\u0018\u00010\u0007j\u0004\u0018\u0001`\b@BX\u0086\u000e¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000b¨\u0006\u0011"}, d2 = {"Lcoil3/decode/BitmapFactoryDecoder$ExceptionCatchingSource;", "Lokio/ForwardingSource;", "delegate", "Lokio/Source;", "<init>", "(Lokio/Source;)V", "value", "Ljava/lang/Exception;", "Lkotlin/Exception;", "exception", "getException", "()Ljava/lang/Exception;", "read", "", "sink", "Lokio/Buffer;", "byteCount", "coil-core_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public static final class ExceptionCatchingSource extends ForwardingSource {
+    private static final class ExceptionCatchingSource extends ForwardingSource {
         private Exception exception;
 
         public ExceptionCatchingSource(Source source) {
@@ -294,7 +267,7 @@ public final class BitmapFactoryDecoder implements Decoder {
             return this.exception;
         }
 
-        @Override // okio.ForwardingSource, okio.Source
+        @Override
         public long read(Buffer buffer, long j) {
             try {
                 return super.read(buffer, j);
@@ -305,11 +278,9 @@ public final class BitmapFactoryDecoder implements Decoder {
         }
     }
 
-    /* compiled from: BitmapFactoryDecoder.kt */
     @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\b\n\u0000\b\u0080\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0080T¢\u0006\u0002\n\u0000¨\u0006\u0006"}, d2 = {"Lcoil3/decode/BitmapFactoryDecoder$Companion;", "", "<init>", "()V", "DEFAULT_MAX_PARALLELISM", "", "coil-core_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

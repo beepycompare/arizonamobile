@@ -5,7 +5,6 @@ import android.content.res.TypedArray;
 import android.util.AttributeSet;
 import android.view.View;
 import android.view.ViewParent;
-/* loaded from: classes2.dex */
 public abstract class VirtualLayout extends ConstraintHelper {
     private boolean mApplyElevationOnAttach;
     private boolean mApplyVisibilityOnAttach;
@@ -25,9 +24,8 @@ public abstract class VirtualLayout extends ConstraintHelper {
         super(context, attributeSet, i);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.constraintlayout.widget.ConstraintHelper
-    public void init(AttributeSet attributeSet) {
+    @Override
+    protected void init(AttributeSet attributeSet) {
         super.init(attributeSet);
         if (attributeSet != null) {
             TypedArray obtainStyledAttributes = getContext().obtainStyledAttributes(attributeSet, R.styleable.ConstraintLayout_Layout);
@@ -44,7 +42,7 @@ public abstract class VirtualLayout extends ConstraintHelper {
         }
     }
 
-    @Override // androidx.constraintlayout.widget.ConstraintHelper, android.view.View
+    @Override
     public void onAttachedToWindow() {
         super.onAttachedToWindow();
         if (this.mApplyVisibilityOnAttach || this.mApplyElevationOnAttach) {
@@ -68,21 +66,20 @@ public abstract class VirtualLayout extends ConstraintHelper {
         }
     }
 
-    @Override // android.view.View
+    @Override
     public void setVisibility(int i) {
         super.setVisibility(i);
         applyLayoutFeatures();
     }
 
-    @Override // android.view.View
+    @Override
     public void setElevation(float f) {
         super.setElevation(f);
         applyLayoutFeatures();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.constraintlayout.widget.ConstraintHelper
-    public void applyLayoutFeaturesInConstraintSet(ConstraintLayout constraintLayout) {
+    @Override
+    protected void applyLayoutFeaturesInConstraintSet(ConstraintLayout constraintLayout) {
         applyLayoutFeatures(constraintLayout);
     }
 }

@@ -30,9 +30,7 @@ import ru.mrlargha.commonui.utils.ArizonaBlockType;
 import ru.mrlargha.commonui.utils.ConstantsKt;
 import ru.mrlargha.commonui.utils.StringKt;
 import ru.mrlargha.commonui.utils.UtilsKt;
-/* compiled from: InventoryPersonSection.kt */
 @Metadata(d1 = {"\u0000H\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u000f\u0018\u00002\u00020\u0001B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\b\u0010\u0010\u001a\u00020\u0011H\u0002J\b\u0010\u0012\u001a\u00020\u0011H\u0002J\u0014\u0010\u0013\u001a\u00020\u00112\f\u0010\u0014\u001a\b\u0012\u0004\u0012\u00020\u00160\u0015J\b\u0010\u0017\u001a\u00020\u0011H\u0002J\b\u0010\u0018\u001a\u00020\u0011H\u0002J\b\u0010\u0019\u001a\u00020\u0011H\u0002J\b\u0010\u001a\u001a\u00020\u0011H\u0002J\u0006\u0010\u001b\u001a\u00020\u0011J\u000e\u0010\u001c\u001a\u00020\u00112\u0006\u0010\u001d\u001a\u00020\u001eJ\u0016\u0010\u001f\u001a\u00020\u00112\u0006\u0010 \u001a\u00020\u00162\u0006\u0010!\u001a\u00020\"J\b\u0010#\u001a\u00020\u0011H\u0002J\b\u0010$\u001a\u00020\u0011H\u0002J\b\u0010%\u001a\u00020\u0011H\u0002J\b\u0010&\u001a\u00020\u0011H\u0002J\b\u0010'\u001a\u00020\u0011H\u0002J\b\u0010(\u001a\u00020\u0011H\u0002J\u0006\u0010)\u001a\u00020\u0011J\u0006\u0010*\u001a\u00020\u0011J\u0006\u0010+\u001a\u00020\u0011J\b\u0010,\u001a\u00020\u0011H\u0002J\u0006\u0010-\u001a\u00020\u0011J\u0006\u0010.\u001a\u00020\u0011J\u0010\u0010/\u001a\u00020\u00112\u0006\u00100\u001a\u00020\"H\u0002R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u000e\u0010\f\u001a\u00020\rX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u000fX\u0082\u000e¢\u0006\u0002\n\u0000¨\u00061"}, d2 = {"Lru/mrlargha/commonui/elements/inventory/presentation/section/person_section/InventoryPersonSection;", "", "inventory", "Lru/mrlargha/commonui/elements/inventory/presentation/BaseInventory;", "binding", "Lru/mrlargha/commonui/databinding/InventoryPersonSectionBinding;", "<init>", "(Lru/mrlargha/commonui/elements/inventory/presentation/BaseInventory;Lru/mrlargha/commonui/databinding/InventoryPersonSectionBinding;)V", "getInventory", "()Lru/mrlargha/commonui/elements/inventory/presentation/BaseInventory;", "getBinding", "()Lru/mrlargha/commonui/databinding/InventoryPersonSectionBinding;", "currentPersonType", "Lru/mrlargha/commonui/elements/inventory/presentation/section/person_section/InventoryPersonType;", "currentPage", "", "setupListeners", "", "initAdapters", "initSub", "list", "", "Lru/mrlargha/commonui/elements/inventory/domain/models/InventoryItem;", "accessoriesNotVisible", "accessoriesVisible", "btnAccessoriesPressed", "setPageNumber", "updateSet", "updateAccessories", "newResponse", "Lru/mrlargha/commonui/elements/inventory/domain/InventoryEditResponse;", "changeAccessoriesItem", "item", "isColorItem", "", "upgradesNotVisible", "upgradesVisible", "btnUpgradesPressed", "walletNotVisible", "walletVisible", "btnWalletPressed", "openFishing", "openWallet", "closeWalletLocally", "setPersonTypeVisible", "defaultPersonSection", "refresh", "setUpgradesButtonSelected", "isSelected", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class InventoryPersonSection {
     private final InventoryPersonSectionBinding binding;
     private int currentPage;
@@ -65,39 +63,38 @@ public final class InventoryPersonSection {
 
     private final void setupListeners() {
         InventoryPersonSectionBinding inventoryPersonSectionBinding = this.binding;
-        inventoryPersonSectionBinding.btnAccessories.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.section.person_section.InventoryPersonSection$$ExternalSyntheticLambda0
-            @Override // android.view.View.OnClickListener
+        inventoryPersonSectionBinding.btnAccessories.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 InventoryPersonSection.setupListeners$lambda$0$0(InventoryPersonSection.this, view);
             }
         });
-        inventoryPersonSectionBinding.btnUpgrades.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.section.person_section.InventoryPersonSection$$ExternalSyntheticLambda1
-            @Override // android.view.View.OnClickListener
+        inventoryPersonSectionBinding.btnUpgrades.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 InventoryPersonSection.setupListeners$lambda$0$1(InventoryPersonSection.this, view);
             }
         });
-        inventoryPersonSectionBinding.btnWallet.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.section.person_section.InventoryPersonSection$$ExternalSyntheticLambda2
-            @Override // android.view.View.OnClickListener
+        inventoryPersonSectionBinding.btnWallet.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 InventoryPersonSection.setupListeners$lambda$0$2(InventoryPersonSection.this, view);
             }
         });
-        inventoryPersonSectionBinding.btnSetLeft.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.section.person_section.InventoryPersonSection$$ExternalSyntheticLambda3
-            @Override // android.view.View.OnClickListener
+        inventoryPersonSectionBinding.btnSetLeft.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 InventoryPersonSection.setupListeners$lambda$0$3(InventoryPersonSection.this, view);
             }
         });
-        inventoryPersonSectionBinding.btnSetRight.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.section.person_section.InventoryPersonSection$$ExternalSyntheticLambda4
-            @Override // android.view.View.OnClickListener
+        inventoryPersonSectionBinding.btnSetRight.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 InventoryPersonSection.setupListeners$lambda$0$4(InventoryPersonSection.this, view);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupListeners$lambda$0$0(InventoryPersonSection inventoryPersonSection, View view) {
         if (inventoryPersonSection.currentPersonType == InventoryPersonType.ACCESSORIES) {
             inventoryPersonSection.accessoriesNotVisible();
@@ -107,7 +104,6 @@ public final class InventoryPersonSection {
         inventoryPersonSection.setPersonTypeVisible();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupListeners$lambda$0$1(InventoryPersonSection inventoryPersonSection, View view) {
         if (inventoryPersonSection.currentPersonType == InventoryPersonType.UPGRADES) {
             inventoryPersonSection.upgradesNotVisible();
@@ -117,7 +113,6 @@ public final class InventoryPersonSection {
         inventoryPersonSection.setPersonTypeVisible();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupListeners$lambda$0$2(InventoryPersonSection inventoryPersonSection, View view) {
         if (inventoryPersonSection.currentPersonType == InventoryPersonType.WALLET) {
             inventoryPersonSection.walletNotVisible();
@@ -127,7 +122,6 @@ public final class InventoryPersonSection {
         inventoryPersonSection.setPersonTypeVisible();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupListeners$lambda$0$3(InventoryPersonSection inventoryPersonSection, View view) {
         int i = inventoryPersonSection.currentPage;
         if (i > 1) {
@@ -135,7 +129,6 @@ public final class InventoryPersonSection {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupListeners$lambda$0$4(InventoryPersonSection inventoryPersonSection, View view) {
         AccessPagesModel accessPages = BaseInventory.Companion.getAccessPages();
         if (accessPages == null || inventoryPersonSection.currentPage >= accessPages.getTotal()) {

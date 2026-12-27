@@ -19,9 +19,7 @@ import androidx.media3.common.util.Util;
 import com.google.common.base.Preconditions;
 import java.util.ArrayDeque;
 import java.util.Map;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes3.dex */
-public final class TtmlRenderUtil {
+final class TtmlRenderUtil {
     private static final String TAG = "TtmlRenderUtil";
 
     public static TtmlStyle resolveStyle(TtmlStyle ttmlStyle, String[] strArr, Map<String, TtmlStyle> map) {
@@ -150,8 +148,7 @@ public final class TtmlRenderUtil {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void endParagraph(SpannableStringBuilder spannableStringBuilder) {
+    static void endParagraph(SpannableStringBuilder spannableStringBuilder) {
         int length = spannableStringBuilder.length() - 1;
         while (length >= 0 && spannableStringBuilder.charAt(length) == ' ') {
             length--;
@@ -162,8 +159,7 @@ public final class TtmlRenderUtil {
         spannableStringBuilder.append('\n');
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static String applyTextElementSpacePolicy(String str) {
+    static String applyTextElementSpacePolicy(String str) {
         return str.replaceAll("\r\n", "\n").replaceAll(" *\n *", "\n").replaceAll("\n", " ").replaceAll("[ \t\\x0B\f\r]+", " ");
     }
 

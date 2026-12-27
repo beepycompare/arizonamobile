@@ -5,9 +5,7 @@ import kotlin.Metadata;
 import kotlin.ReplaceWith;
 import kotlin.time.Instant;
 import kotlinx.datetime.DateTimeUnit;
-/* compiled from: Instant.kt */
 @Metadata(d1 = {"kotlinx/datetime/InstantJvmKt__InstantKt"}, k = 4, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class InstantJvmKt {
     public static final Instant minus(Instant instant, int i, DateTimeUnit dateTimeUnit, TimeZone timeZone) {
         return InstantJvmKt__InstantKt.minus(instant, i, dateTimeUnit, timeZone);

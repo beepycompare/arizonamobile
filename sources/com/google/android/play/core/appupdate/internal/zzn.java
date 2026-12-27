@@ -1,13 +1,10 @@
 package com.google.android.play.core.appupdate.internal;
 
 import com.google.android.gms.tasks.TaskCompletionSource;
-/* compiled from: com.google.android.play:app-update@@2.1.0 */
-/* loaded from: classes4.dex */
 public abstract class zzn implements Runnable {
     private final TaskCompletionSource zza;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzn() {
+    zzn() {
         this.zza = null;
     }
 
@@ -15,7 +12,7 @@ public abstract class zzn implements Runnable {
         this.zza = taskCompletionSource;
     }
 
-    @Override // java.lang.Runnable
+    @Override
     public final void run() {
         try {
             zza();
@@ -26,8 +23,7 @@ public abstract class zzn implements Runnable {
 
     protected abstract void zza();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final TaskCompletionSource zzb() {
+    final TaskCompletionSource zzb() {
         return this.zza;
     }
 

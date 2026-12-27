@@ -13,21 +13,18 @@ import java.util.Objects;
 import javax.annotation.CheckForNull;
 @DoNotMock("Call forGraph or forTree, passing a lambda or a Graph with the desired edges (built with GraphBuilder)")
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public abstract class Traverser<N> {
     private final SuccessorsFunction<N> successorFunction;
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public enum InsertionOrder {
-        FRONT { // from class: com.google.common.graph.Traverser.InsertionOrder.1
-            @Override // com.google.common.graph.Traverser.InsertionOrder
+    private enum InsertionOrder {
+        FRONT {
+            @Override
             <T> void insertInto(Deque<T> deque, T value) {
                 deque.addFirst(value);
             }
         },
-        BACK { // from class: com.google.common.graph.Traverser.InsertionOrder.2
-            @Override // com.google.common.graph.Traverser.InsertionOrder
+        BACK {
+            @Override
             <T> void insertInto(Deque<T> deque, T value) {
                 deque.addLast(value);
             }
@@ -43,8 +40,8 @@ public abstract class Traverser<N> {
     }
 
     public static <N> Traverser<N> forGraph(final SuccessorsFunction<N> graph) {
-        return new Traverser<N>(graph) { // from class: com.google.common.graph.Traverser.1
-            @Override // com.google.common.graph.Traverser
+        return new Traverser<N>(graph) {
+            @Override
             Traversal<N> newTraversal() {
                 return Traversal.inGraph(graph);
             }
@@ -58,8 +55,8 @@ public abstract class Traverser<N> {
         if (tree instanceof Network) {
             Preconditions.checkArgument(((Network) tree).isDirected(), "Undirected networks can never be trees.");
         }
-        return new Traverser<N>(tree) { // from class: com.google.common.graph.Traverser.2
-            @Override // com.google.common.graph.Traverser
+        return new Traverser<N>(tree) {
+            @Override
             Traversal<N> newTraversal() {
                 return Traversal.inTree(tree);
             }
@@ -72,14 +69,14 @@ public abstract class Traverser<N> {
 
     public final Iterable<N> breadthFirst(Iterable<? extends N> startNodes) {
         final ImmutableSet<N> validate = validate(startNodes);
-        return new Iterable<N>(this) { // from class: com.google.common.graph.Traverser.3
-            final /* synthetic */ Traverser this$0;
+        return new Iterable<N>(this) {
+            final Traverser this$0;
 
             {
                 this.this$0 = this;
             }
 
-            @Override // java.lang.Iterable
+            @Override
             public Iterator<N> iterator() {
                 return this.this$0.newTraversal().breadthFirst(validate.iterator());
             }
@@ -92,14 +89,14 @@ public abstract class Traverser<N> {
 
     public final Iterable<N> depthFirstPreOrder(Iterable<? extends N> startNodes) {
         final ImmutableSet<N> validate = validate(startNodes);
-        return new Iterable<N>(this) { // from class: com.google.common.graph.Traverser.4
-            final /* synthetic */ Traverser this$0;
+        return new Iterable<N>(this) {
+            final Traverser this$0;
 
             {
                 this.this$0 = this;
             }
 
-            @Override // java.lang.Iterable
+            @Override
             public Iterator<N> iterator() {
                 return this.this$0.newTraversal().preOrder(validate.iterator());
             }
@@ -112,14 +109,14 @@ public abstract class Traverser<N> {
 
     public final Iterable<N> depthFirstPostOrder(Iterable<? extends N> startNodes) {
         final ImmutableSet<N> validate = validate(startNodes);
-        return new Iterable<N>(this) { // from class: com.google.common.graph.Traverser.5
-            final /* synthetic */ Traverser this$0;
+        return new Iterable<N>(this) {
+            final Traverser this$0;
 
             {
                 this.this$0 = this;
             }
 
-            @Override // java.lang.Iterable
+            @Override
             public Iterator<N> iterator() {
                 return this.this$0.newTraversal().postOrder(validate.iterator());
             }
@@ -135,7 +132,6 @@ public abstract class Traverser<N> {
         return copyOf;
     }
 
-    /* loaded from: classes4.dex */
     private static abstract class Traversal<N> {
         final SuccessorsFunction<N> successorFunction;
 
@@ -148,8 +144,8 @@ public abstract class Traverser<N> {
 
         static <N> Traversal<N> inGraph(SuccessorsFunction<N> graph) {
             final HashSet hashSet = new HashSet();
-            return new Traversal<N>(graph) { // from class: com.google.common.graph.Traverser.Traversal.1
-                @Override // com.google.common.graph.Traverser.Traversal
+            return new Traversal<N>(graph) {
+                @Override
                 @CheckForNull
                 N visitNext(Deque<Iterator<? extends N>> horizon) {
                     Iterator<? extends N> first = horizon.getFirst();
@@ -167,8 +163,8 @@ public abstract class Traverser<N> {
         }
 
         static <N> Traversal<N> inTree(SuccessorsFunction<N> tree) {
-            return new Traversal<N>(tree) { // from class: com.google.common.graph.Traverser.Traversal.2
-                @Override // com.google.common.graph.Traverser.Traversal
+            return new Traversal<N>(tree) {
+                @Override
                 @CheckForNull
                 N visitNext(Deque<Iterator<? extends N>> horizon) {
                     Iterator<? extends N> first = horizon.getFirst();
@@ -192,14 +188,14 @@ public abstract class Traverser<N> {
         private Iterator<N> topDown(Iterator<? extends N> startNodes, final InsertionOrder order) {
             final ArrayDeque arrayDeque = new ArrayDeque();
             arrayDeque.add(startNodes);
-            return new AbstractIterator<N>(this) { // from class: com.google.common.graph.Traverser.Traversal.3
-                final /* synthetic */ Traversal this$0;
+            return new AbstractIterator<N>(this) {
+                final Traversal this$0;
 
                 {
                     this.this$0 = this;
                 }
 
-                @Override // com.google.common.collect.AbstractIterator
+                @Override
                 @CheckForNull
                 protected N computeNext() {
                     do {
@@ -221,14 +217,14 @@ public abstract class Traverser<N> {
             final ArrayDeque arrayDeque = new ArrayDeque();
             final ArrayDeque arrayDeque2 = new ArrayDeque();
             arrayDeque2.add(startNodes);
-            return new AbstractIterator<N>(this) { // from class: com.google.common.graph.Traverser.Traversal.4
-                final /* synthetic */ Traversal this$0;
+            return new AbstractIterator<N>(this) {
+                final Traversal this$0;
 
                 {
                     this.this$0 = this;
                 }
 
-                @Override // com.google.common.collect.AbstractIterator
+                @Override
                 @CheckForNull
                 protected N computeNext() {
                     while (true) {

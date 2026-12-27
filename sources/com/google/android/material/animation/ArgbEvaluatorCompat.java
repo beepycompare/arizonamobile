@@ -1,7 +1,6 @@
 package com.google.android.material.animation;
 
 import android.animation.TypeEvaluator;
-/* loaded from: classes4.dex */
 public class ArgbEvaluatorCompat implements TypeEvaluator<Integer> {
     private static final ArgbEvaluatorCompat instance = new ArgbEvaluatorCompat();
 
@@ -9,7 +8,7 @@ public class ArgbEvaluatorCompat implements TypeEvaluator<Integer> {
         return instance;
     }
 
-    @Override // android.animation.TypeEvaluator
+    @Override
     public Integer evaluate(float f, Integer num, Integer num2) {
         int intValue = num.intValue();
         float f2 = ((intValue >> 24) & 255) / 255.0f;

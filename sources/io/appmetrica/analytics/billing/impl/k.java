@@ -4,34 +4,31 @@ import io.appmetrica.analytics.billinginterface.internal.BillingInfo;
 import io.appmetrica.analytics.billinginterface.internal.storage.BillingInfoStorage;
 import io.appmetrica.analytics.coreapi.internal.data.ProtobufStateStorage;
 import java.util.List;
-/* loaded from: classes5.dex */
 public final class k implements BillingInfoStorage {
+    public final ProtobufStateStorage f269a;
+    public C0091a b;
 
-    /* renamed from: a  reason: collision with root package name */
-    public final ProtobufStateStorage f270a;
-    public C0090a b;
-
-    public k(ProtobufStateStorage<C0090a> protobufStateStorage) {
-        this.f270a = protobufStateStorage;
+    public k(ProtobufStateStorage<C0091a> protobufStateStorage) {
+        this.f269a = protobufStateStorage;
         this.b = protobufStateStorage.read();
     }
 
-    @Override // io.appmetrica.analytics.billinginterface.internal.storage.BillingInfoStorage
+    @Override
     public final List<BillingInfo> getBillingInfo() {
-        return this.b.f264a;
+        return this.b.f263a;
     }
 
-    @Override // io.appmetrica.analytics.billinginterface.internal.storage.BillingInfoStorage
+    @Override
     public final boolean isFirstInappCheckOccurred() {
         return this.b.b;
     }
 
-    @Override // io.appmetrica.analytics.billinginterface.internal.storage.BillingInfoStorage
+    @Override
     public final void saveInfo(List<? extends BillingInfo> list, boolean z) {
         for (BillingInfo billingInfo : list) {
         }
-        C0090a c0090a = new C0090a(list, z);
-        this.b = c0090a;
-        this.f270a.save(c0090a);
+        C0091a c0091a = new C0091a(list, z);
+        this.b = c0091a;
+        this.f269a.save(c0091a);
     }
 }

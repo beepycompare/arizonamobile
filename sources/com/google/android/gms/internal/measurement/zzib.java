@@ -1,8 +1,6 @@
 package com.google.android.gms.internal.measurement;
 
 import java.util.List;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzib extends zzadu implements zzafd {
     private static final zzib zzi;
     private static volatile zzafj zzj;
@@ -67,48 +65,41 @@ public final class zzib extends zzadu implements zzafd {
         return this.zzg;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzk(int i, zzid zzidVar) {
+    final void zzk(int i, zzid zzidVar) {
         zzidVar.getClass();
         zzr();
         this.zze.set(i, zzidVar);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzl(zzid zzidVar) {
+    final void zzl(zzid zzidVar) {
         zzidVar.getClass();
         zzr();
         this.zze.add(zzidVar);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzm(Iterable iterable) {
+    final void zzm(Iterable iterable) {
         zzr();
         zzacb.zzcg(iterable, this.zze);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzn() {
+    final void zzn() {
         this.zze = zzcy();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzo(String str) {
+    final void zzo(String str) {
         str.getClass();
         this.zzb |= 1;
         this.zzf = str;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzp(String str) {
+    final void zzp(String str) {
         str.getClass();
         this.zzb |= 2;
         this.zzg = str;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.android.gms.internal.measurement.zzadu
-    public final Object zzg(int i, Object obj, Object obj2) {
+    @Override
+    protected final Object zzg(int i, Object obj, Object obj2) {
         zzafj zzafjVar;
         int i2 = i - 1;
         if (i2 != 0) {

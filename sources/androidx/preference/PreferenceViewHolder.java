@@ -7,7 +7,6 @@ import android.view.View;
 import android.widget.TextView;
 import androidx.core.view.ViewCompat;
 import androidx.recyclerview.widget.RecyclerView;
-/* loaded from: classes3.dex */
 public class PreferenceViewHolder extends RecyclerView.ViewHolder {
     private final Drawable mBackground;
     private final SparseArray<View> mCachedViews;
@@ -15,8 +14,7 @@ public class PreferenceViewHolder extends RecyclerView.ViewHolder {
     private boolean mDividerAllowedBelow;
     private ColorStateList mTitleTextColors;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public PreferenceViewHolder(View view) {
+    PreferenceViewHolder(View view) {
         super(view);
         SparseArray<View> sparseArray = new SparseArray<>(4);
         this.mCachedViews = sparseArray;
@@ -64,8 +62,7 @@ public class PreferenceViewHolder extends RecyclerView.ViewHolder {
         this.mDividerAllowedBelow = z;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void resetState() {
+    void resetState() {
         if (this.itemView.getBackground() != this.mBackground) {
             ViewCompat.setBackground(this.itemView, this.mBackground);
         }

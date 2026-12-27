@@ -7,7 +7,6 @@ import io.reactivex.disposables.Disposable;
 import io.reactivex.exceptions.CompositeException;
 import io.reactivex.exceptions.Exceptions;
 import io.reactivex.functions.Consumer;
-/* loaded from: classes5.dex */
 public final class CompletableDoOnEvent extends Completable {
     final Consumer<? super Throwable> onEvent;
     final CompletableSource source;
@@ -17,12 +16,11 @@ public final class CompletableDoOnEvent extends Completable {
         this.onEvent = consumer;
     }
 
-    @Override // io.reactivex.Completable
+    @Override
     protected void subscribeActual(CompletableObserver completableObserver) {
         this.source.subscribe(new DoOnEvent(completableObserver));
     }
 
-    /* loaded from: classes5.dex */
     final class DoOnEvent implements CompletableObserver {
         private final CompletableObserver observer;
 
@@ -30,7 +28,7 @@ public final class CompletableDoOnEvent extends Completable {
             this.observer = completableObserver;
         }
 
-        @Override // io.reactivex.CompletableObserver, io.reactivex.MaybeObserver
+        @Override
         public void onComplete() {
             try {
                 CompletableDoOnEvent.this.onEvent.accept(null);
@@ -41,7 +39,7 @@ public final class CompletableDoOnEvent extends Completable {
             }
         }
 
-        @Override // io.reactivex.CompletableObserver
+        @Override
         public void onError(Throwable th) {
             try {
                 CompletableDoOnEvent.this.onEvent.accept(th);
@@ -52,7 +50,7 @@ public final class CompletableDoOnEvent extends Completable {
             this.observer.onError(th);
         }
 
-        @Override // io.reactivex.CompletableObserver
+        @Override
         public void onSubscribe(Disposable disposable) {
             this.observer.onSubscribe(disposable);
         }

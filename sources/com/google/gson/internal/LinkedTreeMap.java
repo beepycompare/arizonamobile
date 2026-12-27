@@ -15,11 +15,10 @@ import java.util.Map;
 import java.util.NoSuchElementException;
 import java.util.Objects;
 import java.util.Set;
-/* loaded from: classes5.dex */
 public final class LinkedTreeMap<K, V> extends AbstractMap<K, V> implements Serializable {
-    static final /* synthetic */ boolean $assertionsDisabled = false;
-    private static final Comparator<Comparable> NATURAL_ORDER = new Comparator<Comparable>() { // from class: com.google.gson.internal.LinkedTreeMap.1
-        @Override // java.util.Comparator
+    static final boolean $assertionsDisabled = false;
+    private static final Comparator<Comparable> NATURAL_ORDER = new Comparator<Comparable>() {
+        @Override
         public int compare(Comparable comparable, Comparable comparable2) {
             return comparable.compareTo(comparable2);
         }
@@ -49,12 +48,12 @@ public final class LinkedTreeMap<K, V> extends AbstractMap<K, V> implements Seri
         this.header = new Node<>(z);
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public int size() {
         return this.size;
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public V get(Object obj) {
         Node<K, V> findByObject = findByObject(obj);
         if (findByObject != null) {
@@ -63,12 +62,12 @@ public final class LinkedTreeMap<K, V> extends AbstractMap<K, V> implements Seri
         return null;
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public boolean containsKey(Object obj) {
         return findByObject(obj) != null;
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public V put(K k, V v) {
         if (k == null) {
             throw new NullPointerException("key == null");
@@ -82,7 +81,7 @@ public final class LinkedTreeMap<K, V> extends AbstractMap<K, V> implements Seri
         return v2;
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public void clear() {
         this.root = null;
         this.size = 0;
@@ -92,7 +91,7 @@ public final class LinkedTreeMap<K, V> extends AbstractMap<K, V> implements Seri
         node.next = node;
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public V remove(Object obj) {
         Node<K, V> removeInternalByKey = removeInternalByKey(obj);
         if (removeInternalByKey != null) {
@@ -151,7 +150,6 @@ public final class LinkedTreeMap<K, V> extends AbstractMap<K, V> implements Seri
         return null;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     Node<K, V> findByObject(Object obj) {
         if (obj != 0) {
             try {
@@ -327,7 +325,7 @@ public final class LinkedTreeMap<K, V> extends AbstractMap<K, V> implements Seri
         node2.height = Math.max(node.height, node4 != null ? node4.height : 0) + 1;
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public Set<Map.Entry<K, V>> entrySet() {
         LinkedTreeMap<K, V>.EntrySet entrySet = this.entrySet;
         if (entrySet == null) {
@@ -338,7 +336,7 @@ public final class LinkedTreeMap<K, V> extends AbstractMap<K, V> implements Seri
         return entrySet;
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public Set<K> keySet() {
         LinkedTreeMap<K, V>.KeySet keySet = this.keySet;
         if (keySet == null) {
@@ -349,9 +347,7 @@ public final class LinkedTreeMap<K, V> extends AbstractMap<K, V> implements Seri
         return keySet;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class Node<K, V> implements Map.Entry<K, V> {
+    static final class Node<K, V> implements Map.Entry<K, V> {
         final boolean allowNullValue;
         int height;
         final K key;
@@ -380,17 +376,17 @@ public final class LinkedTreeMap<K, V> extends AbstractMap<K, V> implements Seri
             node2.prev = this;
         }
 
-        @Override // java.util.Map.Entry
+        @Override
         public K getKey() {
             return this.key;
         }
 
-        @Override // java.util.Map.Entry
+        @Override
         public V getValue() {
             return this.value;
         }
 
-        @Override // java.util.Map.Entry
+        @Override
         public V setValue(V v) {
             if (v == null && !this.allowNullValue) {
                 throw new NullPointerException("value == null");
@@ -400,7 +396,7 @@ public final class LinkedTreeMap<K, V> extends AbstractMap<K, V> implements Seri
             return v2;
         }
 
-        @Override // java.util.Map.Entry
+        @Override
         public boolean equals(Object obj) {
             if (obj instanceof Map.Entry) {
                 Map.Entry entry = (Map.Entry) obj;
@@ -419,7 +415,7 @@ public final class LinkedTreeMap<K, V> extends AbstractMap<K, V> implements Seri
             return false;
         }
 
-        @Override // java.util.Map.Entry
+        @Override
         public int hashCode() {
             K k = this.key;
             int hashCode = k == null ? 0 : k.hashCode();
@@ -458,9 +454,7 @@ public final class LinkedTreeMap<K, V> extends AbstractMap<K, V> implements Seri
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes5.dex */
-    public abstract class LinkedTreeMapIterator<T> implements Iterator<T> {
+    private abstract class LinkedTreeMapIterator<T> implements Iterator<T> {
         int expectedModCount;
         Node<K, V> lastReturned = null;
         Node<K, V> next;
@@ -470,7 +464,7 @@ public final class LinkedTreeMap<K, V> extends AbstractMap<K, V> implements Seri
             this.expectedModCount = LinkedTreeMap.this.modCount;
         }
 
-        @Override // java.util.Iterator
+        @Override
         public final boolean hasNext() {
             return this.next != LinkedTreeMap.this.header;
         }
@@ -488,7 +482,7 @@ public final class LinkedTreeMap<K, V> extends AbstractMap<K, V> implements Seri
             return node;
         }
 
-        @Override // java.util.Iterator
+        @Override
         public final void remove() {
             Node<K, V> node = this.lastReturned;
             if (node == null) {
@@ -500,36 +494,35 @@ public final class LinkedTreeMap<K, V> extends AbstractMap<K, V> implements Seri
         }
     }
 
-    /* loaded from: classes5.dex */
     class EntrySet extends AbstractSet<Map.Entry<K, V>> {
         EntrySet() {
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public int size() {
             return LinkedTreeMap.this.size;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+        @Override
         public Iterator<Map.Entry<K, V>> iterator() {
-            return new LinkedTreeMap<K, V>.LinkedTreeMapIterator<Map.Entry<K, V>>() { // from class: com.google.gson.internal.LinkedTreeMap.EntrySet.1
+            return new LinkedTreeMap<K, V>.LinkedTreeMapIterator<Map.Entry<K, V>>() {
                 {
                     LinkedTreeMap linkedTreeMap = LinkedTreeMap.this;
                 }
 
-                @Override // java.util.Iterator
+                @Override
                 public Map.Entry<K, V> next() {
                     return nextNode();
                 }
             };
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean contains(Object obj) {
             return (obj instanceof Map.Entry) && LinkedTreeMap.this.findByEntry((Map.Entry) obj) != null;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean remove(Object obj) {
             Node<K, V> findByEntry;
             if ((obj instanceof Map.Entry) && (findByEntry = LinkedTreeMap.this.findByEntry((Map.Entry) obj)) != null) {
@@ -539,47 +532,46 @@ public final class LinkedTreeMap<K, V> extends AbstractMap<K, V> implements Seri
             return false;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public void clear() {
             LinkedTreeMap.this.clear();
         }
     }
 
-    /* loaded from: classes5.dex */
     final class KeySet extends AbstractSet<K> {
         KeySet() {
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public int size() {
             return LinkedTreeMap.this.size;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+        @Override
         public Iterator<K> iterator() {
-            return new LinkedTreeMap<K, V>.LinkedTreeMapIterator<K>() { // from class: com.google.gson.internal.LinkedTreeMap.KeySet.1
+            return new LinkedTreeMap<K, V>.LinkedTreeMapIterator<K>() {
                 {
                     LinkedTreeMap linkedTreeMap = LinkedTreeMap.this;
                 }
 
-                @Override // java.util.Iterator
+                @Override
                 public K next() {
                     return nextNode().key;
                 }
             };
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean contains(Object obj) {
             return LinkedTreeMap.this.containsKey(obj);
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean remove(Object obj) {
             return LinkedTreeMap.this.removeInternalByKey(obj) != null;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public void clear() {
             LinkedTreeMap.this.clear();
         }

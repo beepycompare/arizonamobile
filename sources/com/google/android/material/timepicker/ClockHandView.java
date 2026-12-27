@@ -22,9 +22,7 @@ import com.google.android.material.math.MathUtils;
 import com.google.android.material.motion.MotionUtils;
 import java.util.ArrayList;
 import java.util.List;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public class ClockHandView extends View {
+class ClockHandView extends View {
     private static final int DEFAULT_ANIMATION_DURATION = 200;
     private boolean animatingOnTouchUp;
     private final int animationDuration;
@@ -48,12 +46,10 @@ public class ClockHandView extends View {
     private final int selectorRadius;
     private final int selectorStrokeWidth;
 
-    /* loaded from: classes4.dex */
     public interface OnActionUpListener {
         void onActionUp(float f, boolean z);
     }
 
-    /* loaded from: classes4.dex */
     public interface OnRotateListener {
         void onRotate(float f, boolean z);
     }
@@ -93,27 +89,25 @@ public class ClockHandView extends View {
     }
 
     private void initRotationAnimator() {
-        this.rotationAnimator.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.google.android.material.timepicker.ClockHandView$$ExternalSyntheticLambda0
-            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+        this.rotationAnimator.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+            @Override
             public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                ClockHandView.this.m9697xce3565b6(valueAnimator);
+                ClockHandView.this.m9698xce3565b6(valueAnimator);
             }
         });
-        this.rotationAnimator.addListener(new AnimatorListenerAdapter() { // from class: com.google.android.material.timepicker.ClockHandView.1
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        this.rotationAnimator.addListener(new AnimatorListenerAdapter() {
+            @Override
             public void onAnimationCancel(Animator animator) {
                 animator.end();
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$initRotationAnimator$0$com-google-android-material-timepicker-ClockHandView  reason: not valid java name */
-    public /* synthetic */ void m9697xce3565b6(ValueAnimator valueAnimator) {
+    void m9698xce3565b6(ValueAnimator valueAnimator) {
         setHandRotationInternal(((Float) valueAnimator.getAnimatedValue()).floatValue(), true);
     }
 
-    @Override // android.view.View
+    @Override
     protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
         super.onLayout(z, i, i2, i3, i4);
         if (this.rotationAnimator.isRunning()) {
@@ -184,7 +178,7 @@ public class ClockHandView extends View {
         return this.originalDeg;
     }
 
-    @Override // android.view.View
+    @Override
     protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
         drawSelector(canvas);
@@ -220,7 +214,7 @@ public class ClockHandView extends View {
         invalidate();
     }
 
-    @Override // android.view.View
+    @Override
     public boolean onTouchEvent(MotionEvent motionEvent) {
         boolean z;
         boolean z2;
@@ -288,19 +282,16 @@ public class ClockHandView extends View {
         return i < 0 ? degrees + 450 : i;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getCurrentLevel() {
+    int getCurrentLevel() {
         return this.currentLevel;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setCurrentLevel(int i) {
+    void setCurrentLevel(int i) {
         this.currentLevel = i;
         invalidate();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setMultiLevel(boolean z) {
+    void setMultiLevel(boolean z) {
         if (this.isMultiLevel && !z) {
             this.currentLevel = 1;
         }

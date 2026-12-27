@@ -10,9 +10,7 @@ import android.util.Log;
 import androidx.core.util.ObjectsCompat;
 import androidx.media.MediaSessionManager;
 import io.appmetrica.analytics.coreutils.internal.StringUtils;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes2.dex */
-public class MediaSessionManagerImplBase implements MediaSessionManager.MediaSessionManagerImpl {
+class MediaSessionManagerImplBase implements MediaSessionManager.MediaSessionManagerImpl {
     private static final boolean DEBUG = MediaSessionManager.DEBUG;
     private static final String ENABLED_NOTIFICATION_LISTENERS = "enabled_notification_listeners";
     private static final String PERMISSION_MEDIA_CONTENT_CONTROL = "android.permission.MEDIA_CONTENT_CONTROL";
@@ -21,18 +19,17 @@ public class MediaSessionManagerImplBase implements MediaSessionManager.MediaSes
     ContentResolver mContentResolver;
     Context mContext;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public MediaSessionManagerImplBase(Context context) {
+    MediaSessionManagerImplBase(Context context) {
         this.mContext = context;
         this.mContentResolver = context.getContentResolver();
     }
 
-    @Override // androidx.media.MediaSessionManager.MediaSessionManagerImpl
+    @Override
     public Context getContext() {
         return this.mContext;
     }
 
-    @Override // androidx.media.MediaSessionManager.MediaSessionManagerImpl
+    @Override
     public boolean isTrustedForMediaControl(MediaSessionManager.RemoteUserInfoImpl remoteUserInfoImpl) {
         try {
             if (this.mContext.getPackageManager().getApplicationInfo(remoteUserInfoImpl.getPackageName(), 0).uid == remoteUserInfoImpl.getUid()) {
@@ -69,30 +66,28 @@ public class MediaSessionManagerImplBase implements MediaSessionManager.MediaSes
         return false;
     }
 
-    /* loaded from: classes2.dex */
     static class RemoteUserInfoImplBase implements MediaSessionManager.RemoteUserInfoImpl {
         private String mPackageName;
         private int mPid;
         private int mUid;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public RemoteUserInfoImplBase(String str, int i, int i2) {
+        RemoteUserInfoImplBase(String str, int i, int i2) {
             this.mPackageName = str;
             this.mPid = i;
             this.mUid = i2;
         }
 
-        @Override // androidx.media.MediaSessionManager.RemoteUserInfoImpl
+        @Override
         public String getPackageName() {
             return this.mPackageName;
         }
 
-        @Override // androidx.media.MediaSessionManager.RemoteUserInfoImpl
+        @Override
         public int getPid() {
             return this.mPid;
         }
 
-        @Override // androidx.media.MediaSessionManager.RemoteUserInfoImpl
+        @Override
         public int getUid() {
             return this.mUid;
         }

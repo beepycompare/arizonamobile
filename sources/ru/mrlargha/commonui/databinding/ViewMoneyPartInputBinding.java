@@ -9,7 +9,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-/* loaded from: classes6.dex */
 public final class ViewMoneyPartInputBinding implements ViewBinding {
     public final EditText etValue;
     private final CustomCardView rootView;
@@ -21,7 +20,7 @@ public final class ViewMoneyPartInputBinding implements ViewBinding {
         this.tvSuffix = tvSuffix;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public CustomCardView getRoot() {
         return this.rootView;
     }

@@ -15,7 +15,6 @@ import com.google.common.base.Preconditions;
 import java.util.Collections;
 import org.checkerframework.checker.nullness.qual.EnsuresNonNull;
 import org.checkerframework.checker.nullness.qual.RequiresNonNull;
-/* loaded from: classes3.dex */
 public final class H265Reader implements ElementaryStreamReader {
     private final String containerMimeType;
     private String formatId;
@@ -38,7 +37,7 @@ public final class H265Reader implements ElementaryStreamReader {
         this.containerMimeType = str;
     }
 
-    @Override // androidx.media3.extractor.ts.ElementaryStreamReader
+    @Override
     public void seek() {
         this.totalBytesWritten = 0L;
         this.pesTimeUs = C.TIME_UNSET;
@@ -55,7 +54,7 @@ public final class H265Reader implements ElementaryStreamReader {
         }
     }
 
-    @Override // androidx.media3.extractor.ts.ElementaryStreamReader
+    @Override
     public void createTracks(ExtractorOutput extractorOutput, TsPayloadReader.TrackIdGenerator trackIdGenerator) {
         trackIdGenerator.generateNewId();
         this.formatId = trackIdGenerator.getFormatId();
@@ -64,12 +63,12 @@ public final class H265Reader implements ElementaryStreamReader {
         this.seiReader.createTracks(extractorOutput, trackIdGenerator);
     }
 
-    @Override // androidx.media3.extractor.ts.ElementaryStreamReader
+    @Override
     public void packetStarted(long j, int i) {
         this.pesTimeUs = j;
     }
 
-    @Override // androidx.media3.extractor.ts.ElementaryStreamReader
+    @Override
     public void consume(ParsableByteArray parsableByteArray) {
         int i;
         assertTracksCreated();
@@ -107,7 +106,7 @@ public final class H265Reader implements ElementaryStreamReader {
         }
     }
 
-    @Override // androidx.media3.extractor.ts.ElementaryStreamReader
+    @Override
     public void packetFinished(boolean z) {
         assertTracksCreated();
         if (z) {
@@ -183,9 +182,7 @@ public final class H265Reader implements ElementaryStreamReader {
         Util.castNonNull(this.sampleReader);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class SampleReader {
+    private static final class SampleReader {
         private static final int FIRST_SLICE_FLAG_OFFSET = 2;
         private boolean isFirstPrefixNalUnit;
         private boolean isFirstSlice;

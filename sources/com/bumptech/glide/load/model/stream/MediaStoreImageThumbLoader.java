@@ -10,7 +10,6 @@ import com.bumptech.glide.load.model.ModelLoaderFactory;
 import com.bumptech.glide.load.model.MultiModelLoaderFactory;
 import com.bumptech.glide.signature.ObjectKey;
 import java.io.InputStream;
-/* loaded from: classes4.dex */
 public class MediaStoreImageThumbLoader implements ModelLoader<Uri, InputStream> {
     private final Context context;
 
@@ -18,7 +17,7 @@ public class MediaStoreImageThumbLoader implements ModelLoader<Uri, InputStream>
         this.context = context.getApplicationContext();
     }
 
-    @Override // com.bumptech.glide.load.model.ModelLoader
+    @Override
     public ModelLoader.LoadData<InputStream> buildLoadData(Uri uri, int i, int i2, Options options) {
         if (MediaStoreUtil.isThumbnailSize(i, i2)) {
             return new ModelLoader.LoadData<>(new ObjectKey(uri), ThumbFetcher.buildImageFetcher(this.context, uri));
@@ -26,16 +25,15 @@ public class MediaStoreImageThumbLoader implements ModelLoader<Uri, InputStream>
         return null;
     }
 
-    @Override // com.bumptech.glide.load.model.ModelLoader
+    @Override
     public boolean handles(Uri uri) {
         return MediaStoreUtil.isMediaStoreImageUri(uri);
     }
 
-    /* loaded from: classes4.dex */
     public static class Factory implements ModelLoaderFactory<Uri, InputStream> {
         private final Context context;
 
-        @Override // com.bumptech.glide.load.model.ModelLoaderFactory
+        @Override
         public void teardown() {
         }
 
@@ -43,7 +41,7 @@ public class MediaStoreImageThumbLoader implements ModelLoader<Uri, InputStream>
             this.context = context;
         }
 
-        @Override // com.bumptech.glide.load.model.ModelLoaderFactory
+        @Override
         public ModelLoader<Uri, InputStream> build(MultiModelLoaderFactory multiModelLoaderFactory) {
             return new MediaStoreImageThumbLoader(this.context);
         }

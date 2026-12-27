@@ -31,9 +31,7 @@ import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
 import org.xmlpull.v1.XmlPullParser;
 import org.xmlpull.v1.XmlPullParserException;
-/* compiled from: XmlVectorParser.android.kt */
 @Metadata(d1 = {"\u0000`\n\u0000\n\u0002\u0010\b\n\u0002\b\u0007\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\u001a!\u0010\f\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u00012\b\b\u0002\u0010\u000f\u001a\u00020\rH\u0002¢\u0006\u0004\b\u0010\u0010\u0011\u001a!\u0010\u0012\u001a\u00020\u00132\u0006\u0010\u000e\u001a\u00020\u00012\b\b\u0002\u0010\u000f\u001a\u00020\u0013H\u0002¢\u0006\u0004\b\u0014\u0010\u0011\u001a\f\u0010\u0015\u001a\u00020\u0016*\u00020\u0017H\u0000\u001a<\u0010\u0018\u001a\u00020\u0001*\u00020\u00192\u0006\u0010\u001a\u001a\u00020\u001b2\u0006\u0010\u001c\u001a\u00020\u001d2\u000e\b\u0002\u0010\u001e\u001a\b\u0018\u00010\u001fR\u00020\u001b2\u0006\u0010 \u001a\u00020!2\u0006\u0010\"\u001a\u00020\u0001H\u0000\u001a\f\u0010#\u001a\u00020\u0017*\u00020\u0017H\u0000\u001a*\u0010$\u001a\u00020!*\u00020\u00192\u0006\u0010\u001a\u001a\u00020\u001b2\f\u0010\u001e\u001a\b\u0018\u00010\u001fR\u00020\u001b2\u0006\u0010\u001c\u001a\u00020\u001dH\u0000\u001a2\u0010%\u001a\u00020&*\u00020\u00192\u0006\u0010\u001a\u001a\u00020\u001b2\f\u0010\u001e\u001a\b\u0018\u00010\u001fR\u00020\u001b2\u0006\u0010\u001c\u001a\u00020\u001d2\u0006\u0010 \u001a\u00020!H\u0000\u001a\u0012\u0010'\u001a\u0004\u0018\u00010(2\u0006\u0010)\u001a\u00020*H\u0002\u001a2\u0010+\u001a\u00020&*\u00020\u00192\u0006\u0010\u001a\u001a\u00020\u001b2\f\u0010\u001e\u001a\b\u0018\u00010\u001fR\u00020\u001b2\u0006\u0010\u001c\u001a\u00020\u001d2\u0006\u0010 \u001a\u00020!H\u0000\u001a2\u0010,\u001a\u00020&*\u00020\u00192\u0006\u0010\u001a\u001a\u00020\u001b2\f\u0010\u001e\u001a\b\u0018\u00010\u001fR\u00020\u001b2\u0006\u0010\u001c\u001a\u00020\u001d2\u0006\u0010 \u001a\u00020!H\u0000\"\u000e\u0010\u0000\u001a\u00020\u0001X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010\u0002\u001a\u00020\u0001X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010\u0003\u001a\u00020\u0001X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010\u0004\u001a\u00020\u0001X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010\u0005\u001a\u00020\u0001X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010\u0006\u001a\u00020\u0001X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010\u0007\u001a\u00020\u0001X\u0082D¢\u0006\u0002\n\u0000\"\u000e\u0010\b\u001a\u00020\tX\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010\n\u001a\u00020\tX\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010\u000b\u001a\u00020\tX\u0082T¢\u0006\u0002\n\u0000¨\u0006-"}, d2 = {"LINECAP_BUTT", "", "LINECAP_ROUND", "LINECAP_SQUARE", "LINEJOIN_MITER", "LINEJOIN_ROUND", "LINEJOIN_BEVEL", "FILL_TYPE_WINDING", "SHAPE_CLIP_PATH", "", "SHAPE_GROUP", "SHAPE_PATH", "getStrokeLineCap", "Landroidx/compose/ui/graphics/StrokeCap;", TtmlNode.ATTR_ID, "defValue", "getStrokeLineCap-CSYIeUk", "(II)I", "getStrokeLineJoin", "Landroidx/compose/ui/graphics/StrokeJoin;", "getStrokeLineJoin-kLtJ_vA", "isAtEnd", "", "Lorg/xmlpull/v1/XmlPullParser;", "parseCurrentVectorNode", "Landroidx/compose/ui/graphics/vector/compat/AndroidVectorParser;", "res", "Landroid/content/res/Resources;", "attrs", "Landroid/util/AttributeSet;", "theme", "Landroid/content/res/Resources$Theme;", "builder", "Landroidx/compose/ui/graphics/vector/ImageVector$Builder;", "nestedGroups", "seekToStartTag", "createVectorImageBuilder", "parsePath", "", "obtainBrushFromComplexColor", "Landroidx/compose/ui/graphics/Brush;", "complexColor", "Landroidx/core/content/res/ComplexColorCompat;", "parseClipPath", "parseGroup", "ui"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class XmlVectorParser_androidKt {
     private static final int FILL_TYPE_WINDING = 0;
     private static final int LINECAP_BUTT = 0;
@@ -46,15 +44,13 @@ public final class XmlVectorParser_androidKt {
     private static final String SHAPE_GROUP = "group";
     private static final String SHAPE_PATH = "path";
 
-    /* renamed from: getStrokeLineCap-CSYIeUk$default  reason: not valid java name */
-    static /* synthetic */ int m6114getStrokeLineCapCSYIeUk$default(int i, int i2, int i3, Object obj) {
+    static int m6114getStrokeLineCapCSYIeUk$default(int i, int i2, int i3, Object obj) {
         if ((i3 & 2) != 0) {
             i2 = StrokeCap.Companion.m5722getButtKaPHkGw();
         }
         return m6113getStrokeLineCapCSYIeUk(i, i2);
     }
 
-    /* renamed from: getStrokeLineCap-CSYIeUk  reason: not valid java name */
     private static final int m6113getStrokeLineCapCSYIeUk(int i, int i2) {
         if (i != 0) {
             if (i != 1) {
@@ -65,15 +61,13 @@ public final class XmlVectorParser_androidKt {
         return StrokeCap.Companion.m5722getButtKaPHkGw();
     }
 
-    /* renamed from: getStrokeLineJoin-kLtJ_vA$default  reason: not valid java name */
-    static /* synthetic */ int m6116getStrokeLineJoinkLtJ_vA$default(int i, int i2, int i3, Object obj) {
+    static int m6116getStrokeLineJoinkLtJ_vA$default(int i, int i2, int i3, Object obj) {
         if ((i3 & 2) != 0) {
             i2 = StrokeJoin.Companion.m5733getMiterLxFBmk8();
         }
         return m6115getStrokeLineJoinkLtJ_vA(i, i2);
     }
 
-    /* renamed from: getStrokeLineJoin-kLtJ_vA  reason: not valid java name */
     private static final int m6115getStrokeLineJoinkLtJ_vA(int i, int i2) {
         if (i != 0) {
             if (i != 1) {
@@ -88,7 +82,7 @@ public final class XmlVectorParser_androidKt {
         return xmlPullParser.getEventType() == 1 || (xmlPullParser.getDepth() < 1 && xmlPullParser.getEventType() == 3);
     }
 
-    public static /* synthetic */ int parseCurrentVectorNode$default(AndroidVectorParser androidVectorParser, Resources resources, AttributeSet attributeSet, Resources.Theme theme, ImageVector.Builder builder, int i, int i2, Object obj) {
+    public static int parseCurrentVectorNode$default(AndroidVectorParser androidVectorParser, Resources resources, AttributeSet attributeSet, Resources.Theme theme, ImageVector.Builder builder, int i, int i2, Object obj) {
         if ((i2 & 4) != 0) {
             theme = null;
         }

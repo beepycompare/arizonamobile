@@ -2,80 +2,82 @@ package kotlinx.coroutines.flow;
 
 import java.util.Map;
 import kotlin.Metadata;
-import kotlin.ResultKt;
 import kotlin.Unit;
 import kotlin.coroutines.Continuation;
-import kotlin.coroutines.intrinsics.IntrinsicsKt;
-import kotlin.coroutines.jvm.internal.SpillingKt;
 import kotlin.jvm.functions.Function2;
-/* JADX WARN: Incorrect field signature: TM; */
-/* compiled from: Collection.kt */
 @Metadata(k = 3, mv = {2, 2, 0}, xi = 176)
-/* loaded from: classes5.dex */
 public final class FlowKt__CollectionKt$associateWithTo$2<T> implements FlowCollector {
-    final /* synthetic */ Map $destination;
-    final /* synthetic */ Function2<K, Continuation<? super V>, Object> $valueSelector;
+    final Map $destination;
+    final Function2<K, Continuation<? super V>, Object> $valueSelector;
 
-    /* JADX WARN: Incorrect types in method signature: (TM;Lkotlin/jvm/functions/Function2<-TK;-Lkotlin/coroutines/Continuation<-TV;>;+Ljava/lang/Object;>;)V */
     public FlowKt__CollectionKt$associateWithTo$2(Map map, Function2 function2) {
         this.$destination = map;
         this.$valueSelector = function2;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0024  */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x003a  */
-    @Override // kotlinx.coroutines.flow.FlowCollector
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final Object emit(K k, Continuation<? super Unit> continuation) {
-        FlowKt__CollectionKt$associateWithTo$2$emit$1 flowKt__CollectionKt$associateWithTo$2$emit$1;
-        int i;
-        Map map;
-        Object obj;
-        if (continuation instanceof FlowKt__CollectionKt$associateWithTo$2$emit$1) {
-            flowKt__CollectionKt$associateWithTo$2$emit$1 = (FlowKt__CollectionKt$associateWithTo$2$emit$1) continuation;
-            if ((flowKt__CollectionKt$associateWithTo$2$emit$1.label & Integer.MIN_VALUE) != 0) {
-                flowKt__CollectionKt$associateWithTo$2$emit$1.label -= Integer.MIN_VALUE;
-                Object obj2 = flowKt__CollectionKt$associateWithTo$2$emit$1.result;
-                Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                i = flowKt__CollectionKt$associateWithTo$2$emit$1.label;
-                if (i != 0) {
-                    ResultKt.throwOnFailure(obj2);
-                    Map map2 = this.$destination;
-                    Function2<K, Continuation<? super V>, Object> function2 = this.$valueSelector;
-                    flowKt__CollectionKt$associateWithTo$2$emit$1.L$0 = SpillingKt.nullOutSpilledVariable(k);
-                    flowKt__CollectionKt$associateWithTo$2$emit$1.L$1 = map2;
-                    flowKt__CollectionKt$associateWithTo$2$emit$1.L$2 = k;
-                    flowKt__CollectionKt$associateWithTo$2$emit$1.label = 1;
-                    Object invoke = function2.invoke(k, flowKt__CollectionKt$associateWithTo$2$emit$1);
-                    if (invoke == coroutine_suspended) {
-                        return coroutine_suspended;
-                    }
-                    obj2 = invoke;
-                    map = map2;
-                    obj = k;
-                } else if (i != 1) {
-                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                } else {
-                    Object obj3 = flowKt__CollectionKt$associateWithTo$2$emit$1.L$2;
-                    map = (Map) flowKt__CollectionKt$associateWithTo$2$emit$1.L$1;
-                    Object obj4 = flowKt__CollectionKt$associateWithTo$2$emit$1.L$0;
-                    ResultKt.throwOnFailure(obj2);
-                    obj = obj3;
-                }
-                map.put(obj, obj2);
-                return Unit.INSTANCE;
-            }
-        }
-        flowKt__CollectionKt$associateWithTo$2$emit$1 = new FlowKt__CollectionKt$associateWithTo$2$emit$1(this, continuation);
-        Object obj22 = flowKt__CollectionKt$associateWithTo$2$emit$1.result;
-        Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i = flowKt__CollectionKt$associateWithTo$2$emit$1.label;
-        if (i != 0) {
-        }
-        map.put(obj, obj22);
-        return Unit.INSTANCE;
+    public final java.lang.Object emit(K r6, kotlin.coroutines.Continuation<? super kotlin.Unit> r7) {
+        /*
+            r5 = this;
+            boolean r0 = r7 instanceof kotlinx.coroutines.flow.FlowKt__CollectionKt$associateWithTo$2$emit$1
+            if (r0 == 0) goto L14
+            r0 = r7
+            kotlinx.coroutines.flow.FlowKt__CollectionKt$associateWithTo$2$emit$1 r0 = (kotlinx.coroutines.flow.FlowKt__CollectionKt$associateWithTo$2$emit$1) r0
+            int r1 = r0.label
+            r2 = -2147483648(0xffffffff80000000, float:-0.0)
+            r1 = r1 & r2
+            if (r1 == 0) goto L14
+            int r7 = r0.label
+            int r7 = r7 - r2
+            r0.label = r7
+            goto L19
+        L14:
+            kotlinx.coroutines.flow.FlowKt__CollectionKt$associateWithTo$2$emit$1 r0 = new kotlinx.coroutines.flow.FlowKt__CollectionKt$associateWithTo$2$emit$1
+            r0.<init>(r5, r7)
+        L19:
+            java.lang.Object r7 = r0.result
+            java.lang.Object r1 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            int r2 = r0.label
+            r3 = 1
+            if (r2 == 0) goto L3a
+            if (r2 != r3) goto L32
+            java.lang.Object r6 = r0.L$2
+            java.lang.Object r5 = r0.L$1
+            java.util.Map r5 = (java.util.Map) r5
+            java.lang.Object r0 = r0.L$0
+            kotlin.ResultKt.throwOnFailure(r7)
+            goto L57
+        L32:
+            java.lang.IllegalStateException r5 = new java.lang.IllegalStateException
+            java.lang.String r6 = "call to 'resume' before 'invoke' with coroutine"
+            r5.<init>(r6)
+            throw r5
+        L3a:
+            kotlin.ResultKt.throwOnFailure(r7)
+            java.util.Map r7 = r5.$destination
+            kotlin.jvm.functions.Function2<K, kotlin.coroutines.Continuation<? super V>, java.lang.Object> r5 = r5.$valueSelector
+            java.lang.Object r2 = kotlin.coroutines.jvm.internal.SpillingKt.nullOutSpilledVariable(r6)
+            r0.L$0 = r2
+            r0.L$1 = r7
+            r0.L$2 = r6
+            r0.label = r3
+            java.lang.Object r5 = r5.invoke(r6, r0)
+            if (r5 != r1) goto L54
+            return r1
+        L54:
+            r4 = r7
+            r7 = r5
+            r5 = r4
+        L57:
+            r5.put(r6, r7)
+            kotlin.Unit r5 = kotlin.Unit.INSTANCE
+            return r5
+        */
+        throw new UnsupportedOperationException("Method not decompiled: kotlinx.coroutines.flow.FlowKt__CollectionKt$associateWithTo$2.emit(java.lang.Object, kotlin.coroutines.Continuation):java.lang.Object");
     }
 
     public final Object emit$$forInline(K k, Continuation<? super Unit> continuation) {

@@ -14,14 +14,11 @@ import com.bumptech.glide.load.resource.drawable.ResourceDrawableDecoder;
 import com.bumptech.glide.signature.ObjectKey;
 import java.io.IOException;
 import java.io.InputStream;
-/* loaded from: classes4.dex */
 public final class DirectResourceLoader<DataT> implements ModelLoader<Integer, DataT> {
     private final Context context;
     private final ResourceOpener<DataT> resourceOpener;
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public interface ResourceOpener<DataT> {
+    private interface ResourceOpener<DataT> {
         void close(DataT datat) throws IOException;
 
         Class<DataT> getDataClass();
@@ -29,7 +26,7 @@ public final class DirectResourceLoader<DataT> implements ModelLoader<Integer, D
         DataT open(Resources.Theme theme, Resources resources, int i);
     }
 
-    @Override // com.bumptech.glide.load.model.ModelLoader
+    @Override
     public boolean handles(Integer num) {
         return true;
     }
@@ -51,7 +48,7 @@ public final class DirectResourceLoader<DataT> implements ModelLoader<Integer, D
         this.resourceOpener = resourceOpener;
     }
 
-    @Override // com.bumptech.glide.load.model.ModelLoader
+    @Override
     public ModelLoader.LoadData<DataT> buildLoadData(Integer num, int i, int i2, Options options) {
         Resources resources;
         Resources.Theme theme = (Resources.Theme) options.get(ResourceDrawableDecoder.THEME);
@@ -63,11 +60,10 @@ public final class DirectResourceLoader<DataT> implements ModelLoader<Integer, D
         return new ModelLoader.LoadData<>(new ObjectKey(num), new ResourceDataFetcher(theme, resources, this.resourceOpener, num.intValue()));
     }
 
-    /* loaded from: classes4.dex */
     private static final class AssetFileDescriptorFactory implements ModelLoaderFactory<Integer, AssetFileDescriptor>, ResourceOpener<AssetFileDescriptor> {
         private final Context context;
 
-        @Override // com.bumptech.glide.load.model.ModelLoaderFactory
+        @Override
         public void teardown() {
         }
 
@@ -75,33 +71,31 @@ public final class DirectResourceLoader<DataT> implements ModelLoader<Integer, D
             this.context = context;
         }
 
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // com.bumptech.glide.load.model.DirectResourceLoader.ResourceOpener
+        @Override
         public AssetFileDescriptor open(Resources.Theme theme, Resources resources, int i) {
             return resources.openRawResourceFd(i);
         }
 
-        @Override // com.bumptech.glide.load.model.DirectResourceLoader.ResourceOpener
+        @Override
         public void close(AssetFileDescriptor assetFileDescriptor) throws IOException {
             assetFileDescriptor.close();
         }
 
-        @Override // com.bumptech.glide.load.model.DirectResourceLoader.ResourceOpener
+        @Override
         public Class<AssetFileDescriptor> getDataClass() {
             return AssetFileDescriptor.class;
         }
 
-        @Override // com.bumptech.glide.load.model.ModelLoaderFactory
+        @Override
         public ModelLoader<Integer, AssetFileDescriptor> build(MultiModelLoaderFactory multiModelLoaderFactory) {
             return new DirectResourceLoader(this.context, this);
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class InputStreamFactory implements ModelLoaderFactory<Integer, InputStream>, ResourceOpener<InputStream> {
         private final Context context;
 
-        @Override // com.bumptech.glide.load.model.ModelLoaderFactory
+        @Override
         public void teardown() {
         }
 
@@ -109,37 +103,35 @@ public final class DirectResourceLoader<DataT> implements ModelLoader<Integer, D
             this.context = context;
         }
 
-        @Override // com.bumptech.glide.load.model.ModelLoaderFactory
+        @Override
         public ModelLoader<Integer, InputStream> build(MultiModelLoaderFactory multiModelLoaderFactory) {
             return new DirectResourceLoader(this.context, this);
         }
 
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // com.bumptech.glide.load.model.DirectResourceLoader.ResourceOpener
+        @Override
         public InputStream open(Resources.Theme theme, Resources resources, int i) {
             return resources.openRawResource(i);
         }
 
-        @Override // com.bumptech.glide.load.model.DirectResourceLoader.ResourceOpener
+        @Override
         public void close(InputStream inputStream) throws IOException {
             inputStream.close();
         }
 
-        @Override // com.bumptech.glide.load.model.DirectResourceLoader.ResourceOpener
+        @Override
         public Class<InputStream> getDataClass() {
             return InputStream.class;
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class DrawableFactory implements ModelLoaderFactory<Integer, Drawable>, ResourceOpener<Drawable> {
         private final Context context;
 
-        @Override // com.bumptech.glide.load.model.DirectResourceLoader.ResourceOpener
+        @Override
         public void close(Drawable drawable) throws IOException {
         }
 
-        @Override // com.bumptech.glide.load.model.ModelLoaderFactory
+        @Override
         public void teardown() {
         }
 
@@ -147,33 +139,30 @@ public final class DirectResourceLoader<DataT> implements ModelLoader<Integer, D
             this.context = context;
         }
 
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // com.bumptech.glide.load.model.DirectResourceLoader.ResourceOpener
+        @Override
         public Drawable open(Resources.Theme theme, Resources resources, int i) {
             return DrawableDecoderCompat.getDrawable(this.context, i, theme);
         }
 
-        @Override // com.bumptech.glide.load.model.DirectResourceLoader.ResourceOpener
+        @Override
         public Class<Drawable> getDataClass() {
             return Drawable.class;
         }
 
-        @Override // com.bumptech.glide.load.model.ModelLoaderFactory
+        @Override
         public ModelLoader<Integer, Drawable> build(MultiModelLoaderFactory multiModelLoaderFactory) {
             return new DirectResourceLoader(this.context, this);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class ResourceDataFetcher<DataT> implements DataFetcher<DataT> {
+    private static final class ResourceDataFetcher<DataT> implements DataFetcher<DataT> {
         private DataT data;
         private final int resourceId;
         private final ResourceOpener<DataT> resourceOpener;
         private final Resources resources;
         private final Resources.Theme theme;
 
-        @Override // com.bumptech.glide.load.data.DataFetcher
+        @Override
         public void cancel() {
         }
 
@@ -184,8 +173,7 @@ public final class DirectResourceLoader<DataT> implements ModelLoader<Integer, D
             this.resourceId = i;
         }
 
-        /* JADX WARN: Type inference failed for: r4v2, types: [DataT, java.lang.Object] */
-        @Override // com.bumptech.glide.load.data.DataFetcher
+        @Override
         public void loadData(Priority priority, DataFetcher.DataCallback<? super DataT> dataCallback) {
             try {
                 DataT open = this.resourceOpener.open(this.theme, this.resources, this.resourceId);
@@ -196,7 +184,7 @@ public final class DirectResourceLoader<DataT> implements ModelLoader<Integer, D
             }
         }
 
-        @Override // com.bumptech.glide.load.data.DataFetcher
+        @Override
         public void cleanup() {
             DataT datat = this.data;
             if (datat != null) {
@@ -207,12 +195,12 @@ public final class DirectResourceLoader<DataT> implements ModelLoader<Integer, D
             }
         }
 
-        @Override // com.bumptech.glide.load.data.DataFetcher
+        @Override
         public Class<DataT> getDataClass() {
             return this.resourceOpener.getDataClass();
         }
 
-        @Override // com.bumptech.glide.load.data.DataFetcher
+        @Override
         public DataSource getDataSource() {
             return DataSource.LOCAL;
         }

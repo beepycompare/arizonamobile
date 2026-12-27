@@ -1,7 +1,6 @@
 package kotlinx.metadata.internal.protobuf;
 
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
-/* loaded from: classes5.dex */
 public final class WireFormat {
     static final int MESSAGE_SET_ITEM = 1;
     static final int MESSAGE_SET_MESSAGE = 3;
@@ -23,20 +22,17 @@ public final class WireFormat {
         return i >>> 3;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int getTagWireType(int i) {
+    static int getTagWireType(int i) {
         return i & 7;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int makeTag(int i, int i2) {
+    static int makeTag(int i, int i2) {
         return (i << 3) | i2;
     }
 
     private WireFormat() {
     }
 
-    /* loaded from: classes5.dex */
     public enum JavaType {
         INT(0),
         LONG(0L),
@@ -47,7 +43,7 @@ public final class WireFormat {
         BYTE_STRING(ByteString.EMPTY),
         ENUM(null),
         MESSAGE(null);
-        
+
         private final Object defaultDefault;
 
         JavaType(Object obj) {
@@ -59,7 +55,6 @@ public final class WireFormat {
         }
     }
 
-    /* loaded from: classes5.dex */
     public enum FieldType {
         DOUBLE(JavaType.DOUBLE, 1),
         FLOAT(JavaType.FLOAT, 5),
@@ -69,26 +64,26 @@ public final class WireFormat {
         FIXED64(JavaType.LONG, 1),
         FIXED32(JavaType.INT, 5),
         BOOL(JavaType.BOOLEAN, 0),
-        STRING(JavaType.STRING, 2) { // from class: kotlinx.metadata.internal.protobuf.WireFormat.FieldType.1
-            @Override // kotlinx.metadata.internal.protobuf.WireFormat.FieldType
+        STRING(JavaType.STRING, 2) {
+            @Override
             public boolean isPackable() {
                 return false;
             }
         },
-        GROUP(JavaType.MESSAGE, 3) { // from class: kotlinx.metadata.internal.protobuf.WireFormat.FieldType.2
-            @Override // kotlinx.metadata.internal.protobuf.WireFormat.FieldType
+        GROUP(JavaType.MESSAGE, 3) {
+            @Override
             public boolean isPackable() {
                 return false;
             }
         },
-        MESSAGE(JavaType.MESSAGE, 2) { // from class: kotlinx.metadata.internal.protobuf.WireFormat.FieldType.3
-            @Override // kotlinx.metadata.internal.protobuf.WireFormat.FieldType
+        MESSAGE(JavaType.MESSAGE, 2) {
+            @Override
             public boolean isPackable() {
                 return false;
             }
         },
-        BYTES(JavaType.BYTE_STRING, 2) { // from class: kotlinx.metadata.internal.protobuf.WireFormat.FieldType.4
-            @Override // kotlinx.metadata.internal.protobuf.WireFormat.FieldType
+        BYTES(JavaType.BYTE_STRING, 2) {
+            @Override
             public boolean isPackable() {
                 return false;
             }
@@ -99,7 +94,7 @@ public final class WireFormat {
         SFIXED64(JavaType.LONG, 1),
         SINT32(JavaType.INT, 0),
         SINT64(JavaType.LONG, 0);
-        
+
         private final JavaType javaType;
         private final int wireType;
 

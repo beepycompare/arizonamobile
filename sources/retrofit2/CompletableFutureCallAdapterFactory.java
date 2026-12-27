@@ -6,9 +6,11 @@ import java.lang.reflect.Type;
 import java.util.concurrent.CompletableFuture;
 import javax.annotation.Nullable;
 import retrofit2.CallAdapter;
-/* loaded from: classes6.dex */
 final class CompletableFutureCallAdapterFactory extends CallAdapter.Factory {
-    @Override // retrofit2.CallAdapter.Factory
+    CompletableFutureCallAdapterFactory() {
+    }
+
+    @Override
     @Nullable
     public CallAdapter<?, ?> get(Type type, Annotation[] annotationArr, Retrofit retrofit) {
         if (getRawType(type) != CompletableFuture.class) {
@@ -27,7 +29,6 @@ final class CompletableFutureCallAdapterFactory extends CallAdapter.Factory {
         return new ResponseCallAdapter(getParameterUpperBound(0, (ParameterizedType) parameterUpperBound));
     }
 
-    /* loaded from: classes6.dex */
     private static final class BodyCallAdapter<R> implements CallAdapter<R, CompletableFuture<R>> {
         private final Type responseType;
 
@@ -35,28 +36,26 @@ final class CompletableFutureCallAdapterFactory extends CallAdapter.Factory {
             this.responseType = type;
         }
 
-        @Override // retrofit2.CallAdapter
+        @Override
         public Type responseType() {
             return this.responseType;
         }
 
-        @Override // retrofit2.CallAdapter
+        @Override
         public CompletableFuture<R> adapt(Call<R> call) {
             CallCancelCompletableFuture callCancelCompletableFuture = new CallCancelCompletableFuture(call);
             call.enqueue(new BodyCallback(callCancelCompletableFuture));
             return callCancelCompletableFuture;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
-        /* loaded from: classes6.dex */
-        public class BodyCallback implements Callback<R> {
+        private class BodyCallback implements Callback<R> {
             private final CompletableFuture<R> future;
 
             public BodyCallback(CompletableFuture<R> completableFuture) {
                 this.future = completableFuture;
             }
 
-            @Override // retrofit2.Callback
+            @Override
             public void onResponse(Call<R> call, Response<R> response) {
                 boolean isSuccessful = response.isSuccessful();
                 CompletableFuture<R> completableFuture = this.future;
@@ -67,14 +66,13 @@ final class CompletableFutureCallAdapterFactory extends CallAdapter.Factory {
                 }
             }
 
-            @Override // retrofit2.Callback
+            @Override
             public void onFailure(Call<R> call, Throwable th) {
                 this.future.completeExceptionally(th);
             }
         }
     }
 
-    /* loaded from: classes6.dex */
     private static final class ResponseCallAdapter<R> implements CallAdapter<R, CompletableFuture<Response<R>>> {
         private final Type responseType;
 
@@ -82,49 +80,45 @@ final class CompletableFutureCallAdapterFactory extends CallAdapter.Factory {
             this.responseType = type;
         }
 
-        @Override // retrofit2.CallAdapter
+        @Override
         public Type responseType() {
             return this.responseType;
         }
 
-        @Override // retrofit2.CallAdapter
+        @Override
         public CompletableFuture<Response<R>> adapt(Call<R> call) {
             CallCancelCompletableFuture callCancelCompletableFuture = new CallCancelCompletableFuture(call);
             call.enqueue(new ResponseCallback(callCancelCompletableFuture));
             return callCancelCompletableFuture;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
-        /* loaded from: classes6.dex */
-        public class ResponseCallback implements Callback<R> {
+        private class ResponseCallback implements Callback<R> {
             private final CompletableFuture<Response<R>> future;
 
             public ResponseCallback(CompletableFuture<Response<R>> completableFuture) {
                 this.future = completableFuture;
             }
 
-            @Override // retrofit2.Callback
+            @Override
             public void onResponse(Call<R> call, Response<R> response) {
                 this.future.complete(response);
             }
 
-            @Override // retrofit2.Callback
+            @Override
             public void onFailure(Call<R> call, Throwable th) {
                 this.future.completeExceptionally(th);
             }
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes6.dex */
-    public static final class CallCancelCompletableFuture<T> extends CompletableFuture<T> {
+    private static final class CallCancelCompletableFuture<T> extends CompletableFuture<T> {
         private final Call<?> call;
 
         CallCancelCompletableFuture(Call<?> call) {
             this.call = call;
         }
 
-        @Override // java.util.concurrent.CompletableFuture, java.util.concurrent.Future
+        @Override
         public boolean cancel(boolean z) {
             if (z) {
                 this.call.cancel();

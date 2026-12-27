@@ -6,7 +6,6 @@ import com.adjust.sdk.Util;
 import java.text.DecimalFormat;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
-/* loaded from: classes3.dex */
 public class TimerCycle {
     private Runnable command;
     private long cycleDelay;
@@ -44,8 +43,8 @@ public class TimerCycle {
             return;
         }
         iLogger.verbose("%s starting", this.name);
-        this.waitingTask = this.scheduler.scheduleFutureWithFixedDelay(new Runnable() { // from class: com.adjust.sdk.scheduler.TimerCycle.1
-            @Override // java.lang.Runnable
+        this.waitingTask = this.scheduler.scheduleFutureWithFixedDelay(new Runnable() {
+            @Override
             public final void run() {
                 TimerCycle.this.logger.verbose("%s fired", TimerCycle.this.name);
                 TimerCycle.this.command.run();

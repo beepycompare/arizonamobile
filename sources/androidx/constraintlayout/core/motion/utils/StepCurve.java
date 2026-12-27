@@ -3,13 +3,11 @@ package androidx.constraintlayout.core.motion.utils;
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
 import java.lang.reflect.Array;
 import java.util.Arrays;
-/* loaded from: classes2.dex */
 public class StepCurve extends Easing {
     private static final boolean DEBUG = false;
     MonotonicCurveFit mCurveFit;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public StepCurve(String str) {
+    StepCurve(String str) {
         this.mStr = str;
         double[] dArr = new double[this.mStr.length() / 2];
         int indexOf = str.indexOf(40) + 1;
@@ -62,12 +60,12 @@ public class StepCurve extends Easing {
         return monotonicCurveFit;
     }
 
-    @Override // androidx.constraintlayout.core.motion.utils.Easing
+    @Override
     public double getDiff(double d) {
         return this.mCurveFit.getSlope(d, 0);
     }
 
-    @Override // androidx.constraintlayout.core.motion.utils.Easing
+    @Override
     public double get(double d) {
         return this.mCurveFit.getPos(d, 0);
     }

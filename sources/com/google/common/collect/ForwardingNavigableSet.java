@@ -6,13 +6,14 @@ import java.util.NavigableSet;
 import java.util.SortedSet;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public abstract class ForwardingNavigableSet<E> extends ForwardingSortedSet<E> implements NavigableSet<E> {
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.common.collect.ForwardingSortedSet, com.google.common.collect.ForwardingSet, com.google.common.collect.ForwardingCollection, com.google.common.collect.ForwardingObject
+    @Override
     public abstract NavigableSet<E> delegate();
 
-    @Override // java.util.NavigableSet
+    protected ForwardingNavigableSet() {
+    }
+
+    @Override
     @CheckForNull
     public E lower(@ParametricNullness E e) {
         return delegate().lower(e);
@@ -23,7 +24,7 @@ public abstract class ForwardingNavigableSet<E> extends ForwardingSortedSet<E> i
         return (E) Iterators.getNext(headSet(e, false).descendingIterator(), null);
     }
 
-    @Override // java.util.NavigableSet
+    @Override
     @CheckForNull
     public E floor(@ParametricNullness E e) {
         return delegate().floor(e);
@@ -34,7 +35,7 @@ public abstract class ForwardingNavigableSet<E> extends ForwardingSortedSet<E> i
         return (E) Iterators.getNext(headSet(e, true).descendingIterator(), null);
     }
 
-    @Override // java.util.NavigableSet
+    @Override
     @CheckForNull
     public E ceiling(@ParametricNullness E e) {
         return delegate().ceiling(e);
@@ -45,7 +46,7 @@ public abstract class ForwardingNavigableSet<E> extends ForwardingSortedSet<E> i
         return (E) Iterators.getNext(tailSet(e, true).iterator(), null);
     }
 
-    @Override // java.util.NavigableSet
+    @Override
     @CheckForNull
     public E higher(@ParametricNullness E e) {
         return delegate().higher(e);
@@ -56,7 +57,7 @@ public abstract class ForwardingNavigableSet<E> extends ForwardingSortedSet<E> i
         return (E) Iterators.getNext(tailSet(e, false).iterator(), null);
     }
 
-    @Override // java.util.NavigableSet
+    @Override
     @CheckForNull
     public E pollFirst() {
         return delegate().pollFirst();
@@ -67,7 +68,7 @@ public abstract class ForwardingNavigableSet<E> extends ForwardingSortedSet<E> i
         return (E) Iterators.pollNext(iterator());
     }
 
-    @Override // java.util.NavigableSet
+    @Override
     @CheckForNull
     public E pollLast() {
         return delegate().pollLast();
@@ -88,24 +89,23 @@ public abstract class ForwardingNavigableSet<E> extends ForwardingSortedSet<E> i
         return descendingIterator().next();
     }
 
-    @Override // java.util.NavigableSet
+    @Override
     public NavigableSet<E> descendingSet() {
         return delegate().descendingSet();
     }
 
-    /* loaded from: classes4.dex */
     protected class StandardDescendingSet extends Sets.DescendingSet<E> {
         public StandardDescendingSet() {
             super(ForwardingNavigableSet.this);
         }
     }
 
-    @Override // java.util.NavigableSet
+    @Override
     public Iterator<E> descendingIterator() {
         return delegate().descendingIterator();
     }
 
-    @Override // java.util.NavigableSet
+    @Override
     public NavigableSet<E> subSet(@ParametricNullness E fromElement, boolean fromInclusive, @ParametricNullness E toElement, boolean toInclusive) {
         return delegate().subSet(fromElement, fromInclusive, toElement, toInclusive);
     }
@@ -114,29 +114,26 @@ public abstract class ForwardingNavigableSet<E> extends ForwardingSortedSet<E> i
         return tailSet(fromElement, fromInclusive).headSet(toElement, toInclusive);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.common.collect.ForwardingSortedSet
-    public SortedSet<E> standardSubSet(@ParametricNullness E fromElement, @ParametricNullness E toElement) {
+    @Override
+    protected SortedSet<E> standardSubSet(@ParametricNullness E fromElement, @ParametricNullness E toElement) {
         return subSet(fromElement, true, toElement, false);
     }
 
-    @Override // java.util.NavigableSet
+    @Override
     public NavigableSet<E> headSet(@ParametricNullness E toElement, boolean inclusive) {
         return delegate().headSet(toElement, inclusive);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public SortedSet<E> standardHeadSet(@ParametricNullness E toElement) {
+    protected SortedSet<E> standardHeadSet(@ParametricNullness E toElement) {
         return headSet(toElement, false);
     }
 
-    @Override // java.util.NavigableSet
+    @Override
     public NavigableSet<E> tailSet(@ParametricNullness E fromElement, boolean inclusive) {
         return delegate().tailSet(fromElement, inclusive);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public SortedSet<E> standardTailSet(@ParametricNullness E fromElement) {
+    protected SortedSet<E> standardTailSet(@ParametricNullness E fromElement) {
         return tailSet(fromElement, true);
     }
 }

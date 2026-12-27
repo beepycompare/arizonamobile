@@ -5,8 +5,6 @@ import android.app.job.JobScheduler;
 import android.content.ComponentName;
 import android.os.PersistableBundle;
 import com.google.android.gms.common.internal.Preconditions;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzlq extends zzg {
     private JobScheduler zza;
 
@@ -14,12 +12,12 @@ public final class zzlq extends zzg {
         super(zzicVar);
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzg
+    @Override
     protected final boolean zze() {
         return true;
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzg
+    @Override
     protected final void zzf() {
         this.zza = (JobScheduler) this.zzu.zzaZ().getSystemService("jobscheduler");
     }
@@ -50,8 +48,7 @@ public final class zzlq extends zzg {
         return "measurement-client".concat(String.valueOf(packageName)).hashCode();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final com.google.android.gms.internal.measurement.zzin zzj() {
+    final com.google.android.gms.internal.measurement.zzin zzj() {
         zzb();
         zzg();
         if (this.zza != null) {

@@ -1,16 +1,18 @@
 package io.appmetrica.analytics.ecommerce;
 
-import io.appmetrica.analytics.impl.C0724y3;
+import io.appmetrica.analytics.impl.C0725y3;
 import io.appmetrica.analytics.impl.Gl;
 import io.appmetrica.analytics.impl.Il;
-import io.appmetrica.analytics.impl.InterfaceC0400lg;
+import io.appmetrica.analytics.impl.InterfaceC0401lg;
 import io.appmetrica.analytics.impl.Kl;
 import io.appmetrica.analytics.impl.Oe;
 import java.util.List;
-/* loaded from: classes5.dex */
-public abstract class ECommerceEvent implements InterfaceC0400lg {
+public abstract class ECommerceEvent implements InterfaceC0401lg {
+    protected ECommerceEvent() {
+    }
+
     public static ECommerceEvent addCartItemEvent(ECommerceCartItem eCommerceCartItem) {
-        return new C0724y3(4, eCommerceCartItem);
+        return new C0725y3(4, eCommerceCartItem);
     }
 
     public static ECommerceEvent beginCheckoutEvent(ECommerceOrder eCommerceOrder) {
@@ -22,7 +24,7 @@ public abstract class ECommerceEvent implements InterfaceC0400lg {
     }
 
     public static ECommerceEvent removeCartItemEvent(ECommerceCartItem eCommerceCartItem) {
-        return new C0724y3(5, eCommerceCartItem);
+        return new C0725y3(5, eCommerceCartItem);
     }
 
     public static ECommerceEvent showProductCardEvent(ECommerceProduct eCommerceProduct, ECommerceScreen eCommerceScreen) {
@@ -41,6 +43,6 @@ public abstract class ECommerceEvent implements InterfaceC0400lg {
         return "E-commerce base event";
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0400lg
-    public abstract /* synthetic */ List toProto();
+    @Override
+    public abstract List toProto();
 }

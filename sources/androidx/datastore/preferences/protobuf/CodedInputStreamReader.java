@@ -1,15 +1,10 @@
 package androidx.datastore.preferences.protobuf;
 
-import androidx.datastore.preferences.protobuf.InvalidProtocolBufferException;
-import androidx.datastore.preferences.protobuf.MapEntryLite;
 import androidx.datastore.preferences.protobuf.WireFormat;
 import java.io.IOException;
 import java.util.List;
-import java.util.Map;
-/* JADX INFO: Access modifiers changed from: package-private */
 @CheckReturnValue
-/* loaded from: classes2.dex */
-public final class CodedInputStreamReader implements Reader {
+final class CodedInputStreamReader implements Reader {
     private static final int FIXED32_MULTIPLE_MASK = 3;
     private static final int FIXED64_MULTIPLE_MASK = 7;
     private static final int NEXT_TAG_UNSET = 0;
@@ -31,12 +26,12 @@ public final class CodedInputStreamReader implements Reader {
         codedInputStream.wrapper = this;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Reader
+    @Override
     public boolean shouldDiscardUnknownFields() {
         return this.input.shouldDiscardUnknownFields();
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Reader
+    @Override
     public int getFieldNumber() throws IOException {
         int i = this.nextTag;
         if (i != 0) {
@@ -52,12 +47,12 @@ public final class CodedInputStreamReader implements Reader {
         return WireFormat.getTagFieldNumber(i2);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Reader
+    @Override
     public int getTag() {
         return this.tag;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Reader
+    @Override
     public boolean skipField() throws IOException {
         int i;
         if (this.input.isAtEnd() || (i = this.tag) == this.endGroupTag) {
@@ -72,93 +67,93 @@ public final class CodedInputStreamReader implements Reader {
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Reader
+    @Override
     public double readDouble() throws IOException {
         requireWireType(1);
         return this.input.readDouble();
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Reader
+    @Override
     public float readFloat() throws IOException {
         requireWireType(5);
         return this.input.readFloat();
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Reader
+    @Override
     public long readUInt64() throws IOException {
         requireWireType(0);
         return this.input.readUInt64();
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Reader
+    @Override
     public long readInt64() throws IOException {
         requireWireType(0);
         return this.input.readInt64();
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Reader
+    @Override
     public int readInt32() throws IOException {
         requireWireType(0);
         return this.input.readInt32();
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Reader
+    @Override
     public long readFixed64() throws IOException {
         requireWireType(1);
         return this.input.readFixed64();
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Reader
+    @Override
     public int readFixed32() throws IOException {
         requireWireType(5);
         return this.input.readFixed32();
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Reader
+    @Override
     public boolean readBool() throws IOException {
         requireWireType(0);
         return this.input.readBool();
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Reader
+    @Override
     public String readString() throws IOException {
         requireWireType(2);
         return this.input.readString();
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Reader
+    @Override
     public String readStringRequireUtf8() throws IOException {
         requireWireType(2);
         return this.input.readStringRequireUtf8();
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Reader
+    @Override
     public <T> T readMessage(Class<T> clazz, ExtensionRegistryLite extensionRegistry) throws IOException {
         requireWireType(2);
         return (T) readMessage(Protobuf.getInstance().schemaFor((Class) clazz), extensionRegistry);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Reader
+    @Override
     public <T> T readMessageBySchemaWithCheck(Schema<T> schema, ExtensionRegistryLite extensionRegistry) throws IOException {
         requireWireType(2);
         return (T) readMessage(schema, extensionRegistry);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Reader
+    @Override
     @Deprecated
     public <T> T readGroup(Class<T> clazz, ExtensionRegistryLite extensionRegistry) throws IOException {
         requireWireType(3);
         return (T) readGroup(Protobuf.getInstance().schemaFor((Class) clazz), extensionRegistry);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Reader
+    @Override
     @Deprecated
     public <T> T readGroupBySchemaWithCheck(Schema<T> schema, ExtensionRegistryLite extensionRegistry) throws IOException {
         requireWireType(3);
         return (T) readGroup(schema, extensionRegistry);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Reader
+    @Override
     public <T> void mergeMessageField(T target, Schema<T> schema, ExtensionRegistryLite extensionRegistry) throws IOException {
         requireWireType(2);
         mergeMessageFieldInternal(target, schema, extensionRegistry);
@@ -185,7 +180,7 @@ public final class CodedInputStreamReader implements Reader {
         return newInstance;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Reader
+    @Override
     public <T> void mergeGroupField(T target, Schema<T> schema, ExtensionRegistryLite extensionRegistry) throws IOException {
         requireWireType(3);
         mergeGroupFieldInternal(target, schema, extensionRegistry);
@@ -212,49 +207,49 @@ public final class CodedInputStreamReader implements Reader {
         return newInstance;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Reader
+    @Override
     public ByteString readBytes() throws IOException {
         requireWireType(2);
         return this.input.readBytes();
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Reader
+    @Override
     public int readUInt32() throws IOException {
         requireWireType(0);
         return this.input.readUInt32();
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Reader
+    @Override
     public int readEnum() throws IOException {
         requireWireType(0);
         return this.input.readEnum();
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Reader
+    @Override
     public int readSFixed32() throws IOException {
         requireWireType(5);
         return this.input.readSFixed32();
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Reader
+    @Override
     public long readSFixed64() throws IOException {
         requireWireType(1);
         return this.input.readSFixed64();
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Reader
+    @Override
     public int readSInt32() throws IOException {
         requireWireType(0);
         return this.input.readSInt32();
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Reader
+    @Override
     public long readSInt64() throws IOException {
         requireWireType(0);
         return this.input.readSInt64();
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Reader
+    @Override
     public void readDoubleList(List<Double> target) throws IOException {
         int readTag;
         int readTag2;
@@ -305,7 +300,7 @@ public final class CodedInputStreamReader implements Reader {
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Reader
+    @Override
     public void readFloatList(List<Float> target) throws IOException {
         int readTag;
         int readTag2;
@@ -356,7 +351,7 @@ public final class CodedInputStreamReader implements Reader {
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Reader
+    @Override
     public void readUInt64List(List<Long> target) throws IOException {
         int readTag;
         int readTag2;
@@ -405,7 +400,7 @@ public final class CodedInputStreamReader implements Reader {
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Reader
+    @Override
     public void readInt64List(List<Long> target) throws IOException {
         int readTag;
         int readTag2;
@@ -454,7 +449,7 @@ public final class CodedInputStreamReader implements Reader {
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Reader
+    @Override
     public void readInt32List(List<Integer> target) throws IOException {
         int readTag;
         int readTag2;
@@ -503,7 +498,7 @@ public final class CodedInputStreamReader implements Reader {
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Reader
+    @Override
     public void readFixed64List(List<Long> target) throws IOException {
         int readTag;
         int readTag2;
@@ -554,7 +549,7 @@ public final class CodedInputStreamReader implements Reader {
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Reader
+    @Override
     public void readFixed32List(List<Integer> target) throws IOException {
         int readTag;
         int readTag2;
@@ -605,7 +600,7 @@ public final class CodedInputStreamReader implements Reader {
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Reader
+    @Override
     public void readBoolList(List<Boolean> target) throws IOException {
         int readTag;
         int readTag2;
@@ -654,12 +649,12 @@ public final class CodedInputStreamReader implements Reader {
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Reader
+    @Override
     public void readStringList(List<String> target) throws IOException {
         readStringListInternal(target, false);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Reader
+    @Override
     public void readStringListRequireUtf8(List<String> target) throws IOException {
         readStringListInternal(target, true);
     }
@@ -692,13 +687,12 @@ public final class CodedInputStreamReader implements Reader {
         this.nextTag = readTag;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Reader
+    @Override
     public <T> void readMessageList(List<T> target, Class<T> targetType, ExtensionRegistryLite extensionRegistry) throws IOException {
         readMessageList(target, Protobuf.getInstance().schemaFor((Class) targetType), extensionRegistry);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // androidx.datastore.preferences.protobuf.Reader
+    @Override
     public <T> void readMessageList(List<T> target, Schema<T> schema, ExtensionRegistryLite extensionRegistry) throws IOException {
         int readTag;
         if (WireFormat.getTagWireType(this.tag) != 2) {
@@ -715,14 +709,13 @@ public final class CodedInputStreamReader implements Reader {
         this.nextTag = readTag;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Reader
+    @Override
     @Deprecated
     public <T> void readGroupList(List<T> target, Class<T> targetType, ExtensionRegistryLite extensionRegistry) throws IOException {
         readGroupList(target, Protobuf.getInstance().schemaFor((Class) targetType), extensionRegistry);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // androidx.datastore.preferences.protobuf.Reader
+    @Override
     @Deprecated
     public <T> void readGroupList(List<T> target, Schema<T> schema, ExtensionRegistryLite extensionRegistry) throws IOException {
         int readTag;
@@ -740,7 +733,7 @@ public final class CodedInputStreamReader implements Reader {
         this.nextTag = readTag;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Reader
+    @Override
     public void readBytesList(List<ByteString> target) throws IOException {
         int readTag;
         if (WireFormat.getTagWireType(this.tag) != 2) {
@@ -756,7 +749,7 @@ public final class CodedInputStreamReader implements Reader {
         this.nextTag = readTag;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Reader
+    @Override
     public void readUInt32List(List<Integer> target) throws IOException {
         int readTag;
         int readTag2;
@@ -805,7 +798,7 @@ public final class CodedInputStreamReader implements Reader {
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Reader
+    @Override
     public void readEnumList(List<Integer> target) throws IOException {
         int readTag;
         int readTag2;
@@ -854,7 +847,7 @@ public final class CodedInputStreamReader implements Reader {
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Reader
+    @Override
     public void readSFixed32List(List<Integer> target) throws IOException {
         int readTag;
         int readTag2;
@@ -905,7 +898,7 @@ public final class CodedInputStreamReader implements Reader {
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Reader
+    @Override
     public void readSFixed64List(List<Long> target) throws IOException {
         int readTag;
         int readTag2;
@@ -956,7 +949,7 @@ public final class CodedInputStreamReader implements Reader {
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Reader
+    @Override
     public void readSInt32List(List<Integer> target) throws IOException {
         int readTag;
         int readTag2;
@@ -1005,7 +998,7 @@ public final class CodedInputStreamReader implements Reader {
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Reader
+    @Override
     public void readSInt64List(List<Long> target) throws IOException {
         int readTag;
         int readTag2;
@@ -1060,54 +1053,77 @@ public final class CodedInputStreamReader implements Reader {
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:24:0x005c, code lost:
-        r8.put(r2, r3);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:26:0x0064, code lost:
-        return;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // androidx.datastore.preferences.protobuf.Reader
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public <K, V> void readMap(Map<K, V> target, MapEntryLite.Metadata<K, V> metadata, ExtensionRegistryLite extensionRegistry) throws IOException {
-        requireWireType(2);
-        int pushLimit = this.input.pushLimit(this.input.readUInt32());
-        Object obj = metadata.defaultKey;
-        Object obj2 = metadata.defaultValue;
-        while (true) {
-            try {
-                int fieldNumber = getFieldNumber();
-                if (fieldNumber == Integer.MAX_VALUE || this.input.isAtEnd()) {
-                    break;
-                } else if (fieldNumber == 1) {
-                    obj = readField(metadata.keyType, null, null);
-                } else if (fieldNumber == 2) {
-                    obj2 = readField(metadata.valueType, metadata.defaultValue.getClass(), extensionRegistry);
-                } else {
-                    try {
-                        if (!skipField()) {
-                            throw new InvalidProtocolBufferException("Unable to parse map entry.");
-                            break;
-                        }
-                    } catch (InvalidProtocolBufferException.InvalidWireTypeException unused) {
-                        if (!skipField()) {
-                            throw new InvalidProtocolBufferException("Unable to parse map entry.");
-                        }
-                    }
-                }
-            } finally {
-                this.input.popLimit(pushLimit);
-            }
-        }
+    public <K, V> void readMap(java.util.Map<K, V> r8, androidx.datastore.preferences.protobuf.MapEntryLite.Metadata<K, V> r9, androidx.datastore.preferences.protobuf.ExtensionRegistryLite r10) throws java.io.IOException {
+        /*
+            r7 = this;
+            r0 = 2
+            r7.requireWireType(r0)
+            androidx.datastore.preferences.protobuf.CodedInputStream r1 = r7.input
+            int r1 = r1.readUInt32()
+            androidx.datastore.preferences.protobuf.CodedInputStream r2 = r7.input
+            int r1 = r2.pushLimit(r1)
+            K r2 = r9.defaultKey
+            V r3 = r9.defaultValue
+        L14:
+            int r4 = r7.getFieldNumber()     // Catch: java.lang.Throwable -> L65
+            r5 = 2147483647(0x7fffffff, float:NaN)
+            if (r4 == r5) goto L5c
+            androidx.datastore.preferences.protobuf.CodedInputStream r5 = r7.input     // Catch: java.lang.Throwable -> L65
+            boolean r5 = r5.isAtEnd()     // Catch: java.lang.Throwable -> L65
+            if (r5 == 0) goto L26
+            goto L5c
+        L26:
+            r5 = 1
+            java.lang.String r6 = "Unable to parse map entry."
+            if (r4 == r5) goto L47
+            if (r4 == r0) goto L3a
+            boolean r4 = r7.skipField()     // Catch: androidx.datastore.preferences.protobuf.InvalidProtocolBufferException.InvalidWireTypeException -> L4f java.lang.Throwable -> L65
+            if (r4 == 0) goto L34
+            goto L14
+        L34:
+            androidx.datastore.preferences.protobuf.InvalidProtocolBufferException r4 = new androidx.datastore.preferences.protobuf.InvalidProtocolBufferException     // Catch: androidx.datastore.preferences.protobuf.InvalidProtocolBufferException.InvalidWireTypeException -> L4f java.lang.Throwable -> L65
+            r4.<init>(r6)     // Catch: androidx.datastore.preferences.protobuf.InvalidProtocolBufferException.InvalidWireTypeException -> L4f java.lang.Throwable -> L65
+            throw r4     // Catch: androidx.datastore.preferences.protobuf.InvalidProtocolBufferException.InvalidWireTypeException -> L4f java.lang.Throwable -> L65
+        L3a:
+            androidx.datastore.preferences.protobuf.WireFormat$FieldType r4 = r9.valueType     // Catch: androidx.datastore.preferences.protobuf.InvalidProtocolBufferException.InvalidWireTypeException -> L4f java.lang.Throwable -> L65
+            V r5 = r9.defaultValue     // Catch: androidx.datastore.preferences.protobuf.InvalidProtocolBufferException.InvalidWireTypeException -> L4f java.lang.Throwable -> L65
+            java.lang.Class r5 = r5.getClass()     // Catch: androidx.datastore.preferences.protobuf.InvalidProtocolBufferException.InvalidWireTypeException -> L4f java.lang.Throwable -> L65
+            java.lang.Object r3 = r7.readField(r4, r5, r10)     // Catch: androidx.datastore.preferences.protobuf.InvalidProtocolBufferException.InvalidWireTypeException -> L4f java.lang.Throwable -> L65
+            goto L14
+        L47:
+            androidx.datastore.preferences.protobuf.WireFormat$FieldType r4 = r9.keyType     // Catch: androidx.datastore.preferences.protobuf.InvalidProtocolBufferException.InvalidWireTypeException -> L4f java.lang.Throwable -> L65
+            r5 = 0
+            java.lang.Object r2 = r7.readField(r4, r5, r5)     // Catch: androidx.datastore.preferences.protobuf.InvalidProtocolBufferException.InvalidWireTypeException -> L4f java.lang.Throwable -> L65
+            goto L14
+        L4f:
+            boolean r4 = r7.skipField()     // Catch: java.lang.Throwable -> L65
+            if (r4 == 0) goto L56
+            goto L14
+        L56:
+            androidx.datastore.preferences.protobuf.InvalidProtocolBufferException r8 = new androidx.datastore.preferences.protobuf.InvalidProtocolBufferException     // Catch: java.lang.Throwable -> L65
+            r8.<init>(r6)     // Catch: java.lang.Throwable -> L65
+            throw r8     // Catch: java.lang.Throwable -> L65
+        L5c:
+            r8.put(r2, r3)     // Catch: java.lang.Throwable -> L65
+            androidx.datastore.preferences.protobuf.CodedInputStream r7 = r7.input
+            r7.popLimit(r1)
+            return
+        L65:
+            r8 = move-exception
+            androidx.datastore.preferences.protobuf.CodedInputStream r7 = r7.input
+            r7.popLimit(r1)
+            throw r8
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.datastore.preferences.protobuf.CodedInputStreamReader.readMap(java.util.Map, androidx.datastore.preferences.protobuf.MapEntryLite$Metadata, androidx.datastore.preferences.protobuf.ExtensionRegistryLite):void");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: androidx.datastore.preferences.protobuf.CodedInputStreamReader$1  reason: invalid class name */
-    /* loaded from: classes2.dex */
-    public static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$google$protobuf$WireFormat$FieldType;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$google$protobuf$WireFormat$FieldType;
 
         static {
             int[] iArr = new int[WireFormat.FieldType.values().length];

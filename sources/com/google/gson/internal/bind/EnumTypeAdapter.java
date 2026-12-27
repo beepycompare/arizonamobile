@@ -15,10 +15,9 @@ import java.lang.reflect.Field;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
-/* loaded from: classes5.dex */
 class EnumTypeAdapter<T extends Enum<T>> extends TypeAdapter<T> {
-    static final TypeAdapterFactory FACTORY = new TypeAdapterFactory() { // from class: com.google.gson.internal.bind.EnumTypeAdapter.1
-        @Override // com.google.gson.TypeAdapterFactory
+    static final TypeAdapterFactory FACTORY = new TypeAdapterFactory() {
+        @Override
         public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> typeToken) {
             Class<? super Object> rawType = typeToken.getRawType();
             if (!Enum.class.isAssignableFrom(rawType) || rawType == Enum.class) {
@@ -34,9 +33,8 @@ class EnumTypeAdapter<T extends Enum<T>> extends TypeAdapter<T> {
     private final Map<String, T> nameToConstant;
     private final Map<String, T> stringToConstant;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.gson.TypeAdapter
-    public /* bridge */ /* synthetic */ void write(JsonWriter jsonWriter, Object obj) throws IOException {
+    @Override
+    public void write(JsonWriter jsonWriter, Object obj) throws IOException {
         write(jsonWriter, (JsonWriter) ((Enum) obj));
     }
 
@@ -44,7 +42,6 @@ class EnumTypeAdapter<T extends Enum<T>> extends TypeAdapter<T> {
         return (int) Math.ceil(i / 0.75f);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     private EnumTypeAdapter(Class<T> cls) {
         try {
             Field[] declaredFields = cls.getDeclaredFields();
@@ -81,7 +78,7 @@ class EnumTypeAdapter<T extends Enum<T>> extends TypeAdapter<T> {
         }
     }
 
-    @Override // com.google.gson.TypeAdapter
+    @Override
     public T read(JsonReader jsonReader) throws IOException {
         if (jsonReader.peek() == JsonToken.NULL) {
             jsonReader.nextNull();

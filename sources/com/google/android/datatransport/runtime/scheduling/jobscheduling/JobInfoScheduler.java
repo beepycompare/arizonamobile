@@ -14,7 +14,6 @@ import java.nio.ByteBuffer;
 import java.nio.charset.Charset;
 import java.util.Iterator;
 import java.util.zip.Adler32;
-/* loaded from: classes4.dex */
 public class JobInfoScheduler implements WorkScheduler {
     static final String ATTEMPT_NUMBER = "attemptNumber";
     static final String BACKEND_NAME = "backendName";
@@ -59,12 +58,12 @@ public class JobInfoScheduler implements WorkScheduler {
         return false;
     }
 
-    @Override // com.google.android.datatransport.runtime.scheduling.jobscheduling.WorkScheduler
+    @Override
     public void schedule(TransportContext transportContext, int i) {
         schedule(transportContext, i, false);
     }
 
-    @Override // com.google.android.datatransport.runtime.scheduling.jobscheduling.WorkScheduler
+    @Override
     public void schedule(TransportContext transportContext, int i, boolean z) {
         ComponentName componentName = new ComponentName(this.context, JobInfoSchedulerService.class);
         JobScheduler jobScheduler = (JobScheduler) this.context.getSystemService("jobscheduler");

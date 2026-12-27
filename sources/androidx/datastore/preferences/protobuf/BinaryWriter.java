@@ -13,10 +13,8 @@ import java.util.ArrayDeque;
 import java.util.List;
 import java.util.Map;
 import java.util.Queue;
-/* JADX INFO: Access modifiers changed from: package-private */
 @CheckReturnValue
-/* loaded from: classes2.dex */
-public abstract class BinaryWriter extends ByteOutput implements Writer {
+abstract class BinaryWriter extends ByteOutput implements Writer {
     public static final int DEFAULT_CHUNK_SIZE = 4096;
     private static final int MAP_KEY_NUMBER = 1;
     private static final int MAP_VALUE_NUMBER = 2;
@@ -25,7 +23,6 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
     private final int chunkSize;
     int totalDoneBytes;
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static byte computeUInt64SizeNoTag(long value) {
         byte b;
         if (((-128) & value) == 0) {
@@ -73,7 +70,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
 
     abstract void writeVarint64(long value);
 
-    /* synthetic */ BinaryWriter(BufferAllocator bufferAllocator, int i, AnonymousClass1 anonymousClass1) {
+    BinaryWriter(BufferAllocator bufferAllocator, int i, AnonymousClass1 anonymousClass1) {
         this(bufferAllocator, i);
     }
 
@@ -138,7 +135,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
         this.chunkSize = chunkSize;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public final Writer.FieldOrder fieldOrder() {
         return Writer.FieldOrder.DESCENDING;
     }
@@ -148,37 +145,37 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
         return this.buffers;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public final void writeSFixed32(int fieldNumber, int value) throws IOException {
         writeFixed32(fieldNumber, value);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public final void writeInt64(int fieldNumber, long value) throws IOException {
         writeUInt64(fieldNumber, value);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public final void writeSFixed64(int fieldNumber, long value) throws IOException {
         writeFixed64(fieldNumber, value);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public final void writeFloat(int fieldNumber, float value) throws IOException {
         writeFixed32(fieldNumber, Float.floatToRawIntBits(value));
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public final void writeDouble(int fieldNumber, double value) throws IOException {
         writeFixed64(fieldNumber, Double.doubleToRawLongBits(value));
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public final void writeEnum(int fieldNumber, int value) throws IOException {
         writeInt32(fieldNumber, value);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public final void writeInt32List(int fieldNumber, List<Integer> list, boolean packed) throws IOException {
         if (list instanceof IntArrayList) {
             writeInt32List_Internal(fieldNumber, (IntArrayList) list, packed);
@@ -219,7 +216,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public final void writeFixed32List(int fieldNumber, List<Integer> list, boolean packed) throws IOException {
         if (list instanceof IntArrayList) {
             writeFixed32List_Internal(fieldNumber, (IntArrayList) list, packed);
@@ -260,12 +257,12 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public final void writeInt64List(int fieldNumber, List<Long> list, boolean packed) throws IOException {
         writeUInt64List(fieldNumber, list, packed);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public final void writeUInt64List(int fieldNumber, List<Long> list, boolean packed) throws IOException {
         if (list instanceof LongArrayList) {
             writeUInt64List_Internal(fieldNumber, (LongArrayList) list, packed);
@@ -306,7 +303,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public final void writeFixed64List(int fieldNumber, List<Long> list, boolean packed) throws IOException {
         if (list instanceof LongArrayList) {
             writeFixed64List_Internal(fieldNumber, (LongArrayList) list, packed);
@@ -347,7 +344,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public final void writeFloatList(int fieldNumber, List<Float> list, boolean packed) throws IOException {
         if (list instanceof FloatArrayList) {
             writeFloatList_Internal(fieldNumber, (FloatArrayList) list, packed);
@@ -388,7 +385,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public final void writeDoubleList(int fieldNumber, List<Double> list, boolean packed) throws IOException {
         if (list instanceof DoubleArrayList) {
             writeDoubleList_Internal(fieldNumber, (DoubleArrayList) list, packed);
@@ -429,12 +426,12 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public final void writeEnumList(int fieldNumber, List<Integer> list, boolean packed) throws IOException {
         writeInt32List(fieldNumber, list, packed);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public final void writeBoolList(int fieldNumber, List<Boolean> list, boolean packed) throws IOException {
         if (list instanceof BooleanArrayList) {
             writeBoolList_Internal(fieldNumber, (BooleanArrayList) list, packed);
@@ -475,7 +472,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public final void writeStringList(int fieldNumber, List<String> list) throws IOException {
         if (list instanceof LazyStringList) {
             LazyStringList lazyStringList = (LazyStringList) list;
@@ -497,14 +494,14 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public final void writeBytesList(int fieldNumber, List<ByteString> list) throws IOException {
         for (int size = list.size() - 1; size >= 0; size--) {
             writeBytes(fieldNumber, list.get(size));
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public final void writeUInt32List(int fieldNumber, List<Integer> list, boolean packed) throws IOException {
         if (list instanceof IntArrayList) {
             writeUInt32List_Internal(fieldNumber, (IntArrayList) list, packed);
@@ -545,17 +542,17 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public final void writeSFixed32List(int fieldNumber, List<Integer> list, boolean packed) throws IOException {
         writeFixed32List(fieldNumber, list, packed);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public final void writeSFixed64List(int fieldNumber, List<Long> list, boolean packed) throws IOException {
         writeFixed64List(fieldNumber, list, packed);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public final void writeSInt32List(int fieldNumber, List<Integer> list, boolean packed) throws IOException {
         if (list instanceof IntArrayList) {
             writeSInt32List_Internal(fieldNumber, (IntArrayList) list, packed);
@@ -596,7 +593,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public final void writeSInt64List(int fieldNumber, List<Long> list, boolean packed) throws IOException {
         if (list instanceof LongArrayList) {
             writeSInt64List_Internal(fieldNumber, (LongArrayList) list, packed);
@@ -605,7 +602,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public <K, V> void writeMap(int fieldNumber, MapEntryLite.Metadata<K, V> metadata, Map<K, V> map) throws IOException {
         for (Map.Entry<K, V> entry : map.entrySet()) {
             int totalBytesWritten = getTotalBytesWritten();
@@ -616,11 +613,8 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: androidx.datastore.preferences.protobuf.BinaryWriter$1  reason: invalid class name */
-    /* loaded from: classes2.dex */
-    public static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$google$protobuf$WireFormat$FieldType;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$google$protobuf$WireFormat$FieldType;
 
         static {
             int[] iArr = new int[WireFormat.FieldType.values().length];
@@ -793,21 +787,21 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public final void writeMessageList(int fieldNumber, List<?> list) throws IOException {
         for (int size = list.size() - 1; size >= 0; size--) {
             writeMessage(fieldNumber, list.get(size));
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public final void writeMessageList(int fieldNumber, List<?> list, Schema schema) throws IOException {
         for (int size = list.size() - 1; size >= 0; size--) {
             writeMessage(fieldNumber, list.get(size), schema);
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     @Deprecated
     public final void writeGroupList(int fieldNumber, List<?> list) throws IOException {
         for (int size = list.size() - 1; size >= 0; size--) {
@@ -815,7 +809,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     @Deprecated
     public final void writeGroupList(int fieldNumber, List<?> list, Schema schema) throws IOException {
         for (int size = list.size() - 1; size >= 0; size--) {
@@ -823,7 +817,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public final void writeMessageSetItem(int fieldNumber, Object value) throws IOException {
         writeTag(1, 4);
         if (value instanceof ByteString) {
@@ -851,9 +845,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
         return this.alloc.allocateDirectBuffer(Math.max(capacity, this.chunkSize));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static final class SafeHeapWriter extends BinaryWriter {
+    private static final class SafeHeapWriter extends BinaryWriter {
         private AllocatedBuffer allocatedBuffer;
         private byte[] buffer;
         private int limit;
@@ -867,7 +859,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             nextBuffer();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.BinaryWriter
+        @Override
         void finishCurrentBuffer() {
             if (this.allocatedBuffer != null) {
                 this.totalDoneBytes += bytesWrittenToCurrentBuffer();
@@ -905,7 +897,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             this.pos = i;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.BinaryWriter
+        @Override
         public int getTotalBytesWritten() {
             return this.totalDoneBytes + bytesWrittenToCurrentBuffer();
         }
@@ -918,63 +910,63 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             return this.pos - this.offsetMinusOne;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Writer
+        @Override
         public void writeUInt32(int fieldNumber, int value) throws IOException {
             requireSpace(10);
             writeVarint32(value);
             writeTag(fieldNumber, 0);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Writer
+        @Override
         public void writeInt32(int fieldNumber, int value) throws IOException {
             requireSpace(15);
             writeInt32(value);
             writeTag(fieldNumber, 0);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Writer
+        @Override
         public void writeSInt32(int fieldNumber, int value) throws IOException {
             requireSpace(10);
             writeSInt32(value);
             writeTag(fieldNumber, 0);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Writer
+        @Override
         public void writeFixed32(int fieldNumber, int value) throws IOException {
             requireSpace(9);
             writeFixed32(value);
             writeTag(fieldNumber, 5);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Writer
+        @Override
         public void writeUInt64(int fieldNumber, long value) throws IOException {
             requireSpace(15);
             writeVarint64(value);
             writeTag(fieldNumber, 0);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Writer
+        @Override
         public void writeSInt64(int fieldNumber, long value) throws IOException {
             requireSpace(15);
             writeSInt64(value);
             writeTag(fieldNumber, 0);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Writer
+        @Override
         public void writeFixed64(int fieldNumber, long value) throws IOException {
             requireSpace(13);
             writeFixed64(value);
             writeTag(fieldNumber, 1);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Writer
+        @Override
         public void writeBool(int fieldNumber, boolean value) throws IOException {
             requireSpace(6);
             write(value ? (byte) 1 : (byte) 0);
             writeTag(fieldNumber, 0);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Writer
+        @Override
         public void writeString(int fieldNumber, String value) throws IOException {
             int totalBytesWritten = getTotalBytesWritten();
             writeString(value);
@@ -983,7 +975,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             writeTag(fieldNumber, 2);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Writer
+        @Override
         public void writeBytes(int fieldNumber, ByteString value) throws IOException {
             try {
                 value.writeToReverse(this);
@@ -995,7 +987,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Writer
+        @Override
         public void writeMessage(int fieldNumber, Object value) throws IOException {
             int totalBytesWritten = getTotalBytesWritten();
             Protobuf.getInstance().writeTo(value, this);
@@ -1004,7 +996,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             writeTag(fieldNumber, 2);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Writer
+        @Override
         public void writeMessage(int fieldNumber, Object value, Schema schema) throws IOException {
             int totalBytesWritten = getTotalBytesWritten();
             schema.writeTo(value, this);
@@ -1013,7 +1005,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             writeTag(fieldNumber, 2);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Writer
+        @Override
         @Deprecated
         public void writeGroup(int fieldNumber, Object value) throws IOException {
             writeTag(fieldNumber, 4);
@@ -1021,24 +1013,24 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             writeTag(fieldNumber, 3);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Writer
+        @Override
         public void writeGroup(int fieldNumber, Object value, Schema schema) throws IOException {
             writeTag(fieldNumber, 4);
             schema.writeTo(value, this);
             writeTag(fieldNumber, 3);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Writer
+        @Override
         public void writeStartGroup(int fieldNumber) {
             writeTag(fieldNumber, 3);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Writer
+        @Override
         public void writeEndGroup(int fieldNumber) {
             writeTag(fieldNumber, 4);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.BinaryWriter
+        @Override
         void writeInt32(int value) {
             if (value >= 0) {
                 writeVarint32(value);
@@ -1047,27 +1039,27 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.BinaryWriter
+        @Override
         void writeSInt32(int value) {
             writeVarint32(CodedOutputStream.encodeZigZag32(value));
         }
 
-        @Override // androidx.datastore.preferences.protobuf.BinaryWriter
+        @Override
         void writeSInt64(long value) {
             writeVarint64(CodedOutputStream.encodeZigZag64(value));
         }
 
-        @Override // androidx.datastore.preferences.protobuf.BinaryWriter
+        @Override
         void writeBool(boolean value) {
             write(value ? (byte) 1 : (byte) 0);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.BinaryWriter
+        @Override
         void writeTag(int fieldNumber, int wireType) {
             writeVarint32(WireFormat.makeTag(fieldNumber, wireType));
         }
 
-        @Override // androidx.datastore.preferences.protobuf.BinaryWriter
+        @Override
         void writeVarint32(int value) {
             if ((value & (-128)) == 0) {
                 writeVarint32OneByte(value);
@@ -1147,7 +1139,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             bArr[i5] = (byte) ((value & 127) | 128);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.BinaryWriter
+        @Override
         void writeVarint64(long value) {
             switch (BinaryWriter.computeUInt64SizeNoTag(value)) {
                 case 1:
@@ -1390,7 +1382,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             bArr[i10] = (byte) ((value & 127) | 128);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.BinaryWriter
+        @Override
         void writeFixed32(int value) {
             byte[] bArr = this.buffer;
             int i = this.pos;
@@ -1407,7 +1399,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             bArr[i4] = (byte) (value & 255);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.BinaryWriter
+        @Override
         void writeFixed64(long value) {
             byte[] bArr = this.buffer;
             int i = this.pos;
@@ -1436,7 +1428,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             bArr[i8] = (byte) (((int) value) & 255);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.BinaryWriter
+        @Override
         void writeString(String in) {
             int i;
             int i2;
@@ -1508,7 +1500,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteOutput
+        @Override
         public void write(byte value) {
             byte[] bArr = this.buffer;
             int i = this.pos;
@@ -1516,7 +1508,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             bArr[i] = value;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteOutput
+        @Override
         public void write(byte[] value, int offset, int length) {
             if (spaceLeft() < length) {
                 nextBuffer(length);
@@ -1526,7 +1518,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             System.arraycopy(value, offset, this.buffer, i + 1, length);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteOutput
+        @Override
         public void writeLazy(byte[] value, int offset, int length) {
             if (spaceLeft() < length) {
                 this.totalDoneBytes += length;
@@ -1539,7 +1531,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             System.arraycopy(value, offset, this.buffer, i + 1, length);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteOutput
+        @Override
         public void write(ByteBuffer value) {
             int remaining = value.remaining();
             if (spaceLeft() < remaining) {
@@ -1550,7 +1542,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             value.get(this.buffer, i + 1, remaining);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteOutput
+        @Override
         public void writeLazy(ByteBuffer value) {
             int remaining = value.remaining();
             if (spaceLeft() < remaining) {
@@ -1563,7 +1555,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             value.get(this.buffer, i + 1, remaining);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.BinaryWriter
+        @Override
         void requireSpace(int size) {
             if (spaceLeft() < size) {
                 nextBuffer(size);
@@ -1571,9 +1563,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static final class UnsafeHeapWriter extends BinaryWriter {
+    private static final class UnsafeHeapWriter extends BinaryWriter {
         private AllocatedBuffer allocatedBuffer;
         private byte[] buffer;
         private long limit;
@@ -1591,7 +1581,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             return UnsafeUtil.hasUnsafeArrayOperations();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.BinaryWriter
+        @Override
         void finishCurrentBuffer() {
             if (this.allocatedBuffer != null) {
                 this.totalDoneBytes += bytesWrittenToCurrentBuffer();
@@ -1632,7 +1622,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             this.pos = j;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.BinaryWriter
+        @Override
         public int getTotalBytesWritten() {
             return this.totalDoneBytes + bytesWrittenToCurrentBuffer();
         }
@@ -1645,63 +1635,63 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             return (int) (this.pos - this.offsetMinusOne);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Writer
+        @Override
         public void writeUInt32(int fieldNumber, int value) {
             requireSpace(10);
             writeVarint32(value);
             writeTag(fieldNumber, 0);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Writer
+        @Override
         public void writeInt32(int fieldNumber, int value) {
             requireSpace(15);
             writeInt32(value);
             writeTag(fieldNumber, 0);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Writer
+        @Override
         public void writeSInt32(int fieldNumber, int value) {
             requireSpace(10);
             writeSInt32(value);
             writeTag(fieldNumber, 0);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Writer
+        @Override
         public void writeFixed32(int fieldNumber, int value) {
             requireSpace(9);
             writeFixed32(value);
             writeTag(fieldNumber, 5);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Writer
+        @Override
         public void writeUInt64(int fieldNumber, long value) {
             requireSpace(15);
             writeVarint64(value);
             writeTag(fieldNumber, 0);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Writer
+        @Override
         public void writeSInt64(int fieldNumber, long value) {
             requireSpace(15);
             writeSInt64(value);
             writeTag(fieldNumber, 0);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Writer
+        @Override
         public void writeFixed64(int fieldNumber, long value) {
             requireSpace(13);
             writeFixed64(value);
             writeTag(fieldNumber, 1);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Writer
+        @Override
         public void writeBool(int fieldNumber, boolean value) {
             requireSpace(6);
             write(value ? (byte) 1 : (byte) 0);
             writeTag(fieldNumber, 0);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Writer
+        @Override
         public void writeString(int fieldNumber, String value) {
             int totalBytesWritten = getTotalBytesWritten();
             writeString(value);
@@ -1710,7 +1700,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             writeTag(fieldNumber, 2);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Writer
+        @Override
         public void writeBytes(int fieldNumber, ByteString value) {
             try {
                 value.writeToReverse(this);
@@ -1722,7 +1712,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Writer
+        @Override
         public void writeMessage(int fieldNumber, Object value) throws IOException {
             int totalBytesWritten = getTotalBytesWritten();
             Protobuf.getInstance().writeTo(value, this);
@@ -1731,7 +1721,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             writeTag(fieldNumber, 2);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Writer
+        @Override
         public void writeMessage(int fieldNumber, Object value, Schema schema) throws IOException {
             int totalBytesWritten = getTotalBytesWritten();
             schema.writeTo(value, this);
@@ -1740,31 +1730,31 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             writeTag(fieldNumber, 2);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Writer
+        @Override
         public void writeGroup(int fieldNumber, Object value) throws IOException {
             writeTag(fieldNumber, 4);
             Protobuf.getInstance().writeTo(value, this);
             writeTag(fieldNumber, 3);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Writer
+        @Override
         public void writeGroup(int fieldNumber, Object value, Schema schema) throws IOException {
             writeTag(fieldNumber, 4);
             schema.writeTo(value, this);
             writeTag(fieldNumber, 3);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Writer
+        @Override
         public void writeStartGroup(int fieldNumber) {
             writeTag(fieldNumber, 3);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Writer
+        @Override
         public void writeEndGroup(int fieldNumber) {
             writeTag(fieldNumber, 4);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.BinaryWriter
+        @Override
         void writeInt32(int value) {
             if (value >= 0) {
                 writeVarint32(value);
@@ -1773,27 +1763,27 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.BinaryWriter
+        @Override
         void writeSInt32(int value) {
             writeVarint32(CodedOutputStream.encodeZigZag32(value));
         }
 
-        @Override // androidx.datastore.preferences.protobuf.BinaryWriter
+        @Override
         void writeSInt64(long value) {
             writeVarint64(CodedOutputStream.encodeZigZag64(value));
         }
 
-        @Override // androidx.datastore.preferences.protobuf.BinaryWriter
+        @Override
         void writeBool(boolean value) {
             write(value ? (byte) 1 : (byte) 0);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.BinaryWriter
+        @Override
         void writeTag(int fieldNumber, int wireType) {
             writeVarint32(WireFormat.makeTag(fieldNumber, wireType));
         }
 
-        @Override // androidx.datastore.preferences.protobuf.BinaryWriter
+        @Override
         void writeVarint32(int value) {
             if ((value & (-128)) == 0) {
                 writeVarint32OneByte(value);
@@ -1883,7 +1873,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             UnsafeUtil.putByte(bArr5, j5, (byte) ((value & 127) | 128));
         }
 
-        @Override // androidx.datastore.preferences.protobuf.BinaryWriter
+        @Override
         void writeVarint64(long value) {
             switch (BinaryWriter.computeUInt64SizeNoTag(value)) {
                 case 1:
@@ -2171,7 +2161,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             UnsafeUtil.putByte(bArr10, j10, (byte) ((value & 127) | 128));
         }
 
-        @Override // androidx.datastore.preferences.protobuf.BinaryWriter
+        @Override
         void writeFixed32(int value) {
             byte[] bArr = this.buffer;
             long j = this.pos;
@@ -2191,7 +2181,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             UnsafeUtil.putByte(bArr4, j4, (byte) (value & 255));
         }
 
-        @Override // androidx.datastore.preferences.protobuf.BinaryWriter
+        @Override
         void writeFixed64(long value) {
             byte[] bArr = this.buffer;
             long j = this.pos;
@@ -2227,7 +2217,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             UnsafeUtil.putByte(bArr8, j8, (byte) (((int) value) & 255));
         }
 
-        @Override // androidx.datastore.preferences.protobuf.BinaryWriter
+        @Override
         void writeString(String in) {
             char charAt;
             requireSpace(in.length());
@@ -2318,7 +2308,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteOutput
+        @Override
         public void write(byte value) {
             byte[] bArr = this.buffer;
             long j = this.pos;
@@ -2326,7 +2316,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             UnsafeUtil.putByte(bArr, j, value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteOutput
+        @Override
         public void write(byte[] value, int offset, int length) {
             if (offset < 0 || offset + length > value.length) {
                 throw new ArrayIndexOutOfBoundsException(String.format("value.length=%d, offset=%d, length=%d", Integer.valueOf(value.length), Integer.valueOf(offset), Integer.valueOf(length)));
@@ -2336,7 +2326,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             System.arraycopy(value, offset, this.buffer, arrayPos() + 1, length);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteOutput
+        @Override
         public void writeLazy(byte[] value, int offset, int length) {
             if (offset < 0 || offset + length > value.length) {
                 throw new ArrayIndexOutOfBoundsException(String.format("value.length=%d, offset=%d, length=%d", Integer.valueOf(value.length), Integer.valueOf(offset), Integer.valueOf(length)));
@@ -2351,7 +2341,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             System.arraycopy(value, offset, this.buffer, arrayPos() + 1, length);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteOutput
+        @Override
         public void write(ByteBuffer value) {
             int remaining = value.remaining();
             requireSpace(remaining);
@@ -2359,7 +2349,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             value.get(this.buffer, arrayPos() + 1, remaining);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteOutput
+        @Override
         public void writeLazy(ByteBuffer value) {
             int remaining = value.remaining();
             if (spaceLeft() < remaining) {
@@ -2371,7 +2361,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             value.get(this.buffer, arrayPos() + 1, remaining);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.BinaryWriter
+        @Override
         void requireSpace(int size) {
             if (spaceLeft() < size) {
                 nextBuffer(size);
@@ -2379,9 +2369,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static final class SafeDirectWriter extends BinaryWriter {
+    private static final class SafeDirectWriter extends BinaryWriter {
         private ByteBuffer buffer;
         private int limitMinusOne;
         private int pos;
@@ -2418,7 +2406,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             this.pos = limit;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.BinaryWriter
+        @Override
         public int getTotalBytesWritten() {
             return this.totalDoneBytes + bytesWrittenToCurrentBuffer();
         }
@@ -2431,7 +2419,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             return this.pos + 1;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.BinaryWriter
+        @Override
         void finishCurrentBuffer() {
             if (this.buffer != null) {
                 this.totalDoneBytes += bytesWrittenToCurrentBuffer();
@@ -2442,63 +2430,63 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Writer
+        @Override
         public void writeUInt32(int fieldNumber, int value) {
             requireSpace(10);
             writeVarint32(value);
             writeTag(fieldNumber, 0);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Writer
+        @Override
         public void writeInt32(int fieldNumber, int value) {
             requireSpace(15);
             writeInt32(value);
             writeTag(fieldNumber, 0);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Writer
+        @Override
         public void writeSInt32(int fieldNumber, int value) {
             requireSpace(10);
             writeSInt32(value);
             writeTag(fieldNumber, 0);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Writer
+        @Override
         public void writeFixed32(int fieldNumber, int value) {
             requireSpace(9);
             writeFixed32(value);
             writeTag(fieldNumber, 5);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Writer
+        @Override
         public void writeUInt64(int fieldNumber, long value) {
             requireSpace(15);
             writeVarint64(value);
             writeTag(fieldNumber, 0);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Writer
+        @Override
         public void writeSInt64(int fieldNumber, long value) {
             requireSpace(15);
             writeSInt64(value);
             writeTag(fieldNumber, 0);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Writer
+        @Override
         public void writeFixed64(int fieldNumber, long value) {
             requireSpace(13);
             writeFixed64(value);
             writeTag(fieldNumber, 1);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Writer
+        @Override
         public void writeBool(int fieldNumber, boolean value) {
             requireSpace(6);
             write(value ? (byte) 1 : (byte) 0);
             writeTag(fieldNumber, 0);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Writer
+        @Override
         public void writeString(int fieldNumber, String value) {
             int totalBytesWritten = getTotalBytesWritten();
             writeString(value);
@@ -2507,7 +2495,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             writeTag(fieldNumber, 2);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Writer
+        @Override
         public void writeBytes(int fieldNumber, ByteString value) {
             try {
                 value.writeToReverse(this);
@@ -2519,7 +2507,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Writer
+        @Override
         public void writeMessage(int fieldNumber, Object value) throws IOException {
             int totalBytesWritten = getTotalBytesWritten();
             Protobuf.getInstance().writeTo(value, this);
@@ -2528,7 +2516,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             writeTag(fieldNumber, 2);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Writer
+        @Override
         public void writeMessage(int fieldNumber, Object value, Schema schema) throws IOException {
             int totalBytesWritten = getTotalBytesWritten();
             schema.writeTo(value, this);
@@ -2537,7 +2525,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             writeTag(fieldNumber, 2);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Writer
+        @Override
         @Deprecated
         public void writeGroup(int fieldNumber, Object value) throws IOException {
             writeTag(fieldNumber, 4);
@@ -2545,26 +2533,26 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             writeTag(fieldNumber, 3);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Writer
+        @Override
         public void writeGroup(int fieldNumber, Object value, Schema schema) throws IOException {
             writeTag(fieldNumber, 4);
             schema.writeTo(value, this);
             writeTag(fieldNumber, 3);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Writer
+        @Override
         @Deprecated
         public void writeStartGroup(int fieldNumber) {
             writeTag(fieldNumber, 3);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Writer
+        @Override
         @Deprecated
         public void writeEndGroup(int fieldNumber) {
             writeTag(fieldNumber, 4);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.BinaryWriter
+        @Override
         void writeInt32(int value) {
             if (value >= 0) {
                 writeVarint32(value);
@@ -2573,27 +2561,27 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.BinaryWriter
+        @Override
         void writeSInt32(int value) {
             writeVarint32(CodedOutputStream.encodeZigZag32(value));
         }
 
-        @Override // androidx.datastore.preferences.protobuf.BinaryWriter
+        @Override
         void writeSInt64(long value) {
             writeVarint64(CodedOutputStream.encodeZigZag64(value));
         }
 
-        @Override // androidx.datastore.preferences.protobuf.BinaryWriter
+        @Override
         void writeBool(boolean value) {
             write(value ? (byte) 1 : (byte) 0);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.BinaryWriter
+        @Override
         void writeTag(int fieldNumber, int wireType) {
             writeVarint32(WireFormat.makeTag(fieldNumber, wireType));
         }
 
-        @Override // androidx.datastore.preferences.protobuf.BinaryWriter
+        @Override
         void writeVarint32(int value) {
             if ((value & (-128)) == 0) {
                 writeVarint32OneByte(value);
@@ -2643,7 +2631,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             this.buffer.putInt(i2 - 3, (value & 127) | 128 | ((((value >>> 21) & 127) | 128) << 24) | ((((value >>> 14) & 127) | 128) << 16) | ((((value >>> 7) & 127) | 128) << 8));
         }
 
-        @Override // androidx.datastore.preferences.protobuf.BinaryWriter
+        @Override
         void writeVarint64(long value) {
             switch (BinaryWriter.computeUInt64SizeNoTag(value)) {
                 case 1:
@@ -2747,21 +2735,21 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             writeVarint64EightBytesWithSign(value & 72057594037927935L);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.BinaryWriter
+        @Override
         void writeFixed32(int value) {
             int i = this.pos;
             this.pos = i - 4;
             this.buffer.putInt(i - 3, value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.BinaryWriter
+        @Override
         void writeFixed64(long value) {
             int i = this.pos;
             this.pos = i - 8;
             this.buffer.putLong(i - 7, value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.BinaryWriter
+        @Override
         void writeString(String in) {
             int i;
             int i2;
@@ -2839,7 +2827,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteOutput
+        @Override
         public void write(byte value) {
             ByteBuffer byteBuffer = this.buffer;
             int i = this.pos;
@@ -2847,7 +2835,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             byteBuffer.put(i, value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteOutput
+        @Override
         public void write(byte[] value, int offset, int length) {
             if (spaceLeft() < length) {
                 nextBuffer(length);
@@ -2858,7 +2846,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             this.buffer.put(value, offset, length);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteOutput
+        @Override
         public void writeLazy(byte[] value, int offset, int length) {
             if (spaceLeft() < length) {
                 this.totalDoneBytes += length;
@@ -2872,7 +2860,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             this.buffer.put(value, offset, length);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteOutput
+        @Override
         public void write(ByteBuffer value) {
             int remaining = value.remaining();
             if (spaceLeft() < remaining) {
@@ -2884,7 +2872,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             this.buffer.put(value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteOutput
+        @Override
         public void writeLazy(ByteBuffer value) {
             int remaining = value.remaining();
             if (spaceLeft() < remaining) {
@@ -2899,7 +2887,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             this.buffer.put(value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.BinaryWriter
+        @Override
         void requireSpace(int size) {
             if (spaceLeft() < size) {
                 nextBuffer(size);
@@ -2907,15 +2895,13 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static final class UnsafeDirectWriter extends BinaryWriter {
+    private static final class UnsafeDirectWriter extends BinaryWriter {
         private ByteBuffer buffer;
         private long bufferOffset;
         private long limitMinusOne;
         private long pos;
 
-        static /* synthetic */ boolean access$000() {
+        static boolean access$000() {
             return isSupported();
         }
 
@@ -2956,7 +2942,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             this.pos = limit;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.BinaryWriter
+        @Override
         public int getTotalBytesWritten() {
             return this.totalDoneBytes + bytesWrittenToCurrentBuffer();
         }
@@ -2969,7 +2955,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             return bufferPos() + 1;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.BinaryWriter
+        @Override
         void finishCurrentBuffer() {
             if (this.buffer != null) {
                 this.totalDoneBytes += bytesWrittenToCurrentBuffer();
@@ -2984,63 +2970,63 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             return (int) (this.pos - this.bufferOffset);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Writer
+        @Override
         public void writeUInt32(int fieldNumber, int value) {
             requireSpace(10);
             writeVarint32(value);
             writeTag(fieldNumber, 0);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Writer
+        @Override
         public void writeInt32(int fieldNumber, int value) {
             requireSpace(15);
             writeInt32(value);
             writeTag(fieldNumber, 0);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Writer
+        @Override
         public void writeSInt32(int fieldNumber, int value) {
             requireSpace(10);
             writeSInt32(value);
             writeTag(fieldNumber, 0);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Writer
+        @Override
         public void writeFixed32(int fieldNumber, int value) {
             requireSpace(9);
             writeFixed32(value);
             writeTag(fieldNumber, 5);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Writer
+        @Override
         public void writeUInt64(int fieldNumber, long value) {
             requireSpace(15);
             writeVarint64(value);
             writeTag(fieldNumber, 0);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Writer
+        @Override
         public void writeSInt64(int fieldNumber, long value) {
             requireSpace(15);
             writeSInt64(value);
             writeTag(fieldNumber, 0);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Writer
+        @Override
         public void writeFixed64(int fieldNumber, long value) {
             requireSpace(13);
             writeFixed64(value);
             writeTag(fieldNumber, 1);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Writer
+        @Override
         public void writeBool(int fieldNumber, boolean value) {
             requireSpace(6);
             write(value ? (byte) 1 : (byte) 0);
             writeTag(fieldNumber, 0);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Writer
+        @Override
         public void writeString(int fieldNumber, String value) {
             int totalBytesWritten = getTotalBytesWritten();
             writeString(value);
@@ -3049,7 +3035,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             writeTag(fieldNumber, 2);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Writer
+        @Override
         public void writeBytes(int fieldNumber, ByteString value) {
             try {
                 value.writeToReverse(this);
@@ -3061,7 +3047,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Writer
+        @Override
         public void writeMessage(int fieldNumber, Object value) throws IOException {
             int totalBytesWritten = getTotalBytesWritten();
             Protobuf.getInstance().writeTo(value, this);
@@ -3070,7 +3056,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             writeTag(fieldNumber, 2);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Writer
+        @Override
         public void writeMessage(int fieldNumber, Object value, Schema schema) throws IOException {
             int totalBytesWritten = getTotalBytesWritten();
             schema.writeTo(value, this);
@@ -3079,33 +3065,33 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             writeTag(fieldNumber, 2);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Writer
+        @Override
         public void writeGroup(int fieldNumber, Object value) throws IOException {
             writeTag(fieldNumber, 4);
             Protobuf.getInstance().writeTo(value, this);
             writeTag(fieldNumber, 3);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Writer
+        @Override
         public void writeGroup(int fieldNumber, Object value, Schema schema) throws IOException {
             writeTag(fieldNumber, 4);
             schema.writeTo(value, this);
             writeTag(fieldNumber, 3);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Writer
+        @Override
         @Deprecated
         public void writeStartGroup(int fieldNumber) {
             writeTag(fieldNumber, 3);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.Writer
+        @Override
         @Deprecated
         public void writeEndGroup(int fieldNumber) {
             writeTag(fieldNumber, 4);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.BinaryWriter
+        @Override
         void writeInt32(int value) {
             if (value >= 0) {
                 writeVarint32(value);
@@ -3114,27 +3100,27 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.BinaryWriter
+        @Override
         void writeSInt32(int value) {
             writeVarint32(CodedOutputStream.encodeZigZag32(value));
         }
 
-        @Override // androidx.datastore.preferences.protobuf.BinaryWriter
+        @Override
         void writeSInt64(long value) {
             writeVarint64(CodedOutputStream.encodeZigZag64(value));
         }
 
-        @Override // androidx.datastore.preferences.protobuf.BinaryWriter
+        @Override
         void writeBool(boolean value) {
             write(value ? (byte) 1 : (byte) 0);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.BinaryWriter
+        @Override
         void writeTag(int fieldNumber, int wireType) {
             writeVarint32(WireFormat.makeTag(fieldNumber, wireType));
         }
 
-        @Override // androidx.datastore.preferences.protobuf.BinaryWriter
+        @Override
         void writeVarint32(int value) {
             if ((value & (-128)) == 0) {
                 writeVarint32OneByte(value);
@@ -3209,7 +3195,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             UnsafeUtil.putByte(j5, (byte) ((value & 127) | 128));
         }
 
-        @Override // androidx.datastore.preferences.protobuf.BinaryWriter
+        @Override
         void writeVarint64(long value) {
             switch (BinaryWriter.computeUInt64SizeNoTag(value)) {
                 case 1:
@@ -3442,7 +3428,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             UnsafeUtil.putByte(j10, (byte) ((value & 127) | 128));
         }
 
-        @Override // androidx.datastore.preferences.protobuf.BinaryWriter
+        @Override
         void writeFixed32(int value) {
             long j = this.pos;
             this.pos = j - 1;
@@ -3458,7 +3444,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             UnsafeUtil.putByte(j4, (byte) (value & 255));
         }
 
-        @Override // androidx.datastore.preferences.protobuf.BinaryWriter
+        @Override
         void writeFixed64(long value) {
             long j = this.pos;
             this.pos = j - 1;
@@ -3486,7 +3472,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             UnsafeUtil.putByte(j8, (byte) (((int) value) & 255));
         }
 
-        @Override // androidx.datastore.preferences.protobuf.BinaryWriter
+        @Override
         void writeString(String in) {
             char charAt;
             requireSpace(in.length());
@@ -3566,14 +3552,14 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteOutput
+        @Override
         public void write(byte value) {
             long j = this.pos;
             this.pos = j - 1;
             UnsafeUtil.putByte(j, value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteOutput
+        @Override
         public void write(byte[] value, int offset, int length) {
             if (spaceLeft() < length) {
                 nextBuffer(length);
@@ -3583,7 +3569,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             this.buffer.put(value, offset, length);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteOutput
+        @Override
         public void writeLazy(byte[] value, int offset, int length) {
             if (spaceLeft() < length) {
                 this.totalDoneBytes += length;
@@ -3596,7 +3582,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             this.buffer.put(value, offset, length);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteOutput
+        @Override
         public void write(ByteBuffer value) {
             int remaining = value.remaining();
             if (spaceLeft() < remaining) {
@@ -3607,7 +3593,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             this.buffer.put(value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteOutput
+        @Override
         public void writeLazy(ByteBuffer value) {
             int remaining = value.remaining();
             if (spaceLeft() < remaining) {
@@ -3621,7 +3607,7 @@ public abstract class BinaryWriter extends ByteOutput implements Writer {
             this.buffer.put(value);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.BinaryWriter
+        @Override
         void requireSpace(int size) {
             if (spaceLeft() < size) {
                 nextBuffer(size);

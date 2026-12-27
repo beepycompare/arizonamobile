@@ -4,7 +4,6 @@ import android.app.AlertDialog;
 import android.content.DialogInterface;
 import android.os.Bundle;
 @Deprecated
-/* loaded from: classes3.dex */
 public class ListPreferenceDialogFragment extends PreferenceDialogFragment {
     private static final String SAVE_STATE_ENTRIES = "ListPreferenceDialogFragment.entries";
     private static final String SAVE_STATE_ENTRY_VALUES = "ListPreferenceDialogFragment.entryValues";
@@ -22,7 +21,7 @@ public class ListPreferenceDialogFragment extends PreferenceDialogFragment {
         return listPreferenceDialogFragment;
     }
 
-    @Override // androidx.preference.PreferenceDialogFragment, android.app.DialogFragment, android.app.Fragment
+    @Override
     public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         if (bundle == null) {
@@ -40,7 +39,7 @@ public class ListPreferenceDialogFragment extends PreferenceDialogFragment {
         this.mEntryValues = bundle.getCharSequenceArray(SAVE_STATE_ENTRY_VALUES);
     }
 
-    @Override // androidx.preference.PreferenceDialogFragment, android.app.DialogFragment, android.app.Fragment
+    @Override
     public void onSaveInstanceState(Bundle bundle) {
         super.onSaveInstanceState(bundle);
         bundle.putInt(SAVE_STATE_INDEX, this.mClickedDialogEntryIndex);
@@ -52,12 +51,11 @@ public class ListPreferenceDialogFragment extends PreferenceDialogFragment {
         return (ListPreference) getPreference();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.preference.PreferenceDialogFragment
-    public void onPrepareDialogBuilder(AlertDialog.Builder builder) {
+    @Override
+    protected void onPrepareDialogBuilder(AlertDialog.Builder builder) {
         super.onPrepareDialogBuilder(builder);
-        builder.setSingleChoiceItems(this.mEntries, this.mClickedDialogEntryIndex, new DialogInterface.OnClickListener() { // from class: androidx.preference.ListPreferenceDialogFragment.1
-            @Override // android.content.DialogInterface.OnClickListener
+        builder.setSingleChoiceItems(this.mEntries, this.mClickedDialogEntryIndex, new DialogInterface.OnClickListener() {
+            @Override
             public void onClick(DialogInterface dialogInterface, int i) {
                 ListPreferenceDialogFragment.this.mClickedDialogEntryIndex = i;
                 ListPreferenceDialogFragment.this.onClick(dialogInterface, -1);
@@ -67,7 +65,7 @@ public class ListPreferenceDialogFragment extends PreferenceDialogFragment {
         builder.setPositiveButton((CharSequence) null, (DialogInterface.OnClickListener) null);
     }
 
-    @Override // androidx.preference.PreferenceDialogFragment
+    @Override
     @Deprecated
     public void onDialogClosed(boolean z) {
         int i;

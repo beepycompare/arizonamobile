@@ -12,22 +12,19 @@ import com.google.android.gms.tasks.Task;
 import com.google.android.gms.tasks.TaskCompletionSource;
 import com.google.android.gms.tasks.Tasks;
 import java.util.concurrent.Executor;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public final class ProxyNotificationInitializer {
+final class ProxyNotificationInitializer {
     private static final String MANIFEST_METADATA_NOTIFICATION_DELEGATION_ENABLED = "firebase_messaging_notification_delegation_enabled";
 
     private ProxyNotificationInitializer() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static Task<Void> setEnableProxyNotification(Executor executor, final Context context, final boolean z) {
+    static Task<Void> setEnableProxyNotification(Executor executor, final Context context, final boolean z) {
         if (!PlatformVersion.isAtLeastQ()) {
             return Tasks.forResult(null);
         }
         final TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
-        executor.execute(new Runnable() { // from class: com.google.firebase.messaging.ProxyNotificationInitializer$$ExternalSyntheticLambda0
-            @Override // java.lang.Runnable
+        executor.execute(new Runnable() {
+            @Override
             public final void run() {
                 ProxyNotificationInitializer.lambda$setEnableProxyNotification$0(context, z, taskCompletionSource);
             }
@@ -35,8 +32,7 @@ public final class ProxyNotificationInitializer {
         return taskCompletionSource.getTask();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ void lambda$setEnableProxyNotification$0(Context context, boolean z, TaskCompletionSource taskCompletionSource) {
+    static void lambda$setEnableProxyNotification$0(Context context, boolean z, TaskCompletionSource taskCompletionSource) {
         try {
             if (!allowedToUse(context)) {
                 Log.e(Constants.TAG, "error configuring notification delegate for package " + context.getPackageName());
@@ -56,8 +52,7 @@ public final class ProxyNotificationInitializer {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean isProxyNotificationEnabled(Context context) {
+    static boolean isProxyNotificationEnabled(Context context) {
         if (!PlatformVersion.isAtLeastQ()) {
             if (Log.isLoggable(Constants.TAG, 3)) {
                 Log.d(Constants.TAG, "Platform doesn't support proxying.");
@@ -91,8 +86,7 @@ public final class ProxyNotificationInitializer {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void initialize(Context context) {
+    static void initialize(Context context) {
         if (ProxyNotificationPreferences.isProxyNotificationInitialized(context)) {
             return;
         }

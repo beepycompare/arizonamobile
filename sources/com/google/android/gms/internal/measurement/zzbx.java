@@ -1,15 +1,12 @@
 package com.google.android.gms.internal.measurement;
 
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 final class zzbx extends zzcd {
     private final String zzb;
     private final int zzc;
     private final int zzd;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public /* synthetic */ zzbx(String str, boolean z, int i, zzbv zzbvVar, int i2, byte[] bArr) {
+    zzbx(String str, boolean z, int i, zzbv zzbvVar, int i2, byte[] bArr) {
         this.zzb = str;
         this.zzc = i;
         this.zzd = i2;
@@ -76,27 +73,27 @@ final class zzbx extends zzcd {
         return sb.toString();
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcd
+    @Override
     public final String zza() {
         return this.zzb;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcd
+    @Override
     public final boolean zzb() {
         return false;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcd
+    @Override
     public final zzbv zzc() {
         return null;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcd
+    @Override
     public final int zzd() {
         return this.zzc;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcd
+    @Override
     public final int zze() {
         return this.zzd;
     }

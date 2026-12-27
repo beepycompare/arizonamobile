@@ -46,9 +46,7 @@ import ru.mrlargha.feature.arizona.cases.databinding.ArizonaCasesMainPageBinding
 import ru.mrlargha.feature.arizona.cases.pages.adapters.CasesCanWinAdapter;
 import ru.mrlargha.feature.arizona.cases.pages.adapters.CasesGuaranteedAdapter;
 import ru.mrlargha.feature.arizona.cases.pages.adapters.CasesSameCasesAdapter;
-/* compiled from: CasesMainPage.kt */
 @Metadata(d1 = {"\u0000|\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\b\u000b\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u000f\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\b\u0018\u0000 G2\u00020\u0001:\u0001GB-\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\f\u0010\b\u001a\b\u0012\u0004\u0012\u00020\n0\t¢\u0006\u0004\b\u000b\u0010\fJ\b\u0010&\u001a\u00020\nH\u0016J\u0018\u0010'\u001a\u00020\n2\u0006\u0010(\u001a\u00020)2\u0006\u0010*\u001a\u00020\u001eH\u0016J\u0010\u0010+\u001a\u00020,2\u0006\u0010-\u001a\u00020#H\u0002J\b\u0010.\u001a\u00020,H\u0002J\u0010\u0010/\u001a\u00020\n2\u0006\u0010-\u001a\u00020#H\u0002J\u0010\u00100\u001a\u00020\n2\u0006\u00101\u001a\u00020\u001cH\u0002J\u0010\u00102\u001a\u00020\n2\u0006\u0010-\u001a\u00020#H\u0002J\b\u00103\u001a\u00020\nH\u0002J\u0012\u00104\u001a\u00020\u001c2\b\b\u0002\u00105\u001a\u00020\u001cH\u0002J\b\u00106\u001a\u00020\nH\u0002J\u0017\u00107\u001a\u0004\u0018\u00010\n2\u0006\u00108\u001a\u00020\u001cH\u0002¢\u0006\u0002\u00109J\u0016\u0010:\u001a\u00020\n2\f\u0010;\u001a\b\u0012\u0004\u0012\u00020=0<H\u0002J\u0016\u0010>\u001a\u00020\n2\f\u0010?\u001a\b\u0012\u0004\u0012\u00020@0<H\u0002J\u0016\u0010A\u001a\u00020\n2\f\u0010B\u001a\b\u0012\u0004\u0012\u00020@0<H\u0002J\u0010\u0010C\u001a\u00020\n2\u0006\u0010D\u001a\u00020\u001eH\u0002J\b\u0010E\u001a\u00020\nH\u0002J\b\u0010F\u001a\u00020\nH\u0016R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010R\u0011\u0010\u0006\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0012R\u0017\u0010\b\u001a\b\u0012\u0004\u0012\u00020\n0\t¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0014R\u000e\u0010\u0015\u001a\u00020\u0016X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0017\u001a\u00020\u0018X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0019\u001a\u00020\u001aX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001b\u001a\u00020\u001cX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001d\u001a\u00020\u001eX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001f\u001a\u00020 X\u0082\u000e¢\u0006\u0002\n\u0000R\u0016\u0010!\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010#0\"X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010$\u001a\u0004\u0018\u00010#X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010%\u001a\u00020\u001cX\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006H"}, d2 = {"Lru/mrlargha/feature/arizona/cases/pages/CasesMainPage;", "Lru/mrlargha/feature/arizona/cases/pages/CasesBasePage;", "targetActivity", "Landroid/app/Activity;", "binding", "Lru/mrlargha/feature/arizona/cases/databinding/ArizonaCasesMainPageBinding;", "notifier", "Lru/mrlargha/commonui/core/IBackendNotifier;", "onQuality", "Lkotlin/Function0;", "", "<init>", "(Landroid/app/Activity;Lru/mrlargha/feature/arizona/cases/databinding/ArizonaCasesMainPageBinding;Lru/mrlargha/commonui/core/IBackendNotifier;Lkotlin/jvm/functions/Function0;)V", "getTargetActivity", "()Landroid/app/Activity;", "getBinding", "()Lru/mrlargha/feature/arizona/cases/databinding/ArizonaCasesMainPageBinding;", "getNotifier", "()Lru/mrlargha/commonui/core/IBackendNotifier;", "getOnQuality", "()Lkotlin/jvm/functions/Function0;", "sameCasesAdapter", "Lru/mrlargha/feature/arizona/cases/pages/adapters/CasesSameCasesAdapter;", "guaranteedAdapter", "Lru/mrlargha/feature/arizona/cases/pages/adapters/CasesGuaranteedAdapter;", "canWinAdapter", "Lru/mrlargha/feature/arizona/cases/pages/adapters/CasesCanWinAdapter;", "isShowPrizePage", "", "x", "", "scope", "Lkotlinx/coroutines/CoroutineScope;", "modelState", "Lkotlinx/coroutines/flow/MutableStateFlow;", "Lru/mrlargha/feature/arizona/cases/CasesInfoModel;", "baseModel", "isHasCost", "createPage", "sendEvent", "data", "", "subId", "initialize", "Lkotlinx/coroutines/Job;", CommonUrlParts.MODEL, "setupCollectors", "checkIsHavaCase", "setXVisible", "invisible", "checkDiscount", "setupListeners", "hidePrizePage", "animate", "showPrizePage", "setSelectXType", "isXOneType", "(Z)Lkotlin/Unit;", "setPrizeList", "prizeList", "", "Lru/mrlargha/feature/arizona/cases/CasesSameCasesModel;", "setGuaranteedList", "guaranteedList", "Lru/mrlargha/feature/arizona/cases/CasesGuaranteedPrizeModel;", "setCanWinList", "canWinList", "onSameCaseClick", "caseId", "onGuaranteedClick", "destroyPage", "Companion", "cases"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class CasesMainPage implements CasesBasePage {
     private static final long ANIMATION_DURATION = 500;
     public static final Companion Companion = new Companion(null);
@@ -68,11 +66,9 @@ public final class CasesMainPage implements CasesBasePage {
     private final Activity targetActivity;
     private int x;
 
-    /* compiled from: CasesMainPage.kt */
     @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
 
         static {
             int[] iArr = new int[CasesCurrencyType.values().length];
@@ -100,13 +96,13 @@ public final class CasesMainPage implements CasesBasePage {
         this.sameCasesAdapter = new CasesSameCasesAdapter(new CasesMainPage$sameCasesAdapter$1(this));
         CasesGuaranteedAdapter casesGuaranteedAdapter = new CasesGuaranteedAdapter();
         this.guaranteedAdapter = casesGuaranteedAdapter;
-        this.canWinAdapter = new CasesCanWinAdapter(new Function1() { // from class: ru.mrlargha.feature.arizona.cases.pages.CasesMainPage$$ExternalSyntheticLambda6
-            @Override // kotlin.jvm.functions.Function1
+        this.canWinAdapter = new CasesCanWinAdapter(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return CasesMainPage.canWinAdapter$lambda$0(CasesMainPage.this, ((Integer) obj).intValue());
             }
-        }, new Function0() { // from class: ru.mrlargha.feature.arizona.cases.pages.CasesMainPage$$ExternalSyntheticLambda7
-            @Override // kotlin.jvm.functions.Function0
+        }, new Function0() {
+            @Override
             public final Object invoke() {
                 return CasesMainPage.canWinAdapter$lambda$1(CasesMainPage.this);
             }
@@ -135,24 +131,22 @@ public final class CasesMainPage implements CasesBasePage {
         return this.onQuality;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit canWinAdapter$lambda$0(CasesMainPage casesMainPage, int i) {
+    static final Unit canWinAdapter$lambda$0(CasesMainPage casesMainPage, int i) {
         casesMainPage.notifier.clickedWrapper(UIElementID.CASES.getId(), i, 8);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit canWinAdapter$lambda$1(CasesMainPage casesMainPage) {
+    static final Unit canWinAdapter$lambda$1(CasesMainPage casesMainPage) {
         casesMainPage.onQuality.invoke();
         return Unit.INSTANCE;
     }
 
-    @Override // ru.mrlargha.feature.arizona.cases.pages.CasesBasePage
+    @Override
     public void createPage() {
         Log.i(CasesResponseKt.CASES_TAG, "createPage: " + getClass().getName());
     }
 
-    @Override // ru.mrlargha.feature.arizona.cases.pages.CasesBasePage
+    @Override
     public void sendEvent(String data, int i) {
         Intrinsics.checkNotNullParameter(data, "data");
         if (i == CasesId.MAIN_PAGE_INIT.getSubId()) {
@@ -176,7 +170,7 @@ public final class CasesMainPage implements CasesBasePage {
         this.isHasCost = false;
         arizonaCasesMainPageBinding.animateContainer.setVisibility(4);
         this.baseModel = casesInfoModel;
-        arizonaCasesMainPageBinding.tvCountLeft.setText(casesInfoModel.m11988getCountLeft());
+        arizonaCasesMainPageBinding.tvCountLeft.setText(casesInfoModel.m11990getCountLeft());
         setSelectXType(true);
         hidePrizePage$default(this, false, 1, null);
         Picasso picasso = Picasso.get();
@@ -186,12 +180,12 @@ public final class CasesMainPage implements CasesBasePage {
         Picasso picasso2 = Picasso.get();
         Intrinsics.checkNotNullExpressionValue(picasso2, "get(...)");
         String projectResourceUrl$default2 = FirebaseConfigHelper.getProjectResourceUrl$default(FirebaseConfigHelper.INSTANCE, false, 1, null);
-        PicassoLoadSafeKt.loadSafe(picasso2, projectResourceUrl$default2 + "systems/cases/logo_" + casesInfoModel.getCaseId() + ".webp").into(arizonaCasesMainPageBinding.ivCaseLogo, new Callback() { // from class: ru.mrlargha.feature.arizona.cases.pages.CasesMainPage$initialize$1$1
-            @Override // com.squareup.picasso.Callback
+        PicassoLoadSafeKt.loadSafe(picasso2, projectResourceUrl$default2 + "systems/cases/logo_" + casesInfoModel.getCaseId() + ".webp").into(arizonaCasesMainPageBinding.ivCaseLogo, new Callback() {
+            @Override
             public void onError(Exception exc) {
             }
 
-            @Override // com.squareup.picasso.Callback
+            @Override
             public void onSuccess() {
                 ArizonaCasesMainPageBinding.this.animateContainer.setTranslationY(200.0f);
                 ArizonaCasesMainPageBinding.this.animateContainer.setAlpha(0.0f);
@@ -199,7 +193,7 @@ public final class CasesMainPage implements CasesBasePage {
                 ArizonaCasesMainPageBinding.this.animateContainer.animate().translationY(0.0f).alpha(1.0f).setDuration(400L).setInterpolator(new DecelerateInterpolator()).start();
             }
         });
-        int i = WhenMappings.$EnumSwitchMapping$0[casesInfoModel.m11989getCurrency().ordinal()];
+        int i = WhenMappings.$EnumSwitchMapping$0[casesInfoModel.m11991getCurrency().ordinal()];
         if (i == 1) {
             arizonaCasesMainPageBinding.ivMoneyIc.setImageResource(R.drawable.ic_rubble);
             arizonaCasesMainPageBinding.ivMoneyIc.setImageTintList(ColorStateList.valueOf(-16777216));
@@ -222,7 +216,6 @@ public final class CasesMainPage implements CasesBasePage {
         return launch$default;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void checkIsHavaCase(CasesInfoModel casesInfoModel) {
         String string;
         ArizonaCasesMainPageBinding arizonaCasesMainPageBinding = this.binding;
@@ -292,39 +285,38 @@ public final class CasesMainPage implements CasesBasePage {
 
     private final void setupListeners() {
         final ArizonaCasesMainPageBinding arizonaCasesMainPageBinding = this.binding;
-        arizonaCasesMainPageBinding.prizePage.btnShowPrizes.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.arizona.cases.pages.CasesMainPage$$ExternalSyntheticLambda1
-            @Override // android.view.View.OnClickListener
+        arizonaCasesMainPageBinding.prizePage.btnShowPrizes.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 CasesMainPage.setupListeners$lambda$0$0(CasesMainPage.this, view);
             }
         });
-        arizonaCasesMainPageBinding.tvOneX.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.arizona.cases.pages.CasesMainPage$$ExternalSyntheticLambda2
-            @Override // android.view.View.OnClickListener
+        arizonaCasesMainPageBinding.tvOneX.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 CasesMainPage.setupListeners$lambda$0$1(CasesMainPage.this, view);
             }
         });
-        arizonaCasesMainPageBinding.tvTenX.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.arizona.cases.pages.CasesMainPage$$ExternalSyntheticLambda3
-            @Override // android.view.View.OnClickListener
+        arizonaCasesMainPageBinding.tvTenX.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 CasesMainPage.setupListeners$lambda$0$2(CasesMainPage.this, view);
             }
         });
-        arizonaCasesMainPageBinding.btnOpen.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.arizona.cases.pages.CasesMainPage$$ExternalSyntheticLambda4
-            @Override // android.view.View.OnClickListener
+        arizonaCasesMainPageBinding.btnOpen.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 CasesMainPage.setupListeners$lambda$0$3(ArizonaCasesMainPageBinding.this, this, view);
             }
         });
-        arizonaCasesMainPageBinding.guaranteedBlock.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.arizona.cases.pages.CasesMainPage$$ExternalSyntheticLambda5
-            @Override // android.view.View.OnClickListener
+        arizonaCasesMainPageBinding.guaranteedBlock.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 CasesMainPage.this.onGuaranteedClick();
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupListeners$lambda$0$0(CasesMainPage casesMainPage, View view) {
         if (casesMainPage.isShowPrizePage) {
             casesMainPage.hidePrizePage(true);
@@ -333,21 +325,18 @@ public final class CasesMainPage implements CasesBasePage {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupListeners$lambda$0$1(CasesMainPage casesMainPage, View view) {
         if (casesMainPage.x == 10) {
             casesMainPage.setSelectXType(true);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupListeners$lambda$0$2(CasesMainPage casesMainPage, View view) {
         if (casesMainPage.x == 1) {
             casesMainPage.setSelectXType(false);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupListeners$lambda$0$3(ArizonaCasesMainPageBinding arizonaCasesMainPageBinding, CasesMainPage casesMainPage, View view) {
         CharSequence text = arizonaCasesMainPageBinding.tvOpenCase.getText();
         Intrinsics.checkNotNullExpressionValue(text, "getText(...)");
@@ -361,22 +350,21 @@ public final class CasesMainPage implements CasesBasePage {
 
     private final boolean hidePrizePage(final boolean z) {
         final ArizonaCasesMainPageBinding arizonaCasesMainPageBinding = this.binding;
-        return arizonaCasesMainPageBinding.getRoot().post(new Runnable() { // from class: ru.mrlargha.feature.arizona.cases.pages.CasesMainPage$$ExternalSyntheticLambda0
-            @Override // java.lang.Runnable
+        return arizonaCasesMainPageBinding.getRoot().post(new Runnable() {
+            @Override
             public final void run() {
                 CasesMainPage.hidePrizePage$lambda$0$0(ArizonaCasesMainPageBinding.this, this, z);
             }
         });
     }
 
-    static /* synthetic */ boolean hidePrizePage$default(CasesMainPage casesMainPage, boolean z, int i, Object obj) {
+    static boolean hidePrizePage$default(CasesMainPage casesMainPage, boolean z, int i, Object obj) {
         if ((i & 1) != 0) {
             z = false;
         }
         return casesMainPage.hidePrizePage(z);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void hidePrizePage$lambda$0$0(ArizonaCasesMainPageBinding arizonaCasesMainPageBinding, CasesMainPage casesMainPage, boolean z) {
         int height = arizonaCasesMainPageBinding.getRoot().getHeight() - ConverterKt.dpToPx(60, casesMainPage.targetActivity);
         if (z) {
@@ -399,8 +387,8 @@ public final class CasesMainPage implements CasesBasePage {
 
     private final void showPrizePage() {
         final ArizonaCasesMainPageBinding arizonaCasesMainPageBinding = this.binding;
-        arizonaCasesMainPageBinding.prizePage.getRoot().animate().translationY(1.0f).setDuration(500L).withEndAction(new Runnable() { // from class: ru.mrlargha.feature.arizona.cases.pages.CasesMainPage$$ExternalSyntheticLambda8
-            @Override // java.lang.Runnable
+        arizonaCasesMainPageBinding.prizePage.getRoot().animate().translationY(1.0f).setDuration(500L).withEndAction(new Runnable() {
+            @Override
             public final void run() {
                 CasesMainPage.showPrizePage$lambda$0$0(ArizonaCasesMainPageBinding.this);
             }
@@ -412,7 +400,6 @@ public final class CasesMainPage implements CasesBasePage {
         rvPrizes.setVisibility(0);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void showPrizePage$lambda$0$0(ArizonaCasesMainPageBinding arizonaCasesMainPageBinding) {
         LinearLayout mainPageContainer = arizonaCasesMainPageBinding.mainPageContainer;
         Intrinsics.checkNotNullExpressionValue(mainPageContainer, "mainPageContainer");
@@ -461,26 +448,22 @@ public final class CasesMainPage implements CasesBasePage {
         this.canWinAdapter.submitList(list);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void onSameCaseClick(int i) {
         this.notifier.clickedWrapper(UIElementID.CASES.getId(), i, 5);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void onGuaranteedClick() {
         this.notifier.clickedWrapper(UIElementID.CASES.getId(), 0, 7);
     }
 
-    @Override // ru.mrlargha.feature.arizona.cases.pages.CasesBasePage
+    @Override
     public void destroyPage() {
         Log.i(CasesResponseKt.CASES_TAG, "destroyPage: " + getClass().getName());
     }
 
-    /* compiled from: CasesMainPage.kt */
     @Metadata(d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\t\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0007X\u0082T¢\u0006\u0002\n\u0000¨\u0006\t"}, d2 = {"Lru/mrlargha/feature/arizona/cases/pages/CasesMainPage$Companion;", "", "<init>", "()V", "ANIMATION_DURATION", "", "X_TEN", "", "X_ONE", "cases"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

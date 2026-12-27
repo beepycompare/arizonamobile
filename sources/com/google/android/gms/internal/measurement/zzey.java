@@ -4,39 +4,35 @@ import android.app.Activity;
 import android.app.Application;
 import android.os.Bundle;
 import java.util.Objects;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement-sdk-api@@23.2.0 */
-/* loaded from: classes4.dex */
-public final class zzey implements Application.ActivityLifecycleCallbacks {
-    final /* synthetic */ zzez zza;
+final class zzey implements Application.ActivityLifecycleCallbacks {
+    final zzez zza;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzey(zzez zzezVar) {
+    zzey(zzez zzezVar) {
         Objects.requireNonNull(zzezVar);
         this.zza = zzezVar;
     }
 
-    @Override // android.app.Application.ActivityLifecycleCallbacks
+    @Override
     public final void onActivityCreated(Activity activity, Bundle bundle) {
         this.zza.zzM(new zzer(this, bundle, activity));
     }
 
-    @Override // android.app.Application.ActivityLifecycleCallbacks
+    @Override
     public final void onActivityDestroyed(Activity activity) {
         this.zza.zzM(new zzex(this, activity));
     }
 
-    @Override // android.app.Application.ActivityLifecycleCallbacks
+    @Override
     public final void onActivityPaused(Activity activity) {
         this.zza.zzM(new zzeu(this, activity));
     }
 
-    @Override // android.app.Application.ActivityLifecycleCallbacks
+    @Override
     public final void onActivityResumed(Activity activity) {
         this.zza.zzM(new zzet(this, activity));
     }
 
-    @Override // android.app.Application.ActivityLifecycleCallbacks
+    @Override
     public final void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
         zzcm zzcmVar = new zzcm();
         this.zza.zzM(new zzew(this, activity, zzcmVar));
@@ -46,12 +42,12 @@ public final class zzey implements Application.ActivityLifecycleCallbacks {
         }
     }
 
-    @Override // android.app.Application.ActivityLifecycleCallbacks
+    @Override
     public final void onActivityStarted(Activity activity) {
         this.zza.zzM(new zzes(this, activity));
     }
 
-    @Override // android.app.Application.ActivityLifecycleCallbacks
+    @Override
     public final void onActivityStopped(Activity activity) {
         this.zza.zzM(new zzev(this, activity));
     }

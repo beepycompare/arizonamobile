@@ -19,7 +19,6 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Parcelable;
-import android.os.SystemClock;
 import android.text.Annotation;
 import android.text.ParcelableSpan;
 import android.text.SpannableStringBuilder;
@@ -42,7 +41,6 @@ import androidx.core.text.BidiFormatter;
 import androidx.core.util.Preconditions;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
-import java.text.NumberFormat;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDate;
@@ -54,8 +52,7 @@ import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Objects;
-import kotlin.UByte$$ExternalSyntheticBackport0;
-/* loaded from: classes2.dex */
+import kotlin.UByte$$ExternalSyntheticBackportN;
 public class NotificationCompat {
     private static final String ANNOTATION_SEMANTIC_STYLE_KEY = "android.app.notification.semanticStyle";
     public static final int BADGE_ICON_LARGE = 2;
@@ -190,37 +187,30 @@ public class NotificationCompat {
     public static final int VISIBILITY_SECRET = -1;
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes2.dex */
     public @interface BadgeIconType {
     }
 
-    /* loaded from: classes2.dex */
     public interface Extender {
         Builder extend(Builder builder);
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes2.dex */
     public @interface GroupAlertBehavior {
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes2.dex */
     public @interface NotificationVisibility {
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes2.dex */
     public @interface SemanticStyle {
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes2.dex */
     public @interface ServiceNotificationBehavior {
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes2.dex */
     public @interface StreamType {
     }
 
@@ -228,7 +218,6 @@ public class NotificationCompat {
         return new Annotation(ANNOTATION_SEMANTIC_STYLE_KEY, String.valueOf(i));
     }
 
-    /* loaded from: classes2.dex */
     public static class Builder {
         private static final int MAX_CHARSEQUENCE_LENGTH = 5120;
         public ArrayList<Action> mActions;
@@ -877,7 +866,6 @@ public class NotificationCompat {
             return new NotificationCompatBuilder(this).build();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public static String safeCharSequenceToString(CharSequence charSequence) {
             if (charSequence == null) {
                 return null;
@@ -928,7 +916,6 @@ public class NotificationCompat {
             return this.mBubbleMetadata;
         }
 
-        /* loaded from: classes2.dex */
         static class Api24Impl {
             private Api24Impl() {
             }
@@ -951,7 +938,6 @@ public class NotificationCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static abstract class Style {
         CharSequence mBigContentTitle;
         protected Builder mBuilder;
@@ -1186,94 +1172,16 @@ public class NotificationCompat {
             }
         }
 
-        /* JADX WARN: Removed duplicated region for block: B:34:0x0117  */
-        /* JADX WARN: Removed duplicated region for block: B:43:0x015d  */
-        /* JADX WARN: Removed duplicated region for block: B:49:0x01a9  */
-        /* JADX WARN: Removed duplicated region for block: B:52:0x01ae  */
-        /* JADX WARN: Removed duplicated region for block: B:53:0x01b0  */
-        /* JADX WARN: Removed duplicated region for block: B:57:0x01b9  */
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        public RemoteViews applyStandardTemplate(boolean z, int i, boolean z2) {
-            boolean z3;
-            boolean z4;
-            Resources resources = this.mBuilder.mContext.getResources();
-            RemoteViews remoteViews = new RemoteViews(this.mBuilder.mContext.getPackageName(), i);
-            if (this.mBuilder.mLargeIcon != null) {
-                remoteViews.setViewVisibility(R.id.icon, 0);
-                remoteViews.setImageViewBitmap(R.id.icon, createColoredBitmap(this.mBuilder.mLargeIcon, 0));
-                if (z && this.mBuilder.mNotification.icon != 0) {
-                    int dimensionPixelSize = resources.getDimensionPixelSize(R.dimen.notification_right_icon_size);
-                    remoteViews.setImageViewBitmap(R.id.right_icon, createIconWithBackground(this.mBuilder.mNotification.icon, dimensionPixelSize, dimensionPixelSize - (resources.getDimensionPixelSize(R.dimen.notification_small_icon_background_padding) * 2), this.mBuilder.getColor()));
-                    remoteViews.setViewVisibility(R.id.right_icon, 0);
-                }
-            } else if (z && this.mBuilder.mNotification.icon != 0) {
-                remoteViews.setViewVisibility(R.id.icon, 0);
-                remoteViews.setImageViewBitmap(R.id.icon, createIconWithBackground(this.mBuilder.mNotification.icon, resources.getDimensionPixelSize(R.dimen.notification_large_icon_width) - resources.getDimensionPixelSize(R.dimen.notification_big_circle_margin), resources.getDimensionPixelSize(R.dimen.notification_small_icon_size_as_large), this.mBuilder.getColor()));
-            }
-            if (this.mBuilder.mContentTitle != null) {
-                remoteViews.setTextViewText(R.id.title, this.mBuilder.mContentTitle);
-            }
-            boolean z5 = true;
-            if (this.mBuilder.mContentText != null) {
-                remoteViews.setTextViewText(R.id.text, this.mBuilder.mContentText);
-                z3 = true;
-            } else {
-                z3 = false;
-            }
-            if (this.mBuilder.mContentInfo != null) {
-                remoteViews.setTextViewText(R.id.info, this.mBuilder.mContentInfo);
-                remoteViews.setViewVisibility(R.id.info, 0);
-            } else if (this.mBuilder.mNumber > 0) {
-                if (this.mBuilder.mNumber > resources.getInteger(R.integer.status_bar_notification_info_maxnum)) {
-                    remoteViews.setTextViewText(R.id.info, resources.getString(R.string.status_bar_notification_info_overflow));
-                } else {
-                    remoteViews.setTextViewText(R.id.info, NumberFormat.getIntegerInstance().format(this.mBuilder.mNumber));
-                }
-                remoteViews.setViewVisibility(R.id.info, 0);
-            } else {
-                remoteViews.setViewVisibility(R.id.info, 8);
-                z4 = false;
-                if (this.mBuilder.mSubText != null) {
-                    remoteViews.setTextViewText(R.id.text, this.mBuilder.mSubText);
-                    if (this.mBuilder.mContentText != null) {
-                        remoteViews.setTextViewText(R.id.text2, this.mBuilder.mContentText);
-                        remoteViews.setViewVisibility(R.id.text2, 0);
-                        if (z2) {
-                            remoteViews.setTextViewTextSize(R.id.text, 0, resources.getDimensionPixelSize(R.dimen.notification_subtext_size));
-                        }
-                        remoteViews.setViewPadding(R.id.line1, 0, 0, 0, 0);
-                    } else {
-                        remoteViews.setViewVisibility(R.id.text2, 8);
-                    }
-                }
-                if (this.mBuilder.getWhenIfShowing() != 0) {
-                    z5 = z4;
-                } else if (this.mBuilder.mUseChronometer) {
-                    remoteViews.setViewVisibility(R.id.chronometer, 0);
-                    remoteViews.setLong(R.id.chronometer, "setBase", this.mBuilder.getWhenIfShowing() + (SystemClock.elapsedRealtime() - System.currentTimeMillis()));
-                    remoteViews.setBoolean(R.id.chronometer, "setStarted", true);
-                    if (this.mBuilder.mChronometerCountDown) {
-                        Api24Impl.setChronometerCountDown(remoteViews, R.id.chronometer, this.mBuilder.mChronometerCountDown);
-                    }
-                } else {
-                    remoteViews.setViewVisibility(R.id.time, 0);
-                    remoteViews.setLong(R.id.time, "setTime", this.mBuilder.getWhenIfShowing());
-                }
-                remoteViews.setViewVisibility(R.id.right_side, !z5 ? 0 : 8);
-                remoteViews.setViewVisibility(R.id.line3, z3 ? 0 : 8);
-                return remoteViews;
-            }
-            z3 = true;
-            z4 = true;
-            if (this.mBuilder.mSubText != null) {
-            }
-            if (this.mBuilder.getWhenIfShowing() != 0) {
-            }
-            remoteViews.setViewVisibility(R.id.right_side, !z5 ? 0 : 8);
-            remoteViews.setViewVisibility(R.id.line3, z3 ? 0 : 8);
-            return remoteViews;
+        public android.widget.RemoteViews applyStandardTemplate(boolean r12, int r13, boolean r14) {
+            /*
+                Method dump skipped, instructions count: 446
+                To view this dump add '--comments-level debug' option
+            */
+            throw new UnsupportedOperationException("Method not decompiled: androidx.core.app.NotificationCompat.Style.applyStandardTemplate(boolean, int, boolean):android.widget.RemoteViews");
         }
 
         public Bitmap createColoredBitmap(int i, int i2) {
@@ -1342,9 +1250,7 @@ public class NotificationCompat {
             return Math.round(((1.0f - constrain) * dimensionPixelSize) + (constrain * dimensionPixelSize2));
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* loaded from: classes2.dex */
-        public static class Api24Impl {
+        static class Api24Impl {
             private Api24Impl() {
             }
 
@@ -1354,7 +1260,6 @@ public class NotificationCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static class BigPictureStyle extends Style {
         private static final String TEMPLATE_CLASS_NAME = "androidx.core.app.NotificationCompat$BigPictureStyle";
         private IconCompat mBigLargeIcon;
@@ -1413,12 +1318,12 @@ public class NotificationCompat {
             return this;
         }
 
-        @Override // androidx.core.app.NotificationCompat.Style
+        @Override
         protected String getClassName() {
             return TEMPLATE_CLASS_NAME;
         }
 
-        @Override // androidx.core.app.NotificationCompat.Style
+        @Override
         public void apply(NotificationBuilderWithBuilderAccessor notificationBuilderWithBuilderAccessor) {
             Notification.BigPictureStyle bigContentTitle = new Notification.BigPictureStyle(notificationBuilderWithBuilderAccessor.getBuilder()).setBigContentTitle(this.mBigContentTitle);
             if (this.mPictureIcon != null) {
@@ -1444,7 +1349,7 @@ public class NotificationCompat {
             }
         }
 
-        @Override // androidx.core.app.NotificationCompat.Style
+        @Override
         protected void restoreFromCompatExtras(Bundle bundle) {
             super.restoreFromCompatExtras(bundle);
             if (bundle.containsKey(NotificationCompat.EXTRA_LARGE_ICON_BIG)) {
@@ -1479,7 +1384,7 @@ public class NotificationCompat {
             return null;
         }
 
-        @Override // androidx.core.app.NotificationCompat.Style
+        @Override
         protected void clearCompatExtraKeys(Bundle bundle) {
             super.clearCompatExtraKeys(bundle);
             bundle.remove(NotificationCompat.EXTRA_LARGE_ICON_BIG);
@@ -1488,7 +1393,6 @@ public class NotificationCompat {
             bundle.remove(NotificationCompat.EXTRA_SHOW_BIG_PICTURE_WHEN_COLLAPSED);
         }
 
-        /* loaded from: classes2.dex */
         private static class Api31Impl {
             private Api31Impl() {
             }
@@ -1507,7 +1411,6 @@ public class NotificationCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static class BigTextStyle extends Style {
         private static final String TEMPLATE_CLASS_NAME = "androidx.core.app.NotificationCompat$BigTextStyle";
         private CharSequence mBigText;
@@ -1535,12 +1438,12 @@ public class NotificationCompat {
             return this;
         }
 
-        @Override // androidx.core.app.NotificationCompat.Style
+        @Override
         protected String getClassName() {
             return TEMPLATE_CLASS_NAME;
         }
 
-        @Override // androidx.core.app.NotificationCompat.Style
+        @Override
         public void apply(NotificationBuilderWithBuilderAccessor notificationBuilderWithBuilderAccessor) {
             Notification.BigTextStyle bigText = new Notification.BigTextStyle(notificationBuilderWithBuilderAccessor.getBuilder()).setBigContentTitle(this.mBigContentTitle).bigText(this.mBigText);
             if (this.mSummaryTextSet) {
@@ -1548,25 +1451,24 @@ public class NotificationCompat {
             }
         }
 
-        @Override // androidx.core.app.NotificationCompat.Style
+        @Override
         protected void restoreFromCompatExtras(Bundle bundle) {
             super.restoreFromCompatExtras(bundle);
             this.mBigText = bundle.getCharSequence(NotificationCompat.EXTRA_BIG_TEXT);
         }
 
-        @Override // androidx.core.app.NotificationCompat.Style
+        @Override
         public void addCompatExtras(Bundle bundle) {
             super.addCompatExtras(bundle);
         }
 
-        @Override // androidx.core.app.NotificationCompat.Style
+        @Override
         protected void clearCompatExtraKeys(Bundle bundle) {
             super.clearCompatExtraKeys(bundle);
             bundle.remove(NotificationCompat.EXTRA_BIG_TEXT);
         }
     }
 
-    /* loaded from: classes2.dex */
     public static class MessagingStyle extends Style {
         public static final int MAXIMUM_RETAINED_MESSAGES = 25;
         private static final String TEMPLATE_CLASS_NAME = "androidx.core.app.NotificationCompat$MessagingStyle";
@@ -1675,12 +1577,12 @@ public class NotificationCompat {
             return null;
         }
 
-        @Override // androidx.core.app.NotificationCompat.Style
+        @Override
         protected String getClassName() {
             return TEMPLATE_CLASS_NAME;
         }
 
-        @Override // androidx.core.app.NotificationCompat.Style
+        @Override
         public void apply(NotificationBuilderWithBuilderAccessor notificationBuilderWithBuilderAccessor) {
             Notification.MessagingStyle createMessagingStyle;
             setGroupConversation(isGroupConversation());
@@ -1759,7 +1661,7 @@ public class NotificationCompat {
             return new TextAppearanceSpan(null, 0, 0, ColorStateList.valueOf(i), null);
         }
 
-        @Override // androidx.core.app.NotificationCompat.Style
+        @Override
         public void addCompatExtras(Bundle bundle) {
             super.addCompatExtras(bundle);
             if (Build.VERSION.SDK_INT < 28) {
@@ -1782,7 +1684,7 @@ public class NotificationCompat {
             }
         }
 
-        @Override // androidx.core.app.NotificationCompat.Style
+        @Override
         protected void restoreFromCompatExtras(Bundle bundle) {
             super.restoreFromCompatExtras(bundle);
             this.mMessages.clear();
@@ -1812,7 +1714,7 @@ public class NotificationCompat {
             }
         }
 
-        @Override // androidx.core.app.NotificationCompat.Style
+        @Override
         protected void clearCompatExtraKeys(Bundle bundle) {
             super.clearCompatExtraKeys(bundle);
             bundle.remove(NotificationCompat.EXTRA_MESSAGING_STYLE_USER);
@@ -1824,7 +1726,6 @@ public class NotificationCompat {
             bundle.remove(NotificationCompat.EXTRA_IS_GROUP_CONVERSATION);
         }
 
-        /* loaded from: classes2.dex */
         public static final class Message {
             static final String KEY_DATA_MIME_TYPE = "type";
             static final String KEY_DATA_URI = "uri";
@@ -1988,9 +1889,7 @@ public class NotificationCompat {
                 return createMessage;
             }
 
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* loaded from: classes2.dex */
-            public static class Api24Impl {
+            static class Api24Impl {
                 private Api24Impl() {
                 }
 
@@ -2003,9 +1902,7 @@ public class NotificationCompat {
                 }
             }
 
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* loaded from: classes2.dex */
-            public static class Api28Impl {
+            static class Api28Impl {
                 static Parcelable castToParcelable(android.app.Person person) {
                     return person;
                 }
@@ -2023,7 +1920,6 @@ public class NotificationCompat {
             }
         }
 
-        /* loaded from: classes2.dex */
         static class Api24Impl {
             private Api24Impl() {
             }
@@ -2041,7 +1937,6 @@ public class NotificationCompat {
             }
         }
 
-        /* loaded from: classes2.dex */
         static class Api26Impl {
             private Api26Impl() {
             }
@@ -2051,7 +1946,6 @@ public class NotificationCompat {
             }
         }
 
-        /* loaded from: classes2.dex */
         static class Api28Impl {
             private Api28Impl() {
             }
@@ -2074,7 +1968,6 @@ public class NotificationCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static class CallStyle extends Style {
         public static final int CALL_TYPE_INCOMING = 1;
         public static final int CALL_TYPE_ONGOING = 2;
@@ -2094,11 +1987,10 @@ public class NotificationCompat {
         private CharSequence mVerificationText;
 
         @Retention(RetentionPolicy.SOURCE)
-        /* loaded from: classes2.dex */
         public @interface CallType {
         }
 
-        @Override // androidx.core.app.NotificationCompat.Style
+        @Override
         public boolean displayCustomViewInline() {
             return true;
         }
@@ -2163,7 +2055,7 @@ public class NotificationCompat {
             return this;
         }
 
-        @Override // androidx.core.app.NotificationCompat.Style
+        @Override
         protected void restoreFromCompatExtras(Bundle bundle) {
             super.restoreFromCompatExtras(bundle);
             this.mCallType = bundle.getInt(NotificationCompat.EXTRA_CALL_TYPE);
@@ -2186,7 +2078,7 @@ public class NotificationCompat {
             this.mDeclineButtonColor = bundle.containsKey(NotificationCompat.EXTRA_DECLINE_COLOR) ? Integer.valueOf(bundle.getInt(NotificationCompat.EXTRA_DECLINE_COLOR)) : null;
         }
 
-        @Override // androidx.core.app.NotificationCompat.Style
+        @Override
         public void addCompatExtras(Bundle bundle) {
             super.addCompatExtras(bundle);
             bundle.putInt(NotificationCompat.EXTRA_CALL_TYPE, this.mCallType);
@@ -2218,12 +2110,12 @@ public class NotificationCompat {
             }
         }
 
-        @Override // androidx.core.app.NotificationCompat.Style
+        @Override
         protected String getClassName() {
             return TEMPLATE_CLASS_NAME;
         }
 
-        @Override // androidx.core.app.NotificationCompat.Style
+        @Override
         public void apply(NotificationBuilderWithBuilderAccessor notificationBuilderWithBuilderAccessor) {
             CharSequence charSequence = null;
             r2 = null;
@@ -2368,7 +2260,6 @@ public class NotificationCompat {
             return arrayList;
         }
 
-        /* loaded from: classes2.dex */
         static class Api28Impl {
             static Parcelable castToParcelable(android.app.Person person) {
                 return person;
@@ -2382,7 +2273,6 @@ public class NotificationCompat {
             }
         }
 
-        /* loaded from: classes2.dex */
         static class Api31Impl {
             private Api31Impl() {
             }
@@ -2425,7 +2315,6 @@ public class NotificationCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static final class MetricStyle extends Style {
         private static final int CRITICAL_METRIC_DEFAULT = 0;
         private static final String EXTRA_METRICS = "android.metrics";
@@ -2435,7 +2324,7 @@ public class NotificationCompat {
         private final List<Metric> mMetrics = new ArrayList();
         private int mCriticalMetric = 0;
 
-        @Override // androidx.core.app.NotificationCompat.Style
+        @Override
         protected String getClassName() {
             return TEMPLATE_CLASS_NAME;
         }
@@ -2489,7 +2378,7 @@ public class NotificationCompat {
             return this.mMetrics.get(this.mCriticalMetric);
         }
 
-        @Override // androidx.core.app.NotificationCompat.Style
+        @Override
         public void apply(NotificationBuilderWithBuilderAccessor notificationBuilderWithBuilderAccessor) {
             validate();
             if (Build.VERSION.SDK_INT >= 37) {
@@ -2503,12 +2392,10 @@ public class NotificationCompat {
             }
         }
 
-        /* loaded from: classes2.dex */
         private static final class Api37Impl {
             private Api37Impl() {
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public static Notification.Style toPlatformStyle(MetricStyle metricStyle) {
                 Notification.MetricStyle metricStyle2 = new Notification.MetricStyle();
                 for (Metric metric : metricStyle.getMetrics()) {
@@ -2563,7 +2450,7 @@ public class NotificationCompat {
             }
         }
 
-        @Override // androidx.core.app.NotificationCompat.Style
+        @Override
         public void addCompatExtras(Bundle bundle) {
             super.addCompatExtras(bundle);
             if (Build.VERSION.SDK_INT >= 37) {
@@ -2577,7 +2464,7 @@ public class NotificationCompat {
             bundle.putInt(EXTRA_METRICS_CRITICAL_INDEX, this.mCriticalMetric);
         }
 
-        @Override // androidx.core.app.NotificationCompat.Style
+        @Override
         protected void restoreFromCompatExtras(Bundle bundle) {
             Metric fromBundle;
             super.restoreFromCompatExtras(bundle);
@@ -2595,7 +2482,7 @@ public class NotificationCompat {
             this.mCriticalMetric = bundle.getInt(EXTRA_METRICS_CRITICAL_INDEX, 0);
         }
 
-        @Override // androidx.core.app.NotificationCompat.Style
+        @Override
         protected void clearCompatExtraKeys(Bundle bundle) {
             super.clearCompatExtraKeys(bundle);
             bundle.remove(EXTRA_METRICS);
@@ -2603,7 +2490,6 @@ public class NotificationCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static final class Metric {
         private static final String KEY_LABEL = "label";
         private static final String KEY_SEMANTIC_STYLE = "semanticStyle";
@@ -2620,11 +2506,10 @@ public class NotificationCompat {
             this.mValue = (MetricValue) Objects.requireNonNull(metricValue);
             String safeCharSequenceToString = Builder.safeCharSequenceToString((CharSequence) Objects.requireNonNull(charSequence));
             this.mLabel = safeCharSequenceToString;
-            Preconditions.checkArgument(!UByte$$ExternalSyntheticBackport0.m10048m(safeCharSequenceToString), "Metric label is required");
+            Preconditions.checkArgument(!UByte$$ExternalSyntheticBackportN.mNm(safeCharSequenceToString), "Metric label is required");
             this.mSemanticStyle = i;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public static Metric fromBundle(Bundle bundle) {
             MetricValue fromBundle;
             Bundle bundle2 = bundle.getBundle("value");
@@ -2634,7 +2519,6 @@ public class NotificationCompat {
             return new Metric(fromBundle, bundle.getString("label"), bundle.getInt(KEY_SEMANTIC_STYLE, 0));
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public static Bundle toBundle(Metric metric) {
             Bundle bundle = new Bundle();
             bundle.putBundle("value", MetricValue.toBundle(metric.mValue));
@@ -2674,7 +2558,6 @@ public class NotificationCompat {
             return this.mSemanticStyle;
         }
 
-        /* loaded from: classes2.dex */
         public static abstract class MetricValue {
             private static final String KEY_TYPE = "_type";
             private static final int TYPE_FIXED_DATE = 2;
@@ -2689,7 +2572,6 @@ public class NotificationCompat {
             private MetricValue() {
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public static MetricValue fromBundle(Bundle bundle) {
                 switch (bundle.getInt(KEY_TYPE)) {
                     case 1:
@@ -2709,7 +2591,6 @@ public class NotificationCompat {
                 }
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public static Bundle toBundle(MetricValue metricValue) {
                 Bundle bundle = new Bundle();
                 if (metricValue instanceof TimeDifference) {
@@ -2732,7 +2613,6 @@ public class NotificationCompat {
             }
         }
 
-        /* loaded from: classes2.dex */
         public static final class TimeDifference extends MetricValue {
             public static final int FORMAT_ADAPTIVE = 1;
             public static final int FORMAT_CHRONOMETER = 2;
@@ -2748,7 +2628,6 @@ public class NotificationCompat {
             private final Instant mZeroTime;
 
             @Retention(RetentionPolicy.SOURCE)
-            /* loaded from: classes2.dex */
             public @interface Format {
             }
 
@@ -2791,7 +2670,6 @@ public class NotificationCompat {
                 this.mFormat = i;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public static TimeDifference fromBundle(Bundle bundle) {
                 Instant ofEpochMilli = bundle.containsKey(KEY_ZERO_TIME) ? Instant.ofEpochMilli(bundle.getLong(KEY_ZERO_TIME)) : null;
                 Long valueOf = bundle.containsKey(KEY_ZERO_ELAPSED_REALTIME) ? Long.valueOf(bundle.getLong(KEY_ZERO_ELAPSED_REALTIME)) : null;
@@ -2802,7 +2680,7 @@ public class NotificationCompat {
                 return new TimeDifference(ofEpochMilli, valueOf, ofMillis, bundle.getBoolean(KEY_COUNT_DOWN), bundle.getInt(KEY_FORMAT));
             }
 
-            @Override // androidx.core.app.NotificationCompat.Metric.MetricValue
+            @Override
             void toBundle(Bundle bundle) {
                 Instant instant = this.mZeroTime;
                 if (instant != null) {
@@ -2875,7 +2753,6 @@ public class NotificationCompat {
             }
         }
 
-        /* loaded from: classes2.dex */
         public static final class FixedDate extends MetricValue {
             public static final int FORMAT_AUTOMATIC = 0;
             public static final int FORMAT_LONG_DATE = 1;
@@ -2886,7 +2763,6 @@ public class NotificationCompat {
             private final LocalDate mValue;
 
             @Retention(RetentionPolicy.SOURCE)
-            /* loaded from: classes2.dex */
             public @interface Format {
             }
 
@@ -2901,7 +2777,6 @@ public class NotificationCompat {
                 this.mFormat = i;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public static FixedDate fromBundle(Bundle bundle) {
                 LocalDate ofEpochDay = bundle.containsKey("value") ? LocalDate.ofEpochDay(bundle.getLong("value")) : null;
                 if (ofEpochDay != null) {
@@ -2910,7 +2785,7 @@ public class NotificationCompat {
                 return null;
             }
 
-            @Override // androidx.core.app.NotificationCompat.Metric.MetricValue
+            @Override
             void toBundle(Bundle bundle) {
                 bundle.putLong("value", this.mValue.toEpochDay());
                 bundle.putInt(KEY_FORMAT, this.mFormat);
@@ -2944,7 +2819,6 @@ public class NotificationCompat {
             }
         }
 
-        /* loaded from: classes2.dex */
         public static final class FixedTime extends MetricValue {
             private static final String KEY_VALUE = "value";
             private final LocalTime mValue;
@@ -2954,7 +2828,6 @@ public class NotificationCompat {
                 this.mValue = ((LocalTime) Objects.requireNonNull(localTime)).truncatedTo(ChronoUnit.SECONDS);
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public static FixedTime fromBundle(Bundle bundle) {
                 LocalTime ofSecondOfDay = bundle.containsKey("value") ? LocalTime.ofSecondOfDay(bundle.getLong("value")) : null;
                 if (ofSecondOfDay != null) {
@@ -2963,7 +2836,7 @@ public class NotificationCompat {
                 return null;
             }
 
-            @Override // androidx.core.app.NotificationCompat.Metric.MetricValue
+            @Override
             void toBundle(Bundle bundle) {
                 bundle.putLong("value", this.mValue.toSecondOfDay());
             }
@@ -2992,7 +2865,6 @@ public class NotificationCompat {
             }
         }
 
-        /* loaded from: classes2.dex */
         public static final class FixedInt extends MetricValue {
             private static final String KEY_UNIT = "unit";
             private static final String KEY_VALUE = "value";
@@ -3009,12 +2881,11 @@ public class NotificationCompat {
                 this.mUnit = Builder.safeCharSequenceToString(charSequence);
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public static FixedInt fromBundle(Bundle bundle) {
                 return new FixedInt(bundle.getInt("value"), bundle.getString(KEY_UNIT));
             }
 
-            @Override // androidx.core.app.NotificationCompat.Metric.MetricValue
+            @Override
             void toBundle(Bundle bundle) {
                 bundle.putInt("value", this.mValue);
                 bundle.putString(KEY_UNIT, this.mUnit);
@@ -3048,7 +2919,6 @@ public class NotificationCompat {
             }
         }
 
-        /* loaded from: classes2.dex */
         public static final class FixedFloat extends MetricValue {
             private static final int DEFAULT_MAX_FRACTION_DIGITS = 2;
             private static final int DEFAULT_MIN_FRACTION_DIGITS = 0;
@@ -3082,12 +2952,11 @@ public class NotificationCompat {
                 this.mMaxFractionDigits = i2;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public static FixedFloat fromBundle(Bundle bundle) {
                 return new FixedFloat(bundle.getFloat("value"), bundle.getString(KEY_UNIT), bundle.getInt(KEY_MIN_FRACTION_DIGITS, 0), bundle.getInt(KEY_MAX_FRACTION_DIGITS, 2));
             }
 
-            @Override // androidx.core.app.NotificationCompat.Metric.MetricValue
+            @Override
             void toBundle(Bundle bundle) {
                 bundle.putFloat("value", this.mValue);
                 bundle.putString(KEY_UNIT, this.mUnit);
@@ -3131,7 +3000,6 @@ public class NotificationCompat {
             }
         }
 
-        /* loaded from: classes2.dex */
         public static final class FixedText extends MetricValue {
             private static final String KEY_UNIT = "unit";
             private static final String KEY_VALUE = "value";
@@ -3148,12 +3016,11 @@ public class NotificationCompat {
                 this.mUnit = Builder.safeCharSequenceToString(charSequence2);
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public static FixedText fromBundle(Bundle bundle) {
                 return new FixedText(bundle.getString("value", ""), bundle.getString(KEY_UNIT));
             }
 
-            @Override // androidx.core.app.NotificationCompat.Metric.MetricValue
+            @Override
             void toBundle(Bundle bundle) {
                 bundle.putString("value", this.mValue);
                 bundle.putString(KEY_UNIT, this.mUnit);
@@ -3188,7 +3055,6 @@ public class NotificationCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static class InboxStyle extends Style {
         private static final String TEMPLATE_CLASS_NAME = "androidx.core.app.NotificationCompat$InboxStyle";
         private ArrayList<CharSequence> mTexts = new ArrayList<>();
@@ -3218,12 +3084,12 @@ public class NotificationCompat {
             return this;
         }
 
-        @Override // androidx.core.app.NotificationCompat.Style
+        @Override
         protected String getClassName() {
             return TEMPLATE_CLASS_NAME;
         }
 
-        @Override // androidx.core.app.NotificationCompat.Style
+        @Override
         public void apply(NotificationBuilderWithBuilderAccessor notificationBuilderWithBuilderAccessor) {
             Notification.InboxStyle bigContentTitle = new Notification.InboxStyle(notificationBuilderWithBuilderAccessor.getBuilder()).setBigContentTitle(this.mBigContentTitle);
             if (this.mSummaryTextSet) {
@@ -3235,7 +3101,7 @@ public class NotificationCompat {
             }
         }
 
-        @Override // androidx.core.app.NotificationCompat.Style
+        @Override
         protected void restoreFromCompatExtras(Bundle bundle) {
             super.restoreFromCompatExtras(bundle);
             this.mTexts.clear();
@@ -3244,14 +3110,13 @@ public class NotificationCompat {
             }
         }
 
-        @Override // androidx.core.app.NotificationCompat.Style
+        @Override
         protected void clearCompatExtraKeys(Bundle bundle) {
             super.clearCompatExtraKeys(bundle);
             bundle.remove(NotificationCompat.EXTRA_TEXT_LINES);
         }
     }
 
-    /* loaded from: classes2.dex */
     public static class ProgressStyle extends Style {
         private static final int DEFAULT_PROGRESS_MAX = 100;
         private static final String KEY_ELEMENT_COLOR = "colorInt";
@@ -3269,7 +3134,7 @@ public class NotificationCompat {
         private int mProgress = 0;
         private boolean mIsStyledByProgress = true;
 
-        @Override // androidx.core.app.NotificationCompat.Style
+        @Override
         public boolean displayCustomViewInline() {
             return true;
         }
@@ -3402,12 +3267,12 @@ public class NotificationCompat {
             return this;
         }
 
-        @Override // androidx.core.app.NotificationCompat.Style
+        @Override
         protected String getClassName() {
             return TEMPLATE_CLASS_NAME;
         }
 
-        @Override // androidx.core.app.NotificationCompat.Style
+        @Override
         public void apply(NotificationBuilderWithBuilderAccessor notificationBuilderWithBuilderAccessor) {
             Notification.Builder builder = notificationBuilderWithBuilderAccessor.getBuilder();
             if (Build.VERSION.SDK_INT >= 36) {
@@ -3438,7 +3303,7 @@ public class NotificationCompat {
             builder.setProgress(progressMax, Math.min(this.mProgress, progressMax), this.mIndeterminate);
         }
 
-        @Override // androidx.core.app.NotificationCompat.Style
+        @Override
         public void addCompatExtras(Bundle bundle) {
             super.addCompatExtras(bundle);
             if (Build.VERSION.SDK_INT <= 36) {
@@ -3475,7 +3340,7 @@ public class NotificationCompat {
             }
         }
 
-        @Override // androidx.core.app.NotificationCompat.Style
+        @Override
         protected void restoreFromCompatExtras(Bundle bundle) {
             super.restoreFromCompatExtras(bundle);
             this.mProgressSegments = getProgressSegmentsFromBundleList(androidx.core.os.BundleCompat.getParcelableArrayList(bundle, NotificationCompat.EXTRA_PROGRESS_SEGMENTS, Bundle.class));
@@ -3488,7 +3353,7 @@ public class NotificationCompat {
             this.mEndIcon = asIconCompat((Parcelable) androidx.core.os.BundleCompat.getParcelable(bundle, NotificationCompat.EXTRA_PROGRESS_END_ICON, Icon.class));
         }
 
-        @Override // androidx.core.app.NotificationCompat.Style
+        @Override
         protected void clearCompatExtraKeys(Bundle bundle) {
             super.clearCompatExtraKeys(bundle);
             bundle.remove(NotificationCompat.EXTRA_PROGRESS_SEGMENTS);
@@ -3580,7 +3445,6 @@ public class NotificationCompat {
             return arrayList;
         }
 
-        /* loaded from: classes2.dex */
         public static final class Segment {
             private int mLength;
             private int mId = 0;
@@ -3623,7 +3487,6 @@ public class NotificationCompat {
             }
         }
 
-        /* loaded from: classes2.dex */
         public static final class Point {
             private int mPosition;
             private int mId = 0;
@@ -3666,9 +3529,7 @@ public class NotificationCompat {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
-        /* loaded from: classes2.dex */
-        public static final class Api36Impl {
+        private static final class Api36Impl {
             private Api36Impl() {
             }
 
@@ -3717,7 +3578,6 @@ public class NotificationCompat {
             }
         }
 
-        /* loaded from: classes2.dex */
         private static final class Api37Impl {
             private Api37Impl() {
             }
@@ -3744,37 +3604,36 @@ public class NotificationCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static class DecoratedCustomViewStyle extends Style {
         private static final int MAX_ACTION_BUTTONS = 3;
         private static final String TEMPLATE_CLASS_NAME = "androidx.core.app.NotificationCompat$DecoratedCustomViewStyle";
 
-        @Override // androidx.core.app.NotificationCompat.Style
+        @Override
         public boolean displayCustomViewInline() {
             return true;
         }
 
-        @Override // androidx.core.app.NotificationCompat.Style
+        @Override
         public RemoteViews makeBigContentView(NotificationBuilderWithBuilderAccessor notificationBuilderWithBuilderAccessor) {
             return null;
         }
 
-        @Override // androidx.core.app.NotificationCompat.Style
+        @Override
         public RemoteViews makeContentView(NotificationBuilderWithBuilderAccessor notificationBuilderWithBuilderAccessor) {
             return null;
         }
 
-        @Override // androidx.core.app.NotificationCompat.Style
+        @Override
         public RemoteViews makeHeadsUpContentView(NotificationBuilderWithBuilderAccessor notificationBuilderWithBuilderAccessor) {
             return null;
         }
 
-        @Override // androidx.core.app.NotificationCompat.Style
+        @Override
         protected String getClassName() {
             return TEMPLATE_CLASS_NAME;
         }
 
-        @Override // androidx.core.app.NotificationCompat.Style
+        @Override
         public void apply(NotificationBuilderWithBuilderAccessor notificationBuilderWithBuilderAccessor) {
             notificationBuilderWithBuilderAccessor.getBuilder().setStyle(Api24Impl.createDecoratedCustomViewStyle());
         }
@@ -3881,7 +3740,6 @@ public class NotificationCompat {
             return remoteViews;
         }
 
-        /* loaded from: classes2.dex */
         static class Api24Impl {
             private Api24Impl() {
             }
@@ -3892,7 +3750,6 @@ public class NotificationCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static class Action {
         public static final int EMPHASIS_AUTO = 0;
         public static final int EMPHASIS_PRIMARY = 1;
@@ -3934,22 +3791,18 @@ public class NotificationCompat {
         public CharSequence title;
 
         @Retention(RetentionPolicy.SOURCE)
-        /* loaded from: classes2.dex */
         public @interface Emphasis {
         }
 
-        /* loaded from: classes2.dex */
         public interface Extender {
             Builder extend(Builder builder);
         }
 
         @Retention(RetentionPolicy.SOURCE)
-        /* loaded from: classes2.dex */
         public @interface SemanticAction {
         }
 
         @Retention(RetentionPolicy.SOURCE)
-        /* loaded from: classes2.dex */
         public @interface Style {
         }
 
@@ -3961,8 +3814,7 @@ public class NotificationCompat {
             this(iconCompat, charSequence, pendingIntent, new Bundle(), (RemoteInput[]) null, (RemoteInput[]) null, true, 0, true, false, 0, 0, false);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public Action(int i, CharSequence charSequence, PendingIntent pendingIntent, Bundle bundle, RemoteInput[] remoteInputArr, RemoteInput[] remoteInputArr2, boolean z, int i2, boolean z2, boolean z3, int i3, int i4, boolean z4) {
+        Action(int i, CharSequence charSequence, PendingIntent pendingIntent, Bundle bundle, RemoteInput[] remoteInputArr, RemoteInput[] remoteInputArr2, boolean z, int i2, boolean z2, boolean z3, int i3, int i4, boolean z4) {
             this(i != 0 ? IconCompat.createWithResource(null, "", i) : null, charSequence, pendingIntent, bundle, remoteInputArr, remoteInputArr2, z, i2, z2, z3, i3, i4, z4);
         }
 
@@ -4047,7 +3899,6 @@ public class NotificationCompat {
             return this.mStyleHint;
         }
 
-        /* loaded from: classes2.dex */
         public static final class Builder {
             private boolean mAllowGeneratedReplies;
             private boolean mAuthenticationRequired;
@@ -4207,9 +4058,7 @@ public class NotificationCompat {
                 return new Action(this.mIcon, this.mTitle, this.mIntent, this.mExtras, arrayList2.isEmpty() ? null : (RemoteInput[]) arrayList2.toArray(new RemoteInput[arrayList2.size()]), remoteInputArr, this.mAllowGeneratedReplies, this.mSemanticAction, this.mShowsUserInterface, this.mIsContextual, this.mEmphasisHint, this.mStyleHint, this.mAuthenticationRequired);
             }
 
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* loaded from: classes2.dex */
-            public static class Api24Impl {
+            static class Api24Impl {
                 private Api24Impl() {
                 }
 
@@ -4218,9 +4067,7 @@ public class NotificationCompat {
                 }
             }
 
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* loaded from: classes2.dex */
-            public static class Api28Impl {
+            static class Api28Impl {
                 private Api28Impl() {
                 }
 
@@ -4229,9 +4076,7 @@ public class NotificationCompat {
                 }
             }
 
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* loaded from: classes2.dex */
-            public static class Api29Impl {
+            static class Api29Impl {
                 private Api29Impl() {
                 }
 
@@ -4240,9 +4085,7 @@ public class NotificationCompat {
                 }
             }
 
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* loaded from: classes2.dex */
-            public static class Api31Impl {
+            static class Api31Impl {
                 private Api31Impl() {
                 }
 
@@ -4251,9 +4094,7 @@ public class NotificationCompat {
                 }
             }
 
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* loaded from: classes2.dex */
-            public static class Api37Impl {
+            static class Api37Impl {
                 private Api37Impl() {
                 }
 
@@ -4267,7 +4108,6 @@ public class NotificationCompat {
             }
         }
 
-        /* loaded from: classes2.dex */
         public static final class WearableExtender implements Extender {
             private static final int DEFAULT_FLAGS = 1;
             private static final String EXTRA_WEARABLE_EXTENSIONS = "android.wearable.EXTENSIONS";
@@ -4298,7 +4138,7 @@ public class NotificationCompat {
                 }
             }
 
-            @Override // androidx.core.app.NotificationCompat.Action.Extender
+            @Override
             public Builder extend(Builder builder) {
                 Bundle bundle = new Bundle();
                 int i = this.mFlags;
@@ -4321,7 +4161,6 @@ public class NotificationCompat {
                 return builder;
             }
 
-            /* renamed from: clone */
             public WearableExtender m8647clone() {
                 WearableExtender wearableExtender = new WearableExtender();
                 wearableExtender.mFlags = this.mFlags;
@@ -4402,7 +4241,6 @@ public class NotificationCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static final class WearableExtender implements Extender {
         private static final int DEFAULT_CONTENT_ICON_GRAVITY = 8388613;
         private static final int DEFAULT_FLAGS = 1;
@@ -4468,7 +4306,7 @@ public class NotificationCompat {
             this.mContentIconGravity = 8388613;
             this.mContentActionIndex = -1;
             this.mCustomSizePreset = 0;
-            this.mGravity = DEFAULT_GRAVITY;
+            this.mGravity = 80;
         }
 
         public WearableExtender(Notification notification) {
@@ -4478,7 +4316,7 @@ public class NotificationCompat {
             this.mContentIconGravity = 8388613;
             this.mContentActionIndex = -1;
             this.mCustomSizePreset = 0;
-            this.mGravity = DEFAULT_GRAVITY;
+            this.mGravity = 80;
             Bundle extras = NotificationCompat.getExtras(notification);
             Bundle bundle = extras != null ? extras.getBundle(EXTRA_WEARABLE_EXTENSIONS) : null;
             if (bundle != null) {
@@ -4503,14 +4341,14 @@ public class NotificationCompat {
                 this.mContentActionIndex = bundle.getInt(KEY_CONTENT_ACTION_INDEX, -1);
                 this.mCustomSizePreset = bundle.getInt(KEY_CUSTOM_SIZE_PRESET, 0);
                 this.mCustomContentHeight = bundle.getInt(KEY_CUSTOM_CONTENT_HEIGHT);
-                this.mGravity = bundle.getInt(KEY_GRAVITY, DEFAULT_GRAVITY);
+                this.mGravity = bundle.getInt(KEY_GRAVITY, 80);
                 this.mHintScreenTimeout = bundle.getInt(KEY_HINT_SCREEN_TIMEOUT);
                 this.mDismissalId = bundle.getString(KEY_DISMISSAL_ID);
                 this.mBridgeTag = bundle.getString(KEY_BRIDGE_TAG);
             }
         }
 
-        @Override // androidx.core.app.NotificationCompat.Extender
+        @Override
         public Builder extend(Builder builder) {
             Bundle bundle = new Bundle();
             if (!this.mActions.isEmpty()) {
@@ -4558,7 +4396,7 @@ public class NotificationCompat {
                 bundle.putInt(KEY_CUSTOM_CONTENT_HEIGHT, i6);
             }
             int i7 = this.mGravity;
-            if (i7 != DEFAULT_GRAVITY) {
+            if (i7 != 80) {
                 bundle.putInt(KEY_GRAVITY, i7);
             }
             int i8 = this.mHintScreenTimeout;
@@ -4601,7 +4439,6 @@ public class NotificationCompat {
             return builder.build();
         }
 
-        /* renamed from: clone */
         public WearableExtender m8660clone() {
             WearableExtender wearableExtender = new WearableExtender();
             wearableExtender.mActions = new ArrayList<>(this.mActions);
@@ -4858,9 +4695,7 @@ public class NotificationCompat {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* loaded from: classes2.dex */
-        public static class Api24Impl {
+        static class Api24Impl {
             private Api24Impl() {
             }
 
@@ -4869,9 +4704,7 @@ public class NotificationCompat {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* loaded from: classes2.dex */
-        public static class Api31Impl {
+        static class Api31Impl {
             private Api31Impl() {
             }
 
@@ -4881,7 +4714,6 @@ public class NotificationCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static final class CarExtender implements Extender {
         static final String EXTRA_CAR_EXTENDER = "android.car.EXTENSIONS";
         private static final String EXTRA_COLOR = "app_color";
@@ -4981,7 +4813,7 @@ public class NotificationCompat {
             return bundle;
         }
 
-        @Override // androidx.core.app.NotificationCompat.Extender
+        @Override
         public Builder extend(Builder builder) {
             Bundle bundle = new Bundle();
             Bitmap bitmap = this.mLargeIcon;
@@ -5030,7 +4862,6 @@ public class NotificationCompat {
         }
 
         @Deprecated
-        /* loaded from: classes2.dex */
         public static class UnreadConversation {
             private final long mLatestTimestamp;
             private final String[] mMessages;
@@ -5080,7 +4911,6 @@ public class NotificationCompat {
                 return this.mLatestTimestamp;
             }
 
-            /* loaded from: classes2.dex */
             public static class Builder {
                 private long mLatestTimestamp;
                 private final List<String> mMessages = new ArrayList();
@@ -5123,9 +4953,7 @@ public class NotificationCompat {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* loaded from: classes2.dex */
-        public static class Api29Impl {
+        static class Api29Impl {
             private Api29Impl() {
             }
 
@@ -5135,7 +4963,6 @@ public class NotificationCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static final class TvExtender implements Extender {
         static final String EXTRA_CHANNEL_ID = "channel_id";
         static final String EXTRA_CONTENT_INTENT = "content_intent";
@@ -5169,7 +4996,7 @@ public class NotificationCompat {
             }
         }
 
-        @Override // androidx.core.app.NotificationCompat.Extender
+        @Override
         public Builder extend(Builder builder) {
             if (Build.VERSION.SDK_INT < 26) {
                 return builder;
@@ -5231,7 +5058,6 @@ public class NotificationCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static final class ProjectedExtender implements Extender {
         static final String EXTRA_PROJECTED_EXTENDER = "android.projected.EXTENSIONS";
         static final String KEY_CONTENT_INTENT = "content_intent";
@@ -5257,7 +5083,7 @@ public class NotificationCompat {
             return this.mContentIntent;
         }
 
-        @Override // androidx.core.app.NotificationCompat.Extender
+        @Override
         public Builder extend(Builder builder) {
             Bundle bundle = new Bundle();
             PendingIntent pendingIntent = this.mContentIntent;
@@ -5269,7 +5095,6 @@ public class NotificationCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static final class BubbleMetadata {
         private static final int FLAG_AUTO_EXPAND_BUBBLE = 1;
         private static final int FLAG_SUPPRESS_NOTIFICATION = 2;
@@ -5353,7 +5178,6 @@ public class NotificationCompat {
             return null;
         }
 
-        /* loaded from: classes2.dex */
         public static final class Builder {
             private PendingIntent mDeleteIntent;
             private int mDesiredHeight;
@@ -5458,9 +5282,7 @@ public class NotificationCompat {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
-        /* loaded from: classes2.dex */
-        public static class Api29Impl {
+        private static class Api29Impl {
             private Api29Impl() {
             }
 
@@ -5493,9 +5315,7 @@ public class NotificationCompat {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
-        /* loaded from: classes2.dex */
-        public static class Api30Impl {
+        private static class Api30Impl {
             private Api30Impl() {
             }
 
@@ -5817,9 +5637,7 @@ public class NotificationCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class Api24Impl {
+    static class Api24Impl {
         private Api24Impl() {
         }
 
@@ -5828,9 +5646,7 @@ public class NotificationCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class Api26Impl {
+    static class Api26Impl {
         private Api26Impl() {
         }
 
@@ -5859,9 +5675,7 @@ public class NotificationCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class Api28Impl {
+    static class Api28Impl {
         private Api28Impl() {
         }
 
@@ -5870,9 +5684,7 @@ public class NotificationCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class Api29Impl {
+    static class Api29Impl {
         private Api29Impl() {
         }
 
@@ -5897,7 +5709,6 @@ public class NotificationCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     static class Api36Impl {
         private Api36Impl() {
         }

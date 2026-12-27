@@ -10,7 +10,6 @@ import androidx.cardview.widget.CardView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.arizonagames.feature.arizona.family.R;
-/* loaded from: classes3.dex */
 public final class FamilyMenuItemBinding implements ViewBinding {
     public final CardView card;
     public final TextView itemDesc;
@@ -34,7 +33,7 @@ public final class FamilyMenuItemBinding implements ViewBinding {
         this.stroke = view;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

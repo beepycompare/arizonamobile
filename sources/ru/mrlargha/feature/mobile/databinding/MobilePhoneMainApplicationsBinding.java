@@ -8,7 +8,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.mobile.R;
-/* loaded from: classes6.dex */
 public final class MobilePhoneMainApplicationsBinding implements ViewBinding {
     public final ConstraintLayout mobileMainApplications;
     public final RecyclerView phoneApplicationList;
@@ -20,7 +19,7 @@ public final class MobilePhoneMainApplicationsBinding implements ViewBinding {
         this.phoneApplicationList = recyclerView;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

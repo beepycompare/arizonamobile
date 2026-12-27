@@ -15,7 +15,6 @@ import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class IoScheduler extends Scheduler {
     static final RxThreadFactory EVICTOR_THREAD_FACTORY;
     private static final String EVICTOR_THREAD_NAME_PREFIX = "RxCachedWorkerPoolEvictor";
@@ -47,9 +46,7 @@ public final class IoScheduler extends Scheduler {
         cachedWorkerPool.shutdown();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class CachedWorkerPool implements Runnable {
+    static final class CachedWorkerPool implements Runnable {
         final CompositeDisposable allWorkers;
         private final ScheduledExecutorService evictorService;
         private final Future<?> evictorTask;
@@ -79,7 +76,7 @@ public final class IoScheduler extends Scheduler {
             cachedWorkerPool.evictorTask = scheduledFuture;
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             evictExpiredWorkers();
         }
@@ -148,7 +145,7 @@ public final class IoScheduler extends Scheduler {
         start();
     }
 
-    @Override // io.reactivex.Scheduler
+    @Override
     public void start() {
         CachedWorkerPool cachedWorkerPool = new CachedWorkerPool(KEEP_ALIVE_TIME, KEEP_ALIVE_UNIT, this.threadFactory);
         if (MutatorMutex$$ExternalSyntheticBackportWithForwarding0.m(this.pool, NONE, cachedWorkerPool)) {
@@ -157,7 +154,7 @@ public final class IoScheduler extends Scheduler {
         cachedWorkerPool.shutdown();
     }
 
-    @Override // io.reactivex.Scheduler
+    @Override
     public void shutdown() {
         CachedWorkerPool cachedWorkerPool;
         CachedWorkerPool cachedWorkerPool2;
@@ -171,7 +168,7 @@ public final class IoScheduler extends Scheduler {
         cachedWorkerPool.shutdown();
     }
 
-    @Override // io.reactivex.Scheduler
+    @Override
     public Scheduler.Worker createWorker() {
         return new EventLoopWorker(this.pool.get());
     }
@@ -180,7 +177,6 @@ public final class IoScheduler extends Scheduler {
         return this.pool.get().allWorkers.size();
     }
 
-    /* loaded from: classes5.dex */
     static final class EventLoopWorker extends Scheduler.Worker implements Runnable {
         private final CachedWorkerPool pool;
         private final ThreadWorker threadWorker;
@@ -192,7 +188,7 @@ public final class IoScheduler extends Scheduler {
             this.threadWorker = cachedWorkerPool.get();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             if (this.once.compareAndSet(false, true)) {
                 this.tasks.dispose();
@@ -204,17 +200,17 @@ public final class IoScheduler extends Scheduler {
             }
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             this.pool.release(this.threadWorker);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.once.get();
         }
 
-        @Override // io.reactivex.Scheduler.Worker
+        @Override
         public Disposable schedule(Runnable runnable, long j, TimeUnit timeUnit) {
             if (this.tasks.isDisposed()) {
                 return EmptyDisposable.INSTANCE;
@@ -223,9 +219,7 @@ public final class IoScheduler extends Scheduler {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class ThreadWorker extends NewThreadWorker {
+    static final class ThreadWorker extends NewThreadWorker {
         private long expirationTime;
 
         ThreadWorker(ThreadFactory threadFactory) {

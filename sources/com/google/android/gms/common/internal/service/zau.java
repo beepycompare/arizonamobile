@@ -12,8 +12,6 @@ import com.google.android.gms.common.api.internal.OnConnectionFailedListener;
 import com.google.android.gms.common.internal.ClientSettings;
 import com.google.android.gms.common.internal.GmsClient;
 import com.google.android.gms.common.internal.TelemetryLoggingOptions;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class zau extends GmsClient {
     private final TelemetryLoggingOptions zaa;
 
@@ -22,9 +20,8 @@ public final class zau extends GmsClient {
         this.zaa = telemetryLoggingOptions;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.android.gms.common.internal.BaseGmsClient
-    public final /* synthetic */ IInterface createServiceInterface(IBinder iBinder) {
+    @Override
+    protected final IInterface createServiceInterface(IBinder iBinder) {
         if (iBinder == null) {
             return null;
         }
@@ -32,33 +29,32 @@ public final class zau extends GmsClient {
         return queryLocalInterface instanceof zak ? (zak) queryLocalInterface : new zak(iBinder);
     }
 
-    @Override // com.google.android.gms.common.internal.BaseGmsClient
+    @Override
     public final Feature[] getApiFeatures() {
         return com.google.android.gms.internal.base.zad.zac;
     }
 
-    @Override // com.google.android.gms.common.internal.BaseGmsClient
+    @Override
     protected final Bundle getGetServiceRequestExtraArgs() {
         return this.zaa.zaa();
     }
 
-    @Override // com.google.android.gms.common.internal.BaseGmsClient, com.google.android.gms.common.api.Api.Client
+    @Override
     public final int getMinApkVersion() {
         return 203400000;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.android.gms.common.internal.BaseGmsClient
-    public final String getServiceDescriptor() {
+    @Override
+    protected final String getServiceDescriptor() {
         return "com.google.android.gms.common.internal.service.IClientTelemetryService";
     }
 
-    @Override // com.google.android.gms.common.internal.BaseGmsClient
+    @Override
     protected final String getStartServiceAction() {
         return "com.google.android.gms.common.telemetry.service.START";
     }
 
-    @Override // com.google.android.gms.common.internal.BaseGmsClient
+    @Override
     protected final boolean getUseDynamicLookup() {
         return true;
     }

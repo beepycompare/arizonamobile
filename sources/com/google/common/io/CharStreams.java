@@ -11,12 +11,10 @@ import java.util.List;
 import javax.annotation.CheckForNull;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class CharStreams {
     private static final int DEFAULT_BUF_SIZE = 2048;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static CharBuffer createBuffer() {
+    static CharBuffer createBuffer() {
         return CharBuffer.allocate(2048);
     }
 
@@ -142,56 +140,55 @@ public final class CharStreams {
         return NullWriter.INSTANCE;
     }
 
-    /* loaded from: classes4.dex */
     private static final class NullWriter extends Writer {
         private static final NullWriter INSTANCE = new NullWriter();
 
-        @Override // java.io.Writer, java.lang.Appendable
+        @Override
         public Writer append(char c) {
             return this;
         }
 
-        @Override // java.io.Writer, java.lang.Appendable
+        @Override
         public Writer append(@CheckForNull CharSequence csq) {
             return this;
         }
 
-        @Override // java.io.Writer, java.io.Closeable, java.lang.AutoCloseable
+        @Override
         public void close() {
         }
 
-        @Override // java.io.Writer, java.io.Flushable
+        @Override
         public void flush() {
         }
 
-        @Override // java.io.Writer
+        @Override
         public void write(int c) {
         }
 
         private NullWriter() {
         }
 
-        @Override // java.io.Writer
+        @Override
         public void write(char[] cbuf) {
             Preconditions.checkNotNull(cbuf);
         }
 
-        @Override // java.io.Writer
+        @Override
         public void write(char[] cbuf, int off, int len) {
             Preconditions.checkPositionIndexes(off, len + off, cbuf.length);
         }
 
-        @Override // java.io.Writer
+        @Override
         public void write(String str) {
             Preconditions.checkNotNull(str);
         }
 
-        @Override // java.io.Writer
+        @Override
         public void write(String str, int off, int len) {
             Preconditions.checkPositionIndexes(off, len + off, str.length());
         }
 
-        @Override // java.io.Writer, java.lang.Appendable
+        @Override
         public Writer append(@CheckForNull CharSequence csq, int start, int end) {
             Preconditions.checkPositionIndexes(start, end, csq == null ? AbstractJsonLexerKt.NULL.length() : csq.length());
             return this;

@@ -32,9 +32,7 @@ import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
-/* compiled from: AndroidPredictiveBackAnimatableV1.kt */
 @Metadata(d1 = {"\u0000f\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0007\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0015\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010\u0002\n\u0002\b\u0007\n\u0002\u0010\u0011\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\b\u0001\u0018\u0000 >2\u00020\u0001:\u0001>B\u0087\u0001\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012:\b\u0002\u0010\u0004\u001a4\u0012\u0013\u0012\u00110\u0006¢\u0006\f\b\u0007\u0012\b\b\b\u0012\u0004\b\b(\t\u0012\u0013\u0012\u00110\n¢\u0006\f\b\u0007\u0012\b\b\b\u0012\u0004\b\b(\u000b\u0012\u0004\u0012\u00020\f\u0018\u00010\u0005\u0012:\b\u0002\u0010\r\u001a4\u0012\u0013\u0012\u00110\u0006¢\u0006\f\b\u0007\u0012\b\b\b\u0012\u0004\b\b(\t\u0012\u0013\u0012\u00110\n¢\u0006\f\b\u0007\u0012\b\b\b\u0012\u0004\b\b(\u000b\u0012\u0004\u0012\u00020\f\u0018\u00010\u0005¢\u0006\u0004\b\u000e\u0010\u000fJI\u0010'\u001a\u00020(*\u00020(26\u0010-\u001a2\u0012\u0013\u0012\u00110\u0006¢\u0006\f\b\u0007\u0012\b\b\b\u0012\u0004\b\b(\t\u0012\u0013\u0012\u00110\n¢\u0006\f\b\u0007\u0012\b\b\b\u0012\u0004\b\b(\u000b\u0012\u0004\u0012\u00020\f0\u0005H\u0003¢\u0006\u0002\u0010.JI\u0010+\u001a\u00020(*\u00020(26\u0010-\u001a2\u0012\u0013\u0012\u00110\u0006¢\u0006\f\b\u0007\u0012\b\b\b\u0012\u0004\b\b(\t\u0012\u0013\u0012\u00110\n¢\u0006\f\b\u0007\u0012\b\b\b\u0012\u0004\b\b(\u000b\u0012\u0004\u0012\u00020\f0\u0005H\u0003¢\u0006\u0002\u0010.J\u0016\u0010/\u001a\u0002002\u0006\u00101\u001a\u00020\u0003H\u0096@¢\u0006\u0002\u00102J\u000e\u00103\u001a\u000200H\u0096@¢\u0006\u0002\u00104J\u000e\u00105\u001a\u000200H\u0096@¢\u0006\u0002\u00104Jd\u00106\u001a\u0002002T\u00107\u001a+\u0012'\b\u0001\u0012#\b\u0001\u0012\u0004\u0012\u000209\u0012\n\u0012\b\u0012\u0004\u0012\u0002000:\u0012\u0006\u0012\u0004\u0018\u00010;0\u0005¢\u0006\u0002\b<08\"#\b\u0001\u0012\u0004\u0012\u000209\u0012\n\u0012\b\u0012\u0004\u0012\u0002000:\u0012\u0006\u0012\u0004\u0018\u00010;0\u0005¢\u0006\u0002\b<H\u0082@¢\u0006\u0002\u0010=J\f\u0010\u0013\u001a\u00020\u0006*\u00020\u0006H\u0002J\f\u0010\u0019\u001a\u00020\u0006*\u00020\u0006H\u0002R@\u0010\u0004\u001a4\u0012\u0013\u0012\u00110\u0006¢\u0006\f\b\u0007\u0012\b\b\b\u0012\u0004\b\b(\t\u0012\u0013\u0012\u00110\n¢\u0006\f\b\u0007\u0012\b\b\b\u0012\u0004\b\b(\u000b\u0012\u0004\u0012\u00020\f\u0018\u00010\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R@\u0010\r\u001a4\u0012\u0013\u0012\u00110\u0006¢\u0006\f\b\u0007\u0012\b\b\b\u0012\u0004\b\b(\t\u0012\u0013\u0012\u00110\n¢\u0006\f\b\u0007\u0012\b\b\b\u0012\u0004\b\b(\u000b\u0012\u0004\u0012\u00020\f\u0018\u00010\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\u0010\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u00120\u0011X\u0082\u0004¢\u0006\u0002\n\u0000R\u001b\u0010\u0013\u001a\u00020\u00068BX\u0082\u0084\u0002¢\u0006\f\n\u0004\b\u0016\u0010\u0017\u001a\u0004\b\u0014\u0010\u0015R\u001a\u0010\u0018\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u00120\u0011X\u0082\u0004¢\u0006\u0002\n\u0000R\u001b\u0010\u0019\u001a\u00020\u00068BX\u0082\u0084\u0002¢\u0006\f\n\u0004\b\u001b\u0010\u0017\u001a\u0004\b\u001a\u0010\u0015R\u001a\u0010\u001c\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u00120\u0011X\u0082\u0004¢\u0006\u0002\n\u0000R\u001b\u0010\u001d\u001a\u00020\u00068BX\u0082\u0084\u0002¢\u0006\f\n\u0004\b\u001f\u0010\u0017\u001a\u0004\b\u001e\u0010\u0015R+\u0010\u000b\u001a\u00020\n2\u0006\u0010 \u001a\u00020\n8B@BX\u0082\u008e\u0002¢\u0006\u0012\n\u0004\b%\u0010&\u001a\u0004\b!\u0010\"\"\u0004\b#\u0010$R\u0014\u0010'\u001a\u00020(8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b)\u0010*R\u0014\u0010+\u001a\u00020(8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b,\u0010*¨\u0006?²\u0006\n\u0010@\u001a\u00020AX\u008a\u008e\u0002²\u0006\n\u0010@\u001a\u00020AX\u008a\u008e\u0002"}, d2 = {"Lcom/arkivanov/decompose/extensions/compose/stack/animation/predictiveback/AndroidPredictiveBackAnimatableV1;", "Lcom/arkivanov/decompose/extensions/compose/stack/animation/predictiveback/PredictiveBackAnimatable;", "initialEvent", "Lcom/arkivanov/essenty/backhandler/BackEvent;", "exitShape", "Lkotlin/Function2;", "", "Lkotlin/ParameterName;", "name", "progress", "Lcom/arkivanov/essenty/backhandler/BackEvent$SwipeEdge;", "edge", "Landroidx/compose/ui/graphics/Shape;", "enterShape", "<init>", "(Lcom/arkivanov/essenty/backhandler/BackEvent;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;)V", "exitProgressAnimatable", "Landroidx/compose/animation/core/Animatable;", "Landroidx/compose/animation/core/AnimationVector1D;", "exitProgress", "getExitProgress", "()F", "exitProgress$delegate", "Landroidx/compose/runtime/State;", "enterProgressAnimatable", "enterProgress", "getEnterProgress", "enterProgress$delegate", "finishProgressAnimatable", "finishProgress", "getFinishProgress", "finishProgress$delegate", "<set-?>", "getEdge", "()Lcom/arkivanov/essenty/backhandler/BackEvent$SwipeEdge;", "setEdge", "(Lcom/arkivanov/essenty/backhandler/BackEvent$SwipeEdge;)V", "edge$delegate", "Landroidx/compose/runtime/MutableState;", "exitModifier", "Landroidx/compose/ui/Modifier;", "getExitModifier", "()Landroidx/compose/ui/Modifier;", "enterModifier", "getEnterModifier", "layoutShape", "(Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/Modifier;", "animate", "", "event", "(Lcom/arkivanov/essenty/backhandler/BackEvent;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "finish", "(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "cancel", "awaitAll", "actions", "", "Lkotlinx/coroutines/CoroutineScope;", "Lkotlin/coroutines/Continuation;", "", "Lkotlin/ExtensionFunctionType;", "([Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "Companion", "extensions-compose_release", "size", "Landroidx/compose/ui/unit/IntSize;"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class AndroidPredictiveBackAnimatableV1 implements PredictiveBackAnimatable {
     private static final float PROGRESS_THRESHOLD = 0.05f;
     private final MutableState edge$delegate;
@@ -49,23 +47,21 @@ public final class AndroidPredictiveBackAnimatableV1 implements PredictiveBackAn
     private static final Companion Companion = new Companion(null);
     public static final int $stable = (Animatable.$stable | Animatable.$stable) | Animatable.$stable;
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final float exitProgress(float f) {
-        if (f < PROGRESS_THRESHOLD) {
+        if (f < 0.05f) {
             return f;
         }
         return 1.0f;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public AndroidPredictiveBackAnimatableV1(BackEvent initialEvent, Function2<? super Float, ? super BackEvent.SwipeEdge, ? extends Shape> function2, Function2<? super Float, ? super BackEvent.SwipeEdge, ? extends Shape> function22) {
         MutableState mutableStateOf$default;
         Intrinsics.checkNotNullParameter(initialEvent, "initialEvent");
         this.exitShape = function2;
         this.enterShape = function22;
         this.exitProgressAnimatable = AnimatableKt.Animatable$default(exitProgress(initialEvent.getProgress()), 0.0f, 2, null);
-        this.exitProgress$delegate = SnapshotStateKt.derivedStateOf(new Function0() { // from class: com.arkivanov.decompose.extensions.compose.stack.animation.predictiveback.AndroidPredictiveBackAnimatableV1$$ExternalSyntheticLambda2
-            @Override // kotlin.jvm.functions.Function0
+        this.exitProgress$delegate = SnapshotStateKt.derivedStateOf(new Function0() {
+            @Override
             public final Object invoke() {
                 float floatValue;
                 floatValue = AndroidPredictiveBackAnimatableV1.this.exitProgressAnimatable.getValue().floatValue();
@@ -73,8 +69,8 @@ public final class AndroidPredictiveBackAnimatableV1 implements PredictiveBackAn
             }
         });
         this.enterProgressAnimatable = AnimatableKt.Animatable$default(enterProgress(initialEvent.getProgress()), 0.0f, 2, null);
-        this.enterProgress$delegate = SnapshotStateKt.derivedStateOf(new Function0() { // from class: com.arkivanov.decompose.extensions.compose.stack.animation.predictiveback.AndroidPredictiveBackAnimatableV1$$ExternalSyntheticLambda3
-            @Override // kotlin.jvm.functions.Function0
+        this.enterProgress$delegate = SnapshotStateKt.derivedStateOf(new Function0() {
+            @Override
             public final Object invoke() {
                 float floatValue;
                 floatValue = AndroidPredictiveBackAnimatableV1.this.enterProgressAnimatable.getValue().floatValue();
@@ -82,8 +78,8 @@ public final class AndroidPredictiveBackAnimatableV1 implements PredictiveBackAn
             }
         });
         this.finishProgressAnimatable = AnimatableKt.Animatable$default(0.0f, 0.0f, 2, null);
-        this.finishProgress$delegate = SnapshotStateKt.derivedStateOf(new Function0() { // from class: com.arkivanov.decompose.extensions.compose.stack.animation.predictiveback.AndroidPredictiveBackAnimatableV1$$ExternalSyntheticLambda4
-            @Override // kotlin.jvm.functions.Function0
+        this.finishProgress$delegate = SnapshotStateKt.derivedStateOf(new Function0() {
+            @Override
             public final Object invoke() {
                 float floatValue;
                 floatValue = AndroidPredictiveBackAnimatableV1.this.finishProgressAnimatable.getValue().floatValue();
@@ -94,7 +90,7 @@ public final class AndroidPredictiveBackAnimatableV1 implements PredictiveBackAn
         this.edge$delegate = mutableStateOf$default;
     }
 
-    public /* synthetic */ AndroidPredictiveBackAnimatableV1(BackEvent backEvent, Function2 function2, Function2 function22, int i, DefaultConstructorMarker defaultConstructorMarker) {
+    public AndroidPredictiveBackAnimatableV1(BackEvent backEvent, Function2 function2, Function2 function22, int i, DefaultConstructorMarker defaultConstructorMarker) {
         this(backEvent, (i & 2) != 0 ? null : function2, (i & 4) != 0 ? null : function22);
     }
 
@@ -118,33 +114,28 @@ public final class AndroidPredictiveBackAnimatableV1 implements PredictiveBackAn
         this.edge$delegate.setValue(swipeEdge);
     }
 
-    @Override // com.arkivanov.decompose.extensions.compose.stack.animation.predictiveback.PredictiveBackAnimatable
+    @Override
     public Modifier getExitModifier() {
-        return ComposedModifierKt.composed$default(Modifier.Companion, null, new Function3<Modifier, Composer, Integer, Modifier>() { // from class: com.arkivanov.decompose.extensions.compose.stack.animation.predictiveback.AndroidPredictiveBackAnimatableV1$exitModifier$1
-            @Override // kotlin.jvm.functions.Function3
-            public /* bridge */ /* synthetic */ Modifier invoke(Modifier modifier, Composer composer, Integer num) {
+        return ComposedModifierKt.composed$default(Modifier.Companion, null, new Function3<Modifier, Composer, Integer, Modifier>() {
+            @Override
+            public Modifier invoke(Modifier modifier, Composer composer, Integer num) {
                 return invoke(modifier, composer, num.intValue());
             }
 
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* compiled from: AndroidPredictiveBackAnimatableV1.kt */
             @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
-            /* renamed from: com.arkivanov.decompose.extensions.compose.stack.animation.predictiveback.AndroidPredictiveBackAnimatableV1$exitModifier$1$1  reason: invalid class name */
-            /* loaded from: classes2.dex */
-            public static final class AnonymousClass1 implements Function4<Modifier, LayoutCorners, Composer, Integer, Modifier> {
-                final /* synthetic */ AndroidPredictiveBackAnimatableV1 this$0;
+            static final class AnonymousClass1 implements Function4<Modifier, LayoutCorners, Composer, Integer, Modifier> {
+                final AndroidPredictiveBackAnimatableV1 this$0;
 
                 AnonymousClass1(AndroidPredictiveBackAnimatableV1 androidPredictiveBackAnimatableV1) {
                     this.this$0 = androidPredictiveBackAnimatableV1;
                 }
 
-                @Override // kotlin.jvm.functions.Function4
-                public /* bridge */ /* synthetic */ Modifier invoke(Modifier modifier, LayoutCorners layoutCorners, Composer composer, Integer num) {
+                @Override
+                public Modifier invoke(Modifier modifier, LayoutCorners layoutCorners, Composer composer, Integer num) {
                     return invoke(modifier, layoutCorners, composer, num.intValue());
                 }
 
-                /* JADX INFO: Access modifiers changed from: package-private */
-                public static final Shape invoke$lambda$1$lambda$0(LayoutCorners layoutCorners, float f, BackEvent.SwipeEdge swipeEdge) {
+                static final Shape invoke$lambda$1$lambda$0(LayoutCorners layoutCorners, float f, BackEvent.SwipeEdge swipeEdge) {
                     Intrinsics.checkNotNullParameter(swipeEdge, "<unused var>");
                     return LayoutCornersKt.toShape(layoutCorners, f);
                 }
@@ -162,39 +153,7 @@ public final class AndroidPredictiveBackAnimatableV1 implements PredictiveBackAn
                     boolean z = (((i & 112) ^ 48) > 32 && composer.changed(corners)) || (i & 48) == 32;
                     Object rememberedValue = composer.rememberedValue();
                     if (z || rememberedValue == Composer.Companion.getEmpty()) {
-                        rememberedValue = 
-                        /*  JADX ERROR: Method code generation error
-                            jadx.core.utils.exceptions.CodegenException: Error generate insn: 0x0049: CONSTRUCTOR  (r1v3 'rememberedValue' java.lang.Object) = (r5v0 'corners' com.arkivanov.decompose.extensions.compose.stack.animation.predictiveback.LayoutCorners A[DONT_INLINE]) call: com.arkivanov.decompose.extensions.compose.stack.animation.predictiveback.AndroidPredictiveBackAnimatableV1$exitModifier$1$1$$ExternalSyntheticLambda0.<init>(com.arkivanov.decompose.extensions.compose.stack.animation.predictiveback.LayoutCorners):void type: CONSTRUCTOR in method: com.arkivanov.decompose.extensions.compose.stack.animation.predictiveback.AndroidPredictiveBackAnimatableV1$exitModifier$1.1.invoke(androidx.compose.ui.Modifier, com.arkivanov.decompose.extensions.compose.stack.animation.predictiveback.LayoutCorners, androidx.compose.runtime.Composer, int):androidx.compose.ui.Modifier, file: classes2.dex
-                            	at jadx.core.codegen.InsnGen.makeInsn(InsnGen.java:309)
-                            	at jadx.core.codegen.InsnGen.makeInsn(InsnGen.java:272)
-                            	at jadx.core.codegen.RegionGen.makeSimpleBlock(RegionGen.java:91)
-                            	at jadx.core.dex.nodes.IBlock.generate(IBlock.java:15)
-                            	at jadx.core.codegen.RegionGen.makeRegion(RegionGen.java:63)
-                            	at jadx.core.dex.regions.Region.generate(Region.java:35)
-                            	at jadx.core.codegen.RegionGen.makeRegion(RegionGen.java:63)
-                            	at jadx.core.codegen.RegionGen.makeRegionIndent(RegionGen.java:80)
-                            	at jadx.core.codegen.RegionGen.makeIf(RegionGen.java:123)
-                            	at jadx.core.dex.regions.conditions.IfRegion.generate(IfRegion.java:90)
-                            	at jadx.core.codegen.RegionGen.makeRegion(RegionGen.java:63)
-                            	at jadx.core.dex.regions.Region.generate(Region.java:35)
-                            	at jadx.core.codegen.RegionGen.makeRegion(RegionGen.java:63)
-                            	at jadx.core.codegen.MethodGen.addRegionInsns(MethodGen.java:296)
-                            	at jadx.core.codegen.MethodGen.addInstructions(MethodGen.java:275)
-                            	at jadx.core.codegen.ClassGen.addMethodCode(ClassGen.java:377)
-                            	at jadx.core.codegen.ClassGen.addMethod(ClassGen.java:306)
-                            	at jadx.core.codegen.ClassGen.lambda$addInnerClsAndMethods$2(ClassGen.java:272)
-                            	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:183)
-                            	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
-                            	at java.base/java.util.stream.SortedOps$RefSortingSink.end(SortedOps.java:395)
-                            	at java.base/java.util.stream.Sink$ChainedReference.end(Sink.java:258)
-                            Caused by: jadx.core.utils.exceptions.JadxRuntimeException: Expected class to be processed at this point, class: com.arkivanov.decompose.extensions.compose.stack.animation.predictiveback.AndroidPredictiveBackAnimatableV1$exitModifier$1$1$$ExternalSyntheticLambda0, state: NOT_LOADED
-                            	at jadx.core.dex.nodes.ClassNode.ensureProcessed(ClassNode.java:302)
-                            	at jadx.core.codegen.InsnGen.inlineAnonymousConstructor(InsnGen.java:769)
-                            	at jadx.core.codegen.InsnGen.makeConstructor(InsnGen.java:718)
-                            	at jadx.core.codegen.InsnGen.makeInsnBody(InsnGen.java:417)
-                            	at jadx.core.codegen.InsnGen.makeInsn(InsnGen.java:302)
-                            	... 21 more
-                            */
+                        rememberedValue =
                         /*
                             this = this;
                             java.lang.String r0 = "$this$withLayoutCorners"
@@ -289,33 +248,28 @@ public final class AndroidPredictiveBackAnimatableV1 implements PredictiveBackAn
             }, 1, null);
         }
 
-        @Override // com.arkivanov.decompose.extensions.compose.stack.animation.predictiveback.PredictiveBackAnimatable
+        @Override
         public Modifier getEnterModifier() {
-            return ComposedModifierKt.composed$default(Modifier.Companion, null, new Function3<Modifier, Composer, Integer, Modifier>() { // from class: com.arkivanov.decompose.extensions.compose.stack.animation.predictiveback.AndroidPredictiveBackAnimatableV1$enterModifier$1
-                @Override // kotlin.jvm.functions.Function3
-                public /* bridge */ /* synthetic */ Modifier invoke(Modifier modifier, Composer composer, Integer num) {
+            return ComposedModifierKt.composed$default(Modifier.Companion, null, new Function3<Modifier, Composer, Integer, Modifier>() {
+                @Override
+                public Modifier invoke(Modifier modifier, Composer composer, Integer num) {
                     return invoke(modifier, composer, num.intValue());
                 }
 
-                /* JADX INFO: Access modifiers changed from: package-private */
-                /* compiled from: AndroidPredictiveBackAnimatableV1.kt */
                 @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
-                /* renamed from: com.arkivanov.decompose.extensions.compose.stack.animation.predictiveback.AndroidPredictiveBackAnimatableV1$enterModifier$1$1  reason: invalid class name */
-                /* loaded from: classes2.dex */
-                public static final class AnonymousClass1 implements Function4<Modifier, LayoutCorners, Composer, Integer, Modifier> {
-                    final /* synthetic */ AndroidPredictiveBackAnimatableV1 this$0;
+                static final class AnonymousClass1 implements Function4<Modifier, LayoutCorners, Composer, Integer, Modifier> {
+                    final AndroidPredictiveBackAnimatableV1 this$0;
 
                     AnonymousClass1(AndroidPredictiveBackAnimatableV1 androidPredictiveBackAnimatableV1) {
                         this.this$0 = androidPredictiveBackAnimatableV1;
                     }
 
-                    @Override // kotlin.jvm.functions.Function4
-                    public /* bridge */ /* synthetic */ Modifier invoke(Modifier modifier, LayoutCorners layoutCorners, Composer composer, Integer num) {
+                    @Override
+                    public Modifier invoke(Modifier modifier, LayoutCorners layoutCorners, Composer composer, Integer num) {
                         return invoke(modifier, layoutCorners, composer, num.intValue());
                     }
 
-                    /* JADX INFO: Access modifiers changed from: package-private */
-                    public static final Shape invoke$lambda$1$lambda$0(LayoutCorners layoutCorners, float f, BackEvent.SwipeEdge swipeEdge) {
+                    static final Shape invoke$lambda$1$lambda$0(LayoutCorners layoutCorners, float f, BackEvent.SwipeEdge swipeEdge) {
                         Intrinsics.checkNotNullParameter(swipeEdge, "<unused var>");
                         return LayoutCornersKt.toShape(layoutCorners, f);
                     }
@@ -333,39 +287,7 @@ public final class AndroidPredictiveBackAnimatableV1 implements PredictiveBackAn
                         boolean z = (((i & 112) ^ 48) > 32 && composer.changed(corners)) || (i & 48) == 32;
                         Object rememberedValue = composer.rememberedValue();
                         if (z || rememberedValue == Composer.Companion.getEmpty()) {
-                            rememberedValue = 
-                            /*  JADX ERROR: Method code generation error
-                                jadx.core.utils.exceptions.CodegenException: Error generate insn: 0x0049: CONSTRUCTOR  (r1v3 'rememberedValue' java.lang.Object) = (r5v0 'corners' com.arkivanov.decompose.extensions.compose.stack.animation.predictiveback.LayoutCorners A[DONT_INLINE]) call: com.arkivanov.decompose.extensions.compose.stack.animation.predictiveback.AndroidPredictiveBackAnimatableV1$enterModifier$1$1$$ExternalSyntheticLambda0.<init>(com.arkivanov.decompose.extensions.compose.stack.animation.predictiveback.LayoutCorners):void type: CONSTRUCTOR in method: com.arkivanov.decompose.extensions.compose.stack.animation.predictiveback.AndroidPredictiveBackAnimatableV1$enterModifier$1.1.invoke(androidx.compose.ui.Modifier, com.arkivanov.decompose.extensions.compose.stack.animation.predictiveback.LayoutCorners, androidx.compose.runtime.Composer, int):androidx.compose.ui.Modifier, file: classes2.dex
-                                	at jadx.core.codegen.InsnGen.makeInsn(InsnGen.java:309)
-                                	at jadx.core.codegen.InsnGen.makeInsn(InsnGen.java:272)
-                                	at jadx.core.codegen.RegionGen.makeSimpleBlock(RegionGen.java:91)
-                                	at jadx.core.dex.nodes.IBlock.generate(IBlock.java:15)
-                                	at jadx.core.codegen.RegionGen.makeRegion(RegionGen.java:63)
-                                	at jadx.core.dex.regions.Region.generate(Region.java:35)
-                                	at jadx.core.codegen.RegionGen.makeRegion(RegionGen.java:63)
-                                	at jadx.core.codegen.RegionGen.makeRegionIndent(RegionGen.java:80)
-                                	at jadx.core.codegen.RegionGen.makeIf(RegionGen.java:123)
-                                	at jadx.core.dex.regions.conditions.IfRegion.generate(IfRegion.java:90)
-                                	at jadx.core.codegen.RegionGen.makeRegion(RegionGen.java:63)
-                                	at jadx.core.dex.regions.Region.generate(Region.java:35)
-                                	at jadx.core.codegen.RegionGen.makeRegion(RegionGen.java:63)
-                                	at jadx.core.codegen.MethodGen.addRegionInsns(MethodGen.java:296)
-                                	at jadx.core.codegen.MethodGen.addInstructions(MethodGen.java:275)
-                                	at jadx.core.codegen.ClassGen.addMethodCode(ClassGen.java:377)
-                                	at jadx.core.codegen.ClassGen.addMethod(ClassGen.java:306)
-                                	at jadx.core.codegen.ClassGen.lambda$addInnerClsAndMethods$2(ClassGen.java:272)
-                                	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:183)
-                                	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
-                                	at java.base/java.util.stream.SortedOps$RefSortingSink.end(SortedOps.java:395)
-                                	at java.base/java.util.stream.Sink$ChainedReference.end(Sink.java:258)
-                                Caused by: jadx.core.utils.exceptions.JadxRuntimeException: Expected class to be processed at this point, class: com.arkivanov.decompose.extensions.compose.stack.animation.predictiveback.AndroidPredictiveBackAnimatableV1$enterModifier$1$1$$ExternalSyntheticLambda0, state: NOT_LOADED
-                                	at jadx.core.dex.nodes.ClassNode.ensureProcessed(ClassNode.java:302)
-                                	at jadx.core.codegen.InsnGen.inlineAnonymousConstructor(InsnGen.java:769)
-                                	at jadx.core.codegen.InsnGen.makeConstructor(InsnGen.java:718)
-                                	at jadx.core.codegen.InsnGen.makeInsnBody(InsnGen.java:417)
-                                	at jadx.core.codegen.InsnGen.makeInsn(InsnGen.java:302)
-                                	... 21 more
-                                */
+                            rememberedValue =
                             /*
                                 this = this;
                                 java.lang.String r0 = "$this$withLayoutCorners"
@@ -381,7 +303,7 @@ public final class AndroidPredictiveBackAnimatableV1 implements PredictiveBackAn
                                 androidx.compose.runtime.ComposerKt.traceEventStart(r0, r7, r1, r2)
                             L1c:
                                 com.arkivanov.decompose.extensions.compose.stack.animation.predictiveback.AndroidPredictiveBackAnimatableV1 r3 = r3.this$0
-                                r0 = 1524532429(0x5ade84cd, float:3.13167304E16)
+                                r0 = 1524532429(0x5ade84cd, float:3.131673E16)
                                 r6.startReplaceGroup(r0)
                                 r0 = r7 & 112(0x70, float:1.57E-43)
                                 r0 = r0 ^ 48
@@ -460,7 +382,6 @@ public final class AndroidPredictiveBackAnimatableV1 implements PredictiveBackAn
                 }, 1, null);
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public final Modifier exitModifier(Modifier modifier, Function2<? super Float, ? super BackEvent.SwipeEdge, ? extends Shape> function2, Composer composer, int i) {
                 composer.startReplaceGroup(1234344324);
                 if (ComposerKt.isTraceInProgress()) {
@@ -478,8 +399,8 @@ public final class AndroidPredictiveBackAnimatableV1 implements PredictiveBackAn
                 composer.startReplaceGroup(-733875290);
                 Object rememberedValue2 = composer.rememberedValue();
                 if (rememberedValue2 == Composer.Companion.getEmpty()) {
-                    rememberedValue2 = new Function1() { // from class: com.arkivanov.decompose.extensions.compose.stack.animation.predictiveback.AndroidPredictiveBackAnimatableV1$$ExternalSyntheticLambda1
-                        @Override // kotlin.jvm.functions.Function1
+                    rememberedValue2 = new Function1() {
+                        @Override
                         public final Object invoke(Object obj) {
                             return AndroidPredictiveBackAnimatableV1.exitModifier$lambda$7$lambda$6(MutableState.this, (LayoutCoordinates) obj);
                         }
@@ -503,14 +424,12 @@ public final class AndroidPredictiveBackAnimatableV1 implements PredictiveBackAn
                 mutableState.setValue(IntSize.m8323boximpl(j));
             }
 
-            /* JADX INFO: Access modifiers changed from: package-private */
-            public static final Unit exitModifier$lambda$7$lambda$6(MutableState mutableState, LayoutCoordinates it) {
+            static final Unit exitModifier$lambda$7$lambda$6(MutableState mutableState, LayoutCoordinates it) {
                 Intrinsics.checkNotNullParameter(it, "it");
                 exitModifier$lambda$5(mutableState, it.mo6826getSizeYbymL2g());
                 return Unit.INSTANCE;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public final Modifier enterModifier(Modifier modifier, Function2<? super Float, ? super BackEvent.SwipeEdge, ? extends Shape> function2, Composer composer, int i) {
                 composer.startReplaceGroup(738318140);
                 if (ComposerKt.isTraceInProgress()) {
@@ -529,8 +448,8 @@ public final class AndroidPredictiveBackAnimatableV1 implements PredictiveBackAn
                 composer.startReplaceGroup(-1308639710);
                 Object rememberedValue2 = composer.rememberedValue();
                 if (rememberedValue2 == Composer.Companion.getEmpty()) {
-                    rememberedValue2 = new Function1() { // from class: com.arkivanov.decompose.extensions.compose.stack.animation.predictiveback.AndroidPredictiveBackAnimatableV1$$ExternalSyntheticLambda0
-                        @Override // kotlin.jvm.functions.Function1
+                    rememberedValue2 = new Function1() {
+                        @Override
                         public final Object invoke(Object obj) {
                             return AndroidPredictiveBackAnimatableV1.enterModifier$lambda$12$lambda$11(MutableState.this, (LayoutCoordinates) obj);
                         }
@@ -554,51 +473,46 @@ public final class AndroidPredictiveBackAnimatableV1 implements PredictiveBackAn
                 return mutableState.getValue().m8335unboximpl();
             }
 
-            /* JADX INFO: Access modifiers changed from: package-private */
-            public static final Unit enterModifier$lambda$12$lambda$11(MutableState mutableState, LayoutCoordinates it) {
+            static final Unit enterModifier$lambda$12$lambda$11(MutableState mutableState, LayoutCoordinates it) {
                 Intrinsics.checkNotNullParameter(it, "it");
                 enterModifier$lambda$10(mutableState, it.mo6826getSizeYbymL2g());
                 return Unit.INSTANCE;
             }
 
-            @Override // com.arkivanov.decompose.extensions.compose.stack.animation.predictiveback.PredictiveBackAnimatable
+            @Override
             public Object animate(BackEvent backEvent, Continuation<? super Unit> continuation) {
                 setEdge(backEvent.getSwipeEdge());
                 Object awaitAll = awaitAll(new Function2[]{new AndroidPredictiveBackAnimatableV1$animate$2(this, backEvent, null), new AndroidPredictiveBackAnimatableV1$animate$3(this, backEvent, null)}, continuation);
                 return awaitAll == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? awaitAll : Unit.INSTANCE;
             }
 
-            @Override // com.arkivanov.decompose.extensions.compose.stack.animation.predictiveback.PredictiveBackAnimatable
+            @Override
             public Object finish(Continuation<? super Unit> continuation) {
                 Object awaitAll = awaitAll(new Function2[]{new AndroidPredictiveBackAnimatableV1$finish$2(this, null), new AndroidPredictiveBackAnimatableV1$finish$3(this, null)}, continuation);
                 return awaitAll == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? awaitAll : Unit.INSTANCE;
             }
 
-            @Override // com.arkivanov.decompose.extensions.compose.stack.animation.predictiveback.PredictiveBackAnimatable
+            @Override
             public Object cancel(Continuation<? super Unit> continuation) {
                 Object awaitAll = awaitAll(new Function2[]{new AndroidPredictiveBackAnimatableV1$cancel$2(this, null), new AndroidPredictiveBackAnimatableV1$cancel$3(this, null)}, continuation);
                 return awaitAll == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? awaitAll : Unit.INSTANCE;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public final Object awaitAll(Function2<? super CoroutineScope, ? super Continuation<? super Unit>, ? extends Object>[] function2Arr, Continuation<? super Unit> continuation) {
                 Object coroutineScope = CoroutineScopeKt.coroutineScope(new AndroidPredictiveBackAnimatableV1$awaitAll$2(function2Arr, null), continuation);
                 return coroutineScope == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? coroutineScope : Unit.INSTANCE;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public final float enterProgress(float f) {
-                if (f < PROGRESS_THRESHOLD) {
+                if (f < 0.05f) {
                     return 0.0f;
                 }
-                return MathHelpersKt.lerp(0.4f, 1.0f, (f - PROGRESS_THRESHOLD) / 0.95f);
+                return MathHelpersKt.lerp(0.4f, 1.0f, (f - 0.05f) / 0.95f);
             }
 
-            /* compiled from: AndroidPredictiveBackAnimatableV1.kt */
             @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u0007\n\u0000\b\u0082\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u0006"}, d2 = {"Lcom/arkivanov/decompose/extensions/compose/stack/animation/predictiveback/AndroidPredictiveBackAnimatableV1$Companion;", "", "<init>", "()V", "PROGRESS_THRESHOLD", "", "extensions-compose_release"}, k = 1, mv = {2, 1, 0}, xi = 48)
-            /* loaded from: classes2.dex */
             private static final class Companion {
-                public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+                public Companion(DefaultConstructorMarker defaultConstructorMarker) {
                     this();
                 }
 

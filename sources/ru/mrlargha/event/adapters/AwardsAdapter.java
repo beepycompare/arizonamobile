@@ -16,16 +16,13 @@ import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import ru.mrlargha.event.data.AwardItemData;
 import ru.mrlargha.feature.event.databinding.EventAwardItemBinding;
-/* compiled from: AwardsAdapter.kt */
 @Metadata(d1 = {"\u0000@\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010 \n\u0002\b\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001B+\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\u001a\b\u0002\u0010\u0005\u001a\u0014\u0012\u0004\u0012\u00020\u0007\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\b0\u0006¢\u0006\u0004\b\t\u0010\nJ\u0018\u0010\u000f\u001a\u00020\u00022\u0006\u0010\u0010\u001a\u00020\u00112\u0006\u0010\u0012\u001a\u00020\u0004H\u0016J\u0018\u0010\u0013\u001a\u00020\b2\u0006\u0010\u0014\u001a\u00020\u00022\u0006\u0010\u0015\u001a\u00020\u0004H\u0016J\b\u0010\u0016\u001a\u00020\u0004H\u0016J\u001c\u0010\u0017\u001a\u00020\b2\f\u0010\u000b\u001a\b\u0012\u0004\u0012\u00020\r0\u00182\u0006\u0010\u000e\u001a\u00020\u0004J\u0006\u0010\u0019\u001a\u00020\bR\u000e\u0010\u0003\u001a\u00020\u0004X\u0082\u0004¢\u0006\u0002\n\u0000R \u0010\u0005\u001a\u0014\u0012\u0004\u0012\u00020\u0007\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\b0\u0006X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u000b\u001a\b\u0012\u0004\u0012\u00020\r0\fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u0004X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\u001a"}, d2 = {"Lru/mrlargha/event/adapters/AwardsAdapter;", "Landroidx/recyclerview/widget/RecyclerView$Adapter;", "Lru/mrlargha/event/adapters/LevelItemViewHolder;", "completeColor", "", "onClaimItem", "Lkotlin/Function2;", "", "", "<init>", "(ILkotlin/jvm/functions/Function2;)V", "items", "", "Lru/mrlargha/event/data/AwardItemData;", FirebaseAnalytics.Param.LEVEL, "onCreateViewHolder", "parent", "Landroid/view/ViewGroup;", "viewType", "onBindViewHolder", "holder", "position", "getItemCount", "setData", "", "clearItems", "event"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class AwardsAdapter extends RecyclerView.Adapter<LevelItemViewHolder> {
     private final int completeColor;
     private final List<AwardItemData> items;
     private int level;
     private final Function2<Boolean, Integer, Unit> onClaimItem;
 
-    /* JADX WARN: Multi-variable type inference failed */
     public AwardsAdapter(int i, Function2<? super Boolean, ? super Integer, Unit> onClaimItem) {
         Intrinsics.checkNotNullParameter(onClaimItem, "onClaimItem");
         this.completeColor = i;
@@ -33,9 +30,9 @@ public final class AwardsAdapter extends RecyclerView.Adapter<LevelItemViewHolde
         this.items = new ArrayList();
     }
 
-    public /* synthetic */ AwardsAdapter(int i, Function2 function2, int i2, DefaultConstructorMarker defaultConstructorMarker) {
-        this(i, (i2 & 2) != 0 ? new Function2() { // from class: ru.mrlargha.event.adapters.AwardsAdapter$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function2
+    public AwardsAdapter(int i, Function2 function2, int i2, DefaultConstructorMarker defaultConstructorMarker) {
+        this(i, (i2 & 2) != 0 ? new Function2() {
+            @Override
             public final Object invoke(Object obj, Object obj2) {
                 Unit unit;
                 ((Boolean) obj).booleanValue();
@@ -46,7 +43,7 @@ public final class AwardsAdapter extends RecyclerView.Adapter<LevelItemViewHolde
         } : function2);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public LevelItemViewHolder onCreateViewHolder(ViewGroup parent, int i) {
         Intrinsics.checkNotNullParameter(parent, "parent");
         int i2 = this.completeColor;
@@ -55,13 +52,13 @@ public final class AwardsAdapter extends RecyclerView.Adapter<LevelItemViewHolde
         return new LevelItemViewHolder(i2, root, this.onClaimItem);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public void onBindViewHolder(LevelItemViewHolder holder, int i) {
         Intrinsics.checkNotNullParameter(holder, "holder");
         holder.bind(this.items.get(i), i, this.level);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public int getItemCount() {
         return this.items.size();
     }
@@ -75,7 +72,7 @@ public final class AwardsAdapter extends RecyclerView.Adapter<LevelItemViewHolde
         List<AwardItemData> list2 = items;
         ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(list2, 10));
         for (AwardItemData awardItemData : list2) {
-            arrayList.add(AwardItemData.copy$default(awardItemData, 0, null, 0, 0, false, false, 63, null));
+            arrayList.add(AwardItemData.copy$default(awardItemData, 0, null, null, 0, false, false, 63, null));
         }
         list.addAll(arrayList);
         if (this.level != i) {

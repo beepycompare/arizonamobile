@@ -9,12 +9,11 @@ import java.util.Map;
 import kotlin.text.Charsets;
 import org.json.JSONArray;
 import org.json.JSONObject;
-/* loaded from: classes5.dex */
 public final class v {
     public static String a(D d) {
         String encodeToString;
         JSONObject jSONObject = new JSONObject();
-        jSONObject.put(ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, d.f420a);
+        jSONObject.put(ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, d.f419a);
         jSONObject.put(ImagesContract.URL, d.c);
         jSONObject.put("responseCode", d.e);
         byte[] bArr = d.f;

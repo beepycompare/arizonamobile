@@ -1,7 +1,6 @@
 package io.appmetrica.analytics.impl;
-/* loaded from: classes5.dex */
 public final class Sb implements Vo {
-    @Override // io.appmetrica.analytics.impl.Vo
+    @Override
     public final To a(String str) {
         if (str == null) {
             return new To(this, false, "key is null");

@@ -19,10 +19,8 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicBoolean;
 import javax.annotation.CheckForNull;
-/* JADX INFO: Access modifiers changed from: package-private */
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
-public final class DirectedGraphConnections<N, V> implements GraphConnections<N, V> {
+final class DirectedGraphConnections<N, V> implements GraphConnections<N, V> {
     private static final Object PRED = new Object();
     private final Map<N, Object> adjacentNodeValues;
     @CheckForNull
@@ -30,9 +28,7 @@ public final class DirectedGraphConnections<N, V> implements GraphConnections<N,
     private int predecessorCount;
     private int successorCount;
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class PredAndSucc {
+    private static final class PredAndSucc {
         private final Object successorValue;
 
         PredAndSucc(Object successorValue) {
@@ -40,16 +36,13 @@ public final class DirectedGraphConnections<N, V> implements GraphConnections<N,
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static abstract class NodeConnection<N> {
+    private static abstract class NodeConnection<N> {
         final N node;
 
         NodeConnection(N node) {
             this.node = (N) Preconditions.checkNotNull(node);
         }
 
-        /* loaded from: classes4.dex */
         static final class Pred<N> extends NodeConnection<N> {
             Pred(N node) {
                 super(node);
@@ -67,9 +60,7 @@ public final class DirectedGraphConnections<N, V> implements GraphConnections<N,
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* loaded from: classes4.dex */
-        public static final class Succ<N> extends NodeConnection<N> {
+        static final class Succ<N> extends NodeConnection<N> {
             Succ(N node) {
                 super(node);
             }
@@ -95,10 +86,8 @@ public final class DirectedGraphConnections<N, V> implements GraphConnections<N,
         Preconditions.checkState(predecessorCount <= adjacentNodeValues.size() && successorCount <= adjacentNodeValues.size());
     }
 
-    /* renamed from: com.google.common.graph.DirectedGraphConnections$5  reason: invalid class name */
-    /* loaded from: classes4.dex */
-    static /* synthetic */ class AnonymousClass5 {
-        static final /* synthetic */ int[] $SwitchMap$com$google$common$graph$ElementOrder$Type;
+    static class AnonymousClass5 {
+        static final int[] $SwitchMap$com$google$common$graph$ElementOrder$Type;
 
         static {
             int[] iArr = new int[ElementOrder.Type.values().length];
@@ -114,8 +103,7 @@ public final class DirectedGraphConnections<N, V> implements GraphConnections<N,
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <N, V> DirectedGraphConnections<N, V> of(ElementOrder<N> incidentEdgeOrder) {
+    static <N, V> DirectedGraphConnections<N, V> of(ElementOrder<N> incidentEdgeOrder) {
         ArrayList arrayList;
         int i = AnonymousClass5.$SwitchMap$com$google$common$graph$ElementOrder$Type[incidentEdgeOrder.type().ordinal()];
         if (i == 1) {
@@ -128,9 +116,7 @@ public final class DirectedGraphConnections<N, V> implements GraphConnections<N,
         return new DirectedGraphConnections<>(new HashMap(4, 1.0f), arrayList, 0, 0);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Multi-variable type inference failed */
-    public static <N, V> DirectedGraphConnections<N, V> ofImmutable(N thisNode, Iterable<EndpointPair<N>> incidentEdges, Function<N, V> successorNodeToValueFn) {
+    static <N, V> DirectedGraphConnections<N, V> ofImmutable(N thisNode, Iterable<EndpointPair<N>> incidentEdges, Function<N, V> successorNodeToValueFn) {
         Preconditions.checkNotNull(thisNode);
         Preconditions.checkNotNull(successorNodeToValueFn);
         HashMap hashMap = new HashMap();
@@ -167,24 +153,24 @@ public final class DirectedGraphConnections<N, V> implements GraphConnections<N,
         return new DirectedGraphConnections<>(hashMap, builder.build(), i, i2);
     }
 
-    @Override // com.google.common.graph.GraphConnections
+    @Override
     public Set<N> adjacentNodes() {
         if (this.orderedNodeConnections == null) {
             return Collections.unmodifiableSet(this.adjacentNodeValues.keySet());
         }
-        return new AbstractSet<N>() { // from class: com.google.common.graph.DirectedGraphConnections.1
-            @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+        return new AbstractSet<N>() {
+            @Override
             public UnmodifiableIterator<N> iterator() {
                 final Iterator it = DirectedGraphConnections.this.orderedNodeConnections.iterator();
                 final HashSet hashSet = new HashSet();
-                return new AbstractIterator<N>(this) { // from class: com.google.common.graph.DirectedGraphConnections.1.1
-                    final /* synthetic */ AnonymousClass1 this$1;
+                return new AbstractIterator<N>(this) {
+                    final AnonymousClass1 this$1;
 
                     {
                         this.this$1 = this;
                     }
 
-                    @Override // com.google.common.collect.AbstractIterator
+                    @Override
                     @CheckForNull
                     protected N computeNext() {
                         while (it.hasNext()) {
@@ -198,35 +184,35 @@ public final class DirectedGraphConnections<N, V> implements GraphConnections<N,
                 };
             }
 
-            @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+            @Override
             public int size() {
                 return DirectedGraphConnections.this.adjacentNodeValues.size();
             }
 
-            @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+            @Override
             public boolean contains(@CheckForNull Object obj) {
                 return DirectedGraphConnections.this.adjacentNodeValues.containsKey(obj);
             }
         };
     }
 
-    @Override // com.google.common.graph.GraphConnections
+    @Override
     public Set<N> predecessors() {
-        return new AbstractSet<N>() { // from class: com.google.common.graph.DirectedGraphConnections.2
-            @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+        return new AbstractSet<N>() {
+            @Override
             public UnmodifiableIterator<N> iterator() {
                 List list = DirectedGraphConnections.this.orderedNodeConnections;
                 DirectedGraphConnections directedGraphConnections = DirectedGraphConnections.this;
                 if (list == null) {
                     final Iterator it = directedGraphConnections.adjacentNodeValues.entrySet().iterator();
-                    return new AbstractIterator<N>(this) { // from class: com.google.common.graph.DirectedGraphConnections.2.1
-                        final /* synthetic */ AnonymousClass2 this$1;
+                    return new AbstractIterator<N>(this) {
+                        final AnonymousClass2 this$1;
 
                         {
                             this.this$1 = this;
                         }
 
-                        @Override // com.google.common.collect.AbstractIterator
+                        @Override
                         @CheckForNull
                         protected N computeNext() {
                             while (it.hasNext()) {
@@ -240,14 +226,14 @@ public final class DirectedGraphConnections<N, V> implements GraphConnections<N,
                     };
                 }
                 final Iterator it2 = directedGraphConnections.orderedNodeConnections.iterator();
-                return new AbstractIterator<N>(this) { // from class: com.google.common.graph.DirectedGraphConnections.2.2
-                    final /* synthetic */ AnonymousClass2 this$1;
+                return new AbstractIterator<N>(this) {
+                    final AnonymousClass2 this$1;
 
                     {
                         this.this$1 = this;
                     }
 
-                    @Override // com.google.common.collect.AbstractIterator
+                    @Override
                     @CheckForNull
                     protected N computeNext() {
                         while (it2.hasNext()) {
@@ -261,35 +247,35 @@ public final class DirectedGraphConnections<N, V> implements GraphConnections<N,
                 };
             }
 
-            @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+            @Override
             public int size() {
                 return DirectedGraphConnections.this.predecessorCount;
             }
 
-            @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+            @Override
             public boolean contains(@CheckForNull Object obj) {
                 return DirectedGraphConnections.isPredecessor(DirectedGraphConnections.this.adjacentNodeValues.get(obj));
             }
         };
     }
 
-    @Override // com.google.common.graph.GraphConnections
+    @Override
     public Set<N> successors() {
-        return new AbstractSet<N>() { // from class: com.google.common.graph.DirectedGraphConnections.3
-            @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+        return new AbstractSet<N>() {
+            @Override
             public UnmodifiableIterator<N> iterator() {
                 List list = DirectedGraphConnections.this.orderedNodeConnections;
                 DirectedGraphConnections directedGraphConnections = DirectedGraphConnections.this;
                 if (list == null) {
                     final Iterator it = directedGraphConnections.adjacentNodeValues.entrySet().iterator();
-                    return new AbstractIterator<N>(this) { // from class: com.google.common.graph.DirectedGraphConnections.3.1
-                        final /* synthetic */ AnonymousClass3 this$1;
+                    return new AbstractIterator<N>(this) {
+                        final AnonymousClass3 this$1;
 
                         {
                             this.this$1 = this;
                         }
 
-                        @Override // com.google.common.collect.AbstractIterator
+                        @Override
                         @CheckForNull
                         protected N computeNext() {
                             while (it.hasNext()) {
@@ -303,14 +289,14 @@ public final class DirectedGraphConnections<N, V> implements GraphConnections<N,
                     };
                 }
                 final Iterator it2 = directedGraphConnections.orderedNodeConnections.iterator();
-                return new AbstractIterator<N>(this) { // from class: com.google.common.graph.DirectedGraphConnections.3.2
-                    final /* synthetic */ AnonymousClass3 this$1;
+                return new AbstractIterator<N>(this) {
+                    final AnonymousClass3 this$1;
 
                     {
                         this.this$1 = this;
                     }
 
-                    @Override // com.google.common.collect.AbstractIterator
+                    @Override
                     @CheckForNull
                     protected N computeNext() {
                         while (it2.hasNext()) {
@@ -324,33 +310,33 @@ public final class DirectedGraphConnections<N, V> implements GraphConnections<N,
                 };
             }
 
-            @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+            @Override
             public int size() {
                 return DirectedGraphConnections.this.successorCount;
             }
 
-            @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+            @Override
             public boolean contains(@CheckForNull Object obj) {
                 return DirectedGraphConnections.isSuccessor(DirectedGraphConnections.this.adjacentNodeValues.get(obj));
             }
         };
     }
 
-    @Override // com.google.common.graph.GraphConnections
+    @Override
     public Iterator<EndpointPair<N>> incidentEdgeIterator(final N thisNode) {
         final Iterator transform;
         Preconditions.checkNotNull(thisNode);
         List<NodeConnection<N>> list = this.orderedNodeConnections;
         if (list == null) {
-            transform = Iterators.concat(Iterators.transform(predecessors().iterator(), new Function() { // from class: com.google.common.graph.DirectedGraphConnections$$ExternalSyntheticLambda0
-                @Override // com.google.common.base.Function
+            transform = Iterators.concat(Iterators.transform(predecessors().iterator(), new Function() {
+                @Override
                 public final Object apply(Object obj) {
                     EndpointPair ordered;
                     ordered = EndpointPair.ordered(obj, thisNode);
                     return ordered;
                 }
-            }), Iterators.transform(successors().iterator(), new Function() { // from class: com.google.common.graph.DirectedGraphConnections$$ExternalSyntheticLambda1
-                @Override // com.google.common.base.Function
+            }), Iterators.transform(successors().iterator(), new Function() {
+                @Override
                 public final Object apply(Object obj) {
                     EndpointPair ordered;
                     ordered = EndpointPair.ordered(thisNode, obj);
@@ -358,51 +344,65 @@ public final class DirectedGraphConnections<N, V> implements GraphConnections<N,
                 }
             }));
         } else {
-            transform = Iterators.transform(list.iterator(), new Function() { // from class: com.google.common.graph.DirectedGraphConnections$$ExternalSyntheticLambda2
-                @Override // com.google.common.base.Function
+            transform = Iterators.transform(list.iterator(), new Function() {
+                @Override
                 public final Object apply(Object obj) {
                     return DirectedGraphConnections.lambda$incidentEdgeIterator$2(thisNode, (DirectedGraphConnections.NodeConnection) obj);
                 }
             });
         }
         final AtomicBoolean atomicBoolean = new AtomicBoolean(false);
-        return new AbstractIterator<EndpointPair<N>>(this) { // from class: com.google.common.graph.DirectedGraphConnections.4
-            final /* synthetic */ DirectedGraphConnections this$0;
+        return new AbstractIterator<EndpointPair<N>>(this) {
+            final DirectedGraphConnections this$0;
 
             {
                 this.this$0 = this;
             }
 
-            /* JADX INFO: Access modifiers changed from: protected */
-            /* JADX WARN: Removed duplicated region for block: B:4:0x0008  */
-            @Override // com.google.common.collect.AbstractIterator
-            @CheckForNull
+            @Override
+            @javax.annotation.CheckForNull
             /*
                 Code decompiled incorrectly, please refer to instructions dump.
+                To view partially-correct add '--show-bad-code' argument
             */
-            public EndpointPair<N> computeNext() {
-                while (transform.hasNext()) {
-                    EndpointPair<N> endpointPair = (EndpointPair) transform.next();
-                    if (!endpointPair.nodeU().equals(endpointPair.nodeV()) || !atomicBoolean.getAndSet(true)) {
-                        return endpointPair;
-                    }
-                    while (transform.hasNext()) {
-                    }
-                }
-                return endOfData();
+            public com.google.common.graph.EndpointPair<N> computeNext() {
+                /*
+                    r3 = this;
+                L0:
+                    java.util.Iterator r0 = r2
+                    boolean r0 = r0.hasNext()
+                    if (r0 == 0) goto L28
+                    java.util.Iterator r0 = r2
+                    java.lang.Object r0 = r0.next()
+                    com.google.common.graph.EndpointPair r0 = (com.google.common.graph.EndpointPair) r0
+                    java.lang.Object r1 = r0.nodeU()
+                    java.lang.Object r2 = r0.nodeV()
+                    boolean r1 = r1.equals(r2)
+                    if (r1 == 0) goto L27
+                    java.util.concurrent.atomic.AtomicBoolean r1 = r3
+                    r2 = 1
+                    boolean r1 = r1.getAndSet(r2)
+                    if (r1 != 0) goto L0
+                L27:
+                    return r0
+                L28:
+                    java.lang.Object r3 = r3.endOfData()
+                    com.google.common.graph.EndpointPair r3 = (com.google.common.graph.EndpointPair) r3
+                    return r3
+                */
+                throw new UnsupportedOperationException("Method not decompiled: com.google.common.graph.DirectedGraphConnections.AnonymousClass4.computeNext():com.google.common.graph.EndpointPair");
             }
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ EndpointPair lambda$incidentEdgeIterator$2(Object obj, NodeConnection nodeConnection) {
+    static EndpointPair lambda$incidentEdgeIterator$2(Object obj, NodeConnection nodeConnection) {
         if (nodeConnection instanceof NodeConnection.Succ) {
             return EndpointPair.ordered(obj, nodeConnection.node);
         }
         return EndpointPair.ordered(nodeConnection.node, obj);
     }
 
-    @Override // com.google.common.graph.GraphConnections
+    @Override
     @CheckForNull
     public V value(N node) {
         Preconditions.checkNotNull(node);
@@ -413,7 +413,7 @@ public final class DirectedGraphConnections<N, V> implements GraphConnections<N,
         return v instanceof PredAndSucc ? (V) ((PredAndSucc) v).successorValue : v;
     }
 
-    @Override // com.google.common.graph.GraphConnections
+    @Override
     public void removePredecessor(N node) {
         Preconditions.checkNotNull(node);
         Object obj = this.adjacentNodeValues.get(node);
@@ -433,7 +433,7 @@ public final class DirectedGraphConnections<N, V> implements GraphConnections<N,
         }
     }
 
-    @Override // com.google.common.graph.GraphConnections
+    @Override
     @CheckForNull
     public V removeSuccessor(Object node) {
         Object obj;
@@ -466,7 +466,7 @@ public final class DirectedGraphConnections<N, V> implements GraphConnections<N,
         return v;
     }
 
-    @Override // com.google.common.graph.GraphConnections
+    @Override
     public void addPredecessor(N node, V unused) {
         Map<N, Object> map = this.adjacentNodeValues;
         Object obj = PRED;
@@ -490,50 +490,64 @@ public final class DirectedGraphConnections<N, V> implements GraphConnections<N,
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:12:0x0031  */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x0048 A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:17:0x0049 A[RETURN] */
-    @Override // com.google.common.graph.GraphConnections
-    @CheckForNull
+    @Override
+    @javax.annotation.CheckForNull
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public V addSuccessor(N node, V value) {
-        V v = (V) this.adjacentNodeValues.put(node, value);
-        if (v != null) {
-            if (v instanceof PredAndSucc) {
-                this.adjacentNodeValues.put(node, new PredAndSucc(value));
-                v = (V) ((PredAndSucc) v).successorValue;
-            } else if (v == PRED) {
-                this.adjacentNodeValues.put(node, new PredAndSucc(value));
-            }
-            if (v == null) {
-                int i = this.successorCount + 1;
-                this.successorCount = i;
-                Graphs.checkPositive(i);
-                List<NodeConnection<N>> list = this.orderedNodeConnections;
-                if (list != null) {
-                    list.add(new NodeConnection.Succ(node));
-                }
-            }
-            if (v != null) {
-                return null;
-            }
-            return v;
-        }
-        v = null;
-        if (v == null) {
-        }
-        if (v != null) {
-        }
+    public V addSuccessor(N r5, V r6) {
+        /*
+            r4 = this;
+            java.util.Map<N, java.lang.Object> r0 = r4.adjacentNodeValues
+            java.lang.Object r0 = r0.put(r5, r6)
+            r1 = 0
+            if (r0 != 0) goto Lb
+        L9:
+            r0 = r1
+            goto L2f
+        Lb:
+            boolean r2 = r0 instanceof com.google.common.graph.DirectedGraphConnections.PredAndSucc
+            if (r2 == 0) goto L20
+            java.util.Map<N, java.lang.Object> r2 = r4.adjacentNodeValues
+            com.google.common.graph.DirectedGraphConnections$PredAndSucc r3 = new com.google.common.graph.DirectedGraphConnections$PredAndSucc
+            r3.<init>(r6)
+            r2.put(r5, r3)
+            com.google.common.graph.DirectedGraphConnections$PredAndSucc r0 = (com.google.common.graph.DirectedGraphConnections.PredAndSucc) r0
+            java.lang.Object r0 = com.google.common.graph.DirectedGraphConnections.PredAndSucc.access$600(r0)
+            goto L2f
+        L20:
+            java.lang.Object r2 = com.google.common.graph.DirectedGraphConnections.PRED
+            if (r0 != r2) goto L2f
+            java.util.Map<N, java.lang.Object> r0 = r4.adjacentNodeValues
+            com.google.common.graph.DirectedGraphConnections$PredAndSucc r2 = new com.google.common.graph.DirectedGraphConnections$PredAndSucc
+            r2.<init>(r6)
+            r0.put(r5, r2)
+            goto L9
+        L2f:
+            if (r0 != 0) goto L46
+            int r6 = r4.successorCount
+            int r6 = r6 + 1
+            r4.successorCount = r6
+            com.google.common.graph.Graphs.checkPositive(r6)
+            java.util.List<com.google.common.graph.DirectedGraphConnections$NodeConnection<N>> r4 = r4.orderedNodeConnections
+            if (r4 == 0) goto L46
+            com.google.common.graph.DirectedGraphConnections$NodeConnection$Succ r6 = new com.google.common.graph.DirectedGraphConnections$NodeConnection$Succ
+            r6.<init>(r5)
+            r4.add(r6)
+        L46:
+            if (r0 != 0) goto L49
+            return r1
+        L49:
+            return r0
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.common.graph.DirectedGraphConnections.addSuccessor(java.lang.Object, java.lang.Object):java.lang.Object");
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static boolean isPredecessor(@CheckForNull Object value) {
         return value == PRED || (value instanceof PredAndSucc);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static boolean isSuccessor(@CheckForNull Object value) {
         return (value == PRED || value == null) ? false : true;
     }

@@ -4,17 +4,14 @@ import android.content.SharedPreferences;
 import android.util.Pair;
 import com.google.android.gms.common.internal.Preconditions;
 import java.util.Objects;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzhf {
     final String zza;
-    final /* synthetic */ zzhh zzb;
+    final zzhh zzb;
     private final String zzc;
     private final String zzd;
     private final long zze;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public /* synthetic */ zzhf(zzhh zzhhVar, String str, long j, byte[] bArr) {
+    zzhf(zzhh zzhhVar, String str, long j, byte[] bArr) {
         Objects.requireNonNull(zzhhVar);
         this.zzb = zzhhVar;
         Preconditions.checkNotEmpty("health_monitor");

@@ -12,7 +12,6 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* loaded from: classes3.dex */
 public class DefaultItemAnimator extends SimpleItemAnimator {
     private static final boolean DEBUG = false;
     private static TimeInterpolator sDefaultInterpolator;
@@ -28,9 +27,7 @@ public class DefaultItemAnimator extends SimpleItemAnimator {
     ArrayList<RecyclerView.ViewHolder> mRemoveAnimations = new ArrayList<>();
     ArrayList<RecyclerView.ViewHolder> mChangeAnimations = new ArrayList<>();
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static class MoveInfo {
+    private static class MoveInfo {
         public int fromX;
         public int fromY;
         public RecyclerView.ViewHolder holder;
@@ -46,9 +43,7 @@ public class DefaultItemAnimator extends SimpleItemAnimator {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static class ChangeInfo {
+    private static class ChangeInfo {
         public int fromX;
         public int fromY;
         public RecyclerView.ViewHolder newHolder;
@@ -74,7 +69,7 @@ public class DefaultItemAnimator extends SimpleItemAnimator {
         }
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.ItemAnimator
+    @Override
     public void runPendingAnimations() {
         boolean isEmpty = this.mPendingRemovals.isEmpty();
         boolean isEmpty2 = this.mPendingMoves.isEmpty();
@@ -93,8 +88,8 @@ public class DefaultItemAnimator extends SimpleItemAnimator {
             arrayList.addAll(this.mPendingMoves);
             this.mMovesList.add(arrayList);
             this.mPendingMoves.clear();
-            Runnable runnable = new Runnable() { // from class: androidx.recyclerview.widget.DefaultItemAnimator.1
-                @Override // java.lang.Runnable
+            Runnable runnable = new Runnable() {
+                @Override
                 public void run() {
                     Iterator it2 = arrayList.iterator();
                     while (it2.hasNext()) {
@@ -116,8 +111,8 @@ public class DefaultItemAnimator extends SimpleItemAnimator {
             arrayList2.addAll(this.mPendingChanges);
             this.mChangesList.add(arrayList2);
             this.mPendingChanges.clear();
-            Runnable runnable2 = new Runnable() { // from class: androidx.recyclerview.widget.DefaultItemAnimator.2
-                @Override // java.lang.Runnable
+            Runnable runnable2 = new Runnable() {
+                @Override
                 public void run() {
                     Iterator it2 = arrayList2.iterator();
                     while (it2.hasNext()) {
@@ -140,8 +135,8 @@ public class DefaultItemAnimator extends SimpleItemAnimator {
         arrayList3.addAll(this.mPendingAdditions);
         this.mAdditionsList.add(arrayList3);
         this.mPendingAdditions.clear();
-        Runnable runnable3 = new Runnable() { // from class: androidx.recyclerview.widget.DefaultItemAnimator.3
-            @Override // java.lang.Runnable
+        Runnable runnable3 = new Runnable() {
+            @Override
             public void run() {
                 Iterator it2 = arrayList3.iterator();
                 while (it2.hasNext()) {
@@ -158,7 +153,7 @@ public class DefaultItemAnimator extends SimpleItemAnimator {
         runnable3.run();
     }
 
-    @Override // androidx.recyclerview.widget.SimpleItemAnimator
+    @Override
     public boolean animateRemove(RecyclerView.ViewHolder viewHolder) {
         resetAnimation(viewHolder);
         this.mPendingRemovals.add(viewHolder);
@@ -169,13 +164,13 @@ public class DefaultItemAnimator extends SimpleItemAnimator {
         final View view = viewHolder.itemView;
         final ViewPropertyAnimator animate = view.animate();
         this.mRemoveAnimations.add(viewHolder);
-        animate.setDuration(getRemoveDuration()).alpha(0.0f).setListener(new AnimatorListenerAdapter() { // from class: androidx.recyclerview.widget.DefaultItemAnimator.4
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        animate.setDuration(getRemoveDuration()).alpha(0.0f).setListener(new AnimatorListenerAdapter() {
+            @Override
             public void onAnimationStart(Animator animator) {
                 DefaultItemAnimator.this.dispatchRemoveStarting(viewHolder);
             }
 
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+            @Override
             public void onAnimationEnd(Animator animator) {
                 animate.setListener(null);
                 view.setAlpha(1.0f);
@@ -186,7 +181,7 @@ public class DefaultItemAnimator extends SimpleItemAnimator {
         }).start();
     }
 
-    @Override // androidx.recyclerview.widget.SimpleItemAnimator
+    @Override
     public boolean animateAdd(RecyclerView.ViewHolder viewHolder) {
         resetAnimation(viewHolder);
         viewHolder.itemView.setAlpha(0.0f);
@@ -198,18 +193,18 @@ public class DefaultItemAnimator extends SimpleItemAnimator {
         final View view = viewHolder.itemView;
         final ViewPropertyAnimator animate = view.animate();
         this.mAddAnimations.add(viewHolder);
-        animate.alpha(1.0f).setDuration(getAddDuration()).setListener(new AnimatorListenerAdapter() { // from class: androidx.recyclerview.widget.DefaultItemAnimator.5
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        animate.alpha(1.0f).setDuration(getAddDuration()).setListener(new AnimatorListenerAdapter() {
+            @Override
             public void onAnimationStart(Animator animator) {
                 DefaultItemAnimator.this.dispatchAddStarting(viewHolder);
             }
 
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+            @Override
             public void onAnimationCancel(Animator animator) {
                 view.setAlpha(1.0f);
             }
 
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+            @Override
             public void onAnimationEnd(Animator animator) {
                 animate.setListener(null);
                 DefaultItemAnimator.this.dispatchAddFinished(viewHolder);
@@ -219,7 +214,7 @@ public class DefaultItemAnimator extends SimpleItemAnimator {
         }).start();
     }
 
-    @Override // androidx.recyclerview.widget.SimpleItemAnimator
+    @Override
     public boolean animateMove(RecyclerView.ViewHolder viewHolder, int i, int i2, int i3, int i4) {
         View view = viewHolder.itemView;
         int translationX = i + ((int) viewHolder.itemView.getTranslationX());
@@ -253,13 +248,13 @@ public class DefaultItemAnimator extends SimpleItemAnimator {
         }
         final ViewPropertyAnimator animate = view.animate();
         this.mMoveAnimations.add(viewHolder);
-        animate.setDuration(getMoveDuration()).setListener(new AnimatorListenerAdapter() { // from class: androidx.recyclerview.widget.DefaultItemAnimator.6
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        animate.setDuration(getMoveDuration()).setListener(new AnimatorListenerAdapter() {
+            @Override
             public void onAnimationStart(Animator animator) {
                 DefaultItemAnimator.this.dispatchMoveStarting(viewHolder);
             }
 
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+            @Override
             public void onAnimationCancel(Animator animator) {
                 if (i5 != 0) {
                     view.setTranslationX(0.0f);
@@ -269,7 +264,7 @@ public class DefaultItemAnimator extends SimpleItemAnimator {
                 }
             }
 
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+            @Override
             public void onAnimationEnd(Animator animator) {
                 animate.setListener(null);
                 DefaultItemAnimator.this.dispatchMoveFinished(viewHolder);
@@ -279,7 +274,7 @@ public class DefaultItemAnimator extends SimpleItemAnimator {
         }).start();
     }
 
-    @Override // androidx.recyclerview.widget.SimpleItemAnimator
+    @Override
     public boolean animateChange(RecyclerView.ViewHolder viewHolder, RecyclerView.ViewHolder viewHolder2, int i, int i2, int i3, int i4) {
         if (viewHolder == viewHolder2) {
             return animateMove(viewHolder, i, i2, i3, i4);
@@ -313,13 +308,13 @@ public class DefaultItemAnimator extends SimpleItemAnimator {
             this.mChangeAnimations.add(changeInfo.oldHolder);
             duration.translationX(changeInfo.toX - changeInfo.fromX);
             duration.translationY(changeInfo.toY - changeInfo.fromY);
-            duration.alpha(0.0f).setListener(new AnimatorListenerAdapter() { // from class: androidx.recyclerview.widget.DefaultItemAnimator.7
-                @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+            duration.alpha(0.0f).setListener(new AnimatorListenerAdapter() {
+                @Override
                 public void onAnimationStart(Animator animator) {
                     DefaultItemAnimator.this.dispatchChangeStarting(changeInfo.oldHolder, true);
                 }
 
-                @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+                @Override
                 public void onAnimationEnd(Animator animator) {
                     duration.setListener(null);
                     view.setAlpha(1.0f);
@@ -334,13 +329,13 @@ public class DefaultItemAnimator extends SimpleItemAnimator {
         if (view2 != null) {
             final ViewPropertyAnimator animate = view2.animate();
             this.mChangeAnimations.add(changeInfo.newHolder);
-            animate.translationX(0.0f).translationY(0.0f).setDuration(getChangeDuration()).alpha(1.0f).setListener(new AnimatorListenerAdapter() { // from class: androidx.recyclerview.widget.DefaultItemAnimator.8
-                @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+            animate.translationX(0.0f).translationY(0.0f).setDuration(getChangeDuration()).alpha(1.0f).setListener(new AnimatorListenerAdapter() {
+                @Override
                 public void onAnimationStart(Animator animator) {
                     DefaultItemAnimator.this.dispatchChangeStarting(changeInfo.newHolder, false);
                 }
 
-                @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+                @Override
                 public void onAnimationEnd(Animator animator) {
                     animate.setListener(null);
                     view2.setAlpha(1.0f);
@@ -389,7 +384,7 @@ public class DefaultItemAnimator extends SimpleItemAnimator {
         return true;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.ItemAnimator
+    @Override
     public void endAnimation(RecyclerView.ViewHolder viewHolder) {
         View view = viewHolder.itemView;
         view.animate().cancel();
@@ -465,7 +460,7 @@ public class DefaultItemAnimator extends SimpleItemAnimator {
         endAnimation(viewHolder);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.ItemAnimator
+    @Override
     public boolean isRunning() {
         return (this.mPendingAdditions.isEmpty() && this.mPendingChanges.isEmpty() && this.mPendingMoves.isEmpty() && this.mPendingRemovals.isEmpty() && this.mMoveAnimations.isEmpty() && this.mRemoveAnimations.isEmpty() && this.mAddAnimations.isEmpty() && this.mChangeAnimations.isEmpty() && this.mMovesList.isEmpty() && this.mAdditionsList.isEmpty() && this.mChangesList.isEmpty()) ? false : true;
     }
@@ -477,7 +472,7 @@ public class DefaultItemAnimator extends SimpleItemAnimator {
         dispatchAnimationsFinished();
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.ItemAnimator
+    @Override
     public void endAnimations() {
         ArrayList<ChangeInfo> arrayList;
         int size = this.mPendingMoves.size();
@@ -568,7 +563,7 @@ public class DefaultItemAnimator extends SimpleItemAnimator {
         }
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.ItemAnimator
+    @Override
     public boolean canReuseUpdatedViewHolder(RecyclerView.ViewHolder viewHolder, List<Object> list) {
         return !list.isEmpty() || super.canReuseUpdatedViewHolder(viewHolder, list);
     }

@@ -24,7 +24,6 @@ import com.google.firebase.analytics.FirebaseAnalytics;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
-/* loaded from: classes3.dex */
 public class DefaultLoadControl implements LoadControl {
     public static final int DEFAULT_AUDIO_BUFFER_SIZE = 13107200;
     public static final int DEFAULT_BACK_BUFFER_DURATION_MS = 0;
@@ -76,7 +75,6 @@ public class DefaultLoadControl implements LoadControl {
         return -1;
     }
 
-    /* loaded from: classes3.dex */
     public static final class Builder {
         private DefaultAllocator allocator;
         private int backBufferDurationMs;
@@ -275,7 +273,7 @@ public class DefaultLoadControl implements LoadControl {
         this(defaultAllocator, i, i2, i3, i4, i5, i6, i7, i8, i9, z, z2, i10, z3, ImmutableMap.of());
     }
 
-    @Override // androidx.media3.exoplayer.LoadControl
+    @Override
     public void onPrepared(PlayerId playerId) {
         long id = Thread.currentThread().getId();
         long j = this.threadId;
@@ -290,7 +288,7 @@ public class DefaultLoadControl implements LoadControl {
         resetPlayerLoadingState(playerId);
     }
 
-    @Override // androidx.media3.exoplayer.LoadControl
+    @Override
     public void onTracksSelected(LoadControl.Parameters parameters, TrackGroupArray trackGroupArray, ExoTrackSelection[] exoTrackSelectionArr) {
         int targetBufferBytesOverwrite = getTargetBufferBytesOverwrite(parameters.playerId);
         PlayerLoadingState playerLoadingState = (PlayerLoadingState) Preconditions.checkNotNull(this.loadingStates.get(parameters.playerId));
@@ -301,12 +299,12 @@ public class DefaultLoadControl implements LoadControl {
         updateAllocator();
     }
 
-    @Override // androidx.media3.exoplayer.LoadControl
+    @Override
     public void onStopped(PlayerId playerId) {
         removePlayer(playerId);
     }
 
-    @Override // androidx.media3.exoplayer.LoadControl
+    @Override
     public void onReleased(PlayerId playerId) {
         removePlayer(playerId);
         if (this.loadingStates.isEmpty()) {
@@ -314,22 +312,22 @@ public class DefaultLoadControl implements LoadControl {
         }
     }
 
-    @Override // androidx.media3.exoplayer.LoadControl
+    @Override
     public Allocator getAllocator(PlayerId playerId) {
         return new PlayerIdFilteringAllocatorImpl(playerId);
     }
 
-    @Override // androidx.media3.exoplayer.LoadControl
+    @Override
     public long getBackBufferDurationUs(PlayerId playerId) {
         return this.backBufferDurationUs;
     }
 
-    @Override // androidx.media3.exoplayer.LoadControl
+    @Override
     public boolean retainBackBufferFromKeyframe(PlayerId playerId) {
         return this.retainBackBufferFromKeyframe;
     }
 
-    @Override // androidx.media3.exoplayer.LoadControl
+    @Override
     public boolean shouldContinueLoading(LoadControl.Parameters parameters) {
         PlayerId playerId = parameters.playerId;
         PlayerLoadingState playerLoadingState = (PlayerLoadingState) Preconditions.checkNotNull(this.loadingStates.get(playerId));
@@ -358,7 +356,7 @@ public class DefaultLoadControl implements LoadControl {
         return playerLoadingState.isLoading;
     }
 
-    @Override // androidx.media3.exoplayer.LoadControl
+    @Override
     public boolean shouldStartPlayback(LoadControl.Parameters parameters) {
         long bufferForPlaybackUs;
         boolean isLocalPlayback = isLocalPlayback(parameters);
@@ -377,7 +375,7 @@ public class DefaultLoadControl implements LoadControl {
         return !prioritizeTimeOverSizeThresholds(isLocalPlayback) && getTotalBufferBytesAllocated(parameters.playerId) >= getTargetBufferBytes(parameters.playerId);
     }
 
-    @Override // androidx.media3.exoplayer.LoadControl
+    @Override
     public boolean shouldContinuePreloading(PlayerId playerId, Timeline timeline, MediaSource.MediaPeriodId mediaPeriodId, long j) {
         for (PlayerLoadingState playerLoadingState : this.loadingStates.values()) {
             if (playerLoadingState.isLoading) {
@@ -508,12 +506,10 @@ public class DefaultLoadControl implements LoadControl {
         return this.prioritizeTimeOverSizeThresholds;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static void assertGreaterOrEqual(int i, int i2, String str, String str2) {
         Preconditions.checkArgument(i >= i2, "%s cannot be less than %s", str, str2);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public int getTotalBufferBytesAllocated(PlayerId playerId) {
         return ((PlayerLoadingState) Preconditions.checkNotNull(this.loadingStates.get(playerId))).getAllocatedCounts() * this.allocator.getIndividualAllocationLength();
     }
@@ -522,9 +518,7 @@ public class DefaultLoadControl implements LoadControl {
         return ((PlayerLoadingState) Preconditions.checkNotNull(this.loadingStates.get(playerId))).targetBufferBytes;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static class PlayerLoadingState {
+    private static class PlayerLoadingState {
         private int allocatedCounts;
         public boolean isLoading;
         public int referenceCount = 1;
@@ -543,7 +537,6 @@ public class DefaultLoadControl implements LoadControl {
         }
     }
 
-    /* loaded from: classes3.dex */
     private final class PlayerIdFilteringAllocatorImpl implements PlayerIdAwareAllocator {
         private final HashMap<Allocation, PlayerId> allocationPlayerIdMap = new HashMap<>();
         private PlayerId playerId;
@@ -552,12 +545,12 @@ public class DefaultLoadControl implements LoadControl {
             this.playerId = playerId;
         }
 
-        @Override // androidx.media3.exoplayer.upstream.PlayerIdAwareAllocator
+        @Override
         public synchronized void setPlayerId(PlayerId playerId) {
             this.playerId = playerId;
         }
 
-        @Override // androidx.media3.exoplayer.upstream.Allocator
+        @Override
         public synchronized Allocation allocate() {
             Allocation allocate;
             allocate = DefaultLoadControl.this.allocator.allocate();
@@ -569,13 +562,13 @@ public class DefaultLoadControl implements LoadControl {
             return allocate;
         }
 
-        @Override // androidx.media3.exoplayer.upstream.Allocator
+        @Override
         public synchronized void release(Allocation allocation) {
             DefaultLoadControl.this.allocator.release(allocation);
             releaseInternal(allocation);
         }
 
-        @Override // androidx.media3.exoplayer.upstream.Allocator
+        @Override
         public synchronized void release(Allocator.AllocationNode allocationNode) {
             DefaultLoadControl.this.allocator.release(allocationNode);
             while (allocationNode != null) {
@@ -584,17 +577,17 @@ public class DefaultLoadControl implements LoadControl {
             }
         }
 
-        @Override // androidx.media3.exoplayer.upstream.Allocator
+        @Override
         public synchronized void trim() {
             DefaultLoadControl.this.allocator.trim();
         }
 
-        @Override // androidx.media3.exoplayer.upstream.PlayerIdAwareAllocator, androidx.media3.exoplayer.upstream.Allocator
+        @Override
         public synchronized int getTotalBytesAllocated() {
             return DefaultLoadControl.this.getTotalBufferBytesAllocated(this.playerId);
         }
 
-        @Override // androidx.media3.exoplayer.upstream.Allocator
+        @Override
         public synchronized int getIndividualAllocationLength() {
             return DefaultLoadControl.this.allocator.getIndividualAllocationLength();
         }

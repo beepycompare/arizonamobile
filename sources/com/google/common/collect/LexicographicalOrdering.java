@@ -5,18 +5,16 @@ import java.util.Comparator;
 import java.util.Iterator;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 final class LexicographicalOrdering<T> extends Ordering<Iterable<T>> implements Serializable {
     private static final long serialVersionUID = 0;
     final Comparator<? super T> elementOrder;
 
-    @Override // com.google.common.collect.Ordering, java.util.Comparator
-    public /* bridge */ /* synthetic */ int compare(Object leftIterable, Object rightIterable) {
+    @Override
+    public int compare(Object leftIterable, Object rightIterable) {
         return compare((Iterable) ((Iterable) leftIterable), (Iterable) ((Iterable) rightIterable));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public LexicographicalOrdering(Comparator<? super T> elementOrder) {
+    LexicographicalOrdering(Comparator<? super T> elementOrder) {
         this.elementOrder = elementOrder;
     }
 
@@ -34,7 +32,7 @@ final class LexicographicalOrdering<T> extends Ordering<Iterable<T>> implements 
         return it.hasNext() ? -1 : 0;
     }
 
-    @Override // java.util.Comparator
+    @Override
     public boolean equals(@CheckForNull Object object) {
         if (object == this) {
             return true;

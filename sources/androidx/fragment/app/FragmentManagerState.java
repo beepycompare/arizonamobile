@@ -4,18 +4,14 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import androidx.fragment.app.FragmentManager;
 import java.util.ArrayList;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes2.dex */
-public final class FragmentManagerState implements Parcelable {
-    public static final Parcelable.Creator<FragmentManagerState> CREATOR = new Parcelable.Creator<FragmentManagerState>() { // from class: androidx.fragment.app.FragmentManagerState.1
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // android.os.Parcelable.Creator
+final class FragmentManagerState implements Parcelable {
+    public static final Parcelable.Creator<FragmentManagerState> CREATOR = new Parcelable.Creator<FragmentManagerState>() {
+        @Override
         public FragmentManagerState createFromParcel(Parcel parcel) {
             return new FragmentManagerState(parcel);
         }
 
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // android.os.Parcelable.Creator
+        @Override
         public FragmentManagerState[] newArray(int i) {
             return new FragmentManagerState[i];
         }
@@ -29,7 +25,7 @@ public final class FragmentManagerState implements Parcelable {
     ArrayList<FragmentManager.LaunchedFragmentInfo> mLaunchedFragments;
     String mPrimaryNavActiveWho;
 
-    @Override // android.os.Parcelable
+    @Override
     public int describeContents() {
         return 0;
     }
@@ -54,7 +50,7 @@ public final class FragmentManagerState implements Parcelable {
         this.mLaunchedFragments = parcel.createTypedArrayList(FragmentManager.LaunchedFragmentInfo.CREATOR);
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public void writeToParcel(Parcel parcel, int i) {
         parcel.writeStringList(this.mActive);
         parcel.writeStringList(this.mAdded);

@@ -3,7 +3,6 @@ package com.google.firebase.crashlytics.internal.common;
 import com.google.firebase.crashlytics.internal.Logger;
 import com.google.firebase.crashlytics.internal.persistence.FileStore;
 import com.google.firebase.sessions.api.SessionSubscriber;
-/* loaded from: classes4.dex */
 public class CrashlyticsAppQualitySessionsSubscriber implements SessionSubscriber {
     private final CrashlyticsAppQualitySessionsStore appQualitySessionsStore;
     private final DataCollectionArbiter dataCollectionArbiter;
@@ -21,18 +20,18 @@ public class CrashlyticsAppQualitySessionsSubscriber implements SessionSubscribe
         this.appQualitySessionsStore.rotateSessionId(str);
     }
 
-    @Override // com.google.firebase.sessions.api.SessionSubscriber
+    @Override
     public void onSessionChanged(SessionSubscriber.SessionDetails sessionDetails) {
         Logger.getLogger().d("App Quality Sessions session changed: " + sessionDetails);
         this.appQualitySessionsStore.rotateAppQualitySessionId(sessionDetails.getSessionId());
     }
 
-    @Override // com.google.firebase.sessions.api.SessionSubscriber
+    @Override
     public boolean isDataCollectionEnabled() {
         return this.dataCollectionArbiter.isAutomaticDataCollectionEnabled();
     }
 
-    @Override // com.google.firebase.sessions.api.SessionSubscriber
+    @Override
     public SessionSubscriber.Name getSessionSubscriberName() {
         return SessionSubscriber.Name.CRASHLYTICS;
     }

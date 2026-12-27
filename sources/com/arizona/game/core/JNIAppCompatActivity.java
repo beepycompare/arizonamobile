@@ -10,7 +10,6 @@ import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import androidx.appcompat.app.AppCompatActivity;
 import com.arizona.game.natives;
-/* loaded from: classes3.dex */
 public class JNIAppCompatActivity extends AppCompatActivity {
     private static JNIAppCompatActivity mContext;
     JNIGLSurfaceView mGLSurfaceView = null;
@@ -20,14 +19,12 @@ public class JNIAppCompatActivity extends AppCompatActivity {
     private GyroInput gyroInput = null;
     boolean isFocused = false;
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void hideSystemUI() {
         getWindow().getDecorView().setSystemUiVisibility(7942);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.fragment.app.FragmentActivity, androidx.activity.ComponentActivity, androidx.core.app.ComponentActivity, android.app.Activity
-    public void onCreate(Bundle bundle) {
+    @Override
+    protected void onCreate(Bundle bundle) {
         super.onCreate(null);
         mContext = this;
         GyroInput gyroInput = new GyroInput(this);
@@ -36,8 +33,8 @@ public class JNIAppCompatActivity extends AppCompatActivity {
         getWindow().addFlags(128);
         getWindow().addFlags(1024);
         hideSystemUI();
-        getWindow().getDecorView().setOnSystemUiVisibilityChangeListener(new View.OnSystemUiVisibilityChangeListener() { // from class: com.arizona.game.core.JNIAppCompatActivity.1
-            @Override // android.view.View.OnSystemUiVisibilityChangeListener
+        getWindow().getDecorView().setOnSystemUiVisibilityChangeListener(new View.OnSystemUiVisibilityChangeListener() {
+            @Override
             public void onSystemUiVisibilityChange(int i) {
                 if ((i & 4) == 0) {
                     JNIAppCompatActivity.this.hideSystemUI();
@@ -56,9 +53,8 @@ public class JNIAppCompatActivity extends AppCompatActivity {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.fragment.app.FragmentActivity, android.app.Activity
-    public void onPause() {
+    @Override
+    protected void onPause() {
         GyroInput gyroInput = this.gyroInput;
         if (gyroInput != null) {
             gyroInput.unregister();
@@ -68,9 +64,8 @@ public class JNIAppCompatActivity extends AppCompatActivity {
         this.mGLSurfaceView.onPause();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.fragment.app.FragmentActivity, android.app.Activity
-    public void onResume() {
+    @Override
+    protected void onResume() {
         super.onResume();
         this.paused = false;
         GyroInput gyroInput = this.gyroInput;
@@ -81,21 +76,21 @@ public class JNIAppCompatActivity extends AppCompatActivity {
         hideSystemUI();
     }
 
-    @Override // android.app.Activity, android.view.Window.Callback
+    @Override
     public void onWindowFocusChanged(boolean z) {
         super.onWindowFocusChanged(z);
         this.hasFocus = z;
         if (!this.paused) {
             if (!z && this.isFocused) {
-                runOnGLThread(new Runnable() { // from class: com.arizona.game.core.JNIAppCompatActivity.2
-                    @Override // java.lang.Runnable
+                runOnGLThread(new Runnable() {
+                    @Override
                     public void run() {
                         natives.Pause();
                     }
                 });
             } else if (z && !this.isFocused) {
-                runOnGLThread(new Runnable() { // from class: com.arizona.game.core.JNIAppCompatActivity.3
-                    @Override // java.lang.Runnable
+                runOnGLThread(new Runnable() {
+                    @Override
                     public void run() {
                         natives.Resume();
                     }
@@ -109,7 +104,7 @@ public class JNIAppCompatActivity extends AppCompatActivity {
         resumeIfHasFocus();
     }
 
-    @Override // android.app.Activity
+    @Override
     public boolean onTouchEvent(MotionEvent motionEvent) {
         int pointerCount = motionEvent.getPointerCount();
         int i = 0;
@@ -149,7 +144,7 @@ public class JNIAppCompatActivity extends AppCompatActivity {
 
     private void resumeIfHasFocus() {
         boolean z = (isDeviceLocked() || isDeviceAsleep()) ? false : true;
-        if (this.hasFocus && z) {
+        if (!this.paused && this.hasFocus && z) {
             this.mGLSurfaceView.onResume();
         }
     }
@@ -166,9 +161,8 @@ public class JNIAppCompatActivity extends AppCompatActivity {
         return getExternalFilesDir(null).getAbsolutePath() + "/" + str;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.appcompat.app.AppCompatActivity, androidx.fragment.app.FragmentActivity, android.app.Activity
-    public void onDestroy() {
+    @Override
+    protected void onDestroy() {
         super.onDestroy();
         this.mGLSurfaceView = null;
         this.mRootView = null;

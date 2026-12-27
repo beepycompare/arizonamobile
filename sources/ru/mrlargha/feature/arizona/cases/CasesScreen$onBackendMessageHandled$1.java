@@ -19,35 +19,31 @@ import kotlinx.coroutines.flow.MutableStateFlow;
 import ru.mrlargha.commonui.utils.MapperKt;
 import ru.mrlargha.commonui.utils.PicassoLoadSafeKt;
 import ru.mrlargha.feature.arizona.cases.databinding.ArizonaCasesScreenBinding;
-/* compiled from: CasesScreen.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
 @DebugMetadata(c = "ru.mrlargha.feature.arizona.cases.CasesScreen$onBackendMessageHandled$1", f = "CasesScreen.kt", i = {0}, l = {101}, m = "invokeSuspend", n = {CommonUrlParts.MODEL}, nl = {102}, s = {"L$0"}, v = 2)
-/* loaded from: classes6.dex */
 final class CasesScreen$onBackendMessageHandled$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-    final /* synthetic */ String $data;
+    final String $data;
     Object L$0;
     int label;
-    final /* synthetic */ CasesScreen this$0;
+    final CasesScreen this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public CasesScreen$onBackendMessageHandled$1(String str, CasesScreen casesScreen, Continuation<? super CasesScreen$onBackendMessageHandled$1> continuation) {
+    CasesScreen$onBackendMessageHandled$1(String str, CasesScreen casesScreen, Continuation<? super CasesScreen$onBackendMessageHandled$1> continuation) {
         super(2, continuation);
         this.$data = str;
         this.this$0 = casesScreen;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         return new CasesScreen$onBackendMessageHandled$1(this.$data, this.this$0, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
         return ((CasesScreen$onBackendMessageHandled$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         MutableStateFlow mutableStateFlow;
         CasesInfoModel casesInfoModel;

@@ -1,7 +1,6 @@
 package com.google.firebase.messaging.reporting;
 
 import com.google.firebase.encoders.proto.ProtoEnum;
-/* loaded from: classes4.dex */
 public final class MessagingClientEvent {
     private static final MessagingClientEvent DEFAULT_INSTANCE = new Builder().build();
     private final String analytics_label_;
@@ -106,7 +105,6 @@ public final class MessagingClientEvent {
         return DEFAULT_INSTANCE;
     }
 
-    /* loaded from: classes4.dex */
     public static final class Builder {
         private long project_number_ = 0;
         private String message_id_ = "";
@@ -207,57 +205,54 @@ public final class MessagingClientEvent {
         }
     }
 
-    /* loaded from: classes4.dex */
     public enum MessageType implements ProtoEnum {
         UNKNOWN(0),
         DATA_MESSAGE(1),
         TOPIC(2),
         DISPLAY_NOTIFICATION(3);
-        
+
         private final int number_;
 
         MessageType(int i) {
             this.number_ = i;
         }
 
-        @Override // com.google.firebase.encoders.proto.ProtoEnum
+        @Override
         public int getNumber() {
             return this.number_;
         }
     }
 
-    /* loaded from: classes4.dex */
     public enum SDKPlatform implements ProtoEnum {
         UNKNOWN_OS(0),
         ANDROID(1),
         IOS(2),
         WEB(3);
-        
+
         private final int number_;
 
         SDKPlatform(int i) {
             this.number_ = i;
         }
 
-        @Override // com.google.firebase.encoders.proto.ProtoEnum
+        @Override
         public int getNumber() {
             return this.number_;
         }
     }
 
-    /* loaded from: classes4.dex */
     public enum Event implements ProtoEnum {
         UNKNOWN_EVENT(0),
         MESSAGE_DELIVERED(1),
         MESSAGE_OPEN(2);
-        
+
         private final int number_;
 
         Event(int i) {
             this.number_ = i;
         }
 
-        @Override // com.google.firebase.encoders.proto.ProtoEnum
+        @Override
         public int getNumber() {
             return this.number_;
         }

@@ -4,45 +4,71 @@ import android.os.Handler;
 import android.text.InputFilter;
 import android.text.Selection;
 import android.text.Spannable;
-import android.text.Spanned;
 import android.widget.TextView;
 import androidx.emoji.text.EmojiCompat;
 import java.lang.ref.Reference;
 import java.lang.ref.WeakReference;
-/* loaded from: classes2.dex */
 final class EmojiInputFilter implements InputFilter {
     private EmojiCompat.InitCallback mInitCallback;
     private final TextView mTextView;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public EmojiInputFilter(TextView textView) {
+    EmojiInputFilter(TextView textView) {
         this.mTextView = textView;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x0017, code lost:
-        if (r0 != 3) goto L26;
-     */
-    @Override // android.text.InputFilter
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
-        if (!this.mTextView.isInEditMode()) {
-            int loadState = EmojiCompat.get().getLoadState();
-            if (loadState != 0) {
-                if (loadState == 1) {
-                    if ((i4 != 0 || i3 != 0 || spanned.length() != 0 || charSequence != this.mTextView.getText()) && charSequence != null) {
-                        if (i != 0 || i2 != charSequence.length()) {
-                            charSequence = charSequence.subSequence(i, i2);
-                        }
-                        return EmojiCompat.get().process(charSequence, 0, charSequence.length());
-                    }
-                }
-            }
-            EmojiCompat.get().registerInitCallback(getInitCallback());
-            return charSequence;
-        }
-        return charSequence;
+    public java.lang.CharSequence filter(java.lang.CharSequence r3, int r4, int r5, android.text.Spanned r6, int r7, int r8) {
+        /*
+            r2 = this;
+            android.widget.TextView r0 = r2.mTextView
+            boolean r0 = r0.isInEditMode()
+            if (r0 == 0) goto L9
+            goto L4a
+        L9:
+            androidx.emoji.text.EmojiCompat r0 = androidx.emoji.text.EmojiCompat.get()
+            int r0 = r0.getLoadState()
+            if (r0 == 0) goto L4b
+            r1 = 1
+            if (r0 == r1) goto L1a
+            r4 = 3
+            if (r0 == r4) goto L4b
+            goto L4a
+        L1a:
+            if (r8 != 0) goto L2d
+            if (r7 != 0) goto L2d
+            int r6 = r6.length()
+            if (r6 != 0) goto L2d
+            android.widget.TextView r2 = r2.mTextView
+            java.lang.CharSequence r2 = r2.getText()
+            if (r3 != r2) goto L2d
+            return r3
+        L2d:
+            if (r3 == 0) goto L4a
+            if (r4 != 0) goto L38
+            int r2 = r3.length()
+            if (r5 != r2) goto L38
+            goto L3c
+        L38:
+            java.lang.CharSequence r3 = r3.subSequence(r4, r5)
+        L3c:
+            androidx.emoji.text.EmojiCompat r2 = androidx.emoji.text.EmojiCompat.get()
+            r4 = 0
+            int r5 = r3.length()
+            java.lang.CharSequence r2 = r2.process(r3, r4, r5)
+            return r2
+        L4a:
+            return r3
+        L4b:
+            androidx.emoji.text.EmojiCompat r4 = androidx.emoji.text.EmojiCompat.get()
+            androidx.emoji.text.EmojiCompat$InitCallback r2 = r2.getInitCallback()
+            r4.registerInitCallback(r2)
+            return r3
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.emoji.widget.EmojiInputFilter.filter(java.lang.CharSequence, int, int, android.text.Spanned, int, int):java.lang.CharSequence");
     }
 
     EmojiCompat.InitCallback getInitCallback() {
@@ -52,16 +78,14 @@ final class EmojiInputFilter implements InputFilter {
         return this.mInitCallback;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class InitCallbackImpl extends EmojiCompat.InitCallback implements Runnable {
+    static class InitCallbackImpl extends EmojiCompat.InitCallback implements Runnable {
         private final Reference<TextView> mViewRef;
 
         InitCallbackImpl(TextView textView) {
             this.mViewRef = new WeakReference(textView);
         }
 
-        @Override // androidx.emoji.text.EmojiCompat.InitCallback
+        @Override
         public void onInitialized() {
             Handler handler;
             super.onInitialized();
@@ -72,7 +96,7 @@ final class EmojiInputFilter implements InputFilter {
             handler.post(this);
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             TextView textView = this.mViewRef.get();
             if (textView != null && textView.isAttachedToWindow()) {
@@ -87,8 +111,7 @@ final class EmojiInputFilter implements InputFilter {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void updateSelection(Spannable spannable, int i, int i2) {
+    static void updateSelection(Spannable spannable, int i, int i2) {
         if (i >= 0 && i2 >= 0) {
             Selection.setSelection(spannable, i, i2);
         } else if (i >= 0) {

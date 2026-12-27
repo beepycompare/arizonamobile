@@ -21,7 +21,6 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-/* loaded from: classes3.dex */
 public class TrackSelectionView extends LinearLayout {
     private boolean allowAdaptiveSelections;
     private boolean allowMultipleOverrides;
@@ -38,7 +37,6 @@ public class TrackSelectionView extends LinearLayout {
     private TrackNameProvider trackNameProvider;
     private CheckedTextView[][] trackViews;
 
-    /* loaded from: classes3.dex */
     public interface TrackSelectionListener {
         void onTrackSelectionChanged(boolean z, Map<TrackGroup, TrackSelectionOverride> map);
     }
@@ -127,8 +125,8 @@ public class TrackSelectionView extends LinearLayout {
 
     public void init(List<Tracks.Group> list, boolean z, Map<TrackGroup, TrackSelectionOverride> map, final Comparator<Format> comparator, TrackSelectionListener trackSelectionListener) {
         this.isDisabled = z;
-        this.trackInfoComparator = comparator == null ? null : new Comparator() { // from class: androidx.media3.ui.TrackSelectionView$$ExternalSyntheticLambda0
-            @Override // java.util.Comparator
+        this.trackInfoComparator = comparator == null ? null : new Comparator() {
+            @Override
             public final int compare(Object obj, Object obj2) {
                 int compare;
                 compare = comparator.compare(((TrackSelectionView.TrackInfo) obj).getFormat(), ((TrackSelectionView.TrackInfo) obj2).getFormat());
@@ -221,7 +219,6 @@ public class TrackSelectionView extends LinearLayout {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void onClick(View view) {
         if (view == this.disableView) {
             onDisableViewClicked();
@@ -293,21 +290,17 @@ public class TrackSelectionView extends LinearLayout {
         return this.allowMultipleOverrides && this.trackGroups.size() > 1;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public class ComponentListener implements View.OnClickListener {
+    private class ComponentListener implements View.OnClickListener {
         private ComponentListener() {
         }
 
-        @Override // android.view.View.OnClickListener
+        @Override
         public void onClick(View view) {
             TrackSelectionView.this.onClick(view);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class TrackInfo {
+    private static final class TrackInfo {
         public final Tracks.Group trackGroup;
         public final int trackIndex;
 

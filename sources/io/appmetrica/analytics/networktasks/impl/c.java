@@ -3,14 +3,11 @@ package io.appmetrica.analytics.networktasks.impl;
 import android.net.Uri;
 import com.adjust.sdk.Constants;
 import kotlin.jvm.internal.Intrinsics;
-/* loaded from: classes5.dex */
 public final class c {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final String f1389a;
+    public final String f1388a;
 
     public c(String str) {
-        this.f1389a = a(str);
+        this.f1388a = a(str);
     }
 
     public static String a(String str) {

@@ -5,9 +5,7 @@ import java.util.concurrent.CancellationException;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
 import kotlinx.coroutines.Job;
-/* compiled from: LifecycleController.jvm.kt */
 @Metadata(d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\b\u0001\u0018\u00002\u00020\u0001B'\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\u0006\u0010\b\u001a\u00020\t¢\u0006\u0004\b\n\u0010\u000bJ\u0011\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\b\u001a\u00020\tH\u0082\bJ\b\u0010\u0010\u001a\u00020\u000fH\u0007R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0011"}, d2 = {"Landroidx/lifecycle/LifecycleController;", "", "lifecycle", "Landroidx/lifecycle/Lifecycle;", "minState", "Landroidx/lifecycle/Lifecycle$State;", "dispatchQueue", "Landroidx/lifecycle/DispatchQueue;", "parentJob", "Lkotlinx/coroutines/Job;", "<init>", "(Landroidx/lifecycle/Lifecycle;Landroidx/lifecycle/Lifecycle$State;Landroidx/lifecycle/DispatchQueue;Lkotlinx/coroutines/Job;)V", "observer", "Landroidx/lifecycle/LifecycleEventObserver;", "handleDestroy", "", "finish", "lifecycle-common"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class LifecycleController {
     private final DispatchQueue dispatchQueue;
     private final Lifecycle lifecycle;
@@ -22,8 +20,8 @@ public final class LifecycleController {
         this.lifecycle = lifecycle;
         this.minState = minState;
         this.dispatchQueue = dispatchQueue;
-        LifecycleEventObserver lifecycleEventObserver = new LifecycleEventObserver() { // from class: androidx.lifecycle.LifecycleController$$ExternalSyntheticLambda0
-            @Override // androidx.lifecycle.LifecycleEventObserver
+        LifecycleEventObserver lifecycleEventObserver = new LifecycleEventObserver() {
+            @Override
             public final void onStateChanged(LifecycleOwner lifecycleOwner, Lifecycle.Event event) {
                 LifecycleController.observer$lambda$0(LifecycleController.this, parentJob, lifecycleOwner, event);
             }
@@ -37,8 +35,7 @@ public final class LifecycleController {
         finish();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void observer$lambda$0(LifecycleController lifecycleController, Job job, LifecycleOwner source, Lifecycle.Event event) {
+    static final void observer$lambda$0(LifecycleController lifecycleController, Job job, LifecycleOwner source, Lifecycle.Event event) {
         Intrinsics.checkNotNullParameter(source, "source");
         Intrinsics.checkNotNullParameter(event, "<unused var>");
         if (source.getLifecycle().getCurrentState() != Lifecycle.State.DESTROYED) {

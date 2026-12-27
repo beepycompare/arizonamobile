@@ -6,11 +6,12 @@ import java.util.List;
 import java.util.ListIterator;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public abstract class ForwardingList<E> extends ForwardingCollection<E> implements List<E> {
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.common.collect.ForwardingCollection, com.google.common.collect.ForwardingObject
+    @Override
     public abstract List<E> delegate();
+
+    protected ForwardingList() {
+    }
 
     public void add(int index, @ParametricNullness E element) {
         delegate().add(index, element);
@@ -20,55 +21,55 @@ public abstract class ForwardingList<E> extends ForwardingCollection<E> implemen
         return delegate().addAll(index, elements);
     }
 
-    @Override // java.util.List
+    @Override
     @ParametricNullness
     public E get(int index) {
         return delegate().get(index);
     }
 
-    @Override // java.util.List
+    @Override
     public int indexOf(@CheckForNull Object element) {
         return delegate().indexOf(element);
     }
 
-    @Override // java.util.List
+    @Override
     public int lastIndexOf(@CheckForNull Object element) {
         return delegate().lastIndexOf(element);
     }
 
-    @Override // java.util.List
+    @Override
     public ListIterator<E> listIterator() {
         return delegate().listIterator();
     }
 
-    @Override // java.util.List
+    @Override
     public ListIterator<E> listIterator(int index) {
         return delegate().listIterator(index);
     }
 
-    @Override // java.util.List
+    @Override
     @ParametricNullness
     public E remove(int index) {
         return delegate().remove(index);
     }
 
-    @Override // java.util.List
+    @Override
     @ParametricNullness
     public E set(int index, @ParametricNullness E element) {
         return delegate().set(index, element);
     }
 
-    @Override // java.util.List
+    @Override
     public List<E> subList(int fromIndex, int toIndex) {
         return delegate().subList(fromIndex, toIndex);
     }
 
-    @Override // java.util.Collection, java.util.List
+    @Override
     public boolean equals(@CheckForNull Object object) {
         return object == this || delegate().equals(object);
     }
 
-    @Override // java.util.Collection, java.util.List
+    @Override
     public int hashCode() {
         return delegate().hashCode();
     }

@@ -10,7 +10,6 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
-/* loaded from: classes3.dex */
 public class AbtExperimentInfo {
     static final String EXPERIMENT_ID_KEY = "experimentId";
     static final String TRIGGER_EVENT_KEY = "triggerEvent";
@@ -36,8 +35,7 @@ public class AbtExperimentInfo {
         this.timeToLiveInMillis = j2;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static AbtExperimentInfo fromMap(Map<String, String> map) throws AbtException {
+    static AbtExperimentInfo fromMap(Map<String, String> map) throws AbtException {
         String str;
         validateExperimentInfoMap(map);
         try {
@@ -59,13 +57,11 @@ public class AbtExperimentInfo {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public String getExperimentId() {
+    String getExperimentId() {
         return this.experimentId;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public String getVariantId() {
+    String getVariantId() {
         return this.variantId;
     }
 
@@ -98,13 +94,11 @@ public class AbtExperimentInfo {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void validateAbtExperimentInfo(AbtExperimentInfo abtExperimentInfo) throws AbtException {
+    static void validateAbtExperimentInfo(AbtExperimentInfo abtExperimentInfo) throws AbtException {
         validateExperimentInfoMap(abtExperimentInfo.toStringMap());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Map<String, String> toStringMap() {
+    Map<String, String> toStringMap() {
         HashMap hashMap = new HashMap();
         hashMap.put("experimentId", this.experimentId);
         hashMap.put("variantId", this.variantId);
@@ -115,8 +109,7 @@ public class AbtExperimentInfo {
         return hashMap;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public AnalyticsConnector.ConditionalUserProperty toConditionalUserProperty(String str) {
+    AnalyticsConnector.ConditionalUserProperty toConditionalUserProperty(String str) {
         AnalyticsConnector.ConditionalUserProperty conditionalUserProperty = new AnalyticsConnector.ConditionalUserProperty();
         conditionalUserProperty.origin = str;
         conditionalUserProperty.creationTimestamp = getStartTimeInMillisSinceEpoch();
@@ -128,8 +121,7 @@ public class AbtExperimentInfo {
         return conditionalUserProperty;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static AbtExperimentInfo fromConditionalUserProperty(AnalyticsConnector.ConditionalUserProperty conditionalUserProperty) {
+    static AbtExperimentInfo fromConditionalUserProperty(AnalyticsConnector.ConditionalUserProperty conditionalUserProperty) {
         String str;
         if (conditionalUserProperty.triggerEventName == null) {
             str = "";

@@ -9,20 +9,16 @@ import kotlin.Unit;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: StackAnimator.kt */
 @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
 final class PlusStackAnimator$invoke$2 implements Function3<Modifier, Composer, Integer, Unit> {
-    final /* synthetic */ Function3<Modifier, Composer, Integer, Unit> $content;
-    final /* synthetic */ Direction $direction;
-    final /* synthetic */ boolean[] $finished;
-    final /* synthetic */ boolean $isInitial;
-    final /* synthetic */ Function0<Unit> $onFinished;
-    final /* synthetic */ PlusStackAnimator this$0;
+    final Function3<Modifier, Composer, Integer, Unit> $content;
+    final Direction $direction;
+    final boolean[] $finished;
+    final boolean $isInitial;
+    final Function0<Unit> $onFinished;
+    final PlusStackAnimator this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Multi-variable type inference failed */
-    public PlusStackAnimator$invoke$2(PlusStackAnimator plusStackAnimator, Direction direction, boolean z, boolean[] zArr, Function0<Unit> function0, Function3<? super Modifier, ? super Composer, ? super Integer, Unit> function3) {
+    PlusStackAnimator$invoke$2(PlusStackAnimator plusStackAnimator, Direction direction, boolean z, boolean[] zArr, Function0<Unit> function0, Function3<? super Modifier, ? super Composer, ? super Integer, Unit> function3) {
         this.this$0 = plusStackAnimator;
         this.$direction = direction;
         this.$isInitial = z;
@@ -31,8 +27,8 @@ final class PlusStackAnimator$invoke$2 implements Function3<Modifier, Composer, 
         this.$content = function3;
     }
 
-    @Override // kotlin.jvm.functions.Function3
-    public /* bridge */ /* synthetic */ Unit invoke(Modifier modifier, Composer composer, Integer num) {
+    @Override
+    public Unit invoke(Modifier modifier, Composer composer, Integer num) {
         invoke(modifier, composer, num.intValue());
         return Unit.INSTANCE;
     }
@@ -56,8 +52,8 @@ final class PlusStackAnimator$invoke$2 implements Function3<Modifier, Composer, 
             final Function0<Unit> function0 = this.$onFinished;
             Object rememberedValue = composer.rememberedValue();
             if (changedInstance || rememberedValue == Composer.Companion.getEmpty()) {
-                rememberedValue = new Function0() { // from class: com.arkivanov.decompose.extensions.compose.stack.animation.PlusStackAnimator$invoke$2$$ExternalSyntheticLambda0
-                    @Override // kotlin.jvm.functions.Function0
+                rememberedValue = new Function0() {
+                    @Override
                     public final Object invoke() {
                         return PlusStackAnimator$invoke$2.invoke$lambda$2$lambda$1(zArr, function0);
                     }
@@ -66,9 +62,9 @@ final class PlusStackAnimator$invoke$2 implements Function3<Modifier, Composer, 
             }
             composer.endReplaceGroup();
             final Function3<Modifier, Composer, Integer, Unit> function3 = this.$content;
-            stackAnimator.invoke(direction, z, (Function0) rememberedValue, ComposableLambdaKt.rememberComposableLambda(-2013106012, true, new Function3<Modifier, Composer, Integer, Unit>() { // from class: com.arkivanov.decompose.extensions.compose.stack.animation.PlusStackAnimator$invoke$2.2
-                @Override // kotlin.jvm.functions.Function3
-                public /* bridge */ /* synthetic */ Unit invoke(Modifier modifier, Composer composer2, Integer num) {
+            stackAnimator.invoke(direction, z, (Function0) rememberedValue, ComposableLambdaKt.rememberComposableLambda(-2013106012, true, new Function3<Modifier, Composer, Integer, Unit>() {
+                @Override
+                public Unit invoke(Modifier modifier, Composer composer2, Integer num) {
                     invoke(modifier, composer2, num.intValue());
                     return Unit.INSTANCE;
                 }
@@ -100,8 +96,7 @@ final class PlusStackAnimator$invoke$2 implements Function3<Modifier, Composer, 
         composer.skipToGroupEnd();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invoke$lambda$2$lambda$1(boolean[] zArr, Function0 function0) {
+    static final Unit invoke$lambda$2$lambda$1(boolean[] zArr, Function0 function0) {
         zArr[1] = true;
         int length = zArr.length;
         int i = 0;

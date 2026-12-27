@@ -5,7 +5,6 @@ import androidx.media3.exoplayer.source.SampleQueue;
 import androidx.media3.exoplayer.source.chunk.ChunkExtractor;
 import androidx.media3.extractor.DiscardingTrackOutput;
 import androidx.media3.extractor.TrackOutput;
-/* loaded from: classes3.dex */
 public final class BaseMediaChunkOutput implements ChunkExtractor.TrackOutputProvider {
     private static final String TAG = "BaseMediaChunkOutput";
     private final SampleQueue[] sampleQueues;
@@ -16,7 +15,7 @@ public final class BaseMediaChunkOutput implements ChunkExtractor.TrackOutputPro
         this.sampleQueues = sampleQueueArr;
     }
 
-    @Override // androidx.media3.exoplayer.source.chunk.ChunkExtractor.TrackOutputProvider
+    @Override
     public TrackOutput track(int i, int i2) {
         int i3 = 0;
         while (true) {

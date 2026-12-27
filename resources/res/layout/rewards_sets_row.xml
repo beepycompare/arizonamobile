@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ru.mrlargha.commonui.utils.ui.CustomCardView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="@dimen/_18sdp" android:layout_marginTop="@dimen/_3sdp" app:backgroundMainColor="@color/rewards_sets_row_bg" app:corners="@dimen/_3sdp">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:paddingLeft="@dimen/_2sdp" android:paddingRight="@dimen/_6sdp" android:layout_width="match_parent" android:layout_height="match_parent">
+        <ImageView android:id="@+id/row_icon" android:layout_width="@dimen/_15sdp" android:layout_height="@dimen/_15sdp" android:scaleType="centerCrop" android:importantForAccessibility="no"/>
+        <TextView android:textSize="@dimen/_6sdp" android:textColor="@color/rewards_sets_row_name" android:ellipsize="end" android:id="@+id/row_name" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/_6sdp" android:maxLines="1" android:includeFontPadding="false" android:layout_weight="1" android:fontFamily="@font/onest_medium"/>
+        <TextView android:textSize="@dimen/_6sdp" android:textColor="@color/rewards_sets_accent_default" android:id="@+id/row_value" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/_4sdp" android:maxLines="1" android:includeFontPadding="false" android:textAllCaps="true" android:fontFamily="@font/onest_extrabold"/>
+    </LinearLayout>
+</ru.mrlargha.commonui.utils.ui.CustomCardView>

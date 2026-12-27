@@ -9,7 +9,6 @@ import android.widget.TextView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class HudGroupItemBinding implements ViewBinding {
     public final TextView def;
     public final LinearLayout defContainer;
@@ -31,7 +30,7 @@ public final class HudGroupItemBinding implements ViewBinding {
         this.neighborGameTaskScreen = neighborGameTaskScreen;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

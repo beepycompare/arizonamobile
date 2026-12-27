@@ -9,7 +9,6 @@ import com.google.android.material.R;
 import com.google.android.material.resources.MaterialAttributes;
 import com.google.android.material.resources.MaterialResources;
 import com.google.android.material.theme.overlay.MaterialThemeOverlay;
-/* loaded from: classes4.dex */
 public class MaterialTextView extends AppCompatTextView {
     public MaterialTextView(Context context) {
         this(context, null);
@@ -30,7 +29,7 @@ public class MaterialTextView extends AppCompatTextView {
         initialize(attributeSet, i, i2);
     }
 
-    @Override // androidx.appcompat.widget.AppCompatTextView, android.widget.TextView
+    @Override
     public void setTextAppearance(Context context, int i) {
         super.setTextAppearance(context, i);
         if (canApplyTextAppearanceLineHeight(context)) {

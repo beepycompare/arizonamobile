@@ -21,8 +21,6 @@ import java.util.Set;
 import java.util.SortedSet;
 import java.util.TreeSet;
 import java.util.concurrent.Callable;
-/* compiled from: com.google.android.gms:play-services-measurement@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzht extends zzos implements zzak {
     final Map zza;
     final Map zzb;
@@ -37,8 +35,7 @@ public final class zzht extends zzos implements zzak {
     private final Map zzl;
     private final Map zzm;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzht(zzpg zzpgVar) {
+    zzht(zzpg zzpgVar) {
         super(zzpgVar);
         this.zzh = new ArrayMap();
         this.zza = new ArrayMap();
@@ -142,20 +139,20 @@ public final class zzht extends zzos implements zzak {
             com.google.android.gms.internal.measurement.zzja zzjaVar = (com.google.android.gms.internal.measurement.zzja) zzglVar.zzj().get(0);
             try {
                 com.google.android.gms.internal.measurement.zzc zzcVar = new com.google.android.gms.internal.measurement.zzc();
-                zzcVar.zza("internal.remoteConfig", new Callable() { // from class: com.google.android.gms.measurement.internal.zzhs
-                    @Override // java.util.concurrent.Callable
-                    public final /* synthetic */ Object call() {
+                zzcVar.zza("internal.remoteConfig", new Callable() {
+                    @Override
+                    public final Object call() {
                         return new com.google.android.gms.internal.measurement.zzn("internal.remoteConfig", new zzho(zzht.this, str));
                     }
                 });
-                zzcVar.zza("internal.appMetadata", new Callable() { // from class: com.google.android.gms.measurement.internal.zzhp
-                    @Override // java.util.concurrent.Callable
-                    public final /* synthetic */ Object call() {
+                zzcVar.zza("internal.appMetadata", new Callable() {
+                    @Override
+                    public final Object call() {
                         final zzht zzhtVar = zzht.this;
                         final String str2 = str;
-                        return new com.google.android.gms.internal.measurement.zzu("internal.appMetadata", new Callable() { // from class: com.google.android.gms.measurement.internal.zzhr
-                            @Override // java.util.concurrent.Callable
-                            public final /* synthetic */ Object call() {
+                        return new com.google.android.gms.internal.measurement.zzu("internal.appMetadata", new Callable() {
+                            @Override
+                            public final Object call() {
                                 zzht zzhtVar2 = zzht.this;
                                 zzaw zzj = zzhtVar2.zzg.zzj();
                                 String str3 = str2;
@@ -178,9 +175,9 @@ public final class zzht extends zzos implements zzak {
                         });
                     }
                 });
-                zzcVar.zza("internal.logger", new Callable() { // from class: com.google.android.gms.measurement.internal.zzhq
-                    @Override // java.util.concurrent.Callable
-                    public final /* synthetic */ Object call() {
+                zzcVar.zza("internal.logger", new Callable() {
+                    @Override
+                    public final Object call() {
                         return new com.google.android.gms.internal.measurement.zzt(zzht.this.zzf);
                     }
                 });
@@ -243,8 +240,7 @@ public final class zzht extends zzos implements zzak {
         return zzjk.AD_STORAGE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final SortedSet zzA(String str) {
+    final SortedSet zzA(String str) {
         zzg();
         zzF(str);
         TreeSet treeSet = new TreeSet();
@@ -257,8 +253,7 @@ public final class zzht extends zzos implements zzak {
         return treeSet;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final zzji zzB(String str, zzjk zzjkVar) {
+    final zzji zzB(String str, zzjk zzjkVar) {
         zzg();
         zzF(str);
         com.google.android.gms.internal.measurement.zzgf zzy = zzy(str);
@@ -280,8 +275,7 @@ public final class zzht extends zzos implements zzak {
         return zzji.UNINITIALIZED;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final boolean zzC(String str) {
+    final boolean zzC(String str) {
         zzg();
         zzF(str);
         com.google.android.gms.internal.measurement.zzgf zzy = zzy(str);
@@ -296,8 +290,7 @@ public final class zzht extends zzos implements zzak {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ com.google.android.gms.internal.measurement.zzc zzD(String str) {
+    final com.google.android.gms.internal.measurement.zzc zzD(String str) {
         zzay();
         Preconditions.checkNotEmpty(str);
         zzaq zzy = this.zzg.zzj().zzy(str);
@@ -309,12 +302,11 @@ public final class zzht extends zzos implements zzak {
         return (com.google.android.gms.internal.measurement.zzc) this.zze.snapshot().get(str);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ Map zzE() {
+    final Map zzE() {
         return this.zzh;
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzak
+    @Override
     public final String zza(String str, String str2) {
         zzg();
         zzF(str);
@@ -325,8 +317,7 @@ public final class zzht extends zzos implements zzak {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final com.google.android.gms.internal.measurement.zzgl zzb(String str) {
+    protected final com.google.android.gms.internal.measurement.zzgl zzb(String str) {
         zzay();
         zzg();
         Preconditions.checkNotEmpty(str);
@@ -334,44 +325,38 @@ public final class zzht extends zzos implements zzak {
         return (com.google.android.gms.internal.measurement.zzgl) this.zzi.get(str);
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzos
+    @Override
     protected final boolean zzbc() {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final String zzc(String str) {
+    final String zzc(String str) {
         zzg();
         zzF(str);
         return (String) this.zzk.get(str);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final String zzd(String str) {
+    protected final String zzd(String str) {
         zzg();
         return (String) this.zzl.get(str);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final String zze(String str) {
+    protected final String zze(String str) {
         zzg();
         return (String) this.zzm.get(str);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void zzf(String str) {
+    protected final void zzf(String str) {
         zzg();
         this.zzl.put(str, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zzh(String str) {
+    final void zzh(String str) {
         zzg();
         this.zzi.remove(str);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final boolean zzi(String str, byte[] bArr, String str2, String str3) {
+    protected final boolean zzi(String str, byte[] bArr, String str2, String str3) {
         zzay();
         zzg();
         Preconditions.checkNotEmpty(str);
@@ -410,8 +395,7 @@ public final class zzht extends zzos implements zzak {
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final boolean zzj(String str, String str2) {
+    final boolean zzj(String str, String str2) {
         Boolean bool;
         zzg();
         zzF(str);
@@ -428,8 +412,7 @@ public final class zzht extends zzos implements zzak {
         return bool.booleanValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final boolean zzk(String str, String str2) {
+    final boolean zzk(String str, String str2) {
         Boolean bool;
         zzg();
         zzF(str);
@@ -443,22 +426,19 @@ public final class zzht extends zzos implements zzak {
         return bool.booleanValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final Set zzl(String str) {
+    final Set zzl(String str) {
         zzg();
         zzF(str);
         return (Set) this.zza.get(str);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final List zzm(String str) {
+    final List zzm(String str) {
         zzg();
         zzF(str);
         return (List) this.zzd.get(str);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final int zzn(String str, String str2) {
+    final int zzn(String str, String str2) {
         Integer num;
         zzg();
         zzF(str);
@@ -469,18 +449,15 @@ public final class zzht extends zzos implements zzak {
         return num.intValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final boolean zzo(String str) {
+    final boolean zzo(String str) {
         return "1".equals(zza(str, "measurement.upload.blacklist_internal"));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final boolean zzp(String str) {
+    final boolean zzp(String str) {
         return "1".equals(zza(str, "measurement.upload.blacklist_public"));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final boolean zzq(String str) {
+    final boolean zzq(String str) {
         zzg();
         zzF(str);
         Map map = this.zza;
@@ -490,8 +467,7 @@ public final class zzht extends zzos implements zzak {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final boolean zzr(String str) {
+    final boolean zzr(String str) {
         zzg();
         zzF(str);
         Map map = this.zza;
@@ -501,40 +477,35 @@ public final class zzht extends zzos implements zzak {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final boolean zzs(String str) {
+    final boolean zzs(String str) {
         zzg();
         zzF(str);
         Map map = this.zza;
         return map.get(str) != null && ((Set) map.get(str)).contains("user_id");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final boolean zzt(String str) {
+    final boolean zzt(String str) {
         zzg();
         zzF(str);
         Map map = this.zza;
         return map.get(str) != null && ((Set) map.get(str)).contains("google_signals");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final boolean zzu(String str) {
+    final boolean zzu(String str) {
         zzg();
         zzF(str);
         Map map = this.zza;
         return map.get(str) != null && ((Set) map.get(str)).contains("app_instance_id");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final boolean zzv(String str) {
+    final boolean zzv(String str) {
         zzg();
         zzF(str);
         Map map = this.zza;
         return map.get(str) != null && ((Set) map.get(str)).contains("enhanced_user_id");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final boolean zzw(String str, zzjk zzjkVar) {
+    final boolean zzw(String str, zzjk zzjkVar) {
         zzg();
         zzF(str);
         com.google.android.gms.internal.measurement.zzgf zzy = zzy(str);
@@ -556,8 +527,7 @@ public final class zzht extends zzos implements zzak {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final zzjk zzx(String str, zzjk zzjkVar) {
+    final zzjk zzx(String str, zzjk zzjkVar) {
         zzg();
         zzF(str);
         com.google.android.gms.internal.measurement.zzgf zzy = zzy(str);
@@ -572,8 +542,7 @@ public final class zzht extends zzos implements zzak {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final com.google.android.gms.internal.measurement.zzgf zzy(String str) {
+    final com.google.android.gms.internal.measurement.zzgf zzy(String str) {
         zzg();
         zzF(str);
         com.google.android.gms.internal.measurement.zzgl zzb = zzb(str);
@@ -583,8 +552,7 @@ public final class zzht extends zzos implements zzak {
         return zzb.zzo();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final boolean zzz(String str) {
+    final boolean zzz(String str) {
         zzg();
         zzF(str);
         com.google.android.gms.internal.measurement.zzgf zzy = zzy(str);

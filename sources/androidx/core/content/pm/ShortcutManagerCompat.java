@@ -5,18 +5,12 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentSender;
-import android.content.pm.ActivityInfo;
-import android.content.pm.PackageManager;
-import android.content.pm.ResolveInfo;
 import android.content.pm.ShortcutInfo;
 import android.content.pm.ShortcutManager;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.os.Build;
-import android.os.Bundle;
-import android.text.TextUtils;
 import android.util.DisplayMetrics;
-import androidx.core.content.ContextCompat;
 import androidx.core.content.pm.ShortcutInfoCompat;
 import androidx.core.content.pm.ShortcutInfoCompatSaver;
 import androidx.core.graphics.drawable.IconCompat;
@@ -29,7 +23,6 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
-/* loaded from: classes2.dex */
 public class ShortcutManagerCompat {
     static final String ACTION_INSTALL_SHORTCUT = "com.android.launcher.action.INSTALL_SHORTCUT";
     private static final int DEFAULT_MAX_ICON_DIMENSION_DP = 96;
@@ -46,33 +39,57 @@ public class ShortcutManagerCompat {
     private static volatile ShortcutInfoCompatSaver<?> sShortcutInfoCompatSaver;
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes2.dex */
     public @interface ShortcutMatchFlags {
     }
 
     private ShortcutManagerCompat() {
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:12:0x0036  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static boolean isRequestPinShortcutSupported(Context context) {
-        if (Build.VERSION.SDK_INT >= 26) {
-            return ((ShortcutManager) context.getSystemService(ShortcutManager.class)).isRequestPinShortcutSupported();
-        }
-        if (ContextCompat.checkSelfPermission(context, INSTALL_SHORTCUT_PERMISSION) != 0) {
-            return false;
-        }
-        for (ResolveInfo resolveInfo : context.getPackageManager().queryBroadcastReceivers(new Intent(ACTION_INSTALL_SHORTCUT), 0)) {
-            String str = resolveInfo.activityInfo.permission;
-            if (TextUtils.isEmpty(str) || INSTALL_SHORTCUT_PERMISSION.equals(str)) {
-                return true;
-            }
-            while (r4.hasNext()) {
-            }
-        }
-        return false;
+    public static boolean isRequestPinShortcutSupported(android.content.Context r4) {
+        /*
+            int r0 = android.os.Build.VERSION.SDK_INT
+            r1 = 26
+            if (r0 < r1) goto L13
+            java.lang.Class<android.content.pm.ShortcutManager> r0 = android.content.pm.ShortcutManager.class
+            java.lang.Object r4 = r4.getSystemService(r0)
+            android.content.pm.ShortcutManager r4 = (android.content.pm.ShortcutManager) r4
+            boolean r4 = r4.isRequestPinShortcutSupported()
+            return r4
+        L13:
+            java.lang.String r0 = "com.android.launcher.permission.INSTALL_SHORTCUT"
+            int r1 = androidx.core.content.ContextCompat.checkSelfPermission(r4, r0)
+            r2 = 0
+            if (r1 == 0) goto L1d
+            return r2
+        L1d:
+            android.content.pm.PackageManager r4 = r4.getPackageManager()
+            android.content.Intent r1 = new android.content.Intent
+            java.lang.String r3 = "com.android.launcher.action.INSTALL_SHORTCUT"
+            r1.<init>(r3)
+            java.util.List r4 = r4.queryBroadcastReceivers(r1, r2)
+            java.util.Iterator r4 = r4.iterator()
+        L30:
+            boolean r1 = r4.hasNext()
+            if (r1 == 0) goto L4e
+            java.lang.Object r1 = r4.next()
+            android.content.pm.ResolveInfo r1 = (android.content.pm.ResolveInfo) r1
+            android.content.pm.ActivityInfo r1 = r1.activityInfo
+            java.lang.String r1 = r1.permission
+            boolean r3 = android.text.TextUtils.isEmpty(r1)
+            if (r3 != 0) goto L4c
+            boolean r1 = r0.equals(r1)
+            if (r1 == 0) goto L30
+        L4c:
+            r4 = 1
+            return r4
+        L4e:
+            return r2
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.core.content.pm.ShortcutManagerCompat.isRequestPinShortcutSupported(android.content.Context):boolean");
     }
 
     public static boolean requestPinShortcut(Context context, ShortcutInfoCompat shortcutInfoCompat, final IntentSender intentSender) {
@@ -86,8 +103,8 @@ public class ShortcutManagerCompat {
                     context.sendBroadcast(addToIntent);
                     return true;
                 }
-                context.sendOrderedBroadcast(addToIntent, null, new BroadcastReceiver() { // from class: androidx.core.content.pm.ShortcutManagerCompat.1
-                    @Override // android.content.BroadcastReceiver
+                context.sendOrderedBroadcast(addToIntent, null, new BroadcastReceiver() {
+                    @Override
                     public void onReceive(Context context2, Intent intent) {
                         try {
                             intentSender.sendIntent(context2, 0, null, null, null);
@@ -448,36 +465,68 @@ public class ShortcutManagerCompat {
         return sShortcutInfoCompatSaver;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:7:0x002b  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private static List<ShortcutInfoChangeListener> getShortcutInfoListeners(Context context) {
-        Bundle bundle;
-        if (sShortcutInfoChangeListeners == null) {
-            ArrayList arrayList = new ArrayList();
-            PackageManager packageManager = context.getPackageManager();
-            Intent intent = new Intent(SHORTCUT_LISTENER_INTENT_FILTER_ACTION);
-            intent.setPackage(context.getPackageName());
-            for (ResolveInfo resolveInfo : packageManager.queryIntentActivities(intent, 128)) {
-                ActivityInfo activityInfo = resolveInfo.activityInfo;
-                if (activityInfo != null && (bundle = activityInfo.metaData) != null) {
-                    String string = bundle.getString(SHORTCUT_LISTENER_META_DATA_KEY);
-                    if (string != null) {
-                        try {
-                            arrayList.add((ShortcutInfoChangeListener) Class.forName(string, false, ShortcutManagerCompat.class.getClassLoader()).getMethod("getInstance", Context.class).invoke(null, context));
-                        } catch (Exception unused) {
-                        }
-                    }
-                    while (r1.hasNext()) {
-                    }
-                }
-            }
-            if (sShortcutInfoChangeListeners == null) {
-                sShortcutInfoChangeListeners = arrayList;
-            }
-        }
-        return sShortcutInfoChangeListeners;
+    private static java.util.List<androidx.core.content.pm.ShortcutInfoChangeListener> getShortcutInfoListeners(android.content.Context r7) {
+        /*
+            java.util.List<androidx.core.content.pm.ShortcutInfoChangeListener> r0 = androidx.core.content.pm.ShortcutManagerCompat.sShortcutInfoChangeListeners
+            if (r0 != 0) goto L71
+            java.util.ArrayList r0 = new java.util.ArrayList
+            r0.<init>()
+            android.content.pm.PackageManager r1 = r7.getPackageManager()
+            android.content.Intent r2 = new android.content.Intent
+            java.lang.String r3 = "androidx.core.content.pm.SHORTCUT_LISTENER"
+            r2.<init>(r3)
+            java.lang.String r3 = r7.getPackageName()
+            r2.setPackage(r3)
+            r3 = 128(0x80, float:1.8E-43)
+            java.util.List r1 = r1.queryIntentActivities(r2, r3)
+            java.util.Iterator r1 = r1.iterator()
+        L25:
+            boolean r2 = r1.hasNext()
+            if (r2 == 0) goto L6b
+            java.lang.Object r2 = r1.next()
+            android.content.pm.ResolveInfo r2 = (android.content.pm.ResolveInfo) r2
+            android.content.pm.ActivityInfo r2 = r2.activityInfo
+            if (r2 != 0) goto L36
+            goto L25
+        L36:
+            android.os.Bundle r2 = r2.metaData
+            if (r2 != 0) goto L3b
+            goto L25
+        L3b:
+            java.lang.String r3 = "androidx.core.content.pm.shortcut_listener_impl"
+            java.lang.String r2 = r2.getString(r3)
+            if (r2 != 0) goto L44
+            goto L25
+        L44:
+            java.lang.Class<androidx.core.content.pm.ShortcutManagerCompat> r3 = androidx.core.content.pm.ShortcutManagerCompat.class
+            java.lang.ClassLoader r3 = r3.getClassLoader()     // Catch: java.lang.Exception -> L25
+            r4 = 0
+            java.lang.Class r2 = java.lang.Class.forName(r2, r4, r3)     // Catch: java.lang.Exception -> L25
+            java.lang.String r3 = "getInstance"
+            r5 = 1
+            java.lang.Class[] r5 = new java.lang.Class[r5]     // Catch: java.lang.Exception -> L25
+            java.lang.Class<android.content.Context> r6 = android.content.Context.class
+            r5[r4] = r6     // Catch: java.lang.Exception -> L25
+            java.lang.reflect.Method r2 = r2.getMethod(r3, r5)     // Catch: java.lang.Exception -> L25
+            java.lang.Object[] r3 = new java.lang.Object[]{r7}     // Catch: java.lang.Exception -> L25
+            r4 = 0
+            java.lang.Object r2 = r2.invoke(r4, r3)     // Catch: java.lang.Exception -> L25
+            androidx.core.content.pm.ShortcutInfoChangeListener r2 = (androidx.core.content.pm.ShortcutInfoChangeListener) r2     // Catch: java.lang.Exception -> L25
+            r0.add(r2)     // Catch: java.lang.Exception -> L25
+            goto L25
+        L6b:
+            java.util.List<androidx.core.content.pm.ShortcutInfoChangeListener> r7 = androidx.core.content.pm.ShortcutManagerCompat.sShortcutInfoChangeListeners
+            if (r7 != 0) goto L71
+            androidx.core.content.pm.ShortcutManagerCompat.sShortcutInfoChangeListeners = r0
+        L71:
+            java.util.List<androidx.core.content.pm.ShortcutInfoChangeListener> r7 = androidx.core.content.pm.ShortcutManagerCompat.sShortcutInfoChangeListeners
+            return r7
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.core.content.pm.ShortcutManagerCompat.getShortcutInfoListeners(android.content.Context):java.util.List");
     }
 
     private static List<ShortcutInfoCompat> removeShortcutsExcludedFromSurface(List<ShortcutInfoCompat> list, int i) {
@@ -494,7 +543,6 @@ public class ShortcutManagerCompat {
         return arrayList;
     }
 
-    /* loaded from: classes2.dex */
     private static class Api25Impl {
         private Api25Impl() {
         }

@@ -5,12 +5,10 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelReader;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
-/* loaded from: classes4.dex */
 public class RemoteMessageCreator implements Parcelable.Creator<RemoteMessage> {
     public static final int CONTENT_DESCRIPTION = 0;
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // android.os.Parcelable.Creator
+    @Override
     public RemoteMessage createFromParcel(Parcel parcel) {
         int validateObjectHeader = SafeParcelReader.validateObjectHeader(parcel);
         Bundle bundle = null;
@@ -26,14 +24,12 @@ public class RemoteMessageCreator implements Parcelable.Creator<RemoteMessage> {
         return new RemoteMessage(bundle);
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // android.os.Parcelable.Creator
+    @Override
     public RemoteMessage[] newArray(int i) {
         return new RemoteMessage[i];
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void writeToParcel(RemoteMessage remoteMessage, Parcel parcel, int i) {
+    static void writeToParcel(RemoteMessage remoteMessage, Parcel parcel, int i) {
         int beginObjectHeader = SafeParcelWriter.beginObjectHeader(parcel);
         SafeParcelWriter.writeBundle(parcel, 2, remoteMessage.bundle, false);
         SafeParcelWriter.finishObjectHeader(parcel, beginObjectHeader);

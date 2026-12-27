@@ -8,7 +8,6 @@ import android.widget.TextView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class PlayerViewBinding implements ViewBinding {
     public final TextView playerId;
     public final TextView playerLevel;
@@ -24,7 +23,7 @@ public final class PlayerViewBinding implements ViewBinding {
         this.playerPing = playerPing;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

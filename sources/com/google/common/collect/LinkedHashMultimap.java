@@ -15,7 +15,6 @@ import java.util.NoSuchElementException;
 import java.util.Set;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class LinkedHashMultimap<K, V> extends LinkedHashMultimapGwtSerializationDependencies<K, V> {
     private static final int DEFAULT_KEY_CAPACITY = 16;
     private static final int DEFAULT_VALUE_SET_CAPACITY = 2;
@@ -24,9 +23,7 @@ public final class LinkedHashMultimap<K, V> extends LinkedHashMultimapGwtSeriali
     private transient ValueEntry<K, V> multimapHeaderEntry;
     transient int valueSetCapacity;
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public interface ValueSetLink<K, V> {
+    private interface ValueSetLink<K, V> {
         ValueSetLink<K, V> getPredecessorInValueSet();
 
         ValueSetLink<K, V> getSuccessorInValueSet();
@@ -36,91 +33,88 @@ public final class LinkedHashMultimap<K, V> extends LinkedHashMultimapGwtSeriali
         void setSuccessorInValueSet(ValueSetLink<K, V> entry);
     }
 
-    @Override // com.google.common.collect.AbstractSetMultimap, com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
-    public /* bridge */ /* synthetic */ Map asMap() {
+    @Override
+    public Map asMap() {
         return super.asMap();
     }
 
-    @Override // com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap
-    public /* bridge */ /* synthetic */ boolean containsEntry(@CheckForNull Object key, @CheckForNull Object value) {
+    @Override
+    public boolean containsEntry(@CheckForNull Object key, @CheckForNull Object value) {
         return super.containsEntry(key, value);
     }
 
-    @Override // com.google.common.collect.AbstractMapBasedMultimap, com.google.common.collect.Multimap
-    public /* bridge */ /* synthetic */ boolean containsKey(@CheckForNull Object key) {
+    @Override
+    public boolean containsKey(@CheckForNull Object key) {
         return super.containsKey(key);
     }
 
-    @Override // com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap
-    public /* bridge */ /* synthetic */ boolean containsValue(@CheckForNull Object value) {
+    @Override
+    public boolean containsValue(@CheckForNull Object value) {
         return super.containsValue(value);
     }
 
-    @Override // com.google.common.collect.AbstractSetMultimap, com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
-    public /* bridge */ /* synthetic */ boolean equals(@CheckForNull Object object) {
+    @Override
+    public boolean equals(@CheckForNull Object object) {
         return super.equals(object);
     }
 
-    @Override // com.google.common.collect.AbstractSetMultimap, com.google.common.collect.AbstractMapBasedMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
-    public /* bridge */ /* synthetic */ Set get(@ParametricNullness Object key) {
+    @Override
+    public Set get(@ParametricNullness Object key) {
         return super.get(key);
     }
 
-    @Override // com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap
-    public /* bridge */ /* synthetic */ int hashCode() {
+    @Override
+    public int hashCode() {
         return super.hashCode();
     }
 
-    @Override // com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap
-    public /* bridge */ /* synthetic */ boolean isEmpty() {
+    @Override
+    public boolean isEmpty() {
         return super.isEmpty();
     }
 
-    @Override // com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap
-    public /* bridge */ /* synthetic */ Multiset keys() {
+    @Override
+    public Multiset keys() {
         return super.keys();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.collect.AbstractSetMultimap, com.google.common.collect.AbstractMapBasedMultimap, com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap
-    public /* bridge */ /* synthetic */ boolean put(@ParametricNullness Object key, @ParametricNullness Object value) {
+    @Override
+    public boolean put(@ParametricNullness Object key, @ParametricNullness Object value) {
         return super.put(key, value);
     }
 
-    @Override // com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap
-    public /* bridge */ /* synthetic */ boolean putAll(Multimap multimap) {
+    @Override
+    public boolean putAll(Multimap multimap) {
         return super.putAll(multimap);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap
-    public /* bridge */ /* synthetic */ boolean putAll(@ParametricNullness Object key, Iterable values) {
+    @Override
+    public boolean putAll(@ParametricNullness Object key, Iterable values) {
         return super.putAll(key, values);
     }
 
-    @Override // com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap
-    public /* bridge */ /* synthetic */ boolean remove(@CheckForNull Object key, @CheckForNull Object value) {
+    @Override
+    public boolean remove(@CheckForNull Object key, @CheckForNull Object value) {
         return super.remove(key, value);
     }
 
-    @Override // com.google.common.collect.AbstractSetMultimap, com.google.common.collect.AbstractMapBasedMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
-    public /* bridge */ /* synthetic */ Set removeAll(@CheckForNull Object key) {
+    @Override
+    public Set removeAll(@CheckForNull Object key) {
         return super.removeAll(key);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.collect.AbstractSetMultimap, com.google.common.collect.AbstractMapBasedMultimap, com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
-    public /* bridge */ /* synthetic */ Collection replaceValues(@ParametricNullness Object key, Iterable values) {
+    @Override
+    public Collection replaceValues(@ParametricNullness Object key, Iterable values) {
         return replaceValues((LinkedHashMultimap<K, V>) key, values);
     }
 
-    @Override // com.google.common.collect.AbstractMapBasedMultimap, com.google.common.collect.Multimap
-    public /* bridge */ /* synthetic */ int size() {
+    @Override
+    public int size() {
         return super.size();
     }
 
-    @Override // com.google.common.collect.AbstractMultimap
-    public /* bridge */ /* synthetic */ String toString() {
+    @Override
+    public String toString() {
         return super.toString();
     }
 
@@ -138,31 +132,25 @@ public final class LinkedHashMultimap<K, V> extends LinkedHashMultimapGwtSeriali
         return create;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static <K, V> void succeedsInValueSet(ValueSetLink<K, V> pred, ValueSetLink<K, V> succ) {
         pred.setSuccessorInValueSet(succ);
         succ.setPredecessorInValueSet(pred);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static <K, V> void succeedsInMultimap(ValueEntry<K, V> pred, ValueEntry<K, V> succ) {
         pred.setSuccessorInMultimap(succ);
         succ.setPredecessorInMultimap(pred);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static <K, V> void deleteFromValueSet(ValueSetLink<K, V> entry) {
         succeedsInValueSet(entry.getPredecessorInValueSet(), entry.getSuccessorInValueSet());
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static <K, V> void deleteFromMultimap(ValueEntry<K, V> entry) {
         succeedsInMultimap(entry.getPredecessorInMultimap(), entry.getSuccessorInMultimap());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class ValueEntry<K, V> extends ImmutableEntry<K, V> implements ValueSetLink<K, V> {
+    static final class ValueEntry<K, V> extends ImmutableEntry<K, V> implements ValueSetLink<K, V> {
         @CheckForNull
         ValueEntry<K, V> nextInValueBucket;
         @CheckForNull
@@ -189,22 +177,22 @@ public final class LinkedHashMultimap<K, V> extends LinkedHashMultimapGwtSeriali
             return this.smearedValueHash == smearedVHash && Objects.equal(getValue(), v);
         }
 
-        @Override // com.google.common.collect.LinkedHashMultimap.ValueSetLink
+        @Override
         public ValueSetLink<K, V> getPredecessorInValueSet() {
             return (ValueSetLink) java.util.Objects.requireNonNull(this.predecessorInValueSet);
         }
 
-        @Override // com.google.common.collect.LinkedHashMultimap.ValueSetLink
+        @Override
         public ValueSetLink<K, V> getSuccessorInValueSet() {
             return (ValueSetLink) java.util.Objects.requireNonNull(this.successorInValueSet);
         }
 
-        @Override // com.google.common.collect.LinkedHashMultimap.ValueSetLink
+        @Override
         public void setPredecessorInValueSet(ValueSetLink<K, V> entry) {
             this.predecessorInValueSet = entry;
         }
 
-        @Override // com.google.common.collect.LinkedHashMultimap.ValueSetLink
+        @Override
         public void setSuccessorInValueSet(ValueSetLink<K, V> entry) {
             this.successorInValueSet = entry;
         }
@@ -236,41 +224,37 @@ public final class LinkedHashMultimap<K, V> extends LinkedHashMultimapGwtSeriali
         succeedsInMultimap(newHeader, newHeader);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.AbstractSetMultimap, com.google.common.collect.AbstractMapBasedMultimap
+    @Override
     public Set<V> createCollection() {
         return Platform.newLinkedHashSetWithExpectedSize(this.valueSetCapacity);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.AbstractMapBasedMultimap
-    public Collection<V> createCollection(@ParametricNullness K key) {
+    @Override
+    Collection<V> createCollection(@ParametricNullness K key) {
         return new ValueSet(key, this.valueSetCapacity);
     }
 
-    @Override // com.google.common.collect.AbstractSetMultimap, com.google.common.collect.AbstractMapBasedMultimap, com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
+    @Override
     public Set<V> replaceValues(@ParametricNullness K key, Iterable<? extends V> values) {
         return super.replaceValues((Object) key, (Iterable) values);
     }
 
-    @Override // com.google.common.collect.AbstractSetMultimap, com.google.common.collect.AbstractMapBasedMultimap, com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap
+    @Override
     public Set<Map.Entry<K, V>> entries() {
         return super.entries();
     }
 
-    @Override // com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap
+    @Override
     public Set<K> keySet() {
         return super.keySet();
     }
 
-    @Override // com.google.common.collect.AbstractMapBasedMultimap, com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap
+    @Override
     public Collection<V> values() {
         return super.values();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public final class ValueSet extends Sets.ImprovedAbstractSet<V> implements ValueSetLink<K, V> {
+    final class ValueSet extends Sets.ImprovedAbstractSet<V> implements ValueSetLink<K, V> {
         ValueEntry<K, V>[] hashTable;
         @ParametricNullness
         private final K key;
@@ -288,29 +272,29 @@ public final class LinkedHashMultimap<K, V> extends LinkedHashMultimapGwtSeriali
             return this.hashTable.length - 1;
         }
 
-        @Override // com.google.common.collect.LinkedHashMultimap.ValueSetLink
+        @Override
         public ValueSetLink<K, V> getPredecessorInValueSet() {
             return this.lastEntry;
         }
 
-        @Override // com.google.common.collect.LinkedHashMultimap.ValueSetLink
+        @Override
         public ValueSetLink<K, V> getSuccessorInValueSet() {
             return this.firstEntry;
         }
 
-        @Override // com.google.common.collect.LinkedHashMultimap.ValueSetLink
+        @Override
         public void setPredecessorInValueSet(ValueSetLink<K, V> entry) {
             this.lastEntry = entry;
         }
 
-        @Override // com.google.common.collect.LinkedHashMultimap.ValueSetLink
+        @Override
         public void setSuccessorInValueSet(ValueSetLink<K, V> entry) {
             this.firstEntry = entry;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+        @Override
         public Iterator<V> iterator() {
-            return new Iterator<V>() { // from class: com.google.common.collect.LinkedHashMultimap.ValueSet.1
+            return new Iterator<V>() {
                 int expectedModCount;
                 ValueSetLink<K, V> nextEntry;
                 @CheckForNull
@@ -327,13 +311,13 @@ public final class LinkedHashMultimap<K, V> extends LinkedHashMultimapGwtSeriali
                     }
                 }
 
-                @Override // java.util.Iterator
+                @Override
                 public boolean hasNext() {
                     checkForComodification();
                     return this.nextEntry != ValueSet.this;
                 }
 
-                @Override // java.util.Iterator
+                @Override
                 @ParametricNullness
                 public V next() {
                     if (!hasNext()) {
@@ -346,7 +330,7 @@ public final class LinkedHashMultimap<K, V> extends LinkedHashMultimapGwtSeriali
                     return value;
                 }
 
-                @Override // java.util.Iterator
+                @Override
                 public void remove() {
                     checkForComodification();
                     Preconditions.checkState(this.toRemove != null, "no calls to next() since the last call to remove()");
@@ -357,12 +341,12 @@ public final class LinkedHashMultimap<K, V> extends LinkedHashMultimapGwtSeriali
             };
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public int size() {
             return this.size;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean contains(@CheckForNull Object o) {
             int smearedHash = Hashing.smearedHash(o);
             for (ValueEntry<K, V> valueEntry = this.hashTable[mask() & smearedHash]; valueEntry != null; valueEntry = valueEntry.nextInValueBucket) {
@@ -373,7 +357,7 @@ public final class LinkedHashMultimap<K, V> extends LinkedHashMultimapGwtSeriali
             return false;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean add(@ParametricNullness V value) {
             int smearedHash = Hashing.smearedHash(value);
             int mask = mask() & smearedHash;
@@ -395,7 +379,6 @@ public final class LinkedHashMultimap<K, V> extends LinkedHashMultimapGwtSeriali
             return true;
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
         private void rehashIfNecessary() {
             if (Hashing.needsResizing(this.size, this.hashTable.length, 1.0d)) {
                 int length = this.hashTable.length * 2;
@@ -411,7 +394,7 @@ public final class LinkedHashMultimap<K, V> extends LinkedHashMultimapGwtSeriali
             }
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean remove(@CheckForNull Object o) {
             int smearedHash = Hashing.smearedHash(o);
             int mask = mask() & smearedHash;
@@ -434,7 +417,7 @@ public final class LinkedHashMultimap<K, V> extends LinkedHashMultimapGwtSeriali
             return false;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public void clear() {
             Arrays.fill(this.hashTable, (Object) null);
             this.size = 0;
@@ -446,9 +429,9 @@ public final class LinkedHashMultimap<K, V> extends LinkedHashMultimapGwtSeriali
         }
     }
 
-    @Override // com.google.common.collect.AbstractMapBasedMultimap, com.google.common.collect.AbstractMultimap
+    @Override
     Iterator<Map.Entry<K, V>> entryIterator() {
-        return new Iterator<Map.Entry<K, V>>() { // from class: com.google.common.collect.LinkedHashMultimap.1
+        return new Iterator<Map.Entry<K, V>>() {
             ValueEntry<K, V> nextEntry;
             @CheckForNull
             ValueEntry<K, V> toRemove;
@@ -457,12 +440,12 @@ public final class LinkedHashMultimap<K, V> extends LinkedHashMultimapGwtSeriali
                 this.nextEntry = LinkedHashMultimap.this.multimapHeaderEntry.getSuccessorInMultimap();
             }
 
-            @Override // java.util.Iterator
+            @Override
             public boolean hasNext() {
                 return this.nextEntry != LinkedHashMultimap.this.multimapHeaderEntry;
             }
 
-            @Override // java.util.Iterator
+            @Override
             public Map.Entry<K, V> next() {
                 if (!hasNext()) {
                     throw new NoSuchElementException();
@@ -473,7 +456,7 @@ public final class LinkedHashMultimap<K, V> extends LinkedHashMultimapGwtSeriali
                 return valueEntry;
             }
 
-            @Override // java.util.Iterator
+            @Override
             public void remove() {
                 Preconditions.checkState(this.toRemove != null, "no calls to next() since the last call to remove()");
                 LinkedHashMultimap.this.remove(this.toRemove.getKey(), this.toRemove.getValue());
@@ -482,12 +465,12 @@ public final class LinkedHashMultimap<K, V> extends LinkedHashMultimapGwtSeriali
         };
     }
 
-    @Override // com.google.common.collect.AbstractMapBasedMultimap, com.google.common.collect.AbstractMultimap
+    @Override
     Iterator<V> valueIterator() {
         return Maps.valueIterator(entryIterator());
     }
 
-    @Override // com.google.common.collect.AbstractMapBasedMultimap, com.google.common.collect.Multimap
+    @Override
     public void clear() {
         super.clear();
         ValueEntry<K, V> valueEntry = this.multimapHeaderEntry;
@@ -507,7 +490,6 @@ public final class LinkedHashMultimap<K, V> extends LinkedHashMultimapGwtSeriali
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         ValueEntry<K, V> newHeader = ValueEntry.newHeader();

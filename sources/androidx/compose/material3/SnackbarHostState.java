@@ -5,18 +5,12 @@ import androidx.compose.runtime.SnapshotStateKt__SnapshotStateKt;
 import androidx.constraintlayout.core.motion.utils.TypedValues;
 import kotlin.Metadata;
 import kotlin.Result;
-import kotlin.ResultKt;
 import kotlin.coroutines.Continuation;
-import kotlin.coroutines.intrinsics.IntrinsicsKt;
-import kotlin.coroutines.jvm.internal.DebugProbesKt;
 import kotlin.jvm.internal.Intrinsics;
 import kotlinx.coroutines.CancellableContinuation;
-import kotlinx.coroutines.CancellableContinuationImpl;
 import kotlinx.coroutines.sync.Mutex;
 import kotlinx.coroutines.sync.MutexKt;
-/* compiled from: SnackbarHost.kt */
 @Metadata(d1 = {"\u0000>\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\b\u0007\u0018\u00002\u00020\u0001:\u0002\u001c\u001dB\u0007¢\u0006\u0004\b\u0002\u0010\u0003J6\u0010\u000f\u001a\u00020\u00102\u0006\u0010\u0011\u001a\u00020\u00122\n\b\u0002\u0010\u0013\u001a\u0004\u0018\u00010\u00122\b\b\u0002\u0010\u0014\u001a\u00020\u00152\b\b\u0002\u0010\u0016\u001a\u00020\u0017H\u0086@¢\u0006\u0002\u0010\u0018J\u0016\u0010\u000f\u001a\u00020\u00102\u0006\u0010\u0019\u001a\u00020\u001aH\u0086@¢\u0006\u0002\u0010\u001bR\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R/\u0010\b\u001a\u0004\u0018\u00010\u00072\b\u0010\u0006\u001a\u0004\u0018\u00010\u00078F@BX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\b\r\u0010\u000e\u001a\u0004\b\t\u0010\n\"\u0004\b\u000b\u0010\f¨\u0006\u001e"}, d2 = {"Landroidx/compose/material3/SnackbarHostState;", "", "<init>", "()V", "mutex", "Lkotlinx/coroutines/sync/Mutex;", "<set-?>", "Landroidx/compose/material3/SnackbarData;", "currentSnackbarData", "getCurrentSnackbarData", "()Landroidx/compose/material3/SnackbarData;", "setCurrentSnackbarData", "(Landroidx/compose/material3/SnackbarData;)V", "currentSnackbarData$delegate", "Landroidx/compose/runtime/MutableState;", "showSnackbar", "Landroidx/compose/material3/SnackbarResult;", "message", "", "actionLabel", "withDismissAction", "", TypedValues.TransitionType.S_DURATION, "Landroidx/compose/material3/SnackbarDuration;", "(Ljava/lang/String;Ljava/lang/String;ZLandroidx/compose/material3/SnackbarDuration;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "visuals", "Landroidx/compose/material3/SnackbarVisuals;", "(Landroidx/compose/material3/SnackbarVisuals;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "SnackbarVisualsImpl", "SnackbarDataImpl", "material3"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class SnackbarHostState {
     public static final int $stable = 0;
     private final MutableState currentSnackbarData$delegate;
@@ -28,7 +22,6 @@ public final class SnackbarHostState {
         this.currentSnackbarData$delegate = mutableStateOf$default;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void setCurrentSnackbarData(SnackbarData snackbarData) {
         this.currentSnackbarData$delegate.setValue(snackbarData);
     }
@@ -37,7 +30,7 @@ public final class SnackbarHostState {
         return (SnackbarData) this.currentSnackbarData$delegate.getValue();
     }
 
-    public static /* synthetic */ Object showSnackbar$default(SnackbarHostState snackbarHostState, String str, String str2, boolean z, SnackbarDuration snackbarDuration, Continuation continuation, int i, Object obj) {
+    public static Object showSnackbar$default(SnackbarHostState snackbarHostState, String str, String str2, boolean z, SnackbarDuration snackbarDuration, Continuation continuation, int i, Object obj) {
         if ((i & 2) != 0) {
             str2 = null;
         }
@@ -56,121 +49,124 @@ public final class SnackbarHostState {
         return showSnackbar(new SnackbarVisualsImpl(str, str2, z, snackbarDuration), continuation);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:21:0x0062, code lost:
-        if (r9.lock(null, r0) == r1) goto L31;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0026  */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x0053  */
-    /* JADX WARN: Removed duplicated region for block: B:25:0x0093 A[Catch: all -> 0x00a5, TRY_LEAVE, TryCatch #0 {all -> 0x00a5, blocks: (B:23:0x0065, B:25:0x0093), top: B:39:0x0065 }] */
-    /* JADX WARN: Removed duplicated region for block: B:28:0x009b  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final Object showSnackbar(SnackbarVisuals snackbarVisuals, Continuation<? super SnackbarResult> continuation) {
-        SnackbarHostState$showSnackbar$2 snackbarHostState$showSnackbar$2;
-        Object coroutine_suspended;
-        int i;
-        Mutex mutex;
-        SnackbarVisuals snackbarVisuals2;
-        Throwable th;
-        Object result;
-        Mutex mutex2;
-        try {
-            try {
-                if (continuation instanceof SnackbarHostState$showSnackbar$2) {
-                    snackbarHostState$showSnackbar$2 = (SnackbarHostState$showSnackbar$2) continuation;
-                    if ((snackbarHostState$showSnackbar$2.label & Integer.MIN_VALUE) != 0) {
-                        snackbarHostState$showSnackbar$2.label -= Integer.MIN_VALUE;
-                        Object obj = snackbarHostState$showSnackbar$2.result;
-                        coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                        i = snackbarHostState$showSnackbar$2.label;
-                        if (i != 0) {
-                            ResultKt.throwOnFailure(obj);
-                            mutex = this.mutex;
-                            snackbarHostState$showSnackbar$2.L$0 = snackbarVisuals;
-                            snackbarHostState$showSnackbar$2.L$1 = mutex;
-                            snackbarHostState$showSnackbar$2.label = 1;
-                            snackbarVisuals2 = snackbarVisuals;
-                        } else if (i != 1) {
-                            if (i == 2) {
-                                SnackbarHostState$showSnackbar$2 snackbarHostState$showSnackbar$22 = (SnackbarHostState$showSnackbar$2) snackbarHostState$showSnackbar$2.L$2;
-                                mutex2 = (Mutex) snackbarHostState$showSnackbar$2.L$1;
-                                SnackbarVisuals snackbarVisuals3 = (SnackbarVisuals) snackbarHostState$showSnackbar$2.L$0;
-                                try {
-                                    ResultKt.throwOnFailure(obj);
-                                    setCurrentSnackbarData(null);
-                                    mutex2.unlock(null);
-                                    return obj;
-                                } catch (Throwable th2) {
-                                    th = th2;
-                                    setCurrentSnackbarData(null);
-                                    throw th;
-                                }
-                            }
-                            throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                        } else {
-                            ResultKt.throwOnFailure(obj);
-                            mutex = (Mutex) snackbarHostState$showSnackbar$2.L$1;
-                            snackbarVisuals2 = (SnackbarVisuals) snackbarHostState$showSnackbar$2.L$0;
-                        }
-                        snackbarHostState$showSnackbar$2.L$0 = snackbarVisuals2;
-                        snackbarHostState$showSnackbar$2.L$1 = mutex;
-                        snackbarHostState$showSnackbar$2.L$2 = snackbarHostState$showSnackbar$2;
-                        snackbarHostState$showSnackbar$2.label = 2;
-                        CancellableContinuationImpl cancellableContinuationImpl = new CancellableContinuationImpl(IntrinsicsKt.intercepted(snackbarHostState$showSnackbar$2), 1);
-                        cancellableContinuationImpl.initCancellability();
-                        setCurrentSnackbarData(new SnackbarDataImpl(snackbarVisuals2, cancellableContinuationImpl));
-                        result = cancellableContinuationImpl.getResult();
-                        if (result == IntrinsicsKt.getCOROUTINE_SUSPENDED()) {
-                            DebugProbesKt.probeCoroutineSuspended(snackbarHostState$showSnackbar$2);
-                        }
-                        if (result != coroutine_suspended) {
-                            Mutex mutex3 = mutex;
-                            obj = result;
-                            mutex2 = mutex3;
-                            setCurrentSnackbarData(null);
-                            mutex2.unlock(null);
-                            return obj;
-                        }
-                        return coroutine_suspended;
-                    }
-                }
-                snackbarHostState$showSnackbar$2.L$0 = snackbarVisuals2;
-                snackbarHostState$showSnackbar$2.L$1 = mutex;
-                snackbarHostState$showSnackbar$2.L$2 = snackbarHostState$showSnackbar$2;
-                snackbarHostState$showSnackbar$2.label = 2;
-                CancellableContinuationImpl cancellableContinuationImpl2 = new CancellableContinuationImpl(IntrinsicsKt.intercepted(snackbarHostState$showSnackbar$2), 1);
-                cancellableContinuationImpl2.initCancellability();
-                setCurrentSnackbarData(new SnackbarDataImpl(snackbarVisuals2, cancellableContinuationImpl2));
-                result = cancellableContinuationImpl2.getResult();
-                if (result == IntrinsicsKt.getCOROUTINE_SUSPENDED()) {
-                }
-                if (result != coroutine_suspended) {
-                }
-                return coroutine_suspended;
-            } catch (Throwable th3) {
-                th = th3;
-                setCurrentSnackbarData(null);
-                throw th;
-            }
-            if (i != 0) {
-            }
-        } catch (Throwable th4) {
-            snackbarVisuals.unlock(null);
-            throw th4;
-        }
-        snackbarHostState$showSnackbar$2 = new SnackbarHostState$showSnackbar$2(this, continuation);
-        Object obj2 = snackbarHostState$showSnackbar$2.result;
-        coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i = snackbarHostState$showSnackbar$2.label;
+    public final java.lang.Object showSnackbar(androidx.compose.material3.SnackbarVisuals r8, kotlin.coroutines.Continuation<? super androidx.compose.material3.SnackbarResult> r9) {
+        /*
+            r7 = this;
+            boolean r0 = r9 instanceof androidx.compose.material3.SnackbarHostState$showSnackbar$2
+            if (r0 == 0) goto L14
+            r0 = r9
+            androidx.compose.material3.SnackbarHostState$showSnackbar$2 r0 = (androidx.compose.material3.SnackbarHostState$showSnackbar$2) r0
+            int r1 = r0.label
+            r2 = -2147483648(0xffffffff80000000, float:-0.0)
+            r1 = r1 & r2
+            if (r1 == 0) goto L14
+            int r9 = r0.label
+            int r9 = r9 - r2
+            r0.label = r9
+            goto L19
+        L14:
+            androidx.compose.material3.SnackbarHostState$showSnackbar$2 r0 = new androidx.compose.material3.SnackbarHostState$showSnackbar$2
+            r0.<init>(r7, r9)
+        L19:
+            java.lang.Object r9 = r0.result
+            java.lang.Object r1 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            int r2 = r0.label
+            r3 = 2
+            r4 = 1
+            r5 = 0
+            if (r2 == 0) goto L53
+            if (r2 == r4) goto L45
+            if (r2 != r3) goto L3d
+            java.lang.Object r8 = r0.L$2
+            androidx.compose.material3.SnackbarHostState$showSnackbar$2 r8 = (androidx.compose.material3.SnackbarHostState$showSnackbar$2) r8
+            java.lang.Object r8 = r0.L$1
+            kotlinx.coroutines.sync.Mutex r8 = (kotlinx.coroutines.sync.Mutex) r8
+            java.lang.Object r0 = r0.L$0
+            androidx.compose.material3.SnackbarVisuals r0 = (androidx.compose.material3.SnackbarVisuals) r0
+            kotlin.ResultKt.throwOnFailure(r9)     // Catch: java.lang.Throwable -> L3a
+            goto L9e
+        L3a:
+            r9 = move-exception
+            goto La9
+        L3d:
+            java.lang.IllegalStateException r7 = new java.lang.IllegalStateException
+            java.lang.String r8 = "call to 'resume' before 'invoke' with coroutine"
+            r7.<init>(r8)
+            throw r7
+        L45:
+            java.lang.Object r8 = r0.L$1
+            kotlinx.coroutines.sync.Mutex r8 = (kotlinx.coroutines.sync.Mutex) r8
+            java.lang.Object r2 = r0.L$0
+            androidx.compose.material3.SnackbarVisuals r2 = (androidx.compose.material3.SnackbarVisuals) r2
+            kotlin.ResultKt.throwOnFailure(r9)
+            r9 = r8
+            r8 = r2
+            goto L65
+        L53:
+            kotlin.ResultKt.throwOnFailure(r9)
+            kotlinx.coroutines.sync.Mutex r9 = r7.mutex
+            r0.L$0 = r8
+            r0.L$1 = r9
+            r0.label = r4
+            java.lang.Object r2 = r9.lock(r5, r0)
+            if (r2 != r1) goto L65
+            goto L9a
+        L65:
+            r0.L$0 = r8     // Catch: java.lang.Throwable -> La5
+            r0.L$1 = r9     // Catch: java.lang.Throwable -> La5
+            r0.L$2 = r0     // Catch: java.lang.Throwable -> La5
+            r0.label = r3     // Catch: java.lang.Throwable -> La5
+            r2 = r0
+            kotlin.coroutines.Continuation r2 = (kotlin.coroutines.Continuation) r2     // Catch: java.lang.Throwable -> La5
+            kotlinx.coroutines.CancellableContinuationImpl r3 = new kotlinx.coroutines.CancellableContinuationImpl     // Catch: java.lang.Throwable -> La5
+            kotlin.coroutines.Continuation r2 = kotlin.coroutines.intrinsics.IntrinsicsKt.intercepted(r2)     // Catch: java.lang.Throwable -> La5
+            r3.<init>(r2, r4)     // Catch: java.lang.Throwable -> La5
+            r3.initCancellability()     // Catch: java.lang.Throwable -> La5
+            r2 = r3
+            kotlinx.coroutines.CancellableContinuation r2 = (kotlinx.coroutines.CancellableContinuation) r2     // Catch: java.lang.Throwable -> La5
+            androidx.compose.material3.SnackbarHostState$SnackbarDataImpl r4 = new androidx.compose.material3.SnackbarHostState$SnackbarDataImpl     // Catch: java.lang.Throwable -> La5
+            r4.<init>(r8, r2)     // Catch: java.lang.Throwable -> La5
+            androidx.compose.material3.SnackbarData r4 = (androidx.compose.material3.SnackbarData) r4     // Catch: java.lang.Throwable -> La5
+            access$setCurrentSnackbarData(r7, r4)     // Catch: java.lang.Throwable -> La5
+            java.lang.Object r8 = r3.getResult()     // Catch: java.lang.Throwable -> La5
+            java.lang.Object r2 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()     // Catch: java.lang.Throwable -> La5
+            if (r8 != r2) goto L98
+            kotlin.coroutines.Continuation r0 = (kotlin.coroutines.Continuation) r0     // Catch: java.lang.Throwable -> La5
+            kotlin.coroutines.jvm.internal.DebugProbesKt.probeCoroutineSuspended(r0)     // Catch: java.lang.Throwable -> La5
+        L98:
+            if (r8 != r1) goto L9b
+        L9a:
+            return r1
+        L9b:
+            r6 = r9
+            r9 = r8
+            r8 = r6
+        L9e:
+            r7.setCurrentSnackbarData(r5)     // Catch: java.lang.Throwable -> Lad
+            r8.unlock(r5)
+            return r9
+        La5:
+            r8 = move-exception
+            r6 = r9
+            r9 = r8
+            r8 = r6
+        La9:
+            r7.setCurrentSnackbarData(r5)     // Catch: java.lang.Throwable -> Lad
+            throw r9     // Catch: java.lang.Throwable -> Lad
+        Lad:
+            r7 = move-exception
+            r8.unlock(r5)
+            throw r7
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.material3.SnackbarHostState.showSnackbar(androidx.compose.material3.SnackbarVisuals, kotlin.coroutines.Continuation):java.lang.Object");
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: SnackbarHost.kt */
     @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\b\u0002\u0018\u00002\u00020\u0001B)\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\b\u0010\u0004\u001a\u0004\u0018\u00010\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0006\u0012\u0006\u0010\u0007\u001a\u00020\b¢\u0006\u0004\b\t\u0010\nJ\u0013\u0010\u0012\u001a\u00020\u00062\b\u0010\u0013\u001a\u0004\u0018\u00010\u0014H\u0096\u0002J\b\u0010\u0015\u001a\u00020\u0016H\u0016R\u0014\u0010\u0002\u001a\u00020\u0003X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u0016\u0010\u0004\u001a\u0004\u0018\u00010\u0003X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\fR\u0014\u0010\u0005\u001a\u00020\u0006X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000fR\u0014\u0010\u0007\u001a\u00020\bX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u0011¨\u0006\u0017"}, d2 = {"Landroidx/compose/material3/SnackbarHostState$SnackbarVisualsImpl;", "Landroidx/compose/material3/SnackbarVisuals;", "message", "", "actionLabel", "withDismissAction", "", TypedValues.TransitionType.S_DURATION, "Landroidx/compose/material3/SnackbarDuration;", "<init>", "(Ljava/lang/String;Ljava/lang/String;ZLandroidx/compose/material3/SnackbarDuration;)V", "getMessage", "()Ljava/lang/String;", "getActionLabel", "getWithDismissAction", "()Z", "getDuration", "()Landroidx/compose/material3/SnackbarDuration;", "equals", "other", "", "hashCode", "", "material3"}, k = 1, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes.dex */
-    public static final class SnackbarVisualsImpl implements SnackbarVisuals {
+    private static final class SnackbarVisualsImpl implements SnackbarVisuals {
         private final String actionLabel;
         private final SnackbarDuration duration;
         private final String message;
@@ -183,22 +179,22 @@ public final class SnackbarHostState {
             this.duration = snackbarDuration;
         }
 
-        @Override // androidx.compose.material3.SnackbarVisuals
+        @Override
         public String getMessage() {
             return this.message;
         }
 
-        @Override // androidx.compose.material3.SnackbarVisuals
+        @Override
         public String getActionLabel() {
             return this.actionLabel;
         }
 
-        @Override // androidx.compose.material3.SnackbarVisuals
+        @Override
         public boolean getWithDismissAction() {
             return this.withDismissAction;
         }
 
-        @Override // androidx.compose.material3.SnackbarVisuals
+        @Override
         public SnackbarDuration getDuration() {
             return this.duration;
         }
@@ -221,38 +217,34 @@ public final class SnackbarHostState {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: SnackbarHost.kt */
     @Metadata(d1 = {"\u00006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\b\u0002\u0018\u00002\u00020\u0001B\u001d\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\f\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005¢\u0006\u0004\b\u0007\u0010\bJ\b\u0010\u000b\u001a\u00020\fH\u0016J\b\u0010\r\u001a\u00020\fH\u0016J\u0013\u0010\u000e\u001a\u00020\u000f2\b\u0010\u0010\u001a\u0004\u0018\u00010\u0011H\u0096\u0002J\b\u0010\u0012\u001a\u00020\u0013H\u0016R\u0014\u0010\u0002\u001a\u00020\u0003X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u0014\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0014"}, d2 = {"Landroidx/compose/material3/SnackbarHostState$SnackbarDataImpl;", "Landroidx/compose/material3/SnackbarData;", "visuals", "Landroidx/compose/material3/SnackbarVisuals;", "continuation", "Lkotlinx/coroutines/CancellableContinuation;", "Landroidx/compose/material3/SnackbarResult;", "<init>", "(Landroidx/compose/material3/SnackbarVisuals;Lkotlinx/coroutines/CancellableContinuation;)V", "getVisuals", "()Landroidx/compose/material3/SnackbarVisuals;", "performAction", "", "dismiss", "equals", "", "other", "", "hashCode", "", "material3"}, k = 1, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes.dex */
-    public static final class SnackbarDataImpl implements SnackbarData {
+    private static final class SnackbarDataImpl implements SnackbarData {
         private final CancellableContinuation<SnackbarResult> continuation;
         private final SnackbarVisuals visuals;
 
-        /* JADX WARN: Multi-variable type inference failed */
         public SnackbarDataImpl(SnackbarVisuals snackbarVisuals, CancellableContinuation<? super SnackbarResult> cancellableContinuation) {
             this.visuals = snackbarVisuals;
             this.continuation = cancellableContinuation;
         }
 
-        @Override // androidx.compose.material3.SnackbarData
+        @Override
         public SnackbarVisuals getVisuals() {
             return this.visuals;
         }
 
-        @Override // androidx.compose.material3.SnackbarData
+        @Override
         public void performAction() {
             if (this.continuation.isActive()) {
                 Result.Companion companion = Result.Companion;
-                this.continuation.resumeWith(Result.m9974constructorimpl(SnackbarResult.ActionPerformed));
+                this.continuation.resumeWith(Result.m9975constructorimpl(SnackbarResult.ActionPerformed));
             }
         }
 
-        @Override // androidx.compose.material3.SnackbarData
+        @Override
         public void dismiss() {
             if (this.continuation.isActive()) {
                 Result.Companion companion = Result.Companion;
-                this.continuation.resumeWith(Result.m9974constructorimpl(SnackbarResult.Dismissed));
+                this.continuation.resumeWith(Result.m9975constructorimpl(SnackbarResult.Dismissed));
             }
         }
 

@@ -30,7 +30,6 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.Executor;
-/* loaded from: classes4.dex */
 public class RequestBuilder<TranscodeType> extends BaseRequestOptions<RequestBuilder<TranscodeType>> implements Cloneable, ModelTypes<RequestBuilder<TranscodeType>> {
     protected static final RequestOptions DOWNLOAD_ONLY_OPTIONS = new RequestOptions().diskCacheStrategy(DiskCacheStrategy.DATA).priority(Priority.LOW).skipMemoryCache(true);
     private final Context context;
@@ -48,13 +47,12 @@ public class RequestBuilder<TranscodeType> extends BaseRequestOptions<RequestBui
     private final Class<TranscodeType> transcodeClass;
     private TransitionOptions<?, ? super TranscodeType> transitionOptions;
 
-    @Override // com.bumptech.glide.request.BaseRequestOptions
-    public /* bridge */ /* synthetic */ BaseRequestOptions apply(BaseRequestOptions baseRequestOptions) {
+    @Override
+    public BaseRequestOptions apply(BaseRequestOptions baseRequestOptions) {
         return apply((BaseRequestOptions<?>) baseRequestOptions);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public RequestBuilder(Glide glide, RequestManager requestManager, Class<TranscodeType> cls, Context context) {
+    protected RequestBuilder(Glide glide, RequestManager requestManager, Class<TranscodeType> cls, Context context) {
         this.isDefaultTransitionOptionsSet = true;
         this.glide = glide;
         this.requestManager = requestManager;
@@ -83,7 +81,7 @@ public class RequestBuilder<TranscodeType> extends BaseRequestOptions<RequestBui
         }
     }
 
-    @Override // com.bumptech.glide.request.BaseRequestOptions
+    @Override
     public RequestBuilder<TranscodeType> apply(BaseRequestOptions<?> baseRequestOptions) {
         Preconditions.checkNotNull(baseRequestOptions);
         return (RequestBuilder) super.apply(baseRequestOptions);
@@ -91,7 +89,7 @@ public class RequestBuilder<TranscodeType> extends BaseRequestOptions<RequestBui
 
     public RequestBuilder<TranscodeType> transition(TransitionOptions<?, ? super TranscodeType> transitionOptions) {
         if (isAutoCloneEnabled()) {
-            return mo9540clone().transition(transitionOptions);
+            return mo9541clone().transition(transitionOptions);
         }
         this.transitionOptions = (TransitionOptions) Preconditions.checkNotNull(transitionOptions);
         this.isDefaultTransitionOptionsSet = false;
@@ -100,7 +98,7 @@ public class RequestBuilder<TranscodeType> extends BaseRequestOptions<RequestBui
 
     public RequestBuilder<TranscodeType> listener(RequestListener<TranscodeType> requestListener) {
         if (isAutoCloneEnabled()) {
-            return mo9540clone().listener(requestListener);
+            return mo9541clone().listener(requestListener);
         }
         this.requestListeners = null;
         return addListener(requestListener);
@@ -108,7 +106,7 @@ public class RequestBuilder<TranscodeType> extends BaseRequestOptions<RequestBui
 
     public RequestBuilder<TranscodeType> addListener(RequestListener<TranscodeType> requestListener) {
         if (isAutoCloneEnabled()) {
-            return mo9540clone().addListener(requestListener);
+            return mo9541clone().addListener(requestListener);
         }
         if (requestListener != null) {
             if (this.requestListeners == null) {
@@ -121,7 +119,7 @@ public class RequestBuilder<TranscodeType> extends BaseRequestOptions<RequestBui
 
     public RequestBuilder<TranscodeType> error(RequestBuilder<TranscodeType> requestBuilder) {
         if (isAutoCloneEnabled()) {
-            return mo9540clone().error((RequestBuilder) requestBuilder);
+            return mo9541clone().error((RequestBuilder) requestBuilder);
         }
         this.errorBuilder = requestBuilder;
         return selfOrThrowIfLocked();
@@ -132,12 +130,12 @@ public class RequestBuilder<TranscodeType> extends BaseRequestOptions<RequestBui
     }
 
     private RequestBuilder<TranscodeType> cloneWithNullErrorAndThumbnail() {
-        return mo9540clone().error((RequestBuilder) null).thumbnail((RequestBuilder) null);
+        return mo9541clone().error((RequestBuilder) null).thumbnail((RequestBuilder) null);
     }
 
     public RequestBuilder<TranscodeType> thumbnail(RequestBuilder<TranscodeType> requestBuilder) {
         if (isAutoCloneEnabled()) {
-            return mo9540clone().thumbnail(requestBuilder);
+            return mo9541clone().thumbnail(requestBuilder);
         }
         this.thumbnailBuilder = requestBuilder;
         return selfOrThrowIfLocked();
@@ -164,7 +162,7 @@ public class RequestBuilder<TranscodeType> extends BaseRequestOptions<RequestBui
     @Deprecated
     public RequestBuilder<TranscodeType> thumbnail(float f) {
         if (isAutoCloneEnabled()) {
-            return mo9540clone().thumbnail(f);
+            return mo9541clone().thumbnail(f);
         }
         if (f < 0.0f || f > 1.0f) {
             throw new IllegalArgumentException("sizeMultiplier must be between 0 and 1");
@@ -173,36 +171,36 @@ public class RequestBuilder<TranscodeType> extends BaseRequestOptions<RequestBui
         return selfOrThrowIfLocked();
     }
 
-    @Override // com.bumptech.glide.ModelTypes
+    @Override
     public RequestBuilder<TranscodeType> load(Object obj) {
         return loadGeneric(obj);
     }
 
     private RequestBuilder<TranscodeType> loadGeneric(Object obj) {
         if (isAutoCloneEnabled()) {
-            return mo9540clone().loadGeneric(obj);
+            return mo9541clone().loadGeneric(obj);
         }
         this.model = obj;
         this.isModelSet = true;
         return selfOrThrowIfLocked();
     }
 
-    @Override // com.bumptech.glide.ModelTypes
+    @Override
     public RequestBuilder<TranscodeType> load(Bitmap bitmap) {
         return loadGeneric(bitmap).apply((BaseRequestOptions<?>) RequestOptions.diskCacheStrategyOf(DiskCacheStrategy.NONE));
     }
 
-    @Override // com.bumptech.glide.ModelTypes
+    @Override
     public RequestBuilder<TranscodeType> load(Drawable drawable) {
         return loadGeneric(drawable).apply((BaseRequestOptions<?>) RequestOptions.diskCacheStrategyOf(DiskCacheStrategy.NONE));
     }
 
-    @Override // com.bumptech.glide.ModelTypes
+    @Override
     public RequestBuilder<TranscodeType> load(String str) {
         return loadGeneric(str);
     }
 
-    @Override // com.bumptech.glide.ModelTypes
+    @Override
     public RequestBuilder<TranscodeType> load(Uri uri) {
         return maybeApplyOptionsResourceUri(uri, loadGeneric(uri));
     }
@@ -215,23 +213,23 @@ public class RequestBuilder<TranscodeType> extends BaseRequestOptions<RequestBui
         return requestBuilder.theme(this.context.getTheme()).signature(AndroidResourceSignature.obtain(this.context));
     }
 
-    @Override // com.bumptech.glide.ModelTypes
+    @Override
     public RequestBuilder<TranscodeType> load(File file) {
         return loadGeneric(file);
     }
 
-    @Override // com.bumptech.glide.ModelTypes
+    @Override
     public RequestBuilder<TranscodeType> load(Integer num) {
         return applyResourceThemeAndSignature(loadGeneric(num));
     }
 
-    @Override // com.bumptech.glide.ModelTypes
+    @Override
     @Deprecated
     public RequestBuilder<TranscodeType> load(URL url) {
         return loadGeneric(url);
     }
 
-    @Override // com.bumptech.glide.ModelTypes
+    @Override
     public RequestBuilder<TranscodeType> load(byte[] bArr) {
         RequestBuilder<TranscodeType> loadGeneric = loadGeneric(bArr);
         if (!loadGeneric.isDiskCacheStrategySet()) {
@@ -240,21 +238,20 @@ public class RequestBuilder<TranscodeType> extends BaseRequestOptions<RequestBui
         return !loadGeneric.isSkipMemoryCacheSet() ? loadGeneric.apply((BaseRequestOptions<?>) RequestOptions.skipMemoryCacheOf(true)) : loadGeneric;
     }
 
-    @Override // com.bumptech.glide.request.BaseRequestOptions
-    /* renamed from: clone */
-    public RequestBuilder<TranscodeType> mo9540clone() {
-        RequestBuilder<TranscodeType> requestBuilder = (RequestBuilder) super.mo9540clone();
-        requestBuilder.transitionOptions = (TransitionOptions<?, ? super TranscodeType>) requestBuilder.transitionOptions.m9541clone();
+    @Override
+    public RequestBuilder<TranscodeType> mo9541clone() {
+        RequestBuilder<TranscodeType> requestBuilder = (RequestBuilder) super.mo9541clone();
+        requestBuilder.transitionOptions = (TransitionOptions<?, ? super TranscodeType>) requestBuilder.transitionOptions.m9542clone();
         if (requestBuilder.requestListeners != null) {
             requestBuilder.requestListeners = new ArrayList(requestBuilder.requestListeners);
         }
         RequestBuilder<TranscodeType> requestBuilder2 = requestBuilder.thumbnailBuilder;
         if (requestBuilder2 != null) {
-            requestBuilder.thumbnailBuilder = requestBuilder2.mo9540clone();
+            requestBuilder.thumbnailBuilder = requestBuilder2.mo9541clone();
         }
         RequestBuilder<TranscodeType> requestBuilder3 = requestBuilder.errorBuilder;
         if (requestBuilder3 != null) {
-            requestBuilder.errorBuilder = requestBuilder3.mo9540clone();
+            requestBuilder.errorBuilder = requestBuilder3.mo9541clone();
         }
         return requestBuilder;
     }
@@ -301,18 +298,18 @@ public class RequestBuilder<TranscodeType> extends BaseRequestOptions<RequestBui
         if (!isTransformationSet() && isTransformationAllowed() && imageView.getScaleType() != null) {
             switch (AnonymousClass1.$SwitchMap$android$widget$ImageView$ScaleType[imageView.getScaleType().ordinal()]) {
                 case 1:
-                    requestBuilder = mo9540clone().optionalCenterCrop();
+                    requestBuilder = mo9541clone().optionalCenterCrop();
                     break;
                 case 2:
-                    requestBuilder = mo9540clone().optionalCenterInside();
+                    requestBuilder = mo9541clone().optionalCenterInside();
                     break;
                 case 3:
                 case 4:
                 case 5:
-                    requestBuilder = mo9540clone().optionalFitCenter();
+                    requestBuilder = mo9541clone().optionalFitCenter();
                     break;
                 case 6:
-                    requestBuilder = mo9540clone().optionalCenterInside();
+                    requestBuilder = mo9541clone().optionalCenterInside();
                     break;
             }
             return (ViewTarget) into(this.glideContext.buildImageViewTarget(imageView, this.transcodeClass), null, requestBuilder, Executors.mainThreadExecutor());
@@ -328,18 +325,18 @@ public class RequestBuilder<TranscodeType> extends BaseRequestOptions<RequestBui
         if (!isTransformationSet() && isTransformationAllowed() && imageView.getScaleType() != null) {
             switch (AnonymousClass1.$SwitchMap$android$widget$ImageView$ScaleType[imageView.getScaleType().ordinal()]) {
                 case 1:
-                    requestBuilder = mo9540clone().optionalCenterCrop();
+                    requestBuilder = mo9541clone().optionalCenterCrop();
                     break;
                 case 2:
-                    requestBuilder = mo9540clone().optionalCenterInside();
+                    requestBuilder = mo9541clone().optionalCenterInside();
                     break;
                 case 3:
                 case 4:
                 case 5:
-                    requestBuilder = mo9540clone().optionalFitCenter();
+                    requestBuilder = mo9541clone().optionalFitCenter();
                     break;
                 case 6:
-                    requestBuilder = mo9540clone().optionalCenterInside();
+                    requestBuilder = mo9541clone().optionalCenterInside();
                     break;
             }
             return (ViewTarget) into(this.glideContext.buildImageViewTarget(imageView, this.transcodeClass), null, requestBuilder, Executors.mainThreadExecutorFront());
@@ -388,12 +385,9 @@ public class RequestBuilder<TranscodeType> extends BaseRequestOptions<RequestBui
         return new RequestBuilder(File.class, this).apply((BaseRequestOptions<?>) DOWNLOAD_ONLY_OPTIONS);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: com.bumptech.glide.RequestBuilder$1  reason: invalid class name */
-    /* loaded from: classes4.dex */
-    public static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$android$widget$ImageView$ScaleType;
-        static final /* synthetic */ int[] $SwitchMap$com$bumptech$glide$Priority;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$android$widget$ImageView$ScaleType;
+        static final int[] $SwitchMap$com$bumptech$glide$Priority;
 
         static {
             int[] iArr = new int[Priority.values().length];
@@ -494,7 +488,6 @@ public class RequestBuilder<TranscodeType> extends BaseRequestOptions<RequestBui
         return errorRequestCoordinator2;
     }
 
-    /* JADX WARN: Type inference failed for: r1v1, types: [com.bumptech.glide.request.BaseRequestOptions] */
     private Request buildThumbnailRequestRecursive(Object obj, Target<TranscodeType> target, RequestListener<TranscodeType> requestListener, RequestCoordinator requestCoordinator, TransitionOptions<?, ? super TranscodeType> transitionOptions, Priority priority, int i, int i2, BaseRequestOptions<?> baseRequestOptions, Executor executor) {
         Priority thumbnailPriority;
         RequestBuilder<TranscodeType> requestBuilder = this.thumbnailBuilder;
@@ -525,7 +518,7 @@ public class RequestBuilder<TranscodeType> extends BaseRequestOptions<RequestBui
             return thumbnailRequestCoordinator;
         } else if (this.thumbSizeMultiplier != null) {
             ThumbnailRequestCoordinator thumbnailRequestCoordinator2 = new ThumbnailRequestCoordinator(obj, requestCoordinator);
-            thumbnailRequestCoordinator2.setRequests(obtainRequest(obj, target, requestListener, baseRequestOptions, thumbnailRequestCoordinator2, transitionOptions, priority, i, i2, executor), obtainRequest(obj, target, requestListener, baseRequestOptions.mo9540clone().sizeMultiplier(this.thumbSizeMultiplier.floatValue()), thumbnailRequestCoordinator2, transitionOptions, getThumbnailPriority(priority), i, i2, executor));
+            thumbnailRequestCoordinator2.setRequests(obtainRequest(obj, target, requestListener, baseRequestOptions, thumbnailRequestCoordinator2, transitionOptions, priority, i, i2, executor), obtainRequest(obj, target, requestListener, baseRequestOptions.mo9541clone().sizeMultiplier(this.thumbSizeMultiplier.floatValue()), thumbnailRequestCoordinator2, transitionOptions, getThumbnailPriority(priority), i, i2, executor));
             return thumbnailRequestCoordinator2;
         } else {
             return obtainRequest(obj, target, requestListener, baseRequestOptions, requestCoordinator, transitionOptions, priority, i, i2, executor);
@@ -542,7 +535,7 @@ public class RequestBuilder<TranscodeType> extends BaseRequestOptions<RequestBui
         return this.model;
     }
 
-    @Override // com.bumptech.glide.request.BaseRequestOptions
+    @Override
     public boolean equals(Object obj) {
         if (obj instanceof RequestBuilder) {
             RequestBuilder requestBuilder = (RequestBuilder) obj;
@@ -553,7 +546,7 @@ public class RequestBuilder<TranscodeType> extends BaseRequestOptions<RequestBui
         return false;
     }
 
-    @Override // com.bumptech.glide.request.BaseRequestOptions
+    @Override
     public int hashCode() {
         return Util.hashCode(this.isModelSet, Util.hashCode(this.isDefaultTransitionOptionsSet, Util.hashCode(this.thumbSizeMultiplier, Util.hashCode(this.errorBuilder, Util.hashCode(this.thumbnailBuilder, Util.hashCode(this.requestListeners, Util.hashCode(this.model, Util.hashCode(this.transitionOptions, Util.hashCode(this.transcodeClass, super.hashCode())))))))));
     }

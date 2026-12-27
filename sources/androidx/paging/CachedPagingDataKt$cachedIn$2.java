@@ -9,18 +9,14 @@ import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.coroutines.jvm.internal.DebugMetadata;
 import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function3;
-/* JADX INFO: Add missing generic type declarations: [T] */
-/* compiled from: CachedPagingData.kt */
 @Metadata(d1 = {"\u0000\u0010\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0002\u0010\u0000\u001a\b\u0012\u0004\u0012\u0002H\u00020\u0001\"\b\b\u0000\u0010\u0002*\u00020\u00032\f\u0010\u0004\u001a\b\u0012\u0004\u0012\u0002H\u00020\u00012\f\u0010\u0005\u001a\b\u0012\u0004\u0012\u0002H\u00020\u0001H\n"}, d2 = {"<anonymous>", "Landroidx/paging/MulticastedPagingData;", ExifInterface.GPS_DIRECTION_TRUE, "", "prev", "next"}, k = 3, mv = {2, 1, 0}, xi = 48)
 @DebugMetadata(c = "androidx.paging.CachedPagingDataKt$cachedIn$2", f = "CachedPagingData.kt", i = {0}, l = {99}, m = "invokeSuspend", n = {"next"}, s = {"L$0"}, v = 1)
-/* loaded from: classes3.dex */
 final class CachedPagingDataKt$cachedIn$2<T> extends SuspendLambda implements Function3<MulticastedPagingData<T>, MulticastedPagingData<T>, Continuation<? super MulticastedPagingData<T>>, Object> {
-    /* synthetic */ Object L$0;
-    /* synthetic */ Object L$1;
+    Object L$0;
+    Object L$1;
     int label;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public CachedPagingDataKt$cachedIn$2(Continuation<? super CachedPagingDataKt$cachedIn$2> continuation) {
+    CachedPagingDataKt$cachedIn$2(Continuation<? super CachedPagingDataKt$cachedIn$2> continuation) {
         super(3, continuation);
     }
 
@@ -31,12 +27,12 @@ final class CachedPagingDataKt$cachedIn$2<T> extends SuspendLambda implements Fu
         return cachedPagingDataKt$cachedIn$2.invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.jvm.functions.Function3
-    public /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2, Object obj3) {
+    @Override
+    public Object invoke(Object obj, Object obj2, Object obj3) {
         return invoke((MulticastedPagingData) ((MulticastedPagingData) obj), (MulticastedPagingData) ((MulticastedPagingData) obj2), (Continuation) ((Continuation) obj3));
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;

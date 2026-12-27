@@ -5,7 +5,6 @@ import android.graphics.PathMeasure;
 import android.graphics.PointF;
 import com.airbnb.lottie.value.Keyframe;
 import java.util.List;
-/* loaded from: classes3.dex */
 public class PathKeyframeAnimation extends KeyframeAnimation<PointF> {
     private final PathMeasure pathMeasure;
     private PathKeyframe pathMeasureKeyframe;
@@ -13,8 +12,8 @@ public class PathKeyframeAnimation extends KeyframeAnimation<PointF> {
     private final float[] pos;
     private final float[] tangent;
 
-    @Override // com.airbnb.lottie.animation.keyframe.BaseKeyframeAnimation
-    public /* bridge */ /* synthetic */ Object getValue(Keyframe keyframe, float f) {
+    @Override
+    public Object getValue(Keyframe keyframe, float f) {
         return getValue((Keyframe<PointF>) keyframe, f);
     }
 
@@ -26,7 +25,7 @@ public class PathKeyframeAnimation extends KeyframeAnimation<PointF> {
         this.pathMeasure = new PathMeasure();
     }
 
-    @Override // com.airbnb.lottie.animation.keyframe.BaseKeyframeAnimation
+    @Override
     public PointF getValue(Keyframe<PointF> keyframe, float f) {
         float f2;
         PathKeyframe pathKeyframe = (PathKeyframe) keyframe;

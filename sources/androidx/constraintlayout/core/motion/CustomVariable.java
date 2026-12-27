@@ -2,7 +2,6 @@ package androidx.constraintlayout.core.motion;
 
 import androidx.constraintlayout.core.motion.utils.TypedValues;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* loaded from: classes2.dex */
 public class CustomVariable {
     private static final String TAG = "TransitionLayout";
     boolean mBooleanValue;
@@ -111,15 +110,15 @@ public class CustomVariable {
         switch (this.mType) {
             case 900:
                 return str + this.mIntegerValue;
-            case TypedValues.Custom.TYPE_FLOAT /* 901 */:
+            case TypedValues.Custom.TYPE_FLOAT:
                 return str + this.mFloatValue;
-            case TypedValues.Custom.TYPE_COLOR /* 902 */:
+            case TypedValues.Custom.TYPE_COLOR:
                 return str + colorString(this.mIntegerValue);
-            case TypedValues.Custom.TYPE_STRING /* 903 */:
+            case TypedValues.Custom.TYPE_STRING:
                 return str + this.mStringValue;
-            case TypedValues.Custom.TYPE_BOOLEAN /* 904 */:
+            case TypedValues.Custom.TYPE_BOOLEAN:
                 return str + Boolean.valueOf(this.mBooleanValue);
-            case TypedValues.Custom.TYPE_DIMENSION /* 905 */:
+            case TypedValues.Custom.TYPE_DIMENSION:
                 return str + this.mFloatValue;
             default:
                 return str + "????";
@@ -179,15 +178,15 @@ public class CustomVariable {
         switch (this.mType) {
             case 900:
                 return this.mIntegerValue;
-            case TypedValues.Custom.TYPE_FLOAT /* 901 */:
+            case TypedValues.Custom.TYPE_FLOAT:
                 return this.mFloatValue;
-            case TypedValues.Custom.TYPE_COLOR /* 902 */:
+            case TypedValues.Custom.TYPE_COLOR:
                 throw new RuntimeException("Color does not have a single color to interpolate");
-            case TypedValues.Custom.TYPE_STRING /* 903 */:
+            case TypedValues.Custom.TYPE_STRING:
                 throw new RuntimeException("Cannot interpolate String");
-            case TypedValues.Custom.TYPE_BOOLEAN /* 904 */:
+            case TypedValues.Custom.TYPE_BOOLEAN:
                 return this.mBooleanValue ? 1.0f : 0.0f;
-            case TypedValues.Custom.TYPE_DIMENSION /* 905 */:
+            case TypedValues.Custom.TYPE_DIMENSION:
                 return this.mFloatValue;
             default:
                 return Float.NaN;
@@ -199,10 +198,10 @@ public class CustomVariable {
             case 900:
                 fArr[0] = this.mIntegerValue;
                 return;
-            case TypedValues.Custom.TYPE_FLOAT /* 901 */:
+            case TypedValues.Custom.TYPE_FLOAT:
                 fArr[0] = this.mFloatValue;
                 return;
-            case TypedValues.Custom.TYPE_COLOR /* 902 */:
+            case TypedValues.Custom.TYPE_COLOR:
                 int i = this.mIntegerValue;
                 float pow = (float) Math.pow(((i >> 16) & 255) / 255.0f, 2.2d);
                 float pow2 = (float) Math.pow(((i >> 8) & 255) / 255.0f, 2.2d);
@@ -211,12 +210,12 @@ public class CustomVariable {
                 fArr[2] = (float) Math.pow((i & 255) / 255.0f, 2.2d);
                 fArr[3] = ((i >> 24) & 255) / 255.0f;
                 return;
-            case TypedValues.Custom.TYPE_STRING /* 903 */:
+            case TypedValues.Custom.TYPE_STRING:
                 throw new RuntimeException("Cannot interpolate String");
-            case TypedValues.Custom.TYPE_BOOLEAN /* 904 */:
+            case TypedValues.Custom.TYPE_BOOLEAN:
                 fArr[0] = this.mBooleanValue ? 1.0f : 0.0f;
                 return;
-            case TypedValues.Custom.TYPE_DIMENSION /* 905 */:
+            case TypedValues.Custom.TYPE_DIMENSION:
                 fArr[0] = this.mFloatValue;
                 return;
             default:
@@ -227,19 +226,19 @@ public class CustomVariable {
     public void setValue(float[] fArr) {
         switch (this.mType) {
             case 900:
-            case TypedValues.Custom.TYPE_REFERENCE /* 906 */:
+            case TypedValues.Custom.TYPE_REFERENCE:
                 this.mIntegerValue = (int) fArr[0];
                 return;
-            case TypedValues.Custom.TYPE_FLOAT /* 901 */:
-            case TypedValues.Custom.TYPE_DIMENSION /* 905 */:
+            case TypedValues.Custom.TYPE_FLOAT:
+            case TypedValues.Custom.TYPE_DIMENSION:
                 this.mFloatValue = fArr[0];
                 return;
-            case TypedValues.Custom.TYPE_COLOR /* 902 */:
+            case TypedValues.Custom.TYPE_COLOR:
                 this.mIntegerValue = ((Math.round(fArr[3] * 255.0f) & 255) << 24) | ((Math.round(((float) Math.pow(fArr[0], 0.5d)) * 255.0f) & 255) << 16) | ((Math.round(((float) Math.pow(fArr[1], 0.5d)) * 255.0f) & 255) << 8) | (Math.round(((float) Math.pow(fArr[2], 0.5d)) * 255.0f) & 255);
                 return;
-            case TypedValues.Custom.TYPE_STRING /* 903 */:
+            case TypedValues.Custom.TYPE_STRING:
                 throw new RuntimeException("Cannot interpolate String");
-            case TypedValues.Custom.TYPE_BOOLEAN /* 904 */:
+            case TypedValues.Custom.TYPE_BOOLEAN:
                 this.mBooleanValue = ((double) fArr[0]) > 0.5d;
                 return;
             default:
@@ -252,20 +251,20 @@ public class CustomVariable {
         if (customVariable != null && (i = this.mType) == customVariable.mType) {
             switch (i) {
                 case 900:
-                case TypedValues.Custom.TYPE_REFERENCE /* 906 */:
+                case TypedValues.Custom.TYPE_REFERENCE:
                     if (this.mIntegerValue == customVariable.mIntegerValue) {
                         return true;
                     }
                     break;
-                case TypedValues.Custom.TYPE_FLOAT /* 901 */:
+                case TypedValues.Custom.TYPE_FLOAT:
                     return this.mFloatValue == customVariable.mFloatValue;
-                case TypedValues.Custom.TYPE_COLOR /* 902 */:
+                case TypedValues.Custom.TYPE_COLOR:
                     return this.mIntegerValue == customVariable.mIntegerValue;
-                case TypedValues.Custom.TYPE_STRING /* 903 */:
+                case TypedValues.Custom.TYPE_STRING:
                     return this.mIntegerValue == customVariable.mIntegerValue;
-                case TypedValues.Custom.TYPE_BOOLEAN /* 904 */:
+                case TypedValues.Custom.TYPE_BOOLEAN:
                     return this.mBooleanValue == customVariable.mBooleanValue;
-                case TypedValues.Custom.TYPE_DIMENSION /* 905 */:
+                case TypedValues.Custom.TYPE_DIMENSION:
                     return this.mFloatValue == customVariable.mFloatValue;
                 default:
                     return false;
@@ -303,22 +302,22 @@ public class CustomVariable {
     public void setValue(Object obj) {
         switch (this.mType) {
             case 900:
-            case TypedValues.Custom.TYPE_REFERENCE /* 906 */:
+            case TypedValues.Custom.TYPE_REFERENCE:
                 this.mIntegerValue = ((Integer) obj).intValue();
                 return;
-            case TypedValues.Custom.TYPE_FLOAT /* 901 */:
+            case TypedValues.Custom.TYPE_FLOAT:
                 this.mFloatValue = ((Float) obj).floatValue();
                 return;
-            case TypedValues.Custom.TYPE_COLOR /* 902 */:
+            case TypedValues.Custom.TYPE_COLOR:
                 this.mIntegerValue = ((Integer) obj).intValue();
                 return;
-            case TypedValues.Custom.TYPE_STRING /* 903 */:
+            case TypedValues.Custom.TYPE_STRING:
                 this.mStringValue = (String) obj;
                 return;
-            case TypedValues.Custom.TYPE_BOOLEAN /* 904 */:
+            case TypedValues.Custom.TYPE_BOOLEAN:
                 this.mBooleanValue = ((Boolean) obj).booleanValue();
                 return;
-            case TypedValues.Custom.TYPE_DIMENSION /* 905 */:
+            case TypedValues.Custom.TYPE_DIMENSION:
                 this.mFloatValue = ((Float) obj).floatValue();
                 return;
             default:
@@ -338,19 +337,19 @@ public class CustomVariable {
             case 900:
                 motionWidget.setCustomAttribute(this.mName, i, (int) fArr[0]);
                 return;
-            case TypedValues.Custom.TYPE_FLOAT /* 901 */:
-            case TypedValues.Custom.TYPE_DIMENSION /* 905 */:
+            case TypedValues.Custom.TYPE_FLOAT:
+            case TypedValues.Custom.TYPE_DIMENSION:
                 motionWidget.setCustomAttribute(this.mName, i, fArr[0]);
                 return;
-            case TypedValues.Custom.TYPE_COLOR /* 902 */:
+            case TypedValues.Custom.TYPE_COLOR:
                 int clamp = clamp((int) (((float) Math.pow(fArr[0], 0.45454545454545453d)) * 255.0f));
                 int clamp2 = clamp((int) (((float) Math.pow(fArr[1], 0.45454545454545453d)) * 255.0f));
                 motionWidget.setCustomAttribute(this.mName, this.mType, (clamp((int) (fArr[3] * 255.0f)) << 24) | (clamp << 16) | (clamp2 << 8) | clamp((int) (((float) Math.pow(fArr[2], 0.45454545454545453d)) * 255.0f)));
                 return;
-            case TypedValues.Custom.TYPE_STRING /* 903 */:
-            case TypedValues.Custom.TYPE_REFERENCE /* 906 */:
+            case TypedValues.Custom.TYPE_STRING:
+            case TypedValues.Custom.TYPE_REFERENCE:
                 throw new RuntimeException("unable to interpolate " + this.mName);
-            case TypedValues.Custom.TYPE_BOOLEAN /* 904 */:
+            case TypedValues.Custom.TYPE_BOOLEAN:
                 motionWidget.setCustomAttribute(this.mName, i, fArr[0] > 0.5f);
                 return;
             default:
@@ -368,18 +367,18 @@ public class CustomVariable {
         int i = this.mType;
         switch (i) {
             case 900:
-            case TypedValues.Custom.TYPE_COLOR /* 902 */:
-            case TypedValues.Custom.TYPE_REFERENCE /* 906 */:
+            case TypedValues.Custom.TYPE_COLOR:
+            case TypedValues.Custom.TYPE_REFERENCE:
                 motionWidget.setCustomAttribute(this.mName, i, this.mIntegerValue);
                 return;
-            case TypedValues.Custom.TYPE_FLOAT /* 901 */:
-            case TypedValues.Custom.TYPE_DIMENSION /* 905 */:
+            case TypedValues.Custom.TYPE_FLOAT:
+            case TypedValues.Custom.TYPE_DIMENSION:
                 motionWidget.setCustomAttribute(this.mName, i, this.mFloatValue);
                 return;
-            case TypedValues.Custom.TYPE_STRING /* 903 */:
+            case TypedValues.Custom.TYPE_STRING:
                 motionWidget.setCustomAttribute(this.mName, i, this.mStringValue);
                 return;
-            case TypedValues.Custom.TYPE_BOOLEAN /* 904 */:
+            case TypedValues.Custom.TYPE_BOOLEAN:
                 motionWidget.setCustomAttribute(this.mName, i, this.mBooleanValue);
                 return;
             default:

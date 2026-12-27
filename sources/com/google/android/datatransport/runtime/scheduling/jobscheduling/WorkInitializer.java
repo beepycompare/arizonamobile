@@ -5,16 +5,14 @@ import com.google.android.datatransport.runtime.scheduling.persistence.EventStor
 import com.google.android.datatransport.runtime.synchronization.SynchronizationGuard;
 import java.util.concurrent.Executor;
 import javax.inject.Inject;
-/* loaded from: classes4.dex */
 public class WorkInitializer {
     private final Executor executor;
     private final SynchronizationGuard guard;
     private final WorkScheduler scheduler;
     private final EventStore store;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
     @Inject
-    public WorkInitializer(Executor executor, EventStore eventStore, WorkScheduler workScheduler, SynchronizationGuard synchronizationGuard) {
+    WorkInitializer(Executor executor, EventStore eventStore, WorkScheduler workScheduler, SynchronizationGuard synchronizationGuard) {
         this.executor = executor;
         this.store = eventStore;
         this.scheduler = workScheduler;
@@ -22,28 +20,24 @@ public class WorkInitializer {
     }
 
     public void ensureContextsScheduled() {
-        this.executor.execute(new Runnable() { // from class: com.google.android.datatransport.runtime.scheduling.jobscheduling.WorkInitializer$$ExternalSyntheticLambda0
-            @Override // java.lang.Runnable
+        this.executor.execute(new Runnable() {
+            @Override
             public final void run() {
-                WorkInitializer.this.m9558xb85b87dc();
+                WorkInitializer.this.m9559xb85b87dc();
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$ensureContextsScheduled$1$com-google-android-datatransport-runtime-scheduling-jobscheduling-WorkInitializer  reason: not valid java name */
-    public /* synthetic */ void m9558xb85b87dc() {
-        this.guard.runCriticalSection(new SynchronizationGuard.CriticalSection() { // from class: com.google.android.datatransport.runtime.scheduling.jobscheduling.WorkInitializer$$ExternalSyntheticLambda1
-            @Override // com.google.android.datatransport.runtime.synchronization.SynchronizationGuard.CriticalSection
+    void m9559xb85b87dc() {
+        this.guard.runCriticalSection(new SynchronizationGuard.CriticalSection() {
+            @Override
             public final Object execute() {
-                return WorkInitializer.this.m9557x10dfae1b();
+                return WorkInitializer.this.m9558x10dfae1b();
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$ensureContextsScheduled$0$com-google-android-datatransport-runtime-scheduling-jobscheduling-WorkInitializer  reason: not valid java name */
-    public /* synthetic */ Object m9557x10dfae1b() {
+    Object m9558x10dfae1b() {
         for (TransportContext transportContext : this.store.loadActiveContexts()) {
             this.scheduler.schedule(transportContext, 1);
         }

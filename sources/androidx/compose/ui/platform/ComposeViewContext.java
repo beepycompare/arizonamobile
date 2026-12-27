@@ -41,12 +41,9 @@ import androidx.compose.ui.unit.AndroidDensity_androidKt;
 import androidx.compose.ui.unit.IntSize;
 import androidx.lifecycle.LifecycleOwner;
 import androidx.lifecycle.ViewModelStoreOwner;
-import androidx.lifecycle.ViewTreeLifecycleOwner;
-import androidx.lifecycle.ViewTreeViewModelStoreOwner;
 import androidx.lifecycle.compose.LocalLifecycleOwnerKt;
 import androidx.media3.exoplayer.RendererCapabilities;
 import androidx.savedstate.SavedStateRegistryOwner;
-import androidx.savedstate.ViewTreeSavedStateRegistryOwner;
 import androidx.savedstate.compose.LocalSavedStateRegistryOwnerKt;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import java.util.Set;
@@ -55,12 +52,9 @@ import kotlin.Unit;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
-import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.TypeIntrinsics;
-/* compiled from: ComposeViewContext.android.kt */
 @Metadata(d1 = {"\u0000ß\u0001\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u000e\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\n\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003*\u0001g\b\u0007\u0018\u00002\u00020\u0001BG\b\u0002\u0012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0000\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\u0006\u0010\u0005\u001a\u00020\u0006\u0012\u0006\u0010\u0007\u001a\u00020\b\u0012\u0006\u0010\t\u001a\u00020\n\u0012\b\u0010\u000b\u001a\u0004\u0018\u00010\f\u0012\b\b\u0002\u0010\r\u001a\u00020\u000e¢\u0006\u0004\b\u000f\u0010\u0010B;\b\u0016\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\b\b\u0002\u0010\u0005\u001a\u00020\u0006\u0012\b\b\u0002\u0010\u0007\u001a\u00020\b\u0012\b\b\u0002\u0010\t\u001a\u00020\n\u0012\n\b\u0002\u0010\u000b\u001a\u0004\u0018\u00010\f¢\u0006\u0004\b\u000f\u0010\u0011J\r\u0010i\u001a\u00020jH\u0000¢\u0006\u0002\bkJ\r\u0010l\u001a\u00020jH\u0000¢\u0006\u0002\bmJ\b\u0010n\u001a\u00020jH\u0002J\b\u0010o\u001a\u00020jH\u0002J\u0015\u0010p\u001a\u00020j2\u0006\u0010&\u001a\u00020%H\u0000¢\u0006\u0002\bqJ:\u0010r\u001a\u00020\u00002\b\b\u0002\u0010\u0003\u001a\u00020\u00042\b\b\u0002\u0010\u0005\u001a\u00020\u00062\b\b\u0002\u0010\u0007\u001a\u00020\b2\b\b\u0002\u0010\t\u001a\u00020\n2\n\b\u0002\u0010\u000b\u001a\u0004\u0018\u00010\fJ*\u0010s\u001a\u00020j2\u0006\u0010t\u001a\u00020u2\u0011\u0010v\u001a\r\u0012\u0004\u0012\u00020j0d¢\u0006\u0002\bwH\u0001¢\u0006\u0004\bx\u0010yR\u0014\u0010\u0003\u001a\u00020\u0004X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0012\u0010\u0013R\u0014\u0010\u0005\u001a\u00020\u0006X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0014\u0010\u0015R\u0014\u0010\u0007\u001a\u00020\bX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0016\u0010\u0017R\u0014\u0010\t\u001a\u00020\nX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0018\u0010\u0019R\u0016\u0010\u000b\u001a\u0004\u0018\u00010\fX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u001a\u0010\u001bR\u0014\u0010\u001c\u001a\u00020\u001dX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u001e\u0010\u001fR\u0014\u0010 \u001a\u00020!X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\"\u0010#R\u000e\u0010$\u001a\u00020%X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010&\u001a\b\u0012\u0004\u0012\u00020%0'X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b(\u0010)R\u0014\u0010*\u001a\u00020+X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b,\u0010-R\u0014\u0010.\u001a\u00020/X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b0\u00101R\u0014\u00102\u001a\u000203X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b4\u00105R\u0014\u00106\u001a\u000207X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b8\u00109R\u001a\u0010:\u001a\u00020;X\u0080\u0004¢\u0006\u000e\n\u0000\u0012\u0004\b<\u0010=\u001a\u0004\b>\u0010?R\u001a\u0010@\u001a\b\u0012\u0004\u0012\u00020A0'X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\bB\u0010)R\u0014\u0010C\u001a\u00020DX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\bE\u0010FR\u0014\u0010G\u001a\u00020HX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\bI\u0010JR\u0014\u0010K\u001a\u00020LX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\bM\u0010NR\u0014\u0010O\u001a\u00020PX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\bQ\u0010RR\u0014\u0010S\u001a\u00020TX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\bU\u0010VR \u0010Y\u001a\u00020X2\u0006\u0010W\u001a\u00020X8\u0001@BX\u0080\u000e¢\u0006\b\n\u0000\u001a\u0004\bZ\u0010[R\u001e\u0010\\\u001a\u00020]8\u0001X\u0080\u000e¢\u0006\u0010\n\u0002\u0010b\u001a\u0004\b^\u0010_\"\u0004\b`\u0010aR\u0014\u0010c\u001a\b\u0012\u0004\u0012\u00020e0dX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010f\u001a\u00020gX\u0082\u0004¢\u0006\u0004\n\u0002\u0010h¨\u0006z"}, d2 = {"Landroidx/compose/ui/platform/ComposeViewContext;", "", "composeViewContext", "view", "Landroid/view/View;", "compositionContext", "Landroidx/compose/runtime/CompositionContext;", "lifecycleOwner", "Landroidx/lifecycle/LifecycleOwner;", "savedStateRegistryOwner", "Landroidx/savedstate/SavedStateRegistryOwner;", "viewModelStoreOwner", "Landroidx/lifecycle/ViewModelStoreOwner;", "matchesContext", "", "<init>", "(Landroidx/compose/ui/platform/ComposeViewContext;Landroid/view/View;Landroidx/compose/runtime/CompositionContext;Landroidx/lifecycle/LifecycleOwner;Landroidx/savedstate/SavedStateRegistryOwner;Landroidx/lifecycle/ViewModelStoreOwner;Z)V", "(Landroid/view/View;Landroidx/compose/runtime/CompositionContext;Landroidx/lifecycle/LifecycleOwner;Landroidx/savedstate/SavedStateRegistryOwner;Landroidx/lifecycle/ViewModelStoreOwner;)V", "getView$ui", "()Landroid/view/View;", "getCompositionContext$ui", "()Landroidx/compose/runtime/CompositionContext;", "getLifecycleOwner$ui", "()Landroidx/lifecycle/LifecycleOwner;", "getSavedStateRegistryOwner$ui", "()Landroidx/savedstate/SavedStateRegistryOwner;", "getViewModelStoreOwner$ui", "()Landroidx/lifecycle/ViewModelStoreOwner;", "imageVectorCache", "Landroidx/compose/ui/res/ImageVectorCache;", "getImageVectorCache$ui", "()Landroidx/compose/ui/res/ImageVectorCache;", "resourceIdCache", "Landroidx/compose/ui/res/ResourceIdCache;", "getResourceIdCache$ui", "()Landroidx/compose/ui/res/ResourceIdCache;", "currentConfiguration", "Landroid/content/res/Configuration;", "configuration", "Landroidx/compose/runtime/MutableState;", "getConfiguration$ui", "()Landroidx/compose/runtime/MutableState;", "accessibilityManager", "Landroidx/compose/ui/platform/AndroidAccessibilityManager;", "getAccessibilityManager$ui", "()Landroidx/compose/ui/platform/AndroidAccessibilityManager;", "uriHandler", "Landroidx/compose/ui/platform/AndroidUriHandler;", "getUriHandler$ui", "()Landroidx/compose/ui/platform/AndroidUriHandler;", "clipboardManager", "Landroidx/compose/ui/platform/AndroidClipboardManager;", "getClipboardManager$ui", "()Landroidx/compose/ui/platform/AndroidClipboardManager;", "clipboard", "Landroidx/compose/ui/platform/AndroidClipboard;", "getClipboard$ui", "()Landroidx/compose/ui/platform/AndroidClipboard;", "fontLoader", "Landroidx/compose/ui/text/font/Font$ResourceLoader;", "getFontLoader$ui$annotations", "()V", "getFontLoader$ui", "()Landroidx/compose/ui/text/font/Font$ResourceLoader;", "fontFamilyResolver", "Landroidx/compose/ui/text/font/FontFamily$Resolver;", "getFontFamilyResolver$ui", "hapticFeedback", "Landroidx/compose/ui/hapticfeedback/HapticFeedback;", "getHapticFeedback$ui", "()Landroidx/compose/ui/hapticfeedback/HapticFeedback;", "viewConfiguration", "Landroidx/compose/ui/platform/AndroidViewConfiguration;", "getViewConfiguration$ui", "()Landroidx/compose/ui/platform/AndroidViewConfiguration;", "sharedDrawScope", "Landroidx/compose/ui/node/LayoutNodeDrawScope;", "getSharedDrawScope$ui", "()Landroidx/compose/ui/node/LayoutNodeDrawScope;", "windowInfo", "Landroidx/compose/ui/platform/LazyWindowInfo;", "getWindowInfo$ui", "()Landroidx/compose/ui/platform/LazyWindowInfo;", "canvasHolder", "Landroidx/compose/ui/graphics/CanvasHolder;", "getCanvasHolder$ui", "()Landroidx/compose/ui/graphics/CanvasHolder;", "value", "", "viewCount", "getViewCount$ui", "()I", "testWindowSize", "Landroidx/compose/ui/unit/IntSize;", "getTestWindowSize-YbymL2g$ui", "()J", "setTestWindowSize-ozmzZPI$ui", "(J)V", "J", "calculateWindowSizeLambda", "Lkotlin/Function0;", "Landroidx/compose/ui/platform/DerivedSize;", "callback", "androidx/compose/ui/platform/ComposeViewContext$callback$1", "Landroidx/compose/ui/platform/ComposeViewContext$callback$1;", "incrementViewCount", "", "incrementViewCount$ui", "decrementViewCount", "decrementViewCount$ui", "startObserving", "stopObserving", "onConfigurationChanged", "onConfigurationChanged$ui", "copy", "ProvideCompositionLocals", "owner", "Landroidx/compose/ui/platform/AndroidComposeView;", FirebaseAnalytics.Param.CONTENT, "Landroidx/compose/runtime/Composable;", "ProvideCompositionLocals$ui", "(Landroidx/compose/ui/platform/AndroidComposeView;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;I)V", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class ComposeViewContext {
     public static final int $stable = 8;
     private final AndroidAccessibilityManager accessibilityManager;
@@ -88,7 +82,7 @@ public final class ComposeViewContext {
     private final ViewModelStoreOwner viewModelStoreOwner;
     private final LazyWindowInfo windowInfo;
 
-    public static /* synthetic */ void getFontLoader$ui$annotations() {
+    public static void getFontLoader$ui$annotations() {
     }
 
     private ComposeViewContext(ComposeViewContext composeViewContext, View view, CompositionContext compositionContext, LifecycleOwner lifecycleOwner, SavedStateRegistryOwner savedStateRegistryOwner, ViewModelStoreOwner viewModelStoreOwner, boolean z) {
@@ -192,14 +186,12 @@ public final class ComposeViewContext {
         this.windowInfo = new LazyWindowInfo();
         this.canvasHolder = (composeViewContext == null || (canvasHolder = composeViewContext.canvasHolder) == null) ? new CanvasHolder() : canvasHolder;
         this.testWindowSize = IntSize.Companion.m8336getZeroYbymL2g();
-        this.calculateWindowSizeLambda = new Function0<DerivedSize>() { // from class: androidx.compose.ui.platform.ComposeViewContext$calculateWindowSizeLambda$1
-            /* JADX INFO: Access modifiers changed from: package-private */
+        this.calculateWindowSizeLambda = new Function0<DerivedSize>() {
             {
                 super(0);
             }
 
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // kotlin.jvm.functions.Function0
+            @Override
             public final DerivedSize invoke() {
                 if (IntSize.m8329equalsimpl0(ComposeViewContext.this.m7284getTestWindowSizeYbymL2g$ui(), IntSize.Companion.m8336getZeroYbymL2g())) {
                     return AndroidWindowInfo_androidKt.calculateWindowSize(ComposeViewContext.this.getView$ui());
@@ -230,36 +222,90 @@ public final class ComposeViewContext {
         return this.viewModelStoreOwner;
     }
 
-    /* JADX WARN: Illegal instructions before constructor call */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    /* synthetic */ ComposeViewContext(ComposeViewContext composeViewContext, View view, CompositionContext compositionContext, LifecycleOwner lifecycleOwner, SavedStateRegistryOwner savedStateRegistryOwner, ViewModelStoreOwner viewModelStoreOwner, boolean z, int i, DefaultConstructorMarker defaultConstructorMarker) {
-        this(composeViewContext, view, compositionContext, lifecycleOwner, savedStateRegistryOwner, viewModelStoreOwner, z);
-        View view2;
-        if ((i & 64) != 0) {
-            z = Intrinsics.areEqual((composeViewContext == null || (view2 = composeViewContext.view) == null) ? null : view2.getContext(), view.getContext());
-        }
+    ComposeViewContext(androidx.compose.ui.platform.ComposeViewContext r9, android.view.View r10, androidx.compose.runtime.CompositionContext r11, androidx.lifecycle.LifecycleOwner r12, androidx.savedstate.SavedStateRegistryOwner r13, androidx.lifecycle.ViewModelStoreOwner r14, boolean r15, int r16, kotlin.jvm.internal.DefaultConstructorMarker r17) {
+        /*
+            r8 = this;
+            r0 = r16 & 64
+            if (r0 == 0) goto L18
+            if (r9 == 0) goto Lf
+            android.view.View r15 = r9.view
+            if (r15 == 0) goto Lf
+            android.content.Context r15 = r15.getContext()
+            goto L10
+        Lf:
+            r15 = 0
+        L10:
+            android.content.Context r0 = r10.getContext()
+            boolean r15 = kotlin.jvm.internal.Intrinsics.areEqual(r15, r0)
+        L18:
+            r0 = r8
+            r1 = r9
+            r2 = r10
+            r3 = r11
+            r4 = r12
+            r5 = r13
+            r6 = r14
+            r7 = r15
+            r0.<init>(r1, r2, r3, r4, r5, r6, r7)
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.ui.platform.ComposeViewContext.<init>(androidx.compose.ui.platform.ComposeViewContext, android.view.View, androidx.compose.runtime.CompositionContext, androidx.lifecycle.LifecycleOwner, androidx.savedstate.SavedStateRegistryOwner, androidx.lifecycle.ViewModelStoreOwner, boolean, int, kotlin.jvm.internal.DefaultConstructorMarker):void");
     }
 
-    /* JADX WARN: Illegal instructions before constructor call */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public /* synthetic */ ComposeViewContext(View view, CompositionContext compositionContext, LifecycleOwner lifecycleOwner, SavedStateRegistryOwner savedStateRegistryOwner, ViewModelStoreOwner viewModelStoreOwner, int i, DefaultConstructorMarker defaultConstructorMarker) {
-        this(view, r2, r3, savedStateRegistryOwner, (i & 16) != 0 ? ViewTreeViewModelStoreOwner.get(view) : viewModelStoreOwner);
-        if ((i & 2) != 0 && (compositionContext = WindowRecomposer_androidKt.findViewTreeCompositionContext(view)) == null) {
-            compositionContext = WindowRecomposer_androidKt.getWindowRecomposer(view);
-        }
-        CompositionContext compositionContext2 = compositionContext;
-        if ((i & 4) != 0 && (lifecycleOwner = ViewTreeLifecycleOwner.get(view)) == null) {
-            throw new IllegalStateException("Composed into a View which doesn't propagate ViewTreeLifecycleOwner!");
-        }
-        LifecycleOwner lifecycleOwner2 = lifecycleOwner;
-        if ((i & 8) == 0 || (savedStateRegistryOwner = ViewTreeSavedStateRegistryOwner.get(view)) != null) {
-            return;
-        }
-        throw new IllegalStateException("Composed into a View which doesn't propagate ViewTreeSavedStateRegistryOwner!");
+    public ComposeViewContext(android.view.View r7, androidx.compose.runtime.CompositionContext r8, androidx.lifecycle.LifecycleOwner r9, androidx.savedstate.SavedStateRegistryOwner r10, androidx.lifecycle.ViewModelStoreOwner r11, int r12, kotlin.jvm.internal.DefaultConstructorMarker r13) {
+        /*
+            r6 = this;
+            r13 = r12 & 2
+            if (r13 == 0) goto L10
+            androidx.compose.runtime.CompositionContext r8 = androidx.compose.ui.platform.WindowRecomposer_androidKt.findViewTreeCompositionContext(r7)
+            if (r8 != 0) goto L10
+            androidx.compose.runtime.Recomposer r8 = androidx.compose.ui.platform.WindowRecomposer_androidKt.getWindowRecomposer(r7)
+            androidx.compose.runtime.CompositionContext r8 = (androidx.compose.runtime.CompositionContext) r8
+        L10:
+            r2 = r8
+            r8 = r12 & 4
+            if (r8 == 0) goto L24
+            androidx.lifecycle.LifecycleOwner r9 = androidx.lifecycle.ViewTreeLifecycleOwner.get(r7)
+            if (r9 == 0) goto L1c
+            goto L24
+        L1c:
+            java.lang.IllegalStateException r6 = new java.lang.IllegalStateException
+            java.lang.String r7 = "Composed into a View which doesn't propagate ViewTreeLifecycleOwner!"
+            r6.<init>(r7)
+            throw r6
+        L24:
+            r3 = r9
+            r8 = r12 & 8
+            if (r8 == 0) goto L38
+            androidx.savedstate.SavedStateRegistryOwner r10 = androidx.savedstate.ViewTreeSavedStateRegistryOwner.get(r7)
+            if (r10 == 0) goto L30
+            goto L38
+        L30:
+            java.lang.IllegalStateException r6 = new java.lang.IllegalStateException
+            java.lang.String r7 = "Composed into a View which doesn't propagate ViewTreeSavedStateRegistryOwner!"
+            r6.<init>(r7)
+            throw r6
+        L38:
+            r4 = r10
+            r8 = r12 & 16
+            if (r8 == 0) goto L41
+            androidx.lifecycle.ViewModelStoreOwner r11 = androidx.lifecycle.ViewTreeViewModelStoreOwner.get(r7)
+        L41:
+            r0 = r6
+            r1 = r7
+            r5 = r11
+            r0.<init>(r1, r2, r3, r4, r5)
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.ui.platform.ComposeViewContext.<init>(android.view.View, androidx.compose.runtime.CompositionContext, androidx.lifecycle.LifecycleOwner, androidx.savedstate.SavedStateRegistryOwner, androidx.lifecycle.ViewModelStoreOwner, int, kotlin.jvm.internal.DefaultConstructorMarker):void");
     }
 
     public ComposeViewContext(View view, CompositionContext compositionContext, LifecycleOwner lifecycleOwner, SavedStateRegistryOwner savedStateRegistryOwner, ViewModelStoreOwner viewModelStoreOwner) {
@@ -326,12 +372,10 @@ public final class ComposeViewContext {
         return this.viewCount;
     }
 
-    /* renamed from: getTestWindowSize-YbymL2g$ui  reason: not valid java name */
     public final long m7284getTestWindowSizeYbymL2g$ui() {
         return this.testWindowSize;
     }
 
-    /* renamed from: setTestWindowSize-ozmzZPI$ui  reason: not valid java name */
     public final void m7285setTestWindowSizeozmzZPI$ui(long j) {
         this.testWindowSize = j;
     }
@@ -396,7 +440,7 @@ public final class ComposeViewContext {
         }
     }
 
-    public static /* synthetic */ ComposeViewContext copy$default(ComposeViewContext composeViewContext, View view, CompositionContext compositionContext, LifecycleOwner lifecycleOwner, SavedStateRegistryOwner savedStateRegistryOwner, ViewModelStoreOwner viewModelStoreOwner, int i, Object obj) {
+    public static ComposeViewContext copy$default(ComposeViewContext composeViewContext, View view, CompositionContext compositionContext, LifecycleOwner lifecycleOwner, SavedStateRegistryOwner savedStateRegistryOwner, ViewModelStoreOwner viewModelStoreOwner, int i, Object obj) {
         if ((i & 1) != 0) {
             view = composeViewContext.view;
         }
@@ -472,17 +516,16 @@ public final class ComposeViewContext {
             boolean changedInstance = startRestartGroup.changedInstance(disposableSaveableStateRegistry);
             Object rememberedValue2 = startRestartGroup.rememberedValue();
             if (changedInstance || rememberedValue2 == Composer.Companion.getEmpty()) {
-                rememberedValue2 = (Function1) new Function1<DisposableEffectScope, DisposableEffectResult>() { // from class: androidx.compose.ui.platform.ComposeViewContext$ProvideCompositionLocals$1$1
-                    /* JADX INFO: Access modifiers changed from: package-private */
+                rememberedValue2 = (Function1) new Function1<DisposableEffectScope, DisposableEffectResult>() {
                     {
                         super(1);
                     }
 
-                    @Override // kotlin.jvm.functions.Function1
+                    @Override
                     public final DisposableEffectResult invoke(DisposableEffectScope disposableEffectScope) {
                         final DisposableSaveableStateRegistry disposableSaveableStateRegistry2 = DisposableSaveableStateRegistry.this;
-                        return new DisposableEffectResult() { // from class: androidx.compose.ui.platform.ComposeViewContext$ProvideCompositionLocals$1$1$invoke$$inlined$onDispose$1
-                            @Override // androidx.compose.runtime.DisposableEffectResult
+                        return new DisposableEffectResult() {
+                            @Override
                             public void dispose() {
                                 DisposableSaveableStateRegistry.this.dispose();
                             }
@@ -507,16 +550,13 @@ public final class ComposeViewContext {
                 startRestartGroup.updateRememberedValue(rememberedValue3);
             }
             ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-            CompositionLocalKt.CompositionLocalProvider(new ProvidedValue[]{LocalLifecycleOwnerKt.getLocalLifecycleOwner().provides(this.lifecycleOwner), LocalSavedStateRegistryOwnerKt.getLocalSavedStateRegistryOwner().provides(this.savedStateRegistryOwner), AndroidCompositionLocals_androidKt.getLocalImageVectorCache().provides(this.imageVectorCache), AndroidCompositionLocals_androidKt.getLocalResourceIdCache().provides(this.resourceIdCache), AndroidCompositionLocals_androidKt.getLocalContext().provides(androidComposeView.getContext()), InspectionTablesKt.getLocalInspectionTables().provides(set), AndroidCompositionLocals_androidKt.getLocalConfiguration().provides(androidComposeView.getConfiguration()), SaveableStateRegistryKt.getLocalSaveableStateRegistry().provides(disposableSaveableStateRegistry), AndroidCompositionLocals_androidKt.getLocalView().provides(androidComposeView.getView()), CompositionLocalsKt.getLocalProvidableScrollCaptureInProgress().provides(Boolean.valueOf(booleanValue)), CompositionLocalsKt.getLocalViewConfiguration().provides(androidComposeView.getViewConfiguration()), HostDefaultProviderKt.getLocalHostDefaultProvider().provides((ViewTreeHostDefaultProvider) rememberedValue3)}, ComposableLambdaKt.rememberComposableLambda(1317454175, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.ui.platform.ComposeViewContext$ProvideCompositionLocals$2
-                /* JADX INFO: Access modifiers changed from: package-private */
-                /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-                /* JADX WARN: Multi-variable type inference failed */
+            CompositionLocalKt.CompositionLocalProvider(new ProvidedValue[]{LocalLifecycleOwnerKt.getLocalLifecycleOwner().provides(this.lifecycleOwner), LocalSavedStateRegistryOwnerKt.getLocalSavedStateRegistryOwner().provides(this.savedStateRegistryOwner), AndroidCompositionLocals_androidKt.getLocalImageVectorCache().provides(this.imageVectorCache), AndroidCompositionLocals_androidKt.getLocalResourceIdCache().provides(this.resourceIdCache), AndroidCompositionLocals_androidKt.getLocalContext().provides(androidComposeView.getContext()), InspectionTablesKt.getLocalInspectionTables().provides(set), AndroidCompositionLocals_androidKt.getLocalConfiguration().provides(androidComposeView.getConfiguration()), SaveableStateRegistryKt.getLocalSaveableStateRegistry().provides(disposableSaveableStateRegistry), AndroidCompositionLocals_androidKt.getLocalView().provides(androidComposeView.getView()), CompositionLocalsKt.getLocalProvidableScrollCaptureInProgress().provides(Boolean.valueOf(booleanValue)), CompositionLocalsKt.getLocalViewConfiguration().provides(androidComposeView.getViewConfiguration()), HostDefaultProviderKt.getLocalHostDefaultProvider().provides((ViewTreeHostDefaultProvider) rememberedValue3)}, ComposableLambdaKt.rememberComposableLambda(1317454175, true, new Function2<Composer, Integer, Unit>() {
                 {
                     super(2);
                 }
 
-                @Override // kotlin.jvm.functions.Function2
-                public /* bridge */ /* synthetic */ Unit invoke(Composer composer2, Integer num) {
+                @Override
+                public Unit invoke(Composer composer2, Integer num) {
                     invoke(composer2, num.intValue());
                     return Unit.INSTANCE;
                 }
@@ -537,15 +577,13 @@ public final class ComposeViewContext {
                         final AndroidComposeView androidComposeView2 = AndroidComposeView.this;
                         final ComposeViewContext composeViewContext = this;
                         final Function2<Composer, Integer, Unit> function22 = function2;
-                        CompositionLocalKt.CompositionLocalProvider(provides, ComposableLambdaKt.rememberComposableLambda(-1423844166, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.ui.platform.ComposeViewContext$ProvideCompositionLocals$2.1
-                            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-                            /* JADX WARN: Multi-variable type inference failed */
+                        CompositionLocalKt.CompositionLocalProvider(provides, ComposableLambdaKt.rememberComposableLambda(-1423844166, true, new Function2<Composer, Integer, Unit>() {
                             {
                                 super(2);
                             }
 
-                            @Override // kotlin.jvm.functions.Function2
-                            public /* bridge */ /* synthetic */ Unit invoke(Composer composer3, Integer num) {
+                            @Override
+                            public Unit invoke(Composer composer3, Integer num) {
                                 invoke(composer3, num.intValue());
                                 return Unit.INSTANCE;
                             }
@@ -583,16 +621,13 @@ public final class ComposeViewContext {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.ui.platform.ComposeViewContext$ProvideCompositionLocals$3
-                /* JADX INFO: Access modifiers changed from: package-private */
-                /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-                /* JADX WARN: Multi-variable type inference failed */
+            endRestartGroup.updateScope(new Function2<Composer, Integer, Unit>() {
                 {
                     super(2);
                 }
 
-                @Override // kotlin.jvm.functions.Function2
-                public /* bridge */ /* synthetic */ Unit invoke(Composer composer2, Integer num) {
+                @Override
+                public Unit invoke(Composer composer2, Integer num) {
                     invoke(composer2, num.intValue());
                     return Unit.INSTANCE;
                 }

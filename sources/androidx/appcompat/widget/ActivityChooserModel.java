@@ -11,7 +11,6 @@ import android.util.Log;
 import android.util.Xml;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -21,10 +20,7 @@ import java.util.List;
 import java.util.Map;
 import org.xmlpull.v1.XmlPullParser;
 import org.xmlpull.v1.XmlPullParserException;
-import org.xmlpull.v1.XmlSerializer;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes.dex */
-public class ActivityChooserModel extends DataSetObservable {
+class ActivityChooserModel extends DataSetObservable {
     static final String ATTRIBUTE_ACTIVITY = "activity";
     static final String ATTRIBUTE_TIME = "time";
     static final String ATTRIBUTE_WEIGHT = "weight";
@@ -54,17 +50,14 @@ public class ActivityChooserModel extends DataSetObservable {
     private boolean mHistoricalRecordsChanged = true;
     private boolean mReloadActivities = false;
 
-    /* loaded from: classes.dex */
     public interface ActivityChooserModelClient {
         void setActivityChooserModel(ActivityChooserModel activityChooserModel);
     }
 
-    /* loaded from: classes.dex */
     public interface ActivitySorter {
         void sort(Intent intent, List<ActivityResolveInfo> list, List<HistoricalRecord> list2);
     }
 
-    /* loaded from: classes.dex */
     public interface OnChooseActivityListener {
         boolean onChooseActivity(ActivityChooserModel activityChooserModel, Intent intent);
     }
@@ -306,7 +299,6 @@ public class ActivityChooserModel extends DataSetObservable {
         }
     }
 
-    /* loaded from: classes.dex */
     public static final class HistoricalRecord {
         public final ComponentName activity;
         public final long time;
@@ -358,7 +350,6 @@ public class ActivityChooserModel extends DataSetObservable {
         }
     }
 
-    /* loaded from: classes.dex */
     public static final class ActivityResolveInfo implements Comparable<ActivityResolveInfo> {
         public final ResolveInfo resolveInfo;
         public float weight;
@@ -378,7 +369,7 @@ public class ActivityChooserModel extends DataSetObservable {
             return obj != null && getClass() == obj.getClass() && Float.floatToIntBits(this.weight) == Float.floatToIntBits(((ActivityResolveInfo) obj).weight);
         }
 
-        @Override // java.lang.Comparable
+        @Override
         public int compareTo(ActivityResolveInfo activityResolveInfo) {
             return Float.floatToIntBits(activityResolveInfo.weight) - Float.floatToIntBits(this.weight);
         }
@@ -392,7 +383,6 @@ public class ActivityChooserModel extends DataSetObservable {
         }
     }
 
-    /* loaded from: classes.dex */
     private static final class DefaultSorter implements ActivitySorter {
         private static final float WEIGHT_DECAY_COEFFICIENT = 0.95f;
         private final Map<ComponentName, ActivityResolveInfo> mPackageNameToActivityMap = new HashMap();
@@ -400,7 +390,7 @@ public class ActivityChooserModel extends DataSetObservable {
         DefaultSorter() {
         }
 
-        @Override // androidx.appcompat.widget.ActivityChooserModel.ActivitySorter
+        @Override
         public void sort(Intent intent, List<ActivityResolveInfo> list, List<HistoricalRecord> list2) {
             Map<ComponentName, ActivityResolveInfo> map = this.mPackageNameToActivityMap;
             map.clear();
@@ -478,85 +468,21 @@ public class ActivityChooserModel extends DataSetObservable {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes5.dex */
-    public final class PersistHistoryAsyncTask extends AsyncTask<Object, Void, Void> {
+    private final class PersistHistoryAsyncTask extends AsyncTask<Object, Void, Void> {
         PersistHistoryAsyncTask() {
         }
 
-        /* JADX WARN: Code restructure failed: missing block: B:10:0x006d, code lost:
-            if (r15 != null) goto L15;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:11:0x006f, code lost:
-            r15.close();
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:18:0x0094, code lost:
-            if (r15 == null) goto L13;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:23:0x00b6, code lost:
-            if (r15 == null) goto L13;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:28:0x00d8, code lost:
-            if (r15 == null) goto L13;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:30:0x00db, code lost:
-            return null;
-         */
-        @Override // android.os.AsyncTask
+        @Override
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        public Void doInBackground(Object... objArr) {
-            List list = (List) objArr[0];
-            String str = (String) objArr[1];
-            try {
-                FileOutputStream openFileOutput = ActivityChooserModel.this.mContext.openFileOutput(str, 0);
-                XmlSerializer newSerializer = Xml.newSerializer();
-                try {
-                    try {
-                        try {
-                            try {
-                                newSerializer.setOutput(openFileOutput, null);
-                                newSerializer.startDocument("UTF-8", true);
-                                newSerializer.startTag(null, ActivityChooserModel.TAG_HISTORICAL_RECORDS);
-                                int size = list.size();
-                                for (int i = 0; i < size; i++) {
-                                    HistoricalRecord historicalRecord = (HistoricalRecord) list.remove(0);
-                                    newSerializer.startTag(null, ActivityChooserModel.TAG_HISTORICAL_RECORD);
-                                    newSerializer.attribute(null, ActivityChooserModel.ATTRIBUTE_ACTIVITY, historicalRecord.activity.flattenToString());
-                                    newSerializer.attribute(null, ActivityChooserModel.ATTRIBUTE_TIME, String.valueOf(historicalRecord.time));
-                                    newSerializer.attribute(null, ActivityChooserModel.ATTRIBUTE_WEIGHT, String.valueOf(historicalRecord.weight));
-                                    newSerializer.endTag(null, ActivityChooserModel.TAG_HISTORICAL_RECORD);
-                                }
-                                newSerializer.endTag(null, ActivityChooserModel.TAG_HISTORICAL_RECORDS);
-                                newSerializer.endDocument();
-                                ActivityChooserModel.this.mCanReadHistoricalData = true;
-                            } catch (Throwable th) {
-                                ActivityChooserModel.this.mCanReadHistoricalData = true;
-                                if (openFileOutput != null) {
-                                    try {
-                                        openFileOutput.close();
-                                    } catch (IOException unused) {
-                                    }
-                                }
-                                throw th;
-                            }
-                        } catch (IOException e) {
-                            Log.e(ActivityChooserModel.LOG_TAG, "Error writing historical record file: " + ActivityChooserModel.this.mHistoryFileName, e);
-                            ActivityChooserModel.this.mCanReadHistoricalData = true;
-                        }
-                    } catch (IllegalStateException e2) {
-                        Log.e(ActivityChooserModel.LOG_TAG, "Error writing historical record file: " + ActivityChooserModel.this.mHistoryFileName, e2);
-                        ActivityChooserModel.this.mCanReadHistoricalData = true;
-                    }
-                } catch (IllegalArgumentException e3) {
-                    Log.e(ActivityChooserModel.LOG_TAG, "Error writing historical record file: " + ActivityChooserModel.this.mHistoryFileName, e3);
-                    ActivityChooserModel.this.mCanReadHistoricalData = true;
-                }
-            } catch (FileNotFoundException e4) {
-                Log.e(ActivityChooserModel.LOG_TAG, "Error writing historical record file: " + str, e4);
-                return null;
-            }
+        public java.lang.Void doInBackground(java.lang.Object... r15) {
+            /*
+                Method dump skipped, instructions count: 250
+                To view this dump add '--comments-level debug' option
+            */
+            throw new UnsupportedOperationException("Method not decompiled: androidx.appcompat.widget.ActivityChooserModel.PersistHistoryAsyncTask.doInBackground(java.lang.Object[]):java.lang.Void");
         }
     }
 }

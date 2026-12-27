@@ -1,6 +1,7 @@
 package ru.mrlargha.feature.documents;
 
 import android.app.Activity;
+import android.content.res.Resources;
 import android.graphics.Color;
 import android.media.AudioAttributes;
 import android.media.SoundPool;
@@ -36,6 +37,7 @@ import ru.mrlargha.commonui.core.cache.UIElementEvictionReason;
 import ru.mrlargha.commonui.utils.MapperKt;
 import ru.mrlargha.commonui.utils.PicassoLoadSafeKt;
 import ru.mrlargha.commonui.utils.UtilsKt;
+import ru.mrlargha.feature.battlepassWinter2025.data.ArizonaBattlePassContract;
 import ru.mrlargha.feature.documents.data.ArmyInfo;
 import ru.mrlargha.feature.documents.data.Demorgan;
 import ru.mrlargha.feature.documents.data.DocumentsBites;
@@ -57,9 +59,7 @@ import ru.mrlargha.feature.documents.databinding.DocumentsArmyBinding;
 import ru.mrlargha.feature.documents.databinding.DocumentsHealthBinding;
 import ru.mrlargha.feature.documents.databinding.DocumentsLayoutBinding;
 import ru.mrlargha.feature.documents.databinding.DocumentsMainBinding;
-/* compiled from: DocumentScreen.kt */
-@Metadata(d1 = {"\u0000Â\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0007\n\u0002\u0010 \n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\u0018\u00002\u00020\u0001:\u0002TUB\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u0018\u0010\u001e\u001a\u00020\u001f2\u0006\u0010 \u001a\u00020!2\u0006\u0010\"\u001a\u00020\u0005H\u0016J\b\u0010#\u001a\u00020\u001fH\u0002J\u0010\u0010$\u001a\u00020\u001f2\u0006\u0010%\u001a\u00020\u001bH\u0016J\u0010\u0010&\u001a\u00020\u001f2\u0006\u0010'\u001a\u00020\u0005H\u0002J\u0016\u0010(\u001a\b\u0012\u0004\u0012\u00020\u00050)2\u0006\u0010*\u001a\u00020\u0005H\u0002J\b\u0010+\u001a\u00020\u001fH\u0002J\b\u0010,\u001a\u00020\u001fH\u0002J\u0010\u0010-\u001a\u00020\u001f2\u0006\u0010.\u001a\u00020/H\u0002J\u0010\u00100\u001a\u00020\u001f2\u0006\u00101\u001a\u000202H\u0002J\u0010\u00103\u001a\u00020\u001f2\u0006\u00104\u001a\u000205H\u0002J8\u00106\u001a\u00020\u001f2\u0006\u00107\u001a\u00020\u001b2\u0006\u00108\u001a\u00020\u001b2\u0006\u00109\u001a\u00020:2\u0006\u0010;\u001a\u00020<2\u0006\u0010=\u001a\u00020<2\u0006\u0010>\u001a\u00020?H\u0002J\u0010\u0010@\u001a\u00020\u001f2\u0006\u0010A\u001a\u00020\u0005H\u0002J\u0010\u0010B\u001a\u00020\u001f2\u0006\u0010A\u001a\u00020\u0005H\u0002J\u0010\u0010C\u001a\u00020\u001f2\u0006\u00101\u001a\u00020DH\u0002J\u0010\u0010E\u001a\u00020\u001f2\u0006\u00101\u001a\u00020FH\u0002J\b\u0010G\u001a\u00020\u001fH\u0002J\u0010\u0010H\u001a\u00020\u001f2\u0006\u00101\u001a\u00020IH\u0002J\b\u0010J\u001a\u00020\u001fH\u0002J\u0010\u0010K\u001a\u00020\u001f2\u0006\u00101\u001a\u00020LH\u0002J\b\u0010M\u001a\u00020\u001fH\u0002J\u0010\u0010N\u001a\u00020\u001f2\u0006\u00101\u001a\u00020OH\u0002J\u0010\u0010P\u001a\u00020\u001f2\u0006\u0010Q\u001a\u00020RH\u0016J\b\u0010S\u001a\u00020\u001fH\u0002R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u000fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u000fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\u0012X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\u0014X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0015\u001a\u00020\u0016X\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010\u0017\u001a\n \u0019*\u0004\u0018\u00010\u00180\u0018X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001a\u001a\u00020\u001bX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001c\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001d\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006V"}, d2 = {"Lru/mrlargha/feature/documents/DocumentsScreen;", "Lru/mrlargha/commonui/core/SAMPUIElement;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "<init>", "(Landroid/app/Activity;I)V", "screen", "Landroidx/constraintlayout/widget/ConstraintLayout;", "binding", "Lru/mrlargha/feature/documents/databinding/DocumentsLayoutBinding;", "isShowingDocs", "emptyPhoto", "propertyResidentalAdapter", "Lru/mrlargha/feature/documents/PropertyAdapter;", "propertyComercialAdapter", "vipLevelAdapter", "Lru/mrlargha/feature/documents/VipLevelAdapter;", "vipTypeAdapter", "Lru/mrlargha/feature/documents/VipTypeAdapter;", "transportAdapter", "Lru/mrlargha/feature/documents/TransportAdapter;", "soundPool", "Landroid/media/SoundPool;", "kotlin.jvm.PlatformType", "isSoundPoolReleased", "", "soundIdNavigation", "soundIdOther", "onBackendMessageHandled", "", "data", "", "subId", "setBgRes", "setVisibility", "visible", "setTabsVisibility", "bites", "intToBitArrayMSB", "", "number", "setNavigation", "setAdapters", "navigateTo", "nav", "Lru/mrlargha/feature/documents/DocumentsScreen$Navigation;", "setMainInfo", "info", "Lru/mrlargha/feature/documents/data/InfoItemMain;", "setLicensesInfo", "licenseInfo", "Lru/mrlargha/feature/documents/data/LicenseInfo;", "setLicensesItem", "isRight", "isHasLicenses", "document", "Landroid/widget/ImageView;", "title", "Landroid/widget/TextView;", "item", TtmlNode.RUBY_CONTAINER, "Landroid/view/View;", "showDocs", "int", "dipLicense", "setHealthInfo", "Lru/mrlargha/feature/documents/data/HealthInfo;", "setArmyInfo", "Lru/mrlargha/feature/documents/data/ArmyInfo;", "clearPropertyInfo", "setPropertyInfo", "Lru/mrlargha/feature/documents/data/PropertyInfo;", "clearVipInfo", "setVipInfo", "Lru/mrlargha/feature/documents/data/VipInfo;", "clearTransportInfo", "setTransportInfo", "Lru/mrlargha/feature/documents/data/TransportInfo;", "onRemovedFromStore", "reason", "Lru/mrlargha/commonui/core/cache/UIElementEvictionReason;", "releaseSoundPool", "Navigation", "Spawner", "documents"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
+@Metadata(d1 = {"\u0000Ä\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0007\n\u0002\u0010 \n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\u0018\u00002\u00020\u0001:\u0002VWB\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u0018\u0010\u001e\u001a\u00020\u001f2\u0006\u0010 \u001a\u00020!2\u0006\u0010\"\u001a\u00020\u0005H\u0016J\b\u0010#\u001a\u00020\u001fH\u0002J\u0010\u0010$\u001a\u00020\u001f2\u0006\u0010%\u001a\u00020\u001bH\u0016J\u0010\u0010&\u001a\u00020\u001f2\u0006\u0010'\u001a\u00020\u0005H\u0002J\u0016\u0010(\u001a\b\u0012\u0004\u0012\u00020\u00050)2\u0006\u0010*\u001a\u00020\u0005H\u0002J\b\u0010+\u001a\u00020\u001fH\u0002J\b\u0010,\u001a\u00020\u001fH\u0002J\u0010\u0010-\u001a\u00020\u001f2\u0006\u0010.\u001a\u00020/H\u0002J\u0010\u00100\u001a\u00020\u001f2\u0006\u00101\u001a\u000202H\u0002J\u0010\u00103\u001a\u00020\u001f2\u0006\u00104\u001a\u000205H\u0002J8\u00106\u001a\u00020\u001f2\u0006\u00107\u001a\u00020\u001b2\u0006\u00108\u001a\u00020\u001b2\u0006\u00109\u001a\u00020:2\u0006\u0010;\u001a\u00020<2\u0006\u0010=\u001a\u00020<2\u0006\u0010>\u001a\u00020?H\u0002J\u0010\u0010@\u001a\u00020\u001f2\u0006\u0010A\u001a\u00020\u0005H\u0002J\u0010\u0010B\u001a\u00020\u001f2\u0006\u0010A\u001a\u00020\u0005H\u0002J\u0010\u0010C\u001a\u00020\u001f2\u0006\u00101\u001a\u00020DH\u0002J\u0010\u0010E\u001a\u00020\u001f2\u0006\u0010F\u001a\u00020\u0005H\u0002J\u0010\u0010G\u001a\u00020\u001f2\u0006\u00101\u001a\u00020HH\u0002J\b\u0010I\u001a\u00020\u001fH\u0002J\u0010\u0010J\u001a\u00020\u001f2\u0006\u00101\u001a\u00020KH\u0002J\b\u0010L\u001a\u00020\u001fH\u0002J\u0010\u0010M\u001a\u00020\u001f2\u0006\u00101\u001a\u00020NH\u0002J\b\u0010O\u001a\u00020\u001fH\u0002J\u0010\u0010P\u001a\u00020\u001f2\u0006\u00101\u001a\u00020QH\u0002J\u0010\u0010R\u001a\u00020\u001f2\u0006\u0010S\u001a\u00020TH\u0016J\b\u0010U\u001a\u00020\u001fH\u0002R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u000fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u000fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\u0012X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\u0014X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0015\u001a\u00020\u0016X\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010\u0017\u001a\n \u0019*\u0004\u0018\u00010\u00180\u0018X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001a\u001a\u00020\u001bX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001c\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001d\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006X"}, d2 = {"Lru/mrlargha/feature/documents/DocumentsScreen;", "Lru/mrlargha/commonui/core/SAMPUIElement;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "<init>", "(Landroid/app/Activity;I)V", "screen", "Landroidx/constraintlayout/widget/ConstraintLayout;", "binding", "Lru/mrlargha/feature/documents/databinding/DocumentsLayoutBinding;", "isShowingDocs", "emptyPhoto", "propertyResidentalAdapter", "Lru/mrlargha/feature/documents/PropertyAdapter;", "propertyComercialAdapter", "vipLevelAdapter", "Lru/mrlargha/feature/documents/VipLevelAdapter;", "vipTypeAdapter", "Lru/mrlargha/feature/documents/VipTypeAdapter;", "transportAdapter", "Lru/mrlargha/feature/documents/TransportAdapter;", "soundPool", "Landroid/media/SoundPool;", "kotlin.jvm.PlatformType", "isSoundPoolReleased", "", "soundIdNavigation", "soundIdOther", "onBackendMessageHandled", "", "data", "", "subId", "setBgRes", "setVisibility", "visible", "setTabsVisibility", "bites", "intToBitArrayMSB", "", "number", "setNavigation", "setAdapters", "navigateTo", "nav", "Lru/mrlargha/feature/documents/DocumentsScreen$Navigation;", "setMainInfo", "info", "Lru/mrlargha/feature/documents/data/InfoItemMain;", "setLicensesInfo", "licenseInfo", "Lru/mrlargha/feature/documents/data/LicenseInfo;", "setLicensesItem", "isRight", "isHasLicenses", "document", "Landroid/widget/ImageView;", "title", "Landroid/widget/TextView;", "item", TtmlNode.RUBY_CONTAINER, "Landroid/view/View;", "showDocs", "int", "dipLicense", "setHealthInfo", "Lru/mrlargha/feature/documents/data/HealthInfo;", "setFluVaccine", "seconds", "setArmyInfo", "Lru/mrlargha/feature/documents/data/ArmyInfo;", "clearPropertyInfo", "setPropertyInfo", "Lru/mrlargha/feature/documents/data/PropertyInfo;", "clearVipInfo", "setVipInfo", "Lru/mrlargha/feature/documents/data/VipInfo;", "clearTransportInfo", "setTransportInfo", "Lru/mrlargha/feature/documents/data/TransportInfo;", "onRemovedFromStore", "reason", "Lru/mrlargha/commonui/core/cache/UIElementEvictionReason;", "releaseSoundPool", "Navigation", "Spawner", "documents"}, k = 1, mv = {2, 4, 0}, xi = 48)
 public final class DocumentsScreen extends SAMPUIElement {
     private final DocumentsLayoutBinding binding;
     private final int emptyPhoto;
@@ -75,11 +75,9 @@ public final class DocumentsScreen extends SAMPUIElement {
     private final VipLevelAdapter vipLevelAdapter;
     private final VipTypeAdapter vipTypeAdapter;
 
-    /* compiled from: DocumentScreen.kt */
     @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
 
         static {
             int[] iArr = new int[Navigation.values().length];
@@ -115,15 +113,12 @@ public final class DocumentsScreen extends SAMPUIElement {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setNavigation$lambda$0$0(View view) {
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setTabsVisibility$lambda$0$0(View view) {
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public DocumentsScreen(Activity targetActivity, int i) {
         super(targetActivity, i);
         Intrinsics.checkNotNullParameter(targetActivity, "targetActivity");
@@ -137,14 +132,14 @@ public final class DocumentsScreen extends SAMPUIElement {
         this.emptyPhoto = R.drawable.documents_empty_photo;
         this.propertyResidentalAdapter = new PropertyAdapter();
         this.propertyComercialAdapter = new PropertyAdapter();
-        this.vipLevelAdapter = new VipLevelAdapter(new Function1() { // from class: ru.mrlargha.feature.documents.DocumentsScreen$$ExternalSyntheticLambda5
-            @Override // kotlin.jvm.functions.Function1
+        this.vipLevelAdapter = new VipLevelAdapter(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return DocumentsScreen.vipLevelAdapter$lambda$0(DocumentsScreen.this, ((Integer) obj).intValue());
             }
         });
-        this.vipTypeAdapter = new VipTypeAdapter(new Function1() { // from class: ru.mrlargha.feature.documents.DocumentsScreen$$ExternalSyntheticLambda6
-            @Override // kotlin.jvm.functions.Function1
+        this.vipTypeAdapter = new VipTypeAdapter(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return DocumentsScreen.vipTypeAdapter$lambda$0(DocumentsScreen.this, ((Integer) obj).intValue());
             }
@@ -161,21 +156,19 @@ public final class DocumentsScreen extends SAMPUIElement {
         setBgRes();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit vipLevelAdapter$lambda$0(DocumentsScreen documentsScreen, int i) {
+    static final Unit vipLevelAdapter$lambda$0(DocumentsScreen documentsScreen, int i) {
         documentsScreen.soundPool.play(documentsScreen.soundIdOther, 1.0f, 1.0f, 0, 0, 1.0f);
         documentsScreen.notifyClick(3, 1, String.valueOf(i));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit vipTypeAdapter$lambda$0(DocumentsScreen documentsScreen, int i) {
+    static final Unit vipTypeAdapter$lambda$0(DocumentsScreen documentsScreen, int i) {
         documentsScreen.soundPool.play(documentsScreen.soundIdOther, 1.0f, 1.0f, 0, 0, 1.0f);
         documentsScreen.notifyClick(0, 1, String.valueOf(i));
         return Unit.INSTANCE;
     }
 
-    @Override // ru.mrlargha.commonui.core.SAMPUIElement
+    @Override
     public void onBackendMessageHandled(String data, int i) {
         Intrinsics.checkNotNullParameter(data, "data");
         switch (i) {
@@ -326,9 +319,18 @@ public final class DocumentsScreen extends SAMPUIElement {
         TextView tvDrugs = documentsLayoutBinding.health.tvDrugs;
         Intrinsics.checkNotNullExpressionValue(tvDrugs, "tvDrugs");
         tvDrugs.setVisibility(8);
+        TextView fluVaccineLabel = documentsLayoutBinding.health.fluVaccineLabel;
+        Intrinsics.checkNotNullExpressionValue(fluVaccineLabel, "fluVaccineLabel");
+        fluVaccineLabel.setVisibility(8);
+        TextView fluVaccine = documentsLayoutBinding.health.fluVaccine;
+        Intrinsics.checkNotNullExpressionValue(fluVaccine, "fluVaccine");
+        fluVaccine.setVisibility(8);
+        TextView fluVaccineDesc = documentsLayoutBinding.health.fluVaccineDesc;
+        Intrinsics.checkNotNullExpressionValue(fluVaccineDesc, "fluVaccineDesc");
+        fluVaccineDesc.setVisibility(8);
     }
 
-    @Override // ru.mrlargha.commonui.core.SAMPUIElement
+    @Override
     public void setVisibility(boolean z) {
         super.setVisibility(z);
         this.soundPool.play(this.soundIdNavigation, 1.0f, 1.0f, 0, 0, 1.0f);
@@ -347,8 +349,8 @@ public final class DocumentsScreen extends SAMPUIElement {
         documentsLayoutBinding.icTransport.setAlpha(0.2f);
         documentsLayoutBinding.btnVip.setVisibility(4);
         documentsLayoutBinding.vipBg.setVisibility(4);
-        documentsLayoutBinding.btnVip.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.documents.DocumentsScreen$$ExternalSyntheticLambda2
-            @Override // android.view.View.OnClickListener
+        documentsLayoutBinding.btnVip.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 DocumentsScreen.setTabsVisibility$lambda$0$0(view);
             }
@@ -381,8 +383,8 @@ public final class DocumentsScreen extends SAMPUIElement {
         if ((num7 != null ? num7.intValue() : 0) == 1) {
             documentsLayoutBinding.btnVip.setVisibility(0);
             documentsLayoutBinding.vipBg.setVisibility(0);
-            documentsLayoutBinding.btnVip.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.documents.DocumentsScreen$$ExternalSyntheticLambda3
-                @Override // android.view.View.OnClickListener
+            documentsLayoutBinding.btnVip.setOnClickListener(new View.OnClickListener() {
+                @Override
                 public final void onClick(View view) {
                     DocumentsScreen.setTabsVisibility$lambda$0$1(DocumentsScreen.this, view);
                 }
@@ -390,7 +392,6 @@ public final class DocumentsScreen extends SAMPUIElement {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setTabsVisibility$lambda$0$1(DocumentsScreen documentsScreen, View view) {
         SAMPUIElement.notifyClick$default(documentsScreen, DocumentsBites.Vip.getValue(), 3, null, 4, null);
     }
@@ -405,87 +406,80 @@ public final class DocumentsScreen extends SAMPUIElement {
 
     private final void setNavigation() {
         DocumentsLayoutBinding documentsLayoutBinding = this.binding;
-        documentsLayoutBinding.documents.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.documents.DocumentsScreen$$ExternalSyntheticLambda8
-            @Override // android.view.View.OnClickListener
+        documentsLayoutBinding.documents.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 DocumentsScreen.setNavigation$lambda$0$0(view);
             }
         });
-        documentsLayoutBinding.btnMain.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.documents.DocumentsScreen$$ExternalSyntheticLambda9
-            @Override // android.view.View.OnClickListener
+        documentsLayoutBinding.btnMain.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 DocumentsScreen.setNavigation$lambda$0$1(DocumentsScreen.this, view);
             }
         });
-        documentsLayoutBinding.btnLicenses.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.documents.DocumentsScreen$$ExternalSyntheticLambda10
-            @Override // android.view.View.OnClickListener
+        documentsLayoutBinding.btnLicenses.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 DocumentsScreen.setNavigation$lambda$0$2(DocumentsScreen.this, view);
             }
         });
-        documentsLayoutBinding.btnHealth.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.documents.DocumentsScreen$$ExternalSyntheticLambda11
-            @Override // android.view.View.OnClickListener
+        documentsLayoutBinding.btnHealth.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 DocumentsScreen.setNavigation$lambda$0$3(DocumentsScreen.this, view);
             }
         });
-        documentsLayoutBinding.btnArmy.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.documents.DocumentsScreen$$ExternalSyntheticLambda12
-            @Override // android.view.View.OnClickListener
+        documentsLayoutBinding.btnArmy.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 DocumentsScreen.setNavigation$lambda$0$4(DocumentsScreen.this, view);
             }
         });
-        documentsLayoutBinding.btnProperty.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.documents.DocumentsScreen$$ExternalSyntheticLambda13
-            @Override // android.view.View.OnClickListener
+        documentsLayoutBinding.btnProperty.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 DocumentsScreen.setNavigation$lambda$0$5(DocumentsScreen.this, view);
             }
         });
-        documentsLayoutBinding.btnTransport.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.documents.DocumentsScreen$$ExternalSyntheticLambda14
-            @Override // android.view.View.OnClickListener
+        documentsLayoutBinding.btnTransport.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 DocumentsScreen.setNavigation$lambda$0$6(DocumentsScreen.this, view);
             }
         });
-        documentsLayoutBinding.btnEsc.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.documents.DocumentsScreen$$ExternalSyntheticLambda15
-            @Override // android.view.View.OnClickListener
+        documentsLayoutBinding.btnEsc.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 DocumentsScreen.setNavigation$lambda$0$7(DocumentsScreen.this, view);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setNavigation$lambda$0$1(DocumentsScreen documentsScreen, View view) {
         SAMPUIElement.notifyClick$default(documentsScreen, DocumentsBites.Main.getValue(), 3, null, 4, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setNavigation$lambda$0$2(DocumentsScreen documentsScreen, View view) {
         SAMPUIElement.notifyClick$default(documentsScreen, DocumentsBites.Licenses.getValue(), 3, null, 4, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setNavigation$lambda$0$3(DocumentsScreen documentsScreen, View view) {
         SAMPUIElement.notifyClick$default(documentsScreen, DocumentsBites.Health.getValue(), 3, null, 4, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setNavigation$lambda$0$4(DocumentsScreen documentsScreen, View view) {
         SAMPUIElement.notifyClick$default(documentsScreen, DocumentsBites.Army.getValue(), 3, null, 4, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setNavigation$lambda$0$5(DocumentsScreen documentsScreen, View view) {
         SAMPUIElement.notifyClick$default(documentsScreen, DocumentsBites.Property.getValue(), 3, null, 4, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setNavigation$lambda$0$6(DocumentsScreen documentsScreen, View view) {
         SAMPUIElement.notifyClick$default(documentsScreen, DocumentsBites.Transport.getValue(), 3, null, 4, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setNavigation$lambda$0$7(DocumentsScreen documentsScreen, View view) {
         SAMPUIElement.notifyClick$default(documentsScreen, 0, 0, null, 4, null);
     }
@@ -541,8 +535,8 @@ public final class DocumentsScreen extends SAMPUIElement {
         DocumentsLayoutBinding documentsLayoutBinding = this.binding;
         if (not == 1) {
             documentsLayoutBinding.main.notAvailableContainer.setVisibility(0);
-            documentsLayoutBinding.main.gpsButton.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.documents.DocumentsScreen$$ExternalSyntheticLambda1
-                @Override // android.view.View.OnClickListener
+            documentsLayoutBinding.main.gpsButton.setOnClickListener(new View.OnClickListener() {
+                @Override
                 public final void onClick(View view) {
                     DocumentsScreen.setMainInfo$lambda$0$0(DocumentsScreen.this, view);
                 }
@@ -580,7 +574,6 @@ public final class DocumentsScreen extends SAMPUIElement {
         documentsLayoutBinding.main.lawAbiding.setTextColor(i);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setMainInfo$lambda$0$0(DocumentsScreen documentsScreen, View view) {
         documentsScreen.soundPool.play(documentsScreen.soundIdOther, 1.0f, 1.0f, 0, 0, 1.0f);
         SAMPUIElement.notifyClick$default(documentsScreen, 0, 2, null, 4, null);
@@ -1489,8 +1482,8 @@ public final class DocumentsScreen extends SAMPUIElement {
         DocumentsLayoutBinding documentsLayoutBinding = this.binding;
         if (not == 1) {
             documentsLayoutBinding.health.notAvailableContainer.setVisibility(0);
-            documentsLayoutBinding.health.gpsButton.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.documents.DocumentsScreen$$ExternalSyntheticLambda4
-                @Override // android.view.View.OnClickListener
+            documentsLayoutBinding.health.gpsButton.setOnClickListener(new View.OnClickListener() {
+                @Override
                 public final void onClick(View view) {
                     DocumentsScreen.setHealthInfo$lambda$0$0(DocumentsScreen.this, view);
                 }
@@ -1527,6 +1520,9 @@ public final class DocumentsScreen extends SAMPUIElement {
                 }
                 documentsLayoutBinding.health.psychDesc.setTextColor(i);
             }
+        }
+        if (UtilsKt.isArizonaType()) {
+            setFluVaccine(healthInfo.getFlu_vaccine_seconds());
         }
         int med_osmotr_progress = healthInfo.getMed_osmotr_progress();
         documentsLayoutBinding.health.bar1.bar.setBackgroundResource(R.drawable.documents_bar_item_empty_bg);
@@ -1583,10 +1579,30 @@ public final class DocumentsScreen extends SAMPUIElement {
         documentsLayoutBinding.health.desc.setText("Пройдите 10 мед.осмотров у врачей 3+ ранга, чтобы больше\n не проходить его перед вылетом на работе пилота.");
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setHealthInfo$lambda$0$0(DocumentsScreen documentsScreen, View view) {
         documentsScreen.soundPool.play(documentsScreen.soundIdOther, 1.0f, 1.0f, 0, 0, 1.0f);
         SAMPUIElement.notifyClick$default(documentsScreen, 1, 2, null, 4, null);
+    }
+
+    private final void setFluVaccine(int i) {
+        String quantityString;
+        DocumentsHealthBinding documentsHealthBinding = this.binding.health;
+        Resources resources = documentsHealthBinding.getRoot().getResources();
+        if (i <= 0) {
+            documentsHealthBinding.fluVaccine.setText(resources.getString(R.string.documents_health_flu_vaccine_none));
+            documentsHealthBinding.fluVaccineDesc.setVisibility(8);
+            return;
+        }
+        documentsHealthBinding.fluVaccine.setText(resources.getString(R.string.documents_health_flu_vaccine_active));
+        documentsHealthBinding.fluVaccineDesc.setVisibility(0);
+        TextView textView = documentsHealthBinding.fluVaccineDesc;
+        if (i < 3600) {
+            quantityString = resources.getString(R.string.documents_health_flu_vaccine_less_than_hour);
+        } else {
+            int i2 = (i + 3599) / 3600;
+            quantityString = resources.getQuantityString(R.plurals.documents_health_flu_vaccine_hours_left, i2, Integer.valueOf(i2));
+        }
+        textView.setText(quantityString);
     }
 
     private final void setArmyInfo(ArmyInfo armyInfo) {
@@ -1662,14 +1678,14 @@ public final class DocumentsScreen extends SAMPUIElement {
             if (vip_statuses != null && !vip_statuses.isEmpty()) {
                 this.vipTypeAdapter.addElements(vipInfo.getVip_statuses());
                 DocumentsLayoutBinding documentsLayoutBinding = this.binding;
-                documentsLayoutBinding.vip.documentsButton1.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.documents.DocumentsScreen$$ExternalSyntheticLambda0
-                    @Override // android.view.View.OnClickListener
+                documentsLayoutBinding.vip.documentsButton1.setOnClickListener(new View.OnClickListener() {
+                    @Override
                     public final void onClick(View view) {
                         DocumentsScreen.setVipInfo$lambda$0$0(DocumentsScreen.this, view);
                     }
                 });
-                documentsLayoutBinding.vip.documentsButton2.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.documents.DocumentsScreen$$ExternalSyntheticLambda7
-                    @Override // android.view.View.OnClickListener
+                documentsLayoutBinding.vip.documentsButton2.setOnClickListener(new View.OnClickListener() {
+                    @Override
                     public final void onClick(View view) {
                         DocumentsScreen.setVipInfo$lambda$0$1(DocumentsScreen.this, view);
                     }
@@ -1694,7 +1710,7 @@ public final class DocumentsScreen extends SAMPUIElement {
                             i = R.drawable.documents_vip_ic_diamondvip;
                         } else if (Intrinsics.areEqual(header_block.getType_vip(), "add")) {
                             i = R.drawable.documents_vip_ic_addvip;
-                        } else if (Intrinsics.areEqual(header_block.getType_vip(), "premium")) {
+                        } else if (Intrinsics.areEqual(header_block.getType_vip(), ArizonaBattlePassContract.PAGE_PREMIUM)) {
                             i = R.drawable.documents_vip_ic_premvip;
                         } else {
                             i = Intrinsics.areEqual(header_block.getType_vip(), "titan") ? R.drawable.documents_vip_ic_titanvip : R.drawable.documents_vip_ic_addvip;
@@ -1703,7 +1719,7 @@ public final class DocumentsScreen extends SAMPUIElement {
                             str = "Diamond VIP";
                         } else if (Intrinsics.areEqual(header_block.getType_vip(), "add")) {
                             str = "ADD VIP";
-                        } else if (Intrinsics.areEqual(header_block.getType_vip(), "premium")) {
+                        } else if (Intrinsics.areEqual(header_block.getType_vip(), ArizonaBattlePassContract.PAGE_PREMIUM)) {
                             str = "Premium VIP";
                         } else {
                             str = Intrinsics.areEqual(header_block.getType_vip(), "titan") ? "Titan Vip" : "VIP";
@@ -1721,13 +1737,11 @@ public final class DocumentsScreen extends SAMPUIElement {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setVipInfo$lambda$0$0(DocumentsScreen documentsScreen, View view) {
         documentsScreen.soundPool.play(documentsScreen.soundIdOther, 1.0f, 1.0f, 0, 0, 1.0f);
         documentsScreen.notifyClick(1, 1, String.valueOf(view));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setVipInfo$lambda$0$1(DocumentsScreen documentsScreen, View view) {
         documentsScreen.soundPool.play(documentsScreen.soundIdOther, 1.0f, 1.0f, 0, 0, 1.0f);
         documentsScreen.notifyClick(2, 1, String.valueOf(view));
@@ -1751,14 +1765,10 @@ public final class DocumentsScreen extends SAMPUIElement {
         documentsLayoutBinding.transport.transportEmpty.setVisibility(8);
     }
 
-    /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-    /* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-    /* compiled from: DocumentScreen.kt */
     @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\b\n\b\u0086\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003j\u0002\b\u0004j\u0002\b\u0005j\u0002\b\u0006j\u0002\b\u0007j\u0002\b\bj\u0002\b\tj\u0002\b\n¨\u0006\u000b"}, d2 = {"Lru/mrlargha/feature/documents/DocumentsScreen$Navigation;", "", "<init>", "(Ljava/lang/String;I)V", "Main", "Licenses", "Health", "Army", "Property", "Transport", "Vip", "documents"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Navigation {
-        private static final /* synthetic */ EnumEntries $ENTRIES;
-        private static final /* synthetic */ Navigation[] $VALUES;
+        private static final EnumEntries $ENTRIES;
+        private static final Navigation[] $VALUES;
         public static final Navigation Main = new Navigation("Main", 0);
         public static final Navigation Licenses = new Navigation("Licenses", 1);
         public static final Navigation Health = new Navigation("Health", 2);
@@ -1767,7 +1777,7 @@ public final class DocumentsScreen extends SAMPUIElement {
         public static final Navigation Transport = new Navigation("Transport", 5);
         public static final Navigation Vip = new Navigation("Vip", 6);
 
-        private static final /* synthetic */ Navigation[] $values() {
+        private static final Navigation[] $values() {
             return new Navigation[]{Main, Licenses, Health, Army, Property, Transport, Vip};
         }
 
@@ -1793,7 +1803,7 @@ public final class DocumentsScreen extends SAMPUIElement {
         }
     }
 
-    @Override // ru.mrlargha.commonui.core.SAMPUIElement
+    @Override
     public void onRemovedFromStore(UIElementEvictionReason reason) {
         Intrinsics.checkNotNullParameter(reason, "reason");
         releaseSoundPool();
@@ -1808,19 +1818,17 @@ public final class DocumentsScreen extends SAMPUIElement {
         this.soundPool.release();
     }
 
-    /* compiled from: DocumentScreen.kt */
     @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\"\n\u0002\u0018\u0002\n\u0002\b\u0003\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0018\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\tH\u0016R\u001a\u0010\n\u001a\b\u0012\u0004\u0012\u00020\f0\u000bX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000e¨\u0006\u000f"}, d2 = {"Lru/mrlargha/feature/documents/DocumentsScreen$Spawner;", "Lru/mrlargha/commonui/core/UIElementAbstractSpawner;", "<init>", "()V", "create", "Lru/mrlargha/commonui/core/SAMPUIElement;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "correctIds", "", "Lru/mrlargha/commonui/core/UIElementID;", "getCorrectIds", "()Ljava/util/Set;", "documents"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Spawner extends UIElementAbstractSpawner {
         private final Set<UIElementID> correctIds = SetsKt.setOf(UIElementID.ARIZONA_DOCUMENTS);
 
-        @Override // ru.mrlargha.commonui.core.UIElementAbstractSpawner
+        @Override
         public SAMPUIElement create(Activity targetActivity, int i) {
             Intrinsics.checkNotNullParameter(targetActivity, "targetActivity");
             return new DocumentsScreen(targetActivity, i);
         }
 
-        @Override // ru.mrlargha.commonui.core.UIElementAbstractSpawner
+        @Override
         public Set<UIElementID> getCorrectIds() {
             return this.correctIds;
         }

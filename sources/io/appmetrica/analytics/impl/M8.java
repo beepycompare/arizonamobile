@@ -7,12 +7,9 @@ import io.appmetrica.analytics.protobuf.nano.InvalidProtocolBufferNanoException;
 import io.appmetrica.analytics.protobuf.nano.MessageNano;
 import io.appmetrica.analytics.protobuf.nano.WireFormatNano;
 import java.io.IOException;
-/* loaded from: classes5.dex */
 public final class M8 extends MessageNano {
     public static volatile M8[] b;
-
-    /* renamed from: a  reason: collision with root package name */
-    public J8 f666a;
+    public J8 f665a;
 
     public M8() {
         a();
@@ -30,29 +27,28 @@ public final class M8 extends MessageNano {
     }
 
     public final M8 a() {
-        this.f666a = null;
+        this.f665a = null;
         this.cachedSize = -1;
         return this;
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
+    @Override
     public final int computeSerializedSize() {
         int computeSerializedSize = super.computeSerializedSize();
-        J8 j8 = this.f666a;
+        J8 j8 = this.f665a;
         return j8 != null ? CodedOutputByteBufferNano.computeMessageSize(1, j8) + computeSerializedSize : computeSerializedSize;
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
+    @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        J8 j8 = this.f666a;
+        J8 j8 = this.f665a;
         if (j8 != null) {
             codedOutputByteBufferNano.writeMessage(1, j8);
         }
         super.writeTo(codedOutputByteBufferNano);
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
-    /* renamed from: a */
+    @Override
     public final M8 mergeFrom(CodedInputByteBufferNano codedInputByteBufferNano) throws IOException {
         while (true) {
             int readTag = codedInputByteBufferNano.readTag();
@@ -63,10 +59,10 @@ public final class M8 extends MessageNano {
                     break;
                 }
             } else {
-                if (this.f666a == null) {
-                    this.f666a = new J8();
+                if (this.f665a == null) {
+                    this.f665a = new J8();
                 }
-                codedInputByteBufferNano.readMessage(this.f666a);
+                codedInputByteBufferNano.readMessage(this.f665a);
             }
         }
         return this;

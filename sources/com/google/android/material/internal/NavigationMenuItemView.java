@@ -24,7 +24,6 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.core.widget.TextViewCompat;
 import com.google.android.material.R;
-/* loaded from: classes4.dex */
 public class NavigationMenuItemView extends ForegroundLinearLayout implements MenuView.ItemView {
     private static final int[] CHECKED_STATE_SET = {16842912};
     private final AccessibilityDelegateCompat accessibilityDelegate;
@@ -39,16 +38,16 @@ public class NavigationMenuItemView extends ForegroundLinearLayout implements Me
     private boolean needsEmptyIcon;
     private final CheckedTextView textView;
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
+    @Override
     public boolean prefersCondensedTitle() {
         return false;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
+    @Override
     public void setShortcut(boolean z, char c) {
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
+    @Override
     public boolean showsIcon() {
         return true;
     }
@@ -64,8 +63,8 @@ public class NavigationMenuItemView extends ForegroundLinearLayout implements Me
     public NavigationMenuItemView(Context context, AttributeSet attributeSet, int i) {
         super(context, attributeSet, i);
         this.isBold = true;
-        AccessibilityDelegateCompat accessibilityDelegateCompat = new AccessibilityDelegateCompat() { // from class: com.google.android.material.internal.NavigationMenuItemView.1
-            @Override // androidx.core.view.AccessibilityDelegateCompat
+        AccessibilityDelegateCompat accessibilityDelegateCompat = new AccessibilityDelegateCompat() {
+            @Override
             public void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
                 super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfoCompat);
                 accessibilityNodeInfoCompat.setCheckable(NavigationMenuItemView.this.checkable);
@@ -81,7 +80,7 @@ public class NavigationMenuItemView extends ForegroundLinearLayout implements Me
         ViewCompat.setAccessibilityDelegate(checkedTextView, accessibilityDelegateCompat);
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
+    @Override
     public void initialize(MenuItemImpl menuItemImpl, int i) {
         this.itemData = menuItemImpl;
         if (menuItemImpl.getItemId() > 0) {
@@ -166,17 +165,17 @@ public class NavigationMenuItemView extends ForegroundLinearLayout implements Me
         return null;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
+    @Override
     public MenuItemImpl getItemData() {
         return this.itemData;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
+    @Override
     public void setTitle(CharSequence charSequence) {
         this.textView.setText(charSequence);
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
+    @Override
     public void setCheckable(boolean z) {
         refreshDrawableState();
         if (this.checkable != z) {
@@ -185,7 +184,7 @@ public class NavigationMenuItemView extends ForegroundLinearLayout implements Me
         }
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
+    @Override
     public void setChecked(boolean z) {
         refreshDrawableState();
         this.textView.setChecked(z);
@@ -193,7 +192,7 @@ public class NavigationMenuItemView extends ForegroundLinearLayout implements Me
         checkedTextView.setTypeface(checkedTextView.getTypeface(), (z && this.isBold) ? 1 : 0);
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
+    @Override
     public void setIcon(Drawable drawable) {
         if (drawable != null) {
             if (this.hasIconTintList) {
@@ -224,7 +223,7 @@ public class NavigationMenuItemView extends ForegroundLinearLayout implements Me
         this.iconSize = i;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected int[] onCreateDrawableState(int i) {
         int[] onCreateDrawableState = super.onCreateDrawableState(i + 1);
         MenuItemImpl menuItemImpl = this.itemData;
@@ -234,8 +233,7 @@ public class NavigationMenuItemView extends ForegroundLinearLayout implements Me
         return onCreateDrawableState;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setIconTintList(ColorStateList colorStateList) {
+    void setIconTintList(ColorStateList colorStateList) {
         this.iconTintList = colorStateList;
         this.hasIconTintList = colorStateList != null;
         MenuItemImpl menuItemImpl = this.itemData;

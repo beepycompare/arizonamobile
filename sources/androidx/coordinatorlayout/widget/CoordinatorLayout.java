@@ -44,7 +44,6 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-/* loaded from: classes2.dex */
 public class CoordinatorLayout extends ViewGroup implements NestedScrollingParent2, NestedScrollingParent3 {
     static final Class<?>[] CONSTRUCTOR_PARAMS;
     static final int EVENT_NESTED_SCROLL = 1;
@@ -78,20 +77,17 @@ public class CoordinatorLayout extends ViewGroup implements NestedScrollingParen
     private final List<View> mTempDependenciesList;
     private final List<View> mTempList1;
 
-    /* loaded from: classes2.dex */
     public interface AttachedBehavior {
         Behavior getBehavior();
     }
 
     @Retention(RetentionPolicy.RUNTIME)
     @Deprecated
-    /* loaded from: classes2.dex */
     public @interface DefaultBehavior {
         Class<? extends Behavior> value();
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes2.dex */
     public @interface DispatchChangeEvent {
     }
 
@@ -197,12 +193,12 @@ public class CoordinatorLayout extends ViewGroup implements NestedScrollingParen
         }
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     public void setOnHierarchyChangeListener(ViewGroup.OnHierarchyChangeListener onHierarchyChangeListener) {
         this.mOnHierarchyChangeListener = onHierarchyChangeListener;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     public void onAttachedToWindow() {
         super.onAttachedToWindow();
         resetTouchBehaviors(false);
@@ -218,7 +214,7 @@ public class CoordinatorLayout extends ViewGroup implements NestedScrollingParen
         this.mIsAttachedToWindow = true;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     public void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         resetTouchBehaviors(false);
@@ -256,7 +252,7 @@ public class CoordinatorLayout extends ViewGroup implements NestedScrollingParen
         return this.mStatusBarBackground;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void drawableStateChanged() {
         super.drawableStateChanged();
         int[] drawableState = getDrawableState();
@@ -266,12 +262,12 @@ public class CoordinatorLayout extends ViewGroup implements NestedScrollingParen
         }
     }
 
-    @Override // android.view.View
+    @Override
     protected boolean verifyDrawable(Drawable drawable) {
         return super.verifyDrawable(drawable) || drawable == this.mStatusBarBackground;
     }
 
-    @Override // android.view.View
+    @Override
     public void setVisibility(int i) {
         super.setVisibility(i);
         boolean z = i == 0;
@@ -392,7 +388,7 @@ public class CoordinatorLayout extends ViewGroup implements NestedScrollingParen
         return z;
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     public boolean onInterceptTouchEvent(MotionEvent motionEvent) {
         int actionMasked = motionEvent.getActionMasked();
         if (actionMasked == 0) {
@@ -406,59 +402,72 @@ public class CoordinatorLayout extends ViewGroup implements NestedScrollingParen
         return performIntercept;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:5:0x0012, code lost:
-        if (r3 != false) goto L20;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0031  */
-    /* JADX WARN: Removed duplicated region for block: B:15:0x0037  */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x004c  */
-    @Override // android.view.View
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public boolean onTouchEvent(MotionEvent motionEvent) {
-        boolean z;
-        boolean onTouchEvent;
-        MotionEvent motionEvent2;
-        int actionMasked = motionEvent.getActionMasked();
-        if (this.mBehaviorTouchView == null) {
-            z = performIntercept(motionEvent, 1);
-        } else {
-            z = false;
-        }
-        Behavior behavior = ((LayoutParams) this.mBehaviorTouchView.getLayoutParams()).getBehavior();
-        if (behavior != null) {
-            onTouchEvent = behavior.onTouchEvent(this, this.mBehaviorTouchView, motionEvent);
-            motionEvent2 = null;
-            if (this.mBehaviorTouchView != null) {
-                onTouchEvent |= super.onTouchEvent(motionEvent);
-            } else if (z) {
-                long uptimeMillis = SystemClock.uptimeMillis();
-                motionEvent2 = MotionEvent.obtain(uptimeMillis, uptimeMillis, 3, 0.0f, 0.0f, 0);
-                super.onTouchEvent(motionEvent2);
-            }
-            if (motionEvent2 != null) {
-                motionEvent2.recycle();
-            }
-            if (actionMasked != 1 || actionMasked == 3) {
-                resetTouchBehaviors(false);
-                return onTouchEvent;
-            }
-            return onTouchEvent;
-        }
-        onTouchEvent = false;
-        motionEvent2 = null;
-        if (this.mBehaviorTouchView != null) {
-        }
-        if (motionEvent2 != null) {
-        }
-        if (actionMasked != 1) {
-        }
-        resetTouchBehaviors(false);
-        return onTouchEvent;
+    public boolean onTouchEvent(android.view.MotionEvent r18) {
+        /*
+            r17 = this;
+            r0 = r17
+            r1 = r18
+            int r2 = r1.getActionMasked()
+            android.view.View r3 = r0.mBehaviorTouchView
+            r4 = 1
+            r5 = 0
+            if (r3 != 0) goto L15
+            boolean r3 = r0.performIntercept(r1, r4)
+            if (r3 == 0) goto L2b
+            goto L16
+        L15:
+            r3 = r5
+        L16:
+            android.view.View r6 = r0.mBehaviorTouchView
+            android.view.ViewGroup$LayoutParams r6 = r6.getLayoutParams()
+            androidx.coordinatorlayout.widget.CoordinatorLayout$LayoutParams r6 = (androidx.coordinatorlayout.widget.CoordinatorLayout.LayoutParams) r6
+            androidx.coordinatorlayout.widget.CoordinatorLayout$Behavior r6 = r6.getBehavior()
+            if (r6 == 0) goto L2b
+            android.view.View r7 = r0.mBehaviorTouchView
+            boolean r6 = r6.onTouchEvent(r0, r7, r1)
+            goto L2c
+        L2b:
+            r6 = r5
+        L2c:
+            android.view.View r7 = r0.mBehaviorTouchView
+            r8 = 0
+            if (r7 != 0) goto L37
+            boolean r1 = super.onTouchEvent(r18)
+            r6 = r6 | r1
+            goto L4a
+        L37:
+            if (r3 == 0) goto L4a
+            long r9 = android.os.SystemClock.uptimeMillis()
+            r15 = 0
+            r16 = 0
+            r13 = 3
+            r14 = 0
+            r11 = r9
+            android.view.MotionEvent r8 = android.view.MotionEvent.obtain(r9, r11, r13, r14, r15, r16)
+            super.onTouchEvent(r8)
+        L4a:
+            if (r8 == 0) goto L4f
+            r8.recycle()
+        L4f:
+            if (r2 == r4) goto L56
+            r1 = 3
+            if (r2 != r1) goto L55
+            goto L56
+        L55:
+            return r6
+        L56:
+            r0.resetTouchBehaviors(r5)
+            return r6
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.coordinatorlayout.widget.CoordinatorLayout.onTouchEvent(android.view.MotionEvent):boolean");
     }
 
-    @Override // android.view.ViewGroup, android.view.ViewParent
+    @Override
     public void requestDisallowInterceptTouchEvent(boolean z) {
         super.requestDisallowInterceptTouchEvent(z);
         if (!z || this.mDisallowInterceptReset) {
@@ -481,7 +490,6 @@ public class CoordinatorLayout extends ViewGroup implements NestedScrollingParen
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     static Behavior parseBehavior(Context context, AttributeSet attributeSet, String str) {
         if (TextUtils.isEmpty(str)) {
             return null;
@@ -573,12 +581,12 @@ public class CoordinatorLayout extends ViewGroup implements NestedScrollingParen
         ViewGroupUtils.getDescendantRect(this, view, rect);
     }
 
-    @Override // android.view.View
+    @Override
     protected int getSuggestedMinimumWidth() {
         return Math.max(super.getSuggestedMinimumWidth(), getPaddingLeft() + getPaddingRight());
     }
 
-    @Override // android.view.View
+    @Override
     protected int getSuggestedMinimumHeight() {
         return Math.max(super.getSuggestedMinimumHeight(), getPaddingTop() + getPaddingBottom());
     }
@@ -587,166 +595,17 @@ public class CoordinatorLayout extends ViewGroup implements NestedScrollingParen
         measureChildWithMargins(view, i, i2, i3, i4);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:43:0x010b  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x012e  */
-    @Override // android.view.View
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    protected void onMeasure(int i, int i2) {
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        Behavior behavior;
-        int i9;
-        int i10;
-        int i11;
-        int i12;
-        int i13;
-        int i14;
-        int i15;
-        int i16;
-        View view;
-        int i17;
-        int i18;
-        int max;
-        CoordinatorLayout coordinatorLayout = this;
-        coordinatorLayout.prepareChildren();
-        coordinatorLayout.ensurePreDrawListener();
-        int paddingLeft = coordinatorLayout.getPaddingLeft();
-        int paddingTop = coordinatorLayout.getPaddingTop();
-        int paddingRight = coordinatorLayout.getPaddingRight();
-        int paddingBottom = coordinatorLayout.getPaddingBottom();
-        int layoutDirection = ViewCompat.getLayoutDirection(coordinatorLayout);
-        boolean z = layoutDirection == 1;
-        int mode = View.MeasureSpec.getMode(i);
-        int size = View.MeasureSpec.getSize(i);
-        int mode2 = View.MeasureSpec.getMode(i2);
-        int size2 = View.MeasureSpec.getSize(i2);
-        int i19 = paddingLeft + paddingRight;
-        int i20 = paddingTop + paddingBottom;
-        int suggestedMinimumWidth = coordinatorLayout.getSuggestedMinimumWidth();
-        int suggestedMinimumHeight = coordinatorLayout.getSuggestedMinimumHeight();
-        boolean z2 = coordinatorLayout.mLastInsets != null && ViewCompat.getFitsSystemWindows(coordinatorLayout);
-        int size3 = coordinatorLayout.mDependencySortedChildren.size();
-        int i21 = 0;
-        int i22 = 0;
-        while (i21 < size3) {
-            View view2 = coordinatorLayout.mDependencySortedChildren.get(i21);
-            int i23 = suggestedMinimumWidth;
-            if (view2.getVisibility() == 8) {
-                i13 = size3;
-                i6 = i21;
-                i14 = paddingLeft;
-                i11 = layoutDirection;
-                suggestedMinimumWidth = i23;
-                i17 = paddingRight;
-            } else {
-                LayoutParams layoutParams = (LayoutParams) view2.getLayoutParams();
-                if (layoutParams.keyline < 0 || mode == 0) {
-                    i3 = suggestedMinimumHeight;
-                } else {
-                    int keyline = coordinatorLayout.getKeyline(layoutParams.keyline);
-                    int absoluteGravity = GravityCompat.getAbsoluteGravity(resolveKeylineGravity(layoutParams.gravity), layoutDirection) & 7;
-                    i3 = suggestedMinimumHeight;
-                    if ((absoluteGravity == 3 && !z) || (absoluteGravity == 5 && z)) {
-                        max = Math.max(0, (size - paddingRight) - keyline);
-                    } else if ((absoluteGravity == 5 && !z) || (absoluteGravity == 3 && z)) {
-                        max = Math.max(0, keyline - paddingLeft);
-                    }
-                    int i24 = i21;
-                    i5 = max;
-                    i4 = i24;
-                    if (z2 || ViewCompat.getFitsSystemWindows(view2)) {
-                        i6 = i4;
-                        i7 = i;
-                        i8 = i2;
-                    } else {
-                        i6 = i4;
-                        i7 = View.MeasureSpec.makeMeasureSpec(size - (coordinatorLayout.mLastInsets.getSystemWindowInsetLeft() + coordinatorLayout.mLastInsets.getSystemWindowInsetRight()), mode);
-                        i8 = View.MeasureSpec.makeMeasureSpec(size2 - (coordinatorLayout.mLastInsets.getSystemWindowInsetTop() + coordinatorLayout.mLastInsets.getSystemWindowInsetBottom()), mode2);
-                    }
-                    behavior = layoutParams.getBehavior();
-                    if (behavior == null) {
-                        i13 = size3;
-                        i16 = i7;
-                        view = view2;
-                        int i25 = i3;
-                        i11 = layoutDirection;
-                        i12 = i25;
-                        i14 = paddingLeft;
-                        i15 = i23;
-                        i17 = paddingRight;
-                        i18 = i22;
-                        int i26 = i8;
-                        boolean onMeasureChild = behavior.onMeasureChild(this, view, i16, i5, i26, 0);
-                        i10 = i5;
-                        i9 = i26;
-                        if (onMeasureChild) {
-                            coordinatorLayout = this;
-                            suggestedMinimumWidth = Math.max(i15, i19 + view.getMeasuredWidth() + layoutParams.leftMargin + layoutParams.rightMargin);
-                            int max2 = Math.max(i12, i20 + view.getMeasuredHeight() + layoutParams.topMargin + layoutParams.bottomMargin);
-                            i22 = View.combineMeasuredStates(i18, view.getMeasuredState());
-                            suggestedMinimumHeight = max2;
-                        }
-                    } else {
-                        int i27 = i5;
-                        i9 = i8;
-                        i10 = i27;
-                        int i28 = i3;
-                        i11 = layoutDirection;
-                        i12 = i28;
-                        i13 = size3;
-                        i14 = paddingLeft;
-                        i15 = i23;
-                        i16 = i7;
-                        view = view2;
-                        i17 = paddingRight;
-                        i18 = i22;
-                    }
-                    int i29 = i16;
-                    int i30 = i10;
-                    View view3 = view;
-                    coordinatorLayout = this;
-                    coordinatorLayout.onMeasureChild(view3, i29, i30, i9, 0);
-                    view = view3;
-                    suggestedMinimumWidth = Math.max(i15, i19 + view.getMeasuredWidth() + layoutParams.leftMargin + layoutParams.rightMargin);
-                    int max22 = Math.max(i12, i20 + view.getMeasuredHeight() + layoutParams.topMargin + layoutParams.bottomMargin);
-                    i22 = View.combineMeasuredStates(i18, view.getMeasuredState());
-                    suggestedMinimumHeight = max22;
-                }
-                i4 = i21;
-                i5 = 0;
-                if (z2) {
-                }
-                i6 = i4;
-                i7 = i;
-                i8 = i2;
-                behavior = layoutParams.getBehavior();
-                if (behavior == null) {
-                }
-                int i292 = i16;
-                int i302 = i10;
-                View view32 = view;
-                coordinatorLayout = this;
-                coordinatorLayout.onMeasureChild(view32, i292, i302, i9, 0);
-                view = view32;
-                suggestedMinimumWidth = Math.max(i15, i19 + view.getMeasuredWidth() + layoutParams.leftMargin + layoutParams.rightMargin);
-                int max222 = Math.max(i12, i20 + view.getMeasuredHeight() + layoutParams.topMargin + layoutParams.bottomMargin);
-                i22 = View.combineMeasuredStates(i18, view.getMeasuredState());
-                suggestedMinimumHeight = max222;
-            }
-            i21 = i6 + 1;
-            paddingLeft = i14;
-            paddingRight = i17;
-            layoutDirection = i11;
-            size3 = i13;
-        }
-        int i31 = i22;
-        coordinatorLayout.setMeasuredDimension(View.resolveSizeAndState(suggestedMinimumWidth, i, (-16777216) & i31), View.resolveSizeAndState(suggestedMinimumHeight, i2, i31 << 16));
+    protected void onMeasure(int r27, int r28) {
+        /*
+            Method dump skipped, instructions count: 414
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.coordinatorlayout.widget.CoordinatorLayout.onMeasure(int, int):void");
     }
 
     private WindowInsetsCompat dispatchApplyWindowInsetsToBehaviors(WindowInsetsCompat windowInsetsCompat) {
@@ -781,7 +640,7 @@ public class CoordinatorLayout extends ViewGroup implements NestedScrollingParen
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
         Behavior behavior;
         int layoutDirection = ViewCompat.getLayoutDirection(this);
@@ -794,7 +653,7 @@ public class CoordinatorLayout extends ViewGroup implements NestedScrollingParen
         }
     }
 
-    @Override // android.view.View
+    @Override
     public void onDraw(Canvas canvas) {
         super.onDraw(canvas);
         if (!this.mDrawStatusBarBackground || this.mStatusBarBackground == null) {
@@ -808,7 +667,7 @@ public class CoordinatorLayout extends ViewGroup implements NestedScrollingParen
         }
     }
 
-    @Override // android.view.View
+    @Override
     public void setFitsSystemWindows(boolean z) {
         super.setFitsSystemWindows(z);
         setupForInsets();
@@ -943,7 +802,7 @@ public class CoordinatorLayout extends ViewGroup implements NestedScrollingParen
         releaseTempRect(acquireTempRect2);
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     protected boolean drawChild(Canvas canvas, View view, long j) {
         LayoutParams layoutParams = (LayoutParams) view.getLayoutParams();
         if (layoutParams.mBehavior != null) {
@@ -1253,13 +1112,12 @@ public class CoordinatorLayout extends ViewGroup implements NestedScrollingParen
         return false;
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     public LayoutParams generateLayoutParams(AttributeSet attributeSet) {
         return new LayoutParams(getContext(), attributeSet);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // android.view.ViewGroup
+    @Override
     public LayoutParams generateLayoutParams(ViewGroup.LayoutParams layoutParams) {
         if (layoutParams instanceof LayoutParams) {
             return new LayoutParams((LayoutParams) layoutParams);
@@ -1270,23 +1128,22 @@ public class CoordinatorLayout extends ViewGroup implements NestedScrollingParen
         return new LayoutParams(layoutParams);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // android.view.ViewGroup
+    @Override
     public LayoutParams generateDefaultLayoutParams() {
         return new LayoutParams(-2, -2);
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     protected boolean checkLayoutParams(ViewGroup.LayoutParams layoutParams) {
         return (layoutParams instanceof LayoutParams) && super.checkLayoutParams(layoutParams);
     }
 
-    @Override // android.view.ViewGroup, android.view.ViewParent, androidx.core.view.NestedScrollingParent
+    @Override
     public boolean onStartNestedScroll(View view, View view2, int i) {
         return onStartNestedScroll(view, view2, i, 0);
     }
 
-    @Override // androidx.core.view.NestedScrollingParent2
+    @Override
     public boolean onStartNestedScroll(View view, View view2, int i, int i2) {
         int childCount = getChildCount();
         boolean z = false;
@@ -1307,12 +1164,12 @@ public class CoordinatorLayout extends ViewGroup implements NestedScrollingParen
         return z;
     }
 
-    @Override // android.view.ViewGroup, android.view.ViewParent, androidx.core.view.NestedScrollingParent
+    @Override
     public void onNestedScrollAccepted(View view, View view2, int i) {
         onNestedScrollAccepted(view, view2, i, 0);
     }
 
-    @Override // androidx.core.view.NestedScrollingParent2
+    @Override
     public void onNestedScrollAccepted(View view, View view2, int i, int i2) {
         CoordinatorLayout coordinatorLayout;
         View view3;
@@ -1350,12 +1207,12 @@ public class CoordinatorLayout extends ViewGroup implements NestedScrollingParen
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.ViewParent, androidx.core.view.NestedScrollingParent
+    @Override
     public void onStopNestedScroll(View view) {
         onStopNestedScroll(view, 0);
     }
 
-    @Override // androidx.core.view.NestedScrollingParent2
+    @Override
     public void onStopNestedScroll(View view, int i) {
         this.mNestedScrollingParentHelper.onStopNestedScroll(view, i);
         int childCount = getChildCount();
@@ -1374,17 +1231,17 @@ public class CoordinatorLayout extends ViewGroup implements NestedScrollingParen
         this.mNestedScrollingTarget = null;
     }
 
-    @Override // android.view.ViewGroup, android.view.ViewParent, androidx.core.view.NestedScrollingParent
+    @Override
     public void onNestedScroll(View view, int i, int i2, int i3, int i4) {
         onNestedScroll(view, i, i2, i3, i4, 0);
     }
 
-    @Override // androidx.core.view.NestedScrollingParent2
+    @Override
     public void onNestedScroll(View view, int i, int i2, int i3, int i4, int i5) {
         onNestedScroll(view, i, i2, i3, i4, 0, this.mNestedScrollingV2ConsumedCompat);
     }
 
-    @Override // androidx.core.view.NestedScrollingParent3
+    @Override
     public void onNestedScroll(View view, int i, int i2, int i3, int i4, int i5, int[] iArr) {
         Behavior behavior;
         int childCount = getChildCount();
@@ -1415,12 +1272,12 @@ public class CoordinatorLayout extends ViewGroup implements NestedScrollingParen
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.ViewParent, androidx.core.view.NestedScrollingParent
+    @Override
     public void onNestedPreScroll(View view, int i, int i2, int[] iArr) {
         onNestedPreScroll(view, i, i2, iArr, 0);
     }
 
-    @Override // androidx.core.view.NestedScrollingParent2
+    @Override
     public void onNestedPreScroll(View view, int i, int i2, int[] iArr, int i3) {
         Behavior behavior;
         int childCount = getChildCount();
@@ -1451,7 +1308,7 @@ public class CoordinatorLayout extends ViewGroup implements NestedScrollingParen
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.ViewParent, androidx.core.view.NestedScrollingParent
+    @Override
     public boolean onNestedFling(View view, float f, float f2, boolean z) {
         Behavior behavior;
         CoordinatorLayout coordinatorLayout;
@@ -1500,7 +1357,7 @@ public class CoordinatorLayout extends ViewGroup implements NestedScrollingParen
         return z3;
     }
 
-    @Override // android.view.ViewGroup, android.view.ViewParent, androidx.core.view.NestedScrollingParent
+    @Override
     public boolean onNestedPreFling(View view, float f, float f2) {
         Behavior behavior;
         CoordinatorLayout coordinatorLayout;
@@ -1540,30 +1397,27 @@ public class CoordinatorLayout extends ViewGroup implements NestedScrollingParen
         return z;
     }
 
-    @Override // android.view.ViewGroup, androidx.core.view.NestedScrollingParent
+    @Override
     public int getNestedScrollAxes() {
         return this.mNestedScrollingParentHelper.getNestedScrollAxes();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public class OnPreDrawListener implements ViewTreeObserver.OnPreDrawListener {
+    class OnPreDrawListener implements ViewTreeObserver.OnPreDrawListener {
         OnPreDrawListener() {
         }
 
-        @Override // android.view.ViewTreeObserver.OnPreDrawListener
+        @Override
         public boolean onPreDraw() {
             CoordinatorLayout.this.onChildViewsChanged(0);
             return true;
         }
     }
 
-    /* loaded from: classes2.dex */
     static class ViewElevationComparator implements Comparator<View> {
         ViewElevationComparator() {
         }
 
-        @Override // java.util.Comparator
+        @Override
         public int compare(View view, View view2) {
             float z = ViewCompat.getZ(view);
             float z2 = ViewCompat.getZ(view2);
@@ -1574,7 +1428,6 @@ public class CoordinatorLayout extends ViewGroup implements NestedScrollingParen
         }
     }
 
-    /* loaded from: classes2.dex */
     public static abstract class Behavior<V extends View> {
         public boolean getInsetDodgeRect(CoordinatorLayout coordinatorLayout, V v, Rect rect) {
             return false;
@@ -1722,7 +1575,6 @@ public class CoordinatorLayout extends ViewGroup implements NestedScrollingParen
         }
     }
 
-    /* loaded from: classes2.dex */
     public static class LayoutParams extends ViewGroup.MarginLayoutParams {
         public int anchorGravity;
         public int dodgeInsetEdges;
@@ -2002,19 +1854,18 @@ public class CoordinatorLayout extends ViewGroup implements NestedScrollingParen
         }
     }
 
-    /* loaded from: classes2.dex */
     private class HierarchyChangeListener implements ViewGroup.OnHierarchyChangeListener {
         HierarchyChangeListener() {
         }
 
-        @Override // android.view.ViewGroup.OnHierarchyChangeListener
+        @Override
         public void onChildViewAdded(View view, View view2) {
             if (CoordinatorLayout.this.mOnHierarchyChangeListener != null) {
                 CoordinatorLayout.this.mOnHierarchyChangeListener.onChildViewAdded(view, view2);
             }
         }
 
-        @Override // android.view.ViewGroup.OnHierarchyChangeListener
+        @Override
         public void onChildViewRemoved(View view, View view2) {
             CoordinatorLayout.this.onChildViewsChanged(2);
             if (CoordinatorLayout.this.mOnHierarchyChangeListener != null) {
@@ -2023,7 +1874,7 @@ public class CoordinatorLayout extends ViewGroup implements NestedScrollingParen
         }
     }
 
-    @Override // android.view.View
+    @Override
     protected void onRestoreInstanceState(Parcelable parcelable) {
         Parcelable parcelable2;
         if (!(parcelable instanceof SavedState)) {
@@ -2044,7 +1895,7 @@ public class CoordinatorLayout extends ViewGroup implements NestedScrollingParen
         }
     }
 
-    @Override // android.view.View
+    @Override
     protected Parcelable onSaveInstanceState() {
         Parcelable onSaveInstanceState;
         SavedState savedState = new SavedState(super.onSaveInstanceState());
@@ -2062,7 +1913,7 @@ public class CoordinatorLayout extends ViewGroup implements NestedScrollingParen
         return savedState;
     }
 
-    @Override // android.view.ViewGroup, android.view.ViewParent
+    @Override
     public boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
         Behavior behavior = ((LayoutParams) view.getLayoutParams()).getBehavior();
         if (behavior == null || !behavior.onRequestChildRectangleOnScreen(this, view, rect, z)) {
@@ -2074,8 +1925,8 @@ public class CoordinatorLayout extends ViewGroup implements NestedScrollingParen
     private void setupForInsets() {
         if (ViewCompat.getFitsSystemWindows(this)) {
             if (this.mApplyWindowInsetsListener == null) {
-                this.mApplyWindowInsetsListener = new OnApplyWindowInsetsListener() { // from class: androidx.coordinatorlayout.widget.CoordinatorLayout.1
-                    @Override // androidx.core.view.OnApplyWindowInsetsListener
+                this.mApplyWindowInsetsListener = new OnApplyWindowInsetsListener() {
+                    @Override
                     public WindowInsetsCompat onApplyWindowInsets(View view, WindowInsetsCompat windowInsetsCompat) {
                         return CoordinatorLayout.this.setWindowInsets(windowInsetsCompat);
                     }
@@ -2088,22 +1939,19 @@ public class CoordinatorLayout extends ViewGroup implements NestedScrollingParen
         ViewCompat.setOnApplyWindowInsetsListener(this, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    /* loaded from: classes2.dex */
-    public static class SavedState extends AbsSavedState {
-        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.ClassLoaderCreator<SavedState>() { // from class: androidx.coordinatorlayout.widget.CoordinatorLayout.SavedState.1
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.ClassLoaderCreator
+    protected static class SavedState extends AbsSavedState {
+        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.ClassLoaderCreator<SavedState>() {
+            @Override
             public SavedState createFromParcel(Parcel parcel, ClassLoader classLoader) {
                 return new SavedState(parcel, classLoader);
             }
 
-            @Override // android.os.Parcelable.Creator
+            @Override
             public SavedState createFromParcel(Parcel parcel) {
                 return new SavedState(parcel, null);
             }
 
-            @Override // android.os.Parcelable.Creator
+            @Override
             public SavedState[] newArray(int i) {
                 return new SavedState[i];
             }
@@ -2126,7 +1974,7 @@ public class CoordinatorLayout extends ViewGroup implements NestedScrollingParen
             super(parcelable);
         }
 
-        @Override // androidx.customview.view.AbsSavedState, android.os.Parcelable
+        @Override
         public void writeToParcel(Parcel parcel, int i) {
             super.writeToParcel(parcel, i);
             SparseArray<Parcelable> sparseArray = this.behaviorStates;

@@ -34,7 +34,6 @@ import com.google.android.material.math.MathUtils;
 import java.util.ArrayList;
 import java.util.List;
 @Deprecated
-/* loaded from: classes4.dex */
 public abstract class FabTransformationBehavior extends ExpandableTransformationBehavior {
     private float dependencyOriginalTranslationX;
     private float dependencyOriginalTranslationY;
@@ -42,13 +41,6 @@ public abstract class FabTransformationBehavior extends ExpandableTransformation
     private final Rect tmpRect;
     private final RectF tmpRectF1;
     private final RectF tmpRectF2;
-
-    /* JADX INFO: Access modifiers changed from: protected */
-    /* loaded from: classes4.dex */
-    public static class FabTransformationSpec {
-        public Positioning positioning;
-        public MotionSpec timings;
-    }
 
     protected abstract FabTransformationSpec onCreateMotionSpec(Context context, boolean z);
 
@@ -67,7 +59,7 @@ public abstract class FabTransformationBehavior extends ExpandableTransformation
         this.tmpArray = new int[2];
     }
 
-    @Override // com.google.android.material.transformation.ExpandableBehavior, androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
+    @Override
     public boolean layoutDependsOn(CoordinatorLayout coordinatorLayout, View view, View view2) {
         if (view.getVisibility() == 8) {
             throw new IllegalStateException("This behavior cannot be attached to a GONE view. Set the view to INVISIBLE instead.");
@@ -79,14 +71,14 @@ public abstract class FabTransformationBehavior extends ExpandableTransformation
         return false;
     }
 
-    @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
+    @Override
     public void onAttachedToLayoutParams(CoordinatorLayout.LayoutParams layoutParams) {
         if (layoutParams.dodgeInsetEdges == 0) {
             layoutParams.dodgeInsetEdges = 80;
         }
     }
 
-    @Override // com.google.android.material.transformation.ExpandableTransformationBehavior
+    @Override
     protected AnimatorSet onCreateExpandedStateChangeAnimation(final View view, final View view2, final boolean z, boolean z2) {
         FabTransformationSpec onCreateMotionSpec = onCreateMotionSpec(view2.getContext(), z);
         if (z) {
@@ -107,8 +99,8 @@ public abstract class FabTransformationBehavior extends ExpandableTransformation
         createChildrenFadeAnimation(view, view2, z, z2, onCreateMotionSpec, arrayList, arrayList2);
         AnimatorSet animatorSet = new AnimatorSet();
         AnimatorSetCompat.playTogether(animatorSet, arrayList);
-        animatorSet.addListener(new AnimatorListenerAdapter() { // from class: com.google.android.material.transformation.FabTransformationBehavior.1
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        animatorSet.addListener(new AnimatorListenerAdapter() {
+            @Override
             public void onAnimationStart(Animator animator) {
                 if (z) {
                     view2.setVisibility(0);
@@ -117,7 +109,7 @@ public abstract class FabTransformationBehavior extends ExpandableTransformation
                 }
             }
 
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+            @Override
             public void onAnimationEnd(Animator animator) {
                 if (z) {
                     return;
@@ -220,21 +212,21 @@ public abstract class FabTransformationBehavior extends ExpandableTransformation
             } else {
                 ofInt = ObjectAnimator.ofInt(drawable, DrawableAlphaProperty.DRAWABLE_ALPHA_COMPAT, 255);
             }
-            ofInt.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.google.android.material.transformation.FabTransformationBehavior.2
-                @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+            ofInt.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+                @Override
                 public void onAnimationUpdate(ValueAnimator valueAnimator) {
                     view2.invalidate();
                 }
             });
             fabTransformationSpec.timings.getTiming("iconFade").apply(ofInt);
             list.add(ofInt);
-            list2.add(new AnimatorListenerAdapter() { // from class: com.google.android.material.transformation.FabTransformationBehavior.3
-                @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+            list2.add(new AnimatorListenerAdapter() {
+                @Override
                 public void onAnimationStart(Animator animator) {
                     circularRevealWidget.setCircularRevealOverlayDrawable(drawable);
                 }
 
-                @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+                @Override
                 public void onAnimationEnd(Animator animator) {
                     circularRevealWidget.setCircularRevealOverlayDrawable(null);
                 }
@@ -259,8 +251,8 @@ public abstract class FabTransformationBehavior extends ExpandableTransformation
                     width = circularRevealWidget.getRevealInfo().radius;
                 }
                 animator = CircularRevealCompat.createCircularReveal(circularRevealWidget, calculateRevealCenterX, calculateRevealCenterY, MathUtils.distanceToFurthestCorner(calculateRevealCenterX, calculateRevealCenterY, 0.0f, 0.0f, f, f2));
-                animator.addListener(new AnimatorListenerAdapter() { // from class: com.google.android.material.transformation.FabTransformationBehavior.4
-                    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+                animator.addListener(new AnimatorListenerAdapter() {
+                    @Override
                     public void onAnimationEnd(Animator animator2) {
                         CircularRevealWidget.RevealInfo revealInfo = circularRevealWidget.getRevealInfo();
                         revealInfo.radius = Float.MAX_VALUE;
@@ -487,6 +479,14 @@ public abstract class FabTransformationBehavior extends ExpandableTransformation
             createCircularReveal.setStartDelay(j4);
             createCircularReveal.setDuration(j3 - j4);
             list.add(createCircularReveal);
+        }
+    }
+
+    protected static class FabTransformationSpec {
+        public Positioning positioning;
+        public MotionSpec timings;
+
+        protected FabTransformationSpec() {
         }
     }
 }

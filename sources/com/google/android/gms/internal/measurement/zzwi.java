@@ -2,8 +2,6 @@ package com.google.android.gms.internal.measurement;
 
 import com.google.common.util.concurrent.ListenableFuture;
 import com.google.common.util.concurrent.MoreExecutors;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzwi implements Runnable, zzwt {
     private zzws zza;
     private final boolean zzb = zzrn.zza(Thread.currentThread());
@@ -11,8 +9,7 @@ public final class zzwi implements Runnable, zzwt {
     private boolean zzd;
     private boolean zze;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzwi(zzws zzwsVar, boolean z) {
+    zzwi(zzws zzwsVar, boolean z) {
         this.zze = false;
         this.zza = zzwsVar;
         this.zze = z;
@@ -38,7 +35,7 @@ public final class zzwi implements Runnable, zzwt {
         throw new IllegalStateException("Signal is already attached to future");
     }
 
-    @Override // java.lang.Runnable
+    @Override
     public final void run() {
         if (!this.zzc && this.zzd) {
             zzb();
@@ -47,7 +44,7 @@ public final class zzwi implements Runnable, zzwt {
         zzrn.zzb().post(zzwh.zza);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzwt, java.io.Closeable, java.lang.AutoCloseable
+    @Override
     public final void close() {
         zzws zzwsVar = this.zza;
         try {

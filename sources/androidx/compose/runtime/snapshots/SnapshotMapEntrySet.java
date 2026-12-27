@@ -18,35 +18,32 @@ import kotlin.collections.MapsKt;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.TypeIntrinsics;
 import kotlin.ranges.RangesKt;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: SnapshotStateMap.kt */
 @Metadata(d1 = {"\u00006\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0010'\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0001\n\u0002\b\u0003\n\u0002\u0010\u001e\n\u0000\n\u0002\u0010)\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0005\b\u0002\u0018\u0000*\u0004\b\u0000\u0010\u0001*\u0004\b\u0001\u0010\u00022 \u0012\u0004\u0012\u0002H\u0001\u0012\u0004\u0012\u0002H\u0002\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u0002H\u0001\u0012\u0004\u0012\u0002H\u00020\u00040\u0003B\u001b\u0012\u0012\u0010\u0005\u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\u0006¢\u0006\u0004\b\u0007\u0010\bJ\u001c\u0010\t\u001a\u00020\n2\u0012\u0010\u000b\u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\u0004H\u0016J\"\u0010\f\u001a\u00020\n2\u0018\u0010\r\u001a\u0014\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\u00040\u000eH\u0016J\u001b\u0010\u000f\u001a\u0014\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\u00040\u0010H\u0096\u0002J\u001c\u0010\u0011\u001a\u00020\u00122\u0012\u0010\u000b\u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\u0004H\u0016J\"\u0010\u0013\u001a\u00020\u00122\u0018\u0010\r\u001a\u0014\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\u00040\u000eH\u0016J\"\u0010\u0014\u001a\u00020\u00122\u0018\u0010\r\u001a\u0014\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\u00040\u000eH\u0016J\u001d\u0010\u0015\u001a\u00020\u00122\u0012\u0010\u000b\u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\u0004H\u0096\u0002J\"\u0010\u0016\u001a\u00020\u00122\u0018\u0010\r\u001a\u0014\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\u00040\u000eH\u0016¨\u0006\u0017"}, d2 = {"Landroidx/compose/runtime/snapshots/SnapshotMapEntrySet;", "K", ExifInterface.GPS_MEASUREMENT_INTERRUPTED, "Landroidx/compose/runtime/snapshots/SnapshotMapSet;", "", "map", "Landroidx/compose/runtime/snapshots/SnapshotStateMap;", "<init>", "(Landroidx/compose/runtime/snapshots/SnapshotStateMap;)V", "add", "", "element", "addAll", "elements", "", "iterator", "", "remove", "", "removeAll", "retainAll", "contains", "containsAll", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class SnapshotMapEntrySet<K, V> extends SnapshotMapSet<K, V, Map.Entry<K, V>> {
+final class SnapshotMapEntrySet<K, V> extends SnapshotMapSet<K, V, Map.Entry<K, V>> {
     public SnapshotMapEntrySet(SnapshotStateMap<K, V> snapshotStateMap) {
         super(snapshotStateMap);
     }
 
-    @Override // java.util.Set, java.util.Collection
-    public /* bridge */ /* synthetic */ boolean add(Object obj) {
+    @Override
+    public boolean add(Object obj) {
         return ((Boolean) add((Map.Entry) ((Map.Entry) obj))).booleanValue();
     }
 
-    @Override // java.util.Set, java.util.Collection
-    public /* bridge */ /* synthetic */ boolean addAll(Collection collection) {
+    @Override
+    public boolean addAll(Collection collection) {
         return ((Boolean) addAll(collection)).booleanValue();
     }
 
-    @Override // java.util.Set, java.util.Collection
-    public final /* bridge */ boolean contains(Object obj) {
+    @Override
+    public final boolean contains(Object obj) {
         if (TypeIntrinsics.isMutableMapEntry(obj)) {
             return contains((Map.Entry) ((Map.Entry) obj));
         }
         return false;
     }
 
-    @Override // java.util.Set, java.util.Collection
-    public final /* bridge */ boolean remove(Object obj) {
+    @Override
+    public final boolean remove(Object obj) {
         if (TypeIntrinsics.isMutableMapEntry(obj)) {
             return remove((Map.Entry) ((Map.Entry) obj));
         }
@@ -58,13 +55,13 @@ public final class SnapshotMapEntrySet<K, V> extends SnapshotMapSet<K, V, Map.En
         throw new KotlinNothingValueException();
     }
 
-    @Override // java.util.Set, java.util.Collection
+    @Override
     public Void addAll(Collection<? extends Map.Entry<K, V>> collection) {
         SnapshotStateMapKt.unsupported();
         throw new KotlinNothingValueException();
     }
 
-    @Override // java.util.Set, java.util.Collection, java.lang.Iterable
+    @Override
     public Iterator<Map.Entry<K, V>> iterator() {
         return new StateMapMutableEntriesIterator(getMap(), ((ImmutableSet) getMap().getReadable$runtime().getMap$runtime().entrySet()).iterator());
     }
@@ -73,7 +70,7 @@ public final class SnapshotMapEntrySet<K, V> extends SnapshotMapSet<K, V, Map.En
         return getMap().remove(entry.getKey()) != null;
     }
 
-    @Override // java.util.Set, java.util.Collection
+    @Override
     public boolean removeAll(Collection<?> collection) {
         Iterator<?> it = collection.iterator();
         while (true) {
@@ -87,8 +84,7 @@ public final class SnapshotMapEntrySet<K, V> extends SnapshotMapSet<K, V, Map.En
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // java.util.Set, java.util.Collection
+    @Override
     public boolean retainAll(Collection<?> collection) {
         Object obj;
         PersistentMap<K, V> map$runtime;
@@ -146,7 +142,7 @@ public final class SnapshotMapEntrySet<K, V> extends SnapshotMapSet<K, V, Map.En
         return Intrinsics.areEqual(getMap().get(entry.getKey()), entry.getValue());
     }
 
-    @Override // java.util.Set, java.util.Collection
+    @Override
     public boolean containsAll(Collection<?> collection) {
         Collection<?> collection2 = collection;
         if ((collection2 instanceof Collection) && collection2.isEmpty()) {

@@ -16,17 +16,14 @@ import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.math.MathKt;
-/* compiled from: TimePickerDialog.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 final class TimePickerDialogKt$TimePickerCustomLayout$measurePolicy$1$1 implements MeasurePolicy {
     public static final TimePickerDialogKt$TimePickerCustomLayout$measurePolicy$1$1 INSTANCE = new TimePickerDialogKt$TimePickerCustomLayout$measurePolicy$1$1();
 
     TimePickerDialogKt$TimePickerCustomLayout$measurePolicy$1$1() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit measure_3p2s80s$lambda$3(boolean z, int i, Placeable placeable, int i2, Placeable placeable2, int i3, int i4, int i5, MeasureScope measureScope, Placeable placeable3, int i6, int i7, int i8, int i9, Placeable.PlacementScope placementScope) {
+    static final Unit measure_3p2s80s$lambda$3(boolean z, int i, Placeable placeable, int i2, Placeable placeable2, int i3, int i4, int i5, MeasureScope measureScope, Placeable placeable3, int i6, int i7, int i8, int i9, Placeable.PlacementScope placementScope) {
         if (z) {
             int height = i4 - ((((i + placeable.getHeight()) + i2) + placeable2.getHeight()) + i3);
             int i10 = i4 >= i5 ? measureScope.mo428roundToPx0680j_4(Dp.m8160constructorimpl(16.0f)) : 0;
@@ -44,8 +41,7 @@ final class TimePickerDialogKt$TimePickerCustomLayout$measurePolicy$1$1 implemen
         return Unit.INSTANCE;
     }
 
-    @Override // androidx.compose.ui.layout.MeasurePolicy
-    /* renamed from: measure-3p2s80s */
+    @Override
     public final MeasureResult mo41measure3p2s80s(final MeasureScope measureScope, List<? extends Measurable> list, long j) {
         int i;
         boolean z;
@@ -102,8 +98,8 @@ final class TimePickerDialogKt$TimePickerCustomLayout$measurePolicy$1$1 implemen
                                     height = mo6818measureBRTryo03.getHeight() + i11 + mo6818measureBRTryo0.getHeight() + mo6818measureBRTryo02.getHeight() + i;
                                 }
                                 final int i14 = height;
-                                return MeasureScope.layout$default(measureScope, i13, i14, null, new Function1() { // from class: androidx.compose.material3.TimePickerDialogKt$TimePickerCustomLayout$measurePolicy$1$1$$ExternalSyntheticLambda0
-                                    @Override // kotlin.jvm.functions.Function1
+                                return MeasureScope.layout$default(measureScope, i13, i14, null, new Function1() {
+                                    @Override
                                     public final Object invoke(Object obj) {
                                         return TimePickerDialogKt$TimePickerCustomLayout$measurePolicy$1$1.measure_3p2s80s$lambda$3(z2, i8, mo6818measureBRTryo0, i9, mo6818measureBRTryo02, i10, i14, i6, measureScope, mo6818measureBRTryo03, i7, i5, i11, i13, (Placeable.PlacementScope) obj);
                                     }

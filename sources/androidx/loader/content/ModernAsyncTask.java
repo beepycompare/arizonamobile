@@ -19,7 +19,6 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
-/* loaded from: classes2.dex */
 abstract class ModernAsyncTask<Params, Progress, Result> {
     private static final int CORE_POOL_SIZE = 5;
     private static final int KEEP_ALIVE = 1;
@@ -38,7 +37,6 @@ abstract class ModernAsyncTask<Params, Progress, Result> {
     final AtomicBoolean mCancelled = new AtomicBoolean();
     final AtomicBoolean mTaskInvoked = new AtomicBoolean();
 
-    /* loaded from: classes2.dex */
     public enum Status {
         PENDING,
         RUNNING,
@@ -60,10 +58,10 @@ abstract class ModernAsyncTask<Params, Progress, Result> {
     }
 
     static {
-        ThreadFactory threadFactory = new ThreadFactory() { // from class: androidx.loader.content.ModernAsyncTask.1
+        ThreadFactory threadFactory = new ThreadFactory() {
             private final AtomicInteger mCount = new AtomicInteger(1);
 
-            @Override // java.util.concurrent.ThreadFactory
+            @Override
             public Thread newThread(Runnable runnable) {
                 return new Thread(runnable, "ModernAsyncTask #" + this.mCount.getAndIncrement());
             }
@@ -91,10 +89,9 @@ abstract class ModernAsyncTask<Params, Progress, Result> {
         sDefaultExecutor = executor;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ModernAsyncTask() {
-        WorkerRunnable<Params, Result> workerRunnable = new WorkerRunnable<Params, Result>() { // from class: androidx.loader.content.ModernAsyncTask.2
-            @Override // java.util.concurrent.Callable
+    ModernAsyncTask() {
+        WorkerRunnable<Params, Result> workerRunnable = new WorkerRunnable<Params, Result>() {
+            @Override
             public Result call() throws Exception {
                 ModernAsyncTask.this.mTaskInvoked.set(true);
                 Result result = null;
@@ -108,8 +105,8 @@ abstract class ModernAsyncTask<Params, Progress, Result> {
             }
         };
         this.mWorker = workerRunnable;
-        this.mFuture = new FutureTask<Result>(workerRunnable) { // from class: androidx.loader.content.ModernAsyncTask.3
-            @Override // java.util.concurrent.FutureTask
+        this.mFuture = new FutureTask<Result>(workerRunnable) {
+            @Override
             protected void done() {
                 try {
                     ModernAsyncTask.this.postResultIfNotInvoked(get());
@@ -167,11 +164,8 @@ abstract class ModernAsyncTask<Params, Progress, Result> {
         return executeOnExecutor(sDefaultExecutor, paramsArr);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: androidx.loader.content.ModernAsyncTask$4  reason: invalid class name */
-    /* loaded from: classes2.dex */
-    public static /* synthetic */ class AnonymousClass4 {
-        static final /* synthetic */ int[] $SwitchMap$androidx$loader$content$ModernAsyncTask$Status;
+    static class AnonymousClass4 {
+        static final int[] $SwitchMap$androidx$loader$content$ModernAsyncTask$Status;
 
         static {
             int[] iArr = new int[Status.values().length];
@@ -225,15 +219,12 @@ abstract class ModernAsyncTask<Params, Progress, Result> {
         this.mStatus = Status.FINISHED;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class InternalHandler extends Handler {
+    private static class InternalHandler extends Handler {
         InternalHandler() {
             super(Looper.getMainLooper());
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // android.os.Handler
+        @Override
         public void handleMessage(Message message) {
             AsyncTaskResult asyncTaskResult = (AsyncTaskResult) message.obj;
             int i = message.what;
@@ -246,18 +237,14 @@ abstract class ModernAsyncTask<Params, Progress, Result> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static abstract class WorkerRunnable<Params, Result> implements Callable<Result> {
+    private static abstract class WorkerRunnable<Params, Result> implements Callable<Result> {
         Params[] mParams;
 
         WorkerRunnable() {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class AsyncTaskResult<Data> {
+    private static class AsyncTaskResult<Data> {
         final Data[] mData;
         final ModernAsyncTask mTask;
 

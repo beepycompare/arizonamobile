@@ -4,7 +4,6 @@ import androidx.media3.common.ColorInfo;
 import androidx.media3.common.Format;
 import androidx.media3.common.MimeTypes;
 import androidx.media3.common.util.CodecSpecificDataUtil;
-import androidx.media3.common.util.Log;
 import com.google.common.base.Ascii;
 import com.google.common.base.Preconditions;
 import com.google.common.collect.ImmutableList;
@@ -16,7 +15,6 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
 import java.util.Objects;
-/* loaded from: classes3.dex */
 public final class NalUnitUtil {
     public static final int EXTENDED_SAR = 255;
     public static final int H264_NAL_UNIT_TYPE_AUD = 9;
@@ -84,7 +82,6 @@ public final class NalUnitUtil {
         return (i == 1 || i == 9 || i == 14) ? false : true;
     }
 
-    /* loaded from: classes3.dex */
     public static final class SpsData {
         public final int bitDepthChromaMinus8;
         public final int bitDepthLumaMinus8;
@@ -131,7 +128,6 @@ public final class NalUnitUtil {
         }
     }
 
-    /* loaded from: classes3.dex */
     public static final class H265NalHeader {
         public final int layerId;
         public final int nalUnitType;
@@ -144,7 +140,6 @@ public final class NalUnitUtil {
         }
     }
 
-    /* loaded from: classes3.dex */
     public static final class H265LayerInfo {
         public final int layerIdInVps;
         public final int viewId;
@@ -155,7 +150,6 @@ public final class NalUnitUtil {
         }
     }
 
-    /* loaded from: classes3.dex */
     public static final class H265ProfileTierLevel {
         public final int[] constraintBytes;
         public final int generalLevelIdc;
@@ -174,7 +168,6 @@ public final class NalUnitUtil {
         }
     }
 
-    /* loaded from: classes3.dex */
     public static final class H265ProfileTierLevelsAndIndices {
         public final int[] indices;
         public final ImmutableList<H265ProfileTierLevel> profileTierLevels;
@@ -185,7 +178,6 @@ public final class NalUnitUtil {
         }
     }
 
-    /* loaded from: classes3.dex */
     public static final class H265RepFormat {
         public final int bitDepthChromaMinus8;
         public final int bitDepthLumaMinus8;
@@ -202,7 +194,6 @@ public final class NalUnitUtil {
         }
     }
 
-    /* loaded from: classes3.dex */
     public static final class H265RepFormatsAndIndices {
         public final int[] indices;
         public final ImmutableList<H265RepFormat> repFormats;
@@ -213,7 +204,6 @@ public final class NalUnitUtil {
         }
     }
 
-    /* loaded from: classes3.dex */
     public static final class H265VideoSignalInfo {
         public final int colorRange;
         public final int colorSpace;
@@ -226,7 +216,6 @@ public final class NalUnitUtil {
         }
     }
 
-    /* loaded from: classes3.dex */
     public static final class H265VideoSignalInfosAndIndices {
         public final int[] indices;
         public final ImmutableList<H265VideoSignalInfo> videoSignalInfos;
@@ -237,7 +226,6 @@ public final class NalUnitUtil {
         }
     }
 
-    /* loaded from: classes3.dex */
     public static final class H265VpsData {
         public final ImmutableList<H265LayerInfo> layerInfos;
         public final H265NalHeader nalHeader;
@@ -254,7 +242,6 @@ public final class NalUnitUtil {
         }
     }
 
-    /* loaded from: classes3.dex */
     public static final class H265SpsData {
         public final int bitDepthChromaMinus8;
         public final int bitDepthLumaMinus8;
@@ -293,7 +280,6 @@ public final class NalUnitUtil {
         }
     }
 
-    /* loaded from: classes3.dex */
     public static final class PpsData {
         public final boolean bottomFieldPicOrderInFramePresentFlag;
         public final int picParameterSetId;
@@ -306,7 +292,6 @@ public final class NalUnitUtil {
         }
     }
 
-    /* loaded from: classes3.dex */
     public static final class H265Sei3dRefDisplayInfoData {
         public final int exponentRefDisplayWidth;
         public final int exponentRefViewingDist;
@@ -488,239 +473,16 @@ public final class NalUnitUtil {
         return parseSpsNalUnitPayload(bArr, i + 1, i2);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:112:0x01e7  */
-    /* JADX WARN: Removed duplicated region for block: B:115:0x01f3  */
-    /* JADX WARN: Removed duplicated region for block: B:118:0x01fe  */
-    /* JADX WARN: Removed duplicated region for block: B:121:0x0207  */
-    /* JADX WARN: Removed duplicated region for block: B:127:0x021a  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static SpsData parseSpsNalUnitPayload(byte[] bArr, int i, int i2) {
-        int readUnsignedExpGolombCodedInt;
-        boolean readBit;
-        int readUnsignedExpGolombCodedInt2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        boolean z;
-        int i7;
-        int i8;
-        int i9;
-        int i10;
-        float f;
-        int i11;
-        int i12;
-        int i13;
-        boolean z2;
-        int i14;
-        int i15;
-        int i16;
-        boolean readBit2;
-        boolean readBit3;
-        int i17;
-        int i18;
-        ParsableNalUnitBitArray parsableNalUnitBitArray = new ParsableNalUnitBitArray(bArr, i, i2);
-        int readBits = parsableNalUnitBitArray.readBits(8);
-        int readBits2 = parsableNalUnitBitArray.readBits(8);
-        int readBits3 = parsableNalUnitBitArray.readBits(8);
-        int readUnsignedExpGolombCodedInt3 = parsableNalUnitBitArray.readUnsignedExpGolombCodedInt();
-        if (readBits == 100 || readBits == 110 || readBits == 122 || readBits == 244 || readBits == 44 || readBits == 83 || readBits == 86 || readBits == 118 || readBits == 128 || readBits == 138) {
-            readUnsignedExpGolombCodedInt = parsableNalUnitBitArray.readUnsignedExpGolombCodedInt();
-            readBit = readUnsignedExpGolombCodedInt == 3 ? parsableNalUnitBitArray.readBit() : false;
-            readUnsignedExpGolombCodedInt2 = parsableNalUnitBitArray.readUnsignedExpGolombCodedInt();
-            int readUnsignedExpGolombCodedInt4 = parsableNalUnitBitArray.readUnsignedExpGolombCodedInt();
-            parsableNalUnitBitArray.skipBit();
-            if (parsableNalUnitBitArray.readBit()) {
-                int i19 = readUnsignedExpGolombCodedInt != 3 ? 8 : 12;
-                i3 = 16;
-                int i20 = 0;
-                while (i20 < i19) {
-                    if (parsableNalUnitBitArray.readBit()) {
-                        skipScalingList(parsableNalUnitBitArray, i20 < 6 ? 16 : 64);
-                    }
-                    i20++;
-                }
-            } else {
-                i3 = 16;
-            }
-            i4 = readUnsignedExpGolombCodedInt4;
-        } else {
-            readUnsignedExpGolombCodedInt = 1;
-            i3 = 16;
-            i4 = 0;
-            readBit = false;
-            readUnsignedExpGolombCodedInt2 = 0;
-        }
-        int readUnsignedExpGolombCodedInt5 = parsableNalUnitBitArray.readUnsignedExpGolombCodedInt() + 4;
-        int readUnsignedExpGolombCodedInt6 = parsableNalUnitBitArray.readUnsignedExpGolombCodedInt();
-        if (readUnsignedExpGolombCodedInt6 == 0) {
-            i7 = parsableNalUnitBitArray.readUnsignedExpGolombCodedInt() + 4;
-            i5 = readBits;
-            i6 = readUnsignedExpGolombCodedInt6;
-            z = false;
-        } else {
-            if (readUnsignedExpGolombCodedInt6 == 1) {
-                boolean readBit4 = parsableNalUnitBitArray.readBit();
-                parsableNalUnitBitArray.readSignedExpGolombCodedInt();
-                parsableNalUnitBitArray.readSignedExpGolombCodedInt();
-                i5 = readBits;
-                long readUnsignedExpGolombCodedInt7 = parsableNalUnitBitArray.readUnsignedExpGolombCodedInt();
-                i6 = readUnsignedExpGolombCodedInt6;
-                for (int i21 = 0; i21 < readUnsignedExpGolombCodedInt7; i21++) {
-                    parsableNalUnitBitArray.readUnsignedExpGolombCodedInt();
-                }
-                z = readBit4;
-            } else {
-                i5 = readBits;
-                i6 = readUnsignedExpGolombCodedInt6;
-                z = false;
-            }
-            i7 = 0;
-        }
-        int readUnsignedExpGolombCodedInt8 = parsableNalUnitBitArray.readUnsignedExpGolombCodedInt();
-        parsableNalUnitBitArray.skipBit();
-        int readUnsignedExpGolombCodedInt9 = parsableNalUnitBitArray.readUnsignedExpGolombCodedInt() + 1;
-        boolean readBit5 = parsableNalUnitBitArray.readBit();
-        int readUnsignedExpGolombCodedInt10 = (2 - (readBit5 ? 1 : 0)) * (parsableNalUnitBitArray.readUnsignedExpGolombCodedInt() + 1);
-        if (!readBit5) {
-            parsableNalUnitBitArray.skipBit();
-        }
-        parsableNalUnitBitArray.skipBit();
-        int i22 = readUnsignedExpGolombCodedInt9 * 16;
-        int i23 = readUnsignedExpGolombCodedInt10 * 16;
-        if (parsableNalUnitBitArray.readBit()) {
-            int readUnsignedExpGolombCodedInt11 = parsableNalUnitBitArray.readUnsignedExpGolombCodedInt();
-            int readUnsignedExpGolombCodedInt12 = parsableNalUnitBitArray.readUnsignedExpGolombCodedInt();
-            int readUnsignedExpGolombCodedInt13 = parsableNalUnitBitArray.readUnsignedExpGolombCodedInt();
-            int readUnsignedExpGolombCodedInt14 = parsableNalUnitBitArray.readUnsignedExpGolombCodedInt();
-            if (readUnsignedExpGolombCodedInt == 0) {
-                i18 = 2 - (readBit5 ? 1 : 0);
-                i17 = 1;
-            } else {
-                i17 = readUnsignedExpGolombCodedInt == 3 ? 1 : 2;
-                i18 = (readUnsignedExpGolombCodedInt == 1 ? 2 : 1) * (2 - (readBit5 ? 1 : 0));
-            }
-            i22 -= (readUnsignedExpGolombCodedInt11 + readUnsignedExpGolombCodedInt12) * i17;
-            i23 -= (readUnsignedExpGolombCodedInt13 + readUnsignedExpGolombCodedInt14) * i18;
-        }
-        int i24 = i22;
-        int i25 = i5;
-        int i26 = ((i25 == 44 || i25 == 86 || i25 == 100 || i25 == 110 || i25 == 122 || i25 == 244) && (readBits2 & 16) != 0) ? 0 : i3;
-        float f2 = 1.0f;
-        if (parsableNalUnitBitArray.readBit()) {
-            if (parsableNalUnitBitArray.readBit()) {
-                int readBits4 = parsableNalUnitBitArray.readBits(8);
-                if (readBits4 == 255) {
-                    int i27 = i3;
-                    int readBits5 = parsableNalUnitBitArray.readBits(i27);
-                    int readBits6 = parsableNalUnitBitArray.readBits(i27);
-                    if (readBits5 != 0 && readBits6 != 0) {
-                        f2 = readBits5 / readBits6;
-                    }
-                } else {
-                    float[] fArr = ASPECT_RATIO_IDC_VALUES;
-                    if (readBits4 < fArr.length) {
-                        f2 = fArr[readBits4];
-                    } else {
-                        Log.w(TAG, "Unexpected aspect_ratio_idc value: " + readBits4);
-                    }
-                }
-            }
-            if (parsableNalUnitBitArray.readBit()) {
-                parsableNalUnitBitArray.skipBit();
-            }
-            if (parsableNalUnitBitArray.readBit()) {
-                parsableNalUnitBitArray.skipBits(3);
-                i15 = parsableNalUnitBitArray.readBit() ? 1 : 2;
-                if (parsableNalUnitBitArray.readBit()) {
-                    int readBits7 = parsableNalUnitBitArray.readBits(8);
-                    int readBits8 = parsableNalUnitBitArray.readBits(8);
-                    parsableNalUnitBitArray.skipBits(8);
-                    int isoColorPrimariesToColorSpace = ColorInfo.isoColorPrimariesToColorSpace(readBits7);
-                    int isoTransferCharacteristicsToColorTransfer = ColorInfo.isoTransferCharacteristicsToColorTransfer(readBits8);
-                    i16 = isoColorPrimariesToColorSpace;
-                    i14 = isoTransferCharacteristicsToColorTransfer;
-                    if (parsableNalUnitBitArray.readBit()) {
-                        parsableNalUnitBitArray.readUnsignedExpGolombCodedInt();
-                        parsableNalUnitBitArray.readUnsignedExpGolombCodedInt();
-                    }
-                    if (parsableNalUnitBitArray.readBit()) {
-                        parsableNalUnitBitArray.skipBits(65);
-                    }
-                    readBit2 = parsableNalUnitBitArray.readBit();
-                    if (readBit2) {
-                        skipHrdParameters(parsableNalUnitBitArray);
-                    }
-                    readBit3 = parsableNalUnitBitArray.readBit();
-                    if (readBit3) {
-                        skipHrdParameters(parsableNalUnitBitArray);
-                    }
-                    if (!readBit2 || readBit3) {
-                        parsableNalUnitBitArray.skipBit();
-                    }
-                    parsableNalUnitBitArray.skipBit();
-                    if (parsableNalUnitBitArray.readBit()) {
-                        parsableNalUnitBitArray.skipBit();
-                        parsableNalUnitBitArray.readUnsignedExpGolombCodedInt();
-                        parsableNalUnitBitArray.readUnsignedExpGolombCodedInt();
-                        parsableNalUnitBitArray.readUnsignedExpGolombCodedInt();
-                        parsableNalUnitBitArray.readUnsignedExpGolombCodedInt();
-                        i26 = parsableNalUnitBitArray.readUnsignedExpGolombCodedInt();
-                        parsableNalUnitBitArray.readUnsignedExpGolombCodedInt();
-                    }
-                    i13 = i14;
-                    i12 = i15;
-                    i8 = i26;
-                    i9 = readUnsignedExpGolombCodedInt2;
-                    i10 = i7;
-                    f = f2;
-                    z2 = z;
-                    i11 = i16;
-                } else {
-                    i14 = -1;
-                }
-            } else {
-                i14 = -1;
-                i15 = -1;
-            }
-            i16 = -1;
-            if (parsableNalUnitBitArray.readBit()) {
-            }
-            if (parsableNalUnitBitArray.readBit()) {
-            }
-            readBit2 = parsableNalUnitBitArray.readBit();
-            if (readBit2) {
-            }
-            readBit3 = parsableNalUnitBitArray.readBit();
-            if (readBit3) {
-            }
-            if (!readBit2) {
-            }
-            parsableNalUnitBitArray.skipBit();
-            parsableNalUnitBitArray.skipBit();
-            if (parsableNalUnitBitArray.readBit()) {
-            }
-            i13 = i14;
-            i12 = i15;
-            i8 = i26;
-            i9 = readUnsignedExpGolombCodedInt2;
-            i10 = i7;
-            f = f2;
-            z2 = z;
-            i11 = i16;
-        } else {
-            i8 = i26;
-            i9 = readUnsignedExpGolombCodedInt2;
-            i10 = i7;
-            f = 1.0f;
-            i11 = -1;
-            i12 = -1;
-            i13 = -1;
-            z2 = z;
-        }
-        return new SpsData(i25, readBits2, readBits3, readUnsignedExpGolombCodedInt3, readUnsignedExpGolombCodedInt8, i24, i23, f, i9, i4, readBit, readBit5, readUnsignedExpGolombCodedInt5, i6, i10, z2, i11, i12, i13, i8);
+    public static androidx.media3.container.NalUnitUtil.SpsData parseSpsNalUnitPayload(byte[] r32, int r33, int r34) {
+        /*
+            Method dump skipped, instructions count: 607
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.container.NalUnitUtil.parseSpsNalUnitPayload(byte[], int, int):androidx.media3.container.NalUnitUtil$SpsData");
     }
 
     public static H265VpsData parseH265VpsNalUnit(byte[] bArr, int i, int i2) {
@@ -1226,257 +988,16 @@ public final class NalUnitUtil {
         return parseH265SpsNalUnitPayload(bArr, i + 2, i2, parseH265NalHeader(new ParsableNalUnitBitArray(bArr, i, i2)), h265VpsData);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:109:0x0249  */
-    /* JADX WARN: Removed duplicated region for block: B:112:0x0258  */
-    /* JADX WARN: Removed duplicated region for block: B:89:0x01e2  */
-    /* JADX WARN: Removed duplicated region for block: B:92:0x01eb  */
-    /* JADX WARN: Removed duplicated region for block: B:99:0x0214  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static H265SpsData parseH265SpsNalUnitPayload(byte[] bArr, int i, int i2, H265NalHeader h265NalHeader, H265VpsData h265VpsData) {
-        int i3;
-        int readUnsignedExpGolombCodedInt;
-        int i4;
-        int i5;
-        int readUnsignedExpGolombCodedInt2;
-        int i6;
-        int i7;
-        int i8;
-        int i9;
-        int i10;
-        int i11;
-        int i12;
-        int i13;
-        int i14;
-        float f;
-        int i15;
-        int i16;
-        int i17;
-        int i18;
-        int i19;
-        int i20;
-        int i21;
-        ParsableNalUnitBitArray parsableNalUnitBitArray = new ParsableNalUnitBitArray(bArr, i, i2);
-        parsableNalUnitBitArray.skipBits(4);
-        int readBits = parsableNalUnitBitArray.readBits(3);
-        boolean z = h265NalHeader.layerId != 0 && readBits == 7;
-        int i22 = (h265VpsData == null || h265VpsData.layerInfos.isEmpty()) ? 0 : h265VpsData.layerInfos.get(Math.min(h265NalHeader.layerId, h265VpsData.layerInfos.size() - 1)).layerIdInVps;
-        H265ProfileTierLevel h265ProfileTierLevel = null;
-        if (!z) {
-            parsableNalUnitBitArray.skipBit();
-            h265ProfileTierLevel = parseH265ProfileTierLevel(parsableNalUnitBitArray, true, readBits, null);
-        } else if (h265VpsData != null && h265VpsData.profileTierLevelsAndIndices.profileTierLevels.size() > (i3 = h265VpsData.profileTierLevelsAndIndices.indices[i22])) {
-            h265ProfileTierLevel = h265VpsData.profileTierLevelsAndIndices.profileTierLevels.get(i3);
-        }
-        int readUnsignedExpGolombCodedInt3 = parsableNalUnitBitArray.readUnsignedExpGolombCodedInt();
-        if (z) {
-            int readBits2 = parsableNalUnitBitArray.readBit() ? parsableNalUnitBitArray.readBits(8) : -1;
-            if (h265VpsData != null && h265VpsData.repFormatsAndIndices != null) {
-                if (readBits2 == -1) {
-                    readBits2 = h265VpsData.repFormatsAndIndices.indices[i22];
-                }
-                if (readBits2 != -1 && h265VpsData.repFormatsAndIndices.repFormats.size() > readBits2) {
-                    H265RepFormat h265RepFormat = h265VpsData.repFormatsAndIndices.repFormats.get(readBits2);
-                    readUnsignedExpGolombCodedInt = h265RepFormat.chromaFormatIdc;
-                    i8 = h265RepFormat.width;
-                    i6 = h265RepFormat.height;
-                    i9 = h265RepFormat.bitDepthLumaMinus8;
-                    readUnsignedExpGolombCodedInt2 = h265RepFormat.bitDepthChromaMinus8;
-                    i7 = i6;
-                    i10 = i8;
-                }
-            }
-            i7 = 0;
-            i6 = 0;
-            i9 = 0;
-            i10 = 0;
-            readUnsignedExpGolombCodedInt2 = 0;
-            readUnsignedExpGolombCodedInt = 0;
-            i8 = 0;
-        } else {
-            readUnsignedExpGolombCodedInt = parsableNalUnitBitArray.readUnsignedExpGolombCodedInt();
-            if (readUnsignedExpGolombCodedInt == 3) {
-                parsableNalUnitBitArray.skipBit();
-            }
-            int readUnsignedExpGolombCodedInt4 = parsableNalUnitBitArray.readUnsignedExpGolombCodedInt();
-            int readUnsignedExpGolombCodedInt5 = parsableNalUnitBitArray.readUnsignedExpGolombCodedInt();
-            if (parsableNalUnitBitArray.readBit()) {
-                int readUnsignedExpGolombCodedInt6 = parsableNalUnitBitArray.readUnsignedExpGolombCodedInt();
-                int readUnsignedExpGolombCodedInt7 = parsableNalUnitBitArray.readUnsignedExpGolombCodedInt();
-                int readUnsignedExpGolombCodedInt8 = parsableNalUnitBitArray.readUnsignedExpGolombCodedInt();
-                int readUnsignedExpGolombCodedInt9 = parsableNalUnitBitArray.readUnsignedExpGolombCodedInt();
-                i5 = applyConformanceWindowToWidth(readUnsignedExpGolombCodedInt4, readUnsignedExpGolombCodedInt, readUnsignedExpGolombCodedInt6, readUnsignedExpGolombCodedInt7);
-                i4 = applyConformanceWindowToHeight(readUnsignedExpGolombCodedInt5, readUnsignedExpGolombCodedInt, readUnsignedExpGolombCodedInt8, readUnsignedExpGolombCodedInt9);
-            } else {
-                i4 = readUnsignedExpGolombCodedInt5;
-                i5 = readUnsignedExpGolombCodedInt4;
-            }
-            int readUnsignedExpGolombCodedInt10 = parsableNalUnitBitArray.readUnsignedExpGolombCodedInt();
-            readUnsignedExpGolombCodedInt2 = parsableNalUnitBitArray.readUnsignedExpGolombCodedInt();
-            i6 = i4;
-            i7 = readUnsignedExpGolombCodedInt5;
-            i8 = i5;
-            i9 = readUnsignedExpGolombCodedInt10;
-            i10 = readUnsignedExpGolombCodedInt4;
-        }
-        int readUnsignedExpGolombCodedInt11 = parsableNalUnitBitArray.readUnsignedExpGolombCodedInt();
-        if (z) {
-            i11 = -1;
-        } else {
-            int i23 = parsableNalUnitBitArray.readBit() ? 0 : readBits;
-            i11 = -1;
-            while (i23 <= readBits) {
-                parsableNalUnitBitArray.readUnsignedExpGolombCodedInt();
-                i11 = Math.max(parsableNalUnitBitArray.readUnsignedExpGolombCodedInt(), i11);
-                parsableNalUnitBitArray.readUnsignedExpGolombCodedInt();
-                i23++;
-                i7 = i7;
-            }
-        }
-        int i24 = i7;
-        parsableNalUnitBitArray.readUnsignedExpGolombCodedInt();
-        parsableNalUnitBitArray.readUnsignedExpGolombCodedInt();
-        parsableNalUnitBitArray.readUnsignedExpGolombCodedInt();
-        parsableNalUnitBitArray.readUnsignedExpGolombCodedInt();
-        parsableNalUnitBitArray.readUnsignedExpGolombCodedInt();
-        parsableNalUnitBitArray.readUnsignedExpGolombCodedInt();
-        if (parsableNalUnitBitArray.readBit()) {
-            if (z ? parsableNalUnitBitArray.readBit() : false) {
-                parsableNalUnitBitArray.skipBits(6);
-            } else if (parsableNalUnitBitArray.readBit()) {
-                skipH265ScalingList(parsableNalUnitBitArray);
-            }
-        }
-        int i25 = 2;
-        parsableNalUnitBitArray.skipBits(2);
-        if (parsableNalUnitBitArray.readBit()) {
-            parsableNalUnitBitArray.skipBits(8);
-            parsableNalUnitBitArray.readUnsignedExpGolombCodedInt();
-            parsableNalUnitBitArray.readUnsignedExpGolombCodedInt();
-            parsableNalUnitBitArray.skipBit();
-        }
-        skipH265ShortTermReferencePictureSets(parsableNalUnitBitArray);
-        if (parsableNalUnitBitArray.readBit()) {
-            int readUnsignedExpGolombCodedInt12 = parsableNalUnitBitArray.readUnsignedExpGolombCodedInt();
-            int i26 = 0;
-            while (i26 < readUnsignedExpGolombCodedInt12) {
-                parsableNalUnitBitArray.skipBits(readUnsignedExpGolombCodedInt11 + 5);
-                i26++;
-                i25 = 2;
-            }
-        }
-        parsableNalUnitBitArray.skipBits(i25);
-        if (parsableNalUnitBitArray.readBit()) {
-            if (parsableNalUnitBitArray.readBit()) {
-                int readBits3 = parsableNalUnitBitArray.readBits(8);
-                if (readBits3 == 255) {
-                    int readBits4 = parsableNalUnitBitArray.readBits(16);
-                    int readBits5 = parsableNalUnitBitArray.readBits(16);
-                    if (readBits4 != 0 && readBits5 != 0) {
-                        f = readBits4 / readBits5;
-                        if (parsableNalUnitBitArray.readBit()) {
-                            parsableNalUnitBitArray.skipBit();
-                        }
-                        if (parsableNalUnitBitArray.readBit()) {
-                            parsableNalUnitBitArray.skipBits(3);
-                            i18 = parsableNalUnitBitArray.readBit() ? 1 : 2;
-                            if (parsableNalUnitBitArray.readBit()) {
-                                int readBits6 = parsableNalUnitBitArray.readBits(8);
-                                int readBits7 = parsableNalUnitBitArray.readBits(8);
-                                parsableNalUnitBitArray.skipBits(8);
-                                i20 = ColorInfo.isoColorPrimariesToColorSpace(readBits6);
-                                i21 = ColorInfo.isoTransferCharacteristicsToColorTransfer(readBits7);
-                                if (parsableNalUnitBitArray.readBit()) {
-                                    parsableNalUnitBitArray.readUnsignedExpGolombCodedInt();
-                                    parsableNalUnitBitArray.readUnsignedExpGolombCodedInt();
-                                }
-                                parsableNalUnitBitArray.skipBit();
-                                if (parsableNalUnitBitArray.readBit()) {
-                                    i6 *= 2;
-                                }
-                                i12 = readBits;
-                                i17 = i21;
-                                i13 = readUnsignedExpGolombCodedInt;
-                                i14 = i8;
-                                i16 = i18;
-                                i15 = i20;
-                            }
-                            i20 = -1;
-                            i21 = -1;
-                            if (parsableNalUnitBitArray.readBit()) {
-                            }
-                            parsableNalUnitBitArray.skipBit();
-                            if (parsableNalUnitBitArray.readBit()) {
-                            }
-                            i12 = readBits;
-                            i17 = i21;
-                            i13 = readUnsignedExpGolombCodedInt;
-                            i14 = i8;
-                            i16 = i18;
-                            i15 = i20;
-                        } else if (h265VpsData != null && h265VpsData.videoSignalInfosAndIndices != null && h265VpsData.videoSignalInfosAndIndices.videoSignalInfos.size() > (i19 = h265VpsData.videoSignalInfosAndIndices.indices[i22])) {
-                            H265VideoSignalInfo h265VideoSignalInfo = h265VpsData.videoSignalInfosAndIndices.videoSignalInfos.get(i19);
-                            i20 = h265VideoSignalInfo.colorSpace;
-                            int i27 = h265VideoSignalInfo.colorRange;
-                            i21 = h265VideoSignalInfo.colorTransfer;
-                            i18 = i27;
-                            if (parsableNalUnitBitArray.readBit()) {
-                            }
-                            parsableNalUnitBitArray.skipBit();
-                            if (parsableNalUnitBitArray.readBit()) {
-                            }
-                            i12 = readBits;
-                            i17 = i21;
-                            i13 = readUnsignedExpGolombCodedInt;
-                            i14 = i8;
-                            i16 = i18;
-                            i15 = i20;
-                        } else {
-                            i18 = -1;
-                            i20 = -1;
-                            i21 = -1;
-                            if (parsableNalUnitBitArray.readBit()) {
-                            }
-                            parsableNalUnitBitArray.skipBit();
-                            if (parsableNalUnitBitArray.readBit()) {
-                            }
-                            i12 = readBits;
-                            i17 = i21;
-                            i13 = readUnsignedExpGolombCodedInt;
-                            i14 = i8;
-                            i16 = i18;
-                            i15 = i20;
-                        }
-                    }
-                } else {
-                    float[] fArr = ASPECT_RATIO_IDC_VALUES;
-                    if (readBits3 < fArr.length) {
-                        f = fArr[readBits3];
-                        if (parsableNalUnitBitArray.readBit()) {
-                        }
-                        if (parsableNalUnitBitArray.readBit()) {
-                        }
-                    } else {
-                        Log.w(TAG, "Unexpected aspect_ratio_idc value: " + readBits3);
-                    }
-                }
-            }
-            f = 1.0f;
-            if (parsableNalUnitBitArray.readBit()) {
-            }
-            if (parsableNalUnitBitArray.readBit()) {
-            }
-        } else {
-            i12 = readBits;
-            i13 = readUnsignedExpGolombCodedInt;
-            i14 = i8;
-            f = 1.0f;
-            i15 = -1;
-            i16 = -1;
-            i17 = -1;
-        }
-        return new H265SpsData(h265NalHeader, i12, h265ProfileTierLevel, i13, i9, readUnsignedExpGolombCodedInt2, readUnsignedExpGolombCodedInt3, i14, i6, i10, i24, f, i11, i15, i16, i17);
+    public static androidx.media3.container.NalUnitUtil.H265SpsData parseH265SpsNalUnitPayload(byte[] r20, int r21, int r22, androidx.media3.container.NalUnitUtil.H265NalHeader r23, androidx.media3.container.NalUnitUtil.H265VpsData r24) {
+        /*
+            Method dump skipped, instructions count: 636
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.container.NalUnitUtil.parseH265SpsNalUnitPayload(byte[], int, int, androidx.media3.container.NalUnitUtil$H265NalHeader, androidx.media3.container.NalUnitUtil$H265VpsData):androidx.media3.container.NalUnitUtil$H265SpsData");
     }
 
     public static PpsData parsePpsNalUnit(byte[] bArr, int i, int i2) {
@@ -1669,11 +1190,6 @@ public final class NalUnitUtil {
         return i2;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r1v3 */
-    /* JADX WARN: Type inference failed for: r1v4 */
-    /* JADX WARN: Type inference failed for: r9v4 */
-    /* JADX WARN: Type inference failed for: r9v5 */
     private static void skipH265HrdParameters(ParsableNalUnitBitArray parsableNalUnitBitArray, boolean z, int i) {
         int i2;
         int i3;
@@ -1731,76 +1247,96 @@ public final class NalUnitUtil {
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:21:0x005e  */
-    /* JADX WARN: Removed duplicated region for block: B:30:0x0076  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private static H265ProfileTierLevel parseH265ProfileTierLevel(ParsableNalUnitBitArray parsableNalUnitBitArray, boolean z, int i, H265ProfileTierLevel h265ProfileTierLevel) {
-        int[] iArr;
-        int i2;
-        boolean z2;
-        int i3;
-        int i4;
-        boolean z3;
-        int i5;
-        int i6;
-        int[] iArr2 = new int[6];
-        if (z) {
-            int readBits = parsableNalUnitBitArray.readBits(2);
-            z3 = parsableNalUnitBitArray.readBit();
-            i5 = parsableNalUnitBitArray.readBits(5);
-            i6 = 0;
-            for (int i7 = 0; i7 < 32; i7++) {
-                if (parsableNalUnitBitArray.readBit()) {
-                    i6 |= 1 << i7;
-                }
-            }
-            for (int i8 = 0; i8 < 6; i8++) {
-                iArr2[i8] = parsableNalUnitBitArray.readBits(8);
-            }
-            i2 = readBits;
-        } else if (h265ProfileTierLevel != null) {
-            int i9 = h265ProfileTierLevel.generalProfileSpace;
-            z3 = h265ProfileTierLevel.generalTierFlag;
-            i5 = h265ProfileTierLevel.generalProfileIdc;
-            i6 = h265ProfileTierLevel.generalProfileCompatibilityFlags;
-            iArr2 = h265ProfileTierLevel.constraintBytes;
-            i2 = i9;
-        } else {
-            iArr = iArr2;
-            i2 = 0;
-            z2 = false;
-            i3 = 0;
-            i4 = 0;
-            int readBits2 = parsableNalUnitBitArray.readBits(8);
-            int i10 = 0;
-            for (int i11 = 0; i11 < i; i11++) {
-                if (parsableNalUnitBitArray.readBit()) {
-                    i10 += 88;
-                }
-                if (parsableNalUnitBitArray.readBit()) {
-                    i10 += 8;
-                }
-            }
-            parsableNalUnitBitArray.skipBits(i10);
-            if (i > 0) {
-                parsableNalUnitBitArray.skipBits((8 - i) * 2);
-            }
-            return new H265ProfileTierLevel(i2, z2, i3, i4, iArr, readBits2);
-        }
-        iArr = iArr2;
-        z2 = z3;
-        i3 = i5;
-        i4 = i6;
-        int readBits22 = parsableNalUnitBitArray.readBits(8);
-        int i102 = 0;
-        while (i11 < i) {
-        }
-        parsableNalUnitBitArray.skipBits(i102);
-        if (i > 0) {
-        }
-        return new H265ProfileTierLevel(i2, z2, i3, i4, iArr, readBits22);
+    private static androidx.media3.container.NalUnitUtil.H265ProfileTierLevel parseH265ProfileTierLevel(androidx.media3.container.ParsableNalUnitBitArray r19, boolean r20, int r21, androidx.media3.container.NalUnitUtil.H265ProfileTierLevel r22) {
+        /*
+            r0 = r19
+            r1 = r21
+            r2 = r22
+            r3 = 6
+            int[] r4 = new int[r3]
+            r5 = 2
+            r6 = 8
+            r7 = 0
+            if (r20 == 0) goto L3c
+            int r2 = r0.readBits(r5)
+            boolean r8 = r0.readBit()
+            r9 = 5
+            int r9 = r0.readBits(r9)
+            r10 = r7
+            r11 = r10
+        L1e:
+            r12 = 32
+            if (r10 >= r12) goto L2e
+            boolean r12 = r0.readBit()
+            if (r12 == 0) goto L2b
+            r12 = 1
+            int r12 = r12 << r10
+            r11 = r11 | r12
+        L2b:
+            int r10 = r10 + 1
+            goto L1e
+        L2e:
+            r10 = r7
+        L2f:
+            if (r10 >= r3) goto L3a
+            int r12 = r0.readBits(r6)
+            r4[r10] = r12
+            int r10 = r10 + 1
+            goto L2f
+        L3a:
+            r13 = r2
+            goto L49
+        L3c:
+            if (r2 == 0) goto L50
+            int r3 = r2.generalProfileSpace
+            boolean r8 = r2.generalTierFlag
+            int r9 = r2.generalProfileIdc
+            int r11 = r2.generalProfileCompatibilityFlags
+            int[] r4 = r2.constraintBytes
+            r13 = r3
+        L49:
+            r17 = r4
+            r14 = r8
+            r15 = r9
+            r16 = r11
+            goto L57
+        L50:
+            r17 = r4
+            r13 = r7
+            r14 = r13
+            r15 = r14
+            r16 = r15
+        L57:
+            int r18 = r0.readBits(r6)
+            r2 = r7
+        L5c:
+            if (r7 >= r1) goto L71
+            boolean r3 = r0.readBit()
+            if (r3 == 0) goto L66
+            int r2 = r2 + 88
+        L66:
+            boolean r3 = r0.readBit()
+            if (r3 == 0) goto L6e
+            int r2 = r2 + 8
+        L6e:
+            int r7 = r7 + 1
+            goto L5c
+        L71:
+            r0.skipBits(r2)
+            if (r1 <= 0) goto L7b
+            int r6 = r6 - r1
+            int r6 = r6 * r5
+            r0.skipBits(r6)
+        L7b:
+            androidx.media3.container.NalUnitUtil$H265ProfileTierLevel r12 = new androidx.media3.container.NalUnitUtil$H265ProfileTierLevel
+            r12.<init>(r13, r14, r15, r16, r17, r18)
+            return r12
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.container.NalUnitUtil.parseH265ProfileTierLevel(androidx.media3.container.ParsableNalUnitBitArray, boolean, int, androidx.media3.container.NalUnitUtil$H265ProfileTierLevel):androidx.media3.container.NalUnitUtil$H265ProfileTierLevel");
     }
 
     private static H265RepFormatsAndIndices parseH265RepFormatsAndIndices(ParsableNalUnitBitArray parsableNalUnitBitArray, int i) {

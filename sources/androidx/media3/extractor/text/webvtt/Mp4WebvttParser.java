@@ -10,7 +10,6 @@ import androidx.media3.extractor.text.SubtitleParser;
 import com.google.common.base.Preconditions;
 import java.util.ArrayList;
 import java.util.Collections;
-/* loaded from: classes3.dex */
 public final class Mp4WebvttParser implements SubtitleParser {
     private static final int BOX_HEADER_SIZE = 8;
     public static final int CUE_REPLACEMENT_BEHAVIOR = 2;
@@ -19,12 +18,12 @@ public final class Mp4WebvttParser implements SubtitleParser {
     private static final int TYPE_vttc = 1987343459;
     private final ParsableByteArray parsableByteArray = new ParsableByteArray();
 
-    @Override // androidx.media3.extractor.text.SubtitleParser
+    @Override
     public int getCueReplacementBehavior() {
         return 2;
     }
 
-    @Override // androidx.media3.extractor.text.SubtitleParser
+    @Override
     public void parse(byte[] bArr, int i, int i2, SubtitleParser.OutputOptions outputOptions, Consumer<CuesWithTiming> consumer) {
         this.parsableByteArray.reset(bArr, i2 + i);
         this.parsableByteArray.setPosition(i);

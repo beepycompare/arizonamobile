@@ -1,89 +1,86 @@
 package io.appmetrica.analytics.impl;
 
 import java.util.Set;
-/* loaded from: classes5.dex */
-public final class Vb implements InterfaceC0343jb {
+public final class Vb implements InterfaceC0344jb {
+    public final InterfaceC0344jb f812a;
 
-    /* renamed from: a  reason: collision with root package name */
-    public final InterfaceC0343jb f813a;
-
-    public Vb(InterfaceC0343jb interfaceC0343jb) {
-        this.f813a = interfaceC0343jb;
+    public Vb(InterfaceC0344jb interfaceC0344jb) {
+        this.f812a = interfaceC0344jb;
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0343jb
-    public final InterfaceC0343jb a(String str, String str2) {
-        this.f813a.a(str, str2);
+    @Override
+    public final InterfaceC0344jb a(String str, String str2) {
+        this.f812a.a(str, str2);
         return this;
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0343jb
+    @Override
     public final Set b() {
-        return this.f813a.b();
+        return this.f812a.b();
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0343jb
+    @Override
     public final void flushAsync() {
-        this.f813a.flushAsync();
+        this.f812a.flushAsync();
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0343jb
+    @Override
     public final boolean getBoolean(String str, boolean z) {
-        return this.f813a.getBoolean(str, z);
+        return this.f812a.getBoolean(str, z);
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0343jb
+    @Override
     public final int getInt(String str, int i) {
-        return this.f813a.getInt(str, i);
+        return this.f812a.getInt(str, i);
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0343jb
+    @Override
     public final long getLong(String str, long j) {
-        return this.f813a.getLong(str, j);
+        return this.f812a.getLong(str, j);
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0343jb
+    @Override
     public final String getString(String str, String str2) {
-        return this.f813a.getString(str, str2);
+        return this.f812a.getString(str, str2);
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0343jb
-    public final InterfaceC0343jb remove(String str) {
-        this.f813a.remove(str);
+    @Override
+    public final InterfaceC0344jb remove(String str) {
+        this.f812a.remove(str);
         return this;
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0343jb
-    public final InterfaceC0343jb a(String str, long j) {
-        this.f813a.a(str, j);
+    @Override
+    public final InterfaceC0344jb a(String str, long j) {
+        this.f812a.a(str, j);
         return this;
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0343jb
-    public final InterfaceC0343jb a(String str, int i) {
-        this.f813a.a(str, i);
+    @Override
+    public final InterfaceC0344jb a(String str, int i) {
+        this.f812a.a(str, i);
         return this;
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0343jb
-    public final InterfaceC0343jb a(String str, boolean z) {
-        this.f813a.a(str, z);
+    @Override
+    public final InterfaceC0344jb a(String str, boolean z) {
+        this.f812a.a(str, z);
         return this;
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0343jb
-    public final InterfaceC0343jb a(String str, float f) {
-        this.f813a.a(str, f);
+    @Override
+    public final InterfaceC0344jb a(String str, float f) {
+        this.f812a.a(str, f);
         return this;
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0343jb
+    @Override
     public final boolean a(String str) {
-        return this.f813a.a(str);
+        return this.f812a.a(str);
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0343jb
+    @Override
     public final void a() {
-        this.f813a.a();
+        this.f812a.a();
     }
 }

@@ -10,7 +10,6 @@ import androidx.cardview.widget.CardView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.arizonaui.R;
-/* loaded from: classes6.dex */
 public final class GhettoWarItemBinding implements ViewBinding {
     public final LinearLayout atk1;
     public final LinearLayout atk2;
@@ -98,7 +97,7 @@ public final class GhettoWarItemBinding implements ViewBinding {
         this.titleHint = textView26;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

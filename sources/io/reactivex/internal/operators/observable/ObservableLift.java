@@ -6,7 +6,6 @@ import io.reactivex.Observer;
 import io.reactivex.exceptions.Exceptions;
 import io.reactivex.internal.functions.ObjectHelper;
 import io.reactivex.plugins.RxJavaPlugins;
-/* loaded from: classes5.dex */
 public final class ObservableLift<R, T> extends AbstractObservableWithUpstream<T, R> {
     final ObservableOperator<? extends R, ? super T> operator;
 
@@ -15,7 +14,7 @@ public final class ObservableLift<R, T> extends AbstractObservableWithUpstream<T
         this.operator = observableOperator;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     public void subscribeActual(Observer<? super R> observer) {
         try {
             this.source.subscribe((Observer) ObjectHelper.requireNonNull(this.operator.apply(observer), "Operator " + this.operator + " returned a null Observer"));

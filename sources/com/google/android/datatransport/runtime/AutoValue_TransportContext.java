@@ -3,7 +3,6 @@ package com.google.android.datatransport.runtime;
 import com.google.android.datatransport.Priority;
 import com.google.android.datatransport.runtime.TransportContext;
 import java.util.Arrays;
-/* loaded from: classes4.dex */
 final class AutoValue_TransportContext extends TransportContext {
     private final String backendName;
     private final byte[] extras;
@@ -15,17 +14,17 @@ final class AutoValue_TransportContext extends TransportContext {
         this.priority = priority;
     }
 
-    @Override // com.google.android.datatransport.runtime.TransportContext
+    @Override
     public String getBackendName() {
         return this.backendName;
     }
 
-    @Override // com.google.android.datatransport.runtime.TransportContext
+    @Override
     public byte[] getExtras() {
         return this.extras;
     }
 
-    @Override // com.google.android.datatransport.runtime.TransportContext
+    @Override
     public Priority getPriority() {
         return this.priority;
     }
@@ -49,13 +48,15 @@ final class AutoValue_TransportContext extends TransportContext {
         return this.priority.hashCode() ^ ((((this.backendName.hashCode() ^ 1000003) * 1000003) ^ Arrays.hashCode(this.extras)) * 1000003);
     }
 
-    /* loaded from: classes4.dex */
     static final class Builder extends TransportContext.Builder {
         private String backendName;
         private byte[] extras;
         private Priority priority;
 
-        @Override // com.google.android.datatransport.runtime.TransportContext.Builder
+        Builder() {
+        }
+
+        @Override
         public TransportContext.Builder setBackendName(String str) {
             if (str == null) {
                 throw new NullPointerException("Null backendName");
@@ -64,13 +65,13 @@ final class AutoValue_TransportContext extends TransportContext {
             return this;
         }
 
-        @Override // com.google.android.datatransport.runtime.TransportContext.Builder
+        @Override
         public TransportContext.Builder setExtras(byte[] bArr) {
             this.extras = bArr;
             return this;
         }
 
-        @Override // com.google.android.datatransport.runtime.TransportContext.Builder
+        @Override
         public TransportContext.Builder setPriority(Priority priority) {
             if (priority == null) {
                 throw new NullPointerException("Null priority");
@@ -79,7 +80,7 @@ final class AutoValue_TransportContext extends TransportContext {
             return this;
         }
 
-        @Override // com.google.android.datatransport.runtime.TransportContext.Builder
+        @Override
         public TransportContext build() {
             String str;
             if (this.backendName != null) {

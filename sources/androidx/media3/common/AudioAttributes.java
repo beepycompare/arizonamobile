@@ -4,7 +4,6 @@ import android.media.AudioAttributes;
 import android.os.Build;
 import android.os.Bundle;
 import androidx.media3.common.util.Util;
-/* loaded from: classes2.dex */
 public final class AudioAttributes {
     public final int allowedCapturePolicy;
     public final int contentType;
@@ -24,7 +23,6 @@ public final class AudioAttributes {
     private static final String FIELD_HAPTIC_CHANNELS_MUTED = Util.intToStringMaxRadix(6);
 
     @Deprecated
-    /* loaded from: classes2.dex */
     public static final class AudioAttributesV21 {
         public final android.media.AudioAttributes audioAttributes;
 
@@ -33,7 +31,6 @@ public final class AudioAttributes {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static final class Builder {
         private int contentType = 0;
         private int flags = 0;
@@ -259,9 +256,7 @@ public final class AudioAttributes {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static final class Api29 {
+    private static final class Api29 {
         private Api29() {
         }
 
@@ -269,15 +264,12 @@ public final class AudioAttributes {
             builder.setAllowedCapturePolicy(i);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public static void setHapticChannelsMuted(AudioAttributes.Builder builder, boolean z) {
             builder.setHapticChannelsMuted(z);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static final class Api32 {
+    private static final class Api32 {
         private Api32() {
         }
 

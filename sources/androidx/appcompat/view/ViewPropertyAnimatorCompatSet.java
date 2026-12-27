@@ -7,17 +7,16 @@ import androidx.core.view.ViewPropertyAnimatorListener;
 import androidx.core.view.ViewPropertyAnimatorListenerAdapter;
 import java.util.ArrayList;
 import java.util.Iterator;
-/* loaded from: classes.dex */
 public class ViewPropertyAnimatorCompatSet {
     private Interpolator mInterpolator;
     private boolean mIsStarted;
     ViewPropertyAnimatorListener mListener;
     private long mDuration = -1;
-    private final ViewPropertyAnimatorListenerAdapter mProxyListener = new ViewPropertyAnimatorListenerAdapter() { // from class: androidx.appcompat.view.ViewPropertyAnimatorCompatSet.1
+    private final ViewPropertyAnimatorListenerAdapter mProxyListener = new ViewPropertyAnimatorListenerAdapter() {
         private boolean mProxyStarted = false;
         private int mProxyEndCount = 0;
 
-        @Override // androidx.core.view.ViewPropertyAnimatorListenerAdapter, androidx.core.view.ViewPropertyAnimatorListener
+        @Override
         public void onAnimationStart(View view) {
             if (this.mProxyStarted) {
                 return;
@@ -34,7 +33,7 @@ public class ViewPropertyAnimatorCompatSet {
             ViewPropertyAnimatorCompatSet.this.onAnimationsEnded();
         }
 
-        @Override // androidx.core.view.ViewPropertyAnimatorListenerAdapter, androidx.core.view.ViewPropertyAnimatorListener
+        @Override
         public void onAnimationEnd(View view) {
             int i = this.mProxyEndCount + 1;
             this.mProxyEndCount = i;

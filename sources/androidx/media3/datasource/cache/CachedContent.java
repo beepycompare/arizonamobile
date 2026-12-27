@@ -5,9 +5,7 @@ import com.google.common.base.Preconditions;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.TreeSet;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes2.dex */
-public final class CachedContent {
+final class CachedContent {
     private static final String TAG = "CachedContent";
     private final TreeSet<SimpleCacheSpan> cachedSpans;
     public final int id;
@@ -176,9 +174,7 @@ public final class CachedContent {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static final class Range {
+    private static final class Range {
         public final long length;
         public final long position;
 

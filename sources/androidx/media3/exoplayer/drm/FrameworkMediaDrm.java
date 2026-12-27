@@ -31,11 +31,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.UUID;
-/* loaded from: classes3.dex */
 public final class FrameworkMediaDrm implements ExoMediaDrm {
     private static final String CENC_SCHEME_MIME_TYPE = "cenc";
-    public static final ExoMediaDrm.Provider DEFAULT_PROVIDER = new ExoMediaDrm.Provider() { // from class: androidx.media3.exoplayer.drm.FrameworkMediaDrm$$ExternalSyntheticLambda0
-        @Override // androidx.media3.exoplayer.drm.ExoMediaDrm.Provider
+    public static final ExoMediaDrm.Provider DEFAULT_PROVIDER = new ExoMediaDrm.Provider() {
+        @Override
         public final ExoMediaDrm acquireExoMediaDrm(UUID uuid) {
             return FrameworkMediaDrm.lambda$static$0(uuid);
         }
@@ -48,13 +47,12 @@ public final class FrameworkMediaDrm implements ExoMediaDrm {
     private int referenceCount;
     private final UUID uuid;
 
-    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
+    @Override
     public int getCryptoType() {
         return 2;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ ExoMediaDrm lambda$static$0(UUID uuid) {
+    static ExoMediaDrm lambda$static$0(UUID uuid) {
         try {
             return newInstance(uuid);
         } catch (UnsupportedDrmException unused) {
@@ -89,35 +87,31 @@ public final class FrameworkMediaDrm implements ExoMediaDrm {
         }
     }
 
-    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
+    @Override
     public void setOnEventListener(final ExoMediaDrm.OnEventListener onEventListener) {
-        this.mediaDrm.setOnEventListener(onEventListener == null ? null : new MediaDrm.OnEventListener() { // from class: androidx.media3.exoplayer.drm.FrameworkMediaDrm$$ExternalSyntheticLambda2
-            @Override // android.media.MediaDrm.OnEventListener
+        this.mediaDrm.setOnEventListener(onEventListener == null ? null : new MediaDrm.OnEventListener() {
+            @Override
             public final void onEvent(MediaDrm mediaDrm, byte[] bArr, int i, int i2, byte[] bArr2) {
                 FrameworkMediaDrm.this.m8918x5e84e274(onEventListener, mediaDrm, bArr, i, i2, bArr2);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$setOnEventListener$1$androidx-media3-exoplayer-drm-FrameworkMediaDrm  reason: not valid java name */
-    public /* synthetic */ void m8918x5e84e274(ExoMediaDrm.OnEventListener onEventListener, MediaDrm mediaDrm, byte[] bArr, int i, int i2, byte[] bArr2) {
+    void m8918x5e84e274(ExoMediaDrm.OnEventListener onEventListener, MediaDrm mediaDrm, byte[] bArr, int i, int i2, byte[] bArr2) {
         onEventListener.onEvent(this, bArr, i, i2, bArr2);
     }
 
-    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
+    @Override
     public void setOnKeyStatusChangeListener(final ExoMediaDrm.OnKeyStatusChangeListener onKeyStatusChangeListener) {
-        this.mediaDrm.setOnKeyStatusChangeListener(onKeyStatusChangeListener == null ? null : new MediaDrm.OnKeyStatusChangeListener() { // from class: androidx.media3.exoplayer.drm.FrameworkMediaDrm$$ExternalSyntheticLambda3
-            @Override // android.media.MediaDrm.OnKeyStatusChangeListener
+        this.mediaDrm.setOnKeyStatusChangeListener(onKeyStatusChangeListener == null ? null : new MediaDrm.OnKeyStatusChangeListener() {
+            @Override
             public final void onKeyStatusChange(MediaDrm mediaDrm, byte[] bArr, List list, boolean z) {
                 FrameworkMediaDrm.this.m8920xc78bb65c(onKeyStatusChangeListener, mediaDrm, bArr, list, z);
             }
         }, (Handler) null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$setOnKeyStatusChangeListener$2$androidx-media3-exoplayer-drm-FrameworkMediaDrm  reason: not valid java name */
-    public /* synthetic */ void m8920xc78bb65c(ExoMediaDrm.OnKeyStatusChangeListener onKeyStatusChangeListener, MediaDrm mediaDrm, byte[] bArr, List list, boolean z) {
+    void m8920xc78bb65c(ExoMediaDrm.OnKeyStatusChangeListener onKeyStatusChangeListener, MediaDrm mediaDrm, byte[] bArr, List list, boolean z) {
         ArrayList arrayList = new ArrayList();
         Iterator it = list.iterator();
         while (it.hasNext()) {
@@ -127,33 +121,31 @@ public final class FrameworkMediaDrm implements ExoMediaDrm {
         onKeyStatusChangeListener.onKeyStatusChange(this, bArr, arrayList, z);
     }
 
-    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
+    @Override
     public void setOnExpirationUpdateListener(final ExoMediaDrm.OnExpirationUpdateListener onExpirationUpdateListener) {
-        this.mediaDrm.setOnExpirationUpdateListener(onExpirationUpdateListener == null ? null : new MediaDrm.OnExpirationUpdateListener() { // from class: androidx.media3.exoplayer.drm.FrameworkMediaDrm$$ExternalSyntheticLambda1
-            @Override // android.media.MediaDrm.OnExpirationUpdateListener
+        this.mediaDrm.setOnExpirationUpdateListener(onExpirationUpdateListener == null ? null : new MediaDrm.OnExpirationUpdateListener() {
+            @Override
             public final void onExpirationUpdate(MediaDrm mediaDrm, byte[] bArr, long j) {
                 FrameworkMediaDrm.this.m8919x3bcdcffc(onExpirationUpdateListener, mediaDrm, bArr, j);
             }
         }, (Handler) null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$setOnExpirationUpdateListener$3$androidx-media3-exoplayer-drm-FrameworkMediaDrm  reason: not valid java name */
-    public /* synthetic */ void m8919x3bcdcffc(ExoMediaDrm.OnExpirationUpdateListener onExpirationUpdateListener, MediaDrm mediaDrm, byte[] bArr, long j) {
+    void m8919x3bcdcffc(ExoMediaDrm.OnExpirationUpdateListener onExpirationUpdateListener, MediaDrm mediaDrm, byte[] bArr, long j) {
         onExpirationUpdateListener.onExpirationUpdate(this, bArr, j);
     }
 
-    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
+    @Override
     public byte[] openSession() throws MediaDrmException {
         return this.mediaDrm.openSession();
     }
 
-    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
+    @Override
     public void closeSession(byte[] bArr) {
         this.mediaDrm.closeSession(bArr);
     }
 
-    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
+    @Override
     public void setPlayerIdForSession(byte[] bArr, PlayerId playerId) {
         if (Build.VERSION.SDK_INT >= 31) {
             try {
@@ -164,7 +156,7 @@ public final class FrameworkMediaDrm implements ExoMediaDrm {
         }
     }
 
-    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
+    @Override
     public ExoMediaDrm.KeyRequest getKeyRequest(byte[] bArr, List<DrmInitData.SchemeData> list, int i, HashMap<String, String> hashMap) throws NotProvisionedException {
         DrmInitData.SchemeData schemeData;
         byte[] bArr2;
@@ -200,7 +192,7 @@ public final class FrameworkMediaDrm implements ExoMediaDrm {
         return str;
     }
 
-    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
+    @Override
     public byte[] provideKeyResponse(byte[] bArr, byte[] bArr2) throws NotProvisionedException, DeniedByServerException {
         if (C.CLEARKEY_UUID.equals(this.uuid)) {
             bArr2 = ClearKeyUtil.adjustResponseData(bArr2);
@@ -208,23 +200,23 @@ public final class FrameworkMediaDrm implements ExoMediaDrm {
         return this.mediaDrm.provideKeyResponse(bArr, bArr2);
     }
 
-    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
+    @Override
     public ExoMediaDrm.ProvisionRequest getProvisionRequest() {
         MediaDrm.ProvisionRequest provisionRequest = this.mediaDrm.getProvisionRequest();
         return new ExoMediaDrm.ProvisionRequest(provisionRequest.getData(), provisionRequest.getDefaultUrl());
     }
 
-    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
+    @Override
     public void provideProvisionResponse(byte[] bArr) throws DeniedByServerException {
         this.mediaDrm.provideProvisionResponse(bArr);
     }
 
-    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
+    @Override
     public Map<String, String> queryKeyStatus(byte[] bArr) {
         return this.mediaDrm.queryKeyStatus(bArr);
     }
 
-    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
+    @Override
     public boolean requiresSecureDecoder(byte[] bArr, String str) {
         MediaCrypto mediaCrypto;
         if (Build.VERSION.SDK_INT >= 31 && isMediaDrmRequiresSecureDecoderImplemented()) {
@@ -261,13 +253,13 @@ public final class FrameworkMediaDrm implements ExoMediaDrm {
         }
     }
 
-    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
+    @Override
     public synchronized void acquire() {
         Preconditions.checkState(this.referenceCount > 0);
         this.referenceCount++;
     }
 
-    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
+    @Override
     public synchronized void release() {
         int i = this.referenceCount - 1;
         this.referenceCount = i;
@@ -276,12 +268,12 @@ public final class FrameworkMediaDrm implements ExoMediaDrm {
         }
     }
 
-    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
+    @Override
     public void restoreKeys(byte[] bArr, byte[] bArr2) {
         this.mediaDrm.restoreKeys(bArr, bArr2);
     }
 
-    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
+    @Override
     public void removeOfflineLicense(byte[] bArr) {
         if (Build.VERSION.SDK_INT < 29) {
             throw new UnsupportedOperationException();
@@ -289,7 +281,7 @@ public final class FrameworkMediaDrm implements ExoMediaDrm {
         this.mediaDrm.removeOfflineLicense(bArr);
     }
 
-    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
+    @Override
     public List<byte[]> getOfflineLicenseKeySetIds() {
         if (Build.VERSION.SDK_INT < 29) {
             throw new UnsupportedOperationException();
@@ -297,7 +289,7 @@ public final class FrameworkMediaDrm implements ExoMediaDrm {
         return this.mediaDrm.getOfflineLicenseKeySetIds();
     }
 
-    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
+    @Override
     public PersistableBundle getMetrics() {
         if (Build.VERSION.SDK_INT < 28) {
             return null;
@@ -305,27 +297,27 @@ public final class FrameworkMediaDrm implements ExoMediaDrm {
         return this.mediaDrm.getMetrics();
     }
 
-    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
+    @Override
     public String getPropertyString(String str) {
         return this.mediaDrm.getPropertyString(str);
     }
 
-    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
+    @Override
     public byte[] getPropertyByteArray(String str) {
         return this.mediaDrm.getPropertyByteArray(str);
     }
 
-    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
+    @Override
     public void setPropertyString(String str, String str2) {
         this.mediaDrm.setPropertyString(str, str2);
     }
 
-    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
+    @Override
     public void setPropertyByteArray(String str, byte[] bArr) {
         this.mediaDrm.setPropertyByteArray(str, bArr);
     }
 
-    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
+    @Override
     public FrameworkCryptoConfig createCryptoConfig(byte[] bArr) throws MediaCryptoException {
         return new FrameworkCryptoConfig(adjustUuid(this.uuid), bArr);
     }
@@ -440,7 +432,6 @@ public final class FrameworkMediaDrm implements ExoMediaDrm {
         return allocate.array();
     }
 
-    /* loaded from: classes3.dex */
     private static class Api31 {
         private Api31() {
         }

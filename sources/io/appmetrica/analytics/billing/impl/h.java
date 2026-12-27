@@ -1,11 +1,8 @@
 package io.appmetrica.analytics.billing.impl;
 
 import io.appmetrica.analytics.billinginterface.internal.ProductType;
-/* loaded from: classes5.dex */
-public abstract /* synthetic */ class h {
-
-    /* renamed from: a  reason: collision with root package name */
-    public static final /* synthetic */ int[] f268a;
+public abstract class h {
+    public static final int[] f267a;
 
     static {
         int[] iArr = new int[ProductType.values().length];
@@ -17,6 +14,6 @@ public abstract /* synthetic */ class h {
             iArr[ProductType.SUBS.ordinal()] = 2;
         } catch (NoSuchFieldError unused2) {
         }
-        f268a = iArr;
+        f267a = iArr;
     }
 }

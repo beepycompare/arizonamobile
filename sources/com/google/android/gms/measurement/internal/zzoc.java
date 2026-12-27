@@ -2,8 +2,6 @@ package com.google.android.gms.measurement.internal;
 
 import android.os.Handler;
 import android.os.Looper;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzoc extends zzg {
     protected final zzob zza;
     protected final zzoa zzb;
@@ -11,8 +9,7 @@ public final class zzoc extends zzg {
     private Handler zzd;
     private boolean zze;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzoc(zzic zzicVar) {
+    zzoc(zzic zzicVar) {
         super(zzicVar);
         this.zze = true;
         this.zza = new zzob(this);
@@ -20,8 +17,6 @@ public final class zzoc extends zzg {
         this.zzc = new zzny(this);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: zzn */
     public final void zzj() {
         zzg();
         if (this.zzd == null) {
@@ -29,25 +24,22 @@ public final class zzoc extends zzg {
         }
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzg
+    @Override
     protected final boolean zze() {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zzh(boolean z) {
+    final void zzh(boolean z) {
         zzg();
         this.zze = z;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final boolean zzi() {
+    final boolean zzi() {
         zzg();
         return this.zze;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzk(long j) {
+    final void zzk(long j) {
         zzg();
         zzj();
         zzic zzicVar = this.zzu;
@@ -69,8 +61,7 @@ public final class zzoc extends zzg {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzl(long j) {
+    final void zzl(long j) {
         zzg();
         zzj();
         zzic zzicVar = this.zzu;
@@ -81,8 +72,7 @@ public final class zzoc extends zzg {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ Handler zzm() {
+    final Handler zzm() {
         return this.zzd;
     }
 }

@@ -30,7 +30,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.zip.GZIPInputStream;
-/* loaded from: classes2.dex */
 public class DefaultHttpDataSource extends BaseDataSource implements HttpDataSource {
     public static final int DEFAULT_CONNECT_TIMEOUT_MILLIS = 8000;
     public static final int DEFAULT_READ_TIMEOUT_MILLIS = 8000;
@@ -55,7 +54,6 @@ public class DefaultHttpDataSource extends BaseDataSource implements HttpDataSou
     private boolean transferStarted;
     private final String userAgent;
 
-    /* loaded from: classes2.dex */
     public static final class Factory implements HttpDataSource.Factory {
         private boolean allowCrossProtocolRedirects;
         private Predicate<String> contentTypePredicate;
@@ -67,12 +65,12 @@ public class DefaultHttpDataSource extends BaseDataSource implements HttpDataSou
         private int connectTimeoutMs = 8000;
         private int readTimeoutMs = 8000;
 
-        @Override // androidx.media3.datasource.HttpDataSource.Factory
-        public /* bridge */ /* synthetic */ HttpDataSource.Factory setDefaultRequestProperties(Map map) {
+        @Override
+        public HttpDataSource.Factory setDefaultRequestProperties(Map map) {
             return setDefaultRequestProperties((Map<String, String>) map);
         }
 
-        @Override // androidx.media3.datasource.HttpDataSource.Factory
+        @Override
         public Factory setDefaultRequestProperties(Map<String, String> map) {
             this.defaultRequestProperties.clearAndSet(map);
             return this;
@@ -118,7 +116,7 @@ public class DefaultHttpDataSource extends BaseDataSource implements HttpDataSou
             return this;
         }
 
-        @Override // androidx.media3.datasource.HttpDataSource.Factory, androidx.media3.datasource.DataSource.Factory
+        @Override
         public DefaultHttpDataSource createDataSource() {
             DefaultHttpDataSource defaultHttpDataSource = new DefaultHttpDataSource(this.userAgent, this.connectTimeoutMs, this.readTimeoutMs, this.allowCrossProtocolRedirects, this.crossProtocolRedirectsForceOriginal, this.defaultRequestProperties, this.contentTypePredicate, this.keepPostFor302Redirects);
             TransferListener transferListener = this.transferListener;
@@ -145,7 +143,7 @@ public class DefaultHttpDataSource extends BaseDataSource implements HttpDataSou
         this.keepPostFor302Redirects = z3;
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public Uri getUri() {
         HttpURLConnection httpURLConnection = this.connection;
         if (httpURLConnection != null) {
@@ -158,7 +156,7 @@ public class DefaultHttpDataSource extends BaseDataSource implements HttpDataSou
         return null;
     }
 
-    @Override // androidx.media3.datasource.HttpDataSource
+    @Override
     public int getResponseCode() {
         int i;
         if (this.connection == null || (i = this.responseCode) <= 0) {
@@ -167,7 +165,7 @@ public class DefaultHttpDataSource extends BaseDataSource implements HttpDataSou
         return i;
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public Map<String, List<String>> getResponseHeaders() {
         if (this.connection == null) {
             return ImmutableMap.of();
@@ -175,25 +173,25 @@ public class DefaultHttpDataSource extends BaseDataSource implements HttpDataSou
         return new NullFilteringHeadersMap(this.connection.getHeaderFields());
     }
 
-    @Override // androidx.media3.datasource.HttpDataSource
+    @Override
     public void setRequestProperty(String str, String str2) {
         Preconditions.checkNotNull(str);
         Preconditions.checkNotNull(str2);
         this.requestProperties.set(str, str2);
     }
 
-    @Override // androidx.media3.datasource.HttpDataSource
+    @Override
     public void clearRequestProperty(String str) {
         Preconditions.checkNotNull(str);
         this.requestProperties.remove(str);
     }
 
-    @Override // androidx.media3.datasource.HttpDataSource
+    @Override
     public void clearAllRequestProperties() {
         this.requestProperties.clear();
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public long open(DataSpec dataSpec) throws HttpDataSource.HttpDataSourceException {
         byte[] bArr;
         this.dataSpec = dataSpec;
@@ -277,7 +275,7 @@ public class DefaultHttpDataSource extends BaseDataSource implements HttpDataSou
         }
     }
 
-    @Override // androidx.media3.common.DataReader
+    @Override
     public int read(byte[] bArr, int i, int i2) throws HttpDataSource.HttpDataSourceException {
         try {
             return readInternal(bArr, i, i2);
@@ -286,8 +284,7 @@ public class DefaultHttpDataSource extends BaseDataSource implements HttpDataSou
         }
     }
 
-    /* JADX WARN: Type inference failed for: r1v0, types: [java.net.HttpURLConnection, androidx.media3.datasource.DataSpec, java.io.InputStream] */
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public void close() throws HttpDataSource.HttpDataSourceException {
         try {
             InputStream inputStream = this.inputStream;
@@ -479,12 +476,10 @@ public class DefaultHttpDataSource extends BaseDataSource implements HttpDataSou
         return Build.VERSION.SDK_INT < 36 ? currentThread.getId() : currentThread.threadId();
     }
 
-    /* loaded from: classes4.dex */
     private static class NullFilteringHeadersMap extends ForwardingMap<String, List<String>> {
         private final Map<String, List<String>> headers;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static /* synthetic */ boolean lambda$keySet$0(String str) {
+        static boolean lambda$keySet$0(String str) {
             return str != null;
         }
 
@@ -492,18 +487,17 @@ public class DefaultHttpDataSource extends BaseDataSource implements HttpDataSou
             this.headers = map;
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // com.google.common.collect.ForwardingMap, com.google.common.collect.ForwardingObject
+        @Override
         public Map<String, List<String>> delegate() {
             return this.headers;
         }
 
-        @Override // com.google.common.collect.ForwardingMap, java.util.Map
+        @Override
         public boolean containsKey(Object obj) {
             return obj != null && super.containsKey(obj);
         }
 
-        @Override // com.google.common.collect.ForwardingMap, java.util.Map
+        @Override
         public List<String> get(Object obj) {
             if (obj == null) {
                 return null;
@@ -511,52 +505,51 @@ public class DefaultHttpDataSource extends BaseDataSource implements HttpDataSou
             return (List) super.get(obj);
         }
 
-        @Override // com.google.common.collect.ForwardingMap, java.util.Map
+        @Override
         public Set<String> keySet() {
-            return Sets.filter(super.keySet(), new Predicate() { // from class: androidx.media3.datasource.DefaultHttpDataSource$NullFilteringHeadersMap$$ExternalSyntheticLambda1
-                @Override // com.google.common.base.Predicate
+            return Sets.filter(super.keySet(), new Predicate() {
+                @Override
                 public final boolean apply(Object obj) {
                     return DefaultHttpDataSource.NullFilteringHeadersMap.lambda$keySet$0((String) obj);
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static /* synthetic */ boolean lambda$entrySet$1(Map.Entry entry) {
+        static boolean lambda$entrySet$1(Map.Entry entry) {
             return entry.getKey() != null;
         }
 
-        @Override // com.google.common.collect.ForwardingMap, java.util.Map
+        @Override
         public Set<Map.Entry<String, List<String>>> entrySet() {
-            return Sets.filter(super.entrySet(), new Predicate() { // from class: androidx.media3.datasource.DefaultHttpDataSource$NullFilteringHeadersMap$$ExternalSyntheticLambda0
-                @Override // com.google.common.base.Predicate
+            return Sets.filter(super.entrySet(), new Predicate() {
+                @Override
                 public final boolean apply(Object obj) {
                     return DefaultHttpDataSource.NullFilteringHeadersMap.lambda$entrySet$1((Map.Entry) obj);
                 }
             });
         }
 
-        @Override // com.google.common.collect.ForwardingMap, java.util.Map
+        @Override
         public int size() {
             return super.size() - (super.containsKey(null) ? 1 : 0);
         }
 
-        @Override // com.google.common.collect.ForwardingMap, java.util.Map
+        @Override
         public boolean isEmpty() {
             return super.isEmpty() || (super.size() == 1 && super.containsKey(null));
         }
 
-        @Override // com.google.common.collect.ForwardingMap, java.util.Map
+        @Override
         public boolean containsValue(Object obj) {
             return super.standardContainsValue(obj);
         }
 
-        @Override // com.google.common.collect.ForwardingMap, java.util.Map
+        @Override
         public boolean equals(Object obj) {
             return obj != null && super.standardEquals(obj);
         }
 
-        @Override // com.google.common.collect.ForwardingMap, java.util.Map
+        @Override
         public int hashCode() {
             return super.standardHashCode();
         }

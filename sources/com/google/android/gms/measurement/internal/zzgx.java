@@ -2,8 +2,6 @@ package com.google.android.gms.measurement.internal;
 
 import com.google.android.gms.common.internal.Preconditions;
 import java.util.Map;
-/* compiled from: com.google.android.gms:play-services-measurement@@23.2.0 */
-/* loaded from: classes4.dex */
 final class zzgx implements Runnable {
     private final zzgw zza;
     private final int zzb;
@@ -12,8 +10,7 @@ final class zzgx implements Runnable {
     private final String zze;
     private final Map zzf;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public /* synthetic */ zzgx(String str, zzgw zzgwVar, int i, Throwable th, byte[] bArr, Map map, byte[] bArr2) {
+    zzgx(String str, zzgw zzgwVar, int i, Throwable th, byte[] bArr, Map map, byte[] bArr2) {
         Preconditions.checkNotNull(zzgwVar);
         this.zza = zzgwVar;
         this.zzb = i;
@@ -23,7 +20,7 @@ final class zzgx implements Runnable {
         this.zzf = map;
     }
 
-    @Override // java.lang.Runnable
+    @Override
     public final void run() {
         this.zza.zza(this.zze, this.zzb, this.zzc, this.zzd, this.zzf);
     }

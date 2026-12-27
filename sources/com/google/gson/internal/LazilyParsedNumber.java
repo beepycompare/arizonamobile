@@ -5,7 +5,6 @@ import java.io.InvalidObjectException;
 import java.io.ObjectInputStream;
 import java.io.ObjectStreamException;
 import java.math.BigDecimal;
-/* loaded from: classes5.dex */
 public final class LazilyParsedNumber extends Number {
     private final String value;
 
@@ -17,7 +16,7 @@ public final class LazilyParsedNumber extends Number {
         return NumberLimits.parseBigDecimal(this.value);
     }
 
-    @Override // java.lang.Number
+    @Override
     public int intValue() {
         try {
             try {
@@ -30,7 +29,7 @@ public final class LazilyParsedNumber extends Number {
         }
     }
 
-    @Override // java.lang.Number
+    @Override
     public long longValue() {
         try {
             return Long.parseLong(this.value);
@@ -39,12 +38,12 @@ public final class LazilyParsedNumber extends Number {
         }
     }
 
-    @Override // java.lang.Number
+    @Override
     public float floatValue() {
         return Float.parseFloat(this.value);
     }
 
-    @Override // java.lang.Number
+    @Override
     public double doubleValue() {
         return Double.parseDouble(this.value);
     }

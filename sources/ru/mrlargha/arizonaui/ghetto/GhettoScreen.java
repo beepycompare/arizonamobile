@@ -18,8 +18,6 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
 import kotlin.Metadata;
-import kotlin.Result;
-import kotlin.ResultKt;
 import kotlin.Unit;
 import kotlin.collections.CollectionsKt;
 import kotlin.collections.SetsKt;
@@ -48,9 +46,7 @@ import ru.mrlargha.commonui.utils.MapperKt;
 import ru.mrlargha.commonui.utils.UtilsKt;
 import ru.mrlargha.commonui.utils.ui.ArizonaRetrofit;
 import ru.mrlargha.commonui.utils.ui.money.MoneyElementKt;
-/* compiled from: GhettoScreen.kt */
 @Metadata(d1 = {"\u0000\u0086\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0007\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0018\u0002\n\u0002\b\u0003\u0018\u00002\u00020\u00012\u00020\u0002:\u0002<=B\u0017\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\u0006\u0010\u0005\u001a\u00020\u0006¢\u0006\u0004\b\u0007\u0010\bJ\u0010\u0010!\u001a\u00020\"2\u0006\u0010#\u001a\u00020$H\u0016J\u0018\u0010%\u001a\u00020\"2\u0006\u0010&\u001a\u00020'2\u0006\u0010(\u001a\u00020\u0006H\u0016J\b\u0010)\u001a\u00020\"H\u0002J\b\u0010*\u001a\u00020\"H\u0002J\u0010\u0010+\u001a\u00020\"2\u0006\u0010&\u001a\u00020\u0017H\u0002J\u0016\u0010,\u001a\u00020\"2\f\u0010&\u001a\b\u0012\u0004\u0012\u00020-0\u0019H\u0002J\b\u0010.\u001a\u00020\"H\u0002J\u0010\u0010/\u001a\u00020\"2\u0006\u0010&\u001a\u000200H\u0002J\u0012\u00101\u001a\u00020\u00062\b\u00102\u001a\u0004\u0018\u00010'H\u0002J\b\u00103\u001a\u00020\"H\u0002J\b\u00104\u001a\u00020\"H\u0002J\u0010\u00105\u001a\u00020\"2\u0006\u00106\u001a\u00020\u0006H\u0002J\u0010\u00107\u001a\u00020\"2\u0006\u00108\u001a\u000200H\u0002J\u0010\u00109\u001a\u00020\"2\u0006\u0010:\u001a\u00020;H\u0002R\u0016\u0010\t\u001a\n \u000b*\u0004\u0018\u00010\n0\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u0006X\u0082D¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0010X\u0082D¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\u0010X\u0082D¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0010X\u0082D¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\u0010X\u0082D¢\u0006\u0002\n\u0000R\u000e\u0010\u0014\u001a\u00020\u0015X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0017X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010\u0018\u001a\b\u0012\u0004\u0012\u00020\u001a0\u0019X\u0082\u000e¢\u0006\u0002\n\u0000R\u0011\u0010\u001b\u001a\u00020\u001c¢\u0006\b\n\u0000\u001a\u0004\b\u001d\u0010\u001eR\u000e\u0010\u001f\u001a\u00020 X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006>"}, d2 = {"Lru/mrlargha/arizonaui/ghetto/GhettoScreen;", "Lru/mrlargha/commonui/core/SAMPUIElement;", "Lru/mrlargha/commonui/elements/authorization/presentation/InterfaceController;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "<init>", "(Landroid/app/Activity;I)V", "screen", "Landroid/view/View;", "kotlin.jvm.PlatformType", "binding", "Lru/mrlargha/arizonaui/databinding/GhettoMainBinding;", "mapCells", "xMargin", "", "yMargin", "cellWidth", "cellHeight", "warsAdapter", "Lru/mrlargha/arizonaui/ghetto/WarsAdapter;", "bandInfo", "Lru/mrlargha/arizonaui/ghetto/data/BandInfo;", "mapInfo", "", "Lru/mrlargha/arizonaui/ghetto/data/MapData;", "client", "Lru/mrlargha/commonui/utils/ui/ArizonaRetrofit;", "getClient", "()Lru/mrlargha/commonui/utils/ui/ArizonaRetrofit;", "api", "Lru/mrlargha/arizonaui/ghetto/GhettoApi;", "setVisible", "", "visible", "", "onBackendMessageHandled", "data", "", "subId", "setupNavigation", "loadMapRetrofit", "setBandInfo", "setUniqCells", "Lru/mrlargha/arizonaui/ghetto/data/UniqData;", "setMap", "setFrameMap", "Lru/mrlargha/arizonaui/ghetto/data/FrameMapData;", "parseBusinessColor", "rawColor", "requestTopTerritories", "requestCaptures", "requestCapturesCount", "fraction", "selectTerritoryItem", "item", "navigateTo", "nav", "Lru/mrlargha/arizonaui/ghetto/GhettoScreen$Navigation;", "Navigation", "Spawner", "ArizonaUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class GhettoScreen extends SAMPUIElement implements InterfaceController {
     private final GhettoApi api;
     private BandInfo bandInfo;
@@ -65,11 +61,9 @@ public final class GhettoScreen extends SAMPUIElement implements InterfaceContro
     private final float xMargin;
     private final float yMargin;
 
-    /* compiled from: GhettoScreen.kt */
     @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
 
         static {
             int[] iArr = new int[Navigation.values().length];
@@ -85,7 +79,6 @@ public final class GhettoScreen extends SAMPUIElement implements InterfaceContro
         }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public GhettoScreen(Activity targetActivity, int i) {
         super(targetActivity, i);
         Intrinsics.checkNotNullParameter(targetActivity, "targetActivity");
@@ -99,8 +92,8 @@ public final class GhettoScreen extends SAMPUIElement implements InterfaceContro
         this.yMargin = 150.0f;
         this.cellWidth = 92.0f;
         this.cellHeight = 68.0f;
-        WarsAdapter warsAdapter = new WarsAdapter(new Function1() { // from class: ru.mrlargha.arizonaui.ghetto.GhettoScreen$$ExternalSyntheticLambda6
-            @Override // kotlin.jvm.functions.Function1
+        WarsAdapter warsAdapter = new WarsAdapter(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return GhettoScreen.warsAdapter$lambda$0(GhettoScreen.this, ((Integer) obj).intValue());
             }
@@ -118,13 +111,12 @@ public final class GhettoScreen extends SAMPUIElement implements InterfaceContro
         setupNavigation();
     }
 
-    @Override // ru.mrlargha.commonui.elements.authorization.presentation.InterfaceController
-    public /* bridge */ void onRemovedFromAuthorizationFlow() {
+    @Override
+    public void onRemovedFromAuthorizationFlow() {
         super.onRemovedFromAuthorizationFlow();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit warsAdapter$lambda$0(GhettoScreen ghettoScreen, int i) {
+    static final Unit warsAdapter$lambda$0(GhettoScreen ghettoScreen, int i) {
         if (i == 4) {
             ghettoScreen.navigateTo(Navigation.Map);
         }
@@ -135,14 +127,14 @@ public final class GhettoScreen extends SAMPUIElement implements InterfaceContro
         return this.client;
     }
 
-    @Override // ru.mrlargha.commonui.elements.authorization.presentation.InterfaceController
+    @Override
     public void setVisible(boolean z) {
         this.binding.frameMap.getRoot().setVisibility(8);
         this.binding.getRoot().setVisibility(z ? 0 : 8);
         navigateTo(Navigation.War);
     }
 
-    @Override // ru.mrlargha.commonui.core.SAMPUIElement
+    @Override
     public void onBackendMessageHandled(String data, int i) {
         Intrinsics.checkNotNullParameter(data, "data");
         if (i == 1) {
@@ -154,56 +146,53 @@ public final class GhettoScreen extends SAMPUIElement implements InterfaceContro
     }
 
     private final void setupNavigation() {
-        this.binding.getRoot().setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.arizonaui.ghetto.GhettoScreen$$ExternalSyntheticLambda0
-            @Override // android.view.View.OnClickListener
+        this.binding.getRoot().setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 GhettoScreen.this.binding.frameMap.getRoot().setVisibility(8);
             }
         });
-        this.binding.familyOverlay.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.arizonaui.ghetto.GhettoScreen$$ExternalSyntheticLambda1
-            @Override // android.view.View.OnClickListener
+        this.binding.familyOverlay.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 GhettoScreen.this.binding.frameMap.getRoot().setVisibility(8);
             }
         });
-        this.binding.map.button.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.arizonaui.ghetto.GhettoScreen$$ExternalSyntheticLambda2
-            @Override // android.view.View.OnClickListener
+        this.binding.map.button.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 SAMPUIElement.notifyClick$default(GhettoScreen.this, 0, 1, null, 4, null);
             }
         });
         GhettoTopbarBinding ghettoTopbarBinding = this.binding.topbar;
-        ghettoTopbarBinding.closeButton.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.arizonaui.ghetto.GhettoScreen$$ExternalSyntheticLambda3
-            @Override // android.view.View.OnClickListener
+        ghettoTopbarBinding.closeButton.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 GhettoScreen.setupNavigation$lambda$3$0(GhettoScreen.this, view);
             }
         });
-        ghettoTopbarBinding.backButton.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.arizonaui.ghetto.GhettoScreen$$ExternalSyntheticLambda4
-            @Override // android.view.View.OnClickListener
+        ghettoTopbarBinding.backButton.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 GhettoScreen.setupNavigation$lambda$3$1(GhettoScreen.this, view);
             }
         });
-        this.binding.frameMap.buttonClose.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.arizonaui.ghetto.GhettoScreen$$ExternalSyntheticLambda5
-            @Override // android.view.View.OnClickListener
+        this.binding.frameMap.buttonClose.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 GhettoScreen.setupNavigation$lambda$4$0(GhettoScreen.this, view);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupNavigation$lambda$3$0(GhettoScreen ghettoScreen, View view) {
         SAMPUIElement.notifyClick$default(ghettoScreen, 0, 0, null, 4, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupNavigation$lambda$3$1(GhettoScreen ghettoScreen, View view) {
         ghettoScreen.navigateTo(Navigation.War);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupNavigation$lambda$4$0(GhettoScreen ghettoScreen, View view) {
         ghettoScreen.binding.frameMap.getRoot().setVisibility(8);
     }
@@ -235,8 +224,8 @@ public final class GhettoScreen extends SAMPUIElement implements InterfaceContro
         final Ref.FloatRef floatRef = new Ref.FloatRef();
         final Ref.FloatRef floatRef2 = new Ref.FloatRef();
         final int scaledTouchSlop = ViewConfiguration.get(subsamplingScaleImageView.getContext()).getScaledTouchSlop();
-        subsamplingScaleImageView.setOnTouchListener(new View.OnTouchListener() { // from class: ru.mrlargha.arizonaui.ghetto.GhettoScreen$$ExternalSyntheticLambda7
-            @Override // android.view.View.OnTouchListener
+        subsamplingScaleImageView.setOnTouchListener(new View.OnTouchListener() {
+            @Override
             public final boolean onTouch(View view, MotionEvent motionEvent) {
                 boolean map$lambda$0$0;
                 map$lambda$0$0 = GhettoScreen.setMap$lambda$0$0(Ref.FloatRef.this, floatRef2, scaledTouchSlop, subsamplingScaleImageView, this, view, motionEvent);
@@ -247,15 +236,15 @@ public final class GhettoScreen extends SAMPUIElement implements InterfaceContro
         SubsamplingScaleImageView mapView = this.binding.map.mapView;
         Intrinsics.checkNotNullExpressionValue(mapView, "mapView");
         gridOverlayView.setLinkedImageView(mapView, this.mapCells, this.xMargin, this.yMargin, this.cellWidth, this.cellHeight);
-        this.binding.map.mapView.setOnStateChangedListener(new SubsamplingScaleImageView.OnStateChangedListener() { // from class: ru.mrlargha.arizonaui.ghetto.GhettoScreen$setMap$2
-            @Override // com.davemorrissey.labs.subscaleview.SubsamplingScaleImageView.OnStateChangedListener
+        this.binding.map.mapView.setOnStateChangedListener(new SubsamplingScaleImageView.OnStateChangedListener() {
+            @Override
             public void onScaleChanged(float f, int i) {
                 GhettoMainBinding ghettoMainBinding;
                 ghettoMainBinding = GhettoScreen.this.binding;
                 ghettoMainBinding.map.overlayView.invalidate();
             }
 
-            @Override // com.davemorrissey.labs.subscaleview.SubsamplingScaleImageView.OnStateChangedListener
+            @Override
             public void onCenterChanged(PointF newCenter, int i) {
                 GhettoMainBinding ghettoMainBinding;
                 Intrinsics.checkNotNullParameter(newCenter, "newCenter");
@@ -265,7 +254,6 @@ public final class GhettoScreen extends SAMPUIElement implements InterfaceContro
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final boolean setMap$lambda$0$0(Ref.FloatRef floatRef, Ref.FloatRef floatRef2, int i, SubsamplingScaleImageView subsamplingScaleImageView, GhettoScreen ghettoScreen, View view, MotionEvent motionEvent) {
         PointF viewToSourceCoord;
         Object obj;
@@ -393,8 +381,8 @@ public final class GhettoScreen extends SAMPUIElement implements InterfaceContro
             ghettoMapFrameBinding.containerPlantBalance.setVisibility(0);
             ghettoMapFrameBinding.plantBalance.setText(MoneyElementKt.toMoneyFormattedSpannable$default(frameMapData.getBalance().longValue(), false, null, null, null, 15, null));
         }
-        ghettoMapFrameBinding.buttonEvent.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.arizonaui.ghetto.GhettoScreen$$ExternalSyntheticLambda8
-            @Override // android.view.View.OnClickListener
+        ghettoMapFrameBinding.buttonEvent.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 GhettoScreen.setFrameMap$lambda$0$1(GhettoScreen.this, frameMapData, view);
             }
@@ -413,47 +401,76 @@ public final class GhettoScreen extends SAMPUIElement implements InterfaceContro
         textView.setText(str);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setFrameMap$lambda$0$1(GhettoScreen ghettoScreen, FrameMapData frameMapData, View view) {
         SAMPUIElement.notifyClick$default(ghettoScreen, frameMapData.getTerritoryId(), 2, null, 4, null);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:30:0x0038 A[EXC_TOP_SPLITTER, SYNTHETIC] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private final int parseBusinessColor(String str) {
-        String str2;
-        Object m9974constructorimpl;
-        if (str != null && (str2 = StringsKt.trim((CharSequence) str).toString()) != null) {
-            if (str2.length() <= 0) {
-                str2 = null;
-            }
-            if (str2 != null) {
-                if (!StringsKt.startsWith$default(str2, "#", false, 2, (Object) null)) {
-                    str2 = "#" + str2;
-                }
-                if (str2 != null) {
-                    try {
-                        Result.Companion companion = Result.Companion;
-                        GhettoScreen ghettoScreen = this;
-                        m9974constructorimpl = Result.m9974constructorimpl(Integer.valueOf(Color.parseColor(str2)));
-                    } catch (Throwable th) {
-                        Result.Companion companion2 = Result.Companion;
-                        m9974constructorimpl = Result.m9974constructorimpl(ResultKt.createFailure(th));
-                    }
-                    Integer num = Result.m9980isFailureimpl(m9974constructorimpl) ? null : m9974constructorimpl;
-                    if (num != null) {
-                        return num.intValue();
-                    }
-                }
-                return -1;
-            }
-        }
-        str2 = null;
-        if (str2 != null) {
-        }
-        return -1;
+    private final int parseBusinessColor(java.lang.String r5) {
+        /*
+            r4 = this;
+            r0 = 0
+            if (r5 == 0) goto L35
+            java.lang.CharSequence r5 = (java.lang.CharSequence) r5
+            java.lang.CharSequence r5 = kotlin.text.StringsKt.trim(r5)
+            java.lang.String r5 = r5.toString()
+            if (r5 == 0) goto L35
+            r1 = r5
+            java.lang.CharSequence r1 = (java.lang.CharSequence) r1
+            int r1 = r1.length()
+            if (r1 <= 0) goto L19
+            goto L1a
+        L19:
+            r5 = r0
+        L1a:
+            if (r5 == 0) goto L35
+            r1 = 0
+            r2 = 2
+            java.lang.String r3 = "#"
+            boolean r1 = kotlin.text.StringsKt.startsWith$default(r5, r3, r1, r2, r0)
+            if (r1 == 0) goto L27
+            goto L36
+        L27:
+            java.lang.StringBuilder r1 = new java.lang.StringBuilder
+            r1.<init>(r3)
+            java.lang.StringBuilder r5 = r1.append(r5)
+            java.lang.String r5 = r5.toString()
+            goto L36
+        L35:
+            r5 = r0
+        L36:
+            if (r5 == 0) goto L65
+            kotlin.Result$Companion r1 = kotlin.Result.Companion     // Catch: java.lang.Throwable -> L49
+            ru.mrlargha.arizonaui.ghetto.GhettoScreen r4 = (ru.mrlargha.arizonaui.ghetto.GhettoScreen) r4     // Catch: java.lang.Throwable -> L49
+            int r4 = android.graphics.Color.parseColor(r5)     // Catch: java.lang.Throwable -> L49
+            java.lang.Integer r4 = java.lang.Integer.valueOf(r4)     // Catch: java.lang.Throwable -> L49
+            java.lang.Object r4 = kotlin.Result.m9975constructorimpl(r4)     // Catch: java.lang.Throwable -> L49
+            goto L54
+        L49:
+            r4 = move-exception
+            kotlin.Result$Companion r5 = kotlin.Result.Companion
+            java.lang.Object r4 = kotlin.ResultKt.createFailure(r4)
+            java.lang.Object r4 = kotlin.Result.m9975constructorimpl(r4)
+        L54:
+            boolean r5 = kotlin.Result.m9981isFailureimpl(r4)
+            if (r5 == 0) goto L5b
+            goto L5c
+        L5b:
+            r0 = r4
+        L5c:
+            java.lang.Integer r0 = (java.lang.Integer) r0
+            if (r0 == 0) goto L65
+            int r4 = r0.intValue()
+            goto L66
+        L65:
+            r4 = -1
+        L66:
+            return r4
+        */
+        throw new UnsupportedOperationException("Method not decompiled: ru.mrlargha.arizonaui.ghetto.GhettoScreen.parseBusinessColor(java.lang.String):int");
     }
 
     private final void requestTopTerritories() {
@@ -487,8 +504,8 @@ public final class GhettoScreen extends SAMPUIElement implements InterfaceContro
             this.binding.map.getRoot().setVisibility(0);
             GhettoTopbarBinding ghettoTopbarBinding = this.binding.topbar;
             ghettoTopbarBinding.backButton.setVisibility(0);
-            ghettoTopbarBinding.backButton.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.arizonaui.ghetto.GhettoScreen$$ExternalSyntheticLambda9
-                @Override // android.view.View.OnClickListener
+            ghettoTopbarBinding.backButton.setOnClickListener(new View.OnClickListener() {
+                @Override
                 public final void onClick(View view) {
                     GhettoScreen.navigateTo$lambda$1$0(GhettoScreen.this, view);
                 }
@@ -497,23 +514,18 @@ public final class GhettoScreen extends SAMPUIElement implements InterfaceContro
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void navigateTo$lambda$1$0(GhettoScreen ghettoScreen, View view) {
         ghettoScreen.navigateTo(Navigation.War);
     }
 
-    /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-    /* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-    /* compiled from: GhettoScreen.kt */
     @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\b\u0005\b\u0086\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003j\u0002\b\u0004j\u0002\b\u0005¨\u0006\u0006"}, d2 = {"Lru/mrlargha/arizonaui/ghetto/GhettoScreen$Navigation;", "", "<init>", "(Ljava/lang/String;I)V", "Map", "War", "ArizonaUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Navigation {
-        private static final /* synthetic */ EnumEntries $ENTRIES;
-        private static final /* synthetic */ Navigation[] $VALUES;
+        private static final EnumEntries $ENTRIES;
+        private static final Navigation[] $VALUES;
         public static final Navigation Map = new Navigation("Map", 0);
         public static final Navigation War = new Navigation("War", 1);
 
-        private static final /* synthetic */ Navigation[] $values() {
+        private static final Navigation[] $values() {
             return new Navigation[]{Map, War};
         }
 
@@ -539,19 +551,17 @@ public final class GhettoScreen extends SAMPUIElement implements InterfaceContro
         }
     }
 
-    /* compiled from: GhettoScreen.kt */
     @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\"\n\u0002\u0018\u0002\n\u0002\b\u0003\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0018\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\tH\u0016R\u001a\u0010\n\u001a\b\u0012\u0004\u0012\u00020\f0\u000bX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000e¨\u0006\u000f"}, d2 = {"Lru/mrlargha/arizonaui/ghetto/GhettoScreen$Spawner;", "Lru/mrlargha/commonui/core/UIElementAbstractSpawner;", "<init>", "()V", "create", "Lru/mrlargha/commonui/core/SAMPUIElement;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "correctIds", "", "Lru/mrlargha/commonui/core/UIElementID;", "getCorrectIds", "()Ljava/util/Set;", "ArizonaUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Spawner extends UIElementAbstractSpawner {
         private final Set<UIElementID> correctIds = SetsKt.setOf(UIElementID.ARIZONA_GHETTO);
 
-        @Override // ru.mrlargha.commonui.core.UIElementAbstractSpawner
+        @Override
         public SAMPUIElement create(Activity targetActivity, int i) {
             Intrinsics.checkNotNullParameter(targetActivity, "targetActivity");
             return new GhettoScreen(targetActivity, i);
         }
 
-        @Override // ru.mrlargha.commonui.core.UIElementAbstractSpawner
+        @Override
         public Set<UIElementID> getCorrectIds() {
             return this.correctIds;
         }

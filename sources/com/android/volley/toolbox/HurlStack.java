@@ -19,13 +19,11 @@ import java.util.List;
 import java.util.Map;
 import javax.net.ssl.HttpsURLConnection;
 import javax.net.ssl.SSLSocketFactory;
-/* loaded from: classes3.dex */
 public class HurlStack extends BaseHttpStack {
     private static final int HTTP_CONTINUE = 100;
     private final SSLSocketFactory mSslSocketFactory;
     private final UrlRewriter mUrlRewriter;
 
-    /* loaded from: classes3.dex */
     public interface UrlRewriter extends com.android.volley.toolbox.UrlRewriter {
     }
 
@@ -49,7 +47,7 @@ public class HurlStack extends BaseHttpStack {
         this.mSslSocketFactory = sSLSocketFactory;
     }
 
-    @Override // com.android.volley.toolbox.BaseHttpStack
+    @Override
     public HttpResponse executeRequest(Request<?> request, Map<String, String> map) throws IOException, AuthFailureError {
         String url = request.getUrl();
         HashMap hashMap = new HashMap();
@@ -99,9 +97,7 @@ public class HurlStack extends BaseHttpStack {
         return arrayList;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes3.dex */
-    public static class UrlConnectionInputStream extends FilterInputStream {
+    static class UrlConnectionInputStream extends FilterInputStream {
         private final HttpURLConnection mConnection;
 
         UrlConnectionInputStream(HttpURLConnection httpURLConnection) {
@@ -109,7 +105,7 @@ public class HurlStack extends BaseHttpStack {
             this.mConnection = httpURLConnection;
         }
 
-        @Override // java.io.FilterInputStream, java.io.InputStream, java.io.Closeable, java.lang.AutoCloseable
+        @Override
         public void close() throws IOException {
             super.close();
             this.mConnection.disconnect();
@@ -120,7 +116,6 @@ public class HurlStack extends BaseHttpStack {
         return new UrlConnectionInputStream(httpURLConnection);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static InputStream inputStreamFromConnection(HttpURLConnection httpURLConnection) {
         try {
             return httpURLConnection.getInputStream();

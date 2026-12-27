@@ -27,9 +27,7 @@ import ru.mrlargha.feature.mobile.domain.enums.MobilePhonePage;
 import ru.mrlargha.feature.mobile.domain.obj.CatchAppInfo;
 import ru.mrlargha.feature.mobile.presentation.HistoryManager;
 import ru.mrlargha.feature.mobile.presentation.MobileController;
-/* compiled from: CatchApp.kt */
 @Metadata(d1 = {"\u0000L\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\b\n\u0002\b\u0003\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u000e\u0010\u0012\u001a\u00020\u00132\u0006\u0010\u0014\u001a\u00020\u0015J\b\u0010\u0016\u001a\u00020\u0013H\u0002J\u0010\u0010\u0017\u001a\u00020\u00132\u0006\u0010\u0018\u001a\u00020\u0015H\u0002J\u0010\u0010\u0019\u001a\u00020\u00132\u0006\u0010\u001a\u001a\u00020\u001bH\u0002J\b\u0010\u001c\u001a\u00020\u0013H\u0016J\b\u0010\u001d\u001a\u00020\u0013H\u0016R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u000fX\u0082.¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0011X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u001e"}, d2 = {"Lru/mrlargha/feature/mobile/presentation/page/catch_app/CatchApp;", "Lru/mrlargha/feature/mobile/presentation/MobileController;", "<init>", "()V", "mobilePhone", "Lru/mrlargha/arizonaui/mobile/presentation/MobilePhone;", "context", "Landroid/app/Activity;", "phoneBinding", "Lru/mrlargha/feature/mobile/databinding/MobilePhoneBinding;", "sendFrontedMessage", "Lru/mrlargha/commonui/core/IBackendNotifier;", "layout", "Landroidx/constraintlayout/widget/ConstraintLayout;", "timerr", "Landroid/os/CountDownTimer;", "binding", "Lru/mrlargha/feature/mobile/databinding/MobilePhoneCatchAppPageBinding;", "setCatchAppInfo", "", "info", "Lru/mrlargha/feature/mobile/domain/obj/CatchAppInfo;", "setDefaultScreens", "setBattleArmsInfo", CommonUrlParts.MODEL, "startTimer", UpdateServiceContract.BundleKey.TIME_LEFT, "", "renderPage", "removePage", "mobile"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class CatchApp implements MobileController {
     private final MobilePhoneCatchAppPageBinding binding;
     private final Activity context;
@@ -70,8 +68,8 @@ public final class CatchApp implements MobileController {
         EasyAnimation easyAnimation = EasyAnimation.INSTANCE;
         ImageView backButton = bind.backButton;
         Intrinsics.checkNotNullExpressionValue(backButton, "backButton");
-        EasyAnimation.animateClick$default(easyAnimation, backButton, 0L, null, new Function0() { // from class: ru.mrlargha.feature.mobile.presentation.page.catch_app.CatchApp$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function0
+        EasyAnimation.animateClick$default(easyAnimation, backButton, 0L, null, new Function0() {
+            @Override
             public final Object invoke() {
                 return CatchApp.lambda$0$0();
             }
@@ -79,8 +77,8 @@ public final class CatchApp implements MobileController {
         EasyAnimation easyAnimation2 = EasyAnimation.INSTANCE;
         ImageView infoButton = bind.infoButton;
         Intrinsics.checkNotNullExpressionValue(infoButton, "infoButton");
-        EasyAnimation.animateClick$default(easyAnimation2, infoButton, 0L, null, new Function0() { // from class: ru.mrlargha.feature.mobile.presentation.page.catch_app.CatchApp$$ExternalSyntheticLambda1
-            @Override // kotlin.jvm.functions.Function0
+        EasyAnimation.animateClick$default(easyAnimation2, infoButton, 0L, null, new Function0() {
+            @Override
             public final Object invoke() {
                 return CatchApp.lambda$0$1(CatchApp.this);
             }
@@ -88,8 +86,8 @@ public final class CatchApp implements MobileController {
         EasyAnimation easyAnimation3 = EasyAnimation.INSTANCE;
         ConstraintLayout permissionButton = bind.permissionButton;
         Intrinsics.checkNotNullExpressionValue(permissionButton, "permissionButton");
-        EasyAnimation.animateClick$default(easyAnimation3, permissionButton, 0L, null, new Function0() { // from class: ru.mrlargha.feature.mobile.presentation.page.catch_app.CatchApp$$ExternalSyntheticLambda2
-            @Override // kotlin.jvm.functions.Function0
+        EasyAnimation.animateClick$default(easyAnimation3, permissionButton, 0L, null, new Function0() {
+            @Override
             public final Object invoke() {
                 return CatchApp.lambda$0$2(CatchApp.this);
             }
@@ -97,34 +95,30 @@ public final class CatchApp implements MobileController {
         EasyAnimation easyAnimation4 = EasyAnimation.INSTANCE;
         ConstraintLayout catchButton = bind.catchButton;
         Intrinsics.checkNotNullExpressionValue(catchButton, "catchButton");
-        EasyAnimation.animateClick$default(easyAnimation4, catchButton, 0L, null, new Function0() { // from class: ru.mrlargha.feature.mobile.presentation.page.catch_app.CatchApp$$ExternalSyntheticLambda3
-            @Override // kotlin.jvm.functions.Function0
+        EasyAnimation.animateClick$default(easyAnimation4, catchButton, 0L, null, new Function0() {
+            @Override
             public final Object invoke() {
                 return CatchApp.lambda$0$3(CatchApp.this);
             }
         }, 3, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit lambda$0$0() {
+    static final Unit lambda$0$0() {
         HistoryManager.Companion.previousPage();
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit lambda$0$1(CatchApp catchApp) {
+    static final Unit lambda$0$1(CatchApp catchApp) {
         catchApp.sendFrontedMessage.clickedWrapper(UIElementID.ARIZONA_MOBILE_PHONE.getId(), -1, 25);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit lambda$0$2(CatchApp catchApp) {
+    static final Unit lambda$0$2(CatchApp catchApp) {
         catchApp.sendFrontedMessage.clickedWrapper(UIElementID.ARIZONA_MOBILE_PHONE.getId(), -1, 26);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit lambda$0$3(CatchApp catchApp) {
+    static final Unit lambda$0$3(CatchApp catchApp) {
         catchApp.sendFrontedMessage.clickedWrapper(UIElementID.ARIZONA_MOBILE_PHONE.getId(), -1, 27);
         return Unit.INSTANCE;
     }
@@ -261,14 +255,13 @@ public final class CatchApp implements MobileController {
         mobilePhoneCatchAppPageBinding.leftTime.setText(String.valueOf(catchAppInfo.getTotalCount()));
     }
 
-    /* JADX WARN: Type inference failed for: r3v3, types: [ru.mrlargha.feature.mobile.presentation.page.catch_app.CatchApp$startTimer$1$1] */
     private final void startTimer(int i) {
         final MobilePhoneCatchAppPageBinding mobilePhoneCatchAppPageBinding = this.binding;
         final long j = i * 1000;
         final Ref.IntRef intRef = new Ref.IntRef();
         intRef.element = (int) (j / 1000);
-        CountDownTimer start = new CountDownTimer(j) { // from class: ru.mrlargha.feature.mobile.presentation.page.catch_app.CatchApp$startTimer$1$1
-            @Override // android.os.CountDownTimer
+        CountDownTimer start = new CountDownTimer(j) {
+            @Override
             public void onTick(long j2) {
                 if (intRef.element != 0) {
                     Ref.IntRef intRef2 = intRef;
@@ -277,7 +270,7 @@ public final class CatchApp implements MobileController {
                 }
             }
 
-            @Override // android.os.CountDownTimer
+            @Override
             public void onFinish() {
                 mobilePhoneCatchAppPageBinding.leftTime.setText("0 д. 0 ч. 0 м.");
                 cancel();
@@ -287,12 +280,12 @@ public final class CatchApp implements MobileController {
         this.timerr = start;
     }
 
-    @Override // ru.mrlargha.feature.mobile.presentation.MobileController
+    @Override
     public void renderPage() {
         this.layout.setVisibility(0);
     }
 
-    @Override // ru.mrlargha.feature.mobile.presentation.MobileController
+    @Override
     public void removePage() {
         HistoryManager.Companion.clearThisPage(MobilePhonePage.CATCH_APP.getId());
         this.layout.removeAllViews();

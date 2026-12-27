@@ -6,7 +6,6 @@ import io.reactivex.Notification;
 import io.reactivex.SingleObserver;
 import io.reactivex.disposables.Disposable;
 import io.reactivex.internal.disposables.DisposableHelper;
-/* loaded from: classes5.dex */
 public final class MaterializeSingleObserver<T> implements SingleObserver<T>, MaybeObserver<T>, CompletableObserver, Disposable {
     final SingleObserver<? super Notification<T>> downstream;
     Disposable upstream;
@@ -15,7 +14,7 @@ public final class MaterializeSingleObserver<T> implements SingleObserver<T>, Ma
         this.downstream = singleObserver;
     }
 
-    @Override // io.reactivex.SingleObserver
+    @Override
     public void onSubscribe(Disposable disposable) {
         if (DisposableHelper.validate(this.upstream, disposable)) {
             this.upstream = disposable;
@@ -23,27 +22,27 @@ public final class MaterializeSingleObserver<T> implements SingleObserver<T>, Ma
         }
     }
 
-    @Override // io.reactivex.MaybeObserver
+    @Override
     public void onComplete() {
         this.downstream.onSuccess(Notification.createOnComplete());
     }
 
-    @Override // io.reactivex.SingleObserver
+    @Override
     public void onSuccess(T t) {
         this.downstream.onSuccess(Notification.createOnNext(t));
     }
 
-    @Override // io.reactivex.SingleObserver
+    @Override
     public void onError(Throwable th) {
         this.downstream.onSuccess(Notification.createOnError(th));
     }
 
-    @Override // io.reactivex.disposables.Disposable
+    @Override
     public boolean isDisposed() {
         return this.upstream.isDisposed();
     }
 
-    @Override // io.reactivex.disposables.Disposable
+    @Override
     public void dispose() {
         this.upstream.dispose();
     }

@@ -1,6 +1,4 @@
 package com.google.android.gms.tasks;
-/* compiled from: com.google.android.gms:play-services-tasks@@18.4.0 */
-/* loaded from: classes4.dex */
 public class TaskCompletionSource<TResult> {
     private final zzw zza = new zzw();
 
@@ -31,8 +29,7 @@ public class TaskCompletionSource<TResult> {
         return this.zza.zzb(tresult);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ zzw zza() {
+    final zzw zza() {
         return this.zza;
     }
 }

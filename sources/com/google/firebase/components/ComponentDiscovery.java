@@ -12,7 +12,6 @@ import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-/* loaded from: classes4.dex */
 public final class ComponentDiscovery<T> {
     private static final String COMPONENT_KEY_PREFIX = "com.google.firebase.components:";
     private static final String COMPONENT_SENTINEL_VALUE = "com.google.firebase.components.ComponentRegistrar";
@@ -20,7 +19,6 @@ public final class ComponentDiscovery<T> {
     private final T context;
     private final RegistrarNameRetriever<T> retriever;
 
-    /* loaded from: classes4.dex */
     interface RegistrarNameRetriever<T> {
         List<String> retrieve(T t);
     }
@@ -53,8 +51,8 @@ public final class ComponentDiscovery<T> {
     public List<Provider<ComponentRegistrar>> discoverLazy() {
         ArrayList arrayList = new ArrayList();
         for (final String str : this.retriever.retrieve(this.context)) {
-            arrayList.add(new Provider() { // from class: com.google.firebase.components.ComponentDiscovery$$ExternalSyntheticLambda0
-                @Override // com.google.firebase.inject.Provider
+            arrayList.add(new Provider() {
+                @Override
                 public final Object get() {
                     ComponentRegistrar instantiate;
                     instantiate = ComponentDiscovery.instantiate(str);
@@ -65,7 +63,6 @@ public final class ComponentDiscovery<T> {
         return arrayList;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static ComponentRegistrar instantiate(String str) {
         try {
             Class<?> cls = Class.forName(str);
@@ -87,7 +84,6 @@ public final class ComponentDiscovery<T> {
         }
     }
 
-    /* loaded from: classes4.dex */
     private static class MetadataRegistrarNameRetriever implements RegistrarNameRetriever<Context> {
         private final Class<? extends Service> discoveryService;
 
@@ -95,7 +91,7 @@ public final class ComponentDiscovery<T> {
             this.discoveryService = cls;
         }
 
-        @Override // com.google.firebase.components.ComponentDiscovery.RegistrarNameRetriever
+        @Override
         public List<String> retrieve(Context context) {
             Bundle metadata = getMetadata(context);
             if (metadata == null) {

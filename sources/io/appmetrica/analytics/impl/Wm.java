@@ -7,12 +7,9 @@ import io.appmetrica.analytics.protobuf.nano.InvalidProtocolBufferNanoException;
 import io.appmetrica.analytics.protobuf.nano.MessageNano;
 import io.appmetrica.analytics.protobuf.nano.WireFormatNano;
 import java.io.IOException;
-/* loaded from: classes5.dex */
 public final class Wm extends MessageNano {
     public static volatile Wm[] b;
-
-    /* renamed from: a  reason: collision with root package name */
-    public int f836a;
+    public int f835a;
 
     public Wm() {
         a();
@@ -30,29 +27,28 @@ public final class Wm extends MessageNano {
     }
 
     public final Wm a() {
-        this.f836a = 86400;
+        this.f835a = 86400;
         this.cachedSize = -1;
         return this;
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
+    @Override
     public final int computeSerializedSize() {
         int computeSerializedSize = super.computeSerializedSize();
-        int i = this.f836a;
+        int i = this.f835a;
         return i != 86400 ? CodedOutputByteBufferNano.computeUInt32Size(1, i) + computeSerializedSize : computeSerializedSize;
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
+    @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        int i = this.f836a;
+        int i = this.f835a;
         if (i != 86400) {
             codedOutputByteBufferNano.writeUInt32(1, i);
         }
         super.writeTo(codedOutputByteBufferNano);
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
-    /* renamed from: a */
+    @Override
     public final Wm mergeFrom(CodedInputByteBufferNano codedInputByteBufferNano) throws IOException {
         while (true) {
             int readTag = codedInputByteBufferNano.readTag();
@@ -63,7 +59,7 @@ public final class Wm extends MessageNano {
                     break;
                 }
             } else {
-                this.f836a = codedInputByteBufferNano.readUInt32();
+                this.f835a = codedInputByteBufferNano.readUInt32();
             }
         }
         return this;

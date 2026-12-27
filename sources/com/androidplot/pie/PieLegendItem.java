@@ -1,7 +1,6 @@
 package com.androidplot.pie;
 
 import com.androidplot.ui.widget.LegendItem;
-/* loaded from: classes3.dex */
 public class PieLegendItem implements LegendItem {
     public SegmentFormatter formatter;
     public Segment segment;
@@ -11,7 +10,7 @@ public class PieLegendItem implements LegendItem {
         this.formatter = segmentFormatter;
     }
 
-    @Override // com.androidplot.ui.widget.LegendItem
+    @Override
     public String getTitle() {
         return this.segment.getTitle();
     }

@@ -10,15 +10,13 @@ import com.airbnb.lottie.model.animatable.AnimatableValue;
 import com.airbnb.lottie.model.content.RectangleShape;
 import com.airbnb.lottie.parser.moshi.JsonReader;
 import java.io.IOException;
-/* loaded from: classes3.dex */
 class RectangleShapeParser {
     private static final JsonReader.Options NAMES = JsonReader.Options.of("nm", TtmlNode.TAG_P, CmcdData.STREAMING_FORMAT_SS, "r", "hd");
 
     private RectangleShapeParser() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static RectangleShape parse(JsonReader jsonReader, LottieComposition lottieComposition) throws IOException {
+    static RectangleShape parse(JsonReader jsonReader, LottieComposition lottieComposition) throws IOException {
         String str = null;
         AnimatableValue<PointF, PointF> animatableValue = null;
         AnimatablePointValue animatablePointValue = null;

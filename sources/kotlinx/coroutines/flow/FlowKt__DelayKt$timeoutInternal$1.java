@@ -8,38 +8,29 @@ import kotlin.coroutines.jvm.internal.DebugMetadata;
 import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function3;
 import kotlinx.coroutines.CoroutineScope;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* JADX INFO: Add missing generic type declarations: [T] */
-/* compiled from: Delay.kt */
 @Metadata(d1 = {"\u0000\u0012\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002*\u00020\u00032\f\u0010\u0004\u001a\b\u0012\u0004\u0012\u0002H\u00020\u0005H\n"}, d2 = {"<anonymous>", "", ExifInterface.GPS_DIRECTION_TRUE, "Lkotlinx/coroutines/CoroutineScope;", "downStream", "Lkotlinx/coroutines/flow/FlowCollector;"}, k = 3, mv = {2, 2, 0}, xi = 48)
 @DebugMetadata(c = "kotlinx.coroutines.flow.FlowKt__DelayKt$timeoutInternal$1", f = "Delay.kt", i = {0, 0, 0, 0, 0, 0, 0}, l = {413}, m = "invokeSuspend", n = {"$this$scopedFlow", "downStream", "values", "$this$select_u24lambda_u240$iv$iv", "$i$f$whileSelect", "$i$f$select", "$i$a$-run-SelectKt$select$2$iv$iv"}, s = {"L$0", "L$1", "L$2", "L$3", "I$0", "I$1", "I$2"}, v = 1)
-/* loaded from: classes5.dex */
-public final class FlowKt__DelayKt$timeoutInternal$1<T> extends SuspendLambda implements Function3<CoroutineScope, FlowCollector<? super T>, Continuation<? super Unit>, Object> {
-
-    /* renamed from: $$v$c$kotlin-time-Duration$-timeout$0  reason: not valid java name */
-    final /* synthetic */ long f82$$v$c$kotlintimeDuration$timeout$0;
-    final /* synthetic */ Flow<T> $this_timeoutInternal;
+final class FlowKt__DelayKt$timeoutInternal$1<T> extends SuspendLambda implements Function3<CoroutineScope, FlowCollector<? super T>, Continuation<? super Unit>, Object> {
+    final long f82$$v$c$kotlintimeDuration$timeout$0;
+    final Flow<T> $this_timeoutInternal;
     int I$0;
     int I$1;
     int I$2;
     long J$0;
-    private /* synthetic */ Object L$0;
-    /* synthetic */ Object L$1;
+    private Object L$0;
+    Object L$1;
     Object L$2;
     Object L$3;
     int label;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public FlowKt__DelayKt$timeoutInternal$1(long j, Flow<? extends T> flow, Continuation<? super FlowKt__DelayKt$timeoutInternal$1> continuation) {
+    FlowKt__DelayKt$timeoutInternal$1(long j, Flow<? extends T> flow, Continuation<? super FlowKt__DelayKt$timeoutInternal$1> continuation) {
         super(3, continuation);
         this.f82$$v$c$kotlintimeDuration$timeout$0 = j;
         this.$this_timeoutInternal = flow;
     }
 
-    @Override // kotlin.jvm.functions.Function3
-    public /* bridge */ /* synthetic */ Object invoke(CoroutineScope coroutineScope, Object obj, Continuation<? super Unit> continuation) {
+    @Override
+    public Object invoke(CoroutineScope coroutineScope, Object obj, Continuation<? super Unit> continuation) {
         return invoke(coroutineScope, (FlowCollector) ((FlowCollector) obj), continuation);
     }
 
@@ -50,18 +41,10 @@ public final class FlowKt__DelayKt$timeoutInternal$1<T> extends SuspendLambda im
         return flowKt__DelayKt$timeoutInternal$1.invokeSuspend(Unit.INSTANCE);
     }
 
-    /*  JADX ERROR: JadxOverflowException in pass: RegionMakerVisitor
-        jadx.core.utils.exceptions.JadxOverflowException: Regions count limit reached
-        	at jadx.core.utils.ErrorsCounter.addError(ErrorsCounter.java:56)
-        	at jadx.core.utils.ErrorsCounter.error(ErrorsCounter.java:30)
-        	at jadx.core.dex.attributes.nodes.NotificationAttrNode.addError(NotificationAttrNode.java:18)
-        */
-    /* JADX WARN: Removed duplicated region for block: B:13:0x0091 A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x009a  */
-    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:12:0x008f -> B:14:0x0092). Please submit an issue!!! */
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
     public final java.lang.Object invokeSuspend(java.lang.Object r14) {
         /*
@@ -94,8 +77,8 @@ public final class FlowKt__DelayKt$timeoutInternal$1<T> extends SuspendLambda im
             kotlin.ResultKt.throwOnFailure(r14)
             long r7 = r13.f82$$v$c$kotlintimeDuration$timeout$0
             kotlin.time.Duration$Companion r14 = kotlin.time.Duration.Companion
-            long r9 = r14.m11446getZEROUwyO8pc()
-            int r14 = kotlin.time.Duration.m11350compareToLRDsOJo(r7, r9)
+            long r9 = r14.m11447getZEROUwyO8pc()
+            int r14 = kotlin.time.Duration.m11351compareToLRDsOJo(r7, r9)
             if (r14 <= 0) goto L9d
             kotlinx.coroutines.flow.Flow<T> r14 = r13.$this_timeoutInternal
             r3 = 2
@@ -118,7 +101,7 @@ public final class FlowKt__DelayKt$timeoutInternal$1<T> extends SuspendLambda im
             kotlinx.coroutines.flow.FlowKt__DelayKt$timeoutInternal$1$1$2 r11 = new kotlinx.coroutines.flow.FlowKt__DelayKt$timeoutInternal$1$1$2
             r11.<init>(r7, r5)
             kotlin.jvm.functions.Function1 r11 = (kotlin.jvm.functions.Function1) r11
-            kotlinx.coroutines.selects.OnTimeoutKt.m11587onTimeout8Mi8wO0(r10, r7, r11)
+            kotlinx.coroutines.selects.OnTimeoutKt.m11588onTimeout8Mi8wO0(r10, r7, r11)
             java.lang.Object r10 = kotlin.coroutines.jvm.internal.SpillingKt.nullOutSpilledVariable(r0)
             r13.L$0 = r10
             r13.L$1 = r1

@@ -39,9 +39,7 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlinx.coroutines.BuildersKt__Builders_commonKt;
 import kotlinx.coroutines.Dispatchers;
 import kotlinx.coroutines.Job;
-/* compiled from: CloudyBackground.android.kt */
 @Metadata(d1 = {"\u0000\u008a\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0007\b\u0002\u0018\u0000 ;2\u00020\u00012\u00020\u00022\u00020\u00032\u00020\u00042\u00020\u0005:\u0001;BC\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\u0006\u0010\b\u001a\u00020\t\u0012\u0006\u0010\n\u001a\u00020\u000b\u0012\u0006\u0010\f\u001a\u00020\r\u0012\u0006\u0010\u000e\u001a\u00020\u000f\u0012\u0012\u0010\u0010\u001a\u000e\u0012\u0004\u0012\u00020\u0012\u0012\u0004\u0012\u00020\u00130\u0011¢\u0006\u0004\b\u0014\u0010\u0015JI\u0010%\u001a\u00020\u00132\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u000f2\u0012\u0010\u0010\u001a\u000e\u0012\u0004\u0012\u00020\u0012\u0012\u0004\u0012\u00020\u00130\u0011¢\u0006\u0004\b&\u0010'J\u0010\u0010(\u001a\u00020\u00132\u0006\u0010)\u001a\u00020*H\u0016J\u0017\u0010+\u001a\u00020\u00132\u0006\u0010\u0019\u001a\u00020\u001aH\u0016¢\u0006\u0004\b,\u0010-J\f\u0010.\u001a\u00020\u0013*\u00020/H\u0016J\u0014\u00100\u001a\u00020\u0013*\u00020/2\u0006\u00101\u001a\u000202H\u0002J\u001c\u00103\u001a\u00020\u0013*\u00020/2\u0006\u00101\u001a\u0002022\u0006\u00104\u001a\u000205H\u0002J\u001c\u00106\u001a\u00020\u0013*\u00020/2\u0006\u00101\u001a\u0002022\u0006\u00104\u001a\u000205H\u0003J\b\u00108\u001a\u00020\u0013H\u0002J\u001c\u00109\u001a\u00020\u0013*\u00020/2\u0006\u00101\u001a\u0002022\u0006\u00104\u001a\u000205H\u0002J\b\u0010:\u001a\u00020\u0013H\u0016R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\f\u001a\u00020\rX\u0082\u000e¢\u0006\u0004\n\u0002\u0010\u0016R\u000e\u0010\u000e\u001a\u00020\u000fX\u0082\u000e¢\u0006\u0002\n\u0000R\u001a\u0010\u0010\u001a\u000e\u0012\u0004\u0012\u00020\u0012\u0012\u0004\u0012\u00020\u00130\u0011X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0017\u001a\u00020\u0018X\u0082\u000e¢\u0006\u0004\n\u0002\u0010\u0016R\u0010\u0010\u0019\u001a\u00020\u001aX\u0082\u000e¢\u0006\u0004\n\u0002\u0010\u0016R\u0010\u0010\u001b\u001a\u0004\u0018\u00010\u001cX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001d\u001a\u00020\u001eX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001f\u001a\u00020\u000fX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010 \u001a\u0004\u0018\u00010!X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\"\u001a\u00020\u001eX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010#\u001a\u00020\u001eX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010$\u001a\u00020\u001eX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u00107\u001a\u00020\u000fX\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006<"}, d2 = {"Lcom/skydoves/cloudy/CloudyBackgroundModifierNode;", "Landroidx/compose/ui/Modifier$Node;", "Landroidx/compose/ui/node/DrawModifierNode;", "Landroidx/compose/ui/node/GlobalPositionAwareModifierNode;", "Landroidx/compose/ui/node/LayoutAwareModifierNode;", "Landroidx/compose/ui/node/CompositionLocalConsumerModifierNode;", "sky", "Lcom/skydoves/cloudy/Sky;", "radius", "", "progressive", "Lcom/skydoves/cloudy/CloudyProgressive;", "tint", "Landroidx/compose/ui/graphics/Color;", "cpuBlurEnabled", "", "onStateChanged", "Lkotlin/Function1;", "Lcom/skydoves/cloudy/CloudyState;", "", "<init>", "(Lcom/skydoves/cloudy/Sky;ILcom/skydoves/cloudy/CloudyProgressive;JZLkotlin/jvm/functions/Function1;Lkotlin/jvm/internal/DefaultConstructorMarker;)V", "J", "positionInRoot", "Landroidx/compose/ui/geometry/Offset;", "size", "Landroidx/compose/ui/unit/IntSize;", "blurredBitmap", "Lcom/skydoves/cloudy/PlatformBitmap;", "cachedContentVersion", "", "isProcessing", "blurJob", "Lkotlinx/coroutines/Job;", "pendingContentVersion", "lastBlurStartTime", "queuedVersion", "update", "update-Bx497Mc", "(Lcom/skydoves/cloudy/Sky;ILcom/skydoves/cloudy/CloudyProgressive;JZLkotlin/jvm/functions/Function1;)V", "onGloballyPositioned", "coordinates", "Landroidx/compose/ui/layout/LayoutCoordinates;", "onRemeasured", "onRemeasured-ozmzZPI", "(J)V", "draw", "Landroidx/compose/ui/graphics/drawscope/ContentDrawScope;", "drawBackgroundRegion", AdRevenueConstants.LAYER_KEY, "Landroidx/compose/ui/graphics/layer/GraphicsLayer;", "drawScrimFallback", "snapshot", "Lcom/skydoves/cloudy/internals/SkySnapshot;", "drawWithRenderEffect", "hasLoggedProgressiveWarning", "logProgressiveBlurWarningOnce", "drawWithBitmap", "onDetach", "Companion", "cloudy_release"}, k = 1, mv = {2, 3, 0}, xi = 48)
-/* loaded from: classes5.dex */
 final class CloudyBackgroundModifierNode extends Modifier.Node implements DrawModifierNode, GlobalPositionAwareModifierNode, LayoutAwareModifierNode, CompositionLocalConsumerModifierNode {
     public static final Companion Companion = new Companion(null);
     private static final long MIN_BLUR_INTERVAL_MS = 50;
@@ -62,7 +60,7 @@ final class CloudyBackgroundModifierNode extends Modifier.Node implements DrawMo
     private Sky sky;
     private long tint;
 
-    public /* synthetic */ CloudyBackgroundModifierNode(Sky sky, int i, CloudyProgressive cloudyProgressive, long j, boolean z, Function1 function1, DefaultConstructorMarker defaultConstructorMarker) {
+    public CloudyBackgroundModifierNode(Sky sky, int i, CloudyProgressive cloudyProgressive, long j, boolean z, Function1 function1, DefaultConstructorMarker defaultConstructorMarker) {
         this(sky, i, cloudyProgressive, j, z, function1);
     }
 
@@ -83,21 +81,19 @@ final class CloudyBackgroundModifierNode extends Modifier.Node implements DrawMo
         this.queuedVersion = -1L;
     }
 
-    @Override // androidx.compose.ui.node.DrawModifierNode
-    public /* bridge */ void onMeasureResultChanged() {
+    @Override
+    public void onMeasureResultChanged() {
         super.onMeasureResultChanged();
     }
 
-    @Override // androidx.compose.ui.node.LayoutAwareModifierNode
-    public /* bridge */ void onPlaced(LayoutCoordinates layoutCoordinates) {
+    @Override
+    public void onPlaced(LayoutCoordinates layoutCoordinates) {
         super.onPlaced(layoutCoordinates);
     }
 
-    /* compiled from: CloudyBackground.android.kt */
     @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\t\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u0006"}, d2 = {"Lcom/skydoves/cloudy/CloudyBackgroundModifierNode$Companion;", "", "<init>", "()V", "MIN_BLUR_INTERVAL_MS", "", "cloudy_release"}, k = 1, mv = {2, 3, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
@@ -105,8 +101,7 @@ final class CloudyBackgroundModifierNode extends Modifier.Node implements DrawMo
         }
     }
 
-    /* renamed from: update-Bx497Mc  reason: not valid java name */
-    public final void m9928updateBx497Mc(Sky sky, int i, CloudyProgressive progressive, long j, boolean z, Function1<? super CloudyState, Unit> onStateChanged) {
+    public final void m9929updateBx497Mc(Sky sky, int i, CloudyProgressive progressive, long j, boolean z, Function1<? super CloudyState, Unit> onStateChanged) {
         Intrinsics.checkNotNullParameter(sky, "sky");
         Intrinsics.checkNotNullParameter(progressive, "progressive");
         Intrinsics.checkNotNullParameter(onStateChanged, "onStateChanged");
@@ -128,19 +123,18 @@ final class CloudyBackgroundModifierNode extends Modifier.Node implements DrawMo
         }
     }
 
-    @Override // androidx.compose.ui.node.GlobalPositionAwareModifierNode
+    @Override
     public void onGloballyPositioned(LayoutCoordinates coordinates) {
         Intrinsics.checkNotNullParameter(coordinates, "coordinates");
         this.positionInRoot = LayoutCoordinatesKt.positionInRoot(coordinates);
     }
 
-    @Override // androidx.compose.ui.node.LayoutAwareModifierNode, androidx.compose.ui.node.MeasuredSizeAwareModifierNode
-    /* renamed from: onRemeasured-ozmzZPI */
+    @Override
     public void mo423onRemeasuredozmzZPI(long j) {
         this.size = j;
     }
 
-    @Override // androidx.compose.ui.node.DrawModifierNode
+    @Override
     public void draw(ContentDrawScope contentDrawScope) {
         Intrinsics.checkNotNullParameter(contentDrawScope, "<this>");
         GraphicsLayer backgroundLayer$cloudy_release = this.sky.getBackgroundLayer$cloudy_release();
@@ -152,13 +146,13 @@ final class CloudyBackgroundModifierNode extends Modifier.Node implements DrawMo
             contentDrawScope.drawContent();
         } else {
             Rect sourceBounds$cloudy_release = this.sky.getSourceBounds$cloudy_release();
-            SkySnapshot m9936fromProgressivePE3pjmc = SkySnapshot.Companion.m9936fromProgressivePE3pjmc(this.radius, Float.intBitsToFloat((int) (this.positionInRoot >> 32)) - sourceBounds$cloudy_release.getLeft(), Float.intBitsToFloat((int) (this.positionInRoot & 4294967295L)) - sourceBounds$cloudy_release.getTop(), Float.intBitsToFloat((int) (contentDrawScope.mo5922getSizeNHjbRc() >> 32)), Float.intBitsToFloat((int) (4294967295L & contentDrawScope.mo5922getSizeNHjbRc())), this.progressive, this.tint);
+            SkySnapshot m9937fromProgressivePE3pjmc = SkySnapshot.Companion.m9937fromProgressivePE3pjmc(this.radius, Float.intBitsToFloat((int) (this.positionInRoot >> 32)) - sourceBounds$cloudy_release.getLeft(), Float.intBitsToFloat((int) (this.positionInRoot & 4294967295L)) - sourceBounds$cloudy_release.getTop(), Float.intBitsToFloat((int) (contentDrawScope.mo5922getSizeNHjbRc() >> 32)), Float.intBitsToFloat((int) (4294967295L & contentDrawScope.mo5922getSizeNHjbRc())), this.progressive, this.tint);
             if (Build.VERSION.SDK_INT >= 31) {
-                drawWithRenderEffect(contentDrawScope, backgroundLayer$cloudy_release, m9936fromProgressivePE3pjmc);
+                drawWithRenderEffect(contentDrawScope, backgroundLayer$cloudy_release, m9937fromProgressivePE3pjmc);
             } else if (this.cpuBlurEnabled) {
-                drawWithBitmap(contentDrawScope, backgroundLayer$cloudy_release, m9936fromProgressivePE3pjmc);
+                drawWithBitmap(contentDrawScope, backgroundLayer$cloudy_release, m9937fromProgressivePE3pjmc);
             } else {
-                drawScrimFallback(contentDrawScope, backgroundLayer$cloudy_release, m9936fromProgressivePE3pjmc);
+                drawScrimFallback(contentDrawScope, backgroundLayer$cloudy_release, m9937fromProgressivePE3pjmc);
             }
             contentDrawScope.drawContent();
         }
@@ -180,19 +174,19 @@ final class CloudyBackgroundModifierNode extends Modifier.Node implements DrawMo
     }
 
     private final void drawScrimFallback(ContentDrawScope contentDrawScope, GraphicsLayer graphicsLayer, SkySnapshot skySnapshot) {
-        long m9935getTintColor0d7_KjU;
+        long m9936getTintColor0d7_KjU;
         long j;
         contentDrawScope.getDrawContext().getCanvas().save();
         contentDrawScope.getDrawContext().getCanvas().translate(-skySnapshot.getOffsetX(), -skySnapshot.getOffsetY());
         ContentDrawScope contentDrawScope2 = contentDrawScope;
         GraphicsLayerKt.drawLayer(contentDrawScope2, graphicsLayer);
         contentDrawScope.getDrawContext().getCanvas().restore();
-        if (Color.m5349equalsimpl0(skySnapshot.m9935getTintColor0d7_KjU(), Color.Companion.m5383getTransparent0d7_KjU())) {
-            m9935getTintColor0d7_KjU = CloudyDefaults.INSTANCE.m9931getDefaultScrimColor0d7_KjU();
+        if (Color.m5349equalsimpl0(skySnapshot.m9936getTintColor0d7_KjU(), Color.Companion.m5383getTransparent0d7_KjU())) {
+            m9936getTintColor0d7_KjU = CloudyDefaults.INSTANCE.m9932getDefaultScrimColor0d7_KjU();
         } else {
-            m9935getTintColor0d7_KjU = skySnapshot.m9935getTintColor0d7_KjU();
+            m9936getTintColor0d7_KjU = skySnapshot.m9936getTintColor0d7_KjU();
         }
-        long j2 = m9935getTintColor0d7_KjU;
+        long j2 = m9936getTintColor0d7_KjU;
         float intBitsToFloat = Float.intBitsToFloat((int) (contentDrawScope2.mo5922getSizeNHjbRc() >> 32));
         float intBitsToFloat2 = Float.intBitsToFloat((int) (contentDrawScope2.mo5922getSizeNHjbRc() & 4294967295L));
         int m5337getIntersectrtfAjoo = ClipOp.Companion.m5337getIntersectrtfAjoo();
@@ -233,8 +227,8 @@ final class CloudyBackgroundModifierNode extends Modifier.Node implements DrawMo
         GraphicsContext requireGraphicsContext = DelegatableNodeKt.requireGraphicsContext(this);
         GraphicsLayer createGraphicsLayer = requireGraphicsContext.createGraphicsLayer();
         try {
-            DrawScope.m5920recordJVtK1S4$default(contentDrawScope, createGraphicsLayer, 0L, new Function1() { // from class: com.skydoves.cloudy.CloudyBackgroundModifierNode$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function1
+            DrawScope.m5920recordJVtK1S4$default(contentDrawScope, createGraphicsLayer, 0L, new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return CloudyBackgroundModifierNode.drawWithRenderEffect$lambda$0(SkySnapshot.this, graphicsLayer, (DrawScope) obj);
                 }
@@ -250,7 +244,7 @@ final class CloudyBackgroundModifierNode extends Modifier.Node implements DrawMo
             try {
                 drawContext.getTransform().mo5846clipRectN_I0leg(0.0f, 0.0f, intBitsToFloat, intBitsToFloat2, m5337getIntersectrtfAjoo);
                 GraphicsLayerKt.drawLayer(contentDrawScope2, createGraphicsLayer);
-                if (Color.m5349equalsimpl0(skySnapshot.m9935getTintColor0d7_KjU(), Color.Companion.m5383getTransparent0d7_KjU())) {
+                if (Color.m5349equalsimpl0(skySnapshot.m9936getTintColor0d7_KjU(), Color.Companion.m5383getTransparent0d7_KjU())) {
                     graphicsContext2 = requireGraphicsContext;
                     j = mo5843getSizeNHjbRc;
                 } else {
@@ -263,7 +257,7 @@ final class CloudyBackgroundModifierNode extends Modifier.Node implements DrawMo
                         j = mo5843getSizeNHjbRc;
                     }
                     try {
-                        DrawScope.m5916drawRectnJ9OG0$default(contentDrawScope2, skySnapshot.m9935getTintColor0d7_KjU(), 0L, 0L, 0.0f, null, null, BlendMode.Companion.m5288getSrcOver0nO6VwU(), 62, null);
+                        DrawScope.m5916drawRectnJ9OG0$default(contentDrawScope2, skySnapshot.m9936getTintColor0d7_KjU(), 0L, 0L, 0.0f, null, null, BlendMode.Companion.m5288getSrcOver0nO6VwU(), 62, null);
                     } catch (Throwable th2) {
                         th = th2;
                         graphicsContext = graphicsContext2;
@@ -300,8 +294,7 @@ final class CloudyBackgroundModifierNode extends Modifier.Node implements DrawMo
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit drawWithRenderEffect$lambda$0(SkySnapshot skySnapshot, GraphicsLayer graphicsLayer, DrawScope record) {
+    static final Unit drawWithRenderEffect$lambda$0(SkySnapshot skySnapshot, GraphicsLayer graphicsLayer, DrawScope record) {
         Intrinsics.checkNotNullParameter(record, "$this$record");
         record.getDrawContext().getCanvas().save();
         record.getDrawContext().getCanvas().translate(-skySnapshot.getOffsetX(), -skySnapshot.getOffsetY());
@@ -334,8 +327,8 @@ final class CloudyBackgroundModifierNode extends Modifier.Node implements DrawMo
             try {
                 drawContext.getTransform().mo5846clipRectN_I0leg(0.0f, 0.0f, intBitsToFloat, intBitsToFloat2, m5337getIntersectrtfAjoo);
                 DrawScope.m5905drawImageAZ2fEMs$default(contentDrawScope2, AndroidImageBitmap_androidKt.asImageBitmap(platformBitmap.getBitmap()), 0L, 0L, 0L, IntSize.m8326constructorimpl((4294967295L & ((int) Float.intBitsToFloat((int) (contentDrawScope2.mo5922getSizeNHjbRc() & 4294967295L)))) | (((int) Float.intBitsToFloat((int) (contentDrawScope2.mo5922getSizeNHjbRc() >> 32))) << 32)), 0.0f, null, null, 0, 0, 1006, null);
-                if (!Color.m5349equalsimpl0(skySnapshot.m9935getTintColor0d7_KjU(), Color.Companion.m5383getTransparent0d7_KjU())) {
-                    DrawScope.m5916drawRectnJ9OG0$default(contentDrawScope2, skySnapshot.m9935getTintColor0d7_KjU(), 0L, 0L, 0.0f, null, null, BlendMode.Companion.m5288getSrcOver0nO6VwU(), 62, null);
+                if (!Color.m5349equalsimpl0(skySnapshot.m9936getTintColor0d7_KjU(), Color.Companion.m5383getTransparent0d7_KjU())) {
+                    DrawScope.m5916drawRectnJ9OG0$default(contentDrawScope2, skySnapshot.m9936getTintColor0d7_KjU(), 0L, 0L, 0.0f, null, null, BlendMode.Companion.m5288getSrcOver0nO6VwU(), 62, null);
                 }
                 drawContext.getCanvas().restore();
                 drawContext.mo5844setSizeuvyYCjk(mo5843getSizeNHjbRc);
@@ -360,8 +353,8 @@ final class CloudyBackgroundModifierNode extends Modifier.Node implements DrawMo
                 try {
                     drawContext2.getTransform().mo5846clipRectN_I0leg(0.0f, 0.0f, intBitsToFloat3, intBitsToFloat4, m5337getIntersectrtfAjoo2);
                     DrawScope.m5905drawImageAZ2fEMs$default(contentDrawScope3, AndroidImageBitmap_androidKt.asImageBitmap(platformBitmap.getBitmap()), 0L, 0L, 0L, IntSize.m8326constructorimpl((((int) Float.intBitsToFloat((int) (contentDrawScope3.mo5922getSizeNHjbRc() >> 32))) << 32) | (((int) Float.intBitsToFloat((int) (contentDrawScope3.mo5922getSizeNHjbRc() & 4294967295L))) & 4294967295L)), 0.0f, null, null, 0, 0, 1006, null);
-                    if (!Color.m5349equalsimpl0(skySnapshot.m9935getTintColor0d7_KjU(), Color.Companion.m5383getTransparent0d7_KjU())) {
-                        DrawScope.m5916drawRectnJ9OG0$default(contentDrawScope3, skySnapshot.m9935getTintColor0d7_KjU(), 0L, 0L, 0.0f, null, null, BlendMode.Companion.m5288getSrcOver0nO6VwU(), 62, null);
+                    if (!Color.m5349equalsimpl0(skySnapshot.m9936getTintColor0d7_KjU(), Color.Companion.m5383getTransparent0d7_KjU())) {
+                        DrawScope.m5916drawRectnJ9OG0$default(contentDrawScope3, skySnapshot.m9936getTintColor0d7_KjU(), 0L, 0L, 0.0f, null, null, BlendMode.Companion.m5288getSrcOver0nO6VwU(), 62, null);
                     }
                     drawContext2.getCanvas().restore();
                     drawContext2.mo5844setSizeuvyYCjk(j);
@@ -389,13 +382,13 @@ final class CloudyBackgroundModifierNode extends Modifier.Node implements DrawMo
             this.isProcessing = true;
             this.pendingContentVersion = contentVersion$cloudy_release;
             this.onStateChanged.invoke(CloudyState.Loading.INSTANCE);
-            SkySnapshot m9932copyfnh65Uc$default = SkySnapshot.m9932copyfnh65Uc$default(skySnapshot, 0, 0.0f, 0.0f, 0.0f, 0.0f, null, 0.0f, 0.0f, null, 0L, 1023, null);
-            launch$default = BuildersKt__Builders_commonKt.launch$default(getCoroutineScope(), Dispatchers.getMain(), null, new CloudyBackgroundModifierNode$drawWithBitmap$3(graphicsLayer, this, (int) m9932copyfnh65Uc$default.getChildWidth(), (int) m9932copyfnh65Uc$default.getChildHeight(), m9932copyfnh65Uc$default, this, contentVersion$cloudy_release, null), 2, null);
+            SkySnapshot m9933copyfnh65Uc$default = SkySnapshot.m9933copyfnh65Uc$default(skySnapshot, 0, 0.0f, 0.0f, 0.0f, 0.0f, null, 0.0f, 0.0f, null, 0L, 1023, null);
+            launch$default = BuildersKt__Builders_commonKt.launch$default(getCoroutineScope(), Dispatchers.getMain(), null, new CloudyBackgroundModifierNode$drawWithBitmap$3(graphicsLayer, this, (int) m9933copyfnh65Uc$default.getChildWidth(), (int) m9933copyfnh65Uc$default.getChildHeight(), m9933copyfnh65Uc$default, this, contentVersion$cloudy_release, null), 2, null);
             this.blurJob = launch$default;
         }
     }
 
-    @Override // androidx.compose.ui.Modifier.Node
+    @Override
     public void onDetach() {
         Job job = this.blurJob;
         if (job != null) {

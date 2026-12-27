@@ -11,7 +11,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class CaseRouletteBinding implements ViewBinding {
     public final ImageView caseGlassIc;
     public final ImageView caseIc;
@@ -65,7 +64,7 @@ public final class CaseRouletteBinding implements ViewBinding {
         this.tvInstantOpen = tvInstantOpen;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

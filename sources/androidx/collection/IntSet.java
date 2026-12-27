@@ -8,23 +8,21 @@ import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: IntSet.kt */
 @Metadata(d1 = {"\u0000R\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0005\n\u0002\u0010\u0015\n\u0002\b\u0002\n\u0002\u0010\u0016\n\u0002\b\u0004\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0010\u0002\n\u0002\b\u0007\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\r\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0000\b6\u0018\u00002\u00020\u0001B\u0007\b\u0004¢\u0006\u0002\u0010\u0002J:\u0010\u0011\u001a\u00020\u00122!\u0010\u0013\u001a\u001d\u0012\u0013\u0012\u00110\u0004¢\u0006\f\b\u0015\u0012\b\b\u0016\u0012\u0004\b\b(\u0017\u0012\u0004\u0012\u00020\u00120\u0014H\u0086\bø\u0001\u0000\u0082\u0002\b\n\u0006\b\u0001\u0012\u0002\u0010\u0001J\u0006\u0010\u0018\u001a\u00020\u0012J:\u0010\u0018\u001a\u00020\u00122!\u0010\u0013\u001a\u001d\u0012\u0013\u0012\u00110\u0004¢\u0006\f\b\u0015\u0012\b\b\u0016\u0012\u0004\b\b(\u0017\u0012\u0004\u0012\u00020\u00120\u0014H\u0086\bø\u0001\u0000\u0082\u0002\b\n\u0006\b\u0001\u0012\u0002\u0010\u0001J\u0011\u0010\u0019\u001a\u00020\u00122\u0006\u0010\u0017\u001a\u00020\u0004H\u0086\u0002J\b\u0010\u001a\u001a\u00020\u0004H\u0007J:\u0010\u001a\u001a\u00020\u00042!\u0010\u0013\u001a\u001d\u0012\u0013\u0012\u00110\u0004¢\u0006\f\b\u0015\u0012\b\b\u0016\u0012\u0004\b\b(\u0017\u0012\u0004\u0012\u00020\u00120\u0014H\u0087\bø\u0001\u0000\u0082\u0002\b\n\u0006\b\u0001\u0012\u0002\u0010\u0001J\u0013\u0010\u001b\u001a\u00020\u00122\b\u0010\u001c\u001a\u0004\u0018\u00010\u0001H\u0096\u0002J\u0016\u0010\u001d\u001a\u00020\u00042\u0006\u0010\u0017\u001a\u00020\u0004H\u0080\b¢\u0006\u0002\b\u001eJ\t\u0010\u001f\u001a\u00020\u0004H\u0086\bJ:\u0010\u001f\u001a\u00020\u00042!\u0010\u0013\u001a\u001d\u0012\u0013\u0012\u00110\u0004¢\u0006\f\b\u0015\u0012\b\b\u0016\u0012\u0004\b\b(\u0017\u0012\u0004\u0012\u00020\u00120\u0014H\u0086\bø\u0001\u0000\u0082\u0002\b\n\u0006\b\u0001\u0012\u0002\u0010\u0001J:\u0010 \u001a\u00020!2!\u0010\"\u001a\u001d\u0012\u0013\u0012\u00110\u0004¢\u0006\f\b\u0015\u0012\b\b\u0016\u0012\u0004\b\b(\u0017\u0012\u0004\u0012\u00020!0\u0014H\u0086\bø\u0001\u0000\u0082\u0002\b\n\u0006\b\u0001\u0012\u0002\u0010\u0001J:\u0010#\u001a\u00020!2!\u0010\"\u001a\u001d\u0012\u0013\u0012\u00110\u0004¢\u0006\f\b\u0015\u0012\b\b\u0016\u0012\u0004\b\b($\u0012\u0004\u0012\u00020!0\u0014H\u0081\bø\u0001\u0000\u0082\u0002\b\n\u0006\b\u0001\u0012\u0002\u0010\u0001J\b\u0010%\u001a\u00020\u0004H\u0016J\u0006\u0010&\u001a\u00020\u0012J\u0006\u0010'\u001a\u00020\u0012J:\u0010(\u001a\u00020)2\b\b\u0002\u0010*\u001a\u00020+2\b\b\u0002\u0010,\u001a\u00020+2\b\b\u0002\u0010-\u001a\u00020+2\b\b\u0002\u0010.\u001a\u00020\u00042\b\b\u0002\u0010/\u001a\u00020+H\u0007JT\u0010(\u001a\u00020)2\b\b\u0002\u0010*\u001a\u00020+2\b\b\u0002\u0010,\u001a\u00020+2\b\b\u0002\u0010-\u001a\u00020+2\b\b\u0002\u0010.\u001a\u00020\u00042\b\b\u0002\u0010/\u001a\u00020+2\u0014\b\u0004\u00100\u001a\u000e\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020+0\u0014H\u0087\bø\u0001\u0000J\u0006\u00101\u001a\u00020\u0012J\b\u00102\u001a\u00020)H\u0016R\u0012\u0010\u0003\u001a\u00020\u00048\u0000@\u0000X\u0081\u000e¢\u0006\u0002\n\u0000R\u0012\u0010\u0005\u001a\u00020\u00048\u0000@\u0000X\u0081\u000e¢\u0006\u0002\n\u0000R\u0011\u0010\u0006\u001a\u00020\u00048G¢\u0006\u0006\u001a\u0004\b\u0007\u0010\bR\u0018\u0010\t\u001a\u00020\n8\u0000@\u0000X\u0081\u000e¢\u0006\b\n\u0000\u0012\u0004\b\u000b\u0010\u0002R\u0018\u0010\f\u001a\u00020\r8\u0000@\u0000X\u0081\u000e¢\u0006\b\n\u0000\u0012\u0004\b\u000e\u0010\u0002R\u0011\u0010\u000f\u001a\u00020\u00048G¢\u0006\u0006\u001a\u0004\b\u0010\u0010\b\u0082\u0001\u00013\u0082\u0002\u0007\n\u0005\b\u009920\u0001¨\u00064"}, d2 = {"Landroidx/collection/IntSet;", "", "()V", "_capacity", "", "_size", "capacity", "getCapacity", "()I", "elements", "", "getElements$annotations", TtmlNode.TAG_METADATA, "", "getMetadata$annotations", "size", "getSize", TtmlNode.COMBINE_ALL, "", "predicate", "Lkotlin/Function1;", "Lkotlin/ParameterName;", "name", "element", "any", "contains", "count", "equals", "other", "findElementIndex", "findElementIndex$collection", "first", "forEach", "", "block", "forEachIndex", FirebaseAnalytics.Param.INDEX, "hashCode", "isEmpty", "isNotEmpty", "joinToString", "", "separator", "", "prefix", "postfix", "limit", "truncated", "transform", "none", "toString", "Landroidx/collection/MutableIntSet;", "collection"}, k = 1, mv = {1, 9, 0}, xi = 48)
-/* loaded from: classes.dex */
 public abstract class IntSet {
     public int _capacity;
     public int _size;
     public int[] elements;
     public long[] metadata;
 
-    public /* synthetic */ IntSet(DefaultConstructorMarker defaultConstructorMarker) {
+    public IntSet(DefaultConstructorMarker defaultConstructorMarker) {
         this();
     }
 
-    public static /* synthetic */ void getElements$annotations() {
+    public static void getElements$annotations() {
     }
 
-    public static /* synthetic */ void getMetadata$annotations() {
+    public static void getMetadata$annotations() {
     }
 
     public final String joinToString() {
@@ -148,7 +146,7 @@ public abstract class IntSet {
         return this._size;
     }
 
-    public static /* synthetic */ String joinToString$default(IntSet intSet, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3, int i, CharSequence charSequence4, int i2, Object obj) {
+    public static String joinToString$default(IntSet intSet, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3, int i, CharSequence charSequence4, int i2, Object obj) {
         if (obj == null) {
             if ((i2 & 1) != 0) {
             }
@@ -219,7 +217,7 @@ public abstract class IntSet {
         return sb22;
     }
 
-    public static /* synthetic */ String joinToString$default(IntSet intSet, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3, int i, CharSequence charSequence4, Function1 transform, int i2, Object obj) {
+    public static String joinToString$default(IntSet intSet, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3, int i, CharSequence charSequence4, Function1 transform, int i2, Object obj) {
         int i3;
         if (obj != null) {
             throw new UnsupportedOperationException("Super calls with default arguments not supported in this target, function: joinToString");
@@ -537,44 +535,91 @@ public abstract class IntSet {
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x0067, code lost:
-        if (((r6 & ((~r6) << 6)) & (-9187201950435737472L)) == 0) goto L16;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:12:0x0069, code lost:
-        r10 = -1;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final boolean contains(int i) {
-        int i2;
-        int hashCode = Integer.hashCode(i) * ScatterMapKt.MurmurHashC1;
-        int i3 = hashCode ^ (hashCode << 16);
-        int i4 = i3 & 127;
-        int i5 = this._capacity;
-        int i6 = (i3 >>> 7) & i5;
-        int i7 = 0;
-        loop0: while (true) {
-            long[] jArr = this.metadata;
-            int i8 = i6 >> 3;
-            int i9 = (i6 & 7) << 3;
-            long j = ((jArr[i8 + 1] << (64 - i9)) & ((-i9) >> 63)) | (jArr[i8] >>> i9);
-            long j2 = (i4 * ScatterMapKt.BitmaskLsb) ^ j;
-            long j3 = (~j2) & (j2 - ScatterMapKt.BitmaskLsb) & (-9187201950435737472L);
-            while (true) {
-                if (j3 == 0) {
-                    break;
-                }
-                i2 = ((Long.numberOfTrailingZeros(j3) >> 3) + i6) & i5;
-                if (this.elements[i2] == i) {
-                    break loop0;
-                }
-                j3 &= j3 - 1;
-            }
-            i7 += 8;
-            i6 = (i6 + i7) & i5;
-        }
-        return i2 >= 0;
+    public final boolean contains(int r19) {
+        /*
+            r18 = this;
+            r0 = r18
+            int r1 = java.lang.Integer.hashCode(r19)
+            r2 = -862048943(0xffffffffcc9e2d51, float:-8.293031E7)
+            int r1 = r1 * r2
+            int r2 = r1 << 16
+            r1 = r1 ^ r2
+            r2 = r1 & 127(0x7f, float:1.78E-43)
+            int r3 = r0._capacity
+            int r1 = r1 >>> 7
+            r1 = r1 & r3
+            r4 = 0
+            r5 = r4
+        L16:
+            long[] r6 = r0.metadata
+            int r7 = r1 >> 3
+            r8 = r1 & 7
+            int r8 = r8 << 3
+            r9 = r6[r7]
+            long r9 = r9 >>> r8
+            r11 = 1
+            int r7 = r7 + r11
+            r12 = r6[r7]
+            int r6 = 64 - r8
+            long r6 = r12 << r6
+            long r12 = (long) r8
+            long r12 = -r12
+            r8 = 63
+            long r12 = r12 >> r8
+            long r6 = r6 & r12
+            long r6 = r6 | r9
+            long r8 = (long) r2
+            r12 = 72340172838076673(0x101010101010101, double:7.748604185489348E-304)
+            long r8 = r8 * r12
+            long r8 = r8 ^ r6
+            long r12 = r8 - r12
+            long r8 = ~r8
+            long r8 = r8 & r12
+            r12 = -9187201950435737472(0x8080808080808080, double:-2.937446524422997E-306)
+            long r8 = r8 & r12
+        L42:
+            r14 = 0
+            int r10 = (r8 > r14 ? 1 : (r8 == r14 ? 0 : -1))
+            if (r10 == 0) goto L60
+            int r10 = java.lang.Long.numberOfTrailingZeros(r8)
+            int r10 = r10 >> 3
+            int r10 = r10 + r1
+            r10 = r10 & r3
+            int[] r14 = r0.elements
+            r14 = r14[r10]
+            r15 = r19
+            if (r14 != r15) goto L59
+            goto L6a
+        L59:
+            r16 = 1
+            long r16 = r8 - r16
+            long r8 = r8 & r16
+            goto L42
+        L60:
+            long r8 = ~r6
+            r10 = 6
+            long r8 = r8 << r10
+            long r6 = r6 & r8
+            long r6 = r6 & r12
+            int r6 = (r6 > r14 ? 1 : (r6 == r14 ? 0 : -1))
+            if (r6 == 0) goto L6e
+            r10 = -1
+        L6a:
+            if (r10 < 0) goto L6d
+            return r11
+        L6d:
+            return r4
+        L6e:
+            int r5 = r5 + 8
+            int r1 = r1 + r5
+            r1 = r1 & r3
+            goto L16
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.collection.IntSet.contains(int):boolean");
     }
 
     public int hashCode() {

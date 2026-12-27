@@ -6,12 +6,10 @@ import com.google.common.base.Preconditions;
 import com.google.common.collect.MapMaker;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class Interners {
     private Interners() {
     }
 
-    /* loaded from: classes4.dex */
     public static class InternerBuilder {
         private final MapMaker mapMaker;
         private boolean strong;
@@ -56,17 +54,14 @@ public final class Interners {
         return newBuilder().weak().build();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class InternerImpl<E> implements Interner<E> {
+    static final class InternerImpl<E> implements Interner<E> {
         final MapMakerInternalMap<E, MapMaker.Dummy, ?, ?> map;
 
         private InternerImpl(MapMaker mapMaker) {
             this.map = MapMakerInternalMap.createWithDummyValues(mapMaker.keyEquivalence(Equivalence.equals()));
         }
 
-        /* JADX WARN: Type inference failed for: r0v1, types: [com.google.common.collect.MapMakerInternalMap$InternalEntry] */
-        @Override // com.google.common.collect.Interner
+        @Override
         public E intern(E sample) {
             E e;
             do {
@@ -83,7 +78,6 @@ public final class Interners {
         return new InternerFunction((Interner) Preconditions.checkNotNull(interner));
     }
 
-    /* loaded from: classes4.dex */
     private static class InternerFunction<E> implements Function<E, E> {
         private final Interner<E> interner;
 
@@ -91,7 +85,7 @@ public final class Interners {
             this.interner = interner;
         }
 
-        @Override // com.google.common.base.Function
+        @Override
         public E apply(E input) {
             return this.interner.intern(input);
         }
@@ -100,7 +94,7 @@ public final class Interners {
             return this.interner.hashCode();
         }
 
-        @Override // com.google.common.base.Function
+        @Override
         public boolean equals(@CheckForNull Object other) {
             if (other instanceof InternerFunction) {
                 return this.interner.equals(((InternerFunction) other).interner);

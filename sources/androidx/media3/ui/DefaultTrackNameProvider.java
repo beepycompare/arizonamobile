@@ -8,7 +8,6 @@ import androidx.media3.common.MimeTypes;
 import androidx.media3.common.util.Util;
 import com.google.common.base.Preconditions;
 import java.util.Locale;
-/* loaded from: classes3.dex */
 public class DefaultTrackNameProvider implements TrackNameProvider {
     private final Resources resources;
 
@@ -16,7 +15,7 @@ public class DefaultTrackNameProvider implements TrackNameProvider {
         this.resources = (Resources) Preconditions.checkNotNull(resources);
     }
 
-    @Override // androidx.media3.ui.TrackNameProvider
+    @Override
     public String getTrackName(Format format) {
         String buildLanguageOrLabelString;
         int inferPrimaryTrackType = inferPrimaryTrackType(format);

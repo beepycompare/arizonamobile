@@ -11,34 +11,33 @@ import com.google.android.gms.common.internal.Preconditions;
 import com.google.firebase.FirebaseApp;
 import com.google.firebase.StartupTime;
 import java.util.concurrent.atomic.AtomicBoolean;
-/* loaded from: classes4.dex */
 public class FirebaseInitProvider extends ContentProvider {
     static final String EMPTY_APPLICATION_ID_PROVIDER_AUTHORITY = "com.google.firebase.firebaseinitprovider";
     private static final String TAG = "FirebaseInitProvider";
     private static StartupTime startupTime = StartupTime.now();
     private static AtomicBoolean currentlyInitializing = new AtomicBoolean(false);
 
-    @Override // android.content.ContentProvider
+    @Override
     public int delete(Uri uri, String str, String[] strArr) {
         return 0;
     }
 
-    @Override // android.content.ContentProvider
+    @Override
     public String getType(Uri uri) {
         return null;
     }
 
-    @Override // android.content.ContentProvider
+    @Override
     public Uri insert(Uri uri, ContentValues contentValues) {
         return null;
     }
 
-    @Override // android.content.ContentProvider
+    @Override
     public Cursor query(Uri uri, String[] strArr, String str, String[] strArr2, String str2) {
         return null;
     }
 
-    @Override // android.content.ContentProvider
+    @Override
     public int update(Uri uri, ContentValues contentValues, String str, String[] strArr) {
         return 0;
     }
@@ -51,13 +50,13 @@ public class FirebaseInitProvider extends ContentProvider {
         return currentlyInitializing.get();
     }
 
-    @Override // android.content.ContentProvider
+    @Override
     public void attachInfo(Context context, ProviderInfo providerInfo) {
         checkContentProviderAuthority(providerInfo);
         super.attachInfo(context, providerInfo);
     }
 
-    @Override // android.content.ContentProvider
+    @Override
     public boolean onCreate() {
         try {
             currentlyInitializing.set(true);

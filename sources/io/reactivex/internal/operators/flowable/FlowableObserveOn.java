@@ -16,7 +16,6 @@ import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.atomic.AtomicLong;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableObserveOn<T> extends AbstractFlowableWithUpstream<T, T> {
     final boolean delayError;
     final int prefetch;
@@ -29,7 +28,7 @@ public final class FlowableObserveOn<T> extends AbstractFlowableWithUpstream<T, 
         this.prefetch = i;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     public void subscribeActual(Subscriber<? super T> subscriber) {
         Scheduler.Worker createWorker = this.scheduler.createWorker();
         if (subscriber instanceof ConditionalSubscriber) {
@@ -39,7 +38,6 @@ public final class FlowableObserveOn<T> extends AbstractFlowableWithUpstream<T, 
         }
     }
 
-    /* loaded from: classes5.dex */
     static abstract class BaseObserveOnSubscriber<T> extends BasicIntQueueSubscription<T> implements FlowableSubscriber<T>, Runnable {
         private static final long serialVersionUID = -8241002408341274697L;
         volatile boolean cancelled;
@@ -69,7 +67,7 @@ public final class FlowableObserveOn<T> extends AbstractFlowableWithUpstream<T, 
             this.limit = i - (i >> 2);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public final void onNext(T t) {
             if (this.done) {
                 return;
@@ -86,7 +84,7 @@ public final class FlowableObserveOn<T> extends AbstractFlowableWithUpstream<T, 
             trySchedule();
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public final void onError(Throwable th) {
             if (this.done) {
                 RxJavaPlugins.onError(th);
@@ -97,7 +95,7 @@ public final class FlowableObserveOn<T> extends AbstractFlowableWithUpstream<T, 
             trySchedule();
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public final void onComplete() {
             if (this.done) {
                 return;
@@ -106,7 +104,7 @@ public final class FlowableObserveOn<T> extends AbstractFlowableWithUpstream<T, 
             trySchedule();
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public final void request(long j) {
             if (SubscriptionHelper.validate(j)) {
                 BackpressureHelper.add(this.requested, j);
@@ -114,7 +112,7 @@ public final class FlowableObserveOn<T> extends AbstractFlowableWithUpstream<T, 
             }
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public final void cancel() {
             if (this.cancelled) {
                 return;
@@ -135,7 +133,7 @@ public final class FlowableObserveOn<T> extends AbstractFlowableWithUpstream<T, 
             this.worker.schedule(this);
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public final void run() {
             if (this.outputFused) {
                 runBackfused();
@@ -185,7 +183,7 @@ public final class FlowableObserveOn<T> extends AbstractFlowableWithUpstream<T, 
             }
         }
 
-        @Override // io.reactivex.internal.fuseable.QueueFuseable
+        @Override
         public final int requestFusion(int i) {
             if ((i & 2) != 0) {
                 this.outputFused = true;
@@ -194,18 +192,17 @@ public final class FlowableObserveOn<T> extends AbstractFlowableWithUpstream<T, 
             return 0;
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public final void clear() {
             this.queue.clear();
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public final boolean isEmpty() {
             return this.queue.isEmpty();
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class ObserveOnSubscriber<T> extends BaseObserveOnSubscriber<T> implements FlowableSubscriber<T> {
         private static final long serialVersionUID = -4547113800637756442L;
         final Subscriber<? super T> downstream;
@@ -215,7 +212,7 @@ public final class FlowableObserveOn<T> extends AbstractFlowableWithUpstream<T, 
             this.downstream = subscriber;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
@@ -242,7 +239,7 @@ public final class FlowableObserveOn<T> extends AbstractFlowableWithUpstream<T, 
             }
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableObserveOn.BaseObserveOnSubscriber
+        @Override
         void runSync() {
             Subscriber<? super T> subscriber = this.downstream;
             SimpleQueue<T> simpleQueue = this.queue;
@@ -295,7 +292,7 @@ public final class FlowableObserveOn<T> extends AbstractFlowableWithUpstream<T, 
             }
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableObserveOn.BaseObserveOnSubscriber
+        @Override
         void runAsync() {
             int i;
             Subscriber<? super T> subscriber = this.downstream;
@@ -354,7 +351,7 @@ public final class FlowableObserveOn<T> extends AbstractFlowableWithUpstream<T, 
             }
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableObserveOn.BaseObserveOnSubscriber
+        @Override
         void runBackfused() {
             int i = 1;
             while (!this.cancelled) {
@@ -379,7 +376,7 @@ public final class FlowableObserveOn<T> extends AbstractFlowableWithUpstream<T, 
             }
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public T poll() throws Exception {
             T poll = this.queue.poll();
             if (poll != null && this.sourceMode != 1) {
@@ -395,7 +392,6 @@ public final class FlowableObserveOn<T> extends AbstractFlowableWithUpstream<T, 
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class ObserveOnConditionalSubscriber<T> extends BaseObserveOnSubscriber<T> {
         private static final long serialVersionUID = 644624475404284533L;
         long consumed;
@@ -406,7 +402,7 @@ public final class FlowableObserveOn<T> extends AbstractFlowableWithUpstream<T, 
             this.downstream = conditionalSubscriber;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
@@ -433,7 +429,7 @@ public final class FlowableObserveOn<T> extends AbstractFlowableWithUpstream<T, 
             }
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableObserveOn.BaseObserveOnSubscriber
+        @Override
         void runSync() {
             ConditionalSubscriber<? super T> conditionalSubscriber = this.downstream;
             SimpleQueue<T> simpleQueue = this.queue;
@@ -486,7 +482,7 @@ public final class FlowableObserveOn<T> extends AbstractFlowableWithUpstream<T, 
             }
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableObserveOn.BaseObserveOnSubscriber
+        @Override
         void runAsync() {
             int i;
             ConditionalSubscriber<? super T> conditionalSubscriber = this.downstream;
@@ -546,7 +542,7 @@ public final class FlowableObserveOn<T> extends AbstractFlowableWithUpstream<T, 
             }
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableObserveOn.BaseObserveOnSubscriber
+        @Override
         void runBackfused() {
             int i = 1;
             while (!this.cancelled) {
@@ -571,7 +567,7 @@ public final class FlowableObserveOn<T> extends AbstractFlowableWithUpstream<T, 
             }
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public T poll() throws Exception {
             T poll = this.queue.poll();
             if (poll != null && this.sourceMode != 1) {

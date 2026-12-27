@@ -1,6 +1,4 @@
 package com.google.android.play.core.splitinstall.internal;
-/* compiled from: com.google.android.play:feature-delivery@@2.1.0 */
-/* loaded from: classes4.dex */
 public final class zzbz implements zzcb, zzby {
     private static final Object zza = new Object();
     private volatile zzcb zzb;
@@ -19,7 +17,7 @@ public final class zzbz implements zzcb, zzby {
         return zzcbVar instanceof zzbz ? zzcbVar : new zzbz(zzcbVar);
     }
 
-    @Override // com.google.android.play.core.splitinstall.internal.zzcb, com.google.android.play.core.splitinstall.internal.zzby
+    @Override
     public final Object zza() {
         Object obj;
         Object obj2 = this.zzc;

@@ -32,10 +32,9 @@ import java.util.Collections;
 import java.util.List;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class Files {
-    private static final SuccessorsFunction<File> FILE_TREE = new SuccessorsFunction<File>() { // from class: com.google.common.io.Files.2
-        @Override // com.google.common.graph.SuccessorsFunction, com.google.common.graph.Graph
+    private static final SuccessorsFunction<File> FILE_TREE = new SuccessorsFunction<File>() {
+        @Override
         public Iterable<File> successors(File file) {
             File[] listFiles;
             if (file.isDirectory() && (listFiles = file.listFiles()) != null) {
@@ -45,26 +44,25 @@ public final class Files {
         }
     };
 
-    /* loaded from: classes4.dex */
     private enum FilePredicate implements Predicate<File> {
-        IS_DIRECTORY { // from class: com.google.common.io.Files.FilePredicate.1
-            @Override // com.google.common.base.Predicate
+        IS_DIRECTORY {
+            @Override
             public boolean apply(File file) {
                 return file.isDirectory();
             }
 
-            @Override // java.lang.Enum
+            @Override
             public String toString() {
                 return "Files.isDirectory()";
             }
         },
-        IS_FILE { // from class: com.google.common.io.Files.FilePredicate.2
-            @Override // com.google.common.base.Predicate
+        IS_FILE {
+            @Override
             public boolean apply(File file) {
                 return file.isFile();
             }
 
-            @Override // java.lang.Enum
+            @Override
             public String toString() {
                 return "Files.isFile()";
             }
@@ -90,21 +88,19 @@ public final class Files {
         return new FileByteSource(file);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class FileByteSource extends ByteSource {
+    private static final class FileByteSource extends ByteSource {
         private final File file;
 
         private FileByteSource(File file) {
             this.file = (File) Preconditions.checkNotNull(file);
         }
 
-        @Override // com.google.common.io.ByteSource
+        @Override
         public FileInputStream openStream() throws IOException {
             return new FileInputStream(this.file);
         }
 
-        @Override // com.google.common.io.ByteSource
+        @Override
         public Optional<Long> sizeIfKnown() {
             if (this.file.isFile()) {
                 return Optional.of(Long.valueOf(this.file.length()));
@@ -112,7 +108,7 @@ public final class Files {
             return Optional.absent();
         }
 
-        @Override // com.google.common.io.ByteSource
+        @Override
         public long size() throws IOException {
             boolean isFile = this.file.isFile();
             File file = this.file;
@@ -122,7 +118,7 @@ public final class Files {
             return file.length();
         }
 
-        @Override // com.google.common.io.ByteSource
+        @Override
         public byte[] read() throws IOException {
             try {
                 FileInputStream fileInputStream = (FileInputStream) Closer.create().register(openStream());
@@ -140,9 +136,7 @@ public final class Files {
         return new FileByteSink(file, modes);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class FileByteSink extends ByteSink {
+    private static final class FileByteSink extends ByteSink {
         private final File file;
         private final ImmutableSet<FileWriteMode> modes;
 
@@ -151,7 +145,7 @@ public final class Files {
             this.modes = ImmutableSet.copyOf(modes);
         }
 
-        @Override // com.google.common.io.ByteSink
+        @Override
         public FileOutputStream openStream() throws IOException {
             return new FileOutputStream(this.file, this.modes.contains(FileWriteMode.APPEND));
         }
@@ -268,16 +262,16 @@ public final class Files {
     }
 
     public static List<String> readLines(File file, Charset charset) throws IOException {
-        return (List) asCharSource(file, charset).readLines(new LineProcessor<List<String>>() { // from class: com.google.common.io.Files.1
+        return (List) asCharSource(file, charset).readLines(new LineProcessor<List<String>>() {
             final List<String> result = Lists.newArrayList();
 
-            @Override // com.google.common.io.LineProcessor
+            @Override
             public boolean processLine(String line) {
                 this.result.add(line);
                 return true;
             }
 
-            @Override // com.google.common.io.LineProcessor
+            @Override
             public List<String> getResult() {
                 return this.result;
             }

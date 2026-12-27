@@ -37,7 +37,6 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* loaded from: classes.dex */
 public final class MediaBrowserCompat {
     public static final String CUSTOM_ACTION_DOWNLOAD = "android.support.v4.media.action.DOWNLOAD";
     public static final String CUSTOM_ACTION_REMOVE_DOWNLOADED_FILE = "android.support.v4.media.action.REMOVE_DOWNLOADED_FILE";
@@ -49,7 +48,6 @@ public final class MediaBrowserCompat {
     static final String TAG = "MediaBrowserCompat";
     static final boolean DEBUG = Log.isLoggable(TAG, 3);
 
-    /* loaded from: classes.dex */
     public static abstract class CustomActionCallback {
         public void onError(String str, Bundle bundle, Bundle bundle2) {
         }
@@ -61,9 +59,7 @@ public final class MediaBrowserCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes.dex */
-    public interface MediaBrowserImpl {
+    interface MediaBrowserImpl {
         void connect();
 
         void disconnect();
@@ -91,7 +87,6 @@ public final class MediaBrowserCompat {
         void unsubscribe(String str, SubscriptionCallback subscriptionCallback);
     }
 
-    /* loaded from: classes.dex */
     interface MediaBrowserServiceCallbackImpl {
         void onConnectionFailed(Messenger messenger);
 
@@ -100,7 +95,6 @@ public final class MediaBrowserCompat {
         void onServiceConnected(Messenger messenger, String str, MediaSessionCompat.Token token, Bundle bundle);
     }
 
-    /* loaded from: classes.dex */
     public static abstract class SearchCallback {
         public void onError(String str, Bundle bundle) {
         }
@@ -210,17 +204,14 @@ public final class MediaBrowserCompat {
         return this.mImpl.getNotifyChildrenChangedOptions();
     }
 
-    /* loaded from: classes.dex */
     public static class MediaItem implements Parcelable {
-        public static final Parcelable.Creator<MediaItem> CREATOR = new Parcelable.Creator<MediaItem>() { // from class: android.support.v4.media.MediaBrowserCompat.MediaItem.1
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.Creator
+        public static final Parcelable.Creator<MediaItem> CREATOR = new Parcelable.Creator<MediaItem>() {
+            @Override
             public MediaItem createFromParcel(Parcel parcel) {
                 return new MediaItem(parcel);
             }
 
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.Creator
+            @Override
             public MediaItem[] newArray(int i) {
                 return new MediaItem[i];
             }
@@ -231,11 +222,10 @@ public final class MediaBrowserCompat {
         private final int mFlags;
 
         @Retention(RetentionPolicy.SOURCE)
-        /* loaded from: classes.dex */
         public @interface Flags {
         }
 
-        @Override // android.os.Parcelable
+        @Override
         public int describeContents() {
             return 0;
         }
@@ -275,7 +265,7 @@ public final class MediaBrowserCompat {
             this.mDescription = MediaDescriptionCompat.CREATOR.createFromParcel(parcel);
         }
 
-        @Override // android.os.Parcelable
+        @Override
         public void writeToParcel(Parcel parcel, int i) {
             parcel.writeInt(this.mFlags);
             this.mDescription.writeToParcel(parcel, i);
@@ -310,14 +300,11 @@ public final class MediaBrowserCompat {
         }
     }
 
-    /* loaded from: classes.dex */
     public static class ConnectionCallback {
         ConnectionCallbackInternal mConnectionCallbackInternal;
         final Object mConnectionCallbackObj = MediaBrowserCompatApi21.createConnectionCallback(new StubApi21());
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* loaded from: classes.dex */
-        public interface ConnectionCallbackInternal {
+        interface ConnectionCallbackInternal {
             void onConnected();
 
             void onConnectionFailed();
@@ -338,12 +325,11 @@ public final class MediaBrowserCompat {
             this.mConnectionCallbackInternal = connectionCallbackInternal;
         }
 
-        /* loaded from: classes.dex */
         private class StubApi21 implements MediaBrowserCompatApi21.ConnectionCallback {
             StubApi21() {
             }
 
-            @Override // android.support.v4.media.MediaBrowserCompatApi21.ConnectionCallback
+            @Override
             public void onConnected() {
                 if (ConnectionCallback.this.mConnectionCallbackInternal != null) {
                     ConnectionCallback.this.mConnectionCallbackInternal.onConnected();
@@ -351,7 +337,7 @@ public final class MediaBrowserCompat {
                 ConnectionCallback.this.onConnected();
             }
 
-            @Override // android.support.v4.media.MediaBrowserCompatApi21.ConnectionCallback
+            @Override
             public void onConnectionSuspended() {
                 if (ConnectionCallback.this.mConnectionCallbackInternal != null) {
                     ConnectionCallback.this.mConnectionCallbackInternal.onConnectionSuspended();
@@ -359,7 +345,7 @@ public final class MediaBrowserCompat {
                 ConnectionCallback.this.onConnectionSuspended();
             }
 
-            @Override // android.support.v4.media.MediaBrowserCompatApi21.ConnectionCallback
+            @Override
             public void onConnectionFailed() {
                 if (ConnectionCallback.this.mConnectionCallbackInternal != null) {
                     ConnectionCallback.this.mConnectionCallbackInternal.onConnectionFailed();
@@ -369,7 +355,6 @@ public final class MediaBrowserCompat {
         }
     }
 
-    /* loaded from: classes.dex */
     public static abstract class SubscriptionCallback {
         final Object mSubscriptionCallbackObj;
         WeakReference<Subscription> mSubscriptionRef;
@@ -399,12 +384,11 @@ public final class MediaBrowserCompat {
             this.mSubscriptionRef = new WeakReference<>(subscription);
         }
 
-        /* loaded from: classes.dex */
         private class StubApi21 implements MediaBrowserCompatApi21.SubscriptionCallback {
             StubApi21() {
             }
 
-            @Override // android.support.v4.media.MediaBrowserCompatApi21.SubscriptionCallback
+            @Override
             public void onChildrenLoaded(String str, List<?> list) {
                 Subscription subscription = SubscriptionCallback.this.mSubscriptionRef == null ? null : SubscriptionCallback.this.mSubscriptionRef.get();
                 if (subscription == null) {
@@ -425,7 +409,7 @@ public final class MediaBrowserCompat {
                 }
             }
 
-            @Override // android.support.v4.media.MediaBrowserCompatApi21.SubscriptionCallback
+            @Override
             public void onError(String str) {
                 SubscriptionCallback.this.onError(str);
             }
@@ -451,25 +435,23 @@ public final class MediaBrowserCompat {
             }
         }
 
-        /* loaded from: classes.dex */
         private class StubApi26 extends StubApi21 implements MediaBrowserCompatApi26.SubscriptionCallback {
             StubApi26() {
                 super();
             }
 
-            @Override // android.support.v4.media.MediaBrowserCompatApi26.SubscriptionCallback
+            @Override
             public void onChildrenLoaded(String str, List<?> list, Bundle bundle) {
                 SubscriptionCallback.this.onChildrenLoaded(str, MediaItem.fromMediaItemList(list), bundle);
             }
 
-            @Override // android.support.v4.media.MediaBrowserCompatApi26.SubscriptionCallback
+            @Override
             public void onError(String str, Bundle bundle) {
                 SubscriptionCallback.this.onError(str, bundle);
             }
         }
     }
 
-    /* loaded from: classes.dex */
     public static abstract class ItemCallback {
         final Object mItemCallbackObj = MediaBrowserCompatApi23.createItemCallback(new StubApi23());
 
@@ -479,12 +461,11 @@ public final class MediaBrowserCompat {
         public void onItemLoaded(MediaItem mediaItem) {
         }
 
-        /* loaded from: classes.dex */
         private class StubApi23 implements MediaBrowserCompatApi23.ItemCallback {
             StubApi23() {
             }
 
-            @Override // android.support.v4.media.MediaBrowserCompatApi23.ItemCallback
+            @Override
             public void onItemLoaded(Parcel parcel) {
                 if (parcel == null) {
                     ItemCallback.this.onItemLoaded(null);
@@ -495,16 +476,14 @@ public final class MediaBrowserCompat {
                 ItemCallback.this.onItemLoaded(MediaItem.CREATOR.createFromParcel(parcel));
             }
 
-            @Override // android.support.v4.media.MediaBrowserCompatApi23.ItemCallback
+            @Override
             public void onError(String str) {
                 ItemCallback.this.onError(str);
             }
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes.dex */
-    public static class MediaBrowserImplBase implements MediaBrowserImpl, MediaBrowserServiceCallbackImpl {
+    static class MediaBrowserImplBase implements MediaBrowserImpl, MediaBrowserServiceCallbackImpl {
         static final int CONNECT_STATE_CONNECTED = 3;
         static final int CONNECT_STATE_CONNECTING = 2;
         static final int CONNECT_STATE_DISCONNECTED = 1;
@@ -541,15 +520,15 @@ public final class MediaBrowserCompat {
             this.mRootHints = bundle == null ? null : new Bundle(bundle);
         }
 
-        @Override // android.support.v4.media.MediaBrowserCompat.MediaBrowserImpl
+        @Override
         public void connect() {
             int i = this.mState;
             if (i != 0 && i != 1) {
                 throw new IllegalStateException("connect() called while neigther disconnecting nor disconnected (state=" + getStateLabel(this.mState) + ")");
             }
             this.mState = 2;
-            this.mHandler.post(new Runnable() { // from class: android.support.v4.media.MediaBrowserCompat.MediaBrowserImplBase.1
-                @Override // java.lang.Runnable
+            this.mHandler.post(new Runnable() {
+                @Override
                 public void run() {
                     boolean z;
                     if (MediaBrowserImplBase.this.mState == 0) {
@@ -588,11 +567,11 @@ public final class MediaBrowserCompat {
             });
         }
 
-        @Override // android.support.v4.media.MediaBrowserCompat.MediaBrowserImpl
+        @Override
         public void disconnect() {
             this.mState = 0;
-            this.mHandler.post(new Runnable() { // from class: android.support.v4.media.MediaBrowserCompat.MediaBrowserImplBase.2
-                @Override // java.lang.Runnable
+            this.mHandler.post(new Runnable() {
+                @Override
                 public void run() {
                     if (MediaBrowserImplBase.this.mCallbacksMessenger != null) {
                         try {
@@ -628,12 +607,12 @@ public final class MediaBrowserCompat {
             this.mMediaSessionToken = null;
         }
 
-        @Override // android.support.v4.media.MediaBrowserCompat.MediaBrowserImpl
+        @Override
         public boolean isConnected() {
             return this.mState == 3;
         }
 
-        @Override // android.support.v4.media.MediaBrowserCompat.MediaBrowserImpl
+        @Override
         public ComponentName getServiceComponent() {
             if (!isConnected()) {
                 throw new IllegalStateException("getServiceComponent() called while not connected (state=" + this.mState + ")");
@@ -641,7 +620,7 @@ public final class MediaBrowserCompat {
             return this.mServiceComponent;
         }
 
-        @Override // android.support.v4.media.MediaBrowserCompat.MediaBrowserImpl
+        @Override
         public String getRoot() {
             if (!isConnected()) {
                 throw new IllegalStateException("getRoot() called while not connected(state=" + getStateLabel(this.mState) + ")");
@@ -649,7 +628,7 @@ public final class MediaBrowserCompat {
             return this.mRootId;
         }
 
-        @Override // android.support.v4.media.MediaBrowserCompat.MediaBrowserImpl
+        @Override
         public Bundle getExtras() {
             if (!isConnected()) {
                 throw new IllegalStateException("getExtras() called while not connected (state=" + getStateLabel(this.mState) + ")");
@@ -657,7 +636,7 @@ public final class MediaBrowserCompat {
             return this.mExtras;
         }
 
-        @Override // android.support.v4.media.MediaBrowserCompat.MediaBrowserImpl
+        @Override
         public MediaSessionCompat.Token getSessionToken() {
             if (!isConnected()) {
                 throw new IllegalStateException("getSessionToken() called while not connected(state=" + this.mState + ")");
@@ -665,7 +644,7 @@ public final class MediaBrowserCompat {
             return this.mMediaSessionToken;
         }
 
-        @Override // android.support.v4.media.MediaBrowserCompat.MediaBrowserImpl
+        @Override
         public void subscribe(String str, Bundle bundle, SubscriptionCallback subscriptionCallback) {
             Subscription subscription = this.mSubscriptions.get(str);
             if (subscription == null) {
@@ -683,7 +662,7 @@ public final class MediaBrowserCompat {
             }
         }
 
-        @Override // android.support.v4.media.MediaBrowserCompat.MediaBrowserImpl
+        @Override
         public void unsubscribe(String str, SubscriptionCallback subscriptionCallback) {
             Subscription subscription = this.mSubscriptions.get(str);
             if (subscription == null) {
@@ -715,7 +694,7 @@ public final class MediaBrowserCompat {
             }
         }
 
-        @Override // android.support.v4.media.MediaBrowserCompat.MediaBrowserImpl
+        @Override
         public void getItem(final String str, final ItemCallback itemCallback) {
             if (TextUtils.isEmpty(str)) {
                 throw new IllegalArgumentException("mediaId is empty");
@@ -725,8 +704,8 @@ public final class MediaBrowserCompat {
             }
             if (!isConnected()) {
                 Log.i(MediaBrowserCompat.TAG, "Not connected, unable to retrieve the MediaItem.");
-                this.mHandler.post(new Runnable() { // from class: android.support.v4.media.MediaBrowserCompat.MediaBrowserImplBase.3
-                    @Override // java.lang.Runnable
+                this.mHandler.post(new Runnable() {
+                    @Override
                     public void run() {
                         itemCallback.onError(str);
                     }
@@ -737,8 +716,8 @@ public final class MediaBrowserCompat {
                 this.mServiceBinderWrapper.getMediaItem(str, new ItemReceiver(str, itemCallback, this.mHandler), this.mCallbacksMessenger);
             } catch (RemoteException unused) {
                 Log.i(MediaBrowserCompat.TAG, "Remote error getting media item: " + str);
-                this.mHandler.post(new Runnable() { // from class: android.support.v4.media.MediaBrowserCompat.MediaBrowserImplBase.4
-                    @Override // java.lang.Runnable
+                this.mHandler.post(new Runnable() {
+                    @Override
                     public void run() {
                         itemCallback.onError(str);
                     }
@@ -746,7 +725,7 @@ public final class MediaBrowserCompat {
             }
         }
 
-        @Override // android.support.v4.media.MediaBrowserCompat.MediaBrowserImpl
+        @Override
         public void search(final String str, final Bundle bundle, final SearchCallback searchCallback) {
             if (!isConnected()) {
                 throw new IllegalStateException("search() called while not connected (state=" + getStateLabel(this.mState) + ")");
@@ -755,8 +734,8 @@ public final class MediaBrowserCompat {
                 this.mServiceBinderWrapper.search(str, bundle, new SearchResultReceiver(str, bundle, searchCallback, this.mHandler), this.mCallbacksMessenger);
             } catch (RemoteException e) {
                 Log.i(MediaBrowserCompat.TAG, "Remote error searching items with query: " + str, e);
-                this.mHandler.post(new Runnable() { // from class: android.support.v4.media.MediaBrowserCompat.MediaBrowserImplBase.5
-                    @Override // java.lang.Runnable
+                this.mHandler.post(new Runnable() {
+                    @Override
                     public void run() {
                         searchCallback.onError(str, bundle);
                     }
@@ -764,7 +743,7 @@ public final class MediaBrowserCompat {
             }
         }
 
-        @Override // android.support.v4.media.MediaBrowserCompat.MediaBrowserImpl
+        @Override
         public void sendCustomAction(final String str, final Bundle bundle, final CustomActionCallback customActionCallback) {
             if (!isConnected()) {
                 throw new IllegalStateException("Cannot send a custom action (" + str + ") with extras " + bundle + " because the browser is not connected to the service.");
@@ -774,8 +753,8 @@ public final class MediaBrowserCompat {
             } catch (RemoteException e) {
                 Log.i(MediaBrowserCompat.TAG, "Remote error sending a custom action: action=" + str + ", extras=" + bundle, e);
                 if (customActionCallback != null) {
-                    this.mHandler.post(new Runnable() { // from class: android.support.v4.media.MediaBrowserCompat.MediaBrowserImplBase.6
-                        @Override // java.lang.Runnable
+                    this.mHandler.post(new Runnable() {
+                        @Override
                         public void run() {
                             customActionCallback.onError(str, bundle, null);
                         }
@@ -784,7 +763,7 @@ public final class MediaBrowserCompat {
             }
         }
 
-        @Override // android.support.v4.media.MediaBrowserCompat.MediaBrowserServiceCallbackImpl
+        @Override
         public void onServiceConnected(Messenger messenger, String str, MediaSessionCompat.Token token, Bundle bundle) {
             if (isCurrent(messenger, "onConnect")) {
                 if (this.mState != 2) {
@@ -816,7 +795,7 @@ public final class MediaBrowserCompat {
             }
         }
 
-        @Override // android.support.v4.media.MediaBrowserCompat.MediaBrowserServiceCallbackImpl
+        @Override
         public void onConnectionFailed(Messenger messenger) {
             Log.e(MediaBrowserCompat.TAG, "onConnectFailed for " + this.mServiceComponent);
             if (isCurrent(messenger, "onConnectFailed")) {
@@ -829,7 +808,7 @@ public final class MediaBrowserCompat {
             }
         }
 
-        @Override // android.support.v4.media.MediaBrowserCompat.MediaBrowserServiceCallbackImpl
+        @Override
         public void onLoadChildren(Messenger messenger, String str, List list, Bundle bundle, Bundle bundle2) {
             if (isCurrent(messenger, "onLoadChildren")) {
                 if (MediaBrowserCompat.DEBUG) {
@@ -864,7 +843,7 @@ public final class MediaBrowserCompat {
             }
         }
 
-        @Override // android.support.v4.media.MediaBrowserCompat.MediaBrowserImpl
+        @Override
         public Bundle getNotifyChildrenChangedOptions() {
             return this.mNotifyChildrenChangedOptions;
         }
@@ -914,16 +893,14 @@ public final class MediaBrowserCompat {
             Log.d(MediaBrowserCompat.TAG, "  mMediaSessionToken=" + this.mMediaSessionToken);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
-        /* loaded from: classes.dex */
-        public class MediaServiceConnection implements ServiceConnection {
+        private class MediaServiceConnection implements ServiceConnection {
             MediaServiceConnection() {
             }
 
-            @Override // android.content.ServiceConnection
+            @Override
             public void onServiceConnected(final ComponentName componentName, final IBinder iBinder) {
-                postOrRun(new Runnable() { // from class: android.support.v4.media.MediaBrowserCompat.MediaBrowserImplBase.MediaServiceConnection.1
-                    @Override // java.lang.Runnable
+                postOrRun(new Runnable() {
+                    @Override
                     public void run() {
                         if (MediaBrowserCompat.DEBUG) {
                             Log.d(MediaBrowserCompat.TAG, "MediaServiceConnection.onServiceConnected name=" + componentName + " binder=" + iBinder);
@@ -952,10 +929,10 @@ public final class MediaBrowserCompat {
                 });
             }
 
-            @Override // android.content.ServiceConnection
+            @Override
             public void onServiceDisconnected(final ComponentName componentName) {
-                postOrRun(new Runnable() { // from class: android.support.v4.media.MediaBrowserCompat.MediaBrowserImplBase.MediaServiceConnection.2
-                    @Override // java.lang.Runnable
+                postOrRun(new Runnable() {
+                    @Override
                     public void run() {
                         if (MediaBrowserCompat.DEBUG) {
                             Log.d(MediaBrowserCompat.TAG, "MediaServiceConnection.onServiceDisconnected name=" + componentName + " this=" + this + " mServiceConnection=" + MediaBrowserImplBase.this.mServiceConnection);
@@ -993,7 +970,6 @@ public final class MediaBrowserCompat {
         }
     }
 
-    /* loaded from: classes.dex */
     static class MediaBrowserImplApi21 implements MediaBrowserImpl, MediaBrowserServiceCallbackImpl, ConnectionCallback.ConnectionCallbackInternal {
         protected final Object mBrowserObj;
         protected Messenger mCallbacksMessenger;
@@ -1006,15 +982,15 @@ public final class MediaBrowserCompat {
         protected final CallbackHandler mHandler = new CallbackHandler(this);
         private final ArrayMap<String, Subscription> mSubscriptions = new ArrayMap<>();
 
-        @Override // android.support.v4.media.MediaBrowserCompat.ConnectionCallback.ConnectionCallbackInternal
+        @Override
         public void onConnectionFailed() {
         }
 
-        @Override // android.support.v4.media.MediaBrowserCompat.MediaBrowserServiceCallbackImpl
+        @Override
         public void onConnectionFailed(Messenger messenger) {
         }
 
-        @Override // android.support.v4.media.MediaBrowserCompat.MediaBrowserServiceCallbackImpl
+        @Override
         public void onServiceConnected(Messenger messenger, String str, MediaSessionCompat.Token token, Bundle bundle) {
         }
 
@@ -1027,12 +1003,12 @@ public final class MediaBrowserCompat {
             this.mBrowserObj = MediaBrowserCompatApi21.createBrowser(context, componentName, connectionCallback.mConnectionCallbackObj, bundle2);
         }
 
-        @Override // android.support.v4.media.MediaBrowserCompat.MediaBrowserImpl
+        @Override
         public void connect() {
             MediaBrowserCompatApi21.connect(this.mBrowserObj);
         }
 
-        @Override // android.support.v4.media.MediaBrowserCompat.MediaBrowserImpl
+        @Override
         public void disconnect() {
             Messenger messenger;
             ServiceBinderWrapper serviceBinderWrapper = this.mServiceBinderWrapper;
@@ -1046,27 +1022,27 @@ public final class MediaBrowserCompat {
             MediaBrowserCompatApi21.disconnect(this.mBrowserObj);
         }
 
-        @Override // android.support.v4.media.MediaBrowserCompat.MediaBrowserImpl
+        @Override
         public boolean isConnected() {
             return MediaBrowserCompatApi21.isConnected(this.mBrowserObj);
         }
 
-        @Override // android.support.v4.media.MediaBrowserCompat.MediaBrowserImpl
+        @Override
         public ComponentName getServiceComponent() {
             return MediaBrowserCompatApi21.getServiceComponent(this.mBrowserObj);
         }
 
-        @Override // android.support.v4.media.MediaBrowserCompat.MediaBrowserImpl
+        @Override
         public String getRoot() {
             return MediaBrowserCompatApi21.getRoot(this.mBrowserObj);
         }
 
-        @Override // android.support.v4.media.MediaBrowserCompat.MediaBrowserImpl
+        @Override
         public Bundle getExtras() {
             return MediaBrowserCompatApi21.getExtras(this.mBrowserObj);
         }
 
-        @Override // android.support.v4.media.MediaBrowserCompat.MediaBrowserImpl
+        @Override
         public MediaSessionCompat.Token getSessionToken() {
             if (this.mMediaSessionToken == null) {
                 this.mMediaSessionToken = MediaSessionCompat.Token.fromToken(MediaBrowserCompatApi21.getSessionToken(this.mBrowserObj));
@@ -1074,7 +1050,7 @@ public final class MediaBrowserCompat {
             return this.mMediaSessionToken;
         }
 
-        @Override // android.support.v4.media.MediaBrowserCompat.MediaBrowserImpl
+        @Override
         public void subscribe(String str, Bundle bundle, SubscriptionCallback subscriptionCallback) {
             Subscription subscription = this.mSubscriptions.get(str);
             if (subscription == null) {
@@ -1096,7 +1072,7 @@ public final class MediaBrowserCompat {
             }
         }
 
-        @Override // android.support.v4.media.MediaBrowserCompat.MediaBrowserImpl
+        @Override
         public void unsubscribe(String str, SubscriptionCallback subscriptionCallback) {
             Subscription subscription = this.mSubscriptions.get(str);
             if (subscription == null) {
@@ -1141,7 +1117,7 @@ public final class MediaBrowserCompat {
             }
         }
 
-        @Override // android.support.v4.media.MediaBrowserCompat.MediaBrowserImpl
+        @Override
         public void getItem(final String str, final ItemCallback itemCallback) {
             if (TextUtils.isEmpty(str)) {
                 throw new IllegalArgumentException("mediaId is empty");
@@ -1151,15 +1127,15 @@ public final class MediaBrowserCompat {
             }
             if (!MediaBrowserCompatApi21.isConnected(this.mBrowserObj)) {
                 Log.i(MediaBrowserCompat.TAG, "Not connected, unable to retrieve the MediaItem.");
-                this.mHandler.post(new Runnable() { // from class: android.support.v4.media.MediaBrowserCompat.MediaBrowserImplApi21.1
-                    @Override // java.lang.Runnable
+                this.mHandler.post(new Runnable() {
+                    @Override
                     public void run() {
                         itemCallback.onError(str);
                     }
                 });
             } else if (this.mServiceBinderWrapper == null) {
-                this.mHandler.post(new Runnable() { // from class: android.support.v4.media.MediaBrowserCompat.MediaBrowserImplApi21.2
-                    @Override // java.lang.Runnable
+                this.mHandler.post(new Runnable() {
+                    @Override
                     public void run() {
                         itemCallback.onError(str);
                     }
@@ -1169,8 +1145,8 @@ public final class MediaBrowserCompat {
                     this.mServiceBinderWrapper.getMediaItem(str, new ItemReceiver(str, itemCallback, this.mHandler), this.mCallbacksMessenger);
                 } catch (RemoteException unused) {
                     Log.i(MediaBrowserCompat.TAG, "Remote error getting media item: " + str);
-                    this.mHandler.post(new Runnable() { // from class: android.support.v4.media.MediaBrowserCompat.MediaBrowserImplApi21.3
-                        @Override // java.lang.Runnable
+                    this.mHandler.post(new Runnable() {
+                        @Override
                         public void run() {
                             itemCallback.onError(str);
                         }
@@ -1179,15 +1155,15 @@ public final class MediaBrowserCompat {
             }
         }
 
-        @Override // android.support.v4.media.MediaBrowserCompat.MediaBrowserImpl
+        @Override
         public void search(final String str, final Bundle bundle, final SearchCallback searchCallback) {
             if (!isConnected()) {
                 throw new IllegalStateException("search() called while not connected");
             }
             if (this.mServiceBinderWrapper == null) {
                 Log.i(MediaBrowserCompat.TAG, "The connected service doesn't support search.");
-                this.mHandler.post(new Runnable() { // from class: android.support.v4.media.MediaBrowserCompat.MediaBrowserImplApi21.4
-                    @Override // java.lang.Runnable
+                this.mHandler.post(new Runnable() {
+                    @Override
                     public void run() {
                         searchCallback.onError(str, bundle);
                     }
@@ -1198,8 +1174,8 @@ public final class MediaBrowserCompat {
                 this.mServiceBinderWrapper.search(str, bundle, new SearchResultReceiver(str, bundle, searchCallback, this.mHandler), this.mCallbacksMessenger);
             } catch (RemoteException e) {
                 Log.i(MediaBrowserCompat.TAG, "Remote error searching items with query: " + str, e);
-                this.mHandler.post(new Runnable() { // from class: android.support.v4.media.MediaBrowserCompat.MediaBrowserImplApi21.5
-                    @Override // java.lang.Runnable
+                this.mHandler.post(new Runnable() {
+                    @Override
                     public void run() {
                         searchCallback.onError(str, bundle);
                     }
@@ -1207,7 +1183,7 @@ public final class MediaBrowserCompat {
             }
         }
 
-        @Override // android.support.v4.media.MediaBrowserCompat.MediaBrowserImpl
+        @Override
         public void sendCustomAction(final String str, final Bundle bundle, final CustomActionCallback customActionCallback) {
             if (!isConnected()) {
                 throw new IllegalStateException("Cannot send a custom action (" + str + ") with extras " + bundle + " because the browser is not connected to the service.");
@@ -1215,8 +1191,8 @@ public final class MediaBrowserCompat {
             if (this.mServiceBinderWrapper == null) {
                 Log.i(MediaBrowserCompat.TAG, "The connected service doesn't support sendCustomAction.");
                 if (customActionCallback != null) {
-                    this.mHandler.post(new Runnable() { // from class: android.support.v4.media.MediaBrowserCompat.MediaBrowserImplApi21.6
-                        @Override // java.lang.Runnable
+                    this.mHandler.post(new Runnable() {
+                        @Override
                         public void run() {
                             customActionCallback.onError(str, bundle, null);
                         }
@@ -1228,8 +1204,8 @@ public final class MediaBrowserCompat {
             } catch (RemoteException e) {
                 Log.i(MediaBrowserCompat.TAG, "Remote error sending a custom action: action=" + str + ", extras=" + bundle, e);
                 if (customActionCallback != null) {
-                    this.mHandler.post(new Runnable() { // from class: android.support.v4.media.MediaBrowserCompat.MediaBrowserImplApi21.7
-                        @Override // java.lang.Runnable
+                    this.mHandler.post(new Runnable() {
+                        @Override
                         public void run() {
                             customActionCallback.onError(str, bundle, null);
                         }
@@ -1238,7 +1214,7 @@ public final class MediaBrowserCompat {
             }
         }
 
-        @Override // android.support.v4.media.MediaBrowserCompat.ConnectionCallback.ConnectionCallbackInternal
+        @Override
         public void onConnected() {
             Bundle extras = MediaBrowserCompatApi21.getExtras(this.mBrowserObj);
             if (extras == null) {
@@ -1263,7 +1239,7 @@ public final class MediaBrowserCompat {
             }
         }
 
-        @Override // android.support.v4.media.MediaBrowserCompat.ConnectionCallback.ConnectionCallbackInternal
+        @Override
         public void onConnectionSuspended() {
             this.mServiceBinderWrapper = null;
             this.mCallbacksMessenger = null;
@@ -1271,7 +1247,7 @@ public final class MediaBrowserCompat {
             this.mHandler.setCallbacksMessenger(null);
         }
 
-        @Override // android.support.v4.media.MediaBrowserCompat.MediaBrowserServiceCallbackImpl
+        @Override
         public void onLoadChildren(Messenger messenger, String str, List list, Bundle bundle, Bundle bundle2) {
             if (this.mCallbacksMessenger != messenger) {
                 return;
@@ -1304,19 +1280,18 @@ public final class MediaBrowserCompat {
             }
         }
 
-        @Override // android.support.v4.media.MediaBrowserCompat.MediaBrowserImpl
+        @Override
         public Bundle getNotifyChildrenChangedOptions() {
             return this.mNotifyChildrenChangedOptions;
         }
     }
 
-    /* loaded from: classes.dex */
     static class MediaBrowserImplApi23 extends MediaBrowserImplApi21 {
         MediaBrowserImplApi23(Context context, ComponentName componentName, ConnectionCallback connectionCallback, Bundle bundle) {
             super(context, componentName, connectionCallback, bundle);
         }
 
-        @Override // android.support.v4.media.MediaBrowserCompat.MediaBrowserImplApi21, android.support.v4.media.MediaBrowserCompat.MediaBrowserImpl
+        @Override
         public void getItem(String str, ItemCallback itemCallback) {
             if (this.mServiceBinderWrapper == null) {
                 MediaBrowserCompatApi23.getItem(this.mBrowserObj, str, itemCallback.mItemCallbackObj);
@@ -1326,13 +1301,12 @@ public final class MediaBrowserCompat {
         }
     }
 
-    /* loaded from: classes.dex */
     static class MediaBrowserImplApi26 extends MediaBrowserImplApi23 {
         MediaBrowserImplApi26(Context context, ComponentName componentName, ConnectionCallback connectionCallback, Bundle bundle) {
             super(context, componentName, connectionCallback, bundle);
         }
 
-        @Override // android.support.v4.media.MediaBrowserCompat.MediaBrowserImplApi21, android.support.v4.media.MediaBrowserCompat.MediaBrowserImpl
+        @Override
         public void subscribe(String str, Bundle bundle, SubscriptionCallback subscriptionCallback) {
             if (this.mServiceBinderWrapper != null && this.mServiceVersion >= 2) {
                 super.subscribe(str, bundle, subscriptionCallback);
@@ -1343,7 +1317,7 @@ public final class MediaBrowserCompat {
             }
         }
 
-        @Override // android.support.v4.media.MediaBrowserCompat.MediaBrowserImplApi21, android.support.v4.media.MediaBrowserCompat.MediaBrowserImpl
+        @Override
         public void unsubscribe(String str, SubscriptionCallback subscriptionCallback) {
             if (this.mServiceBinderWrapper != null && this.mServiceVersion >= 2) {
                 super.unsubscribe(str, subscriptionCallback);
@@ -1355,9 +1329,7 @@ public final class MediaBrowserCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes.dex */
-    public static class Subscription {
+    private static class Subscription {
         private final List<SubscriptionCallback> mCallbacks = new ArrayList();
         private final List<Bundle> mOptionsList = new ArrayList();
 
@@ -1394,9 +1366,7 @@ public final class MediaBrowserCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes.dex */
-    public static class CallbackHandler extends Handler {
+    private static class CallbackHandler extends Handler {
         private final WeakReference<MediaBrowserServiceCallbackImpl> mCallbackImplRef;
         private WeakReference<Messenger> mCallbacksMessengerRef;
 
@@ -1404,7 +1374,7 @@ public final class MediaBrowserCompat {
             this.mCallbackImplRef = new WeakReference<>(mediaBrowserServiceCallbackImpl);
         }
 
-        @Override // android.os.Handler
+        @Override
         public void handleMessage(Message message) {
             WeakReference<Messenger> weakReference = this.mCallbacksMessengerRef;
             if (weakReference == null || weakReference.get() == null || this.mCallbackImplRef.get() == null) {
@@ -1444,9 +1414,7 @@ public final class MediaBrowserCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes.dex */
-    public static class ServiceBinderWrapper {
+    private static class ServiceBinderWrapper {
         private Messenger mMessenger;
         private Bundle mRootHints;
 
@@ -1525,9 +1493,7 @@ public final class MediaBrowserCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes.dex */
-    public static class ItemReceiver extends ResultReceiver {
+    private static class ItemReceiver extends ResultReceiver {
         private final ItemCallback mCallback;
         private final String mMediaId;
 
@@ -1537,7 +1503,7 @@ public final class MediaBrowserCompat {
             this.mCallback = itemCallback;
         }
 
-        @Override // android.support.v4.os.ResultReceiver
+        @Override
         protected void onReceiveResult(int i, Bundle bundle) {
             MediaSessionCompat.ensureClassLoader(bundle);
             if (i != 0 || bundle == null || !bundle.containsKey(MediaBrowserServiceCompat.KEY_MEDIA_ITEM)) {
@@ -1553,7 +1519,6 @@ public final class MediaBrowserCompat {
         }
     }
 
-    /* loaded from: classes.dex */
     private static class SearchResultReceiver extends ResultReceiver {
         private final SearchCallback mCallback;
         private final Bundle mExtras;
@@ -1566,7 +1531,7 @@ public final class MediaBrowserCompat {
             this.mCallback = searchCallback;
         }
 
-        @Override // android.support.v4.os.ResultReceiver
+        @Override
         protected void onReceiveResult(int i, Bundle bundle) {
             ArrayList arrayList;
             MediaSessionCompat.ensureClassLoader(bundle);
@@ -1587,7 +1552,6 @@ public final class MediaBrowserCompat {
         }
     }
 
-    /* loaded from: classes.dex */
     private static class CustomActionResultReceiver extends ResultReceiver {
         private final String mAction;
         private final CustomActionCallback mCallback;
@@ -1600,7 +1564,7 @@ public final class MediaBrowserCompat {
             this.mCallback = customActionCallback;
         }
 
-        @Override // android.support.v4.os.ResultReceiver
+        @Override
         protected void onReceiveResult(int i, Bundle bundle) {
             if (this.mCallback == null) {
                 return;

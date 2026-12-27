@@ -2,7 +2,6 @@ package androidx.media3.extractor.metadata.id3;
 
 import java.util.Arrays;
 import java.util.Objects;
-/* loaded from: classes3.dex */
 public final class GeobFrame extends Id3Frame {
     public static final String ID = "GEOB";
     public final byte[] data;
@@ -40,7 +39,7 @@ public final class GeobFrame extends Id3Frame {
         return ((hashCode2 + (str3 != null ? str3.hashCode() : 0)) * 31) + Arrays.hashCode(this.data);
     }
 
-    @Override // androidx.media3.extractor.metadata.id3.Id3Frame
+    @Override
     public String toString() {
         return this.id + ": mimeType=" + this.mimeType + ", filename=" + this.filename + ", description=" + this.description;
     }

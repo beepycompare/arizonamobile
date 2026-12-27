@@ -17,9 +17,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.ByteBuffer;
 import java.util.List;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public interface ImageReader {
+interface ImageReader {
     Bitmap decodeBitmap(BitmapFactory.Options options) throws IOException;
 
     int getImageOrientation() throws IOException;
@@ -30,62 +28,58 @@ public interface ImageReader {
 
     void stopGrowingBuffers();
 
-    /* loaded from: classes4.dex */
     public static final class ByteArrayReader implements ImageReader {
         private final ArrayPool byteArrayPool;
         private final byte[] bytes;
         private final List<ImageHeaderParser> parsers;
 
-        @Override // com.bumptech.glide.load.resource.bitmap.ImageReader
+        @Override
         public void stopGrowingBuffers() {
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public ByteArrayReader(byte[] bArr, List<ImageHeaderParser> list, ArrayPool arrayPool) {
+        ByteArrayReader(byte[] bArr, List<ImageHeaderParser> list, ArrayPool arrayPool) {
             this.bytes = bArr;
             this.parsers = list;
             this.byteArrayPool = arrayPool;
         }
 
-        @Override // com.bumptech.glide.load.resource.bitmap.ImageReader
+        @Override
         public Bitmap decodeBitmap(BitmapFactory.Options options) {
             return GlideBitmapFactory.decodeByteArray(this.bytes, options, this);
         }
 
-        @Override // com.bumptech.glide.load.resource.bitmap.ImageReader
+        @Override
         public ImageHeaderParser.ImageType getImageType() throws IOException {
             return ImageHeaderParserUtils.getType(this.parsers, ByteBuffer.wrap(this.bytes));
         }
 
-        @Override // com.bumptech.glide.load.resource.bitmap.ImageReader
+        @Override
         public int getImageOrientation() throws IOException {
             return ImageHeaderParserUtils.getOrientation(this.parsers, ByteBuffer.wrap(this.bytes), this.byteArrayPool);
         }
 
-        @Override // com.bumptech.glide.load.resource.bitmap.ImageReader
+        @Override
         public boolean hasJpegMpf() throws IOException {
             return ImageHeaderParserUtils.hasJpegMpf(this.parsers, ByteBuffer.wrap(this.bytes), this.byteArrayPool);
         }
     }
 
-    /* loaded from: classes4.dex */
     public static final class FileReader implements ImageReader {
         private final ArrayPool byteArrayPool;
         private final File file;
         private final List<ImageHeaderParser> parsers;
 
-        @Override // com.bumptech.glide.load.resource.bitmap.ImageReader
+        @Override
         public void stopGrowingBuffers() {
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public FileReader(File file, List<ImageHeaderParser> list, ArrayPool arrayPool) {
+        FileReader(File file, List<ImageHeaderParser> list, ArrayPool arrayPool) {
             this.file = file;
             this.parsers = list;
             this.byteArrayPool = arrayPool;
         }
 
-        @Override // com.bumptech.glide.load.resource.bitmap.ImageReader
+        @Override
         public Bitmap decodeBitmap(BitmapFactory.Options options) throws FileNotFoundException {
             RecyclableBufferedInputStream recyclableBufferedInputStream = null;
             try {
@@ -113,7 +107,7 @@ public interface ImageReader {
             }
         }
 
-        @Override // com.bumptech.glide.load.resource.bitmap.ImageReader
+        @Override
         public ImageHeaderParser.ImageType getImageType() throws IOException {
             RecyclableBufferedInputStream recyclableBufferedInputStream = null;
             try {
@@ -141,7 +135,7 @@ public interface ImageReader {
             }
         }
 
-        @Override // com.bumptech.glide.load.resource.bitmap.ImageReader
+        @Override
         public int getImageOrientation() throws IOException {
             RecyclableBufferedInputStream recyclableBufferedInputStream = null;
             try {
@@ -169,7 +163,7 @@ public interface ImageReader {
             }
         }
 
-        @Override // com.bumptech.glide.load.resource.bitmap.ImageReader
+        @Override
         public boolean hasJpegMpf() throws IOException {
             FileInputStream fileInputStream = null;
             try {
@@ -198,39 +192,37 @@ public interface ImageReader {
         }
     }
 
-    /* loaded from: classes4.dex */
     public static final class ByteBufferReader implements ImageReader {
         private final ByteBuffer buffer;
         private final ArrayPool byteArrayPool;
         private final List<ImageHeaderParser> parsers;
 
-        @Override // com.bumptech.glide.load.resource.bitmap.ImageReader
+        @Override
         public void stopGrowingBuffers() {
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public ByteBufferReader(ByteBuffer byteBuffer, List<ImageHeaderParser> list, ArrayPool arrayPool) {
+        ByteBufferReader(ByteBuffer byteBuffer, List<ImageHeaderParser> list, ArrayPool arrayPool) {
             this.buffer = byteBuffer;
             this.parsers = list;
             this.byteArrayPool = arrayPool;
         }
 
-        @Override // com.bumptech.glide.load.resource.bitmap.ImageReader
+        @Override
         public Bitmap decodeBitmap(BitmapFactory.Options options) {
             return GlideBitmapFactory.decodeStream(stream(), options, this);
         }
 
-        @Override // com.bumptech.glide.load.resource.bitmap.ImageReader
+        @Override
         public ImageHeaderParser.ImageType getImageType() throws IOException {
             return ImageHeaderParserUtils.getType(this.parsers, ByteBufferUtil.rewind(this.buffer));
         }
 
-        @Override // com.bumptech.glide.load.resource.bitmap.ImageReader
+        @Override
         public int getImageOrientation() throws IOException {
             return ImageHeaderParserUtils.getOrientation(this.parsers, ByteBufferUtil.rewind(this.buffer), this.byteArrayPool);
         }
 
-        @Override // com.bumptech.glide.load.resource.bitmap.ImageReader
+        @Override
         public boolean hasJpegMpf() throws IOException {
             return ImageHeaderParserUtils.hasJpegMpf(this.parsers, ByteBufferUtil.rewind(this.buffer), this.byteArrayPool);
         }
@@ -240,78 +232,74 @@ public interface ImageReader {
         }
     }
 
-    /* loaded from: classes4.dex */
     public static final class InputStreamImageReader implements ImageReader {
         private final ArrayPool byteArrayPool;
         private final InputStreamRewinder dataRewinder;
         private final List<ImageHeaderParser> parsers;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public InputStreamImageReader(InputStream inputStream, List<ImageHeaderParser> list, ArrayPool arrayPool) {
+        InputStreamImageReader(InputStream inputStream, List<ImageHeaderParser> list, ArrayPool arrayPool) {
             this.byteArrayPool = (ArrayPool) Preconditions.checkNotNull(arrayPool);
             this.parsers = (List) Preconditions.checkNotNull(list);
             this.dataRewinder = new InputStreamRewinder(inputStream, arrayPool);
         }
 
-        @Override // com.bumptech.glide.load.resource.bitmap.ImageReader
+        @Override
         public Bitmap decodeBitmap(BitmapFactory.Options options) throws IOException {
             return GlideBitmapFactory.decodeStream(this.dataRewinder.rewindAndGet(), options, this);
         }
 
-        @Override // com.bumptech.glide.load.resource.bitmap.ImageReader
+        @Override
         public ImageHeaderParser.ImageType getImageType() throws IOException {
             return ImageHeaderParserUtils.getType(this.parsers, this.dataRewinder.rewindAndGet(), this.byteArrayPool);
         }
 
-        @Override // com.bumptech.glide.load.resource.bitmap.ImageReader
+        @Override
         public int getImageOrientation() throws IOException {
             return ImageHeaderParserUtils.getOrientation(this.parsers, this.dataRewinder.rewindAndGet(), this.byteArrayPool);
         }
 
-        @Override // com.bumptech.glide.load.resource.bitmap.ImageReader
+        @Override
         public boolean hasJpegMpf() throws IOException {
             return ImageHeaderParserUtils.hasJpegMpf(this.parsers, this.dataRewinder.rewindAndGet(), this.byteArrayPool);
         }
 
-        @Override // com.bumptech.glide.load.resource.bitmap.ImageReader
+        @Override
         public void stopGrowingBuffers() {
             this.dataRewinder.fixMarkLimits();
         }
     }
 
-    /* loaded from: classes4.dex */
     public static final class ParcelFileDescriptorImageReader implements ImageReader {
         private final ArrayPool byteArrayPool;
         private final ParcelFileDescriptorRewinder dataRewinder;
         private final List<ImageHeaderParser> parsers;
 
-        @Override // com.bumptech.glide.load.resource.bitmap.ImageReader
+        @Override
         public void stopGrowingBuffers() {
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public ParcelFileDescriptorImageReader(ParcelFileDescriptor parcelFileDescriptor, List<ImageHeaderParser> list, ArrayPool arrayPool) {
+        ParcelFileDescriptorImageReader(ParcelFileDescriptor parcelFileDescriptor, List<ImageHeaderParser> list, ArrayPool arrayPool) {
             this.byteArrayPool = (ArrayPool) Preconditions.checkNotNull(arrayPool);
             this.parsers = (List) Preconditions.checkNotNull(list);
             this.dataRewinder = new ParcelFileDescriptorRewinder(parcelFileDescriptor);
         }
 
-        @Override // com.bumptech.glide.load.resource.bitmap.ImageReader
+        @Override
         public Bitmap decodeBitmap(BitmapFactory.Options options) throws IOException {
             return GlideBitmapFactory.decodeFileDescriptor(this.dataRewinder.rewindAndGet().getFileDescriptor(), options, this);
         }
 
-        @Override // com.bumptech.glide.load.resource.bitmap.ImageReader
+        @Override
         public ImageHeaderParser.ImageType getImageType() throws IOException {
             return ImageHeaderParserUtils.getType(this.parsers, this.dataRewinder, this.byteArrayPool);
         }
 
-        @Override // com.bumptech.glide.load.resource.bitmap.ImageReader
+        @Override
         public int getImageOrientation() throws IOException {
             return ImageHeaderParserUtils.getOrientation(this.parsers, this.dataRewinder, this.byteArrayPool);
         }
 
-        @Override // com.bumptech.glide.load.resource.bitmap.ImageReader
+        @Override
         public boolean hasJpegMpf() throws IOException {
             return ImageHeaderParserUtils.hasJpegMpf(this.parsers, this.dataRewinder, this.byteArrayPool);
         }

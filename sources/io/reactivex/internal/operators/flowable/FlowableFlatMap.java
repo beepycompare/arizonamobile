@@ -25,7 +25,6 @@ import java.util.concurrent.atomic.AtomicReference;
 import org.reactivestreams.Publisher;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableFlatMap<T, U> extends AbstractFlowableWithUpstream<T, U> {
     final int bufferSize;
     final boolean delayErrors;
@@ -40,7 +39,7 @@ public final class FlowableFlatMap<T, U> extends AbstractFlowableWithUpstream<T,
         this.bufferSize = i2;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super U> subscriber) {
         if (FlowableScalarXMap.tryScalarXMapSubscribe(this.source, subscriber, this.mapper)) {
             return;
@@ -52,9 +51,7 @@ public final class FlowableFlatMap<T, U> extends AbstractFlowableWithUpstream<T,
         return new MergeSubscriber(subscriber, function, z, i, i2);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class MergeSubscriber<T, U> extends AtomicInteger implements FlowableSubscriber<T>, Subscription {
+    static final class MergeSubscriber<T, U> extends AtomicInteger implements FlowableSubscriber<T>, Subscription {
         private static final long serialVersionUID = -2117620485640801370L;
         final int bufferSize;
         volatile boolean cancelled;
@@ -89,7 +86,7 @@ public final class FlowableFlatMap<T, U> extends AbstractFlowableWithUpstream<T,
             atomicReference.lazySet(EMPTY);
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
@@ -106,8 +103,7 @@ public final class FlowableFlatMap<T, U> extends AbstractFlowableWithUpstream<T,
             }
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             if (this.done) {
                 return;
@@ -304,7 +300,7 @@ public final class FlowableFlatMap<T, U> extends AbstractFlowableWithUpstream<T,
             drainLoop();
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             if (this.done) {
                 RxJavaPlugins.onError(th);
@@ -321,7 +317,7 @@ public final class FlowableFlatMap<T, U> extends AbstractFlowableWithUpstream<T,
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;
@@ -330,7 +326,7 @@ public final class FlowableFlatMap<T, U> extends AbstractFlowableWithUpstream<T,
             drain();
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             if (SubscriptionHelper.validate(j)) {
                 BackpressureHelper.add(this.requested, j);
@@ -338,7 +334,7 @@ public final class FlowableFlatMap<T, U> extends AbstractFlowableWithUpstream<T,
             }
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             SimplePlainQueue<U> simplePlainQueue;
             if (this.cancelled) {
@@ -359,202 +355,16 @@ public final class FlowableFlatMap<T, U> extends AbstractFlowableWithUpstream<T,
             }
         }
 
-        /* JADX WARN: Code restructure failed: missing block: B:49:0x00b2, code lost:
-            if (r7[r0].id != r10) goto L138;
-         */
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
         void drainLoop() {
-            boolean z;
-            long j;
-            long j2;
-            boolean z2;
-            long j3;
-            InnerSubscriber<T, U>[] innerSubscriberArr;
-            Subscriber<? super U> subscriber = this.downstream;
-            int i = 1;
-            while (!checkTerminate()) {
-                SimplePlainQueue<U> simplePlainQueue = this.queue;
-                long j4 = this.requested.get();
-                boolean z3 = j4 == Long.MAX_VALUE;
-                long j5 = 0;
-                if (simplePlainQueue != null) {
-                    j = 0;
-                    while (true) {
-                        long j6 = 0;
-                        Object obj = null;
-                        while (true) {
-                            if (j4 == 0) {
-                                z = true;
-                                break;
-                            }
-                            z = true;
-                            U poll = simplePlainQueue.poll();
-                            if (checkTerminate()) {
-                                return;
-                            }
-                            if (poll == null) {
-                                obj = poll;
-                                break;
-                            }
-                            subscriber.onNext(poll);
-                            j++;
-                            j6++;
-                            j4--;
-                            obj = poll;
-                        }
-                        if (j6 != 0) {
-                            j4 = z3 ? Long.MAX_VALUE : this.requested.addAndGet(-j6);
-                        }
-                        if (j4 == 0 || obj == null) {
-                            break;
-                        }
-                    }
-                } else {
-                    z = true;
-                    j = 0;
-                }
-                boolean z4 = this.done;
-                SimplePlainQueue<U> simplePlainQueue2 = this.queue;
-                InnerSubscriber<?, ?>[] innerSubscriberArr2 = this.subscribers.get();
-                int length = innerSubscriberArr2.length;
-                if (z4 && ((simplePlainQueue2 == null || simplePlainQueue2.isEmpty()) && length == 0)) {
-                    Throwable terminate = this.errs.terminate();
-                    if (terminate != ExceptionHelper.TERMINATED) {
-                        if (terminate == null) {
-                            subscriber.onComplete();
-                            return;
-                        } else {
-                            subscriber.onError(terminate);
-                            return;
-                        }
-                    }
-                    return;
-                }
-                if (length != 0) {
-                    long j7 = this.lastId;
-                    int i2 = this.lastIndex;
-                    if (length > i2) {
-                        j3 = 1;
-                    } else {
-                        j3 = 1;
-                    }
-                    if (length <= i2) {
-                        i2 = 0;
-                    }
-                    for (int i3 = 0; i3 < length && innerSubscriberArr2[i2].id != j7; i3++) {
-                        i2++;
-                        if (i2 == length) {
-                            i2 = 0;
-                        }
-                    }
-                    this.lastIndex = i2;
-                    this.lastId = innerSubscriberArr2[i2].id;
-                    int i4 = i2;
-                    boolean z5 = false;
-                    int i5 = 0;
-                    while (true) {
-                        if (i5 >= length) {
-                            innerSubscriberArr = innerSubscriberArr2;
-                            j2 = j5;
-                            break;
-                        } else if (checkTerminate()) {
-                            return;
-                        } else {
-                            InnerSubscriber<T, U> innerSubscriber = innerSubscriberArr2[i4];
-                            U u = null;
-                            while (!checkTerminate()) {
-                                SimpleQueue<U> simpleQueue = innerSubscriber.queue;
-                                if (simpleQueue == null) {
-                                    innerSubscriberArr = innerSubscriberArr2;
-                                    j2 = j5;
-                                } else {
-                                    j2 = j5;
-                                    while (j4 != j2) {
-                                        try {
-                                            u = simpleQueue.poll();
-                                            if (u == null) {
-                                                break;
-                                            }
-                                            subscriber.onNext(u);
-                                            if (checkTerminate()) {
-                                                return;
-                                            }
-                                            j4 -= j3;
-                                            j5 += j3;
-                                        } catch (Throwable th) {
-                                            Exceptions.throwIfFatal(th);
-                                            innerSubscriber.dispose();
-                                            this.errs.addThrowable(th);
-                                            if (!this.delayErrors) {
-                                                this.upstream.cancel();
-                                            }
-                                            if (checkTerminate()) {
-                                                return;
-                                            }
-                                            removeInner(innerSubscriber);
-                                            i5++;
-                                            innerSubscriberArr = innerSubscriberArr2;
-                                            z5 = z;
-                                        }
-                                    }
-                                    if (j5 != j2) {
-                                        if (z3) {
-                                            innerSubscriberArr = innerSubscriberArr2;
-                                            j4 = Long.MAX_VALUE;
-                                        } else {
-                                            innerSubscriberArr = innerSubscriberArr2;
-                                            j4 = this.requested.addAndGet(-j5);
-                                        }
-                                        innerSubscriber.requestMore(j5);
-                                    } else {
-                                        innerSubscriberArr = innerSubscriberArr2;
-                                    }
-                                    if (j4 != j2 && u != null) {
-                                        innerSubscriberArr2 = innerSubscriberArr;
-                                        j5 = j2;
-                                    }
-                                }
-                                boolean z6 = innerSubscriber.done;
-                                SimpleQueue<U> simpleQueue2 = innerSubscriber.queue;
-                                if (z6 && (simpleQueue2 == null || simpleQueue2.isEmpty())) {
-                                    removeInner(innerSubscriber);
-                                    if (checkTerminate()) {
-                                        return;
-                                    }
-                                    j += j3;
-                                    z5 = z;
-                                }
-                                if (j4 == j2) {
-                                    break;
-                                }
-                                i4++;
-                                if (i4 == length) {
-                                    i4 = 0;
-                                }
-                                i5++;
-                                innerSubscriberArr2 = innerSubscriberArr;
-                                j5 = j2;
-                            }
-                            return;
-                        }
-                    }
-                    z2 = z5;
-                    this.lastIndex = i4;
-                    this.lastId = innerSubscriberArr[i4].id;
-                } else {
-                    j2 = 0;
-                    z2 = false;
-                }
-                long j8 = j;
-                if (j8 != j2 && !this.cancelled) {
-                    this.upstream.request(j8);
-                }
-                if (!z2 && (i = addAndGet(-i)) == 0) {
-                    return;
-                }
-            }
+            /*
+                Method dump skipped, instructions count: 439
+                To view this dump add '--comments-level debug' option
+            */
+            throw new UnsupportedOperationException("Method not decompiled: io.reactivex.internal.operators.flowable.FlowableFlatMap.MergeSubscriber.drainLoop():void");
         }
 
         boolean checkTerminate() {
@@ -613,9 +423,7 @@ public final class FlowableFlatMap<T, U> extends AbstractFlowableWithUpstream<T,
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class InnerSubscriber<T, U> extends AtomicReference<Subscription> implements FlowableSubscriber<U>, Disposable {
+    static final class InnerSubscriber<T, U> extends AtomicReference<Subscription> implements FlowableSubscriber<U>, Disposable {
         private static final long serialVersionUID = -4606175640614850599L;
         final int bufferSize;
         volatile boolean done;
@@ -634,7 +442,7 @@ public final class FlowableFlatMap<T, U> extends AbstractFlowableWithUpstream<T,
             this.limit = i >> 2;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.setOnce(this, subscription)) {
                 if (subscription instanceof QueueSubscription) {
@@ -655,7 +463,7 @@ public final class FlowableFlatMap<T, U> extends AbstractFlowableWithUpstream<T,
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(U u) {
             int i = this.fusionMode;
             MergeSubscriber<T, U> mergeSubscriber = this.parent;
@@ -666,13 +474,13 @@ public final class FlowableFlatMap<T, U> extends AbstractFlowableWithUpstream<T,
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             lazySet(SubscriptionHelper.CANCELLED);
             this.parent.innerError(this, th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             this.done = true;
             this.parent.drain();
@@ -690,12 +498,12 @@ public final class FlowableFlatMap<T, U> extends AbstractFlowableWithUpstream<T,
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             SubscriptionHelper.cancel(this);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return get() == SubscriptionHelper.CANCELLED;
         }

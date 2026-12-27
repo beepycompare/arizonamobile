@@ -17,58 +17,45 @@ import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.BuildersKt__Builders_commonKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
-import kotlinx.coroutines.flow.MutableSharedFlow;
 import ru.mrlargha.commonui.elements.hud.presentation.view.TrainSpeedGaugeView;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: LegacyPlatformTextInputServiceAdapter.android.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0001\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Landroidx/compose/ui/platform/PlatformTextInputSession;"}, k = 3, mv = {2, 1, 0}, xi = 48)
 @DebugMetadata(c = "androidx.compose.foundation.text.input.internal.AndroidLegacyPlatformTextInputServiceAdapter$startInput$2", f = "LegacyPlatformTextInputServiceAdapter.android.kt", i = {}, l = {GapComposerKt.nodeKey}, m = "invokeSuspend", n = {}, s = {}, v = 1)
-/* loaded from: classes.dex */
-public final class AndroidLegacyPlatformTextInputServiceAdapter$startInput$2 extends SuspendLambda implements Function2<PlatformTextInputSession, Continuation<?>, Object> {
-    final /* synthetic */ Function1<LegacyTextInputMethodRequest, Unit> $initializeRequest;
-    final /* synthetic */ LegacyPlatformTextInputServiceAdapter.LegacyPlatformTextInputNode $node;
-    private /* synthetic */ Object L$0;
+final class AndroidLegacyPlatformTextInputServiceAdapter$startInput$2 extends SuspendLambda implements Function2<PlatformTextInputSession, Continuation<?>, Object> {
+    final Function1<LegacyTextInputMethodRequest, Unit> $initializeRequest;
+    final LegacyPlatformTextInputServiceAdapter.LegacyPlatformTextInputNode $node;
+    private Object L$0;
     int label;
-    final /* synthetic */ AndroidLegacyPlatformTextInputServiceAdapter this$0;
+    final AndroidLegacyPlatformTextInputServiceAdapter this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public AndroidLegacyPlatformTextInputServiceAdapter$startInput$2(Function1<? super LegacyTextInputMethodRequest, Unit> function1, AndroidLegacyPlatformTextInputServiceAdapter androidLegacyPlatformTextInputServiceAdapter, LegacyPlatformTextInputServiceAdapter.LegacyPlatformTextInputNode legacyPlatformTextInputNode, Continuation<? super AndroidLegacyPlatformTextInputServiceAdapter$startInput$2> continuation) {
+    AndroidLegacyPlatformTextInputServiceAdapter$startInput$2(Function1<? super LegacyTextInputMethodRequest, Unit> function1, AndroidLegacyPlatformTextInputServiceAdapter androidLegacyPlatformTextInputServiceAdapter, LegacyPlatformTextInputServiceAdapter.LegacyPlatformTextInputNode legacyPlatformTextInputNode, Continuation<? super AndroidLegacyPlatformTextInputServiceAdapter$startInput$2> continuation) {
         super(2, continuation);
         this.$initializeRequest = function1;
         this.this$0 = androidLegacyPlatformTextInputServiceAdapter;
         this.$node = legacyPlatformTextInputNode;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         AndroidLegacyPlatformTextInputServiceAdapter$startInput$2 androidLegacyPlatformTextInputServiceAdapter$startInput$2 = new AndroidLegacyPlatformTextInputServiceAdapter$startInput$2(this.$initializeRequest, this.this$0, this.$node, continuation);
         androidLegacyPlatformTextInputServiceAdapter$startInput$2.L$0 = obj;
         return androidLegacyPlatformTextInputServiceAdapter$startInput$2;
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(PlatformTextInputSession platformTextInputSession, Continuation<?> continuation) {
         return ((AndroidLegacyPlatformTextInputServiceAdapter$startInput$2) create(platformTextInputSession, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* compiled from: LegacyPlatformTextInputServiceAdapter.android.kt */
     @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0001\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 1, 0}, xi = 48)
     @DebugMetadata(c = "androidx.compose.foundation.text.input.internal.AndroidLegacyPlatformTextInputServiceAdapter$startInput$2$1", f = "LegacyPlatformTextInputServiceAdapter.android.kt", i = {}, l = {149}, m = "invokeSuspend", n = {}, s = {}, v = 1)
-    /* renamed from: androidx.compose.foundation.text.input.internal.AndroidLegacyPlatformTextInputServiceAdapter$startInput$2$1  reason: invalid class name */
-    /* loaded from: classes.dex */
-    public static final class AnonymousClass1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<?>, Object> {
-        final /* synthetic */ PlatformTextInputSession $$this$launchTextInputSession;
-        final /* synthetic */ Function1<LegacyTextInputMethodRequest, Unit> $initializeRequest;
-        final /* synthetic */ LegacyPlatformTextInputServiceAdapter.LegacyPlatformTextInputNode $node;
-        private /* synthetic */ Object L$0;
+    static final class AnonymousClass1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<?>, Object> {
+        final PlatformTextInputSession $$this$launchTextInputSession;
+        final Function1<LegacyTextInputMethodRequest, Unit> $initializeRequest;
+        final LegacyPlatformTextInputServiceAdapter.LegacyPlatformTextInputNode $node;
+        private Object L$0;
         int label;
-        final /* synthetic */ AndroidLegacyPlatformTextInputServiceAdapter this$0;
+        final AndroidLegacyPlatformTextInputServiceAdapter this$0;
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        /* JADX WARN: Multi-variable type inference failed */
         AnonymousClass1(PlatformTextInputSession platformTextInputSession, Function1<? super LegacyTextInputMethodRequest, Unit> function1, AndroidLegacyPlatformTextInputServiceAdapter androidLegacyPlatformTextInputServiceAdapter, LegacyPlatformTextInputServiceAdapter.LegacyPlatformTextInputNode legacyPlatformTextInputNode, Continuation<? super AnonymousClass1> continuation) {
             super(2, continuation);
             this.$$this$launchTextInputSession = platformTextInputSession;
@@ -77,19 +64,19 @@ public final class AndroidLegacyPlatformTextInputServiceAdapter$startInput$2 ext
             this.$node = legacyPlatformTextInputNode;
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
             AnonymousClass1 anonymousClass1 = new AnonymousClass1(this.$$this$launchTextInputSession, this.$initializeRequest, this.this$0, this.$node, continuation);
             anonymousClass1.L$0 = obj;
             return anonymousClass1;
         }
 
-        @Override // kotlin.jvm.functions.Function2
+        @Override
         public final Object invoke(CoroutineScope coroutineScope, Continuation<?> continuation) {
             return ((AnonymousClass1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         public final Object invokeSuspend(Object obj) {
             Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
             int i = this.label;
@@ -123,74 +110,93 @@ public final class AndroidLegacyPlatformTextInputServiceAdapter$startInput$2 ext
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* compiled from: LegacyPlatformTextInputServiceAdapter.android.kt */
         @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 1, 0}, xi = 48)
         @DebugMetadata(c = "androidx.compose.foundation.text.input.internal.AndroidLegacyPlatformTextInputServiceAdapter$startInput$2$1$1", f = "LegacyPlatformTextInputServiceAdapter.android.kt", i = {}, l = {TrainSpeedGaugeView.MAX_SPEED_KMH, 141}, m = "invokeSuspend", n = {}, s = {}, v = 1)
-        /* renamed from: androidx.compose.foundation.text.input.internal.AndroidLegacyPlatformTextInputServiceAdapter$startInput$2$1$1  reason: invalid class name and collision with other inner class name */
-        /* loaded from: classes.dex */
-        public static final class C00151 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-            final /* synthetic */ InputMethodManager $inputMethodManager;
+        static final class C00151 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+            final InputMethodManager $inputMethodManager;
             int label;
-            final /* synthetic */ AndroidLegacyPlatformTextInputServiceAdapter this$0;
+            final AndroidLegacyPlatformTextInputServiceAdapter this$0;
 
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
             C00151(AndroidLegacyPlatformTextInputServiceAdapter androidLegacyPlatformTextInputServiceAdapter, InputMethodManager inputMethodManager, Continuation<? super C00151> continuation) {
                 super(2, continuation);
                 this.this$0 = androidLegacyPlatformTextInputServiceAdapter;
                 this.$inputMethodManager = inputMethodManager;
             }
 
-            @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+            @Override
             public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
                 return new C00151(this.this$0, this.$inputMethodManager, continuation);
             }
 
-            @Override // kotlin.jvm.functions.Function2
+            @Override
             public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
                 return ((C00151) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
             }
 
-            /* JADX WARN: Code restructure failed: missing block: B:11:0x002f, code lost:
-                if (androidx.compose.runtime.MonotonicFrameClockKt.withFrameMillis(new androidx.compose.foundation.text.input.internal.AndroidLegacyPlatformTextInputServiceAdapter$startInput$2$1$1$$ExternalSyntheticLambda0(), r4) == r0) goto L16;
-             */
-            /* JADX WARN: Code restructure failed: missing block: B:16:0x004c, code lost:
-                if (r5.collect(new androidx.compose.foundation.text.input.internal.AndroidLegacyPlatformTextInputServiceAdapter$startInput$2.AnonymousClass1.C00151.AnonymousClass2(), r4) == r0) goto L16;
-             */
-            /* JADX WARN: Code restructure failed: missing block: B:17:0x004e, code lost:
-                return r0;
-             */
-            @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+            @Override
             /*
                 Code decompiled incorrectly, please refer to instructions dump.
+                To view partially-correct add '--show-bad-code' argument
             */
-            public final Object invokeSuspend(Object obj) {
-                MutableSharedFlow stylusHandwritingTrigger;
-                Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                int i = this.label;
-                if (i == 0) {
-                    ResultKt.throwOnFailure(obj);
-                    this.label = 1;
-                } else if (i != 1) {
-                    if (i != 2) {
-                        throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                    }
-                    ResultKt.throwOnFailure(obj);
-                    throw new KotlinNothingValueException();
-                } else {
-                    ResultKt.throwOnFailure(obj);
-                }
-                stylusHandwritingTrigger = this.this$0.getStylusHandwritingTrigger();
-                if (stylusHandwritingTrigger == null) {
-                    return Unit.INSTANCE;
-                }
-                final InputMethodManager inputMethodManager = this.$inputMethodManager;
-                this.label = 2;
+            public final java.lang.Object invokeSuspend(java.lang.Object r5) {
+                /*
+                    r4 = this;
+                    java.lang.Object r0 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+                    int r1 = r4.label
+                    r2 = 2
+                    r3 = 1
+                    if (r1 == 0) goto L1e
+                    if (r1 == r3) goto L1a
+                    if (r1 == r2) goto L16
+                    java.lang.IllegalStateException r4 = new java.lang.IllegalStateException
+                    java.lang.String r5 = "call to 'resume' before 'invoke' with coroutine"
+                    r4.<init>(r5)
+                    throw r4
+                L16:
+                    kotlin.ResultKt.throwOnFailure(r5)
+                    goto L4f
+                L1a:
+                    kotlin.ResultKt.throwOnFailure(r5)
+                    goto L32
+                L1e:
+                    kotlin.ResultKt.throwOnFailure(r5)
+                    androidx.compose.foundation.text.input.internal.AndroidLegacyPlatformTextInputServiceAdapter$startInput$2$1$1$$ExternalSyntheticLambda0 r5 = new androidx.compose.foundation.text.input.internal.AndroidLegacyPlatformTextInputServiceAdapter$startInput$2$1$1$$ExternalSyntheticLambda0
+                    r5.<init>()
+                    r1 = r4
+                    kotlin.coroutines.Continuation r1 = (kotlin.coroutines.Continuation) r1
+                    r4.label = r3
+                    java.lang.Object r5 = androidx.compose.runtime.MonotonicFrameClockKt.withFrameMillis(r5, r1)
+                    if (r5 != r0) goto L32
+                    goto L4e
+                L32:
+                    androidx.compose.foundation.text.input.internal.AndroidLegacyPlatformTextInputServiceAdapter r5 = r4.this$0
+                    kotlinx.coroutines.flow.MutableSharedFlow r5 = androidx.compose.foundation.text.input.internal.AndroidLegacyPlatformTextInputServiceAdapter.access$getStylusHandwritingTrigger(r5)
+                    if (r5 == 0) goto L55
+                    androidx.compose.foundation.text.input.internal.AndroidLegacyPlatformTextInputServiceAdapter$startInput$2$1$1$2 r1 = new androidx.compose.foundation.text.input.internal.AndroidLegacyPlatformTextInputServiceAdapter$startInput$2$1$1$2
+                    androidx.compose.foundation.text.input.internal.InputMethodManager r3 = r4.$inputMethodManager
+                    r1.<init>()
+                    kotlinx.coroutines.flow.FlowCollector r1 = (kotlinx.coroutines.flow.FlowCollector) r1
+                    r3 = r4
+                    kotlin.coroutines.Continuation r3 = (kotlin.coroutines.Continuation) r3
+                    r4.label = r2
+                    java.lang.Object r4 = r5.collect(r1, r3)
+                    if (r4 != r0) goto L4f
+                L4e:
+                    return r0
+                L4f:
+                    kotlin.KotlinNothingValueException r4 = new kotlin.KotlinNothingValueException
+                    r4.<init>()
+                    throw r4
+                L55:
+                    kotlin.Unit r4 = kotlin.Unit.INSTANCE
+                    return r4
+                */
+                throw new UnsupportedOperationException("Method not decompiled: androidx.compose.foundation.text.input.internal.AndroidLegacyPlatformTextInputServiceAdapter$startInput$2.AnonymousClass1.C00151.invokeSuspend(java.lang.Object):java.lang.Object");
             }
         }
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;

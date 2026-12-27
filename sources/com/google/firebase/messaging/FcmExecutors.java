@@ -11,7 +11,6 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledThreadPoolExecutor;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
-/* loaded from: classes4.dex */
 class FcmExecutors {
     private static final String THREAD_FILE = "Firebase-Messaging-File";
     static final String THREAD_FILE_IO = "Firebase-Messaging-File-Io";
@@ -26,8 +25,7 @@ class FcmExecutors {
         return newCachedSingleThreadExecutor(THREAD_RPC_TASK);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static Executor newFileIOExecutor() {
+    static Executor newFileIOExecutor() {
         return newCachedSingleThreadExecutor(THREAD_FILE_IO);
     }
 
@@ -35,18 +33,15 @@ class FcmExecutors {
         return new ThreadPoolExecutor(0, 1, 30L, TimeUnit.SECONDS, new LinkedBlockingQueue(), new NamedThreadFactory(str));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static ScheduledExecutorService newTopicsSyncExecutor() {
+    static ScheduledExecutorService newTopicsSyncExecutor() {
         return new ScheduledThreadPoolExecutor(1, new NamedThreadFactory(THREAD_TOPICS_IO));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static ExecutorService newNetworkIOExecutor() {
+    static ExecutorService newNetworkIOExecutor() {
         return Executors.newSingleThreadExecutor(new NamedThreadFactory(THREAD_NETWORK_IO));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static ExecutorService newTaskExecutor() {
+    static ExecutorService newTaskExecutor() {
         return Executors.newSingleThreadExecutor(new NamedThreadFactory(THREAD_TASK));
     }
 
@@ -54,13 +49,11 @@ class FcmExecutors {
         return Executors.newSingleThreadExecutor(new NamedThreadFactory(THREAD_FILE));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static ExecutorService newIntentHandleExecutor() {
+    static ExecutorService newIntentHandleExecutor() {
         return PoolableExecutors.factory().newSingleThreadExecutor(new NamedThreadFactory(THREAD_INTENT_HANDLE), ThreadPriority.HIGH_SPEED);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static ScheduledExecutorService newInitExecutor() {
+    static ScheduledExecutorService newInitExecutor() {
         return new ScheduledThreadPoolExecutor(1, new NamedThreadFactory(THREAD_INIT));
     }
 

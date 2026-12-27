@@ -8,16 +8,15 @@ import androidx.media3.extractor.metadata.emsg.EventMessageDecoder;
 import androidx.media3.extractor.metadata.icy.IcyDecoder;
 import androidx.media3.extractor.metadata.id3.Id3Decoder;
 import androidx.media3.extractor.metadata.scte35.SpliceInfoDecoder;
-/* loaded from: classes3.dex */
 public interface MetadataDecoderFactory {
-    public static final MetadataDecoderFactory DEFAULT = new MetadataDecoderFactory() { // from class: androidx.media3.exoplayer.metadata.MetadataDecoderFactory.1
-        @Override // androidx.media3.exoplayer.metadata.MetadataDecoderFactory
+    public static final MetadataDecoderFactory DEFAULT = new MetadataDecoderFactory() {
+        @Override
         public boolean supportsFormat(Format format) {
             String str = format.sampleMimeType;
             return MimeTypes.APPLICATION_ID3.equals(str) || MimeTypes.APPLICATION_EMSG.equals(str) || MimeTypes.APPLICATION_SCTE35.equals(str) || MimeTypes.APPLICATION_ICY.equals(str) || MimeTypes.APPLICATION_AIT.equals(str);
         }
 
-        @Override // androidx.media3.exoplayer.metadata.MetadataDecoderFactory
+        @Override
         public MetadataDecoder createDecoder(Format format) {
             String str = format.sampleMimeType;
             if (str != null) {

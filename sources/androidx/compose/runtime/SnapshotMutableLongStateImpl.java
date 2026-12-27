@@ -12,9 +12,7 @@ import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: SnapshotLongState.kt */
 @Metadata(d1 = {"\u0000B\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\t\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\b\u0006\n\u0002\u0010\u000e\n\u0002\b\u0002\b\u0011\u0018\u00002\u00020\u00012\u00020\u00022\b\u0012\u0004\u0012\u00020\u00040\u0003:\u0001\"B\u000f\u0012\u0006\u0010\u0005\u001a\u00020\u0004¢\u0006\u0004\b\u0006\u0010\u0007J\u000e\u0010\u0016\u001a\u00020\u0004H\u0096\u0002¢\u0006\u0002\u0010\u0017J\u0015\u0010\u0018\u001a\u000e\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u001a0\u0019H\u0096\u0002J\u0010\u0010\u001b\u001a\u00020\u001a2\u0006\u0010\u0005\u001a\u00020\u000bH\u0016J\"\u0010\u001c\u001a\u0004\u0018\u00010\u000b2\u0006\u0010\u001d\u001a\u00020\u000b2\u0006\u0010\u001e\u001a\u00020\u000b2\u0006\u0010\u001f\u001a\u00020\u000bH\u0016J\b\u0010 \u001a\u00020!H\u0016R\u000e\u0010\b\u001a\u00020\tX\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010\n\u001a\u00020\u000b8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\f\u0010\rR$\u0010\u000e\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u00048V@VX\u0096\u000e¢\u0006\f\u001a\u0004\b\u000f\u0010\u0010\"\u0004\b\u0011\u0010\u0007R\u001a\u0010\u0012\u001a\b\u0012\u0004\u0012\u00020\u00040\u00138VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u0014\u0010\u0015¨\u0006#"}, d2 = {"Landroidx/compose/runtime/SnapshotMutableLongStateImpl;", "Landroidx/compose/runtime/snapshots/StateObjectImpl;", "Landroidx/compose/runtime/MutableLongState;", "Landroidx/compose/runtime/snapshots/SnapshotMutableState;", "", "value", "<init>", "(J)V", "next", "Landroidx/compose/runtime/SnapshotMutableLongStateImpl$LongStateStateRecord;", "firstStateRecord", "Landroidx/compose/runtime/snapshots/StateRecord;", "getFirstStateRecord", "()Landroidx/compose/runtime/snapshots/StateRecord;", "longValue", "getLongValue", "()J", "setLongValue", "policy", "Landroidx/compose/runtime/SnapshotMutationPolicy;", "getPolicy", "()Landroidx/compose/runtime/SnapshotMutationPolicy;", "component1", "()Ljava/lang/Long;", "component2", "Lkotlin/Function1;", "", "prependStateRecord", "mergeRecords", "previous", UpdateServiceContract.BundleKey.CURRENT, "applied", "toString", "", "LongStateStateRecord", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public class SnapshotMutableLongStateImpl extends StateObjectImpl implements MutableLongState, SnapshotMutableState<Long> {
     public static final int $stable = 0;
     private LongStateStateRecord next;
@@ -28,17 +26,17 @@ public class SnapshotMutableLongStateImpl extends StateObjectImpl implements Mut
         this.next = longStateStateRecord;
     }
 
-    @Override // androidx.compose.runtime.snapshots.StateObject
+    @Override
     public StateRecord getFirstStateRecord() {
         return this.next;
     }
 
-    @Override // androidx.compose.runtime.MutableLongState, androidx.compose.runtime.LongState
+    @Override
     public long getLongValue() {
         return ((LongStateStateRecord) SnapshotKt.readable(this.next, this)).getValue();
     }
 
-    @Override // androidx.compose.runtime.MutableLongState
+    @Override
     public void setLongValue(long j) {
         Snapshot current;
         LongStateStateRecord longStateStateRecord = (LongStateStateRecord) SnapshotKt.current(this.next);
@@ -55,40 +53,38 @@ public class SnapshotMutableLongStateImpl extends StateObjectImpl implements Mut
         }
     }
 
-    @Override // androidx.compose.runtime.snapshots.SnapshotMutableState
+    @Override
     public SnapshotMutationPolicy<Long> getPolicy() {
         return SnapshotStateKt.structuralEqualityPolicy();
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // androidx.compose.runtime.MutableState
+    @Override
     public Long component1() {
         return Long.valueOf(getLongValue());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit component2$lambda$0(SnapshotMutableLongStateImpl snapshotMutableLongStateImpl, long j) {
+    static final Unit component2$lambda$0(SnapshotMutableLongStateImpl snapshotMutableLongStateImpl, long j) {
         snapshotMutableLongStateImpl.setLongValue(j);
         return Unit.INSTANCE;
     }
 
-    @Override // androidx.compose.runtime.MutableState
+    @Override
     public Function1<Long, Unit> component2() {
-        return new Function1() { // from class: androidx.compose.runtime.SnapshotMutableLongStateImpl$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        return new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return SnapshotMutableLongStateImpl.component2$lambda$0(SnapshotMutableLongStateImpl.this, ((Long) obj).longValue());
             }
         };
     }
 
-    @Override // androidx.compose.runtime.snapshots.StateObject
+    @Override
     public void prependStateRecord(StateRecord stateRecord) {
         Intrinsics.checkNotNull(stateRecord, "null cannot be cast to non-null type androidx.compose.runtime.SnapshotMutableLongStateImpl.LongStateStateRecord");
         this.next = (LongStateStateRecord) stateRecord;
     }
 
-    @Override // androidx.compose.runtime.snapshots.StateObject
+    @Override
     public StateRecord mergeRecords(StateRecord stateRecord, StateRecord stateRecord2, StateRecord stateRecord3) {
         Intrinsics.checkNotNull(stateRecord2, "null cannot be cast to non-null type androidx.compose.runtime.SnapshotMutableLongStateImpl.LongStateStateRecord");
         Intrinsics.checkNotNull(stateRecord3, "null cannot be cast to non-null type androidx.compose.runtime.SnapshotMutableLongStateImpl.LongStateStateRecord");
@@ -102,11 +98,8 @@ public class SnapshotMutableLongStateImpl extends StateObjectImpl implements Mut
         return "MutableLongState(value=" + ((LongStateStateRecord) SnapshotKt.current(this.next)).getValue() + ")@" + hashCode();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: SnapshotLongState.kt */
     @Metadata(d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0010\u0002\n\u0002\b\u0003\b\u0002\u0018\u00002\u00020\u0001B\u001b\u0012\n\u0010\u0002\u001a\u00060\u0003j\u0002`\u0004\u0012\u0006\u0010\u0005\u001a\u00020\u0003¢\u0006\u0004\b\u0006\u0010\u0007J\u0010\u0010\f\u001a\u00020\r2\u0006\u0010\u0005\u001a\u00020\u0001H\u0016J\b\u0010\u000e\u001a\u00020\u0001H\u0016J\u0019\u0010\u000e\u001a\u00020\u00012\n\u0010\u0002\u001a\u00060\u0003j\u0002`\u0004H\u0016¢\u0006\u0002\u0010\u000fR\u001a\u0010\u0005\u001a\u00020\u0003X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\b\u0010\t\"\u0004\b\n\u0010\u000b¨\u0006\u0010"}, d2 = {"Landroidx/compose/runtime/SnapshotMutableLongStateImpl$LongStateStateRecord;", "Landroidx/compose/runtime/snapshots/StateRecord;", "snapshotId", "", "Landroidx/compose/runtime/snapshots/SnapshotId;", "value", "<init>", "(JJ)V", "getValue", "()J", "setValue", "(J)V", "assign", "", "create", "(J)Landroidx/compose/runtime/snapshots/StateRecord;", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
-    public static final class LongStateStateRecord extends StateRecord {
+    private static final class LongStateStateRecord extends StateRecord {
         private long value;
 
         public LongStateStateRecord(long j, long j2) {
@@ -122,18 +115,18 @@ public class SnapshotMutableLongStateImpl extends StateObjectImpl implements Mut
             this.value = j;
         }
 
-        @Override // androidx.compose.runtime.snapshots.StateRecord
+        @Override
         public void assign(StateRecord stateRecord) {
             Intrinsics.checkNotNull(stateRecord, "null cannot be cast to non-null type androidx.compose.runtime.SnapshotMutableLongStateImpl.LongStateStateRecord");
             this.value = ((LongStateStateRecord) stateRecord).value;
         }
 
-        @Override // androidx.compose.runtime.snapshots.StateRecord
+        @Override
         public StateRecord create() {
             return create(SnapshotKt.currentSnapshot().getSnapshotId());
         }
 
-        @Override // androidx.compose.runtime.snapshots.StateRecord
+        @Override
         public StateRecord create(long j) {
             return new LongStateStateRecord(j, this.value);
         }

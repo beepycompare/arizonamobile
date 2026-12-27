@@ -10,7 +10,6 @@ import java.util.function.Function;
 import java.util.function.Supplier;
 import java.util.stream.Collector;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class Comparators {
     private Comparators() {
     }
@@ -56,25 +55,25 @@ public final class Comparators {
     public static <T> Collector<T, ?, List<T>> least(final int k, final Comparator<? super T> comparator) {
         CollectPreconditions.checkNonnegative(k, "k");
         Preconditions.checkNotNull(comparator);
-        return Collector.of(new Supplier() { // from class: com.google.common.collect.Comparators$$ExternalSyntheticLambda0
-            @Override // java.util.function.Supplier
+        return Collector.of(new Supplier() {
+            @Override
             public final Object get() {
                 TopKSelector least;
                 least = TopKSelector.least(k, comparator);
                 return least;
             }
-        }, new BiConsumer() { // from class: com.google.common.collect.Comparators$$ExternalSyntheticLambda1
-            @Override // java.util.function.BiConsumer
+        }, new BiConsumer() {
+            @Override
             public final void accept(Object obj, Object obj2) {
                 ((TopKSelector) obj).offer(obj2);
             }
-        }, new BinaryOperator() { // from class: com.google.common.collect.Comparators$$ExternalSyntheticLambda2
-            @Override // java.util.function.BiFunction
+        }, new BinaryOperator() {
+            @Override
             public final Object apply(Object obj, Object obj2) {
                 return ((TopKSelector) obj).combine((TopKSelector) obj2);
             }
-        }, new Function() { // from class: com.google.common.collect.Comparators$$ExternalSyntheticLambda3
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 return ((TopKSelector) obj).topK();
             }

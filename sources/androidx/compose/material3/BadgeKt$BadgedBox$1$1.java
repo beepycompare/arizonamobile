@@ -18,18 +18,14 @@ import kotlin.Unit;
 import kotlin.collections.MapsKt;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: Badge.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class BadgeKt$BadgedBox$1$1 implements MeasurePolicy {
+final class BadgeKt$BadgedBox$1$1 implements MeasurePolicy {
     public static final BadgeKt$BadgedBox$1$1 INSTANCE = new BadgeKt$BadgedBox$1$1();
 
     BadgeKt$BadgedBox$1$1() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit measure_3p2s80s$lambda$2(Placeable placeable, MeasureScope measureScope, Placeable placeable2, Placeable.PlacementScope placementScope) {
+    static final Unit measure_3p2s80s$lambda$2(Placeable placeable, MeasureScope measureScope, Placeable placeable2, Placeable.PlacementScope placementScope) {
         boolean z = placeable.getWidth() > measureScope.mo428roundToPx0680j_4(BadgeTokens.INSTANCE.m3582getSizeD9Ej5fM());
         float badgeWithContentHorizontalOffset = z ? BadgeKt.getBadgeWithContentHorizontalOffset() : BadgeKt.getBadgeOffset();
         float badgeWithContentVerticalOffset = z ? BadgeKt.getBadgeWithContentVerticalOffset() : BadgeKt.getBadgeOffset();
@@ -38,8 +34,7 @@ public final class BadgeKt$BadgedBox$1$1 implements MeasurePolicy {
         return Unit.INSTANCE;
     }
 
-    @Override // androidx.compose.ui.layout.MeasurePolicy
-    /* renamed from: measure-3p2s80s */
+    @Override
     public final MeasureResult mo41measure3p2s80s(final MeasureScope measureScope, List<? extends Measurable> list, long j) {
         List<? extends Measurable> list2 = list;
         int size = list2.size();
@@ -52,8 +47,8 @@ public final class BadgeKt$BadgedBox$1$1 implements MeasurePolicy {
                     Measurable measurable2 = list.get(i2);
                     if (Intrinsics.areEqual(LayoutIdKt.getLayoutId(measurable2), "anchor")) {
                         final Placeable mo6818measureBRTryo02 = measurable2.mo6818measureBRTryo0(j);
-                        return measureScope.layout(mo6818measureBRTryo02.getWidth(), mo6818measureBRTryo02.getHeight(), MapsKt.mapOf(TuplesKt.to(AlignmentLineKt.getFirstBaseline(), Integer.valueOf(mo6818measureBRTryo02.get(AlignmentLineKt.getFirstBaseline()))), TuplesKt.to(AlignmentLineKt.getLastBaseline(), Integer.valueOf(mo6818measureBRTryo02.get(AlignmentLineKt.getLastBaseline())))), new Function1() { // from class: androidx.compose.material3.BadgeKt$BadgedBox$1$1$$ExternalSyntheticLambda0
-                            @Override // kotlin.jvm.functions.Function1
+                        return measureScope.layout(mo6818measureBRTryo02.getWidth(), mo6818measureBRTryo02.getHeight(), MapsKt.mapOf(TuplesKt.to(AlignmentLineKt.getFirstBaseline(), Integer.valueOf(mo6818measureBRTryo02.get(AlignmentLineKt.getFirstBaseline()))), TuplesKt.to(AlignmentLineKt.getLastBaseline(), Integer.valueOf(mo6818measureBRTryo02.get(AlignmentLineKt.getLastBaseline())))), new Function1() {
+                            @Override
                             public final Object invoke(Object obj) {
                                 return BadgeKt$BadgedBox$1$1.measure_3p2s80s$lambda$2(Placeable.this, measureScope, mo6818measureBRTryo02, (Placeable.PlacementScope) obj);
                             }

@@ -25,9 +25,7 @@ import kotlin.text.Regex;
 import kotlin.text.StringsKt;
 import ru.mrlargha.commonui.utils.emoji.ChatEmoji;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-/* compiled from: BankLotteryPageController.kt */
 @Metadata(d1 = {"\u0000F\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\b\n\u0002\b\u0005\b\u0002\u0018\u0000 \u001d2\u00020\u0001:\u0001\u001dB\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J*\u0010\u0011\u001a\u00020\u00122\u0006\u0010\u0013\u001a\u00020\u00142\u0006\u0010\u0015\u001a\u00020\u00162\u0012\u0010\u0017\u001a\u000e\u0012\u0004\u0012\u00020\u0019\u0012\u0004\u0012\u00020\u00120\u0018J\u0010\u0010\u001a\u001a\u00020\u00122\u0006\u0010\u0013\u001a\u00020\u0014H\u0002J\u0010\u0010\u001b\u001a\u00020\u00122\u0006\u0010\u0013\u001a\u00020\u0014H\u0002J\u0010\u0010\u001c\u001a\u00020\u00122\u0006\u0010\u0013\u001a\u00020\u0014H\u0002R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\fX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u001e"}, d2 = {"Lcom/arizonagames/feature/arizona/bank/pages/BankLotteryTaskViewHolder;", "Landroidx/recyclerview/widget/RecyclerView$ViewHolder;", "itemView", "Landroid/view/View;", "<init>", "(Landroid/view/View;)V", "card", "Lru/mrlargha/commonui/utils/ui/CustomCardView;", "icon", "Landroid/widget/ImageView;", "platformIcon", "title", "Landroid/widget/TextView;", "description", "stateBadge", "stateIcon", RemoteConfigConstants.ResponseFieldKey.STATE, "bind", "", "task", "Lcom/arizonagames/feature/arizona/bank/BankLotteryTaskInfo;", "actionsEnabled", "", "onTaskClick", "Lkotlin/Function1;", "", "bindTaskIcon", "bindPlatformIcon", "bindTaskBackground", "Companion", "bank"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes3.dex */
 final class BankLotteryTaskViewHolder extends RecyclerView.ViewHolder {
     private static final Companion Companion = new Companion(null);
     private static final int DEFAULT_TASK_BACKGROUND_COLOR = Color.parseColor("#35B8F5");
@@ -42,7 +40,6 @@ final class BankLotteryTaskViewHolder extends RecyclerView.ViewHolder {
     private final ImageView stateIcon;
     private final TextView title;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public BankLotteryTaskViewHolder(View itemView) {
         super(itemView);
         Intrinsics.checkNotNullParameter(itemView, "itemView");
@@ -97,8 +94,8 @@ final class BankLotteryTaskViewHolder extends RecyclerView.ViewHolder {
             i = R.string.bank_lottery_task_action;
         }
         textView2.setText(i);
-        BankClickAnimationKt.setAnimatedClickListener(this.stateBadge, (!z || task.getCompleted()) ? null : new Function0() { // from class: com.arizonagames.feature.arizona.bank.pages.BankLotteryTaskViewHolder$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function0
+        BankClickAnimationKt.setAnimatedClickListener(this.stateBadge, (!z || task.getCompleted()) ? null : new Function0() {
+            @Override
             public final Object invoke() {
                 return BankLotteryTaskViewHolder.bind$lambda$0(Function1.this, task);
             }
@@ -119,8 +116,7 @@ final class BankLotteryTaskViewHolder extends RecyclerView.ViewHolder {
         this.stateBadge.setBackgroundAlpha(100);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit bind$lambda$0(Function1 function1, BankLotteryTaskInfo bankLotteryTaskInfo) {
+    static final Unit bind$lambda$0(Function1 function1, BankLotteryTaskInfo bankLotteryTaskInfo) {
         function1.invoke(Integer.valueOf(bankLotteryTaskInfo.getId()));
         return Unit.INSTANCE;
     }
@@ -170,11 +166,9 @@ final class BankLotteryTaskViewHolder extends RecyclerView.ViewHolder {
         this.card.setBorderAlpha(42);
     }
 
-    /* compiled from: BankLotteryPageController.kt */
     @Metadata(d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0004\b\u0082\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007R\u000e\u0010\b\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000¨\u0006\t"}, d2 = {"Lcom/arizonagames/feature/arizona/bank/pages/BankLotteryTaskViewHolder$Companion;", "", "<init>", "()V", "DEFAULT_TASK_BACKGROUND_COLOR", "", "getDEFAULT_TASK_BACKGROUND_COLOR", "()I", "TASK_GRADIENT_END_ALPHA", "bank"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     private static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

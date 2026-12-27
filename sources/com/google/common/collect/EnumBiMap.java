@@ -11,74 +11,71 @@ import java.util.Objects;
 import java.util.Set;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class EnumBiMap<K extends Enum<K>, V extends Enum<V>> extends AbstractBiMap<K, V> {
     private static final long serialVersionUID = 0;
     transient Class<K> keyTypeOrObjectUnderJ2cl;
     transient Class<V> valueTypeOrObjectUnderJ2cl;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.collect.AbstractBiMap
-    /* bridge */ /* synthetic */ Object checkKey(Object key) {
+    @Override
+    Object checkKey(Object key) {
         return checkKey((EnumBiMap<K, V>) ((Enum) key));
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.collect.AbstractBiMap
-    /* bridge */ /* synthetic */ Object checkValue(Object value) {
+    @Override
+    Object checkValue(Object value) {
         return checkValue((EnumBiMap<K, V>) ((Enum) value));
     }
 
-    @Override // com.google.common.collect.AbstractBiMap, com.google.common.collect.ForwardingMap, java.util.Map
-    public /* bridge */ /* synthetic */ void clear() {
+    @Override
+    public void clear() {
         super.clear();
     }
 
-    @Override // com.google.common.collect.AbstractBiMap, com.google.common.collect.ForwardingMap, java.util.Map
-    public /* bridge */ /* synthetic */ boolean containsValue(@CheckForNull Object value) {
+    @Override
+    public boolean containsValue(@CheckForNull Object value) {
         return super.containsValue(value);
     }
 
-    @Override // com.google.common.collect.AbstractBiMap, com.google.common.collect.ForwardingMap, java.util.Map
-    public /* bridge */ /* synthetic */ Set entrySet() {
+    @Override
+    public Set entrySet() {
         return super.entrySet();
     }
 
-    @Override // com.google.common.collect.AbstractBiMap, com.google.common.collect.BiMap
+    @Override
     @CheckForNull
-    public /* bridge */ /* synthetic */ Object forcePut(@ParametricNullness Object key, @ParametricNullness Object value) {
+    public Object forcePut(@ParametricNullness Object key, @ParametricNullness Object value) {
         return super.forcePut(key, value);
     }
 
-    @Override // com.google.common.collect.AbstractBiMap, com.google.common.collect.BiMap
-    public /* bridge */ /* synthetic */ BiMap inverse() {
+    @Override
+    public BiMap inverse() {
         return super.inverse();
     }
 
-    @Override // com.google.common.collect.AbstractBiMap, com.google.common.collect.ForwardingMap, java.util.Map
-    public /* bridge */ /* synthetic */ Set keySet() {
+    @Override
+    public Set keySet() {
         return super.keySet();
     }
 
-    @Override // com.google.common.collect.AbstractBiMap, com.google.common.collect.ForwardingMap, java.util.Map, com.google.common.collect.BiMap
+    @Override
     @CheckForNull
-    public /* bridge */ /* synthetic */ Object put(@ParametricNullness Object key, @ParametricNullness Object value) {
+    public Object put(@ParametricNullness Object key, @ParametricNullness Object value) {
         return super.put(key, value);
     }
 
-    @Override // com.google.common.collect.AbstractBiMap, com.google.common.collect.ForwardingMap, java.util.Map, com.google.common.collect.BiMap
-    public /* bridge */ /* synthetic */ void putAll(Map map) {
+    @Override
+    public void putAll(Map map) {
         super.putAll(map);
     }
 
-    @Override // com.google.common.collect.AbstractBiMap, com.google.common.collect.ForwardingMap, java.util.Map
+    @Override
     @CheckForNull
-    public /* bridge */ /* synthetic */ Object remove(@CheckForNull Object key) {
+    public Object remove(@CheckForNull Object key) {
         return super.remove(key);
     }
 
-    @Override // com.google.common.collect.AbstractBiMap, com.google.common.collect.ForwardingMap, java.util.Map, com.google.common.collect.BiMap
-    public /* bridge */ /* synthetic */ Set values() {
+    @Override
+    public Set values() {
         return super.values();
     }
 
@@ -98,8 +95,7 @@ public final class EnumBiMap<K extends Enum<K>, V extends Enum<V>> extends Abstr
         this.valueTypeOrObjectUnderJ2cl = valueTypeOrObjectUnderJ2cl;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <K extends Enum<K>> Class<K> inferKeyTypeOrObjectUnderJ2cl(Map<K, ?> map) {
+    static <K extends Enum<K>> Class<K> inferKeyTypeOrObjectUnderJ2cl(Map<K, ?> map) {
         if (map instanceof EnumBiMap) {
             return ((EnumBiMap) map).keyTypeOrObjectUnderJ2cl;
         }

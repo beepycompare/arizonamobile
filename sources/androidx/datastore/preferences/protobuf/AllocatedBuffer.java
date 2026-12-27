@@ -2,7 +2,6 @@ package androidx.datastore.preferences.protobuf;
 
 import java.nio.ByteBuffer;
 @CheckReturnValue
-/* loaded from: classes2.dex */
 abstract class AllocatedBuffer {
     public abstract byte[] array();
 
@@ -38,49 +37,49 @@ abstract class AllocatedBuffer {
 
     public static AllocatedBuffer wrap(final ByteBuffer buffer) {
         Internal.checkNotNull(buffer, "buffer");
-        return new AllocatedBuffer() { // from class: androidx.datastore.preferences.protobuf.AllocatedBuffer.1
-            @Override // androidx.datastore.preferences.protobuf.AllocatedBuffer
+        return new AllocatedBuffer() {
+            @Override
             public boolean hasNioBuffer() {
                 return true;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.AllocatedBuffer
+            @Override
             public ByteBuffer nioBuffer() {
                 return buffer;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.AllocatedBuffer
+            @Override
             public boolean hasArray() {
                 return buffer.hasArray();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.AllocatedBuffer
+            @Override
             public byte[] array() {
                 return buffer.array();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.AllocatedBuffer
+            @Override
             public int arrayOffset() {
                 return buffer.arrayOffset();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.AllocatedBuffer
+            @Override
             public int position() {
                 return buffer.position();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.AllocatedBuffer
+            @Override
             public AllocatedBuffer position(int position) {
                 Java8Compatibility.position(buffer, position);
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.AllocatedBuffer
+            @Override
             public int limit() {
                 return buffer.limit();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.AllocatedBuffer
+            @Override
             public int remaining() {
                 return buffer.remaining();
             }
@@ -88,40 +87,40 @@ abstract class AllocatedBuffer {
     }
 
     private static AllocatedBuffer wrapNoCheck(final byte[] bytes, final int offset, final int length) {
-        return new AllocatedBuffer() { // from class: androidx.datastore.preferences.protobuf.AllocatedBuffer.2
+        return new AllocatedBuffer() {
             private int position;
 
-            @Override // androidx.datastore.preferences.protobuf.AllocatedBuffer
+            @Override
             public boolean hasArray() {
                 return true;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.AllocatedBuffer
+            @Override
             public boolean hasNioBuffer() {
                 return false;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.AllocatedBuffer
+            @Override
             public ByteBuffer nioBuffer() {
                 throw new UnsupportedOperationException();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.AllocatedBuffer
+            @Override
             public byte[] array() {
                 return bytes;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.AllocatedBuffer
+            @Override
             public int arrayOffset() {
                 return offset;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.AllocatedBuffer
+            @Override
             public int position() {
                 return this.position;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.AllocatedBuffer
+            @Override
             public AllocatedBuffer position(int position) {
                 if (position < 0 || position > length) {
                     throw new IllegalArgumentException("Invalid position: " + position);
@@ -130,12 +129,12 @@ abstract class AllocatedBuffer {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.AllocatedBuffer
+            @Override
             public int limit() {
                 return length;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.AllocatedBuffer
+            @Override
             public int remaining() {
                 return length - this.position;
             }

@@ -4,10 +4,8 @@ import androidx.media3.common.Format;
 import androidx.media3.decoder.Decoder;
 import androidx.media3.decoder.DecoderInputBuffer;
 import androidx.media3.exoplayer.image.BitmapFactoryImageDecoder;
-/* loaded from: classes3.dex */
 public interface ImageDecoder extends Decoder<DecoderInputBuffer, ImageOutputBuffer, ImageDecoderException> {
 
-    /* loaded from: classes3.dex */
     public interface Factory {
         @Deprecated
         public static final Factory DEFAULT = new BitmapFactoryImageDecoder.Factory();
@@ -17,11 +15,9 @@ public interface ImageDecoder extends Decoder<DecoderInputBuffer, ImageOutputBuf
         int supportsFormat(Format format);
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // androidx.media3.decoder.Decoder
+    @Override
     ImageOutputBuffer dequeueOutputBuffer() throws ImageDecoderException;
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // androidx.media3.decoder.Decoder
+    @Override
     void queueInputBuffer(DecoderInputBuffer decoderInputBuffer) throws ImageDecoderException;
 }

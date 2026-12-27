@@ -2,7 +2,6 @@ package androidx.core.content.res;
 
 import androidx.core.graphics.ColorUtils;
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
-/* loaded from: classes2.dex */
 public class CamColor {
     private static final float CHROMA_SEARCH_ENDPOINT = 0.4f;
     private static final float DE_MAX = 1.0f;
@@ -18,13 +17,11 @@ public class CamColor {
     private final float mQ;
     private final float mS;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public float getHue() {
+    float getHue() {
         return this.mHue;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public float getChroma() {
+    float getChroma() {
         return this.mChroma;
     }
 
@@ -72,8 +69,7 @@ public class CamColor {
         return toColor(f, f2, f3, ViewingConditions.DEFAULT);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static CamColor fromColor(int i) {
+    static CamColor fromColor(int i) {
         float[] fArr = new float[7];
         float[] fArr2 = new float[3];
         fromColorInViewingConditions(i, ViewingConditions.DEFAULT, fArr, fArr2);

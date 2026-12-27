@@ -1,7 +1,6 @@
 package com.google.android.datatransport.cct.internal;
 
 import com.google.android.datatransport.cct.internal.AndroidClientInfo;
-/* loaded from: classes4.dex */
 final class AutoValue_AndroidClientInfo extends AndroidClientInfo {
     private final String applicationBuild;
     private final String country;
@@ -31,62 +30,62 @@ final class AutoValue_AndroidClientInfo extends AndroidClientInfo {
         this.applicationBuild = str11;
     }
 
-    @Override // com.google.android.datatransport.cct.internal.AndroidClientInfo
+    @Override
     public Integer getSdkVersion() {
         return this.sdkVersion;
     }
 
-    @Override // com.google.android.datatransport.cct.internal.AndroidClientInfo
+    @Override
     public String getModel() {
         return this.model;
     }
 
-    @Override // com.google.android.datatransport.cct.internal.AndroidClientInfo
+    @Override
     public String getHardware() {
         return this.hardware;
     }
 
-    @Override // com.google.android.datatransport.cct.internal.AndroidClientInfo
+    @Override
     public String getDevice() {
         return this.device;
     }
 
-    @Override // com.google.android.datatransport.cct.internal.AndroidClientInfo
+    @Override
     public String getProduct() {
         return this.product;
     }
 
-    @Override // com.google.android.datatransport.cct.internal.AndroidClientInfo
+    @Override
     public String getOsBuild() {
         return this.osBuild;
     }
 
-    @Override // com.google.android.datatransport.cct.internal.AndroidClientInfo
+    @Override
     public String getManufacturer() {
         return this.manufacturer;
     }
 
-    @Override // com.google.android.datatransport.cct.internal.AndroidClientInfo
+    @Override
     public String getFingerprint() {
         return this.fingerprint;
     }
 
-    @Override // com.google.android.datatransport.cct.internal.AndroidClientInfo
+    @Override
     public String getLocale() {
         return this.locale;
     }
 
-    @Override // com.google.android.datatransport.cct.internal.AndroidClientInfo
+    @Override
     public String getCountry() {
         return this.country;
     }
 
-    @Override // com.google.android.datatransport.cct.internal.AndroidClientInfo
+    @Override
     public String getMccMnc() {
         return this.mccMnc;
     }
 
-    @Override // com.google.android.datatransport.cct.internal.AndroidClientInfo
+    @Override
     public String getApplicationBuild() {
         return this.applicationBuild;
     }
@@ -169,9 +168,7 @@ final class AutoValue_AndroidClientInfo extends AndroidClientInfo {
         return hashCode11 ^ (str11 != null ? str11.hashCode() : 0);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class Builder extends AndroidClientInfo.Builder {
+    static final class Builder extends AndroidClientInfo.Builder {
         private String applicationBuild;
         private String country;
         private String device;
@@ -185,79 +182,82 @@ final class AutoValue_AndroidClientInfo extends AndroidClientInfo {
         private String product;
         private Integer sdkVersion;
 
-        @Override // com.google.android.datatransport.cct.internal.AndroidClientInfo.Builder
+        Builder() {
+        }
+
+        @Override
         public AndroidClientInfo.Builder setSdkVersion(Integer num) {
             this.sdkVersion = num;
             return this;
         }
 
-        @Override // com.google.android.datatransport.cct.internal.AndroidClientInfo.Builder
+        @Override
         public AndroidClientInfo.Builder setModel(String str) {
             this.model = str;
             return this;
         }
 
-        @Override // com.google.android.datatransport.cct.internal.AndroidClientInfo.Builder
+        @Override
         public AndroidClientInfo.Builder setHardware(String str) {
             this.hardware = str;
             return this;
         }
 
-        @Override // com.google.android.datatransport.cct.internal.AndroidClientInfo.Builder
+        @Override
         public AndroidClientInfo.Builder setDevice(String str) {
             this.device = str;
             return this;
         }
 
-        @Override // com.google.android.datatransport.cct.internal.AndroidClientInfo.Builder
+        @Override
         public AndroidClientInfo.Builder setProduct(String str) {
             this.product = str;
             return this;
         }
 
-        @Override // com.google.android.datatransport.cct.internal.AndroidClientInfo.Builder
+        @Override
         public AndroidClientInfo.Builder setOsBuild(String str) {
             this.osBuild = str;
             return this;
         }
 
-        @Override // com.google.android.datatransport.cct.internal.AndroidClientInfo.Builder
+        @Override
         public AndroidClientInfo.Builder setManufacturer(String str) {
             this.manufacturer = str;
             return this;
         }
 
-        @Override // com.google.android.datatransport.cct.internal.AndroidClientInfo.Builder
+        @Override
         public AndroidClientInfo.Builder setFingerprint(String str) {
             this.fingerprint = str;
             return this;
         }
 
-        @Override // com.google.android.datatransport.cct.internal.AndroidClientInfo.Builder
+        @Override
         public AndroidClientInfo.Builder setLocale(String str) {
             this.locale = str;
             return this;
         }
 
-        @Override // com.google.android.datatransport.cct.internal.AndroidClientInfo.Builder
+        @Override
         public AndroidClientInfo.Builder setCountry(String str) {
             this.country = str;
             return this;
         }
 
-        @Override // com.google.android.datatransport.cct.internal.AndroidClientInfo.Builder
+        @Override
         public AndroidClientInfo.Builder setMccMnc(String str) {
             this.mccMnc = str;
             return this;
         }
 
-        @Override // com.google.android.datatransport.cct.internal.AndroidClientInfo.Builder
+        @Override
         public AndroidClientInfo.Builder setApplicationBuild(String str) {
             this.applicationBuild = str;
             return this;
         }
 
-        @Override // com.google.android.datatransport.cct.internal.AndroidClientInfo.Builder
+        @Override
         public AndroidClientInfo build() {
             return new AutoValue_AndroidClientInfo(this.sdkVersion, this.model, this.hardware, this.device, this.product, this.osBuild, this.manufacturer, this.fingerprint, this.locale, this.country, this.mccMnc, this.applicationBuild);
         }

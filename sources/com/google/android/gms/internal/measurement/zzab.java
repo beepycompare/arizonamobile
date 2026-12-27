@@ -4,8 +4,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-/* compiled from: com.google.android.gms:play-services-measurement@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzab {
     private zzaa zza;
     private zzaa zzb;
@@ -17,7 +15,7 @@ public final class zzab {
         this.zzc = new ArrayList();
     }
 
-    public final /* bridge */ /* synthetic */ Object clone() throws CloneNotSupportedException {
+    public final Object clone() throws CloneNotSupportedException {
         zzab zzabVar = new zzab(this.zza.clone());
         for (zzaa zzaaVar : this.zzc) {
             zzabVar.zzc.add(zzaaVar.clone());

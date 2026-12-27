@@ -37,7 +37,6 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import java.util.StringTokenizer;
-/* loaded from: classes3.dex */
 public abstract class Transition implements Cloneable {
     static final boolean DBG = false;
     private static final String LOG_TAG = "Transition";
@@ -62,8 +61,8 @@ public abstract class Transition implements Cloneable {
     long mTotalDuration;
     private static final Animator[] EMPTY_ANIMATOR_ARRAY = new Animator[0];
     private static final int[] DEFAULT_MATCH_ORDER = {2, 1, 3, 4};
-    private static final PathMotion STRAIGHT_PATH_MOTION = new PathMotion() { // from class: androidx.transition.Transition.1
-        @Override // androidx.transition.PathMotion
+    private static final PathMotion STRAIGHT_PATH_MOTION = new PathMotion() {
+        @Override
         public Path getPath(float f, float f2, float f3, float f4) {
             Path path = new Path();
             path.moveTo(f, f2);
@@ -102,13 +101,11 @@ public abstract class Transition implements Cloneable {
     ArrayList<Animator> mAnimators = new ArrayList<>();
     private PathMotion mPathMotion = STRAIGHT_PATH_MOTION;
 
-    /* loaded from: classes3.dex */
     public static abstract class EpicenterCallback {
         public abstract Rect onGetEpicenter(Transition transition);
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes3.dex */
     public @interface MatchOrder {
     }
 
@@ -216,8 +213,7 @@ public abstract class Transition implements Cloneable {
         return this.mInterpolator;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public TransitionSeekController createSeekController() {
+    TransitionSeekController createSeekController() {
         SeekController seekController = new SeekController();
         this.mSeekController = seekController;
         addListener(seekController);
@@ -357,8 +353,7 @@ public abstract class Transition implements Cloneable {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void createAnimators(ViewGroup viewGroup, TransitionValuesMaps transitionValuesMaps, TransitionValuesMaps transitionValuesMaps2, ArrayList<TransitionValues> arrayList, ArrayList<TransitionValues> arrayList2) {
+    void createAnimators(ViewGroup viewGroup, TransitionValuesMaps transitionValuesMaps, TransitionValuesMaps transitionValuesMaps2, ArrayList<TransitionValues> arrayList, ArrayList<TransitionValues> arrayList2) {
         Animator createAnimator;
         Animator animator;
         int i;
@@ -484,8 +479,7 @@ public abstract class Transition implements Cloneable {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean isValidTarget(View view) {
+    boolean isValidTarget(View view) {
         ArrayList<Class<?>> arrayList;
         ArrayList<String> arrayList2;
         int id = view.getId();
@@ -536,8 +530,7 @@ public abstract class Transition implements Cloneable {
         return arrayMap;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void runAnimators() {
+    protected void runAnimators() {
         start();
         ArrayMap<Animator, AnimationInfo> runningAnimators = getRunningAnimators();
         Iterator<Animator> it = this.mAnimators.iterator();
@@ -554,13 +547,13 @@ public abstract class Transition implements Cloneable {
 
     private void runAnimator(Animator animator, final ArrayMap<Animator, AnimationInfo> arrayMap) {
         if (animator != null) {
-            animator.addListener(new AnimatorListenerAdapter() { // from class: androidx.transition.Transition.2
-                @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+            animator.addListener(new AnimatorListenerAdapter() {
+                @Override
                 public void onAnimationStart(Animator animator2) {
                     Transition.this.mCurrentAnimators.add(animator2);
                 }
 
-                @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+                @Override
                 public void onAnimationEnd(Animator animator2) {
                     arrayMap.remove(animator2);
                     Transition.this.mCurrentAnimators.remove(animator2);
@@ -570,8 +563,7 @@ public abstract class Transition implements Cloneable {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void prepareAnimatorsForSeeking() {
+    void prepareAnimatorsForSeeking() {
         ArrayMap<Animator, AnimationInfo> runningAnimators = getRunningAnimators();
         this.mTotalDuration = 0L;
         int i = 0;
@@ -749,8 +741,7 @@ public abstract class Transition implements Cloneable {
         return this.mTargetTypes;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void captureValues(ViewGroup viewGroup, boolean z) {
+    void captureValues(ViewGroup viewGroup, boolean z) {
         ArrayList<String> arrayList;
         ArrayList<Class<?>> arrayList2;
         ArrayMap<String, String> arrayMap;
@@ -846,8 +837,7 @@ public abstract class Transition implements Cloneable {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void clearValues(boolean z) {
+    void clearValues(boolean z) {
         if (z) {
             this.mStartValues.mViewValues.clear();
             this.mStartValues.mIdValues.clear();
@@ -925,8 +915,7 @@ public abstract class Transition implements Cloneable {
         return (z ? this.mStartValues : this.mEndValues).mViewValues.get(view);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public TransitionValues getMatchedTransitionValues(View view, boolean z) {
+    TransitionValues getMatchedTransitionValues(View view, boolean z) {
         TransitionSet transitionSet = this.mParent;
         if (transitionSet != null) {
             return transitionSet.getMatchedTransitionValues(view, z);
@@ -992,13 +981,11 @@ public abstract class Transition implements Cloneable {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean hasAnimators() {
+    boolean hasAnimators() {
         return !this.mCurrentAnimators.isEmpty();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void playTransition(ViewGroup viewGroup) {
+    void playTransition(ViewGroup viewGroup) {
         AnimationInfo animationInfo;
         this.mStartValuesList = new ArrayList<>();
         this.mEndValuesList = new ArrayList<>();
@@ -1098,8 +1085,8 @@ public abstract class Transition implements Cloneable {
         if (getInterpolator() != null) {
             animator.setInterpolator(getInterpolator());
         }
-        animator.addListener(new AnimatorListenerAdapter() { // from class: androidx.transition.Transition.3
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        animator.addListener(new AnimatorListenerAdapter() {
+            @Override
             public void onAnimationEnd(Animator animator2) {
                 Transition.this.end();
                 animator2.removeListener(this);
@@ -1108,8 +1095,7 @@ public abstract class Transition implements Cloneable {
         animator.start();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void start() {
+    protected void start() {
         if (this.mNumInstances == 0) {
             notifyListeners(TransitionNotification.ON_START, false);
             this.mEnded = false;
@@ -1117,8 +1103,7 @@ public abstract class Transition implements Cloneable {
         this.mNumInstances++;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void end() {
+    protected void end() {
         int i = this.mNumInstances - 1;
         this.mNumInstances = i;
         if (i == 0) {
@@ -1139,8 +1124,7 @@ public abstract class Transition implements Cloneable {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void forceToEnd(ViewGroup viewGroup) {
+    void forceToEnd(ViewGroup viewGroup) {
         ArrayMap<Animator, AnimationInfo> runningAnimators = getRunningAnimators();
         int size = runningAnimators.size();
         if (viewGroup == null || size == 0) {
@@ -1157,8 +1141,7 @@ public abstract class Transition implements Cloneable {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void cancel() {
+    protected void cancel() {
         int size = this.mCurrentAnimators.size();
         Animator[] animatorArr = (Animator[]) this.mCurrentAnimators.toArray(this.mAnimatorCache);
         this.mAnimatorCache = EMPTY_ANIMATOR_ARRAY;
@@ -1229,8 +1212,7 @@ public abstract class Transition implements Cloneable {
         return this.mPropagation;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void capturePropagationValues(TransitionValues transitionValues) {
+    void capturePropagationValues(TransitionValues transitionValues) {
         String[] propagationProperties;
         if (this.mPropagation == null || transitionValues.values.isEmpty() || (propagationProperties = this.mPropagation.getPropagationProperties()) == null) {
             return;
@@ -1243,8 +1225,7 @@ public abstract class Transition implements Cloneable {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setCanRemoveViews(boolean z) {
+    void setCanRemoveViews(boolean z) {
         this.mCanRemoveViews = z;
     }
 
@@ -1252,8 +1233,7 @@ public abstract class Transition implements Cloneable {
         return toString("");
     }
 
-    @Override // 
-    /* renamed from: clone */
+    @Override
     public Transition mo9202clone() {
         try {
             Transition transition = (Transition) super.clone();
@@ -1275,8 +1255,7 @@ public abstract class Transition implements Cloneable {
         return this.mName;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void notifyListeners(TransitionNotification transitionNotification, boolean z) {
+    void notifyListeners(TransitionNotification transitionNotification, boolean z) {
         notifyFromTransition(this, transitionNotification, z);
     }
 
@@ -1303,13 +1282,11 @@ public abstract class Transition implements Cloneable {
         this.mListenersCache = transitionListenerArr2;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final long getTotalDurationMillis() {
+    final long getTotalDurationMillis() {
         return this.mTotalDuration;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setCurrentPlayTimeMillis(long j, long j2) {
+    void setCurrentPlayTimeMillis(long j, long j2) {
         long totalDurationMillis = getTotalDurationMillis();
         boolean z = j < j2;
         int i = (j2 > 0L ? 1 : (j2 == 0L ? 0 : -1));
@@ -1336,8 +1313,7 @@ public abstract class Transition implements Cloneable {
         notifyListeners(TransitionNotification.ON_END, z);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public String toString(String str) {
+    String toString(String str) {
         StringBuilder append = new StringBuilder(str).append(getClass().getSimpleName()).append("@").append(Integer.toHexString(hashCode())).append(": ");
         if (this.mDuration != -1) {
             append.append("dur(").append(this.mDuration).append(") ");
@@ -1371,7 +1347,6 @@ public abstract class Transition implements Cloneable {
         return append.toString();
     }
 
-    /* loaded from: classes3.dex */
     public interface TransitionListener {
         void onTransitionCancel(Transition transition);
 
@@ -1392,9 +1367,7 @@ public abstract class Transition implements Cloneable {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static class AnimationInfo {
+    private static class AnimationInfo {
         Animator mAnimator;
         String mName;
         Transition mTransition;
@@ -1412,9 +1385,7 @@ public abstract class Transition implements Cloneable {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static class ArrayListManager {
+    private static class ArrayListManager {
         private ArrayListManager() {
         }
 
@@ -1440,35 +1411,33 @@ public abstract class Transition implements Cloneable {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes3.dex */
-    public interface TransitionNotification {
-        public static final TransitionNotification ON_START = new TransitionNotification() { // from class: androidx.transition.Transition$TransitionNotification$$ExternalSyntheticLambda0
-            @Override // androidx.transition.Transition.TransitionNotification
+    interface TransitionNotification {
+        public static final TransitionNotification ON_START = new TransitionNotification() {
+            @Override
             public final void notifyListener(Transition.TransitionListener transitionListener, Transition transition, boolean z) {
                 transitionListener.onTransitionStart(transition, z);
             }
         };
-        public static final TransitionNotification ON_END = new TransitionNotification() { // from class: androidx.transition.Transition$TransitionNotification$$ExternalSyntheticLambda1
-            @Override // androidx.transition.Transition.TransitionNotification
+        public static final TransitionNotification ON_END = new TransitionNotification() {
+            @Override
             public final void notifyListener(Transition.TransitionListener transitionListener, Transition transition, boolean z) {
                 transitionListener.onTransitionEnd(transition, z);
             }
         };
-        public static final TransitionNotification ON_CANCEL = new TransitionNotification() { // from class: androidx.transition.Transition$TransitionNotification$$ExternalSyntheticLambda2
-            @Override // androidx.transition.Transition.TransitionNotification
+        public static final TransitionNotification ON_CANCEL = new TransitionNotification() {
+            @Override
             public final void notifyListener(Transition.TransitionListener transitionListener, Transition transition, boolean z) {
                 transitionListener.onTransitionCancel(transition);
             }
         };
-        public static final TransitionNotification ON_PAUSE = new TransitionNotification() { // from class: androidx.transition.Transition$TransitionNotification$$ExternalSyntheticLambda3
-            @Override // androidx.transition.Transition.TransitionNotification
+        public static final TransitionNotification ON_PAUSE = new TransitionNotification() {
+            @Override
             public final void notifyListener(Transition.TransitionListener transitionListener, Transition transition, boolean z) {
                 transitionListener.onTransitionPause(transition);
             }
         };
-        public static final TransitionNotification ON_RESUME = new TransitionNotification() { // from class: androidx.transition.Transition$TransitionNotification$$ExternalSyntheticLambda4
-            @Override // androidx.transition.Transition.TransitionNotification
+        public static final TransitionNotification ON_RESUME = new TransitionNotification() {
+            @Override
             public final void notifyListener(Transition.TransitionListener transitionListener, Transition transition, boolean z) {
                 transitionListener.onTransitionResume(transition);
             }
@@ -1477,9 +1446,7 @@ public abstract class Transition implements Cloneable {
         void notifyListener(TransitionListener transitionListener, Transition transition, boolean z);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static class Impl26 {
+    private static class Impl26 {
         private Impl26() {
         }
 
@@ -1492,9 +1459,7 @@ public abstract class Transition implements Cloneable {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes3.dex */
-    public class SeekController extends TransitionListenerAdapter implements TransitionSeekController, DynamicAnimation.OnAnimationUpdateListener {
+    class SeekController extends TransitionListenerAdapter implements TransitionSeekController, DynamicAnimation.OnAnimationUpdateListener {
         private static final int ON_READY_ANIMATE_TO_END = 1;
         private static final int ON_READY_ANIMATE_TO_START = 2;
         private static final int ON_READY_NOTHING = 0;
@@ -1512,22 +1477,22 @@ public abstract class Transition implements Cloneable {
         SeekController() {
         }
 
-        @Override // androidx.transition.TransitionSeekController
+        @Override
         public long getDurationMillis() {
             return Transition.this.getTotalDurationMillis();
         }
 
-        @Override // androidx.transition.TransitionSeekController
+        @Override
         public long getCurrentPlayTimeMillis() {
             return Math.min(getDurationMillis(), Math.max(0L, this.mCurrentPlayTime));
         }
 
-        @Override // androidx.transition.TransitionSeekController
+        @Override
         public float getCurrentFraction() {
             return ((float) getCurrentPlayTimeMillis()) / ((float) getDurationMillis());
         }
 
-        @Override // androidx.transition.TransitionSeekController
+        @Override
         public boolean isReady() {
             return this.mIsReady;
         }
@@ -1552,7 +1517,7 @@ public abstract class Transition implements Cloneable {
             }
         }
 
-        @Override // androidx.transition.TransitionSeekController
+        @Override
         public void setCurrentPlayTimeMillis(long j) {
             if (this.mSpringAnimation != null) {
                 throw new IllegalStateException("setCurrentPlayTimeMillis() called after animation has been started");
@@ -1585,7 +1550,7 @@ public abstract class Transition implements Cloneable {
             this.mCurrentPlayTime = j;
         }
 
-        @Override // androidx.transition.TransitionSeekController
+        @Override
         public void setCurrentFraction(float f) {
             if (this.mSpringAnimation != null) {
                 throw new IllegalStateException("setCurrentFraction() called after animation has been started");
@@ -1593,7 +1558,7 @@ public abstract class Transition implements Cloneable {
             setCurrentPlayTimeMillis(f * ((float) getDurationMillis()));
         }
 
-        @Override // androidx.transition.TransitionSeekController
+        @Override
         public void addOnReadyListener(Consumer<TransitionSeekController> consumer) {
             if (isReady()) {
                 consumer.accept(this);
@@ -1605,7 +1570,7 @@ public abstract class Transition implements Cloneable {
             this.mOnReadyListeners.add(consumer);
         }
 
-        @Override // androidx.transition.TransitionSeekController
+        @Override
         public void removeOnReadyListener(Consumer<TransitionSeekController> consumer) {
             ArrayList<Consumer<TransitionSeekController>> arrayList = this.mOnReadyListeners;
             if (arrayList != null) {
@@ -1616,12 +1581,12 @@ public abstract class Transition implements Cloneable {
             }
         }
 
-        @Override // androidx.transition.TransitionListenerAdapter, androidx.transition.Transition.TransitionListener
+        @Override
         public void onTransitionCancel(Transition transition) {
             this.mIsCanceled = true;
         }
 
-        @Override // androidx.dynamicanimation.animation.DynamicAnimation.OnAnimationUpdateListener
+        @Override
         public void onAnimationUpdate(DynamicAnimation dynamicAnimation, float f, float f2) {
             long max = Math.max(-1L, Math.min(getDurationMillis() + 1, Math.round(f)));
             Transition.this.setCurrentPlayTimeMillis(max, this.mCurrentPlayTime);
@@ -1645,17 +1610,15 @@ public abstract class Transition implements Cloneable {
             this.mSpringAnimation.setMaxValue((float) (getDurationMillis() + 1));
             this.mSpringAnimation.setMinValue(-1.0f);
             this.mSpringAnimation.setMinimumVisibleChange(4.0f);
-            this.mSpringAnimation.addEndListener(new DynamicAnimation.OnAnimationEndListener() { // from class: androidx.transition.Transition$SeekController$$ExternalSyntheticLambda0
-                @Override // androidx.dynamicanimation.animation.DynamicAnimation.OnAnimationEndListener
+            this.mSpringAnimation.addEndListener(new DynamicAnimation.OnAnimationEndListener() {
+                @Override
                 public final void onAnimationEnd(DynamicAnimation dynamicAnimation, boolean z, float f, float f2) {
                     Transition.SeekController.this.m9203x76b2d240(dynamicAnimation, z, f, f2);
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$ensureAnimation$0$androidx-transition-Transition$SeekController  reason: not valid java name */
-        public /* synthetic */ void m9203x76b2d240(DynamicAnimation dynamicAnimation, boolean z, float f, float f2) {
+        void m9203x76b2d240(DynamicAnimation dynamicAnimation, boolean z, float f, float f2) {
             if (z) {
                 return;
             }
@@ -1681,7 +1644,7 @@ public abstract class Transition implements Cloneable {
             Transition.this.notifyListeners(TransitionNotification.ON_END, false);
         }
 
-        @Override // androidx.transition.TransitionSeekController
+        @Override
         public void animateToEnd() {
             if (!this.mIsReady) {
                 this.mOnReady = 1;
@@ -1692,7 +1655,7 @@ public abstract class Transition implements Cloneable {
             this.mSpringAnimation.animateToFinalPosition((float) (getDurationMillis() + 1));
         }
 
-        @Override // androidx.transition.TransitionSeekController
+        @Override
         public void animateToStart(Runnable runnable) {
             this.mResetToStartState = runnable;
             if (!this.mIsReady) {
@@ -1703,7 +1666,7 @@ public abstract class Transition implements Cloneable {
             this.mSpringAnimation.animateToFinalPosition(0.0f);
         }
 
-        @Override // androidx.transition.TransitionSeekController
+        @Override
         public void addOnProgressChangedListener(Consumer<TransitionSeekController> consumer) {
             if (this.mOnProgressListeners == null) {
                 this.mOnProgressListeners = new ArrayList<>();
@@ -1711,7 +1674,7 @@ public abstract class Transition implements Cloneable {
             this.mOnProgressListeners.add(consumer);
         }
 
-        @Override // androidx.transition.TransitionSeekController
+        @Override
         public void removeOnProgressChangedListener(Consumer<TransitionSeekController> consumer) {
             ArrayList<Consumer<TransitionSeekController>> arrayList = this.mOnProgressListeners;
             if (arrayList != null) {

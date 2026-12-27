@@ -1,7 +1,6 @@
 package com.google.firebase.crashlytics.internal.stacktrace;
 
 import java.util.HashMap;
-/* loaded from: classes4.dex */
 public class RemoveRepeatsStrategy implements StackTraceTrimmingStrategy {
     private final int maxRepetitions;
 
@@ -13,7 +12,7 @@ public class RemoveRepeatsStrategy implements StackTraceTrimmingStrategy {
         this.maxRepetitions = i;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.stacktrace.StackTraceTrimmingStrategy
+    @Override
     public StackTraceElement[] getTrimmedStackTrace(StackTraceElement[] stackTraceElementArr) {
         StackTraceElement[] trimRepeats = trimRepeats(stackTraceElementArr, this.maxRepetitions);
         return trimRepeats.length < stackTraceElementArr.length ? trimRepeats : stackTraceElementArr;

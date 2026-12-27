@@ -10,9 +10,7 @@ import kotlin.DeprecationLevel;
 import kotlin.Metadata;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
-/* compiled from: RetainedEffect.kt */
 @Metadata(d1 = {"\u00004\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0006\n\u0002\u0010\u0011\n\u0002\b\u0002\u001a&\u0010\u0002\u001a\u00020\u00032\u0017\u0010\u0004\u001a\u0013\u0012\u0004\u0012\u00020\u0001\u0012\u0004\u0012\u00020\u00060\u0005¢\u0006\u0002\b\u0007H\u0007¢\u0006\u0002\u0010\b\u001a0\u0010\u0002\u001a\u00020\u00032\b\u0010\u000b\u001a\u0004\u0018\u00010\f2\u0017\u0010\u0004\u001a\u0013\u0012\u0004\u0012\u00020\u0001\u0012\u0004\u0012\u00020\u00060\u0005¢\u0006\u0002\b\u0007H\u0007¢\u0006\u0002\u0010\r\u001a:\u0010\u0002\u001a\u00020\u00032\b\u0010\u000b\u001a\u0004\u0018\u00010\f2\b\u0010\u000e\u001a\u0004\u0018\u00010\f2\u0017\u0010\u0004\u001a\u0013\u0012\u0004\u0012\u00020\u0001\u0012\u0004\u0012\u00020\u00060\u0005¢\u0006\u0002\b\u0007H\u0007¢\u0006\u0002\u0010\u000f\u001aD\u0010\u0002\u001a\u00020\u00032\b\u0010\u000b\u001a\u0004\u0018\u00010\f2\b\u0010\u000e\u001a\u0004\u0018\u00010\f2\b\u0010\u0010\u001a\u0004\u0018\u00010\f2\u0017\u0010\u0004\u001a\u0013\u0012\u0004\u0012\u00020\u0001\u0012\u0004\u0012\u00020\u00060\u0005¢\u0006\u0002\b\u0007H\u0007¢\u0006\u0002\u0010\u0011\u001a>\u0010\u0002\u001a\u00020\u00032\u0016\u0010\u0012\u001a\f\u0012\b\b\u0001\u0012\u0004\u0018\u00010\f0\u0013\"\u0004\u0018\u00010\f2\u0017\u0010\u0004\u001a\u0013\u0012\u0004\u0012\u00020\u0001\u0012\u0004\u0012\u00020\u00060\u0005¢\u0006\u0002\b\u0007H\u0007¢\u0006\u0002\u0010\u0014\"\u000e\u0010\u0000\u001a\u00020\u0001X\u0082\u0004¢\u0006\u0002\n\u0000\"\u000e\u0010\t\u001a\u00020\nX\u0082T¢\u0006\u0002\n\u0000¨\u0006\u0015"}, d2 = {"InternalRetainedEffectScope", "Landroidx/compose/runtime/retain/RetainedEffectScope;", "RetainedEffect", "", "effect", "Lkotlin/Function1;", "Landroidx/compose/runtime/retain/RetainedEffectResult;", "Lkotlin/ExtensionFunctionType;", "(Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;I)V", "RetainedEffectNoParamError", "", "key1", "", "(Ljava/lang/Object;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;I)V", "key2", "(Ljava/lang/Object;Ljava/lang/Object;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;I)V", "key3", "(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;I)V", UserMetadata.KEYDATA_FILENAME, "", "([Ljava/lang/Object;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;I)V", "runtime-retain"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class RetainedEffectKt {
     private static final RetainedEffectScope InternalRetainedEffectScope = new RetainedEffectScope();
     private static final String RetainedEffectNoParamError = "RetainedEffect must provide one or more 'key' parameters that define the identity of the RetainedEffect and determine when its previous effect should be disposed and a new effect started for the new key.";
@@ -36,8 +34,8 @@ public final class RetainedEffectKt {
         boolean z = (((i & 112) ^ 48) > 32 && composer.changed(function1)) || (i & 48) == 32;
         Object rememberedValue = composer.rememberedValue();
         if (z || rememberedValue == Composer.Companion.getEmpty()) {
-            rememberedValue = new Function0() { // from class: androidx.compose.runtime.retain.RetainedEffectKt$$ExternalSyntheticLambda1
-                @Override // kotlin.jvm.functions.Function0
+            rememberedValue = new Function0() {
+                @Override
                 public final Object invoke() {
                     RetainedEffectImpl RetainedEffect$lambda$0$0;
                     RetainedEffect$lambda$0$0 = RetainedEffectKt.RetainedEffect$lambda$0$0(Function1.this);
@@ -56,7 +54,6 @@ public final class RetainedEffectKt {
         ComposerKt.sourceInformationMarkerEnd(composer);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final RetainedEffectImpl RetainedEffect$lambda$0$0(Function1 function1) {
         return new RetainedEffectImpl(function1);
     }
@@ -71,8 +68,8 @@ public final class RetainedEffectKt {
         boolean z = (((i & 896) ^ RendererCapabilities.DECODER_SUPPORT_MASK) > 256 && composer.changed(function1)) || (i & RendererCapabilities.DECODER_SUPPORT_MASK) == 256;
         Object rememberedValue = composer.rememberedValue();
         if (z || rememberedValue == Composer.Companion.getEmpty()) {
-            rememberedValue = new Function0() { // from class: androidx.compose.runtime.retain.RetainedEffectKt$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function0
+            rememberedValue = new Function0() {
+                @Override
                 public final Object invoke() {
                     RetainedEffectImpl RetainedEffect$lambda$1$0;
                     RetainedEffect$lambda$1$0 = RetainedEffectKt.RetainedEffect$lambda$1$0(Function1.this);
@@ -91,7 +88,6 @@ public final class RetainedEffectKt {
         ComposerKt.sourceInformationMarkerEnd(composer);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final RetainedEffectImpl RetainedEffect$lambda$1$0(Function1 function1) {
         return new RetainedEffectImpl(function1);
     }
@@ -106,8 +102,8 @@ public final class RetainedEffectKt {
         boolean z = (((i & 7168) ^ 3072) > 2048 && composer.changed(function1)) || (i & 3072) == 2048;
         Object rememberedValue = composer.rememberedValue();
         if (z || rememberedValue == Composer.Companion.getEmpty()) {
-            rememberedValue = new Function0() { // from class: androidx.compose.runtime.retain.RetainedEffectKt$$ExternalSyntheticLambda2
-                @Override // kotlin.jvm.functions.Function0
+            rememberedValue = new Function0() {
+                @Override
                 public final Object invoke() {
                     RetainedEffectImpl RetainedEffect$lambda$2$0;
                     RetainedEffect$lambda$2$0 = RetainedEffectKt.RetainedEffect$lambda$2$0(Function1.this);
@@ -126,7 +122,6 @@ public final class RetainedEffectKt {
         ComposerKt.sourceInformationMarkerEnd(composer);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final RetainedEffectImpl RetainedEffect$lambda$2$0(Function1 function1) {
         return new RetainedEffectImpl(function1);
     }
@@ -141,8 +136,8 @@ public final class RetainedEffectKt {
         boolean z = (((i & 112) ^ 48) > 32 && composer.changed(function1)) || (i & 48) == 32;
         Object rememberedValue = composer.rememberedValue();
         if (z || rememberedValue == Composer.Companion.getEmpty()) {
-            rememberedValue = new Function0() { // from class: androidx.compose.runtime.retain.RetainedEffectKt$$ExternalSyntheticLambda3
-                @Override // kotlin.jvm.functions.Function0
+            rememberedValue = new Function0() {
+                @Override
                 public final Object invoke() {
                     RetainedEffectImpl RetainedEffect$lambda$3$0;
                     RetainedEffect$lambda$3$0 = RetainedEffectKt.RetainedEffect$lambda$3$0(Function1.this);
@@ -161,7 +156,6 @@ public final class RetainedEffectKt {
         ComposerKt.sourceInformationMarkerEnd(composer);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final RetainedEffectImpl RetainedEffect$lambda$3$0(Function1 function1) {
         return new RetainedEffectImpl(function1);
     }

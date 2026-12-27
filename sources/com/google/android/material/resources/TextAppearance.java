@@ -12,7 +12,6 @@ import android.util.Log;
 import android.util.Xml;
 import androidx.appcompat.R;
 import androidx.core.content.res.ResourcesCompat;
-/* loaded from: classes4.dex */
 public class TextAppearance {
     private static final String TAG = "TextAppearance";
     private static final int TYPEFACE_MONOSPACE = 3;
@@ -98,8 +97,8 @@ public class TextAppearance {
             return;
         }
         try {
-            ResourcesCompat.getFont(context, i, new ResourcesCompat.FontCallback() { // from class: com.google.android.material.resources.TextAppearance.1
-                @Override // androidx.core.content.res.ResourcesCompat.FontCallback
+            ResourcesCompat.getFont(context, i, new ResourcesCompat.FontCallback() {
+                @Override
                 public void onFontRetrieved(Typeface typeface) {
                     TextAppearance textAppearance = TextAppearance.this;
                     textAppearance.font = Typeface.create(typeface, textAppearance.textStyle);
@@ -107,7 +106,7 @@ public class TextAppearance {
                     textAppearanceFontCallback.onFontRetrieved(TextAppearance.this.font, false);
                 }
 
-                @Override // androidx.core.content.res.ResourcesCompat.FontCallback
+                @Override
                 public void onFontRetrievalFailed(int i2) {
                     TextAppearance.this.fontResolved = true;
                     textAppearanceFontCallback.onFontRetrievalFailed(i2);
@@ -125,14 +124,14 @@ public class TextAppearance {
 
     public void getFontAsync(final Context context, final TextPaint textPaint, final TextAppearanceFontCallback textAppearanceFontCallback) {
         updateTextPaintMeasureState(context, textPaint, getFallbackFont());
-        getFontAsync(context, new TextAppearanceFontCallback() { // from class: com.google.android.material.resources.TextAppearance.2
-            @Override // com.google.android.material.resources.TextAppearanceFontCallback
+        getFontAsync(context, new TextAppearanceFontCallback() {
+            @Override
             public void onFontRetrieved(Typeface typeface, boolean z) {
                 TextAppearance.this.updateTextPaintMeasureState(context, textPaint, typeface);
                 textAppearanceFontCallback.onFontRetrieved(typeface, z);
             }
 
-            @Override // com.google.android.material.resources.TextAppearanceFontCallback
+            @Override
             public void onFontRetrievalFailed(int i) {
                 textAppearanceFontCallback.onFontRetrievalFailed(i);
             }

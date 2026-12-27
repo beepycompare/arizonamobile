@@ -1,8 +1,6 @@
 package com.google.android.gms.internal.measurement;
 
 import java.io.Closeable;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzabt implements Closeable {
     private static final ThreadLocal zza = new zzabs();
     private int zzb = 0;
@@ -25,7 +23,7 @@ public final class zzabt implements Closeable {
         return (zzabt) zza.get();
     }
 
-    @Override // java.io.Closeable, java.lang.AutoCloseable
+    @Override
     public final void close() {
         int i = this.zzb;
         if (i <= 0) {

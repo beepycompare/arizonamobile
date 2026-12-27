@@ -17,7 +17,6 @@ import io.reactivex.internal.util.ErrorMode;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.ArrayDeque;
 import java.util.concurrent.atomic.AtomicInteger;
-/* loaded from: classes5.dex */
 public final class ObservableConcatMapEager<T, R> extends AbstractObservableWithUpstream<T, R> {
     final ErrorMode errorMode;
     final Function<? super T, ? extends ObservableSource<? extends R>> mapper;
@@ -32,12 +31,11 @@ public final class ObservableConcatMapEager<T, R> extends AbstractObservableWith
         this.prefetch = i2;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     protected void subscribeActual(Observer<? super R> observer) {
         this.source.subscribe(new ConcatMapEagerMainObserver(observer, this.mapper, this.maxConcurrency, this.prefetch, this.errorMode));
     }
 
-    /* loaded from: classes5.dex */
     static final class ConcatMapEagerMainObserver<T, R> extends AtomicInteger implements Observer<T>, Disposable, InnerQueuedObserverSupport<R> {
         private static final long serialVersionUID = 8080567949447303262L;
         int activeCount;
@@ -63,7 +61,7 @@ public final class ObservableConcatMapEager<T, R> extends AbstractObservableWith
             this.errorMode = errorMode;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -89,7 +87,7 @@ public final class ObservableConcatMapEager<T, R> extends AbstractObservableWith
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             if (this.sourceMode == 0) {
                 this.queue.offer(t);
@@ -97,7 +95,7 @@ public final class ObservableConcatMapEager<T, R> extends AbstractObservableWith
             drain();
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             if (this.error.addThrowable(th)) {
                 this.done = true;
@@ -107,13 +105,13 @@ public final class ObservableConcatMapEager<T, R> extends AbstractObservableWith
             RxJavaPlugins.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             this.done = true;
             drain();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             if (this.cancelled) {
                 return;
@@ -132,7 +130,7 @@ public final class ObservableConcatMapEager<T, R> extends AbstractObservableWith
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.cancelled;
         }
@@ -151,13 +149,13 @@ public final class ObservableConcatMapEager<T, R> extends AbstractObservableWith
             }
         }
 
-        @Override // io.reactivex.internal.observers.InnerQueuedObserverSupport
+        @Override
         public void innerNext(InnerQueuedObserver<R> innerQueuedObserver, R r) {
             innerQueuedObserver.queue().offer(r);
             drain();
         }
 
-        @Override // io.reactivex.internal.observers.InnerQueuedObserverSupport
+        @Override
         public void innerError(InnerQueuedObserver<R> innerQueuedObserver, Throwable th) {
             if (this.error.addThrowable(th)) {
                 if (this.errorMode == ErrorMode.IMMEDIATE) {
@@ -170,13 +168,13 @@ public final class ObservableConcatMapEager<T, R> extends AbstractObservableWith
             RxJavaPlugins.onError(th);
         }
 
-        @Override // io.reactivex.internal.observers.InnerQueuedObserverSupport
+        @Override
         public void innerComplete(InnerQueuedObserver<R> innerQueuedObserver) {
             innerQueuedObserver.setDone();
             drain();
         }
 
-        @Override // io.reactivex.internal.observers.InnerQueuedObserverSupport
+        @Override
         public void drain() {
             R poll;
             boolean z;

@@ -17,23 +17,17 @@ import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Intrinsics;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: Tab.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class TabKt$TabBaselineLayout$2$1 implements MeasurePolicy {
-    final /* synthetic */ Function2<Composer, Integer, Unit> $icon;
-    final /* synthetic */ Function2<Composer, Integer, Unit> $text;
+final class TabKt$TabBaselineLayout$2$1 implements MeasurePolicy {
+    final Function2<Composer, Integer, Unit> $icon;
+    final Function2<Composer, Integer, Unit> $text;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Multi-variable type inference failed */
-    public TabKt$TabBaselineLayout$2$1(Function2<? super Composer, ? super Integer, Unit> function2, Function2<? super Composer, ? super Integer, Unit> function22) {
+    TabKt$TabBaselineLayout$2$1(Function2<? super Composer, ? super Integer, Unit> function2, Function2<? super Composer, ? super Integer, Unit> function22) {
         this.$text = function2;
         this.$icon = function22;
     }
 
-    @Override // androidx.compose.ui.layout.MeasurePolicy
-    /* renamed from: measure-3p2s80s */
+    @Override
     public final MeasureResult mo41measure3p2s80s(final MeasureScope measureScope, List<? extends Measurable> list, long j) {
         Placeable placeable;
         Placeable placeable2;
@@ -72,16 +66,15 @@ public final class TabKt$TabBaselineLayout$2$1 implements MeasurePolicy {
         final Integer valueOf2 = placeable != null ? Integer.valueOf(placeable.get(AlignmentLineKt.getLastBaseline())) : null;
         final Placeable placeable3 = placeable;
         final Placeable placeable4 = placeable2;
-        return MeasureScope.layout$default(measureScope, max, max2, null, new Function1() { // from class: androidx.compose.material3.TabKt$TabBaselineLayout$2$1$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        return MeasureScope.layout$default(measureScope, max, max2, null, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return TabKt$TabBaselineLayout$2$1.measure_3p2s80s$lambda$4(Placeable.this, placeable4, measureScope, max, max2, valueOf, valueOf2, (Placeable.PlacementScope) obj);
             }
         }, 4, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit measure_3p2s80s$lambda$4(Placeable placeable, Placeable placeable2, MeasureScope measureScope, int i, int i2, Integer num, Integer num2, Placeable.PlacementScope placementScope) {
+    static final Unit measure_3p2s80s$lambda$4(Placeable placeable, Placeable placeable2, MeasureScope measureScope, int i, int i2, Integer num, Integer num2, Placeable.PlacementScope placementScope) {
         if (placeable != null && placeable2 != null) {
             Intrinsics.checkNotNull(num);
             int intValue = num.intValue();

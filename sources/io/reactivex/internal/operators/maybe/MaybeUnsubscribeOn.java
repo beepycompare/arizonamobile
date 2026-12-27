@@ -6,7 +6,6 @@ import io.reactivex.Scheduler;
 import io.reactivex.disposables.Disposable;
 import io.reactivex.internal.disposables.DisposableHelper;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class MaybeUnsubscribeOn<T> extends AbstractMaybeWithUpstream<T, T> {
     final Scheduler scheduler;
 
@@ -15,12 +14,11 @@ public final class MaybeUnsubscribeOn<T> extends AbstractMaybeWithUpstream<T, T>
         this.scheduler = scheduler;
     }
 
-    @Override // io.reactivex.Maybe
+    @Override
     protected void subscribeActual(MaybeObserver<? super T> maybeObserver) {
         this.source.subscribe(new UnsubscribeOnMaybeObserver(maybeObserver, this.scheduler));
     }
 
-    /* loaded from: classes5.dex */
     static final class UnsubscribeOnMaybeObserver<T> extends AtomicReference<Disposable> implements MaybeObserver<T>, Disposable, Runnable {
         private static final long serialVersionUID = 3256698449646456986L;
         final MaybeObserver<? super T> downstream;
@@ -32,7 +30,7 @@ public final class MaybeUnsubscribeOn<T> extends AbstractMaybeWithUpstream<T, T>
             this.scheduler = scheduler;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             Disposable andSet = getAndSet(DisposableHelper.DISPOSED);
             if (andSet != DisposableHelper.DISPOSED) {
@@ -41,34 +39,34 @@ public final class MaybeUnsubscribeOn<T> extends AbstractMaybeWithUpstream<T, T>
             }
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             this.ds.dispose();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return DisposableHelper.isDisposed(get());
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.setOnce(this, disposable)) {
                 this.downstream.onSubscribe(this);
             }
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onSuccess(T t) {
             this.downstream.onSuccess(t);
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onError(Throwable th) {
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onComplete() {
             this.downstream.onComplete();
         }

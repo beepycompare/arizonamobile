@@ -24,27 +24,22 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Intrinsics;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: BasicEdgeToEdgeDialog.android.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class BasicEdgeToEdgeDialog_androidKt$BasicEdgeToEdgeDialog$dialog$1$1$1 implements Function2<Composer, Integer, Unit> {
-    final /* synthetic */ State<Function3<PredictiveBackState, Composer, Integer, Unit>> $currentContent$delegate;
-    final /* synthetic */ State<Boolean> $currentDismissOnBackPress$delegate;
-    final /* synthetic */ State<Function0<Unit>> $currentOnDismissRequest$delegate;
-    final /* synthetic */ Modifier $modifier;
+final class BasicEdgeToEdgeDialog_androidKt$BasicEdgeToEdgeDialog$dialog$1$1$1 implements Function2<Composer, Integer, Unit> {
+    final State<Function3<PredictiveBackState, Composer, Integer, Unit>> $currentContent$delegate;
+    final State<Boolean> $currentDismissOnBackPress$delegate;
+    final State<Function0<Unit>> $currentOnDismissRequest$delegate;
+    final Modifier $modifier;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Multi-variable type inference failed */
-    public BasicEdgeToEdgeDialog_androidKt$BasicEdgeToEdgeDialog$dialog$1$1$1(Modifier modifier, State<Boolean> state, State<? extends Function0<Unit>> state2, State<? extends Function3<? super PredictiveBackState, ? super Composer, ? super Integer, Unit>> state3) {
+    BasicEdgeToEdgeDialog_androidKt$BasicEdgeToEdgeDialog$dialog$1$1$1(Modifier modifier, State<Boolean> state, State<? extends Function0<Unit>> state2, State<? extends Function3<? super PredictiveBackState, ? super Composer, ? super Integer, Unit>> state3) {
         this.$modifier = modifier;
         this.$currentDismissOnBackPress$delegate = state;
         this.$currentOnDismissRequest$delegate = state2;
         this.$currentContent$delegate = state3;
     }
 
-    @Override // kotlin.jvm.functions.Function2
-    public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    @Override
+    public Unit invoke(Composer composer, Integer num) {
         invoke(composer, num.intValue());
         return Unit.INSTANCE;
     }
@@ -69,8 +64,8 @@ public final class BasicEdgeToEdgeDialog_androidKt$BasicEdgeToEdgeDialog$dialog$
         ComposerKt.sourceInformationMarkerStart(composer, -1251493362, "CC(remember):BasicEdgeToEdgeDialog.android.kt#9igjgp");
         Object rememberedValue = composer.rememberedValue();
         if (rememberedValue == Composer.Companion.getEmpty()) {
-            rememberedValue = new Function1() { // from class: androidx.compose.material3.internal.BasicEdgeToEdgeDialog_androidKt$BasicEdgeToEdgeDialog$dialog$1$1$1$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function1
+            rememberedValue = new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return BasicEdgeToEdgeDialog_androidKt$BasicEdgeToEdgeDialog$dialog$1$1$1.invoke$lambda$1$lambda$0((SemanticsPropertyReceiver) obj);
                 }
@@ -122,8 +117,7 @@ public final class BasicEdgeToEdgeDialog_androidKt$BasicEdgeToEdgeDialog$dialog$
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invoke$lambda$1$lambda$0(SemanticsPropertyReceiver semanticsPropertyReceiver) {
+    static final Unit invoke$lambda$1$lambda$0(SemanticsPropertyReceiver semanticsPropertyReceiver) {
         SemanticsPropertiesKt.dialog(semanticsPropertyReceiver);
         return Unit.INSTANCE;
     }

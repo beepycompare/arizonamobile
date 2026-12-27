@@ -3,11 +3,13 @@ package com.google.common.base;
 import java.io.Serializable;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public abstract class Equivalence<T> {
     protected abstract boolean doEquivalent(T a2, T b);
 
     protected abstract int doHash(T t);
+
+    protected Equivalence() {
+    }
 
     public final boolean equivalent(@CheckForNull T a2, @CheckForNull T b) {
         if (a2 == b) {
@@ -34,7 +36,6 @@ public abstract class Equivalence<T> {
         return new Wrapper<>(reference);
     }
 
-    /* loaded from: classes4.dex */
     public static final class Wrapper<T> implements Serializable {
         private static final long serialVersionUID = 0;
         private final Equivalence<? super T> equivalence;
@@ -82,7 +83,6 @@ public abstract class Equivalence<T> {
         return new EquivalentToPredicate(this, target);
     }
 
-    /* loaded from: classes4.dex */
     private static final class EquivalentToPredicate<T> implements Predicate<T>, Serializable {
         private static final long serialVersionUID = 0;
         private final Equivalence<T> equivalence;
@@ -94,12 +94,12 @@ public abstract class Equivalence<T> {
             this.target = target;
         }
 
-        @Override // com.google.common.base.Predicate
+        @Override
         public boolean apply(@CheckForNull T input) {
             return this.equivalence.equivalent(input, this.target);
         }
 
-        @Override // com.google.common.base.Predicate
+        @Override
         public boolean equals(@CheckForNull Object obj) {
             if (this == obj) {
                 return true;
@@ -130,21 +130,19 @@ public abstract class Equivalence<T> {
         return Identity.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class Equals extends Equivalence<Object> implements Serializable {
+    static final class Equals extends Equivalence<Object> implements Serializable {
         static final Equals INSTANCE = new Equals();
         private static final long serialVersionUID = 1;
 
         Equals() {
         }
 
-        @Override // com.google.common.base.Equivalence
+        @Override
         protected boolean doEquivalent(Object a2, Object b) {
             return a2.equals(b);
         }
 
-        @Override // com.google.common.base.Equivalence
+        @Override
         protected int doHash(Object o) {
             return o.hashCode();
         }
@@ -154,12 +152,11 @@ public abstract class Equivalence<T> {
         }
     }
 
-    /* loaded from: classes4.dex */
     static final class Identity extends Equivalence<Object> implements Serializable {
         static final Identity INSTANCE = new Identity();
         private static final long serialVersionUID = 1;
 
-        @Override // com.google.common.base.Equivalence
+        @Override
         protected boolean doEquivalent(Object a2, Object b) {
             return false;
         }
@@ -167,7 +164,7 @@ public abstract class Equivalence<T> {
         Identity() {
         }
 
-        @Override // com.google.common.base.Equivalence
+        @Override
         protected int doHash(Object o) {
             return System.identityHashCode(o);
         }

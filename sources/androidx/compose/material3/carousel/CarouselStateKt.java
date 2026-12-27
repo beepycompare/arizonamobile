@@ -19,9 +19,7 @@ import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Ref;
 import kotlin.ranges.RangesKt;
-/* compiled from: CarouselState.kt */
 @Metadata(d1 = {"\u0000F\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0007\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\u001a%\u0010\u0000\u001a\u00020\u00012\b\b\u0002\u0010\u0002\u001a\u00020\u00032\f\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00030\u0005H\u0007¢\u0006\u0002\u0010\u0006\u001aW\u0010\u000b\u001a\u00020\f*\u00020\r2\u0006\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\u00032\u0006\u0010\u0011\u001a\u00020\b2\f\u0010\u0012\u001a\b\u0012\u0004\u0012\u00020\b0\u00132\u001d\u0010\u0014\u001a\u0019\u0012\u0004\u0012\u00020\u0016\u0012\u0004\u0012\u00020\u0003\u0012\u0004\u0012\u00020\f0\u0015¢\u0006\u0002\b\u0017H\u0082@¢\u0006\u0002\u0010\u0018\u001a\u001c\u0010\u0019\u001a\u00020\b*\u00020\u000f2\u0006\u0010\u001a\u001a\u00020\u00032\u0006\u0010\u0010\u001a\u00020\u0003H\u0002\"\u000e\u0010\u0007\u001a\u00020\bX\u0080T¢\u0006\u0002\n\u0000\"\u000e\u0010\t\u001a\u00020\bX\u0080T¢\u0006\u0002\n\u0000\"\u000e\u0010\n\u001a\u00020\u0003X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u001b"}, d2 = {"rememberCarouselState", "Landroidx/compose/material3/carousel/CarouselState;", "initialItem", "", "itemCount", "Lkotlin/Function0;", "(ILkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)Landroidx/compose/material3/carousel/CarouselState;", "MinPageOffset", "", "MaxPageOffset", "MaxPagesForAnimateScroll", "animateScrollToPage", "", "Landroidx/compose/foundation/lazy/layout/LazyLayoutScrollScope;", "pagerState", "Landroidx/compose/foundation/pager/PagerState;", "targetPage", "targetPageOffsetToSnappedPosition", "animationSpec", "Landroidx/compose/animation/core/AnimationSpec;", "updateTargetPage", "Lkotlin/Function2;", "Landroidx/compose/foundation/gestures/ScrollScope;", "Lkotlin/ExtensionFunctionType;", "(Landroidx/compose/foundation/lazy/layout/LazyLayoutScrollScope;Landroidx/compose/foundation/pager/PagerState;IFLandroidx/compose/animation/core/AnimationSpec;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "calculateScrollDistanceTo", "currentPage", "material3"}, k = 2, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class CarouselStateKt {
     public static final float MaxPageOffset = 0.5f;
     private static final int MaxPagesForAnimateScroll = 3;
@@ -46,8 +44,8 @@ public final class CarouselStateKt {
         boolean z3 = z2 | z;
         Object rememberedValue = composer.rememberedValue();
         if (z3 || rememberedValue == Composer.Companion.getEmpty()) {
-            rememberedValue = new Function0() { // from class: androidx.compose.material3.carousel.CarouselStateKt$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function0
+            rememberedValue = new Function0() {
+                @Override
                 public final Object invoke() {
                     return CarouselStateKt.rememberCarouselState$lambda$1$lambda$0(i, function0);
                 }
@@ -64,12 +62,10 @@ public final class CarouselStateKt {
         return carouselState;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final CarouselState rememberCarouselState$lambda$1$lambda$0(int i, Function0 function0) {
+    static final CarouselState rememberCarouselState$lambda$1$lambda$0(int i, Function0 function0) {
         return new CarouselState(i, 0.0f, function0);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Object animateScrollToPage(final LazyLayoutScrollScope lazyLayoutScrollScope, PagerState pagerState, int i, float f, AnimationSpec<Float> animationSpec, Function2<? super ScrollScope, ? super Integer, Unit> function2, Continuation<? super Unit> continuation) {
         int coerceAtMost;
         function2.invoke(lazyLayoutScrollScope, Boxing.boxInt(i));
@@ -85,8 +81,8 @@ public final class CarouselStateKt {
         }
         float calculateScrollDistanceTo = calculateScrollDistanceTo(pagerState, pagerState.getCurrentPage(), i) + f;
         final Ref.FloatRef floatRef = new Ref.FloatRef();
-        Object animate$default = SuspendAnimationKt.animate$default(0.0f, calculateScrollDistanceTo, 0.0f, animationSpec, new Function2() { // from class: androidx.compose.material3.carousel.CarouselStateKt$$ExternalSyntheticLambda1
-            @Override // kotlin.jvm.functions.Function2
+        Object animate$default = SuspendAnimationKt.animate$default(0.0f, calculateScrollDistanceTo, 0.0f, animationSpec, new Function2() {
+            @Override
             public final Object invoke(Object obj, Object obj2) {
                 return CarouselStateKt.animateScrollToPage$lambda$3(Ref.FloatRef.this, lazyLayoutScrollScope, ((Float) obj).floatValue(), ((Float) obj2).floatValue());
             }
@@ -94,8 +90,7 @@ public final class CarouselStateKt {
         return animate$default == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? animate$default : Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit animateScrollToPage$lambda$3(Ref.FloatRef floatRef, LazyLayoutScrollScope lazyLayoutScrollScope, float f, float f2) {
+    static final Unit animateScrollToPage$lambda$3(Ref.FloatRef floatRef, LazyLayoutScrollScope lazyLayoutScrollScope, float f, float f2) {
         floatRef.element += lazyLayoutScrollScope.scrollBy(f - floatRef.element);
         return Unit.INSTANCE;
     }

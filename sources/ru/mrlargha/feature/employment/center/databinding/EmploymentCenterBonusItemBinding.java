@@ -10,7 +10,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
 import ru.mrlargha.feature.employment.center.R;
-/* loaded from: classes6.dex */
 public final class EmploymentCenterBonusItemBinding implements ViewBinding {
     public final CustomCardView buttonInfo;
     public final CustomCardView cardBg;
@@ -30,7 +29,7 @@ public final class EmploymentCenterBonusItemBinding implements ViewBinding {
         this.text = textView;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

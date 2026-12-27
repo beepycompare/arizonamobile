@@ -4,7 +4,6 @@ import androidx.media3.common.Format;
 import androidx.media3.datasource.DataSource;
 import androidx.media3.datasource.DataSpec;
 import com.google.common.base.Preconditions;
-/* loaded from: classes3.dex */
 public abstract class BaseMediaChunk extends MediaChunk {
     public final long clippedEndTimeUs;
     public final long clippedStartTimeUs;
@@ -26,8 +25,7 @@ public abstract class BaseMediaChunk extends MediaChunk {
         return ((int[]) Preconditions.checkNotNull(this.firstSampleIndices))[i];
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final BaseMediaChunkOutput getOutput() {
+    protected final BaseMediaChunkOutput getOutput() {
         return (BaseMediaChunkOutput) Preconditions.checkNotNull(this.output);
     }
 }

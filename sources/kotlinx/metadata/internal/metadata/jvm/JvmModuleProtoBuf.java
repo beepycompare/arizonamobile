@@ -20,10 +20,8 @@ import kotlinx.metadata.internal.protobuf.LazyStringList;
 import kotlinx.metadata.internal.protobuf.MessageLiteOrBuilder;
 import kotlinx.metadata.internal.protobuf.Parser;
 import kotlinx.metadata.internal.protobuf.ProtocolStringList;
-/* loaded from: classes5.dex */
 public final class JvmModuleProtoBuf {
 
-    /* loaded from: classes5.dex */
     public interface ModuleOrBuilder extends MessageLiteOrBuilder {
         ProtoBuf.Annotation getAnnotation(int i);
 
@@ -66,7 +64,6 @@ public final class JvmModuleProtoBuf {
         boolean hasStringTable();
     }
 
-    /* loaded from: classes5.dex */
     public interface PackagePartsOrBuilder extends MessageLiteOrBuilder {
         int getClassWithJvmPackageNameMultifileFacadeShortNameId(int i);
 
@@ -123,15 +120,14 @@ public final class JvmModuleProtoBuf {
     private JvmModuleProtoBuf() {
     }
 
-    /* loaded from: classes5.dex */
     public static final class Module extends GeneratedMessageLite implements ModuleOrBuilder {
         public static final int ANNOTATION_FIELD_NUMBER = 6;
         public static final int JVM_PACKAGE_NAME_FIELD_NUMBER = 3;
         public static final int METADATA_PARTS_FIELD_NUMBER = 2;
         public static final int OPTIONAL_ANNOTATION_CLASS_FIELD_NUMBER = 16;
         public static final int PACKAGE_PARTS_FIELD_NUMBER = 1;
-        public static Parser<Module> PARSER = new AbstractParser<Module>() { // from class: kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.Module.1
-            @Override // kotlinx.metadata.internal.protobuf.Parser
+        public static Parser<Module> PARSER = new AbstractParser<Module>() {
+            @Override
             public Module parsePartialFrom(CodedInputStream codedInputStream, ExtensionRegistryLite extensionRegistryLite) throws InvalidProtocolBufferException {
                 return new Module(codedInputStream, extensionRegistryLite);
             }
@@ -169,12 +165,11 @@ public final class JvmModuleProtoBuf {
             return defaultInstance;
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.MessageLiteOrBuilder
+        @Override
         public Module getDefaultInstanceForType() {
             return defaultInstance;
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
         private Module(CodedInputStream codedInputStream, ExtensionRegistryLite extensionRegistryLite) throws InvalidProtocolBufferException {
             GeneratedMessageLite.Builder builder;
             this.memoizedIsInitialized = (byte) -1;
@@ -311,12 +306,12 @@ public final class JvmModuleProtoBuf {
             module.initFields();
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.GeneratedMessageLite, kotlinx.metadata.internal.protobuf.MessageLite
+        @Override
         public Parser<Module> getParserForType() {
             return PARSER;
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.ModuleOrBuilder
+        @Override
         public List<PackageParts> getPackagePartsList() {
             return this.packageParts_;
         }
@@ -325,12 +320,12 @@ public final class JvmModuleProtoBuf {
             return this.packageParts_;
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.ModuleOrBuilder
+        @Override
         public int getPackagePartsCount() {
             return this.packageParts_.size();
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.ModuleOrBuilder
+        @Override
         public PackageParts getPackageParts(int i) {
             return this.packageParts_.get(i);
         }
@@ -339,7 +334,7 @@ public final class JvmModuleProtoBuf {
             return this.packageParts_.get(i);
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.ModuleOrBuilder
+        @Override
         public List<PackageParts> getMetadataPartsList() {
             return this.metadataParts_;
         }
@@ -348,12 +343,12 @@ public final class JvmModuleProtoBuf {
             return this.metadataParts_;
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.ModuleOrBuilder
+        @Override
         public int getMetadataPartsCount() {
             return this.metadataParts_.size();
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.ModuleOrBuilder
+        @Override
         public PackageParts getMetadataParts(int i) {
             return this.metadataParts_.get(i);
         }
@@ -362,47 +357,47 @@ public final class JvmModuleProtoBuf {
             return this.metadataParts_.get(i);
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.ModuleOrBuilder
+        @Override
         public ProtocolStringList getJvmPackageNameList() {
             return this.jvmPackageName_;
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.ModuleOrBuilder
+        @Override
         public int getJvmPackageNameCount() {
             return this.jvmPackageName_.size();
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.ModuleOrBuilder
+        @Override
         public String getJvmPackageName(int i) {
             return (String) this.jvmPackageName_.get(i);
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.ModuleOrBuilder
+        @Override
         public ByteString getJvmPackageNameBytes(int i) {
             return this.jvmPackageName_.getByteString(i);
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.ModuleOrBuilder
+        @Override
         public boolean hasStringTable() {
             return (this.bitField0_ & 1) == 1;
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.ModuleOrBuilder
+        @Override
         public ProtoBuf.StringTable getStringTable() {
             return this.stringTable_;
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.ModuleOrBuilder
+        @Override
         public boolean hasQualifiedNameTable() {
             return (this.bitField0_ & 2) == 2;
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.ModuleOrBuilder
+        @Override
         public ProtoBuf.QualifiedNameTable getQualifiedNameTable() {
             return this.qualifiedNameTable_;
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.ModuleOrBuilder
+        @Override
         public List<ProtoBuf.Annotation> getAnnotationList() {
             return this.annotation_;
         }
@@ -411,12 +406,12 @@ public final class JvmModuleProtoBuf {
             return this.annotation_;
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.ModuleOrBuilder
+        @Override
         public int getAnnotationCount() {
             return this.annotation_.size();
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.ModuleOrBuilder
+        @Override
         public ProtoBuf.Annotation getAnnotation(int i) {
             return this.annotation_.get(i);
         }
@@ -425,7 +420,7 @@ public final class JvmModuleProtoBuf {
             return this.annotation_.get(i);
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.ModuleOrBuilder
+        @Override
         public List<ProtoBuf.Class> getOptionalAnnotationClassList() {
             return this.optionalAnnotationClass_;
         }
@@ -434,12 +429,12 @@ public final class JvmModuleProtoBuf {
             return this.optionalAnnotationClass_;
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.ModuleOrBuilder
+        @Override
         public int getOptionalAnnotationClassCount() {
             return this.optionalAnnotationClass_.size();
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.ModuleOrBuilder
+        @Override
         public ProtoBuf.Class getOptionalAnnotationClass(int i) {
             return this.optionalAnnotationClass_.get(i);
         }
@@ -458,7 +453,7 @@ public final class JvmModuleProtoBuf {
             this.optionalAnnotationClass_ = Collections.emptyList();
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.MessageLiteOrBuilder
+        @Override
         public final boolean isInitialized() {
             byte b = this.memoizedIsInitialized;
             if (b == 1) {
@@ -499,7 +494,7 @@ public final class JvmModuleProtoBuf {
             return true;
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.MessageLite
+        @Override
         public void writeTo(CodedOutputStream codedOutputStream) throws IOException {
             getSerializedSize();
             for (int i = 0; i < this.packageParts_.size(); i++) {
@@ -526,7 +521,7 @@ public final class JvmModuleProtoBuf {
             codedOutputStream.writeRawBytes(this.unknownFields);
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.MessageLite
+        @Override
         public int getSerializedSize() {
             int i = this.memoizedSerializedSize;
             if (i != -1) {
@@ -561,9 +556,8 @@ public final class JvmModuleProtoBuf {
             return size2;
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // kotlinx.metadata.internal.protobuf.GeneratedMessageLite
-        public Object writeReplace() throws ObjectStreamException {
+        @Override
+        protected Object writeReplace() throws ObjectStreamException {
             return super.writeReplace();
         }
 
@@ -611,7 +605,7 @@ public final class JvmModuleProtoBuf {
             return Builder.access$100();
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.MessageLite
+        @Override
         public Builder newBuilderForType() {
             return newBuilder();
         }
@@ -620,12 +614,11 @@ public final class JvmModuleProtoBuf {
             return newBuilder().mergeFrom(module);
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.MessageLite
+        @Override
         public Builder toBuilder() {
             return newBuilder(this);
         }
 
-        /* loaded from: classes5.dex */
         public static final class Builder extends GeneratedMessageLite.Builder<Module, Builder> implements ModuleOrBuilder {
             private int bitField0_;
             private List<PackageParts> packageParts_ = Collections.emptyList();
@@ -639,7 +632,7 @@ public final class JvmModuleProtoBuf {
             private void maybeForceBuilderInitialization() {
             }
 
-            static /* synthetic */ Builder access$100() {
+            static Builder access$100() {
                 return create();
             }
 
@@ -651,7 +644,7 @@ public final class JvmModuleProtoBuf {
                 return new Builder();
             }
 
-            @Override // kotlinx.metadata.internal.protobuf.GeneratedMessageLite.Builder, kotlinx.metadata.internal.protobuf.MessageLite.Builder
+            @Override
             public Builder clear() {
                 super.clear();
                 this.packageParts_ = Collections.emptyList();
@@ -671,17 +664,17 @@ public final class JvmModuleProtoBuf {
                 return this;
             }
 
-            @Override // kotlinx.metadata.internal.protobuf.GeneratedMessageLite.Builder, kotlinx.metadata.internal.protobuf.AbstractMessageLite.Builder, kotlinx.metadata.internal.protobuf.MessageLite.Builder
+            @Override
             public Builder clone() {
                 return create().mergeFrom(buildPartial());
             }
 
-            @Override // kotlinx.metadata.internal.protobuf.GeneratedMessageLite.Builder, kotlinx.metadata.internal.protobuf.MessageLiteOrBuilder
+            @Override
             public Module getDefaultInstanceForType() {
                 return Module.getDefaultInstance();
             }
 
-            @Override // kotlinx.metadata.internal.protobuf.MessageLite.Builder
+            @Override
             public Module build() {
                 Module buildPartial = buildPartial();
                 if (buildPartial.isInitialized()) {
@@ -690,7 +683,7 @@ public final class JvmModuleProtoBuf {
                 throw newUninitializedMessageException(buildPartial);
             }
 
-            @Override // kotlinx.metadata.internal.protobuf.MessageLite.Builder
+            @Override
             public Module buildPartial() {
                 Module module = new Module(this);
                 int i = this.bitField0_;
@@ -729,7 +722,7 @@ public final class JvmModuleProtoBuf {
                 return module;
             }
 
-            @Override // kotlinx.metadata.internal.protobuf.GeneratedMessageLite.Builder
+            @Override
             public Builder mergeFrom(Module module) {
                 if (module == Module.getDefaultInstance()) {
                     return this;
@@ -789,7 +782,7 @@ public final class JvmModuleProtoBuf {
                 return this;
             }
 
-            @Override // kotlinx.metadata.internal.protobuf.MessageLiteOrBuilder
+            @Override
             public final boolean isInitialized() {
                 for (int i = 0; i < getPackagePartsCount(); i++) {
                     if (!getPackageParts(i).isInitialized()) {
@@ -817,39 +810,40 @@ public final class JvmModuleProtoBuf {
                 return false;
             }
 
-            /* JADX WARN: Removed duplicated region for block: B:15:0x001d  */
-            @Override // kotlinx.metadata.internal.protobuf.AbstractMessageLite.Builder, kotlinx.metadata.internal.protobuf.MessageLite.Builder
+            @Override
             /*
                 Code decompiled incorrectly, please refer to instructions dump.
+                To view partially-correct add '--show-bad-code' argument
             */
-            public Builder mergeFrom(CodedInputStream codedInputStream, ExtensionRegistryLite extensionRegistryLite) throws IOException {
-                Module module = null;
-                try {
-                    try {
-                        Module parsePartialFrom = Module.PARSER.parsePartialFrom(codedInputStream, extensionRegistryLite);
-                        if (parsePartialFrom != null) {
-                            mergeFrom(parsePartialFrom);
-                        }
-                        return this;
-                    } catch (InvalidProtocolBufferException e) {
-                        Module module2 = (Module) e.getUnfinishedMessage();
-                        try {
-                            throw e;
-                        } catch (Throwable th) {
-                            th = th;
-                            module = module2;
-                            if (module != null) {
-                                mergeFrom(module);
-                            }
-                            throw th;
-                        }
-                    }
-                } catch (Throwable th2) {
-                    th = th2;
-                    if (module != null) {
-                    }
-                    throw th;
-                }
+            public kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.Module.Builder mergeFrom(kotlinx.metadata.internal.protobuf.CodedInputStream r3, kotlinx.metadata.internal.protobuf.ExtensionRegistryLite r4) throws java.io.IOException {
+                /*
+                    r2 = this;
+                    r0 = 0
+                    kotlinx.metadata.internal.protobuf.Parser<kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf$Module> r1 = kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.Module.PARSER     // Catch: java.lang.Throwable -> Lf kotlinx.metadata.internal.protobuf.InvalidProtocolBufferException -> L11
+                    java.lang.Object r3 = r1.parsePartialFrom(r3, r4)     // Catch: java.lang.Throwable -> Lf kotlinx.metadata.internal.protobuf.InvalidProtocolBufferException -> L11
+                    kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf$Module r3 = (kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.Module) r3     // Catch: java.lang.Throwable -> Lf kotlinx.metadata.internal.protobuf.InvalidProtocolBufferException -> L11
+                    if (r3 == 0) goto Le
+                    r2.mergeFrom(r3)
+                Le:
+                    return r2
+                Lf:
+                    r3 = move-exception
+                    goto L1b
+                L11:
+                    r3 = move-exception
+                    kotlinx.metadata.internal.protobuf.MessageLite r4 = r3.getUnfinishedMessage()     // Catch: java.lang.Throwable -> Lf
+                    kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf$Module r4 = (kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.Module) r4     // Catch: java.lang.Throwable -> Lf
+                    throw r3     // Catch: java.lang.Throwable -> L19
+                L19:
+                    r3 = move-exception
+                    r0 = r4
+                L1b:
+                    if (r0 == 0) goto L20
+                    r2.mergeFrom(r0)
+                L20:
+                    throw r3
+                */
+                throw new UnsupportedOperationException("Method not decompiled: kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.Module.Builder.mergeFrom(kotlinx.metadata.internal.protobuf.CodedInputStream, kotlinx.metadata.internal.protobuf.ExtensionRegistryLite):kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf$Module$Builder");
             }
 
             private void ensurePackagePartsIsMutable() {
@@ -859,17 +853,17 @@ public final class JvmModuleProtoBuf {
                 }
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.ModuleOrBuilder
+            @Override
             public List<PackageParts> getPackagePartsList() {
                 return Collections.unmodifiableList(this.packageParts_);
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.ModuleOrBuilder
+            @Override
             public int getPackagePartsCount() {
                 return this.packageParts_.size();
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.ModuleOrBuilder
+            @Override
             public PackageParts getPackageParts(int i) {
                 return this.packageParts_.get(i);
             }
@@ -938,17 +932,17 @@ public final class JvmModuleProtoBuf {
                 }
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.ModuleOrBuilder
+            @Override
             public List<PackageParts> getMetadataPartsList() {
                 return Collections.unmodifiableList(this.metadataParts_);
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.ModuleOrBuilder
+            @Override
             public int getMetadataPartsCount() {
                 return this.metadataParts_.size();
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.ModuleOrBuilder
+            @Override
             public PackageParts getMetadataParts(int i) {
                 return this.metadataParts_.get(i);
             }
@@ -1017,22 +1011,22 @@ public final class JvmModuleProtoBuf {
                 }
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.ModuleOrBuilder
+            @Override
             public ProtocolStringList getJvmPackageNameList() {
                 return this.jvmPackageName_.getUnmodifiableView();
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.ModuleOrBuilder
+            @Override
             public int getJvmPackageNameCount() {
                 return this.jvmPackageName_.size();
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.ModuleOrBuilder
+            @Override
             public String getJvmPackageName(int i) {
                 return (String) this.jvmPackageName_.get(i);
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.ModuleOrBuilder
+            @Override
             public ByteString getJvmPackageNameBytes(int i) {
                 return this.jvmPackageName_.getByteString(i);
             }
@@ -1070,12 +1064,12 @@ public final class JvmModuleProtoBuf {
                 return this;
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.ModuleOrBuilder
+            @Override
             public boolean hasStringTable() {
                 return (this.bitField0_ & 8) == 8;
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.ModuleOrBuilder
+            @Override
             public ProtoBuf.StringTable getStringTable() {
                 return this.stringTable_;
             }
@@ -1109,12 +1103,12 @@ public final class JvmModuleProtoBuf {
                 return this;
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.ModuleOrBuilder
+            @Override
             public boolean hasQualifiedNameTable() {
                 return (this.bitField0_ & 16) == 16;
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.ModuleOrBuilder
+            @Override
             public ProtoBuf.QualifiedNameTable getQualifiedNameTable() {
                 return this.qualifiedNameTable_;
             }
@@ -1155,17 +1149,17 @@ public final class JvmModuleProtoBuf {
                 }
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.ModuleOrBuilder
+            @Override
             public List<ProtoBuf.Annotation> getAnnotationList() {
                 return Collections.unmodifiableList(this.annotation_);
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.ModuleOrBuilder
+            @Override
             public int getAnnotationCount() {
                 return this.annotation_.size();
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.ModuleOrBuilder
+            @Override
             public ProtoBuf.Annotation getAnnotation(int i) {
                 return this.annotation_.get(i);
             }
@@ -1234,17 +1228,17 @@ public final class JvmModuleProtoBuf {
                 }
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.ModuleOrBuilder
+            @Override
             public List<ProtoBuf.Class> getOptionalAnnotationClassList() {
                 return Collections.unmodifiableList(this.optionalAnnotationClass_);
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.ModuleOrBuilder
+            @Override
             public int getOptionalAnnotationClassCount() {
                 return this.optionalAnnotationClass_.size();
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.ModuleOrBuilder
+            @Override
             public ProtoBuf.Class getOptionalAnnotationClass(int i) {
                 return this.optionalAnnotationClass_.get(i);
             }
@@ -1308,7 +1302,6 @@ public final class JvmModuleProtoBuf {
         }
     }
 
-    /* loaded from: classes5.dex */
     public static final class PackageParts extends GeneratedMessageLite implements PackagePartsOrBuilder {
         public static final int CLASS_WITH_JVM_PACKAGE_NAME_MULTIFILE_FACADE_SHORT_NAME_ID_FIELD_NUMBER = 7;
         public static final int CLASS_WITH_JVM_PACKAGE_NAME_PACKAGE_ID_FIELD_NUMBER = 6;
@@ -1316,8 +1309,8 @@ public final class JvmModuleProtoBuf {
         public static final int MULTIFILE_FACADE_SHORT_NAME_FIELD_NUMBER = 4;
         public static final int MULTIFILE_FACADE_SHORT_NAME_ID_FIELD_NUMBER = 3;
         public static final int PACKAGE_FQ_NAME_FIELD_NUMBER = 1;
-        public static Parser<PackageParts> PARSER = new AbstractParser<PackageParts>() { // from class: kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.PackageParts.1
-            @Override // kotlinx.metadata.internal.protobuf.Parser
+        public static Parser<PackageParts> PARSER = new AbstractParser<PackageParts>() {
+            @Override
             public PackageParts parsePartialFrom(CodedInputStream codedInputStream, ExtensionRegistryLite extensionRegistryLite) throws InvalidProtocolBufferException {
                 return new PackageParts(codedInputStream, extensionRegistryLite);
             }
@@ -1363,15 +1356,11 @@ public final class JvmModuleProtoBuf {
             return defaultInstance;
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.MessageLiteOrBuilder
+        @Override
         public PackageParts getDefaultInstanceForType() {
             return defaultInstance;
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        /* JADX WARN: Type inference failed for: r7v0 */
-        /* JADX WARN: Type inference failed for: r7v1 */
-        /* JADX WARN: Type inference failed for: r7v2, types: [boolean] */
         private PackageParts(CodedInputStream codedInputStream, ExtensionRegistryLite extensionRegistryLite) throws InvalidProtocolBufferException {
             this.multifileFacadeShortNameIdMemoizedSerializedSize = -1;
             this.classWithJvmPackageNameMultifileFacadeShortNameIdMemoizedSerializedSize = -1;
@@ -1559,17 +1548,17 @@ public final class JvmModuleProtoBuf {
             packageParts.initFields();
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.GeneratedMessageLite, kotlinx.metadata.internal.protobuf.MessageLite
+        @Override
         public Parser<PackageParts> getParserForType() {
             return PARSER;
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.PackagePartsOrBuilder
+        @Override
         public boolean hasPackageFqName() {
             return (this.bitField0_ & 1) == 1;
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.PackagePartsOrBuilder
+        @Override
         public String getPackageFqName() {
             Object obj = this.packageFqName_;
             if (obj instanceof String) {
@@ -1583,7 +1572,7 @@ public final class JvmModuleProtoBuf {
             return stringUtf8;
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.PackagePartsOrBuilder
+        @Override
         public ByteString getPackageFqNameBytes() {
             Object obj = this.packageFqName_;
             if (obj instanceof String) {
@@ -1594,107 +1583,107 @@ public final class JvmModuleProtoBuf {
             return (ByteString) obj;
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.PackagePartsOrBuilder
+        @Override
         public ProtocolStringList getShortClassNameList() {
             return this.shortClassName_;
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.PackagePartsOrBuilder
+        @Override
         public int getShortClassNameCount() {
             return this.shortClassName_.size();
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.PackagePartsOrBuilder
+        @Override
         public String getShortClassName(int i) {
             return (String) this.shortClassName_.get(i);
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.PackagePartsOrBuilder
+        @Override
         public ByteString getShortClassNameBytes(int i) {
             return this.shortClassName_.getByteString(i);
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.PackagePartsOrBuilder
+        @Override
         public List<Integer> getMultifileFacadeShortNameIdList() {
             return this.multifileFacadeShortNameId_;
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.PackagePartsOrBuilder
+        @Override
         public int getMultifileFacadeShortNameIdCount() {
             return this.multifileFacadeShortNameId_.size();
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.PackagePartsOrBuilder
+        @Override
         public int getMultifileFacadeShortNameId(int i) {
             return this.multifileFacadeShortNameId_.get(i).intValue();
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.PackagePartsOrBuilder
+        @Override
         public ProtocolStringList getMultifileFacadeShortNameList() {
             return this.multifileFacadeShortName_;
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.PackagePartsOrBuilder
+        @Override
         public int getMultifileFacadeShortNameCount() {
             return this.multifileFacadeShortName_.size();
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.PackagePartsOrBuilder
+        @Override
         public String getMultifileFacadeShortName(int i) {
             return (String) this.multifileFacadeShortName_.get(i);
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.PackagePartsOrBuilder
+        @Override
         public ByteString getMultifileFacadeShortNameBytes(int i) {
             return this.multifileFacadeShortName_.getByteString(i);
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.PackagePartsOrBuilder
+        @Override
         public ProtocolStringList getClassWithJvmPackageNameShortNameList() {
             return this.classWithJvmPackageNameShortName_;
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.PackagePartsOrBuilder
+        @Override
         public int getClassWithJvmPackageNameShortNameCount() {
             return this.classWithJvmPackageNameShortName_.size();
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.PackagePartsOrBuilder
+        @Override
         public String getClassWithJvmPackageNameShortName(int i) {
             return (String) this.classWithJvmPackageNameShortName_.get(i);
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.PackagePartsOrBuilder
+        @Override
         public ByteString getClassWithJvmPackageNameShortNameBytes(int i) {
             return this.classWithJvmPackageNameShortName_.getByteString(i);
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.PackagePartsOrBuilder
+        @Override
         public List<Integer> getClassWithJvmPackageNameMultifileFacadeShortNameIdList() {
             return this.classWithJvmPackageNameMultifileFacadeShortNameId_;
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.PackagePartsOrBuilder
+        @Override
         public int getClassWithJvmPackageNameMultifileFacadeShortNameIdCount() {
             return this.classWithJvmPackageNameMultifileFacadeShortNameId_.size();
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.PackagePartsOrBuilder
+        @Override
         public int getClassWithJvmPackageNameMultifileFacadeShortNameId(int i) {
             return this.classWithJvmPackageNameMultifileFacadeShortNameId_.get(i).intValue();
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.PackagePartsOrBuilder
+        @Override
         public List<Integer> getClassWithJvmPackageNamePackageIdList() {
             return this.classWithJvmPackageNamePackageId_;
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.PackagePartsOrBuilder
+        @Override
         public int getClassWithJvmPackageNamePackageIdCount() {
             return this.classWithJvmPackageNamePackageId_.size();
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.PackagePartsOrBuilder
+        @Override
         public int getClassWithJvmPackageNamePackageId(int i) {
             return this.classWithJvmPackageNamePackageId_.get(i).intValue();
         }
@@ -1709,7 +1698,7 @@ public final class JvmModuleProtoBuf {
             this.classWithJvmPackageNamePackageId_ = Collections.emptyList();
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.MessageLiteOrBuilder
+        @Override
         public final boolean isInitialized() {
             byte b = this.memoizedIsInitialized;
             if (b == 1) {
@@ -1726,7 +1715,7 @@ public final class JvmModuleProtoBuf {
             return true;
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.MessageLite
+        @Override
         public void writeTo(CodedOutputStream codedOutputStream) throws IOException {
             getSerializedSize();
             if ((this.bitField0_ & 1) == 1) {
@@ -1765,7 +1754,7 @@ public final class JvmModuleProtoBuf {
             codedOutputStream.writeRawBytes(this.unknownFields);
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.MessageLite
+        @Override
         public int getSerializedSize() {
             int i = this.memoizedSerializedSize;
             if (i != -1) {
@@ -1819,9 +1808,8 @@ public final class JvmModuleProtoBuf {
             return size4;
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // kotlinx.metadata.internal.protobuf.GeneratedMessageLite
-        public Object writeReplace() throws ObjectStreamException {
+        @Override
+        protected Object writeReplace() throws ObjectStreamException {
             return super.writeReplace();
         }
 
@@ -1869,7 +1857,7 @@ public final class JvmModuleProtoBuf {
             return Builder.access$1300();
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.MessageLite
+        @Override
         public Builder newBuilderForType() {
             return newBuilder();
         }
@@ -1878,12 +1866,11 @@ public final class JvmModuleProtoBuf {
             return newBuilder().mergeFrom(packageParts);
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.MessageLite
+        @Override
         public Builder toBuilder() {
             return newBuilder(this);
         }
 
-        /* loaded from: classes5.dex */
         public static final class Builder extends GeneratedMessageLite.Builder<PackageParts, Builder> implements PackagePartsOrBuilder {
             private int bitField0_;
             private Object packageFqName_ = "";
@@ -1897,7 +1884,7 @@ public final class JvmModuleProtoBuf {
             private void maybeForceBuilderInitialization() {
             }
 
-            static /* synthetic */ Builder access$1300() {
+            static Builder access$1300() {
                 return create();
             }
 
@@ -1909,7 +1896,7 @@ public final class JvmModuleProtoBuf {
                 return new Builder();
             }
 
-            @Override // kotlinx.metadata.internal.protobuf.GeneratedMessageLite.Builder, kotlinx.metadata.internal.protobuf.MessageLite.Builder
+            @Override
             public Builder clear() {
                 super.clear();
                 this.packageFqName_ = "";
@@ -1929,17 +1916,17 @@ public final class JvmModuleProtoBuf {
                 return this;
             }
 
-            @Override // kotlinx.metadata.internal.protobuf.GeneratedMessageLite.Builder, kotlinx.metadata.internal.protobuf.AbstractMessageLite.Builder, kotlinx.metadata.internal.protobuf.MessageLite.Builder
+            @Override
             public Builder clone() {
                 return create().mergeFrom(buildPartial());
             }
 
-            @Override // kotlinx.metadata.internal.protobuf.GeneratedMessageLite.Builder, kotlinx.metadata.internal.protobuf.MessageLiteOrBuilder
+            @Override
             public PackageParts getDefaultInstanceForType() {
                 return PackageParts.getDefaultInstance();
             }
 
-            @Override // kotlinx.metadata.internal.protobuf.MessageLite.Builder
+            @Override
             public PackageParts build() {
                 PackageParts buildPartial = buildPartial();
                 if (buildPartial.isInitialized()) {
@@ -1948,7 +1935,7 @@ public final class JvmModuleProtoBuf {
                 throw newUninitializedMessageException(buildPartial);
             }
 
-            @Override // kotlinx.metadata.internal.protobuf.MessageLite.Builder
+            @Override
             public PackageParts buildPartial() {
                 PackageParts packageParts = new PackageParts(this);
                 int i = (this.bitField0_ & 1) != 1 ? 0 : 1;
@@ -1987,7 +1974,7 @@ public final class JvmModuleProtoBuf {
                 return packageParts;
             }
 
-            @Override // kotlinx.metadata.internal.protobuf.GeneratedMessageLite.Builder
+            @Override
             public Builder mergeFrom(PackageParts packageParts) {
                 if (packageParts == PackageParts.getDefaultInstance()) {
                     return this;
@@ -2054,52 +2041,53 @@ public final class JvmModuleProtoBuf {
                 return this;
             }
 
-            @Override // kotlinx.metadata.internal.protobuf.MessageLiteOrBuilder
+            @Override
             public final boolean isInitialized() {
                 return hasPackageFqName();
             }
 
-            /* JADX WARN: Removed duplicated region for block: B:15:0x001d  */
-            @Override // kotlinx.metadata.internal.protobuf.AbstractMessageLite.Builder, kotlinx.metadata.internal.protobuf.MessageLite.Builder
+            @Override
             /*
                 Code decompiled incorrectly, please refer to instructions dump.
+                To view partially-correct add '--show-bad-code' argument
             */
-            public Builder mergeFrom(CodedInputStream codedInputStream, ExtensionRegistryLite extensionRegistryLite) throws IOException {
-                PackageParts packageParts = null;
-                try {
-                    try {
-                        PackageParts parsePartialFrom = PackageParts.PARSER.parsePartialFrom(codedInputStream, extensionRegistryLite);
-                        if (parsePartialFrom != null) {
-                            mergeFrom(parsePartialFrom);
-                        }
-                        return this;
-                    } catch (InvalidProtocolBufferException e) {
-                        PackageParts packageParts2 = (PackageParts) e.getUnfinishedMessage();
-                        try {
-                            throw e;
-                        } catch (Throwable th) {
-                            th = th;
-                            packageParts = packageParts2;
-                            if (packageParts != null) {
-                                mergeFrom(packageParts);
-                            }
-                            throw th;
-                        }
-                    }
-                } catch (Throwable th2) {
-                    th = th2;
-                    if (packageParts != null) {
-                    }
-                    throw th;
-                }
+            public kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.PackageParts.Builder mergeFrom(kotlinx.metadata.internal.protobuf.CodedInputStream r3, kotlinx.metadata.internal.protobuf.ExtensionRegistryLite r4) throws java.io.IOException {
+                /*
+                    r2 = this;
+                    r0 = 0
+                    kotlinx.metadata.internal.protobuf.Parser<kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf$PackageParts> r1 = kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.PackageParts.PARSER     // Catch: java.lang.Throwable -> Lf kotlinx.metadata.internal.protobuf.InvalidProtocolBufferException -> L11
+                    java.lang.Object r3 = r1.parsePartialFrom(r3, r4)     // Catch: java.lang.Throwable -> Lf kotlinx.metadata.internal.protobuf.InvalidProtocolBufferException -> L11
+                    kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf$PackageParts r3 = (kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.PackageParts) r3     // Catch: java.lang.Throwable -> Lf kotlinx.metadata.internal.protobuf.InvalidProtocolBufferException -> L11
+                    if (r3 == 0) goto Le
+                    r2.mergeFrom(r3)
+                Le:
+                    return r2
+                Lf:
+                    r3 = move-exception
+                    goto L1b
+                L11:
+                    r3 = move-exception
+                    kotlinx.metadata.internal.protobuf.MessageLite r4 = r3.getUnfinishedMessage()     // Catch: java.lang.Throwable -> Lf
+                    kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf$PackageParts r4 = (kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.PackageParts) r4     // Catch: java.lang.Throwable -> Lf
+                    throw r3     // Catch: java.lang.Throwable -> L19
+                L19:
+                    r3 = move-exception
+                    r0 = r4
+                L1b:
+                    if (r0 == 0) goto L20
+                    r2.mergeFrom(r0)
+                L20:
+                    throw r3
+                */
+                throw new UnsupportedOperationException("Method not decompiled: kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.PackageParts.Builder.mergeFrom(kotlinx.metadata.internal.protobuf.CodedInputStream, kotlinx.metadata.internal.protobuf.ExtensionRegistryLite):kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf$PackageParts$Builder");
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.PackagePartsOrBuilder
+            @Override
             public boolean hasPackageFqName() {
                 return (this.bitField0_ & 1) == 1;
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.PackagePartsOrBuilder
+            @Override
             public String getPackageFqName() {
                 Object obj = this.packageFqName_;
                 if (!(obj instanceof String)) {
@@ -2113,7 +2101,7 @@ public final class JvmModuleProtoBuf {
                 return (String) obj;
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.PackagePartsOrBuilder
+            @Override
             public ByteString getPackageFqNameBytes() {
                 Object obj = this.packageFqName_;
                 if (obj instanceof String) {
@@ -2151,22 +2139,22 @@ public final class JvmModuleProtoBuf {
                 }
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.PackagePartsOrBuilder
+            @Override
             public ProtocolStringList getShortClassNameList() {
                 return this.shortClassName_.getUnmodifiableView();
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.PackagePartsOrBuilder
+            @Override
             public int getShortClassNameCount() {
                 return this.shortClassName_.size();
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.PackagePartsOrBuilder
+            @Override
             public String getShortClassName(int i) {
                 return (String) this.shortClassName_.get(i);
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.PackagePartsOrBuilder
+            @Override
             public ByteString getShortClassNameBytes(int i) {
                 return this.shortClassName_.getByteString(i);
             }
@@ -2211,17 +2199,17 @@ public final class JvmModuleProtoBuf {
                 }
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.PackagePartsOrBuilder
+            @Override
             public List<Integer> getMultifileFacadeShortNameIdList() {
                 return Collections.unmodifiableList(this.multifileFacadeShortNameId_);
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.PackagePartsOrBuilder
+            @Override
             public int getMultifileFacadeShortNameIdCount() {
                 return this.multifileFacadeShortNameId_.size();
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.PackagePartsOrBuilder
+            @Override
             public int getMultifileFacadeShortNameId(int i) {
                 return this.multifileFacadeShortNameId_.get(i).intValue();
             }
@@ -2257,22 +2245,22 @@ public final class JvmModuleProtoBuf {
                 }
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.PackagePartsOrBuilder
+            @Override
             public ProtocolStringList getMultifileFacadeShortNameList() {
                 return this.multifileFacadeShortName_.getUnmodifiableView();
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.PackagePartsOrBuilder
+            @Override
             public int getMultifileFacadeShortNameCount() {
                 return this.multifileFacadeShortName_.size();
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.PackagePartsOrBuilder
+            @Override
             public String getMultifileFacadeShortName(int i) {
                 return (String) this.multifileFacadeShortName_.get(i);
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.PackagePartsOrBuilder
+            @Override
             public ByteString getMultifileFacadeShortNameBytes(int i) {
                 return this.multifileFacadeShortName_.getByteString(i);
             }
@@ -2317,22 +2305,22 @@ public final class JvmModuleProtoBuf {
                 }
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.PackagePartsOrBuilder
+            @Override
             public ProtocolStringList getClassWithJvmPackageNameShortNameList() {
                 return this.classWithJvmPackageNameShortName_.getUnmodifiableView();
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.PackagePartsOrBuilder
+            @Override
             public int getClassWithJvmPackageNameShortNameCount() {
                 return this.classWithJvmPackageNameShortName_.size();
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.PackagePartsOrBuilder
+            @Override
             public String getClassWithJvmPackageNameShortName(int i) {
                 return (String) this.classWithJvmPackageNameShortName_.get(i);
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.PackagePartsOrBuilder
+            @Override
             public ByteString getClassWithJvmPackageNameShortNameBytes(int i) {
                 return this.classWithJvmPackageNameShortName_.getByteString(i);
             }
@@ -2377,17 +2365,17 @@ public final class JvmModuleProtoBuf {
                 }
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.PackagePartsOrBuilder
+            @Override
             public List<Integer> getClassWithJvmPackageNameMultifileFacadeShortNameIdList() {
                 return Collections.unmodifiableList(this.classWithJvmPackageNameMultifileFacadeShortNameId_);
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.PackagePartsOrBuilder
+            @Override
             public int getClassWithJvmPackageNameMultifileFacadeShortNameIdCount() {
                 return this.classWithJvmPackageNameMultifileFacadeShortNameId_.size();
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.PackagePartsOrBuilder
+            @Override
             public int getClassWithJvmPackageNameMultifileFacadeShortNameId(int i) {
                 return this.classWithJvmPackageNameMultifileFacadeShortNameId_.get(i).intValue();
             }
@@ -2423,17 +2411,17 @@ public final class JvmModuleProtoBuf {
                 }
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.PackagePartsOrBuilder
+            @Override
             public List<Integer> getClassWithJvmPackageNamePackageIdList() {
                 return Collections.unmodifiableList(this.classWithJvmPackageNamePackageId_);
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.PackagePartsOrBuilder
+            @Override
             public int getClassWithJvmPackageNamePackageIdCount() {
                 return this.classWithJvmPackageNamePackageId_.size();
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmModuleProtoBuf.PackagePartsOrBuilder
+            @Override
             public int getClassWithJvmPackageNamePackageId(int i) {
                 return this.classWithJvmPackageNamePackageId_.get(i).intValue();
             }

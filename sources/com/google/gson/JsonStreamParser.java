@@ -9,7 +9,6 @@ import java.io.Reader;
 import java.io.StringReader;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
-/* loaded from: classes5.dex */
 public final class JsonStreamParser implements Iterator<JsonElement> {
     private final Object lock;
     private final JsonReader parser;
@@ -25,8 +24,7 @@ public final class JsonStreamParser implements Iterator<JsonElement> {
         this.lock = new Object();
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // java.util.Iterator
+    @Override
     public JsonElement next() throws JsonParseException {
         if (!hasNext()) {
             throw new NoSuchElementException();
@@ -38,7 +36,7 @@ public final class JsonStreamParser implements Iterator<JsonElement> {
         }
     }
 
-    @Override // java.util.Iterator
+    @Override
     public boolean hasNext() {
         boolean z;
         synchronized (this.lock) {
@@ -59,7 +57,7 @@ public final class JsonStreamParser implements Iterator<JsonElement> {
         return z;
     }
 
-    @Override // java.util.Iterator
+    @Override
     public void remove() {
         throw new UnsupportedOperationException();
     }

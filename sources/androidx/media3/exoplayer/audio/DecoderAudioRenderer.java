@@ -32,7 +32,6 @@ import androidx.media3.exoplayer.drm.DrmSession;
 import androidx.media3.exoplayer.source.MediaSource;
 import com.google.common.base.MoreObjects;
 import com.google.common.base.Preconditions;
-/* loaded from: classes3.dex */
 public abstract class DecoderAudioRenderer<T extends Decoder<DecoderInputBuffer, ? extends SimpleDecoderOutputBuffer, ? extends DecoderException>> extends BaseRenderer implements MediaClock {
     private static final int MAX_PENDING_OUTPUT_STREAM_OFFSET_COUNT = 10;
     private static final int REINITIALIZATION_STATE_NONE = 0;
@@ -75,7 +74,7 @@ public abstract class DecoderAudioRenderer<T extends Decoder<DecoderInputBuffer,
         return null;
     }
 
-    @Override // androidx.media3.exoplayer.BaseRenderer, androidx.media3.exoplayer.Renderer
+    @Override
     public MediaClock getMediaClock() {
         return this;
     }
@@ -110,7 +109,7 @@ public abstract class DecoderAudioRenderer<T extends Decoder<DecoderInputBuffer,
         this.nextBufferToWritePresentationTimeUs = C.TIME_UNSET;
     }
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public long getDurationToProgressUs(long j, long j2) {
         boolean z = this.audioSink.hasPendingData() && this.nextBufferToWritePresentationTimeUs != C.TIME_UNSET;
         if (!this.isStarted) {
@@ -123,7 +122,7 @@ public abstract class DecoderAudioRenderer<T extends Decoder<DecoderInputBuffer,
         return 10000L;
     }
 
-    @Override // androidx.media3.exoplayer.RendererCapabilities
+    @Override
     public final int supportsFormat(Format format) {
         if (!MimeTypes.isAudio(format.sampleMimeType)) {
             return RendererCapabilities.create(0);
@@ -143,7 +142,7 @@ public abstract class DecoderAudioRenderer<T extends Decoder<DecoderInputBuffer,
         return this.audioSink.getFormatSupport(format);
     }
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public void render(long j, long j2) throws ExoPlaybackException {
         if (this.outputStreamEnded) {
             try {
@@ -350,17 +349,17 @@ public abstract class DecoderAudioRenderer<T extends Decoder<DecoderInputBuffer,
         this.decoderReceivedBuffers = false;
     }
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public boolean isEnded() {
         return this.outputStreamEnded && this.audioSink.isEnded();
     }
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public boolean isReady() {
         return this.audioSink.hasPendingData();
     }
 
-    @Override // androidx.media3.exoplayer.MediaClock
+    @Override
     public long getPositionUs() {
         if (getState() == 2) {
             updateCurrentPosition();
@@ -368,24 +367,24 @@ public abstract class DecoderAudioRenderer<T extends Decoder<DecoderInputBuffer,
         return this.currentPositionUs;
     }
 
-    @Override // androidx.media3.exoplayer.MediaClock
+    @Override
     public boolean hasSkippedSilenceSinceLastCall() {
         boolean z = this.hasPendingReportedSkippedSilence;
         this.hasPendingReportedSkippedSilence = false;
         return z;
     }
 
-    @Override // androidx.media3.exoplayer.MediaClock
+    @Override
     public void setPlaybackParameters(PlaybackParameters playbackParameters) {
         this.audioSink.setPlaybackParameters(playbackParameters);
     }
 
-    @Override // androidx.media3.exoplayer.MediaClock
+    @Override
     public PlaybackParameters getPlaybackParameters() {
         return this.audioSink.getPlaybackParameters();
     }
 
-    @Override // androidx.media3.exoplayer.BaseRenderer
+    @Override
     protected void onEnabled(boolean z, boolean z2) throws ExoPlaybackException {
         DecoderCounters decoderCounters = new DecoderCounters();
         this.decoderCounters = decoderCounters;
@@ -402,7 +401,7 @@ public abstract class DecoderAudioRenderer<T extends Decoder<DecoderInputBuffer,
         this.audioSink.setListener(new AudioSinkListener());
     }
 
-    @Override // androidx.media3.exoplayer.BaseRenderer
+    @Override
     protected void onPositionReset(long j, boolean z, boolean z2) throws ExoPlaybackException {
         this.audioSink.flush();
         this.currentPositionUs = j;
@@ -417,13 +416,13 @@ public abstract class DecoderAudioRenderer<T extends Decoder<DecoderInputBuffer,
         }
     }
 
-    @Override // androidx.media3.exoplayer.BaseRenderer
+    @Override
     protected void onStarted() {
         this.audioSink.play();
         this.isStarted = true;
     }
 
-    @Override // androidx.media3.exoplayer.BaseRenderer
+    @Override
     protected void onStopped() {
         updateCurrentPosition();
         this.audioSink.pause();
@@ -431,7 +430,7 @@ public abstract class DecoderAudioRenderer<T extends Decoder<DecoderInputBuffer,
         this.hasReportedAudioPositionAdvancing = false;
     }
 
-    @Override // androidx.media3.exoplayer.BaseRenderer
+    @Override
     protected void onDisabled() {
         this.inputFormat = null;
         this.audioTrackNeedsConfigure = true;
@@ -448,9 +447,8 @@ public abstract class DecoderAudioRenderer<T extends Decoder<DecoderInputBuffer,
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.media3.exoplayer.BaseRenderer
-    public void onStreamChanged(Format[] formatArr, long j, long j2, MediaSource.MediaPeriodId mediaPeriodId) throws ExoPlaybackException {
+    @Override
+    protected void onStreamChanged(Format[] formatArr, long j, long j2, MediaSource.MediaPeriodId mediaPeriodId) throws ExoPlaybackException {
         super.onStreamChanged(formatArr, j, j2, mediaPeriodId);
         this.firstStreamSampleRead = false;
         if (this.outputStreamOffsetUs == C.TIME_UNSET) {
@@ -466,7 +464,7 @@ public abstract class DecoderAudioRenderer<T extends Decoder<DecoderInputBuffer,
         this.pendingOutputStreamOffsetsUs[this.pendingOutputStreamOffsetCount - 1] = j2;
     }
 
-    @Override // androidx.media3.exoplayer.BaseRenderer, androidx.media3.exoplayer.PlayerMessage.Target
+    @Override
     public void handleMessage(int i, Object obj) throws ExoPlaybackException {
         if (i == 2) {
             this.audioSink.setVolume(((Float) obj).floatValue());
@@ -598,59 +596,58 @@ public abstract class DecoderAudioRenderer<T extends Decoder<DecoderInputBuffer,
         }
     }
 
-    /* loaded from: classes3.dex */
     private final class AudioSinkListener implements AudioSink.Listener {
         private AudioSinkListener() {
         }
 
-        @Override // androidx.media3.exoplayer.audio.AudioSink.Listener
+        @Override
         public void onPositionDiscontinuity() {
             DecoderAudioRenderer.this.onPositionDiscontinuity();
         }
 
-        @Override // androidx.media3.exoplayer.audio.AudioSink.Listener
+        @Override
         public void onSilenceSkipped() {
             DecoderAudioRenderer.this.hasPendingReportedSkippedSilence = true;
         }
 
-        @Override // androidx.media3.exoplayer.audio.AudioSink.Listener
+        @Override
         public void onPositionAdvancing(long j) {
             DecoderAudioRenderer.this.hasReportedAudioPositionAdvancing = true;
             DecoderAudioRenderer.this.eventDispatcher.positionAdvancing(j);
         }
 
-        @Override // androidx.media3.exoplayer.audio.AudioSink.Listener
+        @Override
         public void onUnderrun(int i, long j, long j2) {
             DecoderAudioRenderer.this.eventDispatcher.underrun(i, j, j2);
         }
 
-        @Override // androidx.media3.exoplayer.audio.AudioSink.Listener
+        @Override
         public void onSkipSilenceEnabledChanged(boolean z) {
             DecoderAudioRenderer.this.eventDispatcher.skipSilenceEnabledChanged(z);
         }
 
-        @Override // androidx.media3.exoplayer.audio.AudioSink.Listener
+        @Override
         public void onAudioSinkError(Exception exc) {
             Log.e(DecoderAudioRenderer.TAG, "Audio sink error", exc);
             DecoderAudioRenderer.this.eventDispatcher.audioSinkError(exc);
         }
 
-        @Override // androidx.media3.exoplayer.audio.AudioSink.Listener
+        @Override
         public void onAudioTrackInitialized(AudioSink.AudioTrackConfig audioTrackConfig) {
             DecoderAudioRenderer.this.eventDispatcher.audioTrackInitialized(audioTrackConfig);
         }
 
-        @Override // androidx.media3.exoplayer.audio.AudioSink.Listener
+        @Override
         public void onAudioTrackReleased(AudioSink.AudioTrackConfig audioTrackConfig) {
             DecoderAudioRenderer.this.eventDispatcher.audioTrackReleased(audioTrackConfig);
         }
 
-        @Override // androidx.media3.exoplayer.audio.AudioSink.Listener
+        @Override
         public void onAudioSessionIdChanged(int i) {
             DecoderAudioRenderer.this.eventDispatcher.audioSessionIdChanged(i);
         }
 
-        @Override // androidx.media3.exoplayer.audio.AudioSink.Listener
+        @Override
         public void onAudioCapabilitiesChanged() {
             DecoderAudioRenderer.this.onRendererCapabilitiesChanged();
         }

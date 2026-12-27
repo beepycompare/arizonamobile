@@ -7,7 +7,6 @@ import io.reactivex.disposables.Disposable;
 import io.reactivex.exceptions.Exceptions;
 import io.reactivex.functions.Function;
 import io.reactivex.internal.functions.ObjectHelper;
-/* loaded from: classes5.dex */
 public final class SingleMap<T, R> extends Single<R> {
     final Function<? super T, ? extends R> mapper;
     final SingleSource<? extends T> source;
@@ -17,28 +16,26 @@ public final class SingleMap<T, R> extends Single<R> {
         this.mapper = function;
     }
 
-    @Override // io.reactivex.Single
+    @Override
     protected void subscribeActual(SingleObserver<? super R> singleObserver) {
         this.source.subscribe(new MapSingleObserver(singleObserver, this.mapper));
     }
 
-    /* loaded from: classes5.dex */
     static final class MapSingleObserver<T, R> implements SingleObserver<T> {
         final Function<? super T, ? extends R> mapper;
         final SingleObserver<? super R> t;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public MapSingleObserver(SingleObserver<? super R> singleObserver, Function<? super T, ? extends R> function) {
+        MapSingleObserver(SingleObserver<? super R> singleObserver, Function<? super T, ? extends R> function) {
             this.t = singleObserver;
             this.mapper = function;
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onSubscribe(Disposable disposable) {
             this.t.onSubscribe(disposable);
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onSuccess(T t) {
             try {
                 this.t.onSuccess(ObjectHelper.requireNonNull(this.mapper.apply(t), "The mapper function returned a null value."));
@@ -48,7 +45,7 @@ public final class SingleMap<T, R> extends Single<R> {
             }
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onError(Throwable th) {
             this.t.onError(th);
         }

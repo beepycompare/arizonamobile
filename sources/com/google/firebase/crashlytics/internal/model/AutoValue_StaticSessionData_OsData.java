@@ -1,14 +1,12 @@
 package com.google.firebase.crashlytics.internal.model;
 
 import com.google.firebase.crashlytics.internal.model.StaticSessionData;
-/* loaded from: classes4.dex */
 final class AutoValue_StaticSessionData_OsData extends StaticSessionData.OsData {
     private final boolean isRooted;
     private final String osCodeName;
     private final String osRelease;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public AutoValue_StaticSessionData_OsData(String str, String str2, boolean z) {
+    AutoValue_StaticSessionData_OsData(String str, String str2, boolean z) {
         if (str == null) {
             throw new NullPointerException("Null osRelease");
         }
@@ -20,17 +18,17 @@ final class AutoValue_StaticSessionData_OsData extends StaticSessionData.OsData 
         this.isRooted = z;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.StaticSessionData.OsData
+    @Override
     public String osRelease() {
         return this.osRelease;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.StaticSessionData.OsData
+    @Override
     public String osCodeName() {
         return this.osCodeName;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.StaticSessionData.OsData
+    @Override
     public boolean isRooted() {
         return this.isRooted;
     }

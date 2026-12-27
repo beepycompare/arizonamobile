@@ -4,13 +4,11 @@ import android.content.Context;
 import android.os.Build;
 import androidx.profileinstaller.ProfileInstallReceiver;
 import java.io.File;
-/* loaded from: classes3.dex */
 class BenchmarkOperation {
     private BenchmarkOperation() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void dropShaderCache(Context context, ProfileInstallReceiver.ResultDiagnostics resultDiagnostics) {
+    static void dropShaderCache(Context context, ProfileInstallReceiver.ResultDiagnostics resultDiagnostics) {
         File codeCacheDir;
         if (Build.VERSION.SDK_INT >= 34) {
             codeCacheDir = Api24ContextHelper.createDeviceProtectedStorageContext(context).getCacheDir();
@@ -40,7 +38,6 @@ class BenchmarkOperation {
         return true;
     }
 
-    /* loaded from: classes3.dex */
     private static class Api21ContextHelper {
         private Api21ContextHelper() {
         }
@@ -50,7 +47,6 @@ class BenchmarkOperation {
         }
     }
 
-    /* loaded from: classes3.dex */
     private static class Api24ContextHelper {
         private Api24ContextHelper() {
         }

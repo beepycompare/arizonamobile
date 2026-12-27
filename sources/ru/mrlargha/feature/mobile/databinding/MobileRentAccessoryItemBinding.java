@@ -10,7 +10,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
 import ru.mrlargha.feature.mobile.R;
-/* loaded from: classes6.dex */
 public final class MobileRentAccessoryItemBinding implements ViewBinding {
     public final CustomCardView bizPercentContainer;
     public final CustomCardView btnDeleteThree;
@@ -74,7 +73,7 @@ public final class MobileRentAccessoryItemBinding implements ViewBinding {
         this.tvTime = textView10;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public CustomCardView getRoot() {
         return this.rootView;
     }

@@ -10,7 +10,6 @@ import java.util.List;
 import java.util.Set;
 import java.util.concurrent.PriorityBlockingQueue;
 import java.util.concurrent.atomic.AtomicInteger;
-/* loaded from: classes3.dex */
 public class RequestQueue {
     private static final int DEFAULT_NETWORK_THREAD_POOL_SIZE = 4;
     private final Cache mCache;
@@ -26,7 +25,6 @@ public class RequestQueue {
     private final AtomicInteger mSequenceGenerator;
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes3.dex */
     public @interface RequestEvent {
         public static final int REQUEST_CACHE_LOOKUP_FINISHED = 2;
         public static final int REQUEST_CACHE_LOOKUP_STARTED = 1;
@@ -36,18 +34,15 @@ public class RequestQueue {
         public static final int REQUEST_QUEUED = 0;
     }
 
-    /* loaded from: classes3.dex */
     public interface RequestEventListener {
         void onRequestEvent(Request<?> request, int i);
     }
 
-    /* loaded from: classes3.dex */
     public interface RequestFilter {
         boolean apply(Request<?> request);
     }
 
     @Deprecated
-    /* loaded from: classes3.dex */
     public interface RequestFinishedListener<T> {
         void onRequestFinished(Request<T> request);
     }
@@ -120,8 +115,8 @@ public class RequestQueue {
         if (obj == null) {
             throw new IllegalArgumentException("Cannot cancelAll with a null tag");
         }
-        cancelAll(new RequestFilter() { // from class: com.android.volley.RequestQueue.1
-            @Override // com.android.volley.RequestQueue.RequestFilter
+        cancelAll(new RequestFilter() {
+            @Override
             public boolean apply(Request<?> request) {
                 return request.getTag() == obj;
             }
@@ -148,8 +143,7 @@ public class RequestQueue {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public <T> void finish(Request<T> request) {
+    <T> void finish(Request<T> request) {
         synchronized (this.mCurrentRequests) {
             this.mCurrentRequests.remove(request);
         }
@@ -161,8 +155,7 @@ public class RequestQueue {
         sendRequestEvent(request, 5);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void sendRequestEvent(Request<?> request, int i) {
+    void sendRequestEvent(Request<?> request, int i) {
         synchronized (this.mEventListeners) {
             for (RequestEventListener requestEventListener : this.mEventListeners) {
                 requestEventListener.onRequestEvent(request, i);
@@ -200,8 +193,7 @@ public class RequestQueue {
         return this.mDelivery;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public <T> void sendRequestOverNetwork(Request<T> request) {
+    <T> void sendRequestOverNetwork(Request<T> request) {
         this.mNetworkQueue.add(request);
     }
 }

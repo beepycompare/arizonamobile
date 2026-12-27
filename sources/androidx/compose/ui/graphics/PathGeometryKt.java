@@ -1,6 +1,5 @@
 package androidx.compose.ui.graphics;
 
-import androidx.compose.ui.graphics.Path;
 import androidx.compose.ui.graphics.PathSegment;
 import androidx.savedstate.serialization.ClassDiscriminatorModeKt;
 import com.google.firebase.analytics.FirebaseAnalytics;
@@ -11,16 +10,12 @@ import kotlin.Metadata;
 import kotlin.NoWhenBranchMatchedException;
 import kotlin.collections.ArraysKt;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: PathGeometry.kt */
 @Metadata(d1 = {"\u0000 \n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010!\n\u0002\b\u0004\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0000\u001a\n\u0010\u0000\u001a\u00020\u0001*\u00020\u0002\u001a \u0010\u0003\u001a\b\u0012\u0004\u0012\u00020\u00020\u0004*\u00020\u00022\u000e\b\u0002\u0010\u0005\u001a\b\u0012\u0004\u0012\u00020\u00020\u0004\u001a\u0014\u0010\u0006\u001a\u00020\u0002*\u00020\u00022\b\b\u0002\u0010\u0007\u001a\u00020\u0002\u001a\u0010\u0010\b\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000bH\u0002¨\u0006\f"}, d2 = {"computeDirection", "Landroidx/compose/ui/graphics/Path$Direction;", "Landroidx/compose/ui/graphics/Path;", "divide", "", "contours", "reverse", FirebaseAnalytics.Param.DESTINATION, "floatCountForType", "", ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "Landroidx/compose/ui/graphics/PathSegment$Type;", "ui-graphics"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class PathGeometryKt {
 
-    /* compiled from: PathGeometry.kt */
     @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes2.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
 
         static {
             int[] iArr = new int[PathSegment.Type.values().length];
@@ -56,83 +51,19 @@ public final class PathGeometryKt {
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:24:0x00dc  */
-    /* JADX WARN: Removed duplicated region for block: B:26:0x00df  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final Path.Direction computeDirection(Path path) {
-        PathIterator it = path.iterator();
-        float[] fArr = new float[8];
-        PathSegment.Type next$default = PathIterator.next$default(it, fArr, 0, 2, null);
-        boolean z = true;
-        float f = 0.0f;
-        float f2 = 0.0f;
-        float f3 = 0.0f;
-        float f4 = 0.0f;
-        float f5 = 0.0f;
-        while (next$default != PathSegment.Type.Done) {
-            switch (WhenMappings.$EnumSwitchMapping$0[next$default.ordinal()]) {
-                case 1:
-                    if (!z) {
-                        if (f >= 0.0f) {
-                            return Path.Direction.Clockwise;
-                        }
-                        return Path.Direction.CounterClockwise;
-                    }
-                    f4 = fArr[0];
-                    f5 = fArr[1];
-                    z = false;
-                    break;
-                case 2:
-                    float f6 = fArr[0];
-                    float f7 = fArr[1];
-                    float f8 = fArr[2];
-                    float f9 = fArr[3];
-                    f += BezierKt.cubicArea(f6, f7, f6, f7, f8, f9, f8, f9);
-                    f2 = f8;
-                    f3 = f9;
-                    break;
-                case 3:
-                    float f10 = fArr[0];
-                    float f11 = fArr[1];
-                    float f12 = fArr[2];
-                    float f13 = fArr[3];
-                    float f14 = fArr[4];
-                    float f15 = fArr[5];
-                    f += BezierKt.cubicArea(f10, f11, f10 + ((f12 - f10) * 0.6666667f), f11 + ((f13 - f11) * 0.6666667f), f14 + ((f12 - f14) * 0.6666667f), f15 + ((f13 - f15) * 0.6666667f), f14, f15);
-                    f2 = f14;
-                    f3 = f15;
-                    break;
-                case 4:
-                case 5:
-                    f += BezierKt.cubicArea(fArr[0], fArr[1], fArr[2], fArr[3], fArr[4], fArr[5], fArr[6], fArr[7]);
-                    float f16 = fArr[6];
-                    f3 = fArr[7];
-                    f2 = f16;
-                    break;
-                case 6:
-                    if (Math.abs(f2 - f4) >= 1.05E-6f || Math.abs(f3 - f5) >= 1.05E-6f) {
-                        f += BezierKt.cubicArea(f2, f3, f2, f3, f4, f5, f4, f5);
-                        f2 = f4;
-                        f3 = f5;
-                        break;
-                    }
-                    break;
-                case 7:
-                    if (f >= 0.0f) {
-                    }
-                    break;
-                default:
-                    throw new NoWhenBranchMatchedException();
-            }
-            next$default = PathIterator.next$default(it, fArr, 0, 2, null);
-        }
-        if (f >= 0.0f) {
-        }
+    public static final androidx.compose.ui.graphics.Path.Direction computeDirection(androidx.compose.ui.graphics.Path r32) {
+        /*
+            Method dump skipped, instructions count: 244
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.ui.graphics.PathGeometryKt.computeDirection(androidx.compose.ui.graphics.Path):androidx.compose.ui.graphics.Path$Direction");
     }
 
-    public static /* synthetic */ List divide$default(Path path, List list, int i, Object obj) {
+    public static List divide$default(Path path, List list, int i, Object obj) {
         if ((i & 1) != 0) {
             list = new ArrayList();
         }
@@ -186,7 +117,7 @@ public final class PathGeometryKt {
         return list;
     }
 
-    public static /* synthetic */ Path reverse$default(Path path, Path path2, int i, Object obj) {
+    public static Path reverse$default(Path path, Path path2, int i, Object obj) {
         if ((i & 1) != 0) {
             path2 = AndroidPath_androidKt.Path();
         }

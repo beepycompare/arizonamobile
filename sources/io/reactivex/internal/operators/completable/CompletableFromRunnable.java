@@ -6,7 +6,6 @@ import io.reactivex.disposables.Disposable;
 import io.reactivex.disposables.Disposables;
 import io.reactivex.exceptions.Exceptions;
 import io.reactivex.plugins.RxJavaPlugins;
-/* loaded from: classes5.dex */
 public final class CompletableFromRunnable extends Completable {
     final Runnable runnable;
 
@@ -14,7 +13,7 @@ public final class CompletableFromRunnable extends Completable {
         this.runnable = runnable;
     }
 
-    @Override // io.reactivex.Completable
+    @Override
     protected void subscribeActual(CompletableObserver completableObserver) {
         Disposable empty = Disposables.empty();
         completableObserver.onSubscribe(empty);

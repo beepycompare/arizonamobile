@@ -13,17 +13,13 @@ import kotlin.Metadata;
 import kotlin.collections.CollectionsKt;
 import kotlin.jvm.internal.Intrinsics;
 import ru.mrlargha.feature.mobile.R;
-/* compiled from: MobilePhoneCallAdapter.kt */
 @Metadata(d1 = {"\u0000<\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010 \n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0006\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001:\u0001\u0019B\u000f\u0012\u0006\u0010\u0003\u001a\u00020\u0004¢\u0006\u0004\b\u0005\u0010\u0006J\u000e\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\f\u001a\u00020\rJ\u0018\u0010\u0010\u001a\u00020\u00022\u0006\u0010\u0011\u001a\u00020\u00122\u0006\u0010\u0013\u001a\u00020\u0014H\u0016J\u0018\u0010\u0015\u001a\u00020\u000f2\u0006\u0010\u0016\u001a\u00020\u00022\u0006\u0010\u0017\u001a\u00020\u0014H\u0016J\b\u0010\u0018\u001a\u00020\u0014H\u0016R\u0011\u0010\u0003\u001a\u00020\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0014\u0010\t\u001a\b\u0012\u0004\u0012\u00020\u000b0\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082.¢\u0006\u0002\n\u0000¨\u0006\u001a"}, d2 = {"Lru/mrlargha/feature/mobile/presentation/adapter/MobilePhoneCallAdapter;", "Landroidx/recyclerview/widget/RecyclerView$Adapter;", "Lru/mrlargha/feature/mobile/presentation/adapter/MobilePhoneCallHolder;", "targetActivity", "Landroid/app/Activity;", "<init>", "(Landroid/app/Activity;)V", "getTargetActivity", "()Landroid/app/Activity;", "listButtons", "", "", "onCallButtonClickListener", "Lru/mrlargha/feature/mobile/presentation/adapter/MobilePhoneCallAdapter$OnCallButtonClickListener;", "setOnCallButtonClickListener", "", "onCreateViewHolder", "parent", "Landroid/view/ViewGroup;", "viewType", "", "onBindViewHolder", "holder", "position", "getItemCount", "OnCallButtonClickListener", "mobile"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class MobilePhoneCallAdapter extends RecyclerView.Adapter<MobilePhoneCallHolder> {
     private final List<String> listButtons;
     private OnCallButtonClickListener onCallButtonClickListener;
     private final Activity targetActivity;
 
-    /* compiled from: MobilePhoneCallAdapter.kt */
     @Metadata(d1 = {"\u0000\u0016\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\bf\u0018\u00002\u00020\u0001J\u0010\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u0005H&¨\u0006\u0006À\u0006\u0003"}, d2 = {"Lru/mrlargha/feature/mobile/presentation/adapter/MobilePhoneCallAdapter$OnCallButtonClickListener;", "", "callback", "", "number", "", "mobile"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public interface OnCallButtonClickListener {
         void callback(String str);
     }
@@ -43,7 +39,7 @@ public final class MobilePhoneCallAdapter extends RecyclerView.Adapter<MobilePho
         this.onCallButtonClickListener = onCallButtonClickListener;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public MobilePhoneCallHolder onCreateViewHolder(ViewGroup parent, int i) {
         Intrinsics.checkNotNullParameter(parent, "parent");
         View inflate = LayoutInflater.from(parent.getContext()).inflate(R.layout.phone_call_menu, parent, false);
@@ -51,7 +47,7 @@ public final class MobilePhoneCallAdapter extends RecyclerView.Adapter<MobilePho
         return new MobilePhoneCallHolder(inflate);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public void onBindViewHolder(MobilePhoneCallHolder holder, final int i) {
         Intrinsics.checkNotNullParameter(holder, "holder");
         holder.getPhoneCallMenuBinding().mpCallMenuNumber.setText(this.listButtons.get(i));
@@ -63,16 +59,15 @@ public final class MobilePhoneCallAdapter extends RecyclerView.Adapter<MobilePho
             holder.getPhoneCallMenuBinding().mpCallMenu.setBackground(ContextCompat.getDrawable(this.targetActivity, R.drawable.mp_decline_call_button));
             holder.getPhoneCallMenuBinding().mpCallMenuNumber.setText("");
         }
-        holder.getPhoneCallMenuBinding().mpCallMenu.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.mobile.presentation.adapter.MobilePhoneCallAdapter$$ExternalSyntheticLambda0
-            @Override // android.view.View.OnClickListener
+        holder.getPhoneCallMenuBinding().mpCallMenu.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 MobilePhoneCallAdapter.onBindViewHolder$lambda$0(MobilePhoneCallAdapter.this, i, view);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void onBindViewHolder$lambda$0(MobilePhoneCallAdapter mobilePhoneCallAdapter, int i, View view) {
+    static final void onBindViewHolder$lambda$0(MobilePhoneCallAdapter mobilePhoneCallAdapter, int i, View view) {
         OnCallButtonClickListener onCallButtonClickListener = mobilePhoneCallAdapter.onCallButtonClickListener;
         if (onCallButtonClickListener == null) {
             Intrinsics.throwUninitializedPropertyAccessException("onCallButtonClickListener");
@@ -81,7 +76,7 @@ public final class MobilePhoneCallAdapter extends RecyclerView.Adapter<MobilePho
         onCallButtonClickListener.callback(mobilePhoneCallAdapter.listButtons.get(i));
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public int getItemCount() {
         return this.listButtons.size();
     }

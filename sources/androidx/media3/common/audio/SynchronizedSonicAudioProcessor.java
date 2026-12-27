@@ -2,7 +2,6 @@ package androidx.media3.common.audio;
 
 import androidx.media3.common.audio.AudioProcessor;
 import java.nio.ByteBuffer;
-/* loaded from: classes2.dex */
 class SynchronizedSonicAudioProcessor implements AudioProcessor {
     private final Object lock;
     private final SonicAudioProcessor sonicAudioProcessor;
@@ -54,12 +53,12 @@ class SynchronizedSonicAudioProcessor implements AudioProcessor {
         return processedInputBytes;
     }
 
-    @Override // androidx.media3.common.audio.AudioProcessor
+    @Override
     public long getDurationAfterProcessorApplied(long j) {
         return getPlayoutDuration(j);
     }
 
-    @Override // androidx.media3.common.audio.AudioProcessor
+    @Override
     public final AudioProcessor.AudioFormat configure(AudioProcessor.AudioFormat audioFormat) throws AudioProcessor.UnhandledAudioFormatException {
         AudioProcessor.AudioFormat configure;
         synchronized (this.lock) {
@@ -68,7 +67,7 @@ class SynchronizedSonicAudioProcessor implements AudioProcessor {
         return configure;
     }
 
-    @Override // androidx.media3.common.audio.AudioProcessor
+    @Override
     public final boolean isActive() {
         boolean isActive;
         synchronized (this.lock) {
@@ -77,21 +76,21 @@ class SynchronizedSonicAudioProcessor implements AudioProcessor {
         return isActive;
     }
 
-    @Override // androidx.media3.common.audio.AudioProcessor
+    @Override
     public final void queueInput(ByteBuffer byteBuffer) {
         synchronized (this.lock) {
             this.sonicAudioProcessor.queueInput(byteBuffer);
         }
     }
 
-    @Override // androidx.media3.common.audio.AudioProcessor
+    @Override
     public final void queueEndOfStream() {
         synchronized (this.lock) {
             this.sonicAudioProcessor.queueEndOfStream();
         }
     }
 
-    @Override // androidx.media3.common.audio.AudioProcessor
+    @Override
     public final ByteBuffer getOutput() {
         ByteBuffer output;
         synchronized (this.lock) {
@@ -100,7 +99,7 @@ class SynchronizedSonicAudioProcessor implements AudioProcessor {
         return output;
     }
 
-    @Override // androidx.media3.common.audio.AudioProcessor
+    @Override
     public final boolean isEnded() {
         boolean isEnded;
         synchronized (this.lock) {
@@ -109,14 +108,14 @@ class SynchronizedSonicAudioProcessor implements AudioProcessor {
         return isEnded;
     }
 
-    @Override // androidx.media3.common.audio.AudioProcessor
+    @Override
     public final void flush(AudioProcessor.StreamMetadata streamMetadata) {
         synchronized (this.lock) {
             this.sonicAudioProcessor.flush(streamMetadata);
         }
     }
 
-    @Override // androidx.media3.common.audio.AudioProcessor
+    @Override
     public final void reset() {
         synchronized (this.lock) {
             this.sonicAudioProcessor.reset();

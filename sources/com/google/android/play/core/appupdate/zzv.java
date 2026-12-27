@@ -1,14 +1,15 @@
 package com.google.android.play.core.appupdate;
 
 import com.google.android.play.core.appupdate.AppUpdateOptions;
-/* compiled from: com.google.android.play:app-update@@2.1.0 */
-/* loaded from: classes4.dex */
 final class zzv extends AppUpdateOptions.Builder {
     private int zza;
     private boolean zzb;
     private byte zzc;
 
-    @Override // com.google.android.play.core.appupdate.AppUpdateOptions.Builder
+    zzv() {
+    }
+
+    @Override
     public final AppUpdateOptions build() {
         if (this.zzc != 3) {
             StringBuilder sb = new StringBuilder();
@@ -23,14 +24,14 @@ final class zzv extends AppUpdateOptions.Builder {
         return new zzx(this.zza, this.zzb, null);
     }
 
-    @Override // com.google.android.play.core.appupdate.AppUpdateOptions.Builder
+    @Override
     public final AppUpdateOptions.Builder setAllowAssetPackDeletion(boolean z) {
         this.zzb = z;
         this.zzc = (byte) (this.zzc | 2);
         return this;
     }
 
-    @Override // com.google.android.play.core.appupdate.AppUpdateOptions.Builder
+    @Override
     public final AppUpdateOptions.Builder setAppUpdateType(int i) {
         this.zza = i;
         this.zzc = (byte) (this.zzc | 1);

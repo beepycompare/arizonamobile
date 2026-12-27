@@ -15,7 +15,6 @@ import androidx.viewbinding.ViewBindings;
 import com.google.android.material.imageview.ShapeableImageView;
 import com.google.android.material.textview.MaterialTextView;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class EmploymentTasksScreenBinding implements ViewBinding {
     public final AppCompatButton btnClose;
     public final AppCompatButton btnHistory;
@@ -79,7 +78,7 @@ public final class EmploymentTasksScreenBinding implements ViewBinding {
         this.tvTitleTable = tvTitleTable;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

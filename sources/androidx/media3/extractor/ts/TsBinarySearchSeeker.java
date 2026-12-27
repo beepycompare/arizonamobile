@@ -7,7 +7,6 @@ import androidx.media3.common.util.Util;
 import androidx.media3.extractor.BinarySearchSeeker;
 import androidx.media3.extractor.ExtractorInput;
 import java.io.IOException;
-/* loaded from: classes3.dex */
 final class TsBinarySearchSeeker extends BinarySearchSeeker {
     private static final int MINIMUM_SEARCH_RANGE_BYTES = 940;
     private static final long SEEK_TOLERANCE_US = 100000;
@@ -16,7 +15,6 @@ final class TsBinarySearchSeeker extends BinarySearchSeeker {
         super(new BinarySearchSeeker.DefaultSeekTimestampConverter(), new TsPcrSeeker(i, timestampAdjuster, i2), j, 0L, j + 1, 0L, j2, 188L, MINIMUM_SEARCH_RANGE_BYTES);
     }
 
-    /* loaded from: classes3.dex */
     private static final class TsPcrSeeker implements BinarySearchSeeker.TimestampSeeker {
         private final ParsableByteArray packetBuffer = new ParsableByteArray();
         private final int pcrPid;
@@ -29,7 +27,7 @@ final class TsBinarySearchSeeker extends BinarySearchSeeker {
             this.timestampSearchBytes = i2;
         }
 
-        @Override // androidx.media3.extractor.BinarySearchSeeker.TimestampSeeker
+        @Override
         public BinarySearchSeeker.TimestampSearchResult searchForTimestamp(ExtractorInput extractorInput, long j) throws IOException {
             long position = extractorInput.getPosition();
             int min = (int) Math.min(this.timestampSearchBytes, extractorInput.getLength() - position);
@@ -70,7 +68,7 @@ final class TsBinarySearchSeeker extends BinarySearchSeeker {
             return BinarySearchSeeker.TimestampSearchResult.NO_TIMESTAMP_IN_RANGE_RESULT;
         }
 
-        @Override // androidx.media3.extractor.BinarySearchSeeker.TimestampSeeker
+        @Override
         public void onSeekFinished() {
             this.packetBuffer.reset(Util.EMPTY_BYTE_ARRAY);
         }

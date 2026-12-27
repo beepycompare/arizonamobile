@@ -12,9 +12,7 @@ import java.util.ArrayDeque;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.concurrent.atomic.AtomicLong;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes3.dex */
-public final class DualSenseTouchpad {
+final class DualSenseTouchpad {
     private static final Handler UI = new Handler(Looper.getMainLooper());
     private long downTime;
     private boolean lastClicked;
@@ -30,9 +28,10 @@ public final class DualSenseTouchpad {
     private final AtomicLong generation = new AtomicLong();
     private Point[] gesture = new Point[0];
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class Point {
+    DualSenseTouchpad() {
+    }
+
+    private static final class Point {
         final int id;
         final float nx;
         final float ny;
@@ -54,9 +53,7 @@ public final class DualSenseTouchpad {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class Snapshot {
+    private static final class Snapshot {
         final boolean cancel;
         final boolean clicked;
         boolean coalescible;
@@ -84,8 +81,7 @@ public final class DualSenseTouchpad {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void update(SonyUsbInput sonyUsbInput) {
+    void update(SonyUsbInput sonyUsbInput) {
         float[] fArr;
         boolean z = this.lastClicked;
         if (sonyUsbInput.touchpadClicked && !z) {
@@ -127,8 +123,8 @@ public final class DualSenseTouchpad {
             }
             i2++;
         }
-        Arrays.sort(pointArr, new Comparator() { // from class: com.arizona.game.core.DualSenseTouchpad$$ExternalSyntheticLambda1
-            @Override // java.util.Comparator
+        Arrays.sort(pointArr, new Comparator() {
+            @Override
             public final int compare(Object obj, Object obj2) {
                 int compare;
                 compare = Integer.compare(((DualSenseTouchpad.Point) obj).id, ((DualSenseTouchpad.Point) obj2).id);
@@ -144,8 +140,7 @@ public final class DualSenseTouchpad {
         this.clickStabilizer.clear();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void reset() {
+    void reset() {
         for (TouchpadJitterFilter touchpadJitterFilter : this.filters) {
             touchpadJitterFilter.active = false;
         }
@@ -155,60 +150,89 @@ public final class DualSenseTouchpad {
         enqueue(new Snapshot(false, true, this.generation.incrementAndGet(), new Point[0]));
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:29:0x006a A[Catch: all -> 0x007a, DONT_GENERATE, TryCatch #0 {, blocks: (B:4:0x0003, B:6:0x0007, B:11:0x001b, B:13:0x0023, B:15:0x0025, B:17:0x0030, B:22:0x0038, B:24:0x0044, B:26:0x0054, B:27:0x0059, B:29:0x006a, B:31:0x006c, B:32:0x006e, B:7:0x000d, B:9:0x0019), top: B:38:0x0003 }] */
-    /* JADX WARN: Removed duplicated region for block: B:31:0x006c A[Catch: all -> 0x007a, TryCatch #0 {, blocks: (B:4:0x0003, B:6:0x0007, B:11:0x001b, B:13:0x0023, B:15:0x0025, B:17:0x0030, B:22:0x0038, B:24:0x0044, B:26:0x0054, B:27:0x0059, B:29:0x006a, B:31:0x006c, B:32:0x006e, B:7:0x000d, B:9:0x0019), top: B:38:0x0003 }] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private void enqueue(Snapshot snapshot) {
-        boolean z;
-        synchronized (this.pending) {
-            if (snapshot.cancel) {
-                this.pending.clear();
-            } else if (snapshot.generation != this.generation.get()) {
-                return;
-            }
-            if (sameSnapshot(this.lastProduced, snapshot)) {
-                return;
-            }
-            int signature = snapshot.signature();
-            if (snapshot.clicked == this.producedClick && signature == this.producedSignature) {
-                z = false;
-                snapshot.coalescible = !z;
-                if (!this.pending.isEmpty() && TouchpadQueuePolicy.shouldReplaceLast(z, this.pending.peekLast().coalescible)) {
-                    this.pending.removeLast();
-                }
-                this.pending.addLast(snapshot);
-                this.producedClick = snapshot.clicked;
-                this.producedSignature = signature;
-                this.lastProduced = snapshot;
-                if (this.posted) {
-                    this.posted = true;
-                    UI.post(new Runnable() { // from class: com.arizona.game.core.DualSenseTouchpad$$ExternalSyntheticLambda0
-                        @Override // java.lang.Runnable
-                        public final void run() {
-                            DualSenseTouchpad.this.drain();
-                        }
-                    });
-                    return;
-                }
-                return;
-            }
-            z = true;
-            snapshot.coalescible = !z;
-            if (!this.pending.isEmpty()) {
-                this.pending.removeLast();
-            }
-            this.pending.addLast(snapshot);
-            this.producedClick = snapshot.clicked;
-            this.producedSignature = signature;
-            this.lastProduced = snapshot;
-            if (this.posted) {
-            }
-        }
+    private void enqueue(com.arizona.game.core.DualSenseTouchpad.Snapshot r6) {
+        /*
+            r5 = this;
+            java.util.ArrayDeque<com.arizona.game.core.DualSenseTouchpad$Snapshot> r0 = r5.pending
+            monitor-enter(r0)
+            boolean r1 = r6.cancel     // Catch: java.lang.Throwable -> L7a
+            if (r1 == 0) goto Ld
+            java.util.ArrayDeque<com.arizona.game.core.DualSenseTouchpad$Snapshot> r1 = r5.pending     // Catch: java.lang.Throwable -> L7a
+            r1.clear()     // Catch: java.lang.Throwable -> L7a
+            goto L1b
+        Ld:
+            long r1 = r6.generation     // Catch: java.lang.Throwable -> L7a
+            java.util.concurrent.atomic.AtomicLong r3 = r5.generation     // Catch: java.lang.Throwable -> L7a
+            long r3 = r3.get()     // Catch: java.lang.Throwable -> L7a
+            int r1 = (r1 > r3 ? 1 : (r1 == r3 ? 0 : -1))
+            if (r1 == 0) goto L1b
+            monitor-exit(r0)     // Catch: java.lang.Throwable -> L7a
+            return
+        L1b:
+            com.arizona.game.core.DualSenseTouchpad$Snapshot r1 = r5.lastProduced     // Catch: java.lang.Throwable -> L7a
+            boolean r1 = sameSnapshot(r1, r6)     // Catch: java.lang.Throwable -> L7a
+            if (r1 == 0) goto L25
+            monitor-exit(r0)     // Catch: java.lang.Throwable -> L7a
+            return
+        L25:
+            int r1 = r6.signature()     // Catch: java.lang.Throwable -> L7a
+            boolean r2 = r6.clicked     // Catch: java.lang.Throwable -> L7a
+            boolean r3 = r5.producedClick     // Catch: java.lang.Throwable -> L7a
+            r4 = 1
+            if (r2 != r3) goto L37
+            int r2 = r5.producedSignature     // Catch: java.lang.Throwable -> L7a
+            if (r1 == r2) goto L35
+            goto L37
+        L35:
+            r2 = 0
+            goto L38
+        L37:
+            r2 = r4
+        L38:
+            r3 = r2 ^ 1
+            r6.coalescible = r3     // Catch: java.lang.Throwable -> L7a
+            java.util.ArrayDeque<com.arizona.game.core.DualSenseTouchpad$Snapshot> r3 = r5.pending     // Catch: java.lang.Throwable -> L7a
+            boolean r3 = r3.isEmpty()     // Catch: java.lang.Throwable -> L7a
+            if (r3 != 0) goto L59
+            java.util.ArrayDeque<com.arizona.game.core.DualSenseTouchpad$Snapshot> r3 = r5.pending     // Catch: java.lang.Throwable -> L7a
+            java.lang.Object r3 = r3.peekLast()     // Catch: java.lang.Throwable -> L7a
+            com.arizona.game.core.DualSenseTouchpad$Snapshot r3 = (com.arizona.game.core.DualSenseTouchpad.Snapshot) r3     // Catch: java.lang.Throwable -> L7a
+            boolean r3 = r3.coalescible     // Catch: java.lang.Throwable -> L7a
+            boolean r2 = com.arizona.game.core.TouchpadQueuePolicy.shouldReplaceLast(r2, r3)     // Catch: java.lang.Throwable -> L7a
+            if (r2 == 0) goto L59
+            java.util.ArrayDeque<com.arizona.game.core.DualSenseTouchpad$Snapshot> r2 = r5.pending     // Catch: java.lang.Throwable -> L7a
+            r2.removeLast()     // Catch: java.lang.Throwable -> L7a
+        L59:
+            java.util.ArrayDeque<com.arizona.game.core.DualSenseTouchpad$Snapshot> r2 = r5.pending     // Catch: java.lang.Throwable -> L7a
+            r2.addLast(r6)     // Catch: java.lang.Throwable -> L7a
+            boolean r2 = r6.clicked     // Catch: java.lang.Throwable -> L7a
+            r5.producedClick = r2     // Catch: java.lang.Throwable -> L7a
+            r5.producedSignature = r1     // Catch: java.lang.Throwable -> L7a
+            r5.lastProduced = r6     // Catch: java.lang.Throwable -> L7a
+            boolean r6 = r5.posted     // Catch: java.lang.Throwable -> L7a
+            if (r6 == 0) goto L6c
+            monitor-exit(r0)     // Catch: java.lang.Throwable -> L7a
+            return
+        L6c:
+            r5.posted = r4     // Catch: java.lang.Throwable -> L7a
+            monitor-exit(r0)     // Catch: java.lang.Throwable -> L7a
+            android.os.Handler r6 = com.arizona.game.core.DualSenseTouchpad.UI
+            com.arizona.game.core.DualSenseTouchpad$$ExternalSyntheticLambda0 r0 = new com.arizona.game.core.DualSenseTouchpad$$ExternalSyntheticLambda0
+            r0.<init>()
+            r6.post(r0)
+            return
+        L7a:
+            r5 = move-exception
+            monitor-exit(r0)     // Catch: java.lang.Throwable -> L7a
+            throw r5
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.arizona.game.core.DualSenseTouchpad.enqueue(com.arizona.game.core.DualSenseTouchpad$Snapshot):void");
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void drain() {
         Snapshot pollFirst;
         while (true) {

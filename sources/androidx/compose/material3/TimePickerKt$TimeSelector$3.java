@@ -22,26 +22,22 @@ import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Intrinsics;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: TimePicker.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class TimePickerKt$TimeSelector$3 implements Function2<Composer, Integer, Unit> {
-    final /* synthetic */ long $contentColor;
-    final /* synthetic */ int $selection;
-    final /* synthetic */ TimePickerState $state;
-    final /* synthetic */ int $value;
+final class TimePickerKt$TimeSelector$3 implements Function2<Composer, Integer, Unit> {
+    final long $contentColor;
+    final int $selection;
+    final TimePickerState $state;
+    final int $value;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public TimePickerKt$TimeSelector$3(int i, TimePickerState timePickerState, int i2, long j) {
+    TimePickerKt$TimeSelector$3(int i, TimePickerState timePickerState, int i2, long j) {
         this.$selection = i;
         this.$state = timePickerState;
         this.$value = i2;
         this.$contentColor = j;
     }
 
-    @Override // kotlin.jvm.functions.Function2
-    public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    @Override
+    public Unit invoke(Composer composer, Integer num) {
         invoke(composer, num.intValue());
         return Unit.INSTANCE;
     }
@@ -93,8 +89,8 @@ public final class TimePickerKt$TimeSelector$3 implements Function2<Composer, In
         boolean changed = composer.changed(m3206numberContentDescriptiondSwYdS4);
         Object rememberedValue = composer.rememberedValue();
         if (changed || rememberedValue == Composer.Companion.getEmpty()) {
-            rememberedValue = new Function1() { // from class: androidx.compose.material3.TimePickerKt$TimeSelector$3$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function1
+            rememberedValue = new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return TimePickerKt$TimeSelector$3.invoke$lambda$2$lambda$1$lambda$0(m3206numberContentDescriptiondSwYdS4, (SemanticsPropertyReceiver) obj);
                 }
@@ -114,8 +110,7 @@ public final class TimePickerKt$TimeSelector$3 implements Function2<Composer, In
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invoke$lambda$2$lambda$1$lambda$0(String str, SemanticsPropertyReceiver semanticsPropertyReceiver) {
+    static final Unit invoke$lambda$2$lambda$1$lambda$0(String str, SemanticsPropertyReceiver semanticsPropertyReceiver) {
         SemanticsPropertiesKt.setContentDescription(semanticsPropertyReceiver, str);
         return Unit.INSTANCE;
     }

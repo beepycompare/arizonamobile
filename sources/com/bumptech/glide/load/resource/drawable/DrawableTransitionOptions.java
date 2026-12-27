@@ -4,7 +4,6 @@ import android.graphics.drawable.Drawable;
 import com.bumptech.glide.TransitionOptions;
 import com.bumptech.glide.request.transition.DrawableCrossFadeFactory;
 import com.bumptech.glide.request.transition.TransitionFactory;
-/* loaded from: classes4.dex */
 public final class DrawableTransitionOptions extends TransitionOptions<DrawableTransitionOptions, Drawable> {
     public static DrawableTransitionOptions withCrossFade() {
         return new DrawableTransitionOptions().crossFade();
@@ -42,12 +41,12 @@ public final class DrawableTransitionOptions extends TransitionOptions<DrawableT
         return crossFade(builder.build());
     }
 
-    @Override // com.bumptech.glide.TransitionOptions
+    @Override
     public boolean equals(Object obj) {
         return (obj instanceof DrawableTransitionOptions) && super.equals(obj);
     }
 
-    @Override // com.bumptech.glide.TransitionOptions
+    @Override
     public int hashCode() {
         return super.hashCode();
     }

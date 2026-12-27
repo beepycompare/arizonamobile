@@ -9,7 +9,6 @@ import androidx.appcompat.widget.AppCompatImageView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.mobile.R;
-/* loaded from: classes6.dex */
 public final class MessengerEmptyMessagesLayoutBinding implements ViewBinding {
     public final Button buttonNewChat;
     public final AppCompatImageView image;
@@ -21,7 +20,7 @@ public final class MessengerEmptyMessagesLayoutBinding implements ViewBinding {
         this.image = appCompatImageView;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public RelativeLayout getRoot() {
         return this.rootView;
     }

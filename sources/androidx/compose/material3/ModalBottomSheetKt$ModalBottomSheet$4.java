@@ -31,32 +31,27 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Intrinsics;
 import kotlinx.coroutines.CoroutineScope;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: ModalBottomSheet.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class ModalBottomSheetKt$ModalBottomSheet$4 implements Function2<Composer, Integer, Unit> {
-    final /* synthetic */ Function0<Unit> $animateToDismiss;
-    final /* synthetic */ long $containerColor;
-    final /* synthetic */ Function3<ColumnScope, Composer, Integer, Unit> $content;
-    final /* synthetic */ long $contentColor;
-    final /* synthetic */ Function2<Composer, Integer, WindowInsets> $contentWindowInsets;
-    final /* synthetic */ Function2<Composer, Integer, Unit> $dragHandle;
-    final /* synthetic */ Modifier $modifier;
-    final /* synthetic */ Animatable<Float, AnimationVector1D> $predictiveBackProgress;
-    final /* synthetic */ ModalBottomSheetProperties $properties;
-    final /* synthetic */ CoroutineScope $scope;
-    final /* synthetic */ long $scrimColor;
-    final /* synthetic */ Function1<Float, Unit> $settleToDismiss;
-    final /* synthetic */ Shape $shape;
-    final /* synthetic */ boolean $sheetGesturesEnabled;
-    final /* synthetic */ float $sheetMaxWidth;
-    final /* synthetic */ SheetState $sheetState;
-    final /* synthetic */ float $tonalElevation;
+final class ModalBottomSheetKt$ModalBottomSheet$4 implements Function2<Composer, Integer, Unit> {
+    final Function0<Unit> $animateToDismiss;
+    final long $containerColor;
+    final Function3<ColumnScope, Composer, Integer, Unit> $content;
+    final long $contentColor;
+    final Function2<Composer, Integer, WindowInsets> $contentWindowInsets;
+    final Function2<Composer, Integer, Unit> $dragHandle;
+    final Modifier $modifier;
+    final Animatable<Float, AnimationVector1D> $predictiveBackProgress;
+    final ModalBottomSheetProperties $properties;
+    final CoroutineScope $scope;
+    final long $scrimColor;
+    final Function1<Float, Unit> $settleToDismiss;
+    final Shape $shape;
+    final boolean $sheetGesturesEnabled;
+    final float $sheetMaxWidth;
+    final SheetState $sheetState;
+    final float $tonalElevation;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Multi-variable type inference failed */
-    public ModalBottomSheetKt$ModalBottomSheet$4(long j, Function0<Unit> function0, SheetState sheetState, ModalBottomSheetProperties modalBottomSheetProperties, Animatable<Float, AnimationVector1D> animatable, CoroutineScope coroutineScope, Function1<? super Float, Unit> function1, Modifier modifier, float f, boolean z, Shape shape, long j2, long j3, float f2, Function2<? super Composer, ? super Integer, Unit> function2, Function2<? super Composer, ? super Integer, ? extends WindowInsets> function22, Function3<? super ColumnScope, ? super Composer, ? super Integer, Unit> function3) {
+    ModalBottomSheetKt$ModalBottomSheet$4(long j, Function0<Unit> function0, SheetState sheetState, ModalBottomSheetProperties modalBottomSheetProperties, Animatable<Float, AnimationVector1D> animatable, CoroutineScope coroutineScope, Function1<? super Float, Unit> function1, Modifier modifier, float f, boolean z, Shape shape, long j2, long j3, float f2, Function2<? super Composer, ? super Integer, Unit> function2, Function2<? super Composer, ? super Integer, ? extends WindowInsets> function22, Function3<? super ColumnScope, ? super Composer, ? super Integer, Unit> function3) {
         this.$scrimColor = j;
         this.$animateToDismiss = function0;
         this.$sheetState = sheetState;
@@ -76,14 +71,13 @@ public final class ModalBottomSheetKt$ModalBottomSheet$4 implements Function2<Co
         this.$content = function3;
     }
 
-    @Override // kotlin.jvm.functions.Function2
-    public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    @Override
+    public Unit invoke(Composer composer, Integer num) {
         invoke(composer, num.intValue());
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invoke$lambda$1$lambda$0(SemanticsPropertyReceiver semanticsPropertyReceiver) {
+    static final Unit invoke$lambda$1$lambda$0(SemanticsPropertyReceiver semanticsPropertyReceiver) {
         SemanticsPropertiesKt.setTraversalGroup(semanticsPropertyReceiver, true);
         return Unit.INSTANCE;
     }
@@ -101,8 +95,8 @@ public final class ModalBottomSheetKt$ModalBottomSheet$4 implements Function2<Co
         ComposerKt.sourceInformationMarkerStart(composer, -26790293, "CC(remember):ModalBottomSheet.kt#9igjgp");
         Object rememberedValue = composer.rememberedValue();
         if (rememberedValue == Composer.Companion.getEmpty()) {
-            rememberedValue = new Function1() { // from class: androidx.compose.material3.ModalBottomSheetKt$ModalBottomSheet$4$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function1
+            rememberedValue = new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return ModalBottomSheetKt$ModalBottomSheet$4.invoke$lambda$1$lambda$0((SemanticsPropertyReceiver) obj);
                 }

@@ -7,28 +7,27 @@ import androidx.media3.extractor.SeekMap;
 import androidx.media3.extractor.SeekPoint;
 import androidx.media3.extractor.metadata.id3.MlltFrame;
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
-/* loaded from: classes3.dex */
 final class MlltSeeker implements Seeker {
     private final long durationUs;
     private final long[] referencePositions;
     private final long[] referenceTimesMs;
 
-    @Override // androidx.media3.extractor.mp3.Seeker
+    @Override
     public int getAverageBitrate() {
         return C.RATE_UNSET_INT;
     }
 
-    @Override // androidx.media3.extractor.mp3.Seeker
+    @Override
     public long getDataEndPosition() {
         return -1L;
     }
 
-    @Override // androidx.media3.extractor.mp3.Seeker
+    @Override
     public long getDataStartPosition() {
         return 0L;
     }
 
-    @Override // androidx.media3.extractor.SeekMap
+    @Override
     public boolean isSeekable() {
         return true;
     }
@@ -57,18 +56,18 @@ final class MlltSeeker implements Seeker {
         this.durationUs = j == C.TIME_UNSET ? Util.msToUs(jArr2[jArr2.length - 1]) : j;
     }
 
-    @Override // androidx.media3.extractor.SeekMap
+    @Override
     public SeekMap.SeekPoints getSeekPoints(long j) {
         Pair<Long, Long> linearlyInterpolate = linearlyInterpolate(Util.usToMs(Util.constrainValue(j, 0L, this.durationUs)), this.referenceTimesMs, this.referencePositions);
         return new SeekMap.SeekPoints(new SeekPoint(Util.msToUs(((Long) linearlyInterpolate.first).longValue()), ((Long) linearlyInterpolate.second).longValue()));
     }
 
-    @Override // androidx.media3.extractor.mp3.Seeker
+    @Override
     public long getTimeUs(long j) {
         return Util.msToUs(((Long) linearlyInterpolate(j, this.referencePositions, this.referenceTimesMs).second).longValue());
     }
 
-    @Override // androidx.media3.extractor.SeekMap
+    @Override
     public long getDurationUs() {
         return this.durationUs;
     }

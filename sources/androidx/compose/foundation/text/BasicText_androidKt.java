@@ -27,12 +27,10 @@ import kotlin.Unit;
 import kotlin.collections.CollectionsKt;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: BasicText.android.kt */
 @Metadata(d1 = {"\u0000L\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\t\u001a%\u0010\u0005\u001a\u00020\u00062\u0006\u0010\u0007\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\fH\u0001¢\u0006\u0002\u0010\r\u001a;\u0010\u0005\u001a\u00020\u00062\u0006\u0010\u0007\u001a\u00020\u000e2\u0006\u0010\t\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\f2\u0014\u0010\u000f\u001a\u0010\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00120\u0011\u0018\u00010\u0010H\u0001¢\u0006\u0002\u0010\u0013\u001a\u0010\u0010 \u001a\u00020\u00192\u0006\u0010!\u001a\u00020\u0015H\u0000\"\u0019\u0010\u0000\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00020\u0001¢\u0006\b\n\u0000\u001a\u0004\b\u0003\u0010\u0004\"\u000e\u0010\u0014\u001a\u00020\u0015X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010\u0016\u001a\u00020\u0015X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010\u0017\u001a\u00020\u0015X\u0082T¢\u0006\u0002\n\u0000\"\u0012\u0010\u0018\u001a\u0004\u0018\u00010\u0019X\u0082\u000e¢\u0006\u0004\n\u0002\u0010\u001a\"\u001a\u0010\u001b\u001a\u00020\u00198@X\u0081\u0004¢\u0006\f\u0012\u0004\b\u001c\u0010\u001d\u001a\u0004\b\u001e\u0010\u001f¨\u0006\""}, d2 = {"LocalBackgroundTextMeasurementExecutor", "Landroidx/compose/runtime/ProvidableCompositionLocal;", "Ljava/util/concurrent/Executor;", "getLocalBackgroundTextMeasurementExecutor", "()Landroidx/compose/runtime/ProvidableCompositionLocal;", "BackgroundTextMeasurement", "", "text", "", "style", "Landroidx/compose/ui/text/TextStyle;", "fontFamilyResolver", "Landroidx/compose/ui/text/font/FontFamily$Resolver;", "(Ljava/lang/String;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/font/FontFamily$Resolver;Landroidx/compose/runtime/Composer;I)V", "Landroidx/compose/ui/text/AnnotatedString;", "placeholders", "", "Landroidx/compose/ui/text/AnnotatedString$Range;", "Landroidx/compose/ui/text/Placeholder;", "(Landroidx/compose/ui/text/AnnotatedString;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/text/font/FontFamily$Resolver;Ljava/util/List;Landroidx/compose/runtime/Composer;I)V", "PrefetchTextMinimumCoreCount", "", "MinTextLengthThreshold", "MaxTextLengthThreshold", "backingCoreCountSatisfactory", "", "Ljava/lang/Boolean;", "coreCountSatisfactory", "getCoreCountSatisfactory$annotations", "()V", "getCoreCountSatisfactory", "()Z", "shouldPrefetch", "textLength", "foundation"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class BasicText_androidKt {
-    private static final ProvidableCompositionLocal<Executor> LocalBackgroundTextMeasurementExecutor = CompositionLocalKt.staticCompositionLocalOf(new Function0() { // from class: androidx.compose.foundation.text.BasicText_androidKt$$ExternalSyntheticLambda1
-        @Override // kotlin.jvm.functions.Function0
+    private static final ProvidableCompositionLocal<Executor> LocalBackgroundTextMeasurementExecutor = CompositionLocalKt.staticCompositionLocalOf(new Function0() {
+        @Override
         public final Object invoke() {
             return BasicText_androidKt.LocalBackgroundTextMeasurementExecutor$lambda$0();
         }
@@ -42,12 +40,11 @@ public final class BasicText_androidKt {
     private static final int PrefetchTextMinimumCoreCount = 4;
     private static Boolean backingCoreCountSatisfactory;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Executor LocalBackgroundTextMeasurementExecutor$lambda$0() {
+    static final Executor LocalBackgroundTextMeasurementExecutor$lambda$0() {
         return null;
     }
 
-    public static /* synthetic */ void getCoreCountSatisfactory$annotations() {
+    public static void getCoreCountSatisfactory$annotations() {
     }
 
     public static final ProvidableCompositionLocal<Executor> getLocalBackgroundTextMeasurementExecutor() {
@@ -78,8 +75,8 @@ public final class BasicText_androidKt {
             ComposerKt.sourceInformationMarkerEnd(composer);
             final Density density = (Density) consume3;
             try {
-                executor.execute(new Runnable() { // from class: androidx.compose.foundation.text.BasicText_androidKt$$ExternalSyntheticLambda2
-                    @Override // java.lang.Runnable
+                executor.execute(new Runnable() {
+                    @Override
                     public final void run() {
                         BasicText_androidKt.BackgroundTextMeasurement$lambda$0(TextStyle.this, layoutDirection, str, density, resolver);
                     }
@@ -94,8 +91,7 @@ public final class BasicText_androidKt {
         ComposerKt.sourceInformationMarkerEnd(composer);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void BackgroundTextMeasurement$lambda$0(TextStyle textStyle, LayoutDirection layoutDirection, String str, Density density, FontFamily.Resolver resolver) {
+    static final void BackgroundTextMeasurement$lambda$0(TextStyle textStyle, LayoutDirection layoutDirection, String str, Density density, FontFamily.Resolver resolver) {
         Trace.beginSection("BackgroundTextMeasurement");
         try {
             MutableSnapshot takeMutableSnapshot$default = Snapshot.Companion.takeMutableSnapshot$default(Snapshot.Companion, null, null, 3, null);
@@ -143,8 +139,8 @@ public final class BasicText_androidKt {
             ComposerKt.sourceInformationMarkerEnd(composer);
             final Density density = (Density) consume3;
             try {
-                executor.execute(new Runnable() { // from class: androidx.compose.foundation.text.BasicText_androidKt$$ExternalSyntheticLambda0
-                    @Override // java.lang.Runnable
+                executor.execute(new Runnable() {
+                    @Override
                     public final void run() {
                         BasicText_androidKt.BackgroundTextMeasurement$lambda$1(TextStyle.this, layoutDirection, list, annotatedString, density, resolver);
                     }
@@ -159,8 +155,7 @@ public final class BasicText_androidKt {
         ComposerKt.sourceInformationMarkerEnd(composer);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void BackgroundTextMeasurement$lambda$1(TextStyle textStyle, LayoutDirection layoutDirection, List list, AnnotatedString annotatedString, Density density, FontFamily.Resolver resolver) {
+    static final void BackgroundTextMeasurement$lambda$1(TextStyle textStyle, LayoutDirection layoutDirection, List list, AnnotatedString annotatedString, Density density, FontFamily.Resolver resolver) {
         Trace.beginSection("BackgroundTextMeasurement");
         try {
             MutableSnapshot takeMutableSnapshot$default = Snapshot.Companion.takeMutableSnapshot$default(Snapshot.Companion, null, null, 3, null);

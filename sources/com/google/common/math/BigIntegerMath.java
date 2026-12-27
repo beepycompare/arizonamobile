@@ -7,7 +7,6 @@ import java.math.RoundingMode;
 import java.util.ArrayList;
 import java.util.List;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class BigIntegerMath {
     static final int SQRT2_PRECOMPUTE_THRESHOLD = 256;
     static final BigInteger SQRT2_PRECOMPUTED_BITS = new BigInteger("16a09e667f3bcc908b2fb1366ea957d3e3adec17512775099da2f590b0667322a", 16);
@@ -61,11 +60,8 @@ public final class BigIntegerMath {
         return i;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: com.google.common.math.BigIntegerMath$1  reason: invalid class name */
-    /* loaded from: classes4.dex */
-    public static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$java$math$RoundingMode;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$java$math$RoundingMode;
 
         static {
             int[] iArr = new int[RoundingMode.values().length];
@@ -159,7 +155,6 @@ public final class BigIntegerMath {
         }
     }
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
     public static BigInteger sqrt(BigInteger x, RoundingMode mode) {
         MathPreconditions.checkNonNegative("x", x);
         if (fitsInLong(x)) {
@@ -220,33 +215,28 @@ public final class BigIntegerMath {
         return BigIntegerToDoubleRounder.INSTANCE.roundToDouble(x, mode);
     }
 
-    /* loaded from: classes4.dex */
     private static class BigIntegerToDoubleRounder extends ToDoubleRounder<BigInteger> {
         static final BigIntegerToDoubleRounder INSTANCE = new BigIntegerToDoubleRounder();
 
         private BigIntegerToDoubleRounder() {
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.math.ToDoubleRounder
+        @Override
         public double roundToDoubleArbitrarily(BigInteger bigInteger) {
             return DoubleUtils.bigToDouble(bigInteger);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.math.ToDoubleRounder
+        @Override
         public int sign(BigInteger bigInteger) {
             return bigInteger.signum();
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.math.ToDoubleRounder
+        @Override
         public BigInteger toX(double d, RoundingMode mode) {
             return DoubleMath.roundToBigInteger(d, mode);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.math.ToDoubleRounder
+        @Override
         public BigInteger minus(BigInteger a2, BigInteger b) {
             return a2.subtract(b);
         }

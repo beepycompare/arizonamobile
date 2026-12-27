@@ -3,7 +3,6 @@ package io.reactivex.internal.subscriptions;
 import io.reactivex.disposables.Disposable;
 import java.util.concurrent.atomic.AtomicReferenceArray;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class ArrayCompositeSubscription extends AtomicReferenceArray<Subscription> implements Disposable {
     private static final long serialVersionUID = 2746389416410565408L;
 
@@ -45,7 +44,7 @@ public final class ArrayCompositeSubscription extends AtomicReferenceArray<Subsc
         return subscription2;
     }
 
-    @Override // io.reactivex.disposables.Disposable
+    @Override
     public void dispose() {
         Subscription andSet;
         if (get(0) != SubscriptionHelper.CANCELLED) {
@@ -58,7 +57,7 @@ public final class ArrayCompositeSubscription extends AtomicReferenceArray<Subsc
         }
     }
 
-    @Override // io.reactivex.disposables.Disposable
+    @Override
     public boolean isDisposed() {
         return get(0) == SubscriptionHelper.CANCELLED;
     }

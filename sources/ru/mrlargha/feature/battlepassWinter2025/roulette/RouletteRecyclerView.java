@@ -12,34 +12,28 @@ import kotlin.Unit;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: RouletteRecyclerView.kt */
 @Metadata(d1 = {"\u0000D\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0003\u0018\u0000 \u00182\u00020\u0001:\u0001\u0018BA\b\u0007\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u0007\u0012\b\b\u0002\u0010\b\u001a\u00020\t\u0012\f\u0010\n\u001a\b\u0012\u0004\u0012\u00020\f0\u000b\u001a\u0002\b\u000f¢\u0006\u0004\b\r\u0010\u000eJ\u0006\u0010\u0012\u001a\u00020\fJ$\u0010\u0013\u001a\u00020\f2\u0006\u0010\u0014\u001a\u00020\t2\u0006\u0010\u0015\u001a\u00020\u00162\f\u0010\u0017\u001a\b\u0012\u0004\u0012\u00020\f0\u000bR\u000e\u0010\u0010\u001a\u00020\u0011X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0019"}, d2 = {"Lru/mrlargha/feature/battlepassWinter2025/roulette/RouletteRecyclerView;", "Landroidx/recyclerview/widget/RecyclerView;", "context", "Landroid/content/Context;", "isPremium", "", "attrs", "Landroid/util/AttributeSet;", "defStyleAttr", "", "onSellPrise", "Lkotlin/Function0;", "", "<init>", "(Landroid/content/Context;ZLandroid/util/AttributeSet;ILkotlin/jvm/functions/Function0;)V", "Lkotlin/jvm/JvmOverloads;", "rouletteAdapter", "Lru/mrlargha/feature/battlepassWinter2025/roulette/RouletteAdapter;", "notifyAdapter", "startRotation", "position", "prise", "Lru/mrlargha/feature/battlepassWinter2025/roulette/PriseModel;", "endScrolling", "Companion", "battle-pass"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class RouletteRecyclerView extends RecyclerView {
     public static final Companion Companion = new Companion(null);
     public static final int MAIN_POSITION = 2;
     private final RouletteAdapter rouletteAdapter;
 
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
     public RouletteRecyclerView(Context context, boolean z, AttributeSet attributeSet, Function0<Unit> onSellPrise) {
         this(context, z, attributeSet, 0, onSellPrise, 8, null);
         Intrinsics.checkNotNullParameter(context, "context");
         Intrinsics.checkNotNullParameter(onSellPrise, "onSellPrise");
     }
 
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
     public RouletteRecyclerView(Context context, boolean z, Function0<Unit> onSellPrise) {
         this(context, z, null, 0, onSellPrise, 12, null);
         Intrinsics.checkNotNullParameter(context, "context");
         Intrinsics.checkNotNullParameter(onSellPrise, "onSellPrise");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean _init_$lambda$0(View view, MotionEvent motionEvent) {
+    static final boolean _init_$lambda$0(View view, MotionEvent motionEvent) {
         return true;
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public RouletteRecyclerView(Context context, boolean z, AttributeSet attributeSet, int i, Function0<Unit> onSellPrise) {
         super(context, attributeSet, i);
         Intrinsics.checkNotNullParameter(context, "context");
@@ -51,15 +45,15 @@ public final class RouletteRecyclerView extends RecyclerView {
         rouletteAdapter.setPremium(z);
         new LinearSnapHelper().attachToRecyclerView(this);
         smoothScrollToPosition(2);
-        setOnTouchListener(new View.OnTouchListener() { // from class: ru.mrlargha.feature.battlepassWinter2025.roulette.RouletteRecyclerView$$ExternalSyntheticLambda0
-            @Override // android.view.View.OnTouchListener
+        setOnTouchListener(new View.OnTouchListener() {
+            @Override
             public final boolean onTouch(View view, MotionEvent motionEvent) {
                 return RouletteRecyclerView._init_$lambda$0(view, motionEvent);
             }
         });
     }
 
-    public /* synthetic */ RouletteRecyclerView(Context context, boolean z, AttributeSet attributeSet, int i, Function0 function0, int i2, DefaultConstructorMarker defaultConstructorMarker) {
+    public RouletteRecyclerView(Context context, boolean z, AttributeSet attributeSet, int i, Function0 function0, int i2, DefaultConstructorMarker defaultConstructorMarker) {
         this(context, z, (i2 & 4) != 0 ? null : attributeSet, (i2 & 8) != 0 ? 0 : i, function0);
     }
 
@@ -73,8 +67,8 @@ public final class RouletteRecyclerView extends RecyclerView {
         clearOnScrollListeners();
         setOnClickListener(null);
         smoothScrollToPosition(i);
-        addOnScrollListener(new RecyclerView.OnScrollListener() { // from class: ru.mrlargha.feature.battlepassWinter2025.roulette.RouletteRecyclerView$startRotation$1
-            @Override // androidx.recyclerview.widget.RecyclerView.OnScrollListener
+        addOnScrollListener(new RecyclerView.OnScrollListener() {
+            @Override
             public void onScrollStateChanged(RecyclerView recyclerView, int i2) {
                 Intrinsics.checkNotNullParameter(recyclerView, "recyclerView");
                 super.onScrollStateChanged(recyclerView, i2);
@@ -93,11 +87,9 @@ public final class RouletteRecyclerView extends RecyclerView {
         });
     }
 
-    /* compiled from: RouletteRecyclerView.kt */
     @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\b\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000¨\u0006\u0006"}, d2 = {"Lru/mrlargha/feature/battlepassWinter2025/roulette/RouletteRecyclerView$Companion;", "", "<init>", "()V", "MAIN_POSITION", "", "battle-pass"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

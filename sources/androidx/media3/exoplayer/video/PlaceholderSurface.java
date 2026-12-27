@@ -10,7 +10,6 @@ import androidx.media3.common.util.EGLSurfaceTexture;
 import androidx.media3.common.util.GlUtil;
 import androidx.media3.common.util.Log;
 import com.google.common.base.Preconditions;
-/* loaded from: classes3.dex */
 public final class PlaceholderSurface extends Surface {
     private static final String TAG = "PlaceholderSurface";
     private static int secureMode;
@@ -47,7 +46,7 @@ public final class PlaceholderSurface extends Surface {
         this.secure = z;
     }
 
-    @Override // android.view.Surface
+    @Override
     public void release() {
         super.release();
         synchronized (this.thread) {
@@ -70,9 +69,7 @@ public final class PlaceholderSurface extends Surface {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static class PlaceholderSurfaceThread extends HandlerThread implements Handler.Callback {
+    private static class PlaceholderSurfaceThread extends HandlerThread implements Handler.Callback {
         private static final int MSG_INIT = 1;
         private static final int MSG_RELEASE = 2;
         private EGLSurfaceTexture eglSurfaceTexture;
@@ -120,7 +117,7 @@ public final class PlaceholderSurface extends Surface {
             this.handler.sendEmptyMessage(2);
         }
 
-        @Override // android.os.Handler.Callback
+        @Override
         public boolean handleMessage(Message message) {
             int i = message.what;
             try {

@@ -36,11 +36,8 @@ import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlinx.coroutines.BuildersKt__Builders_commonKt;
 import kotlinx.coroutines.CoroutineScope;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: ModalBottomSheet.android.kt */
 @Metadata(d1 = {"\u0000\u008c\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0007\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0003\u0018\u00002\u00020\u00012\u00020\u0002:\u00017Ba\u0012\f\u0010\u0003\u001a\b\u0012\u0004\u0012\u00020\u00050\u0004\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\u0006\u0010\b\u001a\u00020\t\u0012\u0006\u0010\n\u001a\u00020\u000b\u0012\u0006\u0010\f\u001a\u00020\r\u0012\u0006\u0010\u000e\u001a\u00020\u000f\u0012\u0006\u0010\u0010\u001a\u00020\u0011\u0012\u0012\u0010\u0012\u001a\u000e\u0012\u0004\u0012\u00020\u0014\u0012\u0004\u0012\u00020\u00150\u0013\u0012\u0006\u0010\u0016\u001a\u00020\u0017¢\u0006\u0004\b\u0018\u0010\u0019J\u0010\u0010$\u001a\u00020\u00052\u0006\u0010\f\u001a\u00020\rH\u0002J&\u0010%\u001a\u00020\u00052\u0006\u0010&\u001a\u00020'2\u0011\u0010(\u001a\r\u0012\u0004\u0012\u00020\u00050\u0004¢\u0006\u0002\b)¢\u0006\u0002\u0010*J\u0010\u0010+\u001a\u00020\u00052\u0006\u0010,\u001a\u00020-H\u0002J3\u0010.\u001a\u00020\u00052\f\u0010\u0003\u001a\b\u0012\u0004\u0012\u00020\u00050\u00042\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\t2\u0006\u0010\f\u001a\u00020\r¢\u0006\u0004\b/\u00100J\u0006\u00101\u001a\u00020\u0005J\u0010\u00102\u001a\u0002032\u0006\u00104\u001a\u000205H\u0016J\b\u00106\u001a\u00020\u0005H\u0016R\u0014\u0010\u0003\u001a\b\u0012\u0004\u0012\u00020\u00050\u0004X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\b\u001a\u00020\tX\u0082\u000e¢\u0006\u0004\n\u0002\u0010\u001aR\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001b\u001a\u00020\u001cX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u001d\u001a\u00020\u001eX\u0082\u0004¢\u0006\u0004\n\u0002\u0010\u001fR\u0014\u0010 \u001a\u00020!8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\"\u0010#¨\u00068"}, d2 = {"Landroidx/compose/material3/ModalBottomSheetDialogWrapper;", "Landroidx/activity/ComponentDialog;", "Landroidx/compose/ui/platform/ViewRootForInspector;", "onDismissRequest", "Lkotlin/Function0;", "", "properties", "Landroidx/compose/material3/ModalBottomSheetProperties;", "contentColor", "Landroidx/compose/ui/graphics/Color;", "composeView", "Landroid/view/View;", "layoutDirection", "Landroidx/compose/ui/unit/LayoutDirection;", "density", "Landroidx/compose/ui/unit/Density;", "dialogId", "Ljava/util/UUID;", "predictiveBackProgress", "Landroidx/compose/animation/core/Animatable;", "", "Landroidx/compose/animation/core/AnimationVector1D;", "scope", "Lkotlinx/coroutines/CoroutineScope;", "<init>", "(Lkotlin/jvm/functions/Function0;Landroidx/compose/material3/ModalBottomSheetProperties;JLandroid/view/View;Landroidx/compose/ui/unit/LayoutDirection;Landroidx/compose/ui/unit/Density;Ljava/util/UUID;Landroidx/compose/animation/core/Animatable;Lkotlinx/coroutines/CoroutineScope;Lkotlin/jvm/internal/DefaultConstructorMarker;)V", "J", "dialogLayout", "Landroidx/compose/material3/ModalBottomSheetDialogLayout;", "maxSupportedElevation", "Landroidx/compose/ui/unit/Dp;", "F", "subCompositionView", "Landroidx/compose/ui/platform/AbstractComposeView;", "getSubCompositionView", "()Landroidx/compose/ui/platform/AbstractComposeView;", "setLayoutDirection", "setContent", "parentComposition", "Landroidx/compose/runtime/CompositionContext;", "children", "Landroidx/compose/runtime/Composable;", "(Landroidx/compose/runtime/CompositionContext;Lkotlin/jvm/functions/Function2;)V", "setSecurePolicy", "securePolicy", "Landroidx/compose/ui/window/SecureFlagPolicy;", "updateParameters", "updateParameters-9LQNqLg", "(Lkotlin/jvm/functions/Function0;Landroidx/compose/material3/ModalBottomSheetProperties;JLandroidx/compose/ui/unit/LayoutDirection;)V", "disposeComposition", "onTouchEvent", "", "event", "Landroid/view/MotionEvent;", "cancel", "PredictiveBackOnBackPressedCallback", "material3"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class ModalBottomSheetDialogWrapper extends ComponentDialog implements ViewRootForInspector {
+final class ModalBottomSheetDialogWrapper extends ComponentDialog implements ViewRootForInspector {
     private final View composeView;
     private long contentColor;
     private final ModalBottomSheetDialogLayout dialogLayout;
@@ -48,11 +45,9 @@ public final class ModalBottomSheetDialogWrapper extends ComponentDialog impleme
     private Function0<Unit> onDismissRequest;
     private ModalBottomSheetProperties properties;
 
-    /* compiled from: ModalBottomSheet.android.kt */
     @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes.dex */
-    public /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+    public class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
 
         static {
             int[] iArr = new int[LayoutDirection.values().length];
@@ -68,11 +63,11 @@ public final class ModalBottomSheetDialogWrapper extends ComponentDialog impleme
         }
     }
 
-    public /* synthetic */ ModalBottomSheetDialogWrapper(Function0 function0, ModalBottomSheetProperties modalBottomSheetProperties, long j, View view, LayoutDirection layoutDirection, Density density, UUID uuid, Animatable animatable, CoroutineScope coroutineScope, DefaultConstructorMarker defaultConstructorMarker) {
+    public ModalBottomSheetDialogWrapper(Function0 function0, ModalBottomSheetProperties modalBottomSheetProperties, long j, View view, LayoutDirection layoutDirection, Density density, UUID uuid, Animatable animatable, CoroutineScope coroutineScope, DefaultConstructorMarker defaultConstructorMarker) {
         this(function0, modalBottomSheetProperties, j, view, layoutDirection, density, uuid, animatable, coroutineScope);
     }
 
-    @Override // android.app.Dialog, android.content.DialogInterface
+    @Override
     public void cancel() {
     }
 
@@ -95,8 +90,8 @@ public final class ModalBottomSheetDialogWrapper extends ComponentDialog impleme
         modalBottomSheetDialogLayout.setTag(androidx.compose.ui.R.id.compose_view_saveable_id_tag, "Dialog:" + uuid);
         modalBottomSheetDialogLayout.setClipChildren(false);
         modalBottomSheetDialogLayout.setElevation(density.mo434toPx0680j_4(m8160constructorimpl));
-        modalBottomSheetDialogLayout.setOutlineProvider(new ViewOutlineProvider() { // from class: androidx.compose.material3.ModalBottomSheetDialogWrapper$1$2
-            @Override // android.view.ViewOutlineProvider
+        modalBottomSheetDialogLayout.setOutlineProvider(new ViewOutlineProvider() {
+            @Override
             public void getOutline(View view2, Outline outline) {
                 outline.setRect(0, 0, view2.getWidth(), view2.getHeight());
                 outline.setAlpha(0.0f);
@@ -113,21 +108,20 @@ public final class ModalBottomSheetDialogWrapper extends ComponentDialog impleme
         insetsController.setAppearanceLightStatusBars(isAppearanceLightStatusBars$material3 != null ? isAppearanceLightStatusBars$material3.booleanValue() : ModalBottomSheet_androidKt.m2702isDark8_81llA(this.contentColor));
         Boolean isAppearanceLightNavigationBars$material3 = this.properties.isAppearanceLightNavigationBars$material3();
         insetsController.setAppearanceLightNavigationBars(isAppearanceLightNavigationBars$material3 != null ? isAppearanceLightNavigationBars$material3.booleanValue() : ModalBottomSheet_androidKt.m2702isDark8_81llA(this.contentColor));
-        getOnBackPressedDispatcher().addCallback(this, new PredictiveBackOnBackPressedCallback(this.properties.getShouldDismissOnBackPress(), coroutineScope, animatable, new Function0() { // from class: androidx.compose.material3.ModalBottomSheetDialogWrapper$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function0
+        getOnBackPressedDispatcher().addCallback(this, new PredictiveBackOnBackPressedCallback(this.properties.getShouldDismissOnBackPress(), coroutineScope, animatable, new Function0() {
+            @Override
             public final Object invoke() {
                 return ModalBottomSheetDialogWrapper._init_$lambda$3(ModalBottomSheetDialogWrapper.this);
             }
         }));
     }
 
-    @Override // androidx.compose.ui.platform.ViewRootForInspector
+    @Override
     public AbstractComposeView getSubCompositionView() {
         return this.dialogLayout;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit _init_$lambda$3(ModalBottomSheetDialogWrapper modalBottomSheetDialogWrapper) {
+    static final Unit _init_$lambda$3(ModalBottomSheetDialogWrapper modalBottomSheetDialogWrapper) {
         modalBottomSheetDialogWrapper.onDismissRequest.invoke();
         return Unit.INSTANCE;
     }
@@ -155,7 +149,6 @@ public final class ModalBottomSheetDialogWrapper extends ComponentDialog impleme
         window.setFlags(shouldApplySecureFlag ? 8192 : -8193, 8192);
     }
 
-    /* renamed from: updateParameters-9LQNqLg  reason: not valid java name */
     public final void m2694updateParameters9LQNqLg(Function0<Unit> function0, ModalBottomSheetProperties modalBottomSheetProperties, long j, LayoutDirection layoutDirection) {
         this.onDismissRequest = function0;
         this.properties = modalBottomSheetProperties;
@@ -176,7 +169,7 @@ public final class ModalBottomSheetDialogWrapper extends ComponentDialog impleme
         this.dialogLayout.disposeComposition();
     }
 
-    @Override // android.app.Dialog
+    @Override
     public boolean onTouchEvent(MotionEvent motionEvent) {
         boolean onTouchEvent = super.onTouchEvent(motionEvent);
         if (onTouchEvent) {
@@ -185,11 +178,8 @@ public final class ModalBottomSheetDialogWrapper extends ComponentDialog impleme
         return onTouchEvent;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: ModalBottomSheet.android.kt */
     @Metadata(d1 = {"\u00008\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0007\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\b\f\n\u0002\u0018\u0002\n\u0002\b\u0004\b\u0002\u0018\u00002\u00020\u0001B9\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0012\u0010\u0006\u001a\u000e\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020\t0\u0007\u0012\f\u0010\n\u001a\b\u0012\u0004\u0012\u00020\f0\u000b¢\u0006\u0004\b\r\u0010\u000eJ\u0010\u0010\u0017\u001a\u00020\f2\u0006\u0010\u0018\u001a\u00020\u0019H\u0016J\u0010\u0010\u001a\u001a\u00020\f2\u0006\u0010\u0018\u001a\u00020\u0019H\u0016J\b\u0010\u001b\u001a\u00020\fH\u0016J\b\u0010\u001c\u001a\u00020\fH\u0016R\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010R\u001d\u0010\u0006\u001a\u000e\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020\t0\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0012R \u0010\n\u001a\b\u0012\u0004\u0012\u00020\f0\u000bX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0013\u0010\u0014\"\u0004\b\u0015\u0010\u0016¨\u0006\u001d"}, d2 = {"Landroidx/compose/material3/ModalBottomSheetDialogWrapper$PredictiveBackOnBackPressedCallback;", "Landroidx/activity/OnBackPressedCallback;", "isEnabled", "", "scope", "Lkotlinx/coroutines/CoroutineScope;", "predictiveBackProgress", "Landroidx/compose/animation/core/Animatable;", "", "Landroidx/compose/animation/core/AnimationVector1D;", "onDismissRequest", "Lkotlin/Function0;", "", "<init>", "(ZLkotlinx/coroutines/CoroutineScope;Landroidx/compose/animation/core/Animatable;Lkotlin/jvm/functions/Function0;)V", "getScope", "()Lkotlinx/coroutines/CoroutineScope;", "getPredictiveBackProgress", "()Landroidx/compose/animation/core/Animatable;", "getOnDismissRequest", "()Lkotlin/jvm/functions/Function0;", "setOnDismissRequest", "(Lkotlin/jvm/functions/Function0;)V", "handleOnBackStarted", "backEvent", "Landroidx/activity/BackEventCompat;", "handleOnBackProgressed", "handleOnBackPressed", "handleOnBackCancelled", "material3"}, k = 1, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes.dex */
-    public static final class PredictiveBackOnBackPressedCallback extends OnBackPressedCallback {
+    private static final class PredictiveBackOnBackPressedCallback extends OnBackPressedCallback {
         private Function0<Unit> onDismissRequest;
         private final Animatable<Float, AnimationVector1D> predictiveBackProgress;
         private final CoroutineScope scope;
@@ -217,22 +207,22 @@ public final class ModalBottomSheetDialogWrapper extends ComponentDialog impleme
             this.onDismissRequest = function0;
         }
 
-        @Override // androidx.activity.OnBackPressedCallback
+        @Override
         public void handleOnBackStarted(BackEventCompat backEventCompat) {
             BuildersKt__Builders_commonKt.launch$default(this.scope, null, null, new ModalBottomSheetDialogWrapper$PredictiveBackOnBackPressedCallback$handleOnBackStarted$1(this, backEventCompat, null), 3, null);
         }
 
-        @Override // androidx.activity.OnBackPressedCallback
+        @Override
         public void handleOnBackProgressed(BackEventCompat backEventCompat) {
             BuildersKt__Builders_commonKt.launch$default(this.scope, null, null, new ModalBottomSheetDialogWrapper$PredictiveBackOnBackPressedCallback$handleOnBackProgressed$1(this, backEventCompat, null), 3, null);
         }
 
-        @Override // androidx.activity.OnBackPressedCallback
+        @Override
         public void handleOnBackPressed() {
             this.onDismissRequest.invoke();
         }
 
-        @Override // androidx.activity.OnBackPressedCallback
+        @Override
         public void handleOnBackCancelled() {
             BuildersKt__Builders_commonKt.launch$default(this.scope, null, null, new ModalBottomSheetDialogWrapper$PredictiveBackOnBackPressedCallback$handleOnBackCancelled$1(this, null), 3, null);
         }

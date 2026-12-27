@@ -11,9 +11,7 @@ import androidx.constraintlayout.core.motion.utils.TypedValues;
 import kotlin.Metadata;
 import kotlin.math.MathKt;
 import kotlin.ranges.RangesKt;
-/* compiled from: NestedScrollInteropConnection.android.kt */
 @Metadata(d1 = {"\u0000>\n\u0000\n\u0002\u0010\u0007\n\u0000\n\u0002\u0010\b\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0015\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u001a\f\u0010\u0000\u001a\u00020\u0001*\u00020\u0001H\u0002\u001a\f\u0010\u0002\u001a\u00020\u0003*\u00020\u0001H\u0002\u001a\u0010\u0010\u0004\u001a\u00020\u00032\u0006\u0010\u0005\u001a\u00020\u0001H\u0000\u001a\f\u0010\u0006\u001a\u00020\u0001*\u00020\u0003H\u0002\u001a\f\u0010\u0007\u001a\u00020\u0001*\u00020\u0001H\u0002\u001a/\u0010\b\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u00032\u0006\u0010\u000b\u001a\u00020\u00032\u0006\u0010\f\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\tH\u0002¢\u0006\u0004\b\u000f\u0010\u0010\u001a\u0013\u0010\u0011\u001a\u00020\u0003*\u00020\u0012H\u0002¢\u0006\u0004\b\u0013\u0010\u0014\u001a\u001b\u0010\u0016\u001a\u00020\u0003*\u00020\u00192\u0006\u0010\u001a\u001a\u00020\u0001H\u0002¢\u0006\u0004\b\u001b\u0010\u001c\u001a\u0017\u0010\u001d\u001a\u00020\u001e2\b\b\u0002\u0010\u001f\u001a\u00020 H\u0007¢\u0006\u0002\u0010!\"\u000e\u0010\u0015\u001a\u00020\u0001X\u0082T¢\u0006\u0002\n\u0000\"\u0018\u0010\u0016\u001a\u00020\u0003*\u00020\t8BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b\u0017\u0010\u0018¨\u0006\""}, d2 = {"ceilAwayFromZero", "", "extractIntegerPixels", "", "composeToViewOffset", TypedValues.CycleType.S_WAVE_OFFSET, "reverseAxis", "toViewVelocity", "toOffset", "Landroidx/compose/ui/geometry/Offset;", "dx", "dy", "consumed", "", "available", "toOffset-moWRBKg", "(II[IJ)J", "toViewType", "Landroidx/compose/ui/input/nestedscroll/NestedScrollSource;", "toViewType-GyEprt8", "(I)I", "ScrollingAxesThreshold", "scrollAxes", "getScrollAxes-k-4lQ0M", "(J)I", "Landroidx/compose/ui/unit/Velocity;", "minFlingVelocity", "scrollAxes-sF-c-tU", "(JF)I", "rememberNestedScrollInteropConnection", "Landroidx/compose/ui/input/nestedscroll/NestedScrollConnection;", "hostView", "Landroid/view/View;", "(Landroid/view/View;Landroidx/compose/runtime/Composer;II)Landroidx/compose/ui/input/nestedscroll/NestedScrollConnection;", "ui"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class NestedScrollInteropConnectionKt {
     private static final float ScrollingAxesThreshold = 0.5f;
 
@@ -21,7 +19,6 @@ public final class NestedScrollInteropConnectionKt {
         return i * (-1.0f);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final float toViewVelocity(float f) {
         return f * (-1.0f);
     }
@@ -38,8 +35,6 @@ public final class NestedScrollInteropConnectionKt {
         return extractIntegerPixels(f) * (-1);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: toOffset-moWRBKg  reason: not valid java name */
     public static final long m7347toOffsetmoWRBKg(int i, int i2, int[] iArr, long j) {
         float coerceAtLeast;
         float coerceAtLeast2;
@@ -60,13 +55,10 @@ public final class NestedScrollInteropConnectionKt {
         return Offset.m5095constructorimpl((Float.floatToRawIntBits(coerceAtLeast) << 32) | (Float.floatToRawIntBits(coerceAtLeast2) & 4294967295L));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: toViewType-GyEprt8  reason: not valid java name */
     public static final int m7348toViewTypeGyEprt8(int i) {
         return !NestedScrollSource.m6542equalsimpl0(i, NestedScrollSource.Companion.m6554getUserInputWNlRxjI()) ? 1 : 0;
     }
 
-    /* renamed from: scrollAxes-sF-c-tU  reason: not valid java name */
     private static final int m7346scrollAxessFctU(long j, float f) {
         int i = Math.abs(Velocity.m8398getXimpl(j)) >= f ? 1 : 0;
         return Math.abs(Velocity.m8399getYimpl(j)) >= f ? i | 2 : i;
@@ -103,8 +95,6 @@ public final class NestedScrollInteropConnectionKt {
         return nestedScrollInteropConnection;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: getScrollAxes-k-4lQ0M  reason: not valid java name */
     public static final int m7345getScrollAxesk4lQ0M(long j) {
         int i = Math.abs(Float.intBitsToFloat((int) (j >> 32))) >= 0.5f ? 1 : 0;
         return Math.abs(Float.intBitsToFloat((int) (j & 4294967295L))) >= 0.5f ? i | 2 : i;

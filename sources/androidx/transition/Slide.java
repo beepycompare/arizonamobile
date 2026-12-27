@@ -13,21 +13,20 @@ import androidx.core.content.res.TypedArrayUtils;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import org.xmlpull.v1.XmlPullParser;
-/* loaded from: classes3.dex */
 public class Slide extends Visibility {
     private static final String PROPNAME_SCREEN_POSITION = "android:slide:screenPosition";
     private CalculateSlide mSlideCalculator;
     private int mSlideEdge;
     private static final TimeInterpolator sDecelerate = new DecelerateInterpolator();
     private static final TimeInterpolator sAccelerate = new AccelerateInterpolator();
-    private static final CalculateSlide sCalculateLeft = new CalculateSlideHorizontal() { // from class: androidx.transition.Slide.1
-        @Override // androidx.transition.Slide.CalculateSlide
+    private static final CalculateSlide sCalculateLeft = new CalculateSlideHorizontal() {
+        @Override
         public float getGoneX(ViewGroup viewGroup, View view) {
             return view.getTranslationX() - viewGroup.getWidth();
         }
     };
-    private static final CalculateSlide sCalculateStart = new CalculateSlideHorizontal() { // from class: androidx.transition.Slide.2
-        @Override // androidx.transition.Slide.CalculateSlide
+    private static final CalculateSlide sCalculateStart = new CalculateSlideHorizontal() {
+        @Override
         public float getGoneX(ViewGroup viewGroup, View view) {
             if (viewGroup.getLayoutDirection() == 1) {
                 return view.getTranslationX() + viewGroup.getWidth();
@@ -35,20 +34,20 @@ public class Slide extends Visibility {
             return view.getTranslationX() - viewGroup.getWidth();
         }
     };
-    private static final CalculateSlide sCalculateTop = new CalculateSlideVertical() { // from class: androidx.transition.Slide.3
-        @Override // androidx.transition.Slide.CalculateSlide
+    private static final CalculateSlide sCalculateTop = new CalculateSlideVertical() {
+        @Override
         public float getGoneY(ViewGroup viewGroup, View view) {
             return view.getTranslationY() - viewGroup.getHeight();
         }
     };
-    private static final CalculateSlide sCalculateRight = new CalculateSlideHorizontal() { // from class: androidx.transition.Slide.4
-        @Override // androidx.transition.Slide.CalculateSlide
+    private static final CalculateSlide sCalculateRight = new CalculateSlideHorizontal() {
+        @Override
         public float getGoneX(ViewGroup viewGroup, View view) {
             return view.getTranslationX() + viewGroup.getWidth();
         }
     };
-    private static final CalculateSlide sCalculateEnd = new CalculateSlideHorizontal() { // from class: androidx.transition.Slide.5
-        @Override // androidx.transition.Slide.CalculateSlide
+    private static final CalculateSlide sCalculateEnd = new CalculateSlideHorizontal() {
+        @Override
         public float getGoneX(ViewGroup viewGroup, View view) {
             if (viewGroup.getLayoutDirection() == 1) {
                 return view.getTranslationX() - viewGroup.getWidth();
@@ -56,48 +55,43 @@ public class Slide extends Visibility {
             return view.getTranslationX() + viewGroup.getWidth();
         }
     };
-    private static final CalculateSlide sCalculateBottom = new CalculateSlideVertical() { // from class: androidx.transition.Slide.6
-        @Override // androidx.transition.Slide.CalculateSlide
+    private static final CalculateSlide sCalculateBottom = new CalculateSlideVertical() {
+        @Override
         public float getGoneY(ViewGroup viewGroup, View view) {
             return view.getTranslationY() + viewGroup.getHeight();
         }
     };
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public interface CalculateSlide {
+    private interface CalculateSlide {
         float getGoneX(ViewGroup viewGroup, View view);
 
         float getGoneY(ViewGroup viewGroup, View view);
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes3.dex */
     public @interface GravityFlag {
     }
 
-    @Override // androidx.transition.Transition
+    @Override
     public boolean isSeekingSupported() {
         return true;
     }
 
-    /* loaded from: classes3.dex */
     private static abstract class CalculateSlideHorizontal implements CalculateSlide {
         private CalculateSlideHorizontal() {
         }
 
-        @Override // androidx.transition.Slide.CalculateSlide
+        @Override
         public float getGoneY(ViewGroup viewGroup, View view) {
             return view.getTranslationY();
         }
     }
 
-    /* loaded from: classes3.dex */
     private static abstract class CalculateSlideVertical implements CalculateSlide {
         private CalculateSlideVertical() {
         }
 
-        @Override // androidx.transition.Slide.CalculateSlide
+        @Override
         public float getGoneX(ViewGroup viewGroup, View view) {
             return view.getTranslationX();
         }
@@ -131,13 +125,13 @@ public class Slide extends Visibility {
         transitionValues.values.put(PROPNAME_SCREEN_POSITION, iArr);
     }
 
-    @Override // androidx.transition.Visibility, androidx.transition.Transition
+    @Override
     public void captureStartValues(TransitionValues transitionValues) {
         super.captureStartValues(transitionValues);
         captureValues(transitionValues);
     }
 
-    @Override // androidx.transition.Visibility, androidx.transition.Transition
+    @Override
     public void captureEndValues(TransitionValues transitionValues) {
         super.captureEndValues(transitionValues);
         captureValues(transitionValues);
@@ -169,7 +163,7 @@ public class Slide extends Visibility {
         return this.mSlideEdge;
     }
 
-    @Override // androidx.transition.Visibility
+    @Override
     public Animator onAppear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
         if (transitionValues2 == null) {
             return null;
@@ -180,7 +174,7 @@ public class Slide extends Visibility {
         return TranslationAnimationCreator.createAnimation(view, transitionValues2, iArr[0], iArr[1], this.mSlideCalculator.getGoneX(viewGroup, view), this.mSlideCalculator.getGoneY(viewGroup, view), translationX, translationY, sDecelerate, this);
     }
 
-    @Override // androidx.transition.Visibility
+    @Override
     public Animator onDisappear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
         if (transitionValues == null) {
             return null;

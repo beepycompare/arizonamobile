@@ -2,21 +2,14 @@ package androidx.paging;
 
 import java.util.concurrent.CancellationException;
 import kotlin.Metadata;
-import kotlin.ResultKt;
-import kotlin.Unit;
 import kotlin.coroutines.Continuation;
-import kotlin.coroutines.intrinsics.IntrinsicsKt;
-import kotlin.coroutines.jvm.internal.Boxing;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-import kotlinx.coroutines.CoroutineScopeKt;
 import kotlinx.coroutines.Job;
 import kotlinx.coroutines.sync.Mutex;
 import kotlinx.coroutines.sync.MutexKt;
-/* compiled from: SingleRunner.kt */
 @Metadata(d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\b\u0000\u0018\u0000 \u00122\u00020\u0001:\u0003\u0010\u0011\u0012B\u0011\u0012\b\b\u0002\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J6\u0010\b\u001a\u00020\t2\b\b\u0002\u0010\n\u001a\u00020\u000b2\u001c\u0010\f\u001a\u0018\b\u0001\u0012\n\u0012\b\u0012\u0004\u0012\u00020\t0\u000e\u0012\u0006\u0012\u0004\u0018\u00010\u00010\rH\u0086@¢\u0006\u0002\u0010\u000fR\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0013"}, d2 = {"Landroidx/paging/SingleRunner;", "", "cancelPreviousInEqualPriority", "", "<init>", "(Z)V", "holder", "Landroidx/paging/SingleRunner$Holder;", "runInIsolation", "", "priority", "", "block", "Lkotlin/Function1;", "Lkotlin/coroutines/Continuation;", "(ILkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "CancelIsolatedRunnerException", "Holder", "Companion", "paging-common"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class SingleRunner {
     public static final Companion Companion = new Companion(null);
     public static final int DEFAULT_PRIORITY = 0;
@@ -30,82 +23,86 @@ public final class SingleRunner {
         this.holder = new Holder(this, z);
     }
 
-    public /* synthetic */ SingleRunner(boolean z, int i, DefaultConstructorMarker defaultConstructorMarker) {
+    public SingleRunner(boolean z, int i, DefaultConstructorMarker defaultConstructorMarker) {
         this((i & 1) != 0 ? true : z);
     }
 
-    public static /* synthetic */ Object runInIsolation$default(SingleRunner singleRunner, int i, Function1 function1, Continuation continuation, int i2, Object obj) {
+    public static Object runInIsolation$default(SingleRunner singleRunner, int i, Function1 function1, Continuation continuation, int i2, Object obj) {
         if ((i2 & 1) != 0) {
             i = 0;
         }
         return singleRunner.runInIsolation(i, function1, continuation);
     }
 
-    /* JADX WARN: Can't wrap try/catch for region: R(9:1|(2:3|(7:5|6|7|(1:(1:10)(2:16|17))(3:18|19|(1:21))|11|12|13))|26|6|7|(0)(0)|11|12|13) */
-    /* JADX WARN: Code restructure failed: missing block: B:13:0x002a, code lost:
-        r5 = move-exception;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:22:0x004c, code lost:
-        if (r5.getRunner() != r4) goto L25;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:25:0x0051, code lost:
-        throw r5;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0024  */
-    /* JADX WARN: Removed duplicated region for block: B:17:0x0034  */
-    /* JADX WARN: Type inference failed for: r4v7 */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final Object runInIsolation(int i, Function1<? super Continuation<? super Unit>, ? extends Object> function1, Continuation<? super Unit> continuation) {
-        SingleRunner$runInIsolation$1 singleRunner$runInIsolation$1;
-        int i2;
-        if (continuation instanceof SingleRunner$runInIsolation$1) {
-            singleRunner$runInIsolation$1 = (SingleRunner$runInIsolation$1) continuation;
-            if ((singleRunner$runInIsolation$1.label & Integer.MIN_VALUE) != 0) {
-                singleRunner$runInIsolation$1.label -= Integer.MIN_VALUE;
-                Object obj = singleRunner$runInIsolation$1.result;
-                Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                i2 = singleRunner$runInIsolation$1.label;
-                if (i2 != 0) {
-                    ResultKt.throwOnFailure(obj);
-                    singleRunner$runInIsolation$1.label = 1;
-                    Object coroutineScope = CoroutineScopeKt.coroutineScope(new SingleRunner$runInIsolation$2(this, i, function1, null), singleRunner$runInIsolation$1);
-                    this = coroutineScope;
-                    if (coroutineScope == coroutine_suspended) {
-                        return coroutine_suspended;
-                    }
-                } else if (i2 != 1) {
-                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                } else {
-                    ResultKt.throwOnFailure(obj);
-                    this = this;
-                }
-                return Unit.INSTANCE;
-            }
-        }
-        singleRunner$runInIsolation$1 = new SingleRunner$runInIsolation$1(this, continuation);
-        Object obj2 = singleRunner$runInIsolation$1.result;
-        Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i2 = singleRunner$runInIsolation$1.label;
-        if (i2 != 0) {
-        }
-        return Unit.INSTANCE;
+    public final java.lang.Object runInIsolation(int r5, kotlin.jvm.functions.Function1<? super kotlin.coroutines.Continuation<? super kotlin.Unit>, ? extends java.lang.Object> r6, kotlin.coroutines.Continuation<? super kotlin.Unit> r7) {
+        /*
+            r4 = this;
+            boolean r0 = r7 instanceof androidx.paging.SingleRunner$runInIsolation$1
+            if (r0 == 0) goto L14
+            r0 = r7
+            androidx.paging.SingleRunner$runInIsolation$1 r0 = (androidx.paging.SingleRunner$runInIsolation$1) r0
+            int r1 = r0.label
+            r2 = -2147483648(0xffffffff80000000, float:-0.0)
+            r1 = r1 & r2
+            if (r1 == 0) goto L14
+            int r7 = r0.label
+            int r7 = r7 - r2
+            r0.label = r7
+            goto L19
+        L14:
+            androidx.paging.SingleRunner$runInIsolation$1 r0 = new androidx.paging.SingleRunner$runInIsolation$1
+            r0.<init>(r4, r7)
+        L19:
+            java.lang.Object r7 = r0.result
+            java.lang.Object r1 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            int r2 = r0.label
+            r3 = 1
+            if (r2 == 0) goto L34
+            if (r2 != r3) goto L2c
+            kotlin.ResultKt.throwOnFailure(r7)     // Catch: androidx.paging.SingleRunner.CancelIsolatedRunnerException -> L2a
+            goto L4e
+        L2a:
+            r5 = move-exception
+            goto L48
+        L2c:
+            java.lang.IllegalStateException r4 = new java.lang.IllegalStateException
+            java.lang.String r5 = "call to 'resume' before 'invoke' with coroutine"
+            r4.<init>(r5)
+            throw r4
+        L34:
+            kotlin.ResultKt.throwOnFailure(r7)
+            androidx.paging.SingleRunner$runInIsolation$2 r7 = new androidx.paging.SingleRunner$runInIsolation$2     // Catch: androidx.paging.SingleRunner.CancelIsolatedRunnerException -> L2a
+            r2 = 0
+            r7.<init>(r4, r5, r6, r2)     // Catch: androidx.paging.SingleRunner.CancelIsolatedRunnerException -> L2a
+            kotlin.jvm.functions.Function2 r7 = (kotlin.jvm.functions.Function2) r7     // Catch: androidx.paging.SingleRunner.CancelIsolatedRunnerException -> L2a
+            r0.label = r3     // Catch: androidx.paging.SingleRunner.CancelIsolatedRunnerException -> L2a
+            java.lang.Object r4 = kotlinx.coroutines.CoroutineScopeKt.coroutineScope(r7, r0)     // Catch: androidx.paging.SingleRunner.CancelIsolatedRunnerException -> L2a
+            if (r4 != r1) goto L4e
+            return r1
+        L48:
+            androidx.paging.SingleRunner r6 = r5.getRunner()
+            if (r6 != r4) goto L51
+        L4e:
+            kotlin.Unit r4 = kotlin.Unit.INSTANCE
+            return r4
+        L51:
+            throw r5
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.paging.SingleRunner.runInIsolation(int, kotlin.jvm.functions.Function1, kotlin.coroutines.Continuation):java.lang.Object");
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: SingleRunner.kt */
     @Metadata(d1 = {"\u0000\u0016\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\b\u0002\u0018\u00002\u00060\u0001j\u0002`\u0002B\u000f\u0012\u0006\u0010\u0003\u001a\u00020\u0004¢\u0006\u0004\b\u0005\u0010\u0006R\u0011\u0010\u0003\u001a\u00020\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\b¨\u0006\t"}, d2 = {"Landroidx/paging/SingleRunner$CancelIsolatedRunnerException;", "Ljava/util/concurrent/CancellationException;", "Lkotlinx/coroutines/CancellationException;", "runner", "Landroidx/paging/SingleRunner;", "<init>", "(Landroidx/paging/SingleRunner;)V", "getRunner", "()Landroidx/paging/SingleRunner;", "paging-common"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public static final class CancelIsolatedRunnerException extends CancellationException {
+    private static final class CancelIsolatedRunnerException extends CancellationException {
         private final SingleRunner runner;
 
         public final SingleRunner getRunner() {
             return this.runner;
         }
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         public CancelIsolatedRunnerException(SingleRunner runner) {
             super("Cancelled isolated runner");
             Intrinsics.checkNotNullParameter(runner, "runner");
@@ -113,11 +110,8 @@ public final class SingleRunner {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: SingleRunner.kt */
     @Metadata(d1 = {"\u00004\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0005\n\u0002\u0010\u0002\n\u0002\b\u0002\b\u0002\u0018\u00002\u00020\u0001B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u001e\u0010\u000e\u001a\u00020\u00052\u0006\u0010\u000f\u001a\u00020\r2\u0006\u0010\u0010\u001a\u00020\u000bH\u0086@¢\u0006\u0002\u0010\u0011J\u0016\u0010\u0012\u001a\u00020\u00132\u0006\u0010\u0010\u001a\u00020\u000bH\u0086@¢\u0006\u0002\u0010\u0014R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\n\u001a\u0004\u0018\u00010\u000bX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\u0015"}, d2 = {"Landroidx/paging/SingleRunner$Holder;", "", "singleRunner", "Landroidx/paging/SingleRunner;", "cancelPreviousInEqualPriority", "", "<init>", "(Landroidx/paging/SingleRunner;Z)V", "mutex", "Lkotlinx/coroutines/sync/Mutex;", "previous", "Lkotlinx/coroutines/Job;", "previousPriority", "", "tryEnqueue", "priority", "job", "(ILkotlinx/coroutines/Job;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "onFinish", "", "(Lkotlinx/coroutines/Job;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "paging-common"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public static final class Holder {
+    private static final class Holder {
         private final boolean cancelPreviousInEqualPriority;
         private final Mutex mutex;
         private Job previous;
@@ -131,184 +125,196 @@ public final class SingleRunner {
             this.mutex = MutexKt.Mutex$default(false, 1, null);
         }
 
-        /* JADX WARN: Code restructure failed: missing block: B:36:0x0081, code lost:
-            r11.cancel((java.util.concurrent.CancellationException) new androidx.paging.SingleRunner.CancelIsolatedRunnerException(r8.singleRunner));
-         */
-        /* JADX WARN: Multi-variable type inference failed */
-        /* JADX WARN: Removed duplicated region for block: B:10:0x0026  */
-        /* JADX WARN: Removed duplicated region for block: B:20:0x0052  */
-        /* JADX WARN: Removed duplicated region for block: B:38:0x008f A[Catch: all -> 0x0039, TryCatch #0 {all -> 0x0039, blocks: (B:13:0x0034, B:43:0x00a0, B:44:0x00a4, B:24:0x0068, B:26:0x006c, B:28:0x0072, B:31:0x0078, B:36:0x0081, B:38:0x008f), top: B:49:0x0024 }] */
-        /* JADX WARN: Type inference failed for: r10v0, types: [kotlinx.coroutines.Job, java.lang.Object] */
-        /* JADX WARN: Type inference failed for: r10v1, types: [kotlinx.coroutines.sync.Mutex] */
-        /* JADX WARN: Type inference failed for: r10v13 */
-        /* JADX WARN: Type inference failed for: r10v14 */
-        /* JADX WARN: Type inference failed for: r10v4, types: [kotlinx.coroutines.sync.Mutex] */
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        public final Object tryEnqueue(int i, Job job, Continuation<? super Boolean> continuation) {
-            SingleRunner$Holder$tryEnqueue$1 singleRunner$Holder$tryEnqueue$1;
-            int i2;
-            boolean z;
-            Job job2;
-            Mutex mutex;
-            Job job3;
-            Job job4;
-            int i3;
-            try {
-                if (continuation instanceof SingleRunner$Holder$tryEnqueue$1) {
-                    singleRunner$Holder$tryEnqueue$1 = (SingleRunner$Holder$tryEnqueue$1) continuation;
-                    if ((singleRunner$Holder$tryEnqueue$1.label & Integer.MIN_VALUE) != 0) {
-                        singleRunner$Holder$tryEnqueue$1.label -= Integer.MIN_VALUE;
-                        Object obj = singleRunner$Holder$tryEnqueue$1.result;
-                        Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                        i2 = singleRunner$Holder$tryEnqueue$1.label;
-                        z = true;
-                        if (i2 != 0) {
-                            ResultKt.throwOnFailure(obj);
-                            Mutex mutex2 = this.mutex;
-                            singleRunner$Holder$tryEnqueue$1.L$0 = job;
-                            singleRunner$Holder$tryEnqueue$1.L$1 = mutex2;
-                            singleRunner$Holder$tryEnqueue$1.I$0 = i;
-                            singleRunner$Holder$tryEnqueue$1.label = 1;
-                            if (mutex2.lock(null, singleRunner$Holder$tryEnqueue$1) != coroutine_suspended) {
-                                job2 = job;
-                                mutex = mutex2;
-                            }
-                            return coroutine_suspended;
-                        } else if (i2 != 1) {
-                            if (i2 == 2) {
-                                i = singleRunner$Holder$tryEnqueue$1.I$0;
-                                Mutex mutex3 = (Mutex) singleRunner$Holder$tryEnqueue$1.L$1;
-                                job4 = (Job) singleRunner$Holder$tryEnqueue$1.L$0;
-                                ResultKt.throwOnFailure(obj);
-                                mutex = mutex3;
-                                job2 = job4;
-                                this.previous = job2;
-                                this.previousPriority = i;
-                                job = mutex;
-                                return Boxing.boxBoolean(z);
-                            }
-                            throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                        } else {
-                            i = singleRunner$Holder$tryEnqueue$1.I$0;
-                            mutex = (Mutex) singleRunner$Holder$tryEnqueue$1.L$1;
-                            job2 = (Job) singleRunner$Holder$tryEnqueue$1.L$0;
-                            ResultKt.throwOnFailure(obj);
-                        }
-                        job3 = this.previous;
-                        if (job3 != null && job3.isActive() && (i3 = this.previousPriority) >= i && (i3 != i || !this.cancelPreviousInEqualPriority)) {
-                            z = false;
-                            job = mutex;
-                            return Boxing.boxBoolean(z);
-                        }
-                        if (job3 != null) {
-                            singleRunner$Holder$tryEnqueue$1.L$0 = job2;
-                            singleRunner$Holder$tryEnqueue$1.L$1 = mutex;
-                            singleRunner$Holder$tryEnqueue$1.I$0 = i;
-                            singleRunner$Holder$tryEnqueue$1.label = 2;
-                            if (job3.join(singleRunner$Holder$tryEnqueue$1) != coroutine_suspended) {
-                                job4 = job2;
-                                mutex = mutex;
-                                job2 = job4;
-                            }
-                            return coroutine_suspended;
-                        }
-                        this.previous = job2;
-                        this.previousPriority = i;
-                        job = mutex;
-                        return Boxing.boxBoolean(z);
-                    }
-                }
-                if (i2 != 0) {
-                }
-                job3 = this.previous;
-                if (job3 != null) {
-                    z = false;
-                    job = mutex;
-                    return Boxing.boxBoolean(z);
-                }
-                if (job3 != null) {
-                }
-                this.previous = job2;
-                this.previousPriority = i;
-                job = mutex;
-                return Boxing.boxBoolean(z);
-            } finally {
-                job.unlock(null);
-            }
-            singleRunner$Holder$tryEnqueue$1 = new SingleRunner$Holder$tryEnqueue$1(this, continuation);
-            Object obj2 = singleRunner$Holder$tryEnqueue$1.result;
-            Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-            i2 = singleRunner$Holder$tryEnqueue$1.label;
-            z = true;
+        public final java.lang.Object tryEnqueue(int r9, kotlinx.coroutines.Job r10, kotlin.coroutines.Continuation<? super java.lang.Boolean> r11) {
+            /*
+                r8 = this;
+                boolean r0 = r11 instanceof androidx.paging.SingleRunner$Holder$tryEnqueue$1
+                if (r0 == 0) goto L14
+                r0 = r11
+                androidx.paging.SingleRunner$Holder$tryEnqueue$1 r0 = (androidx.paging.SingleRunner$Holder$tryEnqueue$1) r0
+                int r1 = r0.label
+                r2 = -2147483648(0xffffffff80000000, float:-0.0)
+                r1 = r1 & r2
+                if (r1 == 0) goto L14
+                int r11 = r0.label
+                int r11 = r11 - r2
+                r0.label = r11
+                goto L19
+            L14:
+                androidx.paging.SingleRunner$Holder$tryEnqueue$1 r0 = new androidx.paging.SingleRunner$Holder$tryEnqueue$1
+                r0.<init>(r8, r11)
+            L19:
+                java.lang.Object r11 = r0.result
+                java.lang.Object r1 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+                int r2 = r0.label
+                r3 = 2
+                r4 = 0
+                r5 = 1
+                if (r2 == 0) goto L52
+                if (r2 == r5) goto L44
+                if (r2 != r3) goto L3c
+                int r9 = r0.I$0
+                java.lang.Object r10 = r0.L$1
+                kotlinx.coroutines.sync.Mutex r10 = (kotlinx.coroutines.sync.Mutex) r10
+                java.lang.Object r0 = r0.L$0
+                kotlinx.coroutines.Job r0 = (kotlinx.coroutines.Job) r0
+                kotlin.ResultKt.throwOnFailure(r11)     // Catch: java.lang.Throwable -> L39
+                goto L9f
+            L39:
+                r8 = move-exception
+                goto Lac
+            L3c:
+                java.lang.IllegalStateException r8 = new java.lang.IllegalStateException
+                java.lang.String r9 = "call to 'resume' before 'invoke' with coroutine"
+                r8.<init>(r9)
+                throw r8
+            L44:
+                int r9 = r0.I$0
+                java.lang.Object r10 = r0.L$1
+                kotlinx.coroutines.sync.Mutex r10 = (kotlinx.coroutines.sync.Mutex) r10
+                java.lang.Object r2 = r0.L$0
+                kotlinx.coroutines.Job r2 = (kotlinx.coroutines.Job) r2
+                kotlin.ResultKt.throwOnFailure(r11)
+                goto L68
+            L52:
+                kotlin.ResultKt.throwOnFailure(r11)
+                kotlinx.coroutines.sync.Mutex r11 = r8.mutex
+                r0.L$0 = r10
+                r0.L$1 = r11
+                r0.I$0 = r9
+                r0.label = r5
+                java.lang.Object r2 = r11.lock(r4, r0)
+                if (r2 != r1) goto L66
+                goto L9d
+            L66:
+                r2 = r10
+                r10 = r11
+            L68:
+                kotlinx.coroutines.Job r11 = r8.previous     // Catch: java.lang.Throwable -> L39
+                if (r11 == 0) goto L7f
+                boolean r6 = r11.isActive()     // Catch: java.lang.Throwable -> L39
+                if (r6 == 0) goto L7f
+                int r6 = r8.previousPriority     // Catch: java.lang.Throwable -> L39
+                if (r6 < r9) goto L7f
+                if (r6 != r9) goto L7d
+                boolean r6 = r8.cancelPreviousInEqualPriority     // Catch: java.lang.Throwable -> L39
+                if (r6 == 0) goto L7d
+                goto L7f
+            L7d:
+                r5 = 0
+                goto La4
+            L7f:
+                if (r11 == 0) goto L8d
+                androidx.paging.SingleRunner$CancelIsolatedRunnerException r6 = new androidx.paging.SingleRunner$CancelIsolatedRunnerException     // Catch: java.lang.Throwable -> L39
+                androidx.paging.SingleRunner r7 = r8.singleRunner     // Catch: java.lang.Throwable -> L39
+                r6.<init>(r7)     // Catch: java.lang.Throwable -> L39
+                java.util.concurrent.CancellationException r6 = (java.util.concurrent.CancellationException) r6     // Catch: java.lang.Throwable -> L39
+                r11.cancel(r6)     // Catch: java.lang.Throwable -> L39
+            L8d:
+                if (r11 == 0) goto La0
+                r0.L$0 = r2     // Catch: java.lang.Throwable -> L39
+                r0.L$1 = r10     // Catch: java.lang.Throwable -> L39
+                r0.I$0 = r9     // Catch: java.lang.Throwable -> L39
+                r0.label = r3     // Catch: java.lang.Throwable -> L39
+                java.lang.Object r11 = r11.join(r0)     // Catch: java.lang.Throwable -> L39
+                if (r11 != r1) goto L9e
+            L9d:
+                return r1
+            L9e:
+                r0 = r2
+            L9f:
+                r2 = r0
+            La0:
+                r8.previous = r2     // Catch: java.lang.Throwable -> L39
+                r8.previousPriority = r9     // Catch: java.lang.Throwable -> L39
+            La4:
+                java.lang.Boolean r8 = kotlin.coroutines.jvm.internal.Boxing.boxBoolean(r5)     // Catch: java.lang.Throwable -> L39
+                r10.unlock(r4)
+                return r8
+            Lac:
+                r10.unlock(r4)
+                throw r8
+            */
+            throw new UnsupportedOperationException("Method not decompiled: androidx.paging.SingleRunner.Holder.tryEnqueue(int, kotlinx.coroutines.Job, kotlin.coroutines.Continuation):java.lang.Object");
         }
 
-        /* JADX WARN: Removed duplicated region for block: B:10:0x0025  */
-        /* JADX WARN: Removed duplicated region for block: B:14:0x003d  */
-        /* JADX WARN: Removed duplicated region for block: B:19:0x0053 A[Catch: all -> 0x005d, TryCatch #0 {all -> 0x005d, blocks: (B:17:0x004f, B:19:0x0053, B:20:0x0055), top: B:26:0x004f }] */
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        public final Object onFinish(Job job, Continuation<? super Unit> continuation) {
-            SingleRunner$Holder$onFinish$1 singleRunner$Holder$onFinish$1;
-            int i;
-            Mutex mutex;
-            try {
-                if (continuation instanceof SingleRunner$Holder$onFinish$1) {
-                    singleRunner$Holder$onFinish$1 = (SingleRunner$Holder$onFinish$1) continuation;
-                    if ((singleRunner$Holder$onFinish$1.label & Integer.MIN_VALUE) != 0) {
-                        singleRunner$Holder$onFinish$1.label -= Integer.MIN_VALUE;
-                        Object obj = singleRunner$Holder$onFinish$1.result;
-                        Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                        i = singleRunner$Holder$onFinish$1.label;
-                        if (i != 0) {
-                            ResultKt.throwOnFailure(obj);
-                            mutex = this.mutex;
-                            singleRunner$Holder$onFinish$1.L$0 = job;
-                            singleRunner$Holder$onFinish$1.L$1 = mutex;
-                            singleRunner$Holder$onFinish$1.label = 1;
-                            if (mutex.lock(null, singleRunner$Holder$onFinish$1) == coroutine_suspended) {
-                                return coroutine_suspended;
-                            }
-                        } else if (i != 1) {
-                            throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                        } else {
-                            ResultKt.throwOnFailure(obj);
-                            mutex = (Mutex) singleRunner$Holder$onFinish$1.L$1;
-                            job = (Job) singleRunner$Holder$onFinish$1.L$0;
-                        }
-                        if (job == this.previous) {
-                            this.previous = null;
-                        }
-                        Unit unit = Unit.INSTANCE;
-                        mutex.unlock(null);
-                        return Unit.INSTANCE;
-                    }
-                }
-                if (job == this.previous) {
-                }
-                Unit unit2 = Unit.INSTANCE;
-                mutex.unlock(null);
-                return Unit.INSTANCE;
-            } catch (Throwable th) {
-                mutex.unlock(null);
-                throw th;
-            }
-            singleRunner$Holder$onFinish$1 = new SingleRunner$Holder$onFinish$1(this, continuation);
-            Object obj2 = singleRunner$Holder$onFinish$1.result;
-            Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-            i = singleRunner$Holder$onFinish$1.label;
-            if (i != 0) {
-            }
+        public final java.lang.Object onFinish(kotlinx.coroutines.Job r6, kotlin.coroutines.Continuation<? super kotlin.Unit> r7) {
+            /*
+                r5 = this;
+                boolean r0 = r7 instanceof androidx.paging.SingleRunner$Holder$onFinish$1
+                if (r0 == 0) goto L14
+                r0 = r7
+                androidx.paging.SingleRunner$Holder$onFinish$1 r0 = (androidx.paging.SingleRunner$Holder$onFinish$1) r0
+                int r1 = r0.label
+                r2 = -2147483648(0xffffffff80000000, float:-0.0)
+                r1 = r1 & r2
+                if (r1 == 0) goto L14
+                int r7 = r0.label
+                int r7 = r7 - r2
+                r0.label = r7
+                goto L19
+            L14:
+                androidx.paging.SingleRunner$Holder$onFinish$1 r0 = new androidx.paging.SingleRunner$Holder$onFinish$1
+                r0.<init>(r5, r7)
+            L19:
+                java.lang.Object r7 = r0.result
+                java.lang.Object r1 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+                int r2 = r0.label
+                r3 = 1
+                r4 = 0
+                if (r2 == 0) goto L3d
+                if (r2 != r3) goto L35
+                java.lang.Object r6 = r0.L$1
+                kotlinx.coroutines.sync.Mutex r6 = (kotlinx.coroutines.sync.Mutex) r6
+                java.lang.Object r0 = r0.L$0
+                kotlinx.coroutines.Job r0 = (kotlinx.coroutines.Job) r0
+                kotlin.ResultKt.throwOnFailure(r7)
+                r7 = r6
+                r6 = r0
+                goto L4f
+            L35:
+                java.lang.IllegalStateException r5 = new java.lang.IllegalStateException
+                java.lang.String r6 = "call to 'resume' before 'invoke' with coroutine"
+                r5.<init>(r6)
+                throw r5
+            L3d:
+                kotlin.ResultKt.throwOnFailure(r7)
+                kotlinx.coroutines.sync.Mutex r7 = r5.mutex
+                r0.L$0 = r6
+                r0.L$1 = r7
+                r0.label = r3
+                java.lang.Object r0 = r7.lock(r4, r0)
+                if (r0 != r1) goto L4f
+                return r1
+            L4f:
+                kotlinx.coroutines.Job r0 = r5.previous     // Catch: java.lang.Throwable -> L5d
+                if (r6 != r0) goto L55
+                r5.previous = r4     // Catch: java.lang.Throwable -> L5d
+            L55:
+                kotlin.Unit r5 = kotlin.Unit.INSTANCE     // Catch: java.lang.Throwable -> L5d
+                r7.unlock(r4)
+                kotlin.Unit r5 = kotlin.Unit.INSTANCE
+                return r5
+            L5d:
+                r5 = move-exception
+                r7.unlock(r4)
+                throw r5
+            */
+            throw new UnsupportedOperationException("Method not decompiled: androidx.paging.SingleRunner.Holder.onFinish(kotlinx.coroutines.Job, kotlin.coroutines.Continuation):java.lang.Object");
         }
     }
 
-    /* compiled from: SingleRunner.kt */
     @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\b\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000¨\u0006\u0006"}, d2 = {"Landroidx/paging/SingleRunner$Companion;", "", "<init>", "()V", "DEFAULT_PRIORITY", "", "paging-common"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

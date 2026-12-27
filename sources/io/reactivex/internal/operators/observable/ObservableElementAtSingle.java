@@ -10,7 +10,6 @@ import io.reactivex.internal.disposables.DisposableHelper;
 import io.reactivex.internal.fuseable.FuseToObservable;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.NoSuchElementException;
-/* loaded from: classes5.dex */
 public final class ObservableElementAtSingle<T> extends Single<T> implements FuseToObservable<T> {
     final T defaultValue;
     final long index;
@@ -22,17 +21,16 @@ public final class ObservableElementAtSingle<T> extends Single<T> implements Fus
         this.defaultValue = t;
     }
 
-    @Override // io.reactivex.Single
+    @Override
     public void subscribeActual(SingleObserver<? super T> singleObserver) {
         this.source.subscribe(new ElementAtObserver(singleObserver, this.index, this.defaultValue));
     }
 
-    @Override // io.reactivex.internal.fuseable.FuseToObservable
+    @Override
     public Observable<T> fuseToObservable() {
         return RxJavaPlugins.onAssembly(new ObservableElementAt(this.source, this.index, this.defaultValue, true));
     }
 
-    /* loaded from: classes5.dex */
     static final class ElementAtObserver<T> implements Observer<T>, Disposable {
         long count;
         final T defaultValue;
@@ -47,7 +45,7 @@ public final class ObservableElementAtSingle<T> extends Single<T> implements Fus
             this.defaultValue = t;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -55,17 +53,17 @@ public final class ObservableElementAtSingle<T> extends Single<T> implements Fus
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.upstream.dispose();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.upstream.isDisposed();
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             if (this.done) {
                 return;
@@ -80,7 +78,7 @@ public final class ObservableElementAtSingle<T> extends Single<T> implements Fus
             this.count = j + 1;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             if (this.done) {
                 RxJavaPlugins.onError(th);
@@ -90,7 +88,7 @@ public final class ObservableElementAtSingle<T> extends Single<T> implements Fus
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;

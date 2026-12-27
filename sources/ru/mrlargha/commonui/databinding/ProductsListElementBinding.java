@@ -10,7 +10,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-/* loaded from: classes6.dex */
 public final class ProductsListElementBinding implements ViewBinding {
     public final Guideline horizontalLine;
     public final Guideline leftLine;
@@ -50,7 +49,7 @@ public final class ProductsListElementBinding implements ViewBinding {
         this.value6 = value6;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public CustomCardView getRoot() {
         return this.rootView;
     }

@@ -9,7 +9,6 @@ import androidx.media3.exoplayer.source.chunk.ChunkExtractor;
 import androidx.media3.extractor.ChunkIndex;
 import androidx.media3.extractor.DefaultExtractorInput;
 import java.io.IOException;
-/* loaded from: classes3.dex */
 public final class InitializationChunk extends Chunk {
     private final ChunkExtractor chunkExtractor;
     private ChunkIndex chunkIndex;
@@ -26,12 +25,12 @@ public final class InitializationChunk extends Chunk {
         this.trackOutputProvider = trackOutputProvider;
     }
 
-    @Override // androidx.media3.exoplayer.upstream.Loader.Loadable
+    @Override
     public void cancelLoad() {
         this.loadCanceled = true;
     }
 
-    @Override // androidx.media3.exoplayer.upstream.Loader.Loadable
+    @Override
     public void load() throws IOException {
         if (this.nextLoadPosition == 0) {
             this.chunkExtractor.init(this.trackOutputProvider, C.TIME_UNSET, C.TIME_UNSET);

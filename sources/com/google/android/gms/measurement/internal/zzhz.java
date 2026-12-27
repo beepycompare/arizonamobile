@@ -10,8 +10,6 @@ import java.util.concurrent.PriorityBlockingQueue;
 import java.util.concurrent.Semaphore;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzhz extends zzjf {
     private static final AtomicLong zzj = new AtomicLong(Long.MIN_VALUE);
     private zzhy zza;
@@ -24,8 +22,7 @@ public final class zzhz extends zzjf {
     private final Semaphore zzh;
     private volatile boolean zzi;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzhz(zzic zzicVar) {
+    zzhz(zzic zzicVar) {
         super(zzicVar);
         this.zzg = new Object();
         this.zzh = new Semaphore(2);
@@ -51,12 +48,12 @@ public final class zzhz extends zzjf {
         }
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzjf
+    @Override
     protected final boolean zza() {
         return false;
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzje
+    @Override
     public final void zzaY() {
         if (Thread.currentThread() != this.zzb) {
             throw new IllegalStateException("Call expected from network thread");
@@ -77,7 +74,7 @@ public final class zzhz extends zzjf {
         return Thread.currentThread() == this.zzb;
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzje
+    @Override
     public final void zzg() {
         if (Thread.currentThread() != this.zza) {
             throw new IllegalStateException("Call expected from worker thread");
@@ -117,8 +114,7 @@ public final class zzhz extends zzjf {
         zzz(new zzhx(this, runnable, false, "Task exception on worker thread"));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final Object zzk(AtomicReference atomicReference, long j, String str, Runnable runnable) {
+    final Object zzk(AtomicReference atomicReference, long j, String str, Runnable runnable) {
         synchronized (atomicReference) {
             this.zzu.zzaX().zzj(runnable);
             try {
@@ -164,38 +160,31 @@ public final class zzhz extends zzjf {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ zzhy zzn() {
+    final zzhy zzn() {
         return this.zza;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzo(zzhy zzhyVar) {
+    final void zzo(zzhy zzhyVar) {
         this.zza = null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ zzhy zzp() {
+    final zzhy zzp() {
         return this.zzb;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzq(zzhy zzhyVar) {
+    final void zzq(zzhy zzhyVar) {
         this.zzb = null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ Object zzr() {
+    final Object zzr() {
         return this.zzg;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ Semaphore zzs() {
+    final Semaphore zzs() {
         return this.zzh;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ boolean zzt() {
+    final boolean zzt() {
         return false;
     }
 }

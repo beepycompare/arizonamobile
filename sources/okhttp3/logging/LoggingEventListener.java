@@ -21,15 +21,13 @@ import okhttp3.Protocol;
 import okhttp3.Request;
 import okhttp3.Response;
 import okhttp3.logging.HttpLoggingInterceptor;
-/* compiled from: LoggingEventListener.kt */
 @Metadata(d1 = {"\u0000\u008a\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\t\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0010\u0018\u0000 I2\u00020\u0001:\u0002HIB\u0011\b\u0002\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0010\u0010\b\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000bH\u0016J\u0018\u0010\f\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000b2\u0006\u0010\r\u001a\u00020\u000eH\u0016J\u0018\u0010\u000f\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000b2\u0006\u0010\r\u001a\u00020\u000eH\u0016J\u0018\u0010\u0010\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000b2\u0006\u0010\u0011\u001a\u00020\u0012H\u0016J&\u0010\u0013\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000b2\u0006\u0010\u0011\u001a\u00020\u00122\f\u0010\u0014\u001a\b\u0012\u0004\u0012\u00020\u00160\u0015H\u0016J\u0018\u0010\u0017\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000b2\u0006\u0010\u0018\u001a\u00020\u0019H\u0016J&\u0010\u001a\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000b2\u0006\u0010\u0018\u001a\u00020\u00192\f\u0010\u001b\u001a\b\u0012\u0004\u0012\u00020\u001c0\u0015H\u0016J \u0010\u001d\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000b2\u0006\u0010\u001e\u001a\u00020\u001f2\u0006\u0010 \u001a\u00020\u0016H\u0016J\u0010\u0010!\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000bH\u0016J\u001a\u0010\"\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000b2\b\u0010#\u001a\u0004\u0018\u00010$H\u0016J*\u0010%\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000b2\u0006\u0010\u001e\u001a\u00020\u001f2\u0006\u0010 \u001a\u00020\u00162\b\u0010&\u001a\u0004\u0018\u00010'H\u0016J2\u0010(\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000b2\u0006\u0010\u001e\u001a\u00020\u001f2\u0006\u0010 \u001a\u00020\u00162\b\u0010&\u001a\u0004\u0018\u00010'2\u0006\u0010)\u001a\u00020*H\u0016J\u0018\u0010+\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000b2\u0006\u0010,\u001a\u00020-H\u0016J\u0018\u0010.\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000b2\u0006\u0010,\u001a\u00020-H\u0016J\u0010\u0010/\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000bH\u0016J\u0018\u00100\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000b2\u0006\u00101\u001a\u000202H\u0016J\u0010\u00103\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000bH\u0016J\u0018\u00104\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000b2\u0006\u00105\u001a\u00020\u0007H\u0016J\u0018\u00106\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000b2\u0006\u0010)\u001a\u00020*H\u0016J\u0010\u00107\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000bH\u0016J\u0018\u00108\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000b2\u0006\u00109\u001a\u00020:H\u0016J\u0010\u0010;\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000bH\u0016J\u0018\u0010<\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000b2\u0006\u00105\u001a\u00020\u0007H\u0016J\u0018\u0010=\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000b2\u0006\u0010)\u001a\u00020*H\u0016J\u0010\u0010>\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000bH\u0016J\u0018\u0010?\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000b2\u0006\u0010)\u001a\u00020*H\u0016J\u0010\u0010@\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000bH\u0016J\u0018\u0010A\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000b2\u0006\u00109\u001a\u00020:H\u0016J\u0018\u0010B\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000b2\u0006\u00109\u001a\u00020:H\u0016J\u0010\u0010C\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000bH\u0016J\u0018\u0010D\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000b2\u0006\u0010E\u001a\u00020:H\u0016J\u0010\u0010F\u001a\u00020\t2\u0006\u0010G\u001a\u00020\u0019H\u0002R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006J"}, d2 = {"Lokhttp3/logging/LoggingEventListener;", "Lokhttp3/EventListener;", "logger", "Lokhttp3/logging/HttpLoggingInterceptor$Logger;", "<init>", "(Lokhttp3/logging/HttpLoggingInterceptor$Logger;)V", "startNs", "", "callStart", "", NotificationCompat.CATEGORY_CALL, "Lokhttp3/Call;", "dispatcherQueueStart", "dispatcher", "Lokhttp3/Dispatcher;", "dispatcherQueueEnd", "proxySelectStart", ImagesContract.URL, "Lokhttp3/HttpUrl;", "proxySelectEnd", "proxies", "", "Ljava/net/Proxy;", "dnsStart", "domainName", "", "dnsEnd", "inetAddressList", "Ljava/net/InetAddress;", "connectStart", "inetSocketAddress", "Ljava/net/InetSocketAddress;", "proxy", "secureConnectStart", "secureConnectEnd", "handshake", "Lokhttp3/Handshake;", "connectEnd", "protocol", "Lokhttp3/Protocol;", "connectFailed", "ioe", "Ljava/io/IOException;", "connectionAcquired", "connection", "Lokhttp3/Connection;", "connectionReleased", "requestHeadersStart", "requestHeadersEnd", "request", "Lokhttp3/Request;", "requestBodyStart", "requestBodyEnd", "byteCount", "requestFailed", "responseHeadersStart", "responseHeadersEnd", "response", "Lokhttp3/Response;", "responseBodyStart", "responseBodyEnd", "responseFailed", "callEnd", "callFailed", "canceled", "satisfactionFailure", "cacheHit", "cacheMiss", "cacheConditionalHit", "cachedResponse", "logWithTime", "message", "Factory", "Companion", "logging-interceptor"}, k = 1, mv = {2, 2, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class LoggingEventListener extends EventListener {
     public static final Companion Companion = new Companion(null);
     private final HttpLoggingInterceptor.Logger logger;
     private long startNs;
 
-    public /* synthetic */ LoggingEventListener(HttpLoggingInterceptor.Logger logger, DefaultConstructorMarker defaultConstructorMarker) {
+    public LoggingEventListener(HttpLoggingInterceptor.Logger logger, DefaultConstructorMarker defaultConstructorMarker) {
         this(logger);
     }
 
@@ -37,35 +35,35 @@ public final class LoggingEventListener extends EventListener {
         this.logger = logger;
     }
 
-    @Override // okhttp3.EventListener
+    @Override
     public void callStart(Call call) {
         Intrinsics.checkNotNullParameter(call, "call");
         this.startNs = System.nanoTime();
         logWithTime("callStart: " + call.request());
     }
 
-    @Override // okhttp3.EventListener
+    @Override
     public void dispatcherQueueStart(Call call, Dispatcher dispatcher) {
         Intrinsics.checkNotNullParameter(call, "call");
         Intrinsics.checkNotNullParameter(dispatcher, "dispatcher");
         logWithTime("dispatcherQueueStart: " + call + " queuedCallsCount=" + dispatcher.queuedCallsCount());
     }
 
-    @Override // okhttp3.EventListener
+    @Override
     public void dispatcherQueueEnd(Call call, Dispatcher dispatcher) {
         Intrinsics.checkNotNullParameter(call, "call");
         Intrinsics.checkNotNullParameter(dispatcher, "dispatcher");
         logWithTime("dispatcherQueueEnd: " + call + " queuedCallsCount=" + dispatcher.queuedCallsCount());
     }
 
-    @Override // okhttp3.EventListener
+    @Override
     public void proxySelectStart(Call call, HttpUrl url) {
         Intrinsics.checkNotNullParameter(call, "call");
         Intrinsics.checkNotNullParameter(url, "url");
         logWithTime("proxySelectStart: " + url);
     }
 
-    @Override // okhttp3.EventListener
+    @Override
     public void proxySelectEnd(Call call, HttpUrl url, List<? extends Proxy> proxies) {
         Intrinsics.checkNotNullParameter(call, "call");
         Intrinsics.checkNotNullParameter(url, "url");
@@ -73,14 +71,14 @@ public final class LoggingEventListener extends EventListener {
         logWithTime("proxySelectEnd: " + proxies);
     }
 
-    @Override // okhttp3.EventListener
+    @Override
     public void dnsStart(Call call, String domainName) {
         Intrinsics.checkNotNullParameter(call, "call");
         Intrinsics.checkNotNullParameter(domainName, "domainName");
         logWithTime("dnsStart: " + domainName);
     }
 
-    @Override // okhttp3.EventListener
+    @Override
     public void dnsEnd(Call call, String domainName, List<? extends InetAddress> inetAddressList) {
         Intrinsics.checkNotNullParameter(call, "call");
         Intrinsics.checkNotNullParameter(domainName, "domainName");
@@ -88,7 +86,7 @@ public final class LoggingEventListener extends EventListener {
         logWithTime("dnsEnd: " + inetAddressList);
     }
 
-    @Override // okhttp3.EventListener
+    @Override
     public void connectStart(Call call, InetSocketAddress inetSocketAddress, Proxy proxy) {
         Intrinsics.checkNotNullParameter(call, "call");
         Intrinsics.checkNotNullParameter(inetSocketAddress, "inetSocketAddress");
@@ -96,19 +94,19 @@ public final class LoggingEventListener extends EventListener {
         logWithTime("connectStart: " + inetSocketAddress + ' ' + proxy);
     }
 
-    @Override // okhttp3.EventListener
+    @Override
     public void secureConnectStart(Call call) {
         Intrinsics.checkNotNullParameter(call, "call");
         logWithTime("secureConnectStart");
     }
 
-    @Override // okhttp3.EventListener
+    @Override
     public void secureConnectEnd(Call call, Handshake handshake) {
         Intrinsics.checkNotNullParameter(call, "call");
         logWithTime("secureConnectEnd: " + handshake);
     }
 
-    @Override // okhttp3.EventListener
+    @Override
     public void connectEnd(Call call, InetSocketAddress inetSocketAddress, Proxy proxy, Protocol protocol) {
         Intrinsics.checkNotNullParameter(call, "call");
         Intrinsics.checkNotNullParameter(inetSocketAddress, "inetSocketAddress");
@@ -116,7 +114,7 @@ public final class LoggingEventListener extends EventListener {
         logWithTime("connectEnd: " + protocol);
     }
 
-    @Override // okhttp3.EventListener
+    @Override
     public void connectFailed(Call call, InetSocketAddress inetSocketAddress, Proxy proxy, Protocol protocol, IOException ioe) {
         Intrinsics.checkNotNullParameter(call, "call");
         Intrinsics.checkNotNullParameter(inetSocketAddress, "inetSocketAddress");
@@ -125,124 +123,124 @@ public final class LoggingEventListener extends EventListener {
         logWithTime("connectFailed: " + protocol + ' ' + ioe);
     }
 
-    @Override // okhttp3.EventListener
+    @Override
     public void connectionAcquired(Call call, Connection connection) {
         Intrinsics.checkNotNullParameter(call, "call");
         Intrinsics.checkNotNullParameter(connection, "connection");
         logWithTime("connectionAcquired: " + connection);
     }
 
-    @Override // okhttp3.EventListener
+    @Override
     public void connectionReleased(Call call, Connection connection) {
         Intrinsics.checkNotNullParameter(call, "call");
         Intrinsics.checkNotNullParameter(connection, "connection");
         logWithTime("connectionReleased");
     }
 
-    @Override // okhttp3.EventListener
+    @Override
     public void requestHeadersStart(Call call) {
         Intrinsics.checkNotNullParameter(call, "call");
         logWithTime("requestHeadersStart");
     }
 
-    @Override // okhttp3.EventListener
+    @Override
     public void requestHeadersEnd(Call call, Request request) {
         Intrinsics.checkNotNullParameter(call, "call");
         Intrinsics.checkNotNullParameter(request, "request");
         logWithTime("requestHeadersEnd");
     }
 
-    @Override // okhttp3.EventListener
+    @Override
     public void requestBodyStart(Call call) {
         Intrinsics.checkNotNullParameter(call, "call");
         logWithTime("requestBodyStart");
     }
 
-    @Override // okhttp3.EventListener
+    @Override
     public void requestBodyEnd(Call call, long j) {
         Intrinsics.checkNotNullParameter(call, "call");
         logWithTime("requestBodyEnd: byteCount=" + j);
     }
 
-    @Override // okhttp3.EventListener
+    @Override
     public void requestFailed(Call call, IOException ioe) {
         Intrinsics.checkNotNullParameter(call, "call");
         Intrinsics.checkNotNullParameter(ioe, "ioe");
         logWithTime("requestFailed: " + ioe);
     }
 
-    @Override // okhttp3.EventListener
+    @Override
     public void responseHeadersStart(Call call) {
         Intrinsics.checkNotNullParameter(call, "call");
         logWithTime("responseHeadersStart");
     }
 
-    @Override // okhttp3.EventListener
+    @Override
     public void responseHeadersEnd(Call call, Response response) {
         Intrinsics.checkNotNullParameter(call, "call");
         Intrinsics.checkNotNullParameter(response, "response");
         logWithTime("responseHeadersEnd: " + response);
     }
 
-    @Override // okhttp3.EventListener
+    @Override
     public void responseBodyStart(Call call) {
         Intrinsics.checkNotNullParameter(call, "call");
         logWithTime("responseBodyStart");
     }
 
-    @Override // okhttp3.EventListener
+    @Override
     public void responseBodyEnd(Call call, long j) {
         Intrinsics.checkNotNullParameter(call, "call");
         logWithTime("responseBodyEnd: byteCount=" + j);
     }
 
-    @Override // okhttp3.EventListener
+    @Override
     public void responseFailed(Call call, IOException ioe) {
         Intrinsics.checkNotNullParameter(call, "call");
         Intrinsics.checkNotNullParameter(ioe, "ioe");
         logWithTime("responseFailed: " + ioe);
     }
 
-    @Override // okhttp3.EventListener
+    @Override
     public void callEnd(Call call) {
         Intrinsics.checkNotNullParameter(call, "call");
         logWithTime("callEnd");
     }
 
-    @Override // okhttp3.EventListener
+    @Override
     public void callFailed(Call call, IOException ioe) {
         Intrinsics.checkNotNullParameter(call, "call");
         Intrinsics.checkNotNullParameter(ioe, "ioe");
         logWithTime("callFailed: " + ioe);
     }
 
-    @Override // okhttp3.EventListener
+    @Override
     public void canceled(Call call) {
         Intrinsics.checkNotNullParameter(call, "call");
         logWithTime("canceled");
     }
 
-    @Override // okhttp3.EventListener
+    @Override
     public void satisfactionFailure(Call call, Response response) {
         Intrinsics.checkNotNullParameter(call, "call");
         Intrinsics.checkNotNullParameter(response, "response");
         logWithTime("satisfactionFailure: " + response);
     }
 
-    @Override // okhttp3.EventListener
+    @Override
     public void cacheHit(Call call, Response response) {
         Intrinsics.checkNotNullParameter(call, "call");
         Intrinsics.checkNotNullParameter(response, "response");
         logWithTime("cacheHit: " + response);
     }
 
-    @Override // okhttp3.EventListener
+    @Override
     public void cacheMiss(Call call) {
         Intrinsics.checkNotNullParameter(call, "call");
         logWithTime("cacheMiss");
     }
 
-    @Override // okhttp3.EventListener
+    @Override
     public void cacheConditionalHit(Call call, Response cachedResponse) {
         Intrinsics.checkNotNullParameter(call, "call");
         Intrinsics.checkNotNullParameter(cachedResponse, "cachedResponse");
@@ -253,9 +251,7 @@ public final class LoggingEventListener extends EventListener {
         this.logger.log("[" + TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - this.startNs) + " ms] " + str);
     }
 
-    /* compiled from: LoggingEventListener.kt */
     @Metadata(d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0016\u0018\u00002\u00020\u0001B\u0013\b\u0007\u0012\b\b\u0002\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0010\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\tH\u0016R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\n"}, d2 = {"Lokhttp3/logging/LoggingEventListener$Factory;", "Lokhttp3/EventListener$Factory;", "logger", "Lokhttp3/logging/HttpLoggingInterceptor$Logger;", "<init>", "(Lokhttp3/logging/HttpLoggingInterceptor$Logger;)V", "create", "Lokhttp3/EventListener;", NotificationCompat.CATEGORY_CALL, "Lokhttp3/Call;", "logging-interceptor"}, k = 1, mv = {2, 2, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static class Factory implements EventListener.Factory {
         private final HttpLoggingInterceptor.Logger logger;
 
@@ -268,22 +264,20 @@ public final class LoggingEventListener extends EventListener {
             this.logger = logger;
         }
 
-        public /* synthetic */ Factory(HttpLoggingInterceptor.Logger logger, int i, DefaultConstructorMarker defaultConstructorMarker) {
+        public Factory(HttpLoggingInterceptor.Logger logger, int i, DefaultConstructorMarker defaultConstructorMarker) {
             this((i & 1) != 0 ? HttpLoggingInterceptor.Logger.DEFAULT : logger);
         }
 
-        @Override // okhttp3.EventListener.Factory
+        @Override
         public EventListener create(Call call) {
             Intrinsics.checkNotNullParameter(call, "call");
             return new LoggingEventListener(this.logger, null);
         }
     }
 
-    /* compiled from: LoggingEventListener.kt */
     @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003¨\u0006\u0004"}, d2 = {"Lokhttp3/logging/LoggingEventListener$Companion;", "", "<init>", "()V", "logging-interceptor"}, k = 1, mv = {2, 2, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

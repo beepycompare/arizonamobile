@@ -18,7 +18,6 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableBuffer<T, C extends Collection<? super T>> extends AbstractFlowableWithUpstream<T, C> {
     final Callable<C> bufferSupplier;
     final int size;
@@ -31,7 +30,7 @@ public final class FlowableBuffer<T, C extends Collection<? super T>> extends Ab
         this.bufferSupplier = callable;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     public void subscribeActual(Subscriber<? super C> subscriber) {
         int i = this.size;
         int i2 = this.skip;
@@ -44,7 +43,6 @@ public final class FlowableBuffer<T, C extends Collection<? super T>> extends Ab
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class PublisherBufferExactSubscriber<T, C extends Collection<? super T>> implements FlowableSubscriber<T>, Subscription {
         C buffer;
         final Callable<C> bufferSupplier;
@@ -60,19 +58,19 @@ public final class FlowableBuffer<T, C extends Collection<? super T>> extends Ab
             this.bufferSupplier = callable;
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             if (SubscriptionHelper.validate(j)) {
                 this.upstream.request(BackpressureHelper.multiplyCap(j, this.size));
             }
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             this.upstream.cancel();
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
@@ -80,7 +78,7 @@ public final class FlowableBuffer<T, C extends Collection<? super T>> extends Ab
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             if (this.done) {
                 return;
@@ -108,7 +106,7 @@ public final class FlowableBuffer<T, C extends Collection<? super T>> extends Ab
             this.index = i;
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             if (this.done) {
                 RxJavaPlugins.onError(th);
@@ -118,7 +116,7 @@ public final class FlowableBuffer<T, C extends Collection<? super T>> extends Ab
             this.downstream.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;
@@ -132,7 +130,6 @@ public final class FlowableBuffer<T, C extends Collection<? super T>> extends Ab
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class PublisherBufferSkipSubscriber<T, C extends Collection<? super T>> extends AtomicInteger implements FlowableSubscriber<T>, Subscription {
         private static final long serialVersionUID = -5616169793639412593L;
         C buffer;
@@ -151,7 +148,7 @@ public final class FlowableBuffer<T, C extends Collection<? super T>> extends Ab
             this.bufferSupplier = callable;
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             if (SubscriptionHelper.validate(j)) {
                 if (get() == 0 && compareAndSet(0, 1)) {
@@ -162,12 +159,12 @@ public final class FlowableBuffer<T, C extends Collection<? super T>> extends Ab
             }
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             this.upstream.cancel();
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
@@ -175,7 +172,7 @@ public final class FlowableBuffer<T, C extends Collection<? super T>> extends Ab
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             if (this.done) {
                 return;
@@ -207,7 +204,7 @@ public final class FlowableBuffer<T, C extends Collection<? super T>> extends Ab
             this.index = i2;
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             if (this.done) {
                 RxJavaPlugins.onError(th);
@@ -218,7 +215,7 @@ public final class FlowableBuffer<T, C extends Collection<? super T>> extends Ab
             this.downstream.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;
@@ -233,7 +230,6 @@ public final class FlowableBuffer<T, C extends Collection<? super T>> extends Ab
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class PublisherBufferOverlappingSubscriber<T, C extends Collection<? super T>> extends AtomicLong implements FlowableSubscriber<T>, Subscription, BooleanSupplier {
         private static final long serialVersionUID = -7370244972039324525L;
         final Callable<C> bufferSupplier;
@@ -255,12 +251,12 @@ public final class FlowableBuffer<T, C extends Collection<? super T>> extends Ab
             this.bufferSupplier = callable;
         }
 
-        @Override // io.reactivex.functions.BooleanSupplier
+        @Override
         public boolean getAsBoolean() {
             return this.cancelled;
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             if (!SubscriptionHelper.validate(j) || QueueDrainHelper.postCompleteRequest(j, this.downstream, this.buffers, this, this)) {
                 return;
@@ -272,13 +268,13 @@ public final class FlowableBuffer<T, C extends Collection<? super T>> extends Ab
             this.upstream.request(BackpressureHelper.multiplyCap(this.skip, j));
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             this.cancelled = true;
             this.upstream.cancel();
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
@@ -286,8 +282,7 @@ public final class FlowableBuffer<T, C extends Collection<? super T>> extends Ab
             }
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             if (this.done) {
                 return;
@@ -322,7 +317,7 @@ public final class FlowableBuffer<T, C extends Collection<? super T>> extends Ab
             this.index = i2;
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             if (this.done) {
                 RxJavaPlugins.onError(th);
@@ -333,7 +328,7 @@ public final class FlowableBuffer<T, C extends Collection<? super T>> extends Ab
             this.downstream.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;

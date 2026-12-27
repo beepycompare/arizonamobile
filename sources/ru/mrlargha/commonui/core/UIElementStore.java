@@ -8,7 +8,6 @@ import android.os.SystemClock;
 import android.util.Log;
 import androidx.exifinterface.media.ExifInterface;
 import androidx.window.core.layout.WindowSizeClass;
-import com.arizona.launcher.updater.archive.download.ArchiveNetworkMonitorKt;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Iterator;
@@ -36,9 +35,7 @@ import ru.mrlargha.commonui.core.cache.SessionHotsetSnapshot;
 import ru.mrlargha.commonui.core.cache.UIElementCachePolicy;
 import ru.mrlargha.commonui.core.cache.UIElementEvictionReason;
 import ru.mrlargha.commonui.core.cache.UIElementRetentionPolicy;
-/* compiled from: UIElementStore.kt */
 @Metadata(d1 = {"\u0000¨\u0001\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010%\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010#\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\t\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u000e\n\u0002\b\"\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0018\n\u0002\u0018\u0002\n\u0002\b\u0003\u0018\u0000 }2\u00020\u0001:\u0002|}B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u000e\u0010%\u001a\u00020&2\u0006\u0010'\u001a\u00020\bJ\u001f\u0010(\u001a\u0002H)\"\u0004\b\u0000\u0010)2\u0006\u0010*\u001a\u00020\u000bH\u0007b\u0002\b,¢\u0006\u0002\u0010+J'\u0010-\u001a\u0002H)\"\u0004\b\u0000\u0010)2\u0006\u0010*\u001a\u00020\u000b2\u0006\u0010.\u001a\u00020\u0012H\u0003b\u0002\b,¢\u0006\u0002\u0010/J\u000e\u00100\u001a\u00020\u00122\u0006\u0010*\u001a\u00020\u000bJ\u000e\u00101\u001a\u00020\u00122\u0006\u0010*\u001a\u00020\u000bJ\b\u00102\u001a\u0004\u0018\u00010\u000bJ\u0006\u00103\u001a\u00020\u0012J\u0010\u00104\u001a\u0004\u0018\u0001052\u0006\u0010*\u001a\u00020\u000bJ\f\u00106\u001a\u00020&H\u0007b\u0002\b,J\u0016\u00107\u001a\u0004\u0018\u0001052\u0006\u0010*\u001a\u00020\u000bH\u0007b\u0002\b,J\u0016\u00108\u001a\u0004\u0018\u0001052\u0006\u0010*\u001a\u00020\u000bH\u0007b\u0002\b,J$\u00109\u001a\u00020\u00122\u0006\u0010*\u001a\u00020\u000b2\u0006\u0010:\u001a\u00020;2\u0006\u0010<\u001a\u00020\"H\u0007b\u0002\b,J$\u0010=\u001a\u00020\u00122\u0006\u0010*\u001a\u00020\u000b2\u0006\u0010:\u001a\u00020;2\u0006\u0010<\u001a\u00020\"H\u0003b\u0002\b,J$\u0010>\u001a\u00020\u00122\u0006\u0010*\u001a\u00020\u000b2\u0006\u0010:\u001a\u00020;2\u0006\u0010<\u001a\u00020\"H\u0007b\u0002\b,J(\u0010?\u001a\u00020\u00122\u0006\u0010*\u001a\u00020\u000b2\u0006\u0010:\u001a\u00020;2\u0006\u0010<\u001a\u00020\"2\u0006\u0010@\u001a\u00020\u0012H\u0002J\u0010\u0010A\u001a\u00020&2\u0006\u0010*\u001a\u00020\u000bH\u0002J\u0010\u0010B\u001a\u00020&2\u0006\u0010*\u001a\u00020\u000bH\u0002J\u000e\u0010C\u001a\u0002052\u0006\u0010*\u001a\u00020\u000bJ\u001c\u0010D\u001a\u00020\u00122\u0006\u0010*\u001a\u00020\u000b2\u0006\u0010E\u001a\u00020\u0012H\u0007b\u0002\b,J\u0014\u0010F\u001a\u00020&2\u0006\u0010*\u001a\u00020\u000bH\u0007b\u0002\b,J\u0014\u0010F\u001a\u00020&2\u0006\u0010G\u001a\u000205H\u0007b\u0002\b,J\f\u0010H\u001a\u00020\"H\u0007b\u0002\b,J\f\u0010I\u001a\u00020&H\u0007b\u0002\b,J\f\u0010J\u001a\u00020&H\u0007b\u0002\b,J\u0018\u0010K\u001a\u00020&2\u0006\u0010*\u001a\u00020\u000b2\u0006\u0010L\u001a\u00020\fH\u0002J(\u0010M\u001a\u00020\u00122\u0006\u0010*\u001a\u00020\u000b2\u0006\u0010L\u001a\u00020\f2\u0006\u0010E\u001a\u00020\u00122\u0006\u0010N\u001a\u00020\u0012H\u0002J*\u0010O\u001a\u00020&2\u0006\u0010*\u001a\u00020\u000b2\u0006\u0010L\u001a\u00020\f2\u0006\u0010P\u001a\u00020\u00122\b\b\u0002\u0010Q\u001a\u00020\u0012H\u0002J \u0010R\u001a\u00020&2\u0006\u0010*\u001a\u00020\u000b2\u0006\u0010L\u001a\u00020\f2\u0006\u0010Q\u001a\u00020\u0012H\u0002J\u0018\u0010S\u001a\u00020&2\u0006\u0010*\u001a\u00020\u000b2\u0006\u0010T\u001a\u00020\u001fH\u0002J\b\u0010U\u001a\u00020&H\u0002J\u0010\u0010V\u001a\u00020&2\u0006\u0010*\u001a\u00020\u000bH\u0002J\u0018\u0010W\u001a\u00020&2\u0006\u0010*\u001a\u00020\u000b2\u0006\u0010L\u001a\u00020\fH\u0002J\u0010\u0010X\u001a\u00020&2\u0006\u0010*\u001a\u00020\u000bH\u0002J\u0018\u0010Y\u001a\u00020&2\u0006\u0010*\u001a\u00020\u000b2\u0006\u0010L\u001a\u00020\fH\u0002J\u0018\u0010Z\u001a\u00020&2\u0006\u0010*\u001a\u00020\u000b2\u0006\u0010[\u001a\u00020\fH\u0002J\u001c\u0010\\\u001a\u00020\"2\u0012\u0010]\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u000b0_0^H\u0002J\u0010\u0010`\u001a\u00020\"2\u0006\u0010a\u001a\u00020bH\u0002J1\u0010c\u001a\u00020\u00122\u0006\u0010*\u001a\u00020\u000b2\u0006\u0010[\u001a\u00020\f2\u0006\u0010a\u001a\u00020b2\n\b\u0002\u0010d\u001a\u0004\u0018\u00010\u001fH\u0002¢\u0006\u0002\u0010eJ\u001a\u0010f\u001a\u00020&2\u0006\u0010*\u001a\u00020\u000b2\b\u0010[\u001a\u0004\u0018\u00010\fH\u0002J\u0018\u0010g\u001a\u00020\u00122\u0006\u0010*\u001a\u00020\u000b2\u0006\u0010[\u001a\u00020\fH\u0002J\u0010\u0010h\u001a\u00020&2\u0006\u0010L\u001a\u00020\fH\u0002J\u0010\u0010i\u001a\u00020&2\u0006\u0010L\u001a\u00020\fH\u0002J \u0010j\u001a\u00020&2\u0006\u0010L\u001a\u00020\f2\u0006\u0010a\u001a\u00020b2\u0006\u0010k\u001a\u00020\u0012H\u0002J\u0018\u0010l\u001a\u00020\u00122\u0006\u0010*\u001a\u00020\u000b2\u0006\u0010L\u001a\u00020\fH\u0002J\u0018\u0010m\u001a\u00020\u00122\u0006\u0010*\u001a\u00020\u000b2\u0006\u0010L\u001a\u00020\fH\u0002J \u0010n\u001a\u00020\u00122\u0006\u0010*\u001a\u00020\u000b2\u0006\u0010L\u001a\u00020\f2\u0006\u0010a\u001a\u00020bH\u0002J\b\u0010o\u001a\u00020\u0012H\u0002J\b\u0010p\u001a\u00020&H\u0002J\b\u0010q\u001a\u00020&H\u0002J\b\u0010r\u001a\u00020&H\u0002J\u0010\u0010s\u001a\u00020&2\u0006\u0010*\u001a\u00020\u000bH\u0002J\b\u0010t\u001a\u00020&H\u0002J\u0018\u0010u\u001a\u00020&2\u0006\u0010v\u001a\u00020;2\u0006\u0010w\u001a\u00020\"H\u0002J\b\u0010x\u001a\u00020\u001fH\u0002J\b\u0010y\u001a\u00020\u001fH\u0002J\f\u0010z\u001a\u00020b*\u00020{H\u0002R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\b0\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\t\u001a\u000e\u0012\u0004\u0012\u00020\u000b\u0012\u0004\u0012\u00020\f0\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\r\u001a\u000e\u0012\u0004\u0012\u00020\u000b\u0012\u0004\u0012\u00020\u000e0\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u000f\u001a\b\u0012\u0004\u0012\u00020\u000b0\u0010X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\u0011\u001a\u000e\u0012\u0004\u0012\u00020\u000b\u0012\u0004\u0012\u00020\u00120\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0013\u001a\b\u0012\u0004\u0012\u00020\u000b0\u0014X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0015\u001a\u00020\u0016X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0017\u001a\b\u0012\u0004\u0012\u00020\u000b0\u0018X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0019\u001a\u00020\u001aX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001b\u001a\u00020\u001cX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001d\u001a\u00020\u000eX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001e\u001a\u00020\u001fX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010 \u001a\u00020\u0012X\u0082\u000e¢\u0006\u0002\n\u0000R\u001a\u0010!\u001a\u000e\u0012\u0004\u0012\u00020\u000b\u0012\u0004\u0012\u00020\"0\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010#\u001a\u0004\u0018\u00010\u000eX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010$\u001a\u00020\u0012X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006~"}, d2 = {"Lru/mrlargha/commonui/core/UIElementStore;", "", "targetActivity", "Landroid/app/Activity;", "<init>", "(Landroid/app/Activity;)V", "factories", "", "Lru/mrlargha/commonui/core/UIElementFactory;", "uiElementsMap", "", "Lru/mrlargha/commonui/core/UIElementID;", "Lru/mrlargha/commonui/core/UIElementStore$CacheEntry;", "pendingDisposals", "Ljava/lang/Runnable;", "evictedElementIds", "", "desiredVisibilityById", "", "companionFlowTracker", "Lru/mrlargha/commonui/core/UIElementCompanionFlowTracker;", "cachePolicy", "Lru/mrlargha/commonui/core/cache/UIElementCachePolicy;", "sessionHotset", "Lru/mrlargha/commonui/core/cache/SessionHotsetPolicy;", "mainHandler", "Landroid/os/Handler;", "memoryInfo", "Landroid/app/ActivityManager$MemoryInfo;", "maintenanceRunnable", "nextEntryToken", "", "isHostDestroyed", "inFlightDepthById", "", "pendingCompanionFlowTimeout", "maintenanceScheduled", "addFactory", "", "factory", "getOrCreate", ExifInterface.GPS_DIRECTION_TRUE, "elementID", "(Lru/mrlargha/commonui/core/UIElementID;)Ljava/lang/Object;", "Landroidx/annotation/MainThread;", "getOrCreateInternal", "backendPayloadInFlight", "(Lru/mrlargha/commonui/core/UIElementID;Z)Ljava/lang/Object;", "isElementExist", "isElementVisible", "getInventoryCompanionPayloadTarget", "isHostActive", "getExisting", "Lru/mrlargha/commonui/core/SAMPUIElement;", "onDisplayConfigurationChanged", "getForBackendMessage", "getForPassiveBackendMessage", "deliverBackendMessage", "data", "", "subId", "deliverBackendMessageStartingOpenFlow", "deliverPassiveBackendMessage", "deliverBackendMessageInternal", "passive", "beginInFlight", "finishInFlight", "getOrCreateDefault", "setElementVisibility", "visible", "removeElement", "element", "trimHiddenElements", "onHostResumed", "clearForHostDestroy", "attachObservers", "entry", "handleVisibilityChanged", "forceShow", "enterHiddenState", "isUserTransition", "mustAdmit", "admitToIdleCache", "schedulePendingCompanionFlowTimeout", "pendingGeneration", "cancelPendingCompanionFlowTimeout", "resolveCompanionFlow", "leaveHiddenState", "reconcileHiddenEntry", "withdrawFromIdleCache", "scheduleDisposeOnHide", "expectedEntry", "processPolicyEvictions", "evictions", "", "Lru/mrlargha/commonui/core/cache/SessionHotsetEviction;", "evictAllSafeIdle", "reason", "Lru/mrlargha/commonui/core/cache/UIElementEvictionReason;", "evictExactEntry", "hiddenRetainedMs", "(Lru/mrlargha/commonui/core/UIElementID;Lru/mrlargha/commonui/core/UIElementStore$CacheEntry;Lru/mrlargha/commonui/core/cache/UIElementEvictionReason;Ljava/lang/Long;)Z", "removeElementInternal", "removeExactEntry", "invokeHiddenHook", "invokeShownHook", "disposeEntry", "notifyBackendHidden", "isIdleCacheEligible", "isProtectedFromAutomaticEviction", "canAutomaticallyEvict", "isUnderMemoryPressure", "runMaintenance", "scheduleMaintenance", "cancelMaintenance", "cancelPendingDisposal", "cancelAllPendingDisposals", "logHotsetSummary", "trigger", "evictedCount", "nextToken", "nowMs", "toStoreReason", "Lru/mrlargha/commonui/core/cache/SessionHotsetEvictionReason;", "CacheEntry", "Companion", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class UIElementStore {
     public static final Companion Companion = new Companion(null);
     private static final long MAINTENANCE_PRESSURE_INTERVAL_MS = 30000;
@@ -64,12 +61,10 @@ public final class UIElementStore {
     private final Activity targetActivity;
     private final Map<UIElementID, CacheEntry> uiElementsMap;
 
-    /* compiled from: UIElementStore.kt */
     @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
-        public static final /* synthetic */ int[] $EnumSwitchMapping$1;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
+        public static final int[] $EnumSwitchMapping$1;
 
         static {
             int[] iArr = new int[UIElementRetentionPolicy.values().length];
@@ -128,8 +123,8 @@ public final class UIElementStore {
         this.sessionHotset = new SessionHotsetPolicy<>(0, 0L, 3, null);
         this.mainHandler = new Handler(Looper.getMainLooper());
         this.memoryInfo = new ActivityManager.MemoryInfo();
-        this.maintenanceRunnable = new Runnable() { // from class: ru.mrlargha.commonui.core.UIElementStore$$ExternalSyntheticLambda3
-            @Override // java.lang.Runnable
+        this.maintenanceRunnable = new Runnable() {
+            @Override
             public final void run() {
                 UIElementStore.this.runMaintenance();
             }
@@ -137,11 +132,8 @@ public final class UIElementStore {
         this.inFlightDepthById = new LinkedHashMap();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: UIElementStore.kt */
     @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b0\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0082\b\u0018\u00002\u00020\u0001Bm\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0003\u0012\u0006\u0010\u0007\u001a\u00020\u0003\u0012\u0006\u0010\b\u001a\u00020\t\u0012\b\b\u0002\u0010\n\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u000b\u001a\u00020\u0003\u0012\b\b\u0002\u0010\f\u001a\u00020\t\u0012\b\b\u0002\u0010\r\u001a\u00020\t\u0012\b\b\u0002\u0010\u000e\u001a\u00020\t\u0012\n\b\u0002\u0010\u000f\u001a\u0004\u0018\u00010\u0003¢\u0006\u0004\b\u0010\u0010\u0011J\t\u0010*\u001a\u00020\u0003HÆ\u0003J\t\u0010+\u001a\u00020\u0005HÆ\u0003J\t\u0010,\u001a\u00020\u0003HÆ\u0003J\t\u0010-\u001a\u00020\u0003HÆ\u0003J\t\u0010.\u001a\u00020\tHÆ\u0003J\t\u0010/\u001a\u00020\u0003HÆ\u0003J\t\u00100\u001a\u00020\u0003HÆ\u0003J\t\u00101\u001a\u00020\tHÆ\u0003J\t\u00102\u001a\u00020\tHÆ\u0003J\t\u00103\u001a\u00020\tHÆ\u0003J\u0010\u00104\u001a\u0004\u0018\u00010\u0003HÆ\u0003¢\u0006\u0002\u0010&J~\u00105\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u00032\b\b\u0002\u0010\u0007\u001a\u00020\u00032\b\b\u0002\u0010\b\u001a\u00020\t2\b\b\u0002\u0010\n\u001a\u00020\u00032\b\b\u0002\u0010\u000b\u001a\u00020\u00032\b\b\u0002\u0010\f\u001a\u00020\t2\b\b\u0002\u0010\r\u001a\u00020\t2\b\b\u0002\u0010\u000e\u001a\u00020\t2\n\b\u0002\u0010\u000f\u001a\u0004\u0018\u00010\u0003HÆ\u0001¢\u0006\u0002\u00106J\u0014\u00107\u001a\u00020\t2\b\u00108\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u00109\u001a\u00020:HÖ\u0081\u0004J\n\u0010;\u001a\u00020<HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0012\u0010\u0013R\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0014\u0010\u0015R\u0011\u0010\u0006\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0016\u0010\u0013R\u0011\u0010\u0007\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0017\u0010\u0013R\u001a\u0010\b\u001a\u00020\tX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0018\u0010\u0019\"\u0004\b\u001a\u0010\u001bR\u001a\u0010\n\u001a\u00020\u0003X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u001c\u0010\u0013\"\u0004\b\u001d\u0010\u001eR\u001a\u0010\u000b\u001a\u00020\u0003X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u001f\u0010\u0013\"\u0004\b \u0010\u001eR\u001a\u0010\f\u001a\u00020\tX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\f\u0010\u0019\"\u0004\b!\u0010\u001bR\u001a\u0010\r\u001a\u00020\tX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\r\u0010\u0019\"\u0004\b\"\u0010\u001bR\u001a\u0010\u000e\u001a\u00020\tX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b#\u0010\u0019\"\u0004\b$\u0010\u001bR\u001e\u0010\u000f\u001a\u0004\u0018\u00010\u0003X\u0086\u000e¢\u0006\u0010\n\u0002\u0010)\u001a\u0004\b%\u0010&\"\u0004\b'\u0010(¨\u0006="}, d2 = {"Lru/mrlargha/commonui/core/UIElementStore$CacheEntry;", "", "token", "", "element", "Lru/mrlargha/commonui/core/SAMPUIElement;", "createdAtMs", "creationDurationMs", "logicalVisible", "", "visibilityCallbackVersion", "logicalTransitionVersion", "isInHiddenCache", "isHiddenHookApplied", "hasCompletedShow", "actualHiddenAtMs", "<init>", "(JLru/mrlargha/commonui/core/SAMPUIElement;JJZJJZZZLjava/lang/Long;)V", "getToken", "()J", "getElement", "()Lru/mrlargha/commonui/core/SAMPUIElement;", "getCreatedAtMs", "getCreationDurationMs", "getLogicalVisible", "()Z", "setLogicalVisible", "(Z)V", "getVisibilityCallbackVersion", "setVisibilityCallbackVersion", "(J)V", "getLogicalTransitionVersion", "setLogicalTransitionVersion", "setInHiddenCache", "setHiddenHookApplied", "getHasCompletedShow", "setHasCompletedShow", "getActualHiddenAtMs", "()Ljava/lang/Long;", "setActualHiddenAtMs", "(Ljava/lang/Long;)V", "Ljava/lang/Long;", "component1", "component2", "component3", "component4", "component5", "component6", "component7", "component8", "component9", "component10", "component11", "copy", "(JLru/mrlargha/commonui/core/SAMPUIElement;JJZJJZZZLjava/lang/Long;)Lru/mrlargha/commonui/core/UIElementStore$CacheEntry;", "equals", "other", "hashCode", "", "toString", "", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
-    public static final class CacheEntry {
+    private static final class CacheEntry {
         private Long actualHiddenAtMs;
         private final long createdAtMs;
         private final long creationDurationMs;
@@ -154,7 +146,7 @@ public final class UIElementStore {
         private final long token;
         private long visibilityCallbackVersion;
 
-        public static /* synthetic */ CacheEntry copy$default(CacheEntry cacheEntry, long j, SAMPUIElement sAMPUIElement, long j2, long j3, boolean z, long j4, long j5, boolean z2, boolean z3, boolean z4, Long l, int i, Object obj) {
+        public static CacheEntry copy$default(CacheEntry cacheEntry, long j, SAMPUIElement sAMPUIElement, long j2, long j3, boolean z, long j4, long j5, boolean z2, boolean z3, boolean z4, Long l, int i, Object obj) {
             long j6 = (i & 1) != 0 ? cacheEntry.token : j;
             return cacheEntry.copy(j6, (i & 2) != 0 ? cacheEntry.element : sAMPUIElement, (i & 4) != 0 ? cacheEntry.createdAtMs : j2, (i & 8) != 0 ? cacheEntry.creationDurationMs : j3, (i & 16) != 0 ? cacheEntry.logicalVisible : z, (i & 32) != 0 ? cacheEntry.visibilityCallbackVersion : j4, (i & 64) != 0 ? cacheEntry.logicalTransitionVersion : j5, (i & 128) != 0 ? cacheEntry.isInHiddenCache : z2, (i & 256) != 0 ? cacheEntry.isHiddenHookApplied : z3, (i & 512) != 0 ? cacheEntry.hasCompletedShow : z4, (i & 1024) != 0 ? cacheEntry.actualHiddenAtMs : l);
         }
@@ -254,7 +246,7 @@ public final class UIElementStore {
             this.actualHiddenAtMs = l;
         }
 
-        public /* synthetic */ CacheEntry(long j, SAMPUIElement sAMPUIElement, long j2, long j3, boolean z, long j4, long j5, boolean z2, boolean z3, boolean z4, Long l, int i, DefaultConstructorMarker defaultConstructorMarker) {
+        public CacheEntry(long j, SAMPUIElement sAMPUIElement, long j2, long j3, boolean z, long j4, long j5, boolean z2, boolean z3, boolean z4, Long l, int i, DefaultConstructorMarker defaultConstructorMarker) {
             this(j, sAMPUIElement, j2, j3, z, (i & 32) != 0 ? 0L : j4, (i & 64) != 0 ? 0L : j5, (i & 128) != 0 ? false : z2, (i & 256) != 0 ? false : z3, (i & 512) != 0 ? false : z4, (i & 1024) != 0 ? null : l);
         }
 
@@ -548,8 +540,8 @@ public final class UIElementStore {
             if (cacheEntry == null || cacheEntry.isInHiddenCache() || cacheEntry.getLogicalVisible() || this.cachePolicy.retentionFor(uIElementID) == UIElementRetentionPolicy.PINNED) {
                 return;
             }
-            this.mainHandler.post(new Runnable() { // from class: ru.mrlargha.commonui.core.UIElementStore$$ExternalSyntheticLambda0
-                @Override // java.lang.Runnable
+            this.mainHandler.post(new Runnable() {
+                @Override
                 public final void run() {
                     UIElementStore.finishInFlight$lambda$0(UIElementStore.this, uIElementID, cacheEntry);
                 }
@@ -557,8 +549,7 @@ public final class UIElementStore {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void finishInFlight$lambda$0(UIElementStore uIElementStore, UIElementID uIElementID, CacheEntry cacheEntry) {
+    static final void finishInFlight$lambda$0(UIElementStore uIElementStore, UIElementID uIElementID, CacheEntry cacheEntry) {
         if (uIElementStore.isHostDestroyed || uIElementStore.uiElementsMap.get(uIElementID) != cacheEntry) {
             return;
         }
@@ -680,47 +671,63 @@ public final class UIElementStore {
     }
 
     private final void attachObservers(final UIElementID uIElementID, final CacheEntry cacheEntry) {
-        cacheEntry.getElement().setVisibilityChangeObserver$CommonUI(new Function1() { // from class: ru.mrlargha.commonui.core.UIElementStore$$ExternalSyntheticLambda5
-            @Override // kotlin.jvm.functions.Function1
+        cacheEntry.getElement().setVisibilityChangeObserver$CommonUI(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return UIElementStore.attachObservers$lambda$0(UIElementStore.this, uIElementID, cacheEntry, ((Boolean) obj).booleanValue());
             }
         });
-        cacheEntry.getElement().setCacheRemovalBlockedChangeObserver$CommonUI(new Function1() { // from class: ru.mrlargha.commonui.core.UIElementStore$$ExternalSyntheticLambda6
-            @Override // kotlin.jvm.functions.Function1
+        cacheEntry.getElement().setCacheRemovalBlockedChangeObserver$CommonUI(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return UIElementStore.attachObservers$lambda$1(UIElementStore.this, uIElementID, cacheEntry, ((Boolean) obj).booleanValue());
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Code restructure failed: missing block: B:9:0x0026, code lost:
-        if (kotlin.jvm.internal.Intrinsics.areEqual((java.lang.Object) r4.desiredVisibilityById.get(r5), (java.lang.Object) true) == false) goto L10;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final Unit attachObservers$lambda$0(UIElementStore uIElementStore, UIElementID uIElementID, CacheEntry cacheEntry, boolean z) {
-        if (uIElementStore.uiElementsMap.get(uIElementID) != cacheEntry) {
-            return Unit.INSTANCE;
-        }
-        cacheEntry.setVisibilityCallbackVersion(cacheEntry.getVisibilityCallbackVersion() + 1);
-        boolean z2 = z;
-        uIElementStore.handleVisibilityChanged(uIElementID, cacheEntry, z, z2);
-        return Unit.INSTANCE;
+    static final kotlin.Unit attachObservers$lambda$0(ru.mrlargha.commonui.core.UIElementStore r4, ru.mrlargha.commonui.core.UIElementID r5, ru.mrlargha.commonui.core.UIElementStore.CacheEntry r6, boolean r7) {
+        /*
+            java.util.Map<ru.mrlargha.commonui.core.UIElementID, ru.mrlargha.commonui.core.UIElementStore$CacheEntry> r0 = r4.uiElementsMap
+            java.lang.Object r0 = r0.get(r5)
+            if (r0 == r6) goto Lb
+            kotlin.Unit r4 = kotlin.Unit.INSTANCE
+            return r4
+        Lb:
+            long r0 = r6.getVisibilityCallbackVersion()
+            r2 = 1
+            long r0 = r0 + r2
+            r6.setVisibilityCallbackVersion(r0)
+            if (r7 == 0) goto L29
+            java.util.Map<ru.mrlargha.commonui.core.UIElementID, java.lang.Boolean> r0 = r4.desiredVisibilityById
+            java.lang.Object r0 = r0.get(r5)
+            r1 = 1
+            java.lang.Boolean r2 = java.lang.Boolean.valueOf(r1)
+            boolean r0 = kotlin.jvm.internal.Intrinsics.areEqual(r0, r2)
+            if (r0 != 0) goto L29
+            goto L2a
+        L29:
+            r1 = 0
+        L2a:
+            r4.handleVisibilityChanged(r5, r6, r7, r1)
+            kotlin.Unit r4 = kotlin.Unit.INSTANCE
+            return r4
+        */
+        throw new UnsupportedOperationException("Method not decompiled: ru.mrlargha.commonui.core.UIElementStore.attachObservers$lambda$0(ru.mrlargha.commonui.core.UIElementStore, ru.mrlargha.commonui.core.UIElementID, ru.mrlargha.commonui.core.UIElementStore$CacheEntry, boolean):kotlin.Unit");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit attachObservers$lambda$1(final UIElementStore uIElementStore, final UIElementID uIElementID, final CacheEntry cacheEntry, boolean z) {
+    static final Unit attachObservers$lambda$1(final UIElementStore uIElementStore, final UIElementID uIElementID, final CacheEntry cacheEntry, boolean z) {
         if (uIElementStore.uiElementsMap.get(uIElementID) != cacheEntry) {
             return Unit.INSTANCE;
         }
         if (z) {
             uIElementStore.withdrawFromIdleCache(uIElementID, cacheEntry);
         } else {
-            uIElementStore.mainHandler.post(new Runnable() { // from class: ru.mrlargha.commonui.core.UIElementStore$$ExternalSyntheticLambda4
-                @Override // java.lang.Runnable
+            uIElementStore.mainHandler.post(new Runnable() {
+                @Override
                 public final void run() {
                     UIElementStore.attachObservers$lambda$1$0(UIElementStore.this, uIElementID, cacheEntry);
                 }
@@ -729,7 +736,6 @@ public final class UIElementStore {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void attachObservers$lambda$1$0(UIElementStore uIElementStore, UIElementID uIElementID, CacheEntry cacheEntry) {
         if (uIElementStore.isHostDestroyed || uIElementStore.uiElementsMap.get(uIElementID) != cacheEntry) {
             return;
@@ -783,7 +789,7 @@ public final class UIElementStore {
         return true;
     }
 
-    static /* synthetic */ void enterHiddenState$default(UIElementStore uIElementStore, UIElementID uIElementID, CacheEntry cacheEntry, boolean z, boolean z2, int i, Object obj) {
+    static void enterHiddenState$default(UIElementStore uIElementStore, UIElementID uIElementID, CacheEntry cacheEntry, boolean z, boolean z2, int i, Object obj) {
         if ((i & 8) != 0) {
             z2 = uIElementStore.inFlightDepthById.containsKey(uIElementID);
         }
@@ -851,18 +857,17 @@ public final class UIElementStore {
 
     private final void schedulePendingCompanionFlowTimeout(final UIElementID uIElementID, final long j) {
         cancelPendingCompanionFlowTimeout();
-        Runnable runnable = new Runnable() { // from class: ru.mrlargha.commonui.core.UIElementStore$$ExternalSyntheticLambda2
-            @Override // java.lang.Runnable
+        Runnable runnable = new Runnable() {
+            @Override
             public final void run() {
                 UIElementStore.schedulePendingCompanionFlowTimeout$lambda$0(UIElementStore.this, uIElementID, j);
             }
         };
         this.pendingCompanionFlowTimeout = runnable;
-        this.mainHandler.postDelayed(runnable, ArchiveNetworkMonitorKt.ARCHIVE_NETWORK_RECONNECT_TIMEOUT_MS);
+        this.mainHandler.postDelayed(runnable, 30000L);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void schedulePendingCompanionFlowTimeout$lambda$0(UIElementStore uIElementStore, UIElementID uIElementID, long j) {
+    static final void schedulePendingCompanionFlowTimeout$lambda$0(UIElementStore uIElementStore, UIElementID uIElementID, long j) {
         uIElementStore.pendingCompanionFlowTimeout = null;
         if (uIElementStore.companionFlowTracker.expirePendingOpen(uIElementID, j)) {
             Log.w(TAG, "hotsetEvent id=" + uIElementID + " event=PENDING_OPEN_TIMEOUT timeoutMs=30000");
@@ -930,8 +935,8 @@ public final class UIElementStore {
 
     private final void scheduleDisposeOnHide(final UIElementID uIElementID, final CacheEntry cacheEntry) {
         cancelPendingDisposal(uIElementID);
-        Runnable runnable = new Runnable() { // from class: ru.mrlargha.commonui.core.UIElementStore$$ExternalSyntheticLambda1
-            @Override // java.lang.Runnable
+        Runnable runnable = new Runnable() {
+            @Override
             public final void run() {
                 UIElementStore.scheduleDisposeOnHide$lambda$0(UIElementStore.this, uIElementID, cacheEntry);
             }
@@ -940,8 +945,7 @@ public final class UIElementStore {
         this.mainHandler.post(runnable);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void scheduleDisposeOnHide$lambda$0(UIElementStore uIElementStore, UIElementID uIElementID, CacheEntry cacheEntry) {
+    static final void scheduleDisposeOnHide$lambda$0(UIElementStore uIElementStore, UIElementID uIElementID, CacheEntry cacheEntry) {
         uIElementStore.pendingDisposals.remove(uIElementID);
         if (uIElementStore.uiElementsMap.get(uIElementID) != cacheEntry || cacheEntry.getLogicalVisible() || uIElementStore.isProtectedFromAutomaticEviction(uIElementID, cacheEntry)) {
             return;
@@ -1004,7 +1008,7 @@ public final class UIElementStore {
         return i;
     }
 
-    static /* synthetic */ boolean evictExactEntry$default(UIElementStore uIElementStore, UIElementID uIElementID, CacheEntry cacheEntry, UIElementEvictionReason uIElementEvictionReason, Long l, int i, Object obj) {
+    static boolean evictExactEntry$default(UIElementStore uIElementStore, UIElementID uIElementID, CacheEntry cacheEntry, UIElementEvictionReason uIElementEvictionReason, Long l, int i, Object obj) {
         if ((i & 8) != 0) {
             l = null;
         }
@@ -1138,7 +1142,6 @@ public final class UIElementStore {
         return this.memoryInfo.lowMemory;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void runMaintenance() {
         this.maintenanceScheduled = false;
         if (this.isHostDestroyed) {
@@ -1161,7 +1164,7 @@ public final class UIElementStore {
         }
         long nowMs = nowMs();
         Long nextExpiryAtMs = this.sessionHotset.nextExpiryAtMs();
-        this.mainHandler.postDelayed(this.maintenanceRunnable, Math.min(RangesKt.coerceAtLeast((nextExpiryAtMs != null ? nextExpiryAtMs.longValue() : nowMs + ArchiveNetworkMonitorKt.ARCHIVE_NETWORK_RECONNECT_TIMEOUT_MS) - nowMs, 0L), (long) ArchiveNetworkMonitorKt.ARCHIVE_NETWORK_RECONNECT_TIMEOUT_MS));
+        this.mainHandler.postDelayed(this.maintenanceRunnable, Math.min(RangesKt.coerceAtLeast((nextExpiryAtMs != null ? nextExpiryAtMs.longValue() : nowMs + 30000) - nowMs, 0L), 30000L));
         this.maintenanceScheduled = true;
     }
 
@@ -1227,11 +1230,9 @@ public final class UIElementStore {
         }
     }
 
-    /* compiled from: UIElementStore.kt */
     @Metadata(d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\t\n\u0002\b\u0004\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0007X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\u0007X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u0007X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u000b"}, d2 = {"Lru/mrlargha/commonui/core/UIElementStore$Companion;", "", "<init>", "()V", "TAG", "", "MISSING_ENTRY_TOKEN", "", "PENDING_OPEN_TIMEOUT_MS", "MAINTENANCE_PRESSURE_INTERVAL_MS", "MIN_HEADROOM_BYTES", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

@@ -12,14 +12,12 @@ import io.reactivex.internal.functions.ObjectHelper;
 import io.reactivex.internal.operators.maybe.MaybeToObservable;
 import io.reactivex.internal.operators.single.SingleToObservable;
 import java.util.concurrent.Callable;
-/* loaded from: classes5.dex */
 final class ScalarXMapZHelper {
     private ScalarXMapZHelper() {
         throw new IllegalStateException("No instances!");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <T> boolean tryAsCompletable(Object obj, Function<? super T, ? extends CompletableSource> function, CompletableObserver completableObserver) {
+    static <T> boolean tryAsCompletable(Object obj, Function<? super T, ? extends CompletableSource> function, CompletableObserver completableObserver) {
         if (obj instanceof Callable) {
             try {
                 Object obj2 = (Object) ((Callable) obj).call();
@@ -39,8 +37,7 @@ final class ScalarXMapZHelper {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <T, R> boolean tryAsMaybe(Object obj, Function<? super T, ? extends MaybeSource<? extends R>> function, Observer<? super R> observer) {
+    static <T, R> boolean tryAsMaybe(Object obj, Function<? super T, ? extends MaybeSource<? extends R>> function, Observer<? super R> observer) {
         if (obj instanceof Callable) {
             try {
                 Object obj2 = (Object) ((Callable) obj).call();
@@ -60,8 +57,7 @@ final class ScalarXMapZHelper {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <T, R> boolean tryAsSingle(Object obj, Function<? super T, ? extends SingleSource<? extends R>> function, Observer<? super R> observer) {
+    static <T, R> boolean tryAsSingle(Object obj, Function<? super T, ? extends SingleSource<? extends R>> function, Observer<? super R> observer) {
         if (obj instanceof Callable) {
             try {
                 Object obj2 = (Object) ((Callable) obj).call();

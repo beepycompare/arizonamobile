@@ -18,7 +18,6 @@ import java.util.Arrays;
 import java.util.Collections;
 import org.checkerframework.checker.nullness.qual.EnsuresNonNull;
 import org.checkerframework.checker.nullness.qual.RequiresNonNull;
-/* loaded from: classes3.dex */
 public final class AdtsReader implements ElementaryStreamReader {
     private static final int CRC_SIZE = 2;
     private static final int HEADER_SIZE = 5;
@@ -65,7 +64,7 @@ public final class AdtsReader implements ElementaryStreamReader {
         return (i & 65526) == 65520;
     }
 
-    @Override // androidx.media3.extractor.ts.ElementaryStreamReader
+    @Override
     public void packetFinished(boolean z) {
     }
 
@@ -87,13 +86,13 @@ public final class AdtsReader implements ElementaryStreamReader {
         setFindingSampleState();
     }
 
-    @Override // androidx.media3.extractor.ts.ElementaryStreamReader
+    @Override
     public void seek() {
         this.timeUs = C.TIME_UNSET;
         resetSync();
     }
 
-    @Override // androidx.media3.extractor.ts.ElementaryStreamReader
+    @Override
     public void createTracks(ExtractorOutput extractorOutput, TsPayloadReader.TrackIdGenerator trackIdGenerator) {
         trackIdGenerator.generateNewId();
         this.formatId = trackIdGenerator.getFormatId();
@@ -110,12 +109,12 @@ public final class AdtsReader implements ElementaryStreamReader {
         this.id3Output = new DiscardingTrackOutput();
     }
 
-    @Override // androidx.media3.extractor.ts.ElementaryStreamReader
+    @Override
     public void packetStarted(long j, int i) {
         this.timeUs = j;
     }
 
-    @Override // androidx.media3.extractor.ts.ElementaryStreamReader
+    @Override
     public void consume(ParsableByteArray parsableByteArray) throws ParserException {
         assertTracksCreated();
         while (parsableByteArray.bytesLeft() > 0) {

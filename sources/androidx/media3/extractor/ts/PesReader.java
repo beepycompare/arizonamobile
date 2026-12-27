@@ -10,7 +10,6 @@ import androidx.media3.extractor.ExtractorOutput;
 import androidx.media3.extractor.ts.TsPayloadReader;
 import com.google.common.base.Preconditions;
 import org.checkerframework.checker.nullness.qual.RequiresNonNull;
-/* loaded from: classes3.dex */
 public final class PesReader implements TsPayloadReader {
     private static final int HEADER_SIZE = 9;
     private static final int MAX_HEADER_EXTENSION_SIZE = 10;
@@ -37,13 +36,13 @@ public final class PesReader implements TsPayloadReader {
         this.reader = elementaryStreamReader;
     }
 
-    @Override // androidx.media3.extractor.ts.TsPayloadReader
+    @Override
     public void init(TimestampAdjuster timestampAdjuster, ExtractorOutput extractorOutput, TsPayloadReader.TrackIdGenerator trackIdGenerator) {
         this.timestampAdjuster = timestampAdjuster;
         this.reader.createTracks(extractorOutput, trackIdGenerator);
     }
 
-    @Override // androidx.media3.extractor.ts.TsPayloadReader
+    @Override
     public void seek() {
         this.state = 0;
         this.bytesRead = 0;
@@ -51,7 +50,7 @@ public final class PesReader implements TsPayloadReader {
         this.reader.seek();
     }
 
-    @Override // androidx.media3.extractor.ts.TsPayloadReader
+    @Override
     public void consume(ParsableByteArray parsableByteArray, int i) throws ParserException {
         Preconditions.checkNotNull(this.timestampAdjuster);
         if ((i & 1) != 0) {

@@ -15,63 +15,53 @@ import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.Dispatchers;
 import kotlinx.coroutines.flow.MutableStateFlow;
 import ru.mrlargha.feature.mobile.presentation.page.rent.models.ArizonaRentCreateAdModel;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: ArizonaRentAddPage.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
 @DebugMetadata(c = "ru.mrlargha.feature.mobile.presentation.page.rent.ArizonaRentAddPage$setupListeners$1$7$1", f = "ArizonaRentAddPage.kt", i = {}, l = {234}, m = "invokeSuspend", n = {}, nl = {237}, s = {}, v = 2)
-/* loaded from: classes6.dex */
-public final class ArizonaRentAddPage$setupListeners$1$7$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-    final /* synthetic */ Editable $it;
+final class ArizonaRentAddPage$setupListeners$1$7$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+    final Editable $it;
     int label;
-    final /* synthetic */ ArizonaRentAddPage this$0;
+    final ArizonaRentAddPage this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ArizonaRentAddPage$setupListeners$1$7$1(ArizonaRentAddPage arizonaRentAddPage, Editable editable, Continuation<? super ArizonaRentAddPage$setupListeners$1$7$1> continuation) {
+    ArizonaRentAddPage$setupListeners$1$7$1(ArizonaRentAddPage arizonaRentAddPage, Editable editable, Continuation<? super ArizonaRentAddPage$setupListeners$1$7$1> continuation) {
         super(2, continuation);
         this.this$0 = arizonaRentAddPage;
         this.$it = editable;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         return new ArizonaRentAddPage$setupListeners$1$7$1(this.this$0, this.$it, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
         return ((ArizonaRentAddPage$setupListeners$1$7$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* compiled from: ArizonaRentAddPage.kt */
     @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
     @DebugMetadata(c = "ru.mrlargha.feature.mobile.presentation.page.rent.ArizonaRentAddPage$setupListeners$1$7$1$1", f = "ArizonaRentAddPage.kt", i = {}, l = {235}, m = "invokeSuspend", n = {}, nl = {236}, s = {}, v = 2)
-    /* renamed from: ru.mrlargha.feature.mobile.presentation.page.rent.ArizonaRentAddPage$setupListeners$1$7$1$1  reason: invalid class name */
-    /* loaded from: classes6.dex */
-    public static final class AnonymousClass1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-        final /* synthetic */ Editable $it;
+    static final class AnonymousClass1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+        final Editable $it;
         int label;
-        final /* synthetic */ ArizonaRentAddPage this$0;
+        final ArizonaRentAddPage this$0;
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         AnonymousClass1(ArizonaRentAddPage arizonaRentAddPage, Editable editable, Continuation<? super AnonymousClass1> continuation) {
             super(2, continuation);
             this.this$0 = arizonaRentAddPage;
             this.$it = editable;
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
             return new AnonymousClass1(this.this$0, this.$it, continuation);
         }
 
-        @Override // kotlin.jvm.functions.Function2
+        @Override
         public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
             return ((AnonymousClass1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         public final Object invokeSuspend(Object obj) {
             MutableStateFlow mutableStateFlow;
             MutableStateFlow mutableStateFlow2;
@@ -94,7 +84,7 @@ public final class ArizonaRentAddPage$setupListeners$1$7$1 extends SuspendLambda
         }
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;

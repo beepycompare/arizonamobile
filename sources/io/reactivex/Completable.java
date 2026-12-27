@@ -78,7 +78,6 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import org.reactivestreams.Publisher;
-/* loaded from: classes5.dex */
 public abstract class Completable implements CompletableSource {
     protected abstract void subscribeActual(CompletableObserver completableObserver);
 
@@ -683,7 +682,6 @@ public abstract class Completable implements CompletableSource {
         return observable.concatWith(toObservable());
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     @SchedulerSupport("none")
     @BackpressureSupport(BackpressureKind.FULL)
     @CheckReturnValue
@@ -705,7 +703,7 @@ public abstract class Completable implements CompletableSource {
         return emptyCompletableObserver;
     }
 
-    @Override // io.reactivex.CompletableSource
+    @Override
     @SchedulerSupport("none")
     public final void subscribe(CompletableObserver completableObserver) {
         ObjectHelper.requireNonNull(completableObserver, "observer is null");

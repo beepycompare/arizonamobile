@@ -7,7 +7,6 @@ import com.bumptech.glide.util.Preconditions;
 import java.security.MessageDigest;
 import java.util.Map;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* loaded from: classes4.dex */
 class EngineKey implements Key {
     private int hashCode;
     private final int height;
@@ -19,8 +18,7 @@ class EngineKey implements Key {
     private final Map<Class<?>, Transformation<?>> transformations;
     private final int width;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public EngineKey(Object obj, Key key, int i, int i2, Map<Class<?>, Transformation<?>> map, Class<?> cls, Class<?> cls2, Options options) {
+    EngineKey(Object obj, Key key, int i, int i2, Map<Class<?>, Transformation<?>> map, Class<?> cls, Class<?> cls2, Options options) {
         this.model = Preconditions.checkNotNull(obj);
         this.signature = (Key) Preconditions.checkNotNull(key, "Signature must not be null");
         this.width = i;
@@ -31,7 +29,7 @@ class EngineKey implements Key {
         this.options = (Options) Preconditions.checkNotNull(options);
     }
 
-    @Override // com.bumptech.glide.load.Key
+    @Override
     public boolean equals(Object obj) {
         if (obj instanceof EngineKey) {
             EngineKey engineKey = (EngineKey) obj;
@@ -42,7 +40,7 @@ class EngineKey implements Key {
         return false;
     }
 
-    @Override // com.bumptech.glide.load.Key
+    @Override
     public int hashCode() {
         if (this.hashCode == 0) {
             int hashCode = this.model.hashCode();
@@ -64,7 +62,7 @@ class EngineKey implements Key {
         return "EngineKey{model=" + this.model + ", width=" + this.width + ", height=" + this.height + ", resourceClass=" + this.resourceClass + ", transcodeClass=" + this.transcodeClass + ", signature=" + this.signature + ", hashCode=" + this.hashCode + ", transformations=" + this.transformations + ", options=" + this.options + AbstractJsonLexerKt.END_OBJ;
     }
 
-    @Override // com.bumptech.glide.load.Key
+    @Override
     public void updateDiskCacheKey(MessageDigest messageDigest) {
         throw new UnsupportedOperationException();
     }

@@ -9,7 +9,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class SpawnSelectorBinding implements ViewBinding {
     private final ConstraintLayout rootView;
     public final ConstraintLayout spawnSelector;
@@ -29,7 +28,7 @@ public final class SpawnSelectorBinding implements ViewBinding {
         this.spawnSelectorTitle = spawnSelectorTitle;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

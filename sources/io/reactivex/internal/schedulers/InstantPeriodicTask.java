@@ -9,9 +9,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Future;
 import java.util.concurrent.FutureTask;
 import java.util.concurrent.atomic.AtomicReference;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes5.dex */
-public final class InstantPeriodicTask implements Callable<Void>, Disposable {
+final class InstantPeriodicTask implements Callable<Void>, Disposable {
     static final FutureTask<Void> CANCELLED = new FutureTask<>(Functions.EMPTY_RUNNABLE, null);
     final ExecutorService executor;
     final AtomicReference<Future<?>> first = new AtomicReference<>();
@@ -19,13 +17,12 @@ public final class InstantPeriodicTask implements Callable<Void>, Disposable {
     Thread runner;
     final Runnable task;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public InstantPeriodicTask(Runnable runnable, ExecutorService executorService) {
+    InstantPeriodicTask(Runnable runnable, ExecutorService executorService) {
         this.task = runnable;
         this.executor = executorService;
     }
 
-    @Override // java.util.concurrent.Callable
+    @Override
     public Void call() throws Exception {
         this.runner = Thread.currentThread();
         try {
@@ -39,7 +36,7 @@ public final class InstantPeriodicTask implements Callable<Void>, Disposable {
         return null;
     }
 
-    @Override // io.reactivex.disposables.Disposable
+    @Override
     public void dispose() {
         AtomicReference<Future<?>> atomicReference = this.first;
         FutureTask<Void> futureTask = CANCELLED;
@@ -54,13 +51,12 @@ public final class InstantPeriodicTask implements Callable<Void>, Disposable {
         andSet2.cancel(this.runner != Thread.currentThread());
     }
 
-    @Override // io.reactivex.disposables.Disposable
+    @Override
     public boolean isDisposed() {
         return this.first.get() == CANCELLED;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setFirst(Future<?> future) {
+    void setFirst(Future<?> future) {
         Future<?> future2;
         do {
             future2 = this.first.get();

@@ -19,11 +19,8 @@ import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.JvmStatic;
 import kotlin.jvm.internal.DefaultConstructorMarker;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: AndroidGraphicsContext.android.kt */
 @Metadata(d1 = {"\u0000V\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0002\u0018\u0000 \"2\u00020\u0001:\u0002\"#B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\b\u0010\u0010\u001a\u00020\u0011H\u0002J\u0010\u0010\u0012\u001a\u00020\u00112\u0006\u0010\u0013\u001a\u00020\u0014H\u0002J\u0010\u0010\u0015\u001a\u00020\u00112\u0006\u0010\u0013\u001a\u00020\u0014H\u0002J\b\u0010\u0016\u001a\u00020\u0017H\u0016J\u0010\u0010\u001b\u001a\u00020\u00112\u0006\u0010\u001c\u001a\u00020\u0017H\u0016J\u0010\u0010\u001d\u001a\u00020\t2\u0006\u0010\u0002\u001a\u00020\u0003H\u0002J\u0010\u0010\u001e\u001a\u00020\u001f2\u0006\u0010 \u001a\u00020!H\u0002R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\b\u001a\u0004\u0018\u00010\tX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\f\u001a\u0004\u0018\u00010\rX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u000fX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0018\u001a\u00020\r8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u0019\u0010\u001a¨\u0006$"}, d2 = {"Landroidx/compose/ui/graphics/AndroidGraphicsContext;", "Landroidx/compose/ui/graphics/GraphicsContext;", "ownerView", "Landroid/view/ViewGroup;", "<init>", "(Landroid/view/ViewGroup;)V", "lock", "", "viewLayerContainer", "Landroidx/compose/ui/graphics/layer/view/DrawChildContainer;", "componentCallbackRegistered", "", "shadowCache", "Landroidx/compose/ui/graphics/shadow/ShadowContext;", "componentCallback", "Landroid/content/ComponentCallbacks2;", "clearShadowCache", "", "registerComponentCallback", "context", "Landroid/content/Context;", "unregisterComponentCallback", "createGraphicsLayer", "Landroidx/compose/ui/graphics/layer/GraphicsLayer;", "shadowContext", "getShadowContext", "()Landroidx/compose/ui/graphics/shadow/ShadowContext;", "releaseGraphicsLayer", AdRevenueConstants.LAYER_KEY, "obtainViewLayerContainer", "getUniqueDrawingId", "", "view", "Landroid/view/View;", "Companion", "UniqueDrawingIdApi29", "ui-graphics"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
-public final class AndroidGraphicsContext implements GraphicsContext {
+final class AndroidGraphicsContext implements GraphicsContext {
     public static final Companion Companion = new Companion(null);
     private static boolean isRenderNodeCompatible = true;
     private boolean componentCallbackRegistered;
@@ -31,16 +28,16 @@ public final class AndroidGraphicsContext implements GraphicsContext {
     private ShadowContext shadowCache;
     private DrawChildContainer viewLayerContainer;
     private final Object lock = new Object();
-    private final ComponentCallbacks2 componentCallback = new ComponentCallbacks2() { // from class: androidx.compose.ui.graphics.AndroidGraphicsContext.1
-        @Override // android.content.ComponentCallbacks
+    private final ComponentCallbacks2 componentCallback = new ComponentCallbacks2() {
+        @Override
         public void onConfigurationChanged(Configuration configuration) {
         }
 
-        @Override // android.content.ComponentCallbacks
+        @Override
         public void onLowMemory() {
         }
 
-        @Override // android.content.ComponentCallbacks2
+        @Override
         public void onTrimMemory(int i) {
             if (i >= 40) {
                 AndroidGraphicsContext.this.clearShadowCache();
@@ -53,13 +50,13 @@ public final class AndroidGraphicsContext implements GraphicsContext {
         if (viewGroup.isAttachedToWindow()) {
             registerComponentCallback(viewGroup.getContext());
         }
-        viewGroup.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() { // from class: androidx.compose.ui.graphics.AndroidGraphicsContext.2
-            @Override // android.view.View.OnAttachStateChangeListener
+        viewGroup.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
+            @Override
             public void onViewAttachedToWindow(View view) {
                 AndroidGraphicsContext.this.registerComponentCallback(view.getContext());
             }
 
-            @Override // android.view.View.OnAttachStateChangeListener
+            @Override
             public void onViewDetachedFromWindow(View view) {
                 AndroidGraphicsContext.this.unregisterComponentCallback(view.getContext());
                 AndroidGraphicsContext.this.clearShadowCache();
@@ -67,7 +64,6 @@ public final class AndroidGraphicsContext implements GraphicsContext {
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void clearShadowCache() {
         ShadowContext shadowContext = this.shadowCache;
         if (shadowContext != null) {
@@ -76,7 +72,6 @@ public final class AndroidGraphicsContext implements GraphicsContext {
         this.shadowCache = null;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void registerComponentCallback(Context context) {
         if (this.componentCallbackRegistered) {
             return;
@@ -85,7 +80,6 @@ public final class AndroidGraphicsContext implements GraphicsContext {
         this.componentCallbackRegistered = true;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void unregisterComponentCallback(Context context) {
         if (this.componentCallbackRegistered) {
             context.getApplicationContext().unregisterComponentCallbacks(this.componentCallback);
@@ -93,7 +87,7 @@ public final class AndroidGraphicsContext implements GraphicsContext {
         }
     }
 
-    @Override // androidx.compose.ui.graphics.GraphicsContext
+    @Override
     public GraphicsLayer createGraphicsLayer() {
         GraphicsViewLayer graphicsViewLayer;
         GraphicsLayer graphicsLayer;
@@ -111,7 +105,7 @@ public final class AndroidGraphicsContext implements GraphicsContext {
         return graphicsLayer;
     }
 
-    @Override // androidx.compose.ui.graphics.GraphicsContext
+    @Override
     public ShadowContext getShadowContext() {
         ShadowContext shadowContext = this.shadowCache;
         if (shadowContext == null) {
@@ -122,7 +116,7 @@ public final class AndroidGraphicsContext implements GraphicsContext {
         return shadowContext;
     }
 
-    @Override // androidx.compose.ui.graphics.GraphicsContext
+    @Override
     public void releaseGraphicsLayer(GraphicsLayer graphicsLayer) {
         synchronized (this.lock) {
             graphicsLayer.release$ui_graphics();
@@ -148,11 +142,9 @@ public final class AndroidGraphicsContext implements GraphicsContext {
         return -1L;
     }
 
-    /* compiled from: AndroidGraphicsContext.android.kt */
     @Metadata(d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0004\b\u0080\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u001a\u0010\u0004\u001a\u00020\u0005X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0004\u0010\u0006\"\u0004\b\u0007\u0010\b¨\u0006\t"}, d2 = {"Landroidx/compose/ui/graphics/AndroidGraphicsContext$Companion;", "", "<init>", "()V", "isRenderNodeCompatible", "", "()Z", "setRenderNodeCompatible", "(Z)V", "ui-graphics"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes2.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
@@ -168,11 +160,8 @@ public final class AndroidGraphicsContext implements GraphicsContext {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: AndroidGraphicsContext.android.kt */
     @Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0000\bÃ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0010\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u0007H\u0007¨\u0006\b"}, d2 = {"Landroidx/compose/ui/graphics/AndroidGraphicsContext$UniqueDrawingIdApi29;", "", "<init>", "()V", "getUniqueDrawingId", "", "view", "Landroid/view/View;", "ui-graphics"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes2.dex */
-    public static final class UniqueDrawingIdApi29 {
+    private static final class UniqueDrawingIdApi29 {
         public static final UniqueDrawingIdApi29 INSTANCE = new UniqueDrawingIdApi29();
 
         private UniqueDrawingIdApi29() {

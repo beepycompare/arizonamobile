@@ -4,8 +4,6 @@ import android.os.Bundle;
 import androidx.collection.ArrayMap;
 import com.google.android.gms.common.internal.Preconditions;
 import java.util.Map;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzd extends zzf {
     private final Map zza;
     private final Map zzb;
@@ -44,8 +42,6 @@ public final class zzd extends zzf {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: zzj */
     public final void zzf(long j) {
         Map map = this.zza;
         for (String str : map.keySet()) {
@@ -85,8 +81,7 @@ public final class zzd extends zzf {
         zzf(j);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzd(String str, long j) {
+    final void zzd(String str, long j) {
         zzg();
         Preconditions.checkNotEmpty(str);
         Map map = this.zzb;
@@ -104,8 +99,7 @@ public final class zzd extends zzf {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zze(String str, long j) {
+    final void zze(String str, long j) {
         zzg();
         Preconditions.checkNotEmpty(str);
         Map map = this.zzb;

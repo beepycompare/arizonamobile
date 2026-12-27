@@ -3,7 +3,6 @@ package com.miami.game.core.files;
 import android.content.Context;
 import dagger.internal.Factory;
 import dagger.internal.Provider;
-/* loaded from: classes5.dex */
 public final class AndroidFiles_Factory implements Factory<AndroidFiles> {
     private final Provider<Context> applicationContextProvider;
 
@@ -11,7 +10,7 @@ public final class AndroidFiles_Factory implements Factory<AndroidFiles> {
         this.applicationContextProvider = provider;
     }
 
-    @Override // javax.inject.Provider, jakarta.inject.Provider
+    @Override
     public AndroidFiles get() {
         return newInstance(this.applicationContextProvider.get());
     }

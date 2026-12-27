@@ -7,7 +7,6 @@ import androidx.media3.datasource.DataSpec;
 import androidx.media3.exoplayer.upstream.TimeToFirstByteEstimator;
 import java.util.LinkedHashMap;
 import java.util.Map;
-/* loaded from: classes3.dex */
 public final class ExponentialWeightedAverageTimeToFirstByteEstimator implements TimeToFirstByteEstimator {
     public static final double DEFAULT_SMOOTHING_FACTOR = 0.85d;
     private static final int MAX_DATA_SPECS = 10;
@@ -31,23 +30,23 @@ public final class ExponentialWeightedAverageTimeToFirstByteEstimator implements
         this.estimateUs = C.TIME_UNSET;
     }
 
-    @Override // androidx.media3.exoplayer.upstream.TimeToFirstByteEstimator
+    @Override
     public long getTimeToFirstByteEstimateUs() {
         return this.estimateUs;
     }
 
-    @Override // androidx.media3.exoplayer.upstream.TimeToFirstByteEstimator
+    @Override
     public void reset() {
         this.estimateUs = C.TIME_UNSET;
     }
 
-    @Override // androidx.media3.exoplayer.upstream.TimeToFirstByteEstimator
+    @Override
     public void onTransferInitializing(DataSpec dataSpec) {
         this.initializedDataSpecs.remove(dataSpec);
         this.initializedDataSpecs.put(dataSpec, Long.valueOf(Util.msToUs(this.clock.elapsedRealtime())));
     }
 
-    @Override // androidx.media3.exoplayer.upstream.TimeToFirstByteEstimator
+    @Override
     public void onTransferStart(DataSpec dataSpec) {
         Long remove = this.initializedDataSpecs.remove(dataSpec);
         if (remove == null) {
@@ -63,7 +62,6 @@ public final class ExponentialWeightedAverageTimeToFirstByteEstimator implements
         this.estimateUs = (long) ((j * d) + ((1.0d - d) * msToUs));
     }
 
-    /* loaded from: classes3.dex */
     private static class FixedSizeLinkedHashMap<K, V> extends LinkedHashMap<K, V> {
         private final int maxSize;
 
@@ -71,7 +69,7 @@ public final class ExponentialWeightedAverageTimeToFirstByteEstimator implements
             this.maxSize = i;
         }
 
-        @Override // java.util.LinkedHashMap
+        @Override
         protected boolean removeEldestEntry(Map.Entry<K, V> entry) {
             return size() > this.maxSize;
         }

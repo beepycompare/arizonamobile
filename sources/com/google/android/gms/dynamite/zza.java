@@ -1,15 +1,12 @@
 package com.google.android.gms.dynamite;
 
 import android.os.Process;
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
 final class zza extends Thread {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zza(ThreadGroup threadGroup, String str) {
+    zza(ThreadGroup threadGroup, String str) {
         super(threadGroup, "GmsDynamite");
     }
 
-    @Override // java.lang.Thread, java.lang.Runnable
+    @Override
     public final void run() {
         Process.setThreadPriority(19);
         synchronized (this) {

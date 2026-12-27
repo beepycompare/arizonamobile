@@ -4,22 +4,17 @@ import android.os.Bundle;
 import android.os.RemoteException;
 import com.google.android.gms.common.internal.Preconditions;
 import java.util.Objects;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement-sdk-api@@23.2.0 */
-/* loaded from: classes4.dex */
-public final class zzen extends zzeo {
-    final /* synthetic */ Long zza;
-    final /* synthetic */ Long zzb;
-    final /* synthetic */ String zzc;
-    final /* synthetic */ String zzd;
-    final /* synthetic */ Bundle zze;
-    final /* synthetic */ boolean zzf;
-    final /* synthetic */ boolean zzg;
-    final /* synthetic */ zzez zzh;
+final class zzen extends zzeo {
+    final Long zza;
+    final Long zzb;
+    final String zzc;
+    final String zzd;
+    final Bundle zze;
+    final boolean zzf;
+    final boolean zzg;
+    final zzez zzh;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzen(zzez zzezVar, Long l, Long l2, String str, String str2, Bundle bundle, boolean z, boolean z2) {
+    zzen(zzez zzezVar, Long l, Long l2, String str, String str2, Bundle bundle, boolean z, boolean z2) {
         super(zzezVar, true);
         this.zza = l;
         this.zzb = l2;
@@ -32,7 +27,7 @@ public final class zzen extends zzeo {
         this.zzh = zzezVar;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzeo
+    @Override
     final void zza() throws RemoteException {
         long j;
         Long l = this.zza;

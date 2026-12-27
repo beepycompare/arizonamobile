@@ -30,10 +30,9 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.Callable;
 import java.util.zip.ZipInputStream;
-/* loaded from: classes3.dex */
 public class LottieAnimationView extends AppCompatImageView {
-    private static final LottieListener<Throwable> DEFAULT_FAILURE_LISTENER = new LottieListener() { // from class: com.airbnb.lottie.LottieAnimationView$$ExternalSyntheticLambda1
-        @Override // com.airbnb.lottie.LottieListener
+    private static final LottieListener<Throwable> DEFAULT_FAILURE_LISTENER = new LottieListener() {
+        @Override
         public final void onResult(Object obj) {
             LottieAnimationView.lambda$static$0((Throwable) obj);
         }
@@ -53,9 +52,7 @@ public class LottieAnimationView extends AppCompatImageView {
     private final Set<UserActionTaken> userActionsTaken;
     private final LottieListener<Throwable> wrappedFailureListener;
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public enum UserActionTaken {
+    private enum UserActionTaken {
         SET_ANIMATION,
         SET_PROGRESS,
         SET_REPEAT_MODE,
@@ -64,8 +61,7 @@ public class LottieAnimationView extends AppCompatImageView {
         PLAY_OPTION
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ void lambda$static$0(Throwable th) {
+    static void lambda$static$0(Throwable th) {
         if (Utils.isNetworkException(th)) {
             Logger.warning("Unable to load composition.", th);
             return;
@@ -73,7 +69,6 @@ public class LottieAnimationView extends AppCompatImageView {
         throw new IllegalStateException("Unable to parse composition", th);
     }
 
-    /* loaded from: classes3.dex */
     private static class WeakSuccessListener implements LottieListener<LottieComposition> {
         private final WeakReference<LottieAnimationView> targetReference;
 
@@ -81,7 +76,7 @@ public class LottieAnimationView extends AppCompatImageView {
             this.targetReference = new WeakReference<>(lottieAnimationView);
         }
 
-        @Override // com.airbnb.lottie.LottieListener
+        @Override
         public void onResult(LottieComposition lottieComposition) {
             LottieAnimationView lottieAnimationView = this.targetReference.get();
             if (lottieAnimationView == null) {
@@ -91,7 +86,6 @@ public class LottieAnimationView extends AppCompatImageView {
         }
     }
 
-    /* loaded from: classes3.dex */
     private static class WeakFailureListener implements LottieListener<Throwable> {
         private final WeakReference<LottieAnimationView> targetReference;
 
@@ -99,7 +93,7 @@ public class LottieAnimationView extends AppCompatImageView {
             this.targetReference = new WeakReference<>(lottieAnimationView);
         }
 
-        @Override // com.airbnb.lottie.LottieListener
+        @Override
         public void onResult(Throwable th) {
             LottieAnimationView lottieAnimationView = this.targetReference.get();
             if (lottieAnimationView == null) {
@@ -231,7 +225,7 @@ public class LottieAnimationView extends AppCompatImageView {
         obtainStyledAttributes.recycle();
     }
 
-    @Override // androidx.appcompat.widget.AppCompatImageView, android.widget.ImageView
+    @Override
     public void setImageResource(int i) {
         this.animationResId = 0;
         this.animationName = null;
@@ -239,7 +233,7 @@ public class LottieAnimationView extends AppCompatImageView {
         super.setImageResource(i);
     }
 
-    @Override // androidx.appcompat.widget.AppCompatImageView, android.widget.ImageView
+    @Override
     public void setImageDrawable(Drawable drawable) {
         this.animationResId = 0;
         this.animationName = null;
@@ -247,7 +241,7 @@ public class LottieAnimationView extends AppCompatImageView {
         super.setImageDrawable(drawable);
     }
 
-    @Override // androidx.appcompat.widget.AppCompatImageView, android.widget.ImageView
+    @Override
     public void setImageBitmap(Bitmap bitmap) {
         this.animationResId = 0;
         this.animationName = null;
@@ -255,7 +249,7 @@ public class LottieAnimationView extends AppCompatImageView {
         super.setImageBitmap(bitmap);
     }
 
-    @Override // android.view.View
+    @Override
     public void unscheduleDrawable(Drawable drawable) {
         LottieDrawable lottieDrawable;
         if (!this.ignoreUnschedule && drawable == (lottieDrawable = this.lottieDrawable) && lottieDrawable.isAnimating()) {
@@ -269,7 +263,7 @@ public class LottieAnimationView extends AppCompatImageView {
         super.unscheduleDrawable(drawable);
     }
 
-    @Override // android.view.View
+    @Override
     public void invalidate() {
         super.invalidate();
         Drawable drawable = getDrawable();
@@ -278,7 +272,7 @@ public class LottieAnimationView extends AppCompatImageView {
         }
     }
 
-    @Override // android.widget.ImageView, android.view.View, android.graphics.drawable.Drawable.Callback
+    @Override
     public void invalidateDrawable(Drawable drawable) {
         Drawable drawable2 = getDrawable();
         LottieDrawable lottieDrawable = this.lottieDrawable;
@@ -289,7 +283,7 @@ public class LottieAnimationView extends AppCompatImageView {
         }
     }
 
-    @Override // android.view.View
+    @Override
     protected Parcelable onSaveInstanceState() {
         SavedState savedState = new SavedState(super.onSaveInstanceState());
         savedState.animationName = this.animationName;
@@ -302,7 +296,7 @@ public class LottieAnimationView extends AppCompatImageView {
         return savedState;
     }
 
-    @Override // android.view.View
+    @Override
     protected void onRestoreInstanceState(Parcelable parcelable) {
         int i;
         if (!(parcelable instanceof SavedState)) {
@@ -337,7 +331,7 @@ public class LottieAnimationView extends AppCompatImageView {
         setRepeatCount(savedState.repeatCount);
     }
 
-    @Override // android.widget.ImageView, android.view.View
+    @Override
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
         if (isInEditMode() || !this.autoPlay) {
@@ -395,8 +389,8 @@ public class LottieAnimationView extends AppCompatImageView {
 
     private LottieTask<LottieComposition> fromRawRes(final int i) {
         if (isInEditMode()) {
-            return new LottieTask<>(new Callable() { // from class: com.airbnb.lottie.LottieAnimationView$$ExternalSyntheticLambda2
-                @Override // java.util.concurrent.Callable
+            return new LottieTask<>(new Callable() {
+                @Override
                 public final Object call() {
                     return LottieAnimationView.this.m9339lambda$fromRawRes$1$comairbnblottieLottieAnimationView(i);
                 }
@@ -405,9 +399,7 @@ public class LottieAnimationView extends AppCompatImageView {
         return this.cacheComposition ? LottieCompositionFactory.fromRawRes(getContext(), i) : LottieCompositionFactory.fromRawRes(getContext(), i, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$fromRawRes$1$com-airbnb-lottie-LottieAnimationView  reason: not valid java name */
-    public /* synthetic */ LottieResult m9339lambda$fromRawRes$1$comairbnblottieLottieAnimationView(int i) throws Exception {
+    LottieResult m9339lambda$fromRawRes$1$comairbnblottieLottieAnimationView(int i) throws Exception {
         return this.cacheComposition ? LottieCompositionFactory.fromRawResSync(getContext(), i) : LottieCompositionFactory.fromRawResSync(getContext(), i, null);
     }
 
@@ -419,8 +411,8 @@ public class LottieAnimationView extends AppCompatImageView {
 
     private LottieTask<LottieComposition> fromAssets(final String str) {
         if (isInEditMode()) {
-            return new LottieTask<>(new Callable() { // from class: com.airbnb.lottie.LottieAnimationView$$ExternalSyntheticLambda0
-                @Override // java.util.concurrent.Callable
+            return new LottieTask<>(new Callable() {
+                @Override
                 public final Object call() {
                     return LottieAnimationView.this.m9338lambda$fromAssets$2$comairbnblottieLottieAnimationView(str);
                 }
@@ -429,9 +421,7 @@ public class LottieAnimationView extends AppCompatImageView {
         return this.cacheComposition ? LottieCompositionFactory.fromAsset(getContext(), str) : LottieCompositionFactory.fromAsset(getContext(), str, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$fromAssets$2$com-airbnb-lottie-LottieAnimationView  reason: not valid java name */
-    public /* synthetic */ LottieResult m9338lambda$fromAssets$2$comairbnblottieLottieAnimationView(String str) throws Exception {
+    LottieResult m9338lambda$fromAssets$2$comairbnblottieLottieAnimationView(String str) throws Exception {
         return this.cacheComposition ? LottieCompositionFactory.fromAssetSync(getContext(), str) : LottieCompositionFactory.fromAssetSync(getContext(), str, null);
     }
 
@@ -710,8 +700,8 @@ public class LottieAnimationView extends AppCompatImageView {
     }
 
     public <T> void addValueCallback(KeyPath keyPath, T t, final SimpleLottieValueCallback<T> simpleLottieValueCallback) {
-        this.lottieDrawable.addValueCallback(keyPath, (KeyPath) t, (LottieValueCallback<KeyPath>) new LottieValueCallback<T>() { // from class: com.airbnb.lottie.LottieAnimationView.1
-            @Override // com.airbnb.lottie.value.LottieValueCallback
+        this.lottieDrawable.addValueCallback(keyPath, (KeyPath) t, (LottieValueCallback<KeyPath>) new LottieValueCallback<T>() {
+            @Override
             public T getValue(LottieFrameInfo<T> lottieFrameInfo) {
                 return (T) simpleLottieValueCallback.getValue(lottieFrameInfo);
             }
@@ -842,18 +832,14 @@ public class LottieAnimationView extends AppCompatImageView {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static class SavedState extends View.BaseSavedState {
-        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.Creator<SavedState>() { // from class: com.airbnb.lottie.LottieAnimationView.SavedState.1
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.Creator
+    private static class SavedState extends View.BaseSavedState {
+        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.Creator<SavedState>() {
+            @Override
             public SavedState createFromParcel(Parcel parcel) {
                 return new SavedState(parcel);
             }
 
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.Creator
+            @Override
             public SavedState[] newArray(int i) {
                 return new SavedState[i];
             }
@@ -880,7 +866,7 @@ public class LottieAnimationView extends AppCompatImageView {
             this.repeatCount = parcel.readInt();
         }
 
-        @Override // android.view.View.BaseSavedState, android.view.AbsSavedState, android.os.Parcelable
+        @Override
         public void writeToParcel(Parcel parcel, int i) {
             super.writeToParcel(parcel, i);
             parcel.writeString(this.animationName);

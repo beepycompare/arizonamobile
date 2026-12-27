@@ -5,7 +5,6 @@ import dagger.internal.AbstractMapFactory;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
-/* loaded from: classes5.dex */
 public final class MapProviderLazyFactory<K, V> extends AbstractMapFactory<K, V, Provider<Lazy<V>>> {
     private static final Provider<Map<Object, Object>> EMPTY = InstanceFactory.create(Collections.emptyMap());
 
@@ -21,12 +20,12 @@ public final class MapProviderLazyFactory<K, V> extends AbstractMapFactory<K, V,
         super(map);
     }
 
-    @Override // javax.inject.Provider, jakarta.inject.Provider
+    @Override
     public Map<K, Provider<Lazy<V>>> get() {
         LinkedHashMap newLinkedHashMapWithExpectedSize = DaggerCollections.newLinkedHashMapWithExpectedSize(contributingMap().size());
         for (final Map.Entry<K, Provider<V>> entry : contributingMap().entrySet()) {
-            newLinkedHashMapWithExpectedSize.put(entry.getKey(), new Provider() { // from class: dagger.internal.MapProviderLazyFactory$$ExternalSyntheticLambda0
-                @Override // javax.inject.Provider, jakarta.inject.Provider
+            newLinkedHashMapWithExpectedSize.put(entry.getKey(), new Provider() {
+                @Override
                 public final Object get() {
                     Lazy lazy;
                     lazy = DoubleCheck.lazy((Provider) entry.getValue());
@@ -37,11 +36,9 @@ public final class MapProviderLazyFactory<K, V> extends AbstractMapFactory<K, V,
         return Collections.unmodifiableMap(newLinkedHashMapWithExpectedSize);
     }
 
-    /* loaded from: classes5.dex */
     public static final class Builder<K, V> extends AbstractMapFactory.Builder<K, V, Provider<Lazy<V>>> {
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // dagger.internal.AbstractMapFactory.Builder
-        public /* bridge */ /* synthetic */ AbstractMapFactory.Builder put(Object key, Provider providerOfValue) {
+        @Override
+        public AbstractMapFactory.Builder put(Object key, Provider providerOfValue) {
             return put((Builder<K, V>) key, providerOfValue);
         }
 
@@ -49,7 +46,7 @@ public final class MapProviderLazyFactory<K, V> extends AbstractMapFactory<K, V,
             super(size);
         }
 
-        @Override // dagger.internal.AbstractMapFactory.Builder
+        @Override
         public Builder<K, V> put(K key, Provider<V> providerOfValue) {
             super.put((Builder<K, V>) key, (Provider) providerOfValue);
             return this;
@@ -60,8 +57,7 @@ public final class MapProviderLazyFactory<K, V> extends AbstractMapFactory<K, V,
             return put((Builder<K, V>) key, (Provider) Providers.asDaggerProvider(providerOfValue));
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // dagger.internal.AbstractMapFactory.Builder
+        @Override
         public Builder<K, V> putAll(Provider<Map<K, Provider<Lazy<V>>>> mapFactory) {
             super.putAll((Provider) mapFactory);
             return this;

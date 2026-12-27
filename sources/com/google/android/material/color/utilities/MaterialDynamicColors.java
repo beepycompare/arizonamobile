@@ -3,7 +3,6 @@ package com.google.android.material.color.utilities;
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
 import io.appmetrica.analytics.impl.M2;
 import java.util.function.Function;
-/* loaded from: classes4.dex */
 public final class MaterialDynamicColors {
     private final boolean isExtendedFidelity;
 
@@ -20,15 +19,15 @@ public final class MaterialDynamicColors {
     }
 
     public DynamicColor primaryPaletteKeyColor() {
-        return DynamicColor.fromPalette("primary_palette_key_color", new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda72
-            @Override // java.util.function.Function
+        return DynamicColor.fromPalette("primary_palette_key_color", new Function() {
+            @Override
             public final Object apply(Object obj) {
                 TonalPalette tonalPalette;
                 tonalPalette = ((DynamicScheme) obj).primaryPalette;
                 return tonalPalette;
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda73
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 Double valueOf;
                 valueOf = Double.valueOf(((DynamicScheme) obj).primaryPalette.getKeyColor().getTone());
@@ -38,15 +37,15 @@ public final class MaterialDynamicColors {
     }
 
     public DynamicColor secondaryPaletteKeyColor() {
-        return DynamicColor.fromPalette("secondary_palette_key_color", new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda79
-            @Override // java.util.function.Function
+        return DynamicColor.fromPalette("secondary_palette_key_color", new Function() {
+            @Override
             public final Object apply(Object obj) {
                 TonalPalette tonalPalette;
                 tonalPalette = ((DynamicScheme) obj).secondaryPalette;
                 return tonalPalette;
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda80
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 Double valueOf;
                 valueOf = Double.valueOf(((DynamicScheme) obj).secondaryPalette.getKeyColor().getTone());
@@ -56,15 +55,15 @@ public final class MaterialDynamicColors {
     }
 
     public DynamicColor tertiaryPaletteKeyColor() {
-        return DynamicColor.fromPalette("tertiary_palette_key_color", new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda91
-            @Override // java.util.function.Function
+        return DynamicColor.fromPalette("tertiary_palette_key_color", new Function() {
+            @Override
             public final Object apply(Object obj) {
                 TonalPalette tonalPalette;
                 tonalPalette = ((DynamicScheme) obj).tertiaryPalette;
                 return tonalPalette;
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda92
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 Double valueOf;
                 valueOf = Double.valueOf(((DynamicScheme) obj).tertiaryPalette.getKeyColor().getTone());
@@ -74,15 +73,15 @@ public final class MaterialDynamicColors {
     }
 
     public DynamicColor neutralPaletteKeyColor() {
-        return DynamicColor.fromPalette("neutral_palette_key_color", new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda11
-            @Override // java.util.function.Function
+        return DynamicColor.fromPalette("neutral_palette_key_color", new Function() {
+            @Override
             public final Object apply(Object obj) {
                 TonalPalette tonalPalette;
                 tonalPalette = ((DynamicScheme) obj).neutralPalette;
                 return tonalPalette;
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda22
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 Double valueOf;
                 valueOf = Double.valueOf(((DynamicScheme) obj).neutralPalette.getKeyColor().getTone());
@@ -92,15 +91,15 @@ public final class MaterialDynamicColors {
     }
 
     public DynamicColor neutralVariantPaletteKeyColor() {
-        return DynamicColor.fromPalette("neutral_variant_palette_key_color", new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda144
-            @Override // java.util.function.Function
+        return DynamicColor.fromPalette("neutral_variant_palette_key_color", new Function() {
+            @Override
             public final Object apply(Object obj) {
                 TonalPalette tonalPalette;
                 tonalPalette = ((DynamicScheme) obj).neutralVariantPalette;
                 return tonalPalette;
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda145
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 Double valueOf;
                 valueOf = Double.valueOf(((DynamicScheme) obj).neutralVariantPalette.getKeyColor().getTone());
@@ -110,15 +109,15 @@ public final class MaterialDynamicColors {
     }
 
     public DynamicColor background() {
-        return new DynamicColor(M2.g, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda100
-            @Override // java.util.function.Function
+        return new DynamicColor(M2.g, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 TonalPalette tonalPalette;
                 tonalPalette = ((DynamicScheme) obj).neutralPalette;
                 return tonalPalette;
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda101
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 Double valueOf;
                 DynamicScheme dynamicScheme = (DynamicScheme) obj;
@@ -129,45 +128,43 @@ public final class MaterialDynamicColors {
     }
 
     public DynamicColor onBackground() {
-        return new DynamicColor("on_background", new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda104
-            @Override // java.util.function.Function
+        return new DynamicColor("on_background", new Function() {
+            @Override
             public final Object apply(Object obj) {
                 TonalPalette tonalPalette;
                 tonalPalette = ((DynamicScheme) obj).neutralPalette;
                 return tonalPalette;
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda105
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 Double valueOf;
                 DynamicScheme dynamicScheme = (DynamicScheme) obj;
                 valueOf = Double.valueOf(r2.isDark ? 90.0d : 10.0d);
                 return valueOf;
             }
-        }, false, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda106
-            @Override // java.util.function.Function
+        }, false, new Function() {
+            @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9592x24678954((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9593x24678954((DynamicScheme) obj);
             }
         }, null, new ContrastCurve(3.0d, 3.0d, 4.5d, 7.0d), null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$onBackground$14$com-google-android-material-color-utilities-MaterialDynamicColors  reason: not valid java name */
-    public /* synthetic */ DynamicColor m9592x24678954(DynamicScheme dynamicScheme) {
+    DynamicColor m9593x24678954(DynamicScheme dynamicScheme) {
         return background();
     }
 
     public DynamicColor surface() {
-        return new DynamicColor("surface", new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda0
-            @Override // java.util.function.Function
+        return new DynamicColor("surface", new Function() {
+            @Override
             public final Object apply(Object obj) {
                 TonalPalette tonalPalette;
                 tonalPalette = ((DynamicScheme) obj).neutralPalette;
                 return tonalPalette;
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda74
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 Double valueOf;
                 DynamicScheme dynamicScheme = (DynamicScheme) obj;
@@ -178,15 +175,15 @@ public final class MaterialDynamicColors {
     }
 
     public DynamicColor surfaceDim() {
-        return new DynamicColor("surface_dim", new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda33
-            @Override // java.util.function.Function
+        return new DynamicColor("surface_dim", new Function() {
+            @Override
             public final Object apply(Object obj) {
                 TonalPalette tonalPalette;
                 tonalPalette = ((DynamicScheme) obj).neutralPalette;
                 return tonalPalette;
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda44
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 Double valueOf;
                 valueOf = Double.valueOf(r11.isDark ? 6.0d : new ContrastCurve(87.0d, 87.0d, 80.0d, 75.0d).get(((DynamicScheme) obj).contrastLevel));
@@ -196,15 +193,15 @@ public final class MaterialDynamicColors {
     }
 
     public DynamicColor surfaceBright() {
-        return new DynamicColor("surface_bright", new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda110
-            @Override // java.util.function.Function
+        return new DynamicColor("surface_bright", new Function() {
+            @Override
             public final Object apply(Object obj) {
                 TonalPalette tonalPalette;
                 tonalPalette = ((DynamicScheme) obj).neutralPalette;
                 return tonalPalette;
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda111
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 Double valueOf;
                 valueOf = Double.valueOf(r10.isDark ? new ContrastCurve(24.0d, 24.0d, 29.0d, 34.0d).get(((DynamicScheme) obj).contrastLevel) : 98.0d);
@@ -214,15 +211,15 @@ public final class MaterialDynamicColors {
     }
 
     public DynamicColor surfaceContainerLowest() {
-        return new DynamicColor("surface_container_lowest", new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda7
-            @Override // java.util.function.Function
+        return new DynamicColor("surface_container_lowest", new Function() {
+            @Override
             public final Object apply(Object obj) {
                 TonalPalette tonalPalette;
                 tonalPalette = ((DynamicScheme) obj).neutralPalette;
                 return tonalPalette;
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda8
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 Double valueOf;
                 valueOf = Double.valueOf(r10.isDark ? new ContrastCurve(4.0d, 4.0d, 2.0d, FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE).get(((DynamicScheme) obj).contrastLevel) : 100.0d);
@@ -232,23 +229,22 @@ public final class MaterialDynamicColors {
     }
 
     public DynamicColor surfaceContainerLow() {
-        return new DynamicColor("surface_container_low", new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda81
-            @Override // java.util.function.Function
+        return new DynamicColor("surface_container_low", new Function() {
+            @Override
             public final Object apply(Object obj) {
                 TonalPalette tonalPalette;
                 tonalPalette = ((DynamicScheme) obj).neutralPalette;
                 return tonalPalette;
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda82
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 return MaterialDynamicColors.lambda$surfaceContainerLow$24((DynamicScheme) obj);
             }
         }, true, null, null, null, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ Double lambda$surfaceContainerLow$24(DynamicScheme dynamicScheme) {
+    static Double lambda$surfaceContainerLow$24(DynamicScheme dynamicScheme) {
         double d;
         if (dynamicScheme.isDark) {
             d = new ContrastCurve(10.0d, 10.0d, 11.0d, 12.0d).get(dynamicScheme.contrastLevel);
@@ -259,23 +255,22 @@ public final class MaterialDynamicColors {
     }
 
     public DynamicColor surfaceContainer() {
-        return new DynamicColor("surface_container", new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda38
-            @Override // java.util.function.Function
+        return new DynamicColor("surface_container", new Function() {
+            @Override
             public final Object apply(Object obj) {
                 TonalPalette tonalPalette;
                 tonalPalette = ((DynamicScheme) obj).neutralPalette;
                 return tonalPalette;
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda39
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 return MaterialDynamicColors.lambda$surfaceContainer$26((DynamicScheme) obj);
             }
         }, true, null, null, null, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ Double lambda$surfaceContainer$26(DynamicScheme dynamicScheme) {
+    static Double lambda$surfaceContainer$26(DynamicScheme dynamicScheme) {
         double d;
         if (dynamicScheme.isDark) {
             d = new ContrastCurve(12.0d, 12.0d, 16.0d, 20.0d).get(dynamicScheme.contrastLevel);
@@ -286,23 +281,22 @@ public final class MaterialDynamicColors {
     }
 
     public DynamicColor surfaceContainerHigh() {
-        return new DynamicColor("surface_container_high", new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda102
-            @Override // java.util.function.Function
+        return new DynamicColor("surface_container_high", new Function() {
+            @Override
             public final Object apply(Object obj) {
                 TonalPalette tonalPalette;
                 tonalPalette = ((DynamicScheme) obj).neutralPalette;
                 return tonalPalette;
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda103
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 return MaterialDynamicColors.lambda$surfaceContainerHigh$28((DynamicScheme) obj);
             }
         }, true, null, null, null, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ Double lambda$surfaceContainerHigh$28(DynamicScheme dynamicScheme) {
+    static Double lambda$surfaceContainerHigh$28(DynamicScheme dynamicScheme) {
         double d;
         if (dynamicScheme.isDark) {
             d = new ContrastCurve(17.0d, 17.0d, 21.0d, 25.0d).get(dynamicScheme.contrastLevel);
@@ -313,23 +307,22 @@ public final class MaterialDynamicColors {
     }
 
     public DynamicColor surfaceContainerHighest() {
-        return new DynamicColor("surface_container_highest", new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda150
-            @Override // java.util.function.Function
+        return new DynamicColor("surface_container_highest", new Function() {
+            @Override
             public final Object apply(Object obj) {
                 TonalPalette tonalPalette;
                 tonalPalette = ((DynamicScheme) obj).neutralPalette;
                 return tonalPalette;
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda152
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 return MaterialDynamicColors.lambda$surfaceContainerHighest$30((DynamicScheme) obj);
             }
         }, true, null, null, null, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ Double lambda$surfaceContainerHighest$30(DynamicScheme dynamicScheme) {
+    static Double lambda$surfaceContainerHighest$30(DynamicScheme dynamicScheme) {
         double d;
         if (dynamicScheme.isDark) {
             d = new ContrastCurve(22.0d, 22.0d, 26.0d, 30.0d).get(dynamicScheme.contrastLevel);
@@ -340,15 +333,15 @@ public final class MaterialDynamicColors {
     }
 
     public DynamicColor onSurface() {
-        return new DynamicColor("on_surface", new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda140
-            @Override // java.util.function.Function
+        return new DynamicColor("on_surface", new Function() {
+            @Override
             public final Object apply(Object obj) {
                 TonalPalette tonalPalette;
                 tonalPalette = ((DynamicScheme) obj).neutralPalette;
                 return tonalPalette;
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda151
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 Double valueOf;
                 DynamicScheme dynamicScheme = (DynamicScheme) obj;
@@ -359,15 +352,15 @@ public final class MaterialDynamicColors {
     }
 
     public DynamicColor surfaceVariant() {
-        return new DynamicColor("surface_variant", new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda142
-            @Override // java.util.function.Function
+        return new DynamicColor("surface_variant", new Function() {
+            @Override
             public final Object apply(Object obj) {
                 TonalPalette tonalPalette;
                 tonalPalette = ((DynamicScheme) obj).neutralVariantPalette;
                 return tonalPalette;
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda143
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 Double valueOf;
                 DynamicScheme dynamicScheme = (DynamicScheme) obj;
@@ -378,15 +371,15 @@ public final class MaterialDynamicColors {
     }
 
     public DynamicColor onSurfaceVariant() {
-        return new DynamicColor("on_surface_variant", new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda40
-            @Override // java.util.function.Function
+        return new DynamicColor("on_surface_variant", new Function() {
+            @Override
             public final Object apply(Object obj) {
                 TonalPalette tonalPalette;
                 tonalPalette = ((DynamicScheme) obj).neutralVariantPalette;
                 return tonalPalette;
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda41
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 Double valueOf;
                 DynamicScheme dynamicScheme = (DynamicScheme) obj;
@@ -397,15 +390,15 @@ public final class MaterialDynamicColors {
     }
 
     public DynamicColor inverseSurface() {
-        return new DynamicColor("inverse_surface", new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda42
-            @Override // java.util.function.Function
+        return new DynamicColor("inverse_surface", new Function() {
+            @Override
             public final Object apply(Object obj) {
                 TonalPalette tonalPalette;
                 tonalPalette = ((DynamicScheme) obj).neutralPalette;
                 return tonalPalette;
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda43
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 Double valueOf;
                 DynamicScheme dynamicScheme = (DynamicScheme) obj;
@@ -416,45 +409,43 @@ public final class MaterialDynamicColors {
     }
 
     public DynamicColor inverseOnSurface() {
-        return new DynamicColor("inverse_on_surface", new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda18
-            @Override // java.util.function.Function
+        return new DynamicColor("inverse_on_surface", new Function() {
+            @Override
             public final Object apply(Object obj) {
                 TonalPalette tonalPalette;
                 tonalPalette = ((DynamicScheme) obj).neutralPalette;
                 return tonalPalette;
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda19
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 Double valueOf;
                 DynamicScheme dynamicScheme = (DynamicScheme) obj;
                 valueOf = Double.valueOf(r2.isDark ? 20.0d : 95.0d);
                 return valueOf;
             }
-        }, false, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda20
-            @Override // java.util.function.Function
+        }, false, new Function() {
+            @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9590xcbcaf83d((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9591xcbcaf83d((DynamicScheme) obj);
             }
         }, null, new ContrastCurve(4.5d, 7.0d, 11.0d, 21.0d), null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$inverseOnSurface$41$com-google-android-material-color-utilities-MaterialDynamicColors  reason: not valid java name */
-    public /* synthetic */ DynamicColor m9590xcbcaf83d(DynamicScheme dynamicScheme) {
+    DynamicColor m9591xcbcaf83d(DynamicScheme dynamicScheme) {
         return inverseSurface();
     }
 
     public DynamicColor outline() {
-        return new DynamicColor("outline", new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda9
-            @Override // java.util.function.Function
+        return new DynamicColor("outline", new Function() {
+            @Override
             public final Object apply(Object obj) {
                 TonalPalette tonalPalette;
                 tonalPalette = ((DynamicScheme) obj).neutralVariantPalette;
                 return tonalPalette;
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda10
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 Double valueOf;
                 DynamicScheme dynamicScheme = (DynamicScheme) obj;
@@ -465,15 +456,15 @@ public final class MaterialDynamicColors {
     }
 
     public DynamicColor outlineVariant() {
-        return new DynamicColor("outline_variant", new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda108
-            @Override // java.util.function.Function
+        return new DynamicColor("outline_variant", new Function() {
+            @Override
             public final Object apply(Object obj) {
                 TonalPalette tonalPalette;
                 tonalPalette = ((DynamicScheme) obj).neutralVariantPalette;
                 return tonalPalette;
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda109
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 Double valueOf;
                 DynamicScheme dynamicScheme = (DynamicScheme) obj;
@@ -484,15 +475,15 @@ public final class MaterialDynamicColors {
     }
 
     public DynamicColor shadow() {
-        return new DynamicColor("shadow", new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda148
-            @Override // java.util.function.Function
+        return new DynamicColor("shadow", new Function() {
+            @Override
             public final Object apply(Object obj) {
                 TonalPalette tonalPalette;
                 tonalPalette = ((DynamicScheme) obj).neutralPalette;
                 return tonalPalette;
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda149
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 Double valueOf;
                 DynamicScheme dynamicScheme = (DynamicScheme) obj;
@@ -503,15 +494,15 @@ public final class MaterialDynamicColors {
     }
 
     public DynamicColor scrim() {
-        return new DynamicColor("scrim", new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda60
-            @Override // java.util.function.Function
+        return new DynamicColor("scrim", new Function() {
+            @Override
             public final Object apply(Object obj) {
                 TonalPalette tonalPalette;
                 tonalPalette = ((DynamicScheme) obj).neutralPalette;
                 return tonalPalette;
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda61
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 Double valueOf;
                 DynamicScheme dynamicScheme = (DynamicScheme) obj;
@@ -522,15 +513,15 @@ public final class MaterialDynamicColors {
     }
 
     public DynamicColor surfaceTint() {
-        return new DynamicColor("surface_tint", new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda12
-            @Override // java.util.function.Function
+        return new DynamicColor("surface_tint", new Function() {
+            @Override
             public final Object apply(Object obj) {
                 TonalPalette tonalPalette;
                 tonalPalette = ((DynamicScheme) obj).primaryPalette;
                 return tonalPalette;
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda13
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 Double valueOf;
                 DynamicScheme dynamicScheme = (DynamicScheme) obj;
@@ -541,99 +532,91 @@ public final class MaterialDynamicColors {
     }
 
     public DynamicColor primary() {
-        return new DynamicColor("primary", new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda57
-            @Override // java.util.function.Function
+        return new DynamicColor("primary", new Function() {
+            @Override
             public final Object apply(Object obj) {
                 TonalPalette tonalPalette;
                 tonalPalette = ((DynamicScheme) obj).primaryPalette;
                 return tonalPalette;
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda58
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 return MaterialDynamicColors.lambda$primary$53((DynamicScheme) obj);
             }
-        }, true, new MaterialDynamicColors$$ExternalSyntheticLambda162(this), null, new ContrastCurve(3.0d, 4.5d, 7.0d, 7.0d), new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda59
-            @Override // java.util.function.Function
+        }, true, new MaterialDynamicColors$$ExternalSyntheticLambda162(this), null, new ContrastCurve(3.0d, 4.5d, 7.0d, 7.0d), new Function() {
+            @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9616x39203b5((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9617x39203b5((DynamicScheme) obj);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ Double lambda$primary$53(DynamicScheme dynamicScheme) {
+    static Double lambda$primary$53(DynamicScheme dynamicScheme) {
         if (isMonochrome(dynamicScheme)) {
             return Double.valueOf(dynamicScheme.isDark ? 100.0d : FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE);
         }
         return Double.valueOf(dynamicScheme.isDark ? 80.0d : 40.0d);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$primary$54$com-google-android-material-color-utilities-MaterialDynamicColors  reason: not valid java name */
-    public /* synthetic */ ToneDeltaPair m9616x39203b5(DynamicScheme dynamicScheme) {
+    ToneDeltaPair m9617x39203b5(DynamicScheme dynamicScheme) {
         return new ToneDeltaPair(primaryContainer(), primary(), 10.0d, TonePolarity.NEARER, false);
     }
 
     public DynamicColor onPrimary() {
-        return new DynamicColor("on_primary", new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda112
-            @Override // java.util.function.Function
+        return new DynamicColor("on_primary", new Function() {
+            @Override
             public final Object apply(Object obj) {
                 TonalPalette tonalPalette;
                 tonalPalette = ((DynamicScheme) obj).primaryPalette;
                 return tonalPalette;
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda113
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 return MaterialDynamicColors.lambda$onPrimary$56((DynamicScheme) obj);
             }
-        }, false, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda114
-            @Override // java.util.function.Function
+        }, false, new Function() {
+            @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9595x16f20f37((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9596x16f20f37((DynamicScheme) obj);
             }
         }, null, new ContrastCurve(4.5d, 7.0d, 11.0d, 21.0d), null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ Double lambda$onPrimary$56(DynamicScheme dynamicScheme) {
+    static Double lambda$onPrimary$56(DynamicScheme dynamicScheme) {
         if (isMonochrome(dynamicScheme)) {
             return Double.valueOf(dynamicScheme.isDark ? 10.0d : 90.0d);
         }
         return Double.valueOf(dynamicScheme.isDark ? 20.0d : 100.0d);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$onPrimary$57$com-google-android-material-color-utilities-MaterialDynamicColors  reason: not valid java name */
-    public /* synthetic */ DynamicColor m9595x16f20f37(DynamicScheme dynamicScheme) {
+    DynamicColor m9596x16f20f37(DynamicScheme dynamicScheme) {
         return primary();
     }
 
     public DynamicColor primaryContainer() {
-        return new DynamicColor("primary_container", new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda97
-            @Override // java.util.function.Function
+        return new DynamicColor("primary_container", new Function() {
+            @Override
             public final Object apply(Object obj) {
                 TonalPalette tonalPalette;
                 tonalPalette = ((DynamicScheme) obj).primaryPalette;
                 return tonalPalette;
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda98
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9617x9fd70f23((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9618x9fd70f23((DynamicScheme) obj);
             }
-        }, true, new MaterialDynamicColors$$ExternalSyntheticLambda162(this), null, new ContrastCurve(1.0d, 1.0d, 3.0d, 4.5d), new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda99
-            @Override // java.util.function.Function
+        }, true, new MaterialDynamicColors$$ExternalSyntheticLambda162(this), null, new ContrastCurve(1.0d, 1.0d, 3.0d, 4.5d), new Function() {
+            @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9618x8277b1b9((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9619x8277b1b9((DynamicScheme) obj);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$primaryContainer$59$com-google-android-material-color-utilities-MaterialDynamicColors  reason: not valid java name */
-    public /* synthetic */ Double m9617x9fd70f23(DynamicScheme dynamicScheme) {
+    Double m9618x9fd70f23(DynamicScheme dynamicScheme) {
         if (isFidelity(dynamicScheme)) {
             return Double.valueOf(dynamicScheme.sourceColorHct.getTone());
         }
@@ -643,36 +626,32 @@ public final class MaterialDynamicColors {
         return Double.valueOf(dynamicScheme.isDark ? 30.0d : 90.0d);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$primaryContainer$60$com-google-android-material-color-utilities-MaterialDynamicColors  reason: not valid java name */
-    public /* synthetic */ ToneDeltaPair m9618x8277b1b9(DynamicScheme dynamicScheme) {
+    ToneDeltaPair m9619x8277b1b9(DynamicScheme dynamicScheme) {
         return new ToneDeltaPair(primaryContainer(), primary(), 10.0d, TonePolarity.NEARER, false);
     }
 
     public DynamicColor onPrimaryContainer() {
-        return new DynamicColor("on_primary_container", new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda135
-            @Override // java.util.function.Function
+        return new DynamicColor("on_primary_container", new Function() {
+            @Override
             public final Object apply(Object obj) {
                 TonalPalette tonalPalette;
                 tonalPalette = ((DynamicScheme) obj).primaryPalette;
                 return tonalPalette;
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda136
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9596x617ce7dc((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9597x617ce7dc((DynamicScheme) obj);
             }
-        }, false, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda137
-            @Override // java.util.function.Function
+        }, false, new Function() {
+            @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9597x3d3e639d((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9598x3d3e639d((DynamicScheme) obj);
             }
         }, null, new ContrastCurve(3.0d, 4.5d, 7.0d, 11.0d), null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$onPrimaryContainer$62$com-google-android-material-color-utilities-MaterialDynamicColors  reason: not valid java name */
-    public /* synthetic */ Double m9596x617ce7dc(DynamicScheme dynamicScheme) {
+    Double m9597x617ce7dc(DynamicScheme dynamicScheme) {
         if (isFidelity(dynamicScheme)) {
             return Double.valueOf(DynamicColor.foregroundTone(primaryContainer().tone.apply(dynamicScheme).doubleValue(), 4.5d));
         }
@@ -682,131 +661,120 @@ public final class MaterialDynamicColors {
         return Double.valueOf(dynamicScheme.isDark ? 90.0d : 30.0d);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$onPrimaryContainer$63$com-google-android-material-color-utilities-MaterialDynamicColors  reason: not valid java name */
-    public /* synthetic */ DynamicColor m9597x3d3e639d(DynamicScheme dynamicScheme) {
+    DynamicColor m9598x3d3e639d(DynamicScheme dynamicScheme) {
         return primaryContainer();
     }
 
     public DynamicColor inversePrimary() {
-        return new DynamicColor("inverse_primary", new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda115
-            @Override // java.util.function.Function
+        return new DynamicColor("inverse_primary", new Function() {
+            @Override
             public final Object apply(Object obj) {
                 TonalPalette tonalPalette;
                 tonalPalette = ((DynamicScheme) obj).primaryPalette;
                 return tonalPalette;
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda116
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 Double valueOf;
                 DynamicScheme dynamicScheme = (DynamicScheme) obj;
                 valueOf = Double.valueOf(r2.isDark ? 40.0d : 80.0d);
                 return valueOf;
             }
-        }, false, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda117
-            @Override // java.util.function.Function
+        }, false, new Function() {
+            @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9591x6f94cccc((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9592x6f94cccc((DynamicScheme) obj);
             }
         }, null, new ContrastCurve(3.0d, 4.5d, 7.0d, 7.0d), null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$inversePrimary$66$com-google-android-material-color-utilities-MaterialDynamicColors  reason: not valid java name */
-    public /* synthetic */ DynamicColor m9591x6f94cccc(DynamicScheme dynamicScheme) {
+    DynamicColor m9592x6f94cccc(DynamicScheme dynamicScheme) {
         return inverseSurface();
     }
 
     public DynamicColor secondary() {
-        return new DynamicColor("secondary", new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda4
-            @Override // java.util.function.Function
+        return new DynamicColor("secondary", new Function() {
+            @Override
             public final Object apply(Object obj) {
                 TonalPalette tonalPalette;
                 tonalPalette = ((DynamicScheme) obj).secondaryPalette;
                 return tonalPalette;
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda5
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 Double valueOf;
                 DynamicScheme dynamicScheme = (DynamicScheme) obj;
                 valueOf = Double.valueOf(r2.isDark ? 80.0d : 40.0d);
                 return valueOf;
             }
-        }, true, new MaterialDynamicColors$$ExternalSyntheticLambda162(this), null, new ContrastCurve(3.0d, 4.5d, 7.0d, 7.0d), new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda6
-            @Override // java.util.function.Function
+        }, true, new MaterialDynamicColors$$ExternalSyntheticLambda162(this), null, new ContrastCurve(3.0d, 4.5d, 7.0d, 7.0d), new Function() {
+            @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9621x991d7367((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9622x991d7367((DynamicScheme) obj);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$secondary$69$com-google-android-material-color-utilities-MaterialDynamicColors  reason: not valid java name */
-    public /* synthetic */ ToneDeltaPair m9621x991d7367(DynamicScheme dynamicScheme) {
+    ToneDeltaPair m9622x991d7367(DynamicScheme dynamicScheme) {
         return new ToneDeltaPair(secondaryContainer(), secondary(), 10.0d, TonePolarity.NEARER, false);
     }
 
     public DynamicColor onSecondary() {
-        return new DynamicColor("on_secondary", new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda1
-            @Override // java.util.function.Function
+        return new DynamicColor("on_secondary", new Function() {
+            @Override
             public final Object apply(Object obj) {
                 TonalPalette tonalPalette;
                 tonalPalette = ((DynamicScheme) obj).secondaryPalette;
                 return tonalPalette;
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda2
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 return MaterialDynamicColors.lambda$onSecondary$71((DynamicScheme) obj);
             }
-        }, false, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda3
-            @Override // java.util.function.Function
+        }, false, new Function() {
+            @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9602x1ad791fe((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9603x1ad791fe((DynamicScheme) obj);
             }
         }, null, new ContrastCurve(4.5d, 7.0d, 11.0d, 21.0d), null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ Double lambda$onSecondary$71(DynamicScheme dynamicScheme) {
+    static Double lambda$onSecondary$71(DynamicScheme dynamicScheme) {
         if (isMonochrome(dynamicScheme)) {
             return Double.valueOf(dynamicScheme.isDark ? 10.0d : 100.0d);
         }
         return Double.valueOf(dynamicScheme.isDark ? 20.0d : 100.0d);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$onSecondary$72$com-google-android-material-color-utilities-MaterialDynamicColors  reason: not valid java name */
-    public /* synthetic */ DynamicColor m9602x1ad791fe(DynamicScheme dynamicScheme) {
+    DynamicColor m9603x1ad791fe(DynamicScheme dynamicScheme) {
         return secondary();
     }
 
     public DynamicColor secondaryContainer() {
-        return new DynamicColor("secondary_container", new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda83
-            @Override // java.util.function.Function
+        return new DynamicColor("secondary_container", new Function() {
+            @Override
             public final Object apply(Object obj) {
                 TonalPalette tonalPalette;
                 tonalPalette = ((DynamicScheme) obj).secondaryPalette;
                 return tonalPalette;
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda84
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9622x6c9b544e((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9623x6c9b544e((DynamicScheme) obj);
             }
-        }, true, new MaterialDynamicColors$$ExternalSyntheticLambda162(this), null, new ContrastCurve(1.0d, 1.0d, 3.0d, 4.5d), new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda86
-            @Override // java.util.function.Function
+        }, true, new MaterialDynamicColors$$ExternalSyntheticLambda162(this), null, new ContrastCurve(1.0d, 1.0d, 3.0d, 4.5d), new Function() {
+            @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9623x485cd00f((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9624x485cd00f((DynamicScheme) obj);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$secondaryContainer$74$com-google-android-material-color-utilities-MaterialDynamicColors  reason: not valid java name */
-    public /* synthetic */ Double m9622x6c9b544e(DynamicScheme dynamicScheme) {
+    Double m9623x6c9b544e(DynamicScheme dynamicScheme) {
         double d = dynamicScheme.isDark ? 30.0d : 90.0d;
         if (isMonochrome(dynamicScheme)) {
             return Double.valueOf(dynamicScheme.isDark ? 30.0d : 85.0d);
@@ -817,36 +785,32 @@ public final class MaterialDynamicColors {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$secondaryContainer$75$com-google-android-material-color-utilities-MaterialDynamicColors  reason: not valid java name */
-    public /* synthetic */ ToneDeltaPair m9623x485cd00f(DynamicScheme dynamicScheme) {
+    ToneDeltaPair m9624x485cd00f(DynamicScheme dynamicScheme) {
         return new ToneDeltaPair(secondaryContainer(), secondary(), 10.0d, TonePolarity.NEARER, false);
     }
 
     public DynamicColor onSecondaryContainer() {
-        return new DynamicColor("on_secondary_container", new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda25
-            @Override // java.util.function.Function
+        return new DynamicColor("on_secondary_container", new Function() {
+            @Override
             public final Object apply(Object obj) {
                 TonalPalette tonalPalette;
                 tonalPalette = ((DynamicScheme) obj).secondaryPalette;
                 return tonalPalette;
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda26
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9603x4fcce1f2((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9604x4fcce1f2((DynamicScheme) obj);
             }
-        }, false, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda27
-            @Override // java.util.function.Function
+        }, false, new Function() {
+            @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9604x2b8e5db3((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9605x2b8e5db3((DynamicScheme) obj);
             }
         }, null, new ContrastCurve(3.0d, 4.5d, 7.0d, 11.0d), null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$onSecondaryContainer$77$com-google-android-material-color-utilities-MaterialDynamicColors  reason: not valid java name */
-    public /* synthetic */ Double m9603x4fcce1f2(DynamicScheme dynamicScheme) {
+    Double m9604x4fcce1f2(DynamicScheme dynamicScheme) {
         if (isMonochrome(dynamicScheme)) {
             return Double.valueOf(dynamicScheme.isDark ? 90.0d : 10.0d);
         } else if (isFidelity(dynamicScheme)) {
@@ -856,106 +820,96 @@ public final class MaterialDynamicColors {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$onSecondaryContainer$78$com-google-android-material-color-utilities-MaterialDynamicColors  reason: not valid java name */
-    public /* synthetic */ DynamicColor m9604x2b8e5db3(DynamicScheme dynamicScheme) {
+    DynamicColor m9605x2b8e5db3(DynamicScheme dynamicScheme) {
         return secondaryContainer();
     }
 
     public DynamicColor tertiary() {
-        return new DynamicColor("tertiary", new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda67
-            @Override // java.util.function.Function
+        return new DynamicColor("tertiary", new Function() {
+            @Override
             public final Object apply(Object obj) {
                 TonalPalette tonalPalette;
                 tonalPalette = ((DynamicScheme) obj).tertiaryPalette;
                 return tonalPalette;
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda68
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 return MaterialDynamicColors.lambda$tertiary$80((DynamicScheme) obj);
             }
-        }, true, new MaterialDynamicColors$$ExternalSyntheticLambda162(this), null, new ContrastCurve(3.0d, 4.5d, 7.0d, 7.0d), new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda69
-            @Override // java.util.function.Function
+        }, true, new MaterialDynamicColors$$ExternalSyntheticLambda162(this), null, new ContrastCurve(3.0d, 4.5d, 7.0d, 7.0d), new Function() {
+            @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9626x1f6aa165((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9627x1f6aa165((DynamicScheme) obj);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ Double lambda$tertiary$80(DynamicScheme dynamicScheme) {
+    static Double lambda$tertiary$80(DynamicScheme dynamicScheme) {
         if (isMonochrome(dynamicScheme)) {
             return Double.valueOf(dynamicScheme.isDark ? 90.0d : 25.0d);
         }
         return Double.valueOf(dynamicScheme.isDark ? 80.0d : 40.0d);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$tertiary$81$com-google-android-material-color-utilities-MaterialDynamicColors  reason: not valid java name */
-    public /* synthetic */ ToneDeltaPair m9626x1f6aa165(DynamicScheme dynamicScheme) {
+    ToneDeltaPair m9627x1f6aa165(DynamicScheme dynamicScheme) {
         return new ToneDeltaPair(tertiaryContainer(), tertiary(), 10.0d, TonePolarity.NEARER, false);
     }
 
     public DynamicColor onTertiary() {
-        return new DynamicColor("on_tertiary", new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda107
-            @Override // java.util.function.Function
+        return new DynamicColor("on_tertiary", new Function() {
+            @Override
             public final Object apply(Object obj) {
                 TonalPalette tonalPalette;
                 tonalPalette = ((DynamicScheme) obj).tertiaryPalette;
                 return tonalPalette;
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda118
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 return MaterialDynamicColors.lambda$onTertiary$83((DynamicScheme) obj);
             }
-        }, false, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda129
-            @Override // java.util.function.Function
+        }, false, new Function() {
+            @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9609x36068449((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9610x36068449((DynamicScheme) obj);
             }
         }, null, new ContrastCurve(4.5d, 7.0d, 11.0d, 21.0d), null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ Double lambda$onTertiary$83(DynamicScheme dynamicScheme) {
+    static Double lambda$onTertiary$83(DynamicScheme dynamicScheme) {
         if (isMonochrome(dynamicScheme)) {
             return Double.valueOf(dynamicScheme.isDark ? 10.0d : 90.0d);
         }
         return Double.valueOf(dynamicScheme.isDark ? 20.0d : 100.0d);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$onTertiary$84$com-google-android-material-color-utilities-MaterialDynamicColors  reason: not valid java name */
-    public /* synthetic */ DynamicColor m9609x36068449(DynamicScheme dynamicScheme) {
+    DynamicColor m9610x36068449(DynamicScheme dynamicScheme) {
         return tertiary();
     }
 
     public DynamicColor tertiaryContainer() {
-        return new DynamicColor("tertiary_container", new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda159
-            @Override // java.util.function.Function
+        return new DynamicColor("tertiary_container", new Function() {
+            @Override
             public final Object apply(Object obj) {
                 TonalPalette tonalPalette;
                 tonalPalette = ((DynamicScheme) obj).tertiaryPalette;
                 return tonalPalette;
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda160
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9627x59bc65e7((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9628x59bc65e7((DynamicScheme) obj);
             }
-        }, true, new MaterialDynamicColors$$ExternalSyntheticLambda162(this), null, new ContrastCurve(1.0d, 1.0d, 3.0d, 4.5d), new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda161
-            @Override // java.util.function.Function
+        }, true, new MaterialDynamicColors$$ExternalSyntheticLambda162(this), null, new ContrastCurve(1.0d, 1.0d, 3.0d, 4.5d), new Function() {
+            @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9628x357de1a8((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9629x357de1a8((DynamicScheme) obj);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$tertiaryContainer$86$com-google-android-material-color-utilities-MaterialDynamicColors  reason: not valid java name */
-    public /* synthetic */ Double m9627x59bc65e7(DynamicScheme dynamicScheme) {
+    Double m9628x59bc65e7(DynamicScheme dynamicScheme) {
         if (isMonochrome(dynamicScheme)) {
             return Double.valueOf(dynamicScheme.isDark ? 60.0d : 49.0d);
         } else if (isFidelity(dynamicScheme)) {
@@ -965,36 +919,32 @@ public final class MaterialDynamicColors {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$tertiaryContainer$87$com-google-android-material-color-utilities-MaterialDynamicColors  reason: not valid java name */
-    public /* synthetic */ ToneDeltaPair m9628x357de1a8(DynamicScheme dynamicScheme) {
+    ToneDeltaPair m9629x357de1a8(DynamicScheme dynamicScheme) {
         return new ToneDeltaPair(tertiaryContainer(), tertiary(), 10.0d, TonePolarity.NEARER, false);
     }
 
     public DynamicColor onTertiaryContainer() {
-        return new DynamicColor("on_tertiary_container", new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda21
-            @Override // java.util.function.Function
+        return new DynamicColor("on_tertiary_container", new Function() {
+            @Override
             public final Object apply(Object obj) {
                 TonalPalette tonalPalette;
                 tonalPalette = ((DynamicScheme) obj).tertiaryPalette;
                 return tonalPalette;
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda23
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9610xb5c66ea9((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9611xb5c66ea9((DynamicScheme) obj);
             }
-        }, false, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda24
-            @Override // java.util.function.Function
+        }, false, new Function() {
+            @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9611x9867113f((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9612x9867113f((DynamicScheme) obj);
             }
         }, null, new ContrastCurve(3.0d, 4.5d, 7.0d, 11.0d), null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$onTertiaryContainer$89$com-google-android-material-color-utilities-MaterialDynamicColors  reason: not valid java name */
-    public /* synthetic */ Double m9610xb5c66ea9(DynamicScheme dynamicScheme) {
+    Double m9611xb5c66ea9(DynamicScheme dynamicScheme) {
         if (isMonochrome(dynamicScheme)) {
             return Double.valueOf(dynamicScheme.isDark ? FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE : 100.0d);
         } else if (isFidelity(dynamicScheme)) {
@@ -1004,573 +954,526 @@ public final class MaterialDynamicColors {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$onTertiaryContainer$90$com-google-android-material-color-utilities-MaterialDynamicColors  reason: not valid java name */
-    public /* synthetic */ DynamicColor m9611x9867113f(DynamicScheme dynamicScheme) {
+    DynamicColor m9612x9867113f(DynamicScheme dynamicScheme) {
         return tertiaryContainer();
     }
 
     public DynamicColor error() {
-        return new DynamicColor("error", new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda32
-            @Override // java.util.function.Function
+        return new DynamicColor("error", new Function() {
+            @Override
             public final Object apply(Object obj) {
                 TonalPalette tonalPalette;
                 tonalPalette = ((DynamicScheme) obj).errorPalette;
                 return tonalPalette;
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda34
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 Double valueOf;
                 DynamicScheme dynamicScheme = (DynamicScheme) obj;
                 valueOf = Double.valueOf(r2.isDark ? 80.0d : 40.0d);
                 return valueOf;
             }
-        }, true, new MaterialDynamicColors$$ExternalSyntheticLambda162(this), null, new ContrastCurve(3.0d, 4.5d, 7.0d, 7.0d), new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda35
-            @Override // java.util.function.Function
+        }, true, new MaterialDynamicColors$$ExternalSyntheticLambda162(this), null, new ContrastCurve(3.0d, 4.5d, 7.0d, 7.0d), new Function() {
+            @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9588x590ec46a((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9589x590ec46a((DynamicScheme) obj);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$error$93$com-google-android-material-color-utilities-MaterialDynamicColors  reason: not valid java name */
-    public /* synthetic */ ToneDeltaPair m9588x590ec46a(DynamicScheme dynamicScheme) {
+    ToneDeltaPair m9589x590ec46a(DynamicScheme dynamicScheme) {
         return new ToneDeltaPair(errorContainer(), error(), 10.0d, TonePolarity.NEARER, false);
     }
 
     public DynamicColor onError() {
-        return new DynamicColor("on_error", new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda130
-            @Override // java.util.function.Function
+        return new DynamicColor("on_error", new Function() {
+            @Override
             public final Object apply(Object obj) {
                 TonalPalette tonalPalette;
                 tonalPalette = ((DynamicScheme) obj).errorPalette;
                 return tonalPalette;
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda131
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 Double valueOf;
                 DynamicScheme dynamicScheme = (DynamicScheme) obj;
                 valueOf = Double.valueOf(r2.isDark ? 20.0d : 100.0d);
                 return valueOf;
             }
-        }, false, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda132
-            @Override // java.util.function.Function
+        }, false, new Function() {
+            @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9593xb6a5d3ac((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9594xb6a5d3ac((DynamicScheme) obj);
             }
         }, null, new ContrastCurve(4.5d, 7.0d, 11.0d, 21.0d), null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$onError$96$com-google-android-material-color-utilities-MaterialDynamicColors  reason: not valid java name */
-    public /* synthetic */ DynamicColor m9593xb6a5d3ac(DynamicScheme dynamicScheme) {
+    DynamicColor m9594xb6a5d3ac(DynamicScheme dynamicScheme) {
         return error();
     }
 
     public DynamicColor errorContainer() {
-        return new DynamicColor("error_container", new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda50
-            @Override // java.util.function.Function
+        return new DynamicColor("error_container", new Function() {
+            @Override
             public final Object apply(Object obj) {
                 TonalPalette tonalPalette;
                 tonalPalette = ((DynamicScheme) obj).errorPalette;
                 return tonalPalette;
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda51
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 Double valueOf;
                 DynamicScheme dynamicScheme = (DynamicScheme) obj;
                 valueOf = Double.valueOf(r2.isDark ? 30.0d : 90.0d);
                 return valueOf;
             }
-        }, true, new MaterialDynamicColors$$ExternalSyntheticLambda162(this), null, new ContrastCurve(1.0d, 1.0d, 3.0d, 4.5d), new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda52
-            @Override // java.util.function.Function
+        }, true, new MaterialDynamicColors$$ExternalSyntheticLambda162(this), null, new ContrastCurve(1.0d, 1.0d, 3.0d, 4.5d), new Function() {
+            @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9589x33346ee5((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9590x33346ee5((DynamicScheme) obj);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$errorContainer$99$com-google-android-material-color-utilities-MaterialDynamicColors  reason: not valid java name */
-    public /* synthetic */ ToneDeltaPair m9589x33346ee5(DynamicScheme dynamicScheme) {
+    ToneDeltaPair m9590x33346ee5(DynamicScheme dynamicScheme) {
         return new ToneDeltaPair(errorContainer(), error(), 10.0d, TonePolarity.NEARER, false);
     }
 
     public DynamicColor onErrorContainer() {
-        return new DynamicColor("on_error_container", new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda45
-            @Override // java.util.function.Function
+        return new DynamicColor("on_error_container", new Function() {
+            @Override
             public final Object apply(Object obj) {
                 TonalPalette tonalPalette;
                 tonalPalette = ((DynamicScheme) obj).errorPalette;
                 return tonalPalette;
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda46
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 return MaterialDynamicColors.lambda$onErrorContainer$101((DynamicScheme) obj);
             }
-        }, false, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda47
-            @Override // java.util.function.Function
+        }, false, new Function() {
+            @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9594x2dffdbdb((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9595x2dffdbdb((DynamicScheme) obj);
             }
         }, null, new ContrastCurve(3.0d, 4.5d, 7.0d, 11.0d), null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ Double lambda$onErrorContainer$101(DynamicScheme dynamicScheme) {
+    static Double lambda$onErrorContainer$101(DynamicScheme dynamicScheme) {
         if (isMonochrome(dynamicScheme)) {
             return Double.valueOf(dynamicScheme.isDark ? 90.0d : 10.0d);
         }
         return Double.valueOf(dynamicScheme.isDark ? 90.0d : 30.0d);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$onErrorContainer$102$com-google-android-material-color-utilities-MaterialDynamicColors  reason: not valid java name */
-    public /* synthetic */ DynamicColor m9594x2dffdbdb(DynamicScheme dynamicScheme) {
+    DynamicColor m9595x2dffdbdb(DynamicScheme dynamicScheme) {
         return errorContainer();
     }
 
     public DynamicColor primaryFixed() {
-        return new DynamicColor("primary_fixed", new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda153
-            @Override // java.util.function.Function
+        return new DynamicColor("primary_fixed", new Function() {
+            @Override
             public final Object apply(Object obj) {
                 TonalPalette tonalPalette;
                 tonalPalette = ((DynamicScheme) obj).primaryPalette;
                 return tonalPalette;
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda154
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 Double valueOf;
                 DynamicScheme dynamicScheme = (DynamicScheme) obj;
                 valueOf = Double.valueOf(MaterialDynamicColors.isMonochrome(r2) ? 40.0d : 90.0d);
                 return valueOf;
             }
-        }, true, new MaterialDynamicColors$$ExternalSyntheticLambda162(this), null, new ContrastCurve(1.0d, 1.0d, 3.0d, 4.5d), new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda155
-            @Override // java.util.function.Function
+        }, true, new MaterialDynamicColors$$ExternalSyntheticLambda162(this), null, new ContrastCurve(1.0d, 1.0d, 3.0d, 4.5d), new Function() {
+            @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9619xcb141198((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9620xcb141198((DynamicScheme) obj);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$primaryFixed$105$com-google-android-material-color-utilities-MaterialDynamicColors  reason: not valid java name */
-    public /* synthetic */ ToneDeltaPair m9619xcb141198(DynamicScheme dynamicScheme) {
+    ToneDeltaPair m9620xcb141198(DynamicScheme dynamicScheme) {
         return new ToneDeltaPair(primaryFixed(), primaryFixedDim(), 10.0d, TonePolarity.LIGHTER, true);
     }
 
     public DynamicColor primaryFixedDim() {
-        return new DynamicColor("primary_fixed_dim", new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda156
-            @Override // java.util.function.Function
+        return new DynamicColor("primary_fixed_dim", new Function() {
+            @Override
             public final Object apply(Object obj) {
                 TonalPalette tonalPalette;
                 tonalPalette = ((DynamicScheme) obj).primaryPalette;
                 return tonalPalette;
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda157
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 Double valueOf;
                 DynamicScheme dynamicScheme = (DynamicScheme) obj;
                 valueOf = Double.valueOf(MaterialDynamicColors.isMonochrome(r2) ? 30.0d : 80.0d);
                 return valueOf;
             }
-        }, true, new MaterialDynamicColors$$ExternalSyntheticLambda162(this), null, new ContrastCurve(1.0d, 1.0d, 3.0d, 4.5d), new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda158
-            @Override // java.util.function.Function
+        }, true, new MaterialDynamicColors$$ExternalSyntheticLambda162(this), null, new ContrastCurve(1.0d, 1.0d, 3.0d, 4.5d), new Function() {
+            @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9620x8f195ac5((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9621x8f195ac5((DynamicScheme) obj);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$primaryFixedDim$108$com-google-android-material-color-utilities-MaterialDynamicColors  reason: not valid java name */
-    public /* synthetic */ ToneDeltaPair m9620x8f195ac5(DynamicScheme dynamicScheme) {
+    ToneDeltaPair m9621x8f195ac5(DynamicScheme dynamicScheme) {
         return new ToneDeltaPair(primaryFixed(), primaryFixedDim(), 10.0d, TonePolarity.LIGHTER, true);
     }
 
     public DynamicColor onPrimaryFixed() {
-        return new DynamicColor("on_primary_fixed", new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda28
-            @Override // java.util.function.Function
+        return new DynamicColor("on_primary_fixed", new Function() {
+            @Override
             public final Object apply(Object obj) {
                 TonalPalette tonalPalette;
                 tonalPalette = ((DynamicScheme) obj).primaryPalette;
                 return tonalPalette;
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda29
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 Double valueOf;
                 DynamicScheme dynamicScheme = (DynamicScheme) obj;
                 valueOf = Double.valueOf(MaterialDynamicColors.isMonochrome(r2) ? 100.0d : 10.0d);
                 return valueOf;
             }
-        }, false, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda30
-            @Override // java.util.function.Function
+        }, false, new Function() {
+            @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9598x702e4bf2((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9599x702e4bf2((DynamicScheme) obj);
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda31
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9599x4befc7b3((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9600x4befc7b3((DynamicScheme) obj);
             }
         }, new ContrastCurve(4.5d, 7.0d, 11.0d, 21.0d), null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$onPrimaryFixed$111$com-google-android-material-color-utilities-MaterialDynamicColors  reason: not valid java name */
-    public /* synthetic */ DynamicColor m9598x702e4bf2(DynamicScheme dynamicScheme) {
+    DynamicColor m9599x702e4bf2(DynamicScheme dynamicScheme) {
         return primaryFixedDim();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$onPrimaryFixed$112$com-google-android-material-color-utilities-MaterialDynamicColors  reason: not valid java name */
-    public /* synthetic */ DynamicColor m9599x4befc7b3(DynamicScheme dynamicScheme) {
+    DynamicColor m9600x4befc7b3(DynamicScheme dynamicScheme) {
         return primaryFixed();
     }
 
     public DynamicColor onPrimaryFixedVariant() {
-        return new DynamicColor("on_primary_fixed_variant", new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda122
-            @Override // java.util.function.Function
+        return new DynamicColor("on_primary_fixed_variant", new Function() {
+            @Override
             public final Object apply(Object obj) {
                 TonalPalette tonalPalette;
                 tonalPalette = ((DynamicScheme) obj).primaryPalette;
                 return tonalPalette;
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda123
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 Double valueOf;
                 DynamicScheme dynamicScheme = (DynamicScheme) obj;
                 valueOf = Double.valueOf(MaterialDynamicColors.isMonochrome(r2) ? 90.0d : 30.0d);
                 return valueOf;
             }
-        }, false, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda124
-            @Override // java.util.function.Function
+        }, false, new Function() {
+            @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9600x19d0bbbf((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9601x19d0bbbf((DynamicScheme) obj);
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda125
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9601xf5923780((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9602xf5923780((DynamicScheme) obj);
             }
         }, new ContrastCurve(3.0d, 4.5d, 7.0d, 11.0d), null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$onPrimaryFixedVariant$115$com-google-android-material-color-utilities-MaterialDynamicColors  reason: not valid java name */
-    public /* synthetic */ DynamicColor m9600x19d0bbbf(DynamicScheme dynamicScheme) {
+    DynamicColor m9601x19d0bbbf(DynamicScheme dynamicScheme) {
         return primaryFixedDim();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$onPrimaryFixedVariant$116$com-google-android-material-color-utilities-MaterialDynamicColors  reason: not valid java name */
-    public /* synthetic */ DynamicColor m9601xf5923780(DynamicScheme dynamicScheme) {
+    DynamicColor m9602xf5923780(DynamicScheme dynamicScheme) {
         return primaryFixed();
     }
 
     public DynamicColor secondaryFixed() {
-        return new DynamicColor("secondary_fixed", new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda119
-            @Override // java.util.function.Function
+        return new DynamicColor("secondary_fixed", new Function() {
+            @Override
             public final Object apply(Object obj) {
                 TonalPalette tonalPalette;
                 tonalPalette = ((DynamicScheme) obj).secondaryPalette;
                 return tonalPalette;
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda120
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 Double valueOf;
                 DynamicScheme dynamicScheme = (DynamicScheme) obj;
                 valueOf = Double.valueOf(MaterialDynamicColors.isMonochrome(r2) ? 80.0d : 90.0d);
                 return valueOf;
             }
-        }, true, new MaterialDynamicColors$$ExternalSyntheticLambda162(this), null, new ContrastCurve(1.0d, 1.0d, 3.0d, 4.5d), new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda121
-            @Override // java.util.function.Function
+        }, true, new MaterialDynamicColors$$ExternalSyntheticLambda162(this), null, new ContrastCurve(1.0d, 1.0d, 3.0d, 4.5d), new Function() {
+            @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9624x75ece309((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9625x75ece309((DynamicScheme) obj);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$secondaryFixed$119$com-google-android-material-color-utilities-MaterialDynamicColors  reason: not valid java name */
-    public /* synthetic */ ToneDeltaPair m9624x75ece309(DynamicScheme dynamicScheme) {
+    ToneDeltaPair m9625x75ece309(DynamicScheme dynamicScheme) {
         return new ToneDeltaPair(secondaryFixed(), secondaryFixedDim(), 10.0d, TonePolarity.LIGHTER, true);
     }
 
     public DynamicColor secondaryFixedDim() {
-        return new DynamicColor("secondary_fixed_dim", new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda138
-            @Override // java.util.function.Function
+        return new DynamicColor("secondary_fixed_dim", new Function() {
+            @Override
             public final Object apply(Object obj) {
                 TonalPalette tonalPalette;
                 tonalPalette = ((DynamicScheme) obj).secondaryPalette;
                 return tonalPalette;
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda139
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 Double valueOf;
                 DynamicScheme dynamicScheme = (DynamicScheme) obj;
                 valueOf = Double.valueOf(MaterialDynamicColors.isMonochrome(r2) ? 70.0d : 80.0d);
                 return valueOf;
             }
-        }, true, new MaterialDynamicColors$$ExternalSyntheticLambda162(this), null, new ContrastCurve(1.0d, 1.0d, 3.0d, 4.5d), new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda141
-            @Override // java.util.function.Function
+        }, true, new MaterialDynamicColors$$ExternalSyntheticLambda162(this), null, new ContrastCurve(1.0d, 1.0d, 3.0d, 4.5d), new Function() {
+            @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9625x801c242f((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9626x801c242f((DynamicScheme) obj);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$secondaryFixedDim$122$com-google-android-material-color-utilities-MaterialDynamicColors  reason: not valid java name */
-    public /* synthetic */ ToneDeltaPair m9625x801c242f(DynamicScheme dynamicScheme) {
+    ToneDeltaPair m9626x801c242f(DynamicScheme dynamicScheme) {
         return new ToneDeltaPair(secondaryFixed(), secondaryFixedDim(), 10.0d, TonePolarity.LIGHTER, true);
     }
 
     public DynamicColor onSecondaryFixed() {
-        return new DynamicColor("on_secondary_fixed", new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda14
-            @Override // java.util.function.Function
+        return new DynamicColor("on_secondary_fixed", new Function() {
+            @Override
             public final Object apply(Object obj) {
                 TonalPalette tonalPalette;
                 tonalPalette = ((DynamicScheme) obj).secondaryPalette;
                 return tonalPalette;
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda15
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 Double valueOf;
                 DynamicScheme dynamicScheme = (DynamicScheme) obj;
                 valueOf = Double.valueOf(10.0d);
                 return valueOf;
             }
-        }, false, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda16
-            @Override // java.util.function.Function
+        }, false, new Function() {
+            @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9605xf72fd9a3((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9606xf72fd9a3((DynamicScheme) obj);
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda17
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9606xd2f15564((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9607xd2f15564((DynamicScheme) obj);
             }
         }, new ContrastCurve(4.5d, 7.0d, 11.0d, 21.0d), null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$onSecondaryFixed$125$com-google-android-material-color-utilities-MaterialDynamicColors  reason: not valid java name */
-    public /* synthetic */ DynamicColor m9605xf72fd9a3(DynamicScheme dynamicScheme) {
+    DynamicColor m9606xf72fd9a3(DynamicScheme dynamicScheme) {
         return secondaryFixedDim();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$onSecondaryFixed$126$com-google-android-material-color-utilities-MaterialDynamicColors  reason: not valid java name */
-    public /* synthetic */ DynamicColor m9606xd2f15564(DynamicScheme dynamicScheme) {
+    DynamicColor m9607xd2f15564(DynamicScheme dynamicScheme) {
         return secondaryFixed();
     }
 
     public DynamicColor onSecondaryFixedVariant() {
-        return new DynamicColor("on_secondary_fixed_variant", new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda62
-            @Override // java.util.function.Function
+        return new DynamicColor("on_secondary_fixed_variant", new Function() {
+            @Override
             public final Object apply(Object obj) {
                 TonalPalette tonalPalette;
                 tonalPalette = ((DynamicScheme) obj).secondaryPalette;
                 return tonalPalette;
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda63
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 Double valueOf;
                 DynamicScheme dynamicScheme = (DynamicScheme) obj;
                 valueOf = Double.valueOf(MaterialDynamicColors.isMonochrome(r2) ? 25.0d : 30.0d);
                 return valueOf;
             }
-        }, false, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda64
-            @Override // java.util.function.Function
+        }, false, new Function() {
+            @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9607x26187114((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9608x26187114((DynamicScheme) obj);
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda65
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9608x8b913aa((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9609x8b913aa((DynamicScheme) obj);
             }
         }, new ContrastCurve(3.0d, 4.5d, 7.0d, 11.0d), null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$onSecondaryFixedVariant$129$com-google-android-material-color-utilities-MaterialDynamicColors  reason: not valid java name */
-    public /* synthetic */ DynamicColor m9607x26187114(DynamicScheme dynamicScheme) {
+    DynamicColor m9608x26187114(DynamicScheme dynamicScheme) {
         return secondaryFixedDim();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$onSecondaryFixedVariant$130$com-google-android-material-color-utilities-MaterialDynamicColors  reason: not valid java name */
-    public /* synthetic */ DynamicColor m9608x8b913aa(DynamicScheme dynamicScheme) {
+    DynamicColor m9609x8b913aa(DynamicScheme dynamicScheme) {
         return secondaryFixed();
     }
 
     public DynamicColor tertiaryFixed() {
-        return new DynamicColor("tertiary_fixed", new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda53
-            @Override // java.util.function.Function
+        return new DynamicColor("tertiary_fixed", new Function() {
+            @Override
             public final Object apply(Object obj) {
                 TonalPalette tonalPalette;
                 tonalPalette = ((DynamicScheme) obj).tertiaryPalette;
                 return tonalPalette;
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda54
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 Double valueOf;
                 DynamicScheme dynamicScheme = (DynamicScheme) obj;
                 valueOf = Double.valueOf(MaterialDynamicColors.isMonochrome(r2) ? 40.0d : 90.0d);
                 return valueOf;
             }
-        }, true, new MaterialDynamicColors$$ExternalSyntheticLambda162(this), null, new ContrastCurve(1.0d, 1.0d, 3.0d, 4.5d), new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda56
-            @Override // java.util.function.Function
+        }, true, new MaterialDynamicColors$$ExternalSyntheticLambda162(this), null, new ContrastCurve(1.0d, 1.0d, 3.0d, 4.5d), new Function() {
+            @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9629x59237289((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9630x59237289((DynamicScheme) obj);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$tertiaryFixed$133$com-google-android-material-color-utilities-MaterialDynamicColors  reason: not valid java name */
-    public /* synthetic */ ToneDeltaPair m9629x59237289(DynamicScheme dynamicScheme) {
+    ToneDeltaPair m9630x59237289(DynamicScheme dynamicScheme) {
         return new ToneDeltaPair(tertiaryFixed(), tertiaryFixedDim(), 10.0d, TonePolarity.LIGHTER, true);
     }
 
     public DynamicColor tertiaryFixedDim() {
-        return new DynamicColor("tertiary_fixed_dim", new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda126
-            @Override // java.util.function.Function
+        return new DynamicColor("tertiary_fixed_dim", new Function() {
+            @Override
             public final Object apply(Object obj) {
                 TonalPalette tonalPalette;
                 tonalPalette = ((DynamicScheme) obj).tertiaryPalette;
                 return tonalPalette;
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda127
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 Double valueOf;
                 DynamicScheme dynamicScheme = (DynamicScheme) obj;
                 valueOf = Double.valueOf(MaterialDynamicColors.isMonochrome(r2) ? 30.0d : 80.0d);
                 return valueOf;
             }
-        }, true, new MaterialDynamicColors$$ExternalSyntheticLambda162(this), null, new ContrastCurve(1.0d, 1.0d, 3.0d, 4.5d), new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda128
-            @Override // java.util.function.Function
+        }, true, new MaterialDynamicColors$$ExternalSyntheticLambda162(this), null, new ContrastCurve(1.0d, 1.0d, 3.0d, 4.5d), new Function() {
+            @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9630x24c02d4a((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9631x24c02d4a((DynamicScheme) obj);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$tertiaryFixedDim$136$com-google-android-material-color-utilities-MaterialDynamicColors  reason: not valid java name */
-    public /* synthetic */ ToneDeltaPair m9630x24c02d4a(DynamicScheme dynamicScheme) {
+    ToneDeltaPair m9631x24c02d4a(DynamicScheme dynamicScheme) {
         return new ToneDeltaPair(tertiaryFixed(), tertiaryFixedDim(), 10.0d, TonePolarity.LIGHTER, true);
     }
 
     public DynamicColor onTertiaryFixed() {
-        return new DynamicColor("on_tertiary_fixed", new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda87
-            @Override // java.util.function.Function
+        return new DynamicColor("on_tertiary_fixed", new Function() {
+            @Override
             public final Object apply(Object obj) {
                 TonalPalette tonalPalette;
                 tonalPalette = ((DynamicScheme) obj).tertiaryPalette;
                 return tonalPalette;
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda88
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 Double valueOf;
                 DynamicScheme dynamicScheme = (DynamicScheme) obj;
                 valueOf = Double.valueOf(MaterialDynamicColors.isMonochrome(r2) ? 100.0d : 10.0d);
                 return valueOf;
             }
-        }, false, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda89
-            @Override // java.util.function.Function
+        }, false, new Function() {
+            @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9612xfe3fcbf0((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9613xfe3fcbf0((DynamicScheme) obj);
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda90
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9613xe0e06e86((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9614xe0e06e86((DynamicScheme) obj);
             }
         }, new ContrastCurve(4.5d, 7.0d, 11.0d, 21.0d), null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$onTertiaryFixed$139$com-google-android-material-color-utilities-MaterialDynamicColors  reason: not valid java name */
-    public /* synthetic */ DynamicColor m9612xfe3fcbf0(DynamicScheme dynamicScheme) {
+    DynamicColor m9613xfe3fcbf0(DynamicScheme dynamicScheme) {
         return tertiaryFixedDim();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$onTertiaryFixed$140$com-google-android-material-color-utilities-MaterialDynamicColors  reason: not valid java name */
-    public /* synthetic */ DynamicColor m9613xe0e06e86(DynamicScheme dynamicScheme) {
+    DynamicColor m9614xe0e06e86(DynamicScheme dynamicScheme) {
         return tertiaryFixed();
     }
 
     public DynamicColor onTertiaryFixedVariant() {
-        return new DynamicColor("on_tertiary_fixed_variant", new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda75
-            @Override // java.util.function.Function
+        return new DynamicColor("on_tertiary_fixed_variant", new Function() {
+            @Override
             public final Object apply(Object obj) {
                 TonalPalette tonalPalette;
                 tonalPalette = ((DynamicScheme) obj).tertiaryPalette;
                 return tonalPalette;
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda76
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 Double valueOf;
                 DynamicScheme dynamicScheme = (DynamicScheme) obj;
                 valueOf = Double.valueOf(MaterialDynamicColors.isMonochrome(r2) ? 90.0d : 30.0d);
                 return valueOf;
             }
-        }, false, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda77
-            @Override // java.util.function.Function
+        }, false, new Function() {
+            @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9614x702fc122((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9615x702fc122((DynamicScheme) obj);
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda78
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
-                return MaterialDynamicColors.this.m9615x4bf13ce3((DynamicScheme) obj);
+                return MaterialDynamicColors.this.m9616x4bf13ce3((DynamicScheme) obj);
             }
         }, new ContrastCurve(3.0d, 4.5d, 7.0d, 11.0d), null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$onTertiaryFixedVariant$143$com-google-android-material-color-utilities-MaterialDynamicColors  reason: not valid java name */
-    public /* synthetic */ DynamicColor m9614x702fc122(DynamicScheme dynamicScheme) {
+    DynamicColor m9615x702fc122(DynamicScheme dynamicScheme) {
         return tertiaryFixedDim();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$onTertiaryFixedVariant$144$com-google-android-material-color-utilities-MaterialDynamicColors  reason: not valid java name */
-    public /* synthetic */ DynamicColor m9615x4bf13ce3(DynamicScheme dynamicScheme) {
+    DynamicColor m9616x4bf13ce3(DynamicScheme dynamicScheme) {
         return tertiaryFixed();
     }
 
     public DynamicColor controlActivated() {
-        return DynamicColor.fromPalette("control_activated", new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda70
-            @Override // java.util.function.Function
+        return DynamicColor.fromPalette("control_activated", new Function() {
+            @Override
             public final Object apply(Object obj) {
                 TonalPalette tonalPalette;
                 tonalPalette = ((DynamicScheme) obj).primaryPalette;
                 return tonalPalette;
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda71
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 Double valueOf;
                 DynamicScheme dynamicScheme = (DynamicScheme) obj;
@@ -1581,15 +1484,15 @@ public final class MaterialDynamicColors {
     }
 
     public DynamicColor controlNormal() {
-        return DynamicColor.fromPalette("control_normal", new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda55
-            @Override // java.util.function.Function
+        return DynamicColor.fromPalette("control_normal", new Function() {
+            @Override
             public final Object apply(Object obj) {
                 TonalPalette tonalPalette;
                 tonalPalette = ((DynamicScheme) obj).neutralVariantPalette;
                 return tonalPalette;
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda66
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 Double valueOf;
                 DynamicScheme dynamicScheme = (DynamicScheme) obj;
@@ -1600,23 +1503,23 @@ public final class MaterialDynamicColors {
     }
 
     public DynamicColor controlHighlight() {
-        return new DynamicColor("control_highlight", new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda93
-            @Override // java.util.function.Function
+        return new DynamicColor("control_highlight", new Function() {
+            @Override
             public final Object apply(Object obj) {
                 TonalPalette tonalPalette;
                 tonalPalette = ((DynamicScheme) obj).neutralPalette;
                 return tonalPalette;
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda94
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 Double valueOf;
                 DynamicScheme dynamicScheme = (DynamicScheme) obj;
                 valueOf = Double.valueOf(r2.isDark ? 100.0d : FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE);
                 return valueOf;
             }
-        }, false, null, null, null, null, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda95
-            @Override // java.util.function.Function
+        }, false, null, null, null, null, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 Double valueOf;
                 DynamicScheme dynamicScheme = (DynamicScheme) obj;
@@ -1627,15 +1530,15 @@ public final class MaterialDynamicColors {
     }
 
     public DynamicColor textPrimaryInverse() {
-        return DynamicColor.fromPalette("text_primary_inverse", new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda36
-            @Override // java.util.function.Function
+        return DynamicColor.fromPalette("text_primary_inverse", new Function() {
+            @Override
             public final Object apply(Object obj) {
                 TonalPalette tonalPalette;
                 tonalPalette = ((DynamicScheme) obj).neutralPalette;
                 return tonalPalette;
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda37
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 Double valueOf;
                 DynamicScheme dynamicScheme = (DynamicScheme) obj;
@@ -1646,15 +1549,15 @@ public final class MaterialDynamicColors {
     }
 
     public DynamicColor textSecondaryAndTertiaryInverse() {
-        return DynamicColor.fromPalette("text_secondary_and_tertiary_inverse", new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda48
-            @Override // java.util.function.Function
+        return DynamicColor.fromPalette("text_secondary_and_tertiary_inverse", new Function() {
+            @Override
             public final Object apply(Object obj) {
                 TonalPalette tonalPalette;
                 tonalPalette = ((DynamicScheme) obj).neutralVariantPalette;
                 return tonalPalette;
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda49
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 Double valueOf;
                 DynamicScheme dynamicScheme = (DynamicScheme) obj;
@@ -1665,15 +1568,15 @@ public final class MaterialDynamicColors {
     }
 
     public DynamicColor textPrimaryInverseDisableOnly() {
-        return DynamicColor.fromPalette("text_primary_inverse_disable_only", new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda133
-            @Override // java.util.function.Function
+        return DynamicColor.fromPalette("text_primary_inverse_disable_only", new Function() {
+            @Override
             public final Object apply(Object obj) {
                 TonalPalette tonalPalette;
                 tonalPalette = ((DynamicScheme) obj).neutralPalette;
                 return tonalPalette;
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda134
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 Double valueOf;
                 DynamicScheme dynamicScheme = (DynamicScheme) obj;
@@ -1684,15 +1587,15 @@ public final class MaterialDynamicColors {
     }
 
     public DynamicColor textSecondaryAndTertiaryInverseDisabled() {
-        return DynamicColor.fromPalette("text_secondary_and_tertiary_inverse_disabled", new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda85
-            @Override // java.util.function.Function
+        return DynamicColor.fromPalette("text_secondary_and_tertiary_inverse_disabled", new Function() {
+            @Override
             public final Object apply(Object obj) {
                 TonalPalette tonalPalette;
                 tonalPalette = ((DynamicScheme) obj).neutralPalette;
                 return tonalPalette;
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda96
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 Double valueOf;
                 DynamicScheme dynamicScheme = (DynamicScheme) obj;
@@ -1703,15 +1606,15 @@ public final class MaterialDynamicColors {
     }
 
     public DynamicColor textHintInverse() {
-        return DynamicColor.fromPalette("text_hint_inverse", new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda146
-            @Override // java.util.function.Function
+        return DynamicColor.fromPalette("text_hint_inverse", new Function() {
+            @Override
             public final Object apply(Object obj) {
                 TonalPalette tonalPalette;
                 tonalPalette = ((DynamicScheme) obj).neutralPalette;
                 return tonalPalette;
             }
-        }, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda147
-            @Override // java.util.function.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 Double valueOf;
                 DynamicScheme dynamicScheme = (DynamicScheme) obj;

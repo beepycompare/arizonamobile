@@ -39,21 +39,18 @@ import java.util.stream.Collector;
 import javax.annotation.CheckForNull;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class Maps {
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public enum EntryFunction implements Function<Map.Entry<?, ?>, Object> {
-        KEY { // from class: com.google.common.collect.Maps.EntryFunction.1
-            @Override // com.google.common.base.Function
+    private enum EntryFunction implements Function<Map.Entry<?, ?>, Object> {
+        KEY {
+            @Override
             @CheckForNull
             public Object apply(Map.Entry<?, ?> entry) {
                 return entry.getKey();
             }
         },
-        VALUE { // from class: com.google.common.collect.Maps.EntryFunction.2
-            @Override // com.google.common.base.Function
+        VALUE {
+            @Override
             @CheckForNull
             public Object apply(Map.Entry<?, ?> entry) {
                 return entry.getValue();
@@ -61,7 +58,6 @@ public final class Maps {
         }
     }
 
-    /* loaded from: classes4.dex */
     public interface EntryTransformer<K, V1, V2> {
         @ParametricNullness
         V2 transformEntry(@ParametricNullness K key, @ParametricNullness V1 value);
@@ -70,23 +66,19 @@ public final class Maps {
     private Maps() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <K> Function<Map.Entry<K, ?>, K> keyFunction() {
+    static <K> Function<Map.Entry<K, ?>, K> keyFunction() {
         return EntryFunction.KEY;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <V> Function<Map.Entry<?, V>, V> valueFunction() {
+    static <V> Function<Map.Entry<?, V>, V> valueFunction() {
         return EntryFunction.VALUE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <K, V> Iterator<K> keyIterator(Iterator<Map.Entry<K, V>> entryIterator) {
-        return new TransformedIterator<Map.Entry<K, V>, K>(entryIterator) { // from class: com.google.common.collect.Maps.1
-            /* JADX INFO: Access modifiers changed from: package-private */
-            @Override // com.google.common.collect.TransformedIterator
+    static <K, V> Iterator<K> keyIterator(Iterator<Map.Entry<K, V>> entryIterator) {
+        return new TransformedIterator<Map.Entry<K, V>, K>(entryIterator) {
+            @Override
             @ParametricNullness
-            public /* bridge */ /* synthetic */ Object transform(Object entry) {
+            Object transform(Object entry) {
                 return transform((Map.Entry) ((Map.Entry) entry));
             }
 
@@ -97,13 +89,11 @@ public final class Maps {
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <K, V> Iterator<V> valueIterator(Iterator<Map.Entry<K, V>> entryIterator) {
-        return new TransformedIterator<Map.Entry<K, V>, V>(entryIterator) { // from class: com.google.common.collect.Maps.2
-            /* JADX INFO: Access modifiers changed from: package-private */
-            @Override // com.google.common.collect.TransformedIterator
+    static <K, V> Iterator<V> valueIterator(Iterator<Map.Entry<K, V>> entryIterator) {
+        return new TransformedIterator<Map.Entry<K, V>, V>(entryIterator) {
+            @Override
             @ParametricNullness
-            public /* bridge */ /* synthetic */ Object transform(Object entry) {
+            Object transform(Object entry) {
                 return transform((Map.Entry) ((Map.Entry) entry));
             }
 
@@ -157,8 +147,7 @@ public final class Maps {
         return new HashMap<>(capacity(expectedSize));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int capacity(int expectedSize) {
+    static int capacity(int expectedSize) {
         if (expectedSize < 3) {
             CollectPreconditions.checkNonnegative(expectedSize, "expectedSize");
             return expectedSize + 1;
@@ -239,7 +228,6 @@ public final class Maps {
         return new SortedMapDifferenceImpl(newTreeMap, newTreeMap2, newTreeMap3, newTreeMap4);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     private static <K, V> void doDifference(Map<? extends K, ? extends V> left, Map<? extends K, ? extends V> right, Equivalence<? super V> valueEquivalence, Map<K, V> onlyOnLeft, Map<K, V> onlyOnRight, Map<K, V> onBoth, Map<K, MapDifference.ValueDifference<V>> differences) {
         for (Map.Entry<? extends K, ? extends V> entry : left.entrySet()) {
             K key = entry.getKey();
@@ -257,7 +245,6 @@ public final class Maps {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static <K, V> Map<K, V> unmodifiableMap(Map<K, ? extends V> map) {
         if (map instanceof SortedMap) {
             return Collections.unmodifiableSortedMap((SortedMap) map);
@@ -265,9 +252,7 @@ public final class Maps {
         return Collections.unmodifiableMap(map);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class MapDifferenceImpl<K, V> implements MapDifference<K, V> {
+    static class MapDifferenceImpl<K, V> implements MapDifference<K, V> {
         final Map<K, MapDifference.ValueDifference<V>> differences;
         final Map<K, V> onBoth;
         final Map<K, V> onlyOnLeft;
@@ -280,32 +265,32 @@ public final class Maps {
             this.differences = Maps.unmodifiableMap(differences);
         }
 
-        @Override // com.google.common.collect.MapDifference
+        @Override
         public boolean areEqual() {
             return this.onlyOnLeft.isEmpty() && this.onlyOnRight.isEmpty() && this.differences.isEmpty();
         }
 
-        @Override // com.google.common.collect.MapDifference
+        @Override
         public Map<K, V> entriesOnlyOnLeft() {
             return this.onlyOnLeft;
         }
 
-        @Override // com.google.common.collect.MapDifference
+        @Override
         public Map<K, V> entriesOnlyOnRight() {
             return this.onlyOnRight;
         }
 
-        @Override // com.google.common.collect.MapDifference
+        @Override
         public Map<K, V> entriesInCommon() {
             return this.onBoth;
         }
 
-        @Override // com.google.common.collect.MapDifference
+        @Override
         public Map<K, MapDifference.ValueDifference<V>> entriesDiffering() {
             return this.differences;
         }
 
-        @Override // com.google.common.collect.MapDifference
+        @Override
         public boolean equals(@CheckForNull Object object) {
             if (object == this) {
                 return true;
@@ -319,7 +304,7 @@ public final class Maps {
             return false;
         }
 
-        @Override // com.google.common.collect.MapDifference
+        @Override
         public int hashCode() {
             return Objects.hashCode(entriesOnlyOnLeft(), entriesOnlyOnRight(), entriesInCommon(), entriesDiffering());
         }
@@ -342,9 +327,7 @@ public final class Maps {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class ValueDifferenceImpl<V> implements MapDifference.ValueDifference<V> {
+    static class ValueDifferenceImpl<V> implements MapDifference.ValueDifference<V> {
         @ParametricNullness
         private final V left;
         @ParametricNullness
@@ -359,19 +342,19 @@ public final class Maps {
             this.right = right;
         }
 
-        @Override // com.google.common.collect.MapDifference.ValueDifference
+        @Override
         @ParametricNullness
         public V leftValue() {
             return this.left;
         }
 
-        @Override // com.google.common.collect.MapDifference.ValueDifference
+        @Override
         @ParametricNullness
         public V rightValue() {
             return this.right;
         }
 
-        @Override // com.google.common.collect.MapDifference.ValueDifference
+        @Override
         public boolean equals(@CheckForNull Object object) {
             if (object instanceof MapDifference.ValueDifference) {
                 MapDifference.ValueDifference valueDifference = (MapDifference.ValueDifference) object;
@@ -382,7 +365,7 @@ public final class Maps {
             return false;
         }
 
-        @Override // com.google.common.collect.MapDifference.ValueDifference
+        @Override
         public int hashCode() {
             return Objects.hashCode(this.left, this.right);
         }
@@ -392,29 +375,27 @@ public final class Maps {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class SortedMapDifferenceImpl<K, V> extends MapDifferenceImpl<K, V> implements SortedMapDifference<K, V> {
+    static class SortedMapDifferenceImpl<K, V> extends MapDifferenceImpl<K, V> implements SortedMapDifference<K, V> {
         SortedMapDifferenceImpl(SortedMap<K, V> onlyOnLeft, SortedMap<K, V> onlyOnRight, SortedMap<K, V> onBoth, SortedMap<K, MapDifference.ValueDifference<V>> differences) {
             super(onlyOnLeft, onlyOnRight, onBoth, differences);
         }
 
-        @Override // com.google.common.collect.Maps.MapDifferenceImpl, com.google.common.collect.MapDifference
+        @Override
         public SortedMap<K, MapDifference.ValueDifference<V>> entriesDiffering() {
             return (SortedMap) super.entriesDiffering();
         }
 
-        @Override // com.google.common.collect.Maps.MapDifferenceImpl, com.google.common.collect.MapDifference
+        @Override
         public SortedMap<K, V> entriesInCommon() {
             return (SortedMap) super.entriesInCommon();
         }
 
-        @Override // com.google.common.collect.Maps.MapDifferenceImpl, com.google.common.collect.MapDifference
+        @Override
         public SortedMap<K, V> entriesOnlyOnLeft() {
             return (SortedMap) super.entriesOnlyOnLeft();
         }
 
-        @Override // com.google.common.collect.Maps.MapDifferenceImpl, com.google.common.collect.MapDifference
+        @Override
         public SortedMap<K, V> entriesOnlyOnRight() {
             return (SortedMap) super.entriesOnlyOnRight();
         }
@@ -436,9 +417,7 @@ public final class Maps {
         return new NavigableAsMapView(set, function);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class AsMapView<K, V> extends ViewCachingAbstractMap<K, V> {
+    private static class AsMapView<K, V> extends ViewCachingAbstractMap<K, V> {
         final Function<? super K, V> function;
         private final Set<K> set;
 
@@ -451,27 +430,27 @@ public final class Maps {
             this.function = (Function) Preconditions.checkNotNull(function);
         }
 
-        @Override // com.google.common.collect.Maps.ViewCachingAbstractMap
+        @Override
         public Set<K> createKeySet() {
             return Maps.removeOnlySet(backingSet());
         }
 
-        @Override // com.google.common.collect.Maps.ViewCachingAbstractMap
+        @Override
         Collection<V> createValues() {
             return Collections2.transform(this.set, this.function);
         }
 
-        @Override // java.util.AbstractMap, java.util.Map
+        @Override
         public int size() {
             return backingSet().size();
         }
 
-        @Override // java.util.AbstractMap, java.util.Map
+        @Override
         public boolean containsKey(@CheckForNull Object key) {
             return backingSet().contains(key);
         }
 
-        @Override // java.util.AbstractMap, java.util.Map
+        @Override
         @CheckForNull
         public V get(@CheckForNull Object key) {
             if (Collections2.safeContains(backingSet(), key)) {
@@ -480,7 +459,7 @@ public final class Maps {
             return null;
         }
 
-        @Override // java.util.AbstractMap, java.util.Map
+        @Override
         @CheckForNull
         public V remove(@CheckForNull Object key) {
             if (backingSet().remove(key)) {
@@ -489,20 +468,20 @@ public final class Maps {
             return null;
         }
 
-        @Override // java.util.AbstractMap, java.util.Map
+        @Override
         public void clear() {
             backingSet().clear();
         }
 
-        @Override // com.google.common.collect.Maps.ViewCachingAbstractMap
+        @Override
         protected Set<Map.Entry<K, V>> createEntrySet() {
-            return new EntrySet<K, V>() { // from class: com.google.common.collect.Maps.AsMapView.1EntrySetImpl
-                @Override // com.google.common.collect.Maps.EntrySet
+            return new EntrySet<K, V>() {
+                @Override
                 Map<K, V> map() {
                     return AsMapView.this;
                 }
 
-                @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+                @Override
                 public Iterator<Map.Entry<K, V>> iterator() {
                     return Maps.asMapEntryIterator(AsMapView.this.backingSet(), AsMapView.this.function);
                 }
@@ -510,79 +489,70 @@ public final class Maps {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <K, V> Iterator<Map.Entry<K, V>> asMapEntryIterator(Set<K> set, final Function<? super K, V> function) {
-        return new TransformedIterator<K, Map.Entry<K, V>>(set.iterator()) { // from class: com.google.common.collect.Maps.3
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: Multi-variable type inference failed */
-            @Override // com.google.common.collect.TransformedIterator
-            public /* bridge */ /* synthetic */ Object transform(@ParametricNullness final Object key) {
+    static <K, V> Iterator<Map.Entry<K, V>> asMapEntryIterator(Set<K> set, final Function<? super K, V> function) {
+        return new TransformedIterator<K, Map.Entry<K, V>>(set.iterator()) {
+            @Override
+            Object transform(@ParametricNullness final Object key) {
                 return transform((AnonymousClass3<K, V>) key);
             }
 
-            /* JADX INFO: Access modifiers changed from: package-private */
-            @Override // com.google.common.collect.TransformedIterator
-            public Map.Entry<K, V> transform(@ParametricNullness final K key) {
+            @Override
+            Map.Entry<K, V> transform(@ParametricNullness final K key) {
                 return Maps.immutableEntry(key, function.apply(key));
             }
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class SortedAsMapView<K, V> extends AsMapView<K, V> implements SortedMap<K, V> {
+    private static class SortedAsMapView<K, V> extends AsMapView<K, V> implements SortedMap<K, V> {
         SortedAsMapView(SortedSet<K> set, Function<? super K, V> function) {
             super(set, function);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.Maps.AsMapView
+        @Override
         public SortedSet<K> backingSet() {
             return (SortedSet) super.backingSet();
         }
 
-        @Override // java.util.SortedMap
+        @Override
         @CheckForNull
         public Comparator<? super K> comparator() {
             return backingSet().comparator();
         }
 
-        @Override // com.google.common.collect.Maps.ViewCachingAbstractMap, java.util.AbstractMap, java.util.Map
+        @Override
         public Set<K> keySet() {
             return Maps.removeOnlySortedSet(backingSet());
         }
 
-        @Override // java.util.SortedMap
+        @Override
         public SortedMap<K, V> subMap(@ParametricNullness K fromKey, @ParametricNullness K toKey) {
             return Maps.asMap((SortedSet) backingSet().subSet(fromKey, toKey), (Function) this.function);
         }
 
-        @Override // java.util.SortedMap
+        @Override
         public SortedMap<K, V> headMap(@ParametricNullness K toKey) {
             return Maps.asMap((SortedSet) backingSet().headSet(toKey), (Function) this.function);
         }
 
-        @Override // java.util.SortedMap
+        @Override
         public SortedMap<K, V> tailMap(@ParametricNullness K fromKey) {
             return Maps.asMap((SortedSet) backingSet().tailSet(fromKey), (Function) this.function);
         }
 
-        @Override // java.util.SortedMap
+        @Override
         @ParametricNullness
         public K firstKey() {
             return backingSet().first();
         }
 
-        @Override // java.util.SortedMap
+        @Override
         @ParametricNullness
         public K lastKey() {
             return backingSet().last();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class NavigableAsMapView<K, V> extends AbstractNavigableMap<K, V> {
+    private static final class NavigableAsMapView<K, V> extends AbstractNavigableMap<K, V> {
         private final Function<? super K, V> function;
         private final NavigableSet<K> set;
 
@@ -591,28 +561,28 @@ public final class Maps {
             this.function = (Function) Preconditions.checkNotNull(vFunction);
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         public NavigableMap<K, V> subMap(@ParametricNullness K fromKey, boolean fromInclusive, @ParametricNullness K toKey, boolean toInclusive) {
             return Maps.asMap((NavigableSet) this.set.subSet(fromKey, fromInclusive, toKey, toInclusive), (Function) this.function);
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         public NavigableMap<K, V> headMap(@ParametricNullness K toKey, boolean inclusive) {
             return Maps.asMap((NavigableSet) this.set.headSet(toKey, inclusive), (Function) this.function);
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         public NavigableMap<K, V> tailMap(@ParametricNullness K fromKey, boolean inclusive) {
             return Maps.asMap((NavigableSet) this.set.tailSet(fromKey, inclusive), (Function) this.function);
         }
 
-        @Override // java.util.SortedMap
+        @Override
         @CheckForNull
         public Comparator<? super K> comparator() {
             return this.set.comparator();
         }
 
-        @Override // com.google.common.collect.AbstractNavigableMap, java.util.AbstractMap, java.util.Map
+        @Override
         @CheckForNull
         public V get(@CheckForNull Object key) {
             if (Collections2.safeContains(this.set, key)) {
@@ -621,145 +591,138 @@ public final class Maps {
             return null;
         }
 
-        @Override // com.google.common.collect.Maps.IteratorBasedAbstractMap, java.util.AbstractMap, java.util.Map
+        @Override
         public void clear() {
             this.set.clear();
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.Maps.IteratorBasedAbstractMap
-        public Iterator<Map.Entry<K, V>> entryIterator() {
+        @Override
+        Iterator<Map.Entry<K, V>> entryIterator() {
             return Maps.asMapEntryIterator(this.set, this.function);
         }
 
-        @Override // com.google.common.collect.AbstractNavigableMap
+        @Override
         Iterator<Map.Entry<K, V>> descendingEntryIterator() {
             return descendingMap().entrySet().iterator();
         }
 
-        @Override // com.google.common.collect.AbstractNavigableMap, java.util.NavigableMap
+        @Override
         public NavigableSet<K> navigableKeySet() {
             return Maps.removeOnlyNavigableSet(this.set);
         }
 
-        @Override // com.google.common.collect.Maps.IteratorBasedAbstractMap, java.util.AbstractMap, java.util.Map
+        @Override
         public int size() {
             return this.set.size();
         }
 
-        @Override // com.google.common.collect.AbstractNavigableMap, java.util.NavigableMap
+        @Override
         public NavigableMap<K, V> descendingMap() {
             return Maps.asMap((NavigableSet) this.set.descendingSet(), (Function) this.function);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static <E> Set<E> removeOnlySet(final Set<E> set) {
-        return new ForwardingSet<E>() { // from class: com.google.common.collect.Maps.4
-            /* JADX INFO: Access modifiers changed from: protected */
-            @Override // com.google.common.collect.ForwardingSet, com.google.common.collect.ForwardingCollection, com.google.common.collect.ForwardingObject
+        return new ForwardingSet<E>() {
+            @Override
             public Set<E> delegate() {
                 return set;
             }
 
-            @Override // com.google.common.collect.ForwardingCollection, java.util.Collection, java.util.Queue
+            @Override
             public boolean add(@ParametricNullness E element) {
                 throw new UnsupportedOperationException();
             }
 
-            @Override // com.google.common.collect.ForwardingCollection, java.util.Collection
+            @Override
             public boolean addAll(Collection<? extends E> es) {
                 throw new UnsupportedOperationException();
             }
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static <E> SortedSet<E> removeOnlySortedSet(final SortedSet<E> set) {
-        return new ForwardingSortedSet<E>() { // from class: com.google.common.collect.Maps.5
-            /* JADX INFO: Access modifiers changed from: protected */
-            @Override // com.google.common.collect.ForwardingSortedSet, com.google.common.collect.ForwardingSet, com.google.common.collect.ForwardingCollection, com.google.common.collect.ForwardingObject
+        return new ForwardingSortedSet<E>() {
+            @Override
             public SortedSet<E> delegate() {
                 return set;
             }
 
-            @Override // com.google.common.collect.ForwardingCollection, java.util.Collection, java.util.Queue
+            @Override
             public boolean add(@ParametricNullness E element) {
                 throw new UnsupportedOperationException();
             }
 
-            @Override // com.google.common.collect.ForwardingCollection, java.util.Collection
+            @Override
             public boolean addAll(Collection<? extends E> es) {
                 throw new UnsupportedOperationException();
             }
 
-            @Override // com.google.common.collect.ForwardingSortedSet, java.util.SortedSet
+            @Override
             public SortedSet<E> headSet(@ParametricNullness E toElement) {
                 return Maps.removeOnlySortedSet(super.headSet(toElement));
             }
 
-            @Override // com.google.common.collect.ForwardingSortedSet, java.util.SortedSet
+            @Override
             public SortedSet<E> subSet(@ParametricNullness E fromElement, @ParametricNullness E toElement) {
                 return Maps.removeOnlySortedSet(super.subSet(fromElement, toElement));
             }
 
-            @Override // com.google.common.collect.ForwardingSortedSet, java.util.SortedSet
+            @Override
             public SortedSet<E> tailSet(@ParametricNullness E fromElement) {
                 return Maps.removeOnlySortedSet(super.tailSet(fromElement));
             }
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static <E> NavigableSet<E> removeOnlyNavigableSet(final NavigableSet<E> set) {
-        return new ForwardingNavigableSet<E>() { // from class: com.google.common.collect.Maps.6
-            /* JADX INFO: Access modifiers changed from: protected */
-            @Override // com.google.common.collect.ForwardingNavigableSet, com.google.common.collect.ForwardingSortedSet, com.google.common.collect.ForwardingSet, com.google.common.collect.ForwardingCollection, com.google.common.collect.ForwardingObject
+        return new ForwardingNavigableSet<E>() {
+            @Override
             public NavigableSet<E> delegate() {
                 return set;
             }
 
-            @Override // com.google.common.collect.ForwardingCollection, java.util.Collection, java.util.Queue
+            @Override
             public boolean add(@ParametricNullness E element) {
                 throw new UnsupportedOperationException();
             }
 
-            @Override // com.google.common.collect.ForwardingCollection, java.util.Collection
+            @Override
             public boolean addAll(Collection<? extends E> es) {
                 throw new UnsupportedOperationException();
             }
 
-            @Override // com.google.common.collect.ForwardingSortedSet, java.util.SortedSet
+            @Override
             public SortedSet<E> headSet(@ParametricNullness E toElement) {
                 return Maps.removeOnlySortedSet(super.headSet(toElement));
             }
 
-            @Override // com.google.common.collect.ForwardingNavigableSet, java.util.NavigableSet
+            @Override
             public NavigableSet<E> headSet(@ParametricNullness E toElement, boolean inclusive) {
                 return Maps.removeOnlyNavigableSet(super.headSet(toElement, inclusive));
             }
 
-            @Override // com.google.common.collect.ForwardingSortedSet, java.util.SortedSet
+            @Override
             public SortedSet<E> subSet(@ParametricNullness E fromElement, @ParametricNullness E toElement) {
                 return Maps.removeOnlySortedSet(super.subSet(fromElement, toElement));
             }
 
-            @Override // com.google.common.collect.ForwardingNavigableSet, java.util.NavigableSet
+            @Override
             public NavigableSet<E> subSet(@ParametricNullness E fromElement, boolean fromInclusive, @ParametricNullness E toElement, boolean toInclusive) {
                 return Maps.removeOnlyNavigableSet(super.subSet(fromElement, fromInclusive, toElement, toInclusive));
             }
 
-            @Override // com.google.common.collect.ForwardingSortedSet, java.util.SortedSet
+            @Override
             public SortedSet<E> tailSet(@ParametricNullness E fromElement) {
                 return Maps.removeOnlySortedSet(super.tailSet(fromElement));
             }
 
-            @Override // com.google.common.collect.ForwardingNavigableSet, java.util.NavigableSet
+            @Override
             public NavigableSet<E> tailSet(@ParametricNullness E fromElement, boolean inclusive) {
                 return Maps.removeOnlyNavigableSet(super.tailSet(fromElement, inclusive));
             }
 
-            @Override // com.google.common.collect.ForwardingNavigableSet, java.util.NavigableSet
+            @Override
             public NavigableSet<E> descendingSet() {
                 return Maps.removeOnlyNavigableSet(super.descendingSet());
             }
@@ -818,21 +781,20 @@ public final class Maps {
         return new ImmutableEntry(key, value);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <K, V> Set<Map.Entry<K, V>> unmodifiableEntrySet(Set<Map.Entry<K, V>> entrySet) {
+    static <K, V> Set<Map.Entry<K, V>> unmodifiableEntrySet(Set<Map.Entry<K, V>> entrySet) {
         return new UnmodifiableEntrySet(Collections.unmodifiableSet(entrySet));
     }
 
     static <K, V> Map.Entry<K, V> unmodifiableEntry(final Map.Entry<? extends K, ? extends V> entry) {
         Preconditions.checkNotNull(entry);
-        return new AbstractMapEntry<K, V>() { // from class: com.google.common.collect.Maps.7
-            @Override // com.google.common.collect.AbstractMapEntry, java.util.Map.Entry
+        return new AbstractMapEntry<K, V>() {
+            @Override
             @ParametricNullness
             public K getKey() {
                 return (K) entry.getKey();
             }
 
-            @Override // com.google.common.collect.AbstractMapEntry, java.util.Map.Entry
+            @Override
             @ParametricNullness
             public V getValue() {
                 return (V) entry.getValue();
@@ -840,64 +802,59 @@ public final class Maps {
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <K, V> UnmodifiableIterator<Map.Entry<K, V>> unmodifiableEntryIterator(final Iterator<Map.Entry<K, V>> entryIterator) {
-        return new UnmodifiableIterator<Map.Entry<K, V>>() { // from class: com.google.common.collect.Maps.8
-            @Override // java.util.Iterator
+    static <K, V> UnmodifiableIterator<Map.Entry<K, V>> unmodifiableEntryIterator(final Iterator<Map.Entry<K, V>> entryIterator) {
+        return new UnmodifiableIterator<Map.Entry<K, V>>() {
+            @Override
             public boolean hasNext() {
                 return entryIterator.hasNext();
             }
 
-            @Override // java.util.Iterator
+            @Override
             public Map.Entry<K, V> next() {
                 return Maps.unmodifiableEntry((Map.Entry) entryIterator.next());
             }
         };
     }
 
-    /* loaded from: classes4.dex */
     static class UnmodifiableEntries<K, V> extends ForwardingCollection<Map.Entry<K, V>> {
         private final Collection<Map.Entry<K, V>> entries;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public UnmodifiableEntries(Collection<Map.Entry<K, V>> entries) {
+        UnmodifiableEntries(Collection<Map.Entry<K, V>> entries) {
             this.entries = entries;
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // com.google.common.collect.ForwardingCollection, com.google.common.collect.ForwardingObject
+        @Override
         public Collection<Map.Entry<K, V>> delegate() {
             return this.entries;
         }
 
-        @Override // com.google.common.collect.ForwardingCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+        @Override
         public Iterator<Map.Entry<K, V>> iterator() {
             return Maps.unmodifiableEntryIterator(this.entries.iterator());
         }
 
-        @Override // com.google.common.collect.ForwardingCollection, java.util.Collection, java.util.Set
+        @Override
         public Object[] toArray() {
             return standardToArray();
         }
 
-        @Override // com.google.common.collect.ForwardingCollection, java.util.Collection, java.util.Set
+        @Override
         public <T> T[] toArray(T[] array) {
             return (T[]) standardToArray(array);
         }
     }
 
-    /* loaded from: classes4.dex */
     static class UnmodifiableEntrySet<K, V> extends UnmodifiableEntries<K, V> implements Set<Map.Entry<K, V>> {
         UnmodifiableEntrySet(Set<Map.Entry<K, V>> entries) {
             super(entries);
         }
 
-        @Override // java.util.Collection, java.util.Set
+        @Override
         public boolean equals(@CheckForNull Object object) {
             return Sets.equalsImpl(this, object);
         }
 
-        @Override // java.util.Collection, java.util.Set
+        @Override
         public int hashCode() {
             return Sets.hashCodeImpl(this);
         }
@@ -907,7 +864,6 @@ public final class Maps {
         return new BiMapConverter(bimap);
     }
 
-    /* loaded from: classes4.dex */
     private static final class BiMapConverter<A, B> extends Converter<A, B> implements Serializable {
         private static final long serialVersionUID = 0;
         private final BiMap<A, B> bimap;
@@ -916,12 +872,12 @@ public final class Maps {
             this.bimap = (BiMap) Preconditions.checkNotNull(bimap);
         }
 
-        @Override // com.google.common.base.Converter
+        @Override
         protected B doForward(A a2) {
             return (B) convert(this.bimap, a2);
         }
 
-        @Override // com.google.common.base.Converter
+        @Override
         protected A doBackward(B b) {
             return (A) convert(this.bimap.inverse(), b);
         }
@@ -932,7 +888,7 @@ public final class Maps {
             return y;
         }
 
-        @Override // com.google.common.base.Converter, com.google.common.base.Function
+        @Override
         public boolean equals(@CheckForNull Object object) {
             if (object instanceof BiMapConverter) {
                 return this.bimap.equals(((BiMapConverter) object).bimap);
@@ -957,7 +913,6 @@ public final class Maps {
         return new UnmodifiableBiMap(bimap, null);
     }
 
-    /* loaded from: classes4.dex */
     private static class UnmodifiableBiMap<K, V> extends ForwardingMap<K, V> implements BiMap<K, V>, Serializable {
         private static final long serialVersionUID = 0;
         final BiMap<? extends K, ? extends V> delegate;
@@ -975,19 +930,18 @@ public final class Maps {
             this.inverse = inverse;
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // com.google.common.collect.ForwardingMap, com.google.common.collect.ForwardingObject
+        @Override
         public Map<K, V> delegate() {
             return this.unmodifiableMap;
         }
 
-        @Override // com.google.common.collect.BiMap
+        @Override
         @CheckForNull
         public V forcePut(@ParametricNullness K key, @ParametricNullness V value) {
             throw new UnsupportedOperationException();
         }
 
-        @Override // com.google.common.collect.BiMap
+        @Override
         public BiMap<V, K> inverse() {
             BiMap<V, K> biMap = this.inverse;
             if (biMap == null) {
@@ -998,7 +952,7 @@ public final class Maps {
             return biMap;
         }
 
-        @Override // com.google.common.collect.ForwardingMap, java.util.Map, com.google.common.collect.BiMap
+        @Override
         public Set<V> values() {
             Set<V> set = this.values;
             if (set == null) {
@@ -1034,11 +988,10 @@ public final class Maps {
         return new TransformedEntriesNavigableMap(fromMap, transformer);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <K, V1, V2> EntryTransformer<K, V1, V2> asEntryTransformer(final Function<? super V1, V2> function) {
+    static <K, V1, V2> EntryTransformer<K, V1, V2> asEntryTransformer(final Function<? super V1, V2> function) {
         Preconditions.checkNotNull(function);
-        return new EntryTransformer<K, V1, V2>() { // from class: com.google.common.collect.Maps.9
-            @Override // com.google.common.collect.Maps.EntryTransformer
+        return new EntryTransformer<K, V1, V2>() {
+            @Override
             @ParametricNullness
             public V2 transformEntry(@ParametricNullness K key, @ParametricNullness V1 value) {
                 return (V2) Function.this.apply(value);
@@ -1046,11 +999,10 @@ public final class Maps {
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <K, V1, V2> Function<V1, V2> asValueToValueFunction(final EntryTransformer<? super K, V1, V2> transformer, @ParametricNullness final K key) {
+    static <K, V1, V2> Function<V1, V2> asValueToValueFunction(final EntryTransformer<? super K, V1, V2> transformer, @ParametricNullness final K key) {
         Preconditions.checkNotNull(transformer);
-        return new Function<V1, V2>() { // from class: com.google.common.collect.Maps.10
-            @Override // com.google.common.base.Function
+        return new Function<V1, V2>() {
+            @Override
             @ParametricNullness
             public V2 apply(@ParametricNullness V1 v1) {
                 return (V2) EntryTransformer.this.transformEntry(key, v1);
@@ -1058,13 +1010,12 @@ public final class Maps {
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <K, V1, V2> Function<Map.Entry<K, V1>, V2> asEntryToValueFunction(final EntryTransformer<? super K, ? super V1, V2> transformer) {
+    static <K, V1, V2> Function<Map.Entry<K, V1>, V2> asEntryToValueFunction(final EntryTransformer<? super K, ? super V1, V2> transformer) {
         Preconditions.checkNotNull(transformer);
-        return new Function<Map.Entry<K, V1>, V2>() { // from class: com.google.common.collect.Maps.11
-            @Override // com.google.common.base.Function
+        return new Function<Map.Entry<K, V1>, V2>() {
+            @Override
             @ParametricNullness
-            public /* bridge */ /* synthetic */ Object apply(Object entry) {
+            public Object apply(Object entry) {
                 return apply((Map.Entry) ((Map.Entry) entry));
             }
 
@@ -1078,15 +1029,14 @@ public final class Maps {
     static <V2, K, V1> Map.Entry<K, V2> transformEntry(final EntryTransformer<? super K, ? super V1, V2> transformer, final Map.Entry<K, V1> entry) {
         Preconditions.checkNotNull(transformer);
         Preconditions.checkNotNull(entry);
-        return new AbstractMapEntry<K, V2>() { // from class: com.google.common.collect.Maps.12
-            @Override // com.google.common.collect.AbstractMapEntry, java.util.Map.Entry
+        return new AbstractMapEntry<K, V2>() {
+            @Override
             @ParametricNullness
             public K getKey() {
                 return (K) entry.getKey();
             }
 
-            /* JADX WARN: Multi-variable type inference failed */
-            @Override // com.google.common.collect.AbstractMapEntry, java.util.Map.Entry
+            @Override
             @ParametricNullness
             public V2 getValue() {
                 return (V2) transformer.transformEntry(entry.getKey(), entry.getValue());
@@ -1094,12 +1044,11 @@ public final class Maps {
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <K, V1, V2> Function<Map.Entry<K, V1>, Map.Entry<K, V2>> asEntryToEntryFunction(final EntryTransformer<? super K, ? super V1, V2> transformer) {
+    static <K, V1, V2> Function<Map.Entry<K, V1>, Map.Entry<K, V2>> asEntryToEntryFunction(final EntryTransformer<? super K, ? super V1, V2> transformer) {
         Preconditions.checkNotNull(transformer);
-        return new Function<Map.Entry<K, V1>, Map.Entry<K, V2>>() { // from class: com.google.common.collect.Maps.13
-            @Override // com.google.common.base.Function
-            public /* bridge */ /* synthetic */ Object apply(final Object entry) {
+        return new Function<Map.Entry<K, V1>, Map.Entry<K, V2>>() {
+            @Override
+            public Object apply(final Object entry) {
                 return apply((Map.Entry) ((Map.Entry) entry));
             }
 
@@ -1109,9 +1058,7 @@ public final class Maps {
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class TransformedEntriesMap<K, V1, V2> extends IteratorBasedAbstractMap<K, V2> {
+    static class TransformedEntriesMap<K, V1, V2> extends IteratorBasedAbstractMap<K, V2> {
         final Map<K, V1> fromMap;
         final EntryTransformer<? super K, ? super V1, V2> transformer;
 
@@ -1120,17 +1067,17 @@ public final class Maps {
             this.transformer = (EntryTransformer) Preconditions.checkNotNull(transformer);
         }
 
-        @Override // com.google.common.collect.Maps.IteratorBasedAbstractMap, java.util.AbstractMap, java.util.Map
+        @Override
         public int size() {
             return this.fromMap.size();
         }
 
-        @Override // java.util.AbstractMap, java.util.Map
+        @Override
         public boolean containsKey(@CheckForNull Object key) {
             return this.fromMap.containsKey(key);
         }
 
-        @Override // java.util.AbstractMap, java.util.Map
+        @Override
         @CheckForNull
         public V2 get(@CheckForNull Object key) {
             V1 v1 = this.fromMap.get(key);
@@ -1140,7 +1087,7 @@ public final class Maps {
             return null;
         }
 
-        @Override // java.util.AbstractMap, java.util.Map
+        @Override
         @CheckForNull
         public V2 remove(@CheckForNull Object key) {
             if (this.fromMap.containsKey(key)) {
@@ -1149,31 +1096,28 @@ public final class Maps {
             return null;
         }
 
-        @Override // com.google.common.collect.Maps.IteratorBasedAbstractMap, java.util.AbstractMap, java.util.Map
+        @Override
         public void clear() {
             this.fromMap.clear();
         }
 
-        @Override // java.util.AbstractMap, java.util.Map
+        @Override
         public Set<K> keySet() {
             return this.fromMap.keySet();
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.Maps.IteratorBasedAbstractMap
-        public Iterator<Map.Entry<K, V2>> entryIterator() {
+        @Override
+        Iterator<Map.Entry<K, V2>> entryIterator() {
             return Iterators.transform(this.fromMap.entrySet().iterator(), Maps.asEntryToEntryFunction(this.transformer));
         }
 
-        @Override // java.util.AbstractMap, java.util.Map
+        @Override
         public Collection<V2> values() {
             return new Values(this);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class TransformedEntriesSortedMap<K, V1, V2> extends TransformedEntriesMap<K, V1, V2> implements SortedMap<K, V2> {
+    static class TransformedEntriesSortedMap<K, V1, V2> extends TransformedEntriesMap<K, V1, V2> implements SortedMap<K, V2> {
         protected SortedMap<K, V1> fromMap() {
             return (SortedMap) this.fromMap;
         }
@@ -1182,13 +1126,13 @@ public final class Maps {
             super(fromMap, transformer);
         }
 
-        @Override // java.util.SortedMap
+        @Override
         @CheckForNull
         public Comparator<? super K> comparator() {
             return fromMap().comparator();
         }
 
-        @Override // java.util.SortedMap
+        @Override
         @ParametricNullness
         public K firstKey() {
             return fromMap().firstKey();
@@ -1198,7 +1142,7 @@ public final class Maps {
             return Maps.transformEntries((SortedMap) fromMap().headMap(toKey), (EntryTransformer) this.transformer);
         }
 
-        @Override // java.util.SortedMap
+        @Override
         @ParametricNullness
         public K lastKey() {
             return fromMap().lastKey();
@@ -1213,18 +1157,14 @@ public final class Maps {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class TransformedEntriesNavigableMap<K, V1, V2> extends TransformedEntriesSortedMap<K, V1, V2> implements NavigableMap<K, V2> {
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.common.collect.Maps.TransformedEntriesSortedMap, java.util.SortedMap, java.util.NavigableMap
-        public /* bridge */ /* synthetic */ SortedMap headMap(@ParametricNullness Object toKey) {
+    private static class TransformedEntriesNavigableMap<K, V1, V2> extends TransformedEntriesSortedMap<K, V1, V2> implements NavigableMap<K, V2> {
+        @Override
+        public SortedMap headMap(@ParametricNullness Object toKey) {
             return headMap((TransformedEntriesNavigableMap<K, V1, V2>) toKey);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.common.collect.Maps.TransformedEntriesSortedMap, java.util.SortedMap, java.util.NavigableMap
-        public /* bridge */ /* synthetic */ SortedMap tailMap(@ParametricNullness Object fromKey) {
+        @Override
+        public SortedMap tailMap(@ParametricNullness Object fromKey) {
             return tailMap((TransformedEntriesNavigableMap<K, V1, V2>) fromKey);
         }
 
@@ -1232,119 +1172,119 @@ public final class Maps {
             super(fromMap, transformer);
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         @CheckForNull
         public Map.Entry<K, V2> ceilingEntry(@ParametricNullness K key) {
             return transformEntry(fromMap().ceilingEntry(key));
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         @CheckForNull
         public K ceilingKey(@ParametricNullness K key) {
             return fromMap().ceilingKey(key);
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         public NavigableSet<K> descendingKeySet() {
             return fromMap().descendingKeySet();
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         public NavigableMap<K, V2> descendingMap() {
             return Maps.transformEntries((NavigableMap) fromMap().descendingMap(), (EntryTransformer) this.transformer);
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         @CheckForNull
         public Map.Entry<K, V2> firstEntry() {
             return transformEntry(fromMap().firstEntry());
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         @CheckForNull
         public Map.Entry<K, V2> floorEntry(@ParametricNullness K key) {
             return transformEntry(fromMap().floorEntry(key));
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         @CheckForNull
         public K floorKey(@ParametricNullness K key) {
             return fromMap().floorKey(key);
         }
 
-        @Override // com.google.common.collect.Maps.TransformedEntriesSortedMap, java.util.SortedMap, java.util.NavigableMap
+        @Override
         public NavigableMap<K, V2> headMap(@ParametricNullness K toKey) {
             return headMap(toKey, false);
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         public NavigableMap<K, V2> headMap(@ParametricNullness K toKey, boolean inclusive) {
             return Maps.transformEntries((NavigableMap) fromMap().headMap(toKey, inclusive), (EntryTransformer) this.transformer);
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         @CheckForNull
         public Map.Entry<K, V2> higherEntry(@ParametricNullness K key) {
             return transformEntry(fromMap().higherEntry(key));
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         @CheckForNull
         public K higherKey(@ParametricNullness K key) {
             return fromMap().higherKey(key);
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         @CheckForNull
         public Map.Entry<K, V2> lastEntry() {
             return transformEntry(fromMap().lastEntry());
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         @CheckForNull
         public Map.Entry<K, V2> lowerEntry(@ParametricNullness K key) {
             return transformEntry(fromMap().lowerEntry(key));
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         @CheckForNull
         public K lowerKey(@ParametricNullness K key) {
             return fromMap().lowerKey(key);
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         public NavigableSet<K> navigableKeySet() {
             return fromMap().navigableKeySet();
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         @CheckForNull
         public Map.Entry<K, V2> pollFirstEntry() {
             return transformEntry(fromMap().pollFirstEntry());
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         @CheckForNull
         public Map.Entry<K, V2> pollLastEntry() {
             return transformEntry(fromMap().pollLastEntry());
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         public NavigableMap<K, V2> subMap(@ParametricNullness K fromKey, boolean fromInclusive, @ParametricNullness K toKey, boolean toInclusive) {
             return Maps.transformEntries((NavigableMap) fromMap().subMap(fromKey, fromInclusive, toKey, toInclusive), (EntryTransformer) this.transformer);
         }
 
-        @Override // com.google.common.collect.Maps.TransformedEntriesSortedMap, java.util.SortedMap, java.util.NavigableMap
+        @Override
         public NavigableMap<K, V2> subMap(@ParametricNullness K fromKey, @ParametricNullness K toKey) {
             return subMap(fromKey, true, toKey, false);
         }
 
-        @Override // com.google.common.collect.Maps.TransformedEntriesSortedMap, java.util.SortedMap, java.util.NavigableMap
+        @Override
         public NavigableMap<K, V2> tailMap(@ParametricNullness K fromKey) {
             return tailMap(fromKey, true);
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         public NavigableMap<K, V2> tailMap(@ParametricNullness K fromKey, boolean inclusive) {
             return Maps.transformEntries((NavigableMap) fromMap().tailMap(fromKey, inclusive), (EntryTransformer) this.transformer);
         }
@@ -1357,20 +1297,17 @@ public final class Maps {
             return Maps.transformEntry(this.transformer, entry);
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // com.google.common.collect.Maps.TransformedEntriesSortedMap
+        @Override
         public NavigableMap<K, V1> fromMap() {
             return (NavigableMap) super.fromMap();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <K> Predicate<Map.Entry<K, ?>> keyPredicateOnEntries(Predicate<? super K> keyPredicate) {
+    static <K> Predicate<Map.Entry<K, ?>> keyPredicateOnEntries(Predicate<? super K> keyPredicate) {
         return Predicates.compose(keyPredicate, keyFunction());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <V> Predicate<Map.Entry<?, V>> valuePredicateOnEntries(Predicate<? super V> valuePredicate) {
+    static <V> Predicate<Map.Entry<?, V>> valuePredicateOnEntries(Predicate<? super V> valuePredicate) {
         return Predicates.compose(valuePredicate, valueFunction());
     }
 
@@ -1461,9 +1398,7 @@ public final class Maps {
         return new FilteredEntryBiMap(map.unfiltered(), Predicates.and(map.predicate, entryPredicate));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static abstract class AbstractFilteredMap<K, V> extends ViewCachingAbstractMap<K, V> {
+    private static abstract class AbstractFilteredMap<K, V> extends ViewCachingAbstractMap<K, V> {
         final Predicate<? super Map.Entry<K, V>> predicate;
         final Map<K, V> unfiltered;
 
@@ -1476,14 +1411,14 @@ public final class Maps {
             return this.predicate.apply(Maps.immutableEntry(key, value));
         }
 
-        @Override // java.util.AbstractMap, java.util.Map
+        @Override
         @CheckForNull
         public V put(@ParametricNullness K key, @ParametricNullness V value) {
             Preconditions.checkArgument(apply(key, value));
             return this.unfiltered.put(key, value);
         }
 
-        @Override // java.util.AbstractMap, java.util.Map
+        @Override
         public void putAll(Map<? extends K, ? extends V> map) {
             for (Map.Entry<? extends K, ? extends V> entry : map.entrySet()) {
                 Preconditions.checkArgument(apply(entry.getKey(), entry.getValue()));
@@ -1491,12 +1426,12 @@ public final class Maps {
             this.unfiltered.putAll(map);
         }
 
-        @Override // java.util.AbstractMap, java.util.Map
+        @Override
         public boolean containsKey(@CheckForNull Object key) {
             return this.unfiltered.containsKey(key) && apply(key, this.unfiltered.get(key));
         }
 
-        @Override // java.util.AbstractMap, java.util.Map
+        @Override
         @CheckForNull
         public V get(@CheckForNull Object key) {
             V v = this.unfiltered.get(key);
@@ -1506,12 +1441,12 @@ public final class Maps {
             return v;
         }
 
-        @Override // java.util.AbstractMap, java.util.Map
+        @Override
         public boolean isEmpty() {
             return entrySet().isEmpty();
         }
 
-        @Override // java.util.AbstractMap, java.util.Map
+        @Override
         @CheckForNull
         public V remove(@CheckForNull Object key) {
             if (containsKey(key)) {
@@ -1520,13 +1455,12 @@ public final class Maps {
             return null;
         }
 
-        @Override // com.google.common.collect.Maps.ViewCachingAbstractMap
+        @Override
         Collection<V> createValues() {
             return new FilteredMapValues(this, this.unfiltered, this.predicate);
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class FilteredMapValues<K, V> extends Values<K, V> {
         final Predicate<? super Map.Entry<K, V>> predicate;
         final Map<K, V> unfiltered;
@@ -1537,7 +1471,7 @@ public final class Maps {
             this.predicate = predicate;
         }
 
-        @Override // com.google.common.collect.Maps.Values, java.util.AbstractCollection, java.util.Collection
+        @Override
         public boolean remove(@CheckForNull Object o) {
             Iterator<Map.Entry<K, V>> it = this.unfiltered.entrySet().iterator();
             while (it.hasNext()) {
@@ -1550,7 +1484,7 @@ public final class Maps {
             return false;
         }
 
-        @Override // com.google.common.collect.Maps.Values, java.util.AbstractCollection, java.util.Collection
+        @Override
         public boolean removeAll(Collection<?> collection) {
             Iterator<Map.Entry<K, V>> it = this.unfiltered.entrySet().iterator();
             boolean z = false;
@@ -1564,7 +1498,7 @@ public final class Maps {
             return z;
         }
 
-        @Override // com.google.common.collect.Maps.Values, java.util.AbstractCollection, java.util.Collection
+        @Override
         public boolean retainAll(Collection<?> collection) {
             Iterator<Map.Entry<K, V>> it = this.unfiltered.entrySet().iterator();
             boolean z = false;
@@ -1578,18 +1512,17 @@ public final class Maps {
             return z;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public Object[] toArray() {
             return Lists.newArrayList(iterator()).toArray();
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public <T> T[] toArray(T[] array) {
             return (T[]) Lists.newArrayList(iterator()).toArray(array);
         }
     }
 
-    /* loaded from: classes4.dex */
     private static class FilteredKeyMap<K, V> extends AbstractFilteredMap<K, V> {
         final Predicate<? super K> keyPredicate;
 
@@ -1598,25 +1531,23 @@ public final class Maps {
             this.keyPredicate = keyPredicate;
         }
 
-        @Override // com.google.common.collect.Maps.ViewCachingAbstractMap
+        @Override
         protected Set<Map.Entry<K, V>> createEntrySet() {
             return Sets.filter(this.unfiltered.entrySet(), this.predicate);
         }
 
-        @Override // com.google.common.collect.Maps.ViewCachingAbstractMap
+        @Override
         Set<K> createKeySet() {
             return Sets.filter(this.unfiltered.keySet(), this.keyPredicate);
         }
 
-        @Override // com.google.common.collect.Maps.AbstractFilteredMap, java.util.AbstractMap, java.util.Map
+        @Override
         public boolean containsKey(@CheckForNull Object key) {
             return this.unfiltered.containsKey(key) && this.keyPredicate.apply(key);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class FilteredEntryMap<K, V> extends AbstractFilteredMap<K, V> {
+    static class FilteredEntryMap<K, V> extends AbstractFilteredMap<K, V> {
         final Set<Map.Entry<K, V>> filteredEntrySet;
 
         FilteredEntryMap(Map<K, V> unfiltered, Predicate<? super Map.Entry<K, V>> entryPredicate) {
@@ -1624,46 +1555,42 @@ public final class Maps {
             this.filteredEntrySet = Sets.filter(unfiltered.entrySet(), this.predicate);
         }
 
-        @Override // com.google.common.collect.Maps.ViewCachingAbstractMap
+        @Override
         protected Set<Map.Entry<K, V>> createEntrySet() {
             return new EntrySet();
         }
 
-        /* loaded from: classes4.dex */
         private class EntrySet extends ForwardingSet<Map.Entry<K, V>> {
             private EntrySet() {
             }
 
-            /* JADX INFO: Access modifiers changed from: protected */
-            @Override // com.google.common.collect.ForwardingSet, com.google.common.collect.ForwardingCollection, com.google.common.collect.ForwardingObject
+            @Override
             public Set<Map.Entry<K, V>> delegate() {
                 return FilteredEntryMap.this.filteredEntrySet;
             }
 
-            @Override // com.google.common.collect.ForwardingCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+            @Override
             public Iterator<Map.Entry<K, V>> iterator() {
-                return new TransformedIterator<Map.Entry<K, V>, Map.Entry<K, V>>(FilteredEntryMap.this.filteredEntrySet.iterator()) { // from class: com.google.common.collect.Maps.FilteredEntryMap.EntrySet.1
-                    /* JADX INFO: Access modifiers changed from: package-private */
-                    @Override // com.google.common.collect.TransformedIterator
-                    public /* bridge */ /* synthetic */ Object transform(final Object entry) {
+                return new TransformedIterator<Map.Entry<K, V>, Map.Entry<K, V>>(FilteredEntryMap.this.filteredEntrySet.iterator()) {
+                    @Override
+                    Object transform(final Object entry) {
                         return transform((Map.Entry) ((Map.Entry) entry));
                     }
 
                     Map.Entry<K, V> transform(final Map.Entry<K, V> entry) {
-                        return new ForwardingMapEntry<K, V>(this) { // from class: com.google.common.collect.Maps.FilteredEntryMap.EntrySet.1.1
-                            final /* synthetic */ AnonymousClass1 this$2;
+                        return new ForwardingMapEntry<K, V>(this) {
+                            final AnonymousClass1 this$2;
 
                             {
                                 this.this$2 = this;
                             }
 
-                            /* JADX INFO: Access modifiers changed from: protected */
-                            @Override // com.google.common.collect.ForwardingMapEntry, com.google.common.collect.ForwardingObject
+                            @Override
                             public Map.Entry<K, V> delegate() {
                                 return entry;
                             }
 
-                            @Override // com.google.common.collect.ForwardingMapEntry, java.util.Map.Entry
+                            @Override
                             @ParametricNullness
                             public V setValue(@ParametricNullness V newValue) {
                                 Preconditions.checkArgument(FilteredEntryMap.this.apply(getKey(), newValue));
@@ -1675,7 +1602,7 @@ public final class Maps {
             }
         }
 
-        @Override // com.google.common.collect.Maps.ViewCachingAbstractMap
+        @Override
         Set<K> createKeySet() {
             return new KeySet();
         }
@@ -1706,13 +1633,12 @@ public final class Maps {
             return z;
         }
 
-        /* loaded from: classes4.dex */
         class KeySet extends KeySet<K, V> {
             KeySet() {
                 super(FilteredEntryMap.this);
             }
 
-            @Override // com.google.common.collect.Maps.KeySet, java.util.AbstractCollection, java.util.Collection, java.util.Set
+            @Override
             public boolean remove(@CheckForNull Object o) {
                 if (FilteredEntryMap.this.containsKey(o)) {
                     FilteredEntryMap.this.unfiltered.remove(o);
@@ -1721,31 +1647,29 @@ public final class Maps {
                 return false;
             }
 
-            @Override // com.google.common.collect.Sets.ImprovedAbstractSet, java.util.AbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
+            @Override
             public boolean removeAll(Collection<?> collection) {
                 return FilteredEntryMap.removeAllKeys(FilteredEntryMap.this.unfiltered, FilteredEntryMap.this.predicate, collection);
             }
 
-            @Override // com.google.common.collect.Sets.ImprovedAbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
+            @Override
             public boolean retainAll(Collection<?> collection) {
                 return FilteredEntryMap.retainAllKeys(FilteredEntryMap.this.unfiltered, FilteredEntryMap.this.predicate, collection);
             }
 
-            @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+            @Override
             public Object[] toArray() {
                 return Lists.newArrayList(iterator()).toArray();
             }
 
-            @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+            @Override
             public <T> T[] toArray(T[] array) {
                 return (T[]) Lists.newArrayList(iterator()).toArray(array);
             }
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class FilteredEntrySortedMap<K, V> extends FilteredEntryMap<K, V> implements SortedMap<K, V> {
+    private static class FilteredEntrySortedMap<K, V> extends FilteredEntryMap<K, V> implements SortedMap<K, V> {
         FilteredEntrySortedMap(SortedMap<K, V> unfiltered, Predicate<? super Map.Entry<K, V>> entryPredicate) {
             super(unfiltered, entryPredicate);
         }
@@ -1754,72 +1678,68 @@ public final class Maps {
             return (SortedMap) this.unfiltered;
         }
 
-        @Override // com.google.common.collect.Maps.ViewCachingAbstractMap, java.util.AbstractMap, java.util.Map
+        @Override
         public SortedSet<K> keySet() {
             return (SortedSet) super.keySet();
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.Maps.FilteredEntryMap, com.google.common.collect.Maps.ViewCachingAbstractMap
+        @Override
         public SortedSet<K> createKeySet() {
             return new SortedKeySet();
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* loaded from: classes4.dex */
-        public class SortedKeySet extends FilteredEntryMap<K, V>.KeySet implements SortedSet<K> {
+        class SortedKeySet extends FilteredEntryMap<K, V>.KeySet implements SortedSet<K> {
             SortedKeySet() {
                 super();
             }
 
-            @Override // java.util.SortedSet
+            @Override
             @CheckForNull
             public Comparator<? super K> comparator() {
                 return FilteredEntrySortedMap.this.sortedMap().comparator();
             }
 
-            @Override // java.util.SortedSet
+            @Override
             public SortedSet<K> subSet(@ParametricNullness K fromElement, @ParametricNullness K toElement) {
                 return (SortedSet) FilteredEntrySortedMap.this.subMap(fromElement, toElement).keySet();
             }
 
-            @Override // java.util.SortedSet
+            @Override
             public SortedSet<K> headSet(@ParametricNullness K toElement) {
                 return (SortedSet) FilteredEntrySortedMap.this.headMap(toElement).keySet();
             }
 
-            @Override // java.util.SortedSet
+            @Override
             public SortedSet<K> tailSet(@ParametricNullness K fromElement) {
                 return (SortedSet) FilteredEntrySortedMap.this.tailMap(fromElement).keySet();
             }
 
-            @Override // java.util.SortedSet
+            @Override
             @ParametricNullness
             public K first() {
                 return (K) FilteredEntrySortedMap.this.firstKey();
             }
 
-            @Override // java.util.SortedSet
+            @Override
             @ParametricNullness
             public K last() {
                 return (K) FilteredEntrySortedMap.this.lastKey();
             }
         }
 
-        @Override // java.util.SortedMap
+        @Override
         @CheckForNull
         public Comparator<? super K> comparator() {
             return sortedMap().comparator();
         }
 
-        @Override // java.util.SortedMap
+        @Override
         @ParametricNullness
         public K firstKey() {
             return keySet().iterator().next();
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // java.util.SortedMap
+        @Override
         @ParametricNullness
         public K lastKey() {
             SortedMap<K, V> sortedMap = sortedMap();
@@ -1832,25 +1752,23 @@ public final class Maps {
             }
         }
 
-        @Override // java.util.SortedMap
+        @Override
         public SortedMap<K, V> headMap(@ParametricNullness K toKey) {
             return new FilteredEntrySortedMap(sortedMap().headMap(toKey), this.predicate);
         }
 
-        @Override // java.util.SortedMap
+        @Override
         public SortedMap<K, V> subMap(@ParametricNullness K fromKey, @ParametricNullness K toKey) {
             return new FilteredEntrySortedMap(sortedMap().subMap(fromKey, toKey), this.predicate);
         }
 
-        @Override // java.util.SortedMap
+        @Override
         public SortedMap<K, V> tailMap(@ParametricNullness K fromKey) {
             return new FilteredEntrySortedMap(sortedMap().tailMap(fromKey), this.predicate);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class FilteredEntryNavigableMap<K, V> extends AbstractNavigableMap<K, V> {
+    private static class FilteredEntryNavigableMap<K, V> extends AbstractNavigableMap<K, V> {
         private final Predicate<? super Map.Entry<K, V>> entryPredicate;
         private final Map<K, V> filteredDelegate;
         private final NavigableMap<K, V> unfiltered;
@@ -1861,132 +1779,130 @@ public final class Maps {
             this.filteredDelegate = new FilteredEntryMap(unfiltered, entryPredicate);
         }
 
-        @Override // java.util.SortedMap
+        @Override
         @CheckForNull
         public Comparator<? super K> comparator() {
             return this.unfiltered.comparator();
         }
 
-        @Override // com.google.common.collect.AbstractNavigableMap, java.util.NavigableMap
+        @Override
         public NavigableSet<K> navigableKeySet() {
-            return new NavigableKeySet<K, V>(this) { // from class: com.google.common.collect.Maps.FilteredEntryNavigableMap.1
-                @Override // com.google.common.collect.Sets.ImprovedAbstractSet, java.util.AbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
+            return new NavigableKeySet<K, V>(this) {
+                @Override
                 public boolean removeAll(Collection<?> collection) {
                     return FilteredEntryMap.removeAllKeys(FilteredEntryNavigableMap.this.unfiltered, FilteredEntryNavigableMap.this.entryPredicate, collection);
                 }
 
-                @Override // com.google.common.collect.Sets.ImprovedAbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
+                @Override
                 public boolean retainAll(Collection<?> collection) {
                     return FilteredEntryMap.retainAllKeys(FilteredEntryNavigableMap.this.unfiltered, FilteredEntryNavigableMap.this.entryPredicate, collection);
                 }
             };
         }
 
-        @Override // java.util.AbstractMap, java.util.Map, java.util.SortedMap
+        @Override
         public Collection<V> values() {
             return new FilteredMapValues(this, this.unfiltered, this.entryPredicate);
         }
 
-        @Override // com.google.common.collect.Maps.IteratorBasedAbstractMap
+        @Override
         Iterator<Map.Entry<K, V>> entryIterator() {
             return Iterators.filter(this.unfiltered.entrySet().iterator(), this.entryPredicate);
         }
 
-        @Override // com.google.common.collect.AbstractNavigableMap
+        @Override
         Iterator<Map.Entry<K, V>> descendingEntryIterator() {
             return Iterators.filter(this.unfiltered.descendingMap().entrySet().iterator(), this.entryPredicate);
         }
 
-        @Override // com.google.common.collect.Maps.IteratorBasedAbstractMap, java.util.AbstractMap, java.util.Map
+        @Override
         public int size() {
             return this.filteredDelegate.size();
         }
 
-        @Override // java.util.AbstractMap, java.util.Map
+        @Override
         public boolean isEmpty() {
             return !Iterables.any(this.unfiltered.entrySet(), this.entryPredicate);
         }
 
-        @Override // com.google.common.collect.AbstractNavigableMap, java.util.AbstractMap, java.util.Map
+        @Override
         @CheckForNull
         public V get(@CheckForNull Object key) {
             return this.filteredDelegate.get(key);
         }
 
-        @Override // java.util.AbstractMap, java.util.Map
+        @Override
         public boolean containsKey(@CheckForNull Object key) {
             return this.filteredDelegate.containsKey(key);
         }
 
-        @Override // java.util.AbstractMap, java.util.Map
+        @Override
         @CheckForNull
         public V put(@ParametricNullness K key, @ParametricNullness V value) {
             return this.filteredDelegate.put(key, value);
         }
 
-        @Override // java.util.AbstractMap, java.util.Map
+        @Override
         @CheckForNull
         public V remove(@CheckForNull Object key) {
             return this.filteredDelegate.remove(key);
         }
 
-        @Override // java.util.AbstractMap, java.util.Map
+        @Override
         public void putAll(Map<? extends K, ? extends V> m) {
             this.filteredDelegate.putAll(m);
         }
 
-        @Override // com.google.common.collect.Maps.IteratorBasedAbstractMap, java.util.AbstractMap, java.util.Map
+        @Override
         public void clear() {
             this.filteredDelegate.clear();
         }
 
-        @Override // com.google.common.collect.Maps.IteratorBasedAbstractMap, java.util.AbstractMap, java.util.Map, java.util.SortedMap
+        @Override
         public Set<Map.Entry<K, V>> entrySet() {
             return this.filteredDelegate.entrySet();
         }
 
-        @Override // com.google.common.collect.AbstractNavigableMap, java.util.NavigableMap
+        @Override
         @CheckForNull
         public Map.Entry<K, V> pollFirstEntry() {
             return (Map.Entry) Iterables.removeFirstMatching(this.unfiltered.entrySet(), this.entryPredicate);
         }
 
-        @Override // com.google.common.collect.AbstractNavigableMap, java.util.NavigableMap
+        @Override
         @CheckForNull
         public Map.Entry<K, V> pollLastEntry() {
             return (Map.Entry) Iterables.removeFirstMatching(this.unfiltered.descendingMap().entrySet(), this.entryPredicate);
         }
 
-        @Override // com.google.common.collect.AbstractNavigableMap, java.util.NavigableMap
+        @Override
         public NavigableMap<K, V> descendingMap() {
             return Maps.filterEntries((NavigableMap) this.unfiltered.descendingMap(), (Predicate) this.entryPredicate);
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         public NavigableMap<K, V> subMap(@ParametricNullness K fromKey, boolean fromInclusive, @ParametricNullness K toKey, boolean toInclusive) {
             return Maps.filterEntries((NavigableMap) this.unfiltered.subMap(fromKey, fromInclusive, toKey, toInclusive), (Predicate) this.entryPredicate);
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         public NavigableMap<K, V> headMap(@ParametricNullness K toKey, boolean inclusive) {
             return Maps.filterEntries((NavigableMap) this.unfiltered.headMap(toKey, inclusive), (Predicate) this.entryPredicate);
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         public NavigableMap<K, V> tailMap(@ParametricNullness K fromKey, boolean inclusive) {
             return Maps.filterEntries((NavigableMap) this.unfiltered.tailMap(fromKey, inclusive), (Predicate) this.entryPredicate);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class FilteredEntryBiMap<K, V> extends FilteredEntryMap<K, V> implements BiMap<K, V> {
+    static final class FilteredEntryBiMap<K, V> extends FilteredEntryMap<K, V> implements BiMap<K, V> {
         private final BiMap<V, K> inverse;
 
         private static <K, V> Predicate<Map.Entry<V, K>> inversePredicate(final Predicate<? super Map.Entry<K, V>> forwardPredicate) {
-            return new Predicate<Map.Entry<V, K>>() { // from class: com.google.common.collect.Maps.FilteredEntryBiMap.1
-                @Override // com.google.common.base.Predicate
-                public /* bridge */ /* synthetic */ boolean apply(Object input) {
+            return new Predicate<Map.Entry<V, K>>() {
+                @Override
+                public boolean apply(Object input) {
                     return apply((Map.Entry) ((Map.Entry) input));
                 }
 
@@ -2010,31 +1926,29 @@ public final class Maps {
             return (BiMap) this.unfiltered;
         }
 
-        @Override // com.google.common.collect.BiMap
+        @Override
         @CheckForNull
         public V forcePut(@ParametricNullness K key, @ParametricNullness V value) {
             Preconditions.checkArgument(apply(key, value));
             return unfiltered().forcePut(key, value);
         }
 
-        @Override // com.google.common.collect.BiMap
+        @Override
         public BiMap<V, K> inverse() {
             return this.inverse;
         }
 
-        @Override // com.google.common.collect.Maps.ViewCachingAbstractMap, java.util.AbstractMap, java.util.Map, com.google.common.collect.BiMap
+        @Override
         public Set<V> values() {
             return this.inverse.keySet();
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public static <K, V> NavigableMap<K, V> unmodifiableNavigableMap(NavigableMap<K, ? extends V> map) {
         Preconditions.checkNotNull(map);
         return map instanceof UnmodifiableNavigableMap ? map : new UnmodifiableNavigableMap(map);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     @CheckForNull
     public static <K, V> Map.Entry<K, V> unmodifiableOrNull(@CheckForNull Map.Entry<K, ? extends V> entry) {
         if (entry == null) {
@@ -2043,9 +1957,7 @@ public final class Maps {
         return unmodifiableEntry(entry);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class UnmodifiableNavigableMap<K, V> extends ForwardingSortedMap<K, V> implements NavigableMap<K, V>, Serializable {
+    static class UnmodifiableNavigableMap<K, V> extends ForwardingSortedMap<K, V> implements NavigableMap<K, V>, Serializable {
         private final NavigableMap<K, ? extends V> delegate;
         @CheckForNull
         @LazyInit
@@ -2060,85 +1972,84 @@ public final class Maps {
             this.descendingMap = descendingMap;
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // com.google.common.collect.ForwardingSortedMap, com.google.common.collect.ForwardingMap, com.google.common.collect.ForwardingObject
+        @Override
         public SortedMap<K, V> delegate() {
             return Collections.unmodifiableSortedMap(this.delegate);
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         @CheckForNull
         public Map.Entry<K, V> lowerEntry(@ParametricNullness K key) {
             return Maps.unmodifiableOrNull(this.delegate.lowerEntry(key));
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         @CheckForNull
         public K lowerKey(@ParametricNullness K key) {
             return this.delegate.lowerKey(key);
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         @CheckForNull
         public Map.Entry<K, V> floorEntry(@ParametricNullness K key) {
             return Maps.unmodifiableOrNull(this.delegate.floorEntry(key));
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         @CheckForNull
         public K floorKey(@ParametricNullness K key) {
             return this.delegate.floorKey(key);
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         @CheckForNull
         public Map.Entry<K, V> ceilingEntry(@ParametricNullness K key) {
             return Maps.unmodifiableOrNull(this.delegate.ceilingEntry(key));
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         @CheckForNull
         public K ceilingKey(@ParametricNullness K key) {
             return this.delegate.ceilingKey(key);
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         @CheckForNull
         public Map.Entry<K, V> higherEntry(@ParametricNullness K key) {
             return Maps.unmodifiableOrNull(this.delegate.higherEntry(key));
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         @CheckForNull
         public K higherKey(@ParametricNullness K key) {
             return this.delegate.higherKey(key);
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         @CheckForNull
         public Map.Entry<K, V> firstEntry() {
             return Maps.unmodifiableOrNull(this.delegate.firstEntry());
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         @CheckForNull
         public Map.Entry<K, V> lastEntry() {
             return Maps.unmodifiableOrNull(this.delegate.lastEntry());
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         @CheckForNull
         public final Map.Entry<K, V> pollFirstEntry() {
             throw new UnsupportedOperationException();
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         @CheckForNull
         public final Map.Entry<K, V> pollLastEntry() {
             throw new UnsupportedOperationException();
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         public NavigableMap<K, V> descendingMap() {
             UnmodifiableNavigableMap<K, V> unmodifiableNavigableMap = this.descendingMap;
             if (unmodifiableNavigableMap == null) {
@@ -2149,47 +2060,47 @@ public final class Maps {
             return unmodifiableNavigableMap;
         }
 
-        @Override // com.google.common.collect.ForwardingMap, java.util.Map
+        @Override
         public Set<K> keySet() {
             return navigableKeySet();
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         public NavigableSet<K> navigableKeySet() {
             return Sets.unmodifiableNavigableSet(this.delegate.navigableKeySet());
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         public NavigableSet<K> descendingKeySet() {
             return Sets.unmodifiableNavigableSet(this.delegate.descendingKeySet());
         }
 
-        @Override // com.google.common.collect.ForwardingSortedMap, java.util.SortedMap
+        @Override
         public SortedMap<K, V> subMap(@ParametricNullness K fromKey, @ParametricNullness K toKey) {
             return subMap(fromKey, true, toKey, false);
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         public NavigableMap<K, V> subMap(@ParametricNullness K fromKey, boolean fromInclusive, @ParametricNullness K toKey, boolean toInclusive) {
             return Maps.unmodifiableNavigableMap(this.delegate.subMap(fromKey, fromInclusive, toKey, toInclusive));
         }
 
-        @Override // com.google.common.collect.ForwardingSortedMap, java.util.SortedMap
+        @Override
         public SortedMap<K, V> headMap(@ParametricNullness K toKey) {
             return headMap(toKey, false);
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         public NavigableMap<K, V> headMap(@ParametricNullness K toKey, boolean inclusive) {
             return Maps.unmodifiableNavigableMap(this.delegate.headMap(toKey, inclusive));
         }
 
-        @Override // com.google.common.collect.ForwardingSortedMap, java.util.SortedMap
+        @Override
         public SortedMap<K, V> tailMap(@ParametricNullness K fromKey) {
             return tailMap(fromKey, true);
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         public NavigableMap<K, V> tailMap(@ParametricNullness K fromKey, boolean inclusive) {
             return Maps.unmodifiableNavigableMap(this.delegate.tailMap(fromKey, inclusive));
         }
@@ -2199,9 +2110,7 @@ public final class Maps {
         return Synchronized.navigableMap(navigableMap);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static abstract class ViewCachingAbstractMap<K, V> extends AbstractMap<K, V> {
+    static abstract class ViewCachingAbstractMap<K, V> extends AbstractMap<K, V> {
         @CheckForNull
         @LazyInit
         private transient Set<Map.Entry<K, V>> entrySet;
@@ -2214,7 +2123,10 @@ public final class Maps {
 
         abstract Set<Map.Entry<K, V>> createEntrySet();
 
-        @Override // java.util.AbstractMap, java.util.Map
+        ViewCachingAbstractMap() {
+        }
+
+        @Override
         public Set<Map.Entry<K, V>> entrySet() {
             Set<Map.Entry<K, V>> set = this.entrySet;
             if (set == null) {
@@ -2225,7 +2137,7 @@ public final class Maps {
             return set;
         }
 
-        @Override // java.util.AbstractMap, java.util.Map
+        @Override
         public Set<K> keySet() {
             Set<K> set = this.keySet;
             if (set == null) {
@@ -2240,7 +2152,7 @@ public final class Maps {
             return new KeySet(this);
         }
 
-        @Override // java.util.AbstractMap, java.util.Map, com.google.common.collect.BiMap
+        @Override
         public Collection<V> values() {
             Collection<V> collection = this.values;
             if (collection == null) {
@@ -2256,38 +2168,38 @@ public final class Maps {
         }
     }
 
-    /* loaded from: classes4.dex */
     static abstract class IteratorBasedAbstractMap<K, V> extends AbstractMap<K, V> {
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public abstract Iterator<Map.Entry<K, V>> entryIterator();
+        abstract Iterator<Map.Entry<K, V>> entryIterator();
 
-        @Override // java.util.AbstractMap, java.util.Map
+        @Override
         public abstract int size();
 
-        @Override // java.util.AbstractMap, java.util.Map, java.util.SortedMap
+        IteratorBasedAbstractMap() {
+        }
+
+        @Override
         public Set<Map.Entry<K, V>> entrySet() {
-            return new EntrySet<K, V>() { // from class: com.google.common.collect.Maps.IteratorBasedAbstractMap.1
-                @Override // com.google.common.collect.Maps.EntrySet
+            return new EntrySet<K, V>() {
+                @Override
                 Map<K, V> map() {
                     return IteratorBasedAbstractMap.this;
                 }
 
-                @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+                @Override
                 public Iterator<Map.Entry<K, V>> iterator() {
                     return IteratorBasedAbstractMap.this.entryIterator();
                 }
             };
         }
 
-        @Override // java.util.AbstractMap, java.util.Map
+        @Override
         public void clear() {
             Iterators.clear(entryIterator());
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
     @CheckForNull
-    public static <V> V safeGet(Map<?, V> map, @CheckForNull Object key) {
+    static <V> V safeGet(Map<?, V> map, @CheckForNull Object key) {
         Preconditions.checkNotNull(map);
         try {
             return map.get(key);
@@ -2296,8 +2208,7 @@ public final class Maps {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean safeContainsKey(Map<?, ?> map, @CheckForNull Object key) {
+    static boolean safeContainsKey(Map<?, ?> map, @CheckForNull Object key) {
         Preconditions.checkNotNull(map);
         try {
             return map.containsKey(key);
@@ -2306,9 +2217,8 @@ public final class Maps {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
     @CheckForNull
-    public static <V> V safeRemove(Map<?, V> map, @CheckForNull Object key) {
+    static <V> V safeRemove(Map<?, V> map, @CheckForNull Object key) {
         Preconditions.checkNotNull(map);
         try {
             return map.remove(key);
@@ -2317,34 +2227,29 @@ public final class Maps {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean containsKeyImpl(Map<?, ?> map, @CheckForNull Object key) {
+    static boolean containsKeyImpl(Map<?, ?> map, @CheckForNull Object key) {
         return Iterators.contains(keyIterator(map.entrySet().iterator()), key);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean containsValueImpl(Map<?, ?> map, @CheckForNull Object value) {
+    static boolean containsValueImpl(Map<?, ?> map, @CheckForNull Object value) {
         return Iterators.contains(valueIterator(map.entrySet().iterator()), value);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <K, V> boolean containsEntryImpl(Collection<Map.Entry<K, V>> c, @CheckForNull Object o) {
+    static <K, V> boolean containsEntryImpl(Collection<Map.Entry<K, V>> c, @CheckForNull Object o) {
         if (o instanceof Map.Entry) {
             return c.contains(unmodifiableEntry((Map.Entry) o));
         }
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <K, V> boolean removeEntryImpl(Collection<Map.Entry<K, V>> c, @CheckForNull Object o) {
+    static <K, V> boolean removeEntryImpl(Collection<Map.Entry<K, V>> c, @CheckForNull Object o) {
         if (o instanceof Map.Entry) {
             return c.remove(unmodifiableEntry((Map.Entry) o));
         }
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean equalsImpl(Map<?, ?> map, @CheckForNull Object object) {
+    static boolean equalsImpl(Map<?, ?> map, @CheckForNull Object object) {
         if (map == object) {
             return true;
         }
@@ -2354,8 +2259,7 @@ public final class Maps {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static String toStringImpl(Map<?, ?> map) {
+    static String toStringImpl(Map<?, ?> map) {
         StringBuilder append = Collections2.newStringBuilderForCollection(map.size()).append(AbstractJsonLexerKt.BEGIN_OBJ);
         boolean z = true;
         for (Map.Entry<?, ?> entry : map.entrySet()) {
@@ -2368,49 +2272,44 @@ public final class Maps {
         return append.append(AbstractJsonLexerKt.END_OBJ).toString();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <K, V> void putAllImpl(Map<K, V> self, Map<? extends K, ? extends V> map) {
+    static <K, V> void putAllImpl(Map<K, V> self, Map<? extends K, ? extends V> map) {
         for (Map.Entry<? extends K, ? extends V> entry : map.entrySet()) {
             self.put(entry.getKey(), entry.getValue());
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class KeySet<K, V> extends Sets.ImprovedAbstractSet<K> {
+    static class KeySet<K, V> extends Sets.ImprovedAbstractSet<K> {
         final Map<K, V> map;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public KeySet(Map<K, V> map) {
+        KeySet(Map<K, V> map) {
             this.map = (Map) Preconditions.checkNotNull(map);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public Map<K, V> map() {
+        Map<K, V> map() {
             return this.map;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+        @Override
         public Iterator<K> iterator() {
             return Maps.keyIterator(map().entrySet().iterator());
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public int size() {
             return map().size();
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean isEmpty() {
             return map().isEmpty();
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean contains(@CheckForNull Object o) {
             return map().containsKey(o);
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean remove(@CheckForNull Object o) {
             if (contains(o)) {
                 map().remove(o);
@@ -2419,44 +2318,39 @@ public final class Maps {
             return false;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public void clear() {
             map().clear();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
     @CheckForNull
-    public static <K> K keyOrNull(@CheckForNull Map.Entry<K, ?> entry) {
+    static <K> K keyOrNull(@CheckForNull Map.Entry<K, ?> entry) {
         if (entry == null) {
             return null;
         }
         return entry.getKey();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
     @CheckForNull
-    public static <V> V valueOrNull(@CheckForNull Map.Entry<?, V> entry) {
+    static <V> V valueOrNull(@CheckForNull Map.Entry<?, V> entry) {
         if (entry == null) {
             return null;
         }
         return entry.getValue();
     }
 
-    /* loaded from: classes4.dex */
     static class SortedKeySet<K, V> extends KeySet<K, V> implements SortedSet<K> {
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public SortedKeySet(SortedMap<K, V> map) {
+        SortedKeySet(SortedMap<K, V> map) {
             super(map);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.Maps.KeySet
+        @Override
         public SortedMap<K, V> map() {
             return (SortedMap) super.map();
         }
 
-        @Override // java.util.SortedSet
+        @Override
         @CheckForNull
         public Comparator<? super K> comparator() {
             return map().comparator();
@@ -2474,117 +2368,110 @@ public final class Maps {
             return new SortedKeySet(map().tailMap(fromElement));
         }
 
-        @Override // java.util.SortedSet
+        @Override
         @ParametricNullness
         public K first() {
             return map().firstKey();
         }
 
-        @Override // java.util.SortedSet
+        @Override
         @ParametricNullness
         public K last() {
             return map().lastKey();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class NavigableKeySet<K, V> extends SortedKeySet<K, V> implements NavigableSet<K> {
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public NavigableKeySet(NavigableMap<K, V> map) {
+    static class NavigableKeySet<K, V> extends SortedKeySet<K, V> implements NavigableSet<K> {
+        NavigableKeySet(NavigableMap<K, V> map) {
             super(map);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.Maps.SortedKeySet, com.google.common.collect.Maps.KeySet
+        @Override
         public NavigableMap<K, V> map() {
             return (NavigableMap) this.map;
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         @CheckForNull
         public K lower(@ParametricNullness K e) {
             return map().lowerKey(e);
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         @CheckForNull
         public K floor(@ParametricNullness K e) {
             return map().floorKey(e);
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         @CheckForNull
         public K ceiling(@ParametricNullness K e) {
             return map().ceilingKey(e);
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         @CheckForNull
         public K higher(@ParametricNullness K e) {
             return map().higherKey(e);
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         @CheckForNull
         public K pollFirst() {
             return (K) Maps.keyOrNull(map().pollFirstEntry());
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         @CheckForNull
         public K pollLast() {
             return (K) Maps.keyOrNull(map().pollLastEntry());
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         public NavigableSet<K> descendingSet() {
             return map().descendingKeySet();
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         public Iterator<K> descendingIterator() {
             return descendingSet().iterator();
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         public NavigableSet<K> subSet(@ParametricNullness K fromElement, boolean fromInclusive, @ParametricNullness K toElement, boolean toInclusive) {
             return map().subMap(fromElement, fromInclusive, toElement, toInclusive).navigableKeySet();
         }
 
-        @Override // com.google.common.collect.Maps.SortedKeySet, java.util.SortedSet, java.util.NavigableSet
+        @Override
         public SortedSet<K> subSet(@ParametricNullness K fromElement, @ParametricNullness K toElement) {
             return subSet(fromElement, true, toElement, false);
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         public NavigableSet<K> headSet(@ParametricNullness K toElement, boolean inclusive) {
             return map().headMap(toElement, inclusive).navigableKeySet();
         }
 
-        @Override // com.google.common.collect.Maps.SortedKeySet, java.util.SortedSet, java.util.NavigableSet
+        @Override
         public SortedSet<K> headSet(@ParametricNullness K toElement) {
             return headSet(toElement, false);
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         public NavigableSet<K> tailSet(@ParametricNullness K fromElement, boolean inclusive) {
             return map().tailMap(fromElement, inclusive).navigableKeySet();
         }
 
-        @Override // com.google.common.collect.Maps.SortedKeySet, java.util.SortedSet, java.util.NavigableSet
+        @Override
         public SortedSet<K> tailSet(@ParametricNullness K fromElement) {
             return tailSet(fromElement, true);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class Values<K, V> extends AbstractCollection<V> {
+    static class Values<K, V> extends AbstractCollection<V> {
         final Map<K, V> map;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public Values(Map<K, V> map) {
+        Values(Map<K, V> map) {
             this.map = (Map) Preconditions.checkNotNull(map);
         }
 
@@ -2592,12 +2479,12 @@ public final class Maps {
             return this.map;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable
+        @Override
         public Iterator<V> iterator() {
             return Maps.valueIterator(map().entrySet().iterator());
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public boolean remove(@CheckForNull Object o) {
             try {
                 return super.remove(o);
@@ -2612,7 +2499,7 @@ public final class Maps {
             }
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public boolean removeAll(Collection<?> c) {
             try {
                 return super.removeAll((Collection) Preconditions.checkNotNull(c));
@@ -2627,7 +2514,7 @@ public final class Maps {
             }
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public boolean retainAll(Collection<?> c) {
             try {
                 return super.retainAll((Collection) Preconditions.checkNotNull(c));
@@ -2642,43 +2529,44 @@ public final class Maps {
             }
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public int size() {
             return map().size();
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public boolean isEmpty() {
             return map().isEmpty();
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public boolean contains(@CheckForNull Object o) {
             return map().containsValue(o);
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public void clear() {
             map().clear();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static abstract class EntrySet<K, V> extends Sets.ImprovedAbstractSet<Map.Entry<K, V>> {
+    static abstract class EntrySet<K, V> extends Sets.ImprovedAbstractSet<Map.Entry<K, V>> {
         abstract Map<K, V> map();
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        EntrySet() {
+        }
+
+        @Override
         public int size() {
             return map().size();
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public void clear() {
             map().clear();
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean contains(@CheckForNull Object o) {
             if (o instanceof Map.Entry) {
                 Map.Entry entry = (Map.Entry) o;
@@ -2691,12 +2579,12 @@ public final class Maps {
             return false;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean isEmpty() {
             return map().isEmpty();
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean remove(@CheckForNull Object o) {
             if (contains(o) && (o instanceof Map.Entry)) {
                 return map().keySet().remove(((Map.Entry) o).getKey());
@@ -2704,7 +2592,7 @@ public final class Maps {
             return false;
         }
 
-        @Override // com.google.common.collect.Sets.ImprovedAbstractSet, java.util.AbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean removeAll(Collection<?> c) {
             try {
                 return super.removeAll((Collection) Preconditions.checkNotNull(c));
@@ -2713,7 +2601,7 @@ public final class Maps {
             }
         }
 
-        @Override // com.google.common.collect.Sets.ImprovedAbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean retainAll(Collection<?> c) {
             try {
                 return super.retainAll((Collection) Preconditions.checkNotNull(c));
@@ -2729,7 +2617,6 @@ public final class Maps {
         }
     }
 
-    /* loaded from: classes4.dex */
     static abstract class DescendingMap<K, V> extends ForwardingMap<K, V> implements NavigableMap<K, V> {
         @CheckForNull
         @LazyInit
@@ -2745,13 +2632,15 @@ public final class Maps {
 
         abstract NavigableMap<K, V> forward();
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // com.google.common.collect.ForwardingMap, com.google.common.collect.ForwardingObject
+        DescendingMap() {
+        }
+
+        @Override
         public final Map<K, V> delegate() {
             return forward();
         }
 
-        @Override // java.util.SortedMap
+        @Override
         public Comparator<? super K> comparator() {
             Comparator<? super K> comparator = this.comparator;
             if (comparator == null) {
@@ -2770,96 +2659,96 @@ public final class Maps {
             return Ordering.from(forward).reverse();
         }
 
-        @Override // java.util.SortedMap
+        @Override
         @ParametricNullness
         public K firstKey() {
             return forward().lastKey();
         }
 
-        @Override // java.util.SortedMap
+        @Override
         @ParametricNullness
         public K lastKey() {
             return forward().firstKey();
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         @CheckForNull
         public Map.Entry<K, V> lowerEntry(@ParametricNullness K key) {
             return forward().higherEntry(key);
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         @CheckForNull
         public K lowerKey(@ParametricNullness K key) {
             return forward().higherKey(key);
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         @CheckForNull
         public Map.Entry<K, V> floorEntry(@ParametricNullness K key) {
             return forward().ceilingEntry(key);
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         @CheckForNull
         public K floorKey(@ParametricNullness K key) {
             return forward().ceilingKey(key);
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         @CheckForNull
         public Map.Entry<K, V> ceilingEntry(@ParametricNullness K key) {
             return forward().floorEntry(key);
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         @CheckForNull
         public K ceilingKey(@ParametricNullness K key) {
             return forward().floorKey(key);
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         @CheckForNull
         public Map.Entry<K, V> higherEntry(@ParametricNullness K key) {
             return forward().lowerEntry(key);
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         @CheckForNull
         public K higherKey(@ParametricNullness K key) {
             return forward().lowerKey(key);
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         @CheckForNull
         public Map.Entry<K, V> firstEntry() {
             return forward().lastEntry();
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         @CheckForNull
         public Map.Entry<K, V> lastEntry() {
             return forward().firstEntry();
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         @CheckForNull
         public Map.Entry<K, V> pollFirstEntry() {
             return forward().pollLastEntry();
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         @CheckForNull
         public Map.Entry<K, V> pollLastEntry() {
             return forward().pollFirstEntry();
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         public NavigableMap<K, V> descendingMap() {
             return forward();
         }
 
-        @Override // com.google.common.collect.ForwardingMap, java.util.Map
+        @Override
         public Set<Map.Entry<K, V>> entrySet() {
             Set<Map.Entry<K, V>> set = this.entrySet;
             if (set == null) {
@@ -2871,25 +2760,25 @@ public final class Maps {
         }
 
         Set<Map.Entry<K, V>> createEntrySet() {
-            return new EntrySet<K, V>() { // from class: com.google.common.collect.Maps.DescendingMap.1EntrySetImpl
-                @Override // com.google.common.collect.Maps.EntrySet
+            return new EntrySet<K, V>() {
+                @Override
                 Map<K, V> map() {
                     return DescendingMap.this;
                 }
 
-                @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+                @Override
                 public Iterator<Map.Entry<K, V>> iterator() {
                     return DescendingMap.this.entryIterator();
                 }
             };
         }
 
-        @Override // com.google.common.collect.ForwardingMap, java.util.Map
+        @Override
         public Set<K> keySet() {
             return navigableKeySet();
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         public NavigableSet<K> navigableKeySet() {
             NavigableSet<K> navigableSet = this.navigableKeySet;
             if (navigableSet == null) {
@@ -2900,54 +2789,53 @@ public final class Maps {
             return navigableSet;
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         public NavigableSet<K> descendingKeySet() {
             return forward().navigableKeySet();
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         public NavigableMap<K, V> subMap(@ParametricNullness K fromKey, boolean fromInclusive, @ParametricNullness K toKey, boolean toInclusive) {
             return forward().subMap(toKey, toInclusive, fromKey, fromInclusive).descendingMap();
         }
 
-        @Override // java.util.NavigableMap, java.util.SortedMap
+        @Override
         public SortedMap<K, V> subMap(@ParametricNullness K fromKey, @ParametricNullness K toKey) {
             return subMap(fromKey, true, toKey, false);
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         public NavigableMap<K, V> headMap(@ParametricNullness K toKey, boolean inclusive) {
             return forward().tailMap(toKey, inclusive).descendingMap();
         }
 
-        @Override // java.util.NavigableMap, java.util.SortedMap
+        @Override
         public SortedMap<K, V> headMap(@ParametricNullness K toKey) {
             return headMap(toKey, false);
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         public NavigableMap<K, V> tailMap(@ParametricNullness K fromKey, boolean inclusive) {
             return forward().headMap(fromKey, inclusive).descendingMap();
         }
 
-        @Override // java.util.NavigableMap, java.util.SortedMap
+        @Override
         public SortedMap<K, V> tailMap(@ParametricNullness K fromKey) {
             return tailMap(fromKey, true);
         }
 
-        @Override // com.google.common.collect.ForwardingMap, java.util.Map, com.google.common.collect.BiMap
+        @Override
         public Collection<V> values() {
             return new Values(this);
         }
 
-        @Override // com.google.common.collect.ForwardingObject
+        @Override
         public String toString() {
             return standardToString();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <E> ImmutableMap<E, Integer> indexMap(Collection<E> list) {
+    static <E> ImmutableMap<E, Integer> indexMap(Collection<E> list) {
         ImmutableMap.Builder builder = new ImmutableMap.Builder(list.size());
         int i = 0;
         for (E e : list) {

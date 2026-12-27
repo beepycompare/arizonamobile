@@ -9,7 +9,6 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
-/* loaded from: classes3.dex */
 final class WebvttSubtitle implements Subtitle {
     private final List<WebvttCueInfo> cueInfos;
     private final long[] cueTimesUs;
@@ -30,7 +29,7 @@ final class WebvttSubtitle implements Subtitle {
         Arrays.sort(copyOf);
     }
 
-    @Override // androidx.media3.extractor.text.Subtitle
+    @Override
     public int getNextEventTimeIndex(long j) {
         int binarySearchCeil = Util.binarySearchCeil(this.sortedCueTimesUs, j, false, false);
         if (binarySearchCeil < this.sortedCueTimesUs.length) {
@@ -39,19 +38,19 @@ final class WebvttSubtitle implements Subtitle {
         return -1;
     }
 
-    @Override // androidx.media3.extractor.text.Subtitle
+    @Override
     public int getEventTimeCount() {
         return this.sortedCueTimesUs.length;
     }
 
-    @Override // androidx.media3.extractor.text.Subtitle
+    @Override
     public long getEventTime(int i) {
         Preconditions.checkArgument(i >= 0);
         Preconditions.checkArgument(i < this.sortedCueTimesUs.length);
         return this.sortedCueTimesUs[i];
     }
 
-    @Override // androidx.media3.extractor.text.Subtitle
+    @Override
     public List<Cue> getCues(long j) {
         ArrayList arrayList = new ArrayList();
         ArrayList arrayList2 = new ArrayList();
@@ -67,8 +66,8 @@ final class WebvttSubtitle implements Subtitle {
                 }
             }
         }
-        Collections.sort(arrayList2, new Comparator() { // from class: androidx.media3.extractor.text.webvtt.WebvttSubtitle$$ExternalSyntheticLambda0
-            @Override // java.util.Comparator
+        Collections.sort(arrayList2, new Comparator() {
+            @Override
             public final int compare(Object obj, Object obj2) {
                 int compare;
                 compare = Long.compare(((WebvttCueInfo) obj).startTimeUs, ((WebvttCueInfo) obj2).startTimeUs);

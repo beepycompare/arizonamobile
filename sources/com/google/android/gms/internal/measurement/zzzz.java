@@ -6,14 +6,10 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
-public final class zzzz extends zzaaa {
+final class zzzz extends zzaaa {
     private final Map zza;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public /* synthetic */ zzzz(zzzj zzzjVar, zzzj zzzjVar2, byte[] bArr) {
+    zzzz(zzzj zzzjVar, zzzj zzzjVar2, byte[] bArr) {
         super(null);
         LinkedHashMap linkedHashMap = new LinkedHashMap();
         zzd(linkedHashMap, zzzjVar);
@@ -43,7 +39,7 @@ public final class zzzz extends zzaaa {
         }
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzaaa
+    @Override
     public final void zza(zzzq zzzqVar, Object obj) {
         for (Map.Entry entry : this.zza.entrySet()) {
             zzyl zzylVar = (zzyl) entry.getKey();
@@ -56,12 +52,12 @@ public final class zzzz extends zzaaa {
         }
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzaaa
+    @Override
     public final int zzb() {
         return this.zza.size();
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzaaa
+    @Override
     public final Set zzc() {
         return this.zza.keySet();
     }

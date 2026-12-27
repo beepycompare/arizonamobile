@@ -14,38 +14,32 @@ import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function4;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: AnchoredDraggable.kt */
 @Metadata(d1 = {"\u0000\u0006\n\u0000\n\u0002\u0010\u0002\u0010\u0000\u001a\u00020\u0001H\n"}, d2 = {"<anonymous>", ""}, k = 3, mv = {2, 0, 0}, xi = 48)
 @DebugMetadata(c = "androidx.compose.material3.internal.AnchoredDraggableState$anchoredDrag$4", f = "AnchoredDraggable.kt", i = {}, l = {566}, m = "invokeSuspend", n = {}, s = {})
-/* loaded from: classes.dex */
-public final class AnchoredDraggableState$anchoredDrag$4 extends SuspendLambda implements Function1<Continuation<? super Unit>, Object> {
-    final /* synthetic */ Function4<AnchoredDragScope, DraggableAnchors<T>, T, Continuation<? super Unit>, Object> $block;
-    final /* synthetic */ T $targetValue;
+final class AnchoredDraggableState$anchoredDrag$4 extends SuspendLambda implements Function1<Continuation<? super Unit>, Object> {
+    final Function4<AnchoredDragScope, DraggableAnchors<T>, T, Continuation<? super Unit>, Object> $block;
+    final T $targetValue;
     int label;
-    final /* synthetic */ AnchoredDraggableState<T> this$0;
+    final AnchoredDraggableState<T> this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public AnchoredDraggableState$anchoredDrag$4(AnchoredDraggableState<T> anchoredDraggableState, T t, Function4<? super AnchoredDragScope, ? super DraggableAnchors<T>, ? super T, ? super Continuation<? super Unit>, ? extends Object> function4, Continuation<? super AnchoredDraggableState$anchoredDrag$4> continuation) {
+    AnchoredDraggableState$anchoredDrag$4(AnchoredDraggableState<T> anchoredDraggableState, T t, Function4<? super AnchoredDragScope, ? super DraggableAnchors<T>, ? super T, ? super Continuation<? super Unit>, ? extends Object> function4, Continuation<? super AnchoredDraggableState$anchoredDrag$4> continuation) {
         super(1, continuation);
         this.this$0 = anchoredDraggableState;
         this.$targetValue = t;
         this.$block = function4;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Continuation<?> continuation) {
         return new AnchoredDraggableState$anchoredDrag$4(this.this$0, this.$targetValue, this.$block, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function1
+    @Override
     public final Object invoke(Continuation<? super Unit> continuation) {
         return ((AnchoredDraggableState$anchoredDrag$4) create(continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         Object restartable;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
@@ -55,8 +49,8 @@ public final class AnchoredDraggableState$anchoredDrag$4 extends SuspendLambda i
             this.this$0.setDragTarget(this.$targetValue);
             final AnchoredDraggableState<T> anchoredDraggableState = this.this$0;
             this.label = 1;
-            restartable = AnchoredDraggableKt.restartable(new Function0() { // from class: androidx.compose.material3.internal.AnchoredDraggableState$anchoredDrag$4$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function0
+            restartable = AnchoredDraggableKt.restartable(new Function0() {
+                @Override
                 public final Object invoke() {
                     Pair pair;
                     pair = TuplesKt.to(r0.getAnchors(), AnchoredDraggableState.this.getTargetValue());
@@ -74,36 +68,29 @@ public final class AnchoredDraggableState$anchoredDrag$4 extends SuspendLambda i
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX INFO: Add missing generic type declarations: [T] */
-    /* compiled from: AnchoredDraggable.kt */
     @Metadata(d1 = {"\u0000\u0012\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u00022\u0018\u0010\u0003\u001a\u0014\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\u00020\u0005\u0012\u0004\u0012\u0002H\u00020\u0004H\n"}, d2 = {"<anonymous>", "", ExifInterface.GPS_DIRECTION_TRUE, "<destruct>", "Lkotlin/Pair;", "Landroidx/compose/material3/internal/DraggableAnchors;"}, k = 3, mv = {2, 0, 0}, xi = 48)
     @DebugMetadata(c = "androidx.compose.material3.internal.AnchoredDraggableState$anchoredDrag$4$2", f = "AnchoredDraggable.kt", i = {}, l = {568}, m = "invokeSuspend", n = {}, s = {})
-    /* renamed from: androidx.compose.material3.internal.AnchoredDraggableState$anchoredDrag$4$2  reason: invalid class name */
-    /* loaded from: classes.dex */
-    public static final class AnonymousClass2<T> extends SuspendLambda implements Function2<Pair<? extends DraggableAnchors<T>, ? extends T>, Continuation<? super Unit>, Object> {
-        final /* synthetic */ Function4<AnchoredDragScope, DraggableAnchors<T>, T, Continuation<? super Unit>, Object> $block;
-        /* synthetic */ Object L$0;
+    static final class AnonymousClass2<T> extends SuspendLambda implements Function2<Pair<? extends DraggableAnchors<T>, ? extends T>, Continuation<? super Unit>, Object> {
+        final Function4<AnchoredDragScope, DraggableAnchors<T>, T, Continuation<? super Unit>, Object> $block;
+        Object L$0;
         int label;
-        final /* synthetic */ AnchoredDraggableState<T> this$0;
+        final AnchoredDraggableState<T> this$0;
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        /* JADX WARN: Multi-variable type inference failed */
         AnonymousClass2(Function4<? super AnchoredDragScope, ? super DraggableAnchors<T>, ? super T, ? super Continuation<? super Unit>, ? extends Object> function4, AnchoredDraggableState<T> anchoredDraggableState, Continuation<? super AnonymousClass2> continuation) {
             super(2, continuation);
             this.$block = function4;
             this.this$0 = anchoredDraggableState;
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
             AnonymousClass2 anonymousClass2 = new AnonymousClass2(this.$block, this.this$0, continuation);
             anonymousClass2.L$0 = obj;
             return anonymousClass2;
         }
 
-        @Override // kotlin.jvm.functions.Function2
-        public /* bridge */ /* synthetic */ Object invoke(Object obj, Continuation<? super Unit> continuation) {
+        @Override
+        public Object invoke(Object obj, Continuation<? super Unit> continuation) {
             return invoke((Pair) ((Pair) obj), continuation);
         }
 
@@ -111,8 +98,7 @@ public final class AnchoredDraggableState$anchoredDrag$4 extends SuspendLambda i
             return ((AnonymousClass2) create(pair, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         public final Object invokeSuspend(Object obj) {
             AnchoredDragScope anchoredDragScope;
             Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();

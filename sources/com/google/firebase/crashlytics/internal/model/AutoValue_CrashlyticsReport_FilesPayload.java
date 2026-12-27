@@ -2,7 +2,6 @@ package com.google.firebase.crashlytics.internal.model;
 
 import com.google.firebase.crashlytics.internal.model.CrashlyticsReport;
 import java.util.List;
-/* loaded from: classes4.dex */
 final class AutoValue_CrashlyticsReport_FilesPayload extends CrashlyticsReport.FilesPayload {
     private final List<CrashlyticsReport.FilesPayload.File> files;
     private final String orgId;
@@ -12,12 +11,12 @@ final class AutoValue_CrashlyticsReport_FilesPayload extends CrashlyticsReport.F
         this.orgId = str;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.FilesPayload
+    @Override
     public List<CrashlyticsReport.FilesPayload.File> getFiles() {
         return this.files;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.FilesPayload
+    @Override
     public String getOrgId() {
         return this.orgId;
     }
@@ -46,19 +45,16 @@ final class AutoValue_CrashlyticsReport_FilesPayload extends CrashlyticsReport.F
         return (str == null ? 0 : str.hashCode()) ^ hashCode;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.FilesPayload
+    @Override
     CrashlyticsReport.FilesPayload.Builder toBuilder() {
         return new Builder(this);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class Builder extends CrashlyticsReport.FilesPayload.Builder {
+    static final class Builder extends CrashlyticsReport.FilesPayload.Builder {
         private List<CrashlyticsReport.FilesPayload.File> files;
         private String orgId;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public Builder() {
+        Builder() {
         }
 
         private Builder(CrashlyticsReport.FilesPayload filesPayload) {
@@ -66,7 +62,7 @@ final class AutoValue_CrashlyticsReport_FilesPayload extends CrashlyticsReport.F
             this.orgId = filesPayload.getOrgId();
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.FilesPayload.Builder
+        @Override
         public CrashlyticsReport.FilesPayload.Builder setFiles(List<CrashlyticsReport.FilesPayload.File> list) {
             if (list == null) {
                 throw new NullPointerException("Null files");
@@ -75,13 +71,13 @@ final class AutoValue_CrashlyticsReport_FilesPayload extends CrashlyticsReport.F
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.FilesPayload.Builder
+        @Override
         public CrashlyticsReport.FilesPayload.Builder setOrgId(String str) {
             this.orgId = str;
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.FilesPayload.Builder
+        @Override
         public CrashlyticsReport.FilesPayload build() {
             if (this.files == null) {
                 throw new IllegalStateException("Missing required properties: files");

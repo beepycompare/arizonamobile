@@ -4,7 +4,6 @@ import androidx.collection.LongList;
 import androidx.collection.MutableIntList;
 import androidx.collection.MutableIntSet;
 import androidx.collection.MutableObjectList;
-import androidx.compose.foundation.layout.GridFlow;
 import androidx.compose.runtime.Applier;
 import androidx.compose.runtime.ComposablesKt;
 import androidx.compose.runtime.Composer;
@@ -13,10 +12,8 @@ import androidx.compose.runtime.CompositionLocalMap;
 import androidx.compose.runtime.SnapshotStateKt;
 import androidx.compose.runtime.State;
 import androidx.compose.runtime.Updater;
-import androidx.compose.ui.Alignment;
 import androidx.compose.ui.ComposedModifierKt;
 import androidx.compose.ui.Modifier;
-import androidx.compose.ui.layout.Measurable;
 import androidx.compose.ui.layout.Placeable;
 import androidx.compose.ui.node.ComposeUiNode;
 import androidx.compose.ui.unit.Constraints;
@@ -28,7 +25,6 @@ import androidx.compose.ui.unit.IntSize;
 import androidx.compose.ui.unit.LayoutDirection;
 import androidx.exifinterface.media.ExifInterface;
 import com.google.firebase.analytics.FirebaseAnalytics;
-import java.util.List;
 import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function0;
@@ -38,13 +34,11 @@ import kotlin.math.MathKt;
 import kotlin.ranges.IntRange;
 import kotlin.ranges.RangesKt;
 import kotlin.text.StringsKt;
-/* compiled from: Grid.kt */
 @Metadata(d1 = {"\u0000Â\u0001\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0011\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0010\u0015\n\u0002\b\u000b\n\u0002\u0010\u0007\n\u0002\b\u0007\n\u0002\u0010\t\n\u0002\b\u0004\n\u0002\u0010\u000b\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0003\u001aQ\u0010\u0000\u001a\u00020\u00012\u0019\b\b\u0010\u0002\u001a\u0013\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00010\u0003¢\u0006\u0002\b\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u00072\u001c\u0010\b\u001a\u0018\u0012\u0004\u0012\u00020\t\u0012\u0004\u0012\u00020\u00010\u0003¢\u0006\u0002\b\n¢\u0006\u0002\b\u0005H\u0087\b¢\u0006\u0002\u0010\u000b\u001a%\u0010\f\u001a\u00020\u0001*\u00020\u00042\u0012\u0010\r\u001a\n\u0012\u0006\b\u0001\u0012\u00020\u000f0\u000e\"\u00020\u000fH\u0007¢\u0006\u0002\u0010\u0010\u001a%\u0010\u0011\u001a\u00020\u0001*\u00020\u00042\u0012\u0010\r\u001a\n\u0012\u0006\b\u0001\u0012\u00020\u000f0\u000e\"\u00020\u000fH\u0007¢\u0006\u0002\u0010\u0010\u001a5\u0010\u0012\u001a\u00020\u00132\f\u0010\u0014\u001a\b\u0012\u0004\u0012\u00020\u00160\u00152\u0006\u0010\u0017\u001a\u00020\u00182\u0006\u0010\u0019\u001a\u00020\u00182\u0006\u0010\u001a\u001a\u00020\u001bH\u0002¢\u0006\u0004\b\u001c\u0010\u001d\u001a\u0018\u0010\u001e\u001a\u00020\u001f2\u0006\u0010 \u001a\u00020\u001f2\u0006\u0010!\u001a\u00020\u001fH\u0002\u001a]\u0010\"\u001a\u00020#2\u0006\u0010$\u001a\u00020%2\f\u0010&\u001a\b\u0012\u0004\u0012\u00020(0'2\u0006\u0010\u0017\u001a\u00020\u00182\u0006\u0010\u0019\u001a\u00020\u00182\u0006\u0010)\u001a\u00020\u001f2\u0006\u0010*\u001a\u00020\u001f2\u0006\u0010+\u001a\u00020,2\u0006\u0010-\u001a\u00020.2\u0006\u0010/\u001a\u00020.H\u0002¢\u0006\u0004\b0\u00101\u001ak\u00102\u001a\u00020\u001f2\u0006\u0010$\u001a\u00020%2\u0006\u00103\u001a\u00020\u00182\u0006\u00104\u001a\u00020\u001f2\u0006\u00105\u001a\u00020\u001f2\u0006\u00106\u001a\u0002072\u0014\u00108\u001a\u0010\u0012\f\u0012\n\u0012\u0004\u0012\u00020(\u0018\u00010'0\u000e2\u0006\u0010+\u001a\u00020,2\f\u0010&\u001a\b\u0012\u0004\u0012\u00020(0'2\u0006\u0010-\u001a\u00020\u001fH\u0002¢\u0006\u0004\b9\u0010:\u001as\u0010;\u001a\u00020\u001f2\u0006\u0010$\u001a\u00020%2\u0006\u00103\u001a\u00020\u00182\u0006\u00104\u001a\u00020\u001f2\u0006\u00105\u001a\u00020\u001f2\u0006\u00106\u001a\u0002072\u0014\u0010<\u001a\u0010\u0012\f\u0012\n\u0012\u0004\u0012\u00020(\u0018\u00010'0\u000e2\u0006\u0010+\u001a\u00020,2\u0006\u0010=\u001a\u0002072\f\u0010&\u001a\b\u0012\u0004\u0012\u00020(0'2\u0006\u0010/\u001a\u00020\u001fH\u0002¢\u0006\u0004\b>\u0010?\u001a0\u0010@\u001a\u00020\u001f2\u0006\u00106\u001a\u0002072\u0006\u0010A\u001a\u00020\u001f2\u0006\u0010B\u001a\u00020C2\u0006\u00104\u001a\u00020\u001f2\u0006\u00103\u001a\u00020\u0018H\u0002\u001a\u0018\u0010D\u001a\u00020\u001f2\u000e\u0010E\u001a\n\u0012\u0004\u0012\u00020(\u0018\u00010'H\u0002\u001a\u0018\u0010F\u001a\u00020\u001f2\u000e\u0010E\u001a\n\u0012\u0004\u0012\u00020(\u0018\u00010'H\u0002\u001a(\u0010G\u001a\u00020\u001f2\u000e\u0010E\u001a\n\u0012\u0004\u0012\u00020(\u0018\u00010'2\u0006\u0010=\u001a\u0002072\u0006\u0010H\u001a\u00020\u001fH\u0002\u001a(\u0010I\u001a\u00020\u001f2\u000e\u0010E\u001a\n\u0012\u0004\u0012\u00020(\u0018\u00010'2\u0006\u0010=\u001a\u0002072\u0006\u0010H\u001a\u00020\u001fH\u0002\u001a\u0018\u0010J\u001a\u00020K2\u000e\u0010E\u001a\n\u0012\u0004\u0012\u00020(\u0018\u00010'H\u0002\u001a(\u0010L\u001a\u00020K2\u000e\u0010E\u001a\n\u0012\u0004\u0012\u00020(\u0018\u00010'2\u0006\u0010=\u001a\u0002072\u0006\u0010H\u001a\u00020\u001fH\u0002\u001aO\u0010M\u001a\u00020\u00012\u0006\u00103\u001a\u00020\u00182\u0006\u0010N\u001a\u0002072\f\u0010&\u001a\b\u0012\u0004\u0012\u00020(0'2\u0006\u0010O\u001a\u00020P2\u0006\u0010+\u001a\u00020,2\b\u0010Q\u001a\u0004\u0018\u0001072\u0006\u0010R\u001a\u00020\u001fH\u0002¢\u0006\u0004\bS\u0010T\u001a(\u0010U\u001a\u00020\u00012\u0006\u0010V\u001a\u00020W2\u0006\u00106\u001a\u0002072\u0006\u0010X\u001a\u0002072\u0006\u00105\u001a\u00020\u001fH\u0002\u001a&\u0010Y\u001a\u00020\u00012\f\u0010&\u001a\b\u0012\u0004\u0012\u00020(0'2\u0006\u0010Z\u001a\u00020#2\u0006\u0010[\u001a\u00020\\H\u0002\u001a\u0018\u0010]\u001a\u0002072\u0006\u0010N\u001a\u0002072\u0006\u0010^\u001a\u00020\u001fH\u0002\u001a\"\u0010_\u001a\u0002H`\"\u0004\b\u0000\u0010`2\f\u0010a\u001a\b\u0012\u0004\u0012\u0002H`0bH\u0082\b¢\u0006\u0002\u0010c\"\u0016\u0010d\u001a\u00020e8\u0000X\u0081T¢\u0006\b\n\u0000\u0012\u0004\bf\u0010g¨\u0006h"}, d2 = {"Grid", "", "config", "Lkotlin/Function1;", "Landroidx/compose/foundation/layout/GridConfigurationScope;", "Lkotlin/ExtensionFunctionType;", "modifier", "Landroidx/compose/ui/Modifier;", FirebaseAnalytics.Param.CONTENT, "Landroidx/compose/foundation/layout/GridScope;", "Landroidx/compose/runtime/Composable;", "(Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V", "columns", "specs", "", "Landroidx/compose/foundation/layout/GridTrackSpec;", "(Landroidx/compose/foundation/layout/GridConfigurationScope;[Landroidx/compose/foundation/layout/GridTrackSpec;)V", "rows", "resolveGridItemIndices", "Landroidx/compose/foundation/layout/ResolvedGridItemIndicesResult;", "measurables", "", "Landroidx/compose/ui/layout/Measurable;", "columnSpecs", "Landroidx/collection/LongList;", "rowSpecs", "flow", "Landroidx/compose/foundation/layout/GridFlow;", "resolveGridItemIndices-pclAfdo", "(Ljava/util/List;Landroidx/collection/LongList;Landroidx/collection/LongList;I)Landroidx/compose/foundation/layout/ResolvedGridItemIndicesResult;", "resolveToZeroBasedIndex", "", FirebaseAnalytics.Param.INDEX, "maxCount", "calculateGridTrackSizes", "Landroidx/compose/foundation/layout/GridTrackSizes;", "density", "Landroidx/compose/ui/unit/Density;", "gridItems", "Landroidx/collection/MutableObjectList;", "Landroidx/compose/foundation/layout/GridItem;", "totalColCount", "totalRowCount", "constraints", "Landroidx/compose/ui/unit/Constraints;", "columnGap", "Landroidx/compose/ui/unit/Dp;", "rowGap", "calculateGridTrackSizes-cMe430U", "(Landroidx/compose/ui/unit/Density;Landroidx/collection/MutableObjectList;Landroidx/collection/LongList;Landroidx/collection/LongList;IIJFF)Landroidx/compose/foundation/layout/GridTrackSizes;", "calculateColumnWidths", "explicitSpecs", "totalCount", "availableSpace", "outSizes", "", "itemsByColumn", "calculateColumnWidths-O3s9Psw", "(Landroidx/compose/ui/unit/Density;Landroidx/collection/LongList;II[I[Landroidx/collection/MutableObjectList;JLandroidx/collection/MutableObjectList;I)I", "calculateRowHeights", "itemsByRow", "columnWidths", "calculateRowHeights-ESwBiLc", "(Landroidx/compose/ui/unit/Density;Landroidx/collection/LongList;II[I[Landroidx/collection/MutableObjectList;J[ILandroidx/collection/MutableObjectList;I)I", "distributeFlexSpaceAndGetTotal", "availableTrackSpace", "totalFlex", "", "calculateMaxIntrinsicWidth", "items", "calculateMinIntrinsicWidth", "calculateMaxIntrinsicHeight", "fallbackWidth", "calculateMinIntrinsicHeight", "calculateMinMaxIntrinsicWidth", "", "calculateMinMaxIntrinsicHeight", "distributeSpanningSpace", "sizes", "isRowAxis", "", "crossAxisSizes", "gap", "distributeSpanningSpace-WeOhcdQ", "(Landroidx/collection/LongList;[ILandroidx/collection/MutableObjectList;ZJ[II)V", "expandAutoTracks", "autoTrackIndices", "Landroidx/collection/MutableIntList;", "maxSizes", "measureItems", "trackSizes", "layoutDirection", "Landroidx/compose/ui/unit/LayoutDirection;", "calculateTrackOffsets", "gapPx", "wrapIntrinsicException", ExifInterface.GPS_DIRECTION_TRUE, "block", "Lkotlin/Function0;", "(Lkotlin/jvm/functions/Function0;)Ljava/lang/Object;", "SubcomposeLayoutIntrinsicErrorMessage", "", "getSubcomposeLayoutIntrinsicErrorMessage$annotations", "()V", "foundation-layout"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class GridKt {
     public static final String SubcomposeLayoutIntrinsicErrorMessage = "Grid intrinsic measurement failed because a SubcomposeLayout (e.g., LazyColumn or LazyRow) was placed inside a track that queries its intrinsic measurements (like `Auto` or `Flex`).\n\nTo fix this, change the track definition to `GridTrackSize.MinMax(min = 0.dp, max = 1.fr)` (or your desired flex weight for max) to explicitly set a minimum base size and bypass the intrinsic measurement pass.";
 
-    public static /* synthetic */ void getSubcomposeLayoutIntrinsicErrorMessage$annotations() {
+    public static void getSubcomposeLayoutIntrinsicErrorMessage$annotations() {
     }
 
     private static final int resolveGridItemIndices_pclAfdo$packCoordinate(int i, int i2) {
@@ -125,196 +119,16 @@ public final class GridKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* JADX WARN: Removed duplicated region for block: B:119:0x0115 A[SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:72:0x0118  */
-    /* JADX WARN: Removed duplicated region for block: B:93:0x019b  */
-    /* JADX WARN: Removed duplicated region for block: B:94:0x019f  */
-    /* renamed from: resolveGridItemIndices-pclAfdo  reason: not valid java name */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final ResolvedGridItemIndicesResult m977resolveGridItemIndicespclAfdo(List<? extends Measurable> list, LongList longList, LongList longList2, int i) {
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        List<? extends Measurable> list2 = list;
-        MutableObjectList mutableObjectList = new MutableObjectList(list2.size());
-        int i9 = 0;
-        int i10 = 1;
-        GridItemNode gridItemNode = null;
-        MutableIntSet mutableIntSet = new MutableIntSet(0, 1, null);
-        int i11 = longList._size;
-        int i12 = longList2._size;
-        int size = list2.size();
-        int i13 = 0;
-        int i14 = 0;
-        int i15 = 0;
-        int i16 = i11;
-        int i17 = i12;
-        while (i13 < size) {
-            Measurable measurable = list2.get(i13);
-            Object parentData = measurable.getParentData();
-            int i18 = i10;
-            GridItemNode gridItemNode2 = parentData instanceof GridItemNode ? (GridItemNode) parentData : gridItemNode;
-            int rowSpan = gridItemNode2 != null ? gridItemNode2.getRowSpan() : i18;
-            int columnSpan = gridItemNode2 != null ? gridItemNode2.getColumnSpan() : i18;
-            if (gridItemNode2 != null) {
-                i2 = i9;
-                i9 = gridItemNode2.getRow();
-            } else {
-                i2 = i9;
-            }
-            int resolveToZeroBasedIndex = resolveToZeroBasedIndex(i9, i12);
-            int resolveToZeroBasedIndex2 = resolveToZeroBasedIndex(gridItemNode2 != null ? gridItemNode2.getColumn() : i2, i11);
-            int i19 = size;
-            if (resolveToZeroBasedIndex == -1 || resolveToZeroBasedIndex2 == -1) {
-                i3 = i13;
-                int i20 = 1000;
-                if (resolveToZeroBasedIndex != -1) {
-                    GridFlow.Companion companion = GridFlow.Companion;
-                    for (int i21 = (GridFlow.m963equalsimpl0(i, GridFlow.m961constructorimpl(i2)) && resolveToZeroBasedIndex == i14) ? i15 : i2; i21 < 1000; i21++) {
-                        if (!resolveGridItemIndices_pclAfdo$isAreaOccupied(mutableIntSet, resolveToZeroBasedIndex, i21, rowSpan, columnSpan)) {
-                            i5 = i14;
-                            i7 = i2;
-                            i6 = i21;
-                            i4 = resolveToZeroBasedIndex;
-                            break;
-                        }
-                    }
-                    i4 = resolveToZeroBasedIndex;
-                    i5 = i14;
-                    i7 = i2;
-                    i6 = -1;
-                } else if (resolveToZeroBasedIndex2 != -1) {
-                    GridFlow.Companion companion2 = GridFlow.Companion;
-                    i4 = (GridFlow.m963equalsimpl0(i, GridFlow.m961constructorimpl(i18)) && resolveToZeroBasedIndex2 == i15) ? i14 : i2;
-                    while (i4 < 1000) {
-                        if (resolveGridItemIndices_pclAfdo$isAreaOccupied(mutableIntSet, i4, resolveToZeroBasedIndex2, rowSpan, columnSpan)) {
-                            i4++;
-                        }
-                    }
-                    i5 = i14;
-                    i7 = i2;
-                    i4 = -1;
-                    i6 = resolveToZeroBasedIndex2;
-                } else {
-                    i4 = i14;
-                    i5 = i4;
-                    i6 = i15;
-                    while (i4 < i20 && i6 < i20) {
-                        GridFlow.Companion companion3 = GridFlow.Companion;
-                        if (GridFlow.m963equalsimpl0(i, GridFlow.m961constructorimpl(i2))) {
-                            if (i11 > 0 && i6 + columnSpan > i11 && i6 > 0) {
-                                i4++;
-                                i6 = i2;
-                                i20 = 1000;
-                            }
-                            if (resolveGridItemIndices_pclAfdo$isAreaOccupied(mutableIntSet, i4, i6, rowSpan, columnSpan)) {
-                                i7 = i2;
-                                break;
-                            }
-                            GridFlow.Companion companion4 = GridFlow.Companion;
-                            if (GridFlow.m963equalsimpl0(i, GridFlow.m961constructorimpl(i2))) {
-                                i6++;
-                                i20 = 1000;
-                                if (i6 > 1000) {
-                                    i4++;
-                                    i6 = i2;
-                                }
-                            } else {
-                                i20 = 1000;
-                                i4++;
-                                if (i4 > 1000) {
-                                    i6++;
-                                    i4 = i2;
-                                }
-                            }
-                        } else {
-                            if (i12 > 0 && i4 + rowSpan > i12 && i4 > 0) {
-                                i6++;
-                                i4 = i2;
-                                i20 = 1000;
-                            }
-                            if (resolveGridItemIndices_pclAfdo$isAreaOccupied(mutableIntSet, i4, i6, rowSpan, columnSpan)) {
-                            }
-                        }
-                    }
-                    i7 = i2;
-                    i4 = -1;
-                    i6 = -1;
-                }
-                int max = Math.max(i7, i4);
-                int max2 = Math.max(i7, i6);
-                resolveGridItemIndices_pclAfdo$markAreaOccupied(mutableIntSet, max, max2, rowSpan, columnSpan);
-                if (gridItemNode2 != null || (r10 = gridItemNode2.getAlignment()) == null) {
-                    Alignment topStart = Alignment.Companion.getTopStart();
-                }
-                int i22 = rowSpan;
-                int i23 = columnSpan;
-                mutableObjectList.add(new GridItem(measurable, max, max2, i22, i23, topStart, null, 0, 0, 448, null));
-                int i24 = max + i22;
-                i17 = Math.max(i17, i24);
-                int i25 = max2 + i23;
-                i16 = Math.max(i16, i25);
-                if (resolveToZeroBasedIndex != -1 || resolveToZeroBasedIndex2 == -1) {
-                    GridFlow.Companion companion5 = GridFlow.Companion;
-                    i8 = 0;
-                    if (GridFlow.m963equalsimpl0(i, GridFlow.m961constructorimpl(0))) {
-                        i14 = i24;
-                        i15 = max2;
-                    } else {
-                        i15 = i25;
-                        i14 = max;
-                    }
-                } else {
-                    i14 = i5;
-                    i8 = 0;
-                }
-                i13 = i3 + 1;
-                list2 = list;
-                size = i19;
-                i10 = i18;
-                i9 = i8;
-                gridItemNode = null;
-            } else {
-                i4 = resolveToZeroBasedIndex;
-                i3 = i13;
-            }
-            i5 = i14;
-            i7 = i2;
-            i6 = resolveToZeroBasedIndex2;
-            int max3 = Math.max(i7, i4);
-            int max22 = Math.max(i7, i6);
-            resolveGridItemIndices_pclAfdo$markAreaOccupied(mutableIntSet, max3, max22, rowSpan, columnSpan);
-            if (gridItemNode2 != null) {
-            }
-            Alignment topStart2 = Alignment.Companion.getTopStart();
-            int i222 = rowSpan;
-            int i232 = columnSpan;
-            mutableObjectList.add(new GridItem(measurable, max3, max22, i222, i232, topStart2, null, 0, 0, 448, null));
-            int i242 = max3 + i222;
-            i17 = Math.max(i17, i242);
-            int i252 = max22 + i232;
-            i16 = Math.max(i16, i252);
-            if (resolveToZeroBasedIndex != -1) {
-            }
-            GridFlow.Companion companion52 = GridFlow.Companion;
-            i8 = 0;
-            if (GridFlow.m963equalsimpl0(i, GridFlow.m961constructorimpl(0))) {
-            }
-            i13 = i3 + 1;
-            list2 = list;
-            size = i19;
-            i10 = i18;
-            i9 = i8;
-            gridItemNode = null;
-        }
-        return new ResolvedGridItemIndicesResult(mutableObjectList, IntSize.m8326constructorimpl((i16 << 32) | (i17 & 4294967295L)), null);
+    public static final androidx.compose.foundation.layout.ResolvedGridItemIndicesResult m977resolveGridItemIndicespclAfdo(java.util.List<? extends androidx.compose.ui.layout.Measurable> r31, androidx.collection.LongList r32, androidx.collection.LongList r33, int r34) {
+        /*
+            Method dump skipped, instructions count: 454
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.foundation.layout.GridKt.m977resolveGridItemIndicespclAfdo(java.util.List, androidx.collection.LongList, androidx.collection.LongList, int):androidx.compose.foundation.layout.ResolvedGridItemIndicesResult");
     }
 
     private static final boolean resolveGridItemIndices_pclAfdo$isAreaOccupied(MutableIntSet mutableIntSet, int i, int i2, int i3, int i4) {
@@ -345,8 +159,6 @@ public final class GridKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: calculateGridTrackSizes-cMe430U  reason: not valid java name */
     public static final GridTrackSizes m974calculateGridTrackSizescMe430U(Density density, MutableObjectList<GridItem> mutableObjectList, LongList longList, LongList longList2, int i, int i2, long j, float f, float f2) {
         int mo428roundToPx0680j_4 = density.mo428roundToPx0680j_4(f);
         int mo428roundToPx0680j_42 = density.mo428roundToPx0680j_4(f2);
@@ -379,7 +191,6 @@ public final class GridKt {
         return new GridTrackSizes(iArr, iArr2, m973calculateColumnWidthsO3s9Psw(density, longList, i, Constraints.m8113getMaxWidthimpl(j), iArr, mutableObjectListArr, j, mutableObjectList, mo428roundToPx0680j_4) + (Math.max(0, i - 1) * mo428roundToPx0680j_4), m975calculateRowHeightsESwBiLc(density, longList2, i2, Constraints.m8112getMaxHeightimpl(j), iArr2, mutableObjectListArr2, j, iArr, mutableObjectList, mo428roundToPx0680j_42) + (Math.max(0, i2 - 1) * mo428roundToPx0680j_42), mo428roundToPx0680j_4, mo428roundToPx0680j_42);
     }
 
-    /* renamed from: calculateColumnWidths-O3s9Psw  reason: not valid java name */
     private static final int m973calculateColumnWidthsO3s9Psw(Density density, LongList longList, int i, int i2, int[] iArr, MutableObjectList<GridItem>[] mutableObjectListArr, long j, MutableObjectList<GridItem> mutableObjectList, int i3) {
         long m996getAutoeyNpfc4;
         int mo428roundToPx0680j_4;
@@ -447,7 +258,6 @@ public final class GridKt {
         return distributeFlexSpaceAndGetTotal(iArr, coerceAtLeast, f, i, longList);
     }
 
-    /* renamed from: calculateRowHeights-ESwBiLc  reason: not valid java name */
     private static final int m975calculateRowHeightsESwBiLc(Density density, LongList longList, int i, int i2, int[] iArr, MutableObjectList<GridItem>[] mutableObjectListArr, long j, int[] iArr2, MutableObjectList<GridItem> mutableObjectList, int i3) {
         long m996getAutoeyNpfc4;
         int mo428roundToPx0680j_4;
@@ -752,7 +562,6 @@ public final class GridKt {
         return (i3 << 32) | (i4 & 4294967295L);
     }
 
-    /* renamed from: distributeSpanningSpace-WeOhcdQ  reason: not valid java name */
     private static final void m976distributeSpanningSpaceWeOhcdQ(LongList longList, int[] iArr, MutableObjectList<GridItem> mutableObjectList, boolean z, long j, int[] iArr2, int i) {
         int maxIntrinsicWidth;
         long m996getAutoeyNpfc4;
@@ -895,7 +704,6 @@ public final class GridKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void measureItems(MutableObjectList<GridItem> mutableObjectList, GridTrackSizes gridTrackSizes, LayoutDirection layoutDirection) {
         int length = gridTrackSizes.getRowHeights().length;
         int length2 = gridTrackSizes.getColumnWidths().length;
@@ -936,7 +744,6 @@ public final class GridKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final int[] calculateTrackOffsets(int[] iArr, int i) {
         int[] iArr2 = new int[iArr.length];
         int length = iArr.length;

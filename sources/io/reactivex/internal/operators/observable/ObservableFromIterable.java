@@ -7,7 +7,6 @@ import io.reactivex.internal.disposables.EmptyDisposable;
 import io.reactivex.internal.functions.ObjectHelper;
 import io.reactivex.internal.observers.BasicQueueDisposable;
 import java.util.Iterator;
-/* loaded from: classes5.dex */
 public final class ObservableFromIterable<T> extends Observable<T> {
     final Iterable<? extends T> source;
 
@@ -15,7 +14,7 @@ public final class ObservableFromIterable<T> extends Observable<T> {
         this.source = iterable;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     public void subscribeActual(Observer<? super T> observer) {
         try {
             Iterator<? extends T> it = this.source.iterator();
@@ -40,7 +39,6 @@ public final class ObservableFromIterable<T> extends Observable<T> {
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class FromIterableDisposable<T> extends BasicQueueDisposable<T> {
         boolean checkNext;
         volatile boolean disposed;
@@ -82,7 +80,7 @@ public final class ObservableFromIterable<T> extends Observable<T> {
             }
         }
 
-        @Override // io.reactivex.internal.fuseable.QueueFuseable
+        @Override
         public int requestFusion(int i) {
             if ((i & 1) != 0) {
                 this.fusionMode = true;
@@ -91,7 +89,7 @@ public final class ObservableFromIterable<T> extends Observable<T> {
             return 0;
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public T poll() {
             if (this.done) {
                 return null;
@@ -107,22 +105,22 @@ public final class ObservableFromIterable<T> extends Observable<T> {
             return (T) ObjectHelper.requireNonNull(this.it.next(), "The iterator returned a null value");
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public boolean isEmpty() {
             return this.done;
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public void clear() {
             this.done = true;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.disposed = true;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.disposed;
         }

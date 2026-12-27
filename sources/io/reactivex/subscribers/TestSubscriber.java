@@ -12,7 +12,6 @@ import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public class TestSubscriber<T> extends BaseTestConsumer<T, TestSubscriber<T>> implements FlowableSubscriber<T>, Subscription, Disposable {
     private volatile boolean cancelled;
     private final Subscriber<? super T> downstream;
@@ -20,23 +19,22 @@ public class TestSubscriber<T> extends BaseTestConsumer<T, TestSubscriber<T>> im
     private QueueSubscription<T> qs;
     private final AtomicReference<Subscription> upstream;
 
-    /* loaded from: classes5.dex */
     enum EmptySubscriber implements FlowableSubscriber<Object> {
         INSTANCE;
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(Object obj) {
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
         }
     }
@@ -77,7 +75,7 @@ public class TestSubscriber<T> extends BaseTestConsumer<T, TestSubscriber<T>> im
         this.missedRequested = new AtomicLong(j);
     }
 
-    @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+    @Override
     public void onSubscribe(Subscription subscription) {
         this.lastThread = Thread.currentThread();
         if (subscription == null) {
@@ -121,7 +119,7 @@ public class TestSubscriber<T> extends BaseTestConsumer<T, TestSubscriber<T>> im
         }
     }
 
-    @Override // org.reactivestreams.Subscriber
+    @Override
     public void onNext(T t) {
         if (!this.checkSubscriptionOnce) {
             this.checkSubscriptionOnce = true;
@@ -153,7 +151,7 @@ public class TestSubscriber<T> extends BaseTestConsumer<T, TestSubscriber<T>> im
         }
     }
 
-    @Override // org.reactivestreams.Subscriber
+    @Override
     public void onError(Throwable th) {
         if (!this.checkSubscriptionOnce) {
             this.checkSubscriptionOnce = true;
@@ -173,7 +171,7 @@ public class TestSubscriber<T> extends BaseTestConsumer<T, TestSubscriber<T>> im
         }
     }
 
-    @Override // org.reactivestreams.Subscriber
+    @Override
     public void onComplete() {
         if (!this.checkSubscriptionOnce) {
             this.checkSubscriptionOnce = true;
@@ -190,12 +188,12 @@ public class TestSubscriber<T> extends BaseTestConsumer<T, TestSubscriber<T>> im
         }
     }
 
-    @Override // org.reactivestreams.Subscription
+    @Override
     public final void request(long j) {
         SubscriptionHelper.deferredRequest(this.upstream, this.missedRequested, j);
     }
 
-    @Override // org.reactivestreams.Subscription
+    @Override
     public final void cancel() {
         if (this.cancelled) {
             return;
@@ -208,12 +206,12 @@ public class TestSubscriber<T> extends BaseTestConsumer<T, TestSubscriber<T>> im
         return this.cancelled;
     }
 
-    @Override // io.reactivex.disposables.Disposable
+    @Override
     public final void dispose() {
         cancel();
     }
 
-    @Override // io.reactivex.disposables.Disposable
+    @Override
     public final boolean isDisposed() {
         return this.cancelled;
     }
@@ -222,7 +220,7 @@ public class TestSubscriber<T> extends BaseTestConsumer<T, TestSubscriber<T>> im
         return this.upstream.get() != null;
     }
 
-    @Override // io.reactivex.observers.BaseTestConsumer
+    @Override
     public final TestSubscriber<T> assertSubscribed() {
         if (this.upstream.get() != null) {
             return this;
@@ -230,7 +228,7 @@ public class TestSubscriber<T> extends BaseTestConsumer<T, TestSubscriber<T>> im
         throw fail("Not subscribed!");
     }
 
-    @Override // io.reactivex.observers.BaseTestConsumer
+    @Override
     public final TestSubscriber<T> assertNotSubscribed() {
         if (this.upstream.get() != null) {
             throw fail("Subscribed!");

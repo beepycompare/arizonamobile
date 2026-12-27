@@ -4,10 +4,7 @@ import kotlin.Metadata;
 import kotlin.enums.EnumEntries;
 import kotlin.enums.EnumEntriesKt;
 import kotlinx.coroutines.debug.internal.DebugCoroutineInfoImplKt;
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
 @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\b\u0007\b\u0086\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001j\u0002\b\u0002j\u0002\b\u0003j\u0002\b\u0004j\u0002\b\u0005j\u0002\b\u0006j\u0002\b\u0007¨\u0006\b"}, d2 = {"Lio/appmetrica/analytics/coreapi/internal/lifecycle/ActivityEvent;", "", DebugCoroutineInfoImplKt.CREATED, "RESUMED", "PAUSED", "STARTED", "STOPPED", "DESTROYED", "core-api_release"}, k = 1, mv = {1, 9, 0})
-/* loaded from: classes5.dex */
 public final class ActivityEvent {
     public static final ActivityEvent CREATED;
     public static final ActivityEvent DESTROYED;
@@ -15,10 +12,8 @@ public final class ActivityEvent {
     public static final ActivityEvent RESUMED;
     public static final ActivityEvent STARTED;
     public static final ActivityEvent STOPPED;
-
-    /* renamed from: a  reason: collision with root package name */
-    private static final /* synthetic */ ActivityEvent[] f330a;
-    private static final /* synthetic */ EnumEntries b;
+    private static final ActivityEvent[] f329a;
+    private static final EnumEntries b;
 
     static {
         ActivityEvent activityEvent = new ActivityEvent(DebugCoroutineInfoImplKt.CREATED, 0);
@@ -34,7 +29,7 @@ public final class ActivityEvent {
         ActivityEvent activityEvent6 = new ActivityEvent("DESTROYED", 5);
         DESTROYED = activityEvent6;
         ActivityEvent[] activityEventArr = {activityEvent, activityEvent2, activityEvent3, activityEvent4, activityEvent5, activityEvent6};
-        f330a = activityEventArr;
+        f329a = activityEventArr;
         b = EnumEntriesKt.enumEntries(activityEventArr);
     }
 
@@ -50,6 +45,6 @@ public final class ActivityEvent {
     }
 
     public static ActivityEvent[] values() {
-        return (ActivityEvent[]) f330a.clone();
+        return (ActivityEvent[]) f329a.clone();
     }
 }

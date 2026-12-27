@@ -6,9 +6,7 @@ import android.graphics.Paint;
 import android.graphics.drawable.Drawable;
 import android.view.View;
 import java.lang.ref.WeakReference;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes3.dex */
-public final class DualSenseTouchpadIndicator extends Drawable {
+final class DualSenseTouchpadIndicator extends Drawable {
     private volatile int activeMask;
     private final Paint fill;
     private WeakReference<View> host;
@@ -19,13 +17,12 @@ public final class DualSenseTouchpadIndicator extends Drawable {
     private float y0;
     private float y1;
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getOpacity() {
         return -3;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public DualSenseTouchpadIndicator() {
+    DualSenseTouchpadIndicator() {
         Paint paint = new Paint(1);
         this.fill = paint;
         Paint paint2 = new Paint(1);
@@ -38,8 +35,7 @@ public final class DualSenseTouchpadIndicator extends Drawable {
         paint2.setColor(-436152065);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void update(JNIActivity jNIActivity, int i, float f, float f2, float f3, float f4) {
+    void update(JNIActivity jNIActivity, int i, float f, float f2, float f3, float f4) {
         if (jNIActivity == null) {
             return;
         }
@@ -64,8 +60,7 @@ public final class DualSenseTouchpadIndicator extends Drawable {
         invalidateSelf();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void detach() {
+    void detach() {
         View view = this.host.get();
         this.activeMask = 0;
         if (view != null) {
@@ -74,13 +69,12 @@ public final class DualSenseTouchpadIndicator extends Drawable {
         this.host.clear();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void requestDetach() {
+    void requestDetach() {
         this.activeMask = 0;
         final View view = this.host.get();
         if (view != null) {
-            view.post(new Runnable() { // from class: com.arizona.game.core.DualSenseTouchpadIndicator$$ExternalSyntheticLambda0
-                @Override // java.lang.Runnable
+            view.post(new Runnable() {
+                @Override
                 public final void run() {
                     DualSenseTouchpadIndicator.this.lambda$requestDetach$0(view);
                 }
@@ -88,8 +82,7 @@ public final class DualSenseTouchpadIndicator extends Drawable {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$requestDetach$0(View view) {
+    public void lambda$requestDetach$0(View view) {
         if (this.host.get() == view) {
             detach();
         } else {
@@ -97,7 +90,7 @@ public final class DualSenseTouchpadIndicator extends Drawable {
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void draw(Canvas canvas) {
         int width = getBounds().width();
         int height = getBounds().height();
@@ -115,7 +108,7 @@ public final class DualSenseTouchpadIndicator extends Drawable {
         canvas.drawCircle(f, f2, Math.max(2.0f, this.radius * 0.12f), this.stroke);
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void setAlpha(int i) {
         float f = i;
         this.fill.setAlpha(Math.round(0.33333334f * f));
@@ -123,7 +116,7 @@ public final class DualSenseTouchpadIndicator extends Drawable {
         invalidateSelf();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void setColorFilter(ColorFilter colorFilter) {
         this.fill.setColorFilter(colorFilter);
         this.stroke.setColorFilter(colorFilter);

@@ -8,7 +8,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-/* loaded from: classes6.dex */
 public final class HudCounterRacePositionBinding implements ViewBinding {
     public final TextView placeLabel;
     private final CustomCardView rootView;
@@ -22,7 +21,7 @@ public final class HudCounterRacePositionBinding implements ViewBinding {
         this.tvSecond = tvSecond;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public CustomCardView getRoot() {
         return this.rootView;
     }

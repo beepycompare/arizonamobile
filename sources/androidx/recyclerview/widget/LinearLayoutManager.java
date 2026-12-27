@@ -15,7 +15,6 @@ import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.List;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* loaded from: classes3.dex */
 public class LinearLayoutManager extends RecyclerView.LayoutManager implements ItemTouchHelper.ViewDropHandler, RecyclerView.SmoothScroller.ScrollVectorProvider {
     static final boolean DEBUG = false;
     public static final int HORIZONTAL = 0;
@@ -40,13 +39,12 @@ public class LinearLayoutManager extends RecyclerView.LayoutManager implements I
     private boolean mSmoothScrollbarEnabled;
     private boolean mStackFromEnd;
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public boolean isAutoMeasureEnabled() {
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void onAnchorReady(RecyclerView.Recycler recycler, RecyclerView.State state, AnchorInfo anchorInfo, int i) {
+    void onAnchorReady(RecyclerView.Recycler recycler, RecyclerView.State state, AnchorInfo anchorInfo, int i) {
     }
 
     public LinearLayoutManager(Context context) {
@@ -89,7 +87,7 @@ public class LinearLayoutManager extends RecyclerView.LayoutManager implements I
         setStackFromEnd(properties.stackFromEnd);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public RecyclerView.LayoutParams generateDefaultLayoutParams() {
         return new RecyclerView.LayoutParams(-2, -2);
     }
@@ -102,7 +100,7 @@ public class LinearLayoutManager extends RecyclerView.LayoutManager implements I
         this.mRecycleChildrenOnDetach = z;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void onDetachedFromWindow(RecyclerView recyclerView, RecyclerView.Recycler recycler) {
         super.onDetachedFromWindow(recyclerView, recycler);
         if (this.mRecycleChildrenOnDetach) {
@@ -111,7 +109,7 @@ public class LinearLayoutManager extends RecyclerView.LayoutManager implements I
         }
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void onInitializeAccessibilityEvent(AccessibilityEvent accessibilityEvent) {
         super.onInitializeAccessibilityEvent(accessibilityEvent);
         if (getChildCount() > 0) {
@@ -120,7 +118,7 @@ public class LinearLayoutManager extends RecyclerView.LayoutManager implements I
         }
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void onInitializeAccessibilityNodeInfo(RecyclerView.Recycler recycler, RecyclerView.State state, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
         super.onInitializeAccessibilityNodeInfo(recycler, state, accessibilityNodeInfoCompat);
         if (this.mRecyclerView.mAdapter == null || this.mRecyclerView.mAdapter.getItemCount() <= 0) {
@@ -129,9 +127,8 @@ public class LinearLayoutManager extends RecyclerView.LayoutManager implements I
         accessibilityNodeInfoCompat.addAction(AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_SCROLL_TO_POSITION);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
-    public boolean performAccessibilityAction(int i, Bundle bundle) {
+    @Override
+    boolean performAccessibilityAction(int i, Bundle bundle) {
         int min;
         if (super.performAccessibilityAction(i, bundle)) {
             return true;
@@ -158,7 +155,7 @@ public class LinearLayoutManager extends RecyclerView.LayoutManager implements I
         return false;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public Parcelable onSaveInstanceState() {
         if (this.mPendingSavedState != null) {
             return new SavedState(this.mPendingSavedState);
@@ -183,7 +180,7 @@ public class LinearLayoutManager extends RecyclerView.LayoutManager implements I
         return savedState;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void onRestoreInstanceState(Parcelable parcelable) {
         if (parcelable instanceof SavedState) {
             SavedState savedState = (SavedState) parcelable;
@@ -195,17 +192,17 @@ public class LinearLayoutManager extends RecyclerView.LayoutManager implements I
         }
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public boolean canScrollHorizontally() {
         return this.mOrientation == 0;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public boolean canScrollVertically() {
         return this.mOrientation == 1;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public boolean isLayoutReversed() {
         return this.mReverseLayout;
     }
@@ -262,7 +259,7 @@ public class LinearLayoutManager extends RecyclerView.LayoutManager implements I
         requestLayout();
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public View findViewByPosition(int i) {
         int childCount = getChildCount();
         if (childCount == 0) {
@@ -286,8 +283,7 @@ public class LinearLayoutManager extends RecyclerView.LayoutManager implements I
         return 0;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void calculateExtraLayoutSpace(RecyclerView.State state, int[] iArr) {
+    protected void calculateExtraLayoutSpace(RecyclerView.State state, int[] iArr) {
         int i;
         int extraLayoutSpace = getExtraLayoutSpace(state);
         if (this.mLayoutState.mLayoutDirection == -1) {
@@ -300,14 +296,14 @@ public class LinearLayoutManager extends RecyclerView.LayoutManager implements I
         iArr[1] = i;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void smoothScrollToPosition(RecyclerView recyclerView, RecyclerView.State state, int i) {
         LinearSmoothScroller linearSmoothScroller = new LinearSmoothScroller(recyclerView.getContext());
         linearSmoothScroller.setTargetPosition(i);
         startSmoothScroll(linearSmoothScroller);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.SmoothScroller.ScrollVectorProvider
+    @Override
     public PointF computeScrollVectorForPosition(int i) {
         if (getChildCount() == 0) {
             return null;
@@ -319,7 +315,7 @@ public class LinearLayoutManager extends RecyclerView.LayoutManager implements I
         return new PointF(0.0f, i2);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void onLayoutChildren(RecyclerView.Recycler recycler, RecyclerView.State state) {
         int i;
         int i2;
@@ -455,7 +451,7 @@ public class LinearLayoutManager extends RecyclerView.LayoutManager implements I
         this.mLastStackFromEnd = this.mStackFromEnd;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void onLayoutCompleted(RecyclerView.State state) {
         super.onLayoutCompleted(state);
         this.mPendingSavedState = null;
@@ -672,13 +668,11 @@ public class LinearLayoutManager extends RecyclerView.LayoutManager implements I
         this.mLayoutState.mScrollingOffset = Integer.MIN_VALUE;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public boolean isLayoutRTL() {
+    protected boolean isLayoutRTL() {
         return getLayoutDirection() == 1;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void ensureLayoutState() {
+    void ensureLayoutState() {
         if (this.mLayoutState == null) {
             this.mLayoutState = createLayoutState();
         }
@@ -688,7 +682,7 @@ public class LinearLayoutManager extends RecyclerView.LayoutManager implements I
         return new LayoutState();
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void scrollToPosition(int i) {
         this.mPendingScrollPosition = i;
         this.mPendingScrollPositionOffset = Integer.MIN_VALUE;
@@ -709,7 +703,7 @@ public class LinearLayoutManager extends RecyclerView.LayoutManager implements I
         requestLayout();
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public int scrollHorizontallyBy(int i, RecyclerView.Recycler recycler, RecyclerView.State state) {
         if (this.mOrientation == 1) {
             return 0;
@@ -717,7 +711,7 @@ public class LinearLayoutManager extends RecyclerView.LayoutManager implements I
         return scrollBy(i, recycler, state);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public int scrollVerticallyBy(int i, RecyclerView.Recycler recycler, RecyclerView.State state) {
         if (this.mOrientation == 0) {
             return 0;
@@ -725,32 +719,32 @@ public class LinearLayoutManager extends RecyclerView.LayoutManager implements I
         return scrollBy(i, recycler, state);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public int computeHorizontalScrollOffset(RecyclerView.State state) {
         return computeScrollOffset(state);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public int computeVerticalScrollOffset(RecyclerView.State state) {
         return computeScrollOffset(state);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public int computeHorizontalScrollExtent(RecyclerView.State state) {
         return computeScrollExtent(state);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public int computeVerticalScrollExtent(RecyclerView.State state) {
         return computeScrollExtent(state);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public int computeHorizontalScrollRange(RecyclerView.State state) {
         return computeScrollRange(state);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public int computeVerticalScrollRange(RecyclerView.State state) {
         return computeScrollRange(state);
     }
@@ -838,7 +832,7 @@ public class LinearLayoutManager extends RecyclerView.LayoutManager implements I
         layoutPrefetchRegistry.addPosition(i, Math.max(0, layoutState.mScrollingOffset));
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void collectInitialPrefetchPositions(int i, RecyclerView.LayoutManager.LayoutPrefetchRegistry layoutPrefetchRegistry) {
         boolean z;
         int i2;
@@ -869,7 +863,7 @@ public class LinearLayoutManager extends RecyclerView.LayoutManager implements I
         return this.mInitialPrefetchItemCount;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void collectAdjacentPrefetchPositions(int i, int i2, RecyclerView.State state, RecyclerView.LayoutManager.LayoutPrefetchRegistry layoutPrefetchRegistry) {
         if (this.mOrientation != 0) {
             i = i2;
@@ -903,7 +897,7 @@ public class LinearLayoutManager extends RecyclerView.LayoutManager implements I
         return i;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void assertNotInLayoutOrScroll(String str) {
         if (this.mPendingSavedState == null) {
             super.assertNotInLayoutOrScroll(str);
@@ -1105,13 +1099,12 @@ public class LinearLayoutManager extends RecyclerView.LayoutManager implements I
         layoutChunkResult.mFocusable = next.hasFocusable();
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     boolean shouldMeasureTwice() {
         return (getHeightMode() == 1073741824 || getWidthMode() == 1073741824 || !hasFlexibleChildInBothOrientations()) ? false : true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int convertFocusDirectionToLayoutDirection(int i) {
+    int convertFocusDirectionToLayoutDirection(int i) {
         return i != 1 ? i != 2 ? i != 17 ? i != 33 ? i != 66 ? (i == 130 && this.mOrientation == 1) ? 1 : Integer.MIN_VALUE : this.mOrientation == 0 ? 1 : Integer.MIN_VALUE : this.mOrientation == 1 ? -1 : Integer.MIN_VALUE : this.mOrientation == 0 ? -1 : Integer.MIN_VALUE : (this.mOrientation != 1 && isLayoutRTL()) ? -1 : 1 : (this.mOrientation != 1 && isLayoutRTL()) ? 1 : -1;
     }
 
@@ -1123,16 +1116,14 @@ public class LinearLayoutManager extends RecyclerView.LayoutManager implements I
         return getChildAt(this.mShouldReverseLayout ? 0 : getChildCount() - 1);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public View findFirstVisibleChildClosestToStart(boolean z, boolean z2) {
+    View findFirstVisibleChildClosestToStart(boolean z, boolean z2) {
         if (this.mShouldReverseLayout) {
             return findOneVisibleChild(getChildCount() - 1, -1, z, z2);
         }
         return findOneVisibleChild(0, getChildCount(), z, z2);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public View findFirstVisibleChildClosestToEnd(boolean z, boolean z2) {
+    View findFirstVisibleChildClosestToEnd(boolean z, boolean z2) {
         if (this.mShouldReverseLayout) {
             return findOneVisibleChild(0, getChildCount(), z, z2);
         }
@@ -1274,7 +1265,7 @@ public class LinearLayoutManager extends RecyclerView.LayoutManager implements I
         return this.mVerticalBoundCheck.findOneViewWithinBoundFlags(i, i2, i3, i4);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public View onFocusSearchFailed(View view, int i, RecyclerView.Recycler recycler, RecyclerView.State state) {
         int convertFocusDirectionToLayoutDirection;
         View findPartiallyOrCompletelyInvisibleChildClosestToEnd;
@@ -1352,12 +1343,12 @@ public class LinearLayoutManager extends RecyclerView.LayoutManager implements I
         }
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public boolean supportsPredictiveItemAnimations() {
         return this.mPendingSavedState == null && this.mLastStackFromEnd == this.mStackFromEnd;
     }
 
-    @Override // androidx.recyclerview.widget.ItemTouchHelper.ViewDropHandler
+    @Override
     public void prepareForDrop(View view, View view2, int i, int i2) {
         assertNotInLayoutOrScroll("Cannot drop a view during a scroll or layout calculation");
         ensureLayoutState();
@@ -1383,9 +1374,7 @@ public class LinearLayoutManager extends RecyclerView.LayoutManager implements I
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes3.dex */
-    public static class LayoutState {
+    static class LayoutState {
         static final int INVALID_LAYOUT = Integer.MIN_VALUE;
         static final int ITEM_DIRECTION_HEAD = -1;
         static final int ITEM_DIRECTION_TAIL = 1;
@@ -1410,14 +1399,12 @@ public class LinearLayoutManager extends RecyclerView.LayoutManager implements I
         LayoutState() {
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public boolean hasMore(RecyclerView.State state) {
+        boolean hasMore(RecyclerView.State state) {
             int i = this.mCurrentPosition;
             return i >= 0 && i < state.getItemCount();
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public View next(RecyclerView.Recycler recycler) {
+        View next(RecyclerView.Recycler recycler) {
             if (this.mScrapList != null) {
                 return nextViewFromScrapList();
             }
@@ -1476,17 +1463,14 @@ public class LinearLayoutManager extends RecyclerView.LayoutManager implements I
         }
     }
 
-    /* loaded from: classes3.dex */
     public static class SavedState implements Parcelable {
-        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.Creator<SavedState>() { // from class: androidx.recyclerview.widget.LinearLayoutManager.SavedState.1
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.Creator
+        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.Creator<SavedState>() {
+            @Override
             public SavedState createFromParcel(Parcel parcel) {
                 return new SavedState(parcel);
             }
 
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.Creator
+            @Override
             public SavedState[] newArray(int i) {
                 return new SavedState[i];
             }
@@ -1495,7 +1479,7 @@ public class LinearLayoutManager extends RecyclerView.LayoutManager implements I
         int mAnchorOffset;
         int mAnchorPosition;
 
-        @Override // android.os.Parcelable
+        @Override
         public int describeContents() {
             return 0;
         }
@@ -1523,7 +1507,7 @@ public class LinearLayoutManager extends RecyclerView.LayoutManager implements I
             this.mAnchorPosition = -1;
         }
 
-        @Override // android.os.Parcelable
+        @Override
         public void writeToParcel(Parcel parcel, int i) {
             parcel.writeInt(this.mAnchorPosition);
             parcel.writeInt(this.mAnchorOffset);
@@ -1531,9 +1515,7 @@ public class LinearLayoutManager extends RecyclerView.LayoutManager implements I
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes3.dex */
-    public static class AnchorInfo {
+    static class AnchorInfo {
         int mCoordinate;
         boolean mLayoutFromEnd;
         OrientationHelper mOrientationHelper;
@@ -1619,9 +1601,7 @@ public class LinearLayoutManager extends RecyclerView.LayoutManager implements I
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    /* loaded from: classes3.dex */
-    public static class LayoutChunkResult {
+    protected static class LayoutChunkResult {
         public int mConsumed;
         public boolean mFinished;
         public boolean mFocusable;

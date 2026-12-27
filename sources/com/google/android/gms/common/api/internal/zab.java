@@ -1,17 +1,14 @@
 package com.google.android.gms.common.api.internal;
 
 import java.lang.ref.WeakReference;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class zab extends ActivityLifecycleObserver {
     private final WeakReference zaa;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zab(zaa zaaVar) {
+    zab(zaa zaaVar) {
         this.zaa = new WeakReference(zaaVar);
     }
 
-    @Override // com.google.android.gms.common.api.internal.ActivityLifecycleObserver
+    @Override
     public final ActivityLifecycleObserver onStopCallOnce(Runnable runnable) {
         zaa zaaVar = (zaa) this.zaa.get();
         if (zaaVar == null) {

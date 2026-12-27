@@ -33,7 +33,6 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import org.checkerframework.checker.nullness.qual.RequiresNonNull;
-/* loaded from: classes3.dex */
 public final class AdsMediaSource extends CompositeMediaSource<MediaSource.MediaPeriodId> {
     private static final MediaSource.MediaPeriodId CHILD_SOURCE_MEDIA_PERIOD_ID = new MediaSource.MediaPeriodId(new Object());
     private final List<AdMediaSourceHolder> activeMediaSourceHolders;
@@ -54,7 +53,6 @@ public final class AdsMediaSource extends CompositeMediaSource<MediaSource.Media
     private final boolean useAdMediaSourceClipping;
     private final boolean useLazyContentSourcePreparation;
 
-    /* loaded from: classes3.dex */
     public static final class AdLoadException extends IOException {
         public static final int TYPE_AD = 0;
         public static final int TYPE_AD_GROUP = 1;
@@ -65,7 +63,6 @@ public final class AdsMediaSource extends CompositeMediaSource<MediaSource.Media
         @Target({ElementType.TYPE_USE})
         @Documented
         @Retention(RetentionPolicy.SOURCE)
-        /* loaded from: classes3.dex */
         public @interface Type {
         }
 
@@ -117,7 +114,7 @@ public final class AdsMediaSource extends CompositeMediaSource<MediaSource.Media
         adsLoader.setSupportedContentTypes(factory.getSupportedTypes());
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource
+    @Override
     public MediaItem getMediaItem() {
         return this.contentMediaSource.getMediaItem();
     }
@@ -126,83 +123,117 @@ public final class AdsMediaSource extends CompositeMediaSource<MediaSource.Media
         return this.adsId;
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource
+    @Override
     public boolean canUpdateMediaItem(MediaItem mediaItem) {
         return Objects.equals(getAdsConfiguration(getMediaItem()), getAdsConfiguration(mediaItem)) && this.contentMediaSource.canUpdateMediaItem(mediaItem);
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource
+    @Override
     public void updateMediaItem(MediaItem mediaItem) {
         this.contentMediaSource.updateMediaItem(mediaItem);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.media3.exoplayer.source.CompositeMediaSource, androidx.media3.exoplayer.source.BaseMediaSource
-    public void prepareSourceInternal(TransferListener transferListener) {
+    @Override
+    protected void prepareSourceInternal(TransferListener transferListener) {
         super.prepareSourceInternal(transferListener);
         this.playerHandler = Util.createHandlerForCurrentLooper();
         final ComponentListener componentListener = new ComponentListener(this.playerHandler);
         this.componentListener = componentListener;
         this.contentTimeline = this.contentMediaSource.getTimeline();
         prepareChildSource(CHILD_SOURCE_MEDIA_PERIOD_ID, this.contentMediaSource);
-        this.mainHandler.post(new Runnable() { // from class: androidx.media3.exoplayer.source.ads.AdsMediaSource$$ExternalSyntheticLambda0
-            @Override // java.lang.Runnable
+        this.mainHandler.post(new Runnable() {
+            @Override
             public final void run() {
                 AdsMediaSource.this.m8956x9f9466de(componentListener);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$prepareSourceInternal$0$androidx-media3-exoplayer-source-ads-AdsMediaSource  reason: not valid java name */
-    public /* synthetic */ void m8956x9f9466de(ComponentListener componentListener) {
+    void m8956x9f9466de(ComponentListener componentListener) {
         this.adsLoader.start(this, this.adTagDataSpec, this.adsId, this.adViewProvider, componentListener);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:16:0x004f, code lost:
-        if (r3 != androidx.media3.common.C.TIME_UNSET) goto L16;
-     */
-    @Override // androidx.media3.exoplayer.source.MediaSource
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public MediaPeriod createPeriod(MediaSource.MediaPeriodId mediaPeriodId, Allocator allocator, long j) {
-        AdMediaSourceHolder adMediaSourceHolder;
-        long j2;
-        AdPlaybackState adPlaybackState = (AdPlaybackState) Preconditions.checkNotNull(this.adPlaybackState);
-        if (adPlaybackState.adGroupCount > 0 && mediaPeriodId.isAd()) {
-            int i = mediaPeriodId.adGroupIndex;
-            int i2 = mediaPeriodId.adIndexInAdGroup;
-            AdMediaSourceHolder[][] adMediaSourceHolderArr = this.adMediaSourceHolders;
-            AdMediaSourceHolder[] adMediaSourceHolderArr2 = adMediaSourceHolderArr[i];
-            if (adMediaSourceHolderArr2.length <= i2) {
-                adMediaSourceHolderArr[i] = (AdMediaSourceHolder[]) Arrays.copyOf(adMediaSourceHolderArr2, i2 + 1);
-            }
-            AdMediaSourceHolder adMediaSourceHolder2 = this.adMediaSourceHolders[i][i2];
-            if (adMediaSourceHolder2 == null) {
-                if (this.useAdMediaSourceClipping) {
-                    AdPlaybackState.AdGroup adGroup = (AdPlaybackState.AdGroup) Preconditions.checkNotNull(adPlaybackState.getAdGroup(mediaPeriodId.adGroupIndex));
-                    if (adGroup.durationsUs.length > i2) {
-                        j2 = adGroup.durationsUs[i2];
-                    }
-                }
-                j2 = Long.MIN_VALUE;
-                adMediaSourceHolder = new AdMediaSourceHolder(mediaPeriodId, j2);
-                this.adMediaSourceHolders[i][i2] = adMediaSourceHolder;
-                this.activeMediaSourceHolders.add(adMediaSourceHolder);
-                maybeUpdateAdMediaSources();
-            } else {
-                adMediaSourceHolder = adMediaSourceHolder2;
-            }
-            return adMediaSourceHolder.createMediaPeriod(mediaPeriodId, allocator, j, this.useAdMediaSourceClipping);
-        }
-        MaskingMediaPeriod maskingMediaPeriod = new MaskingMediaPeriod(mediaPeriodId, allocator, j);
-        maskingMediaPeriod.setMediaSource(this.contentMediaSource);
-        maskingMediaPeriod.createPeriod(mediaPeriodId);
-        return maskingMediaPeriod;
+    public androidx.media3.exoplayer.source.MediaPeriod createPeriod(androidx.media3.exoplayer.source.MediaSource.MediaPeriodId r11, androidx.media3.exoplayer.upstream.Allocator r12, long r13) {
+        /*
+            r10 = this;
+            androidx.media3.common.AdPlaybackState r0 = r10.adPlaybackState
+            java.lang.Object r0 = com.google.common.base.Preconditions.checkNotNull(r0)
+            androidx.media3.common.AdPlaybackState r0 = (androidx.media3.common.AdPlaybackState) r0
+            int r3 = r0.adGroupCount
+            if (r3 <= 0) goto L76
+            boolean r3 = r11.isAd()
+            if (r3 == 0) goto L76
+            int r6 = r11.adGroupIndex
+            int r7 = r11.adIndexInAdGroup
+            androidx.media3.exoplayer.source.ads.AdsMediaSource$AdMediaSourceHolder[][] r3 = r10.adMediaSourceHolders
+            r4 = r3[r6]
+            int r5 = r4.length
+            if (r5 > r7) goto L27
+            int r5 = r7 + 1
+            java.lang.Object[] r4 = java.util.Arrays.copyOf(r4, r5)
+            androidx.media3.exoplayer.source.ads.AdsMediaSource$AdMediaSourceHolder[] r4 = (androidx.media3.exoplayer.source.ads.AdsMediaSource.AdMediaSourceHolder[]) r4
+            r3[r6] = r4
+        L27:
+            androidx.media3.exoplayer.source.ads.AdsMediaSource$AdMediaSourceHolder[][] r3 = r10.adMediaSourceHolders
+            r3 = r3[r6]
+            r3 = r3[r7]
+            if (r3 != 0) goto L6b
+            boolean r3 = r10.useAdMediaSourceClipping
+            if (r3 == 0) goto L52
+            int r3 = r11.adGroupIndex
+            androidx.media3.common.AdPlaybackState$AdGroup r0 = r0.getAdGroup(r3)
+            java.lang.Object r0 = com.google.common.base.Preconditions.checkNotNull(r0)
+            androidx.media3.common.AdPlaybackState$AdGroup r0 = (androidx.media3.common.AdPlaybackState.AdGroup) r0
+            long[] r3 = r0.durationsUs
+            int r3 = r3.length
+            if (r3 <= r7) goto L52
+            long[] r0 = r0.durationsUs
+            r3 = r0[r7]
+            r8 = -9223372036854775807(0x8000000000000001, double:-4.9E-324)
+            int r0 = (r3 > r8 ? 1 : (r3 == r8 ? 0 : -1))
+            if (r0 == 0) goto L52
+            goto L54
+        L52:
+            r3 = -9223372036854775808
+        L54:
+            androidx.media3.exoplayer.source.ads.AdsMediaSource$AdMediaSourceHolder r0 = new androidx.media3.exoplayer.source.ads.AdsMediaSource$AdMediaSourceHolder
+            r5 = 0
+            r1 = r10
+            r2 = r11
+            r0.<init>(r2, r3)
+            androidx.media3.exoplayer.source.ads.AdsMediaSource$AdMediaSourceHolder[][] r2 = r10.adMediaSourceHolders
+            r2 = r2[r6]
+            r2[r7] = r0
+            java.util.List<androidx.media3.exoplayer.source.ads.AdsMediaSource$AdMediaSourceHolder> r2 = r10.activeMediaSourceHolders
+            r2.add(r0)
+            r10.maybeUpdateAdMediaSources()
+            goto L6c
+        L6b:
+            r0 = r3
+        L6c:
+            boolean r5 = r10.useAdMediaSourceClipping
+            r1 = r11
+            r2 = r12
+            r3 = r13
+            androidx.media3.exoplayer.source.MediaPeriod r0 = androidx.media3.exoplayer.source.ads.AdsMediaSource.AdMediaSourceHolder.access$100(r0, r1, r2, r3, r5)
+            return r0
+        L76:
+            androidx.media3.exoplayer.source.MaskingMediaPeriod r0 = new androidx.media3.exoplayer.source.MaskingMediaPeriod
+            r0.<init>(r11, r12, r13)
+            androidx.media3.exoplayer.source.MaskingMediaSource r1 = r10.contentMediaSource
+            r0.setMediaSource(r1)
+            r0.createPeriod(r11)
+            return r0
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.exoplayer.source.ads.AdsMediaSource.createPeriod(androidx.media3.exoplayer.source.MediaSource$MediaPeriodId, androidx.media3.exoplayer.upstream.Allocator, long):androidx.media3.exoplayer.source.MediaPeriod");
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource
+    @Override
     public void releasePeriod(MediaPeriod mediaPeriod) {
         MaskingMediaPeriod maskingMediaPeriod = (MaskingMediaPeriod) (mediaPeriod instanceof ClippingMediaPeriod ? ((ClippingMediaPeriod) mediaPeriod).mediaPeriod : mediaPeriod);
         MediaSource.MediaPeriodId mediaPeriodId = maskingMediaPeriod.id;
@@ -220,9 +251,8 @@ public final class AdsMediaSource extends CompositeMediaSource<MediaSource.Media
         maskingMediaPeriod.releasePeriod();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.media3.exoplayer.source.CompositeMediaSource, androidx.media3.exoplayer.source.BaseMediaSource
-    public void releaseSourceInternal() {
+    @Override
+    protected void releaseSourceInternal() {
         super.releaseSourceInternal();
         final ComponentListener componentListener = (ComponentListener) Preconditions.checkNotNull(this.componentListener);
         this.componentListener = null;
@@ -231,22 +261,19 @@ public final class AdsMediaSource extends CompositeMediaSource<MediaSource.Media
         this.contentTimeline = null;
         this.adPlaybackState = null;
         this.adMediaSourceHolders = new AdMediaSourceHolder[0];
-        this.mainHandler.post(new Runnable() { // from class: androidx.media3.exoplayer.source.ads.AdsMediaSource$$ExternalSyntheticLambda3
-            @Override // java.lang.Runnable
+        this.mainHandler.post(new Runnable() {
+            @Override
             public final void run() {
                 AdsMediaSource.this.m8957x4d6cb35f(componentListener);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$releaseSourceInternal$1$androidx-media3-exoplayer-source-ads-AdsMediaSource  reason: not valid java name */
-    public /* synthetic */ void m8957x4d6cb35f(ComponentListener componentListener) {
+    void m8957x4d6cb35f(ComponentListener componentListener) {
         this.adsLoader.stop(this, componentListener);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.media3.exoplayer.source.CompositeMediaSource
+    @Override
     public void onChildSourceInfoRefreshed(MediaSource.MediaPeriodId mediaPeriodId, MediaSource mediaSource, final Timeline timeline) {
         if (mediaPeriodId.isAd()) {
             ((AdMediaSourceHolder) Preconditions.checkNotNull(this.adMediaSourceHolders[mediaPeriodId.adGroupIndex][mediaPeriodId.adIndexInAdGroup])).handleSourceInfoRefresh(timeline);
@@ -255,8 +282,8 @@ public final class AdsMediaSource extends CompositeMediaSource<MediaSource.Media
         }
         Preconditions.checkArgument(timeline.getPeriodCount() == 1);
         this.contentTimeline = timeline;
-        this.mainHandler.post(new Runnable() { // from class: androidx.media3.exoplayer.source.ads.AdsMediaSource$$ExternalSyntheticLambda2
-            @Override // java.lang.Runnable
+        this.mainHandler.post(new Runnable() {
+            @Override
             public final void run() {
                 AdsMediaSource.this.m8955xbe1bc96f(timeline);
             }
@@ -266,29 +293,25 @@ public final class AdsMediaSource extends CompositeMediaSource<MediaSource.Media
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$onChildSourceInfoRefreshed$2$androidx-media3-exoplayer-source-ads-AdsMediaSource  reason: not valid java name */
-    public /* synthetic */ void m8955xbe1bc96f(Timeline timeline) {
+    void m8955xbe1bc96f(Timeline timeline) {
         boolean handleContentTimelineChanged = this.adsLoader.handleContentTimelineChanged(this, timeline);
         Preconditions.checkState((handleContentTimelineChanged && this.useLazyContentSourcePreparation) ? false : true);
         if (handleContentTimelineChanged || this.useLazyContentSourcePreparation) {
             return;
         }
-        ((Handler) Preconditions.checkNotNull(this.playerHandler)).post(new Runnable() { // from class: androidx.media3.exoplayer.source.ads.AdsMediaSource$$ExternalSyntheticLambda1
-            @Override // java.lang.Runnable
+        ((Handler) Preconditions.checkNotNull(this.playerHandler)).post(new Runnable() {
+            @Override
             public final void run() {
                 AdsMediaSource.this.maybeUpdateSourceInfo();
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.media3.exoplayer.source.CompositeMediaSource
+    @Override
     public MediaSource.MediaPeriodId getMediaPeriodIdForChildMediaPeriodId(MediaSource.MediaPeriodId mediaPeriodId, MediaSource.MediaPeriodId mediaPeriodId2) {
         return mediaPeriodId.isAd() ? mediaPeriodId : mediaPeriodId2;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void onAdPlaybackState(AdPlaybackState adPlaybackState) {
         AdPlaybackState adPlaybackState2 = this.adPlaybackState;
         if (adPlaybackState2 == null) {
@@ -375,7 +398,6 @@ public final class AdsMediaSource extends CompositeMediaSource<MediaSource.Media
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void maybeUpdateSourceInfo() {
         Timeline timeline = this.contentTimeline;
         AdPlaybackState adPlaybackState = this.adPlaybackState;
@@ -440,9 +462,7 @@ public final class AdsMediaSource extends CompositeMediaSource<MediaSource.Media
         return mediaItem.localConfiguration.adsConfiguration;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public final class ComponentListener implements AdsLoader.EventListener {
+    private final class ComponentListener implements AdsLoader.EventListener {
         private final Handler playerHandler;
         private volatile boolean stopped;
 
@@ -455,29 +475,27 @@ public final class AdsMediaSource extends CompositeMediaSource<MediaSource.Media
             this.playerHandler.removeCallbacksAndMessages(null);
         }
 
-        @Override // androidx.media3.exoplayer.source.ads.AdsLoader.EventListener
+        @Override
         public void onAdPlaybackState(final AdPlaybackState adPlaybackState) {
             if (this.stopped) {
                 return;
             }
-            this.playerHandler.post(new Runnable() { // from class: androidx.media3.exoplayer.source.ads.AdsMediaSource$ComponentListener$$ExternalSyntheticLambda0
-                @Override // java.lang.Runnable
+            this.playerHandler.post(new Runnable() {
+                @Override
                 public final void run() {
                     AdsMediaSource.ComponentListener.this.m8960x6396e000(adPlaybackState);
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$onAdPlaybackState$0$androidx-media3-exoplayer-source-ads-AdsMediaSource$ComponentListener  reason: not valid java name */
-        public /* synthetic */ void m8960x6396e000(AdPlaybackState adPlaybackState) {
+        void m8960x6396e000(AdPlaybackState adPlaybackState) {
             if (this.stopped) {
                 return;
             }
             AdsMediaSource.this.onAdPlaybackState(adPlaybackState);
         }
 
-        @Override // androidx.media3.exoplayer.source.ads.AdsLoader.EventListener
+        @Override
         public void onAdLoadError(AdLoadException adLoadException, DataSpec dataSpec) {
             if (this.stopped) {
                 return;
@@ -486,52 +504,44 @@ public final class AdsMediaSource extends CompositeMediaSource<MediaSource.Media
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public final class AdPrepareListener implements MaskingMediaPeriod.PrepareListener {
+    private final class AdPrepareListener implements MaskingMediaPeriod.PrepareListener {
         private final MediaItem adMediaItem;
 
         public AdPrepareListener(MediaItem mediaItem) {
             this.adMediaItem = mediaItem;
         }
 
-        @Override // androidx.media3.exoplayer.source.MaskingMediaPeriod.PrepareListener
+        @Override
         public void onPrepareComplete(final MediaSource.MediaPeriodId mediaPeriodId) {
-            AdsMediaSource.this.mainHandler.post(new Runnable() { // from class: androidx.media3.exoplayer.source.ads.AdsMediaSource$AdPrepareListener$$ExternalSyntheticLambda1
-                @Override // java.lang.Runnable
+            AdsMediaSource.this.mainHandler.post(new Runnable() {
+                @Override
                 public final void run() {
                     AdsMediaSource.AdPrepareListener.this.m8958x672fc1f4(mediaPeriodId);
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$onPrepareComplete$0$androidx-media3-exoplayer-source-ads-AdsMediaSource$AdPrepareListener  reason: not valid java name */
-        public /* synthetic */ void m8958x672fc1f4(MediaSource.MediaPeriodId mediaPeriodId) {
+        void m8958x672fc1f4(MediaSource.MediaPeriodId mediaPeriodId) {
             AdsMediaSource.this.adsLoader.handlePrepareComplete(AdsMediaSource.this, mediaPeriodId.adGroupIndex, mediaPeriodId.adIndexInAdGroup);
         }
 
-        @Override // androidx.media3.exoplayer.source.MaskingMediaPeriod.PrepareListener
+        @Override
         public void onPrepareError(final MediaSource.MediaPeriodId mediaPeriodId, final IOException iOException) {
             AdsMediaSource.this.createEventDispatcher(mediaPeriodId).loadError(new LoadEventInfo(LoadEventInfo.getNewId(), new DataSpec(((MediaItem.LocalConfiguration) Preconditions.checkNotNull(this.adMediaItem.localConfiguration)).uri), SystemClock.elapsedRealtime()), 6, (IOException) AdLoadException.createForAd(iOException), true);
-            AdsMediaSource.this.mainHandler.post(new Runnable() { // from class: androidx.media3.exoplayer.source.ads.AdsMediaSource$AdPrepareListener$$ExternalSyntheticLambda0
-                @Override // java.lang.Runnable
+            AdsMediaSource.this.mainHandler.post(new Runnable() {
+                @Override
                 public final void run() {
                     AdsMediaSource.AdPrepareListener.this.m8959xa9898f8e(mediaPeriodId, iOException);
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$onPrepareError$1$androidx-media3-exoplayer-source-ads-AdsMediaSource$AdPrepareListener  reason: not valid java name */
-        public /* synthetic */ void m8959xa9898f8e(MediaSource.MediaPeriodId mediaPeriodId, IOException iOException) {
+        void m8959xa9898f8e(MediaSource.MediaPeriodId mediaPeriodId, IOException iOException) {
             AdsMediaSource.this.adsLoader.handlePrepareError(AdsMediaSource.this, mediaPeriodId.adGroupIndex, mediaPeriodId.adIndexInAdGroup, iOException);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public final class AdMediaSourceHolder {
+    private final class AdMediaSourceHolder {
         private final List<MediaPeriod> activeMediaPeriods;
         private MediaItem adMediaItem;
         private MediaSource adMediaSource;
@@ -545,7 +555,6 @@ public final class AdsMediaSource extends CompositeMediaSource<MediaSource.Media
             this.activeMediaPeriods = new ArrayList();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void initializeWithMediaSource(MediaSource mediaSource, MediaItem mediaItem) {
             this.adMediaSource = mediaSource;
             this.adMediaItem = mediaItem;
@@ -557,7 +566,6 @@ public final class AdsMediaSource extends CompositeMediaSource<MediaSource.Media
             AdsMediaSource.this.prepareChildSource(this.id, mediaSource);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public MediaPeriod createMediaPeriod(MediaSource.MediaPeriodId mediaPeriodId, Allocator allocator, long j, boolean z) {
             MaskingMediaPeriod maskingMediaPeriod = new MaskingMediaPeriod(mediaPeriodId, allocator, j);
             MediaPeriod clippingMediaPeriod = z ? new ClippingMediaPeriod(maskingMediaPeriod, false, j, this.endPositionUs) : maskingMediaPeriod;
@@ -574,7 +582,6 @@ public final class AdsMediaSource extends CompositeMediaSource<MediaSource.Media
             return clippingMediaPeriod;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void handleSourceInfoRefresh(Timeline timeline) {
             Preconditions.checkArgument(timeline.getPeriodCount() == 1);
             if (this.timeline == null) {
@@ -588,7 +595,6 @@ public final class AdsMediaSource extends CompositeMediaSource<MediaSource.Media
             this.timeline = timeline;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setEndPositionUs(long j) {
             if (AdsMediaSource.this.useAdMediaSourceClipping && this.endPositionUs == Long.MIN_VALUE && j != Long.MIN_VALUE) {
                 this.endPositionUs = j;
@@ -600,13 +606,11 @@ public final class AdsMediaSource extends CompositeMediaSource<MediaSource.Media
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public long getDurationUs() {
             Timeline timeline = this.timeline;
             return timeline == null ? C.TIME_UNSET : timeline.getPeriod(0, AdsMediaSource.this.period).getDurationUs();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void releaseMediaPeriod(MediaPeriod mediaPeriod) {
             this.activeMediaPeriods.remove(mediaPeriod);
             if (mediaPeriod instanceof ClippingMediaPeriod) {
@@ -615,19 +619,16 @@ public final class AdsMediaSource extends CompositeMediaSource<MediaSource.Media
             ((MaskingMediaPeriod) mediaPeriod).releasePeriod();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void release() {
             if (hasMediaSource()) {
                 AdsMediaSource.this.releaseChildSource(this.id);
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public boolean hasMediaSource() {
             return this.adMediaSource != null;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public boolean isInactive() {
             return this.activeMediaPeriods.isEmpty();
         }

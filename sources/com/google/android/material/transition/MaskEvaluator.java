@@ -6,7 +6,6 @@ import android.graphics.RectF;
 import com.google.android.material.shape.ShapeAppearanceModel;
 import com.google.android.material.shape.ShapeAppearancePathProvider;
 import com.google.android.material.transition.MaterialContainerTransform;
-/* loaded from: classes4.dex */
 class MaskEvaluator {
     private ShapeAppearanceModel currentShapeAppearanceModel;
     private final Path path = new Path();
@@ -14,8 +13,10 @@ class MaskEvaluator {
     private final Path endPath = new Path();
     private final ShapeAppearancePathProvider pathProvider = ShapeAppearancePathProvider.getInstance();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void evaluate(float f, ShapeAppearanceModel shapeAppearanceModel, ShapeAppearanceModel shapeAppearanceModel2, RectF rectF, RectF rectF2, RectF rectF3, MaterialContainerTransform.ProgressThresholds progressThresholds) {
+    MaskEvaluator() {
+    }
+
+    void evaluate(float f, ShapeAppearanceModel shapeAppearanceModel, ShapeAppearanceModel shapeAppearanceModel2, RectF rectF, RectF rectF2, RectF rectF3, MaterialContainerTransform.ProgressThresholds progressThresholds) {
         ShapeAppearanceModel lerp = TransitionUtils.lerp(shapeAppearanceModel, shapeAppearanceModel2, rectF, rectF3, progressThresholds.getStart(), progressThresholds.getEnd(), f);
         this.currentShapeAppearanceModel = lerp;
         this.pathProvider.calculatePath(lerp, 1.0f, rectF2, this.startPath);
@@ -23,18 +24,15 @@ class MaskEvaluator {
         this.path.op(this.startPath, this.endPath, Path.Op.UNION);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void clip(Canvas canvas) {
+    void clip(Canvas canvas) {
         canvas.clipPath(this.path);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Path getPath() {
+    Path getPath() {
         return this.path;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ShapeAppearanceModel getCurrentShapeAppearanceModel() {
+    ShapeAppearanceModel getCurrentShapeAppearanceModel() {
         return this.currentShapeAppearanceModel;
     }
 }

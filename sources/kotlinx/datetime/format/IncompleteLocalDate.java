@@ -10,9 +10,7 @@ import kotlinx.datetime.LocalDate;
 import kotlinx.datetime.LocalDateKt;
 import kotlinx.datetime.MonthKt;
 import kotlinx.datetime.internal.format.parser.Copyable;
-/* compiled from: LocalDateFormat.kt */
 @Metadata(d1 = {"\u0000D\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0010\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0007\b\u0000\u0018\u00002\u00020\u00012\u00020\u00022\b\u0012\u0004\u0012\u00020\u00000\u0003B5\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0005\u0012\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u0007\u0012\n\b\u0002\u0010\b\u001a\u0004\u0018\u00010\u0007\u0012\n\b\u0002\u0010\t\u001a\u0004\u0018\u00010\u0007¢\u0006\u0004\b\n\u0010\u000bJ\u0006\u0010\u0017\u001a\u00020\u0018J\u000e\u0010\u0019\u001a\u00020\u001a2\u0006\u0010\u001b\u001a\u00020\u0018J\b\u0010\u001c\u001a\u00020\u0000H\u0016J\u0013\u0010\u001d\u001a\u00020\u001e2\b\u0010\u001f\u001a\u0004\u0018\u00010 H\u0096\u0002J\b\u0010!\u001a\u00020\u0007H\u0016J\b\u0010\"\u001a\u00020#H\u0016R\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u001e\u0010\u0006\u001a\u0004\u0018\u00010\u0007X\u0096\u000e¢\u0006\u0010\n\u0002\u0010\u0012\u001a\u0004\b\u000e\u0010\u000f\"\u0004\b\u0010\u0010\u0011R\u001e\u0010\b\u001a\u0004\u0018\u00010\u0007X\u0096\u000e¢\u0006\u0010\n\u0002\u0010\u0012\u001a\u0004\b\u0013\u0010\u000f\"\u0004\b\u0014\u0010\u0011R\u001e\u0010\t\u001a\u0004\u0018\u00010\u0007X\u0096\u000e¢\u0006\u0010\n\u0002\u0010\u0012\u001a\u0004\b\u0015\u0010\u000f\"\u0004\b\u0016\u0010\u0011R\u001a\u0010$\u001a\u0004\u0018\u00010\u0007X\u0096\u000f¢\u0006\f\u001a\u0004\b%\u0010\u000f\"\u0004\b&\u0010\u0011R\u001a\u0010'\u001a\u0004\u0018\u00010\u0007X\u0096\u000f¢\u0006\f\u001a\u0004\b(\u0010\u000f\"\u0004\b)\u0010\u0011¨\u0006*"}, d2 = {"Lkotlinx/datetime/format/IncompleteLocalDate;", "Lkotlinx/datetime/format/YearMonthFieldContainer;", "Lkotlinx/datetime/format/DateFieldContainer;", "Lkotlinx/datetime/internal/format/parser/Copyable;", "yearMonth", "Lkotlinx/datetime/format/IncompleteYearMonth;", "day", "", "dayOfWeek", "dayOfYear", "<init>", "(Lkotlinx/datetime/format/IncompleteYearMonth;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Integer;)V", "getYearMonth", "()Lkotlinx/datetime/format/IncompleteYearMonth;", "getDay", "()Ljava/lang/Integer;", "setDay", "(Ljava/lang/Integer;)V", "Ljava/lang/Integer;", "getDayOfWeek", "setDayOfWeek", "getDayOfYear", "setDayOfYear", "toLocalDate", "Lkotlinx/datetime/LocalDate;", "populateFrom", "", "date", "copy", "equals", "", "other", "", "hashCode", "toString", "", "monthNumber", "getMonthNumber", "setMonthNumber", "year", "getYear", "setYear", "kotlinx-datetime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class IncompleteLocalDate implements YearMonthFieldContainer, DateFieldContainer, Copyable<IncompleteLocalDate> {
     private Integer day;
     private Integer dayOfWeek;
@@ -23,22 +21,22 @@ public final class IncompleteLocalDate implements YearMonthFieldContainer, DateF
         this(null, null, null, null, 15, null);
     }
 
-    @Override // kotlinx.datetime.format.YearMonthFieldContainer
+    @Override
     public Integer getMonthNumber() {
         return this.yearMonth.getMonthNumber();
     }
 
-    @Override // kotlinx.datetime.format.YearMonthFieldContainer
+    @Override
     public Integer getYear() {
         return this.yearMonth.getYear();
     }
 
-    @Override // kotlinx.datetime.format.YearMonthFieldContainer
+    @Override
     public void setMonthNumber(Integer num) {
         this.yearMonth.setMonthNumber(num);
     }
 
-    @Override // kotlinx.datetime.format.YearMonthFieldContainer
+    @Override
     public void setYear(Integer num) {
         this.yearMonth.setYear(num);
     }
@@ -51,7 +49,7 @@ public final class IncompleteLocalDate implements YearMonthFieldContainer, DateF
         this.dayOfYear = num3;
     }
 
-    public /* synthetic */ IncompleteLocalDate(IncompleteYearMonth incompleteYearMonth, Integer num, Integer num2, Integer num3, int i, DefaultConstructorMarker defaultConstructorMarker) {
+    public IncompleteLocalDate(IncompleteYearMonth incompleteYearMonth, Integer num, Integer num2, Integer num3, int i, DefaultConstructorMarker defaultConstructorMarker) {
         this((i & 1) != 0 ? new IncompleteYearMonth(null, null, 3, null) : incompleteYearMonth, (i & 2) != 0 ? null : num, (i & 4) != 0 ? null : num2, (i & 8) != 0 ? null : num3);
     }
 
@@ -59,32 +57,32 @@ public final class IncompleteLocalDate implements YearMonthFieldContainer, DateF
         return this.yearMonth;
     }
 
-    @Override // kotlinx.datetime.format.DateFieldContainer
+    @Override
     public Integer getDay() {
         return this.day;
     }
 
-    @Override // kotlinx.datetime.format.DateFieldContainer
+    @Override
     public void setDay(Integer num) {
         this.day = num;
     }
 
-    @Override // kotlinx.datetime.format.DateFieldContainer
+    @Override
     public Integer getDayOfWeek() {
         return this.dayOfWeek;
     }
 
-    @Override // kotlinx.datetime.format.DateFieldContainer
+    @Override
     public void setDayOfWeek(Integer num) {
         this.dayOfWeek = num;
     }
 
-    @Override // kotlinx.datetime.format.DateFieldContainer
+    @Override
     public Integer getDayOfYear() {
         return this.dayOfYear;
     }
 
-    @Override // kotlinx.datetime.format.DateFieldContainer
+    @Override
     public void setDayOfYear(Integer num) {
         this.dayOfYear = num;
     }
@@ -102,38 +100,38 @@ public final class IncompleteLocalDate implements YearMonthFieldContainer, DateF
                 throw new DateTimeFormatException("Can not create a LocalDate from the given input: the day of year is " + dayOfYear + ", which is not a valid day of year for the year " + intValue2);
             }
             if (getMonthNumber() != null) {
-                int number = MonthKt.getNumber(plus.m11596getMonth());
+                int number = MonthKt.getNumber(plus.m11597getMonth());
                 Integer monthNumber = getMonthNumber();
                 if (monthNumber == null || number != monthNumber.intValue()) {
-                    throw new DateTimeFormatException("Can not create a LocalDate from the given input: the day of year is " + dayOfYear + ", which is " + plus.m11596getMonth() + ", but " + getMonthNumber() + " was specified as the month number");
+                    throw new DateTimeFormatException("Can not create a LocalDate from the given input: the day of year is " + dayOfYear + ", which is " + plus.m11597getMonth() + ", but " + getMonthNumber() + " was specified as the month number");
                 }
             }
             if (getDay() != null) {
                 int day = plus.getDay();
                 Integer day2 = getDay();
                 if (day2 == null || day != day2.intValue()) {
-                    throw new DateTimeFormatException("Can not create a LocalDate from the given input: the day of year is " + dayOfYear + ", which is the day " + plus.getDay() + " of " + plus.m11596getMonth() + ", but " + getDay() + " was specified as the day of month");
+                    throw new DateTimeFormatException("Can not create a LocalDate from the given input: the day of year is " + dayOfYear + ", which is the day " + plus.getDay() + " of " + plus.m11597getMonth() + ", but " + getDay() + " was specified as the day of month");
                 }
             }
             localDate = plus;
         }
         Integer dayOfWeek = getDayOfWeek();
-        if (dayOfWeek == null || (intValue = dayOfWeek.intValue()) == DayOfWeekKt.getIsoDayNumber(localDate.m11595getDayOfWeek())) {
+        if (dayOfWeek == null || (intValue = dayOfWeek.intValue()) == DayOfWeekKt.getIsoDayNumber(localDate.m11596getDayOfWeek())) {
             return localDate;
         }
-        throw new DateTimeFormatException("Can not create a LocalDate from the given input: the day of week is " + DayOfWeekKt.m11591DayOfWeek(intValue) + " but the date is " + localDate + ", which is a " + localDate.m11595getDayOfWeek());
+        throw new DateTimeFormatException("Can not create a LocalDate from the given input: the day of week is " + DayOfWeekKt.m11592DayOfWeek(intValue) + " but the date is " + localDate + ", which is a " + localDate.m11596getDayOfWeek());
     }
 
     public final void populateFrom(LocalDate date) {
         Intrinsics.checkNotNullParameter(date, "date");
         setYear(Integer.valueOf(date.getYear()));
-        setMonthNumber(Integer.valueOf(MonthKt.getNumber(date.m11596getMonth())));
+        setMonthNumber(Integer.valueOf(MonthKt.getNumber(date.m11597getMonth())));
         setDay(Integer.valueOf(date.getDay()));
-        setDayOfWeek(Integer.valueOf(DayOfWeekKt.getIsoDayNumber(date.m11595getDayOfWeek())));
+        setDayOfWeek(Integer.valueOf(DayOfWeekKt.getIsoDayNumber(date.m11596getDayOfWeek())));
         setDayOfYear(Integer.valueOf(date.getDayOfYear()));
     }
 
-    @Override // kotlinx.datetime.internal.format.parser.Copyable
+    @Override
     public IncompleteLocalDate copy() {
         return new IncompleteLocalDate(this.yearMonth.copy(), getDay(), getDayOfWeek(), getDayOfYear());
     }

@@ -1,7 +1,6 @@
 package androidx.core.view;
 
 import android.view.MotionEvent;
-/* loaded from: classes2.dex */
 class VelocityTrackerFallback {
     private static final long ASSUME_POINTER_STOPPED_MS = 40;
     private static final int HISTORY_SIZE = 20;
@@ -12,8 +11,10 @@ class VelocityTrackerFallback {
     private int mDataPointsBufferSize = 0;
     private int mDataPointsBufferLastUsedIndex = 0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void addMovement(MotionEvent motionEvent) {
+    VelocityTrackerFallback() {
+    }
+
+    void addMovement(MotionEvent motionEvent) {
         long eventTime = motionEvent.getEventTime();
         if (this.mDataPointsBufferSize != 0 && eventTime - this.mEventTimes[this.mDataPointsBufferLastUsedIndex] > ASSUME_POINTER_STOPPED_MS) {
             clear();
@@ -32,8 +33,7 @@ class VelocityTrackerFallback {
         computeCurrentVelocity(i, Float.MAX_VALUE);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void computeCurrentVelocity(int i, float f) {
+    void computeCurrentVelocity(int i, float f) {
         float currentVelocity = getCurrentVelocity() * i;
         this.mLastComputedVelocity = currentVelocity;
         if (currentVelocity < (-Math.abs(f))) {
@@ -43,8 +43,7 @@ class VelocityTrackerFallback {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public float getAxisVelocity(int i) {
+    float getAxisVelocity(int i) {
         if (i != 26) {
             return 0.0f;
         }

@@ -10,7 +10,6 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class UniversalActionScreenBinding implements ViewBinding {
     public final ProgressBar rodinaProgressBar;
     public final ConstraintLayout rodinaProgressContainer;
@@ -30,7 +29,7 @@ public final class UniversalActionScreenBinding implements ViewBinding {
         this.universalAction = universalAction;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

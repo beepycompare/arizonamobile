@@ -7,8 +7,6 @@ import android.os.HandlerThread;
 import android.os.Looper;
 import com.google.android.gms.common.ConnectionResult;
 import java.util.concurrent.Executor;
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
 public abstract class GmsClientSupervisor {
     static HandlerThread zza = null;
     private static final Object zzb = new Object();
@@ -88,8 +86,7 @@ public abstract class GmsClientSupervisor {
         zzc(new zzn(componentName, 4225), serviceConnection, str);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public abstract ConnectionResult zza(zzn zznVar, ServiceConnection serviceConnection, String str, Executor executor);
+    protected abstract ConnectionResult zza(zzn zznVar, ServiceConnection serviceConnection, String str, Executor executor);
 
     public final void zzb(String str, String str2, int i, ServiceConnection serviceConnection, String str3, boolean z) {
         zzc(new zzn(str, str2, 4225, z), serviceConnection, str3);

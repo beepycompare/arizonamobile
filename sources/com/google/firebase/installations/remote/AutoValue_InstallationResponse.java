@@ -1,7 +1,6 @@
 package com.google.firebase.installations.remote;
 
 import com.google.firebase.installations.remote.InstallationResponse;
-/* loaded from: classes4.dex */
 final class AutoValue_InstallationResponse extends InstallationResponse {
     private final TokenResult authToken;
     private final String fid;
@@ -17,27 +16,27 @@ final class AutoValue_InstallationResponse extends InstallationResponse {
         this.responseCode = responseCode;
     }
 
-    @Override // com.google.firebase.installations.remote.InstallationResponse
+    @Override
     public String getUri() {
         return this.uri;
     }
 
-    @Override // com.google.firebase.installations.remote.InstallationResponse
+    @Override
     public String getFid() {
         return this.fid;
     }
 
-    @Override // com.google.firebase.installations.remote.InstallationResponse
+    @Override
     public String getRefreshToken() {
         return this.refreshToken;
     }
 
-    @Override // com.google.firebase.installations.remote.InstallationResponse
+    @Override
     public TokenResult getAuthToken() {
         return this.authToken;
     }
 
-    @Override // com.google.firebase.installations.remote.InstallationResponse
+    @Override
     public InstallationResponse.ResponseCode getResponseCode() {
         return this.responseCode;
     }
@@ -85,12 +84,11 @@ final class AutoValue_InstallationResponse extends InstallationResponse {
         return hashCode4 ^ (responseCode != null ? responseCode.hashCode() : 0);
     }
 
-    @Override // com.google.firebase.installations.remote.InstallationResponse
+    @Override
     public InstallationResponse.Builder toBuilder() {
         return new Builder(this);
     }
 
-    /* loaded from: classes4.dex */
     static final class Builder extends InstallationResponse.Builder {
         private TokenResult authToken;
         private String fid;
@@ -98,8 +96,7 @@ final class AutoValue_InstallationResponse extends InstallationResponse {
         private InstallationResponse.ResponseCode responseCode;
         private String uri;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public Builder() {
+        Builder() {
         }
 
         private Builder(InstallationResponse installationResponse) {
@@ -110,37 +107,37 @@ final class AutoValue_InstallationResponse extends InstallationResponse {
             this.responseCode = installationResponse.getResponseCode();
         }
 
-        @Override // com.google.firebase.installations.remote.InstallationResponse.Builder
+        @Override
         public InstallationResponse.Builder setUri(String str) {
             this.uri = str;
             return this;
         }
 
-        @Override // com.google.firebase.installations.remote.InstallationResponse.Builder
+        @Override
         public InstallationResponse.Builder setFid(String str) {
             this.fid = str;
             return this;
         }
 
-        @Override // com.google.firebase.installations.remote.InstallationResponse.Builder
+        @Override
         public InstallationResponse.Builder setRefreshToken(String str) {
             this.refreshToken = str;
             return this;
         }
 
-        @Override // com.google.firebase.installations.remote.InstallationResponse.Builder
+        @Override
         public InstallationResponse.Builder setAuthToken(TokenResult tokenResult) {
             this.authToken = tokenResult;
             return this;
         }
 
-        @Override // com.google.firebase.installations.remote.InstallationResponse.Builder
+        @Override
         public InstallationResponse.Builder setResponseCode(InstallationResponse.ResponseCode responseCode) {
             this.responseCode = responseCode;
             return this;
         }
 
-        @Override // com.google.firebase.installations.remote.InstallationResponse.Builder
+        @Override
         public InstallationResponse build() {
             return new AutoValue_InstallationResponse(this.uri, this.fid, this.refreshToken, this.authToken, this.responseCode);
         }

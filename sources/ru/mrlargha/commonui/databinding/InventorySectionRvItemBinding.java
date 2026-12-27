@@ -6,7 +6,6 @@ import android.view.ViewGroup;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewbinding.ViewBinding;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class InventorySectionRvItemBinding implements ViewBinding {
     private final RecyclerView rootView;
     public final RecyclerView rv;
@@ -16,7 +15,7 @@ public final class InventorySectionRvItemBinding implements ViewBinding {
         this.rv = rv;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public RecyclerView getRoot() {
         return this.rootView;
     }

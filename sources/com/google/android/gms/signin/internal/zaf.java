@@ -5,11 +5,8 @@ import android.os.IInterface;
 import android.os.Parcel;
 import android.os.RemoteException;
 import com.google.android.gms.common.internal.IAccountAccessor;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class zaf extends com.google.android.gms.internal.base.zaa implements IInterface {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zaf(IBinder iBinder) {
+    zaf(IBinder iBinder) {
         super(iBinder, "com.google.android.gms.signin.internal.ISignInService");
     }
 

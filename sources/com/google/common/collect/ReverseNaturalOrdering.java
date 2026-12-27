@@ -4,32 +4,31 @@ import com.google.common.base.Preconditions;
 import java.io.Serializable;
 import java.util.Iterator;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 final class ReverseNaturalOrdering extends Ordering<Comparable<?>> implements Serializable {
     static final ReverseNaturalOrdering INSTANCE = new ReverseNaturalOrdering();
     private static final long serialVersionUID = 0;
 
-    @Override // com.google.common.collect.Ordering
-    public /* bridge */ /* synthetic */ Object max(Iterable iterable) {
+    @Override
+    public Object max(Iterable iterable) {
         return max((Iterable<Comparable>) iterable);
     }
 
-    @Override // com.google.common.collect.Ordering
-    public /* bridge */ /* synthetic */ Object max(Iterator iterator) {
+    @Override
+    public Object max(Iterator iterator) {
         return max((Iterator<Comparable>) iterator);
     }
 
-    @Override // com.google.common.collect.Ordering
-    public /* bridge */ /* synthetic */ Object min(Iterable iterable) {
+    @Override
+    public Object min(Iterable iterable) {
         return min((Iterable<Comparable>) iterable);
     }
 
-    @Override // com.google.common.collect.Ordering
-    public /* bridge */ /* synthetic */ Object min(Iterator iterator) {
+    @Override
+    public Object min(Iterator iterator) {
         return min((Iterator<Comparable>) iterator);
     }
 
-    @Override // com.google.common.collect.Ordering, java.util.Comparator
+    @Override
     public int compare(Comparable<?> left, Comparable<?> right) {
         Preconditions.checkNotNull(left);
         if (left == right) {
@@ -38,47 +37,47 @@ final class ReverseNaturalOrdering extends Ordering<Comparable<?>> implements Se
         return right.compareTo(left);
     }
 
-    @Override // com.google.common.collect.Ordering
+    @Override
     public <S extends Comparable<?>> Ordering<S> reverse() {
         return Ordering.natural();
     }
 
-    @Override // com.google.common.collect.Ordering
+    @Override
     public <E extends Comparable<?>> E min(E a2, E b) {
         return (E) NaturalOrdering.INSTANCE.max(a2, b);
     }
 
-    @Override // com.google.common.collect.Ordering
+    @Override
     public <E extends Comparable<?>> E min(E a2, E b, E c, E... rest) {
         return (E) NaturalOrdering.INSTANCE.max(a2, b, c, rest);
     }
 
-    @Override // com.google.common.collect.Ordering
+    @Override
     public <E extends Comparable<?>> E min(Iterator<E> iterator) {
         return (E) NaturalOrdering.INSTANCE.max(iterator);
     }
 
-    @Override // com.google.common.collect.Ordering
+    @Override
     public <E extends Comparable<?>> E min(Iterable<E> iterable) {
         return (E) NaturalOrdering.INSTANCE.max(iterable);
     }
 
-    @Override // com.google.common.collect.Ordering
+    @Override
     public <E extends Comparable<?>> E max(E a2, E b) {
         return (E) NaturalOrdering.INSTANCE.min(a2, b);
     }
 
-    @Override // com.google.common.collect.Ordering
+    @Override
     public <E extends Comparable<?>> E max(E a2, E b, E c, E... rest) {
         return (E) NaturalOrdering.INSTANCE.min(a2, b, c, rest);
     }
 
-    @Override // com.google.common.collect.Ordering
+    @Override
     public <E extends Comparable<?>> E max(Iterator<E> iterator) {
         return (E) NaturalOrdering.INSTANCE.min(iterator);
     }
 
-    @Override // com.google.common.collect.Ordering
+    @Override
     public <E extends Comparable<?>> E max(Iterable<E> iterable) {
         return (E) NaturalOrdering.INSTANCE.min(iterable);
     }

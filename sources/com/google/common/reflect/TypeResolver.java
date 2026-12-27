@@ -19,7 +19,6 @@ import java.util.concurrent.atomic.AtomicInteger;
 import javax.annotation.CheckForNull;
 import kotlin.text.Typography;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class TypeResolver {
     private final TypeTable typeTable;
 
@@ -31,13 +30,11 @@ public final class TypeResolver {
         this.typeTable = typeTable;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static TypeResolver covariantly(Type contextType) {
+    static TypeResolver covariantly(Type contextType) {
         return new TypeResolver().where(TypeMappingIntrospector.getTypeMappings(contextType));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static TypeResolver invariantly(Type contextType) {
+    static TypeResolver invariantly(Type contextType) {
         return new TypeResolver().where(TypeMappingIntrospector.getTypeMappings(WildcardCapturer.INSTANCE.capture(contextType)));
     }
 
@@ -47,23 +44,21 @@ public final class TypeResolver {
         return where(newHashMap);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public TypeResolver where(Map<TypeVariableKey, ? extends Type> mappings) {
+    TypeResolver where(Map<TypeVariableKey, ? extends Type> mappings) {
         return new TypeResolver(this.typeTable.where(mappings));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static void populateTypeMappings(final Map<TypeVariableKey, Type> mappings, Type from, final Type to) {
         if (from.equals(to)) {
             return;
         }
-        new TypeVisitor() { // from class: com.google.common.reflect.TypeResolver.1
-            @Override // com.google.common.reflect.TypeVisitor
+        new TypeVisitor() {
+            @Override
             void visitTypeVariable(TypeVariable<?> typeVariable) {
                 mappings.put(new TypeVariableKey(typeVariable), to);
             }
 
-            @Override // com.google.common.reflect.TypeVisitor
+            @Override
             void visitWildcardType(WildcardType fromWildcardType) {
                 Type type = to;
                 if (type instanceof WildcardType) {
@@ -82,7 +77,7 @@ public final class TypeResolver {
                 }
             }
 
-            @Override // com.google.common.reflect.TypeVisitor
+            @Override
             void visitParameterizedType(ParameterizedType fromParameterizedType) {
                 Type type = to;
                 if (type instanceof WildcardType) {
@@ -101,7 +96,7 @@ public final class TypeResolver {
                 }
             }
 
-            @Override // com.google.common.reflect.TypeVisitor
+            @Override
             void visitGenericArrayType(GenericArrayType fromArrayType) {
                 Type type = to;
                 if (type instanceof WildcardType) {
@@ -112,7 +107,7 @@ public final class TypeResolver {
                 TypeResolver.populateTypeMappings(mappings, fromArrayType.getGenericComponentType(), componentType);
             }
 
-            @Override // com.google.common.reflect.TypeVisitor
+            @Override
             void visitClass(Class<?> fromClass) {
                 if (!(to instanceof WildcardType)) {
                     throw new IllegalArgumentException("No type mapping from " + fromClass + " to " + to);
@@ -135,15 +130,13 @@ public final class TypeResolver {
         return type instanceof WildcardType ? resolveWildcardType((WildcardType) type) : type;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Type[] resolveTypesInPlace(Type[] types) {
+    Type[] resolveTypesInPlace(Type[] types) {
         for (int i = 0; i < types.length; i++) {
             types[i] = resolveType(types[i]);
         }
         return types;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public Type[] resolveTypes(Type[] types) {
         Type[] typeArr = new Type[types.length];
         for (int i = 0; i < types.length; i++) {
@@ -165,7 +158,6 @@ public final class TypeResolver {
         return Types.newParameterizedTypeWithOwner(ownerType == null ? null : resolveType(ownerType), (Class) resolveType(type.getRawType()), resolveTypes(type.getActualTypeArguments()));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static <T> T expectArgument(Class<T> type, Object arg) {
         try {
             return type.cast(arg);
@@ -174,9 +166,7 @@ public final class TypeResolver {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class TypeTable {
+    private static class TypeTable {
         private final ImmutableMap<TypeVariableKey, Type> map;
 
         TypeTable() {
@@ -200,21 +190,20 @@ public final class TypeResolver {
         }
 
         final Type resolve(final TypeVariable<?> var) {
-            return resolveInternal(var, new TypeTable(this) { // from class: com.google.common.reflect.TypeResolver.TypeTable.1
-                final /* synthetic */ TypeTable this$0;
+            return resolveInternal(var, new TypeTable(this) {
+                final TypeTable this$0;
 
                 {
                     this.this$0 = this;
                 }
 
-                @Override // com.google.common.reflect.TypeResolver.TypeTable
+                @Override
                 public Type resolveInternal(TypeVariable<?> intermediateVar, TypeTable forDependent) {
                     return intermediateVar.getGenericDeclaration().equals(var.getGenericDeclaration()) ? intermediateVar : this.resolveInternal(intermediateVar, forDependent);
                 }
             });
         }
 
-        /* JADX WARN: Type inference failed for: r2v6, types: [java.lang.reflect.GenericDeclaration] */
         Type resolveInternal(TypeVariable<?> var, TypeTable forDependants) {
             Type type = this.map.get(new TypeVariableKey(var));
             if (type == null) {
@@ -231,7 +220,6 @@ public final class TypeResolver {
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class TypeMappingIntrospector extends TypeVisitor {
         private final Map<TypeVariableKey, Type> mappings = Maps.newHashMap();
 
@@ -245,13 +233,13 @@ public final class TypeResolver {
             return ImmutableMap.copyOf((Map) typeMappingIntrospector.mappings);
         }
 
-        @Override // com.google.common.reflect.TypeVisitor
+        @Override
         void visitClass(Class<?> clazz) {
             visit(clazz.getGenericSuperclass());
             visit(clazz.getGenericInterfaces());
         }
 
-        @Override // com.google.common.reflect.TypeVisitor
+        @Override
         void visitParameterizedType(ParameterizedType parameterizedType) {
             Class cls = (Class) parameterizedType.getRawType();
             TypeVariable[] typeParameters = cls.getTypeParameters();
@@ -264,12 +252,12 @@ public final class TypeResolver {
             visit(parameterizedType.getOwnerType());
         }
 
-        @Override // com.google.common.reflect.TypeVisitor
+        @Override
         void visitTypeVariable(TypeVariable<?> t) {
             visit(t.getBounds());
         }
 
-        @Override // com.google.common.reflect.TypeVisitor
+        @Override
         void visitWildcardType(WildcardType t) {
             visit(t.getUpperBounds());
         }
@@ -292,7 +280,6 @@ public final class TypeResolver {
         }
     }
 
-    /* loaded from: classes4.dex */
     private static class WildcardCapturer {
         static final WildcardCapturer INSTANCE = new WildcardCapturer();
         private final AtomicInteger id;
@@ -337,14 +324,14 @@ public final class TypeResolver {
         }
 
         private WildcardCapturer forTypeVariable(final TypeVariable<?> typeParam) {
-            return new WildcardCapturer(this, this.id) { // from class: com.google.common.reflect.TypeResolver.WildcardCapturer.1
-                final /* synthetic */ WildcardCapturer this$0;
+            return new WildcardCapturer(this, this.id) {
+                final WildcardCapturer this$0;
 
                 {
                     this.this$0 = this;
                 }
 
-                @Override // com.google.common.reflect.TypeResolver.WildcardCapturer
+                @Override
                 TypeVariable<?> captureAsTypeVariable(Type[] upperBounds) {
                     LinkedHashSet linkedHashSet = new LinkedHashSet(Arrays.asList(upperBounds));
                     linkedHashSet.addAll(Arrays.asList(typeParam.getBounds()));
@@ -369,13 +356,10 @@ public final class TypeResolver {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class TypeVariableKey {
+    static final class TypeVariableKey {
         private final TypeVariable<?> var;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public TypeVariableKey(TypeVariable<?> var) {
+        TypeVariableKey(TypeVariable<?> var) {
             this.var = (TypeVariable) Preconditions.checkNotNull(var);
         }
 

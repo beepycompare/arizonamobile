@@ -5,19 +5,16 @@ import android.content.Context;
 import android.content.Intent;
 import android.util.Log;
 import android.view.View;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 final class zae implements View.OnClickListener {
-    final /* synthetic */ Context zaa;
-    final /* synthetic */ Intent zab;
+    final Context zaa;
+    final Intent zab;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zae(Context context, Intent intent) {
+    zae(Context context, Intent intent) {
         this.zaa = context;
         this.zab = intent;
     }
 
-    @Override // android.view.View.OnClickListener
+    @Override
     public final void onClick(View view) {
         try {
             this.zaa.startActivity(this.zab);

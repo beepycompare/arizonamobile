@@ -16,11 +16,8 @@ import java.util.List;
 import java.util.Map;
 import kotlin.collections.CollectionsKt;
 import kotlin.text.StringsKt;
-/* loaded from: classes5.dex */
 public final class n {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final ServiceContext f436a;
+    public final ServiceContext f435a;
     public final G b;
     public SdkIdentifiers c;
     public final SystemTimeProvider d = new SystemTimeProvider();
@@ -29,7 +26,7 @@ public final class n {
     public final q g;
 
     public n(ServiceContext serviceContext, G g, SdkIdentifiers sdkIdentifiers) {
-        this.f436a = serviceContext;
+        this.f435a = serviceContext;
         this.b = g;
         this.c = sdkIdentifiers;
         this.e = new o(serviceContext.getNetworkContext().getSslSocketFactoryProvider(), this);
@@ -40,22 +37,22 @@ public final class n {
     public static final void a(D d, n nVar, RequestConfig requestConfig) {
         if (d.b) {
             G g = nVar.b;
-            String str = d.f420a;
+            String str = d.f419a;
             g.d.put(str, new E(str, nVar.d.currentTimeMillis(), d.d ? A.d : A.e));
-            g.f423a.putString(g.c, g.b.fromModel(CollectionsKt.toList(g.d.values())));
+            g.f422a.putString(g.c, g.b.fromModel(CollectionsKt.toList(g.d.values())));
             q qVar = nVar.g;
             SdkIdentifiers sdkIdentifiers = nVar.c;
-            qVar.f439a.getClass();
+            qVar.f438a.getClass();
             String a2 = v.a(d);
             t tVar = qVar.b;
             tVar.getClass();
             ArrayList arrayList = new ArrayList();
             if (requestConfig.getReportEventEnabled()) {
-                arrayList.add(new p(tVar.f441a));
+                arrayList.add(new p(tVar.f440a));
             }
             String reportUrl = requestConfig.getReportUrl();
             if (reportUrl != null && !StringsKt.isBlank(reportUrl)) {
-                arrayList.add(new r(tVar.f441a, requestConfig.getReportUrl()));
+                arrayList.add(new r(tVar.f440a, requestConfig.getReportUrl()));
             }
             Iterator it = arrayList.iterator();
             while (it.hasNext()) {
@@ -73,30 +70,30 @@ public final class n {
     }
 
     public static final void a(n nVar, RequestConfig requestConfig) {
-        y c0092a;
+        y c0093a;
         x xVar = nVar.f;
         Preconditions preconditions = requestConfig.getPreconditions();
         xVar.getClass();
-        if (w.f443a[preconditions.getNetworkType().ordinal()] == 1) {
-            c0092a = new C0093b(xVar.f444a);
+        if (w.f442a[preconditions.getNetworkType().ordinal()] == 1) {
+            c0093a = new C0094b(xVar.f443a);
         } else {
-            c0092a = new C0092a();
+            c0093a = new C0093a();
         }
-        if (c0092a.a()) {
+        if (c0093a.a()) {
             o oVar = nVar.e;
             oVar.getClass();
             Request.Builder builder = new Request.Builder(requestConfig.getUrl());
             for (Map.Entry<String, List<String>> entry : requestConfig.getHeaders().entrySet()) {
                 builder.addHeader(entry.getKey(), CollectionsKt.joinToString$default(entry.getValue(), ", ", null, null, 0, null, null, 62, null));
             }
-            Response execute = new NetworkClientBuilder().withSettings(new NetworkClientSettings.Builder().withSslSocketFactory(oVar.f437a.getSslSocketFactory()).withUseCaches(false).withInstanceFollowRedirects(true).withMaxResponseSize(102400).build()).build().newCall(builder.build()).execute();
+            Response execute = new NetworkClientBuilder().withSettings(new NetworkClientSettings.Builder().withSslSocketFactory(oVar.f436a.getSslSocketFactory()).withUseCaches(false).withInstanceFollowRedirects(true).withMaxResponseSize(102400).build()).build().newCall(builder.build()).execute();
             oVar.b.a(new D(requestConfig.getType(), execute.isCompleted(), execute.getUrl(), requestConfig.getValidResponseCodes().contains(Integer.valueOf(execute.getCode())), execute.getCode(), execute.getResponseData(), execute.getHeaders()), requestConfig);
         }
     }
 
     public final void a(final D d, final RequestConfig requestConfig) {
-        this.f436a.getExecutorProvider().getModuleExecutor().execute(new Runnable() { // from class: io.appmetrica.analytics.idsync.impl.n$$ExternalSyntheticLambda1
-            @Override // java.lang.Runnable
+        this.f435a.getExecutorProvider().getModuleExecutor().execute(new Runnable() {
+            @Override
             public final void run() {
                 n.a(D.this, this, requestConfig);
             }
@@ -121,8 +118,8 @@ public final class n {
                 return;
             }
         }
-        this.f436a.getExecutorProvider().getSupportIOExecutor().execute(new Runnable() { // from class: io.appmetrica.analytics.idsync.impl.n$$ExternalSyntheticLambda0
-            @Override // java.lang.Runnable
+        this.f435a.getExecutorProvider().getSupportIOExecutor().execute(new Runnable() {
+            @Override
             public final void run() {
                 n.a(n.this, requestConfig);
             }

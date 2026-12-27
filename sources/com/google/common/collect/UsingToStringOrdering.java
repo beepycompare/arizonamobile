@@ -2,12 +2,11 @@ package com.google.common.collect;
 
 import java.io.Serializable;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 final class UsingToStringOrdering extends Ordering<Object> implements Serializable {
     static final UsingToStringOrdering INSTANCE = new UsingToStringOrdering();
     private static final long serialVersionUID = 0;
 
-    @Override // com.google.common.collect.Ordering, java.util.Comparator
+    @Override
     public int compare(Object left, Object right) {
         return left.toString().compareTo(right.toString());
     }

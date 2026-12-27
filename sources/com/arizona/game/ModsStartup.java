@@ -24,9 +24,7 @@ import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlinx.metadata.internal.metadata.jvm.deserialization.JvmProtoBufUtil;
 import org.json.JSONObject;
-/* compiled from: ModsStartup.kt */
 @Metadata(d1 = {"\u0000N\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010#\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0000\bÁ\u0002\u0018\u00002\u00020\u0001:\u0001&B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\"\u0010\u0015\u001a\u00020\f2\u0006\u0010\u0016\u001a\u00020\u00142\u0012\u0010\u0017\u001a\u000e\u0012\u0004\u0012\u00020\u000b\u0012\u0004\u0012\u00020\f0\nJ\u001a\u0010\u0018\u001a\u00020\f2\u0012\u0010\u0017\u001a\u000e\u0012\u0004\u0012\u00020\u000b\u0012\u0004\u0012\u00020\f0\nJ\u0010\u0010\u0019\u001a\u00020\f2\u0006\u0010\u001a\u001a\u00020\u000bH\u0002J\u0006\u0010\u001b\u001a\u00020\fJ\u0006\u0010\u001c\u001a\u00020\fJ\u0010\u0010\u001d\u001a\u00020\u001e2\u0006\u0010\u001f\u001a\u00020\u001eH\u0002J\u001a\u0010 \u001a\u00020\f2\u0006\u0010\u001f\u001a\u00020\u00122\b\b\u0002\u0010!\u001a\u00020\u000eH\u0002J\u0010\u0010\"\u001a\u00020\f2\u0006\u0010\u001f\u001a\u00020\u0012H\u0002J\u0010\u0010#\u001a\u00020\f2\u0006\u0010$\u001a\u00020\u0012H\u0002J\u0006\u0010%\u001a\u00020\fR\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R \u0010\b\u001a\u0014\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u00020\u000b\u0012\u0004\u0012\u00020\f0\n0\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u000eX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u000eX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u000bX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0011\u001a\u0004\u0018\u00010\u0012X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0013\u001a\u0004\u0018\u00010\u0014X\u0082\u000e¢\u0006\u0002\n\u0000Ê\u0001\f\b'\u0012\b\b(\u0012\u0004\b\u0003\u0010\u0002¨\u0006\u0013"}, d2 = {"Lcom/arizona/game/ModsStartup;", "", "<init>", "()V", JvmProtoBufUtil.DEFAULT_MODULE_NAME, "Landroid/os/Handler;", "worker", "Ljava/util/concurrent/ThreadPoolExecutor;", "listeners", "", "Lkotlin/Function1;", "Lcom/arizona/game/ModsStartup$State;", "", "started", "", "running", RemoteConfigConstants.ResponseFieldKey.STATE, "source", "", "app", "Landroid/content/Context;", "attach", "context", ServiceSpecificExtraArgs.CastExtraArgs.LISTENER, "detach", "publish", "next", "withoutMods", "previous", "configureReload", "Lorg/json/JSONObject;", "config", "finish", "hotReload", "validate", "validateAndFinish", "rawConfig", "retry", "State", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class ModsStartup {
     public static final int $stable = 0;
     private static Context app;
@@ -35,8 +33,8 @@ public final class ModsStartup {
     private static boolean started;
     public static final ModsStartup INSTANCE = new ModsStartup();
     private static final Handler main = new Handler(Looper.getMainLooper());
-    private static final ThreadPoolExecutor worker = new ThreadPoolExecutor(0, 1, 1, TimeUnit.SECONDS, new LinkedBlockingQueue(), new ThreadFactory() { // from class: com.arizona.game.ModsStartup$$ExternalSyntheticLambda6
-        @Override // java.util.concurrent.ThreadFactory
+    private static final ThreadPoolExecutor worker = new ThreadPoolExecutor(0, 1, 1, TimeUnit.SECONDS, new LinkedBlockingQueue(), new ThreadFactory() {
+        @Override
         public final Thread newThread(Runnable runnable) {
             return ModsStartup.worker$lambda$0(runnable);
         }
@@ -44,9 +42,7 @@ public final class ModsStartup {
     private static final Set<Function1<State, Unit>> listeners = new LinkedHashSet();
     private static State state = new State(null, null, null, null, 15, null);
 
-    /* compiled from: ModsStartup.kt */
     @Metadata(d1 = {"\u0000.\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u000b\n\u0002\u0010\u000b\n\u0002\b\n\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\b\u0087\b\u0018\u00002\u00020\u0001B7\u0012\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u0003\u0012\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005\u0012\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u0005\u0012\n\b\u0002\u0010\u0007\u001a\u0004\u0018\u00010\u0005¢\u0006\u0004\b\b\u0010\tJ\u000b\u0010\u0014\u001a\u0004\u0018\u00010\u0003HÆ\u0003J\u000b\u0010\u0015\u001a\u0004\u0018\u00010\u0005HÆ\u0003J\u000b\u0010\u0016\u001a\u0004\u0018\u00010\u0005HÆ\u0003J\u000b\u0010\u0017\u001a\u0004\u0018\u00010\u0005HÆ\u0003J9\u0010\u0018\u001a\u00020\u00002\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u00032\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u00052\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u00052\n\b\u0002\u0010\u0007\u001a\u0004\u0018\u00010\u0005HÆ\u0001J\u0014\u0010\u0019\u001a\u00020\u00112\b\u0010\u001a\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010\u001b\u001a\u00020\u001cHÖ\u0081\u0004J\n\u0010\u001d\u001a\u00020\u0005HÖ\u0081\u0004R\u0013\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u0013\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u0013\u0010\u0006\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\rR\u0013\u0010\u0007\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\rR\u0011\u0010\u0010\u001a\u00020\u00118F¢\u0006\u0006\u001a\u0004\b\u0012\u0010\u0013Ê\u0001\f\b\u001f\u0012\b\b \u0012\u0004\b\u0003\u0010\u0000¨\u0006\u001e"}, d2 = {"Lcom/arizona/game/ModsStartup$State;", "", "progress", "Lcom/miami/game/core/settings/mods/ModsSynchronizer$Progress;", "config", "", "error", "previous", "<init>", "(Lcom/miami/game/core/settings/mods/ModsSynchronizer$Progress;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V", "getProgress", "()Lcom/miami/game/core/settings/mods/ModsSynchronizer$Progress;", "getConfig", "()Ljava/lang/String;", "getError", "getPrevious", "hasPreparationUi", "", "getHasPreparationUi", "()Z", "component1", "component2", "component3", "component4", "copy", "equals", "other", "hashCode", "", "toString", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class State {
         public static final int $stable = 8;
         private final String config;
@@ -58,7 +54,7 @@ public final class ModsStartup {
             this(null, null, null, null, 15, null);
         }
 
-        public static /* synthetic */ State copy$default(State state, ModsSynchronizer.Progress progress, String str, String str2, String str3, int i, Object obj) {
+        public static State copy$default(State state, ModsSynchronizer.Progress progress, String str, String str2, String str3, int i, Object obj) {
             if ((i & 1) != 0) {
                 progress = state.progress;
             }
@@ -130,7 +126,7 @@ public final class ModsStartup {
             this.previous = str3;
         }
 
-        public /* synthetic */ State(ModsSynchronizer.Progress progress, String str, String str2, String str3, int i, DefaultConstructorMarker defaultConstructorMarker) {
+        public State(ModsSynchronizer.Progress progress, String str, String str2, String str3, int i, DefaultConstructorMarker defaultConstructorMarker) {
             this((i & 1) != 0 ? null : progress, (i & 2) != 0 ? null : str, (i & 4) != 0 ? null : str2, (i & 8) != 0 ? null : str3);
         }
 
@@ -161,8 +157,7 @@ public final class ModsStartup {
     private ModsStartup() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Thread worker$lambda$0(Runnable runnable) {
+    static final Thread worker$lambda$0(Runnable runnable) {
         return new Thread(runnable, "Mods preparation");
     }
 
@@ -212,12 +207,13 @@ public final class ModsStartup {
         if (context == null) {
             throw new IllegalArgumentException("Required value was null.".toString());
         }
+        ModsErrorLog.INSTANCE.start(context, jSONObject.optBoolean("enabled", false) ? source : null);
         JSONObject put = jSONObject.put("hotReload", jSONObject.optBoolean("enabled", false) && ModsPreferences.INSTANCE.hotReloadCapable(context)).put("language", context.getResources().getConfiguration().getLocales().get(0).getLanguage());
         Intrinsics.checkNotNullExpressionValue(put, "put(...)");
         return put;
     }
 
-    static /* synthetic */ void finish$default(ModsStartup modsStartup, String str, boolean z, int i, Object obj) {
+    static void finish$default(ModsStartup modsStartup, String str, boolean z, int i, Object obj) {
         if ((i & 2) != 0) {
             z = false;
         }
@@ -269,31 +265,30 @@ public final class ModsStartup {
         Intrinsics.checkNotNullExpressionValue(jSONObject, "toString(...)");
         running = true;
         final String previous = state.getPrevious();
-        worker.execute(new Runnable() { // from class: com.arizona.game.ModsStartup$$ExternalSyntheticLambda8
-            @Override // java.lang.Runnable
+        worker.execute(new Runnable() {
+            @Override
             public final void run() {
                 ModsStartup.validateAndFinish$lambda$0(optBoolean, context, jSONObject, z, previous);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void validateAndFinish$lambda$0(final boolean z, Context context, final String str, final boolean z2, final String str2) {
+    static final void validateAndFinish$lambda$0(final boolean z, Context context, final String str, final boolean z2, final String str2) {
         try {
             if (!z) {
                 ModsStorage.INSTANCE.clearImportedCopies(context);
             } else {
                 INSTANCE.validate(str);
             }
-            main.post(new Runnable() { // from class: com.arizona.game.ModsStartup$$ExternalSyntheticLambda4
-                @Override // java.lang.Runnable
+            main.post(new Runnable() {
+                @Override
                 public final void run() {
                     ModsStartup.validateAndFinish$lambda$0$0(z, str, z2);
                 }
             });
         } catch (Exception e) {
-            main.post(new Runnable() { // from class: com.arizona.game.ModsStartup$$ExternalSyntheticLambda5
-                @Override // java.lang.Runnable
+            main.post(new Runnable() {
+                @Override
                 public final void run() {
                     ModsStartup.validateAndFinish$lambda$0$1(e, str2);
                 }
@@ -301,7 +296,6 @@ public final class ModsStartup {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void validateAndFinish$lambda$0$0(boolean z, String str, boolean z2) {
         running = false;
         ModsStartup modsStartup = INSTANCE;
@@ -311,7 +305,6 @@ public final class ModsStartup {
         modsStartup.finish(str, z2);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void validateAndFinish$lambda$0$1(Exception exc, String str) {
         running = false;
         ModsStartup modsStartup = INSTANCE;
@@ -329,16 +322,15 @@ public final class ModsStartup {
         }
         running = true;
         publish(new State(new ModsSynchronizer.Progress(true, null, 0, 0L, 0L, 30, null), null, null, null, 14, null));
-        worker.execute(new Runnable() { // from class: com.arizona.game.ModsStartup$$ExternalSyntheticLambda0
-            @Override // java.lang.Runnable
+        worker.execute(new Runnable() {
+            @Override
             public final void run() {
                 ModsStartup.retry$lambda$0(context);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void retry$lambda$0(Context context) {
+    static final void retry$lambda$0(Context context) {
         JSONObject lastGood;
         JSONObject synchronize$default;
         ModsSynchronizer modsSynchronizer = new ModsSynchronizer(context);
@@ -352,8 +344,8 @@ public final class ModsStartup {
                 }
                 synchronize$default = new JSONObject().put("enabled", true).put("source", "directory").put("root", new File(externalFilesDir, "mods").getAbsolutePath());
             } else {
-                synchronize$default = ModsSynchronizer.synchronize$default(modsSynchronizer, str2, false, new Function1() { // from class: com.arizona.game.ModsStartup$$ExternalSyntheticLambda1
-                    @Override // kotlin.jvm.functions.Function1
+                synchronize$default = ModsSynchronizer.synchronize$default(modsSynchronizer, str2, false, new Function1() {
+                    @Override
                     public final Object invoke(Object obj) {
                         Unit retry$lambda$0$0;
                         retry$lambda$0$0 = ModsStartup.retry$lambda$0$0((ModsSynchronizer.Progress) obj);
@@ -368,8 +360,8 @@ public final class ModsStartup {
             Intrinsics.checkNotNullExpressionValue(jSONObject, "toString(...)");
             final boolean z = synchronize$default.getBoolean("hotReload");
             modsStartup.validate(jSONObject);
-            main.post(new Runnable() { // from class: com.arizona.game.ModsStartup$$ExternalSyntheticLambda2
-                @Override // java.lang.Runnable
+            main.post(new Runnable() {
+                @Override
                 public final void run() {
                     ModsStartup.retry$lambda$0$1(jSONObject, z);
                 }
@@ -380,8 +372,8 @@ public final class ModsStartup {
             if (str3 != null && (lastGood = modsSynchronizer.lastGood(str3)) != null) {
                 str = lastGood.toString();
             }
-            main.post(new Runnable() { // from class: com.arizona.game.ModsStartup$$ExternalSyntheticLambda3
-                @Override // java.lang.Runnable
+            main.post(new Runnable() {
+                @Override
                 public final void run() {
                     ModsStartup.retry$lambda$0$3(e, str);
                 }
@@ -389,11 +381,10 @@ public final class ModsStartup {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit retry$lambda$0$0(final ModsSynchronizer.Progress progress) {
         Intrinsics.checkNotNullParameter(progress, "progress");
-        main.post(new Runnable() { // from class: com.arizona.game.ModsStartup$$ExternalSyntheticLambda7
-            @Override // java.lang.Runnable
+        main.post(new Runnable() {
+            @Override
             public final void run() {
                 ModsStartup.retry$lambda$0$0$0(ModsSynchronizer.Progress.this);
             }
@@ -401,18 +392,15 @@ public final class ModsStartup {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void retry$lambda$0$0$0(ModsSynchronizer.Progress progress) {
         INSTANCE.publish(new State(progress, null, null, null, 14, null));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void retry$lambda$0$1(String str, boolean z) {
         running = false;
         INSTANCE.finish(str, z);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void retry$lambda$0$3(Exception exc, String str) {
         running = false;
         ModsStartup modsStartup = INSTANCE;

@@ -8,9 +8,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import java.util.concurrent.Executor;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public final class SharedPreferencesQueue {
+final class SharedPreferencesQueue {
     private final String itemSeparator;
     private final String queueName;
     private final SharedPreferences sharedPreferences;
@@ -25,8 +23,7 @@ public final class SharedPreferencesQueue {
         this.syncExecutor = executor;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static SharedPreferencesQueue createInstance(SharedPreferences sharedPreferences, String str, String str2, Executor executor) {
+    static SharedPreferencesQueue createInstance(SharedPreferences sharedPreferences, String str, String str2, Executor executor) {
         SharedPreferencesQueue sharedPreferencesQueue = new SharedPreferencesQueue(sharedPreferences, str, str2, executor);
         sharedPreferencesQueue.initQueue();
         return sharedPreferencesQueue;
@@ -82,15 +79,14 @@ public final class SharedPreferencesQueue {
     }
 
     private void syncStateAsync() {
-        this.syncExecutor.execute(new Runnable() { // from class: com.google.firebase.messaging.SharedPreferencesQueue$$ExternalSyntheticLambda0
-            @Override // java.lang.Runnable
+        this.syncExecutor.execute(new Runnable() {
+            @Override
             public final void run() {
                 SharedPreferencesQueue.this.syncState();
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void syncState() {
         synchronized (this.internalQueue) {
             this.sharedPreferences.edit().putString(this.queueName, serialize()).apply();

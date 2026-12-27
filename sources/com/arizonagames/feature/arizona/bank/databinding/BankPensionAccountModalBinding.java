@@ -10,7 +10,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.arizonagames.feature.arizona.bank.R;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-/* loaded from: classes3.dex */
 public final class BankPensionAccountModalBinding implements ViewBinding {
     public final FrameLayout bankPensionAccountModal;
     public final CustomCardView bankPensionAccountModalBack;
@@ -38,7 +37,7 @@ public final class BankPensionAccountModalBinding implements ViewBinding {
         this.bankPensionAccountModalTitle = textView4;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

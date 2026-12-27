@@ -4,9 +4,7 @@ import androidx.compose.ui.text.input.TextFieldValue;
 import kotlin.Metadata;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: UndoManager.kt */
 @Metadata(d1 = {"\u00006\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\t\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\b\u0001\u0018\u00002\u00020\u0001:\u0001\u001aB\u0011\u0012\b\b\u0002\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0018\u0010\u0011\u001a\u00020\u00122\u0006\u0010\u0013\u001a\u00020\u00142\b\b\u0002\u0010\u0015\u001a\u00020\rJ\u0006\u0010\u000f\u001a\u00020\u0012J\u000e\u0010\u0016\u001a\u00020\u00122\u0006\u0010\u0013\u001a\u00020\u0014J\b\u0010\u0017\u001a\u00020\u0012H\u0002J\b\u0010\u0018\u001a\u0004\u0018\u00010\u0014J\b\u0010\u0019\u001a\u0004\u0018\u00010\u0014R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007R\u0010\u0010\b\u001a\u0004\u0018\u00010\tX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\n\u001a\u0004\u0018\u00010\tX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\u0003X\u0082\u000e¢\u0006\u0002\n\u0000R\u0012\u0010\f\u001a\u0004\u0018\u00010\rX\u0082\u000e¢\u0006\u0004\n\u0002\u0010\u000eR\u000e\u0010\u000f\u001a\u00020\u0010X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\u001b"}, d2 = {"Landroidx/compose/foundation/text/UndoManager;", "", "maxStoredCharacters", "", "<init>", "(I)V", "getMaxStoredCharacters", "()I", "undoStack", "Landroidx/compose/foundation/text/UndoManager$Entry;", "redoStack", "storedCharacters", "lastSnapshot", "", "Ljava/lang/Long;", "forceNextSnapshot", "", "snapshotIfNeeded", "", "value", "Landroidx/compose/ui/text/input/TextFieldValue;", "now", "makeSnapshot", "removeLastUndo", "undo", "redo", "Entry", "foundation"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class UndoManager {
     public static final int $stable = 8;
     private boolean forceNextSnapshot;
@@ -20,11 +18,8 @@ public final class UndoManager {
         this(0, 1, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: UndoManager.kt */
     @Metadata(d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u000b\b\u0002\u0018\u00002\u00020\u0001B\u001b\u0012\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u0000\u0012\u0006\u0010\u0003\u001a\u00020\u0004¢\u0006\u0004\b\u0005\u0010\u0006R\u001c\u0010\u0002\u001a\u0004\u0018\u00010\u0000X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0007\u0010\b\"\u0004\b\t\u0010\nR\u001a\u0010\u0003\u001a\u00020\u0004X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u000b\u0010\f\"\u0004\b\r\u0010\u000e¨\u0006\u000f"}, d2 = {"Landroidx/compose/foundation/text/UndoManager$Entry;", "", "next", "value", "Landroidx/compose/ui/text/input/TextFieldValue;", "<init>", "(Landroidx/compose/foundation/text/UndoManager$Entry;Landroidx/compose/ui/text/input/TextFieldValue;)V", "getNext", "()Landroidx/compose/foundation/text/UndoManager$Entry;", "setNext", "(Landroidx/compose/foundation/text/UndoManager$Entry;)V", "getValue", "()Landroidx/compose/ui/text/input/TextFieldValue;", "setValue", "(Landroidx/compose/ui/text/input/TextFieldValue;)V", "foundation"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
-    public static final class Entry {
+    private static final class Entry {
         private Entry next;
         private TextFieldValue value;
 
@@ -33,7 +28,7 @@ public final class UndoManager {
             this.value = textFieldValue;
         }
 
-        public /* synthetic */ Entry(Entry entry, TextFieldValue textFieldValue, int i, DefaultConstructorMarker defaultConstructorMarker) {
+        public Entry(Entry entry, TextFieldValue textFieldValue, int i, DefaultConstructorMarker defaultConstructorMarker) {
             this((i & 1) != 0 ? null : entry, textFieldValue);
         }
 
@@ -58,7 +53,7 @@ public final class UndoManager {
         this.maxStoredCharacters = i;
     }
 
-    public /* synthetic */ UndoManager(int i, int i2, DefaultConstructorMarker defaultConstructorMarker) {
+    public UndoManager(int i, int i2, DefaultConstructorMarker defaultConstructorMarker) {
         this((i2 & 1) != 0 ? 100000 : i);
     }
 
@@ -66,7 +61,7 @@ public final class UndoManager {
         return this.maxStoredCharacters;
     }
 
-    public static /* synthetic */ void snapshotIfNeeded$default(UndoManager undoManager, TextFieldValue textFieldValue, long j, int i, Object obj) {
+    public static void snapshotIfNeeded$default(UndoManager undoManager, TextFieldValue textFieldValue, long j, int i, Object obj) {
         if ((i & 2) != 0) {
             j = UndoManager_jvmAndAndroidKt.timeNowMillis();
         }
@@ -115,35 +110,42 @@ public final class UndoManager {
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:14:0x001e A[LOOP:0: B:8:0x000e->B:14:0x001e, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x0023 A[EDGE_INSN: B:18:0x0023->B:15:0x0023 ?: BREAK  , SYNTHETIC] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
     private final void removeLastUndo() {
-        Entry entry;
-        Entry entry2 = this.undoStack;
-        if ((entry2 != null ? entry2.getNext() : null) == null) {
-            return;
-        }
-        while (true) {
-            if (entry2 != null) {
-                Entry next = entry2.getNext();
-                if (next != null) {
-                    entry = next.getNext();
-                    if (entry != null) {
-                        break;
-                    }
-                    entry2 = entry2.getNext();
-                }
-            }
-            entry = null;
-            if (entry != null) {
-            }
-        }
-        if (entry2 != null) {
-            entry2.setNext(null);
-        }
+        /*
+            r2 = this;
+            androidx.compose.foundation.text.UndoManager$Entry r2 = r2.undoStack
+            r0 = 0
+            if (r2 == 0) goto La
+            androidx.compose.foundation.text.UndoManager$Entry r1 = r2.getNext()
+            goto Lb
+        La:
+            r1 = r0
+        Lb:
+            if (r1 != 0) goto Le
+            goto L28
+        Le:
+            if (r2 == 0) goto L1b
+            androidx.compose.foundation.text.UndoManager$Entry r1 = r2.getNext()
+            if (r1 == 0) goto L1b
+            androidx.compose.foundation.text.UndoManager$Entry r1 = r1.getNext()
+            goto L1c
+        L1b:
+            r1 = r0
+        L1c:
+            if (r1 == 0) goto L23
+            androidx.compose.foundation.text.UndoManager$Entry r2 = r2.getNext()
+            goto Le
+        L23:
+            if (r2 == 0) goto L28
+            r2.setNext(r0)
+        L28:
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.foundation.text.UndoManager.removeLastUndo():void");
     }
 
     public final TextFieldValue undo() {

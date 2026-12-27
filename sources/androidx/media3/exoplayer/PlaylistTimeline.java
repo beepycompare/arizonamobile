@@ -9,7 +9,6 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
-/* loaded from: classes3.dex */
 final class PlaylistTimeline extends AbstractConcatenatedTimeline {
     private final HashMap<Object, Integer> childIndexByUid;
     private final int[] firstPeriodInChildIndices;
@@ -23,7 +22,6 @@ final class PlaylistTimeline extends AbstractConcatenatedTimeline {
         this(getTimelines(collection), getUids(collection), shuffleOrder);
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     private PlaylistTimeline(Timeline[] timelineArr, Object[] objArr, ShuffleOrder shuffleOrder) {
         super(false, shuffleOrder);
         int i = 0;
@@ -52,22 +50,21 @@ final class PlaylistTimeline extends AbstractConcatenatedTimeline {
         this.periodCount = i3;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public List<Timeline> getChildTimelines() {
+    List<Timeline> getChildTimelines() {
         return Arrays.asList(this.timelines);
     }
 
-    @Override // androidx.media3.exoplayer.AbstractConcatenatedTimeline
+    @Override
     protected int getChildIndexByPeriodIndex(int i) {
         return Util.binarySearchFloor(this.firstPeriodInChildIndices, i + 1, false, false);
     }
 
-    @Override // androidx.media3.exoplayer.AbstractConcatenatedTimeline
+    @Override
     protected int getChildIndexByWindowIndex(int i) {
         return Util.binarySearchFloor(this.firstWindowInChildIndices, i + 1, false, false);
     }
 
-    @Override // androidx.media3.exoplayer.AbstractConcatenatedTimeline
+    @Override
     protected int getChildIndexByChildUid(Object obj) {
         Integer num = this.childIndexByUid.get(obj);
         if (num == null) {
@@ -76,32 +73,32 @@ final class PlaylistTimeline extends AbstractConcatenatedTimeline {
         return num.intValue();
     }
 
-    @Override // androidx.media3.exoplayer.AbstractConcatenatedTimeline
+    @Override
     protected Timeline getTimelineByChildIndex(int i) {
         return this.timelines[i];
     }
 
-    @Override // androidx.media3.exoplayer.AbstractConcatenatedTimeline
+    @Override
     protected int getFirstPeriodIndexByChildIndex(int i) {
         return this.firstPeriodInChildIndices[i];
     }
 
-    @Override // androidx.media3.exoplayer.AbstractConcatenatedTimeline
+    @Override
     protected int getFirstWindowIndexByChildIndex(int i) {
         return this.firstWindowInChildIndices[i];
     }
 
-    @Override // androidx.media3.exoplayer.AbstractConcatenatedTimeline
+    @Override
     protected Object getChildUidByChildIndex(int i) {
         return this.uids[i];
     }
 
-    @Override // androidx.media3.common.Timeline
+    @Override
     public int getWindowCount() {
         return this.windowCount;
     }
 
-    @Override // androidx.media3.common.Timeline
+    @Override
     public int getPeriodCount() {
         return this.periodCount;
     }
@@ -109,10 +106,10 @@ final class PlaylistTimeline extends AbstractConcatenatedTimeline {
     public PlaylistTimeline copyWithPlaceholderTimeline(ShuffleOrder shuffleOrder) {
         Timeline[] timelineArr = new Timeline[this.timelines.length];
         for (int i = 0; i < this.timelines.length; i++) {
-            timelineArr[i] = new ForwardingTimeline(this.timelines[i]) { // from class: androidx.media3.exoplayer.PlaylistTimeline.1
+            timelineArr[i] = new ForwardingTimeline(this.timelines[i]) {
                 private final Timeline.Window window = new Timeline.Window();
 
-                @Override // androidx.media3.exoplayer.source.ForwardingTimeline, androidx.media3.common.Timeline
+                @Override
                 public Timeline.Period getPeriod(int i2, Timeline.Period period, boolean z) {
                     Timeline.Period period2 = super.getPeriod(i2, period, z);
                     if (super.getWindow(period2.windowIndex, this.window).isLive()) {

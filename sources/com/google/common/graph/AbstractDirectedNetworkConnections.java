@@ -12,31 +12,28 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import javax.annotation.CheckForNull;
-/* JADX INFO: Access modifiers changed from: package-private */
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
-public abstract class AbstractDirectedNetworkConnections<N, E> implements NetworkConnections<N, E> {
+abstract class AbstractDirectedNetworkConnections<N, E> implements NetworkConnections<N, E> {
     final Map<E, N> inEdgeMap;
     final Map<E, N> outEdgeMap;
     private int selfLoopCount;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public AbstractDirectedNetworkConnections(Map<E, N> inEdgeMap, Map<E, N> outEdgeMap, int selfLoopCount) {
+    AbstractDirectedNetworkConnections(Map<E, N> inEdgeMap, Map<E, N> outEdgeMap, int selfLoopCount) {
         this.inEdgeMap = (Map) Preconditions.checkNotNull(inEdgeMap);
         this.outEdgeMap = (Map) Preconditions.checkNotNull(outEdgeMap);
         this.selfLoopCount = Graphs.checkNonNegative(selfLoopCount);
         Preconditions.checkState(selfLoopCount <= inEdgeMap.size() && selfLoopCount <= outEdgeMap.size());
     }
 
-    @Override // com.google.common.graph.NetworkConnections
+    @Override
     public Set<N> adjacentNodes() {
         return Sets.union(predecessors(), successors());
     }
 
-    @Override // com.google.common.graph.NetworkConnections
+    @Override
     public Set<E> incidentEdges() {
-        return new AbstractSet<E>() { // from class: com.google.common.graph.AbstractDirectedNetworkConnections.1
-            @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+        return new AbstractSet<E>() {
+            @Override
             public UnmodifiableIterator<E> iterator() {
                 Iterable union;
                 int i = AbstractDirectedNetworkConnections.this.selfLoopCount;
@@ -49,34 +46,34 @@ public abstract class AbstractDirectedNetworkConnections<N, E> implements Networ
                 return Iterators.unmodifiableIterator(union.iterator());
             }
 
-            @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+            @Override
             public int size() {
                 return IntMath.saturatedAdd(AbstractDirectedNetworkConnections.this.inEdgeMap.size(), AbstractDirectedNetworkConnections.this.outEdgeMap.size() - AbstractDirectedNetworkConnections.this.selfLoopCount);
             }
 
-            @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+            @Override
             public boolean contains(@CheckForNull Object obj) {
                 return AbstractDirectedNetworkConnections.this.inEdgeMap.containsKey(obj) || AbstractDirectedNetworkConnections.this.outEdgeMap.containsKey(obj);
             }
         };
     }
 
-    @Override // com.google.common.graph.NetworkConnections
+    @Override
     public Set<E> inEdges() {
         return Collections.unmodifiableSet(this.inEdgeMap.keySet());
     }
 
-    @Override // com.google.common.graph.NetworkConnections
+    @Override
     public Set<E> outEdges() {
         return Collections.unmodifiableSet(this.outEdgeMap.keySet());
     }
 
-    @Override // com.google.common.graph.NetworkConnections
+    @Override
     public N adjacentNode(E edge) {
         return (N) Objects.requireNonNull(this.outEdgeMap.get(edge));
     }
 
-    @Override // com.google.common.graph.NetworkConnections
+    @Override
     public N removeInEdge(E edge, boolean isSelfLoop) {
         if (isSelfLoop) {
             int i = this.selfLoopCount - 1;
@@ -86,12 +83,12 @@ public abstract class AbstractDirectedNetworkConnections<N, E> implements Networ
         return (N) Objects.requireNonNull(this.inEdgeMap.remove(edge));
     }
 
-    @Override // com.google.common.graph.NetworkConnections
+    @Override
     public N removeOutEdge(E edge) {
         return (N) Objects.requireNonNull(this.outEdgeMap.remove(edge));
     }
 
-    @Override // com.google.common.graph.NetworkConnections
+    @Override
     public void addInEdge(E edge, N node, boolean isSelfLoop) {
         Preconditions.checkNotNull(edge);
         Preconditions.checkNotNull(node);
@@ -103,7 +100,7 @@ public abstract class AbstractDirectedNetworkConnections<N, E> implements Networ
         Preconditions.checkState(this.inEdgeMap.put(edge, node) == null);
     }
 
-    @Override // com.google.common.graph.NetworkConnections
+    @Override
     public void addOutEdge(E edge, N node) {
         Preconditions.checkNotNull(edge);
         Preconditions.checkNotNull(node);

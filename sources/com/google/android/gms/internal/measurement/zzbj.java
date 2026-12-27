@@ -5,11 +5,8 @@ import androidx.constraintlayout.core.motion.utils.TypedValues;
 import io.appmetrica.analytics.coreutils.internal.StringUtils;
 import java.util.Iterator;
 import java.util.List;
-/* compiled from: com.google.android.gms:play-services-measurement@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzbj extends zzav {
-    /* JADX INFO: Access modifiers changed from: protected */
-    public zzbj() {
+    protected zzbj() {
         this.zza.add(zzbk.ASSIGN);
         this.zza.add(zzbk.CONST);
         this.zza.add(zzbk.CREATE_ARRAY);
@@ -25,7 +22,7 @@ public final class zzbj extends zzav {
         this.zza.add(zzbk.VAR);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzav
+    @Override
     public final zzao zza(String str, zzg zzgVar, List list) {
         String str2;
         zzbk zzbkVar = zzbk.ADD;
@@ -152,7 +149,7 @@ public final class zzbj extends zzav {
             return zzao.zzf;
         } else {
             switch (ordinal) {
-                case RectListKt.BitOffsetForGesturable /* 62 */:
+                case RectListKt.BitOffsetForGesturable:
                     zzh.zza(zzbk.TYPEOF.name(), 1, list);
                     zzao zza13 = zzgVar.zza((zzao) list.get(0));
                     if (zza13 instanceof zzat) {

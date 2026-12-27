@@ -11,7 +11,6 @@ import io.reactivex.internal.util.ExceptionHelper;
 import io.reactivex.plugins.RxJavaPlugins;
 import io.reactivex.schedulers.SchedulerRunnableIntrospection;
 import java.util.concurrent.TimeUnit;
-/* loaded from: classes5.dex */
 public abstract class Scheduler {
     static boolean IS_DRIFT_USE_NANOTIME = Boolean.getBoolean("rx2.scheduler.use-nanotime");
     static final long CLOCK_DRIFT_TOLERANCE_NANOSECONDS = TimeUnit.MINUTES.toNanos(Long.getLong("rx2.scheduler.drift-tolerance", 15).longValue());
@@ -61,7 +60,6 @@ public abstract class Scheduler {
         return new SchedulerWhen(function, this);
     }
 
-    /* loaded from: classes5.dex */
     public static abstract class Worker implements Disposable {
         public abstract Disposable schedule(Runnable runnable, long j, TimeUnit timeUnit);
 
@@ -87,9 +85,7 @@ public abstract class Scheduler {
             return Scheduler.computeNow(timeUnit);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* loaded from: classes5.dex */
-        public final class PeriodicTask implements Runnable, SchedulerRunnableIntrospection {
+        final class PeriodicTask implements Runnable, SchedulerRunnableIntrospection {
             long count;
             final Runnable decoratedRun;
             long lastNowNanoseconds;
@@ -105,7 +101,7 @@ public abstract class Scheduler {
                 this.startInNanoseconds = j;
             }
 
-            @Override // java.lang.Runnable
+            @Override
             public void run() {
                 long j;
                 this.decoratedRun.run();
@@ -131,14 +127,13 @@ public abstract class Scheduler {
                 this.sd.replace(Worker.this.schedule(this, j - now, TimeUnit.NANOSECONDS));
             }
 
-            @Override // io.reactivex.schedulers.SchedulerRunnableIntrospection
+            @Override
             public Runnable getWrappedRunnable() {
                 return this.decoratedRun;
             }
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class PeriodicDirectTask implements Disposable, Runnable, SchedulerRunnableIntrospection {
         volatile boolean disposed;
         final Runnable run;
@@ -149,7 +144,7 @@ public abstract class Scheduler {
             this.worker = worker;
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             if (this.disposed) {
                 return;
@@ -163,26 +158,24 @@ public abstract class Scheduler {
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.disposed = true;
             this.worker.dispose();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.disposed;
         }
 
-        @Override // io.reactivex.schedulers.SchedulerRunnableIntrospection
+        @Override
         public Runnable getWrappedRunnable() {
             return this.run;
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class DisposeTask implements Disposable, Runnable, SchedulerRunnableIntrospection {
+    static final class DisposeTask implements Disposable, Runnable, SchedulerRunnableIntrospection {
         final Runnable decoratedRun;
         Thread runner;
         final Worker w;
@@ -192,7 +185,7 @@ public abstract class Scheduler {
             this.w = worker;
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             this.runner = Thread.currentThread();
             try {
@@ -203,7 +196,7 @@ public abstract class Scheduler {
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             if (this.runner == Thread.currentThread()) {
                 Worker worker = this.w;
@@ -215,12 +208,12 @@ public abstract class Scheduler {
             this.w.dispose();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.w.isDisposed();
         }
 
-        @Override // io.reactivex.schedulers.SchedulerRunnableIntrospection
+        @Override
         public Runnable getWrappedRunnable() {
             return this.decoratedRun;
         }

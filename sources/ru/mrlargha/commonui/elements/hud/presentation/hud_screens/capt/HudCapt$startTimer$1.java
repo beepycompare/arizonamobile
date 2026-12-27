@@ -14,124 +14,133 @@ import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.StringCompanionObject;
-import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
-import kotlinx.coroutines.Dispatchers;
 import ru.mrlargha.commonui.databinding.HudCaptBinding;
-/* compiled from: HudCapt.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
 @DebugMetadata(c = "ru.mrlargha.commonui.elements.hud.presentation.hud_screens.capt.HudCapt$startTimer$1", f = "HudCapt.kt", i = {0, 0, 0, 0, 1, 1, 1, 1}, l = {133, 137}, m = "invokeSuspend", n = {"pastTime", "secondsLeft", "minutes", "seconds", "pastTime", "secondsLeft", "minutes", "seconds"}, nl = {137, TsExtractor.TS_STREAM_TYPE_DTS}, s = {"I$0", "J$0", "J$1", "J$2", "I$0", "J$0", "J$1", "J$2"}, v = 2)
-/* loaded from: classes6.dex */
 final class HudCapt$startTimer$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-    final /* synthetic */ HudCaptBinding $binding;
-    final /* synthetic */ long $time;
+    final HudCaptBinding $binding;
+    final long $time;
     int I$0;
     long J$0;
     long J$1;
     long J$2;
     int label;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public HudCapt$startTimer$1(long j, HudCaptBinding hudCaptBinding, Continuation<? super HudCapt$startTimer$1> continuation) {
+    HudCapt$startTimer$1(long j, HudCaptBinding hudCaptBinding, Continuation<? super HudCapt$startTimer$1> continuation) {
         super(2, continuation);
         this.$time = j;
         this.$binding = hudCaptBinding;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         return new HudCapt$startTimer$1(this.$time, this.$binding, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
         return ((HudCapt$startTimer$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:18:0x007c, code lost:
-        if (kotlinx.coroutines.DelayKt.delay(1000, r20) != r1) goto L6;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:13:0x0037  */
-    /* JADX WARN: Removed duplicated region for block: B:21:0x0082  */
-    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:18:0x007c -> B:20:0x007f). Please submit an issue!!! */
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final Object invokeSuspend(Object obj) {
-        int i;
-        long j;
-        long j2;
-        long j3;
-        long j4;
-        long j5;
-        Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        int i2 = this.label;
-        if (i2 == 0) {
-            ResultKt.throwOnFailure(obj);
-            i = 0;
-            j4 = i;
-            j5 = this.$time;
-            if (j4 >= j5) {
-            }
-        } else if (i2 != 1) {
-            if (i2 == 2) {
-                i = this.I$0;
-                ResultKt.throwOnFailure(obj);
-                i += 1000;
-                j4 = i;
-                j5 = this.$time;
-                if (j4 >= j5) {
-                    j = (j5 - j4) / 1000;
-                    long j6 = j / 60;
-                    long j7 = j % 60;
-                    this.I$0 = i;
-                    this.J$0 = j;
-                    this.J$1 = j6;
-                    this.J$2 = j7;
-                    this.label = 1;
-                    if (BuildersKt.withContext(Dispatchers.getMain(), new AnonymousClass1(this.$binding, j6, j7, null), this) != coroutine_suspended) {
-                        j3 = j7;
-                        j2 = j6;
-                        this.I$0 = i;
-                        this.J$0 = j;
-                        this.J$1 = j2;
-                        this.J$2 = j3;
-                        this.label = 2;
-                    }
-                    return coroutine_suspended;
-                }
-                return Unit.INSTANCE;
-            }
-            throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-        } else {
-            j3 = this.J$2;
-            j2 = this.J$1;
-            j = this.J$0;
-            i = this.I$0;
-            ResultKt.throwOnFailure(obj);
-            this.I$0 = i;
-            this.J$0 = j;
-            this.J$1 = j2;
-            this.J$2 = j3;
-            this.label = 2;
-        }
+    public final java.lang.Object invokeSuspend(java.lang.Object r21) {
+        /*
+            r20 = this;
+            r0 = r20
+            java.lang.Object r1 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            int r2 = r0.label
+            r3 = 1000(0x3e8, double:4.94E-321)
+            r5 = 2
+            r6 = 1
+            if (r2 == 0) goto L2c
+            if (r2 == r6) goto L20
+            if (r2 != r5) goto L18
+            int r2 = r0.I$0
+            kotlin.ResultKt.throwOnFailure(r21)
+            goto L7f
+        L18:
+            java.lang.IllegalStateException r0 = new java.lang.IllegalStateException
+            java.lang.String r1 = "call to 'resume' before 'invoke' with coroutine"
+            r0.<init>(r1)
+            throw r0
+        L20:
+            long r7 = r0.J$2
+            long r9 = r0.J$1
+            long r11 = r0.J$0
+            int r2 = r0.I$0
+            kotlin.ResultKt.throwOnFailure(r21)
+            goto L6b
+        L2c:
+            kotlin.ResultKt.throwOnFailure(r21)
+            r2 = 0
+        L30:
+            long r7 = (long) r2
+            long r9 = r0.$time
+            int r11 = (r7 > r9 ? 1 : (r7 == r9 ? 0 : -1))
+            if (r11 >= 0) goto L82
+            long r9 = r9 - r7
+            long r11 = r9 / r3
+            r7 = 60
+            long r15 = r11 / r7
+            long r17 = r11 % r7
+            kotlinx.coroutines.MainCoroutineDispatcher r7 = kotlinx.coroutines.Dispatchers.getMain()
+            kotlin.coroutines.CoroutineContext r7 = (kotlin.coroutines.CoroutineContext) r7
+            ru.mrlargha.commonui.elements.hud.presentation.hud_screens.capt.HudCapt$startTimer$1$1 r13 = new ru.mrlargha.commonui.elements.hud.presentation.hud_screens.capt.HudCapt$startTimer$1$1
+            ru.mrlargha.commonui.databinding.HudCaptBinding r14 = r0.$binding
+            r19 = 0
+            r13.<init>(r14, r15, r17, r19)
+            r10 = r13
+            r13 = r15
+            r8 = r17
+            kotlin.jvm.functions.Function2 r10 = (kotlin.jvm.functions.Function2) r10
+            r15 = r0
+            kotlin.coroutines.Continuation r15 = (kotlin.coroutines.Continuation) r15
+            r0.I$0 = r2
+            r0.J$0 = r11
+            r0.J$1 = r13
+            r0.J$2 = r8
+            r0.label = r6
+            java.lang.Object r7 = kotlinx.coroutines.BuildersKt.withContext(r7, r10, r15)
+            if (r7 != r1) goto L69
+            goto L7e
+        L69:
+            r7 = r8
+            r9 = r13
+        L6b:
+            r13 = r0
+            kotlin.coroutines.Continuation r13 = (kotlin.coroutines.Continuation) r13
+            r0.I$0 = r2
+            r0.J$0 = r11
+            r0.J$1 = r9
+            r0.J$2 = r7
+            r0.label = r5
+            java.lang.Object r7 = kotlinx.coroutines.DelayKt.delay(r3, r13)
+            if (r7 != r1) goto L7f
+        L7e:
+            return r1
+        L7f:
+            int r2 = r2 + 1000
+            goto L30
+        L82:
+            kotlin.Unit r0 = kotlin.Unit.INSTANCE
+            return r0
+        */
+        throw new UnsupportedOperationException("Method not decompiled: ru.mrlargha.commonui.elements.hud.presentation.hud_screens.capt.HudCapt$startTimer$1.invokeSuspend(java.lang.Object):java.lang.Object");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* compiled from: HudCapt.kt */
     @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
     @DebugMetadata(c = "ru.mrlargha.commonui.elements.hud.presentation.hud_screens.capt.HudCapt$startTimer$1$1", f = "HudCapt.kt", i = {}, l = {}, m = "invokeSuspend", n = {}, nl = {}, s = {}, v = 2)
-    /* renamed from: ru.mrlargha.commonui.elements.hud.presentation.hud_screens.capt.HudCapt$startTimer$1$1  reason: invalid class name */
-    /* loaded from: classes6.dex */
-    public static final class AnonymousClass1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-        final /* synthetic */ HudCaptBinding $binding;
-        final /* synthetic */ long $minutes;
-        final /* synthetic */ long $seconds;
+    static final class AnonymousClass1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+        final HudCaptBinding $binding;
+        final long $minutes;
+        final long $seconds;
         int label;
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         AnonymousClass1(HudCaptBinding hudCaptBinding, long j, long j2, Continuation<? super AnonymousClass1> continuation) {
             super(2, continuation);
             this.$binding = hudCaptBinding;
@@ -139,17 +148,17 @@ final class HudCapt$startTimer$1 extends SuspendLambda implements Function2<Coro
             this.$seconds = j2;
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
             return new AnonymousClass1(this.$binding, this.$minutes, this.$seconds, continuation);
         }
 
-        @Override // kotlin.jvm.functions.Function2
+        @Override
         public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
             return ((AnonymousClass1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         public final Object invokeSuspend(Object obj) {
             IntrinsicsKt.getCOROUTINE_SUSPENDED();
             if (this.label != 0) {

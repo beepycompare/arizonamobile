@@ -8,7 +8,6 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class ItemSelectColorMenuBinding implements ViewBinding {
     private final ConstraintLayout rootView;
     public final TextView tvMenuName;
@@ -18,7 +17,7 @@ public final class ItemSelectColorMenuBinding implements ViewBinding {
         this.tvMenuName = tvMenuName;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

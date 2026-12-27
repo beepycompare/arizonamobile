@@ -9,7 +9,10 @@ import android.graphics.Color;
 import android.graphics.PointF;
 import android.graphics.drawable.Drawable;
 import android.text.Editable;
+import android.text.SpannableString;
 import android.text.TextWatcher;
+import android.text.style.ForegroundColorSpan;
+import android.util.Log;
 import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.View;
@@ -65,7 +68,10 @@ import java.util.List;
 import java.util.Set;
 import kotlin.Metadata;
 import kotlin.NoWhenBranchMatchedException;
+import kotlin.Pair;
+import kotlin.TuplesKt;
 import kotlin.Unit;
+import kotlin.collections.ArraysKt;
 import kotlin.collections.CollectionsKt;
 import kotlin.collections.SetsKt;
 import kotlin.enums.EnumEntries;
@@ -73,6 +79,7 @@ import kotlin.enums.EnumEntriesKt;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.Ref;
+import kotlin.ranges.RangesKt;
 import kotlin.text.Regex;
 import kotlin.text.StringsKt;
 import kotlinx.coroutines.BuildersKt__Builders_commonKt;
@@ -86,9 +93,7 @@ import ru.mrlargha.commonui.utils.TokenManagerKt;
 import ru.mrlargha.commonui.utils.ui.ArizonaRetrofit;
 import ru.mrlargha.commonui.utils.ui.money.MoneyElementKt;
 import ru.mrlargha.ui.kit.FlagsKt;
-/* compiled from: FamilyScreen.kt */
-@Metadata(d1 = {"\u0000ö\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0010\u0007\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\b\u0011\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0018\u0002\n\u0002\b\u001b\n\u0002\u0018\u0002\n\u0002\b\u0003\u0018\u00002\u00020\u00012\u00020\u0002:\u0004\u008c\u0001\u008d\u0001B\u0017\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\u0006\u0010\u0005\u001a\u00020\u0006¢\u0006\u0004\b\u0007\u0010\bJ\u0010\u00109\u001a\u00020:2\u0006\u0010;\u001a\u00020\u0011H\u0016J\u0018\u0010<\u001a\u00020:2\u0006\u0010=\u001a\u00020>2\u0006\u0010?\u001a\u00020\u0006H\u0016J\u0010\u0010@\u001a\u00020:2\u0006\u0010A\u001a\u00020\u001cH\u0002J\u0010\u0010B\u001a\u00020:2\u0006\u0010A\u001a\u00020CH\u0002J\u0010\u0010D\u001a\u00020:2\u0006\u0010A\u001a\u00020EH\u0002J\u0010\u0010F\u001a\u00020:2\u0006\u0010A\u001a\u00020GH\u0002J\u0010\u0010H\u001a\u00020:2\u0006\u0010A\u001a\u00020IH\u0002J\u0016\u0010J\u001a\u00020:2\f\u0010A\u001a\b\u0012\u0004\u0012\u00020\u00060KH\u0002J\u0010\u0010L\u001a\u00020:2\u0006\u0010A\u001a\u00020\u001aH\u0002J\b\u0010M\u001a\u00020:H\u0002J\b\u0010N\u001a\u00020:H\u0002J\b\u0010O\u001a\u00020:H\u0002J\u0010\u0010P\u001a\u00020:2\u0006\u0010Q\u001a\u00020\u0006H\u0002J\u0010\u0010R\u001a\u00020:2\u0006\u0010S\u001a\u00020>H\u0002J\u0010\u0010T\u001a\u00020:2\u0006\u0010Q\u001a\u00020\u0006H\u0002J\u0010\u0010U\u001a\u00020:2\u0006\u0010S\u001a\u00020>H\u0002J\u0010\u0010V\u001a\u00020:2\u0006\u0010Q\u001a\u00020\u0006H\u0002J\b\u0010W\u001a\u00020:H\u0002J\b\u0010X\u001a\u00020:H\u0002J\b\u0010Y\u001a\u00020:H\u0002J\b\u0010Z\u001a\u00020:H\u0002J\b\u0010[\u001a\u00020:H\u0002J\u0016\u0010\\\u001a\u00020:2\f\u0010=\u001a\b\u0012\u0004\u0012\u00020]0KH\u0002J\b\u0010^\u001a\u00020:H\u0002J\u0010\u0010_\u001a\u00020:2\u0006\u0010=\u001a\u00020`H\u0002J\u0010\u0010a\u001a\u00020:2\u0006\u0010b\u001a\u00020cH\u0002J\u0018\u0010d\u001a\u00020:2\u0006\u0010e\u001a\u00020\u00062\u0006\u0010S\u001a\u00020>H\u0002J\b\u0010f\u001a\u00020:H\u0002J\b\u0010g\u001a\u00020:H\u0002J\b\u0010h\u001a\u00020:H\u0002J\u0010\u0010i\u001a\u00020:2\u0006\u0010b\u001a\u00020\u0006H\u0002J\u0010\u0010j\u001a\u00020:2\u0006\u0010b\u001a\u00020\u0006H\u0002J\u0010\u0010k\u001a\u00020:2\u0006\u0010b\u001a\u00020\u0006H\u0002J\u0010\u0010l\u001a\u00020:2\u0006\u0010b\u001a\u00020\u0006H\u0002J\u0010\u0010m\u001a\u00020:2\u0006\u0010b\u001a\u00020\u0006H\u0002J\u0010\u0010n\u001a\u00020:2\u0006\u0010b\u001a\u00020oH\u0002J\u0010\u0010p\u001a\u00020:2\u0006\u0010b\u001a\u00020cH\u0002J\b\u0010q\u001a\u00020:H\u0002J\u0010\u0010r\u001a\u00020:2\u0006\u0010b\u001a\u00020`H\u0002J\b\u0010s\u001a\u00020:H\u0002J\b\u0010t\u001a\u00020:H\u0002J\b\u0010u\u001a\u00020:H\u0002J\b\u0010v\u001a\u00020:H\u0002J\b\u0010x\u001a\u00020:H\u0002J\b\u0010z\u001a\u00020:H\u0002J\b\u0010|\u001a\u00020:H\u0002J\b\u0010~\u001a\u00020:H\u0002J\t\u0010\u0080\u0001\u001a\u00020:H\u0002J\t\u0010\u0082\u0001\u001a\u00020:H\u0002J\t\u0010\u0084\u0001\u001a\u00020:H\u0002J\t\u0010\u0086\u0001\u001a\u00020:H\u0002J\t\u0010\u0088\u0001\u001a\u00020:H\u0002J\u0013\u0010\u0089\u0001\u001a\u00020:2\b\u0010\u008a\u0001\u001a\u00030\u008b\u0001H\u0002R\u0016\u0010\t\u001a\n \u000b*\u0004\u0018\u00010\n0\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u0006X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0006X\u0082D¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0011X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0011X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\u0006X\u0082D¢\u0006\u0002\n\u0000R\u000e\u0010\u0014\u001a\u00020\u0015X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0015X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0017\u001a\u0004\u0018\u00010\u0018X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0019\u001a\u0004\u0018\u00010\u001aX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u001b\u001a\u0004\u0018\u00010\u001cX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001d\u001a\u00020\u001eX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001f\u001a\u00020 X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010!\u001a\u00020\"X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010#\u001a\u00020$X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010%\u001a\u00020&X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010'\u001a\u00020(X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010)\u001a\u00020*X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010+\u001a\u00020,X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010-\u001a\u00020.X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010/\u001a\u000200X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u00101\u001a\u000202X\u0082\u0004¢\u0006\u0002\n\u0000R\u0011\u00103\u001a\u000204¢\u0006\b\n\u0000\u001a\u0004\b5\u00106R\u000e\u00107\u001a\u000208X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010w\u001a\u00020\u0011X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010y\u001a\u00020\u0011X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010{\u001a\u00020\u0011X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010}\u001a\u00020\u0011X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u007f\u001a\u00020\u0011X\u0082\u000e¢\u0006\u0002\n\u0000R\u000f\u0010\u0081\u0001\u001a\u00020\u0011X\u0082\u000e¢\u0006\u0002\n\u0000R\u000f\u0010\u0083\u0001\u001a\u00020\u0011X\u0082\u000e¢\u0006\u0002\n\u0000R\u000f\u0010\u0085\u0001\u001a\u00020\u0011X\u0082\u000e¢\u0006\u0002\n\u0000R\u000f\u0010\u0087\u0001\u001a\u00020\u0011X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\u008e\u0001"}, d2 = {"Lcom/arizonagames/feature/arizona/family/FamilyScreen;", "Lru/mrlargha/commonui/core/SAMPUIElement;", "Lru/mrlargha/commonui/elements/authorization/presentation/InterfaceController;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "<init>", "(Landroid/app/Activity;I)V", "screen", "Landroid/view/View;", "kotlin.jvm.PlatformType", "binding", "Lcom/arizonagames/feature/arizona/family/databinding/FamilyMainBinding;", "createSelectedImage", "createSelectedImageMax", "createIsTitleDone", "", "createIsSloganDone", "mapCells", "xMargin", "", "yMargin", "membersCount", "Lcom/arizonagames/feature/arizona/family/data/FamilyMembersCount;", "familyData", "Lcom/arizonagames/feature/arizona/family/data/FamilyData;", "createInfo", "Lcom/arizonagames/feature/arizona/family/data/FamilyCreateData;", "colorsAdapter", "Lcom/arizonagames/feature/arizona/family/adapters/CreateClanColorAdapter;", "mainMenuItemsAdapter", "Lcom/arizonagames/feature/arizona/family/adapters/MainMenuAdapter;", "settingsAdapter", "Lcom/arizonagames/feature/arizona/family/adapters/SettingsAdapter;", "estateAdapter", "Lcom/arizonagames/feature/arizona/family/adapters/EstateAdapter;", "charterAdapter", "Lcom/arizonagames/feature/arizona/family/adapters/CharterAdapter;", "warAdapter", "Lcom/arizonagames/feature/arizona/family/adapters/WarsAdapter;", "membersAdapter", "Lcom/arizonagames/feature/arizona/family/adapters/MembersAdapter;", "charterMembersAdapter", "Lcom/arizonagames/feature/arizona/family/adapters/CharterMembersAdapter;", "ratingAdapter", "Lcom/arizonagames/feature/arizona/family/adapters/RatingAdapter;", "territoryAdapter", "Lcom/arizonagames/feature/arizona/family/adapters/TerritoryAdapter;", "meetingsAdapter", "Lcom/arizonagames/feature/arizona/family/adapters/MeetingsAdapter;", "client", "Lru/mrlargha/commonui/utils/ui/ArizonaRetrofit;", "getClient", "()Lru/mrlargha/commonui/utils/ui/ArizonaRetrofit;", "api", "Lcom/arizonagames/feature/arizona/family/FamilyApi;", "setVisible", "", "visible", "onBackendMessageHandled", "data", "", "subId", "setCreateInfo", "info", "setWarInfo", "Lcom/arizonagames/feature/arizona/family/data/FamilyWarData;", "setCharterInfo", "Lcom/arizonagames/feature/arizona/family/data/FamilyCharterData;", "setSettingsInfo", "Lcom/arizonagames/feature/arizona/family/data/FamilySettingsData;", "setEstateInfo", "Lcom/arizonagames/feature/arizona/family/data/FamilyEstateData;", "setMainMenu", "", "setFamilyInfo", "setupAdapters", "clearAdapters", "setupNavigation", "requestMembers", "page", "requestMembersName", "name", "requestCharterMembers", "requestCharterMembersName", "requestRating", "requestTerritories", "requestTopTerritories", "requestMeetings", "loadMapRetrofit", "loadMembersCount", "setUniqCells", "Lcom/arizonagames/feature/arizona/family/data/UniqCellItem;", "setMap", "setFrameMap", "Lcom/arizonagames/feature/arizona/family/data/FrameMapData;", "setFrameCharter", "item", "Lcom/arizonagames/feature/arizona/family/data/CharterItem;", "setFrameMember", TtmlNode.ATTR_ID, "onClickMembersFrame", "setupCreateClanPage", "checkCreateBntState", "selectMenuItem", "selectSettingsItem", "selectEstateItem", "selectCharterItem", "selectWarItem", "selectMemberItem", "Lcom/arizonagames/feature/arizona/family/data/MemberItem;", "selectCharterMemberItem", "selectRatingItem", "selectTerritoryItem", "setupSort", "sortTerritory1", "sortTerritory2", "sortTerritory3", "sortcharter1state", "sortcharter1", "sortcharter2state", "sortcharter2", "sortcharter3state", "sortcharter3", "sortcharter4state", "sortcharter4", "sortMeetings1state", "sortMeetings1", "sortMeetings2state", "sortMeetings2", "sortMeetings3state", "sortMeetings3", "sortMembers1state", "sortMembers1", "sortMembers2state", "sortMembers2", "navigateTo", "nav", "Lcom/arizonagames/feature/arizona/family/FamilyScreen$Navigation;", "Navigation", "Spawner", "family"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes3.dex */
+@Metadata(d1 = {"\u0000\u0086\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0004\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u001d\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0018\u0002\n\u0002\b\u001b\n\u0002\u0018\u0002\n\u0002\b\u0003\u0018\u00002\u00020\u00012\u00020\u0002:\u0004\u009e\u0001\u009f\u0001B\u0017\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\u0006\u0010\u0005\u001a\u00020\u0006¢\u0006\u0004\b\u0007\u0010\bJ\u0010\u0010@\u001a\u00020A2\u0006\u0010B\u001a\u00020\u0011H\u0016J\u0010\u0010C\u001a\u00020A2\u0006\u0010B\u001a\u00020\u0011H\u0016J\u0018\u0010D\u001a\u00020A2\u0006\u0010E\u001a\u00020F2\u0006\u0010G\u001a\u00020\u0006H\u0016J\u0010\u0010H\u001a\u00020A2\u0006\u0010I\u001a\u00020#H\u0002J\u0010\u0010J\u001a\u00020A2\u0006\u0010I\u001a\u00020KH\u0002J\u0010\u0010L\u001a\u00020A2\u0006\u0010I\u001a\u00020MH\u0002J\u0010\u0010N\u001a\u00020A2\u0006\u0010I\u001a\u00020OH\u0002J\u0010\u0010P\u001a\u00020A2\u0006\u0010I\u001a\u00020QH\u0002J\u0016\u0010R\u001a\u00020A2\f\u0010I\u001a\b\u0012\u0004\u0012\u00020\u00060\u0018H\u0002J\u0010\u0010S\u001a\u00020A2\u0006\u0010I\u001a\u00020!H\u0002J\b\u0010T\u001a\u00020AH\u0002J\b\u0010U\u001a\u00020AH\u0002J\u0010\u0010V\u001a\u00020\u00112\u0006\u0010W\u001a\u00020\u0016H\u0002J\b\u0010X\u001a\u00020AH\u0002J\b\u0010Y\u001a\u00020AH\u0002J\u0010\u0010Z\u001a\u00020A2\u0006\u0010[\u001a\u00020\u0006H\u0002J\u0010\u0010\\\u001a\u00020A2\u0006\u0010]\u001a\u00020FH\u0002J\u0010\u0010^\u001a\u00020A2\u0006\u0010[\u001a\u00020\u0006H\u0002J\u0010\u0010_\u001a\u00020A2\u0006\u0010]\u001a\u00020FH\u0002J\u0010\u0010`\u001a\u00020A2\u0006\u0010[\u001a\u00020\u0006H\u0002J\b\u0010a\u001a\u00020AH\u0002J\b\u0010b\u001a\u00020AH\u0002J\b\u0010c\u001a\u00020AH\u0002J\b\u0010d\u001a\u00020AH\u0002J\b\u0010e\u001a\u00020AH\u0002J\u0016\u0010f\u001a\u00020A2\f\u0010E\u001a\b\u0012\u0004\u0012\u00020\u00190\u0018H\u0002J\b\u0010g\u001a\u00020AH\u0002J\u0010\u0010h\u001a\u00020A2\u0006\u0010i\u001a\u00020\u0014H\u0002J\b\u0010j\u001a\u00020AH\u0002J\b\u0010k\u001a\u00020AH\u0002J\u0010\u0010l\u001a\u00020A2\u0006\u0010i\u001a\u00020\u0014H\u0002J\u0010\u0010m\u001a\u00020A2\u0006\u0010n\u001a\u00020oH\u0002J\b\u0010p\u001a\u00020AH\u0002J\u0010\u0010q\u001a\u00020A2\u0006\u0010E\u001a\u00020rH\u0002J\u0010\u0010s\u001a\u00020A2\u0006\u0010t\u001a\u00020uH\u0002J\u0018\u0010v\u001a\u00020A2\u0006\u0010w\u001a\u00020\u00062\u0006\u0010]\u001a\u00020FH\u0002J\b\u0010x\u001a\u00020AH\u0002J\b\u0010y\u001a\u00020AH\u0002J\b\u0010z\u001a\u00020AH\u0002J\u0010\u0010{\u001a\u00020A2\u0006\u0010t\u001a\u00020\u0006H\u0002J\u0010\u0010|\u001a\u00020A2\u0006\u0010t\u001a\u00020\u0006H\u0002J\u0010\u0010}\u001a\u00020A2\u0006\u0010t\u001a\u00020\u0006H\u0002J\u0010\u0010~\u001a\u00020A2\u0006\u0010t\u001a\u00020\u0006H\u0002J\u0010\u0010\u007f\u001a\u00020A2\u0006\u0010t\u001a\u00020\u0006H\u0002J\u0012\u0010\u0080\u0001\u001a\u00020A2\u0007\u0010t\u001a\u00030\u0081\u0001H\u0002J\u0011\u0010\u0082\u0001\u001a\u00020A2\u0006\u0010t\u001a\u00020uH\u0002J\t\u0010\u0083\u0001\u001a\u00020AH\u0002J\u0011\u0010\u0084\u0001\u001a\u00020A2\u0006\u0010t\u001a\u00020rH\u0002J\t\u0010\u0085\u0001\u001a\u00020AH\u0002J\t\u0010\u0086\u0001\u001a\u00020AH\u0002J\t\u0010\u0087\u0001\u001a\u00020AH\u0002J\t\u0010\u0088\u0001\u001a\u00020AH\u0002J\t\u0010\u008a\u0001\u001a\u00020AH\u0002J\t\u0010\u008c\u0001\u001a\u00020AH\u0002J\t\u0010\u008e\u0001\u001a\u00020AH\u0002J\t\u0010\u0090\u0001\u001a\u00020AH\u0002J\t\u0010\u0092\u0001\u001a\u00020AH\u0002J\t\u0010\u0094\u0001\u001a\u00020AH\u0002J\t\u0010\u0096\u0001\u001a\u00020AH\u0002J\t\u0010\u0098\u0001\u001a\u00020AH\u0002J\t\u0010\u009a\u0001\u001a\u00020AH\u0002J\u0013\u0010\u009b\u0001\u001a\u00020A2\b\u0010\u009c\u0001\u001a\u00030\u009d\u0001H\u0002R\u0016\u0010\t\u001a\n \u000b*\u0004\u0018\u00010\n0\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u0006X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0006X\u0082D¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0011X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0011X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\u0014X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0015\u001a\u00020\u0016X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010\u0017\u001a\b\u0012\u0004\u0012\u00020\u00190\u0018X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001a\u001a\u00020\u0011X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001b\u001a\u00020\u0011X\u0082\u000e¢\u0006\u0002\n\u0000R\u001c\u0010\u001c\u001a\u0010\u0012\u0004\u0012\u00020\u0016\u0012\u0004\u0012\u00020\u0014\u0018\u00010\u001dX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u001e\u001a\u0004\u0018\u00010\u001fX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010 \u001a\u0004\u0018\u00010!X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\"\u001a\u0004\u0018\u00010#X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010$\u001a\u00020%X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010&\u001a\u00020'X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010(\u001a\u00020)X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010*\u001a\u00020+X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010,\u001a\u00020-X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010.\u001a\u00020/X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u00100\u001a\u000201X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u00102\u001a\u000203X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u00104\u001a\u000205X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u00106\u001a\u000207X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u00108\u001a\u000209X\u0082\u0004¢\u0006\u0002\n\u0000R\u0011\u0010:\u001a\u00020;¢\u0006\b\n\u0000\u001a\u0004\b<\u0010=R\u000e\u0010>\u001a\u00020?X\u0082\u0004¢\u0006\u0002\n\u0000R\u000f\u0010\u0089\u0001\u001a\u00020\u0011X\u0082\u000e¢\u0006\u0002\n\u0000R\u000f\u0010\u008b\u0001\u001a\u00020\u0011X\u0082\u000e¢\u0006\u0002\n\u0000R\u000f\u0010\u008d\u0001\u001a\u00020\u0011X\u0082\u000e¢\u0006\u0002\n\u0000R\u000f\u0010\u008f\u0001\u001a\u00020\u0011X\u0082\u000e¢\u0006\u0002\n\u0000R\u000f\u0010\u0091\u0001\u001a\u00020\u0011X\u0082\u000e¢\u0006\u0002\n\u0000R\u000f\u0010\u0093\u0001\u001a\u00020\u0011X\u0082\u000e¢\u0006\u0002\n\u0000R\u000f\u0010\u0095\u0001\u001a\u00020\u0011X\u0082\u000e¢\u0006\u0002\n\u0000R\u000f\u0010\u0097\u0001\u001a\u00020\u0011X\u0082\u000e¢\u0006\u0002\n\u0000R\u000f\u0010\u0099\u0001\u001a\u00020\u0011X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006 \u0001"}, d2 = {"Lcom/arizonagames/feature/arizona/family/FamilyScreen;", "Lru/mrlargha/commonui/core/SAMPUIElement;", "Lru/mrlargha/commonui/elements/authorization/presentation/InterfaceController;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "<init>", "(Landroid/app/Activity;I)V", "screen", "Landroid/view/View;", "kotlin.jvm.PlatformType", "binding", "Lcom/arizonagames/feature/arizona/family/databinding/FamilyMainBinding;", "createSelectedImage", "createSelectedImageMax", "createIsTitleDone", "", "createIsSloganDone", "selectedMapCity", "Lcom/arizonagames/feature/arizona/family/FamilyMapCity;", "mapRequestGeneration", "", "uniqueCells", "", "Lcom/arizonagames/feature/arizona/family/data/UniqCellItem;", "mapImageConfigured", "mapImageReady", "pendingMapFocus", "Lkotlin/Pair;", "membersCount", "Lcom/arizonagames/feature/arizona/family/data/FamilyMembersCount;", "familyData", "Lcom/arizonagames/feature/arizona/family/data/FamilyData;", "createInfo", "Lcom/arizonagames/feature/arizona/family/data/FamilyCreateData;", "colorsAdapter", "Lcom/arizonagames/feature/arizona/family/adapters/CreateClanColorAdapter;", "mainMenuItemsAdapter", "Lcom/arizonagames/feature/arizona/family/adapters/MainMenuAdapter;", "settingsAdapter", "Lcom/arizonagames/feature/arizona/family/adapters/SettingsAdapter;", "estateAdapter", "Lcom/arizonagames/feature/arizona/family/adapters/EstateAdapter;", "charterAdapter", "Lcom/arizonagames/feature/arizona/family/adapters/CharterAdapter;", "warAdapter", "Lcom/arizonagames/feature/arizona/family/adapters/WarsAdapter;", "membersAdapter", "Lcom/arizonagames/feature/arizona/family/adapters/MembersAdapter;", "charterMembersAdapter", "Lcom/arizonagames/feature/arizona/family/adapters/CharterMembersAdapter;", "ratingAdapter", "Lcom/arizonagames/feature/arizona/family/adapters/RatingAdapter;", "territoryAdapter", "Lcom/arizonagames/feature/arizona/family/adapters/TerritoryAdapter;", "meetingsAdapter", "Lcom/arizonagames/feature/arizona/family/adapters/MeetingsAdapter;", "client", "Lru/mrlargha/commonui/utils/ui/ArizonaRetrofit;", "getClient", "()Lru/mrlargha/commonui/utils/ui/ArizonaRetrofit;", "api", "Lcom/arizonagames/feature/arizona/family/FamilyApi;", "setVisible", "", "visible", "setVisibility", "onBackendMessageHandled", "data", "", "subId", "setCreateInfo", "info", "setWarInfo", "Lcom/arizonagames/feature/arizona/family/data/FamilyWarData;", "setCharterInfo", "Lcom/arizonagames/feature/arizona/family/data/FamilyCharterData;", "setSettingsInfo", "Lcom/arizonagames/feature/arizona/family/data/FamilySettingsData;", "setEstateInfo", "Lcom/arizonagames/feature/arizona/family/data/FamilyEstateData;", "setMainMenu", "setFamilyInfo", "setupAdapters", "clearAdapters", "isCurrentRequest", "generation", "resetMapStateForNewOpening", "setupNavigation", "requestMembers", "page", "requestMembersName", "name", "requestCharterMembers", "requestCharterMembersName", "requestRating", "requestTerritories", "requestTopTerritories", "requestMeetings", "loadMapRetrofit", "loadMembersCount", "setUniqCells", "setMap", "selectMapCity", "city", "configureMap", "applyPendingMapFocus", "focusMapCity", "updateMapCityFromCenter", TtmlNode.CENTER, "Landroid/graphics/PointF;", "updateMapCityControls", "setFrameMap", "Lcom/arizonagames/feature/arizona/family/data/FrameMapData;", "setFrameCharter", "item", "Lcom/arizonagames/feature/arizona/family/data/CharterItem;", "setFrameMember", TtmlNode.ATTR_ID, "onClickMembersFrame", "setupCreateClanPage", "checkCreateBntState", "selectMenuItem", "selectSettingsItem", "selectEstateItem", "selectCharterItem", "selectWarItem", "selectMemberItem", "Lcom/arizonagames/feature/arizona/family/data/MemberItem;", "selectCharterMemberItem", "selectRatingItem", "selectTerritoryItem", "setupSort", "sortTerritory1", "sortTerritory2", "sortTerritory3", "sortcharter1state", "sortcharter1", "sortcharter2state", "sortcharter2", "sortcharter3state", "sortcharter3", "sortcharter4state", "sortcharter4", "sortMeetings1state", "sortMeetings1", "sortMeetings2state", "sortMeetings2", "sortMeetings3state", "sortMeetings3", "sortMembers1state", "sortMembers1", "sortMembers2state", "sortMembers2", "navigateTo", "nav", "Lcom/arizonagames/feature/arizona/family/FamilyScreen$Navigation;", "Navigation", "Spawner", "family"}, k = 1, mv = {2, 4, 0}, xi = 48)
 public final class FamilyScreen extends SAMPUIElement implements InterfaceController {
     private final FamilyApi api;
     private final FamilyMainBinding binding;
@@ -104,12 +109,16 @@ public final class FamilyScreen extends SAMPUIElement implements InterfaceContro
     private final EstateAdapter estateAdapter;
     private FamilyData familyData;
     private final MainMenuAdapter mainMenuItemsAdapter;
-    private final int mapCells;
+    private boolean mapImageConfigured;
+    private boolean mapImageReady;
+    private long mapRequestGeneration;
     private final MeetingsAdapter meetingsAdapter;
     private final MembersAdapter membersAdapter;
     private FamilyMembersCount membersCount;
+    private Pair<Long, ? extends FamilyMapCity> pendingMapFocus;
     private final RatingAdapter ratingAdapter;
     private final View screen;
+    private FamilyMapCity selectedMapCity;
     private final SettingsAdapter settingsAdapter;
     private boolean sortMeetings1state;
     private boolean sortMeetings2state;
@@ -121,15 +130,12 @@ public final class FamilyScreen extends SAMPUIElement implements InterfaceContro
     private boolean sortcharter3state;
     private boolean sortcharter4state;
     private final TerritoryAdapter territoryAdapter;
+    private List<UniqCellItem> uniqueCells;
     private final WarsAdapter warAdapter;
-    private float xMargin;
-    private float yMargin;
 
-    /* compiled from: FamilyScreen.kt */
     @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
 
         static {
             int[] iArr = new int[Navigation.values().length];
@@ -189,22 +195,18 @@ public final class FamilyScreen extends SAMPUIElement implements InterfaceContro
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void navigateTo$lambda$1$0(View view) {
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void navigateTo$lambda$2$0(View view) {
     }
 
     private final void selectRatingItem() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void setupNavigation$lambda$0(View view) {
+    static final void setupNavigation$lambda$0(View view) {
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public FamilyScreen(Activity targetActivity, int i) {
         super(targetActivity, i);
         Intrinsics.checkNotNullParameter(targetActivity, "targetActivity");
@@ -214,80 +216,79 @@ public final class FamilyScreen extends SAMPUIElement implements InterfaceContro
         Intrinsics.checkNotNullExpressionValue(bind, "bind(...)");
         this.binding = bind;
         this.createSelectedImageMax = 35;
-        this.mapCells = 12;
-        this.xMargin = 287.0f;
-        this.yMargin = 250.0f;
+        this.selectedMapCity = FamilyMapCity.LAS_VENTURAS;
+        this.uniqueCells = CollectionsKt.emptyList();
         this.colorsAdapter = new CreateClanColorAdapter();
-        this.mainMenuItemsAdapter = new MainMenuAdapter(new Function1() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda40
-            @Override // kotlin.jvm.functions.Function1
+        this.mainMenuItemsAdapter = new MainMenuAdapter(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return FamilyScreen.mainMenuItemsAdapter$lambda$0(FamilyScreen.this, ((Integer) obj).intValue());
             }
         });
-        this.settingsAdapter = new SettingsAdapter(new Function1() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda45
-            @Override // kotlin.jvm.functions.Function1
+        this.settingsAdapter = new SettingsAdapter(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return FamilyScreen.settingsAdapter$lambda$0(FamilyScreen.this, ((Integer) obj).intValue());
             }
         });
-        this.estateAdapter = new EstateAdapter(new Function1() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda46
-            @Override // kotlin.jvm.functions.Function1
+        this.estateAdapter = new EstateAdapter(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return FamilyScreen.estateAdapter$lambda$0(FamilyScreen.this, ((Integer) obj).intValue());
             }
         });
-        this.charterAdapter = new CharterAdapter(new Function1() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda47
-            @Override // kotlin.jvm.functions.Function1
+        this.charterAdapter = new CharterAdapter(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return FamilyScreen.charterAdapter$lambda$0(FamilyScreen.this, ((Integer) obj).intValue());
             }
         });
-        this.warAdapter = new WarsAdapter(new Function1() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda48
-            @Override // kotlin.jvm.functions.Function1
+        this.warAdapter = new WarsAdapter(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return FamilyScreen.warAdapter$lambda$0(FamilyScreen.this, ((Integer) obj).intValue());
             }
         });
-        this.membersAdapter = new MembersAdapter(new Function1() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda49
-            @Override // kotlin.jvm.functions.Function1
+        this.membersAdapter = new MembersAdapter(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return FamilyScreen.membersAdapter$lambda$0(FamilyScreen.this, (MemberItem) obj);
             }
-        }, new Function1() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda50
-            @Override // kotlin.jvm.functions.Function1
+        }, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return FamilyScreen.membersAdapter$lambda$1(FamilyScreen.this, ((Integer) obj).intValue());
             }
         });
-        this.charterMembersAdapter = new CharterMembersAdapter(new Function1() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda51
-            @Override // kotlin.jvm.functions.Function1
+        this.charterMembersAdapter = new CharterMembersAdapter(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return FamilyScreen.charterMembersAdapter$lambda$0(FamilyScreen.this, (CharterItem) obj);
             }
-        }, new Function1() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda52
-            @Override // kotlin.jvm.functions.Function1
+        }, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return FamilyScreen.charterMembersAdapter$lambda$1(FamilyScreen.this, ((Integer) obj).intValue());
             }
         });
-        this.ratingAdapter = new RatingAdapter(new Function1() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda53
-            @Override // kotlin.jvm.functions.Function1
+        this.ratingAdapter = new RatingAdapter(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return FamilyScreen.ratingAdapter$lambda$0(FamilyScreen.this, (RatingItem) obj);
             }
-        }, new Function1() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda41
-            @Override // kotlin.jvm.functions.Function1
+        }, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return FamilyScreen.ratingAdapter$lambda$1(FamilyScreen.this, ((Integer) obj).intValue());
             }
         });
-        this.territoryAdapter = new TerritoryAdapter(new Function1() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda42
-            @Override // kotlin.jvm.functions.Function1
+        this.territoryAdapter = new TerritoryAdapter(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return FamilyScreen.territoryAdapter$lambda$0(FamilyScreen.this, (FrameMapData) obj);
             }
-        }, new Function1() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda43
-            @Override // kotlin.jvm.functions.Function1
+        }, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return FamilyScreen.territoryAdapter$lambda$1(FamilyScreen.this, (GangZoneItem) obj);
             }
@@ -313,89 +314,76 @@ public final class FamilyScreen extends SAMPUIElement implements InterfaceContro
         this.sortMembers2state = true;
     }
 
-    @Override // ru.mrlargha.commonui.elements.authorization.presentation.InterfaceController
-    public /* bridge */ void onRemovedFromAuthorizationFlow() {
+    @Override
+    public void onRemovedFromAuthorizationFlow() {
         super.onRemovedFromAuthorizationFlow();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit mainMenuItemsAdapter$lambda$0(FamilyScreen familyScreen, int i) {
+    static final Unit mainMenuItemsAdapter$lambda$0(FamilyScreen familyScreen, int i) {
         familyScreen.selectMenuItem(i);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit settingsAdapter$lambda$0(FamilyScreen familyScreen, int i) {
+    static final Unit settingsAdapter$lambda$0(FamilyScreen familyScreen, int i) {
         familyScreen.selectSettingsItem(i);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit estateAdapter$lambda$0(FamilyScreen familyScreen, int i) {
+    static final Unit estateAdapter$lambda$0(FamilyScreen familyScreen, int i) {
         familyScreen.selectEstateItem(i);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit charterAdapter$lambda$0(FamilyScreen familyScreen, int i) {
+    static final Unit charterAdapter$lambda$0(FamilyScreen familyScreen, int i) {
         familyScreen.selectCharterItem(i);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit warAdapter$lambda$0(FamilyScreen familyScreen, int i) {
+    static final Unit warAdapter$lambda$0(FamilyScreen familyScreen, int i) {
         familyScreen.selectWarItem(i);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit membersAdapter$lambda$0(FamilyScreen familyScreen, MemberItem it) {
+    static final Unit membersAdapter$lambda$0(FamilyScreen familyScreen, MemberItem it) {
         Intrinsics.checkNotNullParameter(it, "it");
         familyScreen.selectMemberItem(it);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit membersAdapter$lambda$1(FamilyScreen familyScreen, int i) {
+    static final Unit membersAdapter$lambda$1(FamilyScreen familyScreen, int i) {
         familyScreen.requestMembers(i);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit charterMembersAdapter$lambda$0(FamilyScreen familyScreen, CharterItem it) {
+    static final Unit charterMembersAdapter$lambda$0(FamilyScreen familyScreen, CharterItem it) {
         Intrinsics.checkNotNullParameter(it, "it");
         familyScreen.selectCharterMemberItem(it);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit charterMembersAdapter$lambda$1(FamilyScreen familyScreen, int i) {
+    static final Unit charterMembersAdapter$lambda$1(FamilyScreen familyScreen, int i) {
         familyScreen.requestCharterMembers(i);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit ratingAdapter$lambda$0(FamilyScreen familyScreen, RatingItem it) {
+    static final Unit ratingAdapter$lambda$0(FamilyScreen familyScreen, RatingItem it) {
         Intrinsics.checkNotNullParameter(it, "it");
         familyScreen.selectRatingItem();
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit ratingAdapter$lambda$1(FamilyScreen familyScreen, int i) {
+    static final Unit ratingAdapter$lambda$1(FamilyScreen familyScreen, int i) {
         familyScreen.requestRating(i);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit territoryAdapter$lambda$0(FamilyScreen familyScreen, FrameMapData it) {
+    static final Unit territoryAdapter$lambda$0(FamilyScreen familyScreen, FrameMapData it) {
         Intrinsics.checkNotNullParameter(it, "it");
         familyScreen.selectTerritoryItem(it);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit territoryAdapter$lambda$1(FamilyScreen familyScreen, GangZoneItem it) {
+    static final Unit territoryAdapter$lambda$1(FamilyScreen familyScreen, GangZoneItem it) {
         Intrinsics.checkNotNullParameter(it, "it");
         SAMPUIElement.notifyClick$default(familyScreen, 8, it.getId(), null, 4, null);
         return Unit.INSTANCE;
@@ -405,14 +393,25 @@ public final class FamilyScreen extends SAMPUIElement implements InterfaceContro
         return this.client;
     }
 
-    @Override // ru.mrlargha.commonui.elements.authorization.presentation.InterfaceController
+    @Override
     public void setVisible(boolean z) {
+        if (z && !isOnScreen()) {
+            resetMapStateForNewOpening();
+        }
         clearAdapters();
-        this.binding.getRoot().setVisibility(z ? 0 : 8);
         this.binding.getRoot().setVisibility(z ? 0 : 8);
     }
 
-    @Override // ru.mrlargha.commonui.core.SAMPUIElement
+    @Override
+    public void setVisibility(boolean z) {
+        if (z && !isOnScreen()) {
+            resetMapStateForNewOpening();
+        }
+        super.setVisibility(z);
+        this.binding.getRoot().setVisibility(z ? 0 : 8);
+    }
+
+    @Override
     public void onBackendMessageHandled(String data, int i) {
         Intrinsics.checkNotNullParameter(data, "data");
         switch (i) {
@@ -716,107 +715,131 @@ public final class FamilyScreen extends SAMPUIElement implements InterfaceContro
         this.charterMembersAdapter.clearList();
     }
 
+    public final boolean isCurrentRequest(long j) {
+        return j == this.mapRequestGeneration;
+    }
+
+    private final void resetMapStateForNewOpening() {
+        this.selectedMapCity = FamilyMapCity.LAS_VENTURAS;
+        this.mapRequestGeneration++;
+        this.membersCount = null;
+        this.uniqueCells = CollectionsKt.emptyList();
+        this.territoryAdapter.addUniq(CollectionsKt.emptyList());
+        this.binding.frameMap.getRoot().setVisibility(8);
+        this.binding.map.overlayView.clearData();
+        updateMapCityControls();
+    }
+
     private final void setupNavigation() {
-        this.binding.familyOverlay.setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda19
-            @Override // android.view.View.OnClickListener
+        this.binding.familyOverlay.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 FamilyScreen.setupNavigation$lambda$0(view);
             }
         });
         FamilyHomePageBinding familyHomePageBinding = this.binding.home;
-        familyHomePageBinding.buttonPayday.setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda25
-            @Override // android.view.View.OnClickListener
+        familyHomePageBinding.buttonPayday.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 FamilyScreen.setupNavigation$lambda$1$0(FamilyScreen.this, view);
             }
         });
-        familyHomePageBinding.buttonAlliance.setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda26
-            @Override // android.view.View.OnClickListener
+        familyHomePageBinding.buttonAlliance.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 FamilyScreen.setupNavigation$lambda$1$1(FamilyScreen.this, view);
             }
         });
-        familyHomePageBinding.buttonCopyDisc.setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda27
-            @Override // android.view.View.OnClickListener
+        familyHomePageBinding.buttonCopyDisc.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 FamilyScreen.setupNavigation$lambda$1$2(FamilyScreen.this, view);
             }
         });
         FamilyTopbarBinding familyTopbarBinding = this.binding.topbar;
-        familyTopbarBinding.closeButton.setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda28
-            @Override // android.view.View.OnClickListener
+        familyTopbarBinding.closeButton.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 FamilyScreen.setupNavigation$lambda$2$0(FamilyScreen.this, view);
             }
         });
-        familyTopbarBinding.buttonRep.setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda29
-            @Override // android.view.View.OnClickListener
+        familyTopbarBinding.buttonRep.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 FamilyScreen.setupNavigation$lambda$2$1(FamilyScreen.this, view);
             }
         });
-        familyTopbarBinding.buttonMoney.setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda30
-            @Override // android.view.View.OnClickListener
+        familyTopbarBinding.buttonMoney.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 FamilyScreen.setupNavigation$lambda$2$2(FamilyScreen.this, view);
             }
         });
-        familyTopbarBinding.buttonCoins.setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda31
-            @Override // android.view.View.OnClickListener
+        familyTopbarBinding.buttonCoins.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 FamilyScreen.setupNavigation$lambda$2$3(FamilyScreen.this, view);
             }
         });
-        familyTopbarBinding.inviteBtn.setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda32
-            @Override // android.view.View.OnClickListener
+        familyTopbarBinding.inviteBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 FamilyScreen.setupNavigation$lambda$2$4(FamilyScreen.this, view);
             }
         });
-        familyTopbarBinding.kickBtn.setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda34
-            @Override // android.view.View.OnClickListener
+        familyTopbarBinding.kickBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 FamilyScreen.setupNavigation$lambda$2$5(FamilyScreen.this, view);
             }
         });
-        familyTopbarBinding.ratingBtn.setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda20
-            @Override // android.view.View.OnClickListener
+        familyTopbarBinding.ratingBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 FamilyScreen.setupNavigation$lambda$2$6(FamilyScreen.this, view);
             }
         });
         FamilyMainBinding familyMainBinding = this.binding;
-        familyMainBinding.frameMap.buttonClose.setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda21
-            @Override // android.view.View.OnClickListener
+        familyMainBinding.map.tabLasVenturas.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 FamilyScreen.setupNavigation$lambda$3$0(FamilyScreen.this, view);
             }
         });
-        familyMainBinding.frameMember.buttonClose.setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda23
-            @Override // android.view.View.OnClickListener
+        familyMainBinding.map.tabSanFierro.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 FamilyScreen.setupNavigation$lambda$3$1(FamilyScreen.this, view);
             }
         });
-        familyMainBinding.frameCharter.buttonClose.setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda24
-            @Override // android.view.View.OnClickListener
+        familyMainBinding.frameMap.buttonClose.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 FamilyScreen.setupNavigation$lambda$3$2(FamilyScreen.this, view);
             }
         });
+        familyMainBinding.frameMember.buttonClose.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public final void onClick(View view) {
+                FamilyScreen.setupNavigation$lambda$3$3(FamilyScreen.this, view);
+            }
+        });
+        familyMainBinding.frameCharter.buttonClose.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public final void onClick(View view) {
+                FamilyScreen.setupNavigation$lambda$3$4(FamilyScreen.this, view);
+            }
+        });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupNavigation$lambda$1$0(FamilyScreen familyScreen, View view) {
         SAMPUIElement.notifyClick$default(familyScreen, 1, 4, null, 4, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupNavigation$lambda$1$1(FamilyScreen familyScreen, View view) {
         SAMPUIElement.notifyClick$default(familyScreen, 1, 5, null, 4, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupNavigation$lambda$1$2(FamilyScreen familyScreen, View view) {
         SAMPUIElement.notifyClick$default(familyScreen, 1, 6, null, 4, null);
         Object systemService = familyScreen.getTargetActivity().getSystemService("clipboard");
@@ -826,54 +849,52 @@ public final class FamilyScreen extends SAMPUIElement implements InterfaceContro
         clipboardManager.setPrimaryClip(ClipData.newPlainText(r0, (familyData == null || (r6 = familyData.getDiscord()) == null) ? "" : ""));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupNavigation$lambda$2$0(FamilyScreen familyScreen, View view) {
         SAMPUIElement.notifyClick$default(familyScreen, 9, 0, null, 4, null);
         familyScreen.getNotifier().setUIElementVisible(familyScreen.getBackendID(), false);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupNavigation$lambda$2$1(FamilyScreen familyScreen, View view) {
         SAMPUIElement.notifyClick$default(familyScreen, 1, 0, null, 4, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupNavigation$lambda$2$2(FamilyScreen familyScreen, View view) {
         SAMPUIElement.notifyClick$default(familyScreen, 1, 2, null, 4, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupNavigation$lambda$2$3(FamilyScreen familyScreen, View view) {
         SAMPUIElement.notifyClick$default(familyScreen, 1, 3, null, 4, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupNavigation$lambda$2$4(FamilyScreen familyScreen, View view) {
         SAMPUIElement.notifyClick$default(familyScreen, 2, 18, null, 4, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupNavigation$lambda$2$5(FamilyScreen familyScreen, View view) {
         SAMPUIElement.notifyClick$default(familyScreen, 2, 19, null, 4, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupNavigation$lambda$2$6(FamilyScreen familyScreen, View view) {
         familyScreen.navigateTo(Navigation.Rating);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupNavigation$lambda$3$0(FamilyScreen familyScreen, View view) {
+        familyScreen.selectMapCity(FamilyMapCity.LAS_VENTURAS);
+    }
+
+    public static final void setupNavigation$lambda$3$1(FamilyScreen familyScreen, View view) {
+        familyScreen.selectMapCity(FamilyMapCity.SAN_FIERRO);
+    }
+
+    public static final void setupNavigation$lambda$3$2(FamilyScreen familyScreen, View view) {
         familyScreen.binding.frameMap.getRoot().setVisibility(8);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    public static final void setupNavigation$lambda$3$1(FamilyScreen familyScreen, View view) {
+    public static final void setupNavigation$lambda$3$3(FamilyScreen familyScreen, View view) {
         familyScreen.binding.frameMember.getRoot().setVisibility(8);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    public static final void setupNavigation$lambda$3$2(FamilyScreen familyScreen, View view) {
+    public static final void setupNavigation$lambda$3$4(FamilyScreen familyScreen, View view) {
         familyScreen.binding.frameCharter.getRoot().setVisibility(8);
     }
 
@@ -905,7 +926,6 @@ public final class FamilyScreen extends SAMPUIElement implements InterfaceContro
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void requestRating(int i) {
         if (this.familyData != null) {
             BuildersKt__Builders_commonKt.launch$default(this.client.getScope(), Dispatchers.getMain(), null, new FamilyScreen$requestRating$1$1(this, i, null), 2, null);
@@ -913,25 +933,27 @@ public final class FamilyScreen extends SAMPUIElement implements InterfaceContro
     }
 
     private final void requestTerritories() {
-        if (this.familyData != null) {
-            BuildersKt__Builders_commonKt.launch$default(this.client.getScope(), Dispatchers.getMain(), null, new FamilyScreen$requestTerritories$1$1(this, null), 2, null);
+        FamilyData familyData = this.familyData;
+        if (familyData != null) {
+            BuildersKt__Builders_commonKt.launch$default(this.client.getScope(), Dispatchers.getMain(), null, new FamilyScreen$requestTerritories$1$1(this, this.mapRequestGeneration, familyData.getId(), null), 2, null);
         }
     }
 
     private final void requestTopTerritories() {
         if (this.familyData != null) {
-            BuildersKt__Builders_commonKt.launch$default(this.client.getScope(), Dispatchers.getMain(), null, new FamilyScreen$requestTopTerritories$1$1(this, null), 2, null);
+            BuildersKt__Builders_commonKt.launch$default(this.client.getScope(), Dispatchers.getMain(), null, new FamilyScreen$requestTopTerritories$1$1(this, this.mapRequestGeneration, null), 2, null);
         }
     }
 
     private final void requestMeetings() {
-        if (this.familyData != null) {
-            BuildersKt__Builders_commonKt.launch$default(this.client.getScope(), Dispatchers.getMain(), null, new FamilyScreen$requestMeetings$1$1(this, null), 2, null);
+        FamilyData familyData = this.familyData;
+        if (familyData != null) {
+            BuildersKt__Builders_commonKt.launch$default(this.client.getScope(), Dispatchers.getMain(), null, new FamilyScreen$requestMeetings$1$1(this, this.mapRequestGeneration, familyData.getId(), null), 2, null);
         }
     }
 
     private final void loadMapRetrofit() {
-        BuildersKt__Builders_commonKt.launch$default(this.client.getScope(), Dispatchers.getMain(), null, new FamilyScreen$loadMapRetrofit$1(this, null), 2, null);
+        BuildersKt__Builders_commonKt.launch$default(this.client.getScope(), Dispatchers.getMain(), null, new FamilyScreen$loadMapRetrofit$1(this, this.mapRequestGeneration, null), 2, null);
     }
 
     private final void loadMembersCount() {
@@ -940,135 +962,297 @@ public final class FamilyScreen extends SAMPUIElement implements InterfaceContro
 
     private final void setUniqCells(List<UniqCellItem> list) {
         this.territoryAdapter.addUniq(list);
+        this.uniqueCells = list;
         GridOverlayView overlayView = this.binding.map.overlayView;
         Intrinsics.checkNotNullExpressionValue(overlayView, "overlayView");
         GridOverlayView.setDataAndTryToDraw$default(overlayView, null, list, 1, null);
     }
 
     private final void setMap() {
+        this.selectedMapCity = FamilyMapCity.LAS_VENTURAS;
+        this.mapRequestGeneration++;
+        this.membersCount = null;
+        this.binding.frameMap.getRoot().setVisibility(8);
+        this.binding.map.overlayView.clearData();
+        GridOverlayView overlayView = this.binding.map.overlayView;
+        Intrinsics.checkNotNullExpressionValue(overlayView, "overlayView");
+        GridOverlayView.setDataAndTryToDraw$default(overlayView, null, this.uniqueCells, 1, null);
+        this.territoryAdapter.addUniq(this.uniqueCells);
+        this.pendingMapFocus = TuplesKt.to(Long.valueOf(this.mapRequestGeneration), FamilyMapCity.LAS_VENTURAS);
+        updateMapCityControls();
+        configureMap();
         loadMapRetrofit();
-        Bitmap decodeStream = BitmapFactory.decodeStream(getTargetActivity().getResources().openRawResource(R.raw.map_arizona));
-        final SubsamplingScaleImageView subsamplingScaleImageView = this.binding.map.mapView;
-        subsamplingScaleImageView.setImage(ImageSource.bitmap(decodeStream));
-        subsamplingScaleImageView.setScaleAndCenter(2.0f, new PointF(this.xMargin + 300.0f, this.yMargin + 300.0f));
-        subsamplingScaleImageView.setMaxScale(10.0f);
-        final Ref.FloatRef floatRef = new Ref.FloatRef();
-        final Ref.FloatRef floatRef2 = new Ref.FloatRef();
-        final int scaledTouchSlop = ViewConfiguration.get(subsamplingScaleImageView.getContext()).getScaledTouchSlop();
-        subsamplingScaleImageView.setOnTouchListener(new View.OnTouchListener() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda18
-            @Override // android.view.View.OnTouchListener
-            public final boolean onTouch(View view, MotionEvent motionEvent) {
-                boolean map$lambda$0$0;
-                map$lambda$0$0 = FamilyScreen.setMap$lambda$0$0(Ref.FloatRef.this, floatRef2, scaledTouchSlop, subsamplingScaleImageView, this, view, motionEvent);
-                return map$lambda$0$0;
+        if (this.mapImageReady) {
+            this.binding.map.mapView.post(new Runnable() {
+                @Override
+                public final void run() {
+                    FamilyScreen.this.applyPendingMapFocus();
+                }
+            });
+        }
+    }
+
+    private final void selectMapCity(FamilyMapCity familyMapCity) {
+        this.binding.frameMap.getRoot().setVisibility(8);
+        this.selectedMapCity = familyMapCity;
+        this.pendingMapFocus = TuplesKt.to(Long.valueOf(this.mapRequestGeneration), familyMapCity);
+        updateMapCityControls();
+        if (this.mapImageReady) {
+            this.binding.map.mapView.post(new Runnable() {
+                @Override
+                public final void run() {
+                    FamilyScreen.this.applyPendingMapFocus();
+                }
+            });
+        }
+    }
+
+    private final void configureMap() {
+        if (this.mapImageConfigured) {
+            return;
+        }
+        this.mapImageConfigured = true;
+        final SubsamplingScaleImageView mapView = this.binding.map.mapView;
+        Intrinsics.checkNotNullExpressionValue(mapView, "mapView");
+        this.binding.map.overlayView.setLinkedImageView(mapView);
+        mapView.setPanLimit(3);
+        mapView.setMaxScale(4.0f);
+        mapView.setOnImageEventListener(new SubsamplingScaleImageView.DefaultOnImageEventListener() {
+            @Override
+            public void onReady() {
+                FamilyScreen.this.mapImageReady = true;
+                mapView.setMaxScale(4.0f);
+                FamilyScreen.this.applyPendingMapFocus();
+            }
+
+            @Override
+            public void onImageLoadError(Exception e) {
+                Intrinsics.checkNotNullParameter(e, "e");
+                FamilyScreen.this.mapImageConfigured = false;
+                FamilyScreen.this.mapImageReady = false;
+                Log.e("FamilyScreen", "Unable to load family world map", e);
             }
         });
-        GridOverlayView gridOverlayView = this.binding.map.overlayView;
-        SubsamplingScaleImageView mapView = this.binding.map.mapView;
-        Intrinsics.checkNotNullExpressionValue(mapView, "mapView");
-        gridOverlayView.setLinkedImageView(mapView, this.mapCells, this.xMargin, this.yMargin);
-        this.binding.map.mapView.setOnStateChangedListener(new SubsamplingScaleImageView.OnStateChangedListener() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$setMap$2
-            @Override // com.davemorrissey.labs.subscaleview.SubsamplingScaleImageView.OnStateChangedListener
+        mapView.setOnStateChangedListener(new SubsamplingScaleImageView.OnStateChangedListener() {
+            @Override
             public void onScaleChanged(float f, int i) {
                 FamilyMainBinding familyMainBinding;
                 familyMainBinding = FamilyScreen.this.binding;
                 familyMainBinding.map.overlayView.invalidate();
             }
 
-            @Override // com.davemorrissey.labs.subscaleview.SubsamplingScaleImageView.OnStateChangedListener
+            @Override
             public void onCenterChanged(PointF newCenter, int i) {
                 FamilyMainBinding familyMainBinding;
                 Intrinsics.checkNotNullParameter(newCenter, "newCenter");
                 familyMainBinding = FamilyScreen.this.binding;
                 familyMainBinding.map.overlayView.invalidate();
+                if (i != 1) {
+                    FamilyScreen.this.updateMapCityFromCenter(newCenter);
+                }
             }
         });
+        final Ref.FloatRef floatRef = new Ref.FloatRef();
+        final Ref.FloatRef floatRef2 = new Ref.FloatRef();
+        final Ref.BooleanRef booleanRef = new Ref.BooleanRef();
+        booleanRef.element = true;
+        final int scaledTouchSlop = ViewConfiguration.get(mapView.getContext()).getScaledTouchSlop();
+        mapView.setOnTouchListener(new View.OnTouchListener() {
+            @Override
+            public final boolean onTouch(View view, MotionEvent motionEvent) {
+                return FamilyScreen.configureMap$lambda$0(FamilyScreen.this, floatRef, floatRef2, booleanRef, scaledTouchSlop, mapView, view, motionEvent);
+            }
+        });
+        mapView.setImage(ImageSource.resource(R.raw.map_family_world));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    public static final boolean setMap$lambda$0$0(Ref.FloatRef floatRef, Ref.FloatRef floatRef2, int i, SubsamplingScaleImageView subsamplingScaleImageView, FamilyScreen familyScreen, View view, MotionEvent motionEvent) {
-        PointF viewToSourceCoord;
+    static final boolean configureMap$lambda$0(FamilyScreen familyScreen, Ref.FloatRef floatRef, Ref.FloatRef floatRef2, Ref.BooleanRef booleanRef, int i, SubsamplingScaleImageView subsamplingScaleImageView, View view, MotionEvent motionEvent) {
+        FamilyMapCell second;
         Object obj;
         Object obj2;
-        int action = motionEvent.getAction();
-        if (action == 0) {
+        int actionMasked = motionEvent.getActionMasked();
+        if (actionMasked == 0) {
+            familyScreen.pendingMapFocus = null;
             floatRef.element = motionEvent.getX();
             floatRef2.element = motionEvent.getY();
-            return false;
-        } else if (action != 1) {
-            return false;
-        } else {
-            float x = motionEvent.getX();
-            float y = motionEvent.getY();
-            float f = x - floatRef.element;
-            float f2 = y - floatRef2.element;
-            if ((f * f) + (f2 * f2) >= i * i || (viewToSourceCoord = subsamplingScaleImageView.viewToSourceCoord(x, y)) == null) {
-                return false;
+            booleanRef.element = true;
+        } else if (actionMasked == 1) {
+            float x = motionEvent.getX() - floatRef.element;
+            float y = motionEvent.getY() - floatRef2.element;
+            if (booleanRef.element && (x * x) + (y * y) < i * i) {
+                PointF viewToSourceCoord = subsamplingScaleImageView.viewToSourceCoord(motionEvent.getX(), motionEvent.getY());
+                Pair<FamilyMapCity, FamilyMapCell> cellAt = viewToSourceCoord != null ? FamilyMapCity.Companion.cellAt(viewToSourceCoord.x, viewToSourceCoord.y) : null;
+                if (cellAt != null && (second = cellAt.getSecond()) != null) {
+                    int id = second.getId();
+                    Iterator<T> it = familyScreen.binding.map.overlayView.get_mapData().iterator();
+                    while (true) {
+                        if (!it.hasNext()) {
+                            obj = null;
+                            break;
+                        }
+                        obj = it.next();
+                        if (((GangZoneItem) obj).getId() == id) {
+                            break;
+                        }
+                    }
+                    GangZoneItem gangZoneItem = (GangZoneItem) obj;
+                    Iterator<T> it2 = familyScreen.binding.map.overlayView.get_uniqueData().iterator();
+                    while (true) {
+                        if (!it2.hasNext()) {
+                            obj2 = null;
+                            break;
+                        }
+                        obj2 = it2.next();
+                        if (((UniqCellItem) obj2).getId() == id) {
+                            break;
+                        }
+                    }
+                    UniqCellItem uniqCellItem = (UniqCellItem) obj2;
+                    familyScreen.setFrameMap(new FrameMapData(id, gangZoneItem != null ? Integer.valueOf(gangZoneItem.getFamily_id()) : null, gangZoneItem != null ? gangZoneItem.getFamily_name() : null, gangZoneItem != null ? Integer.valueOf(gangZoneItem.getFamily_flag()) : null, gangZoneItem != null ? Integer.valueOf(gangZoneItem.getFamily_logo()) : null, gangZoneItem != null ? Long.valueOf(gangZoneItem.getFamily_money()) : null, gangZoneItem != null ? Integer.valueOf(gangZoneItem.getFamily_moneta()) : null, uniqCellItem != null ? uniqCellItem.getName() : null));
+                }
             }
-            int i2 = (int) ((viewToSourceCoord.x - familyScreen.xMargin) / 85.0f);
-            int i3 = (int) ((viewToSourceCoord.y - familyScreen.yMargin) / 85.0f);
-            if (i3 >= 0) {
-                int i4 = familyScreen.mapCells;
-                if (i3 >= i4 + 1 || i2 < 0 || i2 >= i4) {
-                    return false;
-                }
-                int i5 = (i3 * i4) + i2 + 1;
-                Iterator<T> it = familyScreen.binding.map.overlayView.get_mapData().iterator();
-                while (true) {
-                    if (!it.hasNext()) {
-                        obj = null;
-                        break;
-                    }
-                    obj = it.next();
-                    if (((GangZoneItem) obj).getId() == i5) {
-                        break;
-                    }
-                }
-                GangZoneItem gangZoneItem = (GangZoneItem) obj;
-                String family_name = gangZoneItem != null ? gangZoneItem.getFamily_name() : null;
-                Integer valueOf = gangZoneItem != null ? Integer.valueOf(gangZoneItem.getFamily_flag()) : null;
-                Integer valueOf2 = gangZoneItem != null ? Integer.valueOf(gangZoneItem.getFamily_logo()) : null;
-                Long valueOf3 = gangZoneItem != null ? Long.valueOf(gangZoneItem.getFamily_money()) : null;
-                Integer valueOf4 = gangZoneItem != null ? Integer.valueOf(gangZoneItem.getFamily_moneta()) : null;
-                Iterator<T> it2 = familyScreen.binding.map.overlayView.get_uniqueData().iterator();
-                while (true) {
-                    if (!it2.hasNext()) {
-                        obj2 = null;
-                        break;
-                    }
-                    obj2 = it2.next();
-                    if (((UniqCellItem) obj2).getId() == i5) {
-                        break;
-                    }
-                }
-                UniqCellItem uniqCellItem = (UniqCellItem) obj2;
-                familyScreen.setFrameMap(new FrameMapData(i5, family_name, valueOf, valueOf2, valueOf3, valueOf4, uniqCellItem != null ? uniqCellItem.getName() : null));
-                return false;
+        } else if (actionMasked == 2) {
+            float x2 = motionEvent.getX() - floatRef.element;
+            float y2 = motionEvent.getY() - floatRef2.element;
+            if ((x2 * x2) + (y2 * y2) >= i * i) {
+                booleanRef.element = false;
             }
-            return false;
+        } else if (actionMasked == 3) {
+            booleanRef.element = false;
+        } else if (actionMasked == 5) {
+            booleanRef.element = false;
+        }
+        return false;
+    }
+
+    public final void applyPendingMapFocus() {
+        Pair<Long, ? extends FamilyMapCity> pair = this.pendingMapFocus;
+        if (pair != null && pair.getFirst().longValue() == this.mapRequestGeneration && this.mapImageReady) {
+            if (this.binding.map.mapView.getWidth() <= 0 || this.binding.map.mapView.getHeight() <= 0) {
+                this.binding.map.mapView.post(new Runnable() {
+                    @Override
+                    public final void run() {
+                        FamilyScreen.this.applyPendingMapFocus();
+                    }
+                });
+                return;
+            }
+            this.pendingMapFocus = null;
+            focusMapCity(pair.getSecond());
         }
     }
 
+    private final void focusMapCity(FamilyMapCity familyMapCity) {
+        this.selectedMapCity = familyMapCity;
+        updateMapCityControls();
+        SubsamplingScaleImageView mapView = this.binding.map.mapView;
+        Intrinsics.checkNotNullExpressionValue(mapView, "mapView");
+        if (!this.mapImageReady || mapView.getWidth() <= 0 || mapView.getHeight() <= 0) {
+            return;
+        }
+        float coerceIn = RangesKt.coerceIn(Math.min((mapView.getWidth() * 0.8f) / familyMapCity.getGridWidth(), (mapView.getHeight() * 0.9f) / familyMapCity.getGridHeight()), mapView.getMinScale(), mapView.getMaxScale());
+        PointF pointF = new PointF(familyMapCity.getCenterX(), familyMapCity.getCenterY());
+        SubsamplingScaleImageView.AnimationBuilder animateScaleAndCenter = mapView.animateScaleAndCenter(coerceIn, pointF);
+        if (animateScaleAndCenter != null) {
+            animateScaleAndCenter.withDuration(500L).withInterruptible(true).withEasing(2).start();
+        } else {
+            mapView.setScaleAndCenter(coerceIn, pointF);
+        }
+        this.binding.map.overlayView.invalidate();
+    }
+
+    public final void updateMapCityFromCenter(PointF pointF) {
+        FamilyMapCity familyMapCity;
+        FamilyMapCity[] values = FamilyMapCity.values();
+        if (values.length == 0) {
+            familyMapCity = null;
+        } else {
+            FamilyMapCity familyMapCity2 = values[0];
+            int lastIndex = ArraysKt.getLastIndex(values);
+            if (lastIndex != 0) {
+                float centerX = pointF.x - familyMapCity2.getCenterX();
+                float centerY = pointF.y - familyMapCity2.getCenterY();
+                float f = (centerX * centerX) + (centerY * centerY);
+                int i = 1;
+                if (1 <= lastIndex) {
+                    while (true) {
+                        FamilyMapCity familyMapCity3 = values[i];
+                        float centerX2 = pointF.x - familyMapCity3.getCenterX();
+                        float centerY2 = pointF.y - familyMapCity3.getCenterY();
+                        float f2 = (centerX2 * centerX2) + (centerY2 * centerY2);
+                        if (Float.compare(f, f2) > 0) {
+                            familyMapCity2 = familyMapCity3;
+                            f = f2;
+                        }
+                        if (i == lastIndex) {
+                            break;
+                        }
+                        i++;
+                    }
+                }
+            }
+            familyMapCity = familyMapCity2;
+        }
+        if (familyMapCity == null || familyMapCity == this.selectedMapCity) {
+            return;
+        }
+        this.binding.frameMap.getRoot().setVisibility(8);
+        this.selectedMapCity = familyMapCity;
+        updateMapCityControls();
+    }
+
+    private final void updateMapCityControls() {
+        int i;
+        boolean z = this.selectedMapCity == FamilyMapCity.LAS_VENTURAS;
+        this.binding.map.tabLasVenturas.setBackground(z ? Color.parseColor("#1AFFFFFF") : 0);
+        this.binding.map.tabSanFierro.setBackground(z ? 0 : Color.parseColor("#1AFFFFFF"));
+        this.binding.map.tabLasVenturas.setAlpha(z ? 1.0f : 0.72f);
+        this.binding.map.tabSanFierro.setAlpha(z ? 0.72f : 1.0f);
+        String string = getTargetActivity().getString(R.string.family_map_conditions_prefix);
+        Intrinsics.checkNotNullExpressionValue(string, "getString(...)");
+        Activity targetActivity = getTargetActivity();
+        if (z) {
+            i = R.string.family_map_conditions_enabled;
+        } else {
+            i = R.string.family_map_conditions_disabled;
+        }
+        String string2 = targetActivity.getString(i);
+        Intrinsics.checkNotNullExpressionValue(string2, "getString(...)");
+        SpannableString spannableString = new SpannableString(string + " " + string2);
+        spannableString.setSpan(new ForegroundColorSpan(Color.parseColor(z ? "#C1FF3D" : "#F2C94C")), string.length() + 1, spannableString.length(), 33);
+        this.binding.map.mapConditions.setText(spannableString);
+    }
+
     private final void setFrameMap(final FrameMapData frameMapData) {
+        Integer familyId;
         FamilyMapFrameBinding familyMapFrameBinding = this.binding.frameMap;
         familyMapFrameBinding.getRoot().setVisibility(0);
         familyMapFrameBinding.title.setText(getTargetActivity().getString(R.string.family_territory_title, new Object[]{Integer.valueOf(frameMapData.getId())}));
-        if (frameMapData.getOwner() == null) {
+        familyMapFrameBinding.logo.setVisibility(8);
+        familyMapFrameBinding.flag.setVisibility(8);
+        if (frameMapData.getOwner() == null || ((familyId = frameMapData.getFamilyId()) != null && familyId.intValue() == -1)) {
             familyMapFrameBinding.famName.setText(getTargetActivity().getString(R.string.family_free_territory));
-            familyMapFrameBinding.logo.setVisibility(8);
-            familyMapFrameBinding.flag.setVisibility(8);
         } else {
             familyMapFrameBinding.famName.setText(frameMapData.getOwner());
             Integer logo = frameMapData.getLogo();
             if (logo != null) {
-                logo.intValue();
-                familyMapFrameBinding.logo.setVisibility(0);
-                familyMapFrameBinding.logo.setImageResource(LogoKt.familyLogo(frameMapData.getLogo().intValue()));
+                if (logo.intValue() < 0) {
+                    logo = null;
+                }
+                if (logo != null) {
+                    int intValue = logo.intValue();
+                    familyMapFrameBinding.logo.setVisibility(0);
+                    familyMapFrameBinding.logo.setImageResource(LogoKt.familyLogo(intValue));
+                }
             }
             Integer flag = frameMapData.getFlag();
-            if (flag != null && flag.intValue() >= 0) {
-                familyMapFrameBinding.flag.setVisibility(0);
-                familyMapFrameBinding.flag.setImageResource(FlagsKt.familyFlag(frameMapData.getFlag().intValue()));
+            if (flag != null) {
+                Integer num = flag.intValue() >= 0 ? flag : null;
+                if (num != null) {
+                    int intValue2 = num.intValue();
+                    familyMapFrameBinding.flag.setVisibility(0);
+                    familyMapFrameBinding.flag.setImageResource(FlagsKt.familyFlag(intValue2));
+                }
             }
         }
         if (frameMapData.getBalance() == null) {
@@ -1089,16 +1273,15 @@ public final class FamilyScreen extends SAMPUIElement implements InterfaceContro
             familyMapFrameBinding.containerBusiness.setVisibility(0);
             familyMapFrameBinding.businessTitle.setText(frameMapData.getUniq());
         }
-        familyMapFrameBinding.buttonEvent.setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda54
-            @Override // android.view.View.OnClickListener
+        familyMapFrameBinding.buttonEvent.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
-                FamilyScreen.setFrameMap$lambda$0$2(FamilyScreen.this, frameMapData, view);
+                FamilyScreen.setFrameMap$lambda$0$4(FamilyScreen.this, frameMapData, view);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    public static final void setFrameMap$lambda$0$2(FamilyScreen familyScreen, FrameMapData frameMapData, View view) {
+    public static final void setFrameMap$lambda$0$4(FamilyScreen familyScreen, FrameMapData frameMapData, View view) {
         SAMPUIElement.notifyClick$default(familyScreen, 7, frameMapData.getId(), null, 4, null);
     }
 
@@ -1130,33 +1313,32 @@ public final class FamilyScreen extends SAMPUIElement implements InterfaceContro
     private final void setFrameMember(final int i, final String str) {
         final FamilyMembersFrameBinding familyMembersFrameBinding = this.binding.frameMember;
         familyMembersFrameBinding.getRoot().setVisibility(0);
-        familyMembersFrameBinding.buttonPrem.setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda36
-            @Override // android.view.View.OnClickListener
+        familyMembersFrameBinding.buttonPrem.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 FamilyScreen.setFrameMember$lambda$0$0(FamilyMembersFrameBinding.this, this, i, str, view);
             }
         });
-        familyMembersFrameBinding.buttonRank.setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda37
-            @Override // android.view.View.OnClickListener
+        familyMembersFrameBinding.buttonRank.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 FamilyScreen.setFrameMember$lambda$0$1(FamilyMembersFrameBinding.this, this, i, str, view);
             }
         });
-        familyMembersFrameBinding.buttonWarn.setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda38
-            @Override // android.view.View.OnClickListener
+        familyMembersFrameBinding.buttonWarn.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 FamilyScreen.setFrameMember$lambda$0$2(FamilyMembersFrameBinding.this, this, i, str, view);
             }
         });
-        familyMembersFrameBinding.buttonKick.setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda39
-            @Override // android.view.View.OnClickListener
+        familyMembersFrameBinding.buttonKick.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 FamilyScreen.setFrameMember$lambda$0$3(FamilyMembersFrameBinding.this, this, i, str, view);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setFrameMember$lambda$0$0(FamilyMembersFrameBinding familyMembersFrameBinding, FamilyScreen familyScreen, int i, String str, View view) {
         familyMembersFrameBinding.buttonPrem.setCardBackgroundColor(-1);
         familyMembersFrameBinding.buttonPremText.setTextColor(-16777216);
@@ -1164,7 +1346,6 @@ public final class FamilyScreen extends SAMPUIElement implements InterfaceContro
         familyScreen.onClickMembersFrame();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setFrameMember$lambda$0$1(FamilyMembersFrameBinding familyMembersFrameBinding, FamilyScreen familyScreen, int i, String str, View view) {
         familyMembersFrameBinding.buttonRank.setCardBackgroundColor(-1);
         familyMembersFrameBinding.buttonRankText.setTextColor(-16777216);
@@ -1172,7 +1353,6 @@ public final class FamilyScreen extends SAMPUIElement implements InterfaceContro
         familyScreen.onClickMembersFrame();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setFrameMember$lambda$0$2(FamilyMembersFrameBinding familyMembersFrameBinding, FamilyScreen familyScreen, int i, String str, View view) {
         familyMembersFrameBinding.buttonWarn.setCardBackgroundColor(-1);
         familyMembersFrameBinding.buttonWarnText.setTextColor(-16777216);
@@ -1180,7 +1360,6 @@ public final class FamilyScreen extends SAMPUIElement implements InterfaceContro
         familyScreen.onClickMembersFrame();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setFrameMember$lambda$0$3(FamilyMembersFrameBinding familyMembersFrameBinding, FamilyScreen familyScreen, int i, String str, View view) {
         familyMembersFrameBinding.buttonKick.setCardBackgroundColor(-1);
         familyMembersFrameBinding.buttonKickText.setTextColor(-16777216);
@@ -1194,56 +1373,56 @@ public final class FamilyScreen extends SAMPUIElement implements InterfaceContro
 
     private final void setupCreateClanPage() {
         final FamilyCreateClanBinding familyCreateClanBinding = this.binding.create;
-        familyCreateClanBinding.logoLeftArrow.setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda0
-            @Override // android.view.View.OnClickListener
+        familyCreateClanBinding.logoLeftArrow.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 FamilyScreen.setupCreateClanPage$lambda$0$0(FamilyScreen.this, familyCreateClanBinding, view);
             }
         });
-        familyCreateClanBinding.logoRightArrow.setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda11
-            @Override // android.view.View.OnClickListener
+        familyCreateClanBinding.logoRightArrow.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 FamilyScreen.setupCreateClanPage$lambda$0$1(FamilyScreen.this, familyCreateClanBinding, view);
             }
         });
-        familyCreateClanBinding.colorLeftArrow.setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda22
-            @Override // android.view.View.OnClickListener
+        familyCreateClanBinding.colorLeftArrow.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 FamilyScreen.setupCreateClanPage$lambda$0$2(FamilyCreateClanBinding.this, view);
             }
         });
-        familyCreateClanBinding.colorRightArrow.setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda33
-            @Override // android.view.View.OnClickListener
+        familyCreateClanBinding.colorRightArrow.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 FamilyScreen.setupCreateClanPage$lambda$0$3(FamilyCreateClanBinding.this, view);
             }
         });
-        familyCreateClanBinding.familyNameEdit.setOnEditorActionListener(new TextView.OnEditorActionListener() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda44
-            @Override // android.widget.TextView.OnEditorActionListener
+        familyCreateClanBinding.familyNameEdit.setOnEditorActionListener(new TextView.OnEditorActionListener() {
+            @Override
             public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 boolean z;
                 z = FamilyScreen.setupCreateClanPage$lambda$0$4(textView, i, keyEvent);
                 return z;
             }
         });
-        familyCreateClanBinding.familySloganEdit.setOnEditorActionListener(new TextView.OnEditorActionListener() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda55
-            @Override // android.widget.TextView.OnEditorActionListener
+        familyCreateClanBinding.familySloganEdit.setOnEditorActionListener(new TextView.OnEditorActionListener() {
+            @Override
             public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 boolean z;
                 z = FamilyScreen.setupCreateClanPage$lambda$0$5(textView, i, keyEvent);
                 return z;
             }
         });
-        familyCreateClanBinding.familyNameEdit.setOnFocusChangeListener(new Function1() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda66
-            @Override // kotlin.jvm.functions.Function1
+        familyCreateClanBinding.familyNameEdit.setOnFocusChangeListener(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 Unit unit;
                 unit = FamilyScreen.setupCreateClanPage$lambda$0$6(FamilyCreateClanBinding.this, this, ((Boolean) obj).booleanValue());
                 return unit;
             }
         });
-        familyCreateClanBinding.familySloganEdit.setOnFocusChangeListener(new Function1() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda69
-            @Override // kotlin.jvm.functions.Function1
+        familyCreateClanBinding.familySloganEdit.setOnFocusChangeListener(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 Unit unit;
                 unit = FamilyScreen.setupCreateClanPage$lambda$0$7(FamilyCreateClanBinding.this, this, ((Boolean) obj).booleanValue());
@@ -1252,7 +1431,6 @@ public final class FamilyScreen extends SAMPUIElement implements InterfaceContro
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupCreateClanPage$lambda$0$0(FamilyScreen familyScreen, FamilyCreateClanBinding familyCreateClanBinding, View view) {
         int i = familyScreen.createSelectedImage;
         familyScreen.createSelectedImage = i <= 0 ? familyScreen.createSelectedImageMax : i - 1;
@@ -1261,7 +1439,6 @@ public final class FamilyScreen extends SAMPUIElement implements InterfaceContro
         familyCreateClanBinding.logoTitle.setText(LogoKt.familyLogoTitles(familyScreen.createSelectedImage));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupCreateClanPage$lambda$0$1(FamilyScreen familyScreen, FamilyCreateClanBinding familyCreateClanBinding, View view) {
         int i = familyScreen.createSelectedImage;
         familyScreen.createSelectedImage = i >= familyScreen.createSelectedImageMax ? 0 : i + 1;
@@ -1270,17 +1447,14 @@ public final class FamilyScreen extends SAMPUIElement implements InterfaceContro
         familyCreateClanBinding.logoNumber.setText(familyScreen.getTargetActivity().getString(R.string.family_logo_number, new Object[]{Integer.valueOf(familyScreen.createSelectedImage + 1), Integer.valueOf(familyScreen.createSelectedImageMax + 1)}));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupCreateClanPage$lambda$0$2(FamilyCreateClanBinding familyCreateClanBinding, View view) {
         familyCreateClanBinding.colorsRv.smoothScrollBy(-100, 0);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupCreateClanPage$lambda$0$3(FamilyCreateClanBinding familyCreateClanBinding, View view) {
         familyCreateClanBinding.colorsRv.smoothScrollBy(100, 0);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final boolean setupCreateClanPage$lambda$0$4(TextView textView, int i, KeyEvent keyEvent) {
         if (i == 6) {
             textView.clearFocus();
@@ -1289,7 +1463,6 @@ public final class FamilyScreen extends SAMPUIElement implements InterfaceContro
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final boolean setupCreateClanPage$lambda$0$5(TextView textView, int i, KeyEvent keyEvent) {
         if (i == 6) {
             textView.clearFocus();
@@ -1298,7 +1471,6 @@ public final class FamilyScreen extends SAMPUIElement implements InterfaceContro
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit setupCreateClanPage$lambda$0$6(FamilyCreateClanBinding familyCreateClanBinding, FamilyScreen familyScreen, boolean z) {
         if (!z) {
             String replace = new Regex("[^A-Za-zА-Яа-я]").replace(String.valueOf(familyCreateClanBinding.familyNameEdit.getText()), "");
@@ -1328,10 +1500,9 @@ public final class FamilyScreen extends SAMPUIElement implements InterfaceContro
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit setupCreateClanPage$lambda$0$7(final FamilyCreateClanBinding familyCreateClanBinding, FamilyScreen familyScreen, boolean z) {
-        familyCreateClanBinding.getRoot().setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda35
-            @Override // android.view.View.OnClickListener
+        familyCreateClanBinding.getRoot().setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 FamilyScreen.setupCreateClanPage$lambda$0$7$0(FamilyCreateClanBinding.this, view);
             }
@@ -1374,7 +1545,6 @@ public final class FamilyScreen extends SAMPUIElement implements InterfaceContro
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupCreateClanPage$lambda$0$7$0(FamilyCreateClanBinding familyCreateClanBinding, View view) {
         familyCreateClanBinding.familySloganEdit.clearFocus();
     }
@@ -1404,8 +1574,8 @@ public final class FamilyScreen extends SAMPUIElement implements InterfaceContro
             familyCreateClanBinding.buttonTitle.setText(getTargetActivity().getString(R.string.family_create_family));
             familyCreateClanBinding.loaderBar.setVisibility(8);
             familyCreateClanBinding.buttonCreateFamily.setAlpha(1.0f);
-            familyCreateClanBinding.buttonCreateFamily.setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda17
-                @Override // android.view.View.OnClickListener
+            familyCreateClanBinding.buttonCreateFamily.setOnClickListener(new View.OnClickListener() {
+                @Override
                 public final void onClick(View view) {
                     FamilyScreen.checkCreateBntState$lambda$0$0(FamilyScreen.this, view);
                 }
@@ -1413,7 +1583,6 @@ public final class FamilyScreen extends SAMPUIElement implements InterfaceContro
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void checkCreateBntState$lambda$0$0(FamilyScreen familyScreen, View view) {
         int i = familyScreen.createSelectedImage;
         int selectedColorPos = familyScreen.colorsAdapter.getSelectedColorPos();
@@ -1485,84 +1654,83 @@ public final class FamilyScreen extends SAMPUIElement implements InterfaceContro
 
     private final void setupSort() {
         FamilyTerritoriesBinding familyTerritoriesBinding = this.binding.territories;
-        familyTerritoriesBinding.text1.setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda56
-            @Override // android.view.View.OnClickListener
+        familyTerritoriesBinding.text1.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 FamilyScreen.this.sortTerritory1();
             }
         });
-        familyTerritoriesBinding.text2.setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda59
-            @Override // android.view.View.OnClickListener
+        familyTerritoriesBinding.text2.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 FamilyScreen.this.sortTerritory2();
             }
         });
-        familyTerritoriesBinding.text3.setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda60
-            @Override // android.view.View.OnClickListener
+        familyTerritoriesBinding.text3.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 FamilyScreen.this.sortTerritory3();
             }
         });
         FamilyCharterMembersBinding familyCharterMembersBinding = this.binding.charterMembers;
-        familyCharterMembersBinding.text1.setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda61
-            @Override // android.view.View.OnClickListener
+        familyCharterMembersBinding.text1.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 FamilyScreen.this.sortcharter1();
             }
         });
-        familyCharterMembersBinding.text2.setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda62
-            @Override // android.view.View.OnClickListener
+        familyCharterMembersBinding.text2.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 FamilyScreen.this.sortcharter2();
             }
         });
-        familyCharterMembersBinding.text3.setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda63
-            @Override // android.view.View.OnClickListener
+        familyCharterMembersBinding.text3.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 FamilyScreen.this.sortcharter3();
             }
         });
-        familyCharterMembersBinding.text4.setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda64
-            @Override // android.view.View.OnClickListener
+        familyCharterMembersBinding.text4.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 FamilyScreen.this.sortcharter4();
             }
         });
         FamilyMembersBinding familyMembersBinding = this.binding.members;
-        familyMembersBinding.text1.setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda65
-            @Override // android.view.View.OnClickListener
+        familyMembersBinding.text1.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 FamilyScreen.this.sortMembers1();
             }
         });
-        familyMembersBinding.text2.setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda67
-            @Override // android.view.View.OnClickListener
+        familyMembersBinding.text2.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 FamilyScreen.this.sortMembers2();
             }
         });
         FamilyMeetingsBinding familyMeetingsBinding = this.binding.meetings;
-        familyMeetingsBinding.text1.setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda68
-            @Override // android.view.View.OnClickListener
+        familyMeetingsBinding.text1.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 FamilyScreen.this.sortMeetings1();
             }
         });
-        familyMeetingsBinding.text2.setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda57
-            @Override // android.view.View.OnClickListener
+        familyMeetingsBinding.text2.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 FamilyScreen.this.sortMeetings2();
             }
         });
-        familyMeetingsBinding.text3.setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda58
-            @Override // android.view.View.OnClickListener
+        familyMeetingsBinding.text3.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 FamilyScreen.this.sortMeetings3();
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void sortTerritory1() {
         FamilyTerritoriesBinding familyTerritoriesBinding = this.binding.territories;
         familyTerritoriesBinding.text1.setTextColor(Color.parseColor("#FFFFFF"));
@@ -1574,7 +1742,6 @@ public final class FamilyScreen extends SAMPUIElement implements InterfaceContro
         this.territoryAdapter.sort1();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void sortTerritory2() {
         FamilyTerritoriesBinding familyTerritoriesBinding = this.binding.territories;
         familyTerritoriesBinding.text1.setTextColor(Color.parseColor("#99FFFFFF"));
@@ -1586,7 +1753,6 @@ public final class FamilyScreen extends SAMPUIElement implements InterfaceContro
         this.territoryAdapter.sort2();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void sortTerritory3() {
         FamilyTerritoriesBinding familyTerritoriesBinding = this.binding.territories;
         familyTerritoriesBinding.text1.setTextColor(Color.parseColor("#99FFFFFF"));
@@ -1598,7 +1764,6 @@ public final class FamilyScreen extends SAMPUIElement implements InterfaceContro
         this.territoryAdapter.sort3();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void sortcharter1() {
         FamilyCharterMembersBinding familyCharterMembersBinding = this.binding.charterMembers;
         familyCharterMembersBinding.text1.setTextColor(Color.parseColor("#FFFFFF"));
@@ -1618,7 +1783,6 @@ public final class FamilyScreen extends SAMPUIElement implements InterfaceContro
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void sortcharter2() {
         FamilyCharterMembersBinding familyCharterMembersBinding = this.binding.charterMembers;
         familyCharterMembersBinding.text1.setTextColor(Color.parseColor("#99FFFFFF"));
@@ -1638,7 +1802,6 @@ public final class FamilyScreen extends SAMPUIElement implements InterfaceContro
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void sortcharter3() {
         FamilyCharterMembersBinding familyCharterMembersBinding = this.binding.charterMembers;
         familyCharterMembersBinding.text1.setTextColor(Color.parseColor("#99FFFFFF"));
@@ -1658,7 +1821,6 @@ public final class FamilyScreen extends SAMPUIElement implements InterfaceContro
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void sortcharter4() {
         FamilyCharterMembersBinding familyCharterMembersBinding = this.binding.charterMembers;
         familyCharterMembersBinding.text1.setTextColor(Color.parseColor("#99FFFFFF"));
@@ -1678,7 +1840,6 @@ public final class FamilyScreen extends SAMPUIElement implements InterfaceContro
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void sortMeetings1() {
         FamilyMeetingsBinding familyMeetingsBinding = this.binding.meetings;
         familyMeetingsBinding.text1.setTextColor(Color.parseColor("#FFFFFF"));
@@ -1697,7 +1858,6 @@ public final class FamilyScreen extends SAMPUIElement implements InterfaceContro
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void sortMeetings2() {
         FamilyMeetingsBinding familyMeetingsBinding = this.binding.meetings;
         familyMeetingsBinding.text1.setTextColor(Color.parseColor("#99FFFFFF"));
@@ -1716,7 +1876,6 @@ public final class FamilyScreen extends SAMPUIElement implements InterfaceContro
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void sortMeetings3() {
         FamilyMeetingsBinding familyMeetingsBinding = this.binding.meetings;
         familyMeetingsBinding.text1.setTextColor(Color.parseColor("#99FFFFFF"));
@@ -1735,7 +1894,6 @@ public final class FamilyScreen extends SAMPUIElement implements InterfaceContro
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void sortMembers1() {
         FamilyMembersBinding familyMembersBinding = this.binding.members;
         familyMembersBinding.text1.setTextColor(Color.parseColor("#FFFFFF"));
@@ -1752,7 +1910,6 @@ public final class FamilyScreen extends SAMPUIElement implements InterfaceContro
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void sortMembers2() {
         FamilyMembersBinding familyMembersBinding = this.binding.members;
         familyMembersBinding.text1.setTextColor(Color.parseColor("#99FFFFFF"));
@@ -1806,8 +1963,8 @@ public final class FamilyScreen extends SAMPUIElement implements InterfaceContro
                 FamilyTopbarBinding familyTopbarBinding2 = this.binding.topbar;
                 familyTopbarBinding2.title.setVisibility(8);
                 familyTopbarBinding2.titleCreate.setVisibility(0);
-                familyTopbarBinding2.backButton.setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda70
-                    @Override // android.view.View.OnClickListener
+                familyTopbarBinding2.backButton.setOnClickListener(new View.OnClickListener() {
+                    @Override
                     public final void onClick(View view) {
                         FamilyScreen.navigateTo$lambda$1$0(view);
                     }
@@ -1819,8 +1976,8 @@ public final class FamilyScreen extends SAMPUIElement implements InterfaceContro
             case 2:
                 this.binding.menu.getRoot().setVisibility(0);
                 FamilyTopbarBinding familyTopbarBinding3 = this.binding.topbar;
-                familyTopbarBinding3.backButton.setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda7
-                    @Override // android.view.View.OnClickListener
+                familyTopbarBinding3.backButton.setOnClickListener(new View.OnClickListener() {
+                    @Override
                     public final void onClick(View view) {
                         FamilyScreen.navigateTo$lambda$2$0(view);
                     }
@@ -1833,8 +1990,8 @@ public final class FamilyScreen extends SAMPUIElement implements InterfaceContro
                 this.binding.settings.getRoot().setVisibility(0);
                 FamilyTopbarBinding familyTopbarBinding4 = this.binding.topbar;
                 familyTopbarBinding4.title.setText(getTargetActivity().getString(R.string.family_title_management));
-                familyTopbarBinding4.backButton.setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda8
-                    @Override // android.view.View.OnClickListener
+                familyTopbarBinding4.backButton.setOnClickListener(new View.OnClickListener() {
+                    @Override
                     public final void onClick(View view) {
                         FamilyScreen.navigateTo$lambda$3$0(FamilyScreen.this, view);
                     }
@@ -1852,8 +2009,8 @@ public final class FamilyScreen extends SAMPUIElement implements InterfaceContro
                 if (familyData == null || familyData.getHasEstate() != 1) {
                 }
                 textView.setText(str);
-                familyTopbarBinding5.backButton.setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda9
-                    @Override // android.view.View.OnClickListener
+                familyTopbarBinding5.backButton.setOnClickListener(new View.OnClickListener() {
+                    @Override
                     public final void onClick(View view) {
                         FamilyScreen.navigateTo$lambda$4$0(FamilyScreen.this, view);
                     }
@@ -1864,8 +2021,8 @@ public final class FamilyScreen extends SAMPUIElement implements InterfaceContro
                 this.binding.charter.getRoot().setVisibility(0);
                 FamilyTopbarBinding familyTopbarBinding6 = this.binding.topbar;
                 familyTopbarBinding6.title.setText(getTargetActivity().getString(R.string.family_title_private_faction));
-                familyTopbarBinding6.backButton.setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda10
-                    @Override // android.view.View.OnClickListener
+                familyTopbarBinding6.backButton.setOnClickListener(new View.OnClickListener() {
+                    @Override
                     public final void onClick(View view) {
                         FamilyScreen.navigateTo$lambda$5$0(FamilyScreen.this, view);
                     }
@@ -1877,8 +2034,8 @@ public final class FamilyScreen extends SAMPUIElement implements InterfaceContro
                 FamilyTopbarBinding familyTopbarBinding7 = this.binding.topbar;
                 familyTopbarBinding7.title.setVisibility(0);
                 familyTopbarBinding7.title.setText(getTargetActivity().getString(R.string.family_title_territory_wars));
-                familyTopbarBinding7.backButton.setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda12
-                    @Override // android.view.View.OnClickListener
+                familyTopbarBinding7.backButton.setOnClickListener(new View.OnClickListener() {
+                    @Override
                     public final void onClick(View view) {
                         FamilyScreen.navigateTo$lambda$6$0(FamilyScreen.this, view);
                     }
@@ -1890,8 +2047,8 @@ public final class FamilyScreen extends SAMPUIElement implements InterfaceContro
                 this.binding.home.getRoot().setVisibility(0);
                 FamilyTopbarBinding familyTopbarBinding8 = this.binding.topbar;
                 familyTopbarBinding8.title.setText(getTargetActivity().getString(R.string.family_title_settings));
-                familyTopbarBinding8.backButton.setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda13
-                    @Override // android.view.View.OnClickListener
+                familyTopbarBinding8.backButton.setOnClickListener(new View.OnClickListener() {
+                    @Override
                     public final void onClick(View view) {
                         FamilyScreen.navigateTo$lambda$7$0(FamilyScreen.this, view);
                     }
@@ -1902,32 +2059,32 @@ public final class FamilyScreen extends SAMPUIElement implements InterfaceContro
             case 8:
                 this.binding.members.getRoot().setVisibility(0);
                 final FamilyTopbarBinding familyTopbarBinding9 = this.binding.topbar;
-                familyTopbarBinding9.backButton.setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda14
-                    @Override // android.view.View.OnClickListener
+                familyTopbarBinding9.backButton.setOnClickListener(new View.OnClickListener() {
+                    @Override
                     public final void onClick(View view) {
                         FamilyScreen.navigateTo$lambda$8$0(FamilyScreen.this, view);
                     }
                 });
                 familyTopbarBinding9.searchContainer.setVisibility(0);
                 familyTopbarBinding9.ratingBtn.setVisibility(0);
-                familyTopbarBinding9.editText.setOnEditorActionListener(new TextView.OnEditorActionListener() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda15
-                    @Override // android.widget.TextView.OnEditorActionListener
+                familyTopbarBinding9.editText.setOnEditorActionListener(new TextView.OnEditorActionListener() {
+                    @Override
                     public final boolean onEditorAction(TextView textView2, int i, KeyEvent keyEvent) {
                         boolean navigateTo$lambda$8$1;
                         navigateTo$lambda$8$1 = FamilyScreen.navigateTo$lambda$8$1(FamilyTopbarBinding.this, textView2, i, keyEvent);
                         return navigateTo$lambda$8$1;
                     }
                 });
-                familyTopbarBinding9.editText.addTextChangedListener(new TextWatcher() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$navigateTo$9$3
-                    @Override // android.text.TextWatcher
+                familyTopbarBinding9.editText.addTextChangedListener(new TextWatcher() {
+                    @Override
                     public void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
                     }
 
-                    @Override // android.text.TextWatcher
+                    @Override
                     public void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
                     }
 
-                    @Override // android.text.TextWatcher
+                    @Override
                     public void afterTextChanged(Editable editable) {
                         Editable editable2 = editable;
                         if (editable2 == null || editable2.length() == 0) {
@@ -1935,8 +2092,8 @@ public final class FamilyScreen extends SAMPUIElement implements InterfaceContro
                         }
                     }
                 });
-                familyTopbarBinding9.searchBtn.setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda16
-                    @Override // android.view.View.OnClickListener
+                familyTopbarBinding9.searchBtn.setOnClickListener(new View.OnClickListener() {
+                    @Override
                     public final void onClick(View view) {
                         FamilyScreen.navigateTo$lambda$8$2(FamilyScreen.this, familyTopbarBinding9, view);
                     }
@@ -1952,32 +2109,32 @@ public final class FamilyScreen extends SAMPUIElement implements InterfaceContro
                 this.binding.charterMembers.getRoot().setVisibility(0);
                 final FamilyTopbarBinding familyTopbarBinding10 = this.binding.topbar;
                 familyTopbarBinding10.title.setText(getTargetActivity().getString(R.string.family_title_organization_members));
-                familyTopbarBinding10.backButton.setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda71
-                    @Override // android.view.View.OnClickListener
+                familyTopbarBinding10.backButton.setOnClickListener(new View.OnClickListener() {
+                    @Override
                     public final void onClick(View view) {
                         FamilyScreen.navigateTo$lambda$10$0(FamilyScreen.this, view);
                     }
                 });
                 familyTopbarBinding10.searchContainer.setVisibility(0);
                 familyTopbarBinding10.ratingBtn.setVisibility(8);
-                familyTopbarBinding10.editText.setOnEditorActionListener(new TextView.OnEditorActionListener() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda1
-                    @Override // android.widget.TextView.OnEditorActionListener
+                familyTopbarBinding10.editText.setOnEditorActionListener(new TextView.OnEditorActionListener() {
+                    @Override
                     public final boolean onEditorAction(TextView textView2, int i, KeyEvent keyEvent) {
                         boolean navigateTo$lambda$10$1;
                         navigateTo$lambda$10$1 = FamilyScreen.navigateTo$lambda$10$1(FamilyTopbarBinding.this, textView2, i, keyEvent);
                         return navigateTo$lambda$10$1;
                     }
                 });
-                familyTopbarBinding10.editText.addTextChangedListener(new TextWatcher() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$navigateTo$11$3
-                    @Override // android.text.TextWatcher
+                familyTopbarBinding10.editText.addTextChangedListener(new TextWatcher() {
+                    @Override
                     public void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
                     }
 
-                    @Override // android.text.TextWatcher
+                    @Override
                     public void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
                     }
 
-                    @Override // android.text.TextWatcher
+                    @Override
                     public void afterTextChanged(Editable editable) {
                         Editable editable2 = editable;
                         if (editable2 == null || editable2.length() == 0) {
@@ -1985,8 +2142,8 @@ public final class FamilyScreen extends SAMPUIElement implements InterfaceContro
                         }
                     }
                 });
-                familyTopbarBinding10.searchBtn.setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda2
-                    @Override // android.view.View.OnClickListener
+                familyTopbarBinding10.searchBtn.setOnClickListener(new View.OnClickListener() {
+                    @Override
                     public final void onClick(View view) {
                         FamilyScreen.navigateTo$lambda$10$2(FamilyScreen.this, familyTopbarBinding10, view);
                     }
@@ -2003,8 +2160,8 @@ public final class FamilyScreen extends SAMPUIElement implements InterfaceContro
                 FamilyTopbarBinding familyTopbarBinding11 = this.binding.topbar;
                 familyTopbarBinding11.title.setText(getTargetActivity().getString(R.string.family_title_server_family_rating));
                 familyTopbarBinding11.serverName.setText(ServersKt.familyServers(TokenManagerKt.getServerId()));
-                familyTopbarBinding11.backButton.setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda3
-                    @Override // android.view.View.OnClickListener
+                familyTopbarBinding11.backButton.setOnClickListener(new View.OnClickListener() {
+                    @Override
                     public final void onClick(View view) {
                         FamilyScreen.navigateTo$lambda$12$0(FamilyScreen.this, view);
                     }
@@ -2021,9 +2178,9 @@ public final class FamilyScreen extends SAMPUIElement implements InterfaceContro
             case 11:
                 this.binding.map.getRoot().setVisibility(0);
                 FamilyTopbarBinding familyTopbarBinding12 = this.binding.topbar;
-                familyTopbarBinding12.title.setText(getTargetActivity().getString(R.string.family_title_family_wars));
-                familyTopbarBinding12.backButton.setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda4
-                    @Override // android.view.View.OnClickListener
+                familyTopbarBinding12.title.setVisibility(8);
+                familyTopbarBinding12.backButton.setOnClickListener(new View.OnClickListener() {
+                    @Override
                     public final void onClick(View view) {
                         FamilyScreen.navigateTo$lambda$14$0(FamilyScreen.this, view);
                     }
@@ -2034,8 +2191,8 @@ public final class FamilyScreen extends SAMPUIElement implements InterfaceContro
                 this.binding.territories.getRoot().setVisibility(0);
                 FamilyTopbarBinding familyTopbarBinding13 = this.binding.topbar;
                 familyTopbarBinding13.title.setText(getTargetActivity().getString(R.string.family_title_our_territories));
-                familyTopbarBinding13.backButton.setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda5
-                    @Override // android.view.View.OnClickListener
+                familyTopbarBinding13.backButton.setOnClickListener(new View.OnClickListener() {
+                    @Override
                     public final void onClick(View view) {
                         FamilyScreen.navigateTo$lambda$15$0(FamilyScreen.this, view);
                     }
@@ -2052,8 +2209,8 @@ public final class FamilyScreen extends SAMPUIElement implements InterfaceContro
                 FamilyTopbarBinding familyTopbarBinding14 = this.binding.topbar;
                 familyTopbarBinding14.title.setVisibility(0);
                 familyTopbarBinding14.title.setText(getTargetActivity().getString(R.string.family_title_meetings));
-                familyTopbarBinding14.backButton.setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.arizona.family.FamilyScreen$$ExternalSyntheticLambda6
-                    @Override // android.view.View.OnClickListener
+                familyTopbarBinding14.backButton.setOnClickListener(new View.OnClickListener() {
+                    @Override
                     public final void onClick(View view) {
                         FamilyScreen.navigateTo$lambda$17$0(FamilyScreen.this, view);
                     }
@@ -2070,37 +2227,30 @@ public final class FamilyScreen extends SAMPUIElement implements InterfaceContro
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void navigateTo$lambda$3$0(FamilyScreen familyScreen, View view) {
         familyScreen.navigateTo(Navigation.Menu);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void navigateTo$lambda$4$0(FamilyScreen familyScreen, View view) {
         familyScreen.navigateTo(Navigation.Menu);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void navigateTo$lambda$5$0(FamilyScreen familyScreen, View view) {
         familyScreen.navigateTo(Navigation.Menu);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void navigateTo$lambda$6$0(FamilyScreen familyScreen, View view) {
         familyScreen.navigateTo(Navigation.Menu);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void navigateTo$lambda$7$0(FamilyScreen familyScreen, View view) {
         familyScreen.navigateTo(Navigation.Menu);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void navigateTo$lambda$8$0(FamilyScreen familyScreen, View view) {
         familyScreen.navigateTo(Navigation.Menu);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final boolean navigateTo$lambda$8$1(FamilyTopbarBinding familyTopbarBinding, TextView textView, int i, KeyEvent keyEvent) {
         if (i == 6) {
             familyTopbarBinding.searchBtn.performClick();
@@ -2109,7 +2259,6 @@ public final class FamilyScreen extends SAMPUIElement implements InterfaceContro
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void navigateTo$lambda$8$2(FamilyScreen familyScreen, FamilyTopbarBinding familyTopbarBinding, View view) {
         familyScreen.membersAdapter.clearList();
         FamilyMembersBinding familyMembersBinding = familyScreen.binding.members;
@@ -2125,12 +2274,10 @@ public final class FamilyScreen extends SAMPUIElement implements InterfaceContro
         ((InputMethodManager) familyScreen.getTargetActivity().getSystemService(InputMethodManager.class)).hideSoftInputFromWindow(familyScreen.binding.getRoot().getWindowToken(), 0);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void navigateTo$lambda$10$0(FamilyScreen familyScreen, View view) {
         familyScreen.navigateTo(Navigation.Charter);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final boolean navigateTo$lambda$10$1(FamilyTopbarBinding familyTopbarBinding, TextView textView, int i, KeyEvent keyEvent) {
         if (i == 6) {
             familyTopbarBinding.searchBtn.performClick();
@@ -2139,7 +2286,6 @@ public final class FamilyScreen extends SAMPUIElement implements InterfaceContro
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void navigateTo$lambda$10$2(FamilyScreen familyScreen, FamilyTopbarBinding familyTopbarBinding, View view) {
         familyScreen.charterMembersAdapter.clearList();
         FamilyCharterMembersBinding familyCharterMembersBinding = familyScreen.binding.charterMembers;
@@ -2155,34 +2301,26 @@ public final class FamilyScreen extends SAMPUIElement implements InterfaceContro
         ((InputMethodManager) familyScreen.getTargetActivity().getSystemService(InputMethodManager.class)).hideSoftInputFromWindow(familyScreen.binding.getRoot().getWindowToken(), 0);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void navigateTo$lambda$12$0(FamilyScreen familyScreen, View view) {
         familyScreen.navigateTo(Navigation.Menu);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void navigateTo$lambda$14$0(FamilyScreen familyScreen, View view) {
         familyScreen.navigateTo(Navigation.War);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void navigateTo$lambda$15$0(FamilyScreen familyScreen, View view) {
         familyScreen.navigateTo(Navigation.War);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void navigateTo$lambda$17$0(FamilyScreen familyScreen, View view) {
         familyScreen.navigateTo(Navigation.War);
     }
 
-    /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-    /* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-    /* compiled from: FamilyScreen.kt */
     @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\b\u0010\b\u0086\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003j\u0002\b\u0004j\u0002\b\u0005j\u0002\b\u0006j\u0002\b\u0007j\u0002\b\bj\u0002\b\tj\u0002\b\nj\u0002\b\u000bj\u0002\b\fj\u0002\b\rj\u0002\b\u000ej\u0002\b\u000fj\u0002\b\u0010¨\u0006\u0011"}, d2 = {"Lcom/arizonagames/feature/arizona/family/FamilyScreen$Navigation;", "", "<init>", "(Ljava/lang/String;I)V", "Create", "Menu", "Settings", "Members", "Rating", "Map", "Estate", "Charter", "War", "Home", "CharterMembers", "Territories", "Meetings", "family"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class Navigation {
-        private static final /* synthetic */ EnumEntries $ENTRIES;
-        private static final /* synthetic */ Navigation[] $VALUES;
+        private static final EnumEntries $ENTRIES;
+        private static final Navigation[] $VALUES;
         public static final Navigation Create = new Navigation("Create", 0);
         public static final Navigation Menu = new Navigation("Menu", 1);
         public static final Navigation Settings = new Navigation("Settings", 2);
@@ -2197,7 +2335,7 @@ public final class FamilyScreen extends SAMPUIElement implements InterfaceContro
         public static final Navigation Territories = new Navigation("Territories", 11);
         public static final Navigation Meetings = new Navigation("Meetings", 12);
 
-        private static final /* synthetic */ Navigation[] $values() {
+        private static final Navigation[] $values() {
             return new Navigation[]{Create, Menu, Settings, Members, Rating, Map, Estate, Charter, War, Home, CharterMembers, Territories, Meetings};
         }
 
@@ -2223,19 +2361,17 @@ public final class FamilyScreen extends SAMPUIElement implements InterfaceContro
         }
     }
 
-    /* compiled from: FamilyScreen.kt */
     @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\"\n\u0002\u0018\u0002\n\u0002\b\u0003\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0018\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\tH\u0016R\u001a\u0010\n\u001a\b\u0012\u0004\u0012\u00020\f0\u000bX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000e¨\u0006\u000f"}, d2 = {"Lcom/arizonagames/feature/arizona/family/FamilyScreen$Spawner;", "Lru/mrlargha/commonui/core/UIElementAbstractSpawner;", "<init>", "()V", "create", "Lru/mrlargha/commonui/core/SAMPUIElement;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "correctIds", "", "Lru/mrlargha/commonui/core/UIElementID;", "getCorrectIds", "()Ljava/util/Set;", "family"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class Spawner extends UIElementAbstractSpawner {
         private final Set<UIElementID> correctIds = SetsKt.setOf(UIElementID.FAMILY_ARIZONA);
 
-        @Override // ru.mrlargha.commonui.core.UIElementAbstractSpawner
+        @Override
         public SAMPUIElement create(Activity targetActivity, int i) {
             Intrinsics.checkNotNullParameter(targetActivity, "targetActivity");
             return new FamilyScreen(targetActivity, i);
         }
 
-        @Override // ru.mrlargha.commonui.core.UIElementAbstractSpawner
+        @Override
         public Set<UIElementID> getCorrectIds() {
             return this.correctIds;
         }

@@ -3,7 +3,6 @@ package com.bumptech.glide.load.model;
 import com.bumptech.glide.util.LruCache;
 import com.bumptech.glide.util.Util;
 import java.util.Queue;
-/* loaded from: classes4.dex */
 public class ModelCache<A, B> {
     private static final int DEFAULT_SIZE = 250;
     private final LruCache<ModelKey<A>, B> cache;
@@ -13,9 +12,9 @@ public class ModelCache<A, B> {
     }
 
     public ModelCache(long j) {
-        this.cache = new LruCache<ModelKey<A>, B>(j) { // from class: com.bumptech.glide.load.model.ModelCache.1
-            @Override // com.bumptech.glide.util.LruCache
-            protected /* bridge */ /* synthetic */ void onItemEvicted(Object obj, Object obj2) {
+        this.cache = new LruCache<ModelKey<A>, B>(j) {
+            @Override
+            protected void onItemEvicted(Object obj, Object obj2) {
                 onItemEvicted((ModelKey) ((ModelKey) obj), (ModelKey<A>) obj2);
             }
 
@@ -40,9 +39,7 @@ public class ModelCache<A, B> {
         this.cache.clearMemory();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class ModelKey<A> {
+    static final class ModelKey<A> {
         private static final Queue<ModelKey<?>> KEY_QUEUE = Util.createQueue(0);
         private int height;
         private A model;

@@ -27,9 +27,7 @@ import com.google.android.material.internal.TextWatcherAdapter;
 import com.google.android.material.internal.ViewUtils;
 import com.google.android.material.textfield.TextInputLayout;
 import java.util.Arrays;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public class ChipTextInputComboView extends FrameLayout implements Checkable {
+class ChipTextInputComboView extends FrameLayout implements Checkable {
     private final Chip chip;
     private CharSequence chipText;
     private final EditText editText;
@@ -77,8 +75,8 @@ public class ChipTextInputComboView extends FrameLayout implements Checkable {
         this.label.setLabelFor(editText.getId());
         editText.setSaveEnabled(false);
         editText.setLongClickable(false);
-        this.editTextAccessibilityDelegate = new AccessibilityDelegateCompat() { // from class: com.google.android.material.timepicker.ChipTextInputComboView.1
-            @Override // androidx.core.view.AccessibilityDelegateCompat
+        this.editTextAccessibilityDelegate = new AccessibilityDelegateCompat() {
+            @Override
             public void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
                 super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfoCompat);
                 accessibilityNodeInfoCompat.setText(((EditText) view).getText());
@@ -92,12 +90,12 @@ public class ChipTextInputComboView extends FrameLayout implements Checkable {
         this.editText.setImeHintLocales(getContext().getResources().getConfiguration().getLocales());
     }
 
-    @Override // android.widget.Checkable
+    @Override
     public boolean isChecked() {
         return this.chip.isChecked();
     }
 
-    @Override // android.widget.Checkable
+    @Override
     public void setChecked(boolean z) {
         this.chip.setChecked(z);
         Chip chip = this.chip;
@@ -114,7 +112,7 @@ public class ChipTextInputComboView extends FrameLayout implements Checkable {
         }
     }
 
-    @Override // android.widget.Checkable
+    @Override
     public void toggle() {
         this.chip.toggle();
     }
@@ -136,8 +134,7 @@ public class ChipTextInputComboView extends FrameLayout implements Checkable {
         return this.chipText;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void requestAccessibilityFocus() {
+    void requestAccessibilityFocus() {
         if (this.editText.getVisibility() == 0) {
             this.editText.sendAccessibilityEvent(8);
         } else {
@@ -145,17 +142,16 @@ public class ChipTextInputComboView extends FrameLayout implements Checkable {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public String formatText(CharSequence charSequence) {
         return TimeModel.formatText(getResources(), charSequence);
     }
 
-    @Override // android.view.View
+    @Override
     public void setOnClickListener(View.OnClickListener onClickListener) {
         this.chip.setOnClickListener(onClickListener);
     }
 
-    @Override // android.view.View
+    @Override
     public void setTag(int i, Object obj) {
         this.chip.setTag(i, obj);
     }
@@ -233,14 +229,13 @@ public class ChipTextInputComboView extends FrameLayout implements Checkable {
         return this.hasError;
     }
 
-    /* loaded from: classes4.dex */
     private class TextFormatter extends TextWatcherAdapter {
         private static final String DEFAULT_TEXT = "00";
 
         private TextFormatter() {
         }
 
-        @Override // com.google.android.material.internal.TextWatcherAdapter, android.text.TextWatcher
+        @Override
         public void afterTextChanged(Editable editable) {
             boolean isEmpty = TextUtils.isEmpty(editable);
             ChipTextInputComboView chipTextInputComboView = ChipTextInputComboView.this;
@@ -257,7 +252,7 @@ public class ChipTextInputComboView extends FrameLayout implements Checkable {
         }
     }
 
-    @Override // android.view.View
+    @Override
     protected void onConfigurationChanged(Configuration configuration) {
         super.onConfigurationChanged(configuration);
         updateHintLocales();

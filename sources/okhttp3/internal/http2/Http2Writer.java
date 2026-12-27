@@ -11,15 +11,12 @@ import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-import okhttp3.internal._UtilCommonKt;
 import okhttp3.internal._UtilJvmKt;
 import okhttp3.internal.concurrent.Lockable;
 import okhttp3.internal.http2.Hpack;
 import okio.Buffer;
 import okio.BufferedSink;
-/* compiled from: Http2Writer.kt */
 @Metadata(d1 = {"\u0000f\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0010\n\u0002\u0010\u0012\n\u0002\b\u0002\n\u0002\u0010\t\n\u0002\b\t\u0018\u0000 <2\u00020\u00012\u00020\u0002:\u0001<B\u0017\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\u0006\u0010\u0005\u001a\u00020\u0006¢\u0006\u0004\b\u0007\u0010\bJ\u0006\u0010\u0012\u001a\u00020\u0013J\u000e\u0010\u0014\u001a\u00020\u00132\u0006\u0010\u0015\u001a\u00020\u0016J$\u0010\u0017\u001a\u00020\u00132\u0006\u0010\u0018\u001a\u00020\f2\u0006\u0010\u0019\u001a\u00020\f2\f\u0010\u001a\u001a\b\u0012\u0004\u0012\u00020\u001c0\u001bJ\u0006\u0010\u001d\u001a\u00020\u0013J\u0016\u0010\u001e\u001a\u00020\u00132\u0006\u0010\u0018\u001a\u00020\f2\u0006\u0010\u001f\u001a\u00020 J\u0006\u0010!\u001a\u00020\fJ(\u0010\"\u001a\u00020\u00132\u0006\u0010#\u001a\u00020\u00062\u0006\u0010\u0018\u001a\u00020\f2\b\u0010$\u001a\u0004\u0018\u00010\n2\u0006\u0010%\u001a\u00020\fJ(\u0010&\u001a\u00020\u00132\u0006\u0010\u0018\u001a\u00020\f2\u0006\u0010'\u001a\u00020\f2\b\u0010(\u001a\u0004\u0018\u00010\n2\u0006\u0010%\u001a\u00020\fJ\u000e\u0010)\u001a\u00020\u00132\u0006\u0010)\u001a\u00020\u0016J\u001e\u0010*\u001a\u00020\u00132\u0006\u0010+\u001a\u00020\u00062\u0006\u0010,\u001a\u00020\f2\u0006\u0010-\u001a\u00020\fJ\u001e\u0010.\u001a\u00020\u00132\u0006\u0010/\u001a\u00020\f2\u0006\u0010\u001f\u001a\u00020 2\u0006\u00100\u001a\u000201J\u0016\u00102\u001a\u00020\u00132\u0006\u0010\u0018\u001a\u00020\f2\u0006\u00103\u001a\u000204J&\u00105\u001a\u00020\u00132\u0006\u0010\u0018\u001a\u00020\f2\u0006\u00106\u001a\u00020\f2\u0006\u00107\u001a\u00020\f2\u0006\u0010'\u001a\u00020\fJ\b\u00108\u001a\u00020\u0013H\u0016J\u0018\u00109\u001a\u00020\u00132\u0006\u0010\u0018\u001a\u00020\f2\u0006\u0010%\u001a\u000204H\u0002J$\u0010:\u001a\u00020\u00132\u0006\u0010#\u001a\u00020\u00062\u0006\u0010\u0018\u001a\u00020\f2\f\u0010;\u001a\b\u0012\u0004\u0012\u00020\u001c0\u001bR\u000e\u0010\u0003\u001a\u00020\u0004X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0006X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\fX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u0006X\u0082\u000e¢\u0006\u0002\n\u0000R\u0011\u0010\u000e\u001a\u00020\u000f¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u0011¨\u0006="}, d2 = {"Lokhttp3/internal/http2/Http2Writer;", "Ljava/io/Closeable;", "Lokhttp3/internal/concurrent/Lockable;", "sink", "Lokio/BufferedSink;", "client", "", "<init>", "(Lokio/BufferedSink;Z)V", "hpackBuffer", "Lokio/Buffer;", "maxFrameSize", "", "closed", "hpackWriter", "Lokhttp3/internal/http2/Hpack$Writer;", "getHpackWriter", "()Lokhttp3/internal/http2/Hpack$Writer;", "connectionPreface", "", "applyAndAckSettings", "peerSettings", "Lokhttp3/internal/http2/Settings;", "pushPromise", "streamId", "promisedStreamId", "requestHeaders", "", "Lokhttp3/internal/http2/Header;", "flush", "rstStream", "errorCode", "Lokhttp3/internal/http2/ErrorCode;", "maxDataLength", "data", "outFinished", "source", "byteCount", "dataFrame", "flags", "buffer", "settings", "ping", "ack", "payload1", "payload2", "goAway", "lastGoodStreamId", "debugData", "", "windowUpdate", "windowSizeIncrement", "", "frameHeader", "length", ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "close", "writeContinuationFrames", "headers", "headerBlock", "Companion", "okhttp"}, k = 1, mv = {2, 2, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class Http2Writer implements Closeable, Lockable {
     public static final Companion Companion = new Companion(null);
     private static final Logger logger = Logger.getLogger(Http2.class.getName());
@@ -226,46 +223,81 @@ public final class Http2Writer implements Closeable, Lockable {
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0025  */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x0060  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final void frameHeader(int i, int i2, int i3, int i4) throws IOException {
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        if (i3 != 8) {
-            Logger logger2 = logger;
-            if (logger2.isLoggable(Level.FINE)) {
-                i5 = i;
-                i6 = i2;
-                i7 = i3;
-                i8 = i4;
-                logger2.fine(Http2.INSTANCE.frameLog(false, i5, i6, i7, i8));
-                if (i6 <= this.maxFrameSize) {
-                    throw new IllegalArgumentException(("FRAME_SIZE_ERROR length > " + this.maxFrameSize + ": " + i6).toString());
-                }
-                if ((Integer.MIN_VALUE & i5) != 0) {
-                    throw new IllegalArgumentException(("reserved bit set: " + i5).toString());
-                }
-                _UtilCommonKt.writeMedium(this.sink, i6);
-                this.sink.writeByte(i7 & 255);
-                this.sink.writeByte(i8 & 255);
-                this.sink.writeInt(Integer.MAX_VALUE & i5);
-                return;
-            }
-        }
-        i5 = i;
-        i6 = i2;
-        i7 = i3;
-        i8 = i4;
-        if (i6 <= this.maxFrameSize) {
-        }
+    public final void frameHeader(int r9, int r10, int r11, int r12) throws java.io.IOException {
+        /*
+            r8 = this;
+            r0 = 8
+            if (r11 == r0) goto L1d
+            java.util.logging.Logger r0 = okhttp3.internal.http2.Http2Writer.logger
+            java.util.logging.Level r1 = java.util.logging.Level.FINE
+            boolean r1 = r0.isLoggable(r1)
+            if (r1 == 0) goto L1d
+            okhttp3.internal.http2.Http2 r2 = okhttp3.internal.http2.Http2.INSTANCE
+            r3 = 0
+            r4 = r9
+            r5 = r10
+            r6 = r11
+            r7 = r12
+            java.lang.String r9 = r2.frameLog(r3, r4, r5, r6, r7)
+            r0.fine(r9)
+            goto L21
+        L1d:
+            r4 = r9
+            r5 = r10
+            r6 = r11
+            r7 = r12
+        L21:
+            int r9 = r8.maxFrameSize
+            if (r5 > r9) goto L60
+            r9 = -2147483648(0xffffffff80000000, float:-0.0)
+            r9 = r9 & r4
+            if (r9 != 0) goto L47
+            okio.BufferedSink r9 = r8.sink
+            okhttp3.internal._UtilCommonKt.writeMedium(r9, r5)
+            okio.BufferedSink r9 = r8.sink
+            r10 = r6 & 255(0xff, float:3.57E-43)
+            r9.writeByte(r10)
+            okio.BufferedSink r9 = r8.sink
+            r10 = r7 & 255(0xff, float:3.57E-43)
+            r9.writeByte(r10)
+            okio.BufferedSink r8 = r8.sink
+            r9 = 2147483647(0x7fffffff, float:NaN)
+            r9 = r9 & r4
+            r8.writeInt(r9)
+            return
+        L47:
+            java.lang.StringBuilder r8 = new java.lang.StringBuilder
+            java.lang.String r9 = "reserved bit set: "
+            r8.<init>(r9)
+            java.lang.StringBuilder r8 = r8.append(r4)
+            java.lang.String r8 = r8.toString()
+            java.lang.IllegalArgumentException r9 = new java.lang.IllegalArgumentException
+            java.lang.String r8 = r8.toString()
+            r9.<init>(r8)
+            throw r9
+        L60:
+            java.lang.StringBuilder r9 = new java.lang.StringBuilder
+            java.lang.String r10 = "FRAME_SIZE_ERROR length > "
+            r9.<init>(r10)
+            int r8 = r8.maxFrameSize
+            java.lang.StringBuilder r8 = r9.append(r8)
+            java.lang.String r9 = ": "
+            java.lang.StringBuilder r8 = r8.append(r9)
+            java.lang.StringBuilder r8 = r8.append(r5)
+            java.lang.String r8 = r8.toString()
+            java.lang.IllegalArgumentException r9 = new java.lang.IllegalArgumentException
+            java.lang.String r8 = r8.toString()
+            r9.<init>(r8)
+            throw r9
+        */
+        throw new UnsupportedOperationException("Method not decompiled: okhttp3.internal.http2.Http2Writer.frameHeader(int, int, int, int):void");
     }
 
-    @Override // java.io.Closeable, java.lang.AutoCloseable
+    @Override
     public void close() throws IOException {
         synchronized (this) {
             this.closed = true;
@@ -306,11 +338,9 @@ public final class Http2Writer implements Closeable, Lockable {
         }
     }
 
-    /* compiled from: Http2Writer.kt */
     @Metadata(d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u0016\u0010\u0004\u001a\n \u0006*\u0004\u0018\u00010\u00050\u0005X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0007"}, d2 = {"Lokhttp3/internal/http2/Http2Writer$Companion;", "", "<init>", "()V", "logger", "Ljava/util/logging/Logger;", "kotlin.jvm.PlatformType", "okhttp"}, k = 1, mv = {2, 2, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

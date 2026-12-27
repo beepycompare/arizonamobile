@@ -3,13 +3,10 @@ package io.appmetrica.analytics.impl;
 import io.appmetrica.analytics.networktasks.internal.RetryPolicyConfig;
 import java.util.List;
 import java.util.Map;
-/* loaded from: classes5.dex */
 public final class Hm {
     public final Map A;
     public final W9 B;
-
-    /* renamed from: a  reason: collision with root package name */
-    public final String f587a;
+    public final String f586a;
     public final String b;
     public final Lm c;
     public final String d;
@@ -32,15 +29,15 @@ public final class Hm {
     public final long u;
     public final long v;
     public final boolean w;
-    public final C0594t3 x;
-    public final C0749z2 y;
-    public final C0226en z;
+    public final C0595t3 x;
+    public final C0750z2 y;
+    public final C0227en z;
 
     public Hm(String str, String str2, Lm lm) {
-        this.f587a = str;
+        this.f586a = str;
         this.b = str2;
         this.c = lm;
-        this.d = lm.f656a;
+        this.d = lm.f655a;
         this.e = lm.b;
         this.f = lm.f;
         this.g = lm.g;
@@ -57,7 +54,7 @@ public final class Hm {
         this.p = lm.o;
         this.q = lm.p;
         this.r = lm.q;
-        C0329in c0329in = lm.r;
+        C0330in c0330in = lm.r;
         this.s = lm.s;
         this.t = lm.t;
         this.u = lm.u;
@@ -71,7 +68,7 @@ public final class Hm {
     }
 
     public final String a() {
-        return this.f587a;
+        return this.f586a;
     }
 
     public final String b() {
@@ -83,6 +80,6 @@ public final class Hm {
     }
 
     public final String toString() {
-        return "StartupState(deviceId=" + this.f587a + ", deviceIdHash=" + this.b + ", startupStateModel=" + this.c + ')';
+        return "StartupState(deviceId=" + this.f586a + ", deviceIdHash=" + this.b + ", startupStateModel=" + this.c + ')';
     }
 }

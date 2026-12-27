@@ -6,19 +6,18 @@ import dagger.hilt.android.internal.ThreadUtil;
 import dagger.hilt.android.lifecycle.RetainedLifecycle;
 import java.util.HashSet;
 import java.util.Set;
-/* loaded from: classes5.dex */
 public final class RetainedLifecycleImpl implements ActivityRetainedLifecycle, ViewModelLifecycle {
     private final Set<RetainedLifecycle.OnClearedListener> listeners = new HashSet();
     private boolean onClearedDispatched = false;
 
-    @Override // dagger.hilt.android.lifecycle.RetainedLifecycle
+    @Override
     public void addOnClearedListener(RetainedLifecycle.OnClearedListener listener) {
         ThreadUtil.ensureMainThread();
         throwIfOnClearedDispatched();
         this.listeners.add(listener);
     }
 
-    @Override // dagger.hilt.android.lifecycle.RetainedLifecycle
+    @Override
     public void removeOnClearedListener(RetainedLifecycle.OnClearedListener listener) {
         ThreadUtil.ensureMainThread();
         throwIfOnClearedDispatched();

@@ -11,22 +11,17 @@ import androidx.compose.ui.graphics.layer.GraphicsLayer;
 import androidx.compose.ui.layout.AlignmentLine;
 import androidx.compose.ui.layout.ApproachLayoutModifierNode;
 import androidx.compose.ui.layout.ApproachMeasureScopeImpl;
-import androidx.compose.ui.layout.MeasureResult;
 import androidx.compose.ui.layout.Placeable;
-import androidx.compose.ui.layout.RulerScope;
 import androidx.compose.ui.unit.Constraints;
 import androidx.compose.ui.unit.IntOffset;
 import androidx.compose.ui.unit.IntSize;
 import io.appmetrica.analytics.modulesapi.internal.client.adrevenue.AdRevenueConstants;
-import java.util.Map;
 import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: LayoutModifierNodeCoordinator.kt */
 @Metadata(d1 = {"\u0000\u0080\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\b\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0007\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\b\u0001\u0018\u0000 H2\u00020\u0001:\u0002GHB\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\b\u0010#\u001a\u00020$H\u0016J\u0017\u0010%\u001a\u00020&2\u0006\u0010'\u001a\u00020\u0016H\u0016¢\u0006\u0004\b(\u0010)J\u0010\u0010*\u001a\u00020+2\u0006\u0010,\u001a\u00020+H\u0016J\u0010\u0010-\u001a\u00020+2\u0006\u0010,\u001a\u00020+H\u0016J\u0010\u0010.\u001a\u00020+2\u0006\u0010/\u001a\u00020+H\u0016J\u0010\u00100\u001a\u00020+2\u0006\u0010/\u001a\u00020+H\u0016J'\u00101\u001a\u00020$2\u0006\u00102\u001a\u0002032\u0006\u00104\u001a\u0002052\u0006\u00106\u001a\u000207H\u0014¢\u0006\u0004\b8\u00109J:\u00101\u001a\u00020$2\u0006\u00102\u001a\u0002032\u0006\u00104\u001a\u0002052\u0019\u0010:\u001a\u0015\u0012\u0004\u0012\u00020<\u0012\u0004\u0012\u00020$\u0018\u00010;¢\u0006\u0002\b=H\u0014¢\u0006\u0004\b8\u0010>J\b\u0010?\u001a\u00020$H\u0002J\u0010\u0010@\u001a\u00020+2\u0006\u0010A\u001a\u00020BH\u0016J\u001a\u0010C\u001a\u00020$2\u0006\u0010D\u001a\u00020E2\b\u0010F\u001a\u0004\u0018\u000107H\u0016R$\u0010\t\u001a\u00020\u00052\u0006\u0010\b\u001a\u00020\u0005@@X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\n\u0010\u000b\"\u0004\b\f\u0010\rR\u0014\u0010\u000e\u001a\u00020\u000f8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u0010\u0010\u0011R\u0011\u0010\u0012\u001a\u00020\u00018F¢\u0006\u0006\u001a\u0004\b\u0013\u0010\u0014R\u001c\u0010\u0015\u001a\u0004\u0018\u00010\u0016X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0017\u0010\u0018\"\u0004\b\u0019\u0010\u001aR(\u0010\u001c\u001a\u0004\u0018\u00010\u001b2\b\u0010\b\u001a\u0004\u0018\u00010\u001b@TX\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u001d\u0010\u001e\"\u0004\b\u001f\u0010 R\u0010\u0010!\u001a\u0004\u0018\u00010\"X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006I"}, d2 = {"Landroidx/compose/ui/node/LayoutModifierNodeCoordinator;", "Landroidx/compose/ui/node/NodeCoordinator;", "layoutNode", "Landroidx/compose/ui/node/LayoutNode;", "measureNode", "Landroidx/compose/ui/node/LayoutModifierNode;", "<init>", "(Landroidx/compose/ui/node/LayoutNode;Landroidx/compose/ui/node/LayoutModifierNode;)V", "value", "layoutModifierNode", "getLayoutModifierNode", "()Landroidx/compose/ui/node/LayoutModifierNode;", "setLayoutModifierNode$ui", "(Landroidx/compose/ui/node/LayoutModifierNode;)V", "tail", "Landroidx/compose/ui/Modifier$Node;", "getTail", "()Landroidx/compose/ui/Modifier$Node;", "wrappedNonNull", "getWrappedNonNull", "()Landroidx/compose/ui/node/NodeCoordinator;", "lookaheadConstraints", "Landroidx/compose/ui/unit/Constraints;", "getLookaheadConstraints-DWUhwKw$ui", "()Landroidx/compose/ui/unit/Constraints;", "setLookaheadConstraints-_Sx5XlM$ui", "(Landroidx/compose/ui/unit/Constraints;)V", "Landroidx/compose/ui/node/LookaheadDelegate;", "lookaheadDelegate", "getLookaheadDelegate", "()Landroidx/compose/ui/node/LookaheadDelegate;", "setLookaheadDelegate", "(Landroidx/compose/ui/node/LookaheadDelegate;)V", "approachMeasureScope", "Landroidx/compose/ui/layout/ApproachMeasureScopeImpl;", "ensureLookaheadDelegateCreated", "", "measure", "Landroidx/compose/ui/layout/Placeable;", "constraints", "measure-BRTryo0", "(J)Landroidx/compose/ui/layout/Placeable;", "minIntrinsicWidth", "", "height", "maxIntrinsicWidth", "minIntrinsicHeight", "width", "maxIntrinsicHeight", "placeAt", "position", "Landroidx/compose/ui/unit/IntOffset;", "zIndex", "", AdRevenueConstants.LAYER_KEY, "Landroidx/compose/ui/graphics/layer/GraphicsLayer;", "placeAt-f8xVGno", "(JFLandroidx/compose/ui/graphics/layer/GraphicsLayer;)V", "layerBlock", "Lkotlin/Function1;", "Landroidx/compose/ui/graphics/GraphicsLayerScope;", "Lkotlin/ExtensionFunctionType;", "(JFLkotlin/jvm/functions/Function1;)V", "onAfterPlaceAt", "calculateAlignmentLine", "alignmentLine", "Landroidx/compose/ui/layout/AlignmentLine;", "performDraw", "canvas", "Landroidx/compose/ui/graphics/Canvas;", "graphicsLayer", "LookaheadDelegateForLayoutModifierNode", "Companion", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class LayoutModifierNodeCoordinator extends NodeCoordinator {
     public static final int $stable = 0;
     public static final Companion Companion = new Companion(null);
@@ -72,7 +67,7 @@ public final class LayoutModifierNodeCoordinator extends NodeCoordinator {
         this.layoutModifierNode = layoutModifierNode;
     }
 
-    @Override // androidx.compose.ui.node.NodeCoordinator
+    @Override
     public Modifier.Node getTail() {
         return this.layoutModifierNode.getNode();
     }
@@ -83,36 +78,31 @@ public final class LayoutModifierNodeCoordinator extends NodeCoordinator {
         return wrapped$ui;
     }
 
-    /* renamed from: getLookaheadConstraints-DWUhwKw$ui  reason: not valid java name */
     public final Constraints m7038getLookaheadConstraintsDWUhwKw$ui() {
         return this.lookaheadConstraints;
     }
 
-    /* renamed from: setLookaheadConstraints-_Sx5XlM$ui  reason: not valid java name */
     public final void m7039setLookaheadConstraints_Sx5XlM$ui(Constraints constraints) {
         this.lookaheadConstraints = constraints;
     }
 
-    @Override // androidx.compose.ui.node.NodeCoordinator
+    @Override
     public LookaheadDelegate getLookaheadDelegate() {
         return this.lookaheadDelegate;
     }
 
-    @Override // androidx.compose.ui.node.NodeCoordinator
+    @Override
     protected void setLookaheadDelegate(LookaheadDelegate lookaheadDelegate) {
         this.lookaheadDelegate = lookaheadDelegate;
     }
 
-    /* compiled from: LayoutModifierNodeCoordinator.kt */
     @Metadata(d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\b\u0082\u0004\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0017\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u0007H\u0016¢\u0006\u0004\b\b\u0010\tJ\u0010\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\rH\u0016J\u0010\u0010\u000e\u001a\u00020\u000b2\u0006\u0010\u000f\u001a\u00020\u000bH\u0016J\u0010\u0010\u0010\u001a\u00020\u000b2\u0006\u0010\u000f\u001a\u00020\u000bH\u0016J\u0010\u0010\u0011\u001a\u00020\u000b2\u0006\u0010\u0012\u001a\u00020\u000bH\u0016J\u0010\u0010\u0013\u001a\u00020\u000b2\u0006\u0010\u0012\u001a\u00020\u000bH\u0016¨\u0006\u0014"}, d2 = {"Landroidx/compose/ui/node/LayoutModifierNodeCoordinator$LookaheadDelegateForLayoutModifierNode;", "Landroidx/compose/ui/node/LookaheadDelegate;", "<init>", "(Landroidx/compose/ui/node/LayoutModifierNodeCoordinator;)V", "measure", "Landroidx/compose/ui/layout/Placeable;", "constraints", "Landroidx/compose/ui/unit/Constraints;", "measure-BRTryo0", "(J)Landroidx/compose/ui/layout/Placeable;", "calculateAlignmentLine", "", "alignmentLine", "Landroidx/compose/ui/layout/AlignmentLine;", "minIntrinsicWidth", "height", "maxIntrinsicWidth", "minIntrinsicHeight", "width", "maxIntrinsicHeight", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes2.dex */
     private final class LookaheadDelegateForLayoutModifierNode extends LookaheadDelegate {
         public LookaheadDelegateForLayoutModifierNode() {
             super(LayoutModifierNodeCoordinator.this);
         }
 
-        @Override // androidx.compose.ui.layout.Measurable
-        /* renamed from: measure-BRTryo0 */
+        @Override
         public Placeable mo6818measureBRTryo0(long j) {
             LookaheadDelegateForLayoutModifierNode lookaheadDelegateForLayoutModifierNode = this;
             LayoutModifierNodeCoordinator layoutModifierNodeCoordinator = LayoutModifierNodeCoordinator.this;
@@ -124,7 +114,7 @@ public final class LayoutModifierNodeCoordinator extends NodeCoordinator {
             return lookaheadDelegateForLayoutModifierNode;
         }
 
-        @Override // androidx.compose.ui.node.LookaheadCapablePlaceable
+        @Override
         public int calculateAlignmentLine(AlignmentLine alignmentLine) {
             int calculateAlignmentAndPlaceChildAsNeeded;
             calculateAlignmentAndPlaceChildAsNeeded = LayoutModifierNodeCoordinatorKt.calculateAlignmentAndPlaceChildAsNeeded(this, alignmentLine);
@@ -132,7 +122,7 @@ public final class LayoutModifierNodeCoordinator extends NodeCoordinator {
             return calculateAlignmentAndPlaceChildAsNeeded;
         }
 
-        @Override // androidx.compose.ui.node.LookaheadDelegate, androidx.compose.ui.layout.IntrinsicMeasurable
+        @Override
         public int minIntrinsicWidth(int i) {
             LayoutModifierNode layoutModifierNode = LayoutModifierNodeCoordinator.this.getLayoutModifierNode();
             LookaheadDelegate lookaheadDelegate = LayoutModifierNodeCoordinator.this.getWrappedNonNull().getLookaheadDelegate();
@@ -140,7 +130,7 @@ public final class LayoutModifierNodeCoordinator extends NodeCoordinator {
             return layoutModifierNode.minIntrinsicWidth(this, lookaheadDelegate, i);
         }
 
-        @Override // androidx.compose.ui.node.LookaheadDelegate, androidx.compose.ui.layout.IntrinsicMeasurable
+        @Override
         public int maxIntrinsicWidth(int i) {
             LayoutModifierNode layoutModifierNode = LayoutModifierNodeCoordinator.this.getLayoutModifierNode();
             LookaheadDelegate lookaheadDelegate = LayoutModifierNodeCoordinator.this.getWrappedNonNull().getLookaheadDelegate();
@@ -148,7 +138,7 @@ public final class LayoutModifierNodeCoordinator extends NodeCoordinator {
             return layoutModifierNode.maxIntrinsicWidth(this, lookaheadDelegate, i);
         }
 
-        @Override // androidx.compose.ui.node.LookaheadDelegate, androidx.compose.ui.layout.IntrinsicMeasurable
+        @Override
         public int minIntrinsicHeight(int i) {
             LayoutModifierNode layoutModifierNode = LayoutModifierNodeCoordinator.this.getLayoutModifierNode();
             LookaheadDelegate lookaheadDelegate = LayoutModifierNodeCoordinator.this.getWrappedNonNull().getLookaheadDelegate();
@@ -156,7 +146,7 @@ public final class LayoutModifierNodeCoordinator extends NodeCoordinator {
             return layoutModifierNode.minIntrinsicHeight(this, lookaheadDelegate, i);
         }
 
-        @Override // androidx.compose.ui.node.LookaheadDelegate, androidx.compose.ui.layout.IntrinsicMeasurable
+        @Override
         public int maxIntrinsicHeight(int i) {
             LayoutModifierNode layoutModifierNode = LayoutModifierNodeCoordinator.this.getLayoutModifierNode();
             LookaheadDelegate lookaheadDelegate = LayoutModifierNodeCoordinator.this.getWrappedNonNull().getLookaheadDelegate();
@@ -165,106 +155,120 @@ public final class LayoutModifierNodeCoordinator extends NodeCoordinator {
         }
     }
 
-    @Override // androidx.compose.ui.node.NodeCoordinator
+    @Override
     public void ensureLookaheadDelegateCreated() {
         if (getLookaheadDelegate() == null) {
             setLookaheadDelegate(new LookaheadDelegateForLayoutModifierNode());
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:36:0x00be, code lost:
-        if (r1 == null) goto L38;
-     */
-    @Override // androidx.compose.ui.layout.Measurable
-    /* renamed from: measure-BRTryo0 */
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public Placeable mo6818measureBRTryo0(long j) {
-        final MeasureResult mo69measure3p2s80s;
-        if (getForceMeasureWithLookaheadConstraints$ui()) {
-            Constraints constraints = this.lookaheadConstraints;
-            if (constraints == null) {
-                throw new IllegalArgumentException("Lookahead constraints cannot be null in approach pass.".toString());
-            }
-            j = constraints.m8119unboximpl();
-        }
-        m6883setMeasurementConstraintsBRTryo0(j);
-        ApproachMeasureScopeImpl approachMeasureScopeImpl = this.approachMeasureScope;
-        if (approachMeasureScopeImpl != null) {
-            ApproachLayoutModifierNode approachNode = approachMeasureScopeImpl.getApproachNode();
-            boolean z = false;
-            approachMeasureScopeImpl.setApproachMeasureRequired$ui(approachNode.mo75isMeasurementApproachInProgressozmzZPI(approachMeasureScopeImpl.mo6796getLookaheadSizeYbymL2g()) || !Constraints.m8105equalsimpl(j, m7038getLookaheadConstraintsDWUhwKw$ui()));
-            if (!approachMeasureScopeImpl.getApproachMeasureRequired$ui()) {
-                getWrappedNonNull().setForceMeasureWithLookaheadConstraints$ui(true);
-            }
-            mo69measure3p2s80s = approachNode.mo74approachMeasure3p2s80s(approachMeasureScopeImpl, getWrappedNonNull(), j);
-            getWrappedNonNull().setForceMeasureWithLookaheadConstraints$ui(false);
-            int width = mo69measure3p2s80s.getWidth();
-            LookaheadDelegate lookaheadDelegate = getLookaheadDelegate();
-            Intrinsics.checkNotNull(lookaheadDelegate);
-            if (width == lookaheadDelegate.getWidth()) {
-                int height = mo69measure3p2s80s.getHeight();
-                LookaheadDelegate lookaheadDelegate2 = getLookaheadDelegate();
-                Intrinsics.checkNotNull(lookaheadDelegate2);
-                if (height == lookaheadDelegate2.getHeight()) {
-                    z = true;
-                }
-            }
-            if (!approachMeasureScopeImpl.getApproachMeasureRequired$ui()) {
-                long mo6826getSizeYbymL2g = getWrappedNonNull().mo6826getSizeYbymL2g();
-                LookaheadDelegate lookaheadDelegate3 = getWrappedNonNull().getLookaheadDelegate();
-                if (IntSize.m8328equalsimpl(mo6826getSizeYbymL2g, lookaheadDelegate3 != null ? IntSize.m8323boximpl(lookaheadDelegate3.m7071getSizeYbymL2g$ui()) : null) && !z) {
-                    mo69measure3p2s80s = new MeasureResult(this) { // from class: androidx.compose.ui.node.LayoutModifierNodeCoordinator$measure$1$1$1$1
-                        private final int height;
-                        private final int width;
-
-                        @Override // androidx.compose.ui.layout.MeasureResult
-                        public Map<AlignmentLine, Integer> getAlignmentLines() {
-                            return MeasureResult.this.getAlignmentLines();
-                        }
-
-                        @Override // androidx.compose.ui.layout.MeasureResult
-                        public Function1<RulerScope, Unit> getRulers() {
-                            return MeasureResult.this.getRulers();
-                        }
-
-                        @Override // androidx.compose.ui.layout.MeasureResult
-                        public void placeChildren() {
-                            MeasureResult.this.placeChildren();
-                        }
-
-                        /* JADX INFO: Access modifiers changed from: package-private */
-                        {
-                            LookaheadDelegate lookaheadDelegate4 = this.getLookaheadDelegate();
-                            Intrinsics.checkNotNull(lookaheadDelegate4);
-                            this.width = lookaheadDelegate4.getWidth();
-                            LookaheadDelegate lookaheadDelegate5 = this.getLookaheadDelegate();
-                            Intrinsics.checkNotNull(lookaheadDelegate5);
-                            this.height = lookaheadDelegate5.getHeight();
-                        }
-
-                        @Override // androidx.compose.ui.layout.MeasureResult
-                        public int getWidth() {
-                            return this.width;
-                        }
-
-                        @Override // androidx.compose.ui.layout.MeasureResult
-                        public int getHeight() {
-                            return this.height;
-                        }
-                    };
-                }
-            }
-        }
-        mo69measure3p2s80s = getLayoutModifierNode().mo69measure3p2s80s(this, getWrappedNonNull(), j);
-        setMeasureResult$ui(mo69measure3p2s80s);
-        LayoutModifierNodeCoordinator layoutModifierNodeCoordinator = this;
-        onMeasured();
-        return layoutModifierNodeCoordinator;
+    public androidx.compose.ui.layout.Placeable mo6818measureBRTryo0(long r9) {
+        /*
+            r8 = this;
+            boolean r0 = r8.getForceMeasureWithLookaheadConstraints$ui()
+            if (r0 == 0) goto L1b
+            androidx.compose.ui.unit.Constraints r9 = r8.lookaheadConstraints
+            if (r9 == 0) goto Lf
+            long r9 = r9.m8119unboximpl()
+            goto L1b
+        Lf:
+            java.lang.IllegalArgumentException r8 = new java.lang.IllegalArgumentException
+            java.lang.String r9 = "Lookahead constraints cannot be null in approach pass."
+            java.lang.String r9 = r9.toString()
+            r8.<init>(r9)
+            throw r8
+        L1b:
+            r0 = r8
+            androidx.compose.ui.node.NodeCoordinator r0 = (androidx.compose.ui.node.NodeCoordinator) r0
+            androidx.compose.ui.node.NodeCoordinator.m7101access$setMeasurementConstraintsBRTryo0(r0, r9)
+            androidx.compose.ui.layout.ApproachMeasureScopeImpl r0 = access$getApproachMeasureScope$p(r8)
+            if (r0 == 0) goto Lc0
+            androidx.compose.ui.layout.ApproachLayoutModifierNode r1 = r0.getApproachNode()
+            long r2 = r0.mo6796getLookaheadSizeYbymL2g()
+            boolean r2 = r1.mo75isMeasurementApproachInProgressozmzZPI(r2)
+            r3 = 0
+            r4 = 1
+            if (r2 != 0) goto L44
+            androidx.compose.ui.unit.Constraints r2 = r8.m7038getLookaheadConstraintsDWUhwKw$ui()
+            boolean r2 = androidx.compose.ui.unit.Constraints.m8105equalsimpl(r9, r2)
+            if (r2 != 0) goto L42
+            goto L44
+        L42:
+            r2 = r3
+            goto L45
+        L44:
+            r2 = r4
+        L45:
+            r0.setApproachMeasureRequired$ui(r2)
+            boolean r2 = r0.getApproachMeasureRequired$ui()
+            if (r2 != 0) goto L55
+            androidx.compose.ui.node.NodeCoordinator r2 = r8.getWrappedNonNull()
+            r2.setForceMeasureWithLookaheadConstraints$ui(r4)
+        L55:
+            r2 = r0
+            androidx.compose.ui.layout.ApproachMeasureScope r2 = (androidx.compose.ui.layout.ApproachMeasureScope) r2
+            androidx.compose.ui.node.NodeCoordinator r5 = r8.getWrappedNonNull()
+            androidx.compose.ui.layout.Measurable r5 = (androidx.compose.ui.layout.Measurable) r5
+            androidx.compose.ui.layout.MeasureResult r1 = r1.mo74approachMeasure3p2s80s(r2, r5, r9)
+            androidx.compose.ui.node.NodeCoordinator r2 = r8.getWrappedNonNull()
+            r2.setForceMeasureWithLookaheadConstraints$ui(r3)
+            int r2 = r1.getWidth()
+            androidx.compose.ui.node.LookaheadDelegate r5 = r8.getLookaheadDelegate()
+            kotlin.jvm.internal.Intrinsics.checkNotNull(r5)
+            int r5 = r5.getWidth()
+            if (r2 != r5) goto L8c
+            int r2 = r1.getHeight()
+            androidx.compose.ui.node.LookaheadDelegate r5 = r8.getLookaheadDelegate()
+            kotlin.jvm.internal.Intrinsics.checkNotNull(r5)
+            int r5 = r5.getHeight()
+            if (r2 != r5) goto L8c
+            r3 = r4
+        L8c:
+            boolean r0 = r0.getApproachMeasureRequired$ui()
+            if (r0 != 0) goto Lbe
+            androidx.compose.ui.node.NodeCoordinator r0 = r8.getWrappedNonNull()
+            long r4 = r0.mo6826getSizeYbymL2g()
+            androidx.compose.ui.node.NodeCoordinator r0 = r8.getWrappedNonNull()
+            androidx.compose.ui.node.LookaheadDelegate r0 = r0.getLookaheadDelegate()
+            if (r0 == 0) goto Lad
+            long r6 = r0.m7071getSizeYbymL2g$ui()
+            androidx.compose.ui.unit.IntSize r0 = androidx.compose.ui.unit.IntSize.m8323boximpl(r6)
+            goto Lae
+        Lad:
+            r0 = 0
+        Lae:
+            boolean r0 = androidx.compose.ui.unit.IntSize.m8328equalsimpl(r4, r0)
+            if (r0 == 0) goto Lbe
+            if (r3 != 0) goto Lbe
+            androidx.compose.ui.node.LayoutModifierNodeCoordinator$measure$1$1$1$1 r0 = new androidx.compose.ui.node.LayoutModifierNodeCoordinator$measure$1$1$1$1
+            r0.<init>(r8)
+            r1 = r0
+            androidx.compose.ui.layout.MeasureResult r1 = (androidx.compose.ui.layout.MeasureResult) r1
+        Lbe:
+            if (r1 != 0) goto Ld1
+        Lc0:
+            androidx.compose.ui.node.LayoutModifierNode r0 = r8.getLayoutModifierNode()
+            r1 = r8
+            androidx.compose.ui.layout.MeasureScope r1 = (androidx.compose.ui.layout.MeasureScope) r1
+            androidx.compose.ui.node.NodeCoordinator r2 = r8.getWrappedNonNull()
+            androidx.compose.ui.layout.Measurable r2 = (androidx.compose.ui.layout.Measurable) r2
+            androidx.compose.ui.layout.MeasureResult r1 = r0.mo69measure3p2s80s(r1, r2, r9)
+        Ld1:
+            r8.setMeasureResult$ui(r1)
+            r9 = r8
+            androidx.compose.ui.layout.Placeable r9 = (androidx.compose.ui.layout.Placeable) r9
+            r8.onMeasured()
+            return r9
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.ui.node.LayoutModifierNodeCoordinator.mo6818measureBRTryo0(long):androidx.compose.ui.layout.Placeable");
     }
 
-    @Override // androidx.compose.ui.layout.IntrinsicMeasurable
+    @Override
     public int minIntrinsicWidth(int i) {
         ApproachMeasureScopeImpl approachMeasureScopeImpl = this.approachMeasureScope;
         if (approachMeasureScopeImpl != null) {
@@ -273,7 +277,7 @@ public final class LayoutModifierNodeCoordinator extends NodeCoordinator {
         return this.layoutModifierNode.minIntrinsicWidth(this, getWrappedNonNull(), i);
     }
 
-    @Override // androidx.compose.ui.layout.IntrinsicMeasurable
+    @Override
     public int maxIntrinsicWidth(int i) {
         ApproachMeasureScopeImpl approachMeasureScopeImpl = this.approachMeasureScope;
         if (approachMeasureScopeImpl != null) {
@@ -282,7 +286,7 @@ public final class LayoutModifierNodeCoordinator extends NodeCoordinator {
         return this.layoutModifierNode.maxIntrinsicWidth(this, getWrappedNonNull(), i);
     }
 
-    @Override // androidx.compose.ui.layout.IntrinsicMeasurable
+    @Override
     public int minIntrinsicHeight(int i) {
         ApproachMeasureScopeImpl approachMeasureScopeImpl = this.approachMeasureScope;
         if (approachMeasureScopeImpl != null) {
@@ -291,7 +295,7 @@ public final class LayoutModifierNodeCoordinator extends NodeCoordinator {
         return this.layoutModifierNode.minIntrinsicHeight(this, getWrappedNonNull(), i);
     }
 
-    @Override // androidx.compose.ui.layout.IntrinsicMeasurable
+    @Override
     public int maxIntrinsicHeight(int i) {
         ApproachMeasureScopeImpl approachMeasureScopeImpl = this.approachMeasureScope;
         if (approachMeasureScopeImpl != null) {
@@ -300,18 +304,14 @@ public final class LayoutModifierNodeCoordinator extends NodeCoordinator {
         return this.layoutModifierNode.maxIntrinsicHeight(this, getWrappedNonNull(), i);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.compose.ui.node.NodeCoordinator, androidx.compose.ui.layout.Placeable
-    /* renamed from: placeAt-f8xVGno */
-    public void mo6881placeAtf8xVGno(long j, float f, GraphicsLayer graphicsLayer) {
+    @Override
+    protected void mo6881placeAtf8xVGno(long j, float f, GraphicsLayer graphicsLayer) {
         super.mo6881placeAtf8xVGno(j, f, graphicsLayer);
         onAfterPlaceAt();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.compose.ui.node.NodeCoordinator, androidx.compose.ui.layout.Placeable
-    /* renamed from: placeAt-f8xVGno */
-    public void mo6819placeAtf8xVGno(long j, float f, Function1<? super GraphicsLayerScope, Unit> function1) {
+    @Override
+    protected void mo6819placeAtf8xVGno(long j, float f, Function1<? super GraphicsLayerScope, Unit> function1) {
         super.mo6819placeAtf8xVGno(j, f, function1);
         onAfterPlaceAt();
     }
@@ -350,7 +350,7 @@ public final class LayoutModifierNodeCoordinator extends NodeCoordinator {
         wrappedNonNull.setForcePlaceWithLookaheadOffset$ui(false);
     }
 
-    @Override // androidx.compose.ui.node.LookaheadCapablePlaceable
+    @Override
     public int calculateAlignmentLine(AlignmentLine alignmentLine) {
         int calculateAlignmentAndPlaceChildAsNeeded;
         LookaheadDelegate lookaheadDelegate = getLookaheadDelegate();
@@ -361,7 +361,7 @@ public final class LayoutModifierNodeCoordinator extends NodeCoordinator {
         return calculateAlignmentAndPlaceChildAsNeeded;
     }
 
-    @Override // androidx.compose.ui.node.NodeCoordinator
+    @Override
     public void performDraw(Canvas canvas, GraphicsLayer graphicsLayer) {
         NodeCoordinator wrapped$ui;
         getWrappedNonNull().draw(canvas, graphicsLayer);
@@ -374,11 +374,9 @@ public final class LayoutModifierNodeCoordinator extends NodeCoordinator {
         drawBorder(canvas, modifierBoundsPaint);
     }
 
-    /* compiled from: LayoutModifierNodeCoordinator.kt */
     @Metadata(d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0080\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007¨\u0006\b"}, d2 = {"Landroidx/compose/ui/node/LayoutModifierNodeCoordinator$Companion;", "", "<init>", "()V", "modifierBoundsPaint", "Landroidx/compose/ui/graphics/Paint;", "getModifierBoundsPaint", "()Landroidx/compose/ui/graphics/Paint;", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes2.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

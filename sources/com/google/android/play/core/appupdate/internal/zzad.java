@@ -1,6 +1,4 @@
 package com.google.android.play.core.appupdate.internal;
-/* compiled from: com.google.android.play:app-update@@2.1.0 */
-/* loaded from: classes4.dex */
 public final class zzad implements zzaf {
     private static final Object zza = new Object();
     private volatile zzaf zzb;
@@ -15,7 +13,7 @@ public final class zzad implements zzaf {
         return zzafVar instanceof zzad ? zzafVar : new zzad(zzafVar);
     }
 
-    @Override // com.google.android.play.core.appupdate.internal.zzaf
+    @Override
     public final Object zza() {
         Object obj;
         Object obj2 = this.zzc;

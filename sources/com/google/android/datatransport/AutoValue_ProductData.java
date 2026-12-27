@@ -1,14 +1,12 @@
 package com.google.android.datatransport;
-/* loaded from: classes4.dex */
 final class AutoValue_ProductData extends ProductData {
     private final Integer productId;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public AutoValue_ProductData(Integer num) {
+    AutoValue_ProductData(Integer num) {
         this.productId = num;
     }
 
-    @Override // com.google.android.datatransport.ProductData
+    @Override
     public Integer getProductId() {
         return this.productId;
     }

@@ -7,7 +7,6 @@ import java.nio.ByteBuffer;
 import javax.annotation.CheckForNull;
 @Immutable
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 final class SipHashFunction extends AbstractHashFunction implements Serializable {
     static final HashFunction SIP_HASH_24 = new SipHashFunction(2, 4, 506097522914230528L, 1084818905618843912L);
     private static final long serialVersionUID = 0;
@@ -16,13 +15,12 @@ final class SipHashFunction extends AbstractHashFunction implements Serializable
     private final long k0;
     private final long k1;
 
-    @Override // com.google.common.hash.HashFunction
+    @Override
     public int bits() {
         return 64;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public SipHashFunction(int c, int d, long k0, long k1) {
+    SipHashFunction(int c, int d, long k0, long k1) {
         Preconditions.checkArgument(c > 0, "The number of SipRound iterations (c=%s) during Compression must be positive.", c);
         Preconditions.checkArgument(d > 0, "The number of SipRound iterations (d=%s) during Finalization must be positive.", d);
         this.c = c;
@@ -31,7 +29,7 @@ final class SipHashFunction extends AbstractHashFunction implements Serializable
         this.k1 = k1;
     }
 
-    @Override // com.google.common.hash.HashFunction
+    @Override
     public Hasher newHasher() {
         return new SipHasher(this.c, this.d, this.k0, this.k1);
     }
@@ -54,7 +52,6 @@ final class SipHashFunction extends AbstractHashFunction implements Serializable
         return (int) ((((getClass().hashCode() ^ this.c) ^ this.d) ^ this.k0) ^ this.k1);
     }
 
-    /* loaded from: classes4.dex */
     private static final class SipHasher extends AbstractStreamingHasher {
         private static final int CHUNK_SIZE = 8;
         private long b;
@@ -78,13 +75,13 @@ final class SipHashFunction extends AbstractHashFunction implements Serializable
             this.v3 = 8387220255154660723L ^ k1;
         }
 
-        @Override // com.google.common.hash.AbstractStreamingHasher
+        @Override
         protected void process(ByteBuffer buffer) {
             this.b += 8;
             processM(buffer.getLong());
         }
 
-        @Override // com.google.common.hash.AbstractStreamingHasher
+        @Override
         protected void processRemaining(ByteBuffer buffer) {
             this.b += buffer.remaining();
             int i = 0;
@@ -94,7 +91,7 @@ final class SipHashFunction extends AbstractHashFunction implements Serializable
             }
         }
 
-        @Override // com.google.common.hash.AbstractStreamingHasher
+        @Override
         protected HashCode makeHash() {
             long j = this.finalM ^ (this.b << 56);
             this.finalM = j;

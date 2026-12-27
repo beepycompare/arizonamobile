@@ -6,13 +6,10 @@ import com.google.android.gms.common.internal.BaseGmsClient;
 import java.util.ArrayList;
 import java.util.Map;
 import java.util.Objects;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 final class zaal extends zaaq {
-    final /* synthetic */ zaar zaa;
+    final zaar zaa;
     private final Map zac;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public zaal(zaar zaarVar, Map map) {
         super(zaarVar, null);
         Objects.requireNonNull(zaarVar);
@@ -20,7 +17,7 @@ final class zaal extends zaaq {
         this.zac = map;
     }
 
-    @Override // com.google.android.gms.common.api.internal.zaaq
+    @Override
     public final void zaa() {
         zaar zaarVar = this.zaa;
         com.google.android.gms.common.internal.zao zaoVar = new com.google.android.gms.common.internal.zao(zaarVar.zau());

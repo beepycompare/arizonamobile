@@ -16,15 +16,12 @@ import androidx.loader.content.Loader;
 import java.io.FileDescriptor;
 import java.io.PrintWriter;
 import java.lang.reflect.Modifier;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes2.dex */
-public class LoaderManagerImpl extends LoaderManager {
+class LoaderManagerImpl extends LoaderManager {
     static boolean DEBUG = false;
     static final String TAG = "LoaderManager";
     private final LifecycleOwner mLifecycleOwner;
     private final LoaderViewModel mLoaderViewModel;
 
-    /* loaded from: classes2.dex */
     public static class LoaderInfo<D> extends MutableLiveData<D> implements Loader.OnLoadCompleteListener<D> {
         private final Bundle mArgs;
         private final int mId;
@@ -45,18 +42,16 @@ public class LoaderManagerImpl extends LoaderManager {
             return this.mLoader;
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // androidx.lifecycle.LiveData
-        public void onActive() {
+        @Override
+        protected void onActive() {
             if (LoaderManagerImpl.DEBUG) {
                 Log.v(LoaderManagerImpl.TAG, "  Starting: " + this);
             }
             this.mLoader.startLoading();
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // androidx.lifecycle.LiveData
-        public void onInactive() {
+        @Override
+        protected void onInactive() {
             if (LoaderManagerImpl.DEBUG) {
                 Log.v(LoaderManagerImpl.TAG, "  Stopping: " + this);
             }
@@ -90,8 +85,7 @@ public class LoaderManagerImpl extends LoaderManager {
             return (!hasActiveObservers() || (loaderObserver = this.mObserver) == null || loaderObserver.hasDeliveredData()) ? false : true;
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // androidx.lifecycle.LiveData
+        @Override
         public void removeObserver(Observer<? super D> observer) {
             super.removeObserver(observer);
             this.mLifecycleOwner = null;
@@ -119,7 +113,7 @@ public class LoaderManagerImpl extends LoaderManager {
             return this.mLoader;
         }
 
-        @Override // androidx.loader.content.Loader.OnLoadCompleteListener
+        @Override
         public void onLoadComplete(Loader<D> loader, D d) {
             if (LoaderManagerImpl.DEBUG) {
                 Log.v(LoaderManagerImpl.TAG, "onLoadComplete: " + this);
@@ -134,7 +128,7 @@ public class LoaderManagerImpl extends LoaderManager {
             postValue(d);
         }
 
-        @Override // androidx.lifecycle.MutableLiveData, androidx.lifecycle.LiveData
+        @Override
         public void setValue(D d) {
             super.setValue(d);
             Loader<D> loader = this.mPriorLoader;
@@ -181,9 +175,7 @@ public class LoaderManagerImpl extends LoaderManager {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class LoaderObserver<D> implements Observer<D> {
+    static class LoaderObserver<D> implements Observer<D> {
         private final LoaderManager.LoaderCallbacks<D> mCallback;
         private boolean mDeliveredData = false;
         private final Loader<D> mLoader;
@@ -193,7 +185,7 @@ public class LoaderManagerImpl extends LoaderManager {
             this.mCallback = loaderCallbacks;
         }
 
-        @Override // androidx.lifecycle.Observer
+        @Override
         public void onChanged(D d) {
             if (LoaderManagerImpl.DEBUG) {
                 Log.v(LoaderManagerImpl.TAG, "  onLoadFinished in " + this.mLoader + ": " + this.mLoader.dataToString(d));
@@ -226,11 +218,9 @@ public class LoaderManagerImpl extends LoaderManager {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class LoaderViewModel extends ViewModel {
-        private static final ViewModelProvider.Factory FACTORY = new ViewModelProvider.Factory() { // from class: androidx.loader.app.LoaderManagerImpl.LoaderViewModel.1
-            @Override // androidx.lifecycle.ViewModelProvider.Factory
+    static class LoaderViewModel extends ViewModel {
+        private static final ViewModelProvider.Factory FACTORY = new ViewModelProvider.Factory() {
+            @Override
             public <T extends ViewModel> T create(Class<T> cls) {
                 return new LoaderViewModel();
             }
@@ -286,9 +276,8 @@ public class LoaderManagerImpl extends LoaderManager {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // androidx.lifecycle.ViewModel
-        public void onCleared() {
+        @Override
+        protected void onCleared() {
             super.onCleared();
             int size = this.mLoaders.size();
             int i = 0;
@@ -322,8 +311,7 @@ public class LoaderManagerImpl extends LoaderManager {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public LoaderManagerImpl(LifecycleOwner lifecycleOwner, ViewModelStore viewModelStore) {
+    LoaderManagerImpl(LifecycleOwner lifecycleOwner, ViewModelStore viewModelStore) {
         this.mLifecycleOwner = lifecycleOwner;
         this.mLoaderViewModel = LoaderViewModel.getInstance(viewModelStore);
     }
@@ -351,7 +339,7 @@ public class LoaderManagerImpl extends LoaderManager {
         }
     }
 
-    @Override // androidx.loader.app.LoaderManager
+    @Override
     public <D> Loader<D> initLoader(int i, Bundle bundle, LoaderManager.LoaderCallbacks<D> loaderCallbacks) {
         if (this.mLoaderViewModel.isCreatingLoader()) {
             throw new IllegalStateException("Called while creating a loader");
@@ -372,7 +360,7 @@ public class LoaderManagerImpl extends LoaderManager {
         return loader.setCallback(this.mLifecycleOwner, loaderCallbacks);
     }
 
-    @Override // androidx.loader.app.LoaderManager
+    @Override
     public <D> Loader<D> restartLoader(int i, Bundle bundle, LoaderManager.LoaderCallbacks<D> loaderCallbacks) {
         if (this.mLoaderViewModel.isCreatingLoader()) {
             throw new IllegalStateException("Called while creating a loader");
@@ -387,7 +375,7 @@ public class LoaderManagerImpl extends LoaderManager {
         return createAndInstallLoader(i, bundle, loaderCallbacks, loader != null ? loader.destroy(false) : null);
     }
 
-    @Override // androidx.loader.app.LoaderManager
+    @Override
     public void destroyLoader(int i) {
         if (this.mLoaderViewModel.isCreatingLoader()) {
             throw new IllegalStateException("Called while creating a loader");
@@ -405,7 +393,7 @@ public class LoaderManagerImpl extends LoaderManager {
         }
     }
 
-    @Override // androidx.loader.app.LoaderManager
+    @Override
     public <D> Loader<D> getLoader(int i) {
         if (this.mLoaderViewModel.isCreatingLoader()) {
             throw new IllegalStateException("Called while creating a loader");
@@ -417,7 +405,7 @@ public class LoaderManagerImpl extends LoaderManager {
         return null;
     }
 
-    @Override // androidx.loader.app.LoaderManager
+    @Override
     public void markForRedelivery() {
         this.mLoaderViewModel.markForRedelivery();
     }
@@ -432,13 +420,13 @@ public class LoaderManagerImpl extends LoaderManager {
         return sb.toString();
     }
 
-    @Override // androidx.loader.app.LoaderManager
+    @Override
     @Deprecated
     public void dump(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
         this.mLoaderViewModel.dump(str, fileDescriptor, printWriter, strArr);
     }
 
-    @Override // androidx.loader.app.LoaderManager
+    @Override
     public boolean hasRunningLoaders() {
         return this.mLoaderViewModel.hasRunningLoaders();
     }

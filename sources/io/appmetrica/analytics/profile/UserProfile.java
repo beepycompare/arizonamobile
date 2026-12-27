@@ -4,37 +4,31 @@ import io.appmetrica.analytics.coreutils.internal.collection.CollectionUtils;
 import io.appmetrica.analytics.impl.Ho;
 import java.util.LinkedList;
 import java.util.List;
-/* loaded from: classes5.dex */
 public class UserProfile {
+    private final List f1423a;
 
-    /* renamed from: a  reason: collision with root package name */
-    private final List f1424a;
-
-    /* loaded from: classes5.dex */
     public static class Builder {
+        private final LinkedList f1424a;
 
-        /* renamed from: a  reason: collision with root package name */
-        private final LinkedList f1425a;
-
-        /* synthetic */ Builder(int i) {
+        Builder(int i) {
             this();
         }
 
         public Builder apply(UserProfileUpdate<? extends Ho> userProfileUpdate) {
-            this.f1425a.add(userProfileUpdate);
+            this.f1424a.add(userProfileUpdate);
             return this;
         }
 
         public UserProfile build() {
-            return new UserProfile(this.f1425a, 0);
+            return new UserProfile(this.f1424a, 0);
         }
 
         private Builder() {
-            this.f1425a = new LinkedList();
+            this.f1424a = new LinkedList();
         }
     }
 
-    /* synthetic */ UserProfile(LinkedList linkedList, int i) {
+    UserProfile(LinkedList linkedList, int i) {
         this(linkedList);
     }
 
@@ -43,10 +37,10 @@ public class UserProfile {
     }
 
     public List<UserProfileUpdate<? extends Ho>> getUserProfileUpdates() {
-        return this.f1424a;
+        return this.f1423a;
     }
 
     private UserProfile(LinkedList linkedList) {
-        this.f1424a = CollectionUtils.unmodifiableListCopy(linkedList);
+        this.f1423a = CollectionUtils.unmodifiableListCopy(linkedList);
     }
 }

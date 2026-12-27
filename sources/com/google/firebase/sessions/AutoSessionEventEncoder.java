@@ -7,7 +7,6 @@ import com.google.firebase.encoders.config.Configurator;
 import com.google.firebase.encoders.config.EncoderConfig;
 import com.google.firebase.remoteconfig.RemoteConfigConstants;
 import java.io.IOException;
-/* loaded from: classes5.dex */
 public final class AutoSessionEventEncoder implements Configurator {
     public static final int CODEGEN_VERSION = 2;
     public static final Configurator CONFIG = new AutoSessionEventEncoder();
@@ -15,7 +14,7 @@ public final class AutoSessionEventEncoder implements Configurator {
     private AutoSessionEventEncoder() {
     }
 
-    @Override // com.google.firebase.encoders.config.Configurator
+    @Override
     public void configure(EncoderConfig<?> encoderConfig) {
         encoderConfig.registerEncoder(SessionEvent.class, SessionEventEncoder.INSTANCE);
         encoderConfig.registerEncoder(SessionInfo.class, SessionInfoEncoder.INSTANCE);
@@ -25,7 +24,6 @@ public final class AutoSessionEventEncoder implements Configurator {
         encoderConfig.registerEncoder(ProcessDetails.class, ProcessDetailsEncoder.INSTANCE);
     }
 
-    /* loaded from: classes5.dex */
     private static final class SessionEventEncoder implements ObjectEncoder<SessionEvent> {
         static final SessionEventEncoder INSTANCE = new SessionEventEncoder();
         private static final FieldDescriptor EVENTTYPE_DESCRIPTOR = FieldDescriptor.of("eventType");
@@ -35,7 +33,7 @@ public final class AutoSessionEventEncoder implements Configurator {
         private SessionEventEncoder() {
         }
 
-        @Override // com.google.firebase.encoders.Encoder
+        @Override
         public void encode(SessionEvent sessionEvent, ObjectEncoderContext objectEncoderContext) throws IOException {
             objectEncoderContext.add(EVENTTYPE_DESCRIPTOR, sessionEvent.getEventType());
             objectEncoderContext.add(SESSIONDATA_DESCRIPTOR, sessionEvent.getSessionData());
@@ -43,7 +41,6 @@ public final class AutoSessionEventEncoder implements Configurator {
         }
     }
 
-    /* loaded from: classes5.dex */
     private static final class SessionInfoEncoder implements ObjectEncoder<SessionInfo> {
         static final SessionInfoEncoder INSTANCE = new SessionInfoEncoder();
         private static final FieldDescriptor SESSIONID_DESCRIPTOR = FieldDescriptor.of("sessionId");
@@ -57,7 +54,7 @@ public final class AutoSessionEventEncoder implements Configurator {
         private SessionInfoEncoder() {
         }
 
-        @Override // com.google.firebase.encoders.Encoder
+        @Override
         public void encode(SessionInfo sessionInfo, ObjectEncoderContext objectEncoderContext) throws IOException {
             objectEncoderContext.add(SESSIONID_DESCRIPTOR, sessionInfo.getSessionId());
             objectEncoderContext.add(FIRSTSESSIONID_DESCRIPTOR, sessionInfo.getFirstSessionId());
@@ -69,7 +66,6 @@ public final class AutoSessionEventEncoder implements Configurator {
         }
     }
 
-    /* loaded from: classes5.dex */
     private static final class DataCollectionStatusEncoder implements ObjectEncoder<DataCollectionStatus> {
         static final DataCollectionStatusEncoder INSTANCE = new DataCollectionStatusEncoder();
         private static final FieldDescriptor PERFORMANCE_DESCRIPTOR = FieldDescriptor.of("performance");
@@ -79,7 +75,7 @@ public final class AutoSessionEventEncoder implements Configurator {
         private DataCollectionStatusEncoder() {
         }
 
-        @Override // com.google.firebase.encoders.Encoder
+        @Override
         public void encode(DataCollectionStatus dataCollectionStatus, ObjectEncoderContext objectEncoderContext) throws IOException {
             objectEncoderContext.add(PERFORMANCE_DESCRIPTOR, dataCollectionStatus.getPerformance());
             objectEncoderContext.add(CRASHLYTICS_DESCRIPTOR, dataCollectionStatus.getCrashlytics());
@@ -87,7 +83,6 @@ public final class AutoSessionEventEncoder implements Configurator {
         }
     }
 
-    /* loaded from: classes5.dex */
     private static final class ApplicationInfoEncoder implements ObjectEncoder<ApplicationInfo> {
         static final ApplicationInfoEncoder INSTANCE = new ApplicationInfoEncoder();
         private static final FieldDescriptor APPID_DESCRIPTOR = FieldDescriptor.of(RemoteConfigConstants.RequestFieldKey.APP_ID);
@@ -100,7 +95,7 @@ public final class AutoSessionEventEncoder implements Configurator {
         private ApplicationInfoEncoder() {
         }
 
-        @Override // com.google.firebase.encoders.Encoder
+        @Override
         public void encode(ApplicationInfo applicationInfo, ObjectEncoderContext objectEncoderContext) throws IOException {
             objectEncoderContext.add(APPID_DESCRIPTOR, applicationInfo.getAppId());
             objectEncoderContext.add(DEVICEMODEL_DESCRIPTOR, applicationInfo.getDeviceModel());
@@ -111,7 +106,6 @@ public final class AutoSessionEventEncoder implements Configurator {
         }
     }
 
-    /* loaded from: classes5.dex */
     private static final class AndroidApplicationInfoEncoder implements ObjectEncoder<AndroidApplicationInfo> {
         static final AndroidApplicationInfoEncoder INSTANCE = new AndroidApplicationInfoEncoder();
         private static final FieldDescriptor PACKAGENAME_DESCRIPTOR = FieldDescriptor.of(RemoteConfigConstants.RequestFieldKey.PACKAGE_NAME);
@@ -124,7 +118,7 @@ public final class AutoSessionEventEncoder implements Configurator {
         private AndroidApplicationInfoEncoder() {
         }
 
-        @Override // com.google.firebase.encoders.Encoder
+        @Override
         public void encode(AndroidApplicationInfo androidApplicationInfo, ObjectEncoderContext objectEncoderContext) throws IOException {
             objectEncoderContext.add(PACKAGENAME_DESCRIPTOR, androidApplicationInfo.getPackageName());
             objectEncoderContext.add(VERSIONNAME_DESCRIPTOR, androidApplicationInfo.getVersionName());
@@ -135,7 +129,6 @@ public final class AutoSessionEventEncoder implements Configurator {
         }
     }
 
-    /* loaded from: classes5.dex */
     private static final class ProcessDetailsEncoder implements ObjectEncoder<ProcessDetails> {
         static final ProcessDetailsEncoder INSTANCE = new ProcessDetailsEncoder();
         private static final FieldDescriptor PROCESSNAME_DESCRIPTOR = FieldDescriptor.of("processName");
@@ -146,7 +139,7 @@ public final class AutoSessionEventEncoder implements Configurator {
         private ProcessDetailsEncoder() {
         }
 
-        @Override // com.google.firebase.encoders.Encoder
+        @Override
         public void encode(ProcessDetails processDetails, ObjectEncoderContext objectEncoderContext) throws IOException {
             objectEncoderContext.add(PROCESSNAME_DESCRIPTOR, processDetails.getProcessName());
             objectEncoderContext.add(PID_DESCRIPTOR, processDetails.getPid());

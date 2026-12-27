@@ -3,8 +3,6 @@ package com.google.android.gms.internal.measurement;
 import com.google.common.base.Supplier;
 import com.google.common.base.Suppliers;
 import org.checkerframework.dataflow.qual.SideEffectFree;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzaif implements Supplier {
     private static final zzaif zza = new zzaif();
     private final Supplier zzb = Suppliers.ofInstance(new zzaih());
@@ -45,8 +43,7 @@ public final class zzaif implements Supplier {
         return zza.get().zzg();
     }
 
-    @Override // com.google.common.base.Supplier
-    /* renamed from: zzh */
+    @Override
     public final zzaig get() {
         return (zzaig) this.zzb.get();
     }

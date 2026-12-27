@@ -1,16 +1,14 @@
 package com.google.android.gms.measurement.internal;
 
 import com.google.android.gms.internal.measurement.zzaif;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
-final /* synthetic */ class zzfj implements zzbo {
-    static final /* synthetic */ zzfj zza = new zzfj();
+final class zzfj implements zzbo {
+    static final zzfj zza = new zzfj();
 
-    private /* synthetic */ zzfj() {
+    private zzfj() {
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzbo
-    public final /* synthetic */ Object zza() {
+    @Override
+    public final Object zza() {
         zzfx zzfxVar = zzfy.zza;
         return Boolean.valueOf(zzaif.zzf());
     }

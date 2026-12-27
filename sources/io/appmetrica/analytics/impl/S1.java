@@ -4,22 +4,19 @@ import android.content.Context;
 import android.text.TextUtils;
 import io.appmetrica.analytics.coreutils.internal.io.FileUtils;
 import org.json.JSONObject;
-/* loaded from: classes5.dex */
 public final class S1 {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final C0679wa f760a;
+    public final C0680wa f759a;
     public boolean b;
 
     public S1() {
-        this(new C0679wa());
+        this(new C0680wa());
     }
 
     public final synchronized long a(Context context) {
         String a2;
         try {
-            this.f760a.getClass();
-            a2 = AbstractC0395lb.a(FileUtils.getFileFromAppStorage(context, "metrica_service_settings.dat"));
+            this.f759a.getClass();
+            a2 = AbstractC0396lb.a(FileUtils.getFileFromAppStorage(context, "metrica_service_settings.dat"));
         } catch (Throwable unused) {
         }
         return TextUtils.isEmpty(a2) ? 0L : new JSONObject(a2).optLong("delay");
@@ -41,8 +38,8 @@ public final class S1 {
         this.b = true;
     }
 
-    public S1(C0679wa c0679wa) {
+    public S1(C0680wa c0680wa) {
         this.b = false;
-        this.f760a = c0679wa;
+        this.f759a = c0680wa;
     }
 }

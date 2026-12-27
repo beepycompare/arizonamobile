@@ -6,17 +6,14 @@ import com.airbnb.lottie.model.content.ShapeGroup;
 import com.airbnb.lottie.parser.moshi.JsonReader;
 import java.io.IOException;
 import java.util.ArrayList;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes3.dex */
-public class FontCharacterParser {
+class FontCharacterParser {
     private static final JsonReader.Options NAMES = JsonReader.Options.of("ch", "size", "w", "style", "fFamily", "data");
     private static final JsonReader.Options DATA_NAMES = JsonReader.Options.of("shapes");
 
     private FontCharacterParser() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static FontCharacter parse(JsonReader jsonReader, LottieComposition lottieComposition) throws IOException {
+    static FontCharacter parse(JsonReader jsonReader, LottieComposition lottieComposition) throws IOException {
         ArrayList arrayList = new ArrayList();
         jsonReader.beginObject();
         double d = 0.0d;

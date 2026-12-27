@@ -6,6 +6,7 @@ import android.text.Editable;
 import android.text.SpannableString;
 import android.text.Spanned;
 import android.util.Log;
+import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
@@ -55,9 +56,7 @@ import ru.mrlargha.commonui.elements.keyboard.inGameKeyboard.Keyboard;
 import ru.mrlargha.commonui.elements.keyboard.inGameKeyboard.models.BinderData;
 import ru.mrlargha.commonui.elements.keyboard.inGameKeyboard.models.KeyboardPage;
 import ru.mrlargha.commonui.utils.emoji.ChatEmoji;
-/* compiled from: Keyboard.kt */
 @Metadata(d1 = {"\u0000º\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u000b\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0014\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\f\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\r\n\u0002\b\u000b\n\u0002\u0018\u0002\n\u0002\b\r\u0018\u0000 p2\u00020\u0001:\u0007nopqrstB\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u001a\u0010)\u001a\u00020*2\b\b\u0002\u0010+\u001a\u00020\u00122\b\b\u0002\u0010,\u001a\u00020-J\u0006\u0010.\u001a\u00020*J\u000e\u0010/\u001a\u00020*2\u0006\u00100\u001a\u00020\u001cJ\u0010\u00108\u001a\u00020*2\u0006\u00109\u001a\u00020\u0012H\u0016J\b\u0010:\u001a\u00020*H\u0002J\b\u0010;\u001a\u00020*H\u0002J\b\u0010<\u001a\u00020*H\u0002J\b\u0010=\u001a\u00020*H\u0002J\u0010\u0010>\u001a\u00020*2\u0006\u0010?\u001a\u00020\u0017H\u0002J\b\u0010@\u001a\u00020*H\u0002J\b\u0010A\u001a\u00020*H\u0002J\b\u0010B\u001a\u00020*H\u0002J\b\u0010C\u001a\u00020*H\u0002J\b\u0010D\u001a\u00020*H\u0002J&\u0010E\u001a\u00020\u00122\u0006\u0010F\u001a\u0002032\u0006\u0010G\u001a\u00020H2\f\u0010I\u001a\b\u0012\u0004\u0012\u00020*0JH\u0002J4\u0010K\u001a\u00020\u00122\u0006\u0010F\u001a\u0002032\u0006\u0010G\u001a\u00020H2\f\u0010I\u001a\b\u0012\u0004\u0012\u00020*0J2\f\u0010L\u001a\b\u0012\u0004\u0012\u00020*0JH\u0002J\b\u0010M\u001a\u00020*H\u0002J\b\u0010N\u001a\u00020*H\u0002J\b\u0010O\u001a\u00020*H\u0002J\b\u0010P\u001a\u00020*H\u0002J\b\u0010Q\u001a\u00020*H\u0002J\b\u0010R\u001a\u00020*H\u0002J\b\u0010S\u001a\u00020*H\u0002J\u0018\u0010T\u001a\u00020*2\u0006\u0010F\u001a\u00020U2\u0006\u0010V\u001a\u00020WH\u0002J\u0010\u0010X\u001a\u00020*2\u0006\u0010Y\u001a\u00020ZH\u0002J\f\u0010[\u001a\u00020-*\u00020\\H\u0002J\b\u0010]\u001a\u00020*H\u0002J\b\u0010^\u001a\u00020*H\u0002J\b\u0010_\u001a\u00020*H\u0002J\b\u0010`\u001a\u00020*H\u0002J\b\u0010a\u001a\u00020*H\u0002J\b\u0010b\u001a\u00020*H\u0002J\b\u0010c\u001a\u00020*H\u0002J\b\u0010d\u001a\u00020*H\u0002J\b\u0010e\u001a\u00020*H\u0002J\b\u0010f\u001a\u00020*H\u0002J\f\u0010g\u001a\u00020h*\u00020\u0012H\u0002J\u0016\u0010i\u001a\u00020*2\u0006\u0010j\u001a\u00020\u00052\u0006\u0010k\u001a\u00020\u0012J\u0016\u0010l\u001a\u00020*2\u0006\u0010j\u001a\u00020\u00052\u0006\u0010m\u001a\u00020-R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\rX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\rX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\rX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\u0012X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\u0012X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0014\u001a\u00020\u0012X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0015\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0017X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010\u0018\u001a\b\u0012\u0004\u0012\u00020\u001a0\u0019X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u001b\u001a\u0004\u0018\u00010\u001cX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001d\u001a\u00020\u0012X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u001e\u001a\u0004\u0018\u00010\u001fX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010 \u001a\u00020!X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\"\u001a\u00020\u0012X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010#\u001a\u00020$X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010%\u001a\u00020&X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010'\u001a\u00020(X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u00101\u001a\b\u0012\u0004\u0012\u00020302X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u00104\u001a\b\u0012\u0004\u0012\u00020302X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u00105\u001a\b\u0012\u0004\u0012\u00020302X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u00106\u001a\b\u0012\u0004\u0012\u00020302X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u00107\u001a\b\u0012\u0004\u0012\u00020302X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006u"}, d2 = {"Lru/mrlargha/commonui/elements/keyboard/inGameKeyboard/Keyboard;", "Lru/mrlargha/commonui/core/SAMPUIElement;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "<init>", "(Landroid/app/Activity;I)V", "keyboardLayout", "Landroid/widget/LinearLayout;", "binding", "Lru/mrlargha/commonui/databinding/KeyboardLayoutBinding;", "currPage", "Lru/mrlargha/commonui/elements/keyboard/inGameKeyboard/models/KeyboardPage;", "previousPage", "languagePage", "symbolsPage", "allTextIsCaps", "", "isDisabledInput", "isEnabledType", "currentHistoryIndex", "currChatType", "Lru/mrlargha/commonui/elements/keyboard/inGameKeyboard/Keyboard$ChatType;", "bindsList", "", "Lru/mrlargha/commonui/elements/keyboard/inGameKeyboard/models/BinderData;", "inputListener", "Lru/mrlargha/commonui/elements/keyboard/inGameKeyboard/Keyboard$KeyboardInputListener;", "longClickTriggered", "longClickRunnable", "Ljava/lang/Runnable;", "shiftType", "Lru/mrlargha/commonui/elements/keyboard/inGameKeyboard/Keyboard$ShiftType;", "bindersIsOpened", "bindersAdapter", "Lru/mrlargha/commonui/elements/keyboard/inGameKeyboard/BindersAdapter;", "emojiAdapter", "Lru/mrlargha/commonui/elements/keyboard/inGameKeyboard/EmojiKeyboardAdapter;", "holdBackspaceController", "Lru/mrlargha/commonui/elements/keyboard/HoldBackspaceController;", "disableTypeAndBinders", "", "enableType", "text", "", "enableTypeAndBinders", "setInputListener", ServiceSpecificExtraArgs.CastExtraArgs.LISTENER, "keyBoardBtnsRus", "", "Lcom/arizona/common/ui/KeyboardButton;", "keyBoardBtnsSymbols", "keyBoardBtnsOthersSymbols", "keyBoardBtnsEng", "chatTypeBtns", "setVisibility", "visible", "lockBackClicking", "setupBindersButtons", "setupEmojiButtons", "setupChatTypeButtons", "updateCurrentChatType", "chatType", "setupHistoryButtons", "setupMargins", "chatTypeBtnButtonsSetInvisible", "chatTypeBtnButtonsSetVisible", "setupHistoryMainButton", "setupClickAnim", "buttonView", "event", "Landroid/view/MotionEvent;", "onClick", "Lkotlin/Function0;", "setupClickAnimLong", "onLongClick", "setupOtherSymbolsKeyboard", "setupSymbolsKeyboard", "setupEngKeyboard", "sendCommand", "updateTextByCurrentHistoryLevel", "setupRusKeyboard", "setupKeyboardButtons", "inputButton", "Landroid/view/View;", "char", "", "inputText", "emoji", "Lru/mrlargha/commonui/elements/keyboard/inGameKeyboard/EmojiKeyboardItem;", "toChatSendText", "", "removeText", "removeTextAll", "goToLanguageKeyboard", "changeLanguagePage", "goToSymbolsKeyboard", "changeSymbolsPage", "changeKeyboardPage", "changeShiftState", "changeCaps", "updateCapsButtonsState", "getBinderTypeByState", "Lcom/arizona/common/ui/BinderButtonType;", "setBinderState", "indexBinder", RemoteConfigConstants.ResponseFieldKey.STATE, "setBinderName", "name", "EmojiSendTextSpan", "EmojiSpanRange", "Companion", "ChatType", "ShiftType", "KeyboardInputListener", "Spawner", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class Keyboard extends SAMPUIElement {
     private static final int BINDERS_MAX_SIZE = 29;
     public static final Companion Companion = new Companion(null);
@@ -88,13 +87,11 @@ public final class Keyboard extends SAMPUIElement {
     private ShiftType shiftType;
     private KeyboardPage symbolsPage;
 
-    /* compiled from: Keyboard.kt */
     @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
-        public static final /* synthetic */ int[] $EnumSwitchMapping$1;
-        public static final /* synthetic */ int[] $EnumSwitchMapping$2;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
+        public static final int[] $EnumSwitchMapping$1;
+        public static final int[] $EnumSwitchMapping$2;
 
         static {
             int[] iArr = new int[ChatType.values().length];
@@ -166,31 +163,24 @@ public final class Keyboard extends SAMPUIElement {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void lockBackClicking$lambda$0$0(View view) {
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void lockBackClicking$lambda$0$1(View view) {
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void lockBackClicking$lambda$0$2(View view) {
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void lockBackClicking$lambda$0$3(View view) {
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void lockBackClicking$lambda$0$4(View view) {
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void lockBackClicking$lambda$0$5(View view) {
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public Keyboard(Activity targetActivity, int i) {
         super(targetActivity, i);
         Intrinsics.checkNotNullParameter(targetActivity, "targetActivity");
@@ -210,14 +200,14 @@ public final class Keyboard extends SAMPUIElement {
         this.bindsList = new ArrayList();
         this.shiftType = ShiftType.LOWER;
         this.bindersIsOpened = true;
-        this.bindersAdapter = new BindersAdapter(new Function1() { // from class: ru.mrlargha.commonui.elements.keyboard.inGameKeyboard.Keyboard$$ExternalSyntheticLambda33
-            @Override // kotlin.jvm.functions.Function1
+        this.bindersAdapter = new BindersAdapter(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return Keyboard.bindersAdapter$lambda$0(Keyboard.this, ((Integer) obj).intValue());
             }
         });
-        this.emojiAdapter = new EmojiKeyboardAdapter(new Function1() { // from class: ru.mrlargha.commonui.elements.keyboard.inGameKeyboard.Keyboard$$ExternalSyntheticLambda34
-            @Override // kotlin.jvm.functions.Function1
+        this.emojiAdapter = new EmojiKeyboardAdapter(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return Keyboard.emojiAdapter$lambda$0(Keyboard.this, (EmojiKeyboardItem) obj);
             }
@@ -567,24 +557,19 @@ public final class Keyboard extends SAMPUIElement {
         holdBackspaceController.attachTo(CollectionsKt.listOf((Object[]) new KeyboardButton[]{bind.keyboardContainerRus.backspaceButtonKey, bind.keyboardContainerEng.backspaceButtonKey, bind.keyboardContainerSymbols.backspaceButtonKey, bind.keyboardContainerOtherSymbols.backspaceButtonKey}));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit bindersAdapter$lambda$0(Keyboard keyboard, int i) {
+    static final Unit bindersAdapter$lambda$0(Keyboard keyboard, int i) {
         keyboard.getNotifier().clickedWrapper(UIElementID.COMMAND_BINDER.getId(), i, -1);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit emojiAdapter$lambda$0(Keyboard keyboard, EmojiKeyboardItem emoji) {
+    static final Unit emojiAdapter$lambda$0(Keyboard keyboard, EmojiKeyboardItem emoji) {
         Intrinsics.checkNotNullParameter(emoji, "emoji");
         keyboard.inputText(emoji);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: Keyboard.kt */
     @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0005\b\u0002\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007¨\u0006\b"}, d2 = {"Lru/mrlargha/commonui/elements/keyboard/inGameKeyboard/Keyboard$EmojiSendTextSpan;", "", "sendText", "", "<init>", "(Ljava/lang/String;)V", "getSendText", "()Ljava/lang/String;", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
-    public static final class EmojiSendTextSpan {
+    private static final class EmojiSendTextSpan {
         private final String sendText;
 
         public EmojiSendTextSpan(String sendText) {
@@ -597,16 +582,13 @@ public final class Keyboard extends SAMPUIElement {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: Keyboard.kt */
     @Metadata(d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\f\n\u0002\u0010\u000b\n\u0002\b\u0004\b\u0082\b\u0018\u00002\u00020\u0001B\u001f\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0006¢\u0006\u0004\b\u0007\u0010\bJ\t\u0010\u000e\u001a\u00020\u0003HÆ\u0003J\t\u0010\u000f\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0010\u001a\u00020\u0006HÆ\u0003J'\u0010\u0011\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u0006HÆ\u0001J\u0014\u0010\u0012\u001a\u00020\u00132\b\u0010\u0014\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010\u0015\u001a\u00020\u0003HÖ\u0081\u0004J\n\u0010\u0016\u001a\u00020\u0006HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\nR\u0011\u0010\u0005\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\r¨\u0006\u0017"}, d2 = {"Lru/mrlargha/commonui/elements/keyboard/inGameKeyboard/Keyboard$EmojiSpanRange;", "", TtmlNode.START, "", TtmlNode.END, "sendText", "", "<init>", "(IILjava/lang/String;)V", "getStart", "()I", "getEnd", "getSendText", "()Ljava/lang/String;", "component1", "component2", "component3", "copy", "equals", "", "other", "hashCode", "toString", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
-    public static final class EmojiSpanRange {
+    private static final class EmojiSpanRange {
         private final int end;
         private final String sendText;
         private final int start;
 
-        public static /* synthetic */ EmojiSpanRange copy$default(EmojiSpanRange emojiSpanRange, int i, int i2, String str, int i3, Object obj) {
+        public static EmojiSpanRange copy$default(EmojiSpanRange emojiSpanRange, int i, int i2, String str, int i3, Object obj) {
             if ((i3 & 1) != 0) {
                 i = emojiSpanRange.start;
             }
@@ -677,11 +659,9 @@ public final class Keyboard extends SAMPUIElement {
         }
     }
 
-    /* compiled from: Keyboard.kt */
     @Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0086T¢\u0006\u0002\n\u0000¨\u0006\b"}, d2 = {"Lru/mrlargha/commonui/elements/keyboard/inGameKeyboard/Keyboard$Companion;", "", "<init>", "()V", "BINDERS_MAX_SIZE", "", "TAG", "", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
@@ -689,7 +669,7 @@ public final class Keyboard extends SAMPUIElement {
         }
     }
 
-    public static /* synthetic */ void disableTypeAndBinders$default(Keyboard keyboard, boolean z, String str, int i, Object obj) {
+    public static void disableTypeAndBinders$default(Keyboard keyboard, boolean z, String str, int i, Object obj) {
         if ((i & 1) != 0) {
             z = false;
         }
@@ -721,8 +701,8 @@ public final class Keyboard extends SAMPUIElement {
         }
         this.isEnabledType = false;
         keyboardLayoutBinding.inputContainer.setVisibility(8);
-        this.holdBackspaceController.setOnRemove(new Function0() { // from class: ru.mrlargha.commonui.elements.keyboard.inGameKeyboard.Keyboard$$ExternalSyntheticLambda24
-            @Override // kotlin.jvm.functions.Function0
+        this.holdBackspaceController.setOnRemove(new Function0() {
+            @Override
             public final Object invoke() {
                 Unit disableTypeAndBinders$lambda$0$0;
                 disableTypeAndBinders$lambda$0$0 = Keyboard.disableTypeAndBinders$lambda$0$0(Keyboard.this);
@@ -731,7 +711,6 @@ public final class Keyboard extends SAMPUIElement {
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit disableTypeAndBinders$lambda$0$0(Keyboard keyboard) {
         KeyboardInputListener keyboardInputListener = keyboard.inputListener;
         if (keyboardInputListener != null) {
@@ -757,7 +736,7 @@ public final class Keyboard extends SAMPUIElement {
         this.inputListener = listener;
     }
 
-    @Override // ru.mrlargha.commonui.core.SAMPUIElement
+    @Override
     public void setVisibility(boolean z) {
         this.symbolsPage = KeyboardPage.SYMBOLS;
         this.currPage = this.languagePage;
@@ -775,38 +754,38 @@ public final class Keyboard extends SAMPUIElement {
 
     private final void lockBackClicking() {
         KeyboardLayoutBinding keyboardLayoutBinding = this.binding;
-        keyboardLayoutBinding.keyboardContainerRus.getRoot().setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.keyboard.inGameKeyboard.Keyboard$$ExternalSyntheticLambda35
-            @Override // android.view.View.OnClickListener
+        keyboardLayoutBinding.keyboardContainerRus.getRoot().setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 Keyboard.lockBackClicking$lambda$0$0(view);
             }
         });
-        keyboardLayoutBinding.keyboardContainerEng.getRoot().setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.keyboard.inGameKeyboard.Keyboard$$ExternalSyntheticLambda36
-            @Override // android.view.View.OnClickListener
+        keyboardLayoutBinding.keyboardContainerEng.getRoot().setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 Keyboard.lockBackClicking$lambda$0$1(view);
             }
         });
-        keyboardLayoutBinding.keyboardContainerSymbols.getRoot().setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.keyboard.inGameKeyboard.Keyboard$$ExternalSyntheticLambda1
-            @Override // android.view.View.OnClickListener
+        keyboardLayoutBinding.keyboardContainerSymbols.getRoot().setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 Keyboard.lockBackClicking$lambda$0$2(view);
             }
         });
-        keyboardLayoutBinding.keyboardContainerOtherSymbols.getRoot().setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.keyboard.inGameKeyboard.Keyboard$$ExternalSyntheticLambda2
-            @Override // android.view.View.OnClickListener
+        keyboardLayoutBinding.keyboardContainerOtherSymbols.getRoot().setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 Keyboard.lockBackClicking$lambda$0$3(view);
             }
         });
-        keyboardLayoutBinding.keyboardContainerEmoji.getRoot().setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.keyboard.inGameKeyboard.Keyboard$$ExternalSyntheticLambda3
-            @Override // android.view.View.OnClickListener
+        keyboardLayoutBinding.keyboardContainerEmoji.getRoot().setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 Keyboard.lockBackClicking$lambda$0$4(view);
             }
         });
-        keyboardLayoutBinding.keyboardContainerBinding.getRoot().setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.keyboard.inGameKeyboard.Keyboard$$ExternalSyntheticLambda4
-            @Override // android.view.View.OnClickListener
+        keyboardLayoutBinding.keyboardContainerBinding.getRoot().setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 Keyboard.lockBackClicking$lambda$0$5(view);
             }
@@ -814,16 +793,16 @@ public final class Keyboard extends SAMPUIElement {
     }
 
     private final void setupBindersButtons() {
-        this.binding.mainBinderBtn.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.keyboard.inGameKeyboard.Keyboard$$ExternalSyntheticLambda9
-            @Override // android.view.View.OnClickListener
+        this.binding.mainBinderBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 Keyboard.setupBindersButtons$lambda$0(Keyboard.this, view);
             }
         });
         KeyboardContainerBindingsBinding keyboardContainerBindingsBinding = this.binding.keyboardContainerBinding;
         keyboardContainerBindingsBinding.settingsButton.setBackgroundResource(com.arizona.common.R.drawable.bg_binders_key_blue);
-        keyboardContainerBindingsBinding.settingsButton.setOnTouchListener(new View.OnTouchListener() { // from class: ru.mrlargha.commonui.elements.keyboard.inGameKeyboard.Keyboard$$ExternalSyntheticLambda10
-            @Override // android.view.View.OnTouchListener
+        keyboardContainerBindingsBinding.settingsButton.setOnTouchListener(new View.OnTouchListener() {
+            @Override
             public final boolean onTouch(View view, MotionEvent motionEvent) {
                 boolean z;
                 z = Keyboard.setupBindersButtons$lambda$1$0(Keyboard.this, view, motionEvent);
@@ -842,8 +821,7 @@ public final class Keyboard extends SAMPUIElement {
         this.bindersAdapter.submitList(this.bindsList);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void setupBindersButtons$lambda$0(Keyboard keyboard, View view) {
+    static final void setupBindersButtons$lambda$0(Keyboard keyboard, View view) {
         if (keyboard.currPage == KeyboardPage.BINDERS) {
             keyboard.binding.mainBinderBtn.setBackgroundResource(R.drawable.bg_binder_btn);
             keyboard.currPage = keyboard.previousPage;
@@ -855,12 +833,11 @@ public final class Keyboard extends SAMPUIElement {
         keyboard.changeKeyboardPage();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final boolean setupBindersButtons$lambda$1$0(final Keyboard keyboard, View view, MotionEvent motionEvent) {
         Intrinsics.checkNotNull(view, "null cannot be cast to non-null type com.arizona.common.ui.KeyboardButton");
         Intrinsics.checkNotNull(motionEvent);
-        keyboard.setupClickAnim((KeyboardButton) view, motionEvent, new Function0() { // from class: ru.mrlargha.commonui.elements.keyboard.inGameKeyboard.Keyboard$$ExternalSyntheticLambda30
-            @Override // kotlin.jvm.functions.Function0
+        keyboard.setupClickAnim((KeyboardButton) view, motionEvent, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit unit;
                 unit = Keyboard.setupBindersButtons$lambda$1$0$0(Keyboard.this);
@@ -870,15 +847,14 @@ public final class Keyboard extends SAMPUIElement {
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit setupBindersButtons$lambda$1$0$0(Keyboard keyboard) {
         keyboard.getNotifier().clickedWrapper(UIElementID.COMMAND_BINDER.getId(), 30, -1);
         return Unit.INSTANCE;
     }
 
     private final void setupEmojiButtons() {
-        this.binding.emojiBtn.setOnTouchListener(new View.OnTouchListener() { // from class: ru.mrlargha.commonui.elements.keyboard.inGameKeyboard.Keyboard$$ExternalSyntheticLambda17
-            @Override // android.view.View.OnTouchListener
+        this.binding.emojiBtn.setOnTouchListener(new View.OnTouchListener() {
+            @Override
             public final boolean onTouch(View view, MotionEvent motionEvent) {
                 return Keyboard.setupEmojiButtons$lambda$0(Keyboard.this, view, motionEvent);
             }
@@ -900,12 +876,11 @@ public final class Keyboard extends SAMPUIElement {
         emojiKeyboardAdapter.submitList(arrayList3);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean setupEmojiButtons$lambda$0(final Keyboard keyboard, View view, MotionEvent motionEvent) {
+    static final boolean setupEmojiButtons$lambda$0(final Keyboard keyboard, View view, MotionEvent motionEvent) {
         Intrinsics.checkNotNull(view, "null cannot be cast to non-null type com.arizona.common.ui.KeyboardButton");
         Intrinsics.checkNotNull(motionEvent);
-        keyboard.setupClickAnim((KeyboardButton) view, motionEvent, new Function0() { // from class: ru.mrlargha.commonui.elements.keyboard.inGameKeyboard.Keyboard$$ExternalSyntheticLambda20
-            @Override // kotlin.jvm.functions.Function0
+        keyboard.setupClickAnim((KeyboardButton) view, motionEvent, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit unit;
                 unit = Keyboard.setupEmojiButtons$lambda$0$0(Keyboard.this);
@@ -915,7 +890,6 @@ public final class Keyboard extends SAMPUIElement {
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit setupEmojiButtons$lambda$0$0(Keyboard keyboard) {
         keyboard.currPage = keyboard.currPage == KeyboardPage.EMOJI ? keyboard.previousPage : KeyboardPage.EMOJI;
         keyboard.changeKeyboardPage();
@@ -925,8 +899,8 @@ public final class Keyboard extends SAMPUIElement {
     private final void setupChatTypeButtons() {
         final KeyboardLayoutBinding keyboardLayoutBinding = this.binding;
         for (final KeyboardButton keyboardButton : this.chatTypeBtns) {
-            keyboardButton.setOnTouchListener(new View.OnTouchListener() { // from class: ru.mrlargha.commonui.elements.keyboard.inGameKeyboard.Keyboard$$ExternalSyntheticLambda6
-                @Override // android.view.View.OnTouchListener
+            keyboardButton.setOnTouchListener(new View.OnTouchListener() {
+                @Override
                 public final boolean onTouch(View view, MotionEvent motionEvent) {
                     boolean z;
                     z = Keyboard.setupChatTypeButtons$lambda$0$0$0(Keyboard.this, keyboardButton, keyboardLayoutBinding, view, motionEvent);
@@ -936,12 +910,11 @@ public final class Keyboard extends SAMPUIElement {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final boolean setupChatTypeButtons$lambda$0$0$0(final Keyboard keyboard, final KeyboardButton keyboardButton, final KeyboardLayoutBinding keyboardLayoutBinding, View view, MotionEvent motionEvent) {
         Intrinsics.checkNotNull(view, "null cannot be cast to non-null type com.arizona.common.ui.KeyboardButton");
         Intrinsics.checkNotNull(motionEvent);
-        keyboard.setupClickAnim((KeyboardButton) view, motionEvent, new Function0() { // from class: ru.mrlargha.commonui.elements.keyboard.inGameKeyboard.Keyboard$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function0
+        keyboard.setupClickAnim((KeyboardButton) view, motionEvent, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit unit;
                 unit = Keyboard.setupChatTypeButtons$lambda$0$0$0$0(KeyboardButton.this, keyboardLayoutBinding, keyboard);
@@ -951,7 +924,6 @@ public final class Keyboard extends SAMPUIElement {
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit setupChatTypeButtons$lambda$0$0$0$0(KeyboardButton keyboardButton, KeyboardLayoutBinding keyboardLayoutBinding, Keyboard keyboard) {
         int id = keyboardButton.getId();
         if (id == keyboardLayoutBinding.rpBinderButtonKey.getId()) {
@@ -999,16 +971,16 @@ public final class Keyboard extends SAMPUIElement {
 
     private final void setupHistoryButtons() {
         KeyboardLayoutBinding keyboardLayoutBinding = this.binding;
-        keyboardLayoutBinding.upBtnHistory.setOnTouchListener(new View.OnTouchListener() { // from class: ru.mrlargha.commonui.elements.keyboard.inGameKeyboard.Keyboard$$ExternalSyntheticLambda13
-            @Override // android.view.View.OnTouchListener
+        keyboardLayoutBinding.upBtnHistory.setOnTouchListener(new View.OnTouchListener() {
+            @Override
             public final boolean onTouch(View view, MotionEvent motionEvent) {
                 boolean z;
                 z = Keyboard.setupHistoryButtons$lambda$0$0(Keyboard.this, view, motionEvent);
                 return z;
             }
         });
-        keyboardLayoutBinding.downBtnHistory.setOnTouchListener(new View.OnTouchListener() { // from class: ru.mrlargha.commonui.elements.keyboard.inGameKeyboard.Keyboard$$ExternalSyntheticLambda14
-            @Override // android.view.View.OnTouchListener
+        keyboardLayoutBinding.downBtnHistory.setOnTouchListener(new View.OnTouchListener() {
+            @Override
             public final boolean onTouch(View view, MotionEvent motionEvent) {
                 boolean z;
                 z = Keyboard.setupHistoryButtons$lambda$0$1(Keyboard.this, view, motionEvent);
@@ -1017,12 +989,11 @@ public final class Keyboard extends SAMPUIElement {
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final boolean setupHistoryButtons$lambda$0$0(final Keyboard keyboard, View view, MotionEvent motionEvent) {
         Intrinsics.checkNotNull(view, "null cannot be cast to non-null type com.arizona.common.ui.KeyboardButton");
         Intrinsics.checkNotNull(motionEvent);
-        keyboard.setupClickAnim((KeyboardButton) view, motionEvent, new Function0() { // from class: ru.mrlargha.commonui.elements.keyboard.inGameKeyboard.Keyboard$$ExternalSyntheticLambda23
-            @Override // kotlin.jvm.functions.Function0
+        keyboard.setupClickAnim((KeyboardButton) view, motionEvent, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit unit;
                 unit = Keyboard.setupHistoryButtons$lambda$0$0$0(Keyboard.this);
@@ -1032,7 +1003,6 @@ public final class Keyboard extends SAMPUIElement {
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit setupHistoryButtons$lambda$0$0$0(Keyboard keyboard) {
         Activity targetActivity = keyboard.getTargetActivity();
         Intrinsics.checkNotNull(targetActivity, "null cannot be cast to non-null type ru.mrlargha.commonui.elements.keyboard.customKeyboard.CustomKeyboard.InputListener");
@@ -1045,12 +1015,11 @@ public final class Keyboard extends SAMPUIElement {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final boolean setupHistoryButtons$lambda$0$1(final Keyboard keyboard, View view, MotionEvent motionEvent) {
         Intrinsics.checkNotNull(view, "null cannot be cast to non-null type com.arizona.common.ui.KeyboardButton");
         Intrinsics.checkNotNull(motionEvent);
-        keyboard.setupClickAnim((KeyboardButton) view, motionEvent, new Function0() { // from class: ru.mrlargha.commonui.elements.keyboard.inGameKeyboard.Keyboard$$ExternalSyntheticLambda15
-            @Override // kotlin.jvm.functions.Function0
+        keyboard.setupClickAnim((KeyboardButton) view, motionEvent, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit unit;
                 unit = Keyboard.setupHistoryButtons$lambda$0$1$0(Keyboard.this);
@@ -1060,7 +1029,6 @@ public final class Keyboard extends SAMPUIElement {
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit setupHistoryButtons$lambda$0$1$0(Keyboard keyboard) {
         int i = keyboard.currentHistoryIndex;
         if (i > -1) {
@@ -1072,15 +1040,14 @@ public final class Keyboard extends SAMPUIElement {
 
     private final void setupMargins() {
         final KeyboardLayoutBinding keyboardLayoutBinding = this.binding;
-        keyboardLayoutBinding.keyboardContainerRus.getRoot().postDelayed(new Runnable() { // from class: ru.mrlargha.commonui.elements.keyboard.inGameKeyboard.Keyboard$$ExternalSyntheticLambda22
-            @Override // java.lang.Runnable
+        keyboardLayoutBinding.keyboardContainerRus.getRoot().postDelayed(new Runnable() {
+            @Override
             public final void run() {
                 Keyboard.setupMargins$lambda$0$0(Keyboard.this, keyboardLayoutBinding);
             }
         }, 500L);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupMargins$lambda$0$0(Keyboard keyboard, KeyboardLayoutBinding keyboardLayoutBinding) {
         int width = keyboard.binding.keyboardContainerRus.spacerLeft.getWidth();
         int width2 = keyboard.binding.keyboardContainerRus.spacerRight.getWidth();
@@ -1108,8 +1075,8 @@ public final class Keyboard extends SAMPUIElement {
 
     private final void setupHistoryMainButton() {
         final KeyboardLayoutBinding keyboardLayoutBinding = this.binding;
-        keyboardLayoutBinding.bindersBtnContainer.setOnTouchListener(new View.OnTouchListener() { // from class: ru.mrlargha.commonui.elements.keyboard.inGameKeyboard.Keyboard$$ExternalSyntheticLambda11
-            @Override // android.view.View.OnTouchListener
+        keyboardLayoutBinding.bindersBtnContainer.setOnTouchListener(new View.OnTouchListener() {
+            @Override
             public final boolean onTouch(View view, MotionEvent motionEvent) {
                 boolean z;
                 z = Keyboard.setupHistoryMainButton$lambda$0$0(KeyboardLayoutBinding.this, this, view, motionEvent);
@@ -1118,14 +1085,13 @@ public final class Keyboard extends SAMPUIElement {
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final boolean setupHistoryMainButton$lambda$0$0(final KeyboardLayoutBinding keyboardLayoutBinding, final Keyboard keyboard, View view, MotionEvent motionEvent) {
         int action = motionEvent.getAction();
         if (action == 0) {
             keyboardLayoutBinding.bindersKeyBtn.onActionDown();
         } else if (action == 1) {
-            keyboardLayoutBinding.bindersBtnContainer.post(new Runnable() { // from class: ru.mrlargha.commonui.elements.keyboard.inGameKeyboard.Keyboard$$ExternalSyntheticLambda12
-                @Override // java.lang.Runnable
+            keyboardLayoutBinding.bindersBtnContainer.post(new Runnable() {
+                @Override
                 public final void run() {
                     Keyboard.setupHistoryMainButton$lambda$0$0$0(KeyboardLayoutBinding.this, keyboard);
                 }
@@ -1135,7 +1101,6 @@ public final class Keyboard extends SAMPUIElement {
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupHistoryMainButton$lambda$0$0$0(KeyboardLayoutBinding keyboardLayoutBinding, Keyboard keyboard) {
         keyboardLayoutBinding.bindersKeyBtn.onActionUp();
         if (!keyboard.bindersIsOpened) {
@@ -1165,8 +1130,8 @@ public final class Keyboard extends SAMPUIElement {
         if (action == 0) {
             keyboardButton.onActionDown();
             this.longClickTriggered = false;
-            Runnable runnable = new Runnable() { // from class: ru.mrlargha.commonui.elements.keyboard.inGameKeyboard.Keyboard$$ExternalSyntheticLambda5
-                @Override // java.lang.Runnable
+            Runnable runnable = new Runnable() {
+                @Override
                 public final void run() {
                     Keyboard.setupClickAnimLong$lambda$0(Keyboard.this, function02);
                 }
@@ -1198,8 +1163,7 @@ public final class Keyboard extends SAMPUIElement {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void setupClickAnimLong$lambda$0(Keyboard keyboard, Function0 function0) {
+    static final void setupClickAnimLong$lambda$0(Keyboard keyboard, Function0 function0) {
         keyboard.longClickTriggered = true;
         function0.invoke();
     }
@@ -1207,8 +1171,8 @@ public final class Keyboard extends SAMPUIElement {
     private final void setupOtherSymbolsKeyboard() {
         final KeyboardContainerOtherSymbolsBinding keyboardContainerOtherSymbolsBinding = this.binding.keyboardContainerOtherSymbols;
         for (final KeyboardButton keyboardButton : this.keyBoardBtnsOthersSymbols) {
-            keyboardButton.setOnTouchListener(new View.OnTouchListener() { // from class: ru.mrlargha.commonui.elements.keyboard.inGameKeyboard.Keyboard$$ExternalSyntheticLambda16
-                @Override // android.view.View.OnTouchListener
+            keyboardButton.setOnTouchListener(new View.OnTouchListener() {
+                @Override
                 public final boolean onTouch(View view, MotionEvent motionEvent) {
                     boolean z;
                     z = Keyboard.setupOtherSymbolsKeyboard$lambda$0$0$0(Keyboard.this, keyboardButton, keyboardContainerOtherSymbolsBinding, view, motionEvent);
@@ -1218,12 +1182,11 @@ public final class Keyboard extends SAMPUIElement {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final boolean setupOtherSymbolsKeyboard$lambda$0$0$0(final Keyboard keyboard, final KeyboardButton keyboardButton, final KeyboardContainerOtherSymbolsBinding keyboardContainerOtherSymbolsBinding, View view, MotionEvent motionEvent) {
         Intrinsics.checkNotNull(view, "null cannot be cast to non-null type com.arizona.common.ui.KeyboardButton");
         Intrinsics.checkNotNull(motionEvent);
-        keyboard.setupClickAnim((KeyboardButton) view, motionEvent, new Function0() { // from class: ru.mrlargha.commonui.elements.keyboard.inGameKeyboard.Keyboard$$ExternalSyntheticLambda32
-            @Override // kotlin.jvm.functions.Function0
+        keyboard.setupClickAnim((KeyboardButton) view, motionEvent, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit unit;
                 unit = Keyboard.setupOtherSymbolsKeyboard$lambda$0$0$0$0(KeyboardButton.this, keyboardContainerOtherSymbolsBinding, keyboard);
@@ -1233,7 +1196,6 @@ public final class Keyboard extends SAMPUIElement {
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit setupOtherSymbolsKeyboard$lambda$0$0$0$0(KeyboardButton keyboardButton, KeyboardContainerOtherSymbolsBinding keyboardContainerOtherSymbolsBinding, Keyboard keyboard) {
         int id = keyboardButton.getId();
         if (id == keyboardContainerOtherSymbolsBinding.oneButtonKey.getId()) {
@@ -1379,8 +1341,8 @@ public final class Keyboard extends SAMPUIElement {
     private final void setupSymbolsKeyboard() {
         final KeyboardContainerSymbolsBinding keyboardContainerSymbolsBinding = this.binding.keyboardContainerSymbols;
         for (final KeyboardButton keyboardButton : this.keyBoardBtnsSymbols) {
-            keyboardButton.setOnTouchListener(new View.OnTouchListener() { // from class: ru.mrlargha.commonui.elements.keyboard.inGameKeyboard.Keyboard$$ExternalSyntheticLambda31
-                @Override // android.view.View.OnTouchListener
+            keyboardButton.setOnTouchListener(new View.OnTouchListener() {
+                @Override
                 public final boolean onTouch(View view, MotionEvent motionEvent) {
                     boolean z;
                     z = Keyboard.setupSymbolsKeyboard$lambda$0$0$0(Keyboard.this, keyboardButton, keyboardContainerSymbolsBinding, view, motionEvent);
@@ -1390,12 +1352,11 @@ public final class Keyboard extends SAMPUIElement {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final boolean setupSymbolsKeyboard$lambda$0$0$0(final Keyboard keyboard, final KeyboardButton keyboardButton, final KeyboardContainerSymbolsBinding keyboardContainerSymbolsBinding, View view, MotionEvent motionEvent) {
         Intrinsics.checkNotNull(view, "null cannot be cast to non-null type com.arizona.common.ui.KeyboardButton");
         Intrinsics.checkNotNull(motionEvent);
-        keyboard.setupClickAnim((KeyboardButton) view, motionEvent, new Function0() { // from class: ru.mrlargha.commonui.elements.keyboard.inGameKeyboard.Keyboard$$ExternalSyntheticLambda27
-            @Override // kotlin.jvm.functions.Function0
+        keyboard.setupClickAnim((KeyboardButton) view, motionEvent, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit unit;
                 unit = Keyboard.setupSymbolsKeyboard$lambda$0$0$0$0(KeyboardButton.this, keyboardContainerSymbolsBinding, keyboard);
@@ -1405,7 +1366,6 @@ public final class Keyboard extends SAMPUIElement {
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit setupSymbolsKeyboard$lambda$0$0$0$0(KeyboardButton keyboardButton, KeyboardContainerSymbolsBinding keyboardContainerSymbolsBinding, Keyboard keyboard) {
         int id = keyboardButton.getId();
         if (id == keyboardContainerSymbolsBinding.oneButtonKey.getId()) {
@@ -1567,8 +1527,8 @@ public final class Keyboard extends SAMPUIElement {
     private final void setupEngKeyboard() {
         final KeyboardContainerEngBinding keyboardContainerEngBinding = this.binding.keyboardContainerEng;
         for (KeyboardButton keyboardButton : this.keyBoardBtnsEng) {
-            keyboardButton.setOnTouchListener(new View.OnTouchListener() { // from class: ru.mrlargha.commonui.elements.keyboard.inGameKeyboard.Keyboard$$ExternalSyntheticLambda21
-                @Override // android.view.View.OnTouchListener
+            keyboardButton.setOnTouchListener(new View.OnTouchListener() {
+                @Override
                 public final boolean onTouch(View view, MotionEvent motionEvent) {
                     boolean z;
                     z = Keyboard.setupEngKeyboard$lambda$0$0$0(Keyboard.this, keyboardContainerEngBinding, view, motionEvent);
@@ -1578,12 +1538,11 @@ public final class Keyboard extends SAMPUIElement {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final boolean setupEngKeyboard$lambda$0$0$0(final Keyboard keyboard, final KeyboardContainerEngBinding keyboardContainerEngBinding, final View view, MotionEvent motionEvent) {
         Intrinsics.checkNotNull(view, "null cannot be cast to non-null type com.arizona.common.ui.KeyboardButton");
         Intrinsics.checkNotNull(motionEvent);
-        keyboard.setupClickAnim((KeyboardButton) view, motionEvent, new Function0() { // from class: ru.mrlargha.commonui.elements.keyboard.inGameKeyboard.Keyboard$$ExternalSyntheticLambda8
-            @Override // kotlin.jvm.functions.Function0
+        keyboard.setupClickAnim((KeyboardButton) view, motionEvent, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit unit;
                 unit = Keyboard.setupEngKeyboard$lambda$0$0$0$0(view, keyboardContainerEngBinding, keyboard);
@@ -1593,7 +1552,6 @@ public final class Keyboard extends SAMPUIElement {
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit setupEngKeyboard$lambda$0$0$0$0(View view, KeyboardContainerEngBinding keyboardContainerEngBinding, Keyboard keyboard) {
         int id = ((KeyboardButton) view).getId();
         if (id == keyboardContainerEngBinding.qButtonKey.getId()) {
@@ -1787,16 +1745,16 @@ public final class Keyboard extends SAMPUIElement {
     private final void setupRusKeyboard() {
         final KeyboardContainerRusBinding keyboardContainerRusBinding = this.binding.keyboardContainerRus;
         for (KeyboardButton keyboardButton : this.keyBoardBtnsRus) {
-            keyboardButton.setOnTouchListener(new View.OnTouchListener() { // from class: ru.mrlargha.commonui.elements.keyboard.inGameKeyboard.Keyboard$$ExternalSyntheticLambda25
-                @Override // android.view.View.OnTouchListener
+            keyboardButton.setOnTouchListener(new View.OnTouchListener() {
+                @Override
                 public final boolean onTouch(View view, MotionEvent motionEvent) {
                     boolean z;
                     z = Keyboard.setupRusKeyboard$lambda$0$0$0(Keyboard.this, keyboardContainerRusBinding, view, motionEvent);
                     return z;
                 }
             });
-            keyboardContainerRusBinding.eButtonKey.setOnTouchListener(new View.OnTouchListener() { // from class: ru.mrlargha.commonui.elements.keyboard.inGameKeyboard.Keyboard$$ExternalSyntheticLambda26
-                @Override // android.view.View.OnTouchListener
+            keyboardContainerRusBinding.eButtonKey.setOnTouchListener(new View.OnTouchListener() {
+                @Override
                 public final boolean onTouch(View view, MotionEvent motionEvent) {
                     boolean z;
                     z = Keyboard.setupRusKeyboard$lambda$0$0$1(Keyboard.this, keyboardContainerRusBinding, view, motionEvent);
@@ -1806,12 +1764,11 @@ public final class Keyboard extends SAMPUIElement {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final boolean setupRusKeyboard$lambda$0$0$0(final Keyboard keyboard, final KeyboardContainerRusBinding keyboardContainerRusBinding, final View view, MotionEvent motionEvent) {
         Intrinsics.checkNotNull(view, "null cannot be cast to non-null type com.arizona.common.ui.KeyboardButton");
         Intrinsics.checkNotNull(motionEvent);
-        return keyboard.setupClickAnim((KeyboardButton) view, motionEvent, new Function0() { // from class: ru.mrlargha.commonui.elements.keyboard.inGameKeyboard.Keyboard$$ExternalSyntheticLambda7
-            @Override // kotlin.jvm.functions.Function0
+        return keyboard.setupClickAnim((KeyboardButton) view, motionEvent, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit unit;
                 unit = Keyboard.setupRusKeyboard$lambda$0$0$0$0(view, keyboardContainerRusBinding, keyboard);
@@ -1820,7 +1777,6 @@ public final class Keyboard extends SAMPUIElement {
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit setupRusKeyboard$lambda$0$0$0$0(View view, KeyboardContainerRusBinding keyboardContainerRusBinding, Keyboard keyboard) {
         int id = ((KeyboardButton) view).getId();
         if (id == keyboardContainerRusBinding.jButtonKey.getId()) {
@@ -1971,19 +1927,18 @@ public final class Keyboard extends SAMPUIElement {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final boolean setupRusKeyboard$lambda$0$0$1(final Keyboard keyboard, final KeyboardContainerRusBinding keyboardContainerRusBinding, View view, MotionEvent motionEvent) {
         Intrinsics.checkNotNull(view, "null cannot be cast to non-null type com.arizona.common.ui.KeyboardButton");
         Intrinsics.checkNotNull(motionEvent);
-        return keyboard.setupClickAnimLong((KeyboardButton) view, motionEvent, new Function0() { // from class: ru.mrlargha.commonui.elements.keyboard.inGameKeyboard.Keyboard$$ExternalSyntheticLambda28
-            @Override // kotlin.jvm.functions.Function0
+        return keyboard.setupClickAnimLong((KeyboardButton) view, motionEvent, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit unit;
                 unit = Keyboard.setupRusKeyboard$lambda$0$0$1$0(Keyboard.this, keyboardContainerRusBinding);
                 return unit;
             }
-        }, new Function0() { // from class: ru.mrlargha.commonui.elements.keyboard.inGameKeyboard.Keyboard$$ExternalSyntheticLambda29
-            @Override // kotlin.jvm.functions.Function0
+        }, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit unit;
                 unit = Keyboard.setupRusKeyboard$lambda$0$0$1$1(Keyboard.this, keyboardContainerRusBinding);
@@ -1992,7 +1947,6 @@ public final class Keyboard extends SAMPUIElement {
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit setupRusKeyboard$lambda$0$0$1$0(Keyboard keyboard, KeyboardContainerRusBinding keyboardContainerRusBinding) {
         KeyboardButton eButtonKey = keyboardContainerRusBinding.eButtonKey;
         Intrinsics.checkNotNullExpressionValue(eButtonKey, "eButtonKey");
@@ -2000,7 +1954,6 @@ public final class Keyboard extends SAMPUIElement {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit setupRusKeyboard$lambda$0$0$1$1(Keyboard keyboard, KeyboardContainerRusBinding keyboardContainerRusBinding) {
         KeyboardButton eButtonKey = keyboardContainerRusBinding.eButtonKey;
         Intrinsics.checkNotNullExpressionValue(eButtonKey, "eButtonKey");
@@ -2011,24 +1964,42 @@ public final class Keyboard extends SAMPUIElement {
     private final void setupKeyboardButtons() {
         KeyboardLayoutBinding keyboardLayoutBinding = this.binding;
         keyboardLayoutBinding.mainInputEt.setShowSoftInputOnFocus(false);
-        keyboardLayoutBinding.mainInputEt.setOnTouchListener(new View.OnTouchListener() { // from class: ru.mrlargha.commonui.elements.keyboard.inGameKeyboard.Keyboard$$ExternalSyntheticLambda18
-            @Override // android.view.View.OnTouchListener
-            public final boolean onTouch(View view, MotionEvent motionEvent) {
+        keyboardLayoutBinding.mainInputEt.setOnKeyListener(new View.OnKeyListener() {
+            @Override
+            public final boolean onKey(View view, int i, KeyEvent keyEvent) {
                 boolean z;
-                z = Keyboard.setupKeyboardButtons$lambda$0$0(Keyboard.this, view, motionEvent);
+                z = Keyboard.setupKeyboardButtons$lambda$0$0(Keyboard.this, view, i, keyEvent);
                 return z;
             }
         });
-        keyboardLayoutBinding.clearText.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.keyboard.inGameKeyboard.Keyboard$$ExternalSyntheticLambda19
-            @Override // android.view.View.OnClickListener
+        keyboardLayoutBinding.mainInputEt.setOnTouchListener(new View.OnTouchListener() {
+            @Override
+            public final boolean onTouch(View view, MotionEvent motionEvent) {
+                boolean z;
+                z = Keyboard.setupKeyboardButtons$lambda$0$1(Keyboard.this, view, motionEvent);
+                return z;
+            }
+        });
+        keyboardLayoutBinding.clearText.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 Keyboard.this.removeTextAll();
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    public static final boolean setupKeyboardButtons$lambda$0$0(Keyboard keyboard, View view, MotionEvent motionEvent) {
+    public static final boolean setupKeyboardButtons$lambda$0$0(Keyboard keyboard, View view, int i, KeyEvent keyEvent) {
+        if ((i == 66 || i == 160) && !keyEvent.isShiftPressed()) {
+            if (keyEvent.getAction() == 0 && keyEvent.getRepeatCount() == 0) {
+                keyboard.sendCommand();
+                return true;
+            }
+            return true;
+        }
+        return false;
+    }
+
+    public static final boolean setupKeyboardButtons$lambda$0$1(Keyboard keyboard, View view, MotionEvent motionEvent) {
         SAMPUIElement.Companion.hideKeyboard(keyboard.getTargetActivity());
         return false;
     }
@@ -2103,8 +2074,8 @@ public final class Keyboard extends SAMPUIElement {
                     arrayList2.add(obj2);
                 }
             }
-            List<EmojiSpanRange> sortedWith = CollectionsKt.sortedWith(arrayList2, new Comparator() { // from class: ru.mrlargha.commonui.elements.keyboard.inGameKeyboard.Keyboard$toChatSendText$$inlined$sortedBy$1
-                @Override // java.util.Comparator
+            List<EmojiSpanRange> sortedWith = CollectionsKt.sortedWith(arrayList2, new Comparator() {
+                @Override
                 public final int compare(T t, T t2) {
                     return ComparisonsKt.compareValues(Integer.valueOf(((Keyboard.EmojiSpanRange) t).getStart()), Integer.valueOf(((Keyboard.EmojiSpanRange) t2).getStart()));
                 }
@@ -2151,7 +2122,6 @@ public final class Keyboard extends SAMPUIElement {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void removeTextAll() {
         KeyboardInputListener keyboardInputListener;
         if (!this.isEnabledType && (keyboardInputListener = this.inputListener) != null) {
@@ -2345,14 +2315,10 @@ public final class Keyboard extends SAMPUIElement {
         this.bindersAdapter.notifyItemChanged(i);
     }
 
-    /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-    /* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-    /* compiled from: Keyboard.kt */
     @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u000b\b\u0086\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\u0011\b\u0002\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007j\u0002\b\bj\u0002\b\tj\u0002\b\nj\u0002\b\u000bj\u0002\b\fj\u0002\b\r¨\u0006\u000e"}, d2 = {"Lru/mrlargha/commonui/elements/keyboard/inGameKeyboard/Keyboard$ChatType;", "", "commandText", "", "<init>", "(Ljava/lang/String;ILjava/lang/String;)V", "getCommandText", "()Ljava/lang/String;", "RP", "NON_RP", "ORG", "FAMILY", "WORK", "VIP", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class ChatType {
-        private static final /* synthetic */ EnumEntries $ENTRIES;
-        private static final /* synthetic */ ChatType[] $VALUES;
+        private static final EnumEntries $ENTRIES;
+        private static final ChatType[] $VALUES;
         private final String commandText;
         public static final ChatType RP = new ChatType("RP", 0, "");
         public static final ChatType NON_RP = new ChatType("NON_RP", 1, "/b");
@@ -2361,7 +2327,7 @@ public final class Keyboard extends SAMPUIElement {
         public static final ChatType WORK = new ChatType("WORK", 4, "/j");
         public static final ChatType VIP = new ChatType("VIP", 5, "/vr");
 
-        private static final /* synthetic */ ChatType[] $values() {
+        private static final ChatType[] $values() {
             return new ChatType[]{RP, NON_RP, ORG, FAMILY, WORK, VIP};
         }
 
@@ -2392,19 +2358,15 @@ public final class Keyboard extends SAMPUIElement {
         }
     }
 
-    /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-    /* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-    /* compiled from: Keyboard.kt */
     @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\b\u0006\b\u0086\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003j\u0002\b\u0004j\u0002\b\u0005j\u0002\b\u0006¨\u0006\u0007"}, d2 = {"Lru/mrlargha/commonui/elements/keyboard/inGameKeyboard/Keyboard$ShiftType;", "", "<init>", "(Ljava/lang/String;I)V", "LOWER", "UPPER", "ONCE", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class ShiftType {
-        private static final /* synthetic */ EnumEntries $ENTRIES;
-        private static final /* synthetic */ ShiftType[] $VALUES;
+        private static final EnumEntries $ENTRIES;
+        private static final ShiftType[] $VALUES;
         public static final ShiftType LOWER = new ShiftType("LOWER", 0);
         public static final ShiftType UPPER = new ShiftType("UPPER", 1);
         public static final ShiftType ONCE = new ShiftType("ONCE", 2);
 
-        private static final /* synthetic */ ShiftType[] $values() {
+        private static final ShiftType[] $values() {
             return new ShiftType[]{LOWER, UPPER, ONCE};
         }
 
@@ -2430,9 +2392,7 @@ public final class Keyboard extends SAMPUIElement {
         }
     }
 
-    /* compiled from: Keyboard.kt */
     @Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\f\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0005\bf\u0018\u00002\u00020\u0001J\u0010\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u0005H&J\u0010\u0010\u0006\u001a\u00020\u00032\u0006\u0010\u0007\u001a\u00020\bH\u0016J\b\u0010\t\u001a\u00020\u0003H&J\b\u0010\n\u001a\u00020\u0003H&J\b\u0010\u000b\u001a\u00020\u0003H&J\u0010\u0010\f\u001a\u00020\u00032\u0006\u0010\u0007\u001a\u00020\bH\u0016¨\u0006\rÀ\u0006\u0003"}, d2 = {"Lru/mrlargha/commonui/elements/keyboard/inGameKeyboard/Keyboard$KeyboardInputListener;", "", "onSymbolInput", "", "symbol", "", "onTextInput", "text", "", "onTextRemove", "onTextRemoveAll", "onSend", "onSendText", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public interface KeyboardInputListener {
         void onSend();
 
@@ -2446,9 +2406,7 @@ public final class Keyboard extends SAMPUIElement {
 
         void onTextRemoveAll();
 
-        /* compiled from: Keyboard.kt */
         @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes6.dex */
         public static final class DefaultImpls {
             @Deprecated
             public static void onTextInput(KeyboardInputListener keyboardInputListener, String text) {
@@ -2472,20 +2430,18 @@ public final class Keyboard extends SAMPUIElement {
         }
     }
 
-    /* compiled from: Keyboard.kt */
     @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\"\n\u0002\u0018\u0002\n\u0002\b\u0003\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0018\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\tH\u0016R\u001a\u0010\n\u001a\b\u0012\u0004\u0012\u00020\f0\u000bX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000e¨\u0006\u000f"}, d2 = {"Lru/mrlargha/commonui/elements/keyboard/inGameKeyboard/Keyboard$Spawner;", "Lru/mrlargha/commonui/core/UIElementAbstractSpawner;", "<init>", "()V", "create", "Lru/mrlargha/commonui/core/SAMPUIElement;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "correctIds", "", "Lru/mrlargha/commonui/core/UIElementID;", "getCorrectIds", "()Ljava/util/Set;", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Spawner extends UIElementAbstractSpawner {
         private final Set<UIElementID> correctIds = SetsKt.setOf(UIElementID.IN_GAME_KEYBOARD);
 
-        @Override // ru.mrlargha.commonui.core.UIElementAbstractSpawner
+        @Override
         public SAMPUIElement create(Activity targetActivity, int i) {
             Intrinsics.checkNotNullParameter(targetActivity, "targetActivity");
             Log.d("Spawner", "Keyboard Spawn");
             return new Keyboard(targetActivity, i);
         }
 
-        @Override // ru.mrlargha.commonui.core.UIElementAbstractSpawner
+        @Override
         public Set<UIElementID> getCorrectIds() {
             return this.correctIds;
         }

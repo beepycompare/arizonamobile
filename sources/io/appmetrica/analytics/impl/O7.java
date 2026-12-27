@@ -1,13 +1,10 @@
 package io.appmetrica.analytics.impl;
-/* loaded from: classes5.dex */
 public final class O7 {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final long f702a;
+    public final long f701a;
     public final int b;
 
     public O7(long j, int i) {
-        this.f702a = j;
+        this.f701a = j;
         this.b = i;
     }
 
@@ -17,16 +14,16 @@ public final class O7 {
         }
         if (obj instanceof O7) {
             O7 o7 = (O7) obj;
-            return this.f702a == o7.f702a && this.b == o7.b;
+            return this.f701a == o7.f701a && this.b == o7.b;
         }
         return false;
     }
 
     public final int hashCode() {
-        return Integer.hashCode(this.b) + (Long.hashCode(this.f702a) * 31);
+        return Integer.hashCode(this.b) + (Long.hashCode(this.f701a) * 31);
     }
 
     public final String toString() {
-        return "DecimalProtoModel(mantissa=" + this.f702a + ", exponent=" + this.b + ')';
+        return "DecimalProtoModel(mantissa=" + this.f701a + ", exponent=" + this.b + ')';
     }
 }

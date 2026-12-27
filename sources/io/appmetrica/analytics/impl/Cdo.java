@@ -2,20 +2,18 @@ package io.appmetrica.analytics.impl;
 
 import android.os.Looper;
 import java.util.Map;
-/* renamed from: io.appmetrica.analytics.impl.do  reason: invalid class name */
-/* loaded from: classes5.dex */
-public final class Cdo implements InterfaceC0253fo {
-    @Override // io.appmetrica.analytics.impl.InterfaceC0253fo
+public final class Cdo implements InterfaceC0254fo {
+    @Override
     public final Thread a() {
         return Looper.getMainLooper().getThread();
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0253fo
+    @Override
     public final StackTraceElement[] b() {
         return null;
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0253fo
+    @Override
     public final Map c() {
         return Thread.getAllStackTraces();
     }

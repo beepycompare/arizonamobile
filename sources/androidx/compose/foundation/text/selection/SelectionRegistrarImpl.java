@@ -25,9 +25,7 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function4;
 import kotlin.jvm.functions.Function6;
 import kotlin.jvm.internal.DefaultConstructorMarker;
-/* compiled from: SelectionRegistrarImpl.kt */
 @Metadata(d1 = {"\u0000\u0086\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\u0004\n\u0002\u0010\u000b\n\u0002\b\u0005\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0018\u0002\n\u0002\b \b\u0001\u0018\u0000 f2\u00020\u0001:\u0001fB\u0011\b\u0002\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005B\t\b\u0016¢\u0006\u0004\b\u0004\u0010\u0006J\u0010\u0010N\u001a\u00020\u000f2\u0006\u0010O\u001a\u00020\u000fH\u0016J\u0010\u0010P\u001a\u00020 2\u0006\u0010O\u001a\u00020\u000fH\u0016J\b\u0010Q\u001a\u00020\u0003H\u0016J\u0014\u0010R\u001a\b\u0012\u0004\u0012\u00020\u000f0\u00112\u0006\u0010S\u001a\u00020'J\u0010\u0010T\u001a\u00020 2\u0006\u0010U\u001a\u00020\u0003H\u0016J/\u0010V\u001a\u00020 2\u0006\u0010W\u001a\u00020'2\u0006\u0010X\u001a\u00020(2\u0006\u0010Y\u001a\u00020)2\u0006\u0010Z\u001a\u00020\bH\u0016¢\u0006\u0004\b[\u0010\\J\u0018\u0010]\u001a\u00020 2\u0006\u0010U\u001a\u00020\u00032\u0006\u0010Z\u001a\u00020\bH\u0016J?\u0010^\u001a\u00020\b2\u0006\u0010W\u001a\u00020'2\u0006\u0010_\u001a\u00020(2\u0006\u0010`\u001a\u00020(2\u0006\u0010a\u001a\u00020\b2\u0006\u0010Y\u001a\u00020)2\u0006\u0010Z\u001a\u00020\bH\u0016¢\u0006\u0004\bb\u0010cJ\b\u0010d\u001a\u00020 H\u0016J\u0010\u0010e\u001a\u00020 2\u0006\u0010U\u001a\u00020\u0003H\u0016R\u001a\u0010\u0007\u001a\u00020\bX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\t\u0010\n\"\u0004\b\u000b\u0010\fR\u0014\u0010\r\u001a\b\u0012\u0004\u0012\u00020\u000f0\u000eX\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\u0010\u001a\b\u0012\u0004\u0012\u00020\u000f0\u00118@X\u0080\u0004¢\u0006\u0006\u001a\u0004\b\u0012\u0010\u0013R\u0014\u0010\u0014\u001a\b\u0012\u0004\u0012\u00020\u000f0\u0015X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\u0016\u001a\b\u0012\u0004\u0012\u00020\u000f0\u00178@X\u0080\u0004¢\u0006\u0006\u001a\u0004\b\u0018\u0010\u0019R\u0014\u0010\u001a\u001a\u00060\u001bj\u0002`\u001cX\u0082\u000e¢\u0006\u0004\n\u0002\u0010\u001dR(\u0010\u001e\u001a\u0010\u0012\u0004\u0012\u00020\u0003\u0012\u0004\u0012\u00020 \u0018\u00010\u001fX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b!\u0010\"\"\u0004\b#\u0010$R:\u0010%\u001a\"\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020'\u0012\u0004\u0012\u00020(\u0012\u0004\u0012\u00020)\u0012\u0004\u0012\u00020 \u0018\u00010&X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b*\u0010+\"\u0004\b,\u0010-R.\u0010.\u001a\u0016\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020\u0003\u0012\u0004\u0012\u00020 \u0018\u00010/X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b0\u00101\"\u0004\b2\u00103RF\u00104\u001a.\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020'\u0012\u0004\u0012\u00020(\u0012\u0004\u0012\u00020(\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020)\u0012\u0004\u0012\u00020\b\u0018\u000105X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b6\u00107\"\u0004\b8\u00109R\"\u0010:\u001a\n\u0012\u0004\u0012\u00020 \u0018\u00010;X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b<\u0010=\"\u0004\b>\u0010?R(\u0010@\u001a\u0010\u0012\u0004\u0012\u00020\u0003\u0012\u0004\u0012\u00020 \u0018\u00010\u001fX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bA\u0010\"\"\u0004\bB\u0010$R(\u0010C\u001a\u0010\u0012\u0004\u0012\u00020\u0003\u0012\u0004\u0012\u00020 \u0018\u00010\u001fX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bD\u0010\"\"\u0004\bE\u0010$R7\u0010H\u001a\b\u0012\u0004\u0012\u00020G0\u00172\f\u0010F\u001a\b\u0012\u0004\u0012\u00020G0\u00178V@VX\u0096\u008e\u0002¢\u0006\u0012\n\u0004\bL\u0010M\u001a\u0004\bI\u0010\u0019\"\u0004\bJ\u0010K¨\u0006g"}, d2 = {"Landroidx/compose/foundation/text/selection/SelectionRegistrarImpl;", "Landroidx/compose/foundation/text/selection/SelectionRegistrar;", "initialIncrementId", "", "<init>", "(J)V", "()V", "sorted", "", "getSorted$foundation", "()Z", "setSorted$foundation", "(Z)V", "_selectables", "", "Landroidx/compose/foundation/text/selection/Selectable;", "selectables", "", "getSelectables$foundation", "()Ljava/util/List;", "_selectableMap", "Landroidx/collection/MutableLongObjectMap;", "selectableMap", "Landroidx/collection/LongObjectMap;", "getSelectableMap$foundation", "()Landroidx/collection/LongObjectMap;", "incrementId", "Ljava/util/concurrent/atomic/AtomicLong;", "Landroidx/compose/foundation/AtomicLong;", "Ljava/util/concurrent/atomic/AtomicLong;", "onPositionChangeCallback", "Lkotlin/Function1;", "", "getOnPositionChangeCallback$foundation", "()Lkotlin/jvm/functions/Function1;", "setOnPositionChangeCallback$foundation", "(Lkotlin/jvm/functions/Function1;)V", "onSelectionUpdateStartCallback", "Lkotlin/Function4;", "Landroidx/compose/ui/layout/LayoutCoordinates;", "Landroidx/compose/ui/geometry/Offset;", "Landroidx/compose/foundation/text/selection/SelectionAdjustment;", "getOnSelectionUpdateStartCallback$foundation", "()Lkotlin/jvm/functions/Function4;", "setOnSelectionUpdateStartCallback$foundation", "(Lkotlin/jvm/functions/Function4;)V", "onSelectionUpdateSelectAll", "Lkotlin/Function2;", "getOnSelectionUpdateSelectAll$foundation", "()Lkotlin/jvm/functions/Function2;", "setOnSelectionUpdateSelectAll$foundation", "(Lkotlin/jvm/functions/Function2;)V", "onSelectionUpdateCallback", "Lkotlin/Function6;", "getOnSelectionUpdateCallback$foundation", "()Lkotlin/jvm/functions/Function6;", "setOnSelectionUpdateCallback$foundation", "(Lkotlin/jvm/functions/Function6;)V", "onSelectionUpdateEndCallback", "Lkotlin/Function0;", "getOnSelectionUpdateEndCallback$foundation", "()Lkotlin/jvm/functions/Function0;", "setOnSelectionUpdateEndCallback$foundation", "(Lkotlin/jvm/functions/Function0;)V", "onSelectableChangeCallback", "getOnSelectableChangeCallback$foundation", "setOnSelectableChangeCallback$foundation", "afterSelectableUnsubscribe", "getAfterSelectableUnsubscribe$foundation", "setAfterSelectableUnsubscribe$foundation", "<set-?>", "Landroidx/compose/foundation/text/selection/Selection;", "subselections", "getSubselections", "setSubselections", "(Landroidx/collection/LongObjectMap;)V", "subselections$delegate", "Landroidx/compose/runtime/MutableState;", "subscribe", "selectable", "unsubscribe", "nextSelectableId", "sort", "containerLayoutCoordinates", "notifyPositionChange", "selectableId", "notifySelectionUpdateStart", "layoutCoordinates", "startPosition", "adjustment", "isInTouchMode", "notifySelectionUpdateStart-ubNVwUQ", "(Landroidx/compose/ui/layout/LayoutCoordinates;JLandroidx/compose/foundation/text/selection/SelectionAdjustment;Z)V", "notifySelectionUpdateSelectAll", "notifySelectionUpdate", "newPosition", "previousPosition", "isStartHandle", "notifySelectionUpdate-njBpvok", "(Landroidx/compose/ui/layout/LayoutCoordinates;JJZLandroidx/compose/foundation/text/selection/SelectionAdjustment;Z)Z", "notifySelectionUpdateEnd", "notifySelectableChange", "Companion", "foundation"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class SelectionRegistrarImpl implements SelectionRegistrar {
     private final MutableLongObjectMap<Selectable> _selectableMap;
     private final List<Selectable> _selectables;
@@ -43,16 +41,16 @@ public final class SelectionRegistrarImpl implements SelectionRegistrar {
     private final MutableState subselections$delegate;
     public static final Companion Companion = new Companion(null);
     public static final int $stable = 8;
-    private static final Saver<SelectionRegistrarImpl, Long> Saver = SaverKt.Saver(new Function2() { // from class: androidx.compose.foundation.text.selection.SelectionRegistrarImpl$$ExternalSyntheticLambda0
-        @Override // kotlin.jvm.functions.Function2
+    private static final Saver<SelectionRegistrarImpl, Long> Saver = SaverKt.Saver(new Function2() {
+        @Override
         public final Object invoke(Object obj, Object obj2) {
             Long valueOf;
             SaverScope saverScope = (SaverScope) obj;
             valueOf = Long.valueOf(((SelectionRegistrarImpl) obj2).incrementId.get());
             return valueOf;
         }
-    }, new Function1() { // from class: androidx.compose.foundation.text.selection.SelectionRegistrarImpl$$ExternalSyntheticLambda1
-        @Override // kotlin.jvm.functions.Function1
+    }, new Function1() {
+        @Override
         public final Object invoke(Object obj) {
             return SelectionRegistrarImpl.Saver$lambda$1(((Long) obj).longValue());
         }
@@ -67,11 +65,9 @@ public final class SelectionRegistrarImpl implements SelectionRegistrar {
         this.subselections$delegate = mutableStateOf$default;
     }
 
-    /* compiled from: SelectionRegistrarImpl.kt */
     @Metadata(d1 = {"\u0000\u001c\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\t\n\u0002\b\u0003\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u001d\u0010\u0004\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u00070\u0005¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\t¨\u0006\n"}, d2 = {"Landroidx/compose/foundation/text/selection/SelectionRegistrarImpl$Companion;", "", "<init>", "()V", "Saver", "Landroidx/compose/runtime/saveable/Saver;", "Landroidx/compose/foundation/text/selection/SelectionRegistrarImpl;", "", "getSaver", "()Landroidx/compose/runtime/saveable/Saver;", "foundation"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
@@ -83,8 +79,7 @@ public final class SelectionRegistrarImpl implements SelectionRegistrar {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final SelectionRegistrarImpl Saver$lambda$1(long j) {
+    static final SelectionRegistrarImpl Saver$lambda$1(long j) {
         return new SelectionRegistrarImpl(j);
     }
 
@@ -164,7 +159,7 @@ public final class SelectionRegistrarImpl implements SelectionRegistrar {
         this.afterSelectableUnsubscribe = function1;
     }
 
-    @Override // androidx.compose.foundation.text.selection.SelectionRegistrar
+    @Override
     public LongObjectMap<Selection> getSubselections() {
         return (LongObjectMap) this.subselections$delegate.getValue();
     }
@@ -173,7 +168,7 @@ public final class SelectionRegistrarImpl implements SelectionRegistrar {
         this.subselections$delegate.setValue(longObjectMap);
     }
 
-    @Override // androidx.compose.foundation.text.selection.SelectionRegistrar
+    @Override
     public Selectable subscribe(Selectable selectable) {
         if (!(selectable.getSelectableId() != 0)) {
             InlineClassHelperKt.throwIllegalArgumentException("The selectable contains an invalid id: " + selectable.getSelectableId());
@@ -187,7 +182,7 @@ public final class SelectionRegistrarImpl implements SelectionRegistrar {
         return selectable;
     }
 
-    @Override // androidx.compose.foundation.text.selection.SelectionRegistrar
+    @Override
     public void unsubscribe(Selectable selectable) {
         if (this._selectableMap.containsKey(selectable.getSelectableId())) {
             this._selectables.remove(selectable);
@@ -199,7 +194,7 @@ public final class SelectionRegistrarImpl implements SelectionRegistrar {
         }
     }
 
-    @Override // androidx.compose.foundation.text.selection.SelectionRegistrar
+    @Override
     public long nextSelectableId() {
         long andIncrement = this.incrementId.getAndIncrement();
         while (andIncrement == 0) {
@@ -211,14 +206,14 @@ public final class SelectionRegistrarImpl implements SelectionRegistrar {
     public final List<Selectable> sort(final LayoutCoordinates layoutCoordinates) {
         if (!this.sorted) {
             List<Selectable> list = this._selectables;
-            final Function2 function2 = new Function2() { // from class: androidx.compose.foundation.text.selection.SelectionRegistrarImpl$$ExternalSyntheticLambda2
-                @Override // kotlin.jvm.functions.Function2
+            final Function2 function2 = new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return Integer.valueOf(SelectionRegistrarImpl.sort$lambda$0(LayoutCoordinates.this, (Selectable) obj, (Selectable) obj2));
                 }
             };
-            CollectionsKt.sortWith(list, new Comparator() { // from class: androidx.compose.foundation.text.selection.SelectionRegistrarImpl$$ExternalSyntheticLambda3
-                @Override // java.util.Comparator
+            CollectionsKt.sortWith(list, new Comparator() {
+                @Override
                 public final int compare(Object obj, Object obj2) {
                     int intValue;
                     intValue = ((Number) Function2.this.invoke(obj, obj2)).intValue();
@@ -230,8 +225,7 @@ public final class SelectionRegistrarImpl implements SelectionRegistrar {
         return getSelectables$foundation();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final int sort$lambda$0(LayoutCoordinates layoutCoordinates, Selectable selectable, Selectable selectable2) {
+    static final int sort$lambda$0(LayoutCoordinates layoutCoordinates, Selectable selectable, Selectable selectable2) {
         long m5119getZeroF1C5BW0;
         long m5119getZeroF1C5BW02;
         long m5119getZeroF1C5BW03;
@@ -265,7 +259,7 @@ public final class SelectionRegistrarImpl implements SelectionRegistrar {
         return ComparisonsKt.compareValues(Float.valueOf(Float.intBitsToFloat((int) (j & 4294967295L))), Float.valueOf(Float.intBitsToFloat((int) (j3 & 4294967295L))));
     }
 
-    @Override // androidx.compose.foundation.text.selection.SelectionRegistrar
+    @Override
     public void notifyPositionChange(long j) {
         this.sorted = false;
         Function1<? super Long, Unit> function1 = this.onPositionChangeCallback;
@@ -274,8 +268,7 @@ public final class SelectionRegistrarImpl implements SelectionRegistrar {
         }
     }
 
-    @Override // androidx.compose.foundation.text.selection.SelectionRegistrar
-    /* renamed from: notifySelectionUpdateStart-ubNVwUQ */
+    @Override
     public void mo2089notifySelectionUpdateStartubNVwUQ(LayoutCoordinates layoutCoordinates, long j, SelectionAdjustment selectionAdjustment, boolean z) {
         Function4<? super Boolean, ? super LayoutCoordinates, ? super Offset, ? super SelectionAdjustment, Unit> function4 = this.onSelectionUpdateStartCallback;
         if (function4 != null) {
@@ -283,7 +276,7 @@ public final class SelectionRegistrarImpl implements SelectionRegistrar {
         }
     }
 
-    @Override // androidx.compose.foundation.text.selection.SelectionRegistrar
+    @Override
     public void notifySelectionUpdateSelectAll(long j, boolean z) {
         Function2<? super Boolean, ? super Long, Unit> function2 = this.onSelectionUpdateSelectAll;
         if (function2 != null) {
@@ -291,8 +284,7 @@ public final class SelectionRegistrarImpl implements SelectionRegistrar {
         }
     }
 
-    @Override // androidx.compose.foundation.text.selection.SelectionRegistrar
-    /* renamed from: notifySelectionUpdate-njBpvok */
+    @Override
     public boolean mo2088notifySelectionUpdatenjBpvok(LayoutCoordinates layoutCoordinates, long j, long j2, boolean z, SelectionAdjustment selectionAdjustment, boolean z2) {
         Function6<? super Boolean, ? super LayoutCoordinates, ? super Offset, ? super Offset, ? super Boolean, ? super SelectionAdjustment, Boolean> function6 = this.onSelectionUpdateCallback;
         if (function6 != null) {
@@ -301,7 +293,7 @@ public final class SelectionRegistrarImpl implements SelectionRegistrar {
         return true;
     }
 
-    @Override // androidx.compose.foundation.text.selection.SelectionRegistrar
+    @Override
     public void notifySelectionUpdateEnd() {
         Function0<Unit> function0 = this.onSelectionUpdateEndCallback;
         if (function0 != null) {
@@ -309,7 +301,7 @@ public final class SelectionRegistrarImpl implements SelectionRegistrar {
         }
     }
 
-    @Override // androidx.compose.foundation.text.selection.SelectionRegistrar
+    @Override
     public void notifySelectableChange(long j) {
         Function1<? super Long, Unit> function1 = this.onSelectableChangeCallback;
         if (function1 != null) {

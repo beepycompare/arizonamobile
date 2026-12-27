@@ -4,19 +4,15 @@ import android.util.Log;
 import androidx.exifinterface.media.ExifInterface;
 import io.appmetrica.analytics.coreutils.internal.StringUtils;
 import java.util.Objects;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
-public final class zzgr implements Runnable {
-    final /* synthetic */ int zza;
-    final /* synthetic */ String zzb;
-    final /* synthetic */ Object zzc;
-    final /* synthetic */ Object zzd;
-    final /* synthetic */ Object zze;
-    final /* synthetic */ zzgu zzf;
+final class zzgr implements Runnable {
+    final int zza;
+    final String zzb;
+    final Object zzc;
+    final Object zzd;
+    final Object zze;
+    final zzgu zzf;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzgr(zzgu zzguVar, int i, String str, Object obj, Object obj2, Object obj3) {
+    zzgr(zzgu zzguVar, int i, String str, Object obj, Object obj2, Object obj3) {
         this.zza = i;
         this.zzb = str;
         this.zzc = obj;
@@ -26,7 +22,7 @@ public final class zzgr implements Runnable {
         this.zzf = zzguVar;
     }
 
-    @Override // java.lang.Runnable
+    @Override
     public final void run() {
         zzgu zzguVar = this.zzf;
         zzhh zzd = zzguVar.zzu.zzd();

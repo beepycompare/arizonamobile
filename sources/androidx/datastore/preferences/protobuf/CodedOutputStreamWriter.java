@@ -7,10 +7,8 @@ import java.io.IOException;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
-/* JADX INFO: Access modifiers changed from: package-private */
 @CheckReturnValue
-/* loaded from: classes2.dex */
-public final class CodedOutputStreamWriter implements Writer {
+final class CodedOutputStreamWriter implements Writer {
     private final CodedOutputStream output;
 
     public static CodedOutputStreamWriter forCodedOutput(CodedOutputStream output) {
@@ -26,7 +24,7 @@ public final class CodedOutputStreamWriter implements Writer {
         codedOutputStream.wrapper = this;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public Writer.FieldOrder fieldOrder() {
         return Writer.FieldOrder.ASCENDING;
     }
@@ -35,120 +33,120 @@ public final class CodedOutputStreamWriter implements Writer {
         return this.output.getTotalBytesWritten();
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public void writeSFixed32(int fieldNumber, int value) throws IOException {
         this.output.writeSFixed32(fieldNumber, value);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public void writeInt64(int fieldNumber, long value) throws IOException {
         this.output.writeInt64(fieldNumber, value);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public void writeSFixed64(int fieldNumber, long value) throws IOException {
         this.output.writeSFixed64(fieldNumber, value);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public void writeFloat(int fieldNumber, float value) throws IOException {
         this.output.writeFloat(fieldNumber, value);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public void writeDouble(int fieldNumber, double value) throws IOException {
         this.output.writeDouble(fieldNumber, value);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public void writeEnum(int fieldNumber, int value) throws IOException {
         this.output.writeEnum(fieldNumber, value);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public void writeUInt64(int fieldNumber, long value) throws IOException {
         this.output.writeUInt64(fieldNumber, value);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public void writeInt32(int fieldNumber, int value) throws IOException {
         this.output.writeInt32(fieldNumber, value);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public void writeFixed64(int fieldNumber, long value) throws IOException {
         this.output.writeFixed64(fieldNumber, value);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public void writeFixed32(int fieldNumber, int value) throws IOException {
         this.output.writeFixed32(fieldNumber, value);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public void writeBool(int fieldNumber, boolean value) throws IOException {
         this.output.writeBool(fieldNumber, value);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public void writeString(int fieldNumber, String value) throws IOException {
         this.output.writeString(fieldNumber, value);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public void writeBytes(int fieldNumber, ByteString value) throws IOException {
         this.output.writeBytes(fieldNumber, value);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public void writeUInt32(int fieldNumber, int value) throws IOException {
         this.output.writeUInt32(fieldNumber, value);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public void writeSInt32(int fieldNumber, int value) throws IOException {
         this.output.writeSInt32(fieldNumber, value);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public void writeSInt64(int fieldNumber, long value) throws IOException {
         this.output.writeSInt64(fieldNumber, value);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public void writeMessage(int fieldNumber, Object value) throws IOException {
         this.output.writeMessage(fieldNumber, (MessageLite) value);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public void writeMessage(int fieldNumber, Object value, Schema schema) throws IOException {
         this.output.writeMessage(fieldNumber, (MessageLite) value, schema);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     @Deprecated
     public void writeGroup(int fieldNumber, Object value) throws IOException {
         this.output.writeGroup(fieldNumber, (MessageLite) value);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public void writeGroup(int fieldNumber, Object value, Schema schema) throws IOException {
         this.output.writeGroup(fieldNumber, (MessageLite) value, schema);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     @Deprecated
     public void writeStartGroup(int fieldNumber) throws IOException {
         this.output.writeTag(fieldNumber, 3);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     @Deprecated
     public void writeEndGroup(int fieldNumber) throws IOException {
         this.output.writeTag(fieldNumber, 4);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public final void writeMessageSetItem(int fieldNumber, Object value) throws IOException {
         boolean z = value instanceof ByteString;
         CodedOutputStream codedOutputStream = this.output;
@@ -159,7 +157,7 @@ public final class CodedOutputStreamWriter implements Writer {
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public void writeInt32List(int fieldNumber, List<Integer> value, boolean packed) throws IOException {
         if (value instanceof IntArrayList) {
             writeInt32ListInternal(fieldNumber, (IntArrayList) value, packed);
@@ -210,7 +208,7 @@ public final class CodedOutputStreamWriter implements Writer {
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public void writeFixed32List(int fieldNumber, List<Integer> value, boolean packed) throws IOException {
         if (value instanceof IntArrayList) {
             writeFixed32ListInternal(fieldNumber, (IntArrayList) value, packed);
@@ -261,7 +259,7 @@ public final class CodedOutputStreamWriter implements Writer {
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public void writeInt64List(int fieldNumber, List<Long> value, boolean packed) throws IOException {
         if (value instanceof LongArrayList) {
             writeInt64ListInternal(fieldNumber, (LongArrayList) value, packed);
@@ -312,7 +310,7 @@ public final class CodedOutputStreamWriter implements Writer {
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public void writeUInt64List(int fieldNumber, List<Long> value, boolean packed) throws IOException {
         if (value instanceof LongArrayList) {
             writeUInt64ListInternal(fieldNumber, (LongArrayList) value, packed);
@@ -363,7 +361,7 @@ public final class CodedOutputStreamWriter implements Writer {
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public void writeFixed64List(int fieldNumber, List<Long> value, boolean packed) throws IOException {
         if (value instanceof LongArrayList) {
             writeFixed64ListInternal(fieldNumber, (LongArrayList) value, packed);
@@ -414,7 +412,7 @@ public final class CodedOutputStreamWriter implements Writer {
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public void writeFloatList(int fieldNumber, List<Float> value, boolean packed) throws IOException {
         if (value instanceof FloatArrayList) {
             writeFloatListInternal(fieldNumber, (FloatArrayList) value, packed);
@@ -465,7 +463,7 @@ public final class CodedOutputStreamWriter implements Writer {
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public void writeDoubleList(int fieldNumber, List<Double> value, boolean packed) throws IOException {
         if (value instanceof DoubleArrayList) {
             writeDoubleListInternal(fieldNumber, (DoubleArrayList) value, packed);
@@ -516,7 +514,7 @@ public final class CodedOutputStreamWriter implements Writer {
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public void writeEnumList(int fieldNumber, List<Integer> value, boolean packed) throws IOException {
         if (value instanceof IntArrayList) {
             writeEnumListInternal(fieldNumber, (IntArrayList) value, packed);
@@ -567,7 +565,7 @@ public final class CodedOutputStreamWriter implements Writer {
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public void writeBoolList(int fieldNumber, List<Boolean> value, boolean packed) throws IOException {
         if (value instanceof BooleanArrayList) {
             writeBoolListInternal(fieldNumber, (BooleanArrayList) value, packed);
@@ -618,7 +616,7 @@ public final class CodedOutputStreamWriter implements Writer {
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public void writeStringList(int fieldNumber, List<String> value) throws IOException {
         int i = 0;
         if (value instanceof LazyStringList) {
@@ -645,14 +643,14 @@ public final class CodedOutputStreamWriter implements Writer {
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public void writeBytesList(int fieldNumber, List<ByteString> value) throws IOException {
         for (int i = 0; i < value.size(); i++) {
             this.output.writeBytes(fieldNumber, value.get(i));
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public void writeUInt32List(int fieldNumber, List<Integer> value, boolean packed) throws IOException {
         if (value instanceof IntArrayList) {
             writeUInt32ListInternal(fieldNumber, (IntArrayList) value, packed);
@@ -703,7 +701,7 @@ public final class CodedOutputStreamWriter implements Writer {
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public void writeSFixed32List(int fieldNumber, List<Integer> value, boolean packed) throws IOException {
         if (value instanceof IntArrayList) {
             writeSFixed32ListInternal(fieldNumber, (IntArrayList) value, packed);
@@ -754,7 +752,7 @@ public final class CodedOutputStreamWriter implements Writer {
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public void writeSFixed64List(int fieldNumber, List<Long> value, boolean packed) throws IOException {
         if (value instanceof LongArrayList) {
             writeSFixed64ListInternal(fieldNumber, (LongArrayList) value, packed);
@@ -805,7 +803,7 @@ public final class CodedOutputStreamWriter implements Writer {
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public void writeSInt32List(int fieldNumber, List<Integer> value, boolean packed) throws IOException {
         if (value instanceof IntArrayList) {
             writeSInt32ListInternal(fieldNumber, (IntArrayList) value, packed);
@@ -856,7 +854,7 @@ public final class CodedOutputStreamWriter implements Writer {
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public void writeSInt64List(int fieldNumber, List<Long> value, boolean packed) throws IOException {
         if (value instanceof LongArrayList) {
             writeSInt64ListInternal(fieldNumber, (LongArrayList) value, packed);
@@ -907,21 +905,21 @@ public final class CodedOutputStreamWriter implements Writer {
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public void writeMessageList(int fieldNumber, List<?> value) throws IOException {
         for (int i = 0; i < value.size(); i++) {
             writeMessage(fieldNumber, value.get(i));
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public void writeMessageList(int fieldNumber, List<?> value, Schema schema) throws IOException {
         for (int i = 0; i < value.size(); i++) {
             writeMessage(fieldNumber, value.get(i), schema);
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     @Deprecated
     public void writeGroupList(int fieldNumber, List<?> value) throws IOException {
         for (int i = 0; i < value.size(); i++) {
@@ -929,14 +927,14 @@ public final class CodedOutputStreamWriter implements Writer {
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public void writeGroupList(int fieldNumber, List<?> value, Schema schema) throws IOException {
         for (int i = 0; i < value.size(); i++) {
             writeGroup(fieldNumber, value.get(i), schema);
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Writer
+    @Override
     public <K, V> void writeMap(int fieldNumber, MapEntryLite.Metadata<K, V> metadata, Map<K, V> map) throws IOException {
         if (this.output.isSerializationDeterministic()) {
             writeDeterministicMap(fieldNumber, metadata, map);
@@ -949,11 +947,8 @@ public final class CodedOutputStreamWriter implements Writer {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: androidx.datastore.preferences.protobuf.CodedOutputStreamWriter$1  reason: invalid class name */
-    /* loaded from: classes2.dex */
-    public static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$google$protobuf$WireFormat$FieldType;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$google$protobuf$WireFormat$FieldType;
 
         static {
             int[] iArr = new int[WireFormat.FieldType.values().length];

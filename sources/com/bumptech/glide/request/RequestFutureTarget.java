@@ -11,7 +11,6 @@ import java.util.concurrent.CancellationException;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
-/* loaded from: classes4.dex */
 public class RequestFutureTarget<R> implements FutureTarget<R>, RequestListener<R> {
     private static final Waiter DEFAULT_WAITER = new Waiter();
     private final boolean assertBackgroundThread;
@@ -25,27 +24,27 @@ public class RequestFutureTarget<R> implements FutureTarget<R>, RequestListener<
     private final Waiter waiter;
     private final int width;
 
-    @Override // com.bumptech.glide.manager.LifecycleListener
+    @Override
     public void onDestroy() {
     }
 
-    @Override // com.bumptech.glide.request.target.Target
+    @Override
     public void onLoadCleared(Drawable drawable) {
     }
 
-    @Override // com.bumptech.glide.request.target.Target
+    @Override
     public void onLoadStarted(Drawable drawable) {
     }
 
-    @Override // com.bumptech.glide.manager.LifecycleListener
+    @Override
     public void onStart() {
     }
 
-    @Override // com.bumptech.glide.manager.LifecycleListener
+    @Override
     public void onStop() {
     }
 
-    @Override // com.bumptech.glide.request.target.Target
+    @Override
     public void removeCallback(SizeReadyCallback sizeReadyCallback) {
     }
 
@@ -60,7 +59,7 @@ public class RequestFutureTarget<R> implements FutureTarget<R>, RequestListener<
         this.waiter = waiter;
     }
 
-    @Override // java.util.concurrent.Future
+    @Override
     public boolean cancel(boolean z) {
         synchronized (this) {
             if (isDone()) {
@@ -81,12 +80,12 @@ public class RequestFutureTarget<R> implements FutureTarget<R>, RequestListener<
         }
     }
 
-    @Override // java.util.concurrent.Future
+    @Override
     public synchronized boolean isCancelled() {
         return this.isCancelled;
     }
 
-    @Override // java.util.concurrent.Future
+    @Override
     public synchronized boolean isDone() {
         boolean z;
         if (!this.isCancelled && !this.resultReceived) {
@@ -95,7 +94,7 @@ public class RequestFutureTarget<R> implements FutureTarget<R>, RequestListener<
         return z;
     }
 
-    @Override // java.util.concurrent.Future
+    @Override
     public R get() throws InterruptedException, ExecutionException {
         try {
             return doGet(null);
@@ -104,31 +103,31 @@ public class RequestFutureTarget<R> implements FutureTarget<R>, RequestListener<
         }
     }
 
-    @Override // java.util.concurrent.Future
+    @Override
     public R get(long j, TimeUnit timeUnit) throws InterruptedException, ExecutionException, TimeoutException {
         return doGet(Long.valueOf(timeUnit.toMillis(j)));
     }
 
-    @Override // com.bumptech.glide.request.target.Target
+    @Override
     public void getSize(SizeReadyCallback sizeReadyCallback) {
         sizeReadyCallback.onSizeReady(this.width, this.height);
     }
 
-    @Override // com.bumptech.glide.request.target.Target
+    @Override
     public synchronized void setRequest(Request request) {
         this.request = request;
     }
 
-    @Override // com.bumptech.glide.request.target.Target
+    @Override
     public synchronized Request getRequest() {
         return this.request;
     }
 
-    @Override // com.bumptech.glide.request.target.Target
+    @Override
     public synchronized void onLoadFailed(Drawable drawable) {
     }
 
-    @Override // com.bumptech.glide.request.target.Target
+    @Override
     public synchronized void onResourceReady(R r, Transition<? super R> transition) {
     }
 
@@ -170,7 +169,7 @@ public class RequestFutureTarget<R> implements FutureTarget<R>, RequestListener<
         return this.resource;
     }
 
-    @Override // com.bumptech.glide.request.RequestListener
+    @Override
     public synchronized boolean onLoadFailed(GlideException glideException, Object obj, Target<R> target, boolean z) {
         this.loadFailed = true;
         this.exception = glideException;
@@ -178,7 +177,7 @@ public class RequestFutureTarget<R> implements FutureTarget<R>, RequestListener<
         return false;
     }
 
-    @Override // com.bumptech.glide.request.RequestListener
+    @Override
     public synchronized boolean onResourceReady(R r, Object obj, Target<R> target, DataSource dataSource, boolean z) {
         this.resultReceived = true;
         this.resource = r;
@@ -209,9 +208,7 @@ public class RequestFutureTarget<R> implements FutureTarget<R>, RequestListener<
         return str2 + str + "]";
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class Waiter {
+    static class Waiter {
         Waiter() {
         }
 

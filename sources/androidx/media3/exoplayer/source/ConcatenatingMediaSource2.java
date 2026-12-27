@@ -18,7 +18,6 @@ import java.util.HashMap;
 import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Objects;
-/* loaded from: classes3.dex */
 public final class ConcatenatingMediaSource2 extends CompositeMediaSource<Integer> {
     private static final int MSG_UPDATE_TIMELINE = 1;
     private MediaItem mediaItem;
@@ -31,22 +30,20 @@ public final class ConcatenatingMediaSource2 extends CompositeMediaSource<Intege
         return (j * i) + i2;
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource
+    @Override
     public boolean canUpdateMediaItem(MediaItem mediaItem) {
         return true;
     }
 
-    @Override // androidx.media3.exoplayer.source.CompositeMediaSource, androidx.media3.exoplayer.source.BaseMediaSource
+    @Override
     protected void enableInternal() {
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.media3.exoplayer.source.CompositeMediaSource
+    @Override
     public int getWindowIndexForChildWindowIndex(Integer num, int i) {
         return 0;
     }
 
-    /* loaded from: classes3.dex */
     public static final class Builder {
         private int index;
         private MediaItem mediaItem;
@@ -109,27 +106,26 @@ public final class ConcatenatingMediaSource2 extends CompositeMediaSource<Intege
         this.mediaSourceByMediaPeriod = new IdentityHashMap<>();
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource
+    @Override
     public Timeline getInitialTimeline() {
         return maybeCreateConcatenatedTimeline();
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource
+    @Override
     public synchronized MediaItem getMediaItem() {
         return this.mediaItem;
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource
+    @Override
     public synchronized void updateMediaItem(MediaItem mediaItem) {
         this.mediaItem = mediaItem;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.media3.exoplayer.source.CompositeMediaSource, androidx.media3.exoplayer.source.BaseMediaSource
-    public void prepareSourceInternal(TransferListener transferListener) {
+    @Override
+    protected void prepareSourceInternal(TransferListener transferListener) {
         super.prepareSourceInternal(transferListener);
-        this.playbackThreadHandler = new Handler(new Handler.Callback() { // from class: androidx.media3.exoplayer.source.ConcatenatingMediaSource2$$ExternalSyntheticLambda0
-            @Override // android.os.Handler.Callback
+        this.playbackThreadHandler = new Handler(new Handler.Callback() {
+            @Override
             public final boolean handleMessage(Message message) {
                 boolean handleMessage;
                 handleMessage = ConcatenatingMediaSource2.this.handleMessage(message);
@@ -142,7 +138,7 @@ public final class ConcatenatingMediaSource2 extends CompositeMediaSource<Intege
         scheduleTimelineUpdate();
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource
+    @Override
     public MediaPeriod createPeriod(MediaSource.MediaPeriodId mediaPeriodId, Allocator allocator, long j) {
         MediaSourceHolder mediaSourceHolder = this.mediaSourceHolders.get(getChildIndex(mediaPeriodId.periodUid));
         MediaSource.MediaPeriodId copyWithWindowSequenceNumber = mediaPeriodId.copyWithPeriodUid(getChildPeriodUid(mediaPeriodId.periodUid)).copyWithWindowSequenceNumber(getChildWindowSequenceNumber(mediaPeriodId.windowSequenceNumber, this.mediaSourceHolders.size(), mediaSourceHolder.index));
@@ -155,7 +151,7 @@ public final class ConcatenatingMediaSource2 extends CompositeMediaSource<Intege
         return timeOffsetMediaPeriod;
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource
+    @Override
     public void releasePeriod(MediaPeriod mediaPeriod) {
         MediaSourceHolder mediaSourceHolder;
         ((MediaSourceHolder) Preconditions.checkNotNull(this.mediaSourceByMediaPeriod.remove(mediaPeriod))).mediaSource.releasePeriod(((TimeOffsetMediaPeriod) mediaPeriod).getWrappedMediaPeriod());
@@ -166,9 +162,8 @@ public final class ConcatenatingMediaSource2 extends CompositeMediaSource<Intege
         disableUnusedMediaSources();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.media3.exoplayer.source.CompositeMediaSource, androidx.media3.exoplayer.source.BaseMediaSource
-    public void releaseSourceInternal() {
+    @Override
+    protected void releaseSourceInternal() {
         super.releaseSourceInternal();
         Handler handler = this.playbackThreadHandler;
         if (handler != null) {
@@ -178,14 +173,12 @@ public final class ConcatenatingMediaSource2 extends CompositeMediaSource<Intege
         this.timelineUpdateScheduled = false;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.media3.exoplayer.source.CompositeMediaSource
+    @Override
     public void onChildSourceInfoRefreshed(Integer num, MediaSource mediaSource, Timeline timeline) {
         scheduleTimelineUpdate();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.media3.exoplayer.source.CompositeMediaSource
+    @Override
     public MediaSource.MediaPeriodId getMediaPeriodIdForChildMediaPeriodId(Integer num, MediaSource.MediaPeriodId mediaPeriodId) {
         if (num.intValue() != getChildIndexFromChildWindowSequenceNumber(mediaPeriodId.windowSequenceNumber, this.mediaSourceHolders.size())) {
             return null;
@@ -193,14 +186,12 @@ public final class ConcatenatingMediaSource2 extends CompositeMediaSource<Intege
         return mediaPeriodId.copyWithPeriodUid(getPeriodUid(num.intValue(), mediaPeriodId.periodUid)).copyWithWindowSequenceNumber(getWindowSequenceNumberFromChildWindowSequenceNumber(mediaPeriodId.windowSequenceNumber, this.mediaSourceHolders.size()));
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.media3.exoplayer.source.CompositeMediaSource
+    @Override
     public long getMediaTimeForChildMediaTime(Integer num, long j, MediaSource.MediaPeriodId mediaPeriodId) {
         Long l;
         return (j == C.TIME_UNSET || mediaPeriodId == null || mediaPeriodId.isAd() || (l = this.mediaSourceHolders.get(num.intValue()).periodTimeOffsetsByUid.get(mediaPeriodId.periodUid)) == null) ? j : j + Util.usToMs(l.longValue());
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public boolean handleMessage(Message message) {
         if (message.what == 1) {
             updateTimeline();
@@ -353,17 +344,14 @@ public final class ConcatenatingMediaSource2 extends CompositeMediaSource<Intege
         return new ConcatenatedTimeline(getMediaItem(), builder3.build(), builder4.build(), builder5.build(), z4, z6, j3, j4, z3 ? obj : null);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static Object getPeriodUid(int i, Object obj) {
         return Pair.create(Integer.valueOf(i), obj);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static int getChildIndex(Object obj) {
         return ((Integer) ((Pair) obj).first).intValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static Object getChildPeriodUid(Object obj) {
         return ((Pair) obj).second;
     }
@@ -376,9 +364,7 @@ public final class ConcatenatingMediaSource2 extends CompositeMediaSource<Intege
         return j / i;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes3.dex */
-    public static final class MediaSourceHolder {
+    static final class MediaSourceHolder {
         public int activeMediaPeriods;
         public final int index;
         public final long initialPlaceholderDurationUs;
@@ -392,9 +378,7 @@ public final class ConcatenatingMediaSource2 extends CompositeMediaSource<Intege
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class ConcatenatedTimeline extends Timeline {
+    private static final class ConcatenatedTimeline extends Timeline {
         private final long defaultPositionUs;
         private final long durationUs;
         private final ImmutableList<Integer> firstPeriodIndices;
@@ -405,7 +389,7 @@ public final class ConcatenatingMediaSource2 extends CompositeMediaSource<Intege
         private final ImmutableList<Long> periodOffsetsInWindowUs;
         private final ImmutableList<Timeline> timelines;
 
-        @Override // androidx.media3.common.Timeline
+        @Override
         public int getWindowCount() {
             return 1;
         }
@@ -422,17 +406,17 @@ public final class ConcatenatingMediaSource2 extends CompositeMediaSource<Intege
             this.manifest = obj;
         }
 
-        @Override // androidx.media3.common.Timeline
+        @Override
         public int getPeriodCount() {
             return this.periodOffsetsInWindowUs.size();
         }
 
-        @Override // androidx.media3.common.Timeline
+        @Override
         public Timeline.Window getWindow(int i, Timeline.Window window, long j) {
             return window.set(Timeline.Window.SINGLE_WINDOW_UID, this.mediaItem, this.manifest, C.TIME_UNSET, C.TIME_UNSET, C.TIME_UNSET, this.isSeekable, this.isDynamic, null, this.defaultPositionUs, this.durationUs, 0, getPeriodCount() - 1, -this.periodOffsetsInWindowUs.get(0).longValue());
         }
 
-        @Override // androidx.media3.common.Timeline
+        @Override
         public Timeline.Period getPeriodByUid(Object obj, Timeline.Period period) {
             int childIndex = ConcatenatingMediaSource2.getChildIndex(obj);
             Object childPeriodUid = ConcatenatingMediaSource2.getChildPeriodUid(obj);
@@ -446,7 +430,7 @@ public final class ConcatenatingMediaSource2 extends CompositeMediaSource<Intege
             return period;
         }
 
-        @Override // androidx.media3.common.Timeline
+        @Override
         public Timeline.Period getPeriod(int i, Timeline.Period period, boolean z) {
             int childIndexByPeriodIndex = getChildIndexByPeriodIndex(i);
             this.timelines.get(childIndexByPeriodIndex).getPeriod(i - this.firstPeriodIndices.get(childIndexByPeriodIndex).intValue(), period, z);
@@ -459,7 +443,7 @@ public final class ConcatenatingMediaSource2 extends CompositeMediaSource<Intege
             return period;
         }
 
-        @Override // androidx.media3.common.Timeline
+        @Override
         public int getIndexOfPeriod(Object obj) {
             if ((obj instanceof Pair) && (((Pair) obj).first instanceof Integer)) {
                 int childIndex = ConcatenatingMediaSource2.getChildIndex(obj);
@@ -472,7 +456,7 @@ public final class ConcatenatingMediaSource2 extends CompositeMediaSource<Intege
             return -1;
         }
 
-        @Override // androidx.media3.common.Timeline
+        @Override
         public Object getUidOfPeriod(int i) {
             int childIndexByPeriodIndex = getChildIndexByPeriodIndex(i);
             return ConcatenatingMediaSource2.getPeriodUid(childIndexByPeriodIndex, this.timelines.get(childIndexByPeriodIndex).getUidOfPeriod(i - this.firstPeriodIndices.get(childIndexByPeriodIndex).intValue()));

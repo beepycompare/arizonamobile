@@ -2,7 +2,6 @@ package androidx.datastore.preferences.protobuf;
 
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
 import java.io.IOException;
-/* loaded from: classes2.dex */
 public final class WireFormat {
     static final int FIXED32_SIZE = 4;
     static final int FIXED64_SIZE = 8;
@@ -33,15 +32,13 @@ public final class WireFormat {
         return tag & 7;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int makeTag(final int fieldNumber, final int wireType) {
+    static int makeTag(final int fieldNumber, final int wireType) {
         return (fieldNumber << 3) | wireType;
     }
 
     private WireFormat() {
     }
 
-    /* loaded from: classes2.dex */
     public enum JavaType {
         INT(0),
         LONG(0L),
@@ -52,7 +49,7 @@ public final class WireFormat {
         BYTE_STRING(ByteString.EMPTY),
         ENUM(null),
         MESSAGE(null);
-        
+
         private final Object defaultDefault;
 
         JavaType(final Object defaultDefault) {
@@ -64,7 +61,6 @@ public final class WireFormat {
         }
     }
 
-    /* loaded from: classes2.dex */
     public enum FieldType {
         DOUBLE(JavaType.DOUBLE, 1),
         FLOAT(JavaType.FLOAT, 5),
@@ -74,26 +70,26 @@ public final class WireFormat {
         FIXED64(JavaType.LONG, 1),
         FIXED32(JavaType.INT, 5),
         BOOL(JavaType.BOOLEAN, 0),
-        STRING(JavaType.STRING, 2) { // from class: androidx.datastore.preferences.protobuf.WireFormat.FieldType.1
-            @Override // androidx.datastore.preferences.protobuf.WireFormat.FieldType
+        STRING(JavaType.STRING, 2) {
+            @Override
             public boolean isPackable() {
                 return false;
             }
         },
-        GROUP(JavaType.MESSAGE, 3) { // from class: androidx.datastore.preferences.protobuf.WireFormat.FieldType.2
-            @Override // androidx.datastore.preferences.protobuf.WireFormat.FieldType
+        GROUP(JavaType.MESSAGE, 3) {
+            @Override
             public boolean isPackable() {
                 return false;
             }
         },
-        MESSAGE(JavaType.MESSAGE, 2) { // from class: androidx.datastore.preferences.protobuf.WireFormat.FieldType.3
-            @Override // androidx.datastore.preferences.protobuf.WireFormat.FieldType
+        MESSAGE(JavaType.MESSAGE, 2) {
+            @Override
             public boolean isPackable() {
                 return false;
             }
         },
-        BYTES(JavaType.BYTE_STRING, 2) { // from class: androidx.datastore.preferences.protobuf.WireFormat.FieldType.4
-            @Override // androidx.datastore.preferences.protobuf.WireFormat.FieldType
+        BYTES(JavaType.BYTE_STRING, 2) {
+            @Override
             public boolean isPackable() {
                 return false;
             }
@@ -104,7 +100,7 @@ public final class WireFormat {
         SFIXED64(JavaType.LONG, 1),
         SINT32(JavaType.INT, 0),
         SINT64(JavaType.LONG, 0);
-        
+
         private final JavaType javaType;
         private final int wireType;
 
@@ -112,7 +108,7 @@ public final class WireFormat {
             return true;
         }
 
-        /* synthetic */ FieldType(JavaType javaType, int i, AnonymousClass1 anonymousClass1) {
+        FieldType(JavaType javaType, int i, AnonymousClass1 anonymousClass1) {
             this(javaType, i);
         }
 
@@ -130,23 +126,21 @@ public final class WireFormat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public enum Utf8Validation {
-        LOOSE { // from class: androidx.datastore.preferences.protobuf.WireFormat.Utf8Validation.1
-            @Override // androidx.datastore.preferences.protobuf.WireFormat.Utf8Validation
+    enum Utf8Validation {
+        LOOSE {
+            @Override
             Object readString(CodedInputStream input) throws IOException {
                 return input.readString();
             }
         },
-        STRICT { // from class: androidx.datastore.preferences.protobuf.WireFormat.Utf8Validation.2
-            @Override // androidx.datastore.preferences.protobuf.WireFormat.Utf8Validation
+        STRICT {
+            @Override
             Object readString(CodedInputStream input) throws IOException {
                 return input.readStringRequireUtf8();
             }
         },
-        LAZY { // from class: androidx.datastore.preferences.protobuf.WireFormat.Utf8Validation.3
-            @Override // androidx.datastore.preferences.protobuf.WireFormat.Utf8Validation
+        LAZY {
+            @Override
             Object readString(CodedInputStream input) throws IOException {
                 return input.readBytes();
             }
@@ -154,16 +148,13 @@ public final class WireFormat {
 
         abstract Object readString(CodedInputStream input) throws IOException;
 
-        /* synthetic */ Utf8Validation(AnonymousClass1 anonymousClass1) {
+        Utf8Validation(AnonymousClass1 anonymousClass1) {
             this();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: androidx.datastore.preferences.protobuf.WireFormat$1  reason: invalid class name */
-    /* loaded from: classes2.dex */
-    public static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$google$protobuf$WireFormat$FieldType;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$google$protobuf$WireFormat$FieldType;
 
         static {
             int[] iArr = new int[FieldType.values().length];
@@ -243,8 +234,7 @@ public final class WireFormat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static Object readPrimitiveField(CodedInputStream input, FieldType type, Utf8Validation utf8Validation) throws IOException {
+    static Object readPrimitiveField(CodedInputStream input, FieldType type, Utf8Validation utf8Validation) throws IOException {
         switch (AnonymousClass1.$SwitchMap$com$google$protobuf$WireFormat$FieldType[type.ordinal()]) {
             case 1:
                 return Double.valueOf(input.readDouble());

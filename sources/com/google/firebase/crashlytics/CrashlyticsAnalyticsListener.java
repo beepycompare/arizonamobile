@@ -5,7 +5,6 @@ import com.google.firebase.analytics.connector.AnalyticsConnector;
 import com.google.firebase.crashlytics.internal.Logger;
 import com.google.firebase.crashlytics.internal.analytics.AnalyticsEventReceiver;
 import java.util.Locale;
-/* loaded from: classes4.dex */
 class CrashlyticsAnalyticsListener implements AnalyticsConnector.AnalyticsConnectorListener {
     static final String CRASHLYTICS_ORIGIN = "clx";
     static final String EVENT_NAME_KEY = "name";
@@ -13,6 +12,9 @@ class CrashlyticsAnalyticsListener implements AnalyticsConnector.AnalyticsConnec
     static final String EVENT_PARAMS_KEY = "params";
     private AnalyticsEventReceiver breadcrumbEventReceiver;
     private AnalyticsEventReceiver crashlyticsOriginEventReceiver;
+
+    CrashlyticsAnalyticsListener() {
+    }
 
     public void setCrashlyticsOriginEventReceiver(AnalyticsEventReceiver analyticsEventReceiver) {
         this.crashlyticsOriginEventReceiver = analyticsEventReceiver;
@@ -22,7 +24,7 @@ class CrashlyticsAnalyticsListener implements AnalyticsConnector.AnalyticsConnec
         this.breadcrumbEventReceiver = analyticsEventReceiver;
     }
 
-    @Override // com.google.firebase.analytics.connector.AnalyticsConnector.AnalyticsConnectorListener
+    @Override
     public void onMessageTriggered(int i, Bundle bundle) {
         String string;
         Logger.getLogger().v(String.format(Locale.US, "Analytics listener received message. ID: %d, Extras: %s", Integer.valueOf(i), bundle));

@@ -36,7 +36,6 @@ import com.google.android.material.sidesheet.SideSheetBehavior;
 import java.lang.ref.WeakReference;
 import java.util.LinkedHashSet;
 import java.util.Set;
-/* loaded from: classes4.dex */
 public class SideSheetBehavior<V extends View> extends CoordinatorLayout.Behavior<V> implements Sheet<SideSheetCallback> {
     private static final int DEFAULT_ACCESSIBILITY_PANE_TITLE = R.string.side_sheet_accessibility_pane_title;
     private static final int DEF_STYLE_RES = R.style.Widget_Material3_SideSheet;
@@ -70,13 +69,11 @@ public class SideSheetBehavior<V extends View> extends CoordinatorLayout.Behavio
     private ViewDragHelper viewDragHelper;
     private WeakReference<V> viewRef;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public float getHideThreshold() {
+    float getHideThreshold() {
         return 0.5f;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getSignificantVelocityThreshold() {
+    int getSignificantVelocityThreshold() {
         return 500;
     }
 
@@ -92,13 +89,13 @@ public class SideSheetBehavior<V extends View> extends CoordinatorLayout.Behavio
         this.hideFriction = 0.1f;
         this.coplanarSiblingViewId = -1;
         this.callbacks = new LinkedHashSet();
-        this.dragCallback = new ViewDragHelper.Callback() { // from class: com.google.android.material.sidesheet.SideSheetBehavior.1
-            @Override // androidx.customview.widget.ViewDragHelper.Callback
+        this.dragCallback = new ViewDragHelper.Callback() {
+            @Override
             public boolean tryCaptureView(View view, int i) {
                 return (SideSheetBehavior.this.state == 1 || SideSheetBehavior.this.viewRef == null || SideSheetBehavior.this.viewRef.get() != view) ? false : true;
             }
 
-            @Override // androidx.customview.widget.ViewDragHelper.Callback
+            @Override
             public void onViewPositionChanged(View view, int i, int i2, int i3, int i4) {
                 ViewGroup.MarginLayoutParams marginLayoutParams;
                 View coplanarSiblingView = SideSheetBehavior.this.getCoplanarSiblingView();
@@ -109,31 +106,31 @@ public class SideSheetBehavior<V extends View> extends CoordinatorLayout.Behavio
                 SideSheetBehavior.this.dispatchOnSlide(view, i);
             }
 
-            @Override // androidx.customview.widget.ViewDragHelper.Callback
+            @Override
             public void onViewDragStateChanged(int i) {
                 if (i == 1 && SideSheetBehavior.this.draggable) {
                     SideSheetBehavior.this.setStateInternal(1);
                 }
             }
 
-            @Override // androidx.customview.widget.ViewDragHelper.Callback
+            @Override
             public void onViewReleased(View view, float f, float f2) {
                 int calculateTargetStateOnViewReleased = SideSheetBehavior.this.calculateTargetStateOnViewReleased(view, f, f2);
                 SideSheetBehavior sideSheetBehavior = SideSheetBehavior.this;
                 sideSheetBehavior.startSettling(view, calculateTargetStateOnViewReleased, sideSheetBehavior.shouldSkipSmoothAnimation());
             }
 
-            @Override // androidx.customview.widget.ViewDragHelper.Callback
+            @Override
             public int clampViewPositionVertical(View view, int i, int i2) {
                 return view.getTop();
             }
 
-            @Override // androidx.customview.widget.ViewDragHelper.Callback
+            @Override
             public int clampViewPositionHorizontal(View view, int i, int i2) {
                 return MathUtils.clamp(i, SideSheetBehavior.this.sheetDelegate.getMinViewPositionHorizontal(), SideSheetBehavior.this.sheetDelegate.getMaxViewPositionHorizontal());
             }
 
-            @Override // androidx.customview.widget.ViewDragHelper.Callback
+            @Override
             public int getViewHorizontalDragRange(View view) {
                 return SideSheetBehavior.this.childWidth + SideSheetBehavior.this.getInnerMargin();
             }
@@ -149,13 +146,13 @@ public class SideSheetBehavior<V extends View> extends CoordinatorLayout.Behavio
         this.hideFriction = 0.1f;
         this.coplanarSiblingViewId = -1;
         this.callbacks = new LinkedHashSet();
-        this.dragCallback = new ViewDragHelper.Callback() { // from class: com.google.android.material.sidesheet.SideSheetBehavior.1
-            @Override // androidx.customview.widget.ViewDragHelper.Callback
+        this.dragCallback = new ViewDragHelper.Callback() {
+            @Override
             public boolean tryCaptureView(View view, int i) {
                 return (SideSheetBehavior.this.state == 1 || SideSheetBehavior.this.viewRef == null || SideSheetBehavior.this.viewRef.get() != view) ? false : true;
             }
 
-            @Override // androidx.customview.widget.ViewDragHelper.Callback
+            @Override
             public void onViewPositionChanged(View view, int i, int i2, int i3, int i4) {
                 ViewGroup.MarginLayoutParams marginLayoutParams;
                 View coplanarSiblingView = SideSheetBehavior.this.getCoplanarSiblingView();
@@ -166,31 +163,31 @@ public class SideSheetBehavior<V extends View> extends CoordinatorLayout.Behavio
                 SideSheetBehavior.this.dispatchOnSlide(view, i);
             }
 
-            @Override // androidx.customview.widget.ViewDragHelper.Callback
+            @Override
             public void onViewDragStateChanged(int i) {
                 if (i == 1 && SideSheetBehavior.this.draggable) {
                     SideSheetBehavior.this.setStateInternal(1);
                 }
             }
 
-            @Override // androidx.customview.widget.ViewDragHelper.Callback
+            @Override
             public void onViewReleased(View view, float f, float f2) {
                 int calculateTargetStateOnViewReleased = SideSheetBehavior.this.calculateTargetStateOnViewReleased(view, f, f2);
                 SideSheetBehavior sideSheetBehavior = SideSheetBehavior.this;
                 sideSheetBehavior.startSettling(view, calculateTargetStateOnViewReleased, sideSheetBehavior.shouldSkipSmoothAnimation());
             }
 
-            @Override // androidx.customview.widget.ViewDragHelper.Callback
+            @Override
             public int clampViewPositionVertical(View view, int i, int i2) {
                 return view.getTop();
             }
 
-            @Override // androidx.customview.widget.ViewDragHelper.Callback
+            @Override
             public int clampViewPositionHorizontal(View view, int i, int i2) {
                 return MathUtils.clamp(i, SideSheetBehavior.this.sheetDelegate.getMinViewPositionHorizontal(), SideSheetBehavior.this.sheetDelegate.getMaxViewPositionHorizontal());
             }
 
-            @Override // androidx.customview.widget.ViewDragHelper.Callback
+            @Override
             public int getViewHorizontalDragRange(View view) {
                 return SideSheetBehavior.this.childWidth + SideSheetBehavior.this.getInnerMargin();
             }
@@ -280,12 +277,12 @@ public class SideSheetBehavior<V extends View> extends CoordinatorLayout.Behavio
         setState(5);
     }
 
-    @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
+    @Override
     public Parcelable onSaveInstanceState(CoordinatorLayout coordinatorLayout, V v) {
         return new SavedState(super.onSaveInstanceState(coordinatorLayout, v), (SideSheetBehavior<?>) this);
     }
 
-    @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
+    @Override
     public void onRestoreInstanceState(CoordinatorLayout coordinatorLayout, V v, Parcelable parcelable) {
         SavedState savedState = (SavedState) parcelable;
         if (savedState.getSuperState() != null) {
@@ -296,7 +293,7 @@ public class SideSheetBehavior<V extends View> extends CoordinatorLayout.Behavio
         this.lastStableState = i;
     }
 
-    @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
+    @Override
     public void onAttachedToLayoutParams(CoordinatorLayout.LayoutParams layoutParams) {
         super.onAttachedToLayoutParams(layoutParams);
         this.viewRef = null;
@@ -304,7 +301,7 @@ public class SideSheetBehavior<V extends View> extends CoordinatorLayout.Behavio
         this.sideContainerBackHelper = null;
     }
 
-    @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
+    @Override
     public void onDetachedFromLayoutParams() {
         super.onDetachedFromLayoutParams();
         this.viewRef = null;
@@ -312,7 +309,7 @@ public class SideSheetBehavior<V extends View> extends CoordinatorLayout.Behavio
         this.sideContainerBackHelper = null;
     }
 
-    @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
+    @Override
     public boolean onMeasureChild(CoordinatorLayout coordinatorLayout, V v, int i, int i2, int i3, int i4) {
         ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) v.getLayoutParams();
         v.measure(getChildMeasureSpec(i, coordinatorLayout.getPaddingLeft() + coordinatorLayout.getPaddingRight() + marginLayoutParams.leftMargin + marginLayoutParams.rightMargin + i2, -1, marginLayoutParams.width), getChildMeasureSpec(i3, coordinatorLayout.getPaddingTop() + coordinatorLayout.getPaddingBottom() + marginLayoutParams.topMargin + marginLayoutParams.bottomMargin + i4, -1, marginLayoutParams.height));
@@ -335,7 +332,7 @@ public class SideSheetBehavior<V extends View> extends CoordinatorLayout.Behavio
         return View.MeasureSpec.makeMeasureSpec(i3, Integer.MIN_VALUE);
     }
 
-    @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
+    @Override
     public boolean onLayoutChild(CoordinatorLayout coordinatorLayout, V v, int i) {
         if (coordinatorLayout.getFitsSystemWindows() && !v.getFitsSystemWindows()) {
             v.setFitsSystemWindows(true);
@@ -408,23 +405,19 @@ public class SideSheetBehavior<V extends View> extends CoordinatorLayout.Behavio
         this.coplanarSiblingViewRef = new WeakReference<>(findViewById);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getChildWidth() {
+    int getChildWidth() {
         return this.childWidth;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getParentWidth() {
+    int getParentWidth() {
         return this.parentWidth;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getParentInnerEdge() {
+    int getParentInnerEdge() {
         return this.parentInnerEdge;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getInnerMargin() {
+    int getInnerMargin() {
         return this.innerMargin;
     }
 
@@ -442,7 +435,7 @@ public class SideSheetBehavior<V extends View> extends CoordinatorLayout.Behavio
         return 0;
     }
 
-    @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
+    @Override
     public boolean onInterceptTouchEvent(CoordinatorLayout coordinatorLayout, V v, MotionEvent motionEvent) {
         ViewDragHelper viewDragHelper;
         if (!shouldInterceptTouchEvent(v)) {
@@ -472,7 +465,7 @@ public class SideSheetBehavior<V extends View> extends CoordinatorLayout.Behavio
         return (v.isShown() || ViewCompat.getAccessibilityPaneTitle(v) != null) && this.draggable;
     }
 
-    @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
+    @Override
     public boolean onTouchEvent(CoordinatorLayout coordinatorLayout, V v, MotionEvent motionEvent) {
         if (v.isShown()) {
             int actionMasked = motionEvent.getActionMasked();
@@ -525,17 +518,17 @@ public class SideSheetBehavior<V extends View> extends CoordinatorLayout.Behavio
         return this.hideFriction;
     }
 
-    @Override // com.google.android.material.sidesheet.Sheet
+    @Override
     public void addCallback(SideSheetCallback sideSheetCallback) {
         this.callbacks.add(sideSheetCallback);
     }
 
-    @Override // com.google.android.material.sidesheet.Sheet
+    @Override
     public void removeCallback(SideSheetCallback sideSheetCallback) {
         this.callbacks.remove(sideSheetCallback);
     }
 
-    @Override // com.google.android.material.sidesheet.Sheet
+    @Override
     public void setState(final int i) {
         if (i == 1 || i == 2) {
             throw new IllegalArgumentException("STATE_" + (i == 1 ? "DRAGGING" : "SETTLING") + " should not be set externally.");
@@ -544,18 +537,16 @@ public class SideSheetBehavior<V extends View> extends CoordinatorLayout.Behavio
         if (weakReference == null || weakReference.get() == null) {
             setStateInternal(i);
         } else {
-            runAfterLayout(this.viewRef.get(), new Runnable() { // from class: com.google.android.material.sidesheet.SideSheetBehavior$$ExternalSyntheticLambda0
-                @Override // java.lang.Runnable
+            runAfterLayout(this.viewRef.get(), new Runnable() {
+                @Override
                 public final void run() {
-                    SideSheetBehavior.this.m9672xc0f1d0a9(i);
+                    SideSheetBehavior.this.m9673xc0f1d0a9(i);
                 }
             });
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$setState$0$com-google-android-material-sidesheet-SideSheetBehavior  reason: not valid java name */
-    public /* synthetic */ void m9672xc0f1d0a9(int i) {
+    void m9673xc0f1d0a9(int i) {
         WeakReference<V> weakReference = this.viewRef;
         V v = weakReference != null ? weakReference.get() : null;
         if (v != null) {
@@ -576,7 +567,7 @@ public class SideSheetBehavior<V extends View> extends CoordinatorLayout.Behavio
         return parent != null && parent.isLayoutRequested() && v.isAttachedToWindow();
     }
 
-    @Override // com.google.android.material.sidesheet.Sheet
+    @Override
     public int getState() {
         return this.state;
     }
@@ -646,7 +637,6 @@ public class SideSheetBehavior<V extends View> extends CoordinatorLayout.Behavio
         return this.velocityTracker.getXVelocity();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void startSettling(View view, int i, boolean z) {
         if (isSettling(view, i, z)) {
             setStateInternal(2);
@@ -679,7 +669,6 @@ public class SideSheetBehavior<V extends View> extends CoordinatorLayout.Behavio
         return this.viewDragHelper;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public int calculateTargetStateOnViewReleased(View view, float f, float f2) {
         if (isExpandingOutwards(f)) {
             return 3;
@@ -698,7 +687,6 @@ public class SideSheetBehavior<V extends View> extends CoordinatorLayout.Behavio
         return this.sheetDelegate.isExpandingOutwards(f);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void dispatchOnSlide(View view, int i) {
         if (this.callbacks.isEmpty()) {
             return;
@@ -758,7 +746,7 @@ public class SideSheetBehavior<V extends View> extends CoordinatorLayout.Behavio
         return this.lastStableState;
     }
 
-    @Override // com.google.android.material.motion.MaterialBackHandler
+    @Override
     public void startBackProgress(BackEventCompat backEventCompat) {
         MaterialSideContainerBackHelper materialSideContainerBackHelper = this.sideContainerBackHelper;
         if (materialSideContainerBackHelper == null) {
@@ -767,7 +755,7 @@ public class SideSheetBehavior<V extends View> extends CoordinatorLayout.Behavio
         materialSideContainerBackHelper.startBackProgress(backEventCompat);
     }
 
-    @Override // com.google.android.material.motion.MaterialBackHandler
+    @Override
     public void updateBackProgress(BackEventCompat backEventCompat) {
         MaterialSideContainerBackHelper materialSideContainerBackHelper = this.sideContainerBackHelper;
         if (materialSideContainerBackHelper == null) {
@@ -792,7 +780,7 @@ public class SideSheetBehavior<V extends View> extends CoordinatorLayout.Behavio
         coplanarSiblingView.requestLayout();
     }
 
-    @Override // com.google.android.material.motion.MaterialBackHandler
+    @Override
     public void handleBackInvoked() {
         MaterialSideContainerBackHelper materialSideContainerBackHelper = this.sideContainerBackHelper;
         if (materialSideContainerBackHelper == null) {
@@ -802,8 +790,8 @@ public class SideSheetBehavior<V extends View> extends CoordinatorLayout.Behavio
         if (onHandleBackInvoked == null || Build.VERSION.SDK_INT < 34) {
             setState(5);
         } else {
-            this.sideContainerBackHelper.finishBackProgress(onHandleBackInvoked, getGravityFromSheetEdge(), new AnimatorListenerAdapter() { // from class: com.google.android.material.sidesheet.SideSheetBehavior.2
-                @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+            this.sideContainerBackHelper.finishBackProgress(onHandleBackInvoked, getGravityFromSheetEdge(), new AnimatorListenerAdapter() {
+                @Override
                 public void onAnimationEnd(Animator animator) {
                     SideSheetBehavior.this.setStateInternal(5);
                     if (SideSheetBehavior.this.viewRef == null || SideSheetBehavior.this.viewRef.get() == null) {
@@ -822,22 +810,20 @@ public class SideSheetBehavior<V extends View> extends CoordinatorLayout.Behavio
             return null;
         }
         final int coplanarSiblingAdjacentMargin = this.sheetDelegate.getCoplanarSiblingAdjacentMargin(marginLayoutParams);
-        return new ValueAnimator.AnimatorUpdateListener() { // from class: com.google.android.material.sidesheet.SideSheetBehavior$$ExternalSyntheticLambda2
-            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+        return new ValueAnimator.AnimatorUpdateListener() {
+            @Override
             public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                SideSheetBehavior.this.m9671xc3af8fb4(marginLayoutParams, coplanarSiblingAdjacentMargin, coplanarSiblingView, valueAnimator);
+                SideSheetBehavior.this.m9672xc3af8fb4(marginLayoutParams, coplanarSiblingAdjacentMargin, coplanarSiblingView, valueAnimator);
             }
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$getCoplanarFinishAnimatorUpdateListener$1$com-google-android-material-sidesheet-SideSheetBehavior  reason: not valid java name */
-    public /* synthetic */ void m9671xc3af8fb4(ViewGroup.MarginLayoutParams marginLayoutParams, int i, View view, ValueAnimator valueAnimator) {
+    void m9672xc3af8fb4(ViewGroup.MarginLayoutParams marginLayoutParams, int i, View view, ValueAnimator valueAnimator) {
         this.sheetDelegate.updateCoplanarSiblingAdjacentMargin(marginLayoutParams, AnimationUtils.lerp(i, 0, valueAnimator.getAnimatedFraction()));
         view.requestLayout();
     }
 
-    @Override // com.google.android.material.motion.MaterialBackHandler
+    @Override
     public void cancelBackProgress() {
         MaterialSideContainerBackHelper materialSideContainerBackHelper = this.sideContainerBackHelper;
         if (materialSideContainerBackHelper == null) {
@@ -850,13 +836,11 @@ public class SideSheetBehavior<V extends View> extends CoordinatorLayout.Behavio
         return this.sideContainerBackHelper;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public class StateSettlingTracker {
-        private final Runnable continueSettlingRunnable = new Runnable() { // from class: com.google.android.material.sidesheet.SideSheetBehavior$StateSettlingTracker$$ExternalSyntheticLambda0
-            @Override // java.lang.Runnable
+    class StateSettlingTracker {
+        private final Runnable continueSettlingRunnable = new Runnable() {
+            @Override
             public final void run() {
-                SideSheetBehavior.StateSettlingTracker.this.m9673xe5f914a3();
+                SideSheetBehavior.StateSettlingTracker.this.m9674xe5f914a3();
             }
         };
         private boolean isContinueSettlingRunnablePosted;
@@ -865,9 +849,7 @@ public class SideSheetBehavior<V extends View> extends CoordinatorLayout.Behavio
         StateSettlingTracker() {
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$new$0$com-google-android-material-sidesheet-SideSheetBehavior$StateSettlingTracker  reason: not valid java name */
-        public /* synthetic */ void m9673xe5f914a3() {
+        void m9674xe5f914a3() {
             this.isContinueSettlingRunnablePosted = false;
             if (SideSheetBehavior.this.viewDragHelper == null || !SideSheetBehavior.this.viewDragHelper.continueSettling(true)) {
                 if (SideSheetBehavior.this.state == 2) {
@@ -892,22 +874,19 @@ public class SideSheetBehavior<V extends View> extends CoordinatorLayout.Behavio
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    /* loaded from: classes4.dex */
-    public static class SavedState extends AbsSavedState {
-        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.ClassLoaderCreator<SavedState>() { // from class: com.google.android.material.sidesheet.SideSheetBehavior.SavedState.1
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.ClassLoaderCreator
+    protected static class SavedState extends AbsSavedState {
+        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.ClassLoaderCreator<SavedState>() {
+            @Override
             public SavedState createFromParcel(Parcel parcel, ClassLoader classLoader) {
                 return new SavedState(parcel, classLoader);
             }
 
-            @Override // android.os.Parcelable.Creator
+            @Override
             public SavedState createFromParcel(Parcel parcel) {
                 return new SavedState(parcel, (ClassLoader) null);
             }
 
-            @Override // android.os.Parcelable.Creator
+            @Override
             public SavedState[] newArray(int i) {
                 return new SavedState[i];
             }
@@ -928,7 +907,7 @@ public class SideSheetBehavior<V extends View> extends CoordinatorLayout.Behavio
             this.state = ((SideSheetBehavior) sideSheetBehavior).state;
         }
 
-        @Override // androidx.customview.view.AbsSavedState, android.os.Parcelable
+        @Override
         public void writeToParcel(Parcel parcel, int i) {
             super.writeToParcel(parcel, i);
             parcel.writeInt(this.state);
@@ -968,17 +947,15 @@ public class SideSheetBehavior<V extends View> extends CoordinatorLayout.Behavio
     }
 
     private AccessibilityViewCommand createAccessibilityViewCommandForState(final int i) {
-        return new AccessibilityViewCommand() { // from class: com.google.android.material.sidesheet.SideSheetBehavior$$ExternalSyntheticLambda1
-            @Override // androidx.core.view.accessibility.AccessibilityViewCommand
+        return new AccessibilityViewCommand() {
+            @Override
             public final boolean perform(View view, AccessibilityViewCommand.CommandArguments commandArguments) {
-                return SideSheetBehavior.this.m9670x564aa398(i, view, commandArguments);
+                return SideSheetBehavior.this.m9671x564aa398(i, view, commandArguments);
             }
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$createAccessibilityViewCommandForState$2$com-google-android-material-sidesheet-SideSheetBehavior  reason: not valid java name */
-    public /* synthetic */ boolean m9670x564aa398(int i, View view, AccessibilityViewCommand.CommandArguments commandArguments) {
+    boolean m9671x564aa398(int i, View view, AccessibilityViewCommand.CommandArguments commandArguments) {
         setState(i);
         return true;
     }

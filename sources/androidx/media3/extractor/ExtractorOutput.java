@@ -1,18 +1,17 @@
 package androidx.media3.extractor;
-/* loaded from: classes3.dex */
 public interface ExtractorOutput {
-    public static final ExtractorOutput PLACEHOLDER = new ExtractorOutput() { // from class: androidx.media3.extractor.ExtractorOutput.1
-        @Override // androidx.media3.extractor.ExtractorOutput
+    public static final ExtractorOutput PLACEHOLDER = new ExtractorOutput() {
+        @Override
         public TrackOutput track(int i, int i2) {
             throw new UnsupportedOperationException();
         }
 
-        @Override // androidx.media3.extractor.ExtractorOutput
+        @Override
         public void endTracks() {
             throw new UnsupportedOperationException();
         }
 
-        @Override // androidx.media3.extractor.ExtractorOutput
+        @Override
         public void seekMap(SeekMap seekMap) {
             throw new UnsupportedOperationException();
         }

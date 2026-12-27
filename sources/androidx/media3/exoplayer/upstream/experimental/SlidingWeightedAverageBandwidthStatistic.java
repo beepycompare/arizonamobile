@@ -5,7 +5,6 @@ import androidx.media3.common.util.Util;
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
 import java.util.ArrayDeque;
 import java.util.Deque;
-/* loaded from: classes3.dex */
 public class SlidingWeightedAverageBandwidthStatistic implements BandwidthStatistic {
     public static final int DEFAULT_MAX_SAMPLES_COUNT = 10;
     private double bitrateWeightProductSum;
@@ -14,12 +13,10 @@ public class SlidingWeightedAverageBandwidthStatistic implements BandwidthStatis
     private final ArrayDeque<Sample> samples;
     private double weightSum;
 
-    /* loaded from: classes3.dex */
     public interface SampleEvictionFunction {
         boolean shouldEvictSample(Deque<Sample> deque);
     }
 
-    /* loaded from: classes3.dex */
     public static class Sample {
         public final long bitrate;
         public final long timeAddedMs;
@@ -33,16 +30,15 @@ public class SlidingWeightedAverageBandwidthStatistic implements BandwidthStatis
     }
 
     public static SampleEvictionFunction getMaxCountEvictionFunction(final long j) {
-        return new SampleEvictionFunction() { // from class: androidx.media3.exoplayer.upstream.experimental.SlidingWeightedAverageBandwidthStatistic$$ExternalSyntheticLambda1
-            @Override // androidx.media3.exoplayer.upstream.experimental.SlidingWeightedAverageBandwidthStatistic.SampleEvictionFunction
+        return new SampleEvictionFunction() {
+            @Override
             public final boolean shouldEvictSample(Deque deque) {
                 return SlidingWeightedAverageBandwidthStatistic.lambda$getMaxCountEvictionFunction$0(j, deque);
             }
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ boolean lambda$getMaxCountEvictionFunction$0(long j, Deque deque) {
+    static boolean lambda$getMaxCountEvictionFunction$0(long j, Deque deque) {
         return ((long) deque.size()) >= j;
     }
 
@@ -51,16 +47,15 @@ public class SlidingWeightedAverageBandwidthStatistic implements BandwidthStatis
     }
 
     static SampleEvictionFunction getAgeBasedEvictionFunction(final long j, final Clock clock) {
-        return new SampleEvictionFunction() { // from class: androidx.media3.exoplayer.upstream.experimental.SlidingWeightedAverageBandwidthStatistic$$ExternalSyntheticLambda0
-            @Override // androidx.media3.exoplayer.upstream.experimental.SlidingWeightedAverageBandwidthStatistic.SampleEvictionFunction
+        return new SampleEvictionFunction() {
+            @Override
             public final boolean shouldEvictSample(Deque deque) {
                 return SlidingWeightedAverageBandwidthStatistic.lambda$getAgeBasedEvictionFunction$1(j, clock, deque);
             }
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ boolean lambda$getAgeBasedEvictionFunction$1(long j, Clock clock, Deque deque) {
+    static boolean lambda$getAgeBasedEvictionFunction$1(long j, Clock clock, Deque deque) {
         return !deque.isEmpty() && ((Sample) Util.castNonNull((Sample) deque.peek())).timeAddedMs + j < clock.elapsedRealtime();
     }
 
@@ -78,7 +73,7 @@ public class SlidingWeightedAverageBandwidthStatistic implements BandwidthStatis
         this.clock = clock;
     }
 
-    @Override // androidx.media3.exoplayer.upstream.experimental.BandwidthStatistic
+    @Override
     public void addSample(long j, long j2) {
         while (this.sampleEvictionFunction.shouldEvictSample(this.samples)) {
             Sample remove = this.samples.remove();
@@ -91,7 +86,7 @@ public class SlidingWeightedAverageBandwidthStatistic implements BandwidthStatis
         this.weightSum += sample.weight;
     }
 
-    @Override // androidx.media3.exoplayer.upstream.experimental.BandwidthStatistic
+    @Override
     public long getBandwidthEstimate() {
         if (this.samples.isEmpty()) {
             return Long.MIN_VALUE;
@@ -99,7 +94,7 @@ public class SlidingWeightedAverageBandwidthStatistic implements BandwidthStatis
         return (long) (this.bitrateWeightProductSum / this.weightSum);
     }
 
-    @Override // androidx.media3.exoplayer.upstream.experimental.BandwidthStatistic
+    @Override
     public void reset() {
         this.samples.clear();
         this.bitrateWeightProductSum = FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE;

@@ -1,6 +1,5 @@
 package com.adjust.sdk;
 
-import android.net.Uri;
 import android.net.UrlQuerySanitizer;
 import com.adjust.sdk.ActivityHandler;
 import java.io.UnsupportedEncodingException;
@@ -8,45 +7,88 @@ import java.net.URLDecoder;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-/* loaded from: classes3.dex */
 public class PackageFactory {
     private static final String ADJUST_PREFIX = "adjust_";
 
-    /* JADX WARN: Code restructure failed: missing block: B:5:0x0004, code lost:
-        r2 = r11.toString();
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static ActivityPackage buildDeeplinkSdkClickPackage(Uri uri, Uri uri2, long j, ActivityState activityState, AdjustConfig adjustConfig, DeviceInfo deviceInfo, GlobalParameters globalParameters, FirstSessionDelayManager firstSessionDelayManager, ActivityHandler.InternalState internalState) {
-        String uri3;
-        if (uri == null || uri3 == null || uri3.length() == 0) {
-            return null;
-        }
-        try {
-            uri3 = URLDecoder.decode(uri3, "UTF-8");
-        } catch (UnsupportedEncodingException e) {
-            AdjustFactory.getLogger().error("Deeplink url decoding failed due to UnsupportedEncodingException. Message: (%s)", e.getMessage());
-        } catch (IllegalArgumentException e2) {
-            AdjustFactory.getLogger().error("Deeplink url decoding failed due to IllegalArgumentException. Message: (%s)", e2.getMessage());
-        } catch (Exception e3) {
-            AdjustFactory.getLogger().error("Deeplink url decoding failed. Message: (%s)", e3.getMessage());
-        }
-        AdjustFactory.getLogger().verbose("Url to parse (%s)", uri3);
-        UrlQuerySanitizer urlQuerySanitizer = new UrlQuerySanitizer();
-        urlQuerySanitizer.setUnregisteredParameterValueSanitizer(UrlQuerySanitizer.getAllButNulLegal());
-        urlQuerySanitizer.setAllowUnregisteredParamaters(true);
-        urlQuerySanitizer.parseUrl(uri3);
-        PackageBuilder queryStringClickPackageBuilder = queryStringClickPackageBuilder(urlQuerySanitizer.getParameterList(), activityState, adjustConfig, deviceInfo, globalParameters, firstSessionDelayManager, internalState);
-        if (queryStringClickPackageBuilder == null) {
-            return null;
-        }
-        queryStringClickPackageBuilder.deeplink = uri.toString();
-        queryStringClickPackageBuilder.clickTimeInMilliseconds = j;
-        if (uri2 != null) {
-            queryStringClickPackageBuilder.referrer = uri2.toString();
-        }
-        return queryStringClickPackageBuilder.buildClickPackage(Constants.DEEPLINK);
+    public static com.adjust.sdk.ActivityPackage buildDeeplinkSdkClickPackage(android.net.Uri r11, android.net.Uri r12, long r13, com.adjust.sdk.ActivityState r15, com.adjust.sdk.AdjustConfig r16, com.adjust.sdk.DeviceInfo r17, com.adjust.sdk.GlobalParameters r18, com.adjust.sdk.FirstSessionDelayManager r19, com.adjust.sdk.ActivityHandler.InternalState r20) {
+        /*
+            r1 = 0
+            if (r11 != 0) goto L4
+            return r1
+        L4:
+            java.lang.String r2 = r11.toString()
+            if (r2 == 0) goto L9e
+            int r0 = r2.length()
+            if (r0 != 0) goto L12
+            goto L9e
+        L12:
+            java.lang.String r0 = "UTF-8"
+            java.lang.String r2 = java.net.URLDecoder.decode(r2, r0)     // Catch: java.lang.Exception -> L19 java.lang.IllegalArgumentException -> L2c java.io.UnsupportedEncodingException -> L3f
+            goto L51
+        L19:
+            r0 = move-exception
+            com.adjust.sdk.ILogger r3 = com.adjust.sdk.AdjustFactory.getLogger()
+            java.lang.String r0 = r0.getMessage()
+            java.lang.Object[] r0 = new java.lang.Object[]{r0}
+            java.lang.String r4 = "Deeplink url decoding failed. Message: (%s)"
+            r3.error(r4, r0)
+            goto L51
+        L2c:
+            r0 = move-exception
+            com.adjust.sdk.ILogger r3 = com.adjust.sdk.AdjustFactory.getLogger()
+            java.lang.String r0 = r0.getMessage()
+            java.lang.Object[] r0 = new java.lang.Object[]{r0}
+            java.lang.String r4 = "Deeplink url decoding failed due to IllegalArgumentException. Message: (%s)"
+            r3.error(r4, r0)
+            goto L51
+        L3f:
+            r0 = move-exception
+            com.adjust.sdk.ILogger r3 = com.adjust.sdk.AdjustFactory.getLogger()
+            java.lang.String r0 = r0.getMessage()
+            java.lang.Object[] r0 = new java.lang.Object[]{r0}
+            java.lang.String r4 = "Deeplink url decoding failed due to UnsupportedEncodingException. Message: (%s)"
+            r3.error(r4, r0)
+        L51:
+            com.adjust.sdk.ILogger r0 = com.adjust.sdk.AdjustFactory.getLogger()
+            java.lang.Object[] r3 = new java.lang.Object[]{r2}
+            java.lang.String r4 = "Url to parse (%s)"
+            r0.verbose(r4, r3)
+            android.net.UrlQuerySanitizer r0 = new android.net.UrlQuerySanitizer
+            r0.<init>()
+            android.net.UrlQuerySanitizer$ValueSanitizer r3 = android.net.UrlQuerySanitizer.getAllButNulLegal()
+            r0.setUnregisteredParameterValueSanitizer(r3)
+            r3 = 1
+            r0.setAllowUnregisteredParamaters(r3)
+            r0.parseUrl(r2)
+            java.util.List r4 = r0.getParameterList()
+            r5 = r15
+            r6 = r16
+            r7 = r17
+            r8 = r18
+            r9 = r19
+            r10 = r20
+            com.adjust.sdk.PackageBuilder r15 = queryStringClickPackageBuilder(r4, r5, r6, r7, r8, r9, r10)
+            if (r15 != 0) goto L87
+            return r1
+        L87:
+            java.lang.String r11 = r11.toString()
+            r15.deeplink = r11
+            r15.clickTimeInMilliseconds = r13
+            if (r12 == 0) goto L97
+            java.lang.String r11 = r12.toString()
+            r15.referrer = r11
+        L97:
+            java.lang.String r11 = "deeplink"
+            com.adjust.sdk.ActivityPackage r11 = r15.buildClickPackage(r11)
+            return r11
+        L9e:
+            return r1
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.adjust.sdk.PackageFactory.buildDeeplinkSdkClickPackage(android.net.Uri, android.net.Uri, long, com.adjust.sdk.ActivityState, com.adjust.sdk.AdjustConfig, com.adjust.sdk.DeviceInfo, com.adjust.sdk.GlobalParameters, com.adjust.sdk.FirstSessionDelayManager, com.adjust.sdk.ActivityHandler$InternalState):com.adjust.sdk.ActivityPackage");
     }
 
     public static ActivityPackage buildInstallReferrerSdkClickPackage(ReferrerDetails referrerDetails, String str, ActivityState activityState, AdjustConfig adjustConfig, DeviceInfo deviceInfo, GlobalParameters globalParameters, FirstSessionDelayManager firstSessionDelayManager, ActivityHandler.InternalState internalState) {

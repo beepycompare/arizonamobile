@@ -10,7 +10,6 @@ import androidx.viewbinding.ViewBindings;
 import com.davemorrissey.labs.subscaleview.SubsamplingScaleImageView;
 import ru.mrlargha.arizonaui.R;
 import ru.mrlargha.arizonaui.ghetto.GridOverlayView;
-/* loaded from: classes6.dex */
 public final class GhettoMapBinding implements ViewBinding {
     public final CardView button;
     public final SubsamplingScaleImageView mapView;
@@ -26,7 +25,7 @@ public final class GhettoMapBinding implements ViewBinding {
         this.overlayView = gridOverlayView;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

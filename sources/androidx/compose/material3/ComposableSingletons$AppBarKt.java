@@ -8,16 +8,12 @@ import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
-/* compiled from: AppBar.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class ComposableSingletons$AppBarKt {
     public static final ComposableSingletons$AppBarKt INSTANCE = new ComposableSingletons$AppBarKt();
-
-    /* renamed from: lambda$-944449303  reason: not valid java name */
-    private static Function2<Composer, Integer, Unit> f23lambda$944449303 = ComposableLambdaKt.composableLambdaInstance(-944449303, false, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.ComposableSingletons$AppBarKt$lambda$-944449303$1
-        @Override // kotlin.jvm.functions.Function2
-        public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    private static Function2<Composer, Integer, Unit> f23lambda$944449303 = ComposableLambdaKt.composableLambdaInstance(-944449303, false, new Function2<Composer, Integer, Unit>() {
+        @Override
+        public Unit invoke(Composer composer, Integer num) {
             invoke(composer, num.intValue());
             return Unit.INSTANCE;
         }
@@ -36,9 +32,9 @@ public final class ComposableSingletons$AppBarKt {
             }
         }
     });
-    private static Function3<RowScope, Composer, Integer, Unit> lambda$917296843 = ComposableLambdaKt.composableLambdaInstance(917296843, false, new Function3<RowScope, Composer, Integer, Unit>() { // from class: androidx.compose.material3.ComposableSingletons$AppBarKt$lambda$917296843$1
-        @Override // kotlin.jvm.functions.Function3
-        public /* bridge */ /* synthetic */ Unit invoke(RowScope rowScope, Composer composer, Integer num) {
+    private static Function3<RowScope, Composer, Integer, Unit> lambda$917296843 = ComposableLambdaKt.composableLambdaInstance(917296843, false, new Function3<RowScope, Composer, Integer, Unit>() {
+        @Override
+        public Unit invoke(RowScope rowScope, Composer composer, Integer num) {
             invoke(rowScope, composer, num.intValue());
             return Unit.INSTANCE;
         }
@@ -57,9 +53,9 @@ public final class ComposableSingletons$AppBarKt {
             }
         }
     });
-    private static Function2<Composer, Integer, Unit> lambda$657782987 = ComposableLambdaKt.composableLambdaInstance(657782987, false, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.ComposableSingletons$AppBarKt$lambda$657782987$1
-        @Override // kotlin.jvm.functions.Function2
-        public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    private static Function2<Composer, Integer, Unit> lambda$657782987 = ComposableLambdaKt.composableLambdaInstance(657782987, false, new Function2<Composer, Integer, Unit>() {
+        @Override
+        public Unit invoke(Composer composer, Integer num) {
             invoke(composer, num.intValue());
             return Unit.INSTANCE;
         }
@@ -78,11 +74,9 @@ public final class ComposableSingletons$AppBarKt {
             }
         }
     });
-
-    /* renamed from: lambda$-1270442071  reason: not valid java name */
-    private static Function3<RowScope, Composer, Integer, Unit> f7lambda$1270442071 = ComposableLambdaKt.composableLambdaInstance(-1270442071, false, new Function3<RowScope, Composer, Integer, Unit>() { // from class: androidx.compose.material3.ComposableSingletons$AppBarKt$lambda$-1270442071$1
-        @Override // kotlin.jvm.functions.Function3
-        public /* bridge */ /* synthetic */ Unit invoke(RowScope rowScope, Composer composer, Integer num) {
+    private static Function3<RowScope, Composer, Integer, Unit> f7lambda$1270442071 = ComposableLambdaKt.composableLambdaInstance(-1270442071, false, new Function3<RowScope, Composer, Integer, Unit>() {
+        @Override
+        public Unit invoke(RowScope rowScope, Composer composer, Integer num) {
             invoke(rowScope, composer, num.intValue());
             return Unit.INSTANCE;
         }
@@ -101,9 +95,9 @@ public final class ComposableSingletons$AppBarKt {
             }
         }
     });
-    private static Function2<Composer, Integer, Unit> lambda$1866429650 = ComposableLambdaKt.composableLambdaInstance(1866429650, false, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.ComposableSingletons$AppBarKt$lambda$1866429650$1
-        @Override // kotlin.jvm.functions.Function2
-        public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    private static Function2<Composer, Integer, Unit> lambda$1866429650 = ComposableLambdaKt.composableLambdaInstance(1866429650, false, new Function2<Composer, Integer, Unit>() {
+        @Override
+        public Unit invoke(Composer composer, Integer num) {
             invoke(composer, num.intValue());
             return Unit.INSTANCE;
         }
@@ -122,11 +116,9 @@ public final class ComposableSingletons$AppBarKt {
             }
         }
     });
-
-    /* renamed from: lambda$-541682128  reason: not valid java name */
-    private static Function3<RowScope, Composer, Integer, Unit> f17lambda$541682128 = ComposableLambdaKt.composableLambdaInstance(-541682128, false, new Function3<RowScope, Composer, Integer, Unit>() { // from class: androidx.compose.material3.ComposableSingletons$AppBarKt$lambda$-541682128$1
-        @Override // kotlin.jvm.functions.Function3
-        public /* bridge */ /* synthetic */ Unit invoke(RowScope rowScope, Composer composer, Integer num) {
+    private static Function3<RowScope, Composer, Integer, Unit> f17lambda$541682128 = ComposableLambdaKt.composableLambdaInstance(-541682128, false, new Function3<RowScope, Composer, Integer, Unit>() {
+        @Override
+        public Unit invoke(RowScope rowScope, Composer composer, Integer num) {
             invoke(rowScope, composer, num.intValue());
             return Unit.INSTANCE;
         }
@@ -145,9 +137,9 @@ public final class ComposableSingletons$AppBarKt {
             }
         }
     });
-    private static Function2<Composer, Integer, Unit> lambda$575301698 = ComposableLambdaKt.composableLambdaInstance(575301698, false, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.ComposableSingletons$AppBarKt$lambda$575301698$1
-        @Override // kotlin.jvm.functions.Function2
-        public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    private static Function2<Composer, Integer, Unit> lambda$575301698 = ComposableLambdaKt.composableLambdaInstance(575301698, false, new Function2<Composer, Integer, Unit>() {
+        @Override
+        public Unit invoke(Composer composer, Integer num) {
             invoke(composer, num.intValue());
             return Unit.INSTANCE;
         }
@@ -166,11 +158,9 @@ public final class ComposableSingletons$AppBarKt {
             }
         }
     });
-
-    /* renamed from: lambda$-643931612  reason: not valid java name */
-    private static Function3<RowScope, Composer, Integer, Unit> f18lambda$643931612 = ComposableLambdaKt.composableLambdaInstance(-643931612, false, new Function3<RowScope, Composer, Integer, Unit>() { // from class: androidx.compose.material3.ComposableSingletons$AppBarKt$lambda$-643931612$1
-        @Override // kotlin.jvm.functions.Function3
-        public /* bridge */ /* synthetic */ Unit invoke(RowScope rowScope, Composer composer, Integer num) {
+    private static Function3<RowScope, Composer, Integer, Unit> f18lambda$643931612 = ComposableLambdaKt.composableLambdaInstance(-643931612, false, new Function3<RowScope, Composer, Integer, Unit>() {
+        @Override
+        public Unit invoke(RowScope rowScope, Composer composer, Integer num) {
             invoke(rowScope, composer, num.intValue());
             return Unit.INSTANCE;
         }
@@ -189,11 +179,9 @@ public final class ComposableSingletons$AppBarKt {
             }
         }
     });
-
-    /* renamed from: lambda$-1168245838  reason: not valid java name */
-    private static Function2<Composer, Integer, Unit> f5lambda$1168245838 = ComposableLambdaKt.composableLambdaInstance(-1168245838, false, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.ComposableSingletons$AppBarKt$lambda$-1168245838$1
-        @Override // kotlin.jvm.functions.Function2
-        public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    private static Function2<Composer, Integer, Unit> f5lambda$1168245838 = ComposableLambdaKt.composableLambdaInstance(-1168245838, false, new Function2<Composer, Integer, Unit>() {
+        @Override
+        public Unit invoke(Composer composer, Integer num) {
             invoke(composer, num.intValue());
             return Unit.INSTANCE;
         }
@@ -212,11 +200,9 @@ public final class ComposableSingletons$AppBarKt {
             }
         }
     });
-
-    /* renamed from: lambda$-1401945836  reason: not valid java name */
-    private static Function3<RowScope, Composer, Integer, Unit> f9lambda$1401945836 = ComposableLambdaKt.composableLambdaInstance(-1401945836, false, new Function3<RowScope, Composer, Integer, Unit>() { // from class: androidx.compose.material3.ComposableSingletons$AppBarKt$lambda$-1401945836$1
-        @Override // kotlin.jvm.functions.Function3
-        public /* bridge */ /* synthetic */ Unit invoke(RowScope rowScope, Composer composer, Integer num) {
+    private static Function3<RowScope, Composer, Integer, Unit> f9lambda$1401945836 = ComposableLambdaKt.composableLambdaInstance(-1401945836, false, new Function3<RowScope, Composer, Integer, Unit>() {
+        @Override
+        public Unit invoke(RowScope rowScope, Composer composer, Integer num) {
             invoke(rowScope, composer, num.intValue());
             return Unit.INSTANCE;
         }
@@ -235,9 +221,9 @@ public final class ComposableSingletons$AppBarKt {
             }
         }
     });
-    private static Function2<Composer, Integer, Unit> lambda$1152131198 = ComposableLambdaKt.composableLambdaInstance(1152131198, false, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.ComposableSingletons$AppBarKt$lambda$1152131198$1
-        @Override // kotlin.jvm.functions.Function2
-        public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    private static Function2<Composer, Integer, Unit> lambda$1152131198 = ComposableLambdaKt.composableLambdaInstance(1152131198, false, new Function2<Composer, Integer, Unit>() {
+        @Override
+        public Unit invoke(Composer composer, Integer num) {
             invoke(composer, num.intValue());
             return Unit.INSTANCE;
         }
@@ -256,11 +242,9 @@ public final class ComposableSingletons$AppBarKt {
             }
         }
     });
-
-    /* renamed from: lambda$-1707954976  reason: not valid java name */
-    private static Function3<RowScope, Composer, Integer, Unit> f10lambda$1707954976 = ComposableLambdaKt.composableLambdaInstance(-1707954976, false, new Function3<RowScope, Composer, Integer, Unit>() { // from class: androidx.compose.material3.ComposableSingletons$AppBarKt$lambda$-1707954976$1
-        @Override // kotlin.jvm.functions.Function3
-        public /* bridge */ /* synthetic */ Unit invoke(RowScope rowScope, Composer composer, Integer num) {
+    private static Function3<RowScope, Composer, Integer, Unit> f10lambda$1707954976 = ComposableLambdaKt.composableLambdaInstance(-1707954976, false, new Function3<RowScope, Composer, Integer, Unit>() {
+        @Override
+        public Unit invoke(RowScope rowScope, Composer composer, Integer num) {
             invoke(rowScope, composer, num.intValue());
             return Unit.INSTANCE;
         }
@@ -279,11 +263,9 @@ public final class ComposableSingletons$AppBarKt {
             }
         }
     });
-
-    /* renamed from: lambda$-229000834  reason: not valid java name */
-    private static Function2<Composer, Integer, Unit> f15lambda$229000834 = ComposableLambdaKt.composableLambdaInstance(-229000834, false, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.ComposableSingletons$AppBarKt$lambda$-229000834$1
-        @Override // kotlin.jvm.functions.Function2
-        public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    private static Function2<Composer, Integer, Unit> f15lambda$229000834 = ComposableLambdaKt.composableLambdaInstance(-229000834, false, new Function2<Composer, Integer, Unit>() {
+        @Override
+        public Unit invoke(Composer composer, Integer num) {
             invoke(composer, num.intValue());
             return Unit.INSTANCE;
         }
@@ -302,11 +284,9 @@ public final class ComposableSingletons$AppBarKt {
             }
         }
     });
-
-    /* renamed from: lambda$-1276513184  reason: not valid java name */
-    private static Function3<RowScope, Composer, Integer, Unit> f8lambda$1276513184 = ComposableLambdaKt.composableLambdaInstance(-1276513184, false, new Function3<RowScope, Composer, Integer, Unit>() { // from class: androidx.compose.material3.ComposableSingletons$AppBarKt$lambda$-1276513184$1
-        @Override // kotlin.jvm.functions.Function3
-        public /* bridge */ /* synthetic */ Unit invoke(RowScope rowScope, Composer composer, Integer num) {
+    private static Function3<RowScope, Composer, Integer, Unit> f8lambda$1276513184 = ComposableLambdaKt.composableLambdaInstance(-1276513184, false, new Function3<RowScope, Composer, Integer, Unit>() {
+        @Override
+        public Unit invoke(RowScope rowScope, Composer composer, Integer num) {
             invoke(rowScope, composer, num.intValue());
             return Unit.INSTANCE;
         }
@@ -325,11 +305,9 @@ public final class ComposableSingletons$AppBarKt {
             }
         }
     });
-
-    /* renamed from: lambda$-185842620  reason: not valid java name */
-    private static Function2<Composer, Integer, Unit> f12lambda$185842620 = ComposableLambdaKt.composableLambdaInstance(-185842620, false, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.ComposableSingletons$AppBarKt$lambda$-185842620$1
-        @Override // kotlin.jvm.functions.Function2
-        public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    private static Function2<Composer, Integer, Unit> f12lambda$185842620 = ComposableLambdaKt.composableLambdaInstance(-185842620, false, new Function2<Composer, Integer, Unit>() {
+        @Override
+        public Unit invoke(Composer composer, Integer num) {
             invoke(composer, num.intValue());
             return Unit.INSTANCE;
         }
@@ -348,9 +326,9 @@ public final class ComposableSingletons$AppBarKt {
             }
         }
     });
-    private static Function3<RowScope, Composer, Integer, Unit> lambda$1113419554 = ComposableLambdaKt.composableLambdaInstance(1113419554, false, new Function3<RowScope, Composer, Integer, Unit>() { // from class: androidx.compose.material3.ComposableSingletons$AppBarKt$lambda$1113419554$1
-        @Override // kotlin.jvm.functions.Function3
-        public /* bridge */ /* synthetic */ Unit invoke(RowScope rowScope, Composer composer, Integer num) {
+    private static Function3<RowScope, Composer, Integer, Unit> lambda$1113419554 = ComposableLambdaKt.composableLambdaInstance(1113419554, false, new Function3<RowScope, Composer, Integer, Unit>() {
+        @Override
+        public Unit invoke(RowScope rowScope, Composer composer, Integer num) {
             invoke(rowScope, composer, num.intValue());
             return Unit.INSTANCE;
         }
@@ -369,11 +347,9 @@ public final class ComposableSingletons$AppBarKt {
             }
         }
     });
-
-    /* renamed from: lambda$-790317886  reason: not valid java name */
-    private static Function2<Composer, Integer, Unit> f22lambda$790317886 = ComposableLambdaKt.composableLambdaInstance(-790317886, false, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.ComposableSingletons$AppBarKt$lambda$-790317886$1
-        @Override // kotlin.jvm.functions.Function2
-        public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    private static Function2<Composer, Integer, Unit> f22lambda$790317886 = ComposableLambdaKt.composableLambdaInstance(-790317886, false, new Function2<Composer, Integer, Unit>() {
+        @Override
+        public Unit invoke(Composer composer, Integer num) {
             invoke(composer, num.intValue());
             return Unit.INSTANCE;
         }
@@ -392,11 +368,9 @@ public final class ComposableSingletons$AppBarKt {
             }
         }
     });
-
-    /* renamed from: lambda$-1926007989  reason: not valid java name */
-    private static Function2<Composer, Integer, Unit> f13lambda$1926007989 = ComposableLambdaKt.composableLambdaInstance(-1926007989, false, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.ComposableSingletons$AppBarKt$lambda$-1926007989$1
-        @Override // kotlin.jvm.functions.Function2
-        public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    private static Function2<Composer, Integer, Unit> f13lambda$1926007989 = ComposableLambdaKt.composableLambdaInstance(-1926007989, false, new Function2<Composer, Integer, Unit>() {
+        @Override
+        public Unit invoke(Composer composer, Integer num) {
             invoke(composer, num.intValue());
             return Unit.INSTANCE;
         }
@@ -415,11 +389,9 @@ public final class ComposableSingletons$AppBarKt {
             }
         }
     });
-
-    /* renamed from: lambda$-699106370  reason: not valid java name */
-    private static Function2<Composer, Integer, Unit> f20lambda$699106370 = ComposableLambdaKt.composableLambdaInstance(-699106370, false, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.ComposableSingletons$AppBarKt$lambda$-699106370$1
-        @Override // kotlin.jvm.functions.Function2
-        public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    private static Function2<Composer, Integer, Unit> f20lambda$699106370 = ComposableLambdaKt.composableLambdaInstance(-699106370, false, new Function2<Composer, Integer, Unit>() {
+        @Override
+        public Unit invoke(Composer composer, Integer num) {
             invoke(composer, num.intValue());
             return Unit.INSTANCE;
         }
@@ -438,9 +410,9 @@ public final class ComposableSingletons$AppBarKt {
             }
         }
     });
-    private static Function3<RowScope, Composer, Integer, Unit> lambda$1702484764 = ComposableLambdaKt.composableLambdaInstance(1702484764, false, new Function3<RowScope, Composer, Integer, Unit>() { // from class: androidx.compose.material3.ComposableSingletons$AppBarKt$lambda$1702484764$1
-        @Override // kotlin.jvm.functions.Function3
-        public /* bridge */ /* synthetic */ Unit invoke(RowScope rowScope, Composer composer, Integer num) {
+    private static Function3<RowScope, Composer, Integer, Unit> lambda$1702484764 = ComposableLambdaKt.composableLambdaInstance(1702484764, false, new Function3<RowScope, Composer, Integer, Unit>() {
+        @Override
+        public Unit invoke(RowScope rowScope, Composer composer, Integer num) {
             invoke(rowScope, composer, num.intValue());
             return Unit.INSTANCE;
         }
@@ -459,11 +431,9 @@ public final class ComposableSingletons$AppBarKt {
             }
         }
     });
-
-    /* renamed from: lambda$-1230986050  reason: not valid java name */
-    private static Function2<Composer, Integer, Unit> f6lambda$1230986050 = ComposableLambdaKt.composableLambdaInstance(-1230986050, false, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.ComposableSingletons$AppBarKt$lambda$-1230986050$1
-        @Override // kotlin.jvm.functions.Function2
-        public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    private static Function2<Composer, Integer, Unit> f6lambda$1230986050 = ComposableLambdaKt.composableLambdaInstance(-1230986050, false, new Function2<Composer, Integer, Unit>() {
+        @Override
+        public Unit invoke(Composer composer, Integer num) {
             invoke(composer, num.intValue());
             return Unit.INSTANCE;
         }
@@ -482,9 +452,9 @@ public final class ComposableSingletons$AppBarKt {
             }
         }
     });
-    private static Function3<RowScope, Composer, Integer, Unit> lambda$1921811868 = ComposableLambdaKt.composableLambdaInstance(1921811868, false, new Function3<RowScope, Composer, Integer, Unit>() { // from class: androidx.compose.material3.ComposableSingletons$AppBarKt$lambda$1921811868$1
-        @Override // kotlin.jvm.functions.Function3
-        public /* bridge */ /* synthetic */ Unit invoke(RowScope rowScope, Composer composer, Integer num) {
+    private static Function3<RowScope, Composer, Integer, Unit> lambda$1921811868 = ComposableLambdaKt.composableLambdaInstance(1921811868, false, new Function3<RowScope, Composer, Integer, Unit>() {
+        @Override
+        public Unit invoke(RowScope rowScope, Composer composer, Integer num) {
             invoke(rowScope, composer, num.intValue());
             return Unit.INSTANCE;
         }
@@ -503,11 +473,9 @@ public final class ComposableSingletons$AppBarKt {
             }
         }
     });
-
-    /* renamed from: lambda$-780193532  reason: not valid java name */
-    private static Function2<Composer, Integer, Unit> f21lambda$780193532 = ComposableLambdaKt.composableLambdaInstance(-780193532, false, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.ComposableSingletons$AppBarKt$lambda$-780193532$1
-        @Override // kotlin.jvm.functions.Function2
-        public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    private static Function2<Composer, Integer, Unit> f21lambda$780193532 = ComposableLambdaKt.composableLambdaInstance(-780193532, false, new Function2<Composer, Integer, Unit>() {
+        @Override
+        public Unit invoke(Composer composer, Integer num) {
             invoke(composer, num.intValue());
             return Unit.INSTANCE;
         }
@@ -526,11 +494,9 @@ public final class ComposableSingletons$AppBarKt {
             }
         }
     });
-
-    /* renamed from: lambda$-1846660506  reason: not valid java name */
-    private static Function3<RowScope, Composer, Integer, Unit> f11lambda$1846660506 = ComposableLambdaKt.composableLambdaInstance(-1846660506, false, new Function3<RowScope, Composer, Integer, Unit>() { // from class: androidx.compose.material3.ComposableSingletons$AppBarKt$lambda$-1846660506$1
-        @Override // kotlin.jvm.functions.Function3
-        public /* bridge */ /* synthetic */ Unit invoke(RowScope rowScope, Composer composer, Integer num) {
+    private static Function3<RowScope, Composer, Integer, Unit> f11lambda$1846660506 = ComposableLambdaKt.composableLambdaInstance(-1846660506, false, new Function3<RowScope, Composer, Integer, Unit>() {
+        @Override
+        public Unit invoke(RowScope rowScope, Composer composer, Integer num) {
             invoke(rowScope, composer, num.intValue());
             return Unit.INSTANCE;
         }
@@ -549,11 +515,9 @@ public final class ComposableSingletons$AppBarKt {
             }
         }
     });
-
-    /* renamed from: lambda$-661145402  reason: not valid java name */
-    private static Function2<Composer, Integer, Unit> f19lambda$661145402 = ComposableLambdaKt.composableLambdaInstance(-661145402, false, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.ComposableSingletons$AppBarKt$lambda$-661145402$1
-        @Override // kotlin.jvm.functions.Function2
-        public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    private static Function2<Composer, Integer, Unit> f19lambda$661145402 = ComposableLambdaKt.composableLambdaInstance(-661145402, false, new Function2<Composer, Integer, Unit>() {
+        @Override
+        public Unit invoke(Composer composer, Integer num) {
             invoke(composer, num.intValue());
             return Unit.INSTANCE;
         }
@@ -572,11 +536,9 @@ public final class ComposableSingletons$AppBarKt {
             }
         }
     });
-
-    /* renamed from: lambda$-1113422563  reason: not valid java name */
-    private static Function2<Composer, Integer, Unit> f4lambda$1113422563 = ComposableLambdaKt.composableLambdaInstance(-1113422563, false, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.ComposableSingletons$AppBarKt$lambda$-1113422563$1
-        @Override // kotlin.jvm.functions.Function2
-        public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    private static Function2<Composer, Integer, Unit> f4lambda$1113422563 = ComposableLambdaKt.composableLambdaInstance(-1113422563, false, new Function2<Composer, Integer, Unit>() {
+        @Override
+        public Unit invoke(Composer composer, Integer num) {
             invoke(composer, num.intValue());
             return Unit.INSTANCE;
         }
@@ -595,9 +557,9 @@ public final class ComposableSingletons$AppBarKt {
             }
         }
     });
-    private static Function2<Composer, Integer, Unit> lambda$1767216677 = ComposableLambdaKt.composableLambdaInstance(1767216677, false, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.ComposableSingletons$AppBarKt$lambda$1767216677$1
-        @Override // kotlin.jvm.functions.Function2
-        public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    private static Function2<Composer, Integer, Unit> lambda$1767216677 = ComposableLambdaKt.composableLambdaInstance(1767216677, false, new Function2<Composer, Integer, Unit>() {
+        @Override
+        public Unit invoke(Composer composer, Integer num) {
             invoke(composer, num.intValue());
             return Unit.INSTANCE;
         }
@@ -616,11 +578,9 @@ public final class ComposableSingletons$AppBarKt {
             }
         }
     });
-
-    /* renamed from: lambda$-470693625  reason: not valid java name */
-    private static Function3<RowScope, Composer, Integer, Unit> f16lambda$470693625 = ComposableLambdaKt.composableLambdaInstance(-470693625, false, new Function3<RowScope, Composer, Integer, Unit>() { // from class: androidx.compose.material3.ComposableSingletons$AppBarKt$lambda$-470693625$1
-        @Override // kotlin.jvm.functions.Function3
-        public /* bridge */ /* synthetic */ Unit invoke(RowScope rowScope, Composer composer, Integer num) {
+    private static Function3<RowScope, Composer, Integer, Unit> f16lambda$470693625 = ComposableLambdaKt.composableLambdaInstance(-470693625, false, new Function3<RowScope, Composer, Integer, Unit>() {
+        @Override
+        public Unit invoke(RowScope rowScope, Composer composer, Integer num) {
             invoke(rowScope, composer, num.intValue());
             return Unit.INSTANCE;
         }
@@ -639,11 +599,9 @@ public final class ComposableSingletons$AppBarKt {
             }
         }
     });
-
-    /* renamed from: lambda$-2101264077  reason: not valid java name */
-    private static Function2<Composer, Integer, Unit> f14lambda$2101264077 = ComposableLambdaKt.composableLambdaInstance(-2101264077, false, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.ComposableSingletons$AppBarKt$lambda$-2101264077$1
-        @Override // kotlin.jvm.functions.Function2
-        public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    private static Function2<Composer, Integer, Unit> f14lambda$2101264077 = ComposableLambdaKt.composableLambdaInstance(-2101264077, false, new Function2<Composer, Integer, Unit>() {
+        @Override
+        public Unit invoke(Composer composer, Integer num) {
             invoke(composer, num.intValue());
             return Unit.INSTANCE;
         }
@@ -662,9 +620,9 @@ public final class ComposableSingletons$AppBarKt {
             }
         }
     });
-    private static Function2<Composer, Integer, Unit> lambda$37575796 = ComposableLambdaKt.composableLambdaInstance(37575796, false, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.ComposableSingletons$AppBarKt$lambda$37575796$1
-        @Override // kotlin.jvm.functions.Function2
-        public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    private static Function2<Composer, Integer, Unit> lambda$37575796 = ComposableLambdaKt.composableLambdaInstance(37575796, false, new Function2<Composer, Integer, Unit>() {
+        @Override
+        public Unit invoke(Composer composer, Integer num) {
             invoke(composer, num.intValue());
             return Unit.INSTANCE;
         }
@@ -684,102 +642,82 @@ public final class ComposableSingletons$AppBarKt {
         }
     });
 
-    /* renamed from: getLambda$-1113422563$material3  reason: not valid java name */
     public final Function2<Composer, Integer, Unit> m2361getLambda$1113422563$material3() {
         return f4lambda$1113422563;
     }
 
-    /* renamed from: getLambda$-1168245838$material3  reason: not valid java name */
     public final Function2<Composer, Integer, Unit> m2362getLambda$1168245838$material3() {
         return f5lambda$1168245838;
     }
 
-    /* renamed from: getLambda$-1230986050$material3  reason: not valid java name */
     public final Function2<Composer, Integer, Unit> m2363getLambda$1230986050$material3() {
         return f6lambda$1230986050;
     }
 
-    /* renamed from: getLambda$-1270442071$material3  reason: not valid java name */
     public final Function3<RowScope, Composer, Integer, Unit> m2364getLambda$1270442071$material3() {
         return f7lambda$1270442071;
     }
 
-    /* renamed from: getLambda$-1276513184$material3  reason: not valid java name */
     public final Function3<RowScope, Composer, Integer, Unit> m2365getLambda$1276513184$material3() {
         return f8lambda$1276513184;
     }
 
-    /* renamed from: getLambda$-1401945836$material3  reason: not valid java name */
     public final Function3<RowScope, Composer, Integer, Unit> m2366getLambda$1401945836$material3() {
         return f9lambda$1401945836;
     }
 
-    /* renamed from: getLambda$-1707954976$material3  reason: not valid java name */
     public final Function3<RowScope, Composer, Integer, Unit> m2367getLambda$1707954976$material3() {
         return f10lambda$1707954976;
     }
 
-    /* renamed from: getLambda$-1846660506$material3  reason: not valid java name */
     public final Function3<RowScope, Composer, Integer, Unit> m2368getLambda$1846660506$material3() {
         return f11lambda$1846660506;
     }
 
-    /* renamed from: getLambda$-185842620$material3  reason: not valid java name */
     public final Function2<Composer, Integer, Unit> m2369getLambda$185842620$material3() {
         return f12lambda$185842620;
     }
 
-    /* renamed from: getLambda$-1926007989$material3  reason: not valid java name */
     public final Function2<Composer, Integer, Unit> m2370getLambda$1926007989$material3() {
         return f13lambda$1926007989;
     }
 
-    /* renamed from: getLambda$-2101264077$material3  reason: not valid java name */
     public final Function2<Composer, Integer, Unit> m2371getLambda$2101264077$material3() {
         return f14lambda$2101264077;
     }
 
-    /* renamed from: getLambda$-229000834$material3  reason: not valid java name */
     public final Function2<Composer, Integer, Unit> m2372getLambda$229000834$material3() {
         return f15lambda$229000834;
     }
 
-    /* renamed from: getLambda$-470693625$material3  reason: not valid java name */
     public final Function3<RowScope, Composer, Integer, Unit> m2373getLambda$470693625$material3() {
         return f16lambda$470693625;
     }
 
-    /* renamed from: getLambda$-541682128$material3  reason: not valid java name */
     public final Function3<RowScope, Composer, Integer, Unit> m2374getLambda$541682128$material3() {
         return f17lambda$541682128;
     }
 
-    /* renamed from: getLambda$-643931612$material3  reason: not valid java name */
     public final Function3<RowScope, Composer, Integer, Unit> m2375getLambda$643931612$material3() {
         return f18lambda$643931612;
     }
 
-    /* renamed from: getLambda$-661145402$material3  reason: not valid java name */
     public final Function2<Composer, Integer, Unit> m2376getLambda$661145402$material3() {
         return f19lambda$661145402;
     }
 
-    /* renamed from: getLambda$-699106370$material3  reason: not valid java name */
     public final Function2<Composer, Integer, Unit> m2377getLambda$699106370$material3() {
         return f20lambda$699106370;
     }
 
-    /* renamed from: getLambda$-780193532$material3  reason: not valid java name */
     public final Function2<Composer, Integer, Unit> m2378getLambda$780193532$material3() {
         return f21lambda$780193532;
     }
 
-    /* renamed from: getLambda$-790317886$material3  reason: not valid java name */
     public final Function2<Composer, Integer, Unit> m2379getLambda$790317886$material3() {
         return f22lambda$790317886;
     }
 
-    /* renamed from: getLambda$-944449303$material3  reason: not valid java name */
     public final Function2<Composer, Integer, Unit> m2380getLambda$944449303$material3() {
         return f23lambda$944449303;
     }

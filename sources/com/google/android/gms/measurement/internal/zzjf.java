@@ -1,12 +1,8 @@
 package com.google.android.gms.measurement.internal;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
-public abstract class zzjf extends zzje {
+abstract class zzjf extends zzje {
     private boolean zza;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzjf(zzic zzicVar) {
+    zzjf(zzic zzicVar) {
         super(zzicVar);
         this.zzu.zzF();
     }
@@ -16,13 +12,11 @@ public abstract class zzjf extends zzje {
     protected void zzbb() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final boolean zzv() {
+    final boolean zzv() {
         return this.zza;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void zzw() {
+    protected final void zzw() {
         if (!zzv()) {
             throw new IllegalStateException("Not initialized");
         }

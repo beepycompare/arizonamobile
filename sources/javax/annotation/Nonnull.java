@@ -9,13 +9,11 @@ import javax.annotation.meta.When;
 @TypeQualifier
 @Documented
 @Retention(RetentionPolicy.RUNTIME)
-/* loaded from: classes5.dex */
 public @interface Nonnull {
     When when() default When.ALWAYS;
 
-    /* loaded from: classes5.dex */
     public static class Checker implements TypeQualifierValidator<Nonnull> {
-        @Override // javax.annotation.meta.TypeQualifierValidator
+        @Override
         public When forConstantValue(Nonnull nonnull, Object obj) {
             if (obj == null) {
                 return When.NEVER;

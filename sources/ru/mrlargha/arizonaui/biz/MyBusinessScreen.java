@@ -32,9 +32,7 @@ import ru.mrlargha.commonui.utils.MapperKt;
 import ru.mrlargha.commonui.utils.UtilsKt;
 import ru.mrlargha.feature.business.R;
 import ru.mrlargha.feature.business.databinding.MyBizScreenBinding;
-/* compiled from: MyBusinessScreen.kt */
 @Metadata(d1 = {"\u0000t\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0003\u0018\u0000 *2\u00020\u0001:\u0002*+B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u0016\u0010\u0016\u001a\u00020\u00172\f\u0010\u0018\u001a\b\u0012\u0004\u0012\u00020\u001a0\u0019H\u0002J\u0010\u0010\u001b\u001a\u00020\u00172\u0006\u0010\u0018\u001a\u00020\u001cH\u0002J\u0010\u0010\u001d\u001a\u00020\u00172\u0006\u0010\u0018\u001a\u00020\u001eH\u0002J\u0010\u0010\u001f\u001a\u00020\u00172\u0006\u0010\u0018\u001a\u00020\u001cH\u0002J\u0016\u0010 \u001a\u00020\u00172\f\u0010!\u001a\b\u0012\u0004\u0012\u00020\"0\u0019H\u0002J\u0018\u0010#\u001a\u00020\u00172\u0006\u0010$\u001a\u00020%2\u0006\u0010&\u001a\u00020\u0005H\u0016J\u0010\u0010'\u001a\u00020\u00172\u0006\u0010(\u001a\u00020)H\u0016R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u000fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0011X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0013X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0014\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0015\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006,"}, d2 = {"Lru/mrlargha/arizonaui/biz/MyBusinessScreen;", "Lru/mrlargha/commonui/core/SAMPUIElement;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "<init>", "(Landroid/app/Activity;I)V", "myBizScreen", "Landroidx/constraintlayout/widget/ConstraintLayout;", "binding", "Lru/mrlargha/feature/business/databinding/MyBizScreenBinding;", "bizListAdapter", "Lru/mrlargha/arizonaui/biz/MyBusinessListAdapter;", "mainBizStatAdapter", "Lru/mrlargha/arizonaui/biz/MyBusinessMainInfoAdapter;", "parentStatAdapter", "Lru/mrlargha/arizonaui/biz/MyBusinessParentStatAdapter;", "menuAdapter", "Lru/mrlargha/arizonaui/biz/MyBusinessMenuAdapter;", "currentPage", "currentBizId", "setBizList", "", "info", "", "Lru/mrlargha/arizonaui/biz/MyBusinessScreen$Companion$BusinessItemInfo;", "setMainBizInfo", "Lru/mrlargha/arizonaui/biz/MyBusinessScreen$Companion$MainBusinessInfo;", "setBizStat", "Lru/mrlargha/arizonaui/biz/MyBusinessScreen$Companion$BusinessDetailInfo;", "setBalance", "setMenuList", "items", "Lru/mrlargha/arizonaui/biz/MyBusinessScreen$Companion$MenuItem;", "onBackendMessageHandled", "data", "", "subId", "setVisibility", "visible", "", "Companion", "Spawner", "business"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class MyBusinessScreen extends SAMPUIElement {
     public static final Companion Companion = new Companion(null);
     private final MyBizScreenBinding binding;
@@ -46,7 +44,6 @@ public final class MyBusinessScreen extends SAMPUIElement {
     private final ConstraintLayout myBizScreen;
     private final MyBusinessParentStatAdapter parentStatAdapter;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public MyBusinessScreen(Activity targetActivity, int i) {
         super(targetActivity, i);
         Intrinsics.checkNotNullParameter(targetActivity, "targetActivity");
@@ -72,20 +69,20 @@ public final class MyBusinessScreen extends SAMPUIElement {
         bind.businessMainStatRc.addItemDecoration(new LinearItemDecoration(0.2372f, 1.0f, 0.0f));
         bind.parentStatRc.setAdapter(myBusinessParentStatAdapter);
         bind.menuRc.setAdapter(myBusinessMenuAdapter);
-        myBusinessListAdapter.setOnBizClickListener(new MyBusinessListAdapter.OnBizClickListener() { // from class: ru.mrlargha.arizonaui.biz.MyBusinessScreen$1$1
-            @Override // ru.mrlargha.arizonaui.biz.MyBusinessListAdapter.OnBizClickListener
+        myBusinessListAdapter.setOnBizClickListener(new MyBusinessListAdapter.OnBizClickListener() {
+            @Override
             public void callback(int i2) {
                 SAMPUIElement.notifyClick$default(MyBusinessScreen.this, i2, 1, null, 4, null);
             }
         });
-        myBusinessParentStatAdapter.setOnParentItemClickListener(new MyBusinessParentStatAdapter.OnParentItemClickListener() { // from class: ru.mrlargha.arizonaui.biz.MyBusinessScreen$1$2
-            @Override // ru.mrlargha.arizonaui.biz.MyBusinessParentStatAdapter.OnParentItemClickListener
+        myBusinessParentStatAdapter.setOnParentItemClickListener(new MyBusinessParentStatAdapter.OnParentItemClickListener() {
+            @Override
             public void callback(int i2) {
                 SAMPUIElement.notifyClick$default(MyBusinessScreen.this, i2, 6, null, 4, null);
             }
         });
-        myBusinessMenuAdapter.setOnParentItemClickListener(new MyBusinessMenuAdapter.OnParentItemClickListener() { // from class: ru.mrlargha.arizonaui.biz.MyBusinessScreen$1$3
-            @Override // ru.mrlargha.arizonaui.biz.MyBusinessMenuAdapter.OnParentItemClickListener
+        myBusinessMenuAdapter.setOnParentItemClickListener(new MyBusinessMenuAdapter.OnParentItemClickListener() {
+            @Override
             public void callback(int i2) {
                 SAMPUIElement.notifyClick$default(MyBusinessScreen.this, i2, 2, null, 4, null);
             }
@@ -93,8 +90,8 @@ public final class MyBusinessScreen extends SAMPUIElement {
         EasyAnimation easyAnimation = EasyAnimation.INSTANCE;
         ImageView backButton = bind.backButton;
         Intrinsics.checkNotNullExpressionValue(backButton, "backButton");
-        EasyAnimation.animateClick$default(easyAnimation, backButton, 0L, null, new Function0() { // from class: ru.mrlargha.arizonaui.biz.MyBusinessScreen$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function0
+        EasyAnimation.animateClick$default(easyAnimation, backButton, 0L, null, new Function0() {
+            @Override
             public final Object invoke() {
                 return MyBusinessScreen.lambda$0$0(MyBusinessScreen.this);
             }
@@ -102,8 +99,8 @@ public final class MyBusinessScreen extends SAMPUIElement {
         EasyAnimation easyAnimation2 = EasyAnimation.INSTANCE;
         ImageView exitButton = bind.exitButton;
         Intrinsics.checkNotNullExpressionValue(exitButton, "exitButton");
-        EasyAnimation.animateClick$default(easyAnimation2, exitButton, 0L, null, new Function0() { // from class: ru.mrlargha.arizonaui.biz.MyBusinessScreen$$ExternalSyntheticLambda1
-            @Override // kotlin.jvm.functions.Function0
+        EasyAnimation.animateClick$default(easyAnimation2, exitButton, 0L, null, new Function0() {
+            @Override
             public final Object invoke() {
                 return MyBusinessScreen.lambda$0$1(MyBizScreenBinding.this, this);
             }
@@ -111,8 +108,8 @@ public final class MyBusinessScreen extends SAMPUIElement {
         EasyAnimation easyAnimation3 = EasyAnimation.INSTANCE;
         ConstraintLayout topUpButton = bind.topUpButton;
         Intrinsics.checkNotNullExpressionValue(topUpButton, "topUpButton");
-        EasyAnimation.animateClick$default(easyAnimation3, topUpButton, 0L, null, new Function0() { // from class: ru.mrlargha.arizonaui.biz.MyBusinessScreen$$ExternalSyntheticLambda2
-            @Override // kotlin.jvm.functions.Function0
+        EasyAnimation.animateClick$default(easyAnimation3, topUpButton, 0L, null, new Function0() {
+            @Override
             public final Object invoke() {
                 return MyBusinessScreen.lambda$0$2(MyBusinessScreen.this);
             }
@@ -120,14 +117,14 @@ public final class MyBusinessScreen extends SAMPUIElement {
         EasyAnimation easyAnimation4 = EasyAnimation.INSTANCE;
         ConstraintLayout withdrawButton = bind.withdrawButton;
         Intrinsics.checkNotNullExpressionValue(withdrawButton, "withdrawButton");
-        EasyAnimation.animateClick$default(easyAnimation4, withdrawButton, 0L, null, new Function0() { // from class: ru.mrlargha.arizonaui.biz.MyBusinessScreen$$ExternalSyntheticLambda3
-            @Override // kotlin.jvm.functions.Function0
+        EasyAnimation.animateClick$default(easyAnimation4, withdrawButton, 0L, null, new Function0() {
+            @Override
             public final Object invoke() {
                 return MyBusinessScreen.lambda$0$3(MyBusinessScreen.this);
             }
         }, 3, null);
-        bind.openBizSwitch.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.arizonaui.biz.MyBusinessScreen$$ExternalSyntheticLambda4
-            @Override // android.view.View.OnClickListener
+        bind.openBizSwitch.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 MyBusinessScreen.lambda$0$4(MyBizScreenBinding.this, this, view);
             }
@@ -136,34 +133,29 @@ public final class MyBusinessScreen extends SAMPUIElement {
         bind.balanceCurrency.setText(UtilsKt.isArizonaType() ? "" : "₽");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit lambda$0$0(MyBusinessScreen myBusinessScreen) {
+    static final Unit lambda$0$0(MyBusinessScreen myBusinessScreen) {
         SAMPUIElement.notifyClick$default(myBusinessScreen, 0, 5, null, 4, null);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit lambda$0$1(MyBizScreenBinding myBizScreenBinding, MyBusinessScreen myBusinessScreen) {
+    static final Unit lambda$0$1(MyBizScreenBinding myBizScreenBinding, MyBusinessScreen myBusinessScreen) {
         myBizScreenBinding.businessRc.getRecycledViewPool().clear();
         myBusinessScreen.bizListAdapter.clearBusinesses();
         SAMPUIElement.notifyClick$default(myBusinessScreen, 1, 5, null, 4, null);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit lambda$0$2(MyBusinessScreen myBusinessScreen) {
+    static final Unit lambda$0$2(MyBusinessScreen myBusinessScreen) {
         SAMPUIElement.notifyClick$default(myBusinessScreen, 0, 4, null, 4, null);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit lambda$0$3(MyBusinessScreen myBusinessScreen) {
+    static final Unit lambda$0$3(MyBusinessScreen myBusinessScreen) {
         SAMPUIElement.notifyClick$default(myBusinessScreen, 0, 3, null, 4, null);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void lambda$0$4(MyBizScreenBinding myBizScreenBinding, MyBusinessScreen myBusinessScreen, View view) {
+    static final void lambda$0$4(MyBizScreenBinding myBizScreenBinding, MyBusinessScreen myBusinessScreen, View view) {
         if (!myBizScreenBinding.openBizSwitch.isChecked()) {
             myBizScreenBinding.bizStatus.setText("Закрыт");
             myBizScreenBinding.bizStatus.setTextColor(Color.parseColor("#F02A2A"));
@@ -477,7 +469,7 @@ public final class MyBusinessScreen extends SAMPUIElement {
         this.menuAdapter.addMenu(list);
     }
 
-    @Override // ru.mrlargha.commonui.core.SAMPUIElement
+    @Override
     public void onBackendMessageHandled(String data, int i) {
         Intrinsics.checkNotNullParameter(data, "data");
         if (i == 0) {
@@ -500,24 +492,20 @@ public final class MyBusinessScreen extends SAMPUIElement {
         }
     }
 
-    @Override // ru.mrlargha.commonui.core.SAMPUIElement
+    @Override
     public void setVisibility(boolean z) {
         super.setVisibility(z);
         this.binding.businessRc.getRecycledViewPool().clear();
         this.bizListAdapter.clearBusinesses();
     }
 
-    /* compiled from: MyBusinessScreen.kt */
     @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u000b\b\u0086\u0003\u0018\u00002\u00020\u0001:\b\u0004\u0005\u0006\u0007\b\t\n\u000bB\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003¨\u0006\f"}, d2 = {"Lru/mrlargha/arizonaui/biz/MyBusinessScreen$Companion;", "", "<init>", "()V", "BusinessItemInfo", "BusinessItemStatInfo", "MainBusinessInfo", "MainBusinessInfoStat", "BusinessDetailInfo", "BusinessDetailInfoItem", "MenuItem", "SubMenuItem", "business"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
-        /* compiled from: MyBusinessScreen.kt */
         @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0014\n\u0002\u0010\u000b\n\u0002\b\u0004\b\u0086\b\u0018\u00002\u00020\u0001B=\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0005\u0012\u0006\u0010\u0007\u001a\u00020\u0003\u0012\f\u0010\b\u001a\b\u0012\u0004\u0012\u00020\n0\t\u0012\u0006\u0010\u000b\u001a\u00020\u0003¢\u0006\u0004\b\f\u0010\rJ\t\u0010\u0017\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0018\u001a\u00020\u0005HÆ\u0003J\t\u0010\u0019\u001a\u00020\u0005HÆ\u0003J\t\u0010\u001a\u001a\u00020\u0003HÆ\u0003J\u000f\u0010\u001b\u001a\b\u0012\u0004\u0012\u00020\n0\tHÆ\u0003J\t\u0010\u001c\u001a\u00020\u0003HÆ\u0003JK\u0010\u001d\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u00052\b\b\u0002\u0010\u0007\u001a\u00020\u00032\u000e\b\u0002\u0010\b\u001a\b\u0012\u0004\u0012\u00020\n0\t2\b\b\u0002\u0010\u000b\u001a\u00020\u0003HÆ\u0001J\u0014\u0010\u001e\u001a\u00020\u001f2\b\u0010 \u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010!\u001a\u00020\u0003HÖ\u0081\u0004J\n\u0010\"\u001a\u00020\u0005HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000fR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u0011R\u0011\u0010\u0006\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0012\u0010\u0011R\u0011\u0010\u0007\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u000fR\u0017\u0010\b\u001a\b\u0012\u0004\u0012\u00020\n0\t¢\u0006\b\n\u0000\u001a\u0004\b\u0014\u0010\u0015R\u0011\u0010\u000b\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0016\u0010\u000f¨\u0006#"}, d2 = {"Lru/mrlargha/arizonaui/biz/MyBusinessScreen$Companion$BusinessItemInfo;", "", TtmlNode.ATTR_ID, "", ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "", "title", NotificationStatsPayloadFactory.API_EVENT_OPENED, "stats", "", "Lru/mrlargha/arizonaui/biz/MyBusinessScreen$Companion$BusinessItemStatInfo;", "rank", "<init>", "(ILjava/lang/String;Ljava/lang/String;ILjava/util/List;I)V", "getId", "()I", "getType", "()Ljava/lang/String;", "getTitle", "getOpened", "getStats", "()Ljava/util/List;", "getRank", "component1", "component2", "component3", "component4", "component5", "component6", "copy", "equals", "", "other", "hashCode", "toString", "business"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes6.dex */
         public static final class BusinessItemInfo {
             private final int id;
             private final int opened;
@@ -526,7 +514,7 @@ public final class MyBusinessScreen extends SAMPUIElement {
             private final String title;
             private final String type;
 
-            public static /* synthetic */ BusinessItemInfo copy$default(BusinessItemInfo businessItemInfo, int i, String str, String str2, int i2, List list, int i3, int i4, Object obj) {
+            public static BusinessItemInfo copy$default(BusinessItemInfo businessItemInfo, int i, String str, String str2, int i2, List list, int i3, int i4, Object obj) {
                 if ((i4 & 1) != 0) {
                     i = businessItemInfo.id;
                 }
@@ -646,15 +634,13 @@ public final class MyBusinessScreen extends SAMPUIElement {
         private Companion() {
         }
 
-        /* compiled from: MyBusinessScreen.kt */
         @Metadata(d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0002\b\r\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\b\u0086\b\u0018\u00002\u00020\u0001B\u001f\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0003¢\u0006\u0004\b\u0006\u0010\u0007J\t\u0010\f\u001a\u00020\u0003HÆ\u0003J\t\u0010\r\u001a\u00020\u0003HÆ\u0003J\t\u0010\u000e\u001a\u00020\u0003HÆ\u0003J'\u0010\u000f\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u0003HÆ\u0001J\u0014\u0010\u0010\u001a\u00020\u00112\b\u0010\u0012\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010\u0013\u001a\u00020\u0014HÖ\u0081\u0004J\n\u0010\u0015\u001a\u00020\u0003HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\tR\u0011\u0010\u0005\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\t¨\u0006\u0016"}, d2 = {"Lru/mrlargha/arizonaui/biz/MyBusinessScreen$Companion$BusinessItemStatInfo;", "", "title", "", "value", "icon", "<init>", "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V", "getTitle", "()Ljava/lang/String;", "getValue", "getIcon", "component1", "component2", "component3", "copy", "equals", "", "other", "hashCode", "", "toString", "business"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes6.dex */
         public static final class BusinessItemStatInfo {
             private final String icon;
             private final String title;
             private final String value;
 
-            public static /* synthetic */ BusinessItemStatInfo copy$default(BusinessItemStatInfo businessItemStatInfo, String str, String str2, String str3, int i, Object obj) {
+            public static BusinessItemStatInfo copy$default(BusinessItemStatInfo businessItemStatInfo, String str, String str2, String str3, int i, Object obj) {
                 if ((i & 1) != 0) {
                     str = businessItemStatInfo.title;
                 }
@@ -729,9 +715,7 @@ public final class MyBusinessScreen extends SAMPUIElement {
             }
         }
 
-        /* compiled from: MyBusinessScreen.kt */
         @Metadata(d1 = {"\u00004\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\t\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0017\n\u0002\u0010\u000b\n\u0002\b\u0004\b\u0086\b\u0018\u00002\u00020\u0001BG\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0005\u0012\u0006\u0010\u0007\u001a\u00020\b\u0012\u0006\u0010\t\u001a\u00020\u0003\u0012\f\u0010\n\u001a\b\u0012\u0004\u0012\u00020\f0\u000b\u0012\b\u0010\r\u001a\u0004\u0018\u00010\u0005¢\u0006\u0004\b\u000e\u0010\u000fJ\t\u0010\u001b\u001a\u00020\u0003HÆ\u0003J\t\u0010\u001c\u001a\u00020\u0005HÆ\u0003J\t\u0010\u001d\u001a\u00020\u0005HÆ\u0003J\t\u0010\u001e\u001a\u00020\bHÆ\u0003J\t\u0010\u001f\u001a\u00020\u0003HÆ\u0003J\u000f\u0010 \u001a\b\u0012\u0004\u0012\u00020\f0\u000bHÆ\u0003J\u000b\u0010!\u001a\u0004\u0018\u00010\u0005HÆ\u0003JW\u0010\"\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u00052\b\b\u0002\u0010\u0007\u001a\u00020\b2\b\b\u0002\u0010\t\u001a\u00020\u00032\u000e\b\u0002\u0010\n\u001a\b\u0012\u0004\u0012\u00020\f0\u000b2\n\b\u0002\u0010\r\u001a\u0004\u0018\u00010\u0005HÆ\u0001J\u0014\u0010#\u001a\u00020$2\b\u0010%\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010&\u001a\u00020\u0003HÖ\u0081\u0004J\n\u0010'\u001a\u00020\u0005HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u0011R\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0012\u0010\u0013R\u0011\u0010\u0006\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0014\u0010\u0013R\u0011\u0010\u0007\u001a\u00020\b¢\u0006\b\n\u0000\u001a\u0004\b\u0015\u0010\u0016R\u0011\u0010\t\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0017\u0010\u0011R\u0017\u0010\n\u001a\b\u0012\u0004\u0012\u00020\f0\u000b¢\u0006\b\n\u0000\u001a\u0004\b\u0018\u0010\u0019R\u0013\u0010\r\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u001a\u0010\u0013¨\u0006("}, d2 = {"Lru/mrlargha/arizonaui/biz/MyBusinessScreen$Companion$MainBusinessInfo;", "", TtmlNode.ATTR_ID, "", ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "", "title", "balance", "", NotificationStatsPayloadFactory.API_EVENT_OPENED, "stats", "", "Lru/mrlargha/arizonaui/biz/MyBusinessScreen$Companion$MainBusinessInfoStat;", FirebaseAnalytics.Param.CURRENCY, "<init>", "(ILjava/lang/String;Ljava/lang/String;JILjava/util/List;Ljava/lang/String;)V", "getId", "()I", "getType", "()Ljava/lang/String;", "getTitle", "getBalance", "()J", "getOpened", "getStats", "()Ljava/util/List;", "getCurrency", "component1", "component2", "component3", "component4", "component5", "component6", "component7", "copy", "equals", "", "other", "hashCode", "toString", "business"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes6.dex */
         public static final class MainBusinessInfo {
             private final long balance;
             private final String currency;
@@ -741,7 +725,7 @@ public final class MyBusinessScreen extends SAMPUIElement {
             private final String title;
             private final String type;
 
-            public static /* synthetic */ MainBusinessInfo copy$default(MainBusinessInfo mainBusinessInfo, int i, String str, String str2, long j, int i2, List list, String str3, int i3, Object obj) {
+            public static MainBusinessInfo copy$default(MainBusinessInfo mainBusinessInfo, int i, String str, String str2, long j, int i2, List list, String str3, int i3, Object obj) {
                 if ((i3 & 1) != 0) {
                     i = mainBusinessInfo.id;
                 }
@@ -875,16 +859,14 @@ public final class MyBusinessScreen extends SAMPUIElement {
             }
         }
 
-        /* compiled from: MyBusinessScreen.kt */
         @Metadata(d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0010\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\b\u0086\b\u0018\u00002\u00020\u0001B+\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\b\u0010\u0005\u001a\u0004\u0018\u00010\u0003\u0012\b\u0010\u0006\u001a\u0004\u0018\u00010\u0003¢\u0006\u0004\b\u0007\u0010\bJ\t\u0010\u000e\u001a\u00020\u0003HÆ\u0003J\t\u0010\u000f\u001a\u00020\u0003HÆ\u0003J\u000b\u0010\u0010\u001a\u0004\u0018\u00010\u0003HÆ\u0003J\u000b\u0010\u0011\u001a\u0004\u0018\u00010\u0003HÆ\u0003J5\u0010\u0012\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\n\b\u0002\u0010\u0005\u001a\u0004\u0018\u00010\u00032\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u0003HÆ\u0001J\u0014\u0010\u0013\u001a\u00020\u00142\b\u0010\u0015\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010\u0016\u001a\u00020\u0017HÖ\u0081\u0004J\n\u0010\u0018\u001a\u00020\u0003HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\nR\u0013\u0010\u0005\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\nR\u0013\u0010\u0006\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\n¨\u0006\u0019"}, d2 = {"Lru/mrlargha/arizonaui/biz/MyBusinessScreen$Companion$MainBusinessInfoStat;", "", "title", "", "value", Constants.ScionAnalytics.PARAM_LABEL, "maxValue", "<init>", "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V", "getTitle", "()Ljava/lang/String;", "getValue", "getLabel", "getMaxValue", "component1", "component2", "component3", "component4", "copy", "equals", "", "other", "hashCode", "", "toString", "business"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes6.dex */
         public static final class MainBusinessInfoStat {
             private final String label;
             private final String maxValue;
             private final String title;
             private final String value;
 
-            public static /* synthetic */ MainBusinessInfoStat copy$default(MainBusinessInfoStat mainBusinessInfoStat, String str, String str2, String str3, String str4, int i, Object obj) {
+            public static MainBusinessInfoStat copy$default(MainBusinessInfoStat mainBusinessInfoStat, String str, String str2, String str3, String str4, int i, Object obj) {
                 if ((i & 1) != 0) {
                     str = mainBusinessInfoStat.title;
                 }
@@ -974,17 +956,14 @@ public final class MyBusinessScreen extends SAMPUIElement {
             }
         }
 
-        /* compiled from: MyBusinessScreen.kt */
         @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u000f\n\u0002\u0010\u000b\n\u0002\b\u0004\b\u0086\b\u0018\u00002\u00020\u0001B-\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0006\u0012\f\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\t0\b¢\u0006\u0004\b\n\u0010\u000bJ\t\u0010\u0013\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0014\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0015\u001a\u00020\u0006HÆ\u0003J\u000f\u0010\u0016\u001a\b\u0012\u0004\u0012\u00020\t0\bHÆ\u0003J7\u0010\u0017\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u00062\u000e\b\u0002\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\t0\bHÆ\u0001J\u0014\u0010\u0018\u001a\u00020\u00192\b\u0010\u001a\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010\u001b\u001a\u00020\u0006HÖ\u0081\u0004J\n\u0010\u001c\u001a\u00020\u0003HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\rR\u0011\u0010\u0005\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010R\u0017\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\t0\b¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0012¨\u0006\u001d"}, d2 = {"Lru/mrlargha/arizonaui/biz/MyBusinessScreen$Companion$BusinessDetailInfo;", "", TtmlNode.ATTR_ID, "", "title", "editable", "", "items", "", "Lru/mrlargha/arizonaui/biz/MyBusinessScreen$Companion$BusinessDetailInfoItem;", "<init>", "(Ljava/lang/String;Ljava/lang/String;ILjava/util/List;)V", "getId", "()Ljava/lang/String;", "getTitle", "getEditable", "()I", "getItems", "()Ljava/util/List;", "component1", "component2", "component3", "component4", "copy", "equals", "", "other", "hashCode", "toString", "business"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes6.dex */
         public static final class BusinessDetailInfo {
             private final int editable;
             private final String id;
             private final List<BusinessDetailInfoItem> items;
             private final String title;
 
-            /* JADX WARN: Multi-variable type inference failed */
-            public static /* synthetic */ BusinessDetailInfo copy$default(BusinessDetailInfo businessDetailInfo, String str, String str2, int i, List list, int i2, Object obj) {
+            public static BusinessDetailInfo copy$default(BusinessDetailInfo businessDetailInfo, String str, String str2, int i, List list, int i2, Object obj) {
                 if ((i2 & 1) != 0) {
                     str = businessDetailInfo.id;
                 }
@@ -1072,14 +1051,12 @@ public final class MyBusinessScreen extends SAMPUIElement {
             }
         }
 
-        /* compiled from: MyBusinessScreen.kt */
         @Metadata(d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0002\b\n\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\b\u0086\b\u0018\u00002\u00020\u0001B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003¢\u0006\u0004\b\u0005\u0010\u0006J\t\u0010\n\u001a\u00020\u0003HÆ\u0003J\t\u0010\u000b\u001a\u00020\u0003HÆ\u0003J\u001d\u0010\f\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u0003HÆ\u0001J\u0014\u0010\r\u001a\u00020\u000e2\b\u0010\u000f\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010\u0010\u001a\u00020\u0011HÖ\u0081\u0004J\n\u0010\u0012\u001a\u00020\u0003HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\b¨\u0006\u0013"}, d2 = {"Lru/mrlargha/arizonaui/biz/MyBusinessScreen$Companion$BusinessDetailInfoItem;", "", "title", "", "value", "<init>", "(Ljava/lang/String;Ljava/lang/String;)V", "getTitle", "()Ljava/lang/String;", "getValue", "component1", "component2", "copy", "equals", "", "other", "hashCode", "", "toString", "business"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes6.dex */
         public static final class BusinessDetailInfoItem {
             private final String title;
             private final String value;
 
-            public static /* synthetic */ BusinessDetailInfoItem copy$default(BusinessDetailInfoItem businessDetailInfoItem, String str, String str2, int i, Object obj) {
+            public static BusinessDetailInfoItem copy$default(BusinessDetailInfoItem businessDetailInfoItem, String str, String str2, int i, Object obj) {
                 if ((i & 1) != 0) {
                     str = businessDetailInfoItem.title;
                 }
@@ -1139,17 +1116,14 @@ public final class MyBusinessScreen extends SAMPUIElement {
             }
         }
 
-        /* compiled from: MyBusinessScreen.kt */
         @Metadata(d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0015\b\u0086\b\u0018\u00002\u00020\u0001B/\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\b\b\u0002\u0010\u0006\u001a\u00020\u0007\u0012\f\u0010\b\u001a\b\u0012\u0004\u0012\u00020\n0\t¢\u0006\u0004\b\u000b\u0010\fJ\t\u0010\u0016\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0017\u001a\u00020\u0005HÆ\u0003J\t\u0010\u0018\u001a\u00020\u0007HÆ\u0003J\u000f\u0010\u0019\u001a\b\u0012\u0004\u0012\u00020\n0\tHÆ\u0003J7\u0010\u001a\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u00072\u000e\b\u0002\u0010\b\u001a\b\u0012\u0004\u0012\u00020\n0\tHÆ\u0001J\u0014\u0010\u001b\u001a\u00020\u00072\b\u0010\u001c\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010\u001d\u001a\u00020\u0003HÖ\u0081\u0004J\n\u0010\u001e\u001a\u00020\u0005HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010R\u001a\u0010\u0006\u001a\u00020\u0007X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0006\u0010\u0011\"\u0004\b\u0012\u0010\u0013R\u0017\u0010\b\u001a\b\u0012\u0004\u0012\u00020\n0\t¢\u0006\b\n\u0000\u001a\u0004\b\u0014\u0010\u0015¨\u0006\u001f"}, d2 = {"Lru/mrlargha/arizonaui/biz/MyBusinessScreen$Companion$MenuItem;", "", TtmlNode.ATTR_ID, "", "title", "", "isPressed", "", "items", "", "Lru/mrlargha/arizonaui/biz/MyBusinessScreen$Companion$SubMenuItem;", "<init>", "(ILjava/lang/String;ZLjava/util/List;)V", "getId", "()I", "getTitle", "()Ljava/lang/String;", "()Z", "setPressed", "(Z)V", "getItems", "()Ljava/util/List;", "component1", "component2", "component3", "component4", "copy", "equals", "other", "hashCode", "toString", "business"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes6.dex */
         public static final class MenuItem {
             private final int id;
             private boolean isPressed;
             private final List<SubMenuItem> items;
             private final String title;
 
-            /* JADX WARN: Multi-variable type inference failed */
-            public static /* synthetic */ MenuItem copy$default(MenuItem menuItem, int i, String str, boolean z, List list, int i2, Object obj) {
+            public static MenuItem copy$default(MenuItem menuItem, int i, String str, boolean z, List list, int i2, Object obj) {
                 if ((i2 & 1) != 0) {
                     i = menuItem.id;
                 }
@@ -1218,7 +1192,7 @@ public final class MyBusinessScreen extends SAMPUIElement {
                 this.items = items;
             }
 
-            public /* synthetic */ MenuItem(int i, String str, boolean z, List list, int i2, DefaultConstructorMarker defaultConstructorMarker) {
+            public MenuItem(int i, String str, boolean z, List list, int i2, DefaultConstructorMarker defaultConstructorMarker) {
                 this(i, str, (i2 & 4) != 0 ? false : z, list);
             }
 
@@ -1243,15 +1217,13 @@ public final class MyBusinessScreen extends SAMPUIElement {
             }
         }
 
-        /* compiled from: MyBusinessScreen.kt */
         @Metadata(d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0012\b\u0086\b\u0018\u00002\u00020\u0001B!\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\b\b\u0002\u0010\u0006\u001a\u00020\u0007¢\u0006\u0004\b\b\u0010\tJ\t\u0010\u0011\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0012\u001a\u00020\u0005HÆ\u0003J\t\u0010\u0013\u001a\u00020\u0007HÆ\u0003J'\u0010\u0014\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u0007HÆ\u0001J\u0014\u0010\u0015\u001a\u00020\u00072\b\u0010\u0016\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010\u0017\u001a\u00020\u0003HÖ\u0081\u0004J\n\u0010\u0018\u001a\u00020\u0005HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u001a\u0010\u0006\u001a\u00020\u0007X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0006\u0010\u000e\"\u0004\b\u000f\u0010\u0010¨\u0006\u0019"}, d2 = {"Lru/mrlargha/arizonaui/biz/MyBusinessScreen$Companion$SubMenuItem;", "", TtmlNode.ATTR_ID, "", "title", "", "isPressed", "", "<init>", "(ILjava/lang/String;Z)V", "getId", "()I", "getTitle", "()Ljava/lang/String;", "()Z", "setPressed", "(Z)V", "component1", "component2", "component3", "copy", "equals", "other", "hashCode", "toString", "business"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes6.dex */
         public static final class SubMenuItem {
             private final int id;
             private boolean isPressed;
             private final String title;
 
-            public static /* synthetic */ SubMenuItem copy$default(SubMenuItem subMenuItem, int i, String str, boolean z, int i2, Object obj) {
+            public static SubMenuItem copy$default(SubMenuItem subMenuItem, int i, String str, boolean z, int i2, Object obj) {
                 if ((i2 & 1) != 0) {
                     i = subMenuItem.id;
                 }
@@ -1309,7 +1281,7 @@ public final class MyBusinessScreen extends SAMPUIElement {
                 this.isPressed = z;
             }
 
-            public /* synthetic */ SubMenuItem(int i, String str, boolean z, int i2, DefaultConstructorMarker defaultConstructorMarker) {
+            public SubMenuItem(int i, String str, boolean z, int i2, DefaultConstructorMarker defaultConstructorMarker) {
                 this(i, str, (i2 & 4) != 0 ? false : z);
             }
 
@@ -1331,19 +1303,17 @@ public final class MyBusinessScreen extends SAMPUIElement {
         }
     }
 
-    /* compiled from: MyBusinessScreen.kt */
     @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\"\n\u0002\u0018\u0002\n\u0002\b\u0003\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0018\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\tH\u0016R\u001a\u0010\n\u001a\b\u0012\u0004\u0012\u00020\f0\u000bX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000e¨\u0006\u000f"}, d2 = {"Lru/mrlargha/arizonaui/biz/MyBusinessScreen$Spawner;", "Lru/mrlargha/commonui/core/UIElementAbstractSpawner;", "<init>", "()V", "create", "Lru/mrlargha/commonui/core/SAMPUIElement;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "correctIds", "", "Lru/mrlargha/commonui/core/UIElementID;", "getCorrectIds", "()Ljava/util/Set;", "business"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Spawner extends UIElementAbstractSpawner {
         private final Set<UIElementID> correctIds = SetsKt.setOf(UIElementID.ARIZONA_BUSINESS);
 
-        @Override // ru.mrlargha.commonui.core.UIElementAbstractSpawner
+        @Override
         public SAMPUIElement create(Activity targetActivity, int i) {
             Intrinsics.checkNotNullParameter(targetActivity, "targetActivity");
             return new MyBusinessScreen(targetActivity, i);
         }
 
-        @Override // ru.mrlargha.commonui.core.UIElementAbstractSpawner
+        @Override
         public Set<UIElementID> getCorrectIds() {
             return this.correctIds;
         }

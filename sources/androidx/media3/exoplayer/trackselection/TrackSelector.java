@@ -11,17 +11,14 @@ import androidx.media3.exoplayer.source.MediaSource;
 import androidx.media3.exoplayer.source.TrackGroupArray;
 import androidx.media3.exoplayer.upstream.BandwidthMeter;
 import com.google.common.base.Preconditions;
-/* loaded from: classes3.dex */
 public abstract class TrackSelector {
     private BandwidthMeter bandwidthMeter;
     private InvalidationListener listener;
 
-    /* loaded from: classes3.dex */
     public interface Factory {
         TrackSelector createTrackSelector(Context context);
     }
 
-    /* loaded from: classes3.dex */
     public interface InvalidationListener {
         default void onRendererCapabilitiesChanged(Renderer renderer) {
         }
@@ -62,24 +59,21 @@ public abstract class TrackSelector {
         return TrackSelectionParameters.DEFAULT;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void invalidate() {
+    protected final void invalidate() {
         InvalidationListener invalidationListener = this.listener;
         if (invalidationListener != null) {
             invalidationListener.onTrackSelectionsInvalidated();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void invalidateForRendererCapabilitiesChange(Renderer renderer) {
+    protected final void invalidateForRendererCapabilitiesChange(Renderer renderer) {
         InvalidationListener invalidationListener = this.listener;
         if (invalidationListener != null) {
             invalidationListener.onRendererCapabilitiesChanged(renderer);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final BandwidthMeter getBandwidthMeter() {
+    protected final BandwidthMeter getBandwidthMeter() {
         return (BandwidthMeter) Preconditions.checkNotNull(this.bandwidthMeter);
     }
 }

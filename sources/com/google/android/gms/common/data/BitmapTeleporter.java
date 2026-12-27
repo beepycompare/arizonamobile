@@ -18,8 +18,6 @@ import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.nio.ByteBuffer;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public class BitmapTeleporter extends AbstractSafeParcelable implements ReflectedParcelable {
     public static final Parcelable.Creator<BitmapTeleporter> CREATOR = new zaa();
     final int zaa;
@@ -29,8 +27,7 @@ public class BitmapTeleporter extends AbstractSafeParcelable implements Reflecte
     private boolean zae;
     private File zaf;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public BitmapTeleporter(int i, ParcelFileDescriptor parcelFileDescriptor, int i2) {
+    BitmapTeleporter(int i, ParcelFileDescriptor parcelFileDescriptor, int i2) {
         this.zaa = i;
         this.zab = parcelFileDescriptor;
         this.zac = i2;
@@ -91,7 +88,7 @@ public class BitmapTeleporter extends AbstractSafeParcelable implements Reflecte
         this.zaf = file;
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public final void writeToParcel(Parcel parcel, int i) {
         if (this.zab == null) {
             Bitmap bitmap = (Bitmap) Preconditions.checkNotNull(this.zad);

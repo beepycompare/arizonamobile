@@ -10,7 +10,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.documents.R;
-/* loaded from: classes6.dex */
 public final class DocumentsPropertyBinding implements ViewBinding {
     public final TextView comercialEmpty;
     public final RecyclerView comercialRecycleView;
@@ -30,7 +29,7 @@ public final class DocumentsPropertyBinding implements ViewBinding {
         this.table2 = linearLayout2;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

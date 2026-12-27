@@ -15,7 +15,6 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class CacheBuilder<K, V> {
     private static final int DEFAULT_CONCURRENCY_LEVEL = 4;
     private static final int DEFAULT_EXPIRATION_NANOS = 0;
@@ -36,42 +35,41 @@ public final class CacheBuilder<K, V> {
     LocalCache.Strength valueStrength;
     @CheckForNull
     Weigher<? super K, ? super V> weigher;
-    static final Supplier<? extends AbstractCache.StatsCounter> NULL_STATS_COUNTER = Suppliers.ofInstance(new AbstractCache.StatsCounter() { // from class: com.google.common.cache.CacheBuilder.1
-        @Override // com.google.common.cache.AbstractCache.StatsCounter
+    static final Supplier<? extends AbstractCache.StatsCounter> NULL_STATS_COUNTER = Suppliers.ofInstance(new AbstractCache.StatsCounter() {
+        @Override
         public void recordEviction() {
         }
 
-        @Override // com.google.common.cache.AbstractCache.StatsCounter
+        @Override
         public void recordHits(int count) {
         }
 
-        @Override // com.google.common.cache.AbstractCache.StatsCounter
+        @Override
         public void recordLoadException(long loadTime) {
         }
 
-        @Override // com.google.common.cache.AbstractCache.StatsCounter
+        @Override
         public void recordLoadSuccess(long loadTime) {
         }
 
-        @Override // com.google.common.cache.AbstractCache.StatsCounter
+        @Override
         public void recordMisses(int count) {
         }
 
-        @Override // com.google.common.cache.AbstractCache.StatsCounter
+        @Override
         public CacheStats snapshot() {
             return CacheBuilder.EMPTY_STATS;
         }
     });
     static final CacheStats EMPTY_STATS = new CacheStats(0, 0, 0, 0, 0, 0);
-    static final Supplier<AbstractCache.StatsCounter> CACHE_STATS_COUNTER = new Supplier<AbstractCache.StatsCounter>() { // from class: com.google.common.cache.CacheBuilder.2
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // com.google.common.base.Supplier
+    static final Supplier<AbstractCache.StatsCounter> CACHE_STATS_COUNTER = new Supplier<AbstractCache.StatsCounter>() {
+        @Override
         public AbstractCache.StatsCounter get() {
             return new AbstractCache.SimpleStatsCounter();
         }
     };
-    static final Ticker NULL_TICKER = new Ticker() { // from class: com.google.common.cache.CacheBuilder.3
-        @Override // com.google.common.base.Ticker
+    static final Ticker NULL_TICKER = new Ticker() {
+        @Override
         public long read() {
             return 0L;
         }
@@ -86,28 +84,24 @@ public final class CacheBuilder<K, V> {
     long refreshNanos = -1;
     Supplier<? extends AbstractCache.StatsCounter> statsCounterSupplier = NULL_STATS_COUNTER;
 
-    /* loaded from: classes4.dex */
     enum NullListener implements RemovalListener<Object, Object> {
         INSTANCE;
 
-        @Override // com.google.common.cache.RemovalListener
+        @Override
         public void onRemoval(RemovalNotification<Object, Object> notification) {
         }
     }
 
-    /* loaded from: classes4.dex */
     enum OneWeigher implements Weigher<Object, Object> {
         INSTANCE;
 
-        @Override // com.google.common.cache.Weigher
+        @Override
         public int weigh(Object key, Object value) {
             return 1;
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class LoggerHolder {
+    private static final class LoggerHolder {
         static final Logger logger = Logger.getLogger(CacheBuilder.class.getName());
 
         private LoggerHolder() {
@@ -134,29 +128,25 @@ public final class CacheBuilder<K, V> {
         return this;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public CacheBuilder<K, V> keyEquivalence(Equivalence<Object> equivalence) {
+    CacheBuilder<K, V> keyEquivalence(Equivalence<Object> equivalence) {
         Equivalence<Object> equivalence2 = this.keyEquivalence;
         Preconditions.checkState(equivalence2 == null, "key equivalence was already set to %s", equivalence2);
         this.keyEquivalence = (Equivalence) Preconditions.checkNotNull(equivalence);
         return this;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Equivalence<Object> getKeyEquivalence() {
+    Equivalence<Object> getKeyEquivalence() {
         return (Equivalence) MoreObjects.firstNonNull(this.keyEquivalence, getKeyStrength().defaultEquivalence());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public CacheBuilder<K, V> valueEquivalence(Equivalence<Object> equivalence) {
+    CacheBuilder<K, V> valueEquivalence(Equivalence<Object> equivalence) {
         Equivalence<Object> equivalence2 = this.valueEquivalence;
         Preconditions.checkState(equivalence2 == null, "value equivalence was already set to %s", equivalence2);
         this.valueEquivalence = (Equivalence) Preconditions.checkNotNull(equivalence);
         return this;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Equivalence<Object> getValueEquivalence() {
+    Equivalence<Object> getValueEquivalence() {
         return (Equivalence) MoreObjects.firstNonNull(this.valueEquivalence, getValueStrength().defaultEquivalence());
     }
 
@@ -168,8 +158,7 @@ public final class CacheBuilder<K, V> {
         return this;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getInitialCapacity() {
+    int getInitialCapacity() {
         int i = this.initialCapacity;
         if (i == -1) {
             return 16;
@@ -185,8 +174,7 @@ public final class CacheBuilder<K, V> {
         return this;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getConcurrencyLevel() {
+    int getConcurrencyLevel() {
         int i = this.concurrencyLevel;
         if (i == -1) {
             return 4;
@@ -215,7 +203,6 @@ public final class CacheBuilder<K, V> {
         return this;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public <K1 extends K, V1 extends V> CacheBuilder<K1, V1> weigher(Weigher<? super K1, ? super V1> weigher) {
         Preconditions.checkState(this.weigher == null);
         if (this.strictParsing) {
@@ -226,16 +213,14 @@ public final class CacheBuilder<K, V> {
         return this;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public long getMaximumWeight() {
+    long getMaximumWeight() {
         if (this.expireAfterWriteNanos == 0 || this.expireAfterAccessNanos == 0) {
             return 0L;
         }
         return this.weigher == null ? this.maximumSize : this.maximumWeight;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public <K1 extends K, V1 extends V> Weigher<K1, V1> getWeigher() {
+    <K1 extends K, V1 extends V> Weigher<K1, V1> getWeigher() {
         return (Weigher) MoreObjects.firstNonNull(this.weigher, OneWeigher.INSTANCE);
     }
 
@@ -243,16 +228,14 @@ public final class CacheBuilder<K, V> {
         return setKeyStrength(LocalCache.Strength.WEAK);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public CacheBuilder<K, V> setKeyStrength(LocalCache.Strength strength) {
+    CacheBuilder<K, V> setKeyStrength(LocalCache.Strength strength) {
         LocalCache.Strength strength2 = this.keyStrength;
         Preconditions.checkState(strength2 == null, "Key strength was already set to %s", strength2);
         this.keyStrength = (LocalCache.Strength) Preconditions.checkNotNull(strength);
         return this;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public LocalCache.Strength getKeyStrength() {
+    LocalCache.Strength getKeyStrength() {
         return (LocalCache.Strength) MoreObjects.firstNonNull(this.keyStrength, LocalCache.Strength.STRONG);
     }
 
@@ -264,16 +247,14 @@ public final class CacheBuilder<K, V> {
         return setValueStrength(LocalCache.Strength.SOFT);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public CacheBuilder<K, V> setValueStrength(LocalCache.Strength strength) {
+    CacheBuilder<K, V> setValueStrength(LocalCache.Strength strength) {
         LocalCache.Strength strength2 = this.valueStrength;
         Preconditions.checkState(strength2 == null, "Value strength was already set to %s", strength2);
         this.valueStrength = (LocalCache.Strength) Preconditions.checkNotNull(strength);
         return this;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public LocalCache.Strength getValueStrength() {
+    LocalCache.Strength getValueStrength() {
         return (LocalCache.Strength) MoreObjects.firstNonNull(this.valueStrength, LocalCache.Strength.STRONG);
     }
 
@@ -289,8 +270,7 @@ public final class CacheBuilder<K, V> {
         return this;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public long getExpireAfterWriteNanos() {
+    long getExpireAfterWriteNanos() {
         long j = this.expireAfterWriteNanos;
         if (j == -1) {
             return 0L;
@@ -310,8 +290,7 @@ public final class CacheBuilder<K, V> {
         return this;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public long getExpireAfterAccessNanos() {
+    long getExpireAfterAccessNanos() {
         long j = this.expireAfterAccessNanos;
         if (j == -1) {
             return 0L;
@@ -332,8 +311,7 @@ public final class CacheBuilder<K, V> {
         return this;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public long getRefreshNanos() {
+    long getRefreshNanos() {
         long j = this.refreshNanos;
         if (j == -1) {
             return 0L;
@@ -347,21 +325,18 @@ public final class CacheBuilder<K, V> {
         return this;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Ticker getTicker(boolean recordsTime) {
+    Ticker getTicker(boolean recordsTime) {
         Ticker ticker = this.ticker;
         return ticker != null ? ticker : recordsTime ? Ticker.systemTicker() : NULL_TICKER;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public <K1 extends K, V1 extends V> CacheBuilder<K1, V1> removalListener(RemovalListener<? super K1, ? super V1> listener) {
         Preconditions.checkState(this.removalListener == null);
         this.removalListener = (RemovalListener) Preconditions.checkNotNull(listener);
         return this;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public <K1 extends K, V1 extends V> RemovalListener<K1, V1> getRemovalListener() {
+    <K1 extends K, V1 extends V> RemovalListener<K1, V1> getRemovalListener() {
         return (RemovalListener) MoreObjects.firstNonNull(this.removalListener, NullListener.INSTANCE);
     }
 
@@ -374,8 +349,7 @@ public final class CacheBuilder<K, V> {
         return this.statsCounterSupplier == CACHE_STATS_COUNTER;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Supplier<? extends AbstractCache.StatsCounter> getStatsCounterSupplier() {
+    Supplier<? extends AbstractCache.StatsCounter> getStatsCounterSupplier() {
         return this.statsCounterSupplier;
     }
 

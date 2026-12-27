@@ -3,7 +3,6 @@ package androidx.media3.datasource;
 import androidx.media3.common.PriorityTaskManager;
 import androidx.media3.datasource.DataSource;
 @Deprecated
-/* loaded from: classes2.dex */
 public final class PriorityDataSourceFactory implements DataSource.Factory {
     private final int priority;
     private final PriorityTaskManager priorityTaskManager;
@@ -15,7 +14,7 @@ public final class PriorityDataSourceFactory implements DataSource.Factory {
         this.priority = i;
     }
 
-    @Override // androidx.media3.datasource.DataSource.Factory
+    @Override
     public PriorityDataSource createDataSource() {
         return new PriorityDataSource(this.upstreamFactory.createDataSource(), this.priorityTaskManager, this.priority);
     }

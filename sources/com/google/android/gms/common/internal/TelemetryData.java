@@ -7,8 +7,6 @@ import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import java.util.ArrayList;
 import java.util.List;
 import javax.annotation.Nullable;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public class TelemetryData extends AbstractSafeParcelable {
     public static final Parcelable.Creator<TelemetryData> CREATOR = new zaae();
     private final int zaa;
@@ -20,7 +18,7 @@ public class TelemetryData extends AbstractSafeParcelable {
         this.zab = list;
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public final void writeToParcel(Parcel parcel, int i) {
         int beginObjectHeader = SafeParcelWriter.beginObjectHeader(parcel);
         SafeParcelWriter.writeInt(parcel, 1, this.zaa);

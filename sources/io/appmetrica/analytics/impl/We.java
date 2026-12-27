@@ -2,9 +2,8 @@ package io.appmetrica.analytics.impl;
 
 import android.content.Context;
 import io.appmetrica.analytics.coreapi.internal.system.PermissionExtractor;
-/* loaded from: classes5.dex */
 public final class We implements PermissionExtractor {
-    @Override // io.appmetrica.analytics.coreapi.internal.system.PermissionExtractor
+    @Override
     public final boolean hasPermission(Context context, String str) {
         return false;
     }

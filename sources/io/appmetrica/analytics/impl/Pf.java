@@ -1,12 +1,10 @@
 package io.appmetrica.analytics.impl;
 
 import io.appmetrica.analytics.coreapi.internal.data.Converter;
-/* loaded from: classes5.dex */
 public final class Pf implements Converter {
-    @Override // io.appmetrica.analytics.coreapi.internal.data.Converter
-    /* renamed from: a */
-    public final Integer fromModel(EnumC0392l8 enumC0392l8) {
-        int ordinal = enumC0392l8.ordinal();
+    @Override
+    public final Integer fromModel(EnumC0393l8 enumC0393l8) {
+        int ordinal = enumC0393l8.ordinal();
         if (ordinal != 1) {
             if (ordinal != 2) {
                 if (ordinal != 3) {
@@ -19,19 +17,18 @@ public final class Pf implements Converter {
         return 1;
     }
 
-    @Override // io.appmetrica.analytics.coreapi.internal.data.Converter
-    /* renamed from: a */
-    public final EnumC0392l8 toModel(Integer num) {
+    @Override
+    public final EnumC0393l8 toModel(Integer num) {
         int intValue = num.intValue();
         if (intValue != 1) {
             if (intValue != 2) {
                 if (intValue != 3) {
-                    return EnumC0392l8.c;
+                    return EnumC0393l8.c;
                 }
-                return EnumC0392l8.e;
+                return EnumC0393l8.e;
             }
-            return EnumC0392l8.f;
+            return EnumC0393l8.f;
         }
-        return EnumC0392l8.d;
+        return EnumC0393l8.d;
     }
 }

@@ -39,9 +39,7 @@ import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.Ref;
-/* compiled from: FocusOwnerImpl.kt */
 @Metadata(d1 = {"\u0000°\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u0002\n\u0002\b\u0012\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u0000\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0001\u0018\u00002\u00020\u0001B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J!\u0010\u0014\u001a\u00020\u00152\b\u0010\u0016\u001a\u0004\u0018\u00010\u00172\b\u0010\u0018\u001a\u0004\u0018\u00010\u0019H\u0016¢\u0006\u0002\b\u001aJ!\u0010\u001d\u001a\u00020\u00152\u0006\u0010\u0016\u001a\u00020\u00172\b\u0010\u0018\u001a\u0004\u0018\u00010\u0019H\u0016¢\u0006\u0004\b\u001e\u0010\u001fJ\b\u0010 \u001a\u00020!H\u0016J\b\u0010\"\u001a\u00020!H\u0016J\u0010\u0010#\u001a\u00020!2\u0006\u0010$\u001a\u00020\u0015H\u0016J/\u0010#\u001a\u00020\u00152\u0006\u0010$\u001a\u00020\u00152\u0006\u0010%\u001a\u00020\u00152\u0006\u0010\"\u001a\u00020\u00152\u0006\u0010\u0016\u001a\u00020\u0017H\u0016¢\u0006\u0004\b&\u0010'J\u0017\u0010(\u001a\u00020\u00152\u0006\u0010\u0016\u001a\u00020\u0017H\u0016¢\u0006\u0004\b)\u0010*J\u001a\u0010#\u001a\u00020\u00152\b\b\u0002\u0010+\u001a\u00020\u00152\u0006\u0010%\u001a\u00020\u0015H\u0002J\u0017\u0010,\u001a\u00020\u00152\u0006\u0010\u0016\u001a\u00020\u0017H\u0016¢\u0006\u0004\b-\u0010*J\u001f\u0010,\u001a\u00020\u00152\u0006\u0010\u0016\u001a\u00020\u00172\u0006\u0010.\u001a\u00020\u0015H\u0016¢\u0006\u0004\b/\u00100J7\u00101\u001a\u0004\u0018\u00010\u00152\u0006\u0010\u0016\u001a\u00020\u00172\b\u00102\u001a\u0004\u0018\u00010\u00192\u0012\u00103\u001a\u000e\u0012\u0004\u0012\u00020\t\u0012\u0004\u0012\u00020\u001504H\u0016¢\u0006\u0004\b5\u00106J%\u00107\u001a\u00020\u00152\u0006\u00108\u001a\u0002092\f\u0010:\u001a\b\u0012\u0004\u0012\u00020\u00150;H\u0016¢\u0006\u0004\b<\u0010=J\u0017\u0010>\u001a\u00020\u00152\u0006\u00108\u001a\u000209H\u0016¢\u0006\u0004\b?\u0010@J\u001e\u0010A\u001a\u00020\u00152\u0006\u0010B\u001a\u00020C2\f\u0010:\u001a\b\u0012\u0004\u0012\u00020\u00150;H\u0016J\u0010\u0010D\u001a\u00020\u00152\u0006\u0010B\u001a\u00020EH\u0016J\b\u0010F\u001a\u00020!H\u0016J\b\u0010G\u001a\u00020!H\u0016J\u0010\u0010H\u001a\u00020!2\u0006\u0010I\u001a\u00020\tH\u0016J\u0010\u0010H\u001a\u00020!2\u0006\u0010I\u001a\u00020JH\u0016J\b\u0010K\u001a\u00020!H\u0016Jd\u0010L\u001a\u00020!\"\n\b\u0000\u0010M\u0018\u0001*\u00020N*\u00020N2\f\u0010O\u001a\b\u0012\u0004\u0012\u0002HM0P2\u0012\u0010Q\u001a\u000e\u0012\u0004\u0012\u0002HM\u0012\u0004\u0012\u00020!042\f\u0010R\u001a\b\u0012\u0004\u0012\u00020!0;2\u0012\u0010S\u001a\u000e\u0012\u0004\u0012\u0002HM\u0012\u0004\u0012\u00020!04H\u0082\b¢\u0006\u0004\bT\u0010UJ0\u0010V\u001a\u0004\u0018\u0001HM\"\n\b\u0000\u0010M\u0018\u0001*\u00020W*\u00020N2\f\u0010O\u001a\b\u0012\u0004\u0012\u0002HM0PH\u0082\b¢\u0006\u0004\bX\u0010YJ\n\u0010Z\u001a\u0004\u0018\u00010\u0019H\u0016J\b\u0010[\u001a\u00020\u0015H\u0016J\b\u0010\\\u001a\u00020\u0015H\u0016J\n\u0010]\u001a\u0004\u0018\u00010\tH\u0002J\u000e\u0010o\u001a\u0004\u0018\u00010p*\u00020NH\u0002J\u0017\u0010q\u001a\u00020\u00152\u0006\u00108\u001a\u000209H\u0002¢\u0006\u0004\br\u0010@R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\b\u001a\u00020\tX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\n\u0010\u000b\"\u0004\b\f\u0010\rR\u000e\u0010\u000e\u001a\u00020\u000fX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0010\u001a\u00020\u0011X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0012\u0010\u0013R\u0010\u0010\u001b\u001a\u0004\u0018\u00010\u001cX\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010^\u001a\u00020_8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b`\u0010aR\u001a\u0010b\u001a\b\u0012\u0004\u0012\u00020d0cX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\be\u0010fR*\u0010h\u001a\u0004\u0018\u00010\t2\b\u0010g\u001a\u0004\u0018\u00010\t8V@VX\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bi\u0010\u000b\"\u0004\bj\u0010\rR$\u0010k\u001a\u00020\u00152\u0006\u0010g\u001a\u00020\u0015@VX\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bk\u0010l\"\u0004\bm\u0010n¨\u0006s"}, d2 = {"Landroidx/compose/ui/focus/FocusOwnerImpl;", "Landroidx/compose/ui/focus/FocusOwner;", "platformFocusOwner", "Landroidx/compose/ui/focus/PlatformFocusOwner;", "owner", "Landroidx/compose/ui/node/Owner;", "<init>", "(Landroidx/compose/ui/focus/PlatformFocusOwner;Landroidx/compose/ui/node/Owner;)V", "rootFocusNode", "Landroidx/compose/ui/focus/FocusTargetNode;", "getRootFocusNode$ui", "()Landroidx/compose/ui/focus/FocusTargetNode;", "setRootFocusNode$ui", "(Landroidx/compose/ui/focus/FocusTargetNode;)V", "focusInvalidationManager", "Landroidx/compose/ui/focus/FocusInvalidationManager;", "modifier", "Landroidx/compose/ui/Modifier;", "getModifier", "()Landroidx/compose/ui/Modifier;", "requestOwnerFocus", "", "focusDirection", "Landroidx/compose/ui/focus/FocusDirection;", "previouslyFocusedRect", "Landroidx/compose/ui/geometry/Rect;", "requestOwnerFocus-7o62pno", "keysCurrentlyDown", "Landroidx/collection/MutableLongSet;", "takeFocus", "takeFocus-aToIllA", "(ILandroidx/compose/ui/geometry/Rect;)Z", "releaseFocus", "", "clearOwnerFocus", "clearFocus", "force", "refreshFocusEvents", "clearFocus-I7lrPNg", "(ZZZI)Z", "resetFocus", "resetFocus-3ESFkO8", "(I)Z", "forced", "moveFocus", "moveFocus-3ESFkO8", "wrapAroundForOneDimensionalFocus", "moveFocus-aToIllA", "(IZ)Z", "focusSearch", "focusedRect", "onFound", "Lkotlin/Function1;", "focusSearch-ULY8qGw", "(ILandroidx/compose/ui/geometry/Rect;Lkotlin/jvm/functions/Function1;)Ljava/lang/Boolean;", "dispatchKeyEvent", "keyEvent", "Landroidx/compose/ui/input/key/KeyEvent;", "onFocusedItem", "Lkotlin/Function0;", "dispatchKeyEvent-YhN2O0w", "(Landroid/view/KeyEvent;Lkotlin/jvm/functions/Function0;)Z", "dispatchInterceptedSoftKeyboardEvent", "dispatchInterceptedSoftKeyboardEvent-ZmokQxo", "(Landroid/view/KeyEvent;)Z", "dispatchRotaryEvent", "event", "Landroidx/compose/ui/input/rotary/RotaryScrollEvent;", "dispatchIndirectPointerEvent", "Landroidx/compose/ui/input/indirect/IndirectPointerEvent;", "dispatchIndirectPointerCancel", "focusTargetAvailable", "scheduleInvalidation", "node", "Landroidx/compose/ui/focus/FocusEventModifierNode;", "scheduleInvalidationForOwner", "traverseAncestorsIncludingSelf", ExifInterface.GPS_DIRECTION_TRUE, "Landroidx/compose/ui/node/DelegatableNode;", ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "Landroidx/compose/ui/node/NodeKind;", "onPreVisit", "onVisit", "onPostVisit", "traverseAncestorsIncludingSelf-QFhIj7k", "(Landroidx/compose/ui/node/DelegatableNode;ILkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;)V", "nearestAncestorIncludingSelf", "", "nearestAncestorIncludingSelf-64DMado", "(Landroidx/compose/ui/node/DelegatableNode;I)Ljava/lang/Object;", "getFocusRect", "hasFocusableContent", "hasNonInteropFocusableContent", "findFocusTargetNode", "rootState", "Landroidx/compose/ui/focus/FocusState;", "getRootState", "()Landroidx/compose/ui/focus/FocusState;", "listeners", "Landroidx/collection/MutableObjectList;", "Landroidx/compose/ui/focus/FocusListener;", "getListeners", "()Landroidx/collection/MutableObjectList;", "value", "activeFocusTargetNode", "getActiveFocusTargetNode", "setActiveFocusTargetNode", "isFocusCaptured", "()Z", "setFocusCaptured", "(Z)V", "lastLocalKeyInputNode", "Landroidx/compose/ui/Modifier$Node;", "validateKeyEvent", "validateKeyEvent-ZmokQxo", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class FocusOwnerImpl implements FocusOwner {
     public static final int $stable = 8;
     private FocusTargetNode activeFocusTargetNode;
@@ -51,38 +49,36 @@ public final class FocusOwnerImpl implements FocusOwner {
     private final Owner owner;
     private final PlatformFocusOwner platformFocusOwner;
     private FocusTargetNode rootFocusNode = new FocusTargetNode(Focusability.Companion.m5038getNeverLCbbffg(), false, null, null, 14, null);
-    private final Modifier modifier = new ModifierNodeElement<FocusTargetNode>() { // from class: androidx.compose.ui.focus.FocusOwnerImpl$modifier$1
-        @Override // androidx.compose.ui.node.ModifierNodeElement
+    private final Modifier modifier = new ModifierNodeElement<FocusTargetNode>() {
+        @Override
         public boolean equals(Object obj) {
             return obj == this;
         }
 
-        @Override // androidx.compose.ui.node.ModifierNodeElement
+        @Override
         public void update(FocusTargetNode focusTargetNode) {
         }
 
-        @Override // androidx.compose.ui.node.ModifierNodeElement
+        @Override
         public FocusTargetNode create() {
             return FocusOwnerImpl.this.getRootFocusNode$ui();
         }
 
-        @Override // androidx.compose.ui.node.ModifierNodeElement
+        @Override
         public void inspectableProperties(InspectorInfo inspectorInfo) {
             inspectorInfo.setName("RootFocusTarget");
         }
 
-        @Override // androidx.compose.ui.node.ModifierNodeElement
+        @Override
         public int hashCode() {
             return FocusOwnerImpl.this.getRootFocusNode$ui().hashCode();
         }
     };
     private final MutableObjectList<FocusListener> listeners = new MutableObjectList<>(1);
 
-    /* compiled from: FocusOwnerImpl.kt */
     @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
 
         static {
             int[] iArr = new int[CustomDestinationResult.values().length];
@@ -120,28 +116,24 @@ public final class FocusOwnerImpl implements FocusOwner {
         this.rootFocusNode = focusTargetNode;
     }
 
-    @Override // androidx.compose.ui.focus.FocusOwner
+    @Override
     public Modifier getModifier() {
         return this.modifier;
     }
 
-    @Override // androidx.compose.ui.focus.FocusOwner
-    /* renamed from: requestOwnerFocus-7o62pno */
+    @Override
     public boolean mo4999requestOwnerFocus7o62pno(FocusDirection focusDirection, Rect rect) {
         return this.platformFocusOwner.mo5045requestOwnerFocus7o62pno(focusDirection, rect);
     }
 
-    @Override // androidx.compose.ui.focus.FocusOwner
-    /* renamed from: takeFocus-aToIllA */
+    @Override
     public boolean mo5001takeFocusaToIllA(final int i, Rect rect) {
-        Boolean mo4997focusSearchULY8qGw = mo4997focusSearchULY8qGw(i, rect, new Function1<FocusTargetNode, Boolean>() { // from class: androidx.compose.ui.focus.FocusOwnerImpl$takeFocus$1
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        Boolean mo4997focusSearchULY8qGw = mo4997focusSearchULY8qGw(i, rect, new Function1<FocusTargetNode, Boolean>() {
             {
                 super(1);
             }
 
-            @Override // kotlin.jvm.functions.Function1
+            @Override
             public final Boolean invoke(FocusTargetNode focusTargetNode) {
                 return Boolean.valueOf(focusTargetNode.mo5012requestFocus3ESFkO8(i));
             }
@@ -152,7 +144,7 @@ public final class FocusOwnerImpl implements FocusOwner {
         return false;
     }
 
-    @Override // androidx.compose.ui.focus.FocusOwner
+    @Override
     public void releaseFocus() {
         FocusTransactionsKt.clearFocus(this.rootFocusNode, true, true);
         if (!ComposeUiFlags.isOptimizedFocusEventDispatchEnabled || getActiveFocusTargetNode() == null) {
@@ -165,18 +157,17 @@ public final class FocusOwnerImpl implements FocusOwner {
         }
     }
 
-    @Override // androidx.compose.ui.focus.FocusOwner
+    @Override
     public void clearOwnerFocus() {
         this.platformFocusOwner.clearOwnerFocus();
     }
 
-    @Override // androidx.compose.ui.focus.FocusManager
+    @Override
     public void clearFocus(boolean z) {
         mo4994clearFocusI7lrPNg(z, true, true, FocusDirection.Companion.m4984getExitdhqQ8s());
     }
 
-    @Override // androidx.compose.ui.focus.FocusOwner
-    /* renamed from: clearFocus-I7lrPNg */
+    @Override
     public boolean mo4994clearFocusI7lrPNg(boolean z, boolean z2, boolean z3, int i) {
         boolean clearFocus;
         if (!z) {
@@ -197,18 +188,15 @@ public final class FocusOwnerImpl implements FocusOwner {
         return clearFocus;
     }
 
-    @Override // androidx.compose.ui.focus.FocusOwner
-    /* renamed from: resetFocus-3ESFkO8 */
+    @Override
     public boolean mo5000resetFocus3ESFkO8(final int i) {
         if (mo4994clearFocusI7lrPNg(false, true, false, i)) {
-            Boolean mo4997focusSearchULY8qGw = mo4997focusSearchULY8qGw(i, null, new Function1<FocusTargetNode, Boolean>() { // from class: androidx.compose.ui.focus.FocusOwnerImpl$resetFocus$successfulReset$1
-                /* JADX INFO: Access modifiers changed from: package-private */
-                /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+            Boolean mo4997focusSearchULY8qGw = mo4997focusSearchULY8qGw(i, null, new Function1<FocusTargetNode, Boolean>() {
                 {
                     super(1);
                 }
 
-                @Override // kotlin.jvm.functions.Function1
+                @Override
                 public final Boolean invoke(FocusTargetNode focusTargetNode) {
                     return Boolean.valueOf(focusTargetNode.mo5012requestFocus3ESFkO8(i));
                 }
@@ -222,7 +210,7 @@ public final class FocusOwnerImpl implements FocusOwner {
         return false;
     }
 
-    static /* synthetic */ boolean clearFocus$default(FocusOwnerImpl focusOwnerImpl, boolean z, boolean z2, int i, Object obj) {
+    static boolean clearFocus$default(FocusOwnerImpl focusOwnerImpl, boolean z, boolean z2, int i, Object obj) {
         if ((i & 1) != 0) {
             z = false;
         }
@@ -296,15 +284,12 @@ public final class FocusOwnerImpl implements FocusOwner {
         return false;
     }
 
-    @Override // androidx.compose.ui.focus.FocusManager
-    /* renamed from: moveFocus-3ESFkO8 */
+    @Override
     public boolean mo4992moveFocus3ESFkO8(int i) {
         return mo4998moveFocusaToIllA(i, true);
     }
 
-    /* JADX WARN: Type inference failed for: r3v0, types: [T, java.lang.Boolean] */
-    @Override // androidx.compose.ui.focus.FocusOwner
-    /* renamed from: moveFocus-aToIllA */
+    @Override
     public boolean mo4998moveFocusaToIllA(final int i, boolean z) {
         FocusTargetNode activeFocusTargetNode;
         if ((ComposeUiFlags.isViewFocusFixEnabled || (ComposeUiFlags.isBypassUnfocusableComposeViewEnabled && (activeFocusTargetNode = getActiveFocusTargetNode()) != null && activeFocusTargetNode.isInteropViewHost())) && this.platformFocusOwner.mo5044moveFocusInChildren3ESFkO8(i)) {
@@ -313,15 +298,12 @@ public final class FocusOwnerImpl implements FocusOwner {
         final Ref.ObjectRef objectRef = new Ref.ObjectRef();
         objectRef.element = false;
         FocusTargetNode activeFocusTargetNode2 = getActiveFocusTargetNode();
-        Boolean mo4997focusSearchULY8qGw = mo4997focusSearchULY8qGw(i, this.platformFocusOwner.getEmbeddedViewFocusRect(), new Function1<FocusTargetNode, Boolean>() { // from class: androidx.compose.ui.focus.FocusOwnerImpl$moveFocus$focusSearchSuccess$1
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        Boolean mo4997focusSearchULY8qGw = mo4997focusSearchULY8qGw(i, this.platformFocusOwner.getEmbeddedViewFocusRect(), new Function1<FocusTargetNode, Boolean>() {
             {
                 super(1);
             }
 
-            /* JADX WARN: Type inference failed for: r3v2, types: [T, java.lang.Boolean] */
-            @Override // kotlin.jvm.functions.Function1
+            @Override
             public final Boolean invoke(FocusTargetNode focusTargetNode) {
                 objectRef.element = Boolean.valueOf(focusTargetNode.mo5012requestFocus3ESFkO8(i));
                 return objectRef.element;
@@ -343,141 +325,20 @@ public final class FocusOwnerImpl implements FocusOwner {
         return true;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:90:0x00b2, code lost:
-        continue;
-     */
-    @Override // androidx.compose.ui.focus.FocusOwner
-    /* renamed from: focusSearch-ULY8qGw */
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public Boolean mo4997focusSearchULY8qGw(int i, Rect rect, final Function1<? super FocusTargetNode, Boolean> function1) {
-        final FocusTargetNode findFocusTargetNode = findFocusTargetNode();
-        if (findFocusTargetNode != null) {
-            FocusRequester m5027customFocusSearchOMvw8 = FocusTraversalKt.m5027customFocusSearchOMvw8(findFocusTargetNode, i, this.owner.getLayoutDirection());
-            if (Intrinsics.areEqual(m5027customFocusSearchOMvw8, FocusRequester.Companion.getCancel())) {
-                return null;
-            }
-            if (Intrinsics.areEqual(m5027customFocusSearchOMvw8, FocusRequester.Companion.getRedirect$ui())) {
-                FocusTargetNode findFocusTargetNode2 = findFocusTargetNode();
-                if (findFocusTargetNode2 != null) {
-                    return function1.invoke(findFocusTargetNode2);
-                }
-                return null;
-            } else if (!Intrinsics.areEqual(m5027customFocusSearchOMvw8, FocusRequester.Companion.getDefault())) {
-                if (m5027customFocusSearchOMvw8 == FocusRequester.Companion.getDefault()) {
-                    throw new IllegalStateException("\n    Please check whether the focusRequester is FocusRequester.Cancel or FocusRequester.Default\n    before invoking any functions on the focusRequester.\n".toString());
-                }
-                if (m5027customFocusSearchOMvw8 == FocusRequester.Companion.getCancel()) {
-                    throw new IllegalStateException("\n    Please check whether the focusRequester is FocusRequester.Cancel or FocusRequester.Default\n    before invoking any functions on the focusRequester.\n".toString());
-                }
-                boolean z = false;
-                if (m5027customFocusSearchOMvw8.getFocusRequesterNodes$ui().getSize() == 0) {
-                    System.out.println((Object) "FocusRelatedWarning: \n   FocusRequester is not initialized. Here are some possible fixes:\n\n   1. Remember the FocusRequester: val focusRequester = remember { FocusRequester() }\n   2. Did you forget to add a Modifier.focusRequester() ?\n   3. Are you attempting to request focus during composition? Focus requests should be made in\n   response to some event. Eg Modifier.clickable { focusRequester.requestFocus() }\n");
-                } else {
-                    MutableVector<FocusRequesterModifierNode> focusRequesterNodes$ui = m5027customFocusSearchOMvw8.getFocusRequesterNodes$ui();
-                    FocusRequesterModifierNode[] focusRequesterModifierNodeArr = focusRequesterNodes$ui.content;
-                    int size = focusRequesterNodes$ui.getSize();
-                    boolean z2 = false;
-                    for (int i2 = 0; i2 < size; i2++) {
-                        FocusRequesterModifierNode focusRequesterModifierNode = focusRequesterModifierNodeArr[i2];
-                        int m7135constructorimpl = NodeKind.m7135constructorimpl(1024);
-                        if (!focusRequesterModifierNode.getNode().isAttached()) {
-                            InlineClassHelperKt.throwIllegalStateException("visitChildren called on an unattached node");
-                        }
-                        MutableVector mutableVector = new MutableVector(new Modifier.Node[16], 0);
-                        Modifier.Node child$ui = focusRequesterModifierNode.getNode().getChild$ui();
-                        if (child$ui == null) {
-                            DelegatableNodeKt.addLayoutNodeChildren(mutableVector, focusRequesterModifierNode.getNode(), false);
-                        } else {
-                            mutableVector.add(child$ui);
-                        }
-                        while (true) {
-                            if (mutableVector.getSize() != 0) {
-                                Modifier.Node node = (Modifier.Node) mutableVector.removeAt(mutableVector.getSize() - 1);
-                                if ((node.getAggregateChildKindSet$ui() & m7135constructorimpl) == 0) {
-                                    DelegatableNodeKt.addLayoutNodeChildren(mutableVector, node, false);
-                                } else {
-                                    while (true) {
-                                        if (node == null) {
-                                            break;
-                                        } else if ((node.getKindSet$ui() & m7135constructorimpl) != 0) {
-                                            MutableVector mutableVector2 = null;
-                                            while (node != null) {
-                                                if (node instanceof FocusTargetNode) {
-                                                    if (function1.invoke((FocusTargetNode) node).booleanValue()) {
-                                                        z2 = true;
-                                                        break;
-                                                    }
-                                                } else if ((node.getKindSet$ui() & m7135constructorimpl) != 0 && (node instanceof DelegatingNode)) {
-                                                    int i3 = 0;
-                                                    for (Modifier.Node delegate$ui = ((DelegatingNode) node).getDelegate$ui(); delegate$ui != null; delegate$ui = delegate$ui.getChild$ui()) {
-                                                        if ((delegate$ui.getKindSet$ui() & m7135constructorimpl) != 0) {
-                                                            i3++;
-                                                            if (i3 == 1) {
-                                                                node = delegate$ui;
-                                                            } else {
-                                                                if (mutableVector2 == null) {
-                                                                    mutableVector2 = new MutableVector(new Modifier.Node[16], 0);
-                                                                }
-                                                                if (node != null) {
-                                                                    if (mutableVector2 != null) {
-                                                                        mutableVector2.add(node);
-                                                                    }
-                                                                    node = null;
-                                                                }
-                                                                if (mutableVector2 != null) {
-                                                                    mutableVector2.add(delegate$ui);
-                                                                }
-                                                            }
-                                                        }
-                                                    }
-                                                    if (i3 == 1) {
-                                                    }
-                                                }
-                                                node = DelegatableNodeKt.pop(mutableVector2);
-                                            }
-                                            continue;
-                                        } else {
-                                            node = node.getChild$ui();
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    z = z2;
-                }
-                return Boolean.valueOf(z);
-            }
-        } else {
-            findFocusTargetNode = null;
-        }
-        return FocusTraversalKt.m5028focusSearch0X8WOeE(this.rootFocusNode, i, this.owner.getLayoutDirection(), rect, new Function1<FocusTargetNode, Boolean>() { // from class: androidx.compose.ui.focus.FocusOwnerImpl$focusSearch$1
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-            /* JADX WARN: Multi-variable type inference failed */
-            {
-                super(1);
-            }
-
-            @Override // kotlin.jvm.functions.Function1
-            public final Boolean invoke(FocusTargetNode focusTargetNode) {
-                boolean booleanValue;
-                if (Intrinsics.areEqual(focusTargetNode, FocusTargetNode.this)) {
-                    booleanValue = false;
-                } else if (Intrinsics.areEqual(focusTargetNode, this.getRootFocusNode$ui())) {
-                    throw new IllegalStateException("Focus search landed at the root.".toString());
-                } else {
-                    booleanValue = function1.invoke(focusTargetNode).booleanValue();
-                }
-                return Boolean.valueOf(booleanValue);
-            }
-        });
+    public java.lang.Boolean mo4997focusSearchULY8qGw(int r13, androidx.compose.ui.geometry.Rect r14, final kotlin.jvm.functions.Function1<? super androidx.compose.ui.focus.FocusTargetNode, java.lang.Boolean> r15) {
+        /*
+            Method dump skipped, instructions count: 364
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.ui.focus.FocusOwnerImpl.mo4997focusSearchULY8qGw(int, androidx.compose.ui.geometry.Rect, kotlin.jvm.functions.Function1):java.lang.Boolean");
     }
 
-    @Override // androidx.compose.ui.focus.FocusOwner
-    /* renamed from: dispatchKeyEvent-YhN2O0w */
+    @Override
     public boolean mo4996dispatchKeyEventYhN2O0w(KeyEvent keyEvent, Function0<Boolean> function0) {
         Modifier.Node node;
         Modifier.Node node2;
@@ -791,8 +652,7 @@ public final class FocusOwnerImpl implements FocusOwner {
         }
     }
 
-    @Override // androidx.compose.ui.focus.FocusOwner
-    /* renamed from: dispatchInterceptedSoftKeyboardEvent-ZmokQxo */
+    @Override
     public boolean mo4995dispatchInterceptedSoftKeyboardEventZmokQxo(KeyEvent keyEvent) {
         SoftKeyboardInterceptionModifierNode softKeyboardInterceptionModifierNode;
         NodeChain nodes$ui;
@@ -1030,7 +890,7 @@ public final class FocusOwnerImpl implements FocusOwner {
         return false;
     }
 
-    @Override // androidx.compose.ui.focus.FocusOwner
+    @Override
     public boolean dispatchRotaryEvent(RotaryScrollEvent rotaryScrollEvent, Function0<Boolean> function0) {
         RotaryInputModifierNode rotaryInputModifierNode;
         NodeChain nodes$ui;
@@ -1271,7 +1131,7 @@ public final class FocusOwnerImpl implements FocusOwner {
         return false;
     }
 
-    @Override // androidx.compose.ui.focus.FocusOwner
+    @Override
     public boolean dispatchIndirectPointerEvent(IndirectPointerEvent indirectPointerEvent) {
         IndirectPointerInputModifierNode indirectPointerInputModifierNode;
         int i;
@@ -1447,7 +1307,7 @@ public final class FocusOwnerImpl implements FocusOwner {
         return false;
     }
 
-    @Override // androidx.compose.ui.focus.FocusOwner
+    @Override
     public void dispatchIndirectPointerCancel() {
         IndirectPointerInputModifierNode indirectPointerInputModifierNode;
         NodeChain nodes$ui;
@@ -1587,27 +1447,27 @@ public final class FocusOwnerImpl implements FocusOwner {
         }
     }
 
-    @Override // androidx.compose.ui.focus.FocusOwner
+    @Override
     public void focusTargetAvailable() {
         this.platformFocusOwner.focusTargetAvailable();
     }
 
-    @Override // androidx.compose.ui.focus.FocusOwner
+    @Override
     public void scheduleInvalidation(FocusTargetNode focusTargetNode) {
         this.focusInvalidationManager.scheduleInvalidation(focusTargetNode);
     }
 
-    @Override // androidx.compose.ui.focus.FocusOwner
+    @Override
     public void scheduleInvalidation(FocusEventModifierNode focusEventModifierNode) {
         this.focusInvalidationManager.scheduleInvalidation(focusEventModifierNode);
     }
 
-    @Override // androidx.compose.ui.focus.FocusOwner
+    @Override
     public void scheduleInvalidationForOwner() {
         this.focusInvalidationManager.scheduleInvalidation();
     }
 
-    @Override // androidx.compose.ui.focus.FocusOwner
+    @Override
     public Rect getFocusRect() {
         FocusTargetNode findFocusTargetNode = findFocusTargetNode();
         if (findFocusTargetNode != null) {
@@ -1616,7 +1476,7 @@ public final class FocusOwnerImpl implements FocusOwner {
         return null;
     }
 
-    @Override // androidx.compose.ui.focus.FocusOwner
+    @Override
     public boolean hasFocusableContent() {
         if (this.rootFocusNode.isAttached()) {
             FocusTargetNode focusTargetNode = this.rootFocusNode;
@@ -1683,7 +1543,7 @@ public final class FocusOwnerImpl implements FocusOwner {
         return false;
     }
 
-    @Override // androidx.compose.ui.focus.FocusOwner
+    @Override
     public boolean hasNonInteropFocusableContent() {
         if (this.rootFocusNode.isAttached()) {
             FocusTargetNode focusTargetNode = this.rootFocusNode;
@@ -1757,17 +1617,17 @@ public final class FocusOwnerImpl implements FocusOwner {
         return FocusTraversalKt.findActiveFocusNode(this.rootFocusNode);
     }
 
-    @Override // androidx.compose.ui.focus.FocusOwner
+    @Override
     public FocusState getRootState() {
         return this.rootFocusNode.getFocusState();
     }
 
-    @Override // androidx.compose.ui.focus.FocusOwner
+    @Override
     public MutableObjectList<FocusListener> getListeners() {
         return this.listeners;
     }
 
-    @Override // androidx.compose.ui.focus.FocusOwner
+    @Override
     public FocusTargetNode getActiveFocusTargetNode() {
         FocusTargetNode focusTargetNode = this.activeFocusTargetNode;
         if (focusTargetNode == null || !focusTargetNode.isAttached()) {
@@ -1776,7 +1636,7 @@ public final class FocusOwnerImpl implements FocusOwner {
         return this.activeFocusTargetNode;
     }
 
-    @Override // androidx.compose.ui.focus.FocusOwner
+    @Override
     public void setActiveFocusTargetNode(FocusTargetNode focusTargetNode) {
         FocusTargetNode focusTargetNode2 = this.activeFocusTargetNode;
         this.activeFocusTargetNode = focusTargetNode;
@@ -1791,12 +1651,12 @@ public final class FocusOwnerImpl implements FocusOwner {
         }
     }
 
-    @Override // androidx.compose.ui.focus.FocusOwner
+    @Override
     public boolean isFocusCaptured() {
         return this.isFocusCaptured;
     }
 
-    @Override // androidx.compose.ui.focus.FocusOwner
+    @Override
     public void setFocusCaptured(boolean z) {
         if (!((z && getActiveFocusTargetNode() == null) ? false : true)) {
             InlineClassHelperKt.throwIllegalArgumentException("Cannot capture focus when the active focus target node is unset");
@@ -1804,7 +1664,6 @@ public final class FocusOwnerImpl implements FocusOwner {
         this.isFocusCaptured = z;
     }
 
-    /* renamed from: validateKeyEvent-ZmokQxo  reason: not valid java name */
     private final boolean m5004validateKeyEventZmokQxo(KeyEvent keyEvent) {
         long m6517getKeyZmokQxo = KeyEvent_androidKt.m6517getKeyZmokQxo(keyEvent);
         int m6518getTypeZmokQxo = KeyEvent_androidKt.m6518getTypeZmokQxo(keyEvent);
@@ -1828,8 +1687,7 @@ public final class FocusOwnerImpl implements FocusOwner {
         return true;
     }
 
-    /* renamed from: traverseAncestorsIncludingSelf-QFhIj7k  reason: not valid java name */
-    private final /* synthetic */ <T extends DelegatableNode> void m5003traverseAncestorsIncludingSelfQFhIj7k(DelegatableNode delegatableNode, int i, Function1<? super T, Unit> function1, Function0<Unit> function0, Function1<? super T, Unit> function12) {
+    private final <T extends DelegatableNode> void m5003traverseAncestorsIncludingSelfQFhIj7k(DelegatableNode delegatableNode, int i, Function1<? super T, Unit> function1, Function0<Unit> function0, Function1<? super T, Unit> function12) {
         int i2;
         int i3;
         NodeChain nodes$ui;
@@ -1982,12 +1840,7 @@ public final class FocusOwnerImpl implements FocusOwner {
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r1v22 */
-    /* JADX WARN: Type inference failed for: r1v25 */
-    /* JADX WARN: Type inference failed for: r1v27 */
-    /* renamed from: nearestAncestorIncludingSelf-64DMado  reason: not valid java name */
-    private final /* synthetic */ <T> T m5002nearestAncestorIncludingSelf64DMado(DelegatableNode delegatableNode, int i) {
+    private final <T> T m5002nearestAncestorIncludingSelf64DMado(DelegatableNode delegatableNode, int i) {
         NodeChain nodes$ui;
         if (!delegatableNode.getNode().isAttached()) {
             InlineClassHelperKt.throwIllegalStateException("visitAncestors called on an unattached node");

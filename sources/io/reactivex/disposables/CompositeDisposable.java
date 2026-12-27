@@ -7,7 +7,6 @@ import io.reactivex.internal.functions.ObjectHelper;
 import io.reactivex.internal.util.ExceptionHelper;
 import io.reactivex.internal.util.OpenHashSet;
 import java.util.ArrayList;
-/* loaded from: classes5.dex */
 public final class CompositeDisposable implements Disposable, DisposableContainer {
     volatile boolean disposed;
     OpenHashSet<Disposable> resources;
@@ -33,7 +32,7 @@ public final class CompositeDisposable implements Disposable, DisposableContaine
         }
     }
 
-    @Override // io.reactivex.disposables.Disposable
+    @Override
     public void dispose() {
         if (this.disposed) {
             return;
@@ -49,12 +48,12 @@ public final class CompositeDisposable implements Disposable, DisposableContaine
         }
     }
 
-    @Override // io.reactivex.disposables.Disposable
+    @Override
     public boolean isDisposed() {
         return this.disposed;
     }
 
-    @Override // io.reactivex.internal.disposables.DisposableContainer
+    @Override
     public boolean add(Disposable disposable) {
         ObjectHelper.requireNonNull(disposable, "disposable is null");
         if (!this.disposed) {
@@ -98,7 +97,7 @@ public final class CompositeDisposable implements Disposable, DisposableContaine
         return false;
     }
 
-    @Override // io.reactivex.internal.disposables.DisposableContainer
+    @Override
     public boolean remove(Disposable disposable) {
         if (delete(disposable)) {
             disposable.dispose();
@@ -107,7 +106,7 @@ public final class CompositeDisposable implements Disposable, DisposableContaine
         return false;
     }
 
-    @Override // io.reactivex.internal.disposables.DisposableContainer
+    @Override
     public boolean delete(Disposable disposable) {
         ObjectHelper.requireNonNull(disposable, "disposables is null");
         if (this.disposed) {

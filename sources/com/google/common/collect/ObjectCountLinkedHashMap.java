@@ -2,7 +2,6 @@ package com.google.common.collect;
 
 import java.util.Arrays;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 class ObjectCountLinkedHashMap<K> extends ObjectCountHashMap<K> {
     private static final int ENDPOINT = -2;
     private transient int firstEntry;
@@ -21,8 +20,7 @@ class ObjectCountLinkedHashMap<K> extends ObjectCountHashMap<K> {
         this(3);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ObjectCountLinkedHashMap(int expectedSize) {
+    ObjectCountLinkedHashMap(int expectedSize) {
         this(expectedSize, 1.0f);
     }
 
@@ -30,8 +28,7 @@ class ObjectCountLinkedHashMap<K> extends ObjectCountHashMap<K> {
         super(expectedSize, loadFactor);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ObjectCountLinkedHashMap(ObjectCountHashMap<K> map) {
+    ObjectCountLinkedHashMap(ObjectCountHashMap<K> map) {
         init(map.size(), 1.0f);
         int firstIndex = map.firstIndex();
         while (firstIndex != -1) {
@@ -40,9 +37,8 @@ class ObjectCountLinkedHashMap<K> extends ObjectCountHashMap<K> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.ObjectCountHashMap
-    public void init(int expectedSize, float loadFactor) {
+    @Override
+    void init(int expectedSize, float loadFactor) {
         super.init(expectedSize, loadFactor);
         this.firstEntry = -2;
         this.lastEntry = -2;
@@ -51,9 +47,8 @@ class ObjectCountLinkedHashMap<K> extends ObjectCountHashMap<K> {
         Arrays.fill(jArr, -1L);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.ObjectCountHashMap
-    public int firstIndex() {
+    @Override
+    int firstIndex() {
         int i = this.firstEntry;
         if (i == -2) {
             return -1;
@@ -61,9 +56,8 @@ class ObjectCountLinkedHashMap<K> extends ObjectCountHashMap<K> {
         return i;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.ObjectCountHashMap
-    public int nextIndex(int index) {
+    @Override
+    int nextIndex(int index) {
         int successor = getSuccessor(index);
         if (successor == -2) {
             return -1;
@@ -71,9 +65,8 @@ class ObjectCountLinkedHashMap<K> extends ObjectCountHashMap<K> {
         return successor;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.ObjectCountHashMap
-    public int nextIndexAfterRemove(int oldNextIndex, int removedIndex) {
+    @Override
+    int nextIndexAfterRemove(int oldNextIndex, int removedIndex) {
         return oldNextIndex == size() ? removedIndex : oldNextIndex;
     }
 
@@ -108,17 +101,15 @@ class ObjectCountLinkedHashMap<K> extends ObjectCountHashMap<K> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.ObjectCountHashMap
-    public void insertEntry(int entryIndex, @ParametricNullness K key, int value, int hash) {
+    @Override
+    void insertEntry(int entryIndex, @ParametricNullness K key, int value, int hash) {
         super.insertEntry(entryIndex, key, value, hash);
         setSucceeds(this.lastEntry, entryIndex);
         setSucceeds(entryIndex, -2);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.ObjectCountHashMap
-    public void moveLastEntry(int dstIndex) {
+    @Override
+    void moveLastEntry(int dstIndex) {
         int size = size() - 1;
         setSucceeds(getPredecessor(dstIndex), getSuccessor(dstIndex));
         if (dstIndex < size) {
@@ -128,9 +119,8 @@ class ObjectCountLinkedHashMap<K> extends ObjectCountHashMap<K> {
         super.moveLastEntry(dstIndex);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.ObjectCountHashMap
-    public void resizeEntries(int newCapacity) {
+    @Override
+    void resizeEntries(int newCapacity) {
         super.resizeEntries(newCapacity);
         long[] jArr = this.links;
         int length = jArr.length;
@@ -139,7 +129,7 @@ class ObjectCountLinkedHashMap<K> extends ObjectCountHashMap<K> {
         Arrays.fill(copyOf, length, newCapacity, -1L);
     }
 
-    @Override // com.google.common.collect.ObjectCountHashMap
+    @Override
     public void clear() {
         super.clear();
         this.firstEntry = -2;

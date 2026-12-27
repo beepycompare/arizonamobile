@@ -7,17 +7,14 @@ import android.graphics.BitmapFactory;
 import com.squareup.picasso.Picasso;
 import com.squareup.picasso.RequestHandler;
 import java.io.IOException;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes5.dex */
-public class ResourceRequestHandler extends RequestHandler {
+class ResourceRequestHandler extends RequestHandler {
     private final Context context;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ResourceRequestHandler(Context context) {
+    ResourceRequestHandler(Context context) {
         this.context = context;
     }
 
-    @Override // com.squareup.picasso.RequestHandler
+    @Override
     public boolean canHandleRequest(Request request) {
         if (request.resourceId != 0) {
             return true;
@@ -25,7 +22,7 @@ public class ResourceRequestHandler extends RequestHandler {
         return "android.resource".equals(request.uri.getScheme());
     }
 
-    @Override // com.squareup.picasso.RequestHandler
+    @Override
     public RequestHandler.Result load(Request request, int i) throws IOException {
         Resources resources = Utils.getResources(this.context, request);
         return new RequestHandler.Result(decodeResource(resources, Utils.getResourceId(resources, request), request), Picasso.LoadedFrom.DISK);

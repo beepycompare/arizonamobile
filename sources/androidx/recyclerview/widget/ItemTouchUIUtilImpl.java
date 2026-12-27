@@ -4,23 +4,21 @@ import android.graphics.Canvas;
 import android.view.View;
 import androidx.core.view.ViewCompat;
 import androidx.recyclerview.R;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes3.dex */
-public class ItemTouchUIUtilImpl implements ItemTouchUIUtil {
+class ItemTouchUIUtilImpl implements ItemTouchUIUtil {
     static final ItemTouchUIUtil INSTANCE = new ItemTouchUIUtilImpl();
 
-    @Override // androidx.recyclerview.widget.ItemTouchUIUtil
+    @Override
     public void onDrawOver(Canvas canvas, RecyclerView recyclerView, View view, float f, float f2, int i, boolean z) {
     }
 
-    @Override // androidx.recyclerview.widget.ItemTouchUIUtil
+    @Override
     public void onSelected(View view) {
     }
 
     ItemTouchUIUtilImpl() {
     }
 
-    @Override // androidx.recyclerview.widget.ItemTouchUIUtil
+    @Override
     public void onDraw(Canvas canvas, RecyclerView recyclerView, View view, float f, float f2, int i, boolean z) {
         if (z && view.getTag(R.id.item_touch_helper_previous_elevation) == null) {
             Float valueOf = Float.valueOf(ViewCompat.getElevation(view));
@@ -46,7 +44,7 @@ public class ItemTouchUIUtilImpl implements ItemTouchUIUtil {
         return f;
     }
 
-    @Override // androidx.recyclerview.widget.ItemTouchUIUtil
+    @Override
     public void clearView(View view) {
         Object tag = view.getTag(R.id.item_touch_helper_previous_elevation);
         if (tag instanceof Float) {

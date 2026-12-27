@@ -2,7 +2,6 @@ package com.squareup.picasso;
 
 import android.content.Context;
 import android.graphics.Bitmap;
-/* loaded from: classes5.dex */
 public final class LruCache implements Cache {
     final android.util.LruCache<String, BitmapAndSize> cache;
 
@@ -11,16 +10,15 @@ public final class LruCache implements Cache {
     }
 
     public LruCache(int i) {
-        this.cache = new android.util.LruCache<String, BitmapAndSize>(i) { // from class: com.squareup.picasso.LruCache.1
-            /* JADX INFO: Access modifiers changed from: protected */
-            @Override // android.util.LruCache
+        this.cache = new android.util.LruCache<String, BitmapAndSize>(i) {
+            @Override
             public int sizeOf(String str, BitmapAndSize bitmapAndSize) {
                 return bitmapAndSize.byteCount;
             }
         };
     }
 
-    @Override // com.squareup.picasso.Cache
+    @Override
     public Bitmap get(String str) {
         BitmapAndSize bitmapAndSize = this.cache.get(str);
         if (bitmapAndSize != null) {
@@ -29,7 +27,7 @@ public final class LruCache implements Cache {
         return null;
     }
 
-    @Override // com.squareup.picasso.Cache
+    @Override
     public void set(String str, Bitmap bitmap) {
         if (str == null || bitmap == null) {
             throw new NullPointerException("key == null || bitmap == null");
@@ -44,22 +42,22 @@ public final class LruCache implements Cache {
         }
     }
 
-    @Override // com.squareup.picasso.Cache
+    @Override
     public int size() {
         return this.cache.size();
     }
 
-    @Override // com.squareup.picasso.Cache
+    @Override
     public int maxSize() {
         return this.cache.maxSize();
     }
 
-    @Override // com.squareup.picasso.Cache
+    @Override
     public void clear() {
         this.cache.evictAll();
     }
 
-    @Override // com.squareup.picasso.Cache
+    @Override
     public void clearKeyUri(String str) {
         for (String str2 : this.cache.snapshot().keySet()) {
             if (str2.startsWith(str) && str2.length() > str.length() && str2.charAt(str.length()) == '\n') {
@@ -84,9 +82,7 @@ public final class LruCache implements Cache {
         return this.cache.evictionCount();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class BitmapAndSize {
+    static final class BitmapAndSize {
         final Bitmap bitmap;
         final int byteCount;
 

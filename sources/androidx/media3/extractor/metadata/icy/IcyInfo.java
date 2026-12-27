@@ -3,7 +3,6 @@ package androidx.media3.extractor.metadata.icy;
 import androidx.media3.common.MediaMetadata;
 import androidx.media3.common.Metadata;
 import java.util.Arrays;
-/* loaded from: classes3.dex */
 public final class IcyInfo implements Metadata.Entry {
     public final byte[] rawMetadata;
     public final String title;
@@ -15,7 +14,7 @@ public final class IcyInfo implements Metadata.Entry {
         this.url = str2;
     }
 
-    @Override // androidx.media3.common.Metadata.Entry
+    @Override
     public void populateMediaMetadata(MediaMetadata.Builder builder) {
         String str = this.title;
         if (str != null) {

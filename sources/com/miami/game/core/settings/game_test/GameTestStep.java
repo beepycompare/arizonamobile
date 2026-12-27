@@ -8,17 +8,13 @@ import java.util.List;
 import kotlin.Metadata;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: GameTestScriptModel.kt */
 @Metadata(d1 = {"\u0000n\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u001a\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b6\u0018\u00002\u00020\u0001:\u0018\u0004\u0005\u0006\u0007\b\t\n\u000b\f\r\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001bB\t\b\u0004¢\u0006\u0004\b\u0002\u0010\u0003\u0082\u0001\u0018\u001c\u001d\u001e\u001f !\"#$%&'()*+,-./0123¨\u00064"}, d2 = {"Lcom/miami/game/core/settings/game_test/GameTestStep;", "", "<init>", "()V", "NotifyClick", "Chat", "Sleep", "Tap", "Swipe", "Screenshot", "ShowUi", "HideUi", "BackendMessage", "WaitBackendMessage", "WaitVisibility", "Authorize", "LoginAndSpawn", "AddBackendMessageListener", "RemoveBackendMessageListener", "ReplayBackendFixture", "StartBackendTrace", "StartBackendValidation", "Repeat", "Log", "CloseAll", "StopBackendTrace", "StopBackendValidation", "ClearBackendMessageListeners", "Lcom/miami/game/core/settings/game_test/GameTestStep$AddBackendMessageListener;", "Lcom/miami/game/core/settings/game_test/GameTestStep$Authorize;", "Lcom/miami/game/core/settings/game_test/GameTestStep$BackendMessage;", "Lcom/miami/game/core/settings/game_test/GameTestStep$Chat;", "Lcom/miami/game/core/settings/game_test/GameTestStep$ClearBackendMessageListeners;", "Lcom/miami/game/core/settings/game_test/GameTestStep$CloseAll;", "Lcom/miami/game/core/settings/game_test/GameTestStep$HideUi;", "Lcom/miami/game/core/settings/game_test/GameTestStep$Log;", "Lcom/miami/game/core/settings/game_test/GameTestStep$LoginAndSpawn;", "Lcom/miami/game/core/settings/game_test/GameTestStep$NotifyClick;", "Lcom/miami/game/core/settings/game_test/GameTestStep$RemoveBackendMessageListener;", "Lcom/miami/game/core/settings/game_test/GameTestStep$Repeat;", "Lcom/miami/game/core/settings/game_test/GameTestStep$ReplayBackendFixture;", "Lcom/miami/game/core/settings/game_test/GameTestStep$Screenshot;", "Lcom/miami/game/core/settings/game_test/GameTestStep$ShowUi;", "Lcom/miami/game/core/settings/game_test/GameTestStep$Sleep;", "Lcom/miami/game/core/settings/game_test/GameTestStep$StartBackendTrace;", "Lcom/miami/game/core/settings/game_test/GameTestStep$StartBackendValidation;", "Lcom/miami/game/core/settings/game_test/GameTestStep$StopBackendTrace;", "Lcom/miami/game/core/settings/game_test/GameTestStep$StopBackendValidation;", "Lcom/miami/game/core/settings/game_test/GameTestStep$Swipe;", "Lcom/miami/game/core/settings/game_test/GameTestStep$Tap;", "Lcom/miami/game/core/settings/game_test/GameTestStep$WaitBackendMessage;", "Lcom/miami/game/core/settings/game_test/GameTestStep$WaitVisibility;", "settings"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public abstract class GameTestStep {
-    public /* synthetic */ GameTestStep(DefaultConstructorMarker defaultConstructorMarker) {
+    public GameTestStep(DefaultConstructorMarker defaultConstructorMarker) {
         this();
     }
 
-    /* compiled from: GameTestScriptModel.kt */
     @Metadata(d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0016\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0003\b\u0086\b\u0018\u00002\u00020\u0001B;\u0012\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u0003\u0012\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0007\u001a\u00020\u0003\u0012\b\b\u0002\u0010\b\u001a\u00020\u0005¢\u0006\u0004\b\t\u0010\nJ\u0010\u0010\u0014\u001a\u0004\u0018\u00010\u0003HÆ\u0003¢\u0006\u0002\u0010\fJ\u000b\u0010\u0015\u001a\u0004\u0018\u00010\u0005HÆ\u0003J\t\u0010\u0016\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0017\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0018\u001a\u00020\u0005HÆ\u0003JD\u0010\u0019\u001a\u00020\u00002\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u00032\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u00032\b\b\u0002\u0010\u0007\u001a\u00020\u00032\b\b\u0002\u0010\b\u001a\u00020\u0005HÆ\u0001¢\u0006\u0002\u0010\u001aJ\u0014\u0010\u001b\u001a\u00020\u001c2\b\u0010\u001d\u001a\u0004\u0018\u00010\u001eHÖ\u0083\u0004J\n\u0010\u001f\u001a\u00020\u0003HÖ\u0081\u0004J\n\u0010 \u001a\u00020\u0005HÖ\u0081\u0004R\u0015\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\n\n\u0002\u0010\r\u001a\u0004\b\u000b\u0010\fR\u0013\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000fR\u0011\u0010\u0006\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u0011R\u0011\u0010\u0007\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0012\u0010\u0011R\u0011\u0010\b\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u000f¨\u0006!"}, d2 = {"Lcom/miami/game/core/settings/game_test/GameTestStep$NotifyClick;", "Lcom/miami/game/core/settings/game_test/GameTestStep;", "backendId", "", "backendName", "", TtmlNode.ATTR_ID, "subId", "message", "<init>", "(Ljava/lang/Integer;Ljava/lang/String;IILjava/lang/String;)V", "getBackendId", "()Ljava/lang/Integer;", "Ljava/lang/Integer;", "getBackendName", "()Ljava/lang/String;", "getId", "()I", "getSubId", "getMessage", "component1", "component2", "component3", "component4", "component5", "copy", "(Ljava/lang/Integer;Ljava/lang/String;IILjava/lang/String;)Lcom/miami/game/core/settings/game_test/GameTestStep$NotifyClick;", "equals", "", "other", "", "hashCode", "toString", "settings"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class NotifyClick extends GameTestStep {
         private final Integer backendId;
         private final String backendName;
@@ -26,7 +22,7 @@ public abstract class GameTestStep {
         private final String message;
         private final int subId;
 
-        public static /* synthetic */ NotifyClick copy$default(NotifyClick notifyClick, Integer num, String str, int i, int i2, String str2, int i3, Object obj) {
+        public static NotifyClick copy$default(NotifyClick notifyClick, Integer num, String str, int i, int i2, String str2, int i3, Object obj) {
             if ((i3 & 1) != 0) {
                 num = notifyClick.backendId;
             }
@@ -98,7 +94,6 @@ public abstract class GameTestStep {
             return "NotifyClick(backendId=" + num + ", backendName=" + str + ", id=" + i + ", subId=" + i2 + ", message=" + this.message + ")";
         }
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         public NotifyClick(Integer num, String str, int i, int i2, String message) {
             super(null);
             Intrinsics.checkNotNullParameter(message, "message");
@@ -125,7 +120,7 @@ public abstract class GameTestStep {
             return this.subId;
         }
 
-        public /* synthetic */ NotifyClick(Integer num, String str, int i, int i2, String str2, int i3, DefaultConstructorMarker defaultConstructorMarker) {
+        public NotifyClick(Integer num, String str, int i, int i2, String str2, int i3, DefaultConstructorMarker defaultConstructorMarker) {
             this((i3 & 1) != 0 ? null : num, (i3 & 2) != 0 ? null : str, i, (i3 & 8) != 0 ? -1 : i2, (i3 & 16) != 0 ? "" : str2);
         }
 
@@ -137,13 +132,11 @@ public abstract class GameTestStep {
     private GameTestStep() {
     }
 
-    /* compiled from: GameTestScriptModel.kt */
     @Metadata(d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0007\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\b\u0086\b\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\t\u0010\b\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\t\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\u0014\u0010\n\u001a\u00020\u000b2\b\u0010\f\u001a\u0004\u0018\u00010\rHÖ\u0083\u0004J\n\u0010\u000e\u001a\u00020\u000fHÖ\u0081\u0004J\n\u0010\u0010\u001a\u00020\u0003HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007¨\u0006\u0011"}, d2 = {"Lcom/miami/game/core/settings/game_test/GameTestStep$Chat;", "Lcom/miami/game/core/settings/game_test/GameTestStep;", "text", "", "<init>", "(Ljava/lang/String;)V", "getText", "()Ljava/lang/String;", "component1", "copy", "equals", "", "other", "", "hashCode", "", "toString", "settings"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class Chat extends GameTestStep {
         private final String text;
 
-        public static /* synthetic */ Chat copy$default(Chat chat, String str, int i, Object obj) {
+        public static Chat copy$default(Chat chat, String str, int i, Object obj) {
             if ((i & 1) != 0) {
                 str = chat.text;
             }
@@ -174,7 +167,6 @@ public abstract class GameTestStep {
             return "Chat(text=" + this.text + ")";
         }
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         public Chat(String text) {
             super(null);
             Intrinsics.checkNotNullParameter(text, "text");
@@ -186,13 +178,11 @@ public abstract class GameTestStep {
         }
     }
 
-    /* compiled from: GameTestScriptModel.kt */
     @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\u0007\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\t\u0010\b\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\t\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\u0014\u0010\n\u001a\u00020\u000b2\b\u0010\f\u001a\u0004\u0018\u00010\rHÖ\u0083\u0004J\n\u0010\u000e\u001a\u00020\u000fHÖ\u0081\u0004J\n\u0010\u0010\u001a\u00020\u0011HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007¨\u0006\u0012"}, d2 = {"Lcom/miami/game/core/settings/game_test/GameTestStep$Sleep;", "Lcom/miami/game/core/settings/game_test/GameTestStep;", "delayMs", "", "<init>", "(J)V", "getDelayMs", "()J", "component1", "copy", "equals", "", "other", "", "hashCode", "", "toString", "", "settings"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class Sleep extends GameTestStep {
         private final long delayMs;
 
-        public static /* synthetic */ Sleep copy$default(Sleep sleep, long j, int i, Object obj) {
+        public static Sleep copy$default(Sleep sleep, long j, int i, Object obj) {
             if ((i & 1) != 0) {
                 j = sleep.delayMs;
             }
@@ -232,15 +222,13 @@ public abstract class GameTestStep {
         }
     }
 
-    /* compiled from: GameTestScriptModel.kt */
     @Metadata(d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0006\n\u0002\b\u0002\n\u0002\u0010\t\n\u0002\b\f\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u00002\u00020\u0001B!\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0005\u001a\u00020\u0006¢\u0006\u0004\b\u0007\u0010\bJ\t\u0010\u000e\u001a\u00020\u0003HÆ\u0003J\t\u0010\u000f\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0010\u001a\u00020\u0006HÆ\u0003J'\u0010\u0011\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u0006HÆ\u0001J\u0014\u0010\u0012\u001a\u00020\u00132\b\u0010\u0014\u001a\u0004\u0018\u00010\u0015HÖ\u0083\u0004J\n\u0010\u0016\u001a\u00020\u0017HÖ\u0081\u0004J\n\u0010\u0018\u001a\u00020\u0019HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\nR\u0011\u0010\u0005\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\r¨\u0006\u001a"}, d2 = {"Lcom/miami/game/core/settings/game_test/GameTestStep$Tap;", "Lcom/miami/game/core/settings/game_test/GameTestStep;", "xPercent", "", "yPercent", "holdMs", "", "<init>", "(DDJ)V", "getXPercent", "()D", "getYPercent", "getHoldMs", "()J", "component1", "component2", "component3", "copy", "equals", "", "other", "", "hashCode", "", "toString", "", "settings"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class Tap extends GameTestStep {
         private final long holdMs;
         private final double xPercent;
         private final double yPercent;
 
-        public static /* synthetic */ Tap copy$default(Tap tap, double d, double d2, long j, int i, Object obj) {
+        public static Tap copy$default(Tap tap, double d, double d2, long j, int i, Object obj) {
             if ((i & 1) != 0) {
                 d = tap.xPercent;
             }
@@ -299,7 +287,7 @@ public abstract class GameTestStep {
             this.holdMs = j;
         }
 
-        public /* synthetic */ Tap(double d, double d2, long j, int i, DefaultConstructorMarker defaultConstructorMarker) {
+        public Tap(double d, double d2, long j, int i, DefaultConstructorMarker defaultConstructorMarker) {
             this(d, d2, (i & 4) != 0 ? 60L : j);
         }
 
@@ -316,9 +304,7 @@ public abstract class GameTestStep {
         }
     }
 
-    /* compiled from: GameTestScriptModel.kt */
     @Metadata(d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0006\n\u0002\b\u0004\n\u0002\u0010\t\n\u0002\b\u0010\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u00002\u00020\u0001B1\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0003\u0012\u0006\u0010\u0006\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0007\u001a\u00020\b¢\u0006\u0004\b\t\u0010\nJ\t\u0010\u0012\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0013\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0014\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0015\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0016\u001a\u00020\bHÆ\u0003J;\u0010\u0017\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u00032\b\b\u0002\u0010\u0006\u001a\u00020\u00032\b\b\u0002\u0010\u0007\u001a\u00020\bHÆ\u0001J\u0014\u0010\u0018\u001a\u00020\u00192\b\u0010\u001a\u001a\u0004\u0018\u00010\u001bHÖ\u0083\u0004J\n\u0010\u001c\u001a\u00020\u001dHÖ\u0081\u0004J\n\u0010\u001e\u001a\u00020\u001fHÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\fR\u0011\u0010\u0005\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\fR\u0011\u0010\u0006\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\fR\u0011\u0010\u0007\u001a\u00020\b¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u0011¨\u0006 "}, d2 = {"Lcom/miami/game/core/settings/game_test/GameTestStep$Swipe;", "Lcom/miami/game/core/settings/game_test/GameTestStep;", "fromXPercent", "", "fromYPercent", "toXPercent", "toYPercent", "durationMs", "", "<init>", "(DDDDJ)V", "getFromXPercent", "()D", "getFromYPercent", "getToXPercent", "getToYPercent", "getDurationMs", "()J", "component1", "component2", "component3", "component4", "component5", "copy", "equals", "", "other", "", "hashCode", "", "toString", "", "settings"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class Swipe extends GameTestStep {
         private final long durationMs;
         private final double fromXPercent;
@@ -326,7 +312,7 @@ public abstract class GameTestStep {
         private final double toXPercent;
         private final double toYPercent;
 
-        public static /* synthetic */ Swipe copy$default(Swipe swipe, double d, double d2, double d3, double d4, long j, int i, Object obj) {
+        public static Swipe copy$default(Swipe swipe, double d, double d2, double d3, double d4, long j, int i, Object obj) {
             if ((i & 1) != 0) {
                 d = swipe.fromXPercent;
             }
@@ -393,7 +379,7 @@ public abstract class GameTestStep {
             this.durationMs = j;
         }
 
-        public /* synthetic */ Swipe(double d, double d2, double d3, double d4, long j, int i, DefaultConstructorMarker defaultConstructorMarker) {
+        public Swipe(double d, double d2, double d3, double d4, long j, int i, DefaultConstructorMarker defaultConstructorMarker) {
             this(d, d2, d3, d4, (i & 16) != 0 ? 300L : j);
         }
 
@@ -418,9 +404,7 @@ public abstract class GameTestStep {
         }
     }
 
-    /* compiled from: GameTestScriptModel.kt */
     @Metadata(d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0007\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\b\u0086\b\u0018\u00002\u00020\u0001B\u0013\u0012\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u000b\u0010\b\u001a\u0004\u0018\u00010\u0003HÆ\u0003J\u0015\u0010\t\u001a\u00020\u00002\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u0003HÆ\u0001J\u0014\u0010\n\u001a\u00020\u000b2\b\u0010\f\u001a\u0004\u0018\u00010\rHÖ\u0083\u0004J\n\u0010\u000e\u001a\u00020\u000fHÖ\u0081\u0004J\n\u0010\u0010\u001a\u00020\u0003HÖ\u0081\u0004R\u0013\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007¨\u0006\u0011"}, d2 = {"Lcom/miami/game/core/settings/game_test/GameTestStep$Screenshot;", "Lcom/miami/game/core/settings/game_test/GameTestStep;", "fileName", "", "<init>", "(Ljava/lang/String;)V", "getFileName", "()Ljava/lang/String;", "component1", "copy", "equals", "", "other", "", "hashCode", "", "toString", "settings"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class Screenshot extends GameTestStep {
         private final String fileName;
 
@@ -428,7 +412,7 @@ public abstract class GameTestStep {
             this(null, 1, null);
         }
 
-        public static /* synthetic */ Screenshot copy$default(Screenshot screenshot, String str, int i, Object obj) {
+        public static Screenshot copy$default(Screenshot screenshot, String str, int i, Object obj) {
             if ((i & 1) != 0) {
                 str = screenshot.fileName;
             }
@@ -467,7 +451,7 @@ public abstract class GameTestStep {
             this.fileName = str;
         }
 
-        public /* synthetic */ Screenshot(String str, int i, DefaultConstructorMarker defaultConstructorMarker) {
+        public Screenshot(String str, int i, DefaultConstructorMarker defaultConstructorMarker) {
             this((i & 1) != 0 ? null : str);
         }
 
@@ -476,9 +460,7 @@ public abstract class GameTestStep {
         }
     }
 
-    /* compiled from: GameTestScriptModel.kt */
     @Metadata(d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0010\n\u0002\u0010\u0000\n\u0002\b\u0003\b\u0086\b\u0018\u00002\u00020\u0001B)\u0012\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u0003\u0012\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005\u0012\b\b\u0002\u0010\u0006\u001a\u00020\u0007¢\u0006\u0004\b\b\u0010\tJ\u0010\u0010\u0011\u001a\u0004\u0018\u00010\u0003HÆ\u0003¢\u0006\u0002\u0010\u000bJ\u000b\u0010\u0012\u001a\u0004\u0018\u00010\u0005HÆ\u0003J\t\u0010\u0013\u001a\u00020\u0007HÆ\u0003J0\u0010\u0014\u001a\u00020\u00002\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u00032\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u0007HÆ\u0001¢\u0006\u0002\u0010\u0015J\u0014\u0010\u0016\u001a\u00020\u00072\b\u0010\u0017\u001a\u0004\u0018\u00010\u0018HÖ\u0083\u0004J\n\u0010\u0019\u001a\u00020\u0003HÖ\u0081\u0004J\n\u0010\u001a\u001a\u00020\u0005HÖ\u0081\u0004R\u0015\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\n\n\u0002\u0010\f\u001a\u0004\b\n\u0010\u000bR\u0013\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0011\u0010\u0006\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010¨\u0006\u001b"}, d2 = {"Lcom/miami/game/core/settings/game_test/GameTestStep$ShowUi;", "Lcom/miami/game/core/settings/game_test/GameTestStep;", "backendId", "", "backendName", "", "exclusive", "", "<init>", "(Ljava/lang/Integer;Ljava/lang/String;Z)V", "getBackendId", "()Ljava/lang/Integer;", "Ljava/lang/Integer;", "getBackendName", "()Ljava/lang/String;", "getExclusive", "()Z", "component1", "component2", "component3", "copy", "(Ljava/lang/Integer;Ljava/lang/String;Z)Lcom/miami/game/core/settings/game_test/GameTestStep$ShowUi;", "equals", "other", "", "hashCode", "toString", "settings"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class ShowUi extends GameTestStep {
         private final Integer backendId;
         private final String backendName;
@@ -488,7 +470,7 @@ public abstract class GameTestStep {
             this(null, null, false, 7, null);
         }
 
-        public static /* synthetic */ ShowUi copy$default(ShowUi showUi, Integer num, String str, boolean z, int i, Object obj) {
+        public static ShowUi copy$default(ShowUi showUi, Integer num, String str, boolean z, int i, Object obj) {
             if ((i & 1) != 0) {
                 num = showUi.backendId;
             }
@@ -548,7 +530,7 @@ public abstract class GameTestStep {
             this.exclusive = z;
         }
 
-        public /* synthetic */ ShowUi(Integer num, String str, boolean z, int i, DefaultConstructorMarker defaultConstructorMarker) {
+        public ShowUi(Integer num, String str, boolean z, int i, DefaultConstructorMarker defaultConstructorMarker) {
             this((i & 1) != 0 ? null : num, (i & 2) != 0 ? null : str, (i & 4) != 0 ? false : z);
         }
 
@@ -565,9 +547,7 @@ public abstract class GameTestStep {
         }
     }
 
-    /* compiled from: GameTestScriptModel.kt */
     @Metadata(d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\f\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0003\b\u0086\b\u0018\u00002\u00020\u0001B\u001f\u0012\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u0003\u0012\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u0010\u0010\r\u001a\u0004\u0018\u00010\u0003HÆ\u0003¢\u0006\u0002\u0010\tJ\u000b\u0010\u000e\u001a\u0004\u0018\u00010\u0005HÆ\u0003J&\u0010\u000f\u001a\u00020\u00002\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u00032\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005HÆ\u0001¢\u0006\u0002\u0010\u0010J\u0014\u0010\u0011\u001a\u00020\u00122\b\u0010\u0013\u001a\u0004\u0018\u00010\u0014HÖ\u0083\u0004J\n\u0010\u0015\u001a\u00020\u0003HÖ\u0081\u0004J\n\u0010\u0016\u001a\u00020\u0005HÖ\u0081\u0004R\u0015\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\n\n\u0002\u0010\n\u001a\u0004\b\b\u0010\tR\u0013\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\f¨\u0006\u0017"}, d2 = {"Lcom/miami/game/core/settings/game_test/GameTestStep$HideUi;", "Lcom/miami/game/core/settings/game_test/GameTestStep;", "backendId", "", "backendName", "", "<init>", "(Ljava/lang/Integer;Ljava/lang/String;)V", "getBackendId", "()Ljava/lang/Integer;", "Ljava/lang/Integer;", "getBackendName", "()Ljava/lang/String;", "component1", "component2", "copy", "(Ljava/lang/Integer;Ljava/lang/String;)Lcom/miami/game/core/settings/game_test/GameTestStep$HideUi;", "equals", "", "other", "", "hashCode", "toString", "settings"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class HideUi extends GameTestStep {
         private final Integer backendId;
         private final String backendName;
@@ -576,7 +556,7 @@ public abstract class GameTestStep {
             this(null, null, 3, null);
         }
 
-        public static /* synthetic */ HideUi copy$default(HideUi hideUi, Integer num, String str, int i, Object obj) {
+        public static HideUi copy$default(HideUi hideUi, Integer num, String str, int i, Object obj) {
             if ((i & 1) != 0) {
                 num = hideUi.backendId;
             }
@@ -627,7 +607,7 @@ public abstract class GameTestStep {
             this.backendName = str;
         }
 
-        public /* synthetic */ HideUi(Integer num, String str, int i, DefaultConstructorMarker defaultConstructorMarker) {
+        public HideUi(Integer num, String str, int i, DefaultConstructorMarker defaultConstructorMarker) {
             this((i & 1) != 0 ? null : num, (i & 2) != 0 ? null : str);
         }
 
@@ -640,9 +620,7 @@ public abstract class GameTestStep {
         }
     }
 
-    /* compiled from: GameTestScriptModel.kt */
     @Metadata(d1 = {"\u0000.\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0017\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0003\b\u0086\b\u0018\u00002\u00020\u0001BG\u0012\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u0003\u0012\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0007\u001a\u00020\u0005\u0012\b\b\u0002\u0010\b\u001a\u00020\t\u0012\n\b\u0002\u0010\n\u001a\u0004\u0018\u00010\u0005¢\u0006\u0004\b\u000b\u0010\fJ\u0010\u0010\u0018\u001a\u0004\u0018\u00010\u0003HÆ\u0003¢\u0006\u0002\u0010\u000eJ\u000b\u0010\u0019\u001a\u0004\u0018\u00010\u0005HÆ\u0003J\t\u0010\u001a\u001a\u00020\u0003HÆ\u0003J\t\u0010\u001b\u001a\u00020\u0005HÆ\u0003J\t\u0010\u001c\u001a\u00020\tHÆ\u0003J\u000b\u0010\u001d\u001a\u0004\u0018\u00010\u0005HÆ\u0003JP\u0010\u001e\u001a\u00020\u00002\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u00032\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u00032\b\b\u0002\u0010\u0007\u001a\u00020\u00052\b\b\u0002\u0010\b\u001a\u00020\t2\n\b\u0002\u0010\n\u001a\u0004\u0018\u00010\u0005HÆ\u0001¢\u0006\u0002\u0010\u001fJ\u0014\u0010 \u001a\u00020!2\b\u0010\"\u001a\u0004\u0018\u00010#HÖ\u0083\u0004J\n\u0010$\u001a\u00020\u0003HÖ\u0081\u0004J\n\u0010%\u001a\u00020\u0005HÖ\u0081\u0004R\u0015\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\n\n\u0002\u0010\u000f\u001a\u0004\b\r\u0010\u000eR\u0013\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u0011R\u0011\u0010\u0006\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0012\u0010\u0013R\u0011\u0010\u0007\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0014\u0010\u0011R\u0011\u0010\b\u001a\u00020\t¢\u0006\b\n\u0000\u001a\u0004\b\u0015\u0010\u0016R\u0013\u0010\n\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0017\u0010\u0011¨\u0006&"}, d2 = {"Lcom/miami/game/core/settings/game_test/GameTestStep$BackendMessage;", "Lcom/miami/game/core/settings/game_test/GameTestStep;", "backendId", "", "backendName", "", "subId", "message", TypedValues.AttributesType.S_TARGET, "Lcom/miami/game/core/settings/game_test/BackendReplayTarget;", "provider", "<init>", "(Ljava/lang/Integer;Ljava/lang/String;ILjava/lang/String;Lcom/miami/game/core/settings/game_test/BackendReplayTarget;Ljava/lang/String;)V", "getBackendId", "()Ljava/lang/Integer;", "Ljava/lang/Integer;", "getBackendName", "()Ljava/lang/String;", "getSubId", "()I", "getMessage", "getTarget", "()Lcom/miami/game/core/settings/game_test/BackendReplayTarget;", "getProvider", "component1", "component2", "component3", "component4", "component5", "component6", "copy", "(Ljava/lang/Integer;Ljava/lang/String;ILjava/lang/String;Lcom/miami/game/core/settings/game_test/BackendReplayTarget;Ljava/lang/String;)Lcom/miami/game/core/settings/game_test/GameTestStep$BackendMessage;", "equals", "", "other", "", "hashCode", "toString", "settings"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class BackendMessage extends GameTestStep {
         private final Integer backendId;
         private final String backendName;
@@ -651,7 +629,7 @@ public abstract class GameTestStep {
         private final int subId;
         private final BackendReplayTarget target;
 
-        public static /* synthetic */ BackendMessage copy$default(BackendMessage backendMessage, Integer num, String str, int i, String str2, BackendReplayTarget backendReplayTarget, String str3, int i2, Object obj) {
+        public static BackendMessage copy$default(BackendMessage backendMessage, Integer num, String str, int i, String str2, BackendReplayTarget backendReplayTarget, String str3, int i2, Object obj) {
             if ((i2 & 1) != 0) {
                 num = backendMessage.backendId;
             }
@@ -734,7 +712,6 @@ public abstract class GameTestStep {
             return "BackendMessage(backendId=" + num + ", backendName=" + str + ", subId=" + i + ", message=" + str2 + ", target=" + backendReplayTarget + ", provider=" + this.provider + ")";
         }
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         public BackendMessage(Integer num, String str, int i, String message, BackendReplayTarget target, String str2) {
             super(null);
             Intrinsics.checkNotNullParameter(message, "message");
@@ -759,7 +736,7 @@ public abstract class GameTestStep {
             return this.subId;
         }
 
-        public /* synthetic */ BackendMessage(Integer num, String str, int i, String str2, BackendReplayTarget backendReplayTarget, String str3, int i2, DefaultConstructorMarker defaultConstructorMarker) {
+        public BackendMessage(Integer num, String str, int i, String str2, BackendReplayTarget backendReplayTarget, String str3, int i2, DefaultConstructorMarker defaultConstructorMarker) {
             this((i2 & 1) != 0 ? null : num, (i2 & 2) != 0 ? null : str, i, (i2 & 8) != 0 ? "" : str2, (i2 & 16) != 0 ? BackendReplayTarget.UI : backendReplayTarget, (i2 & 32) != 0 ? null : str3);
         }
 
@@ -776,16 +753,14 @@ public abstract class GameTestStep {
         }
     }
 
-    /* compiled from: GameTestScriptModel.kt */
     @Metadata(d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0013\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u00002\u00020\u0001B/\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005\u0012\b\b\u0002\u0010\u0006\u001a\u00020\u0007\u0012\b\b\u0002\u0010\b\u001a\u00020\u0007¢\u0006\u0004\b\t\u0010\nJ\t\u0010\u0013\u001a\u00020\u0003HÆ\u0003J\u0010\u0010\u0014\u001a\u0004\u0018\u00010\u0005HÆ\u0003¢\u0006\u0002\u0010\u000eJ\t\u0010\u0015\u001a\u00020\u0007HÆ\u0003J\t\u0010\u0016\u001a\u00020\u0007HÆ\u0003J8\u0010\u0017\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u00072\b\b\u0002\u0010\b\u001a\u00020\u0007HÆ\u0001¢\u0006\u0002\u0010\u0018J\u0014\u0010\u0019\u001a\u00020\u00072\b\u0010\u001a\u001a\u0004\u0018\u00010\u001bHÖ\u0083\u0004J\n\u0010\u001c\u001a\u00020\u001dHÖ\u0081\u0004J\n\u0010\u001e\u001a\u00020\u001fHÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u0015\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\n\n\u0002\u0010\u000f\u001a\u0004\b\r\u0010\u000eR\u0011\u0010\u0006\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u0011R\u0011\u0010\b\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u0012\u0010\u0011¨\u0006 "}, d2 = {"Lcom/miami/game/core/settings/game_test/GameTestStep$WaitBackendMessage;", "Lcom/miami/game/core/settings/game_test/GameTestStep;", "matcher", "Lcom/miami/game/core/settings/game_test/BackendMessageMatcher;", "timeoutMs", "", "includePast", "", "failOnTimeout", "<init>", "(Lcom/miami/game/core/settings/game_test/BackendMessageMatcher;Ljava/lang/Long;ZZ)V", "getMatcher", "()Lcom/miami/game/core/settings/game_test/BackendMessageMatcher;", "getTimeoutMs", "()Ljava/lang/Long;", "Ljava/lang/Long;", "getIncludePast", "()Z", "getFailOnTimeout", "component1", "component2", "component3", "component4", "copy", "(Lcom/miami/game/core/settings/game_test/BackendMessageMatcher;Ljava/lang/Long;ZZ)Lcom/miami/game/core/settings/game_test/GameTestStep$WaitBackendMessage;", "equals", "other", "", "hashCode", "", "toString", "", "settings"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class WaitBackendMessage extends GameTestStep {
         private final boolean failOnTimeout;
         private final boolean includePast;
         private final BackendMessageMatcher matcher;
         private final Long timeoutMs;
 
-        public static /* synthetic */ WaitBackendMessage copy$default(WaitBackendMessage waitBackendMessage, BackendMessageMatcher backendMessageMatcher, Long l, boolean z, boolean z2, int i, Object obj) {
+        public static WaitBackendMessage copy$default(WaitBackendMessage waitBackendMessage, BackendMessageMatcher backendMessageMatcher, Long l, boolean z, boolean z2, int i, Object obj) {
             if ((i & 1) != 0) {
                 backendMessageMatcher = waitBackendMessage.matcher;
             }
@@ -846,7 +821,6 @@ public abstract class GameTestStep {
             return "WaitBackendMessage(matcher=" + backendMessageMatcher + ", timeoutMs=" + l + ", includePast=" + z + ", failOnTimeout=" + this.failOnTimeout + ")";
         }
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         public WaitBackendMessage(BackendMessageMatcher matcher, Long l, boolean z, boolean z2) {
             super(null);
             Intrinsics.checkNotNullParameter(matcher, "matcher");
@@ -860,7 +834,7 @@ public abstract class GameTestStep {
             return this.matcher;
         }
 
-        public /* synthetic */ WaitBackendMessage(BackendMessageMatcher backendMessageMatcher, Long l, boolean z, boolean z2, int i, DefaultConstructorMarker defaultConstructorMarker) {
+        public WaitBackendMessage(BackendMessageMatcher backendMessageMatcher, Long l, boolean z, boolean z2, int i, DefaultConstructorMarker defaultConstructorMarker) {
             this(backendMessageMatcher, (i & 2) != 0 ? 10000L : l, (i & 4) != 0 ? true : z, (i & 8) != 0 ? true : z2);
         }
 
@@ -877,9 +851,7 @@ public abstract class GameTestStep {
         }
     }
 
-    /* compiled from: GameTestScriptModel.kt */
     @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\t\n\u0002\b\u001a\n\u0002\u0010\u0000\n\u0002\b\u0003\b\u0086\b\u0018\u00002\u00020\u0001BG\u0012\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u0003\u0012\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\n\b\u0002\u0010\b\u001a\u0004\u0018\u00010\t\u0012\b\b\u0002\u0010\n\u001a\u00020\u0007\u0012\b\b\u0002\u0010\u000b\u001a\u00020\u0007¢\u0006\u0004\b\f\u0010\rJ\u0010\u0010\u001a\u001a\u0004\u0018\u00010\u0003HÆ\u0003¢\u0006\u0002\u0010\u000fJ\u000b\u0010\u001b\u001a\u0004\u0018\u00010\u0005HÆ\u0003J\t\u0010\u001c\u001a\u00020\u0007HÆ\u0003J\u0010\u0010\u001d\u001a\u0004\u0018\u00010\tHÆ\u0003¢\u0006\u0002\u0010\u0016J\t\u0010\u001e\u001a\u00020\u0007HÆ\u0003J\t\u0010\u001f\u001a\u00020\u0007HÆ\u0003JP\u0010 \u001a\u00020\u00002\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u00032\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u00072\n\b\u0002\u0010\b\u001a\u0004\u0018\u00010\t2\b\b\u0002\u0010\n\u001a\u00020\u00072\b\b\u0002\u0010\u000b\u001a\u00020\u0007HÆ\u0001¢\u0006\u0002\u0010!J\u0014\u0010\"\u001a\u00020\u00072\b\u0010#\u001a\u0004\u0018\u00010$HÖ\u0083\u0004J\n\u0010%\u001a\u00020\u0003HÖ\u0081\u0004J\n\u0010&\u001a\u00020\u0005HÖ\u0081\u0004R\u0015\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\n\n\u0002\u0010\u0010\u001a\u0004\b\u000e\u0010\u000fR\u0013\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0012R\u0011\u0010\u0006\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0014R\u0015\u0010\b\u001a\u0004\u0018\u00010\t¢\u0006\n\n\u0002\u0010\u0017\u001a\u0004\b\u0015\u0010\u0016R\u0011\u0010\n\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u0018\u0010\u0014R\u0011\u0010\u000b\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u0019\u0010\u0014¨\u0006'"}, d2 = {"Lcom/miami/game/core/settings/game_test/GameTestStep$WaitVisibility;", "Lcom/miami/game/core/settings/game_test/GameTestStep;", "backendId", "", "backendName", "", "visible", "", "timeoutMs", "", "includePast", "failOnTimeout", "<init>", "(Ljava/lang/Integer;Ljava/lang/String;ZLjava/lang/Long;ZZ)V", "getBackendId", "()Ljava/lang/Integer;", "Ljava/lang/Integer;", "getBackendName", "()Ljava/lang/String;", "getVisible", "()Z", "getTimeoutMs", "()Ljava/lang/Long;", "Ljava/lang/Long;", "getIncludePast", "getFailOnTimeout", "component1", "component2", "component3", "component4", "component5", "component6", "copy", "(Ljava/lang/Integer;Ljava/lang/String;ZLjava/lang/Long;ZZ)Lcom/miami/game/core/settings/game_test/GameTestStep$WaitVisibility;", "equals", "other", "", "hashCode", "toString", "settings"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class WaitVisibility extends GameTestStep {
         private final Integer backendId;
         private final String backendName;
@@ -888,7 +860,7 @@ public abstract class GameTestStep {
         private final Long timeoutMs;
         private final boolean visible;
 
-        public static /* synthetic */ WaitVisibility copy$default(WaitVisibility waitVisibility, Integer num, String str, boolean z, Long l, boolean z2, boolean z3, int i, Object obj) {
+        public static WaitVisibility copy$default(WaitVisibility waitVisibility, Integer num, String str, boolean z, Long l, boolean z2, boolean z3, int i, Object obj) {
             if ((i & 1) != 0) {
                 num = waitVisibility.backendId;
             }
@@ -991,7 +963,7 @@ public abstract class GameTestStep {
             return this.visible;
         }
 
-        public /* synthetic */ WaitVisibility(Integer num, String str, boolean z, Long l, boolean z2, boolean z3, int i, DefaultConstructorMarker defaultConstructorMarker) {
+        public WaitVisibility(Integer num, String str, boolean z, Long l, boolean z2, boolean z3, int i, DefaultConstructorMarker defaultConstructorMarker) {
             this((i & 1) != 0 ? null : num, (i & 2) != 0 ? null : str, z, (i & 8) != 0 ? 10000L : l, (i & 16) != 0 ? true : z2, (i & 32) != 0 ? true : z3);
         }
 
@@ -1008,9 +980,7 @@ public abstract class GameTestStep {
         }
     }
 
-    /* compiled from: GameTestScriptModel.kt */
     @Metadata(d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0012\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0003\b\u0086\b\u0018\u00002\u00020\u0001B7\u0012\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u0003\u0012\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005\u0012\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u0005\u0012\n\b\u0002\u0010\u0007\u001a\u0004\u0018\u00010\u0005¢\u0006\u0004\b\b\u0010\tJ\u0010\u0010\u0011\u001a\u0004\u0018\u00010\u0003HÆ\u0003¢\u0006\u0002\u0010\u000bJ\u000b\u0010\u0012\u001a\u0004\u0018\u00010\u0005HÆ\u0003J\u000b\u0010\u0013\u001a\u0004\u0018\u00010\u0005HÆ\u0003J\u000b\u0010\u0014\u001a\u0004\u0018\u00010\u0005HÆ\u0003J>\u0010\u0015\u001a\u00020\u00002\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u00032\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u00052\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u00052\n\b\u0002\u0010\u0007\u001a\u0004\u0018\u00010\u0005HÆ\u0001¢\u0006\u0002\u0010\u0016J\u0014\u0010\u0017\u001a\u00020\u00182\b\u0010\u0019\u001a\u0004\u0018\u00010\u001aHÖ\u0083\u0004J\n\u0010\u001b\u001a\u00020\u0003HÖ\u0081\u0004J\n\u0010\u001c\u001a\u00020\u0005HÖ\u0081\u0004R\u0015\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\n\n\u0002\u0010\f\u001a\u0004\b\n\u0010\u000bR\u0013\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0013\u0010\u0006\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u000eR\u0013\u0010\u0007\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u000e¨\u0006\u001d"}, d2 = {"Lcom/miami/game/core/settings/game_test/GameTestStep$Authorize;", "Lcom/miami/game/core/settings/game_test/GameTestStep;", "backendId", "", "backendName", "", HintConstants.AUTOFILL_HINT_USERNAME, HintConstants.AUTOFILL_HINT_PASSWORD, "<init>", "(Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V", "getBackendId", "()Ljava/lang/Integer;", "Ljava/lang/Integer;", "getBackendName", "()Ljava/lang/String;", "getUsername", "getPassword", "component1", "component2", "component3", "component4", "copy", "(Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/miami/game/core/settings/game_test/GameTestStep$Authorize;", "equals", "", "other", "", "hashCode", "toString", "settings"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class Authorize extends GameTestStep {
         private final Integer backendId;
         private final String backendName;
@@ -1021,7 +991,7 @@ public abstract class GameTestStep {
             this(null, null, null, null, 15, null);
         }
 
-        public static /* synthetic */ Authorize copy$default(Authorize authorize, Integer num, String str, String str2, String str3, int i, Object obj) {
+        public static Authorize copy$default(Authorize authorize, Integer num, String str, String str2, String str3, int i, Object obj) {
             if ((i & 1) != 0) {
                 num = authorize.backendId;
             }
@@ -1098,7 +1068,7 @@ public abstract class GameTestStep {
             return this.backendId;
         }
 
-        public /* synthetic */ Authorize(Integer num, String str, String str2, String str3, int i, DefaultConstructorMarker defaultConstructorMarker) {
+        public Authorize(Integer num, String str, String str2, String str3, int i, DefaultConstructorMarker defaultConstructorMarker) {
             this((i & 1) != 0 ? null : num, (i & 2) != 0 ? "AUTHORIZATION" : str, (i & 4) != 0 ? null : str2, (i & 8) != 0 ? null : str3);
         }
 
@@ -1115,9 +1085,7 @@ public abstract class GameTestStep {
         }
     }
 
-    /* compiled from: GameTestScriptModel.kt */
     @Metadata(d1 = {"\u0000.\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0010\t\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u001b\n\u0002\u0010\u0000\n\u0002\b\u0003\b\u0086\b\u0018\u00002\u00020\u0001BW\u0012\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u0003\u0012\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005\u0012\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u0005\u0012\n\b\u0002\u0010\u0007\u001a\u0004\u0018\u00010\u0005\u0012\b\b\u0002\u0010\b\u001a\u00020\u0003\u0012\n\b\u0002\u0010\t\u001a\u0004\u0018\u00010\n\u0012\b\b\u0002\u0010\u000b\u001a\u00020\f¢\u0006\u0004\b\r\u0010\u000eJ\u0010\u0010\u001d\u001a\u0004\u0018\u00010\u0003HÆ\u0003¢\u0006\u0002\u0010\u0010J\u000b\u0010\u001e\u001a\u0004\u0018\u00010\u0005HÆ\u0003J\u000b\u0010\u001f\u001a\u0004\u0018\u00010\u0005HÆ\u0003J\u000b\u0010 \u001a\u0004\u0018\u00010\u0005HÆ\u0003J\t\u0010!\u001a\u00020\u0003HÆ\u0003J\u0010\u0010\"\u001a\u0004\u0018\u00010\nHÆ\u0003¢\u0006\u0002\u0010\u0019J\t\u0010#\u001a\u00020\fHÆ\u0003J^\u0010$\u001a\u00020\u00002\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u00032\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u00052\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u00052\n\b\u0002\u0010\u0007\u001a\u0004\u0018\u00010\u00052\b\b\u0002\u0010\b\u001a\u00020\u00032\n\b\u0002\u0010\t\u001a\u0004\u0018\u00010\n2\b\b\u0002\u0010\u000b\u001a\u00020\fHÆ\u0001¢\u0006\u0002\u0010%J\u0014\u0010&\u001a\u00020\f2\b\u0010'\u001a\u0004\u0018\u00010(HÖ\u0083\u0004J\n\u0010)\u001a\u00020\u0003HÖ\u0081\u0004J\n\u0010*\u001a\u00020\u0005HÖ\u0081\u0004R\u0015\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\n\n\u0002\u0010\u0011\u001a\u0004\b\u000f\u0010\u0010R\u0013\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0012\u0010\u0013R\u0013\u0010\u0006\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0014\u0010\u0013R\u0013\u0010\u0007\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0015\u0010\u0013R\u0011\u0010\b\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0016\u0010\u0017R\u0015\u0010\t\u001a\u0004\u0018\u00010\n¢\u0006\n\n\u0002\u0010\u001a\u001a\u0004\b\u0018\u0010\u0019R\u0011\u0010\u000b\u001a\u00020\f¢\u0006\b\n\u0000\u001a\u0004\b\u001b\u0010\u001c¨\u0006+"}, d2 = {"Lcom/miami/game/core/settings/game_test/GameTestStep$LoginAndSpawn;", "Lcom/miami/game/core/settings/game_test/GameTestStep;", "backendId", "", "backendName", "", HintConstants.AUTOFILL_HINT_USERNAME, HintConstants.AUTOFILL_HINT_PASSWORD, "spawnIndex", "timeoutMs", "", "waitClosed", "", "<init>", "(Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Long;Z)V", "getBackendId", "()Ljava/lang/Integer;", "Ljava/lang/Integer;", "getBackendName", "()Ljava/lang/String;", "getUsername", "getPassword", "getSpawnIndex", "()I", "getTimeoutMs", "()Ljava/lang/Long;", "Ljava/lang/Long;", "getWaitClosed", "()Z", "component1", "component2", "component3", "component4", "component5", "component6", "component7", "copy", "(Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Long;Z)Lcom/miami/game/core/settings/game_test/GameTestStep$LoginAndSpawn;", "equals", "other", "", "hashCode", "toString", "settings"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class LoginAndSpawn extends GameTestStep {
         private final Integer backendId;
         private final String backendName;
@@ -1131,7 +1099,7 @@ public abstract class GameTestStep {
             this(null, null, null, null, 0, null, false, 127, null);
         }
 
-        public static /* synthetic */ LoginAndSpawn copy$default(LoginAndSpawn loginAndSpawn, Integer num, String str, String str2, String str3, int i, Long l, boolean z, int i2, Object obj) {
+        public static LoginAndSpawn copy$default(LoginAndSpawn loginAndSpawn, Integer num, String str, String str2, String str3, int i, Long l, boolean z, int i2, Object obj) {
             if ((i2 & 1) != 0) {
                 num = loginAndSpawn.backendId;
             }
@@ -1241,7 +1209,7 @@ public abstract class GameTestStep {
             return this.backendId;
         }
 
-        public /* synthetic */ LoginAndSpawn(Integer num, String str, String str2, String str3, int i, Long l, boolean z, int i2, DefaultConstructorMarker defaultConstructorMarker) {
+        public LoginAndSpawn(Integer num, String str, String str2, String str3, int i, Long l, boolean z, int i2, DefaultConstructorMarker defaultConstructorMarker) {
             this((i2 & 1) != 0 ? null : num, (i2 & 2) != 0 ? "AUTHORIZATION" : str, (i2 & 4) != 0 ? null : str2, (i2 & 8) != 0 ? null : str3, (i2 & 16) != 0 ? 0 : i, (i2 & 32) != 0 ? Long.valueOf((long) GameTestScriptModelKt.DEFAULT_LOGIN_AND_SPAWN_TIMEOUT_MS) : l, (i2 & 64) != 0 ? true : z);
         }
 
@@ -1270,13 +1238,11 @@ public abstract class GameTestStep {
         }
     }
 
-    /* compiled from: GameTestScriptModel.kt */
     @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\t\u0010\b\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\t\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\u0014\u0010\n\u001a\u00020\u000b2\b\u0010\f\u001a\u0004\u0018\u00010\rHÖ\u0083\u0004J\n\u0010\u000e\u001a\u00020\u000fHÖ\u0081\u0004J\n\u0010\u0010\u001a\u00020\u0011HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007¨\u0006\u0012"}, d2 = {"Lcom/miami/game/core/settings/game_test/GameTestStep$AddBackendMessageListener;", "Lcom/miami/game/core/settings/game_test/GameTestStep;", ServiceSpecificExtraArgs.CastExtraArgs.LISTENER, "Lcom/miami/game/core/settings/game_test/GameTestBackendMessageListener;", "<init>", "(Lcom/miami/game/core/settings/game_test/GameTestBackendMessageListener;)V", "getListener", "()Lcom/miami/game/core/settings/game_test/GameTestBackendMessageListener;", "component1", "copy", "equals", "", "other", "", "hashCode", "", "toString", "", "settings"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class AddBackendMessageListener extends GameTestStep {
         private final GameTestBackendMessageListener listener;
 
-        public static /* synthetic */ AddBackendMessageListener copy$default(AddBackendMessageListener addBackendMessageListener, GameTestBackendMessageListener gameTestBackendMessageListener, int i, Object obj) {
+        public static AddBackendMessageListener copy$default(AddBackendMessageListener addBackendMessageListener, GameTestBackendMessageListener gameTestBackendMessageListener, int i, Object obj) {
             if ((i & 1) != 0) {
                 gameTestBackendMessageListener = addBackendMessageListener.listener;
             }
@@ -1307,7 +1273,6 @@ public abstract class GameTestStep {
             return "AddBackendMessageListener(listener=" + this.listener + ")";
         }
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         public AddBackendMessageListener(GameTestBackendMessageListener listener) {
             super(null);
             Intrinsics.checkNotNullParameter(listener, "listener");
@@ -1319,13 +1284,11 @@ public abstract class GameTestStep {
         }
     }
 
-    /* compiled from: GameTestScriptModel.kt */
     @Metadata(d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0007\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\b\u0086\b\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\t\u0010\b\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\t\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\u0014\u0010\n\u001a\u00020\u000b2\b\u0010\f\u001a\u0004\u0018\u00010\rHÖ\u0083\u0004J\n\u0010\u000e\u001a\u00020\u000fHÖ\u0081\u0004J\n\u0010\u0010\u001a\u00020\u0003HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007¨\u0006\u0011"}, d2 = {"Lcom/miami/game/core/settings/game_test/GameTestStep$RemoveBackendMessageListener;", "Lcom/miami/game/core/settings/game_test/GameTestStep;", "name", "", "<init>", "(Ljava/lang/String;)V", "getName", "()Ljava/lang/String;", "component1", "copy", "equals", "", "other", "", "hashCode", "", "toString", "settings"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class RemoveBackendMessageListener extends GameTestStep {
         private final String name;
 
-        public static /* synthetic */ RemoveBackendMessageListener copy$default(RemoveBackendMessageListener removeBackendMessageListener, String str, int i, Object obj) {
+        public static RemoveBackendMessageListener copy$default(RemoveBackendMessageListener removeBackendMessageListener, String str, int i, Object obj) {
             if ((i & 1) != 0) {
                 str = removeBackendMessageListener.name;
             }
@@ -1356,7 +1319,6 @@ public abstract class GameTestStep {
             return "RemoveBackendMessageListener(name=" + this.name + ")";
         }
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         public RemoveBackendMessageListener(String name) {
             super(null);
             Intrinsics.checkNotNullParameter(name, "name");
@@ -1368,15 +1330,13 @@ public abstract class GameTestStep {
         }
     }
 
-    /* compiled from: GameTestScriptModel.kt */
     @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\r\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\b\u0086\b\u0018\u00002\u00020\u0001B%\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0005\u0012\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u0003¢\u0006\u0004\b\u0007\u0010\bJ\t\u0010\u000e\u001a\u00020\u0003HÆ\u0003J\t\u0010\u000f\u001a\u00020\u0005HÆ\u0003J\u000b\u0010\u0010\u001a\u0004\u0018\u00010\u0003HÆ\u0003J)\u0010\u0011\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u0003HÆ\u0001J\u0014\u0010\u0012\u001a\u00020\u00132\b\u0010\u0014\u001a\u0004\u0018\u00010\u0015HÖ\u0083\u0004J\n\u0010\u0016\u001a\u00020\u0017HÖ\u0081\u0004J\n\u0010\u0018\u001a\u00020\u0003HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u0013\u0010\u0006\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\n¨\u0006\u0019"}, d2 = {"Lcom/miami/game/core/settings/game_test/GameTestStep$ReplayBackendFixture;", "Lcom/miami/game/core/settings/game_test/GameTestStep;", "fixturePath", "", TypedValues.AttributesType.S_TARGET, "Lcom/miami/game/core/settings/game_test/BackendReplayTarget;", "provider", "<init>", "(Ljava/lang/String;Lcom/miami/game/core/settings/game_test/BackendReplayTarget;Ljava/lang/String;)V", "getFixturePath", "()Ljava/lang/String;", "getTarget", "()Lcom/miami/game/core/settings/game_test/BackendReplayTarget;", "getProvider", "component1", "component2", "component3", "copy", "equals", "", "other", "", "hashCode", "", "toString", "settings"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class ReplayBackendFixture extends GameTestStep {
         private final String fixturePath;
         private final String provider;
         private final BackendReplayTarget target;
 
-        public static /* synthetic */ ReplayBackendFixture copy$default(ReplayBackendFixture replayBackendFixture, String str, BackendReplayTarget backendReplayTarget, String str2, int i, Object obj) {
+        public static ReplayBackendFixture copy$default(ReplayBackendFixture replayBackendFixture, String str, BackendReplayTarget backendReplayTarget, String str2, int i, Object obj) {
             if ((i & 1) != 0) {
                 str = replayBackendFixture.fixturePath;
             }
@@ -1430,7 +1390,6 @@ public abstract class GameTestStep {
             return "ReplayBackendFixture(fixturePath=" + str + ", target=" + backendReplayTarget + ", provider=" + this.provider + ")";
         }
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         public ReplayBackendFixture(String fixturePath, BackendReplayTarget target, String str) {
             super(null);
             Intrinsics.checkNotNullParameter(fixturePath, "fixturePath");
@@ -1444,7 +1403,7 @@ public abstract class GameTestStep {
             return this.fixturePath;
         }
 
-        public /* synthetic */ ReplayBackendFixture(String str, BackendReplayTarget backendReplayTarget, String str2, int i, DefaultConstructorMarker defaultConstructorMarker) {
+        public ReplayBackendFixture(String str, BackendReplayTarget backendReplayTarget, String str2, int i, DefaultConstructorMarker defaultConstructorMarker) {
             this(str, (i & 2) != 0 ? BackendReplayTarget.UI : backendReplayTarget, (i & 4) != 0 ? null : str2);
         }
 
@@ -1457,9 +1416,7 @@ public abstract class GameTestStep {
         }
     }
 
-    /* compiled from: GameTestScriptModel.kt */
     @Metadata(d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0007\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\b\u0086\b\u0018\u00002\u00020\u0001B\u0013\u0012\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u000b\u0010\b\u001a\u0004\u0018\u00010\u0003HÆ\u0003J\u0015\u0010\t\u001a\u00020\u00002\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u0003HÆ\u0001J\u0014\u0010\n\u001a\u00020\u000b2\b\u0010\f\u001a\u0004\u0018\u00010\rHÖ\u0083\u0004J\n\u0010\u000e\u001a\u00020\u000fHÖ\u0081\u0004J\n\u0010\u0010\u001a\u00020\u0003HÖ\u0081\u0004R\u0013\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007¨\u0006\u0011"}, d2 = {"Lcom/miami/game/core/settings/game_test/GameTestStep$StartBackendTrace;", "Lcom/miami/game/core/settings/game_test/GameTestStep;", "traceName", "", "<init>", "(Ljava/lang/String;)V", "getTraceName", "()Ljava/lang/String;", "component1", "copy", "equals", "", "other", "", "hashCode", "", "toString", "settings"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class StartBackendTrace extends GameTestStep {
         private final String traceName;
 
@@ -1467,7 +1424,7 @@ public abstract class GameTestStep {
             this(null, 1, null);
         }
 
-        public static /* synthetic */ StartBackendTrace copy$default(StartBackendTrace startBackendTrace, String str, int i, Object obj) {
+        public static StartBackendTrace copy$default(StartBackendTrace startBackendTrace, String str, int i, Object obj) {
             if ((i & 1) != 0) {
                 str = startBackendTrace.traceName;
             }
@@ -1506,7 +1463,7 @@ public abstract class GameTestStep {
             this.traceName = str;
         }
 
-        public /* synthetic */ StartBackendTrace(String str, int i, DefaultConstructorMarker defaultConstructorMarker) {
+        public StartBackendTrace(String str, int i, DefaultConstructorMarker defaultConstructorMarker) {
             this((i & 1) != 0 ? null : str);
         }
 
@@ -1515,9 +1472,7 @@ public abstract class GameTestStep {
         }
     }
 
-    /* compiled from: GameTestScriptModel.kt */
     @Metadata(d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0011\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0003\b\u0086\b\u0018\u00002\u00020\u0001B7\u0012\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u0003\u0012\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0003\u0012\n\b\u0002\u0010\u0005\u001a\u0004\u0018\u00010\u0006\u0012\n\b\u0002\u0010\u0007\u001a\u0004\u0018\u00010\u0003¢\u0006\u0004\b\b\u0010\tJ\u000b\u0010\u0011\u001a\u0004\u0018\u00010\u0003HÆ\u0003J\u000b\u0010\u0012\u001a\u0004\u0018\u00010\u0003HÆ\u0003J\u0010\u0010\u0013\u001a\u0004\u0018\u00010\u0006HÆ\u0003¢\u0006\u0002\u0010\u000eJ\u000b\u0010\u0014\u001a\u0004\u0018\u00010\u0003HÆ\u0003J>\u0010\u0015\u001a\u00020\u00002\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u00032\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u00032\n\b\u0002\u0010\u0005\u001a\u0004\u0018\u00010\u00062\n\b\u0002\u0010\u0007\u001a\u0004\u0018\u00010\u0003HÆ\u0001¢\u0006\u0002\u0010\u0016J\u0014\u0010\u0017\u001a\u00020\u00182\b\u0010\u0019\u001a\u0004\u0018\u00010\u001aHÖ\u0083\u0004J\n\u0010\u001b\u001a\u00020\u0006HÖ\u0081\u0004J\n\u0010\u001c\u001a\u00020\u0003HÖ\u0081\u0004R\u0013\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u0013\u0010\u0004\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\u000bR\u0015\u0010\u0005\u001a\u0004\u0018\u00010\u0006¢\u0006\n\n\u0002\u0010\u000f\u001a\u0004\b\r\u0010\u000eR\u0013\u0010\u0007\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u000b¨\u0006\u001d"}, d2 = {"Lcom/miami/game/core/settings/game_test/GameTestStep$StartBackendValidation;", "Lcom/miami/game/core/settings/game_test/GameTestStep;", "validationName", "", "provider", "backendId", "", "backendName", "<init>", "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;)V", "getValidationName", "()Ljava/lang/String;", "getProvider", "getBackendId", "()Ljava/lang/Integer;", "Ljava/lang/Integer;", "getBackendName", "component1", "component2", "component3", "component4", "copy", "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;)Lcom/miami/game/core/settings/game_test/GameTestStep$StartBackendValidation;", "equals", "", "other", "", "hashCode", "toString", "settings"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class StartBackendValidation extends GameTestStep {
         private final Integer backendId;
         private final String backendName;
@@ -1528,7 +1483,7 @@ public abstract class GameTestStep {
             this(null, null, null, null, 15, null);
         }
 
-        public static /* synthetic */ StartBackendValidation copy$default(StartBackendValidation startBackendValidation, String str, String str2, Integer num, String str3, int i, Object obj) {
+        public static StartBackendValidation copy$default(StartBackendValidation startBackendValidation, String str, String str2, Integer num, String str3, int i, Object obj) {
             if ((i & 1) != 0) {
                 str = startBackendValidation.validationName;
             }
@@ -1601,7 +1556,7 @@ public abstract class GameTestStep {
             this.backendName = str3;
         }
 
-        public /* synthetic */ StartBackendValidation(String str, String str2, Integer num, String str3, int i, DefaultConstructorMarker defaultConstructorMarker) {
+        public StartBackendValidation(String str, String str2, Integer num, String str3, int i, DefaultConstructorMarker defaultConstructorMarker) {
             this((i & 1) != 0 ? null : str, (i & 2) != 0 ? null : str2, (i & 4) != 0 ? null : num, (i & 8) != 0 ? null : str3);
         }
 
@@ -1622,15 +1577,12 @@ public abstract class GameTestStep {
         }
     }
 
-    /* compiled from: GameTestScriptModel.kt */
     @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010 \n\u0002\b\n\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u00002\u00020\u0001B\u001d\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\f\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00010\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\t\u0010\f\u001a\u00020\u0003HÆ\u0003J\u000f\u0010\r\u001a\b\u0012\u0004\u0012\u00020\u00010\u0005HÆ\u0003J#\u0010\u000e\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\u000e\b\u0002\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00010\u0005HÆ\u0001J\u0014\u0010\u000f\u001a\u00020\u00102\b\u0010\u0011\u001a\u0004\u0018\u00010\u0012HÖ\u0083\u0004J\n\u0010\u0013\u001a\u00020\u0003HÖ\u0081\u0004J\n\u0010\u0014\u001a\u00020\u0015HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u0017\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000b¨\u0006\u0016"}, d2 = {"Lcom/miami/game/core/settings/game_test/GameTestStep$Repeat;", "Lcom/miami/game/core/settings/game_test/GameTestStep;", "times", "", "steps", "", "<init>", "(ILjava/util/List;)V", "getTimes", "()I", "getSteps", "()Ljava/util/List;", "component1", "component2", "copy", "equals", "", "other", "", "hashCode", "toString", "", "settings"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class Repeat extends GameTestStep {
         private final List<GameTestStep> steps;
         private final int times;
 
-        /* JADX WARN: Multi-variable type inference failed */
-        public static /* synthetic */ Repeat copy$default(Repeat repeat, int i, List list, int i2, Object obj) {
+        public static Repeat copy$default(Repeat repeat, int i, List list, int i2, Object obj) {
             if ((i2 & 1) != 0) {
                 i = repeat.times;
             }
@@ -1673,8 +1625,6 @@ public abstract class GameTestStep {
             return "Repeat(times=" + i + ", steps=" + this.steps + ")";
         }
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        /* JADX WARN: Multi-variable type inference failed */
         public Repeat(int i, List<? extends GameTestStep> steps) {
             super(null);
             Intrinsics.checkNotNullParameter(steps, "steps");
@@ -1691,13 +1641,11 @@ public abstract class GameTestStep {
         }
     }
 
-    /* compiled from: GameTestScriptModel.kt */
     @Metadata(d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0007\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\b\u0086\b\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\t\u0010\b\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\t\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\u0014\u0010\n\u001a\u00020\u000b2\b\u0010\f\u001a\u0004\u0018\u00010\rHÖ\u0083\u0004J\n\u0010\u000e\u001a\u00020\u000fHÖ\u0081\u0004J\n\u0010\u0010\u001a\u00020\u0003HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007¨\u0006\u0011"}, d2 = {"Lcom/miami/game/core/settings/game_test/GameTestStep$Log;", "Lcom/miami/game/core/settings/game_test/GameTestStep;", "message", "", "<init>", "(Ljava/lang/String;)V", "getMessage", "()Ljava/lang/String;", "component1", "copy", "equals", "", "other", "", "hashCode", "", "toString", "settings"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class Log extends GameTestStep {
         private final String message;
 
-        public static /* synthetic */ Log copy$default(Log log, String str, int i, Object obj) {
+        public static Log copy$default(Log log, String str, int i, Object obj) {
             if ((i & 1) != 0) {
                 str = log.message;
             }
@@ -1728,7 +1676,6 @@ public abstract class GameTestStep {
             return "Log(message=" + this.message + ")";
         }
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         public Log(String message) {
             super(null);
             Intrinsics.checkNotNullParameter(message, "message");
@@ -1740,9 +1687,7 @@ public abstract class GameTestStep {
         }
     }
 
-    /* compiled from: GameTestScriptModel.kt */
     @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\bÆ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003¨\u0006\u0004"}, d2 = {"Lcom/miami/game/core/settings/game_test/GameTestStep$CloseAll;", "Lcom/miami/game/core/settings/game_test/GameTestStep;", "<init>", "()V", "settings"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class CloseAll extends GameTestStep {
         public static final CloseAll INSTANCE = new CloseAll();
 
@@ -1751,9 +1696,7 @@ public abstract class GameTestStep {
         }
     }
 
-    /* compiled from: GameTestScriptModel.kt */
     @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\bÆ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003¨\u0006\u0004"}, d2 = {"Lcom/miami/game/core/settings/game_test/GameTestStep$StopBackendTrace;", "Lcom/miami/game/core/settings/game_test/GameTestStep;", "<init>", "()V", "settings"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class StopBackendTrace extends GameTestStep {
         public static final StopBackendTrace INSTANCE = new StopBackendTrace();
 
@@ -1762,9 +1705,7 @@ public abstract class GameTestStep {
         }
     }
 
-    /* compiled from: GameTestScriptModel.kt */
     @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\bÆ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003¨\u0006\u0004"}, d2 = {"Lcom/miami/game/core/settings/game_test/GameTestStep$StopBackendValidation;", "Lcom/miami/game/core/settings/game_test/GameTestStep;", "<init>", "()V", "settings"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class StopBackendValidation extends GameTestStep {
         public static final StopBackendValidation INSTANCE = new StopBackendValidation();
 
@@ -1773,9 +1714,7 @@ public abstract class GameTestStep {
         }
     }
 
-    /* compiled from: GameTestScriptModel.kt */
     @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\bÆ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003¨\u0006\u0004"}, d2 = {"Lcom/miami/game/core/settings/game_test/GameTestStep$ClearBackendMessageListeners;", "Lcom/miami/game/core/settings/game_test/GameTestStep;", "<init>", "()V", "settings"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class ClearBackendMessageListeners extends GameTestStep {
         public static final ClearBackendMessageListeners INSTANCE = new ClearBackendMessageListeners();
 

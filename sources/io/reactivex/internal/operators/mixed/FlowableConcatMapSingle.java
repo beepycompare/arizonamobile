@@ -22,7 +22,6 @@ import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableConcatMapSingle<T, R> extends Flowable<R> {
     final ErrorMode errorMode;
     final Function<? super T, ? extends SingleSource<? extends R>> mapper;
@@ -36,12 +35,11 @@ public final class FlowableConcatMapSingle<T, R> extends Flowable<R> {
         this.prefetch = i;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super R> subscriber) {
         this.source.subscribe((FlowableSubscriber) new ConcatMapSingleSubscriber(subscriber, this.mapper, this.prefetch, this.errorMode));
     }
 
-    /* loaded from: classes5.dex */
     static final class ConcatMapSingleSubscriber<T, R> extends AtomicInteger implements FlowableSubscriber<T>, Subscription {
         static final int STATE_ACTIVE = 1;
         static final int STATE_INACTIVE = 0;
@@ -71,7 +69,7 @@ public final class FlowableConcatMapSingle<T, R> extends Flowable<R> {
             this.queue = new SpscArrayQueue(i);
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
@@ -80,7 +78,7 @@ public final class FlowableConcatMapSingle<T, R> extends Flowable<R> {
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             if (!this.queue.offer(t)) {
                 this.upstream.cancel();
@@ -90,7 +88,7 @@ public final class FlowableConcatMapSingle<T, R> extends Flowable<R> {
             drain();
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             if (this.errors.addThrowable(th)) {
                 if (this.errorMode == ErrorMode.IMMEDIATE) {
@@ -103,19 +101,19 @@ public final class FlowableConcatMapSingle<T, R> extends Flowable<R> {
             RxJavaPlugins.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             this.done = true;
             drain();
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             BackpressureHelper.add(this.requested, j);
             drain();
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             this.cancelled = true;
             this.upstream.cancel();
@@ -218,9 +216,7 @@ public final class FlowableConcatMapSingle<T, R> extends Flowable<R> {
             subscriber.onError(atomicThrowable.terminate());
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* loaded from: classes5.dex */
-        public static final class ConcatMapSingleObserver<R> extends AtomicReference<Disposable> implements SingleObserver<R> {
+        static final class ConcatMapSingleObserver<R> extends AtomicReference<Disposable> implements SingleObserver<R> {
             private static final long serialVersionUID = -3051469169682093892L;
             final ConcatMapSingleSubscriber<?, R> parent;
 
@@ -228,17 +224,17 @@ public final class FlowableConcatMapSingle<T, R> extends Flowable<R> {
                 this.parent = concatMapSingleSubscriber;
             }
 
-            @Override // io.reactivex.SingleObserver
+            @Override
             public void onSubscribe(Disposable disposable) {
                 DisposableHelper.replace(this, disposable);
             }
 
-            @Override // io.reactivex.SingleObserver
+            @Override
             public void onSuccess(R r) {
                 this.parent.innerSuccess(r);
             }
 
-            @Override // io.reactivex.SingleObserver
+            @Override
             public void onError(Throwable th) {
                 this.parent.innerError(th);
             }

@@ -23,7 +23,6 @@ import org.apache.http.message.BasicNameValuePair;
 import org.apache.http.params.HttpConnectionParams;
 import org.apache.http.params.HttpParams;
 @Deprecated
-/* loaded from: classes3.dex */
 public class HttpClientStack implements HttpStack {
     private static final String HEADER_CONTENT_TYPE = "Content-Type";
     protected final HttpClient mClient;
@@ -49,7 +48,7 @@ public class HttpClientStack implements HttpStack {
         return arrayList;
     }
 
-    @Override // com.android.volley.toolbox.HttpStack
+    @Override
     public org.apache.http.HttpResponse performRequest(Request<?> request, Map<String, String> map) throws IOException, AuthFailureError {
         HttpUriRequest createHttpRequest = createHttpRequest(request, map);
         setHeaders(createHttpRequest, map);
@@ -110,7 +109,6 @@ public class HttpClientStack implements HttpStack {
         }
     }
 
-    /* loaded from: classes3.dex */
     public static final class HttpPatch extends HttpEntityEnclosingRequestBase {
         public static final String METHOD_NAME = "PATCH";
 

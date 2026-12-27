@@ -8,7 +8,6 @@ import java.io.InputStream;
 import java.nio.ByteBuffer;
 import java.util.Collections;
 import java.util.List;
-/* loaded from: classes2.dex */
 public final class Field extends GeneratedMessageLite<Field, Builder> implements FieldOrBuilder {
     public static final int CARDINALITY_FIELD_NUMBER = 2;
     private static final Field DEFAULT_INSTANCE;
@@ -36,7 +35,6 @@ public final class Field extends GeneratedMessageLite<Field, Builder> implements
     private Field() {
     }
 
-    /* loaded from: classes2.dex */
     public enum Kind implements Internal.EnumLite {
         TYPE_UNKNOWN(0),
         TYPE_DOUBLE(1),
@@ -58,7 +56,7 @@ public final class Field extends GeneratedMessageLite<Field, Builder> implements
         TYPE_SINT32(17),
         TYPE_SINT64(18),
         UNRECOGNIZED(-1);
-        
+
         public static final int TYPE_BOOL_VALUE = 8;
         public static final int TYPE_BYTES_VALUE = 12;
         public static final int TYPE_DOUBLE_VALUE = 1;
@@ -78,16 +76,15 @@ public final class Field extends GeneratedMessageLite<Field, Builder> implements
         public static final int TYPE_UINT32_VALUE = 13;
         public static final int TYPE_UINT64_VALUE = 4;
         public static final int TYPE_UNKNOWN_VALUE = 0;
-        private static final Internal.EnumLiteMap<Kind> internalValueMap = new Internal.EnumLiteMap<Kind>() { // from class: androidx.datastore.preferences.protobuf.Field.Kind.1
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // androidx.datastore.preferences.protobuf.Internal.EnumLiteMap
+        private static final Internal.EnumLiteMap<Kind> internalValueMap = new Internal.EnumLiteMap<Kind>() {
+            @Override
             public Kind findValueByNumber(int number) {
                 return Kind.forNumber(number);
             }
         };
         private final int value;
 
-        @Override // androidx.datastore.preferences.protobuf.Internal.EnumLite
+        @Override
         public final int getNumber() {
             if (this == UNRECOGNIZED) {
                 throw new IllegalArgumentException("Can't get the number of an unknown enum value.");
@@ -153,14 +150,13 @@ public final class Field extends GeneratedMessageLite<Field, Builder> implements
             return KindVerifier.INSTANCE;
         }
 
-        /* loaded from: classes2.dex */
         private static final class KindVerifier implements Internal.EnumVerifier {
             static final Internal.EnumVerifier INSTANCE = new KindVerifier();
 
             private KindVerifier() {
             }
 
-            @Override // androidx.datastore.preferences.protobuf.Internal.EnumVerifier
+            @Override
             public boolean isInRange(int number) {
                 return Kind.forNumber(number) != null;
             }
@@ -171,28 +167,26 @@ public final class Field extends GeneratedMessageLite<Field, Builder> implements
         }
     }
 
-    /* loaded from: classes2.dex */
     public enum Cardinality implements Internal.EnumLite {
         CARDINALITY_UNKNOWN(0),
         CARDINALITY_OPTIONAL(1),
         CARDINALITY_REQUIRED(2),
         CARDINALITY_REPEATED(3),
         UNRECOGNIZED(-1);
-        
+
         public static final int CARDINALITY_OPTIONAL_VALUE = 1;
         public static final int CARDINALITY_REPEATED_VALUE = 3;
         public static final int CARDINALITY_REQUIRED_VALUE = 2;
         public static final int CARDINALITY_UNKNOWN_VALUE = 0;
-        private static final Internal.EnumLiteMap<Cardinality> internalValueMap = new Internal.EnumLiteMap<Cardinality>() { // from class: androidx.datastore.preferences.protobuf.Field.Cardinality.1
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // androidx.datastore.preferences.protobuf.Internal.EnumLiteMap
+        private static final Internal.EnumLiteMap<Cardinality> internalValueMap = new Internal.EnumLiteMap<Cardinality>() {
+            @Override
             public Cardinality findValueByNumber(int number) {
                 return Cardinality.forNumber(number);
             }
         };
         private final int value;
 
-        @Override // androidx.datastore.preferences.protobuf.Internal.EnumLite
+        @Override
         public final int getNumber() {
             if (this == UNRECOGNIZED) {
                 throw new IllegalArgumentException("Can't get the number of an unknown enum value.");
@@ -229,14 +223,13 @@ public final class Field extends GeneratedMessageLite<Field, Builder> implements
             return CardinalityVerifier.INSTANCE;
         }
 
-        /* loaded from: classes2.dex */
         private static final class CardinalityVerifier implements Internal.EnumVerifier {
             static final Internal.EnumVerifier INSTANCE = new CardinalityVerifier();
 
             private CardinalityVerifier() {
             }
 
-            @Override // androidx.datastore.preferences.protobuf.Internal.EnumVerifier
+            @Override
             public boolean isInRange(int number) {
                 return Cardinality.forNumber(number) != null;
             }
@@ -247,158 +240,140 @@ public final class Field extends GeneratedMessageLite<Field, Builder> implements
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.FieldOrBuilder
+    @Override
     public int getKindValue() {
         return this.kind_;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.FieldOrBuilder
+    @Override
     public Kind getKind() {
         Kind forNumber = Kind.forNumber(this.kind_);
         return forNumber == null ? Kind.UNRECOGNIZED : forNumber;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setKindValue(int value) {
         this.kind_ = value;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setKind(Kind value) {
         this.kind_ = value.getNumber();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void clearKind() {
         this.kind_ = 0;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.FieldOrBuilder
+    @Override
     public int getCardinalityValue() {
         return this.cardinality_;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.FieldOrBuilder
+    @Override
     public Cardinality getCardinality() {
         Cardinality forNumber = Cardinality.forNumber(this.cardinality_);
         return forNumber == null ? Cardinality.UNRECOGNIZED : forNumber;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setCardinalityValue(int value) {
         this.cardinality_ = value;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setCardinality(Cardinality value) {
         this.cardinality_ = value.getNumber();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void clearCardinality() {
         this.cardinality_ = 0;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.FieldOrBuilder
+    @Override
     public int getNumber() {
         return this.number_;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setNumber(int value) {
         this.number_ = value;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void clearNumber() {
         this.number_ = 0;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.FieldOrBuilder
+    @Override
     public String getName() {
         return this.name_;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.FieldOrBuilder
+    @Override
     public ByteString getNameBytes() {
         return ByteString.copyFromUtf8(this.name_);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setName(String value) {
         value.getClass();
         this.name_ = value;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void clearName() {
         this.name_ = getDefaultInstance().getName();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setNameBytes(ByteString value) {
         checkByteStringIsUtf8(value);
         this.name_ = value.toStringUtf8();
     }
 
-    @Override // androidx.datastore.preferences.protobuf.FieldOrBuilder
+    @Override
     public String getTypeUrl() {
         return this.typeUrl_;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.FieldOrBuilder
+    @Override
     public ByteString getTypeUrlBytes() {
         return ByteString.copyFromUtf8(this.typeUrl_);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setTypeUrl(String value) {
         value.getClass();
         this.typeUrl_ = value;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void clearTypeUrl() {
         this.typeUrl_ = getDefaultInstance().getTypeUrl();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setTypeUrlBytes(ByteString value) {
         checkByteStringIsUtf8(value);
         this.typeUrl_ = value.toStringUtf8();
     }
 
-    @Override // androidx.datastore.preferences.protobuf.FieldOrBuilder
+    @Override
     public int getOneofIndex() {
         return this.oneofIndex_;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setOneofIndex(int value) {
         this.oneofIndex_ = value;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void clearOneofIndex() {
         this.oneofIndex_ = 0;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.FieldOrBuilder
+    @Override
     public boolean getPacked() {
         return this.packed_;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setPacked(boolean value) {
         this.packed_ = value;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void clearPacked() {
         this.packed_ = false;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.FieldOrBuilder
+    @Override
     public List<Option> getOptionsList() {
         return this.options_;
     }
@@ -407,12 +382,12 @@ public final class Field extends GeneratedMessageLite<Field, Builder> implements
         return this.options_;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.FieldOrBuilder
+    @Override
     public int getOptionsCount() {
         return this.options_.size();
     }
 
-    @Override // androidx.datastore.preferences.protobuf.FieldOrBuilder
+    @Override
     public Option getOptions(int index) {
         return this.options_.get(index);
     }
@@ -429,93 +404,81 @@ public final class Field extends GeneratedMessageLite<Field, Builder> implements
         this.options_ = GeneratedMessageLite.mutableCopy(protobufList);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setOptions(int index, Option value) {
         value.getClass();
         ensureOptionsIsMutable();
         this.options_.set(index, value);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void addOptions(Option value) {
         value.getClass();
         ensureOptionsIsMutable();
         this.options_.add(value);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void addOptions(int index, Option value) {
         value.getClass();
         ensureOptionsIsMutable();
         this.options_.add(index, value);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void addAllOptions(Iterable<? extends Option> values) {
         ensureOptionsIsMutable();
         AbstractMessageLite.addAll(values, this.options_);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void clearOptions() {
         this.options_ = emptyProtobufList();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void removeOptions(int index) {
         ensureOptionsIsMutable();
         this.options_.remove(index);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.FieldOrBuilder
+    @Override
     public String getJsonName() {
         return this.jsonName_;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.FieldOrBuilder
+    @Override
     public ByteString getJsonNameBytes() {
         return ByteString.copyFromUtf8(this.jsonName_);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setJsonName(String value) {
         value.getClass();
         this.jsonName_ = value;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void clearJsonName() {
         this.jsonName_ = getDefaultInstance().getJsonName();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setJsonNameBytes(ByteString value) {
         checkByteStringIsUtf8(value);
         this.jsonName_ = value.toStringUtf8();
     }
 
-    @Override // androidx.datastore.preferences.protobuf.FieldOrBuilder
+    @Override
     public String getDefaultValue() {
         return this.defaultValue_;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.FieldOrBuilder
+    @Override
     public ByteString getDefaultValueBytes() {
         return ByteString.copyFromUtf8(this.defaultValue_);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setDefaultValue(String value) {
         value.getClass();
         this.defaultValue_ = value;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void clearDefaultValue() {
         this.defaultValue_ = getDefaultInstance().getDefaultValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setDefaultValueBytes(ByteString value) {
         checkByteStringIsUtf8(value);
         this.defaultValue_ = value.toStringUtf8();
@@ -577,9 +540,8 @@ public final class Field extends GeneratedMessageLite<Field, Builder> implements
         return DEFAULT_INSTANCE.createBuilder(prototype);
     }
 
-    /* loaded from: classes2.dex */
     public static final class Builder extends GeneratedMessageLite.Builder<Field, Builder> implements FieldOrBuilder {
-        /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
+        Builder(AnonymousClass1 anonymousClass1) {
             this();
         }
 
@@ -587,7 +549,7 @@ public final class Field extends GeneratedMessageLite<Field, Builder> implements
             super(Field.DEFAULT_INSTANCE);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.FieldOrBuilder
+        @Override
         public int getKindValue() {
             return ((Field) this.instance).getKindValue();
         }
@@ -598,7 +560,7 @@ public final class Field extends GeneratedMessageLite<Field, Builder> implements
             return this;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.FieldOrBuilder
+        @Override
         public Kind getKind() {
             return ((Field) this.instance).getKind();
         }
@@ -615,7 +577,7 @@ public final class Field extends GeneratedMessageLite<Field, Builder> implements
             return this;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.FieldOrBuilder
+        @Override
         public int getCardinalityValue() {
             return ((Field) this.instance).getCardinalityValue();
         }
@@ -626,7 +588,7 @@ public final class Field extends GeneratedMessageLite<Field, Builder> implements
             return this;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.FieldOrBuilder
+        @Override
         public Cardinality getCardinality() {
             return ((Field) this.instance).getCardinality();
         }
@@ -643,7 +605,7 @@ public final class Field extends GeneratedMessageLite<Field, Builder> implements
             return this;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.FieldOrBuilder
+        @Override
         public int getNumber() {
             return ((Field) this.instance).getNumber();
         }
@@ -660,12 +622,12 @@ public final class Field extends GeneratedMessageLite<Field, Builder> implements
             return this;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.FieldOrBuilder
+        @Override
         public String getName() {
             return ((Field) this.instance).getName();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.FieldOrBuilder
+        @Override
         public ByteString getNameBytes() {
             return ((Field) this.instance).getNameBytes();
         }
@@ -688,12 +650,12 @@ public final class Field extends GeneratedMessageLite<Field, Builder> implements
             return this;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.FieldOrBuilder
+        @Override
         public String getTypeUrl() {
             return ((Field) this.instance).getTypeUrl();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.FieldOrBuilder
+        @Override
         public ByteString getTypeUrlBytes() {
             return ((Field) this.instance).getTypeUrlBytes();
         }
@@ -716,7 +678,7 @@ public final class Field extends GeneratedMessageLite<Field, Builder> implements
             return this;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.FieldOrBuilder
+        @Override
         public int getOneofIndex() {
             return ((Field) this.instance).getOneofIndex();
         }
@@ -733,7 +695,7 @@ public final class Field extends GeneratedMessageLite<Field, Builder> implements
             return this;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.FieldOrBuilder
+        @Override
         public boolean getPacked() {
             return ((Field) this.instance).getPacked();
         }
@@ -750,17 +712,17 @@ public final class Field extends GeneratedMessageLite<Field, Builder> implements
             return this;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.FieldOrBuilder
+        @Override
         public List<Option> getOptionsList() {
             return Collections.unmodifiableList(((Field) this.instance).getOptionsList());
         }
 
-        @Override // androidx.datastore.preferences.protobuf.FieldOrBuilder
+        @Override
         public int getOptionsCount() {
             return ((Field) this.instance).getOptionsCount();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.FieldOrBuilder
+        @Override
         public Option getOptions(int index) {
             return ((Field) this.instance).getOptions(index);
         }
@@ -819,12 +781,12 @@ public final class Field extends GeneratedMessageLite<Field, Builder> implements
             return this;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.FieldOrBuilder
+        @Override
         public String getJsonName() {
             return ((Field) this.instance).getJsonName();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.FieldOrBuilder
+        @Override
         public ByteString getJsonNameBytes() {
             return ((Field) this.instance).getJsonNameBytes();
         }
@@ -847,12 +809,12 @@ public final class Field extends GeneratedMessageLite<Field, Builder> implements
             return this;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.FieldOrBuilder
+        @Override
         public String getDefaultValue() {
             return ((Field) this.instance).getDefaultValue();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.FieldOrBuilder
+        @Override
         public ByteString getDefaultValueBytes() {
             return ((Field) this.instance).getDefaultValueBytes();
         }
@@ -876,10 +838,8 @@ public final class Field extends GeneratedMessageLite<Field, Builder> implements
         }
     }
 
-    /* renamed from: androidx.datastore.preferences.protobuf.Field$1  reason: invalid class name */
-    /* loaded from: classes2.dex */
-    static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke;
 
         static {
             int[] iArr = new int[GeneratedMessageLite.MethodToInvoke.values().length];
@@ -915,7 +875,7 @@ public final class Field extends GeneratedMessageLite<Field, Builder> implements
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite
+    @Override
     protected final Object dynamicMethod(GeneratedMessageLite.MethodToInvoke method, Object arg0, Object arg1) {
         Parser parser;
         switch (AnonymousClass1.$SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[method.ordinal()]) {

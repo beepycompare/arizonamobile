@@ -14,43 +14,35 @@ import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Intrinsics;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: Context.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 1, 0}, xi = 48)
 @DebugMetadata(c = "androidx.core.content.ContextKt$receiveBroadcastsAsync$2$1$1", f = "Context.kt", i = {}, l = {250}, m = "invokeSuspend", n = {}, s = {}, v = 1)
-/* loaded from: classes2.dex */
-public final class ContextKt$receiveBroadcastsAsync$2$1$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-    final /* synthetic */ Intent $intent;
-    final /* synthetic */ Function3<BroadcastReceiver.PendingResult, Intent, Continuation<? super Unit>, Object> $onReceive;
-    final /* synthetic */ BroadcastReceiver.PendingResult $pendingResult;
-    private /* synthetic */ Object L$0;
+final class ContextKt$receiveBroadcastsAsync$2$1$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+    final Intent $intent;
+    final Function3<BroadcastReceiver.PendingResult, Intent, Continuation<? super Unit>, Object> $onReceive;
+    final BroadcastReceiver.PendingResult $pendingResult;
+    private Object L$0;
     int label;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public ContextKt$receiveBroadcastsAsync$2$1$1(Function3<? super BroadcastReceiver.PendingResult, ? super Intent, ? super Continuation<? super Unit>, ? extends Object> function3, BroadcastReceiver.PendingResult pendingResult, Intent intent, Continuation<? super ContextKt$receiveBroadcastsAsync$2$1$1> continuation) {
+    ContextKt$receiveBroadcastsAsync$2$1$1(Function3<? super BroadcastReceiver.PendingResult, ? super Intent, ? super Continuation<? super Unit>, ? extends Object> function3, BroadcastReceiver.PendingResult pendingResult, Intent intent, Continuation<? super ContextKt$receiveBroadcastsAsync$2$1$1> continuation) {
         super(2, continuation);
         this.$onReceive = function3;
         this.$pendingResult = pendingResult;
         this.$intent = intent;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         ContextKt$receiveBroadcastsAsync$2$1$1 contextKt$receiveBroadcastsAsync$2$1$1 = new ContextKt$receiveBroadcastsAsync$2$1$1(this.$onReceive, this.$pendingResult, this.$intent, continuation);
         contextKt$receiveBroadcastsAsync$2$1$1.L$0 = obj;
         return contextKt$receiveBroadcastsAsync$2$1$1;
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
         return ((ContextKt$receiveBroadcastsAsync$2$1$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r4v4, types: [kotlin.Unit, java.lang.Object] */
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;

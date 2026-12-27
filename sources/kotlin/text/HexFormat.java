@@ -8,9 +8,7 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* compiled from: HexFormat.kt */
 @Metadata(d1 = {"\u00008\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0010\u000e\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0007\u0018\u0000 \u00152\u00020\u0001:\u0004\u0012\u0013\u0014\u0015B!\b@\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007¢\u0006\u0004\b\b\u0010\tJ\n\u0010\u0010\u001a\u00020\u0011H\u0096\u0080\u0004R\u0015\u0010\u0002\u001a\u00020\u0003X\u0086\u0084\b¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u0015\u0010\u0004\u001a\u00020\u0005X\u0086\u0084\b¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u0015\u0010\u0006\u001a\u00020\u0007X\u0086\u0084\b¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000fÊ\u0001\u0010\b\u0017\u0012\f\b\u0018\u0012\b\b\fJ\u0004\b\t0\u0019Ê\u0001\f\b\u001a\u0012\b\b\u001b\u0012\u0004\b\b(\u001c¨\u0006\u0016"}, d2 = {"Lkotlin/text/HexFormat;", "", "upperCase", "", "bytes", "Lkotlin/text/HexFormat$BytesHexFormat;", "number", "Lkotlin/text/HexFormat$NumberHexFormat;", "<init>", "(ZLkotlin/text/HexFormat$BytesHexFormat;Lkotlin/text/HexFormat$NumberHexFormat;)V", "getUpperCase", "()Z", "getBytes", "()Lkotlin/text/HexFormat$BytesHexFormat;", "getNumber", "()Lkotlin/text/HexFormat$NumberHexFormat;", "toString", "", "BytesHexFormat", "NumberHexFormat", "Builder", "Companion", "kotlin-stdlib", "Lkotlin/WasExperimental;", "markerClass", "Lkotlin/ExperimentalStdlibApi;", "Lkotlin/SinceKotlin;", "version", "2.2"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class HexFormat {
     public static final Companion Companion = new Companion(null);
     private static final HexFormat Default = new HexFormat(false, BytesHexFormat.Companion.getDefault$kotlin_stdlib(), NumberHexFormat.Companion.getDefault$kotlin_stdlib());
@@ -52,9 +50,7 @@ public final class HexFormat {
         return sb.toString();
     }
 
-    /* compiled from: HexFormat.kt */
     @Metadata(d1 = {"\u0000.\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u000e\n\u0002\u0010\u000b\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0007\u0018\u0000 %2\u00020\u0001:\u0002$%B9\b@\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0006\u0012\u0006\u0010\u0007\u001a\u00020\u0006\u0012\u0006\u0010\b\u001a\u00020\u0006\u0012\u0006\u0010\t\u001a\u00020\u0006¢\u0006\u0004\b\n\u0010\u000bJ\n\u0010\u001c\u001a\u00020\u0006H\u0096\u0080\u0004J)\u0010\u001d\u001a\u00060\u001ej\u0002`\u001f2\n\u0010 \u001a\u00060\u001ej\u0002`\u001f2\u0006\u0010!\u001a\u00020\u0006H\u0080\u0080\u0004¢\u0006\u0004\b\"\u0010#R\u0015\u0010\u0002\u001a\u00020\u0003X\u0086\u0084\b¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u0015\u0010\u0004\u001a\u00020\u0003X\u0086\u0084\b¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\rR\u0015\u0010\u0005\u001a\u00020\u0006X\u0086\u0084\b¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010R\u0015\u0010\u0007\u001a\u00020\u0006X\u0086\u0084\b¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0010R\u0015\u0010\b\u001a\u00020\u0006X\u0086\u0084\b¢\u0006\b\n\u0000\u001a\u0004\b\u0012\u0010\u0010R\u0015\u0010\t\u001a\u00020\u0006X\u0086\u0084\b¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0010R\u0015\u0010\u0014\u001a\u00020\u0015X\u0080\u0084\b¢\u0006\b\n\u0000\u001a\u0004\b\u0016\u0010\u0017R\u0015\u0010\u0018\u001a\u00020\u0015X\u0080\u0084\b¢\u0006\b\n\u0000\u001a\u0004\b\u0019\u0010\u0017R\u0015\u0010\u001a\u001a\u00020\u0015X\u0080\u0084\b¢\u0006\b\n\u0000\u001a\u0004\b\u001b\u0010\u0017¨\u0006&"}, d2 = {"Lkotlin/text/HexFormat$BytesHexFormat;", "", "bytesPerLine", "", "bytesPerGroup", "groupSeparator", "", "byteSeparator", "bytePrefix", "byteSuffix", "<init>", "(IILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V", "getBytesPerLine", "()I", "getBytesPerGroup", "getGroupSeparator", "()Ljava/lang/String;", "getByteSeparator", "getBytePrefix", "getByteSuffix", "noLineAndGroupSeparator", "", "getNoLineAndGroupSeparator$kotlin_stdlib", "()Z", "shortByteSeparatorNoPrefixAndSuffix", "getShortByteSeparatorNoPrefixAndSuffix$kotlin_stdlib", "ignoreCase", "getIgnoreCase$kotlin_stdlib", "toString", "appendOptionsTo", "Ljava/lang/StringBuilder;", "Lkotlin/text/StringBuilder;", "sb", "indent", "appendOptionsTo$kotlin_stdlib", "(Ljava/lang/StringBuilder;Ljava/lang/String;)Ljava/lang/StringBuilder;", "Builder", "Companion", "kotlin-stdlib"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class BytesHexFormat {
         public static final Companion Companion = new Companion(null);
         private static final BytesHexFormat Default = new BytesHexFormat(Integer.MAX_VALUE, Integer.MAX_VALUE, "  ", "", "", "");
@@ -68,42 +64,70 @@ public final class HexFormat {
         private final boolean noLineAndGroupSeparator;
         private final boolean shortByteSeparatorNoPrefixAndSuffix;
 
-        /* JADX WARN: Code restructure failed: missing block: B:22:0x0064, code lost:
-            if (r4 != false) goto L23;
-         */
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        public BytesHexFormat(int i, int i2, String groupSeparator, String byteSeparator, String bytePrefix, String byteSuffix) {
-            boolean isCaseSensitive;
-            boolean isCaseSensitive2;
-            boolean isCaseSensitive3;
-            boolean isCaseSensitive4;
-            Intrinsics.checkNotNullParameter(groupSeparator, "groupSeparator");
-            Intrinsics.checkNotNullParameter(byteSeparator, "byteSeparator");
-            Intrinsics.checkNotNullParameter(bytePrefix, "bytePrefix");
-            Intrinsics.checkNotNullParameter(byteSuffix, "byteSuffix");
-            this.bytesPerLine = i;
-            this.bytesPerGroup = i2;
-            this.groupSeparator = groupSeparator;
-            this.byteSeparator = byteSeparator;
-            this.bytePrefix = bytePrefix;
-            this.byteSuffix = byteSuffix;
-            boolean z = false;
-            this.noLineAndGroupSeparator = i == Integer.MAX_VALUE && i2 == Integer.MAX_VALUE;
-            this.shortByteSeparatorNoPrefixAndSuffix = bytePrefix.length() == 0 && byteSuffix.length() == 0 && byteSeparator.length() <= 1;
-            isCaseSensitive = HexFormatKt.isCaseSensitive(groupSeparator);
-            if (!isCaseSensitive) {
-                isCaseSensitive2 = HexFormatKt.isCaseSensitive(byteSeparator);
-                if (!isCaseSensitive2) {
-                    isCaseSensitive3 = HexFormatKt.isCaseSensitive(bytePrefix);
-                    if (!isCaseSensitive3) {
-                        isCaseSensitive4 = HexFormatKt.isCaseSensitive(byteSuffix);
-                    }
-                }
-            }
-            z = true;
-            this.ignoreCase = z;
+        public BytesHexFormat(int r4, int r5, java.lang.String r6, java.lang.String r7, java.lang.String r8, java.lang.String r9) {
+            /*
+                r3 = this;
+                java.lang.String r0 = "groupSeparator"
+                kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r6, r0)
+                java.lang.String r0 = "byteSeparator"
+                kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r7, r0)
+                java.lang.String r0 = "bytePrefix"
+                kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r8, r0)
+                java.lang.String r0 = "byteSuffix"
+                kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r9, r0)
+                r3.<init>()
+                r3.bytesPerLine = r4
+                r3.bytesPerGroup = r5
+                r3.groupSeparator = r6
+                r3.byteSeparator = r7
+                r3.bytePrefix = r8
+                r3.byteSuffix = r9
+                r0 = 0
+                r1 = 1
+                r2 = 2147483647(0x7fffffff, float:NaN)
+                if (r4 != r2) goto L2e
+                if (r5 != r2) goto L2e
+                r4 = r1
+                goto L2f
+            L2e:
+                r4 = r0
+            L2f:
+                r3.noLineAndGroupSeparator = r4
+                r4 = r8
+                java.lang.CharSequence r4 = (java.lang.CharSequence) r4
+                int r4 = r4.length()
+                if (r4 != 0) goto L4b
+                r4 = r9
+                java.lang.CharSequence r4 = (java.lang.CharSequence) r4
+                int r4 = r4.length()
+                if (r4 != 0) goto L4b
+                int r4 = r7.length()
+                if (r4 > r1) goto L4b
+                r4 = r1
+                goto L4c
+            L4b:
+                r4 = r0
+            L4c:
+                r3.shortByteSeparatorNoPrefixAndSuffix = r4
+                boolean r4 = kotlin.text.HexFormatKt.access$isCaseSensitive(r6)
+                if (r4 != 0) goto L66
+                boolean r4 = kotlin.text.HexFormatKt.access$isCaseSensitive(r7)
+                if (r4 != 0) goto L66
+                boolean r4 = kotlin.text.HexFormatKt.access$isCaseSensitive(r8)
+                if (r4 != 0) goto L66
+                boolean r4 = kotlin.text.HexFormatKt.access$isCaseSensitive(r9)
+                if (r4 == 0) goto L67
+            L66:
+                r0 = r1
+            L67:
+                r3.ignoreCase = r0
+                return
+            */
+            throw new UnsupportedOperationException("Method not decompiled: kotlin.text.HexFormat.BytesHexFormat.<init>(int, int, java.lang.String, java.lang.String, java.lang.String, java.lang.String):void");
         }
 
         public final int getBytesPerLine() {
@@ -162,9 +186,7 @@ public final class HexFormat {
             return sb;
         }
 
-        /* compiled from: HexFormat.kt */
         @Metadata(d1 = {"\u0000$\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\t\n\u0002\u0010\u000e\n\u0002\b\u000e\n\u0002\u0018\u0002\n\u0002\b\u0002\u0018\u00002\u00020\u0001B\t\b@¢\u0006\u0004\b\u0002\u0010\u0003J\u000f\u0010\u001d\u001a\u00020\u001eH\u0080\u0080\u0004¢\u0006\u0002\b\u001fR%\u0010\u0006\u001a\u00020\u00052\u0006\u0010\u0004\u001a\u00020\u0005@FX\u0086\u008e\b¢\u0006\u000e\n\u0000\u001a\u0004\b\u0007\u0010\b\"\u0004\b\t\u0010\nR%\u0010\u000b\u001a\u00020\u00052\u0006\u0010\u0004\u001a\u00020\u0005@FX\u0086\u008e\b¢\u0006\u000e\n\u0000\u001a\u0004\b\f\u0010\b\"\u0004\b\r\u0010\nR\u001b\u0010\u000e\u001a\u00020\u000fX\u0086\u008e\b¢\u0006\u000e\n\u0000\u001a\u0004\b\u0010\u0010\u0011\"\u0004\b\u0012\u0010\u0013R%\u0010\u0014\u001a\u00020\u000f2\u0006\u0010\u0004\u001a\u00020\u000f@FX\u0086\u008e\b¢\u0006\u000e\n\u0000\u001a\u0004\b\u0015\u0010\u0011\"\u0004\b\u0016\u0010\u0013R%\u0010\u0017\u001a\u00020\u000f2\u0006\u0010\u0004\u001a\u00020\u000f@FX\u0086\u008e\b¢\u0006\u000e\n\u0000\u001a\u0004\b\u0018\u0010\u0011\"\u0004\b\u0019\u0010\u0013R%\u0010\u001a\u001a\u00020\u000f2\u0006\u0010\u0004\u001a\u00020\u000f@FX\u0086\u008e\b¢\u0006\u000e\n\u0000\u001a\u0004\b\u001b\u0010\u0011\"\u0004\b\u001c\u0010\u0013¨\u0006 "}, d2 = {"Lkotlin/text/HexFormat$BytesHexFormat$Builder;", "", "<init>", "()V", "value", "", "bytesPerLine", "getBytesPerLine", "()I", "setBytesPerLine", "(I)V", "bytesPerGroup", "getBytesPerGroup", "setBytesPerGroup", "groupSeparator", "", "getGroupSeparator", "()Ljava/lang/String;", "setGroupSeparator", "(Ljava/lang/String;)V", "byteSeparator", "getByteSeparator", "setByteSeparator", "bytePrefix", "getBytePrefix", "setBytePrefix", "byteSuffix", "getByteSuffix", "setByteSuffix", "build", "Lkotlin/text/HexFormat$BytesHexFormat;", "build$kotlin_stdlib", "kotlin-stdlib"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes5.dex */
         public static final class Builder {
             private int bytesPerLine = BytesHexFormat.Companion.getDefault$kotlin_stdlib().getBytesPerLine();
             private int bytesPerGroup = BytesHexFormat.Companion.getDefault$kotlin_stdlib().getBytesPerGroup();
@@ -248,11 +270,9 @@ public final class HexFormat {
             }
         }
 
-        /* compiled from: HexFormat.kt */
         @Metadata(d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0080\u0003\u0018\u00002\u00020\u0001B\t\bB¢\u0006\u0004\b\u0002\u0010\u0003R\u0015\u0010\u0004\u001a\u00020\u0005X\u0080\u0084\b¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007¨\u0006\b"}, d2 = {"Lkotlin/text/HexFormat$BytesHexFormat$Companion;", "", "<init>", "()V", MessagingService.CHANNEL_ID, "Lkotlin/text/HexFormat$BytesHexFormat;", "getDefault$kotlin_stdlib", "()Lkotlin/text/HexFormat$BytesHexFormat;", "kotlin-stdlib"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes5.dex */
         public static final class Companion {
-            public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+            public Companion(DefaultConstructorMarker defaultConstructorMarker) {
                 this();
             }
 
@@ -265,9 +285,7 @@ public final class HexFormat {
         }
     }
 
-    /* compiled from: HexFormat.kt */
     @Metadata(d1 = {"\u00004\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\b\n\u0002\b\u000b\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0007\u0018\u0000 &2\u00020\u0001:\u0002%&B)\b@\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0006\u0012\u0006\u0010\u0007\u001a\u00020\b¢\u0006\u0004\b\t\u0010\nJ\n\u0010\u001d\u001a\u00020\u0003H\u0096\u0080\u0004J)\u0010\u001e\u001a\u00060\u001fj\u0002` 2\n\u0010!\u001a\u00060\u001fj\u0002` 2\u0006\u0010\"\u001a\u00020\u0003H\u0080\u0080\u0004¢\u0006\u0004\b#\u0010$R\u0015\u0010\u0002\u001a\u00020\u0003X\u0086\u0084\b¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u0015\u0010\u0004\u001a\u00020\u0003X\u0086\u0084\b¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\fR\u0015\u0010\u0005\u001a\u00020\u0006X\u0086\u0084\b¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000fR+\u0010\u0007\u001a\u00020\b8\u0006X\u0087\u0084\br\f\b\u0014\u0012\b\b\u0015\u0012\u0004\b\b(\u0016¢\u0006\u000e\n\u0000\u0012\u0004\b\u0010\u0010\u0011\u001a\u0004\b\u0012\u0010\u0013R\u0015\u0010\u0017\u001a\u00020\u0006X\u0080\u0084\b¢\u0006\b\n\u0000\u001a\u0004\b\u0018\u0010\u000fR\u0015\u0010\u0019\u001a\u00020\u0006X\u0080\u0084\b¢\u0006\b\n\u0000\u001a\u0004\b\u001a\u0010\u000fR\u0015\u0010\u001b\u001a\u00020\u0006X\u0080\u0084\b¢\u0006\b\n\u0000\u001a\u0004\b\u001c\u0010\u000f¨\u0006'"}, d2 = {"Lkotlin/text/HexFormat$NumberHexFormat;", "", "prefix", "", "suffix", "removeLeadingZeros", "", "minLength", "", "<init>", "(Ljava/lang/String;Ljava/lang/String;ZI)V", "getPrefix", "()Ljava/lang/String;", "getSuffix", "getRemoveLeadingZeros", "()Z", "getMinLength$annotations", "()V", "getMinLength", "()I", "Lkotlin/SinceKotlin;", "version", "2.0", "isDigitsOnly", "isDigitsOnly$kotlin_stdlib", "isDigitsOnlyAndNoPadding", "isDigitsOnlyAndNoPadding$kotlin_stdlib", "ignoreCase", "getIgnoreCase$kotlin_stdlib", "toString", "appendOptionsTo", "Ljava/lang/StringBuilder;", "Lkotlin/text/StringBuilder;", "sb", "indent", "appendOptionsTo$kotlin_stdlib", "(Ljava/lang/StringBuilder;Ljava/lang/String;)Ljava/lang/StringBuilder;", "Builder", "Companion", "kotlin-stdlib"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class NumberHexFormat {
         public static final Companion Companion = new Companion(null);
         private static final NumberHexFormat Default = new NumberHexFormat("", "", false, 1);
@@ -279,34 +297,60 @@ public final class HexFormat {
         private final boolean removeLeadingZeros;
         private final String suffix;
 
-        public static /* synthetic */ void getMinLength$annotations() {
+        public static void getMinLength$annotations() {
         }
 
-        /* JADX WARN: Code restructure failed: missing block: B:16:0x0041, code lost:
-            if (r3 != false) goto L17;
-         */
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        public NumberHexFormat(String prefix, String suffix, boolean z, int i) {
-            boolean isCaseSensitive;
-            boolean isCaseSensitive2;
-            Intrinsics.checkNotNullParameter(prefix, "prefix");
-            Intrinsics.checkNotNullParameter(suffix, "suffix");
-            this.prefix = prefix;
-            this.suffix = suffix;
-            this.removeLeadingZeros = z;
-            this.minLength = i;
-            boolean z2 = false;
-            boolean z3 = prefix.length() == 0 && suffix.length() == 0;
-            this.isDigitsOnly = z3;
-            this.isDigitsOnlyAndNoPadding = z3 && i == 1;
-            isCaseSensitive = HexFormatKt.isCaseSensitive(prefix);
-            if (!isCaseSensitive) {
-                isCaseSensitive2 = HexFormatKt.isCaseSensitive(suffix);
-            }
-            z2 = true;
-            this.ignoreCase = z2;
+        public NumberHexFormat(java.lang.String r3, java.lang.String r4, boolean r5, int r6) {
+            /*
+                r2 = this;
+                java.lang.String r0 = "prefix"
+                kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r3, r0)
+                java.lang.String r0 = "suffix"
+                kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r4, r0)
+                r2.<init>()
+                r2.prefix = r3
+                r2.suffix = r4
+                r2.removeLeadingZeros = r5
+                r2.minLength = r6
+                r5 = r3
+                java.lang.CharSequence r5 = (java.lang.CharSequence) r5
+                int r5 = r5.length()
+                r0 = 0
+                r1 = 1
+                if (r5 != 0) goto L2b
+                r5 = r4
+                java.lang.CharSequence r5 = (java.lang.CharSequence) r5
+                int r5 = r5.length()
+                if (r5 != 0) goto L2b
+                r5 = r1
+                goto L2c
+            L2b:
+                r5 = r0
+            L2c:
+                r2.isDigitsOnly = r5
+                if (r5 == 0) goto L34
+                if (r6 != r1) goto L34
+                r5 = r1
+                goto L35
+            L34:
+                r5 = r0
+            L35:
+                r2.isDigitsOnlyAndNoPadding = r5
+                boolean r3 = kotlin.text.HexFormatKt.access$isCaseSensitive(r3)
+                if (r3 != 0) goto L43
+                boolean r3 = kotlin.text.HexFormatKt.access$isCaseSensitive(r4)
+                if (r3 == 0) goto L44
+            L43:
+                r0 = r1
+            L44:
+                r2.ignoreCase = r0
+                return
+            */
+            throw new UnsupportedOperationException("Method not decompiled: kotlin.text.HexFormat.NumberHexFormat.<init>(java.lang.String, java.lang.String, boolean, int):void");
         }
 
         public final String getPrefix() {
@@ -355,16 +399,14 @@ public final class HexFormat {
             return sb;
         }
 
-        /* compiled from: HexFormat.kt */
         @Metadata(d1 = {"\u00004\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\t\n\u0002\u0010\u000b\n\u0002\b\u0004\n\u0002\u0010\b\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\u0018\u00002\u00020\u0001B\t\b@¢\u0006\u0004\b\u0002\u0010\u0003J\u000f\u0010\u001e\u001a\u00020\u001fH\u0080\u0080\u0004¢\u0006\u0002\b R%\u0010\u0006\u001a\u00020\u00052\u0006\u0010\u0004\u001a\u00020\u0005@FX\u0086\u008e\b¢\u0006\u000e\n\u0000\u001a\u0004\b\u0007\u0010\b\"\u0004\b\t\u0010\nR%\u0010\u000b\u001a\u00020\u00052\u0006\u0010\u0004\u001a\u00020\u0005@FX\u0086\u008e\b¢\u0006\u000e\n\u0000\u001a\u0004\b\f\u0010\b\"\u0004\b\r\u0010\nR\u001b\u0010\u000e\u001a\u00020\u000fX\u0086\u008e\b¢\u0006\u000e\n\u0000\u001a\u0004\b\u0010\u0010\u0011\"\u0004\b\u0012\u0010\u0013R;\u0010\u0015\u001a\u00020\u00142\u0006\u0010\u0004\u001a\u00020\u00148\u0006@FX\u0087\u008e\br\f\b\u001b\u0012\b\b\u001c\u0012\u0004\b\b(\u001d¢\u0006\u0014\n\u0000\u0012\u0004\b\u0016\u0010\u0003\u001a\u0004\b\u0017\u0010\u0018\"\u0004\b\u0019\u0010\u001a¨\u0006!"}, d2 = {"Lkotlin/text/HexFormat$NumberHexFormat$Builder;", "", "<init>", "()V", "value", "", "prefix", "getPrefix", "()Ljava/lang/String;", "setPrefix", "(Ljava/lang/String;)V", "suffix", "getSuffix", "setSuffix", "removeLeadingZeros", "", "getRemoveLeadingZeros", "()Z", "setRemoveLeadingZeros", "(Z)V", "", "minLength", "getMinLength$annotations", "getMinLength", "()I", "setMinLength", "(I)V", "Lkotlin/SinceKotlin;", "version", "2.0", "build", "Lkotlin/text/HexFormat$NumberHexFormat;", "build$kotlin_stdlib", "kotlin-stdlib"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes5.dex */
         public static final class Builder {
             private String prefix = NumberHexFormat.Companion.getDefault$kotlin_stdlib().getPrefix();
             private String suffix = NumberHexFormat.Companion.getDefault$kotlin_stdlib().getSuffix();
             private boolean removeLeadingZeros = NumberHexFormat.Companion.getDefault$kotlin_stdlib().getRemoveLeadingZeros();
             private int minLength = NumberHexFormat.Companion.getDefault$kotlin_stdlib().getMinLength();
 
-            public static /* synthetic */ void getMinLength$annotations() {
+            public static void getMinLength$annotations() {
             }
 
             public final String getPrefix() {
@@ -417,11 +459,9 @@ public final class HexFormat {
             }
         }
 
-        /* compiled from: HexFormat.kt */
         @Metadata(d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0080\u0003\u0018\u00002\u00020\u0001B\t\bB¢\u0006\u0004\b\u0002\u0010\u0003R\u0015\u0010\u0004\u001a\u00020\u0005X\u0080\u0084\b¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007¨\u0006\b"}, d2 = {"Lkotlin/text/HexFormat$NumberHexFormat$Companion;", "", "<init>", "()V", MessagingService.CHANNEL_ID, "Lkotlin/text/HexFormat$NumberHexFormat;", "getDefault$kotlin_stdlib", "()Lkotlin/text/HexFormat$NumberHexFormat;", "kotlin-stdlib"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes5.dex */
         public static final class Companion {
-            public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+            public Companion(DefaultConstructorMarker defaultConstructorMarker) {
                 this();
             }
 
@@ -434,9 +474,7 @@ public final class HexFormat {
         }
     }
 
-    /* compiled from: HexFormat.kt */
     @Metadata(d1 = {"\u0000D\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0018\u00002\u00020\u0001B\r\bA\u001a\u0002\b\u0004¢\u0006\u0004\b\u0002\u0010\u0003J*\u0010\u000b\u001a\u00020\u00152\u0017\u0010\u0016\u001a\u0013\u0012\u0004\u0012\u00020\f\u0012\u0004\u0012\u00020\u00150\u0017¢\u0006\u0002\b\u0018H\u0087\u0088\u0004b\u0002\b\u0019ø\u0001\u0000J*\u0010\u0010\u001a\u00020\u00152\u0017\u0010\u0016\u001a\u0013\u0012\u0004\u0012\u00020\u0011\u0012\u0004\u0012\u00020\u00150\u0017¢\u0006\u0002\b\u0018H\u0087\u0088\u0004b\u0002\b\u0019ø\u0001\u0000J\u000e\u0010\u001a\u001a\u00020\u001bH\u0081\u0080\u0004b\u0002\b\u0004R\u001b\u0010\u0005\u001a\u00020\u0006X\u0086\u008e\b¢\u0006\u000e\n\u0000\u001a\u0004\b\u0007\u0010\b\"\u0004\b\t\u0010\nR\u0015\u0010\u000b\u001a\u00020\f8FX\u0086\u0084\b¢\u0006\u0006\u001a\u0004\b\r\u0010\u000eR\u0011\u0010\u000f\u001a\u0004\u0018\u00010\fX\u0082\u008e\b¢\u0006\u0002\n\u0000R\u0015\u0010\u0010\u001a\u00020\u00118FX\u0086\u0084\b¢\u0006\u0006\u001a\u0004\b\u0012\u0010\u0013R\u0011\u0010\u0014\u001a\u0004\u0018\u00010\u0011X\u0082\u008e\b¢\u0006\u0002\n\u0000\u0082\u0002\u0007\n\u0005\b\u009920\u0001¨\u0006\u001c"}, d2 = {"Lkotlin/text/HexFormat$Builder;", "", "<init>", "()V", "Lkotlin/PublishedApi;", "upperCase", "", "getUpperCase", "()Z", "setUpperCase", "(Z)V", "bytes", "Lkotlin/text/HexFormat$BytesHexFormat$Builder;", "getBytes", "()Lkotlin/text/HexFormat$BytesHexFormat$Builder;", "_bytes", "number", "Lkotlin/text/HexFormat$NumberHexFormat$Builder;", "getNumber", "()Lkotlin/text/HexFormat$NumberHexFormat$Builder;", "_number", "", "builderAction", "Lkotlin/Function1;", "Lkotlin/ExtensionFunctionType;", "Lkotlin/internal/InlineOnly;", "build", "Lkotlin/text/HexFormat;", "kotlin-stdlib"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class Builder {
         private BytesHexFormat.Builder _bytes;
         private NumberHexFormat.Builder _number;
@@ -494,11 +532,9 @@ public final class HexFormat {
         }
     }
 
-    /* compiled from: HexFormat.kt */
     @Metadata(d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\bB¢\u0006\u0004\b\u0002\u0010\u0003R\u0015\u0010\u0004\u001a\u00020\u0005X\u0086\u0084\b¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007R\u0015\u0010\b\u001a\u00020\u0005X\u0086\u0084\b¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\u0007¨\u0006\n"}, d2 = {"Lkotlin/text/HexFormat$Companion;", "", "<init>", "()V", MessagingService.CHANNEL_ID, "Lkotlin/text/HexFormat;", "getDefault", "()Lkotlin/text/HexFormat;", "UpperCase", "getUpperCase", "kotlin-stdlib"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

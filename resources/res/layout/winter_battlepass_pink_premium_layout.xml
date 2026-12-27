@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/rodina_premium_page_root" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:layout_gravity="end|top" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_44sdp" android:layout_marginEnd="@dimen/_33sdp">
+        <LinearLayout android:orientation="vertical" android:layout_width="@dimen/_150sdp" android:layout_height="wrap_content">
+            <ru.mrlargha.commonui.utils.ui.CustomCardView android:id="@+id/rodina_premium_card" android:padding="@dimen/_11sdp" android:layout_width="match_parent" android:layout_height="wrap_content" app:backgroundMainColor="@color/winter_bp_pink_info_surface" app:borderMainColor="@color/winter_bp_pink_border" app:borderWidth="@dimen/_1sdp" app:corners="@dimen/_8sdp">
+                <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+                        <TextView android:textSize="@dimen/_10sdp" android:textColor="@color/winter_bp_pink_action" android:layout_width="0dp" android:layout_height="wrap_content" android:text="@string/battlepass_track_premium" android:includeFontPadding="false" android:layout_weight="1" android:fontFamily="@font/heading_now_65"/>
+                        <ru.mrlargha.commonui.utils.ui.CustomCardView android:id="@+id/rodina_premium_discount_badge" android:paddingLeft="@dimen/_4sdp" android:paddingTop="@dimen/_2sdp" android:paddingRight="@dimen/_4sdp" android:paddingBottom="@dimen/_2sdp" android:visibility="invisible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingHorizontal="@dimen/_4sdp" android:paddingVertical="@dimen/_2sdp" app:backgroundMainColor="@color/winter_bp_pink_action" app:corners="@dimen/_3sdp">
+                            <TextView android:textSize="@dimen/_6sdp" android:textColor="@color/winter_bp_pink_text_dark" android:id="@+id/rodina_premium_discount_badge_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:fontFamily="@font/heading_now_65"/>
+                        </ru.mrlargha.commonui.utils.ui.CustomCardView>
+                    </LinearLayout>
+                    <LinearLayout android:gravity="center" android:orientation="vertical" android:background="@drawable/winter_bp_pink_price_box" android:layout_width="match_parent" android:layout_height="@dimen/_22sdp" android:layout_marginTop="@dimen/_8sdp">
+                        <TextView android:textSize="@dimen/_5sdp" android:textColor="@color/winter_bp_pink_text_muted" android:id="@+id/rodina_premium_old_price" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:fontFamily="@font/heading_now_64_regular"/>
+                        <TextView android:textSize="@dimen/_8sdp" android:textColor="@color/winter_bp_pink_text_light" android:id="@+id/rodina_premium_price" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:fontFamily="@font/heading_now_65"/>
+                    </LinearLayout>
+                    <include android:id="@+id/rodina_premium_benefit_rewards" layout="@layout/winter_battlepass_pink_benefit_row"/>
+                    <include android:id="@+id/rodina_premium_benefit_progress" layout="@layout/winter_battlepass_pink_benefit_row"/>
+                    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="@dimen/_22sdp" android:layout_marginTop="@dimen/_9sdp">
+                        <ru.mrlargha.commonui.utils.ui.CustomCardView android:id="@+id/rodina_premium_buy_button" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" app:backgroundMainColor="@color/winter_bp_pink_text_light" app:corners="@dimen/_4sdp">
+                            <TextView android:textSize="@dimen/_7sdp" android:textColor="@color/winter_bp_pink_text_dark" android:gravity="center" android:id="@+id/rodina_premium_buy_text" android:layout_width="match_parent" android:layout_height="match_parent" android:text="@string/battlepass_premium_buy" android:maxLines="1" android:includeFontPadding="false" android:textAllCaps="true" android:fontFamily="@font/heading_now_65"/>
+                        </ru.mrlargha.commonui.utils.ui.CustomCardView>
+                        <ru.mrlargha.commonui.utils.ui.CustomCardView android:id="@+id/rodina_premium_gift_button" android:layout_width="@dimen/_22sdp" android:layout_height="match_parent" android:layout_marginStart="@dimen/_6sdp" app:backgroundMainColor="@color/winter_bp_pink_text_light" app:corners="@dimen/_4sdp">
+                            <ImageView android:layout_gravity="center" android:layout_width="@dimen/_12sdp" android:layout_height="@dimen/_12sdp" android:src="@drawable/winter_bp_pink_ic_gift" android:tint="@color/winter_bp_pink_text_dark" android:contentDescription="@string/battlepass_premium_gift"/>
+                        </ru.mrlargha.commonui.utils.ui.CustomCardView>
+                    </LinearLayout>
+                </LinearLayout>
+            </ru.mrlargha.commonui.utils.ui.CustomCardView>
+            <ru.mrlargha.commonui.utils.ui.CustomCardView android:padding="@dimen/_10sdp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_14sdp" app:backgroundMainColor="@color/winter_bp_pink_info_surface" app:borderMainColor="@color/winter_bp_pink_border" app:borderWidth="@dimen/_1sdp" app:corners="@dimen/_8sdp">
+                <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+                        <ImageView android:layout_width="@dimen/_12sdp" android:layout_height="@dimen/_12sdp" android:src="@drawable/winter_bp_pink_ic_warning" android:contentDescription="@null"/>
+                        <ru.mrlargha.commonui.utils.CustomTextView android:textSize="@dimen/_7sdp" android:textColor="@color/winter_bp_pink_text_light" android:id="@+id/rodina_premium_reset_warning" android:layout_width="0dp" android:layout_height="wrap_content" android:text="@string/battlepass_premium_reset_warning" android:layout_weight="1" android:fontFamily="@font/heading_now_65" android:layout_marginStart="@dimen/_7sdp" app:textColorList="#FFFDBA08,#FFFFFFFF"/>
+                    </LinearLayout>
+                    <TextView android:textSize="@dimen/_6sdp" android:textColor="@color/winter_bp_pink_text_muted" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_6sdp" android:text="@string/battlepass_premium_plus_once_per_pass" android:fontFamily="@font/heading_now_64_regular" android:layout_marginStart="@dimen/_16sdp"/>
+                </LinearLayout>
+            </ru.mrlargha.commonui.utils.ui.CustomCardView>
+        </LinearLayout>
+        <ru.mrlargha.commonui.utils.ui.CustomCardView android:id="@+id/rodina_premium_plus_card" android:padding="@dimen/_11sdp" android:layout_width="@dimen/_150sdp" android:layout_height="wrap_content" android:layout_marginStart="@dimen/_16sdp" app:backgroundMainColor="@color/winter_bp_pink_card_premium_start" app:backgroundSecondColor="@color/winter_bp_pink_card_premium_end" app:borderMainColor="@color/winter_bp_pink_card_premium_border" app:borderWidth="@dimen/_1sdp" app:corners="@dimen/_8sdp" app:gradientAngle="90">
+            <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <TextView android:textSize="@dimen/_10sdp" android:textColor="@color/winter_bp_pink_text_light" android:layout_width="0dp" android:layout_height="wrap_content" android:text="@string/battlepass_premium_plus_title" android:includeFontPadding="false" android:layout_weight="1" android:textAllCaps="true" android:fontFamily="@font/heading_now_65"/>
+                    <ru.mrlargha.commonui.utils.ui.CustomCardView android:id="@+id/rodina_premium_plus_discount_badge" android:paddingLeft="@dimen/_4sdp" android:paddingTop="@dimen/_2sdp" android:paddingRight="@dimen/_4sdp" android:paddingBottom="@dimen/_2sdp" android:visibility="invisible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingHorizontal="@dimen/_4sdp" android:paddingVertical="@dimen/_2sdp" app:backgroundMainColor="@color/winter_bp_pink_text_light" app:corners="@dimen/_3sdp">
+                        <TextView android:textSize="@dimen/_6sdp" android:textColor="@color/winter_bp_pink_premium_plus_accent" android:id="@+id/rodina_premium_plus_discount_badge_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:fontFamily="@font/heading_now_65"/>
+                    </ru.mrlargha.commonui.utils.ui.CustomCardView>
+                </LinearLayout>
+                <LinearLayout android:gravity="center" android:orientation="vertical" android:background="@drawable/winter_bp_pink_price_box_plus" android:layout_width="match_parent" android:layout_height="@dimen/_22sdp" android:layout_marginTop="@dimen/_8sdp">
+                    <TextView android:textSize="@dimen/_5sdp" android:textColor="@color/winter_bp_pink_text_muted" android:id="@+id/rodina_premium_plus_old_price" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:fontFamily="@font/heading_now_64_regular"/>
+                    <TextView android:textSize="@dimen/_8sdp" android:textColor="@color/winter_bp_pink_text_light" android:id="@+id/rodina_premium_plus_price" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:fontFamily="@font/heading_now_65"/>
+                </LinearLayout>
+                <include android:id="@+id/rodina_premium_plus_benefit_all" layout="@layout/winter_battlepass_pink_benefit_row"/>
+                <include android:id="@+id/rodina_premium_plus_benefit_vip" layout="@layout/winter_battlepass_pink_benefit_row"/>
+                <include android:id="@+id/rodina_premium_plus_benefit_case" layout="@layout/winter_battlepass_pink_benefit_row"/>
+                <include android:id="@+id/rodina_premium_plus_benefit_accessory" layout="@layout/winter_battlepass_pink_benefit_row"/>
+                <include android:id="@+id/rodina_premium_plus_benefit_levels" layout="@layout/winter_battlepass_pink_benefit_row"/>
+                <LinearLayout android:orientation="horizontal" android:id="@+id/rodina_premium_plus_tariffs" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_6sdp">
+                    <include android:id="@+id/rodina_premium_plus_tariff_10" android:layout_width="0dp" android:layout_height="@dimen/_16sdp" android:layout_weight="1" layout="@layout/winter_battlepass_pink_tariff_chip"/>
+                    <include android:id="@+id/rodina_premium_plus_tariff_20" android:layout_width="0dp" android:layout_height="@dimen/_16sdp" android:layout_weight="1" android:layout_marginStart="@dimen/_4sdp" layout="@layout/winter_battlepass_pink_tariff_chip"/>
+                    <include android:id="@+id/rodina_premium_plus_tariff_50" android:layout_width="0dp" android:layout_height="@dimen/_16sdp" android:layout_weight="1" android:layout_marginStart="@dimen/_4sdp" layout="@layout/winter_battlepass_pink_tariff_chip"/>
+                    <include android:id="@+id/rodina_premium_plus_tariff_all" android:layout_width="0dp" android:layout_height="@dimen/_16sdp" android:layout_weight="1" android:layout_marginStart="@dimen/_4sdp" layout="@layout/winter_battlepass_pink_tariff_chip"/>
+                </LinearLayout>
+                <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="@dimen/_32sdp" android:layout_marginTop="@dimen/_5sdp">
+                    <ru.mrlargha.commonui.utils.ui.CustomCardView android:layout_width="@dimen/_32sdp" android:layout_height="@dimen/_32sdp" app:backgroundMainColor="@color/winter_bp_pink_tariff" app:borderMainColor="@color/winter_bp_pink_price_box_border_plus" app:borderWidth="@dimen/_1sdp" app:corners="@dimen/_5sdp">
+                        <ImageView android:id="@+id/rodina_premium_plus_prize_1" android:padding="@dimen/_3sdp" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:contentDescription="@null"/>
+                    </ru.mrlargha.commonui.utils.ui.CustomCardView>
+                    <ru.mrlargha.commonui.utils.ui.CustomCardView android:layout_width="@dimen/_32sdp" android:layout_height="@dimen/_32sdp" android:layout_marginStart="@dimen/_6sdp" app:backgroundMainColor="@color/winter_bp_pink_tariff" app:borderMainColor="@color/winter_bp_pink_price_box_border_plus" app:borderWidth="@dimen/_1sdp" app:corners="@dimen/_5sdp">
+                        <ImageView android:id="@+id/rodina_premium_plus_prize_2" android:padding="@dimen/_3sdp" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:contentDescription="@null"/>
+                    </ru.mrlargha.commonui.utils.ui.CustomCardView>
+                    <ru.mrlargha.commonui.utils.ui.CustomCardView android:layout_width="@dimen/_32sdp" android:layout_height="@dimen/_32sdp" android:layout_marginStart="@dimen/_6sdp" app:backgroundMainColor="@color/winter_bp_pink_tariff" app:borderMainColor="@color/winter_bp_pink_price_box_border_plus" app:borderWidth="@dimen/_1sdp" app:corners="@dimen/_5sdp">
+                        <ImageView android:id="@+id/rodina_premium_plus_prize_3" android:padding="@dimen/_3sdp" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:contentDescription="@null"/>
+                    </ru.mrlargha.commonui.utils.ui.CustomCardView>
+                </LinearLayout>
+                <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="@dimen/_22sdp" android:layout_marginTop="@dimen/_6sdp">
+                    <ru.mrlargha.commonui.utils.ui.CustomCardView android:id="@+id/rodina_premium_plus_buy_button" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" app:borderMainColor="@color/winter_bp_pink_action_border" app:borderWidth="@dimen/_1sdp" app:corners="@dimen/_4sdp" app:gradientAngle="0" app:gradientList="@string/winter_bp_pink_action_gradient">
+                        <TextView android:textSize="@dimen/_7sdp" android:textColor="@color/winter_bp_pink_text_dark" android:gravity="center" android:id="@+id/rodina_premium_plus_buy_text" android:layout_width="match_parent" android:layout_height="match_parent" android:text="@string/battlepass_premium_buy" android:maxLines="1" android:includeFontPadding="false" android:textAllCaps="true" android:fontFamily="@font/heading_now_65"/>
+                    </ru.mrlargha.commonui.utils.ui.CustomCardView>
+                    <ru.mrlargha.commonui.utils.ui.CustomCardView android:id="@+id/rodina_premium_plus_gift_button" android:layout_width="@dimen/_22sdp" android:layout_height="match_parent" android:layout_marginStart="@dimen/_6sdp" app:borderMainColor="@color/winter_bp_pink_action_border" app:borderWidth="@dimen/_1sdp" app:corners="@dimen/_4sdp" app:gradientAngle="0" app:gradientList="@string/winter_bp_pink_action_gradient">
+                        <ImageView android:layout_gravity="center" android:layout_width="@dimen/_12sdp" android:layout_height="@dimen/_12sdp" android:src="@drawable/winter_bp_pink_ic_gift" android:tint="@color/winter_bp_pink_text_dark" android:contentDescription="@string/battlepass_premium_gift"/>
+                    </ru.mrlargha.commonui.utils.ui.CustomCardView>
+                </LinearLayout>
+            </LinearLayout>
+        </ru.mrlargha.commonui.utils.ui.CustomCardView>
+    </LinearLayout>
+</FrameLayout>

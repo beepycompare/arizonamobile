@@ -67,30 +67,24 @@ import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.StringsKt;
-/* compiled from: ModsInstructionsDialog.kt */
 @Metadata(d1 = {"\u0000:\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\b\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\u001aU\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\f\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00010\u00052\f\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\u00010\u00052\u0010\b\u0002\u0010\u0007\u001a\n\u0012\u0004\u0012\u00020\u0001\u0018\u00010\u0005H\u0001b\u0002\b\tb\f\b\n\u0012\b\b\u000b\u0012\u0004\b\b(\f¢\u0006\u0002\u0010\b\u001a'\u0010\r\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\u0003b\u0002\b\tb\f\b\n\u0012\b\b\u000b\u0012\u0004\b\b(\f¢\u0006\u0002\u0010\u000e\u001a5\u0010\u000f\u001a\u00020\u00012\f\b\u0001\u0010\u0010\u001a\u00020\u0011:\u0002\b\u00122\u0006\u0010\u0013\u001a\u00020\u0014H\u0003b\u0002\b\tb\f\b\n\u0012\b\b\u000b\u0012\u0004\b\b(\f¢\u0006\u0002\u0010\u0015\u001a5\u0010\u000f\u001a\u00020\u00012\f\b\u0001\u0010\u0010\u001a\u00020\u0011:\u0002\b\u00122\u0006\u0010\u0013\u001a\u00020\u0016H\u0003b\u0002\b\tb\f\b\n\u0012\b\b\u000b\u0012\u0004\b\b(\f¢\u0006\u0002\u0010\u0017¨\u0006\u0018²\u0006\n\u0010\u0019\u001a\u00020\u0003X\u008a\u008e\u0002"}, d2 = {"ModsInstructionsDialog", "", "isArizona", "", "onConfirm", "Lkotlin/Function0;", "onDismiss", "onDebugMode", "(ZLkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)V", "Landroidx/compose/runtime/Composable;", "Landroidx/compose/runtime/ComposableTarget;", "applier", "androidx.compose.ui.UiComposable", "ModsStructureExample", "(ZLandroidx/compose/runtime/Composer;I)V", "ModsInstructionParagraph", "title", "", "Landroidx/annotation/StringRes;", TtmlNode.TAG_BODY, "", "(ILjava/lang/String;Landroidx/compose/runtime/Composer;I)V", "Landroidx/compose/ui/text/AnnotatedString;", "(ILandroidx/compose/ui/text/AnnotatedString;Landroidx/compose/runtime/Composer;I)V", "settings", "showStructure"}, k = 2, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class ModsInstructionsDialogKt {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit ModsInstructionParagraph$lambda$0(int i, String str, int i2, Composer composer, int i3) {
+    static final Unit ModsInstructionParagraph$lambda$0(int i, String str, int i2, Composer composer, int i3) {
         ModsInstructionParagraph(i, str, composer, RecomposeScopeImplKt.updateChangedFlags(i2 | 1));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit ModsInstructionParagraph$lambda$2(int i, AnnotatedString annotatedString, int i2, Composer composer, int i3) {
+    static final Unit ModsInstructionParagraph$lambda$2(int i, AnnotatedString annotatedString, int i2, Composer composer, int i3) {
         ModsInstructionParagraph(i, annotatedString, composer, RecomposeScopeImplKt.updateChangedFlags(i2 | 1));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit ModsInstructionsDialog$lambda$6(boolean z, Function0 function0, Function0 function02, Function0 function03, int i, int i2, Composer composer, int i3) {
+    static final Unit ModsInstructionsDialog$lambda$6(boolean z, Function0 function0, Function0 function02, Function0 function03, int i, int i2, Composer composer, int i3) {
         ModsInstructionsDialog(z, function0, function02, function03, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), i2);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit ModsStructureExample$lambda$2(boolean z, int i, Composer composer, int i2) {
+    static final Unit ModsStructureExample$lambda$2(boolean z, int i, Composer composer, int i2) {
         ModsStructureExample(z, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
@@ -131,8 +125,8 @@ public final class ModsInstructionsDialogKt {
             ComposerKt.sourceInformationMarkerStart(startRestartGroup, 1647029012, "CC(remember):ModsInstructionsDialog.kt#9igjgp");
             Object rememberedValue = startRestartGroup.rememberedValue();
             if (rememberedValue == Composer.Companion.getEmpty()) {
-                rememberedValue = new Function0() { // from class: com.miami.game.feature.settings.ui.compose.ModsInstructionsDialogKt$$ExternalSyntheticLambda6
-                    @Override // kotlin.jvm.functions.Function0
+                rememberedValue = new Function0() {
+                    @Override
                     public final Object invoke() {
                         MutableState ModsInstructionsDialog$lambda$0$0;
                         ModsInstructionsDialog$lambda$0$0 = ModsInstructionsDialogKt.ModsInstructionsDialog$lambda$0$0();
@@ -147,8 +141,8 @@ public final class ModsInstructionsDialogKt {
             boolean changed = startRestartGroup.changed(mutableState) | ((i3 & 896) == 256);
             Object rememberedValue2 = startRestartGroup.rememberedValue();
             if (changed || rememberedValue2 == Composer.Companion.getEmpty()) {
-                rememberedValue2 = new Function0() { // from class: com.miami.game.feature.settings.ui.compose.ModsInstructionsDialogKt$$ExternalSyntheticLambda7
-                    @Override // kotlin.jvm.functions.Function0
+                rememberedValue2 = new Function0() {
+                    @Override
                     public final Object invoke() {
                         Unit ModsInstructionsDialog$lambda$3$0;
                         ModsInstructionsDialog$lambda$3$0 = ModsInstructionsDialogKt.ModsInstructionsDialog$lambda$3$0(Function0.this, mutableState);
@@ -161,13 +155,13 @@ public final class ModsInstructionsDialogKt {
             BackHandlerKt.BackHandler(false, (Function0) rememberedValue2, startRestartGroup, 0, 1);
             startRestartGroup.startMovableGroup(1647039612, Boolean.valueOf(ModsInstructionsDialog$lambda$1(mutableState)));
             ComposerKt.sourceInformation(startRestartGroup, "57@2398L594,71@3004L3574,55@2324L4254");
-            DialogFrameKt.DialogFrame(null, onDismiss, ComposableLambdaKt.rememberComposableLambda(662519885, true, new Function3() { // from class: com.miami.game.feature.settings.ui.compose.ModsInstructionsDialogKt$$ExternalSyntheticLambda8
-                @Override // kotlin.jvm.functions.Function3
+            DialogFrameKt.DialogFrame(null, onDismiss, ComposableLambdaKt.rememberComposableLambda(662519885, true, new Function3() {
+                @Override
                 public final Object invoke(Object obj, Object obj2, Object obj3) {
                     return ModsInstructionsDialogKt.ModsInstructionsDialog$lambda$4(Function0.this, mutableState, (BoxScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
                 }
-            }, startRestartGroup, 54), ComposableLambdaKt.rememberComposableLambda(972855927, true, new Function2() { // from class: com.miami.game.feature.settings.ui.compose.ModsInstructionsDialogKt$$ExternalSyntheticLambda9
-                @Override // kotlin.jvm.functions.Function2
+            }, startRestartGroup, 54), ComposableLambdaKt.rememberComposableLambda(972855927, true, new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return ModsInstructionsDialogKt.ModsInstructionsDialog$lambda$5(MutableState.this, z, onConfirm, function03, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -181,8 +175,8 @@ public final class ModsInstructionsDialogKt {
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
             final Function0<Unit> function04 = function02;
-            endRestartGroup.updateScope(new Function2() { // from class: com.miami.game.feature.settings.ui.compose.ModsInstructionsDialogKt$$ExternalSyntheticLambda10
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return ModsInstructionsDialogKt.ModsInstructionsDialog$lambda$6(z, onConfirm, onDismiss, function04, i, i2, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -190,7 +184,6 @@ public final class ModsInstructionsDialogKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final MutableState ModsInstructionsDialog$lambda$0$0() {
         MutableState mutableStateOf$default;
         mutableStateOf$default = SnapshotStateKt__SnapshotStateKt.mutableStateOf$default(false, null, 2, null);
@@ -205,7 +198,6 @@ public final class ModsInstructionsDialogKt {
         mutableState.setValue(Boolean.valueOf(z));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit ModsInstructionsDialog$lambda$3$0(Function0 function0, MutableState mutableState) {
         if (ModsInstructionsDialog$lambda$1(mutableState)) {
             ModsInstructionsDialog$lambda$2(mutableState, false);
@@ -215,8 +207,7 @@ public final class ModsInstructionsDialogKt {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit ModsInstructionsDialog$lambda$4(Function0 function0, MutableState mutableState, BoxScope DialogFrame, Composer composer, int i) {
+    static final Unit ModsInstructionsDialog$lambda$4(Function0 function0, MutableState mutableState, BoxScope DialogFrame, Composer composer, int i) {
         Intrinsics.checkNotNullParameter(DialogFrame, "$this$DialogFrame");
         ComposerKt.sourceInformation(composer, "C:ModsInstructionsDialog.kt#1gr92h");
         if ((i & 6) == 0) {
@@ -237,8 +228,8 @@ public final class ModsInstructionsDialogKt {
                 boolean changed = composer.changed(stringResource);
                 Object rememberedValue = composer.rememberedValue();
                 if (changed || rememberedValue == Composer.Companion.getEmpty()) {
-                    rememberedValue = new Function1() { // from class: com.miami.game.feature.settings.ui.compose.ModsInstructionsDialogKt$$ExternalSyntheticLambda2
-                        @Override // kotlin.jvm.functions.Function1
+                    rememberedValue = new Function1() {
+                        @Override
                         public final Object invoke(Object obj) {
                             Unit ModsInstructionsDialog$lambda$4$0$0;
                             ModsInstructionsDialog$lambda$4$0$0 = ModsInstructionsDialogKt.ModsInstructionsDialog$lambda$4$0$0(stringResource, (SemanticsPropertyReceiver) obj);
@@ -261,15 +252,13 @@ public final class ModsInstructionsDialogKt {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit ModsInstructionsDialog$lambda$4$0$0(String str, SemanticsPropertyReceiver semantics) {
         Intrinsics.checkNotNullParameter(semantics, "$this$semantics");
         SemanticsPropertiesKt.setContentDescription(semantics, str);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit ModsInstructionsDialog$lambda$5(final MutableState mutableState, boolean z, Function0 function0, Function0 function02, Composer composer, int i) {
+    static final Unit ModsInstructionsDialog$lambda$5(final MutableState mutableState, boolean z, Function0 function0, Function0 function02, Composer composer, int i) {
         int i2;
         String str;
         String str2;
@@ -283,8 +272,8 @@ public final class ModsInstructionsDialogKt {
             ComposerKt.sourceInformationMarkerStart(composer, -1388317276, "CC(remember):ModsInstructionsDialog.kt#9igjgp");
             Object rememberedValue = composer.rememberedValue();
             if (rememberedValue == Composer.Companion.getEmpty()) {
-                rememberedValue = new Function1() { // from class: com.miami.game.feature.settings.ui.compose.ModsInstructionsDialogKt$$ExternalSyntheticLambda3
-                    @Override // kotlin.jvm.functions.Function1
+                rememberedValue = new Function1() {
+                    @Override
                     public final Object invoke(Object obj) {
                         Unit ModsInstructionsDialog$lambda$5$0$0;
                         ModsInstructionsDialog$lambda$5$0$0 = ModsInstructionsDialogKt.ModsInstructionsDialog$lambda$5$0$0((SemanticsPropertyReceiver) obj);
@@ -294,7 +283,7 @@ public final class ModsInstructionsDialogKt {
                 composer.updateRememberedValue(rememberedValue);
             }
             ComposerKt.sourceInformationMarkerEnd(composer);
-            TextKt.m3157TextNvy7gAk(stringResource, SemanticsModifierKt.semantics$default(companion, false, (Function1) rememberedValue, 1, null), MaterialTheme.INSTANCE.getColorScheme(composer, 6).m2322getPrimary0d7_KjU(), null, TypeKt.m9923dpToSp8Feqmps(Dp.m8160constructorimpl(36.0f), composer, 6), null, null, null, 0L, null, null, TypeKt.m9923dpToSp8Feqmps(Dp.m8160constructorimpl(40.0f), composer, 6), 0, false, 0, 0, null, MaterialTheme.INSTANCE.getTypography(composer, 6).getBodyMedium(), composer, 0, 0, 129000);
+            TextKt.m3157TextNvy7gAk(stringResource, SemanticsModifierKt.semantics$default(companion, false, (Function1) rememberedValue, 1, null), MaterialTheme.INSTANCE.getColorScheme(composer, 6).m2322getPrimary0d7_KjU(), null, TypeKt.m9924dpToSp8Feqmps(Dp.m8160constructorimpl(36.0f), composer, 6), null, null, null, 0L, null, null, TypeKt.m9924dpToSp8Feqmps(Dp.m8160constructorimpl(40.0f), composer, 6), 0, false, 0, 0, null, MaterialTheme.INSTANCE.getTypography(composer, 6).getBodyMedium(), composer, 0, 0, 129000);
             Composer composer2 = composer;
             Modifier m1052paddingVpY3zN4$default = PaddingKt.m1052paddingVpY3zN4$default(SizeKt.fillMaxWidth$default(Modifier.Companion, 0.0f, 1, null), Dp.m8160constructorimpl(28.0f), 0.0f, 2, null);
             ComposerKt.sourceInformationMarkerStart(composer2, 1341605231, "CC(Column)N(modifier,verticalArrangement,horizontalAlignment,content)87@4443L61,88@4509L134:Column.kt#2w3rfo");
@@ -337,7 +326,7 @@ public final class ModsInstructionsDialogKt {
                 i2 = 0;
                 str = "CC(Layout)N(content,modifier,measurePolicy)81@3355L27,84@3521L415:Layout.kt#80mrfh";
                 str2 = "CC(ReusableComposeNode)N(factory,update,content)410@16187L9:Composables.kt#9igjgp";
-                TextKt.m3157TextNvy7gAk(StringResources_androidKt.stringResource(R.string.mods_instructions_folder, composer2, 0), null, Color.m5347copywmQWz5c$default(Color.Companion.m5385getWhite0d7_KjU(), 0.8f, 0.0f, 0.0f, 0.0f, 14, null), null, TypeKt.m9923dpToSp8Feqmps(Dp.m8160constructorimpl(16.0f), composer2, 6), null, null, null, 0L, null, null, TypeKt.m9923dpToSp8Feqmps(Dp.m8160constructorimpl(18.0f), composer2, 6), 0, false, 0, 0, null, MaterialTheme.INSTANCE.getTypography(composer2, 6).getDisplaySmall(), composer, RendererCapabilities.DECODER_SUPPORT_MASK, 0, 129002);
+                TextKt.m3157TextNvy7gAk(StringResources_androidKt.stringResource(R.string.mods_instructions_folder, composer2, 0), null, Color.m5347copywmQWz5c$default(Color.Companion.m5385getWhite0d7_KjU(), 0.8f, 0.0f, 0.0f, 0.0f, 14, null), null, TypeKt.m9924dpToSp8Feqmps(Dp.m8160constructorimpl(16.0f), composer2, 6), null, null, null, 0L, null, null, TypeKt.m9924dpToSp8Feqmps(Dp.m8160constructorimpl(18.0f), composer2, 6), 0, false, 0, 0, null, MaterialTheme.INSTANCE.getTypography(composer2, 6).getDisplaySmall(), composer, RendererCapabilities.DECODER_SUPPORT_MASK, 0, 129002);
                 composer2 = composer;
                 ModsInstructionParagraph(R.string.mods_instructions_textures_title, StringResources_androidKt.stringResource(R.string.mods_instructions_textures, composer2, 0), composer2, 0);
                 ModsInstructionParagraph(R.string.mods_instructions_repair_title, StringResources_androidKt.stringResource(R.string.mods_instructions_repair, composer2, 0), composer2, 0);
@@ -356,8 +345,8 @@ public final class ModsInstructionsDialogKt {
                 boolean changed = composer2.changed(mutableState);
                 Object rememberedValue2 = composer2.rememberedValue();
                 if (changed || rememberedValue2 == Composer.Companion.getEmpty()) {
-                    rememberedValue2 = new Function0() { // from class: com.miami.game.feature.settings.ui.compose.ModsInstructionsDialogKt$$ExternalSyntheticLambda4
-                        @Override // kotlin.jvm.functions.Function0
+                    rememberedValue2 = new Function0() {
+                        @Override
                         public final Object invoke() {
                             Unit ModsInstructionsDialog$lambda$5$2$0;
                             ModsInstructionsDialog$lambda$5$2$0 = ModsInstructionsDialogKt.ModsInstructionsDialog$lambda$5$2$0(MutableState.this);
@@ -367,7 +356,7 @@ public final class ModsInstructionsDialogKt {
                     composer2.updateRememberedValue(rememberedValue2);
                 }
                 ComposerKt.sourceInformationMarkerEnd(composer2);
-                DialogButtonKt.DialogButtonNo((Function0) rememberedValue2, ComposableSingletons$ModsInstructionsDialogKt.INSTANCE.m9890getLambda$160609614$settings(), composer2, 48);
+                DialogButtonKt.DialogButtonNo((Function0) rememberedValue2, ComposableSingletons$ModsInstructionsDialogKt.INSTANCE.m9891getLambda$160609614$settings(), composer2, 48);
                 composer2.endReplaceGroup();
             } else {
                 composer2.startReplaceGroup(-86318342);
@@ -405,8 +394,8 @@ public final class ModsInstructionsDialogKt {
                 boolean changed2 = composer2.changed(mutableState);
                 Object rememberedValue3 = composer2.rememberedValue();
                 if (changed2 || rememberedValue3 == Composer.Companion.getEmpty()) {
-                    rememberedValue3 = new Function0() { // from class: com.miami.game.feature.settings.ui.compose.ModsInstructionsDialogKt$$ExternalSyntheticLambda5
-                        @Override // kotlin.jvm.functions.Function0
+                    rememberedValue3 = new Function0() {
+                        @Override
                         public final Object invoke() {
                             Unit ModsInstructionsDialog$lambda$5$3$0$0;
                             ModsInstructionsDialog$lambda$5$3$0$0 = ModsInstructionsDialogKt.ModsInstructionsDialog$lambda$5$3$0$0(MutableState.this);
@@ -416,8 +405,8 @@ public final class ModsInstructionsDialogKt {
                     composer2.updateRememberedValue(rememberedValue3);
                 }
                 ComposerKt.sourceInformationMarkerEnd(composer2);
-                DialogButtonKt.DialogButtonNo((Function0) rememberedValue3, ComposableSingletons$ModsInstructionsDialogKt.INSTANCE.m9892getLambda$70836385$settings(), composer2, 48);
-                DialogButtonKt.DialogButtonYes(function0, false, ComposableSingletons$ModsInstructionsDialogKt.INSTANCE.m9891getLambda$1983831800$settings(), composer2, RendererCapabilities.DECODER_SUPPORT_MASK, 2);
+                DialogButtonKt.DialogButtonNo((Function0) rememberedValue3, ComposableSingletons$ModsInstructionsDialogKt.INSTANCE.m9893getLambda$70836385$settings(), composer2, 48);
+                DialogButtonKt.DialogButtonYes(function0, false, ComposableSingletons$ModsInstructionsDialogKt.INSTANCE.m9892getLambda$1983831800$settings(), composer2, RendererCapabilities.DECODER_SUPPORT_MASK, 2);
                 if (function02 != null) {
                     composer2.startReplaceGroup(-160998684);
                     ComposerKt.sourceInformation(composer2, "137@6115L399");
@@ -444,20 +433,17 @@ public final class ModsInstructionsDialogKt {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit ModsInstructionsDialog$lambda$5$0$0(SemanticsPropertyReceiver semantics) {
         Intrinsics.checkNotNullParameter(semantics, "$this$semantics");
         SemanticsPropertiesKt.heading(semantics);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit ModsInstructionsDialog$lambda$5$2$0(MutableState mutableState) {
         ModsInstructionsDialog$lambda$2(mutableState, false);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit ModsInstructionsDialog$lambda$5$3$0$0(MutableState mutableState) {
         ModsInstructionsDialog$lambda$2(mutableState, true);
         return Unit.INSTANCE;
@@ -520,7 +506,7 @@ public final class ModsInstructionsDialogKt {
                 String stringResource3 = StringResources_androidKt.stringResource(z ? R.string.mods_structure_tree : R.string.mods_structure_rodina_tree, new Object[]{StringResources_androidKt.stringResource(R.string.mods_structure_selected_folder, startRestartGroup, 0)}, startRestartGroup, 0);
                 Modifier weight$default = RowScope.weight$default(rowScopeInstance, Modifier.Companion, 0.56f, false, 2, null);
                 GenericFontFamily monospace = FontFamily.Companion.getMonospace();
-                TextKt.m3157TextNvy7gAk(stringResource3, weight$default, Color.Companion.m5385getWhite0d7_KjU(), null, TypeKt.m9923dpToSp8Feqmps(Dp.m8160constructorimpl(14.0f), startRestartGroup, 6), null, null, monospace, TextUnitKt.getSp(0), null, null, TypeKt.m9923dpToSp8Feqmps(Dp.m8160constructorimpl(18.0f), startRestartGroup, 6), 0, false, 0, 0, null, null, startRestartGroup, 100663680, 0, 259688);
+                TextKt.m3157TextNvy7gAk(stringResource3, weight$default, Color.Companion.m5385getWhite0d7_KjU(), null, TypeKt.m9924dpToSp8Feqmps(Dp.m8160constructorimpl(14.0f), startRestartGroup, 6), null, null, monospace, TextUnitKt.getSp(0), null, null, TypeKt.m9924dpToSp8Feqmps(Dp.m8160constructorimpl(18.0f), startRestartGroup, 6), 0, false, 0, 0, null, null, startRestartGroup, 100663680, 0, 259688);
                 startRestartGroup = startRestartGroup;
                 Modifier weight$default2 = RowScope.weight$default(rowScopeInstance, Modifier.Companion, 0.44f, false, 2, null);
                 ComposerKt.sourceInformationMarkerStart(startRestartGroup, 1341605231, "CC(Column)N(modifier,verticalArrangement,horizontalAlignment,content)87@4443L61,88@4509L134:Column.kt#2w3rfo");
@@ -574,8 +560,8 @@ public final class ModsInstructionsDialogKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: com.miami.game.feature.settings.ui.compose.ModsInstructionsDialogKt$$ExternalSyntheticLambda11
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return ModsInstructionsDialogKt.ModsStructureExample$lambda$2(z, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -608,8 +594,8 @@ public final class ModsInstructionsDialogKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: com.miami.game.feature.settings.ui.compose.ModsInstructionsDialogKt$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return ModsInstructionsDialogKt.ModsInstructionParagraph$lambda$0(i, str, i2, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -642,7 +628,7 @@ public final class ModsInstructionsDialogKt {
             AnnotatedString.Builder builder = new AnnotatedString.Builder(0, 1, null);
             startRestartGroup.startReplaceGroup(-594405362);
             ComposerKt.sourceInformation(startRestartGroup, "*215@9067L21");
-            int pushStyle = builder.pushStyle(TextStyle.m7621copyp1EtxEg$default(MaterialTheme.INSTANCE.getTypography(startRestartGroup, 6).getBodySmall(), Color.Companion.m5385getWhite0d7_KjU(), TypeKt.m9923dpToSp8Feqmps(Dp.m8160constructorimpl(16.0f), startRestartGroup, 6), null, null, null, null, null, 0L, null, null, null, 0L, null, null, null, 0, 0, 0L, null, null, null, 0, 0, null, 16777212, null).toSpanStyle());
+            int pushStyle = builder.pushStyle(TextStyle.m7621copyp1EtxEg$default(MaterialTheme.INSTANCE.getTypography(startRestartGroup, 6).getBodySmall(), Color.Companion.m5385getWhite0d7_KjU(), TypeKt.m9924dpToSp8Feqmps(Dp.m8160constructorimpl(16.0f), startRestartGroup, 6), null, null, null, null, null, 0L, null, null, null, 0L, null, null, null, 0, 0, 0L, null, null, null, 0, 0, null, 16777212, null).toSpanStyle());
             try {
                 builder.append(StringResources_androidKt.stringResource(i, startRestartGroup, i3 & 14));
                 Unit unit = Unit.INSTANCE;
@@ -654,7 +640,7 @@ public final class ModsInstructionsDialogKt {
                 startRestartGroup.endReplaceGroup();
                 TextStyle displaySmall = MaterialTheme.INSTANCE.getTypography(startRestartGroup, 6).getDisplaySmall();
                 composer2 = startRestartGroup;
-                TextKt.m3158TextZ58ophY(annotatedString2, null, Color.m5347copywmQWz5c$default(Color.Companion.m5385getWhite0d7_KjU(), 0.8f, 0.0f, 0.0f, 0.0f, 14, null), null, TypeKt.m9923dpToSp8Feqmps(Dp.m8160constructorimpl(16.0f), startRestartGroup, 6), null, null, null, 0L, null, null, TypeKt.m9923dpToSp8Feqmps(Dp.m8160constructorimpl(18.0f), startRestartGroup, 6), 0, false, 0, 0, null, null, displaySmall, composer2, RendererCapabilities.DECODER_SUPPORT_MASK, 0, 260074);
+                TextKt.m3158TextZ58ophY(annotatedString2, null, Color.m5347copywmQWz5c$default(Color.Companion.m5385getWhite0d7_KjU(), 0.8f, 0.0f, 0.0f, 0.0f, 14, null), null, TypeKt.m9924dpToSp8Feqmps(Dp.m8160constructorimpl(16.0f), startRestartGroup, 6), null, null, null, 0L, null, null, TypeKt.m9924dpToSp8Feqmps(Dp.m8160constructorimpl(18.0f), startRestartGroup, 6), 0, false, 0, 0, null, null, displaySmall, composer2, RendererCapabilities.DECODER_SUPPORT_MASK, 0, 260074);
                 if (ComposerKt.isTraceInProgress()) {
                     ComposerKt.traceEventEnd();
                 }
@@ -665,8 +651,8 @@ public final class ModsInstructionsDialogKt {
         }
         ScopeUpdateScope endRestartGroup = composer2.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: com.miami.game.feature.settings.ui.compose.ModsInstructionsDialogKt$$ExternalSyntheticLambda1
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return ModsInstructionsDialogKt.ModsInstructionParagraph$lambda$2(i, annotatedString, i2, (Composer) obj, ((Integer) obj2).intValue());
                 }

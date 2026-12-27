@@ -107,7 +107,6 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import org.reactivestreams.Publisher;
-/* loaded from: classes5.dex */
 public abstract class Maybe<T> implements MaybeSource<T> {
     protected abstract void subscribeActual(MaybeObserver<? super T> maybeObserver);
 
@@ -981,7 +980,6 @@ public abstract class Maybe<T> implements MaybeSource<T> {
         return RxJavaPlugins.onAssembly(new MaybeObserveOn(this, scheduler));
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     @SchedulerSupport("none")
     @CheckReturnValue
     public final <U> Maybe<U> ofType(Class<U> cls) {
@@ -1183,7 +1181,7 @@ public abstract class Maybe<T> implements MaybeSource<T> {
         return (Disposable) subscribeWith(new MaybeCallbackObserver(consumer, consumer2, action));
     }
 
-    @Override // io.reactivex.MaybeSource
+    @Override
     @SchedulerSupport("none")
     public final void subscribe(MaybeObserver<? super T> maybeObserver) {
         ObjectHelper.requireNonNull(maybeObserver, "observer is null");

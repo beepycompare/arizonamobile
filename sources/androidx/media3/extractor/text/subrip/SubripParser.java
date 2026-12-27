@@ -4,7 +4,6 @@ import android.text.Html;
 import android.text.Spanned;
 import android.text.TextUtils;
 import androidx.media3.common.C;
-import androidx.media3.common.text.Cue;
 import androidx.media3.common.util.Consumer;
 import androidx.media3.common.util.Log;
 import androidx.media3.common.util.ParsableByteArray;
@@ -18,7 +17,6 @@ import java.util.ArrayList;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import kotlin.time.DurationKt;
-/* loaded from: classes3.dex */
 public final class SubripParser implements SubtitleParser {
     private static final String ALIGN_BOTTOM_LEFT = "{\\an1}";
     private static final String ALIGN_BOTTOM_MID = "{\\an2}";
@@ -42,12 +40,12 @@ public final class SubripParser implements SubtitleParser {
     private final ArrayList<String> tags = new ArrayList<>();
     private final ParsableByteArray parsableByteArray = new ParsableByteArray();
 
-    @Override // androidx.media3.extractor.text.SubtitleParser
+    @Override
     public int getCueReplacementBehavior() {
         return 1;
     }
 
-    @Override // androidx.media3.extractor.text.SubtitleParser
+    @Override
     public void parse(byte[] bArr, int i, int i2, SubtitleParser.OutputOptions outputOptions, Consumer<CuesWithTiming> consumer) {
         long j;
         String readLine;
@@ -148,122 +146,152 @@ public final class SubripParser implements SubtitleParser {
         return sb.toString();
     }
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x003a, code lost:
-        if (r14.equals(androidx.media3.extractor.text.subrip.SubripParser.ALIGN_TOP_RIGHT) != false) goto L10;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:14:0x0046, code lost:
-        if (r14.equals(androidx.media3.extractor.text.subrip.SubripParser.ALIGN_TOP_LEFT) != false) goto L36;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:17:0x004d, code lost:
-        if (r14.equals(androidx.media3.extractor.text.subrip.SubripParser.ALIGN_MID_RIGHT) != false) goto L10;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:21:0x0059, code lost:
-        if (r14.equals(androidx.media3.extractor.text.subrip.SubripParser.ALIGN_MID_LEFT) != false) goto L36;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:24:0x0060, code lost:
-        if (r14.equals(androidx.media3.extractor.text.subrip.SubripParser.ALIGN_BOTTOM_RIGHT) != false) goto L10;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:25:0x0062, code lost:
-        r12.setPositionAnchor(2);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:28:0x006f, code lost:
-        if (r14.equals(androidx.media3.extractor.text.subrip.SubripParser.ALIGN_BOTTOM_LEFT) != false) goto L36;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:29:0x0071, code lost:
-        r12.setPositionAnchor(0);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:35:0x0084, code lost:
-        if (r14.equals(androidx.media3.extractor.text.subrip.SubripParser.ALIGN_TOP_RIGHT) != false) goto L15;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:38:0x008b, code lost:
-        if (r14.equals(androidx.media3.extractor.text.subrip.SubripParser.ALIGN_TOP_MID) != false) goto L15;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:41:0x0092, code lost:
-        if (r14.equals(androidx.media3.extractor.text.subrip.SubripParser.ALIGN_TOP_LEFT) != false) goto L15;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:42:0x0094, code lost:
-        r12.setLineAnchor(0);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:47:0x00ab, code lost:
-        if (r14.equals(androidx.media3.extractor.text.subrip.SubripParser.ALIGN_BOTTOM_RIGHT) != false) goto L27;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:50:0x00b2, code lost:
-        if (r14.equals(androidx.media3.extractor.text.subrip.SubripParser.ALIGN_BOTTOM_MID) != false) goto L27;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:53:0x00b9, code lost:
-        if (r14.equals(androidx.media3.extractor.text.subrip.SubripParser.ALIGN_BOTTOM_LEFT) != false) goto L27;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:54:0x00bb, code lost:
-        r12.setLineAnchor(2);
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private Cue buildCue(Spanned spanned, String str) {
-        Cue.Builder text = new Cue.Builder().setText(spanned);
-        if (str == null) {
-            return text.build();
-        }
-        switch (str.hashCode()) {
-            case -685620710:
-                break;
-            case -685620679:
-                str.equals(ALIGN_BOTTOM_MID);
-                text.setPositionAnchor(1);
-                break;
-            case -685620648:
-                break;
-            case -685620617:
-                break;
-            case -685620586:
-                str.equals(ALIGN_MID_MID);
-                text.setPositionAnchor(1);
-                break;
-            case -685620555:
-                break;
-            case -685620524:
-                break;
-            case -685620493:
-                str.equals(ALIGN_TOP_MID);
-                text.setPositionAnchor(1);
-                break;
-            case -685620462:
-                break;
-            default:
-                text.setPositionAnchor(1);
-                break;
-        }
-        switch (str.hashCode()) {
-            case -685620710:
-                break;
-            case -685620679:
-                break;
-            case -685620648:
-                break;
-            case -685620617:
-                str.equals(ALIGN_MID_LEFT);
-                text.setLineAnchor(1);
-                break;
-            case -685620586:
-                str.equals(ALIGN_MID_MID);
-                text.setLineAnchor(1);
-                break;
-            case -685620555:
-                str.equals(ALIGN_MID_RIGHT);
-                text.setLineAnchor(1);
-                break;
-            case -685620524:
-                break;
-            case -685620493:
-                break;
-            case -685620462:
-                break;
-            default:
-                text.setLineAnchor(1);
-                break;
-        }
-        return text.setPosition(getFractionalPositionForAnchorType(text.getPositionAnchor())).setLine(getFractionalPositionForAnchorType(text.getLineAnchor()), 0).build();
+    private androidx.media3.common.text.Cue buildCue(android.text.Spanned r13, java.lang.String r14) {
+        /*
+            r12 = this;
+            androidx.media3.common.text.Cue$Builder r12 = new androidx.media3.common.text.Cue$Builder
+            r12.<init>()
+            androidx.media3.common.text.Cue$Builder r12 = r12.setText(r13)
+            if (r14 != 0) goto L10
+            androidx.media3.common.text.Cue r12 = r12.build()
+            return r12
+        L10:
+            int r13 = r14.hashCode()
+            r0 = 1
+            r1 = 2
+            java.lang.String r2 = "{\\an9}"
+            java.lang.String r3 = "{\\an8}"
+            java.lang.String r4 = "{\\an7}"
+            java.lang.String r5 = "{\\an6}"
+            java.lang.String r6 = "{\\an5}"
+            java.lang.String r7 = "{\\an4}"
+            java.lang.String r8 = "{\\an3}"
+            java.lang.String r9 = "{\\an2}"
+            java.lang.String r10 = "{\\an1}"
+            r11 = 0
+            switch(r13) {
+                case -685620710: goto L6b;
+                case -685620679: goto L66;
+                case -685620648: goto L5c;
+                case -685620617: goto L55;
+                case -685620586: goto L50;
+                case -685620555: goto L49;
+                case -685620524: goto L42;
+                case -685620493: goto L3d;
+                case -685620462: goto L36;
+                default: goto L35;
+            }
+        L35:
+            goto L75
+        L36:
+            boolean r13 = r14.equals(r2)
+            if (r13 == 0) goto L75
+            goto L62
+        L3d:
+            boolean r13 = r14.equals(r3)
+            goto L75
+        L42:
+            boolean r13 = r14.equals(r4)
+            if (r13 == 0) goto L75
+            goto L71
+        L49:
+            boolean r13 = r14.equals(r5)
+            if (r13 == 0) goto L75
+            goto L62
+        L50:
+            boolean r13 = r14.equals(r6)
+            goto L75
+        L55:
+            boolean r13 = r14.equals(r7)
+            if (r13 == 0) goto L75
+            goto L71
+        L5c:
+            boolean r13 = r14.equals(r8)
+            if (r13 == 0) goto L75
+        L62:
+            r12.setPositionAnchor(r1)
+            goto L78
+        L66:
+            boolean r13 = r14.equals(r9)
+            goto L75
+        L6b:
+            boolean r13 = r14.equals(r10)
+            if (r13 == 0) goto L75
+        L71:
+            r12.setPositionAnchor(r11)
+            goto L78
+        L75:
+            r12.setPositionAnchor(r0)
+        L78:
+            int r13 = r14.hashCode()
+            switch(r13) {
+                case -685620710: goto Lb5;
+                case -685620679: goto Lae;
+                case -685620648: goto La7;
+                case -685620617: goto La2;
+                case -685620586: goto L9d;
+                case -685620555: goto L98;
+                case -685620524: goto L8e;
+                case -685620493: goto L87;
+                case -685620462: goto L80;
+                default: goto L7f;
+            }
+        L7f:
+            goto Lbf
+        L80:
+            boolean r13 = r14.equals(r2)
+            if (r13 == 0) goto Lbf
+            goto L94
+        L87:
+            boolean r13 = r14.equals(r3)
+            if (r13 == 0) goto Lbf
+            goto L94
+        L8e:
+            boolean r13 = r14.equals(r4)
+            if (r13 == 0) goto Lbf
+        L94:
+            r12.setLineAnchor(r11)
+            goto Lc2
+        L98:
+            boolean r13 = r14.equals(r5)
+            goto Lbf
+        L9d:
+            boolean r13 = r14.equals(r6)
+            goto Lbf
+        La2:
+            boolean r13 = r14.equals(r7)
+            goto Lbf
+        La7:
+            boolean r13 = r14.equals(r8)
+            if (r13 == 0) goto Lbf
+            goto Lbb
+        Lae:
+            boolean r13 = r14.equals(r9)
+            if (r13 == 0) goto Lbf
+            goto Lbb
+        Lb5:
+            boolean r13 = r14.equals(r10)
+            if (r13 == 0) goto Lbf
+        Lbb:
+            r12.setLineAnchor(r1)
+            goto Lc2
+        Lbf:
+            r12.setLineAnchor(r0)
+        Lc2:
+            int r13 = r12.getPositionAnchor()
+            float r13 = getFractionalPositionForAnchorType(r13)
+            androidx.media3.common.text.Cue$Builder r13 = r12.setPosition(r13)
+            int r12 = r12.getLineAnchor()
+            float r12 = getFractionalPositionForAnchorType(r12)
+            androidx.media3.common.text.Cue$Builder r12 = r13.setLine(r12, r11)
+            androidx.media3.common.text.Cue r12 = r12.build()
+            return r12
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.extractor.text.subrip.SubripParser.buildCue(android.text.Spanned, java.lang.String):androidx.media3.common.text.Cue");
     }
 
     private static long parseTimecode(Matcher matcher, int i) {

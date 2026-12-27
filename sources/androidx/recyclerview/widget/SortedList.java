@@ -4,7 +4,6 @@ import java.lang.reflect.Array;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Comparator;
-/* loaded from: classes3.dex */
 public class SortedList<T> {
     private static final int CAPACITY_GROWTH = 10;
     private static final int DELETION = 2;
@@ -58,7 +57,6 @@ public class SortedList<T> {
         addAll(tArr, false);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public void addAll(Collection<T> collection) {
         addAll(collection.toArray((Object[]) Array.newInstance((Class<?>) this.mTClass, collection.size())), true);
     }
@@ -76,7 +74,6 @@ public class SortedList<T> {
         replaceAll(tArr, false);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public void replaceAll(Collection<T> collection) {
         replaceAll(collection.toArray((Object[]) Array.newInstance((Class<?>) this.mTClass, collection.size())), true);
     }
@@ -517,13 +514,12 @@ public class SortedList<T> {
         this.mCallback.onRemoved(0, i);
     }
 
-    /* loaded from: classes3.dex */
     public static abstract class Callback<T2> implements Comparator<T2>, ListUpdateCallback {
         public abstract boolean areContentsTheSame(T2 t2, T2 t22);
 
         public abstract boolean areItemsTheSame(T2 t2, T2 t22);
 
-        @Override // java.util.Comparator
+        @Override
         public abstract int compare(T2 t2, T2 t22);
 
         public Object getChangePayload(T2 t2, T2 t22) {
@@ -537,7 +533,6 @@ public class SortedList<T> {
         }
     }
 
-    /* loaded from: classes3.dex */
     public static class BatchedCallback<T2> extends Callback<T2> {
         private final BatchingListUpdateCallback mBatchingListUpdateCallback;
         final Callback<T2> mWrappedCallback;
@@ -547,47 +542,47 @@ public class SortedList<T> {
             this.mBatchingListUpdateCallback = new BatchingListUpdateCallback(callback);
         }
 
-        @Override // androidx.recyclerview.widget.SortedList.Callback, java.util.Comparator
+        @Override
         public int compare(T2 t2, T2 t22) {
             return this.mWrappedCallback.compare(t2, t22);
         }
 
-        @Override // androidx.recyclerview.widget.ListUpdateCallback
+        @Override
         public void onInserted(int i, int i2) {
             this.mBatchingListUpdateCallback.onInserted(i, i2);
         }
 
-        @Override // androidx.recyclerview.widget.ListUpdateCallback
+        @Override
         public void onRemoved(int i, int i2) {
             this.mBatchingListUpdateCallback.onRemoved(i, i2);
         }
 
-        @Override // androidx.recyclerview.widget.ListUpdateCallback
+        @Override
         public void onMoved(int i, int i2) {
             this.mBatchingListUpdateCallback.onMoved(i, i2);
         }
 
-        @Override // androidx.recyclerview.widget.SortedList.Callback
+        @Override
         public void onChanged(int i, int i2) {
             this.mBatchingListUpdateCallback.onChanged(i, i2, null);
         }
 
-        @Override // androidx.recyclerview.widget.SortedList.Callback, androidx.recyclerview.widget.ListUpdateCallback
+        @Override
         public void onChanged(int i, int i2, Object obj) {
             this.mBatchingListUpdateCallback.onChanged(i, i2, obj);
         }
 
-        @Override // androidx.recyclerview.widget.SortedList.Callback
+        @Override
         public boolean areContentsTheSame(T2 t2, T2 t22) {
             return this.mWrappedCallback.areContentsTheSame(t2, t22);
         }
 
-        @Override // androidx.recyclerview.widget.SortedList.Callback
+        @Override
         public boolean areItemsTheSame(T2 t2, T2 t22) {
             return this.mWrappedCallback.areItemsTheSame(t2, t22);
         }
 
-        @Override // androidx.recyclerview.widget.SortedList.Callback
+        @Override
         public Object getChangePayload(T2 t2, T2 t22) {
             return this.mWrappedCallback.getChangePayload(t2, t22);
         }

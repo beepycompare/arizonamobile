@@ -17,7 +17,6 @@ import java.util.Objects;
 import java.util.Set;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class EnumMultiset<E extends Enum<E>> extends AbstractMultiset<E> implements Serializable {
     private static final long serialVersionUID = 0;
     private transient int[] counts;
@@ -26,50 +25,48 @@ public final class EnumMultiset<E extends Enum<E>> extends AbstractMultiset<E> i
     private transient long size;
     private transient Class<E> type;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.collect.AbstractMultiset, com.google.common.collect.Multiset
-    public /* bridge */ /* synthetic */ int add(Object element, int occurrences) {
+    @Override
+    public int add(Object element, int occurrences) {
         return add((EnumMultiset<E>) ((Enum) element), occurrences);
     }
 
-    @Override // com.google.common.collect.AbstractMultiset, java.util.AbstractCollection, java.util.Collection, com.google.common.collect.Multiset
-    public /* bridge */ /* synthetic */ boolean contains(@CheckForNull Object element) {
+    @Override
+    public boolean contains(@CheckForNull Object element) {
         return super.contains(element);
     }
 
-    @Override // com.google.common.collect.AbstractMultiset, com.google.common.collect.Multiset
-    public /* bridge */ /* synthetic */ Set elementSet() {
+    @Override
+    public Set elementSet() {
         return super.elementSet();
     }
 
-    @Override // com.google.common.collect.AbstractMultiset, com.google.common.collect.Multiset
-    public /* bridge */ /* synthetic */ Set entrySet() {
+    @Override
+    public Set entrySet() {
         return super.entrySet();
     }
 
-    @Override // com.google.common.collect.AbstractMultiset, java.util.AbstractCollection, java.util.Collection
-    public /* bridge */ /* synthetic */ boolean isEmpty() {
+    @Override
+    public boolean isEmpty() {
         return super.isEmpty();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.collect.AbstractMultiset, com.google.common.collect.Multiset
-    public /* bridge */ /* synthetic */ int setCount(Object element, int count) {
+    @Override
+    public int setCount(Object element, int count) {
         return setCount((EnumMultiset<E>) ((Enum) element), count);
     }
 
-    @Override // com.google.common.collect.AbstractMultiset, com.google.common.collect.Multiset
-    public /* bridge */ /* synthetic */ boolean setCount(@ParametricNullness Object element, int oldCount, int newCount) {
+    @Override
+    public boolean setCount(@ParametricNullness Object element, int oldCount, int newCount) {
         return super.setCount(element, oldCount, newCount);
     }
 
-    static /* synthetic */ int access$210(EnumMultiset enumMultiset) {
+    static int access$210(EnumMultiset enumMultiset) {
         int i = enumMultiset.distinctElements;
         enumMultiset.distinctElements = i - 1;
         return i;
     }
 
-    static /* synthetic */ long access$322(EnumMultiset enumMultiset, long j) {
+    static long access$322(EnumMultiset enumMultiset, long j) {
         long j2 = enumMultiset.size - j;
         enumMultiset.size = j2;
         return j2;
@@ -120,17 +117,17 @@ public final class EnumMultiset<E extends Enum<E>> extends AbstractMultiset<E> i
         }
     }
 
-    @Override // com.google.common.collect.AbstractMultiset
+    @Override
     int distinctElements() {
         return this.distinctElements;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, com.google.common.collect.Multiset
+    @Override
     public int size() {
         return Ints.saturatedCast(this.size);
     }
 
-    @Override // com.google.common.collect.Multiset
+    @Override
     public int count(@CheckForNull Object element) {
         if (element == null || !isActuallyE(element)) {
             return 0;
@@ -157,7 +154,7 @@ public final class EnumMultiset<E extends Enum<E>> extends AbstractMultiset<E> i
         return i;
     }
 
-    @Override // com.google.common.collect.AbstractMultiset, com.google.common.collect.Multiset
+    @Override
     public int remove(@CheckForNull Object element, int occurrences) {
         if (element == null || !isActuallyE(element)) {
             return 0;
@@ -202,14 +199,13 @@ public final class EnumMultiset<E extends Enum<E>> extends AbstractMultiset<E> i
         return i;
     }
 
-    @Override // com.google.common.collect.AbstractMultiset, java.util.AbstractCollection, java.util.Collection
+    @Override
     public void clear() {
         Arrays.fill(this.counts, 0);
         this.size = 0L;
         this.distinctElements = 0;
     }
 
-    /* loaded from: classes4.dex */
     abstract class Itr<T> implements Iterator<T> {
         int index = 0;
         int toRemove = -1;
@@ -219,7 +215,7 @@ public final class EnumMultiset<E extends Enum<E>> extends AbstractMultiset<E> i
         Itr() {
         }
 
-        @Override // java.util.Iterator
+        @Override
         public boolean hasNext() {
             while (this.index < EnumMultiset.this.enumConstants.length) {
                 int[] iArr = EnumMultiset.this.counts;
@@ -232,7 +228,7 @@ public final class EnumMultiset<E extends Enum<E>> extends AbstractMultiset<E> i
             return false;
         }
 
-        @Override // java.util.Iterator
+        @Override
         public T next() {
             if (!hasNext()) {
                 throw new NoSuchElementException();
@@ -244,7 +240,7 @@ public final class EnumMultiset<E extends Enum<E>> extends AbstractMultiset<E> i
             return output;
         }
 
-        @Override // java.util.Iterator
+        @Override
         public void remove() {
             CollectPreconditions.checkRemove(this.toRemove >= 0);
             if (EnumMultiset.this.counts[this.toRemove] > 0) {
@@ -257,37 +253,34 @@ public final class EnumMultiset<E extends Enum<E>> extends AbstractMultiset<E> i
         }
     }
 
-    @Override // com.google.common.collect.AbstractMultiset
+    @Override
     Iterator<E> elementIterator() {
-        return new EnumMultiset<E>.Itr<E>() { // from class: com.google.common.collect.EnumMultiset.1
-            /* JADX INFO: Access modifiers changed from: package-private */
-            @Override // com.google.common.collect.EnumMultiset.Itr
+        return new EnumMultiset<E>.Itr<E>() {
+            @Override
             public E output(int index) {
                 return (E) EnumMultiset.this.enumConstants[index];
             }
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.AbstractMultiset
-    public Iterator<Multiset.Entry<E>> entryIterator() {
-        return new EnumMultiset<E>.Itr<Multiset.Entry<E>>() { // from class: com.google.common.collect.EnumMultiset.2
-            /* JADX INFO: Access modifiers changed from: package-private */
-            @Override // com.google.common.collect.EnumMultiset.Itr
+    @Override
+    Iterator<Multiset.Entry<E>> entryIterator() {
+        return new EnumMultiset<E>.Itr<Multiset.Entry<E>>() {
+            @Override
             public Multiset.Entry<E> output(final int index) {
-                return new Multisets.AbstractEntry<E>(this) { // from class: com.google.common.collect.EnumMultiset.2.1
-                    final /* synthetic */ AnonymousClass2 this$1;
+                return new Multisets.AbstractEntry<E>(this) {
+                    final AnonymousClass2 this$1;
 
                     {
                         this.this$1 = this;
                     }
 
-                    @Override // com.google.common.collect.Multiset.Entry
+                    @Override
                     public E getElement() {
                         return (E) EnumMultiset.this.enumConstants[index];
                     }
 
-                    @Override // com.google.common.collect.Multiset.Entry
+                    @Override
                     public int getCount() {
                         return EnumMultiset.this.counts[index];
                     }
@@ -296,7 +289,7 @@ public final class EnumMultiset<E extends Enum<E>> extends AbstractMultiset<E> i
         };
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, com.google.common.collect.Multiset
+    @Override
     public Iterator<E> iterator() {
         return Multisets.iteratorImpl(this);
     }

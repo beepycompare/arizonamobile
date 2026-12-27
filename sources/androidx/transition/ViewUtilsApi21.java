@@ -2,13 +2,15 @@ package androidx.transition;
 
 import android.graphics.Matrix;
 import android.view.View;
-/* loaded from: classes3.dex */
 class ViewUtilsApi21 extends ViewUtilsApi19 {
     private static boolean sTryHiddenSetAnimationMatrix = true;
     private static boolean sTryHiddenTransformMatrixToGlobal = true;
     private static boolean sTryHiddenTransformMatrixToLocal = true;
 
-    @Override // androidx.transition.ViewUtilsApi19
+    ViewUtilsApi21() {
+    }
+
+    @Override
     public void transformMatrixToGlobal(View view, Matrix matrix) {
         if (sTryHiddenTransformMatrixToGlobal) {
             try {
@@ -19,7 +21,7 @@ class ViewUtilsApi21 extends ViewUtilsApi19 {
         }
     }
 
-    @Override // androidx.transition.ViewUtilsApi19
+    @Override
     public void transformMatrixToLocal(View view, Matrix matrix) {
         if (sTryHiddenTransformMatrixToLocal) {
             try {
@@ -30,7 +32,7 @@ class ViewUtilsApi21 extends ViewUtilsApi19 {
         }
     }
 
-    @Override // androidx.transition.ViewUtilsApi19
+    @Override
     public void setAnimationMatrix(View view, Matrix matrix) {
         if (sTryHiddenSetAnimationMatrix) {
             try {
@@ -41,7 +43,6 @@ class ViewUtilsApi21 extends ViewUtilsApi19 {
         }
     }
 
-    /* loaded from: classes3.dex */
     static class Api29Impl {
         private Api29Impl() {
         }

@@ -19,9 +19,7 @@ import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public final class ReportQueue {
+final class ReportQueue {
     private static final int MAX_DELAY_MS = 3600000;
     private static final int MS_PER_MINUTE = 60000;
     private static final int MS_PER_SECOND = 1000;
@@ -38,8 +36,7 @@ public final class ReportQueue {
     private final long stepDurationMs;
     private final Transport<CrashlyticsReport> transport;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ReportQueue(Transport<CrashlyticsReport> transport, Settings settings, OnDemandCounter onDemandCounter) {
+    ReportQueue(Transport<CrashlyticsReport> transport, Settings settings, OnDemandCounter onDemandCounter) {
         this(settings.onDemandUploadRatePerMinute, settings.onDemandBackoffBase, settings.onDemandBackoffStepDurationSeconds * 1000, transport, onDemandCounter);
     }
 
@@ -59,8 +56,7 @@ public final class ReportQueue {
         this.lastUpdatedMs = 0L;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public TaskCompletionSource<CrashlyticsReportWithSessionId> enqueueReport(CrashlyticsReportWithSessionId crashlyticsReportWithSessionId, boolean z) {
+    TaskCompletionSource<CrashlyticsReportWithSessionId> enqueueReport(CrashlyticsReportWithSessionId crashlyticsReportWithSessionId, boolean z) {
         synchronized (this.queue) {
             TaskCompletionSource<CrashlyticsReportWithSessionId> taskCompletionSource = new TaskCompletionSource<>();
             if (z) {
@@ -86,18 +82,16 @@ public final class ReportQueue {
 
     public void flushScheduledReportsIfAble() {
         final CountDownLatch countDownLatch = new CountDownLatch(1);
-        new Thread(new Runnable() { // from class: com.google.firebase.crashlytics.internal.send.ReportQueue$$ExternalSyntheticLambda0
-            @Override // java.lang.Runnable
+        new Thread(new Runnable() {
+            @Override
             public final void run() {
-                ReportQueue.this.m9773x23ee29ee(countDownLatch);
+                ReportQueue.this.m9774x23ee29ee(countDownLatch);
             }
         }).start();
         Utils.awaitUninterruptibly(countDownLatch, 2L, TimeUnit.SECONDS);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$flushScheduledReportsIfAble$0$com-google-firebase-crashlytics-internal-send-ReportQueue  reason: not valid java name */
-    public /* synthetic */ void m9773x23ee29ee(CountDownLatch countDownLatch) {
+    void m9774x23ee29ee(CountDownLatch countDownLatch) {
         try {
             ForcedSender.sendBlocking(this.transport, Priority.HIGHEST);
         } catch (Exception unused) {
@@ -105,21 +99,18 @@ public final class ReportQueue {
         countDownLatch.countDown();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void sendReport(final CrashlyticsReportWithSessionId crashlyticsReportWithSessionId, final TaskCompletionSource<CrashlyticsReportWithSessionId> taskCompletionSource) {
         Logger.getLogger().d("Sending report through Google DataTransport: " + crashlyticsReportWithSessionId.getSessionId());
         final boolean z = SystemClock.elapsedRealtime() - this.startTimeMs < 2000;
-        this.transport.schedule(Event.ofUrgent(crashlyticsReportWithSessionId.getReport()), new TransportScheduleCallback() { // from class: com.google.firebase.crashlytics.internal.send.ReportQueue$$ExternalSyntheticLambda1
-            @Override // com.google.android.datatransport.TransportScheduleCallback
+        this.transport.schedule(Event.ofUrgent(crashlyticsReportWithSessionId.getReport()), new TransportScheduleCallback() {
+            @Override
             public final void onSchedule(Exception exc) {
-                ReportQueue.this.m9774xc033738(taskCompletionSource, z, crashlyticsReportWithSessionId, exc);
+                ReportQueue.this.m9775xc033738(taskCompletionSource, z, crashlyticsReportWithSessionId, exc);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$sendReport$1$com-google-firebase-crashlytics-internal-send-ReportQueue  reason: not valid java name */
-    public /* synthetic */ void m9774xc033738(TaskCompletionSource taskCompletionSource, boolean z, CrashlyticsReportWithSessionId crashlyticsReportWithSessionId, Exception exc) {
+    void m9775xc033738(TaskCompletionSource taskCompletionSource, boolean z, CrashlyticsReportWithSessionId crashlyticsReportWithSessionId, Exception exc) {
         if (exc != null) {
             taskCompletionSource.trySetException(exc);
             return;
@@ -138,7 +129,6 @@ public final class ReportQueue {
         return this.queue.size() == this.queueCapacity;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public double calcDelay() {
         return Math.min(3600000.0d, (60000.0d / this.ratePerMinute) * Math.pow(this.base, calcStep()));
     }
@@ -167,7 +157,6 @@ public final class ReportQueue {
         return System.currentTimeMillis();
     }
 
-    /* loaded from: classes4.dex */
     private final class ReportRunnable implements Runnable {
         private final CrashlyticsReportWithSessionId reportWithSessionId;
         private final TaskCompletionSource<CrashlyticsReportWithSessionId> tcs;
@@ -177,7 +166,7 @@ public final class ReportQueue {
             this.tcs = taskCompletionSource;
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             ReportQueue.this.sendReport(this.reportWithSessionId, this.tcs);
             ReportQueue.this.onDemandCounter.resetDroppedOnDemandExceptions();
@@ -187,7 +176,6 @@ public final class ReportQueue {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static void sleep(double d) {
         try {
             Thread.sleep((long) d);

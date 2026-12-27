@@ -3,16 +3,12 @@ package androidx.compose.ui.graphics;
 import android.graphics.Shader;
 import android.os.Build;
 import kotlin.Metadata;
-/* compiled from: AndroidTileMode.android.kt */
 @Metadata(d1 = {"\u0000\u0016\n\u0000\n\u0002\u0010\u000b\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\u001a\u0011\u0010\u0000\u001a\u00020\u0001*\u00020\u0002¢\u0006\u0004\b\u0003\u0010\u0004\u001a\u0011\u0010\u0005\u001a\u00020\u0006*\u00020\u0002¢\u0006\u0004\b\u0007\u0010\b\u001a\u000f\u0010\t\u001a\u00020\u0002*\u00020\u0006¢\u0006\u0002\u0010\n¨\u0006\u000b"}, d2 = {"isSupported", "", "Landroidx/compose/ui/graphics/TileMode;", "isSupported-0vamqd0", "(I)Z", "toAndroidTileMode", "Landroid/graphics/Shader$TileMode;", "toAndroidTileMode-0vamqd0", "(I)Landroid/graphics/Shader$TileMode;", "toComposeTileMode", "(Landroid/graphics/Shader$TileMode;)I", "ui-graphics"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class AndroidTileMode_androidKt {
 
-    /* compiled from: AndroidTileMode.android.kt */
     @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes2.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
 
         static {
             int[] iArr = new int[Shader.TileMode.values().length];
@@ -32,12 +28,10 @@ public final class AndroidTileMode_androidKt {
         }
     }
 
-    /* renamed from: isSupported-0vamqd0  reason: not valid java name */
     public static final boolean m5250isSupported0vamqd0(int i) {
         return Build.VERSION.SDK_INT >= 31 || !TileMode.m5739equalsimpl0(i, TileMode.Companion.m5744getDecal3opZhB0());
     }
 
-    /* renamed from: toAndroidTileMode-0vamqd0  reason: not valid java name */
     public static final Shader.TileMode m5251toAndroidTileMode0vamqd0(int i) {
         if (TileMode.m5739equalsimpl0(i, TileMode.Companion.m5743getClamp3opZhB0())) {
             return Shader.TileMode.CLAMP;

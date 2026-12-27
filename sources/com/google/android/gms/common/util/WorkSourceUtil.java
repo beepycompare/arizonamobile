@@ -12,8 +12,6 @@ import com.google.android.gms.common.wrappers.Wrappers;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
 public class WorkSourceUtil {
     private static final int zza = Process.myUid();
     private static final Method zzb;
@@ -26,96 +24,120 @@ public class WorkSourceUtil {
     private static final Method zzi;
     private static Boolean zzj;
 
-    /* JADX WARN: Removed duplicated region for block: B:52:0x0084 A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:58:0x00aa A[EXC_TOP_SPLITTER, SYNTHETIC] */
     static {
-        Method method;
-        Method method2;
-        Method method3;
-        Method method4;
-        Method method5;
-        Method method6;
-        Method method7;
-        Method method8;
-        try {
-            method = WorkSource.class.getMethod("add", Integer.TYPE);
-        } catch (Exception unused) {
-            method = null;
-        }
-        zzb = method;
-        try {
-            method2 = WorkSource.class.getMethod("add", Integer.TYPE, String.class);
-        } catch (Exception unused2) {
-            method2 = null;
-        }
-        zzc = method2;
-        try {
-            method3 = WorkSource.class.getMethod("size", new Class[0]);
-        } catch (Exception unused3) {
-            method3 = null;
-        }
-        zzd = method3;
-        try {
-            method4 = WorkSource.class.getMethod("get", Integer.TYPE);
-        } catch (Exception unused4) {
-            method4 = null;
-        }
-        zze = method4;
-        try {
-            method5 = WorkSource.class.getMethod("getName", Integer.TYPE);
-        } catch (Exception unused5) {
-            method5 = null;
-        }
-        zzf = method5;
-        if (PlatformVersion.isAtLeastP()) {
-            try {
-                method6 = WorkSource.class.getMethod("createWorkChain", new Class[0]);
-            } catch (Exception e) {
-                Log.w("WorkSourceUtil", "Missing WorkChain API createWorkChain", e);
-            }
-            zzg = method6;
-            if (PlatformVersion.isAtLeastP()) {
-                try {
-                    method7 = Class.forName("android.os.WorkSource$WorkChain").getMethod("addNode", Integer.TYPE, String.class);
-                } catch (Exception e2) {
-                    Log.w("WorkSourceUtil", "Missing WorkChain class", e2);
-                }
-                zzh = method7;
-                if (PlatformVersion.isAtLeastP()) {
-                    try {
-                        method8 = WorkSource.class.getMethod("isEmpty", new Class[0]);
-                        try {
-                            method8.setAccessible(true);
-                        } catch (Exception unused6) {
-                        }
-                    } catch (Exception unused7) {
-                    }
-                    zzi = method8;
-                    zzj = null;
-                }
-                method8 = null;
-                zzi = method8;
-                zzj = null;
-            }
-            method7 = null;
-            zzh = method7;
-            if (PlatformVersion.isAtLeastP()) {
-            }
-            method8 = null;
-            zzi = method8;
-            zzj = null;
-        }
-        method6 = null;
-        zzg = method6;
-        if (PlatformVersion.isAtLeastP()) {
-        }
-        method7 = null;
-        zzh = method7;
-        if (PlatformVersion.isAtLeastP()) {
-        }
-        method8 = null;
-        zzi = method8;
-        zzj = null;
+        /*
+            java.lang.String r0 = "add"
+            int r1 = android.os.Process.myUid()
+            com.google.android.gms.common.util.WorkSourceUtil.zza = r1
+            r1 = 1
+            r2 = 0
+            r3 = 0
+            java.lang.Class<android.os.WorkSource> r4 = android.os.WorkSource.class
+            java.lang.Class[] r5 = new java.lang.Class[r1]     // Catch: java.lang.Exception -> L18
+            java.lang.Class r6 = java.lang.Integer.TYPE     // Catch: java.lang.Exception -> L18
+            r5[r2] = r6     // Catch: java.lang.Exception -> L18
+            java.lang.reflect.Method r4 = r4.getMethod(r0, r5)     // Catch: java.lang.Exception -> L18
+            goto L19
+        L18:
+            r4 = r3
+        L19:
+            com.google.android.gms.common.util.WorkSourceUtil.zzb = r4
+            r4 = 2
+            java.lang.Class<android.os.WorkSource> r5 = android.os.WorkSource.class
+            java.lang.Class[] r6 = new java.lang.Class[r4]     // Catch: java.lang.Exception -> L2d
+            java.lang.Class r7 = java.lang.Integer.TYPE     // Catch: java.lang.Exception -> L2d
+            r6[r2] = r7     // Catch: java.lang.Exception -> L2d
+            java.lang.Class<java.lang.String> r7 = java.lang.String.class
+            r6[r1] = r7     // Catch: java.lang.Exception -> L2d
+            java.lang.reflect.Method r0 = r5.getMethod(r0, r6)     // Catch: java.lang.Exception -> L2d
+            goto L2e
+        L2d:
+            r0 = r3
+        L2e:
+            com.google.android.gms.common.util.WorkSourceUtil.zzc = r0
+            java.lang.Class<android.os.WorkSource> r0 = android.os.WorkSource.class
+            java.lang.String r5 = "size"
+            java.lang.Class[] r6 = new java.lang.Class[r2]     // Catch: java.lang.Exception -> L3b
+            java.lang.reflect.Method r0 = r0.getMethod(r5, r6)     // Catch: java.lang.Exception -> L3b
+            goto L3c
+        L3b:
+            r0 = r3
+        L3c:
+            com.google.android.gms.common.util.WorkSourceUtil.zzd = r0
+            java.lang.Class<android.os.WorkSource> r0 = android.os.WorkSource.class
+            java.lang.String r5 = "get"
+            java.lang.Class[] r6 = new java.lang.Class[r1]     // Catch: java.lang.Exception -> L4d
+            java.lang.Class r7 = java.lang.Integer.TYPE     // Catch: java.lang.Exception -> L4d
+            r6[r2] = r7     // Catch: java.lang.Exception -> L4d
+            java.lang.reflect.Method r0 = r0.getMethod(r5, r6)     // Catch: java.lang.Exception -> L4d
+            goto L4e
+        L4d:
+            r0 = r3
+        L4e:
+            com.google.android.gms.common.util.WorkSourceUtil.zze = r0
+            java.lang.Class<android.os.WorkSource> r0 = android.os.WorkSource.class
+            java.lang.String r5 = "getName"
+            java.lang.Class[] r6 = new java.lang.Class[r1]     // Catch: java.lang.Exception -> L5f
+            java.lang.Class r7 = java.lang.Integer.TYPE     // Catch: java.lang.Exception -> L5f
+            r6[r2] = r7     // Catch: java.lang.Exception -> L5f
+            java.lang.reflect.Method r0 = r0.getMethod(r5, r6)     // Catch: java.lang.Exception -> L5f
+            goto L60
+        L5f:
+            r0 = r3
+        L60:
+            com.google.android.gms.common.util.WorkSourceUtil.zzf = r0
+            boolean r0 = com.google.android.gms.common.util.PlatformVersion.isAtLeastP()
+            java.lang.String r5 = "WorkSourceUtil"
+            if (r0 == 0) goto L7b
+            java.lang.Class<android.os.WorkSource> r0 = android.os.WorkSource.class
+            java.lang.String r6 = "createWorkChain"
+            java.lang.Class[] r7 = new java.lang.Class[r2]     // Catch: java.lang.Exception -> L75
+            java.lang.reflect.Method r0 = r0.getMethod(r6, r7)     // Catch: java.lang.Exception -> L75
+            goto L7c
+        L75:
+            r0 = move-exception
+            java.lang.String r6 = "Missing WorkChain API createWorkChain"
+            android.util.Log.w(r5, r6, r0)
+        L7b:
+            r0 = r3
+        L7c:
+            com.google.android.gms.common.util.WorkSourceUtil.zzg = r0
+            boolean r0 = com.google.android.gms.common.util.PlatformVersion.isAtLeastP()
+            if (r0 == 0) goto La1
+            java.lang.String r0 = "android.os.WorkSource$WorkChain"
+            java.lang.Class r0 = java.lang.Class.forName(r0)     // Catch: java.lang.Exception -> L9b
+            java.lang.String r6 = "addNode"
+            java.lang.Class[] r4 = new java.lang.Class[r4]     // Catch: java.lang.Exception -> L9b
+            java.lang.Class r7 = java.lang.Integer.TYPE     // Catch: java.lang.Exception -> L9b
+            r4[r2] = r7     // Catch: java.lang.Exception -> L9b
+            java.lang.Class<java.lang.String> r7 = java.lang.String.class
+            r4[r1] = r7     // Catch: java.lang.Exception -> L9b
+            java.lang.reflect.Method r0 = r0.getMethod(r6, r4)     // Catch: java.lang.Exception -> L9b
+            goto La2
+        L9b:
+            r0 = move-exception
+            java.lang.String r4 = "Missing WorkChain class"
+            android.util.Log.w(r5, r4, r0)
+        La1:
+            r0 = r3
+        La2:
+            com.google.android.gms.common.util.WorkSourceUtil.zzh = r0
+            boolean r0 = com.google.android.gms.common.util.PlatformVersion.isAtLeastP()
+            if (r0 == 0) goto Lb8
+            java.lang.Class<android.os.WorkSource> r0 = android.os.WorkSource.class
+            java.lang.String r4 = "isEmpty"
+            java.lang.Class[] r2 = new java.lang.Class[r2]     // Catch: java.lang.Exception -> Lb8
+            java.lang.reflect.Method r0 = r0.getMethod(r4, r2)     // Catch: java.lang.Exception -> Lb8
+            r0.setAccessible(r1)     // Catch: java.lang.Exception -> Lb9
+            goto Lb9
+        Lb8:
+            r0 = r3
+        Lb9:
+            com.google.android.gms.common.util.WorkSourceUtil.zzi = r0
+            com.google.android.gms.common.util.WorkSourceUtil.zzj = r3
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.gms.common.util.WorkSourceUtil.<clinit>():void");
     }
 
     private WorkSourceUtil() {

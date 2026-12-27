@@ -18,18 +18,16 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-/* loaded from: classes2.dex */
 public interface HttpDataSource extends DataSource {
-    public static final Predicate<String> REJECT_PAYWALL_TYPES = new Predicate() { // from class: androidx.media3.datasource.HttpDataSource$$ExternalSyntheticLambda0
-        @Override // com.google.common.base.Predicate
+    public static final Predicate<String> REJECT_PAYWALL_TYPES = new Predicate() {
+        @Override
         public final boolean apply(Object obj) {
             return HttpDataSource.lambda$static$0((String) obj);
         }
     };
 
-    /* loaded from: classes2.dex */
     public interface Factory extends DataSource.Factory {
-        @Override // androidx.media3.datasource.DataSource.Factory
+        @Override
         HttpDataSource createDataSource();
 
         Factory setDefaultRequestProperties(Map<String, String> map);
@@ -39,23 +37,22 @@ public interface HttpDataSource extends DataSource {
 
     void clearRequestProperty(String str);
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     void close() throws HttpDataSourceException;
 
     int getResponseCode();
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     Map<String, List<String>> getResponseHeaders();
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     long open(DataSpec dataSpec) throws HttpDataSourceException;
 
-    @Override // androidx.media3.common.DataReader
+    @Override
     int read(byte[] bArr, int i, int i2) throws HttpDataSourceException;
 
     void setRequestProperty(String str, String str2);
 
-    /* loaded from: classes2.dex */
     public static final class RequestProperties {
         private final Map<String, String> requestProperties = new HashMap();
         private Map<String, String> requestPropertiesSnapshot;
@@ -94,25 +91,24 @@ public interface HttpDataSource extends DataSource {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static abstract class BaseFactory implements Factory {
         private final RequestProperties defaultRequestProperties = new RequestProperties();
 
         protected abstract HttpDataSource createDataSourceInternal(RequestProperties requestProperties);
 
-        @Override // androidx.media3.datasource.HttpDataSource.Factory, androidx.media3.datasource.DataSource.Factory
+        @Override
         public final HttpDataSource createDataSource() {
             return createDataSourceInternal(this.defaultRequestProperties);
         }
 
-        @Override // androidx.media3.datasource.HttpDataSource.Factory
+        @Override
         public final Factory setDefaultRequestProperties(Map<String, String> map) {
             this.defaultRequestProperties.clearAndSet(map);
             return this;
         }
     }
 
-    static /* synthetic */ boolean lambda$static$0(String str) {
+    static boolean lambda$static$0(String str) {
         if (str == null) {
             return false;
         }
@@ -120,7 +116,6 @@ public interface HttpDataSource extends DataSource {
         return (TextUtils.isEmpty(lowerCase) || (lowerCase.contains("text") && !lowerCase.contains(MimeTypes.TEXT_VTT)) || lowerCase.contains("html") || lowerCase.contains("xml")) ? false : true;
     }
 
-    /* loaded from: classes2.dex */
     public static class HttpDataSourceException extends DataSourceException {
         public static final int TYPE_CLOSE = 3;
         public static final int TYPE_OPEN = 1;
@@ -131,7 +126,6 @@ public interface HttpDataSource extends DataSource {
         @Target({ElementType.TYPE_USE})
         @Documented
         @Retention(RetentionPolicy.SOURCE)
-        /* loaded from: classes2.dex */
         public @interface Type {
         }
 
@@ -200,14 +194,12 @@ public interface HttpDataSource extends DataSource {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static final class CleartextNotPermittedException extends HttpDataSourceException {
         public CleartextNotPermittedException(IOException iOException, DataSpec dataSpec) {
             super("Cleartext HTTP traffic not permitted. See https://developer.android.com/guide/topics/media/issues/cleartext-not-permitted", iOException, dataSpec, PlaybackException.ERROR_CODE_IO_CLEARTEXT_NOT_PERMITTED, 1);
         }
     }
 
-    /* loaded from: classes2.dex */
     public static final class InvalidContentTypeException extends HttpDataSourceException {
         public final String contentType;
 
@@ -217,7 +209,6 @@ public interface HttpDataSource extends DataSource {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static final class InvalidResponseCodeException extends HttpDataSourceException {
         public final Map<String, List<String>> headerFields;
         public final byte[] responseBody;

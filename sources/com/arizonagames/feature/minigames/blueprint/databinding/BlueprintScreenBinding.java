@@ -11,7 +11,6 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.arizonagames.feature.minigames.blueprint.R;
-/* loaded from: classes.dex */
 public final class BlueprintScreenBinding implements ViewBinding {
     public final BlueprintLayoutAkBinding akContainer;
     public final TextView blueprintsText;
@@ -22,9 +21,11 @@ public final class BlueprintScreenBinding implements ViewBinding {
     public final BlueprintHalloweenBinding halloween;
     public final ImageView imgMoney;
     public final TextView infoDesc;
+    public final LinearLayout infoPanel;
     public final TextView infoTitle;
     public final LinearLayout moneyContainer;
     public final TextView moneyText;
+    public final BlueprintOfficeBinding officeContainer;
     public final BlueprintPipeFiveBinding pipeFive;
     public final BlueprintPipeFourBinding pipeFour;
     public final BlueprintPipeOneBinding pipeOne;
@@ -39,7 +40,7 @@ public final class BlueprintScreenBinding implements ViewBinding {
     public final BlueprintLayoutSnipeBinding snipeContainer;
     public final TextView weaponTitle;
 
-    private BlueprintScreenBinding(ConstraintLayout constraintLayout, BlueprintLayoutAkBinding blueprintLayoutAkBinding, TextView textView, AppCompatButton appCompatButton, LinearLayout linearLayout, LinearLayout linearLayout2, TextView textView2, BlueprintHalloweenBinding blueprintHalloweenBinding, ImageView imageView, TextView textView3, TextView textView4, LinearLayout linearLayout3, TextView textView5, BlueprintPipeFiveBinding blueprintPipeFiveBinding, BlueprintPipeFourBinding blueprintPipeFourBinding, BlueprintPipeOneBinding blueprintPipeOneBinding, BlueprintPipeThreeBinding blueprintPipeThreeBinding, BlueprintPipeTwoBinding blueprintPipeTwoBinding, BlueprintLayoutPmBinding blueprintLayoutPmBinding, LinearLayout linearLayout4, BlueprintLayoutRifleBinding blueprintLayoutRifleBinding, ConstraintLayout constraintLayout2, BlueprintLayoutRpgBinding blueprintLayoutRpgBinding, BlueprintLayoutSnipeBinding blueprintLayoutSnipeBinding, TextView textView6) {
+    private BlueprintScreenBinding(ConstraintLayout constraintLayout, BlueprintLayoutAkBinding blueprintLayoutAkBinding, TextView textView, AppCompatButton appCompatButton, LinearLayout linearLayout, LinearLayout linearLayout2, TextView textView2, BlueprintHalloweenBinding blueprintHalloweenBinding, ImageView imageView, TextView textView3, LinearLayout linearLayout3, TextView textView4, LinearLayout linearLayout4, TextView textView5, BlueprintOfficeBinding blueprintOfficeBinding, BlueprintPipeFiveBinding blueprintPipeFiveBinding, BlueprintPipeFourBinding blueprintPipeFourBinding, BlueprintPipeOneBinding blueprintPipeOneBinding, BlueprintPipeThreeBinding blueprintPipeThreeBinding, BlueprintPipeTwoBinding blueprintPipeTwoBinding, BlueprintLayoutPmBinding blueprintLayoutPmBinding, LinearLayout linearLayout5, BlueprintLayoutRifleBinding blueprintLayoutRifleBinding, ConstraintLayout constraintLayout2, BlueprintLayoutRpgBinding blueprintLayoutRpgBinding, BlueprintLayoutSnipeBinding blueprintLayoutSnipeBinding, TextView textView6) {
         this.rootView = constraintLayout;
         this.akContainer = blueprintLayoutAkBinding;
         this.blueprintsText = textView;
@@ -50,16 +51,18 @@ public final class BlueprintScreenBinding implements ViewBinding {
         this.halloween = blueprintHalloweenBinding;
         this.imgMoney = imageView;
         this.infoDesc = textView3;
+        this.infoPanel = linearLayout3;
         this.infoTitle = textView4;
-        this.moneyContainer = linearLayout3;
+        this.moneyContainer = linearLayout4;
         this.moneyText = textView5;
+        this.officeContainer = blueprintOfficeBinding;
         this.pipeFive = blueprintPipeFiveBinding;
         this.pipeFour = blueprintPipeFourBinding;
         this.pipeOne = blueprintPipeOneBinding;
         this.pipeThree = blueprintPipeThreeBinding;
         this.pipeTwo = blueprintPipeTwoBinding;
         this.pmContainer = blueprintLayoutPmBinding;
-        this.rewardsPanelContainer = linearLayout4;
+        this.rewardsPanelContainer = linearLayout5;
         this.rifleContainer = blueprintLayoutRifleBinding;
         this.rodinaProposalScreen = constraintLayout2;
         this.rpgContainer = blueprintLayoutRpgBinding;
@@ -67,7 +70,7 @@ public final class BlueprintScreenBinding implements ViewBinding {
         this.weaponTitle = textView6;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }
@@ -114,53 +117,62 @@ public final class BlueprintScreenBinding implements ViewBinding {
                                     i = R.id.info_desc;
                                     TextView textView3 = (TextView) ViewBindings.findChildViewById(view, i);
                                     if (textView3 != null) {
-                                        i = R.id.info_title;
-                                        TextView textView4 = (TextView) ViewBindings.findChildViewById(view, i);
-                                        if (textView4 != null) {
-                                            i = R.id.money_container;
-                                            LinearLayout linearLayout3 = (LinearLayout) ViewBindings.findChildViewById(view, i);
-                                            if (linearLayout3 != null) {
-                                                i = R.id.money_text;
-                                                TextView textView5 = (TextView) ViewBindings.findChildViewById(view, i);
-                                                if (textView5 != null && (findChildViewById2 = ViewBindings.findChildViewById(view, (i = R.id.pipe_five))) != null) {
-                                                    BlueprintPipeFiveBinding bind3 = BlueprintPipeFiveBinding.bind(findChildViewById2);
-                                                    i = R.id.pipe_four;
-                                                    View findChildViewById5 = ViewBindings.findChildViewById(view, i);
-                                                    if (findChildViewById5 != null) {
-                                                        BlueprintPipeFourBinding bind4 = BlueprintPipeFourBinding.bind(findChildViewById5);
-                                                        i = R.id.pipe_one;
-                                                        View findChildViewById6 = ViewBindings.findChildViewById(view, i);
-                                                        if (findChildViewById6 != null) {
-                                                            BlueprintPipeOneBinding bind5 = BlueprintPipeOneBinding.bind(findChildViewById6);
-                                                            i = R.id.pipe_three;
-                                                            View findChildViewById7 = ViewBindings.findChildViewById(view, i);
-                                                            if (findChildViewById7 != null) {
-                                                                BlueprintPipeThreeBinding bind6 = BlueprintPipeThreeBinding.bind(findChildViewById7);
-                                                                i = R.id.pipe_two;
-                                                                View findChildViewById8 = ViewBindings.findChildViewById(view, i);
-                                                                if (findChildViewById8 != null) {
-                                                                    BlueprintPipeTwoBinding bind7 = BlueprintPipeTwoBinding.bind(findChildViewById8);
-                                                                    i = R.id.pm_container;
-                                                                    View findChildViewById9 = ViewBindings.findChildViewById(view, i);
-                                                                    if (findChildViewById9 != null) {
-                                                                        BlueprintLayoutPmBinding bind8 = BlueprintLayoutPmBinding.bind(findChildViewById9);
-                                                                        i = R.id.rewards_panel_container;
-                                                                        LinearLayout linearLayout4 = (LinearLayout) ViewBindings.findChildViewById(view, i);
-                                                                        if (linearLayout4 != null && (findChildViewById3 = ViewBindings.findChildViewById(view, (i = R.id.rifle_container))) != null) {
-                                                                            BlueprintLayoutRifleBinding bind9 = BlueprintLayoutRifleBinding.bind(findChildViewById3);
-                                                                            ConstraintLayout constraintLayout = (ConstraintLayout) view;
-                                                                            i = R.id.rpg_container;
+                                        i = R.id.info_panel;
+                                        LinearLayout linearLayout3 = (LinearLayout) ViewBindings.findChildViewById(view, i);
+                                        if (linearLayout3 != null) {
+                                            i = R.id.info_title;
+                                            TextView textView4 = (TextView) ViewBindings.findChildViewById(view, i);
+                                            if (textView4 != null) {
+                                                i = R.id.money_container;
+                                                LinearLayout linearLayout4 = (LinearLayout) ViewBindings.findChildViewById(view, i);
+                                                if (linearLayout4 != null) {
+                                                    i = R.id.money_text;
+                                                    TextView textView5 = (TextView) ViewBindings.findChildViewById(view, i);
+                                                    if (textView5 != null && (findChildViewById2 = ViewBindings.findChildViewById(view, (i = R.id.office_container))) != null) {
+                                                        BlueprintOfficeBinding bind3 = BlueprintOfficeBinding.bind(findChildViewById2);
+                                                        i = R.id.pipe_five;
+                                                        View findChildViewById5 = ViewBindings.findChildViewById(view, i);
+                                                        if (findChildViewById5 != null) {
+                                                            BlueprintPipeFiveBinding bind4 = BlueprintPipeFiveBinding.bind(findChildViewById5);
+                                                            i = R.id.pipe_four;
+                                                            View findChildViewById6 = ViewBindings.findChildViewById(view, i);
+                                                            if (findChildViewById6 != null) {
+                                                                BlueprintPipeFourBinding bind5 = BlueprintPipeFourBinding.bind(findChildViewById6);
+                                                                i = R.id.pipe_one;
+                                                                View findChildViewById7 = ViewBindings.findChildViewById(view, i);
+                                                                if (findChildViewById7 != null) {
+                                                                    BlueprintPipeOneBinding bind6 = BlueprintPipeOneBinding.bind(findChildViewById7);
+                                                                    i = R.id.pipe_three;
+                                                                    View findChildViewById8 = ViewBindings.findChildViewById(view, i);
+                                                                    if (findChildViewById8 != null) {
+                                                                        BlueprintPipeThreeBinding bind7 = BlueprintPipeThreeBinding.bind(findChildViewById8);
+                                                                        i = R.id.pipe_two;
+                                                                        View findChildViewById9 = ViewBindings.findChildViewById(view, i);
+                                                                        if (findChildViewById9 != null) {
+                                                                            BlueprintPipeTwoBinding bind8 = BlueprintPipeTwoBinding.bind(findChildViewById9);
+                                                                            i = R.id.pm_container;
                                                                             View findChildViewById10 = ViewBindings.findChildViewById(view, i);
                                                                             if (findChildViewById10 != null) {
-                                                                                BlueprintLayoutRpgBinding bind10 = BlueprintLayoutRpgBinding.bind(findChildViewById10);
-                                                                                i = R.id.snipe_container;
-                                                                                View findChildViewById11 = ViewBindings.findChildViewById(view, i);
-                                                                                if (findChildViewById11 != null) {
-                                                                                    BlueprintLayoutSnipeBinding bind11 = BlueprintLayoutSnipeBinding.bind(findChildViewById11);
-                                                                                    i = R.id.weapon_title;
-                                                                                    TextView textView6 = (TextView) ViewBindings.findChildViewById(view, i);
-                                                                                    if (textView6 != null) {
-                                                                                        return new BlueprintScreenBinding(constraintLayout, bind, textView, appCompatButton, linearLayout, linearLayout2, textView2, bind2, imageView, textView3, textView4, linearLayout3, textView5, bind3, bind4, bind5, bind6, bind7, bind8, linearLayout4, bind9, constraintLayout, bind10, bind11, textView6);
+                                                                                BlueprintLayoutPmBinding bind9 = BlueprintLayoutPmBinding.bind(findChildViewById10);
+                                                                                i = R.id.rewards_panel_container;
+                                                                                LinearLayout linearLayout5 = (LinearLayout) ViewBindings.findChildViewById(view, i);
+                                                                                if (linearLayout5 != null && (findChildViewById3 = ViewBindings.findChildViewById(view, (i = R.id.rifle_container))) != null) {
+                                                                                    BlueprintLayoutRifleBinding bind10 = BlueprintLayoutRifleBinding.bind(findChildViewById3);
+                                                                                    ConstraintLayout constraintLayout = (ConstraintLayout) view;
+                                                                                    i = R.id.rpg_container;
+                                                                                    View findChildViewById11 = ViewBindings.findChildViewById(view, i);
+                                                                                    if (findChildViewById11 != null) {
+                                                                                        BlueprintLayoutRpgBinding bind11 = BlueprintLayoutRpgBinding.bind(findChildViewById11);
+                                                                                        i = R.id.snipe_container;
+                                                                                        View findChildViewById12 = ViewBindings.findChildViewById(view, i);
+                                                                                        if (findChildViewById12 != null) {
+                                                                                            BlueprintLayoutSnipeBinding bind12 = BlueprintLayoutSnipeBinding.bind(findChildViewById12);
+                                                                                            i = R.id.weapon_title;
+                                                                                            TextView textView6 = (TextView) ViewBindings.findChildViewById(view, i);
+                                                                                            if (textView6 != null) {
+                                                                                                return new BlueprintScreenBinding(constraintLayout, bind, textView, appCompatButton, linearLayout, linearLayout2, textView2, bind2, imageView, textView3, linearLayout3, textView4, linearLayout4, textView5, bind3, bind4, bind5, bind6, bind7, bind8, bind9, linearLayout5, bind10, constraintLayout, bind11, bind12, textView6);
+                                                                                            }
+                                                                                        }
                                                                                     }
                                                                                 }
                                                                             }

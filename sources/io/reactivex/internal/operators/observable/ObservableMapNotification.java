@@ -9,7 +9,6 @@ import io.reactivex.functions.Function;
 import io.reactivex.internal.disposables.DisposableHelper;
 import io.reactivex.internal.functions.ObjectHelper;
 import java.util.concurrent.Callable;
-/* loaded from: classes5.dex */
 public final class ObservableMapNotification<T, R> extends AbstractObservableWithUpstream<T, ObservableSource<? extends R>> {
     final Callable<? extends ObservableSource<? extends R>> onCompleteSupplier;
     final Function<? super Throwable, ? extends ObservableSource<? extends R>> onErrorMapper;
@@ -22,12 +21,11 @@ public final class ObservableMapNotification<T, R> extends AbstractObservableWit
         this.onCompleteSupplier = callable;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     public void subscribeActual(Observer<? super ObservableSource<? extends R>> observer) {
         this.source.subscribe(new MapNotificationObserver(observer, this.onNextMapper, this.onErrorMapper, this.onCompleteSupplier));
     }
 
-    /* loaded from: classes5.dex */
     static final class MapNotificationObserver<T, R> implements Observer<T>, Disposable {
         final Observer<? super ObservableSource<? extends R>> downstream;
         final Callable<? extends ObservableSource<? extends R>> onCompleteSupplier;
@@ -42,7 +40,7 @@ public final class ObservableMapNotification<T, R> extends AbstractObservableWit
             this.onCompleteSupplier = callable;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -50,17 +48,17 @@ public final class ObservableMapNotification<T, R> extends AbstractObservableWit
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.upstream.dispose();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.upstream.isDisposed();
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             try {
                 this.downstream.onNext((ObservableSource) ObjectHelper.requireNonNull(this.onNextMapper.apply(t), "The onNext ObservableSource returned is null"));
@@ -70,7 +68,7 @@ public final class ObservableMapNotification<T, R> extends AbstractObservableWit
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             try {
                 this.downstream.onNext((ObservableSource) ObjectHelper.requireNonNull(this.onErrorMapper.apply(th), "The onError ObservableSource returned is null"));
@@ -81,7 +79,7 @@ public final class ObservableMapNotification<T, R> extends AbstractObservableWit
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             try {
                 this.downstream.onNext((ObservableSource) ObjectHelper.requireNonNull(this.onCompleteSupplier.call(), "The onComplete ObservableSource returned is null"));

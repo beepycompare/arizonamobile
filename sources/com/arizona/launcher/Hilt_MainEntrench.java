@@ -9,14 +9,12 @@ import dagger.hilt.android.internal.lifecycle.DefaultViewModelFactories;
 import dagger.hilt.android.internal.managers.ActivityComponentManager;
 import dagger.hilt.internal.GeneratedComponentManagerHolder;
 import dagger.hilt.internal.UnsafeCasts;
-/* loaded from: classes3.dex */
 public abstract class Hilt_MainEntrench extends AppCompatActivity implements GeneratedComponentManagerHolder {
     private volatile ActivityComponentManager componentManager;
     private final Object componentManagerLock;
     private boolean injected;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Hilt_MainEntrench() {
+    Hilt_MainEntrench() {
         this.componentManagerLock = new Object();
         this.injected = false;
         _initHiltInternal();
@@ -30,8 +28,8 @@ public abstract class Hilt_MainEntrench extends AppCompatActivity implements Gen
     }
 
     private void _initHiltInternal() {
-        addOnContextAvailableListener(new OnContextAvailableListener() { // from class: com.arizona.launcher.Hilt_MainEntrench.1
-            @Override // androidx.activity.contextaware.OnContextAvailableListener
+        addOnContextAvailableListener(new OnContextAvailableListener() {
+            @Override
             public void onContextAvailable(Context context) {
                 Hilt_MainEntrench.this.inject();
             }
@@ -42,21 +40,19 @@ public abstract class Hilt_MainEntrench extends AppCompatActivity implements Gen
         componentManager().initSavedStateHandleHolders();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.fragment.app.FragmentActivity, androidx.activity.ComponentActivity, androidx.core.app.ComponentActivity, android.app.Activity
-    public void onCreate(Bundle savedInstanceState) {
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         initSavedStateHandleHolders();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.appcompat.app.AppCompatActivity, androidx.fragment.app.FragmentActivity, android.app.Activity
-    public void onDestroy() {
+    @Override
+    protected void onDestroy() {
         super.onDestroy();
         componentManager().clearSavedStateHandleHolders();
     }
 
-    @Override // dagger.hilt.internal.GeneratedComponentManager
+    @Override
     public final Object generatedComponent() {
         return componentManager().generatedComponent();
     }
@@ -65,7 +61,7 @@ public abstract class Hilt_MainEntrench extends AppCompatActivity implements Gen
         return new ActivityComponentManager(this);
     }
 
-    @Override // dagger.hilt.internal.GeneratedComponentManagerHolder
+    @Override
     public final ActivityComponentManager componentManager() {
         if (this.componentManager == null) {
             synchronized (this.componentManagerLock) {
@@ -85,7 +81,7 @@ public abstract class Hilt_MainEntrench extends AppCompatActivity implements Gen
         ((MainEntrench_GeneratedInjector) generatedComponent()).injectMainEntrench((MainEntrench) UnsafeCasts.unsafeCast(this));
     }
 
-    @Override // androidx.activity.ComponentActivity, androidx.lifecycle.HasDefaultViewModelProviderFactory
+    @Override
     public ViewModelProvider.Factory getDefaultViewModelProviderFactory() {
         return DefaultViewModelFactories.getActivityFactory(this, super.getDefaultViewModelProviderFactory());
     }

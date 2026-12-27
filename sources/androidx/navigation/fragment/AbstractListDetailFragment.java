@@ -20,9 +20,7 @@ import androidx.slidingpanelayout.widget.SlidingPaneLayout;
 import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: AbstractListDetailFragment.kt */
 @Metadata(d1 = {"\u0000R\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\n\b&\u0018\u00002\u00020\u0001:\u0001'B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\"\u0010\u0011\u001a\u00020\u00122\u0006\u0010\u0013\u001a\u00020\u00142\u0006\u0010\u0015\u001a\u00020\u00162\b\u0010\u0017\u001a\u0004\u0018\u00010\u0018H\u0017J$\u0010\u0019\u001a\u00020\u001a2\u0006\u0010\u001b\u001a\u00020\u001c2\b\u0010\u001d\u001a\u0004\u0018\u00010\u001e2\b\u0010\u0017\u001a\u0004\u0018\u00010\u0018H\u0007J$\u0010\u001f\u001a\u00020\u001a2\u0006\u0010\u001b\u001a\u00020\u001c2\b\u0010\u001d\u001a\u0004\u0018\u00010\u001e2\b\u0010\u0017\u001a\u0004\u0018\u00010\u0018H&J\b\u0010 \u001a\u00020\u0007H\u0016J\u001a\u0010!\u001a\u00020\u00122\u0006\u0010\"\u001a\u00020\u001a2\b\u0010\u0017\u001a\u0004\u0018\u00010\u0018H\u0007J\u001a\u0010#\u001a\u00020\u00122\u0006\u0010\"\u001a\u00020\u001a2\b\u0010\u0017\u001a\u0004\u0018\u00010\u0018H\u0016J\u0012\u0010$\u001a\u00020\u00122\b\u0010\u0017\u001a\u0004\u0018\u00010\u0018H\u0017J\u0010\u0010%\u001a\u00020\u00122\u0006\u0010&\u001a\u00020\u0018H\u0017R\u0010\u0010\u0004\u001a\u0004\u0018\u00010\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0006\u001a\u0004\u0018\u00010\u0007X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082\u000e¢\u0006\u0002\n\u0000R\u0011\u0010\n\u001a\u00020\u000b8F¢\u0006\u0006\u001a\u0004\b\f\u0010\rR\u0011\u0010\u000e\u001a\u00020\u00078F¢\u0006\u0006\u001a\u0004\b\u000f\u0010\u0010¨\u0006("}, d2 = {"Landroidx/navigation/fragment/AbstractListDetailFragment;", "Landroidx/fragment/app/Fragment;", "<init>", "()V", "onBackPressedCallback", "Landroidx/activity/OnBackPressedCallback;", "_detailPaneNavHostFragment", "Landroidx/navigation/fragment/NavHostFragment;", "graphId", "", "slidingPaneLayout", "Landroidx/slidingpanelayout/widget/SlidingPaneLayout;", "getSlidingPaneLayout", "()Landroidx/slidingpanelayout/widget/SlidingPaneLayout;", "detailPaneNavHostFragment", "getDetailPaneNavHostFragment", "()Landroidx/navigation/fragment/NavHostFragment;", "onInflate", "", "context", "Landroid/content/Context;", "attrs", "Landroid/util/AttributeSet;", "savedInstanceState", "Landroid/os/Bundle;", "onCreateView", "Landroid/view/View;", "inflater", "Landroid/view/LayoutInflater;", TtmlNode.RUBY_CONTAINER, "Landroid/view/ViewGroup;", "onCreateListPaneView", "onCreateDetailPaneNavHostFragment", "onViewCreated", "view", "onListPaneViewCreated", "onViewStateRestored", "onSaveInstanceState", "outState", "InnerOnBackPressedCallback", "navigation-fragment_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public abstract class AbstractListDetailFragment extends Fragment {
     private NavHostFragment _detailPaneNavHostFragment;
     private int graphId;
@@ -49,18 +47,15 @@ public abstract class AbstractListDetailFragment extends Fragment {
         return navHostFragment;
     }
 
-    /* compiled from: AbstractListDetailFragment.kt */
     @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0007\n\u0002\b\u0003\b\u0002\u0018\u00002\u00020\u00012\u00020\u0002B\u000f\u0012\u0006\u0010\u0003\u001a\u00020\u0004¢\u0006\u0004\b\u0005\u0010\u0006J\b\u0010\u0007\u001a\u00020\bH\u0016J\u0018\u0010\t\u001a\u00020\b2\u0006\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\rH\u0016J\u0010\u0010\u000e\u001a\u00020\b2\u0006\u0010\n\u001a\u00020\u000bH\u0016J\u0010\u0010\u000f\u001a\u00020\b2\u0006\u0010\n\u001a\u00020\u000bH\u0016R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0010"}, d2 = {"Landroidx/navigation/fragment/AbstractListDetailFragment$InnerOnBackPressedCallback;", "Landroidx/activity/OnBackPressedCallback;", "Landroidx/slidingpanelayout/widget/SlidingPaneLayout$PanelSlideListener;", "slidingPaneLayout", "Landroidx/slidingpanelayout/widget/SlidingPaneLayout;", "<init>", "(Landroidx/slidingpanelayout/widget/SlidingPaneLayout;)V", "handleOnBackPressed", "", "onPanelSlide", "panel", "Landroid/view/View;", "slideOffset", "", "onPanelOpened", "onPanelClosed", "navigation-fragment_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     private static final class InnerOnBackPressedCallback extends OnBackPressedCallback implements SlidingPaneLayout.PanelSlideListener {
         private final SlidingPaneLayout slidingPaneLayout;
 
-        @Override // androidx.slidingpanelayout.widget.SlidingPaneLayout.PanelSlideListener
+        @Override
         public void onPanelSlide(View panel, float f) {
             Intrinsics.checkNotNullParameter(panel, "panel");
         }
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         public InnerOnBackPressedCallback(SlidingPaneLayout slidingPaneLayout) {
             super(true);
             Intrinsics.checkNotNullParameter(slidingPaneLayout, "slidingPaneLayout");
@@ -68,25 +63,25 @@ public abstract class AbstractListDetailFragment extends Fragment {
             slidingPaneLayout.addPanelSlideListener(this);
         }
 
-        @Override // androidx.activity.OnBackPressedCallback
+        @Override
         public void handleOnBackPressed() {
             this.slidingPaneLayout.closePane();
         }
 
-        @Override // androidx.slidingpanelayout.widget.SlidingPaneLayout.PanelSlideListener
+        @Override
         public void onPanelOpened(View panel) {
             Intrinsics.checkNotNullParameter(panel, "panel");
             setEnabled(true);
         }
 
-        @Override // androidx.slidingpanelayout.widget.SlidingPaneLayout.PanelSlideListener
+        @Override
         public void onPanelClosed(View panel) {
             Intrinsics.checkNotNullParameter(panel, "panel");
             setEnabled(false);
         }
     }
 
-    @Override // androidx.fragment.app.Fragment
+    @Override
     public void onInflate(Context context, AttributeSet attrs, Bundle bundle) {
         Intrinsics.checkNotNullParameter(context, "context");
         Intrinsics.checkNotNullParameter(attrs, "attrs");
@@ -101,7 +96,7 @@ public abstract class AbstractListDetailFragment extends Fragment {
         obtainStyledAttributes.recycle();
     }
 
-    @Override // androidx.fragment.app.Fragment
+    @Override
     public final View onCreateView(LayoutInflater inflater, ViewGroup viewGroup, Bundle bundle) {
         NavHostFragment onCreateDetailPaneNavHostFragment;
         Intrinsics.checkNotNullParameter(inflater, "inflater");
@@ -143,8 +138,8 @@ public abstract class AbstractListDetailFragment extends Fragment {
             Intrinsics.checkNotNull(onBackPressedCallback);
             onBackPressedCallback.setEnabled((slidingPaneLayout.isSlideable() && slidingPaneLayout.isOpen()) ? false : false);
         } else {
-            slidingPaneLayout2.addOnLayoutChangeListener(new View.OnLayoutChangeListener() { // from class: androidx.navigation.fragment.AbstractListDetailFragment$onCreateView$$inlined$doOnLayout$1
-                @Override // android.view.View.OnLayoutChangeListener
+            slidingPaneLayout2.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
+                @Override
                 public void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
                     view.removeOnLayoutChangeListener(this);
                     OnBackPressedCallback onBackPressedCallback2 = AbstractListDetailFragment.this.onBackPressedCallback;
@@ -169,7 +164,7 @@ public abstract class AbstractListDetailFragment extends Fragment {
         return new NavHostFragment();
     }
 
-    @Override // androidx.fragment.app.Fragment
+    @Override
     public final void onViewCreated(View view, Bundle bundle) {
         Intrinsics.checkNotNullParameter(view, "view");
         super.onViewCreated(view, bundle);
@@ -178,7 +173,7 @@ public abstract class AbstractListDetailFragment extends Fragment {
         onListPaneViewCreated(childAt, bundle);
     }
 
-    @Override // androidx.fragment.app.Fragment
+    @Override
     public void onViewStateRestored(Bundle bundle) {
         super.onViewStateRestored(bundle);
         OnBackPressedCallback onBackPressedCallback = this.onBackPressedCallback;
@@ -186,7 +181,7 @@ public abstract class AbstractListDetailFragment extends Fragment {
         onBackPressedCallback.setEnabled(getSlidingPaneLayout().isSlideable() && getSlidingPaneLayout().isOpen());
     }
 
-    @Override // androidx.fragment.app.Fragment
+    @Override
     public void onSaveInstanceState(Bundle outState) {
         Intrinsics.checkNotNullParameter(outState, "outState");
         super.onSaveInstanceState(outState);

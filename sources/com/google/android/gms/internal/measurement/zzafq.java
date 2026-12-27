@@ -4,11 +4,8 @@ import java.io.IOException;
 import java.util.Iterator;
 import java.util.List;
 import java.util.RandomAccess;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement-base@@23.2.0 */
-/* loaded from: classes4.dex */
-public final class zzafq {
-    public static final /* synthetic */ int zza = 0;
+final class zzafq {
+    public static final int zza = 0;
     private static final zzafz zzb;
 
     static {
@@ -16,9 +13,8 @@ public final class zzafq {
         zzb = new zzagb();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
     @Deprecated
-    public static int zzA(int i, zzafc zzafcVar, zzafp zzafpVar) {
+    static int zzA(int i, zzafc zzafcVar, zzafp zzafpVar) {
         int zzE = zzada.zzE(i << 3);
         return zzE + zzE + ((zzacb) zzafcVar).zzcf(zzafpVar);
     }
@@ -27,16 +23,14 @@ public final class zzafq {
         return zzb;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean zzC(Object obj, Object obj2) {
+    static boolean zzC(Object obj, Object obj2) {
         if (obj != obj2) {
             return obj != null && obj.equals(obj2);
         }
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void zzD(zzadg zzadgVar, Object obj, Object obj2) {
+    static void zzD(zzadg zzadgVar, Object obj, Object obj2) {
         if (((zzadr) obj2).zzb.zza.isEmpty()) {
             return;
         }
@@ -44,8 +38,7 @@ public final class zzafq {
         throw null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void zzE(zzafz zzafzVar, Object obj, Object obj2) {
+    static void zzE(zzafz zzafzVar, Object obj, Object obj2) {
         zzadu zzaduVar = (zzadu) obj;
         zzaga zzagaVar = zzaduVar.zzc;
         zzaga zzagaVar2 = ((zzadu) obj2).zzc;
@@ -59,8 +52,7 @@ public final class zzafq {
         zzaduVar.zzc = zzagaVar;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static Object zzF(Object obj, int i, List list, zzadz zzadzVar, Object obj2, zzafz zzafzVar) {
+    static Object zzF(Object obj, int i, List list, zzadz zzadzVar, Object obj2, zzafz zzafzVar) {
         if (zzadzVar == null) {
             return obj2;
         }
@@ -94,8 +86,7 @@ public final class zzafq {
         return obj2;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static Object zzG(Object obj, int i, int i2, Object obj2, zzafz zzafzVar) {
+    static Object zzG(Object obj, int i, int i2, Object obj2, zzafz zzafzVar) {
         if (obj2 == null) {
             obj2 = zzafzVar.zzh(obj);
         }
@@ -201,8 +192,7 @@ public final class zzafq {
         zzagoVar.zzE(i, list, z);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int zzo(List list) {
+    static int zzo(List list) {
         int size = list.size();
         int i = 0;
         if (size == 0) {
@@ -225,8 +215,7 @@ public final class zzafq {
         return i3;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int zzp(List list) {
+    static int zzp(List list) {
         int size = list.size();
         int i = 0;
         if (size == 0) {
@@ -249,8 +238,7 @@ public final class zzafq {
         return i3;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int zzq(List list) {
+    static int zzq(List list) {
         int size = list.size();
         int i = 0;
         if (size == 0) {
@@ -275,8 +263,7 @@ public final class zzafq {
         return i3;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int zzr(List list) {
+    static int zzr(List list) {
         int size = list.size();
         int i = 0;
         if (size == 0) {
@@ -299,8 +286,7 @@ public final class zzafq {
         return i3;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int zzs(List list) {
+    static int zzs(List list) {
         int size = list.size();
         int i = 0;
         if (size == 0) {
@@ -323,8 +309,7 @@ public final class zzafq {
         return i3;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int zzt(List list) {
+    static int zzt(List list) {
         int size = list.size();
         int i = 0;
         if (size == 0) {
@@ -347,8 +332,7 @@ public final class zzafq {
         return i3;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int zzu(List list) {
+    static int zzu(List list) {
         int size = list.size();
         int i = 0;
         if (size == 0) {
@@ -373,13 +357,11 @@ public final class zzafq {
         return i3;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int zzv(List list) {
+    static int zzv(List list) {
         return list.size() * 4;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int zzw(int i, List list, boolean z) {
+    static int zzw(int i, List list, boolean z) {
         int size = list.size();
         if (size == 0) {
             return 0;
@@ -387,13 +369,11 @@ public final class zzafq {
         return size * (zzada.zzE(i << 3) + 4);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int zzx(List list) {
+    static int zzx(List list) {
         return list.size() * 8;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int zzy(int i, List list, boolean z) {
+    static int zzy(int i, List list, boolean z) {
         int size = list.size();
         if (size == 0) {
             return 0;
@@ -401,8 +381,7 @@ public final class zzafq {
         return size * (zzada.zzE(i << 3) + 8);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int zzz(int i, Object obj, zzafp zzafpVar) {
+    static int zzz(int i, Object obj, zzafp zzafpVar) {
         int zzE;
         int zzcf;
         int zzE2;

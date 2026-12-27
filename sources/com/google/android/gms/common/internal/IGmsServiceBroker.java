@@ -6,23 +6,19 @@ import android.os.IBinder;
 import android.os.IInterface;
 import android.os.Parcel;
 import android.os.RemoteException;
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
 public interface IGmsServiceBroker extends IInterface {
 
-    /* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-    /* loaded from: classes4.dex */
     public static abstract class Stub extends Binder implements IGmsServiceBroker {
         public Stub() {
             attachInterface(this, "com.google.android.gms.common.internal.IGmsServiceBroker");
         }
 
-        @Override // android.os.IInterface
+        @Override
         public IBinder asBinder() {
             return this;
         }
 
-        @Override // android.os.Binder
+        @Override
         public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) throws RemoteException {
             IGmsCallbacks zzyVar;
             if (i <= 0 || i > 16777215) {

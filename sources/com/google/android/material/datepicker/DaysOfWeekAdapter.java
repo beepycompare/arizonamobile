@@ -9,7 +9,6 @@ import android.widget.TextView;
 import com.google.android.material.R;
 import java.util.Calendar;
 import java.util.Locale;
-/* loaded from: classes4.dex */
 class DaysOfWeekAdapter extends BaseAdapter {
     private static final int CALENDAR_DAY_STYLE;
     private static final int NARROW_FORMAT = 4;
@@ -17,7 +16,7 @@ class DaysOfWeekAdapter extends BaseAdapter {
     private final int daysInWeek;
     private final int firstDayOfWeek;
 
-    @Override // android.widget.Adapter
+    @Override
     public long getItemId(int i) {
         return 0L;
     }
@@ -40,7 +39,7 @@ class DaysOfWeekAdapter extends BaseAdapter {
         this.firstDayOfWeek = i;
     }
 
-    @Override // android.widget.Adapter
+    @Override
     public Integer getItem(int i) {
         if (i >= this.daysInWeek) {
             return null;
@@ -48,12 +47,12 @@ class DaysOfWeekAdapter extends BaseAdapter {
         return Integer.valueOf(positionToDayOfWeek(i));
     }
 
-    @Override // android.widget.Adapter
+    @Override
     public int getCount() {
         return this.daysInWeek;
     }
 
-    @Override // android.widget.Adapter
+    @Override
     public View getView(int i, View view, ViewGroup viewGroup) {
         TextView textView = (TextView) view;
         if (view == null) {

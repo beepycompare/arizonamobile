@@ -19,8 +19,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.Future;
 import java.util.concurrent.locks.Lock;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class zaar implements zaba {
     private final zabd zaa;
     private final Lock zab;
@@ -54,8 +52,6 @@ public final class zaar implements zaba {
         this.zac = context;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: zaA */
     public final void zak() {
         if (this.zah != 0) {
             return;
@@ -103,8 +99,6 @@ public final class zaar implements zaba {
         zabdVar.zah.zaa(bundle);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: zaC */
     public final void zal(ConnectionResult connectionResult, Api api, boolean z) {
         int priority = api.zaa().getPriority();
         if ((!z || connectionResult.hasResolution() || this.zad.getErrorResolutionIntent(connectionResult.getErrorCode()) != null) && (this.zae == null || priority < this.zaf)) {
@@ -115,8 +109,6 @@ public final class zaar implements zaba {
         zabdVar.zab.put(api.zac(), connectionResult);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: zaD */
     public final void zam() {
         this.zam = false;
         zabd zabdVar = this.zaa;
@@ -129,14 +121,10 @@ public final class zaar implements zaba {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: zaE */
     public final boolean zan(ConnectionResult connectionResult) {
         return this.zal && !connectionResult.hasResolution();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: zaF */
     public final void zao(ConnectionResult connectionResult) {
         zaH();
         zaG(!connectionResult.hasResolution());
@@ -193,8 +181,6 @@ public final class zaar implements zaba {
         return i != 0 ? "STEP_GETTING_REMOTE_SERVICE" : "STEP_SERVICE_BINDINGS_AND_SIGN_IN";
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: zaz */
     public final boolean zai() {
         int i = this.zah - 1;
         this.zah = i;
@@ -216,7 +202,7 @@ public final class zaar implements zaba {
         return true;
     }
 
-    @Override // com.google.android.gms.common.api.internal.zaba
+    @Override
     public final void zaa() {
         zabd zabdVar = this.zaa;
         zabdVar.zab.clear();
@@ -260,18 +246,18 @@ public final class zaar implements zaba {
         this.zau.add(zabe.zaa().submit(new zaal(this, hashMap)));
     }
 
-    @Override // com.google.android.gms.common.api.internal.zaba
+    @Override
     public final BaseImplementation.ApiMethodImpl zab(BaseImplementation.ApiMethodImpl apiMethodImpl) {
         this.zaa.zag.zaa.add(apiMethodImpl);
         return apiMethodImpl;
     }
 
-    @Override // com.google.android.gms.common.api.internal.zaba
+    @Override
     public final BaseImplementation.ApiMethodImpl zac(BaseImplementation.ApiMethodImpl apiMethodImpl) {
         throw new IllegalStateException("GoogleApiClient is not connected yet.");
     }
 
-    @Override // com.google.android.gms.common.api.internal.zaba
+    @Override
     public final boolean zad() {
         zaH();
         zaG(true);
@@ -279,11 +265,11 @@ public final class zaar implements zaba {
         return true;
     }
 
-    @Override // com.google.android.gms.common.api.internal.zaba
+    @Override
     public final void zae() {
     }
 
-    @Override // com.google.android.gms.common.api.internal.zaba
+    @Override
     public final void zaf(Bundle bundle) {
         if (zaI(1)) {
             if (bundle != null) {
@@ -295,7 +281,7 @@ public final class zaar implements zaba {
         }
     }
 
-    @Override // com.google.android.gms.common.api.internal.zaba
+    @Override
     public final void zag(ConnectionResult connectionResult, Api api, boolean z) {
         if (zaI(1)) {
             zal(connectionResult, api, z);
@@ -305,13 +291,12 @@ public final class zaar implements zaba {
         }
     }
 
-    @Override // com.google.android.gms.common.api.internal.zaba
+    @Override
     public final void zah(int i) {
         zao(new ConnectionResult(8, null));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zaj(com.google.android.gms.signin.internal.zak zakVar) {
+    final void zaj(com.google.android.gms.signin.internal.zak zakVar) {
         if (zaI(0)) {
             ConnectionResult zaa = zakVar.zaa();
             if (zaa.isSuccess()) {
@@ -339,8 +324,7 @@ public final class zaar implements zaba {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ Set zap() {
+    final Set zap() {
         ClientSettings clientSettings = this.zar;
         if (clientSettings == null) {
             return Collections.emptySet();
@@ -356,48 +340,39 @@ public final class zaar implements zaba {
         return hashSet;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ boolean zaq(int i) {
+    final boolean zaq(int i) {
         return zaI(0);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ zabd zar() {
+    final zabd zar() {
         return this.zaa;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ Lock zas() {
+    final Lock zas() {
         return this.zab;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ Context zat() {
+    final Context zat() {
         return this.zac;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ GoogleApiAvailabilityLight zau() {
+    final GoogleApiAvailabilityLight zau() {
         return this.zad;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ com.google.android.gms.signin.zae zav() {
+    final com.google.android.gms.signin.zae zav() {
         return this.zak;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ boolean zaw() {
+    final boolean zaw() {
         return this.zam;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ IAccountAccessor zax() {
+    final IAccountAccessor zax() {
         return this.zao;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ ClientSettings zay() {
+    final ClientSettings zay() {
         return this.zar;
     }
 }

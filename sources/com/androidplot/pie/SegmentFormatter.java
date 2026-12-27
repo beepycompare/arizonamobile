@@ -4,7 +4,6 @@ import android.content.Context;
 import android.graphics.Paint;
 import com.androidplot.ui.Formatter;
 import com.androidplot.ui.SeriesRenderer;
-/* loaded from: classes3.dex */
 public class SegmentFormatter extends Formatter<PieChart> {
     private static final int DEFAULT_EDGE_COLOR = -16777216;
     private static final float DEFAULT_EDGE_THICKNESS = 3.0f;
@@ -39,7 +38,7 @@ public class SegmentFormatter extends Formatter<PieChart> {
         getRadialEdgePaint().setAntiAlias(true);
         setLabelPaint(new Paint());
         getLabelPaint().setColor(-1);
-        getLabelPaint().setTextSize(DEFAULT_LABEL_FONT_SIZE);
+        getLabelPaint().setTextSize(18.0f);
         getLabelPaint().setAntiAlias(true);
         getLabelPaint().setTextAlign(Paint.Align.CENTER);
         setLabelMarkerPaint(new Paint());
@@ -68,7 +67,7 @@ public class SegmentFormatter extends Formatter<PieChart> {
         getRadialEdgePaint().setAntiAlias(true);
         setLabelPaint(new Paint());
         getLabelPaint().setColor(-1);
-        getLabelPaint().setTextSize(DEFAULT_LABEL_FONT_SIZE);
+        getLabelPaint().setTextSize(18.0f);
         getLabelPaint().setAntiAlias(true);
         getLabelPaint().setTextAlign(Paint.Align.CENTER);
         setLabelMarkerPaint(new Paint());
@@ -106,12 +105,12 @@ public class SegmentFormatter extends Formatter<PieChart> {
         getRadialEdgePaint().setColor(-16777216);
     }
 
-    @Override // com.androidplot.ui.Formatter
+    @Override
     public Class<? extends SeriesRenderer> getRendererClass() {
         return PieRenderer.class;
     }
 
-    @Override // com.androidplot.ui.Formatter
+    @Override
     public SeriesRenderer doGetRendererInstance(PieChart pieChart) {
         return new PieRenderer(pieChart);
     }

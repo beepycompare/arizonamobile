@@ -13,19 +13,16 @@ import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.channels.SendChannel;
 import kotlinx.coroutines.flow.Flow;
 import kotlinx.coroutines.flow.FlowCollector;
-/* compiled from: FlowExt.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 1, 0}, xi = 176)
 @DebugMetadata(c = "androidx.paging.FlowExtKt$combineWithoutBatching$2$1$1", f = "FlowExt.kt", i = {}, l = {132}, m = "invokeSuspend", n = {}, s = {}, v = 1)
-/* loaded from: classes3.dex */
 public final class FlowExtKt$combineWithoutBatching$2$1$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-    final /* synthetic */ SimpleProducerScope<R> $$this$simpleChannelFlow;
-    final /* synthetic */ Flow<Object> $flow;
-    final /* synthetic */ AtomicInteger $incompleteFlows;
-    final /* synthetic */ int $index;
-    final /* synthetic */ UnbatchedFlowCombiner<T1, T2> $unbatchedFlowCombiner;
+    final SimpleProducerScope<R> $$this$simpleChannelFlow;
+    final Flow<Object> $flow;
+    final AtomicInteger $incompleteFlows;
+    final int $index;
+    final UnbatchedFlowCombiner<T1, T2> $unbatchedFlowCombiner;
     int label;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public FlowExtKt$combineWithoutBatching$2$1$1(Flow<? extends Object> flow, AtomicInteger atomicInteger, SimpleProducerScope<R> simpleProducerScope, UnbatchedFlowCombiner<T1, T2> unbatchedFlowCombiner, int i, Continuation<? super FlowExtKt$combineWithoutBatching$2$1$1> continuation) {
         super(2, continuation);
         this.$flow = flow;
@@ -35,17 +32,17 @@ public final class FlowExtKt$combineWithoutBatching$2$1$1 extends SuspendLambda 
         this.$index = i;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         return new FlowExtKt$combineWithoutBatching$2$1$1(this.$flow, this.$incompleteFlows, this.$$this$simpleChannelFlow, this.$unbatchedFlowCombiner, this.$index, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
         return ((FlowExtKt$combineWithoutBatching$2$1$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         AtomicInteger atomicInteger;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
@@ -73,68 +70,77 @@ public final class FlowExtKt$combineWithoutBatching$2$1$1 extends SuspendLambda 
         }
     }
 
-    /* compiled from: FlowExt.kt */
     @Metadata(k = 3, mv = {2, 1, 0}, xi = 176)
-    /* renamed from: androidx.paging.FlowExtKt$combineWithoutBatching$2$1$1$1  reason: invalid class name */
-    /* loaded from: classes3.dex */
     public static final class AnonymousClass1<T> implements FlowCollector {
-        final /* synthetic */ int $index;
-        final /* synthetic */ UnbatchedFlowCombiner<T1, T2> $unbatchedFlowCombiner;
+        final int $index;
+        final UnbatchedFlowCombiner<T1, T2> $unbatchedFlowCombiner;
 
         public AnonymousClass1(UnbatchedFlowCombiner<T1, T2> unbatchedFlowCombiner, int i) {
             this.$unbatchedFlowCombiner = unbatchedFlowCombiner;
             this.$index = i;
         }
 
-        /* JADX WARN: Code restructure failed: missing block: B:17:0x0046, code lost:
-            if (r7.onNext(r5, r6, r0) == r1) goto L19;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:20:0x004f, code lost:
-            if (kotlinx.coroutines.YieldKt.yield(r0) != r1) goto L11;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:21:0x0051, code lost:
-            return r1;
-         */
-        /* JADX WARN: Removed duplicated region for block: B:10:0x0025  */
-        /* JADX WARN: Removed duplicated region for block: B:16:0x0039  */
-        @Override // kotlinx.coroutines.flow.FlowCollector
+        @Override
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        public final Object emit(Object obj, Continuation<? super Unit> continuation) {
-            FlowExtKt$combineWithoutBatching$2$1$1$1$emit$1 flowExtKt$combineWithoutBatching$2$1$1$1$emit$1;
-            int i;
-            if (continuation instanceof FlowExtKt$combineWithoutBatching$2$1$1$1$emit$1) {
-                flowExtKt$combineWithoutBatching$2$1$1$1$emit$1 = (FlowExtKt$combineWithoutBatching$2$1$1$1$emit$1) continuation;
-                if ((flowExtKt$combineWithoutBatching$2$1$1$1$emit$1.label & Integer.MIN_VALUE) != 0) {
-                    flowExtKt$combineWithoutBatching$2$1$1$1$emit$1.label -= Integer.MIN_VALUE;
-                    Object obj2 = flowExtKt$combineWithoutBatching$2$1$1$1$emit$1.result;
-                    Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                    i = flowExtKt$combineWithoutBatching$2$1$1$1$emit$1.label;
-                    if (i != 0) {
-                        ResultKt.throwOnFailure(obj2);
-                        UnbatchedFlowCombiner<T1, T2> unbatchedFlowCombiner = this.$unbatchedFlowCombiner;
-                        int i2 = this.$index;
-                        flowExtKt$combineWithoutBatching$2$1$1$1$emit$1.label = 1;
-                    } else if (i != 1) {
-                        if (i == 2) {
-                            ResultKt.throwOnFailure(obj2);
-                            return Unit.INSTANCE;
-                        }
-                        throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                    } else {
-                        ResultKt.throwOnFailure(obj2);
-                    }
-                    flowExtKt$combineWithoutBatching$2$1$1$1$emit$1.label = 2;
-                }
-            }
-            flowExtKt$combineWithoutBatching$2$1$1$1$emit$1 = new FlowExtKt$combineWithoutBatching$2$1$1$1$emit$1(this, continuation);
-            Object obj22 = flowExtKt$combineWithoutBatching$2$1$1$1$emit$1.result;
-            Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-            i = flowExtKt$combineWithoutBatching$2$1$1$1$emit$1.label;
-            if (i != 0) {
-            }
-            flowExtKt$combineWithoutBatching$2$1$1$1$emit$1.label = 2;
+        public final java.lang.Object emit(java.lang.Object r6, kotlin.coroutines.Continuation<? super kotlin.Unit> r7) {
+            /*
+                r5 = this;
+                boolean r0 = r7 instanceof androidx.paging.FlowExtKt$combineWithoutBatching$2$1$1$1$emit$1
+                if (r0 == 0) goto L14
+                r0 = r7
+                androidx.paging.FlowExtKt$combineWithoutBatching$2$1$1$1$emit$1 r0 = (androidx.paging.FlowExtKt$combineWithoutBatching$2$1$1$1$emit$1) r0
+                int r1 = r0.label
+                r2 = -2147483648(0xffffffff80000000, float:-0.0)
+                r1 = r1 & r2
+                if (r1 == 0) goto L14
+                int r7 = r0.label
+                int r7 = r7 - r2
+                r0.label = r7
+                goto L19
+            L14:
+                androidx.paging.FlowExtKt$combineWithoutBatching$2$1$1$1$emit$1 r0 = new androidx.paging.FlowExtKt$combineWithoutBatching$2$1$1$1$emit$1
+                r0.<init>(r5, r7)
+            L19:
+                java.lang.Object r7 = r0.result
+                java.lang.Object r1 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+                int r2 = r0.label
+                r3 = 2
+                r4 = 1
+                if (r2 == 0) goto L39
+                if (r2 == r4) goto L35
+                if (r2 != r3) goto L2d
+                kotlin.ResultKt.throwOnFailure(r7)
+                goto L52
+            L2d:
+                java.lang.IllegalStateException r5 = new java.lang.IllegalStateException
+                java.lang.String r6 = "call to 'resume' before 'invoke' with coroutine"
+                r5.<init>(r6)
+                throw r5
+            L35:
+                kotlin.ResultKt.throwOnFailure(r7)
+                goto L49
+            L39:
+                kotlin.ResultKt.throwOnFailure(r7)
+                androidx.paging.UnbatchedFlowCombiner<T1, T2> r7 = r5.$unbatchedFlowCombiner
+                int r5 = r5.$index
+                r0.label = r4
+                java.lang.Object r5 = r7.onNext(r5, r6, r0)
+                if (r5 != r1) goto L49
+                goto L51
+            L49:
+                r0.label = r3
+                java.lang.Object r5 = kotlinx.coroutines.YieldKt.yield(r0)
+                if (r5 != r1) goto L52
+            L51:
+                return r1
+            L52:
+                kotlin.Unit r5 = kotlin.Unit.INSTANCE
+                return r5
+            */
+            throw new UnsupportedOperationException("Method not decompiled: androidx.paging.FlowExtKt$combineWithoutBatching$2$1$1.AnonymousClass1.emit(java.lang.Object, kotlin.coroutines.Continuation):java.lang.Object");
         }
     }
 }

@@ -28,9 +28,7 @@ import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.Charsets;
 import kotlin.text.StringsKt;
-/* compiled from: LogcatHelper.kt */
 @Metadata(d1 = {"\u0000V\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\t\n\u0002\u0010 \n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0003\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0000\b\u0007\u0018\u0000 '2\u00020\u0001:\u0003%&'B\u0011\b\u0002\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u000e\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0002\u001a\u00020\u0003J\u0006\u0010\u0010\u001a\u00020\u000fJ\u000e\u0010\u0011\u001a\u00020\u000f2\u0006\u0010\u000e\u001a\u00020\u0012J\u0006\u0010\u0013\u001a\u00020\u000fJ\b\u0010\u0014\u001a\u00020\u000fH\u0002J\u0018\u0010\u0015\u001a\u00020\u000f2\u0006\u0010\u0016\u001a\u00020\f2\u0006\u0010\u0017\u001a\u00020\tH\u0002J\b\u0010\u0018\u001a\u00020\u000fH\u0002J\u0010\u0010\u0019\u001a\u00020\u000f2\u0006\u0010\u001a\u001a\u00020\fH\u0002J\u000e\u0010\u001b\u001a\b\u0012\u0004\u0012\u00020\f0\u001cH\u0002J\u0018\u0010\u001d\u001a\u00020\u000f2\u0006\u0010\u001e\u001a\u00020\u001f2\u0006\u0010 \u001a\u00020!H\u0002J\u0018\u0010\"\u001a\u00020\f2\u0006\u0010\u001e\u001a\u00020\u001f2\u0006\u0010 \u001a\u00020!H\u0002J\u0018\u0010#\u001a\u00020\u000f2\u0006\u0010\u0016\u001a\u00020\f2\u0006\u0010$\u001a\u00020\fH\u0002R\u0014\u0010\u0006\u001a\b\u0018\u00010\u0007R\u00020\u0000X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\n\u001a\b\u0012\u0004\u0012\u00020\f0\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u0001X\u0082\u0004¢\u0006\u0002\n\u0000Ê\u0001\f\b)\u0012\b\b*\u0012\u0004\b\u0003\u0010\u0000¨\u0006("}, d2 = {"Lcom/arizona/launcher/LogcatHelper;", "", "context", "Landroid/content/Context;", "<init>", "(Landroid/content/Context;)V", "mLogDumper", "Lcom/arizona/launcher/LogcatHelper$LogDumper;", "mPId", "", "recentLogLines", "Ljava/util/ArrayDeque;", "", "recentLogLinesLock", "init", "", TtmlNode.START, "clean", "", "flush", "cleanCrashLog", "cleanFile", "fileName", "maxSizeMb", "installCrashHandler", "recordRecentLine", "line", "getRecentLinesSnapshot", "", "writeCrashReport", "thread", "Ljava/lang/Thread;", "throwable", "", "buildCrashReport", "appendReport", "report", "LogDumper", "CrashFileUncaughtExceptionHandler", "Companion", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class LogcatHelper {
     private static final int CRASH_BUFFER_LINES = 100;
     private static final String CRASH_LOG_FILE_NAME = "crashes.log";
@@ -46,7 +44,7 @@ public final class LogcatHelper {
     public static final Companion Companion = new Companion(null);
     public static final int $stable = 8;
 
-    public /* synthetic */ LogcatHelper(Context context, DefaultConstructorMarker defaultConstructorMarker) {
+    public LogcatHelper(Context context, DefaultConstructorMarker defaultConstructorMarker) {
         this(context);
     }
 
@@ -76,29 +74,56 @@ public final class LogcatHelper {
         file.mkdirs();
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:16:0x001f, code lost:
-        if ((r0 != null ? r0.getState() : null) == java.lang.Thread.State.TERMINATED) goto L27;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
     public final synchronized void start() {
-        installCrashHandler();
-        LogDumper logDumper = this.mLogDumper;
-        if (logDumper == null || !logDumper.isAlive()) {
-            LogDumper logDumper2 = this.mLogDumper;
-            if (logDumper2 != null) {
-            }
-            this.mLogDumper = new LogDumper(this, String.valueOf(this.mPId));
-            try {
-                LogDumper logDumper3 = this.mLogDumper;
-                if (logDumper3 != null) {
-                    logDumper3.start();
-                }
-            } catch (IllegalThreadStateException e) {
-                e.printStackTrace();
-            }
-        }
+        /*
+            r2 = this;
+            monitor-enter(r2)
+            r2.installCrashHandler()     // Catch: java.lang.Throwable -> L3c
+            com.arizona.launcher.LogcatHelper$LogDumper r0 = r2.mLogDumper     // Catch: java.lang.Throwable -> L3c
+            if (r0 == 0) goto L11
+            boolean r0 = r0.isAlive()     // Catch: java.lang.Throwable -> L3c
+            r1 = 1
+            if (r0 != r1) goto L11
+            monitor-exit(r2)
+            return
+        L11:
+            com.arizona.launcher.LogcatHelper$LogDumper r0 = r2.mLogDumper     // Catch: java.lang.Throwable -> L3c
+            if (r0 == 0) goto L21
+            if (r0 == 0) goto L1c
+            java.lang.Thread$State r0 = r0.getState()     // Catch: java.lang.Throwable -> L3c
+            goto L1d
+        L1c:
+            r0 = 0
+        L1d:
+            java.lang.Thread$State r1 = java.lang.Thread.State.TERMINATED     // Catch: java.lang.Throwable -> L3c
+            if (r0 != r1) goto L2e
+        L21:
+            com.arizona.launcher.LogcatHelper$LogDumper r0 = new com.arizona.launcher.LogcatHelper$LogDumper     // Catch: java.lang.Throwable -> L3c
+            int r1 = r2.mPId     // Catch: java.lang.Throwable -> L3c
+            java.lang.String r1 = java.lang.String.valueOf(r1)     // Catch: java.lang.Throwable -> L3c
+            r0.<init>(r2, r1)     // Catch: java.lang.Throwable -> L3c
+            r2.mLogDumper = r0     // Catch: java.lang.Throwable -> L3c
+        L2e:
+            com.arizona.launcher.LogcatHelper$LogDumper r0 = r2.mLogDumper     // Catch: java.lang.IllegalThreadStateException -> L36 java.lang.Throwable -> L3c
+            if (r0 == 0) goto L3a
+            r0.start()     // Catch: java.lang.IllegalThreadStateException -> L36 java.lang.Throwable -> L3c
+            goto L3a
+        L36:
+            r0 = move-exception
+            r0.printStackTrace()     // Catch: java.lang.Throwable -> L3c
+        L3a:
+            monitor-exit(r2)
+            return
+        L3c:
+            r0 = move-exception
+            monitor-exit(r2)     // Catch: java.lang.Throwable -> L3c
+            throw r0
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.arizona.launcher.LogcatHelper.start():void");
     }
 
     public final void clean(boolean z) {
@@ -135,7 +160,6 @@ public final class LogcatHelper {
         Thread.setDefaultUncaughtExceptionHandler(new CrashFileUncaughtExceptionHandler(defaultUncaughtExceptionHandler));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void recordRecentLine(String str) {
         synchronized (this.recentLogLinesLock) {
             if (this.recentLogLines.size() == 100) {
@@ -154,7 +178,6 @@ public final class LogcatHelper {
         return list;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void writeCrashReport(Thread thread, Throwable th) {
         cleanCrashLog();
         flush();
@@ -218,17 +241,14 @@ public final class LogcatHelper {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: LogcatHelper.kt */
     @Metadata(d1 = {"\u0000:\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0003\b\u0082\u0004\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\b\u0010\u0011\u001a\u00020\u0012H\u0016J\u0006\u0010\u0013\u001a\u00020\u0012J\b\u0010\u0014\u001a\u00020\u0012H\u0016R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u0006\u001a\u0004\u0018\u00010\u0007X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u000b\u001a\u0004\u0018\u00010\fX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\r\u001a\u0004\u0018\u00010\u000eX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0010X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0015"}, d2 = {"Lcom/arizona/launcher/LogcatHelper$LogDumper;", "Ljava/lang/Thread;", "mPID", "", "<init>", "(Lcom/arizona/launcher/LogcatHelper;Ljava/lang/String;)V", "logcatProc", "Ljava/lang/Process;", "mRunning", "", "command", "out", "Ljava/io/FileOutputStream;", "writer", "Ljava/io/BufferedWriter;", "writerLock", "", TtmlNode.START, "", "flush", "run", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public final class LogDumper extends Thread {
+    private final class LogDumper extends Thread {
         private final String command;
         private Process logcatProc;
         private final String mPID;
         private boolean mRunning;
         private FileOutputStream out;
-        final /* synthetic */ LogcatHelper this$0;
+        final LogcatHelper this$0;
         private BufferedWriter writer;
         private final Object writerLock;
 
@@ -249,7 +269,7 @@ public final class LogcatHelper {
             }
         }
 
-        @Override // java.lang.Thread
+        @Override
         public void start() {
             super.start();
             this.mRunning = true;
@@ -269,7 +289,7 @@ public final class LogcatHelper {
             }
         }
 
-        @Override // java.lang.Thread, java.lang.Runnable
+        @Override
         public void run() {
             String readLine;
             try {
@@ -401,18 +421,15 @@ public final class LogcatHelper {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: LogcatHelper.kt */
     @Metadata(d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0003\n\u0000\b\u0082\u0004\u0018\u00002\u00020\u0001B\u0011\u0012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0001¢\u0006\u0004\b\u0003\u0010\u0004J\u0018\u0010\u0005\u001a\u00020\u00062\u0006\u0010\u0007\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\nH\u0016R\u0010\u0010\u0002\u001a\u0004\u0018\u00010\u0001X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u000b"}, d2 = {"Lcom/arizona/launcher/LogcatHelper$CrashFileUncaughtExceptionHandler;", "Ljava/lang/Thread$UncaughtExceptionHandler;", "delegate", "<init>", "(Lcom/arizona/launcher/LogcatHelper;Ljava/lang/Thread$UncaughtExceptionHandler;)V", "uncaughtException", "", "thread", "Ljava/lang/Thread;", "throwable", "", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public final class CrashFileUncaughtExceptionHandler implements Thread.UncaughtExceptionHandler {
+    private final class CrashFileUncaughtExceptionHandler implements Thread.UncaughtExceptionHandler {
         private final Thread.UncaughtExceptionHandler delegate;
 
         public CrashFileUncaughtExceptionHandler(Thread.UncaughtExceptionHandler uncaughtExceptionHandler) {
             this.delegate = uncaughtExceptionHandler;
         }
 
-        @Override // java.lang.Thread.UncaughtExceptionHandler
+        @Override
         public void uncaughtException(Thread thread, Throwable throwable) {
             Intrinsics.checkNotNullParameter(thread, "thread");
             Intrinsics.checkNotNullParameter(throwable, "throwable");
@@ -435,11 +452,9 @@ public final class LogcatHelper {
         }
     }
 
-    /* compiled from: LogcatHelper.kt */
     @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0010\u0010\u000e\u001a\u0004\u0018\u00010\f2\u0006\u0010\u000f\u001a\u00020\u0010R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\bX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\bX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u0010\u0010\u000b\u001a\u0004\u0018\u00010\fX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\r\u001a\u0004\u0018\u00010\u0005X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\u0011"}, d2 = {"Lcom/arizona/launcher/LogcatHelper$Companion;", "", "<init>", "()V", "MAIN_LOG_FILE_NAME", "", "CRASH_LOG_FILE_NAME", "CRASH_BUFFER_LINES", "", "MAX_LOG_LINE_CHARS", "CRASH_SECTION_DIVIDER", "INSTANCE", "Lcom/arizona/launcher/LogcatHelper;", "PATH_LOGCAT", "getInstance", "context", "Landroid/content/Context;", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

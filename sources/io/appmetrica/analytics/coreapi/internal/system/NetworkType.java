@@ -3,10 +3,7 @@ package io.appmetrica.analytics.coreapi.internal.system;
 import kotlin.Metadata;
 import kotlin.enums.EnumEntries;
 import kotlin.enums.EnumEntriesKt;
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
 @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\b\u000f\b\u0086\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001j\u0002\b\u0002j\u0002\b\u0003j\u0002\b\u0004j\u0002\b\u0005j\u0002\b\u0006j\u0002\b\u0007j\u0002\b\bj\u0002\b\tj\u0002\b\nj\u0002\b\u000bj\u0002\b\fj\u0002\b\rj\u0002\b\u000ej\u0002\b\u000f¨\u0006\u0010"}, d2 = {"Lio/appmetrica/analytics/coreapi/internal/system/NetworkType;", "", "WIFI", "CELL", "ETHERNET", "BLUETOOTH", "VPN", "LOWPAN", "WIFI_AWARE", "MOBILE_DUN", "MOBILE_HIPRI", "MOBILE_MMS", "MOBILE_SUPL", "WIMAX", "OFFLINE", "UNDEFINED", "core-api_release"}, k = 1, mv = {1, 9, 0})
-/* loaded from: classes5.dex */
 public final class NetworkType {
     public static final NetworkType BLUETOOTH;
     public static final NetworkType CELL;
@@ -22,10 +19,8 @@ public final class NetworkType {
     public static final NetworkType WIFI;
     public static final NetworkType WIFI_AWARE;
     public static final NetworkType WIMAX;
-
-    /* renamed from: a  reason: collision with root package name */
-    private static final /* synthetic */ NetworkType[] f339a;
-    private static final /* synthetic */ EnumEntries b;
+    private static final NetworkType[] f338a;
+    private static final EnumEntries b;
 
     static {
         NetworkType networkType = new NetworkType("WIFI", 0);
@@ -57,7 +52,7 @@ public final class NetworkType {
         NetworkType networkType14 = new NetworkType("UNDEFINED", 13);
         UNDEFINED = networkType14;
         NetworkType[] networkTypeArr = {networkType, networkType2, networkType3, networkType4, networkType5, networkType6, networkType7, networkType8, networkType9, networkType10, networkType11, networkType12, networkType13, networkType14};
-        f339a = networkTypeArr;
+        f338a = networkTypeArr;
         b = EnumEntriesKt.enumEntries(networkTypeArr);
     }
 
@@ -73,6 +68,6 @@ public final class NetworkType {
     }
 
     public static NetworkType[] values() {
-        return (NetworkType[]) f339a.clone();
+        return (NetworkType[]) f338a.clone();
     }
 }

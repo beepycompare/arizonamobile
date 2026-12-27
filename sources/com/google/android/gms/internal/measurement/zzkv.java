@@ -8,18 +8,14 @@ import com.google.common.util.concurrent.Futures;
 import com.google.common.util.concurrent.SettableFuture;
 import java.util.concurrent.Executor;
 import java.util.concurrent.atomic.AtomicBoolean;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
-public final class zzkv extends BroadcastReceiver {
-    final /* synthetic */ AtomicBoolean zza;
-    final /* synthetic */ Context zzb;
-    final /* synthetic */ SettableFuture zzc;
-    final /* synthetic */ AsyncCallable zzd;
-    final /* synthetic */ Executor zze;
+final class zzkv extends BroadcastReceiver {
+    final AtomicBoolean zza;
+    final Context zzb;
+    final SettableFuture zzc;
+    final AsyncCallable zzd;
+    final Executor zze;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzkv(AtomicBoolean atomicBoolean, Context context, SettableFuture settableFuture, AsyncCallable asyncCallable, Executor executor) {
+    zzkv(AtomicBoolean atomicBoolean, Context context, SettableFuture settableFuture, AsyncCallable asyncCallable, Executor executor) {
         this.zza = atomicBoolean;
         this.zzb = context;
         this.zzc = settableFuture;
@@ -27,7 +23,7 @@ public final class zzkv extends BroadcastReceiver {
         this.zze = executor;
     }
 
-    @Override // android.content.BroadcastReceiver
+    @Override
     public final void onReceive(Context context, Intent intent) {
         if (this.zza.compareAndSet(false, true)) {
             zzky.zzh(this.zzb, this);

@@ -13,7 +13,6 @@ import java.util.Queue;
 import java.util.concurrent.atomic.AtomicLong;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class QueueDrainHelper {
     static final long COMPLETED_MASK = Long.MIN_VALUE;
     static final long REQUESTED_MASK = Long.MAX_VALUE;
@@ -99,48 +98,58 @@ public final class QueueDrainHelper {
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:14:0x002e, code lost:
-        r1 = r8.leave(-r1);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:15:0x0033, code lost:
-        if (r1 != 0) goto L14;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:23:?, code lost:
-        return;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static <T, U> void drainLoop(SimplePlainQueue<T> simplePlainQueue, Observer<? super U> observer, boolean z, Disposable disposable, ObservableQueueDrain<T, U> observableQueueDrain) {
-        int i = 1;
-        while (true) {
-            SimplePlainQueue<T> simplePlainQueue2 = simplePlainQueue;
-            Observer<? super U> observer2 = observer;
-            boolean z2 = z;
-            Disposable disposable2 = disposable;
-            ObservableQueueDrain<T, U> observableQueueDrain2 = observableQueueDrain;
-            if (checkTerminated(observableQueueDrain.done(), simplePlainQueue.isEmpty(), observer2, z2, simplePlainQueue2, disposable2, observableQueueDrain2)) {
-                return;
-            }
-            while (true) {
-                boolean done = observableQueueDrain2.done();
-                T poll = simplePlainQueue2.poll();
-                boolean z3 = poll == null;
-                boolean z4 = z3;
-                if (checkTerminated(done, z3, observer2, z2, simplePlainQueue2, disposable2, observableQueueDrain2)) {
-                    return;
-                }
-                if (z4) {
-                    break;
-                }
-                observableQueueDrain2.accept(observer2, poll);
-            }
-            observer = observer2;
-            z = z2;
-            simplePlainQueue = simplePlainQueue2;
-            disposable = disposable2;
-            observableQueueDrain = observableQueueDrain2;
-        }
+    public static <T, U> void drainLoop(io.reactivex.internal.fuseable.SimplePlainQueue<T> r9, io.reactivex.Observer<? super U> r10, boolean r11, io.reactivex.disposables.Disposable r12, io.reactivex.internal.util.ObservableQueueDrain<T, U> r13) {
+        /*
+            r0 = 1
+            r1 = r0
+        L2:
+            boolean r2 = r13.done()
+            boolean r3 = r9.isEmpty()
+            r6 = r9
+            r4 = r10
+            r5 = r11
+            r7 = r12
+            r8 = r13
+            boolean r9 = checkTerminated(r2, r3, r4, r5, r6, r7, r8)
+            if (r9 == 0) goto L16
+            goto L35
+        L16:
+            boolean r2 = r8.done()
+            java.lang.Object r9 = r6.poll()
+            if (r9 != 0) goto L22
+            r3 = r0
+            goto L24
+        L22:
+            r10 = 0
+            r3 = r10
+        L24:
+            boolean r10 = checkTerminated(r2, r3, r4, r5, r6, r7, r8)
+            r11 = r3
+            if (r10 == 0) goto L2c
+            goto L35
+        L2c:
+            if (r11 == 0) goto L3c
+            int r9 = -r1
+            int r1 = r8.leave(r9)
+            if (r1 != 0) goto L36
+        L35:
+            return
+        L36:
+            r10 = r4
+            r11 = r5
+            r9 = r6
+            r12 = r7
+            r13 = r8
+            goto L2
+        L3c:
+            r8.accept(r4, r9)
+            goto L16
+        */
+        throw new UnsupportedOperationException("Method not decompiled: io.reactivex.internal.util.QueueDrainHelper.drainLoop(io.reactivex.internal.fuseable.SimplePlainQueue, io.reactivex.Observer, boolean, io.reactivex.disposables.Disposable, io.reactivex.internal.util.ObservableQueueDrain):void");
     }
 
     public static <T, U> boolean checkTerminated(boolean z, boolean z2, Observer<?> observer, boolean z3, SimpleQueue<?> simpleQueue, Disposable disposable, ObservableQueueDrain<T, U> observableQueueDrain) {

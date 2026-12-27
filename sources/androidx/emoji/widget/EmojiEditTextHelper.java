@@ -5,7 +5,6 @@ import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputConnection;
 import android.widget.EditText;
 import androidx.core.util.Preconditions;
-/* loaded from: classes2.dex */
 public final class EmojiEditTextHelper {
     private final EditText mEditText;
     private final EmojiTextWatcher mTextWatcher;
@@ -43,14 +42,12 @@ public final class EmojiEditTextHelper {
         return inputConnection instanceof EmojiInputConnection ? inputConnection : new EmojiInputConnection(this.mEditText, inputConnection, editorInfo);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setEmojiReplaceStrategy(int i) {
+    void setEmojiReplaceStrategy(int i) {
         this.mEmojiReplaceStrategy = i;
         this.mTextWatcher.setEmojiReplaceStrategy(i);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getEmojiReplaceStrategy() {
+    int getEmojiReplaceStrategy() {
         return this.mEmojiReplaceStrategy;
     }
 }

@@ -9,7 +9,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-/* loaded from: classes6.dex */
 public final class CinemaEffectPageBinding implements ViewBinding {
     public final ConstraintLayout cinemaEffectBottomShield;
     public final ConstraintLayout cinemaEffectPage;
@@ -29,7 +28,7 @@ public final class CinemaEffectPageBinding implements ViewBinding {
         this.cinemaEffectTopShield = cinemaEffectTopShield;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

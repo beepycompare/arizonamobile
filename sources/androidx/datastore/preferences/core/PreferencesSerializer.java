@@ -18,18 +18,14 @@ import kotlin.coroutines.Continuation;
 import kotlin.jvm.internal.Intrinsics;
 import okio.BufferedSink;
 import okio.BufferedSource;
-/* compiled from: PreferencesSerializer.jvmAndroid.kt */
 @Metadata(d1 = {"\u0000D\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\bÆ\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0003\u0010\u0004J\u0016\u0010\n\u001a\u00020\u00022\u0006\u0010\u000b\u001a\u00020\fH\u0096@¢\u0006\u0002\u0010\rJ\u001e\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\u00022\u0006\u0010\u0011\u001a\u00020\u0012H\u0096@¢\u0006\u0002\u0010\u0013J\u0010\u0010\u0014\u001a\u00020\u00152\u0006\u0010\u0016\u001a\u00020\u0017H\u0002J \u0010\u0018\u001a\u00020\u000f2\u0006\u0010\u0019\u001a\u00020\u00062\u0006\u0010\u0016\u001a\u00020\u00152\u0006\u0010\u001a\u001a\u00020\u001bH\u0002R\u000e\u0010\u0005\u001a\u00020\u0006X\u0080T¢\u0006\u0002\n\u0000R\u0014\u0010\u0007\u001a\u00020\u00028VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\b\u0010\t¨\u0006\u001c"}, d2 = {"Landroidx/datastore/preferences/core/PreferencesSerializer;", "Landroidx/datastore/core/okio/OkioSerializer;", "Landroidx/datastore/preferences/core/Preferences;", "<init>", "()V", "fileExtension", "", "defaultValue", "getDefaultValue", "()Landroidx/datastore/preferences/core/Preferences;", "readFrom", "source", "Lokio/BufferedSource;", "(Lokio/BufferedSource;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "writeTo", "", "t", "sink", "Lokio/BufferedSink;", "(Landroidx/datastore/preferences/core/Preferences;Lokio/BufferedSink;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "getValueProto", "Landroidx/datastore/preferences/PreferencesProto$Value;", "value", "", "addProtoEntryToPreferences", "name", "mutablePreferences", "Landroidx/datastore/preferences/core/MutablePreferences;", "datastore-preferences-core"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class PreferencesSerializer implements OkioSerializer<Preferences> {
     public static final PreferencesSerializer INSTANCE = new PreferencesSerializer();
     public static final String fileExtension = "preferences_pb";
 
-    /* compiled from: PreferencesSerializer.jvmAndroid.kt */
     @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes2.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
 
         static {
             int[] iArr = new int[PreferencesProto.Value.ValueCase.values().length];
@@ -76,18 +72,17 @@ public final class PreferencesSerializer implements OkioSerializer<Preferences> 
     private PreferencesSerializer() {
     }
 
-    @Override // androidx.datastore.core.okio.OkioSerializer
-    public /* bridge */ /* synthetic */ Object writeTo(Preferences preferences, BufferedSink bufferedSink, Continuation continuation) {
+    @Override
+    public Object writeTo(Preferences preferences, BufferedSink bufferedSink, Continuation continuation) {
         return writeTo2(preferences, bufferedSink, (Continuation<? super Unit>) continuation);
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // androidx.datastore.core.okio.OkioSerializer
+    @Override
     public Preferences getDefaultValue() {
         return PreferencesFactory.createEmpty();
     }
 
-    @Override // androidx.datastore.core.okio.OkioSerializer
+    @Override
     public Object readFrom(BufferedSource bufferedSource, Continuation<? super Preferences> continuation) throws IOException, CorruptionException {
         PreferencesProto.PreferenceMap readFrom = PreferencesMapCompat.Companion.readFrom(bufferedSource.inputStream());
         MutablePreferences createMutable = PreferencesFactory.createMutable(new Preferences.Pair[0]);
@@ -104,7 +99,6 @@ public final class PreferencesSerializer implements OkioSerializer<Preferences> 
         return createMutable.toPreferences();
     }
 
-    /* renamed from: writeTo  reason: avoid collision after fix types in other method */
     public Object writeTo2(Preferences preferences, BufferedSink bufferedSink, Continuation<? super Unit> continuation) throws IOException, CorruptionException {
         Map<Preferences.Key<?>, Object> asMap = preferences.asMap();
         PreferencesProto.PreferenceMap.Builder newBuilder = PreferencesProto.PreferenceMap.newBuilder();

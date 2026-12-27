@@ -20,7 +20,6 @@ import com.google.android.material.shape.Shapeable;
 import java.lang.ref.WeakReference;
 import java.util.List;
 import java.util.Map;
-/* loaded from: classes4.dex */
 public class MaterialContainerTransformSharedElementCallback extends SharedElementCallback {
     private static WeakReference<View> capturedSharedElement;
     private Rect returnEndBounds;
@@ -29,14 +28,12 @@ public class MaterialContainerTransformSharedElementCallback extends SharedEleme
     private boolean sharedElementReenterTransitionEnabled = false;
     private ShapeProvider shapeProvider = new ShapeableViewShapeProvider();
 
-    /* loaded from: classes4.dex */
     public interface ShapeProvider {
         ShapeAppearanceModel provideShape(View view);
     }
 
-    /* loaded from: classes4.dex */
     public static class ShapeableViewShapeProvider implements ShapeProvider {
-        @Override // com.google.android.material.transition.platform.MaterialContainerTransformSharedElementCallback.ShapeProvider
+        @Override
         public ShapeAppearanceModel provideShape(View view) {
             if (view instanceof Shapeable) {
                 return ((Shapeable) view).getShapeAppearanceModel();
@@ -45,13 +42,13 @@ public class MaterialContainerTransformSharedElementCallback extends SharedEleme
         }
     }
 
-    @Override // android.app.SharedElementCallback
+    @Override
     public Parcelable onCaptureSharedElementSnapshot(View view, Matrix matrix, RectF rectF) {
         capturedSharedElement = new WeakReference<>(view);
         return super.onCaptureSharedElementSnapshot(view, matrix, rectF);
     }
 
-    @Override // android.app.SharedElementCallback
+    @Override
     public View onCreateSnapshotView(Context context, Parcelable parcelable) {
         WeakReference<View> weakReference;
         View view;
@@ -63,7 +60,7 @@ public class MaterialContainerTransformSharedElementCallback extends SharedEleme
         return onCreateSnapshotView;
     }
 
-    @Override // android.app.SharedElementCallback
+    @Override
     public void onMapSharedElements(List<String> list, Map<String, View> map) {
         View view;
         Activity activity;
@@ -78,7 +75,7 @@ public class MaterialContainerTransformSharedElementCallback extends SharedEleme
         }
     }
 
-    @Override // android.app.SharedElementCallback
+    @Override
     public void onSharedElementStart(List<String> list, List<View> list2, List<View> list3) {
         if (!list2.isEmpty() && !list3.isEmpty()) {
             list2.get(0).setTag(R.id.mtrl_motion_snapshot_view, list3.get(0));
@@ -91,7 +88,7 @@ public class MaterialContainerTransformSharedElementCallback extends SharedEleme
         view.layout(this.returnEndBounds.left, this.returnEndBounds.top, this.returnEndBounds.right, this.returnEndBounds.bottom);
     }
 
-    @Override // android.app.SharedElementCallback
+    @Override
     public void onSharedElementEnd(List<String> list, List<View> list2, List<View> list3) {
         if (!list2.isEmpty() && (list2.get(0).getTag(R.id.mtrl_motion_snapshot_view) instanceof View)) {
             list2.get(0).setTag(R.id.mtrl_motion_snapshot_view, null);
@@ -135,13 +132,13 @@ public class MaterialContainerTransformSharedElementCallback extends SharedEleme
             }
             if (this.transparentWindowBackgroundEnabled) {
                 updateBackgroundFadeDuration(window, materialContainerTransform);
-                materialContainerTransform.addListener(new TransitionListenerAdapter() { // from class: com.google.android.material.transition.platform.MaterialContainerTransformSharedElementCallback.1
-                    @Override // com.google.android.material.transition.platform.TransitionListenerAdapter, android.transition.Transition.TransitionListener
+                materialContainerTransform.addListener(new TransitionListenerAdapter() {
+                    @Override
                     public void onTransitionStart(Transition transition) {
                         MaterialContainerTransformSharedElementCallback.removeWindowBackground(window);
                     }
 
-                    @Override // com.google.android.material.transition.platform.TransitionListenerAdapter, android.transition.Transition.TransitionListener
+                    @Override
                     public void onTransitionEnd(Transition transition) {
                         MaterialContainerTransformSharedElementCallback.restoreWindowBackground(window);
                     }
@@ -155,8 +152,8 @@ public class MaterialContainerTransformSharedElementCallback extends SharedEleme
         if (sharedElementReturnTransition instanceof MaterialContainerTransform) {
             MaterialContainerTransform materialContainerTransform = (MaterialContainerTransform) sharedElementReturnTransition;
             materialContainerTransform.setHoldAtEndEnabled(true);
-            materialContainerTransform.addListener(new TransitionListenerAdapter() { // from class: com.google.android.material.transition.platform.MaterialContainerTransformSharedElementCallback.2
-                @Override // com.google.android.material.transition.platform.TransitionListenerAdapter, android.transition.Transition.TransitionListener
+            materialContainerTransform.addListener(new TransitionListenerAdapter() {
+                @Override
                 public void onTransitionEnd(Transition transition) {
                     View view;
                     if (MaterialContainerTransformSharedElementCallback.capturedSharedElement != null && (view = (View) MaterialContainerTransformSharedElementCallback.capturedSharedElement.get()) != null) {
@@ -169,8 +166,8 @@ public class MaterialContainerTransformSharedElementCallback extends SharedEleme
             });
             if (this.transparentWindowBackgroundEnabled) {
                 updateBackgroundFadeDuration(window, materialContainerTransform);
-                materialContainerTransform.addListener(new TransitionListenerAdapter() { // from class: com.google.android.material.transition.platform.MaterialContainerTransformSharedElementCallback.3
-                    @Override // com.google.android.material.transition.platform.TransitionListenerAdapter, android.transition.Transition.TransitionListener
+                materialContainerTransform.addListener(new TransitionListenerAdapter() {
+                    @Override
                     public void onTransitionStart(Transition transition) {
                         MaterialContainerTransformSharedElementCallback.removeWindowBackground(window);
                     }
@@ -179,7 +176,6 @@ public class MaterialContainerTransformSharedElementCallback extends SharedEleme
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static void removeWindowBackground(Window window) {
         Drawable windowBackground = getWindowBackground(window);
         if (windowBackground == null) {
@@ -188,7 +184,6 @@ public class MaterialContainerTransformSharedElementCallback extends SharedEleme
         windowBackground.mutate().setColorFilter(BlendModeColorFilterCompat.createBlendModeColorFilterCompat(0, BlendModeCompat.CLEAR));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static void restoreWindowBackground(Window window) {
         Drawable windowBackground = getWindowBackground(window);
         if (windowBackground == null) {

@@ -2,25 +2,22 @@ package com.google.android.gms.common.data;
 
 import android.os.Bundle;
 import java.util.Iterator;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public abstract class AbstractDataBuffer<T> implements DataBuffer<T> {
     protected final DataHolder mDataHolder;
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public AbstractDataBuffer(DataHolder dataHolder) {
+    protected AbstractDataBuffer(DataHolder dataHolder) {
         this.mDataHolder = dataHolder;
     }
 
-    @Override // com.google.android.gms.common.data.DataBuffer, java.io.Closeable, java.lang.AutoCloseable
+    @Override
     public final void close() {
         release();
     }
 
-    @Override // com.google.android.gms.common.data.DataBuffer
+    @Override
     public abstract T get(int i);
 
-    @Override // com.google.android.gms.common.data.DataBuffer
+    @Override
     public int getCount() {
         DataHolder dataHolder = this.mDataHolder;
         if (dataHolder == null) {
@@ -29,7 +26,7 @@ public abstract class AbstractDataBuffer<T> implements DataBuffer<T> {
         return dataHolder.getCount();
     }
 
-    @Override // com.google.android.gms.common.data.DataBuffer
+    @Override
     public final Bundle getMetadata() {
         DataHolder dataHolder = this.mDataHolder;
         if (dataHolder == null) {
@@ -38,19 +35,19 @@ public abstract class AbstractDataBuffer<T> implements DataBuffer<T> {
         return dataHolder.getMetadata();
     }
 
-    @Override // com.google.android.gms.common.data.DataBuffer
+    @Override
     @Deprecated
     public boolean isClosed() {
         DataHolder dataHolder = this.mDataHolder;
         return dataHolder == null || dataHolder.isClosed();
     }
 
-    @Override // com.google.android.gms.common.data.DataBuffer, java.lang.Iterable
+    @Override
     public Iterator<T> iterator() {
         return new DataBufferIterator(this);
     }
 
-    @Override // com.google.android.gms.common.data.DataBuffer, com.google.android.gms.common.api.Releasable
+    @Override
     public void release() {
         DataHolder dataHolder = this.mDataHolder;
         if (dataHolder != null) {
@@ -58,7 +55,7 @@ public abstract class AbstractDataBuffer<T> implements DataBuffer<T> {
         }
     }
 
-    @Override // com.google.android.gms.common.data.DataBuffer
+    @Override
     public Iterator<T> singleRefIterator() {
         return new SingleRefDataBufferIterator(this);
     }

@@ -5,7 +5,6 @@ import java.io.FilterOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class HashingOutputStream extends FilterOutputStream {
     private final Hasher hasher;
 
@@ -14,13 +13,13 @@ public final class HashingOutputStream extends FilterOutputStream {
         this.hasher = (Hasher) Preconditions.checkNotNull(hashFunction.newHasher());
     }
 
-    @Override // java.io.FilterOutputStream, java.io.OutputStream
+    @Override
     public void write(int b) throws IOException {
         this.hasher.putByte((byte) b);
         this.out.write(b);
     }
 
-    @Override // java.io.FilterOutputStream, java.io.OutputStream
+    @Override
     public void write(byte[] bytes, int off, int len) throws IOException {
         this.hasher.putBytes(bytes, off, len);
         this.out.write(bytes, off, len);
@@ -30,7 +29,7 @@ public final class HashingOutputStream extends FilterOutputStream {
         return this.hasher.hash();
     }
 
-    @Override // java.io.FilterOutputStream, java.io.OutputStream, java.io.Closeable, java.lang.AutoCloseable
+    @Override
     public void close() throws IOException {
         this.out.close();
     }

@@ -7,7 +7,6 @@ import io.reactivex.internal.functions.ObjectHelper;
 import io.reactivex.internal.observers.DeferredScalarDisposable;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
-/* loaded from: classes5.dex */
 public final class ObservableFromFuture<T> extends Observable<T> {
     final Future<? extends T> future;
     final long timeout;
@@ -19,8 +18,7 @@ public final class ObservableFromFuture<T> extends Observable<T> {
         this.unit = timeUnit;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // io.reactivex.Observable
+    @Override
     public void subscribeActual(Observer<? super T> observer) {
         DeferredScalarDisposable deferredScalarDisposable = new DeferredScalarDisposable(observer);
         observer.onSubscribe(deferredScalarDisposable);

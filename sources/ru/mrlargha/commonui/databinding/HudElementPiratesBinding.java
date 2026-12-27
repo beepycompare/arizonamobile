@@ -10,7 +10,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-/* loaded from: classes6.dex */
 public final class HudElementPiratesBinding implements ViewBinding {
     public final ImageView ivBg;
     public final ImageView ivImage;
@@ -32,7 +31,7 @@ public final class HudElementPiratesBinding implements ViewBinding {
         this.tvTitle = tvTitle;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

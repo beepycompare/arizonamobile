@@ -26,7 +26,6 @@ import com.airbnb.lottie.utils.Utils;
 import com.airbnb.lottie.value.LottieValueCallback;
 import java.util.ArrayList;
 import java.util.List;
-/* loaded from: classes3.dex */
 public abstract class BaseStrokeContent implements BaseKeyframeAnimation.AnimationListener, KeyPathElementContent, DrawingContent {
     private BaseKeyframeAnimation<Float, Float> blurAnimation;
     float blurMaskFilterRadius;
@@ -45,8 +44,7 @@ public abstract class BaseStrokeContent implements BaseKeyframeAnimation.Animati
     private final RectF rect = new RectF();
     private final List<PathGroup> pathGroups = new ArrayList();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public BaseStrokeContent(LottieDrawable lottieDrawable, BaseLayer baseLayer, Paint.Cap cap, Paint.Join join, float f, AnimatableIntegerValue animatableIntegerValue, AnimatableFloatValue animatableFloatValue, List<AnimatableFloatValue> list, AnimatableFloatValue animatableFloatValue2) {
+    BaseStrokeContent(LottieDrawable lottieDrawable, BaseLayer baseLayer, Paint.Cap cap, Paint.Join join, float f, AnimatableIntegerValue animatableIntegerValue, AnimatableFloatValue animatableFloatValue, List<AnimatableFloatValue> list, AnimatableFloatValue animatableFloatValue2) {
         LPaint lPaint = new LPaint(1);
         this.paint = lPaint;
         this.blurMaskFilterRadius = 0.0f;
@@ -94,12 +92,12 @@ public abstract class BaseStrokeContent implements BaseKeyframeAnimation.Animati
         }
     }
 
-    @Override // com.airbnb.lottie.animation.keyframe.BaseKeyframeAnimation.AnimationListener
+    @Override
     public void onValueChanged() {
         this.lottieDrawable.invalidateSelf();
     }
 
-    @Override // com.airbnb.lottie.animation.content.Content
+    @Override
     public void setContents(List<Content> list, List<Content> list2) {
         TrimPathContent trimPathContent = null;
         for (int size = list.size() - 1; size >= 0; size--) {
@@ -139,7 +137,7 @@ public abstract class BaseStrokeContent implements BaseKeyframeAnimation.Animati
         }
     }
 
-    @Override // com.airbnb.lottie.animation.content.DrawingContent
+    @Override
     public void draw(Canvas canvas, Matrix matrix, int i, DropShadow dropShadow) {
         if (L.isTraceEnabled()) {
             L.beginSection("StrokeContent#draw");
@@ -272,7 +270,7 @@ public abstract class BaseStrokeContent implements BaseKeyframeAnimation.Animati
         }
     }
 
-    @Override // com.airbnb.lottie.animation.content.DrawingContent
+    @Override
     public void getBounds(RectF rectF, Matrix matrix, boolean z) {
         if (L.isTraceEnabled()) {
             L.beginSection("StrokeContent#getBounds");
@@ -326,12 +324,12 @@ public abstract class BaseStrokeContent implements BaseKeyframeAnimation.Animati
         }
     }
 
-    @Override // com.airbnb.lottie.model.KeyPathElement
+    @Override
     public void resolveKeyPath(KeyPath keyPath, int i, List<KeyPath> list, KeyPath keyPath2) {
         MiscUtils.resolveKeyPath(keyPath, i, list, keyPath2, this);
     }
 
-    @Override // com.airbnb.lottie.model.KeyPathElement
+    @Override
     public <T> void addValueCallback(T t, LottieValueCallback<T> lottieValueCallback) {
         if (t == LottieProperty.OPACITY) {
             this.opacityAnimation.setValueCallback(lottieValueCallback);
@@ -363,9 +361,7 @@ public abstract class BaseStrokeContent implements BaseKeyframeAnimation.Animati
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class PathGroup {
+    private static final class PathGroup {
         private final List<PathContent> paths;
         private final TrimPathContent trimPath;
 

@@ -11,34 +11,30 @@ import kotlin.coroutines.jvm.internal.DebugMetadata;
 import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.CoroutineScope;
-/* compiled from: FamilyScreen.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "Lcom/arizonagames/feature/arizona/family/data/FamilyMembersCount;", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
-@DebugMetadata(c = "com.arizonagames.feature.arizona.family.FamilyScreen$loadMembersCount$1$1$members$1", f = "FamilyScreen.kt", i = {}, l = {623}, m = "invokeSuspend", n = {}, nl = {-1}, s = {}, v = 2)
-/* loaded from: classes3.dex */
+@DebugMetadata(c = "com.arizonagames.feature.arizona.family.FamilyScreen$loadMembersCount$1$1$members$1", f = "FamilyScreen.kt", i = {}, l = {682}, m = "invokeSuspend", n = {}, nl = {-1}, s = {}, v = 2)
 final class FamilyScreen$loadMembersCount$1$1$members$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super FamilyMembersCount>, Object> {
-    final /* synthetic */ FamilyData $it;
+    final FamilyData $it;
     int label;
-    final /* synthetic */ FamilyScreen this$0;
+    final FamilyScreen this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public FamilyScreen$loadMembersCount$1$1$members$1(FamilyScreen familyScreen, FamilyData familyData, Continuation<? super FamilyScreen$loadMembersCount$1$1$members$1> continuation) {
+    FamilyScreen$loadMembersCount$1$1$members$1(FamilyScreen familyScreen, FamilyData familyData, Continuation<? super FamilyScreen$loadMembersCount$1$1$members$1> continuation) {
         super(2, continuation);
         this.this$0 = familyScreen;
         this.$it = familyData;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         return new FamilyScreen$loadMembersCount$1$1$members$1(this.this$0, this.$it, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super FamilyMembersCount> continuation) {
         return ((FamilyScreen$loadMembersCount$1$1$members$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         FamilyApi familyApi;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();

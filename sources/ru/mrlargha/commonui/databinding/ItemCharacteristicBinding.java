@@ -9,7 +9,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
 import ru.mrlargha.commonui.utils.progressBar.StoriesProgressView;
-/* loaded from: classes6.dex */
 public final class ItemCharacteristicBinding implements ViewBinding {
     public final StoriesProgressView progressView;
     private final ConstraintLayout rootView;
@@ -25,7 +24,7 @@ public final class ItemCharacteristicBinding implements ViewBinding {
         this.tvTitle = tvTitle;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

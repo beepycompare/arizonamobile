@@ -1,7 +1,6 @@
 package androidx.constraintlayout.core.parser;
 
 import java.util.Iterator;
-/* loaded from: classes2.dex */
 public class CLObject extends CLContainer implements Iterable<CLKey> {
     public CLObject(char[] cArr) {
         super(cArr);
@@ -11,7 +10,7 @@ public class CLObject extends CLContainer implements Iterable<CLKey> {
         return new CLObject(cArr);
     }
 
-    @Override // androidx.constraintlayout.core.parser.CLElement
+    @Override
     public String toJSON() {
         StringBuilder sb = new StringBuilder(getDebugName() + "{ ");
         Iterator<CLElement> it = this.mElements.iterator();
@@ -33,7 +32,7 @@ public class CLObject extends CLContainer implements Iterable<CLKey> {
         return toFormattedJSON(0, 0);
     }
 
-    @Override // androidx.constraintlayout.core.parser.CLElement
+    @Override
     public String toFormattedJSON(int i, int i2) {
         StringBuilder sb = new StringBuilder(getDebugName());
         sb.append("{\n");
@@ -54,12 +53,11 @@ public class CLObject extends CLContainer implements Iterable<CLKey> {
         return sb.toString();
     }
 
-    @Override // java.lang.Iterable
+    @Override
     public Iterator<CLKey> iterator() {
         return new CLObjectIterator(this);
     }
 
-    /* loaded from: classes2.dex */
     private static class CLObjectIterator implements Iterator<CLKey> {
         int mIndex = 0;
         CLObject mObject;
@@ -68,13 +66,12 @@ public class CLObject extends CLContainer implements Iterable<CLKey> {
             this.mObject = cLObject;
         }
 
-        @Override // java.util.Iterator
+        @Override
         public boolean hasNext() {
             return this.mIndex < this.mObject.size();
         }
 
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // java.util.Iterator
+        @Override
         public CLKey next() {
             CLKey cLKey = (CLKey) this.mObject.mElements.get(this.mIndex);
             this.mIndex++;
@@ -82,8 +79,7 @@ public class CLObject extends CLContainer implements Iterable<CLKey> {
         }
     }
 
-    @Override // androidx.constraintlayout.core.parser.CLContainer, androidx.constraintlayout.core.parser.CLElement
-    /* renamed from: clone */
+    @Override
     public CLObject mo8641clone() {
         return (CLObject) super.mo8641clone();
     }

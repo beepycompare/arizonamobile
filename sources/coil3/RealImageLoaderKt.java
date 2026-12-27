@@ -33,9 +33,7 @@ import kotlinx.coroutines.CoroutineScopeKt;
 import kotlinx.coroutines.Job;
 import kotlinx.coroutines.SupervisorKt;
 import okio.Path;
-/* compiled from: RealImageLoader.kt */
 @Metadata(d1 = {"\u0000*\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\u001a\u0012\u0010\u0000\u001a\u00020\u00012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003H\u0002\u001a\u0014\u0010\u0004\u001a\u00020\u0005*\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u0007H\u0000\u001a\f\u0010\b\u001a\u00020\u0005*\u00020\u0005H\u0000\"\u000e\u0010\t\u001a\u00020\nX\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010\u000b\u001a\u00020\fX\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010\r\u001a\u00020\fX\u0082T¢\u0006\u0002\n\u0000¨\u0006\u000e"}, d2 = {"CoroutineScope", "Lkotlinx/coroutines/CoroutineScope;", "logger", "Lcoil3/util/Logger;", "addServiceLoaderComponents", "Lcoil3/ComponentRegistry$Builder;", "options", "Lcoil3/RealImageLoader$Options;", "addCommonComponents", "TAG", "", "REQUEST_TYPE_ENQUEUE", "", "REQUEST_TYPE_EXECUTE", "coil-core_release"}, k = 2, mv = {2, 2, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class RealImageLoaderKt {
     private static final int REQUEST_TYPE_ENQUEUE = 0;
     private static final int REQUEST_TYPE_EXECUTE = 1;
@@ -47,14 +45,14 @@ public final class RealImageLoaderKt {
 
     public static final ComponentRegistry.Builder addServiceLoaderComponents(ComponentRegistry.Builder builder, RealImageLoader.Options options) {
         if (ImageLoadersKt.getServiceLoaderEnabled(options)) {
-            builder.addFetcherFactories(new Function0() { // from class: coil3.RealImageLoaderKt$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function0
+            builder.addFetcherFactories(new Function0() {
+                @Override
                 public final Object invoke() {
                     return RealImageLoaderKt.addServiceLoaderComponents$lambda$3();
                 }
             });
-            builder.addDecoderFactories(new Function0() { // from class: coil3.RealImageLoaderKt$$ExternalSyntheticLambda1
-                @Override // kotlin.jvm.functions.Function0
+            builder.addDecoderFactories(new Function0() {
+                @Override
                 public final Object invoke() {
                     return RealImageLoaderKt.addServiceLoaderComponents$lambda$6();
                 }
@@ -63,10 +61,10 @@ public final class RealImageLoaderKt {
         return builder;
     }
 
-    public static final List addServiceLoaderComponents$lambda$3() {
+    static final List addServiceLoaderComponents$lambda$3() {
         KClass type;
-        List sortedWith = CollectionsKt.sortedWith(ServiceLoaderComponentRegistry.INSTANCE.getFetchers(), new Comparator() { // from class: coil3.RealImageLoaderKt$addServiceLoaderComponents$lambda$3$$inlined$sortedByDescending$1
-            @Override // java.util.Comparator
+        List sortedWith = CollectionsKt.sortedWith(ServiceLoaderComponentRegistry.INSTANCE.getFetchers(), new Comparator() {
+            @Override
             public final int compare(T t, T t2) {
                 return ComparisonsKt.compareValues(Integer.valueOf(((FetcherServiceLoaderTarget) t2).priority()), Integer.valueOf(((FetcherServiceLoaderTarget) t).priority()));
             }
@@ -88,9 +86,9 @@ public final class RealImageLoaderKt {
         return arrayList;
     }
 
-    public static final List addServiceLoaderComponents$lambda$6() {
-        List sortedWith = CollectionsKt.sortedWith(ServiceLoaderComponentRegistry.INSTANCE.getDecoders(), new Comparator() { // from class: coil3.RealImageLoaderKt$addServiceLoaderComponents$lambda$6$$inlined$sortedByDescending$1
-            @Override // java.util.Comparator
+    static final List addServiceLoaderComponents$lambda$6() {
+        List sortedWith = CollectionsKt.sortedWith(ServiceLoaderComponentRegistry.INSTANCE.getDecoders(), new Comparator() {
+            @Override
             public final int compare(T t, T t2) {
                 return ComparisonsKt.compareValues(Integer.valueOf(((DecoderServiceLoaderTarget) t2).priority()), Integer.valueOf(((DecoderServiceLoaderTarget) t).priority()));
             }

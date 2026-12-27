@@ -2,7 +2,6 @@ package androidx.media3.exoplayer.source.chunk;
 
 import androidx.media3.common.C;
 import androidx.media3.common.Format;
-import androidx.media3.common.util.Log;
 import androidx.media3.common.util.Util;
 import androidx.media3.decoder.DecoderInputBuffer;
 import androidx.media3.exoplayer.FormatHolder;
@@ -11,7 +10,6 @@ import androidx.media3.exoplayer.SeekParameters;
 import androidx.media3.exoplayer.drm.DrmSessionEventListener;
 import androidx.media3.exoplayer.drm.DrmSessionManager;
 import androidx.media3.exoplayer.source.LoadEventInfo;
-import androidx.media3.exoplayer.source.MediaLoadData;
 import androidx.media3.exoplayer.source.MediaSourceEventListener;
 import androidx.media3.exoplayer.source.SampleQueue;
 import androidx.media3.exoplayer.source.SampleStream;
@@ -26,7 +24,6 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-/* loaded from: classes3.dex */
 public class ChunkSampleStream<T extends ChunkSource> implements SampleStream, SequenceableLoader, Loader.Callback<Chunk>, Loader.ReleaseCallback {
     private static final String TAG = "ChunkSampleStream";
     private final SequenceableLoader.Callback<ChunkSampleStream<T>> callback;
@@ -56,7 +53,6 @@ public class ChunkSampleStream<T extends ChunkSource> implements SampleStream, S
     private ReleaseCallback<T> releaseCallback;
     private boolean suppressRead;
 
-    /* loaded from: classes3.dex */
     public interface ReleaseCallback<T extends ChunkSource> {
         void onSampleStreamReleased(ChunkSampleStream<T> chunkSampleStream);
     }
@@ -143,7 +139,7 @@ public class ChunkSampleStream<T extends ChunkSource> implements SampleStream, S
         return this.chunkSource;
     }
 
-    @Override // androidx.media3.exoplayer.source.SequenceableLoader
+    @Override
     public long getBufferedPositionUs() {
         if (this.loadingFinished) {
             return Long.MIN_VALUE;
@@ -251,7 +247,7 @@ public class ChunkSampleStream<T extends ChunkSource> implements SampleStream, S
         this.loader.release(this);
     }
 
-    @Override // androidx.media3.exoplayer.upstream.Loader.ReleaseCallback
+    @Override
     public void onLoaderReleased() {
         this.primarySampleQueue.release();
         for (SampleQueue sampleQueue : this.embeddedSampleQueues) {
@@ -264,12 +260,12 @@ public class ChunkSampleStream<T extends ChunkSource> implements SampleStream, S
         }
     }
 
-    @Override // androidx.media3.exoplayer.source.SampleStream
+    @Override
     public boolean isReady() {
         return !isPendingReset() && this.primarySampleQueue.isReady(this.loadingFinished);
     }
 
-    @Override // androidx.media3.exoplayer.source.SampleStream
+    @Override
     public void maybeThrowError() throws IOException {
         this.loader.maybeThrowError();
         this.primarySampleQueue.maybeThrowError();
@@ -279,7 +275,7 @@ public class ChunkSampleStream<T extends ChunkSource> implements SampleStream, S
         this.chunkSource.maybeThrowError();
     }
 
-    @Override // androidx.media3.exoplayer.source.SampleStream
+    @Override
     public int readData(FormatHolder formatHolder, DecoderInputBuffer decoderInputBuffer, int i) {
         if (isPendingReset() || mayHaveInitialDiscontinuity() || this.suppressRead) {
             return -3;
@@ -292,7 +288,7 @@ public class ChunkSampleStream<T extends ChunkSource> implements SampleStream, S
         return -3;
     }
 
-    @Override // androidx.media3.exoplayer.source.SampleStream
+    @Override
     public int skipData(long j) {
         if (isPendingReset() || mayHaveInitialDiscontinuity() || this.suppressRead) {
             return 0;
@@ -307,7 +303,7 @@ public class ChunkSampleStream<T extends ChunkSource> implements SampleStream, S
         return skipCount;
     }
 
-    @Override // androidx.media3.exoplayer.upstream.Loader.Callback
+    @Override
     public void onLoadStarted(Chunk chunk, long j, long j2, int i) {
         LoadEventInfo loadEventInfo;
         if (i == 0) {
@@ -318,7 +314,7 @@ public class ChunkSampleStream<T extends ChunkSource> implements SampleStream, S
         this.mediaSourceEventDispatcher.loadStarted(loadEventInfo, chunk.type, this.primaryTrackType, chunk.trackFormat, chunk.trackSelectionReason, chunk.trackSelectionData, chunk.startTimeUs, chunk.endTimeUs, i);
     }
 
-    @Override // androidx.media3.exoplayer.upstream.Loader.Callback
+    @Override
     public void onLoadCompleted(Chunk chunk, long j, long j2) {
         this.loadingChunk = null;
         this.chunkSource.onChunkLoadCompleted(chunk);
@@ -328,7 +324,7 @@ public class ChunkSampleStream<T extends ChunkSource> implements SampleStream, S
         this.callback.onContinueLoadingRequested(this);
     }
 
-    @Override // androidx.media3.exoplayer.upstream.Loader.Callback
+    @Override
     public void onLoadCanceled(Chunk chunk, long j, long j2, boolean z) {
         this.loadingChunk = null;
         this.canceledMediaChunk = null;
@@ -349,60 +345,20 @@ public class ChunkSampleStream<T extends ChunkSource> implements SampleStream, S
         this.callback.onContinueLoadingRequested(this);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:25:0x009e  */
-    /* JADX WARN: Removed duplicated region for block: B:31:0x00e4  */
-    @Override // androidx.media3.exoplayer.upstream.Loader.Callback
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public Loader.LoadErrorAction onLoadError(Chunk chunk, long j, long j2, IOException iOException, int i) {
-        Loader.LoadErrorAction loadErrorAction;
-        boolean isRetry;
-        long bytesLoaded = chunk.bytesLoaded();
-        boolean isMediaChunk = isMediaChunk(chunk);
-        int size = this.mediaChunks.size() - 1;
-        boolean z = (bytesLoaded != 0 && isMediaChunk && haveReadFromMediaChunk(size)) ? false : true;
-        LoadEventInfo loadEventInfo = new LoadEventInfo(chunk.loadTaskId, chunk.dataSpec, chunk.getUri(), chunk.getResponseHeaders(), j, j2, bytesLoaded);
-        LoadErrorHandlingPolicy.LoadErrorInfo loadErrorInfo = new LoadErrorHandlingPolicy.LoadErrorInfo(loadEventInfo, new MediaLoadData(chunk.type, this.primaryTrackType, chunk.trackFormat, chunk.trackSelectionReason, chunk.trackSelectionData, Util.usToMs(chunk.startTimeUs), Util.usToMs(chunk.endTimeUs)), iOException, i);
-        if (this.chunkSource.onChunkLoadError(chunk, z, loadErrorInfo, this.loadErrorHandlingPolicy)) {
-            if (z) {
-                loadErrorAction = Loader.DONT_RETRY;
-                if (isMediaChunk) {
-                    Preconditions.checkState(discardUpstreamMediaChunksFromIndex(size) == chunk);
-                    if (this.mediaChunks.isEmpty()) {
-                        this.pendingResetPositionUs = this.lastSeekPositionUs;
-                    }
-                }
-                if (loadErrorAction == null) {
-                    long retryDelayMsFor = this.loadErrorHandlingPolicy.getRetryDelayMsFor(loadErrorInfo);
-                    if (retryDelayMsFor != C.TIME_UNSET) {
-                        loadErrorAction = Loader.createRetryAction(false, retryDelayMsFor);
-                    } else {
-                        loadErrorAction = Loader.DONT_RETRY_FATAL;
-                    }
-                }
-                isRetry = loadErrorAction.isRetry();
-                this.mediaSourceEventDispatcher.loadError(loadEventInfo, chunk.type, this.primaryTrackType, chunk.trackFormat, chunk.trackSelectionReason, chunk.trackSelectionData, chunk.startTimeUs, chunk.endTimeUs, iOException, !isRetry);
-                if (!isRetry) {
-                    this.loadingChunk = null;
-                    this.loadErrorHandlingPolicy.onLoadTaskConcluded(chunk.loadTaskId);
-                    this.callback.onContinueLoadingRequested(this);
-                }
-                return loadErrorAction;
-            }
-            Log.w(TAG, "Ignoring attempt to cancel non-cancelable load.");
-        }
-        loadErrorAction = null;
-        if (loadErrorAction == null) {
-        }
-        isRetry = loadErrorAction.isRetry();
-        this.mediaSourceEventDispatcher.loadError(loadEventInfo, chunk.type, this.primaryTrackType, chunk.trackFormat, chunk.trackSelectionReason, chunk.trackSelectionData, chunk.startTimeUs, chunk.endTimeUs, iOException, !isRetry);
-        if (!isRetry) {
-        }
-        return loadErrorAction;
+    public androidx.media3.exoplayer.upstream.Loader.LoadErrorAction onLoadError(androidx.media3.exoplayer.source.chunk.Chunk r30, long r31, long r33, java.io.IOException r35, int r36) {
+        /*
+            Method dump skipped, instructions count: 244
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.exoplayer.source.chunk.ChunkSampleStream.onLoadError(androidx.media3.exoplayer.source.chunk.Chunk, long, long, java.io.IOException, int):androidx.media3.exoplayer.upstream.Loader$LoadErrorAction");
     }
 
-    @Override // androidx.media3.exoplayer.source.SequenceableLoader
+    @Override
     public boolean continueLoading(LoadingInfo loadingInfo) {
         List<BaseMediaChunk> list;
         long j;
@@ -454,12 +410,12 @@ public class ChunkSampleStream<T extends ChunkSource> implements SampleStream, S
         }
     }
 
-    @Override // androidx.media3.exoplayer.source.SequenceableLoader
+    @Override
     public boolean isLoading() {
         return this.loader.isLoading();
     }
 
-    @Override // androidx.media3.exoplayer.source.SequenceableLoader
+    @Override
     public long getNextLoadPositionUs() {
         if (isPendingReset()) {
             return this.pendingResetPositionUs;
@@ -470,7 +426,7 @@ public class ChunkSampleStream<T extends ChunkSource> implements SampleStream, S
         return getLastMediaChunk().endTimeUs;
     }
 
-    @Override // androidx.media3.exoplayer.source.SequenceableLoader
+    @Override
     public void reevaluateBuffer(long j) {
         if (this.loader.hasFatalError() || isPendingReset()) {
             return;
@@ -662,14 +618,13 @@ public class ChunkSampleStream<T extends ChunkSource> implements SampleStream, S
         }
     }
 
-    /* loaded from: classes3.dex */
     public final class EmbeddedSampleStream implements SampleStream {
         private final int index;
         private boolean notifiedDownstreamFormat;
         public final ChunkSampleStream<T> parent;
         private final SampleQueue sampleQueue;
 
-        @Override // androidx.media3.exoplayer.source.SampleStream
+        @Override
         public void maybeThrowError() {
         }
 
@@ -679,12 +634,12 @@ public class ChunkSampleStream<T extends ChunkSource> implements SampleStream, S
             this.index = i;
         }
 
-        @Override // androidx.media3.exoplayer.source.SampleStream
+        @Override
         public boolean isReady() {
             return !ChunkSampleStream.this.isPendingReset() && this.sampleQueue.isReady(ChunkSampleStream.this.loadingFinished);
         }
 
-        @Override // androidx.media3.exoplayer.source.SampleStream
+        @Override
         public int skipData(long j) {
             if (ChunkSampleStream.this.isPendingReset()) {
                 return 0;
@@ -700,7 +655,7 @@ public class ChunkSampleStream<T extends ChunkSource> implements SampleStream, S
             return skipCount;
         }
 
-        @Override // androidx.media3.exoplayer.source.SampleStream
+        @Override
         public int readData(FormatHolder formatHolder, DecoderInputBuffer decoderInputBuffer, int i) {
             if (ChunkSampleStream.this.isPendingReset()) {
                 return -3;

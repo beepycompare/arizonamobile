@@ -5,7 +5,6 @@ import android.graphics.drawable.Drawable;
 import com.squareup.picasso.Picasso;
 import java.lang.ref.ReferenceQueue;
 import java.lang.ref.WeakReference;
-/* loaded from: classes5.dex */
 abstract class Action<T> {
     boolean cancelled;
     final Drawable errorDrawable;
@@ -20,13 +19,10 @@ abstract class Action<T> {
     final WeakReference<T> target;
     boolean willReplay;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract void complete(Bitmap bitmap, Picasso.LoadedFrom loadedFrom);
+    abstract void complete(Bitmap bitmap, Picasso.LoadedFrom loadedFrom);
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract void error(Exception exc);
+    abstract void error(Exception exc);
 
-    /* loaded from: classes5.dex */
     static class RequestWeakReference<M> extends WeakReference<M> {
         final Action action;
 
@@ -36,8 +32,7 @@ abstract class Action<T> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Action(Picasso picasso, T t, Request request, int i, int i2, int i3, Drawable drawable, String str, Object obj, boolean z) {
+    Action(Picasso picasso, T t, Request request, int i, int i2, int i3, Drawable drawable, String str, Object obj, boolean z) {
         this.picasso = picasso;
         this.request = request;
         this.target = t == null ? null : new RequestWeakReference(this, t, picasso.referenceQueue);
@@ -50,18 +45,15 @@ abstract class Action<T> {
         this.tag = obj == null ? this : obj;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void cancel() {
+    void cancel() {
         this.cancelled = true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Request getRequest() {
+    Request getRequest() {
         return this.request;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public T getTarget() {
+    T getTarget() {
         WeakReference<T> weakReference = this.target;
         if (weakReference == null) {
             return null;
@@ -69,43 +61,35 @@ abstract class Action<T> {
         return weakReference.get();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public String getKey() {
+    String getKey() {
         return this.key;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean isCancelled() {
+    boolean isCancelled() {
         return this.cancelled;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean willReplay() {
+    boolean willReplay() {
         return this.willReplay;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getMemoryPolicy() {
+    int getMemoryPolicy() {
         return this.memoryPolicy;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getNetworkPolicy() {
+    int getNetworkPolicy() {
         return this.networkPolicy;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Picasso getPicasso() {
+    Picasso getPicasso() {
         return this.picasso;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Picasso.Priority getPriority() {
+    Picasso.Priority getPriority() {
         return this.request.priority;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Object getTag() {
+    Object getTag() {
         return this.tag;
     }
 }

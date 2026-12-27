@@ -2,7 +2,6 @@ package androidx.navigationevent;
 
 import androidx.navigationevent.NavigationEventTransitionState;
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.Iterator;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -15,9 +14,7 @@ import kotlinx.coroutines.flow.FlowKt;
 import kotlinx.coroutines.flow.MutableStateFlow;
 import kotlinx.coroutines.flow.StateFlow;
 import kotlinx.coroutines.flow.StateFlowKt;
-/* compiled from: NavigationEventProcessor.kt */
 @Metadata(d1 = {"\u0000\u0080\u0001\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010#\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\b\u0000\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0006\u0010!\u001a\u00020\"J\u001b\u0010#\u001a\u00020\"2\f\u0010$\u001a\b\u0012\u0002\b\u0003\u0018\u00010\u0011H\u0000¢\u0006\u0002\b%J$\u0010&\u001a\u00020\"2\u0006\u0010'\u001a\u00020(2\n\u0010$\u001a\u0006\u0012\u0002\b\u00030\u00112\b\b\u0002\u0010)\u001a\u00020\u0015J\u0012\u0010*\u001a\u00020\"2\n\u0010$\u001a\u0006\u0012\u0002\b\u00030\u0011J\u001e\u0010+\u001a\u00020\"2\u0006\u0010'\u001a\u00020(2\u0006\u0010,\u001a\u00020\u00182\u0006\u0010)\u001a\u00020\u0015J\u000e\u0010-\u001a\u00020\"2\u0006\u0010,\u001a\u00020\u0018J\"\u0010.\u001a\u00020\"2\u0006\u0010,\u001a\u00020\u00182\u0006\u0010/\u001a\u00020\u00152\n\b\u0002\u00100\u001a\u0004\u0018\u000101J\u001e\u00102\u001a\u00020\"2\u0006\u0010,\u001a\u00020\u00182\u0006\u0010/\u001a\u00020\u00152\u0006\u00100\u001a\u000201J \u00103\u001a\u00020\"2\u0006\u0010,\u001a\u00020\u00182\u0006\u0010/\u001a\u00020\u00152\b\u00104\u001a\u0004\u0018\u000105J\u0016\u00106\u001a\u00020\"2\u0006\u0010,\u001a\u00020\u00182\u0006\u0010/\u001a\u00020\u0015J\u0018\u00107\u001a\b\u0012\u0002\b\u0003\u0018\u00010\u00112\b\b\u0002\u0010/\u001a\u00020\u0015H\u0002J'\u00108\u001a\b\u0012\u0002\b\u0003\u0018\u00010\u00112\u0016\u00109\u001a\u0012\u0012\b\u0012\u0006\u0012\u0002\b\u00030\u0011\u0012\u0004\u0012\u00020\u001e0:H\u0082\bJ\u000e\u0010;\u001a\b\u0012\u0004\u0012\u00020=0<H\u0002R\u0014\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u0017\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\u00060\b¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u0014\u0010\u000b\u001a\b\u0012\u0004\u0012\u00020\f0\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u0017\u0010\r\u001a\b\u0012\u0004\u0012\u00020\f0\b¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\nR\u0018\u0010\u000f\u001a\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030\u00110\u0010X\u0082\u0004¢\u0006\u0002\n\u0000R\u0018\u0010\u0012\u001a\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030\u00110\u0010X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0013\u001a\b\u0012\u0002\b\u0003\u0018\u00010\u0011X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010\u0014\u001a\u00020\u0015X\u0082\u000e¢\u0006\b\n\u0000\u0012\u0004\b\u0016\u0010\u0003R\u0010\u0010\u0017\u001a\u0004\u0018\u00010\u0018X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010\u0019\u001a\b\u0012\u0004\u0012\u00020\u00180\u001aX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u001b\u001a\b\u0012\u0004\u0012\u00020\u00180\u001aX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u001c\u001a\b\u0012\u0004\u0012\u00020\u00180\u001aX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001d\u001a\u00020\u001eX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001f\u001a\u00020\u001eX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010 \u001a\u00020\u001eX\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006>"}, d2 = {"Landroidx/navigationevent/NavigationEventProcessor;", "", "<init>", "()V", "_transitionState", "Lkotlinx/coroutines/flow/MutableStateFlow;", "Landroidx/navigationevent/NavigationEventTransitionState;", "transitionState", "Lkotlinx/coroutines/flow/StateFlow;", "getTransitionState", "()Lkotlinx/coroutines/flow/StateFlow;", "_history", "Landroidx/navigationevent/NavigationEventHistory;", "history", "getHistory", "overlayHandlers", "Lkotlin/collections/ArrayDeque;", "Landroidx/navigationevent/NavigationEventHandler;", "defaultHandlers", "inProgressHandler", "inProgressDirection", "", "getInProgressDirection$annotations", "inProgressInput", "Landroidx/navigationevent/NavigationEventInput;", "unspecifiedInputs", "", "defaultInputs", "overlayInputs", "hasEnabledDefaultHandlers", "", "hasEnabledOverlayHandlers", "hasEnabledAnyHandlers", "refreshEnabledHandlers", "", "updateEnabledHandlerInfo", "handler", "updateEnabledHandlerInfo$navigationevent", "addHandler", "dispatcher", "Landroidx/navigationevent/NavigationEventDispatcher;", "priority", "removeHandler", "addInput", "input", "removeInput", "dispatchOnStarted", "direction", "event", "Landroidx/navigationevent/NavigationEvent;", "dispatchOnProgressed", "dispatchOnCompleted", "onBackCompletedFallback", "Landroidx/navigationevent/OnBackCompletedFallback;", "dispatchOnCancelled", "resolveEnabledHandler", "findHandler", "predicate", "Lkotlin/Function1;", "resolveCombinedBackInfo", "", "Landroidx/navigationevent/NavigationEventInfo;", "navigationevent"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class NavigationEventProcessor {
     private final MutableStateFlow<NavigationEventHistory> _history;
     private final MutableStateFlow<NavigationEventTransitionState> _transitionState;
@@ -35,7 +32,7 @@ public final class NavigationEventProcessor {
     private final StateFlow<NavigationEventTransitionState> transitionState;
     private final Set<NavigationEventInput> unspecifiedInputs;
 
-    private static /* synthetic */ void getInProgressDirection$annotations() {
+    private static void getInProgressDirection$annotations() {
     }
 
     public NavigationEventProcessor() {
@@ -60,68 +57,142 @@ public final class NavigationEventProcessor {
         return this.history;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:10:0x001f  */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x004f  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
     public final void refreshEnabledHandlers() {
-        boolean z;
-        boolean z2;
-        ArrayDeque<NavigationEventHandler<?>> arrayDeque = this.overlayHandlers;
-        if (!(arrayDeque instanceof Collection) || !arrayDeque.isEmpty()) {
-            for (NavigationEventHandler<?> navigationEventHandler : arrayDeque) {
-                if (navigationEventHandler.isBackEnabled() || navigationEventHandler.isForwardEnabled()) {
-                    z = true;
-                    break;
-                }
-                while (r0.hasNext()) {
-                }
-            }
-        }
-        z = false;
-        ArrayDeque<NavigationEventHandler<?>> arrayDeque2 = this.defaultHandlers;
-        if (!(arrayDeque2 instanceof Collection) || !arrayDeque2.isEmpty()) {
-            for (NavigationEventHandler<?> navigationEventHandler2 : arrayDeque2) {
-                if (navigationEventHandler2.isBackEnabled() || navigationEventHandler2.isForwardEnabled()) {
-                    z2 = true;
-                    break;
-                }
-                while (r1.hasNext()) {
-                }
-            }
-        }
-        z2 = false;
-        boolean z3 = z || z2;
-        boolean z4 = this.hasEnabledOverlayHandlers != z;
-        boolean z5 = this.hasEnabledDefaultHandlers != z2;
-        boolean z6 = this.hasEnabledAnyHandlers != z3;
-        if (z4) {
-            for (NavigationEventInput navigationEventInput : this.overlayInputs) {
-                navigationEventInput.doOnHasEnabledHandlersChanged$navigationevent(z);
-            }
-        }
-        if (z5) {
-            for (NavigationEventInput navigationEventInput2 : this.defaultInputs) {
-                navigationEventInput2.doOnHasEnabledHandlersChanged$navigationevent(z2);
-            }
-        }
-        if (z6) {
-            for (NavigationEventInput navigationEventInput3 : this.unspecifiedInputs) {
-                navigationEventInput3.doOnHasEnabledHandlersChanged$navigationevent(z3);
-            }
-        }
-        this.hasEnabledOverlayHandlers = z;
-        this.hasEnabledDefaultHandlers = z2;
-        this.hasEnabledAnyHandlers = z3;
-        NavigationEventHandler<?> navigationEventHandler3 = this.inProgressHandler;
-        if (navigationEventHandler3 == null) {
-            navigationEventHandler3 = resolveEnabledHandler$default(this, 0, 1, null);
-        }
-        updateEnabledHandlerInfo$navigationevent(navigationEventHandler3);
+        /*
+            r9 = this;
+            kotlin.collections.ArrayDeque<androidx.navigationevent.NavigationEventHandler<?>> r0 = r9.overlayHandlers
+            java.lang.Iterable r0 = (java.lang.Iterable) r0
+            boolean r1 = r0 instanceof java.util.Collection
+            r2 = 1
+            r3 = 0
+            if (r1 == 0) goto L15
+            r1 = r0
+            java.util.Collection r1 = (java.util.Collection) r1
+            boolean r1 = r1.isEmpty()
+            if (r1 == 0) goto L15
+        L13:
+            r0 = r3
+            goto L32
+        L15:
+            java.util.Iterator r0 = r0.iterator()
+        L19:
+            boolean r1 = r0.hasNext()
+            if (r1 == 0) goto L13
+            java.lang.Object r1 = r0.next()
+            androidx.navigationevent.NavigationEventHandler r1 = (androidx.navigationevent.NavigationEventHandler) r1
+            boolean r4 = r1.isBackEnabled()
+            if (r4 != 0) goto L31
+            boolean r1 = r1.isForwardEnabled()
+            if (r1 == 0) goto L19
+        L31:
+            r0 = r2
+        L32:
+            kotlin.collections.ArrayDeque<androidx.navigationevent.NavigationEventHandler<?>> r1 = r9.defaultHandlers
+            java.lang.Iterable r1 = (java.lang.Iterable) r1
+            boolean r4 = r1 instanceof java.util.Collection
+            if (r4 == 0) goto L45
+            r4 = r1
+            java.util.Collection r4 = (java.util.Collection) r4
+            boolean r4 = r4.isEmpty()
+            if (r4 == 0) goto L45
+        L43:
+            r1 = r3
+            goto L62
+        L45:
+            java.util.Iterator r1 = r1.iterator()
+        L49:
+            boolean r4 = r1.hasNext()
+            if (r4 == 0) goto L43
+            java.lang.Object r4 = r1.next()
+            androidx.navigationevent.NavigationEventHandler r4 = (androidx.navigationevent.NavigationEventHandler) r4
+            boolean r5 = r4.isBackEnabled()
+            if (r5 != 0) goto L61
+            boolean r4 = r4.isForwardEnabled()
+            if (r4 == 0) goto L49
+        L61:
+            r1 = r2
+        L62:
+            if (r0 != 0) goto L69
+            if (r1 == 0) goto L67
+            goto L69
+        L67:
+            r4 = r3
+            goto L6a
+        L69:
+            r4 = r2
+        L6a:
+            boolean r5 = r9.hasEnabledOverlayHandlers
+            if (r5 == r0) goto L70
+            r5 = r2
+            goto L71
+        L70:
+            r5 = r3
+        L71:
+            boolean r6 = r9.hasEnabledDefaultHandlers
+            if (r6 == r1) goto L77
+            r6 = r2
+            goto L78
+        L77:
+            r6 = r3
+        L78:
+            boolean r7 = r9.hasEnabledAnyHandlers
+            if (r7 == r4) goto L7e
+            r7 = r2
+            goto L7f
+        L7e:
+            r7 = r3
+        L7f:
+            if (r5 == 0) goto L97
+            java.util.Set<androidx.navigationevent.NavigationEventInput> r5 = r9.overlayInputs
+            java.util.Iterator r5 = r5.iterator()
+        L87:
+            boolean r8 = r5.hasNext()
+            if (r8 == 0) goto L97
+            java.lang.Object r8 = r5.next()
+            androidx.navigationevent.NavigationEventInput r8 = (androidx.navigationevent.NavigationEventInput) r8
+            r8.doOnHasEnabledHandlersChanged$navigationevent(r0)
+            goto L87
+        L97:
+            if (r6 == 0) goto Laf
+            java.util.Set<androidx.navigationevent.NavigationEventInput> r5 = r9.defaultInputs
+            java.util.Iterator r5 = r5.iterator()
+        L9f:
+            boolean r6 = r5.hasNext()
+            if (r6 == 0) goto Laf
+            java.lang.Object r6 = r5.next()
+            androidx.navigationevent.NavigationEventInput r6 = (androidx.navigationevent.NavigationEventInput) r6
+            r6.doOnHasEnabledHandlersChanged$navigationevent(r1)
+            goto L9f
+        Laf:
+            if (r7 == 0) goto Lc7
+            java.util.Set<androidx.navigationevent.NavigationEventInput> r5 = r9.unspecifiedInputs
+            java.util.Iterator r5 = r5.iterator()
+        Lb7:
+            boolean r6 = r5.hasNext()
+            if (r6 == 0) goto Lc7
+            java.lang.Object r6 = r5.next()
+            androidx.navigationevent.NavigationEventInput r6 = (androidx.navigationevent.NavigationEventInput) r6
+            r6.doOnHasEnabledHandlersChanged$navigationevent(r4)
+            goto Lb7
+        Lc7:
+            r9.hasEnabledOverlayHandlers = r0
+            r9.hasEnabledDefaultHandlers = r1
+            r9.hasEnabledAnyHandlers = r4
+            androidx.navigationevent.NavigationEventHandler<?> r0 = r9.inProgressHandler
+            if (r0 != 0) goto Ld6
+            r0 = 0
+            androidx.navigationevent.NavigationEventHandler r0 = resolveEnabledHandler$default(r9, r3, r2, r0)
+        Ld6:
+            r9.updateEnabledHandlerInfo$navigationevent(r0)
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.navigationevent.NavigationEventProcessor.refreshEnabledHandlers():void");
     }
 
-    /* JADX WARN: Type inference failed for: r1v0, types: [androidx.navigationevent.NavigationEventInfo] */
     public final void updateEnabledHandlerInfo$navigationevent(NavigationEventHandler<?> navigationEventHandler) {
         NavigationEventHistory navigationEventHistory;
         NavigationEventHandler<?> navigationEventHandler2 = this.inProgressHandler;
@@ -150,7 +221,7 @@ public final class NavigationEventProcessor {
         }
     }
 
-    public static /* synthetic */ void addHandler$default(NavigationEventProcessor navigationEventProcessor, NavigationEventDispatcher navigationEventDispatcher, NavigationEventHandler navigationEventHandler, int i, int i2, Object obj) {
+    public static void addHandler$default(NavigationEventProcessor navigationEventProcessor, NavigationEventDispatcher navigationEventDispatcher, NavigationEventHandler navigationEventHandler, int i, int i2, Object obj) {
         if ((i2 & 4) != 0) {
             i = 1;
         }
@@ -231,7 +302,7 @@ public final class NavigationEventProcessor {
         input.doOnRemoved$navigationevent();
     }
 
-    public static /* synthetic */ void dispatchOnStarted$default(NavigationEventProcessor navigationEventProcessor, NavigationEventInput navigationEventInput, int i, NavigationEvent navigationEvent, int i2, Object obj) {
+    public static void dispatchOnStarted$default(NavigationEventProcessor navigationEventProcessor, NavigationEventInput navigationEventInput, int i, NavigationEvent navigationEvent, int i2, Object obj) {
         if ((i2 & 4) != 0) {
             navigationEvent = null;
         }
@@ -322,7 +393,7 @@ public final class NavigationEventProcessor {
         }
     }
 
-    static /* synthetic */ NavigationEventHandler resolveEnabledHandler$default(NavigationEventProcessor navigationEventProcessor, int i, int i2, Object obj) {
+    static NavigationEventHandler resolveEnabledHandler$default(NavigationEventProcessor navigationEventProcessor, int i, int i2, Object obj) {
         if ((i2 & 1) != 0) {
             i = 0;
         }
@@ -381,103 +452,15 @@ public final class NavigationEventProcessor {
         return arrayList;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:41:0x009e  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private final NavigationEventHandler<?> resolveEnabledHandler(int i) {
-        NavigationEventHandler<?> navigationEventHandler;
-        NavigationEventHandler<?> navigationEventHandler2;
-        NavigationEventHandler<?> navigationEventHandler3;
-        NavigationEventHandler<?> navigationEventHandler4 = null;
-        if (i == -1) {
-            Iterator<NavigationEventHandler<?>> it = this.overlayHandlers.iterator();
-            while (true) {
-                if (!it.hasNext()) {
-                    navigationEventHandler = null;
-                    break;
-                }
-                navigationEventHandler = it.next();
-                if (navigationEventHandler.isBackEnabled()) {
-                    break;
-                }
-            }
-            NavigationEventHandler<?> navigationEventHandler5 = navigationEventHandler;
-            if (navigationEventHandler5 == null) {
-                Iterator<NavigationEventHandler<?>> it2 = this.defaultHandlers.iterator();
-                while (true) {
-                    if (!it2.hasNext()) {
-                        break;
-                    }
-                    NavigationEventHandler<?> next = it2.next();
-                    if (next.isBackEnabled()) {
-                        navigationEventHandler4 = next;
-                        break;
-                    }
-                }
-                return navigationEventHandler4;
-            }
-            return navigationEventHandler5;
-        } else if (i == 0) {
-            Iterator<NavigationEventHandler<?>> it3 = this.overlayHandlers.iterator();
-            while (true) {
-                if (!it3.hasNext()) {
-                    navigationEventHandler2 = null;
-                    break;
-                }
-                navigationEventHandler2 = it3.next();
-                NavigationEventHandler<?> navigationEventHandler6 = navigationEventHandler2;
-                if (navigationEventHandler6.isBackEnabled()) {
-                    break;
-                } else if (navigationEventHandler6.isForwardEnabled()) {
-                    break;
-                }
-            }
-            NavigationEventHandler<?> navigationEventHandler7 = navigationEventHandler2;
-            if (navigationEventHandler7 == null) {
-                for (NavigationEventHandler<?> navigationEventHandler8 : this.defaultHandlers) {
-                    NavigationEventHandler<?> navigationEventHandler9 = navigationEventHandler8;
-                    if (navigationEventHandler9.isBackEnabled() || navigationEventHandler9.isForwardEnabled()) {
-                        navigationEventHandler4 = navigationEventHandler8;
-                        break;
-                    }
-                    while (r4.hasNext()) {
-                    }
-                }
-                return navigationEventHandler4;
-            }
-            return navigationEventHandler7;
-        } else {
-            if (i != 1) {
-                throw new IllegalStateException(("Unsupported direction: '" + i + "'.").toString());
-            }
-            Iterator<NavigationEventHandler<?>> it4 = this.overlayHandlers.iterator();
-            while (true) {
-                if (!it4.hasNext()) {
-                    navigationEventHandler3 = null;
-                    break;
-                }
-                navigationEventHandler3 = it4.next();
-                if (navigationEventHandler3.isForwardEnabled()) {
-                    break;
-                }
-            }
-            NavigationEventHandler<?> navigationEventHandler10 = navigationEventHandler3;
-            if (navigationEventHandler10 == null) {
-                Iterator<NavigationEventHandler<?>> it5 = this.defaultHandlers.iterator();
-                while (true) {
-                    if (!it5.hasNext()) {
-                        break;
-                    }
-                    NavigationEventHandler<?> next2 = it5.next();
-                    if (next2.isForwardEnabled()) {
-                        navigationEventHandler4 = next2;
-                        break;
-                    }
-                }
-                return navigationEventHandler4;
-            }
-            return navigationEventHandler10;
-        }
+    private final androidx.navigationevent.NavigationEventHandler<?> resolveEnabledHandler(int r5) {
+        /*
+            Method dump skipped, instructions count: 247
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.navigationevent.NavigationEventProcessor.resolveEnabledHandler(int):androidx.navigationevent.NavigationEventHandler");
     }
 }

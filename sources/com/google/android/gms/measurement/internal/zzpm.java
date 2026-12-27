@@ -4,11 +4,8 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelReader;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzpm implements Parcelable.Creator {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void zza(zzpl zzplVar, Parcel parcel, int i) {
+    static void zza(zzpl zzplVar, Parcel parcel, int i) {
         int i2 = zzplVar.zza;
         int beginObjectHeader = SafeParcelWriter.beginObjectHeader(parcel);
         SafeParcelWriter.writeInt(parcel, 1, i2);
@@ -22,8 +19,8 @@ public final class zzpm implements Parcelable.Creator {
         SafeParcelWriter.finishObjectHeader(parcel, beginObjectHeader);
     }
 
-    @Override // android.os.Parcelable.Creator
-    public final /* bridge */ /* synthetic */ Object createFromParcel(Parcel parcel) {
+    @Override
+    public final Object createFromParcel(Parcel parcel) {
         int validateObjectHeader = SafeParcelReader.validateObjectHeader(parcel);
         String str = null;
         Long l = null;
@@ -69,8 +66,8 @@ public final class zzpm implements Parcelable.Creator {
         return new zzpl(i, str, j, l, f, str2, str3, d);
     }
 
-    @Override // android.os.Parcelable.Creator
-    public final /* synthetic */ Object[] newArray(int i) {
+    @Override
+    public final Object[] newArray(int i) {
         return new zzpl[i];
     }
 }

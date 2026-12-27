@@ -7,26 +7,23 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.RandomAccess;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 final class SortedLists {
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public enum KeyAbsentBehavior {
-        NEXT_LOWER { // from class: com.google.common.collect.SortedLists.KeyAbsentBehavior.1
-            @Override // com.google.common.collect.SortedLists.KeyAbsentBehavior
+    enum KeyAbsentBehavior {
+        NEXT_LOWER {
+            @Override
             int resultIndex(int higherIndex) {
                 return higherIndex - 1;
             }
         },
-        NEXT_HIGHER { // from class: com.google.common.collect.SortedLists.KeyAbsentBehavior.2
-            @Override // com.google.common.collect.SortedLists.KeyAbsentBehavior
+        NEXT_HIGHER {
+            @Override
             public int resultIndex(int higherIndex) {
                 return higherIndex;
             }
         },
-        INVERTED_INSERTION_INDEX { // from class: com.google.common.collect.SortedLists.KeyAbsentBehavior.3
-            @Override // com.google.common.collect.SortedLists.KeyAbsentBehavior
+        INVERTED_INSERTION_INDEX {
+            @Override
             public int resultIndex(int higherIndex) {
                 return ~higherIndex;
             }
@@ -35,18 +32,15 @@ final class SortedLists {
         abstract int resultIndex(int higherIndex);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public enum KeyPresentBehavior {
-        ANY_PRESENT { // from class: com.google.common.collect.SortedLists.KeyPresentBehavior.1
-            @Override // com.google.common.collect.SortedLists.KeyPresentBehavior
+    enum KeyPresentBehavior {
+        ANY_PRESENT {
+            @Override
             <E> int resultIndex(Comparator<? super E> comparator, @ParametricNullness E key, List<? extends E> list, int foundIndex) {
                 return foundIndex;
             }
         },
-        LAST_PRESENT { // from class: com.google.common.collect.SortedLists.KeyPresentBehavior.2
-            /* JADX WARN: Multi-variable type inference failed */
-            @Override // com.google.common.collect.SortedLists.KeyPresentBehavior
+        LAST_PRESENT {
+            @Override
             <E> int resultIndex(Comparator<? super E> comparator, @ParametricNullness E key, List<? extends E> list, int foundIndex) {
                 int size = list.size() - 1;
                 while (foundIndex < size) {
@@ -60,9 +54,8 @@ final class SortedLists {
                 return foundIndex;
             }
         },
-        FIRST_PRESENT { // from class: com.google.common.collect.SortedLists.KeyPresentBehavior.3
-            /* JADX WARN: Multi-variable type inference failed */
-            @Override // com.google.common.collect.SortedLists.KeyPresentBehavior
+        FIRST_PRESENT {
+            @Override
             <E> int resultIndex(Comparator<? super E> comparator, @ParametricNullness E key, List<? extends E> list, int foundIndex) {
                 int i = 0;
                 while (i < foundIndex) {
@@ -76,14 +69,14 @@ final class SortedLists {
                 return i;
             }
         },
-        FIRST_AFTER { // from class: com.google.common.collect.SortedLists.KeyPresentBehavior.4
-            @Override // com.google.common.collect.SortedLists.KeyPresentBehavior
+        FIRST_AFTER {
+            @Override
             public <E> int resultIndex(Comparator<? super E> comparator, @ParametricNullness E key, List<? extends E> list, int foundIndex) {
                 return LAST_PRESENT.resultIndex(comparator, key, list, foundIndex) + 1;
             }
         },
-        LAST_BEFORE { // from class: com.google.common.collect.SortedLists.KeyPresentBehavior.5
-            @Override // com.google.common.collect.SortedLists.KeyPresentBehavior
+        LAST_BEFORE {
+            @Override
             public <E> int resultIndex(Comparator<? super E> comparator, @ParametricNullness E key, List<? extends E> list, int foundIndex) {
                 return FIRST_PRESENT.resultIndex(comparator, key, list, foundIndex) - 1;
             }

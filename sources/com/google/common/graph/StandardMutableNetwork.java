@@ -5,16 +5,13 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.UnmodifiableIterator;
 import java.util.Collection;
 import java.util.Objects;
-/* JADX INFO: Access modifiers changed from: package-private */
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
-public final class StandardMutableNetwork<N, E> extends StandardNetwork<N, E> implements MutableNetwork<N, E> {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public StandardMutableNetwork(NetworkBuilder<? super N, ? super E> builder) {
+final class StandardMutableNetwork<N, E> extends StandardNetwork<N, E> implements MutableNetwork<N, E> {
+    StandardMutableNetwork(NetworkBuilder<? super N, ? super E> builder) {
         super(builder);
     }
 
-    @Override // com.google.common.graph.MutableNetwork
+    @Override
     public boolean addNode(N node) {
         Preconditions.checkNotNull(node, "node");
         if (containsNode(node)) {
@@ -30,7 +27,7 @@ public final class StandardMutableNetwork<N, E> extends StandardNetwork<N, E> im
         return newConnections;
     }
 
-    @Override // com.google.common.graph.MutableNetwork
+    @Override
     public boolean addEdge(N nodeU, N nodeV, E edge) {
         Preconditions.checkNotNull(nodeU, "nodeU");
         Preconditions.checkNotNull(nodeV, "nodeV");
@@ -66,13 +63,13 @@ public final class StandardMutableNetwork<N, E> extends StandardNetwork<N, E> im
         return true;
     }
 
-    @Override // com.google.common.graph.MutableNetwork
+    @Override
     public boolean addEdge(EndpointPair<N> endpoints, E edge) {
         validateEndpoints(endpoints);
         return addEdge(endpoints.nodeU(), endpoints.nodeV(), edge);
     }
 
-    @Override // com.google.common.graph.MutableNetwork
+    @Override
     public boolean removeNode(N node) {
         Preconditions.checkNotNull(node, "node");
         NetworkConnections<N, E> networkConnections = this.nodeConnections.get(node);
@@ -87,7 +84,7 @@ public final class StandardMutableNetwork<N, E> extends StandardNetwork<N, E> im
         return true;
     }
 
-    @Override // com.google.common.graph.MutableNetwork
+    @Override
     public boolean removeEdge(E edge) {
         Preconditions.checkNotNull(edge, "edge");
         N n = this.edgeToReferenceNode.get(edge);

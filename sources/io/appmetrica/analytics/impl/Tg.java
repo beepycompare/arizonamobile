@@ -1,13 +1,10 @@
 package io.appmetrica.analytics.impl;
-/* loaded from: classes5.dex */
 public final class Tg {
+    public final String f782a;
+    public final C0616to b;
 
-    /* renamed from: a  reason: collision with root package name */
-    public final String f783a;
-    public final C0615to b;
-
-    public Tg(String str, C0615to c0615to) {
-        this.f783a = str;
-        this.b = c0615to;
+    public Tg(String str, C0616to c0616to) {
+        this.f782a = str;
+        this.b = c0616to;
     }
 }

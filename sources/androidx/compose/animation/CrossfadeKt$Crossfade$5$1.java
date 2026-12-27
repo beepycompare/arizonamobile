@@ -32,20 +32,14 @@ import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.FloatCompanionObject;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.Lambda;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: Crossfade.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u0001H\n¢\u0006\u0004\b\u0002\u0010\u0003"}, d2 = {"<anonymous>", "", "invoke", "(Landroidx/compose/runtime/Composer;I)V"}, k = 3, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class CrossfadeKt$Crossfade$5$1 extends Lambda implements Function2<Composer, Integer, Unit> {
-    final /* synthetic */ FiniteAnimationSpec<Float> $animationSpec;
-    final /* synthetic */ Function3<T, Composer, Integer, Unit> $content;
-    final /* synthetic */ T $stateForContent;
-    final /* synthetic */ Transition<T> $this_Crossfade;
+final class CrossfadeKt$Crossfade$5$1 extends Lambda implements Function2<Composer, Integer, Unit> {
+    final FiniteAnimationSpec<Float> $animationSpec;
+    final Function3<T, Composer, Integer, Unit> $content;
+    final T $stateForContent;
+    final Transition<T> $this_Crossfade;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public CrossfadeKt$Crossfade$5$1(Transition<T> transition, FiniteAnimationSpec<Float> finiteAnimationSpec, T t, Function3<? super T, ? super Composer, ? super Integer, Unit> function3) {
+    CrossfadeKt$Crossfade$5$1(Transition<T> transition, FiniteAnimationSpec<Float> finiteAnimationSpec, T t, Function3<? super T, ? super Composer, ? super Integer, Unit> function3) {
         super(2);
         this.$this_Crossfade = transition;
         this.$animationSpec = finiteAnimationSpec;
@@ -53,8 +47,8 @@ public final class CrossfadeKt$Crossfade$5$1 extends Lambda implements Function2
         this.$content = function3;
     }
 
-    @Override // kotlin.jvm.functions.Function2
-    public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    @Override
+    public Unit invoke(Composer composer, Integer num) {
         invoke(composer, num.intValue());
         return Unit.INSTANCE;
     }
@@ -71,9 +65,7 @@ public final class CrossfadeKt$Crossfade$5$1 extends Lambda implements Function2
         }
         final Transition<T> transition = this.$this_Crossfade;
         final FiniteAnimationSpec<Float> finiteAnimationSpec = this.$animationSpec;
-        Function3 function3 = new Function3<Transition.Segment<T>, Composer, Integer, FiniteAnimationSpec<Float>>() { // from class: androidx.compose.animation.CrossfadeKt$Crossfade$5$1$alpha$2
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        Function3 function3 = new Function3<Transition.Segment<T>, Composer, Integer, FiniteAnimationSpec<Float>>() {
             {
                 super(3);
             }
@@ -91,8 +83,8 @@ public final class CrossfadeKt$Crossfade$5$1 extends Lambda implements Function2
                 return finiteAnimationSpec2;
             }
 
-            @Override // kotlin.jvm.functions.Function3
-            public /* bridge */ /* synthetic */ FiniteAnimationSpec<Float> invoke(Object obj, Composer composer2, Integer num) {
+            @Override
+            public FiniteAnimationSpec<Float> invoke(Object obj, Composer composer2, Integer num) {
                 return invoke((Transition.Segment) obj, composer2, num.intValue());
             }
         };
@@ -143,8 +135,8 @@ public final class CrossfadeKt$Crossfade$5$1 extends Lambda implements Function2
         boolean changed2 = composer.changed(transition);
         Object rememberedValue = composer.rememberedValue();
         if (changed2 || rememberedValue == Composer.Companion.getEmpty()) {
-            rememberedValue = SnapshotStateKt.derivedStateOf(new Function0<T>() { // from class: androidx.compose.animation.CrossfadeKt$Crossfade$5$1$invoke$$inlined$animateFloat$1
-                @Override // kotlin.jvm.functions.Function0
+            rememberedValue = SnapshotStateKt.derivedStateOf(new Function0<T>() {
+                @Override
                 public final T invoke() {
                     return (T) Transition.this.getTargetState();
                 }
@@ -168,8 +160,8 @@ public final class CrossfadeKt$Crossfade$5$1 extends Lambda implements Function2
         boolean changed3 = composer.changed(transition);
         Object rememberedValue2 = composer.rememberedValue();
         if (changed3 || rememberedValue2 == Composer.Companion.getEmpty()) {
-            rememberedValue2 = SnapshotStateKt.derivedStateOf(new Function0<Transition.Segment<T>>() { // from class: androidx.compose.animation.CrossfadeKt$Crossfade$5$1$invoke$$inlined$animateFloat$2
-                @Override // kotlin.jvm.functions.Function0
+            rememberedValue2 = SnapshotStateKt.derivedStateOf(new Function0<Transition.Segment<T>>() {
+                @Override
                 public final Transition.Segment<T> invoke() {
                     return Transition.this.getSegment();
                 }
@@ -185,20 +177,17 @@ public final class CrossfadeKt$Crossfade$5$1 extends Lambda implements Function2
         boolean changed4 = composer.changed(createTransitionAnimation);
         Object rememberedValue3 = composer.rememberedValue();
         if (changed4 || rememberedValue3 == Composer.Companion.getEmpty()) {
-            rememberedValue3 = (Function1) new Function1<GraphicsLayerScope, Unit>() { // from class: androidx.compose.animation.CrossfadeKt$Crossfade$5$1$1$1
-                /* JADX INFO: Access modifiers changed from: package-private */
-                /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+            rememberedValue3 = (Function1) new Function1<GraphicsLayerScope, Unit>() {
                 {
                     super(1);
                 }
 
-                @Override // kotlin.jvm.functions.Function1
-                public /* bridge */ /* synthetic */ Unit invoke(GraphicsLayerScope graphicsLayerScope) {
+                @Override
+                public Unit invoke(GraphicsLayerScope graphicsLayerScope) {
                     invoke2(graphicsLayerScope);
                     return Unit.INSTANCE;
                 }
 
-                /* renamed from: invoke  reason: avoid collision after fix types in other method */
                 public final void invoke2(GraphicsLayerScope graphicsLayerScope) {
                     float invoke$lambda$1;
                     invoke$lambda$1 = CrossfadeKt$Crossfade$5$1.invoke$lambda$1(createTransitionAnimation);
@@ -249,7 +238,6 @@ public final class CrossfadeKt$Crossfade$5$1 extends Lambda implements Function2
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final float invoke$lambda$1(State<Float> state) {
         return state.getValue().floatValue();
     }

@@ -14,9 +14,7 @@ import androidx.compose.ui.node.DrawModifierNodeKt;
 import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function0;
-/* compiled from: RectListDebugger.android.kt */
 @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0005\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\b\u0002\u0018\u00002\u00020\u00012\u00020\u0002B\u0007¢\u0006\u0004\b\u0003\u0010\u0004J\b\u0010\r\u001a\u00020\u000eH\u0016J\b\u0010\u000f\u001a\u00020\u000eH\u0016J\f\u0010\u0010\u001a\u00020\u000e*\u00020\u0011H\u0016R\u000e\u0010\u0005\u001a\u00020\u0006X\u0082\u000e¢\u0006\u0002\n\u0000R\u001c\u0010\u0007\u001a\u0004\u0018\u00010\bX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\t\u0010\n\"\u0004\b\u000b\u0010\f¨\u0006\u0012"}, d2 = {"Landroidx/compose/ui/spatial/RectListDebuggerModifierNode;", "Landroidx/compose/ui/node/DrawModifierNode;", "Landroidx/compose/ui/Modifier$Node;", "<init>", "()V", "paint", "Landroid/graphics/Paint;", "token", "", "getToken", "()Ljava/lang/Object;", "setToken", "(Ljava/lang/Object;)V", "onAttach", "", "onDetach", "draw", "Landroidx/compose/ui/graphics/drawscope/ContentDrawScope;", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
 final class RectListDebuggerModifierNode extends Modifier.Node implements DrawModifierNode {
     private Paint paint;
     private Object token;
@@ -36,33 +34,31 @@ final class RectListDebuggerModifierNode extends Modifier.Node implements DrawMo
         this.token = obj;
     }
 
-    @Override // androidx.compose.ui.Modifier.Node
+    @Override
     public void onAttach() {
-        this.token = DelegatableNodeKt.requireOwner(this).getRectManager().registerOnChangedCallback(new Function0<Unit>() { // from class: androidx.compose.ui.spatial.RectListDebuggerModifierNode$onAttach$1
-            /* JADX INFO: Access modifiers changed from: package-private */
+        this.token = DelegatableNodeKt.requireOwner(this).getRectManager().registerOnChangedCallback(new Function0<Unit>() {
             {
                 super(0);
             }
 
-            @Override // kotlin.jvm.functions.Function0
-            public /* bridge */ /* synthetic */ Unit invoke() {
+            @Override
+            public Unit invoke() {
                 invoke2();
                 return Unit.INSTANCE;
             }
 
-            /* renamed from: invoke  reason: avoid collision after fix types in other method */
             public final void invoke2() {
                 DrawModifierNodeKt.invalidateDraw(RectListDebuggerModifierNode.this);
             }
         });
     }
 
-    @Override // androidx.compose.ui.Modifier.Node
+    @Override
     public void onDetach() {
         DelegatableNodeKt.requireOwner(this).getRectManager().unregisterOnChangedCallback(this.token);
     }
 
-    @Override // androidx.compose.ui.node.DrawModifierNode
+    @Override
     public void draw(ContentDrawScope contentDrawScope) {
         RectList rects = DelegatableNodeKt.requireOwner(this).getRectManager().getRects();
         Canvas nativeCanvas = AndroidCanvas_androidKt.getNativeCanvas(contentDrawScope.getDrawContext().getCanvas());

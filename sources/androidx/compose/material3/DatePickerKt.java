@@ -25,10 +25,8 @@ import androidx.compose.foundation.layout.SizeKt;
 import androidx.compose.foundation.layout.SpacerKt;
 import androidx.compose.foundation.lazy.LazyListState;
 import androidx.compose.foundation.lazy.LazyListStateKt;
-import androidx.compose.foundation.shape.RoundedCornerShapeKt;
 import androidx.compose.material3.internal.CalendarDate;
 import androidx.compose.material3.internal.CalendarModel;
-import androidx.compose.material3.internal.CalendarModel_androidKt;
 import androidx.compose.material3.internal.CalendarMonth;
 import androidx.compose.material3.internal.Icons;
 import androidx.compose.material3.internal.ProvideContentColorTextStyleKt;
@@ -51,7 +49,6 @@ import androidx.compose.runtime.SnapshotStateKt;
 import androidx.compose.runtime.SnapshotStateKt__SnapshotStateKt;
 import androidx.compose.runtime.Updater;
 import androidx.compose.runtime.composer.linkbuffer.GroupFlagsKt;
-import androidx.compose.runtime.internal.ComposableLambda;
 import androidx.compose.runtime.internal.ComposableLambdaKt;
 import androidx.compose.runtime.saveable.RememberSaveableKt;
 import androidx.compose.runtime.saveable.Saver;
@@ -60,7 +57,6 @@ import androidx.compose.ui.ComposedModifierKt;
 import androidx.compose.ui.Modifier;
 import androidx.compose.ui.draw.ClipKt;
 import androidx.compose.ui.draw.DrawModifierKt;
-import androidx.compose.ui.draw.RotateKt;
 import androidx.compose.ui.focus.FocusRequester;
 import androidx.compose.ui.graphics.Color;
 import androidx.compose.ui.graphics.drawscope.ContentDrawScope;
@@ -80,7 +76,6 @@ import androidx.compose.ui.unit.Dp;
 import androidx.compose.ui.unit.IntSize;
 import androidx.media3.common.C;
 import androidx.media3.exoplayer.RendererCapabilities;
-import androidx.profileinstaller.ProfileVerifier;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.google.firebase.remoteconfig.RemoteConfigConstants;
 import java.util.ArrayList;
@@ -96,7 +91,6 @@ import kotlin.coroutines.jvm.internal.Boxing;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
-import kotlin.jvm.functions.Function3;
 import kotlin.jvm.functions.Function4;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.ranges.IntRange;
@@ -104,9 +98,7 @@ import kotlin.ranges.RangesKt;
 import kotlinx.coroutines.BuildersKt__Builders_commonKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.flow.FlowCollector;
-/* compiled from: DatePicker.kt */
 @Metadata(d1 = {"\u0000Æ\u0001\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\t\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0002\b%\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0018\u0002\n\u0002\b\b\u001aw\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u00072\b\b\u0002\u0010\b\u001a\u00020\t2\u0015\b\u0002\u0010\n\u001a\u000f\u0012\u0004\u0012\u00020\u0001\u0018\u00010\u000b¢\u0006\u0002\b\f2\u0015\b\u0002\u0010\r\u001a\u000f\u0012\u0004\u0012\u00020\u0001\u0018\u00010\u000b¢\u0006\u0002\b\f2\b\b\u0002\u0010\u000e\u001a\u00020\u000f2\n\b\u0002\u0010\u0010\u001a\u0004\u0018\u00010\u0011H\u0007¢\u0006\u0002\u0010\u0012\u001aE\u0010\u0013\u001a\u00020\u00032\n\b\u0002\u0010\u0014\u001a\u0004\u0018\u00010\u00152\n\b\u0002\u0010\u0016\u001a\u0004\u0018\u00010\u00152\b\b\u0002\u0010\u0017\u001a\u00020\u00182\b\b\u0002\u0010\u0019\u001a\u00020\u001a2\b\b\u0002\u0010\u001b\u001a\u00020\u001cH\u0007¢\u0006\u0004\b\u001d\u0010\u001e\u001aO\u0010\u001f\u001a\u00020\u00032\n\u0010 \u001a\u00060!j\u0002`\"2\n\b\u0002\u0010\u0014\u001a\u0004\u0018\u00010\u00152\n\b\u0002\u0010\u0016\u001a\u0004\u0018\u00010\u00152\b\b\u0002\u0010\u0017\u001a\u00020\u00182\b\b\u0002\u0010\u0019\u001a\u00020\u001a2\b\b\u0002\u0010\u001b\u001a\u00020\u001c¢\u0006\u0004\b#\u0010$\u001a\u0081\u0001\u0010%\u001a\u00020\u00012\u0006\u0010\u0004\u001a\u00020\u00052\u0013\u0010\n\u001a\u000f\u0012\u0004\u0012\u00020\u0001\u0018\u00010\u000b¢\u0006\u0002\b\f2\u0013\u0010\r\u001a\u000f\u0012\u0004\u0012\u00020\u0001\u0018\u00010\u000b¢\u0006\u0002\b\f2\u0013\u0010&\u001a\u000f\u0012\u0004\u0012\u00020\u0001\u0018\u00010\u000b¢\u0006\u0002\b\f2\u0006\u0010\b\u001a\u00020\t2\u0006\u0010'\u001a\u00020(2\u0006\u0010)\u001a\u00020*2\u0011\u0010+\u001a\r\u0012\u0004\u0012\u00020\u00010\u000b¢\u0006\u0002\b\fH\u0001¢\u0006\u0004\b,\u0010-\u001a;\u0010.\u001a\u00020\u00012\u0006\u0010\u0004\u001a\u00020\u00052\u0006\u0010/\u001a\u00020\u001a2\u0012\u00100\u001a\u000e\u0012\u0004\u0012\u00020\u001a\u0012\u0004\u0012\u00020\u0001012\u0006\u0010\b\u001a\u00020\tH\u0001¢\u0006\u0004\b2\u00103\u001a£\u0001\u00104\u001a\u00020\u00012\b\u00105\u001a\u0004\u0018\u00010\u00152\u0006\u00106\u001a\u00020\u00152\u0006\u0010/\u001a\u00020\u001a2#\u00107\u001a\u001f\u0012\u0015\u0012\u0013\u0018\u00010\u0015¢\u0006\f\b8\u0012\b\b9\u0012\u0004\b\b(:\u0012\u0004\u0012\u00020\u0001012!\u0010;\u001a\u001d\u0012\u0013\u0012\u00110\u0015¢\u0006\f\b8\u0012\b\b9\u0012\u0004\b\b(<\u0012\u0004\u0012\u00020\u0001012\u0006\u0010=\u001a\u00020>2\u0006\u0010\u0017\u001a\u00020\u00182\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\u001b\u001a\u00020\u001c2\u0006\u0010\b\u001a\u00020\t2\b\u0010\u0010\u001a\u0004\u0018\u00010\u0011H\u0003¢\u0006\u0004\b?\u0010@\u001a\u008d\u0001\u0010A\u001a\u00020\u00012\b\u00105\u001a\u0004\u0018\u00010\u00152\u0006\u00106\u001a\u00020\u00152!\u00107\u001a\u001d\u0012\u0013\u0012\u00110\u0015¢\u0006\f\b8\u0012\b\b9\u0012\u0004\b\b(:\u0012\u0004\u0012\u00020\u0001012!\u0010;\u001a\u001d\u0012\u0013\u0012\u00110\u0015¢\u0006\f\b8\u0012\b\b9\u0012\u0004\b\b(<\u0012\u0004\u0012\u00020\u0001012\u0006\u0010=\u001a\u00020>2\u0006\u0010\u0017\u001a\u00020\u00182\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\u001b\u001a\u00020\u001c2\u0006\u0010\b\u001a\u00020\tH\u0003¢\u0006\u0002\u0010B\u001aW\u0010C\u001a\u00020\u00012\u0006\u0010\u0004\u001a\u00020\u00052\u0013\u0010\n\u001a\u000f\u0012\u0004\u0012\u00020\u0001\u0018\u00010\u000b¢\u0006\u0002\b\f2\u0006\u0010D\u001a\u00020E2\u0006\u0010F\u001a\u00020E2\u0006\u0010G\u001a\u00020*2\u0011\u0010+\u001a\r\u0012\u0004\u0012\u00020\u00010\u000b¢\u0006\u0002\b\fH\u0001¢\u0006\u0004\bH\u0010I\u001a\u008d\u0001\u0010J\u001a\u00020\u00012\u0006\u0010K\u001a\u00020L2\b\u00105\u001a\u0004\u0018\u00010\u00152!\u00107\u001a\u001d\u0012\u0013\u0012\u00110\u0015¢\u0006\f\b8\u0012\b\b9\u0012\u0004\b\b(:\u0012\u0004\u0012\u00020\u0001012!\u0010;\u001a\u001d\u0012\u0013\u0012\u00110\u0015¢\u0006\f\b8\u0012\b\b9\u0012\u0004\b\b(<\u0012\u0004\u0012\u00020\u0001012\u0006\u0010=\u001a\u00020>2\u0006\u0010\u0017\u001a\u00020\u00182\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\u001b\u001a\u00020\u001c2\u0006\u0010\b\u001a\u00020\tH\u0003¢\u0006\u0002\u0010M\u001aI\u0010N\u001a\u00020\u00012\u0006\u0010K\u001a\u00020L2!\u0010;\u001a\u001d\u0012\u0013\u0012\u00110\u0015¢\u0006\f\b8\u0012\b\b9\u0012\u0004\b\b(<\u0012\u0004\u0012\u00020\u0001012\u0006\u0010=\u001a\u00020>2\u0006\u0010\u0017\u001a\u00020\u0018H\u0080@¢\u0006\u0002\u0010O\u001a\u001d\u0010P\u001a\u00020\u00012\u0006\u0010\b\u001a\u00020\t2\u0006\u0010=\u001a\u00020>H\u0001¢\u0006\u0002\u0010Q\u001a\u0082\u0001\u0010R\u001a\u00020\u00012\u0006\u0010S\u001a\u00020T2!\u00107\u001a\u001d\u0012\u0013\u0012\u00110\u0015¢\u0006\f\b8\u0012\b\b9\u0012\u0004\b\b(:\u0012\u0004\u0012\u00020\u0001012\u0006\u0010U\u001a\u00020\u00152\b\u0010V\u001a\u0004\u0018\u00010\u00152\b\u0010W\u001a\u0004\u0018\u00010\u00152\b\u0010X\u001a\u0004\u0018\u00010Y2\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\u001b\u001a\u00020\u001c2\u0006\u0010\b\u001a\u00020\t2\n\u0010 \u001a\u00060!j\u0002`\"H\u0001¢\u0006\u0002\u0010Z\u001a\u0010\u0010[\u001a\u00020\\2\u0006\u0010\u0017\u001a\u00020\u0018H\u0000\u001a7\u0010]\u001a\u0004\u0018\u00010^2\u0006\u0010_\u001a\u00020\u000f2\u0006\u0010`\u001a\u00020\u000f2\u0006\u0010a\u001a\u00020\u000f2\u0006\u0010b\u001a\u00020\u000f2\u0006\u0010c\u001a\u00020\u000fH\u0003¢\u0006\u0002\u0010d\u001ac\u0010e\u001a\u00020\u00012\u0006\u0010f\u001a\u00020^2\u0006\u0010\u0004\u001a\u00020\u00052\u0006\u0010g\u001a\u00020\u000f2\f\u0010h\u001a\b\u0012\u0004\u0012\u00020\u00010\u000b2\u0006\u0010i\u001a\u00020\u000f2\u0006\u0010j\u001a\u00020\u000f2\u0006\u0010k\u001a\u00020\u000f2\u0006\u0010l\u001a\u00020\u000f2\u0006\u0010m\u001a\u00020^2\u0006\u0010\b\u001a\u00020\tH\u0003¢\u0006\u0002\u0010n\u001a`\u0010o\u001a\u00020\u00012\u0006\u0010\u0004\u001a\u00020\u00052\u0006\u00106\u001a\u00020\u00152!\u0010p\u001a\u001d\u0012\u0013\u0012\u00110\\¢\u0006\f\b8\u0012\b\b9\u0012\u0004\b\b(q\u0012\u0004\u0012\u00020\u0001012\u0006\u0010\u001b\u001a\u00020\u001c2\u0006\u0010=\u001a\u00020>2\u0006\u0010\u0017\u001a\u00020\u00182\u0006\u0010\b\u001a\u00020\tH\u0003¢\u0006\u0002\u0010r\u001aS\u0010s\u001a\u00020\u00012\u0006\u0010f\u001a\u00020^2\u0006\u0010\u0004\u001a\u00020\u00052\u0006\u0010g\u001a\u00020\u000f2\u0006\u0010t\u001a\u00020\u000f2\f\u0010h\u001a\b\u0012\u0004\u0012\u00020\u00010\u000b2\u0006\u0010j\u001a\u00020\u000f2\u0006\u0010m\u001a\u00020^2\u0006\u0010\b\u001a\u00020\tH\u0003¢\u0006\u0002\u0010u\u001ag\u0010v\u001a\u00020\u00012\u0006\u0010\u0004\u001a\u00020\u00052\u0006\u0010w\u001a\u00020\u000f2\u0006\u0010x\u001a\u00020\u000f2\u0006\u0010y\u001a\u00020\u000f2\u0006\u0010z\u001a\u00020^2\f\u0010{\u001a\b\u0012\u0004\u0012\u00020\u00010\u000b2\f\u0010|\u001a\b\u0012\u0004\u0012\u00020\u00010\u000b2\f\u0010}\u001a\b\u0012\u0004\u0012\u00020\u00010\u000b2\u0006\u0010\b\u001a\u00020\tH\u0003¢\u0006\u0002\u0010~\u001aB\u0010\u007f\u001a\u00020\u00012\f\u0010h\u001a\b\u0012\u0004\u0012\u00020\u00010\u000b2\u0007\u0010\u0080\u0001\u001a\u00020\u000f2\b\b\u0002\u0010\u0004\u001a\u00020\u00052\u0011\u0010+\u001a\r\u0012\u0004\u0012\u00020\u00010\u000b¢\u0006\u0002\b\fH\u0003¢\u0006\u0003\u0010\u0081\u0001\u001aD\u0010\u0082\u0001\u001a\u00020\u00012\f\u0010h\u001a\b\u0012\u0004\u0012\u00020\u00010\u000b2\b\u0010\u0083\u0001\u001a\u00030\u0084\u00012\u0007\u0010\u0085\u0001\u001a\u00020^2\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010j\u001a\u00020\u000fH\u0003¢\u0006\u0003\u0010\u0086\u0001\"\u001a\u0010\u0087\u0001\u001a\u00020*X\u0080\u0004¢\u0006\r\n\u0003\u0010\u008a\u0001\u001a\u0006\b\u0088\u0001\u0010\u0089\u0001\"\u001a\u0010\u008b\u0001\u001a\u00020*X\u0080\u0004¢\u0006\r\n\u0003\u0010\u008a\u0001\u001a\u0006\b\u008c\u0001\u0010\u0089\u0001\"\u001a\u0010\u008d\u0001\u001a\u00020*X\u0080\u0004¢\u0006\r\n\u0003\u0010\u008a\u0001\u001a\u0006\b\u008e\u0001\u0010\u0089\u0001\"\u0018\u0010\u008f\u0001\u001a\u00030\u0090\u0001X\u0080\u0004¢\u0006\n\n\u0000\u001a\u0006\b\u0091\u0001\u0010\u0092\u0001\"\u0010\u0010\u0093\u0001\u001a\u00030\u0090\u0001X\u0082\u0004¢\u0006\u0002\n\u0000\"\u0010\u0010\u0094\u0001\u001a\u00030\u0090\u0001X\u0082\u0004¢\u0006\u0002\n\u0000\"\u0012\u0010\u0095\u0001\u001a\u00020*X\u0082\u0004¢\u0006\u0005\n\u0003\u0010\u008a\u0001\"\u000f\u0010\u0096\u0001\u001a\u00020\\X\u0082T¢\u0006\u0002\n\u0000\"\u000f\u0010\u0097\u0001\u001a\u00020\\X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u0098\u0001²\u0006\n\u0010y\u001a\u00020\u000fX\u008a\u008e\u0002"}, d2 = {"DatePicker", "", RemoteConfigConstants.ResponseFieldKey.STATE, "Landroidx/compose/material3/DatePickerState;", "modifier", "Landroidx/compose/ui/Modifier;", "dateFormatter", "Landroidx/compose/material3/DatePickerFormatter;", "colors", "Landroidx/compose/material3/DatePickerColors;", "title", "Lkotlin/Function0;", "Landroidx/compose/runtime/Composable;", "headline", "showModeToggle", "", "focusRequester", "Landroidx/compose/ui/focus/FocusRequester;", "(Landroidx/compose/material3/DatePickerState;Landroidx/compose/ui/Modifier;Landroidx/compose/material3/DatePickerFormatter;Landroidx/compose/material3/DatePickerColors;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;ZLandroidx/compose/ui/focus/FocusRequester;Landroidx/compose/runtime/Composer;II)V", "rememberDatePickerState", "initialSelectedDateMillis", "", "initialDisplayedMonthMillis", "yearRange", "Lkotlin/ranges/IntRange;", "initialDisplayMode", "Landroidx/compose/material3/DisplayMode;", "selectableDates", "Landroidx/compose/material3/SelectableDates;", "rememberDatePickerState-EU0dCGE", "(Ljava/lang/Long;Ljava/lang/Long;Lkotlin/ranges/IntRange;ILandroidx/compose/material3/SelectableDates;Landroidx/compose/runtime/Composer;II)Landroidx/compose/material3/DatePickerState;", "DatePickerState", "locale", "Ljava/util/Locale;", "Landroidx/compose/material3/CalendarLocale;", "DatePickerState-sHin3Bw", "(Ljava/util/Locale;Ljava/lang/Long;Ljava/lang/Long;Lkotlin/ranges/IntRange;ILandroidx/compose/material3/SelectableDates;)Landroidx/compose/material3/DatePickerState;", "DateEntryContainer", "modeToggleButton", "headlineTextStyle", "Landroidx/compose/ui/text/TextStyle;", "headerMinHeight", "Landroidx/compose/ui/unit/Dp;", FirebaseAnalytics.Param.CONTENT, "DateEntryContainer-au3_HiA", "(Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Landroidx/compose/material3/DatePickerColors;Landroidx/compose/ui/text/TextStyle;FLkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;I)V", "DisplayModeToggleButton", "displayMode", "onDisplayModeChange", "Lkotlin/Function1;", "DisplayModeToggleButton-iUJLfQg", "(Landroidx/compose/ui/Modifier;ILkotlin/jvm/functions/Function1;Landroidx/compose/material3/DatePickerColors;Landroidx/compose/runtime/Composer;I)V", "SwitchableDateEntryContent", "selectedDateMillis", "displayedMonthMillis", "onDateSelectionChange", "Lkotlin/ParameterName;", "name", "dateInMillis", "onDisplayedMonthChange", "monthInMillis", "calendarModel", "Landroidx/compose/material3/internal/CalendarModel;", "SwitchableDateEntryContent-KaiTk9E", "(Ljava/lang/Long;JILkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Landroidx/compose/material3/internal/CalendarModel;Lkotlin/ranges/IntRange;Landroidx/compose/material3/DatePickerFormatter;Landroidx/compose/material3/SelectableDates;Landroidx/compose/material3/DatePickerColors;Landroidx/compose/ui/focus/FocusRequester;Landroidx/compose/runtime/Composer;II)V", "DatePickerContent", "(Ljava/lang/Long;JLkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Landroidx/compose/material3/internal/CalendarModel;Lkotlin/ranges/IntRange;Landroidx/compose/material3/DatePickerFormatter;Landroidx/compose/material3/SelectableDates;Landroidx/compose/material3/DatePickerColors;Landroidx/compose/runtime/Composer;I)V", "DatePickerHeader", "titleContentColor", "Landroidx/compose/ui/graphics/Color;", "headlineContentColor", "minHeight", "DatePickerHeader-pc5RIQQ", "(Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function2;JJFLkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;I)V", "HorizontalMonthsList", "lazyListState", "Landroidx/compose/foundation/lazy/LazyListState;", "(Landroidx/compose/foundation/lazy/LazyListState;Ljava/lang/Long;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Landroidx/compose/material3/internal/CalendarModel;Lkotlin/ranges/IntRange;Landroidx/compose/material3/DatePickerFormatter;Landroidx/compose/material3/SelectableDates;Landroidx/compose/material3/DatePickerColors;Landroidx/compose/runtime/Composer;I)V", "updateDisplayedMonth", "(Landroidx/compose/foundation/lazy/LazyListState;Lkotlin/jvm/functions/Function1;Landroidx/compose/material3/internal/CalendarModel;Lkotlin/ranges/IntRange;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "WeekDays", "(Landroidx/compose/material3/DatePickerColors;Landroidx/compose/material3/internal/CalendarModel;Landroidx/compose/runtime/Composer;I)V", "Month", "month", "Landroidx/compose/material3/internal/CalendarMonth;", "todayMillis", "startDateMillis", "endDateMillis", "rangeSelectionInfo", "Landroidx/compose/material3/SelectedRangeInfo;", "(Landroidx/compose/material3/internal/CalendarMonth;Lkotlin/jvm/functions/Function1;JLjava/lang/Long;Ljava/lang/Long;Landroidx/compose/material3/SelectedRangeInfo;Landroidx/compose/material3/DatePickerFormatter;Landroidx/compose/material3/SelectableDates;Landroidx/compose/material3/DatePickerColors;Ljava/util/Locale;Landroidx/compose/runtime/Composer;I)V", "numberOfMonthsInRange", "", "dayContentDescription", "", "rangeSelectionEnabled", "isToday", "isStartDate", "isEndDate", "isInRange", "(ZZZZZLandroidx/compose/runtime/Composer;I)Ljava/lang/String;", "Day", "text", "selected", "onClick", "animateChecked", "enabled", "today", "inRange", "description", "(Ljava/lang/String;Landroidx/compose/ui/Modifier;ZLkotlin/jvm/functions/Function0;ZZZZLjava/lang/String;Landroidx/compose/material3/DatePickerColors;Landroidx/compose/runtime/Composer;I)V", "YearPicker", "onYearSelected", "year", "(Landroidx/compose/ui/Modifier;JLkotlin/jvm/functions/Function1;Landroidx/compose/material3/SelectableDates;Landroidx/compose/material3/internal/CalendarModel;Lkotlin/ranges/IntRange;Landroidx/compose/material3/DatePickerColors;Landroidx/compose/runtime/Composer;I)V", "Year", "currentYear", "(Ljava/lang/String;Landroidx/compose/ui/Modifier;ZZLkotlin/jvm/functions/Function0;ZLjava/lang/String;Landroidx/compose/material3/DatePickerColors;Landroidx/compose/runtime/Composer;I)V", "MonthsNavigation", "nextAvailable", "previousAvailable", "yearPickerVisible", "yearPickerText", "onNextClicked", "onPreviousClicked", "onYearPickerButtonClicked", "(Landroidx/compose/ui/Modifier;ZZZLjava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroidx/compose/material3/DatePickerColors;Landroidx/compose/runtime/Composer;I)V", "YearPickerMenuButton", "expanded", "(Lkotlin/jvm/functions/Function0;ZLandroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V", "IconButtonWithTooltip", "icon", "Landroidx/compose/ui/graphics/vector/ImageVector;", "contentDescription", "(Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/graphics/vector/ImageVector;Ljava/lang/String;Landroidx/compose/ui/Modifier;ZLandroidx/compose/runtime/Composer;II)V", "RecommendedSizeForAccessibility", "getRecommendedSizeForAccessibility", "()F", "F", "MonthYearHeight", "getMonthYearHeight", "DatePickerHorizontalPadding", "getDatePickerHorizontalPadding", "DatePickerModeTogglePadding", "Landroidx/compose/foundation/layout/PaddingValues;", "getDatePickerModeTogglePadding", "()Landroidx/compose/foundation/layout/PaddingValues;", "DatePickerTitlePadding", "DatePickerHeadlinePadding", "YearsVerticalPadding", "MaxCalendarRows", "YearsInRow", "material3"}, k = 2, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class DatePickerKt {
     private static final int MaxCalendarRows = 6;
     private static final int YearsInRow = 3;
@@ -118,515 +110,113 @@ public final class DatePickerKt {
     private static final PaddingValues DatePickerHeadlinePadding = PaddingKt.m1047PaddingValuesa9UjIt4$default(Dp.m8160constructorimpl(24.0f), 0.0f, Dp.m8160constructorimpl(12.0f), Dp.m8160constructorimpl(12.0f), 2, null);
     private static final float YearsVerticalPadding = Dp.m8160constructorimpl(16.0f);
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit DateEntryContainer_au3_HiA$lambda$10(Modifier modifier, Function2 function2, Function2 function22, Function2 function23, DatePickerColors datePickerColors, TextStyle textStyle, float f, Function2 function24, int i, Composer composer, int i2) {
+    static final Unit DateEntryContainer_au3_HiA$lambda$10(Modifier modifier, Function2 function2, Function2 function22, Function2 function23, DatePickerColors datePickerColors, TextStyle textStyle, float f, Function2 function24, int i, Composer composer, int i2) {
         m2432DateEntryContainerau3_HiA(modifier, function2, function22, function23, datePickerColors, textStyle, f, function24, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit DatePicker$lambda$3(DatePickerState datePickerState, Modifier modifier, DatePickerFormatter datePickerFormatter, DatePickerColors datePickerColors, Function2 function2, Function2 function22, boolean z, FocusRequester focusRequester, int i, int i2, Composer composer, int i3) {
+    static final Unit DatePicker$lambda$3(DatePickerState datePickerState, Modifier modifier, DatePickerFormatter datePickerFormatter, DatePickerColors datePickerColors, Function2 function2, Function2 function22, boolean z, FocusRequester focusRequester, int i, int i2, Composer composer, int i3) {
         DatePicker(datePickerState, modifier, datePickerFormatter, datePickerColors, function2, function22, z, focusRequester, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), i2);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit DatePickerContent$lambda$37(Long l, long j, Function1 function1, Function1 function12, CalendarModel calendarModel, IntRange intRange, DatePickerFormatter datePickerFormatter, SelectableDates selectableDates, DatePickerColors datePickerColors, int i, Composer composer, int i2) {
+    static final Unit DatePickerContent$lambda$37(Long l, long j, Function1 function1, Function1 function12, CalendarModel calendarModel, IntRange intRange, DatePickerFormatter datePickerFormatter, SelectableDates selectableDates, DatePickerColors datePickerColors, int i, Composer composer, int i2) {
         DatePickerContent(l, j, function1, function12, calendarModel, intRange, datePickerFormatter, selectableDates, datePickerColors, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit DatePickerHeader_pc5RIQQ$lambda$39(Modifier modifier, Function2 function2, long j, long j2, float f, Function2 function22, int i, Composer composer, int i2) {
+    static final Unit DatePickerHeader_pc5RIQQ$lambda$39(Modifier modifier, Function2 function2, long j, long j2, float f, Function2 function22, int i, Composer composer, int i2) {
         m2433DatePickerHeaderpc5RIQQ(modifier, function2, j, j2, f, function22, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit Day$lambda$62(String str, Modifier modifier, boolean z, Function0 function0, boolean z2, boolean z3, boolean z4, boolean z5, String str2, DatePickerColors datePickerColors, int i, Composer composer, int i2) {
+    static final Unit Day$lambda$62(String str, Modifier modifier, boolean z, Function0 function0, boolean z2, boolean z3, boolean z4, boolean z5, String str2, DatePickerColors datePickerColors, int i, Composer composer, int i2) {
         Day(str, modifier, z, function0, z2, z3, z4, z5, str2, datePickerColors, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit DisplayModeToggleButton_iUJLfQg$lambda$11(Modifier modifier, int i, Function1 function1, DatePickerColors datePickerColors, int i2, Composer composer, int i3) {
+    static final Unit DisplayModeToggleButton_iUJLfQg$lambda$11(Modifier modifier, int i, Function1 function1, DatePickerColors datePickerColors, int i2, Composer composer, int i3) {
         m2436DisplayModeToggleButtoniUJLfQg(modifier, i, function1, datePickerColors, composer, RecomposeScopeImplKt.updateChangedFlags(i2 | 1));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit HorizontalMonthsList$lambda$42(LazyListState lazyListState, Long l, Function1 function1, Function1 function12, CalendarModel calendarModel, IntRange intRange, DatePickerFormatter datePickerFormatter, SelectableDates selectableDates, DatePickerColors datePickerColors, int i, Composer composer, int i2) {
+    static final Unit HorizontalMonthsList$lambda$42(LazyListState lazyListState, Long l, Function1 function1, Function1 function12, CalendarModel calendarModel, IntRange intRange, DatePickerFormatter datePickerFormatter, SelectableDates selectableDates, DatePickerColors datePickerColors, int i, Composer composer, int i2) {
         HorizontalMonthsList(lazyListState, l, function1, function12, calendarModel, intRange, datePickerFormatter, selectableDates, datePickerColors, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit IconButtonWithTooltip$lambda$71(Function0 function0, ImageVector imageVector, String str, Modifier modifier, boolean z, int i, int i2, Composer composer, int i3) {
+    static final Unit IconButtonWithTooltip$lambda$71(Function0 function0, ImageVector imageVector, String str, Modifier modifier, boolean z, int i, int i2, Composer composer, int i3) {
         IconButtonWithTooltip(function0, imageVector, str, modifier, z, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), i2);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit Month$lambda$59(CalendarMonth calendarMonth, Function1 function1, long j, Long l, Long l2, SelectedRangeInfo selectedRangeInfo, DatePickerFormatter datePickerFormatter, SelectableDates selectableDates, DatePickerColors datePickerColors, Locale locale, int i, Composer composer, int i2) {
+    static final Unit Month$lambda$59(CalendarMonth calendarMonth, Function1 function1, long j, Long l, Long l2, SelectedRangeInfo selectedRangeInfo, DatePickerFormatter datePickerFormatter, SelectableDates selectableDates, DatePickerColors datePickerColors, Locale locale, int i, Composer composer, int i2) {
         Month(calendarMonth, function1, j, l, l2, selectedRangeInfo, datePickerFormatter, selectableDates, datePickerColors, locale, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit MonthsNavigation$lambda$69(Modifier modifier, boolean z, boolean z2, boolean z3, String str, Function0 function0, Function0 function02, Function0 function03, DatePickerColors datePickerColors, int i, Composer composer, int i2) {
+    static final Unit MonthsNavigation$lambda$69(Modifier modifier, boolean z, boolean z2, boolean z3, String str, Function0 function0, Function0 function02, Function0 function03, DatePickerColors datePickerColors, int i, Composer composer, int i2) {
         MonthsNavigation(modifier, z, z2, z3, str, function0, function02, function03, datePickerColors, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final int SwitchableDateEntryContent_KaiTk9E$lambda$21$lambda$20$lambda$15(int i) {
+    static final int SwitchableDateEntryContent_KaiTk9E$lambda$21$lambda$20$lambda$15(int i) {
         return i;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final int SwitchableDateEntryContent_KaiTk9E$lambda$21$lambda$20$lambda$16(int i, int i2) {
+    static final int SwitchableDateEntryContent_KaiTk9E$lambda$21$lambda$20$lambda$16(int i, int i2) {
         return i;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final int SwitchableDateEntryContent_KaiTk9E$lambda$21$lambda$20$lambda$17(int i, int i2) {
+    static final int SwitchableDateEntryContent_KaiTk9E$lambda$21$lambda$20$lambda$17(int i, int i2) {
         return i;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final int SwitchableDateEntryContent_KaiTk9E$lambda$21$lambda$20$lambda$18(int i) {
+    static final int SwitchableDateEntryContent_KaiTk9E$lambda$21$lambda$20$lambda$18(int i) {
         return i;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final FiniteAnimationSpec SwitchableDateEntryContent_KaiTk9E$lambda$21$lambda$20$lambda$19(FiniteAnimationSpec finiteAnimationSpec, IntSize intSize, IntSize intSize2) {
+    static final FiniteAnimationSpec SwitchableDateEntryContent_KaiTk9E$lambda$21$lambda$20$lambda$19(FiniteAnimationSpec finiteAnimationSpec, IntSize intSize, IntSize intSize2) {
         return finiteAnimationSpec;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit SwitchableDateEntryContent_KaiTk9E$lambda$22(Long l, long j, int i, Function1 function1, Function1 function12, CalendarModel calendarModel, IntRange intRange, DatePickerFormatter datePickerFormatter, SelectableDates selectableDates, DatePickerColors datePickerColors, FocusRequester focusRequester, int i2, int i3, Composer composer, int i4) {
+    static final Unit SwitchableDateEntryContent_KaiTk9E$lambda$22(Long l, long j, int i, Function1 function1, Function1 function12, CalendarModel calendarModel, IntRange intRange, DatePickerFormatter datePickerFormatter, SelectableDates selectableDates, DatePickerColors datePickerColors, FocusRequester focusRequester, int i2, int i3, Composer composer, int i4) {
         m2437SwitchableDateEntryContentKaiTk9E(l, j, i, function1, function12, calendarModel, intRange, datePickerFormatter, selectableDates, datePickerColors, focusRequester, composer, RecomposeScopeImplKt.updateChangedFlags(i2 | 1), RecomposeScopeImplKt.updateChangedFlags(i3));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit WeekDays$lambda$49(DatePickerColors datePickerColors, CalendarModel calendarModel, int i, Composer composer, int i2) {
+    static final Unit WeekDays$lambda$49(DatePickerColors datePickerColors, CalendarModel calendarModel, int i, Composer composer, int i2) {
         WeekDays(datePickerColors, calendarModel, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit Year$lambda$67(String str, Modifier modifier, boolean z, boolean z2, Function0 function0, boolean z3, String str2, DatePickerColors datePickerColors, int i, Composer composer, int i2) {
+    static final Unit Year$lambda$67(String str, Modifier modifier, boolean z, boolean z2, Function0 function0, boolean z3, String str2, DatePickerColors datePickerColors, int i, Composer composer, int i2) {
         Year(str, modifier, z, z2, function0, z3, str2, datePickerColors, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit YearPicker$lambda$63(Modifier modifier, long j, Function1 function1, SelectableDates selectableDates, CalendarModel calendarModel, IntRange intRange, DatePickerColors datePickerColors, int i, Composer composer, int i2) {
+    static final Unit YearPicker$lambda$63(Modifier modifier, long j, Function1 function1, SelectableDates selectableDates, CalendarModel calendarModel, IntRange intRange, DatePickerColors datePickerColors, int i, Composer composer, int i2) {
         YearPicker(modifier, j, function1, selectableDates, calendarModel, intRange, datePickerColors, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit YearPickerMenuButton$lambda$70(Function0 function0, boolean z, Modifier modifier, Function2 function2, int i, int i2, Composer composer, int i3) {
+    static final Unit YearPickerMenuButton$lambda$70(Function0 function0, boolean z, Modifier modifier, Function2 function2, int i, int i2, Composer composer, int i3) {
         YearPickerMenuButton(function0, z, modifier, function2, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), i2);
         return Unit.INSTANCE;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:154:0x02c6  */
-    /* JADX WARN: Removed duplicated region for block: B:157:0x02da  */
-    /* JADX WARN: Removed duplicated region for block: B:159:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:26:0x004d  */
-    /* JADX WARN: Removed duplicated region for block: B:38:0x006a  */
-    /* JADX WARN: Removed duplicated region for block: B:46:0x007f  */
-    /* JADX WARN: Removed duplicated region for block: B:49:0x0085  */
-    /* JADX WARN: Removed duplicated region for block: B:50:0x0088  */
-    /* JADX WARN: Removed duplicated region for block: B:60:0x00a3  */
-    /* JADX WARN: Removed duplicated region for block: B:61:0x00a5  */
-    /* JADX WARN: Removed duplicated region for block: B:71:0x00bf  */
-    /* JADX WARN: Removed duplicated region for block: B:72:0x00c1  */
-    /* JADX WARN: Removed duplicated region for block: B:82:0x00dc  */
-    /* JADX WARN: Removed duplicated region for block: B:83:0x00e1  */
-    /* JADX WARN: Removed duplicated region for block: B:92:0x0102  */
-    /* JADX WARN: Removed duplicated region for block: B:93:0x0104  */
-    /* JADX WARN: Removed duplicated region for block: B:96:0x010d  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final void DatePicker(final DatePickerState datePickerState, Modifier modifier, DatePickerFormatter datePickerFormatter, DatePickerColors datePickerColors, Function2<? super Composer, ? super Integer, Unit> function2, Function2<? super Composer, ? super Integer, Unit> function22, boolean z, FocusRequester focusRequester, Composer composer, final int i, final int i2) {
-        int i3;
-        Modifier.Companion companion;
-        Object obj;
-        int i4;
-        ComposableLambda composableLambda;
-        int i5;
-        ComposableLambda composableLambda2;
-        int i6;
-        boolean z2;
-        int i7;
-        Composer composer2;
-        final DatePickerFormatter datePickerFormatter2;
-        final FocusRequester focusRequester2;
-        final Modifier modifier2;
-        final DatePickerColors datePickerColors2;
-        final Function2<? super Composer, ? super Integer, Unit> function23;
-        final boolean z3;
-        ScopeUpdateScope endRestartGroup;
-        final DatePickerFormatter datePickerFormatter3;
-        final DatePickerColors datePickerColors3;
-        int i8;
-        boolean z4;
-        int i9;
-        Function2<? super Composer, ? super Integer, Unit> function24;
-        boolean z5;
-        DatePickerColors datePickerColors4;
-        Modifier modifier3;
-        int i10;
-        FocusRequester focusRequester3;
-        CalendarModel createCalendarModel;
-        DatePickerFormatter datePickerFormatter4;
-        ComposableLambda composableLambda3;
-        int i11;
-        int i12;
-        Composer startRestartGroup = composer.startRestartGroup(1105472031);
-        ComposerKt.sourceInformation(startRestartGroup, "C(DatePicker)N(state,modifier,dateFormatter,colors,title,headline,showModeToggle,focusRequester)192@9028L207,216@9909L5,219@10018L701,199@9240L1479:DatePicker.kt#uh7d8r");
-        if ((i2 & 1) != 0) {
-            i3 = i | 6;
-        } else if ((i & 6) == 0) {
-            i3 = (startRestartGroup.changed(datePickerState) ? 4 : 2) | i;
-        } else {
-            i3 = i;
-        }
-        int i13 = i2 & 2;
-        if (i13 != 0) {
-            i3 |= 48;
-        } else if ((i & 48) == 0) {
-            companion = modifier;
-            i3 |= startRestartGroup.changed(companion) ? 32 : 16;
-            if ((i & RendererCapabilities.DECODER_SUPPORT_MASK) == 0) {
-                if ((i2 & 4) == 0) {
-                    if ((i & 512) == 0 ? startRestartGroup.changed(datePickerFormatter) : startRestartGroup.changedInstance(datePickerFormatter)) {
-                        i12 = 256;
-                        i3 |= i12;
-                    }
-                }
-                i12 = 128;
-                i3 |= i12;
-            }
-            if ((i & 3072) != 0) {
-                if ((i2 & 8) == 0) {
-                    obj = datePickerColors;
-                    if (startRestartGroup.changed(obj)) {
-                        i11 = 2048;
-                        i3 |= i11;
-                    }
-                } else {
-                    obj = datePickerColors;
-                }
-                i11 = 1024;
-                i3 |= i11;
-            } else {
-                obj = datePickerColors;
-            }
-            i4 = i2 & 16;
-            if (i4 == 0) {
-                i3 |= 24576;
-            } else if ((i & 24576) == 0) {
-                composableLambda = function2;
-                i3 |= startRestartGroup.changedInstance(composableLambda) ? 16384 : 8192;
-                i5 = i2 & 32;
-                if (i5 != 0) {
-                    i3 |= ProfileVerifier.CompilationStatus.RESULT_CODE_ERROR_CANT_WRITE_PROFILE_VERIFICATION_RESULT_CACHE_FILE;
-                } else if ((196608 & i) == 0) {
-                    composableLambda2 = function22;
-                    i3 |= startRestartGroup.changedInstance(composableLambda2) ? 131072 : 65536;
-                    i6 = i2 & 64;
-                    if (i6 == 0) {
-                        i3 |= 1572864;
-                    } else if ((1572864 & i) == 0) {
-                        z2 = z;
-                        i3 |= startRestartGroup.changed(z2) ? 1048576 : 524288;
-                        i7 = i2 & 128;
-                        if (i7 != 0) {
-                            i3 |= 12582912;
-                        } else if ((i & 12582912) == 0) {
-                            i3 |= startRestartGroup.changed(focusRequester) ? 8388608 : 4194304;
-                        }
-                        if (startRestartGroup.shouldExecute((i3 & 4793491) != 4793490, i3 & 1)) {
-                            startRestartGroup.startDefaults();
-                            ComposerKt.sourceInformation(startRestartGroup, "170@8134L47,171@8233L8,172@8282L224,179@8550L335,189@8961L29");
-                            if ((i & 1) == 0 || startRestartGroup.getDefaultsInvalid()) {
-                                if (i13 != 0) {
-                                    companion = Modifier.Companion;
-                                }
-                                if ((i2 & 4) != 0) {
-                                    ComposerKt.sourceInformationMarkerStart(startRestartGroup, 1501703950, "CC(remember):DatePicker.kt#9igjgp");
-                                    Object rememberedValue = startRestartGroup.rememberedValue();
-                                    if (rememberedValue == Composer.Companion.getEmpty()) {
-                                        rememberedValue = DatePickerDefaults.dateFormatter$default(DatePickerDefaults.INSTANCE, null, null, null, 7, null);
-                                        startRestartGroup.updateRememberedValue(rememberedValue);
-                                    }
-                                    datePickerFormatter3 = (DatePickerFormatter) rememberedValue;
-                                    ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-                                    i3 &= -897;
-                                } else {
-                                    datePickerFormatter3 = datePickerFormatter;
-                                }
-                                if ((i2 & 8) != 0) {
-                                    datePickerColors3 = DatePickerDefaults.INSTANCE.colors(startRestartGroup, 6);
-                                    i3 &= -7169;
-                                } else {
-                                    datePickerColors3 = obj;
-                                }
-                                if (i4 != 0) {
-                                    i8 = i3;
-                                    z4 = true;
-                                    composableLambda = ComposableLambdaKt.rememberComposableLambda(1655706771, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.DatePickerKt$DatePicker$2
-                                        @Override // kotlin.jvm.functions.Function2
-                                        public /* bridge */ /* synthetic */ Unit invoke(Composer composer3, Integer num) {
-                                            invoke(composer3, num.intValue());
-                                            return Unit.INSTANCE;
-                                        }
-
-                                        public final void invoke(Composer composer3, int i14) {
-                                            PaddingValues paddingValues;
-                                            ComposerKt.sourceInformation(composer3, "C173@8311L189:DatePicker.kt#uh7d8r");
-                                            if (!composer3.shouldExecute((i14 & 3) != 2, i14 & 1)) {
-                                                composer3.skipToGroupEnd();
-                                                return;
-                                            }
-                                            if (ComposerKt.isTraceInProgress()) {
-                                                ComposerKt.traceEventStart(1655706771, i14, -1, "androidx.compose.material3.DatePicker.<anonymous> (DatePicker.kt:173)");
-                                            }
-                                            DatePickerDefaults datePickerDefaults = DatePickerDefaults.INSTANCE;
-                                            int mo2441getDisplayModejFl4v0 = DatePickerState.this.mo2441getDisplayModejFl4v0();
-                                            paddingValues = DatePickerKt.DatePickerTitlePadding;
-                                            datePickerDefaults.m2428DatePickerTitleFNtVw6o(mo2441getDisplayModejFl4v0, PaddingKt.padding(Modifier.Companion, paddingValues), datePickerColors3.m2422getTitleContentColor0d7_KjU(), composer3, 3120, 0);
-                                            if (ComposerKt.isTraceInProgress()) {
-                                                ComposerKt.traceEventEnd();
-                                            }
-                                        }
-                                    }, startRestartGroup, 54);
-                                    i9 = 54;
-                                } else {
-                                    i8 = i3;
-                                    z4 = true;
-                                    i9 = 54;
-                                }
-                                if (i5 != 0) {
-                                    composableLambda2 = ComposableLambdaKt.rememberComposableLambda(1439279037, z4, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.DatePickerKt$DatePicker$3
-                                        @Override // kotlin.jvm.functions.Function2
-                                        public /* bridge */ /* synthetic */ Unit invoke(Composer composer3, Integer num) {
-                                            invoke(composer3, num.intValue());
-                                            return Unit.INSTANCE;
-                                        }
-
-                                        public final void invoke(Composer composer3, int i14) {
-                                            PaddingValues paddingValues;
-                                            ComposerKt.sourceInformation(composer3, "C180@8579L300:DatePicker.kt#uh7d8r");
-                                            if (!composer3.shouldExecute((i14 & 3) != 2, i14 & 1)) {
-                                                composer3.skipToGroupEnd();
-                                                return;
-                                            }
-                                            if (ComposerKt.isTraceInProgress()) {
-                                                ComposerKt.traceEventStart(1439279037, i14, -1, "androidx.compose.material3.DatePicker.<anonymous> (DatePicker.kt:180)");
-                                            }
-                                            DatePickerDefaults datePickerDefaults = DatePickerDefaults.INSTANCE;
-                                            Long selectedDateMillis = DatePickerState.this.getSelectedDateMillis();
-                                            int mo2441getDisplayModejFl4v0 = DatePickerState.this.mo2441getDisplayModejFl4v0();
-                                            DatePickerFormatter datePickerFormatter5 = datePickerFormatter3;
-                                            paddingValues = DatePickerKt.DatePickerHeadlinePadding;
-                                            datePickerDefaults.m2427DatePickerHeadlineISIPfiY(selectedDateMillis, mo2441getDisplayModejFl4v0, datePickerFormatter5, PaddingKt.padding(Modifier.Companion, paddingValues), datePickerColors3.m2415getHeadlineContentColor0d7_KjU(), composer3, 199680, 0);
-                                            if (ComposerKt.isTraceInProgress()) {
-                                                ComposerKt.traceEventEnd();
-                                            }
-                                        }
-                                    }, startRestartGroup, i9);
-                                }
-                                if (i6 != 0) {
-                                    z2 = true;
-                                }
-                                if (i7 != 0) {
-                                    ComposerKt.sourceInformationMarkerStart(startRestartGroup, 1501730396, "CC(remember):DatePicker.kt#9igjgp");
-                                    Object rememberedValue2 = startRestartGroup.rememberedValue();
-                                    if (rememberedValue2 == Composer.Companion.getEmpty()) {
-                                        rememberedValue2 = new FocusRequester();
-                                        startRestartGroup.updateRememberedValue(rememberedValue2);
-                                    }
-                                    ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-                                    DatePickerColors datePickerColors5 = datePickerColors3;
-                                    focusRequester3 = (FocusRequester) rememberedValue2;
-                                    z5 = z2;
-                                    datePickerColors4 = datePickerColors5;
-                                    function24 = composableLambda;
-                                    modifier3 = companion;
-                                    i10 = i8;
-                                } else {
-                                    function24 = composableLambda;
-                                    z5 = z2;
-                                    datePickerColors4 = datePickerColors3;
-                                    modifier3 = companion;
-                                    i10 = i8;
-                                    focusRequester3 = focusRequester;
-                                }
-                            } else {
-                                startRestartGroup.skipToGroupEnd();
-                                if ((i2 & 4) != 0) {
-                                    i3 &= -897;
-                                }
-                                if ((i2 & 8) != 0) {
-                                    i3 &= -7169;
-                                }
-                                datePickerFormatter3 = datePickerFormatter;
-                                focusRequester3 = focusRequester;
-                                function24 = composableLambda;
-                                modifier3 = companion;
-                                i10 = i3;
-                                z5 = z2;
-                                datePickerColors4 = obj;
-                            }
-                            startRestartGroup.endDefaults();
-                            if (ComposerKt.isTraceInProgress()) {
-                                ComposerKt.traceEventStart(1105472031, i10, -1, "androidx.compose.material3.DatePicker (DatePicker.kt:190)");
-                            }
-                            Locale locale = datePickerState.getLocale();
-                            ComposerKt.sourceInformationMarkerStart(startRestartGroup, 1501732718, "CC(remember):DatePicker.kt#9igjgp");
-                            boolean changed = startRestartGroup.changed(locale);
-                            Object rememberedValue3 = startRestartGroup.rememberedValue();
-                            if (changed || rememberedValue3 == Composer.Companion.getEmpty()) {
-                                if (datePickerState instanceof BaseDatePickerStateImpl) {
-                                    createCalendarModel = ((BaseDatePickerStateImpl) datePickerState).getCalendarModel();
-                                } else {
-                                    createCalendarModel = CalendarModel_androidKt.createCalendarModel(datePickerState.getLocale());
-                                }
-                                rememberedValue3 = createCalendarModel;
-                                startRestartGroup.updateRememberedValue(rememberedValue3);
-                            }
-                            CalendarModel calendarModel = (CalendarModel) rememberedValue3;
-                            ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-                            if (z5) {
-                                startRestartGroup.startReplaceGroup(-690551113);
-                                ComposerKt.sourceInformation(startRestartGroup, "205@9418L364");
-                                datePickerFormatter4 = datePickerFormatter3;
-                                composableLambda3 = ComposableLambdaKt.rememberComposableLambda(-1483431603, true, new DatePickerKt$DatePicker$5(datePickerState, datePickerColors4), startRestartGroup, 54);
-                                startRestartGroup.endReplaceGroup();
-                            } else {
-                                datePickerFormatter4 = datePickerFormatter3;
-                                startRestartGroup.startReplaceGroup(-690163489);
-                                startRestartGroup.endReplaceGroup();
-                                composableLambda3 = null;
-                            }
-                            FocusRequester focusRequester4 = focusRequester3;
-                            DatePickerFormatter datePickerFormatter5 = datePickerFormatter4;
-                            int i14 = i10 >> 9;
-                            composer2 = startRestartGroup;
-                            m2432DateEntryContainerau3_HiA(modifier3, function24, composableLambda2, composableLambda3, datePickerColors4, TypographyKt.getValue(DatePickerModalTokens.INSTANCE.getHeaderHeadlineFont(), startRestartGroup, 6), DatePickerModalTokens.INSTANCE.m3765getHeaderContainerHeightD9Ej5fM(), ComposableLambdaKt.rememberComposableLambda(-1346903698, true, new DatePickerKt$DatePicker$6(datePickerState, calendarModel, datePickerFormatter4, datePickerColors4, focusRequester4), startRestartGroup, 54), composer2, ((i10 >> 3) & 14) | 14155776 | (i14 & 112) | (i14 & 896) | (57344 & (i10 << 3)));
-                            if (ComposerKt.isTraceInProgress()) {
-                                ComposerKt.traceEventEnd();
-                            }
-                            datePickerFormatter2 = datePickerFormatter5;
-                            focusRequester2 = focusRequester4;
-                            z3 = z5;
-                            modifier2 = modifier3;
-                            function23 = function24;
-                            datePickerColors2 = datePickerColors4;
-                        } else {
-                            composer2 = startRestartGroup;
-                            composer2.skipToGroupEnd();
-                            datePickerFormatter2 = datePickerFormatter;
-                            focusRequester2 = focusRequester;
-                            modifier2 = companion;
-                            datePickerColors2 = obj;
-                            function23 = composableLambda;
-                            z3 = z2;
-                        }
-                        final Function2<? super Composer, ? super Integer, Unit> function25 = composableLambda2;
-                        endRestartGroup = composer2.endRestartGroup();
-                        if (endRestartGroup != null) {
-                            endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.material3.DatePickerKt$$ExternalSyntheticLambda0
-                                @Override // kotlin.jvm.functions.Function2
-                                public final Object invoke(Object obj2, Object obj3) {
-                                    return DatePickerKt.DatePicker$lambda$3(DatePickerState.this, modifier2, datePickerFormatter2, datePickerColors2, function23, function25, z3, focusRequester2, i, i2, (Composer) obj2, ((Integer) obj3).intValue());
-                                }
-                            });
-                            return;
-                        }
-                        return;
-                    }
-                    z2 = z;
-                    i7 = i2 & 128;
-                    if (i7 != 0) {
-                    }
-                    if (startRestartGroup.shouldExecute((i3 & 4793491) != 4793490, i3 & 1)) {
-                    }
-                    final Function2 function252 = composableLambda2;
-                    endRestartGroup = composer2.endRestartGroup();
-                    if (endRestartGroup != null) {
-                    }
-                }
-                composableLambda2 = function22;
-                i6 = i2 & 64;
-                if (i6 == 0) {
-                }
-                z2 = z;
-                i7 = i2 & 128;
-                if (i7 != 0) {
-                }
-                if (startRestartGroup.shouldExecute((i3 & 4793491) != 4793490, i3 & 1)) {
-                }
-                final Function2 function2522 = composableLambda2;
-                endRestartGroup = composer2.endRestartGroup();
-                if (endRestartGroup != null) {
-                }
-            }
-            composableLambda = function2;
-            i5 = i2 & 32;
-            if (i5 != 0) {
-            }
-            composableLambda2 = function22;
-            i6 = i2 & 64;
-            if (i6 == 0) {
-            }
-            z2 = z;
-            i7 = i2 & 128;
-            if (i7 != 0) {
-            }
-            if (startRestartGroup.shouldExecute((i3 & 4793491) != 4793490, i3 & 1)) {
-            }
-            final Function2 function25222 = composableLambda2;
-            endRestartGroup = composer2.endRestartGroup();
-            if (endRestartGroup != null) {
-            }
-        }
-        companion = modifier;
-        if ((i & RendererCapabilities.DECODER_SUPPORT_MASK) == 0) {
-        }
-        if ((i & 3072) != 0) {
-        }
-        i4 = i2 & 16;
-        if (i4 == 0) {
-        }
-        composableLambda = function2;
-        i5 = i2 & 32;
-        if (i5 != 0) {
-        }
-        composableLambda2 = function22;
-        i6 = i2 & 64;
-        if (i6 == 0) {
-        }
-        z2 = z;
-        i7 = i2 & 128;
-        if (i7 != 0) {
-        }
-        if (startRestartGroup.shouldExecute((i3 & 4793491) != 4793490, i3 & 1)) {
-        }
-        final Function2 function252222 = composableLambda2;
-        endRestartGroup = composer2.endRestartGroup();
-        if (endRestartGroup != null) {
-        }
+    public static final void DatePicker(final androidx.compose.material3.DatePickerState r27, androidx.compose.ui.Modifier r28, androidx.compose.material3.DatePickerFormatter r29, androidx.compose.material3.DatePickerColors r30, kotlin.jvm.functions.Function2<? super androidx.compose.runtime.Composer, ? super java.lang.Integer, kotlin.Unit> r31, kotlin.jvm.functions.Function2<? super androidx.compose.runtime.Composer, ? super java.lang.Integer, kotlin.Unit> r32, boolean r33, androidx.compose.ui.focus.FocusRequester r34, androidx.compose.runtime.Composer r35, final int r36, final int r37) {
+        /*
+            Method dump skipped, instructions count: 741
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.material3.DatePickerKt.DatePicker(androidx.compose.material3.DatePickerState, androidx.compose.ui.Modifier, androidx.compose.material3.DatePickerFormatter, androidx.compose.material3.DatePickerColors, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, boolean, androidx.compose.ui.focus.FocusRequester, androidx.compose.runtime.Composer, int, int):void");
     }
 
-    /* renamed from: rememberDatePickerState-EU0dCGE  reason: not valid java name */
     public static final DatePickerState m2439rememberDatePickerStateEU0dCGE(Long l, Long l2, IntRange intRange, int i, SelectableDates selectableDates, Composer composer, int i2, int i3) {
         ComposerKt.sourceInformationMarkerStart(composer, 2065763010, "C(rememberDatePickerState)N(initialSelectedDateMillis,initialDisplayedMonthMillis,yearRange,initialDisplayMode:c#material3.DisplayMode,selectableDates)374@15968L15,375@16072L384,375@15995L461:DatePicker.kt#uh7d8r");
         if ((i3 & 1) != 0) {
@@ -652,8 +242,8 @@ public final class DatePickerKt {
         boolean changedInstance2 = changedInstance | z | composer.changedInstance(defaultLocale);
         Object rememberedValue = composer.rememberedValue();
         if (changedInstance2 || rememberedValue == Composer.Companion.getEmpty()) {
-            rememberedValue = new Function0() { // from class: androidx.compose.material3.DatePickerKt$$ExternalSyntheticLambda1
-                @Override // kotlin.jvm.functions.Function0
+            rememberedValue = new Function0() {
+                @Override
                 public final Object invoke() {
                     return DatePickerKt.rememberDatePickerState_EU0dCGE$lambda$5$lambda$4(l3, l4, yearRange, m2481getPickerjFl4v0, allDates, defaultLocale);
                 }
@@ -670,13 +260,11 @@ public final class DatePickerKt {
         return datePickerStateImpl;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final DatePickerStateImpl rememberDatePickerState_EU0dCGE$lambda$5$lambda$4(Long l, Long l2, IntRange intRange, int i, SelectableDates selectableDates, Locale locale) {
+    static final DatePickerStateImpl rememberDatePickerState_EU0dCGE$lambda$5$lambda$4(Long l, Long l2, IntRange intRange, int i, SelectableDates selectableDates, Locale locale) {
         return new DatePickerStateImpl(l, l2, intRange, i, selectableDates, locale, null);
     }
 
-    /* renamed from: DatePickerState-sHin3Bw$default  reason: not valid java name */
-    public static /* synthetic */ DatePickerState m2435DatePickerStatesHin3Bw$default(Locale locale, Long l, Long l2, IntRange intRange, int i, SelectableDates selectableDates, int i2, Object obj) {
+    public static DatePickerState m2435DatePickerStatesHin3Bw$default(Locale locale, Long l, Long l2, IntRange intRange, int i, SelectableDates selectableDates, int i2, Object obj) {
         if ((i2 & 2) != 0) {
             l = null;
         }
@@ -697,12 +285,10 @@ public final class DatePickerKt {
         return m2434DatePickerStatesHin3Bw(locale, l, l2, intRange2, i, selectableDates2);
     }
 
-    /* renamed from: DatePickerState-sHin3Bw  reason: not valid java name */
     public static final DatePickerState m2434DatePickerStatesHin3Bw(Locale locale, Long l, Long l2, IntRange intRange, int i, SelectableDates selectableDates) {
         return new DatePickerStateImpl(l, l2, intRange, i, selectableDates, locale, null);
     }
 
-    /* renamed from: DateEntryContainer-au3_HiA  reason: not valid java name */
     public static final void m2432DateEntryContainerau3_HiA(final Modifier modifier, final Function2<? super Composer, ? super Integer, Unit> function2, final Function2<? super Composer, ? super Integer, Unit> function22, final Function2<? super Composer, ? super Integer, Unit> function23, final DatePickerColors datePickerColors, final TextStyle textStyle, final float f, final Function2<? super Composer, ? super Integer, Unit> function24, Composer composer, final int i) {
         int i2;
         Object obj;
@@ -766,8 +352,8 @@ public final class DatePickerKt {
             ComposerKt.sourceInformationMarkerStart(startRestartGroup, 1637966303, "CC(remember):DatePicker.kt#9igjgp");
             Object rememberedValue = startRestartGroup.rememberedValue();
             if (rememberedValue == Composer.Companion.getEmpty()) {
-                rememberedValue = new Function1() { // from class: androidx.compose.material3.DatePickerKt$$ExternalSyntheticLambda29
-                    @Override // kotlin.jvm.functions.Function1
+                rememberedValue = new Function1() {
+                    @Override
                     public final Object invoke(Object obj5) {
                         return DatePickerKt.DateEntryContainer_au3_HiA$lambda$8$lambda$7((SemanticsPropertyReceiver) obj5);
                     }
@@ -810,9 +396,9 @@ public final class DatePickerKt {
             final Function2<? super Composer, ? super Integer, Unit> function27 = obj3;
             final DatePickerColors datePickerColors3 = datePickerColors2;
             final TextStyle textStyle2 = obj4;
-            m2433DatePickerHeaderpc5RIQQ(Modifier.Companion, function2, datePickerColors2.m2422getTitleContentColor0d7_KjU(), datePickerColors2.m2415getHeadlineContentColor0d7_KjU(), f, ComposableLambdaKt.rememberComposableLambda(-1658370654, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.DatePickerKt$DateEntryContainer$2$1
-                @Override // kotlin.jvm.functions.Function2
-                public /* bridge */ /* synthetic */ Unit invoke(Composer composer3, Integer num) {
+            m2433DatePickerHeaderpc5RIQQ(Modifier.Companion, function2, datePickerColors2.m2422getTitleContentColor0d7_KjU(), datePickerColors2.m2415getHeadlineContentColor0d7_KjU(), f, ComposableLambdaKt.rememberComposableLambda(-1658370654, true, new Function2<Composer, Integer, Unit>() {
+                @Override
+                public Unit invoke(Composer composer3, Integer num) {
                     invoke(composer3, num.intValue());
                     return Unit.INSTANCE;
                 }
@@ -903,9 +489,9 @@ public final class DatePickerKt {
                     if (function28 != null) {
                         composer3.startReplaceGroup(-516028300);
                         ComposerKt.sourceInformation(composer3, "1384@64717L106,1384@64673L150");
-                        TextKt.ProvideTextStyle(textStyle3, ComposableLambdaKt.rememberComposableLambda(-738208900, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.DatePickerKt$DateEntryContainer$2$1$1$1$1
-                            @Override // kotlin.jvm.functions.Function2
-                            public /* bridge */ /* synthetic */ Unit invoke(Composer composer4, Integer num) {
+                        TextKt.ProvideTextStyle(textStyle3, ComposableLambdaKt.rememberComposableLambda(-738208900, true, new Function2<Composer, Integer, Unit>() {
+                            @Override
+                            public Unit invoke(Composer composer4, Integer num) {
                                 invoke(composer4, num.intValue());
                                 return Unit.INSTANCE;
                             }
@@ -1015,8 +601,8 @@ public final class DatePickerKt {
         }
         ScopeUpdateScope endRestartGroup = composer2.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.material3.DatePickerKt$$ExternalSyntheticLambda30
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj5, Object obj6) {
                     return DatePickerKt.DateEntryContainer_au3_HiA$lambda$10(Modifier.this, function2, function22, function23, datePickerColors, textStyle, f, function24, i, (Composer) obj5, ((Integer) obj6).intValue());
                 }
@@ -1024,13 +610,11 @@ public final class DatePickerKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit DateEntryContainer_au3_HiA$lambda$8$lambda$7(SemanticsPropertyReceiver semanticsPropertyReceiver) {
+    static final Unit DateEntryContainer_au3_HiA$lambda$8$lambda$7(SemanticsPropertyReceiver semanticsPropertyReceiver) {
         SemanticsPropertiesKt.setContainer(semanticsPropertyReceiver, true);
         return Unit.INSTANCE;
     }
 
-    /* renamed from: DisplayModeToggleButton-iUJLfQg  reason: not valid java name */
     public static final void m2436DisplayModeToggleButtoniUJLfQg(final Modifier modifier, final int i, final Function1<? super DisplayMode, Unit> function1, final DatePickerColors datePickerColors, Composer composer, final int i2) {
         int i3;
         Composer startRestartGroup = composer.startRestartGroup(-1461252485);
@@ -1062,8 +646,8 @@ public final class DatePickerKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.material3.DatePickerKt$$ExternalSyntheticLambda19
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return DatePickerKt.DisplayModeToggleButton_iUJLfQg$lambda$11(Modifier.this, i, function1, datePickerColors, i2, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -1071,8 +655,6 @@ public final class DatePickerKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: SwitchableDateEntryContent-KaiTk9E  reason: not valid java name */
     public static final void m2437SwitchableDateEntryContentKaiTk9E(final Long l, final long j, final int i, final Function1<? super Long, Unit> function1, final Function1<? super Long, Unit> function12, final CalendarModel calendarModel, final IntRange intRange, final DatePickerFormatter datePickerFormatter, final SelectableDates selectableDates, final DatePickerColors datePickerColors, final FocusRequester focusRequester, Composer composer, final int i2, final int i3) {
         int i4;
         IntRange intRange2;
@@ -1145,8 +727,8 @@ public final class DatePickerKt {
             ComposerKt.sourceInformationMarkerStart(startRestartGroup, 2093685971, "CC(remember):DatePicker.kt#9igjgp");
             Object rememberedValue = startRestartGroup.rememberedValue();
             if (rememberedValue == Composer.Companion.getEmpty()) {
-                rememberedValue = new Function1() { // from class: androidx.compose.material3.DatePickerKt$$ExternalSyntheticLambda13
-                    @Override // kotlin.jvm.functions.Function1
+                rememberedValue = new Function1() {
+                    @Override
                     public final Object invoke(Object obj) {
                         return DatePickerKt.SwitchableDateEntryContent_KaiTk9E$lambda$14$lambda$13((SemanticsPropertyReceiver) obj);
                     }
@@ -1159,8 +741,8 @@ public final class DatePickerKt {
             boolean changedInstance = startRestartGroup.changedInstance(value3) | startRestartGroup.changedInstance(value) | startRestartGroup.changedInstance(value2) | startRestartGroup.changed(i6) | startRestartGroup.changedInstance(value4);
             Object rememberedValue2 = startRestartGroup.rememberedValue();
             if (changedInstance || rememberedValue2 == Composer.Companion.getEmpty()) {
-                rememberedValue2 = new Function1() { // from class: androidx.compose.material3.DatePickerKt$$ExternalSyntheticLambda14
-                    @Override // kotlin.jvm.functions.Function1
+                rememberedValue2 = new Function1() {
+                    @Override
                     public final Object invoke(Object obj) {
                         return DatePickerKt.SwitchableDateEntryContent_KaiTk9E$lambda$21$lambda$20(FiniteAnimationSpec.this, value, value2, i6, value4, (AnimatedContentTransitionScope) obj);
                     }
@@ -1171,14 +753,13 @@ public final class DatePickerKt {
             final IntRange intRange3 = intRange2;
             final SelectableDates selectableDates3 = selectableDates2;
             composer2 = startRestartGroup;
-            AnimatedContentKt.AnimatedContent(m2473boximpl, semantics$default, (Function1) rememberedValue2, null, "DatePickerDisplayModeAnimation", null, ComposableLambdaKt.rememberComposableLambda(1838500091, true, new Function4<AnimatedContentScope, DisplayMode, Composer, Integer, Unit>() { // from class: androidx.compose.material3.DatePickerKt$SwitchableDateEntryContent$3
-                @Override // kotlin.jvm.functions.Function4
-                public /* bridge */ /* synthetic */ Unit invoke(AnimatedContentScope animatedContentScope, DisplayMode displayMode, Composer composer3, Integer num) {
+            AnimatedContentKt.AnimatedContent(m2473boximpl, semantics$default, (Function1) rememberedValue2, null, "DatePickerDisplayModeAnimation", null, ComposableLambdaKt.rememberComposableLambda(1838500091, true, new Function4<AnimatedContentScope, DisplayMode, Composer, Integer, Unit>() {
+                @Override
+                public Unit invoke(AnimatedContentScope animatedContentScope, DisplayMode displayMode, Composer composer3, Integer num) {
                     m2440invokefYndouo(animatedContentScope, displayMode.m2479unboximpl(), composer3, num.intValue());
                     return Unit.INSTANCE;
                 }
 
-                /* renamed from: invoke-fYndouo  reason: not valid java name */
                 public final void m2440invokefYndouo(AnimatedContentScope animatedContentScope, int i8, Composer composer3, int i9) {
                     ComposerKt.sourceInformation(composer3, "CN(mode:c#material3.DisplayMode):DatePicker.kt#uh7d8r");
                     if (ComposerKt.isTraceInProgress()) {
@@ -1209,8 +790,8 @@ public final class DatePickerKt {
         }
         ScopeUpdateScope endRestartGroup = composer2.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.material3.DatePickerKt$$ExternalSyntheticLambda15
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return DatePickerKt.SwitchableDateEntryContent_KaiTk9E$lambda$22(l, j, i, function1, function12, calendarModel, intRange, datePickerFormatter, selectableDates, datePickerColors, focusRequester, i2, i3, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -1218,49 +799,46 @@ public final class DatePickerKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit SwitchableDateEntryContent_KaiTk9E$lambda$14$lambda$13(SemanticsPropertyReceiver semanticsPropertyReceiver) {
+    static final Unit SwitchableDateEntryContent_KaiTk9E$lambda$14$lambda$13(SemanticsPropertyReceiver semanticsPropertyReceiver) {
         SemanticsPropertiesKt.setContainer(semanticsPropertyReceiver, true);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final ContentTransform SwitchableDateEntryContent_KaiTk9E$lambda$21$lambda$20(FiniteAnimationSpec finiteAnimationSpec, FiniteAnimationSpec finiteAnimationSpec2, FiniteAnimationSpec finiteAnimationSpec3, final int i, final FiniteAnimationSpec finiteAnimationSpec4, AnimatedContentTransitionScope animatedContentTransitionScope) {
+    static final ContentTransform SwitchableDateEntryContent_KaiTk9E$lambda$21$lambda$20(FiniteAnimationSpec finiteAnimationSpec, FiniteAnimationSpec finiteAnimationSpec2, FiniteAnimationSpec finiteAnimationSpec3, final int i, final FiniteAnimationSpec finiteAnimationSpec4, AnimatedContentTransitionScope animatedContentTransitionScope) {
         ContentTransform contentTransform;
         if (DisplayMode.m2476equalsimpl0(((DisplayMode) animatedContentTransitionScope.getTargetState()).m2479unboximpl(), DisplayMode.Companion.m2480getInputjFl4v0())) {
-            contentTransform = AnimatedContentKt.togetherWith(EnterExitTransitionKt.slideInVertically(finiteAnimationSpec, new Function1() { // from class: androidx.compose.material3.DatePickerKt$$ExternalSyntheticLambda7
-                @Override // kotlin.jvm.functions.Function1
+            contentTransform = AnimatedContentKt.togetherWith(EnterExitTransitionKt.slideInVertically(finiteAnimationSpec, new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return Integer.valueOf(DatePickerKt.SwitchableDateEntryContent_KaiTk9E$lambda$21$lambda$20$lambda$15(((Integer) obj).intValue()));
                 }
-            }).plus(EnterExitTransitionKt.fadeIn$default(finiteAnimationSpec2, 0.0f, 2, null)), EnterExitTransitionKt.fadeOut$default(finiteAnimationSpec3, 0.0f, 2, null).plus(EnterExitTransitionKt.slideOutVertically(finiteAnimationSpec, new Function1() { // from class: androidx.compose.material3.DatePickerKt$$ExternalSyntheticLambda8
-                @Override // kotlin.jvm.functions.Function1
+            }).plus(EnterExitTransitionKt.fadeIn$default(finiteAnimationSpec2, 0.0f, 2, null)), EnterExitTransitionKt.fadeOut$default(finiteAnimationSpec3, 0.0f, 2, null).plus(EnterExitTransitionKt.slideOutVertically(finiteAnimationSpec, new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return Integer.valueOf(DatePickerKt.SwitchableDateEntryContent_KaiTk9E$lambda$21$lambda$20$lambda$16(i, ((Integer) obj).intValue()));
                 }
             })));
         } else {
-            contentTransform = AnimatedContentKt.togetherWith(EnterExitTransitionKt.slideInVertically(finiteAnimationSpec, new Function1() { // from class: androidx.compose.material3.DatePickerKt$$ExternalSyntheticLambda9
-                @Override // kotlin.jvm.functions.Function1
+            contentTransform = AnimatedContentKt.togetherWith(EnterExitTransitionKt.slideInVertically(finiteAnimationSpec, new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return Integer.valueOf(DatePickerKt.SwitchableDateEntryContent_KaiTk9E$lambda$21$lambda$20$lambda$17(i, ((Integer) obj).intValue()));
                 }
-            }).plus(EnterExitTransitionKt.fadeIn$default(finiteAnimationSpec2, 0.0f, 2, null)), EnterExitTransitionKt.slideOutVertically(finiteAnimationSpec, new Function1() { // from class: androidx.compose.material3.DatePickerKt$$ExternalSyntheticLambda10
-                @Override // kotlin.jvm.functions.Function1
+            }).plus(EnterExitTransitionKt.fadeIn$default(finiteAnimationSpec2, 0.0f, 2, null)), EnterExitTransitionKt.slideOutVertically(finiteAnimationSpec, new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return Integer.valueOf(DatePickerKt.SwitchableDateEntryContent_KaiTk9E$lambda$21$lambda$20$lambda$18(((Integer) obj).intValue()));
                 }
             }).plus(EnterExitTransitionKt.fadeOut$default(finiteAnimationSpec3, 0.0f, 2, null)));
         }
-        return animatedContentTransitionScope.using(contentTransform, AnimatedContentKt.SizeTransform(true, new Function2() { // from class: androidx.compose.material3.DatePickerKt$$ExternalSyntheticLambda12
-            @Override // kotlin.jvm.functions.Function2
+        return animatedContentTransitionScope.using(contentTransform, AnimatedContentKt.SizeTransform(true, new Function2() {
+            @Override
             public final Object invoke(Object obj, Object obj2) {
                 return DatePickerKt.SwitchableDateEntryContent_KaiTk9E$lambda$21$lambda$20$lambda$19(FiniteAnimationSpec.this, (IntSize) obj, (IntSize) obj2);
             }
         }));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void DatePickerContent(final Long l, final long j, final Function1<? super Long, Unit> function1, final Function1<? super Long, Unit> function12, final CalendarModel calendarModel, final IntRange intRange, final DatePickerFormatter datePickerFormatter, final SelectableDates selectableDates, final DatePickerColors datePickerColors, Composer composer, final int i) {
         int i2;
         Composer startRestartGroup = composer.startRestartGroup(-434467002);
@@ -1327,8 +905,8 @@ public final class DatePickerKt {
             ComposerKt.sourceInformationMarkerStart(startRestartGroup, -910920257, "CC(remember):DatePicker.kt#9igjgp");
             Object rememberedValue3 = startRestartGroup.rememberedValue();
             if (rememberedValue3 == Composer.Companion.getEmpty()) {
-                rememberedValue3 = new Function0() { // from class: androidx.compose.material3.DatePickerKt$$ExternalSyntheticLambda20
-                    @Override // kotlin.jvm.functions.Function0
+                rememberedValue3 = new Function0() {
+                    @Override
                     public final Object invoke() {
                         return DatePickerKt.DatePickerContent$lambda$25$lambda$24();
                     }
@@ -1382,8 +960,8 @@ public final class DatePickerKt {
             String str = formatMonthYear;
             Object rememberedValue4 = startRestartGroup.rememberedValue();
             if (changedInstance || rememberedValue4 == Composer.Companion.getEmpty()) {
-                rememberedValue4 = new Function0() { // from class: androidx.compose.material3.DatePickerKt$$ExternalSyntheticLambda21
-                    @Override // kotlin.jvm.functions.Function0
+                rememberedValue4 = new Function0() {
+                    @Override
                     public final Object invoke() {
                         return DatePickerKt.DatePickerContent$lambda$36$lambda$29$lambda$28(CoroutineScope.this, rememberLazyListState);
                     }
@@ -1396,8 +974,8 @@ public final class DatePickerKt {
             boolean changedInstance2 = startRestartGroup.changedInstance(coroutineScope) | startRestartGroup.changed(rememberLazyListState);
             Object rememberedValue5 = startRestartGroup.rememberedValue();
             if (changedInstance2 || rememberedValue5 == Composer.Companion.getEmpty()) {
-                rememberedValue5 = new Function0() { // from class: androidx.compose.material3.DatePickerKt$$ExternalSyntheticLambda23
-                    @Override // kotlin.jvm.functions.Function0
+                rememberedValue5 = new Function0() {
+                    @Override
                     public final Object invoke() {
                         return DatePickerKt.DatePickerContent$lambda$36$lambda$31$lambda$30(CoroutineScope.this, rememberLazyListState);
                     }
@@ -1410,8 +988,8 @@ public final class DatePickerKt {
             boolean changed2 = startRestartGroup.changed(mutableState);
             Object rememberedValue6 = startRestartGroup.rememberedValue();
             if (changed2 || rememberedValue6 == Composer.Companion.getEmpty()) {
-                rememberedValue6 = new Function0() { // from class: androidx.compose.material3.DatePickerKt$$ExternalSyntheticLambda24
-                    @Override // kotlin.jvm.functions.Function0
+                rememberedValue6 = new Function0() {
+                    @Override
                     public final Object invoke() {
                         return DatePickerKt.DatePickerContent$lambda$36$lambda$33$lambda$32(MutableState.this);
                     }
@@ -1511,8 +1089,8 @@ public final class DatePickerKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.material3.DatePickerKt$$ExternalSyntheticLambda25
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return DatePickerKt.DatePickerContent$lambda$37(l, j, function1, function12, calendarModel, intRange, datePickerFormatter, selectableDates, datePickerColors, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -1520,42 +1098,35 @@ public final class DatePickerKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final MutableState DatePickerContent$lambda$25$lambda$24() {
+    static final MutableState DatePickerContent$lambda$25$lambda$24() {
         MutableState mutableStateOf$default;
         mutableStateOf$default = SnapshotStateKt__SnapshotStateKt.mutableStateOf$default(false, null, 2, null);
         return mutableStateOf$default;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final boolean DatePickerContent$lambda$26(MutableState<Boolean> mutableState) {
         return mutableState.getValue().booleanValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void DatePickerContent$lambda$27(MutableState<Boolean> mutableState, boolean z) {
         mutableState.setValue(Boolean.valueOf(z));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit DatePickerContent$lambda$36$lambda$29$lambda$28(CoroutineScope coroutineScope, LazyListState lazyListState) {
+    static final Unit DatePickerContent$lambda$36$lambda$29$lambda$28(CoroutineScope coroutineScope, LazyListState lazyListState) {
         BuildersKt__Builders_commonKt.launch$default(coroutineScope, null, null, new DatePickerKt$DatePickerContent$2$1$1$1(lazyListState, null), 3, null);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit DatePickerContent$lambda$36$lambda$31$lambda$30(CoroutineScope coroutineScope, LazyListState lazyListState) {
+    static final Unit DatePickerContent$lambda$36$lambda$31$lambda$30(CoroutineScope coroutineScope, LazyListState lazyListState) {
         BuildersKt__Builders_commonKt.launch$default(coroutineScope, null, null, new DatePickerKt$DatePickerContent$2$2$1$1(lazyListState, null), 3, null);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit DatePickerContent$lambda$36$lambda$33$lambda$32(MutableState mutableState) {
+    static final Unit DatePickerContent$lambda$36$lambda$33$lambda$32(MutableState mutableState) {
         DatePickerContent$lambda$27(mutableState, !DatePickerContent$lambda$26(mutableState));
         return Unit.INSTANCE;
     }
 
-    /* renamed from: DatePickerHeader-pc5RIQQ  reason: not valid java name */
     public static final void m2433DatePickerHeaderpc5RIQQ(final Modifier modifier, final Function2<? super Composer, ? super Integer, Unit> function2, final long j, final long j2, final float f, final Function2<? super Composer, ? super Integer, Unit> function22, Composer composer, final int i) {
         int i2;
         Modifier.Companion companion;
@@ -1626,9 +1197,9 @@ public final class DatePickerKt {
             if (function2 != null) {
                 startRestartGroup.startReplaceGroup(396894187);
                 ComposerKt.sourceInformation(startRestartGroup, "1690@78518L5,1691@78622L89,1691@78536L175");
-                ProvideContentColorTextStyleKt.m3452ProvideContentColorTextStyle3JVO9M(j, TypographyKt.getValue(DatePickerModalTokens.INSTANCE.getHeaderSupportingTextFont(), startRestartGroup, 6), ComposableLambdaKt.rememberComposableLambda(1344395458, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.DatePickerKt$DatePickerHeader$1$1
-                    @Override // kotlin.jvm.functions.Function2
-                    public /* bridge */ /* synthetic */ Unit invoke(Composer composer2, Integer num) {
+                ProvideContentColorTextStyleKt.m3452ProvideContentColorTextStyle3JVO9M(j, TypographyKt.getValue(DatePickerModalTokens.INSTANCE.getHeaderSupportingTextFont(), startRestartGroup, 6), ComposableLambdaKt.rememberComposableLambda(1344395458, true, new Function2<Composer, Integer, Unit>() {
+                    @Override
+                    public Unit invoke(Composer composer2, Integer num) {
                         invoke(composer2, num.intValue());
                         return Unit.INSTANCE;
                     }
@@ -1703,8 +1274,8 @@ public final class DatePickerKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.material3.DatePickerKt$$ExternalSyntheticLambda2
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return DatePickerKt.DatePickerHeader_pc5RIQQ$lambda$39(Modifier.this, function2, j, j2, f, function22, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -1801,8 +1372,8 @@ public final class DatePickerKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.material3.DatePickerKt$$ExternalSyntheticLambda16
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj4, Object obj5) {
                     return DatePickerKt.HorizontalMonthsList$lambda$42(LazyListState.this, l, function1, function12, calendarModel, intRange, datePickerFormatter, selectableDates, datePickerColors, i, (Composer) obj4, ((Integer) obj5).intValue());
                 }
@@ -1811,16 +1382,16 @@ public final class DatePickerKt {
     }
 
     public static final Object updateDisplayedMonth(final LazyListState lazyListState, final Function1<? super Long, Unit> function1, final CalendarModel calendarModel, final IntRange intRange, Continuation<? super Unit> continuation) {
-        Object collect = SnapshotStateKt.snapshotFlow(new Function0() { // from class: androidx.compose.material3.DatePickerKt$$ExternalSyntheticLambda26
-            @Override // kotlin.jvm.functions.Function0
+        Object collect = SnapshotStateKt.snapshotFlow(new Function0() {
+            @Override
             public final Object invoke() {
                 int firstVisibleItemIndex;
                 firstVisibleItemIndex = LazyListState.this.getFirstVisibleItemIndex();
                 return Integer.valueOf(firstVisibleItemIndex);
             }
-        }).collect(new FlowCollector() { // from class: androidx.compose.material3.DatePickerKt$updateDisplayedMonth$3
-            @Override // kotlinx.coroutines.flow.FlowCollector
-            public /* bridge */ /* synthetic */ Object emit(Object obj, Continuation continuation2) {
+        }).collect(new FlowCollector() {
+            @Override
+            public Object emit(Object obj, Continuation continuation2) {
                 return emit(((Number) obj).intValue(), continuation2);
             }
 
@@ -1832,9 +1403,6 @@ public final class DatePickerKt {
         return collect == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? collect : Unit.INSTANCE;
     }
 
-    /* JADX WARN: Type inference failed for: r8v0 */
-    /* JADX WARN: Type inference failed for: r8v1, types: [int, boolean] */
-    /* JADX WARN: Type inference failed for: r8v13 */
     public static final void WeekDays(final DatePickerColors datePickerColors, final CalendarModel calendarModel, Composer composer, final int i) {
         Composer composer2;
         Composer startRestartGroup = composer.startRestartGroup(-1849465391);
@@ -1908,8 +1476,8 @@ public final class DatePickerKt {
                 boolean changed = startRestartGroup.changed(pair);
                 Object rememberedValue = startRestartGroup.rememberedValue();
                 if (changed || rememberedValue == Composer.Companion.getEmpty()) {
-                    rememberedValue = new Function1() { // from class: androidx.compose.material3.DatePickerKt$$ExternalSyntheticLambda31
-                        @Override // kotlin.jvm.functions.Function1
+                    rememberedValue = new Function1() {
+                        @Override
                         public final Object invoke(Object obj) {
                             return DatePickerKt.WeekDays$lambda$48$lambda$47$lambda$45$lambda$44(Pair.this, (SemanticsPropertyReceiver) obj);
                         }
@@ -1985,8 +1553,8 @@ public final class DatePickerKt {
         }
         ScopeUpdateScope endRestartGroup = composer2.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.material3.DatePickerKt$$ExternalSyntheticLambda32
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return DatePickerKt.WeekDays$lambda$49(DatePickerColors.this, calendarModel, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -1994,8 +1562,7 @@ public final class DatePickerKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit WeekDays$lambda$48$lambda$47$lambda$45$lambda$44(Pair pair, SemanticsPropertyReceiver semanticsPropertyReceiver) {
+    static final Unit WeekDays$lambda$48$lambda$47$lambda$45$lambda$44(Pair pair, SemanticsPropertyReceiver semanticsPropertyReceiver) {
         SemanticsPropertiesKt.setContentDescription(semanticsPropertyReceiver, (String) pair.getFirst());
         return Unit.INSTANCE;
     }
@@ -2082,8 +1649,8 @@ public final class DatePickerKt {
                 boolean z6 = ((i9 & 458752) == 131072) | ((234881024 & i9) == 67108864);
                 Object rememberedValue = startRestartGroup.rememberedValue();
                 if (z6 || rememberedValue == Composer.Companion.getEmpty()) {
-                    rememberedValue = new Function1() { // from class: androidx.compose.material3.DatePickerKt$$ExternalSyntheticLambda11
-                        @Override // kotlin.jvm.functions.Function1
+                    rememberedValue = new Function1() {
+                        @Override
                         public final Object invoke(Object obj4) {
                             return DatePickerKt.Month$lambda$51$lambda$50(SelectedRangeInfo.this, datePickerColors, (ContentDrawScope) obj4);
                         }
@@ -2289,8 +1856,8 @@ public final class DatePickerKt {
                         boolean changed2 = ((i6 & 112) == 32) | composer4.changed(startUtcTimeMillis);
                         Object rememberedValue3 = composer4.rememberedValue();
                         if (changed2 || rememberedValue3 == Composer.Companion.getEmpty()) {
-                            rememberedValue3 = new Function0() { // from class: androidx.compose.material3.DatePickerKt$$ExternalSyntheticLambda22
-                                @Override // kotlin.jvm.functions.Function0
+                            rememberedValue3 = new Function0() {
+                                @Override
                                 public final Object invoke() {
                                     return DatePickerKt.Month$lambda$58$lambda$57$lambda$54$lambda$53(Function1.this, startUtcTimeMillis);
                                 }
@@ -2359,8 +1926,8 @@ public final class DatePickerKt {
         }
         ScopeUpdateScope endRestartGroup = composer2.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.material3.DatePickerKt$$ExternalSyntheticLambda27
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj4, Object obj5) {
                     return DatePickerKt.Month$lambda$59(CalendarMonth.this, function1, j, l, l2, selectedRangeInfo, datePickerFormatter, selectableDates, datePickerColors, locale, i, (Composer) obj4, ((Integer) obj5).intValue());
                 }
@@ -2368,15 +1935,13 @@ public final class DatePickerKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit Month$lambda$51$lambda$50(SelectedRangeInfo selectedRangeInfo, DatePickerColors datePickerColors, ContentDrawScope contentDrawScope) {
+    static final Unit Month$lambda$51$lambda$50(SelectedRangeInfo selectedRangeInfo, DatePickerColors datePickerColors, ContentDrawScope contentDrawScope) {
         DateRangePickerKt.m2456drawRangeBackgroundmxwnekA(contentDrawScope, selectedRangeInfo, datePickerColors.m2406getDayInSelectionRangeContainerColor0d7_KjU());
         contentDrawScope.drawContent();
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit Month$lambda$58$lambda$57$lambda$54$lambda$53(Function1 function1, long j) {
+    static final Unit Month$lambda$58$lambda$57$lambda$54$lambda$53(Function1 function1, long j) {
         function1.invoke(Long.valueOf(j));
         return Unit.INSTANCE;
     }
@@ -2504,8 +2069,8 @@ public final class DatePickerKt {
             boolean z9 = (234881024 & i2) == 67108864;
             Object rememberedValue = startRestartGroup.rememberedValue();
             if (z9 || rememberedValue == Composer.Companion.getEmpty()) {
-                rememberedValue = new Function1() { // from class: androidx.compose.material3.DatePickerKt$$ExternalSyntheticLambda4
-                    @Override // kotlin.jvm.functions.Function1
+                rememberedValue = new Function1() {
+                    @Override
                     public final Object invoke(Object obj2) {
                         return DatePickerKt.Day$lambda$61$lambda$60(str2, (SemanticsPropertyReceiver) obj2);
                     }
@@ -2523,8 +2088,8 @@ public final class DatePickerKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.material3.DatePickerKt$$ExternalSyntheticLambda5
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj2, Object obj3) {
                     return DatePickerKt.Day$lambda$62(str, modifier, z, function0, z2, z3, z4, z5, str2, datePickerColors, i, (Composer) obj2, ((Integer) obj3).intValue());
                 }
@@ -2532,14 +2097,12 @@ public final class DatePickerKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit Day$lambda$61$lambda$60(String str, SemanticsPropertyReceiver semanticsPropertyReceiver) {
+    static final Unit Day$lambda$61$lambda$60(String str, SemanticsPropertyReceiver semanticsPropertyReceiver) {
         SemanticsPropertiesKt.setText(semanticsPropertyReceiver, new AnnotatedString(str, null, 2, null));
         SemanticsPropertiesKt.m7397setRolekuIjeqM(semanticsPropertyReceiver, Role.Companion.m7378getButtono7Vup1c());
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void YearPicker(final Modifier modifier, final long j, final Function1<? super Integer, Unit> function1, final SelectableDates selectableDates, final CalendarModel calendarModel, final IntRange intRange, final DatePickerColors datePickerColors, Composer composer, final int i) {
         int i2;
         Composer startRestartGroup = composer.startRestartGroup(-1286899812);
@@ -2580,8 +2143,8 @@ public final class DatePickerKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.material3.DatePickerKt$$ExternalSyntheticLambda3
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return DatePickerKt.YearPicker$lambda$63(Modifier.this, j, function1, selectableDates, calendarModel, intRange, datePickerColors, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -2589,7 +2152,6 @@ public final class DatePickerKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void Year(final String str, final Modifier modifier, final boolean z, final boolean z2, final Function0<Unit> function0, final boolean z3, final String str2, final DatePickerColors datePickerColors, Composer composer, final int i) {
         Object obj;
         int i2;
@@ -2644,8 +2206,8 @@ public final class DatePickerKt {
             boolean z5 = (3670016 & i2) == 1048576;
             Object rememberedValue2 = startRestartGroup.rememberedValue();
             if (z5 || rememberedValue2 == Composer.Companion.getEmpty()) {
-                rememberedValue2 = new Function1() { // from class: androidx.compose.material3.DatePickerKt$$ExternalSyntheticLambda17
-                    @Override // kotlin.jvm.functions.Function1
+                rememberedValue2 = new Function1() {
+                    @Override
                     public final Object invoke(Object obj2) {
                         return DatePickerKt.Year$lambda$66$lambda$65(str2, (SemanticsPropertyReceiver) obj2);
                     }
@@ -2663,8 +2225,8 @@ public final class DatePickerKt {
         }
         ScopeUpdateScope endRestartGroup = composer2.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.material3.DatePickerKt$$ExternalSyntheticLambda18
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj2, Object obj3) {
                     return DatePickerKt.Year$lambda$67(str, modifier, z, z2, function0, z3, str2, datePickerColors, i, (Composer) obj2, ((Integer) obj3).intValue());
                 }
@@ -2672,8 +2234,7 @@ public final class DatePickerKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit Year$lambda$66$lambda$65(String str, SemanticsPropertyReceiver semanticsPropertyReceiver) {
+    static final Unit Year$lambda$66$lambda$65(String str, SemanticsPropertyReceiver semanticsPropertyReceiver) {
         SemanticsPropertiesKt.setText(semanticsPropertyReceiver, new AnnotatedString(str, null, 2, null));
         SemanticsPropertiesKt.m7397setRolekuIjeqM(semanticsPropertyReceiver, Role.Companion.m7378getButtono7Vup1c());
         return Unit.INSTANCE;
@@ -2764,9 +2325,9 @@ public final class DatePickerKt {
             if (!z3) {
                 startRestartGroup.startReplaceGroup(281624840);
                 ComposerKt.sourceInformation(startRestartGroup, "2219@100054L733,2219@99971L816");
-                CompositionLocalKt.CompositionLocalProvider(ContentColorKt.getLocalContentColor().provides(Color.m5338boximpl(datePickerColors.m2416getNavigationContentColor0d7_KjU())), ComposableLambdaKt.rememberComposableLambda(-128317193, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.DatePickerKt$MonthsNavigation$1$2
-                    @Override // kotlin.jvm.functions.Function2
-                    public /* bridge */ /* synthetic */ Unit invoke(Composer composer2, Integer num) {
+                CompositionLocalKt.CompositionLocalProvider(ContentColorKt.getLocalContentColor().provides(Color.m5338boximpl(datePickerColors.m2416getNavigationContentColor0d7_KjU())), ComposableLambdaKt.rememberComposableLambda(-128317193, true, new Function2<Composer, Integer, Unit>() {
+                    @Override
+                    public Unit invoke(Composer composer2, Integer num) {
                         invoke(composer2, num.intValue());
                         return Unit.INSTANCE;
                     }
@@ -2847,8 +2408,8 @@ public final class DatePickerKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.material3.DatePickerKt$$ExternalSyntheticLambda6
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj2, Object obj3) {
                     return DatePickerKt.MonthsNavigation$lambda$69(Modifier.this, z, z2, z3, str, function0, function02, function03, datePickerColors, i, (Composer) obj2, ((Integer) obj3).intValue());
                 }
@@ -2856,353 +2417,28 @@ public final class DatePickerKt {
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:36:0x0069  */
-    /* JADX WARN: Removed duplicated region for block: B:37:0x006c  */
-    /* JADX WARN: Removed duplicated region for block: B:46:0x0083  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x0085  */
-    /* JADX WARN: Removed duplicated region for block: B:50:0x008e  */
-    /* JADX WARN: Removed duplicated region for block: B:59:0x0118  */
-    /* JADX WARN: Removed duplicated region for block: B:62:0x0122  */
-    /* JADX WARN: Removed duplicated region for block: B:64:? A[RETURN, SYNTHETIC] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private static final void YearPickerMenuButton(final Function0<Unit> function0, final boolean z, Modifier modifier, final Function2<? super Composer, ? super Integer, Unit> function2, Composer composer, final int i, final int i2) {
-        Object obj;
-        int i3;
-        Object obj2;
-        ScopeUpdateScope endRestartGroup;
-        Composer startRestartGroup = composer.startRestartGroup(-709923073);
-        ComposerKt.sourceInformation(startRestartGroup, "C(YearPickerMenuButton)N(onClick,expanded,modifier,content)2252@101224L7,2252@101174L58,2255@101289L454,2248@101045L698:DatePicker.kt#uh7d8r");
-        if ((i2 & 1) != 0) {
-            i3 = i | 6;
-            obj = function0;
-        } else if ((i & 6) == 0) {
-            obj = function0;
-            i3 = (startRestartGroup.changedInstance(obj) ? 4 : 2) | i;
-        } else {
-            obj = function0;
-            i3 = i;
-        }
-        if ((i2 & 2) != 0) {
-            i3 |= 48;
-        } else if ((i & 48) == 0) {
-            i3 |= startRestartGroup.changed(z) ? 32 : 16;
-        }
-        int i4 = i2 & 4;
-        if (i4 != 0) {
-            i3 |= RendererCapabilities.DECODER_SUPPORT_MASK;
-        } else if ((i & RendererCapabilities.DECODER_SUPPORT_MASK) == 0) {
-            obj2 = modifier;
-            i3 |= startRestartGroup.changed(obj2) ? 256 : 128;
-            if ((i2 & 8) == 0) {
-                i3 |= 3072;
-            } else if ((i & 3072) == 0) {
-                i3 |= startRestartGroup.changedInstance(function2) ? 2048 : 1024;
-            }
-            if (startRestartGroup.shouldExecute((i3 & 1171) == 1170, i3 & 1)) {
-                startRestartGroup.skipToGroupEnd();
-            } else {
-                Modifier.Companion companion = i4 != 0 ? Modifier.Companion : obj2;
-                if (ComposerKt.isTraceInProgress()) {
-                    ComposerKt.traceEventStart(-709923073, i3, -1, "androidx.compose.material3.YearPickerMenuButton (DatePicker.kt:2247)");
-                }
-                ButtonDefaults buttonDefaults = ButtonDefaults.INSTANCE;
-                ComposerKt.sourceInformationMarkerStart(startRestartGroup, 2023513938, "CC(<get-current>):CompositionLocal.kt#9igjgp");
-                Object consume = startRestartGroup.consume(ContentColorKt.getLocalContentColor());
-                ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-                obj2 = companion;
-                ButtonKt.TextButton(obj, obj2, false, RoundedCornerShapeKt.getCircleShape(), buttonDefaults.m2219textButtonColorsro_MJ88(0L, ((Color) consume).m5358unboximpl(), 0L, 0L, startRestartGroup, 24576, 13), null, null, null, null, ComposableLambdaKt.rememberComposableLambda(1899489890, true, new Function3<RowScope, Composer, Integer, Unit>() { // from class: androidx.compose.material3.DatePickerKt$YearPickerMenuButton$1
-                    @Override // kotlin.jvm.functions.Function3
-                    public /* bridge */ /* synthetic */ Unit invoke(RowScope rowScope, Composer composer2, Integer num) {
-                        invoke(rowScope, composer2, num.intValue());
-                        return Unit.INSTANCE;
-                    }
-
-                    public final void invoke(RowScope rowScope, Composer composer2, int i5) {
-                        String m3533getString2EP1pXo;
-                        ComposerKt.sourceInformation(composer2, "C2256@101299L9,2257@101317L49,2258@101375L362:DatePicker.kt#uh7d8r");
-                        if (!composer2.shouldExecute((i5 & 17) != 16, i5 & 1)) {
-                            composer2.skipToGroupEnd();
-                            return;
-                        }
-                        if (ComposerKt.isTraceInProgress()) {
-                            ComposerKt.traceEventStart(1899489890, i5, -1, "androidx.compose.material3.YearPickerMenuButton.<anonymous> (DatePicker.kt:2256)");
-                        }
-                        function2.invoke(composer2, 0);
-                        SpacerKt.Spacer(SizeKt.m1117size3ABfNKs(Modifier.Companion, ButtonDefaults.INSTANCE.m2215getIconSpacingD9Ej5fM()), composer2, 6);
-                        ImageVector arrowDropDown$material3 = Icons.Filled.INSTANCE.getArrowDropDown$material3();
-                        if (z) {
-                            composer2.startReplaceGroup(1509384391);
-                            ComposerKt.sourceInformation(composer2, "2262@101506L49");
-                            Strings.Companion companion2 = Strings.Companion;
-                            m3533getString2EP1pXo = Strings_androidKt.m3533getString2EP1pXo(Strings.m3454constructorimpl(R.string.m3c_date_picker_switch_to_day_selection), composer2, 0);
-                            composer2.endReplaceGroup();
-                        } else {
-                            composer2.startReplaceGroup(1509478662);
-                            ComposerKt.sourceInformation(composer2, "2264@101601L50");
-                            Strings.Companion companion3 = Strings.Companion;
-                            m3533getString2EP1pXo = Strings_androidKt.m3533getString2EP1pXo(Strings.m3454constructorimpl(R.string.m3c_date_picker_switch_to_year_selection), composer2, 0);
-                            composer2.endReplaceGroup();
-                        }
-                        IconKt.m2605Iconww6aTOc(arrowDropDown$material3, m3533getString2EP1pXo, RotateKt.rotate(Modifier.Companion, z ? 180.0f : 0.0f), 0L, composer2, 0, 8);
-                        if (ComposerKt.isTraceInProgress()) {
-                            ComposerKt.traceEventEnd();
-                        }
-                    }
-                }, startRestartGroup, 54), startRestartGroup, (i3 & 14) | 807075840 | ((i3 >> 3) & 112), 388);
-                startRestartGroup = startRestartGroup;
-                if (ComposerKt.isTraceInProgress()) {
-                    ComposerKt.traceEventEnd();
-                }
-            }
-            final Modifier modifier2 = obj2;
-            endRestartGroup = startRestartGroup.endRestartGroup();
-            if (endRestartGroup == null) {
-                endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.material3.DatePickerKt$$ExternalSyntheticLambda33
-                    @Override // kotlin.jvm.functions.Function2
-                    public final Object invoke(Object obj3, Object obj4) {
-                        return DatePickerKt.YearPickerMenuButton$lambda$70(Function0.this, z, modifier2, function2, i, i2, (Composer) obj3, ((Integer) obj4).intValue());
-                    }
-                });
-                return;
-            }
-            return;
-        }
-        obj2 = modifier;
-        if ((i2 & 8) == 0) {
-        }
-        if (startRestartGroup.shouldExecute((i3 & 1171) == 1170, i3 & 1)) {
-        }
-        final Modifier modifier22 = obj2;
-        endRestartGroup = startRestartGroup.endRestartGroup();
-        if (endRestartGroup == null) {
-        }
+    private static final void YearPickerMenuButton(final kotlin.jvm.functions.Function0<kotlin.Unit> r20, final boolean r21, androidx.compose.ui.Modifier r22, final kotlin.jvm.functions.Function2<? super androidx.compose.runtime.Composer, ? super java.lang.Integer, kotlin.Unit> r23, androidx.compose.runtime.Composer r24, final int r25, final int r26) {
+        /*
+            Method dump skipped, instructions count: 303
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.material3.DatePickerKt.YearPickerMenuButton(kotlin.jvm.functions.Function0, boolean, androidx.compose.ui.Modifier, kotlin.jvm.functions.Function2, androidx.compose.runtime.Composer, int, int):void");
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* JADX WARN: Removed duplicated region for block: B:26:0x0050  */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x0053  */
-    /* JADX WARN: Removed duplicated region for block: B:36:0x0067  */
-    /* JADX WARN: Removed duplicated region for block: B:37:0x006a  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x0083  */
-    /* JADX WARN: Removed duplicated region for block: B:48:0x0086  */
-    /* JADX WARN: Removed duplicated region for block: B:58:0x00a2  */
-    /* JADX WARN: Removed duplicated region for block: B:59:0x00a4  */
-    /* JADX WARN: Removed duplicated region for block: B:62:0x00ad  */
-    /* JADX WARN: Removed duplicated region for block: B:75:0x0126  */
-    /* JADX WARN: Removed duplicated region for block: B:78:0x0131  */
-    /* JADX WARN: Removed duplicated region for block: B:80:? A[RETURN, SYNTHETIC] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final void IconButtonWithTooltip(final Function0<Unit> function0, final ImageVector imageVector, final String str, Modifier modifier, boolean z, Composer composer, final int i, final int i2) {
-        final Function0<Unit> function02;
-        int i3;
-        final ImageVector imageVector2;
-        int i4;
-        Object obj;
-        int i5;
-        boolean z2;
-        final Modifier modifier2;
-        final boolean z3;
-        ScopeUpdateScope endRestartGroup;
-        Composer startRestartGroup = composer.startRestartGroup(-368059805);
-        ComposerKt.sourceInformation(startRestartGroup, "C(IconButtonWithTooltip)N(onClick,icon,contentDescription,modifier,enabled)2282@102053L60,2283@102133L45,2284@102196L22,2285@102226L175,2280@101986L415:DatePicker.kt#uh7d8r");
-        if ((i2 & 1) != 0) {
-            i3 = i | 6;
-            function02 = function0;
-        } else if ((i & 6) == 0) {
-            function02 = function0;
-            i3 = (startRestartGroup.changedInstance(function02) ? 4 : 2) | i;
-        } else {
-            function02 = function0;
-            i3 = i;
-        }
-        if ((i2 & 2) != 0) {
-            i3 |= 48;
-        } else if ((i & 48) == 0) {
-            imageVector2 = imageVector;
-            i3 |= startRestartGroup.changed(imageVector2) ? 32 : 16;
-            if ((i2 & 4) == 0) {
-                i3 |= RendererCapabilities.DECODER_SUPPORT_MASK;
-            } else if ((i & RendererCapabilities.DECODER_SUPPORT_MASK) == 0) {
-                i3 |= startRestartGroup.changed(str) ? 256 : 128;
-            }
-            i4 = i2 & 8;
-            if (i4 == 0) {
-                i3 |= 3072;
-            } else if ((i & 3072) == 0) {
-                obj = modifier;
-                i3 |= startRestartGroup.changed(obj) ? 2048 : 1024;
-                i5 = i2 & 16;
-                if (i5 != 0) {
-                    i3 |= 24576;
-                } else if ((i & 24576) == 0) {
-                    z2 = z;
-                    i3 |= startRestartGroup.changed(z2) ? 16384 : 8192;
-                    if (startRestartGroup.shouldExecute((i3 & 9363) == 9362, i3 & 1)) {
-                        startRestartGroup.skipToGroupEnd();
-                        modifier2 = obj;
-                        z3 = z2;
-                    } else {
-                        Modifier.Companion companion = i4 != 0 ? Modifier.Companion : obj;
-                        boolean z4 = i5 != 0 ? true : z2;
-                        if (ComposerKt.isTraceInProgress()) {
-                            ComposerKt.traceEventStart(-368059805, i3, -1, "androidx.compose.material3.IconButtonWithTooltip (DatePicker.kt:2279)");
-                        }
-                        final Modifier modifier3 = companion;
-                        final boolean z5 = z4;
-                        TooltipKt.TooltipBox(TooltipDefaults.INSTANCE.m3336rememberTooltipPositionProviderHu5FAss(TooltipAnchorPosition.Companion.m3323getAbovelOKsHw4(), 0.0f, startRestartGroup, 390, 2), ComposableLambdaKt.rememberComposableLambda(-456272562, true, new Function3<TooltipScope, Composer, Integer, Unit>() { // from class: androidx.compose.material3.DatePickerKt$IconButtonWithTooltip$1
-                            @Override // kotlin.jvm.functions.Function3
-                            public /* bridge */ /* synthetic */ Unit invoke(TooltipScope tooltipScope, Composer composer2, Integer num) {
-                                invoke(tooltipScope, composer2, num.intValue());
-                                return Unit.INSTANCE;
-                            }
-
-                            public final void invoke(TooltipScope tooltipScope, Composer composer2, int i6) {
-                                int i7;
-                                ComposerKt.sourceInformation(composer2, "C2283@102148L28,2283@102135L41:DatePicker.kt#uh7d8r");
-                                if ((i6 & 6) == 0) {
-                                    i7 = i6 | ((i6 & 8) == 0 ? composer2.changed(tooltipScope) : composer2.changedInstance(tooltipScope) ? 4 : 2);
-                                } else {
-                                    i7 = i6;
-                                }
-                                if (!composer2.shouldExecute((i7 & 19) != 18, i7 & 1)) {
-                                    composer2.skipToGroupEnd();
-                                    return;
-                                }
-                                if (ComposerKt.isTraceInProgress()) {
-                                    ComposerKt.traceEventStart(-456272562, i7, -1, "androidx.compose.material3.IconButtonWithTooltip.<anonymous> (DatePicker.kt:2283)");
-                                }
-                                final String str2 = str;
-                                TooltipKt.m3339PlainTooltipgv3ox5I(tooltipScope, null, null, 0.0f, null, 0L, 0L, 0.0f, 0.0f, ComposableLambdaKt.rememberComposableLambda(1905952188, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.DatePickerKt$IconButtonWithTooltip$1.1
-                                    @Override // kotlin.jvm.functions.Function2
-                                    public /* bridge */ /* synthetic */ Unit invoke(Composer composer3, Integer num) {
-                                        invoke(composer3, num.intValue());
-                                        return Unit.INSTANCE;
-                                    }
-
-                                    public final void invoke(Composer composer3, int i8) {
-                                        ComposerKt.sourceInformation(composer3, "C2283@102150L24:DatePicker.kt#uh7d8r");
-                                        if (!composer3.shouldExecute((i8 & 3) != 2, i8 & 1)) {
-                                            composer3.skipToGroupEnd();
-                                            return;
-                                        }
-                                        if (ComposerKt.isTraceInProgress()) {
-                                            ComposerKt.traceEventStart(1905952188, i8, -1, "androidx.compose.material3.IconButtonWithTooltip.<anonymous>.<anonymous> (DatePicker.kt:2283)");
-                                        }
-                                        TextKt.m3157TextNvy7gAk(str2, null, 0L, null, 0L, null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, composer3, 0, 0, 262142);
-                                        if (ComposerKt.isTraceInProgress()) {
-                                            ComposerKt.traceEventEnd();
-                                        }
-                                    }
-                                }, composer2, 54), composer2, (i7 & 14) | 805306368, 255);
-                                if (ComposerKt.isTraceInProgress()) {
-                                    ComposerKt.traceEventEnd();
-                                }
-                            }
-                        }, startRestartGroup, 54), TooltipKt.rememberTooltipState(false, false, null, startRestartGroup, 0, 7), null, null, false, false, false, ComposableLambdaKt.rememberComposableLambda(-1124908186, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.DatePickerKt$IconButtonWithTooltip$2
-                            @Override // kotlin.jvm.functions.Function2
-                            public /* bridge */ /* synthetic */ Unit invoke(Composer composer2, Integer num) {
-                                invoke(composer2, num.intValue());
-                                return Unit.INSTANCE;
-                            }
-
-                            public final void invoke(Composer composer2, int i6) {
-                                ComposerKt.sourceInformation(composer2, "C2286@102306L89,2286@102236L159:DatePicker.kt#uh7d8r");
-                                if (!composer2.shouldExecute((i6 & 3) != 2, i6 & 1)) {
-                                    composer2.skipToGroupEnd();
-                                    return;
-                                }
-                                if (ComposerKt.isTraceInProgress()) {
-                                    ComposerKt.traceEventStart(-1124908186, i6, -1, "androidx.compose.material3.IconButtonWithTooltip.<anonymous> (DatePicker.kt:2286)");
-                                }
-                                Function0<Unit> function03 = function02;
-                                Modifier modifier4 = modifier3;
-                                boolean z6 = z5;
-                                final ImageVector imageVector3 = imageVector2;
-                                final String str2 = str;
-                                IconButtonKt.IconButton(function03, modifier4, z6, null, null, null, ComposableLambdaKt.rememberComposableLambda(-1301085432, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.DatePickerKt$IconButtonWithTooltip$2.1
-                                    @Override // kotlin.jvm.functions.Function2
-                                    public /* bridge */ /* synthetic */ Unit invoke(Composer composer3, Integer num) {
-                                        invoke(composer3, num.intValue());
-                                        return Unit.INSTANCE;
-                                    }
-
-                                    public final void invoke(Composer composer3, int i7) {
-                                        ComposerKt.sourceInformation(composer3, "C2287@102320L65:DatePicker.kt#uh7d8r");
-                                        if (!composer3.shouldExecute((i7 & 3) != 2, i7 & 1)) {
-                                            composer3.skipToGroupEnd();
-                                            return;
-                                        }
-                                        if (ComposerKt.isTraceInProgress()) {
-                                            ComposerKt.traceEventStart(-1301085432, i7, -1, "androidx.compose.material3.IconButtonWithTooltip.<anonymous>.<anonymous> (DatePicker.kt:2287)");
-                                        }
-                                        IconKt.m2605Iconww6aTOc(ImageVector.this, str2, (Modifier) null, 0L, composer3, 0, 12);
-                                        if (ComposerKt.isTraceInProgress()) {
-                                            ComposerKt.traceEventEnd();
-                                        }
-                                    }
-                                }, composer2, 54), composer2, 1572864, 56);
-                                if (ComposerKt.isTraceInProgress()) {
-                                    ComposerKt.traceEventEnd();
-                                }
-                            }
-                        }, startRestartGroup, 54), startRestartGroup, 100663344, 248);
-                        startRestartGroup = startRestartGroup;
-                        if (ComposerKt.isTraceInProgress()) {
-                            ComposerKt.traceEventEnd();
-                        }
-                        modifier2 = modifier3;
-                        z3 = z5;
-                    }
-                    endRestartGroup = startRestartGroup.endRestartGroup();
-                    if (endRestartGroup == null) {
-                        endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.material3.DatePickerKt$$ExternalSyntheticLambda28
-                            @Override // kotlin.jvm.functions.Function2
-                            public final Object invoke(Object obj2, Object obj3) {
-                                return DatePickerKt.IconButtonWithTooltip$lambda$71(Function0.this, imageVector, str, modifier2, z3, i, i2, (Composer) obj2, ((Integer) obj3).intValue());
-                            }
-                        });
-                        return;
-                    }
-                    return;
-                }
-                z2 = z;
-                if (startRestartGroup.shouldExecute((i3 & 9363) == 9362, i3 & 1)) {
-                }
-                endRestartGroup = startRestartGroup.endRestartGroup();
-                if (endRestartGroup == null) {
-                }
-            }
-            obj = modifier;
-            i5 = i2 & 16;
-            if (i5 != 0) {
-            }
-            z2 = z;
-            if (startRestartGroup.shouldExecute((i3 & 9363) == 9362, i3 & 1)) {
-            }
-            endRestartGroup = startRestartGroup.endRestartGroup();
-            if (endRestartGroup == null) {
-            }
-        }
-        imageVector2 = imageVector;
-        if ((i2 & 4) == 0) {
-        }
-        i4 = i2 & 8;
-        if (i4 == 0) {
-        }
-        obj = modifier;
-        i5 = i2 & 16;
-        if (i5 != 0) {
-        }
-        z2 = z;
-        if (startRestartGroup.shouldExecute((i3 & 9363) == 9362, i3 & 1)) {
-        }
-        endRestartGroup = startRestartGroup.endRestartGroup();
-        if (endRestartGroup == null) {
-        }
+    public static final void IconButtonWithTooltip(final kotlin.jvm.functions.Function0<kotlin.Unit> r19, final androidx.compose.ui.graphics.vector.ImageVector r20, final java.lang.String r21, androidx.compose.ui.Modifier r22, boolean r23, androidx.compose.runtime.Composer r24, final int r25, final int r26) {
+        /*
+            Method dump skipped, instructions count: 322
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.material3.DatePickerKt.IconButtonWithTooltip(kotlin.jvm.functions.Function0, androidx.compose.ui.graphics.vector.ImageVector, java.lang.String, androidx.compose.ui.Modifier, boolean, androidx.compose.runtime.Composer, int, int):void");
     }
 
     public static final float getRecommendedSizeForAccessibility() {

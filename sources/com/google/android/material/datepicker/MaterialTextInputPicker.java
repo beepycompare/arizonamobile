@@ -6,7 +6,6 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import java.util.Iterator;
-/* loaded from: classes4.dex */
 public final class MaterialTextInputPicker<S> extends PickerFragment<S> {
     private static final String CALENDAR_CONSTRAINTS_KEY = "CALENDAR_CONSTRAINTS_KEY";
     private static final String DATE_SELECTOR_KEY = "DATE_SELECTOR_KEY";
@@ -15,8 +14,7 @@ public final class MaterialTextInputPicker<S> extends PickerFragment<S> {
     private DateSelector<S> dateSelector;
     private int themeResId;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <T> MaterialTextInputPicker<T> newInstance(DateSelector<T> dateSelector, int i, CalendarConstraints calendarConstraints) {
+    static <T> MaterialTextInputPicker<T> newInstance(DateSelector<T> dateSelector, int i, CalendarConstraints calendarConstraints) {
         MaterialTextInputPicker<T> materialTextInputPicker = new MaterialTextInputPicker<>();
         Bundle bundle = new Bundle();
         bundle.putInt(THEME_RES_ID_KEY, i);
@@ -26,7 +24,7 @@ public final class MaterialTextInputPicker<S> extends PickerFragment<S> {
         return materialTextInputPicker;
     }
 
-    @Override // androidx.fragment.app.Fragment
+    @Override
     public void onSaveInstanceState(Bundle bundle) {
         super.onSaveInstanceState(bundle);
         bundle.putInt(THEME_RES_ID_KEY, this.themeResId);
@@ -34,7 +32,7 @@ public final class MaterialTextInputPicker<S> extends PickerFragment<S> {
         bundle.putParcelable(CALENDAR_CONSTRAINTS_KEY, this.calendarConstraints);
     }
 
-    @Override // androidx.fragment.app.Fragment
+    @Override
     public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         if (bundle == null) {
@@ -45,10 +43,10 @@ public final class MaterialTextInputPicker<S> extends PickerFragment<S> {
         this.calendarConstraints = (CalendarConstraints) bundle.getParcelable(CALENDAR_CONSTRAINTS_KEY);
     }
 
-    @Override // androidx.fragment.app.Fragment
+    @Override
     public View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
-        return this.dateSelector.onCreateTextInputView(layoutInflater.cloneInContext(new ContextThemeWrapper(getContext(), this.themeResId)), viewGroup, bundle, this.calendarConstraints, new OnSelectionChangedListener<S>() { // from class: com.google.android.material.datepicker.MaterialTextInputPicker.1
-            @Override // com.google.android.material.datepicker.OnSelectionChangedListener
+        return this.dateSelector.onCreateTextInputView(layoutInflater.cloneInContext(new ContextThemeWrapper(getContext(), this.themeResId)), viewGroup, bundle, this.calendarConstraints, new OnSelectionChangedListener<S>() {
+            @Override
             public void onSelectionChanged(S s) {
                 Iterator<OnSelectionChangedListener<S>> it = MaterialTextInputPicker.this.onSelectionChangedListeners.iterator();
                 while (it.hasNext()) {
@@ -56,7 +54,7 @@ public final class MaterialTextInputPicker<S> extends PickerFragment<S> {
                 }
             }
 
-            @Override // com.google.android.material.datepicker.OnSelectionChangedListener
+            @Override
             public void onIncompleteSelectionChanged() {
                 Iterator<OnSelectionChangedListener<S>> it = MaterialTextInputPicker.this.onSelectionChangedListeners.iterator();
                 while (it.hasNext()) {
@@ -66,7 +64,7 @@ public final class MaterialTextInputPicker<S> extends PickerFragment<S> {
         });
     }
 
-    @Override // com.google.android.material.datepicker.PickerFragment
+    @Override
     public DateSelector<S> getDateSelector() {
         DateSelector<S> dateSelector = this.dateSelector;
         if (dateSelector != null) {

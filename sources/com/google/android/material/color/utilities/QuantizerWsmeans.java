@@ -5,7 +5,6 @@ import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Random;
-/* loaded from: classes4.dex */
 public final class QuantizerWsmeans {
     private static final int MAX_ITERATIONS = 10;
     private static final double MIN_MOVEMENT_DISTANCE = 3.0d;
@@ -13,7 +12,6 @@ public final class QuantizerWsmeans {
     private QuantizerWsmeans() {
     }
 
-    /* loaded from: classes4.dex */
     private static final class Distance implements Comparable<Distance> {
         int index = -1;
         double distance = -1.0d;
@@ -21,7 +19,7 @@ public final class QuantizerWsmeans {
         Distance() {
         }
 
-        @Override // java.lang.Comparable
+        @Override
         public int compareTo(Distance distance) {
             return Double.valueOf(this.distance).compareTo(Double.valueOf(distance.distance));
         }

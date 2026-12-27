@@ -1,97 +1,102 @@
 package kotlinx.coroutines.flow;
 
 import kotlin.Metadata;
-import kotlin.ResultKt;
-import kotlin.Unit;
 import kotlin.coroutines.Continuation;
-import kotlin.coroutines.intrinsics.IntrinsicsKt;
-import kotlin.coroutines.jvm.internal.SpillingKt;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Ref;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: Transform.kt */
 @Metadata(k = 3, mv = {2, 2, 0}, xi = 48)
-/* loaded from: classes5.dex */
-public final class FlowKt__TransformKt$runningFold$1$1<T> implements FlowCollector {
-    final /* synthetic */ Ref.ObjectRef<R> $accumulator;
-    final /* synthetic */ Function3<R, T, Continuation<? super R>, Object> $operation;
-    final /* synthetic */ FlowCollector<R> $this_flow;
+final class FlowKt__TransformKt$runningFold$1$1<T> implements FlowCollector {
+    final Ref.ObjectRef<R> $accumulator;
+    final Function3<R, T, Continuation<? super R>, Object> $operation;
+    final FlowCollector<R> $this_flow;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Multi-variable type inference failed */
-    public FlowKt__TransformKt$runningFold$1$1(Ref.ObjectRef<R> objectRef, Function3<? super R, ? super T, ? super Continuation<? super R>, ? extends Object> function3, FlowCollector<? super R> flowCollector) {
+    FlowKt__TransformKt$runningFold$1$1(Ref.ObjectRef<R> objectRef, Function3<? super R, ? super T, ? super Continuation<? super R>, ? extends Object> function3, FlowCollector<? super R> flowCollector) {
         this.$accumulator = objectRef;
         this.$operation = function3;
         this.$this_flow = flowCollector;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:21:0x0076, code lost:
-        if (r9.emit(r8, r0) != r1) goto L11;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0025  */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x0041  */
-    @Override // kotlinx.coroutines.flow.FlowCollector
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final Object emit(T t, Continuation<? super Unit> continuation) {
-        FlowKt__TransformKt$runningFold$1$1$emit$1 flowKt__TransformKt$runningFold$1$1$emit$1;
-        int i;
-        Object obj;
-        Ref.ObjectRef objectRef;
-        if (continuation instanceof FlowKt__TransformKt$runningFold$1$1$emit$1) {
-            flowKt__TransformKt$runningFold$1$1$emit$1 = (FlowKt__TransformKt$runningFold$1$1$emit$1) continuation;
-            if ((flowKt__TransformKt$runningFold$1$1$emit$1.label & Integer.MIN_VALUE) != 0) {
-                flowKt__TransformKt$runningFold$1$1$emit$1.label -= Integer.MIN_VALUE;
-                T t2 = (T) flowKt__TransformKt$runningFold$1$1$emit$1.result;
-                Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                i = flowKt__TransformKt$runningFold$1$1$emit$1.label;
-                if (i != 0) {
-                    ResultKt.throwOnFailure(t2);
-                    Ref.ObjectRef objectRef2 = this.$accumulator;
-                    Function3<R, T, Continuation<? super R>, Object> function3 = this.$operation;
-                    T t3 = objectRef2.element;
-                    flowKt__TransformKt$runningFold$1$1$emit$1.L$0 = SpillingKt.nullOutSpilledVariable(t);
-                    flowKt__TransformKt$runningFold$1$1$emit$1.L$1 = objectRef2;
-                    flowKt__TransformKt$runningFold$1$1$emit$1.label = 1;
-                    Object invoke = function3.invoke(t3, t, flowKt__TransformKt$runningFold$1$1$emit$1);
-                    if (invoke != coroutine_suspended) {
-                        obj = t;
-                        objectRef = objectRef2;
-                        t2 = (T) invoke;
-                    }
-                    return coroutine_suspended;
-                } else if (i != 1) {
-                    if (i == 2) {
-                        Object obj2 = flowKt__TransformKt$runningFold$1$1$emit$1.L$0;
-                        ResultKt.throwOnFailure(t2);
-                        return Unit.INSTANCE;
-                    }
-                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                } else {
-                    objectRef = (Ref.ObjectRef) flowKt__TransformKt$runningFold$1$1$emit$1.L$1;
-                    obj = flowKt__TransformKt$runningFold$1$1$emit$1.L$0;
-                    ResultKt.throwOnFailure(t2);
-                }
-                objectRef.element = t2;
-                FlowCollector<R> flowCollector = this.$this_flow;
-                T t4 = this.$accumulator.element;
-                flowKt__TransformKt$runningFold$1$1$emit$1.L$0 = SpillingKt.nullOutSpilledVariable(obj);
-                flowKt__TransformKt$runningFold$1$1$emit$1.L$1 = null;
-                flowKt__TransformKt$runningFold$1$1$emit$1.label = 2;
-            }
-        }
-        flowKt__TransformKt$runningFold$1$1$emit$1 = new FlowKt__TransformKt$runningFold$1$1$emit$1(this, continuation);
-        T t22 = (T) flowKt__TransformKt$runningFold$1$1$emit$1.result;
-        Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i = flowKt__TransformKt$runningFold$1$1$emit$1.label;
-        if (i != 0) {
-        }
-        objectRef.element = t22;
-        FlowCollector<R> flowCollector2 = this.$this_flow;
-        T t42 = this.$accumulator.element;
-        flowKt__TransformKt$runningFold$1$1$emit$1.L$0 = SpillingKt.nullOutSpilledVariable(obj);
-        flowKt__TransformKt$runningFold$1$1$emit$1.L$1 = null;
-        flowKt__TransformKt$runningFold$1$1$emit$1.label = 2;
+    public final java.lang.Object emit(T r9, kotlin.coroutines.Continuation<? super kotlin.Unit> r10) {
+        /*
+            r8 = this;
+            boolean r0 = r10 instanceof kotlinx.coroutines.flow.FlowKt__TransformKt$runningFold$1$1$emit$1
+            if (r0 == 0) goto L14
+            r0 = r10
+            kotlinx.coroutines.flow.FlowKt__TransformKt$runningFold$1$1$emit$1 r0 = (kotlinx.coroutines.flow.FlowKt__TransformKt$runningFold$1$1$emit$1) r0
+            int r1 = r0.label
+            r2 = -2147483648(0xffffffff80000000, float:-0.0)
+            r1 = r1 & r2
+            if (r1 == 0) goto L14
+            int r10 = r0.label
+            int r10 = r10 - r2
+            r0.label = r10
+            goto L19
+        L14:
+            kotlinx.coroutines.flow.FlowKt__TransformKt$runningFold$1$1$emit$1 r0 = new kotlinx.coroutines.flow.FlowKt__TransformKt$runningFold$1$1$emit$1
+            r0.<init>(r8, r10)
+        L19:
+            java.lang.Object r10 = r0.result
+            java.lang.Object r1 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            int r2 = r0.label
+            r3 = 2
+            r4 = 1
+            if (r2 == 0) goto L41
+            if (r2 == r4) goto L37
+            if (r2 != r3) goto L2f
+            java.lang.Object r8 = r0.L$0
+            kotlin.ResultKt.throwOnFailure(r10)
+            goto L79
+        L2f:
+            java.lang.IllegalStateException r8 = new java.lang.IllegalStateException
+            java.lang.String r9 = "call to 'resume' before 'invoke' with coroutine"
+            r8.<init>(r9)
+            throw r8
+        L37:
+            java.lang.Object r9 = r0.L$1
+            kotlin.jvm.internal.Ref$ObjectRef r9 = (kotlin.jvm.internal.Ref.ObjectRef) r9
+            java.lang.Object r2 = r0.L$0
+            kotlin.ResultKt.throwOnFailure(r10)
+            goto L5f
+        L41:
+            kotlin.ResultKt.throwOnFailure(r10)
+            kotlin.jvm.internal.Ref$ObjectRef<R> r10 = r8.$accumulator
+            kotlin.jvm.functions.Function3<R, T, kotlin.coroutines.Continuation<? super R>, java.lang.Object> r2 = r8.$operation
+            T r5 = r10.element
+            java.lang.Object r6 = kotlin.coroutines.jvm.internal.SpillingKt.nullOutSpilledVariable(r9)
+            r0.L$0 = r6
+            r0.L$1 = r10
+            r0.label = r4
+            java.lang.Object r2 = r2.invoke(r5, r9, r0)
+            if (r2 != r1) goto L5b
+            goto L78
+        L5b:
+            r7 = r2
+            r2 = r9
+            r9 = r10
+            r10 = r7
+        L5f:
+            r9.element = r10
+            kotlinx.coroutines.flow.FlowCollector<R> r9 = r8.$this_flow
+            kotlin.jvm.internal.Ref$ObjectRef<R> r8 = r8.$accumulator
+            T r8 = r8.element
+            java.lang.Object r10 = kotlin.coroutines.jvm.internal.SpillingKt.nullOutSpilledVariable(r2)
+            r0.L$0 = r10
+            r10 = 0
+            r0.L$1 = r10
+            r0.label = r3
+            java.lang.Object r8 = r9.emit(r8, r0)
+            if (r8 != r1) goto L79
+        L78:
+            return r1
+        L79:
+            kotlin.Unit r8 = kotlin.Unit.INSTANCE
+            return r8
+        */
+        throw new UnsupportedOperationException("Method not decompiled: kotlinx.coroutines.flow.FlowKt__TransformKt$runningFold$1$1.emit(java.lang.Object, kotlin.coroutines.Continuation):java.lang.Object");
     }
 }

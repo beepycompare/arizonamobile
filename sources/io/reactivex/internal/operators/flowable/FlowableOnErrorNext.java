@@ -11,7 +11,6 @@ import io.reactivex.plugins.RxJavaPlugins;
 import org.reactivestreams.Publisher;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableOnErrorNext<T> extends AbstractFlowableWithUpstream<T, T> {
     final boolean allowFatal;
     final Function<? super Throwable, ? extends Publisher<? extends T>> nextSupplier;
@@ -22,14 +21,13 @@ public final class FlowableOnErrorNext<T> extends AbstractFlowableWithUpstream<T
         this.allowFatal = z;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super T> subscriber) {
         OnErrorNextSubscriber onErrorNextSubscriber = new OnErrorNextSubscriber(subscriber, this.nextSupplier, this.allowFatal);
         subscriber.onSubscribe(onErrorNextSubscriber);
         this.source.subscribe((FlowableSubscriber) onErrorNextSubscriber);
     }
 
-    /* loaded from: classes5.dex */
     static final class OnErrorNextSubscriber<T> extends SubscriptionArbiter implements FlowableSubscriber<T> {
         private static final long serialVersionUID = 4063763155303814625L;
         final boolean allowFatal;
@@ -46,12 +44,12 @@ public final class FlowableOnErrorNext<T> extends AbstractFlowableWithUpstream<T
             this.allowFatal = z;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             setSubscription(subscription);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             if (this.done) {
                 return;
@@ -62,7 +60,7 @@ public final class FlowableOnErrorNext<T> extends AbstractFlowableWithUpstream<T
             this.downstream.onNext(t);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             if (this.once) {
                 if (this.done) {
@@ -91,7 +89,7 @@ public final class FlowableOnErrorNext<T> extends AbstractFlowableWithUpstream<T
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;

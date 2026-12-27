@@ -7,7 +7,6 @@ import com.google.firebase.sessions.dagger.internal.Factory;
 import com.google.firebase.sessions.dagger.internal.Preconditions;
 import com.google.firebase.sessions.dagger.internal.Provider;
 import kotlin.coroutines.CoroutineContext;
-/* loaded from: classes5.dex */
 public final class FirebaseSessionsComponent_MainModule_Companion_SessionDataStoreFactory implements Factory<DataStore<SessionData>> {
     private final Provider<Context> appContextProvider;
     private final Provider<CoroutineContext> blockingDispatcherProvider;
@@ -19,7 +18,7 @@ public final class FirebaseSessionsComponent_MainModule_Companion_SessionDataSto
         this.sessionDataSerializerProvider = provider3;
     }
 
-    @Override // javax.inject.Provider, jakarta.inject.Provider
+    @Override
     public DataStore<SessionData> get() {
         return sessionDataStore(this.appContextProvider.get(), this.blockingDispatcherProvider.get(), this.sessionDataSerializerProvider.get());
     }

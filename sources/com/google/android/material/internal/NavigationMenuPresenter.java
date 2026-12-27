@@ -27,7 +27,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.RecyclerViewAccessibilityDelegate;
 import com.google.android.material.R;
 import java.util.ArrayList;
-/* loaded from: classes4.dex */
 public class NavigationMenuPresenter implements MenuPresenter {
     public static final int NO_TEXT_APPEARANCE_SET = 0;
     private static final String STATE_ADAPTER = "android:menu:adapter";
@@ -62,8 +61,8 @@ public class NavigationMenuPresenter implements MenuPresenter {
     boolean textAppearanceActiveBoldEnabled = true;
     boolean isBehindStatusBar = true;
     private int overScrollMode = -1;
-    final View.OnClickListener onClickListener = new View.OnClickListener() { // from class: com.google.android.material.internal.NavigationMenuPresenter.1
-        @Override // android.view.View.OnClickListener
+    final View.OnClickListener onClickListener = new View.OnClickListener() {
+        @Override
         public void onClick(View view) {
             boolean z = true;
             NavigationMenuPresenter.this.setUpdateSuspended(true);
@@ -81,39 +80,37 @@ public class NavigationMenuPresenter implements MenuPresenter {
         }
     };
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public interface NavigationMenuItem {
+    private interface NavigationMenuItem {
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
+    @Override
     public boolean collapseItemActionView(MenuBuilder menuBuilder, MenuItemImpl menuItemImpl) {
         return false;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
+    @Override
     public boolean expandItemActionView(MenuBuilder menuBuilder, MenuItemImpl menuItemImpl) {
         return false;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
+    @Override
     public boolean flagActionItems() {
         return false;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
+    @Override
     public boolean onSubMenuSelected(SubMenuBuilder subMenuBuilder) {
         return false;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
+    @Override
     public void initForMenu(Context context, MenuBuilder menuBuilder) {
         this.layoutInflater = LayoutInflater.from(context);
         this.menu = menuBuilder;
         this.paddingSeparator = context.getResources().getDimensionPixelOffset(R.dimen.design_navigation_separator_vertical_padding);
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
+    @Override
     public MenuView getMenuView(ViewGroup viewGroup) {
         if (this.menuView == null) {
             NavigationMenuView navigationMenuView = (NavigationMenuView) this.layoutInflater.inflate(R.layout.design_navigation_menu, viewGroup, false);
@@ -157,7 +154,7 @@ public class NavigationMenuPresenter implements MenuPresenter {
         }
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
+    @Override
     public void updateMenuView(boolean z) {
         NavigationMenuAdapter navigationMenuAdapter = this.adapter;
         if (navigationMenuAdapter != null) {
@@ -165,12 +162,12 @@ public class NavigationMenuPresenter implements MenuPresenter {
         }
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
+    @Override
     public void setCallback(MenuPresenter.Callback callback) {
         this.callback = callback;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
+    @Override
     public void onCloseMenu(MenuBuilder menuBuilder, boolean z) {
         MenuPresenter.Callback callback = this.callback;
         if (callback != null) {
@@ -178,7 +175,7 @@ public class NavigationMenuPresenter implements MenuPresenter {
         }
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
+    @Override
     public int getId() {
         return this.id;
     }
@@ -187,7 +184,7 @@ public class NavigationMenuPresenter implements MenuPresenter {
         this.id = i;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
+    @Override
     public Parcelable onSaveInstanceState() {
         Bundle bundle = new Bundle();
         if (this.menuView != null) {
@@ -207,7 +204,7 @@ public class NavigationMenuPresenter implements MenuPresenter {
         return bundle;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
+    @Override
     public void onRestoreInstanceState(Parcelable parcelable) {
         if (parcelable instanceof Bundle) {
             Bundle bundle = (Bundle) parcelable;
@@ -442,49 +439,38 @@ public class NavigationMenuPresenter implements MenuPresenter {
         }
     }
 
-    /* loaded from: classes4.dex */
     private static abstract class ViewHolder extends RecyclerView.ViewHolder {
         public ViewHolder(View view) {
             super(view);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class NormalViewHolder extends ViewHolder {
+    private static class NormalViewHolder extends ViewHolder {
         public NormalViewHolder(LayoutInflater layoutInflater, ViewGroup viewGroup, View.OnClickListener onClickListener) {
             super(layoutInflater.inflate(R.layout.design_navigation_item, viewGroup, false));
             this.itemView.setOnClickListener(onClickListener);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class SubheaderViewHolder extends ViewHolder {
+    private static class SubheaderViewHolder extends ViewHolder {
         public SubheaderViewHolder(LayoutInflater layoutInflater, ViewGroup viewGroup) {
             super(layoutInflater.inflate(R.layout.design_navigation_item_subheader, viewGroup, false));
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class SeparatorViewHolder extends ViewHolder {
+    private static class SeparatorViewHolder extends ViewHolder {
         public SeparatorViewHolder(LayoutInflater layoutInflater, ViewGroup viewGroup) {
             super(layoutInflater.inflate(R.layout.design_navigation_item_separator, viewGroup, false));
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class HeaderViewHolder extends ViewHolder {
+    private static class HeaderViewHolder extends ViewHolder {
         public HeaderViewHolder(View view) {
             super(view);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public class NavigationMenuAdapter extends RecyclerView.Adapter<ViewHolder> {
+    private class NavigationMenuAdapter extends RecyclerView.Adapter<ViewHolder> {
         private static final String STATE_ACTION_VIEWS = "android:menu:action_views";
         private static final String STATE_CHECKED_ITEM = "android:menu:checked";
         private static final int VIEW_TYPE_HEADER = 3;
@@ -495,7 +481,7 @@ public class NavigationMenuPresenter implements MenuPresenter {
         private final ArrayList<NavigationMenuItem> items = new ArrayList<>();
         private boolean updateSuspended;
 
-        @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+        @Override
         public long getItemId(int i) {
             return i;
         }
@@ -504,12 +490,12 @@ public class NavigationMenuPresenter implements MenuPresenter {
             prepareMenuItems();
         }
 
-        @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+        @Override
         public int getItemCount() {
             return this.items.size();
         }
 
-        @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+        @Override
         public int getItemViewType(int i) {
             NavigationMenuItem navigationMenuItem = this.items.get(i);
             if (navigationMenuItem instanceof NavigationMenuSeparatorItem) {
@@ -524,7 +510,7 @@ public class NavigationMenuPresenter implements MenuPresenter {
             throw new RuntimeException("Unknown item type.");
         }
 
-        @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+        @Override
         public ViewHolder onCreateViewHolder(ViewGroup viewGroup, int i) {
             if (i != 0) {
                 if (i != 1) {
@@ -541,7 +527,7 @@ public class NavigationMenuPresenter implements MenuPresenter {
             return new NormalViewHolder(NavigationMenuPresenter.this.layoutInflater, viewGroup, NavigationMenuPresenter.this.onClickListener);
         }
 
-        @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+        @Override
         public void onBindViewHolder(ViewHolder viewHolder, int i) {
             int itemViewType = getItemViewType(i);
             if (itemViewType != 0) {
@@ -586,8 +572,8 @@ public class NavigationMenuPresenter implements MenuPresenter {
         }
 
         private void setAccessibilityDelegate(View view, final int i, final boolean z) {
-            ViewCompat.setAccessibilityDelegate(view, new AccessibilityDelegateCompat() { // from class: com.google.android.material.internal.NavigationMenuPresenter.NavigationMenuAdapter.1
-                @Override // androidx.core.view.AccessibilityDelegateCompat
+            ViewCompat.setAccessibilityDelegate(view, new AccessibilityDelegateCompat() {
+                @Override
                 public void onInitializeAccessibilityNodeInfo(View view2, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
                     super.onInitializeAccessibilityNodeInfo(view2, accessibilityNodeInfoCompat);
                     accessibilityNodeInfoCompat.setCollectionItemInfo(AccessibilityNodeInfoCompat.CollectionItemInfoCompat.obtain(NavigationMenuAdapter.this.adjustItemPositionForA11yDelegate(i), 1, 1, 1, z, view2.isSelected()));
@@ -595,7 +581,6 @@ public class NavigationMenuPresenter implements MenuPresenter {
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public int adjustItemPositionForA11yDelegate(int i) {
             int i2 = i;
             for (int i3 = 0; i3 < i; i3++) {
@@ -606,7 +591,7 @@ public class NavigationMenuPresenter implements MenuPresenter {
             return i2;
         }
 
-        @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+        @Override
         public void onViewRecycled(ViewHolder viewHolder) {
             if (viewHolder instanceof NormalViewHolder) {
                 ((NavigationMenuItemView) viewHolder.itemView).recycle();
@@ -790,7 +775,6 @@ public class NavigationMenuPresenter implements MenuPresenter {
             return i;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void updateAllTextMenuItems() {
             for (int i = 0; i < this.items.size(); i++) {
                 if ((this.items.get(i) instanceof NavigationMenuTextItem) && getItemViewType(i) == 0) {
@@ -799,7 +783,6 @@ public class NavigationMenuPresenter implements MenuPresenter {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void updateAllSubHeaderMenuItems() {
             for (int i = 0; i < this.items.size(); i++) {
                 if ((this.items.get(i) instanceof NavigationMenuTextItem) && getItemViewType(i) == 1) {
@@ -808,7 +791,6 @@ public class NavigationMenuPresenter implements MenuPresenter {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void updateAllDividerMenuItems() {
             for (int i = 0; i < this.items.size(); i++) {
                 if (this.items.get(i) instanceof NavigationMenuSeparatorItem) {
@@ -818,9 +800,7 @@ public class NavigationMenuPresenter implements MenuPresenter {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class NavigationMenuTextItem implements NavigationMenuItem {
+    private static class NavigationMenuTextItem implements NavigationMenuItem {
         private final MenuItemImpl menuItem;
         boolean needsEmptyIcon;
 
@@ -833,9 +813,7 @@ public class NavigationMenuPresenter implements MenuPresenter {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class NavigationMenuSeparatorItem implements NavigationMenuItem {
+    private static class NavigationMenuSeparatorItem implements NavigationMenuItem {
         private final int paddingBottom;
         private final int paddingTop;
 
@@ -853,21 +831,17 @@ public class NavigationMenuPresenter implements MenuPresenter {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class NavigationMenuHeaderItem implements NavigationMenuItem {
+    private static class NavigationMenuHeaderItem implements NavigationMenuItem {
         NavigationMenuHeaderItem() {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public class NavigationMenuViewAccessibilityDelegate extends RecyclerViewAccessibilityDelegate {
+    private class NavigationMenuViewAccessibilityDelegate extends RecyclerViewAccessibilityDelegate {
         NavigationMenuViewAccessibilityDelegate(RecyclerView recyclerView) {
             super(recyclerView);
         }
 
-        @Override // androidx.recyclerview.widget.RecyclerViewAccessibilityDelegate, androidx.core.view.AccessibilityDelegateCompat
+        @Override
         public void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
             super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfoCompat);
             accessibilityNodeInfoCompat.setCollectionInfo(AccessibilityNodeInfoCompat.CollectionInfoCompat.obtain(NavigationMenuPresenter.this.adapter.getRowCount(), 1, false));

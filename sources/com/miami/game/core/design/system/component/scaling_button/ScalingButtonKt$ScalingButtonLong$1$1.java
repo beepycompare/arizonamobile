@@ -17,53 +17,42 @@ import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function3;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: ScalingButton.kt */
 @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes5.dex */
-public final class ScalingButtonKt$ScalingButtonLong$1$1 implements PointerInputEventHandler {
-    final /* synthetic */ Function0<Unit> $onClick;
-    final /* synthetic */ Function0<Unit> $onLongClick;
-    final /* synthetic */ MutableState<Boolean> $selected$delegate;
+final class ScalingButtonKt$ScalingButtonLong$1$1 implements PointerInputEventHandler {
+    final Function0<Unit> $onClick;
+    final Function0<Unit> $onLongClick;
+    final MutableState<Boolean> $selected$delegate;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ScalingButtonKt$ScalingButtonLong$1$1(Function0<Unit> function0, MutableState<Boolean> mutableState, Function0<Unit> function02) {
+    ScalingButtonKt$ScalingButtonLong$1$1(Function0<Unit> function0, MutableState<Boolean> mutableState, Function0<Unit> function02) {
         this.$onLongClick = function0;
         this.$selected$delegate = mutableState;
         this.$onClick = function02;
     }
 
-    /* compiled from: ScalingButton.kt */
     @Metadata(d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u00022\u0006\u0010\u0003\u001a\u00020\u0004H\n"}, d2 = {"<anonymous>", "", "Landroidx/compose/foundation/gestures/PressGestureScope;", "it", "Landroidx/compose/ui/geometry/Offset;"}, k = 3, mv = {2, 4, 0}, xi = 48)
     @DebugMetadata(c = "com.miami.game.core.design.system.component.scaling_button.ScalingButtonKt$ScalingButtonLong$1$1$2", f = "ScalingButton.kt", i = {0}, l = {61}, m = "invokeSuspend", n = {"$this$detectTapGestures"}, nl = {63}, s = {"L$0"}, v = 2)
-    /* renamed from: com.miami.game.core.design.system.component.scaling_button.ScalingButtonKt$ScalingButtonLong$1$1$2  reason: invalid class name */
-    /* loaded from: classes5.dex */
     static final class AnonymousClass2 extends SuspendLambda implements Function3<PressGestureScope, Offset, Continuation<? super Unit>, Object> {
-        final /* synthetic */ MutableState<Boolean> $selected$delegate;
-        private /* synthetic */ Object L$0;
+        final MutableState<Boolean> $selected$delegate;
+        private Object L$0;
         int label;
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         AnonymousClass2(MutableState<Boolean> mutableState, Continuation<? super AnonymousClass2> continuation) {
             super(3, continuation);
             this.$selected$delegate = mutableState;
         }
 
-        @Override // kotlin.jvm.functions.Function3
-        public /* bridge */ /* synthetic */ Object invoke(PressGestureScope pressGestureScope, Offset offset, Continuation<? super Unit> continuation) {
-            return m9838invoked4ec7I(pressGestureScope, offset.m5113unboximpl(), continuation);
+        @Override
+        public Object invoke(PressGestureScope pressGestureScope, Offset offset, Continuation<? super Unit> continuation) {
+            return m9839invoked4ec7I(pressGestureScope, offset.m5113unboximpl(), continuation);
         }
 
-        /* renamed from: invoke-d-4ec7I  reason: not valid java name */
-        public final Object m9838invoked4ec7I(PressGestureScope pressGestureScope, long j, Continuation<? super Unit> continuation) {
+        public final Object m9839invoked4ec7I(PressGestureScope pressGestureScope, long j, Continuation<? super Unit> continuation) {
             AnonymousClass2 anonymousClass2 = new AnonymousClass2(this.$selected$delegate, continuation);
             anonymousClass2.L$0 = pressGestureScope;
             return anonymousClass2.invokeSuspend(Unit.INSTANCE);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        /* JADX WARN: Type inference failed for: r5v4, types: [kotlin.Unit, java.lang.Object] */
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         public final Object invokeSuspend(Object obj) {
             PressGestureScope pressGestureScope = (PressGestureScope) this.L$0;
             Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
@@ -92,33 +81,31 @@ public final class ScalingButtonKt$ScalingButtonLong$1$1 implements PointerInput
         }
     }
 
-    @Override // androidx.compose.ui.input.pointer.PointerInputEventHandler
+    @Override
     public final Object invoke(PointerInputScope pointerInputScope, Continuation<? super Unit> continuation) {
         final Function0<Unit> function0 = this.$onLongClick;
         final Function0<Unit> function02 = this.$onClick;
-        return TapGestureDetectorKt.detectTapGestures$default(pointerInputScope, null, new Function1() { // from class: com.miami.game.core.design.system.component.scaling_button.ScalingButtonKt$ScalingButtonLong$1$1$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        return TapGestureDetectorKt.detectTapGestures$default(pointerInputScope, null, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return ScalingButtonKt$ScalingButtonLong$1$1.invoke$lambda$0(Function0.this, (Offset) obj);
             }
-        }, new AnonymousClass2(this.$selected$delegate, null), new Function1() { // from class: com.miami.game.core.design.system.component.scaling_button.ScalingButtonKt$ScalingButtonLong$1$1$$ExternalSyntheticLambda1
-            @Override // kotlin.jvm.functions.Function1
+        }, new AnonymousClass2(this.$selected$delegate, null), new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return ScalingButtonKt$ScalingButtonLong$1$1.invoke$lambda$1(Function0.this, (Offset) obj);
             }
         }, continuation, 1, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invoke$lambda$0(Function0 function0, Offset offset) {
+    static final Unit invoke$lambda$0(Function0 function0, Offset offset) {
         if (function0 != null) {
             function0.invoke();
         }
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invoke$lambda$1(Function0 function0, Offset offset) {
+    static final Unit invoke$lambda$1(Function0 function0, Offset offset) {
         function0.invoke();
         return Unit.INSTANCE;
     }

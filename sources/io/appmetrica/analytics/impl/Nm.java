@@ -7,12 +7,9 @@ import io.appmetrica.analytics.protobuf.nano.InvalidProtocolBufferNanoException;
 import io.appmetrica.analytics.protobuf.nano.MessageNano;
 import io.appmetrica.analytics.protobuf.nano.WireFormatNano;
 import java.io.IOException;
-/* loaded from: classes5.dex */
 public final class Nm extends MessageNano {
     public static volatile Nm[] b;
-
-    /* renamed from: a  reason: collision with root package name */
-    public String f695a;
+    public String f694a;
 
     public Nm() {
         a();
@@ -30,27 +27,26 @@ public final class Nm extends MessageNano {
     }
 
     public final Nm a() {
-        this.f695a = "";
+        this.f694a = "";
         this.cachedSize = -1;
         return this;
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
+    @Override
     public final int computeSerializedSize() {
         int computeSerializedSize = super.computeSerializedSize();
-        return !this.f695a.equals("") ? CodedOutputByteBufferNano.computeStringSize(1, this.f695a) + computeSerializedSize : computeSerializedSize;
+        return !this.f694a.equals("") ? CodedOutputByteBufferNano.computeStringSize(1, this.f694a) + computeSerializedSize : computeSerializedSize;
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
+    @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        if (!this.f695a.equals("")) {
-            codedOutputByteBufferNano.writeString(1, this.f695a);
+        if (!this.f694a.equals("")) {
+            codedOutputByteBufferNano.writeString(1, this.f694a);
         }
         super.writeTo(codedOutputByteBufferNano);
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
-    /* renamed from: a */
+    @Override
     public final Nm mergeFrom(CodedInputByteBufferNano codedInputByteBufferNano) throws IOException {
         while (true) {
             int readTag = codedInputByteBufferNano.readTag();
@@ -61,7 +57,7 @@ public final class Nm extends MessageNano {
                     break;
                 }
             } else {
-                this.f695a = codedInputByteBufferNano.readString();
+                this.f694a = codedInputByteBufferNano.readString();
             }
         }
         return this;

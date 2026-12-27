@@ -3,7 +3,6 @@ package com.bumptech.glide.load.engine;
 import com.bumptech.glide.load.Key;
 import com.bumptech.glide.util.Preconditions;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* loaded from: classes4.dex */
 class EngineResource<Z> implements Resource<Z> {
     private int acquired;
     private final boolean isMemoryCacheable;
@@ -13,13 +12,11 @@ class EngineResource<Z> implements Resource<Z> {
     private final ResourceListener listener;
     private final Resource<Z> resource;
 
-    /* loaded from: classes4.dex */
     interface ResourceListener {
         void onResourceReleased(Key key, EngineResource<?> engineResource);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public EngineResource(Resource<Z> resource, boolean z, boolean z2, Key key, ResourceListener resourceListener) {
+    EngineResource(Resource<Z> resource, boolean z, boolean z2, Key key, ResourceListener resourceListener) {
         this.resource = (Resource) Preconditions.checkNotNull(resource);
         this.isMemoryCacheable = z;
         this.isRecyclable = z2;
@@ -27,32 +24,30 @@ class EngineResource<Z> implements Resource<Z> {
         this.listener = (ResourceListener) Preconditions.checkNotNull(resourceListener);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Resource<Z> getResource() {
+    Resource<Z> getResource() {
         return this.resource;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean isMemoryCacheable() {
+    boolean isMemoryCacheable() {
         return this.isMemoryCacheable;
     }
 
-    @Override // com.bumptech.glide.load.engine.Resource
+    @Override
     public Class<Z> getResourceClass() {
         return this.resource.getResourceClass();
     }
 
-    @Override // com.bumptech.glide.load.engine.Resource
+    @Override
     public Z get() {
         return this.resource.get();
     }
 
-    @Override // com.bumptech.glide.load.engine.Resource
+    @Override
     public int getSize() {
         return this.resource.getSize();
     }
 
-    @Override // com.bumptech.glide.load.engine.Resource
+    @Override
     public synchronized void recycle() {
         if (this.acquired > 0) {
             throw new IllegalStateException("Cannot recycle a resource while it is still acquired");
@@ -66,16 +61,14 @@ class EngineResource<Z> implements Resource<Z> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public synchronized void acquire() {
+    synchronized void acquire() {
         if (this.isRecycled) {
             throw new IllegalStateException("Cannot acquire a recycled resource");
         }
         this.acquired++;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void release() {
+    void release() {
         boolean z;
         synchronized (this) {
             int i = this.acquired;

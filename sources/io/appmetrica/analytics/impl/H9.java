@@ -8,12 +8,9 @@ import io.appmetrica.analytics.protobuf.nano.MessageNano;
 import io.appmetrica.analytics.protobuf.nano.WireFormatNano;
 import java.io.IOException;
 import java.util.Arrays;
-/* loaded from: classes5.dex */
 public final class H9 extends MessageNano {
     public static volatile H9[] b;
-
-    /* renamed from: a  reason: collision with root package name */
-    public byte[] f581a;
+    public byte[] f580a;
 
     public H9() {
         a();
@@ -31,27 +28,26 @@ public final class H9 extends MessageNano {
     }
 
     public final H9 a() {
-        this.f581a = WireFormatNano.EMPTY_BYTES;
+        this.f580a = WireFormatNano.EMPTY_BYTES;
         this.cachedSize = -1;
         return this;
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
+    @Override
     public final int computeSerializedSize() {
         int computeSerializedSize = super.computeSerializedSize();
-        return !Arrays.equals(this.f581a, WireFormatNano.EMPTY_BYTES) ? CodedOutputByteBufferNano.computeBytesSize(1, this.f581a) + computeSerializedSize : computeSerializedSize;
+        return !Arrays.equals(this.f580a, WireFormatNano.EMPTY_BYTES) ? CodedOutputByteBufferNano.computeBytesSize(1, this.f580a) + computeSerializedSize : computeSerializedSize;
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
+    @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        if (!Arrays.equals(this.f581a, WireFormatNano.EMPTY_BYTES)) {
-            codedOutputByteBufferNano.writeBytes(1, this.f581a);
+        if (!Arrays.equals(this.f580a, WireFormatNano.EMPTY_BYTES)) {
+            codedOutputByteBufferNano.writeBytes(1, this.f580a);
         }
         super.writeTo(codedOutputByteBufferNano);
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
-    /* renamed from: a */
+    @Override
     public final H9 mergeFrom(CodedInputByteBufferNano codedInputByteBufferNano) throws IOException {
         while (true) {
             int readTag = codedInputByteBufferNano.readTag();
@@ -62,7 +58,7 @@ public final class H9 extends MessageNano {
                     break;
                 }
             } else {
-                this.f581a = codedInputByteBufferNano.readBytes();
+                this.f580a = codedInputByteBufferNano.readBytes();
             }
         }
         return this;

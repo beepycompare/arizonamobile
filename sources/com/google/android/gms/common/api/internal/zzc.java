@@ -9,21 +9,19 @@ import java.io.FileDescriptor;
 import java.io.PrintWriter;
 import java.util.Collections;
 import java.util.Map;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
-public final class zzc {
+final class zzc {
     private final Map zza = Collections.synchronizedMap(new ArrayMap());
     private int zzb = 0;
     private Bundle zzc;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final LifecycleCallback zza(String str, Class cls) {
+    zzc() {
+    }
+
+    final LifecycleCallback zza(String str, Class cls) {
         return (LifecycleCallback) cls.cast(this.zza.get(str));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zzb(String str, LifecycleCallback lifecycleCallback) {
+    final void zzb(String str, LifecycleCallback lifecycleCallback) {
         Map map = this.zza;
         if (!map.containsKey(str)) {
             map.put(str, lifecycleCallback);
@@ -40,18 +38,15 @@ public final class zzc {
         throw new IllegalArgumentException(sb.toString());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final boolean zzc() {
+    final boolean zzc() {
         return this.zzb > 0;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final boolean zzd() {
+    final boolean zzd() {
         return this.zzb >= 2;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zze(Bundle bundle) {
+    final void zze(Bundle bundle) {
         this.zzb = 1;
         this.zzc = bundle;
         for (Map.Entry entry : this.zza.entrySet()) {
@@ -59,31 +54,27 @@ public final class zzc {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zzf() {
+    final void zzf() {
         this.zzb = 2;
         for (LifecycleCallback lifecycleCallback : this.zza.values()) {
             lifecycleCallback.onStart();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zzg() {
+    final void zzg() {
         this.zzb = 3;
         for (LifecycleCallback lifecycleCallback : this.zza.values()) {
             lifecycleCallback.onResume();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zzh(int i, int i2, Intent intent) {
+    final void zzh(int i, int i2, Intent intent) {
         for (LifecycleCallback lifecycleCallback : this.zza.values()) {
             lifecycleCallback.onActivityResult(i, i2, intent);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zzi(Bundle bundle) {
+    final void zzi(Bundle bundle) {
         if (bundle == null) {
             return;
         }
@@ -94,36 +85,31 @@ public final class zzc {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zzj() {
+    final void zzj() {
         this.zzb = 4;
         for (LifecycleCallback lifecycleCallback : this.zza.values()) {
             lifecycleCallback.onStop();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zzk() {
+    final void zzk() {
         this.zzb = 5;
         for (LifecycleCallback lifecycleCallback : this.zza.values()) {
             lifecycleCallback.onDestroy();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zzl(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
+    final void zzl(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
         for (LifecycleCallback lifecycleCallback : this.zza.values()) {
             lifecycleCallback.dump(str, fileDescriptor, printWriter, strArr);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ int zzm() {
+    final int zzm() {
         return this.zzb;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ Bundle zzn() {
+    final Bundle zzn() {
         return this.zzc;
     }
 }

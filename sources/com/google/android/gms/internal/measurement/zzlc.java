@@ -3,15 +3,12 @@ package com.google.android.gms.internal.measurement;
 import android.content.Context;
 import com.google.common.base.Supplier;
 import javax.annotation.Nullable;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 final class zzlc extends zzlt {
     private final Context zza;
     @Nullable
     private final Supplier zzb;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzlc(Context context, @Nullable Supplier supplier) {
+    zzlc(Context context, @Nullable Supplier supplier) {
         this.zza = context;
         this.zzb = supplier;
     }
@@ -49,16 +46,14 @@ final class zzlc extends zzlt {
         return sb.toString();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.gms.internal.measurement.zzlt
-    public final Context zza() {
+    @Override
+    final Context zza() {
         return this.zza;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.gms.internal.measurement.zzlt
+    @Override
     @Nullable
-    public final Supplier zzb() {
+    final Supplier zzb() {
         return this.zzb;
     }
 }

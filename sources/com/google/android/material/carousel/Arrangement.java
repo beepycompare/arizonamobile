@@ -1,7 +1,6 @@
 package com.google.android.material.carousel;
 
 import androidx.core.math.MathUtils;
-/* loaded from: classes4.dex */
 public final class Arrangement {
     private static final float MEDIUM_ITEM_FLEX_PERCENTAGE = 0.1f;
     final float cost;
@@ -131,8 +130,7 @@ public final class Arrangement {
         return arrangement;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getItemCount() {
+    int getItemCount() {
         return this.smallCount + this.mediumCount + this.largeCount;
     }
 }

@@ -7,7 +7,6 @@ import androidx.core.internal.view.SupportMenu;
 import com.androidplot.ui.PositionMetric;
 import com.androidplot.ui.TextOrientation;
 import com.androidplot.util.FontUtils;
-/* loaded from: classes3.dex */
 public abstract class ValueMarker<PositionMetricType extends PositionMetric> {
     private static final int MARKER_LABEL_SPACING = 2;
     private Paint linePaint;
@@ -104,8 +103,7 @@ public abstract class ValueMarker<PositionMetricType extends PositionMetric> {
         this.textPosition = positionmetrictype;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void drawMarkerText(Canvas canvas, String str, RectF rectF, float f, float f2) {
+    protected void drawMarkerText(Canvas canvas, String str, RectF rectF, float f, float f2) {
         if (getText() != null) {
             RectF rectF2 = new RectF(FontUtils.getStringDimensions(str, getTextPaint()));
             rectF2.offsetTo(f + 2.0f, (f2 - 2.0f) - rectF2.height());

@@ -3,7 +3,6 @@ package com.arizona.launcher;
 import com.miami.game.feature.download.screen.ui.DownloadScreenComponent;
 import dagger.MembersInjector;
 import dagger.internal.Provider;
-/* loaded from: classes3.dex */
 public final class UpdateActivity_MembersInjector implements MembersInjector<UpdateActivity> {
     private final Provider<DownloadScreenComponent.Factory> rootFactoryProvider;
 
@@ -11,7 +10,7 @@ public final class UpdateActivity_MembersInjector implements MembersInjector<Upd
         this.rootFactoryProvider = rootFactoryProvider;
     }
 
-    @Override // dagger.MembersInjector
+    @Override
     public void injectMembers(UpdateActivity instance) {
         injectRootFactory(instance, this.rootFactoryProvider.get());
     }

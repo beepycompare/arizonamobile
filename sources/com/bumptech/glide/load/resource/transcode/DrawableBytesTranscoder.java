@@ -8,13 +8,11 @@ import com.bumptech.glide.load.engine.Resource;
 import com.bumptech.glide.load.engine.bitmap_recycle.BitmapPool;
 import com.bumptech.glide.load.resource.bitmap.BitmapResource;
 import com.bumptech.glide.load.resource.gif.GifDrawable;
-/* loaded from: classes4.dex */
 public final class DrawableBytesTranscoder implements ResourceTranscoder<Drawable, byte[]> {
     private final ResourceTranscoder<Bitmap, byte[]> bitmapBytesTranscoder;
     private final BitmapPool bitmapPool;
     private final ResourceTranscoder<GifDrawable, byte[]> gifDrawableBytesTranscoder;
 
-    /* JADX WARN: Multi-variable type inference failed */
     private static Resource<GifDrawable> toGifDrawableResource(Resource<Drawable> resource) {
         return resource;
     }
@@ -25,7 +23,7 @@ public final class DrawableBytesTranscoder implements ResourceTranscoder<Drawabl
         this.gifDrawableBytesTranscoder = resourceTranscoder2;
     }
 
-    @Override // com.bumptech.glide.load.resource.transcode.ResourceTranscoder
+    @Override
     public Resource<byte[]> transcode(Resource<Drawable> resource, Options options) {
         Drawable drawable = resource.get();
         if (drawable instanceof BitmapDrawable) {

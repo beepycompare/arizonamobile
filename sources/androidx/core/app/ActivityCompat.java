@@ -28,16 +28,13 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
-/* loaded from: classes2.dex */
 public class ActivityCompat extends ContextCompat {
     private static PermissionCompatDelegate sDelegate;
 
-    /* loaded from: classes2.dex */
     public interface OnRequestPermissionsResultCallback {
         void onRequestPermissionsResult(int i, String[] strArr, int[] iArr);
     }
 
-    /* loaded from: classes2.dex */
     public interface PermissionCompatDelegate {
         @Deprecated
         boolean onActivityResult(Activity activity, int i, int i2, Intent intent);
@@ -45,7 +42,6 @@ public class ActivityCompat extends ContextCompat {
         boolean requestPermissions(Activity activity, String[] strArr, int i);
     }
 
-    /* loaded from: classes2.dex */
     public interface RequestPermissionsRequestCodeValidator {
         void validateRequestPermissionsRequestCode(int i);
     }
@@ -175,8 +171,8 @@ public class ActivityCompat extends ContextCompat {
         if (Build.VERSION.SDK_INT >= 28) {
             activity.recreate();
         } else {
-            new Handler(activity.getMainLooper()).post(new Runnable() { // from class: androidx.core.app.ActivityCompat$$ExternalSyntheticLambda0
-                @Override // java.lang.Runnable
+            new Handler(activity.getMainLooper()).post(new Runnable() {
+                @Override
                 public final void run() {
                     ActivityCompat.lambda$recreate$0(activity);
                 }
@@ -184,8 +180,7 @@ public class ActivityCompat extends ContextCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ void lambda$recreate$0(Activity activity) {
+    static void lambda$recreate$0(Activity activity) {
         if (activity.isFinishing() || ActivityRecreator.recreate(activity)) {
             return;
         }
@@ -198,51 +193,49 @@ public class ActivityCompat extends ContextCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class SharedElementCallback21Impl extends android.app.SharedElementCallback {
+    static class SharedElementCallback21Impl extends android.app.SharedElementCallback {
         private final SharedElementCallback mCallback;
 
         SharedElementCallback21Impl(SharedElementCallback sharedElementCallback) {
             this.mCallback = sharedElementCallback;
         }
 
-        @Override // android.app.SharedElementCallback
+        @Override
         public void onSharedElementStart(List<String> list, List<View> list2, List<View> list3) {
             this.mCallback.onSharedElementStart(list, list2, list3);
         }
 
-        @Override // android.app.SharedElementCallback
+        @Override
         public void onSharedElementEnd(List<String> list, List<View> list2, List<View> list3) {
             this.mCallback.onSharedElementEnd(list, list2, list3);
         }
 
-        @Override // android.app.SharedElementCallback
+        @Override
         public void onRejectSharedElements(List<View> list) {
             this.mCallback.onRejectSharedElements(list);
         }
 
-        @Override // android.app.SharedElementCallback
+        @Override
         public void onMapSharedElements(List<String> list, Map<String, View> map) {
             this.mCallback.onMapSharedElements(list, map);
         }
 
-        @Override // android.app.SharedElementCallback
+        @Override
         public Parcelable onCaptureSharedElementSnapshot(View view, Matrix matrix, RectF rectF) {
             return this.mCallback.onCaptureSharedElementSnapshot(view, matrix, rectF);
         }
 
-        @Override // android.app.SharedElementCallback
+        @Override
         public View onCreateSnapshotView(Context context, Parcelable parcelable) {
             return this.mCallback.onCreateSnapshotView(context, parcelable);
         }
 
-        @Override // android.app.SharedElementCallback
+        @Override
         public void onSharedElementsArrived(List<String> list, List<View> list2, final SharedElementCallback.OnSharedElementsReadyListener onSharedElementsReadyListener) {
             SharedElementCallback sharedElementCallback = this.mCallback;
             Objects.requireNonNull(onSharedElementsReadyListener);
-            sharedElementCallback.onSharedElementsArrived(list, list2, new SharedElementCallback.OnSharedElementsReadyListener() { // from class: androidx.core.app.ActivityCompat$SharedElementCallback21Impl$$ExternalSyntheticLambda0
-                @Override // androidx.core.app.SharedElementCallback.OnSharedElementsReadyListener
+            sharedElementCallback.onSharedElementsArrived(list, list2, new SharedElementCallback.OnSharedElementsReadyListener() {
+                @Override
                 public final void onSharedElementsReady() {
                     onSharedElementsReadyListener.onSharedElementsReady();
                 }
@@ -250,7 +243,6 @@ public class ActivityCompat extends ContextCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     static class Api30Impl {
         private Api30Impl() {
         }
@@ -264,9 +256,7 @@ public class ActivityCompat extends ContextCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class Api31Impl {
+    static class Api31Impl {
         private Api31Impl() {
         }
 
@@ -283,9 +273,7 @@ public class ActivityCompat extends ContextCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class Api32Impl {
+    static class Api32Impl {
         private Api32Impl() {
         }
 
@@ -294,7 +282,6 @@ public class ActivityCompat extends ContextCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     static class Api28Impl {
         private Api28Impl() {
         }

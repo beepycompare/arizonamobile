@@ -3,7 +3,6 @@ package androidx.constraintlayout.core.widgets.analyzer;
 import io.appmetrica.analytics.coreutils.internal.StringUtils;
 import java.util.ArrayList;
 import java.util.List;
-/* loaded from: classes2.dex */
 public class DependencyNode implements Dependency {
     int mMargin;
     WidgetRun mRun;
@@ -18,7 +17,6 @@ public class DependencyNode implements Dependency {
     List<Dependency> mDependencies = new ArrayList();
     List<DependencyNode> mTargets = new ArrayList();
 
-    /* loaded from: classes2.dex */
     enum Type {
         UNKNOWN,
         HORIZONTAL_DIMENSION,
@@ -49,7 +47,7 @@ public class DependencyNode implements Dependency {
         }
     }
 
-    @Override // androidx.constraintlayout.core.widgets.analyzer.Dependency
+    @Override
     public void update(Dependency dependency) {
         for (DependencyNode dependencyNode : this.mTargets) {
             if (!dependencyNode.resolved) {

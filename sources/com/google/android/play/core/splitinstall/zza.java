@@ -2,10 +2,7 @@ package com.google.android.play.core.splitinstall;
 
 import android.app.PendingIntent;
 import java.util.List;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.play:feature-delivery@@2.1.0 */
-/* loaded from: classes4.dex */
-public final class zza extends SplitInstallSessionState {
+final class zza extends SplitInstallSessionState {
     private final int zza;
     private final int zzb;
     private final int zzc;
@@ -16,8 +13,7 @@ public final class zza extends SplitInstallSessionState {
     private final PendingIntent zzh;
     private final List zzi;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zza(int i, int i2, int i3, long j, long j2, List list, List list2, PendingIntent pendingIntent, List list3) {
+    zza(int i, int i2, int i3, long j, long j2, List list, List list2, PendingIntent pendingIntent, List list3) {
         this.zza = i;
         this.zzb = i2;
         this.zzc = i3;
@@ -29,7 +25,7 @@ public final class zza extends SplitInstallSessionState {
         this.zzi = list3;
     }
 
-    @Override // com.google.android.play.core.splitinstall.SplitInstallSessionState
+    @Override
     public final long bytesDownloaded() {
         return this.zzd;
     }
@@ -51,23 +47,23 @@ public final class zza extends SplitInstallSessionState {
         return false;
     }
 
-    @Override // com.google.android.play.core.splitinstall.SplitInstallSessionState
+    @Override
     public final int errorCode() {
         return this.zzc;
     }
 
-    @Override // com.google.android.play.core.splitinstall.SplitInstallSessionState
+    @Override
     @Deprecated
     public final PendingIntent resolutionIntent() {
         return this.zzh;
     }
 
-    @Override // com.google.android.play.core.splitinstall.SplitInstallSessionState
+    @Override
     public final int sessionId() {
         return this.zza;
     }
 
-    @Override // com.google.android.play.core.splitinstall.SplitInstallSessionState
+    @Override
     public final int status() {
         return this.zzb;
     }
@@ -85,26 +81,23 @@ public final class zza extends SplitInstallSessionState {
         return "SplitInstallSessionState{sessionId=" + i + ", status=" + i2 + ", errorCode=" + i3 + ", bytesDownloaded=" + j + ", totalBytesToDownload=" + j2 + ", moduleNamesNullable=" + valueOf + ", languagesNullable=" + valueOf2 + ", resolutionIntent=" + valueOf3 + ", splitFileIntents=" + valueOf4 + "}";
     }
 
-    @Override // com.google.android.play.core.splitinstall.SplitInstallSessionState
+    @Override
     public final long totalBytesToDownload() {
         return this.zze;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.play.core.splitinstall.SplitInstallSessionState
-    public final List zza() {
+    @Override
+    final List zza() {
         return this.zzg;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.play.core.splitinstall.SplitInstallSessionState
-    public final List zzb() {
+    @Override
+    final List zzb() {
         return this.zzf;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.play.core.splitinstall.SplitInstallSessionState
-    public final List zzc() {
+    @Override
+    final List zzc() {
         return this.zzi;
     }
 

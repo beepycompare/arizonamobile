@@ -3,117 +3,98 @@ package androidx.compose.animation.core;
 import com.arizona.launcher.UpdateActivity;
 import kotlin.Metadata;
 import kotlin.collections.ArraysKt;
-/* compiled from: ArcSpline.kt */
 @Metadata(d1 = {"\u0000:\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0015\n\u0000\n\u0002\u0010\u0014\n\u0000\n\u0002\u0010\u0011\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u0007\n\u0002\b\u0004\b\u0001\u0018\u00002\u00020\u0001:\u0001\u0015B%\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\f\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\u00050\u0007¢\u0006\u0004\b\b\u0010\tJ\u0016\u0010\u000f\u001a\u00020\u00102\u0006\u0010\u0011\u001a\u00020\u00122\u0006\u0010\u0013\u001a\u00020\u0005J\u0016\u0010\u0014\u001a\u00020\u00102\u0006\u0010\u0011\u001a\u00020\u00122\u0006\u0010\u0013\u001a\u00020\u0005R\u001c\u0010\n\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u000b0\u00070\u0007X\u0082\u0004¢\u0006\u0004\n\u0002\u0010\fR\u000e\u0010\r\u001a\u00020\u000eX\u0082D¢\u0006\u0002\n\u0000¨\u0006\u0016"}, d2 = {"Landroidx/compose/animation/core/ArcSpline;", "", "arcModes", "", "timePoints", "", "y", "", "<init>", "([I[F[[F)V", "arcs", "Landroidx/compose/animation/core/ArcSpline$Arc;", "[[Landroidx/compose/animation/core/ArcSpline$Arc;", "isExtrapolate", "", "getPos", "", "time", "", "v", "getSlope", "Arc", "animation-core"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class ArcSpline {
     public static final int $stable = 8;
     private final Arc[][] arcs;
     private final boolean isExtrapolate = true;
 
-    /* JADX WARN: Code restructure failed: missing block: B:14:0x0028, code lost:
-        if (r7 == r2) goto L19;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:21:0x0044 A[LOOP:1: B:20:0x0042->B:21:0x0044, LOOP_END] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public ArcSpline(int[] iArr, float[] fArr, float[][] fArr2) {
-        int i;
-        int length;
-        int i2;
-        int i3 = 1;
-        int length2 = fArr.length - 1;
-        Arc[][] arcArr = new Arc[length2];
-        int i4 = 1;
-        int i5 = 1;
-        int i6 = 0;
-        while (i6 < length2) {
-            int i7 = iArr[i6];
-            int i8 = 3;
-            if (i7 != 0) {
-                if (i7 != i3) {
-                    if (i7 != 2) {
-                        if (i7 != 3) {
-                            i8 = 4;
-                            if (i7 != 4) {
-                                i8 = 5;
-                                if (i7 != 5) {
-                                    i = i5;
-                                    float[] fArr3 = fArr2[i6];
-                                    int i9 = i6 + 1;
-                                    float[] fArr4 = fArr2[i9];
-                                    float f = fArr[i6];
-                                    float f2 = fArr[i9];
-                                    length = (fArr3.length % 2) + (fArr3.length / 2);
-                                    Arc[] arcArr2 = new Arc[length];
-                                    i2 = 0;
-                                    while (i2 < length) {
-                                        int i10 = i2 * 2;
-                                        int i11 = i2;
-                                        int i12 = i10 + 1;
-                                        arcArr2[i11] = new Arc(i, f, f2, fArr3[i10], fArr3[i12], fArr4[i10], fArr4[i12]);
-                                        i2 = i11 + 1;
-                                    }
-                                    arcArr[i6] = arcArr2;
-                                    i6 = i9;
-                                    i5 = i;
-                                    i3 = 1;
-                                }
-                            }
-                        }
-                    }
-                    i4 = 2;
-                    i = i4;
-                    float[] fArr32 = fArr2[i6];
-                    int i92 = i6 + 1;
-                    float[] fArr42 = fArr2[i92];
-                    float f3 = fArr[i6];
-                    float f22 = fArr[i92];
-                    length = (fArr32.length % 2) + (fArr32.length / 2);
-                    Arc[] arcArr22 = new Arc[length];
-                    i2 = 0;
-                    while (i2 < length) {
-                    }
-                    arcArr[i6] = arcArr22;
-                    i6 = i92;
-                    i5 = i;
-                    i3 = 1;
-                }
-                i4 = i3;
-                i = i4;
-                float[] fArr322 = fArr2[i6];
-                int i922 = i6 + 1;
-                float[] fArr422 = fArr2[i922];
-                float f32 = fArr[i6];
-                float f222 = fArr[i922];
-                length = (fArr322.length % 2) + (fArr322.length / 2);
-                Arc[] arcArr222 = new Arc[length];
-                i2 = 0;
-                while (i2 < length) {
-                }
-                arcArr[i6] = arcArr222;
-                i6 = i922;
-                i5 = i;
-                i3 = 1;
-            }
-            i = i8;
-            float[] fArr3222 = fArr2[i6];
-            int i9222 = i6 + 1;
-            float[] fArr4222 = fArr2[i9222];
-            float f322 = fArr[i6];
-            float f2222 = fArr[i9222];
-            length = (fArr3222.length % 2) + (fArr3222.length / 2);
-            Arc[] arcArr2222 = new Arc[length];
-            i2 = 0;
-            while (i2 < length) {
-            }
-            arcArr[i6] = arcArr2222;
-            i6 = i9222;
-            i5 = i;
-            i3 = 1;
-        }
-        this.arcs = arcArr;
+    public ArcSpline(int[] r22, float[] r23, float[][] r24) {
+        /*
+            r21 = this;
+            r0 = r21
+            r1 = r23
+            r0.<init>()
+            r2 = 1
+            r0.isExtrapolate = r2
+            int r3 = r1.length
+            int r3 = r3 - r2
+            androidx.compose.animation.core.ArcSpline$Arc[][] r4 = new androidx.compose.animation.core.ArcSpline.Arc[r3]
+            r5 = 0
+            r7 = r2
+            r8 = r7
+            r6 = r5
+        L12:
+            if (r6 >= r3) goto L66
+            r9 = r22[r6]
+            r10 = 3
+            r11 = 2
+            if (r9 == 0) goto L2f
+            if (r9 == r2) goto L2c
+            if (r9 == r11) goto L2a
+            if (r9 == r10) goto L28
+            r10 = 4
+            if (r9 == r10) goto L2f
+            r10 = 5
+            if (r9 == r10) goto L2f
+            r13 = r8
+            goto L30
+        L28:
+            if (r7 != r2) goto L2c
+        L2a:
+            r7 = r11
+            goto L2d
+        L2c:
+            r7 = r2
+        L2d:
+            r13 = r7
+            goto L30
+        L2f:
+            r13 = r10
+        L30:
+            r8 = r24[r6]
+            int r9 = r6 + 1
+            r10 = r24[r9]
+            r14 = r1[r6]
+            r15 = r1[r9]
+            int r12 = r8.length
+            int r12 = r12 / r11
+            int r2 = r8.length
+            int r2 = r2 % r11
+            int r2 = r2 + r12
+            androidx.compose.animation.core.ArcSpline$Arc[] r11 = new androidx.compose.animation.core.ArcSpline.Arc[r2]
+            r12 = r5
+        L42:
+            if (r12 >= r2) goto L60
+            int r16 = r12 * 2
+            r17 = r12
+            androidx.compose.animation.core.ArcSpline$Arc r12 = new androidx.compose.animation.core.ArcSpline$Arc
+            r18 = r16
+            r16 = r8[r18]
+            int r19 = r18 + 1
+            r20 = r17
+            r17 = r8[r19]
+            r18 = r10[r18]
+            r19 = r10[r19]
+            r12.<init>(r13, r14, r15, r16, r17, r18, r19)
+            r11[r20] = r12
+            int r12 = r20 + 1
+            goto L42
+        L60:
+            r4[r6] = r11
+            r6 = r9
+            r8 = r13
+            r2 = 1
+            goto L12
+        L66:
+            r0.arcs = r4
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.animation.core.ArcSpline.<init>(int[], float[], float[][]):void");
     }
 
     public final void getPos(float f, float[] fArr) {
@@ -215,9 +196,7 @@ public final class ArcSpline {
         }
     }
 
-    /* compiled from: ArcSpline.kt */
     @Metadata(d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u0007\n\u0002\b\u000e\n\u0002\u0010\u0014\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0002\b\u0007\n\u0002\u0010\u0002\n\u0002\b\r\b\u0007\u0018\u00002\u00020\u0001BA\b\u0000\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0005\u0012\u0006\u0010\u0007\u001a\u00020\u0005\u0012\u0006\u0010\b\u001a\u00020\u0005\u0012\u0006\u0010\t\u001a\u00020\u0005\u0012\u0006\u0010\n\u001a\u00020\u0005¢\u0006\u0004\b\u000b\u0010\fJ\u000e\u0010\"\u001a\u00020#2\u0006\u0010$\u001a\u00020\u0005J\u0011\u0010%\u001a\u00020\u00052\u0006\u0010$\u001a\u00020\u0005H\u0082\bJ\t\u0010&\u001a\u00020\u0005H\u0086\bJ\t\u0010'\u001a\u00020\u0005H\u0086\bJ\u0006\u0010(\u001a\u00020\u0005J\u0006\u0010)\u001a\u00020\u0005J\u000e\u0010*\u001a\u00020\u00052\u0006\u0010$\u001a\u00020\u0005J\u000e\u0010+\u001a\u00020\u00052\u0006\u0010$\u001a\u00020\u0005J\u0010\u0010,\u001a\u00020\u00052\u0006\u0010-\u001a\u00020\u0005H\u0002J-\u0010.\u001a\u00020#2\u0006\u0010\u0007\u001a\u00020\u00052\u0006\u0010\b\u001a\u00020\u00052\u0006\u0010\t\u001a\u00020\u00052\u0006\u0010\n\u001a\u00020\u0005H\u0000¢\u0006\u0002\b/R\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0011\u0010\u0006\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u000eR\u000e\u0010\u0007\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\u0014X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0015\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0017\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u0018\u001a\u00020\u00058\u0000X\u0081\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u0019\u001a\u00020\u00058\u0000X\u0081\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u001a\u001a\u00020\u001b8\u0000X\u0081\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u001c\u001a\u00020\u00058\u0000X\u0081\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u001d\u001a\u00020\u00058\u0000X\u0081\u0004¢\u0006\u0002\n\u0000R\u0015\u0010\u001e\u001a\u00020\u00058À\u0002X\u0080\u0004¢\u0006\u0006\u001a\u0004\b\u001f\u0010\u000eR\u0015\u0010 \u001a\u00020\u00058À\u0002X\u0080\u0004¢\u0006\u0006\u001a\u0004\b!\u0010\u000e¨\u00060"}, d2 = {"Landroidx/compose/animation/core/ArcSpline$Arc;", "", UpdateActivity.UPDATE_MODE, "", "time1", "", "time2", "x1", "y1", "x2", "y2", "<init>", "(IFFFFFF)V", "getTime1", "()F", "getTime2", "arcDistance", "tmpSinAngle", "tmpCosAngle", "lut", "", "oneOverDeltaTime", "arcVelocity", "vertical", "ellipseA", "ellipseB", "isLinear", "", "ellipseCenterX", "ellipseCenterY", "linearDX", "getLinearDX$animation_core", "linearDY", "getLinearDY$animation_core", "setPoint", "", "time", "calcAngle", "calcX", "calcY", "calcDX", "calcDY", "getLinearX", "getLinearY", "lookup", "v", "buildTable", "buildTable$animation_core", "animation-core"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public static final class Arc {
         public static final int $stable = 8;
         private float arcDistance;

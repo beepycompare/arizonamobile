@@ -3,17 +3,16 @@ package com.google.common.graph;
 import java.util.Set;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public interface ValueGraph<N, V> extends BaseGraph<N> {
-    @Override // com.google.common.graph.BaseGraph, com.google.common.graph.Graph
+    @Override
     Set<N> adjacentNodes(N node);
 
-    @Override // com.google.common.graph.BaseGraph, com.google.common.graph.Graph
+    @Override
     boolean allowsSelfLoops();
 
     Graph<N> asGraph();
 
-    @Override // com.google.common.graph.BaseGraph
+    @Override
     int degree(N node);
 
     @CheckForNull
@@ -22,55 +21,53 @@ public interface ValueGraph<N, V> extends BaseGraph<N> {
     @CheckForNull
     V edgeValueOrDefault(N nodeU, N nodeV, @CheckForNull V defaultValue);
 
-    @Override // com.google.common.graph.BaseGraph
+    @Override
     Set<EndpointPair<N>> edges();
 
     boolean equals(@CheckForNull Object object);
 
-    @Override // com.google.common.graph.BaseGraph
+    @Override
     boolean hasEdgeConnecting(EndpointPair<N> endpoints);
 
-    @Override // com.google.common.graph.BaseGraph
+    @Override
     boolean hasEdgeConnecting(N nodeU, N nodeV);
 
     int hashCode();
 
-    @Override // com.google.common.graph.BaseGraph
+    @Override
     int inDegree(N node);
 
-    @Override // com.google.common.graph.BaseGraph
+    @Override
     ElementOrder<N> incidentEdgeOrder();
 
-    @Override // com.google.common.graph.BaseGraph
+    @Override
     Set<EndpointPair<N>> incidentEdges(N node);
 
-    @Override // com.google.common.graph.BaseGraph, com.google.common.graph.Graph
+    @Override
     boolean isDirected();
 
-    @Override // com.google.common.graph.BaseGraph, com.google.common.graph.Graph
+    @Override
     ElementOrder<N> nodeOrder();
 
-    @Override // com.google.common.graph.BaseGraph, com.google.common.graph.Graph
+    @Override
     Set<N> nodes();
 
-    @Override // com.google.common.graph.BaseGraph
+    @Override
     int outDegree(N node);
 
-    @Override // com.google.common.graph.BaseGraph, com.google.common.graph.PredecessorsFunction, com.google.common.graph.Graph
+    @Override
     Set<N> predecessors(N node);
 
-    @Override // com.google.common.graph.BaseGraph, com.google.common.graph.SuccessorsFunction, com.google.common.graph.Graph
+    @Override
     Set<N> successors(N node);
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.graph.BaseGraph, com.google.common.graph.PredecessorsFunction, com.google.common.graph.Graph
-    /* bridge */ /* synthetic */ default Iterable predecessors(Object node) {
+    @Override
+    default Iterable predecessors(Object node) {
         return predecessors((ValueGraph<N, V>) node);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.graph.BaseGraph, com.google.common.graph.SuccessorsFunction, com.google.common.graph.Graph
-    /* bridge */ /* synthetic */ default Iterable successors(Object node) {
+    @Override
+    default Iterable successors(Object node) {
         return successors((ValueGraph<N, V>) node);
     }
 }

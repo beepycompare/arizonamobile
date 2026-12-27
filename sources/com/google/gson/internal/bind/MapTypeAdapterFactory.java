@@ -20,7 +20,6 @@ import java.lang.reflect.Type;
 import java.util.ArrayList;
 import java.util.Map;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* loaded from: classes5.dex */
 public final class MapTypeAdapterFactory implements TypeAdapterFactory {
     final boolean complexMapKeySerialization;
     private final ConstructorConstructor constructorConstructor;
@@ -30,7 +29,7 @@ public final class MapTypeAdapterFactory implements TypeAdapterFactory {
         this.complexMapKeySerialization = z;
     }
 
-    @Override // com.google.gson.TypeAdapterFactory
+    @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> typeToken) {
         Type type = typeToken.getType();
         Class<? super T> rawType = typeToken.getRawType();
@@ -50,14 +49,13 @@ public final class MapTypeAdapterFactory implements TypeAdapterFactory {
         return gson.getAdapter(TypeToken.get(type));
     }
 
-    /* loaded from: classes5.dex */
     private final class Adapter<K, V> extends TypeAdapter<Map<K, V>> {
         private final ObjectConstructor<? extends Map<K, V>> constructor;
         private final TypeAdapter<K> keyTypeAdapter;
         private final TypeAdapter<V> valueTypeAdapter;
 
-        @Override // com.google.gson.TypeAdapter
-        public /* bridge */ /* synthetic */ void write(JsonWriter jsonWriter, Object obj) throws IOException {
+        @Override
+        public void write(JsonWriter jsonWriter, Object obj) throws IOException {
             write(jsonWriter, (Map) ((Map) obj));
         }
 
@@ -67,7 +65,7 @@ public final class MapTypeAdapterFactory implements TypeAdapterFactory {
             this.constructor = objectConstructor;
         }
 
-        @Override // com.google.gson.TypeAdapter
+        @Override
         public Map<K, V> read(JsonReader jsonReader) throws IOException {
             JsonToken peek = jsonReader.peek();
             if (peek == JsonToken.NULL) {
@@ -104,7 +102,6 @@ public final class MapTypeAdapterFactory implements TypeAdapterFactory {
             return construct;
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
         public void write(JsonWriter jsonWriter, Map<K, V> map) throws IOException {
             if (map == null) {
                 jsonWriter.nullValue();

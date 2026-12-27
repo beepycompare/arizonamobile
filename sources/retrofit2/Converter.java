@@ -7,12 +7,10 @@ import java.lang.reflect.Type;
 import javax.annotation.Nullable;
 import okhttp3.RequestBody;
 import okhttp3.ResponseBody;
-/* loaded from: classes6.dex */
 public interface Converter<F, T> {
     @Nullable
     T convert(F f) throws IOException;
 
-    /* loaded from: classes6.dex */
     public static abstract class Factory {
         @Nullable
         public Converter<?, RequestBody> requestBodyConverter(Type type, Annotation[] annotationArr, Annotation[] annotationArr2, Retrofit retrofit) {
@@ -29,13 +27,11 @@ public interface Converter<F, T> {
             return null;
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        public static Type getParameterUpperBound(int i, ParameterizedType parameterizedType) {
+        protected static Type getParameterUpperBound(int i, ParameterizedType parameterizedType) {
             return Utils.getParameterUpperBound(i, parameterizedType);
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        public static Class<?> getRawType(Type type) {
+        protected static Class<?> getRawType(Type type) {
             return Utils.getRawType(type);
         }
     }

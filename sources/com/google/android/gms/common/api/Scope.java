@@ -6,15 +6,12 @@ import com.google.android.gms.common.internal.Preconditions;
 import com.google.android.gms.common.internal.ReflectedParcelable;
 import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class Scope extends AbstractSafeParcelable implements ReflectedParcelable {
     public static final Parcelable.Creator<Scope> CREATOR = new zzd();
     final int zza;
     private final String zzb;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Scope(int i, String str) {
+    Scope(int i, String str) {
         Preconditions.checkNotEmpty(str, "scopeUri must not be null or empty");
         this.zza = i;
         this.zzb = str;
@@ -42,7 +39,7 @@ public final class Scope extends AbstractSafeParcelable implements ReflectedParc
         return this.zzb;
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public void writeToParcel(Parcel parcel, int i) {
         int i2 = this.zza;
         int beginObjectHeader = SafeParcelWriter.beginObjectHeader(parcel);

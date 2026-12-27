@@ -12,7 +12,6 @@ import androidx.core.view.OnApplyWindowInsetsListener;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import com.google.android.material.R;
-/* loaded from: classes4.dex */
 public class ScrimInsetsFrameLayout extends FrameLayout {
     private boolean drawBottomInsetForeground;
     private boolean drawLeftInsetForeground;
@@ -44,8 +43,8 @@ public class ScrimInsetsFrameLayout extends FrameLayout {
         this.insetForeground = obtainStyledAttributes.getDrawable(R.styleable.ScrimInsetsFrameLayout_insetForeground);
         obtainStyledAttributes.recycle();
         setWillNotDraw(true);
-        ViewCompat.setOnApplyWindowInsetsListener(this, new OnApplyWindowInsetsListener() { // from class: com.google.android.material.internal.ScrimInsetsFrameLayout.1
-            @Override // androidx.core.view.OnApplyWindowInsetsListener
+        ViewCompat.setOnApplyWindowInsetsListener(this, new OnApplyWindowInsetsListener() {
+            @Override
             public WindowInsetsCompat onApplyWindowInsets(View view, WindowInsetsCompat windowInsetsCompat) {
                 if (ScrimInsetsFrameLayout.this.insets == null) {
                     ScrimInsetsFrameLayout.this.insets = new Rect();
@@ -79,7 +78,7 @@ public class ScrimInsetsFrameLayout extends FrameLayout {
         this.drawRightInsetForeground = z;
     }
 
-    @Override // android.view.View
+    @Override
     public void draw(Canvas canvas) {
         super.draw(canvas);
         int width = getWidth();
@@ -112,9 +111,8 @@ public class ScrimInsetsFrameLayout extends FrameLayout {
         canvas.restoreToCount(save);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // android.view.ViewGroup, android.view.View
-    public void onAttachedToWindow() {
+    @Override
+    protected void onAttachedToWindow() {
         super.onAttachedToWindow();
         Drawable drawable = this.insetForeground;
         if (drawable != null) {
@@ -122,9 +120,8 @@ public class ScrimInsetsFrameLayout extends FrameLayout {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // android.view.ViewGroup, android.view.View
-    public void onDetachedFromWindow() {
+    @Override
+    protected void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         Drawable drawable = this.insetForeground;
         if (drawable != null) {

@@ -28,16 +28,12 @@ import androidx.vectordrawable.graphics.drawable.AnimatedVectorDrawableCompat;
 import com.google.android.material.R;
 import com.google.android.material.color.MaterialColors;
 import com.google.android.material.drawable.DrawableUtils;
-import com.google.android.material.internal.ThemeEnforcement;
 import com.google.android.material.internal.ViewUtils;
-import com.google.android.material.resources.MaterialResources;
-import com.google.android.material.theme.overlay.MaterialThemeOverlay;
 import io.appmetrica.analytics.coreutils.internal.system.ConstantDeviceInfo;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.util.Iterator;
 import java.util.LinkedHashSet;
-/* loaded from: classes4.dex */
 public class MaterialCheckBox extends AppCompatCheckBox {
     public static final int STATE_CHECKED = 1;
     public static final int STATE_INDETERMINATE = 2;
@@ -69,16 +65,13 @@ public class MaterialCheckBox extends AppCompatCheckBox {
     private static final int FRAMEWORK_BUTTON_DRAWABLE_RES_ID = Resources.getSystem().getIdentifier("btn_check_material_anim", "drawable", ConstantDeviceInfo.APP_PLATFORM);
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes4.dex */
     public @interface CheckedState {
     }
 
-    /* loaded from: classes4.dex */
     public interface OnCheckedStateChangedListener {
         void onCheckedStateChangedListener(MaterialCheckBox materialCheckBox, int i);
     }
 
-    /* loaded from: classes4.dex */
     public interface OnErrorChangedListener {
         void onErrorChanged(MaterialCheckBox materialCheckBox, boolean z);
     }
@@ -91,64 +84,106 @@ public class MaterialCheckBox extends AppCompatCheckBox {
         this(context, attributeSet, androidx.appcompat.R.attr.checkboxStyle);
     }
 
-    /* JADX WARN: Illegal instructions before constructor call */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public MaterialCheckBox(Context context, AttributeSet attributeSet, int i) {
-        super(MaterialThemeOverlay.wrap(context, attributeSet, i, r4), attributeSet, i);
-        int i2 = DEF_STYLE_RES;
-        this.onErrorChangedListeners = new LinkedHashSet<>();
-        this.onCheckedStateChangedListeners = new LinkedHashSet<>();
-        this.transitionToUnchecked = AnimatedVectorDrawableCompat.create(getContext(), R.drawable.mtrl_checkbox_button_checked_unchecked);
-        this.transitionToUncheckedCallback = new Animatable2Compat.AnimationCallback() { // from class: com.google.android.material.checkbox.MaterialCheckBox.1
-            @Override // androidx.vectordrawable.graphics.drawable.Animatable2Compat.AnimationCallback
-            public void onAnimationStart(Drawable drawable) {
-                super.onAnimationStart(drawable);
-                if (MaterialCheckBox.this.buttonTintList != null) {
-                    drawable.setTint(MaterialCheckBox.this.buttonTintList.getColorForState(MaterialCheckBox.this.currentStateChecked, MaterialCheckBox.this.buttonTintList.getDefaultColor()));
-                }
-            }
-
-            @Override // androidx.vectordrawable.graphics.drawable.Animatable2Compat.AnimationCallback
-            public void onAnimationEnd(Drawable drawable) {
-                super.onAnimationEnd(drawable);
-                if (MaterialCheckBox.this.buttonTintList != null) {
-                    drawable.setTintList(MaterialCheckBox.this.buttonTintList);
-                }
-            }
-        };
-        Context context2 = getContext();
-        this.buttonDrawable = CompoundButtonCompat.getButtonDrawable(this);
-        this.buttonTintList = getSuperButtonTintList();
-        setSupportButtonTintList(null);
-        TintTypedArray obtainTintedStyledAttributes = ThemeEnforcement.obtainTintedStyledAttributes(context2, attributeSet, R.styleable.MaterialCheckBox, i, i2, new int[0]);
-        this.buttonIconDrawable = obtainTintedStyledAttributes.getDrawable(R.styleable.MaterialCheckBox_buttonIcon);
-        if (this.buttonDrawable != null && ThemeEnforcement.isMaterial3Theme(context2) && isButtonDrawableLegacy(obtainTintedStyledAttributes)) {
-            super.setButtonDrawable((Drawable) null);
-            this.buttonDrawable = AppCompatResources.getDrawable(context2, R.drawable.mtrl_checkbox_button);
-            this.usingMaterialButtonDrawable = true;
-            if (this.buttonIconDrawable == null) {
-                this.buttonIconDrawable = AppCompatResources.getDrawable(context2, R.drawable.mtrl_checkbox_button_icon);
-            }
-        }
-        this.buttonIconTintList = MaterialResources.getColorStateList(context2, obtainTintedStyledAttributes, R.styleable.MaterialCheckBox_buttonIconTint);
-        this.buttonIconTintMode = ViewUtils.parseTintMode(obtainTintedStyledAttributes.getInt(R.styleable.MaterialCheckBox_buttonIconTintMode, -1), PorterDuff.Mode.SRC_IN);
-        this.useMaterialThemeColors = obtainTintedStyledAttributes.getBoolean(R.styleable.MaterialCheckBox_useMaterialThemeColors, false);
-        this.centerIfNoTextEnabled = obtainTintedStyledAttributes.getBoolean(R.styleable.MaterialCheckBox_centerIfNoTextEnabled, true);
-        this.errorShown = obtainTintedStyledAttributes.getBoolean(R.styleable.MaterialCheckBox_errorShown, false);
-        this.errorAccessibilityLabel = obtainTintedStyledAttributes.getText(R.styleable.MaterialCheckBox_errorAccessibilityLabel);
-        if (obtainTintedStyledAttributes.hasValue(R.styleable.MaterialCheckBox_checkedState)) {
-            setCheckedState(obtainTintedStyledAttributes.getInt(R.styleable.MaterialCheckBox_checkedState, 0));
-        }
-        if (obtainTintedStyledAttributes.hasValue(R.styleable.MaterialCheckBox_rippleColor)) {
-            setRippleColor(MaterialResources.getColorStateList(context2, obtainTintedStyledAttributes, R.styleable.MaterialCheckBox_rippleColor));
-        }
-        obtainTintedStyledAttributes.recycle();
-        refreshButtonDrawable();
+    public MaterialCheckBox(android.content.Context r8, android.util.AttributeSet r9, int r10) {
+        /*
+            r7 = this;
+            int r4 = com.google.android.material.checkbox.MaterialCheckBox.DEF_STYLE_RES
+            android.content.Context r8 = com.google.android.material.theme.overlay.MaterialThemeOverlay.wrap(r8, r9, r10, r4)
+            r7.<init>(r8, r9, r10)
+            java.util.LinkedHashSet r8 = new java.util.LinkedHashSet
+            r8.<init>()
+            r7.onErrorChangedListeners = r8
+            java.util.LinkedHashSet r8 = new java.util.LinkedHashSet
+            r8.<init>()
+            r7.onCheckedStateChangedListeners = r8
+            android.content.Context r8 = r7.getContext()
+            int r0 = com.google.android.material.R.drawable.mtrl_checkbox_button_checked_unchecked
+            androidx.vectordrawable.graphics.drawable.AnimatedVectorDrawableCompat r8 = androidx.vectordrawable.graphics.drawable.AnimatedVectorDrawableCompat.create(r8, r0)
+            r7.transitionToUnchecked = r8
+            com.google.android.material.checkbox.MaterialCheckBox$1 r8 = new com.google.android.material.checkbox.MaterialCheckBox$1
+            r8.<init>()
+            r7.transitionToUncheckedCallback = r8
+            android.content.Context r0 = r7.getContext()
+            android.graphics.drawable.Drawable r8 = androidx.core.widget.CompoundButtonCompat.getButtonDrawable(r7)
+            r7.buttonDrawable = r8
+            android.content.res.ColorStateList r8 = r7.getSuperButtonTintList()
+            r7.buttonTintList = r8
+            r8 = 0
+            r7.setSupportButtonTintList(r8)
+            int[] r2 = com.google.android.material.R.styleable.MaterialCheckBox
+            r6 = 0
+            int[] r5 = new int[r6]
+            r1 = r9
+            r3 = r10
+            androidx.appcompat.widget.TintTypedArray r9 = com.google.android.material.internal.ThemeEnforcement.obtainTintedStyledAttributes(r0, r1, r2, r3, r4, r5)
+            int r10 = com.google.android.material.R.styleable.MaterialCheckBox_buttonIcon
+            android.graphics.drawable.Drawable r10 = r9.getDrawable(r10)
+            r7.buttonIconDrawable = r10
+            android.graphics.drawable.Drawable r10 = r7.buttonDrawable
+            r1 = 1
+            if (r10 == 0) goto L7b
+            boolean r10 = com.google.android.material.internal.ThemeEnforcement.isMaterial3Theme(r0)
+            if (r10 == 0) goto L7b
+            boolean r10 = r7.isButtonDrawableLegacy(r9)
+            if (r10 == 0) goto L7b
+            super.setButtonDrawable(r8)
+            int r8 = com.google.android.material.R.drawable.mtrl_checkbox_button
+            android.graphics.drawable.Drawable r8 = androidx.appcompat.content.res.AppCompatResources.getDrawable(r0, r8)
+            r7.buttonDrawable = r8
+            r7.usingMaterialButtonDrawable = r1
+            android.graphics.drawable.Drawable r8 = r7.buttonIconDrawable
+            if (r8 != 0) goto L7b
+            int r8 = com.google.android.material.R.drawable.mtrl_checkbox_button_icon
+            android.graphics.drawable.Drawable r8 = androidx.appcompat.content.res.AppCompatResources.getDrawable(r0, r8)
+            r7.buttonIconDrawable = r8
+        L7b:
+            int r8 = com.google.android.material.R.styleable.MaterialCheckBox_buttonIconTint
+            android.content.res.ColorStateList r8 = com.google.android.material.resources.MaterialResources.getColorStateList(r0, r9, r8)
+            r7.buttonIconTintList = r8
+            int r8 = com.google.android.material.R.styleable.MaterialCheckBox_buttonIconTintMode
+            r10 = -1
+            int r8 = r9.getInt(r8, r10)
+            android.graphics.PorterDuff$Mode r10 = android.graphics.PorterDuff.Mode.SRC_IN
+            android.graphics.PorterDuff$Mode r8 = com.google.android.material.internal.ViewUtils.parseTintMode(r8, r10)
+            r7.buttonIconTintMode = r8
+            int r8 = com.google.android.material.R.styleable.MaterialCheckBox_useMaterialThemeColors
+            boolean r8 = r9.getBoolean(r8, r6)
+            r7.useMaterialThemeColors = r8
+            int r8 = com.google.android.material.R.styleable.MaterialCheckBox_centerIfNoTextEnabled
+            boolean r8 = r9.getBoolean(r8, r1)
+            r7.centerIfNoTextEnabled = r8
+            int r8 = com.google.android.material.R.styleable.MaterialCheckBox_errorShown
+            boolean r8 = r9.getBoolean(r8, r6)
+            r7.errorShown = r8
+            int r8 = com.google.android.material.R.styleable.MaterialCheckBox_errorAccessibilityLabel
+            java.lang.CharSequence r8 = r9.getText(r8)
+            r7.errorAccessibilityLabel = r8
+            int r8 = com.google.android.material.R.styleable.MaterialCheckBox_checkedState
+            boolean r8 = r9.hasValue(r8)
+            if (r8 == 0) goto Lc3
+            int r8 = com.google.android.material.R.styleable.MaterialCheckBox_checkedState
+            int r8 = r9.getInt(r8, r6)
+            r7.setCheckedState(r8)
+        Lc3:
+            int r8 = com.google.android.material.R.styleable.MaterialCheckBox_rippleColor
+            boolean r8 = r9.hasValue(r8)
+            if (r8 == 0) goto Ld4
+            int r8 = com.google.android.material.R.styleable.MaterialCheckBox_rippleColor
+            android.content.res.ColorStateList r8 = com.google.android.material.resources.MaterialResources.getColorStateList(r0, r9, r8)
+            r7.setRippleColor(r8)
+        Ld4:
+            r9.recycle()
+            r7.refreshButtonDrawable()
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.material.checkbox.MaterialCheckBox.<init>(android.content.Context, android.util.AttributeSet, int):void");
     }
 
-    @Override // android.widget.CompoundButton, android.widget.TextView, android.view.View
+    @Override
     protected void onDraw(Canvas canvas) {
         Drawable buttonDrawable;
         if (this.centerIfNoTextEnabled && TextUtils.isEmpty(getText()) && (buttonDrawable = CompoundButtonCompat.getButtonDrawable(this)) != null) {
@@ -167,7 +202,7 @@ public class MaterialCheckBox extends AppCompatCheckBox {
         super.onDraw(canvas);
     }
 
-    @Override // android.widget.TextView, android.view.View
+    @Override
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
         if (this.useMaterialThemeColors && this.buttonTintList == null && this.buttonIconTintList == null) {
@@ -175,7 +210,7 @@ public class MaterialCheckBox extends AppCompatCheckBox {
         }
     }
 
-    @Override // android.widget.CompoundButton, android.widget.TextView, android.view.View
+    @Override
     protected int[] onCreateDrawableState(int i) {
         int[] onCreateDrawableState = super.onCreateDrawableState(i + 2);
         if (getCheckedState() == 2) {
@@ -188,27 +223,27 @@ public class MaterialCheckBox extends AppCompatCheckBox {
         return onCreateDrawableState;
     }
 
-    @Override // android.widget.CompoundButton, android.widget.Checkable
+    @Override
     public void setChecked(boolean z) {
         setCheckedState(z ? 1 : 0);
     }
 
-    @Override // android.widget.CompoundButton, android.widget.Checkable
+    @Override
     public boolean isChecked() {
         return this.checkedState == 1;
     }
 
-    @Override // android.widget.CompoundButton, android.widget.Checkable
+    @Override
     public void toggle() {
         setChecked(!isChecked());
     }
 
-    @Override // android.widget.CompoundButton
+    @Override
     public void setOnCheckedChangeListener(CompoundButton.OnCheckedChangeListener onCheckedChangeListener) {
         this.onCheckedChangeListener = onCheckedChangeListener;
     }
 
-    @Override // android.view.View
+    @Override
     public void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         if (accessibilityNodeInfo != null && isErrorShown()) {
@@ -301,24 +336,24 @@ public class MaterialCheckBox extends AppCompatCheckBox {
         this.onErrorChangedListeners.clear();
     }
 
-    @Override // androidx.appcompat.widget.AppCompatCheckBox, android.widget.CompoundButton
+    @Override
     public void setButtonDrawable(int i) {
         setButtonDrawable(AppCompatResources.getDrawable(getContext(), i));
     }
 
-    @Override // androidx.appcompat.widget.AppCompatCheckBox, android.widget.CompoundButton
+    @Override
     public void setButtonDrawable(Drawable drawable) {
         this.buttonDrawable = drawable;
         this.usingMaterialButtonDrawable = false;
         refreshButtonDrawable();
     }
 
-    @Override // android.widget.CompoundButton
+    @Override
     public Drawable getButtonDrawable() {
         return this.buttonDrawable;
     }
 
-    @Override // android.widget.CompoundButton
+    @Override
     public void setButtonTintList(ColorStateList colorStateList) {
         if (this.buttonTintList == colorStateList) {
             return;
@@ -327,12 +362,12 @@ public class MaterialCheckBox extends AppCompatCheckBox {
         refreshButtonDrawable();
     }
 
-    @Override // android.widget.CompoundButton
+    @Override
     public ColorStateList getButtonTintList() {
         return this.buttonTintList;
     }
 
-    @Override // android.widget.CompoundButton
+    @Override
     public void setButtonTintMode(PorterDuff.Mode mode) {
         setSupportButtonTintMode(mode);
         refreshButtonDrawable();
@@ -435,7 +470,7 @@ public class MaterialCheckBox extends AppCompatCheckBox {
         drawable2.setTintList(colorStateList);
     }
 
-    @Override // android.widget.CompoundButton, android.view.View
+    @Override
     public void setStateDescription(CharSequence charSequence) {
         this.customStateDescription = charSequence;
         if (charSequence == null) {
@@ -509,14 +544,14 @@ public class MaterialCheckBox extends AppCompatCheckBox {
         }
     }
 
-    @Override // android.widget.CompoundButton, android.widget.TextView, android.view.View
+    @Override
     public Parcelable onSaveInstanceState() {
         SavedState savedState = new SavedState(super.onSaveInstanceState());
         savedState.checkedState = getCheckedState();
         return savedState;
     }
 
-    @Override // android.widget.CompoundButton, android.widget.TextView, android.view.View
+    @Override
     public void onRestoreInstanceState(Parcelable parcelable) {
         if (!(parcelable instanceof SavedState)) {
             super.onRestoreInstanceState(parcelable);
@@ -527,18 +562,14 @@ public class MaterialCheckBox extends AppCompatCheckBox {
         setCheckedState(savedState.checkedState);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class SavedState extends View.BaseSavedState {
-        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.Creator<SavedState>() { // from class: com.google.android.material.checkbox.MaterialCheckBox.SavedState.1
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.Creator
+    static class SavedState extends View.BaseSavedState {
+        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.Creator<SavedState>() {
+            @Override
             public SavedState createFromParcel(Parcel parcel) {
                 return new SavedState(parcel);
             }
 
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.Creator
+            @Override
             public SavedState[] newArray(int i) {
                 return new SavedState[i];
             }
@@ -554,7 +585,7 @@ public class MaterialCheckBox extends AppCompatCheckBox {
             this.checkedState = ((Integer) parcel.readValue(getClass().getClassLoader())).intValue();
         }
 
-        @Override // android.view.View.BaseSavedState, android.view.AbsSavedState, android.os.Parcelable
+        @Override
         public void writeToParcel(Parcel parcel, int i) {
             super.writeToParcel(parcel, i);
             parcel.writeValue(Integer.valueOf(this.checkedState));

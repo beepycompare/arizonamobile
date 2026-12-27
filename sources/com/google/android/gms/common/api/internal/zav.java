@@ -4,18 +4,15 @@ import android.os.Bundle;
 import com.google.android.gms.common.ConnectionResult;
 import java.util.Objects;
 import java.util.concurrent.locks.Lock;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 final class zav implements zabu {
-    final /* synthetic */ zax zaa;
+    final zax zaa;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public /* synthetic */ zav(zax zaxVar, byte[] bArr) {
+    zav(zax zaxVar, byte[] bArr) {
         Objects.requireNonNull(zaxVar);
         this.zaa = zaxVar;
     }
 
-    @Override // com.google.android.gms.common.api.internal.zabu
+    @Override
     public final void zaa(Bundle bundle) {
         zax zaxVar = this.zaa;
         zaxVar.zay().lock();
@@ -28,7 +25,7 @@ final class zav implements zabu {
         }
     }
 
-    @Override // com.google.android.gms.common.api.internal.zabu
+    @Override
     public final void zab(ConnectionResult connectionResult) {
         zax zaxVar = this.zaa;
         zaxVar.zay().lock();
@@ -40,7 +37,7 @@ final class zav implements zabu {
         }
     }
 
-    @Override // com.google.android.gms.common.api.internal.zabu
+    @Override
     public final void zac(int i, boolean z) {
         Lock zay;
         zax zaxVar = this.zaa;

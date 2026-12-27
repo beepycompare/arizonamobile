@@ -10,33 +10,32 @@ import java.io.FilterInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class LittleEndianDataInputStream extends FilterInputStream implements DataInput {
     public LittleEndianDataInputStream(InputStream in) {
         super((InputStream) Preconditions.checkNotNull(in));
     }
 
-    @Override // java.io.DataInput
+    @Override
     public String readLine() {
         throw new UnsupportedOperationException("readLine is not supported");
     }
 
-    @Override // java.io.DataInput
+    @Override
     public void readFully(byte[] b) throws IOException {
         ByteStreams.readFully(this, b);
     }
 
-    @Override // java.io.DataInput
+    @Override
     public void readFully(byte[] b, int off, int len) throws IOException {
         ByteStreams.readFully(this, b, off, len);
     }
 
-    @Override // java.io.DataInput
+    @Override
     public int skipBytes(int n) throws IOException {
         return (int) this.in.skip(n);
     }
 
-    @Override // java.io.DataInput
+    @Override
     public int readUnsignedByte() throws IOException {
         int read = this.in.read();
         if (read >= 0) {
@@ -45,19 +44,19 @@ public final class LittleEndianDataInputStream extends FilterInputStream impleme
         throw new EOFException();
     }
 
-    @Override // java.io.DataInput
+    @Override
     public int readUnsignedShort() throws IOException {
         return Ints.fromBytes((byte) 0, (byte) 0, readAndCheckByte(), readAndCheckByte());
     }
 
-    @Override // java.io.DataInput
+    @Override
     public int readInt() throws IOException {
         byte readAndCheckByte = readAndCheckByte();
         byte readAndCheckByte2 = readAndCheckByte();
         return Ints.fromBytes(readAndCheckByte(), readAndCheckByte(), readAndCheckByte2, readAndCheckByte);
     }
 
-    @Override // java.io.DataInput
+    @Override
     public long readLong() throws IOException {
         byte readAndCheckByte = readAndCheckByte();
         byte readAndCheckByte2 = readAndCheckByte();
@@ -68,37 +67,37 @@ public final class LittleEndianDataInputStream extends FilterInputStream impleme
         return Longs.fromBytes(readAndCheckByte(), readAndCheckByte(), readAndCheckByte6, readAndCheckByte5, readAndCheckByte4, readAndCheckByte3, readAndCheckByte2, readAndCheckByte);
     }
 
-    @Override // java.io.DataInput
+    @Override
     public float readFloat() throws IOException {
         return Float.intBitsToFloat(readInt());
     }
 
-    @Override // java.io.DataInput
+    @Override
     public double readDouble() throws IOException {
         return Double.longBitsToDouble(readLong());
     }
 
-    @Override // java.io.DataInput
+    @Override
     public String readUTF() throws IOException {
         return new DataInputStream(this.in).readUTF();
     }
 
-    @Override // java.io.DataInput
+    @Override
     public short readShort() throws IOException {
         return (short) readUnsignedShort();
     }
 
-    @Override // java.io.DataInput
+    @Override
     public char readChar() throws IOException {
         return (char) readUnsignedShort();
     }
 
-    @Override // java.io.DataInput
+    @Override
     public byte readByte() throws IOException {
         return (byte) readUnsignedByte();
     }
 
-    @Override // java.io.DataInput
+    @Override
     public boolean readBoolean() throws IOException {
         return readUnsignedByte() != 0;
     }

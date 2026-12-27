@@ -32,21 +32,14 @@ import kotlin.TuplesKt;
 import kotlin.collections.CollectionsKt;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: DefaultSpecialEffectsController.kt */
 @Metadata(d1 = {"\u0000v\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010 \n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010%\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010!\n\u0002\b\u0002\n\u0002\u0010$\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u001e\n\u0002\b\u0004\b\u0000\u0018\u00002\u00020\u0001:\u0003*+,B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\u0010\u0010\u0005\u001a\u00020\u00062\u0006\u0010\u0007\u001a\u00020\bH\u0002J(\u0010\t\u001a\u00020\u00062\u0016\u0010\n\u001a\u0012\u0012\u0004\u0012\u00020\f0\u000bj\b\u0012\u0004\u0012\u00020\f`\r2\u0006\u0010\u000e\u001a\u00020\fH\u0002J\u001e\u0010\u000f\u001a\u00020\u00062\f\u0010\u0010\u001a\b\u0012\u0004\u0012\u00020\b0\u00112\u0006\u0010\u0012\u001a\u00020\u0013H\u0016J$\u0010\u0014\u001a\u00020\u00062\u0012\u0010\u0015\u001a\u000e\u0012\u0004\u0012\u00020\u0017\u0012\u0004\u0012\u00020\f0\u00162\u0006\u0010\u000e\u001a\u00020\fH\u0002J@\u0010\u0018\u001a\u00020\u00062\f\u0010\u0019\u001a\b\u0012\u0004\u0012\u00020\u001a0\u00112\f\u0010\u001b\u001a\b\u0012\u0004\u0012\u00020\b0\u001c2\u0006\u0010\u001d\u001a\u00020\u00132\u0012\u0010\u001e\u001a\u000e\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020\u00130\u001fH\u0002JL\u0010 \u001a\u000e\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020\u00130\u001f2\f\u0010!\u001a\b\u0012\u0004\u0012\u00020\"0\u00112\f\u0010\u001b\u001a\b\u0012\u0004\u0012\u00020\b0\u001c2\u0006\u0010\u0012\u001a\u00020\u00132\b\u0010#\u001a\u0004\u0018\u00010\b2\b\u0010$\u001a\u0004\u0018\u00010\bH\u0002J\u0016\u0010%\u001a\u00020\u00062\f\u0010\u0010\u001a\b\u0012\u0004\u0012\u00020\b0\u0011H\u0002J&\u0010&\u001a\u00020\u0006*\u000e\u0012\u0004\u0012\u00020\u0017\u0012\u0004\u0012\u00020\f0'2\f\u0010(\u001a\b\u0012\u0004\u0012\u00020\u00170)H\u0002¨\u0006-"}, d2 = {"Landroidx/fragment/app/DefaultSpecialEffectsController;", "Landroidx/fragment/app/SpecialEffectsController;", TtmlNode.RUBY_CONTAINER, "Landroid/view/ViewGroup;", "(Landroid/view/ViewGroup;)V", "applyContainerChanges", "", "operation", "Landroidx/fragment/app/SpecialEffectsController$Operation;", "captureTransitioningViews", "transitioningViews", "Ljava/util/ArrayList;", "Landroid/view/View;", "Lkotlin/collections/ArrayList;", "view", "executeOperations", "operations", "", "isPop", "", "findNamedViews", "namedViews", "", "", "startAnimations", "animationInfos", "Landroidx/fragment/app/DefaultSpecialEffectsController$AnimationInfo;", "awaitingContainerChanges", "", "startedAnyTransition", "startedTransitions", "", "startTransitions", "transitionInfos", "Landroidx/fragment/app/DefaultSpecialEffectsController$TransitionInfo;", "firstOut", "lastIn", "syncAnimations", "retainMatchingViews", "Landroidx/collection/ArrayMap;", "names", "", "AnimationInfo", "SpecialEffectsInfo", "TransitionInfo", "fragment_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class DefaultSpecialEffectsController extends SpecialEffectsController {
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public DefaultSpecialEffectsController(ViewGroup container) {
         super(container);
         Intrinsics.checkNotNullParameter(container, "container");
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r1v1 */
-    /* JADX WARN: Type inference failed for: r1v13, types: [java.lang.Object] */
-    /* JADX WARN: Type inference failed for: r1v2 */
-    @Override // androidx.fragment.app.SpecialEffectsController
+    @Override
     public void executeOperations(List<? extends SpecialEffectsController.Operation> operations, boolean z) {
         SpecialEffectsController.Operation operation;
         ?? r1;
@@ -106,8 +99,8 @@ public final class DefaultSpecialEffectsController extends SpecialEffectsControl
             if (z) {
                 if (next == operation3) {
                     arrayList2.add(new TransitionInfo(next, cancellationSignal2, z, z2));
-                    next.addCompletionListener(new Runnable() { // from class: androidx.fragment.app.DefaultSpecialEffectsController$$ExternalSyntheticLambda2
-                        @Override // java.lang.Runnable
+                    next.addCompletionListener(new Runnable() {
+                        @Override
                         public final void run() {
                             DefaultSpecialEffectsController.executeOperations$lambda$2(mutableList, next, this);
                         }
@@ -115,8 +108,8 @@ public final class DefaultSpecialEffectsController extends SpecialEffectsControl
                 }
                 z2 = false;
                 arrayList2.add(new TransitionInfo(next, cancellationSignal2, z, z2));
-                next.addCompletionListener(new Runnable() { // from class: androidx.fragment.app.DefaultSpecialEffectsController$$ExternalSyntheticLambda2
-                    @Override // java.lang.Runnable
+                next.addCompletionListener(new Runnable() {
+                    @Override
                     public final void run() {
                         DefaultSpecialEffectsController.executeOperations$lambda$2(mutableList, next, this);
                     }
@@ -124,8 +117,8 @@ public final class DefaultSpecialEffectsController extends SpecialEffectsControl
             } else {
                 if (next == operation5) {
                     arrayList2.add(new TransitionInfo(next, cancellationSignal2, z, z2));
-                    next.addCompletionListener(new Runnable() { // from class: androidx.fragment.app.DefaultSpecialEffectsController$$ExternalSyntheticLambda2
-                        @Override // java.lang.Runnable
+                    next.addCompletionListener(new Runnable() {
+                        @Override
                         public final void run() {
                             DefaultSpecialEffectsController.executeOperations$lambda$2(mutableList, next, this);
                         }
@@ -133,8 +126,8 @@ public final class DefaultSpecialEffectsController extends SpecialEffectsControl
                 }
                 z2 = false;
                 arrayList2.add(new TransitionInfo(next, cancellationSignal2, z, z2));
-                next.addCompletionListener(new Runnable() { // from class: androidx.fragment.app.DefaultSpecialEffectsController$$ExternalSyntheticLambda2
-                    @Override // java.lang.Runnable
+                next.addCompletionListener(new Runnable() {
+                    @Override
                     public final void run() {
                         DefaultSpecialEffectsController.executeOperations$lambda$2(mutableList, next, this);
                     }
@@ -152,8 +145,7 @@ public final class DefaultSpecialEffectsController extends SpecialEffectsControl
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void executeOperations$lambda$2(List awaitingContainerChanges, SpecialEffectsController.Operation operation, DefaultSpecialEffectsController this$0) {
+    static final void executeOperations$lambda$2(List awaitingContainerChanges, SpecialEffectsController.Operation operation, DefaultSpecialEffectsController this$0) {
         Intrinsics.checkNotNullParameter(awaitingContainerChanges, "$awaitingContainerChanges");
         Intrinsics.checkNotNullParameter(operation, "$operation");
         Intrinsics.checkNotNullParameter(this$0, "this$0");
@@ -204,8 +196,8 @@ public final class DefaultSpecialEffectsController extends SpecialEffectsControl
                             }
                             final View view = fragment.mView;
                             getContainer().startViewTransition(view);
-                            animator.addListener(new AnimatorListenerAdapter() { // from class: androidx.fragment.app.DefaultSpecialEffectsController$startAnimations$1
-                                @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+                            animator.addListener(new AnimatorListenerAdapter() {
+                                @Override
                                 public void onAnimationEnd(Animator anim) {
                                     Intrinsics.checkNotNullParameter(anim, "anim");
                                     DefaultSpecialEffectsController.this.getContainer().endViewTransition(view);
@@ -226,8 +218,8 @@ public final class DefaultSpecialEffectsController extends SpecialEffectsControl
                             if (FragmentManager.isLoggingEnabled(2)) {
                                 Log.v(FragmentManager.TAG, "Animator from operation " + operation + " has started.");
                             }
-                            animationInfo.getSignal().setOnCancelListener(new CancellationSignal.OnCancelListener() { // from class: androidx.fragment.app.DefaultSpecialEffectsController$$ExternalSyntheticLambda0
-                                @Override // androidx.core.os.CancellationSignal.OnCancelListener
+                            animationInfo.getSignal().setOnCancelListener(new CancellationSignal.OnCancelListener() {
+                                @Override
                                 public final void onCancel() {
                                     DefaultSpecialEffectsController.startAnimations$lambda$3(animator, operation);
                                 }
@@ -274,8 +266,8 @@ public final class DefaultSpecialEffectsController extends SpecialEffectsControl
                         Log.v(FragmentManager.TAG, "Animation from operation " + operation2 + " has started.");
                     }
                 }
-                animationInfo2.getSignal().setOnCancelListener(new CancellationSignal.OnCancelListener() { // from class: androidx.fragment.app.DefaultSpecialEffectsController$$ExternalSyntheticLambda1
-                    @Override // androidx.core.os.CancellationSignal.OnCancelListener
+                animationInfo2.getSignal().setOnCancelListener(new CancellationSignal.OnCancelListener() {
+                    @Override
                     public final void onCancel() {
                         DefaultSpecialEffectsController.startAnimations$lambda$4(view2, this, animationInfo2, operation2);
                     }
@@ -284,8 +276,7 @@ public final class DefaultSpecialEffectsController extends SpecialEffectsControl
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void startAnimations$lambda$3(Animator animator, SpecialEffectsController.Operation operation) {
+    static final void startAnimations$lambda$3(Animator animator, SpecialEffectsController.Operation operation) {
         Intrinsics.checkNotNullParameter(operation, "$operation");
         animator.end();
         if (FragmentManager.isLoggingEnabled(2)) {
@@ -293,8 +284,7 @@ public final class DefaultSpecialEffectsController extends SpecialEffectsControl
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void startAnimations$lambda$4(View view, DefaultSpecialEffectsController this$0, AnimationInfo animationInfo, SpecialEffectsController.Operation operation) {
+    static final void startAnimations$lambda$4(View view, DefaultSpecialEffectsController this$0, AnimationInfo animationInfo, SpecialEffectsController.Operation operation) {
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         Intrinsics.checkNotNullParameter(animationInfo, "$animationInfo");
         Intrinsics.checkNotNullParameter(operation, "$operation");
@@ -532,8 +522,8 @@ public final class DefaultSpecialEffectsController extends SpecialEffectsControl
                     obj9 = null;
                 } else {
                     FragmentTransition.callSharedElementStartEnd(operation4.getFragment(), operation.getFragment(), z, arrayMap2, true);
-                    OneShotPreDrawListener.add(defaultSpecialEffectsController.getContainer(), new Runnable() { // from class: androidx.fragment.app.DefaultSpecialEffectsController$$ExternalSyntheticLambda3
-                        @Override // java.lang.Runnable
+                    OneShotPreDrawListener.add(defaultSpecialEffectsController.getContainer(), new Runnable() {
+                        @Override
                         public final void run() {
                             DefaultSpecialEffectsController.startTransitions$lambda$9(SpecialEffectsController.Operation.this, operation, z, arrayMap4);
                         }
@@ -555,8 +545,8 @@ public final class DefaultSpecialEffectsController extends SpecialEffectsControl
                         rect = rect3;
                     } else {
                         rect = rect3;
-                        OneShotPreDrawListener.add(defaultSpecialEffectsController.getContainer(), new Runnable() { // from class: androidx.fragment.app.DefaultSpecialEffectsController$$ExternalSyntheticLambda4
-                            @Override // java.lang.Runnable
+                        OneShotPreDrawListener.add(defaultSpecialEffectsController.getContainer(), new Runnable() {
+                            @Override
                             public final void run() {
                                 DefaultSpecialEffectsController.startTransitions$lambda$10(FragmentTransitionImpl.this, view6, rect);
                             }
@@ -647,8 +637,8 @@ public final class DefaultSpecialEffectsController extends SpecialEffectsControl
                             ArrayList<View> arrayList16 = new ArrayList<>(arrayList14);
                             arrayList16.remove(operation3.getFragment().mView);
                             fragmentTransitionImpl.scheduleHideFragmentView(obj2, operation3.getFragment().mView, arrayList16);
-                            OneShotPreDrawListener.add(getContainer(), new Runnable() { // from class: androidx.fragment.app.DefaultSpecialEffectsController$$ExternalSyntheticLambda5
-                                @Override // java.lang.Runnable
+                            OneShotPreDrawListener.add(getContainer(), new Runnable() {
+                                @Override
                                 public final void run() {
                                     DefaultSpecialEffectsController.startTransitions$lambda$11(arrayList14);
                                 }
@@ -717,8 +707,8 @@ public final class DefaultSpecialEffectsController extends SpecialEffectsControl
                 str2 = str5;
             } else if (ViewCompat.isLaidOut(getContainer())) {
                 str2 = str5;
-                fragmentTransitionImpl.setListenerForTransitionEnd(transitionInfo3.getOperation().getFragment(), mergeTransitionsInSequence, transitionInfo3.getSignal(), new Runnable() { // from class: androidx.fragment.app.DefaultSpecialEffectsController$$ExternalSyntheticLambda6
-                    @Override // java.lang.Runnable
+                fragmentTransitionImpl.setListenerForTransitionEnd(transitionInfo3.getOperation().getFragment(), mergeTransitionsInSequence, transitionInfo3.getSignal(), new Runnable() {
+                    @Override
                     public final void run() {
                         DefaultSpecialEffectsController.startTransitions$lambda$14$lambda$13(DefaultSpecialEffectsController.TransitionInfo.this, operation6);
                     }
@@ -765,27 +755,23 @@ public final class DefaultSpecialEffectsController extends SpecialEffectsControl
         return linkedHashMap6;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void startTransitions$lambda$9(SpecialEffectsController.Operation operation, SpecialEffectsController.Operation operation2, boolean z, ArrayMap lastInViews) {
+    static final void startTransitions$lambda$9(SpecialEffectsController.Operation operation, SpecialEffectsController.Operation operation2, boolean z, ArrayMap lastInViews) {
         Intrinsics.checkNotNullParameter(lastInViews, "$lastInViews");
         FragmentTransition.callSharedElementStartEnd(operation.getFragment(), operation2.getFragment(), z, lastInViews, false);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void startTransitions$lambda$10(FragmentTransitionImpl impl, View view, Rect lastInEpicenterRect) {
+    static final void startTransitions$lambda$10(FragmentTransitionImpl impl, View view, Rect lastInEpicenterRect) {
         Intrinsics.checkNotNullParameter(impl, "$impl");
         Intrinsics.checkNotNullParameter(lastInEpicenterRect, "$lastInEpicenterRect");
         impl.getBoundsOnScreen(view, lastInEpicenterRect);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void startTransitions$lambda$11(ArrayList transitioningViews) {
+    static final void startTransitions$lambda$11(ArrayList transitioningViews) {
         Intrinsics.checkNotNullParameter(transitioningViews, "$transitioningViews");
         FragmentTransition.setViewVisibility(transitioningViews, 4);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void startTransitions$lambda$14$lambda$13(TransitionInfo transitionInfo, SpecialEffectsController.Operation operation) {
+    static final void startTransitions$lambda$14$lambda$13(TransitionInfo transitionInfo, SpecialEffectsController.Operation operation) {
         Intrinsics.checkNotNullParameter(transitionInfo, "$transitionInfo");
         Intrinsics.checkNotNullParameter(operation, "$operation");
         transitionInfo.completeSpecialEffect();
@@ -797,14 +783,12 @@ public final class DefaultSpecialEffectsController extends SpecialEffectsControl
     private final void retainMatchingViews(ArrayMap<String, View> arrayMap, final Collection<String> collection) {
         Set<Map.Entry<String, View>> entries = arrayMap.entrySet();
         Intrinsics.checkNotNullExpressionValue(entries, "entries");
-        CollectionsKt.retainAll(entries, new Function1<Map.Entry<String, View>, Boolean>() { // from class: androidx.fragment.app.DefaultSpecialEffectsController$retainMatchingViews$1
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        CollectionsKt.retainAll(entries, new Function1<Map.Entry<String, View>, Boolean>() {
             {
                 super(1);
             }
 
-            @Override // kotlin.jvm.functions.Function1
+            @Override
             public final Boolean invoke(Map.Entry<String, View> entry) {
                 Intrinsics.checkNotNullParameter(entry, "entry");
                 return Boolean.valueOf(CollectionsKt.contains(collection, ViewCompat.getTransitionName(entry.getValue())));
@@ -860,11 +844,8 @@ public final class DefaultSpecialEffectsController extends SpecialEffectsControl
         finalState.applyState(view);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: DefaultSpecialEffectsController.kt */
     @Metadata(d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0006\n\u0002\u0010\u0002\n\u0000\b\u0012\u0018\u00002\u00020\u0001B\u0015\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0002\u0010\u0006J\u0006\u0010\u000e\u001a\u00020\u000fR\u0011\u0010\u0007\u001a\u00020\b8F¢\u0006\u0006\u001a\u0004\b\u0007\u0010\tR\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\r¨\u0006\u0010"}, d2 = {"Landroidx/fragment/app/DefaultSpecialEffectsController$SpecialEffectsInfo;", "", "operation", "Landroidx/fragment/app/SpecialEffectsController$Operation;", "signal", "Landroidx/core/os/CancellationSignal;", "(Landroidx/fragment/app/SpecialEffectsController$Operation;Landroidx/core/os/CancellationSignal;)V", "isVisibilityUnchanged", "", "()Z", "getOperation", "()Landroidx/fragment/app/SpecialEffectsController$Operation;", "getSignal", "()Landroidx/core/os/CancellationSignal;", "completeSpecialEffect", "", "fragment_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
-    /* loaded from: classes2.dex */
-    public static class SpecialEffectsInfo {
+    private static class SpecialEffectsInfo {
         private final SpecialEffectsController.Operation operation;
         private final CancellationSignal signal;
 
@@ -900,16 +881,12 @@ public final class DefaultSpecialEffectsController extends SpecialEffectsControl
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: DefaultSpecialEffectsController.kt */
     @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\b\u0002\u0018\u00002\u00020\u0001B\u001d\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007¢\u0006\u0002\u0010\bJ\u0010\u0010\f\u001a\u0004\u0018\u00010\n2\u0006\u0010\r\u001a\u00020\u000eR\u0010\u0010\t\u001a\u0004\u0018\u00010\nX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\u0007X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u000f"}, d2 = {"Landroidx/fragment/app/DefaultSpecialEffectsController$AnimationInfo;", "Landroidx/fragment/app/DefaultSpecialEffectsController$SpecialEffectsInfo;", "operation", "Landroidx/fragment/app/SpecialEffectsController$Operation;", "signal", "Landroidx/core/os/CancellationSignal;", "isPop", "", "(Landroidx/fragment/app/SpecialEffectsController$Operation;Landroidx/core/os/CancellationSignal;Z)V", "animation", "Landroidx/fragment/app/FragmentAnim$AnimationOrAnimator;", "isAnimLoaded", "getAnimation", "context", "Landroid/content/Context;", "fragment_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
-    /* loaded from: classes2.dex */
-    public static final class AnimationInfo extends SpecialEffectsInfo {
+    private static final class AnimationInfo extends SpecialEffectsInfo {
         private FragmentAnim.AnimationOrAnimator animation;
         private boolean isAnimLoaded;
         private final boolean isPop;
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         public AnimationInfo(SpecialEffectsController.Operation operation, CancellationSignal signal, boolean z) {
             super(operation, signal);
             Intrinsics.checkNotNullParameter(operation, "operation");
@@ -929,16 +906,12 @@ public final class DefaultSpecialEffectsController extends SpecialEffectsControl
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: DefaultSpecialEffectsController.kt */
     @Metadata(d1 = {"\u0000.\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u0000\n\u0002\b\u0006\b\u0002\u0018\u00002\u00020\u0001B%\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\u0006\u0010\b\u001a\u00020\u0007¢\u0006\u0002\u0010\tJ\u0014\u0010\f\u001a\u0004\u0018\u00010\u000b2\b\u0010\u0014\u001a\u0004\u0018\u00010\u0011H\u0002J\u0006\u0010\u0016\u001a\u00020\u0007R\u0013\u0010\n\u001a\u0004\u0018\u00010\u000b8F¢\u0006\u0006\u001a\u0004\b\f\u0010\rR\u0011\u0010\u000e\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000fR\u0013\u0010\u0010\u001a\u0004\u0018\u00010\u0011¢\u0006\b\n\u0000\u001a\u0004\b\u0012\u0010\u0013R\u0013\u0010\u0014\u001a\u0004\u0018\u00010\u0011¢\u0006\b\n\u0000\u001a\u0004\b\u0015\u0010\u0013¨\u0006\u0017"}, d2 = {"Landroidx/fragment/app/DefaultSpecialEffectsController$TransitionInfo;", "Landroidx/fragment/app/DefaultSpecialEffectsController$SpecialEffectsInfo;", "operation", "Landroidx/fragment/app/SpecialEffectsController$Operation;", "signal", "Landroidx/core/os/CancellationSignal;", "isPop", "", "providesSharedElementTransition", "(Landroidx/fragment/app/SpecialEffectsController$Operation;Landroidx/core/os/CancellationSignal;ZZ)V", "handlingImpl", "Landroidx/fragment/app/FragmentTransitionImpl;", "getHandlingImpl", "()Landroidx/fragment/app/FragmentTransitionImpl;", "isOverlapAllowed", "()Z", "sharedElementTransition", "", "getSharedElementTransition", "()Ljava/lang/Object;", "transition", "getTransition", "hasSharedElementTransition", "fragment_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
-    /* loaded from: classes2.dex */
-    public static final class TransitionInfo extends SpecialEffectsInfo {
+    private static final class TransitionInfo extends SpecialEffectsInfo {
         private final boolean isOverlapAllowed;
         private final Object sharedElementTransition;
         private final Object transition;
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         public TransitionInfo(SpecialEffectsController.Operation operation, CancellationSignal signal, boolean z, boolean z2) {
             super(operation, signal);
             Object returnTransition;

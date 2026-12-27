@@ -6,7 +6,6 @@ import androidx.media3.extractor.text.Subtitle;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
-/* loaded from: classes3.dex */
 final class TtmlSubtitle implements Subtitle {
     private final long[] eventTimesUs;
     private final Map<String, TtmlStyle> globalStyles;
@@ -22,7 +21,7 @@ final class TtmlSubtitle implements Subtitle {
         this.eventTimesUs = ttmlNode.getEventTimesUs();
     }
 
-    @Override // androidx.media3.extractor.text.Subtitle
+    @Override
     public int getNextEventTimeIndex(long j) {
         int binarySearchCeil = Util.binarySearchCeil(this.eventTimesUs, j, false, false);
         if (binarySearchCeil < this.eventTimesUs.length) {
@@ -31,12 +30,12 @@ final class TtmlSubtitle implements Subtitle {
         return -1;
     }
 
-    @Override // androidx.media3.extractor.text.Subtitle
+    @Override
     public int getEventTimeCount() {
         return this.eventTimesUs.length;
     }
 
-    @Override // androidx.media3.extractor.text.Subtitle
+    @Override
     public long getEventTime(int i) {
         return this.eventTimesUs[i];
     }
@@ -45,7 +44,7 @@ final class TtmlSubtitle implements Subtitle {
         return this.root;
     }
 
-    @Override // androidx.media3.extractor.text.Subtitle
+    @Override
     public List<Cue> getCues(long j) {
         return this.root.getCues(j, this.globalStyles, this.regionMap, this.imageMap);
     }

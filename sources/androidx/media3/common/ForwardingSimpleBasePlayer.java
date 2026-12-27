@@ -12,7 +12,6 @@ import com.google.common.util.concurrent.ListenableFuture;
 import java.util.List;
 import java.util.Objects;
 import org.checkerframework.checker.nullness.qual.EnsuresNonNull;
-/* loaded from: classes2.dex */
 public class ForwardingSimpleBasePlayer extends SimpleBasePlayer {
     private Metadata lastTimedMetadata;
     private LivePositionSuppliers livePositionSuppliers;
@@ -50,7 +49,7 @@ public class ForwardingSimpleBasePlayer extends SimpleBasePlayer {
         return this.player;
     }
 
-    @Override // androidx.media3.common.SimpleBasePlayer
+    @Override
     protected SimpleBasePlayer.State getState() {
         Tracks tracks;
         SimpleBasePlayer.State.Builder builder = new SimpleBasePlayer.State.Builder();
@@ -126,67 +125,67 @@ public class ForwardingSimpleBasePlayer extends SimpleBasePlayer {
         return builder.build();
     }
 
-    @Override // androidx.media3.common.SimpleBasePlayer
+    @Override
     protected ListenableFuture<?> handleSetPlayWhenReady(boolean z) {
         this.player.setPlayWhenReady(z);
         return Futures.immediateVoidFuture();
     }
 
-    @Override // androidx.media3.common.SimpleBasePlayer
+    @Override
     protected ListenableFuture<?> handlePrepare() {
         this.player.prepare();
         return Futures.immediateVoidFuture();
     }
 
-    @Override // androidx.media3.common.SimpleBasePlayer
+    @Override
     protected ListenableFuture<?> handleStop() {
         this.player.stop();
         return Futures.immediateVoidFuture();
     }
 
-    @Override // androidx.media3.common.SimpleBasePlayer
+    @Override
     protected ListenableFuture<?> handleRelease() {
         this.player.release();
         return Futures.immediateVoidFuture();
     }
 
-    @Override // androidx.media3.common.SimpleBasePlayer
+    @Override
     protected ListenableFuture<?> handleSetRepeatMode(int i) {
         this.player.setRepeatMode(i);
         return Futures.immediateVoidFuture();
     }
 
-    @Override // androidx.media3.common.SimpleBasePlayer
+    @Override
     protected ListenableFuture<?> handleSetShuffleModeEnabled(boolean z) {
         this.player.setShuffleModeEnabled(z);
         return Futures.immediateVoidFuture();
     }
 
-    @Override // androidx.media3.common.SimpleBasePlayer
+    @Override
     protected ListenableFuture<?> handleSetPlaybackParameters(PlaybackParameters playbackParameters) {
         this.player.setPlaybackParameters(playbackParameters);
         return Futures.immediateVoidFuture();
     }
 
-    @Override // androidx.media3.common.SimpleBasePlayer
+    @Override
     protected ListenableFuture<?> handleSetTrackSelectionParameters(TrackSelectionParameters trackSelectionParameters) {
         this.player.setTrackSelectionParameters(trackSelectionParameters);
         return Futures.immediateVoidFuture();
     }
 
-    @Override // androidx.media3.common.SimpleBasePlayer
+    @Override
     protected ListenableFuture<?> handleSetPlaylistMetadata(MediaMetadata mediaMetadata) {
         this.player.setPlaylistMetadata(mediaMetadata);
         return Futures.immediateVoidFuture();
     }
 
-    @Override // androidx.media3.common.SimpleBasePlayer
+    @Override
     protected final ListenableFuture<?> handleSetVolume(float f) {
         this.player.setVolume(f);
         return Futures.immediateVoidFuture();
     }
 
-    @Override // androidx.media3.common.SimpleBasePlayer
+    @Override
     protected ListenableFuture<?> handleSetVolume(float f, int i) {
         if (i == 0) {
             this.player.setVolume(f);
@@ -200,7 +199,7 @@ public class ForwardingSimpleBasePlayer extends SimpleBasePlayer {
         return Futures.immediateVoidFuture();
     }
 
-    @Override // androidx.media3.common.SimpleBasePlayer
+    @Override
     protected ListenableFuture<?> handleSetDeviceVolume(int i, int i2) {
         boolean isCommandAvailable = this.player.isCommandAvailable(33);
         Player player = this.player;
@@ -212,7 +211,7 @@ public class ForwardingSimpleBasePlayer extends SimpleBasePlayer {
         return Futures.immediateVoidFuture();
     }
 
-    @Override // androidx.media3.common.SimpleBasePlayer
+    @Override
     protected ListenableFuture<?> handleIncreaseDeviceVolume(int i) {
         boolean isCommandAvailable = this.player.isCommandAvailable(34);
         Player player = this.player;
@@ -224,7 +223,7 @@ public class ForwardingSimpleBasePlayer extends SimpleBasePlayer {
         return Futures.immediateVoidFuture();
     }
 
-    @Override // androidx.media3.common.SimpleBasePlayer
+    @Override
     protected ListenableFuture<?> handleDecreaseDeviceVolume(int i) {
         boolean isCommandAvailable = this.player.isCommandAvailable(34);
         Player player = this.player;
@@ -236,7 +235,7 @@ public class ForwardingSimpleBasePlayer extends SimpleBasePlayer {
         return Futures.immediateVoidFuture();
     }
 
-    @Override // androidx.media3.common.SimpleBasePlayer
+    @Override
     protected ListenableFuture<?> handleSetDeviceMuted(boolean z, int i) {
         boolean isCommandAvailable = this.player.isCommandAvailable(34);
         Player player = this.player;
@@ -248,13 +247,13 @@ public class ForwardingSimpleBasePlayer extends SimpleBasePlayer {
         return Futures.immediateVoidFuture();
     }
 
-    @Override // androidx.media3.common.SimpleBasePlayer
+    @Override
     protected ListenableFuture<?> handleSetAudioAttributes(AudioAttributes audioAttributes, boolean z) {
         this.player.setAudioAttributes(audioAttributes, z);
         return Futures.immediateVoidFuture();
     }
 
-    @Override // androidx.media3.common.SimpleBasePlayer
+    @Override
     protected ListenableFuture<?> handleSetVideoOutput(Object obj) {
         if (obj instanceof SurfaceView) {
             this.player.setVideoSurfaceView((SurfaceView) obj);
@@ -270,7 +269,7 @@ public class ForwardingSimpleBasePlayer extends SimpleBasePlayer {
         return Futures.immediateVoidFuture();
     }
 
-    @Override // androidx.media3.common.SimpleBasePlayer
+    @Override
     protected ListenableFuture<?> handleClearVideoOutput(Object obj) {
         if (obj instanceof SurfaceView) {
             this.player.clearVideoSurfaceView((SurfaceView) obj);
@@ -288,7 +287,7 @@ public class ForwardingSimpleBasePlayer extends SimpleBasePlayer {
         return Futures.immediateVoidFuture();
     }
 
-    @Override // androidx.media3.common.SimpleBasePlayer
+    @Override
     protected ListenableFuture<?> handleSetMediaItems(List<MediaItem> list, int i, long j) {
         boolean z = true;
         if (list.size() != 1 || !this.player.isCommandAvailable(31)) {
@@ -312,7 +311,7 @@ public class ForwardingSimpleBasePlayer extends SimpleBasePlayer {
         return Futures.immediateVoidFuture();
     }
 
-    @Override // androidx.media3.common.SimpleBasePlayer
+    @Override
     protected ListenableFuture<?> handleAddMediaItems(int i, List<MediaItem> list) {
         int size = list.size();
         Player player = this.player;
@@ -324,7 +323,7 @@ public class ForwardingSimpleBasePlayer extends SimpleBasePlayer {
         return Futures.immediateVoidFuture();
     }
 
-    @Override // androidx.media3.common.SimpleBasePlayer
+    @Override
     protected ListenableFuture<?> handleMoveMediaItems(int i, int i2, int i3) {
         int i4 = i + 1;
         Player player = this.player;
@@ -336,7 +335,7 @@ public class ForwardingSimpleBasePlayer extends SimpleBasePlayer {
         return Futures.immediateVoidFuture();
     }
 
-    @Override // androidx.media3.common.SimpleBasePlayer
+    @Override
     protected ListenableFuture<?> handleReplaceMediaItems(int i, int i2, List<MediaItem> list) {
         if (i2 == i + 1 && list.size() == 1) {
             this.player.replaceMediaItem(i, list.get(0));
@@ -346,7 +345,7 @@ public class ForwardingSimpleBasePlayer extends SimpleBasePlayer {
         return Futures.immediateVoidFuture();
     }
 
-    @Override // androidx.media3.common.SimpleBasePlayer
+    @Override
     protected ListenableFuture<?> handleRemoveMediaItems(int i, int i2) {
         int i3 = i + 1;
         Player player = this.player;
@@ -358,7 +357,7 @@ public class ForwardingSimpleBasePlayer extends SimpleBasePlayer {
         return Futures.immediateVoidFuture();
     }
 
-    @Override // androidx.media3.common.SimpleBasePlayer
+    @Override
     protected ListenableFuture<?> handleSeek(int i, long j, int i2) {
         switch (i2) {
             case 4:
@@ -406,9 +405,7 @@ public class ForwardingSimpleBasePlayer extends SimpleBasePlayer {
         this.livePositionSuppliers = new LivePositionSuppliers(player);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static final class LivePositionSuppliers {
+    private static final class LivePositionSuppliers {
         public final SimpleBasePlayer.LivePositionSupplier bufferedPositionSupplier;
         public final SimpleBasePlayer.LivePositionSupplier contentBufferedPositionSupplier;
         public final SimpleBasePlayer.LivePositionSupplier contentPositionSupplier;
@@ -417,36 +414,36 @@ public class ForwardingSimpleBasePlayer extends SimpleBasePlayer {
 
         public LivePositionSuppliers(final Player player) {
             Objects.requireNonNull(player);
-            this.currentPositionSupplier = new SimpleBasePlayer.LivePositionSupplier(new SimpleBasePlayer.PositionSupplier() { // from class: androidx.media3.common.ForwardingSimpleBasePlayer$LivePositionSuppliers$$ExternalSyntheticLambda0
-                @Override // androidx.media3.common.SimpleBasePlayer.PositionSupplier
+            this.currentPositionSupplier = new SimpleBasePlayer.LivePositionSupplier(new SimpleBasePlayer.PositionSupplier() {
+                @Override
                 public final long get() {
                     return Player.this.getCurrentPosition();
                 }
             });
             Objects.requireNonNull(player);
-            this.bufferedPositionSupplier = new SimpleBasePlayer.LivePositionSupplier(new SimpleBasePlayer.PositionSupplier() { // from class: androidx.media3.common.ForwardingSimpleBasePlayer$LivePositionSuppliers$$ExternalSyntheticLambda1
-                @Override // androidx.media3.common.SimpleBasePlayer.PositionSupplier
+            this.bufferedPositionSupplier = new SimpleBasePlayer.LivePositionSupplier(new SimpleBasePlayer.PositionSupplier() {
+                @Override
                 public final long get() {
                     return Player.this.getBufferedPosition();
                 }
             });
             Objects.requireNonNull(player);
-            this.contentPositionSupplier = new SimpleBasePlayer.LivePositionSupplier(new SimpleBasePlayer.PositionSupplier() { // from class: androidx.media3.common.ForwardingSimpleBasePlayer$LivePositionSuppliers$$ExternalSyntheticLambda2
-                @Override // androidx.media3.common.SimpleBasePlayer.PositionSupplier
+            this.contentPositionSupplier = new SimpleBasePlayer.LivePositionSupplier(new SimpleBasePlayer.PositionSupplier() {
+                @Override
                 public final long get() {
                     return Player.this.getContentPosition();
                 }
             });
             Objects.requireNonNull(player);
-            this.contentBufferedPositionSupplier = new SimpleBasePlayer.LivePositionSupplier(new SimpleBasePlayer.PositionSupplier() { // from class: androidx.media3.common.ForwardingSimpleBasePlayer$LivePositionSuppliers$$ExternalSyntheticLambda3
-                @Override // androidx.media3.common.SimpleBasePlayer.PositionSupplier
+            this.contentBufferedPositionSupplier = new SimpleBasePlayer.LivePositionSupplier(new SimpleBasePlayer.PositionSupplier() {
+                @Override
                 public final long get() {
                     return Player.this.getContentBufferedPosition();
                 }
             });
             Objects.requireNonNull(player);
-            this.totalBufferedPositionSupplier = new SimpleBasePlayer.LivePositionSupplier(new SimpleBasePlayer.PositionSupplier() { // from class: androidx.media3.common.ForwardingSimpleBasePlayer$LivePositionSuppliers$$ExternalSyntheticLambda4
-                @Override // androidx.media3.common.SimpleBasePlayer.PositionSupplier
+            this.totalBufferedPositionSupplier = new SimpleBasePlayer.LivePositionSupplier(new SimpleBasePlayer.PositionSupplier() {
+                @Override
                 public final long get() {
                     return Player.this.getTotalBufferedDuration();
                 }
@@ -462,22 +459,21 @@ public class ForwardingSimpleBasePlayer extends SimpleBasePlayer {
         }
     }
 
-    /* loaded from: classes2.dex */
     private class PlayerListener implements Player.Listener {
         private PlayerListener() {
         }
 
-        @Override // androidx.media3.common.Player.Listener
+        @Override
         public void onMetadata(Metadata metadata) {
             ForwardingSimpleBasePlayer.this.lastTimedMetadata = metadata;
         }
 
-        @Override // androidx.media3.common.Player.Listener
+        @Override
         public void onPlayWhenReadyChanged(boolean z, int i) {
             ForwardingSimpleBasePlayer.this.playWhenReadyChangeReason = i;
         }
 
-        @Override // androidx.media3.common.Player.Listener
+        @Override
         public void onPositionDiscontinuity(Player.PositionInfo positionInfo, Player.PositionInfo positionInfo2, int i) {
             ForwardingSimpleBasePlayer.this.pendingDiscontinuityReason = i;
             ForwardingSimpleBasePlayer.this.pendingPositionDiscontinuityNewPositionMs = positionInfo2.positionMs;
@@ -485,12 +481,12 @@ public class ForwardingSimpleBasePlayer extends SimpleBasePlayer {
             ForwardingSimpleBasePlayer.this.livePositionSuppliers = new LivePositionSuppliers(ForwardingSimpleBasePlayer.this.player);
         }
 
-        @Override // androidx.media3.common.Player.Listener
+        @Override
         public void onRenderedFirstFrame() {
             ForwardingSimpleBasePlayer.this.pendingFirstFrameRendered = true;
         }
 
-        @Override // androidx.media3.common.Player.Listener
+        @Override
         public void onEvents(Player player, Player.Events events) {
             ForwardingSimpleBasePlayer.this.invalidateState();
         }

@@ -1,68 +1,60 @@
 package io.appmetrica.analytics.impl;
-
-import android.content.Context;
-import android.graphics.Point;
-import android.util.DisplayMetrics;
-import android.view.Display;
-import android.view.WindowManager;
-import io.appmetrica.analytics.coreapi.internal.model.ScreenInfo;
-import io.appmetrica.analytics.coreutils.internal.AndroidUtils;
-import io.appmetrica.analytics.coreutils.internal.system.SystemServiceUtils;
-/* loaded from: classes5.dex */
 public final class Bj {
-    /* JADX WARN: Removed duplicated region for block: B:11:0x0020 A[Catch: all -> 0x0030, TRY_LEAVE, TryCatch #0 {all -> 0x0030, blocks: (B:3:0x0003, B:9:0x0011, B:11:0x0020), top: B:27:0x0003 }] */
-    /* JADX WARN: Removed duplicated region for block: B:15:0x0033 A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x0034  */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x0011 A[Catch: all -> 0x0030, TRY_ENTER, TryCatch #0 {all -> 0x0030, blocks: (B:3:0x0003, B:9:0x0011, B:11:0x0020), top: B:27:0x0003 }] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static ScreenInfo a(Context context) {
-        Point point;
-        int i;
-        float f;
-        DisplayMetrics displayMetrics;
-        Display display;
-        if (AndroidUtils.isApiAchieved(30)) {
-            try {
-                display = context.getDisplay();
-            } catch (Throwable unused) {
-            }
-            if (display == null) {
-                display = ((WindowManager) context.getSystemService("window")).getDefaultDisplay();
-            }
-            if (display != null) {
-                point = (Point) SystemServiceUtils.accessSystemServiceSafely(display, "getting display metrics", "Display", new Aj());
-                if (point == null) {
-                    return null;
-                }
-                int max = Math.max(point.x, point.y);
-                int min = Math.min(point.x, point.y);
-                try {
-                    displayMetrics = context.getResources().getDisplayMetrics();
-                    i = displayMetrics.densityDpi;
-                } catch (Throwable unused2) {
-                    i = 0;
-                }
-                try {
-                    f = displayMetrics.density;
-                } catch (Throwable unused3) {
-                    f = 0.0f;
-                    return new ScreenInfo(max, min, i, f);
-                }
-                return new ScreenInfo(max, min, i, f);
-            }
-            point = null;
-            if (point == null) {
-            }
-        }
-        display = null;
-        if (display == null) {
-        }
-        if (display != null) {
-        }
-        point = null;
-        if (point == null) {
-        }
+    public static io.appmetrica.analytics.coreapi.internal.model.ScreenInfo a(android.content.Context r5) {
+        /*
+            r0 = 30
+            r1 = 0
+            boolean r0 = io.appmetrica.analytics.coreutils.internal.AndroidUtils.isApiAchieved(r0)     // Catch: java.lang.Throwable -> L30
+            if (r0 == 0) goto Le
+            android.view.Display r0 = r5.getDisplay()     // Catch: java.lang.Throwable -> Le
+            goto Lf
+        Le:
+            r0 = r1
+        Lf:
+            if (r0 != 0) goto L1e
+            java.lang.String r0 = "window"
+            java.lang.Object r0 = r5.getSystemService(r0)     // Catch: java.lang.Throwable -> L30
+            android.view.WindowManager r0 = (android.view.WindowManager) r0     // Catch: java.lang.Throwable -> L30
+            android.view.Display r0 = r0.getDefaultDisplay()     // Catch: java.lang.Throwable -> L30
+        L1e:
+            if (r0 == 0) goto L30
+            java.lang.String r2 = "getting display metrics"
+            java.lang.String r3 = "Display"
+            io.appmetrica.analytics.impl.Aj r4 = new io.appmetrica.analytics.impl.Aj     // Catch: java.lang.Throwable -> L30
+            r4.<init>()     // Catch: java.lang.Throwable -> L30
+            java.lang.Object r0 = io.appmetrica.analytics.coreutils.internal.system.SystemServiceUtils.accessSystemServiceSafely(r0, r2, r3, r4)     // Catch: java.lang.Throwable -> L30
+            android.graphics.Point r0 = (android.graphics.Point) r0     // Catch: java.lang.Throwable -> L30
+            goto L31
+        L30:
+            r0 = r1
+        L31:
+            if (r0 != 0) goto L34
+            return r1
+        L34:
+            int r1 = r0.x
+            int r2 = r0.y
+            int r1 = java.lang.Math.max(r1, r2)
+            int r2 = r0.x
+            int r0 = r0.y
+            int r0 = java.lang.Math.min(r2, r0)
+            android.content.res.Resources r5 = r5.getResources()     // Catch: java.lang.Throwable -> L51
+            android.util.DisplayMetrics r5 = r5.getDisplayMetrics()     // Catch: java.lang.Throwable -> L51
+            int r2 = r5.densityDpi     // Catch: java.lang.Throwable -> L51
+            float r5 = r5.density     // Catch: java.lang.Throwable -> L52
+            goto L53
+        L51:
+            r2 = 0
+        L52:
+            r5 = 0
+        L53:
+            io.appmetrica.analytics.coreapi.internal.model.ScreenInfo r3 = new io.appmetrica.analytics.coreapi.internal.model.ScreenInfo
+            r3.<init>(r1, r0, r2, r5)
+            return r3
+        */
+        throw new UnsupportedOperationException("Method not decompiled: io.appmetrica.analytics.impl.Bj.a(android.content.Context):io.appmetrica.analytics.coreapi.internal.model.ScreenInfo");
     }
 }

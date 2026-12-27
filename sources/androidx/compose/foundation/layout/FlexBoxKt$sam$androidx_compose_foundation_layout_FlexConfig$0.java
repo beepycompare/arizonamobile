@@ -5,19 +5,16 @@ import kotlin.Metadata;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.FunctionAdapter;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: FlexBox.kt */
 @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 final class FlexBoxKt$sam$androidx_compose_foundation_layout_FlexConfig$0 implements FlexConfig, FunctionAdapter {
-    private final /* synthetic */ Function1 function;
+    private final Function1 function;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public FlexBoxKt$sam$androidx_compose_foundation_layout_FlexConfig$0(Function1 function1) {
+    FlexBoxKt$sam$androidx_compose_foundation_layout_FlexConfig$0(Function1 function1) {
         this.function = function1;
     }
 
-    @Override // androidx.compose.foundation.layout.FlexConfig
-    public final /* synthetic */ void configure(FlexConfigScope flexConfigScope) {
+    @Override
+    public final void configure(FlexConfigScope flexConfigScope) {
         this.function.invoke(flexConfigScope);
     }
 
@@ -28,7 +25,7 @@ final class FlexBoxKt$sam$androidx_compose_foundation_layout_FlexConfig$0 implem
         return false;
     }
 
-    @Override // kotlin.jvm.internal.FunctionAdapter
+    @Override
     public final Function<?> getFunctionDelegate() {
         return this.function;
     }

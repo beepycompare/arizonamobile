@@ -4,18 +4,15 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.Objects;
 import java.util.zip.DataFormatException;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 final class zzmr extends InputStream {
-    final /* synthetic */ zzmu zza;
+    final zzmu zza;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzmr(zzmu zzmuVar) {
+    zzmr(zzmu zzmuVar) {
         Objects.requireNonNull(zzmuVar);
         this.zza = zzmuVar;
     }
 
-    @Override // java.io.InputStream
+    @Override
     public final int read() throws IOException {
         byte[] bArr = new byte[1];
         if (read(bArr, 0, 1) == -1) {
@@ -24,7 +21,7 @@ final class zzmr extends InputStream {
         return bArr[0];
     }
 
-    @Override // java.io.InputStream
+    @Override
     public final int read(byte[] bArr, int i, int i2) throws IOException {
         try {
             zzmu zzmuVar = this.zza;

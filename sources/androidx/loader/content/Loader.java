@@ -6,7 +6,6 @@ import android.os.Handler;
 import androidx.core.util.DebugUtils;
 import java.io.FileDescriptor;
 import java.io.PrintWriter;
-/* loaded from: classes2.dex */
 public class Loader<D> {
     Context mContext;
     int mId;
@@ -18,12 +17,10 @@ public class Loader<D> {
     boolean mContentChanged = false;
     boolean mProcessingChange = false;
 
-    /* loaded from: classes2.dex */
     public interface OnLoadCanceledListener<D> {
         void onLoadCanceled(Loader<D> loader);
     }
 
-    /* loaded from: classes2.dex */
     public interface OnLoadCompleteListener<D> {
         void onLoadComplete(Loader<D> loader, D d);
     }
@@ -35,12 +32,10 @@ public class Loader<D> {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void onForceLoad() {
+    protected void onForceLoad() {
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void onReset() {
+    protected void onReset() {
     }
 
     protected void onStartLoading() {
@@ -49,9 +44,8 @@ public class Loader<D> {
     protected void onStopLoading() {
     }
 
-    /* loaded from: classes2.dex */
     public final class ForceLoadContentObserver extends ContentObserver {
-        @Override // android.database.ContentObserver
+        @Override
         public boolean deliverSelfNotifications() {
             return true;
         }
@@ -60,7 +54,7 @@ public class Loader<D> {
             super(new Handler());
         }
 
-        @Override // android.database.ContentObserver
+        @Override
         public void onChange(boolean z) {
             Loader.this.onContentChanged();
         }

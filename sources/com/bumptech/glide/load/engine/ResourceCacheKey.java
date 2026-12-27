@@ -9,7 +9,6 @@ import com.bumptech.glide.util.Util;
 import java.nio.ByteBuffer;
 import java.security.MessageDigest;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* loaded from: classes4.dex */
 final class ResourceCacheKey implements Key {
     private static final LruCache<Class<?>, byte[]> RESOURCE_CLASS_BYTES = new LruCache<>(50);
     private final ArrayPool arrayPool;
@@ -21,8 +20,7 @@ final class ResourceCacheKey implements Key {
     private final Transformation<?> transformation;
     private final int width;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ResourceCacheKey(ArrayPool arrayPool, Key key, Key key2, int i, int i2, Transformation<?> transformation, Class<?> cls, Options options) {
+    ResourceCacheKey(ArrayPool arrayPool, Key key, Key key2, int i, int i2, Transformation<?> transformation, Class<?> cls, Options options) {
         this.arrayPool = arrayPool;
         this.sourceKey = key;
         this.signature = key2;
@@ -33,7 +31,7 @@ final class ResourceCacheKey implements Key {
         this.options = options;
     }
 
-    @Override // com.bumptech.glide.load.Key
+    @Override
     public boolean equals(Object obj) {
         if (obj instanceof ResourceCacheKey) {
             ResourceCacheKey resourceCacheKey = (ResourceCacheKey) obj;
@@ -44,7 +42,7 @@ final class ResourceCacheKey implements Key {
         return false;
     }
 
-    @Override // com.bumptech.glide.load.Key
+    @Override
     public int hashCode() {
         int hashCode = (((((this.sourceKey.hashCode() * 31) + this.signature.hashCode()) * 31) + this.width) * 31) + this.height;
         Transformation<?> transformation = this.transformation;
@@ -54,7 +52,7 @@ final class ResourceCacheKey implements Key {
         return (((hashCode * 31) + this.decodedResourceClass.hashCode()) * 31) + this.options.hashCode();
     }
 
-    @Override // com.bumptech.glide.load.Key
+    @Override
     public void updateDiskCacheKey(MessageDigest messageDigest) {
         byte[] bArr = (byte[]) this.arrayPool.getExact(8, byte[].class);
         ByteBuffer.wrap(bArr).putInt(this.width).putInt(this.height).array();

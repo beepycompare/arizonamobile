@@ -3,8 +3,6 @@ package com.google.android.gms.internal.measurement;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzsl extends zzsn implements zzsf {
     private final FileInputStream zza;
     private final File zzb;
@@ -19,7 +17,7 @@ public final class zzsl extends zzsn implements zzsf {
         return new zzsl(new FileInputStream(file), file);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzsf
+    @Override
     public final File zza() {
         return this.zzb;
     }

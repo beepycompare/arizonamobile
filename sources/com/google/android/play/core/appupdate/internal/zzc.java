@@ -3,8 +3,6 @@ package com.google.android.play.core.appupdate.internal;
 import android.os.BadParcelableException;
 import android.os.Parcel;
 import android.os.Parcelable;
-/* compiled from: com.google.android.play:app-update@@2.1.0 */
-/* loaded from: classes4.dex */
 public final class zzc {
     private static final ClassLoader zza = zzc.class.getClassLoader();
 

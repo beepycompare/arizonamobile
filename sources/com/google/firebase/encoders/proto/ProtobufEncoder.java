@@ -12,7 +12,6 @@ import java.io.IOException;
 import java.io.OutputStream;
 import java.util.HashMap;
 import java.util.Map;
-/* loaded from: classes4.dex */
 public class ProtobufEncoder {
     private final ObjectEncoder<Object> fallbackEncoder;
     private final Map<Class<?>, ObjectEncoder<?>> objectEncoders;
@@ -41,10 +40,9 @@ public class ProtobufEncoder {
         return new Builder();
     }
 
-    /* loaded from: classes4.dex */
     public static final class Builder implements EncoderConfig<Builder> {
-        private static final ObjectEncoder<Object> DEFAULT_FALLBACK_ENCODER = new ObjectEncoder() { // from class: com.google.firebase.encoders.proto.ProtobufEncoder$Builder$$ExternalSyntheticLambda0
-            @Override // com.google.firebase.encoders.Encoder
+        private static final ObjectEncoder<Object> DEFAULT_FALLBACK_ENCODER = new ObjectEncoder() {
+            @Override
             public final void encode(Object obj, ObjectEncoderContext objectEncoderContext) {
                 ProtobufEncoder.Builder.lambda$static$0(obj, objectEncoderContext);
             }
@@ -53,19 +51,18 @@ public class ProtobufEncoder {
         private final Map<Class<?>, ValueEncoder<?>> valueEncoders = new HashMap();
         private ObjectEncoder<Object> fallbackEncoder = DEFAULT_FALLBACK_ENCODER;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static /* synthetic */ void lambda$static$0(Object obj, ObjectEncoderContext objectEncoderContext) throws IOException {
+        static void lambda$static$0(Object obj, ObjectEncoderContext objectEncoderContext) throws IOException {
             throw new EncodingException("Couldn't find encoder for type " + obj.getClass().getCanonicalName());
         }
 
-        @Override // com.google.firebase.encoders.config.EncoderConfig
+        @Override
         public <U> Builder registerEncoder(Class<U> cls, ObjectEncoder<? super U> objectEncoder) {
             this.objectEncoders.put(cls, objectEncoder);
             this.valueEncoders.remove(cls);
             return this;
         }
 
-        @Override // com.google.firebase.encoders.config.EncoderConfig
+        @Override
         public <U> Builder registerEncoder(Class<U> cls, ValueEncoder<? super U> valueEncoder) {
             this.valueEncoders.put(cls, valueEncoder);
             this.objectEncoders.remove(cls);

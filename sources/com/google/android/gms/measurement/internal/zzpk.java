@@ -37,19 +37,15 @@ import java.util.Map;
 import java.util.Set;
 import java.util.zip.GZIPOutputStream;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* compiled from: com.google.android.gms:play-services-measurement@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzpk extends zzos {
     private long zza;
     private long zzb;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzpk(zzpg zzpgVar) {
+    zzpk(zzpg zzpgVar) {
         super(zzpgVar);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void zzF(com.google.android.gms.internal.measurement.zzhr zzhrVar, String str, Object obj) {
+    static final void zzF(com.google.android.gms.internal.measurement.zzhr zzhrVar, String str, Object obj) {
         List zza = zzhrVar.zza();
         int i = 0;
         while (true) {
@@ -72,15 +68,13 @@ public final class zzpk extends zzos {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean zzG(zzbh zzbhVar, zzr zzrVar) {
+    static final boolean zzG(zzbh zzbhVar, zzr zzrVar) {
         Preconditions.checkNotNull(zzbhVar);
         Preconditions.checkNotNull(zzrVar);
         return !TextUtils.isEmpty(zzrVar.zzb);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Bundle zzH(List list) {
+    static final Bundle zzH(List list) {
         Bundle bundle = new Bundle();
         Iterator it = list.iterator();
         while (it.hasNext()) {
@@ -99,8 +93,7 @@ public final class zzpk extends zzos {
         return bundle;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final com.google.android.gms.internal.measurement.zzhw zzI(com.google.android.gms.internal.measurement.zzhs zzhsVar, String str) {
+    static final com.google.android.gms.internal.measurement.zzhw zzI(com.google.android.gms.internal.measurement.zzhs zzhsVar, String str) {
         for (com.google.android.gms.internal.measurement.zzhw zzhwVar : zzhsVar.zza()) {
             if (zzhwVar.zzb().equals(str)) {
                 return zzhwVar;
@@ -109,8 +102,7 @@ public final class zzpk extends zzos {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final String zzJ(Map map, String str) {
+    static final String zzJ(Map map, String str) {
         if (map == null) {
             return null;
         }
@@ -125,8 +117,7 @@ public final class zzpk extends zzos {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Map zzK(com.google.android.gms.internal.measurement.zzhs zzhsVar, String... strArr) {
+    static final Map zzK(com.google.android.gms.internal.measurement.zzhs zzhsVar, String... strArr) {
         Object zzT;
         HashMap hashMap = new HashMap();
         for (com.google.android.gms.internal.measurement.zzhw zzhwVar : zzhsVar.zza()) {
@@ -137,8 +128,7 @@ public final class zzpk extends zzos {
         return hashMap;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Map zzL(com.google.android.gms.internal.measurement.zzhs zzhsVar, String str) {
+    static final Map zzL(com.google.android.gms.internal.measurement.zzhs zzhsVar, String str) {
         Object zzT;
         HashMap hashMap = new HashMap();
         for (com.google.android.gms.internal.measurement.zzhw zzhwVar : zzhsVar.zza()) {
@@ -149,8 +139,7 @@ public final class zzpk extends zzos {
         return hashMap;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Object zzM(com.google.android.gms.internal.measurement.zzhs zzhsVar, String str) {
+    static final Object zzM(com.google.android.gms.internal.measurement.zzhs zzhsVar, String str) {
         com.google.android.gms.internal.measurement.zzhw zzI = zzI(zzhsVar, str);
         if (zzI == null) {
             return null;
@@ -158,8 +147,7 @@ public final class zzpk extends zzos {
         return zzT(zzI);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Object zzN(com.google.android.gms.internal.measurement.zzhs zzhsVar, String str, Object obj) {
+    static final Object zzN(com.google.android.gms.internal.measurement.zzhs zzhsVar, String str, Object obj) {
         Object zzM = zzM(zzhsVar, str);
         return zzM == null ? obj : zzM;
     }
@@ -444,21 +432,18 @@ public final class zzpk extends zzos {
         sb.append("}\n");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean zzm(String str) {
+    static boolean zzm(String str) {
         return str != null && str.matches("([+-])?([0-9]+\\.?[0-9]*|[0-9]*\\.?[0-9]+)") && str.length() <= 310;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean zzn(List list, int i) {
+    static boolean zzn(List list, int i) {
         if (i < list.size() * 64) {
             return ((1 << (i % 64)) & ((Long) list.get(i / 64)).longValue()) != 0;
         }
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static List zzp(BitSet bitSet) {
+    static List zzp(BitSet bitSet) {
         int length = (bitSet.length() + 63) / 64;
         ArrayList arrayList = new ArrayList(length);
         for (int i = 0; i < length; i++) {
@@ -477,8 +462,7 @@ public final class zzpk extends zzos {
         return arrayList;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static zzafb zzw(zzafb zzafbVar, byte[] bArr) throws zzaeh {
+    static zzafb zzw(zzafb zzafbVar, byte[] bArr) throws zzaeh {
         zzadf zzb = zzadf.zzb();
         if (zzb != null) {
             return zzafbVar.zzaW(bArr, zzb);
@@ -486,8 +470,7 @@ public final class zzpk extends zzos {
         return zzafbVar.zzaX(bArr);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int zzx(com.google.android.gms.internal.measurement.zzic zzicVar, String str) {
+    static int zzx(com.google.android.gms.internal.measurement.zzic zzicVar, String str) {
         for (int i = 0; i < zzicVar.zzl(); i++) {
             if (str.equals(zzicVar.zzm(i).zzc())) {
                 return i;
@@ -496,8 +479,7 @@ public final class zzpk extends zzos {
         return -1;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static Bundle[] zzy(List list) {
+    static Bundle[] zzy(List list) {
         ArrayList arrayList = new ArrayList();
         Iterator it = list.iterator();
         while (it.hasNext()) {
@@ -521,8 +503,7 @@ public final class zzpk extends zzos {
         return (Bundle[]) arrayList.toArray(new Bundle[arrayList.size()]);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final zzbh zzA(com.google.android.gms.internal.measurement.zzaa zzaaVar) {
+    final zzbh zzA(com.google.android.gms.internal.measurement.zzaa zzaaVar) {
         String str;
         Object obj;
         Bundle zzB = zzB(zzaaVar.zzf(), true);
@@ -602,13 +583,12 @@ public final class zzpk extends zzos {
         return (j2 - this.zza) + j;
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzos
+    @Override
     protected final boolean zzbc() {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zzc(com.google.android.gms.internal.measurement.zzit zzitVar, Object obj) {
+    final void zzc(com.google.android.gms.internal.measurement.zzit zzitVar, Object obj) {
         Preconditions.checkNotNull(obj);
         zzitVar.zzd();
         zzitVar.zzf();
@@ -624,8 +604,7 @@ public final class zzpk extends zzos {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zzd(com.google.android.gms.internal.measurement.zzhv zzhvVar, Object obj) {
+    final void zzd(com.google.android.gms.internal.measurement.zzhv zzhvVar, Object obj) {
         Bundle[] bundleArr;
         Preconditions.checkNotNull(obj);
         zzhvVar.zze();
@@ -667,8 +646,7 @@ public final class zzpk extends zzos {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final zzoh zzf(String str, com.google.android.gms.internal.measurement.zzic zzicVar, com.google.android.gms.internal.measurement.zzhr zzhrVar, String str2) {
+    final zzoh zzf(String str, com.google.android.gms.internal.measurement.zzic zzicVar, com.google.android.gms.internal.measurement.zzhr zzhrVar, String str2) {
         int indexOf;
         zzaif.zza();
         zzic zzicVar2 = this.zzu;
@@ -790,8 +768,7 @@ public final class zzpk extends zzos {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final com.google.android.gms.internal.measurement.zzhs zzh(zzbc zzbcVar) {
+    final com.google.android.gms.internal.measurement.zzhs zzh(zzbc zzbcVar) {
         com.google.android.gms.internal.measurement.zzhr zzp = com.google.android.gms.internal.measurement.zzhs.zzp();
         zzp.zzq(zzbcVar.zzf);
         zzp.zzw(zzbcVar.zze);
@@ -816,8 +793,7 @@ public final class zzpk extends zzos {
         return (com.google.android.gms.internal.measurement.zzhs) zzp.zzbd();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final String zzi(com.google.android.gms.internal.measurement.zzib zzibVar) {
+    final String zzi(com.google.android.gms.internal.measurement.zzib zzibVar) {
         com.google.android.gms.internal.measurement.zzhe zzat;
         if (zzibVar == null) {
             return "";
@@ -1076,8 +1052,7 @@ public final class zzpk extends zzos {
         return sb.toString();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final String zzj(com.google.android.gms.internal.measurement.zzff zzffVar) {
+    final String zzj(com.google.android.gms.internal.measurement.zzff zzffVar) {
         if (zzffVar == null) {
             return AbstractJsonLexerKt.NULL;
         }
@@ -1105,8 +1080,7 @@ public final class zzpk extends zzos {
         return sb.toString();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final String zzk(com.google.android.gms.internal.measurement.zzfn zzfnVar) {
+    final String zzk(com.google.android.gms.internal.measurement.zzfn zzfnVar) {
         if (zzfnVar == null) {
             return AbstractJsonLexerKt.NULL;
         }
@@ -1125,8 +1099,7 @@ public final class zzpk extends zzos {
         return sb.toString();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final Parcelable zzl(byte[] bArr, Parcelable.Creator creator) {
+    final Parcelable zzl(byte[] bArr, Parcelable.Creator creator) {
         Parcelable parcelable = null;
         if (bArr == null) {
             return null;
@@ -1146,8 +1119,7 @@ public final class zzpk extends zzos {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final List zzq(List list, List list2) {
+    final List zzq(List list, List list2) {
         int i;
         ArrayList arrayList = new ArrayList(list);
         Iterator it = list2.iterator();
@@ -1178,13 +1150,11 @@ public final class zzpk extends zzos {
         return arrayList.subList(0, i);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final boolean zzs(long j, long j2) {
+    final boolean zzs(long j, long j2) {
         return j == 0 || j2 <= 0 || Math.abs(this.zzu.zzba().currentTimeMillis() - j) > j2;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final long zzt(byte[] bArr) {
+    final long zzt(byte[] bArr) {
         Preconditions.checkNotNull(bArr);
         zzic zzicVar = this.zzu;
         zzicVar.zzk().zzg();
@@ -1196,16 +1166,14 @@ public final class zzpk extends zzos {
         return zzpp.zzR(zzQ.digest(bArr));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final long zzu(String str) {
+    final long zzu(String str) {
         if (TextUtils.isEmpty(str)) {
             return 0L;
         }
         return zzt(str.getBytes(StandardCharsets.UTF_8));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final byte[] zzv(byte[] bArr) throws IOException {
+    final byte[] zzv(byte[] bArr) throws IOException {
         try {
             ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
             GZIPOutputStream gZIPOutputStream = new GZIPOutputStream(byteArrayOutputStream);
@@ -1219,81 +1187,83 @@ public final class zzpk extends zzos {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Code restructure failed: missing block: B:15:0x0032, code lost:
-        r5 = new java.util.ArrayList();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:16:0x0038, code lost:
-        if (r4 == false) goto L27;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:17:0x003a, code lost:
-        r3 = (android.os.Parcelable[]) r3;
-        r4 = r3.length;
-        r7 = 0;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:18:0x003e, code lost:
-        if (r7 >= r4) goto L23;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:19:0x0040, code lost:
-        r8 = r3[r7];
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:20:0x0044, code lost:
-        if ((r8 instanceof android.os.Bundle) == false) goto L22;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:21:0x0046, code lost:
-        r5.add(zzz((android.os.Bundle) r8, false));
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:22:0x004f, code lost:
-        r7 = r7 + 1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:24:0x0054, code lost:
-        if ((r3 instanceof java.util.ArrayList) == false) goto L38;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:25:0x0056, code lost:
-        r3 = (java.util.ArrayList) r3;
-        r4 = r3.size();
-        r7 = 0;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:26:0x005d, code lost:
-        if (r7 >= r4) goto L37;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:27:0x005f, code lost:
-        r8 = r3.get(r7);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:28:0x0065, code lost:
-        if ((r8 instanceof android.os.Bundle) == false) goto L36;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:29:0x0067, code lost:
-        r5.add(zzz((android.os.Bundle) r8, false));
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:30:0x0070, code lost:
-        r7 = r7 + 1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:32:0x0075, code lost:
-        if ((r3 instanceof android.os.Bundle) == false) goto L24;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:33:0x0077, code lost:
-        r5.add(zzz((android.os.Bundle) r3, false));
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:34:0x0080, code lost:
-        r0.put(r2, r5);
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final Map zzz(Bundle bundle, boolean z) {
-        HashMap hashMap = new HashMap();
-        Iterator<String> it = bundle.keySet().iterator();
-        while (it.hasNext()) {
-            String next = it.next();
-            Object obj = bundle.get(next);
-            boolean z2 = obj instanceof Parcelable[];
-            if (!z2 && !(obj instanceof ArrayList) && !(obj instanceof Bundle)) {
-                if (obj != null) {
-                    hashMap.put(next, obj);
-                }
-            }
-        }
-        return hashMap;
+    final java.util.Map zzz(android.os.Bundle r11, boolean r12) {
+        /*
+            r10 = this;
+            java.util.HashMap r0 = new java.util.HashMap
+            r0.<init>()
+            java.util.Set r1 = r11.keySet()
+            java.util.Iterator r1 = r1.iterator()
+        Ld:
+            boolean r2 = r1.hasNext()
+            if (r2 == 0) goto L84
+            java.lang.Object r2 = r1.next()
+            java.lang.String r2 = (java.lang.String) r2
+            java.lang.Object r3 = r11.get(r2)
+            boolean r4 = r3 instanceof android.os.Parcelable[]
+            if (r4 != 0) goto L30
+            boolean r5 = r3 instanceof java.util.ArrayList
+            if (r5 != 0) goto L30
+            boolean r5 = r3 instanceof android.os.Bundle
+            if (r5 == 0) goto L2a
+            goto L30
+        L2a:
+            if (r3 == 0) goto Ld
+            r0.put(r2, r3)
+            goto Ld
+        L30:
+            if (r12 == 0) goto Ld
+            java.util.ArrayList r5 = new java.util.ArrayList
+            r5.<init>()
+            r6 = 0
+            if (r4 == 0) goto L52
+            android.os.Parcelable[] r3 = (android.os.Parcelable[]) r3
+            int r4 = r3.length
+            r7 = r6
+        L3e:
+            if (r7 >= r4) goto L80
+            r8 = r3[r7]
+            boolean r9 = r8 instanceof android.os.Bundle
+            if (r9 == 0) goto L4f
+            android.os.Bundle r8 = (android.os.Bundle) r8
+            java.util.Map r8 = r10.zzz(r8, r6)
+            r5.add(r8)
+        L4f:
+            int r7 = r7 + 1
+            goto L3e
+        L52:
+            boolean r4 = r3 instanceof java.util.ArrayList
+            if (r4 == 0) goto L73
+            java.util.ArrayList r3 = (java.util.ArrayList) r3
+            int r4 = r3.size()
+            r7 = r6
+        L5d:
+            if (r7 >= r4) goto L80
+            java.lang.Object r8 = r3.get(r7)
+            boolean r9 = r8 instanceof android.os.Bundle
+            if (r9 == 0) goto L70
+            android.os.Bundle r8 = (android.os.Bundle) r8
+            java.util.Map r8 = r10.zzz(r8, r6)
+            r5.add(r8)
+        L70:
+            int r7 = r7 + 1
+            goto L5d
+        L73:
+            boolean r4 = r3 instanceof android.os.Bundle
+            if (r4 == 0) goto L80
+            android.os.Bundle r3 = (android.os.Bundle) r3
+            java.util.Map r3 = r10.zzz(r3, r6)
+            r5.add(r3)
+        L80:
+            r0.put(r2, r5)
+            goto Ld
+        L84:
+            return r0
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.gms.measurement.internal.zzpk.zzz(android.os.Bundle, boolean):java.util.Map");
     }
 }

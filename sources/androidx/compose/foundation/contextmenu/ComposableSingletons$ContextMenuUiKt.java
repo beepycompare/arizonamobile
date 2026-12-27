@@ -17,40 +17,31 @@ import kotlin.Unit;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.functions.Function8;
-/* compiled from: ContextMenuUi.kt */
 @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class ComposableSingletons$ContextMenuUiKt {
     public static final ComposableSingletons$ContextMenuUiKt INSTANCE = new ComposableSingletons$ContextMenuUiKt();
-
-    /* renamed from: lambda$-1571120048  reason: not valid java name */
-    private static Function8<Modifier, String, Boolean, ContextMenuColors, Function3<? super Color, ? super Composer, ? super Integer, Unit>, Function0<Unit>, Composer, Integer, Unit> f1lambda$1571120048 = ComposableLambdaKt.composableLambdaInstance(-1571120048, false, new Function8() { // from class: androidx.compose.foundation.contextmenu.ComposableSingletons$ContextMenuUiKt$$ExternalSyntheticLambda0
-        @Override // kotlin.jvm.functions.Function8
+    private static Function8<Modifier, String, Boolean, ContextMenuColors, Function3<? super Color, ? super Composer, ? super Integer, Unit>, Function0<Unit>, Composer, Integer, Unit> f1lambda$1571120048 = ComposableLambdaKt.composableLambdaInstance(-1571120048, false, new Function8() {
+        @Override
         public final Object invoke(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, Object obj6, Object obj7, Object obj8) {
             return ComposableSingletons$ContextMenuUiKt.lambda__1571120048$lambda$0((Modifier) obj, (String) obj2, ((Boolean) obj3).booleanValue(), (ContextMenuColors) obj4, (Function3) obj5, (Function0) obj6, (Composer) obj7, ((Integer) obj8).intValue());
         }
     });
-
-    /* renamed from: lambda$-1455401925  reason: not valid java name */
-    private static Function3<ContextMenuColors, Composer, Integer, Unit> f0lambda$1455401925 = ComposableLambdaKt.composableLambdaInstance(-1455401925, false, new Function3() { // from class: androidx.compose.foundation.contextmenu.ComposableSingletons$ContextMenuUiKt$$ExternalSyntheticLambda1
-        @Override // kotlin.jvm.functions.Function3
+    private static Function3<ContextMenuColors, Composer, Integer, Unit> f0lambda$1455401925 = ComposableLambdaKt.composableLambdaInstance(-1455401925, false, new Function3() {
+        @Override
         public final Object invoke(Object obj, Object obj2, Object obj3) {
             return ComposableSingletons$ContextMenuUiKt.lambda__1455401925$lambda$0((ContextMenuColors) obj, (Composer) obj2, ((Integer) obj3).intValue());
         }
     });
 
-    /* renamed from: getLambda$-1455401925$foundation  reason: not valid java name */
     public final Function3<ContextMenuColors, Composer, Integer, Unit> m394getLambda$1455401925$foundation() {
         return f0lambda$1455401925;
     }
 
-    /* renamed from: getLambda$-1571120048$foundation  reason: not valid java name */
     public final Function8<Modifier, String, Boolean, ContextMenuColors, Function3<? super Color, ? super Composer, ? super Integer, Unit>, Function0<Unit>, Composer, Integer, Unit> m395getLambda$1571120048$foundation() {
         return f1lambda$1571120048;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit lambda__1571120048$lambda$0(Modifier modifier, String str, boolean z, ContextMenuColors contextMenuColors, Function3 function3, Function0 function0, Composer composer, int i) {
+    static final Unit lambda__1571120048$lambda$0(Modifier modifier, String str, boolean z, ContextMenuColors contextMenuColors, Function3 function3, Function0 function0, Composer composer, int i) {
         int i2;
         ComposerKt.sourceInformation(composer, "CN(modifier,label,enabled,colors,leadingIcon,onClick)136@5002L71:ContextMenuUi.kt#3xeu6s");
         if ((i & 6) == 0) {
@@ -87,8 +78,7 @@ public final class ComposableSingletons$ContextMenuUiKt {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit lambda__1455401925$lambda$0(ContextMenuColors contextMenuColors, Composer composer, int i) {
+    static final Unit lambda__1455401925$lambda$0(ContextMenuColors contextMenuColors, Composer composer, int i) {
         ComposerKt.sourceInformation(composer, "CN(colors)305@11326L290:ContextMenuUi.kt#3xeu6s");
         if ((i & 6) == 0) {
             i |= composer.changed(contextMenuColors) ? 4 : 2;

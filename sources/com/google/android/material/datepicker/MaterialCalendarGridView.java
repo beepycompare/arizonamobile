@@ -18,9 +18,7 @@ import com.google.android.material.datepicker.MaterialCalendar;
 import com.google.android.material.focus.FocusRingDrawable;
 import com.google.android.material.internal.ViewUtils;
 import java.util.Calendar;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public final class MaterialCalendarGridView extends GridView {
+final class MaterialCalendarGridView extends GridView {
     private final Calendar dayCompute;
     private final boolean nestedScrollable;
     private MaterialCalendar.OnMonthNavigationListener onMonthNavigationListener;
@@ -41,8 +39,8 @@ public final class MaterialCalendarGridView extends GridView {
             setNextFocusRightId(R.id.confirm_button);
         }
         this.nestedScrollable = MaterialDatePicker.isNestedScrollable(getContext());
-        ViewCompat.setAccessibilityDelegate(this, new AccessibilityDelegateCompat() { // from class: com.google.android.material.datepicker.MaterialCalendarGridView.1
-            @Override // androidx.core.view.AccessibilityDelegateCompat
+        ViewCompat.setAccessibilityDelegate(this, new AccessibilityDelegateCompat() {
+            @Override
             public void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
                 super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfoCompat);
                 accessibilityNodeInfoCompat.setCollectionInfo(null);
@@ -50,35 +48,32 @@ public final class MaterialCalendarGridView extends GridView {
         });
     }
 
-    @Override // android.widget.AbsListView, android.view.ViewGroup, android.view.View
+    @Override
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
         getAdapter2().notifyDataSetChanged();
-        post(new Runnable() { // from class: com.google.android.material.datepicker.MaterialCalendarGridView$$ExternalSyntheticLambda0
-            @Override // java.lang.Runnable
+        post(new Runnable() {
+            @Override
             public final void run() {
-                MaterialCalendarGridView.this.m9635x267001b4();
+                MaterialCalendarGridView.this.m9636x267001b4();
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$onAttachedToWindow$0$com-google-android-material-datepicker-MaterialCalendarGridView  reason: not valid java name */
-    public /* synthetic */ void m9635x267001b4() {
+    void m9636x267001b4() {
         ensureFocusRingSelector(getAdapter2());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setOnMonthNavigationListener(MaterialCalendar.OnMonthNavigationListener onMonthNavigationListener) {
+    void setOnMonthNavigationListener(MaterialCalendar.OnMonthNavigationListener onMonthNavigationListener) {
         this.onMonthNavigationListener = onMonthNavigationListener;
     }
 
-    @Override // android.widget.GridView, android.widget.AdapterView
+    @Override
     public void setSelection(int i) {
         super.setSelection(Math.max(i, getAdapter2().findFirstValidDayPosition()));
     }
 
-    @Override // android.widget.GridView, android.widget.AbsListView, android.view.View, android.view.KeyEvent.Callback
+    @Override
     public boolean onKeyDown(int i, KeyEvent keyEvent) {
         int selectedItemPosition = getSelectedItemPosition();
         if (selectedItemPosition == -1) {
@@ -184,13 +179,12 @@ public final class MaterialCalendarGridView extends GridView {
         return true;
     }
 
-    @Override // android.widget.GridView, android.widget.AdapterView
-    /* renamed from: getAdapter */
+    @Override
     public ListAdapter getAdapter2() {
         return (MonthAdapter) super.getAdapter();
     }
 
-    @Override // android.widget.AdapterView
+    @Override
     public final void setAdapter(ListAdapter listAdapter) {
         if (!(listAdapter instanceof MonthAdapter)) {
             throw new IllegalArgumentException(String.format("%1$s must have its Adapter set to a %2$s", MaterialCalendarGridView.class.getCanonicalName(), MonthAdapter.class.getCanonicalName()));
@@ -214,7 +208,7 @@ public final class MaterialCalendarGridView extends GridView {
         }
     }
 
-    @Override // android.view.View
+    @Override
     protected final void onDraw(Canvas canvas) {
         int dayToPosition;
         int horizontalMidPoint;
@@ -303,7 +297,7 @@ public final class MaterialCalendarGridView extends GridView {
         }
     }
 
-    @Override // android.widget.GridView, android.widget.AbsListView, android.view.View
+    @Override
     public void onMeasure(int i, int i2) {
         if (this.nestedScrollable) {
             super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(16777215, Integer.MIN_VALUE));
@@ -313,7 +307,7 @@ public final class MaterialCalendarGridView extends GridView {
         super.onMeasure(i, i2);
     }
 
-    @Override // android.widget.GridView, android.widget.AbsListView, android.view.View
+    @Override
     protected void onFocusChanged(boolean z, int i, Rect rect) {
         if (z) {
             gainFocus(i, rect);

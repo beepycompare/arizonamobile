@@ -29,30 +29,24 @@ import kotlinx.coroutines.BuildersKt__Builders_commonKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineStart;
 import kotlinx.coroutines.flow.MutableSharedFlow;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: AndroidTextInputSession.android.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0001\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 1, 0}, xi = 48)
 @DebugMetadata(c = "androidx.compose.foundation.text.input.internal.AndroidTextInputSession_androidKt$platformSpecificTextInputSession$3", f = "AndroidTextInputSession.android.kt", i = {}, l = {127}, m = "invokeSuspend", n = {}, s = {}, v = 1)
-/* loaded from: classes.dex */
-public final class AndroidTextInputSession_androidKt$platformSpecificTextInputSession$3 extends SuspendLambda implements Function2<CoroutineScope, Continuation<?>, Object> {
-    final /* synthetic */ ComposeInputMethodManager $composeImm;
-    final /* synthetic */ ImeOptions $imeOptions;
-    final /* synthetic */ TextLayoutState $layoutState;
-    final /* synthetic */ Function1<ImeAction, Unit> $onImeAction;
-    final /* synthetic */ ReceiveContentConfiguration $receiveContentConfiguration;
-    final /* synthetic */ TransformedTextFieldState $state;
-    final /* synthetic */ MutableSharedFlow<Unit> $stylusHandwritingTrigger;
-    final /* synthetic */ PlatformTextInputSession $this_platformSpecificTextInputSession;
-    final /* synthetic */ Function0<Unit> $updateSelectionState;
-    final /* synthetic */ Function1<Boolean, Unit> $updateTouchMode;
-    final /* synthetic */ ViewConfiguration $viewConfiguration;
-    private /* synthetic */ Object L$0;
+final class AndroidTextInputSession_androidKt$platformSpecificTextInputSession$3 extends SuspendLambda implements Function2<CoroutineScope, Continuation<?>, Object> {
+    final ComposeInputMethodManager $composeImm;
+    final ImeOptions $imeOptions;
+    final TextLayoutState $layoutState;
+    final Function1<ImeAction, Unit> $onImeAction;
+    final ReceiveContentConfiguration $receiveContentConfiguration;
+    final TransformedTextFieldState $state;
+    final MutableSharedFlow<Unit> $stylusHandwritingTrigger;
+    final PlatformTextInputSession $this_platformSpecificTextInputSession;
+    final Function0<Unit> $updateSelectionState;
+    final Function1<Boolean, Unit> $updateTouchMode;
+    final ViewConfiguration $viewConfiguration;
+    private Object L$0;
     int label;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public AndroidTextInputSession_androidKt$platformSpecificTextInputSession$3(MutableSharedFlow<Unit> mutableSharedFlow, TransformedTextFieldState transformedTextFieldState, TextLayoutState textLayoutState, ComposeInputMethodManager composeInputMethodManager, PlatformTextInputSession platformTextInputSession, ImeOptions imeOptions, ReceiveContentConfiguration receiveContentConfiguration, Function1<? super ImeAction, Unit> function1, Function0<Unit> function0, ViewConfiguration viewConfiguration, Function1<? super Boolean, Unit> function12, Continuation<? super AndroidTextInputSession_androidKt$platformSpecificTextInputSession$3> continuation) {
+    AndroidTextInputSession_androidKt$platformSpecificTextInputSession$3(MutableSharedFlow<Unit> mutableSharedFlow, TransformedTextFieldState transformedTextFieldState, TextLayoutState textLayoutState, ComposeInputMethodManager composeInputMethodManager, PlatformTextInputSession platformTextInputSession, ImeOptions imeOptions, ReceiveContentConfiguration receiveContentConfiguration, Function1<? super ImeAction, Unit> function1, Function0<Unit> function0, ViewConfiguration viewConfiguration, Function1<? super Boolean, Unit> function12, Continuation<? super AndroidTextInputSession_androidKt$platformSpecificTextInputSession$3> continuation) {
         super(2, continuation);
         this.$stylusHandwritingTrigger = mutableSharedFlow;
         this.$state = transformedTextFieldState;
@@ -67,47 +61,42 @@ public final class AndroidTextInputSession_androidKt$platformSpecificTextInputSe
         this.$updateTouchMode = function12;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         AndroidTextInputSession_androidKt$platformSpecificTextInputSession$3 androidTextInputSession_androidKt$platformSpecificTextInputSession$3 = new AndroidTextInputSession_androidKt$platformSpecificTextInputSession$3(this.$stylusHandwritingTrigger, this.$state, this.$layoutState, this.$composeImm, this.$this_platformSpecificTextInputSession, this.$imeOptions, this.$receiveContentConfiguration, this.$onImeAction, this.$updateSelectionState, this.$viewConfiguration, this.$updateTouchMode, continuation);
         androidTextInputSession_androidKt$platformSpecificTextInputSession$3.L$0 = obj;
         return androidTextInputSession_androidKt$platformSpecificTextInputSession$3;
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<?> continuation) {
         return ((AndroidTextInputSession_androidKt$platformSpecificTextInputSession$3) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* compiled from: AndroidTextInputSession.android.kt */
     @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 1, 0}, xi = 48)
     @DebugMetadata(c = "androidx.compose.foundation.text.input.internal.AndroidTextInputSession_androidKt$platformSpecificTextInputSession$3$1", f = "AndroidTextInputSession.android.kt", i = {}, l = {TsExtractor.TS_STREAM_TYPE_DVBSUBS}, m = "invokeSuspend", n = {}, s = {}, v = 1)
-    /* renamed from: androidx.compose.foundation.text.input.internal.AndroidTextInputSession_androidKt$platformSpecificTextInputSession$3$1  reason: invalid class name */
-    /* loaded from: classes.dex */
-    public static final class AnonymousClass1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-        final /* synthetic */ ComposeInputMethodManager $composeImm;
-        final /* synthetic */ TransformedTextFieldState $state;
+    static final class AnonymousClass1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+        final ComposeInputMethodManager $composeImm;
+        final TransformedTextFieldState $state;
         int label;
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         AnonymousClass1(TransformedTextFieldState transformedTextFieldState, ComposeInputMethodManager composeInputMethodManager, Continuation<? super AnonymousClass1> continuation) {
             super(2, continuation);
             this.$state = transformedTextFieldState;
             this.$composeImm = composeInputMethodManager;
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
             return new AnonymousClass1(this.$state, this.$composeImm, continuation);
         }
 
-        @Override // kotlin.jvm.functions.Function2
+        @Override
         public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
             return ((AnonymousClass1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         public final Object invokeSuspend(Object obj) {
             Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
             int i = this.label;
@@ -116,8 +105,8 @@ public final class AndroidTextInputSession_androidKt$platformSpecificTextInputSe
                 TransformedTextFieldState transformedTextFieldState = this.$state;
                 final ComposeInputMethodManager composeInputMethodManager = this.$composeImm;
                 this.label = 1;
-                if (transformedTextFieldState.collectImeNotifications(new TextFieldState.NotifyImeListener() { // from class: androidx.compose.foundation.text.input.internal.AndroidTextInputSession_androidKt$platformSpecificTextInputSession$3$1$$ExternalSyntheticLambda0
-                    @Override // androidx.compose.foundation.text.input.TextFieldState.NotifyImeListener
+                if (transformedTextFieldState.collectImeNotifications(new TextFieldState.NotifyImeListener() {
+                    @Override
                     public final void onChange(TextFieldCharSequence textFieldCharSequence, TextFieldCharSequence textFieldCharSequence2, boolean z) {
                         AndroidTextInputSession_androidKt$platformSpecificTextInputSession$3.AnonymousClass1.invokeSuspend$lambda$0(ComposeInputMethodManager.this, textFieldCharSequence, textFieldCharSequence2, z);
                     }
@@ -132,8 +121,7 @@ public final class AndroidTextInputSession_androidKt$platformSpecificTextInputSe
             throw new KotlinNothingValueException();
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static final void invokeSuspend$lambda$0(ComposeInputMethodManager composeInputMethodManager, TextFieldCharSequence textFieldCharSequence, TextFieldCharSequence textFieldCharSequence2, boolean z) {
+        static final void invokeSuspend$lambda$0(ComposeInputMethodManager composeInputMethodManager, TextFieldCharSequence textFieldCharSequence, TextFieldCharSequence textFieldCharSequence2, boolean z) {
             long m1724getSelectiond9O1mEE = textFieldCharSequence.m1724getSelectiond9O1mEE();
             TextRange m1723getCompositionMzsxiRA = textFieldCharSequence.m1723getCompositionMzsxiRA();
             long m1724getSelectiond9O1mEE2 = textFieldCharSequence2.m1724getSelectiond9O1mEE();
@@ -147,7 +135,7 @@ public final class AndroidTextInputSession_androidKt$platformSpecificTextInputSe
         }
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;
@@ -171,8 +159,8 @@ public final class AndroidTextInputSession_androidKt$platformSpecificTextInputSe
             final ViewConfiguration viewConfiguration = this.$viewConfiguration;
             final Function1<Boolean, Unit> function12 = this.$updateTouchMode;
             this.label = 1;
-            if (platformTextInputSession.startInputMethod(new PlatformTextInputMethodRequest() { // from class: androidx.compose.foundation.text.input.internal.AndroidTextInputSession_androidKt$platformSpecificTextInputSession$3$$ExternalSyntheticLambda0
-                @Override // androidx.compose.ui.platform.PlatformTextInputMethodRequest
+            if (platformTextInputSession.startInputMethod(new PlatformTextInputMethodRequest() {
+                @Override
                 public final InputConnection createInputConnection(EditorInfo editorInfo) {
                     return AndroidTextInputSession_androidKt$platformSpecificTextInputSession$3.invokeSuspend$lambda$1(TransformedTextFieldState.this, imeOptions, receiveContentConfiguration, composeInputMethodManager, function1, cursorAnchorInfoController, textLayoutState, function0, viewConfiguration, function12, editorInfo);
                 }
@@ -187,8 +175,7 @@ public final class AndroidTextInputSession_androidKt$platformSpecificTextInputSe
         throw new KotlinNothingValueException();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final InputConnection invokeSuspend$lambda$1(TransformedTextFieldState transformedTextFieldState, ImeOptions imeOptions, ReceiveContentConfiguration receiveContentConfiguration, ComposeInputMethodManager composeInputMethodManager, Function1 function1, CursorAnchorInfoController cursorAnchorInfoController, TextLayoutState textLayoutState, Function0 function0, ViewConfiguration viewConfiguration, Function1 function12, EditorInfo editorInfo) {
+    static final InputConnection invokeSuspend$lambda$1(TransformedTextFieldState transformedTextFieldState, ImeOptions imeOptions, ReceiveContentConfiguration receiveContentConfiguration, ComposeInputMethodManager composeInputMethodManager, Function1 function1, CursorAnchorInfoController cursorAnchorInfoController, TextLayoutState textLayoutState, Function0 function0, ViewConfiguration viewConfiguration, Function1 function12, EditorInfo editorInfo) {
         AndroidTextInputSession_androidKt$platformSpecificTextInputSession$3$3$textInputSession$1 androidTextInputSession_androidKt$platformSpecificTextInputSession$3$3$textInputSession$1 = new AndroidTextInputSession_androidKt$platformSpecificTextInputSession$3$3$textInputSession$1(new DefaultImeEditCommandScope(transformedTextFieldState), transformedTextFieldState, composeInputMethodManager, function1, receiveContentConfiguration, cursorAnchorInfoController, textLayoutState, function0, viewConfiguration, function12);
         EditorInfo_androidKt.m1763updatepLxbY9I(editorInfo, transformedTextFieldState.getVisualText(), transformedTextFieldState.getVisualText().m1724getSelectiond9O1mEE(), imeOptions, receiveContentConfiguration != null ? AndroidTextInputSession_androidKt.ALL_MIME_TYPES : null);
         return new StatelessInputConnection(androidTextInputSession_androidKt$platformSpecificTextInputSession$3$3$textInputSession$1, editorInfo);

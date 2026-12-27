@@ -19,9 +19,7 @@ import kotlinx.collections.immutable.PersistentList;
 import kotlinx.collections.immutable.internal.CommonFunctionsKt;
 import kotlinx.collections.immutable.internal.ListImplementation;
 import kotlinx.collections.immutable.internal.MutabilityOwnership;
-/* compiled from: PersistentVectorBuilder.kt */
 @Metadata(d1 = {"\u0000|\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0011\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0012\n\u0002\u0010\u000b\n\u0002\b\u000e\n\u0002\u0010\u0002\n\u0002\b\b\n\u0002\u0010\u001e\n\u0002\b\u0003\n\u0002\u0010(\n\u0002\b\r\n\u0002\u0018\u0002\n\u0002\b\u001c\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0010!\n\u0002\b\u0007\n\u0002\u0010)\n\u0000\n\u0002\u0010+\n\u0000\n\u0002\u0010*\n\u0000\b\u0000\u0018\u0000*\u0004\b\u0000\u0010\u00012\b\u0012\u0004\u0012\u0002H\u00010\u00022\b\u0012\u0004\u0012\u0002H\u00010\u0003B?\u0012\f\u0010\u0004\u001a\b\u0012\u0004\u0012\u00028\u00000\u0005\u0012\u0010\u0010\u0006\u001a\f\u0012\u0006\u0012\u0004\u0018\u00010\b\u0018\u00010\u0007\u0012\u000e\u0010\t\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\b0\u0007\u0012\u0006\u0010\n\u001a\u00020\u000b¢\u0006\u0004\b\f\u0010\rJ\r\u0010!\u001a\u00020\u000bH\u0000¢\u0006\u0002\b\"J\u000e\u0010#\u001a\b\u0012\u0004\u0012\u00028\u00000\u0005H\u0016J\b\u0010$\u001a\u00020\u000bH\u0002J\u0010\u0010%\u001a\u00020\u000b2\u0006\u0010\u001f\u001a\u00020\u000bH\u0002J\b\u0010%\u001a\u00020\u000bH\u0002J\u001d\u0010&\u001a\u00020'2\u000e\u0010(\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\b0\u0007H\u0002¢\u0006\u0002\u0010)J'\u0010*\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\b0\u00072\u0010\u0010(\u001a\f\u0012\u0006\u0012\u0004\u0018\u00010\b\u0018\u00010\u0007H\u0002¢\u0006\u0002\u0010+J-\u0010,\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\b0\u00072\u000e\u0010(\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\b0\u00072\u0006\u0010-\u001a\u00020\u000bH\u0002¢\u0006\u0002\u0010.J\u001f\u0010/\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\b0\u00072\b\u00100\u001a\u0004\u0018\u00010\bH\u0002¢\u0006\u0002\u00101J\u0015\u00102\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\b0\u0007H\u0002¢\u0006\u0002\u0010\u0018J\u0015\u00103\u001a\u00020'2\u0006\u00100\u001a\u00028\u0000H\u0016¢\u0006\u0002\u00104J?\u00105\u001a\u0002062\u0010\u0010\u0016\u001a\f\u0012\u0006\u0012\u0004\u0018\u00010\b\u0018\u00010\u00072\u000e\u00107\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\b0\u00072\u000e\u00108\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\b0\u0007H\u0002¢\u0006\u0002\u00109J?\u0010:\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\b0\u00072\u0010\u0010\u0016\u001a\f\u0012\u0006\u0012\u0004\u0018\u00010\b\u0018\u00010\u00072\u000e\u0010\u001c\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\b0\u00072\u0006\u0010;\u001a\u00020\u000bH\u0002¢\u0006\u0002\u0010<J\u0016\u0010=\u001a\u00020'2\f\u0010>\u001a\b\u0012\u0004\u0012\u00028\u00000?H\u0016J=\u0010@\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\b0\u00072\u000e\u0010(\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\b0\u00072\u0006\u0010A\u001a\u00020\u000b2\u000e\u0010B\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\b0CH\u0002¢\u0006\u0002\u0010DJE\u0010E\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\b0\u00072\u0010\u0010\u0016\u001a\f\u0012\u0006\u0012\u0004\u0018\u00010\b\u0018\u00010\u00072\u0006\u0010$\u001a\u00020\u000b2\u0014\u0010F\u001a\u0010\u0012\f\u0012\n\u0012\u0006\u0012\u0004\u0018\u00010\b0\u00070\u0007H\u0002¢\u0006\u0002\u0010GJM\u0010H\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\b0\u00072\u0010\u0010\u0016\u001a\f\u0012\u0006\u0012\u0004\u0018\u00010\b\u0018\u00010\u00072\u0006\u0010$\u001a\u00020\u000b2\u0006\u0010;\u001a\u00020\u000b2\u0014\u0010I\u001a\u0010\u0012\f\u0012\n\u0012\u0006\u0012\u0004\u0018\u00010\b0\u00070CH\u0002¢\u0006\u0002\u0010JJ\u001d\u00103\u001a\u0002062\u0006\u0010K\u001a\u00020\u000b2\u0006\u00100\u001a\u00028\u0000H\u0016¢\u0006\u0002\u0010LJ/\u0010M\u001a\u0002062\u0010\u0010\u0016\u001a\f\u0012\u0006\u0012\u0004\u0018\u00010\b\u0018\u00010\u00072\u0006\u0010K\u001a\u00020\u000b2\u0006\u00100\u001a\u00028\u0000H\u0002¢\u0006\u0002\u0010NJG\u0010O\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\b0\u00072\u000e\u0010\u0016\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\b0\u00072\u0006\u0010;\u001a\u00020\u000b2\u0006\u0010K\u001a\u00020\u000b2\b\u00100\u001a\u0004\u0018\u00010\b2\u0006\u0010P\u001a\u00020QH\u0002¢\u0006\u0002\u0010RJ\u001e\u0010=\u001a\u00020'2\u0006\u0010K\u001a\u00020\u000b2\f\u0010>\u001a\b\u0012\u0004\u0012\u00028\u00000?H\u0016J[\u0010O\u001a\u0002062\f\u0010>\u001a\b\u0012\u0004\u0012\u00028\u00000?2\u0006\u0010K\u001a\u00020\u000b2\u0006\u0010S\u001a\u00020\u000b2\u0016\u0010F\u001a\u0012\u0012\u000e\u0012\f\u0012\u0006\u0012\u0004\u0018\u00010\b\u0018\u00010\u00070\u00072\u0006\u0010T\u001a\u00020\u000b2\u000e\u0010U\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\b0\u0007H\u0002¢\u0006\u0002\u0010VJU\u0010W\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\b0\u00072\u0006\u0010X\u001a\u00020\u000b2\u0006\u0010S\u001a\u00020\u000b2\u0016\u0010F\u001a\u0012\u0012\u000e\u0012\f\u0012\u0006\u0012\u0004\u0018\u00010\b\u0018\u00010\u00070\u00072\u0006\u0010T\u001a\u00020\u000b2\u000e\u0010U\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\b0\u0007H\u0002¢\u0006\u0002\u0010YJk\u0010Z\u001a\u0002062\f\u0010>\u001a\b\u0012\u0004\u0012\u00028\u00000?2\u0006\u0010K\u001a\u00020\u000b2\u000e\u0010[\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\b0\u00072\u0006\u0010\\\u001a\u00020\u000b2\u0016\u0010F\u001a\u0012\u0012\u000e\u0012\f\u0012\u0006\u0012\u0004\u0018\u00010\b\u0018\u00010\u00070\u00072\u0006\u0010T\u001a\u00020\u000b2\u000e\u0010U\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\b0\u0007H\u0002¢\u0006\u0002\u0010]J\u0016\u0010^\u001a\u00028\u00002\u0006\u0010K\u001a\u00020\u000bH\u0096\u0002¢\u0006\u0002\u0010_J\u001d\u0010`\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\b0\u00072\u0006\u0010K\u001a\u00020\u000bH\u0002¢\u0006\u0002\u0010aJ\u0015\u0010b\u001a\u00028\u00002\u0006\u0010K\u001a\u00020\u000bH\u0016¢\u0006\u0002\u0010_J9\u0010c\u001a\u0004\u0018\u00010\b2\u0010\u0010\u0016\u001a\f\u0012\u0006\u0012\u0004\u0018\u00010\b\u0018\u00010\u00072\u0006\u0010$\u001a\u00020\u000b2\u0006\u0010;\u001a\u00020\u000b2\u0006\u0010K\u001a\u00020\u000bH\u0002¢\u0006\u0002\u0010dJ=\u0010e\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\b0\u00072\u000e\u0010\u0016\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\b0\u00072\u0006\u0010;\u001a\u00020\u000b2\u0006\u0010K\u001a\u00020\u000b2\u0006\u0010f\u001a\u00020QH\u0002¢\u0006\u0002\u0010gJ/\u0010h\u001a\u0002062\u0010\u0010\u0016\u001a\f\u0012\u0006\u0012\u0004\u0018\u00010\b\u0018\u00010\u00072\u0006\u0010$\u001a\u00020\u000b2\u0006\u0010;\u001a\u00020\u000bH\u0002¢\u0006\u0002\u0010iJ?\u0010j\u001a\f\u0012\u0006\u0012\u0004\u0018\u00010\b\u0018\u00010\u00072\u000e\u0010\u0016\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\b0\u00072\u0006\u0010;\u001a\u00020\u000b2\u0006\u0010$\u001a\u00020\u000b2\u0006\u0010f\u001a\u00020QH\u0002¢\u0006\u0002\u0010gJ\u0016\u0010k\u001a\u00020'2\f\u0010>\u001a\b\u0012\u0004\u0012\u00028\u00000?H\u0016J\u001a\u0010l\u001a\u00020'2\u0012\u0010m\u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00020'0nJ\u001c\u0010k\u001a\u00020'2\u0012\u0010m\u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00020'0nH\u0002J/\u0010o\u001a\f\u0012\u0006\u0012\u0004\u0018\u00010\b\u0018\u00010\u00072\u000e\u0010\u0016\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\b0\u00072\u0006\u0010\u001f\u001a\u00020\u000bH\u0002¢\u0006\u0002\u0010.J5\u0010p\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\b0\u00072\u000e\u0010\u0016\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\b0\u00072\u0006\u0010K\u001a\u00020\u000b2\u0006\u0010;\u001a\u00020\u000bH\u0002¢\u0006\u0002\u0010qJ,\u0010r\u001a\u00020\u000b2\u0012\u0010m\u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00020'0n2\u0006\u0010%\u001a\u00020\u000b2\u0006\u0010s\u001a\u00020QH\u0002JA\u0010k\u001a\u00020\u000b2\u0012\u0010m\u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00020'0n2\u000e\u0010(\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\b0\u00072\u0006\u0010t\u001a\u00020\u000b2\u0006\u0010s\u001a\u00020QH\u0002¢\u0006\u0002\u0010uJu\u0010v\u001a\u00020\u000b2\u0012\u0010m\u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00020'0n2\u000e\u0010(\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\b0\u00072\u0006\u0010t\u001a\u00020\u000b2\u0006\u0010w\u001a\u00020\u000b2\u0006\u0010s\u001a\u00020Q2\u0014\u0010x\u001a\u0010\u0012\f\u0012\n\u0012\u0006\u0012\u0004\u0018\u00010\b0\u00070y2\u0014\u0010F\u001a\u0010\u0012\f\u0012\n\u0012\u0006\u0012\u0004\u0018\u00010\b0\u00070yH\u0002¢\u0006\u0002\u0010zJ\u001e\u0010{\u001a\u00028\u00002\u0006\u0010K\u001a\u00020\u000b2\u0006\u00100\u001a\u00028\u0000H\u0096\u0002¢\u0006\u0002\u0010|JE\u0010}\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\b0\u00072\u000e\u0010\u0016\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\b0\u00072\u0006\u0010;\u001a\u00020\u000b2\u0006\u0010K\u001a\u00020\u000b2\u0006\u0010~\u001a\u00028\u00002\u0006\u0010\u007f\u001a\u00020QH\u0002¢\u0006\u0002\u0010RJ\u0011\u0010\u0080\u0001\u001a\t\u0012\u0004\u0012\u00028\u00000\u0081\u0001H\u0096\u0002J\u0010\u0010\u0082\u0001\u001a\t\u0012\u0004\u0012\u00028\u00000\u0083\u0001H\u0016J\u0018\u0010\u0082\u0001\u001a\t\u0012\u0004\u0012\u00028\u00000\u0083\u00012\u0006\u0010K\u001a\u00020\u000bH\u0016J \u0010\u0084\u0001\u001a\u0011\u0012\f\u0012\n\u0012\u0006\u0012\u0004\u0018\u00010\b0\u00070\u0085\u00012\u0006\u0010K\u001a\u00020\u000bH\u0002R\u001a\u0010\n\u001a\u00020\u000bX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u000e\u0010\u000f\"\u0004\b\u0010\u0010\u0011R\u0016\u0010\u0012\u001a\n\u0012\u0004\u0012\u00028\u0000\u0018\u00010\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\u0014X\u0082\u000e¢\u0006\u0002\n\u0000R:\u0010\u0016\u001a\f\u0012\u0006\u0012\u0004\u0018\u00010\b\u0018\u00010\u00072\u0010\u0010\u0015\u001a\f\u0012\u0006\u0012\u0004\u0018\u00010\b\u0018\u00010\u0007@BX\u0080\u000e¢\u0006\u0010\n\u0002\u0010\u001b\u001a\u0004\b\u0017\u0010\u0018\"\u0004\b\u0019\u0010\u001aR6\u0010\u001c\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\b0\u00072\u000e\u0010\u0015\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\b0\u0007@BX\u0080\u000e¢\u0006\u0010\n\u0002\u0010\u001b\u001a\u0004\b\u001d\u0010\u0018\"\u0004\b\u001e\u0010\u001aR\u001e\u0010\u001f\u001a\u00020\u000b2\u0006\u0010\u0015\u001a\u00020\u000b@RX\u0096\u000e¢\u0006\b\n\u0000\u001a\u0004\b \u0010\u000f¨\u0006\u0086\u0001"}, d2 = {"Lkotlinx/collections/immutable/implementations/immutableList/PersistentVectorBuilder;", ExifInterface.LONGITUDE_EAST, "Lkotlin/collections/AbstractMutableList;", "Lkotlinx/collections/immutable/PersistentList$Builder;", "vector", "Lkotlinx/collections/immutable/PersistentList;", "vectorRoot", "", "", "vectorTail", "rootShift", "", "<init>", "(Lkotlinx/collections/immutable/PersistentList;[Ljava/lang/Object;[Ljava/lang/Object;I)V", "getRootShift$kotlinx_collections_immutable", "()I", "setRootShift$kotlinx_collections_immutable", "(I)V", "builtVector", "ownership", "Lkotlinx/collections/immutable/internal/MutabilityOwnership;", "value", "root", "getRoot$kotlinx_collections_immutable", "()[Ljava/lang/Object;", "setRoot", "([Ljava/lang/Object;)V", "[Ljava/lang/Object;", "tail", "getTail$kotlinx_collections_immutable", "setTail", "size", "getSize", "getModCount", "getModCount$kotlinx_collections_immutable", "build", "rootSize", "tailSize", "isMutable", "", "buffer", "([Ljava/lang/Object;)Z", "makeMutable", "([Ljava/lang/Object;)[Ljava/lang/Object;", "makeMutableShiftingRight", "distance", "([Ljava/lang/Object;I)[Ljava/lang/Object;", "mutableBufferWith", "element", "(Ljava/lang/Object;)[Ljava/lang/Object;", "mutableBuffer", "add", "(Ljava/lang/Object;)Z", "pushFilledTail", "", "filledTail", "newTail", "([Ljava/lang/Object;[Ljava/lang/Object;[Ljava/lang/Object;)V", "pushTail", "shift", "([Ljava/lang/Object;[Ljava/lang/Object;I)[Ljava/lang/Object;", "addAll", "elements", "", "copyToBuffer", "bufferIndex", "sourceIterator", "", "([Ljava/lang/Object;ILjava/util/Iterator;)[Ljava/lang/Object;", "pushBuffersIncreasingHeightIfNeeded", "buffers", "([Ljava/lang/Object;I[[Ljava/lang/Object;)[Ljava/lang/Object;", "pushBuffers", "buffersIterator", "([Ljava/lang/Object;IILjava/util/Iterator;)[Ljava/lang/Object;", FirebaseAnalytics.Param.INDEX, "(ILjava/lang/Object;)V", "insertIntoTail", "([Ljava/lang/Object;ILjava/lang/Object;)V", "insertIntoRoot", "elementCarry", "Lkotlinx/collections/immutable/implementations/immutableList/ObjectRef;", "([Ljava/lang/Object;IILjava/lang/Object;Lkotlinx/collections/immutable/implementations/immutableList/ObjectRef;)[Ljava/lang/Object;", "rightShift", "nullBuffers", "nextBuffer", "(Ljava/util/Collection;II[[Ljava/lang/Object;I[Ljava/lang/Object;)V", "shiftLeafBuffers", "startLeafIndex", "(II[[Ljava/lang/Object;I[Ljava/lang/Object;)[Ljava/lang/Object;", "splitToBuffers", "startBuffer", "startBufferSize", "(Ljava/util/Collection;I[Ljava/lang/Object;I[[Ljava/lang/Object;I[Ljava/lang/Object;)V", "get", "(I)Ljava/lang/Object;", "bufferFor", "(I)[Ljava/lang/Object;", "removeAt", "removeFromTailAt", "([Ljava/lang/Object;III)Ljava/lang/Object;", "removeFromRootAt", "tailCarry", "([Ljava/lang/Object;IILkotlinx/collections/immutable/implementations/immutableList/ObjectRef;)[Ljava/lang/Object;", "pullLastBufferFromRoot", "([Ljava/lang/Object;II)V", "pullLastBuffer", "removeAll", "removeAllWithPredicate", "predicate", "Lkotlin/Function1;", "retainFirst", "nullifyAfter", "([Ljava/lang/Object;II)[Ljava/lang/Object;", "removeAllFromTail", "bufferRef", "bufferSize", "(Lkotlin/jvm/functions/Function1;[Ljava/lang/Object;ILkotlinx/collections/immutable/implementations/immutableList/ObjectRef;)I", "recyclableRemoveAll", "toBufferSize", "recyclableBuffers", "", "(Lkotlin/jvm/functions/Function1;[Ljava/lang/Object;IILkotlinx/collections/immutable/implementations/immutableList/ObjectRef;Ljava/util/List;Ljava/util/List;)I", "set", "(ILjava/lang/Object;)Ljava/lang/Object;", "setInRoot", "e", "oldElementCarry", "iterator", "", "listIterator", "", "leafBufferIterator", "", "kotlinx-collections-immutable"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class PersistentVectorBuilder<E> extends AbstractMutableList<E> implements PersistentList.Builder<E> {
     private PersistentList<? extends E> builtVector;
     private MutabilityOwnership ownership;
@@ -71,7 +69,7 @@ public final class PersistentVectorBuilder<E> extends AbstractMutableList<E> imp
         }
     }
 
-    @Override // kotlin.collections.AbstractMutableList
+    @Override
     public int getSize() {
         return this.size;
     }
@@ -80,7 +78,7 @@ public final class PersistentVectorBuilder<E> extends AbstractMutableList<E> imp
         return this.modCount;
     }
 
-    @Override // kotlinx.collections.immutable.PersistentCollection.Builder
+    @Override
     public PersistentList<E> build() {
         PersistentVector persistentVector = this.builtVector;
         if (persistentVector == null) {
@@ -149,7 +147,7 @@ public final class PersistentVectorBuilder<E> extends AbstractMutableList<E> imp
         return objArr;
     }
 
-    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override
     public boolean add(E e) {
         this.modCount++;
         int tailSize = tailSize();
@@ -194,7 +192,7 @@ public final class PersistentVectorBuilder<E> extends AbstractMutableList<E> imp
         return makeMutable;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override
     public boolean addAll(Collection<? extends E> elements) {
         Intrinsics.checkNotNullParameter(elements, "elements");
         if (elements.isEmpty()) {
@@ -271,8 +269,7 @@ public final class PersistentVectorBuilder<E> extends AbstractMutableList<E> imp
         throw new IllegalStateException("Check failed.");
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // kotlin.collections.AbstractMutableList, java.util.AbstractList, java.util.List
+    @Override
     public void add(int i, E e) {
         ListImplementation.checkPositionIndex$kotlinx_collections_immutable(i, size());
         if (i == size()) {
@@ -334,7 +331,7 @@ public final class PersistentVectorBuilder<E> extends AbstractMutableList<E> imp
         return makeMutable;
     }
 
-    @Override // java.util.AbstractList, java.util.List
+    @Override
     public boolean addAll(int i, Collection<? extends E> elements) {
         PersistentVectorBuilder<E> persistentVectorBuilder;
         Collection<? extends E> collection;
@@ -352,7 +349,7 @@ public final class PersistentVectorBuilder<E> extends AbstractMutableList<E> imp
         int i2 = (i >> 5) << 5;
         int size = (((size() - i2) + elements.size()) - 1) / 32;
         if (size == 0) {
-            CommonFunctionsKt.m11495assert(i >= rootSize());
+            CommonFunctionsKt.m11496assert(i >= rootSize());
             int i3 = i & 31;
             Object[] objArr2 = this.tail;
             Object[] copyInto2 = ArraysKt.copyInto(objArr2, makeMutable(objArr2), (((i + elements.size()) - 1) & 31) + 1, i3, tailSize());
@@ -466,7 +463,7 @@ public final class PersistentVectorBuilder<E> extends AbstractMutableList<E> imp
         copyToBuffer(objArr3, 0, it);
     }
 
-    @Override // java.util.AbstractList, java.util.List
+    @Override
     public E get(int i) {
         ListImplementation.checkElementIndex$kotlinx_collections_immutable(i, size());
         return (E) bufferFor(i)[i & 31];
@@ -486,7 +483,7 @@ public final class PersistentVectorBuilder<E> extends AbstractMutableList<E> imp
         return objArr;
     }
 
-    @Override // kotlin.collections.AbstractMutableList
+    @Override
     public E removeAt(int i) {
         ListImplementation.checkElementIndex$kotlinx_collections_immutable(i, size());
         this.modCount++;
@@ -503,7 +500,7 @@ public final class PersistentVectorBuilder<E> extends AbstractMutableList<E> imp
 
     private final Object removeFromTailAt(Object[] objArr, int i, int i2, int i3) {
         int size = size() - i;
-        CommonFunctionsKt.m11495assert(i3 < size);
+        CommonFunctionsKt.m11496assert(i3 < size);
         Object[] objArr2 = this.tail;
         if (size == 1) {
             Object obj = objArr2[0];
@@ -597,14 +594,14 @@ public final class PersistentVectorBuilder<E> extends AbstractMutableList<E> imp
         return makeMutable;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override
     public boolean removeAll(final Collection<?> elements) {
         Intrinsics.checkNotNullParameter(elements, "elements");
         if (elements.isEmpty()) {
             return false;
         }
-        return removeAllWithPredicate(new Function1() { // from class: kotlinx.collections.immutable.implementations.immutableList.PersistentVectorBuilder$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        return removeAllWithPredicate(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 boolean contains;
                 contains = elements.contains(obj);
@@ -634,7 +631,7 @@ public final class PersistentVectorBuilder<E> extends AbstractMutableList<E> imp
             i = removeAll(function1, leafBufferIterator.next(), 32, objectRef);
         }
         if (i == 32) {
-            CommonFunctionsKt.m11495assert(!leafBufferIterator.hasNext());
+            CommonFunctionsKt.m11496assert(!leafBufferIterator.hasNext());
             int removeAllFromTail = removeAllFromTail(function1, tailSize, objectRef);
             if (removeAllFromTail == 0) {
                 pullLastBufferFromRoot(this.root, size(), this.rootShift);
@@ -720,7 +717,7 @@ public final class PersistentVectorBuilder<E> extends AbstractMutableList<E> imp
     private final int removeAllFromTail(Function1<? super E, Boolean> function1, int i, ObjectRef objectRef) {
         int removeAll = removeAll(function1, this.tail, i, objectRef);
         if (removeAll == i) {
-            CommonFunctionsKt.m11495assert(objectRef.getValue() == this.tail);
+            CommonFunctionsKt.m11496assert(objectRef.getValue() == this.tail);
             return i;
         }
         Object value = objectRef.getValue();
@@ -785,7 +782,7 @@ public final class PersistentVectorBuilder<E> extends AbstractMutableList<E> imp
         return i2;
     }
 
-    @Override // kotlin.collections.AbstractMutableList, java.util.AbstractList, java.util.List
+    @Override
     public E set(int i, E e) {
         ListImplementation.checkElementIndex$kotlinx_collections_immutable(i, size());
         if (rootSize() <= i) {
@@ -823,17 +820,17 @@ public final class PersistentVectorBuilder<E> extends AbstractMutableList<E> imp
         return makeMutable;
     }
 
-    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
+    @Override
     public Iterator<E> iterator() {
         return listIterator();
     }
 
-    @Override // java.util.AbstractList, java.util.List
+    @Override
     public ListIterator<E> listIterator() {
         return listIterator(0);
     }
 
-    @Override // java.util.AbstractList, java.util.List
+    @Override
     public ListIterator<E> listIterator(int i) {
         ListImplementation.checkPositionIndex$kotlinx_collections_immutable(i, size());
         return new PersistentVectorMutableIterator(this, i);

@@ -19,11 +19,8 @@ import com.adjust.sdk.scheduler.SingleThreadCachedScheduler;
 import com.adjust.sdk.scheduler.ThreadExecutor;
 import com.google.common.net.HttpHeaders;
 import com.miami.game.core.firebase.notification.NotificationIntentExtras;
-import java.io.BufferedReader;
 import java.io.DataOutputStream;
 import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
 import java.io.UnsupportedEncodingException;
 import java.net.MalformedURLException;
 import java.net.ProtocolException;
@@ -38,7 +35,6 @@ import javax.net.ssl.HttpsURLConnection;
 import javax.net.ssl.SSLHandshakeException;
 import org.json.JSONException;
 import org.json.JSONObject;
-/* loaded from: classes3.dex */
 public class ActivityPackageSender implements IActivityPackageSender {
     private String basePath;
     private String clientSdk;
@@ -251,7 +247,6 @@ public class ActivityPackageSender implements IActivityPackageSender {
         return AdjustSigner.sign(hashMap, hashMap2, this.context, this.logger);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     private void tryToGetResponse(ResponseData responseData) {
         ActivityPackageSender activityPackageSender;
         String extractAuthorizationHeader;
@@ -481,84 +476,117 @@ public class ActivityPackageSender implements IActivityPackageSender {
         return str;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:16:0x0046, code lost:
-        if (r7 == null) goto L12;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public Integer readConnectionResponse(HttpsURLConnection httpsURLConnection, ResponseData responseData) {
-        InputStream inputStream;
-        StringBuilder sb = new StringBuilder();
-        Integer num = null;
-        try {
-            try {
-                httpsURLConnection.connect();
-                int responseCode = httpsURLConnection.getResponseCode();
-                num = Integer.valueOf(responseCode);
-                if (responseCode >= 400) {
-                    inputStream = httpsURLConnection.getErrorStream();
-                } else {
-                    inputStream = httpsURLConnection.getInputStream();
-                }
-                BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(inputStream));
-                while (true) {
-                    String readLine = bufferedReader.readLine();
-                    if (readLine == null) {
-                        break;
-                    }
-                    sb.append(readLine);
-                }
-            } catch (IOException e) {
-                this.logger.error(errorMessage(e, "Connecting and reading response", responseData.activityPackage), new Object[0]);
-            }
-            httpsURLConnection.disconnect();
-            if (sb.length() == 0) {
-                this.logger.error("Empty response string buffer", new Object[0]);
-                return num;
-            }
-            int intValue = num.intValue();
-            ILogger iLogger = this.logger;
-            if (intValue == 429) {
-                iLogger.error("Too frequent requests to the endpoint (429)", new Object[0]);
-                return num;
-            }
-            String sb2 = sb.toString();
-            iLogger.debug("Response string: %s", sb2);
-            parseResponse(responseData, sb2);
-            if (responseData.controlParams != null) {
-                SharedPreferencesManager.getDefaultInstance(this.context).saveControlParams(responseData.controlParams);
-            }
-            String str = responseData.message;
-            if (str != null) {
-                int intValue2 = num.intValue();
-                ILogger iLogger2 = this.logger;
-                if (intValue2 == 200) {
-                    iLogger2.info("Response message: %s", str);
-                } else {
-                    iLogger2.error("Response message: %s", str);
-                }
-            }
-            return num;
-        } catch (Throwable th) {
-            if (httpsURLConnection != null) {
-                httpsURLConnection.disconnect();
-            }
-            throw th;
-        }
+    public java.lang.Integer readConnectionResponse(javax.net.ssl.HttpsURLConnection r7, com.adjust.sdk.ResponseData r8) {
+        /*
+            r6 = this;
+            java.lang.StringBuilder r0 = new java.lang.StringBuilder
+            r0.<init>()
+            r1 = 0
+            r2 = 0
+            r7.connect()     // Catch: java.lang.Throwable -> L33 java.io.IOException -> L36
+            int r3 = r7.getResponseCode()     // Catch: java.lang.Throwable -> L33 java.io.IOException -> L36
+            java.lang.Integer r2 = java.lang.Integer.valueOf(r3)     // Catch: java.lang.Throwable -> L33 java.io.IOException -> L36
+            r4 = 400(0x190, float:5.6E-43)
+            if (r3 < r4) goto L1b
+            java.io.InputStream r3 = r7.getErrorStream()     // Catch: java.lang.Throwable -> L33 java.io.IOException -> L36
+            goto L1f
+        L1b:
+            java.io.InputStream r3 = r7.getInputStream()     // Catch: java.lang.Throwable -> L33 java.io.IOException -> L36
+        L1f:
+            java.io.InputStreamReader r4 = new java.io.InputStreamReader     // Catch: java.lang.Throwable -> L33 java.io.IOException -> L36
+            r4.<init>(r3)     // Catch: java.lang.Throwable -> L33 java.io.IOException -> L36
+            java.io.BufferedReader r3 = new java.io.BufferedReader     // Catch: java.lang.Throwable -> L33 java.io.IOException -> L36
+            r3.<init>(r4)     // Catch: java.lang.Throwable -> L33 java.io.IOException -> L36
+        L29:
+            java.lang.String r4 = r3.readLine()     // Catch: java.lang.Throwable -> L33 java.io.IOException -> L36
+            if (r4 == 0) goto L48
+            r0.append(r4)     // Catch: java.lang.Throwable -> L33 java.io.IOException -> L36
+            goto L29
+        L33:
+            r6 = move-exception
+            goto Lad
+        L36:
+            r3 = move-exception
+            java.lang.String r4 = "Connecting and reading response"
+            com.adjust.sdk.ActivityPackage r5 = r8.activityPackage     // Catch: java.lang.Throwable -> L33
+            java.lang.String r3 = r6.errorMessage(r3, r4, r5)     // Catch: java.lang.Throwable -> L33
+            com.adjust.sdk.ILogger r4 = r6.logger     // Catch: java.lang.Throwable -> L33
+            java.lang.Object[] r5 = new java.lang.Object[r1]     // Catch: java.lang.Throwable -> L33
+            r4.error(r3, r5)     // Catch: java.lang.Throwable -> L33
+            if (r7 == 0) goto L4b
+        L48:
+            r7.disconnect()
+        L4b:
+            int r7 = r0.length()
+            if (r7 != 0) goto L5b
+            com.adjust.sdk.ILogger r6 = r6.logger
+            java.lang.Object[] r7 = new java.lang.Object[r1]
+            java.lang.String r8 = "Empty response string buffer"
+            r6.error(r8, r7)
+            return r2
+        L5b:
+            int r7 = r2.intValue()
+            com.adjust.sdk.ILogger r3 = r6.logger
+            r4 = 429(0x1ad, float:6.01E-43)
+            if (r7 != r4) goto L6d
+            java.lang.Object[] r6 = new java.lang.Object[r1]
+            java.lang.String r7 = "Too frequent requests to the endpoint (429)"
+            r3.error(r7, r6)
+            return r2
+        L6d:
+            java.lang.String r7 = r0.toString()
+            java.lang.Object[] r0 = new java.lang.Object[]{r7}
+            java.lang.String r1 = "Response string: %s"
+            r3.debug(r1, r0)
+            r6.parseResponse(r8, r7)
+            org.json.JSONObject r7 = r8.controlParams
+            if (r7 == 0) goto L8c
+            android.content.Context r7 = r6.context
+            com.adjust.sdk.SharedPreferencesManager r7 = com.adjust.sdk.SharedPreferencesManager.getDefaultInstance(r7)
+            org.json.JSONObject r0 = r8.controlParams
+            r7.saveControlParams(r0)
+        L8c:
+            java.lang.String r7 = r8.message
+            if (r7 != 0) goto L91
+            goto Lac
+        L91:
+            int r8 = r2.intValue()
+            com.adjust.sdk.ILogger r6 = r6.logger
+            java.lang.String r0 = "Response message: %s"
+            r1 = 200(0xc8, float:2.8E-43)
+            if (r8 != r1) goto La5
+            java.lang.Object[] r7 = new java.lang.Object[]{r7}
+            r6.info(r0, r7)
+            goto Lac
+        La5:
+            java.lang.Object[] r7 = new java.lang.Object[]{r7}
+            r6.error(r0, r7)
+        Lac:
+            return r2
+        Lad:
+            if (r7 == 0) goto Lb2
+            r7.disconnect()
+        Lb2:
+            throw r6
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.adjust.sdk.network.ActivityPackageSender.readConnectionResponse(javax.net.ssl.HttpsURLConnection, com.adjust.sdk.ResponseData):java.lang.Integer");
     }
 
-    @Override // com.adjust.sdk.network.IActivityPackageSender
+    @Override
     public void sendActivityPackage(final ActivityPackage activityPackage, final Map<String, String> map, final IActivityPackageSender.ResponseDataCallbackSubscriber responseDataCallbackSubscriber) {
-        this.executor.submit(new Runnable() { // from class: com.adjust.sdk.network.ActivityPackageSender.1
-            @Override // java.lang.Runnable
+        this.executor.submit(new Runnable() {
+            @Override
             public final void run() {
                 responseDataCallbackSubscriber.onResponseDataCallback(ActivityPackageSender.this.sendActivityPackageSync(activityPackage, map));
             }
         });
     }
 
-    @Override // com.adjust.sdk.network.IActivityPackageSender
+    @Override
     public ResponseData sendActivityPackageSync(ActivityPackage activityPackage, Map<String, String> map) {
         ResponseData buildResponseData;
         do {

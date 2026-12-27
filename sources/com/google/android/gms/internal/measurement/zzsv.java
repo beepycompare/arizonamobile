@@ -5,8 +5,6 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.util.List;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzsv implements zzrt {
     private final zzafc zza;
     private zzro[] zzb;
@@ -19,8 +17,8 @@ public final class zzsv implements zzrt {
         return new zzsv(zzafcVar);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzrt
-    public final /* bridge */ /* synthetic */ Object zza(zzrs zzrsVar) throws IOException {
+    @Override
+    public final Object zza(zzrs zzrsVar) throws IOException {
         Uri zza = zzsu.zza(zzrsVar.zzb());
         List zzd = zzrsVar.zzd(zzrsVar.zza().zzj(zza));
         zzro[] zzroVarArr = this.zzb;

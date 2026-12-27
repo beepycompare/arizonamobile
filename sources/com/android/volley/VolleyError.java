@@ -1,5 +1,4 @@
 package com.android.volley;
-/* loaded from: classes3.dex */
 public class VolleyError extends Exception {
     public final NetworkResponse networkResponse;
     private long networkTimeMs;
@@ -27,8 +26,7 @@ public class VolleyError extends Exception {
         this.networkResponse = null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setNetworkTimeMs(long j) {
+    void setNetworkTimeMs(long j) {
         this.networkTimeMs = j;
     }
 

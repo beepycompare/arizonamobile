@@ -20,7 +20,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
 import java.util.concurrent.ExecutorService;
-/* loaded from: classes5.dex */
 public class Picasso {
     static final String TAG = "Picasso";
     final Cache cache;
@@ -38,8 +37,8 @@ public class Picasso {
     final Stats stats;
     final Map<Object, Action> targetToAction;
     final Map<ImageView, DeferredRequestCreator> targetToDeferredRequestCreator;
-    static final Handler HANDLER = new Handler(Looper.getMainLooper()) { // from class: com.squareup.picasso.Picasso.1
-        @Override // android.os.Handler
+    static final Handler HANDLER = new Handler(Looper.getMainLooper()) {
+        @Override
         public void handleMessage(Message message) {
             int i = message.what;
             if (i == 3) {
@@ -74,22 +73,19 @@ public class Picasso {
     };
     static volatile Picasso singleton = null;
 
-    /* loaded from: classes5.dex */
     public interface Listener {
         void onImageLoadFailed(Picasso picasso, Uri uri, Exception exc);
     }
 
-    /* loaded from: classes5.dex */
     public enum Priority {
         LOW,
         NORMAL,
         HIGH
     }
 
-    /* loaded from: classes5.dex */
     public interface RequestTransformer {
-        public static final RequestTransformer IDENTITY = new RequestTransformer() { // from class: com.squareup.picasso.Picasso.RequestTransformer.1
-            @Override // com.squareup.picasso.Picasso.RequestTransformer
+        public static final RequestTransformer IDENTITY = new RequestTransformer() {
+            @Override
             public Request transformRequest(Request request) {
                 return request;
             }
@@ -272,13 +268,11 @@ public class Picasso {
         this.shutdown = true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public List<RequestHandler> getRequestHandlers() {
+    List<RequestHandler> getRequestHandlers() {
         return this.requestHandlers;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Request transformRequest(Request request) {
+    Request transformRequest(Request request) {
         Request transformRequest = this.requestTransformer.transformRequest(request);
         if (transformRequest != null) {
             return transformRequest;
@@ -286,16 +280,14 @@ public class Picasso {
         throw new IllegalStateException("Request transformer " + this.requestTransformer.getClass().getCanonicalName() + " returned null for " + request);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void defer(ImageView imageView, DeferredRequestCreator deferredRequestCreator) {
+    void defer(ImageView imageView, DeferredRequestCreator deferredRequestCreator) {
         if (this.targetToDeferredRequestCreator.containsKey(imageView)) {
             cancelExistingRequest(imageView);
         }
         this.targetToDeferredRequestCreator.put(imageView, deferredRequestCreator);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void enqueueAndSubmit(Action action) {
+    void enqueueAndSubmit(Action action) {
         Object target = action.getTarget();
         if (target != null && this.targetToAction.get(target) != action) {
             cancelExistingRequest(target);
@@ -304,13 +296,11 @@ public class Picasso {
         submit(action);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void submit(Action action) {
+    void submit(Action action) {
         this.dispatcher.dispatchSubmit(action);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Bitmap quickMemoryCacheCheck(String str) {
+    Bitmap quickMemoryCacheCheck(String str) {
         Bitmap bitmap = this.cache.get(str);
         Stats stats = this.stats;
         if (bitmap != null) {
@@ -400,7 +390,6 @@ public class Picasso {
         }
     }
 
-    /* loaded from: classes5.dex */
     private static class CleanupThread extends Thread {
         private final Handler handler;
         private final ReferenceQueue<Object> referenceQueue;
@@ -412,7 +401,7 @@ public class Picasso {
             setName("Picasso-refQueue");
         }
 
-        @Override // java.lang.Thread, java.lang.Runnable
+        @Override
         public void run() {
             Process.setThreadPriority(10);
             while (true) {
@@ -429,8 +418,8 @@ public class Picasso {
                 } catch (InterruptedException unused) {
                     return;
                 } catch (Exception e) {
-                    this.handler.post(new Runnable() { // from class: com.squareup.picasso.Picasso.CleanupThread.1
-                        @Override // java.lang.Runnable
+                    this.handler.post(new Runnable() {
+                        @Override
                         public void run() {
                             throw new RuntimeException(e);
                         }
@@ -471,7 +460,6 @@ public class Picasso {
         }
     }
 
-    /* loaded from: classes5.dex */
     public static class Builder {
         private Cache cache;
         private final Context context;
@@ -597,12 +585,11 @@ public class Picasso {
         }
     }
 
-    /* loaded from: classes5.dex */
     public enum LoadedFrom {
         MEMORY(-16711936),
         DISK(-16776961),
         NETWORK(SupportMenu.CATEGORY_MASK);
-        
+
         final int debugColor;
 
         LoadedFrom(int i) {

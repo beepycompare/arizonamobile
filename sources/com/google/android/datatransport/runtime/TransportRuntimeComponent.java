@@ -12,16 +12,12 @@ import com.google.android.datatransport.runtime.time.TimeModule;
 import java.io.Closeable;
 import java.io.IOException;
 import javax.inject.Singleton;
-/* JADX INFO: Access modifiers changed from: package-private */
 @Singleton
 @Component(modules = {BackendRegistryModule.class, EventStoreModule.class, ExecutionModule.class, SchedulingModule.class, SchedulingConfigModule.class, TimeModule.class})
-/* loaded from: classes4.dex */
-public abstract class TransportRuntimeComponent implements Closeable {
+abstract class TransportRuntimeComponent implements Closeable {
 
-    /* JADX INFO: Access modifiers changed from: package-private */
     @Component.Builder
-    /* loaded from: classes4.dex */
-    public interface Builder {
+    interface Builder {
         TransportRuntimeComponent build();
 
         @BindsInstance
@@ -30,10 +26,12 @@ public abstract class TransportRuntimeComponent implements Closeable {
 
     abstract EventStore getEventStore();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract TransportRuntime getTransportRuntime();
+    abstract TransportRuntime getTransportRuntime();
 
-    @Override // java.io.Closeable, java.lang.AutoCloseable
+    TransportRuntimeComponent() {
+    }
+
+    @Override
     public void close() throws IOException {
         getEventStore().close();
     }

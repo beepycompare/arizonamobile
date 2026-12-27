@@ -14,14 +14,13 @@ import com.bumptech.glide.load.data.ExifOrientationStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
-/* loaded from: classes4.dex */
 public class ThumbFetcher implements DataFetcher<InputStream> {
     private static final String TAG = "MediaStoreThumbFetcher";
     private InputStream inputStream;
     private final Uri mediaStoreImageUri;
     private final ThumbnailStreamOpener opener;
 
-    @Override // com.bumptech.glide.load.data.DataFetcher
+    @Override
     public void cancel() {
     }
 
@@ -42,7 +41,7 @@ public class ThumbFetcher implements DataFetcher<InputStream> {
         this.opener = thumbnailStreamOpener;
     }
 
-    @Override // com.bumptech.glide.load.data.DataFetcher
+    @Override
     public void loadData(Priority priority, DataFetcher.DataCallback<? super InputStream> dataCallback) {
         try {
             InputStream openThumbInputStream = openThumbInputStream();
@@ -62,7 +61,7 @@ public class ThumbFetcher implements DataFetcher<InputStream> {
         return orientation != -1 ? new ExifOrientationStream(open, orientation) : open;
     }
 
-    @Override // com.bumptech.glide.load.data.DataFetcher
+    @Override
     public void cleanup() {
         InputStream inputStream = this.inputStream;
         if (inputStream != null) {
@@ -73,17 +72,16 @@ public class ThumbFetcher implements DataFetcher<InputStream> {
         }
     }
 
-    @Override // com.bumptech.glide.load.data.DataFetcher
+    @Override
     public Class<InputStream> getDataClass() {
         return InputStream.class;
     }
 
-    @Override // com.bumptech.glide.load.data.DataFetcher
+    @Override
     public DataSource getDataSource() {
         return DataSource.LOCAL;
     }
 
-    /* loaded from: classes4.dex */
     static class VideoThumbnailQuery implements ThumbnailQuery {
         private static final String[] PATH_PROJECTION = {"_data"};
         private static final String PATH_SELECTION = "kind = 1 AND video_id = ?";
@@ -93,13 +91,12 @@ public class ThumbFetcher implements DataFetcher<InputStream> {
             this.contentResolver = contentResolver;
         }
 
-        @Override // com.bumptech.glide.load.data.mediastore.ThumbnailQuery
+        @Override
         public Cursor query(Uri uri) {
             return this.contentResolver.query(MediaStore.Video.Thumbnails.EXTERNAL_CONTENT_URI, PATH_PROJECTION, PATH_SELECTION, new String[]{uri.getLastPathSegment()}, null);
         }
     }
 
-    /* loaded from: classes4.dex */
     static class ImageThumbnailQuery implements ThumbnailQuery {
         private static final String[] PATH_PROJECTION = {"_data"};
         private static final String PATH_SELECTION = "kind = 1 AND image_id = ?";
@@ -109,7 +106,7 @@ public class ThumbFetcher implements DataFetcher<InputStream> {
             this.contentResolver = contentResolver;
         }
 
-        @Override // com.bumptech.glide.load.data.mediastore.ThumbnailQuery
+        @Override
         public Cursor query(Uri uri) {
             return this.contentResolver.query(MediaStore.Images.Thumbnails.EXTERNAL_CONTENT_URI, PATH_PROJECTION, PATH_SELECTION, new String[]{uri.getLastPathSegment()}, null);
         }

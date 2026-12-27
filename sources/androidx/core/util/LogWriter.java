@@ -3,7 +3,6 @@ package androidx.core.util;
 import android.util.Log;
 import java.io.Writer;
 @Deprecated
-/* loaded from: classes2.dex */
 public class LogWriter extends Writer {
     private StringBuilder mBuilder = new StringBuilder(128);
     private final String mTag;
@@ -12,17 +11,17 @@ public class LogWriter extends Writer {
         this.mTag = str;
     }
 
-    @Override // java.io.Writer, java.io.Closeable, java.lang.AutoCloseable
+    @Override
     public void close() {
         flushBuilder();
     }
 
-    @Override // java.io.Writer, java.io.Flushable
+    @Override
     public void flush() {
         flushBuilder();
     }
 
-    @Override // java.io.Writer
+    @Override
     public void write(char[] cArr, int i, int i2) {
         for (int i3 = 0; i3 < i2; i3++) {
             char c = cArr[i + i3];

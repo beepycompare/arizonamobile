@@ -4,9 +4,8 @@ import android.graphics.Point;
 import android.util.DisplayMetrics;
 import android.view.Display;
 import io.appmetrica.analytics.coreapi.internal.backport.FunctionWithThrowable;
-/* loaded from: classes3.dex */
 public final class Aj implements FunctionWithThrowable {
-    @Override // io.appmetrica.analytics.coreapi.internal.backport.FunctionWithThrowable
+    @Override
     public final Object apply(Object obj) {
         DisplayMetrics displayMetrics = new DisplayMetrics();
         ((Display) obj).getRealMetrics(displayMetrics);

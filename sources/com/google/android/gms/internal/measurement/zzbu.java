@@ -2,8 +2,6 @@ package com.google.android.gms.internal.measurement;
 
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzbu {
     private static volatile zzbu zza;
     private final List zzb = new CopyOnWriteArrayList();

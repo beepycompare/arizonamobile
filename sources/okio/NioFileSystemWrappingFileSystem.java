@@ -25,9 +25,7 @@ import kotlin.io.path.PathsKt;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.Reflection;
 import okio.Path;
-/* compiled from: NioFileSystemWrappingFileSystem.kt */
 @Metadata(d1 = {"\u0000V\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0006\n\u0002\u0010\u000e\n\u0000\b\u0000\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\f\u0010\u0006\u001a\u00020\u0007*\u00020\bH\u0002J\u0010\u0010\t\u001a\u00020\b2\u0006\u0010\n\u001a\u00020\bH\u0016J\u0012\u0010\u000b\u001a\u0004\u0018\u00010\f2\u0006\u0010\n\u001a\u00020\bH\u0016J\u0016\u0010\r\u001a\b\u0012\u0004\u0012\u00020\b0\u000e2\u0006\u0010\u000f\u001a\u00020\bH\u0016J\u0018\u0010\u0010\u001a\n\u0012\u0004\u0012\u00020\b\u0018\u00010\u000e2\u0006\u0010\u000f\u001a\u00020\bH\u0016J \u0010\r\u001a\n\u0012\u0004\u0012\u00020\b\u0018\u00010\u000e2\u0006\u0010\u000f\u001a\u00020\b2\u0006\u0010\u0011\u001a\u00020\u0012H\u0002J\u0010\u0010\u0013\u001a\u00020\u00142\u0006\u0010\u0015\u001a\u00020\bH\u0016J \u0010\u0016\u001a\u00020\u00142\u0006\u0010\u0015\u001a\u00020\b2\u0006\u0010\u0017\u001a\u00020\u00122\u0006\u0010\u0018\u001a\u00020\u0012H\u0016J\u0010\u0010\u0019\u001a\u00020\u001a2\u0006\u0010\u0015\u001a\u00020\bH\u0016J\u0018\u0010\u001b\u001a\u00020\u001c2\u0006\u0010\u0015\u001a\u00020\b2\u0006\u0010\u0017\u001a\u00020\u0012H\u0016J\u0018\u0010\u001d\u001a\u00020\u001c2\u0006\u0010\u0015\u001a\u00020\b2\u0006\u0010\u0018\u001a\u00020\u0012H\u0016J\u0018\u0010\u001e\u001a\u00020\u001f2\u0006\u0010\u000f\u001a\u00020\b2\u0006\u0010\u0017\u001a\u00020\u0012H\u0016J\u0018\u0010 \u001a\u00020\u001f2\u0006\u0010\u0019\u001a\u00020\b2\u0006\u0010!\u001a\u00020\bH\u0016J\u0018\u0010\"\u001a\u00020\u001f2\u0006\u0010\n\u001a\u00020\b2\u0006\u0010\u0018\u001a\u00020\u0012H\u0016J\u0018\u0010#\u001a\u00020\u001f2\u0006\u0010\u0019\u001a\u00020\b2\u0006\u0010!\u001a\u00020\bH\u0016J\b\u0010$\u001a\u00020\u001fH\u0016J\b\u0010%\u001a\u00020&H\u0016R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006'"}, d2 = {"Lokio/NioFileSystemWrappingFileSystem;", "Lokio/NioSystemFileSystem;", "nioFileSystem", "Ljava/nio/file/FileSystem;", "<init>", "(Ljava/nio/file/FileSystem;)V", "resolve", "Ljava/nio/file/Path;", "Lokio/Path;", "canonicalize", "path", "metadataOrNull", "Lokio/FileMetadata;", "list", "", "dir", "listOrNull", "throwOnFailure", "", "openReadOnly", "Lokio/FileHandle;", UtilsKt.SCHEME_FILE, "openReadWrite", "mustCreate", "mustExist", "source", "Lokio/Source;", "sink", "Lokio/Sink;", "appendingSink", "createDirectory", "", "atomicMove", TypedValues.AttributesType.S_TARGET, "delete", "createSymlink", "close", "toString", "", "okio"}, k = 1, mv = {2, 2, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class NioFileSystemWrappingFileSystem extends NioSystemFileSystem {
     private final java.nio.file.FileSystem nioFileSystem;
 
@@ -42,7 +40,7 @@ public final class NioFileSystemWrappingFileSystem extends NioSystemFileSystem {
         return path2;
     }
 
-    @Override // okio.JvmSystemFileSystem, okio.FileSystem
+    @Override
     public Path canonicalize(Path path) {
         Intrinsics.checkNotNullParameter(path, "path");
         try {
@@ -55,13 +53,13 @@ public final class NioFileSystemWrappingFileSystem extends NioSystemFileSystem {
         }
     }
 
-    @Override // okio.NioSystemFileSystem, okio.JvmSystemFileSystem, okio.FileSystem
+    @Override
     public FileMetadata metadataOrNull(Path path) {
         Intrinsics.checkNotNullParameter(path, "path");
         return metadataOrNull(resolve(path));
     }
 
-    @Override // okio.JvmSystemFileSystem, okio.FileSystem
+    @Override
     public List<Path> list(Path dir) {
         Intrinsics.checkNotNullParameter(dir, "dir");
         List<Path> list = list(dir, true);
@@ -69,7 +67,7 @@ public final class NioFileSystemWrappingFileSystem extends NioSystemFileSystem {
         return list;
     }
 
-    @Override // okio.JvmSystemFileSystem, okio.FileSystem
+    @Override
     public List<Path> listOrNull(Path dir) {
         Intrinsics.checkNotNullParameter(dir, "dir");
         return list(dir, false);
@@ -97,7 +95,7 @@ public final class NioFileSystemWrappingFileSystem extends NioSystemFileSystem {
         }
     }
 
-    @Override // okio.JvmSystemFileSystem, okio.FileSystem
+    @Override
     public FileHandle openReadOnly(Path file) {
         Intrinsics.checkNotNullParameter(file, "file");
         try {
@@ -109,7 +107,7 @@ public final class NioFileSystemWrappingFileSystem extends NioSystemFileSystem {
         }
     }
 
-    @Override // okio.JvmSystemFileSystem, okio.FileSystem
+    @Override
     public FileHandle openReadWrite(Path file, boolean z, boolean z2) {
         Intrinsics.checkNotNullParameter(file, "file");
         if (z && z2) {
@@ -135,7 +133,7 @@ public final class NioFileSystemWrappingFileSystem extends NioSystemFileSystem {
         }
     }
 
-    @Override // okio.JvmSystemFileSystem, okio.FileSystem
+    @Override
     public Source source(Path file) {
         Intrinsics.checkNotNullParameter(file, "file");
         try {
@@ -147,7 +145,7 @@ public final class NioFileSystemWrappingFileSystem extends NioSystemFileSystem {
         }
     }
 
-    @Override // okio.JvmSystemFileSystem, okio.FileSystem
+    @Override
     public Sink sink(Path file, boolean z) {
         Intrinsics.checkNotNullParameter(file, "file");
         List createListBuilder = CollectionsKt.createListBuilder();
@@ -167,7 +165,7 @@ public final class NioFileSystemWrappingFileSystem extends NioSystemFileSystem {
         }
     }
 
-    @Override // okio.JvmSystemFileSystem, okio.FileSystem
+    @Override
     public Sink appendingSink(Path file, boolean z) {
         Intrinsics.checkNotNullParameter(file, "file");
         List createListBuilder = CollectionsKt.createListBuilder();
@@ -184,34 +182,67 @@ public final class NioFileSystemWrappingFileSystem extends NioSystemFileSystem {
         return Okio.sink(newOutputStream);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:5:0x0011, code lost:
-        if (r0.isDirectory() == true) goto L5;
-     */
-    @Override // okio.JvmSystemFileSystem, okio.FileSystem
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public void createDirectory(Path dir, boolean z) {
-        boolean z2;
-        Intrinsics.checkNotNullParameter(dir, "dir");
-        FileMetadata metadataOrNull = metadataOrNull(dir);
-        if (metadataOrNull != null) {
-            z2 = true;
-        }
-        z2 = false;
-        if (z2 && z) {
-            throw new IOException(dir + " already exists.");
-        }
-        try {
-            Intrinsics.checkNotNullExpressionValue(Files.createDirectory(resolve(dir), (FileAttribute[]) Arrays.copyOf(new FileAttribute[0], 0)), "createDirectory(...)");
-        } catch (IOException e) {
-            if (!z2) {
-                throw new IOException("failed to create directory: " + dir, e);
-            }
-        }
+    public void createDirectory(okio.Path r4, boolean r5) {
+        /*
+            r3 = this;
+            java.lang.String r0 = "dir"
+            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r4, r0)
+            okio.FileMetadata r0 = r3.metadataOrNull(r4)
+            r1 = 0
+            if (r0 == 0) goto L14
+            boolean r0 = r0.isDirectory()
+            r2 = 1
+            if (r0 != r2) goto L14
+            goto L15
+        L14:
+            r2 = r1
+        L15:
+            if (r2 == 0) goto L33
+            if (r5 != 0) goto L1a
+            goto L33
+        L1a:
+            java.io.IOException r3 = new java.io.IOException
+            java.lang.StringBuilder r5 = new java.lang.StringBuilder
+            r5.<init>()
+            java.lang.StringBuilder r4 = r5.append(r4)
+            java.lang.String r5 = " already exists."
+            java.lang.StringBuilder r4 = r4.append(r5)
+            java.lang.String r4 = r4.toString()
+            r3.<init>(r4)
+            throw r3
+        L33:
+            java.nio.file.Path r3 = r3.resolve(r4)     // Catch: java.io.IOException -> L49
+            java.nio.file.attribute.FileAttribute[] r5 = new java.nio.file.attribute.FileAttribute[r1]     // Catch: java.io.IOException -> L49
+            java.lang.Object[] r5 = java.util.Arrays.copyOf(r5, r1)     // Catch: java.io.IOException -> L49
+            java.nio.file.attribute.FileAttribute[] r5 = (java.nio.file.attribute.FileAttribute[]) r5     // Catch: java.io.IOException -> L49
+            java.nio.file.Path r3 = java.nio.file.Files.createDirectory(r3, r5)     // Catch: java.io.IOException -> L49
+            java.lang.String r5 = "createDirectory(...)"
+            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r3, r5)     // Catch: java.io.IOException -> L49
+            return
+        L49:
+            r3 = move-exception
+            if (r2 == 0) goto L4d
+            return
+        L4d:
+            java.io.IOException r5 = new java.io.IOException
+            java.lang.StringBuilder r0 = new java.lang.StringBuilder
+            java.lang.String r1 = "failed to create directory: "
+            r0.<init>(r1)
+            java.lang.StringBuilder r4 = r0.append(r4)
+            java.lang.String r4 = r4.toString()
+            java.lang.Throwable r3 = (java.lang.Throwable) r3
+            r5.<init>(r4, r3)
+            throw r5
+        */
+        throw new UnsupportedOperationException("Method not decompiled: okio.NioFileSystemWrappingFileSystem.createDirectory(okio.Path, boolean):void");
     }
 
-    @Override // okio.NioSystemFileSystem, okio.JvmSystemFileSystem, okio.FileSystem
+    @Override
     public void atomicMove(Path source, Path target) {
         Intrinsics.checkNotNullParameter(source, "source");
         Intrinsics.checkNotNullParameter(target, "target");
@@ -224,7 +255,7 @@ public final class NioFileSystemWrappingFileSystem extends NioSystemFileSystem {
         }
     }
 
-    @Override // okio.JvmSystemFileSystem, okio.FileSystem
+    @Override
     public void delete(Path path, boolean z) {
         Intrinsics.checkNotNullParameter(path, "path");
         if (Thread.interrupted()) {
@@ -244,19 +275,19 @@ public final class NioFileSystemWrappingFileSystem extends NioSystemFileSystem {
         }
     }
 
-    @Override // okio.NioSystemFileSystem, okio.JvmSystemFileSystem, okio.FileSystem
+    @Override
     public void createSymlink(Path source, Path target) {
         Intrinsics.checkNotNullParameter(source, "source");
         Intrinsics.checkNotNullParameter(target, "target");
         Intrinsics.checkNotNullExpressionValue(Files.createSymbolicLink(resolve(source), resolve(target), (FileAttribute[]) Arrays.copyOf(new FileAttribute[0], 0)), "createSymbolicLink(...)");
     }
 
-    @Override // okio.FileSystem, java.io.Closeable, java.lang.AutoCloseable
+    @Override
     public void close() {
         this.nioFileSystem.close();
     }
 
-    @Override // okio.NioSystemFileSystem, okio.JvmSystemFileSystem
+    @Override
     public String toString() {
         String simpleName = Reflection.getOrCreateKotlinClass(this.nioFileSystem.getClass()).getSimpleName();
         Intrinsics.checkNotNull(simpleName);

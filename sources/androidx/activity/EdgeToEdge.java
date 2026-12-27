@@ -14,9 +14,7 @@ import java.util.Iterator;
 import kotlin.Metadata;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: EdgeToEdge.kt */
 @Metadata(d1 = {"\u0000\"\n\u0000\n\u0002\u0010\b\n\u0002\b\b\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\u001a%\u0010\u000b\u001a\u00020\f*\u00020\r2\b\b\u0002\u0010\u000e\u001a\u00020\u000f2\b\b\u0002\u0010\u0010\u001a\u00020\u000fH\u0007¢\u0006\u0002\b\u0011\"\u001c\u0010\u0000\u001a\u00020\u00018\u0000X\u0081\u0004¢\u0006\u000e\n\u0000\u0012\u0004\b\u0002\u0010\u0003\u001a\u0004\b\u0004\u0010\u0005\"\u001c\u0010\u0006\u001a\u00020\u00018\u0000X\u0081\u0004¢\u0006\u000e\n\u0000\u0012\u0004\b\u0007\u0010\u0003\u001a\u0004\b\b\u0010\u0005\"\u0010\u0010\t\u001a\u0004\u0018\u00010\nX\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\u0012"}, d2 = {"DefaultLightScrim", "", "getDefaultLightScrim$annotations", "()V", "getDefaultLightScrim", "()I", "DefaultDarkScrim", "getDefaultDarkScrim$annotations", "getDefaultDarkScrim", "Impl", "Landroidx/activity/EdgeToEdgeImpl;", "enableEdgeToEdge", "", "Landroidx/activity/ComponentActivity;", "statusBarStyle", "Landroidx/activity/SystemBarStyle;", "navigationBarStyle", "enable", "activity"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class EdgeToEdge {
     private static EdgeToEdgeImpl Impl;
     private static final int DefaultLightScrim = Color.argb(230, 255, 255, 255);
@@ -33,10 +31,10 @@ public final class EdgeToEdge {
         enable$default(componentActivity, statusBarStyle, null, 2, null);
     }
 
-    public static /* synthetic */ void getDefaultDarkScrim$annotations() {
+    public static void getDefaultDarkScrim$annotations() {
     }
 
-    public static /* synthetic */ void getDefaultLightScrim$annotations() {
+    public static void getDefaultLightScrim$annotations() {
     }
 
     public static final int getDefaultLightScrim() {
@@ -47,7 +45,7 @@ public final class EdgeToEdge {
         return DefaultDarkScrim;
     }
 
-    public static /* synthetic */ void enable$default(ComponentActivity componentActivity, SystemBarStyle systemBarStyle, SystemBarStyle systemBarStyle2, int i, Object obj) {
+    public static void enable$default(ComponentActivity componentActivity, SystemBarStyle systemBarStyle, SystemBarStyle systemBarStyle2, int i, Object obj) {
         if ((i & 1) != 0) {
             systemBarStyle = SystemBarStyle.Companion.auto$default(SystemBarStyle.Companion, 0, 0, null, 4, null);
         }
@@ -57,7 +55,6 @@ public final class EdgeToEdge {
         enable(componentActivity, systemBarStyle, systemBarStyle2);
     }
 
-    /* JADX WARN: Type inference failed for: r8v2, types: [androidx.activity.EdgeToEdge$enableEdgeToEdge$1$2] */
     public static final void enable(final ComponentActivity componentActivity, final SystemBarStyle statusBarStyle, final SystemBarStyle navigationBarStyle) {
         EdgeToEdgeApi23 edgeToEdgeApi23;
         Intrinsics.checkNotNullParameter(componentActivity, "<this>");
@@ -84,8 +81,8 @@ public final class EdgeToEdge {
             Impl = edgeToEdgeImpl;
         }
         final EdgeToEdgeImpl edgeToEdgeImpl2 = edgeToEdgeImpl;
-        final Runnable runnable = new Runnable() { // from class: androidx.activity.EdgeToEdge$$ExternalSyntheticLambda0
-            @Override // java.lang.Runnable
+        final Runnable runnable = new Runnable() {
+            @Override
             public final void run() {
                 EdgeToEdge.enableEdgeToEdge$lambda$1(EdgeToEdgeImpl.this, statusBarStyle, navigationBarStyle, componentActivity, decorView);
             }
@@ -99,8 +96,8 @@ public final class EdgeToEdge {
                 }
             } else {
                 final Context context = viewGroup.getContext();
-                ?? r8 = new View(context) { // from class: androidx.activity.EdgeToEdge$enableEdgeToEdge$1$2
-                    @Override // android.view.View
+                ?? r8 = new View(context) {
+                    @Override
                     protected void onConfigurationChanged(Configuration newConfig) {
                         Intrinsics.checkNotNullParameter(newConfig, "newConfig");
                         runnable.run();
@@ -119,8 +116,7 @@ public final class EdgeToEdge {
         edgeToEdgeImpl2.adjustLayoutInDisplayCutoutMode(window);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void enableEdgeToEdge$lambda$1(EdgeToEdgeImpl edgeToEdgeImpl, SystemBarStyle systemBarStyle, SystemBarStyle systemBarStyle2, ComponentActivity componentActivity, View view) {
+    static final void enableEdgeToEdge$lambda$1(EdgeToEdgeImpl edgeToEdgeImpl, SystemBarStyle systemBarStyle, SystemBarStyle systemBarStyle2, ComponentActivity componentActivity, View view) {
         Window window = componentActivity.getWindow();
         Intrinsics.checkNotNullExpressionValue(window, "getWindow(...)");
         Function1<Resources, Boolean> detectDarkMode$activity = systemBarStyle.getDetectDarkMode$activity();

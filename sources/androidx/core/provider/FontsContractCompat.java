@@ -22,8 +22,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.Executor;
-import kotlin.UByte$$ExternalSyntheticBackport0;
-/* loaded from: classes2.dex */
+import kotlin.UByte$$ExternalSyntheticBackportN;
 public class FontsContractCompat {
     @Deprecated
     public static final String PARCEL_FONT_RESULTS = "font_results";
@@ -32,7 +31,6 @@ public class FontsContractCompat {
     @Deprecated
     static final int RESULT_CODE_WRONG_CERTIFICATES = -2;
 
-    /* loaded from: classes2.dex */
     public static final class Columns implements BaseColumns {
         public static final String FILE_ID = "file_id";
         public static final String ITALIC = "font_italic";
@@ -46,7 +44,6 @@ public class FontsContractCompat {
         public static final String WEIGHT = "font_weight";
     }
 
-    /* loaded from: classes2.dex */
     public static class FontRequestCallback {
         public static final int FAIL_REASON_FONT_LOAD_ERROR = -3;
         public static final int FAIL_REASON_FONT_NOT_FOUND = 1;
@@ -60,7 +57,6 @@ public class FontsContractCompat {
         static final int RESULT_SUCCESS = 0;
 
         @Retention(RetentionPolicy.SOURCE)
-        /* loaded from: classes2.dex */
         public @interface FontRequestFailReason {
         }
 
@@ -72,7 +68,6 @@ public class FontsContractCompat {
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes2.dex */
     public @interface TypefaceStyle {
     }
 
@@ -85,7 +80,7 @@ public class FontsContractCompat {
 
     public static FontFamilyResult fetchFonts(Context context, CancellationSignal cancellationSignal, FontRequest fontRequest) throws PackageManager.NameNotFoundException {
         List m;
-        m = UByte$$ExternalSyntheticBackport0.m(new Object[]{fontRequest});
+        m = UByte$$ExternalSyntheticBackportN.m(new Object[]{fontRequest});
         return FontProvider.getFontFamilyResult(context, m, cancellationSignal);
     }
 
@@ -95,7 +90,7 @@ public class FontsContractCompat {
         CallbackWrapper callbackWrapper = new CallbackWrapper(fontRequestCallback);
         Executor createHandlerExecutor = RequestExecutor.createHandlerExecutor(handler);
         Context applicationContext = context.getApplicationContext();
-        m = UByte$$ExternalSyntheticBackport0.m(new Object[]{fontRequest});
+        m = UByte$$ExternalSyntheticBackportN.m(new Object[]{fontRequest});
         FontRequestWorker.requestFontAsync(applicationContext, m, 0, createHandlerExecutor, callbackWrapper);
     }
 
@@ -103,7 +98,7 @@ public class FontsContractCompat {
         List m;
         CallbackWrapper callbackWrapper = new CallbackWrapper(fontRequestCallback, executor2);
         Context applicationContext = context.getApplicationContext();
-        m = UByte$$ExternalSyntheticBackport0.m(new Object[]{fontRequest});
+        m = UByte$$ExternalSyntheticBackportN.m(new Object[]{fontRequest});
         FontRequestWorker.requestFontAsync(applicationContext, m, i, executor, callbackWrapper);
     }
 
@@ -124,7 +119,7 @@ public class FontsContractCompat {
 
     public static Typeface requestFont(Context context, FontRequest fontRequest, int i, boolean z, int i2, Handler handler, FontRequestCallback fontRequestCallback) {
         List m;
-        m = UByte$$ExternalSyntheticBackport0.m(new Object[]{fontRequest});
+        m = UByte$$ExternalSyntheticBackportN.m(new Object[]{fontRequest});
         return requestFont(context, m, i, z, i2, handler, fontRequestCallback);
     }
 
@@ -132,7 +127,6 @@ public class FontsContractCompat {
         FontRequestWorker.resetTypefaceCache();
     }
 
-    /* loaded from: classes2.dex */
     public static class FontInfo {
         private final boolean mItalic;
         private final int mResultCode;
@@ -204,7 +198,6 @@ public class FontsContractCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static class FontFamilyResult {
         public static final int STATUS_OK = 0;
         public static final int STATUS_UNEXPECTED_DATA_PROVIDED = 2;
@@ -231,8 +224,7 @@ public class FontsContractCompat {
             return this.mFonts.get(0);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public boolean hasFallback() {
+        boolean hasFallback() {
             return this.mFonts.size() > 1;
         }
 
@@ -240,13 +232,11 @@ public class FontsContractCompat {
             return this.mFonts;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static FontFamilyResult create(int i, FontInfo[] fontInfoArr) {
+        static FontFamilyResult create(int i, FontInfo[] fontInfoArr) {
             return new FontFamilyResult(i, fontInfoArr);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static FontFamilyResult create(int i, List<FontInfo[]> list) {
+        static FontFamilyResult create(int i, List<FontInfo[]> list) {
             return new FontFamilyResult(i, list);
         }
     }
@@ -256,7 +246,7 @@ public class FontsContractCompat {
         List m;
         TypefaceCompat.ResourcesCallbackAdapter resourcesCallbackAdapter = new TypefaceCompat.ResourcesCallbackAdapter(fontCallback);
         Handler handler2 = ResourcesCompat.FontCallback.getHandler(handler);
-        m = UByte$$ExternalSyntheticBackport0.m(new Object[]{fontRequest});
+        m = UByte$$ExternalSyntheticBackportN.m(new Object[]{fontRequest});
         return requestFont(context, m, i2, z, i, handler2, resourcesCallbackAdapter);
     }
 

@@ -4,20 +4,16 @@ import io.appmetrica.analytics.coreutils.internal.services.FirstExecutionConditi
 import io.appmetrica.analytics.coreutils.internal.services.UtilityServiceProvider;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.Lambda;
-/* loaded from: classes5.dex */
 public final class l extends Lambda implements Function0 {
+    public final UtilityServiceProvider f350a;
 
-    /* renamed from: a  reason: collision with root package name */
-    public final /* synthetic */ UtilityServiceProvider f351a;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public l(UtilityServiceProvider utilityServiceProvider) {
         super(0);
-        this.f351a = utilityServiceProvider;
+        this.f350a = utilityServiceProvider;
     }
 
-    @Override // kotlin.jvm.functions.Function0
+    @Override
     public final Object invoke() {
-        return new FirstExecutionConditionServiceImpl(this.f351a);
+        return new FirstExecutionConditionServiceImpl(this.f350a);
     }
 }

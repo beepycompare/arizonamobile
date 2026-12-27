@@ -7,31 +7,26 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.Set;
 import javax.annotation.CheckForNull;
-/* JADX INFO: Access modifiers changed from: package-private */
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
-public class MapIteratorCache<K, V> {
+class MapIteratorCache<K, V> {
     private final Map<K, V> backingMap;
     @CheckForNull
     private volatile transient Map.Entry<K, V> cacheEntry;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public MapIteratorCache(Map<K, V> backingMap) {
+    MapIteratorCache(Map<K, V> backingMap) {
         this.backingMap = (Map) Preconditions.checkNotNull(backingMap);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
     @CheckForNull
-    public final V put(K key, V value) {
+    final V put(K key, V value) {
         Preconditions.checkNotNull(key);
         Preconditions.checkNotNull(value);
         clearCache();
         return this.backingMap.put(key, value);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
     @CheckForNull
-    public final V remove(Object key) {
+    final V remove(Object key) {
         Preconditions.checkNotNull(key);
         clearCache();
         return this.backingMap.remove(key);
@@ -42,45 +37,41 @@ public class MapIteratorCache<K, V> {
         this.backingMap.clear();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
     @CheckForNull
-    public V get(Object key) {
+    V get(Object key) {
         Preconditions.checkNotNull(key);
         V ifCached = getIfCached(key);
         return ifCached == null ? getWithoutCaching(key) : ifCached;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
     @CheckForNull
-    public final V getWithoutCaching(Object key) {
+    final V getWithoutCaching(Object key) {
         Preconditions.checkNotNull(key);
         return this.backingMap.get(key);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final boolean containsKey(@CheckForNull Object key) {
+    final boolean containsKey(@CheckForNull Object key) {
         return getIfCached(key) != null || this.backingMap.containsKey(key);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final Set<K> unmodifiableKeySet() {
-        return new AbstractSet<K>() { // from class: com.google.common.graph.MapIteratorCache.1
-            @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    final Set<K> unmodifiableKeySet() {
+        return new AbstractSet<K>() {
+            @Override
             public UnmodifiableIterator<K> iterator() {
                 final Iterator<Map.Entry<K, V>> it = MapIteratorCache.this.backingMap.entrySet().iterator();
-                return new UnmodifiableIterator<K>(this) { // from class: com.google.common.graph.MapIteratorCache.1.1
-                    final /* synthetic */ AnonymousClass1 this$1;
+                return new UnmodifiableIterator<K>(this) {
+                    final AnonymousClass1 this$1;
 
                     {
                         this.this$1 = this;
                     }
 
-                    @Override // java.util.Iterator
+                    @Override
                     public boolean hasNext() {
                         return it.hasNext();
                     }
 
-                    @Override // java.util.Iterator
+                    @Override
                     public K next() {
                         Map.Entry entry = (Map.Entry) it.next();
                         MapIteratorCache.this.cacheEntry = entry;
@@ -89,21 +80,20 @@ public class MapIteratorCache<K, V> {
                 };
             }
 
-            @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+            @Override
             public int size() {
                 return MapIteratorCache.this.backingMap.size();
             }
 
-            @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+            @Override
             public boolean contains(@CheckForNull Object key) {
                 return MapIteratorCache.this.containsKey(key);
             }
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
     @CheckForNull
-    public V getIfCached(@CheckForNull Object key) {
+    V getIfCached(@CheckForNull Object key) {
         Map.Entry<K, V> entry = this.cacheEntry;
         if (entry == null || entry.getKey() != key) {
             return null;
@@ -111,8 +101,7 @@ public class MapIteratorCache<K, V> {
         return entry.getValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void clearCache() {
+    void clearCache() {
         this.cacheEntry = null;
     }
 }

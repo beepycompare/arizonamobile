@@ -6,10 +6,8 @@ import android.content.pm.PackageManager;
 import com.google.android.gms.common.wrappers.Wrappers;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
 public class AndroidUtilsLight {
-    public static final /* synthetic */ int zza = 0;
+    public static final int zza = 0;
     private static volatile int zzb = -1;
     private static volatile zza zzc;
     private static final Object zzd = new Object();

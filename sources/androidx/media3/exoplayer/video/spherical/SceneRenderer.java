@@ -12,9 +12,7 @@ import androidx.media3.exoplayer.video.VideoFrameMetadataListener;
 import com.google.common.base.Preconditions;
 import java.util.Arrays;
 import java.util.concurrent.atomic.AtomicBoolean;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes3.dex */
-public final class SceneRenderer implements VideoFrameMetadataListener, CameraMotionListener {
+final class SceneRenderer implements VideoFrameMetadataListener, CameraMotionListener {
     private static final String TAG = "SceneRenderer";
     private byte[] lastProjectionData;
     private SurfaceTexture surfaceTexture;
@@ -46,8 +44,8 @@ public final class SceneRenderer implements VideoFrameMetadataListener, CameraMo
         }
         SurfaceTexture surfaceTexture = new SurfaceTexture(this.textureId);
         this.surfaceTexture = surfaceTexture;
-        surfaceTexture.setOnFrameAvailableListener(new SurfaceTexture.OnFrameAvailableListener() { // from class: androidx.media3.exoplayer.video.spherical.SceneRenderer$$ExternalSyntheticLambda0
-            @Override // android.graphics.SurfaceTexture.OnFrameAvailableListener
+        surfaceTexture.setOnFrameAvailableListener(new SurfaceTexture.OnFrameAvailableListener() {
+            @Override
             public final void onFrameAvailable(SurfaceTexture surfaceTexture2) {
                 SceneRenderer.this.m9012x200ab998(surfaceTexture2);
             }
@@ -55,9 +53,7 @@ public final class SceneRenderer implements VideoFrameMetadataListener, CameraMo
         return this.surfaceTexture;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$init$0$androidx-media3-exoplayer-video-spherical-SceneRenderer  reason: not valid java name */
-    public /* synthetic */ void m9012x200ab998(SurfaceTexture surfaceTexture) {
+    void m9012x200ab998(SurfaceTexture surfaceTexture) {
         this.frameAvailable.set(true);
     }
 
@@ -96,18 +92,18 @@ public final class SceneRenderer implements VideoFrameMetadataListener, CameraMo
         this.projectionRenderer.shutdown();
     }
 
-    @Override // androidx.media3.exoplayer.video.VideoFrameMetadataListener
+    @Override
     public void onVideoFrameAboutToBeRendered(long j, long j2, Format format, MediaFormat mediaFormat) {
         this.sampleTimestampQueue.add(j2, Long.valueOf(j));
         setProjection(format.projectionData, format.stereoMode, j2);
     }
 
-    @Override // androidx.media3.exoplayer.video.spherical.CameraMotionListener
+    @Override
     public void onCameraMotion(long j, float[] fArr) {
         this.frameRotationQueue.setRotation(j, fArr);
     }
 
-    @Override // androidx.media3.exoplayer.video.spherical.CameraMotionListener
+    @Override
     public void onCameraMotionReset() {
         this.sampleTimestampQueue.clear();
         this.frameRotationQueue.reset();

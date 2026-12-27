@@ -3,18 +3,15 @@ package com.google.android.gms.measurement.internal;
 import java.util.Calendar;
 import java.util.Locale;
 import java.util.concurrent.TimeUnit;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzbb extends zzjf {
     private long zza;
     private String zzb;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzbb(zzic zzicVar) {
+    zzbb(zzic zzicVar) {
         super(zzicVar);
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzjf
+    @Override
     protected final boolean zza() {
         Calendar calendar = Calendar.getInstance();
         this.zza = TimeUnit.MINUTES.convert(calendar.get(15) + calendar.get(16), TimeUnit.MILLISECONDS);

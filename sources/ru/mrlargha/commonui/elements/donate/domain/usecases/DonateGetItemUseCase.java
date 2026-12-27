@@ -2,16 +2,12 @@ package ru.mrlargha.commonui.elements.donate.domain.usecases;
 
 import androidx.appcompat.app.AppCompatDelegate;
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.List;
 import kotlin.Metadata;
-import kotlin.ResultKt;
 import kotlin.Unit;
 import kotlin.collections.CollectionsKt;
 import kotlin.coroutines.Continuation;
-import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.coroutines.jvm.internal.DebugMetadata;
-import kotlin.coroutines.jvm.internal.SpillingKt;
 import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Intrinsics;
@@ -27,9 +23,7 @@ import ru.mrlargha.commonui.elements.donate.domain.ResultState;
 import ru.mrlargha.commonui.elements.donate.domain.models.DonateBadgesModel;
 import ru.mrlargha.commonui.elements.donate.domain.models.DonateItemModel;
 import ru.mrlargha.commonui.elements.donate.domain.repositories.DonateRepository;
-/* compiled from: DonateGetItemUseCase.kt */
 @Metadata(d1 = {"\u0000F\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0010!\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\u0004\u0018\u00002\u00020\u0001B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u0016\u0010\u0019\u001a\u00020\u001a2\u0006\u0010\u001b\u001a\u00020\u0010H\u0086@¢\u0006\u0002\u0010\u001cJ\u0016\u0010\u001d\u001a\u00020\u001a2\u0006\u0010\u001b\u001a\u00020\u0010H\u0082@¢\u0006\u0002\u0010\u001cR\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR \u0010\f\u001a\u0014\u0012\u0010\u0012\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00100\u000f0\u000e0\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0011\u001a\b\u0012\u0004\u0012\u00020\u00100\u0012X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\u0014X\u0082\u0004¢\u0006\u0002\n\u0000R#\u0010\u0015\u001a\u0014\u0012\u0010\u0012\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00100\u000f0\u000e0\u0016¢\u0006\b\n\u0000\u001a\u0004\b\u0017\u0010\u0018¨\u0006\u001e"}, d2 = {"Lru/mrlargha/commonui/elements/donate/domain/usecases/DonateGetItemUseCase;", "", "repository", "Lru/mrlargha/commonui/elements/donate/domain/repositories/DonateRepository;", "scope", "Lkotlinx/coroutines/CoroutineScope;", "<init>", "(Lru/mrlargha/commonui/elements/donate/domain/repositories/DonateRepository;Lkotlinx/coroutines/CoroutineScope;)V", "getRepository", "()Lru/mrlargha/commonui/elements/donate/domain/repositories/DonateRepository;", "getScope", "()Lkotlinx/coroutines/CoroutineScope;", "_itemList", "Lkotlinx/coroutines/flow/MutableStateFlow;", "Lru/mrlargha/commonui/elements/donate/domain/ResultState;", "", "Lru/mrlargha/commonui/elements/donate/domain/models/DonateItemModel;", "updatedItem", "", "updateMutex", "Lkotlinx/coroutines/sync/Mutex;", "itemList", "Lkotlinx/coroutines/flow/StateFlow;", "getItemList", "()Lkotlinx/coroutines/flow/StateFlow;", "updateItem", "", "item", "(Lru/mrlargha/commonui/elements/donate/domain/models/DonateItemModel;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "updateItemLocked", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class DonateGetItemUseCase {
     private final MutableStateFlow<ResultState<List<DonateItemModel>>> _itemList;
     private final StateFlow<ResultState<List<DonateItemModel>>> itemList;
@@ -63,11 +57,8 @@ public final class DonateGetItemUseCase {
         return this.itemList;
     }
 
-    /* compiled from: DonateGetItemUseCase.kt */
     @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
     @DebugMetadata(c = "ru.mrlargha.commonui.elements.donate.domain.usecases.DonateGetItemUseCase$1", f = "DonateGetItemUseCase.kt", i = {1, 1, 2, 2, 3, 3, 3, 3, 3, 3}, l = {35, AppCompatDelegate.FEATURE_SUPPORT_ACTION_BAR, 37, 43}, m = "invokeSuspend", n = {"items", "$this$withLock_u24default$iv", "items", "$this$withLock_u24default$iv", "items", "$this$withLock_u24default$iv", "pendingUpdates", "$this$forEach$iv", "element$iv", "updatedModel"}, nl = {36, AppCompatDelegate.FEATURE_SUPPORT_ACTION_BAR_OVERLAY, 39, 44}, s = {"L$0", "L$1", "L$0", "L$1", "L$0", "L$1", "L$3", "L$4", "L$6", "L$7"}, v = 2)
-    /* renamed from: ru.mrlargha.commonui.elements.donate.domain.usecases.DonateGetItemUseCase$1  reason: invalid class name */
-    /* loaded from: classes6.dex */
     static final class AnonymousClass1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
         Object L$0;
         Object L$1;
@@ -83,233 +74,123 @@ public final class DonateGetItemUseCase {
             super(2, continuation);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
             return new AnonymousClass1(continuation);
         }
 
-        @Override // kotlin.jvm.functions.Function2
+        @Override
         public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
             return ((AnonymousClass1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
-        /* JADX WARN: Code restructure failed: missing block: B:21:0x007a, code lost:
-            if (r12 == r0) goto L16;
-         */
-        /* JADX WARN: Removed duplicated region for block: B:29:0x00b3  */
-        /* JADX WARN: Removed duplicated region for block: B:30:0x00b4  */
-        /* JADX WARN: Removed duplicated region for block: B:33:0x00c1 A[Catch: all -> 0x004f, TryCatch #0 {all -> 0x004f, blocks: (B:9:0x0031, B:34:0x00df, B:36:0x00e5, B:39:0x0119, B:14:0x004b, B:31:0x00b5, B:33:0x00c1, B:27:0x009d), top: B:44:0x000b }] */
-        /* JADX WARN: Removed duplicated region for block: B:36:0x00e5 A[Catch: all -> 0x004f, TryCatch #0 {all -> 0x004f, blocks: (B:9:0x0031, B:34:0x00df, B:36:0x00e5, B:39:0x0119, B:14:0x004b, B:31:0x00b5, B:33:0x00c1, B:27:0x009d), top: B:44:0x000b }] */
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        public final Object invokeSuspend(Object obj) {
-            ResultState resultState;
-            Mutex mutex;
-            DonateGetItemUseCase donateGetItemUseCase;
-            MutableStateFlow mutableStateFlow;
-            ResultState resultState2;
-            DonateGetItemUseCase donateGetItemUseCase2;
-            Iterator it;
-            ResultState resultState3;
-            Iterable iterable;
-            List list;
-            Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-            int i = this.label;
-            try {
-                if (i == 0) {
-                    ResultKt.throwOnFailure(obj);
-                    this.label = 1;
-                    obj = DonateGetItemUseCase.this.getRepository().getItems(this);
-                } else if (i != 1) {
-                    if (i == 2) {
-                        donateGetItemUseCase = (DonateGetItemUseCase) this.L$2;
-                        ResultKt.throwOnFailure(obj);
-                        mutex = (Mutex) this.L$1;
-                        resultState = (ResultState) this.L$0;
-                        mutableStateFlow = donateGetItemUseCase._itemList;
-                        this.L$0 = SpillingKt.nullOutSpilledVariable(resultState);
-                        this.L$1 = mutex;
-                        this.L$2 = donateGetItemUseCase;
-                        this.label = 3;
-                        if (mutableStateFlow.emit(resultState, this) != coroutine_suspended) {
-                            return coroutine_suspended;
-                        }
-                        resultState2 = resultState;
-                        if (!donateGetItemUseCase.updatedItem.isEmpty()) {
-                        }
-                        Unit unit = Unit.INSTANCE;
-                        mutex.unlock(null);
-                        return Unit.INSTANCE;
-                    } else if (i == 3) {
-                        donateGetItemUseCase = (DonateGetItemUseCase) this.L$2;
-                        mutex = (Mutex) this.L$1;
-                        resultState2 = (ResultState) this.L$0;
-                        ResultKt.throwOnFailure(obj);
-                        if (!donateGetItemUseCase.updatedItem.isEmpty()) {
-                            List list2 = CollectionsKt.toList(donateGetItemUseCase.updatedItem);
-                            donateGetItemUseCase.updatedItem.clear();
-                            List list3 = list2;
-                            donateGetItemUseCase2 = donateGetItemUseCase;
-                            it = list3.iterator();
-                            resultState3 = resultState2;
-                            iterable = list3;
-                            list = list2;
-                            while (it.hasNext()) {
-                            }
-                        }
-                        Unit unit2 = Unit.INSTANCE;
-                        mutex.unlock(null);
-                        return Unit.INSTANCE;
-                    } else if (i == 4) {
-                        DonateItemModel donateItemModel = (DonateItemModel) this.L$7;
-                        it = (Iterator) this.L$5;
-                        iterable = (Iterable) this.L$4;
-                        list = (List) this.L$3;
-                        donateGetItemUseCase2 = (DonateGetItemUseCase) this.L$2;
-                        mutex = (Mutex) this.L$1;
-                        resultState3 = (ResultState) this.L$0;
-                        ResultKt.throwOnFailure(obj);
-                        while (it.hasNext()) {
-                            Object next = it.next();
-                            DonateItemModel donateItemModel2 = (DonateItemModel) next;
-                            this.L$0 = SpillingKt.nullOutSpilledVariable(resultState3);
-                            this.L$1 = mutex;
-                            this.L$2 = donateGetItemUseCase2;
-                            this.L$3 = SpillingKt.nullOutSpilledVariable(list);
-                            this.L$4 = SpillingKt.nullOutSpilledVariable(iterable);
-                            this.L$5 = it;
-                            this.L$6 = SpillingKt.nullOutSpilledVariable(next);
-                            this.L$7 = SpillingKt.nullOutSpilledVariable(donateItemModel2);
-                            this.label = 4;
-                            if (donateGetItemUseCase2.updateItemLocked(donateItemModel2, this) == coroutine_suspended) {
-                                return coroutine_suspended;
-                            }
-                        }
-                        Unit unit22 = Unit.INSTANCE;
-                        mutex.unlock(null);
-                        return Unit.INSTANCE;
-                    } else {
-                        throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                    }
-                } else {
-                    ResultKt.throwOnFailure(obj);
-                }
-                resultState = (ResultState) obj;
-                Mutex mutex2 = DonateGetItemUseCase.this.updateMutex;
-                DonateGetItemUseCase donateGetItemUseCase3 = DonateGetItemUseCase.this;
-                this.L$0 = resultState;
-                this.L$1 = mutex2;
-                this.L$2 = donateGetItemUseCase3;
-                this.label = 2;
-                if (mutex2.lock(null, this) != coroutine_suspended) {
-                    mutex = mutex2;
-                    donateGetItemUseCase = donateGetItemUseCase3;
-                    mutableStateFlow = donateGetItemUseCase._itemList;
-                    this.L$0 = SpillingKt.nullOutSpilledVariable(resultState);
-                    this.L$1 = mutex;
-                    this.L$2 = donateGetItemUseCase;
-                    this.label = 3;
-                    if (mutableStateFlow.emit(resultState, this) != coroutine_suspended) {
-                    }
-                }
-                return coroutine_suspended;
-            } catch (Throwable th) {
-                mutex.unlock(null);
-                throw th;
-            }
+        public final java.lang.Object invokeSuspend(java.lang.Object r12) {
+            /*
+                Method dump skipped, instructions count: 293
+                To view this dump add '--comments-level debug' option
+            */
+            throw new UnsupportedOperationException("Method not decompiled: ru.mrlargha.commonui.elements.donate.domain.usecases.DonateGetItemUseCase.AnonymousClass1.invokeSuspend(java.lang.Object):java.lang.Object");
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0026  */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x004c  */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x0071  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final Object updateItem(DonateItemModel donateItemModel, Continuation<? super Unit> continuation) {
-        DonateGetItemUseCase$updateItem$1 donateGetItemUseCase$updateItem$1;
-        Object coroutine_suspended;
-        int i;
-        DonateItemModel donateItemModel2;
-        Mutex mutex;
-        Throwable th;
-        Mutex mutex2;
-        try {
-            if (continuation instanceof DonateGetItemUseCase$updateItem$1) {
-                donateGetItemUseCase$updateItem$1 = (DonateGetItemUseCase$updateItem$1) continuation;
-                if ((donateGetItemUseCase$updateItem$1.label & Integer.MIN_VALUE) != 0) {
-                    donateGetItemUseCase$updateItem$1.label -= Integer.MIN_VALUE;
-                    Object obj = donateGetItemUseCase$updateItem$1.result;
-                    coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                    i = donateGetItemUseCase$updateItem$1.label;
-                    if (i != 0) {
-                        ResultKt.throwOnFailure(obj);
-                        Mutex mutex3 = this.updateMutex;
-                        donateGetItemUseCase$updateItem$1.L$0 = donateItemModel;
-                        donateGetItemUseCase$updateItem$1.L$1 = mutex3;
-                        donateGetItemUseCase$updateItem$1.label = 1;
-                        if (mutex3.lock(null, donateGetItemUseCase$updateItem$1) != coroutine_suspended) {
-                            donateItemModel2 = donateItemModel;
-                            mutex = mutex3;
-                        }
-                        return coroutine_suspended;
-                    } else if (i != 1) {
-                        if (i == 2) {
-                            mutex2 = (Mutex) donateGetItemUseCase$updateItem$1.L$1;
-                            DonateItemModel donateItemModel3 = (DonateItemModel) donateGetItemUseCase$updateItem$1.L$0;
-                            try {
-                                ResultKt.throwOnFailure(obj);
-                                Unit unit = Unit.INSTANCE;
-                                mutex2.unlock(null);
-                                return Unit.INSTANCE;
-                            } catch (Throwable th2) {
-                                th = th2;
-                                mutex2.unlock(null);
-                                throw th;
-                            }
-                        }
-                        throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                    } else {
-                        mutex = (Mutex) donateGetItemUseCase$updateItem$1.L$1;
-                        donateItemModel2 = (DonateItemModel) donateGetItemUseCase$updateItem$1.L$0;
-                        ResultKt.throwOnFailure(obj);
-                    }
-                    donateGetItemUseCase$updateItem$1.L$0 = SpillingKt.nullOutSpilledVariable(donateItemModel2);
-                    donateGetItemUseCase$updateItem$1.L$1 = mutex;
-                    donateGetItemUseCase$updateItem$1.label = 2;
-                    if (updateItemLocked(donateItemModel2, donateGetItemUseCase$updateItem$1) != coroutine_suspended) {
-                        mutex2 = mutex;
-                        Unit unit2 = Unit.INSTANCE;
-                        mutex2.unlock(null);
-                        return Unit.INSTANCE;
-                    }
-                    return coroutine_suspended;
-                }
-            }
-            donateGetItemUseCase$updateItem$1.L$0 = SpillingKt.nullOutSpilledVariable(donateItemModel2);
-            donateGetItemUseCase$updateItem$1.L$1 = mutex;
-            donateGetItemUseCase$updateItem$1.label = 2;
-            if (updateItemLocked(donateItemModel2, donateGetItemUseCase$updateItem$1) != coroutine_suspended) {
-            }
-            return coroutine_suspended;
-        } catch (Throwable th3) {
-            Mutex mutex4 = mutex;
-            th = th3;
-            mutex2 = mutex4;
-            mutex2.unlock(null);
-            throw th;
-        }
-        donateGetItemUseCase$updateItem$1 = new DonateGetItemUseCase$updateItem$1(this, continuation);
-        Object obj2 = donateGetItemUseCase$updateItem$1.result;
-        coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i = donateGetItemUseCase$updateItem$1.label;
-        if (i != 0) {
-        }
+    public final java.lang.Object updateItem(ru.mrlargha.commonui.elements.donate.domain.models.DonateItemModel r8, kotlin.coroutines.Continuation<? super kotlin.Unit> r9) {
+        /*
+            r7 = this;
+            boolean r0 = r9 instanceof ru.mrlargha.commonui.elements.donate.domain.usecases.DonateGetItemUseCase$updateItem$1
+            if (r0 == 0) goto L14
+            r0 = r9
+            ru.mrlargha.commonui.elements.donate.domain.usecases.DonateGetItemUseCase$updateItem$1 r0 = (ru.mrlargha.commonui.elements.donate.domain.usecases.DonateGetItemUseCase$updateItem$1) r0
+            int r1 = r0.label
+            r2 = -2147483648(0xffffffff80000000, float:-0.0)
+            r1 = r1 & r2
+            if (r1 == 0) goto L14
+            int r9 = r0.label
+            int r9 = r9 - r2
+            r0.label = r9
+            goto L19
+        L14:
+            ru.mrlargha.commonui.elements.donate.domain.usecases.DonateGetItemUseCase$updateItem$1 r0 = new ru.mrlargha.commonui.elements.donate.domain.usecases.DonateGetItemUseCase$updateItem$1
+            r0.<init>(r7, r9)
+        L19:
+            java.lang.Object r9 = r0.result
+            java.lang.Object r1 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            int r2 = r0.label
+            r3 = 2
+            r4 = 1
+            r5 = 0
+            if (r2 == 0) goto L4c
+            if (r2 == r4) goto L40
+            if (r2 != r3) goto L38
+            java.lang.Object r7 = r0.L$1
+            kotlinx.coroutines.sync.Mutex r7 = (kotlinx.coroutines.sync.Mutex) r7
+            java.lang.Object r8 = r0.L$0
+            ru.mrlargha.commonui.elements.donate.domain.models.DonateItemModel r8 = (ru.mrlargha.commonui.elements.donate.domain.models.DonateItemModel) r8
+            kotlin.ResultKt.throwOnFailure(r9)     // Catch: java.lang.Throwable -> L36
+            goto L72
+        L36:
+            r8 = move-exception
+            goto L7e
+        L38:
+            java.lang.IllegalStateException r7 = new java.lang.IllegalStateException
+            java.lang.String r8 = "call to 'resume' before 'invoke' with coroutine"
+            r7.<init>(r8)
+            throw r7
+        L40:
+            java.lang.Object r8 = r0.L$1
+            kotlinx.coroutines.sync.Mutex r8 = (kotlinx.coroutines.sync.Mutex) r8
+            java.lang.Object r2 = r0.L$0
+            ru.mrlargha.commonui.elements.donate.domain.models.DonateItemModel r2 = (ru.mrlargha.commonui.elements.donate.domain.models.DonateItemModel) r2
+            kotlin.ResultKt.throwOnFailure(r9)
+            goto L60
+        L4c:
+            kotlin.ResultKt.throwOnFailure(r9)
+            kotlinx.coroutines.sync.Mutex r9 = r7.updateMutex
+            r0.L$0 = r8
+            r0.L$1 = r9
+            r0.label = r4
+            java.lang.Object r2 = r9.lock(r5, r0)
+            if (r2 != r1) goto L5e
+            goto L70
+        L5e:
+            r2 = r8
+            r8 = r9
+        L60:
+            java.lang.Object r9 = kotlin.coroutines.jvm.internal.SpillingKt.nullOutSpilledVariable(r2)     // Catch: java.lang.Throwable -> L7a
+            r0.L$0 = r9     // Catch: java.lang.Throwable -> L7a
+            r0.L$1 = r8     // Catch: java.lang.Throwable -> L7a
+            r0.label = r3     // Catch: java.lang.Throwable -> L7a
+            java.lang.Object r7 = r7.updateItemLocked(r2, r0)     // Catch: java.lang.Throwable -> L7a
+            if (r7 != r1) goto L71
+        L70:
+            return r1
+        L71:
+            r7 = r8
+        L72:
+            kotlin.Unit r8 = kotlin.Unit.INSTANCE     // Catch: java.lang.Throwable -> L36
+            r7.unlock(r5)
+            kotlin.Unit r7 = kotlin.Unit.INSTANCE
+            return r7
+        L7a:
+            r7 = move-exception
+            r6 = r8
+            r8 = r7
+            r7 = r6
+        L7e:
+            r7.unlock(r5)
+            throw r8
+        */
+        throw new UnsupportedOperationException("Method not decompiled: ru.mrlargha.commonui.elements.donate.domain.usecases.DonateGetItemUseCase.updateItem(ru.mrlargha.commonui.elements.donate.domain.models.DonateItemModel, kotlin.coroutines.Continuation):java.lang.Object");
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final Object updateItemLocked(DonateItemModel donateItemModel, Continuation<? super Unit> continuation) {
         ResultState<List<DonateItemModel>> value = this._itemList.getValue();
         if (value instanceof ResultState.Success) {

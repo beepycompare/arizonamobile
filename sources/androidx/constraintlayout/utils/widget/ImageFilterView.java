@@ -18,7 +18,6 @@ import android.widget.ImageView;
 import androidx.appcompat.content.res.AppCompatResources;
 import androidx.appcompat.widget.AppCompatImageView;
 import androidx.constraintlayout.widget.R;
-/* loaded from: classes2.dex */
 public class ImageFilterView extends AppCompatImageView {
     private Drawable mAltDrawable;
     private float mCrossfade;
@@ -37,9 +36,7 @@ public class ImageFilterView extends AppCompatImageView {
     ViewOutlineProvider mViewOutlineProvider;
     float mZoom;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class ImageMatrix {
+    static class ImageMatrix {
         float[] mMatrix = new float[20];
         ColorMatrix mColorMatrix = new ColorMatrix();
         ColorMatrix mTmpColorMatrix = new ColorMatrix();
@@ -47,6 +44,9 @@ public class ImageFilterView extends AppCompatImageView {
         float mSaturation = 1.0f;
         float mContrast = 1.0f;
         float mWarmth = 1.0f;
+
+        ImageMatrix() {
+        }
 
         private void saturation(float f) {
             float f2 = 1.0f - f;
@@ -149,8 +149,7 @@ public class ImageFilterView extends AppCompatImageView {
             fArr[19] = 0.0f;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public void updateMatrix(ImageView imageView) {
+        void updateMatrix(ImageView imageView) {
             boolean z;
             this.mColorMatrix.reset();
             float f = this.mSaturation;
@@ -227,7 +226,7 @@ public class ImageFilterView extends AppCompatImageView {
         updateViewMatrix();
     }
 
-    @Override // androidx.appcompat.widget.AppCompatImageView, android.widget.ImageView
+    @Override
     public void setImageDrawable(Drawable drawable) {
         if (this.mAltDrawable != null && drawable != null) {
             Drawable mutate = drawable.mutate();
@@ -244,7 +243,7 @@ public class ImageFilterView extends AppCompatImageView {
         super.setImageDrawable(drawable);
     }
 
-    @Override // androidx.appcompat.widget.AppCompatImageView, android.widget.ImageView
+    @Override
     public void setImageResource(int i) {
         if (this.mAltDrawable != null) {
             Drawable mutate = AppCompatResources.getDrawable(getContext(), i).mutate();
@@ -490,8 +489,8 @@ public class ImageFilterView extends AppCompatImageView {
                 this.mRect = new RectF();
             }
             if (this.mViewOutlineProvider == null) {
-                ViewOutlineProvider viewOutlineProvider = new ViewOutlineProvider() { // from class: androidx.constraintlayout.utils.widget.ImageFilterView.1
-                    @Override // android.view.ViewOutlineProvider
+                ViewOutlineProvider viewOutlineProvider = new ViewOutlineProvider() {
+                    @Override
                     public void getOutline(View view, Outline outline) {
                         int width = ImageFilterView.this.getWidth();
                         int height = ImageFilterView.this.getHeight();
@@ -534,8 +533,8 @@ public class ImageFilterView extends AppCompatImageView {
                 this.mRect = new RectF();
             }
             if (this.mViewOutlineProvider == null) {
-                ViewOutlineProvider viewOutlineProvider = new ViewOutlineProvider() { // from class: androidx.constraintlayout.utils.widget.ImageFilterView.2
-                    @Override // android.view.ViewOutlineProvider
+                ViewOutlineProvider viewOutlineProvider = new ViewOutlineProvider() {
+                    @Override
                     public void getOutline(View view, Outline outline) {
                         outline.setRoundRect(0, 0, ImageFilterView.this.getWidth(), ImageFilterView.this.getHeight(), ImageFilterView.this.mRound);
                     }
@@ -566,12 +565,12 @@ public class ImageFilterView extends AppCompatImageView {
         return this.mRound;
     }
 
-    @Override // android.view.View
+    @Override
     public void draw(Canvas canvas) {
         super.draw(canvas);
     }
 
-    @Override // android.view.View
+    @Override
     public void layout(int i, int i2, int i3, int i4) {
         super.layout(i, i2, i3, i4);
         setMatrix();

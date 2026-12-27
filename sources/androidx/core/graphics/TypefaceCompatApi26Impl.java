@@ -19,7 +19,6 @@ import java.lang.reflect.Method;
 import java.nio.ByteBuffer;
 import java.util.List;
 import java.util.Map;
-/* loaded from: classes2.dex */
 public class TypefaceCompatApi26Impl extends TypefaceCompatApi21Impl {
     private static final String ABORT_CREATION_METHOD = "abortCreation";
     private static final String ADD_FONT_FROM_ASSET_MANAGER_METHOD = "addFontFromAssetManager";
@@ -37,8 +36,8 @@ public class TypefaceCompatApi26Impl extends TypefaceCompatApi21Impl {
     protected final Constructor<?> mFontFamilyCtor;
     protected final Method mFreeze;
 
-    @Override // androidx.core.graphics.TypefaceCompatBaseImpl
-    public /* bridge */ /* synthetic */ Typeface createFromFontInfoWithFallback(Context context, CancellationSignal cancellationSignal, List list, int i) {
+    @Override
+    public Typeface createFromFontInfoWithFallback(Context context, CancellationSignal cancellationSignal, List list, int i) {
         return super.createFromFontInfoWithFallback(context, cancellationSignal, list, i);
     }
 
@@ -133,7 +132,7 @@ public class TypefaceCompatApi26Impl extends TypefaceCompatApi21Impl {
         }
     }
 
-    @Override // androidx.core.graphics.TypefaceCompatApi21Impl, androidx.core.graphics.TypefaceCompatBaseImpl
+    @Override
     public Typeface createFromFontFamilyFilesResourceEntry(Context context, FontResourcesParserCompat.FontFamilyFilesResourceEntry fontFamilyFilesResourceEntry, Resources resources, int i) {
         if (!isFontFamilyPrivateAPIAvailable()) {
             return super.createFromFontFamilyFilesResourceEntry(context, fontFamilyFilesResourceEntry, resources, i);
@@ -169,7 +168,7 @@ public class TypefaceCompatApi26Impl extends TypefaceCompatApi21Impl {
         return null;
     }
 
-    @Override // androidx.core.graphics.TypefaceCompatApi21Impl, androidx.core.graphics.TypefaceCompatBaseImpl
+    @Override
     public Typeface createFromFontInfo(Context context, CancellationSignal cancellationSignal, FontsContractCompat.FontInfo[] fontInfoArr, int i) {
         Typeface createFromFamiliesWithDefault;
         Object obj;
@@ -238,7 +237,7 @@ public class TypefaceCompatApi26Impl extends TypefaceCompatApi21Impl {
         }
     }
 
-    @Override // androidx.core.graphics.TypefaceCompatBaseImpl
+    @Override
     public Typeface createFromResourcesFontFile(Context context, Resources resources, int i, String str, int i2) {
         if (!isFontFamilyPrivateAPIAvailable()) {
             return super.createFromResourcesFontFile(context, resources, i, str, i2);
@@ -287,9 +286,8 @@ public class TypefaceCompatApi26Impl extends TypefaceCompatApi21Impl {
         return declaredMethod;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // androidx.core.graphics.TypefaceCompatApi21Impl, androidx.core.graphics.TypefaceCompatBaseImpl
-    public Typeface createWeightStyle(Context context, Typeface typeface, int i, boolean z) {
+    @Override
+    Typeface createWeightStyle(Context context, Typeface typeface, int i, boolean z) {
         Typeface typeface2;
         try {
             typeface2 = WeightTypefaceApi26.createWeightStyle(typeface, i, z);

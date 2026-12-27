@@ -7,7 +7,6 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-/* loaded from: classes3.dex */
 abstract class FigUtils {
     protected static final String DIMENSION_REGEX = "^\\-?\\s*(\\d+(\\.\\d+)*)\\s*([a-zA-Z]+)\\s*$";
     protected static final Pattern DIMENSION_PATTERN = Pattern.compile(DIMENSION_REGEX);
@@ -28,9 +27,7 @@ abstract class FigUtils {
         return Collections.unmodifiableMap(hashMap);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static class InternalDimension {
+    private static class InternalDimension {
         int unit;
         float value;
 

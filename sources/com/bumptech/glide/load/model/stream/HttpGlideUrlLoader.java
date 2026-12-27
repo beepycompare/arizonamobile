@@ -9,12 +9,11 @@ import com.bumptech.glide.load.model.ModelLoader;
 import com.bumptech.glide.load.model.ModelLoaderFactory;
 import com.bumptech.glide.load.model.MultiModelLoaderFactory;
 import java.io.InputStream;
-/* loaded from: classes4.dex */
 public class HttpGlideUrlLoader implements ModelLoader<GlideUrl, InputStream> {
     public static final Option<Integer> TIMEOUT = Option.memory("com.bumptech.glide.load.model.stream.HttpGlideUrlLoader.Timeout", 2500);
     private final ModelCache<GlideUrl, GlideUrl> modelCache;
 
-    @Override // com.bumptech.glide.load.model.ModelLoader
+    @Override
     public boolean handles(GlideUrl glideUrl) {
         return true;
     }
@@ -27,7 +26,7 @@ public class HttpGlideUrlLoader implements ModelLoader<GlideUrl, InputStream> {
         this.modelCache = modelCache;
     }
 
-    @Override // com.bumptech.glide.load.model.ModelLoader
+    @Override
     public ModelLoader.LoadData<InputStream> buildLoadData(GlideUrl glideUrl, int i, int i2, Options options) {
         ModelCache<GlideUrl, GlideUrl> modelCache = this.modelCache;
         if (modelCache != null) {
@@ -41,15 +40,14 @@ public class HttpGlideUrlLoader implements ModelLoader<GlideUrl, InputStream> {
         return new ModelLoader.LoadData<>(glideUrl, new HttpUrlFetcher(glideUrl, ((Integer) options.get(TIMEOUT)).intValue()));
     }
 
-    /* loaded from: classes4.dex */
     public static class Factory implements ModelLoaderFactory<GlideUrl, InputStream> {
         private final ModelCache<GlideUrl, GlideUrl> modelCache = new ModelCache<>(500);
 
-        @Override // com.bumptech.glide.load.model.ModelLoaderFactory
+        @Override
         public void teardown() {
         }
 
-        @Override // com.bumptech.glide.load.model.ModelLoaderFactory
+        @Override
         public ModelLoader<GlideUrl, InputStream> build(MultiModelLoaderFactory multiModelLoaderFactory) {
             return new HttpGlideUrlLoader(this.modelCache);
         }

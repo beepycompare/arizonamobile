@@ -14,7 +14,6 @@ import android.widget.ListAdapter;
 import android.widget.ListView;
 import android.widget.ProgressBar;
 import android.widget.TextView;
-/* loaded from: classes2.dex */
 public class ListFragment extends Fragment {
     static final int INTERNAL_EMPTY_ID = 16711681;
     static final int INTERNAL_LIST_CONTAINER_ID = 16711683;
@@ -28,14 +27,14 @@ public class ListFragment extends Fragment {
     View mProgressContainer;
     TextView mStandardEmptyView;
     private final Handler mHandler = new Handler();
-    private final Runnable mRequestFocus = new Runnable() { // from class: androidx.fragment.app.ListFragment.1
-        @Override // java.lang.Runnable
+    private final Runnable mRequestFocus = new Runnable() {
+        @Override
         public void run() {
             ListFragment.this.mList.focusableViewAvailable(ListFragment.this.mList);
         }
     };
-    private final AdapterView.OnItemClickListener mOnClickListener = new AdapterView.OnItemClickListener() { // from class: androidx.fragment.app.ListFragment.2
-        @Override // android.widget.AdapterView.OnItemClickListener
+    private final AdapterView.OnItemClickListener mOnClickListener = new AdapterView.OnItemClickListener() {
+        @Override
         public void onItemClick(AdapterView<?> adapterView, View view, int i, long j) {
             ListFragment.this.onListItemClick((ListView) adapterView, view, i, j);
         }
@@ -44,7 +43,7 @@ public class ListFragment extends Fragment {
     public void onListItemClick(ListView listView, View view, int i, long j) {
     }
 
-    @Override // androidx.fragment.app.Fragment
+    @Override
     public View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
         Context requireContext = requireContext();
         FrameLayout frameLayout = new FrameLayout(requireContext);
@@ -70,13 +69,13 @@ public class ListFragment extends Fragment {
         return frameLayout;
     }
 
-    @Override // androidx.fragment.app.Fragment
+    @Override
     public void onViewCreated(View view, Bundle bundle) {
         super.onViewCreated(view, bundle);
         ensureList();
     }
 
-    @Override // androidx.fragment.app.Fragment
+    @Override
     public void onDestroyView() {
         this.mHandler.removeCallbacks(this.mRequestFocus);
         this.mList = null;

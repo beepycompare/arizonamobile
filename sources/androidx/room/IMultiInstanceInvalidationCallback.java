@@ -6,29 +6,26 @@ import android.os.IInterface;
 import android.os.Parcel;
 import android.os.RemoteException;
 import kotlin.text.Typography;
-/* loaded from: classes3.dex */
 public interface IMultiInstanceInvalidationCallback extends IInterface {
     public static final String DESCRIPTOR = "androidx$room$IMultiInstanceInvalidationCallback".replace((char) Typography.dollar, '.');
 
-    /* loaded from: classes3.dex */
     public static class Default implements IMultiInstanceInvalidationCallback {
-        @Override // android.os.IInterface
+        @Override
         public IBinder asBinder() {
             return null;
         }
 
-        @Override // androidx.room.IMultiInstanceInvalidationCallback
+        @Override
         public void onInvalidation(String[] strArr) throws RemoteException {
         }
     }
 
     void onInvalidation(String[] strArr) throws RemoteException;
 
-    /* loaded from: classes3.dex */
     public static abstract class Stub extends Binder implements IMultiInstanceInvalidationCallback {
         static final int TRANSACTION_onInvalidation = 1;
 
-        @Override // android.os.IInterface
+        @Override
         public IBinder asBinder() {
             return this;
         }
@@ -48,7 +45,7 @@ public interface IMultiInstanceInvalidationCallback extends IInterface {
             return new Proxy(iBinder);
         }
 
-        @Override // android.os.Binder
+        @Override
         public boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) throws RemoteException {
             String str = DESCRIPTOR;
             if (i >= 1 && i <= 16777215) {
@@ -65,7 +62,6 @@ public interface IMultiInstanceInvalidationCallback extends IInterface {
             }
         }
 
-        /* loaded from: classes3.dex */
         private static class Proxy implements IMultiInstanceInvalidationCallback {
             private IBinder mRemote;
 
@@ -73,7 +69,7 @@ public interface IMultiInstanceInvalidationCallback extends IInterface {
                 this.mRemote = iBinder;
             }
 
-            @Override // android.os.IInterface
+            @Override
             public IBinder asBinder() {
                 return this.mRemote;
             }
@@ -82,7 +78,7 @@ public interface IMultiInstanceInvalidationCallback extends IInterface {
                 return DESCRIPTOR;
             }
 
-            @Override // androidx.room.IMultiInstanceInvalidationCallback
+            @Override
             public void onInvalidation(String[] strArr) throws RemoteException {
                 Parcel obtain = Parcel.obtain();
                 try {

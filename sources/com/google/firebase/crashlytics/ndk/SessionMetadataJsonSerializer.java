@@ -4,13 +4,11 @@ import com.google.firebase.remoteconfig.RemoteConfigConstants;
 import io.appmetrica.analytics.networktasks.internal.CommonUrlParts;
 import java.util.HashMap;
 import org.json.JSONObject;
-/* loaded from: classes4.dex */
 class SessionMetadataJsonSerializer {
     private SessionMetadataJsonSerializer() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static String serializeBeginSession(String str, String str2, long j) {
+    static String serializeBeginSession(String str, String str2, long j) {
         HashMap hashMap = new HashMap();
         hashMap.put("session_id", str);
         hashMap.put("generator", str2);
@@ -18,8 +16,7 @@ class SessionMetadataJsonSerializer {
         return new JSONObject(hashMap).toString();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static String serializeSessionApp(String str, String str2, String str3, String str4, int i, String str5, String str6) {
+    static String serializeSessionApp(String str, String str2, String str3, String str4, int i, String str5, String str6) {
         HashMap hashMap = new HashMap();
         hashMap.put("app_identifier", str);
         hashMap.put("version_code", str2);
@@ -31,8 +28,7 @@ class SessionMetadataJsonSerializer {
         return new JSONObject(hashMap).toString();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static String serializeSessionOs(String str, String str2, boolean z) {
+    static String serializeSessionOs(String str, String str2, boolean z) {
         HashMap hashMap = new HashMap();
         hashMap.put("version", str);
         hashMap.put("build_version", str2);
@@ -40,8 +36,7 @@ class SessionMetadataJsonSerializer {
         return new JSONObject(hashMap).toString();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static String serializeSessionDevice(int i, String str, int i2, long j, long j2, boolean z, int i3, String str2, String str3) {
+    static String serializeSessionDevice(int i, String str, int i2, long j, long j2, boolean z, int i3, String str2, String str3) {
         HashMap hashMap = new HashMap();
         hashMap.put("arch", Integer.valueOf(i));
         hashMap.put("build_model", str);

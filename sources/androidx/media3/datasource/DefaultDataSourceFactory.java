@@ -4,7 +4,6 @@ import android.content.Context;
 import androidx.media3.datasource.DataSource;
 import androidx.media3.datasource.DefaultHttpDataSource;
 @Deprecated
-/* loaded from: classes2.dex */
 public final class DefaultDataSourceFactory implements DataSource.Factory {
     private final DataSource.Factory baseDataSourceFactory;
     private final Context context;
@@ -32,7 +31,7 @@ public final class DefaultDataSourceFactory implements DataSource.Factory {
         this.baseDataSourceFactory = factory;
     }
 
-    @Override // androidx.media3.datasource.DataSource.Factory
+    @Override
     public DefaultDataSource createDataSource() {
         DefaultDataSource defaultDataSource = new DefaultDataSource(this.context, this.baseDataSourceFactory.createDataSource());
         TransferListener transferListener = this.listener;

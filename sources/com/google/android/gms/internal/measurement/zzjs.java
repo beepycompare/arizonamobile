@@ -6,8 +6,6 @@ import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import java.util.List;
 import javax.annotation.Nullable;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzjs extends AbstractSafeParcelable {
     public static final Parcelable.Creator<zzjs> CREATOR = new zzjt();
     public final List zza;
@@ -40,7 +38,7 @@ public final class zzjs extends AbstractSafeParcelable {
         return sb.toString();
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public final void writeToParcel(Parcel parcel, int i) {
         List list = this.zza;
         int beginObjectHeader = SafeParcelWriter.beginObjectHeader(parcel);

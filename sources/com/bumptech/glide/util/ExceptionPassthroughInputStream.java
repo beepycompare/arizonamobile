@@ -3,7 +3,6 @@ package com.bumptech.glide.util;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.Queue;
-/* loaded from: classes4.dex */
 public final class ExceptionPassthroughInputStream extends InputStream {
     private static final Queue<ExceptionPassthroughInputStream> POOL = Util.createQueue(0);
     private IOException exception;
@@ -40,27 +39,27 @@ public final class ExceptionPassthroughInputStream extends InputStream {
         this.wrapped = inputStream;
     }
 
-    @Override // java.io.InputStream
+    @Override
     public int available() throws IOException {
         return this.wrapped.available();
     }
 
-    @Override // java.io.InputStream, java.io.Closeable, java.lang.AutoCloseable
+    @Override
     public void close() throws IOException {
         this.wrapped.close();
     }
 
-    @Override // java.io.InputStream
+    @Override
     public void mark(int i) {
         this.wrapped.mark(i);
     }
 
-    @Override // java.io.InputStream
+    @Override
     public boolean markSupported() {
         return this.wrapped.markSupported();
     }
 
-    @Override // java.io.InputStream
+    @Override
     public int read() throws IOException {
         try {
             return this.wrapped.read();
@@ -70,7 +69,7 @@ public final class ExceptionPassthroughInputStream extends InputStream {
         }
     }
 
-    @Override // java.io.InputStream
+    @Override
     public int read(byte[] bArr) throws IOException {
         try {
             return this.wrapped.read(bArr);
@@ -80,7 +79,7 @@ public final class ExceptionPassthroughInputStream extends InputStream {
         }
     }
 
-    @Override // java.io.InputStream
+    @Override
     public int read(byte[] bArr, int i, int i2) throws IOException {
         try {
             return this.wrapped.read(bArr, i, i2);
@@ -90,12 +89,12 @@ public final class ExceptionPassthroughInputStream extends InputStream {
         }
     }
 
-    @Override // java.io.InputStream
+    @Override
     public synchronized void reset() throws IOException {
         this.wrapped.reset();
     }
 
-    @Override // java.io.InputStream
+    @Override
     public long skip(long j) throws IOException {
         try {
             return this.wrapped.skip(j);

@@ -8,7 +8,6 @@ import androidx.cardview.widget.CardView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class ItemColorBinding implements ViewBinding {
     public final CardView parentCardView;
     private final CardView rootView;
@@ -22,7 +21,7 @@ public final class ItemColorBinding implements ViewBinding {
         this.viewBgLocked = viewBgLocked;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public CardView getRoot() {
         return this.rootView;
     }

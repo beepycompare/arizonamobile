@@ -8,15 +8,14 @@ import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public enum SubscriptionHelper implements Subscription {
     CANCELLED;
 
-    @Override // org.reactivestreams.Subscription
+    @Override
     public void cancel() {
     }
 
-    @Override // org.reactivestreams.Subscription
+    @Override
     public void request(long j) {
     }
 

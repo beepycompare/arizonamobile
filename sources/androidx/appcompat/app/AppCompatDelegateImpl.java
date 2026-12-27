@@ -53,7 +53,6 @@ import androidx.appcompat.R;
 import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.content.res.AppCompatResources;
 import androidx.appcompat.view.ActionMode;
-import androidx.appcompat.view.StandaloneActionMode;
 import androidx.appcompat.view.SupportActionModeWrapper;
 import androidx.appcompat.view.SupportMenuInflater;
 import androidx.appcompat.view.WindowCallbackWrapper;
@@ -69,10 +68,8 @@ import androidx.appcompat.widget.FitWindowsViewGroup;
 import androidx.appcompat.widget.TintTypedArray;
 import androidx.appcompat.widget.Toolbar;
 import androidx.appcompat.widget.VectorEnabledTintResources;
-import androidx.appcompat.widget.ViewStubCompat;
 import androidx.appcompat.widget.ViewUtils;
 import androidx.collection.SimpleArrayMap;
-import androidx.core.app.ActivityCompat;
 import androidx.core.app.NavUtils;
 import androidx.core.content.ContextCompat;
 import androidx.core.content.res.ResourcesCompat;
@@ -84,19 +81,15 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.ViewPropertyAnimatorCompat;
 import androidx.core.view.ViewPropertyAnimatorListenerAdapter;
 import androidx.core.view.WindowInsetsCompat;
-import androidx.core.widget.PopupWindowCompat;
 import androidx.lifecycle.Lifecycle;
 import androidx.lifecycle.LifecycleOwner;
 import androidx.media3.common.MimeTypes;
-import androidx.media3.extractor.ts.PsExtractor;
 import java.lang.Thread;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 import org.xmlpull.v1.XmlPullParser;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes.dex */
-public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuilder.Callback, LayoutInflater.Factory2 {
+class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuilder.Callback, LayoutInflater.Factory2 {
     static final String EXCEPTION_HANDLER_MESSAGE_SUFFIX = ". If the resource you are trying to use is a vector resource, you may be referencing it in an unsupported way. See AppCompatDelegate.setCompatVectorFromResourcesEnabled() for more info.";
     private static boolean sInstalledExceptionHandler;
     ActionBar mActionBar;
@@ -156,31 +149,27 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
     private static final int[] sWindowBackgroundStyleable = {16842836};
     private static final boolean sCanReturnDifferentContext = !"robolectric".equals(Build.FINGERPRINT);
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes.dex */
-    public interface ActionBarMenuCallback {
+    interface ActionBarMenuCallback {
         View onCreatePanelView(int i);
 
         boolean onPreparePanel(int i);
     }
 
-    @Override // androidx.appcompat.app.AppCompatDelegate
+    @Override
     public void onSaveInstanceState(Bundle bundle) {
     }
 
     void onSubDecorInstalled(ViewGroup viewGroup) {
     }
 
-    /* renamed from: androidx.appcompat.app.AppCompatDelegateImpl$1  reason: invalid class name */
-    /* loaded from: classes4.dex */
     class AnonymousClass1 implements Thread.UncaughtExceptionHandler {
-        final /* synthetic */ Thread.UncaughtExceptionHandler val$defHandler;
+        final Thread.UncaughtExceptionHandler val$defHandler;
 
         AnonymousClass1(Thread.UncaughtExceptionHandler uncaughtExceptionHandler) {
             this.val$defHandler = uncaughtExceptionHandler;
         }
 
-        @Override // java.lang.Thread.UncaughtExceptionHandler
+        @Override
         public void uncaughtException(Thread thread, Throwable th) {
             if (shouldWrapException(th)) {
                 Resources.NotFoundException notFoundException = new Resources.NotFoundException(th.getMessage() + AppCompatDelegateImpl.EXCEPTION_HANDLER_MESSAGE_SUFFIX);
@@ -198,23 +187,19 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public AppCompatDelegateImpl(Activity activity, AppCompatCallback appCompatCallback) {
+    AppCompatDelegateImpl(Activity activity, AppCompatCallback appCompatCallback) {
         this(activity, null, appCompatCallback, activity);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public AppCompatDelegateImpl(Dialog dialog, AppCompatCallback appCompatCallback) {
+    AppCompatDelegateImpl(Dialog dialog, AppCompatCallback appCompatCallback) {
         this(dialog.getContext(), dialog.getWindow(), appCompatCallback, dialog);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public AppCompatDelegateImpl(Context context, Window window, AppCompatCallback appCompatCallback) {
+    AppCompatDelegateImpl(Context context, Window window, AppCompatCallback appCompatCallback) {
         this(context, window, appCompatCallback, context);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public AppCompatDelegateImpl(Context context, Activity activity, AppCompatCallback appCompatCallback) {
+    AppCompatDelegateImpl(Context context, Activity activity, AppCompatCallback appCompatCallback) {
         this(context, null, appCompatCallback, activity);
     }
 
@@ -225,8 +210,8 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
         this.mFadeAnim = null;
         this.mHandleNativeActionModes = true;
         this.mLocalNightMode = -100;
-        this.mInvalidatePanelMenuRunnable = new Runnable() { // from class: androidx.appcompat.app.AppCompatDelegateImpl.2
-            @Override // java.lang.Runnable
+        this.mInvalidatePanelMenuRunnable = new Runnable() {
+            @Override
             public void run() {
                 if ((AppCompatDelegateImpl.this.mInvalidatePanelMenuFeatures & 1) != 0) {
                     AppCompatDelegateImpl.this.doInvalidatePanelMenu(0);
@@ -254,7 +239,7 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
         AppCompatDrawableManager.preload();
     }
 
-    @Override // androidx.appcompat.app.AppCompatDelegate
+    @Override
     public void setOnBackInvokedDispatcher(OnBackInvokedDispatcher onBackInvokedDispatcher) {
         OnBackInvokedCallback onBackInvokedCallback;
         super.setOnBackInvokedDispatcher(onBackInvokedDispatcher);
@@ -288,7 +273,7 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
         }
     }
 
-    @Override // androidx.appcompat.app.AppCompatDelegate
+    @Override
     public Context attachBaseContext2(Context context) {
         AppCompatDelegateImpl appCompatDelegateImpl;
         Context context2;
@@ -338,7 +323,7 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
         return super.attachBaseContext2(contextThemeWrapper);
     }
 
-    @Override // androidx.appcompat.app.AppCompatDelegate
+    @Override
     public void onCreate(Bundle bundle) {
         String str;
         this.mBaseContextAttached = true;
@@ -365,12 +350,12 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
         this.mCreated = true;
     }
 
-    @Override // androidx.appcompat.app.AppCompatDelegate
+    @Override
     public void onPostCreate(Bundle bundle) {
         ensureSubDecor();
     }
 
-    @Override // androidx.appcompat.app.AppCompatDelegate
+    @Override
     public ActionBar getSupportActionBar() {
         initWindowDecorActionBar();
         return this.mActionBar;
@@ -400,7 +385,7 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
         }
     }
 
-    @Override // androidx.appcompat.app.AppCompatDelegate
+    @Override
     public void setSupportActionBar(Toolbar toolbar) {
         if (this.mHost instanceof Activity) {
             ActionBar supportActionBar = getSupportActionBar();
@@ -430,7 +415,7 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
         return themedContext == null ? this.mContext : themedContext;
     }
 
-    @Override // androidx.appcompat.app.AppCompatDelegate
+    @Override
     public MenuInflater getMenuInflater() {
         if (this.mMenuInflater == null) {
             initWindowDecorActionBar();
@@ -440,13 +425,13 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
         return this.mMenuInflater;
     }
 
-    @Override // androidx.appcompat.app.AppCompatDelegate
+    @Override
     public <T extends View> T findViewById(int i) {
         ensureSubDecor();
         return (T) this.mWindow.findViewById(i);
     }
 
-    @Override // androidx.appcompat.app.AppCompatDelegate
+    @Override
     public void onConfigurationChanged(Configuration configuration) {
         ActionBar supportActionBar;
         if (this.mHasActionBar && this.mSubDecorInstalled && (supportActionBar = getSupportActionBar()) != null) {
@@ -457,12 +442,12 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
         applyApplicationSpecificConfig(false, false);
     }
 
-    @Override // androidx.appcompat.app.AppCompatDelegate
+    @Override
     public void onStart() {
         applyApplicationSpecificConfig(true, false);
     }
 
-    @Override // androidx.appcompat.app.AppCompatDelegate
+    @Override
     public void onStop() {
         ActionBar supportActionBar = getSupportActionBar();
         if (supportActionBar != null) {
@@ -470,7 +455,7 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
         }
     }
 
-    @Override // androidx.appcompat.app.AppCompatDelegate
+    @Override
     public void onPostResume() {
         ActionBar supportActionBar = getSupportActionBar();
         if (supportActionBar != null) {
@@ -478,7 +463,7 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
         }
     }
 
-    @Override // androidx.appcompat.app.AppCompatDelegate
+    @Override
     public void setContentView(View view) {
         ensureSubDecor();
         ViewGroup viewGroup = (ViewGroup) this.mSubDecor.findViewById(16908290);
@@ -487,7 +472,7 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
         this.mAppCompatWindowCallback.bypassOnContentChanged(this.mWindow.getCallback());
     }
 
-    @Override // androidx.appcompat.app.AppCompatDelegate
+    @Override
     public void setContentView(int i) {
         ensureSubDecor();
         ViewGroup viewGroup = (ViewGroup) this.mSubDecor.findViewById(16908290);
@@ -496,7 +481,7 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
         this.mAppCompatWindowCallback.bypassOnContentChanged(this.mWindow.getCallback());
     }
 
-    @Override // androidx.appcompat.app.AppCompatDelegate
+    @Override
     public void setContentView(View view, ViewGroup.LayoutParams layoutParams) {
         ensureSubDecor();
         ViewGroup viewGroup = (ViewGroup) this.mSubDecor.findViewById(16908290);
@@ -505,43 +490,67 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
         this.mAppCompatWindowCallback.bypassOnContentChanged(this.mWindow.getCallback());
     }
 
-    @Override // androidx.appcompat.app.AppCompatDelegate
+    @Override
     public void addContentView(View view, ViewGroup.LayoutParams layoutParams) {
         ensureSubDecor();
         ((ViewGroup) this.mSubDecor.findViewById(16908290)).addView(view, layoutParams);
         this.mAppCompatWindowCallback.bypassOnContentChanged(this.mWindow.getCallback());
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:18:0x0058  */
-    @Override // androidx.appcompat.app.AppCompatDelegate
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
     public void onDestroy() {
-        ActionBar actionBar;
-        if (this.mHost instanceof Activity) {
-            removeActivityDelegate(this);
-        }
-        if (this.mInvalidatePanelMenuPosted) {
-            this.mWindow.getDecorView().removeCallbacks(this.mInvalidatePanelMenuRunnable);
-        }
-        this.mDestroyed = true;
-        if (this.mLocalNightMode != -100) {
-            Object obj = this.mHost;
-            if ((obj instanceof Activity) && ((Activity) obj).isChangingConfigurations()) {
-                sLocalNightModes.put(this.mHost.getClass().getName(), Integer.valueOf(this.mLocalNightMode));
-                actionBar = this.mActionBar;
-                if (actionBar != null) {
-                    actionBar.onDestroy();
-                }
-                cleanupAutoManagers();
-            }
-        }
-        sLocalNightModes.remove(this.mHost.getClass().getName());
-        actionBar = this.mActionBar;
-        if (actionBar != null) {
-        }
-        cleanupAutoManagers();
+        /*
+            r3 = this;
+            java.lang.Object r0 = r3.mHost
+            boolean r0 = r0 instanceof android.app.Activity
+            if (r0 == 0) goto L9
+            removeActivityDelegate(r3)
+        L9:
+            boolean r0 = r3.mInvalidatePanelMenuPosted
+            if (r0 == 0) goto L18
+            android.view.Window r0 = r3.mWindow
+            android.view.View r0 = r0.getDecorView()
+            java.lang.Runnable r1 = r3.mInvalidatePanelMenuRunnable
+            r0.removeCallbacks(r1)
+        L18:
+            r0 = 1
+            r3.mDestroyed = r0
+            int r0 = r3.mLocalNightMode
+            r1 = -100
+            if (r0 == r1) goto L45
+            java.lang.Object r0 = r3.mHost
+            boolean r1 = r0 instanceof android.app.Activity
+            if (r1 == 0) goto L45
+            android.app.Activity r0 = (android.app.Activity) r0
+            boolean r0 = r0.isChangingConfigurations()
+            if (r0 == 0) goto L45
+            androidx.collection.SimpleArrayMap<java.lang.String, java.lang.Integer> r0 = androidx.appcompat.app.AppCompatDelegateImpl.sLocalNightModes
+            java.lang.Object r1 = r3.mHost
+            java.lang.Class r1 = r1.getClass()
+            java.lang.String r1 = r1.getName()
+            int r2 = r3.mLocalNightMode
+            java.lang.Integer r2 = java.lang.Integer.valueOf(r2)
+            r0.put(r1, r2)
+            goto L54
+        L45:
+            androidx.collection.SimpleArrayMap<java.lang.String, java.lang.Integer> r0 = androidx.appcompat.app.AppCompatDelegateImpl.sLocalNightModes
+            java.lang.Object r1 = r3.mHost
+            java.lang.Class r1 = r1.getClass()
+            java.lang.String r1 = r1.getName()
+            r0.remove(r1)
+        L54:
+            androidx.appcompat.app.ActionBar r0 = r3.mActionBar
+            if (r0 == 0) goto L5b
+            r0.onDestroy()
+        L5b:
+            r3.cleanupAutoManagers()
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.appcompat.app.AppCompatDelegateImpl.onDestroy():void");
     }
 
     private void cleanupAutoManagers() {
@@ -555,7 +564,7 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
         }
     }
 
-    @Override // androidx.appcompat.app.AppCompatDelegate
+    @Override
     public void setTheme(int i) {
         this.mThemeResId = i;
     }
@@ -686,8 +695,8 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
         if (viewGroup == null) {
             throw new IllegalArgumentException("AppCompat does not support the current theme features: { windowActionBar: " + this.mHasActionBar + ", windowActionBarOverlay: " + this.mOverlayActionBar + ", android:windowIsFloating: " + this.mIsFloating + ", windowActionModeOverlay: " + this.mOverlayActionMode + ", windowNoTitle: " + this.mWindowNoTitle + " }");
         }
-        ViewCompat.setOnApplyWindowInsetsListener(viewGroup, new OnApplyWindowInsetsListener() { // from class: androidx.appcompat.app.AppCompatDelegateImpl.3
-            @Override // androidx.core.view.OnApplyWindowInsetsListener
+        ViewCompat.setOnApplyWindowInsetsListener(viewGroup, new OnApplyWindowInsetsListener() {
+            @Override
             public WindowInsetsCompat onApplyWindowInsets(View view, WindowInsetsCompat windowInsetsCompat) {
                 int systemWindowInsetTop = windowInsetsCompat.getSystemWindowInsetTop();
                 int updateStatusGuard = AppCompatDelegateImpl.this.updateStatusGuard(windowInsetsCompat, null);
@@ -716,12 +725,12 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
             }
         }
         this.mWindow.setContentView(viewGroup);
-        contentFrameLayout.setAttachListener(new ContentFrameLayout.OnAttachListener() { // from class: androidx.appcompat.app.AppCompatDelegateImpl.5
-            @Override // androidx.appcompat.widget.ContentFrameLayout.OnAttachListener
+        contentFrameLayout.setAttachListener(new ContentFrameLayout.OnAttachListener() {
+            @Override
             public void onAttachedFromWindow() {
             }
 
-            @Override // androidx.appcompat.widget.ContentFrameLayout.OnAttachListener
+            @Override
             public void onDetachedFromWindow() {
                 AppCompatDelegateImpl.this.dismissPopups();
             }
@@ -729,13 +738,11 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
         return viewGroup;
     }
 
-    /* renamed from: androidx.appcompat.app.AppCompatDelegateImpl$4  reason: invalid class name */
-    /* loaded from: classes.dex */
     class AnonymousClass4 implements FitWindowsViewGroup.OnFitSystemWindowsListener {
         AnonymousClass4() {
         }
 
-        @Override // androidx.appcompat.widget.FitWindowsViewGroup.OnFitSystemWindowsListener
+        @Override
         public void onFitSystemWindows(Rect rect) {
             rect.top = AppCompatDelegateImpl.this.updateStatusGuard(null, rect);
         }
@@ -764,7 +771,7 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
         contentFrameLayout.requestLayout();
     }
 
-    @Override // androidx.appcompat.app.AppCompatDelegate
+    @Override
     public boolean requestWindowFeature(int i) {
         int sanitizeWindowFeatureId = sanitizeWindowFeatureId(i);
         if (this.mWindowNoTitle && sanitizeWindowFeatureId == 108) {
@@ -802,7 +809,7 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
         }
     }
 
-    @Override // androidx.appcompat.app.AppCompatDelegate
+    @Override
     public boolean hasWindowFeature(int i) {
         boolean z;
         int sanitizeWindowFeatureId = sanitizeWindowFeatureId(i);
@@ -822,7 +829,7 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
         return z || this.mWindow.hasFeature(i);
     }
 
-    @Override // androidx.appcompat.app.AppCompatDelegate
+    @Override
     public final void setTitle(CharSequence charSequence) {
         this.mTitle = charSequence;
         DecorContentParent decorContentParent = this.mDecorContentParent;
@@ -868,7 +875,7 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
         supportActionBar.dispatchMenuVisibilityChanged(true);
     }
 
-    @Override // androidx.appcompat.view.menu.MenuBuilder.Callback
+    @Override
     public boolean onMenuItemSelected(MenuBuilder menuBuilder, MenuItem menuItem) {
         PanelFeatureState findMenuPanel;
         Window.Callback windowCallback = getWindowCallback();
@@ -878,12 +885,12 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
         return windowCallback.onMenuItemSelected(findMenuPanel.featureId, menuItem);
     }
 
-    @Override // androidx.appcompat.view.menu.MenuBuilder.Callback
+    @Override
     public void onMenuModeChange(MenuBuilder menuBuilder) {
         reopenMenu(true);
     }
 
-    @Override // androidx.appcompat.app.AppCompatDelegate
+    @Override
     public ActionMode startSupportActionMode(ActionMode.Callback callback) {
         AppCompatCallback appCompatCallback;
         if (callback == null) {
@@ -909,7 +916,7 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
         return this.mActionMode;
     }
 
-    @Override // androidx.appcompat.app.AppCompatDelegate
+    @Override
     public void invalidateOptionsMenu() {
         if (peekSupportActionBar() == null || getSupportActionBar().invalidateOptionsMenu()) {
             return;
@@ -917,154 +924,16 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
         invalidatePanelMenu(0);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:16:0x0025  */
-    /* JADX WARN: Removed duplicated region for block: B:17:0x0029  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    ActionMode startSupportActionModeFromWindow(ActionMode.Callback callback) {
-        ActionMode actionMode;
-        ActionMode actionMode2;
-        AppCompatCallback appCompatCallback;
-        endOnGoingFadeAnimation();
-        ActionMode actionMode3 = this.mActionMode;
-        if (actionMode3 != null) {
-            actionMode3.finish();
-        }
-        if (!(callback instanceof ActionModeCallbackWrapperV9)) {
-            callback = new ActionModeCallbackWrapperV9(callback);
-        }
-        AppCompatCallback appCompatCallback2 = this.mAppCompatCallback;
-        if (appCompatCallback2 != null && !this.mDestroyed) {
-            try {
-                actionMode = appCompatCallback2.onWindowStartingSupportActionMode(callback);
-            } catch (AbstractMethodError unused) {
-            }
-            if (actionMode == null) {
-                this.mActionMode = actionMode;
-            } else {
-                if (this.mActionModeView == null) {
-                    if (this.mIsFloating) {
-                        TypedValue typedValue = new TypedValue();
-                        Resources.Theme theme = this.mContext.getTheme();
-                        theme.resolveAttribute(R.attr.actionBarTheme, typedValue, true);
-                        int i = typedValue.resourceId;
-                        Context context = this.mContext;
-                        if (i != 0) {
-                            Resources.Theme newTheme = context.getResources().newTheme();
-                            newTheme.setTo(theme);
-                            newTheme.applyStyle(typedValue.resourceId, true);
-                            context = new androidx.appcompat.view.ContextThemeWrapper(this.mContext, 0);
-                            context.getTheme().setTo(newTheme);
-                        }
-                        this.mActionModeView = new ActionBarContextView(context);
-                        PopupWindow popupWindow = new PopupWindow(context, (AttributeSet) null, R.attr.actionModePopupWindowStyle);
-                        this.mActionModePopup = popupWindow;
-                        PopupWindowCompat.setWindowLayoutType(popupWindow, 2);
-                        this.mActionModePopup.setContentView(this.mActionModeView);
-                        this.mActionModePopup.setWidth(-1);
-                        context.getTheme().resolveAttribute(R.attr.actionBarSize, typedValue, true);
-                        this.mActionModeView.setContentHeight(TypedValue.complexToDimensionPixelSize(typedValue.data, context.getResources().getDisplayMetrics()));
-                        this.mActionModePopup.setHeight(-2);
-                        this.mShowActionModePopup = new Runnable() { // from class: androidx.appcompat.app.AppCompatDelegateImpl.6
-                            @Override // java.lang.Runnable
-                            public void run() {
-                                AppCompatDelegateImpl.this.mActionModePopup.showAtLocation(AppCompatDelegateImpl.this.mActionModeView, 55, 0, 0);
-                                AppCompatDelegateImpl.this.endOnGoingFadeAnimation();
-                                boolean shouldAnimateActionModeView = AppCompatDelegateImpl.this.shouldAnimateActionModeView();
-                                AppCompatDelegateImpl appCompatDelegateImpl = AppCompatDelegateImpl.this;
-                                if (shouldAnimateActionModeView) {
-                                    appCompatDelegateImpl.mActionModeView.setAlpha(0.0f);
-                                    AppCompatDelegateImpl appCompatDelegateImpl2 = AppCompatDelegateImpl.this;
-                                    appCompatDelegateImpl2.mFadeAnim = ViewCompat.animate(appCompatDelegateImpl2.mActionModeView).alpha(1.0f);
-                                    AppCompatDelegateImpl.this.mFadeAnim.setListener(new ViewPropertyAnimatorListenerAdapter() { // from class: androidx.appcompat.app.AppCompatDelegateImpl.6.1
-                                        @Override // androidx.core.view.ViewPropertyAnimatorListenerAdapter, androidx.core.view.ViewPropertyAnimatorListener
-                                        public void onAnimationStart(View view) {
-                                            AppCompatDelegateImpl.this.mActionModeView.setVisibility(0);
-                                        }
-
-                                        @Override // androidx.core.view.ViewPropertyAnimatorListenerAdapter, androidx.core.view.ViewPropertyAnimatorListener
-                                        public void onAnimationEnd(View view) {
-                                            AppCompatDelegateImpl.this.mActionModeView.setAlpha(1.0f);
-                                            AppCompatDelegateImpl.this.mFadeAnim.setListener(null);
-                                            AppCompatDelegateImpl.this.mFadeAnim = null;
-                                        }
-                                    });
-                                    return;
-                                }
-                                appCompatDelegateImpl.mActionModeView.setAlpha(1.0f);
-                                AppCompatDelegateImpl.this.mActionModeView.setVisibility(0);
-                            }
-                        };
-                    } else {
-                        ViewStubCompat viewStubCompat = (ViewStubCompat) this.mSubDecor.findViewById(R.id.action_mode_bar_stub);
-                        if (viewStubCompat != null) {
-                            viewStubCompat.setLayoutInflater(LayoutInflater.from(getActionBarThemedContext()));
-                            this.mActionModeView = (ActionBarContextView) viewStubCompat.inflate();
-                        }
-                    }
-                }
-                if (this.mActionModeView != null) {
-                    endOnGoingFadeAnimation();
-                    this.mActionModeView.killMode();
-                    StandaloneActionMode standaloneActionMode = new StandaloneActionMode(this.mActionModeView.getContext(), this.mActionModeView, callback, this.mActionModePopup == null);
-                    if (callback.onCreateActionMode(standaloneActionMode, standaloneActionMode.getMenu())) {
-                        standaloneActionMode.invalidate();
-                        this.mActionModeView.initForMode(standaloneActionMode);
-                        this.mActionMode = standaloneActionMode;
-                        boolean shouldAnimateActionModeView = shouldAnimateActionModeView();
-                        ActionBarContextView actionBarContextView = this.mActionModeView;
-                        if (shouldAnimateActionModeView) {
-                            actionBarContextView.setAlpha(0.0f);
-                            ViewPropertyAnimatorCompat alpha = ViewCompat.animate(this.mActionModeView).alpha(1.0f);
-                            this.mFadeAnim = alpha;
-                            alpha.setListener(new ViewPropertyAnimatorListenerAdapter() { // from class: androidx.appcompat.app.AppCompatDelegateImpl.7
-                                @Override // androidx.core.view.ViewPropertyAnimatorListenerAdapter, androidx.core.view.ViewPropertyAnimatorListener
-                                public void onAnimationStart(View view) {
-                                    AppCompatDelegateImpl.this.mActionModeView.setVisibility(0);
-                                    if (AppCompatDelegateImpl.this.mActionModeView.getParent() instanceof View) {
-                                        ViewCompat.requestApplyInsets((View) AppCompatDelegateImpl.this.mActionModeView.getParent());
-                                    }
-                                }
-
-                                @Override // androidx.core.view.ViewPropertyAnimatorListenerAdapter, androidx.core.view.ViewPropertyAnimatorListener
-                                public void onAnimationEnd(View view) {
-                                    AppCompatDelegateImpl.this.mActionModeView.setAlpha(1.0f);
-                                    AppCompatDelegateImpl.this.mFadeAnim.setListener(null);
-                                    AppCompatDelegateImpl.this.mFadeAnim = null;
-                                }
-                            });
-                        } else {
-                            actionBarContextView.setAlpha(1.0f);
-                            this.mActionModeView.setVisibility(0);
-                            if (this.mActionModeView.getParent() instanceof View) {
-                                ViewCompat.requestApplyInsets((View) this.mActionModeView.getParent());
-                            }
-                        }
-                        if (this.mActionModePopup != null) {
-                            this.mWindow.getDecorView().post(this.mShowActionModePopup);
-                        }
-                    } else {
-                        this.mActionMode = null;
-                    }
-                }
-            }
-            actionMode2 = this.mActionMode;
-            if (actionMode2 != null && (appCompatCallback = this.mAppCompatCallback) != null) {
-                appCompatCallback.onSupportActionModeStarted(actionMode2);
-            }
-            updateBackInvokedCallbackState();
-            return this.mActionMode;
-        }
-        actionMode = null;
-        if (actionMode == null) {
-        }
-        actionMode2 = this.mActionMode;
-        if (actionMode2 != null) {
-            appCompatCallback.onSupportActionModeStarted(actionMode2);
-        }
-        updateBackInvokedCallbackState();
-        return this.mActionMode;
+    androidx.appcompat.view.ActionMode startSupportActionModeFromWindow(androidx.appcompat.view.ActionMode.Callback r8) {
+        /*
+            Method dump skipped, instructions count: 359
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.appcompat.app.AppCompatDelegateImpl.startSupportActionModeFromWindow(androidx.appcompat.view.ActionMode$Callback):androidx.appcompat.view.ActionMode");
     }
 
     final boolean shouldAnimateActionModeView() {
@@ -1072,12 +941,12 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
         return this.mSubDecorInstalled && (viewGroup = this.mSubDecor) != null && viewGroup.isLaidOut();
     }
 
-    @Override // androidx.appcompat.app.AppCompatDelegate
+    @Override
     public void setHandleNativeActionModesEnabled(boolean z) {
         this.mHandleNativeActionModes = z;
     }
 
-    @Override // androidx.appcompat.app.AppCompatDelegate
+    @Override
     public boolean isHandleNativeActionModesEnabled() {
         return this.mHandleNativeActionModes;
     }
@@ -1097,8 +966,7 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
         return (panelState != null && panelState.isOpen) || this.mActionMode != null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean onBackPressed() {
+    boolean onBackPressed() {
         boolean z = this.mLongPressBackDown;
         this.mLongPressBackDown = false;
         PanelFeatureState panelState = getPanelState(0, false);
@@ -1177,7 +1045,7 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
         return false;
     }
 
-    @Override // androidx.appcompat.app.AppCompatDelegate
+    @Override
     public View createView(View view, String str, Context context, AttributeSet attributeSet) {
         boolean z;
         boolean z2 = false;
@@ -1232,7 +1100,7 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
         return true;
     }
 
-    @Override // androidx.appcompat.app.AppCompatDelegate
+    @Override
     public void installViewFactory() {
         LayoutInflater from = LayoutInflater.from(this.mContext);
         if (from.getFactory() == null) {
@@ -1243,12 +1111,12 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
         }
     }
 
-    @Override // android.view.LayoutInflater.Factory2
+    @Override
     public final View onCreateView(View view, String str, Context context, AttributeSet attributeSet) {
         return createView(view, str, context, attributeSet);
     }
 
-    @Override // android.view.LayoutInflater.Factory
+    @Override
     public View onCreateView(String str, Context context, AttributeSet attributeSet) {
         return onCreateView(null, str, context, attributeSet);
     }
@@ -1265,77 +1133,16 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
         return null;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:65:0x00f6  */
-    /* JADX WARN: Removed duplicated region for block: B:71:? A[RETURN, SYNTHETIC] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private void openPanel(PanelFeatureState panelFeatureState, KeyEvent keyEvent) {
-        int i;
-        ViewGroup.LayoutParams layoutParams;
-        if (panelFeatureState.isOpen || this.mDestroyed) {
-            return;
-        }
-        if (panelFeatureState.featureId == 0 && (this.mContext.getResources().getConfiguration().screenLayout & 15) == 4) {
-            return;
-        }
-        Window.Callback windowCallback = getWindowCallback();
-        if (windowCallback != null && !windowCallback.onMenuOpened(panelFeatureState.featureId, panelFeatureState.menu)) {
-            closePanel(panelFeatureState, true);
-            return;
-        }
-        WindowManager windowManager = (WindowManager) this.mContext.getSystemService("window");
-        if (windowManager == null || !preparePanel(panelFeatureState, keyEvent)) {
-            return;
-        }
-        if (panelFeatureState.decorView == null || panelFeatureState.refreshDecorView) {
-            if (panelFeatureState.decorView == null) {
-                if (!initializePanelDecor(panelFeatureState) || panelFeatureState.decorView == null) {
-                    return;
-                }
-            } else if (panelFeatureState.refreshDecorView && panelFeatureState.decorView.getChildCount() > 0) {
-                panelFeatureState.decorView.removeAllViews();
-            }
-            if (!initializePanelContent(panelFeatureState) || !panelFeatureState.hasPanelItems()) {
-                panelFeatureState.refreshDecorView = true;
-                return;
-            }
-            ViewGroup.LayoutParams layoutParams2 = panelFeatureState.shownPanelView.getLayoutParams();
-            if (layoutParams2 == null) {
-                layoutParams2 = new ViewGroup.LayoutParams(-2, -2);
-            }
-            panelFeatureState.decorView.setBackgroundResource(panelFeatureState.background);
-            ViewParent parent = panelFeatureState.shownPanelView.getParent();
-            if (parent instanceof ViewGroup) {
-                ((ViewGroup) parent).removeView(panelFeatureState.shownPanelView);
-            }
-            panelFeatureState.decorView.addView(panelFeatureState.shownPanelView, layoutParams2);
-            if (!panelFeatureState.shownPanelView.hasFocus()) {
-                panelFeatureState.shownPanelView.requestFocus();
-            }
-        } else if (panelFeatureState.createdPanelView != null && (layoutParams = panelFeatureState.createdPanelView.getLayoutParams()) != null && layoutParams.width == -1) {
-            i = -1;
-            panelFeatureState.isHandled = false;
-            WindowManager.LayoutParams layoutParams3 = new WindowManager.LayoutParams(i, -2, panelFeatureState.x, panelFeatureState.y, 1002, 8519680, -3);
-            layoutParams3.gravity = panelFeatureState.gravity;
-            layoutParams3.windowAnimations = panelFeatureState.windowAnimations;
-            windowManager.addView(panelFeatureState.decorView, layoutParams3);
-            panelFeatureState.isOpen = true;
-            if (panelFeatureState.featureId != 0) {
-                updateBackInvokedCallbackState();
-                return;
-            }
-            return;
-        }
-        i = -2;
-        panelFeatureState.isHandled = false;
-        WindowManager.LayoutParams layoutParams32 = new WindowManager.LayoutParams(i, -2, panelFeatureState.x, panelFeatureState.y, 1002, 8519680, -3);
-        layoutParams32.gravity = panelFeatureState.gravity;
-        layoutParams32.windowAnimations = panelFeatureState.windowAnimations;
-        windowManager.addView(panelFeatureState.decorView, layoutParams32);
-        panelFeatureState.isOpen = true;
-        if (panelFeatureState.featureId != 0) {
-        }
+    private void openPanel(androidx.appcompat.app.AppCompatDelegateImpl.PanelFeatureState r12, android.view.KeyEvent r13) {
+        /*
+            Method dump skipped, instructions count: 253
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.appcompat.app.AppCompatDelegateImpl.openPanel(androidx.appcompat.app.AppCompatDelegateImpl$PanelFeatureState, android.view.KeyEvent):void");
     }
 
     private boolean initializePanelDecor(PanelFeatureState panelFeatureState) {
@@ -1831,17 +1638,17 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
         panelState.menu.close();
     }
 
-    @Override // androidx.appcompat.app.AppCompatDelegate
+    @Override
     public Context getContextForDelegate() {
         return this.mContext;
     }
 
-    @Override // androidx.appcompat.app.AppCompatDelegate
+    @Override
     public boolean applyDayNight() {
         return applyApplicationSpecificConfig(true);
     }
 
-    @Override // androidx.appcompat.app.AppCompatDelegate
+    @Override
     boolean applyAppLocales() {
         if (isAutoStorageOptedIn(this.mContext) && getRequestedAppLocales() != null && !getRequestedAppLocales().equals(getStoredAppLocales())) {
             asyncExecuteSyncRequestedAndStoredLocales(this.mContext);
@@ -1893,7 +1700,7 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
         return null;
     }
 
-    @Override // androidx.appcompat.app.AppCompatDelegate
+    @Override
     public void setLocalNightMode(int i) {
         if (this.mLocalNightMode != i) {
             this.mLocalNightMode = i;
@@ -1903,7 +1710,7 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
         }
     }
 
-    @Override // androidx.appcompat.app.AppCompatDelegate
+    @Override
     public int getLocalNightMode() {
         return this.mLocalNightMode;
     }
@@ -1966,67 +1773,126 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
         return configuration2;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:45:0x009d  */
-    /* JADX WARN: Removed duplicated region for block: B:54:0x00b9  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private boolean updateAppConfiguration(int i, LocaleListCompat localeListCompat, boolean z) {
-        boolean z2;
-        Configuration createOverrideAppConfiguration = createOverrideAppConfiguration(this.mContext, i, localeListCompat, null, false);
-        int activityHandlesConfigChangesFlags = getActivityHandlesConfigChangesFlags(this.mContext);
-        Configuration configuration = this.mEffectiveConfiguration;
-        if (configuration == null) {
-            configuration = this.mContext.getResources().getConfiguration();
-        }
-        int i2 = configuration.uiMode & 48;
-        int i3 = createOverrideAppConfiguration.uiMode & 48;
-        LocaleListCompat configurationLocales = getConfigurationLocales(configuration);
-        LocaleListCompat configurationLocales2 = localeListCompat == null ? null : getConfigurationLocales(createOverrideAppConfiguration);
-        int i4 = i2 != i3 ? 512 : 0;
-        if (configurationLocales2 != null && !configurationLocales.equals(configurationLocales2)) {
-            i4 |= 8196;
-        }
-        boolean z3 = true;
-        if (((~activityHandlesConfigChangesFlags) & i4) != 0 && z && this.mBaseContextAttached && (sCanReturnDifferentContext || this.mCreated)) {
-            Object obj = this.mHost;
-            if ((obj instanceof Activity) && !((Activity) obj).isChild()) {
-                if (Build.VERSION.SDK_INT >= 31 && (i4 & 8192) != 0) {
-                    ((Activity) this.mHost).getWindow().getDecorView().setLayoutDirection(createOverrideAppConfiguration.getLayoutDirection());
-                }
-                ActivityCompat.recreate((Activity) this.mHost);
-                z2 = true;
-                if (!z2 || i4 == 0) {
-                    z3 = z2;
-                } else {
-                    updateResourcesConfiguration(i3, configurationLocales2, (i4 & activityHandlesConfigChangesFlags) == i4, null);
-                }
-                if (z3) {
-                    Object obj2 = this.mHost;
-                    if (obj2 instanceof AppCompatActivity) {
-                        if ((i4 & 512) != 0) {
-                            ((AppCompatActivity) obj2).onNightModeChanged(i);
-                        }
-                        if ((i4 & 4) != 0) {
-                            ((AppCompatActivity) this.mHost).onLocalesChanged(localeListCompat);
-                        }
-                    }
-                }
-                if (configurationLocales2 != null) {
-                    setDefaultLocalesForLocaleList(getConfigurationLocales(this.mContext.getResources().getConfiguration()));
-                }
-                return z3;
-            }
-        }
-        z2 = false;
-        if (z2) {
-        }
-        z3 = z2;
-        if (z3) {
-        }
-        if (configurationLocales2 != null) {
-        }
-        return z3;
+    private boolean updateAppConfiguration(int r10, androidx.core.os.LocaleListCompat r11, boolean r12) {
+        /*
+            r9 = this;
+            android.content.Context r1 = r9.mContext
+            r4 = 0
+            r5 = 0
+            r0 = r9
+            r2 = r10
+            r3 = r11
+            android.content.res.Configuration r9 = r0.createOverrideAppConfiguration(r1, r2, r3, r4, r5)
+            android.content.Context r10 = r0.mContext
+            int r10 = r0.getActivityHandlesConfigChangesFlags(r10)
+            android.content.res.Configuration r11 = r0.mEffectiveConfiguration
+            if (r11 != 0) goto L1f
+            android.content.Context r11 = r0.mContext
+            android.content.res.Resources r11 = r11.getResources()
+            android.content.res.Configuration r11 = r11.getConfiguration()
+        L1f:
+            int r1 = r11.uiMode
+            r1 = r1 & 48
+            int r4 = r9.uiMode
+            r4 = r4 & 48
+            androidx.core.os.LocaleListCompat r11 = r0.getConfigurationLocales(r11)
+            r5 = 0
+            if (r3 != 0) goto L30
+            r6 = r5
+            goto L34
+        L30:
+            androidx.core.os.LocaleListCompat r6 = r0.getConfigurationLocales(r9)
+        L34:
+            r7 = 0
+            if (r1 == r4) goto L3a
+            r1 = 512(0x200, float:7.17E-43)
+            goto L3b
+        L3a:
+            r1 = r7
+        L3b:
+            if (r6 == 0) goto L45
+            boolean r11 = r11.equals(r6)
+            if (r11 != 0) goto L45
+            r1 = r1 | 8196(0x2004, float:1.1485E-41)
+        L45:
+            int r11 = ~r10
+            r11 = r11 & r1
+            r8 = 1
+            if (r11 == 0) goto L8c
+            if (r12 == 0) goto L8c
+            boolean r11 = r0.mBaseContextAttached
+            if (r11 == 0) goto L8c
+            boolean r11 = androidx.appcompat.app.AppCompatDelegateImpl.sCanReturnDifferentContext
+            if (r11 != 0) goto L58
+            boolean r11 = r0.mCreated
+            if (r11 == 0) goto L8c
+        L58:
+            java.lang.Object r11 = r0.mHost
+            boolean r12 = r11 instanceof android.app.Activity
+            if (r12 == 0) goto L8c
+            android.app.Activity r11 = (android.app.Activity) r11
+            boolean r11 = r11.isChild()
+            if (r11 != 0) goto L8c
+            int r11 = android.os.Build.VERSION.SDK_INT
+            r12 = 31
+            if (r11 < r12) goto L83
+            r11 = r1 & 8192(0x2000, float:1.148E-41)
+            if (r11 == 0) goto L83
+            java.lang.Object r11 = r0.mHost
+            android.app.Activity r11 = (android.app.Activity) r11
+            android.view.Window r11 = r11.getWindow()
+            android.view.View r11 = r11.getDecorView()
+            int r9 = r9.getLayoutDirection()
+            r11.setLayoutDirection(r9)
+        L83:
+            java.lang.Object r9 = r0.mHost
+            android.app.Activity r9 = (android.app.Activity) r9
+            androidx.core.app.ActivityCompat.recreate(r9)
+            r9 = r8
+            goto L8d
+        L8c:
+            r9 = r7
+        L8d:
+            if (r9 != 0) goto L9a
+            if (r1 == 0) goto L9a
+            r9 = r1 & r10
+            if (r9 != r1) goto L96
+            r7 = r8
+        L96:
+            r0.updateResourcesConfiguration(r4, r6, r7, r5)
+            goto L9b
+        L9a:
+            r8 = r9
+        L9b:
+            if (r8 == 0) goto Lb7
+            java.lang.Object r9 = r0.mHost
+            boolean r10 = r9 instanceof androidx.appcompat.app.AppCompatActivity
+            if (r10 == 0) goto Lb7
+            r10 = r1 & 512(0x200, float:7.17E-43)
+            if (r10 == 0) goto Lac
+            androidx.appcompat.app.AppCompatActivity r9 = (androidx.appcompat.app.AppCompatActivity) r9
+            r9.onNightModeChanged(r2)
+        Lac:
+            r9 = r1 & 4
+            if (r9 == 0) goto Lb7
+            java.lang.Object r9 = r0.mHost
+            androidx.appcompat.app.AppCompatActivity r9 = (androidx.appcompat.app.AppCompatActivity) r9
+            r9.onLocalesChanged(r3)
+        Lb7:
+            if (r6 == 0) goto Lca
+            android.content.Context r9 = r0.mContext
+            android.content.res.Resources r9 = r9.getResources()
+            android.content.res.Configuration r9 = r9.getConfiguration()
+            androidx.core.os.LocaleListCompat r9 = r0.getConfigurationLocales(r9)
+            r0.setDefaultLocalesForLocaleList(r9)
+        Lca:
+            return r8
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.appcompat.app.AppCompatDelegateImpl.updateAppConfiguration(int, androidx.core.os.LocaleListCompat, boolean):boolean");
     }
 
     private void updateResourcesConfiguration(int i, LocaleListCompat localeListCompat, boolean z, Configuration configuration) {
@@ -2103,32 +1969,30 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
         return this.mActivityHandlesConfigFlags;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes.dex */
-    public class ActionModeCallbackWrapperV9 implements ActionMode.Callback {
+    class ActionModeCallbackWrapperV9 implements ActionMode.Callback {
         private ActionMode.Callback mWrapped;
 
         public ActionModeCallbackWrapperV9(ActionMode.Callback callback) {
             this.mWrapped = callback;
         }
 
-        @Override // androidx.appcompat.view.ActionMode.Callback
+        @Override
         public boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
             return this.mWrapped.onCreateActionMode(actionMode, menu);
         }
 
-        @Override // androidx.appcompat.view.ActionMode.Callback
+        @Override
         public boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
             ViewCompat.requestApplyInsets(AppCompatDelegateImpl.this.mSubDecor);
             return this.mWrapped.onPrepareActionMode(actionMode, menu);
         }
 
-        @Override // androidx.appcompat.view.ActionMode.Callback
+        @Override
         public boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
             return this.mWrapped.onActionItemClicked(actionMode, menuItem);
         }
 
-        @Override // androidx.appcompat.view.ActionMode.Callback
+        @Override
         public void onDestroyActionMode(ActionMode actionMode) {
             this.mWrapped.onDestroyActionMode(actionMode);
             if (AppCompatDelegateImpl.this.mActionModePopup != null) {
@@ -2138,8 +2002,8 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
                 AppCompatDelegateImpl.this.endOnGoingFadeAnimation();
                 AppCompatDelegateImpl appCompatDelegateImpl = AppCompatDelegateImpl.this;
                 appCompatDelegateImpl.mFadeAnim = ViewCompat.animate(appCompatDelegateImpl.mActionModeView).alpha(0.0f);
-                AppCompatDelegateImpl.this.mFadeAnim.setListener(new ViewPropertyAnimatorListenerAdapter() { // from class: androidx.appcompat.app.AppCompatDelegateImpl.ActionModeCallbackWrapperV9.1
-                    @Override // androidx.core.view.ViewPropertyAnimatorListenerAdapter, androidx.core.view.ViewPropertyAnimatorListener
+                AppCompatDelegateImpl.this.mFadeAnim.setListener(new ViewPropertyAnimatorListenerAdapter() {
+                    @Override
                     public void onAnimationEnd(View view) {
                         AppCompatDelegateImpl.this.mActionModeView.setVisibility(8);
                         PopupWindow popupWindow = AppCompatDelegateImpl.this.mActionModePopup;
@@ -2165,13 +2029,11 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes.dex */
-    public final class PanelMenuPresenterCallback implements MenuPresenter.Callback {
+    private final class PanelMenuPresenterCallback implements MenuPresenter.Callback {
         PanelMenuPresenterCallback() {
         }
 
-        @Override // androidx.appcompat.view.menu.MenuPresenter.Callback
+        @Override
         public void onCloseMenu(MenuBuilder menuBuilder, boolean z) {
             MenuBuilder rootMenu = menuBuilder.getRootMenu();
             boolean z2 = rootMenu != menuBuilder;
@@ -2191,7 +2053,7 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
             }
         }
 
-        @Override // androidx.appcompat.view.menu.MenuPresenter.Callback
+        @Override
         public boolean onOpenSubMenu(MenuBuilder menuBuilder) {
             Window.Callback windowCallback;
             if (menuBuilder != menuBuilder.getRootMenu() || !AppCompatDelegateImpl.this.mHasActionBar || (windowCallback = AppCompatDelegateImpl.this.getWindowCallback()) == null || AppCompatDelegateImpl.this.mDestroyed) {
@@ -2202,13 +2064,11 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes.dex */
-    public final class ActionMenuPresenterCallback implements MenuPresenter.Callback {
+    private final class ActionMenuPresenterCallback implements MenuPresenter.Callback {
         ActionMenuPresenterCallback() {
         }
 
-        @Override // androidx.appcompat.view.menu.MenuPresenter.Callback
+        @Override
         public boolean onOpenSubMenu(MenuBuilder menuBuilder) {
             Window.Callback windowCallback = AppCompatDelegateImpl.this.getWindowCallback();
             if (windowCallback != null) {
@@ -2218,15 +2078,13 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
             return true;
         }
 
-        @Override // androidx.appcompat.view.menu.MenuPresenter.Callback
+        @Override
         public void onCloseMenu(MenuBuilder menuBuilder, boolean z) {
             AppCompatDelegateImpl.this.checkCloseActionMenu(menuBuilder);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    /* loaded from: classes.dex */
-    public static final class PanelFeatureState {
+    protected static final class PanelFeatureState {
         int background;
         View createdPanelView;
         ViewGroup decorView;
@@ -2350,22 +2208,19 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
             this.frozenMenuState = null;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
-        /* loaded from: classes.dex */
-        public static class SavedState implements Parcelable {
-            public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.ClassLoaderCreator<SavedState>() { // from class: androidx.appcompat.app.AppCompatDelegateImpl.PanelFeatureState.SavedState.1
-                /* JADX WARN: Can't rename method to resolve collision */
-                @Override // android.os.Parcelable.ClassLoaderCreator
+        private static class SavedState implements Parcelable {
+            public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.ClassLoaderCreator<SavedState>() {
+                @Override
                 public SavedState createFromParcel(Parcel parcel, ClassLoader classLoader) {
                     return SavedState.readFromParcel(parcel, classLoader);
                 }
 
-                @Override // android.os.Parcelable.Creator
+                @Override
                 public SavedState createFromParcel(Parcel parcel) {
                     return SavedState.readFromParcel(parcel, null);
                 }
 
-                @Override // android.os.Parcelable.Creator
+                @Override
                 public SavedState[] newArray(int i) {
                     return new SavedState[i];
                 }
@@ -2374,7 +2229,7 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
             boolean isOpen;
             Bundle menuState;
 
-            @Override // android.os.Parcelable
+            @Override
             public int describeContents() {
                 return 0;
             }
@@ -2382,7 +2237,7 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
             SavedState() {
             }
 
-            @Override // android.os.Parcelable
+            @Override
             public void writeToParcel(Parcel parcel, int i) {
                 parcel.writeInt(this.featureId);
                 parcel.writeInt(this.isOpen ? 1 : 0);
@@ -2404,19 +2259,17 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes.dex */
-    public class ListMenuDecorView extends ContentFrameLayout {
+    private class ListMenuDecorView extends ContentFrameLayout {
         public ListMenuDecorView(Context context) {
             super(context);
         }
 
-        @Override // android.view.ViewGroup, android.view.View
+        @Override
         public boolean dispatchKeyEvent(KeyEvent keyEvent) {
             return AppCompatDelegateImpl.this.dispatchKeyEvent(keyEvent) || super.dispatchKeyEvent(keyEvent);
         }
 
-        @Override // android.view.ViewGroup
+        @Override
         public boolean onInterceptTouchEvent(MotionEvent motionEvent) {
             if (motionEvent.getAction() == 0 && isOutOfBounds((int) motionEvent.getX(), (int) motionEvent.getY())) {
                 AppCompatDelegateImpl.this.closePanel(0);
@@ -2425,7 +2278,7 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
             return super.onInterceptTouchEvent(motionEvent);
         }
 
-        @Override // android.view.View
+        @Override
         public void setBackgroundResource(int i) {
             setBackgroundDrawable(AppCompatResources.getDrawable(getContext(), i));
         }
@@ -2435,15 +2288,13 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes.dex */
-    public class AppCompatWindowCallback extends WindowCallbackWrapper {
+    class AppCompatWindowCallback extends WindowCallbackWrapper {
         private ActionBarMenuCallback mActionBarCallback;
         private boolean mDispatchKeyEventBypassEnabled;
         private boolean mOnContentChangedBypassEnabled;
         private boolean mOnPanelClosedBypassEnabled;
 
-        @Override // androidx.appcompat.view.WindowCallbackWrapper, android.view.Window.Callback
+        @Override
         public android.view.ActionMode onWindowStartingActionMode(ActionMode.Callback callback) {
             return null;
         }
@@ -2456,7 +2307,7 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
             this.mActionBarCallback = actionBarMenuCallback;
         }
 
-        @Override // androidx.appcompat.view.WindowCallbackWrapper, android.view.Window.Callback
+        @Override
         public boolean dispatchKeyEvent(KeyEvent keyEvent) {
             if (this.mDispatchKeyEventBypassEnabled) {
                 return getWrapped().dispatchKeyEvent(keyEvent);
@@ -2464,12 +2315,12 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
             return AppCompatDelegateImpl.this.dispatchKeyEvent(keyEvent) || super.dispatchKeyEvent(keyEvent);
         }
 
-        @Override // androidx.appcompat.view.WindowCallbackWrapper, android.view.Window.Callback
+        @Override
         public boolean dispatchKeyShortcutEvent(KeyEvent keyEvent) {
             return super.dispatchKeyShortcutEvent(keyEvent) || AppCompatDelegateImpl.this.onKeyShortcut(keyEvent.getKeyCode(), keyEvent);
         }
 
-        @Override // androidx.appcompat.view.WindowCallbackWrapper, android.view.Window.Callback
+        @Override
         public boolean onCreatePanelMenu(int i, Menu menu) {
             if (i != 0 || (menu instanceof MenuBuilder)) {
                 return super.onCreatePanelMenu(i, menu);
@@ -2477,21 +2328,21 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
             return false;
         }
 
-        @Override // androidx.appcompat.view.WindowCallbackWrapper, android.view.Window.Callback
+        @Override
         public View onCreatePanelView(int i) {
             View onCreatePanelView;
             ActionBarMenuCallback actionBarMenuCallback = this.mActionBarCallback;
             return (actionBarMenuCallback == null || (onCreatePanelView = actionBarMenuCallback.onCreatePanelView(i)) == null) ? super.onCreatePanelView(i) : onCreatePanelView;
         }
 
-        @Override // androidx.appcompat.view.WindowCallbackWrapper, android.view.Window.Callback
+        @Override
         public void onContentChanged() {
             if (this.mOnContentChangedBypassEnabled) {
                 getWrapped().onContentChanged();
             }
         }
 
-        @Override // androidx.appcompat.view.WindowCallbackWrapper, android.view.Window.Callback
+        @Override
         public boolean onPreparePanel(int i, View view, Menu menu) {
             MenuBuilder menuBuilder = menu instanceof MenuBuilder ? (MenuBuilder) menu : null;
             if (i == 0 && menuBuilder == null) {
@@ -2514,14 +2365,14 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
             return z;
         }
 
-        @Override // androidx.appcompat.view.WindowCallbackWrapper, android.view.Window.Callback
+        @Override
         public boolean onMenuOpened(int i, Menu menu) {
             super.onMenuOpened(i, menu);
             AppCompatDelegateImpl.this.onMenuOpened(i);
             return true;
         }
 
-        @Override // androidx.appcompat.view.WindowCallbackWrapper, android.view.Window.Callback
+        @Override
         public void onPanelClosed(int i, Menu menu) {
             if (this.mOnPanelClosedBypassEnabled) {
                 getWrapped().onPanelClosed(i, menu);
@@ -2540,7 +2391,7 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
             return null;
         }
 
-        @Override // androidx.appcompat.view.WindowCallbackWrapper, android.view.Window.Callback
+        @Override
         public android.view.ActionMode onWindowStartingActionMode(ActionMode.Callback callback, int i) {
             if (AppCompatDelegateImpl.this.isHandleNativeActionModesEnabled() && i == 0) {
                 return startAsSupportActionMode(callback);
@@ -2548,7 +2399,7 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
             return super.onWindowStartingActionMode(callback, i);
         }
 
-        @Override // androidx.appcompat.view.WindowCallbackWrapper, android.view.Window.Callback
+        @Override
         public void onProvideKeyboardShortcuts(List<KeyboardShortcutGroup> list, Menu menu, int i) {
             PanelFeatureState panelState = AppCompatDelegateImpl.this.getPanelState(0, true);
             if (panelState != null && panelState.menu != null) {
@@ -2586,9 +2437,7 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes.dex */
-    public abstract class AutoNightModeManager {
+    abstract class AutoNightModeManager {
         private BroadcastReceiver mReceiver;
 
         abstract IntentFilter createIntentFilterForBroadcastReceiver();
@@ -2607,8 +2456,8 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
                 return;
             }
             if (this.mReceiver == null) {
-                this.mReceiver = new BroadcastReceiver() { // from class: androidx.appcompat.app.AppCompatDelegateImpl.AutoNightModeManager.1
-                    @Override // android.content.BroadcastReceiver
+                this.mReceiver = new BroadcastReceiver() {
+                    @Override
                     public void onReceive(Context context, Intent intent) {
                         AutoNightModeManager.this.onChange();
                     }
@@ -2632,9 +2481,7 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes.dex */
-    public class AutoTimeNightModeManager extends AutoNightModeManager {
+    private class AutoTimeNightModeManager extends AutoNightModeManager {
         private final TwilightManager mTwilightManager;
 
         AutoTimeNightModeManager(TwilightManager twilightManager) {
@@ -2642,17 +2489,17 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
             this.mTwilightManager = twilightManager;
         }
 
-        @Override // androidx.appcompat.app.AppCompatDelegateImpl.AutoNightModeManager
+        @Override
         public int getApplyableNightMode() {
             return this.mTwilightManager.isNight() ? 2 : 1;
         }
 
-        @Override // androidx.appcompat.app.AppCompatDelegateImpl.AutoNightModeManager
+        @Override
         public void onChange() {
             AppCompatDelegateImpl.this.applyDayNight();
         }
 
-        @Override // androidx.appcompat.app.AppCompatDelegateImpl.AutoNightModeManager
+        @Override
         IntentFilter createIntentFilterForBroadcastReceiver() {
             IntentFilter intentFilter = new IntentFilter();
             intentFilter.addAction("android.intent.action.TIME_SET");
@@ -2662,9 +2509,7 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes.dex */
-    public class AutoBatteryNightModeManager extends AutoNightModeManager {
+    private class AutoBatteryNightModeManager extends AutoNightModeManager {
         private final PowerManager mPowerManager;
 
         AutoBatteryNightModeManager(Context context) {
@@ -2672,17 +2517,17 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
             this.mPowerManager = (PowerManager) context.getApplicationContext().getSystemService("power");
         }
 
-        @Override // androidx.appcompat.app.AppCompatDelegateImpl.AutoNightModeManager
+        @Override
         public int getApplyableNightMode() {
             return Api21Impl.isPowerSaveMode(this.mPowerManager) ? 2 : 1;
         }
 
-        @Override // androidx.appcompat.app.AppCompatDelegateImpl.AutoNightModeManager
+        @Override
         public void onChange() {
             AppCompatDelegateImpl.this.applyDayNight();
         }
 
-        @Override // androidx.appcompat.app.AppCompatDelegateImpl.AutoNightModeManager
+        @Override
         IntentFilter createIntentFilterForBroadcastReceiver() {
             IntentFilter intentFilter = new IntentFilter();
             intentFilter.addAction("android.os.action.POWER_SAVE_MODE_CHANGED");
@@ -2690,17 +2535,16 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
         }
     }
 
-    @Override // androidx.appcompat.app.AppCompatDelegate
+    @Override
     public final ActionBarDrawerToggle.Delegate getDrawerToggleDelegate() {
         return new ActionBarDrawableToggleImpl();
     }
 
-    /* loaded from: classes.dex */
     private class ActionBarDrawableToggleImpl implements ActionBarDrawerToggle.Delegate {
         ActionBarDrawableToggleImpl() {
         }
 
-        @Override // androidx.appcompat.app.ActionBarDrawerToggle.Delegate
+        @Override
         public Drawable getThemeUpIndicator() {
             TintTypedArray obtainStyledAttributes = TintTypedArray.obtainStyledAttributes(getActionBarThemedContext(), (AttributeSet) null, new int[]{R.attr.homeAsUpIndicator});
             Drawable drawable = obtainStyledAttributes.getDrawable(0);
@@ -2708,18 +2552,18 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
             return drawable;
         }
 
-        @Override // androidx.appcompat.app.ActionBarDrawerToggle.Delegate
+        @Override
         public Context getActionBarThemedContext() {
             return AppCompatDelegateImpl.this.getActionBarThemedContext();
         }
 
-        @Override // androidx.appcompat.app.ActionBarDrawerToggle.Delegate
+        @Override
         public boolean isNavigationVisible() {
             ActionBar supportActionBar = AppCompatDelegateImpl.this.getSupportActionBar();
             return (supportActionBar == null || (supportActionBar.getDisplayOptions() & 4) == 0) ? false : true;
         }
 
-        @Override // androidx.appcompat.app.ActionBarDrawerToggle.Delegate
+        @Override
         public void setActionBarUpIndicator(Drawable drawable, int i) {
             ActionBar supportActionBar = AppCompatDelegateImpl.this.getSupportActionBar();
             if (supportActionBar != null) {
@@ -2728,7 +2572,7 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
             }
         }
 
-        @Override // androidx.appcompat.app.ActionBarDrawerToggle.Delegate
+        @Override
         public void setActionBarDescription(int i) {
             ActionBar supportActionBar = AppCompatDelegateImpl.this.getSupportActionBar();
             if (supportActionBar != null) {
@@ -2772,8 +2616,8 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
             if ((configuration.screenLayout & 15) != (configuration2.screenLayout & 15)) {
                 configuration3.screenLayout |= configuration2.screenLayout & 15;
             }
-            if ((configuration.screenLayout & PsExtractor.AUDIO_STREAM) != (configuration2.screenLayout & PsExtractor.AUDIO_STREAM)) {
-                configuration3.screenLayout |= configuration2.screenLayout & PsExtractor.AUDIO_STREAM;
+            if ((configuration.screenLayout & 192) != (configuration2.screenLayout & 192)) {
+                configuration3.screenLayout |= configuration2.screenLayout & 192;
             }
             if ((configuration.screenLayout & 48) != (configuration2.screenLayout & 48)) {
                 configuration3.screenLayout |= configuration2.screenLayout & 48;
@@ -2806,7 +2650,6 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
         return configuration3;
     }
 
-    /* loaded from: classes.dex */
     static class Api21Impl {
         private Api21Impl() {
         }
@@ -2820,9 +2663,7 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes.dex */
-    public static class Api24Impl {
+    static class Api24Impl {
         private Api24Impl() {
         }
 
@@ -2849,9 +2690,7 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes.dex */
-    public static class Api26Impl {
+    static class Api26Impl {
         private Api26Impl() {
         }
 
@@ -2865,15 +2704,13 @@ public class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuil
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes.dex */
-    public static class Api33Impl {
+    static class Api33Impl {
         private Api33Impl() {
         }
 
         static OnBackInvokedCallback registerOnBackPressedCallback(Object obj, final AppCompatDelegateImpl appCompatDelegateImpl) {
             Objects.requireNonNull(appCompatDelegateImpl);
-            OnBackInvokedCallback onBackInvokedCallback = new OnBackInvokedCallback() { // from class: androidx.appcompat.app.AppCompatDelegateImpl$Api33Impl$$ExternalSyntheticLambda0
+            OnBackInvokedCallback onBackInvokedCallback = new OnBackInvokedCallback() {
                 public final void onBackInvoked() {
                     AppCompatDelegateImpl.this.onBackPressed();
                 }

@@ -10,7 +10,6 @@ import android.widget.TextView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class HudCounterItemBinding implements ViewBinding {
     public final FrameLayout content;
     public final ImageView ivIc;
@@ -36,7 +35,7 @@ public final class HudCounterItemBinding implements ViewBinding {
         this.tvTitleWithIc = tvTitleWithIc;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

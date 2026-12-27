@@ -11,7 +11,6 @@ import androidx.core.view.ViewCompat;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-/* loaded from: classes2.dex */
 public abstract class FragmentTransitionImpl {
     public abstract void addTarget(Object obj, View view);
 
@@ -45,8 +44,7 @@ public abstract class FragmentTransitionImpl {
 
     public abstract Object wrapTransitionInSet(Object obj);
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void getBoundsOnScreen(View view, Rect rect) {
+    protected void getBoundsOnScreen(View view, Rect rect) {
         if (ViewCompat.isAttachedToWindow(view)) {
             RectF rectF = new RectF();
             rectF.set(0.0f, 0.0f, view.getWidth(), view.getHeight());
@@ -67,8 +65,7 @@ public abstract class FragmentTransitionImpl {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ArrayList<String> prepareSetNameOverridesReordered(ArrayList<View> arrayList) {
+    ArrayList<String> prepareSetNameOverridesReordered(ArrayList<View> arrayList) {
         ArrayList<String> arrayList2 = new ArrayList<>();
         int size = arrayList.size();
         for (int i = 0; i < size; i++) {
@@ -79,8 +76,7 @@ public abstract class FragmentTransitionImpl {
         return arrayList2;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setNameOverridesReordered(View view, final ArrayList<View> arrayList, final ArrayList<View> arrayList2, final ArrayList<String> arrayList3, Map<String, String> map) {
+    void setNameOverridesReordered(View view, final ArrayList<View> arrayList, final ArrayList<View> arrayList2, final ArrayList<String> arrayList3, Map<String, String> map) {
         final int size = arrayList2.size();
         final ArrayList arrayList4 = new ArrayList();
         for (int i = 0; i < size; i++) {
@@ -103,8 +99,8 @@ public abstract class FragmentTransitionImpl {
                 }
             }
         }
-        OneShotPreDrawListener.add(view, new Runnable() { // from class: androidx.fragment.app.FragmentTransitionImpl.1
-            @Override // java.lang.Runnable
+        OneShotPreDrawListener.add(view, new Runnable() {
+            @Override
             public void run() {
                 for (int i3 = 0; i3 < size; i3++) {
                     ViewCompat.setTransitionName((View) arrayList2.get(i3), (String) arrayList3.get(i3));
@@ -118,8 +114,7 @@ public abstract class FragmentTransitionImpl {
         runnable.run();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public static void bfsAddViewChildren(List<View> list, View view) {
+    protected static void bfsAddViewChildren(List<View> list, View view) {
         int size = list.size();
         if (containedBeforeIndex(list, view, size)) {
             return;
@@ -151,8 +146,7 @@ public abstract class FragmentTransitionImpl {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public static boolean isNullOrEmpty(List list) {
+    protected static boolean isNullOrEmpty(List list) {
         return list == null || list.isEmpty();
     }
 }

@@ -12,16 +12,13 @@ import kotlin.ResultKt;
 import kotlin.Unit;
 import kotlin.collections.MapsKt;
 import kotlin.io.CloseableKt;
-import kotlin.io.FilesKt;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.Charsets;
 import kotlin.text.Regex;
 import kotlin.text.StringsKt;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* compiled from: LauncherApkResumeStore.kt */
 @Metadata(d1 = {"\u0000>\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\b\u0001\u0018\u0000 \u00152\u00020\u0001:\u0001\u0015B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0010\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\u0007H\u0016J\u0010\u0010\t\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\u0007H\u0016J\u0012\u0010\n\u001a\u0004\u0018\u00010\u000b2\u0006\u0010\b\u001a\u00020\u0007H\u0016J\u0018\u0010\f\u001a\u00020\r2\u0006\u0010\b\u001a\u00020\u00072\u0006\u0010\u000e\u001a\u00020\u000bH\u0016J\u0010\u0010\u000f\u001a\u00020\u00102\u0006\u0010\b\u001a\u00020\u0007H\u0016J\u0018\u0010\u0011\u001a\u00020\r2\u0006\u0010\u0012\u001a\u00020\u00072\u0006\u0010\u0013\u001a\u00020\u0014H\u0002R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000Ê\u0001\f\b\u0017\u0012\b\b\u0018\u0012\u0004\b\u0003\u0010\u0000¨\u0006\u0016"}, d2 = {"Lcom/arizona/launcher/updater/apk/FileLauncherApkResumeStore;", "Lcom/arizona/launcher/updater/apk/LauncherApkResumeStore;", "fileOps", "Lcom/arizona/launcher/updater/apk/LauncherApkFileOps;", "<init>", "(Lcom/arizona/launcher/updater/apk/LauncherApkFileOps;)V", "sidecarFile", "Ljava/io/File;", "partialFile", "temporarySidecarFile", "load", "Lcom/arizona/launcher/updater/apk/LauncherApkResumeMetadata;", "save", "", TtmlNode.TAG_METADATA, "delete", "", "deleteFileIfPresent", UtilsKt.SCHEME_FILE, "description", "", "Companion", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class FileLauncherApkResumeStore implements LauncherApkResumeStore {
     private static final int FORMAT_VERSION = 1;
     public static final String SIDECAR_SUFFIX = ".resume";
@@ -36,67 +33,87 @@ public final class FileLauncherApkResumeStore implements LauncherApkResumeStore 
         this.fileOps = fileOps;
     }
 
-    @Override // com.arizona.launcher.updater.apk.LauncherApkResumeStore
+    @Override
     public File sidecarFile(File partialFile) {
         Intrinsics.checkNotNullParameter(partialFile, "partialFile");
         return new File(partialFile.getParentFile(), partialFile.getName() + SIDECAR_SUFFIX);
     }
 
-    @Override // com.arizona.launcher.updater.apk.LauncherApkResumeStore
+    @Override
     public File temporarySidecarFile(File partialFile) {
         Intrinsics.checkNotNullParameter(partialFile, "partialFile");
         return new File(partialFile.getParentFile(), partialFile.getName() + ".resume.tmp");
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:22:0x005c  */
-    /* JADX WARN: Removed duplicated region for block: B:25:0x0065 A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:29:0x0066 A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    @Override // com.arizona.launcher.updater.apk.LauncherApkResumeStore
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public LauncherApkResumeMetadata load(File partialFile) {
-        Boolean m9974constructorimpl;
-        File parentFile;
-        boolean z;
-        File canonicalFile;
-        Intrinsics.checkNotNullParameter(partialFile, "partialFile");
-        File sidecarFile = sidecarFile(partialFile);
-        if (!sidecarFile.isFile()) {
-            return null;
-        }
-        try {
-            Result.Companion companion = Result.Companion;
-            FileLauncherApkResumeStore fileLauncherApkResumeStore = this;
-            parentFile = sidecarFile.getParentFile();
-        } catch (Throwable th) {
-            Result.Companion companion2 = Result.Companion;
-            m9974constructorimpl = Result.m9974constructorimpl(ResultKt.createFailure(th));
-        }
-        if (parentFile != null && (canonicalFile = parentFile.getCanonicalFile()) != null && Intrinsics.areEqual(sidecarFile.getCanonicalPath(), new File(canonicalFile, sidecarFile.getName()).getAbsolutePath())) {
-            z = false;
-            m9974constructorimpl = Result.m9974constructorimpl(Boolean.valueOf(z));
-            if (Result.m9980isFailureimpl(m9974constructorimpl)) {
-                m9974constructorimpl = true;
-            }
-            if (((Boolean) m9974constructorimpl).booleanValue()) {
-                try {
-                    return Companion.parse(FilesKt.readText(sidecarFile, Charsets.UTF_8));
-                } catch (IOException | RuntimeException unused) {
-                    return null;
-                }
-            }
-            return null;
-        }
-        z = true;
-        m9974constructorimpl = Result.m9974constructorimpl(Boolean.valueOf(z));
-        if (Result.m9980isFailureimpl(m9974constructorimpl)) {
-        }
-        if (((Boolean) m9974constructorimpl).booleanValue()) {
-        }
+    public com.arizona.launcher.updater.apk.LauncherApkResumeMetadata load(java.io.File r6) {
+        /*
+            r5 = this;
+            java.lang.String r0 = "partialFile"
+            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r6, r0)
+            java.io.File r6 = r5.sidecarFile(r6)
+            boolean r0 = r6.isFile()
+            r1 = 0
+            if (r0 != 0) goto L11
+            return r1
+        L11:
+            r0 = 1
+            kotlin.Result$Companion r2 = kotlin.Result.Companion     // Catch: java.lang.Throwable -> L47
+            com.arizona.launcher.updater.apk.FileLauncherApkResumeStore r5 = (com.arizona.launcher.updater.apk.FileLauncherApkResumeStore) r5     // Catch: java.lang.Throwable -> L47
+            java.io.File r5 = r6.getParentFile()     // Catch: java.lang.Throwable -> L47
+            if (r5 == 0) goto L3d
+            java.io.File r5 = r5.getCanonicalFile()     // Catch: java.lang.Throwable -> L47
+            if (r5 != 0) goto L23
+            goto L3d
+        L23:
+            java.lang.String r2 = r6.getCanonicalPath()     // Catch: java.lang.Throwable -> L47
+            java.io.File r3 = new java.io.File     // Catch: java.lang.Throwable -> L47
+            java.lang.String r4 = r6.getName()     // Catch: java.lang.Throwable -> L47
+            r3.<init>(r5, r4)     // Catch: java.lang.Throwable -> L47
+            java.lang.String r5 = r3.getAbsolutePath()     // Catch: java.lang.Throwable -> L47
+            boolean r5 = kotlin.jvm.internal.Intrinsics.areEqual(r2, r5)     // Catch: java.lang.Throwable -> L47
+            if (r5 != 0) goto L3b
+            goto L3d
+        L3b:
+            r5 = 0
+            goto L3e
+        L3d:
+            r5 = r0
+        L3e:
+            java.lang.Boolean r5 = java.lang.Boolean.valueOf(r5)     // Catch: java.lang.Throwable -> L47
+            java.lang.Object r5 = kotlin.Result.m9975constructorimpl(r5)     // Catch: java.lang.Throwable -> L47
+            goto L52
+        L47:
+            r5 = move-exception
+            kotlin.Result$Companion r2 = kotlin.Result.Companion
+            java.lang.Object r5 = kotlin.ResultKt.createFailure(r5)
+            java.lang.Object r5 = kotlin.Result.m9975constructorimpl(r5)
+        L52:
+            java.lang.Boolean r0 = java.lang.Boolean.valueOf(r0)
+            boolean r2 = kotlin.Result.m9981isFailureimpl(r5)
+            if (r2 == 0) goto L5d
+            r5 = r0
+        L5d:
+            java.lang.Boolean r5 = (java.lang.Boolean) r5
+            boolean r5 = r5.booleanValue()
+            if (r5 == 0) goto L66
+            return r1
+        L66:
+            com.arizona.launcher.updater.apk.FileLauncherApkResumeStore$Companion r5 = com.arizona.launcher.updater.apk.FileLauncherApkResumeStore.Companion     // Catch: java.lang.Throwable -> L72
+            java.nio.charset.Charset r0 = kotlin.text.Charsets.UTF_8     // Catch: java.lang.Throwable -> L72
+            java.lang.String r6 = kotlin.io.FilesKt.readText(r6, r0)     // Catch: java.lang.Throwable -> L72
+            com.arizona.launcher.updater.apk.LauncherApkResumeMetadata r1 = r5.parse(r6)     // Catch: java.lang.Throwable -> L72
+        L72:
+            return r1
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.arizona.launcher.updater.apk.FileLauncherApkResumeStore.load(java.io.File):com.arizona.launcher.updater.apk.LauncherApkResumeMetadata");
     }
 
-    @Override // com.arizona.launcher.updater.apk.LauncherApkResumeStore
+    @Override
     public void save(File partialFile, LauncherApkResumeMetadata metadata) {
         Intrinsics.checkNotNullParameter(partialFile, "partialFile");
         Intrinsics.checkNotNullParameter(metadata, "metadata");
@@ -145,7 +162,7 @@ public final class FileLauncherApkResumeStore implements LauncherApkResumeStore 
         }
     }
 
-    @Override // com.arizona.launcher.updater.apk.LauncherApkResumeStore
+    @Override
     public boolean delete(File partialFile) {
         Intrinsics.checkNotNullParameter(partialFile, "partialFile");
         File sidecarFile = sidecarFile(partialFile);
@@ -162,11 +179,9 @@ public final class FileLauncherApkResumeStore implements LauncherApkResumeStore 
         }
     }
 
-    /* compiled from: LauncherApkResumeStore.kt */
     @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0000\b\u0080\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u000e\u0010\t\u001a\u00020\u00052\u0006\u0010\n\u001a\u00020\u000bJ\u0010\u0010\f\u001a\u0004\u0018\u00010\u000b2\u0006\u0010\r\u001a\u00020\u0005J\u0010\u0010\u000e\u001a\u00020\u00052\u0006\u0010\u000f\u001a\u00020\u0005H\u0002J\u0010\u0010\u0010\u001a\u00020\u00052\u0006\u0010\u000f\u001a\u00020\u0005H\u0002R\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\bX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\u0012X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0013"}, d2 = {"Lcom/arizona/launcher/updater/apk/FileLauncherApkResumeStore$Companion;", "", "<init>", "()V", "SIDECAR_SUFFIX", "", "TEMP_SUFFIX", "FORMAT_VERSION", "", "encode", TtmlNode.TAG_METADATA, "Lcom/arizona/launcher/updater/apk/LauncherApkResumeMetadata;", "parse", "raw", "escape", "value", "unescape", "SHA256_REGEX", "Lkotlin/text/Regex;", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
@@ -198,7 +213,7 @@ public final class FileLauncherApkResumeStore implements LauncherApkResumeStore 
             String str2;
             Long longOrNull;
             Long longOrNull2;
-            Object m9974constructorimpl;
+            Object m9975constructorimpl;
             String str3;
             String str4;
             Long valueOf;
@@ -231,15 +246,15 @@ public final class FileLauncherApkResumeStore implements LauncherApkResumeStore 
                             Companion companion = FileLauncherApkResumeStore.Companion;
                             try {
                                 Result.Companion companion2 = Result.Companion;
-                                m9974constructorimpl = Result.m9974constructorimpl(LauncherApkValidatorKind.valueOf(str10));
+                                m9975constructorimpl = Result.m9975constructorimpl(LauncherApkValidatorKind.valueOf(str10));
                             } catch (Throwable th) {
                                 Result.Companion companion3 = Result.Companion;
-                                m9974constructorimpl = Result.m9974constructorimpl(ResultKt.createFailure(th));
+                                m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
                             }
-                            if (Result.m9980isFailureimpl(m9974constructorimpl)) {
-                                m9974constructorimpl = null;
+                            if (Result.m9981isFailureimpl(m9975constructorimpl)) {
+                                m9975constructorimpl = null;
                             }
-                            LauncherApkValidatorKind launcherApkValidatorKind = (LauncherApkValidatorKind) m9974constructorimpl;
+                            LauncherApkValidatorKind launcherApkValidatorKind = (LauncherApkValidatorKind) m9975constructorimpl;
                             if (launcherApkValidatorKind != null && (str3 = (String) linkedHashMap.get("validatorValue")) != null) {
                                 String str11 = !StringsKt.isBlank(str3) ? str3 : null;
                                 if (str11 == null || (str4 = (String) linkedHashMap.get("expectedSizeBytes")) == null) {

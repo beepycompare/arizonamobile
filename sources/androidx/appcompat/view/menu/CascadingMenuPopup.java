@@ -28,7 +28,6 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.util.ArrayList;
 import java.util.List;
-/* loaded from: classes.dex */
 final class CascadingMenuPopup extends MenuPopup implements MenuPresenter, View.OnKeyListener, PopupWindow.OnDismissListener {
     static final int HORIZ_POSITION_LEFT = 0;
     static final int HORIZ_POSITION_RIGHT = 1;
@@ -53,8 +52,8 @@ final class CascadingMenuPopup extends MenuPopup implements MenuPresenter, View.
     private int mYOffset;
     private final List<MenuBuilder> mPendingMenus = new ArrayList();
     final List<CascadingMenuInfo> mShowingMenus = new ArrayList();
-    final ViewTreeObserver.OnGlobalLayoutListener mGlobalLayoutListener = new ViewTreeObserver.OnGlobalLayoutListener() { // from class: androidx.appcompat.view.menu.CascadingMenuPopup.1
-        @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
+    final ViewTreeObserver.OnGlobalLayoutListener mGlobalLayoutListener = new ViewTreeObserver.OnGlobalLayoutListener() {
+        @Override
         public void onGlobalLayout() {
             if (!CascadingMenuPopup.this.isShowing() || CascadingMenuPopup.this.mShowingMenus.size() <= 0 || CascadingMenuPopup.this.mShowingMenus.get(0).window.isModal()) {
                 return;
@@ -69,12 +68,12 @@ final class CascadingMenuPopup extends MenuPopup implements MenuPresenter, View.
             }
         }
     };
-    private final View.OnAttachStateChangeListener mAttachStateChangeListener = new View.OnAttachStateChangeListener() { // from class: androidx.appcompat.view.menu.CascadingMenuPopup.2
-        @Override // android.view.View.OnAttachStateChangeListener
+    private final View.OnAttachStateChangeListener mAttachStateChangeListener = new View.OnAttachStateChangeListener() {
+        @Override
         public void onViewAttachedToWindow(View view) {
         }
 
-        @Override // android.view.View.OnAttachStateChangeListener
+        @Override
         public void onViewDetachedFromWindow(View view) {
             if (CascadingMenuPopup.this.mTreeObserver != null) {
                 if (!CascadingMenuPopup.this.mTreeObserver.isAlive()) {
@@ -85,13 +84,13 @@ final class CascadingMenuPopup extends MenuPopup implements MenuPresenter, View.
             view.removeOnAttachStateChangeListener(this);
         }
     };
-    private final MenuItemHoverListener mMenuItemHoverListener = new MenuItemHoverListener() { // from class: androidx.appcompat.view.menu.CascadingMenuPopup.3
-        @Override // androidx.appcompat.widget.MenuItemHoverListener
+    private final MenuItemHoverListener mMenuItemHoverListener = new MenuItemHoverListener() {
+        @Override
         public void onItemHoverExit(MenuBuilder menuBuilder, MenuItem menuItem) {
             CascadingMenuPopup.this.mSubMenuHoverHandler.removeCallbacksAndMessages(menuBuilder);
         }
 
-        @Override // androidx.appcompat.widget.MenuItemHoverListener
+        @Override
         public void onItemHoverEnter(final MenuBuilder menuBuilder, final MenuItem menuItem) {
             CascadingMenuPopup.this.mSubMenuHoverHandler.removeCallbacksAndMessages(null);
             int size = CascadingMenuPopup.this.mShowingMenus.size();
@@ -111,8 +110,8 @@ final class CascadingMenuPopup extends MenuPopup implements MenuPresenter, View.
             }
             int i2 = i + 1;
             final CascadingMenuInfo cascadingMenuInfo = i2 < CascadingMenuPopup.this.mShowingMenus.size() ? CascadingMenuPopup.this.mShowingMenus.get(i2) : null;
-            CascadingMenuPopup.this.mSubMenuHoverHandler.postAtTime(new Runnable() { // from class: androidx.appcompat.view.menu.CascadingMenuPopup.3.1
-                @Override // java.lang.Runnable
+            CascadingMenuPopup.this.mSubMenuHoverHandler.postAtTime(new Runnable() {
+                @Override
                 public void run() {
                     if (cascadingMenuInfo != null) {
                         CascadingMenuPopup.this.mShouldCloseImmediately = true;
@@ -132,25 +131,24 @@ final class CascadingMenuPopup extends MenuPopup implements MenuPresenter, View.
     private int mLastPosition = getInitialMenuPosition();
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes.dex */
     public @interface HorizPosition {
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPopup
+    @Override
     protected boolean closeMenuOnSubMenuOpened() {
         return false;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
+    @Override
     public boolean flagActionItems() {
         return false;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
+    @Override
     public void onRestoreInstanceState(Parcelable parcelable) {
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
+    @Override
     public Parcelable onSaveInstanceState() {
         return null;
     }
@@ -166,7 +164,7 @@ final class CascadingMenuPopup extends MenuPopup implements MenuPresenter, View.
         this.mSubMenuHoverHandler = new Handler();
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPopup
+    @Override
     public void setForceShowIcon(boolean z) {
         this.mForceShowIcon = z;
     }
@@ -183,7 +181,7 @@ final class CascadingMenuPopup extends MenuPopup implements MenuPresenter, View.
         return menuPopupWindow;
     }
 
-    @Override // androidx.appcompat.view.menu.ShowableListMenu
+    @Override
     public void show() {
         if (isShowing()) {
             return;
@@ -205,7 +203,7 @@ final class CascadingMenuPopup extends MenuPopup implements MenuPresenter, View.
         }
     }
 
-    @Override // androidx.appcompat.view.menu.ShowableListMenu
+    @Override
     public void dismiss() {
         int size = this.mShowingMenus.size();
         if (size > 0) {
@@ -219,7 +217,7 @@ final class CascadingMenuPopup extends MenuPopup implements MenuPresenter, View.
         }
     }
 
-    @Override // android.view.View.OnKeyListener
+    @Override
     public boolean onKey(View view, int i, KeyEvent keyEvent) {
         if (keyEvent.getAction() == 1 && i == 82) {
             dismiss();
@@ -242,7 +240,7 @@ final class CascadingMenuPopup extends MenuPopup implements MenuPresenter, View.
         return this.mLastPosition == 1 ? (iArr[0] + listView.getWidth()) + i > rect.right ? 0 : 1 : iArr[0] - i < 0 ? 1 : 0;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPopup
+    @Override
     public void addMenu(MenuBuilder menuBuilder) {
         menuBuilder.addMenuPresenter(this, this.mContext);
         if (isShowing()) {
@@ -385,12 +383,12 @@ final class CascadingMenuPopup extends MenuPopup implements MenuPresenter, View.
         return null;
     }
 
-    @Override // androidx.appcompat.view.menu.ShowableListMenu
+    @Override
     public boolean isShowing() {
         return this.mShowingMenus.size() > 0 && this.mShowingMenus.get(0).window.isShowing();
     }
 
-    @Override // android.widget.PopupWindow.OnDismissListener
+    @Override
     public void onDismiss() {
         CascadingMenuInfo cascadingMenuInfo;
         int size = this.mShowingMenus.size();
@@ -411,19 +409,19 @@ final class CascadingMenuPopup extends MenuPopup implements MenuPresenter, View.
         }
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
+    @Override
     public void updateMenuView(boolean z) {
         for (CascadingMenuInfo cascadingMenuInfo : this.mShowingMenus) {
             toMenuAdapter(cascadingMenuInfo.getListView().getAdapter()).notifyDataSetChanged();
         }
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
+    @Override
     public void setCallback(MenuPresenter.Callback callback) {
         this.mPresenterCallback = callback;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
+    @Override
     public boolean onSubMenuSelected(SubMenuBuilder subMenuBuilder) {
         for (CascadingMenuInfo cascadingMenuInfo : this.mShowingMenus) {
             if (subMenuBuilder == cascadingMenuInfo.menu) {
@@ -452,7 +450,7 @@ final class CascadingMenuPopup extends MenuPopup implements MenuPresenter, View.
         return -1;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
+    @Override
     public void onCloseMenu(MenuBuilder menuBuilder, boolean z) {
         int findIndexOfAddedMenu = findIndexOfAddedMenu(menuBuilder);
         if (findIndexOfAddedMenu < 0) {
@@ -498,7 +496,7 @@ final class CascadingMenuPopup extends MenuPopup implements MenuPresenter, View.
         this.mOnDismissListener.onDismiss();
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPopup
+    @Override
     public void setGravity(int i) {
         if (this.mRawDropDownGravity != i) {
             this.mRawDropDownGravity = i;
@@ -506,7 +504,7 @@ final class CascadingMenuPopup extends MenuPopup implements MenuPresenter, View.
         }
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPopup
+    @Override
     public void setAnchorView(View view) {
         if (this.mAnchorView != view) {
             this.mAnchorView = view;
@@ -514,12 +512,12 @@ final class CascadingMenuPopup extends MenuPopup implements MenuPresenter, View.
         }
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPopup
+    @Override
     public void setOnDismissListener(PopupWindow.OnDismissListener onDismissListener) {
         this.mOnDismissListener = onDismissListener;
     }
 
-    @Override // androidx.appcompat.view.menu.ShowableListMenu
+    @Override
     public ListView getListView() {
         if (this.mShowingMenus.isEmpty()) {
             return null;
@@ -528,26 +526,24 @@ final class CascadingMenuPopup extends MenuPopup implements MenuPresenter, View.
         return list.get(list.size() - 1).getListView();
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPopup
+    @Override
     public void setHorizontalOffset(int i) {
         this.mHasXOffset = true;
         this.mXOffset = i;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPopup
+    @Override
     public void setVerticalOffset(int i) {
         this.mHasYOffset = true;
         this.mYOffset = i;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPopup
+    @Override
     public void setShowTitle(boolean z) {
         this.mShowTitle = z;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes.dex */
-    public static class CascadingMenuInfo {
+    private static class CascadingMenuInfo {
         public final MenuBuilder menu;
         public final int position;
         public final MenuPopupWindow window;

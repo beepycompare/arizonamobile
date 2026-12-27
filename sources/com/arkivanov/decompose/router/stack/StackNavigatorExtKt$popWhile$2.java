@@ -6,20 +6,16 @@ import kotlin.Metadata;
 import kotlin.collections.CollectionsKt;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
-/* JADX INFO: Add missing generic type declarations: [C] */
-/* compiled from: StackNavigatorExt.kt */
 @Metadata(k = 3, mv = {2, 1, 0}, xi = 176)
-/* loaded from: classes4.dex */
 public final class StackNavigatorExtKt$popWhile$2<C> implements Function1<List<? extends C>, List<? extends C>> {
-    final /* synthetic */ Function1<C, Boolean> $predicate;
+    final Function1<C, Boolean> $predicate;
 
-    /* JADX WARN: Multi-variable type inference failed */
     public StackNavigatorExtKt$popWhile$2(Function1<? super C, Boolean> function1) {
         this.$predicate = function1;
     }
 
-    @Override // kotlin.jvm.functions.Function1
-    public /* bridge */ /* synthetic */ Object invoke(Object obj) {
+    @Override
+    public Object invoke(Object obj) {
         return invoke((List) ((List) obj));
     }
 

@@ -15,10 +15,8 @@ import kotlin.Metadata;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlinx.coroutines.BuildersKt__Builders_commonKt;
 import kotlinx.coroutines.CoroutineScope;
-/* compiled from: CommonRipple.kt */
 @Deprecated(message = "Replaced by the new RippleNode implementation")
 @Metadata(d1 = {"\u0000\\\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0007\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\b\u0003\u0018\u00002\u00020\u00012\u00020\u0002B3\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\u0006\u0010\u0005\u001a\u00020\u0006\u0012\f\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\t0\b\u0012\f\u0010\n\u001a\b\u0012\u0004\u0012\u00020\u000b0\b¢\u0006\u0004\b\f\u0010\rJ\f\u0010\u0015\u001a\u00020\u0016*\u00020\u0017H\u0016J\u0018\u0010\u0018\u001a\u00020\u00162\u0006\u0010\u0019\u001a\u00020\u00112\u0006\u0010\u001a\u001a\u00020\u001bH\u0016J\u0010\u0010\u001c\u001a\u00020\u00162\u0006\u0010\u0019\u001a\u00020\u0011H\u0016J\u001b\u0010\u001d\u001a\u00020\u0016*\u00020\u001e2\u0006\u0010\u0007\u001a\u00020\tH\u0002¢\u0006\u0004\b\u001f\u0010 J\b\u0010!\u001a\u00020\u0016H\u0016J\b\u0010\"\u001a\u00020\u0016H\u0016J\b\u0010#\u001a\u00020\u0016H\u0016R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u0005\u001a\u00020\u0006X\u0082\u0004¢\u0006\u0004\n\u0002\u0010\u000eR\u0014\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\t0\bX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\n\u001a\b\u0012\u0004\u0012\u00020\u000b0\bX\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\u000f\u001a\u000e\u0012\u0004\u0012\u00020\u0011\u0012\u0004\u0012\u00020\u00120\u0010X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\u0014X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006$"}, d2 = {"Landroidx/compose/material/ripple/CommonRippleIndicationInstance;", "Landroidx/compose/material/ripple/RippleIndicationInstance;", "Landroidx/compose/runtime/RememberObserver;", "bounded", "", "radius", "Landroidx/compose/ui/unit/Dp;", "color", "Landroidx/compose/runtime/State;", "Landroidx/compose/ui/graphics/Color;", "rippleAlpha", "Landroidx/compose/material/ripple/RippleAlpha;", "<init>", "(ZFLandroidx/compose/runtime/State;Landroidx/compose/runtime/State;Lkotlin/jvm/internal/DefaultConstructorMarker;)V", "F", "ripples", "Landroidx/compose/runtime/snapshots/SnapshotStateMap;", "Landroidx/compose/foundation/interaction/PressInteraction$Press;", "Landroidx/compose/material/ripple/RippleAnimation;", "targetRadius", "", "drawIndication", "", "Landroidx/compose/ui/graphics/drawscope/ContentDrawScope;", "addRipple", "interaction", "scope", "Lkotlinx/coroutines/CoroutineScope;", "removeRipple", "drawRipples", "Landroidx/compose/ui/graphics/drawscope/DrawScope;", "drawRipples-4WTKRHQ", "(Landroidx/compose/ui/graphics/drawscope/DrawScope;J)V", "onRemembered", "onForgotten", "onAbandoned", "material-ripple"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 final class CommonRippleIndicationInstance extends RippleIndicationInstance implements RememberObserver {
     private final boolean bounded;
     private final State<Color> color;
@@ -27,11 +25,11 @@ final class CommonRippleIndicationInstance extends RippleIndicationInstance impl
     private final SnapshotStateMap<PressInteraction.Press, RippleAnimation> ripples;
     private float targetRadius;
 
-    public /* synthetic */ CommonRippleIndicationInstance(boolean z, float f, State state, State state2, DefaultConstructorMarker defaultConstructorMarker) {
+    public CommonRippleIndicationInstance(boolean z, float f, State state, State state2, DefaultConstructorMarker defaultConstructorMarker) {
         this(z, f, state, state2);
     }
 
-    @Override // androidx.compose.runtime.RememberObserver
+    @Override
     public void onRemembered() {
     }
 
@@ -45,7 +43,7 @@ final class CommonRippleIndicationInstance extends RippleIndicationInstance impl
         this.targetRadius = Float.NaN;
     }
 
-    @Override // androidx.compose.foundation.IndicationInstance
+    @Override
     public void drawIndication(ContentDrawScope contentDrawScope) {
         float f;
         if (Float.isNaN(this.radius)) {
@@ -61,7 +59,7 @@ final class CommonRippleIndicationInstance extends RippleIndicationInstance impl
         m2124drawRipples4WTKRHQ(contentDrawScope2, m5358unboximpl);
     }
 
-    @Override // androidx.compose.material.ripple.RippleIndicationInstance
+    @Override
     public void addRipple(PressInteraction.Press press, CoroutineScope coroutineScope) {
         for (Map.Entry<PressInteraction.Press, RippleAnimation> entry : this.ripples.entrySet()) {
             entry.getValue().finish();
@@ -71,7 +69,7 @@ final class CommonRippleIndicationInstance extends RippleIndicationInstance impl
         BuildersKt__Builders_commonKt.launch$default(coroutineScope, null, null, new CommonRippleIndicationInstance$addRipple$2(rippleAnimation, this, press, null), 3, null);
     }
 
-    @Override // androidx.compose.material.ripple.RippleIndicationInstance
+    @Override
     public void removeRipple(PressInteraction.Press press) {
         RippleAnimation rippleAnimation = this.ripples.get(press);
         if (rippleAnimation != null) {
@@ -79,7 +77,6 @@ final class CommonRippleIndicationInstance extends RippleIndicationInstance impl
         }
     }
 
-    /* renamed from: drawRipples-4WTKRHQ  reason: not valid java name */
     private final void m2124drawRipples4WTKRHQ(DrawScope drawScope, long j) {
         long j2;
         for (Map.Entry<PressInteraction.Press, RippleAnimation> entry : this.ripples.entrySet()) {
@@ -95,12 +92,12 @@ final class CommonRippleIndicationInstance extends RippleIndicationInstance impl
         }
     }
 
-    @Override // androidx.compose.runtime.RememberObserver
+    @Override
     public void onForgotten() {
         this.ripples.clear();
     }
 
-    @Override // androidx.compose.runtime.RememberObserver
+    @Override
     public void onAbandoned() {
         this.ripples.clear();
     }

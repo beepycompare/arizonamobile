@@ -15,33 +15,29 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.functions.Function7;
 import kotlinx.coroutines.flow.internal.CombineKt;
-/* JADX INFO: Add missing generic type declarations: [R] */
-/* compiled from: Zip.kt */
 @Metadata(d1 = {"\u0000\u000e\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002*\b\u0012\u0004\u0012\u0002H\u00020\u0003H\n¨\u0006\u0004"}, d2 = {"<anonymous>", "", "R", "Lkotlinx/coroutines/flow/FlowCollector;", "kotlinx/coroutines/flow/FlowKt__ZipKt$combineTransformUnsafe$1"}, k = 3, mv = {2, 2, 0}, xi = 48)
 @DebugMetadata(c = "kotlinx.coroutines.flow.FlowKt__ZipKt$combineTransform$$inlined$combineTransformUnsafe$FlowKt__ZipKt$5", f = "Zip.kt", i = {0}, l = {269}, m = "invokeSuspend", n = {"$this$safeFlow"}, s = {"L$0"}, v = 1)
-/* loaded from: classes5.dex */
 public final class FlowKt__ZipKt$combineTransform$$inlined$combineTransformUnsafe$FlowKt__ZipKt$5<R> extends SuspendLambda implements Function2<FlowCollector<? super R>, Continuation<? super Unit>, Object> {
-    final /* synthetic */ Flow[] $flows;
-    final /* synthetic */ Function7 $transform$inlined;
-    private /* synthetic */ Object L$0;
+    final Flow[] $flows;
+    final Function7 $transform$inlined;
+    private Object L$0;
     int label;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public FlowKt__ZipKt$combineTransform$$inlined$combineTransformUnsafe$FlowKt__ZipKt$5(Flow[] flowArr, Continuation continuation, Function7 function7) {
         super(2, continuation);
         this.$flows = flowArr;
         this.$transform$inlined = function7;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         FlowKt__ZipKt$combineTransform$$inlined$combineTransformUnsafe$FlowKt__ZipKt$5 flowKt__ZipKt$combineTransform$$inlined$combineTransformUnsafe$FlowKt__ZipKt$5 = new FlowKt__ZipKt$combineTransform$$inlined$combineTransformUnsafe$FlowKt__ZipKt$5(this.$flows, continuation, this.$transform$inlined);
         flowKt__ZipKt$combineTransform$$inlined$combineTransformUnsafe$FlowKt__ZipKt$5.L$0 = obj;
         return flowKt__ZipKt$combineTransform$$inlined$combineTransformUnsafe$FlowKt__ZipKt$5;
     }
 
-    @Override // kotlin.jvm.functions.Function2
-    public /* bridge */ /* synthetic */ Object invoke(Object obj, Continuation<? super Unit> continuation) {
+    @Override
+    public Object invoke(Object obj, Continuation<? super Unit> continuation) {
         return invoke((FlowCollector) ((FlowCollector) obj), continuation);
     }
 
@@ -49,29 +45,25 @@ public final class FlowKt__ZipKt$combineTransform$$inlined$combineTransformUnsaf
         return ((FlowKt__ZipKt$combineTransform$$inlined$combineTransformUnsafe$FlowKt__ZipKt$5) create(flowCollector, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    /* compiled from: Zip.kt */
     @Metadata(d1 = {"\u0000\u0016\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0011\n\u0000\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002\"\u0006\b\u0001\u0010\u0003\u0018\u0001*\b\u0012\u0004\u0012\u0002H\u00020\u00042\f\u0010\u0005\u001a\b\u0012\u0004\u0012\u0002H\u00030\u0006H\n¨\u0006\u0007"}, d2 = {"<anonymous>", "", "R", ExifInterface.GPS_DIRECTION_TRUE, "Lkotlinx/coroutines/flow/FlowCollector;", "it", "", "kotlinx/coroutines/flow/FlowKt__ZipKt$combineTransformUnsafe$1$1"}, k = 3, mv = {2, 2, 0}, xi = 48)
     @DebugMetadata(c = "kotlinx.coroutines.flow.FlowKt__ZipKt$combineTransform$$inlined$combineTransformUnsafe$FlowKt__ZipKt$5$1", f = "Zip.kt", i = {0, 0, 0, 0, 0, 0}, l = {SubsamplingScaleImageView.ORIENTATION_270}, m = "invokeSuspend", n = {"$this$combineInternal", "it", "$completion", "args", "$this$combineTransform_u24lambda_u244", "$i$a$-combineTransformUnsafe-FlowKt__ZipKt$combineTransform$5"}, s = {"L$0", "L$1", "L$2", "L$3", "L$4", "I$0"}, v = 1)
-    /* renamed from: kotlinx.coroutines.flow.FlowKt__ZipKt$combineTransform$$inlined$combineTransformUnsafe$FlowKt__ZipKt$5$1  reason: invalid class name */
-    /* loaded from: classes5.dex */
     public static final class AnonymousClass1 extends SuspendLambda implements Function3<FlowCollector<? super R>, Object[], Continuation<? super Unit>, Object> {
-        final /* synthetic */ Function7 $transform$inlined;
+        final Function7 $transform$inlined;
         int I$0;
-        private /* synthetic */ Object L$0;
-        /* synthetic */ Object L$1;
+        private Object L$0;
+        Object L$1;
         Object L$2;
         Object L$3;
         Object L$4;
         int label;
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         public AnonymousClass1(Continuation continuation, Function7 function7) {
             super(3, continuation);
             this.$transform$inlined = function7;
         }
 
-        @Override // kotlin.jvm.functions.Function3
-        public /* bridge */ /* synthetic */ Object invoke(Object obj, Object[] objArr, Continuation<? super Unit> continuation) {
+        @Override
+        public Object invoke(Object obj, Object[] objArr, Continuation<? super Unit> continuation) {
             return invoke((FlowCollector) ((FlowCollector) obj), objArr, continuation);
         }
 
@@ -82,7 +74,7 @@ public final class FlowKt__ZipKt$combineTransform$$inlined$combineTransformUnsaf
             return anonymousClass1.invokeSuspend(Unit.INSTANCE);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         public final Object invokeSuspend(Object obj) {
             FlowCollector flowCollector = (FlowCollector) this.L$0;
             Object[] objArr = (Object[]) this.L$1;
@@ -118,7 +110,7 @@ public final class FlowKt__ZipKt$combineTransform$$inlined$combineTransformUnsaf
         }
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         Function0 nullArrayFactory$FlowKt__ZipKt;
         FlowCollector flowCollector = (FlowCollector) this.L$0;

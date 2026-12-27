@@ -1,20 +1,17 @@
 package io.appmetrica.analytics.impl;
 
 import io.appmetrica.analytics.AdRevenue;
-/* loaded from: classes5.dex */
 public final class Z0 implements Runnable {
+    public final AdRevenue f868a;
+    public final C0645v1 b;
 
-    /* renamed from: a  reason: collision with root package name */
-    public final /* synthetic */ AdRevenue f869a;
-    public final /* synthetic */ C0644v1 b;
-
-    public Z0(C0644v1 c0644v1, AdRevenue adRevenue) {
-        this.b = c0644v1;
-        this.f869a = adRevenue;
+    public Z0(C0645v1 c0645v1, AdRevenue adRevenue) {
+        this.b = c0645v1;
+        this.f868a = adRevenue;
     }
 
-    @Override // java.lang.Runnable
+    @Override
     public final void run() {
-        C0644v1.a(this.b).reportAdRevenue(this.f869a);
+        C0645v1.a(this.b).reportAdRevenue(this.f868a);
     }
 }

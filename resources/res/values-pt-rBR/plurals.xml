@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <plurals name="documents_health_flu_vaccine_hours_left">
+        <item quantity="one">Resta %1$d hora</item>
+        <item quantity="other">Restam %1$d horas</item>
+    </plurals>
     <plurals name="ghetto_territories">
         <item quantity="one">%d território</item>
         <item quantity="other">%d territórios</item>

@@ -3,16 +3,12 @@ package com.google.android.gms.internal.measurement;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement-base@@23.2.0 */
-/* loaded from: classes4.dex */
-public final class zzafr extends zzafv {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzafr() {
+final class zzafr extends zzafv {
+    zzafr() {
         super(null);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzafv
+    @Override
     public final void zza() {
         if (!zzb()) {
             for (int i = 0; i < zzc(); i++) {

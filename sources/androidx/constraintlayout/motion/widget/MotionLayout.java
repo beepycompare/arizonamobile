@@ -51,7 +51,6 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.concurrent.CopyOnWriteArrayList;
-/* loaded from: classes2.dex */
 public class MotionLayout extends ConstraintLayout implements NestedScrollingParent3 {
     private static final boolean DEBUG = false;
     public static final int DEBUG_SHOW_NONE = 0;
@@ -153,9 +152,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
     boolean mUndergoingMotion;
     int mWidthMeasureMode;
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    /* loaded from: classes2.dex */
-    public interface MotionTracker {
+    protected interface MotionTracker {
         void addMovement(MotionEvent motionEvent);
 
         void clear();
@@ -175,7 +172,6 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
         void recycle();
     }
 
-    /* loaded from: classes2.dex */
     public interface TransitionListener {
         void onTransitionChange(MotionLayout motionLayout, int i, int i2, float f);
 
@@ -186,9 +182,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
         void onTransitionTrigger(MotionLayout motionLayout, int i, boolean z, float f);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public enum TransitionState {
+    enum TransitionState {
         UNDEFINED,
         SETUP,
         MOVING,
@@ -204,22 +198,21 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
         return f2 + ((f * f5) + (((f3 * f5) * f5) / 2.0f)) < 0.0f;
     }
 
-    @Override // android.view.ViewGroup, android.view.ViewParent, androidx.core.view.NestedScrollingParent
+    @Override
     public boolean onNestedFling(View view, float f, float f2, boolean z) {
         return false;
     }
 
-    @Override // android.view.ViewGroup, android.view.ViewParent, androidx.core.view.NestedScrollingParent
+    @Override
     public boolean onNestedPreFling(View view, float f, float f2) {
         return false;
     }
 
-    @Override // androidx.core.view.NestedScrollingParent2
+    @Override
     public void onNestedScroll(View view, int i, int i2, int i3, int i4, int i5) {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public MotionController getMotionController(int i) {
+    MotionController getMotionController(int i) {
         return this.mFrameArrayList.get(findViewById(i));
     }
 
@@ -395,8 +388,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
         return System.nanoTime();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public MotionTracker obtainVelocityTracker() {
+    protected MotionTracker obtainVelocityTracker() {
         return MyTracker.obtain();
     }
 
@@ -422,8 +414,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
         transition.setEnabled(false);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setState(TransitionState transitionState) {
+    void setState(TransitionState transitionState) {
         if (transitionState == TransitionState.FINISHED && this.mCurrentState == -1) {
             return;
         }
@@ -445,7 +436,6 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
         }
     }
 
-    /* loaded from: classes2.dex */
     private static class MyTracker implements MotionTracker {
         private static MyTracker sMe = new MyTracker();
         VelocityTracker mTracker;
@@ -458,7 +448,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
             return sMe;
         }
 
-        @Override // androidx.constraintlayout.motion.widget.MotionLayout.MotionTracker
+        @Override
         public void recycle() {
             VelocityTracker velocityTracker = this.mTracker;
             if (velocityTracker != null) {
@@ -467,7 +457,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
             }
         }
 
-        @Override // androidx.constraintlayout.motion.widget.MotionLayout.MotionTracker
+        @Override
         public void clear() {
             VelocityTracker velocityTracker = this.mTracker;
             if (velocityTracker != null) {
@@ -475,7 +465,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
             }
         }
 
-        @Override // androidx.constraintlayout.motion.widget.MotionLayout.MotionTracker
+        @Override
         public void addMovement(MotionEvent motionEvent) {
             VelocityTracker velocityTracker = this.mTracker;
             if (velocityTracker != null) {
@@ -483,7 +473,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
             }
         }
 
-        @Override // androidx.constraintlayout.motion.widget.MotionLayout.MotionTracker
+        @Override
         public void computeCurrentVelocity(int i) {
             VelocityTracker velocityTracker = this.mTracker;
             if (velocityTracker != null) {
@@ -491,7 +481,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
             }
         }
 
-        @Override // androidx.constraintlayout.motion.widget.MotionLayout.MotionTracker
+        @Override
         public void computeCurrentVelocity(int i, float f) {
             VelocityTracker velocityTracker = this.mTracker;
             if (velocityTracker != null) {
@@ -499,7 +489,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
             }
         }
 
-        @Override // androidx.constraintlayout.motion.widget.MotionLayout.MotionTracker
+        @Override
         public float getXVelocity() {
             VelocityTracker velocityTracker = this.mTracker;
             if (velocityTracker != null) {
@@ -508,7 +498,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
             return 0.0f;
         }
 
-        @Override // androidx.constraintlayout.motion.widget.MotionLayout.MotionTracker
+        @Override
         public float getYVelocity() {
             VelocityTracker velocityTracker = this.mTracker;
             if (velocityTracker != null) {
@@ -517,7 +507,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
             return 0.0f;
         }
 
-        @Override // androidx.constraintlayout.motion.widget.MotionLayout.MotionTracker
+        @Override
         public float getXVelocity(int i) {
             VelocityTracker velocityTracker = this.mTracker;
             if (velocityTracker != null) {
@@ -526,7 +516,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
             return 0.0f;
         }
 
-        @Override // androidx.constraintlayout.motion.widget.MotionLayout.MotionTracker
+        @Override
         public float getYVelocity(int i) {
             if (this.mTracker != null) {
                 return getYVelocity(i);
@@ -610,8 +600,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void setTransition(MotionScene.Transition transition) {
+    protected void setTransition(MotionScene.Transition transition) {
         this.mScene.setTransition(transition);
         setState(TransitionState.SETUP);
         if (this.mCurrentState == this.mScene.getEndId()) {
@@ -638,7 +627,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
         rebuildScene();
     }
 
-    @Override // androidx.constraintlayout.widget.ConstraintLayout
+    @Override
     public void loadLayoutDescription(int i) {
         if (i != 0) {
             try {
@@ -673,8 +662,8 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
                         StateCache stateCache = this.mStateCache;
                         if (stateCache != null) {
                             if (this.mDelayedApply) {
-                                post(new Runnable() { // from class: androidx.constraintlayout.motion.widget.MotionLayout.1
-                                    @Override // java.lang.Runnable
+                                post(new Runnable() {
+                                    @Override
                                     public void run() {
                                         MotionLayout.this.mStateCache.apply();
                                     }
@@ -706,7 +695,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
         this.mScene = null;
     }
 
-    @Override // androidx.constraintlayout.widget.ConstraintLayout
+    @Override
     public void setState(int i, int i2, int i3) {
         setState(TransitionState.SETUP);
         this.mCurrentState = i;
@@ -755,9 +744,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public class StateCache {
+    class StateCache {
         float mProgress = Float.NaN;
         float mVelocity = Float.NaN;
         int mStartState = -1;
@@ -903,7 +890,6 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
         invalidate();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setupMotionViews() {
         int childCount = getChildCount();
         this.mModel.build();
@@ -1020,63 +1006,16 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:17:0x0037, code lost:
-        if (r10 != 7) goto L17;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public void touchAnimateTo(int i, float f, float f2) {
-        float f3;
-        if (this.mScene == null || this.mTransitionLastPosition == f) {
-            return;
-        }
-        this.mTemporalInterpolator = true;
-        this.mAnimationStartTime = getNanoTime();
-        this.mTransitionDuration = this.mScene.getDuration() / 1000.0f;
-        this.mTransitionGoalPosition = f;
-        this.mInTransition = true;
-        if (i != 0 && i != 1 && i != 2) {
-            if (i == 4) {
-                this.mDecelerateLogic.config(f2, this.mTransitionLastPosition, this.mScene.getMaxAcceleration());
-                this.mInterpolator = this.mDecelerateLogic;
-            } else if (i != 5) {
-                if (i != 6) {
-                }
-            } else if (willJump(f2, this.mTransitionLastPosition, this.mScene.getMaxAcceleration())) {
-                this.mDecelerateLogic.config(f2, this.mTransitionLastPosition, this.mScene.getMaxAcceleration());
-                this.mInterpolator = this.mDecelerateLogic;
-            } else {
-                this.mStopLogic.config(this.mTransitionLastPosition, f, f2, this.mTransitionDuration, this.mScene.getMaxAcceleration(), this.mScene.getMaxVelocity());
-                this.mLastVelocity = 0.0f;
-                int i2 = this.mCurrentState;
-                this.mTransitionGoalPosition = f;
-                this.mCurrentState = i2;
-                this.mInterpolator = this.mStopLogic;
-            }
-            this.mTransitionInstantly = false;
-            this.mAnimationStartTime = getNanoTime();
-            invalidate();
-        }
-        if (i == 1 || i == 7) {
-            f3 = 0.0f;
-        } else {
-            f3 = (i == 2 || i == 6) ? 1.0f : 1.0f;
-        }
-        int autoCompleteMode = this.mScene.getAutoCompleteMode();
-        StopLogic stopLogic = this.mStopLogic;
-        if (autoCompleteMode == 0) {
-            stopLogic.config(this.mTransitionLastPosition, f3, f2, this.mTransitionDuration, this.mScene.getMaxAcceleration(), this.mScene.getMaxVelocity());
-        } else {
-            stopLogic.springConfig(this.mTransitionLastPosition, f3, f2, this.mScene.getSpringMass(), this.mScene.getSpringStiffiness(), this.mScene.getSpringDamping(), this.mScene.getSpringStopThreshold(), this.mScene.getSpringBoundary());
-        }
-        int i3 = this.mCurrentState;
-        this.mTransitionGoalPosition = f3;
-        this.mCurrentState = i3;
-        this.mInterpolator = this.mStopLogic;
-        this.mTransitionInstantly = false;
-        this.mAnimationStartTime = getNanoTime();
-        invalidate();
+    public void touchAnimateTo(int r10, float r11, float r12) {
+        /*
+            Method dump skipped, instructions count: 255
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.constraintlayout.motion.widget.MotionLayout.touchAnimateTo(int, float, float):void");
     }
 
     public void touchSpringTo(float f, float f2) {
@@ -1098,7 +1037,6 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
         invalidate();
     }
 
-    /* loaded from: classes2.dex */
     class DecelerateInterpolator extends MotionInterpolator {
         float mMaxA;
         float mInitialV = 0.0f;
@@ -1113,7 +1051,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
             this.mMaxA = f3;
         }
 
-        @Override // androidx.constraintlayout.motion.widget.MotionInterpolator, android.animation.TimeInterpolator
+        @Override
         public float getInterpolation(float f) {
             float f2;
             float f3;
@@ -1138,7 +1076,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
             return f2 + f3;
         }
 
-        @Override // androidx.constraintlayout.motion.widget.MotionInterpolator
+        @Override
         public float getVelocity() {
             return MotionLayout.this.mLastVelocity;
         }
@@ -1252,8 +1190,8 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
         this.mTransitionPosition = 0.0f;
         this.mTransitionLastPosition = 0.0f;
         invalidate();
-        transitionToEnd(new Runnable() { // from class: androidx.constraintlayout.motion.widget.MotionLayout.2
-            @Override // java.lang.Runnable
+        transitionToEnd(new Runnable() {
+            @Override
             public void run() {
                 MotionLayout.this.mInRotation = false;
             }
@@ -1432,9 +1370,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public class Model {
+    class Model {
         int mEndId;
         int mStartId;
         ConstraintWidgetContainer mLayoutStart = new ConstraintWidgetContainer();
@@ -1706,68 +1642,16 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
             motionLayout3.resolveSystem(constraintWidgetContainer3, optimizationLevel, i5, i);
         }
 
-        /* JADX WARN: Removed duplicated region for block: B:24:0x00e5  */
-        /* JADX WARN: Removed duplicated region for block: B:40:0x013d A[SYNTHETIC] */
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
         public void build() {
-            String str;
-            int childCount = MotionLayout.this.getChildCount();
-            MotionLayout.this.mFrameArrayList.clear();
-            SparseArray sparseArray = new SparseArray();
-            int[] iArr = new int[childCount];
-            for (int i = 0; i < childCount; i++) {
-                View childAt = MotionLayout.this.getChildAt(i);
-                MotionController motionController = new MotionController(childAt);
-                int id = childAt.getId();
-                iArr[i] = id;
-                sparseArray.put(id, motionController);
-                MotionLayout.this.mFrameArrayList.put(childAt, motionController);
-            }
-            for (int i2 = 0; i2 < childCount; i2++) {
-                View childAt2 = MotionLayout.this.getChildAt(i2);
-                MotionController motionController2 = MotionLayout.this.mFrameArrayList.get(childAt2);
-                if (motionController2 != null) {
-                    if (this.mStart == null) {
-                        if (MotionLayout.this.mInRotation) {
-                            ViewState viewState = MotionLayout.this.mPreRotate.get(childAt2);
-                            int i3 = MotionLayout.this.mRotatMode;
-                            int i4 = MotionLayout.this.mPreRotateWidth;
-                            int i5 = MotionLayout.this.mPreRotateHeight;
-                            str = MotionLayout.TAG;
-                            motionController2.setStartState(viewState, childAt2, i3, i4, i5);
-                            if (this.mEnd == null) {
-                                ConstraintWidget widget = getWidget(this.mLayoutEnd, childAt2);
-                                MotionLayout motionLayout = MotionLayout.this;
-                                if (widget != null) {
-                                    motionController2.setEndState(motionLayout.toRect(widget), this.mEnd, MotionLayout.this.getWidth(), MotionLayout.this.getHeight());
-                                } else if (motionLayout.mDebugPath != 0) {
-                                    Log.e(str, Debug.getLocation() + "no widget for  " + Debug.getName(childAt2) + " (" + childAt2.getClass().getName() + ")");
-                                }
-                            }
-                        }
-                    } else {
-                        ConstraintWidget widget2 = getWidget(this.mLayoutStart, childAt2);
-                        MotionLayout motionLayout2 = MotionLayout.this;
-                        if (widget2 != null) {
-                            motionController2.setStartState(motionLayout2.toRect(widget2), this.mStart, MotionLayout.this.getWidth(), MotionLayout.this.getHeight());
-                        } else if (motionLayout2.mDebugPath != 0) {
-                            Log.e(MotionLayout.TAG, Debug.getLocation() + "no widget for  " + Debug.getName(childAt2) + " (" + childAt2.getClass().getName() + ")");
-                        }
-                    }
-                    str = MotionLayout.TAG;
-                    if (this.mEnd == null) {
-                    }
-                }
-            }
-            for (int i6 = 0; i6 < childCount; i6++) {
-                MotionController motionController3 = (MotionController) sparseArray.get(iArr[i6]);
-                int animateRelativeTo = motionController3.getAnimateRelativeTo();
-                if (animateRelativeTo != -1) {
-                    motionController3.setupRelative((MotionController) sparseArray.get(animateRelativeTo));
-                }
-            }
+            /*
+                Method dump skipped, instructions count: 351
+                To view this dump add '--comments-level debug' option
+            */
+            throw new UnsupportedOperationException("Method not decompiled: androidx.constraintlayout.motion.widget.MotionLayout.Model.build():void");
         }
 
         public void setMeasuredId(int i, int i2) {
@@ -1780,7 +1664,6 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public Rect toRect(ConstraintWidget constraintWidget) {
         this.mTempRect.top = constraintWidget.getY();
         this.mTempRect.left = constraintWidget.getX();
@@ -1789,7 +1672,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
         return this.mTempRect;
     }
 
-    @Override // androidx.constraintlayout.widget.ConstraintLayout, android.view.View, android.view.ViewParent
+    @Override
     public void requestLayout() {
         MotionScene motionScene;
         if (!this.mMeasureDuringTransition && this.mCurrentState == -1 && (motionScene = this.mScene) != null && motionScene.mCurrentTransition != null) {
@@ -1808,13 +1691,13 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
         super.requestLayout();
     }
 
-    @Override // android.view.View
+    @Override
     public String toString() {
         Context context = getContext();
         return Debug.getName(context, this.mBeginState) + "->" + Debug.getName(context, this.mEndState) + " (pos:" + this.mTransitionLastPosition + " Dpos/Dt:" + this.mLastVelocity;
     }
 
-    @Override // androidx.constraintlayout.widget.ConstraintLayout, android.view.View
+    @Override
     protected void onMeasure(int i, int i2) {
         int i3;
         int i4;
@@ -1867,13 +1750,13 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
         evaluateLayout();
     }
 
-    @Override // androidx.core.view.NestedScrollingParent2
+    @Override
     public boolean onStartNestedScroll(View view, View view2, int i, int i2) {
         MotionScene motionScene = this.mScene;
         return (motionScene == null || motionScene.mCurrentTransition == null || this.mScene.mCurrentTransition.getTouchResponse() == null || (this.mScene.mCurrentTransition.getTouchResponse().getFlags() & 2) != 0) ? false : true;
     }
 
-    @Override // androidx.core.view.NestedScrollingParent2
+    @Override
     public void onNestedScrollAccepted(View view, View view2, int i, int i2) {
         this.mScrollTargetTime = getNanoTime();
         this.mScrollTargetDT = 0.0f;
@@ -1881,7 +1764,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
         this.mScrollTargetDY = 0.0f;
     }
 
-    @Override // androidx.core.view.NestedScrollingParent2
+    @Override
     public void onStopNestedScroll(View view, int i) {
         MotionScene motionScene = this.mScene;
         if (motionScene != null) {
@@ -1893,7 +1776,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
         }
     }
 
-    @Override // androidx.core.view.NestedScrollingParent3
+    @Override
     public void onNestedScroll(View view, int i, int i2, int i3, int i4, int i5, int[] iArr) {
         if (this.mUndergoingMotion || i != 0 || i2 != 0) {
             iArr[0] = iArr[0] + i3;
@@ -1902,7 +1785,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
         this.mUndergoingMotion = false;
     }
 
-    @Override // androidx.core.view.NestedScrollingParent2
+    @Override
     public void onNestedPreScroll(final View view, int i, int i2, int[] iArr, int i3) {
         MotionScene.Transition transition;
         TouchResponse touchResponse;
@@ -1928,8 +1811,8 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
                 float f2 = this.mTransitionLastPosition;
                 if ((f2 <= 0.0f && progressDirection < 0.0f) || (f2 >= 1.0f && progressDirection > 0.0f)) {
                     view.setNestedScrollingEnabled(false);
-                    view.post(new Runnable() { // from class: androidx.constraintlayout.motion.widget.MotionLayout.3
-                        @Override // java.lang.Runnable
+                    view.post(new Runnable() {
+                        @Override
                         public void run() {
                             view.setNestedScrollingEnabled(true);
                         }
@@ -1958,7 +1841,6 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
         }
     }
 
-    /* loaded from: classes2.dex */
     private class DevModeDraw {
         private static final int DEBUG_PATH_TICKS_PER_MS = 16;
         DashPathEffect mDashPathEffect;
@@ -2276,7 +2158,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
         }
     }
 
-    @Override // androidx.constraintlayout.widget.ConstraintLayout, android.view.ViewGroup, android.view.View
+    @Override
     protected void dispatchDraw(Canvas canvas) {
         long j;
         ArrayList<MotionHelper> arrayList = this.mDecoratorsHelpers;
@@ -2379,8 +2261,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void endTrigger(boolean z) {
+    void endTrigger(boolean z) {
         int childCount = getChildCount();
         for (int i = 0; i < childCount; i++) {
             MotionController motionController = this.mFrameArrayList.get(getChildAt(i));
@@ -2390,267 +2271,19 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Removed duplicated region for block: B:101:0x0191  */
-    /* JADX WARN: Removed duplicated region for block: B:111:0x01a8  */
-    /* JADX WARN: Removed duplicated region for block: B:117:0x01b7  */
-    /* JADX WARN: Removed duplicated region for block: B:120:0x01c4  */
-    /* JADX WARN: Removed duplicated region for block: B:127:0x01e4  */
-    /* JADX WARN: Removed duplicated region for block: B:132:0x01ff  */
-    /* JADX WARN: Removed duplicated region for block: B:146:0x021f  */
-    /* JADX WARN: Removed duplicated region for block: B:72:0x0110  */
-    /* JADX WARN: Removed duplicated region for block: B:74:0x0117  */
-    /* JADX WARN: Removed duplicated region for block: B:89:0x014c  */
-    /* JADX WARN: Removed duplicated region for block: B:90:0x014f  */
-    /* JADX WARN: Removed duplicated region for block: B:93:0x0159  */
-    /* JADX WARN: Removed duplicated region for block: B:96:0x0170  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public void evaluate(boolean z) {
-        boolean z2;
-        boolean z3;
-        int childCount;
-        Interpolator interpolator;
-        int i;
-        int i2;
-        boolean z4;
-        if (this.mTransitionLastTime == -1) {
-            this.mTransitionLastTime = getNanoTime();
-        }
-        float f = this.mTransitionLastPosition;
-        if (f > 0.0f && f < 1.0f) {
-            this.mCurrentState = -1;
-        }
-        boolean z5 = false;
-        if (this.mKeepAnimating || (this.mInTransition && (z || this.mTransitionGoalPosition != f))) {
-            float signum = Math.signum(this.mTransitionGoalPosition - f);
-            long nanoTime = getNanoTime();
-            Interpolator interpolator2 = this.mInterpolator;
-            float f2 = !(interpolator2 instanceof MotionInterpolator) ? ((((float) (nanoTime - this.mTransitionLastTime)) * signum) * 1.0E-9f) / this.mTransitionDuration : 0.0f;
-            float f3 = this.mTransitionLastPosition + f2;
-            if (this.mTransitionInstantly) {
-                f3 = this.mTransitionGoalPosition;
-            }
-            int i3 = (signum > 0.0f ? 1 : (signum == 0.0f ? 0 : -1));
-            if ((i3 <= 0 || f3 < this.mTransitionGoalPosition) && (signum > 0.0f || f3 > this.mTransitionGoalPosition)) {
-                z2 = false;
-            } else {
-                f3 = this.mTransitionGoalPosition;
-                this.mInTransition = false;
-                z2 = true;
-            }
-            this.mTransitionLastPosition = f3;
-            this.mTransitionPosition = f3;
-            this.mTransitionLastTime = nanoTime;
-            if (interpolator2 != null && !z2) {
-                if (this.mTemporalInterpolator) {
-                    float interpolation = interpolator2.getInterpolation(((float) (nanoTime - this.mAnimationStartTime)) * 1.0E-9f);
-                    Interpolator interpolator3 = this.mInterpolator;
-                    StopLogic stopLogic = this.mStopLogic;
-                    if (interpolator3 == stopLogic) {
-                        z3 = stopLogic.isStopped() ? true : true;
-                    } else {
-                        z3 = false;
-                    }
-                    this.mTransitionLastPosition = interpolation;
-                    this.mTransitionLastTime = nanoTime;
-                    Interpolator interpolator4 = this.mInterpolator;
-                    if (interpolator4 instanceof MotionInterpolator) {
-                        float velocity = ((MotionInterpolator) interpolator4).getVelocity();
-                        this.mLastVelocity = velocity;
-                        if (Math.abs(velocity) * this.mTransitionDuration <= EPSILON && z3) {
-                            this.mInTransition = false;
-                        }
-                        if (velocity > 0.0f && interpolation >= 1.0f) {
-                            this.mTransitionLastPosition = 1.0f;
-                            this.mInTransition = false;
-                            interpolation = 1.0f;
-                        }
-                        if (velocity < 0.0f && interpolation <= 0.0f) {
-                            this.mTransitionLastPosition = 0.0f;
-                            this.mInTransition = false;
-                            f3 = 0.0f;
-                            if (Math.abs(this.mLastVelocity) > EPSILON) {
-                                setState(TransitionState.MOVING);
-                            }
-                            if (!z3) {
-                                if ((i3 > 0 && f3 >= this.mTransitionGoalPosition) || (signum <= 0.0f && f3 <= this.mTransitionGoalPosition)) {
-                                    f3 = this.mTransitionGoalPosition;
-                                    this.mInTransition = false;
-                                }
-                                if (f3 >= 1.0f || f3 <= 0.0f) {
-                                    this.mInTransition = false;
-                                    setState(TransitionState.FINISHED);
-                                }
-                            }
-                            childCount = getChildCount();
-                            this.mKeepAnimating = false;
-                            long nanoTime2 = getNanoTime();
-                            this.mPostInterpolationPosition = f3;
-                            Interpolator interpolator5 = this.mProgressInterpolator;
-                            float interpolation2 = interpolator5 == null ? f3 : interpolator5.getInterpolation(f3);
-                            interpolator = this.mProgressInterpolator;
-                            if (interpolator != null) {
-                                float interpolation3 = interpolator.getInterpolation((signum / this.mTransitionDuration) + f3);
-                                this.mLastVelocity = interpolation3;
-                                this.mLastVelocity = interpolation3 - this.mProgressInterpolator.getInterpolation(f3);
-                            }
-                            for (i = 0; i < childCount; i++) {
-                                View childAt = getChildAt(i);
-                                MotionController motionController = this.mFrameArrayList.get(childAt);
-                                if (motionController != null) {
-                                    this.mKeepAnimating |= motionController.interpolate(childAt, interpolation2, nanoTime2, this.mKeyCache);
-                                }
-                            }
-                            boolean z6 = (i3 <= 0 && f3 >= this.mTransitionGoalPosition) || (signum <= 0.0f && f3 <= this.mTransitionGoalPosition);
-                            if (!this.mKeepAnimating && !this.mInTransition && z6) {
-                                setState(TransitionState.FINISHED);
-                            }
-                            if (this.mMeasureDuringTransition) {
-                                requestLayout();
-                            }
-                            this.mKeepAnimating = (!z6) | this.mKeepAnimating;
-                            if (f3 <= 0.0f && (i2 = this.mBeginState) != -1 && this.mCurrentState != i2) {
-                                this.mCurrentState = i2;
-                                this.mScene.getConstraintSet(i2).applyCustomAttributes(this);
-                                setState(TransitionState.FINISHED);
-                                z5 = true;
-                            }
-                            if (f3 >= 1.0d) {
-                                int i4 = this.mCurrentState;
-                                int i5 = this.mEndState;
-                                if (i4 != i5) {
-                                    this.mCurrentState = i5;
-                                    this.mScene.getConstraintSet(i5).applyCustomAttributes(this);
-                                    setState(TransitionState.FINISHED);
-                                    z5 = true;
-                                }
-                            }
-                            if (!this.mKeepAnimating || this.mInTransition) {
-                                invalidate();
-                            } else if ((i3 > 0 && f3 == 1.0f) || (signum < 0.0f && f3 == 0.0f)) {
-                                setState(TransitionState.FINISHED);
-                            }
-                            if (!this.mKeepAnimating && !this.mInTransition && ((i3 > 0 && f3 == 1.0f) || (signum < 0.0f && f3 == 0.0f))) {
-                                onNewStateAttachHandlers();
-                            }
-                        }
-                    }
-                    f3 = interpolation;
-                    if (Math.abs(this.mLastVelocity) > EPSILON) {
-                    }
-                    if (!z3) {
-                    }
-                    childCount = getChildCount();
-                    this.mKeepAnimating = false;
-                    long nanoTime22 = getNanoTime();
-                    this.mPostInterpolationPosition = f3;
-                    Interpolator interpolator52 = this.mProgressInterpolator;
-                    if (interpolator52 == null) {
-                    }
-                    interpolator = this.mProgressInterpolator;
-                    if (interpolator != null) {
-                    }
-                    while (i < childCount) {
-                    }
-                    if (i3 <= 0) {
-                    }
-                    if (!this.mKeepAnimating) {
-                        setState(TransitionState.FINISHED);
-                    }
-                    if (this.mMeasureDuringTransition) {
-                    }
-                    this.mKeepAnimating = (!z6) | this.mKeepAnimating;
-                    if (f3 <= 0.0f) {
-                        this.mCurrentState = i2;
-                        this.mScene.getConstraintSet(i2).applyCustomAttributes(this);
-                        setState(TransitionState.FINISHED);
-                        z5 = true;
-                    }
-                    if (f3 >= 1.0d) {
-                    }
-                    if (this.mKeepAnimating) {
-                    }
-                    invalidate();
-                    if (!this.mKeepAnimating) {
-                        onNewStateAttachHandlers();
-                    }
-                } else {
-                    float interpolation4 = interpolator2.getInterpolation(f3);
-                    Interpolator interpolator6 = this.mInterpolator;
-                    if (interpolator6 instanceof MotionInterpolator) {
-                        this.mLastVelocity = ((MotionInterpolator) interpolator6).getVelocity();
-                    } else {
-                        this.mLastVelocity = ((interpolator6.getInterpolation(f3 + f2) - interpolation4) * signum) / f2;
-                    }
-                    f3 = interpolation4;
-                }
-            } else {
-                this.mLastVelocity = f2;
-            }
-            z3 = false;
-            if (Math.abs(this.mLastVelocity) > EPSILON) {
-            }
-            if (!z3) {
-            }
-            childCount = getChildCount();
-            this.mKeepAnimating = false;
-            long nanoTime222 = getNanoTime();
-            this.mPostInterpolationPosition = f3;
-            Interpolator interpolator522 = this.mProgressInterpolator;
-            if (interpolator522 == null) {
-            }
-            interpolator = this.mProgressInterpolator;
-            if (interpolator != null) {
-            }
-            while (i < childCount) {
-            }
-            if (i3 <= 0) {
-            }
-            if (!this.mKeepAnimating) {
-            }
-            if (this.mMeasureDuringTransition) {
-            }
-            this.mKeepAnimating = (!z6) | this.mKeepAnimating;
-            if (f3 <= 0.0f) {
-            }
-            if (f3 >= 1.0d) {
-            }
-            if (this.mKeepAnimating) {
-            }
-            invalidate();
-            if (!this.mKeepAnimating) {
-            }
-        }
-        float f4 = this.mTransitionLastPosition;
-        if (f4 >= 1.0f) {
-            int i6 = this.mCurrentState;
-            int i7 = this.mEndState;
-            z4 = i6 == i7 ? z5 : true;
-            this.mCurrentState = i7;
-        } else {
-            if (f4 <= 0.0f) {
-                int i8 = this.mCurrentState;
-                int i9 = this.mBeginState;
-                z4 = i8 == i9 ? z5 : true;
-                this.mCurrentState = i9;
-            }
-            this.mNeedsFireTransitionCompleted |= z5;
-            if (z5 && !this.mInLayout) {
-                requestLayout();
-            }
-            this.mTransitionPosition = this.mTransitionLastPosition;
-        }
-        z5 = z4;
-        this.mNeedsFireTransitionCompleted |= z5;
-        if (z5) {
-            requestLayout();
-        }
-        this.mTransitionPosition = this.mTransitionLastPosition;
+    void evaluate(boolean r21) {
+        /*
+            Method dump skipped, instructions count: 616
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.constraintlayout.motion.widget.MotionLayout.evaluate(boolean):void");
     }
 
-    @Override // androidx.constraintlayout.widget.ConstraintLayout, android.view.ViewGroup, android.view.View
+    @Override
     protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
         this.mInLayout = true;
         try {
@@ -2673,7 +2306,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
         }
     }
 
-    @Override // androidx.constraintlayout.widget.ConstraintLayout
+    @Override
     protected void parseLayoutDescription(int i) {
         this.mConstraintLayoutSpec = null;
     }
@@ -2854,7 +2487,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
         return z;
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     public boolean onInterceptTouchEvent(MotionEvent motionEvent) {
         TouchResponse touchResponse;
         int touchRegionId;
@@ -2882,7 +2515,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
         return false;
     }
 
-    @Override // android.view.View
+    @Override
     public boolean onTouchEvent(MotionEvent motionEvent) {
         MotionScene motionScene = this.mScene;
         if (motionScene != null && this.mInteractionEnabled && motionScene.supportTouch()) {
@@ -2899,7 +2532,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
         return super.onTouchEvent(motionEvent);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void onAttachedToWindow() {
         int i;
         super.onAttachedToWindow();
@@ -2927,8 +2560,8 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
         StateCache stateCache = this.mStateCache;
         if (stateCache != null) {
             if (this.mDelayedApply) {
-                post(new Runnable() { // from class: androidx.constraintlayout.motion.widget.MotionLayout.4
-                    @Override // java.lang.Runnable
+                post(new Runnable() {
+                    @Override
                     public void run() {
                         MotionLayout.this.mStateCache.apply();
                     }
@@ -2948,7 +2581,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
         setState(TransitionState.MOVING);
     }
 
-    @Override // android.view.View
+    @Override
     public void onRtlPropertiesChanged(int i) {
         MotionScene motionScene = this.mScene;
         if (motionScene != null) {
@@ -2956,8 +2589,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void onNewStateAttachHandlers() {
+    void onNewStateAttachHandlers() {
         MotionScene motionScene = this.mScene;
         if (motionScene == null) {
             return;
@@ -2983,8 +2615,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
         return this.mTransitionLastPosition;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void getAnchorDpDt(int i, float f, float f2, float f3, float[] fArr) {
+    void getAnchorDpDt(int i, float f, float f2, float f3, float[] fArr) {
         String resourceName;
         HashMap<View, MotionController> hashMap = this.mFrameArrayList;
         View viewById = getViewById(i);
@@ -3134,7 +2765,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
         return this.mDesignTool;
     }
 
-    @Override // androidx.constraintlayout.widget.ConstraintLayout, android.view.ViewGroup
+    @Override
     public void onViewAdded(View view) {
         super.onViewAdded(view);
         if (view instanceof MotionHelper) {
@@ -3164,7 +2795,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
         }
     }
 
-    @Override // androidx.constraintlayout.widget.ConstraintLayout, android.view.ViewGroup
+    @Override
     public void onViewRemoved(View view) {
         super.onViewRemoved(view);
         ArrayList<MotionHelper> arrayList = this.mOnShowHelpers;
@@ -3321,8 +2952,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
         return this.mScene.getTransitionById(i);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int lookUpConstraintId(String str) {
+    int lookUpConstraintId(String str) {
         MotionScene motionScene = this.mScene;
         if (motionScene == null) {
             return 0;
@@ -3330,8 +2960,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
         return motionScene.lookUpConstraintId(str);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public String getConstraintSetNames(int i) {
+    String getConstraintSetNames(int i) {
         MotionScene motionScene = this.mScene;
         if (motionScene == null) {
             return null;
@@ -3339,8 +2968,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
         return motionScene.lookUpConstraintName(i);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void disableAutoTransition(boolean z) {
+    void disableAutoTransition(boolean z) {
         MotionScene motionScene = this.mScene;
         if (motionScene == null) {
             return;

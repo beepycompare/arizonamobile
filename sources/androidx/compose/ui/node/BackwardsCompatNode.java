@@ -53,9 +53,7 @@ import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: BackwardsCompatNode.kt */
 @Metadata(d1 = {"\u0000\u0084\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010\u0002\n\u0002\b\u0004\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0001\u0018\u00002\u00020\u00012\u00020\u00022\u00020\u00032\u00020\u00042\u00020\u00052\u00020\u00062\u00020\u00072\u00020\b2\u00020\t2\u00020\n2\u00020\u000b2\u00020\f2\u00020\r2\u00020\u000e2\u00020\u000fB\u000f\u0012\u0006\u0010\u0010\u001a\u00020\u0011¢\u0006\u0004\b\u0012\u0010\u0013J\b\u0010\u0018\u001a\u00020\u0019H\u0016J\b\u0010\u001a\u001a\u00020\u0019H\u0016J\b\u0010\u001b\u001a\u00020\u0019H\u0002J\u0010\u0010\u001c\u001a\u00020\u00192\u0006\u0010\u001d\u001a\u00020\u001eH\u0002J\b\u0010,\u001a\u00020\u0019H\u0016J\b\u0010-\u001a\u00020\u0019H\u0002J\r\u0010.\u001a\u00020\u0019H\u0000¢\u0006\u0002\b/J\u0006\u0010B\u001a\u00020\u0019J\u0014\u0010C\u001a\u00020\u00192\n\u0010\u0010\u001a\u0006\u0012\u0002\b\u00030DH\u0002J#\u0010G\u001a\u00020H*\u00020I2\u0006\u0010J\u001a\u00020K2\u0006\u0010L\u001a\u00020MH\u0016¢\u0006\u0004\bN\u0010OJ\u001c\u0010P\u001a\u00020Q*\u00020R2\u0006\u0010J\u001a\u00020S2\u0006\u0010T\u001a\u00020QH\u0016J\u001c\u0010U\u001a\u00020Q*\u00020R2\u0006\u0010J\u001a\u00020S2\u0006\u0010V\u001a\u00020QH\u0016J\u001c\u0010W\u001a\u00020Q*\u00020R2\u0006\u0010J\u001a\u00020S2\u0006\u0010T\u001a\u00020QH\u0016J\u001c\u0010X\u001a\u00020Q*\u00020R2\u0006\u0010J\u001a\u00020S2\u0006\u0010V\u001a\u00020QH\u0016J\f\u0010Y\u001a\u00020\u0019*\u00020ZH\u0016J\f\u0010[\u001a\u00020\u0019*\u00020\\H\u0016J'\u0010]\u001a\u00020\u00192\u0006\u0010^\u001a\u00020_2\u0006\u0010`\u001a\u00020a2\u0006\u0010b\u001a\u00020cH\u0016¢\u0006\u0004\bd\u0010eJ\b\u0010f\u001a\u00020\u0019H\u0016J\b\u0010g\u001a\u00020\u0019H\u0016J\b\u0010h\u001a\u00020\u001eH\u0016J\b\u0010i\u001a\u00020\u001eH\u0016J\u0018\u0010j\u001a\u0004\u0018\u00010k*\u00020 2\b\u0010l\u001a\u0004\u0018\u00010kH\u0016J\u0010\u0010m\u001a\u00020\u00192\u0006\u0010n\u001a\u00020oH\u0016J\u0017\u0010p\u001a\u00020\u00192\u0006\u0010'\u001a\u00020cH\u0016¢\u0006\u0004\bq\u0010rJ\u0010\u0010t\u001a\u00020\u00192\u0006\u0010n\u001a\u00020oH\u0016J\u0010\u0010u\u001a\u00020\u00192\u0006\u0010v\u001a\u00020wH\u0016J\u0010\u0010x\u001a\u00020\u00192\u0006\u0010y\u001a\u00020zH\u0016J\b\u0010{\u001a\u00020|H\u0016R$\u0010\u0010\u001a\u00020\u00112\u0006\u0010\u0014\u001a\u00020\u0011@FX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0015\u0010\u0016\"\u0004\b\u0017\u0010\u0013R\u0014\u0010\u001f\u001a\u00020 8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b!\u0010\"R\u0014\u0010#\u001a\u00020$8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b%\u0010&R\u0014\u0010'\u001a\u00020(8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b)\u0010*R\u000e\u0010+\u001a\u00020\u001eX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u00100\u001a\u0004\u0018\u000101X\u0082\u000e¢\u0006\u0002\n\u0000R2\u00102\u001a\u001a\u0012\b\u0012\u0006\u0012\u0002\b\u00030403j\f\u0012\b\u0012\u0006\u0012\u0002\b\u000304`5X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b6\u00107\"\u0004\b8\u00109R\u0014\u0010:\u001a\u00020;8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b<\u0010=R$\u0010>\u001a\u0002H?\"\u0004\b\u0000\u0010?*\b\u0012\u0004\u0012\u0002H?048VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b@\u0010AR\u0014\u0010E\u001a\u00020\u001e8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\bE\u0010FR\u0010\u0010s\u001a\u0004\u0018\u00010oX\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006}"}, d2 = {"Landroidx/compose/ui/node/BackwardsCompatNode;", "Landroidx/compose/ui/node/LayoutModifierNode;", "Landroidx/compose/ui/node/DrawModifierNode;", "Landroidx/compose/ui/node/SemanticsModifierNode;", "Landroidx/compose/ui/node/PointerInputModifierNode;", "Landroidx/compose/ui/modifier/ModifierLocalModifierNode;", "Landroidx/compose/ui/modifier/ModifierLocalReadScope;", "Landroidx/compose/ui/node/ParentDataModifierNode;", "Landroidx/compose/ui/node/LayoutAwareModifierNode;", "Landroidx/compose/ui/node/GlobalPositionAwareModifierNode;", "Landroidx/compose/ui/focus/FocusEventModifierNode;", "Landroidx/compose/ui/focus/FocusPropertiesModifierNode;", "Landroidx/compose/ui/focus/FocusRequesterModifierNode;", "Landroidx/compose/ui/node/OwnerScope;", "Landroidx/compose/ui/draw/BuildDrawCacheParams;", "Landroidx/compose/ui/Modifier$Node;", "element", "Landroidx/compose/ui/Modifier$Element;", "<init>", "(Landroidx/compose/ui/Modifier$Element;)V", "value", "getElement", "()Landroidx/compose/ui/Modifier$Element;", "setElement", "onAttach", "", "onDetach", "unInitializeModifier", "initializeModifier", "duringAttach", "", "density", "Landroidx/compose/ui/unit/Density;", "getDensity", "()Landroidx/compose/ui/unit/Density;", "layoutDirection", "Landroidx/compose/ui/unit/LayoutDirection;", "getLayoutDirection", "()Landroidx/compose/ui/unit/LayoutDirection;", "size", "Landroidx/compose/ui/geometry/Size;", "getSize-NH-jbRc", "()J", "invalidateCache", "onMeasureResultChanged", "updateDrawCache", "onDrawCacheReadsChanged", "onDrawCacheReadsChanged$ui", "_providedValues", "Landroidx/compose/ui/modifier/BackwardsCompatLocalMap;", "readValues", "Ljava/util/HashSet;", "Landroidx/compose/ui/modifier/ModifierLocal;", "Lkotlin/collections/HashSet;", "getReadValues", "()Ljava/util/HashSet;", "setReadValues", "(Ljava/util/HashSet;)V", "providedValues", "Landroidx/compose/ui/modifier/ModifierLocalMap;", "getProvidedValues", "()Landroidx/compose/ui/modifier/ModifierLocalMap;", UpdateServiceContract.BundleKey.CURRENT, ExifInterface.GPS_DIRECTION_TRUE, "getCurrent", "(Landroidx/compose/ui/modifier/ModifierLocal;)Ljava/lang/Object;", "updateModifierLocalConsumer", "updateModifierLocalProvider", "Landroidx/compose/ui/modifier/ModifierLocalProvider;", "isValidOwnerScope", "()Z", "measure", "Landroidx/compose/ui/layout/MeasureResult;", "Landroidx/compose/ui/layout/MeasureScope;", "measurable", "Landroidx/compose/ui/layout/Measurable;", "constraints", "Landroidx/compose/ui/unit/Constraints;", "measure-3p2s80s", "(Landroidx/compose/ui/layout/MeasureScope;Landroidx/compose/ui/layout/Measurable;J)Landroidx/compose/ui/layout/MeasureResult;", "minIntrinsicWidth", "", "Landroidx/compose/ui/layout/IntrinsicMeasureScope;", "Landroidx/compose/ui/layout/IntrinsicMeasurable;", "height", "minIntrinsicHeight", "width", "maxIntrinsicWidth", "maxIntrinsicHeight", "draw", "Landroidx/compose/ui/graphics/drawscope/ContentDrawScope;", "applySemantics", "Landroidx/compose/ui/semantics/SemanticsPropertyReceiver;", "onPointerEvent", "pointerEvent", "Landroidx/compose/ui/input/pointer/PointerEvent;", "pass", "Landroidx/compose/ui/input/pointer/PointerEventPass;", "bounds", "Landroidx/compose/ui/unit/IntSize;", "onPointerEvent-H0pRuoY", "(Landroidx/compose/ui/input/pointer/PointerEvent;Landroidx/compose/ui/input/pointer/PointerEventPass;J)V", "onDensityChange", "onCancelPointerInput", "sharePointerInputWithSiblings", "interceptOutOfBoundsChildEvents", "modifyParentData", "", "parentData", "onGloballyPositioned", "coordinates", "Landroidx/compose/ui/layout/LayoutCoordinates;", "onRemeasured", "onRemeasured-ozmzZPI", "(J)V", "lastOnPlacedCoordinates", "onPlaced", "onFocusEvent", "focusState", "Landroidx/compose/ui/focus/FocusState;", "applyFocusProperties", "focusProperties", "Landroidx/compose/ui/focus/FocusProperties;", "toString", "", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class BackwardsCompatNode extends Modifier.Node implements LayoutModifierNode, DrawModifierNode, SemanticsModifierNode, PointerInputModifierNode, ModifierLocalModifierNode, ModifierLocalReadScope, ParentDataModifierNode, LayoutAwareModifierNode, GlobalPositionAwareModifierNode, FocusEventModifierNode, FocusPropertiesModifierNode, FocusRequesterModifierNode, OwnerScope, BuildDrawCacheParams {
     public static final int $stable = 8;
     private BackwardsCompatLocalMap _providedValues;
@@ -86,12 +84,12 @@ public final class BackwardsCompatNode extends Modifier.Node implements LayoutMo
         }
     }
 
-    @Override // androidx.compose.ui.Modifier.Node
+    @Override
     public void onAttach() {
         initializeModifier(true);
     }
 
-    @Override // androidx.compose.ui.Modifier.Node
+    @Override
     public void onDetach() {
         unInitializeModifier();
     }
@@ -126,19 +124,17 @@ public final class BackwardsCompatNode extends Modifier.Node implements LayoutMo
         BackwardsCompatNode backwardsCompatNode = this;
         if ((NodeKind.m7135constructorimpl(32) & backwardsCompatNode.getKindSet$ui()) != 0) {
             if (element instanceof ModifierLocalConsumer) {
-                sideEffect(new Function0<Unit>() { // from class: androidx.compose.ui.node.BackwardsCompatNode$initializeModifier$2
-                    /* JADX INFO: Access modifiers changed from: package-private */
+                sideEffect(new Function0<Unit>() {
                     {
                         super(0);
                     }
 
-                    @Override // kotlin.jvm.functions.Function0
-                    public /* bridge */ /* synthetic */ Unit invoke() {
+                    @Override
+                    public Unit invoke() {
                         invoke2();
                         return Unit.INSTANCE;
                     }
 
-                    /* renamed from: invoke  reason: avoid collision after fix types in other method */
                     public final void invoke2() {
                         BackwardsCompatNode.this.updateModifierLocalConsumer();
                     }
@@ -177,8 +173,8 @@ public final class BackwardsCompatNode extends Modifier.Node implements LayoutMo
         if ((NodeKind.m7135constructorimpl(4194304) & backwardsCompatNode.getKindSet$ui()) != 0 && (element instanceof OnPlacedModifier)) {
             this.lastOnPlacedCoordinates = null;
             if (BackwardsCompatNodeKt.access$isChainUpdate(this)) {
-                DelegatableNodeKt.requireOwner(this).registerOnLayoutCompletedListener(new Owner.OnLayoutCompletedListener() { // from class: androidx.compose.ui.node.BackwardsCompatNode$initializeModifier$3
-                    @Override // androidx.compose.ui.node.Owner.OnLayoutCompletedListener
+                DelegatableNodeKt.requireOwner(this).registerOnLayoutCompletedListener(new Owner.OnLayoutCompletedListener() {
+                    @Override
                     public void onLayoutComplete() {
                         LayoutCoordinates layoutCoordinates;
                         layoutCoordinates = BackwardsCompatNode.this.lastOnPlacedCoordinates;
@@ -204,23 +200,22 @@ public final class BackwardsCompatNode extends Modifier.Node implements LayoutMo
         }
     }
 
-    @Override // androidx.compose.ui.draw.BuildDrawCacheParams
+    @Override
     public Density getDensity() {
         return DelegatableNodeKt.requireLayoutNode(this).getDensity();
     }
 
-    @Override // androidx.compose.ui.draw.BuildDrawCacheParams
+    @Override
     public LayoutDirection getLayoutDirection() {
         return DelegatableNodeKt.requireLayoutNode(this).getLayoutDirection();
     }
 
-    @Override // androidx.compose.ui.draw.BuildDrawCacheParams
-    /* renamed from: getSize-NH-jbRc */
+    @Override
     public long mo4881getSizeNHjbRc() {
         return IntSizeKt.m8343toSizeozmzZPI(DelegatableNodeKt.m6990requireCoordinator64DMado(this, NodeKind.m7135constructorimpl(128)).mo6826getSizeYbymL2g());
     }
 
-    @Override // androidx.compose.ui.node.DrawModifierNode
+    @Override
     public void onMeasureResultChanged() {
         this.invalidateCache = true;
         DrawModifierNodeKt.invalidateDraw(this);
@@ -229,20 +224,17 @@ public final class BackwardsCompatNode extends Modifier.Node implements LayoutMo
     private final void updateDrawCache() {
         final Modifier.Element element = this.element;
         if (element instanceof DrawCacheModifier) {
-            DelegatableNodeKt.requireOwner(this).getSnapshotObserver().observer.observeReads(this, BackwardsCompatNodeKt.access$getOnDrawCacheReadsChanged$p(), new Function0<Unit>() { // from class: androidx.compose.ui.node.BackwardsCompatNode$updateDrawCache$1
-                /* JADX INFO: Access modifiers changed from: package-private */
-                /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+            DelegatableNodeKt.requireOwner(this).getSnapshotObserver().observer.observeReads(this, BackwardsCompatNodeKt.access$getOnDrawCacheReadsChanged$p(), new Function0<Unit>() {
                 {
                     super(0);
                 }
 
-                @Override // kotlin.jvm.functions.Function0
-                public /* bridge */ /* synthetic */ Unit invoke() {
+                @Override
+                public Unit invoke() {
                     invoke2();
                     return Unit.INSTANCE;
                 }
 
-                /* renamed from: invoke  reason: avoid collision after fix types in other method */
                 public final void invoke2() {
                     ((DrawCacheModifier) Modifier.Element.this).onBuildCache(this);
                 }
@@ -264,13 +256,13 @@ public final class BackwardsCompatNode extends Modifier.Node implements LayoutMo
         this.readValues = hashSet;
     }
 
-    @Override // androidx.compose.ui.modifier.ModifierLocalModifierNode
+    @Override
     public ModifierLocalMap getProvidedValues() {
         BackwardsCompatLocalMap backwardsCompatLocalMap = this._providedValues;
         return backwardsCompatLocalMap != null ? backwardsCompatLocalMap : ModifierLocalModifierNodeKt.modifierLocalMapOf();
     }
 
-    @Override // androidx.compose.ui.modifier.ModifierLocalModifierNode, androidx.compose.ui.modifier.ModifierLocalReadScope
+    @Override
     public <T> T getCurrent(ModifierLocal<T> modifierLocal) {
         NodeChain nodes$ui;
         this.readValues.add(modifierLocal);
@@ -335,19 +327,17 @@ public final class BackwardsCompatNode extends Modifier.Node implements LayoutMo
     public final void updateModifierLocalConsumer() {
         if (isAttached()) {
             this.readValues.clear();
-            DelegatableNodeKt.requireOwner(this).getSnapshotObserver().observer.observeReads(this, BackwardsCompatNodeKt.access$getUpdateModifierLocalConsumer$p(), new Function0<Unit>() { // from class: androidx.compose.ui.node.BackwardsCompatNode$updateModifierLocalConsumer$1
-                /* JADX INFO: Access modifiers changed from: package-private */
+            DelegatableNodeKt.requireOwner(this).getSnapshotObserver().observer.observeReads(this, BackwardsCompatNodeKt.access$getUpdateModifierLocalConsumer$p(), new Function0<Unit>() {
                 {
                     super(0);
                 }
 
-                @Override // kotlin.jvm.functions.Function0
-                public /* bridge */ /* synthetic */ Unit invoke() {
+                @Override
+                public Unit invoke() {
                     invoke2();
                     return Unit.INSTANCE;
                 }
 
-                /* renamed from: invoke  reason: avoid collision after fix types in other method */
                 public final void invoke2() {
                     Modifier.Element element = BackwardsCompatNode.this.getElement();
                     Intrinsics.checkNotNull(element, "null cannot be cast to non-null type androidx.compose.ui.modifier.ModifierLocalConsumer");
@@ -370,48 +360,47 @@ public final class BackwardsCompatNode extends Modifier.Node implements LayoutMo
         }
     }
 
-    @Override // androidx.compose.ui.node.OwnerScope
+    @Override
     public boolean isValidOwnerScope() {
         return isAttached();
     }
 
-    @Override // androidx.compose.ui.node.LayoutModifierNode
-    /* renamed from: measure-3p2s80s */
+    @Override
     public MeasureResult mo69measure3p2s80s(MeasureScope measureScope, Measurable measurable, long j) {
         Modifier.Element element = this.element;
         Intrinsics.checkNotNull(element, "null cannot be cast to non-null type androidx.compose.ui.layout.LayoutModifier");
         return ((LayoutModifier) element).mo1539measure3p2s80s(measureScope, measurable, j);
     }
 
-    @Override // androidx.compose.ui.node.LayoutModifierNode
+    @Override
     public int minIntrinsicWidth(IntrinsicMeasureScope intrinsicMeasureScope, IntrinsicMeasurable intrinsicMeasurable, int i) {
         Modifier.Element element = this.element;
         Intrinsics.checkNotNull(element, "null cannot be cast to non-null type androidx.compose.ui.layout.LayoutModifier");
         return ((LayoutModifier) element).minIntrinsicWidth(intrinsicMeasureScope, intrinsicMeasurable, i);
     }
 
-    @Override // androidx.compose.ui.node.LayoutModifierNode
+    @Override
     public int minIntrinsicHeight(IntrinsicMeasureScope intrinsicMeasureScope, IntrinsicMeasurable intrinsicMeasurable, int i) {
         Modifier.Element element = this.element;
         Intrinsics.checkNotNull(element, "null cannot be cast to non-null type androidx.compose.ui.layout.LayoutModifier");
         return ((LayoutModifier) element).minIntrinsicHeight(intrinsicMeasureScope, intrinsicMeasurable, i);
     }
 
-    @Override // androidx.compose.ui.node.LayoutModifierNode
+    @Override
     public int maxIntrinsicWidth(IntrinsicMeasureScope intrinsicMeasureScope, IntrinsicMeasurable intrinsicMeasurable, int i) {
         Modifier.Element element = this.element;
         Intrinsics.checkNotNull(element, "null cannot be cast to non-null type androidx.compose.ui.layout.LayoutModifier");
         return ((LayoutModifier) element).maxIntrinsicWidth(intrinsicMeasureScope, intrinsicMeasurable, i);
     }
 
-    @Override // androidx.compose.ui.node.LayoutModifierNode
+    @Override
     public int maxIntrinsicHeight(IntrinsicMeasureScope intrinsicMeasureScope, IntrinsicMeasurable intrinsicMeasurable, int i) {
         Modifier.Element element = this.element;
         Intrinsics.checkNotNull(element, "null cannot be cast to non-null type androidx.compose.ui.layout.LayoutModifier");
         return ((LayoutModifier) element).maxIntrinsicHeight(intrinsicMeasureScope, intrinsicMeasurable, i);
     }
 
-    @Override // androidx.compose.ui.node.DrawModifierNode
+    @Override
     public void draw(ContentDrawScope contentDrawScope) {
         Modifier.Element element = this.element;
         Intrinsics.checkNotNull(element, "null cannot be cast to non-null type androidx.compose.ui.draw.DrawModifier");
@@ -422,7 +411,7 @@ public final class BackwardsCompatNode extends Modifier.Node implements LayoutMo
         drawModifier.draw(contentDrawScope);
     }
 
-    @Override // androidx.compose.ui.node.SemanticsModifierNode
+    @Override
     public void applySemantics(SemanticsPropertyReceiver semanticsPropertyReceiver) {
         Modifier.Element element = this.element;
         Intrinsics.checkNotNull(element, "null cannot be cast to non-null type androidx.compose.ui.semantics.SemanticsModifier");
@@ -431,58 +420,56 @@ public final class BackwardsCompatNode extends Modifier.Node implements LayoutMo
         ((SemanticsConfiguration) semanticsPropertyReceiver).collapsePeer$ui(semanticsConfiguration);
     }
 
-    @Override // androidx.compose.ui.node.PointerInputModifierNode
-    /* renamed from: onPointerEvent-H0pRuoY */
+    @Override
     public void mo257onPointerEventH0pRuoY(PointerEvent pointerEvent, PointerEventPass pointerEventPass, long j) {
         Modifier.Element element = this.element;
         Intrinsics.checkNotNull(element, "null cannot be cast to non-null type androidx.compose.ui.input.pointer.PointerInputModifier");
         ((PointerInputModifier) element).getPointerInputFilter().mo6710onPointerEventH0pRuoY(pointerEvent, pointerEventPass, j);
     }
 
-    @Override // androidx.compose.ui.node.DelegatableNode, androidx.compose.ui.node.PointerInputModifierNode
+    @Override
     public void onDensityChange() {
         if (this.element instanceof PointerInputModifier) {
             onCancelPointerInput();
         }
     }
 
-    @Override // androidx.compose.ui.node.PointerInputModifierNode
+    @Override
     public void onCancelPointerInput() {
         Modifier.Element element = this.element;
         Intrinsics.checkNotNull(element, "null cannot be cast to non-null type androidx.compose.ui.input.pointer.PointerInputModifier");
         ((PointerInputModifier) element).getPointerInputFilter().onCancel();
     }
 
-    @Override // androidx.compose.ui.node.PointerInputModifierNode
+    @Override
     public boolean sharePointerInputWithSiblings() {
         Modifier.Element element = this.element;
         Intrinsics.checkNotNull(element, "null cannot be cast to non-null type androidx.compose.ui.input.pointer.PointerInputModifier");
         return ((PointerInputModifier) element).getPointerInputFilter().getShareWithSiblings();
     }
 
-    @Override // androidx.compose.ui.node.PointerInputModifierNode
+    @Override
     public boolean interceptOutOfBoundsChildEvents() {
         Modifier.Element element = this.element;
         Intrinsics.checkNotNull(element, "null cannot be cast to non-null type androidx.compose.ui.input.pointer.PointerInputModifier");
         return ((PointerInputModifier) element).getPointerInputFilter().getInterceptOutOfBoundsChildEvents();
     }
 
-    @Override // androidx.compose.ui.node.ParentDataModifierNode
+    @Override
     public Object modifyParentData(Density density, Object obj) {
         Modifier.Element element = this.element;
         Intrinsics.checkNotNull(element, "null cannot be cast to non-null type androidx.compose.ui.layout.ParentDataModifier");
         return ((ParentDataModifier) element).modifyParentData(density, obj);
     }
 
-    @Override // androidx.compose.ui.node.GlobalPositionAwareModifierNode
+    @Override
     public void onGloballyPositioned(LayoutCoordinates layoutCoordinates) {
         Modifier.Element element = this.element;
         Intrinsics.checkNotNull(element, "null cannot be cast to non-null type androidx.compose.ui.layout.OnGloballyPositionedModifier");
         ((OnGloballyPositionedModifier) element).onGloballyPositioned(layoutCoordinates);
     }
 
-    @Override // androidx.compose.ui.node.LayoutAwareModifierNode, androidx.compose.ui.node.MeasuredSizeAwareModifierNode
-    /* renamed from: onRemeasured-ozmzZPI */
+    @Override
     public void mo423onRemeasuredozmzZPI(long j) {
         Modifier.Element element = this.element;
         if (element instanceof OnRemeasuredModifier) {
@@ -490,7 +477,7 @@ public final class BackwardsCompatNode extends Modifier.Node implements LayoutMo
         }
     }
 
-    @Override // androidx.compose.ui.node.LayoutAwareModifierNode
+    @Override
     public void onPlaced(LayoutCoordinates layoutCoordinates) {
         this.lastOnPlacedCoordinates = layoutCoordinates;
         Modifier.Element element = this.element;
@@ -499,7 +486,7 @@ public final class BackwardsCompatNode extends Modifier.Node implements LayoutMo
         }
     }
 
-    @Override // androidx.compose.ui.focus.FocusEventModifierNode
+    @Override
     public void onFocusEvent(FocusState focusState) {
         Modifier.Element element = this.element;
         if (!(element instanceof FocusEventModifier)) {
@@ -508,7 +495,7 @@ public final class BackwardsCompatNode extends Modifier.Node implements LayoutMo
         ((FocusEventModifier) element).onFocusEvent(focusState);
     }
 
-    @Override // androidx.compose.ui.focus.FocusPropertiesModifierNode
+    @Override
     public void applyFocusProperties(FocusProperties focusProperties) {
         Modifier.Element element = this.element;
         if (!(element instanceof FocusOrderModifier)) {

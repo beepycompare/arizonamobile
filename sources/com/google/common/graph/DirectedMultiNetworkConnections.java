@@ -13,7 +13,6 @@ import java.util.Map;
 import java.util.Set;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 final class DirectedMultiNetworkConnections<N, E> extends AbstractDirectedNetworkConnections<N, E> {
     @CheckForNull
     @LazyInit
@@ -26,17 +25,15 @@ final class DirectedMultiNetworkConnections<N, E> extends AbstractDirectedNetwor
         super(inEdges, outEdges, selfLoopCount);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <N, E> DirectedMultiNetworkConnections<N, E> of() {
+    static <N, E> DirectedMultiNetworkConnections<N, E> of() {
         return new DirectedMultiNetworkConnections<>(new HashMap(2, 1.0f), new HashMap(2, 1.0f), 0);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <N, E> DirectedMultiNetworkConnections<N, E> ofImmutable(Map<E, N> inEdges, Map<E, N> outEdges, int selfLoopCount) {
+    static <N, E> DirectedMultiNetworkConnections<N, E> ofImmutable(Map<E, N> inEdges, Map<E, N> outEdges, int selfLoopCount) {
         return new DirectedMultiNetworkConnections<>(ImmutableMap.copyOf((Map) inEdges), ImmutableMap.copyOf((Map) outEdges), selfLoopCount);
     }
 
-    @Override // com.google.common.graph.NetworkConnections
+    @Override
     public Set<N> predecessors() {
         return Collections.unmodifiableSet(predecessorsMultiset().elementSet());
     }
@@ -51,12 +48,11 @@ final class DirectedMultiNetworkConnections<N, E> extends AbstractDirectedNetwor
         return multiset;
     }
 
-    @Override // com.google.common.graph.NetworkConnections
+    @Override
     public Set<N> successors() {
         return Collections.unmodifiableSet(successorsMultiset().elementSet());
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public Multiset<N> successorsMultiset() {
         Multiset<N> multiset = (Multiset) getReference(this.successorsReference);
         if (multiset == null) {
@@ -67,23 +63,23 @@ final class DirectedMultiNetworkConnections<N, E> extends AbstractDirectedNetwor
         return multiset;
     }
 
-    @Override // com.google.common.graph.NetworkConnections
+    @Override
     public Set<E> edgesConnecting(final N node) {
-        return new MultiEdgesConnecting<E>(this, this.outEdgeMap, node) { // from class: com.google.common.graph.DirectedMultiNetworkConnections.1
-            final /* synthetic */ DirectedMultiNetworkConnections this$0;
+        return new MultiEdgesConnecting<E>(this, this.outEdgeMap, node) {
+            final DirectedMultiNetworkConnections this$0;
 
             {
                 this.this$0 = this;
             }
 
-            @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+            @Override
             public int size() {
                 return this.this$0.successorsMultiset().count(node);
             }
         };
     }
 
-    @Override // com.google.common.graph.AbstractDirectedNetworkConnections, com.google.common.graph.NetworkConnections
+    @Override
     public N removeInEdge(E edge, boolean isSelfLoop) {
         N n = (N) super.removeInEdge(edge, isSelfLoop);
         Multiset multiset = (Multiset) getReference(this.predecessorsReference);
@@ -93,7 +89,7 @@ final class DirectedMultiNetworkConnections<N, E> extends AbstractDirectedNetwor
         return n;
     }
 
-    @Override // com.google.common.graph.AbstractDirectedNetworkConnections, com.google.common.graph.NetworkConnections
+    @Override
     public N removeOutEdge(E edge) {
         N n = (N) super.removeOutEdge(edge);
         Multiset multiset = (Multiset) getReference(this.successorsReference);
@@ -103,7 +99,7 @@ final class DirectedMultiNetworkConnections<N, E> extends AbstractDirectedNetwor
         return n;
     }
 
-    @Override // com.google.common.graph.AbstractDirectedNetworkConnections, com.google.common.graph.NetworkConnections
+    @Override
     public void addInEdge(E edge, N node, boolean isSelfLoop) {
         super.addInEdge(edge, node, isSelfLoop);
         Multiset multiset = (Multiset) getReference(this.predecessorsReference);
@@ -112,7 +108,7 @@ final class DirectedMultiNetworkConnections<N, E> extends AbstractDirectedNetwor
         }
     }
 
-    @Override // com.google.common.graph.AbstractDirectedNetworkConnections, com.google.common.graph.NetworkConnections
+    @Override
     public void addOutEdge(E edge, N node) {
         super.addOutEdge(edge, node);
         Multiset multiset = (Multiset) getReference(this.successorsReference);

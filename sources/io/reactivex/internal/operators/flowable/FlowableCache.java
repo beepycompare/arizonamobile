@@ -12,7 +12,6 @@ import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableCache<T> extends AbstractFlowableWithUpstream<T, T> implements FlowableSubscriber<T> {
     static final CacheSubscription[] EMPTY = new CacheSubscription[0];
     static final CacheSubscription[] TERMINATED = new CacheSubscription[0];
@@ -36,7 +35,7 @@ public final class FlowableCache<T> extends AbstractFlowableWithUpstream<T, T> i
         this.subscribers = new AtomicReference<>(EMPTY);
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super T> subscriber) {
         CacheSubscription<T> cacheSubscription = new CacheSubscription<>(subscriber, this);
         subscriber.onSubscribe(cacheSubscription);
@@ -159,12 +158,12 @@ public final class FlowableCache<T> extends AbstractFlowableWithUpstream<T, T> i
         }
     }
 
-    @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+    @Override
     public void onSubscribe(Subscription subscription) {
         subscription.request(Long.MAX_VALUE);
     }
 
-    @Override // org.reactivestreams.Subscriber
+    @Override
     public void onNext(T t) {
         int i = this.tailOffset;
         if (i == this.capacityHint) {
@@ -183,7 +182,7 @@ public final class FlowableCache<T> extends AbstractFlowableWithUpstream<T, T> i
         }
     }
 
-    @Override // org.reactivestreams.Subscriber
+    @Override
     public void onError(Throwable th) {
         if (this.done) {
             RxJavaPlugins.onError(th);
@@ -196,7 +195,7 @@ public final class FlowableCache<T> extends AbstractFlowableWithUpstream<T, T> i
         }
     }
 
-    @Override // org.reactivestreams.Subscriber
+    @Override
     public void onComplete() {
         this.done = true;
         for (CacheSubscription<T> cacheSubscription : this.subscribers.getAndSet(TERMINATED)) {
@@ -204,9 +203,7 @@ public final class FlowableCache<T> extends AbstractFlowableWithUpstream<T, T> i
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class CacheSubscription<T> extends AtomicInteger implements Subscription {
+    static final class CacheSubscription<T> extends AtomicInteger implements Subscription {
         private static final long serialVersionUID = 6770240836423125754L;
         final Subscriber<? super T> downstream;
         long index;
@@ -221,7 +218,7 @@ public final class FlowableCache<T> extends AbstractFlowableWithUpstream<T, T> i
             this.node = flowableCache.head;
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             if (SubscriptionHelper.validate(j)) {
                 BackpressureHelper.addCancel(this.requested, j);
@@ -229,7 +226,7 @@ public final class FlowableCache<T> extends AbstractFlowableWithUpstream<T, T> i
             }
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             if (this.requested.getAndSet(Long.MIN_VALUE) != Long.MIN_VALUE) {
                 this.parent.remove(this);
@@ -237,9 +234,7 @@ public final class FlowableCache<T> extends AbstractFlowableWithUpstream<T, T> i
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class Node<T> {
+    static final class Node<T> {
         volatile Node<T> next;
         final T[] values;
 

@@ -13,7 +13,6 @@ import java.io.InputStream;
 import java.nio.channels.FileChannel;
 import java.nio.channels.FileLock;
 import java.util.concurrent.Executor;
-/* loaded from: classes3.dex */
 public class DeviceProfileWriter {
     private final String mApkName;
     private final AssetManager mAssetManager;
@@ -28,17 +27,15 @@ public class DeviceProfileWriter {
     private final byte[] mDesiredVersion = desiredVersion();
 
     private void result(final int i, final Object obj) {
-        this.mExecutor.execute(new Runnable() { // from class: androidx.profileinstaller.DeviceProfileWriter$$ExternalSyntheticLambda0
-            @Override // java.lang.Runnable
+        this.mExecutor.execute(new Runnable() {
+            @Override
             public final void run() {
                 DeviceProfileWriter.this.m9060lambda$result$0$androidxprofileinstallerDeviceProfileWriter(i, obj);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$result$0$androidx-profileinstaller-DeviceProfileWriter  reason: not valid java name */
-    public /* synthetic */ void m9060lambda$result$0$androidxprofileinstallerDeviceProfileWriter(int i, Object obj) {
+    void m9060lambda$result$0$androidxprofileinstallerDeviceProfileWriter(int i, Object obj) {
         this.mDiagnostics.onResultReceived(i, obj);
     }
 
@@ -231,7 +228,6 @@ public class DeviceProfileWriter {
         return this;
     }
 
-    /* JADX WARN: Type inference failed for: r2v0, types: [androidx.profileinstaller.DexProfileData[], byte[]] */
     public boolean write() {
         byte[] bArr = this.mTranscodedProfile;
         if (bArr == null) {

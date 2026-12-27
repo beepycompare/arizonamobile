@@ -1,39 +1,36 @@
 package io.appmetrica.analytics.impl;
 
 import io.appmetrica.analytics.networktasks.internal.HostRetryInfoProvider;
-/* loaded from: classes5.dex */
 public final class Za implements HostRetryInfoProvider {
+    public final C0763zf f873a;
+    public final EnumC0632ue b;
 
-    /* renamed from: a  reason: collision with root package name */
-    public final C0762zf f874a;
-    public final EnumC0631ue b;
-
-    public Za(C0762zf c0762zf, EnumC0631ue enumC0631ue) {
-        this.f874a = c0762zf;
-        this.b = enumC0631ue;
+    public Za(C0763zf c0763zf, EnumC0632ue enumC0632ue) {
+        this.f873a = c0763zf;
+        this.b = enumC0632ue;
     }
 
-    public final EnumC0631ue a() {
+    public final EnumC0632ue a() {
         return this.b;
     }
 
-    @Override // io.appmetrica.analytics.networktasks.internal.HostRetryInfoProvider
+    @Override
     public final long getLastAttemptTimeSeconds() {
-        return this.f874a.a(this.b, 0L);
+        return this.f873a.a(this.b, 0L);
     }
 
-    @Override // io.appmetrica.analytics.networktasks.internal.HostRetryInfoProvider
+    @Override
     public final int getNextSendAttemptNumber() {
-        return this.f874a.a(this.b, 1);
+        return this.f873a.a(this.b, 1);
     }
 
-    @Override // io.appmetrica.analytics.networktasks.internal.HostRetryInfoProvider
+    @Override
     public final void saveLastAttemptTimeSeconds(long j) {
-        this.f874a.b(this.b, j);
+        this.f873a.b(this.b, j);
     }
 
-    @Override // io.appmetrica.analytics.networktasks.internal.HostRetryInfoProvider
+    @Override
     public final void saveNextSendAttemptNumber(int i) {
-        this.f874a.b(this.b, i);
+        this.f873a.b(this.b, i);
     }
 }

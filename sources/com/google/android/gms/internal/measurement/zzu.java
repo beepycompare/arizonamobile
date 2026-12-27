@@ -2,8 +2,6 @@ package com.google.android.gms.internal.measurement;
 
 import java.util.List;
 import java.util.concurrent.Callable;
-/* compiled from: com.google.android.gms:play-services-measurement@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzu extends zzai {
     private final Callable zza;
 
@@ -12,7 +10,7 @@ public final class zzu extends zzai {
         this.zza = callable;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzai
+    @Override
     public final zzao zza(zzg zzgVar, List list) {
         try {
             return zzi.zza(this.zza.call());

@@ -11,9 +11,7 @@ import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: FloatObjectMap.kt */
 @Metadata(d1 = {"\u0000L\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\u0006\n\u0002\u0010\u0007\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0014\n\u0002\b\b\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\n\u0018\u0000*\u0004\b\u0000\u0010\u00012\b\u0012\u0004\u0012\u0002H\u00010\u0002B\u000f\u0012\b\b\u0002\u0010\u0003\u001a\u00020\u0004¢\u0006\u0002\u0010\u0005J\r\u0010\u0007\u001a\u00020\bH\u0000¢\u0006\u0002\b\tJ\u0006\u0010\n\u001a\u00020\bJ\r\u0010\u000b\u001a\u00020\bH\u0000¢\u0006\u0002\b\fJ\u0010\u0010\r\u001a\u00020\u00042\u0006\u0010\u000e\u001a\u00020\u000fH\u0002J\u0010\u0010\u0010\u001a\u00020\u00042\u0006\u0010\u0011\u001a\u00020\u0004H\u0002J'\u0010\u0012\u001a\u00028\u00002\u0006\u0010\u000e\u001a\u00020\u000f2\f\u0010\u0013\u001a\b\u0012\u0004\u0012\u00028\u00000\u0014H\u0086\bø\u0001\u0000¢\u0006\u0002\u0010\u0015J\b\u0010\u0016\u001a\u00020\bH\u0002J\u0010\u0010\u0017\u001a\u00020\b2\u0006\u0010\u0018\u001a\u00020\u0004H\u0002J\u0010\u0010\u0019\u001a\u00020\b2\u0006\u0010\u0003\u001a\u00020\u0004H\u0002J\u0011\u0010\u001a\u001a\u00020\b2\u0006\u0010\u001b\u001a\u00020\u001cH\u0086\nJ\u0011\u0010\u001a\u001a\u00020\b2\u0006\u0010\u001b\u001a\u00020\u001dH\u0086\nJ\u0011\u0010\u001a\u001a\u00020\b2\u0006\u0010\u000e\u001a\u00020\u000fH\u0086\nJ\u0011\u0010\u001a\u001a\u00020\b2\u0006\u0010\u001b\u001a\u00020\u001eH\u0086\nJ\u0017\u0010\u001f\u001a\u00020\b2\f\u0010 \u001a\b\u0012\u0004\u0012\u00028\u00000\u0002H\u0086\nJ\u001d\u0010!\u001a\u0004\u0018\u00018\u00002\u0006\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\"\u001a\u00028\u0000¢\u0006\u0002\u0010#J\u0014\u0010$\u001a\u00020\b2\f\u0010 \u001a\b\u0012\u0004\u0012\u00028\u00000\u0002J\u0015\u0010%\u001a\u0004\u0018\u00018\u00002\u0006\u0010\u000e\u001a\u00020\u000f¢\u0006\u0002\u0010&J\u001b\u0010%\u001a\u00020'2\u0006\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\"\u001a\u00028\u0000¢\u0006\u0002\u0010(J&\u0010)\u001a\u00020\b2\u0018\u0010*\u001a\u0014\u0012\u0004\u0012\u00020\u000f\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00020'0+H\u0086\bø\u0001\u0000J\u0017\u0010,\u001a\u0004\u0018\u00018\u00002\u0006\u0010-\u001a\u00020\u0004H\u0001¢\u0006\u0002\u0010.J\u0015\u0010/\u001a\u00020\b2\u0006\u00100\u001a\u00020\u0004H\u0000¢\u0006\u0002\b1J\u001e\u00102\u001a\u00020\b2\u0006\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\"\u001a\u00028\u0000H\u0086\u0002¢\u0006\u0002\u00103J\u0006\u00104\u001a\u00020\u0004R\u000e\u0010\u0006\u001a\u00020\u0004X\u0082\u000e¢\u0006\u0002\n\u0000\u0082\u0002\u0007\n\u0005\b\u009920\u0001¨\u00065"}, d2 = {"Landroidx/collection/MutableFloatObjectMap;", ExifInterface.GPS_MEASUREMENT_INTERRUPTED, "Landroidx/collection/FloatObjectMap;", "initialCapacity", "", "(I)V", "growthLimit", "adjustStorage", "", "adjustStorage$collection", "clear", "dropDeletes", "dropDeletes$collection", "findAbsoluteInsertIndex", "key", "", "findFirstAvailableSlot", "hash1", "getOrPut", "defaultValue", "Lkotlin/Function0;", "(FLkotlin/jvm/functions/Function0;)Ljava/lang/Object;", "initializeGrowth", "initializeMetadata", "capacity", "initializeStorage", "minusAssign", UserMetadata.KEYDATA_FILENAME, "Landroidx/collection/FloatList;", "Landroidx/collection/FloatSet;", "", "plusAssign", "from", "put", "value", "(FLjava/lang/Object;)Ljava/lang/Object;", "putAll", "remove", "(F)Ljava/lang/Object;", "", "(FLjava/lang/Object;)Z", "removeIf", "predicate", "Lkotlin/Function2;", "removeValueAt", FirebaseAnalytics.Param.INDEX, "(I)Ljava/lang/Object;", "resizeStorage", "newCapacity", "resizeStorage$collection", "set", "(FLjava/lang/Object;)V", "trim", "collection"}, k = 1, mv = {1, 9, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class MutableFloatObjectMap<V> extends FloatObjectMap<V> {
     private int growthLimit;
 
@@ -21,7 +19,7 @@ public final class MutableFloatObjectMap<V> extends FloatObjectMap<V> {
         this(0, 1, null);
     }
 
-    public /* synthetic */ MutableFloatObjectMap(int i, int i2, DefaultConstructorMarker defaultConstructorMarker) {
+    public MutableFloatObjectMap(int i, int i2, DefaultConstructorMarker defaultConstructorMarker) {
         this((i2 & 1) != 0 ? 6 : i);
     }
 
@@ -92,93 +90,188 @@ public final class MutableFloatObjectMap<V> extends FloatObjectMap<V> {
         putAll(from);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x0066, code lost:
-        if (((r5 & ((~r5) << 6)) & (-9187201950435737472L)) == 0) goto L17;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:12:0x0068, code lost:
-        r11 = -1;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final V remove(float f) {
-        int i;
-        MutableFloatObjectMap<V> mutableFloatObjectMap = this;
-        int hashCode = Float.hashCode(f) * ScatterMapKt.MurmurHashC1;
-        int i2 = hashCode ^ (hashCode << 16);
-        int i3 = i2 & 127;
-        int i4 = mutableFloatObjectMap._capacity;
-        int i5 = (i2 >>> 7) & i4;
-        int i6 = 0;
-        loop0: while (true) {
-            long[] jArr = mutableFloatObjectMap.metadata;
-            int i7 = i5 >> 3;
-            int i8 = (i5 & 7) << 3;
-            long j = ((jArr[i7 + 1] << (64 - i8)) & ((-i8) >> 63)) | (jArr[i7] >>> i8);
-            long j2 = (i3 * ScatterMapKt.BitmaskLsb) ^ j;
-            long j3 = (~j2) & (j2 - ScatterMapKt.BitmaskLsb) & (-9187201950435737472L);
-            while (true) {
-                if (j3 == 0) {
-                    break;
-                }
-                i = ((Long.numberOfTrailingZeros(j3) >> 3) + i5) & i4;
-                if (mutableFloatObjectMap.keys[i] == f) {
-                    break loop0;
-                }
-                j3 &= j3 - 1;
-            }
-            i6 += 8;
-            i5 = (i5 + i6) & i4;
-        }
-        if (i >= 0) {
-            return removeValueAt(i);
-        }
-        return null;
+    public final V remove(float r15) {
+        /*
+            r14 = this;
+            r0 = r14
+            androidx.collection.FloatObjectMap r0 = (androidx.collection.FloatObjectMap) r0
+            int r1 = java.lang.Float.hashCode(r15)
+            r2 = -862048943(0xffffffffcc9e2d51, float:-8.293031E7)
+            int r1 = r1 * r2
+            int r2 = r1 << 16
+            r1 = r1 ^ r2
+            r2 = r1 & 127(0x7f, float:1.78E-43)
+            int r3 = r0._capacity
+            int r1 = r1 >>> 7
+            r1 = r1 & r3
+            r4 = 0
+        L16:
+            long[] r5 = r0.metadata
+            int r6 = r1 >> 3
+            r7 = r1 & 7
+            int r7 = r7 << 3
+            r8 = r5[r6]
+            long r8 = r8 >>> r7
+            int r6 = r6 + 1
+            r10 = r5[r6]
+            int r5 = 64 - r7
+            long r5 = r10 << r5
+            long r10 = (long) r7
+            long r10 = -r10
+            r7 = 63
+            long r10 = r10 >> r7
+            long r5 = r5 & r10
+            long r5 = r5 | r8
+            long r7 = (long) r2
+            r9 = 72340172838076673(0x101010101010101, double:7.748604185489348E-304)
+            long r7 = r7 * r9
+            long r7 = r7 ^ r5
+            long r9 = r7 - r9
+            long r7 = ~r7
+            long r7 = r7 & r9
+            r9 = -9187201950435737472(0x8080808080808080, double:-2.937446524422997E-306)
+            long r7 = r7 & r9
+        L42:
+            r11 = 0
+            int r13 = (r7 > r11 ? 1 : (r7 == r11 ? 0 : -1))
+            if (r13 == 0) goto L5f
+            int r11 = java.lang.Long.numberOfTrailingZeros(r7)
+            int r11 = r11 >> 3
+            int r11 = r11 + r1
+            r11 = r11 & r3
+            float[] r12 = r0.keys
+            r12 = r12[r11]
+            int r12 = (r12 > r15 ? 1 : (r12 == r15 ? 0 : -1))
+            if (r12 != 0) goto L59
+            goto L69
+        L59:
+            r11 = 1
+            long r11 = r7 - r11
+            long r7 = r7 & r11
+            goto L42
+        L5f:
+            long r7 = ~r5
+            r13 = 6
+            long r7 = r7 << r13
+            long r5 = r5 & r7
+            long r5 = r5 & r9
+            int r5 = (r5 > r11 ? 1 : (r5 == r11 ? 0 : -1))
+            if (r5 == 0) goto L72
+            r11 = -1
+        L69:
+            if (r11 < 0) goto L70
+            java.lang.Object r14 = r14.removeValueAt(r11)
+            return r14
+        L70:
+            r14 = 0
+            return r14
+        L72:
+            int r4 = r4 + 8
+            int r1 = r1 + r4
+            r1 = r1 & r3
+            goto L16
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.collection.MutableFloatObjectMap.remove(float):java.lang.Object");
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x0069, code lost:
-        if (((r7 & ((~r7) << 6)) & (-9187201950435737472L)) == 0) goto L19;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:12:0x006b, code lost:
-        r11 = -1;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final boolean remove(float f, V v) {
-        int i;
-        MutableFloatObjectMap<V> mutableFloatObjectMap = this;
-        int hashCode = Float.hashCode(f) * ScatterMapKt.MurmurHashC1;
-        int i2 = hashCode ^ (hashCode << 16);
-        int i3 = i2 & 127;
-        int i4 = mutableFloatObjectMap._capacity;
-        int i5 = (i2 >>> 7) & i4;
-        int i6 = 0;
-        loop0: while (true) {
-            long[] jArr = mutableFloatObjectMap.metadata;
-            int i7 = i5 >> 3;
-            int i8 = (i5 & 7) << 3;
-            long j = ((jArr[i7 + 1] << (64 - i8)) & ((-i8) >> 63)) | (jArr[i7] >>> i8);
-            long j2 = (i3 * ScatterMapKt.BitmaskLsb) ^ j;
-            long j3 = (~j2) & (j2 - ScatterMapKt.BitmaskLsb) & (-9187201950435737472L);
-            while (true) {
-                if (j3 == 0) {
-                    break;
-                }
-                i = ((Long.numberOfTrailingZeros(j3) >> 3) + i5) & i4;
-                if (mutableFloatObjectMap.keys[i] == f) {
-                    break loop0;
-                }
-                j3 &= j3 - 1;
-            }
-            i6 += 8;
-            i5 = (i5 + i6) & i4;
-        }
-        if (i < 0 || !Intrinsics.areEqual(this.values[i], v)) {
-            return false;
-        }
-        removeValueAt(i);
-        return true;
+    public final boolean remove(float r18, V r19) {
+        /*
+            r17 = this;
+            r0 = r17
+            r1 = r0
+            androidx.collection.FloatObjectMap r1 = (androidx.collection.FloatObjectMap) r1
+            int r2 = java.lang.Float.hashCode(r18)
+            r3 = -862048943(0xffffffffcc9e2d51, float:-8.293031E7)
+            int r2 = r2 * r3
+            int r3 = r2 << 16
+            r2 = r2 ^ r3
+            r3 = r2 & 127(0x7f, float:1.78E-43)
+            int r4 = r1._capacity
+            int r2 = r2 >>> 7
+            r2 = r2 & r4
+            r5 = 0
+            r6 = r5
+        L19:
+            long[] r7 = r1.metadata
+            int r8 = r2 >> 3
+            r9 = r2 & 7
+            int r9 = r9 << 3
+            r10 = r7[r8]
+            long r10 = r10 >>> r9
+            r12 = 1
+            int r8 = r8 + r12
+            r13 = r7[r8]
+            int r7 = 64 - r9
+            long r7 = r13 << r7
+            long r13 = (long) r9
+            long r13 = -r13
+            r9 = 63
+            long r13 = r13 >> r9
+            long r7 = r7 & r13
+            long r7 = r7 | r10
+            long r9 = (long) r3
+            r13 = 72340172838076673(0x101010101010101, double:7.748604185489348E-304)
+            long r9 = r9 * r13
+            long r9 = r9 ^ r7
+            long r13 = r9 - r13
+            long r9 = ~r9
+            long r9 = r9 & r13
+            r13 = -9187201950435737472(0x8080808080808080, double:-2.937446524422997E-306)
+            long r9 = r9 & r13
+        L45:
+            r15 = 0
+            int r11 = (r9 > r15 ? 1 : (r9 == r15 ? 0 : -1))
+            if (r11 == 0) goto L62
+            int r11 = java.lang.Long.numberOfTrailingZeros(r9)
+            int r11 = r11 >> 3
+            int r11 = r11 + r2
+            r11 = r11 & r4
+            float[] r15 = r1.keys
+            r15 = r15[r11]
+            int r15 = (r15 > r18 ? 1 : (r15 == r18 ? 0 : -1))
+            if (r15 != 0) goto L5c
+            goto L6c
+        L5c:
+            r15 = 1
+            long r15 = r9 - r15
+            long r9 = r9 & r15
+            goto L45
+        L62:
+            long r9 = ~r7
+            r11 = 6
+            long r9 = r9 << r11
+            long r7 = r7 & r9
+            long r7 = r7 & r13
+            int r7 = (r7 > r15 ? 1 : (r7 == r15 ? 0 : -1))
+            if (r7 == 0) goto L7f
+            r11 = -1
+        L6c:
+            if (r11 < 0) goto L7e
+            java.lang.Object[] r1 = r0.values
+            r1 = r1[r11]
+            r7 = r19
+            boolean r1 = kotlin.jvm.internal.Intrinsics.areEqual(r1, r7)
+            if (r1 == 0) goto L7e
+            r0.removeValueAt(r11)
+            return r12
+        L7e:
+            return r5
+        L7f:
+            r7 = r19
+            int r6 = r6 + 8
+            int r2 = r2 + r6
+            r2 = r2 & r4
+            goto L19
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.collection.MutableFloatObjectMap.remove(float, java.lang.Object):boolean");
     }
 
     public final void removeIf(Function2<? super Float, ? super V, Boolean> predicate) {
@@ -283,7 +376,7 @@ public final class MutableFloatObjectMap<V> extends FloatObjectMap<V> {
     public final void adjustStorage$collection() {
         int compare;
         if (this._capacity > 8) {
-            compare = Long.compare(ULong.m10154constructorimpl(ULong.m10154constructorimpl(this._size) * 32) ^ Long.MIN_VALUE, ULong.m10154constructorimpl(ULong.m10154constructorimpl(this._capacity) * 25) ^ Long.MIN_VALUE);
+            compare = Long.compare(ULong.m10155constructorimpl(ULong.m10155constructorimpl(this._size) * 32) ^ Long.MIN_VALUE, ULong.m10155constructorimpl(ULong.m10155constructorimpl(this._capacity) * 25) ^ Long.MIN_VALUE);
             if (compare <= 0) {
                 dropDeletes$collection();
                 return;
@@ -398,7 +491,6 @@ public final class MutableFloatObjectMap<V> extends FloatObjectMap<V> {
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public final void putAll(FloatObjectMap<V> from) {
         Intrinsics.checkNotNullParameter(from, "from");
         float[] fArr = from.keys;

@@ -6,33 +6,27 @@ import android.os.IInterface;
 import android.os.Message;
 import android.os.Parcel;
 import android.os.RemoteException;
-/* compiled from: com.google.android.gms:play-services-cloud-messaging@@17.2.0 */
-/* loaded from: classes4.dex */
 interface IMessengerCompat extends IInterface {
     public static final String DESCRIPTOR = "com.google.android.gms.iid.IMessengerCompat";
     public static final int TRANSACTION_SEND = 1;
 
-    /* compiled from: com.google.android.gms:play-services-cloud-messaging@@17.2.0 */
-    /* loaded from: classes4.dex */
     public static class Impl extends Binder implements IMessengerCompat {
-        @Override // android.os.IInterface
+        @Override
         public IBinder asBinder() {
             throw null;
         }
 
-        @Override // android.os.Binder
+        @Override
         public boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) throws RemoteException {
             throw null;
         }
 
-        @Override // com.google.android.gms.cloudmessaging.IMessengerCompat
+        @Override
         public void send(Message message) throws RemoteException {
             throw null;
         }
     }
 
-    /* compiled from: com.google.android.gms:play-services-cloud-messaging@@17.2.0 */
-    /* loaded from: classes4.dex */
     public static class Proxy implements IMessengerCompat {
         private final IBinder zza;
 
@@ -40,12 +34,12 @@ interface IMessengerCompat extends IInterface {
             this.zza = iBinder;
         }
 
-        @Override // android.os.IInterface
+        @Override
         public IBinder asBinder() {
             return this.zza;
         }
 
-        @Override // com.google.android.gms.cloudmessaging.IMessengerCompat
+        @Override
         public void send(Message message) throws RemoteException {
             Parcel obtain = Parcel.obtain();
             obtain.writeInterfaceToken(IMessengerCompat.DESCRIPTOR);

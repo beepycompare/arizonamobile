@@ -17,28 +17,22 @@ import kotlin.collections.ArraysKt;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.math.MathKt;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: Slider.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class SliderKt$RangeSliderImpl$2$1 implements MeasurePolicy {
-    final /* synthetic */ RangeSliderState $state;
+final class SliderKt$RangeSliderImpl$2$1 implements MeasurePolicy {
+    final RangeSliderState $state;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public SliderKt$RangeSliderImpl$2$1(RangeSliderState rangeSliderState) {
+    SliderKt$RangeSliderImpl$2$1(RangeSliderState rangeSliderState) {
         this.$state = rangeSliderState;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit measure_3p2s80s$lambda$4(Placeable placeable, int i, int i2, Placeable placeable2, int i3, int i4, Placeable placeable3, int i5, int i6, Placeable.PlacementScope placementScope) {
+    static final Unit measure_3p2s80s$lambda$4(Placeable placeable, int i, int i2, Placeable placeable2, int i3, int i4, Placeable placeable3, int i5, int i6, Placeable.PlacementScope placementScope) {
         Placeable.PlacementScope.placeRelative$default(placementScope, placeable, i, i2, 0.0f, 4, null);
         Placeable.PlacementScope.placeRelative$default(placementScope, placeable2, i3, i4, 0.0f, 4, null);
         Placeable.PlacementScope.placeRelative$default(placementScope, placeable3, i5, i6, 0.0f, 4, null);
         return Unit.INSTANCE;
     }
 
-    @Override // androidx.compose.ui.layout.MeasurePolicy
-    /* renamed from: measure-3p2s80s */
+    @Override
     public final MeasureResult mo41measure3p2s80s(MeasureScope measureScope, List<? extends Measurable> list, long j) {
         int roundToInt;
         int roundToInt2;
@@ -92,8 +86,8 @@ public final class SliderKt$RangeSliderImpl$2$1 implements MeasurePolicy {
                                 final int height = (max - mo6818measureBRTryo03.getHeight()) / 2;
                                 final int height2 = (max - mo6818measureBRTryo0.getHeight()) / 2;
                                 final int height3 = (max - mo6818measureBRTryo02.getHeight()) / 2;
-                                return MeasureScope.layout$default(measureScope, width, max, null, new Function1() { // from class: androidx.compose.material3.SliderKt$RangeSliderImpl$2$1$$ExternalSyntheticLambda0
-                                    @Override // kotlin.jvm.functions.Function1
+                                return MeasureScope.layout$default(measureScope, width, max, null, new Function1() {
+                                    @Override
                                     public final Object invoke(Object obj) {
                                         return SliderKt$RangeSliderImpl$2$1.measure_3p2s80s$lambda$4(Placeable.this, width2, height, mo6818measureBRTryo0, i6, height2, mo6818measureBRTryo02, i7, height3, (Placeable.PlacementScope) obj);
                                     }

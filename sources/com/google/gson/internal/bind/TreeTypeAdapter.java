@@ -16,7 +16,6 @@ import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.lang.reflect.Type;
 import java.util.Objects;
-/* loaded from: classes5.dex */
 public final class TreeTypeAdapter<T> extends SerializationDelegatingTypeAdapter<T> {
     private final TreeTypeAdapter<T>.GsonContextImpl context;
     private volatile TypeAdapter<T> delegate;
@@ -41,7 +40,7 @@ public final class TreeTypeAdapter<T> extends SerializationDelegatingTypeAdapter
         this(jsonSerializer, jsonDeserializer, gson, typeToken, typeAdapterFactory, true);
     }
 
-    @Override // com.google.gson.TypeAdapter
+    @Override
     public T read(JsonReader jsonReader) throws IOException {
         if (this.deserializer == null) {
             return delegate().read(jsonReader);
@@ -53,7 +52,7 @@ public final class TreeTypeAdapter<T> extends SerializationDelegatingTypeAdapter
         return this.deserializer.deserialize(parse, this.typeToken.getType(), this.context);
     }
 
-    @Override // com.google.gson.TypeAdapter
+    @Override
     public void write(JsonWriter jsonWriter, T t) throws IOException {
         JsonSerializer<T> jsonSerializer = this.serializer;
         if (jsonSerializer == null) {
@@ -75,7 +74,7 @@ public final class TreeTypeAdapter<T> extends SerializationDelegatingTypeAdapter
         return typeAdapter;
     }
 
-    @Override // com.google.gson.internal.bind.SerializationDelegatingTypeAdapter
+    @Override
     public TypeAdapter<T> getSerializationDelegate() {
         return this.serializer != null ? this : delegate();
     }
@@ -92,9 +91,7 @@ public final class TreeTypeAdapter<T> extends SerializationDelegatingTypeAdapter
         return new SingleTypeFactory(obj, null, false, cls);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes5.dex */
-    public static final class SingleTypeFactory implements TypeAdapterFactory {
+    private static final class SingleTypeFactory implements TypeAdapterFactory {
         private final JsonDeserializer<?> deserializer;
         private final TypeToken<?> exactType;
         private final Class<?> hierarchyType;
@@ -115,7 +112,7 @@ public final class TreeTypeAdapter<T> extends SerializationDelegatingTypeAdapter
             this.hierarchyType = cls;
         }
 
-        @Override // com.google.gson.TypeAdapterFactory
+        @Override
         public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> typeToken) {
             boolean isAssignableFrom;
             TypeToken<?> typeToken2 = this.exactType;
@@ -131,22 +128,21 @@ public final class TreeTypeAdapter<T> extends SerializationDelegatingTypeAdapter
         }
     }
 
-    /* loaded from: classes5.dex */
     private final class GsonContextImpl implements JsonSerializationContext, JsonDeserializationContext {
         private GsonContextImpl() {
         }
 
-        @Override // com.google.gson.JsonSerializationContext
+        @Override
         public JsonElement serialize(Object obj) {
             return TreeTypeAdapter.this.gson.toJsonTree(obj);
         }
 
-        @Override // com.google.gson.JsonSerializationContext
+        @Override
         public JsonElement serialize(Object obj, Type type) {
             return TreeTypeAdapter.this.gson.toJsonTree(obj, type);
         }
 
-        @Override // com.google.gson.JsonDeserializationContext
+        @Override
         public <R> R deserialize(JsonElement jsonElement, Type type) throws JsonParseException {
             return (R) TreeTypeAdapter.this.gson.fromJson(jsonElement, type);
         }

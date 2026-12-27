@@ -32,17 +32,13 @@ import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.ranges.RangesKt;
 import kotlin.text.StringsKt;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 import ru.mrlargha.commonui.R;
 import ru.mrlargha.commonui.core.SAMPUIElement;
 import ru.mrlargha.commonui.databinding.InputDialogBinding;
 import ru.mrlargha.commonui.elements.dialogs.UserInputDialogResponseCodec;
 import ru.mrlargha.commonui.elements.keyboard.customKeyboard.KeyboardEditText;
-import ru.mrlargha.commonui.utils.MapperKt;
 import ru.mrlargha.commonui.utils.ui.money.MoneyElementKt;
-/* compiled from: UserInputDialog.kt */
 @Metadata(d1 = {"\u0000x\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\n\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0011\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u000b\u0018\u0000 ?2\u00020\u0001:\u0001?BO\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\u0006\u0010\b\u001a\u00020\u0007\u0012\u0006\u0010\t\u001a\u00020\u0007\u0012\u0006\u0010\n\u001a\u00020\u0007\u0012\u0006\u0010\u000b\u001a\u00020\f\u0012\u0006\u0010\r\u001a\u00020\u0005\u0012\u0006\u0010\u000e\u001a\u00020\u000f¢\u0006\u0004\b\u0010\u0010\u0011J\u0010\u0010 \u001a\u00020!2\u0006\u0010\u000e\u001a\u00020\u000fH\u0002J\u0018\u0010\"\u001a\u00020\u000f2\u0006\u0010\u000e\u001a\u00020\u000f2\u0006\u0010#\u001a\u00020\u000fH\u0002J\b\u0010$\u001a\u00020%H\u0002J\b\u0010&\u001a\u00020%H\u0002J\u0010\u0010'\u001a\u00020%2\u0006\u0010(\u001a\u00020\u0005H\u0002J\b\u0010)\u001a\u00020\u000fH\u0002J\b\u0010*\u001a\u00020\u000fH\u0002J\b\u0010+\u001a\u00020\u0005H\u0002J\u0012\u0010,\u001a\u00020%2\b\u0010-\u001a\u0004\u0018\u00010\u000fH\u0002J\u0010\u0010.\u001a\u00020%2\u0006\u0010/\u001a\u000200H\u0002J\u001d\u00101\u001a\b\u0012\u0004\u0012\u000203022\b\u00104\u001a\u0004\u0018\u000105H\u0002¢\u0006\u0002\u00106J\n\u00107\u001a\u0004\u0018\u00010\u000fH\u0002J\u0010\u00108\u001a\u00020%2\u0006\u00109\u001a\u00020\u000fH\u0002J\u0010\u0010:\u001a\u00020%2\u0006\u0010;\u001a\u00020\fH\u0016J\b\u0010<\u001a\u00020%H\u0002J\b\u0010=\u001a\u00020%H\u0002J\u0010\u0010>\u001a\u00020%2\u0006\u0010\u0017\u001a\u00020\u000fH\u0016R\u000e\u0010\u000b\u001a\u00020\fX\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010\u0012\u001a\n \u0014*\u0004\u0018\u00010\u00130\u0013X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0015\u001a\u00020\u0016X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0017\u001a\u00020\u000fX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0018\u001a\u00020\fX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0019\u001a\u00020\fX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u001a\u001a\u0004\u0018\u00010\u001bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001c\u001a\u00020\u001dX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001e\u001a\u00020\u001fX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006@"}, d2 = {"Lru/mrlargha/commonui/elements/dialogs/UserInputDialog;", "Lru/mrlargha/commonui/elements/dialogs/AbstractDialog;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "caption", "Landroid/text/SpannableString;", "info", "leftButtonText", "rightButtonText", "passwordMode", "", "sampDialogId", "hintInput", "", "<init>", "(Landroid/app/Activity;ILandroid/text/SpannableString;Landroid/text/SpannableString;Landroid/text/SpannableString;Landroid/text/SpannableString;ZILjava/lang/String;)V", "dialogLayout", "Landroid/view/View;", "kotlin.jvm.PlatformType", "binding", "Lru/mrlargha/commonui/databinding/InputDialogBinding;", "text", "isKeyboardShowing", "keyboardLayoutListenerAttached", "placeholderModel", "Lru/mrlargha/commonui/elements/dialogs/DialogPlaceholderModel;", "dialogRect", "Landroid/graphics/Rect;", "keyboardLayoutListener", "Landroid/view/ViewTreeObserver$OnGlobalLayoutListener;", "setupHintInput", "Landroid/text/TextWatcher;", "resolveMainInputHint", "moneyTitle", "bindHeaderInfo", "", "updateTransferCommission", "updateKeyboardOffset", "keyboardTop", "getResponseInput", "getHistoryInput", "getResponseListItemId", "restoreInputHistory", "input", "applyDecodedInput", "decodedInput", "Lru/mrlargha/commonui/elements/dialogs/UserInputDialogResponseCodec$DecodedInput;", "buildMoneyInputFilters", "", "Landroid/text/InputFilter;", "limits", "Lru/mrlargha/commonui/elements/dialogs/DialogWithdrawLimitModel;", "(Lru/mrlargha/commonui/elements/dialogs/DialogWithdrawLimitModel;)[Landroid/text/InputFilter;", "getPassword", "savePassword", HintConstants.AUTOFILL_HINT_NEW_PASSWORD, "setVisibility", "visible", "addKeyboardLayoutListener", "removeKeyboardLayoutListener", "consumeUserInput", "Companion", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class UserInputDialog extends AbstractDialog {
     private static final int PASSWORD_SEND_RETRY_COUNT = 2;
     public static final String PASSWORD_SP_NAME = "PASSWORD_SP_FIELD";
@@ -60,11 +56,9 @@ public final class UserInputDialog extends AbstractDialog {
     public static final Companion Companion = new Companion(null);
     private static final Map<Integer, String> inputHistory = new LinkedHashMap();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void lambda$0$0(View view) {
+    static final void lambda$0$0(View view) {
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public UserInputDialog(final Activity targetActivity, int i, SpannableString caption, SpannableString info, SpannableString leftButtonText, SpannableString rightButtonText, boolean z, final int i2, final String hintInput) {
         super(targetActivity, i, i2);
         Intrinsics.checkNotNullParameter(targetActivity, "targetActivity");
@@ -82,8 +76,8 @@ public final class UserInputDialog extends AbstractDialog {
         this.text = "";
         this.placeholderModel = Companion.toModelOrNull(hintInput);
         this.dialogRect = new Rect();
-        this.keyboardLayoutListener = new ViewTreeObserver.OnGlobalLayoutListener() { // from class: ru.mrlargha.commonui.elements.dialogs.UserInputDialog$$ExternalSyntheticLambda1
-            @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
+        this.keyboardLayoutListener = new ViewTreeObserver.OnGlobalLayoutListener() {
+            @Override
             public final void onGlobalLayout() {
                 UserInputDialog.keyboardLayoutListener$lambda$0(hintInput, this);
             }
@@ -91,8 +85,8 @@ public final class UserInputDialog extends AbstractDialog {
         Intrinsics.checkNotNullExpressionValue(dialogLayout, "dialogLayout");
         SAMPUIElement.addViewToConstraintLayout$default(this, dialogLayout, -2, -2, false, 8, null);
         setPosition(SAMPUIElement.PositionType.CENTER, 0, 0);
-        bind.getRoot().setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.dialogs.UserInputDialog$$ExternalSyntheticLambda2
-            @Override // android.view.View.OnClickListener
+        bind.getRoot().setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 UserInputDialog.lambda$0$0(view);
             }
@@ -123,8 +117,8 @@ public final class UserInputDialog extends AbstractDialog {
             bind.buttons.button1.setVisibility(8);
         } else {
             bind.buttons.tvAccept.setText(spannableString2);
-            bind.buttons.button1.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.dialogs.UserInputDialog$$ExternalSyntheticLambda3
-                @Override // android.view.View.OnClickListener
+            bind.buttons.button1.setOnClickListener(new View.OnClickListener() {
+                @Override
                 public final void onClick(View view) {
                     UserInputDialog.lambda$0$2(targetActivity, this, i2, bind, view);
                 }
@@ -135,33 +129,33 @@ public final class UserInputDialog extends AbstractDialog {
             bind.buttons.button2.setVisibility(8);
         } else {
             bind.buttons.tvCancel.setText(spannableString3);
-            bind.buttons.button2.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.dialogs.UserInputDialog$$ExternalSyntheticLambda4
-                @Override // android.view.View.OnClickListener
+            bind.buttons.button2.setOnClickListener(new View.OnClickListener() {
+                @Override
                 public final void onClick(View view) {
                     UserInputDialog.lambda$0$3(targetActivity, this, i2, view);
                 }
             });
         }
-        bind.findPlayerInput.setOnEditorActionListener(new TextView.OnEditorActionListener() { // from class: ru.mrlargha.commonui.elements.dialogs.UserInputDialog$$ExternalSyntheticLambda5
-            @Override // android.widget.TextView.OnEditorActionListener
+        bind.findPlayerInput.setOnEditorActionListener(new TextView.OnEditorActionListener() {
+            @Override
             public final boolean onEditorAction(TextView textView, int i3, KeyEvent keyEvent) {
                 return UserInputDialog.lambda$0$4(InputDialogBinding.this, textView, i3, keyEvent);
             }
         });
-        bind.findPlayerInput.setOnDone(new Function0() { // from class: ru.mrlargha.commonui.elements.dialogs.UserInputDialog$$ExternalSyntheticLambda6
-            @Override // kotlin.jvm.functions.Function0
+        bind.findPlayerInput.setOnDone(new Function0() {
+            @Override
             public final Object invoke() {
                 return UserInputDialog.lambda$0$5(InputDialogBinding.this);
             }
         });
-        bind.userInput.setOnEditorActionListener(new TextView.OnEditorActionListener() { // from class: ru.mrlargha.commonui.elements.dialogs.UserInputDialog$$ExternalSyntheticLambda7
-            @Override // android.widget.TextView.OnEditorActionListener
+        bind.userInput.setOnEditorActionListener(new TextView.OnEditorActionListener() {
+            @Override
             public final boolean onEditorAction(TextView textView, int i3, KeyEvent keyEvent) {
                 return UserInputDialog.lambda$0$6(targetActivity, bind, textView, i3, keyEvent);
             }
         });
-        bind.userInput.setOnDone(new Function0() { // from class: ru.mrlargha.commonui.elements.dialogs.UserInputDialog$$ExternalSyntheticLambda8
-            @Override // kotlin.jvm.functions.Function0
+        bind.userInput.setOnDone(new Function0() {
+            @Override
             public final Object invoke() {
                 return UserInputDialog.lambda$0$7(targetActivity, bind);
             }
@@ -173,8 +167,7 @@ public final class UserInputDialog extends AbstractDialog {
         restoreInputHistory(inputHistory.get(Integer.valueOf(i2)));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void keyboardLayoutListener$lambda$0(String str, UserInputDialog userInputDialog) {
+    static final void keyboardLayoutListener$lambda$0(String str, UserInputDialog userInputDialog) {
         try {
             Log.d(TAG, "hintInput: " + str);
             userInputDialog.dialogLayout.getWindowVisibleDisplayFrame(userInputDialog.dialogRect);
@@ -199,8 +192,7 @@ public final class UserInputDialog extends AbstractDialog {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void lambda$0$2(Activity activity, UserInputDialog userInputDialog, int i, InputDialogBinding inputDialogBinding, View view) {
+    static final void lambda$0$2(Activity activity, UserInputDialog userInputDialog, int i, InputDialogBinding inputDialogBinding, View view) {
         SAMPUIElement.Companion.hideKeyboard(activity);
         if (!userInputDialog.passwordMode) {
             Intrinsics.checkNotNull(activity, "null cannot be cast to non-null type ru.mrlargha.commonui.elements.dialogs.IAutocompleteStateProvider");
@@ -215,15 +207,13 @@ public final class UserInputDialog extends AbstractDialog {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void lambda$0$3(Activity activity, UserInputDialog userInputDialog, int i, View view) {
+    static final void lambda$0$3(Activity activity, UserInputDialog userInputDialog, int i, View view) {
         SAMPUIElement.Companion.hideKeyboard(activity);
         userInputDialog.getNotifier().onDialogResponseWrapper(i, 0, userInputDialog.getResponseListItemId(), StringsKt.encodeToByteArray(userInputDialog.getResponseInput()));
         userInputDialog.getNotifier().destroyDialog();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean lambda$0$4(InputDialogBinding inputDialogBinding, TextView textView, int i, KeyEvent keyEvent) {
+    static final boolean lambda$0$4(InputDialogBinding inputDialogBinding, TextView textView, int i, KeyEvent keyEvent) {
         if (i == 5 || i == 6) {
             inputDialogBinding.userInput.requestFocus();
             return true;
@@ -231,14 +221,12 @@ public final class UserInputDialog extends AbstractDialog {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit lambda$0$5(InputDialogBinding inputDialogBinding) {
+    static final Unit lambda$0$5(InputDialogBinding inputDialogBinding) {
         inputDialogBinding.userInput.requestFocus();
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean lambda$0$6(Activity activity, InputDialogBinding inputDialogBinding, TextView textView, int i, KeyEvent keyEvent) {
+    static final boolean lambda$0$6(Activity activity, InputDialogBinding inputDialogBinding, TextView textView, int i, KeyEvent keyEvent) {
         if (i == 5 || i == 6) {
             SAMPUIElement.Companion.hideKeyboard(activity);
             inputDialogBinding.buttons.button1.requestFocus();
@@ -248,8 +236,7 @@ public final class UserInputDialog extends AbstractDialog {
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit lambda$0$7(Activity activity, InputDialogBinding inputDialogBinding) {
+    static final Unit lambda$0$7(Activity activity, InputDialogBinding inputDialogBinding) {
         SAMPUIElement.Companion.hideKeyboard(activity);
         inputDialogBinding.buttons.button1.requestFocus();
         inputDialogBinding.buttons.button1.performClick();
@@ -297,16 +284,16 @@ public final class UserInputDialog extends AbstractDialog {
         updateTransferCommission();
         KeyboardEditText userInput = inputDialogBinding.userInput;
         Intrinsics.checkNotNullExpressionValue(userInput, "userInput");
-        TextWatcher textWatcher = new TextWatcher() { // from class: ru.mrlargha.commonui.elements.dialogs.UserInputDialog$setupHintInput$lambda$0$$inlined$addTextChangedListener$default$1
-            @Override // android.text.TextWatcher
+        TextWatcher textWatcher = new TextWatcher() {
+            @Override
             public void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
             }
 
-            @Override // android.text.TextWatcher
+            @Override
             public void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
             }
 
-            @Override // android.text.TextWatcher
+            @Override
             public void afterTextChanged(Editable editable) {
                 UserInputDialog.this.updateTransferCommission();
             }
@@ -347,7 +334,6 @@ public final class UserInputDialog extends AbstractDialog {
         inputDialogBinding.headerInfoBadge.setText("");
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void updateTransferCommission() {
         String str;
         String text;
@@ -487,8 +473,8 @@ public final class UserInputDialog extends AbstractDialog {
     private final InputFilter[] buildMoneyInputFilters(DialogWithdrawLimitModel dialogWithdrawLimitModel) {
         if (dialogWithdrawLimitModel != null) {
             final long maxMoney = dialogWithdrawLimitModel.getMaxMoney();
-            return new InputFilter[]{new InputFilter.LengthFilter(RangesKt.coerceAtLeast(String.valueOf(maxMoney).length(), 1)), new InputFilter() { // from class: ru.mrlargha.commonui.elements.dialogs.UserInputDialog$$ExternalSyntheticLambda0
-                @Override // android.text.InputFilter
+            return new InputFilter[]{new InputFilter.LengthFilter(RangesKt.coerceAtLeast(String.valueOf(maxMoney).length(), 1)), new InputFilter() {
+                @Override
                 public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
                     return UserInputDialog.buildMoneyInputFilters$lambda$0(maxMoney, charSequence, i, i2, spanned, i3, i4);
                 }
@@ -497,8 +483,7 @@ public final class UserInputDialog extends AbstractDialog {
         return new InputFilter[0];
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final CharSequence buildMoneyInputFilters$lambda$0(long j, CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
+    static final CharSequence buildMoneyInputFilters$lambda$0(long j, CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
         String sb = new StringBuilder(spanned).replace(i3, i4, charSequence.subSequence(i, i2).toString()).toString();
         Intrinsics.checkNotNullExpressionValue(sb, "toString(...)");
         if (sb.length() == 0) {
@@ -523,7 +508,7 @@ public final class UserInputDialog extends AbstractDialog {
         getSharedPreferences().edit().putString("PASSWORD_SP_FIELD", str).apply();
     }
 
-    @Override // ru.mrlargha.commonui.core.SAMPUIElement
+    @Override
     public void setVisibility(boolean z) {
         if (z) {
             addKeyboardLayoutListener();
@@ -554,7 +539,7 @@ public final class UserInputDialog extends AbstractDialog {
         }
     }
 
-    @Override // ru.mrlargha.commonui.core.SAMPUIElement
+    @Override
     public void consumeUserInput(String text) {
         Intrinsics.checkNotNullParameter(text, "text");
         setVisibility(true);
@@ -566,42 +551,66 @@ public final class UserInputDialog extends AbstractDialog {
         this.binding.buttons.button1.callOnClick();
     }
 
-    /* compiled from: UserInputDialog.kt */
     @Metadata(d1 = {"\u0000>\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0010%\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\t\n\u0002\b\u0003\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u000e\u0010\f\u001a\u0004\u0018\u00010\r*\u00020\u0007H\u0002J\u001c\u0010\u000e\u001a\u00020\u0007*\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\u00052\u0006\u0010\u0011\u001a\u00020\u0012H\u0002J\u0014\u0010\u0013\u001a\u00020\u0005*\u00020\u000f2\u0006\u0010\u0014\u001a\u00020\u0015H\u0002J\u0018\u0010\u0016\u001a\u00020\u00152\u0006\u0010\u0014\u001a\u00020\u00152\u0006\u0010\u0017\u001a\u00020\u0005H\u0002R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0007X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u001a\u0010\n\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u00070\u000bX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0018"}, d2 = {"Lru/mrlargha/commonui/elements/dialogs/UserInputDialog$Companion;", "", "<init>", "()V", "PASSWORD_SEND_RETRY_COUNT", "", "TAG", "", "PASSWORD_SP_NAME", "passwordDialogShowTimes", "inputHistory", "", "toModelOrNull", "Lru/mrlargha/commonui/elements/dialogs/DialogPlaceholderModel;", "activeBadgeText", "Lru/mrlargha/commonui/elements/dialogs/DialogInputHeaderInfo;", "commissionPercent", "hasAmountInput", "", "commissionPercentFor", "amount", "", "calculateCommission", "percent", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
         private Companion() {
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
-        /* JADX WARN: Removed duplicated region for block: B:21:0x0048  */
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        public final DialogPlaceholderModel toModelOrNull(String str) {
-            Object m9974constructorimpl;
-            Object obj;
-            try {
-                Result.Companion companion = Result.Companion;
-            } catch (Throwable th) {
-                Result.Companion companion2 = Result.Companion;
-                m9974constructorimpl = Result.m9974constructorimpl(ResultKt.createFailure(th));
-            }
-            if (MapperKt.isJsonValid(str) && !Intrinsics.areEqual(str, AbstractJsonLexerKt.NULL) && !Intrinsics.areEqual(str, "{}") && str.length() != 0) {
-                obj = MapperKt.getGson().fromJson(str, (Class<Object>) DialogPlaceholderModel.class);
-                m9974constructorimpl = Result.m9974constructorimpl((DialogPlaceholderModel) obj);
-                return Result.m9980isFailureimpl(m9974constructorimpl) ? null : m9974constructorimpl;
-            }
-            obj = null;
-            m9974constructorimpl = Result.m9974constructorimpl((DialogPlaceholderModel) obj);
-            return Result.m9980isFailureimpl(m9974constructorimpl) ? null : m9974constructorimpl;
+        public final ru.mrlargha.commonui.elements.dialogs.DialogPlaceholderModel toModelOrNull(java.lang.String r3) {
+            /*
+                r2 = this;
+                r2 = 0
+                kotlin.Result$Companion r0 = kotlin.Result.Companion     // Catch: java.lang.Throwable -> L36
+                boolean r0 = ru.mrlargha.commonui.utils.MapperKt.isJsonValid(r3)     // Catch: java.lang.Throwable -> L36
+                if (r0 == 0) goto L2e
+                java.lang.String r0 = "null"
+                boolean r0 = kotlin.jvm.internal.Intrinsics.areEqual(r3, r0)     // Catch: java.lang.Throwable -> L36
+                if (r0 != 0) goto L2e
+                java.lang.String r0 = "{}"
+                boolean r0 = kotlin.jvm.internal.Intrinsics.areEqual(r3, r0)     // Catch: java.lang.Throwable -> L36
+                if (r0 != 0) goto L2e
+                r0 = r3
+                java.lang.CharSequence r0 = (java.lang.CharSequence) r0     // Catch: java.lang.Throwable -> L36
+                int r0 = r0.length()     // Catch: java.lang.Throwable -> L36
+                if (r0 != 0) goto L23
+                goto L2e
+            L23:
+                com.google.gson.Gson r0 = ru.mrlargha.commonui.utils.MapperKt.getGson()     // Catch: java.lang.Throwable -> L36
+                java.lang.Class<ru.mrlargha.commonui.elements.dialogs.DialogPlaceholderModel> r1 = ru.mrlargha.commonui.elements.dialogs.DialogPlaceholderModel.class
+                java.lang.Object r3 = r0.fromJson(r3, r1)     // Catch: java.lang.Throwable -> L36
+                goto L2f
+            L2e:
+                r3 = r2
+            L2f:
+                ru.mrlargha.commonui.elements.dialogs.DialogPlaceholderModel r3 = (ru.mrlargha.commonui.elements.dialogs.DialogPlaceholderModel) r3     // Catch: java.lang.Throwable -> L36
+                java.lang.Object r3 = kotlin.Result.m9975constructorimpl(r3)     // Catch: java.lang.Throwable -> L36
+                goto L41
+            L36:
+                r3 = move-exception
+                kotlin.Result$Companion r0 = kotlin.Result.Companion
+                java.lang.Object r3 = kotlin.ResultKt.createFailure(r3)
+                java.lang.Object r3 = kotlin.Result.m9975constructorimpl(r3)
+            L41:
+                boolean r0 = kotlin.Result.m9981isFailureimpl(r3)
+                if (r0 == 0) goto L48
+                goto L49
+            L48:
+                r2 = r3
+            L49:
+                ru.mrlargha.commonui.elements.dialogs.DialogPlaceholderModel r2 = (ru.mrlargha.commonui.elements.dialogs.DialogPlaceholderModel) r2
+                return r2
+            */
+            throw new UnsupportedOperationException("Method not decompiled: ru.mrlargha.commonui.elements.dialogs.UserInputDialog.Companion.toModelOrNull(java.lang.String):ru.mrlargha.commonui.elements.dialogs.DialogPlaceholderModel");
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public final String activeBadgeText(DialogInputHeaderInfo dialogInputHeaderInfo, int i, boolean z) {
             if (z) {
                 if (i > 0) {
@@ -612,7 +621,6 @@ public final class UserInputDialog extends AbstractDialog {
             return "";
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public final int commissionPercentFor(DialogInputHeaderInfo dialogInputHeaderInfo, long j) {
             Object next;
             ArrayList arrayList = new ArrayList();
@@ -654,24 +662,23 @@ public final class UserInputDialog extends AbstractDialog {
             return 0;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public final long calculateCommission(long j, int i) {
-            Long m9974constructorimpl;
+            Long m9975constructorimpl;
             if (j <= 0 || i <= 0) {
                 return 0L;
             }
             try {
                 Result.Companion companion = Result.Companion;
                 Companion companion2 = this;
-                m9974constructorimpl = Result.m9974constructorimpl(Long.valueOf(Math.multiplyExact(j, i) / 100));
+                m9975constructorimpl = Result.m9975constructorimpl(Long.valueOf(Math.multiplyExact(j, i) / 100));
             } catch (Throwable th) {
                 Result.Companion companion3 = Result.Companion;
-                m9974constructorimpl = Result.m9974constructorimpl(ResultKt.createFailure(th));
+                m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
             }
-            if (Result.m9980isFailureimpl(m9974constructorimpl)) {
-                m9974constructorimpl = Long.MAX_VALUE;
+            if (Result.m9981isFailureimpl(m9975constructorimpl)) {
+                m9975constructorimpl = Long.MAX_VALUE;
             }
-            return ((Number) m9974constructorimpl).longValue();
+            return ((Number) m9975constructorimpl).longValue();
         }
     }
 }

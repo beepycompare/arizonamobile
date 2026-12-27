@@ -6,11 +6,10 @@ import com.bumptech.glide.load.Options;
 import com.bumptech.glide.load.data.DataFetcher;
 import com.bumptech.glide.load.model.ModelLoader;
 import com.bumptech.glide.signature.ObjectKey;
-/* loaded from: classes4.dex */
 public class UnitModelLoader<Model> implements ModelLoader<Model, Model> {
     private static final UnitModelLoader<?> INSTANCE = new UnitModelLoader<>();
 
-    @Override // com.bumptech.glide.load.model.ModelLoader
+    @Override
     public boolean handles(Model model) {
         return true;
     }
@@ -19,20 +18,19 @@ public class UnitModelLoader<Model> implements ModelLoader<Model, Model> {
         return (UnitModelLoader<T>) INSTANCE;
     }
 
-    @Override // com.bumptech.glide.load.model.ModelLoader
+    @Override
     public ModelLoader.LoadData<Model> buildLoadData(Model model, int i, int i2, Options options) {
         return new ModelLoader.LoadData<>(new ObjectKey(model), new UnitFetcher(model));
     }
 
-    /* loaded from: classes4.dex */
     private static class UnitFetcher<Model> implements DataFetcher<Model> {
         private final Model resource;
 
-        @Override // com.bumptech.glide.load.data.DataFetcher
+        @Override
         public void cancel() {
         }
 
-        @Override // com.bumptech.glide.load.data.DataFetcher
+        @Override
         public void cleanup() {
         }
 
@@ -40,27 +38,26 @@ public class UnitModelLoader<Model> implements ModelLoader<Model, Model> {
             this.resource = model;
         }
 
-        @Override // com.bumptech.glide.load.data.DataFetcher
+        @Override
         public void loadData(Priority priority, DataFetcher.DataCallback<? super Model> dataCallback) {
             dataCallback.onDataReady((Model) this.resource);
         }
 
-        @Override // com.bumptech.glide.load.data.DataFetcher
+        @Override
         public Class<Model> getDataClass() {
             return (Class<Model>) this.resource.getClass();
         }
 
-        @Override // com.bumptech.glide.load.data.DataFetcher
+        @Override
         public DataSource getDataSource() {
             return DataSource.LOCAL;
         }
     }
 
-    /* loaded from: classes4.dex */
     public static class Factory<Model> implements ModelLoaderFactory<Model, Model> {
         private static final Factory<?> FACTORY = new Factory<>();
 
-        @Override // com.bumptech.glide.load.model.ModelLoaderFactory
+        @Override
         public void teardown() {
         }
 
@@ -68,7 +65,7 @@ public class UnitModelLoader<Model> implements ModelLoader<Model, Model> {
             return (Factory<T>) FACTORY;
         }
 
-        @Override // com.bumptech.glide.load.model.ModelLoaderFactory
+        @Override
         public ModelLoader<Model, Model> build(MultiModelLoaderFactory multiModelLoaderFactory) {
             return UnitModelLoader.getInstance();
         }

@@ -7,7 +7,6 @@ import androidx.media3.common.util.Util;
 import androidx.media3.extractor.ExtractorInput;
 import androidx.media3.extractor.PositionHolder;
 import java.io.IOException;
-/* loaded from: classes3.dex */
 final class PsDurationReader {
     private static final String TAG = "PsDurationReader";
     private static final int TIMESTAMP_SEARCH_BYTES = 20000;
@@ -19,6 +18,9 @@ final class PsDurationReader {
     private long lastScrValue = C.TIME_UNSET;
     private long durationUs = C.TIME_UNSET;
     private final ParsableByteArray packetBuffer = new ParsableByteArray();
+
+    PsDurationReader() {
+    }
 
     public boolean isDurationReadFinished() {
         return this.isDurationRead;

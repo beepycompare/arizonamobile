@@ -5,7 +5,6 @@ import androidx.datastore.preferences.protobuf.WireFormat;
 import java.io.IOException;
 import java.util.AbstractMap;
 import java.util.Map;
-/* loaded from: classes2.dex */
 public class MapEntryLite<K, V> {
     private static final int KEY_FIELD_NUMBER = 1;
     private static final int VALUE_FIELD_NUMBER = 2;
@@ -13,9 +12,7 @@ public class MapEntryLite<K, V> {
     private final Metadata<K, V> metadata;
     private final V value;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class Metadata<K, V> {
+    static class Metadata<K, V> {
         public final K defaultKey;
         public final V defaultValue;
         public final WireFormat.FieldType keyType;
@@ -53,22 +50,17 @@ public class MapEntryLite<K, V> {
         return new MapEntryLite<>(keyType, defaultKey, valueType, defaultValue);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <K, V> void writeTo(CodedOutputStream output, Metadata<K, V> metadata, K key, V value) throws IOException {
+    static <K, V> void writeTo(CodedOutputStream output, Metadata<K, V> metadata, K key, V value) throws IOException {
         FieldSet.writeElement(output, metadata.keyType, 1, key);
         FieldSet.writeElement(output, metadata.valueType, 2, value);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <K, V> int computeSerializedSize(Metadata<K, V> metadata, K key, V value) {
+    static <K, V> int computeSerializedSize(Metadata<K, V> metadata, K key, V value) {
         return FieldSet.computeElementSize(metadata.keyType, 1, key) + FieldSet.computeElementSize(metadata.valueType, 2, value);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: androidx.datastore.preferences.protobuf.MapEntryLite$1  reason: invalid class name */
-    /* loaded from: classes2.dex */
-    public static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$google$protobuf$WireFormat$FieldType;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$google$protobuf$WireFormat$FieldType;
 
         static {
             int[] iArr = new int[WireFormat.FieldType.values().length];
@@ -136,7 +128,6 @@ public class MapEntryLite<K, V> {
         return new AbstractMap.SimpleImmutableEntry(obj, obj2);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public void parseInto(MapFieldLite<K, V> map, CodedInputStream input, ExtensionRegistryLite extensionRegistry) throws IOException {
         int pushLimit = input.pushLimit(input.readRawVarint32());
         Object obj = this.metadata.defaultKey;
@@ -161,8 +152,7 @@ public class MapEntryLite<K, V> {
         map.put(obj, obj2);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Metadata<K, V> getMetadata() {
+    Metadata<K, V> getMetadata() {
         return this.metadata;
     }
 }

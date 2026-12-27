@@ -7,16 +7,12 @@ import androidx.profileinstaller.ProfileVerifier;
 import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function2;
-/* compiled from: ModalBottomSheet.android.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class ComposableSingletons$ModalBottomSheet_androidKt {
     public static final ComposableSingletons$ModalBottomSheet_androidKt INSTANCE = new ComposableSingletons$ModalBottomSheet_androidKt();
-
-    /* renamed from: lambda$-1294623166  reason: not valid java name */
-    private static Function2<Composer, Integer, Unit> f28lambda$1294623166 = ComposableLambdaKt.composableLambdaInstance(-1294623166, false, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.ComposableSingletons$ModalBottomSheet_androidKt$lambda$-1294623166$1
-        @Override // kotlin.jvm.functions.Function2
-        public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    private static Function2<Composer, Integer, Unit> f28lambda$1294623166 = ComposableLambdaKt.composableLambdaInstance(-1294623166, false, new Function2<Composer, Integer, Unit>() {
+        @Override
+        public Unit invoke(Composer composer, Integer num) {
             invoke(composer, num.intValue());
             return Unit.INSTANCE;
         }
@@ -36,11 +32,9 @@ public final class ComposableSingletons$ModalBottomSheet_androidKt {
             }
         }
     });
-
-    /* renamed from: lambda$-91331245  reason: not valid java name */
-    private static Function2<Composer, Integer, Unit> f29lambda$91331245 = ComposableLambdaKt.composableLambdaInstance(-91331245, false, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.ComposableSingletons$ModalBottomSheet_androidKt$lambda$-91331245$1
-        @Override // kotlin.jvm.functions.Function2
-        public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    private static Function2<Composer, Integer, Unit> f29lambda$91331245 = ComposableLambdaKt.composableLambdaInstance(-91331245, false, new Function2<Composer, Integer, Unit>() {
+        @Override
+        public Unit invoke(Composer composer, Integer num) {
             invoke(composer, num.intValue());
             return Unit.INSTANCE;
         }
@@ -60,12 +54,10 @@ public final class ComposableSingletons$ModalBottomSheet_androidKt {
         }
     });
 
-    /* renamed from: getLambda$-1294623166$material3  reason: not valid java name */
     public final Function2<Composer, Integer, Unit> m2385getLambda$1294623166$material3() {
         return f28lambda$1294623166;
     }
 
-    /* renamed from: getLambda$-91331245$material3  reason: not valid java name */
     public final Function2<Composer, Integer, Unit> m2386getLambda$91331245$material3() {
         return f29lambda$91331245;
     }

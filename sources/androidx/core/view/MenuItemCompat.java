@@ -8,7 +8,6 @@ import android.view.MenuItem;
 import android.view.View;
 import androidx.annotation.ReplaceWith;
 import androidx.core.internal.view.SupportMenuItem;
-/* loaded from: classes.dex */
 public final class MenuItemCompat {
     @Deprecated
     public static final int SHOW_AS_ACTION_ALWAYS = 2;
@@ -23,7 +22,6 @@ public final class MenuItemCompat {
     private static final String TAG = "MenuItemCompat";
 
     @Deprecated
-    /* loaded from: classes.dex */
     public interface OnActionExpandListener {
         boolean onMenuItemActionCollapse(MenuItem menuItem);
 
@@ -90,13 +88,13 @@ public final class MenuItemCompat {
 
     @Deprecated
     public static MenuItem setOnActionExpandListener(MenuItem menuItem, final OnActionExpandListener onActionExpandListener) {
-        return menuItem.setOnActionExpandListener(new MenuItem.OnActionExpandListener() { // from class: androidx.core.view.MenuItemCompat.1
-            @Override // android.view.MenuItem.OnActionExpandListener
+        return menuItem.setOnActionExpandListener(new MenuItem.OnActionExpandListener() {
+            @Override
             public boolean onMenuItemActionExpand(MenuItem menuItem2) {
                 return OnActionExpandListener.this.onMenuItemActionExpand(menuItem2);
             }
 
-            @Override // android.view.MenuItem.OnActionExpandListener
+            @Override
             public boolean onMenuItemActionCollapse(MenuItem menuItem2) {
                 return OnActionExpandListener.this.onMenuItemActionCollapse(menuItem2);
             }
@@ -222,7 +220,6 @@ public final class MenuItemCompat {
     private MenuItemCompat() {
     }
 
-    /* loaded from: classes.dex */
     static class Api26Impl {
         private Api26Impl() {
         }

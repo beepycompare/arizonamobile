@@ -3,7 +3,6 @@ package com.miami.game.core.settings;
 import com.miami.game.core.local.repository.common.LocalRepository;
 import dagger.internal.Factory;
 import dagger.internal.Provider;
-/* loaded from: classes5.dex */
 public final class SettingsInteractor_Factory implements Factory<SettingsInteractor> {
     private final Provider<LocalRepository> localRepositoryProvider;
 
@@ -11,7 +10,7 @@ public final class SettingsInteractor_Factory implements Factory<SettingsInterac
         this.localRepositoryProvider = provider;
     }
 
-    @Override // javax.inject.Provider, jakarta.inject.Provider
+    @Override
     public SettingsInteractor get() {
         return newInstance(this.localRepositoryProvider.get());
     }

@@ -12,7 +12,6 @@ import java.io.OutputStream;
 import java.util.Objects;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class FileBackedOutputStream extends OutputStream {
     @CheckForNull
     private File file;
@@ -23,9 +22,7 @@ public final class FileBackedOutputStream extends OutputStream {
     private final boolean resetOnFinalize;
     private final ByteSource source;
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class MemoryOutput extends ByteArrayOutputStream {
+    private static class MemoryOutput extends ByteArrayOutputStream {
         private MemoryOutput() {
         }
 
@@ -55,8 +52,8 @@ public final class FileBackedOutputStream extends OutputStream {
         this.memory = memoryOutput;
         this.out = memoryOutput;
         if (resetOnFinalize) {
-            this.source = new ByteSource() { // from class: com.google.common.io.FileBackedOutputStream.1
-                @Override // com.google.common.io.ByteSource
+            this.source = new ByteSource() {
+                @Override
                 public InputStream openStream() throws IOException {
                     return FileBackedOutputStream.this.openInputStream();
                 }
@@ -70,8 +67,8 @@ public final class FileBackedOutputStream extends OutputStream {
                 }
             };
         } else {
-            this.source = new ByteSource() { // from class: com.google.common.io.FileBackedOutputStream.2
-                @Override // com.google.common.io.ByteSource
+            this.source = new ByteSource() {
+                @Override
                 public InputStream openStream() throws IOException {
                     return FileBackedOutputStream.this.openInputStream();
                 }
@@ -83,7 +80,6 @@ public final class FileBackedOutputStream extends OutputStream {
         return this.source;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public synchronized InputStream openInputStream() throws IOException {
         if (this.file != null) {
             return new FileInputStream(this.file);
@@ -110,29 +106,29 @@ public final class FileBackedOutputStream extends OutputStream {
         }
     }
 
-    @Override // java.io.OutputStream
+    @Override
     public synchronized void write(int b) throws IOException {
         update(1);
         this.out.write(b);
     }
 
-    @Override // java.io.OutputStream
+    @Override
     public synchronized void write(byte[] b) throws IOException {
         write(b, 0, b.length);
     }
 
-    @Override // java.io.OutputStream
+    @Override
     public synchronized void write(byte[] b, int off, int len) throws IOException {
         update(len);
         this.out.write(b, off, len);
     }
 
-    @Override // java.io.OutputStream, java.io.Closeable, java.lang.AutoCloseable
+    @Override
     public synchronized void close() throws IOException {
         this.out.close();
     }
 
-    @Override // java.io.OutputStream, java.io.Flushable
+    @Override
     public synchronized void flush() throws IOException {
         this.out.flush();
     }

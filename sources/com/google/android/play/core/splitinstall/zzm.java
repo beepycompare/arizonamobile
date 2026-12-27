@@ -2,8 +2,6 @@ package com.google.android.play.core.splitinstall;
 
 import com.google.android.play.core.splitinstall.internal.zzbz;
 import com.google.android.play.core.splitinstall.internal.zzcb;
-/* compiled from: com.google.android.play:feature-delivery@@2.1.0 */
-/* loaded from: classes4.dex */
 public final class zzm implements zzcb {
     private final zzcb zza;
     private final zzcb zzb;
@@ -15,8 +13,8 @@ public final class zzm implements zzcb {
         this.zzc = zzcbVar3;
     }
 
-    @Override // com.google.android.play.core.splitinstall.internal.zzcb, com.google.android.play.core.splitinstall.internal.zzby
-    public final /* bridge */ /* synthetic */ Object zza() {
+    @Override
+    public final Object zza() {
         return new zzl(zzbz.zzb(this.zza), zzbz.zzb(this.zzb), zzbz.zzb(this.zzc));
     }
 }

@@ -2,18 +2,15 @@ package androidx.core.graphics;
 
 import android.graphics.BlendMode;
 import android.graphics.PorterDuff;
-/* loaded from: classes2.dex */
 class BlendModeUtils {
     private BlendModeUtils() {
     }
 
-    /* loaded from: classes2.dex */
     static class Api29Impl {
         private Api29Impl() {
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static Object obtainBlendModeFromCompat(BlendModeCompat blendModeCompat) {
+        static Object obtainBlendModeFromCompat(BlendModeCompat blendModeCompat) {
             switch (AnonymousClass1.$SwitchMap$androidx$core$graphics$BlendModeCompat[blendModeCompat.ordinal()]) {
                 case 1:
                     return BlendMode.CLEAR;
@@ -79,10 +76,8 @@ class BlendModeUtils {
         }
     }
 
-    /* renamed from: androidx.core.graphics.BlendModeUtils$1  reason: invalid class name */
-    /* loaded from: classes2.dex */
-    static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$androidx$core$graphics$BlendModeCompat;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$androidx$core$graphics$BlendModeCompat;
 
         static {
             int[] iArr = new int[BlendModeCompat.values().length];
@@ -206,8 +201,7 @@ class BlendModeUtils {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static PorterDuff.Mode obtainPorterDuffFromCompat(BlendModeCompat blendModeCompat) {
+    static PorterDuff.Mode obtainPorterDuffFromCompat(BlendModeCompat blendModeCompat) {
         if (blendModeCompat == null) {
             return null;
         }

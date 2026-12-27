@@ -6,11 +6,9 @@ import io.reactivex.internal.functions.ObjectHelper;
 import java.io.Serializable;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public enum NotificationLite {
     COMPLETE;
 
-    /* JADX WARN: Multi-variable type inference failed */
     public static <T> T getValue(Object obj) {
         return obj;
     }
@@ -19,7 +17,6 @@ public enum NotificationLite {
         return t;
     }
 
-    /* loaded from: classes5.dex */
     static final class ErrorNotification implements Serializable {
         private static final long serialVersionUID = -8759979445933046293L;
         final Throwable e;
@@ -44,7 +41,6 @@ public enum NotificationLite {
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class SubscriptionNotification implements Serializable {
         private static final long serialVersionUID = -1322257508628817540L;
         final Subscription upstream;
@@ -58,7 +54,6 @@ public enum NotificationLite {
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class DisposableNotification implements Serializable {
         private static final long serialVersionUID = -7482590109178395495L;
         final Disposable upstream;
@@ -174,7 +169,7 @@ public enum NotificationLite {
         }
     }
 
-    @Override // java.lang.Enum
+    @Override
     public String toString() {
         return "NotificationLite.Complete";
     }

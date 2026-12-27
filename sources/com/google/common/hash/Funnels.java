@@ -8,7 +8,6 @@ import java.io.Serializable;
 import java.nio.charset.Charset;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class Funnels {
     private Funnels() {
     }
@@ -17,16 +16,15 @@ public final class Funnels {
         return ByteArrayFunnel.INSTANCE;
     }
 
-    /* loaded from: classes4.dex */
     private enum ByteArrayFunnel implements Funnel<byte[]> {
         INSTANCE;
 
-        @Override // com.google.common.hash.Funnel
+        @Override
         public void funnel(byte[] from, PrimitiveSink into) {
             into.putBytes(from);
         }
 
-        @Override // java.lang.Enum
+        @Override
         public String toString() {
             return "Funnels.byteArrayFunnel()";
         }
@@ -36,16 +34,15 @@ public final class Funnels {
         return UnencodedCharsFunnel.INSTANCE;
     }
 
-    /* loaded from: classes4.dex */
     private enum UnencodedCharsFunnel implements Funnel<CharSequence> {
         INSTANCE;
 
-        @Override // com.google.common.hash.Funnel
+        @Override
         public void funnel(CharSequence from, PrimitiveSink into) {
             into.putUnencodedChars(from);
         }
 
-        @Override // java.lang.Enum
+        @Override
         public String toString() {
             return "Funnels.unencodedCharsFunnel()";
         }
@@ -55,16 +52,14 @@ public final class Funnels {
         return new StringCharsetFunnel(charset);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class StringCharsetFunnel implements Funnel<CharSequence>, Serializable {
+    private static class StringCharsetFunnel implements Funnel<CharSequence>, Serializable {
         private final Charset charset;
 
         StringCharsetFunnel(Charset charset) {
             this.charset = (Charset) Preconditions.checkNotNull(charset);
         }
 
-        @Override // com.google.common.hash.Funnel
+        @Override
         public void funnel(CharSequence from, PrimitiveSink into) {
             into.putString(from, this.charset);
         }
@@ -92,7 +87,6 @@ public final class Funnels {
             throw new InvalidObjectException("Use SerializedForm");
         }
 
-        /* loaded from: classes4.dex */
         private static class SerializedForm implements Serializable {
             private static final long serialVersionUID = 0;
             private final String charsetCanonicalName;
@@ -111,16 +105,15 @@ public final class Funnels {
         return IntegerFunnel.INSTANCE;
     }
 
-    /* loaded from: classes4.dex */
     private enum IntegerFunnel implements Funnel<Integer> {
         INSTANCE;
 
-        @Override // com.google.common.hash.Funnel
+        @Override
         public void funnel(Integer from, PrimitiveSink into) {
             into.putInt(from.intValue());
         }
 
-        @Override // java.lang.Enum
+        @Override
         public String toString() {
             return "Funnels.integerFunnel()";
         }
@@ -130,12 +123,11 @@ public final class Funnels {
         return new SequentialFunnel(elementFunnel);
     }
 
-    /* loaded from: classes4.dex */
     private static class SequentialFunnel<E> implements Funnel<Iterable<? extends E>>, Serializable {
         private final Funnel<E> elementFunnel;
 
-        @Override // com.google.common.hash.Funnel
-        public /* bridge */ /* synthetic */ void funnel(Object from, PrimitiveSink into) {
+        @Override
+        public void funnel(Object from, PrimitiveSink into) {
             funnel((Iterable) ((Iterable) from), into);
         }
 
@@ -169,16 +161,15 @@ public final class Funnels {
         return LongFunnel.INSTANCE;
     }
 
-    /* loaded from: classes4.dex */
     private enum LongFunnel implements Funnel<Long> {
         INSTANCE;
 
-        @Override // com.google.common.hash.Funnel
+        @Override
         public void funnel(Long from, PrimitiveSink into) {
             into.putLong(from.longValue());
         }
 
-        @Override // java.lang.Enum
+        @Override
         public String toString() {
             return "Funnels.longFunnel()";
         }
@@ -188,7 +179,6 @@ public final class Funnels {
         return new SinkAsStream(sink);
     }
 
-    /* loaded from: classes4.dex */
     private static class SinkAsStream extends OutputStream {
         final PrimitiveSink sink;
 
@@ -196,17 +186,17 @@ public final class Funnels {
             this.sink = (PrimitiveSink) Preconditions.checkNotNull(sink);
         }
 
-        @Override // java.io.OutputStream
+        @Override
         public void write(int b) {
             this.sink.putByte((byte) b);
         }
 
-        @Override // java.io.OutputStream
+        @Override
         public void write(byte[] bytes) {
             this.sink.putBytes(bytes);
         }
 
-        @Override // java.io.OutputStream
+        @Override
         public void write(byte[] bytes, int off, int len) {
             this.sink.putBytes(bytes, off, len);
         }

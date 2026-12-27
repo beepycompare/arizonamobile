@@ -9,9 +9,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes2.dex */
-public final class MessageLiteToString {
+final class MessageLiteToString {
     private static final String BUILDER_LIST_SUFFIX = "OrBuilderList";
     private static final String BYTES_SUFFIX = "Bytes";
     private static final char[] INDENT_BUFFER;
@@ -27,8 +25,7 @@ public final class MessageLiteToString {
     private MessageLiteToString() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static String toString(MessageLite messageLite, String commentString) {
+    static String toString(MessageLite messageLite, String commentString) {
         StringBuilder sb = new StringBuilder();
         sb.append("# ").append(commentString);
         reflectivePrintWithIndent(messageLite, sb, 0);
@@ -121,8 +118,7 @@ public final class MessageLiteToString {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void printField(StringBuilder buffer, int indent, String name, Object object) {
+    static void printField(StringBuilder buffer, int indent, String name, Object object) {
         if (object instanceof List) {
             for (Object obj : (List) object) {
                 printField(buffer, indent, name, obj);

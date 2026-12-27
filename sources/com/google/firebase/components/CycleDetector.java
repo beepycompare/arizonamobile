@@ -5,12 +5,9 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-/* loaded from: classes4.dex */
 class CycleDetector {
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class Dep {
+    private static class Dep {
         private final Qualified<?> anInterface;
         private final boolean set;
 
@@ -37,9 +34,7 @@ class CycleDetector {
     CycleDetector() {
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class ComponentNode {
+    private static class ComponentNode {
         private final Component<?> component;
         private final Set<ComponentNode> dependencies = new HashSet();
         private final Set<ComponentNode> dependents = new HashSet();
@@ -77,8 +72,7 @@ class CycleDetector {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void detect(List<Component<?>> list) {
+    static void detect(List<Component<?>> list) {
         Set<ComponentNode> graph = toGraph(list);
         Set<ComponentNode> roots = getRoots(graph);
         int i = 0;

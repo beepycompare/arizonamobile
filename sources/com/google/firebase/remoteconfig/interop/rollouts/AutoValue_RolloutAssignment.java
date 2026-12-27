@@ -1,7 +1,6 @@
 package com.google.firebase.remoteconfig.interop.rollouts;
 
 import com.google.firebase.remoteconfig.interop.rollouts.RolloutAssignment;
-/* loaded from: classes5.dex */
 final class AutoValue_RolloutAssignment extends RolloutAssignment {
     private final String parameterKey;
     private final String parameterValue;
@@ -17,27 +16,27 @@ final class AutoValue_RolloutAssignment extends RolloutAssignment {
         this.templateVersion = j;
     }
 
-    @Override // com.google.firebase.remoteconfig.interop.rollouts.RolloutAssignment
+    @Override
     public String getRolloutId() {
         return this.rolloutId;
     }
 
-    @Override // com.google.firebase.remoteconfig.interop.rollouts.RolloutAssignment
+    @Override
     public String getVariantId() {
         return this.variantId;
     }
 
-    @Override // com.google.firebase.remoteconfig.interop.rollouts.RolloutAssignment
+    @Override
     public String getParameterKey() {
         return this.parameterKey;
     }
 
-    @Override // com.google.firebase.remoteconfig.interop.rollouts.RolloutAssignment
+    @Override
     public String getParameterValue() {
         return this.parameterValue;
     }
 
-    @Override // com.google.firebase.remoteconfig.interop.rollouts.RolloutAssignment
+    @Override
     public long getTemplateVersion() {
         return this.templateVersion;
     }
@@ -64,7 +63,6 @@ final class AutoValue_RolloutAssignment extends RolloutAssignment {
         return ((int) (j ^ (j >>> 32))) ^ ((((((((this.rolloutId.hashCode() ^ 1000003) * 1000003) ^ this.variantId.hashCode()) * 1000003) ^ this.parameterKey.hashCode()) * 1000003) ^ this.parameterValue.hashCode()) * 1000003);
     }
 
-    /* loaded from: classes5.dex */
     static final class Builder extends RolloutAssignment.Builder {
         private String parameterKey;
         private String parameterValue;
@@ -73,7 +71,10 @@ final class AutoValue_RolloutAssignment extends RolloutAssignment {
         private long templateVersion;
         private String variantId;
 
-        @Override // com.google.firebase.remoteconfig.interop.rollouts.RolloutAssignment.Builder
+        Builder() {
+        }
+
+        @Override
         public RolloutAssignment.Builder setRolloutId(String str) {
             if (str == null) {
                 throw new NullPointerException("Null rolloutId");
@@ -82,7 +83,7 @@ final class AutoValue_RolloutAssignment extends RolloutAssignment {
             return this;
         }
 
-        @Override // com.google.firebase.remoteconfig.interop.rollouts.RolloutAssignment.Builder
+        @Override
         public RolloutAssignment.Builder setVariantId(String str) {
             if (str == null) {
                 throw new NullPointerException("Null variantId");
@@ -91,7 +92,7 @@ final class AutoValue_RolloutAssignment extends RolloutAssignment {
             return this;
         }
 
-        @Override // com.google.firebase.remoteconfig.interop.rollouts.RolloutAssignment.Builder
+        @Override
         public RolloutAssignment.Builder setParameterKey(String str) {
             if (str == null) {
                 throw new NullPointerException("Null parameterKey");
@@ -100,7 +101,7 @@ final class AutoValue_RolloutAssignment extends RolloutAssignment {
             return this;
         }
 
-        @Override // com.google.firebase.remoteconfig.interop.rollouts.RolloutAssignment.Builder
+        @Override
         public RolloutAssignment.Builder setParameterValue(String str) {
             if (str == null) {
                 throw new NullPointerException("Null parameterValue");
@@ -109,14 +110,14 @@ final class AutoValue_RolloutAssignment extends RolloutAssignment {
             return this;
         }
 
-        @Override // com.google.firebase.remoteconfig.interop.rollouts.RolloutAssignment.Builder
+        @Override
         public RolloutAssignment.Builder setTemplateVersion(long j) {
             this.templateVersion = j;
             this.set$0 = (byte) (this.set$0 | 1);
             return this;
         }
 
-        @Override // com.google.firebase.remoteconfig.interop.rollouts.RolloutAssignment.Builder
+        @Override
         public RolloutAssignment build() {
             if (this.set$0 != 1 || this.rolloutId == null || this.variantId == null || this.parameterKey == null || this.parameterValue == null) {
                 StringBuilder sb = new StringBuilder();

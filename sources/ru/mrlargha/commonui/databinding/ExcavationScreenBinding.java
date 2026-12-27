@@ -10,7 +10,6 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class ExcavationScreenBinding implements ViewBinding {
     public final ConstraintLayout rodinaExcavation;
     public final TextView rodinaExcavationDescription;
@@ -42,7 +41,7 @@ public final class ExcavationScreenBinding implements ViewBinding {
         this.rodinaHeaderTitle = rodinaHeaderTitle;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

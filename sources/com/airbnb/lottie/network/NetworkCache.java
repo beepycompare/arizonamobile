@@ -11,7 +11,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
-/* loaded from: classes3.dex */
 public class NetworkCache {
     private final LottieNetworkCacheProvider cacheProvider;
 
@@ -32,8 +31,7 @@ public class NetworkCache {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Pair<FileExtension, InputStream> fetch(String str) {
+    Pair<FileExtension, InputStream> fetch(String str) {
         FileExtension fileExtension;
         try {
             File cachedFile = getCachedFile(str);
@@ -55,8 +53,7 @@ public class NetworkCache {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public File writeTempCacheFile(String str, InputStream inputStream, FileExtension fileExtension) throws IOException {
+    File writeTempCacheFile(String str, InputStream inputStream, FileExtension fileExtension) throws IOException {
         File file = new File(parentDir(), filenameForUrl(str, fileExtension, true));
         try {
             FileOutputStream fileOutputStream = new FileOutputStream(file);
@@ -76,8 +73,7 @@ public class NetworkCache {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void renameTempFile(String str, FileExtension fileExtension) {
+    void renameTempFile(String str, FileExtension fileExtension) {
         File file = new File(parentDir(), filenameForUrl(str, fileExtension, true));
         File file2 = new File(file.getAbsolutePath().replace(".temp", ""));
         boolean renameTo = file.renameTo(file2);

@@ -7,129 +7,123 @@ import java.util.Objects;
 import java.util.Set;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public abstract class AbstractValueGraph<N, V> extends AbstractBaseGraph<N> implements ValueGraph<N, V> {
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.graph.AbstractBaseGraph, com.google.common.graph.BaseGraph
-    public /* bridge */ /* synthetic */ int degree(Object node) {
+    @Override
+    public int degree(Object node) {
         return super.degree(node);
     }
 
-    @Override // com.google.common.graph.AbstractBaseGraph, com.google.common.graph.BaseGraph
-    public /* bridge */ /* synthetic */ Set edges() {
+    @Override
+    public Set edges() {
         return super.edges();
     }
 
-    @Override // com.google.common.graph.AbstractBaseGraph, com.google.common.graph.BaseGraph
-    public /* bridge */ /* synthetic */ boolean hasEdgeConnecting(EndpointPair endpoints) {
+    @Override
+    public boolean hasEdgeConnecting(EndpointPair endpoints) {
         return super.hasEdgeConnecting(endpoints);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.graph.AbstractBaseGraph, com.google.common.graph.BaseGraph
-    public /* bridge */ /* synthetic */ boolean hasEdgeConnecting(Object nodeU, Object nodeV) {
+    @Override
+    public boolean hasEdgeConnecting(Object nodeU, Object nodeV) {
         return super.hasEdgeConnecting(nodeU, nodeV);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.graph.AbstractBaseGraph, com.google.common.graph.BaseGraph
-    public /* bridge */ /* synthetic */ int inDegree(Object node) {
+    @Override
+    public int inDegree(Object node) {
         return super.inDegree(node);
     }
 
-    @Override // com.google.common.graph.AbstractBaseGraph, com.google.common.graph.BaseGraph
-    public /* bridge */ /* synthetic */ ElementOrder incidentEdgeOrder() {
+    @Override
+    public ElementOrder incidentEdgeOrder() {
         return super.incidentEdgeOrder();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.graph.AbstractBaseGraph, com.google.common.graph.BaseGraph
-    public /* bridge */ /* synthetic */ Set incidentEdges(Object node) {
+    @Override
+    public Set incidentEdges(Object node) {
         return super.incidentEdges(node);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.graph.AbstractBaseGraph, com.google.common.graph.BaseGraph
-    public /* bridge */ /* synthetic */ int outDegree(Object node) {
+    @Override
+    public int outDegree(Object node) {
         return super.outDegree(node);
     }
 
-    @Override // com.google.common.graph.ValueGraph
+    @Override
     public Graph<N> asGraph() {
-        return new AbstractGraph<N>() { // from class: com.google.common.graph.AbstractValueGraph.1
-            @Override // com.google.common.graph.BaseGraph, com.google.common.graph.PredecessorsFunction, com.google.common.graph.Graph
-            public /* bridge */ /* synthetic */ Iterable predecessors(Object node) {
+        return new AbstractGraph<N>() {
+            @Override
+            public Iterable predecessors(Object node) {
                 return predecessors((AnonymousClass1) node);
             }
 
-            @Override // com.google.common.graph.BaseGraph, com.google.common.graph.SuccessorsFunction, com.google.common.graph.Graph
-            public /* bridge */ /* synthetic */ Iterable successors(Object node) {
+            @Override
+            public Iterable successors(Object node) {
                 return successors((AnonymousClass1) node);
             }
 
-            @Override // com.google.common.graph.BaseGraph, com.google.common.graph.Graph
+            @Override
             public Set<N> nodes() {
                 return AbstractValueGraph.this.nodes();
             }
 
-            @Override // com.google.common.graph.AbstractGraph, com.google.common.graph.AbstractBaseGraph, com.google.common.graph.BaseGraph
+            @Override
             public Set<EndpointPair<N>> edges() {
                 return AbstractValueGraph.this.edges();
             }
 
-            @Override // com.google.common.graph.BaseGraph, com.google.common.graph.Graph
+            @Override
             public boolean isDirected() {
                 return AbstractValueGraph.this.isDirected();
             }
 
-            @Override // com.google.common.graph.BaseGraph, com.google.common.graph.Graph
+            @Override
             public boolean allowsSelfLoops() {
                 return AbstractValueGraph.this.allowsSelfLoops();
             }
 
-            @Override // com.google.common.graph.BaseGraph, com.google.common.graph.Graph
+            @Override
             public ElementOrder<N> nodeOrder() {
                 return AbstractValueGraph.this.nodeOrder();
             }
 
-            @Override // com.google.common.graph.AbstractGraph, com.google.common.graph.AbstractBaseGraph, com.google.common.graph.BaseGraph
+            @Override
             public ElementOrder<N> incidentEdgeOrder() {
                 return AbstractValueGraph.this.incidentEdgeOrder();
             }
 
-            @Override // com.google.common.graph.BaseGraph, com.google.common.graph.Graph
+            @Override
             public Set<N> adjacentNodes(N node) {
                 return AbstractValueGraph.this.adjacentNodes(node);
             }
 
-            @Override // com.google.common.graph.BaseGraph, com.google.common.graph.PredecessorsFunction, com.google.common.graph.Graph
+            @Override
             public Set<N> predecessors(N node) {
                 return AbstractValueGraph.this.predecessors((Object) node);
             }
 
-            @Override // com.google.common.graph.BaseGraph, com.google.common.graph.SuccessorsFunction, com.google.common.graph.Graph
+            @Override
             public Set<N> successors(N node) {
                 return AbstractValueGraph.this.successors((Object) node);
             }
 
-            @Override // com.google.common.graph.AbstractGraph, com.google.common.graph.AbstractBaseGraph, com.google.common.graph.BaseGraph
+            @Override
             public int degree(N node) {
                 return AbstractValueGraph.this.degree(node);
             }
 
-            @Override // com.google.common.graph.AbstractGraph, com.google.common.graph.AbstractBaseGraph, com.google.common.graph.BaseGraph
+            @Override
             public int inDegree(N node) {
                 return AbstractValueGraph.this.inDegree(node);
             }
 
-            @Override // com.google.common.graph.AbstractGraph, com.google.common.graph.AbstractBaseGraph, com.google.common.graph.BaseGraph
+            @Override
             public int outDegree(N node) {
                 return AbstractValueGraph.this.outDegree(node);
             }
         };
     }
 
-    @Override // com.google.common.graph.ValueGraph
+    @Override
     public final boolean equals(@CheckForNull Object obj) {
         if (obj == this) {
             return true;
@@ -141,7 +135,7 @@ public abstract class AbstractValueGraph<N, V> extends AbstractBaseGraph<N> impl
         return false;
     }
 
-    @Override // com.google.common.graph.ValueGraph
+    @Override
     public final int hashCode() {
         return edgeValueMap(this).hashCode();
     }
@@ -151,8 +145,8 @@ public abstract class AbstractValueGraph<N, V> extends AbstractBaseGraph<N> impl
     }
 
     private static <N, V> Map<EndpointPair<N>, V> edgeValueMap(final ValueGraph<N, V> graph) {
-        return Maps.asMap(graph.edges(), new Function() { // from class: com.google.common.graph.AbstractValueGraph$$ExternalSyntheticLambda0
-            @Override // com.google.common.base.Function
+        return Maps.asMap(graph.edges(), new Function() {
+            @Override
             public final Object apply(Object obj) {
                 Object requireNonNull;
                 requireNonNull = Objects.requireNonNull(ValueGraph.this.edgeValueOrDefault(r1.nodeU(), ((EndpointPair) obj).nodeV(), null));

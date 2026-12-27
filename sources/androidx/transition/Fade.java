@@ -11,14 +11,13 @@ import android.view.View;
 import android.view.ViewGroup;
 import androidx.core.content.res.TypedArrayUtils;
 import androidx.transition.Transition;
-/* loaded from: classes3.dex */
 public class Fade extends Visibility {
     public static final int IN = 1;
     private static final String LOG_TAG = "Fade";
     public static final int OUT = 2;
     private static final String PROPNAME_TRANSITION_ALPHA = "android:fade:transitionAlpha";
 
-    @Override // androidx.transition.Transition
+    @Override
     public boolean isSeekingSupported() {
         return true;
     }
@@ -37,7 +36,7 @@ public class Fade extends Visibility {
         obtainStyledAttributes.recycle();
     }
 
-    @Override // androidx.transition.Visibility, androidx.transition.Transition
+    @Override
     public void captureStartValues(TransitionValues transitionValues) {
         super.captureStartValues(transitionValues);
         Float f = (Float) transitionValues.view.getTag(R.id.transition_pause_alpha);
@@ -63,13 +62,13 @@ public class Fade extends Visibility {
         return ofFloat;
     }
 
-    @Override // androidx.transition.Visibility
+    @Override
     public Animator onAppear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
         ViewUtils.saveNonTransitionAlpha(view);
         return createAnimation(view, getStartAlpha(transitionValues, 0.0f), 1.0f);
     }
 
-    @Override // androidx.transition.Visibility
+    @Override
     public Animator onDisappear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
         ViewUtils.saveNonTransitionAlpha(view);
         Animator createAnimation = createAnimation(view, getStartAlpha(transitionValues, 1.0f), 0.0f);
@@ -84,25 +83,23 @@ public class Fade extends Visibility {
         return (transitionValues == null || (f2 = (Float) transitionValues.values.get(PROPNAME_TRANSITION_ALPHA)) == null) ? f : f2.floatValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static class FadeAnimatorListener extends AnimatorListenerAdapter implements Transition.TransitionListener {
+    private static class FadeAnimatorListener extends AnimatorListenerAdapter implements Transition.TransitionListener {
         private boolean mLayerTypeChanged = false;
         private final View mView;
 
-        @Override // androidx.transition.Transition.TransitionListener
+        @Override
         public void onTransitionCancel(Transition transition) {
         }
 
-        @Override // androidx.transition.Transition.TransitionListener
+        @Override
         public void onTransitionEnd(Transition transition) {
         }
 
-        @Override // androidx.transition.Transition.TransitionListener
+        @Override
         public void onTransitionStart(Transition transition) {
         }
 
-        @Override // androidx.transition.Transition.TransitionListener
+        @Override
         public void onTransitionStart(Transition transition, boolean z) {
         }
 
@@ -110,7 +107,7 @@ public class Fade extends Visibility {
             this.mView = view;
         }
 
-        @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        @Override
         public void onAnimationStart(Animator animator) {
             if (this.mView.hasOverlappingRendering() && this.mView.getLayerType() == 0) {
                 this.mLayerTypeChanged = true;
@@ -118,12 +115,12 @@ public class Fade extends Visibility {
             }
         }
 
-        @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        @Override
         public void onAnimationEnd(Animator animator) {
             onAnimationEnd(animator, false);
         }
 
-        @Override // android.animation.Animator.AnimatorListener
+        @Override
         public void onAnimationEnd(Animator animator, boolean z) {
             if (this.mLayerTypeChanged) {
                 this.mView.setLayerType(0, null);
@@ -135,17 +132,17 @@ public class Fade extends Visibility {
             ViewUtils.clearNonTransitionAlpha(this.mView);
         }
 
-        @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        @Override
         public void onAnimationCancel(Animator animator) {
             ViewUtils.setTransitionAlpha(this.mView, 1.0f);
         }
 
-        @Override // androidx.transition.Transition.TransitionListener
+        @Override
         public void onTransitionPause(Transition transition) {
             this.mView.setTag(R.id.transition_pause_alpha, Float.valueOf(this.mView.getVisibility() == 0 ? ViewUtils.getTransitionAlpha(this.mView) : 0.0f));
         }
 
-        @Override // androidx.transition.Transition.TransitionListener
+        @Override
         public void onTransitionResume(Transition transition) {
             this.mView.setTag(R.id.transition_pause_alpha, null);
         }

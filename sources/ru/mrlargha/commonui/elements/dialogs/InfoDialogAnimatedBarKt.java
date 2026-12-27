@@ -11,9 +11,7 @@ import kotlin.text.MatchResult;
 import kotlin.text.Regex;
 import kotlin.text.RegexOption;
 import kotlin.text.StringsKt;
-/* compiled from: InfoDialogAnimatedBar.kt */
 @Metadata(d1 = {"\u0000\u0016\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\u001a\u0010\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\u0000\"\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000\"\u000e\u0010\u0006\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000\"\u000e\u0010\u0007\u001a\u00020\u0003X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010\b\u001a\u00020\u0003X\u0082T¢\u0006\u0002\n\u0000¨\u0006\t"}, d2 = {"parseInfoDialogAnimatedBar", "Lru/mrlargha/commonui/elements/dialogs/InfoDialogAnimatedBarContent;", "source", "", "INFO_DIALOG_ANIMATED_BAR_REGEX", "Lkotlin/text/Regex;", "INFO_DIALOG_ANIMATED_BAR_PARAM_REGEX", "PARAM_LABEL", "PARAM_DURATION", "CommonUI"}, k = 2, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class InfoDialogAnimatedBarKt {
     private static final String PARAM_DURATION = "duration";
     private static final String PARAM_LABEL = "label";

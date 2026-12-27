@@ -22,9 +22,7 @@ import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function3;
-/* compiled from: WindowInsetsConnection.android.kt */
 @Metadata(d1 = {"\u0000,\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0007\n\u0002\b\u0004\n\u0002\u0010\u0006\n\u0002\b\u0006\u001a\f\u0010\u0000\u001a\u00020\u0001*\u00020\u0001H\u0007\u001a\u001f\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u0007H\u0001¢\u0006\u0004\b\b\u0010\t\"\u000e\u0010\n\u001a\u00020\u000bX\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010\f\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000\"\u000e\u0010\r\u001a\u00020\u000bX\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010\u000e\u001a\u00020\u000bX\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010\u000f\u001a\u00020\u0010X\u0082\u0004¢\u0006\u0002\n\u0000\"\u000e\u0010\u0011\u001a\u00020\u0010X\u0082\u0004¢\u0006\u0002\n\u0000\"\u000e\u0010\u0012\u001a\u00020\u000bX\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010\u0013\u001a\u00020\u000bX\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010\u0014\u001a\u00020\u000bX\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010\u0015\u001a\u00020\u000bX\u0082T¢\u0006\u0002\n\u0000¨\u0006\u0016"}, d2 = {"imeNestedScroll", "Landroidx/compose/ui/Modifier;", "rememberWindowInsetsConnection", "Landroidx/compose/ui/input/nestedscroll/NestedScrollConnection;", "windowInsets", "Landroidx/compose/foundation/layout/AndroidWindowInsets;", "side", "Landroidx/compose/foundation/layout/WindowInsetsSides;", "rememberWindowInsetsConnection-VRgvIgI", "(Landroidx/compose/foundation/layout/AndroidWindowInsets;ILandroidx/compose/runtime/Composer;I)Landroidx/compose/ui/input/nestedscroll/NestedScrollConnection;", "Inflection", "", "PlatformFlingScrollFriction", "GravityEarth", "InchesPerMeter", "DecelerationRate", "", "DecelMinusOne", "StartTension", "EndTension", "P1", "P2", "foundation-layout"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class WindowInsetsConnection_androidKt {
     private static final double DecelMinusOne;
     private static final double DecelerationRate;
@@ -37,15 +35,15 @@ public final class WindowInsetsConnection_androidKt {
     private static final float PlatformFlingScrollFriction = ViewConfiguration.getScrollFriction();
     private static final float StartTension = 0.5f;
 
-    public static final /* synthetic */ double access$getDecelMinusOne$p() {
+    public static final double access$getDecelMinusOne$p() {
         return DecelMinusOne;
     }
 
-    public static final /* synthetic */ double access$getDecelerationRate$p() {
+    public static final double access$getDecelerationRate$p() {
         return DecelerationRate;
     }
 
-    public static final /* synthetic */ float access$getPlatformFlingScrollFriction$p() {
+    public static final float access$getPlatformFlingScrollFriction$p() {
         return PlatformFlingScrollFriction;
     }
 
@@ -53,26 +51,25 @@ public final class WindowInsetsConnection_androidKt {
         if (Build.VERSION.SDK_INT < 30) {
             return modifier;
         }
-        return ComposedModifierKt.composed(modifier, InspectableValueKt.isDebugInspectorInfoEnabled() ? new Function1<InspectorInfo, Unit>() { // from class: androidx.compose.foundation.layout.WindowInsetsConnection_androidKt$imeNestedScroll$$inlined$debugInspectorInfo$1
-            @Override // kotlin.jvm.functions.Function1
-            public /* bridge */ /* synthetic */ Unit invoke(InspectorInfo inspectorInfo) {
+        return ComposedModifierKt.composed(modifier, InspectableValueKt.isDebugInspectorInfoEnabled() ? new Function1<InspectorInfo, Unit>() {
+            @Override
+            public Unit invoke(InspectorInfo inspectorInfo) {
                 invoke2(inspectorInfo);
                 return Unit.INSTANCE;
             }
 
-            /* renamed from: invoke  reason: avoid collision after fix types in other method */
             public final void invoke2(InspectorInfo inspectorInfo) {
                 inspectorInfo.setName("imeNestedScroll");
             }
-        } : InspectableValueKt.getNoInspectorInfo(), new Function3() { // from class: androidx.compose.foundation.layout.WindowInsetsConnection_androidKt$$ExternalSyntheticLambda1
-            @Override // kotlin.jvm.functions.Function3
+        } : InspectableValueKt.getNoInspectorInfo(), new Function3() {
+            @Override
             public final Object invoke(Object obj, Object obj2, Object obj3) {
                 return WindowInsetsConnection_androidKt.imeNestedScroll$lambda$1((Modifier) obj, (Composer) obj2, ((Integer) obj3).intValue());
             }
         });
     }
 
-    public static final Modifier imeNestedScroll$lambda$1(Modifier modifier, Composer composer, int i) {
+    static final Modifier imeNestedScroll$lambda$1(Modifier modifier, Composer composer, int i) {
         composer.startReplaceGroup(-369978792);
         ComposerKt.sourceInformation(composer, "C78@3217L9,77@3150L137:WindowInsetsConnection.android.kt#2w3rfo");
         if (ComposerKt.isTraceInProgress()) {
@@ -86,7 +83,6 @@ public final class WindowInsetsConnection_androidKt {
         return nestedScroll$default;
     }
 
-    /* renamed from: rememberWindowInsetsConnection-VRgvIgI */
     public static final NestedScrollConnection m1142rememberWindowInsetsConnectionVRgvIgI(AndroidWindowInsets androidWindowInsets, int i, Composer composer, int i2) {
         composer.startReplaceGroup(-1011341039);
         ComposerKt.sourceInformation(composer, "C(rememberWindowInsetsConnection)N(windowInsets,side:c#foundation.layout.WindowInsetsSides)109@4560L7,111@4673L7,112@4712L7,114@4749L157,117@4940L38,117@4911L67:WindowInsetsConnection.android.kt#2w3rfo");
@@ -126,8 +122,8 @@ public final class WindowInsetsConnection_androidKt {
         boolean changedInstance = composer.changedInstance(windowInsetsNestedScrollConnection);
         Object rememberedValue2 = composer.rememberedValue();
         if (changedInstance || rememberedValue2 == Composer.Companion.getEmpty()) {
-            rememberedValue2 = new Function1() { // from class: androidx.compose.foundation.layout.WindowInsetsConnection_androidKt$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function1
+            rememberedValue2 = new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     DisposableEffectResult rememberWindowInsetsConnection_VRgvIgI$lambda$1$0;
                     rememberWindowInsetsConnection_VRgvIgI$lambda$1$0 = WindowInsetsConnection_androidKt.rememberWindowInsetsConnection_VRgvIgI$lambda$1$0(WindowInsetsNestedScrollConnection.this, (DisposableEffectScope) obj);
@@ -152,8 +148,8 @@ public final class WindowInsetsConnection_androidKt {
     }
 
     public static final DisposableEffectResult rememberWindowInsetsConnection_VRgvIgI$lambda$1$0(final WindowInsetsNestedScrollConnection windowInsetsNestedScrollConnection, DisposableEffectScope disposableEffectScope) {
-        return new DisposableEffectResult() { // from class: androidx.compose.foundation.layout.WindowInsetsConnection_androidKt$rememberWindowInsetsConnection_VRgvIgI$lambda$1$0$$inlined$onDispose$1
-            @Override // androidx.compose.runtime.DisposableEffectResult
+        return new DisposableEffectResult() {
+            @Override
             public void dispose() {
                 WindowInsetsNestedScrollConnection.this.dispose();
             }

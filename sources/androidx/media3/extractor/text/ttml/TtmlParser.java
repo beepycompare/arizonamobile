@@ -1,14 +1,11 @@
 package androidx.media3.extractor.text.ttml;
 
 import android.text.Layout;
-import androidx.appcompat.app.AppCompatDelegate;
 import androidx.media3.common.C;
-import androidx.media3.common.util.ColorParser;
 import androidx.media3.common.util.Consumer;
 import androidx.media3.common.util.Log;
 import androidx.media3.common.util.Util;
 import androidx.media3.common.util.XmlPullParserUtil;
-import androidx.media3.exoplayer.upstream.CmcdData;
 import androidx.media3.extractor.text.CuesWithTiming;
 import androidx.media3.extractor.text.LegacySubtitleUtil;
 import androidx.media3.extractor.text.Subtitle;
@@ -16,7 +13,6 @@ import androidx.media3.extractor.text.SubtitleDecoderException;
 import androidx.media3.extractor.text.SubtitleParser;
 import com.google.common.base.Ascii;
 import com.google.common.base.Preconditions;
-import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.util.ArrayDeque;
@@ -27,7 +23,6 @@ import java.util.regex.Pattern;
 import org.xmlpull.v1.XmlPullParser;
 import org.xmlpull.v1.XmlPullParserException;
 import org.xmlpull.v1.XmlPullParserFactory;
-/* loaded from: classes3.dex */
 public final class TtmlParser implements SubtitleParser {
     private static final String ATTR_BEGIN = "begin";
     private static final String ATTR_DURATION = "dur";
@@ -50,7 +45,7 @@ public final class TtmlParser implements SubtitleParser {
     private static final Pattern CELL_RESOLUTION = Pattern.compile("^(\\d+) (\\d+)$");
     private static final FrameAndTickRate DEFAULT_FRAME_AND_TICK_RATE = new FrameAndTickRate(30.0f, 1, 1);
 
-    @Override // androidx.media3.extractor.text.SubtitleParser
+    @Override
     public int getCueReplacementBehavior() {
         return 1;
     }
@@ -65,12 +60,12 @@ public final class TtmlParser implements SubtitleParser {
         }
     }
 
-    @Override // androidx.media3.extractor.text.SubtitleParser
+    @Override
     public void parse(byte[] bArr, int i, int i2, SubtitleParser.OutputOptions outputOptions, Consumer<CuesWithTiming> consumer) {
         LegacySubtitleUtil.toCuesWithTiming(parseToLegacySubtitle(bArr, i, i2), outputOptions, consumer);
     }
 
-    @Override // androidx.media3.extractor.text.SubtitleParser
+    @Override
     public Subtitle parseToLegacySubtitle(byte[] bArr, int i, int i2) {
         try {
             XmlPullParser newPullParser = this.xmlParserFactory.newPullParser();
@@ -251,178 +246,16 @@ public final class TtmlParser implements SubtitleParser {
         } while (!XmlPullParserUtil.isEndTag(xmlPullParser, TtmlNode.TAG_METADATA));
     }
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    /* JADX WARN: Code restructure failed: missing block: B:84:0x0227, code lost:
-        if (r0.equals("tb") == false) goto L55;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:72:0x01f7  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private static TtmlRegion parseRegionAttributes(XmlPullParser xmlPullParser, int i, TtsExtent ttsExtent, Map<String, TtmlStyle> map) {
-        float f;
-        float f2;
-        float f3;
-        float f4;
-        float f5;
-        int i2;
-        int i3;
-        float f6;
-        String attributeValue;
-        int i4;
-        float f7;
-        float parseFloat;
-        String attributeValue2;
-        TtmlStyle ttmlStyle;
-        String attributeValue3;
-        TtmlStyle ttmlStyle2;
-        String attributeValue4 = XmlPullParserUtil.getAttributeValue(xmlPullParser, TtmlNode.ATTR_ID);
-        if (attributeValue4 == null) {
-            return null;
-        }
-        String attributeValue5 = XmlPullParserUtil.getAttributeValue(xmlPullParser, "origin");
-        if (attributeValue5 == null && (attributeValue3 = XmlPullParserUtil.getAttributeValue(xmlPullParser, "style")) != null && (ttmlStyle2 = map.get(attributeValue3)) != null) {
-            attributeValue5 = ttmlStyle2.getOrigin();
-        }
-        int i5 = 2;
-        if (attributeValue5 != null) {
-            Matcher matcher = PERCENTAGE_COORDINATES.matcher(attributeValue5);
-            Matcher matcher2 = PIXEL_COORDINATES.matcher(attributeValue5);
-            if (matcher.matches()) {
-                try {
-                    f2 = Float.parseFloat((String) Preconditions.checkNotNull(matcher.group(1))) / 100.0f;
-                    f = Float.parseFloat((String) Preconditions.checkNotNull(matcher.group(2))) / 100.0f;
-                } catch (NumberFormatException unused) {
-                    Log.w(TAG, "Ignoring region with malformed origin: " + attributeValue5);
-                    return null;
-                }
-            } else if (!matcher2.matches()) {
-                Log.w(TAG, "Ignoring region with unsupported origin: " + attributeValue5);
-                return null;
-            } else if (ttsExtent == null) {
-                Log.w(TAG, "Ignoring region with missing tts:extent: " + attributeValue5);
-                return null;
-            } else {
-                try {
-                    int parseInt = Integer.parseInt((String) Preconditions.checkNotNull(matcher2.group(1)));
-                    float f8 = parseInt / ttsExtent.width;
-                    float parseInt2 = Integer.parseInt((String) Preconditions.checkNotNull(matcher2.group(2))) / ttsExtent.height;
-                    f2 = f8;
-                    f = parseInt2;
-                } catch (NumberFormatException unused2) {
-                    Log.w(TAG, "Ignoring region with malformed origin: " + attributeValue5);
-                    return null;
-                }
-            }
-        } else {
-            f = 0.0f;
-            f2 = 0.0f;
-        }
-        String attributeValue6 = XmlPullParserUtil.getAttributeValue(xmlPullParser, TtmlNode.ATTR_TTS_EXTENT);
-        if (attributeValue6 == null && (attributeValue2 = XmlPullParserUtil.getAttributeValue(xmlPullParser, "style")) != null && (ttmlStyle = map.get(attributeValue2)) != null) {
-            attributeValue6 = ttmlStyle.getExtent();
-        }
-        if (attributeValue6 != null) {
-            Matcher matcher3 = PERCENTAGE_COORDINATES.matcher(attributeValue6);
-            Matcher matcher4 = PIXEL_COORDINATES.matcher(attributeValue6);
-            f3 = 1.0f;
-            if (matcher3.matches()) {
-                try {
-                    f4 = Float.parseFloat((String) Preconditions.checkNotNull(matcher3.group(1))) / 100.0f;
-                    parseFloat = Float.parseFloat((String) Preconditions.checkNotNull(matcher3.group(2))) / 100.0f;
-                } catch (NumberFormatException unused3) {
-                    Log.w(TAG, "Ignoring region with malformed extent: " + attributeValue5);
-                    return null;
-                }
-            } else if (!matcher4.matches()) {
-                Log.w(TAG, "Ignoring region with unsupported extent: " + attributeValue5);
-                return null;
-            } else if (ttsExtent == null) {
-                Log.w(TAG, "Ignoring region with missing tts:extent: " + attributeValue5);
-                return null;
-            } else {
-                try {
-                    int parseInt3 = Integer.parseInt((String) Preconditions.checkNotNull(matcher4.group(1)));
-                    float f9 = parseInt3 / ttsExtent.width;
-                    parseFloat = Integer.parseInt((String) Preconditions.checkNotNull(matcher4.group(2))) / ttsExtent.height;
-                    f4 = f9;
-                } catch (NumberFormatException unused4) {
-                    Log.w(TAG, "Ignoring region with malformed extent: " + attributeValue5);
-                    return null;
-                }
-            }
-            f5 = parseFloat;
-        } else {
-            f3 = 1.0f;
-            f4 = 1.0f;
-            f5 = 1.0f;
-        }
-        String attributeValue7 = XmlPullParserUtil.getAttributeValue(xmlPullParser, TtmlNode.ATTR_TTS_DISPLAY_ALIGN);
-        int i6 = 0;
-        if (attributeValue7 != null) {
-            String lowerCase = Ascii.toLowerCase(attributeValue7);
-            lowerCase.hashCode();
-            if (lowerCase.equals(TtmlNode.CENTER)) {
-                f7 = f + (f5 / 2.0f);
-                i2 = i;
-                i3 = 2;
-                i5 = 1;
-            } else if (lowerCase.equals(TtmlNode.ANNOTATION_POSITION_AFTER)) {
-                f7 = f + f5;
-                i2 = i;
-                i3 = 2;
-            }
-            f6 = f7;
-            float f10 = f3 / i2;
-            attributeValue = XmlPullParserUtil.getAttributeValue(xmlPullParser, TtmlNode.ATTR_TTS_WRITING_MODE);
-            if (attributeValue != null) {
-                String lowerCase2 = Ascii.toLowerCase(attributeValue);
-                lowerCase2.hashCode();
-                switch (lowerCase2.hashCode()) {
-                    case 3694:
-                        break;
-                    case 3553396:
-                        if (lowerCase2.equals(TtmlNode.VERTICAL_LR)) {
-                            i6 = 1;
-                            break;
-                        }
-                        i6 = -1;
-                        break;
-                    case 3553576:
-                        if (lowerCase2.equals(TtmlNode.VERTICAL_RL)) {
-                            i6 = i3;
-                            break;
-                        }
-                        i6 = -1;
-                        break;
-                    default:
-                        i6 = -1;
-                        break;
-                }
-                switch (i6) {
-                    case 0:
-                    case 1:
-                        i4 = i3;
-                        break;
-                    case 2:
-                        i4 = 1;
-                        break;
-                }
-                return new TtmlRegion(attributeValue4, f2, f6, 0, i5, f4, f5, 1, f10, i4);
-            }
-            i4 = Integer.MIN_VALUE;
-            return new TtmlRegion(attributeValue4, f2, f6, 0, i5, f4, f5, 1, f10, i4);
-        }
-        i2 = i;
-        i3 = 2;
-        f6 = f;
-        i5 = 0;
-        float f102 = f3 / i2;
-        attributeValue = XmlPullParserUtil.getAttributeValue(xmlPullParser, TtmlNode.ATTR_TTS_WRITING_MODE);
-        if (attributeValue != null) {
-        }
-        i4 = Integer.MIN_VALUE;
-        return new TtmlRegion(attributeValue4, f2, f6, 0, i5, f4, f5, 1, f102, i4);
+    private static androidx.media3.extractor.text.ttml.TtmlRegion parseRegionAttributes(org.xmlpull.v1.XmlPullParser r17, int r18, androidx.media3.extractor.text.ttml.TtmlParser.TtsExtent r19, java.util.Map<java.lang.String, androidx.media3.extractor.text.ttml.TtmlStyle> r20) {
+        /*
+            Method dump skipped, instructions count: 600
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.extractor.text.ttml.TtmlParser.parseRegionAttributes(org.xmlpull.v1.XmlPullParser, int, androidx.media3.extractor.text.ttml.TtmlParser$TtsExtent, java.util.Map):androidx.media3.extractor.text.ttml.TtmlRegion");
     }
 
     private static String[] parseStyleIds(String str) {
@@ -430,339 +263,16 @@ public final class TtmlParser implements SubtitleParser {
         return trim.isEmpty() ? new String[0] : Util.split(trim, "\\s+");
     }
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    /* JADX WARN: Code restructure failed: missing block: B:110:0x01ff, code lost:
-        if (r3.equals("text") == false) goto L49;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private static TtmlStyle parseStyleAttributes(XmlPullParser xmlPullParser, TtmlStyle ttmlStyle) {
-        char c;
-        int attributeCount = xmlPullParser.getAttributeCount();
-        for (int i = 0; i < attributeCount; i++) {
-            String attributeValue = xmlPullParser.getAttributeValue(i);
-            String attributeName = xmlPullParser.getAttributeName(i);
-            attributeName.hashCode();
-            char c2 = 5;
-            char c3 = 65535;
-            switch (attributeName.hashCode()) {
-                case -1550943582:
-                    if (attributeName.equals(TtmlNode.ATTR_TTS_FONT_STYLE)) {
-                        c = 0;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case -1289044182:
-                    if (attributeName.equals(TtmlNode.ATTR_TTS_EXTENT)) {
-                        c = 1;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case -1224696685:
-                    if (attributeName.equals(TtmlNode.ATTR_TTS_FONT_FAMILY)) {
-                        c = 2;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case -1065511464:
-                    if (attributeName.equals(TtmlNode.ATTR_TTS_TEXT_ALIGN)) {
-                        c = 3;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case -1008619738:
-                    if (attributeName.equals("origin")) {
-                        c = 4;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case -879295043:
-                    if (attributeName.equals(TtmlNode.ATTR_TTS_TEXT_DECORATION)) {
-                        c = 5;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case -734428249:
-                    if (attributeName.equals(TtmlNode.ATTR_TTS_FONT_WEIGHT)) {
-                        c = 6;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case 3355:
-                    if (attributeName.equals(TtmlNode.ATTR_ID)) {
-                        c = 7;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case 3511770:
-                    if (attributeName.equals(TtmlNode.ATTR_TTS_RUBY)) {
-                        c = '\b';
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case 94842723:
-                    if (attributeName.equals("color")) {
-                        c = '\t';
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case 109403361:
-                    if (attributeName.equals(TtmlNode.ATTR_TTS_SHEAR)) {
-                        c = '\n';
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case 110138194:
-                    if (attributeName.equals(TtmlNode.ATTR_TTS_TEXT_COMBINE)) {
-                        c = 11;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case 365601008:
-                    if (attributeName.equals(TtmlNode.ATTR_TTS_FONT_SIZE)) {
-                        c = '\f';
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case 921125321:
-                    if (attributeName.equals(TtmlNode.ATTR_TTS_TEXT_EMPHASIS)) {
-                        c = '\r';
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case 1115953443:
-                    if (attributeName.equals(TtmlNode.ATTR_TTS_RUBY_POSITION)) {
-                        c = 14;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case 1287124693:
-                    if (attributeName.equals(TtmlNode.ATTR_TTS_BACKGROUND_COLOR)) {
-                        c = 15;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case 1754920356:
-                    if (attributeName.equals(TtmlNode.ATTR_EBUTTS_MULTI_ROW_ALIGN)) {
-                        c = 16;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                default:
-                    c = 65535;
-                    break;
-            }
-            switch (c) {
-                case 0:
-                    ttmlStyle = createIfNull(ttmlStyle).setItalic(TtmlNode.ITALIC.equalsIgnoreCase(attributeValue));
-                    break;
-                case 1:
-                    ttmlStyle = createIfNull(ttmlStyle).setExtent(attributeValue);
-                    break;
-                case 2:
-                    ttmlStyle = createIfNull(ttmlStyle).setFontFamily(attributeValue);
-                    break;
-                case 3:
-                    ttmlStyle = createIfNull(ttmlStyle).setTextAlign(parseAlignment(attributeValue));
-                    break;
-                case 4:
-                    ttmlStyle = createIfNull(ttmlStyle).setOrigin(attributeValue);
-                    break;
-                case 5:
-                    String lowerCase = Ascii.toLowerCase(attributeValue);
-                    lowerCase.hashCode();
-                    switch (lowerCase.hashCode()) {
-                        case -1461280213:
-                            if (lowerCase.equals(TtmlNode.NO_UNDERLINE)) {
-                                c3 = 0;
-                                break;
-                            }
-                            break;
-                        case -1026963764:
-                            if (lowerCase.equals(TtmlNode.UNDERLINE)) {
-                                c3 = 1;
-                                break;
-                            }
-                            break;
-                        case 913457136:
-                            if (lowerCase.equals(TtmlNode.NO_LINETHROUGH)) {
-                                c3 = 2;
-                                break;
-                            }
-                            break;
-                        case 1679736913:
-                            if (lowerCase.equals(TtmlNode.LINETHROUGH)) {
-                                c3 = 3;
-                                break;
-                            }
-                            break;
-                    }
-                    switch (c3) {
-                        case 0:
-                            ttmlStyle = createIfNull(ttmlStyle).setUnderline(false);
-                            continue;
-                        case 1:
-                            ttmlStyle = createIfNull(ttmlStyle).setUnderline(true);
-                            continue;
-                        case 2:
-                            ttmlStyle = createIfNull(ttmlStyle).setLinethrough(false);
-                            continue;
-                        case 3:
-                            ttmlStyle = createIfNull(ttmlStyle).setLinethrough(true);
-                            continue;
-                    }
-                case 6:
-                    ttmlStyle = createIfNull(ttmlStyle).setBold(TtmlNode.BOLD.equalsIgnoreCase(attributeValue));
-                    break;
-                case 7:
-                    if ("style".equals(xmlPullParser.getName())) {
-                        ttmlStyle = createIfNull(ttmlStyle).setId(attributeValue);
-                        break;
-                    } else {
-                        break;
-                    }
-                case '\b':
-                    String lowerCase2 = Ascii.toLowerCase(attributeValue);
-                    lowerCase2.hashCode();
-                    switch (lowerCase2.hashCode()) {
-                        case -618561360:
-                            if (lowerCase2.equals(TtmlNode.RUBY_BASE_CONTAINER)) {
-                                c2 = 0;
-                                break;
-                            }
-                            c2 = 65535;
-                            break;
-                        case -410956671:
-                            if (lowerCase2.equals(TtmlNode.RUBY_CONTAINER)) {
-                                c2 = 1;
-                                break;
-                            }
-                            c2 = 65535;
-                            break;
-                        case -250518009:
-                            if (lowerCase2.equals(TtmlNode.RUBY_DELIMITER)) {
-                                c2 = 2;
-                                break;
-                            }
-                            c2 = 65535;
-                            break;
-                        case -136074796:
-                            if (lowerCase2.equals(TtmlNode.RUBY_TEXT_CONTAINER)) {
-                                c2 = 3;
-                                break;
-                            }
-                            c2 = 65535;
-                            break;
-                        case 3016401:
-                            if (lowerCase2.equals(TtmlNode.RUBY_BASE)) {
-                                c2 = 4;
-                                break;
-                            }
-                            c2 = 65535;
-                            break;
-                        case 3556653:
-                            break;
-                        default:
-                            c2 = 65535;
-                            break;
-                    }
-                    switch (c2) {
-                        case 0:
-                        case 4:
-                            ttmlStyle = createIfNull(ttmlStyle).setRubyType(2);
-                            continue;
-                        case 1:
-                            ttmlStyle = createIfNull(ttmlStyle).setRubyType(1);
-                            continue;
-                        case 2:
-                            ttmlStyle = createIfNull(ttmlStyle).setRubyType(4);
-                            continue;
-                        case 3:
-                        case 5:
-                            ttmlStyle = createIfNull(ttmlStyle).setRubyType(3);
-                            continue;
-                    }
-                case '\t':
-                    ttmlStyle = createIfNull(ttmlStyle);
-                    try {
-                        ttmlStyle.setFontColor(ColorParser.parseTtmlColor(attributeValue));
-                        break;
-                    } catch (IllegalArgumentException unused) {
-                        Log.w(TAG, "Failed parsing color value: " + attributeValue);
-                        break;
-                    }
-                case '\n':
-                    ttmlStyle = createIfNull(ttmlStyle).setShearPercentage(parseShear(attributeValue));
-                    break;
-                case 11:
-                    String lowerCase3 = Ascii.toLowerCase(attributeValue);
-                    lowerCase3.hashCode();
-                    if (lowerCase3.equals(TtmlNode.COMBINE_ALL)) {
-                        ttmlStyle = createIfNull(ttmlStyle).setTextCombine(true);
-                        break;
-                    } else if (lowerCase3.equals("none")) {
-                        ttmlStyle = createIfNull(ttmlStyle).setTextCombine(false);
-                        break;
-                    } else {
-                        break;
-                    }
-                case '\f':
-                    try {
-                        ttmlStyle = createIfNull(ttmlStyle);
-                        parseFontSize(attributeValue, ttmlStyle);
-                        break;
-                    } catch (SubtitleDecoderException unused2) {
-                        Log.w(TAG, "Failed parsing fontSize value: " + attributeValue);
-                        break;
-                    }
-                case '\r':
-                    ttmlStyle = createIfNull(ttmlStyle).setTextEmphasis(TextEmphasis.parse(attributeValue));
-                    break;
-                case 14:
-                    String lowerCase4 = Ascii.toLowerCase(attributeValue);
-                    lowerCase4.hashCode();
-                    if (lowerCase4.equals(TtmlNode.ANNOTATION_POSITION_BEFORE)) {
-                        ttmlStyle = createIfNull(ttmlStyle).setRubyPosition(1);
-                        break;
-                    } else if (lowerCase4.equals(TtmlNode.ANNOTATION_POSITION_AFTER)) {
-                        ttmlStyle = createIfNull(ttmlStyle).setRubyPosition(2);
-                        break;
-                    } else {
-                        break;
-                    }
-                case 15:
-                    ttmlStyle = createIfNull(ttmlStyle);
-                    try {
-                        ttmlStyle.setBackgroundColor(ColorParser.parseTtmlColor(attributeValue));
-                        break;
-                    } catch (IllegalArgumentException unused3) {
-                        Log.w(TAG, "Failed parsing background value: " + attributeValue);
-                        break;
-                    }
-                case 16:
-                    ttmlStyle = createIfNull(ttmlStyle).setMultiRowAlign(parseAlignment(attributeValue));
-                    break;
-            }
-        }
-        return ttmlStyle;
+    private static androidx.media3.extractor.text.ttml.TtmlStyle parseStyleAttributes(org.xmlpull.v1.XmlPullParser r12, androidx.media3.extractor.text.ttml.TtmlStyle r13) {
+        /*
+            Method dump skipped, instructions count: 992
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.extractor.text.ttml.TtmlParser.parseStyleAttributes(org.xmlpull.v1.XmlPullParser, androidx.media3.extractor.text.ttml.TtmlStyle):androidx.media3.extractor.text.ttml.TtmlStyle");
     }
 
     private static TtmlStyle createIfNull(TtmlStyle ttmlStyle) {
@@ -1001,101 +511,19 @@ public final class TtmlParser implements SubtitleParser {
         }
     }
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    /* JADX WARN: Code restructure failed: missing block: B:23:0x00bc, code lost:
-        if (r13.equals(androidx.core.view.accessibility.AccessibilityNodeInfoCompat.MathInfoCompat.MATH_TAG_STRING_LITERAL) == false) goto L21;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private static long parseTimeExpression(String str, FrameAndTickRate frameAndTickRate) throws SubtitleDecoderException {
-        double d;
-        double d2;
-        String group;
-        String group2;
-        Matcher matcher = CLOCK_TIME.matcher(str);
-        char c = 4;
-        if (matcher.matches()) {
-            double parseLong = (Long.parseLong((String) Preconditions.checkNotNull(matcher.group(1))) * 3600) + (Long.parseLong((String) Preconditions.checkNotNull(matcher.group(2))) * 60) + Long.parseLong((String) Preconditions.checkNotNull(matcher.group(3)));
-            String group3 = matcher.group(4);
-            double d3 = FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE;
-            double parseDouble = parseLong + (group3 != null ? Double.parseDouble(group3) : 0.0d) + (matcher.group(5) != null ? ((float) Long.parseLong(group)) / frameAndTickRate.effectiveFrameRate : 0.0d);
-            if (matcher.group(6) != null) {
-                d3 = (Long.parseLong(group2) / frameAndTickRate.subFrameRate) / frameAndTickRate.effectiveFrameRate;
-            }
-            return (long) ((parseDouble + d3) * 1000000.0d);
-        }
-        Matcher matcher2 = OFFSET_TIME.matcher(str);
-        if (matcher2.matches()) {
-            double parseDouble2 = Double.parseDouble((String) Preconditions.checkNotNull(matcher2.group(1)));
-            String str2 = (String) Preconditions.checkNotNull(matcher2.group(2));
-            str2.hashCode();
-            switch (str2.hashCode()) {
-                case 102:
-                    if (str2.equals("f")) {
-                        c = 0;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case 104:
-                    if (str2.equals(CmcdData.STREAMING_FORMAT_HLS)) {
-                        c = 1;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case AppCompatDelegate.FEATURE_SUPPORT_ACTION_BAR_OVERLAY /* 109 */:
-                    if (str2.equals(CmcdData.OBJECT_TYPE_MANIFEST)) {
-                        c = 2;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case 116:
-                    if (str2.equals("t")) {
-                        c = 3;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case 3494:
-                    break;
-                default:
-                    c = 65535;
-                    break;
-            }
-            switch (c) {
-                case 0:
-                    d = frameAndTickRate.effectiveFrameRate;
-                    parseDouble2 /= d;
-                    return (long) (parseDouble2 * 1000000.0d);
-                case 1:
-                    d2 = 3600.0d;
-                    parseDouble2 *= d2;
-                    return (long) (parseDouble2 * 1000000.0d);
-                case 2:
-                    d2 = 60.0d;
-                    parseDouble2 *= d2;
-                    return (long) (parseDouble2 * 1000000.0d);
-                case 3:
-                    d = frameAndTickRate.tickRate;
-                    parseDouble2 /= d;
-                    return (long) (parseDouble2 * 1000000.0d);
-                case 4:
-                    d = 1000.0d;
-                    parseDouble2 /= d;
-                    return (long) (parseDouble2 * 1000000.0d);
-                default:
-                    return (long) (parseDouble2 * 1000000.0d);
-            }
-        }
-        throw new SubtitleDecoderException("Malformed time expression: " + str);
+    private static long parseTimeExpression(java.lang.String r13, androidx.media3.extractor.text.ttml.TtmlParser.FrameAndTickRate r14) throws androidx.media3.extractor.text.SubtitleDecoderException {
+        /*
+            Method dump skipped, instructions count: 324
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.extractor.text.ttml.TtmlParser.parseTimeExpression(java.lang.String, androidx.media3.extractor.text.ttml.TtmlParser$FrameAndTickRate):long");
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class FrameAndTickRate {
+    private static final class FrameAndTickRate {
         final float effectiveFrameRate;
         final int subFrameRate;
         final int tickRate;
@@ -1107,9 +535,7 @@ public final class TtmlParser implements SubtitleParser {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class TtsExtent {
+    private static final class TtsExtent {
         final int height;
         final int width;
 

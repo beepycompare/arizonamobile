@@ -3,7 +3,6 @@ package ru.mrlargha.commonui.elements.dialogs;
 import androidx.media3.extractor.text.ttml.TtmlNode;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import java.util.Collection;
-import java.util.Comparator;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -14,17 +13,13 @@ import kotlin.Metadata;
 import kotlin.collections.CollectionsKt;
 import kotlin.collections.MapsKt;
 import kotlin.collections.SetsKt;
-import kotlin.comparisons.ComparisonsKt;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.ranges.RangesKt;
-import kotlin.text.MatchResult;
 import kotlin.text.Regex;
 import kotlin.text.RegexOption;
 import kotlin.text.StringsKt;
 import ru.mrlargha.commonui.R;
-/* compiled from: DialogCurrencyResolver.kt */
 @Metadata(d1 = {"\u0000>\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0010$\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0010\u000b\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0006\bÀ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J&\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\r2\u0006\u0010\u000f\u001a\u00020\r2\u0006\u0010\u0010\u001a\u00020\rJ\u0016\u0010\u0011\u001a\u00020\u00122\u0006\u0010\u0013\u001a\u00020\r2\u0006\u0010\u0014\u001a\u00020\u000bJ\u0012\u0010\u0015\u001a\u0004\u0018\u00010\u000b2\u0006\u0010\u0016\u001a\u00020\rH\u0002J\u0012\u0010\u0017\u001a\u0004\u0018\u00010\u000b2\u0006\u0010\u0018\u001a\u00020\rH\u0002J\u0010\u0010\u0019\u001a\u00020\u001a2\u0006\u0010\u001b\u001a\u00020\rH\u0002J\u0016\u0010\u001c\u001a\u00020\u000b*\u00020\u00062\b\b\u0002\u0010\u001d\u001a\u00020\rH\u0002R\u0014\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\u0007\u001a\u000e\u0012\u0004\u0012\u00020\t\u0012\u0004\u0012\u00020\u00060\bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001e\u001a\u00020\tX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u001f\u001a\u00020\tX\u0082T¢\u0006\u0002\n\u0000¨\u0006 "}, d2 = {"Lru/mrlargha/commonui/elements/dialogs/DialogCurrencyResolver;", "", "<init>", "()V", "specs", "", "Lru/mrlargha/commonui/elements/dialogs/DialogCurrencySpec;", "specsById", "", "", "resolve", "Lru/mrlargha/commonui/elements/dialogs/DialogCurrencyPresentation;", "explicitCurrency", "", "header", TtmlNode.TAG_BODY, "hint", "isPlaceholderCompatible", "", "placeholder", FirebaseAnalytics.Param.CURRENCY, "resolveExplicit", "value", "findInText", "text", "currencyAliasRegex", "Lkotlin/text/Regex;", "alias", "toPresentation", "displayedCode", "ARIZONA_ID", "BITCOIN_ID", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class DialogCurrencyResolver {
     private static final int ARIZONA_ID = 0;
     private static final int BITCOIN_ID = 1;
@@ -135,66 +130,82 @@ public final class DialogCurrencyResolver {
         return new DialogCurrencyPresentation(null, upperCase, null);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:28:0x0078, code lost:
-        continue;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private final DialogCurrencyPresentation findInText(String str) {
-        DialogCurrencyPresentation dialogCurrencyPresentation;
-        String upperCase;
-        String str2 = str;
-        if (StringsKt.isBlank(str2)) {
-            return null;
-        }
-        for (DialogCurrencySpec dialogCurrencySpec : specs) {
-            Iterator it = CollectionsKt.sortedWith(dialogCurrencySpec.getAliases(), new Comparator() { // from class: ru.mrlargha.commonui.elements.dialogs.DialogCurrencyResolver$findInText$lambda$0$$inlined$sortedByDescending$1
-                @Override // java.util.Comparator
-                public final int compare(T t, T t2) {
-                    return ComparisonsKt.compareValues(Integer.valueOf(((String) t2).length()), Integer.valueOf(((String) t).length()));
-                }
-            }).iterator();
-            while (true) {
-                if (!it.hasNext()) {
-                    dialogCurrencyPresentation = null;
-                    continue;
-                    break;
-                }
-                DialogCurrencyResolver dialogCurrencyResolver = INSTANCE;
-                MatchResult find$default = Regex.find$default(dialogCurrencyResolver.currencyAliasRegex((String) it.next()), str2, 0, 2, null);
-                if (find$default != null) {
-                    if (dialogCurrencySpec.getId() == 0) {
-                        upperCase = dialogCurrencySpec.getCode();
-                    } else {
-                        String value = find$default.getValue();
-                        Locale ROOT = Locale.ROOT;
-                        Intrinsics.checkNotNullExpressionValue(ROOT, "ROOT");
-                        upperCase = value.toUpperCase(ROOT);
-                        Intrinsics.checkNotNullExpressionValue(upperCase, "toUpperCase(...)");
-                    }
-                    dialogCurrencyPresentation = dialogCurrencyResolver.toPresentation(dialogCurrencySpec, upperCase);
-                    continue;
-                } else {
-                    dialogCurrencyPresentation = null;
-                    continue;
-                }
-                if (dialogCurrencyPresentation != null) {
-                    break;
-                }
-            }
-            if (dialogCurrencyPresentation != null) {
-                return dialogCurrencyPresentation;
-            }
-        }
-        return null;
+    private final ru.mrlargha.commonui.elements.dialogs.DialogCurrencyPresentation findInText(java.lang.String r8) {
+        /*
+            r7 = this;
+            java.lang.CharSequence r8 = (java.lang.CharSequence) r8
+            boolean r7 = kotlin.text.StringsKt.isBlank(r8)
+            r0 = 0
+            if (r7 == 0) goto La
+            return r0
+        La:
+            java.util.List<ru.mrlargha.commonui.elements.dialogs.DialogCurrencySpec> r7 = ru.mrlargha.commonui.elements.dialogs.DialogCurrencyResolver.specs
+            java.lang.Iterable r7 = (java.lang.Iterable) r7
+            java.util.Iterator r7 = r7.iterator()
+        L12:
+            boolean r1 = r7.hasNext()
+            if (r1 == 0) goto L7b
+            java.lang.Object r1 = r7.next()
+            ru.mrlargha.commonui.elements.dialogs.DialogCurrencySpec r1 = (ru.mrlargha.commonui.elements.dialogs.DialogCurrencySpec) r1
+            java.util.Set r2 = r1.getAliases()
+            java.lang.Iterable r2 = (java.lang.Iterable) r2
+            ru.mrlargha.commonui.elements.dialogs.DialogCurrencyResolver$findInText$lambda$0$$inlined$sortedByDescending$1 r3 = new ru.mrlargha.commonui.elements.dialogs.DialogCurrencyResolver$findInText$lambda$0$$inlined$sortedByDescending$1
+            r3.<init>()
+            java.util.Comparator r3 = (java.util.Comparator) r3
+            java.util.List r2 = kotlin.collections.CollectionsKt.sortedWith(r2, r3)
+            java.lang.Iterable r2 = (java.lang.Iterable) r2
+            java.util.Iterator r2 = r2.iterator()
+        L35:
+            boolean r3 = r2.hasNext()
+            if (r3 == 0) goto L77
+            java.lang.Object r3 = r2.next()
+            java.lang.String r3 = (java.lang.String) r3
+            ru.mrlargha.commonui.elements.dialogs.DialogCurrencyResolver r4 = ru.mrlargha.commonui.elements.dialogs.DialogCurrencyResolver.INSTANCE
+            kotlin.text.Regex r3 = r4.currencyAliasRegex(r3)
+            r5 = 0
+            r6 = 2
+            kotlin.text.MatchResult r3 = kotlin.text.Regex.find$default(r3, r8, r5, r6, r0)
+            if (r3 == 0) goto L73
+            int r5 = r1.getId()
+            if (r5 != 0) goto L5a
+            java.lang.String r3 = r1.getCode()
+            goto L6e
+        L5a:
+            java.lang.String r3 = r3.getValue()
+            java.util.Locale r5 = java.util.Locale.ROOT
+            java.lang.String r6 = "ROOT"
+            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r5, r6)
+            java.lang.String r3 = r3.toUpperCase(r5)
+            java.lang.String r5 = "toUpperCase(...)"
+            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r3, r5)
+        L6e:
+            ru.mrlargha.commonui.elements.dialogs.DialogCurrencyPresentation r3 = r4.toPresentation(r1, r3)
+            goto L74
+        L73:
+            r3 = r0
+        L74:
+            if (r3 == 0) goto L35
+            goto L78
+        L77:
+            r3 = r0
+        L78:
+            if (r3 == 0) goto L12
+            return r3
+        L7b:
+            return r0
+        */
+        throw new UnsupportedOperationException("Method not decompiled: ru.mrlargha.commonui.elements.dialogs.DialogCurrencyResolver.findInText(java.lang.String):ru.mrlargha.commonui.elements.dialogs.DialogCurrencyPresentation");
     }
 
     private final Regex currencyAliasRegex(String str) {
         return new Regex("(?<![\\p{L}\\p{N}])" + Regex.Companion.escape(str) + "(?![\\p{L}\\p{N}])", RegexOption.IGNORE_CASE);
     }
 
-    static /* synthetic */ DialogCurrencyPresentation toPresentation$default(DialogCurrencyResolver dialogCurrencyResolver, DialogCurrencySpec dialogCurrencySpec, String str, int i, Object obj) {
+    static DialogCurrencyPresentation toPresentation$default(DialogCurrencyResolver dialogCurrencyResolver, DialogCurrencySpec dialogCurrencySpec, String str, int i, Object obj) {
         if ((i & 1) != 0) {
             str = dialogCurrencySpec.getCode();
         }

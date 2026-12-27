@@ -8,7 +8,6 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class ItemMenuBtnBinding implements ViewBinding {
     public final ConstraintLayout parentLayout;
     private final ConstraintLayout rootView;
@@ -20,7 +19,7 @@ public final class ItemMenuBtnBinding implements ViewBinding {
         this.tvCraftMenu = tvCraftMenu;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

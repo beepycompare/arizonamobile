@@ -3,62 +3,55 @@ package com.google.android.gms.internal.common;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import java.util.List;
 import java.util.Objects;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
-public final class zzag extends zzah {
+final class zzag extends zzah {
     final transient int zza;
     final transient int zzb;
-    final /* synthetic */ zzah zzc;
+    final zzah zzc;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzag(zzah zzahVar, int i, int i2) {
+    zzag(zzah zzahVar, int i, int i2) {
         Objects.requireNonNull(zzahVar);
         this.zzc = zzahVar;
         this.zza = i;
         this.zzb = i2;
     }
 
-    @Override // java.util.List
+    @Override
     public final Object get(int i) {
         zzr.zzb(i, this.zzb, FirebaseAnalytics.Param.INDEX);
         return this.zzc.get(i + this.zza);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override
     public final int size() {
         return this.zzb;
     }
 
-    @Override // com.google.android.gms.internal.common.zzah, java.util.List
-    public final /* bridge */ /* synthetic */ List subList(int i, int i2) {
+    @Override
+    public final List subList(int i, int i2) {
         return subList(i, i2);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.gms.internal.common.zzac
-    public final Object[] zzb() {
+    @Override
+    final Object[] zzb() {
         return this.zzc.zzb();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.gms.internal.common.zzac
-    public final int zzc() {
+    @Override
+    final int zzc() {
         return this.zzc.zzc() + this.zza;
     }
 
-    @Override // com.google.android.gms.internal.common.zzac
+    @Override
     final int zzd() {
         return this.zzc.zzc() + this.zza + this.zzb;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.gms.internal.common.zzac
-    public final boolean zzf() {
+    @Override
+    final boolean zzf() {
         return true;
     }
 
-    @Override // com.google.android.gms.internal.common.zzah
+    @Override
     public final zzah zzi(int i, int i2) {
         zzr.zzd(i, i2, this.zzb);
         int i3 = this.zza;

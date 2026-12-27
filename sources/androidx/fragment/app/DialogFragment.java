@@ -18,7 +18,6 @@ import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewTreeLifecycleOwner;
 import androidx.lifecycle.ViewTreeViewModelStoreOwner;
 import androidx.savedstate.ViewTreeSavedStateRegistryOwner;
-/* loaded from: classes2.dex */
 public class DialogFragment extends Fragment implements DialogInterface.OnCancelListener, DialogInterface.OnDismissListener {
     private static final String SAVED_BACK_STACK_ID = "android:backStackId";
     private static final String SAVED_CANCELABLE = "android:cancelable";
@@ -48,19 +47,19 @@ public class DialogFragment extends Fragment implements DialogInterface.OnCancel
     private int mTheme;
     private boolean mViewDestroyed;
 
-    @Override // android.content.DialogInterface.OnCancelListener
+    @Override
     public void onCancel(DialogInterface dialogInterface) {
     }
 
     public DialogFragment() {
-        this.mDismissRunnable = new Runnable() { // from class: androidx.fragment.app.DialogFragment.1
-            @Override // java.lang.Runnable
+        this.mDismissRunnable = new Runnable() {
+            @Override
             public void run() {
                 DialogFragment.this.mOnDismissListener.onDismiss(DialogFragment.this.mDialog);
             }
         };
-        this.mOnCancelListener = new DialogInterface.OnCancelListener() { // from class: androidx.fragment.app.DialogFragment.2
-            @Override // android.content.DialogInterface.OnCancelListener
+        this.mOnCancelListener = new DialogInterface.OnCancelListener() {
+            @Override
             public void onCancel(DialogInterface dialogInterface) {
                 if (DialogFragment.this.mDialog != null) {
                     DialogFragment dialogFragment = DialogFragment.this;
@@ -68,8 +67,8 @@ public class DialogFragment extends Fragment implements DialogInterface.OnCancel
                 }
             }
         };
-        this.mOnDismissListener = new DialogInterface.OnDismissListener() { // from class: androidx.fragment.app.DialogFragment.3
-            @Override // android.content.DialogInterface.OnDismissListener
+        this.mOnDismissListener = new DialogInterface.OnDismissListener() {
+            @Override
             public void onDismiss(DialogInterface dialogInterface) {
                 if (DialogFragment.this.mDialog != null) {
                     DialogFragment dialogFragment = DialogFragment.this;
@@ -82,8 +81,8 @@ public class DialogFragment extends Fragment implements DialogInterface.OnCancel
         this.mCancelable = true;
         this.mShowsDialog = true;
         this.mBackStackId = -1;
-        this.mObserver = new Observer<LifecycleOwner>() { // from class: androidx.fragment.app.DialogFragment.4
-            @Override // androidx.lifecycle.Observer
+        this.mObserver = new Observer<LifecycleOwner>() {
+            @Override
             public void onChanged(LifecycleOwner lifecycleOwner) {
                 if (lifecycleOwner == null || !DialogFragment.this.mShowsDialog) {
                     return;
@@ -107,14 +106,14 @@ public class DialogFragment extends Fragment implements DialogInterface.OnCancel
 
     public DialogFragment(int i) {
         super(i);
-        this.mDismissRunnable = new Runnable() { // from class: androidx.fragment.app.DialogFragment.1
-            @Override // java.lang.Runnable
+        this.mDismissRunnable = new Runnable() {
+            @Override
             public void run() {
                 DialogFragment.this.mOnDismissListener.onDismiss(DialogFragment.this.mDialog);
             }
         };
-        this.mOnCancelListener = new DialogInterface.OnCancelListener() { // from class: androidx.fragment.app.DialogFragment.2
-            @Override // android.content.DialogInterface.OnCancelListener
+        this.mOnCancelListener = new DialogInterface.OnCancelListener() {
+            @Override
             public void onCancel(DialogInterface dialogInterface) {
                 if (DialogFragment.this.mDialog != null) {
                     DialogFragment dialogFragment = DialogFragment.this;
@@ -122,8 +121,8 @@ public class DialogFragment extends Fragment implements DialogInterface.OnCancel
                 }
             }
         };
-        this.mOnDismissListener = new DialogInterface.OnDismissListener() { // from class: androidx.fragment.app.DialogFragment.3
-            @Override // android.content.DialogInterface.OnDismissListener
+        this.mOnDismissListener = new DialogInterface.OnDismissListener() {
+            @Override
             public void onDismiss(DialogInterface dialogInterface) {
                 if (DialogFragment.this.mDialog != null) {
                     DialogFragment dialogFragment = DialogFragment.this;
@@ -136,8 +135,8 @@ public class DialogFragment extends Fragment implements DialogInterface.OnCancel
         this.mCancelable = true;
         this.mShowsDialog = true;
         this.mBackStackId = -1;
-        this.mObserver = new Observer<LifecycleOwner>() { // from class: androidx.fragment.app.DialogFragment.4
-            @Override // androidx.lifecycle.Observer
+        this.mObserver = new Observer<LifecycleOwner>() {
+            @Override
             public void onChanged(LifecycleOwner lifecycleOwner) {
                 if (lifecycleOwner == null || !DialogFragment.this.mShowsDialog) {
                     return;
@@ -296,7 +295,7 @@ public class DialogFragment extends Fragment implements DialogInterface.OnCancel
         return this.mShowsDialog;
     }
 
-    @Override // androidx.fragment.app.Fragment
+    @Override
     public void onAttach(Context context) {
         super.onAttach(context);
         getViewLifecycleOwnerLiveData().observeForever(this.mObserver);
@@ -306,7 +305,7 @@ public class DialogFragment extends Fragment implements DialogInterface.OnCancel
         this.mDismissed = false;
     }
 
-    @Override // androidx.fragment.app.Fragment
+    @Override
     public void onDetach() {
         super.onDetach();
         if (!this.mShownByMe && !this.mDismissed) {
@@ -315,7 +314,7 @@ public class DialogFragment extends Fragment implements DialogInterface.OnCancel
         getViewLifecycleOwnerLiveData().removeObserver(this.mObserver);
     }
 
-    @Override // androidx.fragment.app.Fragment
+    @Override
     public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         this.mHandler = new Handler();
@@ -329,9 +328,8 @@ public class DialogFragment extends Fragment implements DialogInterface.OnCancel
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // androidx.fragment.app.Fragment
-    public void performCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
+    @Override
+    void performCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
         Bundle bundle2;
         super.performCreateView(layoutInflater, viewGroup, bundle);
         if (this.mView != null || this.mDialog == null || bundle == null || (bundle2 = bundle.getBundle(SAVED_DIALOG_STATE_TAG)) == null) {
@@ -340,12 +338,11 @@ public class DialogFragment extends Fragment implements DialogInterface.OnCancel
         this.mDialog.onRestoreInstanceState(bundle2);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // androidx.fragment.app.Fragment
-    public FragmentContainer createFragmentContainer() {
+    @Override
+    FragmentContainer createFragmentContainer() {
         final FragmentContainer createFragmentContainer = super.createFragmentContainer();
-        return new FragmentContainer() { // from class: androidx.fragment.app.DialogFragment.5
-            @Override // androidx.fragment.app.FragmentContainer
+        return new FragmentContainer() {
+            @Override
             public View onFindViewById(int i) {
                 if (createFragmentContainer.onHasView()) {
                     return createFragmentContainer.onFindViewById(i);
@@ -353,7 +350,7 @@ public class DialogFragment extends Fragment implements DialogInterface.OnCancel
                 return DialogFragment.this.onFindViewById(i);
             }
 
-            @Override // androidx.fragment.app.FragmentContainer
+            @Override
             public boolean onHasView() {
                 return createFragmentContainer.onHasView() || DialogFragment.this.onHasView();
             }
@@ -372,7 +369,7 @@ public class DialogFragment extends Fragment implements DialogInterface.OnCancel
         return this.mDialogCreated;
     }
 
-    @Override // androidx.fragment.app.Fragment
+    @Override
     public LayoutInflater onGetLayoutInflater(Bundle bundle) {
         LayoutInflater onGetLayoutInflater = super.onGetLayoutInflater(bundle);
         if (!this.mShowsDialog || this.mCreatingDialog) {
@@ -417,7 +414,7 @@ public class DialogFragment extends Fragment implements DialogInterface.OnCancel
         return new ComponentDialog(requireContext(), getTheme());
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
+    @Override
     public void onDismiss(DialogInterface dialogInterface) {
         if (this.mViewDestroyed) {
             return;
@@ -453,7 +450,7 @@ public class DialogFragment extends Fragment implements DialogInterface.OnCancel
         }
     }
 
-    @Override // androidx.fragment.app.Fragment
+    @Override
     public void onViewStateRestored(Bundle bundle) {
         Bundle bundle2;
         super.onViewStateRestored(bundle);
@@ -463,13 +460,13 @@ public class DialogFragment extends Fragment implements DialogInterface.OnCancel
         this.mDialog.onRestoreInstanceState(bundle2);
     }
 
-    @Override // androidx.fragment.app.Fragment
+    @Override
     @Deprecated
     public void onActivityCreated(Bundle bundle) {
         super.onActivityCreated(bundle);
     }
 
-    @Override // androidx.fragment.app.Fragment
+    @Override
     public void onStart() {
         super.onStart();
         Dialog dialog = this.mDialog;
@@ -483,7 +480,7 @@ public class DialogFragment extends Fragment implements DialogInterface.OnCancel
         }
     }
 
-    @Override // androidx.fragment.app.Fragment
+    @Override
     public void onSaveInstanceState(Bundle bundle) {
         super.onSaveInstanceState(bundle);
         Dialog dialog = this.mDialog;
@@ -514,7 +511,7 @@ public class DialogFragment extends Fragment implements DialogInterface.OnCancel
         }
     }
 
-    @Override // androidx.fragment.app.Fragment
+    @Override
     public void onStop() {
         super.onStop();
         Dialog dialog = this.mDialog;
@@ -523,7 +520,7 @@ public class DialogFragment extends Fragment implements DialogInterface.OnCancel
         }
     }
 
-    @Override // androidx.fragment.app.Fragment
+    @Override
     public void onDestroyView() {
         super.onDestroyView();
         Dialog dialog = this.mDialog;

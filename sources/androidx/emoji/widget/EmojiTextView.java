@@ -6,7 +6,6 @@ import android.util.AttributeSet;
 import android.view.ActionMode;
 import android.widget.TextView;
 import androidx.core.widget.TextViewCompat;
-/* loaded from: classes2.dex */
 public class EmojiTextView extends TextView {
     private EmojiTextViewHelper mEmojiTextViewHelper;
     private boolean mInitialized;
@@ -39,12 +38,12 @@ public class EmojiTextView extends TextView {
         getEmojiTextViewHelper().updateTransformationMethod();
     }
 
-    @Override // android.widget.TextView
+    @Override
     public void setFilters(InputFilter[] inputFilterArr) {
         super.setFilters(getEmojiTextViewHelper().getFilters(inputFilterArr));
     }
 
-    @Override // android.widget.TextView
+    @Override
     public void setAllCaps(boolean z) {
         super.setAllCaps(z);
         getEmojiTextViewHelper().setAllCaps(z);
@@ -57,7 +56,7 @@ public class EmojiTextView extends TextView {
         return this.mEmojiTextViewHelper;
     }
 
-    @Override // android.widget.TextView
+    @Override
     public void setCustomSelectionActionModeCallback(ActionMode.Callback callback) {
         super.setCustomSelectionActionModeCallback(TextViewCompat.wrapCustomSelectionActionModeCallback(this, callback));
     }

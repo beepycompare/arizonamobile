@@ -30,9 +30,7 @@ import ru.mrlargha.commonui.R;
 import ru.mrlargha.commonui.databinding.HudDriftCounterBinding;
 import ru.mrlargha.commonui.elements.hud.presentation.hud_screens.drift_counter.HudDriftCounter;
 import ru.mrlargha.commonui.utils.UtilsKt;
-/* compiled from: HudDriftCounter.kt */
 @Metadata(d1 = {"\u0000x\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0007\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\u0005\n\u0002\u0010\u000b\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\r\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u000e\n\u0002\u0018\u0002\n\u0002\b&\u0018\u0000 j2\u00020\u0001:\u0001jB\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u000e\u0010$\u001a\u00020%2\u0006\u0010&\u001a\u00020\u001fJ\u000e\u0010'\u001a\u00020%2\u0006\u0010&\u001a\u00020\u001fJ\u000e\u0010(\u001a\u00020%2\u0006\u0010)\u001a\u00020\u0018J\u0006\u0010*\u001a\u00020%J\"\u0010+\u001a\u00020%2\u0006\u0010,\u001a\u00020\u000e2\b\u0010-\u001a\u0004\u0018\u00010\u000e2\u0006\u0010.\u001a\u00020\u0018H\u0002J\"\u0010/\u001a\u00020%2\u0006\u0010,\u001a\u00020\u00102\b\u0010-\u001a\u0004\u0018\u00010\u00102\u0006\u00100\u001a\u00020\u0018H\u0002J&\u00101\u001a\u00020%2\u0006\u00102\u001a\u0002032\u0006\u00104\u001a\u00020\u000b2\f\u00105\u001a\b\u0012\u0004\u0012\u00020\u000b06H\u0002J\u0010\u00107\u001a\u00020%2\u0006\u00108\u001a\u00020\u0018H\u0002J\u0010\u00109\u001a\u00020%2\u0006\u00108\u001a\u00020\u0018H\u0002J.\u0010:\u001a\u00020%2\u0006\u00102\u001a\u0002032\u0006\u00108\u001a\u00020\u00182\u0006\u00104\u001a\u00020\u000b2\f\u00105\u001a\b\u0012\u0004\u0012\u00020\u000b06H\u0002J\b\u0010;\u001a\u00020%H\u0002J\u0018\u0010<\u001a\u00020%2\u0006\u0010=\u001a\u00020\u000b2\u0006\u0010>\u001a\u00020\u0018H\u0002J\u0010\u0010?\u001a\u00020%2\u0006\u0010>\u001a\u00020\u0018H\u0002J\u0018\u0010@\u001a\u00020%2\u0006\u0010A\u001a\u00020\u00122\u0006\u0010>\u001a\u00020\u0018H\u0002J\b\u0010B\u001a\u00020%H\u0002J*\u0010C\u001a\u00020%2\u0006\u0010D\u001a\u00020E2\u0006\u0010F\u001a\u00020\u001f2\u0006\u0010G\u001a\u00020\u00182\b\b\u0002\u0010H\u001a\u00020\tH\u0002J \u0010I\u001a\u00020%2\u0006\u0010D\u001a\u00020E2\u0006\u0010F\u001a\u00020\u001f2\u0006\u0010>\u001a\u00020\u0018H\u0002J\u0018\u0010J\u001a\u00020%2\u0006\u0010K\u001a\u00020\u00122\u0006\u0010L\u001a\u00020\u0012H\u0002J\u0018\u0010M\u001a\u00020%2\u0006\u0010N\u001a\u00020\u000b2\u0006\u0010L\u001a\u00020\u0012H\u0002J\u0010\u0010O\u001a\u00020%2\u0006\u0010N\u001a\u00020\u000bH\u0002J\u0018\u0010P\u001a\u00020%2\u0006\u0010Q\u001a\u00020\u00122\u0006\u0010G\u001a\u00020\u0018H\u0002J\u0010\u0010R\u001a\u00020%2\u0006\u0010Q\u001a\u00020\u0012H\u0002J\u0010\u0010S\u001a\u00020%2\u0006\u0010,\u001a\u00020\u000eH\u0002J\b\u0010T\u001a\u00020\tH\u0002J\u0018\u0010U\u001a\u00020\t2\u0006\u0010D\u001a\u0002032\u0006\u0010V\u001a\u000203H\u0002J\b\u0010W\u001a\u00020%H\u0002J\b\u0010X\u001a\u00020%H\u0002J\b\u0010Y\u001a\u00020%H\u0002J\b\u0010Z\u001a\u00020%H\u0002J\b\u0010[\u001a\u00020%H\u0002J\u0010\u0010\\\u001a\u00020%2\u0006\u0010D\u001a\u00020EH\u0002J\u0010\u0010]\u001a\u00020%2\u0006\u0010D\u001a\u00020EH\u0002J\u0010\u0010^\u001a\u00020%2\u0006\u00102\u001a\u000203H\u0002J\u0016\u0010_\u001a\u00020%2\f\u0010`\u001a\b\u0012\u0004\u0012\u00020%06H\u0002J\b\u0010a\u001a\u00020%H\u0002J\u0010\u0010b\u001a\u00020%2\u0006\u0010D\u001a\u000203H\u0002J\u0018\u0010c\u001a\u00020\u00182\u0006\u00102\u001a\u0002032\u0006\u0010d\u001a\u00020\u0018H\u0002J\b\u0010e\u001a\u00020\u0018H\u0002J\b\u0010f\u001a\u00020%H\u0002J\b\u0010g\u001a\u00020%H\u0002J\b\u0010h\u001a\u00020\u0018H\u0002J\b\u0010i\u001a\u00020\tH\u0002R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\r\u001a\u0004\u0018\u00010\u000eX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u000f\u001a\u0004\u0018\u00010\u0010X\u0082\u000e¢\u0006\u0002\n\u0000R\u0012\u0010\u0011\u001a\u0004\u0018\u00010\u0012X\u0082\u000e¢\u0006\u0004\n\u0002\u0010\u0013R\u000e\u0010\u0014\u001a\u00020\u000bX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0015\u001a\u00020\u000bX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u000bX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0017\u001a\u00020\u0018X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0019\u001a\u00020\u0018X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001a\u001a\u00020\u0018X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001b\u001a\u00020\u0012X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u001c\u001a\u0004\u0018\u00010\u001dX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u001e\u001a\u0004\u0018\u00010\u001fX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010 \u001a\u0004\u0018\u00010\u001dX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010!\u001a\u0004\u0018\u00010\"X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010#\u001a\u00020\u0018X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006k"}, d2 = {"Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/drift_counter/HudDriftCounter;", "", "binding", "Lru/mrlargha/commonui/databinding/HudDriftCounterBinding;", "<init>", "(Lru/mrlargha/commonui/databinding/HudDriftCounterBinding;)V", "handler", "Landroid/os/Handler;", "slideOffsetPx", "", "gapPx", "", "multiplierOffsetPx", "pointsState", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/drift_counter/HudDriftPointsData;", "moneyState", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/drift_counter/HudDriftMoneyData;", "lastCommittedPoints", "", "Ljava/lang/Long;", "pointsGeneration", "pointsFlightSeq", "moneyGeneration", "hidingPoints", "", "hidingMoney", "pointsFlightActive", "moneyDeadlineElapsedMs", "moneyTimerRunnable", "Ljava/lang/Runnable;", "lastTimerTargetText", "", "pointsDeltaRunnable", "pointsFlightAnim", "Landroid/animation/Animator;", "temporarilyHidden", "eventPoints", "", "payload", "eventMoney", "setTemporarilyHidden", "hidden", "clear", "applyPointsUpdate", "data", "previous", "appearing", "renderMoney", "animateValues", "showContainer", TtmlNode.RUBY_CONTAINER, "Landroid/view/View;", "generation", "currentGeneration", "Lkotlin/Function0;", "hidePoints", "animated", "hideMoney", "hideContainer", "updateRootVisibility", "syncMoneyTimer", "seconds", "animate", "restartMoneyTimerTicker", "renderTimerText", "remainingMs", "cancelMoneyTimer", "updateNumber", "view", "Landroid/widget/TextView;", "text", "pulse", "pulseScale", "updateMultiplier", "startPointsRise", "from", TypedValues.TransitionType.S_TO, "finishPointsRise", "seq", "continuePointsFlight", "commitPoints", "value", "setPointsText", "settlePointsTo", "deltaRiseY", "centerYIn", "ancestor", "resetDeltaVisuals", "stopPointsFlightVisuals", "cancelPointsFlight", "cancelPointsChildren", "cancelMoneyChildren", "resetNumber", "resetMultiplier", "snapHide", "reposition", "change", "applyGap", "cancelViewAnimation", "isShown", "hiding", "canShowVisuals", "suppressVisuals", "restoreVisuals", "hudAnimationsEnabled", "animationScale", "Companion", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class HudDriftCounter {
     private static final Companion Companion = new Companion(null);
     @Deprecated
@@ -89,14 +87,14 @@ public final class HudDriftCounter {
         int argb = Color.argb(128, 0, 0, 0);
         binding.points.setShadowLayer(dimension, 0.0f, dimension, argb);
         binding.money.setShadowLayer(dimension, 0.0f, dimension, argb);
-        binding.getRoot().addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() { // from class: ru.mrlargha.commonui.elements.hud.presentation.hud_screens.drift_counter.HudDriftCounter.1
-            @Override // android.view.View.OnAttachStateChangeListener
+        binding.getRoot().addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
+            @Override
             public void onViewAttachedToWindow(View v) {
                 Intrinsics.checkNotNullParameter(v, "v");
                 HudDriftCounter.this.restoreVisuals();
             }
 
-            @Override // android.view.View.OnAttachStateChangeListener
+            @Override
             public void onViewDetachedFromWindow(View v) {
                 Intrinsics.checkNotNullParameter(v, "v");
                 HudDriftCounter.this.suppressVisuals();
@@ -129,8 +127,8 @@ public final class HudDriftCounter {
         applyPointsUpdate(parseHudDriftPointsPayload, hudDriftPointsData, z2);
         LinearLayout speedContainer = this.binding.speedContainer;
         Intrinsics.checkNotNullExpressionValue(speedContainer, "speedContainer");
-        showContainer(speedContainer, this.pointsGeneration, new Function0() { // from class: ru.mrlargha.commonui.elements.hud.presentation.hud_screens.drift_counter.HudDriftCounter$$ExternalSyntheticLambda11
-            @Override // kotlin.jvm.functions.Function0
+        showContainer(speedContainer, this.pointsGeneration, new Function0() {
+            @Override
             public final Object invoke() {
                 int i;
                 i = HudDriftCounter.this.pointsGeneration;
@@ -166,8 +164,8 @@ public final class HudDriftCounter {
         renderMoney(data, hudDriftMoneyData, z);
         LinearLayout scoreContainer = this.binding.scoreContainer;
         Intrinsics.checkNotNullExpressionValue(scoreContainer, "scoreContainer");
-        showContainer(scoreContainer, i, new Function0() { // from class: ru.mrlargha.commonui.elements.hud.presentation.hud_screens.drift_counter.HudDriftCounter$$ExternalSyntheticLambda7
-            @Override // kotlin.jvm.functions.Function0
+        showContainer(scoreContainer, i, new Function0() {
+            @Override
             public final Object invoke() {
                 int i2;
                 i2 = HudDriftCounter.this.moneyGeneration;
@@ -281,8 +279,8 @@ public final class HudDriftCounter {
             boolean z = view.getVisibility() != 0;
             cancelViewAnimation(view);
             if (z) {
-                reposition(new Function0() { // from class: ru.mrlargha.commonui.elements.hud.presentation.hud_screens.drift_counter.HudDriftCounter$$ExternalSyntheticLambda6
-                    @Override // kotlin.jvm.functions.Function0
+                reposition(new Function0() {
+                    @Override
                     public final Object invoke() {
                         return HudDriftCounter.showContainer$lambda$0(view, this);
                     }
@@ -303,8 +301,7 @@ public final class HudDriftCounter {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit showContainer$lambda$0(View view, HudDriftCounter hudDriftCounter) {
+    static final Unit showContainer$lambda$0(View view, HudDriftCounter hudDriftCounter) {
         view.setAlpha(hudDriftCounter.hudAnimationsEnabled() ? 0.0f : 1.0f);
         view.setTranslationY(hudDriftCounter.hudAnimationsEnabled() ? hudDriftCounter.slideOffsetPx : 0.0f);
         view.setVisibility(0);
@@ -320,8 +317,8 @@ public final class HudDriftCounter {
         cancelPointsChildren();
         LinearLayout speedContainer = this.binding.speedContainer;
         Intrinsics.checkNotNullExpressionValue(speedContainer, "speedContainer");
-        hideContainer(speedContainer, z, i, new Function0() { // from class: ru.mrlargha.commonui.elements.hud.presentation.hud_screens.drift_counter.HudDriftCounter$$ExternalSyntheticLambda4
-            @Override // kotlin.jvm.functions.Function0
+        hideContainer(speedContainer, z, i, new Function0() {
+            @Override
             public final Object invoke() {
                 int i2;
                 i2 = HudDriftCounter.this.pointsGeneration;
@@ -343,8 +340,8 @@ public final class HudDriftCounter {
         speedStatus.setVisibility(8);
         LinearLayout scoreContainer = this.binding.scoreContainer;
         Intrinsics.checkNotNullExpressionValue(scoreContainer, "scoreContainer");
-        hideContainer(scoreContainer, z, i, new Function0() { // from class: ru.mrlargha.commonui.elements.hud.presentation.hud_screens.drift_counter.HudDriftCounter$$ExternalSyntheticLambda3
-            @Override // kotlin.jvm.functions.Function0
+        hideContainer(scoreContainer, z, i, new Function0() {
+            @Override
             public final Object invoke() {
                 int i2;
                 i2 = HudDriftCounter.this.moneyGeneration;
@@ -354,8 +351,8 @@ public final class HudDriftCounter {
     }
 
     private final void hideContainer(final View view, boolean z, final int i, final Function0<Integer> function0) {
-        final Function0 function02 = new Function0() { // from class: ru.mrlargha.commonui.elements.hud.presentation.hud_screens.drift_counter.HudDriftCounter$$ExternalSyntheticLambda8
-            @Override // kotlin.jvm.functions.Function0
+        final Function0 function02 = new Function0() {
+            @Override
             public final Object invoke() {
                 return HudDriftCounter.hideContainer$lambda$0(i, function0, view, this);
             }
@@ -364,8 +361,8 @@ public final class HudDriftCounter {
         if (!z || !hudAnimationsEnabled() || view.getVisibility() != 0) {
             function02.invoke();
         } else {
-            view.animate().alpha(0.0f).translationY(this.slideOffsetPx).setDuration(220L).setListener(new AnimatorListenerAdapter() { // from class: ru.mrlargha.commonui.elements.hud.presentation.hud_screens.drift_counter.HudDriftCounter$hideContainer$1
-                @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+            view.animate().alpha(0.0f).translationY(this.slideOffsetPx).setDuration(220L).setListener(new AnimatorListenerAdapter() {
+                @Override
                 public void onAnimationEnd(Animator animation) {
                     Intrinsics.checkNotNullParameter(animation, "animation");
                     view.animate().setListener(null);
@@ -375,16 +372,15 @@ public final class HudDriftCounter {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit hideContainer$lambda$0(int i, Function0 function0, final View view, final HudDriftCounter hudDriftCounter) {
+    static final Unit hideContainer$lambda$0(int i, Function0 function0, final View view, final HudDriftCounter hudDriftCounter) {
         if (i == ((Number) function0.invoke()).intValue()) {
             if (view == hudDriftCounter.binding.speedContainer) {
                 hudDriftCounter.hidingPoints = false;
             } else {
                 hudDriftCounter.hidingMoney = false;
             }
-            hudDriftCounter.reposition(new Function0() { // from class: ru.mrlargha.commonui.elements.hud.presentation.hud_screens.drift_counter.HudDriftCounter$$ExternalSyntheticLambda9
-                @Override // kotlin.jvm.functions.Function0
+            hudDriftCounter.reposition(new Function0() {
+                @Override
                 public final Object invoke() {
                     Unit hideContainer$lambda$0$0;
                     hideContainer$lambda$0$0 = HudDriftCounter.hideContainer$lambda$0$0(HudDriftCounter.this, view);
@@ -396,7 +392,6 @@ public final class HudDriftCounter {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit hideContainer$lambda$0$0(HudDriftCounter hudDriftCounter, View view) {
         hudDriftCounter.snapHide(view);
         return Unit.INSTANCE;
@@ -434,8 +429,8 @@ public final class HudDriftCounter {
             if (elapsedRealtime <= 0) {
                 return;
             }
-            Runnable runnable = new Runnable() { // from class: ru.mrlargha.commonui.elements.hud.presentation.hud_screens.drift_counter.HudDriftCounter$restartMoneyTimerTicker$runnable$1
-                @Override // java.lang.Runnable
+            Runnable runnable = new Runnable() {
+                @Override
                 public void run() {
                     boolean canShowVisuals;
                     long j;
@@ -466,7 +461,6 @@ public final class HudDriftCounter {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void renderTimerText(long j, boolean z) {
         String formatHudDriftElapsedTime = HudDriftCounterDataKt.formatHudDriftElapsedTime(j <= 0 ? 0 : (int) ((j + 999) / 1000));
         if (z && Intrinsics.areEqual(this.lastTimerTargetText, formatHudDriftElapsedTime)) {
@@ -486,7 +480,7 @@ public final class HudDriftCounter {
         this.moneyTimerRunnable = null;
     }
 
-    static /* synthetic */ void updateNumber$default(HudDriftCounter hudDriftCounter, TextView textView, String str, boolean z, float f, int i, Object obj) {
+    static void updateNumber$default(HudDriftCounter hudDriftCounter, TextView textView, String str, boolean z, float f, int i, Object obj) {
         if ((i & 8) != 0) {
             f = 1.3f;
         }
@@ -503,8 +497,8 @@ public final class HudDriftCounter {
                 textView.setPivotX(textView.getWidth() / 2.0f);
                 textView.setPivotY(textView.getHeight() / 2.0f);
             }
-            textView.animate().scaleX(f).scaleY(f).setDuration(110L).withEndAction(new Runnable() { // from class: ru.mrlargha.commonui.elements.hud.presentation.hud_screens.drift_counter.HudDriftCounter$$ExternalSyntheticLambda0
-                @Override // java.lang.Runnable
+            textView.animate().scaleX(f).scaleY(f).setDuration(110L).withEndAction(new Runnable() {
+                @Override
                 public final void run() {
                     textView.animate().scaleX(1.0f).scaleY(1.0f).setDuration(110L).start();
                 }
@@ -523,8 +517,8 @@ public final class HudDriftCounter {
             textView.setAlpha(1.0f);
             textView.setTranslationY(0.0f);
         } else {
-            textView.animate().alpha(0.0f).translationY(-this.multiplierOffsetPx).setDuration(110L).withEndAction(new Runnable() { // from class: ru.mrlargha.commonui.elements.hud.presentation.hud_screens.drift_counter.HudDriftCounter$$ExternalSyntheticLambda5
-                @Override // java.lang.Runnable
+            textView.animate().alpha(0.0f).translationY(-this.multiplierOffsetPx).setDuration(110L).withEndAction(new Runnable() {
+                @Override
                 public final void run() {
                     HudDriftCounter.updateMultiplier$lambda$0(textView, str, this);
                 }
@@ -532,8 +526,7 @@ public final class HudDriftCounter {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void updateMultiplier$lambda$0(TextView textView, String str, HudDriftCounter hudDriftCounter) {
+    static final void updateMultiplier$lambda$0(TextView textView, String str, HudDriftCounter hudDriftCounter) {
         textView.setText(str);
         textView.setTranslationY(hudDriftCounter.multiplierOffsetPx);
         textView.animate().alpha(1.0f).translationY(0.0f).setDuration(110L).start();
@@ -556,16 +549,16 @@ public final class HudDriftCounter {
             speedSpeedStatus.setAlpha(0.0f);
             speedSpeedStatus.setTranslationY(0.0f);
             speedSpeedStatus.setVisibility(0);
-            Runnable runnable = new Runnable() { // from class: ru.mrlargha.commonui.elements.hud.presentation.hud_screens.drift_counter.HudDriftCounter$$ExternalSyntheticLambda1
-                @Override // java.lang.Runnable
+            Runnable runnable = new Runnable() {
+                @Override
                 public final void run() {
                     HudDriftCounter.startPointsRise$lambda$0(i, this, j2);
                 }
             };
             this.pointsDeltaRunnable = runnable;
             this.handler.postDelayed(runnable, 750L);
-            speedSpeedStatus.post(new Runnable() { // from class: ru.mrlargha.commonui.elements.hud.presentation.hud_screens.drift_counter.HudDriftCounter$$ExternalSyntheticLambda2
-                @Override // java.lang.Runnable
+            speedSpeedStatus.post(new Runnable() {
+                @Override
                 public final void run() {
                     HudDriftCounter.startPointsRise$lambda$1(i, this, j2, speedSpeedStatus);
                 }
@@ -573,8 +566,7 @@ public final class HudDriftCounter {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void startPointsRise$lambda$0(int i, HudDriftCounter hudDriftCounter, long j) {
+    static final void startPointsRise$lambda$0(int i, HudDriftCounter hudDriftCounter, long j) {
         if (i != hudDriftCounter.pointsFlightSeq) {
             return;
         }
@@ -587,8 +579,7 @@ public final class HudDriftCounter {
         hudDriftCounter.setPointsText(j);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void startPointsRise$lambda$1(final int i, final HudDriftCounter hudDriftCounter, final long j, final TextView textView) {
+    static final void startPointsRise$lambda$1(final int i, final HudDriftCounter hudDriftCounter, final long j, final TextView textView) {
         if (i != hudDriftCounter.pointsFlightSeq) {
             return;
         }
@@ -607,14 +598,14 @@ public final class HudDriftCounter {
         ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
         ofFloat.setDuration(550L);
         ofFloat.setInterpolator(new LinearInterpolator());
-        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: ru.mrlargha.commonui.elements.hud.presentation.hud_screens.drift_counter.HudDriftCounter$$ExternalSyntheticLambda10
-            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+            @Override
             public final void onAnimationUpdate(ValueAnimator valueAnimator) {
                 HudDriftCounter.startPointsRise$lambda$1$0$0(i, hudDriftCounter, r3, textView, deltaRiseY, r6, valueAnimator);
             }
         });
-        ofFloat.addListener(new AnimatorListenerAdapter() { // from class: ru.mrlargha.commonui.elements.hud.presentation.hud_screens.drift_counter.HudDriftCounter$startPointsRise$1$animator$1$2
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        ofFloat.addListener(new AnimatorListenerAdapter() {
+            @Override
             public void onAnimationEnd(Animator animation) {
                 int i2;
                 Intrinsics.checkNotNullParameter(animation, "animation");
@@ -630,7 +621,6 @@ public final class HudDriftCounter {
         ofFloat.start();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void startPointsRise$lambda$1$0$0(int i, HudDriftCounter hudDriftCounter, float f, TextView textView, float f2, float f3, ValueAnimator anim) {
         Intrinsics.checkNotNullParameter(anim, "anim");
         if (i != hudDriftCounter.pointsFlightSeq) {
@@ -649,7 +639,6 @@ public final class HudDriftCounter {
         textView.setAlpha(r0);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void finishPointsRise(int i, long j) {
         if (i != this.pointsFlightSeq) {
             return;
@@ -837,12 +826,10 @@ public final class HudDriftCounter {
         return view.getVisibility() == 0 && !z;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final boolean canShowVisuals() {
         return !this.temporarilyHidden && this.binding.getRoot().isAttachedToWindow();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void suppressVisuals() {
         this.pointsGeneration++;
         this.moneyGeneration++;
@@ -880,7 +867,6 @@ public final class HudDriftCounter {
         this.binding.getRoot().setAlpha(1.0f);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void restoreVisuals() {
         if (canShowVisuals()) {
             HudDriftPointsData hudDriftPointsData = this.pointsState;
@@ -896,8 +882,8 @@ public final class HudDriftCounter {
                 settlePointsTo(hudDriftPointsData);
                 LinearLayout speedContainer = this.binding.speedContainer;
                 Intrinsics.checkNotNullExpressionValue(speedContainer, "speedContainer");
-                showContainer(speedContainer, i, new Function0() { // from class: ru.mrlargha.commonui.elements.hud.presentation.hud_screens.drift_counter.HudDriftCounter$$ExternalSyntheticLambda12
-                    @Override // kotlin.jvm.functions.Function0
+                showContainer(speedContainer, i, new Function0() {
+                    @Override
                     public final Object invoke() {
                         int i2;
                         i2 = HudDriftCounter.this.pointsGeneration;
@@ -913,8 +899,8 @@ public final class HudDriftCounter {
                 restartMoneyTimerTicker(false);
                 LinearLayout scoreContainer = this.binding.scoreContainer;
                 Intrinsics.checkNotNullExpressionValue(scoreContainer, "scoreContainer");
-                showContainer(scoreContainer, i2, new Function0() { // from class: ru.mrlargha.commonui.elements.hud.presentation.hud_screens.drift_counter.HudDriftCounter$$ExternalSyntheticLambda13
-                    @Override // kotlin.jvm.functions.Function0
+                showContainer(scoreContainer, i2, new Function0() {
+                    @Override
                     public final Object invoke() {
                         int i3;
                         i3 = HudDriftCounter.this.moneyGeneration;
@@ -944,12 +930,9 @@ public final class HudDriftCounter {
         return 1.0f;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: HudDriftCounter.kt */
     @Metadata(d1 = {"\u0000$\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\t\n\u0002\b\u0002\n\u0002\u0010\u0007\n\u0002\b\b\n\u0002\u0010\b\n\u0002\b\u0003\b\u0082\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u000e\u0010\u0012\u001a\u00020\u00052\u0006\u0010\u0013\u001a\u00020\u0005R\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\bX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\bX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0011X\u0086T¢\u0006\u0002\n\u0000¨\u0006\u0014"}, d2 = {"Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/drift_counter/HudDriftCounter$Companion;", "", "<init>", "()V", "SHOW_HIDE_MS", "", "NUMBER_PULSE_HALF_MS", "NUMBER_PULSE_SCALE", "", "POINTS_PULSE_SCALE", "MULTIPLIER_HALF_MS", "DELTA_FADE_IN_MS", "DELTA_RISE_MS", "DELTA_FADE_OUT_MS", "FLIGHT_SAFETY_SLACK_MS", "MILLIS_PER_SECOND", "SPEED_LIMIT_KMH", "", "delayToNextSecond", "remainingMs", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
-    public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+    private static final class Companion {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

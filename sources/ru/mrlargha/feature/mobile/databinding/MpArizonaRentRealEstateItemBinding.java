@@ -8,7 +8,6 @@ import android.widget.TextView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.mobile.R;
-/* loaded from: classes6.dex */
 public final class MpArizonaRentRealEstateItemBinding implements ViewBinding {
     private final LinearLayout rootView;
     public final TextView tvPublished;
@@ -20,7 +19,7 @@ public final class MpArizonaRentRealEstateItemBinding implements ViewBinding {
         this.tvRealEstate = textView2;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

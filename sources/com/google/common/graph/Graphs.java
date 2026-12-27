@@ -20,12 +20,9 @@ import java.util.Queue;
 import java.util.Set;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class Graphs extends GraphsBridgeMethods {
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public enum NodeVisitState {
+    private enum NodeVisitState {
         PENDING,
         COMPLETE
     }
@@ -89,9 +86,7 @@ public final class Graphs extends GraphsBridgeMethods {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class NodeAndRemainingSuccessors<N> {
+    private static final class NodeAndRemainingSuccessors<N> {
         final N node;
         @CheckForNull
         Queue<N> remainingSuccessors;
@@ -105,7 +100,6 @@ public final class Graphs extends GraphsBridgeMethods {
         return graph.isDirected() || !Objects.equal(previousNode, nextNode);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public static <N> ImmutableGraph<N> transitiveClosure(Graph<N> graph) {
         ImmutableGraph.Builder<N1> immutable = GraphBuilder.from(graph).allowsSelfLoops(true).immutable();
         if (graph.isDirected()) {
@@ -174,19 +168,16 @@ public final class Graphs extends GraphsBridgeMethods {
         return endpoints.isOrdered() ? EndpointPair.ordered(endpoints.target(), endpoints.source()) : endpoints;
     }
 
-    /* loaded from: classes4.dex */
     private static class TransposedGraph<N> extends ForwardingGraph<N> {
         private final Graph<N> graph;
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.common.graph.ForwardingGraph, com.google.common.graph.BaseGraph, com.google.common.graph.PredecessorsFunction, com.google.common.graph.Graph
-        public /* bridge */ /* synthetic */ Iterable predecessors(Object node) {
+        @Override
+        public Iterable predecessors(Object node) {
             return predecessors((TransposedGraph<N>) node);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.common.graph.ForwardingGraph, com.google.common.graph.BaseGraph, com.google.common.graph.SuccessorsFunction, com.google.common.graph.Graph
-        public /* bridge */ /* synthetic */ Iterable successors(Object node) {
+        @Override
+        public Iterable successors(Object node) {
             return successors((TransposedGraph<N>) node);
         }
 
@@ -194,86 +185,77 @@ public final class Graphs extends GraphsBridgeMethods {
             this.graph = graph;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.graph.ForwardingGraph
+        @Override
         public Graph<N> delegate() {
             return this.graph;
         }
 
-        @Override // com.google.common.graph.ForwardingGraph, com.google.common.graph.BaseGraph, com.google.common.graph.PredecessorsFunction, com.google.common.graph.Graph
+        @Override
         public Set<N> predecessors(N node) {
             return delegate().successors((Graph<N>) node);
         }
 
-        @Override // com.google.common.graph.ForwardingGraph, com.google.common.graph.BaseGraph, com.google.common.graph.SuccessorsFunction, com.google.common.graph.Graph
+        @Override
         public Set<N> successors(N node) {
             return delegate().predecessors((Graph<N>) node);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: com.google.common.graph.Graphs$TransposedGraph$1  reason: invalid class name */
-        /* loaded from: classes4.dex */
-        public class AnonymousClass1 extends IncidentEdgeSet<N> {
+        class AnonymousClass1 extends IncidentEdgeSet<N> {
             AnonymousClass1(BaseGraph graph, Object node) {
                 super(graph, node);
             }
 
-            @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+            @Override
             public Iterator<EndpointPair<N>> iterator() {
-                return Iterators.transform(TransposedGraph.this.delegate().incidentEdges(this.node).iterator(), new Function() { // from class: com.google.common.graph.Graphs$TransposedGraph$1$$ExternalSyntheticLambda0
-                    @Override // com.google.common.base.Function
+                return Iterators.transform(TransposedGraph.this.delegate().incidentEdges(this.node).iterator(), new Function() {
+                    @Override
                     public final Object apply(Object obj) {
-                        return Graphs.TransposedGraph.AnonymousClass1.this.m9720x5749e417((EndpointPair) obj);
+                        return Graphs.TransposedGraph.AnonymousClass1.this.m9721x5749e417((EndpointPair) obj);
                     }
                 });
             }
 
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* renamed from: lambda$iterator$0$com-google-common-graph-Graphs$TransposedGraph$1  reason: not valid java name */
-            public /* synthetic */ EndpointPair m9720x5749e417(EndpointPair endpointPair) {
+            EndpointPair m9721x5749e417(EndpointPair endpointPair) {
                 return EndpointPair.of((Graph<?>) TransposedGraph.this.delegate(), endpointPair.nodeV(), endpointPair.nodeU());
             }
         }
 
-        @Override // com.google.common.graph.ForwardingGraph, com.google.common.graph.AbstractGraph, com.google.common.graph.AbstractBaseGraph, com.google.common.graph.BaseGraph
+        @Override
         public Set<EndpointPair<N>> incidentEdges(N node) {
             return new AnonymousClass1(this, node);
         }
 
-        @Override // com.google.common.graph.ForwardingGraph, com.google.common.graph.AbstractGraph, com.google.common.graph.AbstractBaseGraph, com.google.common.graph.BaseGraph
+        @Override
         public int inDegree(N node) {
             return delegate().outDegree(node);
         }
 
-        @Override // com.google.common.graph.ForwardingGraph, com.google.common.graph.AbstractGraph, com.google.common.graph.AbstractBaseGraph, com.google.common.graph.BaseGraph
+        @Override
         public int outDegree(N node) {
             return delegate().inDegree(node);
         }
 
-        @Override // com.google.common.graph.ForwardingGraph, com.google.common.graph.AbstractGraph, com.google.common.graph.AbstractBaseGraph, com.google.common.graph.BaseGraph
+        @Override
         public boolean hasEdgeConnecting(N nodeU, N nodeV) {
             return delegate().hasEdgeConnecting(nodeV, nodeU);
         }
 
-        @Override // com.google.common.graph.ForwardingGraph, com.google.common.graph.AbstractGraph, com.google.common.graph.AbstractBaseGraph, com.google.common.graph.BaseGraph
+        @Override
         public boolean hasEdgeConnecting(EndpointPair<N> endpoints) {
             return delegate().hasEdgeConnecting(Graphs.transpose(endpoints));
         }
     }
 
-    /* loaded from: classes4.dex */
     private static class TransposedValueGraph<N, V> extends ForwardingValueGraph<N, V> {
         private final ValueGraph<N, V> graph;
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.common.graph.ForwardingValueGraph, com.google.common.graph.BaseGraph, com.google.common.graph.PredecessorsFunction, com.google.common.graph.Graph
-        public /* bridge */ /* synthetic */ Iterable predecessors(Object node) {
+        @Override
+        public Iterable predecessors(Object node) {
             return predecessors((TransposedValueGraph<N, V>) node);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.common.graph.ForwardingValueGraph, com.google.common.graph.BaseGraph, com.google.common.graph.SuccessorsFunction, com.google.common.graph.Graph
-        public /* bridge */ /* synthetic */ Iterable successors(Object node) {
+        @Override
+        public Iterable successors(Object node) {
             return successors((TransposedValueGraph<N, V>) node);
         }
 
@@ -281,67 +263,64 @@ public final class Graphs extends GraphsBridgeMethods {
             this.graph = graph;
         }
 
-        @Override // com.google.common.graph.ForwardingValueGraph
+        @Override
         ValueGraph<N, V> delegate() {
             return this.graph;
         }
 
-        @Override // com.google.common.graph.ForwardingValueGraph, com.google.common.graph.BaseGraph, com.google.common.graph.PredecessorsFunction, com.google.common.graph.Graph
+        @Override
         public Set<N> predecessors(N node) {
             return delegate().successors((ValueGraph<N, V>) node);
         }
 
-        @Override // com.google.common.graph.ForwardingValueGraph, com.google.common.graph.BaseGraph, com.google.common.graph.SuccessorsFunction, com.google.common.graph.Graph
+        @Override
         public Set<N> successors(N node) {
             return delegate().predecessors((ValueGraph<N, V>) node);
         }
 
-        @Override // com.google.common.graph.ForwardingValueGraph, com.google.common.graph.AbstractValueGraph, com.google.common.graph.AbstractBaseGraph, com.google.common.graph.BaseGraph
+        @Override
         public int inDegree(N node) {
             return delegate().outDegree(node);
         }
 
-        @Override // com.google.common.graph.ForwardingValueGraph, com.google.common.graph.AbstractValueGraph, com.google.common.graph.AbstractBaseGraph, com.google.common.graph.BaseGraph
+        @Override
         public int outDegree(N node) {
             return delegate().inDegree(node);
         }
 
-        @Override // com.google.common.graph.ForwardingValueGraph, com.google.common.graph.AbstractValueGraph, com.google.common.graph.AbstractBaseGraph, com.google.common.graph.BaseGraph
+        @Override
         public boolean hasEdgeConnecting(N nodeU, N nodeV) {
             return delegate().hasEdgeConnecting(nodeV, nodeU);
         }
 
-        @Override // com.google.common.graph.ForwardingValueGraph, com.google.common.graph.AbstractValueGraph, com.google.common.graph.AbstractBaseGraph, com.google.common.graph.BaseGraph
+        @Override
         public boolean hasEdgeConnecting(EndpointPair<N> endpoints) {
             return delegate().hasEdgeConnecting(Graphs.transpose(endpoints));
         }
 
-        @Override // com.google.common.graph.ForwardingValueGraph, com.google.common.graph.ValueGraph
+        @Override
         @CheckForNull
         public V edgeValueOrDefault(N nodeU, N nodeV, @CheckForNull V defaultValue) {
             return delegate().edgeValueOrDefault(nodeV, nodeU, defaultValue);
         }
 
-        @Override // com.google.common.graph.ForwardingValueGraph, com.google.common.graph.ValueGraph
+        @Override
         @CheckForNull
         public V edgeValueOrDefault(EndpointPair<N> endpoints, @CheckForNull V defaultValue) {
             return delegate().edgeValueOrDefault(Graphs.transpose(endpoints), defaultValue);
         }
     }
 
-    /* loaded from: classes4.dex */
     private static class TransposedNetwork<N, E> extends ForwardingNetwork<N, E> {
         private final Network<N, E> network;
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.common.graph.ForwardingNetwork, com.google.common.graph.Network, com.google.common.graph.PredecessorsFunction, com.google.common.graph.Graph
-        public /* bridge */ /* synthetic */ Iterable predecessors(Object node) {
+        @Override
+        public Iterable predecessors(Object node) {
             return predecessors((TransposedNetwork<N, E>) node);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.common.graph.ForwardingNetwork, com.google.common.graph.Network, com.google.common.graph.SuccessorsFunction, com.google.common.graph.Graph
-        public /* bridge */ /* synthetic */ Iterable successors(Object node) {
+        @Override
+        public Iterable successors(Object node) {
             return successors((TransposedNetwork<N, E>) node);
         }
 
@@ -349,75 +328,75 @@ public final class Graphs extends GraphsBridgeMethods {
             this.network = network;
         }
 
-        @Override // com.google.common.graph.ForwardingNetwork
+        @Override
         Network<N, E> delegate() {
             return this.network;
         }
 
-        @Override // com.google.common.graph.ForwardingNetwork, com.google.common.graph.Network, com.google.common.graph.PredecessorsFunction, com.google.common.graph.Graph
+        @Override
         public Set<N> predecessors(N node) {
             return delegate().successors((Network<N, E>) node);
         }
 
-        @Override // com.google.common.graph.ForwardingNetwork, com.google.common.graph.Network, com.google.common.graph.SuccessorsFunction, com.google.common.graph.Graph
+        @Override
         public Set<N> successors(N node) {
             return delegate().predecessors((Network<N, E>) node);
         }
 
-        @Override // com.google.common.graph.ForwardingNetwork, com.google.common.graph.AbstractNetwork, com.google.common.graph.Network
+        @Override
         public int inDegree(N node) {
             return delegate().outDegree(node);
         }
 
-        @Override // com.google.common.graph.ForwardingNetwork, com.google.common.graph.AbstractNetwork, com.google.common.graph.Network
+        @Override
         public int outDegree(N node) {
             return delegate().inDegree(node);
         }
 
-        @Override // com.google.common.graph.ForwardingNetwork, com.google.common.graph.Network
+        @Override
         public Set<E> inEdges(N node) {
             return delegate().outEdges(node);
         }
 
-        @Override // com.google.common.graph.ForwardingNetwork, com.google.common.graph.Network
+        @Override
         public Set<E> outEdges(N node) {
             return delegate().inEdges(node);
         }
 
-        @Override // com.google.common.graph.ForwardingNetwork, com.google.common.graph.Network
+        @Override
         public EndpointPair<N> incidentNodes(E edge) {
             EndpointPair<N> incidentNodes = delegate().incidentNodes(edge);
             return EndpointPair.of((Network<?, ?>) this.network, (Object) incidentNodes.nodeV(), (Object) incidentNodes.nodeU());
         }
 
-        @Override // com.google.common.graph.ForwardingNetwork, com.google.common.graph.AbstractNetwork, com.google.common.graph.Network
+        @Override
         public Set<E> edgesConnecting(N nodeU, N nodeV) {
             return delegate().edgesConnecting(nodeV, nodeU);
         }
 
-        @Override // com.google.common.graph.ForwardingNetwork, com.google.common.graph.AbstractNetwork, com.google.common.graph.Network
+        @Override
         public Set<E> edgesConnecting(EndpointPair<N> endpoints) {
             return delegate().edgesConnecting(Graphs.transpose(endpoints));
         }
 
-        @Override // com.google.common.graph.ForwardingNetwork, com.google.common.graph.AbstractNetwork, com.google.common.graph.Network
+        @Override
         @CheckForNull
         public E edgeConnectingOrNull(N nodeU, N nodeV) {
             return delegate().edgeConnectingOrNull(nodeV, nodeU);
         }
 
-        @Override // com.google.common.graph.ForwardingNetwork, com.google.common.graph.AbstractNetwork, com.google.common.graph.Network
+        @Override
         @CheckForNull
         public E edgeConnectingOrNull(EndpointPair<N> endpoints) {
             return delegate().edgeConnectingOrNull(Graphs.transpose(endpoints));
         }
 
-        @Override // com.google.common.graph.ForwardingNetwork, com.google.common.graph.AbstractNetwork, com.google.common.graph.Network
+        @Override
         public boolean hasEdgeConnecting(N nodeU, N nodeV) {
             return delegate().hasEdgeConnecting(nodeV, nodeU);
         }
 
-        @Override // com.google.common.graph.ForwardingNetwork, com.google.common.graph.AbstractNetwork, com.google.common.graph.Network
+        @Override
         public boolean hasEdgeConnecting(EndpointPair<N> endpoints) {
             return delegate().hasEdgeConnecting(Graphs.transpose(endpoints));
         }
@@ -443,7 +422,6 @@ public final class Graphs extends GraphsBridgeMethods {
         return mutableGraph;
     }
 
-    /* JADX WARN: Type inference failed for: r4v4, types: [java.lang.Object] */
     public static <N, V> MutableValueGraph<N, V> inducedSubgraph(ValueGraph<N, V> graph, Iterable<? extends N> nodes) {
         MutableValueGraph<N, V> mutableValueGraph;
         if (nodes instanceof Collection) {
@@ -496,7 +474,6 @@ public final class Graphs extends GraphsBridgeMethods {
         return mutableGraph;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public static <N, V> MutableValueGraph<N, V> copyOf(ValueGraph<N, V> graph) {
         MutableValueGraph<N, V> mutableValueGraph = (MutableValueGraph<N, V>) ValueGraphBuilder.from(graph).expectedNodeCount(graph.nodes().size()).build();
         for (N n : graph.nodes()) {
@@ -520,26 +497,22 @@ public final class Graphs extends GraphsBridgeMethods {
         return mutableNetwork;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int checkNonNegative(int value) {
+    static int checkNonNegative(int value) {
         Preconditions.checkArgument(value >= 0, "Not true that %s is non-negative.", value);
         return value;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static long checkNonNegative(long value) {
+    static long checkNonNegative(long value) {
         Preconditions.checkArgument(value >= 0, "Not true that %s is non-negative.", value);
         return value;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int checkPositive(int value) {
+    static int checkPositive(int value) {
         Preconditions.checkArgument(value > 0, "Not true that %s is positive.", value);
         return value;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static long checkPositive(long value) {
+    static long checkPositive(long value) {
         Preconditions.checkArgument(value > 0, "Not true that %s is positive.", value);
         return value;
     }

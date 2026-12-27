@@ -1,10 +1,7 @@
 package com.google.android.gms.internal.measurement;
 
 import java.util.concurrent.ConcurrentHashMap;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement-base@@23.2.0 */
-/* loaded from: classes4.dex */
-public final class zzafl {
+final class zzafl {
     private static final zzafl zza = new zzafl();
     private final ConcurrentHashMap zzc = new ConcurrentHashMap();
     private final zzaet zzb = new zzaet();
@@ -12,8 +9,7 @@ public final class zzafl {
     private zzafl() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static zzafl zza() {
+    static zzafl zza() {
         return zza;
     }
 
@@ -24,8 +20,7 @@ public final class zzafl {
         return zzafpVar != null ? zzafpVar : zza2;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final zzafp zzb(Class cls) {
+    final zzafp zzb(Class cls) {
         Object obj = this.zzc.get(cls);
         if (obj == null) {
             return zzc(cls);

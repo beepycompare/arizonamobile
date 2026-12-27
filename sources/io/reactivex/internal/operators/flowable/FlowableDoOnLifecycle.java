@@ -11,7 +11,6 @@ import io.reactivex.internal.subscriptions.SubscriptionHelper;
 import io.reactivex.plugins.RxJavaPlugins;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableDoOnLifecycle<T> extends AbstractFlowableWithUpstream<T, T> {
     private final Action onCancel;
     private final LongConsumer onRequest;
@@ -24,12 +23,11 @@ public final class FlowableDoOnLifecycle<T> extends AbstractFlowableWithUpstream
         this.onCancel = action;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super T> subscriber) {
         this.source.subscribe((FlowableSubscriber) new SubscriptionLambdaSubscriber(subscriber, this.onSubscribe, this.onRequest, this.onCancel));
     }
 
-    /* loaded from: classes5.dex */
     static final class SubscriptionLambdaSubscriber<T> implements FlowableSubscriber<T>, Subscription {
         final Subscriber<? super T> downstream;
         final Action onCancel;
@@ -44,7 +42,7 @@ public final class FlowableDoOnLifecycle<T> extends AbstractFlowableWithUpstream
             this.onRequest = longConsumer;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             try {
                 this.onSubscribe.accept(subscription);
@@ -60,12 +58,12 @@ public final class FlowableDoOnLifecycle<T> extends AbstractFlowableWithUpstream
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             this.downstream.onNext(t);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             if (this.upstream != SubscriptionHelper.CANCELLED) {
                 this.downstream.onError(th);
@@ -74,14 +72,14 @@ public final class FlowableDoOnLifecycle<T> extends AbstractFlowableWithUpstream
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             if (this.upstream != SubscriptionHelper.CANCELLED) {
                 this.downstream.onComplete();
             }
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             try {
                 this.onRequest.accept(j);
@@ -92,7 +90,7 @@ public final class FlowableDoOnLifecycle<T> extends AbstractFlowableWithUpstream
             this.upstream.request(j);
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             Subscription subscription = this.upstream;
             if (subscription != SubscriptionHelper.CANCELLED) {

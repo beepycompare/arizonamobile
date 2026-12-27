@@ -3,20 +3,17 @@ package com.google.android.gms.internal.measurement;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 import java.util.Objects;
-/* compiled from: com.google.android.gms:play-services-measurement@@23.2.0 */
-/* loaded from: classes4.dex */
 final class zzac implements Iterator {
-    final /* synthetic */ Iterator zza;
-    final /* synthetic */ Iterator zzb;
+    final Iterator zza;
+    final Iterator zzb;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzac(zzae zzaeVar, Iterator it, Iterator it2) {
+    zzac(zzae zzaeVar, Iterator it, Iterator it2) {
         this.zza = it;
         this.zzb = it2;
         Objects.requireNonNull(zzaeVar);
     }
 
-    @Override // java.util.Iterator
+    @Override
     public final boolean hasNext() {
         if (this.zza.hasNext()) {
             return true;
@@ -24,8 +21,8 @@ final class zzac implements Iterator {
         return this.zzb.hasNext();
     }
 
-    @Override // java.util.Iterator
-    public final /* bridge */ /* synthetic */ Object next() {
+    @Override
+    public final Object next() {
         Iterator it = this.zza;
         if (it.hasNext()) {
             return new zzas(((Integer) it.next()).toString());

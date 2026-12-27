@@ -12,7 +12,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class SeasonalRodinaQuestScreenBinding implements ViewBinding {
     public final Guideline bottomLine;
     public final ImageView btnBack;
@@ -56,7 +55,7 @@ public final class SeasonalRodinaQuestScreenBinding implements ViewBinding {
         this.tvUserName = tvUserName;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

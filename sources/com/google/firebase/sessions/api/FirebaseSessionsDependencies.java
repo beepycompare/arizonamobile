@@ -2,27 +2,17 @@ package com.google.firebase.sessions.api;
 
 import android.util.Log;
 import com.google.firebase.sessions.FirebaseSessions;
-import com.google.firebase.sessions.api.FirebaseSessionsDependencies;
 import com.google.firebase.sessions.api.SessionSubscriber;
 import java.util.Collections;
-import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.concurrent.CountDownLatch;
 import kotlin.Metadata;
-import kotlin.ResultKt;
 import kotlin.Unit;
-import kotlin.collections.MapsKt;
-import kotlin.coroutines.Continuation;
-import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.jvm.JvmStatic;
-import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-import kotlinx.coroutines.InterruptibleKt;
-/* compiled from: FirebaseSessionsDependencies.kt */
 @Metadata(d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010%\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010$\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\n\bÆ\u0002\u0018\u00002\u00020\u0001:\u0001\u0018B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0010\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\u0006H\u0007J\u0010\u0010\r\u001a\u00020\u000b2\u0006\u0010\u000e\u001a\u00020\u000fH\u0007J\u001c\u0010\u0010\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u000f0\tH\u0080@¢\u0006\u0004\b\u0011\u0010\u0012J\u0015\u0010\u0013\u001a\u00020\u000f2\u0006\u0010\f\u001a\u00020\u0006H\u0001¢\u0006\u0002\b\u0014J\r\u0010\u0015\u001a\u00020\u000bH\u0001¢\u0006\u0002\b\u0016J\u0010\u0010\u0017\u001a\u00020\b2\u0006\u0010\f\u001a\u00020\u0006H\u0002RN\u0010\u0004\u001aB\u0012\f\u0012\n \u0007*\u0004\u0018\u00010\u00060\u0006\u0012\f\u0012\n \u0007*\u0004\u0018\u00010\b0\b \u0007* \u0012\f\u0012\n \u0007*\u0004\u0018\u00010\u00060\u0006\u0012\f\u0012\n \u0007*\u0004\u0018\u00010\b0\b\u0018\u00010\t0\u0005X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0019"}, d2 = {"Lcom/google/firebase/sessions/api/FirebaseSessionsDependencies;", "", "<init>", "()V", "dependencies", "", "Lcom/google/firebase/sessions/api/SessionSubscriber$Name;", "kotlin.jvm.PlatformType", "Lcom/google/firebase/sessions/api/FirebaseSessionsDependencies$Dependency;", "", "addDependency", "", "subscriberName", "register", "subscriber", "Lcom/google/firebase/sessions/api/SessionSubscriber;", "getRegisteredSubscribers", "getRegisteredSubscribers$com_google_firebase_firebase_sessions", "(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "getSubscriber", "getSubscriber$com_google_firebase_firebase_sessions", "reset", "reset$com_google_firebase_firebase_sessions", "getDependency", "Dependency", "com.google.firebase-firebase-sessions"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class FirebaseSessionsDependencies {
     public static final FirebaseSessionsDependencies INSTANCE = new FirebaseSessionsDependencies();
     private static final Map<SessionSubscriber.Name, Dependency> dependencies = Collections.synchronizedMap(new LinkedHashMap());
@@ -57,91 +47,103 @@ public final class FirebaseSessionsDependencies {
         dependency.getLatch().countDown();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0024  */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0044  */
-    /* JADX WARN: Removed duplicated region for block: B:17:0x006f  */
-    /* JADX WARN: Removed duplicated region for block: B:22:0x00aa A[RETURN] */
-    /* JADX WARN: Type inference failed for: r3v7, types: [java.util.Map] */
-    /* JADX WARN: Type inference failed for: r6v1 */
-    /* JADX WARN: Type inference failed for: r6v2 */
-    /* JADX WARN: Type inference failed for: r6v4, types: [java.util.Map] */
-    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:20:0x009e -> B:21:0x009f). Please submit an issue!!! */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final Object getRegisteredSubscribers$com_google_firebase_firebase_sessions(Continuation<? super Map<SessionSubscriber.Name, ? extends SessionSubscriber>> continuation) {
-        FirebaseSessionsDependencies$getRegisteredSubscribers$1 firebaseSessionsDependencies$getRegisteredSubscribers$1;
-        int i;
-        Iterator it;
-        LinkedHashMap linkedHashMap;
-        if (continuation instanceof FirebaseSessionsDependencies$getRegisteredSubscribers$1) {
-            firebaseSessionsDependencies$getRegisteredSubscribers$1 = (FirebaseSessionsDependencies$getRegisteredSubscribers$1) continuation;
-            if ((firebaseSessionsDependencies$getRegisteredSubscribers$1.label & Integer.MIN_VALUE) != 0) {
-                firebaseSessionsDependencies$getRegisteredSubscribers$1.label -= Integer.MIN_VALUE;
-                Object obj = firebaseSessionsDependencies$getRegisteredSubscribers$1.result;
-                Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                i = firebaseSessionsDependencies$getRegisteredSubscribers$1.label;
-                if (i != 0) {
-                    ResultKt.throwOnFailure(obj);
-                    Map<SessionSubscriber.Name, Dependency> dependencies2 = dependencies;
-                    Intrinsics.checkNotNullExpressionValue(dependencies2, "dependencies");
-                    it = dependencies2.entrySet().iterator();
-                    linkedHashMap = new LinkedHashMap(MapsKt.mapCapacity(dependencies2.size()));
-                    if (it.hasNext()) {
-                    }
-                } else if (i != 1) {
-                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                } else {
-                    Object key = firebaseSessionsDependencies$getRegisteredSubscribers$1.L$4;
-                    SessionSubscriber.Name name = (SessionSubscriber.Name) firebaseSessionsDependencies$getRegisteredSubscribers$1.L$2;
-                    it = (Iterator) firebaseSessionsDependencies$getRegisteredSubscribers$1.L$1;
-                    ?? r6 = (Map) firebaseSessionsDependencies$getRegisteredSubscribers$1.L$0;
-                    ResultKt.throwOnFailure(obj);
-                    LinkedHashMap linkedHashMap2 = (Map) firebaseSessionsDependencies$getRegisteredSubscribers$1.L$3;
-                    linkedHashMap2.put(key, INSTANCE.getSubscriber$com_google_firebase_firebase_sessions(name));
-                    linkedHashMap = r6;
-                    if (it.hasNext()) {
-                        Map.Entry entry = (Map.Entry) it.next();
-                        key = entry.getKey();
-                        name = (SessionSubscriber.Name) entry.getKey();
-                        final Dependency dependency = (Dependency) entry.getValue();
-                        Function0 function0 = new Function0() { // from class: com.google.firebase.sessions.api.FirebaseSessionsDependencies$$ExternalSyntheticLambda0
-                            @Override // kotlin.jvm.functions.Function0
-                            public final Object invoke() {
-                                return FirebaseSessionsDependencies.getRegisteredSubscribers$lambda$2$lambda$1(FirebaseSessionsDependencies.Dependency.this);
-                            }
-                        };
-                        firebaseSessionsDependencies$getRegisteredSubscribers$1.L$0 = linkedHashMap;
-                        firebaseSessionsDependencies$getRegisteredSubscribers$1.L$1 = it;
-                        firebaseSessionsDependencies$getRegisteredSubscribers$1.L$2 = name;
-                        firebaseSessionsDependencies$getRegisteredSubscribers$1.L$3 = linkedHashMap;
-                        firebaseSessionsDependencies$getRegisteredSubscribers$1.L$4 = key;
-                        firebaseSessionsDependencies$getRegisteredSubscribers$1.label = 1;
-                        if (InterruptibleKt.runInterruptible$default(null, function0, firebaseSessionsDependencies$getRegisteredSubscribers$1, 1, null) == coroutine_suspended) {
-                            return coroutine_suspended;
-                        }
-                        r6 = linkedHashMap;
-                        linkedHashMap2 = linkedHashMap;
-                        linkedHashMap2.put(key, INSTANCE.getSubscriber$com_google_firebase_firebase_sessions(name));
-                        linkedHashMap = r6;
-                        if (it.hasNext()) {
-                            return linkedHashMap;
-                        }
-                    }
-                }
-            }
-        }
-        firebaseSessionsDependencies$getRegisteredSubscribers$1 = new FirebaseSessionsDependencies$getRegisteredSubscribers$1(this, continuation);
-        Object obj2 = firebaseSessionsDependencies$getRegisteredSubscribers$1.result;
-        Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i = firebaseSessionsDependencies$getRegisteredSubscribers$1.label;
-        if (i != 0) {
-        }
+    public final java.lang.Object getRegisteredSubscribers$com_google_firebase_firebase_sessions(kotlin.coroutines.Continuation<? super java.util.Map<com.google.firebase.sessions.api.SessionSubscriber.Name, ? extends com.google.firebase.sessions.api.SessionSubscriber>> r8) {
+        /*
+            r7 = this;
+            boolean r0 = r8 instanceof com.google.firebase.sessions.api.FirebaseSessionsDependencies$getRegisteredSubscribers$1
+            if (r0 == 0) goto L14
+            r0 = r8
+            com.google.firebase.sessions.api.FirebaseSessionsDependencies$getRegisteredSubscribers$1 r0 = (com.google.firebase.sessions.api.FirebaseSessionsDependencies$getRegisteredSubscribers$1) r0
+            int r1 = r0.label
+            r2 = -2147483648(0xffffffff80000000, float:-0.0)
+            r1 = r1 & r2
+            if (r1 == 0) goto L14
+            int r7 = r0.label
+            int r7 = r7 - r2
+            r0.label = r7
+            goto L19
+        L14:
+            com.google.firebase.sessions.api.FirebaseSessionsDependencies$getRegisteredSubscribers$1 r0 = new com.google.firebase.sessions.api.FirebaseSessionsDependencies$getRegisteredSubscribers$1
+            r0.<init>(r7, r8)
+        L19:
+            java.lang.Object r7 = r0.result
+            java.lang.Object r8 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            int r1 = r0.label
+            r2 = 1
+            if (r1 == 0) goto L44
+            if (r1 != r2) goto L3c
+            java.lang.Object r1 = r0.L$4
+            java.lang.Object r3 = r0.L$3
+            java.util.Map r3 = (java.util.Map) r3
+            java.lang.Object r4 = r0.L$2
+            com.google.firebase.sessions.api.SessionSubscriber$Name r4 = (com.google.firebase.sessions.api.SessionSubscriber.Name) r4
+            java.lang.Object r5 = r0.L$1
+            java.util.Iterator r5 = (java.util.Iterator) r5
+            java.lang.Object r6 = r0.L$0
+            java.util.Map r6 = (java.util.Map) r6
+            kotlin.ResultKt.throwOnFailure(r7)
+            goto L9f
+        L3c:
+            java.lang.IllegalStateException r7 = new java.lang.IllegalStateException
+            java.lang.String r8 = "call to 'resume' before 'invoke' with coroutine"
+            r7.<init>(r8)
+            throw r7
+        L44:
+            kotlin.ResultKt.throwOnFailure(r7)
+            java.util.Map<com.google.firebase.sessions.api.SessionSubscriber$Name, com.google.firebase.sessions.api.FirebaseSessionsDependencies$Dependency> r7 = com.google.firebase.sessions.api.FirebaseSessionsDependencies.dependencies
+            java.lang.String r1 = "dependencies"
+            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r7, r1)
+            java.util.LinkedHashMap r1 = new java.util.LinkedHashMap
+            int r3 = r7.size()
+            int r3 = kotlin.collections.MapsKt.mapCapacity(r3)
+            r1.<init>(r3)
+            java.util.Map r1 = (java.util.Map) r1
+            java.util.Set r7 = r7.entrySet()
+            java.lang.Iterable r7 = (java.lang.Iterable) r7
+            java.util.Iterator r7 = r7.iterator()
+            r5 = r7
+            r3 = r1
+        L69:
+            boolean r7 = r5.hasNext()
+            if (r7 == 0) goto Laa
+            java.lang.Object r7 = r5.next()
+            java.util.Map$Entry r7 = (java.util.Map.Entry) r7
+            java.lang.Object r1 = r7.getKey()
+            java.lang.Object r4 = r7.getKey()
+            com.google.firebase.sessions.api.SessionSubscriber$Name r4 = (com.google.firebase.sessions.api.SessionSubscriber.Name) r4
+            java.lang.Object r7 = r7.getValue()
+            com.google.firebase.sessions.api.FirebaseSessionsDependencies$Dependency r7 = (com.google.firebase.sessions.api.FirebaseSessionsDependencies.Dependency) r7
+            com.google.firebase.sessions.api.FirebaseSessionsDependencies$$ExternalSyntheticLambda0 r6 = new com.google.firebase.sessions.api.FirebaseSessionsDependencies$$ExternalSyntheticLambda0
+            r6.<init>()
+            r0.L$0 = r3
+            r0.L$1 = r5
+            r0.L$2 = r4
+            r0.L$3 = r3
+            r0.L$4 = r1
+            r0.label = r2
+            r7 = 0
+            java.lang.Object r7 = kotlinx.coroutines.InterruptibleKt.runInterruptible$default(r7, r6, r0, r2, r7)
+            if (r7 != r8) goto L9e
+            return r8
+        L9e:
+            r6 = r3
+        L9f:
+            com.google.firebase.sessions.api.FirebaseSessionsDependencies r7 = com.google.firebase.sessions.api.FirebaseSessionsDependencies.INSTANCE
+            com.google.firebase.sessions.api.SessionSubscriber r7 = r7.getSubscriber$com_google_firebase_firebase_sessions(r4)
+            r3.put(r1, r7)
+            r3 = r6
+            goto L69
+        Laa:
+            return r3
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.firebase.sessions.api.FirebaseSessionsDependencies.getRegisteredSubscribers$com_google_firebase_firebase_sessions(kotlin.coroutines.Continuation):java.lang.Object");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit getRegisteredSubscribers$lambda$2$lambda$1(Dependency dependency) {
+    static final Unit getRegisteredSubscribers$lambda$2$lambda$1(Dependency dependency) {
         dependency.getLatch().await();
         return Unit.INSTANCE;
     }
@@ -170,15 +172,12 @@ public final class FirebaseSessionsDependencies {
         throw new IllegalStateException("Cannot get dependency " + name + ". Dependencies should be added at class load time.");
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: FirebaseSessionsDependencies.kt */
     @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\f\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0082\b\u0018\u00002\u00020\u0001B\u001b\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\t\u0010\u000e\u001a\u00020\u0003HÆ\u0003J\u000b\u0010\u000f\u001a\u0004\u0018\u00010\u0005HÆ\u0003J\u001f\u0010\u0010\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005HÆ\u0001J\u0013\u0010\u0011\u001a\u00020\u00122\b\u0010\u0013\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010\u0014\u001a\u00020\u0015HÖ\u0001J\t\u0010\u0016\u001a\u00020\u0017HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u001c\u0010\u0004\u001a\u0004\u0018\u00010\u0005X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\n\u0010\u000b\"\u0004\b\f\u0010\r¨\u0006\u0018"}, d2 = {"Lcom/google/firebase/sessions/api/FirebaseSessionsDependencies$Dependency;", "", "latch", "Ljava/util/concurrent/CountDownLatch;", "subscriber", "Lcom/google/firebase/sessions/api/SessionSubscriber;", "<init>", "(Ljava/util/concurrent/CountDownLatch;Lcom/google/firebase/sessions/api/SessionSubscriber;)V", "getLatch", "()Ljava/util/concurrent/CountDownLatch;", "getSubscriber", "()Lcom/google/firebase/sessions/api/SessionSubscriber;", "setSubscriber", "(Lcom/google/firebase/sessions/api/SessionSubscriber;)V", "component1", "component2", "copy", "equals", "", "other", "hashCode", "", "toString", "", "com.google.firebase-firebase-sessions"}, k = 1, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes5.dex */
-    public static final class Dependency {
+    private static final class Dependency {
         private final CountDownLatch latch;
         private SessionSubscriber subscriber;
 
-        public static /* synthetic */ Dependency copy$default(Dependency dependency, CountDownLatch countDownLatch, SessionSubscriber sessionSubscriber, int i, Object obj) {
+        public static Dependency copy$default(Dependency dependency, CountDownLatch countDownLatch, SessionSubscriber sessionSubscriber, int i, Object obj) {
             if ((i & 1) != 0) {
                 countDownLatch = dependency.latch;
             }
@@ -228,7 +227,7 @@ public final class FirebaseSessionsDependencies {
             this.subscriber = sessionSubscriber;
         }
 
-        public /* synthetic */ Dependency(CountDownLatch countDownLatch, SessionSubscriber sessionSubscriber, int i, DefaultConstructorMarker defaultConstructorMarker) {
+        public Dependency(CountDownLatch countDownLatch, SessionSubscriber sessionSubscriber, int i, DefaultConstructorMarker defaultConstructorMarker) {
             this(countDownLatch, (i & 2) != 0 ? null : sessionSubscriber);
         }
 

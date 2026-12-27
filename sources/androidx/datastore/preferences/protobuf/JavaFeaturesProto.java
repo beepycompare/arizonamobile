@@ -7,12 +7,10 @@ import androidx.datastore.preferences.protobuf.WireFormat;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.ByteBuffer;
-/* loaded from: classes2.dex */
 public final class JavaFeaturesProto {
     public static final int JAVA_FIELD_NUMBER = 1001;
     public static final GeneratedMessageLite.GeneratedExtension<DescriptorProtos.FeatureSet, JavaFeatures> java_ = GeneratedMessageLite.newSingularGeneratedExtension(DescriptorProtos.FeatureSet.getDefaultInstance(), JavaFeatures.getDefaultInstance(), JavaFeatures.getDefaultInstance(), null, 1001, WireFormat.FieldType.MESSAGE, JavaFeatures.class);
 
-    /* loaded from: classes2.dex */
     public interface JavaFeaturesOrBuilder extends MessageLiteOrBuilder {
         boolean getLegacyClosedEnum();
 
@@ -30,7 +28,6 @@ public final class JavaFeaturesProto {
         registry.add((GeneratedMessageLite.GeneratedExtension<?, ?>) java_);
     }
 
-    /* loaded from: classes2.dex */
     public static final class JavaFeatures extends GeneratedMessageLite<JavaFeatures, Builder> implements JavaFeaturesOrBuilder {
         private static final JavaFeatures DEFAULT_INSTANCE;
         public static final int LEGACY_CLOSED_ENUM_FIELD_NUMBER = 1;
@@ -43,24 +40,23 @@ public final class JavaFeaturesProto {
         private JavaFeatures() {
         }
 
-        /* loaded from: classes2.dex */
         public enum Utf8Validation implements Internal.EnumLite {
             UTF8_VALIDATION_UNKNOWN(0),
             DEFAULT(1),
             VERIFY(2);
-            
+
             public static final int DEFAULT_VALUE = 1;
             public static final int UTF8_VALIDATION_UNKNOWN_VALUE = 0;
             public static final int VERIFY_VALUE = 2;
-            private static final Internal.EnumLiteMap<Utf8Validation> internalValueMap = new Internal.EnumLiteMap<Utf8Validation>() { // from class: androidx.datastore.preferences.protobuf.JavaFeaturesProto.JavaFeatures.Utf8Validation.1
-                @Override // androidx.datastore.preferences.protobuf.Internal.EnumLiteMap
+            private static final Internal.EnumLiteMap<Utf8Validation> internalValueMap = new Internal.EnumLiteMap<Utf8Validation>() {
+                @Override
                 public Utf8Validation findValueByNumber(int number) {
                     return Utf8Validation.forNumber(number);
                 }
             };
             private final int value;
 
-            @Override // androidx.datastore.preferences.protobuf.Internal.EnumLite
+            @Override
             public final int getNumber() {
                 return this.value;
             }
@@ -91,15 +87,13 @@ public final class JavaFeaturesProto {
                 return Utf8ValidationVerifier.INSTANCE;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
-            /* loaded from: classes2.dex */
-            public static final class Utf8ValidationVerifier implements Internal.EnumVerifier {
+            private static final class Utf8ValidationVerifier implements Internal.EnumVerifier {
                 static final Internal.EnumVerifier INSTANCE = new Utf8ValidationVerifier();
 
                 private Utf8ValidationVerifier() {
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.Internal.EnumVerifier
+                @Override
                 public boolean isInRange(int number) {
                     return Utf8Validation.forNumber(number) != null;
                 }
@@ -110,46 +104,42 @@ public final class JavaFeaturesProto {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.JavaFeaturesProto.JavaFeaturesOrBuilder
+        @Override
         public boolean hasLegacyClosedEnum() {
             return (this.bitField0_ & 1) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.JavaFeaturesProto.JavaFeaturesOrBuilder
+        @Override
         public boolean getLegacyClosedEnum() {
             return this.legacyClosedEnum_;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setLegacyClosedEnum(boolean value) {
             this.bitField0_ |= 1;
             this.legacyClosedEnum_ = value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearLegacyClosedEnum() {
             this.bitField0_ &= -2;
             this.legacyClosedEnum_ = false;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.JavaFeaturesProto.JavaFeaturesOrBuilder
+        @Override
         public boolean hasUtf8Validation() {
             return (this.bitField0_ & 2) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.JavaFeaturesProto.JavaFeaturesOrBuilder
+        @Override
         public Utf8Validation getUtf8Validation() {
             Utf8Validation forNumber = Utf8Validation.forNumber(this.utf8Validation_);
             return forNumber == null ? Utf8Validation.UTF8_VALIDATION_UNKNOWN : forNumber;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setUtf8Validation(Utf8Validation value) {
             this.utf8Validation_ = value.getNumber();
             this.bitField0_ |= 2;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearUtf8Validation() {
             this.bitField0_ &= -3;
             this.utf8Validation_ = 0;
@@ -211,9 +201,8 @@ public final class JavaFeaturesProto {
             return DEFAULT_INSTANCE.createBuilder(prototype);
         }
 
-        /* loaded from: classes2.dex */
         public static final class Builder extends GeneratedMessageLite.Builder<JavaFeatures, Builder> implements JavaFeaturesOrBuilder {
-            /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
+            Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
 
@@ -221,12 +210,12 @@ public final class JavaFeaturesProto {
                 super(JavaFeatures.DEFAULT_INSTANCE);
             }
 
-            @Override // androidx.datastore.preferences.protobuf.JavaFeaturesProto.JavaFeaturesOrBuilder
+            @Override
             public boolean hasLegacyClosedEnum() {
                 return ((JavaFeatures) this.instance).hasLegacyClosedEnum();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.JavaFeaturesProto.JavaFeaturesOrBuilder
+            @Override
             public boolean getLegacyClosedEnum() {
                 return ((JavaFeatures) this.instance).getLegacyClosedEnum();
             }
@@ -243,12 +232,12 @@ public final class JavaFeaturesProto {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.JavaFeaturesProto.JavaFeaturesOrBuilder
+            @Override
             public boolean hasUtf8Validation() {
                 return ((JavaFeatures) this.instance).hasUtf8Validation();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.JavaFeaturesProto.JavaFeaturesOrBuilder
+            @Override
             public Utf8Validation getUtf8Validation() {
                 return ((JavaFeatures) this.instance).getUtf8Validation();
             }
@@ -266,7 +255,7 @@ public final class JavaFeaturesProto {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite
+        @Override
         protected final Object dynamicMethod(GeneratedMessageLite.MethodToInvoke method, Object arg0, Object arg1) {
             Parser parser;
             switch (AnonymousClass1.$SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[method.ordinal()]) {
@@ -315,10 +304,8 @@ public final class JavaFeaturesProto {
         }
     }
 
-    /* renamed from: androidx.datastore.preferences.protobuf.JavaFeaturesProto$1  reason: invalid class name */
-    /* loaded from: classes2.dex */
-    static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke;
 
         static {
             int[] iArr = new int[GeneratedMessageLite.MethodToInvoke.values().length];

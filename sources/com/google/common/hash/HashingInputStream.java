@@ -5,15 +5,14 @@ import java.io.FilterInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class HashingInputStream extends FilterInputStream {
     private final Hasher hasher;
 
-    @Override // java.io.FilterInputStream, java.io.InputStream
+    @Override
     public void mark(int readlimit) {
     }
 
-    @Override // java.io.FilterInputStream, java.io.InputStream
+    @Override
     public boolean markSupported() {
         return false;
     }
@@ -23,7 +22,7 @@ public final class HashingInputStream extends FilterInputStream {
         this.hasher = (Hasher) Preconditions.checkNotNull(hashFunction.newHasher());
     }
 
-    @Override // java.io.FilterInputStream, java.io.InputStream
+    @Override
     public int read() throws IOException {
         int read = this.in.read();
         if (read != -1) {
@@ -32,7 +31,7 @@ public final class HashingInputStream extends FilterInputStream {
         return read;
     }
 
-    @Override // java.io.FilterInputStream, java.io.InputStream
+    @Override
     public int read(byte[] bytes, int off, int len) throws IOException {
         int read = this.in.read(bytes, off, len);
         if (read != -1) {
@@ -41,7 +40,7 @@ public final class HashingInputStream extends FilterInputStream {
         return read;
     }
 
-    @Override // java.io.FilterInputStream, java.io.InputStream
+    @Override
     public void reset() throws IOException {
         throw new IOException("reset not supported");
     }

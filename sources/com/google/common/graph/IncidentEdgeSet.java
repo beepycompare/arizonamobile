@@ -4,23 +4,21 @@ import java.util.AbstractSet;
 import java.util.Set;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 abstract class IncidentEdgeSet<N> extends AbstractSet<EndpointPair<N>> {
     final BaseGraph<N> graph;
     final N node;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public IncidentEdgeSet(BaseGraph<N> graph, N node) {
+    IncidentEdgeSet(BaseGraph<N> graph, N node) {
         this.graph = graph;
         this.node = node;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override
     public boolean remove(@CheckForNull Object o) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override
     public int size() {
         boolean isDirected = this.graph.isDirected();
         BaseGraph<N> baseGraph = this.graph;
@@ -30,7 +28,7 @@ abstract class IncidentEdgeSet<N> extends AbstractSet<EndpointPair<N>> {
         return baseGraph.adjacentNodes(this.node).size();
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override
     public boolean contains(@CheckForNull Object obj) {
         if (obj instanceof EndpointPair) {
             EndpointPair endpointPair = (EndpointPair) obj;

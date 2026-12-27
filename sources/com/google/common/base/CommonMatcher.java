@@ -1,6 +1,5 @@
 package com.google.common.base;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 abstract class CommonMatcher {
     public abstract int end();
 
@@ -13,4 +12,7 @@ abstract class CommonMatcher {
     public abstract String replaceAll(String replacement);
 
     public abstract int start();
+
+    CommonMatcher() {
+    }
 }

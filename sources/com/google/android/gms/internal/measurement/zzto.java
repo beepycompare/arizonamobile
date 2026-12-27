@@ -10,10 +10,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.Executor;
 import java.util.concurrent.Future;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzto implements AsyncFunction {
-    public static final /* synthetic */ int zza = 0;
+    public static final int zza = 0;
     private final List zzb;
     private final Executor zzc;
 
@@ -26,8 +24,8 @@ public final class zzto implements AsyncFunction {
         return new zzto(list, executor);
     }
 
-    @Override // com.google.common.util.concurrent.AsyncFunction
-    public final /* bridge */ /* synthetic */ ListenableFuture apply(Object obj) throws Exception {
+    @Override
+    public final ListenableFuture apply(Object obj) throws Exception {
         List<zztj> list = this.zzb;
         zzth zzthVar = (zzth) obj;
         final int size = list.size();
@@ -35,31 +33,29 @@ public final class zzto implements AsyncFunction {
         for (zztj zztjVar : list) {
             arrayList.add(zztjVar.zza());
         }
-        return Futures.transformAsync(zzthVar.zza(zzxa.zzc(new AsyncFunction() { // from class: com.google.android.gms.internal.measurement.zztn
-            @Override // com.google.common.util.concurrent.AsyncFunction
-            public final /* synthetic */ ListenableFuture apply(Object obj2) {
+        return Futures.transformAsync(zzthVar.zza(zzxa.zzc(new AsyncFunction() {
+            @Override
+            public final ListenableFuture apply(Object obj2) {
                 return zzto.this.zzb(arrayList, size, (zzafc) obj2);
             }
-        }), MoreExecutors.directExecutor()), zzxa.zzc(new AsyncFunction() { // from class: com.google.android.gms.internal.measurement.zztk
-            @Override // com.google.common.util.concurrent.AsyncFunction
-            public final /* synthetic */ ListenableFuture apply(Object obj2) {
+        }), MoreExecutors.directExecutor()), zzxa.zzc(new AsyncFunction() {
+            @Override
+            public final ListenableFuture apply(Object obj2) {
                 return zzto.this.zzc(size, arrayList, obj2);
             }
         }), MoreExecutors.directExecutor());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ ListenableFuture zzb(final List list, final int i, final zzafc zzafcVar) {
-        return Futures.whenAllComplete(list).callAsync(zzxa.zzb(new AsyncCallable() { // from class: com.google.android.gms.internal.measurement.zztl
-            @Override // com.google.common.util.concurrent.AsyncCallable
-            public final /* synthetic */ ListenableFuture call() {
+    final ListenableFuture zzb(final List list, final int i, final zzafc zzafcVar) {
+        return Futures.whenAllComplete(list).callAsync(zzxa.zzb(new AsyncCallable() {
+            @Override
+            public final ListenableFuture call() {
                 return zzto.this.zzd(zzafcVar, i, list);
             }
         }), this.zzc);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ ListenableFuture zzc(int i, List list, Object obj) {
+    final ListenableFuture zzc(int i, List list, Object obj) {
         ArrayList arrayList = new ArrayList(i);
         for (int i2 = 0; i2 < i; i2++) {
             if (((Boolean) Futures.getDone((Future) list.get(i2))).booleanValue()) {
@@ -69,15 +65,14 @@ public final class zzto implements AsyncFunction {
         return Futures.whenAllSucceed(arrayList).call(Callables.returning(null), MoreExecutors.directExecutor());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ ListenableFuture zzd(zzafc zzafcVar, int i, List list) {
+    final ListenableFuture zzd(zzafc zzafcVar, int i, List list) {
         ListenableFuture immediateFuture = Futures.immediateFuture(zzafcVar);
         for (int i2 = 0; i2 < i; i2++) {
             if (((Boolean) Futures.getDone((Future) list.get(i2))).booleanValue()) {
                 final zztj zztjVar = (zztj) this.zzb.get(i2);
-                immediateFuture = Futures.transformAsync(immediateFuture, zzxa.zzc(new AsyncFunction() { // from class: com.google.android.gms.internal.measurement.zztm
-                    @Override // com.google.common.util.concurrent.AsyncFunction
-                    public final /* synthetic */ ListenableFuture apply(Object obj) {
+                immediateFuture = Futures.transformAsync(immediateFuture, zzxa.zzc(new AsyncFunction() {
+                    @Override
+                    public final ListenableFuture apply(Object obj) {
                         zzafc zzafcVar2 = (zzafc) obj;
                         int i3 = zzto.zza;
                         return zztj.this.zzc();

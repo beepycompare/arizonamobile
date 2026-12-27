@@ -1,7 +1,6 @@
 package ru.mrlargha.commonui.elements.employmentNote.presentation;
 
 import android.app.Activity;
-import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
@@ -13,8 +12,6 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.imageview.ShapeableImageView;
 import com.google.android.material.textview.MaterialTextView;
-import java.util.ArrayList;
-import java.util.Collection;
 import java.util.List;
 import java.util.Set;
 import kotlin.Metadata;
@@ -26,10 +23,8 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.Charsets;
-import kotlin.text.StringsKt;
 import kotlinx.coroutines.BuildersKt__Builders_commonKt;
 import kotlinx.coroutines.Dispatchers;
-import okhttp3.internal.ws.WebSocketProtocol;
 import ru.mrlargha.commonui.R;
 import ru.mrlargha.commonui.core.IBackendNotifier;
 import ru.mrlargha.commonui.core.SAMPUIElement;
@@ -39,20 +34,15 @@ import ru.mrlargha.commonui.databinding.EmploymentTasksScreenBinding;
 import ru.mrlargha.commonui.databinding.LayoutEmploymentInfoBinding;
 import ru.mrlargha.commonui.elements.authorization.presentation.InterfaceController;
 import ru.mrlargha.commonui.elements.employmentNote.domain.FractionTasks;
-import ru.mrlargha.commonui.elements.employmentNote.domain.TaskHistory;
 import ru.mrlargha.commonui.elements.employmentNote.domain.TaskInfo;
 import ru.mrlargha.commonui.elements.employmentNote.domain.TaskListResponse;
 import ru.mrlargha.commonui.elements.employmentNote.domain.TaskStats;
 import ru.mrlargha.commonui.elements.employmentNote.presentation.adapter.EmploymentHistoryAdapter;
 import ru.mrlargha.commonui.elements.employmentNote.presentation.adapter.TaskAdapter;
-import ru.mrlargha.commonui.utils.GsonStore;
-import ru.mrlargha.commonui.utils.MapperKt;
 import ru.mrlargha.commonui.utils.StringKt;
 import ru.mrlargha.commonui.utils.UtilsKt;
 import ru.mrlargha.commonui.utils.ui.ArizonaRetrofit;
-/* compiled from: EmploymentTaskScreen.kt */
 @Metadata(d1 = {"\u0000t\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\n\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0006\u0018\u0000 62\u00020\u00012\u00020\u0002:\u000256B\u0017\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\u0006\u0010\u0005\u001a\u00020\u0006¢\u0006\u0004\b\u0007\u0010\bJ\u0010\u0010\u001e\u001a\u00020\u001f2\u0006\u0010 \u001a\u00020\u0014H\u0016J\b\u0010!\u001a\u00020\u001fH\u0002J\b\u0010\"\u001a\u00020\u001fH\u0002J\u0010\u0010#\u001a\u00020\u001f2\u0006\u0010$\u001a\u00020\u0006H\u0002J\b\u0010%\u001a\u00020\u001fH\u0002J\u0018\u0010&\u001a\u00020\u001f2\u0006\u0010'\u001a\u00020\u00172\u0006\u0010(\u001a\u00020\u0006H\u0016J\u0010\u0010)\u001a\u00020*2\u0006\u0010+\u001a\u00020,H\u0002J\u0010\u0010-\u001a\u00020\u001f2\u0006\u0010.\u001a\u00020\u0014H\u0002J\u0010\u0010/\u001a\u00020\u001f2\u0006\u00100\u001a\u000201H\u0002J\u0010\u00102\u001a\u00020\u001f2\u0006\u0010 \u001a\u00020\u0014H\u0002J\u0018\u00103\u001a\u00020\u001f2\u0006\u0010'\u001a\u00020\u00172\u0006\u0010(\u001a\u00020\u0006H\u0002J\b\u00104\u001a\u00020\u001fH\u0002R\u000e\u0010\t\u001a\u00020\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u000eX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0010X\u0082.¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\u0012X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\u0014X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0015\u001a\u00020\u0014X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0017X\u0082\u000e¢\u0006\u0002\n\u0000R\u0011\u0010\u0018\u001a\u00020\u0019¢\u0006\b\n\u0000\u001a\u0004\b\u001a\u0010\u001bR\u000e\u0010\u001c\u001a\u00020\u001dX\u0082\u0004¢\u0006\u0002\n\u0000¨\u00067"}, d2 = {"Lru/mrlargha/commonui/elements/employmentNote/presentation/EmploymentTaskScreen;", "Lru/mrlargha/commonui/core/SAMPUIElement;", "Lru/mrlargha/commonui/elements/authorization/presentation/InterfaceController;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "<init>", "(Landroid/app/Activity;I)V", "screen", "Landroidx/constraintlayout/widget/ConstraintLayout;", "binding", "Lru/mrlargha/commonui/databinding/EmploymentTasksScreenBinding;", "frontendNotifier", "Lru/mrlargha/commonui/core/IBackendNotifier;", "taskAdapter", "Lru/mrlargha/commonui/elements/employmentNote/presentation/adapter/TaskAdapter;", "employmentHistoryAdapter", "Lru/mrlargha/commonui/elements/employmentNote/presentation/adapter/EmploymentHistoryAdapter;", "isEmptyTasks", "", "isEmptyHistory", "currentMemberName", "", "client", "Lru/mrlargha/commonui/utils/ui/ArizonaRetrofit;", "getClient", "()Lru/mrlargha/commonui/utils/ui/ArizonaRetrofit;", "api", "Lru/mrlargha/commonui/elements/employmentNote/presentation/TaskApi;", "setVisible", "", "visible", "initRetrofit", "initAdapters", "screenButtonStatus", "btnType", "showDefaultEmptyFractionView", "onBackendMessageHandled", "data", "subId", "showTaskStats", "Lru/mrlargha/commonui/databinding/LayoutEmploymentInfoBinding;", "taskStats", "Lru/mrlargha/commonui/elements/employmentNote/domain/TaskStats;", "blockClickable", "isBlock", "showTasksUi", "response", "Lru/mrlargha/commonui/elements/employmentNote/domain/TaskListResponse;", "isVisibleHistoryLayout", "sendData", "closeScreen", "Spawner", "Companion", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class EmploymentTaskScreen extends SAMPUIElement implements InterfaceController {
     public static final Companion Companion = new Companion(null);
     private static List<FractionTasks> fractionTasks = CollectionsKt.emptyList();
@@ -67,7 +57,6 @@ public final class EmploymentTaskScreen extends SAMPUIElement implements Interfa
     private final ConstraintLayout screen;
     private TaskAdapter taskAdapter;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public EmploymentTaskScreen(final Activity targetActivity, int i) {
         super(targetActivity, i);
         Intrinsics.checkNotNullParameter(targetActivity, "targetActivity");
@@ -88,76 +77,76 @@ public final class EmploymentTaskScreen extends SAMPUIElement implements Interfa
         SAMPUIElement.addViewToConstraintLayout$default(this, constraintLayout, -1, -1, false, 8, null);
         UtilsKt.checkItemsName$default(targetActivity, UtilsKt.isArizonaType(), null, 4, null);
         initAdapters();
-        bind.btnMenu.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.employmentNote.presentation.EmploymentTaskScreen$$ExternalSyntheticLambda5
-            @Override // android.view.View.OnClickListener
+        bind.btnMenu.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 EmploymentTaskScreen._init_$lambda$0(EmploymentTaskScreen.this, targetActivity, view);
             }
         });
-        bind.btnHistory.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.employmentNote.presentation.EmploymentTaskScreen$$ExternalSyntheticLambda7
-            @Override // android.view.View.OnClickListener
+        bind.btnHistory.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 EmploymentTaskScreen._init_$lambda$1(EmploymentTaskScreen.this, targetActivity, view);
             }
         });
-        bind.btnStats.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.employmentNote.presentation.EmploymentTaskScreen$$ExternalSyntheticLambda8
-            @Override // android.view.View.OnClickListener
+        bind.btnStats.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 EmploymentTaskScreen._init_$lambda$2(EmploymentTaskScreen.this, view);
             }
         });
-        bind.btnClose.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.employmentNote.presentation.EmploymentTaskScreen$$ExternalSyntheticLambda9
-            @Override // android.view.View.OnClickListener
+        bind.btnClose.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 EmploymentTaskScreen.this.closeScreen();
             }
         });
-        bind.btnUpdate.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.employmentNote.presentation.EmploymentTaskScreen$$ExternalSyntheticLambda10
-            @Override // android.view.View.OnClickListener
+        bind.btnUpdate.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 EmploymentTaskScreen.this.sendData(StringKt.toStringJson(""), 2);
             }
         });
-        bind.itemTaskInfo.itemInfo.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.employmentNote.presentation.EmploymentTaskScreen$$ExternalSyntheticLambda11
-            @Override // android.view.View.OnClickListener
+        bind.itemTaskInfo.itemInfo.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 EmploymentTaskScreen.this.sendData(StringKt.toStringJson(new DataRequest(0)), 4);
             }
         });
-        bind.itemTaskInfo.itemRespect.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.employmentNote.presentation.EmploymentTaskScreen$$ExternalSyntheticLambda12
-            @Override // android.view.View.OnClickListener
+        bind.itemTaskInfo.itemRespect.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 EmploymentTaskScreen.this.sendData(StringKt.toStringJson(new DataRequest(1)), 4);
             }
         });
-        bind.itemTaskInfo.itemLevelInfo.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.employmentNote.presentation.EmploymentTaskScreen$$ExternalSyntheticLambda1
-            @Override // android.view.View.OnClickListener
+        bind.itemTaskInfo.itemLevelInfo.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 EmploymentTaskScreen.this.sendData(StringKt.toStringJson(new DataRequest(2)), 4);
             }
         });
-        bind.itemTaskInfo.itemBonus.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.employmentNote.presentation.EmploymentTaskScreen$$ExternalSyntheticLambda2
-            @Override // android.view.View.OnClickListener
+        bind.itemTaskInfo.itemBonus.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 EmploymentTaskScreen.this.sendData(StringKt.toStringJson(new DataRequest(3)), 4);
             }
         });
-        bind.itemTaskInfo.itemBlacklist.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.employmentNote.presentation.EmploymentTaskScreen$$ExternalSyntheticLambda3
-            @Override // android.view.View.OnClickListener
+        bind.itemTaskInfo.itemBlacklist.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 EmploymentTaskScreen.this.sendData(StringKt.toStringJson(new DataRequest(4)), 4);
             }
         });
-        bind.itemTaskInfo.itemPension.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.employmentNote.presentation.EmploymentTaskScreen$$ExternalSyntheticLambda6
-            @Override // android.view.View.OnClickListener
+        bind.itemTaskInfo.itemPension.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 EmploymentTaskScreen.this.sendData(StringKt.toStringJson(new DataRequest(5)), 4);
             }
         });
     }
 
-    @Override // ru.mrlargha.commonui.elements.authorization.presentation.InterfaceController
-    public /* bridge */ void onRemovedFromAuthorizationFlow() {
+    @Override
+    public void onRemovedFromAuthorizationFlow() {
         super.onRemovedFromAuthorizationFlow();
     }
 
@@ -165,13 +154,12 @@ public final class EmploymentTaskScreen extends SAMPUIElement implements Interfa
         return this.client;
     }
 
-    @Override // ru.mrlargha.commonui.elements.authorization.presentation.InterfaceController
+    @Override
     public void setVisible(boolean z) {
         this.binding.parentLayout.setVisibility(z ? 0 : 8);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void _init_$lambda$0(EmploymentTaskScreen employmentTaskScreen, Activity activity, View view) {
+    static final void _init_$lambda$0(EmploymentTaskScreen employmentTaskScreen, Activity activity, View view) {
         employmentTaskScreen.screenButtonStatus(0);
         employmentTaskScreen.isVisibleHistoryLayout(false);
         ConstraintLayout parentLayout = employmentTaskScreen.binding.itemTaskInfo.parentLayout;
@@ -211,8 +199,7 @@ public final class EmploymentTaskScreen extends SAMPUIElement implements Interfa
         tvTitleRankName2.setVisibility(0);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void _init_$lambda$1(EmploymentTaskScreen employmentTaskScreen, Activity activity, View view) {
+    static final void _init_$lambda$1(EmploymentTaskScreen employmentTaskScreen, Activity activity, View view) {
         ConstraintLayout parentLayout = employmentTaskScreen.binding.itemTaskInfo.parentLayout;
         Intrinsics.checkNotNullExpressionValue(parentLayout, "parentLayout");
         parentLayout.setVisibility(8);
@@ -237,8 +224,7 @@ public final class EmploymentTaskScreen extends SAMPUIElement implements Interfa
         employmentTaskScreen.binding.tvTitleTable.setText("История");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void _init_$lambda$2(EmploymentTaskScreen employmentTaskScreen, View view) {
+    static final void _init_$lambda$2(EmploymentTaskScreen employmentTaskScreen, View view) {
         employmentTaskScreen.sendData(StringKt.toStringJson(""), 3);
         employmentTaskScreen.screenButtonStatus(2);
     }
@@ -249,13 +235,13 @@ public final class EmploymentTaskScreen extends SAMPUIElement implements Interfa
 
     private final void initAdapters() {
         this.binding.rvEmploymentHistory.setAdapter(this.employmentHistoryAdapter);
-        this.taskAdapter = new TaskAdapter(getTargetActivity(), new Function2() { // from class: ru.mrlargha.commonui.elements.employmentNote.presentation.EmploymentTaskScreen$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function2
+        this.taskAdapter = new TaskAdapter(getTargetActivity(), new Function2() {
+            @Override
             public final Object invoke(Object obj, Object obj2) {
                 return EmploymentTaskScreen.initAdapters$lambda$0(EmploymentTaskScreen.this, (TaskInfo) obj, ((Integer) obj2).intValue());
             }
-        }, new Function1() { // from class: ru.mrlargha.commonui.elements.employmentNote.presentation.EmploymentTaskScreen$$ExternalSyntheticLambda4
-            @Override // kotlin.jvm.functions.Function1
+        }, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return EmploymentTaskScreen.initAdapters$lambda$1(EmploymentTaskScreen.this, (FractionTasks) obj);
             }
@@ -269,96 +255,82 @@ public final class EmploymentTaskScreen extends SAMPUIElement implements Interfa
         recyclerView.setAdapter(taskAdapter);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x0043  */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x004e  */
-    /* JADX WARN: Removed duplicated region for block: B:30:0x0059  */
-    /* JADX WARN: Removed duplicated region for block: B:33:0x0064  */
-    /* JADX WARN: Removed duplicated region for block: B:34:0x0068  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final Unit initAdapters$lambda$0(EmploymentTaskScreen employmentTaskScreen, TaskInfo item, int i) {
-        TaskAdapter taskAdapter;
-        TaskAdapter taskAdapter2;
-        TaskAdapter taskAdapter3;
-        TaskAdapter taskAdapter4;
-        Intrinsics.checkNotNullParameter(item, "item");
-        TaskAdapter taskAdapter5 = employmentTaskScreen.taskAdapter;
-        TaskAdapter taskAdapter6 = null;
-        if (taskAdapter5 == null) {
-            Intrinsics.throwUninitializedPropertyAccessException("taskAdapter");
-            taskAdapter5 = null;
-        }
-        int selectedItemPosition = taskAdapter5.getSelectedItemPosition();
-        if (i == selectedItemPosition) {
-            TaskAdapter taskAdapter7 = employmentTaskScreen.taskAdapter;
-            if (taskAdapter7 == null) {
-                Intrinsics.throwUninitializedPropertyAccessException("taskAdapter");
-                taskAdapter7 = null;
-            }
-            if (taskAdapter7.getExpandedViewVisible()) {
-                TaskAdapter taskAdapter8 = employmentTaskScreen.taskAdapter;
-                if (taskAdapter8 == null) {
-                    Intrinsics.throwUninitializedPropertyAccessException("taskAdapter");
-                    taskAdapter8 = null;
-                }
-                taskAdapter8.setExpandedViewVisible(false);
-                taskAdapter = employmentTaskScreen.taskAdapter;
-                if (taskAdapter == null) {
-                    Intrinsics.throwUninitializedPropertyAccessException("taskAdapter");
-                    taskAdapter = null;
-                }
-                taskAdapter.notifyDataSetChanged();
-                taskAdapter2 = employmentTaskScreen.taskAdapter;
-                if (taskAdapter2 == null) {
-                    Intrinsics.throwUninitializedPropertyAccessException("taskAdapter");
-                    taskAdapter2 = null;
-                }
-                taskAdapter2.setSelectedItemPosition(i);
-                taskAdapter3 = employmentTaskScreen.taskAdapter;
-                if (taskAdapter3 == null) {
-                    Intrinsics.throwUninitializedPropertyAccessException("taskAdapter");
-                    taskAdapter3 = null;
-                }
-                taskAdapter3.notifyItemChanged(selectedItemPosition);
-                taskAdapter4 = employmentTaskScreen.taskAdapter;
-                if (taskAdapter4 != null) {
-                    Intrinsics.throwUninitializedPropertyAccessException("taskAdapter");
-                } else {
-                    taskAdapter6 = taskAdapter4;
-                }
-                taskAdapter6.notifyItemChanged(i);
-                return Unit.INSTANCE;
-            }
-        }
-        TaskAdapter taskAdapter9 = employmentTaskScreen.taskAdapter;
-        if (taskAdapter9 == null) {
-            Intrinsics.throwUninitializedPropertyAccessException("taskAdapter");
-            taskAdapter9 = null;
-        }
-        taskAdapter9.setExpandedViewVisible(i == selectedItemPosition);
-        taskAdapter = employmentTaskScreen.taskAdapter;
-        if (taskAdapter == null) {
-        }
-        taskAdapter.notifyDataSetChanged();
-        taskAdapter2 = employmentTaskScreen.taskAdapter;
-        if (taskAdapter2 == null) {
-        }
-        taskAdapter2.setSelectedItemPosition(i);
-        taskAdapter3 = employmentTaskScreen.taskAdapter;
-        if (taskAdapter3 == null) {
-        }
-        taskAdapter3.notifyItemChanged(selectedItemPosition);
-        taskAdapter4 = employmentTaskScreen.taskAdapter;
-        if (taskAdapter4 != null) {
-        }
-        taskAdapter6.notifyItemChanged(i);
-        return Unit.INSTANCE;
+    static final kotlin.Unit initAdapters$lambda$0(ru.mrlargha.commonui.elements.employmentNote.presentation.EmploymentTaskScreen r4, ru.mrlargha.commonui.elements.employmentNote.domain.TaskInfo r5, int r6) {
+        /*
+            java.lang.String r0 = "item"
+            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r5, r0)
+            ru.mrlargha.commonui.elements.employmentNote.presentation.adapter.TaskAdapter r5 = r4.taskAdapter
+            r0 = 0
+            java.lang.String r1 = "taskAdapter"
+            if (r5 != 0) goto L10
+            kotlin.jvm.internal.Intrinsics.throwUninitializedPropertyAccessException(r1)
+            r5 = r0
+        L10:
+            int r5 = r5.getSelectedItemPosition()
+            r2 = 0
+            if (r6 != r5) goto L31
+            ru.mrlargha.commonui.elements.employmentNote.presentation.adapter.TaskAdapter r3 = r4.taskAdapter
+            if (r3 != 0) goto L1f
+            kotlin.jvm.internal.Intrinsics.throwUninitializedPropertyAccessException(r1)
+            r3 = r0
+        L1f:
+            boolean r3 = r3.getExpandedViewVisible()
+            if (r3 == 0) goto L31
+            ru.mrlargha.commonui.elements.employmentNote.presentation.adapter.TaskAdapter r3 = r4.taskAdapter
+            if (r3 != 0) goto L2d
+            kotlin.jvm.internal.Intrinsics.throwUninitializedPropertyAccessException(r1)
+            r3 = r0
+        L2d:
+            r3.setExpandedViewVisible(r2)
+            goto L3f
+        L31:
+            ru.mrlargha.commonui.elements.employmentNote.presentation.adapter.TaskAdapter r3 = r4.taskAdapter
+            if (r3 != 0) goto L39
+            kotlin.jvm.internal.Intrinsics.throwUninitializedPropertyAccessException(r1)
+            r3 = r0
+        L39:
+            if (r6 != r5) goto L3c
+            r2 = 1
+        L3c:
+            r3.setExpandedViewVisible(r2)
+        L3f:
+            ru.mrlargha.commonui.elements.employmentNote.presentation.adapter.TaskAdapter r2 = r4.taskAdapter
+            if (r2 != 0) goto L47
+            kotlin.jvm.internal.Intrinsics.throwUninitializedPropertyAccessException(r1)
+            r2 = r0
+        L47:
+            r2.notifyDataSetChanged()
+            ru.mrlargha.commonui.elements.employmentNote.presentation.adapter.TaskAdapter r2 = r4.taskAdapter
+            if (r2 != 0) goto L52
+            kotlin.jvm.internal.Intrinsics.throwUninitializedPropertyAccessException(r1)
+            r2 = r0
+        L52:
+            r2.setSelectedItemPosition(r6)
+            ru.mrlargha.commonui.elements.employmentNote.presentation.adapter.TaskAdapter r2 = r4.taskAdapter
+            if (r2 != 0) goto L5d
+            kotlin.jvm.internal.Intrinsics.throwUninitializedPropertyAccessException(r1)
+            r2 = r0
+        L5d:
+            r2.notifyItemChanged(r5)
+            ru.mrlargha.commonui.elements.employmentNote.presentation.adapter.TaskAdapter r4 = r4.taskAdapter
+            if (r4 != 0) goto L68
+            kotlin.jvm.internal.Intrinsics.throwUninitializedPropertyAccessException(r1)
+            goto L69
+        L68:
+            r0 = r4
+        L69:
+            r0.notifyItemChanged(r6)
+            kotlin.Unit r4 = kotlin.Unit.INSTANCE
+            return r4
+        */
+        throw new UnsupportedOperationException("Method not decompiled: ru.mrlargha.commonui.elements.employmentNote.presentation.EmploymentTaskScreen.initAdapters$lambda$0(ru.mrlargha.commonui.elements.employmentNote.presentation.EmploymentTaskScreen, ru.mrlargha.commonui.elements.employmentNote.domain.TaskInfo, int):kotlin.Unit");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit initAdapters$lambda$1(EmploymentTaskScreen employmentTaskScreen, FractionTasks it) {
+    static final Unit initAdapters$lambda$1(EmploymentTaskScreen employmentTaskScreen, FractionTasks it) {
         Intrinsics.checkNotNullParameter(it, "it");
         employmentTaskScreen.sendData(StringKt.toStringJson(String.valueOf(it.getId())), 1);
         return Unit.INSTANCE;
@@ -411,105 +383,17 @@ public final class EmploymentTaskScreen extends SAMPUIElement implements Interfa
         ivNoFraction.setVisibility(0);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:44:0x0124  */
-    /* JADX WARN: Removed duplicated region for block: B:45:0x012d  */
-    /* JADX WARN: Removed duplicated region for block: B:48:0x0156  */
-    /* JADX WARN: Removed duplicated region for block: B:51:0x0179  */
-    /* JADX WARN: Removed duplicated region for block: B:52:0x0182  */
-    /* JADX WARN: Removed duplicated region for block: B:55:0x019d  */
-    @Override // ru.mrlargha.commonui.core.SAMPUIElement
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public void onBackendMessageHandled(String data, int i) {
-        int i2;
-        List<TaskInfo> tasks;
-        List<TaskInfo> tasks2;
-        TaskStats taskStats;
-        Intrinsics.checkNotNullParameter(data, "data");
-        if (i != 0) {
-            if (i != 1) {
-                if (i == 2 && (taskStats = (TaskStats) MapperKt.jsonToModel(data, TaskStats.class, getBackendID(), getTargetActivity(), getNotifier())) != null) {
-                    showTaskStats(taskStats);
-                    blockClickable(taskStats.getViewMode());
-                    return;
-                }
-                return;
-            }
-            List listModel = MapperKt.toListModel(data, TaskHistory.class);
-            if (listModel.isEmpty()) {
-                this.isEmptyHistory = true;
-                showDefaultEmptyFractionView();
-                this.binding.tvFractionName.setText("Нет данных");
-                this.binding.ivNoFraction.setImageResource(R.drawable.bg_no_history);
-                this.binding.tvNoFraction.setText("История отсутствует");
-                return;
-            }
-            this.isEmptyHistory = false;
-            List list = listModel;
-            ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(list, 10));
-            for (Object obj : list) {
-                int i3 = r6 + 1;
-                if (r6 < 0) {
-                    CollectionsKt.throwIndexOverflow();
-                }
-                arrayList.add(TaskHistory.copy$default((TaskHistory) obj, Integer.valueOf(i3), null, null, null, null, null, null, WebSocketProtocol.PAYLOAD_SHORT, null));
-                r6 = i3;
-            }
-            ProgressBar progressBarAllTasks = this.binding.progressBarAllTasks;
-            Intrinsics.checkNotNullExpressionValue(progressBarAllTasks, "progressBarAllTasks");
-            progressBarAllTasks.setVisibility(8);
-            this.employmentHistoryAdapter.submitList(arrayList);
-            return;
-        }
-        Object fromJson = GsonStore.INSTANCE.getGson().fromJson(data, (Class<Object>) TaskListResponse.class);
-        Intrinsics.checkNotNullExpressionValue(fromJson, "fromJson(...)");
-        TaskListResponse taskListResponse = (TaskListResponse) fromJson;
-        if (taskListResponse.getMember() >= 1) {
-            this.isEmptyTasks = false;
-            screenButtonStatus(0);
-            isVisibleHistoryLayout(false);
-            showTasksUi(taskListResponse);
-            List<TaskInfo> tasks3 = taskListResponse.getTasks();
-            if (tasks3 != null) {
-                List<TaskInfo> list2 = tasks3;
-                if (!(list2 instanceof Collection) || !list2.isEmpty()) {
-                    i2 = 0;
-                    for (TaskInfo taskInfo : list2) {
-                        if (taskInfo.getCompleted() == 1 && (i2 = i2 + 1) < 0) {
-                            CollectionsKt.throwCountOverflow();
-                        }
-                    }
-                    Log.d("frontend", "onBackendMessage: " + i2 + " " + (taskListResponse.getTasks() == null ? Integer.valueOf(tasks.size()) : null));
-                    EmploymentTasksScreenBinding employmentTasksScreenBinding = this.binding;
-                    ProgressBar progressBar = employmentTasksScreenBinding.progressBarAllTasks;
-                    List<TaskInfo> tasks4 = taskListResponse.getTasks();
-                    progressBar.setMax(tasks4 != null ? tasks4.size() : 0);
-                    employmentTasksScreenBinding.progressBarAllTasks.setProgress(i2);
-                    this.binding.tvTasksDone.setText(String.valueOf(i2));
-                    this.binding.tvTasksRemain.setText("/ " + (taskListResponse.getTasks() == null ? Integer.valueOf(tasks2.size()) : null));
-                    String backgroundImage = taskListResponse.getBackgroundImage();
-                    this.binding.parentLayout.setBackgroundResource(getTargetActivity().getResources().getIdentifier(backgroundImage != null ? StringsKt.substringBeforeLast$default(backgroundImage, ".", (String) null, 2, (Object) null) : null, "drawable", getTargetActivity().getPackageName()));
-                    return;
-                }
-            }
-            i2 = 0;
-            Log.d("frontend", "onBackendMessage: " + i2 + " " + (taskListResponse.getTasks() == null ? Integer.valueOf(tasks.size()) : null));
-            EmploymentTasksScreenBinding employmentTasksScreenBinding2 = this.binding;
-            ProgressBar progressBar2 = employmentTasksScreenBinding2.progressBarAllTasks;
-            List<TaskInfo> tasks42 = taskListResponse.getTasks();
-            progressBar2.setMax(tasks42 != null ? tasks42.size() : 0);
-            employmentTasksScreenBinding2.progressBarAllTasks.setProgress(i2);
-            this.binding.tvTasksDone.setText(String.valueOf(i2));
-            this.binding.tvTasksRemain.setText("/ " + (taskListResponse.getTasks() == null ? Integer.valueOf(tasks2.size()) : null));
-            String backgroundImage2 = taskListResponse.getBackgroundImage();
-            this.binding.parentLayout.setBackgroundResource(getTargetActivity().getResources().getIdentifier(backgroundImage2 != null ? StringsKt.substringBeforeLast$default(backgroundImage2, ".", (String) null, 2, (Object) null) : null, "drawable", getTargetActivity().getPackageName()));
-            return;
-        }
-        showDefaultEmptyFractionView();
-        this.binding.tvFractionName.setText("Нет данных");
-        this.binding.parentLayout.setBackgroundResource(getTargetActivity().getResources().getIdentifier("none", "drawable", getTargetActivity().getPackageName()));
-        this.isEmptyTasks = true;
+    public void onBackendMessageHandled(java.lang.String r18, int r19) {
+        /*
+            Method dump skipped, instructions count: 491
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: ru.mrlargha.commonui.elements.employmentNote.presentation.EmploymentTaskScreen.onBackendMessageHandled(java.lang.String, int):void");
     }
 
     private final LayoutEmploymentInfoBinding showTaskStats(TaskStats taskStats) {
@@ -660,7 +544,6 @@ public final class EmploymentTaskScreen extends SAMPUIElement implements Interfa
         tvFractionName.setVisibility(z ? 8 : 0);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void sendData(String str, int i) {
         IBackendNotifier iBackendNotifier = this.frontendNotifier;
         int id = UIElementID.EMPLOYMENT_TASK.getId();
@@ -669,35 +552,30 @@ public final class EmploymentTaskScreen extends SAMPUIElement implements Interfa
         iBackendNotifier.clickedWrapper(id, -1, i, bytes);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void closeScreen() {
         this.frontendNotifier.setUIElementVisible(UIElementID.EMPLOYMENT_TASK.getId(), false);
         getNotifier().requestRemoveUIElement(this);
     }
 
-    /* compiled from: EmploymentTaskScreen.kt */
     @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\"\n\u0002\u0018\u0002\n\u0002\b\u0003\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0018\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\tH\u0016R\u001a\u0010\n\u001a\b\u0012\u0004\u0012\u00020\f0\u000bX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000e¨\u0006\u000f"}, d2 = {"Lru/mrlargha/commonui/elements/employmentNote/presentation/EmploymentTaskScreen$Spawner;", "Lru/mrlargha/commonui/core/UIElementAbstractSpawner;", "<init>", "()V", "create", "Lru/mrlargha/commonui/core/SAMPUIElement;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "correctIds", "", "Lru/mrlargha/commonui/core/UIElementID;", "getCorrectIds", "()Ljava/util/Set;", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Spawner extends UIElementAbstractSpawner {
         private final Set<UIElementID> correctIds = SetsKt.setOf(UIElementID.EMPLOYMENT_TASK);
 
-        @Override // ru.mrlargha.commonui.core.UIElementAbstractSpawner
+        @Override
         public SAMPUIElement create(Activity targetActivity, int i) {
             Intrinsics.checkNotNullParameter(targetActivity, "targetActivity");
             return new EmploymentTaskScreen(targetActivity, i);
         }
 
-        @Override // ru.mrlargha.commonui.core.UIElementAbstractSpawner
+        @Override
         public Set<UIElementID> getCorrectIds() {
             return this.correctIds;
         }
     }
 
-    /* compiled from: EmploymentTaskScreen.kt */
     @Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0005\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R \u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0007\u0010\b\"\u0004\b\t\u0010\n¨\u0006\u000b"}, d2 = {"Lru/mrlargha/commonui/elements/employmentNote/presentation/EmploymentTaskScreen$Companion;", "", "<init>", "()V", "fractionTasks", "", "Lru/mrlargha/commonui/elements/employmentNote/domain/FractionTasks;", "getFractionTasks", "()Ljava/util/List;", "setFractionTasks", "(Ljava/util/List;)V", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

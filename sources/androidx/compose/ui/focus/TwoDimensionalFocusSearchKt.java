@@ -13,18 +13,14 @@ import kotlin.Metadata;
 import kotlin.NoWhenBranchMatchedException;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: TwoDimensionalFocusSearch.kt */
 @Metadata(d1 = {"\u0000:\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\f\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0013\u001a;\u0010\u0003\u001a\u0004\u0018\u00010\u0004*\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u00072\b\u0010\b\u001a\u0004\u0018\u00010\t2\u0012\u0010\n\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u00040\u000bH\u0000¢\u0006\u0004\b\f\u0010\r\u001a/\u0010\u000e\u001a\u00020\u0004*\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u00072\u0012\u0010\n\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u00040\u000bH\u0000¢\u0006\u0004\b\u000f\u0010\u0010\u001a7\u0010\u0011\u001a\u00020\u0004*\u00020\u00052\u0006\u0010\u0012\u001a\u00020\t2\u0006\u0010\u0006\u001a\u00020\u00072\u0012\u0010\n\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u00040\u000bH\u0002¢\u0006\u0004\b\u0013\u0010\u0014\u001a7\u0010\u0015\u001a\u00020\u0004*\u00020\u00052\u0006\u0010\u0012\u001a\u00020\t2\u0006\u0010\u0006\u001a\u00020\u00072\u0012\u0010\n\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u00040\u000bH\u0002¢\u0006\u0004\b\u0016\u0010\u0014\u001a\u001a\u0010\u0017\u001a\u00020\u0018*\u00020\u00192\f\u0010\u001a\u001a\b\u0012\u0004\u0012\u00020\u00050\u001bH\u0002\u001a+\u0010\u001c\u001a\u0004\u0018\u00010\u0005*\b\u0012\u0004\u0012\u00020\u00050\u001b2\u0006\u0010\u001d\u001a\u00020\t2\u0006\u0010\u0006\u001a\u00020\u0007H\u0002¢\u0006\u0004\b\u001e\u0010\u001f\u001a/\u0010 \u001a\u00020\u00042\u0006\u0010!\u001a\u00020\t2\u0006\u0010\"\u001a\u00020\t2\u0006\u0010#\u001a\u00020\t2\u0006\u0010\u0006\u001a\u00020\u0007H\u0000¢\u0006\u0004\b$\u0010%\u001a/\u0010&\u001a\u00020\u00042\u0006\u0010'\u001a\u00020\t2\u0006\u0010(\u001a\u00020\t2\u0006\u0010)\u001a\u00020\t2\u0006\u0010\u0006\u001a\u00020\u0007H\u0002¢\u0006\u0004\b*\u0010%\u001a\f\u0010+\u001a\u00020\t*\u00020\tH\u0002\u001a\f\u0010,\u001a\u00020\t*\u00020\tH\u0002\u001a\f\u0010-\u001a\u00020\u0005*\u00020\u0005H\u0002\"\u000e\u0010\u0000\u001a\u00020\u0001X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010\u0002\u001a\u00020\u0001X\u0082T¢\u0006\u0002\n\u0000¨\u0006."}, d2 = {"InvalidFocusDirection", "", "NoActiveChild", "twoDimensionalFocusSearch", "", "Landroidx/compose/ui/focus/FocusTargetNode;", "direction", "Landroidx/compose/ui/focus/FocusDirection;", "previouslyFocusedRect", "Landroidx/compose/ui/geometry/Rect;", "onFound", "Lkotlin/Function1;", "twoDimensionalFocusSearch-sMXa3k8", "(Landroidx/compose/ui/focus/FocusTargetNode;ILandroidx/compose/ui/geometry/Rect;Lkotlin/jvm/functions/Function1;)Ljava/lang/Boolean;", "findChildCorrespondingToFocusEnter", "findChildCorrespondingToFocusEnter--OM-vw8", "(Landroidx/compose/ui/focus/FocusTargetNode;ILkotlin/jvm/functions/Function1;)Z", "generateAndSearchChildren", "focusedItem", "generateAndSearchChildren-4C6V_qg", "(Landroidx/compose/ui/focus/FocusTargetNode;Landroidx/compose/ui/geometry/Rect;ILkotlin/jvm/functions/Function1;)Z", "searchChildren", "searchChildren-4C6V_qg", "collectAccessibleChildren", "", "Landroidx/compose/ui/node/DelegatableNode;", "accessibleChildren", "Landroidx/compose/runtime/collection/MutableVector;", "findBestCandidate", "focusRect", "findBestCandidate-4WY_MpI", "(Landroidx/compose/runtime/collection/MutableVector;Landroidx/compose/ui/geometry/Rect;I)Landroidx/compose/ui/focus/FocusTargetNode;", "isBetterCandidate", "proposedCandidate", "currentCandidate", "focusedRect", "isBetterCandidate-I7lrPNg", "(Landroidx/compose/ui/geometry/Rect;Landroidx/compose/ui/geometry/Rect;Landroidx/compose/ui/geometry/Rect;I)Z", "beamBeats", "source", "rect1", "rect2", "beamBeats-I7lrPNg", "topLeft", "bottomRight", "activeNode", "ui"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class TwoDimensionalFocusSearchKt {
     private static final String InvalidFocusDirection = "This function should only be used for 2-D focus search";
     private static final String NoActiveChild = "ActiveParent must have a focusedChild";
 
-    /* compiled from: TwoDimensionalFocusSearch.kt */
     @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
 
         static {
             int[] iArr = new int[FocusStateImpl.values().length];
@@ -48,7 +44,6 @@ public final class TwoDimensionalFocusSearchKt {
         }
     }
 
-    /* renamed from: twoDimensionalFocusSearch-sMXa3k8  reason: not valid java name */
     public static final Boolean m5053twoDimensionalFocusSearchsMXa3k8(FocusTargetNode focusTargetNode, int i, Rect rect, Function1<? super FocusTargetNode, Boolean> function1) {
         int i2 = WhenMappings.$EnumSwitchMapping$0[focusTargetNode.getFocusState().ordinal()];
         if (i2 != 1) {
@@ -92,21 +87,17 @@ public final class TwoDimensionalFocusSearchKt {
         }
     }
 
-    /* renamed from: generateAndSearchChildren-4C6V_qg  reason: not valid java name */
     private static final boolean m5050generateAndSearchChildren4C6V_qg(final FocusTargetNode focusTargetNode, final Rect rect, final int i, final Function1<? super FocusTargetNode, Boolean> function1) {
         if (m5052searchChildren4C6V_qg(focusTargetNode, rect, i, function1)) {
             return true;
         }
         final FocusTargetNode activeFocusTargetNode = DelegatableNodeKt.requireOwner(focusTargetNode).getFocusOwner().getActiveFocusTargetNode();
-        Boolean bool = (Boolean) BeyondBoundsLayoutKt.m4973searchBeyondBoundsOMvw8(focusTargetNode, i, new Function1<BeyondBoundsLayout.BeyondBoundsScope, Boolean>() { // from class: androidx.compose.ui.focus.TwoDimensionalFocusSearchKt$generateAndSearchChildren$1
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-            /* JADX WARN: Multi-variable type inference failed */
+        Boolean bool = (Boolean) BeyondBoundsLayoutKt.m4973searchBeyondBoundsOMvw8(focusTargetNode, i, new Function1<BeyondBoundsLayout.BeyondBoundsScope, Boolean>() {
             {
                 super(1);
             }
 
-            @Override // kotlin.jvm.functions.Function1
+            @Override
             public final Boolean invoke(BeyondBoundsLayout.BeyondBoundsScope beyondBoundsScope) {
                 boolean m5052searchChildren4C6V_qg;
                 if (FocusTargetNode.this == DelegatableNodeKt.requireOwner(focusTargetNode).getFocusOwner().getActiveFocusTargetNode()) {
@@ -126,7 +117,6 @@ public final class TwoDimensionalFocusSearchKt {
         return false;
     }
 
-    /* renamed from: findBestCandidate-4WY_MpI  reason: not valid java name */
     private static final FocusTargetNode m5048findBestCandidate4WY_MpI(MutableVector<FocusTargetNode> mutableVector, Rect rect, int i) {
         Rect translate;
         if (FocusDirection.m4978equalsimpl0(i, FocusDirection.Companion.m4985getLeftdhqQ8s())) {
@@ -170,41 +160,62 @@ public final class TwoDimensionalFocusSearchKt {
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:18:0x005c A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:19:0x005d A[RETURN] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private static final float isBetterCandidate_I7lrPNg$majorAxisDistance(Rect rect, int i, Rect rect2) {
-        float top;
-        float bottom;
-        float top2;
-        float bottom2;
-        float f;
-        if (!FocusDirection.m4978equalsimpl0(i, FocusDirection.Companion.m4985getLeftdhqQ8s())) {
-            if (FocusDirection.m4978equalsimpl0(i, FocusDirection.Companion.m4988getRightdhqQ8s())) {
-                top = rect.getLeft();
-                bottom = rect2.getRight();
-            } else if (FocusDirection.m4978equalsimpl0(i, FocusDirection.Companion.m4989getUpdhqQ8s())) {
-                top2 = rect2.getTop();
-                bottom2 = rect.getBottom();
-            } else if (!FocusDirection.m4978equalsimpl0(i, FocusDirection.Companion.m4982getDowndhqQ8s())) {
-                throw new IllegalStateException(InvalidFocusDirection.toString());
-            } else {
-                top = rect.getTop();
-                bottom = rect2.getBottom();
-            }
-            f = top - bottom;
-            if (f >= 0.0f) {
-                return 0.0f;
-            }
-            return f;
-        }
-        top2 = rect2.getLeft();
-        bottom2 = rect.getRight();
-        f = top2 - bottom2;
-        if (f >= 0.0f) {
-        }
+    private static final float isBetterCandidate_I7lrPNg$majorAxisDistance(androidx.compose.ui.geometry.Rect r1, int r2, androidx.compose.ui.geometry.Rect r3) {
+        /*
+            androidx.compose.ui.focus.FocusDirection$Companion r0 = androidx.compose.ui.focus.FocusDirection.Companion
+            int r0 = r0.m4985getLeftdhqQ8s()
+            boolean r0 = androidx.compose.ui.focus.FocusDirection.m4978equalsimpl0(r2, r0)
+            if (r0 == 0) goto L16
+            float r2 = r3.getLeft()
+            float r1 = r1.getRight()
+        L14:
+            float r2 = r2 - r1
+            goto L57
+        L16:
+            androidx.compose.ui.focus.FocusDirection$Companion r0 = androidx.compose.ui.focus.FocusDirection.Companion
+            int r0 = r0.m4988getRightdhqQ8s()
+            boolean r0 = androidx.compose.ui.focus.FocusDirection.m4978equalsimpl0(r2, r0)
+            if (r0 == 0) goto L2d
+            float r1 = r1.getLeft()
+            float r2 = r3.getRight()
+        L2a:
+            float r2 = r1 - r2
+            goto L57
+        L2d:
+            androidx.compose.ui.focus.FocusDirection$Companion r0 = androidx.compose.ui.focus.FocusDirection.Companion
+            int r0 = r0.m4989getUpdhqQ8s()
+            boolean r0 = androidx.compose.ui.focus.FocusDirection.m4978equalsimpl0(r2, r0)
+            if (r0 == 0) goto L42
+            float r2 = r3.getTop()
+            float r1 = r1.getBottom()
+            goto L14
+        L42:
+            androidx.compose.ui.focus.FocusDirection$Companion r0 = androidx.compose.ui.focus.FocusDirection.Companion
+            int r0 = r0.m4982getDowndhqQ8s()
+            boolean r2 = androidx.compose.ui.focus.FocusDirection.m4978equalsimpl0(r2, r0)
+            if (r2 == 0) goto L5e
+            float r1 = r1.getTop()
+            float r2 = r3.getBottom()
+            goto L2a
+        L57:
+            r1 = 0
+            int r3 = (r2 > r1 ? 1 : (r2 == r1 ? 0 : -1))
+            if (r3 >= 0) goto L5d
+            return r1
+        L5d:
+            return r2
+        L5e:
+            java.lang.IllegalStateException r1 = new java.lang.IllegalStateException
+            java.lang.String r2 = "This function should only be used for 2-D focus search"
+            java.lang.String r2 = r2.toString()
+            r1.<init>(r2)
+            throw r1
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.ui.focus.TwoDimensionalFocusSearchKt.isBetterCandidate_I7lrPNg$majorAxisDistance(androidx.compose.ui.geometry.Rect, int, androidx.compose.ui.geometry.Rect):float");
     }
 
     private static final float isBetterCandidate_I7lrPNg$minorAxisDistance(Rect rect, int i, Rect rect2) {
@@ -235,7 +246,6 @@ public final class TwoDimensionalFocusSearchKt {
         return (13 * isBetterCandidate_I7lrPNg$majorAxisDistance * isBetterCandidate_I7lrPNg$majorAxisDistance) + (isBetterCandidate_I7lrPNg$minorAxisDistance * isBetterCandidate_I7lrPNg$minorAxisDistance);
     }
 
-    /* renamed from: isBetterCandidate-I7lrPNg  reason: not valid java name */
     public static final boolean m5051isBetterCandidateI7lrPNg(Rect rect, Rect rect2, Rect rect3, int i) {
         if (isBetterCandidate_I7lrPNg$isCandidate(rect, i, rect3)) {
             if (isBetterCandidate_I7lrPNg$isCandidate(rect2, i, rect3) && !m5047beamBeatsI7lrPNg(rect3, rect, rect2, i)) {
@@ -270,81 +280,122 @@ public final class TwoDimensionalFocusSearchKt {
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:18:0x005c A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:19:0x005d A[RETURN] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private static final float beamBeats_I7lrPNg$majorAxisDistance(Rect rect, int i, Rect rect2) {
-        float top;
-        float bottom;
-        float top2;
-        float bottom2;
-        float f;
-        if (!FocusDirection.m4978equalsimpl0(i, FocusDirection.Companion.m4985getLeftdhqQ8s())) {
-            if (FocusDirection.m4978equalsimpl0(i, FocusDirection.Companion.m4988getRightdhqQ8s())) {
-                top = rect.getLeft();
-                bottom = rect2.getRight();
-            } else if (FocusDirection.m4978equalsimpl0(i, FocusDirection.Companion.m4989getUpdhqQ8s())) {
-                top2 = rect2.getTop();
-                bottom2 = rect.getBottom();
-            } else if (!FocusDirection.m4978equalsimpl0(i, FocusDirection.Companion.m4982getDowndhqQ8s())) {
-                throw new IllegalStateException(InvalidFocusDirection.toString());
-            } else {
-                top = rect.getTop();
-                bottom = rect2.getBottom();
-            }
-            f = top - bottom;
-            if (f >= 0.0f) {
-                return 0.0f;
-            }
-            return f;
-        }
-        top2 = rect2.getLeft();
-        bottom2 = rect.getRight();
-        f = top2 - bottom2;
-        if (f >= 0.0f) {
-        }
+    private static final float beamBeats_I7lrPNg$majorAxisDistance(androidx.compose.ui.geometry.Rect r1, int r2, androidx.compose.ui.geometry.Rect r3) {
+        /*
+            androidx.compose.ui.focus.FocusDirection$Companion r0 = androidx.compose.ui.focus.FocusDirection.Companion
+            int r0 = r0.m4985getLeftdhqQ8s()
+            boolean r0 = androidx.compose.ui.focus.FocusDirection.m4978equalsimpl0(r2, r0)
+            if (r0 == 0) goto L16
+            float r2 = r3.getLeft()
+            float r1 = r1.getRight()
+        L14:
+            float r2 = r2 - r1
+            goto L57
+        L16:
+            androidx.compose.ui.focus.FocusDirection$Companion r0 = androidx.compose.ui.focus.FocusDirection.Companion
+            int r0 = r0.m4988getRightdhqQ8s()
+            boolean r0 = androidx.compose.ui.focus.FocusDirection.m4978equalsimpl0(r2, r0)
+            if (r0 == 0) goto L2d
+            float r1 = r1.getLeft()
+            float r2 = r3.getRight()
+        L2a:
+            float r2 = r1 - r2
+            goto L57
+        L2d:
+            androidx.compose.ui.focus.FocusDirection$Companion r0 = androidx.compose.ui.focus.FocusDirection.Companion
+            int r0 = r0.m4989getUpdhqQ8s()
+            boolean r0 = androidx.compose.ui.focus.FocusDirection.m4978equalsimpl0(r2, r0)
+            if (r0 == 0) goto L42
+            float r2 = r3.getTop()
+            float r1 = r1.getBottom()
+            goto L14
+        L42:
+            androidx.compose.ui.focus.FocusDirection$Companion r0 = androidx.compose.ui.focus.FocusDirection.Companion
+            int r0 = r0.m4982getDowndhqQ8s()
+            boolean r2 = androidx.compose.ui.focus.FocusDirection.m4978equalsimpl0(r2, r0)
+            if (r2 == 0) goto L5e
+            float r1 = r1.getTop()
+            float r2 = r3.getBottom()
+            goto L2a
+        L57:
+            r1 = 0
+            int r3 = (r2 > r1 ? 1 : (r2 == r1 ? 0 : -1))
+            if (r3 >= 0) goto L5d
+            return r1
+        L5d:
+            return r2
+        L5e:
+            java.lang.IllegalStateException r1 = new java.lang.IllegalStateException
+            java.lang.String r2 = "This function should only be used for 2-D focus search"
+            java.lang.String r2 = r2.toString()
+            r1.<init>(r2)
+            throw r1
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.ui.focus.TwoDimensionalFocusSearchKt.beamBeats_I7lrPNg$majorAxisDistance(androidx.compose.ui.geometry.Rect, int, androidx.compose.ui.geometry.Rect):float");
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:18:0x005d A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:19:0x005e A[RETURN] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private static final float beamBeats_I7lrPNg$majorAxisDistanceToFarEdge(Rect rect, int i, Rect rect2) {
-        float bottom;
-        float bottom2;
-        float top;
-        float top2;
-        float f;
-        if (!FocusDirection.m4978equalsimpl0(i, FocusDirection.Companion.m4985getLeftdhqQ8s())) {
-            if (FocusDirection.m4978equalsimpl0(i, FocusDirection.Companion.m4988getRightdhqQ8s())) {
-                bottom = rect.getRight();
-                bottom2 = rect2.getRight();
-            } else if (FocusDirection.m4978equalsimpl0(i, FocusDirection.Companion.m4989getUpdhqQ8s())) {
-                top = rect2.getTop();
-                top2 = rect.getTop();
-            } else if (!FocusDirection.m4978equalsimpl0(i, FocusDirection.Companion.m4982getDowndhqQ8s())) {
-                throw new IllegalStateException(InvalidFocusDirection.toString());
-            } else {
-                bottom = rect.getBottom();
-                bottom2 = rect2.getBottom();
-            }
-            f = bottom - bottom2;
-            if (f >= 1.0f) {
-                return 1.0f;
-            }
-            return f;
-        }
-        top = rect2.getLeft();
-        top2 = rect.getLeft();
-        f = top - top2;
-        if (f >= 1.0f) {
-        }
+    private static final float beamBeats_I7lrPNg$majorAxisDistanceToFarEdge(androidx.compose.ui.geometry.Rect r1, int r2, androidx.compose.ui.geometry.Rect r3) {
+        /*
+            androidx.compose.ui.focus.FocusDirection$Companion r0 = androidx.compose.ui.focus.FocusDirection.Companion
+            int r0 = r0.m4985getLeftdhqQ8s()
+            boolean r0 = androidx.compose.ui.focus.FocusDirection.m4978equalsimpl0(r2, r0)
+            if (r0 == 0) goto L16
+            float r2 = r3.getLeft()
+            float r1 = r1.getLeft()
+        L14:
+            float r2 = r2 - r1
+            goto L57
+        L16:
+            androidx.compose.ui.focus.FocusDirection$Companion r0 = androidx.compose.ui.focus.FocusDirection.Companion
+            int r0 = r0.m4988getRightdhqQ8s()
+            boolean r0 = androidx.compose.ui.focus.FocusDirection.m4978equalsimpl0(r2, r0)
+            if (r0 == 0) goto L2d
+            float r1 = r1.getRight()
+            float r2 = r3.getRight()
+        L2a:
+            float r2 = r1 - r2
+            goto L57
+        L2d:
+            androidx.compose.ui.focus.FocusDirection$Companion r0 = androidx.compose.ui.focus.FocusDirection.Companion
+            int r0 = r0.m4989getUpdhqQ8s()
+            boolean r0 = androidx.compose.ui.focus.FocusDirection.m4978equalsimpl0(r2, r0)
+            if (r0 == 0) goto L42
+            float r2 = r3.getTop()
+            float r1 = r1.getTop()
+            goto L14
+        L42:
+            androidx.compose.ui.focus.FocusDirection$Companion r0 = androidx.compose.ui.focus.FocusDirection.Companion
+            int r0 = r0.m4982getDowndhqQ8s()
+            boolean r2 = androidx.compose.ui.focus.FocusDirection.m4978equalsimpl0(r2, r0)
+            if (r2 == 0) goto L5f
+            float r1 = r1.getBottom()
+            float r2 = r3.getBottom()
+            goto L2a
+        L57:
+            r1 = 1065353216(0x3f800000, float:1.0)
+            int r3 = (r2 > r1 ? 1 : (r2 == r1 ? 0 : -1))
+            if (r3 >= 0) goto L5e
+            return r1
+        L5e:
+            return r2
+        L5f:
+            java.lang.IllegalStateException r1 = new java.lang.IllegalStateException
+            java.lang.String r2 = "This function should only be used for 2-D focus search"
+            java.lang.String r2 = r2.toString()
+            r1.<init>(r2)
+            throw r1
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.ui.focus.TwoDimensionalFocusSearchKt.beamBeats_I7lrPNg$majorAxisDistanceToFarEdge(androidx.compose.ui.geometry.Rect, int, androidx.compose.ui.geometry.Rect):float");
     }
 
-    /* renamed from: beamBeats-I7lrPNg  reason: not valid java name */
     private static final boolean m5047beamBeatsI7lrPNg(Rect rect, Rect rect2, Rect rect3, int i) {
         if (beamBeats_I7lrPNg$inSourceBeam(rect3, i, rect) || !beamBeats_I7lrPNg$inSourceBeam(rect2, i, rect)) {
             return false;
@@ -371,7 +422,6 @@ public final class TwoDimensionalFocusSearchKt {
         throw new IllegalStateException(NoActiveChild.toString());
     }
 
-    /* renamed from: findChildCorrespondingToFocusEnter--OM-vw8  reason: not valid java name */
     public static final boolean m5049findChildCorrespondingToFocusEnterOMvw8(FocusTargetNode focusTargetNode, int i, Function1<? super FocusTargetNode, Boolean> function1) {
         Rect rect;
         MutableVector mutableVector = new MutableVector(new FocusTargetNode[16], 0);
@@ -400,8 +450,6 @@ public final class TwoDimensionalFocusSearchKt {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: searchChildren-4C6V_qg  reason: not valid java name */
     public static final boolean m5052searchChildren4C6V_qg(FocusTargetNode focusTargetNode, Rect rect, int i, Function1<? super FocusTargetNode, Boolean> function1) {
         FocusTargetNode m5048findBestCandidate4WY_MpI;
         MutableVector mutableVector = new MutableVector(new FocusTargetNode[16], 0);

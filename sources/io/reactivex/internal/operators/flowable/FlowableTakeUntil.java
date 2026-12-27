@@ -11,7 +11,6 @@ import java.util.concurrent.atomic.AtomicReference;
 import org.reactivestreams.Publisher;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableTakeUntil<T, U> extends AbstractFlowableWithUpstream<T, T> {
     final Publisher<? extends U> other;
 
@@ -20,7 +19,7 @@ public final class FlowableTakeUntil<T, U> extends AbstractFlowableWithUpstream<
         this.other = publisher;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super T> subscriber) {
         TakeUntilMainSubscriber takeUntilMainSubscriber = new TakeUntilMainSubscriber(subscriber);
         subscriber.onSubscribe(takeUntilMainSubscriber);
@@ -28,9 +27,7 @@ public final class FlowableTakeUntil<T, U> extends AbstractFlowableWithUpstream<
         this.source.subscribe((FlowableSubscriber) takeUntilMainSubscriber);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class TakeUntilMainSubscriber<T> extends AtomicInteger implements FlowableSubscriber<T>, Subscription {
+    static final class TakeUntilMainSubscriber<T> extends AtomicInteger implements FlowableSubscriber<T>, Subscription {
         private static final long serialVersionUID = -4945480365982832967L;
         final Subscriber<? super T> downstream;
         final AtomicLong requested = new AtomicLong();
@@ -42,58 +39,57 @@ public final class FlowableTakeUntil<T, U> extends AbstractFlowableWithUpstream<
             this.downstream = subscriber;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             SubscriptionHelper.deferredSetOnce(this.upstream, this.requested, subscription);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             HalfSerializer.onNext(this.downstream, t, this, this.error);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             SubscriptionHelper.cancel(this.other);
             HalfSerializer.onError(this.downstream, th, this, this.error);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             SubscriptionHelper.cancel(this.other);
             HalfSerializer.onComplete(this.downstream, this, this.error);
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             SubscriptionHelper.deferredRequest(this.upstream, this.requested, j);
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             SubscriptionHelper.cancel(this.upstream);
             SubscriptionHelper.cancel(this.other);
         }
 
-        /* loaded from: classes5.dex */
         final class OtherSubscriber extends AtomicReference<Subscription> implements FlowableSubscriber<Object> {
             private static final long serialVersionUID = -3592821756711087922L;
 
             OtherSubscriber() {
             }
 
-            @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+            @Override
             public void onSubscribe(Subscription subscription) {
                 SubscriptionHelper.setOnce(this, subscription, Long.MAX_VALUE);
             }
 
-            @Override // org.reactivestreams.Subscriber
+            @Override
             public void onNext(Object obj) {
                 SubscriptionHelper.cancel(this);
                 onComplete();
             }
 
-            @Override // org.reactivestreams.Subscriber
+            @Override
             public void onError(Throwable th) {
                 SubscriptionHelper.cancel(TakeUntilMainSubscriber.this.upstream);
                 Subscriber<? super T> subscriber = TakeUntilMainSubscriber.this.downstream;
@@ -101,7 +97,7 @@ public final class FlowableTakeUntil<T, U> extends AbstractFlowableWithUpstream<
                 HalfSerializer.onError(subscriber, th, takeUntilMainSubscriber, takeUntilMainSubscriber.error);
             }
 
-            @Override // org.reactivestreams.Subscriber
+            @Override
             public void onComplete() {
                 SubscriptionHelper.cancel(TakeUntilMainSubscriber.this.upstream);
                 Subscriber<? super T> subscriber = TakeUntilMainSubscriber.this.downstream;

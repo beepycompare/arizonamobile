@@ -12,7 +12,6 @@ import androidx.media3.common.C;
 import androidx.media3.common.Format;
 import androidx.media3.common.MimeTypes;
 import androidx.media3.common.PlaybackException;
-import androidx.media3.common.util.CodecSpecificDataUtil;
 import androidx.media3.common.util.Log;
 import androidx.media3.common.util.TimedValueQueue;
 import androidx.media3.common.util.TraceUtil;
@@ -33,7 +32,6 @@ import androidx.media3.exoplayer.drm.DrmSession;
 import androidx.media3.exoplayer.drm.FrameworkCryptoConfig;
 import androidx.media3.exoplayer.mediacodec.MediaCodecAdapter;
 import androidx.media3.exoplayer.mediacodec.MediaCodecUtil;
-import androidx.media3.exoplayer.source.MediaSource;
 import com.google.common.base.Ascii;
 import com.google.common.base.Preconditions;
 import com.google.common.collect.ImmutableSet;
@@ -47,7 +45,6 @@ import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.checkerframework.checker.nullness.qual.RequiresNonNull;
-/* loaded from: classes3.dex */
 public abstract class MediaCodecRenderer extends BaseRenderer {
     private static final byte[] ADAPTATION_WORKAROUND_BUFFER = {0, 0, 1, 103, 66, -64, Ascii.VT, -38, 37, -112, 0, 0, 1, 104, -50, Ascii.SI, 19, 32, 0, 0, 1, 101, -120, -124, Ascii.CR, -50, 113, Ascii.CAN, -96, 0, 47, -65, Ascii.FS, 49, -61, 39, 93, 120};
     private static final int ADAPTATION_WORKAROUND_MODE_ALWAYS = 2;
@@ -180,21 +177,18 @@ public abstract class MediaCodecRenderer extends BaseRenderer {
     protected void onOutputStreamOffsetUsChanged(long j) {
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void onProcessedStreamChange() {
+    protected void onProcessedStreamChange() {
     }
 
     protected void onQueueInputBuffer(DecoderInputBuffer decoderInputBuffer) throws ExoPlaybackException {
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.media3.exoplayer.BaseRenderer
-    public void onStarted() {
+    @Override
+    protected void onStarted() {
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.media3.exoplayer.BaseRenderer
-    public void onStopped() {
+    @Override
+    protected void onStopped() {
     }
 
     protected abstract boolean processOutputBuffer(long j, long j2, MediaCodecAdapter mediaCodecAdapter, ByteBuffer byteBuffer, int i, int i2, int i3, long j3, boolean z, boolean z2, Format format) throws ExoPlaybackException;
@@ -202,8 +196,7 @@ public abstract class MediaCodecRenderer extends BaseRenderer {
     protected void renderToEndOfStream() throws ExoPlaybackException {
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public boolean shouldFlushCodec() {
+    protected boolean shouldFlushCodec() {
         return true;
     }
 
@@ -225,12 +218,11 @@ public abstract class MediaCodecRenderer extends BaseRenderer {
 
     protected abstract int supportsFormat(MediaCodecSelector mediaCodecSelector, Format format) throws MediaCodecUtil.DecoderQueryException;
 
-    @Override // androidx.media3.exoplayer.BaseRenderer, androidx.media3.exoplayer.RendererCapabilities
+    @Override
     public final int supportsMixedMimeTypeAdaptation() {
         return 8;
     }
 
-    /* loaded from: classes3.dex */
     public static class DecoderInitializationException extends Exception {
         private static final int CUSTOM_ERROR_CODE_BASE = -50000;
         private static final int DECODER_QUERY_ERROR = -49998;
@@ -258,7 +250,6 @@ public abstract class MediaCodecRenderer extends BaseRenderer {
             this.fallbackDecoderInitializationException = decoderInitializationException;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public DecoderInitializationException copyWithFallbackException(DecoderInitializationException decoderInitializationException) {
             return new DecoderInitializationException(getMessage(), getCause(), this.mimeType, this.secureDecoderRequired, this.codecInfo, this.diagnosticInfo, decoderInitializationException);
         }
@@ -313,7 +304,7 @@ public abstract class MediaCodecRenderer extends BaseRenderer {
         this.renderTimeLimitMs = j;
     }
 
-    @Override // androidx.media3.exoplayer.RendererCapabilities
+    @Override
     public final int supportsFormat(Format format) throws ExoPlaybackException {
         try {
             return supportsFormat(this.mediaCodecSelector, format);
@@ -322,7 +313,7 @@ public abstract class MediaCodecRenderer extends BaseRenderer {
         }
     }
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public final long getDurationToProgressUs(long j, long j2) {
         return getDurationToProgressUs(j, j2, this.codecRegisteredOnBufferAvailableListener);
     }
@@ -331,13 +322,11 @@ public abstract class MediaCodecRenderer extends BaseRenderer {
         this.experimentalEnableProcessedStreamChangedAtStart = true;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public long getDurationToProgressUs(long j, long j2, boolean z) {
+    protected long getDurationToProgressUs(long j, long j2, boolean z) {
         return super.getDurationToProgressUs(j, j2);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void maybeInitCodecOrBypass() throws ExoPlaybackException {
+    protected final void maybeInitCodecOrBypass() throws ExoPlaybackException {
         Format format;
         if (this.codec != null || this.bypassEnabled || (format = this.inputFormat) == null) {
             return;
@@ -363,23 +352,19 @@ public abstract class MediaCodecRenderer extends BaseRenderer {
         this.mediaCrypto = null;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final boolean isBypassPossible(Format format) {
+    protected final boolean isBypassPossible(Format format) {
         return this.sourceDrmSession == null && shouldUseBypass(format);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final boolean isBypassEnabled() {
+    protected final boolean isBypassEnabled() {
         return this.bypassEnabled;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
     public final void setPendingPlaybackException(ExoPlaybackException exoPlaybackException) {
         this.pendingPlaybackException = exoPlaybackException;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void updateOutputFormatForTime(long j) throws ExoPlaybackException {
+    protected final void updateOutputFormatForTime(long j) throws ExoPlaybackException {
         Format format = (Format) this.outputStreamInfo.formatQueue.pollFloor(j);
         if (format == null && this.needToNotifyOutputFormatChangeAfterStreamChange && this.codecOutputMediaFormat != null) {
             format = (Format) this.outputStreamInfo.formatQueue.pollFirst();
@@ -394,69 +379,94 @@ public abstract class MediaCodecRenderer extends BaseRenderer {
         this.needToNotifyOutputFormatChangeAfterStreamChange = false;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
     public final MediaCodecAdapter getCodec() {
         return this.codec;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final Format getCodecInputFormat() {
+    protected final Format getCodecInputFormat() {
         return this.codecInputFormat;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final MediaFormat getCodecOutputMediaFormat() {
+    protected final MediaFormat getCodecOutputMediaFormat() {
         return this.codecOutputMediaFormat;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final MediaCodecInfo getCodecInfo() {
+    protected final MediaCodecInfo getCodecInfo() {
         return this.codecInfo;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.media3.exoplayer.BaseRenderer
-    public void onEnabled(boolean z, boolean z2) throws ExoPlaybackException {
+    @Override
+    protected void onEnabled(boolean z, boolean z2) throws ExoPlaybackException {
         this.decoderCounters = new DecoderCounters();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    /* JADX WARN: Code restructure failed: missing block: B:15:0x003e, code lost:
-        if (r4 >= r0) goto L17;
-     */
-    @Override // androidx.media3.exoplayer.BaseRenderer
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public void onStreamChanged(Format[] formatArr, long j, long j2, MediaSource.MediaPeriodId mediaPeriodId) throws ExoPlaybackException {
-        if (this.outputStreamInfo.streamOffsetUs == C.TIME_UNSET) {
-            setOutputStreamInfo(new OutputStreamInfo(C.TIME_UNSET, j, j2));
-            if (this.experimentalEnableProcessedStreamChangedAtStart) {
-                onProcessedStreamChange();
-                return;
-            }
-            return;
-        }
-        if (this.pendingOutputStreamChanges.isEmpty()) {
-            long j3 = this.largestQueuedPresentationTimeUs;
-            if (j3 != C.TIME_UNSET) {
-                long j4 = this.lastProcessedOutputBufferTimeUs;
-                if (j4 != C.TIME_UNSET) {
-                }
-            }
-            setOutputStreamInfo(new OutputStreamInfo(C.TIME_UNSET, j, j2));
-            if (this.outputStreamInfo.streamOffsetUs != C.TIME_UNSET) {
-                onProcessedStreamChange();
-                return;
-            }
-            return;
-        }
-        this.pendingOutputStreamChanges.add(new OutputStreamInfo(this.largestQueuedPresentationTimeUs, j, j2));
+    protected void onStreamChanged(androidx.media3.common.Format[] r13, long r14, long r16, androidx.media3.exoplayer.source.MediaSource.MediaPeriodId r18) throws androidx.media3.exoplayer.ExoPlaybackException {
+        /*
+            r12 = this;
+            androidx.media3.exoplayer.mediacodec.MediaCodecRenderer$OutputStreamInfo r13 = r12.outputStreamInfo
+            long r0 = androidx.media3.exoplayer.mediacodec.MediaCodecRenderer.OutputStreamInfo.access$200(r13)
+            r2 = -9223372036854775807(0x8000000000000001, double:-4.9E-324)
+            int r13 = (r0 > r2 ? 1 : (r0 == r2 ? 0 : -1))
+            if (r13 != 0) goto L28
+            androidx.media3.exoplayer.mediacodec.MediaCodecRenderer$OutputStreamInfo r4 = new androidx.media3.exoplayer.mediacodec.MediaCodecRenderer$OutputStreamInfo
+            r5 = -9223372036854775807(0x8000000000000001, double:-4.9E-324)
+            r11 = 0
+            r7 = r14
+            r9 = r16
+            r4.<init>(r5, r7, r9)
+            r12.setOutputStreamInfo(r4)
+            boolean r13 = r12.experimentalEnableProcessedStreamChangedAtStart
+            if (r13 == 0) goto L5e
+            r12.onProcessedStreamChange()
+            return
+        L28:
+            java.util.ArrayDeque<androidx.media3.exoplayer.mediacodec.MediaCodecRenderer$OutputStreamInfo> r13 = r12.pendingOutputStreamChanges
+            boolean r13 = r13.isEmpty()
+            if (r13 == 0) goto L5f
+            long r0 = r12.largestQueuedPresentationTimeUs
+            int r13 = (r0 > r2 ? 1 : (r0 == r2 ? 0 : -1))
+            if (r13 == 0) goto L40
+            long r4 = r12.lastProcessedOutputBufferTimeUs
+            int r13 = (r4 > r2 ? 1 : (r4 == r2 ? 0 : -1))
+            if (r13 == 0) goto L5f
+            int r13 = (r4 > r0 ? 1 : (r4 == r0 ? 0 : -1))
+            if (r13 < 0) goto L5f
+        L40:
+            androidx.media3.exoplayer.mediacodec.MediaCodecRenderer$OutputStreamInfo r4 = new androidx.media3.exoplayer.mediacodec.MediaCodecRenderer$OutputStreamInfo
+            r5 = -9223372036854775807(0x8000000000000001, double:-4.9E-324)
+            r11 = 0
+            r7 = r14
+            r9 = r16
+            r4.<init>(r5, r7, r9)
+            r12.setOutputStreamInfo(r4)
+            androidx.media3.exoplayer.mediacodec.MediaCodecRenderer$OutputStreamInfo r13 = r12.outputStreamInfo
+            long r13 = androidx.media3.exoplayer.mediacodec.MediaCodecRenderer.OutputStreamInfo.access$200(r13)
+            int r13 = (r13 > r2 ? 1 : (r13 == r2 ? 0 : -1))
+            if (r13 == 0) goto L5e
+            r12.onProcessedStreamChange()
+        L5e:
+            return
+        L5f:
+            java.util.ArrayDeque<androidx.media3.exoplayer.mediacodec.MediaCodecRenderer$OutputStreamInfo> r13 = r12.pendingOutputStreamChanges
+            androidx.media3.exoplayer.mediacodec.MediaCodecRenderer$OutputStreamInfo r0 = new androidx.media3.exoplayer.mediacodec.MediaCodecRenderer$OutputStreamInfo
+            long r1 = r12.largestQueuedPresentationTimeUs
+            r7 = 0
+            r3 = r14
+            r5 = r16
+            r0.<init>(r1, r3, r5)
+            r13.add(r0)
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.exoplayer.mediacodec.MediaCodecRenderer.onStreamChanged(androidx.media3.common.Format[], long, long, androidx.media3.exoplayer.source.MediaSource$MediaPeriodId):void");
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.media3.exoplayer.BaseRenderer
-    public void onPositionReset(long j, boolean z, boolean z2) throws ExoPlaybackException {
+    @Override
+    protected void onPositionReset(long j, boolean z, boolean z2) throws ExoPlaybackException {
         if (!this.pendingOutputStreamChanges.isEmpty()) {
             this.outputStreamInfo = this.pendingOutputStreamChanges.getLast();
         }
@@ -478,16 +488,15 @@ public abstract class MediaCodecRenderer extends BaseRenderer {
         }
     }
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public void setPlaybackSpeed(float f, float f2) throws ExoPlaybackException {
         this.currentPlaybackSpeed = f;
         this.targetPlaybackSpeed = f2;
         updateCodecOperatingRate(this.codecInputFormat);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.media3.exoplayer.BaseRenderer
-    public void onDisabled() {
+    @Override
+    protected void onDisabled() {
         this.inputFormat = null;
         setOutputStreamInfo(OutputStreamInfo.UNSET);
         this.pendingOutputStreamChanges.clear();
@@ -498,9 +507,8 @@ public abstract class MediaCodecRenderer extends BaseRenderer {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.media3.exoplayer.BaseRenderer
-    public void onReset() {
+    @Override
+    protected void onReset() {
         try {
             disableBypass();
             releaseCodec();
@@ -523,10 +531,7 @@ public abstract class MediaCodecRenderer extends BaseRenderer {
         this.oggOpusAudioPacketizer.reset();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r0v0, types: [androidx.media3.exoplayer.drm.DrmSession, android.media.MediaCrypto] */
-    public void releaseCodec() {
+    protected void releaseCodec() {
         try {
             MediaCodecAdapter mediaCodecAdapter = this.codec;
             if (mediaCodecAdapter != null) {
@@ -555,7 +560,7 @@ public abstract class MediaCodecRenderer extends BaseRenderer {
         }
     }
 
-    @Override // androidx.media3.exoplayer.BaseRenderer, androidx.media3.exoplayer.PlayerMessage.Target
+    @Override
     public void handleMessage(int i, Object obj) throws ExoPlaybackException {
         if (i == 11) {
             this.wakeupListener = (Renderer.WakeupListener) Preconditions.checkNotNull((Renderer.WakeupListener) obj);
@@ -577,7 +582,7 @@ public abstract class MediaCodecRenderer extends BaseRenderer {
         }
     }
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public void render(long j, long j2) throws ExoPlaybackException {
         boolean z = false;
         if (this.pendingOutputEndOfStream) {
@@ -631,8 +636,7 @@ public abstract class MediaCodecRenderer extends BaseRenderer {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final boolean flushOrReinitializeCodec() throws ExoPlaybackException {
+    protected final boolean flushOrReinitializeCodec() throws ExoPlaybackException {
         boolean flushOrReleaseCodec = flushOrReleaseCodec();
         if (flushOrReleaseCodec) {
             maybeInitCodecOrBypass();
@@ -656,8 +660,7 @@ public abstract class MediaCodecRenderer extends BaseRenderer {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public boolean shouldReleaseCodecInsteadOfFlushing() {
+    protected boolean shouldReleaseCodecInsteadOfFlushing() {
         int i = this.codecDrainAction;
         if (i == 3 || ((this.codecNeedsSosFlushWorkaround && !this.codecHasOutputMediaFormat) || (this.codecNeedsEosFlushWorkaround && this.codecReceivedEos))) {
             return true;
@@ -674,8 +677,7 @@ public abstract class MediaCodecRenderer extends BaseRenderer {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public long getSkippedFlushOffsetUs() {
+    protected long getSkippedFlushOffsetUs() {
         return this.skippedFlushOffsetUs;
     }
 
@@ -693,8 +695,7 @@ public abstract class MediaCodecRenderer extends BaseRenderer {
         this.lastProcessedOutputBufferTimeUs = C.TIME_UNSET;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void resetCodecStateForFlush() {
+    protected void resetCodecStateForFlush() {
         resetInputBuffer();
         resetOutputBuffer();
         resetCommonStateForFlush();
@@ -1010,8 +1011,8 @@ public abstract class MediaCodecRenderer extends BaseRenderer {
             int position = ((ByteBuffer) Preconditions.checkNotNull(this.buffer.data)).position();
             final FormatHolder formatHolder = getFormatHolder();
             try {
-                mediaCodecAdapter.useInputBuffer(new Runnable() { // from class: androidx.media3.exoplayer.mediacodec.MediaCodecRenderer$$ExternalSyntheticLambda0
-                    @Override // java.lang.Runnable
+                mediaCodecAdapter.useInputBuffer(new Runnable() {
+                    @Override
                     public final void run() {
                         MediaCodecRenderer.this.m8929xf3821a9d(formatHolder);
                     }
@@ -1107,94 +1108,20 @@ public abstract class MediaCodecRenderer extends BaseRenderer {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$feedInputBuffer$0$androidx-media3-exoplayer-mediacodec-MediaCodecRenderer  reason: not valid java name */
-    public /* synthetic */ void m8929xf3821a9d(FormatHolder formatHolder) {
+    void m8929xf3821a9d(FormatHolder formatHolder) {
         this.readDataResultHolder.set(readSource(formatHolder, this.buffer, 0));
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    /* JADX WARN: Code restructure failed: missing block: B:43:0x00c4, code lost:
-        if (drainAndUpdateCodecDrmSession() == false) goto L39;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:62:0x00f6, code lost:
-        if (drainAndUpdateCodecDrmSession() == false) goto L39;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public DecoderReuseEvaluation onInputFormatChanged(FormatHolder formatHolder) throws ExoPlaybackException {
-        int i;
-        boolean z = true;
-        this.waitingForFirstSampleInFormat = true;
-        Format format = (Format) Preconditions.checkNotNull(formatHolder.format);
-        if (format.sampleMimeType == null) {
-            throw createRendererException(new IllegalArgumentException("Sample MIME type is null."), format, PlaybackException.ERROR_CODE_DECODING_FORMAT_UNSUPPORTED);
-        }
-        if ((Objects.equals(format.sampleMimeType, MimeTypes.VIDEO_AV1) || Objects.equals(format.sampleMimeType, MimeTypes.VIDEO_VP9) || (Objects.equals(format.sampleMimeType, MimeTypes.VIDEO_DOLBY_VISION) && Objects.equals(CodecSpecificDataUtil.getDolbyVisionBaseLayerMimeType(format), MimeTypes.VIDEO_AV1))) && !format.initializationData.isEmpty()) {
-            format = format.buildUpon().setInitializationData(null).build();
-        }
-        Format format2 = format;
-        setSourceDrmSession(formatHolder.drmSession);
-        this.inputFormat = format2;
-        if (this.bypassEnabled) {
-            this.bypassDrainAndReinitialize = true;
-            return null;
-        }
-        MediaCodecAdapter mediaCodecAdapter = this.codec;
-        if (mediaCodecAdapter == null) {
-            this.availableCodecInfos = null;
-            maybeInitCodecOrBypass();
-            return null;
-        }
-        MediaCodecInfo mediaCodecInfo = (MediaCodecInfo) Preconditions.checkNotNull(this.codecInfo);
-        Format format3 = (Format) Preconditions.checkNotNull(this.codecInputFormat);
-        if (drmNeedsCodecReinitialization(mediaCodecInfo, format2, this.codecDrmSession, this.sourceDrmSession)) {
-            drainAndReinitializeCodec();
-            return new DecoderReuseEvaluation(mediaCodecInfo.name, format3, format2, 0, 128);
-        }
-        boolean z2 = this.sourceDrmSession != this.codecDrmSession;
-        DecoderReuseEvaluation canReuseCodec = canReuseCodec(mediaCodecInfo, format3, format2, getLastOutputStreamInfo().queuedBufferAfterReset);
-        int i2 = canReuseCodec.result;
-        if (i2 != 0) {
-            i = 2;
-            if (i2 == 1) {
-                if (updateCodecOperatingRate(format2)) {
-                    this.codecInputFormat = format2;
-                    if (!z2) {
-                    }
-                }
-                i = 16;
-            } else if (i2 == 2) {
-                if (updateCodecOperatingRate(format2)) {
-                    this.codecReconfigured = true;
-                    this.codecReconfigurationState = 1;
-                    int i3 = this.codecAdaptationWorkaroundMode;
-                    if (i3 != 2 && (i3 != 1 || format2.width != format3.width || format2.height != format3.height)) {
-                        z = false;
-                    }
-                    this.codecNeedsAdaptationWorkaroundBuffer = z;
-                    this.codecInputFormat = format2;
-                    if (z2) {
-                    }
-                }
-                i = 16;
-            } else if (i2 == 3) {
-                if (updateCodecOperatingRate(format2)) {
-                    this.codecInputFormat = format2;
-                    if (z2) {
-                    }
-                }
-                i = 16;
-            } else {
-                throw new IllegalStateException();
-            }
-            return (canReuseCodec.result != 0 || (this.codec == mediaCodecAdapter && this.codecDrainAction != 3)) ? canReuseCodec : new DecoderReuseEvaluation(mediaCodecInfo.name, format3, format2, 0, i);
-        }
-        drainAndReinitializeCodec();
-        i = 0;
-        if (canReuseCodec.result != 0) {
-        }
+    protected androidx.media3.exoplayer.DecoderReuseEvaluation onInputFormatChanged(androidx.media3.exoplayer.FormatHolder r12) throws androidx.media3.exoplayer.ExoPlaybackException {
+        /*
+            Method dump skipped, instructions count: 315
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.exoplayer.mediacodec.MediaCodecRenderer.onInputFormatChanged(androidx.media3.exoplayer.FormatHolder):androidx.media3.exoplayer.DecoderReuseEvaluation");
     }
 
     protected boolean shouldDiscardDecoderInputBuffer(DecoderInputBuffer decoderInputBuffer) {
@@ -1206,13 +1133,11 @@ public abstract class MediaCodecRenderer extends BaseRenderer {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final long getLastProcessedOutputBufferTimeUs() {
+    protected final long getLastProcessedOutputBufferTimeUs() {
         return this.lastProcessedOutputBufferTimeUs;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void onProcessedOutputBuffer(long j) {
+    protected void onProcessedOutputBuffer(long j) {
         this.lastProcessedOutputBufferTimeUs = j;
         while (!this.pendingOutputStreamChanges.isEmpty() && j >= this.pendingOutputStreamChanges.peek().previousStreamLastBufferTimeUs) {
             setOutputStreamInfo((OutputStreamInfo) Preconditions.checkNotNull(this.pendingOutputStreamChanges.poll()));
@@ -1224,18 +1149,17 @@ public abstract class MediaCodecRenderer extends BaseRenderer {
         return new DecoderReuseEvaluation(mediaCodecInfo.name, format, format2, 0, 1);
     }
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public boolean isEnded() {
         return this.outputStreamEnded;
     }
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public boolean isReady() {
         return isReadyForDecoding();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final boolean isReadyForDecoding() {
+    protected final boolean isReadyForDecoding() {
         if (this.inputFormat != null) {
             if (isSourceReady() || hasOutputBuffer()) {
                 return true;
@@ -1245,8 +1169,7 @@ public abstract class MediaCodecRenderer extends BaseRenderer {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public float getPlaybackSpeed() {
+    protected float getPlaybackSpeed() {
         return this.currentPlaybackSpeed;
     }
 
@@ -1254,13 +1177,11 @@ public abstract class MediaCodecRenderer extends BaseRenderer {
         return this.codecOperatingRate;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
     public final Renderer.WakeupListener getWakeupListener() {
         return this.wakeupListener;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final boolean updateCodecOperatingRate() throws ExoPlaybackException {
+    protected final boolean updateCodecOperatingRate() throws ExoPlaybackException {
         return updateCodecOperatingRate(this.codecInputFormat);
     }
 
@@ -1404,33 +1325,27 @@ public abstract class MediaCodecRenderer extends BaseRenderer {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void setPendingOutputEndOfStream() {
+    protected final void setPendingOutputEndOfStream() {
         this.pendingOutputEndOfStream = true;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public long getLastBufferInStreamPresentationTimeUs() {
+    protected long getLastBufferInStreamPresentationTimeUs() {
         return this.outputStreamInfo.lastBufferTimeUs;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public long getLargestQueuedPresentationTimeUs() {
+    protected long getLargestQueuedPresentationTimeUs() {
         return this.largestQueuedPresentationTimeUs;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final long getOutputStreamOffsetUs() {
+    protected final long getOutputStreamOffsetUs() {
         return this.outputStreamInfo.streamOffsetUs;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final long getOutputStreamStartPositionUs() {
+    protected final long getOutputStreamStartPositionUs() {
         return this.outputStreamInfo.startPositionUs;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void applyCodecParametersToMediaFormat(MediaFormat mediaFormat) {
+    protected final void applyCodecParametersToMediaFormat(MediaFormat mediaFormat) {
         if (Build.VERSION.SDK_INT >= 29) {
             this.activeCodecParameters.applyTo(mediaFormat);
         }
@@ -1451,8 +1366,7 @@ public abstract class MediaCodecRenderer extends BaseRenderer {
         return this.outputStreamInfo;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public static boolean supportsFormatDrm(Format format) {
+    protected static boolean supportsFormatDrm(Format format) {
         return format.cryptoType == 0 || format.cryptoType == 2;
     }
 
@@ -1636,9 +1550,7 @@ public abstract class MediaCodecRenderer extends BaseRenderer {
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class OutputStreamInfo {
+    private static final class OutputStreamInfo {
         private static final OutputStreamInfo UNSET = new OutputStreamInfo(C.TIME_UNSET, C.TIME_UNSET, C.TIME_UNSET);
         private final TimedValueQueue<Format> formatQueue;
         private long lastBufferTimeUs;
@@ -1656,9 +1568,7 @@ public abstract class MediaCodecRenderer extends BaseRenderer {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class Api31 {
+    private static final class Api31 {
         private Api31() {
         }
 
@@ -1671,20 +1581,18 @@ public abstract class MediaCodecRenderer extends BaseRenderer {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public final class MediaCodecRendererCodecAdapterListener implements MediaCodecAdapter.OnBufferAvailableListener {
+    private final class MediaCodecRendererCodecAdapterListener implements MediaCodecAdapter.OnBufferAvailableListener {
         private MediaCodecRendererCodecAdapterListener() {
         }
 
-        @Override // androidx.media3.exoplayer.mediacodec.MediaCodecAdapter.OnBufferAvailableListener
+        @Override
         public void onInputBufferAvailable() {
             if (MediaCodecRenderer.this.wakeupListener != null) {
                 MediaCodecRenderer.this.wakeupListener.onWakeup();
             }
         }
 
-        @Override // androidx.media3.exoplayer.mediacodec.MediaCodecAdapter.OnBufferAvailableListener
+        @Override
         public void onOutputBufferAvailable() {
             if (MediaCodecRenderer.this.wakeupListener != null) {
                 MediaCodecRenderer.this.wakeupListener.onWakeup();

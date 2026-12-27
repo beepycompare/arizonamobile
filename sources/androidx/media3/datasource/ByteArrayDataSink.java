@@ -5,11 +5,10 @@ import androidx.media3.common.util.Util;
 import com.google.common.base.Preconditions;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
-/* loaded from: classes2.dex */
 public final class ByteArrayDataSink implements DataSink {
     private ByteArrayOutputStream stream;
 
-    @Override // androidx.media3.datasource.DataSink
+    @Override
     public void open(DataSpec dataSpec) {
         if (dataSpec.length == -1) {
             this.stream = new ByteArrayOutputStream();
@@ -19,12 +18,12 @@ public final class ByteArrayDataSink implements DataSink {
         this.stream = new ByteArrayOutputStream((int) dataSpec.length);
     }
 
-    @Override // androidx.media3.datasource.DataSink
+    @Override
     public void close() throws IOException {
         ((ByteArrayOutputStream) Util.castNonNull(this.stream)).close();
     }
 
-    @Override // androidx.media3.datasource.DataSink
+    @Override
     public void write(byte[] bArr, int i, int i2) {
         ((ByteArrayOutputStream) Util.castNonNull(this.stream)).write(bArr, i, i2);
     }

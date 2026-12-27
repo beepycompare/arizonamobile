@@ -5,7 +5,6 @@ import com.google.firebase.sessions.dagger.internal.Factory;
 import com.google.firebase.sessions.dagger.internal.Provider;
 import com.google.firebase.sessions.settings.SessionsSettings;
 import kotlin.coroutines.CoroutineContext;
-/* loaded from: classes5.dex */
 public final class SharedSessionRepositoryImpl_Factory implements Factory<SharedSessionRepositoryImpl> {
     private final Provider<CoroutineContext> backgroundDispatcherProvider;
     private final Provider<ProcessDataManager> processDataManagerProvider;
@@ -25,7 +24,7 @@ public final class SharedSessionRepositoryImpl_Factory implements Factory<Shared
         this.backgroundDispatcherProvider = provider7;
     }
 
-    @Override // javax.inject.Provider, jakarta.inject.Provider
+    @Override
     public SharedSessionRepositoryImpl get() {
         return newInstance(this.sessionsSettingsProvider.get(), this.sessionGeneratorProvider.get(), this.sessionFirelogPublisherProvider.get(), this.timeProvider.get(), this.sessionDataStoreProvider.get(), this.processDataManagerProvider.get(), this.backgroundDispatcherProvider.get());
     }

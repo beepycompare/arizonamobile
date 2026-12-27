@@ -8,7 +8,6 @@ import android.graphics.drawable.Drawable;
 import android.widget.RemoteViews;
 import com.bumptech.glide.request.transition.Transition;
 import com.bumptech.glide.util.Preconditions;
-/* loaded from: classes4.dex */
 public class NotificationTarget extends CustomTarget<Bitmap> {
     private final Context context;
     private final Notification notification;
@@ -17,8 +16,8 @@ public class NotificationTarget extends CustomTarget<Bitmap> {
     private final RemoteViews remoteViews;
     private final int viewId;
 
-    @Override // com.bumptech.glide.request.target.Target
-    public /* bridge */ /* synthetic */ void onResourceReady(Object obj, Transition transition) {
+    @Override
+    public void onResourceReady(Object obj, Transition transition) {
         onResourceReady((Bitmap) obj, (Transition<? super Bitmap>) transition);
     }
 
@@ -48,7 +47,7 @@ public class NotificationTarget extends CustomTarget<Bitmap> {
         setBitmap(bitmap);
     }
 
-    @Override // com.bumptech.glide.request.target.Target
+    @Override
     public void onLoadCleared(Drawable drawable) {
         setBitmap(null);
     }

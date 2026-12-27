@@ -8,40 +8,37 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 @CheckReturnValue
-/* loaded from: classes2.dex */
 final class ExtensionSchemaLite extends ExtensionSchema<GeneratedMessageLite.ExtensionDescriptor> {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // androidx.datastore.preferences.protobuf.ExtensionSchema
-    public boolean hasExtensions(MessageLite prototype) {
+    ExtensionSchemaLite() {
+    }
+
+    @Override
+    boolean hasExtensions(MessageLite prototype) {
         return prototype instanceof GeneratedMessageLite.ExtendableMessage;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // androidx.datastore.preferences.protobuf.ExtensionSchema
-    public FieldSet<GeneratedMessageLite.ExtensionDescriptor> getExtensions(Object message) {
+    @Override
+    FieldSet<GeneratedMessageLite.ExtensionDescriptor> getExtensions(Object message) {
         return ((GeneratedMessageLite.ExtendableMessage) message).extensions;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.ExtensionSchema
+    @Override
     void setExtensions(Object message, FieldSet<GeneratedMessageLite.ExtensionDescriptor> extensions) {
         ((GeneratedMessageLite.ExtendableMessage) message).extensions = extensions;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // androidx.datastore.preferences.protobuf.ExtensionSchema
-    public FieldSet<GeneratedMessageLite.ExtensionDescriptor> getMutableExtensions(Object message) {
+    @Override
+    FieldSet<GeneratedMessageLite.ExtensionDescriptor> getMutableExtensions(Object message) {
         return ((GeneratedMessageLite.ExtendableMessage) message).ensureExtensionsAreMutable();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // androidx.datastore.preferences.protobuf.ExtensionSchema
-    public void makeImmutable(Object message) {
+    @Override
+    void makeImmutable(Object message) {
         getExtensions(message).makeImmutable();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // androidx.datastore.preferences.protobuf.ExtensionSchema
-    public <UT, UB> UB parseExtension(Object containerMessage, Reader reader, Object extensionObject, ExtensionRegistryLite extensionRegistry, FieldSet<GeneratedMessageLite.ExtensionDescriptor> extensions, UB unknownFields, UnknownFieldSchema<UT, UB> unknownFieldSchema) throws IOException {
+    @Override
+    <UT, UB> UB parseExtension(Object containerMessage, Reader reader, Object extensionObject, ExtensionRegistryLite extensionRegistry, FieldSet<GeneratedMessageLite.ExtensionDescriptor> extensions, UB unknownFields, UnknownFieldSchema<UT, UB> unknownFieldSchema) throws IOException {
         Object valueOf;
         Object field;
         ArrayList arrayList;
@@ -218,10 +215,8 @@ final class ExtensionSchemaLite extends ExtensionSchema<GeneratedMessageLite.Ext
         return unknownFields;
     }
 
-    /* renamed from: androidx.datastore.preferences.protobuf.ExtensionSchemaLite$1  reason: invalid class name */
-    /* loaded from: classes2.dex */
-    static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$google$protobuf$WireFormat$FieldType;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$google$protobuf$WireFormat$FieldType;
 
         static {
             int[] iArr = new int[WireFormat.FieldType.values().length];
@@ -301,15 +296,13 @@ final class ExtensionSchemaLite extends ExtensionSchema<GeneratedMessageLite.Ext
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // androidx.datastore.preferences.protobuf.ExtensionSchema
-    public int extensionNumber(Map.Entry<?, ?> extension) {
+    @Override
+    int extensionNumber(Map.Entry<?, ?> extension) {
         return ((GeneratedMessageLite.ExtensionDescriptor) extension.getKey()).getNumber();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // androidx.datastore.preferences.protobuf.ExtensionSchema
-    public void serializeExtension(Writer writer, Map.Entry<?, ?> extension) throws IOException {
+    @Override
+    void serializeExtension(Writer writer, Map.Entry<?, ?> extension) throws IOException {
         GeneratedMessageLite.ExtensionDescriptor extensionDescriptor = (GeneratedMessageLite.ExtensionDescriptor) extension.getKey();
         if (extensionDescriptor.isRepeated()) {
             switch (AnonymousClass1.$SwitchMap$com$google$protobuf$WireFormat$FieldType[extensionDescriptor.getLiteType().ordinal()]) {
@@ -439,22 +432,19 @@ final class ExtensionSchemaLite extends ExtensionSchema<GeneratedMessageLite.Ext
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // androidx.datastore.preferences.protobuf.ExtensionSchema
-    public Object findExtensionByNumber(ExtensionRegistryLite extensionRegistry, MessageLite defaultInstance, int number) {
+    @Override
+    Object findExtensionByNumber(ExtensionRegistryLite extensionRegistry, MessageLite defaultInstance, int number) {
         return extensionRegistry.findLiteExtensionByNumber(defaultInstance, number);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // androidx.datastore.preferences.protobuf.ExtensionSchema
-    public void parseLengthPrefixedMessageSetItem(Reader reader, Object extensionObject, ExtensionRegistryLite extensionRegistry, FieldSet<GeneratedMessageLite.ExtensionDescriptor> extensions) throws IOException {
+    @Override
+    void parseLengthPrefixedMessageSetItem(Reader reader, Object extensionObject, ExtensionRegistryLite extensionRegistry, FieldSet<GeneratedMessageLite.ExtensionDescriptor> extensions) throws IOException {
         GeneratedMessageLite.GeneratedExtension generatedExtension = (GeneratedMessageLite.GeneratedExtension) extensionObject;
         extensions.setField(generatedExtension.descriptor, reader.readMessage(generatedExtension.getMessageDefaultInstance().getClass(), extensionRegistry));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // androidx.datastore.preferences.protobuf.ExtensionSchema
-    public void parseMessageSetItem(ByteString data, Object extensionObject, ExtensionRegistryLite extensionRegistry, FieldSet<GeneratedMessageLite.ExtensionDescriptor> extensions) throws IOException {
+    @Override
+    void parseMessageSetItem(ByteString data, Object extensionObject, ExtensionRegistryLite extensionRegistry, FieldSet<GeneratedMessageLite.ExtensionDescriptor> extensions) throws IOException {
         GeneratedMessageLite.GeneratedExtension generatedExtension = (GeneratedMessageLite.GeneratedExtension) extensionObject;
         MessageLite.Builder newBuilderForType = generatedExtension.getMessageDefaultInstance().newBuilderForType();
         CodedInputStream newCodedInput = data.newCodedInput();

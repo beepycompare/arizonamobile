@@ -11,7 +11,6 @@ import androidx.core.view.InputDeviceCompat;
 import com.androidplot.ui.widget.Widget;
 import com.androidplot.util.DisplayDimensions;
 import com.androidplot.util.LinkedLayerList;
-/* loaded from: classes3.dex */
 public class LayoutManager extends LinkedLayerList<Widget> implements View.OnTouchListener, Resizable {
     private Paint anchorPaint;
     private Paint marginPaint;
@@ -25,7 +24,7 @@ public class LayoutManager extends LinkedLayerList<Widget> implements View.OnTou
     private boolean drawPaddingEnabled = false;
     private DisplayDimensions displayDims = new DisplayDimensions();
 
-    @Override // android.view.View.OnTouchListener
+    @Override
     public boolean onTouch(View view, MotionEvent motionEvent) {
         return false;
     }
@@ -206,7 +205,7 @@ public class LayoutManager extends LinkedLayerList<Widget> implements View.OnTou
         }
     }
 
-    @Override // com.androidplot.ui.Resizable
+    @Override
     public void layout(DisplayDimensions displayDimensions) {
         this.displayDims = displayDimensions;
         refreshLayout();

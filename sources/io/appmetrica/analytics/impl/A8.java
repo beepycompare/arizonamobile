@@ -8,12 +8,9 @@ import io.appmetrica.analytics.protobuf.nano.MessageNano;
 import io.appmetrica.analytics.protobuf.nano.WireFormatNano;
 import java.io.IOException;
 import java.util.Arrays;
-/* loaded from: classes5.dex */
 public final class A8 extends MessageNano {
     public static volatile A8[] f;
-
-    /* renamed from: a  reason: collision with root package name */
-    public byte[] f459a;
+    public byte[] f458a;
     public byte[] b;
     public E8 c;
     public B8[] d;
@@ -36,7 +33,7 @@ public final class A8 extends MessageNano {
 
     public final A8 a() {
         byte[] bArr = WireFormatNano.EMPTY_BYTES;
-        this.f459a = bArr;
+        this.f458a = bArr;
         this.b = bArr;
         this.c = null;
         this.d = B8.b();
@@ -45,13 +42,13 @@ public final class A8 extends MessageNano {
         return this;
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
+    @Override
     public final int computeSerializedSize() {
         int computeSerializedSize = super.computeSerializedSize();
-        byte[] bArr = this.f459a;
+        byte[] bArr = this.f458a;
         byte[] bArr2 = WireFormatNano.EMPTY_BYTES;
         if (!Arrays.equals(bArr, bArr2)) {
-            computeSerializedSize += CodedOutputByteBufferNano.computeBytesSize(1, this.f459a);
+            computeSerializedSize += CodedOutputByteBufferNano.computeBytesSize(1, this.f458a);
         }
         if (!Arrays.equals(this.b, bArr2)) {
             computeSerializedSize += CodedOutputByteBufferNano.computeBytesSize(2, this.b);
@@ -79,12 +76,12 @@ public final class A8 extends MessageNano {
         return i2 != 0 ? CodedOutputByteBufferNano.computeUInt32Size(5, i2) + computeSerializedSize : computeSerializedSize;
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
+    @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        byte[] bArr = this.f459a;
+        byte[] bArr = this.f458a;
         byte[] bArr2 = WireFormatNano.EMPTY_BYTES;
         if (!Arrays.equals(bArr, bArr2)) {
-            codedOutputByteBufferNano.writeBytes(1, this.f459a);
+            codedOutputByteBufferNano.writeBytes(1, this.f458a);
         }
         if (!Arrays.equals(this.b, bArr2)) {
             codedOutputByteBufferNano.writeBytes(2, this.b);
@@ -115,15 +112,14 @@ public final class A8 extends MessageNano {
         super.writeTo(codedOutputByteBufferNano);
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
-    /* renamed from: a */
+    @Override
     public final A8 mergeFrom(CodedInputByteBufferNano codedInputByteBufferNano) throws IOException {
         while (true) {
             int readTag = codedInputByteBufferNano.readTag();
             if (readTag == 0) {
                 break;
             } else if (readTag == 10) {
-                this.f459a = codedInputByteBufferNano.readBytes();
+                this.f458a = codedInputByteBufferNano.readBytes();
             } else if (readTag == 18) {
                 this.b = codedInputByteBufferNano.readBytes();
             } else if (readTag == 26) {

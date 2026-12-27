@@ -21,9 +21,11 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.Iterator;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public abstract class ByteSource {
     public abstract InputStream openStream() throws IOException;
+
+    protected ByteSource() {
+    }
 
     public CharSource asCharSource(Charset charset) {
         return new AsCharSource(charset);
@@ -179,7 +181,6 @@ public abstract class ByteSource {
         return EmptyByteSource.INSTANCE;
     }
 
-    /* loaded from: classes4.dex */
     class AsCharSource extends CharSource {
         final Charset charset;
 
@@ -187,7 +188,7 @@ public abstract class ByteSource {
             this.charset = (Charset) Preconditions.checkNotNull(charset);
         }
 
-        @Override // com.google.common.io.CharSource
+        @Override
         public ByteSource asByteSource(Charset charset) {
             if (charset.equals(this.charset)) {
                 return ByteSource.this;
@@ -195,12 +196,12 @@ public abstract class ByteSource {
             return super.asByteSource(charset);
         }
 
-        @Override // com.google.common.io.CharSource
+        @Override
         public Reader openStream() throws IOException {
             return new InputStreamReader(ByteSource.this.openStream(), this.charset);
         }
 
-        @Override // com.google.common.io.CharSource
+        @Override
         public String read() throws IOException {
             return new String(ByteSource.this.read(), this.charset);
         }
@@ -210,9 +211,7 @@ public abstract class ByteSource {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public final class SlicedByteSource extends ByteSource {
+    private final class SlicedByteSource extends ByteSource {
         final long length;
         final long offset;
 
@@ -223,12 +222,12 @@ public abstract class ByteSource {
             this.length = length;
         }
 
-        @Override // com.google.common.io.ByteSource
+        @Override
         public InputStream openStream() throws IOException {
             return sliceStream(ByteSource.this.openStream());
         }
 
-        @Override // com.google.common.io.ByteSource
+        @Override
         public InputStream openBufferedStream() throws IOException {
             return sliceStream(ByteSource.this.openBufferedStream());
         }
@@ -247,7 +246,7 @@ public abstract class ByteSource {
             return ByteStreams.limit(in, this.length);
         }
 
-        @Override // com.google.common.io.ByteSource
+        @Override
         public ByteSource slice(long offset, long length) {
             Preconditions.checkArgument(offset >= 0, "offset (%s) may not be negative", offset);
             Preconditions.checkArgument(length >= 0, "length (%s) may not be negative", length);
@@ -258,12 +257,12 @@ public abstract class ByteSource {
             return ByteSource.this.slice(this.offset + offset, Math.min(length, j));
         }
 
-        @Override // com.google.common.io.ByteSource
+        @Override
         public boolean isEmpty() throws IOException {
             return this.length == 0 || super.isEmpty();
         }
 
-        @Override // com.google.common.io.ByteSource
+        @Override
         public Optional<Long> sizeIfKnown() {
             Optional<Long> sizeIfKnown = ByteSource.this.sizeIfKnown();
             if (sizeIfKnown.isPresent()) {
@@ -278,7 +277,6 @@ public abstract class ByteSource {
         }
     }
 
-    /* loaded from: classes4.dex */
     private static class ByteArrayByteSource extends ByteSource {
         final byte[] bytes;
         final int length;
@@ -294,57 +292,57 @@ public abstract class ByteSource {
             this.length = length;
         }
 
-        @Override // com.google.common.io.ByteSource
+        @Override
         public InputStream openStream() {
             return new ByteArrayInputStream(this.bytes, this.offset, this.length);
         }
 
-        @Override // com.google.common.io.ByteSource
+        @Override
         public InputStream openBufferedStream() {
             return openStream();
         }
 
-        @Override // com.google.common.io.ByteSource
+        @Override
         public boolean isEmpty() {
             return this.length == 0;
         }
 
-        @Override // com.google.common.io.ByteSource
+        @Override
         public long size() {
             return this.length;
         }
 
-        @Override // com.google.common.io.ByteSource
+        @Override
         public Optional<Long> sizeIfKnown() {
             return Optional.of(Long.valueOf(this.length));
         }
 
-        @Override // com.google.common.io.ByteSource
+        @Override
         public byte[] read() {
             byte[] bArr = this.bytes;
             int i = this.offset;
             return Arrays.copyOfRange(bArr, i, this.length + i);
         }
 
-        @Override // com.google.common.io.ByteSource
+        @Override
         @ParametricNullness
         public <T> T read(ByteProcessor<T> processor) throws IOException {
             processor.processBytes(this.bytes, this.offset, this.length);
             return processor.getResult();
         }
 
-        @Override // com.google.common.io.ByteSource
+        @Override
         public long copyTo(OutputStream output) throws IOException {
             output.write(this.bytes, this.offset, this.length);
             return this.length;
         }
 
-        @Override // com.google.common.io.ByteSource
+        @Override
         public HashCode hash(HashFunction hashFunction) throws IOException {
             return hashFunction.hashBytes(this.bytes, this.offset, this.length);
         }
 
-        @Override // com.google.common.io.ByteSource
+        @Override
         public ByteSource slice(long offset, long length) {
             Preconditions.checkArgument(offset >= 0, "offset (%s) may not be negative", offset);
             Preconditions.checkArgument(length >= 0, "length (%s) may not be negative", length);
@@ -357,47 +355,43 @@ public abstract class ByteSource {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class EmptyByteSource extends ByteArrayByteSource {
+    private static final class EmptyByteSource extends ByteArrayByteSource {
         static final EmptyByteSource INSTANCE = new EmptyByteSource();
 
         EmptyByteSource() {
             super(new byte[0]);
         }
 
-        @Override // com.google.common.io.ByteSource
+        @Override
         public CharSource asCharSource(Charset charset) {
             Preconditions.checkNotNull(charset);
             return CharSource.empty();
         }
 
-        @Override // com.google.common.io.ByteSource.ByteArrayByteSource, com.google.common.io.ByteSource
+        @Override
         public byte[] read() {
             return this.bytes;
         }
 
-        @Override // com.google.common.io.ByteSource.ByteArrayByteSource
+        @Override
         public String toString() {
             return "ByteSource.empty()";
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class ConcatenatedByteSource extends ByteSource {
+    private static final class ConcatenatedByteSource extends ByteSource {
         final Iterable<? extends ByteSource> sources;
 
         ConcatenatedByteSource(Iterable<? extends ByteSource> sources) {
             this.sources = (Iterable) Preconditions.checkNotNull(sources);
         }
 
-        @Override // com.google.common.io.ByteSource
+        @Override
         public InputStream openStream() throws IOException {
             return new MultiInputStream(this.sources.iterator());
         }
 
-        @Override // com.google.common.io.ByteSource
+        @Override
         public boolean isEmpty() throws IOException {
             for (ByteSource byteSource : this.sources) {
                 if (!byteSource.isEmpty()) {
@@ -407,7 +401,7 @@ public abstract class ByteSource {
             return true;
         }
 
-        @Override // com.google.common.io.ByteSource
+        @Override
         public Optional<Long> sizeIfKnown() {
             Iterable<? extends ByteSource> iterable = this.sources;
             if (!(iterable instanceof Collection)) {
@@ -427,7 +421,7 @@ public abstract class ByteSource {
             return Optional.of(Long.valueOf(j));
         }
 
-        @Override // com.google.common.io.ByteSource
+        @Override
         public long size() throws IOException {
             long j = 0;
             for (ByteSource byteSource : this.sources) {

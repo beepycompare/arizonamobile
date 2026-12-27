@@ -13,9 +13,7 @@ import androidx.constraintlayout.motion.widget.MotionLayout;
 import androidx.constraintlayout.widget.R;
 import androidx.core.widget.NestedScrollView;
 import org.xmlpull.v1.XmlPullParser;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes2.dex */
-public class TouchResponse {
+class TouchResponse {
     public static final int COMPLETE_MODE_CONTINUOUS_VELOCITY = 0;
     public static final int COMPLETE_MODE_SPRING = 1;
     private static final boolean DEBUG = false;
@@ -73,8 +71,7 @@ public class TouchResponse {
     private static final float[][] TOUCH_SIDES = {new float[]{0.5f, 0.0f}, new float[]{0.0f, 0.5f}, new float[]{1.0f, 0.5f}, new float[]{0.5f, 1.0f}, new float[]{0.5f, 0.5f}, new float[]{0.0f, 0.5f}, new float[]{1.0f, 0.5f}};
     private static final float[][] TOUCH_DIRECTION = {new float[]{0.0f, -1.0f}, new float[]{0.0f, 1.0f}, new float[]{-1.0f, 0.0f}, new float[]{1.0f, 0.0f}, new float[]{-1.0f, 0.0f}, new float[]{1.0f, 0.0f}};
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public TouchResponse(Context context, MotionLayout motionLayout, XmlPullParser xmlPullParser) {
+    TouchResponse(Context context, MotionLayout motionLayout, XmlPullParser xmlPullParser) {
         this.mTouchAnchorSide = 0;
         this.mTouchSide = 0;
         this.mOnTouchUp = 0;
@@ -108,8 +105,7 @@ public class TouchResponse {
         fillFromAttributeList(context, Xml.asAttributeSet(xmlPullParser));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public TouchResponse(MotionLayout motionLayout, OnSwipe onSwipe) {
+    TouchResponse(MotionLayout motionLayout, OnSwipe onSwipe) {
         this.mTouchAnchorSide = 0;
         this.mTouchSide = 0;
         this.mOnTouchUp = 0;
@@ -274,203 +270,25 @@ public class TouchResponse {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setUpTouchEvent(float f, float f2) {
+    void setUpTouchEvent(float f, float f2) {
         this.mLastTouchX = f;
         this.mLastTouchY = f2;
         this.mDragStarted = false;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:59:0x0276  */
-    /* JADX WARN: Removed duplicated region for block: B:60:0x0290  */
-    /* JADX WARN: Removed duplicated region for block: B:63:0x02ae  */
-    /* JADX WARN: Removed duplicated region for block: B:64:0x02ba  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    void processTouchRotateEvent(MotionEvent motionEvent, MotionLayout.MotionTracker motionTracker, int i, MotionScene motionScene) {
-        float left;
-        float f;
-        int top;
-        int bottom;
-        float rawY;
-        int i2;
-        float f2;
-        int i3;
-        float[] fArr;
-        View findViewById;
-        double atan2;
-        float f3;
-        float[] fArr2;
-        motionTracker.addMovement(motionEvent);
-        int action = motionEvent.getAction();
-        if (action == 0) {
-            this.mLastTouchX = motionEvent.getRawX();
-            this.mLastTouchY = motionEvent.getRawY();
-            this.mDragStarted = false;
-            return;
-        }
-        if (action != 1) {
-            if (action != 2) {
-                return;
-            }
-            motionEvent.getRawY();
-            motionEvent.getRawX();
-            float width = this.mMotionLayout.getWidth() / 2.0f;
-            float height = this.mMotionLayout.getHeight() / 2.0f;
-            int i4 = this.mRotationCenterId;
-            if (i4 != -1) {
-                View findViewById2 = this.mMotionLayout.findViewById(i4);
-                this.mMotionLayout.getLocationOnScreen(this.mTempLoc);
-                height = ((findViewById2.getTop() + findViewById2.getBottom()) / 2.0f) + this.mTempLoc[1];
-                width = this.mTempLoc[0] + ((findViewById2.getLeft() + findViewById2.getRight()) / 2.0f);
-            } else {
-                int i5 = this.mTouchAnchorId;
-                if (i5 != -1) {
-                    if (this.mMotionLayout.findViewById(this.mMotionLayout.getMotionController(i5).getAnimateRelativeTo()) == null) {
-                        Log.e(TAG, "could not find view to animate to");
-                    } else {
-                        this.mMotionLayout.getLocationOnScreen(this.mTempLoc);
-                        width = this.mTempLoc[0] + ((findViewById.getLeft() + findViewById.getRight()) / 2.0f);
-                        height = this.mTempLoc[1] + ((findViewById.getTop() + findViewById.getBottom()) / 2.0f);
-                    }
-                }
-            }
-            float rawX = motionEvent.getRawX() - width;
-            float rawY2 = motionEvent.getRawY() - height;
-            float atan22 = (float) (((Math.atan2(motionEvent.getRawY() - height, motionEvent.getRawX() - width) - Math.atan2(this.mLastTouchY - height, this.mLastTouchX - width)) * 180.0d) / 3.141592653589793d);
-            if (atan22 > 330.0f) {
-                atan22 -= 360.0f;
-            } else if (atan22 < -330.0f) {
-                atan22 += 360.0f;
-            }
-            if (Math.abs(atan22) > 0.01d || this.mDragStarted) {
-                float progress = this.mMotionLayout.getProgress();
-                if (!this.mDragStarted) {
-                    this.mDragStarted = true;
-                    this.mMotionLayout.setProgress(progress);
-                }
-                int i6 = this.mTouchAnchorId;
-                if (i6 != -1) {
-                    f3 = progress;
-                    this.mMotionLayout.getAnchorDpDt(i6, f3, this.mTouchAnchorX, this.mTouchAnchorY, this.mAnchorDpDt);
-                    this.mAnchorDpDt[1] = (float) Math.toDegrees(fArr2[1]);
-                } else {
-                    f3 = progress;
-                    this.mAnchorDpDt[1] = 360.0f;
-                }
-                float max = Math.max(Math.min(f3 + ((atan22 * this.mDragScale) / this.mAnchorDpDt[1]), 1.0f), 0.0f);
-                float progress2 = this.mMotionLayout.getProgress();
-                if (max != progress2) {
-                    int i7 = (progress2 > 0.0f ? 1 : (progress2 == 0.0f ? 0 : -1));
-                    if (i7 == 0 || progress2 == 1.0f) {
-                        this.mMotionLayout.endTrigger(i7 == 0);
-                    }
-                    this.mMotionLayout.setProgress(max);
-                    motionTracker.computeCurrentVelocity(1000);
-                    float xVelocity = motionTracker.getXVelocity();
-                    double yVelocity = motionTracker.getYVelocity();
-                    double d = xVelocity;
-                    this.mMotionLayout.mLastVelocity = (float) Math.toDegrees((float) ((Math.hypot(yVelocity, d) * Math.sin(Math.atan2(yVelocity, d) - atan2)) / Math.hypot(rawX, rawY2)));
-                } else {
-                    this.mMotionLayout.mLastVelocity = 0.0f;
-                }
-                this.mLastTouchX = motionEvent.getRawX();
-                this.mLastTouchY = motionEvent.getRawY();
-                return;
-            }
-            return;
-        }
-        this.mDragStarted = false;
-        motionTracker.computeCurrentVelocity(16);
-        float xVelocity2 = motionTracker.getXVelocity();
-        float yVelocity2 = motionTracker.getYVelocity();
-        float progress3 = this.mMotionLayout.getProgress();
-        float width2 = this.mMotionLayout.getWidth() / 2.0f;
-        float height2 = this.mMotionLayout.getHeight() / 2.0f;
-        int i8 = this.mRotationCenterId;
-        if (i8 != -1) {
-            View findViewById3 = this.mMotionLayout.findViewById(i8);
-            this.mMotionLayout.getLocationOnScreen(this.mTempLoc);
-            left = this.mTempLoc[0] + ((findViewById3.getLeft() + findViewById3.getRight()) / 2.0f);
-            f = this.mTempLoc[1];
-            top = findViewById3.getTop();
-            bottom = findViewById3.getBottom();
-        } else {
-            int i9 = this.mTouchAnchorId;
-            if (i9 != -1) {
-                View findViewById4 = this.mMotionLayout.findViewById(this.mMotionLayout.getMotionController(i9).getAnimateRelativeTo());
-                this.mMotionLayout.getLocationOnScreen(this.mTempLoc);
-                left = this.mTempLoc[0] + ((findViewById4.getLeft() + findViewById4.getRight()) / 2.0f);
-                f = this.mTempLoc[1];
-                top = findViewById4.getTop();
-                bottom = findViewById4.getBottom();
-            }
-            float rawX2 = motionEvent.getRawX() - width2;
-            double degrees = Math.toDegrees(Math.atan2(motionEvent.getRawY() - height2, rawX2));
-            i2 = this.mTouchAnchorId;
-            if (i2 == -1) {
-                this.mMotionLayout.getAnchorDpDt(i2, progress3, this.mTouchAnchorX, this.mTouchAnchorY, this.mAnchorDpDt);
-                this.mAnchorDpDt[1] = (float) Math.toDegrees(fArr[1]);
-            } else {
-                this.mAnchorDpDt[1] = 360.0f;
-            }
-            float degrees2 = ((float) (Math.toDegrees(Math.atan2(yVelocity2 + rawY, xVelocity2 + rawX2)) - degrees)) * 62.5f;
-            f2 = Float.isNaN(degrees2) ? (((degrees2 * 3.0f) * this.mDragScale) / this.mAnchorDpDt[1]) + progress3 : progress3;
-            if (f2 != 0.0f || f2 == 1.0f || (i3 = this.mOnTouchUp) == 3) {
-                if (0.0f < f2 || 1.0f <= f2) {
-                    this.mMotionLayout.setState(MotionLayout.TransitionState.FINISHED);
-                }
-                return;
-            }
-            float f4 = (degrees2 * this.mDragScale) / this.mAnchorDpDt[1];
-            float f5 = ((double) f2) < 0.5d ? 0.0f : 1.0f;
-            if (i3 == 6) {
-                if (progress3 + f4 < 0.0f) {
-                    f4 = Math.abs(f4);
-                }
-                f5 = 1.0f;
-            }
-            if (this.mOnTouchUp == 7) {
-                if (progress3 + f4 > 1.0f) {
-                    f4 = -Math.abs(f4);
-                }
-                f5 = 0.0f;
-            }
-            this.mMotionLayout.touchAnimateTo(this.mOnTouchUp, f5, f4 * 3.0f);
-            if (0.0f >= progress3 || 1.0f <= progress3) {
-                this.mMotionLayout.setState(MotionLayout.TransitionState.FINISHED);
-                return;
-            }
-            return;
-        }
-        float f6 = left;
-        height2 = ((top + bottom) / 2.0f) + f;
-        width2 = f6;
-        float rawX22 = motionEvent.getRawX() - width2;
-        double degrees3 = Math.toDegrees(Math.atan2(motionEvent.getRawY() - height2, rawX22));
-        i2 = this.mTouchAnchorId;
-        if (i2 == -1) {
-        }
-        float degrees22 = ((float) (Math.toDegrees(Math.atan2(yVelocity2 + rawY, xVelocity2 + rawX22)) - degrees3)) * 62.5f;
-        if (Float.isNaN(degrees22)) {
-        }
-        if (f2 != 0.0f) {
-        }
-        if (0.0f < f2) {
-        }
-        this.mMotionLayout.setState(MotionLayout.TransitionState.FINISHED);
+    void processTouchRotateEvent(android.view.MotionEvent r24, androidx.constraintlayout.motion.widget.MotionLayout.MotionTracker r25, int r26, androidx.constraintlayout.motion.widget.MotionScene r27) {
+        /*
+            Method dump skipped, instructions count: 823
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.constraintlayout.motion.widget.TouchResponse.processTouchRotateEvent(android.view.MotionEvent, androidx.constraintlayout.motion.widget.MotionLayout$MotionTracker, int, androidx.constraintlayout.motion.widget.MotionScene):void");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r23v2 */
-    /* JADX WARN: Type inference failed for: r23v3 */
-    /* JADX WARN: Type inference failed for: r23v4 */
-    /* JADX WARN: Type inference failed for: r24v1 */
-    /* JADX WARN: Type inference failed for: r24v2 */
-    /* JADX WARN: Type inference failed for: r24v3 */
-    public void processTouchEvent(MotionEvent motionEvent, MotionLayout.MotionTracker motionTracker, int i, MotionScene motionScene) {
+    void processTouchEvent(MotionEvent motionEvent, MotionLayout.MotionTracker motionTracker, int i, MotionScene motionScene) {
         char c;
         int i2;
         ?? r23;
@@ -608,14 +426,12 @@ public class TouchResponse {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setDown(float f, float f2) {
+    void setDown(float f, float f2) {
         this.mLastTouchX = f;
         this.mLastTouchY = f2;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public float getProgressDirection(float f, float f2) {
+    float getProgressDirection(float f, float f2) {
         this.mMotionLayout.getAnchorDpDt(this.mTouchAnchorId, this.mMotionLayout.getProgress(), this.mTouchAnchorX, this.mTouchAnchorY, this.mAnchorDpDt);
         float f3 = this.mTouchDirectionX;
         int i = (f3 > 0.0f ? 1 : (f3 == 0.0f ? 0 : -1));
@@ -632,8 +448,7 @@ public class TouchResponse {
         return (f2 * this.mTouchDirectionY) / fArr[1];
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void scrollUp(float f, float f2) {
+    void scrollUp(float f, float f2) {
         int i;
         this.mDragStarted = false;
         float progress = this.mMotionLayout.getProgress();
@@ -650,8 +465,7 @@ public class TouchResponse {
         this.mMotionLayout.touchAnimateTo(i, ((double) progress) >= 0.5d ? 1.0f : 0.0f, f4);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void scrollMove(float f, float f2) {
+    void scrollMove(float f, float f2) {
         float f3;
         float progress = this.mMotionLayout.getProgress();
         if (!this.mDragStarted) {
@@ -678,8 +492,7 @@ public class TouchResponse {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setupTouch() {
+    void setupTouch() {
         View view;
         int i = this.mTouchAnchorId;
         if (i != -1) {
@@ -692,14 +505,14 @@ public class TouchResponse {
         }
         if (view instanceof NestedScrollView) {
             NestedScrollView nestedScrollView = (NestedScrollView) view;
-            nestedScrollView.setOnTouchListener(new View.OnTouchListener() { // from class: androidx.constraintlayout.motion.widget.TouchResponse.1
-                @Override // android.view.View.OnTouchListener
+            nestedScrollView.setOnTouchListener(new View.OnTouchListener() {
+                @Override
                 public boolean onTouch(View view2, MotionEvent motionEvent) {
                     return false;
                 }
             });
-            nestedScrollView.setOnScrollChangeListener(new NestedScrollView.OnScrollChangeListener() { // from class: androidx.constraintlayout.motion.widget.TouchResponse.2
-                @Override // androidx.core.widget.NestedScrollView.OnScrollChangeListener
+            nestedScrollView.setOnScrollChangeListener(new NestedScrollView.OnScrollChangeListener() {
+                @Override
                 public void onScrollChange(NestedScrollView nestedScrollView2, int i2, int i3, int i4, int i5) {
                 }
             });
@@ -727,8 +540,7 @@ public class TouchResponse {
         this.mMaxAcceleration = f;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public float getMaxAcceleration() {
+    float getMaxAcceleration() {
         return this.mMaxAcceleration;
     }
 
@@ -736,8 +548,7 @@ public class TouchResponse {
         return this.mMaxVelocity;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean getMoveWhenScrollAtTop() {
+    boolean getMoveWhenScrollAtTop() {
         return this.mMoveWhenScrollAtTop;
     }
 
@@ -749,8 +560,7 @@ public class TouchResponse {
         this.mAutoCompleteMode = i;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public RectF getTouchRegion(ViewGroup viewGroup, RectF rectF) {
+    RectF getTouchRegion(ViewGroup viewGroup, RectF rectF) {
         View findViewById;
         int i = this.mTouchRegionId;
         if (i == -1 || (findViewById = viewGroup.findViewById(i)) == null) {
@@ -760,13 +570,11 @@ public class TouchResponse {
         return rectF;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getTouchRegionId() {
+    int getTouchRegionId() {
         return this.mTouchRegionId;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public RectF getLimitBoundsTo(ViewGroup viewGroup, RectF rectF) {
+    RectF getLimitBoundsTo(ViewGroup viewGroup, RectF rectF) {
         View findViewById;
         int i = this.mLimitBoundsTo;
         if (i == -1 || (findViewById = viewGroup.findViewById(i)) == null) {
@@ -780,8 +588,7 @@ public class TouchResponse {
         return this.mLimitBoundsTo;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public float dot(float f, float f2) {
+    float dot(float f, float f2) {
         return (f * this.mTouchDirectionX) + (f2 * this.mTouchDirectionY);
     }
 
@@ -817,8 +624,7 @@ public class TouchResponse {
         return this.mSpringBoundary;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean isDragStarted() {
+    boolean isDragStarted() {
         return this.mDragStarted;
     }
 }

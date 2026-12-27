@@ -5,8 +5,6 @@ import android.os.Parcelable;
 import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import javax.annotation.Nullable;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzju extends AbstractSafeParcelable implements Comparable<zzju> {
     public static final Parcelable.Creator<zzju> CREATOR = new zzjv();
     public final int zza;
@@ -38,7 +36,7 @@ public final class zzju extends AbstractSafeParcelable implements Comparable<zzj
         return sb.toString();
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public final void writeToParcel(Parcel parcel, int i) {
         int i2 = this.zza;
         int beginObjectHeader = SafeParcelWriter.beginObjectHeader(parcel);
@@ -47,8 +45,7 @@ public final class zzju extends AbstractSafeParcelable implements Comparable<zzj
         SafeParcelWriter.finishObjectHeader(parcel, beginObjectHeader);
     }
 
-    @Override // java.lang.Comparable
-    /* renamed from: zza */
+    @Override
     public final int compareTo(zzju zzjuVar) {
         int i = this.zza;
         int i2 = zzjuVar.zza;

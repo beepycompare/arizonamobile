@@ -11,7 +11,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class BinderGameRenderBinding implements ViewBinding {
     public final TextView backKeyboard;
     public final RecyclerView bindRecycler;
@@ -33,7 +32,7 @@ public final class BinderGameRenderBinding implements ViewBinding {
         this.imageView = imageView;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

@@ -3,7 +3,6 @@ package com.miami.game.core.firebase.notification.data;
 import com.miami.game.core.local.repository.common.LocalRepository;
 import dagger.internal.Factory;
 import dagger.internal.Provider;
-/* loaded from: classes5.dex */
 public final class MessagingRepository_Factory implements Factory<MessagingRepository> {
     private final Provider<LocalRepository> localRepositoryProvider;
 
@@ -11,7 +10,7 @@ public final class MessagingRepository_Factory implements Factory<MessagingRepos
         this.localRepositoryProvider = localRepositoryProvider;
     }
 
-    @Override // javax.inject.Provider, jakarta.inject.Provider
+    @Override
     public MessagingRepository get() {
         return newInstance(this.localRepositoryProvider.get());
     }

@@ -6,7 +6,6 @@ import com.google.firebase.inject.Deferred;
 import com.google.firebase.inject.Provider;
 import java.io.File;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes4.dex */
 public final class CrashlyticsNativeComponentDeferredProxy implements CrashlyticsNativeComponent {
     private static final NativeSessionFileProvider MISSING_NATIVE_SESSION_FILE_PROVIDER = new MissingNativeSessionFileProvider();
     private final AtomicReference<CrashlyticsNativeComponent> availableNativeComponent = new AtomicReference<>(null);
@@ -14,45 +13,43 @@ public final class CrashlyticsNativeComponentDeferredProxy implements Crashlytic
 
     public CrashlyticsNativeComponentDeferredProxy(Deferred<CrashlyticsNativeComponent> deferred) {
         this.deferredNativeComponent = deferred;
-        deferred.whenAvailable(new Deferred.DeferredHandler() { // from class: com.google.firebase.crashlytics.internal.CrashlyticsNativeComponentDeferredProxy$$ExternalSyntheticLambda0
-            @Override // com.google.firebase.inject.Deferred.DeferredHandler
+        deferred.whenAvailable(new Deferred.DeferredHandler() {
+            @Override
             public final void handle(Provider provider) {
-                CrashlyticsNativeComponentDeferredProxy.this.m9751x5c12a4b9(provider);
+                CrashlyticsNativeComponentDeferredProxy.this.m9752x5c12a4b9(provider);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$new$0$com-google-firebase-crashlytics-internal-CrashlyticsNativeComponentDeferredProxy  reason: not valid java name */
-    public /* synthetic */ void m9751x5c12a4b9(Provider provider) {
+    void m9752x5c12a4b9(Provider provider) {
         Logger.getLogger().d("Crashlytics native component now available.");
         this.availableNativeComponent.set((CrashlyticsNativeComponent) provider.get());
     }
 
-    @Override // com.google.firebase.crashlytics.internal.CrashlyticsNativeComponent
+    @Override
     public boolean hasCrashDataForCurrentSession() {
         CrashlyticsNativeComponent crashlyticsNativeComponent = this.availableNativeComponent.get();
         return crashlyticsNativeComponent != null && crashlyticsNativeComponent.hasCrashDataForCurrentSession();
     }
 
-    @Override // com.google.firebase.crashlytics.internal.CrashlyticsNativeComponent
+    @Override
     public boolean hasCrashDataForSession(String str) {
         CrashlyticsNativeComponent crashlyticsNativeComponent = this.availableNativeComponent.get();
         return crashlyticsNativeComponent != null && crashlyticsNativeComponent.hasCrashDataForSession(str);
     }
 
-    @Override // com.google.firebase.crashlytics.internal.CrashlyticsNativeComponent
+    @Override
     public void prepareNativeSession(final String str, final String str2, final long j, final StaticSessionData staticSessionData) {
         Logger.getLogger().v("Deferring native open session: " + str);
-        this.deferredNativeComponent.whenAvailable(new Deferred.DeferredHandler() { // from class: com.google.firebase.crashlytics.internal.CrashlyticsNativeComponentDeferredProxy$$ExternalSyntheticLambda1
-            @Override // com.google.firebase.inject.Deferred.DeferredHandler
+        this.deferredNativeComponent.whenAvailable(new Deferred.DeferredHandler() {
+            @Override
             public final void handle(Provider provider) {
                 ((CrashlyticsNativeComponent) provider.get()).prepareNativeSession(str, str2, j, staticSessionData);
             }
         });
     }
 
-    @Override // com.google.firebase.crashlytics.internal.CrashlyticsNativeComponent
+    @Override
     public NativeSessionFileProvider getSessionFileProvider(String str) {
         CrashlyticsNativeComponent crashlyticsNativeComponent = this.availableNativeComponent.get();
         if (crashlyticsNativeComponent == null) {
@@ -61,44 +58,43 @@ public final class CrashlyticsNativeComponentDeferredProxy implements Crashlytic
         return crashlyticsNativeComponent.getSessionFileProvider(str);
     }
 
-    /* loaded from: classes4.dex */
     private static final class MissingNativeSessionFileProvider implements NativeSessionFileProvider {
-        @Override // com.google.firebase.crashlytics.internal.NativeSessionFileProvider
+        @Override
         public File getAppFile() {
             return null;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.NativeSessionFileProvider
+        @Override
         public CrashlyticsReport.ApplicationExitInfo getApplicationExitInto() {
             return null;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.NativeSessionFileProvider
+        @Override
         public File getBinaryImagesFile() {
             return null;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.NativeSessionFileProvider
+        @Override
         public File getDeviceFile() {
             return null;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.NativeSessionFileProvider
+        @Override
         public File getMetadataFile() {
             return null;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.NativeSessionFileProvider
+        @Override
         public File getMinidumpFile() {
             return null;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.NativeSessionFileProvider
+        @Override
         public File getOsFile() {
             return null;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.NativeSessionFileProvider
+        @Override
         public File getSessionFile() {
             return null;
         }

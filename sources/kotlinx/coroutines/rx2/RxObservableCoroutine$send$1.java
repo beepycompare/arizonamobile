@@ -4,25 +4,20 @@ import kotlin.Metadata;
 import kotlin.coroutines.Continuation;
 import kotlin.coroutines.jvm.internal.ContinuationImpl;
 import kotlin.coroutines.jvm.internal.DebugMetadata;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: RxObservable.kt */
 @Metadata(k = 3, mv = {2, 2, 0}, xi = 48)
 @DebugMetadata(c = "kotlinx.coroutines.rx2.RxObservableCoroutine", f = "RxObservable.kt", i = {0}, l = {113}, m = "send", n = {"element"}, s = {"L$0"}, v = 1)
-/* loaded from: classes5.dex */
-public final class RxObservableCoroutine$send$1 extends ContinuationImpl {
+final class RxObservableCoroutine$send$1 extends ContinuationImpl {
     Object L$0;
     int label;
-    /* synthetic */ Object result;
-    final /* synthetic */ RxObservableCoroutine<T> this$0;
+    Object result;
+    final RxObservableCoroutine<T> this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public RxObservableCoroutine$send$1(RxObservableCoroutine<T> rxObservableCoroutine, Continuation<? super RxObservableCoroutine$send$1> continuation) {
+    RxObservableCoroutine$send$1(RxObservableCoroutine<T> rxObservableCoroutine, Continuation<? super RxObservableCoroutine$send$1> continuation) {
         super(continuation);
         this.this$0 = rxObservableCoroutine;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         this.result = obj;
         this.label |= Integer.MIN_VALUE;

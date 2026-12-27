@@ -9,10 +9,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.regex.Pattern;
 import java.util.regex.PatternSyntaxException;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement@@23.2.0 */
-/* loaded from: classes4.dex */
-public abstract class zzab {
+abstract class zzab {
     final String zzb;
     final int zzc;
     Boolean zzd;
@@ -20,8 +17,7 @@ public abstract class zzab {
     Long zzf;
     Long zzg;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzab(String str, int i) {
+    zzab(String str, int i) {
         this.zzb = str;
         this.zzc = i;
     }
@@ -68,16 +64,14 @@ public abstract class zzab {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static Boolean zze(Boolean bool, boolean z) {
+    static Boolean zze(Boolean bool, boolean z) {
         if (bool == null) {
             return null;
         }
         return Boolean.valueOf(bool.booleanValue() != z);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static Boolean zzf(String str, com.google.android.gms.internal.measurement.zzfr zzfrVar, zzgu zzguVar) {
+    static Boolean zzf(String str, com.google.android.gms.internal.measurement.zzfr zzfrVar, zzgu zzguVar) {
         String zzc;
         List list;
         Preconditions.checkNotNull(zzfrVar);
@@ -108,8 +102,7 @@ public abstract class zzab {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static Boolean zzg(long j, com.google.android.gms.internal.measurement.zzfl zzflVar) {
+    static Boolean zzg(long j, com.google.android.gms.internal.measurement.zzfl zzflVar) {
         try {
             return zzj(new BigDecimal(j), zzflVar, FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE);
         } catch (NumberFormatException unused) {
@@ -117,8 +110,7 @@ public abstract class zzab {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static Boolean zzh(double d, com.google.android.gms.internal.measurement.zzfl zzflVar) {
+    static Boolean zzh(double d, com.google.android.gms.internal.measurement.zzfl zzflVar) {
         try {
             return zzj(new BigDecimal(d), zzflVar, Math.ulp(d));
         } catch (NumberFormatException unused) {
@@ -126,8 +118,7 @@ public abstract class zzab {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static Boolean zzi(String str, com.google.android.gms.internal.measurement.zzfl zzflVar) {
+    static Boolean zzi(String str, com.google.android.gms.internal.measurement.zzfl zzflVar) {
         if (zzpk.zzm(str)) {
             try {
                 return zzj(new BigDecimal(str), zzflVar, FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE);
@@ -216,12 +207,9 @@ public abstract class zzab {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract int zza();
+    abstract int zza();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract boolean zzb();
+    abstract boolean zzb();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract boolean zzc();
+    abstract boolean zzc();
 }

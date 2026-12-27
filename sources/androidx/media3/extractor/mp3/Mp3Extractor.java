@@ -35,7 +35,6 @@ import java.lang.annotation.Target;
 import java.math.RoundingMode;
 import org.checkerframework.checker.nullness.qual.EnsuresNonNull;
 import org.checkerframework.checker.nullness.qual.RequiresNonNull;
-/* loaded from: classes3.dex */
 public final class Mp3Extractor implements Extractor {
     public static final int FLAG_DISABLE_ID3_METADATA = 8;
     public static final int FLAG_ENABLE_CONSTANT_BITRATE_SEEKING = 1;
@@ -71,14 +70,14 @@ public final class Mp3Extractor implements Extractor {
     private final MpegAudioUtil.Header synchronizedHeader;
     private int synchronizedHeaderData;
     private Metadata xingMetadata;
-    public static final ExtractorsFactory FACTORY = new ExtractorsFactory() { // from class: androidx.media3.extractor.mp3.Mp3Extractor$$ExternalSyntheticLambda0
-        @Override // androidx.media3.extractor.ExtractorsFactory
+    public static final ExtractorsFactory FACTORY = new ExtractorsFactory() {
+        @Override
         public final Extractor[] createExtractors() {
             return Mp3Extractor.lambda$static$0();
         }
     };
-    private static final Id3Decoder.FramePredicate REQUIRED_ID3_FRAME_PREDICATE = new Id3Decoder.FramePredicate() { // from class: androidx.media3.extractor.mp3.Mp3Extractor$$ExternalSyntheticLambda1
-        @Override // androidx.media3.extractor.metadata.id3.Id3Decoder.FramePredicate
+    private static final Id3Decoder.FramePredicate REQUIRED_ID3_FRAME_PREDICATE = new Id3Decoder.FramePredicate() {
+        @Override
         public final boolean evaluate(int i, int i2, int i3, int i4, int i5) {
             return Mp3Extractor.lambda$static$1(i, i2, i3, i4, i5);
         }
@@ -87,7 +86,6 @@ public final class Mp3Extractor implements Extractor {
     @Target({ElementType.TYPE_USE})
     @Documented
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes3.dex */
     public @interface Flags {
     }
 
@@ -95,8 +93,7 @@ public final class Mp3Extractor implements Extractor {
         return ((long) (i & MPEG_AUDIO_HEADER_MASK)) == (j & (-128000));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ boolean lambda$static$1(int i, int i2, int i3, int i4, int i5) {
+    static boolean lambda$static$1(int i, int i2, int i3, int i4, int i5) {
         if (i2 == 67 && i3 == 79 && i4 == 77 && (i5 == 77 || i == 2)) {
             return true;
         }
@@ -106,12 +103,11 @@ public final class Mp3Extractor implements Extractor {
         return false;
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public void release() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ Extractor[] lambda$static$0() {
+    static Extractor[] lambda$static$0() {
         return new Extractor[]{new Mp3Extractor()};
     }
 
@@ -137,12 +133,12 @@ public final class Mp3Extractor implements Extractor {
         this.endPositionOfLastSampleRead = -1L;
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public boolean sniff(ExtractorInput extractorInput) throws IOException {
         return synchronize(extractorInput, true);
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public void init(ExtractorOutput extractorOutput) {
         this.extractorOutput = extractorOutput;
         TrackOutput track = extractorOutput.track(0, 1);
@@ -151,7 +147,7 @@ public final class Mp3Extractor implements Extractor {
         this.extractorOutput.endTracks();
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public void seek(long j, long j2) {
         this.synchronizedHeaderData = 0;
         this.basisTimeUs = C.TIME_UNSET;
@@ -167,7 +163,7 @@ public final class Mp3Extractor implements Extractor {
         this.currentTrackOutput = this.skippingTrackOutput;
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public int read(ExtractorInput extractorInput, PositionHolder positionHolder) throws IOException {
         assertInitialized();
         int readInternal = readInternal(extractorInput);
@@ -512,8 +508,8 @@ public final class Mp3Extractor implements Extractor {
 
     private static long getId3TlenUs(Metadata metadata) {
         TextInformationFrame textInformationFrame;
-        return (metadata == null || (textInformationFrame = (TextInformationFrame) metadata.getFirstMatchingEntry(TextInformationFrame.class, new Predicate() { // from class: androidx.media3.extractor.mp3.Mp3Extractor$$ExternalSyntheticLambda2
-            @Override // com.google.common.base.Predicate
+        return (metadata == null || (textInformationFrame = (TextInformationFrame) metadata.getFirstMatchingEntry(TextInformationFrame.class, new Predicate() {
+            @Override
             public final boolean apply(Object obj) {
                 boolean equals;
                 equals = ((TextInformationFrame) obj).id.equals("TLEN");

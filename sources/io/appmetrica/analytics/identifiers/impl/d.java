@@ -4,17 +4,14 @@ import com.adjust.sdk.Constants;
 import java.util.Map;
 import kotlin.TuplesKt;
 import kotlin.collections.MapsKt;
-/* loaded from: classes5.dex */
 public final class d {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final Map f406a;
+    public final Map f405a;
 
     public d(Map map) {
-        this.f406a = map;
+        this.f405a = map;
     }
 
-    public /* synthetic */ d() {
+    public d() {
         this(MapsKt.mapOf(TuplesKt.to(Constants.REFERRER_API_GOOGLE, new h()), TuplesKt.to("huawei", new j()), TuplesKt.to("yandex", new q())));
     }
 }

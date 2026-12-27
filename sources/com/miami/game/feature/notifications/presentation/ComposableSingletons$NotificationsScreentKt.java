@@ -18,27 +18,21 @@ import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: NotificationsScreent.kt */
 @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class ComposableSingletons$NotificationsScreentKt {
     public static final ComposableSingletons$NotificationsScreentKt INSTANCE = new ComposableSingletons$NotificationsScreentKt();
-
-    /* renamed from: lambda$-556808038  reason: not valid java name */
-    private static Function3<BoxScope, Composer, Integer, Unit> f62lambda$556808038 = ComposableLambdaKt.composableLambdaInstance(-556808038, false, new Function3() { // from class: com.miami.game.feature.notifications.presentation.ComposableSingletons$NotificationsScreentKt$$ExternalSyntheticLambda0
-        @Override // kotlin.jvm.functions.Function3
+    private static Function3<BoxScope, Composer, Integer, Unit> f62lambda$556808038 = ComposableLambdaKt.composableLambdaInstance(-556808038, false, new Function3() {
+        @Override
         public final Object invoke(Object obj, Object obj2, Object obj3) {
             return ComposableSingletons$NotificationsScreentKt.lambda__556808038$lambda$0((BoxScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
         }
     });
 
-    /* renamed from: getLambda$-556808038$notifications  reason: not valid java name */
-    public final Function3<BoxScope, Composer, Integer, Unit> m9876getLambda$556808038$notifications() {
+    public final Function3<BoxScope, Composer, Integer, Unit> m9877getLambda$556808038$notifications() {
         return f62lambda$556808038;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit lambda__556808038$lambda$0(BoxScope ScalingButton, Composer composer, int i) {
+    static final Unit lambda__556808038$lambda$0(BoxScope ScalingButton, Composer composer, int i) {
         Intrinsics.checkNotNullParameter(ScalingButton, "$this$ScalingButton");
         ComposerKt.sourceInformation(composer, "C122@4764L84,121@4733L290:NotificationsScreent.kt#21zkme");
         if (!composer.shouldExecute((i & 17) != 16, i & 1)) {

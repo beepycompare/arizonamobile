@@ -1,6 +1,4 @@
 package com.google.android.gms.internal.measurement;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzza {
     private static final long zza;
     private static final zzza zzb;
@@ -27,8 +25,7 @@ public final class zzza {
         return zzb;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int zzc(String str, boolean z) {
+    static int zzc(String str, boolean z) {
         int i = true != z ? 0 : 128;
         for (int i2 = 0; i2 < str.length(); i2++) {
             int zzm = zzm(str.charAt(i2));

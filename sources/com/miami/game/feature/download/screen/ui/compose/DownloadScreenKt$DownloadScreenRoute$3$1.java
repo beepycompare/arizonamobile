@@ -13,29 +13,26 @@ import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.flow.MutableStateFlow;
-/* compiled from: DownloadScreen.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
 @DebugMetadata(c = "com.miami.game.feature.download.screen.ui.compose.DownloadScreenKt$DownloadScreenRoute$3$1", f = "DownloadScreen.kt", i = {}, l = {}, m = "invokeSuspend", n = {}, nl = {}, s = {}, v = 2)
-/* loaded from: classes5.dex */
 final class DownloadScreenKt$DownloadScreenRoute$3$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
     int label;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public DownloadScreenKt$DownloadScreenRoute$3$1(Continuation<? super DownloadScreenKt$DownloadScreenRoute$3$1> continuation) {
+    DownloadScreenKt$DownloadScreenRoute$3$1(Continuation<? super DownloadScreenKt$DownloadScreenRoute$3$1> continuation) {
         super(2, continuation);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         return new DownloadScreenKt$DownloadScreenRoute$3$1(continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
         return ((DownloadScreenKt$DownloadScreenRoute$3$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         DownloadExternalUiState value;
         IntrinsicsKt.getCOROUTINE_SUSPENDED();

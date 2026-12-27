@@ -8,18 +8,17 @@ import androidx.media3.extractor.text.SubtitleParser;
 import androidx.media3.extractor.text.cea.Cea608Decoder;
 import androidx.media3.extractor.text.cea.Cea708Decoder;
 import java.util.Objects;
-/* loaded from: classes3.dex */
 public interface SubtitleDecoderFactory {
-    public static final SubtitleDecoderFactory DEFAULT = new SubtitleDecoderFactory() { // from class: androidx.media3.exoplayer.text.SubtitleDecoderFactory.1
+    public static final SubtitleDecoderFactory DEFAULT = new SubtitleDecoderFactory() {
         private final DefaultSubtitleParserFactory delegate = new DefaultSubtitleParserFactory();
 
-        @Override // androidx.media3.exoplayer.text.SubtitleDecoderFactory
+        @Override
         public boolean supportsFormat(Format format) {
             String str = format.sampleMimeType;
             return this.delegate.supportsFormat(format) || Objects.equals(str, MimeTypes.APPLICATION_CEA608) || Objects.equals(str, MimeTypes.APPLICATION_MP4CEA608) || Objects.equals(str, MimeTypes.APPLICATION_CEA708);
         }
 
-        @Override // androidx.media3.exoplayer.text.SubtitleDecoderFactory
+        @Override
         public SubtitleDecoder createDecoder(Format format) {
             String str = format.sampleMimeType;
             if (str != null) {

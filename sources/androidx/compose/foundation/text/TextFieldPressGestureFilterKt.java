@@ -22,11 +22,9 @@ import kotlin.coroutines.EmptyCoroutineContext;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function3;
 import kotlinx.coroutines.CoroutineScope;
-/* compiled from: TextFieldPressGestureFilter.kt */
 @Metadata(d1 = {"\u0000\"\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0000\u001a4\u0010\u0000\u001a\u00020\u0001*\u00020\u00012\b\u0010\u0002\u001a\u0004\u0018\u00010\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\u0012\u0010\u0006\u001a\u000e\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020\t0\u0007H\u0000¨\u0006\n"}, d2 = {"tapPressTextFieldModifier", "Landroidx/compose/ui/Modifier;", "interactionSource", "Landroidx/compose/foundation/interaction/MutableInteractionSource;", "enabled", "", "onTap", "Lkotlin/Function1;", "Landroidx/compose/ui/geometry/Offset;", "", "foundation"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class TextFieldPressGestureFilterKt {
-    public static /* synthetic */ Modifier tapPressTextFieldModifier$default(Modifier modifier, MutableInteractionSource mutableInteractionSource, boolean z, Function1 function1, int i, Object obj) {
+    public static Modifier tapPressTextFieldModifier$default(Modifier modifier, MutableInteractionSource mutableInteractionSource, boolean z, Function1 function1, int i, Object obj) {
         if ((i & 2) != 0) {
             z = true;
         }
@@ -34,16 +32,15 @@ public final class TextFieldPressGestureFilterKt {
     }
 
     public static final Modifier tapPressTextFieldModifier(Modifier modifier, final MutableInteractionSource mutableInteractionSource, boolean z, final Function1<? super Offset, Unit> function1) {
-        return z ? ComposedModifierKt.composed$default(modifier, null, new Function3() { // from class: androidx.compose.foundation.text.TextFieldPressGestureFilterKt$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function3
+        return z ? ComposedModifierKt.composed$default(modifier, null, new Function3() {
+            @Override
             public final Object invoke(Object obj, Object obj2, Object obj3) {
                 return TextFieldPressGestureFilterKt.tapPressTextFieldModifier$lambda$0(Function1.this, mutableInteractionSource, (Modifier) obj, (Composer) obj2, ((Integer) obj3).intValue());
             }
         }, 1, null) : modifier;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Modifier tapPressTextFieldModifier$lambda$0(Function1 function1, final MutableInteractionSource mutableInteractionSource, Modifier modifier, Composer composer, int i) {
+    static final Modifier tapPressTextFieldModifier$lambda$0(Function1 function1, final MutableInteractionSource mutableInteractionSource, Modifier modifier, Composer composer, int i) {
         composer.startReplaceGroup(-102778667);
         ComposerKt.sourceInformation(composer, "C40@1628L24,41@1690L58,42@1778L27,43@1854L343,43@1818L379,52@2251L1562:TextFieldPressGestureFilter.kt#423gt5");
         if (ComposerKt.isTraceInProgress()) {
@@ -72,8 +69,8 @@ public final class TextFieldPressGestureFilterKt {
         boolean changed = composer.changed(mutableInteractionSource);
         Object rememberedValue3 = composer.rememberedValue();
         if (changed || rememberedValue3 == Composer.Companion.getEmpty()) {
-            rememberedValue3 = new Function1() { // from class: androidx.compose.foundation.text.TextFieldPressGestureFilterKt$$ExternalSyntheticLambda1
-                @Override // kotlin.jvm.functions.Function1
+            rememberedValue3 = new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     DisposableEffectResult tapPressTextFieldModifier$lambda$0$1$0;
                     tapPressTextFieldModifier$lambda$0$1$0 = TextFieldPressGestureFilterKt.tapPressTextFieldModifier$lambda$0$1$0(MutableState.this, mutableInteractionSource, (DisposableEffectScope) obj);
@@ -101,10 +98,9 @@ public final class TextFieldPressGestureFilterKt {
         return pointerInput;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final DisposableEffectResult tapPressTextFieldModifier$lambda$0$1$0(final MutableState mutableState, final MutableInteractionSource mutableInteractionSource, DisposableEffectScope disposableEffectScope) {
-        return new DisposableEffectResult() { // from class: androidx.compose.foundation.text.TextFieldPressGestureFilterKt$tapPressTextFieldModifier$lambda$0$1$0$$inlined$onDispose$1
-            @Override // androidx.compose.runtime.DisposableEffectResult
+        return new DisposableEffectResult() {
+            @Override
             public void dispose() {
                 PressInteraction.Press press = (PressInteraction.Press) MutableState.this.getValue();
                 if (press != null) {

@@ -21,7 +21,6 @@ import androidx.compose.runtime.composer.gapbuffer.changelist.ChangeListKt;
 import androidx.compose.runtime.composer.gapbuffer.changelist.ComposerChangeListWriter;
 import androidx.compose.runtime.composer.gapbuffer.changelist.FixupList;
 import androidx.compose.runtime.external.kotlinx.collections.immutable.PersistentMap;
-import androidx.compose.runtime.internal.ComposableLambdaKt;
 import androidx.compose.runtime.internal.Expect_jvmKt;
 import androidx.compose.runtime.internal.IntRef;
 import androidx.compose.runtime.internal.PersistentCompositionLocalMapKt;
@@ -31,7 +30,6 @@ import androidx.compose.runtime.snapshots.SnapshotKt;
 import androidx.compose.runtime.tooling.ComposeStackTrace;
 import androidx.compose.runtime.tooling.ComposeStackTraceBuilderKt;
 import androidx.compose.runtime.tooling.ComposeStackTraceFrame;
-import androidx.compose.runtime.tooling.ComposeStackTraceKt;
 import androidx.compose.runtime.tooling.CompositionData;
 import androidx.compose.runtime.tooling.CompositionErrorContext;
 import androidx.compose.runtime.tooling.CompositionErrorContextImpl;
@@ -63,9 +61,7 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.TypeIntrinsics;
-/* compiled from: GapComposer.kt */
 @Metadata(d1 = {"\u0000·\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010#\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0015\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\f\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\f\n\u0002\u0010\u0000\n\u0002\b\f\n\u0002\u0010\t\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u001f\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0010\f\n\u0002\u0010\u0005\n\u0002\u0010\n\n\u0002\u0010\u0007\n\u0002\u0010\u0006\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u0011\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u000e\n\u0002\u0018\u0002\n\u0002\b-\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b(\n\u0002\u0018\u0002\n\u0002\b\u000b*\u0001?\b\u0001\u0018\u00002\u00020\u0001:\u0004\u0087\u0003\u0088\u0003BQ\u0012\n\u0010\u0002\u001a\u0006\u0012\u0002\b\u00030\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\f\u0010\b\u001a\b\u0012\u0004\u0012\u00020\n0\t\u0012\u0006\u0010\u000b\u001a\u00020\f\u0012\u0006\u0010\r\u001a\u00020\f\u0012\u0006\u0010\u000e\u001a\u00020\u000f\u0012\u0006\u0010\u0010\u001a\u00020\u0011¢\u0006\u0004\b\u0012\u0010\u0013J\u0010\u0010r\u001a\u00020s2\u0006\u0010t\u001a\u00020\u001eH\u0017J\b\u0010u\u001a\u00020sH\u0017J\u0010\u0010v\u001a\u00020s2\u0006\u0010t\u001a\u00020\u001eH\u0017J\b\u0010w\u001a\u00020sH\u0017J\b\u0010x\u001a\u00020sH\u0017J\b\u0010y\u001a\u00020sH\u0017J\u001b\u0010~\u001a\u00020s2\u0006\u0010t\u001a\u00020\u001e2\t\u0010\u007f\u001a\u0005\u0018\u00010\u0080\u0001H\u0017J\t\u0010\u0081\u0001\u001a\u00020sH\u0017J\t\u0010\u0082\u0001\u001a\u00020sH\u0002J\t\u0010\u0083\u0001\u001a\u00020sH\u0002J\t\u0010\u0084\u0001\u001a\u00020sH\u0002J\u000f\u0010\u0085\u0001\u001a\u00020sH\u0010¢\u0006\u0003\b\u0086\u0001J\t\u0010\u0094\u0001\u001a\u00020sH\u0016J\u001a\u0010\u0095\u0001\u001a\u00030\u0096\u00012\u000e\u0010\u0097\u0001\u001a\t\u0012\u0004\u0012\u00020s0\u0098\u0001H\u0016J\u000f\u0010\u0099\u0001\u001a\u00020sH\u0010¢\u0006\u0003\b\u009a\u0001J\u000f\u0010\u009b\u0001\u001a\u00020sH\u0010¢\u0006\u0003\b\u009c\u0001J\u000e\u0010'\u001a\u00020(H\u0010¢\u0006\u0003\b\u009d\u0001J\u0011\u0010\u009e\u0001\u001a\u00020s2\u0006\u0010t\u001a\u00020\u001eH\u0002J\u001c\u0010\u009e\u0001\u001a\u00020s2\u0006\u0010t\u001a\u00020\u001e2\t\u0010\u007f\u001a\u0005\u0018\u00010\u0080\u0001H\u0002J\t\u0010\u009f\u0001\u001a\u00020sH\u0002J\t\u0010 \u0001\u001a\u00020sH\u0002J\t\u0010¡\u0001\u001a\u00020sH\u0016J\t\u0010¢\u0001\u001a\u00020sH\u0016J!\u0010£\u0001\u001a\u00020s\"\u0005\b\u0000\u0010¤\u00012\u000f\u0010¥\u0001\u001a\n\u0012\u0005\u0012\u0003H¤\u00010\u0098\u0001H\u0016J\t\u0010¦\u0001\u001a\u00020sH\u0016J\t\u0010§\u0001\u001a\u00020sH\u0016J\u001c\u0010¨\u0001\u001a\u00020s2\u0006\u0010t\u001a\u00020\u001e2\t\u0010\u007f\u001a\u0005\u0018\u00010\u0080\u0001H\u0016J\t\u0010©\u0001\u001a\u00020sH\u0016J\t\u0010ª\u0001\u001a\u00020sH\u0016J\t\u0010«\u0001\u001a\u00020sH\u0016J\u000f\u0010¬\u0001\u001a\u00020sH\u0010¢\u0006\u0003\b\u00ad\u0001J\u000f\u0010®\u0001\u001a\u00020sH\u0010¢\u0006\u0003\b¯\u0001J\u0012\u0010³\u0001\u001a\u00020s2\u0007\u0010´\u0001\u001a\u00020\u001eH\u0016JJ\u0010µ\u0001\u001a\u00020s\"\u0005\b\u0000\u0010¶\u0001\"\u0005\b\u0001\u0010¤\u00012\u0007\u0010C\u001a\u0003H¶\u00012\"\u0010·\u0001\u001a\u001d\u0012\u0005\u0012\u0003H¤\u0001\u0012\u0005\u0012\u0003H¶\u0001\u0012\u0004\u0012\u00020s0¸\u0001¢\u0006\u0003\b¹\u0001H\u0016¢\u0006\u0003\u0010º\u0001J\"\u0010»\u0001\u001a\u00030\u0080\u00012\n\u0010¼\u0001\u001a\u0005\u0018\u00010\u0080\u00012\n\u0010½\u0001\u001a\u0005\u0018\u00010\u0080\u0001H\u0017J\f\u0010¾\u0001\u001a\u0005\u0018\u00010\u0080\u0001H\u0001J\f\u0010¿\u0001\u001a\u0005\u0018\u00010\u0080\u0001H\u0001J\u0014\u0010À\u0001\u001a\u00020(2\t\u0010C\u001a\u0005\u0018\u00010\u0080\u0001H\u0017J\u0014\u0010Á\u0001\u001a\u00020(2\t\u0010C\u001a\u0005\u0018\u00010\u0080\u0001H\u0017J\u0012\u0010À\u0001\u001a\u00020(2\u0007\u0010C\u001a\u00030Â\u0001H\u0017J\u0012\u0010À\u0001\u001a\u00020(2\u0007\u0010C\u001a\u00030Ã\u0001H\u0017J\u0012\u0010À\u0001\u001a\u00020(2\u0007\u0010C\u001a\u00030Ä\u0001H\u0017J\u0011\u0010À\u0001\u001a\u00020(2\u0006\u0010C\u001a\u00020(H\u0017J\u0012\u0010À\u0001\u001a\u00020(2\u0007\u0010C\u001a\u00030Å\u0001H\u0017J\u0012\u0010À\u0001\u001a\u00020(2\u0007\u0010C\u001a\u00030\u008d\u0001H\u0017J\u0012\u0010À\u0001\u001a\u00020(2\u0007\u0010C\u001a\u00030Æ\u0001H\u0017J\u0011\u0010À\u0001\u001a\u00020(2\u0006\u0010C\u001a\u00020\u001eH\u0017J2\u0010Ç\u0001\u001a\u0003H¤\u0001\"\u0005\b\u0000\u0010¤\u00012\u0007\u0010È\u0001\u001a\u00020(2\u000f\u0010·\u0001\u001a\n\u0012\u0005\u0012\u0003H¤\u00010\u0098\u0001H\u0087\b¢\u0006\u0003\u0010É\u0001J\u0014\u0010Ê\u0001\u001a\u00020s2\t\u0010C\u001a\u0005\u0018\u00010\u0080\u0001H\u0002J\u0014\u0010Ë\u0001\u001a\u00020s2\t\u0010C\u001a\u0005\u0018\u00010\u0080\u0001H\u0001J\u0014\u0010Ì\u0001\u001a\u00020s2\t\u0010C\u001a\u0005\u0018\u00010\u0080\u0001H\u0001J\t\u0010Í\u0001\u001a\u00020\u001eH\u0002J\u0019\u0010Ó\u0001\u001a\u00020s2\u000e\u0010Ô\u0001\u001a\t\u0012\u0004\u0012\u00020s0\u0098\u0001H\u0016J\t\u0010Õ\u0001\u001a\u000200H\u0002J\u0012\u0010Õ\u0001\u001a\u0002002\u0007\u0010Ú\u0001\u001a\u00020\u001eH\u0002J\u001b\u0010Û\u0001\u001a\u0002002\u0007\u0010Ü\u0001\u001a\u0002002\u0007\u0010Ý\u0001\u001a\u000200H\u0002J\u0016\u0010Þ\u0001\u001a\u00020s2\u000b\u0010C\u001a\u0007\u0012\u0002\b\u00030ß\u0001H\u0017J\u0012\u0010à\u0001\u001a\u00020s2\u0007\u0010á\u0001\u001a\u000200H\u0002J\t\u0010â\u0001\u001a\u00020sH\u0017J&\u0010ã\u0001\u001a\u00020s2\u0015\u0010ä\u0001\u001a\u0010\u0012\u000b\b\u0001\u0012\u0007\u0012\u0002\b\u00030ß\u00010å\u0001H\u0017¢\u0006\u0003\u0010æ\u0001J\t\u0010ç\u0001\u001a\u00020sH\u0017J'\u0010è\u0001\u001a\u0003H¤\u0001\"\u0005\b\u0000\u0010¤\u00012\u000e\u0010t\u001a\n\u0012\u0005\u0012\u0003H¤\u00010é\u0001H\u0017¢\u0006\u0003\u0010ê\u0001J\t\u0010ë\u0001\u001a\u00020\u0005H\u0016J\t\u0010ï\u0001\u001a\u00020sH\u0002J\t\u0010ð\u0001\u001a\u00020sH\u0002J\t\u0010ñ\u0001\u001a\u00020sH\u0002J\u001e\u0010ò\u0001\u001a\u00020s2\u0007\u0010ó\u0001\u001a\u00020(2\n\u0010ô\u0001\u001a\u0005\u0018\u00010\u0080\u0001H\u0002J<\u0010õ\u0001\u001a\u00020s2\u0006\u0010t\u001a\u00020\u001e2\n\u0010ö\u0001\u001a\u0005\u0018\u00010\u0080\u00012\b\u0010÷\u0001\u001a\u00030ø\u00012\n\u0010ô\u0001\u001a\u0005\u0018\u00010\u0080\u0001H\u0002¢\u0006\u0006\bù\u0001\u0010ú\u0001J\u001d\u0010û\u0001\u001a\u00020s2\u0007\u0010ó\u0001\u001a\u00020(2\t\u0010ü\u0001\u001a\u0004\u0018\u00010\u001aH\u0002J\u001b\u0010ý\u0001\u001a\u00020s2\u0007\u0010þ\u0001\u001a\u00020\u001e2\u0007\u0010\u0087\u0001\u001a\u00020(H\u0002J\u0012\u0010ÿ\u0001\u001a\u00020s2\u0007\u0010ó\u0001\u001a\u00020(H\u0002J\t\u0010\u0080\u0002\u001a\u00020sH\u0002J\u0012\u0010\u0081\u0002\u001a\u00020\u001e2\u0007\u0010\u0082\u0002\u001a\u00020\u001eH\u0002J\u001b\u0010\u0083\u0002\u001a\u00020s2\u0007\u0010Ú\u0001\u001a\u00020\u001e2\u0007\u0010\u0084\u0002\u001a\u00020\u001eH\u0002J-\u0010\u0085\u0002\u001a\u00020\u001e2\u0007\u0010\u0086\u0002\u001a\u00020\u001e2\u0007\u0010Ú\u0001\u001a\u00020\u001e2\u0007\u0010\u0087\u0002\u001a\u00020\u001e2\u0007\u0010\u0088\u0002\u001a\u00020\u001eH\u0002J\u0012\u0010\u0089\u0002\u001a\u00020\u001e2\u0007\u0010Ú\u0001\u001a\u00020\u001eH\u0002J\u0012\u0010\u008a\u0002\u001a\u00020\u001e2\u0007\u0010Ú\u0001\u001a\u00020\u001eH\u0002J\u001b\u0010\u008b\u0002\u001a\u00020s2\u0007\u0010Ú\u0001\u001a\u00020\u001e2\u0007\u0010\u008c\u0002\u001a\u00020\u001eH\u0002J\t\u0010\u008d\u0002\u001a\u00020sH\u0002J$\u0010\u008e\u0002\u001a\u00020s2\u0007\u0010\u008f\u0002\u001a\u00020\u001e2\u0007\u0010\u0090\u0002\u001a\u00020\u001e2\u0007\u0010\u0091\u0002\u001a\u00020\u001eH\u0002J\u001b\u0010\u0092\u0002\u001a\u00020s2\u0007\u0010Ú\u0001\u001a\u00020\u001e2\u0007\u0010\u0093\u0002\u001a\u00020\u001eH\u0002J6\u0010\u0094\u0002\u001a\b0\u008d\u0001j\u0003`\u008e\u00012\u0007\u0010Ú\u0001\u001a\u00020\u001e2\u0007\u0010\u0087\u0002\u001a\u00020\u001e2\r\u0010\u0095\u0002\u001a\b0\u008d\u0001j\u0003`\u008e\u0001H\u0002¢\u0006\u0003\u0010\u0096\u0002J\u0016\u0010\u0097\u0002\u001a\u00020\u001e*\u00020M2\u0007\u0010Ú\u0001\u001a\u00020\u001eH\u0002J$\u0010\u0098\u0002\u001a\u00020(2\u0007\u0010\u0099\u0002\u001a\u00020B2\n\u0010\u009a\u0002\u001a\u0005\u0018\u00010\u0080\u0001H\u0010¢\u0006\u0003\b\u009b\u0002J\u000f\u0010\u009c\u0002\u001a\u00020\u001eH\u0011¢\u0006\u0003\b\u009d\u0002J\t\u0010\u009e\u0002\u001a\u00020sH\u0017J\t\u0010\u009f\u0002\u001a\u00020sH\u0002J\u001b\u0010 \u0002\u001a\u00020(2\u0007\u0010¡\u0002\u001a\u00020(2\u0007\u0010¢\u0002\u001a\u00020\u001eH\u0017J\t\u0010£\u0002\u001a\u00020sH\u0017J\u0012\u0010¤\u0002\u001a\u00020s2\u0007\u0010À\u0001\u001a\u00020(H\u0017J\u0012\u0010¥\u0002\u001a\u00030¦\u00022\u0006\u0010t\u001a\u00020\u001eH\u0017J\t\u0010§\u0002\u001a\u00020sH\u0002J\u0012\u0010¨\u0002\u001a\u00020s2\u0007\u0010\u0099\u0002\u001a\u00020BH\u0002J\f\u0010©\u0002\u001a\u0005\u0018\u00010ª\u0002H\u0017J\"\u0010«\u0002\u001a\u0012\u0012\u0005\u0012\u00030\u00ad\u0002\u0012\u0004\u0012\u00020s\u0018\u00010¬\u00022\u0007\u0010\u0099\u0002\u001a\u00020BH\u0002J\"\u0010®\u0002\u001a\u00020s2\u000b\u0010C\u001a\u0007\u0012\u0002\b\u00030¯\u00022\n\u0010°\u0002\u001a\u0005\u0018\u00010\u0080\u0001H\u0017J:\u0010±\u0002\u001a\u00020s2\u0011\u0010²\u0002\u001a\f\u0012\u0007\u0012\u0005\u0018\u00010\u0080\u00010¯\u00022\u0007\u0010³\u0002\u001a\u0002002\n\u0010°\u0002\u001a\u0005\u0018\u00010\u0080\u00012\u0007\u0010´\u0002\u001a\u00020(H\u0002J*\u0010µ\u0002\u001a\u00020s2\u001f\u0010¶\u0002\u001a\u001a\u0012\u0015\u0012\u0013\u0012\u0005\u0012\u00030¹\u0002\u0012\u0007\u0012\u0005\u0018\u00010¹\u00020¸\u00020·\u0002H\u0017J*\u0010º\u0002\u001a\u00020s2\u001f\u0010¶\u0002\u001a\u001a\u0012\u0015\u0012\u0013\u0012\u0005\u0012\u00030¹\u0002\u0012\u0007\u0012\u0005\u0018\u00010¹\u00020¸\u00020·\u0002H\u0002J1\u0010»\u0002\u001a\u0003H¼\u0002\"\u0005\b\u0000\u0010¼\u00022\u0006\u0010L\u001a\u00020M2\u000f\u0010·\u0001\u001a\n\u0012\u0005\u0012\u0003H¼\u00020\u0098\u0001H\u0082\b¢\u0006\u0003\u0010½\u0002Jr\u0010¾\u0002\u001a\u0003H¼\u0002\"\u0005\b\u0000\u0010¼\u00022\f\b\u0002\u0010¿\u0002\u001a\u0005\u0018\u00010À\u00022\f\b\u0002\u0010Á\u0002\u001a\u0005\u0018\u00010À\u00022\u000b\b\u0002\u0010\u0082\u0002\u001a\u0004\u0018\u00010\u001e2\u001f\b\u0002\u0010+\u001a\u0019\u0012\u0014\u0012\u0012\u0012\u0004\u0012\u00020B\u0012\u0007\u0012\u0005\u0018\u00010\u0080\u00010¸\u00020·\u00022\u000f\u0010·\u0001\u001a\n\u0012\u0005\u0012\u0003H¼\u00020\u0098\u0001H\u0002¢\u0006\u0003\u0010Â\u0002J\u0013\u0010Ã\u0002\u001a\u00020s2\b\u0010Ã\u0002\u001a\u00030Ä\u0002H\u0017J\u001b\u0010Å\u0002\u001a\u00020s2\u0006\u0010t\u001a\u00020\u001e2\b\u0010Ã\u0002\u001a\u00030Ä\u0002H\u0017J\t\u0010Æ\u0002\u001a\u00020sH\u0017J\t\u0010Ç\u0002\u001a\u00020sH\u0016J\u001b\u0010È\u0002\u001a\u00030É\u00022\t\u0010C\u001a\u0005\u0018\u00010\u0080\u0001H\u0010¢\u0006\u0003\bÊ\u0002J\f\u0010Ë\u0002\u001a\u0005\u0018\u00010É\u0002H\u0002J+\u0010Ì\u0002\u001a\n\u0012\u0005\u0012\u00030Í\u00020·\u00022\u0007\u0010Ú\u0001\u001a\u00020\u001e2\t\u0010Î\u0002\u001a\u0004\u0018\u00010\u001eH\u0002¢\u0006\u0003\u0010Ï\u0002J\u0017\u0010Ð\u0002\u001a\n\u0012\u0005\u0012\u00030Í\u00020·\u0002H\u0010¢\u0006\u0003\bÑ\u0002JJ\u0010Ò\u0002\u001a\u00020s2\u0015\u0010Ó\u0002\u001a\u0010\u0012\u0004\u0012\u00020B\u0012\u0005\u0012\u00030\u0080\u00010Ô\u00022\u0014\u0010²\u0002\u001a\u000f\u0012\u0004\u0012\u00020s0\u0098\u0001¢\u0006\u0003\bÕ\u00022\t\u0010Ö\u0002\u001a\u0004\u0018\u00010iH\u0010¢\u0006\u0006\b×\u0002\u0010Ø\u0002J\u001f\u0010Ù\u0002\u001a\u00020s2\u000e\u0010·\u0001\u001a\t\u0012\u0004\u0012\u00020s0\u0098\u0001H\u0010¢\u0006\u0003\bÚ\u0002J4\u0010Û\u0002\u001a\u00020(2\u0015\u0010Ó\u0002\u001a\u0010\u0012\u0004\u0012\u00020B\u0012\u0005\u0012\u00030\u0080\u00010Ô\u00022\t\u0010Ö\u0002\u001a\u0004\u0018\u00010iH\u0010¢\u0006\u0006\bÜ\u0002\u0010Ý\u0002J)\u0010Þ\u0002\u001a\u00020s2\u0015\u0010Ó\u0002\u001a\u0010\u0012\u0004\u0012\u00020B\u0012\u0005\u0012\u00030\u0080\u00010Ô\u0002H\u0010¢\u0006\u0006\bß\u0002\u0010à\u0002JA\u0010á\u0002\u001a\u00020s2\u0015\u0010Ó\u0002\u001a\u0010\u0012\u0004\u0012\u00020B\u0012\u0005\u0012\u00030\u0080\u00010Ô\u00022\u0016\u0010²\u0002\u001a\u0011\u0012\u0004\u0012\u00020s\u0018\u00010\u0098\u0001¢\u0006\u0003\bÕ\u0002H\u0002¢\u0006\u0006\bâ\u0002\u0010ã\u0002J\u0019\u0010é\u0002\u001a\u0005\u0018\u00010\u0080\u0001*\u00020M2\u0007\u0010\u0082\u0002\u001a\u00020\u001eH\u0002J\t\u0010ê\u0002\u001a\u00020sH\u0002J\t\u0010ë\u0002\u001a\u00020sH\u0002J\u0012\u0010ì\u0002\u001a\u00020s2\u0007\u0010í\u0002\u001a\u00020dH\u0002J\t\u0010î\u0002\u001a\u00020sH\u0002J\u0012\u0010ï\u0002\u001a\u00020s2\u0007\u0010ð\u0002\u001a\u00020\u001eH\u0002J\t\u0010ñ\u0002\u001a\u00020sH\u0002J\t\u0010ò\u0002\u001a\u00020sH\u0002J\t\u0010ó\u0002\u001a\u00020sH\u0002J\u000f\u0010ô\u0002\u001a\u00020sH\u0010¢\u0006\u0003\bõ\u0002J2\u0010ö\u0002\u001a\u00020s2\u0007\u0010÷\u0002\u001a\u00020\u001e2\u0006\u0010 \u001a\u00020\u001e2\t\u0010\u007f\u001a\u0005\u0018\u00010\u0080\u00012\n\u0010ô\u0001\u001a\u0005\u0018\u00010\u0080\u0001H\u0082\bJ\u001b\u0010ø\u0002\u001a\u00020s2\u0007\u0010÷\u0002\u001a\u00020\u001e2\u0006\u0010 \u001a\u00020\u001eH\u0082\bJ2\u0010ù\u0002\u001a\u00020s2\u0007\u0010÷\u0002\u001a\u00020\u001e2\u0006\u0010 \u001a\u00020\u001e2\t\u0010\u007f\u001a\u0005\u0018\u00010\u0080\u00012\n\u0010ô\u0001\u001a\u0005\u0018\u00010\u0080\u0001H\u0082\bJ\u001b\u0010ú\u0002\u001a\u00020s2\u0007\u0010÷\u0002\u001a\u00020\u001e2\u0006\u0010 \u001a\u00020\u001eH\u0082\bJ\u000f\u0010û\u0002\u001a\u00020\u001eH\u0010¢\u0006\u0003\bü\u0002J\f\u0010\u0084\u0003\u001a\u0005\u0018\u00010\u0080\u0001H\u0016J\u0014\u0010\u0085\u0003\u001a\u00020s2\t\u0010C\u001a\u0005\u0018\u00010\u0080\u0001H\u0016J\u0013\u0010\u0086\u0003\u001a\u00020s2\b\u0010\u0099\u0002\u001a\u00030þ\u0002H\u0016R\u0018\u0010\u0002\u001a\u0006\u0012\u0002\b\u00030\u0003X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0014\u0010\u0015R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\b\u001a\b\u0012\u0004\u0012\u00020\n0\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\fX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\fX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u000fX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0010\u001a\u00020\u0011X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0016\u0010\u0017R\u0018\u0010\u0018\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u001a0\u0019X\u0082\u0004¢\u0006\u0004\n\u0002\u0010\u001bR\u0010\u0010\u001c\u001a\u0004\u0018\u00010\u001aX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001d\u001a\u00020\u001eX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001f\u001a\u00020\u001eX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010 \u001a\u00020\u001eX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010!\u001a\u00020\"X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010#\u001a\u0004\u0018\u00010$X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010%\u001a\u0004\u0018\u00010&X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010'\u001a\u00020(X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010)\u001a\u00020(X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010*\u001a\u00020(X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010+\u001a\b\u0012\u0004\u0012\u00020-0,X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010.\u001a\u00020\"X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010/\u001a\u000200X\u0082\u000e¢\u0006\u0002\n\u0000R\u0016\u00101\u001a\n\u0012\u0004\u0012\u000200\u0018\u000102X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u00103\u001a\u00020(X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u00104\u001a\u00020\"X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u00105\u001a\u00020(X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u00106\u001a\u00020\u001eX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u00107\u001a\u00020\u001eX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u00108\u001a\u00020\u001eX\u0082\u000e¢\u0006\u0002\n\u0000R\u001a\u00109\u001a\u00020(X\u0090\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b:\u0010;\"\u0004\b<\u0010=R\u0010\u0010>\u001a\u00020?X\u0082\u0004¢\u0006\u0004\n\u0002\u0010@R\u0016\u0010A\u001a\b\u0012\u0004\u0012\u00020B0\u0019X\u0082\u0004¢\u0006\u0004\n\u0002\u0010\u001bR\u001e\u0010D\u001a\u00020(2\u0006\u0010C\u001a\u00020(@RX\u0090\u000e¢\u0006\b\n\u0000\u001a\u0004\bE\u0010;R\u001e\u0010F\u001a\u00020(2\u0006\u0010C\u001a\u00020(@BX\u0080\u000e¢\u0006\b\n\u0000\u001a\u0004\bG\u0010;R\u0014\u0010H\u001a\u00020(8PX\u0090\u0004¢\u0006\u0006\u001a\u0004\bI\u0010;R\u0014\u0010J\u001a\u00020(8PX\u0090\u0004¢\u0006\u0006\u001a\u0004\bK\u0010;R\u001a\u0010L\u001a\u00020MX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bN\u0010O\"\u0004\bP\u0010QR\u001a\u0010R\u001a\u00020\u0007X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bS\u0010T\"\u0004\bU\u0010VR\u000e\u0010W\u001a\u00020XX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010Y\u001a\u00020(X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010Z\u001a\u0004\u0018\u000100X\u0082\u000e¢\u0006\u0002\n\u0000R\u001c\u0010[\u001a\u0004\u0018\u00010\\X\u0090\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b]\u0010^\"\u0004\b_\u0010`R\u000e\u0010a\u001a\u00020bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010c\u001a\u00020dX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010e\u001a\u00020fX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010g\u001a\u00020(X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010h\u001a\u0004\u0018\u00010iX\u0082\u000e¢\u0006\u0002\n\u0000R\u0018\u0010j\u001a\u0004\u0018\u00010k8PX\u0090\u0004¢\u0006\b\n\u0000\u001a\u0004\bl\u0010mR\u0014\u0010n\u001a\u00020oX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\bp\u0010qR\u001a\u0010z\u001a\u00020(8VX\u0097\u0004¢\u0006\f\u0012\u0004\b{\u0010|\u001a\u0004\b}\u0010;R)\u0010\u0087\u0001\u001a\u00020(2\u0006\u0010C\u001a\u00020(8\u0016@RX\u0097\u000e¢\u0006\u0010\n\u0000\u0012\u0005\b\u0088\u0001\u0010|\u001a\u0005\b\u0089\u0001\u0010;R\u001d\u0010\u008a\u0001\u001a\u00020(8VX\u0097\u0004¢\u0006\u000e\u0012\u0005\b\u008b\u0001\u0010|\u001a\u0005\b\u008c\u0001\u0010;R9\u0010\u008f\u0001\u001a\b0\u008d\u0001j\u0003`\u008e\u00012\f\u0010C\u001a\b0\u008d\u0001j\u0003`\u008e\u00018\u0016@RX\u0097\u000e¢\u0006\u0014\n\u0003\u0010\u0093\u0001\u0012\u0005\b\u0090\u0001\u0010|\u001a\u0006\b\u0091\u0001\u0010\u0092\u0001R\u0017\u0010°\u0001\u001a\u00020\u001e8VX\u0096\u0004¢\u0006\b\u001a\u0006\b±\u0001\u0010²\u0001R\u0012\u0010Î\u0001\u001a\u0005\u0018\u00010Ï\u0001X\u0082\u000e¢\u0006\u0002\n\u0000R\u0018\u0010Ð\u0001\u001a\u00030Ï\u00018VX\u0096\u0004¢\u0006\b\u001a\u0006\bÑ\u0001\u0010Ò\u0001R\u0018\u0010Ö\u0001\u001a\u00030×\u00018VX\u0096\u0004¢\u0006\b\u001a\u0006\bØ\u0001\u0010Ù\u0001R\u0019\u0010ì\u0001\u001a\u0004\u0018\u00010B8PX\u0090\u0004¢\u0006\b\u001a\u0006\bí\u0001\u0010î\u0001R\u0013\u0010ä\u0002\u001a\u00020(8F¢\u0006\u0007\u001a\u0005\bå\u0002\u0010;R\u001e\u0010æ\u0002\u001a\u0005\u0018\u00010\u0080\u0001*\u00020M8BX\u0082\u0004¢\u0006\b\u001a\u0006\bç\u0002\u0010è\u0002R\u001a\u0010ý\u0002\u001a\u0005\u0018\u00010þ\u00028VX\u0096\u0004¢\u0006\b\u001a\u0006\bÿ\u0002\u0010\u0080\u0003R\u001a\u0010\u0081\u0003\u001a\u0005\u0018\u00010\u0080\u00018VX\u0096\u0004¢\u0006\b\u001a\u0006\b\u0082\u0003\u0010\u0083\u0003¨\u0006\u0089\u0003"}, d2 = {"Landroidx/compose/runtime/GapComposer;", "Landroidx/compose/runtime/InternalComposer;", "applier", "Landroidx/compose/runtime/Applier;", "parentContext", "Landroidx/compose/runtime/CompositionContext;", "slotTable", "Landroidx/compose/runtime/composer/gapbuffer/SlotTable;", "abandonSet", "", "Landroidx/compose/runtime/RememberObserver;", "changes", "Landroidx/compose/runtime/Changes;", "lateChanges", "observerHolder", "Landroidx/compose/runtime/CompositionObserverHolder;", "composition", "Landroidx/compose/runtime/CompositionImpl;", "<init>", "(Landroidx/compose/runtime/Applier;Landroidx/compose/runtime/CompositionContext;Landroidx/compose/runtime/composer/gapbuffer/SlotTable;Ljava/util/Set;Landroidx/compose/runtime/Changes;Landroidx/compose/runtime/Changes;Landroidx/compose/runtime/CompositionObserverHolder;Landroidx/compose/runtime/CompositionImpl;)V", "getApplier", "()Landroidx/compose/runtime/Applier;", "getComposition", "()Landroidx/compose/runtime/CompositionImpl;", "pendingStack", "Landroidx/compose/runtime/Stack;", "Landroidx/compose/runtime/GapPending;", "Ljava/util/ArrayList;", "pending", "nodeIndex", "", "groupNodeCount", "rGroupIndex", "parentStateStack", "Landroidx/compose/runtime/IntStack;", "nodeCountOverrides", "", "nodeCountVirtualOverrides", "Landroidx/collection/MutableIntIntMap;", "forceRecomposeScopes", "", "forciblyRecompose", "nodeExpected", "invalidations", "", "Landroidx/compose/runtime/Invalidation;", "entersStack", "rootProvider", "Landroidx/compose/runtime/PersistentCompositionLocalMap;", "providerUpdates", "Landroidx/collection/MutableIntObjectMap;", "providersInvalid", "providersInvalidStack", "reusing", "reusingGroup", "childrenComposing", "compositionToken", "sourceMarkersEnabled", "getSourceMarkersEnabled$runtime", "()Z", "setSourceMarkersEnabled$runtime", "(Z)V", "derivedStateObserver", "androidx/compose/runtime/GapComposer$derivedStateObserver$1", "Landroidx/compose/runtime/GapComposer$derivedStateObserver$1;", "invalidateStack", "Landroidx/compose/runtime/RecomposeScopeImpl;", "value", "isComposing", "isComposing$runtime", "isDisposed", "isDisposed$runtime", "areChildrenComposing", "getAreChildrenComposing$runtime", "hasPendingChanges", "getHasPendingChanges$runtime", "reader", "Landroidx/compose/runtime/composer/gapbuffer/SlotReader;", "getReader$runtime", "()Landroidx/compose/runtime/composer/gapbuffer/SlotReader;", "setReader$runtime", "(Landroidx/compose/runtime/composer/gapbuffer/SlotReader;)V", "insertTable", "getInsertTable$runtime", "()Landroidx/compose/runtime/composer/gapbuffer/SlotTable;", "setInsertTable$runtime", "(Landroidx/compose/runtime/composer/gapbuffer/SlotTable;)V", "writer", "Landroidx/compose/runtime/composer/gapbuffer/SlotWriter;", "writerHasAProvider", "providerCache", "deferredChanges", "Landroidx/compose/runtime/composer/gapbuffer/changelist/ChangeList;", "getDeferredChanges$runtime", "()Landroidx/compose/runtime/composer/gapbuffer/changelist/ChangeList;", "setDeferredChanges$runtime", "(Landroidx/compose/runtime/composer/gapbuffer/changelist/ChangeList;)V", "changeListWriter", "Landroidx/compose/runtime/composer/gapbuffer/changelist/ComposerChangeListWriter;", "insertAnchor", "Landroidx/compose/runtime/composer/gapbuffer/GapAnchor;", "insertFixups", "Landroidx/compose/runtime/composer/gapbuffer/changelist/FixupList;", "pausable", "shouldPauseCallback", "Landroidx/compose/runtime/ShouldPauseCallback;", "errorContext", "Landroidx/compose/runtime/tooling/CompositionErrorContextImpl;", "getErrorContext$runtime", "()Landroidx/compose/runtime/tooling/CompositionErrorContextImpl;", "applyCoroutineContext", "Lkotlin/coroutines/CoroutineContext;", "getApplyCoroutineContext", "()Lkotlin/coroutines/CoroutineContext;", "startReplaceableGroup", "", "key", "endReplaceableGroup", "startReplaceGroup", "endReplaceGroup", "startDefaults", "endDefaults", "defaultsInvalid", "getDefaultsInvalid$annotations", "()V", "getDefaultsInvalid", "startMovableGroup", "dataKey", "", "endMovableGroup", "startRoot", "endRoot", "abortRoot", "changesApplied", "changesApplied$runtime", "inserting", "getInserting$annotations", "getInserting", "skipping", "getSkipping$annotations", "getSkipping", "", "Landroidx/compose/runtime/CompositeKeyHashCode;", "compositeKeyHashCode", "getCompositeKeyHashCode$annotations", "getCompositeKeyHashCode", "()J", "J", "collectParameterInformation", "scheduleFrameEndCallback", "Landroidx/compose/runtime/CancellationHandle;", "action", "Lkotlin/Function0;", "dispose", "dispose$runtime", "deactivate", "deactivate$runtime", "forceRecomposeScopes$runtime", "startGroup", "endGroup", "skipGroup", "startNode", "startReusableNode", "createNode", ExifInterface.GPS_DIRECTION_TRUE, "factory", "useNode", "endNode", "startReusableGroup", "endReusableGroup", "disableReusing", "enableReusing", "startReuseFromRoot", "startReuseFromRoot$runtime", "endReuseFromRoot", "endReuseFromRoot$runtime", "currentMarker", "getCurrentMarker", "()I", "endToMarker", "marker", "apply", ExifInterface.GPS_MEASUREMENT_INTERRUPTED, "block", "Lkotlin/Function2;", "Lkotlin/ExtensionFunctionType;", "(Ljava/lang/Object;Lkotlin/jvm/functions/Function2;)V", "joinKey", TtmlNode.LEFT, TtmlNode.RIGHT, "nextSlot", "nextSlotForCache", "changed", "changedInstance", "", "", "", "", "", "cache", "invalid", "(ZLkotlin/jvm/functions/Function0;)Ljava/lang/Object;", "updateSlot", "updateValue", "updateCachedValue", "rememberObserverGroupIndex", "_compositionData", "Landroidx/compose/runtime/tooling/CompositionData;", "compositionData", "getCompositionData", "()Landroidx/compose/runtime/tooling/CompositionData;", "recordSideEffect", "effect", "currentCompositionLocalScope", "currentCompositionLocalMap", "Landroidx/compose/runtime/CompositionLocalMap;", "getCurrentCompositionLocalMap", "()Landroidx/compose/runtime/CompositionLocalMap;", "group", "updateProviderMapGroup", "parentScope", "currentProviders", "startProvider", "Landroidx/compose/runtime/ProvidedValue;", "recordProviderUpdate", "providers", "endProvider", "startProviders", "values", "", "([Landroidx/compose/runtime/ProvidedValue;)V", "endProviders", "consume", "Landroidx/compose/runtime/CompositionLocal;", "(Landroidx/compose/runtime/CompositionLocal;)Ljava/lang/Object;", "buildContext", "currentRecomposeScope", "getCurrentRecomposeScope$runtime", "()Landroidx/compose/runtime/RecomposeScopeImpl;", "ensureWriter", "createFreshInsertTable", "forceFreshInsertTable", "startReaderGroup", "isNode", "data", TtmlNode.START, "objectKey", "kind", "Landroidx/compose/runtime/composer/GroupKind;", "start-AzEfcrM", "(ILjava/lang/Object;ILjava/lang/Object;)V", "enterGroup", "newPending", "exitGroup", "expectedNodeCount", TtmlNode.END, "recomposeToGroupEnd", "insertedGroupVirtualIndex", FirebaseAnalytics.Param.INDEX, "updateNodeCountOverrides", "newCount", "nodeIndexOf", "groupLocation", "recomposeGroup", "recomposeIndex", "rGroupIndexOf", "updatedNodeCount", "updateNodeCount", "count", "clearUpdatedNodeCounts", "recordUpsAndDowns", "oldGroup", "newGroup", "commonRoot", "doRecordDownsFor", "nearestCommonRoot", "compositeKeyOf", "recomposeKey", "(IIJ)J", "groupCompositeKeyPart", "tryImminentInvalidation", "scope", "instance", "tryImminentInvalidation$runtime", "parentKey", "parentKey$runtime", "skipCurrentGroup", "skipReaderToGroupEnd", "shouldExecute", "parametersChanged", "flags", "skipToGroupEnd", "deactivateToEndGroup", "startRestartGroup", "Landroidx/compose/runtime/Composer;", "addRecomposeScope", "enterRecomposeScope", "endRestartGroup", "Landroidx/compose/runtime/ScopeUpdateScope;", "exitRecomposeScope", "Lkotlin/Function1;", "Landroidx/compose/runtime/Composition;", "insertMovableContent", "Landroidx/compose/runtime/MovableContent;", "parameter", "invokeMovableContentLambda", FirebaseAnalytics.Param.CONTENT, "locals", "force", "insertMovableContentReferences", "references", "", "Lkotlin/Pair;", "Landroidx/compose/runtime/MovableContentStateReference;", "insertMovableContentGuarded", "withReader", "R", "(Landroidx/compose/runtime/composer/gapbuffer/SlotReader;Lkotlin/jvm/functions/Function0;)Ljava/lang/Object;", "recomposeMovableContent", "from", "Landroidx/compose/runtime/ControlledComposition;", TypedValues.TransitionType.S_TO, "(Landroidx/compose/runtime/ControlledComposition;Landroidx/compose/runtime/ControlledComposition;Ljava/lang/Integer;Ljava/util/List;Lkotlin/jvm/functions/Function0;)Ljava/lang/Object;", "sourceInformation", "", "sourceInformationMarkerStart", "sourceInformationMarkerEnd", "disableSourceInformation", "stackTraceForValue", "Landroidx/compose/runtime/tooling/ComposeStackTrace;", "stackTraceForValue$runtime", "currentStackTrace", "stackTraceForGroup", "Landroidx/compose/runtime/tooling/ComposeStackTraceFrame;", "dataOffset", "(ILjava/lang/Integer;)Ljava/util/List;", "parentStackTrace", "parentStackTrace$runtime", "composeContent", "invalidationsRequested", "Landroidx/compose/runtime/collection/ScopeMap;", "Landroidx/compose/runtime/Composable;", "shouldPause", "composeContent--ZbOJvo$runtime", "(Landroidx/collection/MutableScatterMap;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/ShouldPauseCallback;)V", "prepareCompose", "prepareCompose$runtime", "recompose", "recompose-aFTiNEg$runtime", "(Landroidx/collection/MutableScatterMap;Landroidx/compose/runtime/ShouldPauseCallback;)Z", "updateComposerInvalidations", "updateComposerInvalidations-RY85e9Y$runtime", "(Landroidx/collection/MutableScatterMap;)V", "doCompose", "doCompose-aFTiNEg", "(Landroidx/collection/MutableScatterMap;Lkotlin/jvm/functions/Function2;)V", "hasInvalidations", "getHasInvalidations", "node", "getNode", "(Landroidx/compose/runtime/composer/gapbuffer/SlotReader;)Ljava/lang/Object;", "nodeAt", "validateNodeExpected", "validateNodeNotExpected", "recordInsert", "anchor", "recordDelete", "reportFreeMovableContent", "groupBeingRemoved", "reportAllMovableContent", "finalizeCompose", "cleanUpCompose", "verifyConsistent", "verifyConsistent$runtime", "updateCompositeKeyWhenWeEnterGroup", "groupKey", "updateCompositeKeyWhenWeEnterGroupKeyHash", "updateCompositeKeyWhenWeExitGroup", "updateCompositeKeyWhenWeExitGroupKeyHash", "stacksSize", "stacksSize$runtime", "recomposeScope", "Landroidx/compose/runtime/RecomposeScope;", "getRecomposeScope", "()Landroidx/compose/runtime/RecomposeScope;", "recomposeScopeIdentity", "getRecomposeScopeIdentity", "()Ljava/lang/Object;", "rememberedValue", "updateRememberedValue", "recordUsed", "CompositionContextHolder", "CompositionContextImpl", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class GapComposer extends InternalComposer {
     public static final int $stable = 8;
     private CompositionData _compositionData;
@@ -119,26 +115,25 @@ public final class GapComposer extends InternalComposer {
     private final IntStack providersInvalidStack = new IntStack();
     private int reusingGroup = -1;
 
-    public static /* synthetic */ void getCompositeKeyHashCode$annotations() {
+    public static void getCompositeKeyHashCode$annotations() {
     }
 
     @ComposeCompilerApi
-    public static /* synthetic */ void getDefaultsInvalid$annotations() {
+    public static void getDefaultsInvalid$annotations() {
     }
 
     @ComposeCompilerApi
-    public static /* synthetic */ void getInserting$annotations() {
+    public static void getInserting$annotations() {
     }
 
     @ComposeCompilerApi
-    public static /* synthetic */ void getSkipping$annotations() {
+    public static void getSkipping$annotations() {
     }
 
     private final int insertedGroupVirtualIndex(int i) {
         return (-2) - i;
     }
 
-    /* JADX WARN: Type inference failed for: r5v13, types: [androidx.compose.runtime.GapComposer$derivedStateObserver$1] */
     public GapComposer(Applier<?> applier, CompositionContext compositionContext, SlotTable slotTable, Set<RememberObserver> set, Changes changes, Changes changes2, CompositionObserverHolder compositionObserverHolder, CompositionImpl compositionImpl) {
         this.applier = applier;
         this.parentContext = compositionContext;
@@ -149,13 +144,13 @@ public final class GapComposer extends InternalComposer {
         this.observerHolder = compositionObserverHolder;
         this.composition = compositionImpl;
         this.sourceMarkersEnabled = compositionContext.getCollectingSourceInformation$runtime() || compositionContext.getCollectingCallByInformation$runtime();
-        this.derivedStateObserver = new DerivedStateObserver() { // from class: androidx.compose.runtime.GapComposer$derivedStateObserver$1
-            @Override // androidx.compose.runtime.DerivedStateObserver
+        this.derivedStateObserver = new DerivedStateObserver() {
+            @Override
             public void start(DerivedState<?> derivedState) {
                 GapComposer.this.childrenComposing++;
             }
 
-            @Override // androidx.compose.runtime.DerivedStateObserver
+            @Override
             public void done(DerivedState<?> derivedState) {
                 GapComposer.this.childrenComposing--;
             }
@@ -192,17 +187,17 @@ public final class GapComposer extends InternalComposer {
         }
     }
 
-    @Override // androidx.compose.runtime.Composer
+    @Override
     public Applier<?> getApplier() {
         return this.applier;
     }
 
-    @Override // androidx.compose.runtime.Composer
+    @Override
     public CompositionImpl getComposition() {
         return this.composition;
     }
 
-    @Override // androidx.compose.runtime.InternalComposer
+    @Override
     public boolean getSourceMarkersEnabled$runtime() {
         return this.sourceMarkersEnabled;
     }
@@ -211,7 +206,7 @@ public final class GapComposer extends InternalComposer {
         this.sourceMarkersEnabled = z;
     }
 
-    @Override // androidx.compose.runtime.InternalComposer
+    @Override
     public boolean isComposing$runtime() {
         return this.isComposing;
     }
@@ -220,12 +215,12 @@ public final class GapComposer extends InternalComposer {
         return this.isDisposed;
     }
 
-    @Override // androidx.compose.runtime.InternalComposer
+    @Override
     public boolean getAreChildrenComposing$runtime() {
         return this.childrenComposing > 0;
     }
 
-    @Override // androidx.compose.runtime.InternalComposer
+    @Override
     public boolean getHasPendingChanges$runtime() {
         return this.changes.isNotEmpty();
     }
@@ -246,7 +241,7 @@ public final class GapComposer extends InternalComposer {
         this.insertTable = slotTable;
     }
 
-    @Override // androidx.compose.runtime.InternalComposer
+    @Override
     public ChangeList getDeferredChanges$runtime() {
         return this.deferredChanges;
     }
@@ -255,7 +250,7 @@ public final class GapComposer extends InternalComposer {
         this.deferredChanges = changeList;
     }
 
-    @Override // androidx.compose.runtime.InternalComposer
+    @Override
     public CompositionErrorContextImpl getErrorContext$runtime() {
         if (this.parentContext.getStackTraceEnabled$runtime()) {
             return this.errorContext;
@@ -263,24 +258,24 @@ public final class GapComposer extends InternalComposer {
         return null;
     }
 
-    @Override // androidx.compose.runtime.Composer
+    @Override
     public CoroutineContext getApplyCoroutineContext() {
         return this.applyCoroutineContext;
     }
 
-    @Override // androidx.compose.runtime.Composer
+    @Override
     @ComposeCompilerApi
     public void startReplaceableGroup(int i) {
         m4427startAzEfcrM(i, null, GroupKind.Companion.m4536getGroup9udXigM(), null);
     }
 
-    @Override // androidx.compose.runtime.Composer
+    @Override
     @ComposeCompilerApi
     public void endReplaceableGroup() {
         endGroup();
     }
 
-    @Override // androidx.compose.runtime.Composer
+    @Override
     @ComposeCompilerApi
     public void startReplaceGroup(int i) {
         if (this.pending != null) {
@@ -319,19 +314,19 @@ public final class GapComposer extends InternalComposer {
         }
     }
 
-    @Override // androidx.compose.runtime.Composer
+    @Override
     @ComposeCompilerApi
     public void endReplaceGroup() {
         endGroup();
     }
 
-    @Override // androidx.compose.runtime.Composer
+    @Override
     @ComposeCompilerApi
     public void startDefaults() {
         m4427startAzEfcrM(ComposerKt.defaultsKey, null, GroupKind.Companion.m4536getGroup9udXigM(), null);
     }
 
-    @Override // androidx.compose.runtime.Composer
+    @Override
     @ComposeCompilerApi
     public void endDefaults() {
         endGroup();
@@ -342,19 +337,19 @@ public final class GapComposer extends InternalComposer {
         currentRecomposeScope$runtime.setDefaultsInScope(true);
     }
 
-    @Override // androidx.compose.runtime.Composer
+    @Override
     public boolean getDefaultsInvalid() {
         RecomposeScopeImpl currentRecomposeScope$runtime;
         return !getSkipping() || this.providersInvalid || ((currentRecomposeScope$runtime = getCurrentRecomposeScope$runtime()) != null && currentRecomposeScope$runtime.getDefaultsInvalid());
     }
 
-    @Override // androidx.compose.runtime.Composer
+    @Override
     @ComposeCompilerApi
     public void startMovableGroup(int i, Object obj) {
         m4427startAzEfcrM(i, obj, GroupKind.Companion.m4536getGroup9udXigM(), null);
     }
 
-    @Override // androidx.compose.runtime.Composer
+    @Override
     @ComposeCompilerApi
     public void endMovableGroup() {
         endGroup();
@@ -430,28 +425,28 @@ public final class GapComposer extends InternalComposer {
         forceFreshInsertTable();
     }
 
-    @Override // androidx.compose.runtime.InternalComposer
+    @Override
     public void changesApplied$runtime() {
         this.providerUpdates = null;
     }
 
-    @Override // androidx.compose.runtime.Composer
+    @Override
     public boolean getInserting() {
         return this.inserting;
     }
 
-    @Override // androidx.compose.runtime.Composer
+    @Override
     public boolean getSkipping() {
         RecomposeScopeImpl currentRecomposeScope$runtime;
         return (getInserting() || this.reusing || this.providersInvalid || (currentRecomposeScope$runtime = getCurrentRecomposeScope$runtime()) == null || currentRecomposeScope$runtime.getRequiresRecompose() || this.forciblyRecompose) ? false : true;
     }
 
-    @Override // androidx.compose.runtime.Composer
+    @Override
     public long getCompositeKeyHashCode() {
         return this.compositeKeyHashCode;
     }
 
-    @Override // androidx.compose.runtime.Composer
+    @Override
     public void collectParameterInformation() {
         this.forceRecomposeScopes = true;
         setSourceMarkersEnabled$runtime(true);
@@ -460,12 +455,12 @@ public final class GapComposer extends InternalComposer {
         this.writer.updateToTableMaps();
     }
 
-    @Override // androidx.compose.runtime.Composer
+    @Override
     public CancellationHandle scheduleFrameEndCallback(Function0<Unit> function0) {
         return this.parentContext.scheduleFrameEndCallback(function0);
     }
 
-    @Override // androidx.compose.runtime.InternalComposer
+    @Override
     public void dispose$runtime() {
         Object beginSection = Trace.INSTANCE.beginSection("Compose:Composer.dispose");
         try {
@@ -479,7 +474,7 @@ public final class GapComposer extends InternalComposer {
         }
     }
 
-    @Override // androidx.compose.runtime.InternalComposer
+    @Override
     public void deactivate$runtime() {
         Stack.m4450clearimpl(this.invalidateStack);
         this.invalidations.clear();
@@ -487,7 +482,7 @@ public final class GapComposer extends InternalComposer {
         this.providerUpdates = null;
     }
 
-    @Override // androidx.compose.runtime.InternalComposer
+    @Override
     public boolean forceRecomposeScopes$runtime() {
         if (this.forceRecomposeScopes) {
             return false;
@@ -513,19 +508,19 @@ public final class GapComposer extends InternalComposer {
         this.groupNodeCount += this.reader.skipGroup();
     }
 
-    @Override // androidx.compose.runtime.Composer
+    @Override
     public void startNode() {
         m4427startAzEfcrM(GapComposerKt.nodeKey, null, GroupKind.Companion.m4537getNode9udXigM(), null);
         this.nodeExpected = true;
     }
 
-    @Override // androidx.compose.runtime.Composer
+    @Override
     public void startReusableNode() {
         m4427startAzEfcrM(GapComposerKt.nodeKey, null, GroupKind.Companion.m4538getReusableNode9udXigM(), null);
         this.nodeExpected = true;
     }
 
-    @Override // androidx.compose.runtime.Composer
+    @Override
     public <T> void createNode(Function0<? extends T> function0) {
         validateNodeExpected();
         if (!getInserting()) {
@@ -538,7 +533,7 @@ public final class GapComposer extends InternalComposer {
         this.insertFixups.createAndInsertNode(function0, peek, anchor);
     }
 
-    @Override // androidx.compose.runtime.Composer
+    @Override
     public void useNode() {
         validateNodeExpected();
         if (getInserting()) {
@@ -551,12 +546,12 @@ public final class GapComposer extends InternalComposer {
         }
     }
 
-    @Override // androidx.compose.runtime.Composer
+    @Override
     public void endNode() {
         end(true);
     }
 
-    @Override // androidx.compose.runtime.Composer
+    @Override
     public void startReusableGroup(int i, Object obj) {
         if (!getInserting() && this.reader.getGroupKey() == i && !Intrinsics.areEqual(this.reader.getGroupAux(), obj) && this.reusingGroup < 0) {
             this.reusingGroup = this.reader.getCurrentGroup();
@@ -565,7 +560,7 @@ public final class GapComposer extends InternalComposer {
         m4427startAzEfcrM(i, null, GroupKind.Companion.m4536getGroup9udXigM(), obj);
     }
 
-    @Override // androidx.compose.runtime.Composer
+    @Override
     public void endReusableGroup() {
         if (this.reusing && this.reader.getParent() == this.reusingGroup) {
             this.reusingGroup = -1;
@@ -574,23 +569,23 @@ public final class GapComposer extends InternalComposer {
         end(false);
     }
 
-    @Override // androidx.compose.runtime.Composer
+    @Override
     public void disableReusing() {
         this.reusing = false;
     }
 
-    @Override // androidx.compose.runtime.Composer
+    @Override
     public void enableReusing() {
         this.reusing = this.reusingGroup >= 0;
     }
 
-    @Override // androidx.compose.runtime.InternalComposer
+    @Override
     public void startReuseFromRoot$runtime() {
         this.reusingGroup = 0;
         this.reusing = true;
     }
 
-    @Override // androidx.compose.runtime.InternalComposer
+    @Override
     public void endReuseFromRoot$runtime() {
         if (!(!isComposing$runtime() && this.reusingGroup == 0)) {
             PreconditionsKt.throwIllegalArgumentException("Cannot disable reuse from root if it was caused by other groups");
@@ -599,12 +594,12 @@ public final class GapComposer extends InternalComposer {
         this.reusing = false;
     }
 
-    @Override // androidx.compose.runtime.Composer
+    @Override
     public int getCurrentMarker() {
         return getInserting() ? -this.writer.getParent() : this.reader.getParent();
     }
 
-    @Override // androidx.compose.runtime.Composer
+    @Override
     public void endToMarker(int i) {
         if (i < 0) {
             int i2 = -i;
@@ -634,7 +629,7 @@ public final class GapComposer extends InternalComposer {
         }
     }
 
-    @Override // androidx.compose.runtime.Composer
+    @Override
     public <V, T> void apply(V v, Function2<? super T, ? super V, Unit> function2) {
         if (getInserting()) {
             this.insertFixups.updateNode(v, function2);
@@ -643,7 +638,7 @@ public final class GapComposer extends InternalComposer {
         }
     }
 
-    @Override // androidx.compose.runtime.Composer
+    @Override
     @ComposeCompilerApi
     public Object joinKey(Object obj, Object obj2) {
         Object key;
@@ -669,7 +664,7 @@ public final class GapComposer extends InternalComposer {
         return (!this.reusing || (next instanceof ReusableRememberObserverHolder)) ? next instanceof RememberObserverHolder ? ((RememberObserverHolder) next).getWrapped() : next : Composer.Companion.getEmpty();
     }
 
-    @Override // androidx.compose.runtime.Composer
+    @Override
     @ComposeCompilerApi
     public boolean changed(Object obj) {
         if (Intrinsics.areEqual(nextSlot(), obj)) {
@@ -679,7 +674,7 @@ public final class GapComposer extends InternalComposer {
         return true;
     }
 
-    @Override // androidx.compose.runtime.Composer
+    @Override
     @ComposeCompilerApi
     public boolean changedInstance(Object obj) {
         if (nextSlot() != obj) {
@@ -689,7 +684,7 @@ public final class GapComposer extends InternalComposer {
         return false;
     }
 
-    @Override // androidx.compose.runtime.Composer
+    @Override
     @ComposeCompilerApi
     public boolean changed(char c) {
         Object nextSlot = nextSlot();
@@ -700,7 +695,7 @@ public final class GapComposer extends InternalComposer {
         return true;
     }
 
-    @Override // androidx.compose.runtime.Composer
+    @Override
     @ComposeCompilerApi
     public boolean changed(byte b) {
         Object nextSlot = nextSlot();
@@ -711,7 +706,7 @@ public final class GapComposer extends InternalComposer {
         return true;
     }
 
-    @Override // androidx.compose.runtime.Composer
+    @Override
     @ComposeCompilerApi
     public boolean changed(short s) {
         Object nextSlot = nextSlot();
@@ -722,7 +717,7 @@ public final class GapComposer extends InternalComposer {
         return true;
     }
 
-    @Override // androidx.compose.runtime.Composer
+    @Override
     @ComposeCompilerApi
     public boolean changed(boolean z) {
         Object nextSlot = nextSlot();
@@ -733,7 +728,7 @@ public final class GapComposer extends InternalComposer {
         return true;
     }
 
-    @Override // androidx.compose.runtime.Composer
+    @Override
     @ComposeCompilerApi
     public boolean changed(float f) {
         Object nextSlot = nextSlot();
@@ -744,7 +739,7 @@ public final class GapComposer extends InternalComposer {
         return true;
     }
 
-    @Override // androidx.compose.runtime.Composer
+    @Override
     @ComposeCompilerApi
     public boolean changed(long j) {
         Object nextSlot = nextSlot();
@@ -755,7 +750,7 @@ public final class GapComposer extends InternalComposer {
         return true;
     }
 
-    @Override // androidx.compose.runtime.Composer
+    @Override
     @ComposeCompilerApi
     public boolean changed(double d) {
         Object nextSlot = nextSlot();
@@ -766,7 +761,7 @@ public final class GapComposer extends InternalComposer {
         return true;
     }
 
-    @Override // androidx.compose.runtime.Composer
+    @Override
     @ComposeCompilerApi
     public boolean changed(int i) {
         Object nextSlot = nextSlot();
@@ -829,7 +824,7 @@ public final class GapComposer extends InternalComposer {
         return this.rGroupIndex - 1;
     }
 
-    @Override // androidx.compose.runtime.Composer
+    @Override
     public CompositionData getCompositionData() {
         CompositionData compositionData = this._compositionData;
         if (compositionData == null) {
@@ -840,7 +835,7 @@ public final class GapComposer extends InternalComposer {
         return compositionData;
     }
 
-    @Override // androidx.compose.runtime.Composer
+    @Override
     public void recordSideEffect(Function0<Unit> function0) {
         this.changeListWriter.sideEffect(function0);
     }
@@ -850,7 +845,7 @@ public final class GapComposer extends InternalComposer {
         return persistentCompositionLocalMap != null ? persistentCompositionLocalMap : currentCompositionLocalScope(this.reader.getParent());
     }
 
-    @Override // androidx.compose.runtime.Composer
+    @Override
     public CompositionLocalMap getCurrentCompositionLocalMap() {
         return currentCompositionLocalScope();
     }
@@ -890,7 +885,7 @@ public final class GapComposer extends InternalComposer {
         return persistentCompositionLocalMap3;
     }
 
-    @Override // androidx.compose.runtime.Composer
+    @Override
     public void startProvider(ProvidedValue<?> providedValue) {
         ValueHolder<Object> valueHolder;
         int asInt;
@@ -953,7 +948,7 @@ public final class GapComposer extends InternalComposer {
         mutableIntObjectMap.set(this.reader.getCurrentGroup(), persistentCompositionLocalMap);
     }
 
-    @Override // androidx.compose.runtime.Composer
+    @Override
     public void endProvider() {
         boolean asBool;
         endGroup();
@@ -963,7 +958,7 @@ public final class GapComposer extends InternalComposer {
         this.providerCache = null;
     }
 
-    @Override // androidx.compose.runtime.Composer
+    @Override
     public void startProviders(ProvidedValue<?>[] providedValueArr) {
         PersistentCompositionLocalMap updateProviderMapGroup;
         int asInt;
@@ -1004,7 +999,7 @@ public final class GapComposer extends InternalComposer {
         m4427startAzEfcrM(ComposerKt.compositionLocalMapKey, ComposerKt.getCompositionLocalMap(), GroupKind.Companion.m4536getGroup9udXigM(), updateProviderMapGroup);
     }
 
-    @Override // androidx.compose.runtime.Composer
+    @Override
     public void endProviders() {
         boolean asBool;
         endGroup();
@@ -1014,12 +1009,12 @@ public final class GapComposer extends InternalComposer {
         this.providerCache = null;
     }
 
-    @Override // androidx.compose.runtime.Composer
+    @Override
     public <T> T consume(CompositionLocal<T> compositionLocal) {
         return (T) CompositionLocalMapKt.read(currentCompositionLocalScope(), compositionLocal);
     }
 
-    @Override // androidx.compose.runtime.Composer
+    @Override
     public CompositionContext buildContext() {
         GapComposer gapComposer;
         startGroup(206, ComposerKt.getReference());
@@ -1043,7 +1038,7 @@ public final class GapComposer extends InternalComposer {
         return compositionContextHolder.getRef();
     }
 
-    @Override // androidx.compose.runtime.InternalComposer
+    @Override
     public RecomposeScopeImpl getCurrentRecomposeScope$runtime() {
         ArrayList<RecomposeScopeImpl> arrayList = this.invalidateStack;
         if (this.childrenComposing == 0 && Stack.m4458isNotEmptyimpl(arrayList)) {
@@ -1094,126 +1089,16 @@ public final class GapComposer extends InternalComposer {
         this.reader.startGroup();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:19:0x006c  */
-    /* JADX WARN: Removed duplicated region for block: B:22:0x007a  */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x007c  */
-    /* JADX WARN: Removed duplicated region for block: B:26:0x0085  */
-    /* JADX WARN: Removed duplicated region for block: B:42:0x00e1  */
-    /* renamed from: start-AzEfcrM  reason: not valid java name */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private final void m4427startAzEfcrM(int i, Object obj, int i2, Object obj2) {
-        long rotateLeft;
-        Object obj3 = obj;
-        validateNodeNotExpected();
-        int i3 = this.rGroupIndex;
-        if (obj3 == null) {
-            if (obj2 != null && i == 207 && !Intrinsics.areEqual(obj2, Composer.Companion.getEmpty())) {
-                this.compositeKeyHashCode = Long.rotateLeft(Long.rotateLeft(getCompositeKeyHashCode(), 3) ^ obj2.hashCode(), 3) ^ i3;
-                if (obj3 == null) {
-                    this.rGroupIndex++;
-                }
-                boolean z = i2 == GroupKind.Companion.m4536getGroup9udXigM();
-                GapPending gapPending = null;
-                if (!getInserting()) {
-                    this.reader.beginEmpty();
-                    int currentGroup = this.writer.getCurrentGroup();
-                    if (z) {
-                        this.writer.startNode(i, Composer.Companion.getEmpty());
-                    } else {
-                        SlotWriter slotWriter = this.writer;
-                        if (obj2 != null) {
-                            if (obj3 == null) {
-                                obj3 = Composer.Companion.getEmpty();
-                            }
-                            slotWriter.startData(i, obj3, obj2);
-                        } else {
-                            if (obj3 == null) {
-                                obj3 = Composer.Companion.getEmpty();
-                            }
-                            slotWriter.startGroup(i, obj3);
-                        }
-                    }
-                    GapPending gapPending2 = this.pending;
-                    if (gapPending2 != null) {
-                        KeyInfo keyInfo = new KeyInfo(i, -1, insertedGroupVirtualIndex(currentGroup), -1, 0);
-                        gapPending2.registerInsert(keyInfo, this.nodeIndex - gapPending2.getStartIndex());
-                        gapPending2.recordUsed(keyInfo);
-                    }
-                    enterGroup(z, null);
-                    return;
-                }
-                boolean z2 = i2 == GroupKind.Companion.m4537getNode9udXigM() && this.reusing;
-                if (this.pending == null) {
-                    int groupKey = this.reader.getGroupKey();
-                    if (!z2 && groupKey == i && Intrinsics.areEqual(obj, this.reader.getGroupObjectKey())) {
-                        startReaderGroup(z, obj2);
-                    } else {
-                        this.pending = new GapPending(this.reader.extractKeys(), this.nodeIndex);
-                    }
-                }
-                GapPending gapPending3 = this.pending;
-                if (gapPending3 != null) {
-                    KeyInfo next = gapPending3.getNext(i, obj);
-                    if (!z2 && next != null) {
-                        gapPending3.recordUsed(next);
-                        int location = next.getLocation();
-                        this.nodeIndex = gapPending3.nodePositionOf(next) + gapPending3.getStartIndex();
-                        int slotPositionOf = gapPending3.slotPositionOf(next);
-                        int groupIndex = slotPositionOf - gapPending3.getGroupIndex();
-                        gapPending3.registerMoveSlot(slotPositionOf, gapPending3.getGroupIndex());
-                        this.changeListWriter.moveReaderRelativeTo(location);
-                        this.reader.reposition(location);
-                        if (groupIndex > 0) {
-                            this.changeListWriter.moveCurrentGroup(groupIndex);
-                        }
-                        startReaderGroup(z, obj2);
-                    } else {
-                        this.reader.beginEmpty();
-                        this.inserting = true;
-                        this.providerCache = null;
-                        ensureWriter();
-                        this.writer.beginInsert();
-                        int currentGroup2 = this.writer.getCurrentGroup();
-                        if (z) {
-                            this.writer.startNode(i, Composer.Companion.getEmpty());
-                        } else {
-                            SlotWriter slotWriter2 = this.writer;
-                            if (obj2 != null) {
-                                if (obj3 == null) {
-                                    obj3 = Composer.Companion.getEmpty();
-                                }
-                                slotWriter2.startData(i, obj3, obj2);
-                            } else {
-                                if (obj3 == null) {
-                                    obj3 = Composer.Companion.getEmpty();
-                                }
-                                slotWriter2.startGroup(i, obj3);
-                            }
-                        }
-                        this.insertAnchor = this.writer.anchor(currentGroup2);
-                        KeyInfo keyInfo2 = new KeyInfo(i, -1, insertedGroupVirtualIndex(currentGroup2), -1, 0);
-                        gapPending3.registerInsert(keyInfo2, this.nodeIndex - gapPending3.getStartIndex());
-                        gapPending3.recordUsed(keyInfo2);
-                        gapPending = new GapPending(new ArrayList(), z ? 0 : this.nodeIndex);
-                    }
-                }
-                enterGroup(z, gapPending);
-                return;
-            }
-            rotateLeft = Long.rotateLeft(Long.rotateLeft(getCompositeKeyHashCode(), 3) ^ i, 3) ^ i3;
-        } else {
-            rotateLeft = Long.rotateLeft(Long.rotateLeft(getCompositeKeyHashCode(), 3) ^ (obj3 instanceof Enum ? ((Enum) obj3).ordinal() : obj.hashCode()), 3);
-        }
-        this.compositeKeyHashCode = rotateLeft;
-        if (obj3 == null) {
-        }
-        if (i2 == GroupKind.Companion.m4536getGroup9udXigM()) {
-        }
-        GapPending gapPending4 = null;
-        if (!getInserting()) {
-        }
+    private final void m4427startAzEfcrM(int r13, java.lang.Object r14, int r15, java.lang.Object r16) {
+        /*
+            Method dump skipped, instructions count: 480
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.runtime.GapComposer.m4427startAzEfcrM(int, java.lang.Object, int, java.lang.Object):void");
     }
 
     private final void enterGroup(boolean z, GapPending gapPending) {
@@ -1602,7 +1487,7 @@ public final class GapComposer extends InternalComposer {
         return (groupKey != 207 || (groupAux = slotReader.groupAux(i)) == null || Intrinsics.areEqual(groupAux, Composer.Companion.getEmpty())) ? groupKey : groupAux.hashCode();
     }
 
-    @Override // androidx.compose.runtime.InternalComposer
+    @Override
     public boolean tryImminentInvalidation$runtime(RecomposeScopeImpl recomposeScopeImpl, Object obj) {
         Anchor anchor = recomposeScopeImpl.getAnchor();
         if (anchor == null) {
@@ -1616,7 +1501,7 @@ public final class GapComposer extends InternalComposer {
         return true;
     }
 
-    @Override // androidx.compose.runtime.InternalComposer
+    @Override
     public int parentKey$runtime() {
         if (getInserting()) {
             SlotWriter slotWriter = this.writer;
@@ -1626,55 +1511,127 @@ public final class GapComposer extends InternalComposer {
         return slotReader.groupKey(slotReader.getParent());
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:22:0x008b  */
-    /* JADX WARN: Removed duplicated region for block: B:30:0x00c6  */
-    @Override // androidx.compose.runtime.Composer
-    @ComposeCompilerApi
+    @Override
+    @androidx.compose.runtime.ComposeCompilerApi
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
     public void skipCurrentGroup() {
-        long rotateLeft;
-        if (this.invalidations.isEmpty()) {
-            skipGroup();
-            return;
-        }
-        SlotReader slotReader = this.reader;
-        int groupKey = slotReader.getGroupKey();
-        Object groupObjectKey = slotReader.getGroupObjectKey();
-        Object groupAux = slotReader.getGroupAux();
-        int i = this.rGroupIndex;
-        if (groupObjectKey != null) {
-            rotateLeft = Long.rotateLeft(Long.rotateLeft(getCompositeKeyHashCode(), 3) ^ (groupObjectKey instanceof Enum ? ((Enum) groupObjectKey).ordinal() : groupObjectKey.hashCode()), 3);
-        } else if (groupAux != null && groupKey == 207 && !Intrinsics.areEqual(groupAux, Composer.Companion.getEmpty())) {
-            this.compositeKeyHashCode = Long.rotateLeft(Long.rotateLeft(getCompositeKeyHashCode(), 3) ^ groupAux.hashCode(), 3) ^ i;
-            startReaderGroup(slotReader.isNode(), null);
-            recomposeToGroupEnd();
-            slotReader.endGroup();
-            if (groupObjectKey == null) {
-                if (groupObjectKey instanceof Enum) {
-                    this.compositeKeyHashCode = Long.rotateRight(Long.rotateRight(getCompositeKeyHashCode(), 3) ^ ((Enum) groupObjectKey).ordinal(), 3);
-                    return;
-                } else {
-                    this.compositeKeyHashCode = Long.rotateRight(Long.rotateRight(getCompositeKeyHashCode(), 3) ^ groupObjectKey.hashCode(), 3);
-                    return;
-                }
-            } else if (groupAux == null || groupKey != 207 || Intrinsics.areEqual(groupAux, Composer.Companion.getEmpty())) {
-                this.compositeKeyHashCode = Long.rotateRight(groupKey ^ Long.rotateRight(getCompositeKeyHashCode() ^ i, 3), 3);
-                return;
-            } else {
-                this.compositeKeyHashCode = Long.rotateRight(Long.rotateRight(getCompositeKeyHashCode() ^ i, 3) ^ groupAux.hashCode(), 3);
-                return;
-            }
-        } else {
-            rotateLeft = Long.rotateLeft(Long.rotateLeft(getCompositeKeyHashCode(), 3) ^ groupKey, 3) ^ i;
-        }
-        this.compositeKeyHashCode = rotateLeft;
-        startReaderGroup(slotReader.isNode(), null);
-        recomposeToGroupEnd();
-        slotReader.endGroup();
-        if (groupObjectKey == null) {
-        }
+        /*
+            r12 = this;
+            java.util.List<androidx.compose.runtime.Invalidation> r0 = r12.invalidations
+            boolean r0 = r0.isEmpty()
+            if (r0 == 0) goto Lc
+            r12.skipGroup()
+            return
+        Lc:
+            androidx.compose.runtime.composer.gapbuffer.SlotReader r0 = r12.reader
+            int r1 = r0.getGroupKey()
+            java.lang.Object r2 = r0.getGroupObjectKey()
+            java.lang.Object r3 = r0.getGroupAux()
+            int r4 = r12.rGroupIndex
+            r5 = 207(0xcf, float:2.9E-43)
+            r6 = 3
+            if (r2 != 0) goto L5a
+            if (r3 == 0) goto L49
+            if (r1 != r5) goto L49
+            androidx.compose.runtime.Composer$Companion r7 = androidx.compose.runtime.Composer.Companion
+            java.lang.Object r7 = r7.getEmpty()
+            boolean r7 = kotlin.jvm.internal.Intrinsics.areEqual(r3, r7)
+            if (r7 != 0) goto L49
+            int r7 = r3.hashCode()
+            long r8 = r12.getCompositeKeyHashCode()
+            long r8 = java.lang.Long.rotateLeft(r8, r6)
+            long r10 = (long) r7
+            long r7 = r8 ^ r10
+            long r7 = java.lang.Long.rotateLeft(r7, r6)
+            long r9 = (long) r4
+            long r7 = r7 ^ r9
+            r12.compositeKeyHashCode = r7
+            goto L7b
+        L49:
+            long r7 = r12.getCompositeKeyHashCode()
+            long r7 = java.lang.Long.rotateLeft(r7, r6)
+            long r9 = (long) r1
+            long r7 = r7 ^ r9
+            long r7 = java.lang.Long.rotateLeft(r7, r6)
+            long r9 = (long) r4
+            long r7 = r7 ^ r9
+            goto L79
+        L5a:
+            boolean r7 = r2 instanceof java.lang.Enum
+            if (r7 == 0) goto L66
+            r7 = r2
+            java.lang.Enum r7 = (java.lang.Enum) r7
+            int r7 = r7.ordinal()
+            goto L6a
+        L66:
+            int r7 = r2.hashCode()
+        L6a:
+            long r8 = r12.getCompositeKeyHashCode()
+            long r8 = java.lang.Long.rotateLeft(r8, r6)
+            long r10 = (long) r7
+            long r7 = r8 ^ r10
+            long r7 = java.lang.Long.rotateLeft(r7, r6)
+        L79:
+            r12.compositeKeyHashCode = r7
+        L7b:
+            boolean r7 = r0.isNode()
+            r8 = 0
+            r12.startReaderGroup(r7, r8)
+            r12.recomposeToGroupEnd()
+            r0.endGroup()
+            if (r2 != 0) goto Lc6
+            if (r3 == 0) goto Lb3
+            if (r1 != r5) goto Lb3
+            androidx.compose.runtime.Composer$Companion r0 = androidx.compose.runtime.Composer.Companion
+            java.lang.Object r0 = r0.getEmpty()
+            boolean r0 = kotlin.jvm.internal.Intrinsics.areEqual(r3, r0)
+            if (r0 != 0) goto Lb3
+            int r0 = r3.hashCode()
+            long r1 = r12.getCompositeKeyHashCode()
+            long r3 = (long) r4
+            long r1 = r1 ^ r3
+            long r1 = java.lang.Long.rotateRight(r1, r6)
+            long r3 = (long) r0
+            long r0 = r1 ^ r3
+            long r0 = java.lang.Long.rotateRight(r0, r6)
+            r12.compositeKeyHashCode = r0
+            return
+        Lb3:
+            long r2 = r12.getCompositeKeyHashCode()
+            long r4 = (long) r4
+            long r2 = r2 ^ r4
+            long r2 = java.lang.Long.rotateRight(r2, r6)
+            long r0 = (long) r1
+            long r0 = r0 ^ r2
+            long r0 = java.lang.Long.rotateRight(r0, r6)
+            r12.compositeKeyHashCode = r0
+            return
+        Lc6:
+            boolean r0 = r2 instanceof java.lang.Enum
+            if (r0 == 0) goto Le2
+            java.lang.Enum r2 = (java.lang.Enum) r2
+            int r0 = r2.ordinal()
+            long r1 = r12.getCompositeKeyHashCode()
+            long r1 = java.lang.Long.rotateRight(r1, r6)
+            long r3 = (long) r0
+            long r0 = r1 ^ r3
+            long r0 = java.lang.Long.rotateRight(r0, r6)
+            r12.compositeKeyHashCode = r0
+            return
+        Le2:
+            int r0 = r2.hashCode()
+            long r1 = r12.getCompositeKeyHashCode()
+            long r1 = java.lang.Long.rotateRight(r1, r6)
+            long r3 = (long) r0
+            long r0 = r1 ^ r3
+            long r0 = java.lang.Long.rotateRight(r0, r6)
+            r12.compositeKeyHashCode = r0
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.runtime.GapComposer.skipCurrentGroup():void");
     }
 
     private final void skipReaderToGroupEnd() {
@@ -1682,7 +1639,7 @@ public final class GapComposer extends InternalComposer {
         this.reader.skipToGroupEnd();
     }
 
-    @Override // androidx.compose.runtime.Composer
+    @Override
     @ComposeCompilerApi
     public boolean shouldExecute(boolean z, int i) {
         RecomposeScopeImpl currentRecomposeScope$runtime;
@@ -1701,7 +1658,7 @@ public final class GapComposer extends InternalComposer {
         return false;
     }
 
-    @Override // androidx.compose.runtime.Composer
+    @Override
     @ComposeCompilerApi
     public void skipToGroupEnd() {
         if (!(this.groupNodeCount == 0)) {
@@ -1721,7 +1678,7 @@ public final class GapComposer extends InternalComposer {
         }
     }
 
-    @Override // androidx.compose.runtime.Composer
+    @Override
     @ComposeCompilerApi
     public void deactivateToEndGroup(boolean z) {
         if (!(this.groupNodeCount == 0)) {
@@ -1741,7 +1698,7 @@ public final class GapComposer extends InternalComposer {
         this.reader.skipToGroupEnd();
     }
 
-    @Override // androidx.compose.runtime.Composer
+    @Override
     @ComposeCompilerApi
     public Composer startRestartGroup(int i) {
         startReplaceGroup(i);
@@ -1749,66 +1706,87 @@ public final class GapComposer extends InternalComposer {
         return this;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:21:0x007d  */
-    /* JADX WARN: Removed duplicated region for block: B:27:? A[RETURN, SYNTHETIC] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
     private final void addRecomposeScope() {
-        Invalidation removeLocation;
-        RecomposeScopeImpl recomposeScopeImpl;
-        boolean z;
-        if (!getInserting()) {
-            removeLocation = GapComposerKt.removeLocation(this.invalidations, this.reader.getParent());
-            Object next = this.reader.next();
-            if (Intrinsics.areEqual(next, Composer.Companion.getEmpty())) {
-                CompositionImpl composition = getComposition();
-                Intrinsics.checkNotNull(composition, "null cannot be cast to non-null type androidx.compose.runtime.CompositionImpl");
-                recomposeScopeImpl = new RecomposeScopeImpl(composition);
-                updateValue(recomposeScopeImpl);
-            } else {
-                Intrinsics.checkNotNull(next, "null cannot be cast to non-null type androidx.compose.runtime.RecomposeScopeImpl");
-                recomposeScopeImpl = (RecomposeScopeImpl) next;
-            }
-            if (removeLocation == null) {
-                boolean forcedRecompose = recomposeScopeImpl.getForcedRecompose();
-                if (forcedRecompose) {
-                    recomposeScopeImpl.setForcedRecompose(false);
-                }
-                if (!forcedRecompose) {
-                    z = false;
-                    recomposeScopeImpl.setRequiresRecompose(z);
-                    Stack.m4462pushimpl(this.invalidateStack, recomposeScopeImpl);
-                    enterRecomposeScope(recomposeScopeImpl);
-                    if (recomposeScopeImpl.getPaused()) {
-                        return;
-                    }
-                    recomposeScopeImpl.setPaused(false);
-                    recomposeScopeImpl.setResuming(true);
-                    this.changeListWriter.startResumingScope(recomposeScopeImpl);
-                    if (this.reusing || !recomposeScopeImpl.getReusing()) {
-                        return;
-                    }
-                    this.reusing = true;
-                    this.reusingGroup = this.reader.getParent();
-                    recomposeScopeImpl.setResetReusing(true);
-                    return;
-                }
-            }
-            z = true;
-            recomposeScopeImpl.setRequiresRecompose(z);
-            Stack.m4462pushimpl(this.invalidateStack, recomposeScopeImpl);
-            enterRecomposeScope(recomposeScopeImpl);
-            if (recomposeScopeImpl.getPaused()) {
-            }
-        } else {
-            CompositionImpl composition2 = getComposition();
-            Intrinsics.checkNotNull(composition2, "null cannot be cast to non-null type androidx.compose.runtime.CompositionImpl");
-            RecomposeScopeImpl recomposeScopeImpl2 = new RecomposeScopeImpl(composition2);
-            Stack.m4462pushimpl(this.invalidateStack, recomposeScopeImpl2);
-            updateValue(recomposeScopeImpl2);
-            enterRecomposeScope(recomposeScopeImpl2);
-        }
+        /*
+            r4 = this;
+            boolean r0 = r4.getInserting()
+            java.lang.String r1 = "null cannot be cast to non-null type androidx.compose.runtime.CompositionImpl"
+            if (r0 == 0) goto L22
+            androidx.compose.runtime.RecomposeScopeImpl r0 = new androidx.compose.runtime.RecomposeScopeImpl
+            androidx.compose.runtime.CompositionImpl r2 = r4.getComposition()
+            kotlin.jvm.internal.Intrinsics.checkNotNull(r2, r1)
+            androidx.compose.runtime.RecomposeScopeOwner r2 = (androidx.compose.runtime.RecomposeScopeOwner) r2
+            r0.<init>(r2)
+            java.util.ArrayList<androidx.compose.runtime.RecomposeScopeImpl> r1 = r4.invalidateStack
+            androidx.compose.runtime.Stack.m4462pushimpl(r1, r0)
+            r4.updateValue(r0)
+            r4.enterRecomposeScope(r0)
+            return
+        L22:
+            java.util.List<androidx.compose.runtime.Invalidation> r0 = r4.invalidations
+            androidx.compose.runtime.composer.gapbuffer.SlotReader r2 = r4.reader
+            int r2 = r2.getParent()
+            androidx.compose.runtime.Invalidation r0 = androidx.compose.runtime.GapComposerKt.access$removeLocation(r0, r2)
+            androidx.compose.runtime.composer.gapbuffer.SlotReader r2 = r4.reader
+            java.lang.Object r2 = r2.next()
+            androidx.compose.runtime.Composer$Companion r3 = androidx.compose.runtime.Composer.Companion
+            java.lang.Object r3 = r3.getEmpty()
+            boolean r3 = kotlin.jvm.internal.Intrinsics.areEqual(r2, r3)
+            if (r3 == 0) goto L52
+            androidx.compose.runtime.RecomposeScopeImpl r2 = new androidx.compose.runtime.RecomposeScopeImpl
+            androidx.compose.runtime.CompositionImpl r3 = r4.getComposition()
+            kotlin.jvm.internal.Intrinsics.checkNotNull(r3, r1)
+            androidx.compose.runtime.RecomposeScopeOwner r3 = (androidx.compose.runtime.RecomposeScopeOwner) r3
+            r2.<init>(r3)
+            r4.updateValue(r2)
+            goto L59
+        L52:
+            java.lang.String r1 = "null cannot be cast to non-null type androidx.compose.runtime.RecomposeScopeImpl"
+            kotlin.jvm.internal.Intrinsics.checkNotNull(r2, r1)
+            androidx.compose.runtime.RecomposeScopeImpl r2 = (androidx.compose.runtime.RecomposeScopeImpl) r2
+        L59:
+            r1 = 0
+            r3 = 1
+            if (r0 != 0) goto L6b
+            boolean r0 = r2.getForcedRecompose()
+            if (r0 == 0) goto L66
+            r2.setForcedRecompose(r1)
+        L66:
+            if (r0 == 0) goto L69
+            goto L6b
+        L69:
+            r0 = r1
+            goto L6c
+        L6b:
+            r0 = r3
+        L6c:
+            r2.setRequiresRecompose(r0)
+            java.util.ArrayList<androidx.compose.runtime.RecomposeScopeImpl> r0 = r4.invalidateStack
+            androidx.compose.runtime.Stack.m4462pushimpl(r0, r2)
+            r4.enterRecomposeScope(r2)
+            boolean r0 = r2.getPaused()
+            if (r0 == 0) goto L9f
+            r2.setPaused(r1)
+            r2.setResuming(r3)
+            androidx.compose.runtime.composer.gapbuffer.changelist.ComposerChangeListWriter r0 = r4.changeListWriter
+            r0.startResumingScope(r2)
+            boolean r0 = r4.reusing
+            if (r0 != 0) goto L9f
+            boolean r0 = r2.getReusing()
+            if (r0 == 0) goto L9f
+            r4.reusing = r3
+            androidx.compose.runtime.composer.gapbuffer.SlotReader r0 = r4.reader
+            int r0 = r0.getParent()
+            r4.reusingGroup = r0
+            r2.setResetReusing(r3)
+        L9f:
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.runtime.GapComposer.addRecomposeScope():void");
     }
 
     private final void enterRecomposeScope(RecomposeScopeImpl recomposeScopeImpl) {
@@ -1819,7 +1797,7 @@ public final class GapComposer extends InternalComposer {
         }
     }
 
-    @Override // androidx.compose.runtime.Composer
+    @Override
     @ComposeCompilerApi
     public ScopeUpdateScope endRestartGroup() {
         GapAnchor anchor;
@@ -1870,69 +1848,116 @@ public final class GapComposer extends InternalComposer {
         return recomposeScopeImpl.end(this.compositionToken);
     }
 
-    @Override // androidx.compose.runtime.Composer
+    @Override
     public void insertMovableContent(MovableContent<?> movableContent, Object obj) {
         Intrinsics.checkNotNull(movableContent, "null cannot be cast to non-null type androidx.compose.runtime.MovableContent<kotlin.Any?>");
         invokeMovableContentLambda(movableContent, currentCompositionLocalScope(), obj, false);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:13:0x0036, code lost:
-        recordProviderUpdate(r14);
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private final void invokeMovableContentLambda(final MovableContent<Object> movableContent, PersistentCompositionLocalMap persistentCompositionLocalMap, final Object obj, boolean z) {
-        startMovableGroup(MovableContentKt.movableContentKey, movableContent);
-        updateSlot(obj);
-        long compositeKeyHashCode = getCompositeKeyHashCode();
-        try {
-            this.compositeKeyHashCode = 126665345L;
-            boolean z2 = false;
-            if (getInserting()) {
-                SlotWriter.markGroup$default(this.writer, 0, 1, null);
-            }
-            if (!getInserting() && !Intrinsics.areEqual(this.reader.getGroupAux(), persistentCompositionLocalMap)) {
-                z2 = true;
-            }
-            m4427startAzEfcrM(ComposerKt.compositionLocalMapKey, ComposerKt.getCompositionLocalMap(), GroupKind.Companion.m4536getGroup9udXigM(), persistentCompositionLocalMap);
-            this.providerCache = null;
-            if (getInserting() && !z) {
-                this.writerHasAProvider = true;
-                SlotWriter slotWriter = this.writer;
-                this.parentContext.insertMovableContent$runtime(new MovableContentStateReference(movableContent, obj, getComposition(), this.insertTable, slotWriter.anchor(slotWriter.parent(slotWriter.getParent())), CollectionsKt.emptyList(), currentCompositionLocalScope(), null));
-            } else {
-                boolean z3 = this.providersInvalid;
-                this.providersInvalid = z2;
-                Expect_jvmKt.invokeComposable(this, ComposableLambdaKt.composableLambdaInstance(-59194059, true, new Function2() { // from class: androidx.compose.runtime.GapComposer$$ExternalSyntheticLambda3
-                    @Override // kotlin.jvm.functions.Function2
-                    public final Object invoke(Object obj2, Object obj3) {
-                        return GapComposer.invokeMovableContentLambda$lambda$0(MovableContent.this, obj, (Composer) obj2, ((Integer) obj3).intValue());
-                    }
-                }));
-                this.providersInvalid = z3;
-            }
-        } catch (Throwable th) {
-            try {
-                throw ComposeStackTraceKt.attachComposeStackTrace(th, new Function0() { // from class: androidx.compose.runtime.GapComposer$$ExternalSyntheticLambda4
-                    @Override // kotlin.jvm.functions.Function0
-                    public final Object invoke() {
-                        ComposeStackTrace currentStackTrace;
-                        currentStackTrace = GapComposer.this.currentStackTrace();
-                        return currentStackTrace;
-                    }
-                });
-            } finally {
-                endGroup();
-                this.providerCache = null;
-                this.compositeKeyHashCode = compositeKeyHashCode;
-                endMovableGroup();
-            }
-        }
+    private final void invokeMovableContentLambda(final androidx.compose.runtime.MovableContent<java.lang.Object> r13, androidx.compose.runtime.PersistentCompositionLocalMap r14, final java.lang.Object r15, boolean r16) {
+        /*
+            r12 = this;
+            r0 = 126665345(0x78cc281, float:2.1179178E-34)
+            r12.startMovableGroup(r0, r13)
+            r12.updateSlot(r15)
+            long r9 = r12.getCompositeKeyHashCode()
+            r0 = 126665345(0x78cc281, double:6.25809955E-316)
+            r11 = 0
+            r12.compositeKeyHashCode = r0     // Catch: java.lang.Throwable -> Lac
+            boolean r0 = r12.getInserting()     // Catch: java.lang.Throwable -> Lac
+            r1 = 0
+            r3 = 1
+            if (r0 == 0) goto L20
+            androidx.compose.runtime.composer.gapbuffer.SlotWriter r0 = r12.writer     // Catch: java.lang.Throwable -> Lac
+            androidx.compose.runtime.composer.gapbuffer.SlotWriter.markGroup$default(r0, r1, r3, r11)     // Catch: java.lang.Throwable -> Lac
+        L20:
+            boolean r0 = r12.getInserting()     // Catch: java.lang.Throwable -> Lac
+            if (r0 == 0) goto L27
+            goto L34
+        L27:
+            androidx.compose.runtime.composer.gapbuffer.SlotReader r0 = r12.reader     // Catch: java.lang.Throwable -> Lac
+            java.lang.Object r0 = r0.getGroupAux()     // Catch: java.lang.Throwable -> Lac
+            boolean r0 = kotlin.jvm.internal.Intrinsics.areEqual(r0, r14)     // Catch: java.lang.Throwable -> Lac
+            if (r0 != 0) goto L34
+            r1 = r3
+        L34:
+            if (r1 == 0) goto L39
+            r12.recordProviderUpdate(r14)     // Catch: java.lang.Throwable -> Lac
+        L39:
+            java.lang.Object r0 = androidx.compose.runtime.ComposerKt.getCompositionLocalMap()     // Catch: java.lang.Throwable -> Lac
+            androidx.compose.runtime.composer.GroupKind$Companion r4 = androidx.compose.runtime.composer.GroupKind.Companion     // Catch: java.lang.Throwable -> Lac
+            int r4 = r4.m4536getGroup9udXigM()     // Catch: java.lang.Throwable -> Lac
+            r5 = 202(0xca, float:2.83E-43)
+            r12.m4427startAzEfcrM(r5, r0, r4, r14)     // Catch: java.lang.Throwable -> Lac
+            r12.providerCache = r11     // Catch: java.lang.Throwable -> Lac
+            boolean r14 = r12.getInserting()     // Catch: java.lang.Throwable -> Lac
+            if (r14 == 0) goto L87
+            if (r16 != 0) goto L87
+            r12.writerHasAProvider = r3     // Catch: java.lang.Throwable -> Lac
+            androidx.compose.runtime.composer.gapbuffer.SlotWriter r14 = r12.writer     // Catch: java.lang.Throwable -> Lac
+            int r0 = r14.getParent()     // Catch: java.lang.Throwable -> Lac
+            int r0 = r14.parent(r0)     // Catch: java.lang.Throwable -> Lac
+            androidx.compose.runtime.composer.gapbuffer.GapAnchor r14 = r14.anchor(r0)     // Catch: java.lang.Throwable -> Lac
+            androidx.compose.runtime.MovableContentStateReference r0 = new androidx.compose.runtime.MovableContentStateReference     // Catch: java.lang.Throwable -> Lac
+            androidx.compose.runtime.CompositionImpl r1 = r12.getComposition()     // Catch: java.lang.Throwable -> Lac
+            r3 = r1
+            androidx.compose.runtime.ControlledComposition r3 = (androidx.compose.runtime.ControlledComposition) r3     // Catch: java.lang.Throwable -> Lac
+            androidx.compose.runtime.composer.gapbuffer.SlotTable r1 = r12.insertTable     // Catch: java.lang.Throwable -> Lac
+            r4 = r1
+            androidx.compose.runtime.SlotStorage r4 = (androidx.compose.runtime.SlotStorage) r4     // Catch: java.lang.Throwable -> Lac
+            r5 = r14
+            androidx.compose.runtime.Anchor r5 = (androidx.compose.runtime.Anchor) r5     // Catch: java.lang.Throwable -> Lac
+            java.util.List r6 = kotlin.collections.CollectionsKt.emptyList()     // Catch: java.lang.Throwable -> Lac
+            androidx.compose.runtime.PersistentCompositionLocalMap r7 = r12.currentCompositionLocalScope()     // Catch: java.lang.Throwable -> Lac
+            r8 = 0
+            r1 = r13
+            r2 = r15
+            r0.<init>(r1, r2, r3, r4, r5, r6, r7, r8)     // Catch: java.lang.Throwable -> Lac
+            androidx.compose.runtime.CompositionContext r13 = r12.parentContext     // Catch: java.lang.Throwable -> Lac
+            r13.insertMovableContent$runtime(r0)     // Catch: java.lang.Throwable -> Lac
+            goto La1
+        L87:
+            boolean r0 = r12.providersInvalid     // Catch: java.lang.Throwable -> Lac
+            r12.providersInvalid = r1     // Catch: java.lang.Throwable -> Lac
+            r1 = r12
+            androidx.compose.runtime.Composer r1 = (androidx.compose.runtime.Composer) r1     // Catch: java.lang.Throwable -> Lac
+            androidx.compose.runtime.GapComposer$$ExternalSyntheticLambda3 r4 = new androidx.compose.runtime.GapComposer$$ExternalSyntheticLambda3     // Catch: java.lang.Throwable -> Lac
+            r4.<init>()     // Catch: java.lang.Throwable -> Lac
+            r13 = -59194059(0xfffffffffc78c535, float:-5.1667578E36)
+            androidx.compose.runtime.internal.ComposableLambda r13 = androidx.compose.runtime.internal.ComposableLambdaKt.composableLambdaInstance(r13, r3, r4)     // Catch: java.lang.Throwable -> Lac
+            kotlin.jvm.functions.Function2 r13 = (kotlin.jvm.functions.Function2) r13     // Catch: java.lang.Throwable -> Lac
+            androidx.compose.runtime.internal.Expect_jvmKt.invokeComposable(r1, r13)     // Catch: java.lang.Throwable -> Lac
+            r12.providersInvalid = r0     // Catch: java.lang.Throwable -> Lac
+        La1:
+            r12.endGroup()
+            r12.providerCache = r11
+            r12.compositeKeyHashCode = r9
+            r12.endMovableGroup()
+            return
+        Lac:
+            r0 = move-exception
+            r13 = r0
+            androidx.compose.runtime.GapComposer$$ExternalSyntheticLambda4 r14 = new androidx.compose.runtime.GapComposer$$ExternalSyntheticLambda4     // Catch: java.lang.Throwable -> Lb8
+            r14.<init>()     // Catch: java.lang.Throwable -> Lb8
+            java.lang.Throwable r13 = androidx.compose.runtime.tooling.ComposeStackTraceKt.attachComposeStackTrace(r13, r14)     // Catch: java.lang.Throwable -> Lb8
+            throw r13     // Catch: java.lang.Throwable -> Lb8
+        Lb8:
+            r0 = move-exception
+            r13 = r0
+            r12.endGroup()
+            r12.providerCache = r11
+            r12.compositeKeyHashCode = r9
+            r12.endMovableGroup()
+            throw r13
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.runtime.GapComposer.invokeMovableContentLambda(androidx.compose.runtime.MovableContent, androidx.compose.runtime.PersistentCompositionLocalMap, java.lang.Object, boolean):void");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invokeMovableContentLambda$lambda$0(MovableContent movableContent, Object obj, Composer composer, int i) {
+    static final Unit invokeMovableContentLambda$lambda$0(MovableContent movableContent, Object obj, Composer composer, int i) {
         ComposerKt.sourceInformation(composer, "C2265@91036L18:GapComposer.kt#9igjgp");
         if (composer.shouldExecute((i & 3) != 2, i & 1)) {
             if (ComposerKt.isTraceInProgress()) {
@@ -1948,7 +1973,7 @@ public final class GapComposer extends InternalComposer {
         return Unit.INSTANCE;
     }
 
-    @Override // androidx.compose.runtime.Composer
+    @Override
     public void insertMovableContentReferences(List<Pair<MovableContentStateReference, MovableContentStateReference>> list) {
         Object beginSection = Trace.INSTANCE.beginSection("Compose:insertMovableContent");
         try {
@@ -2002,8 +2027,8 @@ public final class GapComposer extends InternalComposer {
                         openReader.reposition(anchorIndex);
                         this.changeListWriter.moveReaderToAbsolute(anchorIndex);
                         final ChangeList changeList5 = new ChangeList();
-                        recomposeMovableContent$default(this, null, null, null, null, new Function0() { // from class: androidx.compose.runtime.GapComposer$$ExternalSyntheticLambda1
-                            @Override // kotlin.jvm.functions.Function0
+                        recomposeMovableContent$default(this, null, null, null, null, new Function0() {
+                            @Override
                             public final Object invoke() {
                                 Unit insertMovableContentGuarded$lambda$0$0$0$0;
                                 insertMovableContentGuarded$lambda$0$0$0$0 = GapComposer.insertMovableContentGuarded$lambda$0$0$0$0(GapComposer.this, changeList5, openReader, component1);
@@ -2063,8 +2088,8 @@ public final class GapComposer extends InternalComposer {
                                                 changeList2 = changeList4;
                                                 changeList3 = changeList7;
                                                 try {
-                                                    recomposeMovableContent(component2.getComposition$runtime(), component1.getComposition$runtime(), Integer.valueOf(slotReader.getCurrentGroup()), component2.getInvalidations$runtime(), new Function0() { // from class: androidx.compose.runtime.GapComposer$$ExternalSyntheticLambda2
-                                                        @Override // kotlin.jvm.functions.Function0
+                                                    recomposeMovableContent(component2.getComposition$runtime(), component1.getComposition$runtime(), Integer.valueOf(slotReader.getCurrentGroup()), component2.getInvalidations$runtime(), new Function0() {
+                                                        @Override
                                                         public final Object invoke() {
                                                             Unit insertMovableContentGuarded$lambda$0$0$1$0$0$0$0;
                                                             insertMovableContentGuarded$lambda$0$0$1$0$0$0$0 = GapComposer.insertMovableContentGuarded$lambda$0$0$1$0$0$0$0(GapComposer.this, component1);
@@ -2174,7 +2199,6 @@ public final class GapComposer extends InternalComposer {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit insertMovableContentGuarded$lambda$0$0$0$0(GapComposer gapComposer, ChangeList changeList, SlotReader slotReader, MovableContentStateReference movableContentStateReference) {
         ComposerChangeListWriter composerChangeListWriter = gapComposer.changeListWriter;
         ChangeList changeList2 = composerChangeListWriter.getChangeList();
@@ -2203,7 +2227,6 @@ public final class GapComposer extends InternalComposer {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit insertMovableContentGuarded$lambda$0$0$1$0$0$0$0(GapComposer gapComposer, MovableContentStateReference movableContentStateReference) {
         gapComposer.invokeMovableContentLambda(movableContentStateReference.getContent$runtime(), movableContentStateReference.getLocals$runtime(), movableContentStateReference.getParameter$runtime(), true);
         return Unit.INSTANCE;
@@ -2225,8 +2248,7 @@ public final class GapComposer extends InternalComposer {
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    static /* synthetic */ Object recomposeMovableContent$default(GapComposer gapComposer, ControlledComposition controlledComposition, ControlledComposition controlledComposition2, Integer num, List list, Function0 function0, int i, Object obj) {
+    static Object recomposeMovableContent$default(GapComposer gapComposer, ControlledComposition controlledComposition, ControlledComposition controlledComposition2, Integer num, List list, Function0 function0, int i, Object obj) {
         if ((i & 1) != 0) {
             controlledComposition = null;
         }
@@ -2242,42 +2264,64 @@ public final class GapComposer extends InternalComposer {
         return gapComposer.recomposeMovableContent(controlledComposition, controlledComposition2, num, list, function0);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:15:0x0040, code lost:
-        if (r7 == null) goto L22;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private final <R> R recomposeMovableContent(ControlledComposition controlledComposition, ControlledComposition controlledComposition2, Integer num, List<? extends Pair<RecomposeScopeImpl, ? extends Object>> list, Function0<? extends R> function0) {
-        R invoke;
-        boolean isComposing$runtime = isComposing$runtime();
-        int i = this.nodeIndex;
-        try {
-            this.isComposing = true;
-            this.nodeIndex = 0;
-            int size = list.size();
-            for (int i2 = 0; i2 < size; i2++) {
-                Pair<RecomposeScopeImpl, ? extends Object> pair = list.get(i2);
-                RecomposeScopeImpl component1 = pair.component1();
-                Object component2 = pair.component2();
-                if (component2 != null) {
-                    tryImminentInvalidation$runtime(component1, component2);
-                } else {
-                    tryImminentInvalidation$runtime(component1, null);
-                }
-            }
-            if (controlledComposition != null) {
-                invoke = (R) controlledComposition.delegateInvalidations(controlledComposition2, num != null ? num.intValue() : -1, function0);
-            }
-            invoke = function0.invoke();
-            return invoke;
-        } finally {
-            this.isComposing = isComposing$runtime;
-            this.nodeIndex = i;
-        }
+    private final <R> R recomposeMovableContent(androidx.compose.runtime.ControlledComposition r7, androidx.compose.runtime.ControlledComposition r8, java.lang.Integer r9, java.util.List<? extends kotlin.Pair<androidx.compose.runtime.RecomposeScopeImpl, ? extends java.lang.Object>> r10, kotlin.jvm.functions.Function0<? extends R> r11) {
+        /*
+            r6 = this;
+            boolean r0 = r6.isComposing$runtime()
+            int r1 = r6.nodeIndex
+            r2 = 1
+            r6.isComposing = r2     // Catch: java.lang.Throwable -> L4b
+            r2 = 0
+            r6.nodeIndex = r2     // Catch: java.lang.Throwable -> L4b
+            r3 = r10
+            java.util.Collection r3 = (java.util.Collection) r3     // Catch: java.lang.Throwable -> L4b
+            int r3 = r3.size()     // Catch: java.lang.Throwable -> L4b
+        L13:
+            if (r2 >= r3) goto L32
+            java.lang.Object r4 = r10.get(r2)     // Catch: java.lang.Throwable -> L4b
+            kotlin.Pair r4 = (kotlin.Pair) r4     // Catch: java.lang.Throwable -> L4b
+            java.lang.Object r5 = r4.component1()     // Catch: java.lang.Throwable -> L4b
+            androidx.compose.runtime.RecomposeScopeImpl r5 = (androidx.compose.runtime.RecomposeScopeImpl) r5     // Catch: java.lang.Throwable -> L4b
+            java.lang.Object r4 = r4.component2()     // Catch: java.lang.Throwable -> L4b
+            if (r4 == 0) goto L2b
+            r6.tryImminentInvalidation$runtime(r5, r4)     // Catch: java.lang.Throwable -> L4b
+            goto L2f
+        L2b:
+            r4 = 0
+            r6.tryImminentInvalidation$runtime(r5, r4)     // Catch: java.lang.Throwable -> L4b
+        L2f:
+            int r2 = r2 + 1
+            goto L13
+        L32:
+            if (r7 == 0) goto L42
+            if (r9 == 0) goto L3b
+            int r9 = r9.intValue()     // Catch: java.lang.Throwable -> L4b
+            goto L3c
+        L3b:
+            r9 = -1
+        L3c:
+            java.lang.Object r7 = r7.delegateInvalidations(r8, r9, r11)     // Catch: java.lang.Throwable -> L4b
+            if (r7 != 0) goto L46
+        L42:
+            java.lang.Object r7 = r11.invoke()     // Catch: java.lang.Throwable -> L4b
+        L46:
+            r6.isComposing = r0
+            r6.nodeIndex = r1
+            return r7
+        L4b:
+            r7 = move-exception
+            r6.isComposing = r0
+            r6.nodeIndex = r1
+            throw r7
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.runtime.GapComposer.recomposeMovableContent(androidx.compose.runtime.ControlledComposition, androidx.compose.runtime.ControlledComposition, java.lang.Integer, java.util.List, kotlin.jvm.functions.Function0):java.lang.Object");
     }
 
-    @Override // androidx.compose.runtime.Composer
+    @Override
     @ComposeCompilerApi
     public void sourceInformation(String str) {
         if (getInserting() && getSourceMarkersEnabled$runtime()) {
@@ -2285,7 +2329,7 @@ public final class GapComposer extends InternalComposer {
         }
     }
 
-    @Override // androidx.compose.runtime.Composer
+    @Override
     @ComposeCompilerApi
     public void sourceInformationMarkerStart(int i, String str) {
         if (getInserting() && getSourceMarkersEnabled$runtime()) {
@@ -2293,7 +2337,7 @@ public final class GapComposer extends InternalComposer {
         }
     }
 
-    @Override // androidx.compose.runtime.Composer
+    @Override
     @ComposeCompilerApi
     public void sourceInformationMarkerEnd() {
         if (getInserting() && getSourceMarkersEnabled$runtime()) {
@@ -2301,16 +2345,16 @@ public final class GapComposer extends InternalComposer {
         }
     }
 
-    @Override // androidx.compose.runtime.Composer
+    @Override
     public void disableSourceInformation() {
         setSourceMarkersEnabled$runtime(false);
     }
 
-    @Override // androidx.compose.runtime.InternalComposer
+    @Override
     public ComposeStackTrace stackTraceForValue$runtime(final Object obj) {
         List emptyList;
-        ObjectLocation findLocation = ComposeStackTraceBuilderKt.findLocation(this.slotTable, new Function1() { // from class: androidx.compose.runtime.GapComposer$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        ObjectLocation findLocation = ComposeStackTraceBuilderKt.findLocation(this.slotTable, new Function1() {
+            @Override
             public final Object invoke(Object obj2) {
                 return Boolean.valueOf(GapComposer.stackTraceForValue$lambda$0(obj, obj2));
             }
@@ -2321,8 +2365,7 @@ public final class GapComposer extends InternalComposer {
         return new ComposeStackTrace(emptyList, getSourceMarkersEnabled$runtime());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean stackTraceForValue$lambda$0(Object obj, Object obj2) {
+    static final boolean stackTraceForValue$lambda$0(Object obj, Object obj2) {
         if (obj2 != obj) {
             RememberObserverHolder rememberObserverHolder = obj2 instanceof RememberObserverHolder ? (RememberObserverHolder) obj2 : null;
             return (rememberObserverHolder != null ? rememberObserverHolder.getWrapped() : null) == obj;
@@ -2330,7 +2373,6 @@ public final class GapComposer extends InternalComposer {
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final ComposeStackTrace currentStackTrace() {
         if (this.parentContext.getStackTraceEnabled$runtime()) {
             List createListBuilder = CollectionsKt.createListBuilder();
@@ -2351,7 +2393,7 @@ public final class GapComposer extends InternalComposer {
         }
     }
 
-    @Override // androidx.compose.runtime.InternalComposer
+    @Override
     public List<ComposeStackTraceFrame> parentStackTrace$runtime() {
         Composition composition$runtime = this.parentContext.getComposition$runtime();
         CompositionImpl compositionImpl = composition$runtime instanceof CompositionImpl ? (CompositionImpl) composition$runtime : null;
@@ -2373,8 +2415,7 @@ public final class GapComposer extends InternalComposer {
         }
     }
 
-    @Override // androidx.compose.runtime.InternalComposer
-    /* renamed from: composeContent--ZbOJvo$runtime  reason: not valid java name */
+    @Override
     public void mo4428composeContentZbOJvo$runtime(MutableScatterMap<Object, Object> mutableScatterMap, Function2<? super Composer, ? super Integer, Unit> function2, ShouldPauseCallback shouldPauseCallback) {
         if (!this.changes.isEmpty()) {
             ComposerKt.composeImmediateRuntimeError("Expected applyChanges() to have been called");
@@ -2387,7 +2428,7 @@ public final class GapComposer extends InternalComposer {
         }
     }
 
-    @Override // androidx.compose.runtime.InternalComposer
+    @Override
     public void prepareCompose$runtime(Function0<Unit> function0) {
         if (isComposing$runtime()) {
             ComposerKt.composeImmediateRuntimeError("Preparing a composition while composing is not supported");
@@ -2400,8 +2441,7 @@ public final class GapComposer extends InternalComposer {
         }
     }
 
-    @Override // androidx.compose.runtime.InternalComposer
-    /* renamed from: recompose-aFTiNEg$runtime  reason: not valid java name */
+    @Override
     public boolean mo4429recomposeaFTiNEg$runtime(MutableScatterMap<Object, Object> mutableScatterMap, ShouldPauseCallback shouldPauseCallback) {
         if (!this.changes.isEmpty()) {
             ComposerKt.composeImmediateRuntimeError("Expected applyChanges() to have been called");
@@ -2420,8 +2460,7 @@ public final class GapComposer extends InternalComposer {
         return false;
     }
 
-    @Override // androidx.compose.runtime.InternalComposer
-    /* renamed from: updateComposerInvalidations-RY85e9Y$runtime  reason: not valid java name */
+    @Override
     public void mo4430updateComposerInvalidationsRY85e9Y$runtime(MutableScatterMap<Object, Object> mutableScatterMap) {
         Comparator comparator;
         GapAnchor asGapAnchor;
@@ -2482,7 +2521,6 @@ public final class GapComposer extends InternalComposer {
         CollectionsKt.sortWith(list2, comparator);
     }
 
-    /* renamed from: doCompose-aFTiNEg  reason: not valid java name */
     private final void m4426doComposeaFTiNEg(MutableScatterMap<Object, Object> mutableScatterMap, Function2<? super Composer, ? super Integer, Unit> function2) {
         if (isComposing$runtime()) {
             ComposerKt.composeImmediateRuntimeError("Reentrant composition is not supported");
@@ -2761,19 +2799,17 @@ public final class GapComposer extends InternalComposer {
         clearUpdatedNodeCounts();
     }
 
-    @Override // androidx.compose.runtime.InternalComposer
+    @Override
     public void verifyConsistent$runtime() {
         this.insertTable.verifyWellFormed();
     }
 
-    /* compiled from: GapComposer.kt */
     @Metadata(d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u0002\n\u0002\b\u0003\b\u0001\u0018\u00002\u00020\u0001B\u0013\u0012\n\u0010\u0002\u001a\u00060\u0003R\u00020\u0004¢\u0006\u0004\b\u0005\u0010\u0006J\b\u0010\t\u001a\u00020\nH\u0016J\b\u0010\u000b\u001a\u00020\nH\u0016J\b\u0010\f\u001a\u00020\nH\u0016R\u0015\u0010\u0002\u001a\u00060\u0003R\u00020\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\b¨\u0006\r"}, d2 = {"Landroidx/compose/runtime/GapComposer$CompositionContextHolder;", "Landroidx/compose/runtime/RememberObserver;", "ref", "Landroidx/compose/runtime/GapComposer$CompositionContextImpl;", "Landroidx/compose/runtime/GapComposer;", "<init>", "(Landroidx/compose/runtime/GapComposer$CompositionContextImpl;)V", "getRef", "()Landroidx/compose/runtime/GapComposer$CompositionContextImpl;", "onRemembered", "", "onAbandoned", "onForgotten", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public static final class CompositionContextHolder implements RememberObserver {
         public static final int $stable = 8;
         private final CompositionContextImpl ref;
 
-        @Override // androidx.compose.runtime.RememberObserver
+        @Override
         public void onRemembered() {
         }
 
@@ -2785,20 +2821,18 @@ public final class GapComposer extends InternalComposer {
             return this.ref;
         }
 
-        @Override // androidx.compose.runtime.RememberObserver
+        @Override
         public void onAbandoned() {
             this.ref.dispose();
         }
 
-        @Override // androidx.compose.runtime.RememberObserver
+        @Override
         public void onForgotten() {
             this.ref.dispose();
         }
     }
 
-    /* compiled from: GapComposer.kt */
     @Metadata(d1 = {"\u0000®\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0010#\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0018\u0002\n\u0002\b\u0012\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0080\u0004\u0018\u00002\u00020\u0001B-\u0012\n\u0010\u0002\u001a\u00060\u0003j\u0002`\u0004\u0012\u0006\u0010\u0005\u001a\u00020\u0006\u0012\u0006\u0010\u0007\u001a\u00020\u0006\u0012\b\u0010\b\u001a\u0004\u0018\u00010\t¢\u0006\u0004\b\n\u0010\u000bJ\u0006\u0010$\u001a\u00020%J\u0015\u0010&\u001a\u00020%2\u0006\u0010'\u001a\u00020(H\u0010¢\u0006\u0002\b)J\u0015\u0010*\u001a\u00020%2\u0006\u0010'\u001a\u00020(H\u0010¢\u0006\u0002\b+J\u0015\u0010,\u001a\u00020%2\u0006\u0010-\u001a\u00020.H\u0010¢\u0006\u0002\b/J\u0015\u00100\u001a\u00020%2\u0006\u0010-\u001a\u00020.H\u0010¢\u0006\u0002\b1J\u0015\u00102\u001a\u00020%2\u0006\u00103\u001a\u000204H\u0010¢\u0006\u0002\b5J*\u0010:\u001a\u00020%2\u0006\u0010-\u001a\u00020.2\u0011\u0010;\u001a\r\u0012\u0004\u0012\u00020%0<¢\u0006\u0002\b=H\u0011¢\u0006\u0004\b>\u0010?J8\u0010@\u001a\b\u0012\u0004\u0012\u0002040A2\u0006\u0010-\u001a\u00020.2\u0006\u0010B\u001a\u00020C2\u0011\u0010;\u001a\r\u0012\u0004\u0012\u00020%0<¢\u0006\u0002\b=H\u0011¢\u0006\u0004\bD\u0010EJ1\u0010F\u001a\b\u0012\u0004\u0012\u0002040A2\u0006\u0010-\u001a\u00020.2\u0006\u0010B\u001a\u00020C2\f\u0010G\u001a\b\u0012\u0004\u0012\u0002040AH\u0010¢\u0006\u0002\bHJ\u0015\u0010I\u001a\u00020%2\u0006\u0010-\u001a\u00020.H\u0010¢\u0006\u0002\bJJ\u0015\u0010K\u001a\u00020%2\u0006\u00103\u001a\u000204H\u0010¢\u0006\u0002\bLJ\r\u0010P\u001a\u00020NH\u0010¢\u0006\u0002\bVJ\u000e\u0010W\u001a\u00020%2\u0006\u00103\u001a\u00020NJ\u001b\u0010X\u001a\u00020%2\f\u0010Y\u001a\b\u0012\u0004\u0012\u00020\u00160\u0015H\u0010¢\u0006\u0002\bZJ\r\u0010[\u001a\u00020%H\u0010¢\u0006\u0002\b\\J\r\u0010]\u001a\u00020%H\u0010¢\u0006\u0002\b^J\u0015\u0010_\u001a\u00020%2\u0006\u0010`\u001a\u00020aH\u0010¢\u0006\u0002\bbJ\u0015\u0010c\u001a\u00020%2\u0006\u0010`\u001a\u00020aH\u0010¢\u0006\u0002\bdJ\u0017\u0010e\u001a\u0004\u0018\u00010f2\u0006\u0010`\u001a\u00020aH\u0010¢\u0006\u0002\bgJ)\u0010h\u001a\u00020%2\u0006\u0010`\u001a\u00020a2\u0006\u0010i\u001a\u00020f2\n\u0010j\u001a\u0006\u0012\u0002\b\u00030kH\u0010¢\u0006\u0002\blJ\u0015\u0010m\u001a\u00020%2\u0006\u0010-\u001a\u00020.H\u0010¢\u0006\u0002\bnJ\u0016\u0010r\u001a\u00020s2\f\u0010t\u001a\b\u0012\u0004\u0012\u00020%0<H\u0016R\u001a\u0010\u0002\u001a\u00060\u0003j\u0002`\u0004X\u0090\u0004¢\u0006\n\n\u0002\u0010\u000e\u001a\u0004\b\f\u0010\rR\u0014\u0010\u0005\u001a\u00020\u0006X\u0090\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010R\u0014\u0010\u0007\u001a\u00020\u0006X\u0090\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0010R\u0016\u0010\b\u001a\u0004\u0018\u00010\tX\u0090\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0012\u0010\u0013R(\u0010\u0014\u001a\u0010\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00160\u0015\u0018\u00010\u0015X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0017\u0010\u0018\"\u0004\b\u0019\u0010\u001aR\u0017\u0010\u001b\u001a\b\u0012\u0004\u0012\u00020\u001d0\u001c¢\u0006\b\n\u0000\u001a\u0004\b\u001e\u0010\u001fR\u0014\u0010 \u001a\u00020\u00068PX\u0090\u0004¢\u0006\u0006\u001a\u0004\b!\u0010\u0010R\u0014\u0010\"\u001a\u00020\u00068PX\u0090\u0004¢\u0006\u0006\u001a\u0004\b#\u0010\u0010R\u0014\u00106\u001a\u0002078VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b8\u00109R+\u0010O\u001a\u00020N2\u0006\u0010M\u001a\u00020N8B@BX\u0082\u008e\u0002¢\u0006\u0012\n\u0004\bT\u0010U\u001a\u0004\bP\u0010Q\"\u0004\bR\u0010SR\u0014\u0010-\u001a\u00020o8PX\u0090\u0004¢\u0006\u0006\u001a\u0004\bp\u0010q¨\u0006u"}, d2 = {"Landroidx/compose/runtime/GapComposer$CompositionContextImpl;", "Landroidx/compose/runtime/CompositionContext;", "compositeKeyHashCode", "", "Landroidx/compose/runtime/CompositeKeyHashCode;", "collectingParameterInformation", "", "collectingSourceInformation", "observerHolder", "Landroidx/compose/runtime/CompositionObserverHolder;", "<init>", "(Landroidx/compose/runtime/GapComposer;JZZLandroidx/compose/runtime/CompositionObserverHolder;)V", "getCompositeKeyHashCode$runtime", "()J", "J", "getCollectingParameterInformation$runtime", "()Z", "getCollectingSourceInformation$runtime", "getObserverHolder$runtime", "()Landroidx/compose/runtime/CompositionObserverHolder;", "inspectionTables", "", "Landroidx/compose/runtime/tooling/CompositionData;", "getInspectionTables", "()Ljava/util/Set;", "setInspectionTables", "(Ljava/util/Set;)V", "composers", "Landroidx/collection/MutableScatterSet;", "Landroidx/compose/runtime/GapComposer;", "getComposers", "()Landroidx/collection/MutableScatterSet;", "collectingCallByInformation", "getCollectingCallByInformation$runtime", "stackTraceEnabled", "getStackTraceEnabled$runtime", "dispose", "", "registerComposer", "composer", "Landroidx/compose/runtime/Composer;", "registerComposer$runtime", "unregisterComposer", "unregisterComposer$runtime", "registerComposition", "composition", "Landroidx/compose/runtime/ControlledComposition;", "registerComposition$runtime", "unregisterComposition", "unregisterComposition$runtime", "reportPausedScope", "scope", "Landroidx/compose/runtime/RecomposeScopeImpl;", "reportPausedScope$runtime", "effectCoroutineContext", "Lkotlin/coroutines/CoroutineContext;", "getEffectCoroutineContext", "()Lkotlin/coroutines/CoroutineContext;", "composeInitial", FirebaseAnalytics.Param.CONTENT, "Lkotlin/Function0;", "Landroidx/compose/runtime/Composable;", "composeInitial$runtime", "(Landroidx/compose/runtime/ControlledComposition;Lkotlin/jvm/functions/Function2;)V", "composeInitialPaused", "Landroidx/collection/ScatterSet;", "shouldPause", "Landroidx/compose/runtime/ShouldPauseCallback;", "composeInitialPaused$runtime", "(Landroidx/compose/runtime/ControlledComposition;Landroidx/compose/runtime/ShouldPauseCallback;Lkotlin/jvm/functions/Function2;)Landroidx/collection/ScatterSet;", "recomposePaused", "invalidScopes", "recomposePaused$runtime", "invalidate", "invalidate$runtime", "invalidateScope", "invalidateScope$runtime", "<set-?>", "Landroidx/compose/runtime/PersistentCompositionLocalMap;", "compositionLocalScope", "getCompositionLocalScope", "()Landroidx/compose/runtime/PersistentCompositionLocalMap;", "setCompositionLocalScope", "(Landroidx/compose/runtime/PersistentCompositionLocalMap;)V", "compositionLocalScope$delegate", "Landroidx/compose/runtime/MutableState;", "getCompositionLocalScope$runtime", "updateCompositionLocalScope", "recordInspectionTable", "table", "recordInspectionTable$runtime", "startComposing", "startComposing$runtime", "doneComposing", "doneComposing$runtime", "insertMovableContent", TypedValues.Custom.S_REFERENCE, "Landroidx/compose/runtime/MovableContentStateReference;", "insertMovableContent$runtime", "deletedMovableContent", "deletedMovableContent$runtime", "movableContentStateResolve", "Landroidx/compose/runtime/MovableContentState;", "movableContentStateResolve$runtime", "movableContentStateReleased", "data", "applier", "Landroidx/compose/runtime/Applier;", "movableContentStateReleased$runtime", "reportRemovedComposition", "reportRemovedComposition$runtime", "Landroidx/compose/runtime/Composition;", "getComposition$runtime", "()Landroidx/compose/runtime/Composition;", "scheduleFrameEndCallback", "Landroidx/compose/runtime/CancellationHandle;", "action", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public final class CompositionContextImpl extends CompositionContext {
         private final boolean collectingParameterInformation;
         private final boolean collectingSourceInformation;
@@ -2815,22 +2849,22 @@ public final class GapComposer extends InternalComposer {
             this.observerHolder = compositionObserverHolder;
         }
 
-        @Override // androidx.compose.runtime.CompositionContext
+        @Override
         public long getCompositeKeyHashCode$runtime() {
             return this.compositeKeyHashCode;
         }
 
-        @Override // androidx.compose.runtime.CompositionContext
+        @Override
         public boolean getCollectingParameterInformation$runtime() {
             return this.collectingParameterInformation;
         }
 
-        @Override // androidx.compose.runtime.CompositionContext
+        @Override
         public boolean getCollectingSourceInformation$runtime() {
             return this.collectingSourceInformation;
         }
 
-        @Override // androidx.compose.runtime.CompositionContext
+        @Override
         public CompositionObserverHolder getObserverHolder$runtime() {
             return this.observerHolder;
         }
@@ -2847,12 +2881,12 @@ public final class GapComposer extends InternalComposer {
             return this.composers;
         }
 
-        @Override // androidx.compose.runtime.CompositionContext
+        @Override
         public boolean getCollectingCallByInformation$runtime() {
             return GapComposer.this.parentContext.getCollectingCallByInformation$runtime();
         }
 
-        @Override // androidx.compose.runtime.CompositionContext
+        @Override
         public boolean getStackTraceEnabled$runtime() {
             return GapComposer.this.parentContext.getStackTraceEnabled$runtime();
         }
@@ -2895,14 +2929,14 @@ public final class GapComposer extends InternalComposer {
             }
         }
 
-        @Override // androidx.compose.runtime.CompositionContext
+        @Override
         public void registerComposer$runtime(Composer composer) {
             Intrinsics.checkNotNull(composer, "null cannot be cast to non-null type androidx.compose.runtime.GapComposer");
             super.registerComposer$runtime((GapComposer) composer);
             this.composers.add(composer);
         }
 
-        @Override // androidx.compose.runtime.CompositionContext
+        @Override
         public void unregisterComposer$runtime(Composer composer) {
             Set<Set<CompositionData>> set = this.inspectionTables;
             if (set != null) {
@@ -2917,48 +2951,48 @@ public final class GapComposer extends InternalComposer {
             }
         }
 
-        @Override // androidx.compose.runtime.CompositionContext
+        @Override
         public void registerComposition$runtime(ControlledComposition controlledComposition) {
             GapComposer.this.parentContext.registerComposition$runtime(controlledComposition);
         }
 
-        @Override // androidx.compose.runtime.CompositionContext
+        @Override
         public void unregisterComposition$runtime(ControlledComposition controlledComposition) {
             GapComposer.this.parentContext.unregisterComposition$runtime(controlledComposition);
         }
 
-        @Override // androidx.compose.runtime.CompositionContext
+        @Override
         public void reportPausedScope$runtime(RecomposeScopeImpl recomposeScopeImpl) {
             GapComposer.this.parentContext.reportPausedScope$runtime(recomposeScopeImpl);
         }
 
-        @Override // androidx.compose.runtime.CompositionContext
+        @Override
         public CoroutineContext getEffectCoroutineContext() {
             return GapComposer.this.parentContext.getEffectCoroutineContext();
         }
 
-        @Override // androidx.compose.runtime.CompositionContext
+        @Override
         public void composeInitial$runtime(ControlledComposition controlledComposition, Function2<? super Composer, ? super Integer, Unit> function2) {
             GapComposer.this.parentContext.composeInitial$runtime(controlledComposition, function2);
         }
 
-        @Override // androidx.compose.runtime.CompositionContext
+        @Override
         public ScatterSet<RecomposeScopeImpl> composeInitialPaused$runtime(ControlledComposition controlledComposition, ShouldPauseCallback shouldPauseCallback, Function2<? super Composer, ? super Integer, Unit> function2) {
             return GapComposer.this.parentContext.composeInitialPaused$runtime(controlledComposition, shouldPauseCallback, function2);
         }
 
-        @Override // androidx.compose.runtime.CompositionContext
+        @Override
         public ScatterSet<RecomposeScopeImpl> recomposePaused$runtime(ControlledComposition controlledComposition, ShouldPauseCallback shouldPauseCallback, ScatterSet<RecomposeScopeImpl> scatterSet) {
             return GapComposer.this.parentContext.recomposePaused$runtime(controlledComposition, shouldPauseCallback, scatterSet);
         }
 
-        @Override // androidx.compose.runtime.CompositionContext
+        @Override
         public void invalidate$runtime(ControlledComposition controlledComposition) {
             GapComposer.this.parentContext.invalidate$runtime(GapComposer.this.getComposition());
             GapComposer.this.parentContext.invalidate$runtime(controlledComposition);
         }
 
-        @Override // androidx.compose.runtime.CompositionContext
+        @Override
         public void invalidateScope$runtime(RecomposeScopeImpl recomposeScopeImpl) {
             GapComposer.this.parentContext.invalidateScope$runtime(recomposeScopeImpl);
         }
@@ -2971,7 +3005,7 @@ public final class GapComposer extends InternalComposer {
             this.compositionLocalScope$delegate.setValue(persistentCompositionLocalMap);
         }
 
-        @Override // androidx.compose.runtime.CompositionContext
+        @Override
         public PersistentCompositionLocalMap getCompositionLocalScope$runtime() {
             return getCompositionLocalScope();
         }
@@ -2980,7 +3014,7 @@ public final class GapComposer extends InternalComposer {
             setCompositionLocalScope(persistentCompositionLocalMap);
         }
 
-        @Override // androidx.compose.runtime.CompositionContext
+        @Override
         public void recordInspectionTable$runtime(Set<CompositionData> set) {
             HashSet hashSet = this.inspectionTables;
             if (hashSet == null) {
@@ -2990,47 +3024,47 @@ public final class GapComposer extends InternalComposer {
             hashSet.add(set);
         }
 
-        @Override // androidx.compose.runtime.CompositionContext
+        @Override
         public void startComposing$runtime() {
             GapComposer.this.childrenComposing++;
         }
 
-        @Override // androidx.compose.runtime.CompositionContext
+        @Override
         public void doneComposing$runtime() {
             GapComposer.this.childrenComposing--;
         }
 
-        @Override // androidx.compose.runtime.CompositionContext
+        @Override
         public void insertMovableContent$runtime(MovableContentStateReference movableContentStateReference) {
             GapComposer.this.parentContext.insertMovableContent$runtime(movableContentStateReference);
         }
 
-        @Override // androidx.compose.runtime.CompositionContext
+        @Override
         public void deletedMovableContent$runtime(MovableContentStateReference movableContentStateReference) {
             GapComposer.this.parentContext.deletedMovableContent$runtime(movableContentStateReference);
         }
 
-        @Override // androidx.compose.runtime.CompositionContext
+        @Override
         public MovableContentState movableContentStateResolve$runtime(MovableContentStateReference movableContentStateReference) {
             return GapComposer.this.parentContext.movableContentStateResolve$runtime(movableContentStateReference);
         }
 
-        @Override // androidx.compose.runtime.CompositionContext
+        @Override
         public void movableContentStateReleased$runtime(MovableContentStateReference movableContentStateReference, MovableContentState movableContentState, Applier<?> applier) {
             GapComposer.this.parentContext.movableContentStateReleased$runtime(movableContentStateReference, movableContentState, applier);
         }
 
-        @Override // androidx.compose.runtime.CompositionContext
+        @Override
         public void reportRemovedComposition$runtime(ControlledComposition controlledComposition) {
             GapComposer.this.parentContext.reportRemovedComposition$runtime(controlledComposition);
         }
 
-        @Override // androidx.compose.runtime.CompositionContext
+        @Override
         public Composition getComposition$runtime() {
             return GapComposer.this.getComposition();
         }
 
-        @Override // androidx.compose.runtime.CompositionContext
+        @Override
         public CancellationHandle scheduleFrameEndCallback(Function0<Unit> function0) {
             return GapComposer.this.parentContext.scheduleFrameEndCallback(function0);
         }
@@ -3072,17 +3106,17 @@ public final class GapComposer extends InternalComposer {
         this.compositeKeyHashCode = Long.rotateRight(Long.rotateRight(getCompositeKeyHashCode() ^ i2, 3) ^ i, 3);
     }
 
-    @Override // androidx.compose.runtime.InternalComposer
+    @Override
     public int stacksSize$runtime() {
         return this.entersStack.tos + Stack.m4455getSizeimpl(this.invalidateStack) + this.providersInvalidStack.tos + Stack.m4455getSizeimpl(this.pendingStack) + this.parentStateStack.tos;
     }
 
-    @Override // androidx.compose.runtime.Composer
+    @Override
     public RecomposeScope getRecomposeScope() {
         return getCurrentRecomposeScope$runtime();
     }
 
-    @Override // androidx.compose.runtime.Composer
+    @Override
     public Object getRecomposeScopeIdentity() {
         RecomposeScopeImpl currentRecomposeScope$runtime = getCurrentRecomposeScope$runtime();
         if (currentRecomposeScope$runtime != null) {
@@ -3091,17 +3125,17 @@ public final class GapComposer extends InternalComposer {
         return null;
     }
 
-    @Override // androidx.compose.runtime.Composer
+    @Override
     public Object rememberedValue() {
         return nextSlotForCache();
     }
 
-    @Override // androidx.compose.runtime.Composer
+    @Override
     public void updateRememberedValue(Object obj) {
         updateCachedValue(obj);
     }
 
-    @Override // androidx.compose.runtime.Composer
+    @Override
     public void recordUsed(RecomposeScope recomposeScope) {
         RecomposeScopeImpl recomposeScopeImpl = recomposeScope instanceof RecomposeScopeImpl ? (RecomposeScopeImpl) recomposeScope : null;
         if (recomposeScopeImpl != null) {
@@ -3109,8 +3143,6 @@ public final class GapComposer extends InternalComposer {
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r3v2, types: [androidx.compose.runtime.PersistentCompositionLocalMap, java.lang.Object] */
     private final PersistentCompositionLocalMap updateProviderMapGroup(PersistentCompositionLocalMap persistentCompositionLocalMap, PersistentCompositionLocalMap persistentCompositionLocalMap2) {
         PersistentMap.Builder<CompositionLocal<Object>, ValueHolder<Object>> builder = persistentCompositionLocalMap.builder();
         builder.putAll(persistentCompositionLocalMap2);

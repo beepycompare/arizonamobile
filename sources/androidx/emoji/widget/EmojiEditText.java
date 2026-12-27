@@ -8,7 +8,6 @@ import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputConnection;
 import android.widget.EditText;
 import androidx.core.widget.TextViewCompat;
-/* loaded from: classes2.dex */
 public class EmojiEditText extends EditText {
     private EmojiEditTextHelper mEmojiEditTextHelper;
     private boolean mInitialized;
@@ -42,7 +41,7 @@ public class EmojiEditText extends EditText {
         setKeyListener(super.getKeyListener());
     }
 
-    @Override // android.widget.TextView
+    @Override
     public void setKeyListener(KeyListener keyListener) {
         if (keyListener != null) {
             keyListener = getEmojiEditTextHelper().getKeyListener(keyListener);
@@ -50,7 +49,7 @@ public class EmojiEditText extends EditText {
         super.setKeyListener(keyListener);
     }
 
-    @Override // android.widget.TextView, android.view.View
+    @Override
     public InputConnection onCreateInputConnection(EditorInfo editorInfo) {
         return getEmojiEditTextHelper().onCreateInputConnection(super.onCreateInputConnection(editorInfo), editorInfo);
     }
@@ -70,7 +69,7 @@ public class EmojiEditText extends EditText {
         return this.mEmojiEditTextHelper;
     }
 
-    @Override // android.widget.TextView
+    @Override
     public void setCustomSelectionActionModeCallback(ActionMode.Callback callback) {
         super.setCustomSelectionActionModeCallback(TextViewCompat.wrapCustomSelectionActionModeCallback(this, callback));
     }

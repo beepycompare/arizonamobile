@@ -5,7 +5,6 @@ import java.math.BigInteger;
 import java.math.RoundingMode;
 import java.util.Iterator;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class DoubleMath {
     static final int MAX_FACTORIAL = 170;
     private static final double MAX_INT_AS_DOUBLE = 2.147483647E9d;
@@ -47,11 +46,8 @@ public final class DoubleMath {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: com.google.common.math.DoubleMath$1  reason: invalid class name */
-    /* loaded from: classes4.dex */
-    public static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$java$math$RoundingMode;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$java$math$RoundingMode;
 
         static {
             int[] iArr = new int[RoundingMode.values().length];

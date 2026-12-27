@@ -6,7 +6,6 @@ import com.airbnb.lottie.animation.content.Content;
 import com.airbnb.lottie.animation.content.RoundedCornersContent;
 import com.airbnb.lottie.model.animatable.AnimatableValue;
 import com.airbnb.lottie.model.layer.BaseLayer;
-/* loaded from: classes3.dex */
 public class RoundedCorners implements ContentModel {
     private final AnimatableValue<Float, Float> cornerRadius;
     private final String name;
@@ -24,7 +23,7 @@ public class RoundedCorners implements ContentModel {
         return this.cornerRadius;
     }
 
-    @Override // com.airbnb.lottie.model.content.ContentModel
+    @Override
     public Content toContent(LottieDrawable lottieDrawable, LottieComposition lottieComposition, BaseLayer baseLayer) {
         return new RoundedCornersContent(lottieDrawable, baseLayer, this);
     }

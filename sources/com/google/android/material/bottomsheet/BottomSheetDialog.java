@@ -30,7 +30,6 @@ import com.google.android.material.internal.ViewUtils;
 import com.google.android.material.motion.MaterialBackOrchestrator;
 import com.google.android.material.shape.MaterialShapeDrawable;
 import java.util.List;
-/* loaded from: classes4.dex */
 public class BottomSheetDialog extends AppCompatDialog {
     private MaterialBackOrchestrator backOrchestrator;
     private BottomSheetBehavior<FrameLayout> behavior;
@@ -56,12 +55,12 @@ public class BottomSheetDialog extends AppCompatDialog {
         super(context, getThemeResId(context, i));
         this.cancelable = true;
         this.canceledOnTouchOutside = true;
-        this.bottomSheetCallback = new BottomSheetBehavior.BottomSheetCallback() { // from class: com.google.android.material.bottomsheet.BottomSheetDialog.5
-            @Override // com.google.android.material.bottomsheet.BottomSheetBehavior.BottomSheetCallback
+        this.bottomSheetCallback = new BottomSheetBehavior.BottomSheetCallback() {
+            @Override
             public void onSlide(View view, float f) {
             }
 
-            @Override // com.google.android.material.bottomsheet.BottomSheetBehavior.BottomSheetCallback
+            @Override
             public void onStateChanged(View view, int i2) {
                 if (i2 == 5) {
                     BottomSheetDialog.this.cancel();
@@ -76,12 +75,12 @@ public class BottomSheetDialog extends AppCompatDialog {
         super(context, z, onCancelListener);
         this.cancelable = true;
         this.canceledOnTouchOutside = true;
-        this.bottomSheetCallback = new BottomSheetBehavior.BottomSheetCallback() { // from class: com.google.android.material.bottomsheet.BottomSheetDialog.5
-            @Override // com.google.android.material.bottomsheet.BottomSheetBehavior.BottomSheetCallback
+        this.bottomSheetCallback = new BottomSheetBehavior.BottomSheetCallback() {
+            @Override
             public void onSlide(View view, float f) {
             }
 
-            @Override // com.google.android.material.bottomsheet.BottomSheetBehavior.BottomSheetCallback
+            @Override
             public void onStateChanged(View view, int i2) {
                 if (i2 == 5) {
                     BottomSheetDialog.this.cancel();
@@ -99,14 +98,13 @@ public class BottomSheetDialog extends AppCompatDialog {
         obtainStyledAttributes.recycle();
     }
 
-    @Override // androidx.appcompat.app.AppCompatDialog, androidx.activity.ComponentDialog, android.app.Dialog
+    @Override
     public void setContentView(int i) {
         super.setContentView(wrapInBottomSheet(i, null, null));
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.appcompat.app.AppCompatDialog, androidx.activity.ComponentDialog, android.app.Dialog
-    public void onCreate(Bundle bundle) {
+    @Override
+    protected void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         Window window = getWindow();
         if (window != null) {
@@ -116,17 +114,17 @@ public class BottomSheetDialog extends AppCompatDialog {
         }
     }
 
-    @Override // androidx.appcompat.app.AppCompatDialog, androidx.activity.ComponentDialog, android.app.Dialog
+    @Override
     public void setContentView(View view) {
         super.setContentView(wrapInBottomSheet(0, view, null));
     }
 
-    @Override // androidx.appcompat.app.AppCompatDialog, androidx.activity.ComponentDialog, android.app.Dialog
+    @Override
     public void setContentView(View view, ViewGroup.LayoutParams layoutParams) {
         super.setContentView(wrapInBottomSheet(0, view, layoutParams));
     }
 
-    @Override // android.app.Dialog
+    @Override
     public void setCancelable(boolean z) {
         super.setCancelable(z);
         if (this.cancelable != z) {
@@ -141,9 +139,8 @@ public class BottomSheetDialog extends AppCompatDialog {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.activity.ComponentDialog, android.app.Dialog
-    public void onStart() {
+    @Override
+    protected void onStart() {
         super.onStart();
         BottomSheetBehavior<FrameLayout> bottomSheetBehavior = this.behavior;
         if (bottomSheetBehavior == null || bottomSheetBehavior.getState() != 5) {
@@ -152,7 +149,7 @@ public class BottomSheetDialog extends AppCompatDialog {
         this.behavior.setState(4);
     }
 
-    @Override // android.app.Dialog, android.view.Window.Callback
+    @Override
     public void onAttachedToWindow() {
         super.onAttachedToWindow();
         Window window = getWindow();
@@ -175,7 +172,7 @@ public class BottomSheetDialog extends AppCompatDialog {
         updateListeningForBackCallbacks();
     }
 
-    @Override // android.app.Dialog, android.view.Window.Callback
+    @Override
     public void onDetachedFromWindow() {
         EdgeToEdgeCallback edgeToEdgeCallback = this.edgeToEdgeCallback;
         if (edgeToEdgeCallback != null) {
@@ -187,7 +184,7 @@ public class BottomSheetDialog extends AppCompatDialog {
         }
     }
 
-    @Override // android.app.Dialog, android.content.DialogInterface
+    @Override
     public void cancel() {
         BottomSheetBehavior<FrameLayout> behavior = getBehavior();
         if (!this.dismissWithAnimation || behavior.getState() == 5) {
@@ -197,7 +194,7 @@ public class BottomSheetDialog extends AppCompatDialog {
         }
     }
 
-    @Override // android.app.Dialog
+    @Override
     public void setCanceledOnTouchOutside(boolean z) {
         super.setCanceledOnTouchOutside(z);
         if (z && !this.cancelable) {
@@ -263,8 +260,8 @@ public class BottomSheetDialog extends AppCompatDialog {
             view = getLayoutInflater().inflate(i, (ViewGroup) coordinatorLayout, false);
         }
         if (this.edgeToEdgeEnabled) {
-            ViewCompat.setOnApplyWindowInsetsListener(this.container, new OnApplyWindowInsetsListener() { // from class: com.google.android.material.bottomsheet.BottomSheetDialog.1
-                @Override // androidx.core.view.OnApplyWindowInsetsListener
+            ViewCompat.setOnApplyWindowInsetsListener(this.container, new OnApplyWindowInsetsListener() {
+                @Override
                 public WindowInsetsCompat onApplyWindowInsets(View view2, WindowInsetsCompat windowInsetsCompat) {
                     if (BottomSheetDialog.this.edgeToEdgeCallback != null) {
                         BottomSheetDialog.this.behavior.removeBottomSheetCallback(BottomSheetDialog.this.edgeToEdgeCallback);
@@ -285,16 +282,16 @@ public class BottomSheetDialog extends AppCompatDialog {
         } else {
             frameLayout.addView(view, layoutParams);
         }
-        coordinatorLayout.findViewById(R.id.touch_outside).setOnClickListener(new View.OnClickListener() { // from class: com.google.android.material.bottomsheet.BottomSheetDialog.2
-            @Override // android.view.View.OnClickListener
+        coordinatorLayout.findViewById(R.id.touch_outside).setOnClickListener(new View.OnClickListener() {
+            @Override
             public void onClick(View view2) {
                 if (BottomSheetDialog.this.cancelable && BottomSheetDialog.this.isShowing() && BottomSheetDialog.this.shouldWindowCloseOnTouchOutside()) {
                     BottomSheetDialog.this.cancel();
                 }
             }
         });
-        ViewCompat.setAccessibilityDelegate(this.bottomSheet, new AccessibilityDelegateCompat() { // from class: com.google.android.material.bottomsheet.BottomSheetDialog.3
-            @Override // androidx.core.view.AccessibilityDelegateCompat
+        ViewCompat.setAccessibilityDelegate(this.bottomSheet, new AccessibilityDelegateCompat() {
+            @Override
             public void onInitializeAccessibilityNodeInfo(View view2, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
                 super.onInitializeAccessibilityNodeInfo(view2, accessibilityNodeInfoCompat);
                 if (BottomSheetDialog.this.cancelable) {
@@ -305,7 +302,7 @@ public class BottomSheetDialog extends AppCompatDialog {
                 accessibilityNodeInfoCompat.setDismissable(false);
             }
 
-            @Override // androidx.core.view.AccessibilityDelegateCompat
+            @Override
             public boolean performAccessibilityAction(View view2, int i2, Bundle bundle) {
                 if (i2 == 1048576 && BottomSheetDialog.this.cancelable) {
                     BottomSheetDialog.this.cancel();
@@ -314,8 +311,8 @@ public class BottomSheetDialog extends AppCompatDialog {
                 return super.performAccessibilityAction(view2, i2, bundle);
             }
         });
-        this.bottomSheet.setOnTouchListener(new View.OnTouchListener() { // from class: com.google.android.material.bottomsheet.BottomSheetDialog.4
-            @Override // android.view.View.OnTouchListener
+        this.bottomSheet.setOnTouchListener(new View.OnTouchListener() {
+            @Override
             public boolean onTouch(View view2, MotionEvent motionEvent) {
                 return true;
             }
@@ -356,12 +353,10 @@ public class BottomSheetDialog extends AppCompatDialog {
         return i;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void removeDefaultCallback() {
+    void removeDefaultCallback() {
         this.behavior.removeBottomSheetCallback(this.bottomSheetCallback);
     }
 
-    /* loaded from: classes4.dex */
     private static class EdgeToEdgeCallback extends BottomSheetBehavior.BottomSheetCallback {
         private final WindowInsetsCompat insetsCompat;
         private final Boolean lightBottomSheet;
@@ -389,17 +384,17 @@ public class BottomSheetDialog extends AppCompatDialog {
             }
         }
 
-        @Override // com.google.android.material.bottomsheet.BottomSheetBehavior.BottomSheetCallback
+        @Override
         public void onStateChanged(View view, int i) {
             setPaddingForPosition(view);
         }
 
-        @Override // com.google.android.material.bottomsheet.BottomSheetBehavior.BottomSheetCallback
+        @Override
         public void onSlide(View view, float f) {
             setPaddingForPosition(view);
         }
 
-        @Override // com.google.android.material.bottomsheet.BottomSheetBehavior.BottomSheetCallback
+        @Override
         void onLayout(View view) {
             setPaddingForPosition(view);
         }

@@ -1,8 +1,6 @@
 package com.google.android.gms.internal.measurement;
 
 import ru.mrlargha.commonui.elements.hud.presentation.view.RodinaTrainSpeedGaugeView;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzabl extends zzabp {
     private static final zzabp zza = new zzabl();
 
@@ -13,7 +11,7 @@ public final class zzabl extends zzabp {
         return zza;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzabp
+    @Override
     public final int zzb(zzabm zzabmVar, int i, String str, int i2, int i3, int i4) throws zzabo {
         zzabh zza2;
         char charAt = str.charAt(i4);

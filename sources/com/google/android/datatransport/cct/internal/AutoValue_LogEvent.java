@@ -2,7 +2,6 @@ package com.google.android.datatransport.cct.internal;
 
 import com.google.android.datatransport.cct.internal.LogEvent;
 import java.util.Arrays;
-/* loaded from: classes4.dex */
 final class AutoValue_LogEvent extends LogEvent {
     private final ComplianceData complianceData;
     private final Integer eventCode;
@@ -26,47 +25,47 @@ final class AutoValue_LogEvent extends LogEvent {
         this.experimentIds = experimentIds;
     }
 
-    @Override // com.google.android.datatransport.cct.internal.LogEvent
+    @Override
     public long getEventTimeMs() {
         return this.eventTimeMs;
     }
 
-    @Override // com.google.android.datatransport.cct.internal.LogEvent
+    @Override
     public Integer getEventCode() {
         return this.eventCode;
     }
 
-    @Override // com.google.android.datatransport.cct.internal.LogEvent
+    @Override
     public ComplianceData getComplianceData() {
         return this.complianceData;
     }
 
-    @Override // com.google.android.datatransport.cct.internal.LogEvent
+    @Override
     public long getEventUptimeMs() {
         return this.eventUptimeMs;
     }
 
-    @Override // com.google.android.datatransport.cct.internal.LogEvent
+    @Override
     public byte[] getSourceExtension() {
         return this.sourceExtension;
     }
 
-    @Override // com.google.android.datatransport.cct.internal.LogEvent
+    @Override
     public String getSourceExtensionJsonProto3() {
         return this.sourceExtensionJsonProto3;
     }
 
-    @Override // com.google.android.datatransport.cct.internal.LogEvent
+    @Override
     public long getTimezoneOffsetSeconds() {
         return this.timezoneOffsetSeconds;
     }
 
-    @Override // com.google.android.datatransport.cct.internal.LogEvent
+    @Override
     public NetworkConnectionInfo getNetworkConnectionInfo() {
         return this.networkConnectionInfo;
     }
 
-    @Override // com.google.android.datatransport.cct.internal.LogEvent
+    @Override
     public ExperimentIds getExperimentIds() {
         return this.experimentIds;
     }
@@ -114,9 +113,7 @@ final class AutoValue_LogEvent extends LogEvent {
         return hashCode5 ^ (experimentIds != null ? experimentIds.hashCode() : 0);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class Builder extends LogEvent.Builder {
+    static final class Builder extends LogEvent.Builder {
         private ComplianceData complianceData;
         private Integer eventCode;
         private Long eventTimeMs;
@@ -127,61 +124,64 @@ final class AutoValue_LogEvent extends LogEvent {
         private String sourceExtensionJsonProto3;
         private Long timezoneOffsetSeconds;
 
-        @Override // com.google.android.datatransport.cct.internal.LogEvent.Builder
+        Builder() {
+        }
+
+        @Override
         public LogEvent.Builder setEventTimeMs(long j) {
             this.eventTimeMs = Long.valueOf(j);
             return this;
         }
 
-        @Override // com.google.android.datatransport.cct.internal.LogEvent.Builder
+        @Override
         public LogEvent.Builder setEventCode(Integer num) {
             this.eventCode = num;
             return this;
         }
 
-        @Override // com.google.android.datatransport.cct.internal.LogEvent.Builder
+        @Override
         public LogEvent.Builder setComplianceData(ComplianceData complianceData) {
             this.complianceData = complianceData;
             return this;
         }
 
-        @Override // com.google.android.datatransport.cct.internal.LogEvent.Builder
+        @Override
         public LogEvent.Builder setEventUptimeMs(long j) {
             this.eventUptimeMs = Long.valueOf(j);
             return this;
         }
 
-        @Override // com.google.android.datatransport.cct.internal.LogEvent.Builder
+        @Override
         LogEvent.Builder setSourceExtension(byte[] bArr) {
             this.sourceExtension = bArr;
             return this;
         }
 
-        @Override // com.google.android.datatransport.cct.internal.LogEvent.Builder
+        @Override
         LogEvent.Builder setSourceExtensionJsonProto3(String str) {
             this.sourceExtensionJsonProto3 = str;
             return this;
         }
 
-        @Override // com.google.android.datatransport.cct.internal.LogEvent.Builder
+        @Override
         public LogEvent.Builder setTimezoneOffsetSeconds(long j) {
             this.timezoneOffsetSeconds = Long.valueOf(j);
             return this;
         }
 
-        @Override // com.google.android.datatransport.cct.internal.LogEvent.Builder
+        @Override
         public LogEvent.Builder setNetworkConnectionInfo(NetworkConnectionInfo networkConnectionInfo) {
             this.networkConnectionInfo = networkConnectionInfo;
             return this;
         }
 
-        @Override // com.google.android.datatransport.cct.internal.LogEvent.Builder
+        @Override
         public LogEvent.Builder setExperimentIds(ExperimentIds experimentIds) {
             this.experimentIds = experimentIds;
             return this;
         }
 
-        @Override // com.google.android.datatransport.cct.internal.LogEvent.Builder
+        @Override
         public LogEvent build() {
             String str;
             if (this.eventTimeMs != null) {

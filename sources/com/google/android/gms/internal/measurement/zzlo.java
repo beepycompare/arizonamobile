@@ -1,16 +1,14 @@
 package com.google.android.gms.internal.measurement;
 
 import java.util.concurrent.ThreadFactory;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
-final /* synthetic */ class zzlo implements ThreadFactory {
-    static final /* synthetic */ zzlo zza = new zzlo();
+final class zzlo implements ThreadFactory {
+    static final zzlo zza = new zzlo();
 
-    private /* synthetic */ zzlo() {
+    private zzlo() {
     }
 
-    @Override // java.util.concurrent.ThreadFactory
-    public final /* synthetic */ Thread newThread(Runnable runnable) {
+    @Override
+    public final Thread newThread(Runnable runnable) {
         int i = zzlk.zza;
         return new Thread(runnable, "ProcessStablePhenotypeFlag");
     }

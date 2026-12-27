@@ -4,18 +4,15 @@ import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.api.GoogleApiClient;
 import com.google.android.gms.common.api.Status;
 import java.util.Objects;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 final class zaav implements GoogleApiClient.OnConnectionFailedListener {
-    final /* synthetic */ StatusPendingResult zaa;
+    final StatusPendingResult zaa;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zaav(zaaz zaazVar, StatusPendingResult statusPendingResult) {
+    zaav(zaaz zaazVar, StatusPendingResult statusPendingResult) {
         this.zaa = statusPendingResult;
         Objects.requireNonNull(zaazVar);
     }
 
-    @Override // com.google.android.gms.common.api.internal.OnConnectionFailedListener
+    @Override
     public final void onConnectionFailed(ConnectionResult connectionResult) {
         this.zaa.setResult(new Status(8));
     }

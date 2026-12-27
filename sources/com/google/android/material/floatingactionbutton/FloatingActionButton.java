@@ -16,7 +16,6 @@ import android.util.Log;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageView;
 import androidx.appcompat.widget.AppCompatDrawableManager;
 import androidx.appcompat.widget.AppCompatImageHelper;
 import androidx.coordinatorlayout.widget.CoordinatorLayout;
@@ -34,19 +33,14 @@ import com.google.android.material.expandable.ExpandableTransformationWidget;
 import com.google.android.material.expandable.ExpandableWidgetHelper;
 import com.google.android.material.floatingactionbutton.FloatingActionButtonImpl;
 import com.google.android.material.internal.DescendantOffsetUtils;
-import com.google.android.material.internal.ThemeEnforcement;
-import com.google.android.material.internal.ViewUtils;
 import com.google.android.material.internal.VisibilityAwareImageButton;
-import com.google.android.material.resources.MaterialResources;
 import com.google.android.material.shadow.ShadowViewDelegate;
 import com.google.android.material.shape.ShapeAppearanceModel;
 import com.google.android.material.shape.Shapeable;
 import com.google.android.material.stateful.ExtendableSavedState;
-import com.google.android.material.theme.overlay.MaterialThemeOverlay;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.util.List;
-/* loaded from: classes4.dex */
 public class FloatingActionButton extends VisibilityAwareImageButton implements TintableBackgroundView, TintableImageSourceView, ExpandableTransformationWidget, Shapeable, CoordinatorLayout.AttachedBehavior {
     static final String ACCESSIBIILTY_FAB_ROLE = "com.google.android.material.floatingactionbutton.FloatingActionButton";
     private static final int AUTO_MINI_LARGEST_SCREEN_WIDTH = 470;
@@ -74,7 +68,6 @@ public class FloatingActionButton extends VisibilityAwareImageButton implements 
     private int size;
     private final Rect touchArea;
 
-    /* loaded from: classes4.dex */
     public static abstract class OnVisibilityChangedListener {
         public void onHidden(FloatingActionButton floatingActionButton) {
         }
@@ -84,7 +77,6 @@ public class FloatingActionButton extends VisibilityAwareImageButton implements 
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes4.dex */
     public @interface Size {
     }
 
@@ -96,52 +88,117 @@ public class FloatingActionButton extends VisibilityAwareImageButton implements 
         this(context, attributeSet, R.attr.floatingActionButtonStyle);
     }
 
-    /* JADX WARN: Illegal instructions before constructor call */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public FloatingActionButton(Context context, AttributeSet attributeSet, int i) {
-        super(MaterialThemeOverlay.wrap(context, attributeSet, i, r4), attributeSet, i);
-        int i2 = DEF_STYLE_RES;
-        this.shadowPadding = new Rect();
-        this.touchArea = new Rect();
-        Context context2 = getContext();
-        TypedArray obtainStyledAttributes = ThemeEnforcement.obtainStyledAttributes(context2, attributeSet, R.styleable.FloatingActionButton, i, i2, new int[0]);
-        this.backgroundTint = MaterialResources.getColorStateList(context2, obtainStyledAttributes, R.styleable.FloatingActionButton_backgroundTint);
-        this.backgroundTintMode = ViewUtils.parseTintMode(obtainStyledAttributes.getInt(R.styleable.FloatingActionButton_backgroundTintMode, -1), null);
-        this.rippleColor = MaterialResources.getColorStateList(context2, obtainStyledAttributes, R.styleable.FloatingActionButton_rippleColor);
-        this.size = obtainStyledAttributes.getInt(R.styleable.FloatingActionButton_fabSize, -1);
-        this.customSize = obtainStyledAttributes.getDimensionPixelSize(R.styleable.FloatingActionButton_fabCustomSize, 0);
-        this.borderWidth = obtainStyledAttributes.getDimensionPixelSize(R.styleable.FloatingActionButton_borderWidth, 0);
-        float dimension = obtainStyledAttributes.getDimension(R.styleable.FloatingActionButton_elevation, 0.0f);
-        float dimension2 = obtainStyledAttributes.getDimension(R.styleable.FloatingActionButton_hoveredFocusedTranslationZ, 0.0f);
-        float dimension3 = obtainStyledAttributes.getDimension(R.styleable.FloatingActionButton_pressedTranslationZ, 0.0f);
-        this.compatPadding = obtainStyledAttributes.getBoolean(R.styleable.FloatingActionButton_useCompatPadding, false);
-        int dimensionPixelSize = getResources().getDimensionPixelSize(R.dimen.mtrl_fab_min_touch_target);
-        setMaxImageSize(obtainStyledAttributes.getDimensionPixelSize(R.styleable.FloatingActionButton_maxImageSize, 0));
-        MotionSpec createFromAttribute = MotionSpec.createFromAttribute(context2, obtainStyledAttributes, R.styleable.FloatingActionButton_showMotionSpec);
-        MotionSpec createFromAttribute2 = MotionSpec.createFromAttribute(context2, obtainStyledAttributes, R.styleable.FloatingActionButton_hideMotionSpec);
-        ShapeAppearanceModel build = ShapeAppearanceModel.builder(context2, attributeSet, i, i2, ShapeAppearanceModel.PILL).build();
-        boolean z = obtainStyledAttributes.getBoolean(R.styleable.FloatingActionButton_ensureMinTouchTargetSize, false);
-        setEnabled(obtainStyledAttributes.getBoolean(R.styleable.FloatingActionButton_android_enabled, true));
-        obtainStyledAttributes.recycle();
-        AppCompatImageHelper appCompatImageHelper = new AppCompatImageHelper(this);
-        this.imageHelper = appCompatImageHelper;
-        appCompatImageHelper.loadFromAttributes(attributeSet, i);
-        this.expandableWidgetHelper = new ExpandableWidgetHelper(this);
-        getImpl().setShapeAppearance(build);
-        getImpl().initializeBackgroundDrawable(this.backgroundTint, this.backgroundTintMode, this.rippleColor, this.borderWidth);
-        getImpl().setMinTouchTargetSize(dimensionPixelSize);
-        getImpl().setElevation(dimension);
-        getImpl().setHoveredFocusedTranslationZ(dimension2);
-        getImpl().setPressedTranslationZ(dimension3);
-        getImpl().setShowMotionSpec(createFromAttribute);
-        getImpl().setHideMotionSpec(createFromAttribute2);
-        getImpl().setEnsureMinTouchTargetSize(z);
-        setScaleType(ImageView.ScaleType.MATRIX);
+    public FloatingActionButton(android.content.Context r11, android.util.AttributeSet r12, int r13) {
+        /*
+            r10 = this;
+            int r4 = com.google.android.material.floatingactionbutton.FloatingActionButton.DEF_STYLE_RES
+            android.content.Context r11 = com.google.android.material.theme.overlay.MaterialThemeOverlay.wrap(r11, r12, r13, r4)
+            r10.<init>(r11, r12, r13)
+            android.graphics.Rect r11 = new android.graphics.Rect
+            r11.<init>()
+            r10.shadowPadding = r11
+            android.graphics.Rect r11 = new android.graphics.Rect
+            r11.<init>()
+            r10.touchArea = r11
+            android.content.Context r0 = r10.getContext()
+            int[] r2 = com.google.android.material.R.styleable.FloatingActionButton
+            r11 = 0
+            int[] r5 = new int[r11]
+            r1 = r12
+            r3 = r13
+            android.content.res.TypedArray r12 = com.google.android.material.internal.ThemeEnforcement.obtainStyledAttributes(r0, r1, r2, r3, r4, r5)
+            int r13 = com.google.android.material.R.styleable.FloatingActionButton_backgroundTint
+            android.content.res.ColorStateList r13 = com.google.android.material.resources.MaterialResources.getColorStateList(r0, r12, r13)
+            r10.backgroundTint = r13
+            int r13 = com.google.android.material.R.styleable.FloatingActionButton_backgroundTintMode
+            r2 = -1
+            int r13 = r12.getInt(r13, r2)
+            r5 = 0
+            android.graphics.PorterDuff$Mode r13 = com.google.android.material.internal.ViewUtils.parseTintMode(r13, r5)
+            r10.backgroundTintMode = r13
+            int r13 = com.google.android.material.R.styleable.FloatingActionButton_rippleColor
+            android.content.res.ColorStateList r13 = com.google.android.material.resources.MaterialResources.getColorStateList(r0, r12, r13)
+            r10.rippleColor = r13
+            int r13 = com.google.android.material.R.styleable.FloatingActionButton_fabSize
+            int r13 = r12.getInt(r13, r2)
+            r10.size = r13
+            int r13 = com.google.android.material.R.styleable.FloatingActionButton_fabCustomSize
+            int r13 = r12.getDimensionPixelSize(r13, r11)
+            r10.customSize = r13
+            int r13 = com.google.android.material.R.styleable.FloatingActionButton_borderWidth
+            int r13 = r12.getDimensionPixelSize(r13, r11)
+            r10.borderWidth = r13
+            int r13 = com.google.android.material.R.styleable.FloatingActionButton_elevation
+            r2 = 0
+            float r13 = r12.getDimension(r13, r2)
+            int r5 = com.google.android.material.R.styleable.FloatingActionButton_hoveredFocusedTranslationZ
+            float r5 = r12.getDimension(r5, r2)
+            int r6 = com.google.android.material.R.styleable.FloatingActionButton_pressedTranslationZ
+            float r2 = r12.getDimension(r6, r2)
+            int r6 = com.google.android.material.R.styleable.FloatingActionButton_useCompatPadding
+            boolean r6 = r12.getBoolean(r6, r11)
+            r10.compatPadding = r6
+            android.content.res.Resources r6 = r10.getResources()
+            int r7 = com.google.android.material.R.dimen.mtrl_fab_min_touch_target
+            int r6 = r6.getDimensionPixelSize(r7)
+            int r7 = com.google.android.material.R.styleable.FloatingActionButton_maxImageSize
+            int r7 = r12.getDimensionPixelSize(r7, r11)
+            r10.setMaxImageSize(r7)
+            int r7 = com.google.android.material.R.styleable.FloatingActionButton_showMotionSpec
+            com.google.android.material.animation.MotionSpec r7 = com.google.android.material.animation.MotionSpec.createFromAttribute(r0, r12, r7)
+            int r8 = com.google.android.material.R.styleable.FloatingActionButton_hideMotionSpec
+            com.google.android.material.animation.MotionSpec r8 = com.google.android.material.animation.MotionSpec.createFromAttribute(r0, r12, r8)
+            com.google.android.material.shape.CornerSize r9 = com.google.android.material.shape.ShapeAppearanceModel.PILL
+            com.google.android.material.shape.ShapeAppearanceModel$Builder r0 = com.google.android.material.shape.ShapeAppearanceModel.builder(r0, r1, r3, r4, r9)
+            com.google.android.material.shape.ShapeAppearanceModel r0 = r0.build()
+            int r4 = com.google.android.material.R.styleable.FloatingActionButton_ensureMinTouchTargetSize
+            boolean r11 = r12.getBoolean(r4, r11)
+            int r4 = com.google.android.material.R.styleable.FloatingActionButton_android_enabled
+            r9 = 1
+            boolean r4 = r12.getBoolean(r4, r9)
+            r10.setEnabled(r4)
+            r12.recycle()
+            androidx.appcompat.widget.AppCompatImageHelper r12 = new androidx.appcompat.widget.AppCompatImageHelper
+            r12.<init>(r10)
+            r10.imageHelper = r12
+            r12.loadFromAttributes(r1, r3)
+            com.google.android.material.expandable.ExpandableWidgetHelper r12 = new com.google.android.material.expandable.ExpandableWidgetHelper
+            r12.<init>(r10)
+            r10.expandableWidgetHelper = r12
+            com.google.android.material.floatingactionbutton.FloatingActionButtonImpl r12 = r10.getImpl()
+            r12.setShapeAppearance(r0)
+            com.google.android.material.floatingactionbutton.FloatingActionButtonImpl r12 = r10.getImpl()
+            android.content.res.ColorStateList r0 = r10.backgroundTint
+            android.graphics.PorterDuff$Mode r1 = r10.backgroundTintMode
+            android.content.res.ColorStateList r3 = r10.rippleColor
+            int r4 = r10.borderWidth
+            r12.initializeBackgroundDrawable(r0, r1, r3, r4)
+            com.google.android.material.floatingactionbutton.FloatingActionButtonImpl r12 = r10.getImpl()
+            r12.setMinTouchTargetSize(r6)
+            com.google.android.material.floatingactionbutton.FloatingActionButtonImpl r12 = r10.getImpl()
+            r12.setElevation(r13)
+            com.google.android.material.floatingactionbutton.FloatingActionButtonImpl r12 = r10.getImpl()
+            r12.setHoveredFocusedTranslationZ(r5)
+            com.google.android.material.floatingactionbutton.FloatingActionButtonImpl r12 = r10.getImpl()
+            r12.setPressedTranslationZ(r2)
+            com.google.android.material.floatingactionbutton.FloatingActionButtonImpl r12 = r10.getImpl()
+            r12.setShowMotionSpec(r7)
+            com.google.android.material.floatingactionbutton.FloatingActionButtonImpl r12 = r10.getImpl()
+            r12.setHideMotionSpec(r8)
+            com.google.android.material.floatingactionbutton.FloatingActionButtonImpl r12 = r10.getImpl()
+            r12.setEnsureMinTouchTargetSize(r11)
+            android.widget.ImageView$ScaleType r11 = android.widget.ImageView.ScaleType.MATRIX
+            r10.setScaleType(r11)
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.material.floatingactionbutton.FloatingActionButton.<init>(android.content.Context, android.util.AttributeSet, int):void");
     }
 
-    @Override // android.widget.ImageView, android.view.View
+    @Override
     protected void onMeasure(int i, int i2) {
         int sizeDimension = getSizeDimension();
         this.imagePadding = (sizeDimension - this.maxImageSize) / 2;
@@ -174,17 +231,17 @@ public class FloatingActionButton extends VisibilityAwareImageButton implements 
         }
     }
 
-    @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.AttachedBehavior
+    @Override
     public CoordinatorLayout.Behavior<FloatingActionButton> getBehavior() {
         return new Behavior();
     }
 
-    @Override // android.view.View
+    @Override
     public ColorStateList getBackgroundTintList() {
         return this.backgroundTint;
     }
 
-    @Override // android.view.View
+    @Override
     public void setBackgroundTintList(ColorStateList colorStateList) {
         if (this.backgroundTint != colorStateList) {
             this.backgroundTint = colorStateList;
@@ -192,12 +249,12 @@ public class FloatingActionButton extends VisibilityAwareImageButton implements 
         }
     }
 
-    @Override // android.view.View
+    @Override
     public PorterDuff.Mode getBackgroundTintMode() {
         return this.backgroundTintMode;
     }
 
-    @Override // android.view.View
+    @Override
     public void setBackgroundTintMode(PorterDuff.Mode mode) {
         if (this.backgroundTintMode != mode) {
             this.backgroundTintMode = mode;
@@ -205,27 +262,27 @@ public class FloatingActionButton extends VisibilityAwareImageButton implements 
         }
     }
 
-    @Override // androidx.core.view.TintableBackgroundView
+    @Override
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
         setBackgroundTintList(colorStateList);
     }
 
-    @Override // androidx.core.view.TintableBackgroundView
+    @Override
     public ColorStateList getSupportBackgroundTintList() {
         return getBackgroundTintList();
     }
 
-    @Override // androidx.core.view.TintableBackgroundView
+    @Override
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
         setBackgroundTintMode(mode);
     }
 
-    @Override // androidx.core.view.TintableBackgroundView
+    @Override
     public PorterDuff.Mode getSupportBackgroundTintMode() {
         return getBackgroundTintMode();
     }
 
-    @Override // androidx.core.widget.TintableImageSourceView
+    @Override
     public void setSupportImageTintList(ColorStateList colorStateList) {
         if (this.imageTint != colorStateList) {
             this.imageTint = colorStateList;
@@ -233,12 +290,12 @@ public class FloatingActionButton extends VisibilityAwareImageButton implements 
         }
     }
 
-    @Override // androidx.core.widget.TintableImageSourceView
+    @Override
     public ColorStateList getSupportImageTintList() {
         return this.imageTint;
     }
 
-    @Override // androidx.core.widget.TintableImageSourceView
+    @Override
     public void setSupportImageTintMode(PorterDuff.Mode mode) {
         if (this.imageMode != mode) {
             this.imageMode = mode;
@@ -246,7 +303,7 @@ public class FloatingActionButton extends VisibilityAwareImageButton implements 
         }
     }
 
-    @Override // androidx.core.widget.TintableImageSourceView
+    @Override
     public PorterDuff.Mode getSupportImageTintMode() {
         return this.imageMode;
     }
@@ -269,28 +326,28 @@ public class FloatingActionButton extends VisibilityAwareImageButton implements 
         drawable.mutate().setColorFilter(AppCompatDrawableManager.getPorterDuffColorFilter(colorForState, mode));
     }
 
-    @Override // android.view.View
+    @Override
     public void setBackgroundDrawable(Drawable drawable) {
         Log.i(LOG_TAG, "Setting a custom background is not supported.");
     }
 
-    @Override // android.view.View
+    @Override
     public void setBackgroundResource(int i) {
         Log.i(LOG_TAG, "Setting a custom background is not supported.");
     }
 
-    @Override // android.view.View
+    @Override
     public void setBackgroundColor(int i) {
         Log.i(LOG_TAG, "Setting a custom background is not supported.");
     }
 
-    @Override // android.widget.ImageView
+    @Override
     public void setImageResource(int i) {
         this.imageHelper.setImageResource(i);
         onApplySupportImageTint();
     }
 
-    @Override // android.widget.ImageView
+    @Override
     public void setImageDrawable(Drawable drawable) {
         if (getDrawable() != drawable) {
             super.setImageDrawable(drawable);
@@ -301,12 +358,12 @@ public class FloatingActionButton extends VisibilityAwareImageButton implements 
         }
     }
 
-    @Override // com.google.android.material.shape.Shapeable
+    @Override
     public void setShapeAppearanceModel(ShapeAppearanceModel shapeAppearanceModel) {
         getImpl().setShapeAppearance(shapeAppearanceModel);
     }
 
-    @Override // com.google.android.material.shape.Shapeable
+    @Override
     public ShapeAppearanceModel getShapeAppearanceModel() {
         return (ShapeAppearanceModel) Preconditions.checkNotNull(getImpl().getShapeAppearance());
     }
@@ -322,18 +379,18 @@ public class FloatingActionButton extends VisibilityAwareImageButton implements 
         }
     }
 
-    @Override // com.google.android.material.internal.VisibilityAwareImageButton, android.widget.ImageView, android.view.View
+    @Override
     public void setVisibility(int i) {
         super.setVisibility(i);
     }
 
-    @Override // android.view.View
+    @Override
     public void setContentDescription(CharSequence charSequence) {
         super.setContentDescription(charSequence);
         updateTooltip();
     }
 
-    @Override // android.view.View
+    @Override
     public void setClickable(boolean z) {
         super.setClickable(z);
         updateTooltip();
@@ -390,22 +447,22 @@ public class FloatingActionButton extends VisibilityAwareImageButton implements 
         getImpl().removeOnHideAnimationListener(animatorListener);
     }
 
-    @Override // com.google.android.material.expandable.ExpandableWidget
+    @Override
     public boolean setExpanded(boolean z) {
         return this.expandableWidgetHelper.setExpanded(z);
     }
 
-    @Override // com.google.android.material.expandable.ExpandableWidget
+    @Override
     public boolean isExpanded() {
         return this.expandableWidgetHelper.isExpanded();
     }
 
-    @Override // com.google.android.material.expandable.ExpandableTransformationWidget
+    @Override
     public void setExpandedComponentIdHint(int i) {
         this.expandableWidgetHelper.setExpandedComponentIdHint(i);
     }
 
-    @Override // com.google.android.material.expandable.ExpandableTransformationWidget
+    @Override
     public int getExpandedComponentIdHint() {
         return this.expandableWidgetHelper.getExpandedComponentIdHint();
     }
@@ -437,13 +494,13 @@ public class FloatingActionButton extends VisibilityAwareImageButton implements 
         if (onVisibilityChangedListener == null) {
             return null;
         }
-        return new FloatingActionButtonImpl.InternalVisibilityChangedListener() { // from class: com.google.android.material.floatingactionbutton.FloatingActionButton.1
-            @Override // com.google.android.material.floatingactionbutton.FloatingActionButtonImpl.InternalVisibilityChangedListener
+        return new FloatingActionButtonImpl.InternalVisibilityChangedListener() {
+            @Override
             public void onShown() {
                 onVisibilityChangedListener.onShown(FloatingActionButton.this);
             }
 
-            @Override // com.google.android.material.floatingactionbutton.FloatingActionButtonImpl.InternalVisibilityChangedListener
+            @Override
             public void onHidden() {
                 onVisibilityChangedListener.onHidden(FloatingActionButton.this);
             }
@@ -476,8 +533,7 @@ public class FloatingActionButton extends VisibilityAwareImageButton implements 
         setCustomSize(0);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getSizeDimension() {
+    int getSizeDimension() {
         return getSizeDimension(this.size);
     }
 
@@ -499,29 +555,29 @@ public class FloatingActionButton extends VisibilityAwareImageButton implements 
         }
     }
 
-    @Override // android.widget.ImageView, android.view.View
+    @Override
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
         getImpl().onAttachedToWindow();
     }
 
-    @Override // android.widget.ImageView, android.view.View
+    @Override
     protected void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         getImpl().onDetachedFromWindow();
     }
 
-    @Override // android.widget.ImageView, android.view.View
+    @Override
     protected void drawableStateChanged() {
         super.drawableStateChanged();
     }
 
-    @Override // android.widget.ImageView, android.view.View
+    @Override
     public void jumpDrawablesToCurrentState() {
         super.jumpDrawablesToCurrentState();
     }
 
-    @Override // android.view.View
+    @Override
     protected Parcelable onSaveInstanceState() {
         Parcelable onSaveInstanceState = super.onSaveInstanceState();
         if (onSaveInstanceState == null) {
@@ -532,7 +588,7 @@ public class FloatingActionButton extends VisibilityAwareImageButton implements 
         return extendableSavedState;
     }
 
-    @Override // android.view.View
+    @Override
     protected void onRestoreInstanceState(Parcelable parcelable) {
         if (!(parcelable instanceof ExtendableSavedState)) {
             super.onRestoreInstanceState(parcelable);
@@ -575,7 +631,7 @@ public class FloatingActionButton extends VisibilityAwareImageButton implements 
         return getImpl().getContentBackground();
     }
 
-    @Override // android.view.View
+    @Override
     public boolean onTouchEvent(MotionEvent motionEvent) {
         if (motionEvent.getAction() == 0) {
             getTouchTargetRect(this.touchArea);
@@ -586,45 +642,44 @@ public class FloatingActionButton extends VisibilityAwareImageButton implements 
         return super.onTouchEvent(motionEvent);
     }
 
-    @Override // android.widget.ImageButton, android.widget.ImageView, android.view.View
+    @Override
     public CharSequence getAccessibilityClassName() {
         return ACCESSIBIILTY_FAB_ROLE;
     }
 
-    /* loaded from: classes4.dex */
     public static class Behavior extends BaseBehavior<FloatingActionButton> {
-        @Override // com.google.android.material.floatingactionbutton.FloatingActionButton.BaseBehavior
-        public /* bridge */ /* synthetic */ boolean getInsetDodgeRect(CoordinatorLayout coordinatorLayout, FloatingActionButton floatingActionButton, Rect rect) {
+        @Override
+        public boolean getInsetDodgeRect(CoordinatorLayout coordinatorLayout, FloatingActionButton floatingActionButton, Rect rect) {
             return super.getInsetDodgeRect(coordinatorLayout, floatingActionButton, rect);
         }
 
-        @Override // com.google.android.material.floatingactionbutton.FloatingActionButton.BaseBehavior
-        public /* bridge */ /* synthetic */ boolean isAutoHideEnabled() {
+        @Override
+        public boolean isAutoHideEnabled() {
             return super.isAutoHideEnabled();
         }
 
-        @Override // com.google.android.material.floatingactionbutton.FloatingActionButton.BaseBehavior, androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
-        public /* bridge */ /* synthetic */ void onAttachedToLayoutParams(CoordinatorLayout.LayoutParams layoutParams) {
+        @Override
+        public void onAttachedToLayoutParams(CoordinatorLayout.LayoutParams layoutParams) {
             super.onAttachedToLayoutParams(layoutParams);
         }
 
-        @Override // com.google.android.material.floatingactionbutton.FloatingActionButton.BaseBehavior
-        public /* bridge */ /* synthetic */ boolean onDependentViewChanged(CoordinatorLayout coordinatorLayout, FloatingActionButton floatingActionButton, View view) {
+        @Override
+        public boolean onDependentViewChanged(CoordinatorLayout coordinatorLayout, FloatingActionButton floatingActionButton, View view) {
             return super.onDependentViewChanged(coordinatorLayout, floatingActionButton, view);
         }
 
-        @Override // com.google.android.material.floatingactionbutton.FloatingActionButton.BaseBehavior
-        public /* bridge */ /* synthetic */ boolean onLayoutChild(CoordinatorLayout coordinatorLayout, FloatingActionButton floatingActionButton, int i) {
+        @Override
+        public boolean onLayoutChild(CoordinatorLayout coordinatorLayout, FloatingActionButton floatingActionButton, int i) {
             return super.onLayoutChild(coordinatorLayout, floatingActionButton, i);
         }
 
-        @Override // com.google.android.material.floatingactionbutton.FloatingActionButton.BaseBehavior
-        public /* bridge */ /* synthetic */ void setAutoHideEnabled(boolean z) {
+        @Override
+        public void setAutoHideEnabled(boolean z) {
             super.setAutoHideEnabled(z);
         }
 
-        @Override // com.google.android.material.floatingactionbutton.FloatingActionButton.BaseBehavior
-        public /* bridge */ /* synthetic */ void setInternalAutoHideListener(OnVisibilityChangedListener onVisibilityChangedListener) {
+        @Override
+        public void setInternalAutoHideListener(OnVisibilityChangedListener onVisibilityChangedListener) {
             super.setInternalAutoHideListener(onVisibilityChangedListener);
         }
 
@@ -636,7 +691,6 @@ public class FloatingActionButton extends VisibilityAwareImageButton implements 
         }
     }
 
-    /* loaded from: classes4.dex */
     protected static class BaseBehavior<T extends FloatingActionButton> extends CoordinatorLayout.Behavior<T> {
         private static final boolean AUTO_HIDE_DEFAULT = true;
         private boolean autoHideEnabled;
@@ -662,14 +716,14 @@ public class FloatingActionButton extends VisibilityAwareImageButton implements 
             return this.autoHideEnabled;
         }
 
-        @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
+        @Override
         public void onAttachedToLayoutParams(CoordinatorLayout.LayoutParams layoutParams) {
             if (layoutParams.dodgeInsetEdges == 0) {
                 layoutParams.dodgeInsetEdges = 80;
             }
         }
 
-        @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
+        @Override
         public boolean onDependentViewChanged(CoordinatorLayout coordinatorLayout, FloatingActionButton floatingActionButton, View view) {
             if (view instanceof AppBarLayout) {
                 updateFabVisibilityForAppBarLayout(coordinatorLayout, (AppBarLayout) view, floatingActionButton);
@@ -733,7 +787,7 @@ public class FloatingActionButton extends VisibilityAwareImageButton implements 
             return true;
         }
 
-        @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
+        @Override
         public boolean onLayoutChild(CoordinatorLayout coordinatorLayout, FloatingActionButton floatingActionButton, int i) {
             List<View> dependencies = coordinatorLayout.getDependencies(floatingActionButton);
             int size = dependencies.size();
@@ -754,7 +808,7 @@ public class FloatingActionButton extends VisibilityAwareImageButton implements 
             return true;
         }
 
-        @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
+        @Override
         public boolean getInsetDodgeRect(CoordinatorLayout coordinatorLayout, FloatingActionButton floatingActionButton, Rect rect) {
             Rect rect2 = floatingActionButton.shadowPadding;
             rect.set(floatingActionButton.getLeft() + rect2.left, floatingActionButton.getTop() + rect2.top, floatingActionButton.getRight() - rect2.right, floatingActionButton.getBottom() - rect2.bottom);
@@ -788,7 +842,7 @@ public class FloatingActionButton extends VisibilityAwareImageButton implements 
         }
     }
 
-    @Override // android.view.View
+    @Override
     public void setElevation(float f) {
         super.setElevation(f);
         getImpl().updateShapeElevation(f);
@@ -862,7 +916,6 @@ public class FloatingActionButton extends VisibilityAwareImageButton implements 
         getImpl().removeTransformationCallback(new TransformationCallbackWrapper(transformationCallback));
     }
 
-    /* loaded from: classes4.dex */
     class TransformationCallbackWrapper<T extends FloatingActionButton> implements FloatingActionButtonImpl.InternalTransformationCallback {
         private final TransformationCallback<T> listener;
 
@@ -870,14 +923,12 @@ public class FloatingActionButton extends VisibilityAwareImageButton implements 
             this.listener = transformationCallback;
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.android.material.floatingactionbutton.FloatingActionButtonImpl.InternalTransformationCallback
+        @Override
         public void onTranslationChanged() {
             this.listener.onTranslationChanged(FloatingActionButton.this);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.android.material.floatingactionbutton.FloatingActionButtonImpl.InternalTransformationCallback
+        @Override
         public void onScaleChanged() {
             this.listener.onScaleChanged(FloatingActionButton.this);
         }
@@ -891,31 +942,31 @@ public class FloatingActionButton extends VisibilityAwareImageButton implements 
         }
     }
 
-    @Override // android.view.View
+    @Override
     public void setTranslationX(float f) {
         super.setTranslationX(f);
         getImpl().onTranslationChanged();
     }
 
-    @Override // android.view.View
+    @Override
     public void setTranslationY(float f) {
         super.setTranslationY(f);
         getImpl().onTranslationChanged();
     }
 
-    @Override // android.view.View
+    @Override
     public void setTranslationZ(float f) {
         super.setTranslationZ(f);
         getImpl().onTranslationChanged();
     }
 
-    @Override // android.view.View
+    @Override
     public void setScaleX(float f) {
         super.setScaleX(f);
         getImpl().onScaleChanged();
     }
 
-    @Override // android.view.View
+    @Override
     public void setScaleY(float f) {
         super.setScaleY(f);
         getImpl().onScaleChanged();
@@ -932,32 +983,30 @@ public class FloatingActionButton extends VisibilityAwareImageButton implements 
         return this.impl;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public class ShadowDelegateImpl implements ShadowViewDelegate {
+    private class ShadowDelegateImpl implements ShadowViewDelegate {
         ShadowDelegateImpl() {
         }
 
-        @Override // com.google.android.material.shadow.ShadowViewDelegate
+        @Override
         public float getRadius() {
             return FloatingActionButton.this.getSizeDimension() / 2.0f;
         }
 
-        @Override // com.google.android.material.shadow.ShadowViewDelegate
+        @Override
         public void setShadowPadding(int i, int i2, int i3, int i4) {
             FloatingActionButton.this.shadowPadding.set(i, i2, i3, i4);
             FloatingActionButton floatingActionButton = FloatingActionButton.this;
             floatingActionButton.setPadding(i + floatingActionButton.imagePadding, i2 + FloatingActionButton.this.imagePadding, i3 + FloatingActionButton.this.imagePadding, i4 + FloatingActionButton.this.imagePadding);
         }
 
-        @Override // com.google.android.material.shadow.ShadowViewDelegate
+        @Override
         public void setBackgroundDrawable(Drawable drawable) {
             if (drawable != null) {
                 FloatingActionButton.super.setBackgroundDrawable(drawable);
             }
         }
 
-        @Override // com.google.android.material.shadow.ShadowViewDelegate
+        @Override
         public boolean isCompatPaddingEnabled() {
             return FloatingActionButton.this.compatPadding;
         }

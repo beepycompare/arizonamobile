@@ -33,8 +33,6 @@ import java.util.Set;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.concurrent.locks.Lock;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class zaaz extends GoogleApiClient implements zabu {
     zabs zab;
     final Map zac;
@@ -167,7 +165,7 @@ public final class zaaz extends GoogleApiClient implements zabu {
         ((zabv) Preconditions.checkNotNull(this.zal)).zae();
     }
 
-    @Override // com.google.android.gms.common.api.GoogleApiClient
+    @Override
     public final ConnectionResult blockingConnect() {
         Preconditions.checkState(Looper.myLooper() != Looper.getMainLooper(), "blockingConnect must not be called on the UI thread");
         Lock lock = this.zaj;
@@ -193,7 +191,7 @@ public final class zaaz extends GoogleApiClient implements zabu {
         }
     }
 
-    @Override // com.google.android.gms.common.api.GoogleApiClient
+    @Override
     public final PendingResult<Status> clearDefaultAccountAndReconnect() {
         Preconditions.checkState(isConnected(), "GoogleApiClient is not connected yet.");
         Integer num = this.zaw;
@@ -221,7 +219,7 @@ public final class zaaz extends GoogleApiClient implements zabu {
         return statusPendingResult;
     }
 
-    @Override // com.google.android.gms.common.api.GoogleApiClient
+    @Override
     public final void connect() {
         Lock lock = this.zaj;
         lock.lock();
@@ -269,7 +267,7 @@ public final class zaaz extends GoogleApiClient implements zabu {
         }
     }
 
-    @Override // com.google.android.gms.common.api.GoogleApiClient
+    @Override
     public final void disconnect() {
         Lock lock = this.zaj;
         lock.lock();
@@ -297,7 +295,7 @@ public final class zaaz extends GoogleApiClient implements zabu {
         }
     }
 
-    @Override // com.google.android.gms.common.api.GoogleApiClient
+    @Override
     public final void dump(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
         printWriter.append((CharSequence) str).append("mContext=").println(this.zan);
         printWriter.append((CharSequence) str).append("mResuming=").print(this.zap);
@@ -309,7 +307,7 @@ public final class zaaz extends GoogleApiClient implements zabu {
         }
     }
 
-    @Override // com.google.android.gms.common.api.GoogleApiClient
+    @Override
     public final <A extends Api.AnyClient, R extends Result, T extends BaseImplementation.ApiMethodImpl<R, A>> T enqueue(T t) {
         Api<?> api = t.getApi();
         boolean containsKey = this.zac.containsKey(t.getClientKey());
@@ -336,7 +334,7 @@ public final class zaaz extends GoogleApiClient implements zabu {
         }
     }
 
-    @Override // com.google.android.gms.common.api.GoogleApiClient
+    @Override
     public final <A extends Api.AnyClient, T extends BaseImplementation.ApiMethodImpl<? extends Result, A>> T execute(T t) {
         Map map = this.zac;
         Api<?> api = t.getApi();
@@ -371,14 +369,14 @@ public final class zaaz extends GoogleApiClient implements zabu {
         }
     }
 
-    @Override // com.google.android.gms.common.api.GoogleApiClient
+    @Override
     public final <C extends Api.Client> C getClient(Api.AnyClientKey<C> anyClientKey) {
         C c = (C) this.zac.get(anyClientKey);
         Preconditions.checkNotNull(c, "Appropriate Api was not requested.");
         return c;
     }
 
-    @Override // com.google.android.gms.common.api.GoogleApiClient
+    @Override
     public final ConnectionResult getConnectionResult(Api<?> api) {
         ConnectionResult connectionResult;
         Lock lock = this.zaj;
@@ -418,56 +416,56 @@ public final class zaaz extends GoogleApiClient implements zabu {
         }
     }
 
-    @Override // com.google.android.gms.common.api.GoogleApiClient
+    @Override
     public final Context getContext() {
         return this.zan;
     }
 
-    @Override // com.google.android.gms.common.api.GoogleApiClient
+    @Override
     public final Looper getLooper() {
         return this.zao;
     }
 
-    @Override // com.google.android.gms.common.api.GoogleApiClient
+    @Override
     public final boolean hasApi(Api<?> api) {
         return this.zac.containsKey(api.zac());
     }
 
-    @Override // com.google.android.gms.common.api.GoogleApiClient
+    @Override
     public final boolean hasConnectedApi(Api<?> api) {
         Api.Client client;
         return isConnected() && (client = (Api.Client) this.zac.get(api.zac())) != null && client.isConnected();
     }
 
-    @Override // com.google.android.gms.common.api.GoogleApiClient
+    @Override
     public final boolean isConnected() {
         zabv zabvVar = this.zal;
         return zabvVar != null && zabvVar.zai();
     }
 
-    @Override // com.google.android.gms.common.api.GoogleApiClient
+    @Override
     public final boolean isConnecting() {
         zabv zabvVar = this.zal;
         return zabvVar != null && zabvVar.zaj();
     }
 
-    @Override // com.google.android.gms.common.api.GoogleApiClient
+    @Override
     public final boolean isConnectionCallbacksRegistered(GoogleApiClient.ConnectionCallbacks connectionCallbacks) {
         return this.zak.zag(connectionCallbacks);
     }
 
-    @Override // com.google.android.gms.common.api.GoogleApiClient
+    @Override
     public final boolean isConnectionFailedListenerRegistered(GoogleApiClient.OnConnectionFailedListener onConnectionFailedListener) {
         return this.zak.zaj(onConnectionFailedListener);
     }
 
-    @Override // com.google.android.gms.common.api.GoogleApiClient
+    @Override
     public final boolean maybeSignIn(SignInConnectionListener signInConnectionListener) {
         zabv zabvVar = this.zal;
         return zabvVar != null && zabvVar.zak(signInConnectionListener);
     }
 
-    @Override // com.google.android.gms.common.api.GoogleApiClient
+    @Override
     public final void maybeSignOut() {
         zabv zabvVar = this.zal;
         if (zabvVar != null) {
@@ -475,23 +473,23 @@ public final class zaaz extends GoogleApiClient implements zabu {
         }
     }
 
-    @Override // com.google.android.gms.common.api.GoogleApiClient
+    @Override
     public final void reconnect() {
         disconnect();
         connect();
     }
 
-    @Override // com.google.android.gms.common.api.GoogleApiClient
+    @Override
     public final void registerConnectionCallbacks(GoogleApiClient.ConnectionCallbacks connectionCallbacks) {
         this.zak.zaf(connectionCallbacks);
     }
 
-    @Override // com.google.android.gms.common.api.GoogleApiClient
+    @Override
     public final void registerConnectionFailedListener(GoogleApiClient.OnConnectionFailedListener onConnectionFailedListener) {
         this.zak.zai(onConnectionFailedListener);
     }
 
-    @Override // com.google.android.gms.common.api.GoogleApiClient
+    @Override
     public final <L> ListenerHolder<L> registerListener(L l) {
         this.zaj.lock();
         try {
@@ -501,7 +499,7 @@ public final class zaaz extends GoogleApiClient implements zabu {
         }
     }
 
-    @Override // com.google.android.gms.common.api.GoogleApiClient
+    @Override
     public final void stopAutoManage(FragmentActivity fragmentActivity) {
         LifecycleActivity lifecycleActivity = new LifecycleActivity((Activity) fragmentActivity);
         int i = this.zam;
@@ -512,17 +510,17 @@ public final class zaaz extends GoogleApiClient implements zabu {
         throw new IllegalStateException("Called stopAutoManage but automatic lifecycle management is not enabled.");
     }
 
-    @Override // com.google.android.gms.common.api.GoogleApiClient
+    @Override
     public final void unregisterConnectionCallbacks(GoogleApiClient.ConnectionCallbacks connectionCallbacks) {
         this.zak.zah(connectionCallbacks);
     }
 
-    @Override // com.google.android.gms.common.api.GoogleApiClient
+    @Override
     public final void unregisterConnectionFailedListener(GoogleApiClient.OnConnectionFailedListener onConnectionFailedListener) {
         this.zak.zak(onConnectionFailedListener);
     }
 
-    @Override // com.google.android.gms.common.api.internal.zabu
+    @Override
     public final void zaa(Bundle bundle) {
         while (true) {
             Queue queue = this.zaa;
@@ -535,7 +533,7 @@ public final class zaaz extends GoogleApiClient implements zabu {
         }
     }
 
-    @Override // com.google.android.gms.common.api.internal.zabu
+    @Override
     public final void zab(ConnectionResult connectionResult) {
         if (!this.zat.isPlayServicesPossiblyUpdating(this.zan, connectionResult.getErrorCode())) {
             zad();
@@ -548,8 +546,7 @@ public final class zaaz extends GoogleApiClient implements zabu {
         zanVar.zaa();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final boolean zad() {
+    final boolean zad() {
         if (this.zap) {
             this.zap = false;
             zaax zaaxVar = this.zas;
@@ -565,20 +562,17 @@ public final class zaaz extends GoogleApiClient implements zabu {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final String zae() {
+    final String zae() {
         StringWriter stringWriter = new StringWriter();
         dump("", null, new PrintWriter(stringWriter), null);
         return stringWriter.toString();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zah(GoogleApiClient googleApiClient, StatusPendingResult statusPendingResult, boolean z) {
+    final void zah(GoogleApiClient googleApiClient, StatusPendingResult statusPendingResult, boolean z) {
         zal(googleApiClient, statusPendingResult, true);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zai() {
+    final void zai() {
         this.zaj.lock();
         try {
             if (this.zap) {
@@ -589,8 +583,7 @@ public final class zaaz extends GoogleApiClient implements zabu {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zaj() {
+    final void zaj() {
         this.zaj.lock();
         try {
             if (zad()) {
@@ -601,12 +594,11 @@ public final class zaaz extends GoogleApiClient implements zabu {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ Context zak() {
+    final Context zak() {
         return this.zan;
     }
 
-    @Override // com.google.android.gms.common.api.GoogleApiClient
+    @Override
     public final void zao(zacs zacsVar) {
         this.zaj.lock();
         try {
@@ -619,42 +611,66 @@ public final class zaaz extends GoogleApiClient implements zabu {
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:17:0x003b, code lost:
-        if (r4 != false) goto L17;
-     */
-    @Override // com.google.android.gms.common.api.GoogleApiClient
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final void zap(zacs zacsVar) {
-        Lock lock = this.zaj;
-        lock.lock();
-        try {
-            Set set = this.zah;
-            if (set == null) {
-                Log.wtf("GoogleApiClientImpl", "Attempted to remove pending transform when no transforms are registered.", new Exception());
-            } else if (set.remove(zacsVar)) {
-                lock.lock();
-                Set set2 = this.zah;
-                if (set2 == null) {
-                    lock.unlock();
-                } else {
-                    boolean isEmpty = set2.isEmpty();
-                    this.zaj.unlock();
-                }
-                zabv zabvVar = this.zal;
-                if (zabvVar != null) {
-                    zabvVar.zal();
-                }
-            } else {
-                Log.wtf("GoogleApiClientImpl", "Failed to remove pending transform - this may lead to memory leaks!", new Exception());
-            }
-        } finally {
-            this.zaj.unlock();
-        }
+    public final void zap(com.google.android.gms.common.api.internal.zacs r4) {
+        /*
+            r3 = this;
+            java.util.concurrent.locks.Lock r0 = r3.zaj
+            r0.lock()
+            java.util.Set r1 = r3.zah     // Catch: java.lang.Throwable -> L51
+            java.lang.String r2 = "GoogleApiClientImpl"
+            if (r1 != 0) goto L16
+            java.lang.String r4 = "Attempted to remove pending transform when no transforms are registered."
+            java.lang.Exception r0 = new java.lang.Exception     // Catch: java.lang.Throwable -> L51
+            r0.<init>()     // Catch: java.lang.Throwable -> L51
+            android.util.Log.wtf(r2, r4, r0)     // Catch: java.lang.Throwable -> L51
+            goto L44
+        L16:
+            boolean r4 = r1.remove(r4)     // Catch: java.lang.Throwable -> L51
+            if (r4 != 0) goto L27
+            java.lang.String r4 = "Failed to remove pending transform - this may lead to memory leaks!"
+            java.lang.Exception r0 = new java.lang.Exception     // Catch: java.lang.Throwable -> L51
+            r0.<init>()     // Catch: java.lang.Throwable -> L51
+            android.util.Log.wtf(r2, r4, r0)     // Catch: java.lang.Throwable -> L51
+            goto L44
+        L27:
+            r0.lock()     // Catch: java.lang.Throwable -> L51
+            java.util.Set r4 = r3.zah     // Catch: java.lang.Throwable -> L4a
+            if (r4 != 0) goto L32
+            r0.unlock()     // Catch: java.lang.Throwable -> L51
+            goto L3d
+        L32:
+            boolean r4 = r4.isEmpty()     // Catch: java.lang.Throwable -> L4a
+            java.util.concurrent.locks.Lock r0 = r3.zaj     // Catch: java.lang.Throwable -> L51
+            r0.unlock()     // Catch: java.lang.Throwable -> L51
+            if (r4 == 0) goto L44
+        L3d:
+            com.google.android.gms.common.api.internal.zabv r4 = r3.zal     // Catch: java.lang.Throwable -> L51
+            if (r4 == 0) goto L44
+            r4.zal()     // Catch: java.lang.Throwable -> L51
+        L44:
+            java.util.concurrent.locks.Lock r3 = r3.zaj
+            r3.unlock()
+            return
+        L4a:
+            r4 = move-exception
+            java.util.concurrent.locks.Lock r0 = r3.zaj     // Catch: java.lang.Throwable -> L51
+            r0.unlock()     // Catch: java.lang.Throwable -> L51
+            throw r4     // Catch: java.lang.Throwable -> L51
+        L51:
+            r4 = move-exception
+            java.util.concurrent.locks.Lock r3 = r3.zaj
+            r3.unlock()
+            throw r4
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.gms.common.api.internal.zaaz.zap(com.google.android.gms.common.api.internal.zacs):void");
     }
 
-    @Override // com.google.android.gms.common.api.internal.zabu
+    @Override
     public final void zac(int i, boolean z) {
         if (i == 1) {
             if (!z && !this.zap) {
@@ -682,7 +698,7 @@ public final class zaaz extends GoogleApiClient implements zabu {
         }
     }
 
-    @Override // com.google.android.gms.common.api.GoogleApiClient
+    @Override
     public final ConnectionResult blockingConnect(long j, TimeUnit timeUnit) {
         Preconditions.checkState(Looper.myLooper() != Looper.getMainLooper(), "blockingConnect must not be called on the UI thread");
         Preconditions.checkNotNull(timeUnit, "TimeUnit must not be null");
@@ -708,7 +724,7 @@ public final class zaaz extends GoogleApiClient implements zabu {
         }
     }
 
-    @Override // com.google.android.gms.common.api.GoogleApiClient
+    @Override
     public final void connect(int i) {
         this.zaj.lock();
         boolean z = true;

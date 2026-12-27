@@ -4,7 +4,6 @@ import androidx.constraintlayout.core.state.HelperReference;
 import androidx.constraintlayout.core.state.State;
 import androidx.constraintlayout.core.utils.GridCore;
 import androidx.constraintlayout.core.widgets.HelperWidget;
-/* loaded from: classes2.dex */
 public class GridReference extends HelperReference {
     private static final String SPANS_RESPECT_WIDGET_ORDER_STRING = "spansrespectwidgetorder";
     private static final String SUB_GRID_BY_COL_ROW_STRING = "subgridbycolrow";
@@ -164,7 +163,7 @@ public class GridReference extends HelperReference {
         this.mSkips = str;
     }
 
-    @Override // androidx.constraintlayout.core.state.HelperReference
+    @Override
     public HelperWidget getHelperWidget() {
         if (this.mGrid == null) {
             this.mGrid = new GridCore();
@@ -172,7 +171,7 @@ public class GridReference extends HelperReference {
         return this.mGrid;
     }
 
-    @Override // androidx.constraintlayout.core.state.HelperReference
+    @Override
     public void setHelperWidget(HelperWidget helperWidget) {
         if (helperWidget instanceof GridCore) {
             this.mGrid = (GridCore) helperWidget;
@@ -189,7 +188,7 @@ public class GridReference extends HelperReference {
         this.mOrientation = i;
     }
 
-    @Override // androidx.constraintlayout.core.state.HelperReference, androidx.constraintlayout.core.state.ConstraintReference, androidx.constraintlayout.core.state.Reference
+    @Override
     public void apply() {
         getHelperWidget();
         this.mGrid.setOrientation(this.mOrientation);

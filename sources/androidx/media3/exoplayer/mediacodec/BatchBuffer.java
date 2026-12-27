@@ -3,7 +3,6 @@ package androidx.media3.exoplayer.mediacodec;
 import androidx.media3.decoder.DecoderInputBuffer;
 import com.google.common.base.Preconditions;
 import java.nio.ByteBuffer;
-/* loaded from: classes3.dex */
 final class BatchBuffer extends DecoderInputBuffer {
     public static final int DEFAULT_MAX_SAMPLE_COUNT = 32;
     static final int MAX_SIZE_BYTES = 3072000;
@@ -16,7 +15,7 @@ final class BatchBuffer extends DecoderInputBuffer {
         this.maxSampleCount = 32;
     }
 
-    @Override // androidx.media3.decoder.DecoderInputBuffer, androidx.media3.decoder.Buffer
+    @Override
     public void clear() {
         super.clear();
         this.sampleCount = 0;

@@ -5,8 +5,6 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public class ModuleInstallIntentResponse extends AbstractSafeParcelable {
     public static final Parcelable.Creator<ModuleInstallIntentResponse> CREATOR = new zab();
     private final PendingIntent zaa;
@@ -19,7 +17,7 @@ public class ModuleInstallIntentResponse extends AbstractSafeParcelable {
         return this.zaa;
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public void writeToParcel(Parcel parcel, int i) {
         int beginObjectHeader = SafeParcelWriter.beginObjectHeader(parcel);
         SafeParcelWriter.writeParcelable(parcel, 1, getPendingIntent(), i, false);

@@ -11,13 +11,11 @@ import kotlin.Result;
 import kotlin.ResultKt;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: LocalLifecycleOwner.android.kt */
 @Metadata(d1 = {"\u0000\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\"\u001d\u0010\u0000\u001a\b\u0012\u0004\u0012\u00020\u00020\u0001¢\u0006\u000e\n\u0000\u0012\u0004\b\u0003\u0010\u0004\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u0007"}, d2 = {"LocalLifecycleOwner", "Landroidx/compose/runtime/ProvidableCompositionLocal;", "Landroidx/lifecycle/LifecycleOwner;", "getLocalLifecycleOwner$annotations", "()V", "getLocalLifecycleOwner", "()Landroidx/compose/runtime/ProvidableCompositionLocal;", "lifecycle-runtime-compose"}, k = 2, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class LocalLifecycleOwnerKt {
     private static final ProvidableCompositionLocal<LifecycleOwner> LocalLifecycleOwner;
 
-    public static /* synthetic */ void getLocalLifecycleOwner$annotations() {
+    public static void getLocalLifecycleOwner$annotations() {
     }
 
     public static final ProvidableCompositionLocal<LifecycleOwner> getLocalLifecycleOwner() {
@@ -25,7 +23,7 @@ public final class LocalLifecycleOwnerKt {
     }
 
     static {
-        Object m9974constructorimpl;
+        Object m9975constructorimpl;
         ProvidableCompositionLocal providableCompositionLocal;
         try {
             Result.Companion companion = Result.Companion;
@@ -49,15 +47,15 @@ public final class LocalLifecycleOwnerKt {
                 }
             }
             providableCompositionLocal = null;
-            m9974constructorimpl = Result.m9974constructorimpl(providableCompositionLocal);
+            m9975constructorimpl = Result.m9975constructorimpl(providableCompositionLocal);
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            m9974constructorimpl = Result.m9974constructorimpl(ResultKt.createFailure(th));
+            m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
         }
-        ProvidableCompositionLocal<LifecycleOwner> providableCompositionLocal2 = Result.m9980isFailureimpl(m9974constructorimpl) ? null : m9974constructorimpl;
+        ProvidableCompositionLocal<LifecycleOwner> providableCompositionLocal2 = Result.m9981isFailureimpl(m9975constructorimpl) ? null : m9975constructorimpl;
         if (providableCompositionLocal2 == null) {
-            providableCompositionLocal2 = CompositionLocalKt.staticCompositionLocalOf(new Function0() { // from class: androidx.lifecycle.compose.LocalLifecycleOwnerKt$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function0
+            providableCompositionLocal2 = CompositionLocalKt.staticCompositionLocalOf(new Function0() {
+                @Override
                 public final Object invoke() {
                     LifecycleOwner LocalLifecycleOwner$lambda$0$1;
                     LocalLifecycleOwner$lambda$0$1 = LocalLifecycleOwnerKt.LocalLifecycleOwner$lambda$0$1();
@@ -68,7 +66,6 @@ public final class LocalLifecycleOwnerKt {
         LocalLifecycleOwner = providableCompositionLocal2;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final LifecycleOwner LocalLifecycleOwner$lambda$0$1() {
         throw new IllegalStateException("CompositionLocal LocalLifecycleOwner not present".toString());
     }

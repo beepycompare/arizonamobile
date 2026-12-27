@@ -2,7 +2,6 @@ package androidx.transition;
 
 import android.graphics.Rect;
 import android.view.ViewGroup;
-/* loaded from: classes3.dex */
 public class CircularPropagation extends VisibilityPropagation {
     private float mPropagationSpeed = 3.0f;
 
@@ -13,7 +12,7 @@ public class CircularPropagation extends VisibilityPropagation {
         this.mPropagationSpeed = f;
     }
 
-    @Override // androidx.transition.TransitionPropagation
+    @Override
     public long getStartDelay(ViewGroup viewGroup, Transition transition, TransitionValues transitionValues, TransitionValues transitionValues2) {
         int i;
         int[] iArr;

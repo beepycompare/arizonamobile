@@ -1,5 +1,4 @@
 package com.google.firebase.crashlytics.internal.stacktrace;
-/* loaded from: classes4.dex */
 public class MiddleOutFallbackStrategy implements StackTraceTrimmingStrategy {
     private final int maximumStackSize;
     private final MiddleOutStrategy middleOutStrategy;
@@ -11,7 +10,7 @@ public class MiddleOutFallbackStrategy implements StackTraceTrimmingStrategy {
         this.middleOutStrategy = new MiddleOutStrategy(i);
     }
 
-    @Override // com.google.firebase.crashlytics.internal.stacktrace.StackTraceTrimmingStrategy
+    @Override
     public StackTraceElement[] getTrimmedStackTrace(StackTraceElement[] stackTraceElementArr) {
         StackTraceTrimmingStrategy[] stackTraceTrimmingStrategyArr;
         if (stackTraceElementArr.length <= this.maximumStackSize) {

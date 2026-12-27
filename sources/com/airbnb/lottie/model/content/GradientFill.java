@@ -10,7 +10,6 @@ import com.airbnb.lottie.model.animatable.AnimatableGradientColorValue;
 import com.airbnb.lottie.model.animatable.AnimatableIntegerValue;
 import com.airbnb.lottie.model.animatable.AnimatablePointValue;
 import com.airbnb.lottie.model.layer.BaseLayer;
-/* loaded from: classes3.dex */
 public class GradientFill implements ContentModel {
     private final AnimatablePointValue endPoint;
     private final Path.FillType fillType;
@@ -68,7 +67,7 @@ public class GradientFill implements ContentModel {
         return this.hidden;
     }
 
-    @Override // com.airbnb.lottie.model.content.ContentModel
+    @Override
     public Content toContent(LottieDrawable lottieDrawable, LottieComposition lottieComposition, BaseLayer baseLayer) {
         return new GradientFillContent(lottieDrawable, lottieComposition, baseLayer, this);
     }

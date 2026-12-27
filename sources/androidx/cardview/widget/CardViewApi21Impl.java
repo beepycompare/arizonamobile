@@ -3,14 +3,15 @@ package androidx.cardview.widget;
 import android.content.Context;
 import android.content.res.ColorStateList;
 import android.view.View;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes.dex */
-public class CardViewApi21Impl implements CardViewImpl {
-    @Override // androidx.cardview.widget.CardViewImpl
+class CardViewApi21Impl implements CardViewImpl {
+    @Override
     public void initStatic() {
     }
 
-    @Override // androidx.cardview.widget.CardViewImpl
+    CardViewApi21Impl() {
+    }
+
+    @Override
     public void initialize(CardViewDelegate cardViewDelegate, Context context, ColorStateList colorStateList, float f, float f2, float f3) {
         cardViewDelegate.setCardBackground(new RoundRectDrawable(colorStateList, f));
         View cardView = cardViewDelegate.getCardView();
@@ -19,48 +20,48 @@ public class CardViewApi21Impl implements CardViewImpl {
         setMaxElevation(cardViewDelegate, f3);
     }
 
-    @Override // androidx.cardview.widget.CardViewImpl
+    @Override
     public void setRadius(CardViewDelegate cardViewDelegate, float f) {
         getCardBackground(cardViewDelegate).setRadius(f);
     }
 
-    @Override // androidx.cardview.widget.CardViewImpl
+    @Override
     public void setMaxElevation(CardViewDelegate cardViewDelegate, float f) {
         getCardBackground(cardViewDelegate).setPadding(f, cardViewDelegate.getUseCompatPadding(), cardViewDelegate.getPreventCornerOverlap());
         updatePadding(cardViewDelegate);
     }
 
-    @Override // androidx.cardview.widget.CardViewImpl
+    @Override
     public float getMaxElevation(CardViewDelegate cardViewDelegate) {
         return getCardBackground(cardViewDelegate).getPadding();
     }
 
-    @Override // androidx.cardview.widget.CardViewImpl
+    @Override
     public float getMinWidth(CardViewDelegate cardViewDelegate) {
         return getRadius(cardViewDelegate) * 2.0f;
     }
 
-    @Override // androidx.cardview.widget.CardViewImpl
+    @Override
     public float getMinHeight(CardViewDelegate cardViewDelegate) {
         return getRadius(cardViewDelegate) * 2.0f;
     }
 
-    @Override // androidx.cardview.widget.CardViewImpl
+    @Override
     public float getRadius(CardViewDelegate cardViewDelegate) {
         return getCardBackground(cardViewDelegate).getRadius();
     }
 
-    @Override // androidx.cardview.widget.CardViewImpl
+    @Override
     public void setElevation(CardViewDelegate cardViewDelegate, float f) {
         cardViewDelegate.getCardView().setElevation(f);
     }
 
-    @Override // androidx.cardview.widget.CardViewImpl
+    @Override
     public float getElevation(CardViewDelegate cardViewDelegate) {
         return cardViewDelegate.getCardView().getElevation();
     }
 
-    @Override // androidx.cardview.widget.CardViewImpl
+    @Override
     public void updatePadding(CardViewDelegate cardViewDelegate) {
         if (!cardViewDelegate.getUseCompatPadding()) {
             cardViewDelegate.setShadowPadding(0, 0, 0, 0);
@@ -73,22 +74,22 @@ public class CardViewApi21Impl implements CardViewImpl {
         cardViewDelegate.setShadowPadding(ceil, ceil2, ceil, ceil2);
     }
 
-    @Override // androidx.cardview.widget.CardViewImpl
+    @Override
     public void onCompatPaddingChanged(CardViewDelegate cardViewDelegate) {
         setMaxElevation(cardViewDelegate, getMaxElevation(cardViewDelegate));
     }
 
-    @Override // androidx.cardview.widget.CardViewImpl
+    @Override
     public void onPreventCornerOverlapChanged(CardViewDelegate cardViewDelegate) {
         setMaxElevation(cardViewDelegate, getMaxElevation(cardViewDelegate));
     }
 
-    @Override // androidx.cardview.widget.CardViewImpl
+    @Override
     public void setBackgroundColor(CardViewDelegate cardViewDelegate, ColorStateList colorStateList) {
         getCardBackground(cardViewDelegate).setColor(colorStateList);
     }
 
-    @Override // androidx.cardview.widget.CardViewImpl
+    @Override
     public ColorStateList getBackgroundColor(CardViewDelegate cardViewDelegate) {
         return getCardBackground(cardViewDelegate).getColor();
     }

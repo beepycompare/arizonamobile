@@ -2,9 +2,8 @@ package com.arizona.launcher.ui.notifications;
 
 import com.arizona.launcher.ui.notifications.NotificationsViewModel_HiltModules;
 import dagger.internal.Factory;
-/* loaded from: classes3.dex */
 public final class NotificationsViewModel_HiltModules_KeyModule_ProvideFactory implements Factory<Boolean> {
-    @Override // javax.inject.Provider, jakarta.inject.Provider
+    @Override
     public Boolean get() {
         return Boolean.valueOf(provide());
     }
@@ -17,7 +16,6 @@ public final class NotificationsViewModel_HiltModules_KeyModule_ProvideFactory i
         return NotificationsViewModel_HiltModules.KeyModule.provide();
     }
 
-    /* loaded from: classes3.dex */
     private static final class InstanceHolder {
         static final NotificationsViewModel_HiltModules_KeyModule_ProvideFactory INSTANCE = new NotificationsViewModel_HiltModules_KeyModule_ProvideFactory();
 

@@ -25,11 +25,8 @@ import kotlin.ranges.IntRange;
 import kotlin.ranges.RangesKt;
 import kotlin.sequences.Sequence;
 import kotlin.sequences.SequencesKt;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: Strings.kt */
 @Metadata(d1 = {"\u0000®\u0001\n\u0000\n\u0002\u0010\r\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\f\n\u0002\u0010\u000b\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0010\u0019\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\f\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u001a\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0013\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u001e\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0011\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0010 \n\u0002\b\f\u001a%\u0010\u0000\u001a\u00020\u0001*\u00020\u00012\u0012\u0010\u0002\u001a\u000e\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00050\u0003H\u0086\u0088\u0004ø\u0001\u0000\u001a%\u0010\u0000\u001a\u00020\u0006*\u00020\u00062\u0012\u0010\u0002\u001a\u000e\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00050\u0003H\u0086\u0088\u0004ø\u0001\u0000\u001a%\u0010\u0007\u001a\u00020\u0001*\u00020\u00012\u0012\u0010\u0002\u001a\u000e\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00050\u0003H\u0086\u0088\u0004ø\u0001\u0000\u001a%\u0010\u0007\u001a\u00020\u0006*\u00020\u00062\u0012\u0010\u0002\u001a\u000e\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00050\u0003H\u0086\u0088\u0004ø\u0001\u0000\u001a%\u0010\b\u001a\u00020\u0001*\u00020\u00012\u0012\u0010\u0002\u001a\u000e\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00050\u0003H\u0086\u0088\u0004ø\u0001\u0000\u001a%\u0010\b\u001a\u00020\u0006*\u00020\u00062\u0012\u0010\u0002\u001a\u000e\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00050\u0003H\u0086\u0088\u0004ø\u0001\u0000\u001a\u001a\u0010\u0000\u001a\u00020\u0001*\u00020\u00012\n\u0010\t\u001a\u00020\n\"\u00020\u0004H\u0086\u0080\u0004\u001a\u001a\u0010\u0000\u001a\u00020\u0006*\u00020\u00062\n\u0010\t\u001a\u00020\n\"\u00020\u0004H\u0086\u0080\u0004\u001a\u001a\u0010\u0007\u001a\u00020\u0001*\u00020\u00012\n\u0010\t\u001a\u00020\n\"\u00020\u0004H\u0086\u0080\u0004\u001a\u001a\u0010\u0007\u001a\u00020\u0006*\u00020\u00062\n\u0010\t\u001a\u00020\n\"\u00020\u0004H\u0086\u0080\u0004\u001a\u001a\u0010\b\u001a\u00020\u0001*\u00020\u00012\n\u0010\t\u001a\u00020\n\"\u00020\u0004H\u0086\u0080\u0004\u001a\u001a\u0010\b\u001a\u00020\u0006*\u00020\u00062\n\u0010\t\u001a\u00020\n\"\u00020\u0004H\u0086\u0080\u0004\u001a\u000e\u0010\u0000\u001a\u00020\u0001*\u00020\u0001H\u0086\u0080\u0004\u001a\u0012\u0010\u0000\u001a\u00020\u0006*\u00020\u0006H\u0087\u0088\u0004b\u0002\b\u000b\u001a\u000e\u0010\u0007\u001a\u00020\u0001*\u00020\u0001H\u0086\u0080\u0004\u001a\u0012\u0010\u0007\u001a\u00020\u0006*\u00020\u0006H\u0087\u0088\u0004b\u0002\b\u000b\u001a\u000e\u0010\b\u001a\u00020\u0001*\u00020\u0001H\u0086\u0080\u0004\u001a\u0012\u0010\b\u001a\u00020\u0006*\u00020\u0006H\u0087\u0088\u0004b\u0002\b\u000b\u001a \u0010\f\u001a\u00020\u0001*\u00020\u00012\u0006\u0010\r\u001a\u00020\u000e2\b\b\u0002\u0010\u000f\u001a\u00020\u0004H\u0086\u0080\u0004\u001a \u0010\f\u001a\u00020\u0006*\u00020\u00062\u0006\u0010\r\u001a\u00020\u000e2\b\b\u0002\u0010\u000f\u001a\u00020\u0004H\u0086\u0080\u0004\u001a \u0010\u0010\u001a\u00020\u0001*\u00020\u00012\u0006\u0010\r\u001a\u00020\u000e2\b\b\u0002\u0010\u000f\u001a\u00020\u0004H\u0086\u0080\u0004\u001a \u0010\u0010\u001a\u00020\u0006*\u00020\u00062\u0006\u0010\r\u001a\u00020\u000e2\b\b\u0002\u0010\u000f\u001a\u00020\u0004H\u0086\u0080\u0004\u001a%\u0010\u0011\u001a\u00020\u0005*\u0004\u0018\u00010\u0001H\u0087\u0088\u0004b\u0002\b\u000b\u0082\u0002\u000e\n\f\b\u0000\u0012\u0002\u0018\u0001\u001a\u0004\b\u0003\u0010\u0000\u001a\u0012\u0010\u0012\u001a\u00020\u0005*\u00020\u0001H\u0087\u0088\u0004b\u0002\b\u000b\u001a\u0012\u0010\u0013\u001a\u00020\u0005*\u00020\u0001H\u0087\u0088\u0004b\u0002\b\u000b\u001a\u000e\u0010\u0014\u001a\u00020\u0005*\u00020\u0001H\u0086\u0080\u0004\u001a\u0012\u0010\u0015\u001a\u00020\u0005*\u00020\u0001H\u0087\u0088\u0004b\u0002\b\u000b\u001a%\u0010\u0016\u001a\u00020\u0005*\u0004\u0018\u00010\u0001H\u0087\u0088\u0004b\u0002\b\u000b\u0082\u0002\u000e\n\f\b\u0000\u0012\u0002\u0018\u0001\u001a\u0004\b\u0003\u0010\u0000\u001a\u000e\u0010\u0017\u001a\u00020\u0018*\u00020\u0001H\u0086\u0082\u0004\u001a\u0014\u0010\u0019\u001a\u00020\u0006*\u0004\u0018\u00010\u0006H\u0087\u0088\u0004b\u0002\b\u000b\u001aW\u0010\u001a\u001a\u0002H\u001b\"\f\b\u0000\u0010\u001c*\u00020\u0001*\u0002H\u001b\"\u0004\b\u0001\u0010\u001b*\u0002H\u001c2\f\u0010\u001d\u001a\b\u0012\u0004\u0012\u0002H\u001b0\u001eH\u0087\u0088\u0004b\f\b \u0012\b\b!\u0012\u0004\b\b(\"b\u0002\b\u000bø\u0001\u0000\u0082\u0002\n\n\b\b\u0001\u0012\u0002\u0010\u0001 \u0000¢\u0006\u0002\u0010\u001f\u001aW\u0010#\u001a\u0002H\u001b\"\f\b\u0000\u0010\u001c*\u00020\u0001*\u0002H\u001b\"\u0004\b\u0001\u0010\u001b*\u0002H\u001c2\f\u0010\u001d\u001a\b\u0012\u0004\u0012\u0002H\u001b0\u001eH\u0087\u0088\u0004b\f\b \u0012\b\b!\u0012\u0004\b\b(\"b\u0002\b\u000bø\u0001\u0000\u0082\u0002\n\n\b\b\u0001\u0012\u0002\u0010\u0001 \u0000¢\u0006\u0002\u0010\u001f\u001a\u0016\u0010+\u001a\u00020\u0005*\u00020\u00012\u0006\u0010,\u001a\u00020\u000eH\u0086\u0080\u0004\u001a\u0016\u0010-\u001a\u00020\u0006*\u00020\u00062\u0006\u0010.\u001a\u00020%H\u0086\u0080\u0004\u001a\u0016\u0010/\u001a\u00020\u0001*\u00020\u00012\u0006\u0010.\u001a\u00020%H\u0086\u0080\u0004\u001af\u0010/\u001a\u00020\u0001*\u00020\u00062\u0006\u00100\u001a\u00020\u000e2\u0006\u00101\u001a\u00020\u000eH\u0087\u0088\u0004b\u0002\b\u000bb*\b2\u0012\b\b3\u0012\u0004\b\b(4\u0012\u001c\b5\u0012\u0018\b\u000bB\u0014\b6\u0012\b\b7\u0012\u0004\b\b(8\u0012\u0006\b9\u0012\u0002\b\fb\u0016\b:\u0012\b\b;\u0012\u0004\b\b(<\u0012\b\b=\u0012\u0004\b\b(>\u001a$\u0010-\u001a\u00020\u0006*\u00020\u00012\u0006\u0010?\u001a\u00020\u000e2\b\b\u0002\u0010@\u001a\u00020\u000eH\u0087\u0088\u0004b\u0002\b\u000b\u001a\u0016\u0010-\u001a\u00020\u0006*\u00020\u00012\u0006\u0010.\u001a\u00020%H\u0086\u0080\u0004\u001a \u0010A\u001a\u00020\u0006*\u00020\u00062\u0006\u0010B\u001a\u00020\u00042\b\b\u0002\u0010C\u001a\u00020\u0006H\u0086\u0080\u0004\u001a \u0010A\u001a\u00020\u0006*\u00020\u00062\u0006\u0010B\u001a\u00020\u00062\b\b\u0002\u0010C\u001a\u00020\u0006H\u0086\u0080\u0004\u001a \u0010D\u001a\u00020\u0006*\u00020\u00062\u0006\u0010B\u001a\u00020\u00042\b\b\u0002\u0010C\u001a\u00020\u0006H\u0086\u0080\u0004\u001a \u0010D\u001a\u00020\u0006*\u00020\u00062\u0006\u0010B\u001a\u00020\u00062\b\b\u0002\u0010C\u001a\u00020\u0006H\u0086\u0080\u0004\u001a \u0010E\u001a\u00020\u0006*\u00020\u00062\u0006\u0010B\u001a\u00020\u00042\b\b\u0002\u0010C\u001a\u00020\u0006H\u0086\u0080\u0004\u001a \u0010E\u001a\u00020\u0006*\u00020\u00062\u0006\u0010B\u001a\u00020\u00062\b\b\u0002\u0010C\u001a\u00020\u0006H\u0086\u0080\u0004\u001a \u0010F\u001a\u00020\u0006*\u00020\u00062\u0006\u0010B\u001a\u00020\u00042\b\b\u0002\u0010C\u001a\u00020\u0006H\u0086\u0080\u0004\u001a \u0010F\u001a\u00020\u0006*\u00020\u00062\u0006\u0010B\u001a\u00020\u00062\b\b\u0002\u0010C\u001a\u00020\u0006H\u0086\u0080\u0004\u001a&\u0010G\u001a\u00020\u0001*\u00020\u00012\u0006\u0010?\u001a\u00020\u000e2\u0006\u0010@\u001a\u00020\u000e2\u0006\u0010H\u001a\u00020\u0001H\u0086\u0080\u0004\u001a*\u0010G\u001a\u00020\u0006*\u00020\u00062\u0006\u0010?\u001a\u00020\u000e2\u0006\u0010@\u001a\u00020\u000e2\u0006\u0010H\u001a\u00020\u0001H\u0087\u0088\u0004b\u0002\b\u000b\u001a\u001e\u0010G\u001a\u00020\u0001*\u00020\u00012\u0006\u0010.\u001a\u00020%2\u0006\u0010H\u001a\u00020\u0001H\u0086\u0080\u0004\u001a\"\u0010G\u001a\u00020\u0006*\u00020\u00062\u0006\u0010.\u001a\u00020%2\u0006\u0010H\u001a\u00020\u0001H\u0087\u0088\u0004b\u0002\b\u000b\u001a\u001e\u0010I\u001a\u00020\u0001*\u00020\u00012\u0006\u0010?\u001a\u00020\u000e2\u0006\u0010@\u001a\u00020\u000eH\u0086\u0080\u0004\u001a\"\u0010I\u001a\u00020\u0006*\u00020\u00062\u0006\u0010?\u001a\u00020\u000e2\u0006\u0010@\u001a\u00020\u000eH\u0087\u0088\u0004b\u0002\b\u000b\u001a\u0016\u0010I\u001a\u00020\u0001*\u00020\u00012\u0006\u0010.\u001a\u00020%H\u0086\u0080\u0004\u001a\u001a\u0010I\u001a\u00020\u0006*\u00020\u00062\u0006\u0010.\u001a\u00020%H\u0087\u0088\u0004b\u0002\b\u000b\u001a\u0016\u0010J\u001a\u00020\u0001*\u00020\u00012\u0006\u0010K\u001a\u00020\u0001H\u0086\u0080\u0004\u001a\u0016\u0010J\u001a\u00020\u0006*\u00020\u00062\u0006\u0010K\u001a\u00020\u0001H\u0086\u0080\u0004\u001a\u0016\u0010L\u001a\u00020\u0001*\u00020\u00012\u0006\u0010M\u001a\u00020\u0001H\u0086\u0080\u0004\u001a\u0016\u0010L\u001a\u00020\u0006*\u00020\u00062\u0006\u0010M\u001a\u00020\u0001H\u0086\u0080\u0004\u001a\u001e\u0010N\u001a\u00020\u0001*\u00020\u00012\u0006\u0010K\u001a\u00020\u00012\u0006\u0010M\u001a\u00020\u0001H\u0086\u0080\u0004\u001a\u001e\u0010N\u001a\u00020\u0006*\u00020\u00062\u0006\u0010K\u001a\u00020\u00012\u0006\u0010M\u001a\u00020\u0001H\u0086\u0080\u0004\u001a\u0016\u0010N\u001a\u00020\u0001*\u00020\u00012\u0006\u0010B\u001a\u00020\u0001H\u0086\u0080\u0004\u001a\u0016\u0010N\u001a\u00020\u0006*\u00020\u00062\u0006\u0010B\u001a\u00020\u0001H\u0086\u0080\u0004\u001a(\u0010O\u001a\u00020\u0006*\u00020\u00062\u0006\u0010B\u001a\u00020\u00042\u0006\u0010H\u001a\u00020\u00062\b\b\u0002\u0010C\u001a\u00020\u0006H\u0086\u0080\u0004\u001a(\u0010O\u001a\u00020\u0006*\u00020\u00062\u0006\u0010B\u001a\u00020\u00062\u0006\u0010H\u001a\u00020\u00062\b\b\u0002\u0010C\u001a\u00020\u0006H\u0086\u0080\u0004\u001a(\u0010P\u001a\u00020\u0006*\u00020\u00062\u0006\u0010B\u001a\u00020\u00042\u0006\u0010H\u001a\u00020\u00062\b\b\u0002\u0010C\u001a\u00020\u0006H\u0086\u0080\u0004\u001a(\u0010P\u001a\u00020\u0006*\u00020\u00062\u0006\u0010B\u001a\u00020\u00062\u0006\u0010H\u001a\u00020\u00062\b\b\u0002\u0010C\u001a\u00020\u0006H\u0086\u0080\u0004\u001a(\u0010Q\u001a\u00020\u0006*\u00020\u00062\u0006\u0010B\u001a\u00020\u00062\u0006\u0010H\u001a\u00020\u00062\b\b\u0002\u0010C\u001a\u00020\u0006H\u0086\u0080\u0004\u001a(\u0010Q\u001a\u00020\u0006*\u00020\u00062\u0006\u0010B\u001a\u00020\u00042\u0006\u0010H\u001a\u00020\u00062\b\b\u0002\u0010C\u001a\u00020\u0006H\u0086\u0080\u0004\u001a(\u0010R\u001a\u00020\u0006*\u00020\u00062\u0006\u0010B\u001a\u00020\u00042\u0006\u0010H\u001a\u00020\u00062\b\b\u0002\u0010C\u001a\u00020\u0006H\u0086\u0080\u0004\u001a(\u0010R\u001a\u00020\u0006*\u00020\u00062\u0006\u0010B\u001a\u00020\u00062\u0006\u0010H\u001a\u00020\u00062\b\b\u0002\u0010C\u001a\u00020\u0006H\u0086\u0080\u0004\u001a\"\u0010S\u001a\u00020\u0006*\u00020\u00012\u0006\u0010T\u001a\u00020U2\u0006\u0010H\u001a\u00020\u0006H\u0087\u0088\u0004b\u0002\b\u000b\u001a3\u0010S\u001a\u00020\u0006*\u00020\u00012\u0006\u0010T\u001a\u00020U2\u0014\b\b\u0010V\u001a\u000e\u0012\u0004\u0012\u00020W\u0012\u0004\u0012\u00020\u00010\u0003H\u0087\u0088\u0004b\u0002\b\u000bø\u0001\u0000\u001a\"\u0010X\u001a\u00020\u0006*\u00020\u00012\u0006\u0010T\u001a\u00020U2\u0006\u0010H\u001a\u00020\u0006H\u0087\u0088\u0004b\u0002\b\u000b\u001aN\u0010Y\u001a\u00020\u0006*\u00020\u00062\u0012\u0010V\u001a\u000e\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00040\u0003H\u0087\u0088\u0004b\f\b \u0012\b\b!\u0012\u0004\b\b([b\u0002\b\\b\f\b]\u0012\b\b^\u0012\u0004\b\b(Zb\u0002\b\u000bø\u0001\u0000¢\u0006\u0002\bZ\u001aN\u0010Y\u001a\u00020\u0006*\u00020\u00062\u0012\u0010V\u001a\u000e\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00010\u0003H\u0087\u0088\u0004b\f\b \u0012\b\b!\u0012\u0004\b\b([b\u0002\b\\b\f\b]\u0012\b\b^\u0012\u0004\b\b(_b\u0002\b\u000bø\u0001\u0000¢\u0006\u0002\b_\u001a\u001a\u0010`\u001a\u00020\u0005*\u00020\u00012\u0006\u0010T\u001a\u00020UH\u0087\u008c\u0004b\u0002\b\u000b\u001a6\u0010a\u001a\u00020\u0005*\u00020\u00012\u0006\u0010b\u001a\u00020\u000e2\u0006\u0010c\u001a\u00020\u00012\u0006\u0010d\u001a\u00020\u000e2\u0006\u0010\r\u001a\u00020\u000e2\u0006\u0010e\u001a\u00020\u0005H\u0080\u0080\u0004\u001a \u0010f\u001a\u00020\u0005*\u00020\u00012\u0006\u0010g\u001a\u00020\u00042\b\b\u0002\u0010e\u001a\u00020\u0005H\u0086\u0080\u0004\u001a \u0010h\u001a\u00020\u0005*\u00020\u00012\u0006\u0010g\u001a\u00020\u00042\b\b\u0002\u0010e\u001a\u00020\u0005H\u0086\u0080\u0004\u001a \u0010f\u001a\u00020\u0005*\u00020\u00012\u0006\u0010K\u001a\u00020\u00012\b\b\u0002\u0010e\u001a\u00020\u0005H\u0086\u0080\u0004\u001a(\u0010f\u001a\u00020\u0005*\u00020\u00012\u0006\u0010K\u001a\u00020\u00012\u0006\u0010?\u001a\u00020\u000e2\b\b\u0002\u0010e\u001a\u00020\u0005H\u0086\u0080\u0004\u001a \u0010h\u001a\u00020\u0005*\u00020\u00012\u0006\u0010M\u001a\u00020\u00012\b\b\u0002\u0010e\u001a\u00020\u0005H\u0086\u0080\u0004\u001a \u0010i\u001a\u00020\u0006*\u00020\u00012\u0006\u0010c\u001a\u00020\u00012\b\b\u0002\u0010e\u001a\u00020\u0005H\u0086\u0080\u0004\u001a \u0010j\u001a\u00020\u0006*\u00020\u00012\u0006\u0010c\u001a\u00020\u00012\b\b\u0002\u0010e\u001a\u00020\u0005H\u0086\u0080\u0004\u001a*\u0010k\u001a\u00020\u000e*\u00020\u00012\u0006\u0010\t\u001a\u00020\n2\b\b\u0002\u0010?\u001a\u00020\u000e2\b\b\u0002\u0010e\u001a\u00020\u0005H\u0086\u0080\u0004\u001a*\u0010l\u001a\u00020\u000e*\u00020\u00012\u0006\u0010\t\u001a\u00020\n2\b\b\u0002\u0010?\u001a\u00020\u000e2\b\b\u0002\u0010e\u001a\u00020\u0005H\u0086\u0080\u0004\u001a=\u0010m\u001a\u00020\u000e*\u00020\u00012\u0006\u0010c\u001a\u00020\u00012\u0006\u0010?\u001a\u00020\u000e2\u0006\u0010@\u001a\u00020\u000e2\u0006\u0010e\u001a\u00020\u00052\b\b\u0002\u0010n\u001a\u00020\u0005H\u0082\u0080\u0004¢\u0006\u0002\bo\u001aG\u0010p\u001a\u0010\u0012\u0004\u0012\u00020\u000e\u0012\u0004\u0012\u00020\u0006\u0018\u00010q*\u00020\u00012\f\u0010r\u001a\b\u0012\u0004\u0012\u00020\u00060s2\u0006\u0010?\u001a\u00020\u000e2\u0006\u0010e\u001a\u00020\u00052\u0006\u0010n\u001a\u00020\u0005H\u0082\u0080\u0004¢\u0006\u0002\bt\u001a>\u0010p\u001a\u0010\u0012\u0004\u0012\u00020\u000e\u0012\u0004\u0012\u00020\u0006\u0018\u00010q*\u00020\u00012\f\u0010r\u001a\b\u0012\u0004\u0012\u00020\u00060s2\b\b\u0002\u0010?\u001a\u00020\u000e2\b\b\u0002\u0010e\u001a\u00020\u0005H\u0086\u0080\u0004\u001a>\u0010u\u001a\u0010\u0012\u0004\u0012\u00020\u000e\u0012\u0004\u0012\u00020\u0006\u0018\u00010q*\u00020\u00012\f\u0010r\u001a\b\u0012\u0004\u0012\u00020\u00060s2\b\b\u0002\u0010?\u001a\u00020\u000e2\b\b\u0002\u0010e\u001a\u00020\u0005H\u0086\u0080\u0004\u001a0\u0010k\u001a\u00020\u000e*\u00020\u00012\f\u0010r\u001a\b\u0012\u0004\u0012\u00020\u00060s2\b\b\u0002\u0010?\u001a\u00020\u000e2\b\b\u0002\u0010e\u001a\u00020\u0005H\u0086\u0080\u0004\u001a0\u0010l\u001a\u00020\u000e*\u00020\u00012\f\u0010r\u001a\b\u0012\u0004\u0012\u00020\u00060s2\b\b\u0002\u0010?\u001a\u00020\u000e2\b\b\u0002\u0010e\u001a\u00020\u0005H\u0086\u0080\u0004\u001a*\u0010m\u001a\u00020\u000e*\u00020\u00012\u0006\u0010g\u001a\u00020\u00042\b\b\u0002\u0010?\u001a\u00020\u000e2\b\b\u0002\u0010e\u001a\u00020\u0005H\u0086\u0080\u0004\u001a*\u0010m\u001a\u00020\u000e*\u00020\u00012\u0006\u0010v\u001a\u00020\u00062\b\b\u0002\u0010?\u001a\u00020\u000e2\b\b\u0002\u0010e\u001a\u00020\u0005H\u0086\u0080\u0004\u001a*\u0010w\u001a\u00020\u000e*\u00020\u00012\u0006\u0010g\u001a\u00020\u00042\b\b\u0002\u0010?\u001a\u00020\u000e2\b\b\u0002\u0010e\u001a\u00020\u0005H\u0086\u0080\u0004\u001a*\u0010w\u001a\u00020\u000e*\u00020\u00012\u0006\u0010v\u001a\u00020\u00062\b\b\u0002\u0010?\u001a\u00020\u000e2\b\b\u0002\u0010e\u001a\u00020\u0005H\u0086\u0080\u0004\u001a \u0010x\u001a\u00020\u0005*\u00020\u00012\u0006\u0010c\u001a\u00020\u00012\b\b\u0002\u0010e\u001a\u00020\u0005H\u0086\u0082\u0004\u001a \u0010x\u001a\u00020\u0005*\u00020\u00012\u0006\u0010g\u001a\u00020\u00042\b\b\u0002\u0010e\u001a\u00020\u0005H\u0086\u0082\u0004\u001a\u001a\u0010x\u001a\u00020\u0005*\u00020\u00012\u0006\u0010T\u001a\u00020UH\u0087\u008a\u0004b\u0002\b\u000b\u001a?\u0010y\u001a\b\u0012\u0004\u0012\u00020%0z*\u00020\u00012\u0006\u0010{\u001a\u00020\n2\b\b\u0002\u0010?\u001a\u00020\u000e2\b\b\u0002\u0010e\u001a\u00020\u00052\b\b\u0002\u0010|\u001a\u00020\u000eH\u0082\u0080\u0004¢\u0006\u0002\b}\u001aI\u0010y\u001a\b\u0012\u0004\u0012\u00020%0z*\u00020\u00012\u000e\u0010{\u001a\n\u0012\u0006\b\u0001\u0012\u00020\u00060~2\b\b\u0002\u0010?\u001a\u00020\u000e2\b\b\u0002\u0010e\u001a\u00020\u00052\b\b\u0002\u0010|\u001a\u00020\u000eH\u0082\u0080\u0004¢\u0006\u0004\b}\u0010\u007f\u001a\u0014\u0010\u0080\u0001\u001a\u00030\u0081\u00012\u0006\u0010|\u001a\u00020\u000eH\u0080\u0080\u0004\u001aC\u0010\u0082\u0001\u001a\b\u0012\u0004\u0012\u00020\u00060z*\u00020\u00012\u0012\u0010{\u001a\n\u0012\u0006\b\u0001\u0012\u00020\u00060~\"\u00020\u00062\b\b\u0002\u0010e\u001a\u00020\u00052\b\b\u0002\u0010|\u001a\u00020\u000eH\u0086\u0080\u0004¢\u0006\u0003\u0010\u0083\u0001\u001aD\u0010\u0084\u0001\u001a\t\u0012\u0004\u0012\u00020\u00060\u0085\u0001*\u00020\u00012\u0012\u0010{\u001a\n\u0012\u0006\b\u0001\u0012\u00020\u00060~\"\u00020\u00062\b\b\u0002\u0010e\u001a\u00020\u00052\b\b\u0002\u0010|\u001a\u00020\u000eH\u0086\u0080\u0004¢\u0006\u0003\u0010\u0086\u0001\u001a5\u0010\u0082\u0001\u001a\b\u0012\u0004\u0012\u00020\u00060z*\u00020\u00012\n\u0010{\u001a\u00020\n\"\u00020\u00042\b\b\u0002\u0010e\u001a\u00020\u00052\b\b\u0002\u0010|\u001a\u00020\u000eH\u0086\u0080\u0004\u001a6\u0010\u0084\u0001\u001a\t\u0012\u0004\u0012\u00020\u00060\u0085\u0001*\u00020\u00012\n\u0010{\u001a\u00020\n\"\u00020\u00042\b\b\u0002\u0010e\u001a\u00020\u00052\b\b\u0002\u0010|\u001a\u00020\u000eH\u0086\u0080\u0004\u001a4\u0010\u0084\u0001\u001a\t\u0012\u0004\u0012\u00020\u00060\u0085\u0001*\u00020\u00012\u0006\u0010B\u001a\u00020\u00062\u0006\u0010e\u001a\u00020\u00052\u0006\u0010|\u001a\u00020\u000eH\u0082\u0080\u0004¢\u0006\u0003\b\u0087\u0001\u001a,\u0010\u0084\u0001\u001a\t\u0012\u0004\u0012\u00020\u00060\u0085\u0001*\u00020\u00012\u0006\u0010T\u001a\u00020U2\b\b\u0002\u0010|\u001a\u00020\u000eH\u0087\u0088\u0004b\u0002\b\u000b\u001a:\u0010\u0082\u0001\u001a\b\u0012\u0004\u0012\u00020\u00060z*\u00020\u00012\u0006\u0010T\u001a\u00020U2\b\b\u0002\u0010|\u001a\u00020\u000eH\u0087\u0088\u0004b\r\b \u0012\t\b!\u0012\u0005\b\b(\u0088\u0001b\u0002\b\u000b\u001a\u0015\u0010\u0089\u0001\u001a\b\u0012\u0004\u0012\u00020\u00060z*\u00020\u0001H\u0086\u0080\u0004\u001a\u0016\u0010\u008a\u0001\u001a\t\u0012\u0004\u0012\u00020\u00060\u0085\u0001*\u00020\u0001H\u0086\u0080\u0004\u001a\u001b\u0010\u008b\u0001\u001a\u00020\u0005*\u0004\u0018\u00010\u00012\b\u0010c\u001a\u0004\u0018\u00010\u0001H\u0080\u0080\u0004\u001a\u001b\u0010\u008c\u0001\u001a\u00020\u0005*\u0004\u0018\u00010\u00012\b\u0010c\u001a\u0004\u0018\u00010\u0001H\u0080\u0080\u0004\u001a\u001d\u0010\u008d\u0001\u001a\u00020\u0005*\u00020\u0006H\u0087\u0080\u0004b\f\b \u0012\b\b!\u0012\u0004\b\b([\u001a%\u0010\u008e\u0001\u001a\u0004\u0018\u00010\u0005*\u00020\u0006H\u0087\u0080\u0004b\f\b \u0012\b\b!\u0012\u0004\b\b([¢\u0006\u0003\u0010\u008f\u0001\u001a.\u0010\u0090\u0001\u001a\u00020\u000e*\u00020\u00062\u0006\u0010?\u001a\u00020\u000e2\u0012\u0010\u0002\u001a\u000e\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00050\u0003H\u0080\u0088\u0004ø\u0001\u0000\"\u0019\u0010$\u001a\u00020%*\u00020\u00018FX\u0086\u0084\b¢\u0006\u0006\u001a\u0004\b&\u0010'\"\u0019\u0010(\u001a\u00020\u000e*\u00020\u00018FX\u0086\u0084\b¢\u0006\u0006\u001a\u0004\b)\u0010*\u0082\u0002\u0007\n\u0005\b\u009920\u0001¨\u0006\u0091\u0001"}, d2 = {"trim", "", "predicate", "Lkotlin/Function1;", "", "", "", "trimStart", "trimEnd", "chars", "", "Lkotlin/internal/InlineOnly;", "padStart", "length", "", "padChar", "padEnd", "isNullOrEmpty", "isEmpty", "isNotEmpty", "isBlank", "isNotBlank", "isNullOrBlank", "iterator", "Lkotlin/collections/CharIterator;", "orEmpty", "ifEmpty", "R", "C", "defaultValue", "Lkotlin/Function0;", "(Ljava/lang/CharSequence;Lkotlin/jvm/functions/Function0;)Ljava/lang/Object;", "Lkotlin/SinceKotlin;", "version", "1.3", "ifBlank", "indices", "Lkotlin/ranges/IntRange;", "getIndices", "(Ljava/lang/CharSequence;)Lkotlin/ranges/IntRange;", "lastIndex", "getLastIndex", "(Ljava/lang/CharSequence;)I", "hasSurrogatePairAt", FirebaseAnalytics.Param.INDEX, "substring", "range", "subSequence", TtmlNode.START, TtmlNode.END, "Lkotlin/Deprecated;", "message", "Use parameters named startIndex and endIndex.", "replaceWith", "Lkotlin/ReplaceWith;", "expression", "subSequence(startIndex = start, endIndex = end)", "imports", "Lkotlin/DeprecatedSinceKotlin;", "warningSince", BuildConfig.VERSION_NAME, "errorSince", "2.3", "startIndex", "endIndex", "substringBefore", TtmlNode.RUBY_DELIMITER, "missingDelimiterValue", "substringAfter", "substringBeforeLast", "substringAfterLast", "replaceRange", "replacement", "removeRange", "removePrefix", "prefix", "removeSuffix", "suffix", "removeSurrounding", "replaceBefore", "replaceAfter", "replaceAfterLast", "replaceBeforeLast", "replace", "regex", "Lkotlin/text/Regex;", "transform", "Lkotlin/text/MatchResult;", "replaceFirst", "replaceFirstChar", "replaceFirstCharWithChar", "1.5", "Lkotlin/OverloadResolutionByLambdaReturnType;", "Lkotlin/jvm/JvmName;", "name", "replaceFirstCharWithCharSequence", "matches", "regionMatchesImpl", "thisOffset", "other", "otherOffset", "ignoreCase", "startsWith", "char", "endsWith", "commonPrefixWith", "commonSuffixWith", "indexOfAny", "lastIndexOfAny", "indexOf", "last", "indexOf$StringsKt__StringsKt", "findAnyOf", "Lkotlin/Pair;", "strings", "", "findAnyOf$StringsKt__StringsKt", "findLastAnyOf", TypedValues.Custom.S_STRING, "lastIndexOf", "contains", "rangesDelimitedBy", "Lkotlin/sequences/Sequence;", "delimiters", "limit", "rangesDelimitedBy$StringsKt__StringsKt", "", "(Ljava/lang/CharSequence;[Ljava/lang/String;IZI)Lkotlin/sequences/Sequence;", "requireNonNegativeLimit", "", "splitToSequence", "(Ljava/lang/CharSequence;[Ljava/lang/String;ZI)Lkotlin/sequences/Sequence;", "split", "", "(Ljava/lang/CharSequence;[Ljava/lang/String;ZI)Ljava/util/List;", "split$StringsKt__StringsKt", "1.6", "lineSequence", "lines", "contentEqualsIgnoreCaseImpl", "contentEqualsImpl", "toBooleanStrict", "toBooleanStrictOrNull", "(Ljava/lang/String;)Ljava/lang/Boolean;", "skipWhile", "kotlin-stdlib"}, k = 5, mv = {2, 4, 0}, xi = 49, xs = "kotlin/text/StringsKt")
-/* loaded from: classes5.dex */
-public class StringsKt__StringsKt extends StringsKt__StringsJVMKt {
+class StringsKt__StringsKt extends StringsKt__StringsJVMKt {
     public static final CharSequence trim(CharSequence charSequence, Function1<? super Character, Boolean> predicate) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
         Intrinsics.checkNotNullParameter(predicate, "predicate");
@@ -165,7 +162,7 @@ public class StringsKt__StringsKt extends StringsKt__StringsJVMKt {
         return StringsKt.trimEnd((CharSequence) str).toString();
     }
 
-    public static /* synthetic */ CharSequence padStart$default(CharSequence charSequence, int i, char c, int i2, Object obj) {
+    public static CharSequence padStart$default(CharSequence charSequence, int i, char c, int i2, Object obj) {
         if ((i2 & 2) != 0) {
             c = ' ';
         }
@@ -196,7 +193,7 @@ public class StringsKt__StringsKt extends StringsKt__StringsJVMKt {
         return sb;
     }
 
-    public static /* synthetic */ String padStart$default(String str, int i, char c, int i2, Object obj) {
+    public static String padStart$default(String str, int i, char c, int i2, Object obj) {
         if ((i2 & 2) != 0) {
             c = ' ';
         }
@@ -208,7 +205,7 @@ public class StringsKt__StringsKt extends StringsKt__StringsJVMKt {
         return StringsKt.padStart((CharSequence) str, i, c).toString();
     }
 
-    public static /* synthetic */ CharSequence padEnd$default(CharSequence charSequence, int i, char c, int i2, Object obj) {
+    public static CharSequence padEnd$default(CharSequence charSequence, int i, char c, int i2, Object obj) {
         if ((i2 & 2) != 0) {
             c = ' ';
         }
@@ -239,7 +236,7 @@ public class StringsKt__StringsKt extends StringsKt__StringsJVMKt {
         return sb;
     }
 
-    public static /* synthetic */ String padEnd$default(String str, int i, char c, int i2, Object obj) {
+    public static String padEnd$default(String str, int i, char c, int i2, Object obj) {
         if ((i2 & 2) != 0) {
             c = ' ';
         }
@@ -276,10 +273,10 @@ public class StringsKt__StringsKt extends StringsKt__StringsJVMKt {
 
     public static final CharIterator iterator(final CharSequence charSequence) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        return new CharIterator() { // from class: kotlin.text.StringsKt__StringsKt$iterator$1
+        return new CharIterator() {
             private int index;
 
-            @Override // kotlin.collections.CharIterator
+            @Override
             public char nextChar() {
                 CharSequence charSequence2 = charSequence;
                 int i = this.index;
@@ -287,7 +284,7 @@ public class StringsKt__StringsKt extends StringsKt__StringsJVMKt {
                 return charSequence2.charAt(i);
             }
 
-            @Override // java.util.Iterator
+            @Override
             public boolean hasNext() {
                 return this.index < charSequence.length();
             }
@@ -298,13 +295,11 @@ public class StringsKt__StringsKt extends StringsKt__StringsJVMKt {
         return str == null ? "" : str;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     private static final <C extends CharSequence & R, R> R ifEmpty(C c, Function0<? extends R> defaultValue) {
         Intrinsics.checkNotNullParameter(defaultValue, "defaultValue");
         return c.length() == 0 ? defaultValue.invoke() : c;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     private static final <C extends CharSequence & R, R> R ifBlank(C c, Function0<? extends R> defaultValue) {
         Intrinsics.checkNotNullParameter(defaultValue, "defaultValue");
         return StringsKt.isBlank(c) ? defaultValue.invoke() : c;
@@ -351,7 +346,7 @@ public class StringsKt__StringsKt extends StringsKt__StringsJVMKt {
         return charSequence.subSequence(i, i2).toString();
     }
 
-    static /* synthetic */ String substring$default(CharSequence charSequence, int i, int i2, int i3, Object obj) {
+    static String substring$default(CharSequence charSequence, int i, int i2, int i3, Object obj) {
         if ((i3 & 2) != 0) {
             i2 = charSequence.length();
         }
@@ -365,7 +360,7 @@ public class StringsKt__StringsKt extends StringsKt__StringsJVMKt {
         return charSequence.subSequence(range.getStart().intValue(), range.getEndInclusive().intValue() + 1).toString();
     }
 
-    public static /* synthetic */ String substringBefore$default(String str, char c, String str2, int i, Object obj) {
+    public static String substringBefore$default(String str, char c, String str2, int i, Object obj) {
         if ((i & 2) != 0) {
             str2 = str;
         }
@@ -384,7 +379,7 @@ public class StringsKt__StringsKt extends StringsKt__StringsJVMKt {
         return substring;
     }
 
-    public static /* synthetic */ String substringBefore$default(String str, String str2, String str3, int i, Object obj) {
+    public static String substringBefore$default(String str, String str2, String str3, int i, Object obj) {
         if ((i & 2) != 0) {
             str3 = str;
         }
@@ -404,7 +399,7 @@ public class StringsKt__StringsKt extends StringsKt__StringsJVMKt {
         return substring;
     }
 
-    public static /* synthetic */ String substringAfter$default(String str, char c, String str2, int i, Object obj) {
+    public static String substringAfter$default(String str, char c, String str2, int i, Object obj) {
         if ((i & 2) != 0) {
             str2 = str;
         }
@@ -423,7 +418,7 @@ public class StringsKt__StringsKt extends StringsKt__StringsJVMKt {
         return substring;
     }
 
-    public static /* synthetic */ String substringAfter$default(String str, String str2, String str3, int i, Object obj) {
+    public static String substringAfter$default(String str, String str2, String str3, int i, Object obj) {
         if ((i & 2) != 0) {
             str3 = str;
         }
@@ -443,7 +438,7 @@ public class StringsKt__StringsKt extends StringsKt__StringsJVMKt {
         return substring;
     }
 
-    public static /* synthetic */ String substringBeforeLast$default(String str, char c, String str2, int i, Object obj) {
+    public static String substringBeforeLast$default(String str, char c, String str2, int i, Object obj) {
         if ((i & 2) != 0) {
             str2 = str;
         }
@@ -462,7 +457,7 @@ public class StringsKt__StringsKt extends StringsKt__StringsJVMKt {
         return substring;
     }
 
-    public static /* synthetic */ String substringBeforeLast$default(String str, String str2, String str3, int i, Object obj) {
+    public static String substringBeforeLast$default(String str, String str2, String str3, int i, Object obj) {
         if ((i & 2) != 0) {
             str3 = str;
         }
@@ -482,7 +477,7 @@ public class StringsKt__StringsKt extends StringsKt__StringsJVMKt {
         return substring;
     }
 
-    public static /* synthetic */ String substringAfterLast$default(String str, char c, String str2, int i, Object obj) {
+    public static String substringAfterLast$default(String str, char c, String str2, int i, Object obj) {
         if ((i & 2) != 0) {
             str2 = str;
         }
@@ -501,7 +496,7 @@ public class StringsKt__StringsKt extends StringsKt__StringsJVMKt {
         return substring;
     }
 
-    public static /* synthetic */ String substringAfterLast$default(String str, String str2, String str3, int i, Object obj) {
+    public static String substringAfterLast$default(String str, String str2, String str3, int i, Object obj) {
         if ((i & 2) != 0) {
             str3 = str;
         }
@@ -663,7 +658,7 @@ public class StringsKt__StringsKt extends StringsKt__StringsJVMKt {
         return StringsKt.removeSurrounding(str, delimiter, delimiter);
     }
 
-    public static /* synthetic */ String replaceBefore$default(String str, char c, String str2, String str3, int i, Object obj) {
+    public static String replaceBefore$default(String str, char c, String str2, String str3, int i, Object obj) {
         if ((i & 4) != 0) {
             str3 = str;
         }
@@ -679,7 +674,7 @@ public class StringsKt__StringsKt extends StringsKt__StringsJVMKt {
         return indexOf$default == -1 ? missingDelimiterValue : StringsKt.replaceRange((CharSequence) str2, 0, indexOf$default, (CharSequence) replacement).toString();
     }
 
-    public static /* synthetic */ String replaceBefore$default(String str, String str2, String str3, String str4, int i, Object obj) {
+    public static String replaceBefore$default(String str, String str2, String str3, String str4, int i, Object obj) {
         if ((i & 4) != 0) {
             str4 = str;
         }
@@ -696,7 +691,7 @@ public class StringsKt__StringsKt extends StringsKt__StringsJVMKt {
         return indexOf$default == -1 ? missingDelimiterValue : StringsKt.replaceRange((CharSequence) str2, 0, indexOf$default, (CharSequence) replacement).toString();
     }
 
-    public static /* synthetic */ String replaceAfter$default(String str, char c, String str2, String str3, int i, Object obj) {
+    public static String replaceAfter$default(String str, char c, String str2, String str3, int i, Object obj) {
         if ((i & 4) != 0) {
             str3 = str;
         }
@@ -712,7 +707,7 @@ public class StringsKt__StringsKt extends StringsKt__StringsJVMKt {
         return indexOf$default == -1 ? missingDelimiterValue : StringsKt.replaceRange((CharSequence) str2, indexOf$default + 1, str.length(), (CharSequence) replacement).toString();
     }
 
-    public static /* synthetic */ String replaceAfter$default(String str, String str2, String str3, String str4, int i, Object obj) {
+    public static String replaceAfter$default(String str, String str2, String str3, String str4, int i, Object obj) {
         if ((i & 4) != 0) {
             str4 = str;
         }
@@ -729,7 +724,7 @@ public class StringsKt__StringsKt extends StringsKt__StringsJVMKt {
         return indexOf$default == -1 ? missingDelimiterValue : StringsKt.replaceRange((CharSequence) str2, indexOf$default + delimiter.length(), str.length(), (CharSequence) replacement).toString();
     }
 
-    public static /* synthetic */ String replaceAfterLast$default(String str, String str2, String str3, String str4, int i, Object obj) {
+    public static String replaceAfterLast$default(String str, String str2, String str3, String str4, int i, Object obj) {
         if ((i & 4) != 0) {
             str4 = str;
         }
@@ -746,7 +741,7 @@ public class StringsKt__StringsKt extends StringsKt__StringsJVMKt {
         return lastIndexOf$default == -1 ? missingDelimiterValue : StringsKt.replaceRange((CharSequence) str2, lastIndexOf$default + delimiter.length(), str.length(), (CharSequence) replacement).toString();
     }
 
-    public static /* synthetic */ String replaceAfterLast$default(String str, char c, String str2, String str3, int i, Object obj) {
+    public static String replaceAfterLast$default(String str, char c, String str2, String str3, int i, Object obj) {
         if ((i & 4) != 0) {
             str3 = str;
         }
@@ -762,7 +757,7 @@ public class StringsKt__StringsKt extends StringsKt__StringsJVMKt {
         return lastIndexOf$default == -1 ? missingDelimiterValue : StringsKt.replaceRange((CharSequence) str2, lastIndexOf$default + 1, str.length(), (CharSequence) replacement).toString();
     }
 
-    public static /* synthetic */ String replaceBeforeLast$default(String str, char c, String str2, String str3, int i, Object obj) {
+    public static String replaceBeforeLast$default(String str, char c, String str2, String str3, int i, Object obj) {
         if ((i & 4) != 0) {
             str3 = str;
         }
@@ -778,7 +773,7 @@ public class StringsKt__StringsKt extends StringsKt__StringsJVMKt {
         return lastIndexOf$default == -1 ? missingDelimiterValue : StringsKt.replaceRange((CharSequence) str2, 0, lastIndexOf$default, (CharSequence) replacement).toString();
     }
 
-    public static /* synthetic */ String replaceBeforeLast$default(String str, String str2, String str3, String str4, int i, Object obj) {
+    public static String replaceBeforeLast$default(String str, String str2, String str3, String str4, int i, Object obj) {
         if ((i & 4) != 0) {
             str4 = str;
         }
@@ -860,7 +855,7 @@ public class StringsKt__StringsKt extends StringsKt__StringsJVMKt {
         return true;
     }
 
-    public static /* synthetic */ boolean startsWith$default(CharSequence charSequence, char c, boolean z, int i, Object obj) {
+    public static boolean startsWith$default(CharSequence charSequence, char c, boolean z, int i, Object obj) {
         if ((i & 2) != 0) {
             z = false;
         }
@@ -872,7 +867,7 @@ public class StringsKt__StringsKt extends StringsKt__StringsJVMKt {
         return charSequence.length() > 0 && CharsKt.equals(charSequence.charAt(0), c, z);
     }
 
-    public static /* synthetic */ boolean endsWith$default(CharSequence charSequence, char c, boolean z, int i, Object obj) {
+    public static boolean endsWith$default(CharSequence charSequence, char c, boolean z, int i, Object obj) {
         if ((i & 2) != 0) {
             z = false;
         }
@@ -884,7 +879,7 @@ public class StringsKt__StringsKt extends StringsKt__StringsJVMKt {
         return charSequence.length() > 0 && CharsKt.equals(charSequence.charAt(StringsKt.getLastIndex(charSequence)), c, z);
     }
 
-    public static /* synthetic */ boolean startsWith$default(CharSequence charSequence, CharSequence charSequence2, boolean z, int i, Object obj) {
+    public static boolean startsWith$default(CharSequence charSequence, CharSequence charSequence2, boolean z, int i, Object obj) {
         if ((i & 2) != 0) {
             z = false;
         }
@@ -900,7 +895,7 @@ public class StringsKt__StringsKt extends StringsKt__StringsJVMKt {
         return StringsKt.regionMatchesImpl(charSequence, 0, prefix, 0, prefix.length(), z);
     }
 
-    public static /* synthetic */ boolean startsWith$default(CharSequence charSequence, CharSequence charSequence2, int i, boolean z, int i2, Object obj) {
+    public static boolean startsWith$default(CharSequence charSequence, CharSequence charSequence2, int i, boolean z, int i2, Object obj) {
         if ((i2 & 4) != 0) {
             z = false;
         }
@@ -916,7 +911,7 @@ public class StringsKt__StringsKt extends StringsKt__StringsJVMKt {
         return StringsKt.regionMatchesImpl(charSequence, i, prefix, 0, prefix.length(), z);
     }
 
-    public static /* synthetic */ boolean endsWith$default(CharSequence charSequence, CharSequence charSequence2, boolean z, int i, Object obj) {
+    public static boolean endsWith$default(CharSequence charSequence, CharSequence charSequence2, boolean z, int i, Object obj) {
         if ((i & 2) != 0) {
             z = false;
         }
@@ -932,7 +927,7 @@ public class StringsKt__StringsKt extends StringsKt__StringsJVMKt {
         return StringsKt.regionMatchesImpl(charSequence, charSequence.length() - suffix.length(), suffix, 0, suffix.length(), z);
     }
 
-    public static /* synthetic */ String commonPrefixWith$default(CharSequence charSequence, CharSequence charSequence2, boolean z, int i, Object obj) {
+    public static String commonPrefixWith$default(CharSequence charSequence, CharSequence charSequence2, boolean z, int i, Object obj) {
         if ((i & 2) != 0) {
             z = false;
         }
@@ -954,7 +949,7 @@ public class StringsKt__StringsKt extends StringsKt__StringsJVMKt {
         return charSequence.subSequence(0, i).toString();
     }
 
-    public static /* synthetic */ String commonSuffixWith$default(CharSequence charSequence, CharSequence charSequence2, boolean z, int i, Object obj) {
+    public static String commonSuffixWith$default(CharSequence charSequence, CharSequence charSequence2, boolean z, int i, Object obj) {
         if ((i & 2) != 0) {
             z = false;
         }
@@ -977,7 +972,7 @@ public class StringsKt__StringsKt extends StringsKt__StringsJVMKt {
         return charSequence.subSequence(length2 - i, length2).toString();
     }
 
-    public static /* synthetic */ int indexOfAny$default(CharSequence charSequence, char[] cArr, int i, boolean z, int i2, Object obj) {
+    public static int indexOfAny$default(CharSequence charSequence, char[] cArr, int i, boolean z, int i2, Object obj) {
         if ((i2 & 2) != 0) {
             i = 0;
         }
@@ -1012,7 +1007,7 @@ public class StringsKt__StringsKt extends StringsKt__StringsJVMKt {
         }
     }
 
-    public static /* synthetic */ int lastIndexOfAny$default(CharSequence charSequence, char[] cArr, int i, boolean z, int i2, Object obj) {
+    public static int lastIndexOfAny$default(CharSequence charSequence, char[] cArr, int i, boolean z, int i2, Object obj) {
         if ((i2 & 2) != 0) {
             i = StringsKt.getLastIndex(charSequence);
         }
@@ -1039,7 +1034,7 @@ public class StringsKt__StringsKt extends StringsKt__StringsJVMKt {
         return -1;
     }
 
-    static /* synthetic */ int indexOf$StringsKt__StringsKt$default(CharSequence charSequence, CharSequence charSequence2, int i, int i2, boolean z, boolean z2, int i3, Object obj) {
+    static int indexOf$StringsKt__StringsKt$default(CharSequence charSequence, CharSequence charSequence2, int i, int i2, boolean z, boolean z2, int i3, Object obj) {
         if ((i3 & 16) != 0) {
             z2 = false;
         }
@@ -1190,7 +1185,7 @@ public class StringsKt__StringsKt extends StringsKt__StringsJVMKt {
         return null;
     }
 
-    public static /* synthetic */ Pair findAnyOf$default(CharSequence charSequence, Collection collection, int i, boolean z, int i2, Object obj) {
+    public static Pair findAnyOf$default(CharSequence charSequence, Collection collection, int i, boolean z, int i2, Object obj) {
         if ((i2 & 2) != 0) {
             i = 0;
         }
@@ -1206,7 +1201,7 @@ public class StringsKt__StringsKt extends StringsKt__StringsJVMKt {
         return findAnyOf$StringsKt__StringsKt(charSequence, strings, i, z, false);
     }
 
-    public static /* synthetic */ Pair findLastAnyOf$default(CharSequence charSequence, Collection collection, int i, boolean z, int i2, Object obj) {
+    public static Pair findLastAnyOf$default(CharSequence charSequence, Collection collection, int i, boolean z, int i2, Object obj) {
         if ((i2 & 2) != 0) {
             i = StringsKt.getLastIndex(charSequence);
         }
@@ -1222,7 +1217,7 @@ public class StringsKt__StringsKt extends StringsKt__StringsJVMKt {
         return findAnyOf$StringsKt__StringsKt(charSequence, strings, i, z, true);
     }
 
-    public static /* synthetic */ int indexOfAny$default(CharSequence charSequence, Collection collection, int i, boolean z, int i2, Object obj) {
+    public static int indexOfAny$default(CharSequence charSequence, Collection collection, int i, boolean z, int i2, Object obj) {
         if ((i2 & 2) != 0) {
             i = 0;
         }
@@ -1242,7 +1237,7 @@ public class StringsKt__StringsKt extends StringsKt__StringsJVMKt {
         return -1;
     }
 
-    public static /* synthetic */ int lastIndexOfAny$default(CharSequence charSequence, Collection collection, int i, boolean z, int i2, Object obj) {
+    public static int lastIndexOfAny$default(CharSequence charSequence, Collection collection, int i, boolean z, int i2, Object obj) {
         if ((i2 & 2) != 0) {
             i = StringsKt.getLastIndex(charSequence);
         }
@@ -1262,7 +1257,7 @@ public class StringsKt__StringsKt extends StringsKt__StringsJVMKt {
         return -1;
     }
 
-    public static /* synthetic */ int indexOf$default(CharSequence charSequence, char c, int i, boolean z, int i2, Object obj) {
+    public static int indexOf$default(CharSequence charSequence, char c, int i, boolean z, int i2, Object obj) {
         if ((i2 & 2) != 0) {
             i = 0;
         }
@@ -1277,7 +1272,7 @@ public class StringsKt__StringsKt extends StringsKt__StringsJVMKt {
         return (z || !(charSequence instanceof String)) ? StringsKt.indexOfAny(charSequence, new char[]{c}, i, z) : ((String) charSequence).indexOf(c, i);
     }
 
-    public static /* synthetic */ int indexOf$default(CharSequence charSequence, String str, int i, boolean z, int i2, Object obj) {
+    public static int indexOf$default(CharSequence charSequence, String str, int i, boolean z, int i2, Object obj) {
         if ((i2 & 2) != 0) {
             i = 0;
         }
@@ -1296,7 +1291,7 @@ public class StringsKt__StringsKt extends StringsKt__StringsJVMKt {
         return ((String) charSequence).indexOf(string, i);
     }
 
-    public static /* synthetic */ int lastIndexOf$default(CharSequence charSequence, char c, int i, boolean z, int i2, Object obj) {
+    public static int lastIndexOf$default(CharSequence charSequence, char c, int i, boolean z, int i2, Object obj) {
         if ((i2 & 2) != 0) {
             i = StringsKt.getLastIndex(charSequence);
         }
@@ -1311,7 +1306,7 @@ public class StringsKt__StringsKt extends StringsKt__StringsJVMKt {
         return (z || !(charSequence instanceof String)) ? StringsKt.lastIndexOfAny(charSequence, new char[]{c}, i, z) : ((String) charSequence).lastIndexOf(c, i);
     }
 
-    public static /* synthetic */ int lastIndexOf$default(CharSequence charSequence, String str, int i, boolean z, int i2, Object obj) {
+    public static int lastIndexOf$default(CharSequence charSequence, String str, int i, boolean z, int i2, Object obj) {
         if ((i2 & 2) != 0) {
             i = StringsKt.getLastIndex(charSequence);
         }
@@ -1330,7 +1325,7 @@ public class StringsKt__StringsKt extends StringsKt__StringsJVMKt {
         return ((String) charSequence).lastIndexOf(string, i);
     }
 
-    public static /* synthetic */ boolean contains$default(CharSequence charSequence, CharSequence charSequence2, boolean z, int i, Object obj) {
+    public static boolean contains$default(CharSequence charSequence, CharSequence charSequence2, boolean z, int i, Object obj) {
         if ((i & 2) != 0) {
             z = false;
         }
@@ -1343,7 +1338,7 @@ public class StringsKt__StringsKt extends StringsKt__StringsJVMKt {
         return other instanceof String ? StringsKt.indexOf$default(charSequence, (String) other, 0, z, 2, (Object) null) >= 0 : indexOf$StringsKt__StringsKt$default(charSequence, other, 0, charSequence.length(), z, false, 16, null) >= 0;
     }
 
-    public static /* synthetic */ boolean contains$default(CharSequence charSequence, char c, boolean z, int i, Object obj) {
+    public static boolean contains$default(CharSequence charSequence, char c, boolean z, int i, Object obj) {
         if ((i & 2) != 0) {
             z = false;
         }
@@ -1361,7 +1356,7 @@ public class StringsKt__StringsKt extends StringsKt__StringsJVMKt {
         return regex.containsMatchIn(charSequence);
     }
 
-    static /* synthetic */ Sequence rangesDelimitedBy$StringsKt__StringsKt$default(CharSequence charSequence, char[] cArr, int i, boolean z, int i2, int i3, Object obj) {
+    static Sequence rangesDelimitedBy$StringsKt__StringsKt$default(CharSequence charSequence, char[] cArr, int i, boolean z, int i2, int i3, Object obj) {
         if ((i3 & 2) != 0) {
             i = 0;
         }
@@ -1376,8 +1371,8 @@ public class StringsKt__StringsKt extends StringsKt__StringsJVMKt {
 
     private static final Sequence<IntRange> rangesDelimitedBy$StringsKt__StringsKt(CharSequence charSequence, final char[] cArr, int i, final boolean z, int i2) {
         StringsKt.requireNonNegativeLimit(i2);
-        return new DelimitedRangesSequence(charSequence, i, i2, new Function2() { // from class: kotlin.text.StringsKt__StringsKt$$ExternalSyntheticLambda1
-            @Override // kotlin.jvm.functions.Function2
+        return new DelimitedRangesSequence(charSequence, i, i2, new Function2() {
+            @Override
             public final Object invoke(Object obj, Object obj2) {
                 Pair rangesDelimitedBy$lambda$0$StringsKt__StringsKt;
                 rangesDelimitedBy$lambda$0$StringsKt__StringsKt = StringsKt__StringsKt.rangesDelimitedBy$lambda$0$StringsKt__StringsKt(cArr, z, (CharSequence) obj, ((Integer) obj2).intValue());
@@ -1386,7 +1381,6 @@ public class StringsKt__StringsKt extends StringsKt__StringsJVMKt {
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Pair rangesDelimitedBy$lambda$0$StringsKt__StringsKt(char[] cArr, boolean z, CharSequence DelimitedRangesSequence, int i) {
         Intrinsics.checkNotNullParameter(DelimitedRangesSequence, "$this$DelimitedRangesSequence");
         int indexOfAny = StringsKt.indexOfAny(DelimitedRangesSequence, cArr, i, z);
@@ -1396,7 +1390,7 @@ public class StringsKt__StringsKt extends StringsKt__StringsJVMKt {
         return TuplesKt.to(Integer.valueOf(indexOfAny), 1);
     }
 
-    static /* synthetic */ Sequence rangesDelimitedBy$StringsKt__StringsKt$default(CharSequence charSequence, String[] strArr, int i, boolean z, int i2, int i3, Object obj) {
+    static Sequence rangesDelimitedBy$StringsKt__StringsKt$default(CharSequence charSequence, String[] strArr, int i, boolean z, int i2, int i3, Object obj) {
         if ((i3 & 2) != 0) {
             i = 0;
         }
@@ -1412,8 +1406,8 @@ public class StringsKt__StringsKt extends StringsKt__StringsJVMKt {
     private static final Sequence<IntRange> rangesDelimitedBy$StringsKt__StringsKt(CharSequence charSequence, String[] strArr, int i, final boolean z, int i2) {
         StringsKt.requireNonNegativeLimit(i2);
         final List asList = ArraysKt.asList(strArr);
-        return new DelimitedRangesSequence(charSequence, i, i2, new Function2() { // from class: kotlin.text.StringsKt__StringsKt$$ExternalSyntheticLambda2
-            @Override // kotlin.jvm.functions.Function2
+        return new DelimitedRangesSequence(charSequence, i, i2, new Function2() {
+            @Override
             public final Object invoke(Object obj, Object obj2) {
                 Pair rangesDelimitedBy$lambda$1$StringsKt__StringsKt;
                 rangesDelimitedBy$lambda$1$StringsKt__StringsKt = StringsKt__StringsKt.rangesDelimitedBy$lambda$1$StringsKt__StringsKt(asList, z, (CharSequence) obj, ((Integer) obj2).intValue());
@@ -1422,7 +1416,6 @@ public class StringsKt__StringsKt extends StringsKt__StringsJVMKt {
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Pair rangesDelimitedBy$lambda$1$StringsKt__StringsKt(List list, boolean z, CharSequence DelimitedRangesSequence, int i) {
         Intrinsics.checkNotNullParameter(DelimitedRangesSequence, "$this$DelimitedRangesSequence");
         Pair<Integer, String> findAnyOf$StringsKt__StringsKt = findAnyOf$StringsKt__StringsKt(DelimitedRangesSequence, list, i, z, false);
@@ -1438,7 +1431,7 @@ public class StringsKt__StringsKt extends StringsKt__StringsJVMKt {
         }
     }
 
-    public static /* synthetic */ Sequence splitToSequence$default(CharSequence charSequence, String[] strArr, boolean z, int i, int i2, Object obj) {
+    public static Sequence splitToSequence$default(CharSequence charSequence, String[] strArr, boolean z, int i, int i2, Object obj) {
         if ((i2 & 2) != 0) {
             z = false;
         }
@@ -1451,8 +1444,8 @@ public class StringsKt__StringsKt extends StringsKt__StringsJVMKt {
     public static final Sequence<String> splitToSequence(final CharSequence charSequence, String[] delimiters, boolean z, int i) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
         Intrinsics.checkNotNullParameter(delimiters, "delimiters");
-        return SequencesKt.map(rangesDelimitedBy$StringsKt__StringsKt$default(charSequence, delimiters, 0, z, i, 2, (Object) null), new Function1() { // from class: kotlin.text.StringsKt__StringsKt$$ExternalSyntheticLambda3
-            @Override // kotlin.jvm.functions.Function1
+        return SequencesKt.map(rangesDelimitedBy$StringsKt__StringsKt$default(charSequence, delimiters, 0, z, i, 2, (Object) null), new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 String splitToSequence$lambda$0$StringsKt__StringsKt;
                 splitToSequence$lambda$0$StringsKt__StringsKt = StringsKt__StringsKt.splitToSequence$lambda$0$StringsKt__StringsKt(charSequence, (IntRange) obj);
@@ -1461,13 +1454,12 @@ public class StringsKt__StringsKt extends StringsKt__StringsJVMKt {
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final String splitToSequence$lambda$0$StringsKt__StringsKt(CharSequence charSequence, IntRange it) {
         Intrinsics.checkNotNullParameter(it, "it");
         return StringsKt.substring(charSequence, it);
     }
 
-    public static /* synthetic */ List split$default(CharSequence charSequence, String[] strArr, boolean z, int i, int i2, Object obj) {
+    public static List split$default(CharSequence charSequence, String[] strArr, boolean z, int i, int i2, Object obj) {
         if ((i2 & 2) != 0) {
             z = false;
         }
@@ -1494,7 +1486,7 @@ public class StringsKt__StringsKt extends StringsKt__StringsJVMKt {
         return arrayList;
     }
 
-    public static /* synthetic */ Sequence splitToSequence$default(CharSequence charSequence, char[] cArr, boolean z, int i, int i2, Object obj) {
+    public static Sequence splitToSequence$default(CharSequence charSequence, char[] cArr, boolean z, int i, int i2, Object obj) {
         if ((i2 & 2) != 0) {
             z = false;
         }
@@ -1507,8 +1499,8 @@ public class StringsKt__StringsKt extends StringsKt__StringsJVMKt {
     public static final Sequence<String> splitToSequence(final CharSequence charSequence, char[] delimiters, boolean z, int i) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
         Intrinsics.checkNotNullParameter(delimiters, "delimiters");
-        return SequencesKt.map(rangesDelimitedBy$StringsKt__StringsKt$default(charSequence, delimiters, 0, z, i, 2, (Object) null), new Function1() { // from class: kotlin.text.StringsKt__StringsKt$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        return SequencesKt.map(rangesDelimitedBy$StringsKt__StringsKt$default(charSequence, delimiters, 0, z, i, 2, (Object) null), new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 String splitToSequence$lambda$1$StringsKt__StringsKt;
                 splitToSequence$lambda$1$StringsKt__StringsKt = StringsKt__StringsKt.splitToSequence$lambda$1$StringsKt__StringsKt(charSequence, (IntRange) obj);
@@ -1517,13 +1509,12 @@ public class StringsKt__StringsKt extends StringsKt__StringsJVMKt {
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final String splitToSequence$lambda$1$StringsKt__StringsKt(CharSequence charSequence, IntRange it) {
         Intrinsics.checkNotNullParameter(it, "it");
         return StringsKt.substring(charSequence, it);
     }
 
-    public static /* synthetic */ List split$default(CharSequence charSequence, char[] cArr, boolean z, int i, int i2, Object obj) {
+    public static List split$default(CharSequence charSequence, char[] cArr, boolean z, int i, int i2, Object obj) {
         if ((i2 & 2) != 0) {
             z = false;
         }
@@ -1574,7 +1565,7 @@ public class StringsKt__StringsKt extends StringsKt__StringsJVMKt {
         return regex.split(charSequence, i);
     }
 
-    static /* synthetic */ List split$default(CharSequence charSequence, Regex regex, int i, int i2, Object obj) {
+    static List split$default(CharSequence charSequence, Regex regex, int i, int i2, Object obj) {
         if ((i2 & 2) != 0) {
             i = 0;
         }
@@ -1589,7 +1580,7 @@ public class StringsKt__StringsKt extends StringsKt__StringsJVMKt {
         return regex.splitToSequence(charSequence, i);
     }
 
-    static /* synthetic */ Sequence splitToSequence$default(CharSequence charSequence, Regex regex, int i, int i2, Object obj) {
+    static Sequence splitToSequence$default(CharSequence charSequence, Regex regex, int i, int i2, Object obj) {
         if ((i2 & 2) != 0) {
             i = 0;
         }
@@ -1600,8 +1591,8 @@ public class StringsKt__StringsKt extends StringsKt__StringsJVMKt {
 
     public static final Sequence<String> lineSequence(final CharSequence charSequence) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        return new Sequence<String>() { // from class: kotlin.text.StringsKt__StringsKt$lineSequence$$inlined$Sequence$1
-            @Override // kotlin.sequences.Sequence
+        return new Sequence<String>() {
+            @Override
             public Iterator<String> iterator() {
                 return new LinesIterator(charSequence);
             }

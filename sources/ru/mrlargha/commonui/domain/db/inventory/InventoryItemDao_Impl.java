@@ -22,9 +22,7 @@ import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.reflect.KClass;
 import kotlinx.coroutines.flow.Flow;
-/* compiled from: InventoryItemDao_Impl.kt */
 @Metadata(d1 = {"\u0000>\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\u0010 \n\u0002\b\u0004\n\u0002\u0010\b\n\u0002\b\u0005\u0018\u0000 \u001b2\u00020\u0001:\u0001\u001bB\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0016\u0010\u000b\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\bH\u0096@¢\u0006\u0002\u0010\u000eJ\u0016\u0010\u000f\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\bH\u0096@¢\u0006\u0002\u0010\u000eJ\u0014\u0010\u0010\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\b0\u00120\u0011H\u0016J\u0014\u0010\u0013\u001a\b\u0012\u0004\u0012\u00020\b0\u0012H\u0096@¢\u0006\u0002\u0010\u0014J\u0016\u0010\u0015\u001a\u00020\b2\u0006\u0010\u0016\u001a\u00020\u0017H\u0096@¢\u0006\u0002\u0010\u0018J\u0010\u0010\u0019\u001a\u00020\f2\u0006\u0010\u0016\u001a\u00020\u0017H\u0016J\b\u0010\u001a\u001a\u00020\fH\u0016R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\b0\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\t\u001a\b\u0012\u0004\u0012\u00020\b0\nX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u001c"}, d2 = {"Lru/mrlargha/commonui/domain/db/inventory/InventoryItemDao_Impl;", "Lru/mrlargha/commonui/domain/db/inventory/InventoryItemDao;", "__db", "Landroidx/room/RoomDatabase;", "<init>", "(Landroidx/room/RoomDatabase;)V", "__insertAdapterOfInventoryItemEntity", "Landroidx/room/EntityInsertAdapter;", "Lru/mrlargha/commonui/domain/db/inventory/InventoryItemEntity;", "__updateAdapterOfInventoryItemEntity", "Landroidx/room/EntityDeleteOrUpdateAdapter;", "insertAll", "", "info", "(Lru/mrlargha/commonui/domain/db/inventory/InventoryItemEntity;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "updateInfo", "getCollectInventoryList", "Lkotlinx/coroutines/flow/Flow;", "", "getAll", "(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "findByItem", "item", "", "(ILkotlin/coroutines/Continuation;)Ljava/lang/Object;", "deleteByItem", "deleteAllItems", "Companion", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class InventoryItemDao_Impl implements InventoryItemDao {
     public static final Companion Companion = new Companion(null);
     private final RoomDatabase __db;
@@ -34,14 +32,13 @@ public final class InventoryItemDao_Impl implements InventoryItemDao {
     public InventoryItemDao_Impl(RoomDatabase __db) {
         Intrinsics.checkNotNullParameter(__db, "__db");
         this.__db = __db;
-        this.__insertAdapterOfInventoryItemEntity = new EntityInsertAdapter<InventoryItemEntity>() { // from class: ru.mrlargha.commonui.domain.db.inventory.InventoryItemDao_Impl.1
-            @Override // androidx.room.EntityInsertAdapter
+        this.__insertAdapterOfInventoryItemEntity = new EntityInsertAdapter<InventoryItemEntity>() {
+            @Override
             protected String createQuery() {
                 return "INSERT OR REPLACE INTO `InventoryItemEntity` (`slot`,`item`,`id`,`text`,`item_type`,`amount`,`background`,`color`,`bits`,`available`,`enchant`,`breaks`,`isActive`,`itemStrength`,`blackout`,`time`,`acsSlot`,`inventoryType`,`isColored`,`isLocked`,`effect`,`effectType`,`quality`,`custom_icon`,`loading`) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
             }
 
-            /* JADX INFO: Access modifiers changed from: protected */
-            @Override // androidx.room.EntityInsertAdapter
+            @Override
             public void bind(SQLiteStatement statement, InventoryItemEntity entity) {
                 Intrinsics.checkNotNullParameter(statement, "statement");
                 Intrinsics.checkNotNullParameter(entity, "entity");
@@ -173,14 +170,13 @@ public final class InventoryItemDao_Impl implements InventoryItemDao {
                 }
             }
         };
-        this.__updateAdapterOfInventoryItemEntity = new EntityDeleteOrUpdateAdapter<InventoryItemEntity>() { // from class: ru.mrlargha.commonui.domain.db.inventory.InventoryItemDao_Impl.2
-            @Override // androidx.room.EntityDeleteOrUpdateAdapter
+        this.__updateAdapterOfInventoryItemEntity = new EntityDeleteOrUpdateAdapter<InventoryItemEntity>() {
+            @Override
             protected String createQuery() {
                 return "UPDATE OR ABORT `InventoryItemEntity` SET `slot` = ?,`item` = ?,`id` = ?,`text` = ?,`item_type` = ?,`amount` = ?,`background` = ?,`color` = ?,`bits` = ?,`available` = ?,`enchant` = ?,`breaks` = ?,`isActive` = ?,`itemStrength` = ?,`blackout` = ?,`time` = ?,`acsSlot` = ?,`inventoryType` = ?,`isColored` = ?,`isLocked` = ?,`effect` = ?,`effectType` = ?,`quality` = ?,`custom_icon` = ?,`loading` = ? WHERE `slot` = ?";
             }
 
-            /* JADX INFO: Access modifiers changed from: protected */
-            @Override // androidx.room.EntityDeleteOrUpdateAdapter
+            @Override
             public void bind(SQLiteStatement statement, InventoryItemEntity entity) {
                 Intrinsics.checkNotNullParameter(statement, "statement");
                 Intrinsics.checkNotNullParameter(entity, "entity");
@@ -315,10 +311,10 @@ public final class InventoryItemDao_Impl implements InventoryItemDao {
         };
     }
 
-    @Override // ru.mrlargha.commonui.domain.db.inventory.InventoryItemDao
+    @Override
     public Object insertAll(final InventoryItemEntity inventoryItemEntity, Continuation<? super Unit> continuation) {
-        Object performSuspending = DBUtil.performSuspending(this.__db, false, true, new Function1() { // from class: ru.mrlargha.commonui.domain.db.inventory.InventoryItemDao_Impl$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        Object performSuspending = DBUtil.performSuspending(this.__db, false, true, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return InventoryItemDao_Impl.insertAll$lambda$0(InventoryItemDao_Impl.this, inventoryItemEntity, (SQLiteConnection) obj);
             }
@@ -326,17 +322,16 @@ public final class InventoryItemDao_Impl implements InventoryItemDao {
         return performSuspending == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? performSuspending : Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit insertAll$lambda$0(InventoryItemDao_Impl inventoryItemDao_Impl, InventoryItemEntity inventoryItemEntity, SQLiteConnection _connection) {
+    static final Unit insertAll$lambda$0(InventoryItemDao_Impl inventoryItemDao_Impl, InventoryItemEntity inventoryItemEntity, SQLiteConnection _connection) {
         Intrinsics.checkNotNullParameter(_connection, "_connection");
         inventoryItemDao_Impl.__insertAdapterOfInventoryItemEntity.insert(_connection, (SQLiteConnection) inventoryItemEntity);
         return Unit.INSTANCE;
     }
 
-    @Override // ru.mrlargha.commonui.domain.db.inventory.InventoryItemDao
+    @Override
     public Object updateInfo(final InventoryItemEntity inventoryItemEntity, Continuation<? super Unit> continuation) {
-        Object performSuspending = DBUtil.performSuspending(this.__db, false, true, new Function1() { // from class: ru.mrlargha.commonui.domain.db.inventory.InventoryItemDao_Impl$$ExternalSyntheticLambda6
-            @Override // kotlin.jvm.functions.Function1
+        Object performSuspending = DBUtil.performSuspending(this.__db, false, true, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return InventoryItemDao_Impl.updateInfo$lambda$0(InventoryItemDao_Impl.this, inventoryItemEntity, (SQLiteConnection) obj);
             }
@@ -344,25 +339,23 @@ public final class InventoryItemDao_Impl implements InventoryItemDao {
         return performSuspending == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? performSuspending : Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit updateInfo$lambda$0(InventoryItemDao_Impl inventoryItemDao_Impl, InventoryItemEntity inventoryItemEntity, SQLiteConnection _connection) {
+    static final Unit updateInfo$lambda$0(InventoryItemDao_Impl inventoryItemDao_Impl, InventoryItemEntity inventoryItemEntity, SQLiteConnection _connection) {
         Intrinsics.checkNotNullParameter(_connection, "_connection");
         inventoryItemDao_Impl.__updateAdapterOfInventoryItemEntity.handle(_connection, inventoryItemEntity);
         return Unit.INSTANCE;
     }
 
-    @Override // ru.mrlargha.commonui.domain.db.inventory.InventoryItemDao
+    @Override
     public Flow<List<InventoryItemEntity>> getCollectInventoryList() {
-        return FlowUtil.createFlow(this.__db, false, new String[]{"inventoryitementity"}, new Function1() { // from class: ru.mrlargha.commonui.domain.db.inventory.InventoryItemDao_Impl$$ExternalSyntheticLambda2
-            @Override // kotlin.jvm.functions.Function1
+        return FlowUtil.createFlow(this.__db, false, new String[]{"inventoryitementity"}, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return InventoryItemDao_Impl.getCollectInventoryList$lambda$0(r1, (SQLiteConnection) obj);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final List getCollectInventoryList$lambda$0(String str, SQLiteConnection _connection) {
+    static final List getCollectInventoryList$lambda$0(String str, SQLiteConnection _connection) {
         int i;
         Integer valueOf;
         int i2;
@@ -536,18 +529,17 @@ public final class InventoryItemDao_Impl implements InventoryItemDao {
         }
     }
 
-    @Override // ru.mrlargha.commonui.domain.db.inventory.InventoryItemDao
+    @Override
     public Object getAll(Continuation<? super List<InventoryItemEntity>> continuation) {
-        return DBUtil.performSuspending(this.__db, true, false, new Function1() { // from class: ru.mrlargha.commonui.domain.db.inventory.InventoryItemDao_Impl$$ExternalSyntheticLambda5
-            @Override // kotlin.jvm.functions.Function1
+        return DBUtil.performSuspending(this.__db, true, false, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return InventoryItemDao_Impl.getAll$lambda$0(r1, (SQLiteConnection) obj);
             }
         }, continuation);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final List getAll$lambda$0(String str, SQLiteConnection _connection) {
+    static final List getAll$lambda$0(String str, SQLiteConnection _connection) {
         int i;
         Integer valueOf;
         int i2;
@@ -721,18 +713,17 @@ public final class InventoryItemDao_Impl implements InventoryItemDao {
         }
     }
 
-    @Override // ru.mrlargha.commonui.domain.db.inventory.InventoryItemDao
+    @Override
     public Object findByItem(final int i, Continuation<? super InventoryItemEntity> continuation) {
-        return DBUtil.performSuspending(this.__db, true, false, new Function1() { // from class: ru.mrlargha.commonui.domain.db.inventory.InventoryItemDao_Impl$$ExternalSyntheticLambda4
-            @Override // kotlin.jvm.functions.Function1
+        return DBUtil.performSuspending(this.__db, true, false, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return InventoryItemDao_Impl.findByItem$lambda$0(r1, i, (SQLiteConnection) obj);
             }
         }, continuation);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final InventoryItemEntity findByItem$lambda$0(String str, int i, SQLiteConnection _connection) {
+    static final InventoryItemEntity findByItem$lambda$0(String str, int i, SQLiteConnection _connection) {
         int i2;
         Integer valueOf;
         Intrinsics.checkNotNullParameter(_connection, "_connection");
@@ -808,18 +799,17 @@ public final class InventoryItemDao_Impl implements InventoryItemDao {
         }
     }
 
-    @Override // ru.mrlargha.commonui.domain.db.inventory.InventoryItemDao
+    @Override
     public void deleteByItem(final int i) {
-        DBUtil.performBlocking(this.__db, false, true, new Function1() { // from class: ru.mrlargha.commonui.domain.db.inventory.InventoryItemDao_Impl$$ExternalSyntheticLambda1
-            @Override // kotlin.jvm.functions.Function1
+        DBUtil.performBlocking(this.__db, false, true, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return InventoryItemDao_Impl.deleteByItem$lambda$0(r1, i, (SQLiteConnection) obj);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit deleteByItem$lambda$0(String str, int i, SQLiteConnection _connection) {
+    static final Unit deleteByItem$lambda$0(String str, int i, SQLiteConnection _connection) {
         Intrinsics.checkNotNullParameter(_connection, "_connection");
         SQLiteStatement prepare = _connection.prepare(str);
         try {
@@ -833,18 +823,17 @@ public final class InventoryItemDao_Impl implements InventoryItemDao {
         }
     }
 
-    @Override // ru.mrlargha.commonui.domain.db.inventory.InventoryItemDao
+    @Override
     public void deleteAllItems() {
-        DBUtil.performBlocking(this.__db, false, true, new Function1() { // from class: ru.mrlargha.commonui.domain.db.inventory.InventoryItemDao_Impl$$ExternalSyntheticLambda3
-            @Override // kotlin.jvm.functions.Function1
+        DBUtil.performBlocking(this.__db, false, true, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return InventoryItemDao_Impl.deleteAllItems$lambda$0(r1, (SQLiteConnection) obj);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit deleteAllItems$lambda$0(String str, SQLiteConnection _connection) {
+    static final Unit deleteAllItems$lambda$0(String str, SQLiteConnection _connection) {
         Intrinsics.checkNotNullParameter(_connection, "_connection");
         SQLiteStatement prepare = _connection.prepare(str);
         try {
@@ -857,11 +846,9 @@ public final class InventoryItemDao_Impl implements InventoryItemDao {
         }
     }
 
-    /* compiled from: InventoryItemDao_Impl.kt */
     @Metadata(d1 = {"\u0000\u0016\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0010\u0010\u0004\u001a\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030\u00060\u0005¨\u0006\u0007"}, d2 = {"Lru/mrlargha/commonui/domain/db/inventory/InventoryItemDao_Impl$Companion;", "", "<init>", "()V", "getRequiredConverters", "", "Lkotlin/reflect/KClass;", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

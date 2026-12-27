@@ -2,18 +2,15 @@ package io.appmetrica.analytics.impl;
 
 import io.appmetrica.analytics.coreapi.internal.servicecomponents.ServiceComponentModuleConfig;
 import io.appmetrica.analytics.coreutils.internal.WrapUtils;
-/* loaded from: classes5.dex */
 public final class Bk implements ServiceComponentModuleConfig {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final F4 f485a;
+    public final F4 f484a;
 
     public Bk(F4 f4) {
-        this.f485a = f4;
+        this.f484a = f4;
     }
 
-    @Override // io.appmetrica.analytics.coreapi.internal.servicecomponents.ServiceComponentModuleConfig
+    @Override
     public final boolean isRevenueAutoTrackingEnabled() {
-        return ((Boolean) WrapUtils.getOrDefault(this.f485a.m, Boolean.TRUE)).booleanValue();
+        return ((Boolean) WrapUtils.getOrDefault(this.f484a.m, Boolean.TRUE)).booleanValue();
     }
 }

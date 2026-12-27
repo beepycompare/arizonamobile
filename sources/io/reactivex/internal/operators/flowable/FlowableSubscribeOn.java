@@ -10,7 +10,6 @@ import java.util.concurrent.atomic.AtomicReference;
 import org.reactivestreams.Publisher;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableSubscribeOn<T> extends AbstractFlowableWithUpstream<T, T> {
     final boolean nonScheduledRequests;
     final Scheduler scheduler;
@@ -21,7 +20,7 @@ public final class FlowableSubscribeOn<T> extends AbstractFlowableWithUpstream<T
         this.nonScheduledRequests = z;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     public void subscribeActual(Subscriber<? super T> subscriber) {
         Scheduler.Worker createWorker = this.scheduler.createWorker();
         SubscribeOnSubscriber subscribeOnSubscriber = new SubscribeOnSubscriber(subscriber, createWorker, this.source, this.nonScheduledRequests);
@@ -29,7 +28,6 @@ public final class FlowableSubscribeOn<T> extends AbstractFlowableWithUpstream<T
         createWorker.schedule(subscribeOnSubscriber);
     }
 
-    /* loaded from: classes5.dex */
     static final class SubscribeOnSubscriber<T> extends AtomicReference<Thread> implements FlowableSubscriber<T>, Subscription, Runnable {
         private static final long serialVersionUID = 8094547886072529208L;
         final Subscriber<? super T> downstream;
@@ -46,7 +44,7 @@ public final class FlowableSubscribeOn<T> extends AbstractFlowableWithUpstream<T
             this.nonScheduledRequests = !z;
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             lazySet(Thread.currentThread());
             Publisher<T> publisher = this.source;
@@ -54,7 +52,7 @@ public final class FlowableSubscribeOn<T> extends AbstractFlowableWithUpstream<T
             publisher.subscribe(this);
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.setOnce(this.upstream, subscription)) {
                 long andSet = this.requested.getAndSet(0L);
@@ -64,24 +62,24 @@ public final class FlowableSubscribeOn<T> extends AbstractFlowableWithUpstream<T
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             this.downstream.onNext(t);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             this.downstream.onError(th);
             this.worker.dispose();
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             this.downstream.onComplete();
             this.worker.dispose();
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             if (SubscriptionHelper.validate(j)) {
                 Subscription subscription = this.upstream.get();
@@ -108,15 +106,13 @@ public final class FlowableSubscribeOn<T> extends AbstractFlowableWithUpstream<T
             }
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             SubscriptionHelper.cancel(this.upstream);
             this.worker.dispose();
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* loaded from: classes5.dex */
-        public static final class Request implements Runnable {
+        static final class Request implements Runnable {
             final long n;
             final Subscription upstream;
 
@@ -125,7 +121,7 @@ public final class FlowableSubscribeOn<T> extends AbstractFlowableWithUpstream<T
                 this.n = j;
             }
 
-            @Override // java.lang.Runnable
+            @Override
             public void run() {
                 this.upstream.request(this.n);
             }

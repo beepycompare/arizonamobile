@@ -9,7 +9,6 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.mobile.R;
-/* loaded from: classes6.dex */
 public final class MobilePhoneUberPreviewBinding implements ViewBinding {
     public final ConstraintLayout mpArizonamobilUberPreviewPage;
     public final ConstraintLayout mpUberAction;
@@ -29,7 +28,7 @@ public final class MobilePhoneUberPreviewBinding implements ViewBinding {
         this.mpUberHeaderTitle = textView3;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

@@ -3,7 +3,6 @@ package io.reactivex.internal.operators.parallel;
 import io.reactivex.parallel.ParallelFlowable;
 import org.reactivestreams.Publisher;
 import org.reactivestreams.Subscriber;
-/* loaded from: classes5.dex */
 public final class ParallelFromArray<T> extends ParallelFlowable<T> {
     final Publisher<T>[] sources;
 
@@ -11,12 +10,12 @@ public final class ParallelFromArray<T> extends ParallelFlowable<T> {
         this.sources = publisherArr;
     }
 
-    @Override // io.reactivex.parallel.ParallelFlowable
+    @Override
     public int parallelism() {
         return this.sources.length;
     }
 
-    @Override // io.reactivex.parallel.ParallelFlowable
+    @Override
     public void subscribe(Subscriber<? super T>[] subscriberArr) {
         if (validate(subscriberArr)) {
             int length = subscriberArr.length;

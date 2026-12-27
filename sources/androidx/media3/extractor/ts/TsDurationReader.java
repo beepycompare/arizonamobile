@@ -7,7 +7,6 @@ import androidx.media3.common.util.Util;
 import androidx.media3.extractor.ExtractorInput;
 import androidx.media3.extractor.PositionHolder;
 import java.io.IOException;
-/* loaded from: classes3.dex */
 final class TsDurationReader {
     private static final String TAG = "TsDurationReader";
     private boolean isDurationRead;
@@ -20,8 +19,7 @@ final class TsDurationReader {
     private long durationUs = C.TIME_UNSET;
     private final ParsableByteArray packetBuffer = new ParsableByteArray();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public TsDurationReader(int i) {
+    TsDurationReader(int i) {
         this.timestampSearchBytes = i;
     }
 

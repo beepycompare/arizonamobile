@@ -4,19 +4,17 @@ import androidx.constraintlayout.core.motion.utils.TypedValues;
 import com.adjust.sdk.Constants;
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
 import com.google.firebase.remoteconfig.FirebaseRemoteConfigValue;
-/* loaded from: classes5.dex */
 public class FirebaseRemoteConfigValueImpl implements FirebaseRemoteConfigValue {
     private static final String ILLEGAL_ARGUMENT_STRING_FORMAT = "[Value: %s] cannot be converted to a %s.";
     private final int source;
     private final String value;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public FirebaseRemoteConfigValueImpl(String str, int i) {
+    FirebaseRemoteConfigValueImpl(String str, int i) {
         this.value = str;
         this.source = i;
     }
 
-    @Override // com.google.firebase.remoteconfig.FirebaseRemoteConfigValue
+    @Override
     public long asLong() {
         if (this.source == 0) {
             return 0L;
@@ -29,7 +27,7 @@ public class FirebaseRemoteConfigValueImpl implements FirebaseRemoteConfigValue 
         }
     }
 
-    @Override // com.google.firebase.remoteconfig.FirebaseRemoteConfigValue
+    @Override
     public double asDouble() {
         if (this.source == 0) {
             return FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE;
@@ -42,7 +40,7 @@ public class FirebaseRemoteConfigValueImpl implements FirebaseRemoteConfigValue 
         }
     }
 
-    @Override // com.google.firebase.remoteconfig.FirebaseRemoteConfigValue
+    @Override
     public String asString() {
         if (this.source == 0) {
             return "";
@@ -51,7 +49,7 @@ public class FirebaseRemoteConfigValueImpl implements FirebaseRemoteConfigValue 
         return this.value;
     }
 
-    @Override // com.google.firebase.remoteconfig.FirebaseRemoteConfigValue
+    @Override
     public byte[] asByteArray() {
         if (this.source == 0) {
             return FirebaseRemoteConfig.DEFAULT_VALUE_FOR_BYTE_ARRAY;
@@ -59,7 +57,7 @@ public class FirebaseRemoteConfigValueImpl implements FirebaseRemoteConfigValue 
         return this.value.getBytes(ConfigGetParameterHandler.FRC_BYTE_ARRAY_ENCODING);
     }
 
-    @Override // com.google.firebase.remoteconfig.FirebaseRemoteConfigValue
+    @Override
     public boolean asBoolean() throws IllegalArgumentException {
         if (this.source == 0) {
             return false;
@@ -74,7 +72,7 @@ public class FirebaseRemoteConfigValueImpl implements FirebaseRemoteConfigValue 
         throw new IllegalArgumentException(String.format(ILLEGAL_ARGUMENT_STRING_FORMAT, asTrimmedString, TypedValues.Custom.S_BOOLEAN));
     }
 
-    @Override // com.google.firebase.remoteconfig.FirebaseRemoteConfigValue
+    @Override
     public int getSource() {
         return this.source;
     }

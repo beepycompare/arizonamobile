@@ -17,7 +17,6 @@ import java.util.List;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* loaded from: classes5.dex */
 public abstract class BaseTestConsumer<T, U extends BaseTestConsumer<T, U>> implements Disposable {
     protected boolean checkSubscriptionOnce;
     protected long completions;
@@ -62,8 +61,7 @@ public abstract class BaseTestConsumer<T, U extends BaseTestConsumer<T, U>> impl
         return this.errors.size();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final AssertionError fail(String str) {
+    protected final AssertionError fail(String str) {
         StringBuilder sb = new StringBuilder(str.length() + 64);
         sb.append(str);
         sb.append(" (latch = ").append(this.done.getCount()).append(", values = ").append(this.values.size()).append(", errors = ").append(this.errors.size()).append(", completions = ").append(this.completions);
@@ -432,45 +430,44 @@ public abstract class BaseTestConsumer<T, U extends BaseTestConsumer<T, U>> impl
         return this;
     }
 
-    /* loaded from: classes5.dex */
     public enum TestWaitStrategy implements Runnable {
-        SPIN { // from class: io.reactivex.observers.BaseTestConsumer.TestWaitStrategy.1
-            @Override // io.reactivex.observers.BaseTestConsumer.TestWaitStrategy, java.lang.Runnable
+        SPIN {
+            @Override
             public void run() {
             }
         },
-        YIELD { // from class: io.reactivex.observers.BaseTestConsumer.TestWaitStrategy.2
-            @Override // io.reactivex.observers.BaseTestConsumer.TestWaitStrategy, java.lang.Runnable
+        YIELD {
+            @Override
             public void run() {
                 Thread.yield();
             }
         },
-        SLEEP_1MS { // from class: io.reactivex.observers.BaseTestConsumer.TestWaitStrategy.3
-            @Override // io.reactivex.observers.BaseTestConsumer.TestWaitStrategy, java.lang.Runnable
+        SLEEP_1MS {
+            @Override
             public void run() {
                 sleep(1);
             }
         },
-        SLEEP_10MS { // from class: io.reactivex.observers.BaseTestConsumer.TestWaitStrategy.4
-            @Override // io.reactivex.observers.BaseTestConsumer.TestWaitStrategy, java.lang.Runnable
+        SLEEP_10MS {
+            @Override
             public void run() {
                 sleep(10);
             }
         },
-        SLEEP_100MS { // from class: io.reactivex.observers.BaseTestConsumer.TestWaitStrategy.5
-            @Override // io.reactivex.observers.BaseTestConsumer.TestWaitStrategy, java.lang.Runnable
+        SLEEP_100MS {
+            @Override
             public void run() {
                 sleep(100);
             }
         },
-        SLEEP_1000MS { // from class: io.reactivex.observers.BaseTestConsumer.TestWaitStrategy.6
-            @Override // io.reactivex.observers.BaseTestConsumer.TestWaitStrategy, java.lang.Runnable
+        SLEEP_1000MS {
+            @Override
             public void run() {
                 sleep(1000);
             }
         };
 
-        @Override // java.lang.Runnable
+        @Override
         public abstract void run();
 
         static void sleep(int i) {

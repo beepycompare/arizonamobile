@@ -8,7 +8,6 @@ import android.widget.TextView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class HudCounterHalloweenCoinsBinding implements ViewBinding {
     private final LinearLayout rootView;
     public final TextView tvFirst;
@@ -20,7 +19,7 @@ public final class HudCounterHalloweenCoinsBinding implements ViewBinding {
         this.tvSecond = tvSecond;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

@@ -15,14 +15,12 @@ import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.DefaultConstructorMarker;
-/* compiled from: Size.kt */
 @Metadata(d1 = {"\u0000>\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\b\u0002\u0018\u00002\u00020\u00012\u00020\u0002B\u001b\u0012\b\b\u0002\u0010\u0003\u001a\u00020\u0004\u0012\b\b\u0002\u0010\u0005\u001a\u00020\u0004¢\u0006\u0004\b\u0006\u0010\u0007J#\u0010\u000f\u001a\u00020\u0010*\u00020\u00112\u0006\u0010\u0012\u001a\u00020\u00132\u0006\u0010\u0014\u001a\u00020\u0015H\u0016¢\u0006\u0004\b\u0016\u0010\u0017J\u001c\u0010\u0018\u001a\u00020\u0019*\u00020\u001a2\u0006\u0010\u0012\u001a\u00020\u001b2\u0006\u0010\u001c\u001a\u00020\u0019H\u0016J\u001c\u0010\u001d\u001a\u00020\u0019*\u00020\u001a2\u0006\u0010\u0012\u001a\u00020\u001b2\u0006\u0010\u001c\u001a\u00020\u0019H\u0016J\u001c\u0010\u001e\u001a\u00020\u0019*\u00020\u001a2\u0006\u0010\u0012\u001a\u00020\u001b2\u0006\u0010\u001f\u001a\u00020\u0019H\u0016J\u001c\u0010 \u001a\u00020\u0019*\u00020\u001a2\u0006\u0010\u0012\u001a\u00020\u001b2\u0006\u0010\u001f\u001a\u00020\u0019H\u0016R\u001c\u0010\u0003\u001a\u00020\u0004X\u0086\u000e¢\u0006\u0010\n\u0002\u0010\f\u001a\u0004\b\b\u0010\t\"\u0004\b\n\u0010\u000bR\u001c\u0010\u0005\u001a\u00020\u0004X\u0086\u000e¢\u0006\u0010\n\u0002\u0010\f\u001a\u0004\b\r\u0010\t\"\u0004\b\u000e\u0010\u000b¨\u0006!"}, d2 = {"Landroidx/compose/foundation/layout/UnspecifiedConstraintsNode;", "Landroidx/compose/ui/node/LayoutModifierNode;", "Landroidx/compose/ui/Modifier$Node;", "minWidth", "Landroidx/compose/ui/unit/Dp;", "minHeight", "<init>", "(FFLkotlin/jvm/internal/DefaultConstructorMarker;)V", "getMinWidth-D9Ej5fM", "()F", "setMinWidth-0680j_4", "(F)V", "F", "getMinHeight-D9Ej5fM", "setMinHeight-0680j_4", "measure", "Landroidx/compose/ui/layout/MeasureResult;", "Landroidx/compose/ui/layout/MeasureScope;", "measurable", "Landroidx/compose/ui/layout/Measurable;", "constraints", "Landroidx/compose/ui/unit/Constraints;", "measure-3p2s80s", "(Landroidx/compose/ui/layout/MeasureScope;Landroidx/compose/ui/layout/Measurable;J)Landroidx/compose/ui/layout/MeasureResult;", "minIntrinsicWidth", "", "Landroidx/compose/ui/layout/IntrinsicMeasureScope;", "Landroidx/compose/ui/layout/IntrinsicMeasurable;", "height", "maxIntrinsicWidth", "minIntrinsicHeight", "width", "maxIntrinsicHeight", "foundation-layout"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 final class UnspecifiedConstraintsNode extends Modifier.Node implements LayoutModifierNode {
     private float minHeight;
     private float minWidth;
 
-    public /* synthetic */ UnspecifiedConstraintsNode(float f, float f2, DefaultConstructorMarker defaultConstructorMarker) {
+    public UnspecifiedConstraintsNode(float f, float f2, DefaultConstructorMarker defaultConstructorMarker) {
         this(f, f2);
     }
 
@@ -31,32 +29,27 @@ final class UnspecifiedConstraintsNode extends Modifier.Node implements LayoutMo
         this.minHeight = f2;
     }
 
-    public /* synthetic */ UnspecifiedConstraintsNode(float f, float f2, int i, DefaultConstructorMarker defaultConstructorMarker) {
+    public UnspecifiedConstraintsNode(float f, float f2, int i, DefaultConstructorMarker defaultConstructorMarker) {
         this((i & 1) != 0 ? Dp.Companion.m8180getUnspecifiedD9Ej5fM() : f, (i & 2) != 0 ? Dp.Companion.m8180getUnspecifiedD9Ej5fM() : f2, null);
     }
 
-    /* renamed from: getMinWidth-D9Ej5fM  reason: not valid java name */
     public final float m1138getMinWidthD9Ej5fM() {
         return this.minWidth;
     }
 
-    /* renamed from: setMinWidth-0680j_4  reason: not valid java name */
     public final void m1140setMinWidth0680j_4(float f) {
         this.minWidth = f;
     }
 
-    /* renamed from: getMinHeight-D9Ej5fM  reason: not valid java name */
     public final float m1137getMinHeightD9Ej5fM() {
         return this.minHeight;
     }
 
-    /* renamed from: setMinHeight-0680j_4  reason: not valid java name */
     public final void m1139setMinHeight0680j_4(float f) {
         this.minHeight = f;
     }
 
-    @Override // androidx.compose.ui.node.LayoutModifierNode
-    /* renamed from: measure-3p2s80s */
+    @Override
     public MeasureResult mo69measure3p2s80s(MeasureScope measureScope, Measurable measurable, long j) {
         int m8115getMinWidthimpl;
         int m8114getMinHeightimpl;
@@ -84,42 +77,41 @@ final class UnspecifiedConstraintsNode extends Modifier.Node implements LayoutMo
             m8114getMinHeightimpl = Constraints.m8114getMinHeightimpl(j);
         }
         final Placeable mo6818measureBRTryo0 = measurable.mo6818measureBRTryo0(ConstraintsKt.Constraints(m8115getMinWidthimpl, m8113getMaxWidthimpl, m8114getMinHeightimpl, Constraints.m8112getMaxHeightimpl(j)));
-        return MeasureScope.layout$default(measureScope, mo6818measureBRTryo0.getWidth(), mo6818measureBRTryo0.getHeight(), null, new Function1() { // from class: androidx.compose.foundation.layout.UnspecifiedConstraintsNode$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        return MeasureScope.layout$default(measureScope, mo6818measureBRTryo0.getWidth(), mo6818measureBRTryo0.getHeight(), null, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return UnspecifiedConstraintsNode.measure_3p2s80s$lambda$0(Placeable.this, (Placeable.PlacementScope) obj);
             }
         }, 4, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit measure_3p2s80s$lambda$0(Placeable placeable, Placeable.PlacementScope placementScope) {
+    static final Unit measure_3p2s80s$lambda$0(Placeable placeable, Placeable.PlacementScope placementScope) {
         Placeable.PlacementScope.placeRelative$default(placementScope, placeable, 0, 0, 0.0f, 4, null);
         return Unit.INSTANCE;
     }
 
-    @Override // androidx.compose.ui.node.LayoutModifierNode
+    @Override
     public int minIntrinsicWidth(IntrinsicMeasureScope intrinsicMeasureScope, IntrinsicMeasurable intrinsicMeasurable, int i) {
         int minIntrinsicWidth = intrinsicMeasurable.minIntrinsicWidth(i);
         int i2 = !Float.isNaN(this.minWidth) ? intrinsicMeasureScope.mo428roundToPx0680j_4(this.minWidth) : 0;
         return minIntrinsicWidth < i2 ? i2 : minIntrinsicWidth;
     }
 
-    @Override // androidx.compose.ui.node.LayoutModifierNode
+    @Override
     public int maxIntrinsicWidth(IntrinsicMeasureScope intrinsicMeasureScope, IntrinsicMeasurable intrinsicMeasurable, int i) {
         int maxIntrinsicWidth = intrinsicMeasurable.maxIntrinsicWidth(i);
         int i2 = !Float.isNaN(this.minWidth) ? intrinsicMeasureScope.mo428roundToPx0680j_4(this.minWidth) : 0;
         return maxIntrinsicWidth < i2 ? i2 : maxIntrinsicWidth;
     }
 
-    @Override // androidx.compose.ui.node.LayoutModifierNode
+    @Override
     public int minIntrinsicHeight(IntrinsicMeasureScope intrinsicMeasureScope, IntrinsicMeasurable intrinsicMeasurable, int i) {
         int minIntrinsicHeight = intrinsicMeasurable.minIntrinsicHeight(i);
         int i2 = !Float.isNaN(this.minHeight) ? intrinsicMeasureScope.mo428roundToPx0680j_4(this.minHeight) : 0;
         return minIntrinsicHeight < i2 ? i2 : minIntrinsicHeight;
     }
 
-    @Override // androidx.compose.ui.node.LayoutModifierNode
+    @Override
     public int maxIntrinsicHeight(IntrinsicMeasureScope intrinsicMeasureScope, IntrinsicMeasurable intrinsicMeasurable, int i) {
         int maxIntrinsicHeight = intrinsicMeasurable.maxIntrinsicHeight(i);
         int i2 = !Float.isNaN(this.minHeight) ? intrinsicMeasureScope.mo428roundToPx0680j_4(this.minHeight) : 0;

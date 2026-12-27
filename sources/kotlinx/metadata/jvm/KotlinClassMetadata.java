@@ -27,9 +27,7 @@ import kotlinx.metadata.internal.metadata.ProtoBuf;
 import kotlinx.metadata.internal.metadata.jvm.serialization.JvmStringTable;
 import kotlinx.metadata.jvm.internal.JvmReadUtils;
 import kotlinx.metadata.jvm.internal.JvmWriteUtilsKt;
-/* compiled from: KotlinClassMetadata.kt */
 @Metadata(d1 = {"\u0000F\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0005\n\u0002\u0010\u000b\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b6\u0018\u0000 \u00182\u00020\u0001:\u0007\u0017\u0018\u0019\u001a\u001b\u001c\u001dB\u0007\b\u0004¢\u0006\u0002\u0010\u0002J\b\u0010\u0015\u001a\u00020\u0016H&R\u0018\u0010\u0003\u001a\u00020\u0004X¦\u000e¢\u0006\f\u001a\u0004\b\u0005\u0010\u0006\"\u0004\b\u0007\u0010\bR\u001a\u0010\t\u001a\u00020\nX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u000b\u0010\f\"\u0004\b\r\u0010\u000eR\u0018\u0010\u000f\u001a\u00020\u0010X¦\u000e¢\u0006\f\u001a\u0004\b\u0011\u0010\u0012\"\u0004\b\u0013\u0010\u0014\u0082\u0001\u0006\u001e\u001f !\"#¨\u0006$"}, d2 = {"Lkotlinx/metadata/jvm/KotlinClassMetadata;", "", "()V", "flags", "", "getFlags", "()I", "setFlags", "(I)V", "isAllowedToWrite", "", "isAllowedToWrite$kotlinx_metadata_jvm", "()Z", "setAllowedToWrite$kotlinx_metadata_jvm", "(Z)V", "version", "Lkotlinx/metadata/jvm/JvmMetadataVersion;", "getVersion", "()Lkotlinx/metadata/jvm/JvmMetadataVersion;", "setVersion", "(Lkotlinx/metadata/jvm/JvmMetadataVersion;)V", "write", "Lkotlin/Metadata;", "Class", "Companion", "FileFacade", "MultiFileClassFacade", "MultiFileClassPart", "SyntheticClass", "Unknown", "Lkotlinx/metadata/jvm/KotlinClassMetadata$Class;", "Lkotlinx/metadata/jvm/KotlinClassMetadata$FileFacade;", "Lkotlinx/metadata/jvm/KotlinClassMetadata$MultiFileClassFacade;", "Lkotlinx/metadata/jvm/KotlinClassMetadata$MultiFileClassPart;", "Lkotlinx/metadata/jvm/KotlinClassMetadata$SyntheticClass;", "Lkotlinx/metadata/jvm/KotlinClassMetadata$Unknown;", "kotlinx-metadata-jvm"}, k = 1, mv = {1, 9, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public abstract class KotlinClassMetadata {
     public static final int CLASS_KIND = 1;
     public static final int[] COMPATIBLE_METADATA_VERSION;
@@ -40,7 +38,7 @@ public abstract class KotlinClassMetadata {
     public static final int SYNTHETIC_CLASS_KIND = 3;
     private boolean isAllowedToWrite;
 
-    public /* synthetic */ KotlinClassMetadata(DefaultConstructorMarker defaultConstructorMarker) {
+    public KotlinClassMetadata(DefaultConstructorMarker defaultConstructorMarker) {
         this();
     }
 
@@ -190,9 +188,7 @@ public abstract class KotlinClassMetadata {
         this.isAllowedToWrite = z;
     }
 
-    /* compiled from: KotlinClassMetadata.kt */
     @Metadata(d1 = {"\u0000:\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u000e\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\u0018\u00002\u00020\u0001:\u0001 B\u0017\b\u0010\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0002\u0010\u0006B\u001d\u0012\u0006\u0010\u0007\u001a\u00020\b\u0012\u0006\u0010\t\u001a\u00020\n\u0012\u0006\u0010\u000b\u001a\u00020\f¢\u0006\u0002\u0010\rJ\u0010\u0010\u001a\u001a\u00020\u001b2\u0006\u0010\u001c\u001a\u00020\u001dH\u0007J\b\u0010\u001e\u001a\u00020\bH\u0007J\b\u0010\u001f\u001a\u00020\u0003H\u0016R\u001a\u0010\u000b\u001a\u00020\fX\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u000e\u0010\u000f\"\u0004\b\u0010\u0010\u0011R\u001a\u0010\u0007\u001a\u00020\bX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0012\u0010\u0013\"\u0004\b\u0014\u0010\u0015R\u001a\u0010\t\u001a\u00020\nX\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0016\u0010\u0017\"\u0004\b\u0018\u0010\u0019¨\u0006!"}, d2 = {"Lkotlinx/metadata/jvm/KotlinClassMetadata$Class;", "Lkotlinx/metadata/jvm/KotlinClassMetadata;", "annotationData", "Lkotlin/Metadata;", "lenient", "", "(Lkotlin/Metadata;Z)V", "kmClass", "Lkotlinx/metadata/KmClass;", "version", "Lkotlinx/metadata/jvm/JvmMetadataVersion;", "flags", "", "(Lkotlinx/metadata/KmClass;Lkotlinx/metadata/jvm/JvmMetadataVersion;I)V", "getFlags", "()I", "setFlags", "(I)V", "getKmClass", "()Lkotlinx/metadata/KmClass;", "setKmClass", "(Lkotlinx/metadata/KmClass;)V", "getVersion", "()Lkotlinx/metadata/jvm/JvmMetadataVersion;", "setVersion", "(Lkotlinx/metadata/jvm/JvmMetadataVersion;)V", "accept", "", "v", "Lkotlinx/metadata/KmClassVisitor;", "toKmClass", "write", "Writer", "kotlinx-metadata-jvm"}, k = 1, mv = {1, 9, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class Class extends KotlinClassMetadata {
         private int flags;
         private KmClass kmClass;
@@ -207,28 +203,27 @@ public abstract class KotlinClassMetadata {
             this.kmClass = kmClass;
         }
 
-        @Override // kotlinx.metadata.jvm.KotlinClassMetadata
+        @Override
         public JvmMetadataVersion getVersion() {
             return this.version;
         }
 
-        @Override // kotlinx.metadata.jvm.KotlinClassMetadata
+        @Override
         public void setVersion(JvmMetadataVersion jvmMetadataVersion) {
             Intrinsics.checkNotNullParameter(jvmMetadataVersion, "<set-?>");
             this.version = jvmMetadataVersion;
         }
 
-        @Override // kotlinx.metadata.jvm.KotlinClassMetadata
+        @Override
         public int getFlags() {
             return this.flags;
         }
 
-        @Override // kotlinx.metadata.jvm.KotlinClassMetadata
+        @Override
         public void setFlags(int i) {
             this.flags = i;
         }
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         public Class(KmClass kmClass, JvmMetadataVersion version, int i) {
             super(null);
             Intrinsics.checkNotNullParameter(kmClass, "kmClass");
@@ -238,14 +233,13 @@ public abstract class KotlinClassMetadata {
             this.flags = i;
         }
 
-        /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
         public Class(Metadata annotationData, boolean z) {
             this(JvmReadUtils.INSTANCE.readKmClass$kotlinx_metadata_jvm(annotationData), new JvmMetadataVersion(annotationData.mv()), annotationData.xi());
             Intrinsics.checkNotNullParameter(annotationData, "annotationData");
             setAllowedToWrite$kotlinx_metadata_jvm(!z);
         }
 
-        @Override // kotlinx.metadata.jvm.KotlinClassMetadata
+        @Override
         public Metadata write() {
             KotlinClassMetadata.Companion.throwIfNotWriteable$kotlinx_metadata_jvm(isAllowedToWrite$kotlinx_metadata_jvm(), "class");
             KotlinClassMetadata.Companion.checkMetadataVersionForWrite(getVersion());
@@ -275,10 +269,8 @@ public abstract class KotlinClassMetadata {
             this.kmClass.accept(v);
         }
 
-        /* compiled from: KotlinClassMetadata.kt */
         @Deprecated(level = DeprecationLevel.ERROR, message = "Visitor Writer API is deprecated as excessive and cumbersome. Please use member functions of KotlinClassMetadata.Companion, such as KotlinClassMetadata.writeClass(kmClass, metadataVersion, extraInt)")
         @Metadata(d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0015\n\u0000\n\u0002\u0010\b\n\u0000\b\u0007\u0018\u00002\u00020\u0001B\u0005¢\u0006\u0002\u0010\u0002J\u001c\u0010\u0003\u001a\u00020\u00042\b\b\u0002\u0010\u0005\u001a\u00020\u00062\b\b\u0002\u0010\u0007\u001a\u00020\bH\u0007¨\u0006\t"}, d2 = {"Lkotlinx/metadata/jvm/KotlinClassMetadata$Class$Writer;", "Lkotlinx/metadata/internal/ClassWriter;", "()V", "write", "Lkotlinx/metadata/jvm/KotlinClassMetadata$Class;", "metadataVersion", "", "extraInt", "", "kotlinx-metadata-jvm"}, k = 1, mv = {1, 9, 0}, xi = 48)
-        /* loaded from: classes5.dex */
         public static final class Writer extends ClassWriter {
             @Deprecated(level = DeprecationLevel.ERROR, message = "Visitor Writer API is deprecated as excessive and cumbersome. Please use member functions of KotlinClassMetadata.Companion, such as KotlinClassMetadata.writeClass(kmClass, metadataVersion, extraInt)")
             public final Class write() {
@@ -295,7 +287,7 @@ public abstract class KotlinClassMetadata {
                 super(new JvmStringTable(null, 1, null), null, 2, null);
             }
 
-            public static /* synthetic */ Class write$default(Writer writer, int[] iArr, int i, int i2, Object obj) {
+            public static Class write$default(Writer writer, int[] iArr, int i, int i2, Object obj) {
                 if ((i2 & 1) != 0) {
                     iArr = KotlinClassMetadata.COMPATIBLE_METADATA_VERSION;
                 }
@@ -313,9 +305,7 @@ public abstract class KotlinClassMetadata {
         }
     }
 
-    /* compiled from: KotlinClassMetadata.kt */
     @Metadata(d1 = {"\u0000:\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u000e\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\u0018\u00002\u00020\u0001:\u0001 B\u0017\b\u0010\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0002\u0010\u0006B\u001d\u0012\u0006\u0010\u0007\u001a\u00020\b\u0012\u0006\u0010\t\u001a\u00020\n\u0012\u0006\u0010\u000b\u001a\u00020\f¢\u0006\u0002\u0010\rJ\u0010\u0010\u001a\u001a\u00020\u001b2\u0006\u0010\u001c\u001a\u00020\u001dH\u0007J\b\u0010\u001e\u001a\u00020\bH\u0007J\b\u0010\u001f\u001a\u00020\u0003H\u0016R\u001a\u0010\u000b\u001a\u00020\fX\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u000e\u0010\u000f\"\u0004\b\u0010\u0010\u0011R\u001a\u0010\u0007\u001a\u00020\bX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0012\u0010\u0013\"\u0004\b\u0014\u0010\u0015R\u001a\u0010\t\u001a\u00020\nX\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0016\u0010\u0017\"\u0004\b\u0018\u0010\u0019¨\u0006!"}, d2 = {"Lkotlinx/metadata/jvm/KotlinClassMetadata$FileFacade;", "Lkotlinx/metadata/jvm/KotlinClassMetadata;", "annotationData", "Lkotlin/Metadata;", "lenient", "", "(Lkotlin/Metadata;Z)V", "kmPackage", "Lkotlinx/metadata/KmPackage;", "version", "Lkotlinx/metadata/jvm/JvmMetadataVersion;", "flags", "", "(Lkotlinx/metadata/KmPackage;Lkotlinx/metadata/jvm/JvmMetadataVersion;I)V", "getFlags", "()I", "setFlags", "(I)V", "getKmPackage", "()Lkotlinx/metadata/KmPackage;", "setKmPackage", "(Lkotlinx/metadata/KmPackage;)V", "getVersion", "()Lkotlinx/metadata/jvm/JvmMetadataVersion;", "setVersion", "(Lkotlinx/metadata/jvm/JvmMetadataVersion;)V", "accept", "", "v", "Lkotlinx/metadata/KmPackageVisitor;", "toKmPackage", "write", "Writer", "kotlinx-metadata-jvm"}, k = 1, mv = {1, 9, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class FileFacade extends KotlinClassMetadata {
         private int flags;
         private KmPackage kmPackage;
@@ -330,28 +320,27 @@ public abstract class KotlinClassMetadata {
             this.kmPackage = kmPackage;
         }
 
-        @Override // kotlinx.metadata.jvm.KotlinClassMetadata
+        @Override
         public JvmMetadataVersion getVersion() {
             return this.version;
         }
 
-        @Override // kotlinx.metadata.jvm.KotlinClassMetadata
+        @Override
         public void setVersion(JvmMetadataVersion jvmMetadataVersion) {
             Intrinsics.checkNotNullParameter(jvmMetadataVersion, "<set-?>");
             this.version = jvmMetadataVersion;
         }
 
-        @Override // kotlinx.metadata.jvm.KotlinClassMetadata
+        @Override
         public int getFlags() {
             return this.flags;
         }
 
-        @Override // kotlinx.metadata.jvm.KotlinClassMetadata
+        @Override
         public void setFlags(int i) {
             this.flags = i;
         }
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         public FileFacade(KmPackage kmPackage, JvmMetadataVersion version, int i) {
             super(null);
             Intrinsics.checkNotNullParameter(kmPackage, "kmPackage");
@@ -361,14 +350,13 @@ public abstract class KotlinClassMetadata {
             this.flags = i;
         }
 
-        /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
         public FileFacade(Metadata annotationData, boolean z) {
             this(JvmReadUtils.INSTANCE.readKmPackage$kotlinx_metadata_jvm(annotationData), new JvmMetadataVersion(annotationData.mv()), annotationData.xi());
             Intrinsics.checkNotNullParameter(annotationData, "annotationData");
             setAllowedToWrite$kotlinx_metadata_jvm(!z);
         }
 
-        @Override // kotlinx.metadata.jvm.KotlinClassMetadata
+        @Override
         public Metadata write() {
             KotlinClassMetadata.Companion.throwIfNotWriteable$kotlinx_metadata_jvm(isAllowedToWrite$kotlinx_metadata_jvm(), "file facade");
             KotlinClassMetadata.Companion.checkMetadataVersionForWrite(getVersion());
@@ -398,10 +386,8 @@ public abstract class KotlinClassMetadata {
             this.kmPackage.accept(v);
         }
 
-        /* compiled from: KotlinClassMetadata.kt */
         @Deprecated(level = DeprecationLevel.ERROR, message = "Visitor Writer API is deprecated as excessive and cumbersome. Please use member functions of KotlinClassMetadata.Companion, such as KotlinClassMetadata.writeFileFacade(kmPackage, metadataVersion, extraInt)")
         @Metadata(d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0015\n\u0000\n\u0002\u0010\b\n\u0000\b\u0007\u0018\u00002\u00020\u0001B\u0005¢\u0006\u0002\u0010\u0002J\u001c\u0010\u0003\u001a\u00020\u00042\b\b\u0002\u0010\u0005\u001a\u00020\u00062\b\b\u0002\u0010\u0007\u001a\u00020\bH\u0007¨\u0006\t"}, d2 = {"Lkotlinx/metadata/jvm/KotlinClassMetadata$FileFacade$Writer;", "Lkotlinx/metadata/internal/PackageWriter;", "()V", "write", "Lkotlinx/metadata/jvm/KotlinClassMetadata$FileFacade;", "metadataVersion", "", "extraInt", "", "kotlinx-metadata-jvm"}, k = 1, mv = {1, 9, 0}, xi = 48)
-        /* loaded from: classes5.dex */
         public static final class Writer extends PackageWriter {
             @Deprecated(level = DeprecationLevel.ERROR, message = "Visitor Writer API is deprecated as excessive and cumbersome. Please use member functions of KotlinClassMetadata.Companion, such as KotlinClassMetadata.writeFileFacade(kmPackage, metadataVersion, extraInt)")
             public final FileFacade write() {
@@ -418,7 +404,7 @@ public abstract class KotlinClassMetadata {
                 super(new JvmStringTable(null, 1, null), null, 2, null);
             }
 
-            public static /* synthetic */ FileFacade write$default(Writer writer, int[] iArr, int i, int i2, Object obj) {
+            public static FileFacade write$default(Writer writer, int[] iArr, int i, int i2, Object obj) {
                 if ((i2 & 1) != 0) {
                     iArr = KotlinClassMetadata.COMPATIBLE_METADATA_VERSION;
                 }
@@ -436,9 +422,7 @@ public abstract class KotlinClassMetadata {
         }
     }
 
-    /* compiled from: KotlinClassMetadata.kt */
     @Metadata(d1 = {"\u0000:\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0010\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\u0018\u00002\u00020\u0001:\u0001\"B\u0017\b\u0010\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0002\u0010\u0006B\u001f\u0012\b\u0010\u0007\u001a\u0004\u0018\u00010\b\u0012\u0006\u0010\t\u001a\u00020\n\u0012\u0006\u0010\u000b\u001a\u00020\f¢\u0006\u0002\u0010\rJ\u0010\u0010\u001c\u001a\u00020\u001d2\u0006\u0010\u001e\u001a\u00020\u001fH\u0007J\n\u0010 \u001a\u0004\u0018\u00010\bH\u0007J\b\u0010!\u001a\u00020\u0003H\u0016R\u001a\u0010\u000b\u001a\u00020\fX\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u000e\u0010\u000f\"\u0004\b\u0010\u0010\u0011R\u0011\u0010\u0012\u001a\u00020\u00058F¢\u0006\u0006\u001a\u0004\b\u0012\u0010\u0013R\u001c\u0010\u0007\u001a\u0004\u0018\u00010\bX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0014\u0010\u0015\"\u0004\b\u0016\u0010\u0017R\u001a\u0010\t\u001a\u00020\nX\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0018\u0010\u0019\"\u0004\b\u001a\u0010\u001b¨\u0006#"}, d2 = {"Lkotlinx/metadata/jvm/KotlinClassMetadata$SyntheticClass;", "Lkotlinx/metadata/jvm/KotlinClassMetadata;", "annotationData", "Lkotlin/Metadata;", "lenient", "", "(Lkotlin/Metadata;Z)V", "kmLambda", "Lkotlinx/metadata/KmLambda;", "version", "Lkotlinx/metadata/jvm/JvmMetadataVersion;", "flags", "", "(Lkotlinx/metadata/KmLambda;Lkotlinx/metadata/jvm/JvmMetadataVersion;I)V", "getFlags", "()I", "setFlags", "(I)V", "isLambda", "()Z", "getKmLambda", "()Lkotlinx/metadata/KmLambda;", "setKmLambda", "(Lkotlinx/metadata/KmLambda;)V", "getVersion", "()Lkotlinx/metadata/jvm/JvmMetadataVersion;", "setVersion", "(Lkotlinx/metadata/jvm/JvmMetadataVersion;)V", "accept", "", "v", "Lkotlinx/metadata/KmLambdaVisitor;", "toKmLambda", "write", "Writer", "kotlinx-metadata-jvm"}, k = 1, mv = {1, 9, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class SyntheticClass extends KotlinClassMetadata {
         private int flags;
         private KmLambda kmLambda;
@@ -452,28 +436,27 @@ public abstract class KotlinClassMetadata {
             this.kmLambda = kmLambda;
         }
 
-        @Override // kotlinx.metadata.jvm.KotlinClassMetadata
+        @Override
         public JvmMetadataVersion getVersion() {
             return this.version;
         }
 
-        @Override // kotlinx.metadata.jvm.KotlinClassMetadata
+        @Override
         public void setVersion(JvmMetadataVersion jvmMetadataVersion) {
             Intrinsics.checkNotNullParameter(jvmMetadataVersion, "<set-?>");
             this.version = jvmMetadataVersion;
         }
 
-        @Override // kotlinx.metadata.jvm.KotlinClassMetadata
+        @Override
         public int getFlags() {
             return this.flags;
         }
 
-        @Override // kotlinx.metadata.jvm.KotlinClassMetadata
+        @Override
         public void setFlags(int i) {
             this.flags = i;
         }
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         public SyntheticClass(KmLambda kmLambda, JvmMetadataVersion version, int i) {
             super(null);
             Intrinsics.checkNotNullParameter(version, "version");
@@ -482,14 +465,13 @@ public abstract class KotlinClassMetadata {
             this.flags = i;
         }
 
-        /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
         public SyntheticClass(Metadata annotationData, boolean z) {
             this(JvmReadUtils.INSTANCE.readKmLambda$kotlinx_metadata_jvm(annotationData), new JvmMetadataVersion(annotationData.mv()), annotationData.xi());
             Intrinsics.checkNotNullParameter(annotationData, "annotationData");
             setAllowedToWrite$kotlinx_metadata_jvm(!z);
         }
 
-        @Override // kotlinx.metadata.jvm.KotlinClassMetadata
+        @Override
         public Metadata write() {
             Pair<String[], String[]> pair;
             KotlinClassMetadata.Companion.throwIfNotWriteable$kotlinx_metadata_jvm(isAllowedToWrite$kotlinx_metadata_jvm(), isLambda() ? "lambda" : "synthetic class");
@@ -541,10 +523,8 @@ public abstract class KotlinClassMetadata {
             kmLambda.accept(v);
         }
 
-        /* compiled from: KotlinClassMetadata.kt */
         @Deprecated(level = DeprecationLevel.ERROR, message = "Visitor Writer API is deprecated as excessive and cumbersome. Please use member functions of KotlinClassMetadata.Companion: KotlinClassMetadata.writeLambda(kmLambda, metadataVersion, extraInt) or KotlinClassMetadata.writeSyntheticClass(metadataVersion, extraInt) for a non-lambda synthetic class")
         @Metadata(d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0015\n\u0000\n\u0002\u0010\b\n\u0000\b\u0007\u0018\u00002\u00020\u0001B\u0005¢\u0006\u0002\u0010\u0002J\u001c\u0010\u0003\u001a\u00020\u00042\b\b\u0002\u0010\u0005\u001a\u00020\u00062\b\b\u0002\u0010\u0007\u001a\u00020\bH\u0007¨\u0006\t"}, d2 = {"Lkotlinx/metadata/jvm/KotlinClassMetadata$SyntheticClass$Writer;", "Lkotlinx/metadata/internal/LambdaWriter;", "()V", "write", "Lkotlinx/metadata/jvm/KotlinClassMetadata$SyntheticClass;", "metadataVersion", "", "extraInt", "", "kotlinx-metadata-jvm"}, k = 1, mv = {1, 9, 0}, xi = 48)
-        /* loaded from: classes5.dex */
         public static final class Writer extends LambdaWriter {
             @Deprecated(level = DeprecationLevel.ERROR, message = "Visitor Writer API is deprecated as excessive and cumbersome. Please use member functions of KotlinClassMetadata.Companion: KotlinClassMetadata.writeLambda(kmLambda, metadataVersion, extraInt) or KotlinClassMetadata.writeSyntheticClass(metadataVersion, extraInt) for a non-lambda synthetic class")
             public final SyntheticClass write() {
@@ -561,7 +541,7 @@ public abstract class KotlinClassMetadata {
                 super(new JvmStringTable(null, 1, null));
             }
 
-            public static /* synthetic */ SyntheticClass write$default(Writer writer, int[] iArr, int i, int i2, Object obj) {
+            public static SyntheticClass write$default(Writer writer, int[] iArr, int i, int i2, Object obj) {
                 if ((i2 & 1) != 0) {
                     iArr = KotlinClassMetadata.COMPATIBLE_METADATA_VERSION;
                 }
@@ -579,9 +559,7 @@ public abstract class KotlinClassMetadata {
         }
     }
 
-    /* compiled from: KotlinClassMetadata.kt */
     @Metadata(d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0010\u0018\u00002\u00020\u0001:\u0001\u001cB\u0017\b\u0010\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0002\u0010\u0006B#\u0012\f\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\t0\b\u0012\u0006\u0010\n\u001a\u00020\u000b\u0012\u0006\u0010\f\u001a\u00020\r¢\u0006\u0002\u0010\u000eJ\b\u0010\u001b\u001a\u00020\u0003H\u0016R\u001a\u0010\f\u001a\u00020\rX\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u000f\u0010\u0010\"\u0004\b\u0011\u0010\u0012R \u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\t0\bX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0013\u0010\u0014\"\u0004\b\u0015\u0010\u0016R\u001a\u0010\n\u001a\u00020\u000bX\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0017\u0010\u0018\"\u0004\b\u0019\u0010\u001a¨\u0006\u001d"}, d2 = {"Lkotlinx/metadata/jvm/KotlinClassMetadata$MultiFileClassFacade;", "Lkotlinx/metadata/jvm/KotlinClassMetadata;", "annotationData", "Lkotlin/Metadata;", "lenient", "", "(Lkotlin/Metadata;Z)V", "partClassNames", "", "", "version", "Lkotlinx/metadata/jvm/JvmMetadataVersion;", "flags", "", "(Ljava/util/List;Lkotlinx/metadata/jvm/JvmMetadataVersion;I)V", "getFlags", "()I", "setFlags", "(I)V", "getPartClassNames", "()Ljava/util/List;", "setPartClassNames", "(Ljava/util/List;)V", "getVersion", "()Lkotlinx/metadata/jvm/JvmMetadataVersion;", "setVersion", "(Lkotlinx/metadata/jvm/JvmMetadataVersion;)V", "write", "Writer", "kotlinx-metadata-jvm"}, k = 1, mv = {1, 9, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class MultiFileClassFacade extends KotlinClassMetadata {
         private int flags;
         private List<String> partClassNames;
@@ -596,28 +574,27 @@ public abstract class KotlinClassMetadata {
             this.partClassNames = list;
         }
 
-        @Override // kotlinx.metadata.jvm.KotlinClassMetadata
+        @Override
         public JvmMetadataVersion getVersion() {
             return this.version;
         }
 
-        @Override // kotlinx.metadata.jvm.KotlinClassMetadata
+        @Override
         public void setVersion(JvmMetadataVersion jvmMetadataVersion) {
             Intrinsics.checkNotNullParameter(jvmMetadataVersion, "<set-?>");
             this.version = jvmMetadataVersion;
         }
 
-        @Override // kotlinx.metadata.jvm.KotlinClassMetadata
+        @Override
         public int getFlags() {
             return this.flags;
         }
 
-        @Override // kotlinx.metadata.jvm.KotlinClassMetadata
+        @Override
         public void setFlags(int i) {
             this.flags = i;
         }
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         public MultiFileClassFacade(List<String> partClassNames, JvmMetadataVersion version, int i) {
             super(null);
             Intrinsics.checkNotNullParameter(partClassNames, "partClassNames");
@@ -627,24 +604,21 @@ public abstract class KotlinClassMetadata {
             this.flags = i;
         }
 
-        /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
         public MultiFileClassFacade(Metadata annotationData, boolean z) {
             this(ArraysKt.asList(annotationData.d1()), new JvmMetadataVersion(annotationData.mv()), annotationData.xi());
             Intrinsics.checkNotNullParameter(annotationData, "annotationData");
             setAllowedToWrite$kotlinx_metadata_jvm(!z);
         }
 
-        @Override // kotlinx.metadata.jvm.KotlinClassMetadata
+        @Override
         public Metadata write() {
             KotlinClassMetadata.Companion.throwIfNotWriteable$kotlinx_metadata_jvm(isAllowedToWrite$kotlinx_metadata_jvm(), "multi-file class facade");
             KotlinClassMetadata.Companion.checkMetadataVersionForWrite(getVersion());
             return JvmMetadataUtil.Metadata$default(4, getVersion().toIntArray(), (String[]) this.partClassNames.toArray(new String[0]), null, null, null, Integer.valueOf(getFlags()), 56, null);
         }
 
-        /* compiled from: KotlinClassMetadata.kt */
         @Deprecated(level = DeprecationLevel.ERROR, message = "Visitor Writer API is deprecated as excessive and cumbersome. Please use member functions of KotlinClassMetadata.Companion, such as KotlinClassMetadata.writeMultiFileClassFacade(partClassNames, metadataVersion, extraInt)")
         @Metadata(d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u0015\n\u0000\n\u0002\u0010\b\n\u0000\b\u0007\u0018\u00002\u00020\u0001B\u0005¢\u0006\u0002\u0010\u0002J*\u0010\u0003\u001a\u00020\u00042\f\u0010\u0005\u001a\b\u0012\u0004\u0012\u00020\u00070\u00062\b\b\u0002\u0010\b\u001a\u00020\t2\b\b\u0002\u0010\n\u001a\u00020\u000bH\u0007¨\u0006\f"}, d2 = {"Lkotlinx/metadata/jvm/KotlinClassMetadata$MultiFileClassFacade$Writer;", "", "()V", "write", "Lkotlinx/metadata/jvm/KotlinClassMetadata$MultiFileClassFacade;", "partClassNames", "", "", "metadataVersion", "", "extraInt", "", "kotlinx-metadata-jvm"}, k = 1, mv = {1, 9, 0}, xi = 48)
-        /* loaded from: classes5.dex */
         public static final class Writer {
             @Deprecated(level = DeprecationLevel.ERROR, message = "Visitor Writer API is deprecated as excessive and cumbersome. Please use member functions of KotlinClassMetadata.Companion, such as KotlinClassMetadata.writeMultiFileClassFacade(partClassNames, metadataVersion, extraInt)")
             public final MultiFileClassFacade write(List<String> partClassNames) {
@@ -659,7 +633,7 @@ public abstract class KotlinClassMetadata {
                 return write$default(this, partClassNames, metadataVersion, 0, 4, null);
             }
 
-            public static /* synthetic */ MultiFileClassFacade write$default(Writer writer, List list, int[] iArr, int i, int i2, Object obj) {
+            public static MultiFileClassFacade write$default(Writer writer, List list, int[] iArr, int i, int i2, Object obj) {
                 if ((i2 & 2) != 0) {
                     iArr = KotlinClassMetadata.COMPATIBLE_METADATA_VERSION;
                 }
@@ -678,9 +652,7 @@ public abstract class KotlinClassMetadata {
         }
     }
 
-    /* compiled from: KotlinClassMetadata.kt */
     @Metadata(d1 = {"\u0000@\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0012\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\u0018\u00002\u00020\u0001:\u0001&B\u0017\b\u0010\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0002\u0010\u0006B%\u0012\u0006\u0010\u0007\u001a\u00020\b\u0012\u0006\u0010\t\u001a\u00020\n\u0012\u0006\u0010\u000b\u001a\u00020\f\u0012\u0006\u0010\r\u001a\u00020\u000e¢\u0006\u0002\u0010\u000fJ\u0010\u0010 \u001a\u00020!2\u0006\u0010\"\u001a\u00020#H\u0007J\b\u0010$\u001a\u00020\bH\u0007J\b\u0010%\u001a\u00020\u0003H\u0016R\u001a\u0010\t\u001a\u00020\nX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0010\u0010\u0011\"\u0004\b\u0012\u0010\u0013R\u001a\u0010\r\u001a\u00020\u000eX\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0014\u0010\u0015\"\u0004\b\u0016\u0010\u0017R\u001a\u0010\u0007\u001a\u00020\bX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0018\u0010\u0019\"\u0004\b\u001a\u0010\u001bR\u001a\u0010\u000b\u001a\u00020\fX\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u001c\u0010\u001d\"\u0004\b\u001e\u0010\u001f¨\u0006'"}, d2 = {"Lkotlinx/metadata/jvm/KotlinClassMetadata$MultiFileClassPart;", "Lkotlinx/metadata/jvm/KotlinClassMetadata;", "annotationData", "Lkotlin/Metadata;", "lenient", "", "(Lkotlin/Metadata;Z)V", "kmPackage", "Lkotlinx/metadata/KmPackage;", "facadeClassName", "", "version", "Lkotlinx/metadata/jvm/JvmMetadataVersion;", "flags", "", "(Lkotlinx/metadata/KmPackage;Ljava/lang/String;Lkotlinx/metadata/jvm/JvmMetadataVersion;I)V", "getFacadeClassName", "()Ljava/lang/String;", "setFacadeClassName", "(Ljava/lang/String;)V", "getFlags", "()I", "setFlags", "(I)V", "getKmPackage", "()Lkotlinx/metadata/KmPackage;", "setKmPackage", "(Lkotlinx/metadata/KmPackage;)V", "getVersion", "()Lkotlinx/metadata/jvm/JvmMetadataVersion;", "setVersion", "(Lkotlinx/metadata/jvm/JvmMetadataVersion;)V", "accept", "", "v", "Lkotlinx/metadata/KmPackageVisitor;", "toKmPackage", "write", "Writer", "kotlinx-metadata-jvm"}, k = 1, mv = {1, 9, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class MultiFileClassPart extends KotlinClassMetadata {
         private String facadeClassName;
         private int flags;
@@ -705,28 +677,27 @@ public abstract class KotlinClassMetadata {
             this.facadeClassName = str;
         }
 
-        @Override // kotlinx.metadata.jvm.KotlinClassMetadata
+        @Override
         public JvmMetadataVersion getVersion() {
             return this.version;
         }
 
-        @Override // kotlinx.metadata.jvm.KotlinClassMetadata
+        @Override
         public void setVersion(JvmMetadataVersion jvmMetadataVersion) {
             Intrinsics.checkNotNullParameter(jvmMetadataVersion, "<set-?>");
             this.version = jvmMetadataVersion;
         }
 
-        @Override // kotlinx.metadata.jvm.KotlinClassMetadata
+        @Override
         public int getFlags() {
             return this.flags;
         }
 
-        @Override // kotlinx.metadata.jvm.KotlinClassMetadata
+        @Override
         public void setFlags(int i) {
             this.flags = i;
         }
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         public MultiFileClassPart(KmPackage kmPackage, String facadeClassName, JvmMetadataVersion version, int i) {
             super(null);
             Intrinsics.checkNotNullParameter(kmPackage, "kmPackage");
@@ -738,14 +709,13 @@ public abstract class KotlinClassMetadata {
             this.flags = i;
         }
 
-        /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
         public MultiFileClassPart(Metadata annotationData, boolean z) {
             this(JvmReadUtils.INSTANCE.readKmPackage$kotlinx_metadata_jvm(annotationData), annotationData.xs(), new JvmMetadataVersion(annotationData.mv()), annotationData.xi());
             Intrinsics.checkNotNullParameter(annotationData, "annotationData");
             setAllowedToWrite$kotlinx_metadata_jvm(!z);
         }
 
-        @Override // kotlinx.metadata.jvm.KotlinClassMetadata
+        @Override
         public Metadata write() {
             KotlinClassMetadata.Companion.throwIfNotWriteable$kotlinx_metadata_jvm(isAllowedToWrite$kotlinx_metadata_jvm(), "multi-file class part");
             KotlinClassMetadata.Companion.checkMetadataVersionForWrite(getVersion());
@@ -775,10 +745,8 @@ public abstract class KotlinClassMetadata {
             this.kmPackage.accept(v);
         }
 
-        /* compiled from: KotlinClassMetadata.kt */
         @Deprecated(level = DeprecationLevel.ERROR, message = "Visitor Writer API is deprecated as excessive and cumbersome. Please use member functions of KotlinClassMetadata.Companion, such as KotlinClassMetadata.writeMultiFileClassPart(kmPackage, facadeClassName, metadataVersion, extraInt)")
         @Metadata(d1 = {"\u0000$\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u0015\n\u0000\n\u0002\u0010\b\n\u0000\b\u0007\u0018\u00002\u00020\u0001B\u0005¢\u0006\u0002\u0010\u0002J$\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u00062\b\b\u0002\u0010\u0007\u001a\u00020\b2\b\b\u0002\u0010\t\u001a\u00020\nH\u0007¨\u0006\u000b"}, d2 = {"Lkotlinx/metadata/jvm/KotlinClassMetadata$MultiFileClassPart$Writer;", "Lkotlinx/metadata/internal/PackageWriter;", "()V", "write", "Lkotlinx/metadata/jvm/KotlinClassMetadata$MultiFileClassPart;", "facadeClassName", "", "metadataVersion", "", "extraInt", "", "kotlinx-metadata-jvm"}, k = 1, mv = {1, 9, 0}, xi = 48)
-        /* loaded from: classes5.dex */
         public static final class Writer extends PackageWriter {
             @Deprecated(level = DeprecationLevel.ERROR, message = "Visitor Writer API is deprecated as excessive and cumbersome. Please use member functions of KotlinClassMetadata.Companion, such as KotlinClassMetadata.writeMultiFileClassPart(kmPackage, facadeClassName, metadataVersion, extraInt)")
             public final MultiFileClassPart write(String facadeClassName) {
@@ -797,7 +765,7 @@ public abstract class KotlinClassMetadata {
                 super(new JvmStringTable(null, 1, null), null, 2, null);
             }
 
-            public static /* synthetic */ MultiFileClassPart write$default(Writer writer, String str, int[] iArr, int i, int i2, Object obj) {
+            public static MultiFileClassPart write$default(Writer writer, String str, int[] iArr, int i, int i2, Object obj) {
                 if ((i2 & 2) != 0) {
                     iArr = KotlinClassMetadata.COMPATIBLE_METADATA_VERSION;
                 }
@@ -816,9 +784,7 @@ public abstract class KotlinClassMetadata {
         }
     }
 
-    /* compiled from: KotlinClassMetadata.kt */
     @Metadata(d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0007\u0018\u0000 \u00142\u00020\u0001:\u0001\u0014B\u0017\b\u0000\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0002\u0010\u0006J\b\u0010\u0013\u001a\u00020\u0003H\u0016R\u001a\u0010\u0007\u001a\u00020\bX\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\t\u0010\n\"\u0004\b\u000b\u0010\fR\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\r\u001a\u00020\u000eX\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u000f\u0010\u0010\"\u0004\b\u0011\u0010\u0012¨\u0006\u0015"}, d2 = {"Lkotlinx/metadata/jvm/KotlinClassMetadata$Unknown;", "Lkotlinx/metadata/jvm/KotlinClassMetadata;", "original", "Lkotlin/Metadata;", "lenient", "", "(Lkotlin/Metadata;Z)V", "flags", "", "getFlags", "()I", "setFlags", "(I)V", "version", "Lkotlinx/metadata/jvm/JvmMetadataVersion;", "getVersion", "()Lkotlinx/metadata/jvm/JvmMetadataVersion;", "setVersion", "(Lkotlinx/metadata/jvm/JvmMetadataVersion;)V", "write", "Companion", "kotlinx-metadata-jvm"}, k = 1, mv = {1, 9, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class Unknown extends KotlinClassMetadata {
         public static final Companion Companion = new Companion(null);
         public static final Unknown INSTANCE = new Unknown(JvmMetadataUtil.Metadata$default(99, JvmMetadataVersion.LATEST_STABLE_SUPPORTED.toIntArray(), null, null, null, null, null, 124, null), true);
@@ -827,7 +793,6 @@ public abstract class KotlinClassMetadata {
         private final Metadata original;
         private JvmMetadataVersion version;
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         public Unknown(Metadata original, boolean z) {
             super(null);
             Intrinsics.checkNotNullParameter(original, "original");
@@ -837,40 +802,38 @@ public abstract class KotlinClassMetadata {
             this.flags = original.xi();
         }
 
-        @Override // kotlinx.metadata.jvm.KotlinClassMetadata
+        @Override
         public JvmMetadataVersion getVersion() {
             return this.version;
         }
 
-        @Override // kotlinx.metadata.jvm.KotlinClassMetadata
+        @Override
         public void setVersion(JvmMetadataVersion jvmMetadataVersion) {
             Intrinsics.checkNotNullParameter(jvmMetadataVersion, "<set-?>");
             this.version = jvmMetadataVersion;
         }
 
-        @Override // kotlinx.metadata.jvm.KotlinClassMetadata
+        @Override
         public int getFlags() {
             return this.flags;
         }
 
-        @Override // kotlinx.metadata.jvm.KotlinClassMetadata
+        @Override
         public void setFlags(int i) {
             this.flags = i;
         }
 
-        @Override // kotlinx.metadata.jvm.KotlinClassMetadata
+        @Override
         public Metadata write() {
             KotlinClassMetadata.Companion.throwIfNotWriteable$kotlinx_metadata_jvm(!this.lenient, "unknown kind");
             KotlinClassMetadata.Companion.checkMetadataVersionForWrite(getVersion());
             return JvmMetadataUtil.Metadata(Integer.valueOf(this.original.k()), getVersion().toIntArray(), this.original.d1(), this.original.d2(), this.original.xs(), this.original.pn(), Integer.valueOf(getFlags()));
         }
 
-        /* compiled from: KotlinClassMetadata.kt */
         @Deprecated(level = DeprecationLevel.HIDDEN, message = "This declaration is intended for binary compatibility only")
         @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\b\u0081\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002R\u0010\u0010\u0003\u001a\u00020\u00048\u0006X\u0087\u0004¢\u0006\u0002\n\u0000¨\u0006\u0005"}, d2 = {"Lkotlinx/metadata/jvm/KotlinClassMetadata$Unknown$Companion;", "", "()V", "INSTANCE", "Lkotlinx/metadata/jvm/KotlinClassMetadata$Unknown;", "kotlinx-metadata-jvm"}, k = 1, mv = {1, 9, 0}, xi = 48)
-        /* loaded from: classes5.dex */
         public static final class Companion {
-            public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+            public Companion(DefaultConstructorMarker defaultConstructorMarker) {
                 this();
             }
 
@@ -879,16 +842,14 @@ public abstract class KotlinClassMetadata {
         }
     }
 
-    /* compiled from: KotlinClassMetadata.kt */
     @Metadata(d1 = {"\u0000j\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u0015\n\u0002\b\u0006\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\b\u0004\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0010\u0010\f\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u000fH\u0002J\u0010\u0010\u0010\u001a\u00020\u00112\u0006\u0010\u0012\u001a\u00020\u0013H\u0007J\u0010\u0010\u0014\u001a\u00020\u00112\u0006\u0010\u0012\u001a\u00020\u0013H\u0007J\u0010\u0010\u0015\u001a\u00020\u00112\u0006\u0010\u0012\u001a\u00020\u0013H\u0007J\u001d\u0010\u0016\u001a\u00020\r2\u0006\u0010\u0017\u001a\u00020\u00182\u0006\u0010\u0019\u001a\u00020\u001aH\u0000¢\u0006\u0002\b\u001bJ\"\u0010\u001c\u001a\u00020\u00132\u0006\u0010\u001d\u001a\u00020\u00132\u0012\u0010\u001e\u001a\u000e\u0012\u0004\u0012\u00020\u0011\u0012\u0004\u0012\u00020\r0\u001fJ$\u0010 \u001a\u00020\u00132\u0006\u0010!\u001a\u00020\"2\b\b\u0002\u0010#\u001a\u00020\u00062\b\b\u0002\u0010$\u001a\u00020\u0004H\u0007J$\u0010%\u001a\u00020\u00132\u0006\u0010&\u001a\u00020'2\b\b\u0002\u0010#\u001a\u00020\u00062\b\b\u0002\u0010$\u001a\u00020\u0004H\u0007J$\u0010(\u001a\u00020\u00132\u0006\u0010)\u001a\u00020*2\b\b\u0002\u0010#\u001a\u00020\u00062\b\b\u0002\u0010$\u001a\u00020\u0004H\u0007J*\u0010+\u001a\u00020\u00132\f\u0010,\u001a\b\u0012\u0004\u0012\u00020\u001a0-2\b\b\u0002\u0010#\u001a\u00020\u00062\b\b\u0002\u0010$\u001a\u00020\u0004H\u0007J,\u0010.\u001a\u00020\u00132\u0006\u0010&\u001a\u00020'2\u0006\u0010/\u001a\u00020\u001a2\b\b\u0002\u0010#\u001a\u00020\u00062\b\b\u0002\u0010$\u001a\u00020\u0004H\u0007J\u001c\u00100\u001a\u00020\u00132\b\b\u0002\u0010#\u001a\u00020\u00062\b\b\u0002\u0010$\u001a\u00020\u0004H\u0007R\u000e\u0010\u0003\u001a\u00020\u0004X\u0086T¢\u0006\u0002\n\u0000R\u0016\u0010\u0005\u001a\u00020\u00068\u0006X\u0087\u0004¢\u0006\b\n\u0000\u0012\u0004\b\u0007\u0010\u0002R\u000e\u0010\b\u001a\u00020\u0004X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\u0004X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u0004X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\u0004X\u0086T¢\u0006\u0002\n\u0000¨\u00061"}, d2 = {"Lkotlinx/metadata/jvm/KotlinClassMetadata$Companion;", "", "()V", "CLASS_KIND", "", "COMPATIBLE_METADATA_VERSION", "", "getCOMPATIBLE_METADATA_VERSION$annotations", "FILE_FACADE_KIND", "MULTI_FILE_CLASS_FACADE_KIND", "MULTI_FILE_CLASS_PART_KIND", "SYNTHETIC_CLASS_KIND", "checkMetadataVersionForWrite", "", "version", "Lkotlinx/metadata/jvm/JvmMetadataVersion;", "read", "Lkotlinx/metadata/jvm/KotlinClassMetadata;", "annotationData", "Lkotlin/Metadata;", "readLenient", "readStrict", "throwIfNotWriteable", "writeable", "", "name", "", "throwIfNotWriteable$kotlinx_metadata_jvm", "transform", TtmlNode.TAG_METADATA, "transformer", "Lkotlin/Function1;", "writeClass", "kmClass", "Lkotlinx/metadata/KmClass;", "metadataVersion", "extraInt", "writeFileFacade", "kmPackage", "Lkotlinx/metadata/KmPackage;", "writeLambda", "kmLambda", "Lkotlinx/metadata/KmLambda;", "writeMultiFileClassFacade", "partClassNames", "", "writeMultiFileClassPart", "facadeClassName", "writeSyntheticClass", "kotlinx-metadata-jvm"}, k = 1, mv = {1, 9, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
         @Deprecated(level = DeprecationLevel.ERROR, message = "Use JvmMetadataVersion.LATEST_STABLE_SUPPORTED instead", replaceWith = @ReplaceWith(expression = "JvmMetadataVersion.LATEST_STABLE_SUPPORTED", imports = {}))
-        public static /* synthetic */ void getCOMPATIBLE_METADATA_VERSION$annotations() {
+        public static void getCOMPATIBLE_METADATA_VERSION$annotations() {
         }
 
         @Deprecated(level = DeprecationLevel.ERROR, message = "Use a KotlinClassMetadata.Class instance and its write() member function")
@@ -992,7 +953,7 @@ public abstract class KotlinClassMetadata {
             return readStrict.write();
         }
 
-        public static /* synthetic */ Metadata writeClass$default(Companion companion, KmClass kmClass, int[] iArr, int i, int i2, Object obj) {
+        public static Metadata writeClass$default(Companion companion, KmClass kmClass, int[] iArr, int i, int i2, Object obj) {
             if ((i2 & 2) != 0) {
                 iArr = KotlinClassMetadata.COMPATIBLE_METADATA_VERSION;
             }
@@ -1010,7 +971,7 @@ public abstract class KotlinClassMetadata {
             return new Class(kmClass, new JvmMetadataVersion(metadataVersion), i).write();
         }
 
-        public static /* synthetic */ Metadata writeFileFacade$default(Companion companion, KmPackage kmPackage, int[] iArr, int i, int i2, Object obj) {
+        public static Metadata writeFileFacade$default(Companion companion, KmPackage kmPackage, int[] iArr, int i, int i2, Object obj) {
             if ((i2 & 2) != 0) {
                 iArr = KotlinClassMetadata.COMPATIBLE_METADATA_VERSION;
             }
@@ -1028,7 +989,7 @@ public abstract class KotlinClassMetadata {
             return new FileFacade(kmPackage, new JvmMetadataVersion(metadataVersion), i).write();
         }
 
-        public static /* synthetic */ Metadata writeLambda$default(Companion companion, KmLambda kmLambda, int[] iArr, int i, int i2, Object obj) {
+        public static Metadata writeLambda$default(Companion companion, KmLambda kmLambda, int[] iArr, int i, int i2, Object obj) {
             if ((i2 & 2) != 0) {
                 iArr = KotlinClassMetadata.COMPATIBLE_METADATA_VERSION;
             }
@@ -1046,7 +1007,7 @@ public abstract class KotlinClassMetadata {
             return new SyntheticClass(kmLambda, new JvmMetadataVersion(metadataVersion), i).write();
         }
 
-        public static /* synthetic */ Metadata writeSyntheticClass$default(Companion companion, int[] iArr, int i, int i2, Object obj) {
+        public static Metadata writeSyntheticClass$default(Companion companion, int[] iArr, int i, int i2, Object obj) {
             if ((i2 & 1) != 0) {
                 iArr = KotlinClassMetadata.COMPATIBLE_METADATA_VERSION;
             }
@@ -1063,7 +1024,7 @@ public abstract class KotlinClassMetadata {
             return new SyntheticClass(null, new JvmMetadataVersion(metadataVersion), i).write();
         }
 
-        public static /* synthetic */ Metadata writeMultiFileClassFacade$default(Companion companion, List list, int[] iArr, int i, int i2, Object obj) {
+        public static Metadata writeMultiFileClassFacade$default(Companion companion, List list, int[] iArr, int i, int i2, Object obj) {
             if ((i2 & 2) != 0) {
                 iArr = KotlinClassMetadata.COMPATIBLE_METADATA_VERSION;
             }
@@ -1081,7 +1042,7 @@ public abstract class KotlinClassMetadata {
             return new MultiFileClassFacade(partClassNames, new JvmMetadataVersion(metadataVersion), i).write();
         }
 
-        public static /* synthetic */ Metadata writeMultiFileClassPart$default(Companion companion, KmPackage kmPackage, String str, int[] iArr, int i, int i2, Object obj) {
+        public static Metadata writeMultiFileClassPart$default(Companion companion, KmPackage kmPackage, String str, int[] iArr, int i, int i2, Object obj) {
             if ((i2 & 4) != 0) {
                 iArr = KotlinClassMetadata.COMPATIBLE_METADATA_VERSION;
             }
@@ -1126,7 +1087,6 @@ public abstract class KotlinClassMetadata {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public final void checkMetadataVersionForWrite(JvmMetadataVersion jvmMetadataVersion) {
             if (jvmMetadataVersion.getMajor() < 1 || (jvmMetadataVersion.getMajor() <= 1 && jvmMetadataVersion.getMinor() < 4)) {
                 throw new IllegalArgumentException(("This version of kotlinx-metadata-jvm doesn't support writing Kotlin metadata of version earlier than 1.4. Please change the version from " + jvmMetadataVersion + " to at least [1, 4].").toString());

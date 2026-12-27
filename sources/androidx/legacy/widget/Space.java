@@ -5,9 +5,8 @@ import android.graphics.Canvas;
 import android.util.AttributeSet;
 import android.view.View;
 @Deprecated
-/* loaded from: classes2.dex */
 public class Space extends View {
-    @Override // android.view.View
+    @Override
     @Deprecated
     public void draw(Canvas canvas) {
     }
@@ -39,7 +38,7 @@ public class Space extends View {
         return Math.min(i, size);
     }
 
-    @Override // android.view.View
+    @Override
     @Deprecated
     protected void onMeasure(int i, int i2) {
         setMeasuredDimension(getDefaultSize2(getSuggestedMinimumWidth(), i), getDefaultSize2(getSuggestedMinimumHeight(), i2));

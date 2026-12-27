@@ -1,13 +1,11 @@
 package com.google.android.datatransport.runtime.backends;
 
 import com.google.android.datatransport.runtime.backends.BackendResponse;
-/* loaded from: classes4.dex */
 final class AutoValue_BackendResponse extends BackendResponse {
     private final long nextRequestWaitMillis;
     private final BackendResponse.Status status;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public AutoValue_BackendResponse(BackendResponse.Status status, long j) {
+    AutoValue_BackendResponse(BackendResponse.Status status, long j) {
         if (status == null) {
             throw new NullPointerException("Null status");
         }
@@ -15,12 +13,12 @@ final class AutoValue_BackendResponse extends BackendResponse {
         this.nextRequestWaitMillis = j;
     }
 
-    @Override // com.google.android.datatransport.runtime.backends.BackendResponse
+    @Override
     public BackendResponse.Status getStatus() {
         return this.status;
     }
 
-    @Override // com.google.android.datatransport.runtime.backends.BackendResponse
+    @Override
     public long getNextRequestWaitMillis() {
         return this.nextRequestWaitMillis;
     }

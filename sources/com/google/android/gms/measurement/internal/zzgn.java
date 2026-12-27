@@ -6,8 +6,6 @@ import java.util.ArrayList;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicReference;
 import okhttp3.internal.url._UrlKt;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzgn {
     protected static final AtomicReference zza = new AtomicReference();
     protected static final AtomicReference zzb = new AtomicReference();
@@ -44,24 +42,21 @@ public final class zzgn {
         return str;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final String zza(String str) {
+    protected final String zza(String str) {
         if (str == null) {
             return null;
         }
         return !this.zzd.zza() ? str : zzg(str, zzjm.zzf, zzjm.zza, zza);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final String zzb(String str) {
+    protected final String zzb(String str) {
         if (str == null) {
             return null;
         }
         return !this.zzd.zza() ? str : zzg(str, zzjn.zzb, zzjn.zza, zzb);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final String zzc(String str) {
+    protected final String zzc(String str) {
         if (str == null) {
             return null;
         }
@@ -74,8 +69,7 @@ public final class zzgn {
         return str;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final String zzd(zzbh zzbhVar) {
+    protected final String zzd(zzbh zzbhVar) {
         String zze;
         zzgm zzgmVar = this.zzd;
         if (!zzgmVar.zza()) {
@@ -98,8 +92,7 @@ public final class zzgn {
         return sb.toString();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final String zze(Bundle bundle) {
+    protected final String zze(Bundle bundle) {
         String valueOf;
         if (bundle == null) {
             return null;

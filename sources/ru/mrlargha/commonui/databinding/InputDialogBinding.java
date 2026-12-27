@@ -12,7 +12,6 @@ import com.google.android.material.textfield.TextInputLayout;
 import ru.mrlargha.commonui.R;
 import ru.mrlargha.commonui.elements.keyboard.customKeyboard.KeyboardEditText;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-/* loaded from: classes6.dex */
 public final class InputDialogBinding implements ViewBinding {
     public final CustomCardView btnEmoji;
     public final DialogButtonsBinding buttons;
@@ -64,7 +63,7 @@ public final class InputDialogBinding implements ViewBinding {
         this.userInput = userInput;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

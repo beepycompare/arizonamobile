@@ -6,7 +6,6 @@ import androidx.core.internal.view.SupportMenu;
 import androidx.core.view.InputDeviceCompat;
 import com.androidplot.ui.SeriesRenderer;
 import com.androidplot.util.PixelUtils;
-/* loaded from: classes3.dex */
 public class CandlestickFormatter extends XYSeriesFormatter<XYRegionFormatter> {
     private BodyStyle bodyStyle;
     private float bodyWidth;
@@ -22,7 +21,6 @@ public class CandlestickFormatter extends XYSeriesFormatter<XYRegionFormatter> {
     private static final float DEFAULT_WIDTH_PIX = PixelUtils.dpToPix(10.0f);
     private static final float DEFAULT_STROKE_PIX = PixelUtils.dpToPix(4.0f);
 
-    /* loaded from: classes3.dex */
     public enum BodyStyle {
         SQUARE,
         TRIANGULAR
@@ -68,12 +66,12 @@ public class CandlestickFormatter extends XYSeriesFormatter<XYRegionFormatter> {
         setBodyStyle(bodyStyle);
     }
 
-    @Override // com.androidplot.ui.Formatter
+    @Override
     public Class<? extends SeriesRenderer> getRendererClass() {
         return CandlestickRenderer.class;
     }
 
-    @Override // com.androidplot.ui.Formatter
+    @Override
     public SeriesRenderer doGetRendererInstance(XYPlot xYPlot) {
         return new CandlestickRenderer(xYPlot);
     }

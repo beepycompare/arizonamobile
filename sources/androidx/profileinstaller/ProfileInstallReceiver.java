@@ -7,7 +7,6 @@ import android.os.Bundle;
 import android.os.Process;
 import androidx.media3.exoplayer.offline.DefaultDownloaderFactory$$ExternalSyntheticLambda0;
 import androidx.profileinstaller.ProfileInstaller;
-/* loaded from: classes3.dex */
 public class ProfileInstallReceiver extends BroadcastReceiver {
     public static final String ACTION_BENCHMARK_OPERATION = "androidx.profileinstaller.action.BENCHMARK_OPERATION";
     public static final String ACTION_INSTALL_PROFILE = "androidx.profileinstaller.action.INSTALL_PROFILE";
@@ -21,7 +20,7 @@ public class ProfileInstallReceiver extends BroadcastReceiver {
     private static final String EXTRA_SKIP_FILE_OPERATION_DELETE = "DELETE_SKIP_FILE";
     private static final String EXTRA_SKIP_FILE_OPERATION_WRITE = "WRITE_SKIP_FILE";
 
-    @Override // android.content.BroadcastReceiver
+    @Override
     public void onReceive(Context context, Intent intent) {
         Bundle extras;
         if (intent == null) {
@@ -65,18 +64,16 @@ public class ProfileInstallReceiver extends BroadcastReceiver {
         diagnosticsCallback.onResultReceived(12, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes3.dex */
-    public class ResultDiagnostics implements ProfileInstaller.DiagnosticsCallback {
+    class ResultDiagnostics implements ProfileInstaller.DiagnosticsCallback {
         ResultDiagnostics() {
         }
 
-        @Override // androidx.profileinstaller.ProfileInstaller.DiagnosticsCallback
+        @Override
         public void onDiagnosticReceived(int i, Object obj) {
             ProfileInstaller.LOG_DIAGNOSTICS.onDiagnosticReceived(i, obj);
         }
 
-        @Override // androidx.profileinstaller.ProfileInstaller.DiagnosticsCallback
+        @Override
         public void onResultReceived(int i, Object obj) {
             ProfileInstaller.LOG_DIAGNOSTICS.onResultReceived(i, obj);
             ProfileInstallReceiver.this.setResultCode(i);

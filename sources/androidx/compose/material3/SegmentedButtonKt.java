@@ -3,7 +3,6 @@ package androidx.compose.material3;
 import androidx.compose.animation.core.FiniteAnimationSpec;
 import androidx.compose.foundation.BorderStroke;
 import androidx.compose.foundation.interaction.InteractionSource;
-import androidx.compose.foundation.interaction.InteractionSourceKt;
 import androidx.compose.foundation.interaction.MutableInteractionSource;
 import androidx.compose.foundation.layout.Arrangement;
 import androidx.compose.foundation.layout.BoxKt;
@@ -13,7 +12,6 @@ import androidx.compose.foundation.layout.IntrinsicSize;
 import androidx.compose.foundation.layout.PaddingKt;
 import androidx.compose.foundation.layout.PaddingValues;
 import androidx.compose.foundation.layout.RowKt;
-import androidx.compose.foundation.layout.RowScope;
 import androidx.compose.foundation.layout.RowScopeInstance;
 import androidx.compose.foundation.layout.SizeKt;
 import androidx.compose.foundation.selection.SelectableGroupKt;
@@ -31,8 +29,6 @@ import androidx.compose.runtime.ScopeUpdateScope;
 import androidx.compose.runtime.SnapshotIntStateKt;
 import androidx.compose.runtime.State;
 import androidx.compose.runtime.Updater;
-import androidx.compose.runtime.composer.linkbuffer.GroupFlagsKt;
-import androidx.compose.runtime.internal.ComposableLambda;
 import androidx.compose.runtime.internal.ComposableLambdaKt;
 import androidx.compose.ui.Alignment;
 import androidx.compose.ui.ComposedModifierKt;
@@ -48,20 +44,15 @@ import androidx.compose.ui.layout.MultiContentMeasurePolicyKt;
 import androidx.compose.ui.layout.Placeable;
 import androidx.compose.ui.node.ComposeUiNode;
 import androidx.compose.ui.semantics.Role;
-import androidx.compose.ui.semantics.SemanticsModifierKt;
 import androidx.compose.ui.semantics.SemanticsPropertiesKt;
 import androidx.compose.ui.semantics.SemanticsPropertyReceiver;
 import androidx.compose.ui.text.TextStyle;
 import androidx.compose.ui.unit.Constraints;
 import androidx.compose.ui.unit.Dp;
-import androidx.media3.common.C;
 import androidx.media3.exoplayer.RendererCapabilities;
-import androidx.profileinstaller.ProfileVerifier;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.google.firebase.messaging.Constants;
 import java.util.List;
-import kotlin.Deprecated;
-import kotlin.DeprecationLevel;
 import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.collections.CollectionsKt;
@@ -72,1666 +63,101 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Intrinsics;
 import kotlinx.coroutines.CoroutineScope;
-import okhttp3.internal.ws.WebSocketProtocol;
-/* compiled from: SegmentedButton.kt */
 @Metadata(d1 = {"\u0000x\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\u0010\b\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u0007\n\u0002\b\u0003\u001a\u009b\u0001\u0010\u0000\u001a\u00020\u0001*\u00020\u00022\u0006\u0010\u0003\u001a\u00020\u00042\u0012\u0010\u0005\u001a\u000e\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00010\u00062\u0006\u0010\u0007\u001a\u00020\b2\b\b\u0002\u0010\t\u001a\u00020\n2\b\b\u0002\u0010\u000b\u001a\u00020\u00042\b\b\u0002\u0010\f\u001a\u00020\r2\b\b\u0002\u0010\u000e\u001a\u00020\u000f2\b\b\u0002\u0010\u0010\u001a\u00020\u00112\n\b\u0002\u0010\u0012\u001a\u0004\u0018\u00010\u00132\u0013\b\u0002\u0010\u0014\u001a\r\u0012\u0004\u0012\u00020\u00010\u0015¢\u0006\u0002\b\u00162\u0011\u0010\u0017\u001a\r\u0012\u0004\u0012\u00020\u00010\u0015¢\u0006\u0002\b\u0016H\u0007¢\u0006\u0002\u0010\u0018\u001a\u0095\u0001\u0010\u0000\u001a\u00020\u0001*\u00020\u00192\u0006\u0010\u001a\u001a\u00020\u00042\f\u0010\u001b\u001a\b\u0012\u0004\u0012\u00020\u00010\u00152\u0006\u0010\u0007\u001a\u00020\b2\b\b\u0002\u0010\t\u001a\u00020\n2\b\b\u0002\u0010\u000b\u001a\u00020\u00042\b\b\u0002\u0010\f\u001a\u00020\r2\b\b\u0002\u0010\u000e\u001a\u00020\u000f2\b\b\u0002\u0010\u0010\u001a\u00020\u00112\n\b\u0002\u0010\u0012\u001a\u0004\u0018\u00010\u00132\u0013\b\u0002\u0010\u0014\u001a\r\u0012\u0004\u0012\u00020\u00010\u0015¢\u0006\u0002\b\u00162\u0011\u0010\u0017\u001a\r\u0012\u0004\u0012\u00020\u00010\u0015¢\u0006\u0002\b\u0016H\u0007¢\u0006\u0002\u0010\u001c\u001a\u0091\u0001\u0010\u0000\u001a\u00020\u0001*\u00020\u00022\u0006\u0010\u0003\u001a\u00020\u00042\u0012\u0010\u0005\u001a\u000e\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00010\u00062\u0006\u0010\u0007\u001a\u00020\b2\b\b\u0002\u0010\t\u001a\u00020\n2\b\b\u0002\u0010\u000b\u001a\u00020\u00042\b\b\u0002\u0010\f\u001a\u00020\r2\b\b\u0002\u0010\u000e\u001a\u00020\u000f2\n\b\u0002\u0010\u0012\u001a\u0004\u0018\u00010\u00132\u0013\b\u0002\u0010\u0014\u001a\r\u0012\u0004\u0012\u00020\u00010\u0015¢\u0006\u0002\b\u00162\u0011\u0010\u0017\u001a\r\u0012\u0004\u0012\u00020\u00010\u0015¢\u0006\u0002\b\u0016H\u0007¢\u0006\u0002\u0010\u001d\u001a\u008b\u0001\u0010\u0000\u001a\u00020\u0001*\u00020\u00192\u0006\u0010\u001a\u001a\u00020\u00042\f\u0010\u001b\u001a\b\u0012\u0004\u0012\u00020\u00010\u00152\u0006\u0010\u0007\u001a\u00020\b2\b\b\u0002\u0010\t\u001a\u00020\n2\b\b\u0002\u0010\u000b\u001a\u00020\u00042\b\b\u0002\u0010\f\u001a\u00020\r2\b\b\u0002\u0010\u000e\u001a\u00020\u000f2\n\b\u0002\u0010\u0012\u001a\u0004\u0018\u00010\u00132\u0013\b\u0002\u0010\u0014\u001a\r\u0012\u0004\u0012\u00020\u00010\u0015¢\u0006\u0002\b\u00162\u0011\u0010\u0017\u001a\r\u0012\u0004\u0012\u00020\u00010\u0015¢\u0006\u0002\b\u0016H\u0007¢\u0006\u0002\u0010\u001e\u001aA\u0010\u001f\u001a\u00020\u00012\b\b\u0002\u0010\t\u001a\u00020\n2\b\b\u0002\u0010 \u001a\u00020!2\u001c\u0010\"\u001a\u0018\u0012\u0004\u0012\u00020\u0019\u0012\u0004\u0012\u00020\u00010\u0006¢\u0006\u0002\b\u0016¢\u0006\u0002\b#H\u0007¢\u0006\u0004\b$\u0010%\u001aA\u0010&\u001a\u00020\u00012\b\b\u0002\u0010\t\u001a\u00020\n2\b\b\u0002\u0010 \u001a\u00020!2\u001c\u0010\"\u001a\u0018\u0012\u0004\u0012\u00020\u0002\u0012\u0004\u0012\u00020\u00010\u0006¢\u0006\u0002\b\u0016¢\u0006\u0002\b#H\u0007¢\u0006\u0004\b'\u0010%\u001a;\u0010(\u001a\u00020\u00012\u0011\u0010\u0014\u001a\r\u0012\u0004\u0012\u00020\u00010\u0015¢\u0006\u0002\b\u00162\u0011\u0010\"\u001a\r\u0012\u0004\u0012\u00020\u00010\u0015¢\u0006\u0002\b\u00162\u0006\u0010\u0010\u001a\u00020\u0011H\u0003¢\u0006\u0002\u0010)\u001a\u0017\u0010*\u001a\b\u0012\u0004\u0012\u00020,0+*\u00020-H\u0003¢\u0006\u0002\u0010.\u001a\"\u0010/\u001a\u00020\n*\u00020\n2\u0006\u0010\u0003\u001a\u00020\u00042\f\u00100\u001a\b\u0012\u0004\u0012\u00020,0+H\u0002\"\u000e\u00101\u001a\u000202X\u0082T¢\u0006\u0002\n\u0000\"\u0010\u00103\u001a\u00020!X\u0082\u0004¢\u0006\u0004\n\u0002\u00104¨\u00065"}, d2 = {"SegmentedButton", "", "Landroidx/compose/material3/MultiChoiceSegmentedButtonRowScope;", "checked", "", "onCheckedChange", "Lkotlin/Function1;", "shape", "Landroidx/compose/ui/graphics/Shape;", "modifier", "Landroidx/compose/ui/Modifier;", "enabled", "colors", "Landroidx/compose/material3/SegmentedButtonColors;", "border", "Landroidx/compose/foundation/BorderStroke;", "contentPadding", "Landroidx/compose/foundation/layout/PaddingValues;", "interactionSource", "Landroidx/compose/foundation/interaction/MutableInteractionSource;", "icon", "Lkotlin/Function0;", "Landroidx/compose/runtime/Composable;", Constants.ScionAnalytics.PARAM_LABEL, "(Landroidx/compose/material3/MultiChoiceSegmentedButtonRowScope;ZLkotlin/jvm/functions/Function1;Landroidx/compose/ui/graphics/Shape;Landroidx/compose/ui/Modifier;ZLandroidx/compose/material3/SegmentedButtonColors;Landroidx/compose/foundation/BorderStroke;Landroidx/compose/foundation/layout/PaddingValues;Landroidx/compose/foundation/interaction/MutableInteractionSource;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;III)V", "Landroidx/compose/material3/SingleChoiceSegmentedButtonRowScope;", "selected", "onClick", "(Landroidx/compose/material3/SingleChoiceSegmentedButtonRowScope;ZLkotlin/jvm/functions/Function0;Landroidx/compose/ui/graphics/Shape;Landroidx/compose/ui/Modifier;ZLandroidx/compose/material3/SegmentedButtonColors;Landroidx/compose/foundation/BorderStroke;Landroidx/compose/foundation/layout/PaddingValues;Landroidx/compose/foundation/interaction/MutableInteractionSource;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;III)V", "(Landroidx/compose/material3/MultiChoiceSegmentedButtonRowScope;ZLkotlin/jvm/functions/Function1;Landroidx/compose/ui/graphics/Shape;Landroidx/compose/ui/Modifier;ZLandroidx/compose/material3/SegmentedButtonColors;Landroidx/compose/foundation/BorderStroke;Landroidx/compose/foundation/interaction/MutableInteractionSource;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;III)V", "(Landroidx/compose/material3/SingleChoiceSegmentedButtonRowScope;ZLkotlin/jvm/functions/Function0;Landroidx/compose/ui/graphics/Shape;Landroidx/compose/ui/Modifier;ZLandroidx/compose/material3/SegmentedButtonColors;Landroidx/compose/foundation/BorderStroke;Landroidx/compose/foundation/interaction/MutableInteractionSource;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;III)V", "SingleChoiceSegmentedButtonRow", "space", "Landroidx/compose/ui/unit/Dp;", FirebaseAnalytics.Param.CONTENT, "Lkotlin/ExtensionFunctionType;", "SingleChoiceSegmentedButtonRow-uFdPcIQ", "(Landroidx/compose/ui/Modifier;FLkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V", "MultiChoiceSegmentedButtonRow", "MultiChoiceSegmentedButtonRow-uFdPcIQ", "SegmentedButtonContent", "(Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Landroidx/compose/foundation/layout/PaddingValues;Landroidx/compose/runtime/Composer;I)V", "interactionCountAsState", "Landroidx/compose/runtime/State;", "", "Landroidx/compose/foundation/interaction/InteractionSource;", "(Landroidx/compose/foundation/interaction/InteractionSource;Landroidx/compose/runtime/Composer;I)Landroidx/compose/runtime/State;", "interactionZIndex", "interactionCount", "CheckedZIndexFactor", "", "IconSpacing", "F", "material3"}, k = 2, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class SegmentedButtonKt {
     private static final float CheckedZIndexFactor = 5.0f;
     private static final float IconSpacing = Dp.m8160constructorimpl(8.0f);
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit MultiChoiceSegmentedButtonRow_uFdPcIQ$lambda$13(Modifier modifier, float f, Function3 function3, int i, int i2, Composer composer, int i3) {
+    static final Unit MultiChoiceSegmentedButtonRow_uFdPcIQ$lambda$13(Modifier modifier, float f, Function3 function3, int i, int i2, Composer composer, int i3) {
         m2907MultiChoiceSegmentedButtonRowuFdPcIQ(modifier, f, function3, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), i2);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit SegmentedButton$lambda$1(MultiChoiceSegmentedButtonRowScope multiChoiceSegmentedButtonRowScope, boolean z, Function1 function1, Shape shape, Modifier modifier, boolean z2, SegmentedButtonColors segmentedButtonColors, BorderStroke borderStroke, PaddingValues paddingValues, MutableInteractionSource mutableInteractionSource, Function2 function2, Function2 function22, int i, int i2, int i3, Composer composer, int i4) {
+    static final Unit SegmentedButton$lambda$1(MultiChoiceSegmentedButtonRowScope multiChoiceSegmentedButtonRowScope, boolean z, Function1 function1, Shape shape, Modifier modifier, boolean z2, SegmentedButtonColors segmentedButtonColors, BorderStroke borderStroke, PaddingValues paddingValues, MutableInteractionSource mutableInteractionSource, Function2 function2, Function2 function22, int i, int i2, int i3, Composer composer, int i4) {
         SegmentedButton(multiChoiceSegmentedButtonRowScope, z, function1, shape, modifier, z2, segmentedButtonColors, borderStroke, paddingValues, mutableInteractionSource, function2, function22, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), RecomposeScopeImplKt.updateChangedFlags(i2), i3);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit SegmentedButton$lambda$5(SingleChoiceSegmentedButtonRowScope singleChoiceSegmentedButtonRowScope, boolean z, Function0 function0, Shape shape, Modifier modifier, boolean z2, SegmentedButtonColors segmentedButtonColors, BorderStroke borderStroke, PaddingValues paddingValues, MutableInteractionSource mutableInteractionSource, Function2 function2, Function2 function22, int i, int i2, int i3, Composer composer, int i4) {
+    static final Unit SegmentedButton$lambda$5(SingleChoiceSegmentedButtonRowScope singleChoiceSegmentedButtonRowScope, boolean z, Function0 function0, Shape shape, Modifier modifier, boolean z2, SegmentedButtonColors segmentedButtonColors, BorderStroke borderStroke, PaddingValues paddingValues, MutableInteractionSource mutableInteractionSource, Function2 function2, Function2 function22, int i, int i2, int i3, Composer composer, int i4) {
         SegmentedButton(singleChoiceSegmentedButtonRowScope, z, function0, shape, modifier, z2, segmentedButtonColors, borderStroke, paddingValues, mutableInteractionSource, function2, function22, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), RecomposeScopeImplKt.updateChangedFlags(i2), i3);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit SegmentedButton$lambda$6(MultiChoiceSegmentedButtonRowScope multiChoiceSegmentedButtonRowScope, boolean z, Function1 function1, Shape shape, Modifier modifier, boolean z2, SegmentedButtonColors segmentedButtonColors, BorderStroke borderStroke, MutableInteractionSource mutableInteractionSource, Function2 function2, Function2 function22, int i, int i2, int i3, Composer composer, int i4) {
+    static final Unit SegmentedButton$lambda$6(MultiChoiceSegmentedButtonRowScope multiChoiceSegmentedButtonRowScope, boolean z, Function1 function1, Shape shape, Modifier modifier, boolean z2, SegmentedButtonColors segmentedButtonColors, BorderStroke borderStroke, MutableInteractionSource mutableInteractionSource, Function2 function2, Function2 function22, int i, int i2, int i3, Composer composer, int i4) {
         SegmentedButton(multiChoiceSegmentedButtonRowScope, z, function1, shape, modifier, z2, segmentedButtonColors, borderStroke, mutableInteractionSource, function2, function22, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), RecomposeScopeImplKt.updateChangedFlags(i2), i3);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit SegmentedButton$lambda$7(SingleChoiceSegmentedButtonRowScope singleChoiceSegmentedButtonRowScope, boolean z, Function0 function0, Shape shape, Modifier modifier, boolean z2, SegmentedButtonColors segmentedButtonColors, BorderStroke borderStroke, MutableInteractionSource mutableInteractionSource, Function2 function2, Function2 function22, int i, int i2, int i3, Composer composer, int i4) {
+    static final Unit SegmentedButton$lambda$7(SingleChoiceSegmentedButtonRowScope singleChoiceSegmentedButtonRowScope, boolean z, Function0 function0, Shape shape, Modifier modifier, boolean z2, SegmentedButtonColors segmentedButtonColors, BorderStroke borderStroke, MutableInteractionSource mutableInteractionSource, Function2 function2, Function2 function22, int i, int i2, int i3, Composer composer, int i4) {
         SegmentedButton(singleChoiceSegmentedButtonRowScope, z, function0, shape, modifier, z2, segmentedButtonColors, borderStroke, mutableInteractionSource, function2, function22, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), RecomposeScopeImplKt.updateChangedFlags(i2), i3);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit SegmentedButtonContent$lambda$15(Function2 function2, Function2 function22, PaddingValues paddingValues, int i, Composer composer, int i2) {
+    static final Unit SegmentedButtonContent$lambda$15(Function2 function2, Function2 function22, PaddingValues paddingValues, int i, Composer composer, int i2) {
         SegmentedButtonContent(function2, function22, paddingValues, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit SingleChoiceSegmentedButtonRow_uFdPcIQ$lambda$10(Modifier modifier, float f, Function3 function3, int i, int i2, Composer composer, int i3) {
+    static final Unit SingleChoiceSegmentedButtonRow_uFdPcIQ$lambda$10(Modifier modifier, float f, Function3 function3, int i, int i2, Composer composer, int i3) {
         m2908SingleChoiceSegmentedButtonRowuFdPcIQ(modifier, f, function3, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), i2);
         return Unit.INSTANCE;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:109:0x0137  */
-    /* JADX WARN: Removed duplicated region for block: B:110:0x013e  */
-    /* JADX WARN: Removed duplicated region for block: B:120:0x015e  */
-    /* JADX WARN: Removed duplicated region for block: B:121:0x0161  */
-    /* JADX WARN: Removed duplicated region for block: B:130:0x017f  */
-    /* JADX WARN: Removed duplicated region for block: B:137:0x0191  */
-    /* JADX WARN: Removed duplicated region for block: B:172:0x023a  */
-    /* JADX WARN: Removed duplicated region for block: B:174:0x0244  */
-    /* JADX WARN: Removed duplicated region for block: B:178:0x0274  */
-    /* JADX WARN: Removed duplicated region for block: B:181:0x030d  */
-    /* JADX WARN: Removed duplicated region for block: B:183:0x031b  */
-    /* JADX WARN: Removed duplicated region for block: B:186:0x0330  */
-    /* JADX WARN: Removed duplicated region for block: B:188:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:36:0x0067  */
-    /* JADX WARN: Removed duplicated region for block: B:37:0x006a  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x0083  */
-    /* JADX WARN: Removed duplicated region for block: B:48:0x0086  */
-    /* JADX WARN: Removed duplicated region for block: B:58:0x00a2  */
-    /* JADX WARN: Removed duplicated region for block: B:59:0x00a7  */
-    /* JADX WARN: Removed duplicated region for block: B:68:0x00c0  */
-    /* JADX WARN: Removed duplicated region for block: B:75:0x00d4  */
-    /* JADX WARN: Removed duplicated region for block: B:78:0x00dc  */
-    /* JADX WARN: Removed duplicated region for block: B:85:0x00f0  */
-    /* JADX WARN: Removed duplicated region for block: B:88:0x00f8  */
-    /* JADX WARN: Removed duplicated region for block: B:89:0x00fd  */
-    /* JADX WARN: Removed duplicated region for block: B:98:0x0116  */
-    /* JADX WARN: Removed duplicated region for block: B:99:0x0119  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final void SegmentedButton(final MultiChoiceSegmentedButtonRowScope multiChoiceSegmentedButtonRowScope, final boolean z, final Function1<? super Boolean, Unit> function1, final Shape shape, Modifier modifier, boolean z2, SegmentedButtonColors segmentedButtonColors, BorderStroke borderStroke, PaddingValues paddingValues, MutableInteractionSource mutableInteractionSource, Function2<? super Composer, ? super Integer, Unit> function2, final Function2<? super Composer, ? super Integer, Unit> function22, Composer composer, final int i, final int i2, final int i3) {
-        int i4;
-        int i5;
-        Object obj;
-        int i6;
-        boolean z3;
-        SegmentedButtonColors segmentedButtonColors2;
-        BorderStroke borderStroke2;
-        int i7;
-        int i8;
-        int i9;
-        int i10;
-        int i11;
-        int i12;
-        int i13;
-        Composer composer2;
-        final MutableInteractionSource mutableInteractionSource2;
-        final boolean z4;
-        final SegmentedButtonColors segmentedButtonColors3;
-        final BorderStroke borderStroke3;
-        final Modifier modifier2;
-        final PaddingValues paddingValues2;
-        final Function2<? super Composer, ? super Integer, Unit> function23;
-        ScopeUpdateScope endRestartGroup;
-        SegmentedButtonColors segmentedButtonColors4;
-        BorderStroke borderStroke4;
-        final PaddingValues paddingValues3;
-        MutableInteractionSource mutableInteractionSource3;
-        int i14;
-        final ComposableLambda rememberComposableLambda;
-        MutableInteractionSource mutableInteractionSource4;
-        Composer startRestartGroup = composer.startRestartGroup(697872538);
-        ComposerKt.sourceInformation(startRestartGroup, "C(SegmentedButton)N(checked,onCheckedChange,shape,modifier,enabled,colors,border,contentPadding,interactionSource,icon,label)147@7453L25,166@8056L101,149@7484L673:SegmentedButton.kt#uh7d8r");
-        if ((Integer.MIN_VALUE & i3) != 0) {
-            i4 = i | 6;
-        } else if ((i & 6) == 0) {
-            i4 = (startRestartGroup.changed(multiChoiceSegmentedButtonRowScope) ? 4 : 2) | i;
-        } else {
-            i4 = i;
-        }
-        if ((i3 & 1) != 0) {
-            i4 |= 48;
-        } else if ((i & 48) == 0) {
-            i4 |= startRestartGroup.changed(z) ? 32 : 16;
-        }
-        if ((i3 & 2) != 0) {
-            i4 |= RendererCapabilities.DECODER_SUPPORT_MASK;
-        } else if ((i & RendererCapabilities.DECODER_SUPPORT_MASK) == 0) {
-            i4 |= startRestartGroup.changedInstance(function1) ? 256 : 128;
-            if ((i3 & 4) == 0) {
-                i4 |= 3072;
-            } else if ((i & 3072) == 0) {
-                i4 |= startRestartGroup.changed(shape) ? 2048 : 1024;
-                i5 = i3 & 8;
-                if (i5 != 0) {
-                    i4 |= 24576;
-                } else if ((i & 24576) == 0) {
-                    obj = modifier;
-                    i4 |= startRestartGroup.changed(obj) ? 16384 : 8192;
-                    i6 = i3 & 16;
-                    if (i6 == 0) {
-                        i4 |= ProfileVerifier.CompilationStatus.RESULT_CODE_ERROR_CANT_WRITE_PROFILE_VERIFICATION_RESULT_CACHE_FILE;
-                        z3 = z2;
-                    } else {
-                        z3 = z2;
-                        if ((i & ProfileVerifier.CompilationStatus.RESULT_CODE_ERROR_CANT_WRITE_PROFILE_VERIFICATION_RESULT_CACHE_FILE) == 0) {
-                            i4 |= startRestartGroup.changed(z3) ? 131072 : 65536;
-                        }
-                    }
-                    if ((i & 1572864) != 0) {
-                        segmentedButtonColors2 = segmentedButtonColors;
-                        i4 |= ((i3 & 32) == 0 && startRestartGroup.changed(segmentedButtonColors2)) ? 1048576 : 524288;
-                    } else {
-                        segmentedButtonColors2 = segmentedButtonColors;
-                    }
-                    if ((i & 12582912) != 0) {
-                        borderStroke2 = borderStroke;
-                        i4 |= ((i3 & 64) == 0 && startRestartGroup.changed(borderStroke2)) ? 8388608 : 4194304;
-                    } else {
-                        borderStroke2 = borderStroke;
-                    }
-                    i7 = i3 & 128;
-                    if (i7 == 0) {
-                        i4 |= 100663296;
-                    } else if ((i & 100663296) == 0) {
-                        i4 |= startRestartGroup.changed(paddingValues) ? 67108864 : GroupFlagsKt.HasAuxSlotFlag;
-                    }
-                    i8 = i3 & 256;
-                    if (i8 == 0) {
-                        i4 |= 805306368;
-                    } else if ((i & 805306368) == 0) {
-                        i9 = i8;
-                        i4 |= startRestartGroup.changed(mutableInteractionSource) ? 536870912 : 268435456;
-                        i10 = i3 & 512;
-                        if (i10 != 0) {
-                            i12 = i2 | 6;
-                            i11 = i10;
-                        } else if ((i2 & 6) == 0) {
-                            i11 = i10;
-                            i12 = i2 | (startRestartGroup.changedInstance(function2) ? 4 : 2);
-                        } else {
-                            i11 = i10;
-                            i12 = i2;
-                        }
-                        if ((i3 & 1024) != 0) {
-                            i12 |= 48;
-                        } else if ((i2 & 48) == 0) {
-                            i12 |= startRestartGroup.changedInstance(function22) ? 32 : 16;
-                        }
-                        i13 = i12;
-                        if (startRestartGroup.shouldExecute((i4 & 306783379) == 306783378 || (i13 & 19) != 18, i4 & 1)) {
-                            startRestartGroup.startDefaults();
-                            ComposerKt.sourceInformation(startRestartGroup, "135@6790L8,140@7079L41");
-                            if ((i & 1) != 0 && !startRestartGroup.getDefaultsInvalid()) {
-                                startRestartGroup.skipToGroupEnd();
-                                if ((i3 & 32) != 0) {
-                                    i4 &= -3670017;
-                                }
-                                if ((i3 & 64) != 0) {
-                                    i4 &= -29360129;
-                                }
-                                mutableInteractionSource3 = mutableInteractionSource;
-                                segmentedButtonColors4 = segmentedButtonColors2;
-                                borderStroke4 = borderStroke2;
-                                paddingValues3 = paddingValues;
-                            } else {
-                                Modifier.Companion companion = i5 != 0 ? Modifier.Companion : obj;
-                                if (i6 != 0) {
-                                    z3 = true;
-                                }
-                                if ((i3 & 32) != 0) {
-                                    segmentedButtonColors2 = SegmentedButtonDefaults.INSTANCE.colors(startRestartGroup, 6);
-                                    i4 &= -3670017;
-                                }
-                                if ((i3 & 64) != 0) {
-                                    borderStroke2 = SegmentedButtonDefaults.m2902borderStrokel07J4OM$default(SegmentedButtonDefaults.INSTANCE, segmentedButtonColors2.m2886borderColorWaAFU9c$material3(z3, z), 0.0f, 2, null);
-                                    i4 &= -29360129;
-                                }
-                                PaddingValues contentPadding = i7 != 0 ? SegmentedButtonDefaults.INSTANCE.getContentPadding() : paddingValues;
-                                MutableInteractionSource mutableInteractionSource5 = i9 != 0 ? null : mutableInteractionSource;
-                                if (i11 != 0) {
-                                    obj = companion;
-                                    segmentedButtonColors4 = segmentedButtonColors2;
-                                    borderStroke4 = borderStroke2;
-                                    mutableInteractionSource3 = mutableInteractionSource5;
-                                    i14 = i4;
-                                    rememberComposableLambda = ComposableLambdaKt.rememberComposableLambda(1181873313, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.SegmentedButtonKt$SegmentedButton$1
-                                        @Override // kotlin.jvm.functions.Function2
-                                        public /* bridge */ /* synthetic */ Unit invoke(Composer composer3, Integer num) {
-                                            invoke(composer3, num.intValue());
-                                            return Unit.INSTANCE;
-                                        }
-
-                                        public final void invoke(Composer composer3, int i15) {
-                                            ComposerKt.sourceInformation(composer3, "C140@7105L13:SegmentedButton.kt#uh7d8r");
-                                            if (!composer3.shouldExecute((i15 & 3) != 2, i15 & 1)) {
-                                                composer3.skipToGroupEnd();
-                                                return;
-                                            }
-                                            if (ComposerKt.isTraceInProgress()) {
-                                                ComposerKt.traceEventStart(1181873313, i15, -1, "androidx.compose.material3.SegmentedButton.<anonymous> (SegmentedButton.kt:140)");
-                                            }
-                                            SegmentedButtonDefaults.INSTANCE.Icon(z, null, null, composer3, 3072, 6);
-                                            if (ComposerKt.isTraceInProgress()) {
-                                                ComposerKt.traceEventEnd();
-                                            }
-                                        }
-                                    }, startRestartGroup, 54);
-                                    paddingValues3 = contentPadding;
-                                    startRestartGroup.endDefaults();
-                                    if (ComposerKt.isTraceInProgress()) {
-                                        ComposerKt.traceEventStart(697872538, i14, i13, "androidx.compose.material3.SegmentedButton (SegmentedButton.kt:142)");
-                                    }
-                                    if (mutableInteractionSource3 != null) {
-                                        startRestartGroup.startReplaceGroup(-1615180959);
-                                        ComposerKt.sourceInformation(startRestartGroup, "144@7242L39");
-                                        ComposerKt.sourceInformationMarkerStart(startRestartGroup, 640634049, "CC(remember):SegmentedButton.kt#9igjgp");
-                                        Object rememberedValue = startRestartGroup.rememberedValue();
-                                        if (rememberedValue == Composer.Companion.getEmpty()) {
-                                            rememberedValue = InteractionSourceKt.MutableInteractionSource();
-                                            startRestartGroup.updateRememberedValue(rememberedValue);
-                                        }
-                                        ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-                                        startRestartGroup.endReplaceGroup();
-                                        mutableInteractionSource4 = (MutableInteractionSource) rememberedValue;
-                                    } else {
-                                        startRestartGroup.startReplaceGroup(640633398);
-                                        startRestartGroup.endReplaceGroup();
-                                        mutableInteractionSource4 = mutableInteractionSource3;
-                                    }
-                                    long m2887containerColorWaAFU9c$material3 = segmentedButtonColors4.m2887containerColorWaAFU9c$material3(z3, z);
-                                    int i15 = i14;
-                                    long m2888contentColorWaAFU9c$material3 = segmentedButtonColors4.m2888contentColorWaAFU9c$material3(z3, z);
-                                    Modifier modifier3 = obj;
-                                    Modifier m1101defaultMinSizeVpY3zN4 = SizeKt.m1101defaultMinSizeVpY3zN4(interactionZIndex(RowScope.weight$default(multiChoiceSegmentedButtonRowScope, modifier3, 1.0f, false, 2, null), z, interactionCountAsState(mutableInteractionSource4, startRestartGroup, 0)), ButtonDefaults.INSTANCE.m2217getMinWidthD9Ej5fM(), ButtonDefaults.INSTANCE.m2216getMinHeightD9Ej5fM());
-                                    ComposableLambda rememberComposableLambda2 = ComposableLambdaKt.rememberComposableLambda(1717860164, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.SegmentedButtonKt$SegmentedButton$2
-                                        @Override // kotlin.jvm.functions.Function2
-                                        public /* bridge */ /* synthetic */ Unit invoke(Composer composer3, Integer num) {
-                                            invoke(composer3, num.intValue());
-                                            return Unit.INSTANCE;
-                                        }
-
-                                        public final void invoke(Composer composer3, int i16) {
-                                            ComposerKt.sourceInformation(composer3, "C167@8066L85:SegmentedButton.kt#uh7d8r");
-                                            if (composer3.shouldExecute((i16 & 3) != 2, i16 & 1)) {
-                                                if (ComposerKt.isTraceInProgress()) {
-                                                    ComposerKt.traceEventStart(1717860164, i16, -1, "androidx.compose.material3.SegmentedButton.<anonymous> (SegmentedButton.kt:167)");
-                                                }
-                                                SegmentedButtonKt.SegmentedButtonContent(rememberComposableLambda, function22, paddingValues3, composer3, 0);
-                                                if (ComposerKt.isTraceInProgress()) {
-                                                    ComposerKt.traceEventEnd();
-                                                    return;
-                                                }
-                                                return;
-                                            }
-                                            composer3.skipToGroupEnd();
-                                        }
-                                    }, startRestartGroup, 54);
-                                    int i16 = ((i15 >> 3) & WebSocketProtocol.PAYLOAD_SHORT) | ((i15 >> 6) & 7168) | ((i15 << 3) & 57344) | (1879048192 & (i15 << 6));
-                                    Function2<? super Composer, ? super Integer, Unit> function24 = rememberComposableLambda;
-                                    boolean z5 = z3;
-                                    SegmentedButtonColors segmentedButtonColors5 = segmentedButtonColors4;
-                                    PaddingValues paddingValues4 = paddingValues3;
-                                    composer2 = startRestartGroup;
-                                    SurfaceKt.m3016Surfaced85dljk(z, function1, m1101defaultMinSizeVpY3zN4, z5, shape, m2887containerColorWaAFU9c$material3, m2888contentColorWaAFU9c$material3, 0.0f, 0.0f, borderStroke4, mutableInteractionSource4, rememberComposableLambda2, composer2, i16, 48, (int) RendererCapabilities.DECODER_SUPPORT_MASK);
-                                    if (ComposerKt.isTraceInProgress()) {
-                                        ComposerKt.traceEventEnd();
-                                    }
-                                    segmentedButtonColors3 = segmentedButtonColors5;
-                                    paddingValues2 = paddingValues4;
-                                    z4 = z5;
-                                    borderStroke3 = borderStroke4;
-                                    modifier2 = modifier3;
-                                    mutableInteractionSource2 = mutableInteractionSource3;
-                                    function23 = function24;
-                                } else {
-                                    obj = companion;
-                                    segmentedButtonColors4 = segmentedButtonColors2;
-                                    borderStroke4 = borderStroke2;
-                                    paddingValues3 = contentPadding;
-                                    mutableInteractionSource3 = mutableInteractionSource5;
-                                }
-                            }
-                            i14 = i4;
-                            rememberComposableLambda = function2;
-                            startRestartGroup.endDefaults();
-                            if (ComposerKt.isTraceInProgress()) {
-                            }
-                            if (mutableInteractionSource3 != null) {
-                            }
-                            long m2887containerColorWaAFU9c$material32 = segmentedButtonColors4.m2887containerColorWaAFU9c$material3(z3, z);
-                            int i152 = i14;
-                            long m2888contentColorWaAFU9c$material32 = segmentedButtonColors4.m2888contentColorWaAFU9c$material3(z3, z);
-                            Modifier modifier32 = obj;
-                            Modifier m1101defaultMinSizeVpY3zN42 = SizeKt.m1101defaultMinSizeVpY3zN4(interactionZIndex(RowScope.weight$default(multiChoiceSegmentedButtonRowScope, modifier32, 1.0f, false, 2, null), z, interactionCountAsState(mutableInteractionSource4, startRestartGroup, 0)), ButtonDefaults.INSTANCE.m2217getMinWidthD9Ej5fM(), ButtonDefaults.INSTANCE.m2216getMinHeightD9Ej5fM());
-                            ComposableLambda rememberComposableLambda22 = ComposableLambdaKt.rememberComposableLambda(1717860164, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.SegmentedButtonKt$SegmentedButton$2
-                                @Override // kotlin.jvm.functions.Function2
-                                public /* bridge */ /* synthetic */ Unit invoke(Composer composer3, Integer num) {
-                                    invoke(composer3, num.intValue());
-                                    return Unit.INSTANCE;
-                                }
-
-                                public final void invoke(Composer composer3, int i162) {
-                                    ComposerKt.sourceInformation(composer3, "C167@8066L85:SegmentedButton.kt#uh7d8r");
-                                    if (composer3.shouldExecute((i162 & 3) != 2, i162 & 1)) {
-                                        if (ComposerKt.isTraceInProgress()) {
-                                            ComposerKt.traceEventStart(1717860164, i162, -1, "androidx.compose.material3.SegmentedButton.<anonymous> (SegmentedButton.kt:167)");
-                                        }
-                                        SegmentedButtonKt.SegmentedButtonContent(rememberComposableLambda, function22, paddingValues3, composer3, 0);
-                                        if (ComposerKt.isTraceInProgress()) {
-                                            ComposerKt.traceEventEnd();
-                                            return;
-                                        }
-                                        return;
-                                    }
-                                    composer3.skipToGroupEnd();
-                                }
-                            }, startRestartGroup, 54);
-                            int i162 = ((i152 >> 3) & WebSocketProtocol.PAYLOAD_SHORT) | ((i152 >> 6) & 7168) | ((i152 << 3) & 57344) | (1879048192 & (i152 << 6));
-                            Function2<? super Composer, ? super Integer, Unit> function242 = rememberComposableLambda;
-                            boolean z52 = z3;
-                            SegmentedButtonColors segmentedButtonColors52 = segmentedButtonColors4;
-                            PaddingValues paddingValues42 = paddingValues3;
-                            composer2 = startRestartGroup;
-                            SurfaceKt.m3016Surfaced85dljk(z, function1, m1101defaultMinSizeVpY3zN42, z52, shape, m2887containerColorWaAFU9c$material32, m2888contentColorWaAFU9c$material32, 0.0f, 0.0f, borderStroke4, mutableInteractionSource4, rememberComposableLambda22, composer2, i162, 48, (int) RendererCapabilities.DECODER_SUPPORT_MASK);
-                            if (ComposerKt.isTraceInProgress()) {
-                            }
-                            segmentedButtonColors3 = segmentedButtonColors52;
-                            paddingValues2 = paddingValues42;
-                            z4 = z52;
-                            borderStroke3 = borderStroke4;
-                            modifier2 = modifier32;
-                            mutableInteractionSource2 = mutableInteractionSource3;
-                            function23 = function242;
-                        } else {
-                            composer2 = startRestartGroup;
-                            composer2.skipToGroupEnd();
-                            mutableInteractionSource2 = mutableInteractionSource;
-                            z4 = z3;
-                            segmentedButtonColors3 = segmentedButtonColors2;
-                            borderStroke3 = borderStroke2;
-                            modifier2 = obj;
-                            paddingValues2 = paddingValues;
-                            function23 = function2;
-                        }
-                        endRestartGroup = composer2.endRestartGroup();
-                        if (endRestartGroup != null) {
-                            endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.material3.SegmentedButtonKt$$ExternalSyntheticLambda1
-                                @Override // kotlin.jvm.functions.Function2
-                                public final Object invoke(Object obj2, Object obj3) {
-                                    return SegmentedButtonKt.SegmentedButton$lambda$1(MultiChoiceSegmentedButtonRowScope.this, z, function1, shape, modifier2, z4, segmentedButtonColors3, borderStroke3, paddingValues2, mutableInteractionSource2, function23, function22, i, i2, i3, (Composer) obj2, ((Integer) obj3).intValue());
-                                }
-                            });
-                            return;
-                        }
-                        return;
-                    }
-                    i9 = i8;
-                    i10 = i3 & 512;
-                    if (i10 != 0) {
-                    }
-                    if ((i3 & 1024) != 0) {
-                    }
-                    i13 = i12;
-                    if (startRestartGroup.shouldExecute((i4 & 306783379) == 306783378 || (i13 & 19) != 18, i4 & 1)) {
-                    }
-                    endRestartGroup = composer2.endRestartGroup();
-                    if (endRestartGroup != null) {
-                    }
-                }
-                obj = modifier;
-                i6 = i3 & 16;
-                if (i6 == 0) {
-                }
-                if ((i & 1572864) != 0) {
-                }
-                if ((i & 12582912) != 0) {
-                }
-                i7 = i3 & 128;
-                if (i7 == 0) {
-                }
-                i8 = i3 & 256;
-                if (i8 == 0) {
-                }
-                i9 = i8;
-                i10 = i3 & 512;
-                if (i10 != 0) {
-                }
-                if ((i3 & 1024) != 0) {
-                }
-                i13 = i12;
-                if (startRestartGroup.shouldExecute((i4 & 306783379) == 306783378 || (i13 & 19) != 18, i4 & 1)) {
-                }
-                endRestartGroup = composer2.endRestartGroup();
-                if (endRestartGroup != null) {
-                }
-            }
-            i5 = i3 & 8;
-            if (i5 != 0) {
-            }
-            obj = modifier;
-            i6 = i3 & 16;
-            if (i6 == 0) {
-            }
-            if ((i & 1572864) != 0) {
-            }
-            if ((i & 12582912) != 0) {
-            }
-            i7 = i3 & 128;
-            if (i7 == 0) {
-            }
-            i8 = i3 & 256;
-            if (i8 == 0) {
-            }
-            i9 = i8;
-            i10 = i3 & 512;
-            if (i10 != 0) {
-            }
-            if ((i3 & 1024) != 0) {
-            }
-            i13 = i12;
-            if (startRestartGroup.shouldExecute((i4 & 306783379) == 306783378 || (i13 & 19) != 18, i4 & 1)) {
-            }
-            endRestartGroup = composer2.endRestartGroup();
-            if (endRestartGroup != null) {
-            }
-        }
-        if ((i3 & 4) == 0) {
-        }
-        i5 = i3 & 8;
-        if (i5 != 0) {
-        }
-        obj = modifier;
-        i6 = i3 & 16;
-        if (i6 == 0) {
-        }
-        if ((i & 1572864) != 0) {
-        }
-        if ((i & 12582912) != 0) {
-        }
-        i7 = i3 & 128;
-        if (i7 == 0) {
-        }
-        i8 = i3 & 256;
-        if (i8 == 0) {
-        }
-        i9 = i8;
-        i10 = i3 & 512;
-        if (i10 != 0) {
-        }
-        if ((i3 & 1024) != 0) {
-        }
-        i13 = i12;
-        if (startRestartGroup.shouldExecute((i4 & 306783379) == 306783378 || (i13 & 19) != 18, i4 & 1)) {
-        }
-        endRestartGroup = composer2.endRestartGroup();
-        if (endRestartGroup != null) {
-        }
+    public static final void SegmentedButton(final androidx.compose.material3.MultiChoiceSegmentedButtonRowScope r30, final boolean r31, final kotlin.jvm.functions.Function1<? super java.lang.Boolean, kotlin.Unit> r32, final androidx.compose.ui.graphics.Shape r33, androidx.compose.ui.Modifier r34, boolean r35, androidx.compose.material3.SegmentedButtonColors r36, androidx.compose.foundation.BorderStroke r37, androidx.compose.foundation.layout.PaddingValues r38, androidx.compose.foundation.interaction.MutableInteractionSource r39, kotlin.jvm.functions.Function2<? super androidx.compose.runtime.Composer, ? super java.lang.Integer, kotlin.Unit> r40, final kotlin.jvm.functions.Function2<? super androidx.compose.runtime.Composer, ? super java.lang.Integer, kotlin.Unit> r41, androidx.compose.runtime.Composer r42, final int r43, final int r44, final int r45) {
+        /*
+            Method dump skipped, instructions count: 846
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.material3.SegmentedButtonKt.SegmentedButton(androidx.compose.material3.MultiChoiceSegmentedButtonRowScope, boolean, kotlin.jvm.functions.Function1, androidx.compose.ui.graphics.Shape, androidx.compose.ui.Modifier, boolean, androidx.compose.material3.SegmentedButtonColors, androidx.compose.foundation.BorderStroke, androidx.compose.foundation.layout.PaddingValues, androidx.compose.foundation.interaction.MutableInteractionSource, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, androidx.compose.runtime.Composer, int, int, int):void");
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:109:0x0137  */
-    /* JADX WARN: Removed duplicated region for block: B:110:0x013e  */
-    /* JADX WARN: Removed duplicated region for block: B:120:0x015e  */
-    /* JADX WARN: Removed duplicated region for block: B:121:0x0161  */
-    /* JADX WARN: Removed duplicated region for block: B:130:0x017f  */
-    /* JADX WARN: Removed duplicated region for block: B:137:0x0191  */
-    /* JADX WARN: Removed duplicated region for block: B:172:0x023b  */
-    /* JADX WARN: Removed duplicated region for block: B:175:0x0247  */
-    /* JADX WARN: Removed duplicated region for block: B:179:0x0275  */
-    /* JADX WARN: Removed duplicated region for block: B:182:0x02d8  */
-    /* JADX WARN: Removed duplicated region for block: B:185:0x0336  */
-    /* JADX WARN: Removed duplicated region for block: B:187:0x0345  */
-    /* JADX WARN: Removed duplicated region for block: B:190:0x035a  */
-    /* JADX WARN: Removed duplicated region for block: B:192:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:36:0x0067  */
-    /* JADX WARN: Removed duplicated region for block: B:37:0x006a  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x0083  */
-    /* JADX WARN: Removed duplicated region for block: B:48:0x0086  */
-    /* JADX WARN: Removed duplicated region for block: B:58:0x00a2  */
-    /* JADX WARN: Removed duplicated region for block: B:59:0x00a7  */
-    /* JADX WARN: Removed duplicated region for block: B:68:0x00c0  */
-    /* JADX WARN: Removed duplicated region for block: B:75:0x00d4  */
-    /* JADX WARN: Removed duplicated region for block: B:78:0x00dc  */
-    /* JADX WARN: Removed duplicated region for block: B:85:0x00f0  */
-    /* JADX WARN: Removed duplicated region for block: B:88:0x00f8  */
-    /* JADX WARN: Removed duplicated region for block: B:89:0x00fd  */
-    /* JADX WARN: Removed duplicated region for block: B:98:0x0116  */
-    /* JADX WARN: Removed duplicated region for block: B:99:0x0119  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final void SegmentedButton(final SingleChoiceSegmentedButtonRowScope singleChoiceSegmentedButtonRowScope, final boolean z, final Function0<Unit> function0, final Shape shape, Modifier modifier, boolean z2, SegmentedButtonColors segmentedButtonColors, BorderStroke borderStroke, PaddingValues paddingValues, MutableInteractionSource mutableInteractionSource, Function2<? super Composer, ? super Integer, Unit> function2, final Function2<? super Composer, ? super Integer, Unit> function22, Composer composer, final int i, final int i2, final int i3) {
-        int i4;
-        int i5;
-        Object obj;
-        int i6;
-        boolean z3;
-        SegmentedButtonColors segmentedButtonColors2;
-        BorderStroke borderStroke2;
-        int i7;
-        int i8;
-        int i9;
-        int i10;
-        int i11;
-        int i12;
-        int i13;
-        Composer composer2;
-        final MutableInteractionSource mutableInteractionSource2;
-        final boolean z4;
-        final SegmentedButtonColors segmentedButtonColors3;
-        final BorderStroke borderStroke3;
-        final Modifier modifier2;
-        final PaddingValues paddingValues2;
-        final Function2<? super Composer, ? super Integer, Unit> function23;
-        ScopeUpdateScope endRestartGroup;
-        SegmentedButtonColors segmentedButtonColors4;
-        BorderStroke borderStroke4;
-        final PaddingValues paddingValues3;
-        MutableInteractionSource mutableInteractionSource3;
-        final ComposableLambda rememberComposableLambda;
-        int i14;
-        MutableInteractionSource mutableInteractionSource4;
-        Object rememberedValue;
-        Composer startRestartGroup = composer.startRestartGroup(1532041126);
-        ComposerKt.sourceInformation(startRestartGroup, "C(SegmentedButton)N(selected,onClick,shape,modifier,enabled,colors,border,contentPadding,interactionSource,icon,label)227@11214L25,238@11577L27,247@11859L67,229@11245L681:SegmentedButton.kt#uh7d8r");
-        if ((Integer.MIN_VALUE & i3) != 0) {
-            i4 = i | 6;
-        } else if ((i & 6) == 0) {
-            i4 = (startRestartGroup.changed(singleChoiceSegmentedButtonRowScope) ? 4 : 2) | i;
-        } else {
-            i4 = i;
-        }
-        if ((i3 & 1) != 0) {
-            i4 |= 48;
-        } else if ((i & 48) == 0) {
-            i4 |= startRestartGroup.changed(z) ? 32 : 16;
-        }
-        if ((i3 & 2) != 0) {
-            i4 |= RendererCapabilities.DECODER_SUPPORT_MASK;
-        } else if ((i & RendererCapabilities.DECODER_SUPPORT_MASK) == 0) {
-            i4 |= startRestartGroup.changedInstance(function0) ? 256 : 128;
-            if ((i3 & 4) == 0) {
-                i4 |= 3072;
-            } else if ((i & 3072) == 0) {
-                i4 |= startRestartGroup.changed(shape) ? 2048 : 1024;
-                i5 = i3 & 8;
-                if (i5 != 0) {
-                    i4 |= 24576;
-                } else if ((i & 24576) == 0) {
-                    obj = modifier;
-                    i4 |= startRestartGroup.changed(obj) ? 16384 : 8192;
-                    i6 = i3 & 16;
-                    if (i6 == 0) {
-                        i4 |= ProfileVerifier.CompilationStatus.RESULT_CODE_ERROR_CANT_WRITE_PROFILE_VERIFICATION_RESULT_CACHE_FILE;
-                        z3 = z2;
-                    } else {
-                        z3 = z2;
-                        if ((i & ProfileVerifier.CompilationStatus.RESULT_CODE_ERROR_CANT_WRITE_PROFILE_VERIFICATION_RESULT_CACHE_FILE) == 0) {
-                            i4 |= startRestartGroup.changed(z3) ? 131072 : 65536;
-                        }
-                    }
-                    if ((i & 1572864) != 0) {
-                        segmentedButtonColors2 = segmentedButtonColors;
-                        i4 |= ((i3 & 32) == 0 && startRestartGroup.changed(segmentedButtonColors2)) ? 1048576 : 524288;
-                    } else {
-                        segmentedButtonColors2 = segmentedButtonColors;
-                    }
-                    if ((i & 12582912) != 0) {
-                        borderStroke2 = borderStroke;
-                        i4 |= ((i3 & 64) == 0 && startRestartGroup.changed(borderStroke2)) ? 8388608 : 4194304;
-                    } else {
-                        borderStroke2 = borderStroke;
-                    }
-                    i7 = i3 & 128;
-                    if (i7 == 0) {
-                        i4 |= 100663296;
-                    } else if ((i & 100663296) == 0) {
-                        i4 |= startRestartGroup.changed(paddingValues) ? 67108864 : GroupFlagsKt.HasAuxSlotFlag;
-                    }
-                    i8 = i3 & 256;
-                    if (i8 == 0) {
-                        i4 |= 805306368;
-                    } else if ((i & 805306368) == 0) {
-                        i9 = i8;
-                        i4 |= startRestartGroup.changed(mutableInteractionSource) ? 536870912 : 268435456;
-                        i10 = i3 & 512;
-                        if (i10 != 0) {
-                            i12 = i2 | 6;
-                            i11 = i10;
-                        } else if ((i2 & 6) == 0) {
-                            i11 = i10;
-                            i12 = i2 | (startRestartGroup.changedInstance(function2) ? 4 : 2);
-                        } else {
-                            i11 = i10;
-                            i12 = i2;
-                        }
-                        if ((i3 & 1024) != 0) {
-                            i12 |= 48;
-                        } else if ((i2 & 48) == 0) {
-                            i12 |= startRestartGroup.changedInstance(function22) ? 32 : 16;
-                        }
-                        i13 = i12;
-                        if (startRestartGroup.shouldExecute((i4 & 306783379) == 306783378 || (i13 & 19) != 18, i4 & 1)) {
-                            startRestartGroup.startDefaults();
-                            ComposerKt.sourceInformation(startRestartGroup, "215@10547L8,220@10837L42");
-                            if ((i & 1) != 0 && !startRestartGroup.getDefaultsInvalid()) {
-                                startRestartGroup.skipToGroupEnd();
-                                if ((i3 & 32) != 0) {
-                                    i4 &= -3670017;
-                                }
-                                if ((i3 & 64) != 0) {
-                                    i4 &= -29360129;
-                                }
-                                mutableInteractionSource3 = mutableInteractionSource;
-                                segmentedButtonColors4 = segmentedButtonColors2;
-                                borderStroke4 = borderStroke2;
-                                paddingValues3 = paddingValues;
-                            } else {
-                                Modifier.Companion companion = i5 != 0 ? Modifier.Companion : obj;
-                                if (i6 != 0) {
-                                    z3 = true;
-                                }
-                                if ((i3 & 32) != 0) {
-                                    segmentedButtonColors2 = SegmentedButtonDefaults.INSTANCE.colors(startRestartGroup, 6);
-                                    i4 &= -3670017;
-                                }
-                                if ((i3 & 64) != 0) {
-                                    borderStroke2 = SegmentedButtonDefaults.m2902borderStrokel07J4OM$default(SegmentedButtonDefaults.INSTANCE, segmentedButtonColors2.m2886borderColorWaAFU9c$material3(z3, z), 0.0f, 2, null);
-                                    i4 &= -29360129;
-                                }
-                                PaddingValues contentPadding = i7 != 0 ? SegmentedButtonDefaults.INSTANCE.getContentPadding() : paddingValues;
-                                MutableInteractionSource mutableInteractionSource5 = i9 != 0 ? null : mutableInteractionSource;
-                                if (i11 != 0) {
-                                    Modifier modifier3 = companion;
-                                    int i15 = i4;
-                                    rememberComposableLambda = ComposableLambdaKt.rememberComposableLambda(-643804033, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.SegmentedButtonKt$SegmentedButton$4
-                                        @Override // kotlin.jvm.functions.Function2
-                                        public /* bridge */ /* synthetic */ Unit invoke(Composer composer3, Integer num) {
-                                            invoke(composer3, num.intValue());
-                                            return Unit.INSTANCE;
-                                        }
-
-                                        public final void invoke(Composer composer3, int i16) {
-                                            ComposerKt.sourceInformation(composer3, "C220@10863L14:SegmentedButton.kt#uh7d8r");
-                                            if (!composer3.shouldExecute((i16 & 3) != 2, i16 & 1)) {
-                                                composer3.skipToGroupEnd();
-                                                return;
-                                            }
-                                            if (ComposerKt.isTraceInProgress()) {
-                                                ComposerKt.traceEventStart(-643804033, i16, -1, "androidx.compose.material3.SegmentedButton.<anonymous> (SegmentedButton.kt:220)");
-                                            }
-                                            SegmentedButtonDefaults.INSTANCE.Icon(z, null, null, composer3, 3072, 6);
-                                            if (ComposerKt.isTraceInProgress()) {
-                                                ComposerKt.traceEventEnd();
-                                            }
-                                        }
-                                    }, startRestartGroup, 54);
-                                    segmentedButtonColors4 = segmentedButtonColors2;
-                                    i14 = i15;
-                                    obj = modifier3;
-                                    borderStroke4 = borderStroke2;
-                                    paddingValues3 = contentPadding;
-                                    mutableInteractionSource3 = mutableInteractionSource5;
-                                    startRestartGroup.endDefaults();
-                                    if (ComposerKt.isTraceInProgress()) {
-                                        ComposerKt.traceEventStart(1532041126, i14, i13, "androidx.compose.material3.SegmentedButton (SegmentedButton.kt:222)");
-                                    }
-                                    if (mutableInteractionSource3 != null) {
-                                        startRestartGroup.startReplaceGroup(-1579561419);
-                                        ComposerKt.sourceInformation(startRestartGroup, "224@11001L39");
-                                        ComposerKt.sourceInformationMarkerStart(startRestartGroup, -882237587, "CC(remember):SegmentedButton.kt#9igjgp");
-                                        Object rememberedValue2 = startRestartGroup.rememberedValue();
-                                        if (rememberedValue2 == Composer.Companion.getEmpty()) {
-                                            rememberedValue2 = InteractionSourceKt.MutableInteractionSource();
-                                            startRestartGroup.updateRememberedValue(rememberedValue2);
-                                        }
-                                        ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-                                        startRestartGroup.endReplaceGroup();
-                                        mutableInteractionSource4 = (MutableInteractionSource) rememberedValue2;
-                                    } else {
-                                        startRestartGroup.startReplaceGroup(-882238238);
-                                        startRestartGroup.endReplaceGroup();
-                                        mutableInteractionSource4 = mutableInteractionSource3;
-                                    }
-                                    long m2887containerColorWaAFU9c$material3 = segmentedButtonColors4.m2887containerColorWaAFU9c$material3(z3, z);
-                                    int i16 = i14;
-                                    long m2888contentColorWaAFU9c$material3 = segmentedButtonColors4.m2888contentColorWaAFU9c$material3(z3, z);
-                                    SegmentedButtonColors segmentedButtonColors5 = segmentedButtonColors4;
-                                    Modifier modifier4 = obj;
-                                    Modifier m1101defaultMinSizeVpY3zN4 = SizeKt.m1101defaultMinSizeVpY3zN4(interactionZIndex(RowScope.weight$default(singleChoiceSegmentedButtonRowScope, modifier4, 1.0f, false, 2, null), z, interactionCountAsState(mutableInteractionSource4, startRestartGroup, 0)), ButtonDefaults.INSTANCE.m2217getMinWidthD9Ej5fM(), ButtonDefaults.INSTANCE.m2216getMinHeightD9Ej5fM());
-                                    ComposerKt.sourceInformationMarkerStart(startRestartGroup, -882219167, "CC(remember):SegmentedButton.kt#9igjgp");
-                                    rememberedValue = startRestartGroup.rememberedValue();
-                                    if (rememberedValue == Composer.Companion.getEmpty()) {
-                                        rememberedValue = new Function1() { // from class: androidx.compose.material3.SegmentedButtonKt$$ExternalSyntheticLambda4
-                                            @Override // kotlin.jvm.functions.Function1
-                                            public final Object invoke(Object obj2) {
-                                                return SegmentedButtonKt.SegmentedButton$lambda$4$lambda$3((SemanticsPropertyReceiver) obj2);
-                                            }
-                                        };
-                                        startRestartGroup.updateRememberedValue(rememberedValue);
-                                    }
-                                    ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-                                    Function2<? super Composer, ? super Integer, Unit> function24 = rememberComposableLambda;
-                                    boolean z5 = z3;
-                                    PaddingValues paddingValues4 = paddingValues3;
-                                    composer2 = startRestartGroup;
-                                    SurfaceKt.m3015Surfaced85dljk(z, function0, SemanticsModifierKt.semantics$default(m1101defaultMinSizeVpY3zN4, false, (Function1) rememberedValue, 1, null), z5, shape, m2887containerColorWaAFU9c$material3, m2888contentColorWaAFU9c$material3, 0.0f, 0.0f, borderStroke4, mutableInteractionSource4, ComposableLambdaKt.rememberComposableLambda(-1208080836, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.SegmentedButtonKt$SegmentedButton$6
-                                        @Override // kotlin.jvm.functions.Function2
-                                        public /* bridge */ /* synthetic */ Unit invoke(Composer composer3, Integer num) {
-                                            invoke(composer3, num.intValue());
-                                            return Unit.INSTANCE;
-                                        }
-
-                                        public final void invoke(Composer composer3, int i17) {
-                                            ComposerKt.sourceInformation(composer3, "C248@11869L51:SegmentedButton.kt#uh7d8r");
-                                            if (composer3.shouldExecute((i17 & 3) != 2, i17 & 1)) {
-                                                if (ComposerKt.isTraceInProgress()) {
-                                                    ComposerKt.traceEventStart(-1208080836, i17, -1, "androidx.compose.material3.SegmentedButton.<anonymous> (SegmentedButton.kt:248)");
-                                                }
-                                                SegmentedButtonKt.SegmentedButtonContent(rememberComposableLambda, function22, paddingValues3, composer3, 0);
-                                                if (ComposerKt.isTraceInProgress()) {
-                                                    ComposerKt.traceEventEnd();
-                                                    return;
-                                                }
-                                                return;
-                                            }
-                                            composer3.skipToGroupEnd();
-                                        }
-                                    }, startRestartGroup, 54), composer2, ((i16 >> 3) & WebSocketProtocol.PAYLOAD_SHORT) | ((i16 >> 6) & 7168) | ((i16 << 3) & 57344) | (1879048192 & (i16 << 6)), 48, (int) RendererCapabilities.DECODER_SUPPORT_MASK);
-                                    if (ComposerKt.isTraceInProgress()) {
-                                        ComposerKt.traceEventEnd();
-                                    }
-                                    segmentedButtonColors3 = segmentedButtonColors5;
-                                    z4 = z5;
-                                    borderStroke3 = borderStroke4;
-                                    modifier2 = modifier4;
-                                    mutableInteractionSource2 = mutableInteractionSource3;
-                                    function23 = function24;
-                                    paddingValues2 = paddingValues4;
-                                } else {
-                                    obj = companion;
-                                    segmentedButtonColors4 = segmentedButtonColors2;
-                                    borderStroke4 = borderStroke2;
-                                    paddingValues3 = contentPadding;
-                                    mutableInteractionSource3 = mutableInteractionSource5;
-                                }
-                            }
-                            i14 = i4;
-                            rememberComposableLambda = function2;
-                            startRestartGroup.endDefaults();
-                            if (ComposerKt.isTraceInProgress()) {
-                            }
-                            if (mutableInteractionSource3 != null) {
-                            }
-                            long m2887containerColorWaAFU9c$material32 = segmentedButtonColors4.m2887containerColorWaAFU9c$material3(z3, z);
-                            int i162 = i14;
-                            long m2888contentColorWaAFU9c$material32 = segmentedButtonColors4.m2888contentColorWaAFU9c$material3(z3, z);
-                            SegmentedButtonColors segmentedButtonColors52 = segmentedButtonColors4;
-                            Modifier modifier42 = obj;
-                            Modifier m1101defaultMinSizeVpY3zN42 = SizeKt.m1101defaultMinSizeVpY3zN4(interactionZIndex(RowScope.weight$default(singleChoiceSegmentedButtonRowScope, modifier42, 1.0f, false, 2, null), z, interactionCountAsState(mutableInteractionSource4, startRestartGroup, 0)), ButtonDefaults.INSTANCE.m2217getMinWidthD9Ej5fM(), ButtonDefaults.INSTANCE.m2216getMinHeightD9Ej5fM());
-                            ComposerKt.sourceInformationMarkerStart(startRestartGroup, -882219167, "CC(remember):SegmentedButton.kt#9igjgp");
-                            rememberedValue = startRestartGroup.rememberedValue();
-                            if (rememberedValue == Composer.Companion.getEmpty()) {
-                            }
-                            ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-                            Function2<? super Composer, ? super Integer, Unit> function242 = rememberComposableLambda;
-                            boolean z52 = z3;
-                            PaddingValues paddingValues42 = paddingValues3;
-                            composer2 = startRestartGroup;
-                            SurfaceKt.m3015Surfaced85dljk(z, function0, SemanticsModifierKt.semantics$default(m1101defaultMinSizeVpY3zN42, false, (Function1) rememberedValue, 1, null), z52, shape, m2887containerColorWaAFU9c$material32, m2888contentColorWaAFU9c$material32, 0.0f, 0.0f, borderStroke4, mutableInteractionSource4, ComposableLambdaKt.rememberComposableLambda(-1208080836, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.SegmentedButtonKt$SegmentedButton$6
-                                @Override // kotlin.jvm.functions.Function2
-                                public /* bridge */ /* synthetic */ Unit invoke(Composer composer3, Integer num) {
-                                    invoke(composer3, num.intValue());
-                                    return Unit.INSTANCE;
-                                }
-
-                                public final void invoke(Composer composer3, int i17) {
-                                    ComposerKt.sourceInformation(composer3, "C248@11869L51:SegmentedButton.kt#uh7d8r");
-                                    if (composer3.shouldExecute((i17 & 3) != 2, i17 & 1)) {
-                                        if (ComposerKt.isTraceInProgress()) {
-                                            ComposerKt.traceEventStart(-1208080836, i17, -1, "androidx.compose.material3.SegmentedButton.<anonymous> (SegmentedButton.kt:248)");
-                                        }
-                                        SegmentedButtonKt.SegmentedButtonContent(rememberComposableLambda, function22, paddingValues3, composer3, 0);
-                                        if (ComposerKt.isTraceInProgress()) {
-                                            ComposerKt.traceEventEnd();
-                                            return;
-                                        }
-                                        return;
-                                    }
-                                    composer3.skipToGroupEnd();
-                                }
-                            }, startRestartGroup, 54), composer2, ((i162 >> 3) & WebSocketProtocol.PAYLOAD_SHORT) | ((i162 >> 6) & 7168) | ((i162 << 3) & 57344) | (1879048192 & (i162 << 6)), 48, (int) RendererCapabilities.DECODER_SUPPORT_MASK);
-                            if (ComposerKt.isTraceInProgress()) {
-                            }
-                            segmentedButtonColors3 = segmentedButtonColors52;
-                            z4 = z52;
-                            borderStroke3 = borderStroke4;
-                            modifier2 = modifier42;
-                            mutableInteractionSource2 = mutableInteractionSource3;
-                            function23 = function242;
-                            paddingValues2 = paddingValues42;
-                        } else {
-                            composer2 = startRestartGroup;
-                            composer2.skipToGroupEnd();
-                            mutableInteractionSource2 = mutableInteractionSource;
-                            z4 = z3;
-                            segmentedButtonColors3 = segmentedButtonColors2;
-                            borderStroke3 = borderStroke2;
-                            modifier2 = obj;
-                            paddingValues2 = paddingValues;
-                            function23 = function2;
-                        }
-                        endRestartGroup = composer2.endRestartGroup();
-                        if (endRestartGroup != null) {
-                            endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.material3.SegmentedButtonKt$$ExternalSyntheticLambda5
-                                @Override // kotlin.jvm.functions.Function2
-                                public final Object invoke(Object obj2, Object obj3) {
-                                    return SegmentedButtonKt.SegmentedButton$lambda$5(SingleChoiceSegmentedButtonRowScope.this, z, function0, shape, modifier2, z4, segmentedButtonColors3, borderStroke3, paddingValues2, mutableInteractionSource2, function23, function22, i, i2, i3, (Composer) obj2, ((Integer) obj3).intValue());
-                                }
-                            });
-                            return;
-                        }
-                        return;
-                    }
-                    i9 = i8;
-                    i10 = i3 & 512;
-                    if (i10 != 0) {
-                    }
-                    if ((i3 & 1024) != 0) {
-                    }
-                    i13 = i12;
-                    if (startRestartGroup.shouldExecute((i4 & 306783379) == 306783378 || (i13 & 19) != 18, i4 & 1)) {
-                    }
-                    endRestartGroup = composer2.endRestartGroup();
-                    if (endRestartGroup != null) {
-                    }
-                }
-                obj = modifier;
-                i6 = i3 & 16;
-                if (i6 == 0) {
-                }
-                if ((i & 1572864) != 0) {
-                }
-                if ((i & 12582912) != 0) {
-                }
-                i7 = i3 & 128;
-                if (i7 == 0) {
-                }
-                i8 = i3 & 256;
-                if (i8 == 0) {
-                }
-                i9 = i8;
-                i10 = i3 & 512;
-                if (i10 != 0) {
-                }
-                if ((i3 & 1024) != 0) {
-                }
-                i13 = i12;
-                if (startRestartGroup.shouldExecute((i4 & 306783379) == 306783378 || (i13 & 19) != 18, i4 & 1)) {
-                }
-                endRestartGroup = composer2.endRestartGroup();
-                if (endRestartGroup != null) {
-                }
-            }
-            i5 = i3 & 8;
-            if (i5 != 0) {
-            }
-            obj = modifier;
-            i6 = i3 & 16;
-            if (i6 == 0) {
-            }
-            if ((i & 1572864) != 0) {
-            }
-            if ((i & 12582912) != 0) {
-            }
-            i7 = i3 & 128;
-            if (i7 == 0) {
-            }
-            i8 = i3 & 256;
-            if (i8 == 0) {
-            }
-            i9 = i8;
-            i10 = i3 & 512;
-            if (i10 != 0) {
-            }
-            if ((i3 & 1024) != 0) {
-            }
-            i13 = i12;
-            if (startRestartGroup.shouldExecute((i4 & 306783379) == 306783378 || (i13 & 19) != 18, i4 & 1)) {
-            }
-            endRestartGroup = composer2.endRestartGroup();
-            if (endRestartGroup != null) {
-            }
-        }
-        if ((i3 & 4) == 0) {
-        }
-        i5 = i3 & 8;
-        if (i5 != 0) {
-        }
-        obj = modifier;
-        i6 = i3 & 16;
-        if (i6 == 0) {
-        }
-        if ((i & 1572864) != 0) {
-        }
-        if ((i & 12582912) != 0) {
-        }
-        i7 = i3 & 128;
-        if (i7 == 0) {
-        }
-        i8 = i3 & 256;
-        if (i8 == 0) {
-        }
-        i9 = i8;
-        i10 = i3 & 512;
-        if (i10 != 0) {
-        }
-        if ((i3 & 1024) != 0) {
-        }
-        i13 = i12;
-        if (startRestartGroup.shouldExecute((i4 & 306783379) == 306783378 || (i13 & 19) != 18, i4 & 1)) {
-        }
-        endRestartGroup = composer2.endRestartGroup();
-        if (endRestartGroup != null) {
-        }
+    public static final void SegmentedButton(final androidx.compose.material3.SingleChoiceSegmentedButtonRowScope r30, final boolean r31, final kotlin.jvm.functions.Function0<kotlin.Unit> r32, final androidx.compose.ui.graphics.Shape r33, androidx.compose.ui.Modifier r34, boolean r35, androidx.compose.material3.SegmentedButtonColors r36, androidx.compose.foundation.BorderStroke r37, androidx.compose.foundation.layout.PaddingValues r38, androidx.compose.foundation.interaction.MutableInteractionSource r39, kotlin.jvm.functions.Function2<? super androidx.compose.runtime.Composer, ? super java.lang.Integer, kotlin.Unit> r40, final kotlin.jvm.functions.Function2<? super androidx.compose.runtime.Composer, ? super java.lang.Integer, kotlin.Unit> r41, androidx.compose.runtime.Composer r42, final int r43, final int r44, final int r45) {
+        /*
+            Method dump skipped, instructions count: 888
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.material3.SegmentedButtonKt.SegmentedButton(androidx.compose.material3.SingleChoiceSegmentedButtonRowScope, boolean, kotlin.jvm.functions.Function0, androidx.compose.ui.graphics.Shape, androidx.compose.ui.Modifier, boolean, androidx.compose.material3.SegmentedButtonColors, androidx.compose.foundation.BorderStroke, androidx.compose.foundation.layout.PaddingValues, androidx.compose.foundation.interaction.MutableInteractionSource, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, androidx.compose.runtime.Composer, int, int, int):void");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit SegmentedButton$lambda$4$lambda$3(SemanticsPropertyReceiver semanticsPropertyReceiver) {
+    static final Unit SegmentedButton$lambda$4$lambda$3(SemanticsPropertyReceiver semanticsPropertyReceiver) {
         SemanticsPropertiesKt.m7397setRolekuIjeqM(semanticsPropertyReceiver, Role.Companion.m7383getRadioButtono7Vup1c());
         return Unit.INSTANCE;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:100:0x0117  */
-    /* JADX WARN: Removed duplicated region for block: B:101:0x011a  */
-    /* JADX WARN: Removed duplicated region for block: B:111:0x0138  */
-    /* JADX WARN: Removed duplicated region for block: B:112:0x013b  */
-    /* JADX WARN: Removed duplicated region for block: B:122:0x0162  */
-    /* JADX WARN: Removed duplicated region for block: B:129:0x0173  */
-    /* JADX WARN: Removed duplicated region for block: B:167:0x0257  */
-    /* JADX WARN: Removed duplicated region for block: B:170:0x0267  */
-    /* JADX WARN: Removed duplicated region for block: B:172:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:36:0x006a  */
-    /* JADX WARN: Removed duplicated region for block: B:37:0x006d  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x0086  */
-    /* JADX WARN: Removed duplicated region for block: B:48:0x0089  */
-    /* JADX WARN: Removed duplicated region for block: B:58:0x00a4  */
-    /* JADX WARN: Removed duplicated region for block: B:59:0x00a6  */
-    /* JADX WARN: Removed duplicated region for block: B:69:0x00bf  */
-    /* JADX WARN: Removed duplicated region for block: B:77:0x00d5  */
-    /* JADX WARN: Removed duplicated region for block: B:80:0x00dd  */
-    /* JADX WARN: Removed duplicated region for block: B:87:0x00f1  */
-    /* JADX WARN: Removed duplicated region for block: B:90:0x00f9  */
-    /* JADX WARN: Removed duplicated region for block: B:91:0x00fe  */
-    @Deprecated(level = DeprecationLevel.HIDDEN, message = "kept for binary compatibility")
+    @kotlin.Deprecated(level = kotlin.DeprecationLevel.HIDDEN, message = "kept for binary compatibility")
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final /* synthetic */ void SegmentedButton(final MultiChoiceSegmentedButtonRowScope multiChoiceSegmentedButtonRowScope, final boolean z, final Function1 function1, final Shape shape, Modifier modifier, boolean z2, SegmentedButtonColors segmentedButtonColors, BorderStroke borderStroke, MutableInteractionSource mutableInteractionSource, Function2 function2, final Function2 function22, Composer composer, final int i, final int i2, final int i3) {
-        int i4;
-        Object obj;
-        int i5;
-        Object obj2;
-        int i6;
-        boolean z3;
-        Object obj3;
-        BorderStroke borderStroke2;
-        int i7;
-        Object obj4;
-        int i8;
-        int i9;
-        int i10;
-        final ComposableLambda composableLambda;
-        final BorderStroke borderStroke3;
-        final MutableInteractionSource mutableInteractionSource2;
-        final Modifier modifier2;
-        final boolean z4;
-        final SegmentedButtonColors segmentedButtonColors2;
-        ScopeUpdateScope endRestartGroup;
-        SegmentedButtonColors segmentedButtonColors3;
-        Modifier modifier3;
-        int i11;
-        SegmentedButtonColors segmentedButtonColors4;
-        int i12;
-        Composer startRestartGroup = composer.startRestartGroup(2065856961);
-        ComposerKt.sourceInformation(startRestartGroup, "C(SegmentedButton)N(checked,onCheckedChange,shape,modifier,enabled,colors,border,interactionSource,icon,label)267@12589L377:SegmentedButton.kt#uh7d8r");
-        if ((Integer.MIN_VALUE & i3) != 0) {
-            i4 = i | 6;
-        } else if ((i & 6) == 0) {
-            i4 = (startRestartGroup.changed(multiChoiceSegmentedButtonRowScope) ? 4 : 2) | i;
-        } else {
-            i4 = i;
-        }
-        if ((i3 & 1) != 0) {
-            i4 |= 48;
-        } else if ((i & 48) == 0) {
-            i4 |= startRestartGroup.changed(z) ? 32 : 16;
-        }
-        if ((i3 & 2) != 0) {
-            i4 |= RendererCapabilities.DECODER_SUPPORT_MASK;
-        } else if ((i & RendererCapabilities.DECODER_SUPPORT_MASK) == 0) {
-            obj = function1;
-            i4 |= startRestartGroup.changedInstance(obj) ? 256 : 128;
-            if ((i3 & 4) == 0) {
-                i4 |= 3072;
-            } else if ((i & 3072) == 0) {
-                i4 |= startRestartGroup.changed(shape) ? 2048 : 1024;
-                i5 = i3 & 8;
-                if (i5 != 0) {
-                    i4 |= 24576;
-                } else if ((i & 24576) == 0) {
-                    obj2 = modifier;
-                    i4 |= startRestartGroup.changed(obj2) ? 16384 : 8192;
-                    i6 = i3 & 16;
-                    if (i6 == 0) {
-                        i4 |= ProfileVerifier.CompilationStatus.RESULT_CODE_ERROR_CANT_WRITE_PROFILE_VERIFICATION_RESULT_CACHE_FILE;
-                    } else if ((196608 & i) == 0) {
-                        z3 = z2;
-                        i4 |= startRestartGroup.changed(z3) ? 131072 : 65536;
-                        if ((1572864 & i) == 0) {
-                            if ((i3 & 32) == 0) {
-                                obj3 = segmentedButtonColors;
-                                if (startRestartGroup.changed(obj3)) {
-                                    i12 = 1048576;
-                                    i4 |= i12;
-                                }
-                            } else {
-                                obj3 = segmentedButtonColors;
-                            }
-                            i12 = 524288;
-                            i4 |= i12;
-                        } else {
-                            obj3 = segmentedButtonColors;
-                        }
-                        if ((i & 12582912) == 0) {
-                            borderStroke2 = borderStroke;
-                            i4 |= ((i3 & 64) == 0 && startRestartGroup.changed(borderStroke2)) ? 8388608 : 4194304;
-                        } else {
-                            borderStroke2 = borderStroke;
-                        }
-                        i7 = i3 & 128;
-                        if (i7 != 0) {
-                            i4 |= 100663296;
-                            obj4 = mutableInteractionSource;
-                        } else {
-                            obj4 = mutableInteractionSource;
-                            if ((i & 100663296) == 0) {
-                                i4 |= startRestartGroup.changed(obj4) ? 67108864 : GroupFlagsKt.HasAuxSlotFlag;
-                            }
-                        }
-                        i8 = i3 & 256;
-                        if (i8 != 0) {
-                            i4 |= 805306368;
-                        } else if ((i & 805306368) == 0) {
-                            i9 = i8;
-                            i4 |= startRestartGroup.changedInstance(function2) ? 536870912 : 268435456;
-                            if ((i3 & 512) == 0) {
-                                i10 = i2 | 6;
-                            } else if ((i2 & 6) == 0) {
-                                i10 = i2 | (startRestartGroup.changedInstance(function22) ? 4 : 2);
-                            } else {
-                                i10 = i2;
-                            }
-                            if (!startRestartGroup.shouldExecute((i4 & 306783379) == 306783378 || (i10 & 3) != 2, i4 & 1)) {
-                                startRestartGroup.startDefaults();
-                                ComposerKt.sourceInformation(startRestartGroup, "260@12290L8,264@12503L41");
-                                if ((i & 1) != 0 && !startRestartGroup.getDefaultsInvalid()) {
-                                    startRestartGroup.skipToGroupEnd();
-                                    if ((i3 & 32) != 0) {
-                                        i4 &= -3670017;
-                                    }
-                                    if ((i3 & 64) != 0) {
-                                        i4 &= -29360129;
-                                    }
-                                    composableLambda = function2;
-                                    mutableInteractionSource2 = obj4;
-                                    i11 = i4;
-                                    modifier3 = obj2;
-                                    segmentedButtonColors4 = obj3;
-                                } else {
-                                    Modifier.Companion companion = i5 != 0 ? Modifier.Companion : obj2;
-                                    if (i6 != 0) {
-                                        z3 = true;
-                                    }
-                                    if ((i3 & 32) != 0) {
-                                        segmentedButtonColors3 = SegmentedButtonDefaults.INSTANCE.colors(startRestartGroup, 6);
-                                        i4 &= -3670017;
-                                    } else {
-                                        segmentedButtonColors3 = obj3;
-                                    }
-                                    if ((i3 & 64) != 0) {
-                                        borderStroke2 = SegmentedButtonDefaults.m2902borderStrokel07J4OM$default(SegmentedButtonDefaults.INSTANCE, segmentedButtonColors3.m2886borderColorWaAFU9c$material3(z3, z), 0.0f, 2, null);
-                                        i4 = (-29360129) & i4;
-                                    }
-                                    MutableInteractionSource mutableInteractionSource3 = i7 != 0 ? null : obj4;
-                                    if (i9 != 0) {
-                                        mutableInteractionSource2 = mutableInteractionSource3;
-                                        segmentedButtonColors4 = segmentedButtonColors3;
-                                        composableLambda = ComposableLambdaKt.rememberComposableLambda(-1867102712, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.SegmentedButtonKt$SegmentedButton$8
-                                            @Override // kotlin.jvm.functions.Function2
-                                            public /* bridge */ /* synthetic */ Unit invoke(Composer composer2, Integer num) {
-                                                invoke(composer2, num.intValue());
-                                                return Unit.INSTANCE;
-                                            }
-
-                                            public final void invoke(Composer composer2, int i13) {
-                                                ComposerKt.sourceInformation(composer2, "C264@12529L13:SegmentedButton.kt#uh7d8r");
-                                                if (!composer2.shouldExecute((i13 & 3) != 2, i13 & 1)) {
-                                                    composer2.skipToGroupEnd();
-                                                    return;
-                                                }
-                                                if (ComposerKt.isTraceInProgress()) {
-                                                    ComposerKt.traceEventStart(-1867102712, i13, -1, "androidx.compose.material3.SegmentedButton.<anonymous> (SegmentedButton.kt:264)");
-                                                }
-                                                SegmentedButtonDefaults.INSTANCE.Icon(z, null, null, composer2, 3072, 6);
-                                                if (ComposerKt.isTraceInProgress()) {
-                                                    ComposerKt.traceEventEnd();
-                                                }
-                                            }
-                                        }, startRestartGroup, 54);
-                                        modifier3 = companion;
-                                        i11 = i4;
-                                    } else {
-                                        modifier3 = companion;
-                                        mutableInteractionSource2 = mutableInteractionSource3;
-                                        i11 = i4;
-                                        segmentedButtonColors4 = segmentedButtonColors3;
-                                        composableLambda = function2;
-                                    }
-                                }
-                                BorderStroke borderStroke4 = borderStroke2;
-                                boolean z5 = z3;
-                                startRestartGroup.endDefaults();
-                                if (ComposerKt.isTraceInProgress()) {
-                                    ComposerKt.traceEventStart(2065856961, i11, i10, "androidx.compose.material3.SegmentedButton (SegmentedButton.kt:266)");
-                                }
-                                SegmentedButton(multiChoiceSegmentedButtonRowScope, z, obj, shape, modifier3, z5, segmentedButtonColors4, borderStroke4, SegmentedButtonDefaults.INSTANCE.getContentPadding(), mutableInteractionSource2, composableLambda, function22, startRestartGroup, ((i11 << 3) & C.ENCODING_PCM_DOUBLE) | (i11 & 14) | 100663296 | (i11 & 112) | (i11 & 896) | (i11 & 7168) | (57344 & i11) | (458752 & i11) | (3670016 & i11) | (29360128 & i11), ((i11 >> 27) & 14) | ((i10 << 3) & 112), 0);
-                                if (ComposerKt.isTraceInProgress()) {
-                                    ComposerKt.traceEventEnd();
-                                }
-                                borderStroke3 = borderStroke4;
-                                segmentedButtonColors2 = segmentedButtonColors4;
-                                z4 = z5;
-                                modifier2 = modifier3;
-                            } else {
-                                startRestartGroup.skipToGroupEnd();
-                                composableLambda = function2;
-                                borderStroke3 = borderStroke2;
-                                mutableInteractionSource2 = obj4;
-                                modifier2 = obj2;
-                                z4 = z3;
-                                segmentedButtonColors2 = obj3;
-                            }
-                            endRestartGroup = startRestartGroup.endRestartGroup();
-                            if (endRestartGroup == null) {
-                                endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.material3.SegmentedButtonKt$$ExternalSyntheticLambda8
-                                    @Override // kotlin.jvm.functions.Function2
-                                    public final Object invoke(Object obj5, Object obj6) {
-                                        return SegmentedButtonKt.SegmentedButton$lambda$6(MultiChoiceSegmentedButtonRowScope.this, z, function1, shape, modifier2, z4, segmentedButtonColors2, borderStroke3, mutableInteractionSource2, composableLambda, function22, i, i2, i3, (Composer) obj5, ((Integer) obj6).intValue());
-                                    }
-                                });
-                                return;
-                            }
-                            return;
-                        }
-                        i9 = i8;
-                        if ((i3 & 512) == 0) {
-                        }
-                        if (!startRestartGroup.shouldExecute((i4 & 306783379) == 306783378 || (i10 & 3) != 2, i4 & 1)) {
-                        }
-                        endRestartGroup = startRestartGroup.endRestartGroup();
-                        if (endRestartGroup == null) {
-                        }
-                    }
-                    z3 = z2;
-                    if ((1572864 & i) == 0) {
-                    }
-                    if ((i & 12582912) == 0) {
-                    }
-                    i7 = i3 & 128;
-                    if (i7 != 0) {
-                    }
-                    i8 = i3 & 256;
-                    if (i8 != 0) {
-                    }
-                    i9 = i8;
-                    if ((i3 & 512) == 0) {
-                    }
-                    if (!startRestartGroup.shouldExecute((i4 & 306783379) == 306783378 || (i10 & 3) != 2, i4 & 1)) {
-                    }
-                    endRestartGroup = startRestartGroup.endRestartGroup();
-                    if (endRestartGroup == null) {
-                    }
-                }
-                obj2 = modifier;
-                i6 = i3 & 16;
-                if (i6 == 0) {
-                }
-                z3 = z2;
-                if ((1572864 & i) == 0) {
-                }
-                if ((i & 12582912) == 0) {
-                }
-                i7 = i3 & 128;
-                if (i7 != 0) {
-                }
-                i8 = i3 & 256;
-                if (i8 != 0) {
-                }
-                i9 = i8;
-                if ((i3 & 512) == 0) {
-                }
-                if (!startRestartGroup.shouldExecute((i4 & 306783379) == 306783378 || (i10 & 3) != 2, i4 & 1)) {
-                }
-                endRestartGroup = startRestartGroup.endRestartGroup();
-                if (endRestartGroup == null) {
-                }
-            }
-            i5 = i3 & 8;
-            if (i5 != 0) {
-            }
-            obj2 = modifier;
-            i6 = i3 & 16;
-            if (i6 == 0) {
-            }
-            z3 = z2;
-            if ((1572864 & i) == 0) {
-            }
-            if ((i & 12582912) == 0) {
-            }
-            i7 = i3 & 128;
-            if (i7 != 0) {
-            }
-            i8 = i3 & 256;
-            if (i8 != 0) {
-            }
-            i9 = i8;
-            if ((i3 & 512) == 0) {
-            }
-            if (!startRestartGroup.shouldExecute((i4 & 306783379) == 306783378 || (i10 & 3) != 2, i4 & 1)) {
-            }
-            endRestartGroup = startRestartGroup.endRestartGroup();
-            if (endRestartGroup == null) {
-            }
-        }
-        obj = function1;
-        if ((i3 & 4) == 0) {
-        }
-        i5 = i3 & 8;
-        if (i5 != 0) {
-        }
-        obj2 = modifier;
-        i6 = i3 & 16;
-        if (i6 == 0) {
-        }
-        z3 = z2;
-        if ((1572864 & i) == 0) {
-        }
-        if ((i & 12582912) == 0) {
-        }
-        i7 = i3 & 128;
-        if (i7 != 0) {
-        }
-        i8 = i3 & 256;
-        if (i8 != 0) {
-        }
-        i9 = i8;
-        if ((i3 & 512) == 0) {
-        }
-        if (!startRestartGroup.shouldExecute((i4 & 306783379) == 306783378 || (i10 & 3) != 2, i4 & 1)) {
-        }
-        endRestartGroup = startRestartGroup.endRestartGroup();
-        if (endRestartGroup == null) {
-        }
+    public static final void SegmentedButton(final androidx.compose.material3.MultiChoiceSegmentedButtonRowScope r27, final boolean r28, final kotlin.jvm.functions.Function1 r29, final androidx.compose.ui.graphics.Shape r30, androidx.compose.ui.Modifier r31, boolean r32, androidx.compose.material3.SegmentedButtonColors r33, androidx.compose.foundation.BorderStroke r34, androidx.compose.foundation.interaction.MutableInteractionSource r35, kotlin.jvm.functions.Function2 r36, final kotlin.jvm.functions.Function2 r37, androidx.compose.runtime.Composer r38, final int r39, final int r40, final int r41) {
+        /*
+            Method dump skipped, instructions count: 640
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.material3.SegmentedButtonKt.SegmentedButton(androidx.compose.material3.MultiChoiceSegmentedButtonRowScope, boolean, kotlin.jvm.functions.Function1, androidx.compose.ui.graphics.Shape, androidx.compose.ui.Modifier, boolean, androidx.compose.material3.SegmentedButtonColors, androidx.compose.foundation.BorderStroke, androidx.compose.foundation.interaction.MutableInteractionSource, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, androidx.compose.runtime.Composer, int, int, int):void");
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:100:0x0117  */
-    /* JADX WARN: Removed duplicated region for block: B:101:0x011a  */
-    /* JADX WARN: Removed duplicated region for block: B:111:0x0138  */
-    /* JADX WARN: Removed duplicated region for block: B:112:0x013b  */
-    /* JADX WARN: Removed duplicated region for block: B:122:0x0162  */
-    /* JADX WARN: Removed duplicated region for block: B:129:0x0173  */
-    /* JADX WARN: Removed duplicated region for block: B:167:0x0257  */
-    /* JADX WARN: Removed duplicated region for block: B:170:0x0267  */
-    /* JADX WARN: Removed duplicated region for block: B:172:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:36:0x006a  */
-    /* JADX WARN: Removed duplicated region for block: B:37:0x006d  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x0086  */
-    /* JADX WARN: Removed duplicated region for block: B:48:0x0089  */
-    /* JADX WARN: Removed duplicated region for block: B:58:0x00a4  */
-    /* JADX WARN: Removed duplicated region for block: B:59:0x00a6  */
-    /* JADX WARN: Removed duplicated region for block: B:69:0x00bf  */
-    /* JADX WARN: Removed duplicated region for block: B:77:0x00d5  */
-    /* JADX WARN: Removed duplicated region for block: B:80:0x00dd  */
-    /* JADX WARN: Removed duplicated region for block: B:87:0x00f1  */
-    /* JADX WARN: Removed duplicated region for block: B:90:0x00f9  */
-    /* JADX WARN: Removed duplicated region for block: B:91:0x00fe  */
-    @Deprecated(level = DeprecationLevel.HIDDEN, message = "kept for binary compatibility")
+    @kotlin.Deprecated(level = kotlin.DeprecationLevel.HIDDEN, message = "kept for binary compatibility")
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final /* synthetic */ void SegmentedButton(final SingleChoiceSegmentedButtonRowScope singleChoiceSegmentedButtonRowScope, final boolean z, final Function0 function0, final Shape shape, Modifier modifier, boolean z2, SegmentedButtonColors segmentedButtonColors, BorderStroke borderStroke, MutableInteractionSource mutableInteractionSource, Function2 function2, final Function2 function22, Composer composer, final int i, final int i2, final int i3) {
-        int i4;
-        Object obj;
-        int i5;
-        Object obj2;
-        int i6;
-        boolean z3;
-        Object obj3;
-        BorderStroke borderStroke2;
-        int i7;
-        Object obj4;
-        int i8;
-        int i9;
-        int i10;
-        final ComposableLambda composableLambda;
-        final BorderStroke borderStroke3;
-        final MutableInteractionSource mutableInteractionSource2;
-        final Modifier modifier2;
-        final boolean z4;
-        final SegmentedButtonColors segmentedButtonColors2;
-        ScopeUpdateScope endRestartGroup;
-        SegmentedButtonColors segmentedButtonColors3;
-        Modifier modifier3;
-        int i11;
-        SegmentedButtonColors segmentedButtonColors4;
-        int i12;
-        Composer startRestartGroup = composer.startRestartGroup(1723786701);
-        ComposerKt.sourceInformation(startRestartGroup, "C(SegmentedButton)N(selected,onClick,shape,modifier,enabled,colors,border,interactionSource,icon,label)297@13618L363:SegmentedButton.kt#uh7d8r");
-        if ((Integer.MIN_VALUE & i3) != 0) {
-            i4 = i | 6;
-        } else if ((i & 6) == 0) {
-            i4 = (startRestartGroup.changed(singleChoiceSegmentedButtonRowScope) ? 4 : 2) | i;
-        } else {
-            i4 = i;
-        }
-        if ((i3 & 1) != 0) {
-            i4 |= 48;
-        } else if ((i & 48) == 0) {
-            i4 |= startRestartGroup.changed(z) ? 32 : 16;
-        }
-        if ((i3 & 2) != 0) {
-            i4 |= RendererCapabilities.DECODER_SUPPORT_MASK;
-        } else if ((i & RendererCapabilities.DECODER_SUPPORT_MASK) == 0) {
-            obj = function0;
-            i4 |= startRestartGroup.changedInstance(obj) ? 256 : 128;
-            if ((i3 & 4) == 0) {
-                i4 |= 3072;
-            } else if ((i & 3072) == 0) {
-                i4 |= startRestartGroup.changed(shape) ? 2048 : 1024;
-                i5 = i3 & 8;
-                if (i5 != 0) {
-                    i4 |= 24576;
-                } else if ((i & 24576) == 0) {
-                    obj2 = modifier;
-                    i4 |= startRestartGroup.changed(obj2) ? 16384 : 8192;
-                    i6 = i3 & 16;
-                    if (i6 == 0) {
-                        i4 |= ProfileVerifier.CompilationStatus.RESULT_CODE_ERROR_CANT_WRITE_PROFILE_VERIFICATION_RESULT_CACHE_FILE;
-                    } else if ((196608 & i) == 0) {
-                        z3 = z2;
-                        i4 |= startRestartGroup.changed(z3) ? 131072 : 65536;
-                        if ((1572864 & i) == 0) {
-                            if ((i3 & 32) == 0) {
-                                obj3 = segmentedButtonColors;
-                                if (startRestartGroup.changed(obj3)) {
-                                    i12 = 1048576;
-                                    i4 |= i12;
-                                }
-                            } else {
-                                obj3 = segmentedButtonColors;
-                            }
-                            i12 = 524288;
-                            i4 |= i12;
-                        } else {
-                            obj3 = segmentedButtonColors;
-                        }
-                        if ((i & 12582912) == 0) {
-                            borderStroke2 = borderStroke;
-                            i4 |= ((i3 & 64) == 0 && startRestartGroup.changed(borderStroke2)) ? 8388608 : 4194304;
-                        } else {
-                            borderStroke2 = borderStroke;
-                        }
-                        i7 = i3 & 128;
-                        if (i7 != 0) {
-                            i4 |= 100663296;
-                            obj4 = mutableInteractionSource;
-                        } else {
-                            obj4 = mutableInteractionSource;
-                            if ((i & 100663296) == 0) {
-                                i4 |= startRestartGroup.changed(obj4) ? 67108864 : GroupFlagsKt.HasAuxSlotFlag;
-                            }
-                        }
-                        i8 = i3 & 256;
-                        if (i8 != 0) {
-                            i4 |= 805306368;
-                        } else if ((i & 805306368) == 0) {
-                            i9 = i8;
-                            i4 |= startRestartGroup.changedInstance(function2) ? 536870912 : 268435456;
-                            if ((i3 & 512) == 0) {
-                                i10 = i2 | 6;
-                            } else if ((i2 & 6) == 0) {
-                                i10 = i2 | (startRestartGroup.changedInstance(function22) ? 4 : 2);
-                            } else {
-                                i10 = i2;
-                            }
-                            if (!startRestartGroup.shouldExecute((i4 & 306783379) == 306783378 || (i10 & 3) != 2, i4 & 1)) {
-                                startRestartGroup.startDefaults();
-                                ComposerKt.sourceInformation(startRestartGroup, "290@13317L8,294@13531L42");
-                                if ((i & 1) != 0 && !startRestartGroup.getDefaultsInvalid()) {
-                                    startRestartGroup.skipToGroupEnd();
-                                    if ((i3 & 32) != 0) {
-                                        i4 &= -3670017;
-                                    }
-                                    if ((i3 & 64) != 0) {
-                                        i4 &= -29360129;
-                                    }
-                                    composableLambda = function2;
-                                    mutableInteractionSource2 = obj4;
-                                    i11 = i4;
-                                    modifier3 = obj2;
-                                    segmentedButtonColors4 = obj3;
-                                } else {
-                                    Modifier.Companion companion = i5 != 0 ? Modifier.Companion : obj2;
-                                    if (i6 != 0) {
-                                        z3 = true;
-                                    }
-                                    if ((i3 & 32) != 0) {
-                                        segmentedButtonColors3 = SegmentedButtonDefaults.INSTANCE.colors(startRestartGroup, 6);
-                                        i4 &= -3670017;
-                                    } else {
-                                        segmentedButtonColors3 = obj3;
-                                    }
-                                    if ((i3 & 64) != 0) {
-                                        borderStroke2 = SegmentedButtonDefaults.m2902borderStrokel07J4OM$default(SegmentedButtonDefaults.INSTANCE, segmentedButtonColors3.m2886borderColorWaAFU9c$material3(z3, z), 0.0f, 2, null);
-                                        i4 = (-29360129) & i4;
-                                    }
-                                    MutableInteractionSource mutableInteractionSource3 = i7 != 0 ? null : obj4;
-                                    if (i9 != 0) {
-                                        mutableInteractionSource2 = mutableInteractionSource3;
-                                        segmentedButtonColors4 = segmentedButtonColors3;
-                                        composableLambda = ComposableLambdaKt.rememberComposableLambda(61121126, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.SegmentedButtonKt$SegmentedButton$10
-                                            @Override // kotlin.jvm.functions.Function2
-                                            public /* bridge */ /* synthetic */ Unit invoke(Composer composer2, Integer num) {
-                                                invoke(composer2, num.intValue());
-                                                return Unit.INSTANCE;
-                                            }
-
-                                            public final void invoke(Composer composer2, int i13) {
-                                                ComposerKt.sourceInformation(composer2, "C294@13557L14:SegmentedButton.kt#uh7d8r");
-                                                if (!composer2.shouldExecute((i13 & 3) != 2, i13 & 1)) {
-                                                    composer2.skipToGroupEnd();
-                                                    return;
-                                                }
-                                                if (ComposerKt.isTraceInProgress()) {
-                                                    ComposerKt.traceEventStart(61121126, i13, -1, "androidx.compose.material3.SegmentedButton.<anonymous> (SegmentedButton.kt:294)");
-                                                }
-                                                SegmentedButtonDefaults.INSTANCE.Icon(z, null, null, composer2, 3072, 6);
-                                                if (ComposerKt.isTraceInProgress()) {
-                                                    ComposerKt.traceEventEnd();
-                                                }
-                                            }
-                                        }, startRestartGroup, 54);
-                                        modifier3 = companion;
-                                        i11 = i4;
-                                    } else {
-                                        modifier3 = companion;
-                                        mutableInteractionSource2 = mutableInteractionSource3;
-                                        i11 = i4;
-                                        segmentedButtonColors4 = segmentedButtonColors3;
-                                        composableLambda = function2;
-                                    }
-                                }
-                                BorderStroke borderStroke4 = borderStroke2;
-                                boolean z5 = z3;
-                                startRestartGroup.endDefaults();
-                                if (ComposerKt.isTraceInProgress()) {
-                                    ComposerKt.traceEventStart(1723786701, i11, i10, "androidx.compose.material3.SegmentedButton (SegmentedButton.kt:296)");
-                                }
-                                SegmentedButton(singleChoiceSegmentedButtonRowScope, z, obj, shape, modifier3, z5, segmentedButtonColors4, borderStroke4, SegmentedButtonDefaults.INSTANCE.getContentPadding(), mutableInteractionSource2, composableLambda, function22, startRestartGroup, ((i11 << 3) & C.ENCODING_PCM_DOUBLE) | (i11 & 14) | 100663296 | (i11 & 112) | (i11 & 896) | (i11 & 7168) | (57344 & i11) | (458752 & i11) | (3670016 & i11) | (29360128 & i11), ((i11 >> 27) & 14) | ((i10 << 3) & 112), 0);
-                                if (ComposerKt.isTraceInProgress()) {
-                                    ComposerKt.traceEventEnd();
-                                }
-                                borderStroke3 = borderStroke4;
-                                segmentedButtonColors2 = segmentedButtonColors4;
-                                z4 = z5;
-                                modifier2 = modifier3;
-                            } else {
-                                startRestartGroup.skipToGroupEnd();
-                                composableLambda = function2;
-                                borderStroke3 = borderStroke2;
-                                mutableInteractionSource2 = obj4;
-                                modifier2 = obj2;
-                                z4 = z3;
-                                segmentedButtonColors2 = obj3;
-                            }
-                            endRestartGroup = startRestartGroup.endRestartGroup();
-                            if (endRestartGroup == null) {
-                                endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.material3.SegmentedButtonKt$$ExternalSyntheticLambda2
-                                    @Override // kotlin.jvm.functions.Function2
-                                    public final Object invoke(Object obj5, Object obj6) {
-                                        return SegmentedButtonKt.SegmentedButton$lambda$7(SingleChoiceSegmentedButtonRowScope.this, z, function0, shape, modifier2, z4, segmentedButtonColors2, borderStroke3, mutableInteractionSource2, composableLambda, function22, i, i2, i3, (Composer) obj5, ((Integer) obj6).intValue());
-                                    }
-                                });
-                                return;
-                            }
-                            return;
-                        }
-                        i9 = i8;
-                        if ((i3 & 512) == 0) {
-                        }
-                        if (!startRestartGroup.shouldExecute((i4 & 306783379) == 306783378 || (i10 & 3) != 2, i4 & 1)) {
-                        }
-                        endRestartGroup = startRestartGroup.endRestartGroup();
-                        if (endRestartGroup == null) {
-                        }
-                    }
-                    z3 = z2;
-                    if ((1572864 & i) == 0) {
-                    }
-                    if ((i & 12582912) == 0) {
-                    }
-                    i7 = i3 & 128;
-                    if (i7 != 0) {
-                    }
-                    i8 = i3 & 256;
-                    if (i8 != 0) {
-                    }
-                    i9 = i8;
-                    if ((i3 & 512) == 0) {
-                    }
-                    if (!startRestartGroup.shouldExecute((i4 & 306783379) == 306783378 || (i10 & 3) != 2, i4 & 1)) {
-                    }
-                    endRestartGroup = startRestartGroup.endRestartGroup();
-                    if (endRestartGroup == null) {
-                    }
-                }
-                obj2 = modifier;
-                i6 = i3 & 16;
-                if (i6 == 0) {
-                }
-                z3 = z2;
-                if ((1572864 & i) == 0) {
-                }
-                if ((i & 12582912) == 0) {
-                }
-                i7 = i3 & 128;
-                if (i7 != 0) {
-                }
-                i8 = i3 & 256;
-                if (i8 != 0) {
-                }
-                i9 = i8;
-                if ((i3 & 512) == 0) {
-                }
-                if (!startRestartGroup.shouldExecute((i4 & 306783379) == 306783378 || (i10 & 3) != 2, i4 & 1)) {
-                }
-                endRestartGroup = startRestartGroup.endRestartGroup();
-                if (endRestartGroup == null) {
-                }
-            }
-            i5 = i3 & 8;
-            if (i5 != 0) {
-            }
-            obj2 = modifier;
-            i6 = i3 & 16;
-            if (i6 == 0) {
-            }
-            z3 = z2;
-            if ((1572864 & i) == 0) {
-            }
-            if ((i & 12582912) == 0) {
-            }
-            i7 = i3 & 128;
-            if (i7 != 0) {
-            }
-            i8 = i3 & 256;
-            if (i8 != 0) {
-            }
-            i9 = i8;
-            if ((i3 & 512) == 0) {
-            }
-            if (!startRestartGroup.shouldExecute((i4 & 306783379) == 306783378 || (i10 & 3) != 2, i4 & 1)) {
-            }
-            endRestartGroup = startRestartGroup.endRestartGroup();
-            if (endRestartGroup == null) {
-            }
-        }
-        obj = function0;
-        if ((i3 & 4) == 0) {
-        }
-        i5 = i3 & 8;
-        if (i5 != 0) {
-        }
-        obj2 = modifier;
-        i6 = i3 & 16;
-        if (i6 == 0) {
-        }
-        z3 = z2;
-        if ((1572864 & i) == 0) {
-        }
-        if ((i & 12582912) == 0) {
-        }
-        i7 = i3 & 128;
-        if (i7 != 0) {
-        }
-        i8 = i3 & 256;
-        if (i8 != 0) {
-        }
-        i9 = i8;
-        if ((i3 & 512) == 0) {
-        }
-        if (!startRestartGroup.shouldExecute((i4 & 306783379) == 306783378 || (i10 & 3) != 2, i4 & 1)) {
-        }
-        endRestartGroup = startRestartGroup.endRestartGroup();
-        if (endRestartGroup == null) {
-        }
+    public static final void SegmentedButton(final androidx.compose.material3.SingleChoiceSegmentedButtonRowScope r27, final boolean r28, final kotlin.jvm.functions.Function0 r29, final androidx.compose.ui.graphics.Shape r30, androidx.compose.ui.Modifier r31, boolean r32, androidx.compose.material3.SegmentedButtonColors r33, androidx.compose.foundation.BorderStroke r34, androidx.compose.foundation.interaction.MutableInteractionSource r35, kotlin.jvm.functions.Function2 r36, final kotlin.jvm.functions.Function2 r37, androidx.compose.runtime.Composer r38, final int r39, final int r40, final int r41) {
+        /*
+            Method dump skipped, instructions count: 640
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.material3.SegmentedButtonKt.SegmentedButton(androidx.compose.material3.SingleChoiceSegmentedButtonRowScope, boolean, kotlin.jvm.functions.Function0, androidx.compose.ui.graphics.Shape, androidx.compose.ui.Modifier, boolean, androidx.compose.material3.SegmentedButtonColors, androidx.compose.foundation.BorderStroke, androidx.compose.foundation.interaction.MutableInteractionSource, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, androidx.compose.runtime.Composer, int, int, int):void");
     }
 
-    /* renamed from: SingleChoiceSegmentedButtonRow-uFdPcIQ  reason: not valid java name */
     public static final void m2908SingleChoiceSegmentedButtonRowuFdPcIQ(Modifier modifier, float f, final Function3<? super SingleChoiceSegmentedButtonRowScope, ? super Composer, ? super Integer, Unit> function3, Composer composer, final int i, final int i2) {
         int i3;
         Composer startRestartGroup = composer.startRestartGroup(2041406825);
@@ -1820,8 +246,8 @@ public final class SegmentedButtonKt {
         final float f2 = f;
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.material3.SegmentedButtonKt$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return SegmentedButtonKt.SingleChoiceSegmentedButtonRow_uFdPcIQ$lambda$10(Modifier.this, f2, function3, i, i2, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -1829,7 +255,6 @@ public final class SegmentedButtonKt {
         }
     }
 
-    /* renamed from: MultiChoiceSegmentedButtonRow-uFdPcIQ  reason: not valid java name */
     public static final void m2907MultiChoiceSegmentedButtonRowuFdPcIQ(Modifier modifier, float f, final Function3<? super MultiChoiceSegmentedButtonRowScope, ? super Composer, ? super Integer, Unit> function3, Composer composer, final int i, final int i2) {
         int i3;
         Composer startRestartGroup = composer.startRestartGroup(1844783038);
@@ -1918,8 +343,8 @@ public final class SegmentedButtonKt {
         final float f2 = f;
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.material3.SegmentedButtonKt$$ExternalSyntheticLambda3
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return SegmentedButtonKt.MultiChoiceSegmentedButtonRow_uFdPcIQ$lambda$13(Modifier.this, f2, function3, i, i2, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -1927,7 +352,6 @@ public final class SegmentedButtonKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void SegmentedButtonContent(final Function2<? super Composer, ? super Integer, Unit> function2, final Function2<? super Composer, ? super Integer, Unit> function22, final PaddingValues paddingValues, Composer composer, final int i) {
         int i2;
         Composer startRestartGroup = composer.startRestartGroup(-1069265073);
@@ -1982,9 +406,9 @@ public final class SegmentedButtonKt {
             ComposerKt.sourceInformationMarkerStart(startRestartGroup, 314731321, "C388@17149L5,390@17293L12,391@17343L386,391@17314L415:SegmentedButton.kt#uh7d8r");
             TextStyle value = TypographyKt.getValue(OutlinedSegmentedButtonTokens.INSTANCE.getLabelTextFont(), startRestartGroup, 6);
             final FiniteAnimationSpec value2 = MotionSchemeKt.value(MotionSchemeKeyTokens.FastSpatial, startRestartGroup, 6);
-            TextKt.ProvideTextStyle(value, ComposableLambdaKt.rememberComposableLambda(-1372614088, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.SegmentedButtonKt$SegmentedButtonContent$1$1
-                @Override // kotlin.jvm.functions.Function2
-                public /* bridge */ /* synthetic */ Unit invoke(Composer composer2, Integer num) {
+            TextKt.ProvideTextStyle(value, ComposableLambdaKt.rememberComposableLambda(-1372614088, true, new Function2<Composer, Integer, Unit>() {
+                @Override
+                public Unit invoke(Composer composer2, Integer num) {
                     invoke(composer2, num.intValue());
                     return Unit.INSTANCE;
                 }
@@ -2075,8 +499,8 @@ public final class SegmentedButtonKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.material3.SegmentedButtonKt$$ExternalSyntheticLambda9
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return SegmentedButtonKt.SegmentedButtonContent$lambda$15(Function2.this, function22, paddingValues, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -2115,27 +539,25 @@ public final class SegmentedButtonKt {
     }
 
     private static final Modifier interactionZIndex(Modifier modifier, final boolean z, final State<Integer> state) {
-        return LayoutModifierKt.layout(modifier, new Function3() { // from class: androidx.compose.material3.SegmentedButtonKt$$ExternalSyntheticLambda6
-            @Override // kotlin.jvm.functions.Function3
+        return LayoutModifierKt.layout(modifier, new Function3() {
+            @Override
             public final Object invoke(Object obj, Object obj2, Object obj3) {
                 return SegmentedButtonKt.interactionZIndex$lambda$19(State.this, z, (MeasureScope) obj, (Measurable) obj2, (Constraints) obj3);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final MeasureResult interactionZIndex$lambda$19(final State state, final boolean z, MeasureScope measureScope, Measurable measurable, Constraints constraints) {
+    static final MeasureResult interactionZIndex$lambda$19(final State state, final boolean z, MeasureScope measureScope, Measurable measurable, Constraints constraints) {
         final Placeable mo6818measureBRTryo0 = measurable.mo6818measureBRTryo0(constraints.m8119unboximpl());
-        return MeasureScope.layout$default(measureScope, mo6818measureBRTryo0.getWidth(), mo6818measureBRTryo0.getHeight(), null, new Function1() { // from class: androidx.compose.material3.SegmentedButtonKt$$ExternalSyntheticLambda7
-            @Override // kotlin.jvm.functions.Function1
+        return MeasureScope.layout$default(measureScope, mo6818measureBRTryo0.getWidth(), mo6818measureBRTryo0.getHeight(), null, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return SegmentedButtonKt.interactionZIndex$lambda$19$lambda$18(State.this, z, mo6818measureBRTryo0, (Placeable.PlacementScope) obj);
             }
         }, 4, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit interactionZIndex$lambda$19$lambda$18(State state, boolean z, Placeable placeable, Placeable.PlacementScope placementScope) {
+    static final Unit interactionZIndex$lambda$19$lambda$18(State state, boolean z, Placeable placeable, Placeable.PlacementScope placementScope) {
         placementScope.place(placeable, 0, 0, ((Number) state.getValue()).floatValue() + (z ? CheckedZIndexFactor : 0.0f));
         return Unit.INSTANCE;
     }

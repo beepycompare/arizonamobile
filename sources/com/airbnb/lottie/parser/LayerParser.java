@@ -20,7 +20,6 @@ import com.airbnb.lottie.value.Keyframe;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
-/* loaded from: classes3.dex */
 public class LayerParser {
     private static final JsonReader.Options NAMES = JsonReader.Options.of("nm", "ind", "refId", "ty", "parent", "sw", "sh", "sc", "ks", TtmlNode.TAG_TT, "masksProperties", "shapes", "t", "ef", "sr", CmcdConfiguration.KEY_STREAM_TYPE, "w", CmcdData.STREAMING_FORMAT_HLS, "ip", "op", "tm", "cl", "hd", "ao", "bm");
     private static final JsonReader.Options TEXT_NAMES = JsonReader.Options.of("d", CmcdData.OBJECT_TYPE_AUDIO_ONLY);
@@ -318,11 +317,8 @@ public class LayerParser {
         return new Layer(arrayList, lottieComposition, str, j, layerType, j2, str3, arrayList3, animatableTransform, i, i2, i3, f6, f11, f9, f10, animatableTextFrame, animatableTextProperties, arrayList8, matteType2, animatableFloatValue, z4, blurEffect, dropShadowEffect, lBlendMode2);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: com.airbnb.lottie.parser.LayerParser$1  reason: invalid class name */
-    /* loaded from: classes3.dex */
-    public static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$airbnb$lottie$model$layer$Layer$MatteType;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$airbnb$lottie$model$layer$Layer$MatteType;
 
         static {
             int[] iArr = new int[Layer.MatteType.values().length];

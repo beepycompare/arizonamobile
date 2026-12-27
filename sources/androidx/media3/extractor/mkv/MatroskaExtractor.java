@@ -2,7 +2,6 @@ package androidx.media3.extractor.mkv;
 
 import android.util.Pair;
 import android.util.SparseArray;
-import androidx.collection.SieveCacheKt;
 import androidx.media3.common.C;
 import androidx.media3.common.ColorInfo;
 import androidx.media3.common.DataReader;
@@ -58,7 +57,6 @@ import java.util.Objects;
 import java.util.UUID;
 import org.checkerframework.checker.nullness.qual.EnsuresNonNull;
 import org.checkerframework.checker.nullness.qual.RequiresNonNull;
-/* loaded from: classes3.dex */
 public class MatroskaExtractor implements Extractor {
     private static final int BLOCK_ADDITIONAL_ID_VP9_ITU_T_35 = 4;
     private static final int BLOCK_ADD_ID_TYPE_DVCC = 1685480259;
@@ -290,8 +288,8 @@ public class MatroskaExtractor implements Extractor {
     private final VarintReader varintReader;
     private final ParsableByteArray vorbisNumPageSamples;
     @Deprecated
-    public static final ExtractorsFactory FACTORY = new ExtractorsFactory() { // from class: androidx.media3.extractor.mkv.MatroskaExtractor$$ExternalSyntheticLambda1
-        @Override // androidx.media3.extractor.ExtractorsFactory
+    public static final ExtractorsFactory FACTORY = new ExtractorsFactory() {
+        @Override
         public final Extractor[] createExtractors() {
             return MatroskaExtractor.lambda$static$1();
         }
@@ -305,111 +303,110 @@ public class MatroskaExtractor implements Extractor {
     @Target({ElementType.TYPE_USE})
     @Documented
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes3.dex */
     public @interface Flags {
     }
 
     protected int getElementType(int i) {
         switch (i) {
-            case ID_TRACK_TYPE /* 131 */:
+            case ID_TRACK_TYPE:
             case 136:
-            case ID_BLOCK_DURATION /* 155 */:
-            case ID_CHANNELS /* 159 */:
-            case ID_PIXEL_WIDTH /* 176 */:
-            case ID_CUE_TIME /* 179 */:
-            case ID_PIXEL_HEIGHT /* 186 */:
-            case ID_TRACK_NUMBER /* 215 */:
-            case ID_TIME_CODE /* 231 */:
-            case ID_BLOCK_ADD_ID /* 238 */:
+            case ID_BLOCK_DURATION:
+            case ID_CHANNELS:
+            case ID_PIXEL_WIDTH:
+            case ID_CUE_TIME:
+            case ID_PIXEL_HEIGHT:
+            case ID_TRACK_NUMBER:
+            case ID_TIME_CODE:
+            case ID_BLOCK_ADD_ID:
             case 240:
-            case ID_CUE_CLUSTER_POSITION /* 241 */:
-            case ID_CUE_TRACK /* 247 */:
-            case ID_REFERENCE_BLOCK /* 251 */:
-            case ID_BLOCK_ADD_ID_TYPE /* 16871 */:
-            case ID_CONTENT_COMPRESSION_ALGORITHM /* 16980 */:
-            case ID_DOC_TYPE_READ_VERSION /* 17029 */:
-            case ID_EBML_READ_VERSION /* 17143 */:
-            case ID_CONTENT_ENCRYPTION_ALGORITHM /* 18401 */:
-            case ID_CONTENT_ENCRYPTION_AES_SETTINGS_CIPHER_MODE /* 18408 */:
-            case ID_CONTENT_ENCODING_ORDER /* 20529 */:
-            case ID_CONTENT_ENCODING_SCOPE /* 20530 */:
-            case ID_SEEK_POSITION /* 21420 */:
-            case ID_STEREO_MODE /* 21432 */:
-            case ID_DISPLAY_WIDTH /* 21680 */:
-            case ID_DISPLAY_UNIT /* 21682 */:
-            case ID_DISPLAY_HEIGHT /* 21690 */:
-            case ID_FLAG_FORCED /* 21930 */:
-            case ID_COLOUR_BITS_PER_CHANNEL /* 21938 */:
-            case ID_COLOUR_RANGE /* 21945 */:
-            case ID_COLOUR_TRANSFER /* 21946 */:
-            case ID_COLOUR_PRIMARIES /* 21947 */:
-            case ID_MAX_CLL /* 21948 */:
-            case ID_MAX_FALL /* 21949 */:
-            case ID_MAX_BLOCK_ADDITION_ID /* 21998 */:
-            case ID_CODEC_DELAY /* 22186 */:
-            case ID_SEEK_PRE_ROLL /* 22203 */:
-            case ID_AUDIO_BIT_DEPTH /* 25188 */:
-            case ID_DISCARD_PADDING /* 30114 */:
-            case ID_PROJECTION_TYPE /* 30321 */:
-            case ID_DEFAULT_DURATION /* 2352003 */:
-            case ID_TIMECODE_SCALE /* 2807729 */:
+            case ID_CUE_CLUSTER_POSITION:
+            case ID_CUE_TRACK:
+            case ID_REFERENCE_BLOCK:
+            case ID_BLOCK_ADD_ID_TYPE:
+            case ID_CONTENT_COMPRESSION_ALGORITHM:
+            case ID_DOC_TYPE_READ_VERSION:
+            case ID_EBML_READ_VERSION:
+            case ID_CONTENT_ENCRYPTION_ALGORITHM:
+            case ID_CONTENT_ENCRYPTION_AES_SETTINGS_CIPHER_MODE:
+            case ID_CONTENT_ENCODING_ORDER:
+            case ID_CONTENT_ENCODING_SCOPE:
+            case ID_SEEK_POSITION:
+            case ID_STEREO_MODE:
+            case ID_DISPLAY_WIDTH:
+            case ID_DISPLAY_UNIT:
+            case ID_DISPLAY_HEIGHT:
+            case ID_FLAG_FORCED:
+            case ID_COLOUR_BITS_PER_CHANNEL:
+            case ID_COLOUR_RANGE:
+            case ID_COLOUR_TRANSFER:
+            case ID_COLOUR_PRIMARIES:
+            case ID_MAX_CLL:
+            case ID_MAX_FALL:
+            case ID_MAX_BLOCK_ADDITION_ID:
+            case ID_CODEC_DELAY:
+            case ID_SEEK_PRE_ROLL:
+            case ID_AUDIO_BIT_DEPTH:
+            case ID_DISCARD_PADDING:
+            case ID_PROJECTION_TYPE:
+            case ID_DEFAULT_DURATION:
+            case ID_TIMECODE_SCALE:
                 return 2;
             case 134:
             case 17026:
-            case ID_NAME /* 21358 */:
-            case ID_LANGUAGE /* 2274716 */:
+            case ID_NAME:
+            case ID_LANGUAGE:
                 return 3;
             case 160:
-            case ID_BLOCK_MORE /* 166 */:
-            case ID_TRACK_ENTRY /* 174 */:
-            case ID_CUE_TRACK_POSITIONS /* 183 */:
-            case ID_CUE_POINT /* 187 */:
+            case ID_BLOCK_MORE:
+            case ID_TRACK_ENTRY:
+            case ID_CUE_TRACK_POSITIONS:
+            case ID_CUE_POINT:
             case 224:
-            case ID_AUDIO /* 225 */:
-            case ID_BLOCK_ADDITION_MAPPING /* 16868 */:
-            case ID_CONTENT_ENCRYPTION_AES_SETTINGS /* 18407 */:
-            case ID_SEEK /* 19899 */:
-            case ID_CONTENT_COMPRESSION /* 20532 */:
-            case ID_CONTENT_ENCRYPTION /* 20533 */:
-            case ID_COLOUR /* 21936 */:
-            case ID_MASTERING_METADATA /* 21968 */:
-            case ID_CONTENT_ENCODING /* 25152 */:
-            case ID_CONTENT_ENCODINGS /* 28032 */:
-            case ID_BLOCK_ADDITIONS /* 30113 */:
-            case ID_PROJECTION /* 30320 */:
-            case ID_SEEK_HEAD /* 290298740 */:
+            case ID_AUDIO:
+            case ID_BLOCK_ADDITION_MAPPING:
+            case ID_CONTENT_ENCRYPTION_AES_SETTINGS:
+            case ID_SEEK:
+            case ID_CONTENT_COMPRESSION:
+            case ID_CONTENT_ENCRYPTION:
+            case ID_COLOUR:
+            case ID_MASTERING_METADATA:
+            case ID_CONTENT_ENCODING:
+            case ID_CONTENT_ENCODINGS:
+            case ID_BLOCK_ADDITIONS:
+            case ID_PROJECTION:
+            case ID_SEEK_HEAD:
             case 357149030:
-            case ID_TRACKS /* 374648427 */:
-            case ID_SEGMENT /* 408125543 */:
-            case ID_EBML /* 440786851 */:
-            case ID_CUES /* 475249515 */:
-            case ID_CLUSTER /* 524531317 */:
+            case ID_TRACKS:
+            case ID_SEGMENT:
+            case ID_EBML:
+            case ID_CUES:
+            case ID_CLUSTER:
                 return 1;
-            case ID_BLOCK /* 161 */:
-            case ID_SIMPLE_BLOCK /* 163 */:
-            case ID_BLOCK_ADDITIONAL /* 165 */:
-            case ID_BLOCK_ADD_ID_EXTRA_DATA /* 16877 */:
-            case ID_CONTENT_COMPRESSION_SETTINGS /* 16981 */:
-            case ID_CONTENT_ENCRYPTION_KEY_ID /* 18402 */:
-            case ID_SEEK_ID /* 21419 */:
-            case ID_CODEC_PRIVATE /* 25506 */:
-            case ID_PROJECTION_PRIVATE /* 30322 */:
+            case ID_BLOCK:
+            case ID_SIMPLE_BLOCK:
+            case ID_BLOCK_ADDITIONAL:
+            case ID_BLOCK_ADD_ID_EXTRA_DATA:
+            case ID_CONTENT_COMPRESSION_SETTINGS:
+            case ID_CONTENT_ENCRYPTION_KEY_ID:
+            case ID_SEEK_ID:
+            case ID_CODEC_PRIVATE:
+            case ID_PROJECTION_PRIVATE:
                 return 4;
-            case ID_SAMPLING_FREQUENCY /* 181 */:
-            case ID_DURATION /* 17545 */:
-            case ID_PRIMARY_R_CHROMATICITY_X /* 21969 */:
-            case ID_PRIMARY_R_CHROMATICITY_Y /* 21970 */:
-            case ID_PRIMARY_G_CHROMATICITY_X /* 21971 */:
-            case ID_PRIMARY_G_CHROMATICITY_Y /* 21972 */:
-            case ID_PRIMARY_B_CHROMATICITY_X /* 21973 */:
-            case ID_PRIMARY_B_CHROMATICITY_Y /* 21974 */:
-            case ID_WHITE_POINT_CHROMATICITY_X /* 21975 */:
-            case ID_WHITE_POINT_CHROMATICITY_Y /* 21976 */:
-            case ID_LUMNINANCE_MAX /* 21977 */:
-            case ID_LUMNINANCE_MIN /* 21978 */:
-            case ID_PROJECTION_POSE_YAW /* 30323 */:
-            case ID_PROJECTION_POSE_PITCH /* 30324 */:
-            case ID_PROJECTION_POSE_ROLL /* 30325 */:
+            case ID_SAMPLING_FREQUENCY:
+            case ID_DURATION:
+            case ID_PRIMARY_R_CHROMATICITY_X:
+            case ID_PRIMARY_R_CHROMATICITY_Y:
+            case ID_PRIMARY_G_CHROMATICITY_X:
+            case ID_PRIMARY_G_CHROMATICITY_Y:
+            case ID_PRIMARY_B_CHROMATICITY_X:
+            case ID_PRIMARY_B_CHROMATICITY_Y:
+            case ID_WHITE_POINT_CHROMATICITY_X:
+            case ID_WHITE_POINT_CHROMATICITY_Y:
+            case ID_LUMNINANCE_MAX:
+            case ID_LUMNINANCE_MIN:
+            case ID_PROJECTION_POSE_YAW:
+            case ID_PROJECTION_POSE_PITCH:
+            case ID_PROJECTION_POSE_ROLL:
                 return 5;
             default:
                 return 0;
@@ -420,18 +417,17 @@ public class MatroskaExtractor implements Extractor {
         return i == 357149030 || i == ID_CLUSTER || i == ID_CUES || i == ID_TRACKS;
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public final void release() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ Extractor[] lambda$newFactory$0(SubtitleParser.Factory factory) {
+    static Extractor[] lambda$newFactory$0(SubtitleParser.Factory factory) {
         return new Extractor[]{new MatroskaExtractor(factory)};
     }
 
     public static ExtractorsFactory newFactory(final SubtitleParser.Factory factory) {
-        return new ExtractorsFactory() { // from class: androidx.media3.extractor.mkv.MatroskaExtractor$$ExternalSyntheticLambda0
-            @Override // androidx.media3.extractor.ExtractorsFactory
+        return new ExtractorsFactory() {
+            @Override
             public final Extractor[] createExtractors() {
                 return MatroskaExtractor.lambda$newFactory$0(SubtitleParser.Factory.this);
             }
@@ -447,8 +443,7 @@ public class MatroskaExtractor implements Extractor {
         TRACK_NAME_TO_ROTATION_DEGREES = Collections.unmodifiableMap(hashMap);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ Extractor[] lambda$static$1() {
+    static Extractor[] lambda$static$1() {
         return new Extractor[]{new MatroskaExtractor(SubtitleParser.Factory.UNSUPPORTED, 2)};
     }
 
@@ -505,12 +500,12 @@ public class MatroskaExtractor implements Extractor {
         this.pendingEndTracks = true;
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public final boolean sniff(ExtractorInput extractorInput) throws IOException {
         return new Sniffer().sniff(extractorInput);
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public final void init(ExtractorOutput extractorOutput) {
         if (this.parseSubtitlesDuringExtraction) {
             extractorOutput = new SubtitleTranscodingExtractorOutput(extractorOutput, this.subtitleParserFactory);
@@ -518,7 +513,7 @@ public class MatroskaExtractor implements Extractor {
         this.extractorOutput = extractorOutput;
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public void seek(long j, long j2) {
         this.clusterTimecodeUs = C.TIME_UNSET;
         this.blockState = 0;
@@ -538,7 +533,7 @@ public class MatroskaExtractor implements Extractor {
         }
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public final int read(ExtractorInput extractorInput, PositionHolder positionHolder) throws IOException {
         this.haveOutputSample = false;
         boolean z = true;
@@ -805,7 +800,7 @@ public class MatroskaExtractor implements Extractor {
             }
         } else {
             switch (i) {
-                case ID_TRACK_TYPE /* 131 */:
+                case ID_TRACK_TYPE:
                     int i2 = (int) j;
                     if (i2 == 1) {
                         getCurrentTrack(i).type = 2;
@@ -826,76 +821,76 @@ public class MatroskaExtractor implements Extractor {
                 case 136:
                     getCurrentTrack(i).flagDefault = j == 1;
                     return;
-                case ID_BLOCK_DURATION /* 155 */:
+                case ID_BLOCK_DURATION:
                     this.blockDurationUs = scaleTimecodeToUs(j);
                     return;
-                case ID_CHANNELS /* 159 */:
+                case ID_CHANNELS:
                     getCurrentTrack(i).channelCount = (int) j;
                     return;
-                case ID_PIXEL_WIDTH /* 176 */:
+                case ID_PIXEL_WIDTH:
                     getCurrentTrack(i).width = (int) j;
                     return;
-                case ID_CUE_TIME /* 179 */:
+                case ID_CUE_TIME:
                     if (this.sentSeekMap) {
                         return;
                     }
                     assertInCues(i);
                     this.currentCueTimeUs = scaleTimecodeToUs(j);
                     return;
-                case ID_PIXEL_HEIGHT /* 186 */:
+                case ID_PIXEL_HEIGHT:
                     getCurrentTrack(i).height = (int) j;
                     return;
-                case ID_TRACK_NUMBER /* 215 */:
+                case ID_TRACK_NUMBER:
                     getCurrentTrack(i).number = (int) j;
                     return;
-                case ID_TIME_CODE /* 231 */:
+                case ID_TIME_CODE:
                     this.clusterTimecodeUs = scaleTimecodeToUs(j);
                     return;
-                case ID_BLOCK_ADD_ID /* 238 */:
+                case ID_BLOCK_ADD_ID:
                     this.blockAdditionalId = (int) j;
                     return;
-                case ID_CUE_TRACK /* 247 */:
+                case ID_CUE_TRACK:
                     if (this.sentSeekMap) {
                         return;
                     }
                     assertInCues(i);
                     this.currentCueTrackNumber = (int) j;
                     return;
-                case ID_REFERENCE_BLOCK /* 251 */:
+                case ID_REFERENCE_BLOCK:
                     this.blockHasReferenceBlock = true;
                     return;
-                case ID_BLOCK_ADD_ID_TYPE /* 16871 */:
+                case ID_BLOCK_ADD_ID_TYPE:
                     getCurrentTrack(i).blockAddIdType = (int) j;
                     return;
-                case ID_CONTENT_COMPRESSION_ALGORITHM /* 16980 */:
+                case ID_CONTENT_COMPRESSION_ALGORITHM:
                     if (j != 3) {
                         throw ParserException.createForMalformedContainer("ContentCompAlgo " + j + " not supported", null);
                     }
                     return;
-                case ID_DOC_TYPE_READ_VERSION /* 17029 */:
+                case ID_DOC_TYPE_READ_VERSION:
                     if (j < 1 || j > 2) {
                         throw ParserException.createForMalformedContainer("DocTypeReadVersion " + j + " not supported", null);
                     }
                     return;
-                case ID_EBML_READ_VERSION /* 17143 */:
+                case ID_EBML_READ_VERSION:
                     if (j != 1) {
                         throw ParserException.createForMalformedContainer("EBMLReadVersion " + j + " not supported", null);
                     }
                     return;
-                case ID_CONTENT_ENCRYPTION_ALGORITHM /* 18401 */:
+                case ID_CONTENT_ENCRYPTION_ALGORITHM:
                     if (j != 5) {
                         throw ParserException.createForMalformedContainer("ContentEncAlgo " + j + " not supported", null);
                     }
                     return;
-                case ID_CONTENT_ENCRYPTION_AES_SETTINGS_CIPHER_MODE /* 18408 */:
+                case ID_CONTENT_ENCRYPTION_AES_SETTINGS_CIPHER_MODE:
                     if (j != 1) {
                         throw ParserException.createForMalformedContainer("AESSettingsCipherMode " + j + " not supported", null);
                     }
                     return;
-                case ID_SEEK_POSITION /* 21420 */:
+                case ID_SEEK_POSITION:
                     this.seekEntryPosition = j + this.segmentContentPosition;
                     return;
-                case ID_STEREO_MODE /* 21432 */:
+                case ID_STEREO_MODE:
                     int i3 = (int) j;
                     assertInTrackEntry(i);
                     if (i3 == 0) {
@@ -913,39 +908,39 @@ public class MatroskaExtractor implements Extractor {
                         this.currentTrack.stereoMode = 3;
                         return;
                     }
-                case ID_DISPLAY_WIDTH /* 21680 */:
+                case ID_DISPLAY_WIDTH:
                     getCurrentTrack(i).displayWidth = (int) j;
                     return;
-                case ID_DISPLAY_UNIT /* 21682 */:
+                case ID_DISPLAY_UNIT:
                     getCurrentTrack(i).displayUnit = (int) j;
                     return;
-                case ID_DISPLAY_HEIGHT /* 21690 */:
+                case ID_DISPLAY_HEIGHT:
                     getCurrentTrack(i).displayHeight = (int) j;
                     return;
-                case ID_FLAG_FORCED /* 21930 */:
+                case ID_FLAG_FORCED:
                     getCurrentTrack(i).flagForced = j == 1;
                     return;
-                case ID_COLOUR_BITS_PER_CHANNEL /* 21938 */:
+                case ID_COLOUR_BITS_PER_CHANNEL:
                     assertInTrackEntry(i);
                     this.currentTrack.hasColorInfo = true;
                     this.currentTrack.bitsPerChannel = (int) j;
                     return;
-                case ID_MAX_BLOCK_ADDITION_ID /* 21998 */:
+                case ID_MAX_BLOCK_ADDITION_ID:
                     getCurrentTrack(i).maxBlockAdditionId = (int) j;
                     return;
-                case ID_CODEC_DELAY /* 22186 */:
+                case ID_CODEC_DELAY:
                     getCurrentTrack(i).codecDelayNs = j;
                     return;
-                case ID_SEEK_PRE_ROLL /* 22203 */:
+                case ID_SEEK_PRE_ROLL:
                     getCurrentTrack(i).seekPreRollNs = j;
                     return;
-                case ID_AUDIO_BIT_DEPTH /* 25188 */:
+                case ID_AUDIO_BIT_DEPTH:
                     getCurrentTrack(i).audioBitDepth = (int) j;
                     return;
-                case ID_DISCARD_PADDING /* 30114 */:
+                case ID_DISCARD_PADDING:
                     this.blockGroupDiscardPaddingNs = j;
                     return;
-                case ID_PROJECTION_TYPE /* 30321 */:
+                case ID_PROJECTION_TYPE:
                     assertInTrackEntry(i);
                     int i4 = (int) j;
                     if (i4 == 0) {
@@ -963,15 +958,15 @@ public class MatroskaExtractor implements Extractor {
                         this.currentTrack.projectionType = 3;
                         return;
                     }
-                case ID_DEFAULT_DURATION /* 2352003 */:
+                case ID_DEFAULT_DURATION:
                     getCurrentTrack(i).defaultSampleDurationNs = (int) j;
                     return;
-                case ID_TIMECODE_SCALE /* 2807729 */:
+                case ID_TIMECODE_SCALE:
                     this.timecodeScale = j;
                     return;
                 default:
                     switch (i) {
-                        case ID_COLOUR_RANGE /* 21945 */:
+                        case ID_COLOUR_RANGE:
                             assertInTrackEntry(i);
                             int i5 = (int) j;
                             if (i5 == 1) {
@@ -983,7 +978,7 @@ public class MatroskaExtractor implements Extractor {
                                 this.currentTrack.colorRange = 1;
                                 return;
                             }
-                        case ID_COLOUR_TRANSFER /* 21946 */:
+                        case ID_COLOUR_TRANSFER:
                             assertInTrackEntry(i);
                             int isoTransferCharacteristicsToColorTransfer = ColorInfo.isoTransferCharacteristicsToColorTransfer((int) j);
                             if (isoTransferCharacteristicsToColorTransfer != -1) {
@@ -991,7 +986,7 @@ public class MatroskaExtractor implements Extractor {
                                 return;
                             }
                             return;
-                        case ID_COLOUR_PRIMARIES /* 21947 */:
+                        case ID_COLOUR_PRIMARIES:
                             assertInTrackEntry(i);
                             this.currentTrack.hasColorInfo = true;
                             int isoColorPrimariesToColorSpace = ColorInfo.isoColorPrimariesToColorSpace((int) j);
@@ -1000,10 +995,10 @@ public class MatroskaExtractor implements Extractor {
                                 return;
                             }
                             return;
-                        case ID_MAX_CLL /* 21948 */:
+                        case ID_MAX_CLL:
                             getCurrentTrack(i).maxContentLuminance = (int) j;
                             return;
-                        case ID_MAX_FALL /* 21949 */:
+                        case ID_MAX_FALL:
                             getCurrentTrack(i).maxFrameAverageLuminance = (int) j;
                             return;
                         default:
@@ -1020,45 +1015,45 @@ public class MatroskaExtractor implements Extractor {
             this.durationTimecode = (long) d;
         } else {
             switch (i) {
-                case ID_PRIMARY_R_CHROMATICITY_X /* 21969 */:
+                case ID_PRIMARY_R_CHROMATICITY_X:
                     getCurrentTrack(i).primaryRChromaticityX = (float) d;
                     return;
-                case ID_PRIMARY_R_CHROMATICITY_Y /* 21970 */:
+                case ID_PRIMARY_R_CHROMATICITY_Y:
                     getCurrentTrack(i).primaryRChromaticityY = (float) d;
                     return;
-                case ID_PRIMARY_G_CHROMATICITY_X /* 21971 */:
+                case ID_PRIMARY_G_CHROMATICITY_X:
                     getCurrentTrack(i).primaryGChromaticityX = (float) d;
                     return;
-                case ID_PRIMARY_G_CHROMATICITY_Y /* 21972 */:
+                case ID_PRIMARY_G_CHROMATICITY_Y:
                     getCurrentTrack(i).primaryGChromaticityY = (float) d;
                     return;
-                case ID_PRIMARY_B_CHROMATICITY_X /* 21973 */:
+                case ID_PRIMARY_B_CHROMATICITY_X:
                     getCurrentTrack(i).primaryBChromaticityX = (float) d;
                     return;
-                case ID_PRIMARY_B_CHROMATICITY_Y /* 21974 */:
+                case ID_PRIMARY_B_CHROMATICITY_Y:
                     getCurrentTrack(i).primaryBChromaticityY = (float) d;
                     return;
-                case ID_WHITE_POINT_CHROMATICITY_X /* 21975 */:
+                case ID_WHITE_POINT_CHROMATICITY_X:
                     getCurrentTrack(i).whitePointChromaticityX = (float) d;
                     return;
-                case ID_WHITE_POINT_CHROMATICITY_Y /* 21976 */:
+                case ID_WHITE_POINT_CHROMATICITY_Y:
                     getCurrentTrack(i).whitePointChromaticityY = (float) d;
                     return;
-                case ID_LUMNINANCE_MAX /* 21977 */:
+                case ID_LUMNINANCE_MAX:
                     getCurrentTrack(i).maxMasteringLuminance = (float) d;
                     return;
-                case ID_LUMNINANCE_MIN /* 21978 */:
+                case ID_LUMNINANCE_MIN:
                     getCurrentTrack(i).minMasteringLuminance = (float) d;
                     return;
                 default:
                     switch (i) {
-                        case ID_PROJECTION_POSE_YAW /* 30323 */:
+                        case ID_PROJECTION_POSE_YAW:
                             getCurrentTrack(i).projectionPoseYaw = (float) d;
                             return;
-                        case ID_PROJECTION_POSE_PITCH /* 30324 */:
+                        case ID_PROJECTION_POSE_PITCH:
                             getCurrentTrack(i).projectionPosePitch = (float) d;
                             return;
-                        case ID_PROJECTION_POSE_ROLL /* 30325 */:
+                        case ID_PROJECTION_POSE_ROLL:
                             getCurrentTrack(i).projectionPoseRoll = (float) d;
                             return;
                         default:
@@ -1084,246 +1079,16 @@ public class MatroskaExtractor implements Extractor {
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:94:0x0253, code lost:
-        throw androidx.media3.common.ParserException.createForMalformedContainer("EBML lacing sample size out of range.", null);
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    protected void binaryElement(int i, int i2, ExtractorInput extractorInput) throws IOException {
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        long j;
-        int i9;
-        int[] iArr;
-        int i10;
-        int i11;
-        int i12 = 2;
-        int i13 = 0;
-        int i14 = 1;
-        if (i != ID_BLOCK && i != ID_SIMPLE_BLOCK) {
-            if (i == ID_BLOCK_ADDITIONAL) {
-                if (this.blockState != 2) {
-                    return;
-                }
-                handleBlockAdditionalData(this.tracks.get(this.blockTrackNumber), this.blockAdditionalId, extractorInput, i2);
-                return;
-            } else if (i == ID_BLOCK_ADD_ID_EXTRA_DATA) {
-                handleBlockAddIDExtraData(getCurrentTrack(i), extractorInput, i2);
-                return;
-            } else if (i == ID_CONTENT_COMPRESSION_SETTINGS) {
-                assertInTrackEntry(i);
-                this.currentTrack.sampleStrippedBytes = new byte[i2];
-                extractorInput.readFully(this.currentTrack.sampleStrippedBytes, 0, i2);
-                return;
-            } else if (i == ID_CONTENT_ENCRYPTION_KEY_ID) {
-                byte[] bArr = new byte[i2];
-                extractorInput.readFully(bArr, 0, i2);
-                getCurrentTrack(i).cryptoData = new TrackOutput.CryptoData(1, bArr, 0, 0);
-                return;
-            } else if (i == ID_SEEK_ID) {
-                Arrays.fill(this.seekEntryIdBytes.getData(), (byte) 0);
-                extractorInput.readFully(this.seekEntryIdBytes.getData(), 4 - i2, i2);
-                this.seekEntryIdBytes.setPosition(0);
-                this.seekEntryId = (int) this.seekEntryIdBytes.readUnsignedInt();
-                return;
-            } else if (i == ID_CODEC_PRIVATE) {
-                assertInTrackEntry(i);
-                this.currentTrack.codecPrivate = new byte[i2];
-                extractorInput.readFully(this.currentTrack.codecPrivate, 0, i2);
-                return;
-            } else if (i == ID_PROJECTION_PRIVATE) {
-                assertInTrackEntry(i);
-                this.currentTrack.projectionData = new byte[i2];
-                extractorInput.readFully(this.currentTrack.projectionData, 0, i2);
-                return;
-            } else {
-                throw ParserException.createForMalformedContainer("Unexpected id: " + i, null);
-            }
-        }
-        int i15 = 8;
-        if (this.blockState == 0) {
-            this.blockTrackNumber = (int) this.varintReader.readUnsignedVarint(extractorInput, false, true, 8);
-            this.blockTrackNumberLength = this.varintReader.getLastLength();
-            this.blockDurationUs = C.TIME_UNSET;
-            this.blockState = 1;
-            this.scratch.reset(0);
-        }
-        Track track = this.tracks.get(this.blockTrackNumber);
-        if (track == null) {
-            extractorInput.skipFully(i2 - this.blockTrackNumberLength);
-            this.blockState = 0;
-            return;
-        }
-        track.assertOutputInitialized();
-        if (this.blockState == 1) {
-            readScratch(extractorInput, 3);
-            int i16 = (this.scratch.getData()[2] & 6) >> 1;
-            if (i16 == 0) {
-                this.blockSampleCount = 1;
-                int[] ensureArrayCapacity = ensureArrayCapacity(this.blockSampleSizes, 1);
-                this.blockSampleSizes = ensureArrayCapacity;
-                ensureArrayCapacity[0] = (i2 - this.blockTrackNumberLength) - 3;
-            } else {
-                readScratch(extractorInput, 4);
-                int i17 = (this.scratch.getData()[3] & 255) + 1;
-                this.blockSampleCount = i17;
-                int[] ensureArrayCapacity2 = ensureArrayCapacity(this.blockSampleSizes, i17);
-                this.blockSampleSizes = ensureArrayCapacity2;
-                if (i16 == 2) {
-                    int i18 = this.blockSampleCount;
-                    Arrays.fill(ensureArrayCapacity2, 0, i18, ((i2 - this.blockTrackNumberLength) - 4) / i18);
-                } else if (i16 == 1) {
-                    int i19 = 0;
-                    int i20 = 0;
-                    int i21 = 4;
-                    while (true) {
-                        i9 = this.blockSampleCount;
-                        int i22 = i9 - 1;
-                        i4 = i13;
-                        iArr = this.blockSampleSizes;
-                        if (i19 >= i22) {
-                            break;
-                        }
-                        iArr[i19] = i4;
-                        while (true) {
-                            i10 = i21 + 1;
-                            readScratch(extractorInput, i10);
-                            int i23 = this.scratch.getData()[i21] & 255;
-                            int[] iArr2 = this.blockSampleSizes;
-                            i11 = iArr2[i19] + i23;
-                            iArr2[i19] = i11;
-                            if (i23 != 255) {
-                                break;
-                            }
-                            i21 = i10;
-                        }
-                        i20 += i11;
-                        i19++;
-                        i21 = i10;
-                        i13 = i4;
-                    }
-                    iArr[i9 - 1] = ((i2 - this.blockTrackNumberLength) - i21) - i20;
-                    i5 = 2;
-                    i6 = 1;
-                    this.blockTimeUs = this.clusterTimecodeUs + scaleTimecodeToUs((this.scratch.getData()[i4] << 8) | (this.scratch.getData()[i6] & 255));
-                    this.blockFlags = (track.type != i6 || (i == ID_SIMPLE_BLOCK && (this.scratch.getData()[i5] & 128) == 128)) ? 1 : i4;
-                    this.blockState = i5;
-                    this.blockSampleIndex = i4;
-                    i3 = ID_SIMPLE_BLOCK;
-                } else {
-                    i4 = 0;
-                    if (i16 != 3) {
-                        throw ParserException.createForMalformedContainer("Unexpected lacing value: " + i16, null);
-                    }
-                    int i24 = 4;
-                    int i25 = 0;
-                    int i26 = 0;
-                    while (true) {
-                        int i27 = this.blockSampleCount;
-                        int i28 = i27 - 1;
-                        i5 = i12;
-                        int[] iArr3 = this.blockSampleSizes;
-                        if (i25 < i28) {
-                            iArr3[i25] = 0;
-                            int i29 = i24 + 1;
-                            readScratch(extractorInput, i29);
-                            if (this.scratch.getData()[i24] == 0) {
-                                throw ParserException.createForMalformedContainer("No valid varint length mask found", null);
-                            }
-                            int i30 = 0;
-                            while (true) {
-                                if (i30 >= i15) {
-                                    i7 = i14;
-                                    i8 = i15;
-                                    j = 0;
-                                    break;
-                                }
-                                int i31 = i14 << (7 - i30);
-                                i8 = i15;
-                                if ((this.scratch.getData()[i24] & i31) != 0) {
-                                    i29 += i30;
-                                    readScratch(extractorInput, i29);
-                                    int i32 = i24 + 1;
-                                    j = this.scratch.getData()[i24] & 255 & (~i31);
-                                    int i33 = i32;
-                                    while (i33 < i29) {
-                                        j = (j << i8) | (this.scratch.getData()[i33] & 255);
-                                        i33++;
-                                        i14 = i14;
-                                    }
-                                    i7 = i14;
-                                    if (i25 > 0) {
-                                        j -= (1 << ((i30 * 7) + 6)) - 1;
-                                    }
-                                } else {
-                                    i30++;
-                                    i15 = i8;
-                                }
-                            }
-                            if (j < SieveCacheKt.NodeMetaAndPreviousMask || j > SieveCacheKt.NodeLinkMask) {
-                                break;
-                            }
-                            int i34 = (int) j;
-                            int[] iArr4 = this.blockSampleSizes;
-                            if (i25 != 0) {
-                                i34 += iArr4[i25 - 1];
-                            }
-                            iArr4[i25] = i34;
-                            i26 += i34;
-                            i25++;
-                            i24 = i29;
-                            i12 = i5;
-                            i15 = i8;
-                            i14 = i7;
-                        } else {
-                            i6 = i14;
-                            iArr3[i27 - 1] = ((i2 - this.blockTrackNumberLength) - i24) - i26;
-                            break;
-                        }
-                    }
-                }
-            }
-            i5 = 2;
-            i4 = 0;
-            i6 = 1;
-            this.blockTimeUs = this.clusterTimecodeUs + scaleTimecodeToUs((this.scratch.getData()[i4] << 8) | (this.scratch.getData()[i6] & 255));
-            this.blockFlags = (track.type != i6 || (i == ID_SIMPLE_BLOCK && (this.scratch.getData()[i5] & 128) == 128)) ? 1 : i4;
-            this.blockState = i5;
-            this.blockSampleIndex = i4;
-            i3 = ID_SIMPLE_BLOCK;
-        } else {
-            i3 = ID_SIMPLE_BLOCK;
-        }
-        if (i == i3) {
-            while (true) {
-                int i35 = this.blockSampleIndex;
-                if (i35 < this.blockSampleCount) {
-                    int writeSampleData = writeSampleData(extractorInput, track, this.blockSampleSizes[i35], false);
-                    Track track2 = track;
-                    commitSampleToOutput(track2, this.blockTimeUs + ((this.blockSampleIndex * track.defaultSampleDurationNs) / 1000), this.blockFlags, writeSampleData, 0);
-                    this.blockSampleIndex++;
-                    track = track2;
-                } else {
-                    this.blockState = 0;
-                    return;
-                }
-            }
-        } else {
-            while (true) {
-                int i36 = this.blockSampleIndex;
-                if (i36 >= this.blockSampleCount) {
-                    return;
-                }
-                int[] iArr5 = this.blockSampleSizes;
-                iArr5[i36] = writeSampleData(extractorInput, track, iArr5[i36], true);
-                this.blockSampleIndex++;
-            }
-        }
+    protected void binaryElement(int r27, int r28, androidx.media3.extractor.ExtractorInput r29) throws java.io.IOException {
+        /*
+            Method dump skipped, instructions count: 784
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.extractor.mkv.MatroskaExtractor.binaryElement(int, int, androidx.media3.extractor.ExtractorInput):void");
     }
 
     protected void handleBlockAddIDExtraData(Track track, ExtractorInput extractorInput, int i) throws IOException {
@@ -1362,58 +1127,123 @@ public class MatroskaExtractor implements Extractor {
         return this.currentTrack;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:30:0x00aa  */
-    @RequiresNonNull({"#1.output"})
+    @org.checkerframework.checker.nullness.qual.RequiresNonNull({"#1.output"})
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private void commitSampleToOutput(Track track, long j, int i, int i2, int i3) {
-        int limit;
-        if (track.trueHdSampleRechunker != null) {
-            track.trueHdSampleRechunker.sampleMetadata(track.output, j, i, i2, i3, track.cryptoData);
-        } else {
-            if (CODEC_ID_SUBRIP.equals(track.codecId) || CODEC_ID_ASS.equals(track.codecId) || CODEC_ID_SSA.equals(track.codecId) || CODEC_ID_VTT.equals(track.codecId)) {
-                if (this.blockSampleCount > 1) {
-                    Log.w(TAG, "Skipping subtitle sample in laced block.");
-                } else if (this.blockDurationUs == C.TIME_UNSET) {
-                    Log.w(TAG, "Skipping subtitle sample with no duration.");
-                } else {
-                    setSubtitleEndTime(track.codecId, this.blockDurationUs, this.subtitleSample.getData());
-                    int position = this.subtitleSample.getPosition();
-                    while (true) {
-                        if (position >= this.subtitleSample.limit()) {
-                            break;
-                        } else if (this.subtitleSample.getData()[position] == 0) {
-                            this.subtitleSample.setLimit(position);
-                            break;
-                        } else {
-                            position++;
-                        }
-                    }
-                    TrackOutput trackOutput = track.output;
-                    ParsableByteArray parsableByteArray = this.subtitleSample;
-                    trackOutput.sampleData(parsableByteArray, parsableByteArray.limit());
-                    limit = i2 + this.subtitleSample.limit();
-                    if ((i & 268435456) != 0) {
-                        int i4 = this.blockSampleCount;
-                        ParsableByteArray parsableByteArray2 = this.supplementalData;
-                        if (i4 > 1) {
-                            parsableByteArray2.reset(0);
-                        } else {
-                            int limit2 = parsableByteArray2.limit();
-                            track.output.sampleData(this.supplementalData, limit2, 2);
-                            limit += limit2;
-                        }
-                    }
-                    track.output.sampleMetadata(j, i, limit, i3, track.cryptoData);
-                }
-            }
-            limit = i2;
-            if ((i & 268435456) != 0) {
-            }
-            track.output.sampleMetadata(j, i, limit, i3, track.cryptoData);
-        }
-        this.haveOutputSample = true;
+    private void commitSampleToOutput(androidx.media3.extractor.mkv.MatroskaExtractor.Track r20, long r21, int r23, int r24, int r25) {
+        /*
+            r19 = this;
+            r0 = r19
+            r1 = r20
+            androidx.media3.extractor.TrueHdSampleRechunker r2 = r1.trueHdSampleRechunker
+            r3 = 1
+            if (r2 == 0) goto L1c
+            androidx.media3.extractor.TrueHdSampleRechunker r4 = r1.trueHdSampleRechunker
+            androidx.media3.extractor.TrackOutput r5 = r1.output
+            androidx.media3.extractor.TrackOutput$CryptoData r11 = r1.cryptoData
+            r6 = r21
+            r8 = r23
+            r9 = r24
+            r10 = r25
+            r4.sampleMetadata(r5, r6, r8, r9, r10, r11)
+            goto Ld3
+        L1c:
+            java.lang.String r2 = "S_TEXT/UTF8"
+            java.lang.String r4 = r1.codecId
+            boolean r2 = r2.equals(r4)
+            if (r2 != 0) goto L44
+            java.lang.String r2 = "S_TEXT/ASS"
+            java.lang.String r4 = r1.codecId
+            boolean r2 = r2.equals(r4)
+            if (r2 != 0) goto L44
+            java.lang.String r2 = "S_TEXT/SSA"
+            java.lang.String r4 = r1.codecId
+            boolean r2 = r2.equals(r4)
+            if (r2 != 0) goto L44
+            java.lang.String r2 = "S_TEXT/WEBVTT"
+            java.lang.String r4 = r1.codecId
+            boolean r2 = r2.equals(r4)
+            if (r2 == 0) goto L60
+        L44:
+            int r2 = r0.blockSampleCount
+            java.lang.String r4 = "MatroskaExtractor"
+            if (r2 <= r3) goto L50
+            java.lang.String r2 = "Skipping subtitle sample in laced block."
+            androidx.media3.common.util.Log.w(r4, r2)
+            goto L60
+        L50:
+            long r5 = r0.blockDurationUs
+            r7 = -9223372036854775807(0x8000000000000001, double:-4.9E-324)
+            int r2 = (r5 > r7 ? 1 : (r5 == r7 ? 0 : -1))
+            if (r2 != 0) goto L63
+            java.lang.String r2 = "Skipping subtitle sample with no duration."
+            androidx.media3.common.util.Log.w(r4, r2)
+        L60:
+            r2 = r24
+            goto La4
+        L63:
+            java.lang.String r2 = r1.codecId
+            long r4 = r0.blockDurationUs
+            androidx.media3.common.util.ParsableByteArray r6 = r0.subtitleSample
+            byte[] r6 = r6.getData()
+            setSubtitleEndTime(r2, r4, r6)
+            androidx.media3.common.util.ParsableByteArray r2 = r0.subtitleSample
+            int r2 = r2.getPosition()
+        L76:
+            androidx.media3.common.util.ParsableByteArray r4 = r0.subtitleSample
+            int r4 = r4.limit()
+            if (r2 >= r4) goto L91
+            androidx.media3.common.util.ParsableByteArray r4 = r0.subtitleSample
+            byte[] r4 = r4.getData()
+            r4 = r4[r2]
+            if (r4 != 0) goto L8e
+            androidx.media3.common.util.ParsableByteArray r4 = r0.subtitleSample
+            r4.setLimit(r2)
+            goto L91
+        L8e:
+            int r2 = r2 + 1
+            goto L76
+        L91:
+            androidx.media3.extractor.TrackOutput r2 = r1.output
+            androidx.media3.common.util.ParsableByteArray r4 = r0.subtitleSample
+            int r5 = r4.limit()
+            r2.sampleData(r4, r5)
+            androidx.media3.common.util.ParsableByteArray r2 = r0.subtitleSample
+            int r2 = r2.limit()
+            int r2 = r24 + r2
+        La4:
+            r4 = 268435456(0x10000000, float:2.524355E-29)
+            r4 = r23 & r4
+            if (r4 == 0) goto Lc2
+            int r4 = r0.blockSampleCount
+            androidx.media3.common.util.ParsableByteArray r5 = r0.supplementalData
+            if (r4 <= r3) goto Lb5
+            r4 = 0
+            r5.reset(r4)
+            goto Lc2
+        Lb5:
+            int r4 = r5.limit()
+            androidx.media3.extractor.TrackOutput r5 = r1.output
+            androidx.media3.common.util.ParsableByteArray r6 = r0.supplementalData
+            r7 = 2
+            r5.sampleData(r6, r4, r7)
+            int r2 = r2 + r4
+        Lc2:
+            r16 = r2
+            androidx.media3.extractor.TrackOutput r12 = r1.output
+            androidx.media3.extractor.TrackOutput$CryptoData r1 = r1.cryptoData
+            r13 = r21
+            r15 = r23
+            r17 = r25
+            r18 = r1
+            r12.sampleMetadata(r13, r15, r16, r17, r18)
+        Ld3:
+            r0.haveOutputSample = r3
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.extractor.mkv.MatroskaExtractor.commitSampleToOutput(androidx.media3.extractor.mkv.MatroskaExtractor$Track, long, int, int, int):void");
     }
 
     private void readScratch(ExtractorInput extractorInput, int i) throws IOException {
@@ -2009,55 +1839,52 @@ public class MatroskaExtractor implements Extractor {
         }
     }
 
-    /* loaded from: classes3.dex */
     private final class InnerEbmlProcessor implements EbmlProcessor {
         private InnerEbmlProcessor() {
         }
 
-        @Override // androidx.media3.extractor.mkv.EbmlProcessor
+        @Override
         public int getElementType(int i) {
             return MatroskaExtractor.this.getElementType(i);
         }
 
-        @Override // androidx.media3.extractor.mkv.EbmlProcessor
+        @Override
         public boolean isLevel1Element(int i) {
             return MatroskaExtractor.this.isLevel1Element(i);
         }
 
-        @Override // androidx.media3.extractor.mkv.EbmlProcessor
+        @Override
         public void startMasterElement(int i, long j, long j2) throws ParserException {
             MatroskaExtractor.this.startMasterElement(i, j, j2);
         }
 
-        @Override // androidx.media3.extractor.mkv.EbmlProcessor
+        @Override
         public void endMasterElement(int i) throws ParserException {
             MatroskaExtractor.this.endMasterElement(i);
         }
 
-        @Override // androidx.media3.extractor.mkv.EbmlProcessor
+        @Override
         public void integerElement(int i, long j) throws ParserException {
             MatroskaExtractor.this.integerElement(i, j);
         }
 
-        @Override // androidx.media3.extractor.mkv.EbmlProcessor
+        @Override
         public void floatElement(int i, double d) throws ParserException {
             MatroskaExtractor.this.floatElement(i, d);
         }
 
-        @Override // androidx.media3.extractor.mkv.EbmlProcessor
+        @Override
         public void stringElement(int i, String str) throws ParserException {
             MatroskaExtractor.this.stringElement(i, str);
         }
 
-        @Override // androidx.media3.extractor.mkv.EbmlProcessor
+        @Override
         public void binaryElement(int i, int i2, ExtractorInput extractorInput) throws IOException {
             MatroskaExtractor.this.binaryElement(i, i2, extractorInput);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    /* loaded from: classes3.dex */
-    public static final class Track {
+    protected static final class Track {
         private static final int DEFAULT_MAX_CLL = 1000;
         private static final int DEFAULT_MAX_FALL = 200;
         private static final int DISPLAY_UNIT_PIXELS = 0;
@@ -2121,7 +1948,6 @@ public class MatroskaExtractor implements Extractor {
         protected Track() {
         }
 
-        /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
         @RequiresNonNull({"codecId"})
         public void initializeFormat(int i) throws ParserException {
             char c;
@@ -2776,7 +2602,6 @@ public class MatroskaExtractor implements Extractor {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public boolean samplesHaveSupplementalData(boolean z) {
             return MatroskaExtractor.CODEC_ID_OPUS.equals(this.codecId) ? z : this.maxBlockAdditionId > 0;
         }
@@ -2803,7 +2628,6 @@ public class MatroskaExtractor implements Extractor {
             return bArr;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void maybeAddThumbnailMetadata(SparseArray<List<MatroskaSeekMap.CuePointData>> sparseArray, long j, long j2, long j3) {
             List<MatroskaSeekMap.CuePointData> list;
             if (this.type != 2 || (list = sparseArray.get(this.number)) == null || list.isEmpty()) {
@@ -2950,7 +2774,6 @@ public class MatroskaExtractor implements Extractor {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         @EnsuresNonNull({"output"})
         public void assertOutputInitialized() {
             Preconditions.checkNotNull(this.output);
@@ -2966,9 +2789,7 @@ public class MatroskaExtractor implements Extractor {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class MatroskaSeekMap implements TrackAwareSeekMap, ChunkIndexProvider {
+    private static final class MatroskaSeekMap implements TrackAwareSeekMap, ChunkIndexProvider {
         private final ChunkIndex chunkIndex;
         private final long durationUs;
         private final SparseArray<List<CuePointData>> perTrackCues;
@@ -2981,23 +2802,23 @@ public class MatroskaExtractor implements Extractor {
             this.chunkIndex = buildChunkIndex(sparseArray, j, i, j2, j3);
         }
 
-        @Override // androidx.media3.extractor.SeekMap
+        @Override
         public boolean isSeekable() {
             return isSeekable(this.primarySeekTrackNumber);
         }
 
-        @Override // androidx.media3.extractor.TrackAwareSeekMap
+        @Override
         public boolean isSeekable(int i) {
             List<CuePointData> list = this.perTrackCues.get(i);
             return (list == null || list.isEmpty()) ? false : true;
         }
 
-        @Override // androidx.media3.extractor.SeekMap
+        @Override
         public long getDurationUs() {
             return this.durationUs;
         }
 
-        @Override // androidx.media3.extractor.SeekMap
+        @Override
         public SeekMap.SeekPoints getSeekPoints(long j) {
             ChunkIndex chunkIndex = this.chunkIndex;
             if (chunkIndex != null) {
@@ -3006,7 +2827,7 @@ public class MatroskaExtractor implements Extractor {
             return new SeekMap.SeekPoints(SeekPoint.START);
         }
 
-        @Override // androidx.media3.extractor.TrackAwareSeekMap
+        @Override
         public SeekMap.SeekPoints getSeekPoints(long j, int i) {
             int i2;
             int i3;
@@ -3031,7 +2852,7 @@ public class MatroskaExtractor implements Extractor {
             return new SeekMap.SeekPoints(new SeekPoint(cuePointData3.timeUs, cuePointData3.clusterPosition));
         }
 
-        @Override // androidx.media3.extractor.ChunkIndexProvider
+        @Override
         public ChunkIndex getChunkIndex() {
             return this.chunkIndex;
         }
@@ -3080,9 +2901,7 @@ public class MatroskaExtractor implements Extractor {
             return new ChunkIndex(iArr, jArr, jArr2, jArr3);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
-        /* loaded from: classes3.dex */
-        public static final class CuePointData implements Comparable<CuePointData> {
+        private static final class CuePointData implements Comparable<CuePointData> {
             private final long clusterPosition;
             private final long relativePosition;
             private final long timeUs;
@@ -3093,7 +2912,7 @@ public class MatroskaExtractor implements Extractor {
                 this.relativePosition = j3;
             }
 
-            @Override // java.lang.Comparable
+            @Override
             public int compareTo(CuePointData cuePointData) {
                 return Long.compare(this.timeUs, cuePointData.timeUs);
             }

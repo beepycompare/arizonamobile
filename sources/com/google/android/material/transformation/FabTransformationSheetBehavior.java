@@ -12,7 +12,6 @@ import com.google.android.material.transformation.FabTransformationBehavior;
 import java.util.HashMap;
 import java.util.Map;
 @Deprecated
-/* loaded from: classes4.dex */
 public class FabTransformationSheetBehavior extends FabTransformationBehavior {
     private Map<View, Integer> importantForAccessibilityMap;
 
@@ -23,7 +22,7 @@ public class FabTransformationSheetBehavior extends FabTransformationBehavior {
         super(context, attributeSet);
     }
 
-    @Override // com.google.android.material.transformation.FabTransformationBehavior
+    @Override
     protected FabTransformationBehavior.FabTransformationSpec onCreateMotionSpec(Context context, boolean z) {
         int i;
         if (z) {
@@ -37,9 +36,8 @@ public class FabTransformationSheetBehavior extends FabTransformationBehavior {
         return fabTransformationSpec;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.android.material.transformation.ExpandableTransformationBehavior, com.google.android.material.transformation.ExpandableBehavior
-    public boolean onExpandedStateChange(View view, View view2, boolean z, boolean z2) {
+    @Override
+    protected boolean onExpandedStateChange(View view, View view2, boolean z, boolean z2) {
         updateImportantForAccessibility(view2, z);
         return super.onExpandedStateChange(view, view2, z, z2);
     }

@@ -9,7 +9,6 @@ import android.widget.TextView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.arizonagames.feature.arizona.family.R;
-/* loaded from: classes3.dex */
 public final class FamilyRatingItemBinding implements ViewBinding {
     public final ImageView flag;
     public final TextView leader;
@@ -33,7 +32,7 @@ public final class FamilyRatingItemBinding implements ViewBinding {
         this.topImage = imageView2;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

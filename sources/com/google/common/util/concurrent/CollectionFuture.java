@@ -10,7 +10,6 @@ import java.util.Iterator;
 import java.util.List;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 abstract class CollectionFuture<V, C> extends AggregateFuture<V, C> {
     @CheckForNull
     @LazyInit
@@ -32,7 +31,7 @@ abstract class CollectionFuture<V, C> extends AggregateFuture<V, C> {
         this.values = newArrayListWithCapacity;
     }
 
-    @Override // com.google.common.util.concurrent.AggregateFuture
+    @Override
     final void collectOneValue(int index, @ParametricNullness V returnValue) {
         List<Present<V>> list = this.values;
         if (list != null) {
@@ -40,8 +39,7 @@ abstract class CollectionFuture<V, C> extends AggregateFuture<V, C> {
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.util.concurrent.AggregateFuture
+    @Override
     final void handleAllCompleted() {
         List<Present<V>> list = this.values;
         if (list != null) {
@@ -49,21 +47,19 @@ abstract class CollectionFuture<V, C> extends AggregateFuture<V, C> {
         }
     }
 
-    @Override // com.google.common.util.concurrent.AggregateFuture
+    @Override
     void releaseResources(AggregateFuture.ReleaseResourcesReason reason) {
         super.releaseResources(reason);
         this.values = null;
     }
 
-    /* loaded from: classes4.dex */
     static final class ListFuture<V> extends CollectionFuture<V, List<V>> {
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public ListFuture(ImmutableCollection<? extends ListenableFuture<? extends V>> futures, boolean allMustSucceed) {
+        ListFuture(ImmutableCollection<? extends ListenableFuture<? extends V>> futures, boolean allMustSucceed) {
             super(futures, allMustSucceed);
             init();
         }
 
-        @Override // com.google.common.util.concurrent.CollectionFuture
+        @Override
         public List<V> combine(List<Present<V>> values) {
             ArrayList newArrayListWithCapacity = Lists.newArrayListWithCapacity(values.size());
             Iterator<Present<V>> it = values.iterator();
@@ -75,9 +71,7 @@ abstract class CollectionFuture<V, C> extends AggregateFuture<V, C> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class Present<V> {
+    private static final class Present<V> {
         @ParametricNullness
         final V value;
 

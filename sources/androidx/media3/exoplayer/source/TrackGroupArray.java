@@ -10,7 +10,6 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.Lists;
 import java.util.ArrayList;
 import java.util.Collection;
-/* loaded from: classes3.dex */
 public final class TrackGroupArray {
     public static final TrackGroupArray EMPTY = new TrackGroupArray(new TrackGroup[0]);
     private static final String FIELD_TRACK_GROUPS = Util.intToStringMaxRadix(0);
@@ -42,8 +41,8 @@ public final class TrackGroupArray {
     }
 
     public ImmutableList<Integer> getTrackTypes() {
-        return ImmutableList.copyOf((Collection) Lists.transform(this.trackGroups, new Function() { // from class: androidx.media3.exoplayer.source.TrackGroupArray$$ExternalSyntheticLambda0
-            @Override // com.google.common.base.Function
+        return ImmutableList.copyOf((Collection) Lists.transform(this.trackGroups, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 Integer valueOf;
                 valueOf = Integer.valueOf(((TrackGroup) obj).type);
@@ -78,8 +77,8 @@ public final class TrackGroupArray {
 
     public Bundle toBundle() {
         Bundle bundle = new Bundle();
-        bundle.putParcelableArrayList(FIELD_TRACK_GROUPS, BundleCollectionUtil.toBundleArrayList(this.trackGroups, new Function() { // from class: androidx.media3.exoplayer.source.TrackGroupArray$$ExternalSyntheticLambda1
-            @Override // com.google.common.base.Function
+        bundle.putParcelableArrayList(FIELD_TRACK_GROUPS, BundleCollectionUtil.toBundleArrayList(this.trackGroups, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 Bundle bundle2;
                 bundle2 = ((TrackGroup) obj).toBundle();
@@ -94,8 +93,8 @@ public final class TrackGroupArray {
         if (parcelableArrayList == null) {
             return new TrackGroupArray(new TrackGroup[0]);
         }
-        return new TrackGroupArray((TrackGroup[]) BundleCollectionUtil.fromBundleList(new Function() { // from class: androidx.media3.exoplayer.source.TrackGroupArray$$ExternalSyntheticLambda2
-            @Override // com.google.common.base.Function
+        return new TrackGroupArray((TrackGroup[]) BundleCollectionUtil.fromBundleList(new Function() {
+            @Override
             public final Object apply(Object obj) {
                 TrackGroup fromBundle;
                 fromBundle = TrackGroup.fromBundle((Bundle) obj);

@@ -17,14 +17,11 @@ import java.util.concurrent.TimeoutException;
 import java.util.concurrent.locks.ReentrantLock;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public abstract class AbstractScheduledService implements Service {
     private static final LazyLogger logger = new LazyLogger(AbstractScheduledService.class);
     private final AbstractService delegate = new ServiceDelegate();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public interface Cancellable {
+    interface Cancellable {
         void cancel(boolean mayInterruptIfRunning);
 
         boolean isCancelled();
@@ -40,20 +37,18 @@ public abstract class AbstractScheduledService implements Service {
     protected void startUp() throws Exception {
     }
 
-    /* loaded from: classes4.dex */
     public static abstract class Scheduler {
         abstract Cancellable schedule(AbstractService service, ScheduledExecutorService executor, Runnable runnable);
 
         public static Scheduler newFixedDelaySchedule(final long initialDelay, final long delay, final TimeUnit unit) {
             Preconditions.checkNotNull(unit);
             Preconditions.checkArgument(delay > 0, "delay must be > 0, found %s", delay);
-            return new Scheduler() { // from class: com.google.common.util.concurrent.AbstractScheduledService.Scheduler.1
-                /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+            return new Scheduler() {
                 {
                     super();
                 }
 
-                @Override // com.google.common.util.concurrent.AbstractScheduledService.Scheduler
+                @Override
                 public Cancellable schedule(AbstractService service, ScheduledExecutorService executor, Runnable task) {
                     return new FutureAsCancellable(executor.scheduleWithFixedDelay(task, initialDelay, delay, unit));
                 }
@@ -63,13 +58,12 @@ public abstract class AbstractScheduledService implements Service {
         public static Scheduler newFixedRateSchedule(final long initialDelay, final long period, final TimeUnit unit) {
             Preconditions.checkNotNull(unit);
             Preconditions.checkArgument(period > 0, "period must be > 0, found %s", period);
-            return new Scheduler() { // from class: com.google.common.util.concurrent.AbstractScheduledService.Scheduler.2
-                /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+            return new Scheduler() {
                 {
                     super();
                 }
 
-                @Override // com.google.common.util.concurrent.AbstractScheduledService.Scheduler
+                @Override
                 public Cancellable schedule(AbstractService service, ScheduledExecutorService executor, Runnable task) {
                     return new FutureAsCancellable(executor.scheduleAtFixedRate(task, initialDelay, period, unit));
                 }
@@ -80,9 +74,7 @@ public abstract class AbstractScheduledService implements Service {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public final class ServiceDelegate extends AbstractService {
+    private final class ServiceDelegate extends AbstractService {
         @CheckForNull
         private volatile ScheduledExecutorService executorService;
         private final ReentrantLock lock;
@@ -95,12 +87,11 @@ public abstract class AbstractScheduledService implements Service {
             this.task = new Task();
         }
 
-        /* loaded from: classes4.dex */
         class Task implements Runnable {
             Task() {
             }
 
-            @Override // java.lang.Runnable
+            @Override
             public void run() {
                 ReentrantLock reentrantLock;
                 boolean isCancelled;
@@ -126,31 +117,27 @@ public abstract class AbstractScheduledService implements Service {
             }
         }
 
-        @Override // com.google.common.util.concurrent.AbstractService
+        @Override
         protected final void doStart() {
-            this.executorService = MoreExecutors.renamingDecorator(AbstractScheduledService.this.executor(), (Supplier<String>) new Supplier() { // from class: com.google.common.util.concurrent.AbstractScheduledService$ServiceDelegate$$ExternalSyntheticLambda0
-                @Override // com.google.common.base.Supplier
+            this.executorService = MoreExecutors.renamingDecorator(AbstractScheduledService.this.executor(), (Supplier<String>) new Supplier() {
+                @Override
                 public final Object get() {
-                    return AbstractScheduledService.ServiceDelegate.this.m9728xcd8af3c3();
+                    return AbstractScheduledService.ServiceDelegate.this.m9729xcd8af3c3();
                 }
             });
-            this.executorService.execute(new Runnable() { // from class: com.google.common.util.concurrent.AbstractScheduledService$ServiceDelegate$$ExternalSyntheticLambda1
-                @Override // java.lang.Runnable
+            this.executorService.execute(new Runnable() {
+                @Override
                 public final void run() {
-                    AbstractScheduledService.ServiceDelegate.this.m9729xfa22122();
+                    AbstractScheduledService.ServiceDelegate.this.m9730xfa22122();
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$doStart$0$com-google-common-util-concurrent-AbstractScheduledService$ServiceDelegate  reason: not valid java name */
-        public /* synthetic */ String m9728xcd8af3c3() {
+        String m9729xcd8af3c3() {
             return AbstractScheduledService.this.serviceName() + " " + state();
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$doStart$1$com-google-common-util-concurrent-AbstractScheduledService$ServiceDelegate  reason: not valid java name */
-        public /* synthetic */ void m9729xfa22122() {
+        void m9730xfa22122() {
             this.lock.lock();
             try {
                 AbstractScheduledService.this.startUp();
@@ -164,22 +151,20 @@ public abstract class AbstractScheduledService implements Service {
             }
         }
 
-        @Override // com.google.common.util.concurrent.AbstractService
+        @Override
         protected final void doStop() {
             Objects.requireNonNull(this.runningTask);
             Objects.requireNonNull(this.executorService);
             this.runningTask.cancel(false);
-            this.executorService.execute(new Runnable() { // from class: com.google.common.util.concurrent.AbstractScheduledService$ServiceDelegate$$ExternalSyntheticLambda2
-                @Override // java.lang.Runnable
+            this.executorService.execute(new Runnable() {
+                @Override
                 public final void run() {
-                    AbstractScheduledService.ServiceDelegate.this.m9730x2d03b891();
+                    AbstractScheduledService.ServiceDelegate.this.m9731x2d03b891();
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$doStop$2$com-google-common-util-concurrent-AbstractScheduledService$ServiceDelegate  reason: not valid java name */
-        public /* synthetic */ void m9730x2d03b891() {
+        void m9731x2d03b891() {
             try {
                 this.lock.lock();
                 if (state() == Service.State.STOPPING) {
@@ -195,7 +180,7 @@ public abstract class AbstractScheduledService implements Service {
             }
         }
 
-        @Override // com.google.common.util.concurrent.AbstractService
+        @Override
         public String toString() {
             return AbstractScheduledService.this.toString();
         }
@@ -205,25 +190,25 @@ public abstract class AbstractScheduledService implements Service {
     }
 
     protected ScheduledExecutorService executor() {
-        final ScheduledExecutorService newSingleThreadScheduledExecutor = Executors.newSingleThreadScheduledExecutor(new ThreadFactory() { // from class: com.google.common.util.concurrent.AbstractScheduledService.1ThreadFactoryImpl
-            @Override // java.util.concurrent.ThreadFactory
+        final ScheduledExecutorService newSingleThreadScheduledExecutor = Executors.newSingleThreadScheduledExecutor(new ThreadFactory() {
+            @Override
             public Thread newThread(Runnable runnable) {
                 return MoreExecutors.newThread(AbstractScheduledService.this.serviceName(), runnable);
             }
         });
-        addListener(new Service.Listener(this) { // from class: com.google.common.util.concurrent.AbstractScheduledService.1
-            final /* synthetic */ AbstractScheduledService this$0;
+        addListener(new Service.Listener(this) {
+            final AbstractScheduledService this$0;
 
             {
                 this.this$0 = this;
             }
 
-            @Override // com.google.common.util.concurrent.Service.Listener
+            @Override
             public void terminated(Service.State from) {
                 newSingleThreadScheduledExecutor.shutdown();
             }
 
-            @Override // com.google.common.util.concurrent.Service.Listener
+            @Override
             public void failed(Service.State from, Throwable failure) {
                 newSingleThreadScheduledExecutor.shutdown();
             }
@@ -239,79 +224,76 @@ public abstract class AbstractScheduledService implements Service {
         return serviceName() + " [" + state() + "]";
     }
 
-    @Override // com.google.common.util.concurrent.Service
+    @Override
     public final boolean isRunning() {
         return this.delegate.isRunning();
     }
 
-    @Override // com.google.common.util.concurrent.Service
+    @Override
     public final Service.State state() {
         return this.delegate.state();
     }
 
-    @Override // com.google.common.util.concurrent.Service
+    @Override
     public final void addListener(Service.Listener listener, Executor executor) {
         this.delegate.addListener(listener, executor);
     }
 
-    @Override // com.google.common.util.concurrent.Service
+    @Override
     public final Throwable failureCause() {
         return this.delegate.failureCause();
     }
 
-    @Override // com.google.common.util.concurrent.Service
+    @Override
     public final Service startAsync() {
         this.delegate.startAsync();
         return this;
     }
 
-    @Override // com.google.common.util.concurrent.Service
+    @Override
     public final Service stopAsync() {
         this.delegate.stopAsync();
         return this;
     }
 
-    @Override // com.google.common.util.concurrent.Service
+    @Override
     public final void awaitRunning() {
         this.delegate.awaitRunning();
     }
 
-    @Override // com.google.common.util.concurrent.Service
+    @Override
     public final void awaitRunning(long timeout, TimeUnit unit) throws TimeoutException {
         this.delegate.awaitRunning(timeout, unit);
     }
 
-    @Override // com.google.common.util.concurrent.Service
+    @Override
     public final void awaitTerminated() {
         this.delegate.awaitTerminated();
     }
 
-    @Override // com.google.common.util.concurrent.Service
+    @Override
     public final void awaitTerminated(long timeout, TimeUnit unit) throws TimeoutException {
         this.delegate.awaitTerminated(timeout, unit);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class FutureAsCancellable implements Cancellable {
+    private static final class FutureAsCancellable implements Cancellable {
         private final Future<?> delegate;
 
         FutureAsCancellable(Future<?> delegate) {
             this.delegate = delegate;
         }
 
-        @Override // com.google.common.util.concurrent.AbstractScheduledService.Cancellable
+        @Override
         public void cancel(boolean mayInterruptIfRunning) {
             this.delegate.cancel(mayInterruptIfRunning);
         }
 
-        @Override // com.google.common.util.concurrent.AbstractScheduledService.Cancellable
+        @Override
         public boolean isCancelled() {
             return this.delegate.isCancelled();
         }
     }
 
-    /* loaded from: classes4.dex */
     public static abstract class CustomScheduler extends Scheduler {
         protected abstract Schedule getNextSchedule() throws Exception;
 
@@ -319,7 +301,6 @@ public abstract class AbstractScheduledService implements Service {
             super();
         }
 
-        /* loaded from: classes4.dex */
         private final class ReschedulableCallable implements Callable<Void> {
             @CheckForNull
             private SupplantableFuture cancellationDelegate;
@@ -334,7 +315,7 @@ public abstract class AbstractScheduledService implements Service {
                 this.service = service;
             }
 
-            @Override // java.util.concurrent.Callable
+            @Override
             @CheckForNull
             public Void call() throws Exception {
                 this.wrappedRunnable.run();
@@ -388,9 +369,7 @@ public abstract class AbstractScheduledService implements Service {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
-        /* loaded from: classes4.dex */
-        public static final class SupplantableFuture implements Cancellable {
+        private static final class SupplantableFuture implements Cancellable {
             private Future<Void> currentFuture;
             private final ReentrantLock lock;
 
@@ -399,7 +378,7 @@ public abstract class AbstractScheduledService implements Service {
                 this.currentFuture = currentFuture;
             }
 
-            @Override // com.google.common.util.concurrent.AbstractScheduledService.Cancellable
+            @Override
             public void cancel(boolean mayInterruptIfRunning) {
                 this.lock.lock();
                 try {
@@ -409,7 +388,7 @@ public abstract class AbstractScheduledService implements Service {
                 }
             }
 
-            @Override // com.google.common.util.concurrent.AbstractScheduledService.Cancellable
+            @Override
             public boolean isCancelled() {
                 this.lock.lock();
                 try {
@@ -420,14 +399,12 @@ public abstract class AbstractScheduledService implements Service {
             }
         }
 
-        @Override // com.google.common.util.concurrent.AbstractScheduledService.Scheduler
+        @Override
         final Cancellable schedule(AbstractService service, ScheduledExecutorService executor, Runnable runnable) {
             return new ReschedulableCallable(service, executor, runnable).reschedule();
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        /* loaded from: classes4.dex */
-        public static final class Schedule {
+        protected static final class Schedule {
             private final long delay;
             private final TimeUnit unit;
 

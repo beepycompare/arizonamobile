@@ -4,7 +4,6 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
-/* loaded from: classes4.dex */
 public final class Component<T> {
     private final Set<Dependency> dependencies;
     private final ComponentFactory<T> factory;
@@ -14,28 +13,23 @@ public final class Component<T> {
     private final Set<Class<?>> publishedEvents;
     private final int type;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ Object lambda$intoSet$3(Object obj, ComponentContainer componentContainer) {
+    static Object lambda$intoSet$3(Object obj, ComponentContainer componentContainer) {
         return obj;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ Object lambda$intoSet$4(Object obj, ComponentContainer componentContainer) {
+    static Object lambda$intoSet$4(Object obj, ComponentContainer componentContainer) {
         return obj;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ Object lambda$of$0(Object obj, ComponentContainer componentContainer) {
+    static Object lambda$of$0(Object obj, ComponentContainer componentContainer) {
         return obj;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ Object lambda$of$1(Object obj, ComponentContainer componentContainer) {
+    static Object lambda$of$1(Object obj, ComponentContainer componentContainer) {
         return obj;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ Object lambda$of$2(Object obj, ComponentContainer componentContainer) {
+    static Object lambda$of$2(Object obj, ComponentContainer componentContainer) {
         return obj;
     }
 
@@ -113,8 +107,8 @@ public final class Component<T> {
 
     @Deprecated
     public static <T> Component<T> of(Class<T> cls, final T t) {
-        return builder(cls).factory(new ComponentFactory() { // from class: com.google.firebase.components.Component$$ExternalSyntheticLambda3
-            @Override // com.google.firebase.components.ComponentFactory
+        return builder(cls).factory(new ComponentFactory() {
+            @Override
             public final Object create(ComponentContainer componentContainer) {
                 return Component.lambda$of$0(t, componentContainer);
             }
@@ -123,8 +117,8 @@ public final class Component<T> {
 
     @SafeVarargs
     public static <T> Component<T> of(final T t, Class<T> cls, Class<? super T>... clsArr) {
-        return builder(cls, clsArr).factory(new ComponentFactory() { // from class: com.google.firebase.components.Component$$ExternalSyntheticLambda4
-            @Override // com.google.firebase.components.ComponentFactory
+        return builder(cls, clsArr).factory(new ComponentFactory() {
+            @Override
             public final Object create(ComponentContainer componentContainer) {
                 return Component.lambda$of$1(t, componentContainer);
             }
@@ -133,8 +127,8 @@ public final class Component<T> {
 
     @SafeVarargs
     public static <T> Component<T> of(final T t, Qualified<T> qualified, Qualified<? super T>... qualifiedArr) {
-        return builder(qualified, qualifiedArr).factory(new ComponentFactory() { // from class: com.google.firebase.components.Component$$ExternalSyntheticLambda0
-            @Override // com.google.firebase.components.ComponentFactory
+        return builder(qualified, qualifiedArr).factory(new ComponentFactory() {
+            @Override
             public final Object create(ComponentContainer componentContainer) {
                 return Component.lambda$of$2(t, componentContainer);
             }
@@ -150,8 +144,8 @@ public final class Component<T> {
     }
 
     public static <T> Component<T> intoSet(final T t, Class<T> cls) {
-        return intoSetBuilder(cls).factory(new ComponentFactory() { // from class: com.google.firebase.components.Component$$ExternalSyntheticLambda2
-            @Override // com.google.firebase.components.ComponentFactory
+        return intoSetBuilder(cls).factory(new ComponentFactory() {
+            @Override
             public final Object create(ComponentContainer componentContainer) {
                 return Component.lambda$intoSet$3(t, componentContainer);
             }
@@ -159,15 +153,14 @@ public final class Component<T> {
     }
 
     public static <T> Component<T> intoSet(final T t, Qualified<T> qualified) {
-        return intoSetBuilder(qualified).factory(new ComponentFactory() { // from class: com.google.firebase.components.Component$$ExternalSyntheticLambda1
-            @Override // com.google.firebase.components.ComponentFactory
+        return intoSetBuilder(qualified).factory(new ComponentFactory() {
+            @Override
             public final Object create(ComponentContainer componentContainer) {
                 return Component.lambda$intoSet$4(t, componentContainer);
             }
         }).build();
     }
 
-    /* loaded from: classes4.dex */
     public static class Builder<T> {
         private final Set<Dependency> dependencies;
         private ComponentFactory<T> factory;
@@ -251,7 +244,6 @@ public final class Component<T> {
             return this;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public Builder<T> intoSet() {
             this.type = 1;
             return this;

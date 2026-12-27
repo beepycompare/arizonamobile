@@ -45,9 +45,7 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.ScheduledThreadPoolExecutor;
 import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicBoolean;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public class CrashlyticsController {
+class CrashlyticsController {
     static final String APP_EXCEPTION_MARKER_PREFIX = ".ae";
     static final String FIREBASE_APPLICATION_EXCEPTION = "_ae";
     static final String FIREBASE_CRASH_TYPE = "fatal";
@@ -71,8 +69,8 @@ public class CrashlyticsController {
     private final SessionReportingCoordinator reportingCoordinator;
     private final CrashlyticsAppQualitySessionsSubscriber sessionsSubscriber;
     private final UserMetadata userMetadata;
-    static final FilenameFilter APP_EXCEPTION_MARKER_FILTER = new FilenameFilter() { // from class: com.google.firebase.crashlytics.internal.common.CrashlyticsController$$ExternalSyntheticLambda1
-        @Override // java.io.FilenameFilter
+    static final FilenameFilter APP_EXCEPTION_MARKER_FILTER = new FilenameFilter() {
+        @Override
         public final boolean accept(File file, String str) {
             boolean startsWith;
             startsWith = str.startsWith(CrashlyticsController.APP_EXCEPTION_MARKER_PREFIX);
@@ -86,8 +84,7 @@ public class CrashlyticsController {
     final TaskCompletionSource<Void> unsentReportsHandled = new TaskCompletionSource<>();
     final AtomicBoolean checkForUnsentReportsCalled = new AtomicBoolean(false);
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public CrashlyticsController(Context context, IdManager idManager, DataCollectionArbiter dataCollectionArbiter, FileStore fileStore, CrashlyticsFileMarker crashlyticsFileMarker, AppData appData, UserMetadata userMetadata, LogFileManager logFileManager, SessionReportingCoordinator sessionReportingCoordinator, CrashlyticsNativeComponent crashlyticsNativeComponent, AnalyticsEventLogger analyticsEventLogger, CrashlyticsAppQualitySessionsSubscriber crashlyticsAppQualitySessionsSubscriber, CrashlyticsWorkers crashlyticsWorkers) {
+    CrashlyticsController(Context context, IdManager idManager, DataCollectionArbiter dataCollectionArbiter, FileStore fileStore, CrashlyticsFileMarker crashlyticsFileMarker, AppData appData, UserMetadata userMetadata, LogFileManager logFileManager, SessionReportingCoordinator sessionReportingCoordinator, CrashlyticsNativeComponent crashlyticsNativeComponent, AnalyticsEventLogger analyticsEventLogger, CrashlyticsAppQualitySessionsSubscriber crashlyticsAppQualitySessionsSubscriber, CrashlyticsWorkers crashlyticsWorkers) {
         this.context = context;
         this.idManager = idManager;
         this.dataCollectionArbiter = dataCollectionArbiter;
@@ -103,12 +100,11 @@ public class CrashlyticsController {
         this.crashlyticsWorkers = crashlyticsWorkers;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void enableExceptionHandling(String str, Thread.UncaughtExceptionHandler uncaughtExceptionHandler, SettingsProvider settingsProvider) {
+    void enableExceptionHandling(String str, Thread.UncaughtExceptionHandler uncaughtExceptionHandler, SettingsProvider settingsProvider) {
         this.settingsProvider = settingsProvider;
         openSession(str);
-        CrashlyticsUncaughtExceptionHandler crashlyticsUncaughtExceptionHandler = new CrashlyticsUncaughtExceptionHandler(new CrashlyticsUncaughtExceptionHandler.CrashListener() { // from class: com.google.firebase.crashlytics.internal.common.CrashlyticsController.1
-            @Override // com.google.firebase.crashlytics.internal.common.CrashlyticsUncaughtExceptionHandler.CrashListener
+        CrashlyticsUncaughtExceptionHandler crashlyticsUncaughtExceptionHandler = new CrashlyticsUncaughtExceptionHandler(new CrashlyticsUncaughtExceptionHandler.CrashListener() {
+            @Override
             public void onUncaughtException(SettingsProvider settingsProvider2, Thread thread, Throwable th) {
                 CrashlyticsController.this.handleUncaughtException(settingsProvider2, thread, th);
             }
@@ -138,9 +134,8 @@ public class CrashlyticsController {
                 }
                 final long currentTimeMillis = System.currentTimeMillis();
                 crashlyticsController = this;
-                Task submitTask = this.crashlyticsWorkers.common.submitTask(new Callable<Task<Void>>() { // from class: com.google.firebase.crashlytics.internal.common.CrashlyticsController.2
-                    /* JADX WARN: Can't rename method to resolve collision */
-                    @Override // java.util.concurrent.Callable
+                Task submitTask = this.crashlyticsWorkers.common.submitTask(new Callable<Task<Void>>() {
+                    @Override
                     public Task<Void> call() throws Exception {
                         long timestampSeconds = CrashlyticsController.getTimestampSeconds(currentTimeMillis);
                         final String currentSessionId = CrashlyticsController.this.getCurrentSessionId();
@@ -153,8 +148,8 @@ public class CrashlyticsController {
                             if (!CrashlyticsController.this.dataCollectionArbiter.isAutomaticDataCollectionEnabled()) {
                                 return Tasks.forResult(null);
                             }
-                            return settingsProvider.getSettingsAsync().onSuccessTask(CrashlyticsController.this.crashlyticsWorkers.common, new SuccessContinuation<Settings, Void>() { // from class: com.google.firebase.crashlytics.internal.common.CrashlyticsController.2.1
-                                @Override // com.google.android.gms.tasks.SuccessContinuation
+                            return settingsProvider.getSettingsAsync().onSuccessTask(CrashlyticsController.this.crashlyticsWorkers.common, new SuccessContinuation<Settings, Void>() {
+                                @Override
                                 public Task<Void> then(Settings settings) throws Exception {
                                     if (settings == null) {
                                         Logger.getLogger().w("Received null app settings, cannot send reports at crash time.");
@@ -200,8 +195,8 @@ public class CrashlyticsController {
         Logger.getLogger().d("Automatic data collection is disabled.");
         Logger.getLogger().v("Notifying that unsent reports are available.");
         this.unsentReportsAvailable.trySetResult(true);
-        Task<TContinuationResult> onSuccessTask = this.dataCollectionArbiter.waitForAutomaticDataCollectionEnabled().onSuccessTask(new SuccessContinuation<Void, Boolean>() { // from class: com.google.firebase.crashlytics.internal.common.CrashlyticsController.3
-            @Override // com.google.android.gms.tasks.SuccessContinuation
+        Task<TContinuationResult> onSuccessTask = this.dataCollectionArbiter.waitForAutomaticDataCollectionEnabled().onSuccessTask(new SuccessContinuation<Void, Boolean>() {
+            @Override
             public Task<Boolean> then(Void r1) throws Exception {
                 return Tasks.forResult(true);
             }
@@ -210,8 +205,7 @@ public class CrashlyticsController {
         return CrashlyticsTasks.race(onSuccessTask, this.reportActionProvided.getTask());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean didCrashOnPreviousExecution() {
+    boolean didCrashOnPreviousExecution() {
         CrashlyticsWorkers.checkBackgroundThread();
         if (!this.crashMarker.isPresent()) {
             String currentSessionId = getCurrentSessionId();
@@ -222,8 +216,7 @@ public class CrashlyticsController {
         return Boolean.TRUE.booleanValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Task<Boolean> checkForUnsentReports() {
+    Task<Boolean> checkForUnsentReports() {
         if (!this.checkForUnsentReportsCalled.compareAndSet(false, true)) {
             Logger.getLogger().w("checkForUnsentReports should only be called once per execution.");
             return Tasks.forResult(false);
@@ -231,28 +224,25 @@ public class CrashlyticsController {
         return this.unsentReportsAvailable.getTask();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Task<Void> sendUnsentReports() {
+    Task<Void> sendUnsentReports() {
         this.reportActionProvided.trySetResult(true);
         return this.unsentReportsHandled.getTask();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Task<Void> deleteUnsentReports() {
+    Task<Void> deleteUnsentReports() {
         this.reportActionProvided.trySetResult(false);
         return this.unsentReportsHandled.getTask();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void submitAllReports(final Task<Settings> task) {
+    void submitAllReports(final Task<Settings> task) {
         if (!this.reportingCoordinator.hasReportsToSend()) {
             Logger.getLogger().v("No crash reports are available to be sent.");
             this.unsentReportsAvailable.trySetResult(false);
             return;
         }
         Logger.getLogger().v("Crash reports are available to be sent.");
-        waitForReportAction().onSuccessTask(this.crashlyticsWorkers.common, new SuccessContinuation<Boolean, Void>() { // from class: com.google.firebase.crashlytics.internal.common.CrashlyticsController.4
-            @Override // com.google.android.gms.tasks.SuccessContinuation
+        waitForReportAction().onSuccessTask(this.crashlyticsWorkers.common, new SuccessContinuation<Boolean, Void>() {
+            @Override
             public Task<Void> then(Boolean bool) throws Exception {
                 if (!bool.booleanValue()) {
                     Logger.getLogger().v("Deleting cached crash reports...");
@@ -263,8 +253,8 @@ public class CrashlyticsController {
                 }
                 Logger.getLogger().d("Sending cached crash reports...");
                 CrashlyticsController.this.dataCollectionArbiter.grantDataCollectionPermission(bool.booleanValue());
-                return task.onSuccessTask(CrashlyticsController.this.crashlyticsWorkers.common, new SuccessContinuation<Settings, Void>() { // from class: com.google.firebase.crashlytics.internal.common.CrashlyticsController.4.1
-                    @Override // com.google.android.gms.tasks.SuccessContinuation
+                return task.onSuccessTask(CrashlyticsController.this.crashlyticsWorkers.common, new SuccessContinuation<Settings, Void>() {
+                    @Override
                     public Task<Void> then(Settings settings) throws Exception {
                         if (settings != null) {
                             CrashlyticsController.this.logAnalyticsAppExceptionEvents();
@@ -280,16 +270,14 @@ public class CrashlyticsController {
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void writeToLog(long j, String str) {
+    void writeToLog(long j, String str) {
         if (isHandlingException()) {
             return;
         }
         this.logFileManager.writeToLog(j, str);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void writeNonFatalException(Thread thread, Throwable th, Map<String, String> map) {
+    void writeNonFatalException(Thread thread, Throwable th, Map<String, String> map) {
         long currentTimeMillis = System.currentTimeMillis();
         if (isHandlingException()) {
             return;
@@ -303,8 +291,7 @@ public class CrashlyticsController {
         this.reportingCoordinator.persistNonFatalEvent(th, thread, new EventMetadata(currentSessionId, timestampSeconds, map));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void logFatalException(Thread thread, Throwable th) {
+    void logFatalException(Thread thread, Throwable th) {
         SettingsProvider settingsProvider = this.settingsProvider;
         if (settingsProvider == null) {
             Logger.getLogger().w("settingsProvider not set");
@@ -313,13 +300,11 @@ public class CrashlyticsController {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setUserId(String str) {
+    void setUserId(String str) {
         this.userMetadata.setUserId(str);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setCustomKey(String str, String str2) {
+    void setCustomKey(String str, String str2) {
         try {
             this.userMetadata.setCustomKey(str, str2);
         } catch (IllegalArgumentException e) {
@@ -331,13 +316,11 @@ public class CrashlyticsController {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setCustomKeys(Map<String, String> map) {
+    void setCustomKeys(Map<String, String> map) {
         this.userMetadata.setCustomKeys(map);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setInternalKey(String str, String str2) {
+    void setInternalKey(String str, String str2) {
         try {
             this.userMetadata.setInternalKey(str, str2);
         } catch (IllegalArgumentException e) {
@@ -350,21 +333,18 @@ public class CrashlyticsController {
     }
 
     void openSession(final String str) {
-        this.crashlyticsWorkers.common.submit(new Runnable() { // from class: com.google.firebase.crashlytics.internal.common.CrashlyticsController$$ExternalSyntheticLambda0
-            @Override // java.lang.Runnable
+        this.crashlyticsWorkers.common.submit(new Runnable() {
+            @Override
             public final void run() {
-                CrashlyticsController.this.m9752xe0c67ca9(str);
+                CrashlyticsController.this.m9753xe0c67ca9(str);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$openSession$1$com-google-firebase-crashlytics-internal-common-CrashlyticsController  reason: not valid java name */
-    public /* synthetic */ void m9752xe0c67ca9(String str) {
+    void m9753xe0c67ca9(String str) {
         doOpenSession(str, false);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public String getCurrentSessionId() {
         SortedSet<String> listSortedOpenSessionIds = this.reportingCoordinator.listSortedOpenSessionIds();
         if (listSortedOpenSessionIds.isEmpty()) {
@@ -373,8 +353,7 @@ public class CrashlyticsController {
         return listSortedOpenSessionIds.first();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean finalizeSessions(SettingsProvider settingsProvider) {
+    boolean finalizeSessions(SettingsProvider settingsProvider) {
         CrashlyticsWorkers.checkBackgroundThread();
         if (isHandlingException()) {
             Logger.getLogger().w("Skipping session finalization because a crash has already occurred.");
@@ -391,7 +370,6 @@ public class CrashlyticsController {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void doOpenSession(String str, Boolean bool) {
         long currentTimestampSeconds = getCurrentTimestampSeconds();
         Logger.getLogger().d("Opening a new session with ID " + str);
@@ -408,7 +386,6 @@ public class CrashlyticsController {
         doCloseSessions(false, settingsProvider, false);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     private void doCloseSessions(boolean z, SettingsProvider settingsProvider, boolean z2) {
         String str;
         CrashlyticsWorkers.checkBackgroundThread();
@@ -439,8 +416,7 @@ public class CrashlyticsController {
         return this.fileStore.getCommonFiles(APP_EXCEPTION_MARKER_FILTER);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void saveVersionControlInfo() {
+    void saveVersionControlInfo() {
         try {
             String versionControlInfo = getVersionControlInfo();
             if (versionControlInfo != null) {
@@ -556,12 +532,10 @@ public class CrashlyticsController {
         return getTimestampSeconds(System.currentTimeMillis());
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static long getTimestampSeconds(long j) {
         return j / 1000;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void doWriteAppExceptionMarker(long j) {
         try {
             if (this.fileStore.getCommonFile(APP_EXCEPTION_MARKER_PREFIX + j).createNewFile()) {
@@ -599,7 +573,6 @@ public class CrashlyticsController {
         return crashlyticsUncaughtExceptionHandler != null && crashlyticsUncaughtExceptionHandler.isHandlingException();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public Task<Void> logAnalyticsAppExceptionEvents() {
         ArrayList arrayList = new ArrayList();
         for (File file : listAppExceptionMarkerFiles()) {
@@ -619,8 +592,8 @@ public class CrashlyticsController {
             return Tasks.forResult(null);
         }
         Logger.getLogger().d("Logging app exception event to Firebase Analytics");
-        return Tasks.call(new ScheduledThreadPoolExecutor(1), new Callable<Void>() { // from class: com.google.firebase.crashlytics.internal.common.CrashlyticsController.5
-            @Override // java.util.concurrent.Callable
+        return Tasks.call(new ScheduledThreadPoolExecutor(1), new Callable<Void>() {
+            @Override
             public Void call() throws Exception {
                 Bundle bundle = new Bundle();
                 bundle.putInt(CrashlyticsController.FIREBASE_CRASH_TYPE, 1);
@@ -631,7 +604,6 @@ public class CrashlyticsController {
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static void deleteFiles(List<File> list) {
         for (File file : list) {
             file.delete();

@@ -12,7 +12,6 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
-/* loaded from: classes3.dex */
 public class BasicNetwork implements Network {
     private static final int DEFAULT_POOL_SIZE = 4096;
     private final BaseHttpStack mBaseHttpStack;
@@ -42,7 +41,7 @@ public class BasicNetwork implements Network {
         this.mPool = byteArrayPool;
     }
 
-    @Override // com.android.volley.Network
+    @Override
     public NetworkResponse performRequest(Request<?> request) throws VolleyError {
         IOException iOException;
         HttpResponse httpResponse;

@@ -21,7 +21,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
 import org.checkerframework.checker.nullness.qual.RequiresNonNull;
-/* loaded from: classes3.dex */
 public abstract class DownloadService extends Service {
     public static final String ACTION_ADD_DOWNLOAD = "androidx.media3.exoplayer.downloadService.action.ADD_DOWNLOAD";
     public static final String ACTION_INIT = "androidx.media3.exoplayer.downloadService.action.INIT";
@@ -52,7 +51,6 @@ public abstract class DownloadService extends Service {
     private boolean startedInForeground;
     private boolean taskRemoved;
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static boolean needsStartedService(int i) {
         return i == 2 || i == 5 || i == 7;
     }
@@ -161,8 +159,7 @@ public abstract class DownloadService extends Service {
         downloadManagerHelpers.clear();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // android.app.Service
+    @Override
     public void onCreate() {
         String str = this.channelId;
         if (str != null) {
@@ -184,7 +181,7 @@ public abstract class DownloadService extends Service {
         downloadManagerHelper.attachService(this);
     }
 
-    @Override // android.app.Service
+    @Override
     public int onStartCommand(Intent intent, int i, int i2) {
         String str;
         String str2;
@@ -322,7 +319,7 @@ public abstract class DownloadService extends Service {
         return 1;
     }
 
-    @Override // android.app.Service
+    @Override
     public void onTaskRemoved(Intent intent) {
         this.taskRemoved = true;
     }
@@ -332,7 +329,7 @@ public abstract class DownloadService extends Service {
         stopSelf();
     }
 
-    @Override // android.app.Service
+    @Override
     public void onDestroy() {
         this.isDestroyed = true;
         ((DownloadManagerHelper) Preconditions.checkNotNull(this.downloadManagerHelper)).detachService(this);
@@ -342,7 +339,7 @@ public abstract class DownloadService extends Service {
         }
     }
 
-    @Override // android.app.Service
+    @Override
     public final IBinder onBind(Intent intent) {
         throw new UnsupportedOperationException();
     }
@@ -355,7 +352,6 @@ public abstract class DownloadService extends Service {
         foregroundNotificationUpdater.invalidate();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void notifyDownloads(List<Download> list) {
         if (this.foregroundNotificationUpdater != null) {
             for (int i = 0; i < list.size(); i++) {
@@ -367,7 +363,6 @@ public abstract class DownloadService extends Service {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void notifyDownloadChanged(Download download) {
         if (this.foregroundNotificationUpdater != null) {
             boolean needsStartedService = needsStartedService(download.state);
@@ -380,7 +375,6 @@ public abstract class DownloadService extends Service {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void notifyDownloadRemoved() {
         ForegroundNotificationUpdater foregroundNotificationUpdater = this.foregroundNotificationUpdater;
         if (foregroundNotificationUpdater != null) {
@@ -388,12 +382,10 @@ public abstract class DownloadService extends Service {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public boolean isStopped() {
         return this.isStopped;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void onIdle() {
         ForegroundNotificationUpdater foregroundNotificationUpdater = this.foregroundNotificationUpdater;
         if (foregroundNotificationUpdater != null) {
@@ -413,7 +405,6 @@ public abstract class DownloadService extends Service {
         return getIntent(context, cls, str).putExtra("foreground", z);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static Intent getIntent(Context context, Class<? extends DownloadService> cls, String str) {
         return new Intent(context, cls).setAction(str);
     }
@@ -426,9 +417,7 @@ public abstract class DownloadService extends Service {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public final class ForegroundNotificationUpdater {
+    private final class ForegroundNotificationUpdater {
         private final Handler handler = new Handler(Looper.getMainLooper());
         private boolean notificationDisplayed;
         private final int notificationId;
@@ -463,7 +452,6 @@ public abstract class DownloadService extends Service {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void update() {
             DownloadManager downloadManager = ((DownloadManagerHelper) Preconditions.checkNotNull(DownloadService.this.downloadManagerHelper)).downloadManager;
             Notification foregroundNotification = DownloadService.this.getForegroundNotification(downloadManager.getCurrentDownloads(), downloadManager.getNotMetRequirements());
@@ -477,8 +465,8 @@ public abstract class DownloadService extends Service {
             }
             if (this.periodicUpdatesStarted) {
                 this.handler.removeCallbacksAndMessages(null);
-                this.handler.postDelayed(new Runnable() { // from class: androidx.media3.exoplayer.offline.DownloadService$ForegroundNotificationUpdater$$ExternalSyntheticLambda0
-                    @Override // java.lang.Runnable
+                this.handler.postDelayed(new Runnable() {
+                    @Override
                     public final void run() {
                         DownloadService.ForegroundNotificationUpdater.this.update();
                     }
@@ -487,9 +475,7 @@ public abstract class DownloadService extends Service {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class DownloadManagerHelper implements DownloadManager.Listener {
+    private static final class DownloadManagerHelper implements DownloadManager.Listener {
         private final Context context;
         private final DownloadManager downloadManager;
         private DownloadService downloadService;
@@ -512,8 +498,8 @@ public abstract class DownloadService extends Service {
             Preconditions.checkState(this.downloadService == null);
             this.downloadService = downloadService;
             if (this.downloadManager.isInitialized()) {
-                Util.createHandlerForCurrentOrMainLooper().postAtFrontOfQueue(new Runnable() { // from class: androidx.media3.exoplayer.offline.DownloadService$DownloadManagerHelper$$ExternalSyntheticLambda0
-                    @Override // java.lang.Runnable
+                Util.createHandlerForCurrentOrMainLooper().postAtFrontOfQueue(new Runnable() {
+                    @Override
                     public final void run() {
                         DownloadService.DownloadManagerHelper.this.m8937xee6ee963(downloadService);
                     }
@@ -521,9 +507,7 @@ public abstract class DownloadService extends Service {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$attachService$0$androidx-media3-exoplayer-offline-DownloadService$DownloadManagerHelper  reason: not valid java name */
-        public /* synthetic */ void m8937xee6ee963(DownloadService downloadService) {
+        void m8937xee6ee963(DownloadService downloadService) {
             downloadService.notifyDownloads(this.downloadManager.getCurrentDownloads());
         }
 
@@ -558,7 +542,7 @@ public abstract class DownloadService extends Service {
             }
         }
 
-        @Override // androidx.media3.exoplayer.offline.DownloadManager.Listener
+        @Override
         public void onInitialized(DownloadManager downloadManager) {
             DownloadService downloadService = this.downloadService;
             if (downloadService != null) {
@@ -566,7 +550,7 @@ public abstract class DownloadService extends Service {
             }
         }
 
-        @Override // androidx.media3.exoplayer.offline.DownloadManager.Listener
+        @Override
         public void onDownloadChanged(DownloadManager downloadManager, Download download, Exception exc) {
             DownloadService downloadService = this.downloadService;
             if (downloadService != null) {
@@ -578,7 +562,7 @@ public abstract class DownloadService extends Service {
             }
         }
 
-        @Override // androidx.media3.exoplayer.offline.DownloadManager.Listener
+        @Override
         public void onDownloadRemoved(DownloadManager downloadManager, Download download) {
             DownloadService downloadService = this.downloadService;
             if (downloadService != null) {
@@ -586,7 +570,7 @@ public abstract class DownloadService extends Service {
             }
         }
 
-        @Override // androidx.media3.exoplayer.offline.DownloadManager.Listener
+        @Override
         public final void onIdle(DownloadManager downloadManager) {
             DownloadService downloadService = this.downloadService;
             if (downloadService != null) {
@@ -594,12 +578,12 @@ public abstract class DownloadService extends Service {
             }
         }
 
-        @Override // androidx.media3.exoplayer.offline.DownloadManager.Listener
+        @Override
         public void onRequirementsStateChanged(DownloadManager downloadManager, Requirements requirements, int i) {
             updateScheduler();
         }
 
-        @Override // androidx.media3.exoplayer.offline.DownloadManager.Listener
+        @Override
         public void onWaitingForRequirementsChanged(DownloadManager downloadManager, boolean z) {
             if (z || downloadManager.getDownloadsPaused() || !serviceMayNeedRestart()) {
                 return;

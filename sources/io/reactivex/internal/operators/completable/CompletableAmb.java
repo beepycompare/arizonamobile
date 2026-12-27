@@ -9,7 +9,6 @@ import io.reactivex.exceptions.Exceptions;
 import io.reactivex.internal.disposables.EmptyDisposable;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.atomic.AtomicBoolean;
-/* loaded from: classes5.dex */
 public final class CompletableAmb extends Completable {
     private final CompletableSource[] sources;
     private final Iterable<? extends CompletableSource> sourcesIterable;
@@ -19,7 +18,7 @@ public final class CompletableAmb extends Completable {
         this.sourcesIterable = iterable;
     }
 
-    @Override // io.reactivex.Completable
+    @Override
     public void subscribeActual(CompletableObserver completableObserver) {
         int length;
         CompletableSource[] completableSourceArr = this.sources;
@@ -74,7 +73,6 @@ public final class CompletableAmb extends Completable {
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class Amb implements CompletableObserver {
         final CompletableObserver downstream;
         final AtomicBoolean once;
@@ -87,7 +85,7 @@ public final class CompletableAmb extends Completable {
             this.downstream = completableObserver;
         }
 
-        @Override // io.reactivex.CompletableObserver, io.reactivex.MaybeObserver
+        @Override
         public void onComplete() {
             if (this.once.compareAndSet(false, true)) {
                 this.set.delete(this.upstream);
@@ -96,7 +94,7 @@ public final class CompletableAmb extends Completable {
             }
         }
 
-        @Override // io.reactivex.CompletableObserver
+        @Override
         public void onError(Throwable th) {
             if (this.once.compareAndSet(false, true)) {
                 this.set.delete(this.upstream);
@@ -107,7 +105,7 @@ public final class CompletableAmb extends Completable {
             RxJavaPlugins.onError(th);
         }
 
-        @Override // io.reactivex.CompletableObserver
+        @Override
         public void onSubscribe(Disposable disposable) {
             this.upstream = disposable;
             this.set.add(disposable);

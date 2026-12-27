@@ -29,7 +29,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.SortedSet;
 import java.util.concurrent.Executor;
-/* loaded from: classes4.dex */
 public class SessionReportingCoordinator {
     private static final int DEFAULT_BUFFER_SIZE = 8192;
     private static final int EVENT_THREAD_IMPORTANCE = 4;
@@ -120,8 +119,8 @@ public class SessionReportingCoordinator {
         ArrayList arrayList = new ArrayList();
         for (CrashlyticsReportWithSessionId crashlyticsReportWithSessionId : loadFinalizedReports) {
             if (str == null || str.equals(crashlyticsReportWithSessionId.getSessionId())) {
-                arrayList.add(this.reportsSender.enqueueReport(ensureHasFid(crashlyticsReportWithSessionId), str != null).continueWith(executor, new Continuation() { // from class: com.google.firebase.crashlytics.internal.common.SessionReportingCoordinator$$ExternalSyntheticLambda2
-                    @Override // com.google.android.gms.tasks.Continuation
+                arrayList.add(this.reportsSender.enqueueReport(ensureHasFid(crashlyticsReportWithSessionId), str != null).continueWith(executor, new Continuation() {
+                    @Override
                     public final Object then(Task task) {
                         boolean onReportSendComplete;
                         onReportSendComplete = SessionReportingCoordinator.this.onReportSendComplete(task);
@@ -179,10 +178,10 @@ public class SessionReportingCoordinator {
         final boolean equals = str.equals("crash");
         final CrashlyticsReport.Session.Event addMetaDataToEvent = addMetaDataToEvent(this.dataCapture.captureEventData(th, thread, str, eventMetadata.getTimestamp(), 4, 8, z), eventMetadata.getAdditionalCustomKeys());
         if (!z) {
-            this.crashlyticsWorkers.diskWrite.submit(new Runnable() { // from class: com.google.firebase.crashlytics.internal.common.SessionReportingCoordinator$$ExternalSyntheticLambda0
-                @Override // java.lang.Runnable
+            this.crashlyticsWorkers.diskWrite.submit(new Runnable() {
+                @Override
                 public final void run() {
-                    SessionReportingCoordinator.this.m9764x631b9fbf(addMetaDataToEvent, eventMetadata, equals);
+                    SessionReportingCoordinator.this.m9765x631b9fbf(addMetaDataToEvent, eventMetadata, equals);
                 }
             });
         } else {
@@ -190,14 +189,11 @@ public class SessionReportingCoordinator {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$persistEvent$0$com-google-firebase-crashlytics-internal-common-SessionReportingCoordinator  reason: not valid java name */
-    public /* synthetic */ void m9764x631b9fbf(CrashlyticsReport.Session.Event event, EventMetadata eventMetadata, boolean z) {
+    void m9765x631b9fbf(CrashlyticsReport.Session.Event event, EventMetadata eventMetadata, boolean z) {
         Logger.getLogger().d("disk worker: log non-fatal event to persistence");
         this.reportPersistence.persistEvent(event, eventMetadata.getSessionId(), z);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public boolean onReportSendComplete(Task<CrashlyticsReportWithSessionId> task) {
         if (task.isSuccessful()) {
             CrashlyticsReportWithSessionId result = task.getResult();
@@ -220,8 +216,8 @@ public class SessionReportingCoordinator {
         for (Map.Entry<String, String> entry : map.entrySet()) {
             arrayList.add(CrashlyticsReport.CustomAttribute.builder().setKey(entry.getKey()).setValue(entry.getValue()).build());
         }
-        Collections.sort(arrayList, new Comparator() { // from class: com.google.firebase.crashlytics.internal.common.SessionReportingCoordinator$$ExternalSyntheticLambda1
-            @Override // java.util.Comparator
+        Collections.sort(arrayList, new Comparator() {
+            @Override
             public final int compare(Object obj, Object obj2) {
                 int compareTo;
                 compareTo = ((CrashlyticsReport.CustomAttribute) obj).getKey().compareTo(((CrashlyticsReport.CustomAttribute) obj2).getKey());

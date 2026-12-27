@@ -4,41 +4,38 @@ import android.content.Context;
 import android.database.sqlite.SQLiteDatabase;
 import io.appmetrica.analytics.logger.appmetrica.internal.PublicLogger;
 import java.io.Closeable;
-/* loaded from: classes5.dex */
 public final class Bc implements Q6 {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final Context f480a;
+    public final Context f479a;
     public final String b;
     public final Jn c;
-    public final C0627ua d;
-    public C0495p7 e;
+    public final C0628ua d;
+    public C0496p7 e;
 
     public Bc(Context context, String str, Jn jn) {
-        this(context, str, new C0627ua(str), jn);
+        this(context, str, new C0628ua(str), jn);
     }
 
-    @Override // io.appmetrica.analytics.impl.Q6
+    @Override
     public final synchronized SQLiteDatabase a() {
-        C0495p7 c0495p7;
+        C0496p7 c0496p7;
         try {
             this.d.a();
-            c0495p7 = new C0495p7(this.f480a, this.b, this.c, PublicLogger.getAnonymousInstance());
-            this.e = c0495p7;
+            c0496p7 = new C0496p7(this.f479a, this.b, this.c, PublicLogger.getAnonymousInstance());
+            this.e = c0496p7;
         } catch (Throwable unused) {
             return null;
         }
-        return c0495p7.getWritableDatabase();
+        return c0496p7.getWritableDatabase();
     }
 
-    public Bc(Context context, String str, C0627ua c0627ua, Jn jn) {
-        this.f480a = context;
+    public Bc(Context context, String str, C0628ua c0628ua, Jn jn) {
+        this.f479a = context;
         this.b = str;
-        this.d = c0627ua;
+        this.d = c0628ua;
         this.c = jn;
     }
 
-    @Override // io.appmetrica.analytics.impl.Q6
+    @Override
     public final synchronized void a(SQLiteDatabase sQLiteDatabase) {
         if (sQLiteDatabase != null) {
             try {

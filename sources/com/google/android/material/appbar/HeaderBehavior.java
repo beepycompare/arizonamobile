@@ -9,9 +9,7 @@ import android.view.ViewConfiguration;
 import android.widget.OverScroller;
 import androidx.coordinatorlayout.widget.CoordinatorLayout;
 import androidx.core.math.MathUtils;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public abstract class HeaderBehavior<V extends View> extends ViewOffsetBehavior<V> {
+abstract class HeaderBehavior<V extends View> extends ViewOffsetBehavior<V> {
     private static final int INVALID_POINTER = -1;
     private int activePointerId;
     private Runnable flingRunnable;
@@ -39,7 +37,7 @@ public abstract class HeaderBehavior<V extends View> extends ViewOffsetBehavior<
         this.touchSlop = -1;
     }
 
-    @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
+    @Override
     public boolean onInterceptTouchEvent(CoordinatorLayout coordinatorLayout, V v, MotionEvent motionEvent) {
         int findPointerIndex;
         if (this.touchSlop < 0) {
@@ -80,76 +78,109 @@ public abstract class HeaderBehavior<V extends View> extends ViewOffsetBehavior<
         return false;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:27:0x007a  */
-    /* JADX WARN: Removed duplicated region for block: B:30:0x0084  */
-    /* JADX WARN: Removed duplicated region for block: B:33:0x008b A[ADDED_TO_REGION] */
-    @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public boolean onTouchEvent(CoordinatorLayout coordinatorLayout, V v, MotionEvent motionEvent) {
-        boolean z;
-        VelocityTracker velocityTracker;
-        VelocityTracker velocityTracker2;
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked == 1) {
-            VelocityTracker velocityTracker3 = this.velocityTracker;
-            if (velocityTracker3 != null) {
-                velocityTracker3.addMovement(motionEvent);
-                this.velocityTracker.computeCurrentVelocity(1000);
-                fling(coordinatorLayout, v, -getScrollRangeForDragFling(v), 0, this.velocityTracker.getYVelocity(this.activePointerId));
-                z = true;
-                this.isBeingDragged = false;
-                this.activePointerId = -1;
-                velocityTracker = this.velocityTracker;
-                if (velocityTracker != null) {
-                    velocityTracker.recycle();
-                    this.velocityTracker = null;
-                }
-                velocityTracker2 = this.velocityTracker;
-                if (velocityTracker2 != null) {
-                }
-                if (this.isBeingDragged) {
-                }
-            }
-        } else {
-            if (actionMasked == 2) {
-                int findPointerIndex = motionEvent.findPointerIndex(this.activePointerId);
-                if (findPointerIndex == -1) {
-                    return false;
-                }
-                int y = (int) motionEvent.getY(findPointerIndex);
-                this.lastMotionY = y;
-                scroll(coordinatorLayout, v, this.lastMotionY - y, getMaxDragOffset(v), 0);
-            } else if (actionMasked != 3) {
-                if (actionMasked == 6) {
-                    int i = motionEvent.getActionIndex() == 0 ? 1 : 0;
-                    this.activePointerId = motionEvent.getPointerId(i);
-                    this.lastMotionY = (int) (motionEvent.getY(i) + 0.5f);
-                }
-            }
-            z = false;
-            velocityTracker2 = this.velocityTracker;
-            if (velocityTracker2 != null) {
-                velocityTracker2.addMovement(motionEvent);
-            }
-            return !this.isBeingDragged || z;
-        }
-        z = false;
-        this.isBeingDragged = false;
-        this.activePointerId = -1;
-        velocityTracker = this.velocityTracker;
-        if (velocityTracker != null) {
-        }
-        velocityTracker2 = this.velocityTracker;
-        if (velocityTracker2 != null) {
-        }
-        if (this.isBeingDragged) {
-        }
+    public boolean onTouchEvent(androidx.coordinatorlayout.widget.CoordinatorLayout r10, V r11, android.view.MotionEvent r12) {
+        /*
+            r9 = this;
+            int r1 = r12.getActionMasked()
+            r6 = -1
+            r7 = 0
+            r8 = 1
+            if (r1 == r8) goto L4d
+            r3 = 2
+            if (r1 == r3) goto L2d
+            r2 = 3
+            if (r1 == r2) goto L71
+            r2 = 6
+            if (r1 == r2) goto L13
+            goto L4b
+        L13:
+            int r1 = r12.getActionIndex()
+            if (r1 != 0) goto L1b
+            r1 = r8
+            goto L1c
+        L1b:
+            r1 = r7
+        L1c:
+            int r2 = r12.getPointerId(r1)
+            r9.activePointerId = r2
+            float r1 = r12.getY(r1)
+            r2 = 1056964608(0x3f000000, float:0.5)
+            float r1 = r1 + r2
+            int r1 = (int) r1
+            r9.lastMotionY = r1
+            goto L4b
+        L2d:
+            int r1 = r9.activePointerId
+            int r1 = r12.findPointerIndex(r1)
+            if (r1 != r6) goto L36
+            return r7
+        L36:
+            float r1 = r12.getY(r1)
+            int r1 = (int) r1
+            int r3 = r9.lastMotionY
+            int r3 = r3 - r1
+            r9.lastMotionY = r1
+            int r4 = r9.getMaxDragOffset(r11)
+            r5 = 0
+            r0 = r9
+            r1 = r10
+            r2 = r11
+            r0.scroll(r1, r2, r3, r4, r5)
+        L4b:
+            r1 = r7
+            goto L80
+        L4d:
+            android.view.VelocityTracker r1 = r9.velocityTracker
+            if (r1 == 0) goto L71
+            r1.addMovement(r12)
+            android.view.VelocityTracker r1 = r9.velocityTracker
+            r3 = 1000(0x3e8, float:1.401E-42)
+            r1.computeCurrentVelocity(r3)
+            android.view.VelocityTracker r1 = r9.velocityTracker
+            int r3 = r9.activePointerId
+            float r5 = r1.getYVelocity(r3)
+            int r1 = r9.getScrollRangeForDragFling(r11)
+            int r3 = -r1
+            r4 = 0
+            r0 = r9
+            r1 = r10
+            r2 = r11
+            r0.fling(r1, r2, r3, r4, r5)
+            r1 = r8
+            goto L72
+        L71:
+            r1 = r7
+        L72:
+            r9.isBeingDragged = r7
+            r9.activePointerId = r6
+            android.view.VelocityTracker r2 = r9.velocityTracker
+            if (r2 == 0) goto L80
+            r2.recycle()
+            r2 = 0
+            r9.velocityTracker = r2
+        L80:
+            android.view.VelocityTracker r2 = r9.velocityTracker
+            if (r2 == 0) goto L87
+            r2.addMovement(r12)
+        L87:
+            boolean r0 = r9.isBeingDragged
+            if (r0 != 0) goto L8f
+            if (r1 == 0) goto L8e
+            goto L8f
+        L8e:
+            return r7
+        L8f:
+            return r8
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.material.appbar.HeaderBehavior.onTouchEvent(androidx.coordinatorlayout.widget.CoordinatorLayout, android.view.View, android.view.MotionEvent):boolean");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int setHeaderTopBottomOffset(CoordinatorLayout coordinatorLayout, V v, int i) {
+    int setHeaderTopBottomOffset(CoordinatorLayout coordinatorLayout, V v, int i) {
         return setHeaderTopBottomOffset(coordinatorLayout, v, i, Integer.MIN_VALUE, Integer.MAX_VALUE);
     }
 
@@ -167,8 +198,7 @@ public abstract class HeaderBehavior<V extends View> extends ViewOffsetBehavior<
         return getTopAndBottomOffset();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final int scroll(CoordinatorLayout coordinatorLayout, V v, int i, int i2, int i3) {
+    final int scroll(CoordinatorLayout coordinatorLayout, V v, int i, int i2, int i3) {
         return setHeaderTopBottomOffset(coordinatorLayout, v, getTopBottomOffsetForScrollingSibling() - i, i2, i3);
     }
 
@@ -206,9 +236,7 @@ public abstract class HeaderBehavior<V extends View> extends ViewOffsetBehavior<
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public class FlingRunnable implements Runnable {
+    private class FlingRunnable implements Runnable {
         private final V layout;
         private final CoordinatorLayout parent;
 
@@ -217,7 +245,7 @@ public abstract class HeaderBehavior<V extends View> extends ViewOffsetBehavior<
             this.layout = v;
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             if (this.layout == null || HeaderBehavior.this.scroller == null) {
                 return;

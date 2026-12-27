@@ -10,7 +10,6 @@ import androidx.cardview.widget.CardView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.arizonagames.feature.arizona.family.R;
-/* loaded from: classes3.dex */
 public final class FamilyTerritoriesItemBinding implements ViewBinding {
     public final CardView buttonAlliance;
     public final TextView coins;
@@ -34,7 +33,7 @@ public final class FamilyTerritoriesItemBinding implements ViewBinding {
         this.uniq = imageView;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

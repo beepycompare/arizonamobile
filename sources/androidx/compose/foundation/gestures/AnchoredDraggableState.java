@@ -23,7 +23,6 @@ import kotlin.Deprecated;
 import kotlin.DeprecationLevel;
 import kotlin.Metadata;
 import kotlin.ReplaceWith;
-import kotlin.ResultKt;
 import kotlin.Unit;
 import kotlin.coroutines.Continuation;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
@@ -35,9 +34,7 @@ import kotlin.jvm.functions.Function4;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.ranges.RangesKt;
-/* compiled from: AnchoredDraggable.kt */
 @Metadata(d1 = {"\u0000\u0081\u0001\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0007\n\u0002\u0010\u0007\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0018\u0002\n\u0002\b1\n\u0002\u0010\u0002\n\u0002\b\t\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\n*\u0001q\b\u0007\u0018\u0000 \u0085\u0001*\u0004\b\u0000\u0010\u00012\u00020\u0002:\u0002\u0085\u0001B\u000f\u0012\u0006\u0010\u0003\u001a\u00028\u0000¢\u0006\u0004\b\u0004\u0010\u0005B\u001f\b\u0016\u0012\u0006\u0010\u0003\u001a\u00028\u0000\u0012\f\u0010\u0006\u001a\b\u0012\u0004\u0012\u00028\u00000\u0007¢\u0006\u0004\b\u0004\u0010\bB4\b\u0017\u0012\u0006\u0010\u0003\u001a\u00028\u0000\u0012!\u0010\t\u001a\u001d\u0012\u0013\u0012\u00118\u0000¢\u0006\f\b\u000b\u0012\b\b\f\u0012\u0004\b\b(\r\u0012\u0004\u0012\u00020\u000e0\n¢\u0006\u0004\b\u0004\u0010\u000fBD\b\u0017\u0012\u0006\u0010\u0003\u001a\u00028\u0000\u0012\f\u0010\u0006\u001a\b\u0012\u0004\u0012\u00028\u00000\u0007\u0012#\b\u0002\u0010\t\u001a\u001d\u0012\u0013\u0012\u00118\u0000¢\u0006\f\b\u000b\u0012\b\b\f\u0012\u0004\b\b(\r\u0012\u0004\u0012\u00020\u000e0\n¢\u0006\u0004\b\u0004\u0010\u0010J\u0015\u0010E\u001a\u00028\u00002\u0006\u0010F\u001a\u00020\u0016H\u0002¢\u0006\u0002\u0010GJ\u0015\u0010H\u001a\u00028\u00002\u0006\u0010F\u001a\u00020\u0016H\u0002¢\u0006\u0002\u0010GJ\b\u0010P\u001a\u00020\u0016H\u0007J\u001d\u0010R\u001a\u00020\u00162\u0006\u0010S\u001a\u00028\u00002\u0006\u0010T\u001a\u00028\u0000H\u0007¢\u0006\u0002\u0010UJ#\u0010f\u001a\u00020g2\f\u0010h\u001a\b\u0012\u0004\u0012\u00028\u00000\u00072\b\b\u0002\u0010i\u001a\u00028\u0000¢\u0006\u0002\u0010jJ\u001c\u0010k\u001a\u00020g2\f\u0010l\u001a\b\u0012\u0004\u0012\u00020\u00160!H\u0086@¢\u0006\u0002\u0010mJ\u0016\u0010k\u001a\u00020\u00162\u0006\u0010n\u001a\u00020\u0016H\u0087@¢\u0006\u0002\u0010oJ\\\u0010s\u001a\u00020g2\b\b\u0002\u0010t\u001a\u00020u2B\u0010v\u001a>\b\u0001\u0012\u0004\u0012\u00020x\u0012\u0019\u0012\u0017\u0012\u0004\u0012\u00028\u00000\u0007¢\u0006\f\b\u000b\u0012\b\b\f\u0012\u0004\b\b(\u0006\u0012\n\u0012\b\u0012\u0004\u0012\u00020g0y\u0012\u0006\u0012\u0004\u0018\u00010\u00020w¢\u0006\u0002\bzH\u0086@¢\u0006\u0002\u0010{Jy\u0010s\u001a\u00020g2\u0006\u0010A\u001a\u00028\u00002\b\b\u0002\u0010t\u001a\u00020u2W\u0010v\u001aS\b\u0001\u0012\u0004\u0012\u00020x\u0012\u0019\u0012\u0017\u0012\u0004\u0012\u00028\u00000\u0007¢\u0006\f\b\u000b\u0012\b\b\f\u0012\u0004\b\b(}\u0012\u0013\u0012\u00118\u0000¢\u0006\f\b\u000b\u0012\b\b\f\u0012\u0004\b\b(A\u0012\n\u0012\b\u0012\u0004\u0012\u00020g0y\u0012\u0006\u0012\u0004\u0018\u00010\u00020|¢\u0006\u0002\bzH\u0086@¢\u0006\u0002\u0010~J\u0017\u0010\u007f\u001a\u00020\u00162\u0007\u0010\u0080\u0001\u001a\u00020\u0016H\u0000¢\u0006\u0003\b\u0081\u0001J\u0010\u0010\u0082\u0001\u001a\u00020\u00162\u0007\u0010\u0080\u0001\u001a\u00020\u0016J\u0017\u0010\u0083\u0001\u001a\u00020\u000e2\u0006\u0010A\u001a\u00028\u0000H\u0002¢\u0006\u0003\u0010\u0084\u0001R5\u0010\t\u001a\u001d\u0012\u0013\u0012\u00118\u0000¢\u0006\f\b\u000b\u0012\b\b\f\u0012\u0004\b\b(\r\u0012\u0004\u0012\u00020\u000e0\nX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0011\u0010\u0012\"\u0004\b\u0013\u0010\u0014R5\u0010\u0015\u001a\u001d\u0012\u0013\u0012\u00110\u0016¢\u0006\f\b\u000b\u0012\b\b\f\u0012\u0004\b\b(\u0017\u0012\u0004\u0012\u00020\u00160\nX\u0080.¢\u0006\u000e\n\u0000\u001a\u0004\b\u0018\u0010\u0012\"\u0004\b\u0019\u0010\u0014R \u0010\u001a\u001a\b\u0012\u0004\u0012\u00020\u00160\u001bX\u0080.¢\u0006\u000e\n\u0000\u001a\u0004\b\u001c\u0010\u001d\"\u0004\b\u001e\u0010\u001fR8\u0010\"\u001a\b\u0012\u0004\u0012\u00020\u00160!2\f\u0010 \u001a\b\u0012\u0004\u0012\u00020\u00160!8\u0006@@X\u0087.¢\u0006\u0014\n\u0000\u0012\u0004\b#\u0010$\u001a\u0004\b%\u0010&\"\u0004\b'\u0010(R8\u0010*\u001a\b\u0012\u0004\u0012\u00020\u00160)2\f\u0010 \u001a\b\u0012\u0004\u0012\u00020\u00160)8\u0006@@X\u0087.¢\u0006\u0014\n\u0000\u0012\u0004\b+\u0010$\u001a\u0004\b,\u0010-\"\u0004\b.\u0010/R\u001a\u00100\u001a\u00020\u000e8@X\u0080\u0004¢\u0006\f\u0012\u0004\b1\u0010$\u001a\u0004\b2\u00103R\u000e\u00104\u001a\u000205X\u0082\u0004¢\u0006\u0002\n\u0000R+\u00107\u001a\u00028\u00002\u0006\u00106\u001a\u00028\u00008F@BX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\b;\u0010<\u001a\u0004\b8\u00109\"\u0004\b:\u0010\u0005R+\u0010=\u001a\u00028\u00002\u0006\u00106\u001a\u00028\u00008F@BX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\b@\u0010<\u001a\u0004\b>\u00109\"\u0004\b?\u0010\u0005R\u001b\u0010A\u001a\u00028\u00008FX\u0086\u0084\u0002¢\u0006\f\n\u0004\bC\u0010D\u001a\u0004\bB\u00109R+\u0010I\u001a\u00020\u00162\u0006\u00106\u001a\u00020\u00168G@BX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\bN\u0010O\u001a\u0004\bJ\u0010K\"\u0004\bL\u0010MR\u0011\u0010Q\u001a\u00020\u000e8F¢\u0006\u0006\u001a\u0004\bQ\u00103R!\u0010R\u001a\u00020\u00168GX\u0087\u0084\u0002¢\u0006\u0012\n\u0004\bX\u0010D\u0012\u0004\bV\u0010$\u001a\u0004\bW\u0010KR+\u0010Y\u001a\u00020\u00162\u0006\u00106\u001a\u00020\u00168F@BX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\b\\\u0010O\u001a\u0004\bZ\u0010K\"\u0004\b[\u0010MR/\u0010]\u001a\u0004\u0018\u00018\u00002\b\u00106\u001a\u0004\u0018\u00018\u00008B@BX\u0082\u008e\u0002¢\u0006\u0012\n\u0004\b`\u0010<\u001a\u0004\b^\u00109\"\u0004\b_\u0010\u0005R7\u0010\u0006\u001a\b\u0012\u0004\u0012\u00028\u00000\u00072\f\u00106\u001a\b\u0012\u0004\u0012\u00028\u00000\u00078F@BX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\be\u0010<\u001a\u0004\ba\u0010b\"\u0004\bc\u0010dR\u0010\u0010p\u001a\u00020qX\u0082\u0004¢\u0006\u0004\n\u0002\u0010r¨\u0006\u0086\u0001"}, d2 = {"Landroidx/compose/foundation/gestures/AnchoredDraggableState;", ExifInterface.GPS_DIRECTION_TRUE, "", "initialValue", "<init>", "(Ljava/lang/Object;)V", "anchors", "Landroidx/compose/foundation/gestures/DraggableAnchors;", "(Ljava/lang/Object;Landroidx/compose/foundation/gestures/DraggableAnchors;)V", "confirmValueChange", "Lkotlin/Function1;", "Lkotlin/ParameterName;", "name", "newValue", "", "(Ljava/lang/Object;Lkotlin/jvm/functions/Function1;)V", "(Ljava/lang/Object;Landroidx/compose/foundation/gestures/DraggableAnchors;Lkotlin/jvm/functions/Function1;)V", "getConfirmValueChange$foundation", "()Lkotlin/jvm/functions/Function1;", "setConfirmValueChange$foundation", "(Lkotlin/jvm/functions/Function1;)V", "positionalThreshold", "", "totalDistance", "getPositionalThreshold$foundation", "setPositionalThreshold$foundation", "velocityThreshold", "Lkotlin/Function0;", "getVelocityThreshold$foundation", "()Lkotlin/jvm/functions/Function0;", "setVelocityThreshold$foundation", "(Lkotlin/jvm/functions/Function0;)V", "value", "Landroidx/compose/animation/core/AnimationSpec;", "snapAnimationSpec", "getSnapAnimationSpec$annotations", "()V", "getSnapAnimationSpec", "()Landroidx/compose/animation/core/AnimationSpec;", "setSnapAnimationSpec$foundation", "(Landroidx/compose/animation/core/AnimationSpec;)V", "Landroidx/compose/animation/core/DecayAnimationSpec;", "decayAnimationSpec", "getDecayAnimationSpec$annotations", "getDecayAnimationSpec", "()Landroidx/compose/animation/core/DecayAnimationSpec;", "setDecayAnimationSpec$foundation", "(Landroidx/compose/animation/core/DecayAnimationSpec;)V", "usePreModifierChangeBehavior", "getUsePreModifierChangeBehavior$foundation$annotations", "getUsePreModifierChangeBehavior$foundation", "()Z", "dragMutex", "Landroidx/compose/foundation/MutatorMutex;", "<set-?>", "currentValue", "getCurrentValue", "()Ljava/lang/Object;", "setCurrentValue", "currentValue$delegate", "Landroidx/compose/runtime/MutableState;", "settledValue", "getSettledValue", "setSettledValue", "settledValue$delegate", "targetValue", "getTargetValue", "targetValue$delegate", "Landroidx/compose/runtime/State;", "calculateTargetValue", "currentOffset", "(F)Ljava/lang/Object;", "calculateTargetValueWithFix", TypedValues.CycleType.S_WAVE_OFFSET, "getOffset", "()F", "setOffset", "(F)V", "offset$delegate", "Landroidx/compose/runtime/MutableFloatState;", "requireOffset", "isAnimationRunning", "progress", "from", TypedValues.TransitionType.S_TO, "(Ljava/lang/Object;Ljava/lang/Object;)F", "getProgress$annotations", "getProgress", "progress$delegate", "lastVelocity", "getLastVelocity", "setLastVelocity", "lastVelocity$delegate", "dragTarget", "getDragTarget", "setDragTarget", "dragTarget$delegate", "getAnchors", "()Landroidx/compose/foundation/gestures/DraggableAnchors;", "setAnchors", "(Landroidx/compose/foundation/gestures/DraggableAnchors;)V", "anchors$delegate", "updateAnchors", "", "newAnchors", "newTarget", "(Landroidx/compose/foundation/gestures/DraggableAnchors;Ljava/lang/Object;)V", "settle", "animationSpec", "(Landroidx/compose/animation/core/AnimationSpec;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "velocity", "(FLkotlin/coroutines/Continuation;)Ljava/lang/Object;", "anchoredDragScope", "androidx/compose/foundation/gestures/AnchoredDraggableState$anchoredDragScope$1", "Landroidx/compose/foundation/gestures/AnchoredDraggableState$anchoredDragScope$1;", "anchoredDrag", "dragPriority", "Landroidx/compose/foundation/MutatePriority;", "block", "Lkotlin/Function3;", "Landroidx/compose/foundation/gestures/AnchoredDragScope;", "Lkotlin/coroutines/Continuation;", "Lkotlin/ExtensionFunctionType;", "(Landroidx/compose/foundation/MutatePriority;Lkotlin/jvm/functions/Function3;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "Lkotlin/Function4;", "anchor", "(Ljava/lang/Object;Landroidx/compose/foundation/MutatePriority;Lkotlin/jvm/functions/Function4;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "newOffsetForDelta", "delta", "newOffsetForDelta$foundation", "dispatchRawDelta", "trySnapTo", "(Ljava/lang/Object;)Z", "Companion", "foundation"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class AnchoredDraggableState<T> {
     public static final int $stable = 0;
     public static final Companion Companion = new Companion(null);
@@ -57,27 +54,27 @@ public final class AnchoredDraggableState<T> {
     private final State targetValue$delegate;
     public Function0<Float> velocityThreshold;
 
-    public static final boolean _init_$lambda$0(Object obj) {
+    static final boolean _init_$lambda$0(Object obj) {
         return true;
     }
 
-    public static final boolean confirmValueChange$lambda$0(Object obj) {
+    static final boolean confirmValueChange$lambda$0(Object obj) {
         return true;
     }
 
     @Deprecated(level = DeprecationLevel.WARNING, message = "This constructor of AnchoredDraggableState has been deprecated. Please pass thresholds and animation specs to AnchoredDraggableDefaults.flingBehavior(..) instead, which can be passed to Modifier.anchoredDraggable.")
-    public static /* synthetic */ void getDecayAnimationSpec$annotations() {
+    public static void getDecayAnimationSpec$annotations() {
     }
 
     @Deprecated(message = "Use the progress function to query the progress between two specified anchors.", replaceWith = @ReplaceWith(expression = "progress(state.settledValue, state.targetValue)", imports = {}))
-    public static /* synthetic */ void getProgress$annotations() {
+    public static void getProgress$annotations() {
     }
 
     @Deprecated(level = DeprecationLevel.WARNING, message = "This constructor of AnchoredDraggableState has been deprecated. Please pass thresholds and animation specs to AnchoredDraggableDefaults.flingBehavior(..) instead, which can be passed to Modifier.anchoredDraggable.")
-    public static /* synthetic */ void getSnapAnimationSpec$annotations() {
+    public static void getSnapAnimationSpec$annotations() {
     }
 
-    public static /* synthetic */ void getUsePreModifierChangeBehavior$foundation$annotations() {
+    public static void getUsePreModifierChangeBehavior$foundation$annotations() {
     }
 
     public AnchoredDraggableState(T t) {
@@ -86,8 +83,8 @@ public final class AnchoredDraggableState<T> {
         MutableState mutableStateOf$default3;
         DefaultDraggableAnchors emptyDraggableAnchors;
         MutableState mutableStateOf$default4;
-        this.confirmValueChange = new Function1() { // from class: androidx.compose.foundation.gestures.AnchoredDraggableState$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        this.confirmValueChange = new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return Boolean.valueOf(AnchoredDraggableState.confirmValueChange$lambda$0(obj));
             }
@@ -97,15 +94,15 @@ public final class AnchoredDraggableState<T> {
         this.currentValue$delegate = mutableStateOf$default;
         mutableStateOf$default2 = SnapshotStateKt__SnapshotStateKt.mutableStateOf$default(t, null, 2, null);
         this.settledValue$delegate = mutableStateOf$default2;
-        this.targetValue$delegate = SnapshotStateKt.derivedStateOf(new Function0() { // from class: androidx.compose.foundation.gestures.AnchoredDraggableState$$ExternalSyntheticLambda1
-            @Override // kotlin.jvm.functions.Function0
+        this.targetValue$delegate = SnapshotStateKt.derivedStateOf(new Function0() {
+            @Override
             public final Object invoke() {
                 return AnchoredDraggableState.targetValue_delegate$lambda$0(AnchoredDraggableState.this);
             }
         });
         this.offset$delegate = PrimitiveSnapshotStateKt.mutableFloatStateOf(Float.NaN);
-        this.progress$delegate = SnapshotStateKt.derivedStateOf(SnapshotStateKt.structuralEqualityPolicy(), new Function0() { // from class: androidx.compose.foundation.gestures.AnchoredDraggableState$$ExternalSyntheticLambda2
-            @Override // kotlin.jvm.functions.Function0
+        this.progress$delegate = SnapshotStateKt.derivedStateOf(SnapshotStateKt.structuralEqualityPolicy(), new Function0() {
+            @Override
             public final Object invoke() {
                 return Float.valueOf(AnchoredDraggableState.progress_delegate$lambda$0(AnchoredDraggableState.this));
             }
@@ -131,9 +128,9 @@ public final class AnchoredDraggableState<T> {
         this.confirmValueChange = function1;
     }
 
-    public /* synthetic */ AnchoredDraggableState(Object obj, DraggableAnchors draggableAnchors, Function1 function1, int i, DefaultConstructorMarker defaultConstructorMarker) {
-        this(obj, draggableAnchors, (i & 4) != 0 ? new Function1() { // from class: androidx.compose.foundation.gestures.AnchoredDraggableState$$ExternalSyntheticLambda3
-            @Override // kotlin.jvm.functions.Function1
+    public AnchoredDraggableState(Object obj, DraggableAnchors draggableAnchors, Function1 function1, int i, DefaultConstructorMarker defaultConstructorMarker) {
+        this(obj, draggableAnchors, (i & 4) != 0 ? new Function1() {
+            @Override
             public final Object invoke(Object obj2) {
                 return Boolean.valueOf(AnchoredDraggableState._init_$lambda$0(obj2));
             }
@@ -227,7 +224,7 @@ public final class AnchoredDraggableState<T> {
         return this.settledValue$delegate.getValue();
     }
 
-    public static final Object targetValue_delegate$lambda$0(AnchoredDraggableState anchoredDraggableState) {
+    static final Object targetValue_delegate$lambda$0(AnchoredDraggableState anchoredDraggableState) {
         Object dragTarget = anchoredDraggableState.getDragTarget();
         return dragTarget == null ? anchoredDraggableState.calculateTargetValue(anchoredDraggableState.getOffset()) : dragTarget;
     }
@@ -298,7 +295,7 @@ public final class AnchoredDraggableState<T> {
         return ((Number) this.progress$delegate.getValue()).floatValue();
     }
 
-    public static final float progress_delegate$lambda$0(AnchoredDraggableState anchoredDraggableState) {
+    static final float progress_delegate$lambda$0(AnchoredDraggableState anchoredDraggableState) {
         float positionOf = anchoredDraggableState.getAnchors().positionOf((T) anchoredDraggableState.getSettledValue());
         float positionOf2 = anchoredDraggableState.getAnchors().positionOf((T) anchoredDraggableState.getTargetValue()) - positionOf;
         float abs = Math.abs(positionOf2);
@@ -339,8 +336,7 @@ public final class AnchoredDraggableState<T> {
         return (DraggableAnchors) this.anchors$delegate.getValue();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public static /* synthetic */ void updateAnchors$default(AnchoredDraggableState anchoredDraggableState, DraggableAnchors draggableAnchors, Object obj, int i, Object obj2) {
+    public static void updateAnchors$default(AnchoredDraggableState anchoredDraggableState, DraggableAnchors draggableAnchors, Object obj, int i, Object obj2) {
         if ((i & 2) != 0) {
             if (!Float.isNaN(anchoredDraggableState.getOffset())) {
                 obj = draggableAnchors.closestAnchor(anchoredDraggableState.getOffset());
@@ -390,7 +386,7 @@ public final class AnchoredDraggableState<T> {
         return AnchoredDraggableKt.animateToWithDecay$default(this, currentValue, f, null, null, continuation, 12, null);
     }
 
-    public static /* synthetic */ Object anchoredDrag$default(AnchoredDraggableState anchoredDraggableState, MutatePriority mutatePriority, Function3 function3, Continuation continuation, int i, Object obj) {
+    public static Object anchoredDrag$default(AnchoredDraggableState anchoredDraggableState, MutatePriority mutatePriority, Function3 function3, Continuation continuation, int i, Object obj) {
         if ((i & 1) != 0) {
             mutatePriority = MutatePriority.Default;
         }
@@ -402,57 +398,81 @@ public final class AnchoredDraggableState<T> {
         return mutate == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? mutate : Unit.INSTANCE;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:42:0x0025  */
-    /* JADX WARN: Removed duplicated region for block: B:49:0x0035  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final Object anchoredDrag(T t, MutatePriority mutatePriority, Function4<? super AnchoredDragScope, ? super DraggableAnchors<T>, ? super T, ? super Continuation<? super Unit>, ? extends Object> function4, Continuation<? super Unit> continuation) {
-        AnchoredDraggableState$anchoredDrag$3 anchoredDraggableState$anchoredDrag$3;
-        int i;
-        try {
-            if (continuation instanceof AnchoredDraggableState$anchoredDrag$3) {
-                anchoredDraggableState$anchoredDrag$3 = (AnchoredDraggableState$anchoredDrag$3) continuation;
-                if ((anchoredDraggableState$anchoredDrag$3.label & Integer.MIN_VALUE) != 0) {
-                    anchoredDraggableState$anchoredDrag$3.label -= Integer.MIN_VALUE;
-                    Object obj = anchoredDraggableState$anchoredDrag$3.result;
-                    Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                    i = anchoredDraggableState$anchoredDrag$3.label;
-                    if (i != 0) {
-                        ResultKt.throwOnFailure(obj);
-                        if (getAnchors().hasPositionFor(t)) {
-                            anchoredDraggableState$anchoredDrag$3.label = 1;
-                            if (this.dragMutex.mutate(mutatePriority, new AnchoredDraggableState$anchoredDrag$4(this, t, function4, null), anchoredDraggableState$anchoredDrag$3) == coroutine_suspended) {
-                                return coroutine_suspended;
-                            }
-                        } else {
-                            if (this.confirmValueChange.invoke(t).booleanValue()) {
-                                setSettledValue(t);
-                                setCurrentValue(t);
-                            }
-                            return Unit.INSTANCE;
-                        }
-                    } else if (i != 1) {
-                        throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                    } else {
-                        ResultKt.throwOnFailure(obj);
-                    }
-                    return Unit.INSTANCE;
-                }
-            }
-            if (i != 0) {
-            }
-            return Unit.INSTANCE;
-        } finally {
-            setDragTarget(null);
-        }
-        anchoredDraggableState$anchoredDrag$3 = new AnchoredDraggableState$anchoredDrag$3(this, continuation);
-        Object obj2 = anchoredDraggableState$anchoredDrag$3.result;
-        Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i = anchoredDraggableState$anchoredDrag$3.label;
+    public final java.lang.Object anchoredDrag(T r6, androidx.compose.foundation.MutatePriority r7, kotlin.jvm.functions.Function4<? super androidx.compose.foundation.gestures.AnchoredDragScope, ? super androidx.compose.foundation.gestures.DraggableAnchors<T>, ? super T, ? super kotlin.coroutines.Continuation<? super kotlin.Unit>, ? extends java.lang.Object> r8, kotlin.coroutines.Continuation<? super kotlin.Unit> r9) {
+        /*
+            r5 = this;
+            boolean r0 = r9 instanceof androidx.compose.foundation.gestures.AnchoredDraggableState$anchoredDrag$3
+            if (r0 == 0) goto L14
+            r0 = r9
+            androidx.compose.foundation.gestures.AnchoredDraggableState$anchoredDrag$3 r0 = (androidx.compose.foundation.gestures.AnchoredDraggableState$anchoredDrag$3) r0
+            int r1 = r0.label
+            r2 = -2147483648(0xffffffff80000000, float:-0.0)
+            r1 = r1 & r2
+            if (r1 == 0) goto L14
+            int r9 = r0.label
+            int r9 = r9 - r2
+            r0.label = r9
+            goto L19
+        L14:
+            androidx.compose.foundation.gestures.AnchoredDraggableState$anchoredDrag$3 r0 = new androidx.compose.foundation.gestures.AnchoredDraggableState$anchoredDrag$3
+            r0.<init>(r5, r9)
+        L19:
+            java.lang.Object r9 = r0.result
+            java.lang.Object r1 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            int r2 = r0.label
+            r3 = 1
+            r4 = 0
+            if (r2 == 0) goto L35
+            if (r2 != r3) goto L2d
+            kotlin.ResultKt.throwOnFailure(r9)     // Catch: java.lang.Throwable -> L2b
+            goto L54
+        L2b:
+            r6 = move-exception
+            goto L58
+        L2d:
+            java.lang.IllegalStateException r5 = new java.lang.IllegalStateException
+            java.lang.String r6 = "call to 'resume' before 'invoke' with coroutine"
+            r5.<init>(r6)
+            throw r5
+        L35:
+            kotlin.ResultKt.throwOnFailure(r9)
+            androidx.compose.foundation.gestures.DraggableAnchors r9 = r5.getAnchors()
+            boolean r9 = r9.hasPositionFor(r6)
+            if (r9 == 0) goto L5c
+            androidx.compose.foundation.MutatorMutex r9 = r5.dragMutex     // Catch: java.lang.Throwable -> L2b
+            androidx.compose.foundation.gestures.AnchoredDraggableState$anchoredDrag$4 r2 = new androidx.compose.foundation.gestures.AnchoredDraggableState$anchoredDrag$4     // Catch: java.lang.Throwable -> L2b
+            r2.<init>(r5, r6, r8, r4)     // Catch: java.lang.Throwable -> L2b
+            kotlin.jvm.functions.Function1 r2 = (kotlin.jvm.functions.Function1) r2     // Catch: java.lang.Throwable -> L2b
+            r0.label = r3     // Catch: java.lang.Throwable -> L2b
+            java.lang.Object r6 = r9.mutate(r7, r2, r0)     // Catch: java.lang.Throwable -> L2b
+            if (r6 != r1) goto L54
+            return r1
+        L54:
+            r5.setDragTarget(r4)
+            goto L70
+        L58:
+            r5.setDragTarget(r4)
+            throw r6
+        L5c:
+            kotlin.jvm.functions.Function1<? super T, java.lang.Boolean> r7 = r5.confirmValueChange
+            java.lang.Object r7 = r7.invoke(r6)
+            java.lang.Boolean r7 = (java.lang.Boolean) r7
+            boolean r7 = r7.booleanValue()
+            if (r7 == 0) goto L70
+            r5.setSettledValue(r6)
+            r5.setCurrentValue(r6)
+        L70:
+            kotlin.Unit r5 = kotlin.Unit.INSTANCE
+            return r5
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.foundation.gestures.AnchoredDraggableState.anchoredDrag(java.lang.Object, androidx.compose.foundation.MutatePriority, kotlin.jvm.functions.Function4, kotlin.coroutines.Continuation):java.lang.Object");
     }
 
-    public static /* synthetic */ Object anchoredDrag$default(AnchoredDraggableState anchoredDraggableState, Object obj, MutatePriority mutatePriority, Function4 function4, Continuation continuation, int i, Object obj2) {
+    public static Object anchoredDrag$default(AnchoredDraggableState anchoredDraggableState, Object obj, MutatePriority mutatePriority, Function4 function4, Continuation continuation, int i, Object obj2) {
         if ((i & 2) != 0) {
             mutatePriority = MutatePriority.Default;
         }
@@ -491,19 +511,17 @@ public final class AnchoredDraggableState<T> {
         return tryLock;
     }
 
-    /* compiled from: AnchoredDraggable.kt */
     @Metadata(d1 = {"\u0000@\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0007\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\"\u0010\u0004\u001a\u0014\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\u00070\u0006\u0012\u0004\u0012\u0002H\u00070\u0005\"\b\b\u0001\u0010\u0007*\u00020\u0001J:\u0010\u0004\u001a\u0014\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\u00070\u0006\u0012\u0004\u0012\u0002H\u00070\u0005\"\b\b\u0001\u0010\u0007*\u00020\u00012\u0014\b\u0002\u0010\b\u001a\u000e\u0012\u0004\u0012\u0002H\u0007\u0012\u0004\u0012\u00020\n0\tH\u0007J\u0087\u0001\u0010\u0004\u001a\u0014\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\u00070\u0006\u0012\u0004\u0012\u0002H\u00070\u0005\"\b\b\u0001\u0010\u0007*\u00020\u00012\f\u0010\u000b\u001a\b\u0012\u0004\u0012\u00020\r0\f2\f\u0010\u000e\u001a\b\u0012\u0004\u0012\u00020\r0\u000f2!\u0010\u0010\u001a\u001d\u0012\u0013\u0012\u00110\r¢\u0006\f\b\u0011\u0012\b\b\u0012\u0012\u0004\b\b(\u0013\u0012\u0004\u0012\u00020\r0\t2\f\u0010\u0014\u001a\b\u0012\u0004\u0012\u00020\r0\u00152\u0014\b\u0002\u0010\b\u001a\u000e\u0012\u0004\u0012\u0002H\u0007\u0012\u0004\u0012\u00020\n0\tH\u0007¨\u0006\u0016"}, d2 = {"Landroidx/compose/foundation/gestures/AnchoredDraggableState$Companion;", "", "<init>", "()V", "Saver", "Landroidx/compose/runtime/saveable/Saver;", "Landroidx/compose/foundation/gestures/AnchoredDraggableState;", ExifInterface.GPS_DIRECTION_TRUE, "confirmValueChange", "Lkotlin/Function1;", "", "snapAnimationSpec", "Landroidx/compose/animation/core/AnimationSpec;", "", "decayAnimationSpec", "Landroidx/compose/animation/core/DecayAnimationSpec;", "positionalThreshold", "Lkotlin/ParameterName;", "name", "distance", "velocityThreshold", "Lkotlin/Function0;", "foundation"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
-        public static final boolean Saver$lambda$2(Object obj) {
+        static final boolean Saver$lambda$2(Object obj) {
             return true;
         }
 
-        public static final boolean Saver$lambda$5(Object obj) {
+        static final boolean Saver$lambda$5(Object obj) {
             return true;
         }
 
@@ -511,31 +529,30 @@ public final class AnchoredDraggableState<T> {
         }
 
         public final <T> Saver<AnchoredDraggableState<T>, T> Saver() {
-            return SaverKt.Saver(new Function2() { // from class: androidx.compose.foundation.gestures.AnchoredDraggableState$Companion$$ExternalSyntheticLambda6
-                @Override // kotlin.jvm.functions.Function2
+            return SaverKt.Saver(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     Object currentValue;
                     SaverScope saverScope = (SaverScope) obj;
                     currentValue = ((AnchoredDraggableState) obj2).getCurrentValue();
                     return currentValue;
                 }
-            }, new Function1() { // from class: androidx.compose.foundation.gestures.AnchoredDraggableState$Companion$$ExternalSyntheticLambda7
-                @Override // kotlin.jvm.functions.Function1
+            }, new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return AnchoredDraggableState.Companion.Saver$lambda$1(obj);
                 }
             });
         }
 
-        public static final AnchoredDraggableState Saver$lambda$1(Object obj) {
+        static final AnchoredDraggableState Saver$lambda$1(Object obj) {
             return new AnchoredDraggableState(obj);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        public static /* synthetic */ Saver Saver$default(Companion companion, Function1 function1, int i, Object obj) {
+        public static Saver Saver$default(Companion companion, Function1 function1, int i, Object obj) {
             if ((i & 1) != 0) {
-                function1 = new Function1() { // from class: androidx.compose.foundation.gestures.AnchoredDraggableState$Companion$$ExternalSyntheticLambda2
-                    @Override // kotlin.jvm.functions.Function1
+                function1 = new Function1() {
+                    @Override
                     public final Object invoke(Object obj2) {
                         return Boolean.valueOf(AnchoredDraggableState.Companion.Saver$lambda$2(obj2));
                     }
@@ -546,31 +563,31 @@ public final class AnchoredDraggableState<T> {
 
         @Deprecated(level = DeprecationLevel.WARNING, message = DraggableAnchorsKt.ConfirmValueChangeDeprecated)
         public final <T> Saver<AnchoredDraggableState<T>, T> Saver(final Function1<? super T, Boolean> function1) {
-            return SaverKt.Saver(new Function2() { // from class: androidx.compose.foundation.gestures.AnchoredDraggableState$Companion$$ExternalSyntheticLambda3
-                @Override // kotlin.jvm.functions.Function2
+            return SaverKt.Saver(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     Object currentValue;
                     SaverScope saverScope = (SaverScope) obj;
                     currentValue = ((AnchoredDraggableState) obj2).getCurrentValue();
                     return currentValue;
                 }
-            }, new Function1() { // from class: androidx.compose.foundation.gestures.AnchoredDraggableState$Companion$$ExternalSyntheticLambda4
-                @Override // kotlin.jvm.functions.Function1
+            }, new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return AnchoredDraggableState.Companion.Saver$lambda$4(Function1.this, obj);
                 }
             });
         }
 
-        public static final AnchoredDraggableState Saver$lambda$4(Function1 function1, Object obj) {
+        static final AnchoredDraggableState Saver$lambda$4(Function1 function1, Object obj) {
             return new AnchoredDraggableState(obj, function1);
         }
 
-        public static /* synthetic */ Saver Saver$default(Companion companion, AnimationSpec animationSpec, DecayAnimationSpec decayAnimationSpec, Function1 function1, Function0 function0, Function1 function12, int i, Object obj) {
+        public static Saver Saver$default(Companion companion, AnimationSpec animationSpec, DecayAnimationSpec decayAnimationSpec, Function1 function1, Function0 function0, Function1 function12, int i, Object obj) {
             Function1 function13 = function12;
             if ((i & 16) != 0) {
-                function13 = new Function1() { // from class: androidx.compose.foundation.gestures.AnchoredDraggableState$Companion$$ExternalSyntheticLambda5
-                    @Override // kotlin.jvm.functions.Function1
+                function13 = new Function1() {
+                    @Override
                     public final Object invoke(Object obj2) {
                         return Boolean.valueOf(AnchoredDraggableState.Companion.Saver$lambda$5(obj2));
                     }
@@ -581,16 +598,16 @@ public final class AnchoredDraggableState<T> {
 
         @Deprecated(level = DeprecationLevel.WARNING, message = "This constructor of AnchoredDraggableState has been deprecated. Please pass thresholds and animation specs to AnchoredDraggableDefaults.flingBehavior(..) instead, which can be passed to Modifier.anchoredDraggable.")
         public final <T> Saver<AnchoredDraggableState<T>, T> Saver(final AnimationSpec<Float> animationSpec, final DecayAnimationSpec<Float> decayAnimationSpec, final Function1<? super Float, Float> function1, final Function0<Float> function0, final Function1<? super T, Boolean> function12) {
-            return SaverKt.Saver(new Function2() { // from class: androidx.compose.foundation.gestures.AnchoredDraggableState$Companion$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function2
+            return SaverKt.Saver(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     Object currentValue;
                     SaverScope saverScope = (SaverScope) obj;
                     currentValue = ((AnchoredDraggableState) obj2).getCurrentValue();
                     return currentValue;
                 }
-            }, new Function1() { // from class: androidx.compose.foundation.gestures.AnchoredDraggableState$Companion$$ExternalSyntheticLambda1
-                @Override // kotlin.jvm.functions.Function1
+            }, new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     AnchoredDraggableState AnchoredDraggableState;
                     AnchoredDraggableState = AnchoredDraggableKt.AnchoredDraggableState(obj, Function1.this, function0, animationSpec, decayAnimationSpec, function12);

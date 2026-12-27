@@ -4,12 +4,10 @@ import android.content.Context;
 import android.text.TextUtils;
 import java.util.ArrayList;
 import java.util.List;
-/* loaded from: classes3.dex */
 final class ExpandButton extends Preference {
     private long mId;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ExpandButton(Context context, List<Preference> list, long j) {
+    ExpandButton(Context context, List<Preference> list, long j) {
         super(context);
         initLayout();
         setSummary(list);
@@ -43,15 +41,14 @@ final class ExpandButton extends Preference {
         setSummary(charSequence);
     }
 
-    @Override // androidx.preference.Preference
+    @Override
     public void onBindViewHolder(PreferenceViewHolder preferenceViewHolder) {
         super.onBindViewHolder(preferenceViewHolder);
         preferenceViewHolder.setDividerAllowedAbove(false);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // androidx.preference.Preference
-    public long getId() {
+    @Override
+    long getId() {
         return this.mId;
     }
 }

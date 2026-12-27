@@ -7,16 +7,15 @@ import android.widget.TextView;
 import androidx.transition.Transition;
 import androidx.transition.TransitionValues;
 import java.util.Map;
-/* loaded from: classes4.dex */
 public class TextScale extends Transition {
     private static final String PROPNAME_SCALE = "android:textscale:scale";
 
-    @Override // androidx.transition.Transition
+    @Override
     public void captureStartValues(TransitionValues transitionValues) {
         captureValues(transitionValues);
     }
 
-    @Override // androidx.transition.Transition
+    @Override
     public void captureEndValues(TransitionValues transitionValues) {
         captureValues(transitionValues);
     }
@@ -27,7 +26,7 @@ public class TextScale extends Transition {
         }
     }
 
-    @Override // androidx.transition.Transition
+    @Override
     public Animator createAnimator(ViewGroup viewGroup, TransitionValues transitionValues, TransitionValues transitionValues2) {
         if (transitionValues == null || transitionValues2 == null || !(transitionValues.view instanceof TextView) || !(transitionValues2.view instanceof TextView)) {
             return null;
@@ -41,8 +40,8 @@ public class TextScale extends Transition {
             return null;
         }
         ValueAnimator ofFloat = ValueAnimator.ofFloat(floatValue, floatValue2);
-        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.google.android.material.internal.TextScale.1
-            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+            @Override
             public void onAnimationUpdate(ValueAnimator valueAnimator) {
                 float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 textView.setScaleX(floatValue3);

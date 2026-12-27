@@ -11,7 +11,6 @@ import androidx.viewbinding.ViewBindings;
 import com.google.android.material.card.MaterialCardView;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
 import ru.mrlargha.feature.arizona.promo.R;
-/* loaded from: classes6.dex */
 public final class TopbarBinding implements ViewBinding {
     public final MaterialCardView activateCard;
     public final TextView activateText;
@@ -41,7 +40,7 @@ public final class TopbarBinding implements ViewBinding {
         this.refsCard = materialCardView4;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

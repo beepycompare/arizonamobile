@@ -7,15 +7,12 @@ import androidx.compose.runtime.ScopeUpdateScope;
 import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function2;
-/* compiled from: WideNavigationRail.kt */
 @Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\bÁ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0011\u0010\u0004\u001a\u00020\u0005*\u00020\u0006H\u0017¢\u0006\u0002\u0010\u0007¨\u0006\b"}, d2 = {"Landroidx/compose/material3/DefaultWideNavigationRailOverride;", "Landroidx/compose/material3/WideNavigationRailOverride;", "<init>", "()V", "WideNavigationRail", "", "Landroidx/compose/material3/WideNavigationRailOverrideScope;", "(Landroidx/compose/material3/WideNavigationRailOverrideScope;Landroidx/compose/runtime/Composer;I)V", "material3"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class DefaultWideNavigationRailOverride implements WideNavigationRailOverride {
     public static final int $stable = 0;
     public static final DefaultWideNavigationRailOverride INSTANCE = new DefaultWideNavigationRailOverride();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit WideNavigationRail$lambda$0(DefaultWideNavigationRailOverride defaultWideNavigationRailOverride, WideNavigationRailOverrideScope wideNavigationRailOverrideScope, int i, Composer composer, int i2) {
+    static final Unit WideNavigationRail$lambda$0(DefaultWideNavigationRailOverride defaultWideNavigationRailOverride, WideNavigationRailOverrideScope wideNavigationRailOverrideScope, int i, Composer composer, int i2) {
         defaultWideNavigationRailOverride.WideNavigationRail(wideNavigationRailOverrideScope, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
@@ -23,7 +20,7 @@ public final class DefaultWideNavigationRailOverride implements WideNavigationRa
     private DefaultWideNavigationRailOverride() {
     }
 
-    @Override // androidx.compose.material3.WideNavigationRailOverride
+    @Override
     public void WideNavigationRail(final WideNavigationRailOverrideScope wideNavigationRailOverrideScope, Composer composer, final int i) {
         int i2;
         Composer startRestartGroup = composer.startRestartGroup(-1829525426);
@@ -46,8 +43,8 @@ public final class DefaultWideNavigationRailOverride implements WideNavigationRa
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.material3.DefaultWideNavigationRailOverride$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return DefaultWideNavigationRailOverride.WideNavigationRail$lambda$0(DefaultWideNavigationRailOverride.this, wideNavigationRailOverrideScope, i, (Composer) obj, ((Integer) obj2).intValue());
                 }

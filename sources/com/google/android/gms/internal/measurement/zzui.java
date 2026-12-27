@@ -15,8 +15,6 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executor;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzui implements zzuv {
     private final String zza;
     private final ListenableFuture zzb;
@@ -29,8 +27,7 @@ public final class zzui implements zzuv {
     private final ExecutionSequencer zzi = ExecutionSequencer.create();
     private ListenableFuture zzj = null;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzui(String str, ListenableFuture listenableFuture, zztv zztvVar, Executor executor, zzru zzruVar, Optional optional, zzwb zzwbVar) {
+    zzui(String str, ListenableFuture listenableFuture, zztv zztvVar, Executor executor, zzru zzruVar, Optional optional, zzwb zzwbVar) {
         this.zza = str;
         this.zzb = Futures.nonCancellationPropagating(listenableFuture);
         this.zzc = zztvVar;
@@ -130,7 +127,7 @@ public final class zzui implements zzuv {
         }
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzuv
+    @Override
     public final ListenableFuture zzb(final AsyncFunction asyncFunction, final Executor executor, zzuu zzuuVar) {
         final ListenableFuture listenableFuture;
         synchronized (this.zzh) {
@@ -143,29 +140,29 @@ public final class zzui implements zzuv {
                 }
             }
             if (this.zzj == null) {
-                this.zzj = Futures.nonCancellationPropagating(this.zzi.submitAsync(zzxa.zzb(new AsyncCallable() { // from class: com.google.android.gms.internal.measurement.zzub
-                    @Override // com.google.common.util.concurrent.AsyncCallable
-                    public final /* synthetic */ ListenableFuture call() {
+                this.zzj = Futures.nonCancellationPropagating(this.zzi.submitAsync(zzxa.zzb(new AsyncCallable() {
+                    @Override
+                    public final ListenableFuture call() {
                         return zzui.this.zzf();
                     }
                 }), this.zzd));
             }
             listenableFuture = this.zzj;
         }
-        return this.zzi.submitAsync(zzxa.zzb(new AsyncCallable() { // from class: com.google.android.gms.internal.measurement.zztz
-            @Override // com.google.common.util.concurrent.AsyncCallable
-            public final /* synthetic */ ListenableFuture call() {
+        return this.zzi.submitAsync(zzxa.zzb(new AsyncCallable() {
+            @Override
+            public final ListenableFuture call() {
                 final zzui zzuiVar = zzui.this;
-                final ListenableFuture transformAsync = Futures.transformAsync(listenableFuture, new AsyncFunction() { // from class: com.google.android.gms.internal.measurement.zzua
-                    @Override // com.google.common.util.concurrent.AsyncFunction
-                    public final /* synthetic */ ListenableFuture apply(Object obj) {
+                final ListenableFuture transformAsync = Futures.transformAsync(listenableFuture, new AsyncFunction() {
+                    @Override
+                    public final ListenableFuture apply(Object obj) {
                         return zzui.this.zze(obj);
                     }
                 }, MoreExecutors.directExecutor());
                 final ListenableFuture transformAsync2 = Futures.transformAsync(transformAsync, asyncFunction, executor);
-                return Futures.transformAsync(transformAsync2, zzxa.zzc(new AsyncFunction() { // from class: com.google.android.gms.internal.measurement.zzuc
-                    @Override // com.google.common.util.concurrent.AsyncFunction
-                    public final /* synthetic */ ListenableFuture apply(Object obj) {
+                return Futures.transformAsync(transformAsync2, zzxa.zzc(new AsyncFunction() {
+                    @Override
+                    public final ListenableFuture apply(Object obj) {
                         return zzui.this.zzg(transformAsync, transformAsync2, obj);
                     }
                 }), MoreExecutors.directExecutor());
@@ -173,23 +170,21 @@ public final class zzui implements zzuv {
         }), MoreExecutors.directExecutor());
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzuv
+    @Override
     public final String zzc() {
         return this.zza;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ ListenableFuture zzd() {
-        return Futures.nonCancellationPropagating(Futures.transformAsync(this.zzb, zzxa.zzc(new AsyncFunction() { // from class: com.google.android.gms.internal.measurement.zzug
-            @Override // com.google.common.util.concurrent.AsyncFunction
-            public final /* synthetic */ ListenableFuture apply(Object obj) {
+    final ListenableFuture zzd() {
+        return Futures.nonCancellationPropagating(Futures.transformAsync(this.zzb, zzxa.zzc(new AsyncFunction() {
+            @Override
+            public final ListenableFuture apply(Object obj) {
                 return zzui.this.zzk((Uri) obj);
             }
         }), this.zzd));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ ListenableFuture zze(Object obj) {
+    final ListenableFuture zze(Object obj) {
         ListenableFuture listenableFuture;
         synchronized (this.zzh) {
             listenableFuture = this.zzj;
@@ -197,8 +192,7 @@ public final class zzui implements zzuv {
         return listenableFuture;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ ListenableFuture zzf() {
+    final ListenableFuture zzf() {
         try {
             return Futures.immediateFuture(zzm((Uri) Futures.getDone(this.zzb)));
         } catch (IOException e) {
@@ -208,9 +202,9 @@ public final class zzui implements zzuv {
                 return Futures.immediateFailedFuture(e);
             }
             if (!(e instanceof zzsg) && !(e.getCause() instanceof zzsg)) {
-                return Futures.transformAsync(((zztf) optional.get()).zza(e, zztyVar), zzxa.zzc(new AsyncFunction() { // from class: com.google.android.gms.internal.measurement.zzue
-                    @Override // com.google.common.util.concurrent.AsyncFunction
-                    public final /* synthetic */ ListenableFuture apply(Object obj) {
+                return Futures.transformAsync(((zztf) optional.get()).zza(e, zztyVar), zzxa.zzc(new AsyncFunction() {
+                    @Override
+                    public final ListenableFuture apply(Object obj) {
                         return zzui.this.zzi((Void) obj);
                     }
                 }), this.zzd);
@@ -219,12 +213,11 @@ public final class zzui implements zzuv {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ ListenableFuture zzg(ListenableFuture listenableFuture, final ListenableFuture listenableFuture2, Object obj) {
+    final ListenableFuture zzg(ListenableFuture listenableFuture, final ListenableFuture listenableFuture2, Object obj) {
         if (!Futures.getDone(listenableFuture).equals(Futures.getDone(listenableFuture2))) {
-            ListenableFuture transformAsync = Futures.transformAsync(listenableFuture2, zzxa.zzc(new AsyncFunction() { // from class: com.google.android.gms.internal.measurement.zzud
-                @Override // com.google.common.util.concurrent.AsyncFunction
-                public final /* synthetic */ ListenableFuture apply(Object obj2) {
+            ListenableFuture transformAsync = Futures.transformAsync(listenableFuture2, zzxa.zzc(new AsyncFunction() {
+                @Override
+                public final ListenableFuture apply(Object obj2) {
                     return zzui.this.zzh(listenableFuture2, obj2);
                 }
             }), this.zzd);
@@ -235,8 +228,7 @@ public final class zzui implements zzuv {
         return Futures.immediateFuture(obj);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ ListenableFuture zzh(ListenableFuture listenableFuture, Object obj) {
+    final ListenableFuture zzh(ListenableFuture listenableFuture, Object obj) {
         zzn((Uri) Futures.getDone(this.zzb), obj);
         synchronized (this.zzh) {
             this.zzj = listenableFuture;
@@ -244,19 +236,16 @@ public final class zzui implements zzuv {
         return Futures.immediateFuture(obj);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ ListenableFuture zzi(Void r1) {
+    final ListenableFuture zzi(Void r1) {
         return Futures.immediateFuture(zzm((Uri) Futures.getDone(this.zzb)));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ ListenableFuture zzj(Object obj) {
+    final ListenableFuture zzj(Object obj) {
         zzn((Uri) Futures.getDone(this.zzb), obj);
         return Futures.immediateVoidFuture();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ ListenableFuture zzk(Uri uri) {
+    final ListenableFuture zzk(Uri uri) {
         Uri zza = zzuz.zza(uri, DurableArchiveStateStore.BACKUP_SUFFIX);
         try {
             zzru zzruVar = this.zze;
@@ -269,11 +258,10 @@ public final class zzui implements zzuv {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ ListenableFuture zzl(ListenableFuture listenableFuture) {
-        return Futures.transformAsync(listenableFuture, zzxa.zzc(new AsyncFunction() { // from class: com.google.android.gms.internal.measurement.zzuf
-            @Override // com.google.common.util.concurrent.AsyncFunction
-            public final /* synthetic */ ListenableFuture apply(Object obj) {
+    final ListenableFuture zzl(ListenableFuture listenableFuture) {
+        return Futures.transformAsync(listenableFuture, zzxa.zzc(new AsyncFunction() {
+            @Override
+            public final ListenableFuture apply(Object obj) {
                 return zzui.this.zzj(obj);
             }
         }), this.zzd);

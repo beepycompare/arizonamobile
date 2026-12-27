@@ -3,8 +3,6 @@ package com.google.android.gms.internal.measurement;
 import com.google.common.base.Preconditions;
 import java.util.HashMap;
 import java.util.concurrent.Executor;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zztu {
     private Executor zza;
     private zzru zzb;

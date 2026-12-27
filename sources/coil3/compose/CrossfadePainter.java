@@ -15,13 +15,9 @@ import kotlin.Metadata;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.ranges.RangesKt;
 import kotlin.time.Duration;
-import kotlin.time.DurationKt;
-import kotlin.time.DurationUnit;
 import kotlin.time.TimeMark;
 import kotlin.time.TimeSource;
-/* compiled from: CrossfadePainter.kt */
 @Metadata(d1 = {"\u0000X\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0010\n\u0002\u0010\b\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0007\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0002\b\u000e\b\u0007\u0018\u00002\u00020\u0001BM\u0012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0001\u0012\b\u0010\u0003\u001a\u0004\u0018\u00010\u0001\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0005\u0012\b\b\u0002\u0010\u0006\u001a\u00020\u0007\u0012\b\b\u0002\u0010\b\u001a\u00020\t\u0012\b\b\u0002\u0010\n\u001a\u00020\u000b\u0012\b\b\u0002\u0010\f\u001a\u00020\u000b¢\u0006\u0004\b\r\u0010\u000eJ\f\u00100\u001a\u000201*\u000202H\u0014J\u0010\u00103\u001a\u00020\u000b2\u0006\u00104\u001a\u00020(H\u0014J\u0012\u00105\u001a\u00020\u000b2\b\u0010)\u001a\u0004\u0018\u00010*H\u0014J#\u00106\u001a\u00020.2\b\u0010\u0002\u001a\u0004\u0018\u00010\u00012\b\u0010\u0003\u001a\u0004\u0018\u00010\u0001H\u0002¢\u0006\u0004\b7\u00108J\u001e\u00109\u001a\u000201*\u0002022\b\u0010:\u001a\u0004\u0018\u00010\u00012\u0006\u00104\u001a\u00020(H\u0002J\u001f\u0010;\u001a\u00020.2\u0006\u0010<\u001a\u00020.2\u0006\u0010=\u001a\u00020.H\u0002¢\u0006\u0004\b>\u0010?R\u0013\u0010\u0003\u001a\u0004\u0018\u00010\u0001¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010R\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0012R\u0013\u0010\u0006\u001a\u00020\u0007¢\u0006\n\n\u0002\u0010\u0015\u001a\u0004\b\u0013\u0010\u0014R\u0011\u0010\b\u001a\u00020\t¢\u0006\b\n\u0000\u001a\u0004\b\u0016\u0010\u0017R\u0011\u0010\n\u001a\u00020\u000b¢\u0006\b\n\u0000\u001a\u0004\b\u0018\u0010\u0019R\u0011\u0010\f\u001a\u00020\u000b¢\u0006\b\n\u0000\u001a\u0004\b\u001a\u0010\u0019R+\u0010\u001d\u001a\u00020\u001c2\u0006\u0010\u001b\u001a\u00020\u001c8B@BX\u0082\u008e\u0002¢\u0006\u0012\n\u0004\b\"\u0010#\u001a\u0004\b\u001e\u0010\u001f\"\u0004\b \u0010!R\u0010\u0010$\u001a\u0004\u0018\u00010%X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010&\u001a\u00020\u000bX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010'\u001a\u00020(X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010)\u001a\u0004\u0018\u00010*X\u0082\u000e¢\u0006\u0002\n\u0000R\"\u0010\u0002\u001a\u0004\u0018\u00010\u00012\b\u0010+\u001a\u0004\u0018\u00010\u0001@BX\u0086\u000e¢\u0006\b\n\u0000\u001a\u0004\b,\u0010\u0010R\u0016\u0010-\u001a\u00020.X\u0096\u0004¢\u0006\n\n\u0002\u0010\u0015\u001a\u0004\b/\u0010\u0014¨\u0006@"}, d2 = {"Lcoil3/compose/CrossfadePainter;", "Landroidx/compose/ui/graphics/painter/Painter;", TtmlNode.START, TtmlNode.END, "contentScale", "Landroidx/compose/ui/layout/ContentScale;", TypedValues.TransitionType.S_DURATION, "Lkotlin/time/Duration;", "timeSource", "Lkotlin/time/TimeSource;", "fadeStart", "", "preferExactIntrinsicSize", "<init>", "(Landroidx/compose/ui/graphics/painter/Painter;Landroidx/compose/ui/graphics/painter/Painter;Landroidx/compose/ui/layout/ContentScale;JLkotlin/time/TimeSource;ZZLkotlin/jvm/internal/DefaultConstructorMarker;)V", "getEnd", "()Landroidx/compose/ui/graphics/painter/Painter;", "getContentScale", "()Landroidx/compose/ui/layout/ContentScale;", "getDuration-UwyO8pc", "()J", "J", "getTimeSource", "()Lkotlin/time/TimeSource;", "getFadeStart", "()Z", "getPreferExactIntrinsicSize", "<set-?>", "", "invalidateTick", "getInvalidateTick", "()I", "setInvalidateTick", "(I)V", "invalidateTick$delegate", "Landroidx/compose/runtime/MutableIntState;", "startTime", "Lkotlin/time/TimeMark;", "isDone", "maxAlpha", "", "colorFilter", "Landroidx/compose/ui/graphics/ColorFilter;", "value", "getStart", "intrinsicSize", "Landroidx/compose/ui/geometry/Size;", "getIntrinsicSize-NH-jbRc", "onDraw", "", "Landroidx/compose/ui/graphics/drawscope/DrawScope;", "applyAlpha", "alpha", "applyColorFilter", "computeIntrinsicSize", "computeIntrinsicSize-xjbvk4A", "(Landroidx/compose/ui/graphics/painter/Painter;Landroidx/compose/ui/graphics/painter/Painter;)J", "drawPainter", "painter", "computeDrawSize", "srcSize", "dstSize", "computeDrawSize-x8L_9b0", "(JJ)J", "coil-compose-core_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class CrossfadePainter extends Painter {
     public static final int $stable = 0;
     private ColorFilter colorFilter;
@@ -38,7 +34,7 @@ public final class CrossfadePainter extends Painter {
     private TimeMark startTime;
     private final TimeSource timeSource;
 
-    public /* synthetic */ CrossfadePainter(Painter painter, Painter painter2, ContentScale contentScale, long j, TimeSource timeSource, boolean z, boolean z2, DefaultConstructorMarker defaultConstructorMarker) {
+    public CrossfadePainter(Painter painter, Painter painter2, ContentScale contentScale, long j, TimeSource timeSource, boolean z, boolean z2, DefaultConstructorMarker defaultConstructorMarker) {
         this(painter, painter2, contentScale, j, timeSource, z, z2);
     }
 
@@ -46,27 +42,69 @@ public final class CrossfadePainter extends Painter {
         return this.end;
     }
 
-    /* JADX WARN: Illegal instructions before constructor call */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public /* synthetic */ CrossfadePainter(Painter painter, Painter painter2, ContentScale contentScale, long j, TimeSource timeSource, boolean z, boolean z2, int i, DefaultConstructorMarker defaultConstructorMarker) {
-        this(painter, painter2, r3, r4, (i & 16) != 0 ? TimeSource.Monotonic.INSTANCE : timeSource, (i & 32) != 0 ? true : z, (i & 64) != 0 ? false : z2, null);
-        long j2;
-        ContentScale fit = (i & 4) != 0 ? ContentScale.Companion.getFit() : contentScale;
-        if ((i & 8) != 0) {
-            Duration.Companion companion = Duration.Companion;
-            j2 = DurationKt.toDuration(200, DurationUnit.MILLISECONDS);
-        } else {
-            j2 = j;
-        }
+    public CrossfadePainter(androidx.compose.ui.graphics.painter.Painter r11, androidx.compose.ui.graphics.painter.Painter r12, androidx.compose.ui.layout.ContentScale r13, long r14, kotlin.time.TimeSource r16, boolean r17, boolean r18, int r19, kotlin.jvm.internal.DefaultConstructorMarker r20) {
+        /*
+            r10 = this;
+            r0 = r19 & 4
+            if (r0 == 0) goto La
+            androidx.compose.ui.layout.ContentScale$Companion r13 = androidx.compose.ui.layout.ContentScale.Companion
+            androidx.compose.ui.layout.ContentScale r13 = r13.getFit()
+        La:
+            r3 = r13
+            r13 = r19 & 8
+            if (r13 == 0) goto L1b
+            kotlin.time.Duration$Companion r13 = kotlin.time.Duration.Companion
+            r13 = 200(0xc8, float:2.8E-43)
+            kotlin.time.DurationUnit r0 = kotlin.time.DurationUnit.MILLISECONDS
+            long r0 = kotlin.time.DurationKt.toDuration(r13, r0)
+            r4 = r0
+            goto L1c
+        L1b:
+            r4 = r14
+        L1c:
+            r13 = r19 & 16
+            if (r13 == 0) goto L26
+            kotlin.time.TimeSource$Monotonic r13 = kotlin.time.TimeSource.Monotonic.INSTANCE
+            kotlin.time.TimeSource r13 = (kotlin.time.TimeSource) r13
+            r6 = r13
+            goto L28
+        L26:
+            r6 = r16
+        L28:
+            r13 = r19 & 32
+            if (r13 == 0) goto L2f
+            r13 = 1
+            r7 = r13
+            goto L31
+        L2f:
+            r7 = r17
+        L31:
+            r13 = r19 & 64
+            if (r13 == 0) goto L38
+            r13 = 0
+            r8 = r13
+            goto L3a
+        L38:
+            r8 = r18
+        L3a:
+            r9 = 0
+            r0 = r10
+            r1 = r11
+            r2 = r12
+            r0.<init>(r1, r2, r3, r4, r6, r7, r8, r9)
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: coil3.compose.CrossfadePainter.<init>(androidx.compose.ui.graphics.painter.Painter, androidx.compose.ui.graphics.painter.Painter, androidx.compose.ui.layout.ContentScale, long, kotlin.time.TimeSource, boolean, boolean, int, kotlin.jvm.internal.DefaultConstructorMarker):void");
     }
 
     public final ContentScale getContentScale() {
         return this.contentScale;
     }
 
-    /* renamed from: getDuration-UwyO8pc  reason: not valid java name */
     public final long m9216getDurationUwyO8pc() {
         return this.duration;
     }
@@ -108,15 +146,13 @@ public final class CrossfadePainter extends Painter {
         return this.start;
     }
 
-    @Override // androidx.compose.ui.graphics.painter.Painter
-    /* renamed from: getIntrinsicSize-NH-jbRc */
+    @Override
     public long mo6042getIntrinsicSizeNHjbRc() {
         return this.intrinsicSize;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.compose.ui.graphics.painter.Painter
-    public void onDraw(DrawScope drawScope) {
+    @Override
+    protected void onDraw(DrawScope drawScope) {
         if (this.isDone) {
             drawPainter(drawScope, this.end, this.maxAlpha);
             return;
@@ -126,14 +162,14 @@ public final class CrossfadePainter extends Painter {
             timeMark = this.timeSource.markNow();
             this.startTime = timeMark;
         }
-        float m11362getInWholeMillisecondsimpl = ((float) Duration.m11362getInWholeMillisecondsimpl(timeMark.mo11339elapsedNowUwyO8pc())) / ((float) Duration.m11362getInWholeMillisecondsimpl(this.duration));
-        float coerceIn = RangesKt.coerceIn(m11362getInWholeMillisecondsimpl, 0.0f, 1.0f);
+        float m11363getInWholeMillisecondsimpl = ((float) Duration.m11363getInWholeMillisecondsimpl(timeMark.mo11340elapsedNowUwyO8pc())) / ((float) Duration.m11363getInWholeMillisecondsimpl(this.duration));
+        float coerceIn = RangesKt.coerceIn(m11363getInWholeMillisecondsimpl, 0.0f, 1.0f);
         float f = this.maxAlpha;
         float f2 = coerceIn * f;
         if (this.fadeStart) {
             f -= f2;
         }
-        this.isDone = m11362getInWholeMillisecondsimpl >= 1.0f;
+        this.isDone = m11363getInWholeMillisecondsimpl >= 1.0f;
         drawPainter(drawScope, this.start, f);
         drawPainter(drawScope, this.end, f2);
         if (this.isDone) {
@@ -143,19 +179,18 @@ public final class CrossfadePainter extends Painter {
         }
     }
 
-    @Override // androidx.compose.ui.graphics.painter.Painter
+    @Override
     protected boolean applyAlpha(float f) {
         this.maxAlpha = f;
         return true;
     }
 
-    @Override // androidx.compose.ui.graphics.painter.Painter
+    @Override
     protected boolean applyColorFilter(ColorFilter colorFilter) {
         this.colorFilter = colorFilter;
         return true;
     }
 
-    /* renamed from: computeIntrinsicSize-xjbvk4A  reason: not valid java name */
     private final long m9215computeIntrinsicSizexjbvk4A(Painter painter, Painter painter2) {
         long mo6042getIntrinsicSizeNHjbRc = painter != null ? painter.mo6042getIntrinsicSizeNHjbRc() : Size.Companion.m5181getZeroNHjbRc();
         long mo6042getIntrinsicSizeNHjbRc2 = painter2 != null ? painter2.mo6042getIntrinsicSizeNHjbRc() : Size.Companion.m5181getZeroNHjbRc();
@@ -197,7 +232,6 @@ public final class CrossfadePainter extends Painter {
         }
     }
 
-    /* renamed from: computeDrawSize-x8L_9b0  reason: not valid java name */
     private final long m9214computeDrawSizex8L_9b0(long j, long j2) {
         return (j == InlineClassHelperKt.UnspecifiedPackedFloats || Size.m5174isEmptyimpl(j) || j2 == InlineClassHelperKt.UnspecifiedPackedFloats || Size.m5174isEmptyimpl(j2)) ? j2 : ScaleFactorKt.m6949timesUQTWf7w(j, this.contentScale.mo6811computeScaleFactorH7hwNQA(j, j2));
     }

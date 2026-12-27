@@ -14,11 +14,8 @@ import kotlin.ranges.IntRange;
 import kotlin.ranges.RangesKt;
 import org.json.JSONArray;
 import org.json.JSONObject;
-/* loaded from: classes5.dex */
-public final class Ed implements InterfaceC0611tk {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final Zl f533a;
+public final class Ed implements InterfaceC0612tk {
+    public final Zl f532a;
     public final String b;
     public final SystemTimeProvider c;
     public final List d;
@@ -26,7 +23,7 @@ public final class Ed implements InterfaceC0611tk {
     public final long f;
 
     public Ed(Zl zl, String str, SystemTimeProvider systemTimeProvider, List<Bd> list) {
-        this.f533a = zl;
+        this.f532a = zl;
         this.b = str;
         this.c = systemTimeProvider;
         this.d = list;
@@ -34,13 +31,13 @@ public final class Ed implements InterfaceC0611tk {
         this.f = TimeUnit.DAYS.toMillis(1L);
     }
 
-    public final C0585sk a() {
+    public final C0586sk a() {
         Td td;
         if (this.d.isEmpty()) {
             return null;
         }
         List sortedWith = CollectionsKt.sortedWith(this.d, new Dd());
-        String a2 = ((Yd) this.f533a).a(this.e, (String) null);
+        String a2 = ((Yd) this.f532a).a(this.e, (String) null);
         if (a2 != null) {
             try {
                 JSONObject jSONObject = new JSONObject(a2);
@@ -60,17 +57,17 @@ public final class Ed implements InterfaceC0611tk {
             td = null;
         }
         long currentTimeMillis = this.c.currentTimeMillis();
-        if (td == null || currentTimeMillis - td.b > this.f || !Intrinsics.areEqual(sortedWith, td.f781a)) {
+        if (td == null || currentTimeMillis - td.b > this.f || !Intrinsics.areEqual(sortedWith, td.f780a)) {
             Td td2 = new Td(sortedWith, currentTimeMillis);
-            Zl zl = this.f533a;
+            Zl zl = this.f532a;
             Yd yd = (Yd) zl;
             yd.d(yd.g(this.e), td2.a());
-            return new C0585sk(this.b + "_status", td2.a());
+            return new C0586sk(this.b + "_status", td2.a());
         }
         return null;
     }
 
-    public /* synthetic */ Ed(Zl zl, String str, SystemTimeProvider systemTimeProvider, List list, int i, DefaultConstructorMarker defaultConstructorMarker) {
+    public Ed(Zl zl, String str, SystemTimeProvider systemTimeProvider, List list, int i, DefaultConstructorMarker defaultConstructorMarker) {
         this(zl, str, (i & 4) != 0 ? new SystemTimeProvider() : systemTimeProvider, list);
     }
 }

@@ -1,5 +1,4 @@
 package com.androidplot.ui;
-/* loaded from: classes3.dex */
 public class PositionMetrics implements Comparable<PositionMetrics> {
     private Anchor anchor;
     private HorizontalPosition horizontalPosition;
@@ -28,7 +27,7 @@ public class PositionMetrics implements Comparable<PositionMetrics> {
         this.anchor = anchor;
     }
 
-    @Override // java.lang.Comparable
+    @Override
     public int compareTo(PositionMetrics positionMetrics) {
         float f = this.layerDepth;
         float f2 = positionMetrics.layerDepth;

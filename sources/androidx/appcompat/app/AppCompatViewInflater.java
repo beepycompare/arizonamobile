@@ -30,7 +30,6 @@ import androidx.core.view.ViewCompat;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
-/* loaded from: classes.dex */
 public class AppCompatViewInflater {
     private static final String LOG_TAG = "AppCompatViewInflater";
     private final Object[] mConstructorArgs = new Object[2];
@@ -372,9 +371,7 @@ public class AppCompatViewInflater {
         obtainStyledAttributes3.recycle();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes.dex */
-    public static class DeclaredOnClickListener implements View.OnClickListener {
+    private static class DeclaredOnClickListener implements View.OnClickListener {
         private final View mHostView;
         private final String mMethodName;
         private Context mResolvedContext;
@@ -385,7 +382,7 @@ public class AppCompatViewInflater {
             this.mMethodName = str;
         }
 
-        @Override // android.view.View.OnClickListener
+        @Override
         public void onClick(View view) {
             if (this.mResolvedMethod == null) {
                 resolveMethod(this.mHostView.getContext());

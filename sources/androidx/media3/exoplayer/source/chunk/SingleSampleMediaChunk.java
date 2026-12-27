@@ -10,14 +10,13 @@ import androidx.media3.extractor.DefaultExtractorInput;
 import androidx.media3.extractor.TrackOutput;
 import java.io.IOException;
 @Deprecated
-/* loaded from: classes3.dex */
 public final class SingleSampleMediaChunk extends BaseMediaChunk {
     private boolean loadCompleted;
     private long nextLoadPosition;
     private final Format sampleFormat;
     private final int trackType;
 
-    @Override // androidx.media3.exoplayer.upstream.Loader.Loadable
+    @Override
     public void cancelLoad() {
     }
 
@@ -27,12 +26,12 @@ public final class SingleSampleMediaChunk extends BaseMediaChunk {
         this.sampleFormat = format2;
     }
 
-    @Override // androidx.media3.exoplayer.source.chunk.MediaChunk
+    @Override
     public boolean isLoadCompleted() {
         return this.loadCompleted;
     }
 
-    @Override // androidx.media3.exoplayer.upstream.Loader.Loadable
+    @Override
     public void load() throws IOException {
         BaseMediaChunkOutput output = getOutput();
         output.setSampleOffsetUs(0L);

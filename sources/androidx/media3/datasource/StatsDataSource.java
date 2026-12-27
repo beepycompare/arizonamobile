@@ -6,7 +6,6 @@ import java.io.IOException;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
-/* loaded from: classes3.dex */
 public final class StatsDataSource implements DataSource {
     private long bytesRead;
     private final DataSource dataSource;
@@ -33,13 +32,13 @@ public final class StatsDataSource implements DataSource {
         return this.lastResponseHeaders;
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public void addTransferListener(TransferListener transferListener) {
         Preconditions.checkNotNull(transferListener);
         this.dataSource.addTransferListener(transferListener);
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public long open(DataSpec dataSpec) throws IOException {
         this.lastOpenedUri = dataSpec.uri;
         this.lastResponseHeaders = Collections.emptyMap();
@@ -54,7 +53,7 @@ public final class StatsDataSource implements DataSource {
         }
     }
 
-    @Override // androidx.media3.common.DataReader
+    @Override
     public int read(byte[] bArr, int i, int i2) throws IOException {
         int read = this.dataSource.read(bArr, i, i2);
         if (read != -1) {
@@ -63,17 +62,17 @@ public final class StatsDataSource implements DataSource {
         return read;
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public Uri getUri() {
         return this.dataSource.getUri();
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public Map<String, List<String>> getResponseHeaders() {
         return this.dataSource.getResponseHeaders();
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public void close() throws IOException {
         this.dataSource.close();
     }

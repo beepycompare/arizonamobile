@@ -15,7 +15,6 @@ import java.nio.charset.StandardCharsets;
 import java.util.Objects;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.ExecutionException;
-/* loaded from: classes3.dex */
 public final class ExternallyLoadedImageDecoder implements ImageDecoder {
     private final BitmapResolver bitmapResolver;
     private final DecoderInputBuffer inputBuffer;
@@ -24,16 +23,14 @@ public final class ExternallyLoadedImageDecoder implements ImageDecoder {
     private long pendingDecodeTimeUs;
     private boolean pendingEndOfStream;
 
-    /* loaded from: classes3.dex */
     public interface BitmapResolver {
         ListenableFuture<Bitmap> resolve(ExternalImageRequest externalImageRequest);
     }
 
-    @Override // androidx.media3.decoder.Decoder
+    @Override
     public void setOutputStartTimeUs(long j) {
     }
 
-    /* loaded from: classes3.dex */
     public static final class ExternalImageRequest {
         public final Uri uri;
 
@@ -42,7 +39,6 @@ public final class ExternallyLoadedImageDecoder implements ImageDecoder {
         }
     }
 
-    /* loaded from: classes3.dex */
     public static final class Factory implements ImageDecoder.Factory {
         private final BitmapResolver bitmapResolver;
 
@@ -50,7 +46,7 @@ public final class ExternallyLoadedImageDecoder implements ImageDecoder {
             this.bitmapResolver = bitmapResolver;
         }
 
-        @Override // androidx.media3.exoplayer.image.ImageDecoder.Factory
+        @Override
         public int supportsFormat(Format format) {
             int i;
             if (Objects.equals(format.sampleMimeType, MimeTypes.APPLICATION_EXTERNALLY_LOADED_IMAGE)) {
@@ -61,7 +57,7 @@ public final class ExternallyLoadedImageDecoder implements ImageDecoder {
             return RendererCapabilities.create(i);
         }
 
-        @Override // androidx.media3.exoplayer.image.ImageDecoder.Factory
+        @Override
         public ExternallyLoadedImageDecoder createImageDecoder() {
             return new ExternallyLoadedImageDecoder(this.bitmapResolver);
         }
@@ -70,21 +66,20 @@ public final class ExternallyLoadedImageDecoder implements ImageDecoder {
     private ExternallyLoadedImageDecoder(BitmapResolver bitmapResolver) {
         this.bitmapResolver = bitmapResolver;
         this.inputBuffer = new DecoderInputBuffer(1);
-        this.outputBuffer = new ImageOutputBuffer() { // from class: androidx.media3.exoplayer.image.ExternallyLoadedImageDecoder.1
-            @Override // androidx.media3.decoder.DecoderOutputBuffer
+        this.outputBuffer = new ImageOutputBuffer() {
+            @Override
             public void release() {
                 clear();
             }
         };
     }
 
-    @Override // androidx.media3.decoder.Decoder
+    @Override
     public String getName() {
         return "externallyLoadedImageDecoder";
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // androidx.media3.decoder.Decoder
+    @Override
     public DecoderInputBuffer dequeueInputBuffer() {
         if (this.pendingDecode == null) {
             return this.inputBuffer;
@@ -92,8 +87,7 @@ public final class ExternallyLoadedImageDecoder implements ImageDecoder {
         return null;
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // androidx.media3.exoplayer.image.ImageDecoder, androidx.media3.decoder.Decoder
+    @Override
     public void queueInputBuffer(DecoderInputBuffer decoderInputBuffer) {
         if (decoderInputBuffer.isEndOfStream()) {
             this.pendingEndOfStream = true;
@@ -107,8 +101,7 @@ public final class ExternallyLoadedImageDecoder implements ImageDecoder {
         decoderInputBuffer.clear();
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // androidx.media3.exoplayer.image.ImageDecoder, androidx.media3.decoder.Decoder
+    @Override
     public ImageOutputBuffer dequeueOutputBuffer() throws ImageDecoderException {
         if (this.pendingEndOfStream) {
             this.outputBuffer.addFlag(4);
@@ -138,12 +131,12 @@ public final class ExternallyLoadedImageDecoder implements ImageDecoder {
         return null;
     }
 
-    @Override // androidx.media3.decoder.Decoder
+    @Override
     public void flush() {
         resetState();
     }
 
-    @Override // androidx.media3.decoder.Decoder
+    @Override
     public void release() {
         resetState();
     }

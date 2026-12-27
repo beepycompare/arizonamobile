@@ -8,9 +8,7 @@ import com.bumptech.glide.load.model.ModelLoader;
 import com.bumptech.glide.util.pool.GlideTrace;
 import java.io.File;
 import java.util.List;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public class ResourceCacheGenerator implements DataFetcherGenerator, DataFetcher.DataCallback<Object> {
+class ResourceCacheGenerator implements DataFetcherGenerator, DataFetcher.DataCallback<Object> {
     private File cacheFile;
     private final DataFetcherGenerator.FetcherReadyCallback cb;
     private ResourceCacheKey currentKey;
@@ -22,13 +20,12 @@ public class ResourceCacheGenerator implements DataFetcherGenerator, DataFetcher
     private int sourceIdIndex;
     private Key sourceKey;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ResourceCacheGenerator(DecodeHelper<?> decodeHelper, DataFetcherGenerator.FetcherReadyCallback fetcherReadyCallback) {
+    ResourceCacheGenerator(DecodeHelper<?> decodeHelper, DataFetcherGenerator.FetcherReadyCallback fetcherReadyCallback) {
         this.helper = decodeHelper;
         this.cb = fetcherReadyCallback;
     }
 
-    @Override // com.bumptech.glide.load.engine.DataFetcherGenerator
+    @Override
     public boolean startNext() {
         GlideTrace.beginSection("ResourceCacheGenerator.startNext");
         try {
@@ -89,7 +86,7 @@ public class ResourceCacheGenerator implements DataFetcherGenerator, DataFetcher
         return this.modelLoaderIndex < this.modelLoaders.size();
     }
 
-    @Override // com.bumptech.glide.load.engine.DataFetcherGenerator
+    @Override
     public void cancel() {
         ModelLoader.LoadData<?> loadData = this.loadData;
         if (loadData != null) {
@@ -97,12 +94,12 @@ public class ResourceCacheGenerator implements DataFetcherGenerator, DataFetcher
         }
     }
 
-    @Override // com.bumptech.glide.load.data.DataFetcher.DataCallback
+    @Override
     public void onDataReady(Object obj) {
         this.cb.onDataFetcherReady(this.sourceKey, obj, this.loadData.fetcher, DataSource.RESOURCE_DISK_CACHE, this.currentKey);
     }
 
-    @Override // com.bumptech.glide.load.data.DataFetcher.DataCallback
+    @Override
     public void onLoadFailed(Exception exc) {
         this.cb.onDataFetcherFailed(this.currentKey, exc, this.loadData.fetcher, DataSource.RESOURCE_DISK_CACHE);
     }

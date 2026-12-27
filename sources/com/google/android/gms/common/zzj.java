@@ -7,20 +7,15 @@ import com.google.android.gms.dynamic.IObjectWrapper;
 import com.google.android.gms.dynamic.ObjectWrapper;
 import java.io.UnsupportedEncodingException;
 import java.util.Arrays;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
-public abstract class zzj extends com.google.android.gms.common.internal.zzw {
+abstract class zzj extends com.google.android.gms.common.internal.zzw {
     private final int zza;
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public zzj(byte[] bArr) {
+    protected zzj(byte[] bArr) {
         Preconditions.checkArgument(bArr.length == 25);
         this.zza = Arrays.hashCode(bArr);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public static byte[] zzf(String str) {
+    protected static byte[] zzf(String str) {
         try {
             return str.getBytes("ISO-8859-1");
         } catch (UnsupportedEncodingException e) {
@@ -49,15 +44,14 @@ public abstract class zzj extends com.google.android.gms.common.internal.zzw {
         return this.zza;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract byte[] zzc();
+    abstract byte[] zzc();
 
-    @Override // com.google.android.gms.common.internal.zzx
+    @Override
     public final IObjectWrapper zzd() {
         return ObjectWrapper.wrap(zzc());
     }
 
-    @Override // com.google.android.gms.common.internal.zzx
+    @Override
     public final int zze() {
         return this.zza;
     }

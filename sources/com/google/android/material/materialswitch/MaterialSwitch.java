@@ -8,15 +8,10 @@ import android.graphics.drawable.LayerDrawable;
 import android.util.AttributeSet;
 import androidx.appcompat.content.res.AppCompatResources;
 import androidx.appcompat.widget.SwitchCompat;
-import androidx.appcompat.widget.TintTypedArray;
 import androidx.core.graphics.ColorUtils;
 import com.google.android.material.R;
 import com.google.android.material.drawable.DrawableUtils;
 import com.google.android.material.focus.FocusRingDrawable;
-import com.google.android.material.internal.ThemeEnforcement;
-import com.google.android.material.internal.ViewUtils;
-import com.google.android.material.theme.overlay.MaterialThemeOverlay;
-/* loaded from: classes4.dex */
 public class MaterialSwitch extends SwitchCompat {
     private static final int DEF_STYLE_RES = R.style.Widget_Material3_CompoundButton_MaterialSwitch;
     private static final int[] STATE_SET_WITH_ICON = {R.attr.state_with_icon};
@@ -42,44 +37,78 @@ public class MaterialSwitch extends SwitchCompat {
         this(context, attributeSet, R.attr.materialSwitchStyle);
     }
 
-    /* JADX WARN: Illegal instructions before constructor call */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public MaterialSwitch(Context context, AttributeSet attributeSet, int i) {
-        super(MaterialThemeOverlay.wrap(context, attributeSet, i, r4), attributeSet, i);
-        int i2 = DEF_STYLE_RES;
-        this.thumbIconSize = -1;
-        Context context2 = getContext();
-        this.thumbDrawable = super.getThumbDrawable();
-        this.thumbTintList = super.getThumbTintList();
-        super.setThumbTintList(null);
-        this.trackDrawable = super.getTrackDrawable();
-        this.trackTintList = super.getTrackTintList();
-        super.setTrackTintList(null);
-        TintTypedArray obtainTintedStyledAttributes = ThemeEnforcement.obtainTintedStyledAttributes(context2, attributeSet, R.styleable.MaterialSwitch, i, i2, new int[0]);
-        this.thumbIconDrawable = obtainTintedStyledAttributes.getDrawable(R.styleable.MaterialSwitch_thumbIcon);
-        this.thumbIconSize = obtainTintedStyledAttributes.getDimensionPixelSize(R.styleable.MaterialSwitch_thumbIconSize, -1);
-        this.thumbIconTintList = obtainTintedStyledAttributes.getColorStateList(R.styleable.MaterialSwitch_thumbIconTint);
-        this.thumbIconTintMode = ViewUtils.parseTintMode(obtainTintedStyledAttributes.getInt(R.styleable.MaterialSwitch_thumbIconTintMode, -1), PorterDuff.Mode.SRC_IN);
-        this.trackDecorationDrawable = obtainTintedStyledAttributes.getDrawable(R.styleable.MaterialSwitch_trackDecoration);
-        this.trackDecorationTintList = obtainTintedStyledAttributes.getColorStateList(R.styleable.MaterialSwitch_trackDecorationTint);
-        this.trackDecorationTintMode = ViewUtils.parseTintMode(obtainTintedStyledAttributes.getInt(R.styleable.MaterialSwitch_trackDecorationTintMode, -1), PorterDuff.Mode.SRC_IN);
-        obtainTintedStyledAttributes.recycle();
-        setEnforceSwitchWidth(false);
-        refreshThumbDrawable();
-        refreshTrackDrawable();
+    public MaterialSwitch(android.content.Context r8, android.util.AttributeSet r9, int r10) {
+        /*
+            r7 = this;
+            int r4 = com.google.android.material.materialswitch.MaterialSwitch.DEF_STYLE_RES
+            android.content.Context r8 = com.google.android.material.theme.overlay.MaterialThemeOverlay.wrap(r8, r9, r10, r4)
+            r7.<init>(r8, r9, r10)
+            r8 = -1
+            r7.thumbIconSize = r8
+            android.content.Context r0 = r7.getContext()
+            android.graphics.drawable.Drawable r1 = super.getThumbDrawable()
+            r7.thumbDrawable = r1
+            android.content.res.ColorStateList r1 = super.getThumbTintList()
+            r7.thumbTintList = r1
+            r1 = 0
+            super.setThumbTintList(r1)
+            android.graphics.drawable.Drawable r2 = super.getTrackDrawable()
+            r7.trackDrawable = r2
+            android.content.res.ColorStateList r2 = super.getTrackTintList()
+            r7.trackTintList = r2
+            super.setTrackTintList(r1)
+            int[] r2 = com.google.android.material.R.styleable.MaterialSwitch
+            r6 = 0
+            int[] r5 = new int[r6]
+            r1 = r9
+            r3 = r10
+            androidx.appcompat.widget.TintTypedArray r9 = com.google.android.material.internal.ThemeEnforcement.obtainTintedStyledAttributes(r0, r1, r2, r3, r4, r5)
+            int r10 = com.google.android.material.R.styleable.MaterialSwitch_thumbIcon
+            android.graphics.drawable.Drawable r10 = r9.getDrawable(r10)
+            r7.thumbIconDrawable = r10
+            int r10 = com.google.android.material.R.styleable.MaterialSwitch_thumbIconSize
+            int r10 = r9.getDimensionPixelSize(r10, r8)
+            r7.thumbIconSize = r10
+            int r10 = com.google.android.material.R.styleable.MaterialSwitch_thumbIconTint
+            android.content.res.ColorStateList r10 = r9.getColorStateList(r10)
+            r7.thumbIconTintList = r10
+            int r10 = com.google.android.material.R.styleable.MaterialSwitch_thumbIconTintMode
+            int r10 = r9.getInt(r10, r8)
+            android.graphics.PorterDuff$Mode r0 = android.graphics.PorterDuff.Mode.SRC_IN
+            android.graphics.PorterDuff$Mode r10 = com.google.android.material.internal.ViewUtils.parseTintMode(r10, r0)
+            r7.thumbIconTintMode = r10
+            int r10 = com.google.android.material.R.styleable.MaterialSwitch_trackDecoration
+            android.graphics.drawable.Drawable r10 = r9.getDrawable(r10)
+            r7.trackDecorationDrawable = r10
+            int r10 = com.google.android.material.R.styleable.MaterialSwitch_trackDecorationTint
+            android.content.res.ColorStateList r10 = r9.getColorStateList(r10)
+            r7.trackDecorationTintList = r10
+            int r10 = com.google.android.material.R.styleable.MaterialSwitch_trackDecorationTintMode
+            int r8 = r9.getInt(r10, r8)
+            android.graphics.PorterDuff$Mode r10 = android.graphics.PorterDuff.Mode.SRC_IN
+            android.graphics.PorterDuff$Mode r8 = com.google.android.material.internal.ViewUtils.parseTintMode(r8, r10)
+            r7.trackDecorationTintMode = r8
+            r9.recycle()
+            r7.setEnforceSwitchWidth(r6)
+            r7.refreshThumbDrawable()
+            r7.refreshTrackDrawable()
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.material.materialswitch.MaterialSwitch.<init>(android.content.Context, android.util.AttributeSet, int):void");
     }
 
-    @Override // android.view.View
+    @Override
     public void invalidate() {
         updateDrawableTints();
         super.invalidate();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.appcompat.widget.SwitchCompat, android.widget.TextView, android.view.View
-    public void onLayout(boolean z, int i, int i2, int i3, int i4) {
+    @Override
+    protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
         FocusRingDrawable find;
         super.onLayout(z, i, i2, i3, i4);
         if (this.trackDrawable == null || (find = FocusRingDrawable.find(getBackground())) == null) {
@@ -89,9 +118,8 @@ public class MaterialSwitch extends SwitchCompat {
         find.setFocusRingBounds(this.trackDrawable.getBounds());
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.appcompat.widget.SwitchCompat, android.widget.CompoundButton, android.widget.TextView, android.view.View
-    public int[] onCreateDrawableState(int i) {
+    @Override
+    protected int[] onCreateDrawableState(int i) {
         int[] onCreateDrawableState = super.onCreateDrawableState(i + 1);
         if (this.thumbIconDrawable != null) {
             mergeDrawableStates(onCreateDrawableState, STATE_SET_WITH_ICON);
@@ -101,29 +129,29 @@ public class MaterialSwitch extends SwitchCompat {
         return onCreateDrawableState;
     }
 
-    @Override // androidx.appcompat.widget.SwitchCompat
+    @Override
     public void setThumbDrawable(Drawable drawable) {
         this.thumbDrawable = drawable;
         refreshThumbDrawable();
     }
 
-    @Override // androidx.appcompat.widget.SwitchCompat
+    @Override
     public Drawable getThumbDrawable() {
         return this.thumbDrawable;
     }
 
-    @Override // androidx.appcompat.widget.SwitchCompat
+    @Override
     public void setThumbTintList(ColorStateList colorStateList) {
         this.thumbTintList = colorStateList;
         refreshThumbDrawable();
     }
 
-    @Override // androidx.appcompat.widget.SwitchCompat
+    @Override
     public ColorStateList getThumbTintList() {
         return this.thumbTintList;
     }
 
-    @Override // androidx.appcompat.widget.SwitchCompat
+    @Override
     public void setThumbTintMode(PorterDuff.Mode mode) {
         super.setThumbTintMode(mode);
         refreshThumbDrawable();
@@ -171,29 +199,29 @@ public class MaterialSwitch extends SwitchCompat {
         return this.thumbIconTintMode;
     }
 
-    @Override // androidx.appcompat.widget.SwitchCompat
+    @Override
     public void setTrackDrawable(Drawable drawable) {
         this.trackDrawable = drawable;
         refreshTrackDrawable();
     }
 
-    @Override // androidx.appcompat.widget.SwitchCompat
+    @Override
     public Drawable getTrackDrawable() {
         return this.trackDrawable;
     }
 
-    @Override // androidx.appcompat.widget.SwitchCompat
+    @Override
     public void setTrackTintList(ColorStateList colorStateList) {
         this.trackTintList = colorStateList;
         refreshTrackDrawable();
     }
 
-    @Override // androidx.appcompat.widget.SwitchCompat
+    @Override
     public ColorStateList getTrackTintList() {
         return this.trackTintList;
     }
 
-    @Override // androidx.appcompat.widget.SwitchCompat
+    @Override
     public void setTrackTintMode(PorterDuff.Mode mode) {
         super.setTrackTintMode(mode);
         refreshTrackDrawable();

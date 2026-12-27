@@ -14,13 +14,12 @@ import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class FutureSingleObserver<T> extends CountDownLatch implements SingleObserver<T>, Future<T>, Disposable {
     Throwable error;
     final AtomicReference<Disposable> upstream;
     T value;
 
-    @Override // io.reactivex.disposables.Disposable
+    @Override
     public void dispose() {
     }
 
@@ -29,7 +28,7 @@ public final class FutureSingleObserver<T> extends CountDownLatch implements Sin
         this.upstream = new AtomicReference<>();
     }
 
-    @Override // java.util.concurrent.Future
+    @Override
     public boolean cancel(boolean z) {
         Disposable disposable;
         do {
@@ -45,17 +44,17 @@ public final class FutureSingleObserver<T> extends CountDownLatch implements Sin
         return true;
     }
 
-    @Override // java.util.concurrent.Future
+    @Override
     public boolean isCancelled() {
         return DisposableHelper.isDisposed(this.upstream.get());
     }
 
-    @Override // java.util.concurrent.Future
+    @Override
     public boolean isDone() {
         return getCount() == 0;
     }
 
-    @Override // java.util.concurrent.Future
+    @Override
     public T get() throws InterruptedException, ExecutionException {
         if (getCount() != 0) {
             BlockingHelper.verifyNonBlocking();
@@ -71,7 +70,7 @@ public final class FutureSingleObserver<T> extends CountDownLatch implements Sin
         return this.value;
     }
 
-    @Override // java.util.concurrent.Future
+    @Override
     public T get(long j, TimeUnit timeUnit) throws InterruptedException, ExecutionException, TimeoutException {
         if (getCount() != 0) {
             BlockingHelper.verifyNonBlocking();
@@ -89,12 +88,12 @@ public final class FutureSingleObserver<T> extends CountDownLatch implements Sin
         return this.value;
     }
 
-    @Override // io.reactivex.SingleObserver
+    @Override
     public void onSubscribe(Disposable disposable) {
         DisposableHelper.setOnce(this.upstream, disposable);
     }
 
-    @Override // io.reactivex.SingleObserver
+    @Override
     public void onSuccess(T t) {
         Disposable disposable = this.upstream.get();
         if (disposable == DisposableHelper.DISPOSED) {
@@ -105,7 +104,7 @@ public final class FutureSingleObserver<T> extends CountDownLatch implements Sin
         countDown();
     }
 
-    @Override // io.reactivex.SingleObserver
+    @Override
     public void onError(Throwable th) {
         Disposable disposable;
         do {
@@ -119,7 +118,7 @@ public final class FutureSingleObserver<T> extends CountDownLatch implements Sin
         countDown();
     }
 
-    @Override // io.reactivex.disposables.Disposable
+    @Override
     public boolean isDisposed() {
         return isDone();
     }

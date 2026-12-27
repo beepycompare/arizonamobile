@@ -1,10 +1,8 @@
 package com.airbnb.lottie.value;
 
 import com.airbnb.lottie.utils.MiscUtils;
-/* loaded from: classes3.dex */
 public class LottieRelativeIntegerValueCallback extends LottieValueCallback<Integer> {
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // com.airbnb.lottie.value.LottieValueCallback
+    @Override
     public Integer getValue(LottieFrameInfo<Integer> lottieFrameInfo) {
         return Integer.valueOf(MiscUtils.lerp(lottieFrameInfo.getStartValue().intValue(), lottieFrameInfo.getEndValue().intValue(), lottieFrameInfo.getInterpolatedKeyframeProgress()) + getOffset(lottieFrameInfo).intValue());
     }

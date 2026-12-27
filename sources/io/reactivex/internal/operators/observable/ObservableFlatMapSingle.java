@@ -17,7 +17,6 @@ import io.reactivex.internal.util.AtomicThrowable;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class ObservableFlatMapSingle<T, R> extends AbstractObservableWithUpstream<T, R> {
     final boolean delayErrors;
     final Function<? super T, ? extends SingleSource<? extends R>> mapper;
@@ -28,12 +27,11 @@ public final class ObservableFlatMapSingle<T, R> extends AbstractObservableWithU
         this.delayErrors = z;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     protected void subscribeActual(Observer<? super R> observer) {
         this.source.subscribe(new FlatMapSingleObserver(observer, this.mapper, this.delayErrors));
     }
 
-    /* loaded from: classes5.dex */
     static final class FlatMapSingleObserver<T, R> extends AtomicInteger implements Observer<T>, Disposable {
         private static final long serialVersionUID = 8600231336733376951L;
         volatile boolean cancelled;
@@ -52,7 +50,7 @@ public final class ObservableFlatMapSingle<T, R> extends AbstractObservableWithU
             this.delayErrors = z;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -60,7 +58,7 @@ public final class ObservableFlatMapSingle<T, R> extends AbstractObservableWithU
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             try {
                 SingleSource singleSource = (SingleSource) ObjectHelper.requireNonNull(this.mapper.apply(t), "The mapper returned a null SingleSource");
@@ -77,7 +75,7 @@ public final class ObservableFlatMapSingle<T, R> extends AbstractObservableWithU
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             this.active.decrementAndGet();
             if (this.errors.addThrowable(th)) {
@@ -90,20 +88,20 @@ public final class ObservableFlatMapSingle<T, R> extends AbstractObservableWithU
             RxJavaPlugins.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             this.active.decrementAndGet();
             drain();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.cancelled = true;
             this.upstream.dispose();
             this.set.dispose();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.cancelled;
         }
@@ -219,34 +217,33 @@ public final class ObservableFlatMapSingle<T, R> extends AbstractObservableWithU
             clear();
         }
 
-        /* loaded from: classes5.dex */
         final class InnerObserver extends AtomicReference<Disposable> implements SingleObserver<R>, Disposable {
             private static final long serialVersionUID = -502562646270949838L;
 
             InnerObserver() {
             }
 
-            @Override // io.reactivex.SingleObserver
+            @Override
             public void onSubscribe(Disposable disposable) {
                 DisposableHelper.setOnce(this, disposable);
             }
 
-            @Override // io.reactivex.SingleObserver
+            @Override
             public void onSuccess(R r) {
                 FlatMapSingleObserver.this.innerSuccess(this, r);
             }
 
-            @Override // io.reactivex.SingleObserver
+            @Override
             public void onError(Throwable th) {
                 FlatMapSingleObserver.this.innerError(this, th);
             }
 
-            @Override // io.reactivex.disposables.Disposable
+            @Override
             public boolean isDisposed() {
                 return DisposableHelper.isDisposed(get());
             }
 
-            @Override // io.reactivex.disposables.Disposable
+            @Override
             public void dispose() {
                 DisposableHelper.dispose(this);
             }

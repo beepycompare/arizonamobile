@@ -8,9 +8,7 @@ import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.ranges.IntProgression;
 import kotlin.ranges.RangesKt;
-/* compiled from: RecordingCallback.kt */
 @Metadata(d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010!\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u0002\n\u0002\b\b\b\u0000\u0018\u0000 \u000f2\u00020\u0001:\u0001\u000fB\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0018\u0010\u0007\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\u00062\u0006\u0010\n\u001a\u00020\u0006H\u0016J\u0018\u0010\u000b\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\u00062\u0006\u0010\n\u001a\u00020\u0006H\u0016J\u0018\u0010\f\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\u00062\u0006\u0010\n\u001a\u00020\u0006H\u0016J\u000e\u0010\r\u001a\u00020\b2\u0006\u0010\u000e\u001a\u00020\u0001R\u0014\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0010"}, d2 = {"Landroidx/paging/RecordingCallback;", "Landroidx/paging/PagedList$Callback;", "<init>", "()V", "list", "", "", "onChanged", "", "position", "count", "onInserted", "onRemoved", "dispatchRecordingTo", "other", "Companion", "paging-runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class RecordingCallback extends PagedList.Callback {
     private static final int Changed = 0;
     public static final Companion Companion = new Companion(null);
@@ -18,21 +16,21 @@ public final class RecordingCallback extends PagedList.Callback {
     private static final int Removed = 2;
     private final List<Integer> list = new ArrayList();
 
-    @Override // androidx.paging.PagedList.Callback
+    @Override
     public void onChanged(int i, int i2) {
         this.list.add(0);
         this.list.add(Integer.valueOf(i));
         this.list.add(Integer.valueOf(i2));
     }
 
-    @Override // androidx.paging.PagedList.Callback
+    @Override
     public void onInserted(int i, int i2) {
         this.list.add(1);
         this.list.add(Integer.valueOf(i));
         this.list.add(Integer.valueOf(i2));
     }
 
-    @Override // androidx.paging.PagedList.Callback
+    @Override
     public void onRemoved(int i, int i2) {
         this.list.add(2);
         this.list.add(Integer.valueOf(i));
@@ -66,11 +64,9 @@ public final class RecordingCallback extends PagedList.Callback {
         this.list.clear();
     }
 
-    /* compiled from: RecordingCallback.kt */
     @Metadata(d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0003\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000¨\u0006\b"}, d2 = {"Landroidx/paging/RecordingCallback$Companion;", "", "<init>", "()V", "Changed", "", "Inserted", "Removed", "paging-runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

@@ -4,20 +4,17 @@ import android.os.Bundle;
 import android.os.Parcel;
 import android.os.Parcelable;
 import androidx.media3.common.util.Util;
-/* loaded from: classes2.dex */
 public final class StreamKey implements Comparable<StreamKey>, Parcelable {
     public final int groupIndex;
     public final int periodIndex;
     public final int streamIndex;
-    public static final Parcelable.Creator<StreamKey> CREATOR = new Parcelable.Creator<StreamKey>() { // from class: androidx.media3.common.StreamKey.1
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // android.os.Parcelable.Creator
+    public static final Parcelable.Creator<StreamKey> CREATOR = new Parcelable.Creator<StreamKey>() {
+        @Override
         public StreamKey createFromParcel(Parcel parcel) {
             return new StreamKey(parcel);
         }
 
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // android.os.Parcelable.Creator
+        @Override
         public StreamKey[] newArray(int i) {
             return new StreamKey[i];
         }
@@ -26,7 +23,7 @@ public final class StreamKey implements Comparable<StreamKey>, Parcelable {
     private static final String FIELD_GROUP_INDEX = Util.intToStringMaxRadix(1);
     private static final String FIELD_STREAM_INDEX = Util.intToStringMaxRadix(2);
 
-    @Override // android.os.Parcelable
+    @Override
     public int describeContents() {
         return 0;
     }
@@ -68,13 +65,13 @@ public final class StreamKey implements Comparable<StreamKey>, Parcelable {
         return (((this.periodIndex * 31) + this.groupIndex) * 31) + this.streamIndex;
     }
 
-    @Override // java.lang.Comparable
+    @Override
     public int compareTo(StreamKey streamKey) {
         int i = this.periodIndex - streamKey.periodIndex;
         return (i == 0 && (i = this.groupIndex - streamKey.groupIndex) == 0) ? this.streamIndex - streamKey.streamIndex : i;
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public void writeToParcel(Parcel parcel, int i) {
         parcel.writeInt(this.periodIndex);
         parcel.writeInt(this.groupIndex);

@@ -2,9 +2,8 @@ package io.appmetrica.analytics.coreutils.internal.io;
 
 import io.appmetrica.analytics.coreapi.internal.io.Compressor;
 import java.io.IOException;
-/* loaded from: classes5.dex */
 public class GZIPCompressor implements Compressor {
-    @Override // io.appmetrica.analytics.coreapi.internal.io.Compressor
+    @Override
     public byte[] compress(byte[] bArr) throws IOException {
         if (bArr == null) {
             return null;
@@ -12,7 +11,7 @@ public class GZIPCompressor implements Compressor {
         return GZIPUtils.gzipBytes(bArr);
     }
 
-    @Override // io.appmetrica.analytics.coreapi.internal.io.Compressor
+    @Override
     public byte[] uncompress(byte[] bArr) throws IOException {
         if (bArr == null) {
             return null;

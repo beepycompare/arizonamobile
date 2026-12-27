@@ -1,6 +1,5 @@
 package androidx.compose.ui.text;
 
-import androidx.compose.ui.graphics.Brush;
 import androidx.compose.ui.graphics.Color;
 import androidx.compose.ui.graphics.ColorKt;
 import androidx.compose.ui.graphics.Shadow;
@@ -31,9 +30,7 @@ import kotlin.Metadata;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: SpanStyle.kt */
 @Metadata(d1 = {"\u0000\u0086\u0001\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u0007\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\u001a'\u0010\t\u001a\u00020\u00012\u0006\u0010\n\u001a\u00020\u00012\u0006\u0010\u000b\u001a\u00020\u00012\u0006\u0010\f\u001a\u00020\rH\u0000¢\u0006\u0004\b\u000e\u0010\u000f\u001a+\u0010\u0010\u001a\u0002H\u0011\"\u0004\b\u0000\u0010\u00112\u0006\u0010\n\u001a\u0002H\u00112\u0006\u0010\u000b\u001a\u0002H\u00112\u0006\u0010\u0012\u001a\u00020\rH\u0000¢\u0006\u0002\u0010\u0013\u001a\u001e\u0010\u0014\u001a\u00020\u00152\u0006\u0010\u0016\u001a\u00020\u00152\u0006\u0010\u0017\u001a\u00020\u00152\u0006\u0010\u0012\u001a\u00020\r\u001a&\u0010\u0018\u001a\u0004\u0018\u00010\u00192\b\u0010\u001a\u001a\u0004\u0018\u00010\u00192\b\u0010\u001b\u001a\u0004\u0018\u00010\u00192\u0006\u0010\u0012\u001a\u00020\rH\u0000\u001a\f\u0010\u001c\u001a\u00020\u0019*\u00020\u0019H\u0002\u001a&\u0010\u001d\u001a\u0004\u0018\u00010\u001e2\b\u0010\u0016\u001a\u0004\u0018\u00010\u001e2\b\u0010\u0017\u001a\u0004\u0018\u00010\u001e2\u0006\u0010\u0012\u001a\u00020\rH\u0002\u001a\u0010\u0010\u001f\u001a\u00020\u00152\u0006\u0010 \u001a\u00020\u0015H\u0000\u001a½\u0001\u0010!\u001a\u00020\u0015*\u00020\u00152\u0006\u0010\"\u001a\u00020\u00052\b\u0010#\u001a\u0004\u0018\u00010$2\u0006\u0010%\u001a\u00020\r2\u0006\u0010&\u001a\u00020\u00012\b\u0010'\u001a\u0004\u0018\u00010(2\b\u0010)\u001a\u0004\u0018\u00010*2\b\u0010+\u001a\u0004\u0018\u00010,2\b\u0010-\u001a\u0004\u0018\u00010.2\b\u0010/\u001a\u0004\u0018\u0001002\u0006\u00101\u001a\u00020\u00012\b\u00102\u001a\u0004\u0018\u0001032\b\u00104\u001a\u0004\u0018\u0001052\b\u00106\u001a\u0004\u0018\u0001072\u0006\u00108\u001a\u00020\u00052\b\u00109\u001a\u0004\u0018\u00010:2\b\u0010;\u001a\u0004\u0018\u00010\u00192\b\u0010<\u001a\u0004\u0018\u00010\u001e2\b\u0010=\u001a\u0004\u0018\u00010>H\u0000¢\u0006\u0004\b?\u0010@\u001a\u0018\u0010A\u001a\u0004\u0018\u00010\u001e*\u00020\u00152\b\u0010B\u001a\u0004\u0018\u00010\u001eH\u0002\"\u0010\u0010\u0000\u001a\u00020\u0001X\u0082\u0004¢\u0006\u0004\n\u0002\u0010\u0002\"\u0010\u0010\u0003\u001a\u00020\u0001X\u0082\u0004¢\u0006\u0004\n\u0002\u0010\u0002\"\u0010\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0004\n\u0002\u0010\u0002\"\u0010\u0010\u0006\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0004\n\u0002\u0010\u0002\"\u000e\u0010\u0007\u001a\u00020\bX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006C"}, d2 = {"DefaultFontSize", "Landroidx/compose/ui/unit/TextUnit;", "J", "DefaultLetterSpacing", "DefaultBackgroundColor", "Landroidx/compose/ui/graphics/Color;", "DefaultColor", "DefaultColorForegroundStyle", "Landroidx/compose/ui/text/style/TextForegroundStyle;", "lerpTextUnitInheritable", CmcdData.OBJECT_TYPE_AUDIO_ONLY, "b", "t", "", "lerpTextUnitInheritable-C3pnCVY", "(JJF)J", "lerpDiscrete", ExifInterface.GPS_DIRECTION_TRUE, "fraction", "(Ljava/lang/Object;Ljava/lang/Object;F)Ljava/lang/Object;", "lerp", "Landroidx/compose/ui/text/SpanStyle;", TtmlNode.START, "stop", "nullSafeLerp", "Landroidx/compose/ui/graphics/Shadow;", "lhs", "rhs", "dropAlpha", "lerpPlatformStyle", "Landroidx/compose/ui/text/PlatformSpanStyle;", "resolveSpanStyleDefaults", "style", "fastMerge", "color", "brush", "Landroidx/compose/ui/graphics/Brush;", "alpha", TtmlNode.ATTR_TTS_FONT_SIZE, TtmlNode.ATTR_TTS_FONT_WEIGHT, "Landroidx/compose/ui/text/font/FontWeight;", TtmlNode.ATTR_TTS_FONT_STYLE, "Landroidx/compose/ui/text/font/FontStyle;", "fontSynthesis", "Landroidx/compose/ui/text/font/FontSynthesis;", TtmlNode.ATTR_TTS_FONT_FAMILY, "Landroidx/compose/ui/text/font/FontFamily;", "fontFeatureSettings", "", "letterSpacing", "baselineShift", "Landroidx/compose/ui/text/style/BaselineShift;", "textGeometricTransform", "Landroidx/compose/ui/text/style/TextGeometricTransform;", "localeList", "Landroidx/compose/ui/text/intl/LocaleList;", M2.g, TtmlNode.ATTR_TTS_TEXT_DECORATION, "Landroidx/compose/ui/text/style/TextDecoration;", "shadow", "platformStyle", "drawStyle", "Landroidx/compose/ui/graphics/drawscope/DrawStyle;", "fastMerge-dSHsh3o", "(Landroidx/compose/ui/text/SpanStyle;JLandroidx/compose/ui/graphics/Brush;FJLandroidx/compose/ui/text/font/FontWeight;Landroidx/compose/ui/text/font/FontStyle;Landroidx/compose/ui/text/font/FontSynthesis;Landroidx/compose/ui/text/font/FontFamily;Ljava/lang/String;JLandroidx/compose/ui/text/style/BaselineShift;Landroidx/compose/ui/text/style/TextGeometricTransform;Landroidx/compose/ui/text/intl/LocaleList;JLandroidx/compose/ui/text/style/TextDecoration;Landroidx/compose/ui/graphics/Shadow;Landroidx/compose/ui/text/PlatformSpanStyle;Landroidx/compose/ui/graphics/drawscope/DrawStyle;)Landroidx/compose/ui/text/SpanStyle;", "mergePlatformStyle", "other", "ui-text"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class SpanStyleKt {
     private static final long DefaultColor;
     private static final TextForegroundStyle DefaultColorForegroundStyle;
@@ -125,8 +122,8 @@ public final class SpanStyleKt {
 
     public static final SpanStyle resolveSpanStyleDefaults(SpanStyle spanStyle) {
         long m7553getLetterSpacingXSAIIZE;
-        TextForegroundStyle takeOrElse = spanStyle.getTextForegroundStyle$ui_text().takeOrElse(new Function0() { // from class: androidx.compose.ui.text.SpanStyleKt$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function0
+        TextForegroundStyle takeOrElse = spanStyle.getTextForegroundStyle$ui_text().takeOrElse(new Function0() {
+            @Override
             public final Object invoke() {
                 TextForegroundStyle textForegroundStyle;
                 textForegroundStyle = SpanStyleKt.DefaultColorForegroundStyle;
@@ -208,7 +205,6 @@ public final class SpanStyleKt {
         return spanStyle.getPlatformStyle().merge(platformSpanStyle);
     }
 
-    /* renamed from: lerpTextUnitInheritable-C3pnCVY  reason: not valid java name */
     public static final long m7555lerpTextUnitInheritableC3pnCVY(long j, long j2, float f) {
         if (TextUnit.m8352getRawTypeimpl(j) == 0 || TextUnit.m8352getRawTypeimpl(j2) == 0) {
             return ((TextUnit) lerpDiscrete(TextUnit.m8344boximpl(j), TextUnit.m8344boximpl(j2), f)).m8363unboximpl();
@@ -216,184 +212,15 @@ public final class SpanStyleKt {
         return TextUnitKt.m8374lerpC3pnCVY(j, j2, f);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:35:0x008f, code lost:
-        if (androidx.compose.ui.unit.TextUnit.m8351equalsimpl0(r35, r23.m7553getLetterSpacingXSAIIZE()) == false) goto L8;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:57:0x00ec, code lost:
-        if (kotlin.jvm.internal.Intrinsics.areEqual(r14, r23.getTextGeometricTransform()) != false) goto L97;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:62:0x00fd, code lost:
-        if (kotlin.jvm.internal.Intrinsics.areEqual(r39, r23.getLocaleList()) == false) goto L9;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:68:0x0110, code lost:
-        if (androidx.compose.ui.graphics.Color.m5349equalsimpl0(r7, r23.m7547getBackground0d7_KjU()) != false) goto L104;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:9:0x0037, code lost:
-        if (androidx.compose.ui.unit.TextUnit.m8351equalsimpl0(r11, r23.m7550getFontSizeXSAIIZE()) != false) goto L57;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:100:0x017f  */
-    /* JADX WARN: Removed duplicated region for block: B:101:0x0184  */
-    /* JADX WARN: Removed duplicated region for block: B:103:0x0188  */
-    /* JADX WARN: Removed duplicated region for block: B:106:0x0194  */
-    /* JADX WARN: Removed duplicated region for block: B:107:0x0199  */
-    /* JADX WARN: Removed duplicated region for block: B:109:0x019d  */
-    /* JADX WARN: Removed duplicated region for block: B:111:0x01a3  */
-    /* JADX WARN: Removed duplicated region for block: B:113:0x01a9  */
-    /* JADX WARN: Removed duplicated region for block: B:114:0x01ae  */
-    /* JADX WARN: Removed duplicated region for block: B:118:0x01b5  */
-    /* JADX WARN: Removed duplicated region for block: B:120:0x01bb  */
-    /* JADX WARN: Removed duplicated region for block: B:122:0x01c1  */
-    /* JADX WARN: Removed duplicated region for block: B:125:0x01cf  */
-    /* JADX WARN: Removed duplicated region for block: B:126:0x01d4  */
-    /* JADX WARN: Removed duplicated region for block: B:84:0x013f  */
-    /* JADX WARN: Removed duplicated region for block: B:85:0x0148  */
-    /* JADX WARN: Removed duplicated region for block: B:88:0x0158  */
-    /* JADX WARN: Removed duplicated region for block: B:89:0x015d  */
-    /* JADX WARN: Removed duplicated region for block: B:92:0x0167  */
-    /* JADX WARN: Removed duplicated region for block: B:94:0x016d  */
-    /* JADX WARN: Removed duplicated region for block: B:95:0x0172  */
-    /* JADX WARN: Removed duplicated region for block: B:97:0x0176  */
-    /* JADX WARN: Removed duplicated region for block: B:98:0x017b  */
-    /* renamed from: fastMerge-dSHsh3o  reason: not valid java name */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final SpanStyle m7554fastMergedSHsh3o(SpanStyle spanStyle, long j, Brush brush, float f, long j2, FontWeight fontWeight, FontStyle fontStyle, FontSynthesis fontSynthesis, FontFamily fontFamily, String str, long j3, BaselineShift baselineShift, TextGeometricTransform textGeometricTransform, LocaleList localeList, long j4, TextDecoration textDecoration, Shadow shadow, PlatformSpanStyle platformSpanStyle, DrawStyle drawStyle) {
-        long j5;
-        TextGeometricTransform textGeometricTransform2;
-        long j6;
-        DrawStyle drawStyle2;
-        TextForegroundStyle m8065from8_81llA;
-        String str2 = str;
-        BaselineShift baselineShift2 = baselineShift;
-        TextDecoration textDecoration2 = textDecoration;
-        Shadow shadow2 = shadow;
-        if (TextUnit.m8352getRawTypeimpl(j2) == 0) {
-            j5 = j2;
-        } else {
-            j5 = j2;
-        }
-        if ((brush != null || j == 16 || Color.m5349equalsimpl0(j, spanStyle.getTextForegroundStyle$ui_text().mo7918getColor0d7_KjU())) && ((fontStyle == null || Intrinsics.areEqual(fontStyle, spanStyle.m7551getFontStyle4Lr2A7w())) && ((fontWeight == null || Intrinsics.areEqual(fontWeight, spanStyle.getFontWeight())) && (fontFamily == null || fontFamily == spanStyle.getFontFamily())))) {
-            if (TextUnit.m8352getRawTypeimpl(j3) == 0) {
-            }
-            if ((textDecoration2 == null || Intrinsics.areEqual(textDecoration2, spanStyle.getTextDecoration())) && Intrinsics.areEqual(brush, spanStyle.getTextForegroundStyle$ui_text().getBrush()) && ((brush == null || f == spanStyle.getTextForegroundStyle$ui_text().getAlpha()) && ((fontSynthesis == null || Intrinsics.areEqual(fontSynthesis, spanStyle.m7552getFontSynthesisZQGJjVo())) && ((str2 == null || Intrinsics.areEqual(str2, spanStyle.getFontFeatureSettings())) && (baselineShift2 == null || Intrinsics.areEqual(baselineShift2, spanStyle.m7548getBaselineShift5SSeXJ0())))))) {
-                if (textGeometricTransform != null) {
-                    textGeometricTransform2 = textGeometricTransform;
-                } else {
-                    textGeometricTransform2 = textGeometricTransform;
-                }
-                if (localeList == null) {
-                }
-                if (j4 != 16) {
-                    j6 = j4;
-                } else {
-                    j6 = j4;
-                }
-                if ((shadow2 == null || Intrinsics.areEqual(shadow2, spanStyle.getShadow())) && (platformSpanStyle == null || Intrinsics.areEqual(platformSpanStyle, spanStyle.getPlatformStyle()))) {
-                    drawStyle2 = drawStyle;
-                    if (drawStyle2 == null || Intrinsics.areEqual(drawStyle2, spanStyle.getDrawStyle())) {
-                        return spanStyle;
-                    }
-                    if (brush != null) {
-                        m8065from8_81llA = TextForegroundStyle.Companion.from(brush, f);
-                    } else {
-                        m8065from8_81llA = TextForegroundStyle.Companion.m8065from8_81llA(j);
-                    }
-                    TextForegroundStyle merge = spanStyle.getTextForegroundStyle$ui_text().merge(m8065from8_81llA);
-                    FontFamily fontFamily2 = fontFamily == null ? spanStyle.getFontFamily() : fontFamily;
-                    if (TextUnit.m8352getRawTypeimpl(j5) == 0) {
-                        j5 = spanStyle.m7550getFontSizeXSAIIZE();
-                    }
-                    FontWeight fontWeight2 = fontWeight == null ? spanStyle.getFontWeight() : fontWeight;
-                    FontStyle m7551getFontStyle4Lr2A7w = fontStyle == null ? spanStyle.m7551getFontStyle4Lr2A7w() : fontStyle;
-                    FontSynthesis m7552getFontSynthesisZQGJjVo = fontSynthesis == null ? spanStyle.m7552getFontSynthesisZQGJjVo() : fontSynthesis;
-                    if (str2 == null) {
-                        str2 = spanStyle.getFontFeatureSettings();
-                    }
-                    long m7553getLetterSpacingXSAIIZE = TextUnit.m8352getRawTypeimpl(j3) == 0 ? spanStyle.m7553getLetterSpacingXSAIIZE() : j3;
-                    if (baselineShift2 == null) {
-                        baselineShift2 = spanStyle.m7548getBaselineShift5SSeXJ0();
-                    }
-                    if (textGeometricTransform2 == null) {
-                        textGeometricTransform2 = spanStyle.getTextGeometricTransform();
-                    }
-                    LocaleList localeList2 = localeList == null ? spanStyle.getLocaleList() : localeList;
-                    if (j6 == 16) {
-                        j6 = spanStyle.m7547getBackground0d7_KjU();
-                    }
-                    if (textDecoration2 == null) {
-                        textDecoration2 = spanStyle.getTextDecoration();
-                    }
-                    if (shadow2 == null) {
-                        shadow2 = spanStyle.getShadow();
-                    }
-                    return new SpanStyle(merge, j5, fontWeight2, m7551getFontStyle4Lr2A7w, m7552getFontSynthesisZQGJjVo, fontFamily2, str2, m7553getLetterSpacingXSAIIZE, baselineShift2, textGeometricTransform2, localeList2, j6, textDecoration2, shadow2, mergePlatformStyle(spanStyle, platformSpanStyle), drawStyle2 == null ? spanStyle.getDrawStyle() : drawStyle2, (DefaultConstructorMarker) null);
-                }
-                drawStyle2 = drawStyle;
-                if (brush != null) {
-                }
-                TextForegroundStyle merge2 = spanStyle.getTextForegroundStyle$ui_text().merge(m8065from8_81llA);
-                if (fontFamily == null) {
-                }
-                if (TextUnit.m8352getRawTypeimpl(j5) == 0) {
-                }
-                if (fontWeight == null) {
-                }
-                if (fontStyle == null) {
-                }
-                if (fontSynthesis == null) {
-                }
-                if (str2 == null) {
-                }
-                if (TextUnit.m8352getRawTypeimpl(j3) == 0) {
-                }
-                if (baselineShift2 == null) {
-                }
-                if (textGeometricTransform2 == null) {
-                }
-                if (localeList == null) {
-                }
-                if (j6 == 16) {
-                }
-                if (textDecoration2 == null) {
-                }
-                if (shadow2 == null) {
-                }
-                return new SpanStyle(merge2, j5, fontWeight2, m7551getFontStyle4Lr2A7w, m7552getFontSynthesisZQGJjVo, fontFamily2, str2, m7553getLetterSpacingXSAIIZE, baselineShift2, textGeometricTransform2, localeList2, j6, textDecoration2, shadow2, mergePlatformStyle(spanStyle, platformSpanStyle), drawStyle2 == null ? spanStyle.getDrawStyle() : drawStyle2, (DefaultConstructorMarker) null);
-            }
-        }
-        textGeometricTransform2 = textGeometricTransform;
-        j6 = j4;
-        drawStyle2 = drawStyle;
-        if (brush != null) {
-        }
-        TextForegroundStyle merge22 = spanStyle.getTextForegroundStyle$ui_text().merge(m8065from8_81llA);
-        if (fontFamily == null) {
-        }
-        if (TextUnit.m8352getRawTypeimpl(j5) == 0) {
-        }
-        if (fontWeight == null) {
-        }
-        if (fontStyle == null) {
-        }
-        if (fontSynthesis == null) {
-        }
-        if (str2 == null) {
-        }
-        if (TextUnit.m8352getRawTypeimpl(j3) == 0) {
-        }
-        if (baselineShift2 == null) {
-        }
-        if (textGeometricTransform2 == null) {
-        }
-        if (localeList == null) {
-        }
-        if (j6 == 16) {
-        }
-        if (textDecoration2 == null) {
-        }
-        if (shadow2 == null) {
-        }
-        return new SpanStyle(merge22, j5, fontWeight2, m7551getFontStyle4Lr2A7w, m7552getFontSynthesisZQGJjVo, fontFamily2, str2, m7553getLetterSpacingXSAIIZE, baselineShift2, textGeometricTransform2, localeList2, j6, textDecoration2, shadow2, mergePlatformStyle(spanStyle, platformSpanStyle), drawStyle2 == null ? spanStyle.getDrawStyle() : drawStyle2, (DefaultConstructorMarker) null);
+    public static final androidx.compose.ui.text.SpanStyle m7554fastMergedSHsh3o(androidx.compose.ui.text.SpanStyle r23, long r24, androidx.compose.ui.graphics.Brush r26, float r27, long r28, androidx.compose.ui.text.font.FontWeight r30, androidx.compose.ui.text.font.FontStyle r31, androidx.compose.ui.text.font.FontSynthesis r32, androidx.compose.ui.text.font.FontFamily r33, java.lang.String r34, long r35, androidx.compose.ui.text.style.BaselineShift r37, androidx.compose.ui.text.style.TextGeometricTransform r38, androidx.compose.ui.text.intl.LocaleList r39, long r40, androidx.compose.ui.text.style.TextDecoration r42, androidx.compose.ui.graphics.Shadow r43, androidx.compose.ui.text.PlatformSpanStyle r44, androidx.compose.ui.graphics.drawscope.DrawStyle r45) {
+        /*
+            Method dump skipped, instructions count: 513
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.ui.text.SpanStyleKt.m7554fastMergedSHsh3o(androidx.compose.ui.text.SpanStyle, long, androidx.compose.ui.graphics.Brush, float, long, androidx.compose.ui.text.font.FontWeight, androidx.compose.ui.text.font.FontStyle, androidx.compose.ui.text.font.FontSynthesis, androidx.compose.ui.text.font.FontFamily, java.lang.String, long, androidx.compose.ui.text.style.BaselineShift, androidx.compose.ui.text.style.TextGeometricTransform, androidx.compose.ui.text.intl.LocaleList, long, androidx.compose.ui.text.style.TextDecoration, androidx.compose.ui.graphics.Shadow, androidx.compose.ui.text.PlatformSpanStyle, androidx.compose.ui.graphics.drawscope.DrawStyle):androidx.compose.ui.text.SpanStyle");
     }
 }

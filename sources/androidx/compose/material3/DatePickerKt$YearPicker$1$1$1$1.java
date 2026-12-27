@@ -17,22 +17,17 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function4;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.ranges.IntRange;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: DatePicker.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class DatePickerKt$YearPicker$1$1$1$1 implements Function4<LazyGridItemScope, Integer, Composer, Integer, Unit> {
-    final /* synthetic */ CalendarModel $calendarModel;
-    final /* synthetic */ DatePickerColors $colors;
-    final /* synthetic */ int $currentYear;
-    final /* synthetic */ int $displayedYear;
-    final /* synthetic */ Function1<Integer, Unit> $onYearSelected;
-    final /* synthetic */ SelectableDates $selectableDates;
-    final /* synthetic */ IntRange $yearRange;
+final class DatePickerKt$YearPicker$1$1$1$1 implements Function4<LazyGridItemScope, Integer, Composer, Integer, Unit> {
+    final CalendarModel $calendarModel;
+    final DatePickerColors $colors;
+    final int $currentYear;
+    final int $displayedYear;
+    final Function1<Integer, Unit> $onYearSelected;
+    final SelectableDates $selectableDates;
+    final IntRange $yearRange;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Multi-variable type inference failed */
-    public DatePickerKt$YearPicker$1$1$1$1(IntRange intRange, CalendarModel calendarModel, int i, int i2, Function1<? super Integer, Unit> function1, SelectableDates selectableDates, DatePickerColors datePickerColors) {
+    DatePickerKt$YearPicker$1$1$1$1(IntRange intRange, CalendarModel calendarModel, int i, int i2, Function1<? super Integer, Unit> function1, SelectableDates selectableDates, DatePickerColors datePickerColors) {
         this.$yearRange = intRange;
         this.$calendarModel = calendarModel;
         this.$displayedYear = i;
@@ -42,8 +37,8 @@ public final class DatePickerKt$YearPicker$1$1$1$1 implements Function4<LazyGrid
         this.$colors = datePickerColors;
     }
 
-    @Override // kotlin.jvm.functions.Function4
-    public /* bridge */ /* synthetic */ Unit invoke(LazyGridItemScope lazyGridItemScope, Integer num, Composer composer, Integer num2) {
+    @Override
+    public Unit invoke(LazyGridItemScope lazyGridItemScope, Integer num, Composer composer, Integer num2) {
         invoke(lazyGridItemScope, num.intValue(), composer, num2.intValue());
         return Unit.INSTANCE;
     }
@@ -92,8 +87,8 @@ public final class DatePickerKt$YearPicker$1$1$1$1 implements Function4<LazyGrid
         final Function1<Integer, Unit> function1 = this.$onYearSelected;
         Object rememberedValue = composer.rememberedValue();
         if (changed || rememberedValue == Composer.Companion.getEmpty()) {
-            rememberedValue = new Function0() { // from class: androidx.compose.material3.DatePickerKt$YearPicker$1$1$1$1$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function0
+            rememberedValue = new Function0() {
+                @Override
                 public final Object invoke() {
                     return DatePickerKt$YearPicker$1$1$1$1.invoke$lambda$1$lambda$0(Function1.this, first);
                 }
@@ -111,8 +106,7 @@ public final class DatePickerKt$YearPicker$1$1$1$1 implements Function4<LazyGrid
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invoke$lambda$1$lambda$0(Function1 function1, int i) {
+    static final Unit invoke$lambda$1$lambda$0(Function1 function1, int i) {
         function1.invoke(Integer.valueOf(i));
         return Unit.INSTANCE;
     }

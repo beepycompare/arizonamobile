@@ -5,11 +5,8 @@ import io.appmetrica.analytics.networktasks.internal.BaseRequestConfig;
 import java.util.List;
 import java.util.Map;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* loaded from: classes5.dex */
 public final class Bm extends BaseRequestConfig.BaseRequestArguments {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final String f487a;
+    public final String f486a;
     public final String b;
     public final Map<String, String> c;
     public final boolean d;
@@ -23,24 +20,23 @@ public final class Bm extends BaseRequestConfig.BaseRequestArguments {
         return false;
     }
 
-    @Override // io.appmetrica.analytics.networktasks.internal.ArgumentsMerger
-    /* renamed from: b */
+    @Override
     public final Bm mergeFrom(Bm bm) {
-        return new Bm((String) WrapUtils.getOrDefaultNullable(this.f487a, bm.f487a), (String) WrapUtils.getOrDefaultNullable(this.b, bm.b), (Map) WrapUtils.getOrDefaultNullable(this.c, bm.c), this.d || bm.d, bm.d ? bm.e : this.e);
+        return new Bm((String) WrapUtils.getOrDefaultNullable(this.f486a, bm.f486a), (String) WrapUtils.getOrDefaultNullable(this.b, bm.b), (Map) WrapUtils.getOrDefaultNullable(this.c, bm.c), this.d || bm.d, bm.d ? bm.e : this.e);
     }
 
-    @Override // io.appmetrica.analytics.networktasks.internal.ArgumentsMerger
+    @Override
     public final boolean compareWithOtherArguments(Object obj) {
         Bm bm = (Bm) obj;
         return false;
     }
 
     public final String toString() {
-        return "Arguments{distributionReferrer='" + this.f487a + "', installReferrerSource='" + this.b + "', clientClids=" + this.c + ", hasNewCustomHosts=" + this.d + ", newCustomHosts=" + this.e + AbstractJsonLexerKt.END_OBJ;
+        return "Arguments{distributionReferrer='" + this.f486a + "', installReferrerSource='" + this.b + "', clientClids=" + this.c + ", hasNewCustomHosts=" + this.d + ", newCustomHosts=" + this.e + AbstractJsonLexerKt.END_OBJ;
     }
 
     public Bm(String str, String str2, Map<String, String> map, boolean z, List<String> list) {
-        this.f487a = str;
+        this.f486a = str;
         this.b = str2;
         this.c = map;
         this.d = z;

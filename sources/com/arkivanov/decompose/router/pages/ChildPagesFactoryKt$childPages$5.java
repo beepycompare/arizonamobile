@@ -5,10 +5,8 @@ import kotlin.Metadata;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.FunctionReferenceImpl;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: ChildPagesFactory.kt */
 @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes4.dex */
-/* synthetic */ class ChildPagesFactoryKt$childPages$5 extends FunctionReferenceImpl implements Function2<Integer, Pages<?>, ChildNavState.Status> {
+class ChildPagesFactoryKt$childPages$5 extends FunctionReferenceImpl implements Function2<Integer, Pages<?>, ChildNavState.Status> {
     public static final ChildPagesFactoryKt$childPages$5 INSTANCE = new ChildPagesFactoryKt$childPages$5();
 
     ChildPagesFactoryKt$childPages$5() {
@@ -20,8 +18,8 @@ import kotlin.jvm.internal.Intrinsics;
         return ChildPagesFactoryKt.getDefaultPageStatus(i, p1);
     }
 
-    @Override // kotlin.jvm.functions.Function2
-    public /* bridge */ /* synthetic */ ChildNavState.Status invoke(Integer num, Pages<?> pages) {
+    @Override
+    public ChildNavState.Status invoke(Integer num, Pages<?> pages) {
         return invoke(num.intValue(), pages);
     }
 }

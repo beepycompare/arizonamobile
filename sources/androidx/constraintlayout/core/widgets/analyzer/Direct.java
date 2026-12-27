@@ -1,8 +1,6 @@
 package androidx.constraintlayout.core.widgets.analyzer;
 
-import androidx.constraintlayout.core.LinearSystem;
 import androidx.constraintlayout.core.widgets.Barrier;
-import androidx.constraintlayout.core.widgets.ChainHead;
 import androidx.constraintlayout.core.widgets.ConstraintAnchor;
 import androidx.constraintlayout.core.widgets.ConstraintWidget;
 import androidx.constraintlayout.core.widgets.ConstraintWidgetContainer;
@@ -10,7 +8,6 @@ import androidx.constraintlayout.core.widgets.Guideline;
 import androidx.constraintlayout.core.widgets.analyzer.BasicMeasure;
 import java.util.ArrayList;
 import java.util.Iterator;
-/* loaded from: classes2.dex */
 public class Direct {
     private static final boolean APPLY_MATCH_PARENT = false;
     private static final boolean DEBUG = false;
@@ -493,198 +490,15 @@ public class Direct {
         return true;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:103:0x01df, code lost:
-        if (r5.mListAnchors[r23].mTarget.mOwner == r2) goto L93;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:75:0x0126  */
-    /* JADX WARN: Removed duplicated region for block: B:84:0x0155  */
-    /* JADX WARN: Type inference failed for: r6v10 */
-    /* JADX WARN: Type inference failed for: r6v21 */
-    /* JADX WARN: Type inference failed for: r6v7, types: [int, boolean] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static boolean solveChain(ConstraintWidgetContainer constraintWidgetContainer, LinearSystem linearSystem, int i, int i2, ChainHead chainHead, boolean z, boolean z2, boolean z3) {
-        int i3;
-        int height;
-        ConstraintWidget constraintWidget;
-        float verticalBiasPercent;
-        ConstraintWidget constraintWidget2;
-        int height2;
-        if (z3) {
-            return false;
-        }
-        if (i == 0) {
-            if (!constraintWidgetContainer.isResolvedHorizontally()) {
-                return false;
-            }
-        } else if (!constraintWidgetContainer.isResolvedVertically()) {
-            return false;
-        }
-        boolean isRtl = constraintWidgetContainer.isRtl();
-        ConstraintWidget first = chainHead.getFirst();
-        ConstraintWidget last = chainHead.getLast();
-        ConstraintWidget firstVisibleWidget = chainHead.getFirstVisibleWidget();
-        ConstraintWidget lastVisibleWidget = chainHead.getLastVisibleWidget();
-        ConstraintWidget head = chainHead.getHead();
-        ConstraintAnchor constraintAnchor = first.mListAnchors[i2];
-        int i4 = i2 + 1;
-        ConstraintAnchor constraintAnchor2 = last.mListAnchors[i4];
-        if (constraintAnchor.mTarget == null || constraintAnchor2.mTarget == null) {
-            return false;
-        }
-        if (!constraintAnchor.mTarget.hasFinalValue() || !constraintAnchor2.mTarget.hasFinalValue()) {
-            return false;
-        }
-        if (firstVisibleWidget == null || lastVisibleWidget == null) {
-            return false;
-        }
-        int finalValue = constraintAnchor.mTarget.getFinalValue() + firstVisibleWidget.mListAnchors[i2].getMargin();
-        int finalValue2 = constraintAnchor2.mTarget.getFinalValue() - lastVisibleWidget.mListAnchors[i4].getMargin();
-        int i5 = finalValue2 - finalValue;
-        if (i5 <= 0) {
-            return false;
-        }
-        BasicMeasure.Measure measure = new BasicMeasure.Measure();
-        boolean z4 = false;
-        int i6 = 0;
-        int i7 = 0;
-        int i8 = 0;
-        boolean z5 = false;
-        ConstraintWidget constraintWidget3 = first;
-        while (true) {
-            ConstraintWidget constraintWidget4 = null;
-            if (z4) {
-                ConstraintWidget constraintWidget5 = first;
-                ConstraintWidget constraintWidget6 = head;
-                if (i6 == 0 || i6 != i7 || i5 < i8) {
-                    return false;
-                }
-                int i9 = i5 - i8;
-                if (z) {
-                    i9 /= i6 + 1;
-                } else if (z2 && i6 > 2) {
-                    i3 = 1;
-                    i9 = (i9 / i6) - 1;
-                    if (i6 != i3) {
-                        if (i == 0) {
-                            verticalBiasPercent = constraintWidget6.getHorizontalBiasPercent();
-                        } else {
-                            verticalBiasPercent = constraintWidget6.getVerticalBiasPercent();
-                        }
-                        int i10 = (int) (finalValue + 0.5f + (i9 * verticalBiasPercent));
-                        if (i == 0) {
-                            firstVisibleWidget.setFinalHorizontal(i10, firstVisibleWidget.getWidth() + i10);
-                        } else {
-                            firstVisibleWidget.setFinalVertical(i10, firstVisibleWidget.getHeight() + i10);
-                        }
-                        horizontalSolvingPass(1, firstVisibleWidget, constraintWidgetContainer.getMeasurer(), isRtl);
-                        return true;
-                    } else if (!z) {
-                        if (z2) {
-                            if (i6 == 2) {
-                                if (i == 0) {
-                                    firstVisibleWidget.setFinalHorizontal(finalValue, firstVisibleWidget.getWidth() + finalValue);
-                                    lastVisibleWidget.setFinalHorizontal(finalValue2 - lastVisibleWidget.getWidth(), finalValue2);
-                                    horizontalSolvingPass(1, firstVisibleWidget, constraintWidgetContainer.getMeasurer(), isRtl);
-                                    horizontalSolvingPass(1, lastVisibleWidget, constraintWidgetContainer.getMeasurer(), isRtl);
-                                    return true;
-                                }
-                                firstVisibleWidget.setFinalVertical(finalValue, firstVisibleWidget.getHeight() + finalValue);
-                                lastVisibleWidget.setFinalVertical(finalValue2 - lastVisibleWidget.getHeight(), finalValue2);
-                                verticalSolvingPass(1, firstVisibleWidget, constraintWidgetContainer.getMeasurer());
-                                verticalSolvingPass(1, lastVisibleWidget, constraintWidgetContainer.getMeasurer());
-                                return true;
-                            }
-                            return false;
-                        }
-                        return true;
-                    } else {
-                        int i11 = finalValue + i9;
-                        boolean z6 = false;
-                        ConstraintWidget constraintWidget7 = constraintWidget5;
-                        ?? r6 = i3;
-                        while (!z6) {
-                            if (constraintWidget7.getVisibility() != 8) {
-                                int margin = i11 + constraintWidget7.mListAnchors[i2].getMargin();
-                                if (i == 0) {
-                                    constraintWidget7.setFinalHorizontal(margin, constraintWidget7.getWidth() + margin);
-                                    horizontalSolvingPass(1, constraintWidget7, constraintWidgetContainer.getMeasurer(), isRtl);
-                                    height = constraintWidget7.getWidth();
-                                } else {
-                                    constraintWidget7.setFinalVertical(margin, constraintWidget7.getHeight() + margin);
-                                    verticalSolvingPass(1, constraintWidget7, constraintWidgetContainer.getMeasurer());
-                                    height = constraintWidget7.getHeight();
-                                }
-                                i11 = margin + height + constraintWidget7.mListAnchors[i4].getMargin() + i9;
-                            } else if (i == 0) {
-                                constraintWidget7.setFinalHorizontal(i11, i11);
-                                horizontalSolvingPass(r6, constraintWidget7, constraintWidgetContainer.getMeasurer(), isRtl);
-                            } else {
-                                constraintWidget7.setFinalVertical(i11, i11);
-                                verticalSolvingPass(r6, constraintWidget7, constraintWidgetContainer.getMeasurer());
-                            }
-                            constraintWidget7.addToSolver(linearSystem, z5);
-                            ConstraintAnchor constraintAnchor3 = constraintWidget7.mListAnchors[i4].mTarget;
-                            if (constraintAnchor3 != null) {
-                                constraintWidget = constraintAnchor3.mOwner;
-                                if (constraintWidget.mListAnchors[i2].mTarget != null) {
-                                }
-                            }
-                            constraintWidget = null;
-                            if (constraintWidget != null) {
-                                constraintWidget7 = constraintWidget;
-                            } else {
-                                z6 = true;
-                            }
-                            r6 = 1;
-                            z5 = false;
-                        }
-                        return r6;
-                    }
-                }
-                i3 = 1;
-                if (i6 != i3) {
-                }
-            } else if (!canMeasure(1, constraintWidget3)) {
-                return false;
-            } else {
-                ConstraintWidget constraintWidget8 = first;
-                if (constraintWidget3.mListDimensionBehaviors[i] == ConstraintWidget.DimensionBehaviour.MATCH_CONSTRAINT) {
-                    return false;
-                }
-                if (constraintWidget3.isMeasureRequested()) {
-                    constraintWidget2 = head;
-                    ConstraintWidgetContainer.measure(1, constraintWidget3, constraintWidgetContainer.getMeasurer(), measure, BasicMeasure.Measure.SELF_DIMENSIONS);
-                } else {
-                    constraintWidget2 = head;
-                }
-                int margin2 = i8 + constraintWidget3.mListAnchors[i2].getMargin();
-                if (i == 0) {
-                    height2 = constraintWidget3.getWidth();
-                } else {
-                    height2 = constraintWidget3.getHeight();
-                }
-                i8 = margin2 + height2 + constraintWidget3.mListAnchors[i4].getMargin();
-                i7++;
-                if (constraintWidget3.getVisibility() != 8) {
-                    i6++;
-                }
-                ConstraintAnchor constraintAnchor4 = constraintWidget3.mListAnchors[i4].mTarget;
-                if (constraintAnchor4 != null) {
-                    ConstraintWidget constraintWidget9 = constraintAnchor4.mOwner;
-                    if (constraintWidget9.mListAnchors[i2].mTarget != null && constraintWidget9.mListAnchors[i2].mTarget.mOwner == constraintWidget3) {
-                        constraintWidget4 = constraintWidget9;
-                    }
-                }
-                if (constraintWidget4 != null) {
-                    constraintWidget3 = constraintWidget4;
-                } else {
-                    z4 = true;
-                }
-                first = constraintWidget8;
-                head = constraintWidget2;
-            }
-        }
+    public static boolean solveChain(androidx.constraintlayout.core.widgets.ConstraintWidgetContainer r20, androidx.constraintlayout.core.LinearSystem r21, int r22, int r23, androidx.constraintlayout.core.widgets.ChainHead r24, boolean r25, boolean r26, boolean r27) {
+        /*
+            Method dump skipped, instructions count: 579
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.constraintlayout.core.widgets.analyzer.Direct.solveChain(androidx.constraintlayout.core.widgets.ConstraintWidgetContainer, androidx.constraintlayout.core.LinearSystem, int, int, androidx.constraintlayout.core.widgets.ChainHead, boolean, boolean, boolean):boolean");
     }
 }

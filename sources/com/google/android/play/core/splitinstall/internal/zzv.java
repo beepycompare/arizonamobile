@@ -1,13 +1,10 @@
 package com.google.android.play.core.splitinstall.internal;
 
 import com.google.android.gms.tasks.TaskCompletionSource;
-/* compiled from: com.google.android.play:feature-delivery@@2.1.0 */
-/* loaded from: classes4.dex */
 public abstract class zzv implements Runnable {
     private final TaskCompletionSource zza;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzv() {
+    zzv() {
         this.zza = null;
     }
 
@@ -15,7 +12,7 @@ public abstract class zzv implements Runnable {
         this.zza = taskCompletionSource;
     }
 
-    @Override // java.lang.Runnable
+    @Override
     public final void run() {
         try {
             zzc();
@@ -24,8 +21,7 @@ public abstract class zzv implements Runnable {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final TaskCompletionSource zza() {
+    final TaskCompletionSource zza() {
         return this.zza;
     }
 

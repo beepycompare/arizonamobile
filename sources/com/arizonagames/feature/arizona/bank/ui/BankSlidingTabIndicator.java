@@ -11,9 +11,7 @@ import kotlin.Metadata;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.math.MathKt;
-/* compiled from: BankSlidingTabIndicator.kt */
 @Metadata(d1 = {"\u0000L\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0015\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u0007\n\u0002\b\u0003\b\u0000\u0018\u0000 \u001f2\u00020\u0001:\u0002\u001e\u001fB\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0018\u0010\u000f\u001a\u00020\u00102\u0006\u0010\u0011\u001a\u00020\u00032\b\b\u0002\u0010\u0012\u001a\u00020\tJ\u0006\u0010\u0013\u001a\u00020\u0010J\u0014\u0010\u0014\u001a\u00020\u0015*\u00020\u00032\u0006\u0010\u0016\u001a\u00020\u0003H\u0002J\u0014\u0010\u0017\u001a\u00020\t*\u00020\u00032\u0006\u0010\u0016\u001a\u00020\u0018H\u0002J\u0010\u0010\u0019\u001a\u00020\u00102\u0006\u0010\u001a\u001a\u00020\u0015H\u0002J\u001c\u0010\u001b\u001a\u00020\u0015*\u00020\u00152\u0006\u0010\u0011\u001a\u00020\u00152\u0006\u0010\u001c\u001a\u00020\u001dH\u0002R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u0006\u001a\u0004\u0018\u00010\u0007X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u000eX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006 "}, d2 = {"Lcom/arizonagames/feature/arizona/bank/ui/BankSlidingTabIndicator;", "", "indicator", "Landroid/view/View;", "<init>", "(Landroid/view/View;)V", "animator", "Landroid/animation/ValueAnimator;", "hasPosition", "", "indicatorParentLocation", "", "targetLocation", "targetBoundsInParent", "Landroid/graphics/Rect;", "moveTo", "", TypedValues.AttributesType.S_TARGET, "animate", "hide", "boundsIn", "Lcom/arizonagames/feature/arizona/bank/ui/BankSlidingTabIndicator$IndicatorBounds;", "parent", "isDescendantOf", "Landroid/view/ViewGroup;", "applyBounds", "bounds", "interpolate", "progress", "", "IndicatorBounds", "Companion", "bank"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class BankSlidingTabIndicator {
     @Deprecated
     public static final long ANIMATION_DURATION_MS = 180;
@@ -33,7 +31,7 @@ public final class BankSlidingTabIndicator {
         this.targetBoundsInParent = new Rect();
     }
 
-    public static /* synthetic */ void moveTo$default(BankSlidingTabIndicator bankSlidingTabIndicator, View view, boolean z, int i, Object obj) {
+    public static void moveTo$default(BankSlidingTabIndicator bankSlidingTabIndicator, View view, boolean z, int i, Object obj) {
         if ((i & 2) != 0) {
             z = bankSlidingTabIndicator.hasPosition;
         }
@@ -43,8 +41,8 @@ public final class BankSlidingTabIndicator {
     public final void moveTo(final View target, final boolean z) {
         Intrinsics.checkNotNullParameter(target, "target");
         if (target.getWidth() == 0 || target.getHeight() == 0 || this.indicator.getWidth() == 0) {
-            target.post(new Runnable() { // from class: com.arizonagames.feature.arizona.bank.ui.BankSlidingTabIndicator$$ExternalSyntheticLambda0
-                @Override // java.lang.Runnable
+            target.post(new Runnable() {
+                @Override
                 public final void run() {
                     BankSlidingTabIndicator.this.moveTo(target, z);
                 }
@@ -78,8 +76,8 @@ public final class BankSlidingTabIndicator {
         ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
         ofFloat.setDuration(180L);
         ofFloat.setInterpolator(new DecelerateInterpolator());
-        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.arizonagames.feature.arizona.bank.ui.BankSlidingTabIndicator$$ExternalSyntheticLambda1
-            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+            @Override
             public final void onAnimationUpdate(ValueAnimator valueAnimator3) {
                 BankSlidingTabIndicator.moveTo$lambda$1$0(BankSlidingTabIndicator.this, indicatorBounds, boundsIn, valueAnimator3);
             }
@@ -88,7 +86,6 @@ public final class BankSlidingTabIndicator {
         this.animator = ofFloat;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void moveTo$lambda$1$0(BankSlidingTabIndicator bankSlidingTabIndicator, IndicatorBounds indicatorBounds, IndicatorBounds indicatorBounds2, ValueAnimator animation) {
         Intrinsics.checkNotNullParameter(animation, "animation");
         Object animatedValue = animation.getAnimatedValue();
@@ -146,17 +143,14 @@ public final class BankSlidingTabIndicator {
         return new IndicatorBounds(indicatorBounds.getX() + ((indicatorBounds2.getX() - indicatorBounds.getX()) * f), indicatorBounds.getY() + ((indicatorBounds2.getY() - indicatorBounds.getY()) * f), MathKt.roundToInt(indicatorBounds.getWidth() + ((indicatorBounds2.getWidth() - indicatorBounds.getWidth()) * f)), MathKt.roundToInt(indicatorBounds.getHeight() + ((indicatorBounds2.getHeight() - indicatorBounds.getHeight()) * f)));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: BankSlidingTabIndicator.kt */
     @Metadata(d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0007\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u000f\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0000\b\u0082\b\u0018\u00002\u00020\u0001B'\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0006\u0012\u0006\u0010\u0007\u001a\u00020\u0006¢\u0006\u0004\b\b\u0010\tJ\t\u0010\u0010\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0011\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0012\u001a\u00020\u0006HÆ\u0003J\t\u0010\u0013\u001a\u00020\u0006HÆ\u0003J1\u0010\u0014\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u00062\b\b\u0002\u0010\u0007\u001a\u00020\u0006HÆ\u0001J\u0014\u0010\u0015\u001a\u00020\u00162\b\u0010\u0017\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010\u0018\u001a\u00020\u0006HÖ\u0081\u0004J\n\u0010\u0019\u001a\u00020\u001aHÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\u000bR\u0011\u0010\u0005\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0011\u0010\u0007\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u000e¨\u0006\u001b"}, d2 = {"Lcom/arizonagames/feature/arizona/bank/ui/BankSlidingTabIndicator$IndicatorBounds;", "", "x", "", "y", "width", "", "height", "<init>", "(FFII)V", "getX", "()F", "getY", "getWidth", "()I", "getHeight", "component1", "component2", "component3", "component4", "copy", "equals", "", "other", "hashCode", "toString", "", "bank"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public static final class IndicatorBounds {
+    private static final class IndicatorBounds {
         private final int height;
         private final int width;
         private final float x;
         private final float y;
 
-        public static /* synthetic */ IndicatorBounds copy$default(IndicatorBounds indicatorBounds, float f, float f2, int i, int i2, int i3, Object obj) {
+        public static IndicatorBounds copy$default(IndicatorBounds indicatorBounds, float f, float f2, int i, int i2, int i3, Object obj) {
             if ((i3 & 1) != 0) {
                 f = indicatorBounds.x;
             }
@@ -238,11 +232,9 @@ public final class BankSlidingTabIndicator {
         }
     }
 
-    /* compiled from: BankSlidingTabIndicator.kt */
     @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\t\n\u0000\b\u0082\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000¨\u0006\u0006"}, d2 = {"Lcom/arizonagames/feature/arizona/bank/ui/BankSlidingTabIndicator$Companion;", "", "<init>", "()V", "ANIMATION_DURATION_MS", "", "bank"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     private static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

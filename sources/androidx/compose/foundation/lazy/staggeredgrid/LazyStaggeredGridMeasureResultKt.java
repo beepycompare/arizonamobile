@@ -14,9 +14,7 @@ import kotlin.collections.MapsKt;
 import kotlin.coroutines.EmptyCoroutineContext;
 import kotlin.jvm.functions.Function1;
 import kotlinx.coroutines.CoroutineScopeKt;
-/* compiled from: LazyStaggeredGridMeasureResult.kt */
 @Metadata(d1 = {"\u0000 \n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u0015\n\u0000\n\u0002\u0018\u0002\n\u0002\b\t\u001a\u0016\u0010\u0000\u001a\u0004\u0018\u00010\u0001*\u00020\u00022\u0006\u0010\u0003\u001a\u00020\u0004H\u0000\u001a\f\u0010\u000b\u001a\u00020\u0004*\u00020\u0002H\u0000\u001a\u0014\u0010\f\u001a\u00020\u0004*\u00020\u00022\u0006\u0010\r\u001a\u00020\u0004H\u0000\"\u000e\u0010\u0005\u001a\u00020\u0006X\u0082\u0004¢\u0006\u0002\n\u0000\"\u0014\u0010\u0007\u001a\u00020\bX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\n\"\u0018\u0010\u000e\u001a\u00020\u0004*\u00020\u00028@X\u0080\u0004¢\u0006\u0006\u001a\u0004\b\u000f\u0010\u0010¨\u0006\u0011"}, d2 = {"findVisibleItem", "Landroidx/compose/foundation/lazy/staggeredgrid/LazyStaggeredGridItemInfo;", "Landroidx/compose/foundation/lazy/staggeredgrid/LazyStaggeredGridLayoutInfo;", "itemIndex", "", "EmptyArray", "", "EmptyLazyStaggeredGridLayoutInfo", "Landroidx/compose/foundation/lazy/staggeredgrid/LazyStaggeredGridMeasureResult;", "getEmptyLazyStaggeredGridLayoutInfo", "()Landroidx/compose/foundation/lazy/staggeredgrid/LazyStaggeredGridMeasureResult;", "visibleItemsAverageSize", "calculateContentSize", "laneCount", "singleAxisViewportSize", "getSingleAxisViewportSize", "(Landroidx/compose/foundation/lazy/staggeredgrid/LazyStaggeredGridLayoutInfo;)I", "foundation"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class LazyStaggeredGridMeasureResultKt {
     private static final int[] EmptyArray;
     private static final LazyStaggeredGridMeasureResult EmptyLazyStaggeredGridLayoutInfo;
@@ -29,45 +27,44 @@ public final class LazyStaggeredGridMeasureResultKt {
         if (i > ((LazyStaggeredGridItemInfo) CollectionsKt.last((List<? extends Object>) lazyStaggeredGridLayoutInfo.getVisibleItemsInfo())).getIndex() || index > i) {
             return null;
         }
-        return (LazyStaggeredGridItemInfo) CollectionsKt.getOrNull(lazyStaggeredGridLayoutInfo.getVisibleItemsInfo(), CollectionsKt.binarySearch$default(lazyStaggeredGridLayoutInfo.getVisibleItemsInfo(), 0, 0, new Function1() { // from class: androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridMeasureResultKt$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        return (LazyStaggeredGridItemInfo) CollectionsKt.getOrNull(lazyStaggeredGridLayoutInfo.getVisibleItemsInfo(), CollectionsKt.binarySearch$default(lazyStaggeredGridLayoutInfo.getVisibleItemsInfo(), 0, 0, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return Integer.valueOf(LazyStaggeredGridMeasureResultKt.findVisibleItem$lambda$0(i, (LazyStaggeredGridItemInfo) obj));
             }
         }, 3, (Object) null));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final int findVisibleItem$lambda$0(int i, LazyStaggeredGridItemInfo lazyStaggeredGridItemInfo) {
+    static final int findVisibleItem$lambda$0(int i, LazyStaggeredGridItemInfo lazyStaggeredGridItemInfo) {
         return lazyStaggeredGridItemInfo.getIndex() - i;
     }
 
     static {
         int[] iArr = new int[0];
         EmptyArray = iArr;
-        MeasureResult measureResult = new MeasureResult() { // from class: androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridMeasureResultKt$EmptyLazyStaggeredGridLayoutInfo$1
+        MeasureResult measureResult = new MeasureResult() {
             private final Map<AlignmentLine, Integer> alignmentLines = MapsKt.emptyMap();
             private final int height;
             private final int width;
 
-            public static /* synthetic */ void getAlignmentLines$annotations() {
+            public static void getAlignmentLines$annotations() {
             }
 
-            @Override // androidx.compose.ui.layout.MeasureResult
+            @Override
             public void placeChildren() {
             }
 
-            @Override // androidx.compose.ui.layout.MeasureResult
+            @Override
             public int getWidth() {
                 return this.width;
             }
 
-            @Override // androidx.compose.ui.layout.MeasureResult
+            @Override
             public int getHeight() {
                 return this.height;
             }
 
-            @Override // androidx.compose.ui.layout.MeasureResult
+            @Override
             public Map<AlignmentLine, Integer> getAlignmentLines() {
                 return this.alignmentLines;
             }

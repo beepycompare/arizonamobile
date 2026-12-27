@@ -31,9 +31,7 @@ import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: AnimateBoundsModifier.kt */
 @Metadata(d1 = {"\u0000\u0092\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0014\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0001\u0018\u00002\u00020\u00012\u00020\u00022\u00020\u00032\u00020\u0004BW\u0012\u0006\u0010\u0005\u001a\u00020\u0006\u0012\u0006\u0010\u0007\u001a\u00020\b\u00126\u0010\t\u001a2\u0012\u0013\u0012\u00110\u000b¢\u0006\f\b\f\u0012\b\b\r\u0012\u0004\b\b(\u000e\u0012\u0013\u0012\u00110\u000f¢\u0006\f\b\f\u0012\b\b\r\u0012\u0004\b\b(\u0010\u0012\u0004\u0012\u00020\u000f0\n\u0012\u0006\u0010\u0011\u001a\u00020\u0012¢\u0006\u0004\b\u0013\u0010\u0014J\u0017\u0010<\u001a\u00020\u00122\u0006\u0010=\u001a\u00020\u000bH\u0016¢\u0006\u0004\b>\u0010?J\b\u0010@\u001a\u00020AH\u0016J\u0014\u0010B\u001a\u00020\u0012*\u00020C2\u0006\u0010D\u001a\u00020EH\u0016J#\u0010F\u001a\u00020G*\u00020H2\u0006\u0010I\u001a\u00020J2\u0006\u0010\u0010\u001a\u00020\u000fH\u0016¢\u0006\u0004\bK\u0010LJ\f\u0010M\u001a\u00020A*\u00020NH\u0016J\u0010\u0010O\u001a\u00020A2\u0006\u0010P\u001a\u00020+H\u0002R\u001a\u0010\u0005\u001a\u00020\u0006X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0015\u0010\u0016\"\u0004\b\u0017\u0010\u0018R\u001a\u0010\u0007\u001a\u00020\bX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0019\u0010\u001a\"\u0004\b\u001b\u0010\u001cRJ\u0010\t\u001a2\u0012\u0013\u0012\u00110\u000b¢\u0006\f\b\f\u0012\b\b\r\u0012\u0004\b\b(\u000e\u0012\u0013\u0012\u00110\u000f¢\u0006\f\b\f\u0012\b\b\r\u0012\u0004\b\b(\u0010\u0012\u0004\u0012\u00020\u000f0\nX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u001d\u0010\u001e\"\u0004\b\u001f\u0010 R\u001a\u0010\u0011\u001a\u00020\u0012X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b!\u0010\"\"\u0004\b#\u0010$R\u000e\u0010%\u001a\u00020\u0012X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010&\u001a\u00020'X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010(\u001a\u0004\u0018\u00010)X\u0082\u000e¢\u0006\u0002\n\u0000R\u001c\u0010*\u001a\u0004\u0018\u00010+X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b,\u0010-\"\u0004\b.\u0010/R\u001c\u00100\u001a\u0004\u0018\u000101X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b2\u00103\"\u0004\b4\u00105R\u001c\u00106\u001a\u0004\u0018\u000107X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b8\u00109\"\u0004\b:\u0010;¨\u0006Q"}, d2 = {"Landroidx/compose/animation/BoundsAnimationModifierNode;", "Landroidx/compose/ui/layout/ApproachLayoutModifierNode;", "Landroidx/compose/ui/Modifier$Node;", "Landroidx/compose/ui/node/CompositionLocalConsumerModifierNode;", "Landroidx/compose/ui/node/DrawModifierNode;", "lookaheadScope", "Landroidx/compose/ui/layout/LookaheadScope;", "boundsTransform", "Landroidx/compose/animation/BoundsTransform;", "onChooseMeasureConstraints", "Lkotlin/Function2;", "Landroidx/compose/ui/unit/IntSize;", "Lkotlin/ParameterName;", "name", "animatedSize", "Landroidx/compose/ui/unit/Constraints;", "constraints", "animateMotionFrameOfReference", "", "<init>", "(Landroidx/compose/ui/layout/LookaheadScope;Landroidx/compose/animation/BoundsTransform;Lkotlin/jvm/functions/Function2;Z)V", "getLookaheadScope", "()Landroidx/compose/ui/layout/LookaheadScope;", "setLookaheadScope", "(Landroidx/compose/ui/layout/LookaheadScope;)V", "getBoundsTransform", "()Landroidx/compose/animation/BoundsTransform;", "setBoundsTransform", "(Landroidx/compose/animation/BoundsTransform;)V", "getOnChooseMeasureConstraints", "()Lkotlin/jvm/functions/Function2;", "setOnChooseMeasureConstraints", "(Lkotlin/jvm/functions/Function2;)V", "getAnimateMotionFrameOfReference", "()Z", "setAnimateMotionFrameOfReference", "(Z)V", "directManipulationParentsDirty", "boundsAnimation", "Landroidx/compose/animation/BoundsTransformDeferredAnimation;", "textMeasurer", "Landroidx/compose/ui/text/TextMeasurer;", "currentResolver", "Landroidx/compose/ui/text/font/FontFamily$Resolver;", "getCurrentResolver", "()Landroidx/compose/ui/text/font/FontFamily$Resolver;", "setCurrentResolver", "(Landroidx/compose/ui/text/font/FontFamily$Resolver;)V", "currentDensity", "Landroidx/compose/ui/unit/Density;", "getCurrentDensity", "()Landroidx/compose/ui/unit/Density;", "setCurrentDensity", "(Landroidx/compose/ui/unit/Density;)V", "currentLayoutDirection", "Landroidx/compose/ui/unit/LayoutDirection;", "getCurrentLayoutDirection", "()Landroidx/compose/ui/unit/LayoutDirection;", "setCurrentLayoutDirection", "(Landroidx/compose/ui/unit/LayoutDirection;)V", "isMeasurementApproachInProgress", "lookaheadSize", "isMeasurementApproachInProgress-ozmzZPI", "(J)Z", "onAttach", "", "isPlacementApproachInProgress", "Landroidx/compose/ui/layout/Placeable$PlacementScope;", "lookaheadCoordinates", "Landroidx/compose/ui/layout/LayoutCoordinates;", "approachMeasure", "Landroidx/compose/ui/layout/MeasureResult;", "Landroidx/compose/ui/layout/ApproachMeasureScope;", "measurable", "Landroidx/compose/ui/layout/Measurable;", "approachMeasure-3p2s80s", "(Landroidx/compose/ui/layout/ApproachMeasureScope;Landroidx/compose/ui/layout/Measurable;J)Landroidx/compose/ui/layout/MeasureResult;", "draw", "Landroidx/compose/ui/graphics/drawscope/ContentDrawScope;", "updateTextMeasurer", "fontFamilyResolver", "animation"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class BoundsAnimationModifierNode extends Modifier.Node implements ApproachLayoutModifierNode, CompositionLocalConsumerModifierNode, DrawModifierNode {
     public static final int $stable = 8;
     private boolean animateMotionFrameOfReference;
@@ -110,19 +108,18 @@ public final class BoundsAnimationModifierNode extends Modifier.Node implements 
         this.currentLayoutDirection = layoutDirection;
     }
 
-    @Override // androidx.compose.ui.layout.ApproachLayoutModifierNode
-    /* renamed from: isMeasurementApproachInProgress-ozmzZPI  reason: not valid java name */
+    @Override
     public boolean mo75isMeasurementApproachInProgressozmzZPI(long j) {
         this.boundsAnimation.m82updateTargetSizeuvyYCjk(IntSizeKt.m8343toSizeozmzZPI(j));
         return !this.boundsAnimation.isIdle();
     }
 
-    @Override // androidx.compose.ui.Modifier.Node
+    @Override
     public void onAttach() {
         this.directManipulationParentsDirty = true;
     }
 
-    @Override // androidx.compose.ui.layout.ApproachLayoutModifierNode
+    @Override
     public boolean isPlacementApproachInProgress(Placeable.PlacementScope placementScope, LayoutCoordinates layoutCoordinates) {
         if (IsLookaheadAnimationVisualDebuggingEnabledKt.isLookaheadAnimationVisualDebuggingEnabled() && this.boundsAnimation.getLookaheadAnimationVisualDebugHelper() == null) {
             this.boundsAnimation.setLookaheadAnimationVisualDebugHelper(new LookaheadAnimationVisualDebugHelper());
@@ -132,8 +129,7 @@ public final class BoundsAnimationModifierNode extends Modifier.Node implements 
         return !this.boundsAnimation.isIdle();
     }
 
-    @Override // androidx.compose.ui.layout.ApproachLayoutModifierNode
-    /* renamed from: approachMeasure-3p2s80s  reason: not valid java name */
+    @Override
     public MeasureResult mo74approachMeasure3p2s80s(ApproachMeasureScope approachMeasureScope, Measurable measurable, long j) {
         long m77getCurrentSizeNHjbRc;
         if (this.boundsAnimation.m77getCurrentSizeNHjbRc() == InlineClassHelperKt.UnspecifiedPackedFloats) {
@@ -149,20 +145,17 @@ public final class BoundsAnimationModifierNode extends Modifier.Node implements 
         long m8119unboximpl = this.onChooseMeasureConstraints.invoke(IntSize.m8323boximpl(m8339roundToIntSizeuvyYCjk), Constraints.m8100boximpl(j)).m8119unboximpl();
         final Placeable mo6818measureBRTryo0 = measurable.mo6818measureBRTryo0(m8119unboximpl);
         long m8127constrain4WqzIAM = ConstraintsKt.m8127constrain4WqzIAM(m8119unboximpl, m8339roundToIntSizeuvyYCjk);
-        return MeasureScope.layout$default(approachMeasureScope, (int) (m8127constrain4WqzIAM >> 32), (int) (m8127constrain4WqzIAM & 4294967295L), null, new Function1<Placeable.PlacementScope, Unit>() { // from class: androidx.compose.animation.BoundsAnimationModifierNode$approachMeasure$1
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        return MeasureScope.layout$default(approachMeasureScope, (int) (m8127constrain4WqzIAM >> 32), (int) (m8127constrain4WqzIAM & 4294967295L), null, new Function1<Placeable.PlacementScope, Unit>() {
             {
                 super(1);
             }
 
-            @Override // kotlin.jvm.functions.Function1
-            public /* bridge */ /* synthetic */ Unit invoke(Placeable.PlacementScope placementScope) {
+            @Override
+            public Unit invoke(Placeable.PlacementScope placementScope) {
                 invoke2(placementScope);
                 return Unit.INSTANCE;
             }
 
-            /* renamed from: invoke  reason: avoid collision after fix types in other method */
             public final void invoke2(Placeable.PlacementScope placementScope) {
                 BoundsTransformDeferredAnimation boundsTransformDeferredAnimation;
                 BoundsTransformDeferredAnimation boundsTransformDeferredAnimation2;
@@ -190,7 +183,7 @@ public final class BoundsAnimationModifierNode extends Modifier.Node implements 
         }, 4, null);
     }
 
-    @Override // androidx.compose.ui.node.DrawModifierNode
+    @Override
     public void draw(ContentDrawScope contentDrawScope) {
         contentDrawScope.drawContent();
         if (IsLookaheadAnimationVisualDebuggingEnabledKt.isLookaheadAnimationVisualDebuggingEnabled() && Constraints.m8111getHasFixedWidthimpl(this.onChooseMeasureConstraints.invoke(IntSize.m8323boximpl(IntSize.Companion.m8336getZeroYbymL2g()), Constraints.m8100boximpl(ConstraintsKt.Constraints$default(0, 0, 0, 0, 15, null))).m8119unboximpl())) {

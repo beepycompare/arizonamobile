@@ -1,12 +1,11 @@
 package io.appmetrica.analytics;
 
 import io.appmetrica.analytics.coreutils.internal.collection.CollectionUtils;
-import io.appmetrica.analytics.impl.C0305ho;
-import io.appmetrica.analytics.impl.C0332j0;
+import io.appmetrica.analytics.impl.C0306ho;
+import io.appmetrica.analytics.impl.C0333j0;
 import io.appmetrica.analytics.impl.D5;
 import java.util.HashMap;
 import java.util.Map;
-/* loaded from: classes5.dex */
 public class ReporterConfig {
     public final Map<String, Object> additionalConfig;
     public final String apiKey;
@@ -19,12 +18,9 @@ public class ReporterConfig {
     public final Integer sessionTimeout;
     public final String userProfileID;
 
-    /* loaded from: classes5.dex */
     public static class Builder {
-        private static final C0305ho l = new C0305ho(new C0332j0());
-
-        /* renamed from: a  reason: collision with root package name */
-        private final D5 f224a;
+        private static final C0306ho l = new C0306ho(new C0333j0());
+        private final D5 f223a;
         private final String b;
         private Integer c;
         private Boolean d;
@@ -36,7 +32,7 @@ public class ReporterConfig {
         private final HashMap j;
         private final HashMap k;
 
-        /* synthetic */ Builder(String str, int i) {
+        Builder(String str, int i) {
             this(str);
         }
 
@@ -75,7 +71,7 @@ public class ReporterConfig {
         }
 
         public Builder withMaxReportsInDatabaseCount(int i) {
-            this.f = Integer.valueOf(this.f224a.a(i));
+            this.f = Integer.valueOf(this.f223a.a(i));
             return this;
         }
 
@@ -93,12 +89,12 @@ public class ReporterConfig {
             this.j = new HashMap();
             this.k = new HashMap();
             l.a(str);
-            this.f224a = new D5(str);
+            this.f223a = new D5(str);
             this.b = str;
         }
     }
 
-    /* synthetic */ ReporterConfig(Builder builder, int i) {
+    ReporterConfig(Builder builder, int i) {
         this(builder);
     }
 

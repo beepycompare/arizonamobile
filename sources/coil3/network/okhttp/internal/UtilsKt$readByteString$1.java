@@ -4,23 +4,19 @@ import kotlin.Metadata;
 import kotlin.coroutines.Continuation;
 import kotlin.coroutines.jvm.internal.ContinuationImpl;
 import kotlin.coroutines.jvm.internal.DebugMetadata;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: utils.kt */
 @Metadata(k = 3, mv = {2, 2, 0}, xi = 48)
 @DebugMetadata(c = "coil3.network.okhttp.internal.UtilsKt", f = "utils.kt", i = {0, 0}, l = {39}, m = "readByteString", n = {"$this$readByteString", "buffer"}, s = {"L$0", "L$1"})
-/* loaded from: classes3.dex */
-public final class UtilsKt$readByteString$1 extends ContinuationImpl {
+final class UtilsKt$readByteString$1 extends ContinuationImpl {
     Object L$0;
     Object L$1;
     int label;
-    /* synthetic */ Object result;
+    Object result;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public UtilsKt$readByteString$1(Continuation<? super UtilsKt$readByteString$1> continuation) {
+    UtilsKt$readByteString$1(Continuation<? super UtilsKt$readByteString$1> continuation) {
         super(continuation);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         Object readByteString;
         this.result = obj;

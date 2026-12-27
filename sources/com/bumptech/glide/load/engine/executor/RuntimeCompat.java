@@ -5,7 +5,6 @@ import android.util.Log;
 import java.io.File;
 import java.io.FilenameFilter;
 import java.util.regex.Pattern;
-/* loaded from: classes4.dex */
 final class RuntimeCompat {
     private static final String CPU_LOCATION = "/sys/devices/system/cpu/";
     private static final String CPU_NAME_REGEX = "cpu[0-9]+";
@@ -14,8 +13,7 @@ final class RuntimeCompat {
     private RuntimeCompat() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int availableProcessors() {
+    static int availableProcessors() {
         return Runtime.getRuntime().availableProcessors();
     }
 
@@ -25,8 +23,8 @@ final class RuntimeCompat {
         try {
             File file = new File(CPU_LOCATION);
             final Pattern compile = Pattern.compile(CPU_NAME_REGEX);
-            fileArr = file.listFiles(new FilenameFilter() { // from class: com.bumptech.glide.load.engine.executor.RuntimeCompat.1
-                @Override // java.io.FilenameFilter
+            fileArr = file.listFiles(new FilenameFilter() {
+                @Override
                 public boolean accept(File file2, String str) {
                     return compile.matcher(str).matches();
                 }

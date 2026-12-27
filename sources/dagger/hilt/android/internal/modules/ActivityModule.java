@@ -8,15 +8,13 @@ import dagger.Module;
 import dagger.Provides;
 import dagger.Reusable;
 @Module
-/* loaded from: classes5.dex */
 abstract class ActivityModule {
     @Binds
     abstract Context provideContext(Activity activity);
 
-    /* JADX INFO: Access modifiers changed from: package-private */
     @Provides
     @Reusable
-    public static FragmentActivity provideFragmentActivity(Activity activity) {
+    static FragmentActivity provideFragmentActivity(Activity activity) {
         try {
             return (FragmentActivity) activity;
         } catch (ClassCastException e) {

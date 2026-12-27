@@ -13,7 +13,6 @@ import androidx.collection.SimpleArrayMap;
 import androidx.core.internal.view.SupportMenu;
 import androidx.core.internal.view.SupportMenuItem;
 import java.util.ArrayList;
-/* loaded from: classes.dex */
 public class SupportActionModeWrapper extends android.view.ActionMode {
     final Context mContext;
     final ActionMode mWrappedObject;
@@ -23,92 +22,91 @@ public class SupportActionModeWrapper extends android.view.ActionMode {
         this.mWrappedObject = actionMode;
     }
 
-    @Override // android.view.ActionMode
+    @Override
     public Object getTag() {
         return this.mWrappedObject.getTag();
     }
 
-    @Override // android.view.ActionMode
+    @Override
     public void setTag(Object obj) {
         this.mWrappedObject.setTag(obj);
     }
 
-    @Override // android.view.ActionMode
+    @Override
     public void setTitle(CharSequence charSequence) {
         this.mWrappedObject.setTitle(charSequence);
     }
 
-    @Override // android.view.ActionMode
+    @Override
     public void setSubtitle(CharSequence charSequence) {
         this.mWrappedObject.setSubtitle(charSequence);
     }
 
-    @Override // android.view.ActionMode
+    @Override
     public void invalidate() {
         this.mWrappedObject.invalidate();
     }
 
-    @Override // android.view.ActionMode
+    @Override
     public void finish() {
         this.mWrappedObject.finish();
     }
 
-    @Override // android.view.ActionMode
+    @Override
     public Menu getMenu() {
         return new MenuWrapperICS(this.mContext, (SupportMenu) this.mWrappedObject.getMenu());
     }
 
-    @Override // android.view.ActionMode
+    @Override
     public CharSequence getTitle() {
         return this.mWrappedObject.getTitle();
     }
 
-    @Override // android.view.ActionMode
+    @Override
     public void setTitle(int i) {
         this.mWrappedObject.setTitle(i);
     }
 
-    @Override // android.view.ActionMode
+    @Override
     public CharSequence getSubtitle() {
         return this.mWrappedObject.getSubtitle();
     }
 
-    @Override // android.view.ActionMode
+    @Override
     public void setSubtitle(int i) {
         this.mWrappedObject.setSubtitle(i);
     }
 
-    @Override // android.view.ActionMode
+    @Override
     public View getCustomView() {
         return this.mWrappedObject.getCustomView();
     }
 
-    @Override // android.view.ActionMode
+    @Override
     public void setCustomView(View view) {
         this.mWrappedObject.setCustomView(view);
     }
 
-    @Override // android.view.ActionMode
+    @Override
     public MenuInflater getMenuInflater() {
         return this.mWrappedObject.getMenuInflater();
     }
 
-    @Override // android.view.ActionMode
+    @Override
     public boolean getTitleOptionalHint() {
         return this.mWrappedObject.getTitleOptionalHint();
     }
 
-    @Override // android.view.ActionMode
+    @Override
     public void setTitleOptionalHint(boolean z) {
         this.mWrappedObject.setTitleOptionalHint(z);
     }
 
-    @Override // android.view.ActionMode
+    @Override
     public boolean isTitleOptional() {
         return this.mWrappedObject.isTitleOptional();
     }
 
-    /* loaded from: classes.dex */
     public static class CallbackWrapper implements ActionMode.Callback {
         final Context mContext;
         final ActionMode.Callback mWrappedCallback;
@@ -120,22 +118,22 @@ public class SupportActionModeWrapper extends android.view.ActionMode {
             this.mWrappedCallback = callback;
         }
 
-        @Override // androidx.appcompat.view.ActionMode.Callback
+        @Override
         public boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
             return this.mWrappedCallback.onCreateActionMode(getActionModeWrapper(actionMode), getMenuWrapper(menu));
         }
 
-        @Override // androidx.appcompat.view.ActionMode.Callback
+        @Override
         public boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
             return this.mWrappedCallback.onPrepareActionMode(getActionModeWrapper(actionMode), getMenuWrapper(menu));
         }
 
-        @Override // androidx.appcompat.view.ActionMode.Callback
+        @Override
         public boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
             return this.mWrappedCallback.onActionItemClicked(getActionModeWrapper(actionMode), new MenuItemWrapperICS(this.mContext, (SupportMenuItem) menuItem));
         }
 
-        @Override // androidx.appcompat.view.ActionMode.Callback
+        @Override
         public void onDestroyActionMode(ActionMode actionMode) {
             this.mWrappedCallback.onDestroyActionMode(getActionModeWrapper(actionMode));
         }

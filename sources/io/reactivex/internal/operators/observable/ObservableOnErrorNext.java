@@ -8,7 +8,6 @@ import io.reactivex.exceptions.Exceptions;
 import io.reactivex.functions.Function;
 import io.reactivex.internal.disposables.SequentialDisposable;
 import io.reactivex.plugins.RxJavaPlugins;
-/* loaded from: classes5.dex */
 public final class ObservableOnErrorNext<T> extends AbstractObservableWithUpstream<T, T> {
     final boolean allowFatal;
     final Function<? super Throwable, ? extends ObservableSource<? extends T>> nextSupplier;
@@ -19,14 +18,13 @@ public final class ObservableOnErrorNext<T> extends AbstractObservableWithUpstre
         this.allowFatal = z;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     public void subscribeActual(Observer<? super T> observer) {
         OnErrorNextObserver onErrorNextObserver = new OnErrorNextObserver(observer, this.nextSupplier, this.allowFatal);
         observer.onSubscribe(onErrorNextObserver.arbiter);
         this.source.subscribe(onErrorNextObserver);
     }
 
-    /* loaded from: classes5.dex */
     static final class OnErrorNextObserver<T> implements Observer<T> {
         final boolean allowFatal;
         final SequentialDisposable arbiter = new SequentialDisposable();
@@ -41,12 +39,12 @@ public final class ObservableOnErrorNext<T> extends AbstractObservableWithUpstre
             this.allowFatal = z;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             this.arbiter.replace(disposable);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             if (this.done) {
                 return;
@@ -54,7 +52,7 @@ public final class ObservableOnErrorNext<T> extends AbstractObservableWithUpstre
             this.downstream.onNext(t);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             if (this.once) {
                 if (this.done) {
@@ -85,7 +83,7 @@ public final class ObservableOnErrorNext<T> extends AbstractObservableWithUpstre
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;

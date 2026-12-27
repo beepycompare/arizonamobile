@@ -4,7 +4,6 @@ import androidx.datastore.preferences.protobuf.GeneratedMessageLite;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.ByteBuffer;
-/* loaded from: classes2.dex */
 public final class SourceContext extends GeneratedMessageLite<SourceContext, Builder> implements SourceContextOrBuilder {
     private static final SourceContext DEFAULT_INSTANCE;
     public static final int FILE_NAME_FIELD_NUMBER = 1;
@@ -14,28 +13,25 @@ public final class SourceContext extends GeneratedMessageLite<SourceContext, Bui
     private SourceContext() {
     }
 
-    @Override // androidx.datastore.preferences.protobuf.SourceContextOrBuilder
+    @Override
     public String getFileName() {
         return this.fileName_;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.SourceContextOrBuilder
+    @Override
     public ByteString getFileNameBytes() {
         return ByteString.copyFromUtf8(this.fileName_);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setFileName(String value) {
         value.getClass();
         this.fileName_ = value;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void clearFileName() {
         this.fileName_ = getDefaultInstance().getFileName();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setFileNameBytes(ByteString value) {
         checkByteStringIsUtf8(value);
         this.fileName_ = value.toStringUtf8();
@@ -97,9 +93,8 @@ public final class SourceContext extends GeneratedMessageLite<SourceContext, Bui
         return DEFAULT_INSTANCE.createBuilder(prototype);
     }
 
-    /* loaded from: classes2.dex */
     public static final class Builder extends GeneratedMessageLite.Builder<SourceContext, Builder> implements SourceContextOrBuilder {
-        /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
+        Builder(AnonymousClass1 anonymousClass1) {
             this();
         }
 
@@ -107,12 +102,12 @@ public final class SourceContext extends GeneratedMessageLite<SourceContext, Bui
             super(SourceContext.DEFAULT_INSTANCE);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.SourceContextOrBuilder
+        @Override
         public String getFileName() {
             return ((SourceContext) this.instance).getFileName();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.SourceContextOrBuilder
+        @Override
         public ByteString getFileNameBytes() {
             return ((SourceContext) this.instance).getFileNameBytes();
         }
@@ -136,10 +131,8 @@ public final class SourceContext extends GeneratedMessageLite<SourceContext, Bui
         }
     }
 
-    /* renamed from: androidx.datastore.preferences.protobuf.SourceContext$1  reason: invalid class name */
-    /* loaded from: classes2.dex */
-    static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke;
 
         static {
             int[] iArr = new int[GeneratedMessageLite.MethodToInvoke.values().length];
@@ -175,7 +168,7 @@ public final class SourceContext extends GeneratedMessageLite<SourceContext, Bui
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite
+    @Override
     protected final Object dynamicMethod(GeneratedMessageLite.MethodToInvoke method, Object arg0, Object arg1) {
         Parser parser;
         switch (AnonymousClass1.$SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[method.ordinal()]) {

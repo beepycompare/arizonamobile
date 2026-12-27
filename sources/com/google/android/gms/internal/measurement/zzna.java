@@ -4,8 +4,6 @@ import android.support.v4.media.session.PlaybackStateCompat;
 import java.io.InputStream;
 import kotlin.io.CloseableKt;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzna implements zzrt {
     private final boolean zza;
 
@@ -13,8 +11,8 @@ public final class zzna implements zzrt {
         this.zza = z;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzrt
-    public final /* bridge */ /* synthetic */ Object zza(zzrs openContext) {
+    @Override
+    public final Object zza(zzrs openContext) {
         zznd zzb;
         Intrinsics.checkNotNullParameter(openContext, "openContext");
         InputStream zzc = zzst.zzc(openContext);

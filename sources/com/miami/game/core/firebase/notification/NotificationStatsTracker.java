@@ -1,16 +1,7 @@
 package com.miami.game.core.firebase.notification;
 
 import android.content.Context;
-import java.util.List;
-import java.util.Set;
 import kotlin.Metadata;
-import kotlin.Result;
-import kotlin.ResultKt;
-import kotlin.Unit;
-import kotlin.collections.SetsKt;
-import kotlin.coroutines.Continuation;
-import kotlin.coroutines.intrinsics.IntrinsicsKt;
-import kotlin.coroutines.jvm.internal.SpillingKt;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlinx.coroutines.BuildersKt__Builders_commonKt;
@@ -20,9 +11,7 @@ import kotlinx.coroutines.Dispatchers;
 import kotlinx.coroutines.Job;
 import kotlinx.coroutines.SupervisorKt;
 import timber.log.Timber;
-/* compiled from: NotificationStatsTracker.kt */
 @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\u0018\u0000 \u00112\u00020\u0001:\u0001\u0011B\u0019\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u000e\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\rJ\u000e\u0010\u000e\u001a\u00020\u000bH\u0086@¢\u0006\u0002\u0010\u000fJ\u0010\u0010\u0010\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\rH\u0002R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0012"}, d2 = {"Lcom/miami/game/core/firebase/notification/NotificationStatsTracker;", "", "context", "Landroid/content/Context;", "sender", "Lcom/miami/game/core/firebase/notification/NotificationStatsSender;", "<init>", "(Landroid/content/Context;Lcom/miami/game/core/firebase/notification/NotificationStatsSender;)V", "store", "Lcom/miami/game/core/firebase/notification/NotificationStatsStore;", "recordAndFlush", "", "event", "Lcom/miami/game/core/firebase/notification/NotificationInteractionEvent;", "flushPending", "(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "record", "Companion", "firebase-notification"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class NotificationStatsTracker {
     private static final Companion Companion = new Companion(null);
     private static final CoroutineScope SEND_SCOPE = CoroutineScopeKt.CoroutineScope(SupervisorKt.SupervisorJob$default((Job) null, 1, (Object) null).plus(Dispatchers.getIO()));
@@ -38,17 +27,28 @@ public final class NotificationStatsTracker {
         this.store = new NotificationStatsStore(applicationContext);
     }
 
-    /* JADX WARN: Illegal instructions before constructor call */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public /* synthetic */ NotificationStatsTracker(Context context, NotificationStatsSender notificationStatsSender, int i, DefaultConstructorMarker defaultConstructorMarker) {
-        this(context, notificationStatsSender);
-        if ((i & 2) != 0) {
-            Context applicationContext = context.getApplicationContext();
-            Intrinsics.checkNotNullExpressionValue(applicationContext, "getApplicationContext(...)");
-            notificationStatsSender = new HttpNotificationStatsSender(applicationContext, null, 2, null);
-        }
+    public NotificationStatsTracker(android.content.Context r2, com.miami.game.core.firebase.notification.NotificationStatsSender r3, int r4, kotlin.jvm.internal.DefaultConstructorMarker r5) {
+        /*
+            r1 = this;
+            r5 = 2
+            r4 = r4 & r5
+            if (r4 == 0) goto L15
+            com.miami.game.core.firebase.notification.HttpNotificationStatsSender r3 = new com.miami.game.core.firebase.notification.HttpNotificationStatsSender
+            android.content.Context r4 = r2.getApplicationContext()
+            java.lang.String r0 = "getApplicationContext(...)"
+            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r4, r0)
+            r0 = 0
+            r3.<init>(r4, r0, r5, r0)
+            com.miami.game.core.firebase.notification.NotificationStatsSender r3 = (com.miami.game.core.firebase.notification.NotificationStatsSender) r3
+        L15:
+            r1.<init>(r2, r3)
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.miami.game.core.firebase.notification.NotificationStatsTracker.<init>(android.content.Context, com.miami.game.core.firebase.notification.NotificationStatsSender, int, kotlin.jvm.internal.DefaultConstructorMarker):void");
     }
 
     public final void recordAndFlush(NotificationInteractionEvent event) {
@@ -57,84 +57,99 @@ public final class NotificationStatsTracker {
         BuildersKt__Builders_commonKt.launch$default(SEND_SCOPE, null, null, new NotificationStatsTracker$recordAndFlush$1(this, null), 3, null);
     }
 
-    /* JADX WARN: Can't wrap try/catch for region: R(13:1|(2:3|(11:5|6|7|(1:(2:10|11)(2:23|24))(2:25|(2:27|28)(2:29|(1:31)))|12|13|(1:15)|16|(1:18)|19|20))|34|6|7|(0)(0)|12|13|(0)|16|(0)|19|20) */
-    /* JADX WARN: Code restructure failed: missing block: B:14:0x0032, code lost:
-        r6 = move-exception;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:27:0x0071, code lost:
-        r0 = kotlin.Result.Companion;
-        r6 = kotlin.Result.m9974constructorimpl(kotlin.ResultKt.createFailure(r6));
-     */
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0024  */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x003c  */
-    /* JADX WARN: Removed duplicated region for block: B:30:0x0081  */
-    /* JADX WARN: Removed duplicated region for block: B:33:0x0095  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final Object flushPending(Continuation<? super Unit> continuation) {
-        NotificationStatsTracker$flushPending$1 notificationStatsTracker$flushPending$1;
-        int i;
-        Set m9974constructorimpl;
-        Throwable m9977exceptionOrNullimpl;
-        if (continuation instanceof NotificationStatsTracker$flushPending$1) {
-            notificationStatsTracker$flushPending$1 = (NotificationStatsTracker$flushPending$1) continuation;
-            if ((notificationStatsTracker$flushPending$1.label & Integer.MIN_VALUE) != 0) {
-                notificationStatsTracker$flushPending$1.label -= Integer.MIN_VALUE;
-                Object obj = notificationStatsTracker$flushPending$1.result;
-                Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                i = notificationStatsTracker$flushPending$1.label;
-                if (i != 0) {
-                    ResultKt.throwOnFailure(obj);
-                    List<NotificationInteractionEvent> pendingEvents = this.store.pendingEvents();
-                    if (pendingEvents.isEmpty()) {
-                        return Unit.INSTANCE;
-                    }
-                    Result.Companion companion = Result.Companion;
-                    NotificationStatsTracker notificationStatsTracker = this;
-                    NotificationStatsSender notificationStatsSender = this.sender;
-                    notificationStatsTracker$flushPending$1.L$0 = SpillingKt.nullOutSpilledVariable(pendingEvents);
-                    notificationStatsTracker$flushPending$1.L$1 = SpillingKt.nullOutSpilledVariable(this);
-                    notificationStatsTracker$flushPending$1.label = 1;
-                    obj = notificationStatsSender.send(pendingEvents, notificationStatsTracker$flushPending$1);
-                    if (obj == coroutine_suspended) {
-                        return coroutine_suspended;
-                    }
-                } else if (i != 1) {
-                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                } else {
-                    NotificationStatsTracker notificationStatsTracker2 = (NotificationStatsTracker) notificationStatsTracker$flushPending$1.L$1;
-                    List list = (List) notificationStatsTracker$flushPending$1.L$0;
-                    ResultKt.throwOnFailure(obj);
-                }
-                m9974constructorimpl = Result.m9974constructorimpl((Set) obj);
-                m9977exceptionOrNullimpl = Result.m9977exceptionOrNullimpl(m9974constructorimpl);
-                if (m9977exceptionOrNullimpl != null) {
-                    Timber.Forest.w(m9977exceptionOrNullimpl, "Failed to send notification stats", new Object[0]);
-                }
-                Set emptySet = SetsKt.emptySet();
-                if (Result.m9980isFailureimpl(m9974constructorimpl)) {
-                    m9974constructorimpl = emptySet;
-                }
-                this.store.remove((Set) m9974constructorimpl);
-                return Unit.INSTANCE;
-            }
-        }
-        notificationStatsTracker$flushPending$1 = new NotificationStatsTracker$flushPending$1(this, continuation);
-        Object obj2 = notificationStatsTracker$flushPending$1.result;
-        Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i = notificationStatsTracker$flushPending$1.label;
-        if (i != 0) {
-        }
-        m9974constructorimpl = Result.m9974constructorimpl((Set) obj2);
-        m9977exceptionOrNullimpl = Result.m9977exceptionOrNullimpl(m9974constructorimpl);
-        if (m9977exceptionOrNullimpl != null) {
-        }
-        Set emptySet2 = SetsKt.emptySet();
-        if (Result.m9980isFailureimpl(m9974constructorimpl)) {
-        }
-        this.store.remove((Set) m9974constructorimpl);
-        return Unit.INSTANCE;
+    public final java.lang.Object flushPending(kotlin.coroutines.Continuation<? super kotlin.Unit> r6) {
+        /*
+            r5 = this;
+            boolean r0 = r6 instanceof com.miami.game.core.firebase.notification.NotificationStatsTracker$flushPending$1
+            if (r0 == 0) goto L14
+            r0 = r6
+            com.miami.game.core.firebase.notification.NotificationStatsTracker$flushPending$1 r0 = (com.miami.game.core.firebase.notification.NotificationStatsTracker$flushPending$1) r0
+            int r1 = r0.label
+            r2 = -2147483648(0xffffffff80000000, float:-0.0)
+            r1 = r1 & r2
+            if (r1 == 0) goto L14
+            int r6 = r0.label
+            int r6 = r6 - r2
+            r0.label = r6
+            goto L19
+        L14:
+            com.miami.game.core.firebase.notification.NotificationStatsTracker$flushPending$1 r0 = new com.miami.game.core.firebase.notification.NotificationStatsTracker$flushPending$1
+            r0.<init>(r5, r6)
+        L19:
+            java.lang.Object r6 = r0.result
+            java.lang.Object r1 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            int r2 = r0.label
+            r3 = 1
+            if (r2 == 0) goto L3c
+            if (r2 != r3) goto L34
+            java.lang.Object r1 = r0.L$1
+            com.miami.game.core.firebase.notification.NotificationStatsTracker r1 = (com.miami.game.core.firebase.notification.NotificationStatsTracker) r1
+            java.lang.Object r0 = r0.L$0
+            java.util.List r0 = (java.util.List) r0
+            kotlin.ResultKt.throwOnFailure(r6)     // Catch: java.lang.Throwable -> L32
+            goto L6a
+        L32:
+            r6 = move-exception
+            goto L71
+        L34:
+            java.lang.IllegalStateException r5 = new java.lang.IllegalStateException
+            java.lang.String r6 = "call to 'resume' before 'invoke' with coroutine"
+            r5.<init>(r6)
+            throw r5
+        L3c:
+            kotlin.ResultKt.throwOnFailure(r6)
+            com.miami.game.core.firebase.notification.NotificationStatsStore r6 = r5.store
+            java.util.List r6 = r6.pendingEvents()
+            boolean r2 = r6.isEmpty()
+            if (r2 == 0) goto L4e
+            kotlin.Unit r5 = kotlin.Unit.INSTANCE
+            return r5
+        L4e:
+            kotlin.Result$Companion r2 = kotlin.Result.Companion     // Catch: java.lang.Throwable -> L32
+            r2 = r5
+            com.miami.game.core.firebase.notification.NotificationStatsTracker r2 = (com.miami.game.core.firebase.notification.NotificationStatsTracker) r2     // Catch: java.lang.Throwable -> L32
+            com.miami.game.core.firebase.notification.NotificationStatsSender r2 = r5.sender     // Catch: java.lang.Throwable -> L32
+            java.lang.Object r4 = kotlin.coroutines.jvm.internal.SpillingKt.nullOutSpilledVariable(r6)     // Catch: java.lang.Throwable -> L32
+            r0.L$0 = r4     // Catch: java.lang.Throwable -> L32
+            java.lang.Object r4 = kotlin.coroutines.jvm.internal.SpillingKt.nullOutSpilledVariable(r5)     // Catch: java.lang.Throwable -> L32
+            r0.L$1 = r4     // Catch: java.lang.Throwable -> L32
+            r0.label = r3     // Catch: java.lang.Throwable -> L32
+            java.lang.Object r6 = r2.send(r6, r0)     // Catch: java.lang.Throwable -> L32
+            if (r6 != r1) goto L6a
+            return r1
+        L6a:
+            java.util.Set r6 = (java.util.Set) r6     // Catch: java.lang.Throwable -> L32
+            java.lang.Object r6 = kotlin.Result.m9975constructorimpl(r6)     // Catch: java.lang.Throwable -> L32
+            goto L7b
+        L71:
+            kotlin.Result$Companion r0 = kotlin.Result.Companion
+            java.lang.Object r6 = kotlin.ResultKt.createFailure(r6)
+            java.lang.Object r6 = kotlin.Result.m9975constructorimpl(r6)
+        L7b:
+            java.lang.Throwable r0 = kotlin.Result.m9978exceptionOrNullimpl(r6)
+            if (r0 == 0) goto L8b
+            timber.log.Timber$Forest r1 = timber.log.Timber.Forest
+            r2 = 0
+            java.lang.Object[] r2 = new java.lang.Object[r2]
+            java.lang.String r3 = "Failed to send notification stats"
+            r1.w(r0, r3, r2)
+        L8b:
+            java.util.Set r0 = kotlin.collections.SetsKt.emptySet()
+            boolean r1 = kotlin.Result.m9981isFailureimpl(r6)
+            if (r1 == 0) goto L96
+            r6 = r0
+        L96:
+            java.util.Set r6 = (java.util.Set) r6
+            com.miami.game.core.firebase.notification.NotificationStatsStore r5 = r5.store
+            r5.remove(r6)
+            kotlin.Unit r5 = kotlin.Unit.INSTANCE
+            return r5
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.miami.game.core.firebase.notification.NotificationStatsTracker.flushPending(kotlin.coroutines.Continuation):java.lang.Object");
     }
 
     private final void record(NotificationInteractionEvent notificationInteractionEvent) {
@@ -144,11 +159,9 @@ public final class NotificationStatsTracker {
         forest.d("Notification stats event recorded: type=" + type + ", notifRef=" + notificationInteractionEvent.getNotifRef(), new Object[0]);
     }
 
-    /* compiled from: NotificationStatsTracker.kt */
     @Metadata(d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0082\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007¨\u0006\b"}, d2 = {"Lcom/miami/game/core/firebase/notification/NotificationStatsTracker$Companion;", "", "<init>", "()V", "SEND_SCOPE", "Lkotlinx/coroutines/CoroutineScope;", "getSEND_SCOPE", "()Lkotlinx/coroutines/CoroutineScope;", "firebase-notification"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     private static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

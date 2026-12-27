@@ -7,14 +7,13 @@ import androidx.media3.extractor.metadata.SimpleMetadataDecoder;
 import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
-/* loaded from: classes3.dex */
 public final class AppInfoTableDecoder extends SimpleMetadataDecoder {
     public static final int APPLICATION_INFORMATION_TABLE_ID = 116;
     private static final int DESCRIPTOR_SIMPLE_APPLICATION_LOCATION = 21;
     private static final int DESCRIPTOR_TRANSPORT_PROTOCOL = 2;
     private static final int TRANSPORT_PROTOCOL_HTTP = 3;
 
-    @Override // androidx.media3.extractor.metadata.SimpleMetadataDecoder
+    @Override
     protected Metadata decode(MetadataInputBuffer metadataInputBuffer, ByteBuffer byteBuffer) {
         if (byteBuffer.get() == 116) {
             return parseAit(new ParsableBitArray(byteBuffer.array(), byteBuffer.limit()));

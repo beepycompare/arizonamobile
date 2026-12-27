@@ -4,8 +4,6 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import com.google.android.gms.common.internal.Preconditions;
 import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzbh extends AbstractSafeParcelable {
     public static final Parcelable.Creator<zzbh> CREATOR = new zzbi();
     public final String zza;
@@ -14,8 +12,7 @@ public final class zzbh extends AbstractSafeParcelable {
     public final long zzd;
     public final long zze;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzbh(zzbh zzbhVar, long j, long j2) {
+    zzbh(zzbh zzbhVar, long j, long j2) {
         Preconditions.checkNotNull(zzbhVar);
         this.zza = zzbhVar.zza;
         this.zzb = zzbhVar.zzb;
@@ -39,7 +36,7 @@ public final class zzbh extends AbstractSafeParcelable {
         return sb.toString();
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public final void writeToParcel(Parcel parcel, int i) {
         zzbi.zza(this, parcel, i);
     }

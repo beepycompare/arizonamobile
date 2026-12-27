@@ -12,25 +12,20 @@ import kotlin.Unit;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: DatePicker.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class DatePickerKt$DisplayModeToggleButton$1 implements Function2<Composer, Integer, Unit> {
-    final /* synthetic */ int $displayMode;
-    final /* synthetic */ Modifier $modifier;
-    final /* synthetic */ Function1<DisplayMode, Unit> $onDisplayModeChange;
+final class DatePickerKt$DisplayModeToggleButton$1 implements Function2<Composer, Integer, Unit> {
+    final int $displayMode;
+    final Modifier $modifier;
+    final Function1<DisplayMode, Unit> $onDisplayModeChange;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Multi-variable type inference failed */
-    public DatePickerKt$DisplayModeToggleButton$1(int i, Function1<? super DisplayMode, Unit> function1, Modifier modifier) {
+    DatePickerKt$DisplayModeToggleButton$1(int i, Function1<? super DisplayMode, Unit> function1, Modifier modifier) {
         this.$displayMode = i;
         this.$onDisplayModeChange = function1;
         this.$modifier = modifier;
     }
 
-    @Override // kotlin.jvm.functions.Function2
-    public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    @Override
+    public Unit invoke(Composer composer, Integer num) {
         invoke(composer, num.intValue());
         return Unit.INSTANCE;
     }
@@ -55,8 +50,8 @@ public final class DatePickerKt$DisplayModeToggleButton$1 implements Function2<C
             final Function1<DisplayMode, Unit> function1 = this.$onDisplayModeChange;
             Object rememberedValue = composer.rememberedValue();
             if (changed || rememberedValue == Composer.Companion.getEmpty()) {
-                rememberedValue = new Function0() { // from class: androidx.compose.material3.DatePickerKt$DisplayModeToggleButton$1$$ExternalSyntheticLambda0
-                    @Override // kotlin.jvm.functions.Function0
+                rememberedValue = new Function0() {
+                    @Override
                     public final Object invoke() {
                         return DatePickerKt$DisplayModeToggleButton$1.invoke$lambda$1$lambda$0(Function1.this);
                     }
@@ -77,8 +72,8 @@ public final class DatePickerKt$DisplayModeToggleButton$1 implements Function2<C
             final Function1<DisplayMode, Unit> function12 = this.$onDisplayModeChange;
             Object rememberedValue2 = composer.rememberedValue();
             if (changed2 || rememberedValue2 == Composer.Companion.getEmpty()) {
-                rememberedValue2 = new Function0() { // from class: androidx.compose.material3.DatePickerKt$DisplayModeToggleButton$1$$ExternalSyntheticLambda1
-                    @Override // kotlin.jvm.functions.Function0
+                rememberedValue2 = new Function0() {
+                    @Override
                     public final Object invoke() {
                         return DatePickerKt$DisplayModeToggleButton$1.invoke$lambda$3$lambda$2(Function1.this);
                     }
@@ -94,14 +89,12 @@ public final class DatePickerKt$DisplayModeToggleButton$1 implements Function2<C
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invoke$lambda$1$lambda$0(Function1 function1) {
+    static final Unit invoke$lambda$1$lambda$0(Function1 function1) {
         function1.invoke(DisplayMode.m2473boximpl(DisplayMode.Companion.m2480getInputjFl4v0()));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invoke$lambda$3$lambda$2(Function1 function1) {
+    static final Unit invoke$lambda$3$lambda$2(Function1 function1) {
         function1.invoke(DisplayMode.m2473boximpl(DisplayMode.Companion.m2481getPickerjFl4v0()));
         return Unit.INSTANCE;
     }

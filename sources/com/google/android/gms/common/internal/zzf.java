@@ -7,13 +7,10 @@ import android.os.RemoteException;
 import android.util.Log;
 import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.internal.BaseGmsClient;
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class zzf extends zza {
     public final IBinder zze;
-    final /* synthetic */ BaseGmsClient zzf;
+    final BaseGmsClient zzf;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public zzf(BaseGmsClient baseGmsClient, int i, IBinder iBinder, Bundle bundle) {
         super(baseGmsClient, i, bundle);
         java.util.Objects.requireNonNull(baseGmsClient);
@@ -21,7 +18,7 @@ public final class zzf extends zza {
         this.zze = iBinder;
     }
 
-    @Override // com.google.android.gms.common.internal.zza
+    @Override
     protected final boolean zza() {
         try {
             IBinder iBinder = this.zze;
@@ -57,7 +54,7 @@ public final class zzf extends zza {
         }
     }
 
-    @Override // com.google.android.gms.common.internal.zza
+    @Override
     protected final void zzb(ConnectionResult connectionResult) {
         BaseGmsClient baseGmsClient = this.zzf;
         if (baseGmsClient.zzl() != null) {

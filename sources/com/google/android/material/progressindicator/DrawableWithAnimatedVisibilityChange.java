@@ -15,19 +15,17 @@ import androidx.vectordrawable.graphics.drawable.Animatable2Compat;
 import com.google.android.material.animation.AnimationUtils;
 import java.util.ArrayList;
 import java.util.List;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public abstract class DrawableWithAnimatedVisibilityChange extends Drawable implements Animatable2Compat {
+abstract class DrawableWithAnimatedVisibilityChange extends Drawable implements Animatable2Compat {
     private static final boolean DEFAULT_DRAWABLE_RESTART = false;
     private static final float DEFAULT_MOCK_PHASE_FRACTION = -1.0f;
     private static final int GROW_DURATION = 500;
-    private static final Property<DrawableWithAnimatedVisibilityChange, Float> GROW_FRACTION = new Property<DrawableWithAnimatedVisibilityChange, Float>(Float.class, "growFraction") { // from class: com.google.android.material.progressindicator.DrawableWithAnimatedVisibilityChange.3
-        @Override // android.util.Property
+    private static final Property<DrawableWithAnimatedVisibilityChange, Float> GROW_FRACTION = new Property<DrawableWithAnimatedVisibilityChange, Float>(Float.class, "growFraction") {
+        @Override
         public Float get(DrawableWithAnimatedVisibilityChange drawableWithAnimatedVisibilityChange) {
             return Float.valueOf(drawableWithAnimatedVisibilityChange.getGrowFraction());
         }
 
-        @Override // android.util.Property
+        @Override
         public void set(DrawableWithAnimatedVisibilityChange drawableWithAnimatedVisibilityChange, Float f) {
             drawableWithAnimatedVisibilityChange.setGrowFraction(f.floatValue());
         }
@@ -49,13 +47,12 @@ public abstract class DrawableWithAnimatedVisibilityChange extends Drawable impl
     Rect clipBounds = new Rect();
     AnimatorDurationScaleProvider animatorDurationScaleProvider = new AnimatorDurationScaleProvider();
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getOpacity() {
         return -3;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public DrawableWithAnimatedVisibilityChange(Context context, BaseProgressIndicatorSpec baseProgressIndicatorSpec) {
+    DrawableWithAnimatedVisibilityChange(Context context, BaseProgressIndicatorSpec baseProgressIndicatorSpec) {
         this.context = context;
         this.baseSpec = baseProgressIndicatorSpec;
         setAlpha(255);
@@ -110,7 +107,6 @@ public abstract class DrawableWithAnimatedVisibilityChange extends Drawable impl
         this.internalAnimationCallback = animationCallback;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void dispatchAnimationStart() {
         Animatable2Compat.AnimationCallback animationCallback = this.internalAnimationCallback;
         if (animationCallback != null) {
@@ -125,7 +121,6 @@ public abstract class DrawableWithAnimatedVisibilityChange extends Drawable impl
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void dispatchAnimationEnd() {
         Animatable2Compat.AnimationCallback animationCallback = this.internalAnimationCallback;
         if (animationCallback != null) {
@@ -166,7 +161,7 @@ public abstract class DrawableWithAnimatedVisibilityChange extends Drawable impl
         return setVisible(false, false, false);
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public boolean setVisible(boolean z, boolean z2) {
         return setVisible(z, z2, true);
     }
@@ -175,8 +170,7 @@ public abstract class DrawableWithAnimatedVisibilityChange extends Drawable impl
         return setVisibleInternal(z, z2, z3 && this.animatorDurationScaleProvider.getSystemAnimatorDurationScale(this.context.getContentResolver()) > 0.0f);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean setVisibleInternal(boolean z, boolean z2, boolean z3) {
+    boolean setVisibleInternal(boolean z, boolean z2, boolean z3) {
         maybeInitializeAnimators();
         if (isVisible() || z) {
             ValueAnimator valueAnimator = z ? this.showAnimator : this.hideAnimator;
@@ -229,18 +223,18 @@ public abstract class DrawableWithAnimatedVisibilityChange extends Drawable impl
         this.ignoreCallbacks = z;
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void setAlpha(int i) {
         this.totalAlpha = i;
         invalidateSelf();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getAlpha() {
         return this.totalAlpha;
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void setColorFilter(ColorFilter colorFilter) {
         this.paint.setColorFilter(colorFilter);
         invalidateSelf();
@@ -252,8 +246,8 @@ public abstract class DrawableWithAnimatedVisibilityChange extends Drawable impl
             throw new IllegalArgumentException("Cannot set showAnimator while the current showAnimator is running.");
         }
         this.showAnimator = valueAnimator;
-        valueAnimator.addListener(new AnimatorListenerAdapter() { // from class: com.google.android.material.progressindicator.DrawableWithAnimatedVisibilityChange.1
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        valueAnimator.addListener(new AnimatorListenerAdapter() {
+            @Override
             public void onAnimationStart(Animator animator) {
                 super.onAnimationStart(animator);
                 DrawableWithAnimatedVisibilityChange.this.dispatchAnimationStart();
@@ -271,8 +265,8 @@ public abstract class DrawableWithAnimatedVisibilityChange extends Drawable impl
             throw new IllegalArgumentException("Cannot set hideAnimator while the current hideAnimator is running.");
         }
         this.hideAnimator = valueAnimator;
-        valueAnimator.addListener(new AnimatorListenerAdapter() { // from class: com.google.android.material.progressindicator.DrawableWithAnimatedVisibilityChange.2
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        valueAnimator.addListener(new AnimatorListenerAdapter() {
+            @Override
             public void onAnimationEnd(Animator animator) {
                 super.onAnimationEnd(animator);
                 DrawableWithAnimatedVisibilityChange.super.setVisible(false, false);
@@ -281,8 +275,7 @@ public abstract class DrawableWithAnimatedVisibilityChange extends Drawable impl
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public float getGrowFraction() {
+    float getGrowFraction() {
         if (this.baseSpec.isShowAnimationEnabled() || this.baseSpec.isHideAnimationEnabled()) {
             if (this.mockHideAnimationRunning || this.mockShowAnimationRunning) {
                 return this.mockGrowFraction;
@@ -292,8 +285,7 @@ public abstract class DrawableWithAnimatedVisibilityChange extends Drawable impl
         return 1.0f;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setGrowFraction(float f) {
+    void setGrowFraction(float f) {
         if (this.growFraction != f) {
             this.growFraction = f;
             invalidateSelf();
@@ -314,8 +306,7 @@ public abstract class DrawableWithAnimatedVisibilityChange extends Drawable impl
         this.mockPhaseFraction = f;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public float getPhaseFraction() {
+    float getPhaseFraction() {
         int i;
         float f = this.mockPhaseFraction;
         if (f > 0.0f) {

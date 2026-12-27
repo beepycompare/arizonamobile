@@ -30,7 +30,6 @@ import java.util.concurrent.Executor;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
-/* loaded from: classes5.dex */
 public class FirebaseRemoteConfig {
     public static final boolean DEFAULT_VALUE_FOR_BOOLEAN = false;
     public static final byte[] DEFAULT_VALUE_FOR_BYTE_ARRAY = new byte[0];
@@ -67,8 +66,7 @@ public class FirebaseRemoteConfig {
         return ((RemoteConfigComponent) firebaseApp.get(RemoteConfigComponent.class)).getDefault();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public FirebaseRemoteConfig(Context context, FirebaseApp firebaseApp, FirebaseInstallationsApi firebaseInstallationsApi, FirebaseABTesting firebaseABTesting, Executor executor, ConfigCacheClient configCacheClient, ConfigCacheClient configCacheClient2, ConfigCacheClient configCacheClient3, ConfigFetchHandler configFetchHandler, ConfigGetParameterHandler configGetParameterHandler, ConfigSharedPrefsClient configSharedPrefsClient, ConfigRealtimeHandler configRealtimeHandler, RolloutsStateSubscriptionsHandler rolloutsStateSubscriptionsHandler) {
+    FirebaseRemoteConfig(Context context, FirebaseApp firebaseApp, FirebaseInstallationsApi firebaseInstallationsApi, FirebaseABTesting firebaseABTesting, Executor executor, ConfigCacheClient configCacheClient, ConfigCacheClient configCacheClient2, ConfigCacheClient configCacheClient3, ConfigFetchHandler configFetchHandler, ConfigGetParameterHandler configGetParameterHandler, ConfigSharedPrefsClient configSharedPrefsClient, ConfigRealtimeHandler configRealtimeHandler, RolloutsStateSubscriptionsHandler rolloutsStateSubscriptionsHandler) {
         this.context = context;
         this.firebaseApp = firebaseApp;
         this.firebaseInstallations = firebaseInstallationsApi;
@@ -88,54 +86,49 @@ public class FirebaseRemoteConfig {
         Task<ConfigContainer> task = this.activatedConfigsCache.get();
         Task<ConfigContainer> task2 = this.defaultConfigsCache.get();
         Task<ConfigContainer> task3 = this.fetchedConfigsCache.get();
-        final Task call = Tasks.call(this.executor, new Callable() { // from class: com.google.firebase.remoteconfig.FirebaseRemoteConfig$$ExternalSyntheticLambda8
-            @Override // java.util.concurrent.Callable
+        final Task call = Tasks.call(this.executor, new Callable() {
+            @Override
             public final Object call() {
                 return FirebaseRemoteConfig.this.getInfo();
             }
         });
-        return Tasks.whenAllComplete(task, task2, task3, call, this.firebaseInstallations.getId(), this.firebaseInstallations.getToken(false)).continueWith(this.executor, new Continuation() { // from class: com.google.firebase.remoteconfig.FirebaseRemoteConfig$$ExternalSyntheticLambda9
-            @Override // com.google.android.gms.tasks.Continuation
+        return Tasks.whenAllComplete(task, task2, task3, call, this.firebaseInstallations.getId(), this.firebaseInstallations.getToken(false)).continueWith(this.executor, new Continuation() {
+            @Override
             public final Object then(Task task4) {
                 return FirebaseRemoteConfig.lambda$ensureInitialized$0(Task.this, task4);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ FirebaseRemoteConfigInfo lambda$ensureInitialized$0(Task task, Task task2) throws Exception {
+    static FirebaseRemoteConfigInfo lambda$ensureInitialized$0(Task task, Task task2) throws Exception {
         return (FirebaseRemoteConfigInfo) task.getResult();
     }
 
     public Task<Boolean> fetchAndActivate() {
-        return fetch().onSuccessTask(this.executor, new SuccessContinuation() { // from class: com.google.firebase.remoteconfig.FirebaseRemoteConfig$$ExternalSyntheticLambda10
-            @Override // com.google.android.gms.tasks.SuccessContinuation
+        return fetch().onSuccessTask(this.executor, new SuccessContinuation() {
+            @Override
             public final Task then(Object obj) {
-                return FirebaseRemoteConfig.this.m9805xebd5994c((Void) obj);
+                return FirebaseRemoteConfig.this.m9806xebd5994c((Void) obj);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$fetchAndActivate$1$com-google-firebase-remoteconfig-FirebaseRemoteConfig  reason: not valid java name */
-    public /* synthetic */ Task m9805xebd5994c(Void r1) throws Exception {
+    Task m9806xebd5994c(Void r1) throws Exception {
         return activate();
     }
 
     public Task<Boolean> activate() {
         final Task<ConfigContainer> task = this.fetchedConfigsCache.get();
         final Task<ConfigContainer> task2 = this.activatedConfigsCache.get();
-        return Tasks.whenAllComplete(task, task2).continueWithTask(this.executor, new Continuation() { // from class: com.google.firebase.remoteconfig.FirebaseRemoteConfig$$ExternalSyntheticLambda0
-            @Override // com.google.android.gms.tasks.Continuation
+        return Tasks.whenAllComplete(task, task2).continueWithTask(this.executor, new Continuation() {
+            @Override
             public final Object then(Task task3) {
-                return FirebaseRemoteConfig.this.m9804x98ca96b0(task, task2, task3);
+                return FirebaseRemoteConfig.this.m9805x98ca96b0(task, task2, task3);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$activate$2$com-google-firebase-remoteconfig-FirebaseRemoteConfig  reason: not valid java name */
-    public /* synthetic */ Task m9804x98ca96b0(Task task, Task task2, Task task3) throws Exception {
+    Task m9805x98ca96b0(Task task, Task task2, Task task3) throws Exception {
         if (!task.isSuccessful() || task.getResult() == null) {
             return Tasks.forResult(false);
         }
@@ -143,8 +136,8 @@ public class FirebaseRemoteConfig {
         if (task2.isSuccessful() && !isFetchedFresh(configContainer, (ConfigContainer) task2.getResult())) {
             return Tasks.forResult(false);
         }
-        return this.activatedConfigsCache.put(configContainer).continueWith(this.executor, new Continuation() { // from class: com.google.firebase.remoteconfig.FirebaseRemoteConfig$$ExternalSyntheticLambda3
-            @Override // com.google.android.gms.tasks.Continuation
+        return this.activatedConfigsCache.put(configContainer).continueWith(this.executor, new Continuation() {
+            @Override
             public final Object then(Task task4) {
                 boolean processActivatePutTask;
                 processActivatePutTask = FirebaseRemoteConfig.this.processActivatePutTask(task4);
@@ -154,8 +147,8 @@ public class FirebaseRemoteConfig {
     }
 
     public Task<Void> fetch() {
-        return this.fetchHandler.fetch().onSuccessTask(FirebaseExecutors.directExecutor(), new SuccessContinuation() { // from class: com.google.firebase.remoteconfig.FirebaseRemoteConfig$$ExternalSyntheticLambda1
-            @Override // com.google.android.gms.tasks.SuccessContinuation
+        return this.fetchHandler.fetch().onSuccessTask(FirebaseExecutors.directExecutor(), new SuccessContinuation() {
+            @Override
             public final Task then(Object obj) {
                 Task forResult;
                 ConfigFetchHandler.FetchResponse fetchResponse = (ConfigFetchHandler.FetchResponse) obj;
@@ -166,8 +159,8 @@ public class FirebaseRemoteConfig {
     }
 
     public Task<Void> fetch(long j) {
-        return this.fetchHandler.fetch(j).onSuccessTask(FirebaseExecutors.directExecutor(), new SuccessContinuation() { // from class: com.google.firebase.remoteconfig.FirebaseRemoteConfig$$ExternalSyntheticLambda4
-            @Override // com.google.android.gms.tasks.SuccessContinuation
+        return this.fetchHandler.fetch(j).onSuccessTask(FirebaseExecutors.directExecutor(), new SuccessContinuation() {
+            @Override
             public final Task then(Object obj) {
                 Task forResult;
                 ConfigFetchHandler.FetchResponse fetchResponse = (ConfigFetchHandler.FetchResponse) obj;
@@ -210,17 +203,15 @@ public class FirebaseRemoteConfig {
     }
 
     public Task<Void> setConfigSettingsAsync(final FirebaseRemoteConfigSettings firebaseRemoteConfigSettings) {
-        return Tasks.call(this.executor, new Callable() { // from class: com.google.firebase.remoteconfig.FirebaseRemoteConfig$$ExternalSyntheticLambda7
-            @Override // java.util.concurrent.Callable
+        return Tasks.call(this.executor, new Callable() {
+            @Override
             public final Object call() {
-                return FirebaseRemoteConfig.this.m9807xd6203cf5(firebaseRemoteConfigSettings);
+                return FirebaseRemoteConfig.this.m9808xd6203cf5(firebaseRemoteConfigSettings);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$setConfigSettingsAsync$5$com-google-firebase-remoteconfig-FirebaseRemoteConfig  reason: not valid java name */
-    public /* synthetic */ Void m9807xd6203cf5(FirebaseRemoteConfigSettings firebaseRemoteConfigSettings) throws Exception {
+    Void m9808xd6203cf5(FirebaseRemoteConfigSettings firebaseRemoteConfigSettings) throws Exception {
         this.frcSharedPrefs.setConfigSettings(firebaseRemoteConfigSettings);
         return null;
     }
@@ -243,17 +234,15 @@ public class FirebaseRemoteConfig {
     }
 
     public Task<Void> reset() {
-        return Tasks.call(this.executor, new Callable() { // from class: com.google.firebase.remoteconfig.FirebaseRemoteConfig$$ExternalSyntheticLambda6
-            @Override // java.util.concurrent.Callable
+        return Tasks.call(this.executor, new Callable() {
+            @Override
             public final Object call() {
-                return FirebaseRemoteConfig.this.m9806xf98246b6();
+                return FirebaseRemoteConfig.this.m9807xf98246b6();
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$reset$6$com-google-firebase-remoteconfig-FirebaseRemoteConfig  reason: not valid java name */
-    public /* synthetic */ Void m9806xf98246b6() throws Exception {
+    Void m9807xf98246b6() throws Exception {
         this.activatedConfigsCache.clear();
         this.fetchedConfigsCache.clear();
         this.defaultConfigsCache.clear();
@@ -265,8 +254,7 @@ public class FirebaseRemoteConfig {
         return this.configRealtimeHandler.addRealtimeConfigUpdateListener(configUpdateListener);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void startLoadingConfigsFromDisk() {
+    void startLoadingConfigsFromDisk() {
         this.activatedConfigsCache.get();
         this.defaultConfigsCache.get();
         this.fetchedConfigsCache.get();
@@ -276,7 +264,6 @@ public class FirebaseRemoteConfig {
         this.executor.execute(runnable);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public boolean processActivatePutTask(Task<ConfigContainer> task) {
         if (task.isSuccessful()) {
             this.fetchedConfigsCache.clear();
@@ -294,8 +281,8 @@ public class FirebaseRemoteConfig {
 
     private Task<Void> setDefaultsWithStringsMapAsync(Map<String, String> map) {
         try {
-            return this.defaultConfigsCache.put(ConfigContainer.newBuilder().replaceConfigsWith(map).build()).onSuccessTask(FirebaseExecutors.directExecutor(), new SuccessContinuation() { // from class: com.google.firebase.remoteconfig.FirebaseRemoteConfig$$ExternalSyntheticLambda2
-                @Override // com.google.android.gms.tasks.SuccessContinuation
+            return this.defaultConfigsCache.put(ConfigContainer.newBuilder().replaceConfigsWith(map).build()).onSuccessTask(FirebaseExecutors.directExecutor(), new SuccessContinuation() {
+                @Override
                 public final Task then(Object obj) {
                     Task forResult;
                     ConfigContainer configContainer = (ConfigContainer) obj;
@@ -310,17 +297,15 @@ public class FirebaseRemoteConfig {
     }
 
     public Task<Void> setCustomSignals(final CustomSignals customSignals) {
-        return Tasks.call(this.executor, new Callable() { // from class: com.google.firebase.remoteconfig.FirebaseRemoteConfig$$ExternalSyntheticLambda5
-            @Override // java.util.concurrent.Callable
+        return Tasks.call(this.executor, new Callable() {
+            @Override
             public final Object call() {
-                return FirebaseRemoteConfig.this.m9808x5520461b(customSignals);
+                return FirebaseRemoteConfig.this.m9809x5520461b(customSignals);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$setCustomSignals$8$com-google-firebase-remoteconfig-FirebaseRemoteConfig  reason: not valid java name */
-    public /* synthetic */ Void m9808x5520461b(CustomSignals customSignals) throws Exception {
+    Void m9809x5520461b(CustomSignals customSignals) throws Exception {
         this.frcSharedPrefs.setCustomSignals(customSignals.customSignals);
         return null;
     }
@@ -338,8 +323,7 @@ public class FirebaseRemoteConfig {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setConfigUpdateBackgroundState(boolean z) {
+    void setConfigUpdateBackgroundState(boolean z) {
         this.configRealtimeHandler.setBackgroundState(z);
     }
 
@@ -358,8 +342,7 @@ public class FirebaseRemoteConfig {
         return arrayList;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public RolloutsStateSubscriptionsHandler getRolloutsStateSubscriptionsHandler() {
+    RolloutsStateSubscriptionsHandler getRolloutsStateSubscriptionsHandler() {
         return this.rolloutsStateSubscriptionsHandler;
     }
 

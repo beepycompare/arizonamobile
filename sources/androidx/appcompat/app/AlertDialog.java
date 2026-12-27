@@ -16,7 +16,6 @@ import android.widget.ListAdapter;
 import android.widget.ListView;
 import androidx.appcompat.R;
 import androidx.appcompat.app.AlertController;
-/* loaded from: classes.dex */
 public class AlertDialog extends AppCompatDialog implements DialogInterface {
     static final int LAYOUT_HINT_NONE = 0;
     static final int LAYOUT_HINT_SIDE = 1;
@@ -54,7 +53,7 @@ public class AlertDialog extends AppCompatDialog implements DialogInterface {
         return this.mAlert.getListView();
     }
 
-    @Override // androidx.appcompat.app.AppCompatDialog, android.app.Dialog
+    @Override
     public void setTitle(CharSequence charSequence) {
         super.setTitle(charSequence);
         this.mAlert.setTitle(charSequence);
@@ -106,14 +105,13 @@ public class AlertDialog extends AppCompatDialog implements DialogInterface {
         this.mAlert.setIcon(typedValue.resourceId);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.appcompat.app.AppCompatDialog, androidx.activity.ComponentDialog, android.app.Dialog
-    public void onCreate(Bundle bundle) {
+    @Override
+    protected void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         this.mAlert.installContent();
     }
 
-    @Override // android.app.Dialog, android.view.KeyEvent.Callback
+    @Override
     public boolean onKeyDown(int i, KeyEvent keyEvent) {
         if (this.mAlert.onKeyDown(i, keyEvent)) {
             return true;
@@ -121,7 +119,7 @@ public class AlertDialog extends AppCompatDialog implements DialogInterface {
         return super.onKeyDown(i, keyEvent);
     }
 
-    @Override // android.app.Dialog, android.view.KeyEvent.Callback
+    @Override
     public boolean onKeyUp(int i, KeyEvent keyEvent) {
         if (this.mAlert.onKeyUp(i, keyEvent)) {
             return true;
@@ -129,7 +127,6 @@ public class AlertDialog extends AppCompatDialog implements DialogInterface {
         return super.onKeyUp(i, keyEvent);
     }
 
-    /* loaded from: classes.dex */
     public static class Builder {
         private final AlertController.AlertParams P;
         private final int mTheme;

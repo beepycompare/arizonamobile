@@ -14,7 +14,6 @@ import java.util.concurrent.atomic.AtomicReference;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReadWriteLock;
 import java.util.concurrent.locks.ReentrantReadWriteLock;
-/* loaded from: classes5.dex */
 public final class BehaviorSubject<T> extends Subject<T> {
     long index;
     final ReadWriteLock lock;
@@ -52,7 +51,7 @@ public final class BehaviorSubject<T> extends Subject<T> {
         this.value.lazySet(ObjectHelper.requireNonNull(t, "defaultValue is null"));
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     protected void subscribeActual(Observer<? super T> observer) {
         BehaviorDisposable<T> behaviorDisposable = new BehaviorDisposable<>(observer, this);
         observer.onSubscribe(behaviorDisposable);
@@ -73,14 +72,14 @@ public final class BehaviorSubject<T> extends Subject<T> {
         }
     }
 
-    @Override // io.reactivex.Observer
+    @Override
     public void onSubscribe(Disposable disposable) {
         if (this.terminalEvent.get() != null) {
             disposable.dispose();
         }
     }
 
-    @Override // io.reactivex.Observer
+    @Override
     public void onNext(T t) {
         ObjectHelper.requireNonNull(t, "onNext called with null. Null values are generally not allowed in 2.x operators and sources.");
         if (this.terminalEvent.get() != null) {
@@ -93,7 +92,7 @@ public final class BehaviorSubject<T> extends Subject<T> {
         }
     }
 
-    @Override // io.reactivex.Observer
+    @Override
     public void onError(Throwable th) {
         ObjectHelper.requireNonNull(th, "onError called with null. Null values are generally not allowed in 2.x operators and sources.");
         if (!MutatorMutex$$ExternalSyntheticBackportWithForwarding0.m(this.terminalEvent, null, th)) {
@@ -106,7 +105,7 @@ public final class BehaviorSubject<T> extends Subject<T> {
         }
     }
 
-    @Override // io.reactivex.Observer
+    @Override
     public void onComplete() {
         if (MutatorMutex$$ExternalSyntheticBackportWithForwarding0.m(this.terminalEvent, null, ExceptionHelper.TERMINATED)) {
             Object complete = NotificationLite.complete();
@@ -116,7 +115,7 @@ public final class BehaviorSubject<T> extends Subject<T> {
         }
     }
 
-    @Override // io.reactivex.subjects.Subject
+    @Override
     public boolean hasObservers() {
         return this.subscribers.get().length != 0;
     }
@@ -125,7 +124,7 @@ public final class BehaviorSubject<T> extends Subject<T> {
         return this.subscribers.get().length;
     }
 
-    @Override // io.reactivex.subjects.Subject
+    @Override
     public Throwable getThrowable() {
         Object obj = this.value.get();
         if (NotificationLite.isError(obj)) {
@@ -142,7 +141,6 @@ public final class BehaviorSubject<T> extends Subject<T> {
         return (T) NotificationLite.getValue(obj);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     @Deprecated
     public Object[] getValues() {
         Object[] objArr = EMPTY_ARRAY;
@@ -150,7 +148,6 @@ public final class BehaviorSubject<T> extends Subject<T> {
         return values == objArr ? new Object[0] : values;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     @Deprecated
     public T[] getValues(T[] tArr) {
         Object obj = this.value.get();
@@ -175,12 +172,12 @@ public final class BehaviorSubject<T> extends Subject<T> {
         return tArr;
     }
 
-    @Override // io.reactivex.subjects.Subject
+    @Override
     public boolean hasComplete() {
         return NotificationLite.isComplete(this.value.get());
     }
 
-    @Override // io.reactivex.subjects.Subject
+    @Override
     public boolean hasThrowable() {
         return NotificationLite.isError(this.value.get());
     }
@@ -257,9 +254,7 @@ public final class BehaviorSubject<T> extends Subject<T> {
         this.writeLock.unlock();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class BehaviorDisposable<T> implements Disposable, AppendOnlyLinkedArrayList.NonThrowingPredicate<Object> {
+    static final class BehaviorDisposable<T> implements Disposable, AppendOnlyLinkedArrayList.NonThrowingPredicate<Object> {
         volatile boolean cancelled;
         final Observer<? super T> downstream;
         boolean emitting;
@@ -274,7 +269,7 @@ public final class BehaviorSubject<T> extends Subject<T> {
             this.state = behaviorSubject;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             if (this.cancelled) {
                 return;
@@ -283,7 +278,7 @@ public final class BehaviorSubject<T> extends Subject<T> {
             this.state.remove(this);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.cancelled;
         }
@@ -342,7 +337,7 @@ public final class BehaviorSubject<T> extends Subject<T> {
             test(obj);
         }
 
-        @Override // io.reactivex.internal.util.AppendOnlyLinkedArrayList.NonThrowingPredicate, io.reactivex.functions.Predicate
+        @Override
         public boolean test(Object obj) {
             return this.cancelled || NotificationLite.accept(obj, this.downstream);
         }

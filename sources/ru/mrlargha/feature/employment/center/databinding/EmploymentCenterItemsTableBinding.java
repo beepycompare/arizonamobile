@@ -10,7 +10,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.employment.center.R;
-/* loaded from: classes6.dex */
 public final class EmploymentCenterItemsTableBinding implements ViewBinding {
     public final ImageView close;
     private final LinearLayout rootView;
@@ -24,7 +23,7 @@ public final class EmploymentCenterItemsTableBinding implements ViewBinding {
         this.title = textView;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

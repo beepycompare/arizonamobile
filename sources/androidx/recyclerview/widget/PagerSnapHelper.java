@@ -4,13 +4,12 @@ import android.graphics.PointF;
 import android.util.DisplayMetrics;
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
-/* loaded from: classes3.dex */
 public class PagerSnapHelper extends SnapHelper {
     private static final int MAX_SCROLL_ON_FLING_DURATION = 100;
     private OrientationHelper mHorizontalHelper;
     private OrientationHelper mVerticalHelper;
 
-    @Override // androidx.recyclerview.widget.SnapHelper
+    @Override
     public int[] calculateDistanceToFinalSnap(RecyclerView.LayoutManager layoutManager, View view) {
         int[] iArr = new int[2];
         if (layoutManager.canScrollHorizontally()) {
@@ -26,7 +25,7 @@ public class PagerSnapHelper extends SnapHelper {
         return iArr;
     }
 
-    @Override // androidx.recyclerview.widget.SnapHelper
+    @Override
     public View findSnapView(RecyclerView.LayoutManager layoutManager) {
         if (layoutManager.canScrollVertically()) {
             return findCenterView(layoutManager, getVerticalHelper(layoutManager));
@@ -37,7 +36,7 @@ public class PagerSnapHelper extends SnapHelper {
         return null;
     }
 
-    @Override // androidx.recyclerview.widget.SnapHelper
+    @Override
     public int findTargetSnapPosition(RecyclerView.LayoutManager layoutManager, int i, int i2) {
         OrientationHelper orientationHelper;
         int itemCount = layoutManager.getItemCount();
@@ -96,11 +95,11 @@ public class PagerSnapHelper extends SnapHelper {
         return computeScrollVectorForPosition.x < 0.0f || computeScrollVectorForPosition.y < 0.0f;
     }
 
-    @Override // androidx.recyclerview.widget.SnapHelper
+    @Override
     protected RecyclerView.SmoothScroller createScroller(RecyclerView.LayoutManager layoutManager) {
         if (layoutManager instanceof RecyclerView.SmoothScroller.ScrollVectorProvider) {
-            return new LinearSmoothScroller(this.mRecyclerView.getContext()) { // from class: androidx.recyclerview.widget.PagerSnapHelper.1
-                @Override // androidx.recyclerview.widget.LinearSmoothScroller, androidx.recyclerview.widget.RecyclerView.SmoothScroller
+            return new LinearSmoothScroller(this.mRecyclerView.getContext()) {
+                @Override
                 protected void onTargetFound(View view, RecyclerView.State state, RecyclerView.SmoothScroller.Action action) {
                     PagerSnapHelper pagerSnapHelper = PagerSnapHelper.this;
                     int[] calculateDistanceToFinalSnap = pagerSnapHelper.calculateDistanceToFinalSnap(pagerSnapHelper.mRecyclerView.getLayoutManager(), view);
@@ -112,12 +111,12 @@ public class PagerSnapHelper extends SnapHelper {
                     }
                 }
 
-                @Override // androidx.recyclerview.widget.LinearSmoothScroller
+                @Override
                 protected float calculateSpeedPerPixel(DisplayMetrics displayMetrics) {
                     return 100.0f / displayMetrics.densityDpi;
                 }
 
-                @Override // androidx.recyclerview.widget.LinearSmoothScroller
+                @Override
                 protected int calculateTimeForScrolling(int i) {
                     return Math.min(100, super.calculateTimeForScrolling(i));
                 }

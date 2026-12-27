@@ -2,9 +2,8 @@ package androidx.constraintlayout.core.widgets;
 
 import androidx.constraintlayout.core.LinearSystem;
 import androidx.constraintlayout.core.widgets.ConstraintAnchor;
-/* loaded from: classes2.dex */
 public class Placeholder extends VirtualLayout {
-    @Override // androidx.constraintlayout.core.widgets.VirtualLayout
+    @Override
     public void measure(int i, int i2, int i3, int i4) {
         int paddingLeft = getPaddingLeft() + getPaddingRight();
         int paddingTop = getPaddingTop() + getPaddingBottom();
@@ -34,7 +33,7 @@ public class Placeholder extends VirtualLayout {
         needsCallbackFromSolver(this.mWidgetsCount > 0);
     }
 
-    @Override // androidx.constraintlayout.core.widgets.ConstraintWidget
+    @Override
     public void addToSolver(LinearSystem linearSystem, boolean z) {
         super.addToSolver(linearSystem, z);
         if (this.mWidgetsCount > 0) {

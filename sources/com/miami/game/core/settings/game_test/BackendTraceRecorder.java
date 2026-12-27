@@ -7,7 +7,6 @@ import java.io.File;
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.text.SimpleDateFormat;
-import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
@@ -19,13 +18,9 @@ import kotlin.io.FilesKt;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.ranges.RangesKt;
-import kotlin.text.Regex;
-import kotlin.text.StringsKt;
 import org.json.JSONArray;
 import org.json.JSONObject;
-/* compiled from: BackendTraceRecorder.kt */
 @Metadata(d1 = {"\u0000:\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0007\u0018\u0000 \u00182\u00020\u0001:\u0003\u0016\u0017\u0018B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0012\u0010\b\u001a\u00020\t2\n\b\u0002\u0010\n\u001a\u0004\u0018\u00010\u000bJ\b\u0010\f\u001a\u0004\u0018\u00010\tJ\u0006\u0010\r\u001a\u00020\u000eJ&\u0010\u000f\u001a\u00020\u00102\u0006\u0010\u0011\u001a\u00020\u00122\u0006\u0010\u0013\u001a\u00020\u000b2\u0006\u0010\u0014\u001a\u00020\u00122\u0006\u0010\u0015\u001a\u00020\u000bR\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u0006\u001a\u0004\u0018\u00010\u0007X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\u0019"}, d2 = {"Lcom/miami/game/core/settings/game_test/BackendTraceRecorder;", "", "context", "Landroid/content/Context;", "<init>", "(Landroid/content/Context;)V", "activeSession", "Lcom/miami/game/core/settings/game_test/BackendTraceRecorder$TraceSession;", TtmlNode.START, "Ljava/io/File;", "traceName", "", "stop", "isActive", "", "record", "", "backendId", "", "backendName", "subId", "message", "TraceSession", "RecordedEvent", "Companion", "settings"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class BackendTraceRecorder {
     private static final Companion Companion = new Companion(null);
     private static final SimpleDateFormat DATE_FORMAT = new SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US);
@@ -38,38 +33,78 @@ public final class BackendTraceRecorder {
         this.context = context;
     }
 
-    public static /* synthetic */ File start$default(BackendTraceRecorder backendTraceRecorder, String str, int i, Object obj) {
+    public static File start$default(BackendTraceRecorder backendTraceRecorder, String str, int i, Object obj) {
         if ((i & 1) != 0) {
             str = null;
         }
         return backendTraceRecorder.start(str);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:12:0x002a, code lost:
-        if (r9 != null) goto L11;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final File start(String str) {
-        String str2;
-        String obj;
-        if (str != null && (obj = StringsKt.trim((CharSequence) str).toString()) != null) {
-            if (obj.length() <= 0) {
-                obj = null;
-            }
-            if (obj != null) {
-                str2 = new Regex("[^A-Za-z0-9._-]").replace(obj, "_");
-            }
-        }
-        str2 = "backend_trace";
-        String str3 = str2;
-        String format = DATE_FORMAT.format(new Date());
-        File file = new File(this.context.getFilesDir(), TRACE_DIR_NAME);
-        file.mkdirs();
-        File file2 = new File(file, format + "_" + str3 + ".json");
-        this.activeSession = new TraceSession(str3, file2, System.currentTimeMillis(), null, new ArrayList());
-        return file2;
+    public final java.io.File start(java.lang.String r9) {
+        /*
+            r8 = this;
+            java.lang.String r0 = "_"
+            if (r9 == 0) goto L2d
+            java.lang.CharSequence r9 = (java.lang.CharSequence) r9
+            java.lang.CharSequence r9 = kotlin.text.StringsKt.trim(r9)
+            java.lang.String r9 = r9.toString()
+            if (r9 == 0) goto L2d
+            r1 = r9
+            java.lang.CharSequence r1 = (java.lang.CharSequence) r1
+            int r1 = r1.length()
+            if (r1 <= 0) goto L1a
+            goto L1b
+        L1a:
+            r9 = 0
+        L1b:
+            if (r9 == 0) goto L2d
+            java.lang.CharSequence r9 = (java.lang.CharSequence) r9
+            kotlin.text.Regex r1 = new kotlin.text.Regex
+            java.lang.String r2 = "[^A-Za-z0-9._-]"
+            r1.<init>(r2)
+            java.lang.String r9 = r1.replace(r9, r0)
+            if (r9 == 0) goto L2d
+            goto L2f
+        L2d:
+            java.lang.String r9 = "backend_trace"
+        L2f:
+            r2 = r9
+            java.text.SimpleDateFormat r9 = com.miami.game.core.settings.game_test.BackendTraceRecorder.DATE_FORMAT
+            java.util.Date r1 = new java.util.Date
+            r1.<init>()
+            java.lang.String r9 = r9.format(r1)
+            java.io.File r1 = new java.io.File
+            android.content.Context r3 = r8.context
+            java.io.File r3 = r3.getFilesDir()
+            java.lang.String r4 = "game-tests/backend-traces"
+            r1.<init>(r3, r4)
+            r1.mkdirs()
+            java.io.File r3 = new java.io.File
+            java.lang.StringBuilder r4 = new java.lang.StringBuilder
+            r4.<init>()
+            java.lang.StringBuilder r9 = r4.append(r9)
+            java.lang.StringBuilder r9 = r9.append(r0)
+            java.lang.StringBuilder r9 = r9.append(r2)
+            java.lang.String r0 = ".json"
+            java.lang.StringBuilder r9 = r9.append(r0)
+            java.lang.String r9 = r9.toString()
+            r3.<init>(r1, r9)
+            com.miami.game.core.settings.game_test.BackendTraceRecorder$TraceSession r1 = new com.miami.game.core.settings.game_test.BackendTraceRecorder$TraceSession
+            long r4 = java.lang.System.currentTimeMillis()
+            java.util.ArrayList r9 = new java.util.ArrayList
+            r9.<init>()
+            r7 = r9
+            java.util.List r7 = (java.util.List) r7
+            r6 = 0
+            r1.<init>(r2, r3, r4, r6, r7)
+            r8.activeSession = r1
+            return r3
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.miami.game.core.settings.game_test.BackendTraceRecorder.start(java.lang.String):java.io.File");
     }
 
     public final File stop() {
@@ -112,18 +147,15 @@ public final class BackendTraceRecorder {
         traceSession.getEvents().add(new RecordedEvent(i, backendName, i2, message, RangesKt.coerceAtLeast(longValue, 0L)));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: BackendTraceRecorder.kt */
     @Metadata(d1 = {"\u0000:\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\u0002\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0002\b\u0017\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\b\u0082\b\u0018\u00002\u00020\u0001B7\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\b\u0010\b\u001a\u0004\u0018\u00010\u0007\u0012\f\u0010\t\u001a\b\u0012\u0004\u0012\u00020\u000b0\n¢\u0006\u0004\b\f\u0010\rJ\t\u0010\u001b\u001a\u00020\u0003HÆ\u0003J\t\u0010\u001c\u001a\u00020\u0005HÆ\u0003J\t\u0010\u001d\u001a\u00020\u0007HÆ\u0003J\u0010\u0010\u001e\u001a\u0004\u0018\u00010\u0007HÆ\u0003¢\u0006\u0002\u0010\u0015J\u000f\u0010\u001f\u001a\b\u0012\u0004\u0012\u00020\u000b0\nHÆ\u0003JH\u0010 \u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u00072\n\b\u0002\u0010\b\u001a\u0004\u0018\u00010\u00072\u000e\b\u0002\u0010\t\u001a\b\u0012\u0004\u0012\u00020\u000b0\nHÆ\u0001¢\u0006\u0002\u0010!J\u0014\u0010\"\u001a\u00020#2\b\u0010$\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010%\u001a\u00020&HÖ\u0081\u0004J\n\u0010'\u001a\u00020\u0003HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000fR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u0011R\u0011\u0010\u0006\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u0012\u0010\u0013R\u001e\u0010\b\u001a\u0004\u0018\u00010\u0007X\u0086\u000e¢\u0006\u0010\n\u0002\u0010\u0018\u001a\u0004\b\u0014\u0010\u0015\"\u0004\b\u0016\u0010\u0017R\u0017\u0010\t\u001a\b\u0012\u0004\u0012\u00020\u000b0\n¢\u0006\b\n\u0000\u001a\u0004\b\u0019\u0010\u001a¨\u0006("}, d2 = {"Lcom/miami/game/core/settings/game_test/BackendTraceRecorder$TraceSession;", "", "name", "", "outputFile", "Ljava/io/File;", "startedAtMs", "", "lastEventAtMs", NotificationStatsStore.KEY_EVENTS, "", "Lcom/miami/game/core/settings/game_test/BackendTraceRecorder$RecordedEvent;", "<init>", "(Ljava/lang/String;Ljava/io/File;JLjava/lang/Long;Ljava/util/List;)V", "getName", "()Ljava/lang/String;", "getOutputFile", "()Ljava/io/File;", "getStartedAtMs", "()J", "getLastEventAtMs", "()Ljava/lang/Long;", "setLastEventAtMs", "(Ljava/lang/Long;)V", "Ljava/lang/Long;", "getEvents", "()Ljava/util/List;", "component1", "component2", "component3", "component4", "component5", "copy", "(Ljava/lang/String;Ljava/io/File;JLjava/lang/Long;Ljava/util/List;)Lcom/miami/game/core/settings/game_test/BackendTraceRecorder$TraceSession;", "equals", "", "other", "hashCode", "", "toString", "settings"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes5.dex */
-    public static final class TraceSession {
+    private static final class TraceSession {
         private final List<RecordedEvent> events;
         private Long lastEventAtMs;
         private final String name;
         private final File outputFile;
         private final long startedAtMs;
 
-        public static /* synthetic */ TraceSession copy$default(TraceSession traceSession, String str, File file, long j, Long l, List list, int i, Object obj) {
+        public static TraceSession copy$default(TraceSession traceSession, String str, File file, long j, Long l, List list, int i, Object obj) {
             if ((i & 1) != 0) {
                 str = traceSession.name;
             }
@@ -232,18 +264,15 @@ public final class BackendTraceRecorder {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: BackendTraceRecorder.kt */
     @Metadata(d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0010\t\n\u0002\b\u0012\n\u0002\u0010\u000b\n\u0002\b\u0004\b\u0082\b\u0018\u00002\u00020\u0001B/\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0003\u0012\u0006\u0010\u0007\u001a\u00020\u0005\u0012\u0006\u0010\b\u001a\u00020\t¢\u0006\u0004\b\n\u0010\u000bJ\u0006\u0010\u0014\u001a\u00020\u0001J\t\u0010\u0015\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0016\u001a\u00020\u0005HÆ\u0003J\t\u0010\u0017\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0018\u001a\u00020\u0005HÆ\u0003J\t\u0010\u0019\u001a\u00020\tHÆ\u0003J;\u0010\u001a\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u00032\b\b\u0002\u0010\u0007\u001a\u00020\u00052\b\b\u0002\u0010\b\u001a\u00020\tHÆ\u0001J\u0014\u0010\u001b\u001a\u00020\u001c2\b\u0010\u001d\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010\u001e\u001a\u00020\u0003HÖ\u0081\u0004J\n\u0010\u001f\u001a\u00020\u0005HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000fR\u0011\u0010\u0006\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\rR\u0011\u0010\u0007\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u000fR\u0011\u0010\b\u001a\u00020\t¢\u0006\b\n\u0000\u001a\u0004\b\u0012\u0010\u0013¨\u0006 "}, d2 = {"Lcom/miami/game/core/settings/game_test/BackendTraceRecorder$RecordedEvent;", "", "backendId", "", "backendName", "", "subId", "message", "delayMs", "", "<init>", "(ILjava/lang/String;ILjava/lang/String;J)V", "getBackendId", "()I", "getBackendName", "()Ljava/lang/String;", "getSubId", "getMessage", "getDelayMs", "()J", "toJsonMessage", "component1", "component2", "component3", "component4", "component5", "copy", "equals", "", "other", "hashCode", "toString", "settings"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes5.dex */
-    public static final class RecordedEvent {
+    private static final class RecordedEvent {
         private final int backendId;
         private final String backendName;
         private final long delayMs;
         private final String message;
         private final int subId;
 
-        public static /* synthetic */ RecordedEvent copy$default(RecordedEvent recordedEvent, int i, String str, int i2, String str2, long j, int i3, Object obj) {
+        public static RecordedEvent copy$default(RecordedEvent recordedEvent, int i, String str, int i2, String str2, long j, int i3, Object obj) {
             if ((i3 & 1) != 0) {
                 i = recordedEvent.backendId;
             }
@@ -343,36 +372,34 @@ public final class BackendTraceRecorder {
         }
 
         public final Object toJsonMessage() {
-            Object m9974constructorimpl;
-            Object m9974constructorimpl2;
+            Object m9975constructorimpl;
+            Object m9975constructorimpl2;
             try {
                 Result.Companion companion = Result.Companion;
                 RecordedEvent recordedEvent = this;
-                m9974constructorimpl = Result.m9974constructorimpl(new JSONObject(this.message));
+                m9975constructorimpl = Result.m9975constructorimpl(new JSONObject(this.message));
             } catch (Throwable th) {
                 Result.Companion companion2 = Result.Companion;
-                m9974constructorimpl = Result.m9974constructorimpl(ResultKt.createFailure(th));
+                m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
             }
-            if (Result.m9977exceptionOrNullimpl(m9974constructorimpl) == null) {
-                return m9974constructorimpl;
+            if (Result.m9978exceptionOrNullimpl(m9975constructorimpl) == null) {
+                return m9975constructorimpl;
             }
             try {
                 Result.Companion companion3 = Result.Companion;
                 RecordedEvent recordedEvent2 = this;
-                m9974constructorimpl2 = Result.m9974constructorimpl(new JSONArray(this.message));
+                m9975constructorimpl2 = Result.m9975constructorimpl(new JSONArray(this.message));
             } catch (Throwable th2) {
                 Result.Companion companion4 = Result.Companion;
-                m9974constructorimpl2 = Result.m9974constructorimpl(ResultKt.createFailure(th2));
+                m9975constructorimpl2 = Result.m9975constructorimpl(ResultKt.createFailure(th2));
             }
-            return Result.m9977exceptionOrNullimpl(m9974constructorimpl2) == null ? m9974constructorimpl2 : this.message;
+            return Result.m9978exceptionOrNullimpl(m9975constructorimpl2) == null ? m9975constructorimpl2 : this.message;
         }
     }
 
-    /* compiled from: BackendTraceRecorder.kt */
     @Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0082\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\b"}, d2 = {"Lcom/miami/game/core/settings/game_test/BackendTraceRecorder$Companion;", "", "<init>", "()V", "TRACE_DIR_NAME", "", "DATE_FORMAT", "Ljava/text/SimpleDateFormat;", "settings"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     private static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

@@ -21,7 +21,6 @@ import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableFlattenIterable<T, R> extends AbstractFlowableWithUpstream<T, R> {
     final Function<? super T, ? extends Iterable<? extends R>> mapper;
     final int prefetch;
@@ -32,7 +31,7 @@ public final class FlowableFlattenIterable<T, R> extends AbstractFlowableWithUps
         this.prefetch = i;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     public void subscribeActual(Subscriber<? super R> subscriber) {
         if (this.source instanceof Callable) {
             try {
@@ -58,7 +57,6 @@ public final class FlowableFlattenIterable<T, R> extends AbstractFlowableWithUps
         this.source.subscribe((FlowableSubscriber) new FlattenIterableSubscriber(subscriber, this.mapper, this.prefetch));
     }
 
-    /* loaded from: classes5.dex */
     static final class FlattenIterableSubscriber<T, R> extends BasicIntQueueSubscription<R> implements FlowableSubscriber<T> {
         private static final long serialVersionUID = -3096000382929934955L;
         volatile boolean cancelled;
@@ -82,7 +80,7 @@ public final class FlowableFlattenIterable<T, R> extends AbstractFlowableWithUps
             this.limit = i - (i >> 2);
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
@@ -109,7 +107,7 @@ public final class FlowableFlattenIterable<T, R> extends AbstractFlowableWithUps
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             if (this.done) {
                 return;
@@ -121,7 +119,7 @@ public final class FlowableFlattenIterable<T, R> extends AbstractFlowableWithUps
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             if (!this.done && ExceptionHelper.addThrowable(this.error, th)) {
                 this.done = true;
@@ -131,7 +129,7 @@ public final class FlowableFlattenIterable<T, R> extends AbstractFlowableWithUps
             RxJavaPlugins.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;
@@ -140,7 +138,7 @@ public final class FlowableFlattenIterable<T, R> extends AbstractFlowableWithUps
             drain();
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             if (SubscriptionHelper.validate(j)) {
                 BackpressureHelper.add(this.requested, j);
@@ -148,7 +146,7 @@ public final class FlowableFlattenIterable<T, R> extends AbstractFlowableWithUps
             }
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             if (this.cancelled) {
                 return;
@@ -160,113 +158,16 @@ public final class FlowableFlattenIterable<T, R> extends AbstractFlowableWithUps
             }
         }
 
-        /* JADX WARN: Code restructure failed: missing block: B:68:0x0123, code lost:
-            if (r6 == null) goto L57;
-         */
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
         void drain() {
-            if (getAndIncrement() != 0) {
-                return;
-            }
-            Subscriber<?> subscriber = this.downstream;
-            SimpleQueue<T> simpleQueue = this.queue;
-            boolean z = true;
-            boolean z2 = this.fusionMode != 1;
-            Iterator<? extends R> it = this.current;
-            int i = 1;
-            while (true) {
-                if (it == null) {
-                    boolean z3 = this.done;
-                    try {
-                        T poll = simpleQueue.poll();
-                        if (checkTerminated(z3, poll == null ? z : false, subscriber, simpleQueue)) {
-                            return;
-                        }
-                        if (poll != null) {
-                            try {
-                                it = this.mapper.apply(poll).iterator();
-                                if (!it.hasNext()) {
-                                    consumedOne(z2);
-                                    it = null;
-                                } else {
-                                    this.current = it;
-                                }
-                            } catch (Throwable th) {
-                                Exceptions.throwIfFatal(th);
-                                this.upstream.cancel();
-                                ExceptionHelper.addThrowable(this.error, th);
-                                subscriber.onError(ExceptionHelper.terminate(this.error));
-                                return;
-                            }
-                        }
-                    } catch (Throwable th2) {
-                        Exceptions.throwIfFatal(th2);
-                        this.upstream.cancel();
-                        ExceptionHelper.addThrowable(this.error, th2);
-                        Throwable terminate = ExceptionHelper.terminate(this.error);
-                        this.current = null;
-                        simpleQueue.clear();
-                        subscriber.onError(terminate);
-                        return;
-                    }
-                }
-                if (it != null) {
-                    long j = this.requested.get();
-                    long j2 = 0;
-                    while (true) {
-                        if (j2 == j) {
-                            break;
-                        } else if (checkTerminated(this.done, false, subscriber, simpleQueue)) {
-                            return;
-                        } else {
-                            try {
-                                subscriber.onNext((Object) ObjectHelper.requireNonNull(it.next(), "The iterator returned a null value"));
-                                if (checkTerminated(this.done, false, subscriber, simpleQueue)) {
-                                    return;
-                                }
-                                j2++;
-                                try {
-                                    if (!it.hasNext()) {
-                                        consumedOne(z2);
-                                        this.current = null;
-                                        it = null;
-                                        break;
-                                    }
-                                } catch (Throwable th3) {
-                                    Exceptions.throwIfFatal(th3);
-                                    this.current = null;
-                                    this.upstream.cancel();
-                                    ExceptionHelper.addThrowable(this.error, th3);
-                                    subscriber.onError(ExceptionHelper.terminate(this.error));
-                                    return;
-                                }
-                            } catch (Throwable th4) {
-                                Exceptions.throwIfFatal(th4);
-                                this.current = null;
-                                this.upstream.cancel();
-                                ExceptionHelper.addThrowable(this.error, th4);
-                                subscriber.onError(ExceptionHelper.terminate(this.error));
-                                return;
-                            }
-                        }
-                    }
-                    if (j2 == j) {
-                        if (checkTerminated(this.done, simpleQueue.isEmpty() && it == null, subscriber, simpleQueue)) {
-                            return;
-                        }
-                    }
-                    if (j2 != 0 && j != Long.MAX_VALUE) {
-                        this.requested.addAndGet(-j2);
-                    }
-                }
-                i = addAndGet(-i);
-                if (i == 0) {
-                    return;
-                }
-                z = true;
-            }
+            /*
+                Method dump skipped, instructions count: 305
+                To view this dump add '--comments-level debug' option
+            */
+            throw new UnsupportedOperationException("Method not decompiled: io.reactivex.internal.operators.flowable.FlowableFlattenIterable.FlattenIterableSubscriber.drain():void");
         }
 
         void consumedOne(boolean z) {
@@ -304,18 +205,18 @@ public final class FlowableFlattenIterable<T, R> extends AbstractFlowableWithUps
             }
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public void clear() {
             this.current = null;
             this.queue.clear();
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public boolean isEmpty() {
             return this.current == null && this.queue.isEmpty();
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public R poll() throws Exception {
             Iterator<? extends R> it = this.current;
             while (true) {
@@ -342,7 +243,7 @@ public final class FlowableFlattenIterable<T, R> extends AbstractFlowableWithUps
             return r;
         }
 
-        @Override // io.reactivex.internal.fuseable.QueueFuseable
+        @Override
         public int requestFusion(int i) {
             return ((i & 1) == 0 || this.fusionMode != 1) ? 0 : 1;
         }

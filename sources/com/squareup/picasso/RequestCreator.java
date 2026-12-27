@@ -13,7 +13,6 @@ import com.squareup.picasso.Request;
 import java.io.IOException;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
-/* loaded from: classes5.dex */
 public class RequestCreator {
     private static final AtomicInteger nextId = new AtomicInteger();
     private final Request.Builder data;
@@ -29,8 +28,7 @@ public class RequestCreator {
     private boolean setPlaceholder;
     private Object tag;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public RequestCreator(Picasso picasso, Uri uri, int i) {
+    RequestCreator(Picasso picasso, Uri uri, int i) {
         this.setPlaceholder = true;
         if (picasso.shutdown) {
             throw new IllegalStateException("Picasso instance already shut down. Cannot submit new requests.");
@@ -119,20 +117,17 @@ public class RequestCreator {
         return this;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public RequestCreator unfit() {
+    RequestCreator unfit() {
         this.deferred = false;
         return this;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public RequestCreator clearTag() {
+    RequestCreator clearTag() {
         this.tag = null;
         return this;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Object getTag() {
+    Object getTag() {
         return this.tag;
     }
 

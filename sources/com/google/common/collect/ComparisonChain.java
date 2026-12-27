@@ -2,50 +2,49 @@ package com.google.common.collect;
 
 import java.util.Comparator;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public abstract class ComparisonChain {
-    private static final ComparisonChain ACTIVE = new ComparisonChain() { // from class: com.google.common.collect.ComparisonChain.1
-        @Override // com.google.common.collect.ComparisonChain
+    private static final ComparisonChain ACTIVE = new ComparisonChain() {
+        @Override
         public int result() {
             return 0;
         }
 
-        @Override // com.google.common.collect.ComparisonChain
+        @Override
         public ComparisonChain compare(Comparable<?> left, Comparable<?> right) {
             return classify(left.compareTo(right));
         }
 
-        @Override // com.google.common.collect.ComparisonChain
+        @Override
         public <T> ComparisonChain compare(@ParametricNullness T left, @ParametricNullness T right, Comparator<T> comparator) {
             return classify(comparator.compare(left, right));
         }
 
-        @Override // com.google.common.collect.ComparisonChain
+        @Override
         public ComparisonChain compare(int left, int right) {
             return classify(Integer.compare(left, right));
         }
 
-        @Override // com.google.common.collect.ComparisonChain
+        @Override
         public ComparisonChain compare(long left, long right) {
             return classify(Long.compare(left, right));
         }
 
-        @Override // com.google.common.collect.ComparisonChain
+        @Override
         public ComparisonChain compare(float left, float right) {
             return classify(Float.compare(left, right));
         }
 
-        @Override // com.google.common.collect.ComparisonChain
+        @Override
         public ComparisonChain compare(double left, double right) {
             return classify(Double.compare(left, right));
         }
 
-        @Override // com.google.common.collect.ComparisonChain
+        @Override
         public ComparisonChain compareTrueFirst(boolean left, boolean right) {
             return classify(Boolean.compare(right, left));
         }
 
-        @Override // com.google.common.collect.ComparisonChain
+        @Override
         public ComparisonChain compareFalseFirst(boolean left, boolean right) {
             return classify(Boolean.compare(left, right));
         }
@@ -85,46 +84,45 @@ public abstract class ComparisonChain {
         return ACTIVE;
     }
 
-    /* loaded from: classes4.dex */
     private static final class InactiveComparisonChain extends ComparisonChain {
         final int result;
 
-        @Override // com.google.common.collect.ComparisonChain
+        @Override
         public ComparisonChain compare(double left, double right) {
             return this;
         }
 
-        @Override // com.google.common.collect.ComparisonChain
+        @Override
         public ComparisonChain compare(float left, float right) {
             return this;
         }
 
-        @Override // com.google.common.collect.ComparisonChain
+        @Override
         public ComparisonChain compare(int left, int right) {
             return this;
         }
 
-        @Override // com.google.common.collect.ComparisonChain
+        @Override
         public ComparisonChain compare(long left, long right) {
             return this;
         }
 
-        @Override // com.google.common.collect.ComparisonChain
+        @Override
         public ComparisonChain compare(Comparable<?> left, Comparable<?> right) {
             return this;
         }
 
-        @Override // com.google.common.collect.ComparisonChain
+        @Override
         public <T> ComparisonChain compare(@ParametricNullness T left, @ParametricNullness T right, Comparator<T> comparator) {
             return this;
         }
 
-        @Override // com.google.common.collect.ComparisonChain
+        @Override
         public ComparisonChain compareFalseFirst(boolean left, boolean right) {
             return this;
         }
 
-        @Override // com.google.common.collect.ComparisonChain
+        @Override
         public ComparisonChain compareTrueFirst(boolean left, boolean right) {
             return this;
         }
@@ -134,7 +132,7 @@ public abstract class ComparisonChain {
             this.result = result;
         }
 
-        @Override // com.google.common.collect.ComparisonChain
+        @Override
         public int result() {
             return this.result;
         }

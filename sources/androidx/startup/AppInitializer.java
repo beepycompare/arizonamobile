@@ -10,7 +10,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-/* loaded from: classes3.dex */
 public final class AppInitializer {
     private static final String SECTION_NAME = "Startup";
     private static volatile AppInitializer sInstance;
@@ -91,8 +90,7 @@ public final class AppInitializer {
         return t;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void discoverAndInitialize(Class<? extends InitializationProvider> cls) {
+    void discoverAndInitialize(Class<? extends InitializationProvider> cls) {
         try {
             try {
                 Trace.beginSection(SECTION_NAME);
@@ -105,7 +103,6 @@ public final class AppInitializer {
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     void discoverAndInitialize(Bundle bundle) {
         String string = this.mContext.getString(R.string.androidx_startup);
         if (bundle != null) {

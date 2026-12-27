@@ -6,14 +6,12 @@ import com.google.firebase.analytics.connector.AnalyticsConnector;
 import com.google.firebase.inject.Provider;
 import java.util.HashMap;
 import java.util.Map;
-/* loaded from: classes3.dex */
 public class AbtComponent {
     private final Map<String, FirebaseABTesting> abtOriginInstances = new HashMap();
     private final Provider<AnalyticsConnector> analyticsConnector;
     private final Context appContext;
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public AbtComponent(Context context, Provider<AnalyticsConnector> provider) {
+    protected AbtComponent(Context context, Provider<AnalyticsConnector> provider) {
         this.appContext = context;
         this.analyticsConnector = provider;
     }

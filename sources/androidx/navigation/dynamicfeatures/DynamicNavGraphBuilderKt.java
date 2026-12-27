@@ -16,11 +16,9 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.Reflection;
 import kotlin.reflect.KClass;
 import kotlin.reflect.KType;
-/* compiled from: DynamicNavGraphBuilder.kt */
 @Metadata(d1 = {"\u0000H\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010$\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\u001a=\u0010\u0000\u001a\u00020\u0001*\u00020\u00022\b\b\u0003\u0010\u0003\u001a\u00020\u00042\b\b\u0001\u0010\u0005\u001a\u00020\u00042\u0017\u0010\u0006\u001a\u0013\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020\t0\u0007¢\u0006\u0002\b\nH\u0087\bø\u0001\u0000\u001a=\u0010\u0000\u001a\u00020\t*\u00020\b2\b\b\u0001\u0010\u0003\u001a\u00020\u00042\b\b\u0001\u0010\u0005\u001a\u00020\u00042\u0017\u0010\u0006\u001a\u0013\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020\t0\u0007¢\u0006\u0002\b\nH\u0087\bø\u0001\u0000\u001a=\u0010\u0000\u001a\u00020\u0001*\u00020\u00022\u0006\u0010\u0005\u001a\u00020\u000b2\n\b\u0002\u0010\f\u001a\u0004\u0018\u00010\u000b2\u0017\u0010\u0006\u001a\u0013\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020\t0\u0007¢\u0006\u0002\b\nH\u0086\bø\u0001\u0000\u001a9\u0010\u0000\u001a\u00020\t*\u00020\b2\u0006\u0010\u0005\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\u000b2\u0017\u0010\u0006\u001a\u0013\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020\t0\u0007¢\u0006\u0002\b\nH\u0086\bø\u0001\u0000\u001ad\u0010\u0000\u001a\u00020\u0001*\u00020\u00022\n\u0010\u0005\u001a\u0006\u0012\u0002\b\u00030\r2\u000e\b\u0002\u0010\f\u001a\b\u0012\u0002\b\u0003\u0018\u00010\r2\u001d\b\u0002\u0010\u000e\u001a\u0017\u0012\u0004\u0012\u00020\u0010\u0012\r\u0012\u000b\u0012\u0002\b\u00030\u0011¢\u0006\u0002\b\u00120\u000f2\u0017\u0010\u0006\u001a\u0013\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020\t0\u0007¢\u0006\u0002\b\nH\u0086\bø\u0001\u0000\u001a`\u0010\u0000\u001a\u00020\u0001*\u00020\u00022\u0006\u0010\u0005\u001a\u00020\u00132\u000e\b\u0002\u0010\f\u001a\b\u0012\u0002\b\u0003\u0018\u00010\r2\u001d\b\u0002\u0010\u000e\u001a\u0017\u0012\u0004\u0012\u00020\u0010\u0012\r\u0012\u000b\u0012\u0002\b\u00030\u0011¢\u0006\u0002\b\u00120\u000f2\u0017\u0010\u0006\u001a\u0013\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020\t0\u0007¢\u0006\u0002\b\nH\u0086\bø\u0001\u0000\u001a`\u0010\u0000\u001a\u00020\t\"\n\b\u0000\u0010\u0014\u0018\u0001*\u00020\u0013*\u00020\b2\n\u0010\u0005\u001a\u0006\u0012\u0002\b\u00030\r2\u001d\b\u0002\u0010\u000e\u001a\u0017\u0012\u0004\u0012\u00020\u0010\u0012\r\u0012\u000b\u0012\u0002\b\u00030\u0011¢\u0006\u0002\b\u00120\u000f2\u0017\u0010\u0006\u001a\u0013\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020\t0\u0007¢\u0006\u0002\b\nH\u0086\bø\u0001\u0000\u001a\\\u0010\u0000\u001a\u00020\t\"\n\b\u0000\u0010\u0014\u0018\u0001*\u00020\u0013*\u00020\b2\u0006\u0010\u0005\u001a\u00020\u00132\u001d\b\u0002\u0010\u000e\u001a\u0017\u0012\u0004\u0012\u00020\u0010\u0012\r\u0012\u000b\u0012\u0002\b\u00030\u0011¢\u0006\u0002\b\u00120\u000f2\u0017\u0010\u0006\u001a\u0013\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020\t0\u0007¢\u0006\u0002\b\nH\u0086\bø\u0001\u0000\u0082\u0002\u0007\n\u0005\b\u009920\u0001¨\u0006\u0015"}, d2 = {"navigation", "Landroidx/navigation/NavGraph;", "Landroidx/navigation/NavigatorProvider;", TtmlNode.ATTR_ID, "", "startDestination", "builder", "Lkotlin/Function1;", "Landroidx/navigation/dynamicfeatures/DynamicNavGraphBuilder;", "", "Lkotlin/ExtensionFunctionType;", "", "route", "Lkotlin/reflect/KClass;", "typeMap", "", "Lkotlin/reflect/KType;", "Landroidx/navigation/NavType;", "Lkotlin/jvm/JvmSuppressWildcards;", "", ExifInterface.GPS_DIRECTION_TRUE, "navigation-dynamic-features-runtime_release"}, k = 2, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class DynamicNavGraphBuilderKt {
-    public static /* synthetic */ NavGraph navigation$default(NavigatorProvider navigatorProvider, int i, int i2, Function1 builder, int i3, Object obj) {
+    public static NavGraph navigation$default(NavigatorProvider navigatorProvider, int i, int i2, Function1 builder, int i3, Object obj) {
         if ((i3 & 1) != 0) {
             i = 0;
         }
@@ -49,7 +47,7 @@ public final class DynamicNavGraphBuilderKt {
         dynamicNavGraphBuilder.destination(dynamicNavGraphBuilder2);
     }
 
-    public static /* synthetic */ NavGraph navigation$default(NavigatorProvider navigatorProvider, String startDestination, String str, Function1 builder, int i, Object obj) {
+    public static NavGraph navigation$default(NavigatorProvider navigatorProvider, String startDestination, String str, Function1 builder, int i, Object obj) {
         if ((i & 2) != 0) {
             str = null;
         }
@@ -80,7 +78,7 @@ public final class DynamicNavGraphBuilderKt {
         dynamicNavGraphBuilder.destination(dynamicNavGraphBuilder2);
     }
 
-    public static /* synthetic */ NavGraph navigation$default(NavigatorProvider navigatorProvider, KClass startDestination, KClass kClass, Map typeMap, Function1 builder, int i, Object obj) {
+    public static NavGraph navigation$default(NavigatorProvider navigatorProvider, KClass startDestination, KClass kClass, Map typeMap, Function1 builder, int i, Object obj) {
         if ((i & 2) != 0) {
             kClass = null;
         }
@@ -106,7 +104,7 @@ public final class DynamicNavGraphBuilderKt {
         return dynamicNavGraphBuilder.build();
     }
 
-    public static /* synthetic */ NavGraph navigation$default(NavigatorProvider navigatorProvider, Object startDestination, KClass kClass, Map typeMap, Function1 builder, int i, Object obj) {
+    public static NavGraph navigation$default(NavigatorProvider navigatorProvider, Object startDestination, KClass kClass, Map typeMap, Function1 builder, int i, Object obj) {
         if ((i & 2) != 0) {
             kClass = null;
         }
@@ -132,7 +130,7 @@ public final class DynamicNavGraphBuilderKt {
         return dynamicNavGraphBuilder.build();
     }
 
-    public static /* synthetic */ void navigation$default(DynamicNavGraphBuilder dynamicNavGraphBuilder, KClass startDestination, Map typeMap, Function1 builder, int i, Object obj) {
+    public static void navigation$default(DynamicNavGraphBuilder dynamicNavGraphBuilder, KClass startDestination, Map typeMap, Function1 builder, int i, Object obj) {
         if ((i & 2) != 0) {
             typeMap = MapsKt.emptyMap();
         }
@@ -147,7 +145,7 @@ public final class DynamicNavGraphBuilderKt {
         dynamicNavGraphBuilder.destination(dynamicNavGraphBuilder2);
     }
 
-    public static final /* synthetic */ <T> void navigation(DynamicNavGraphBuilder dynamicNavGraphBuilder, KClass<?> startDestination, Map<KType, NavType<?>> typeMap, Function1<? super DynamicNavGraphBuilder, Unit> builder) {
+    public static final <T> void navigation(DynamicNavGraphBuilder dynamicNavGraphBuilder, KClass<?> startDestination, Map<KType, NavType<?>> typeMap, Function1<? super DynamicNavGraphBuilder, Unit> builder) {
         Intrinsics.checkNotNullParameter(dynamicNavGraphBuilder, "<this>");
         Intrinsics.checkNotNullParameter(startDestination, "startDestination");
         Intrinsics.checkNotNullParameter(typeMap, "typeMap");
@@ -159,7 +157,7 @@ public final class DynamicNavGraphBuilderKt {
         dynamicNavGraphBuilder.destination(dynamicNavGraphBuilder2);
     }
 
-    public static /* synthetic */ void navigation$default(DynamicNavGraphBuilder dynamicNavGraphBuilder, Object startDestination, Map typeMap, Function1 builder, int i, Object obj) {
+    public static void navigation$default(DynamicNavGraphBuilder dynamicNavGraphBuilder, Object startDestination, Map typeMap, Function1 builder, int i, Object obj) {
         if ((i & 2) != 0) {
             typeMap = MapsKt.emptyMap();
         }
@@ -174,7 +172,7 @@ public final class DynamicNavGraphBuilderKt {
         dynamicNavGraphBuilder.destination(dynamicNavGraphBuilder2);
     }
 
-    public static final /* synthetic */ <T> void navigation(DynamicNavGraphBuilder dynamicNavGraphBuilder, Object startDestination, Map<KType, NavType<?>> typeMap, Function1<? super DynamicNavGraphBuilder, Unit> builder) {
+    public static final <T> void navigation(DynamicNavGraphBuilder dynamicNavGraphBuilder, Object startDestination, Map<KType, NavType<?>> typeMap, Function1<? super DynamicNavGraphBuilder, Unit> builder) {
         Intrinsics.checkNotNullParameter(dynamicNavGraphBuilder, "<this>");
         Intrinsics.checkNotNullParameter(startDestination, "startDestination");
         Intrinsics.checkNotNullParameter(typeMap, "typeMap");

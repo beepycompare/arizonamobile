@@ -28,9 +28,7 @@ import ru.mrlargha.commonui.utils.ui.CustomCardView;
 import ru.mrlargha.feature.arizona.item.rating.R;
 import ru.mrlargha.feature.arizona.item.rating.databinding.RatingItemBinding;
 import ru.mrlargha.ui.kit.FlagsKt;
-/* compiled from: ItemsAdapter.kt */
 @Metadata(d1 = {"\u0000P\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0010!\n\u0002\b\u0003\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\r\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001B/\u0012\u0012\u0010\u0003\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u00060\u0004\u0012\u0012\u0010\u0007\u001a\u000e\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020\u00060\u0004¢\u0006\u0004\b\t\u0010\nJ\u0018\u0010 \u001a\u00020\u00022\u0006\u0010!\u001a\u00020\"2\u0006\u0010#\u001a\u00020\bH\u0016J\u0018\u0010$\u001a\u00020\u00062\u0006\u0010%\u001a\u00020\u00022\u0006\u0010&\u001a\u00020\bH\u0016J\b\u0010'\u001a\u00020\bH\u0016J\u0014\u0010(\u001a\u00020\u00062\f\u0010)\u001a\b\u0012\u0004\u0012\u00020\u00050\u0014J\u000e\u0010*\u001a\u00020\u00062\u0006\u0010\r\u001a\u00020\fJ\u0014\u0010+\u001a\u00020\u00062\f\u0010,\u001a\b\u0012\u0004\u0012\u00020\u00150\u0014J\u0014\u0010-\u001a\u00020\u00062\f\u0010,\u001a\b\u0012\u0004\u0012\u00020\u001d0\u0014J\u0006\u0010.\u001a\u00020\u0006R\u001a\u0010\u0003\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u00060\u0004X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\u0007\u001a\u000e\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020\u00060\u0004X\u0082\u0004¢\u0006\u0002\n\u0000R\u001e\u0010\r\u001a\u00020\f2\u0006\u0010\u000b\u001a\u00020\f@BX\u0086\u000e¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0017\u0010\u000f\u001a\b\u0012\u0004\u0012\u00020\u00050\u0010¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0012R \u0010\u0013\u001a\b\u0012\u0004\u0012\u00020\u00150\u0014X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0016\u0010\u0012\"\u0004\b\u0017\u0010\u0018R \u0010\u0019\u001a\b\u0012\u0004\u0012\u00020\u00050\u0014X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u001a\u0010\u0012\"\u0004\b\u001b\u0010\u0018R\u0014\u0010\u001c\u001a\b\u0012\u0004\u0012\u00020\u001d0\u0014X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001e\u001a\u00020\fX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001f\u001a\u00020\bX\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006/"}, d2 = {"Lru/mrlargha/arizona/rating/ItemsAdapter;", "Landroidx/recyclerview/widget/RecyclerView$Adapter;", "Lru/mrlargha/arizona/rating/MembersViewHolder;", "onClick", "Lkotlin/Function1;", "Lru/mrlargha/arizona/rating/RatingItem;", "", "onScrollFinish", "", "<init>", "(Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)V", "value", "", "isCars", "()Z", "itemsList", "", "getItemsList", "()Ljava/util/List;", "bonusType", "", "Lru/mrlargha/arizona/rating/BonusType;", "getBonusType", "setBonusType", "(Ljava/util/List;)V", "apiData", "getApiData", "setApiData", "qualityTypeList", "Lru/mrlargha/arizona/rating/QualityType;", "isRequestSend", "page", "onCreateViewHolder", "parent", "Landroid/view/ViewGroup;", "viewType", "onBindViewHolder", "holder", "position", "getItemCount", "addAllItems", "items", "setType", "addBonus", "data", "addQuality", "clearList", "item-rating"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class ItemsAdapter extends RecyclerView.Adapter<MembersViewHolder> {
     private List<RatingItem> apiData;
     private List<BonusType> bonusType;
@@ -42,7 +40,6 @@ public final class ItemsAdapter extends RecyclerView.Adapter<MembersViewHolder> 
     private int page;
     private List<QualityType> qualityTypeList;
 
-    /* JADX WARN: Multi-variable type inference failed */
     public ItemsAdapter(Function1<? super RatingItem, Unit> onClick, Function1<? super Integer, Unit> onScrollFinish) {
         Intrinsics.checkNotNullParameter(onClick, "onClick");
         Intrinsics.checkNotNullParameter(onScrollFinish, "onScrollFinish");
@@ -81,7 +78,7 @@ public final class ItemsAdapter extends RecyclerView.Adapter<MembersViewHolder> 
         this.apiData = list;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public MembersViewHolder onCreateViewHolder(ViewGroup parent, int i) {
         Intrinsics.checkNotNullParameter(parent, "parent");
         View inflate = LayoutInflater.from(parent.getContext()).inflate(R.layout.rating_item, parent, false);
@@ -89,7 +86,7 @@ public final class ItemsAdapter extends RecyclerView.Adapter<MembersViewHolder> 
         return new MembersViewHolder(inflate);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public void onBindViewHolder(MembersViewHolder holder, int i) {
         Object obj;
         Intrinsics.checkNotNullParameter(holder, "holder");
@@ -132,8 +129,8 @@ public final class ItemsAdapter extends RecyclerView.Adapter<MembersViewHolder> 
                 }
             }
         }
-        binding.getRoot().setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.arizona.rating.ItemsAdapter$$ExternalSyntheticLambda0
-            @Override // android.view.View.OnClickListener
+        binding.getRoot().setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 ItemsAdapter.onBindViewHolder$lambda$1$1(ItemsAdapter.this, ratingItem, view);
             }
@@ -169,8 +166,8 @@ public final class ItemsAdapter extends RecyclerView.Adapter<MembersViewHolder> 
                 ImageView image4 = binding.image;
                 Intrinsics.checkNotNullExpressionValue(image4, "image");
                 UtilsKt.setImage(image4, iconFromArchive$default2);
-                Palette.from(iconFromArchive$default2).generate(new Palette.PaletteAsyncListener() { // from class: ru.mrlargha.arizona.rating.ItemsAdapter$$ExternalSyntheticLambda1
-                    @Override // androidx.palette.graphics.Palette.PaletteAsyncListener
+                Palette.from(iconFromArchive$default2).generate(new Palette.PaletteAsyncListener() {
+                    @Override
                     public final void onGenerated(Palette palette) {
                         ItemsAdapter.onBindViewHolder$lambda$1$3$0(RatingItemBinding.this, palette);
                     }
@@ -189,12 +186,10 @@ public final class ItemsAdapter extends RecyclerView.Adapter<MembersViewHolder> 
         this.onScrollFinish.invoke(Integer.valueOf(i2));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void onBindViewHolder$lambda$1$1(ItemsAdapter itemsAdapter, RatingItem ratingItem, View view) {
         itemsAdapter.onClick.invoke(ratingItem);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void onBindViewHolder$lambda$1$3$0(RatingItemBinding ratingItemBinding, Palette palette) {
         int dominantColor = palette != null ? palette.getDominantColor(0) : 0;
         CustomCardView cardBg = ratingItemBinding.cardBg;
@@ -202,7 +197,7 @@ public final class ItemsAdapter extends RecyclerView.Adapter<MembersViewHolder> 
         CustomCardView.setBackground$default(cardBg, dominantColor, 0, null, null, 12, null);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public int getItemCount() {
         return this.itemsList.size();
     }

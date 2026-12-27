@@ -1,11 +1,10 @@
 package retrofit2;
 
 import java.lang.annotation.Annotation;
-/* loaded from: classes6.dex */
 final class SkipCallbackExecutorImpl implements SkipCallbackExecutor {
     private static final SkipCallbackExecutor INSTANCE = new SkipCallbackExecutorImpl();
 
-    @Override // java.lang.annotation.Annotation
+    @Override
     public int hashCode() {
         return 0;
     }
@@ -13,8 +12,7 @@ final class SkipCallbackExecutorImpl implements SkipCallbackExecutor {
     SkipCallbackExecutorImpl() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static Annotation[] ensurePresent(Annotation[] annotationArr) {
+    static Annotation[] ensurePresent(Annotation[] annotationArr) {
         if (Utils.isAnnotationPresent(annotationArr, SkipCallbackExecutor.class)) {
             return annotationArr;
         }
@@ -24,17 +22,17 @@ final class SkipCallbackExecutorImpl implements SkipCallbackExecutor {
         return annotationArr2;
     }
 
-    @Override // java.lang.annotation.Annotation
+    @Override
     public Class<? extends Annotation> annotationType() {
         return SkipCallbackExecutor.class;
     }
 
-    @Override // java.lang.annotation.Annotation
+    @Override
     public boolean equals(Object obj) {
         return obj instanceof SkipCallbackExecutor;
     }
 
-    @Override // java.lang.annotation.Annotation
+    @Override
     public String toString() {
         return "@" + SkipCallbackExecutor.class.getName() + "()";
     }

@@ -11,43 +11,46 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 @DoNotMock("Use FluentFuture.from(Futures.immediate*Future) or SettableFuture")
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public abstract class FluentFuture<V> extends GwtFluentFutureCatchingSpecialization<V> {
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static abstract class TrustedFuture<V> extends FluentFuture<V> implements AbstractFuture.Trusted<V> {
-        @Override // com.google.common.util.concurrent.AbstractFuture, java.util.concurrent.Future
+    static abstract class TrustedFuture<V> extends FluentFuture<V> implements AbstractFuture.Trusted<V> {
+        TrustedFuture() {
+        }
+
+        @Override
         @ParametricNullness
         public final V get() throws InterruptedException, ExecutionException {
             return (V) super.get();
         }
 
-        @Override // com.google.common.util.concurrent.AbstractFuture, java.util.concurrent.Future
+        @Override
         @ParametricNullness
         public final V get(long timeout, TimeUnit unit) throws InterruptedException, ExecutionException, TimeoutException {
             return (V) super.get(timeout, unit);
         }
 
-        @Override // com.google.common.util.concurrent.AbstractFuture, java.util.concurrent.Future
+        @Override
         public final boolean isDone() {
             return super.isDone();
         }
 
-        @Override // com.google.common.util.concurrent.AbstractFuture, java.util.concurrent.Future
+        @Override
         public final boolean isCancelled() {
             return super.isCancelled();
         }
 
-        @Override // com.google.common.util.concurrent.AbstractFuture, com.google.common.util.concurrent.ListenableFuture
+        @Override
         public final void addListener(Runnable listener, Executor executor) {
             super.addListener(listener, executor);
         }
 
-        @Override // com.google.common.util.concurrent.AbstractFuture, java.util.concurrent.Future
+        @Override
         public final boolean cancel(boolean mayInterruptIfRunning) {
             return super.cancel(mayInterruptIfRunning);
         }
+    }
+
+    FluentFuture() {
     }
 
     public static <V> FluentFuture<V> from(ListenableFuture<V> future) {

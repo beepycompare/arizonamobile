@@ -22,48 +22,44 @@ import java.util.Set;
 import java.util.SortedMap;
 import java.util.SortedSet;
 import javax.annotation.CheckForNull;
-/* JADX INFO: Access modifiers changed from: package-private */
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
-public abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K, V> implements Serializable {
+abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K, V> implements Serializable {
     private static final long serialVersionUID = 2447537837011683357L;
     private transient Map<K, Collection<V>> map;
     private transient int totalSize;
 
     abstract Collection<V> createCollection();
 
-    static /* synthetic */ int access$208(AbstractMapBasedMultimap abstractMapBasedMultimap) {
+    static int access$208(AbstractMapBasedMultimap abstractMapBasedMultimap) {
         int i = abstractMapBasedMultimap.totalSize;
         abstractMapBasedMultimap.totalSize = i + 1;
         return i;
     }
 
-    static /* synthetic */ int access$210(AbstractMapBasedMultimap abstractMapBasedMultimap) {
+    static int access$210(AbstractMapBasedMultimap abstractMapBasedMultimap) {
         int i = abstractMapBasedMultimap.totalSize;
         abstractMapBasedMultimap.totalSize = i - 1;
         return i;
     }
 
-    static /* synthetic */ int access$212(AbstractMapBasedMultimap abstractMapBasedMultimap, int i) {
+    static int access$212(AbstractMapBasedMultimap abstractMapBasedMultimap, int i) {
         int i2 = abstractMapBasedMultimap.totalSize + i;
         abstractMapBasedMultimap.totalSize = i2;
         return i2;
     }
 
-    static /* synthetic */ int access$220(AbstractMapBasedMultimap abstractMapBasedMultimap, int i) {
+    static int access$220(AbstractMapBasedMultimap abstractMapBasedMultimap, int i) {
         int i2 = abstractMapBasedMultimap.totalSize - i;
         abstractMapBasedMultimap.totalSize = i2;
         return i2;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public AbstractMapBasedMultimap(Map<K, Collection<V>> map) {
+    protected AbstractMapBasedMultimap(Map<K, Collection<V>> map) {
         Preconditions.checkArgument(map.isEmpty());
         this.map = map;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void setMap(Map<K, Collection<V>> map) {
+    final void setMap(Map<K, Collection<V>> map) {
         this.map = map;
         this.totalSize = 0;
         for (Collection<V> collection : map.values()) {
@@ -76,27 +72,25 @@ public abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K,
         return (Collection<V>) unmodifiableCollectionSubclass(createCollection());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Collection<V> createCollection(@ParametricNullness K key) {
+    Collection<V> createCollection(@ParametricNullness K key) {
         return createCollection();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Map<K, Collection<V>> backingMap() {
+    Map<K, Collection<V>> backingMap() {
         return this.map;
     }
 
-    @Override // com.google.common.collect.Multimap
+    @Override
     public int size() {
         return this.totalSize;
     }
 
-    @Override // com.google.common.collect.Multimap
+    @Override
     public boolean containsKey(@CheckForNull Object key) {
         return this.map.containsKey(key);
     }
 
-    @Override // com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap
+    @Override
     public boolean put(@ParametricNullness K key, @ParametricNullness V value) {
         Collection<V> collection = this.map.get(key);
         if (collection == null) {
@@ -125,7 +119,7 @@ public abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K,
         return collection;
     }
 
-    @Override // com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
+    @Override
     public Collection<V> replaceValues(@ParametricNullness K key, Iterable<? extends V> values) {
         Iterator<? extends V> it = values.iterator();
         if (!it.hasNext()) {
@@ -144,7 +138,7 @@ public abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K,
         return (Collection<V>) unmodifiableCollectionSubclass(createCollection);
     }
 
-    @Override // com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
+    @Override
     public Collection<V> removeAll(@CheckForNull Object key) {
         Collection<V> remove = this.map.remove(key);
         if (remove == null) {
@@ -161,7 +155,7 @@ public abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K,
         return Collections.unmodifiableCollection(collection);
     }
 
-    @Override // com.google.common.collect.Multimap
+    @Override
     public void clear() {
         for (Collection<V> collection : this.map.values()) {
             collection.clear();
@@ -170,7 +164,7 @@ public abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K,
         this.totalSize = 0;
     }
 
-    @Override // com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
+    @Override
     public Collection<V> get(@ParametricNullness K key) {
         Collection<V> collection = this.map.get(key);
         if (collection == null) {
@@ -183,17 +177,14 @@ public abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K,
         return new WrappedCollection(key, collection, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final List<V> wrapList(@ParametricNullness K key, List<V> list, @CheckForNull AbstractMapBasedMultimap<K, V>.WrappedCollection ancestor) {
+    final List<V> wrapList(@ParametricNullness K key, List<V> list, @CheckForNull AbstractMapBasedMultimap<K, V>.WrappedCollection ancestor) {
         if (list instanceof RandomAccess) {
             return new RandomAccessWrappedList(key, list, ancestor);
         }
         return new WrappedList(key, list, ancestor);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public class WrappedCollection extends AbstractCollection<V> {
+    class WrappedCollection extends AbstractCollection<V> {
         @CheckForNull
         final AbstractMapBasedMultimap<K, V>.WrappedCollection ancestor;
         @CheckForNull
@@ -202,8 +193,7 @@ public abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K,
         @ParametricNullness
         final K key;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public WrappedCollection(@ParametricNullness K key, Collection<V> delegate, @CheckForNull AbstractMapBasedMultimap<K, V>.WrappedCollection ancestor) {
+        WrappedCollection(@ParametricNullness K key, Collection<V> delegate, @CheckForNull AbstractMapBasedMultimap<K, V>.WrappedCollection ancestor) {
             this.key = key;
             this.delegate = delegate;
             this.ancestor = ancestor;
@@ -247,13 +237,13 @@ public abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K,
             }
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public int size() {
             refreshIfEmpty();
             return this.delegate.size();
         }
 
-        @Override // java.util.Collection
+        @Override
         public boolean equals(@CheckForNull Object object) {
             if (object == this) {
                 return true;
@@ -262,13 +252,13 @@ public abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K,
             return this.delegate.equals(object);
         }
 
-        @Override // java.util.Collection
+        @Override
         public int hashCode() {
             refreshIfEmpty();
             return this.delegate.hashCode();
         }
 
-        @Override // java.util.AbstractCollection
+        @Override
         public String toString() {
             refreshIfEmpty();
             return this.delegate.toString();
@@ -278,15 +268,13 @@ public abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K,
             return this.delegate;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable
+        @Override
         public Iterator<V> iterator() {
             refreshIfEmpty();
             return new WrappedIterator();
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* loaded from: classes4.dex */
-        public class WrappedIterator implements Iterator<V> {
+        class WrappedIterator implements Iterator<V> {
             final Iterator<V> delegateIterator;
             final Collection<V> originalDelegate;
 
@@ -307,20 +295,20 @@ public abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K,
                 }
             }
 
-            @Override // java.util.Iterator
+            @Override
             public boolean hasNext() {
                 validateIterator();
                 return this.delegateIterator.hasNext();
             }
 
-            @Override // java.util.Iterator
+            @Override
             @ParametricNullness
             public V next() {
                 validateIterator();
                 return this.delegateIterator.next();
             }
 
-            @Override // java.util.Iterator
+            @Override
             public void remove() {
                 this.delegateIterator.remove();
                 AbstractMapBasedMultimap.access$210(AbstractMapBasedMultimap.this);
@@ -333,7 +321,7 @@ public abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K,
             }
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public boolean add(@ParametricNullness V value) {
             refreshIfEmpty();
             boolean isEmpty = this.delegate.isEmpty();
@@ -352,7 +340,7 @@ public abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K,
             return this.ancestor;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public boolean addAll(Collection<? extends V> collection) {
             if (collection.isEmpty()) {
                 return false;
@@ -368,19 +356,19 @@ public abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K,
             return addAll;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public boolean contains(@CheckForNull Object o) {
             refreshIfEmpty();
             return this.delegate.contains(o);
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public boolean containsAll(Collection<?> c) {
             refreshIfEmpty();
             return this.delegate.containsAll(c);
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public void clear() {
             int size = size();
             if (size == 0) {
@@ -391,7 +379,7 @@ public abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K,
             removeIfEmpty();
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public boolean remove(@CheckForNull Object o) {
             refreshIfEmpty();
             boolean remove = this.delegate.remove(o);
@@ -402,7 +390,7 @@ public abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K,
             return remove;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public boolean removeAll(Collection<?> c) {
             if (c.isEmpty()) {
                 return false;
@@ -416,7 +404,7 @@ public abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K,
             return removeAll;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public boolean retainAll(Collection<?> c) {
             Preconditions.checkNotNull(c);
             int size = size();
@@ -429,7 +417,6 @@ public abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K,
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static <E> Iterator<E> iteratorOrListIterator(Collection<E> collection) {
         if (collection instanceof List) {
             return ((List) collection).listIterator();
@@ -437,14 +424,12 @@ public abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K,
         return collection.iterator();
     }
 
-    /* loaded from: classes4.dex */
     class WrappedSet extends AbstractMapBasedMultimap<K, V>.WrappedCollection implements Set<V> {
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public WrappedSet(@ParametricNullness K key, Set<V> delegate) {
+        WrappedSet(@ParametricNullness K key, Set<V> delegate) {
             super(key, delegate, null);
         }
 
-        @Override // com.google.common.collect.AbstractMapBasedMultimap.WrappedCollection, java.util.AbstractCollection, java.util.Collection
+        @Override
         public boolean removeAll(Collection<?> c) {
             if (c.isEmpty()) {
                 return false;
@@ -459,11 +444,8 @@ public abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K,
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public class WrappedSortedSet extends AbstractMapBasedMultimap<K, V>.WrappedCollection implements SortedSet<V> {
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public WrappedSortedSet(@ParametricNullness K key, SortedSet<V> delegate, @CheckForNull AbstractMapBasedMultimap<K, V>.WrappedCollection ancestor) {
+    class WrappedSortedSet extends AbstractMapBasedMultimap<K, V>.WrappedCollection implements SortedSet<V> {
+        WrappedSortedSet(@ParametricNullness K key, SortedSet<V> delegate, @CheckForNull AbstractMapBasedMultimap<K, V>.WrappedCollection ancestor) {
             super(key, delegate, ancestor);
         }
 
@@ -471,30 +453,27 @@ public abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K,
             return (SortedSet) getDelegate();
         }
 
-        @Override // java.util.SortedSet
+        @Override
         @CheckForNull
         public Comparator<? super V> comparator() {
             return getSortedSetDelegate().comparator();
         }
 
-        @Override // java.util.SortedSet
+        @Override
         @ParametricNullness
         public V first() {
             refreshIfEmpty();
             return getSortedSetDelegate().first();
         }
 
-        @Override // java.util.SortedSet
+        @Override
         @ParametricNullness
         public V last() {
             refreshIfEmpty();
             return getSortedSetDelegate().last();
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        /* JADX WARN: Type inference failed for: r4v1, types: [com.google.common.collect.AbstractMapBasedMultimap$WrappedCollection] */
-        /* JADX WARN: Type inference failed for: r4v3 */
-        @Override // java.util.SortedSet
+        @Override
         public SortedSet<V> headSet(@ParametricNullness V toElement) {
             refreshIfEmpty();
             AbstractMapBasedMultimap abstractMapBasedMultimap = AbstractMapBasedMultimap.this;
@@ -508,10 +487,7 @@ public abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K,
             return new WrappedSortedSet(key, headSet, r4);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        /* JADX WARN: Type inference failed for: r4v1, types: [com.google.common.collect.AbstractMapBasedMultimap$WrappedCollection] */
-        /* JADX WARN: Type inference failed for: r4v3 */
-        @Override // java.util.SortedSet
+        @Override
         public SortedSet<V> subSet(@ParametricNullness V fromElement, @ParametricNullness V toElement) {
             refreshIfEmpty();
             AbstractMapBasedMultimap abstractMapBasedMultimap = AbstractMapBasedMultimap.this;
@@ -525,10 +501,7 @@ public abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K,
             return new WrappedSortedSet(key, subSet, r4);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        /* JADX WARN: Type inference failed for: r4v1, types: [com.google.common.collect.AbstractMapBasedMultimap$WrappedCollection] */
-        /* JADX WARN: Type inference failed for: r4v3 */
-        @Override // java.util.SortedSet
+        @Override
         public SortedSet<V> tailSet(@ParametricNullness V fromElement) {
             refreshIfEmpty();
             AbstractMapBasedMultimap abstractMapBasedMultimap = AbstractMapBasedMultimap.this;
@@ -543,58 +516,52 @@ public abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K,
         }
     }
 
-    /* loaded from: classes4.dex */
     class WrappedNavigableSet extends AbstractMapBasedMultimap<K, V>.WrappedSortedSet implements NavigableSet<V> {
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public WrappedNavigableSet(@ParametricNullness K key, NavigableSet<V> delegate, @CheckForNull AbstractMapBasedMultimap<K, V>.WrappedCollection ancestor) {
+        WrappedNavigableSet(@ParametricNullness K key, NavigableSet<V> delegate, @CheckForNull AbstractMapBasedMultimap<K, V>.WrappedCollection ancestor) {
             super(key, delegate, ancestor);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.AbstractMapBasedMultimap.WrappedSortedSet
+        @Override
         public NavigableSet<V> getSortedSetDelegate() {
             return (NavigableSet) super.getSortedSetDelegate();
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         @CheckForNull
         public V lower(@ParametricNullness V v) {
             return getSortedSetDelegate().lower(v);
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         @CheckForNull
         public V floor(@ParametricNullness V v) {
             return getSortedSetDelegate().floor(v);
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         @CheckForNull
         public V ceiling(@ParametricNullness V v) {
             return getSortedSetDelegate().ceiling(v);
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         @CheckForNull
         public V higher(@ParametricNullness V v) {
             return getSortedSetDelegate().higher(v);
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         @CheckForNull
         public V pollFirst() {
             return (V) Iterators.pollNext(iterator());
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         @CheckForNull
         public V pollLast() {
             return (V) Iterators.pollNext(descendingIterator());
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        /* JADX WARN: Type inference failed for: r4v1, types: [com.google.common.collect.AbstractMapBasedMultimap$WrappedCollection] */
-        /* JADX WARN: Type inference failed for: r4v3 */
         private NavigableSet<V> wrap(NavigableSet<V> wrapped) {
             AbstractMapBasedMultimap abstractMapBasedMultimap = AbstractMapBasedMultimap.this;
             K k = this.key;
@@ -606,35 +573,33 @@ public abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K,
             return new WrappedNavigableSet(k, wrapped, r4);
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         public NavigableSet<V> descendingSet() {
             return wrap(getSortedSetDelegate().descendingSet());
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         public Iterator<V> descendingIterator() {
             return new WrappedCollection.WrappedIterator(getSortedSetDelegate().descendingIterator());
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         public NavigableSet<V> subSet(@ParametricNullness V fromElement, boolean fromInclusive, @ParametricNullness V toElement, boolean toInclusive) {
             return wrap(getSortedSetDelegate().subSet(fromElement, fromInclusive, toElement, toInclusive));
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         public NavigableSet<V> headSet(@ParametricNullness V toElement, boolean inclusive) {
             return wrap(getSortedSetDelegate().headSet(toElement, inclusive));
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         public NavigableSet<V> tailSet(@ParametricNullness V fromElement, boolean inclusive) {
             return wrap(getSortedSetDelegate().tailSet(fromElement, inclusive));
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public class WrappedList extends AbstractMapBasedMultimap<K, V>.WrappedCollection implements List<V> {
+    class WrappedList extends AbstractMapBasedMultimap<K, V>.WrappedCollection implements List<V> {
         WrappedList(@ParametricNullness K key, List<V> delegate, @CheckForNull AbstractMapBasedMultimap<K, V>.WrappedCollection ancestor) {
             super(key, delegate, ancestor);
         }
@@ -643,7 +608,7 @@ public abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K,
             return (List) getDelegate();
         }
 
-        @Override // java.util.List
+        @Override
         public boolean addAll(int index, Collection<? extends V> c) {
             if (c.isEmpty()) {
                 return false;
@@ -659,21 +624,21 @@ public abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K,
             return addAll;
         }
 
-        @Override // java.util.List
+        @Override
         @ParametricNullness
         public V get(int index) {
             refreshIfEmpty();
             return getListDelegate().get(index);
         }
 
-        @Override // java.util.List
+        @Override
         @ParametricNullness
         public V set(int index, @ParametricNullness V element) {
             refreshIfEmpty();
             return getListDelegate().set(index, element);
         }
 
-        @Override // java.util.List
+        @Override
         public void add(int index, @ParametricNullness V element) {
             refreshIfEmpty();
             boolean isEmpty = getDelegate().isEmpty();
@@ -684,7 +649,7 @@ public abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K,
             }
         }
 
-        @Override // java.util.List
+        @Override
         @ParametricNullness
         public V remove(int index) {
             refreshIfEmpty();
@@ -694,35 +659,31 @@ public abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K,
             return remove;
         }
 
-        @Override // java.util.List
+        @Override
         public int indexOf(@CheckForNull Object o) {
             refreshIfEmpty();
             return getListDelegate().indexOf(o);
         }
 
-        @Override // java.util.List
+        @Override
         public int lastIndexOf(@CheckForNull Object o) {
             refreshIfEmpty();
             return getListDelegate().lastIndexOf(o);
         }
 
-        @Override // java.util.List
+        @Override
         public ListIterator<V> listIterator() {
             refreshIfEmpty();
             return new WrappedListIterator();
         }
 
-        @Override // java.util.List
+        @Override
         public ListIterator<V> listIterator(int index) {
             refreshIfEmpty();
             return new WrappedListIterator(index);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        /* JADX WARN: Type inference failed for: r0v0, types: [com.google.common.collect.AbstractMapBasedMultimap] */
-        /* JADX WARN: Type inference failed for: r3v1, types: [com.google.common.collect.AbstractMapBasedMultimap$WrappedCollection] */
-        /* JADX WARN: Type inference failed for: r3v4 */
-        @Override // java.util.List
+        @Override
         public List<V> subList(int fromIndex, int toIndex) {
             refreshIfEmpty();
             ?? r0 = AbstractMapBasedMultimap.this;
@@ -736,7 +697,6 @@ public abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K,
             return r0.wrapList(key, subList, r3);
         }
 
-        /* loaded from: classes4.dex */
         private class WrappedListIterator extends AbstractMapBasedMultimap<K, V>.WrappedCollection.WrappedIterator implements ListIterator<V> {
             WrappedListIterator() {
                 super();
@@ -750,33 +710,33 @@ public abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K,
                 return (ListIterator) getDelegateIterator();
             }
 
-            @Override // java.util.ListIterator
+            @Override
             public boolean hasPrevious() {
                 return getDelegateListIterator().hasPrevious();
             }
 
-            @Override // java.util.ListIterator
+            @Override
             @ParametricNullness
             public V previous() {
                 return getDelegateListIterator().previous();
             }
 
-            @Override // java.util.ListIterator
+            @Override
             public int nextIndex() {
                 return getDelegateListIterator().nextIndex();
             }
 
-            @Override // java.util.ListIterator
+            @Override
             public int previousIndex() {
                 return getDelegateListIterator().previousIndex();
             }
 
-            @Override // java.util.ListIterator
+            @Override
             public void set(@ParametricNullness V value) {
                 getDelegateListIterator().set(value);
             }
 
-            @Override // java.util.ListIterator
+            @Override
             public void add(@ParametricNullness V value) {
                 boolean isEmpty = WrappedList.this.isEmpty();
                 getDelegateListIterator().add(value);
@@ -788,21 +748,18 @@ public abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K,
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public class RandomAccessWrappedList extends AbstractMapBasedMultimap<K, V>.WrappedList implements RandomAccess {
+    private class RandomAccessWrappedList extends AbstractMapBasedMultimap<K, V>.WrappedList implements RandomAccess {
         RandomAccessWrappedList(@ParametricNullness K key, List<V> delegate, @CheckForNull AbstractMapBasedMultimap<K, V>.WrappedCollection ancestor) {
             super(key, delegate, ancestor);
         }
     }
 
-    @Override // com.google.common.collect.AbstractMultimap
+    @Override
     Set<K> createKeySet() {
         return new KeySet(this.map);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final Set<K> createMaybeNavigableKeySet() {
+    final Set<K> createMaybeNavigableKeySet() {
         Map<K, Collection<V>> map = this.map;
         if (map instanceof NavigableMap) {
             return new NavigableKeySet((NavigableMap) this.map);
@@ -813,30 +770,29 @@ public abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K,
         return new KeySet(this.map);
     }
 
-    /* loaded from: classes4.dex */
     private class KeySet extends Maps.KeySet<K, Collection<V>> {
         KeySet(final Map<K, Collection<V>> subMap) {
             super(subMap);
         }
 
-        @Override // com.google.common.collect.Maps.KeySet, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+        @Override
         public Iterator<K> iterator() {
             final Iterator<Map.Entry<K, Collection<V>>> it = map().entrySet().iterator();
-            return new Iterator<K>(this) { // from class: com.google.common.collect.AbstractMapBasedMultimap.KeySet.1
+            return new Iterator<K>(this) {
                 @CheckForNull
                 Map.Entry<K, Collection<V>> entry;
-                final /* synthetic */ KeySet this$1;
+                final KeySet this$1;
 
                 {
                     this.this$1 = this;
                 }
 
-                @Override // java.util.Iterator
+                @Override
                 public boolean hasNext() {
                     return it.hasNext();
                 }
 
-                @Override // java.util.Iterator
+                @Override
                 @ParametricNullness
                 public K next() {
                     Map.Entry<K, Collection<V>> entry = (Map.Entry) it.next();
@@ -844,7 +800,7 @@ public abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K,
                     return entry.getKey();
                 }
 
-                @Override // java.util.Iterator
+                @Override
                 public void remove() {
                     Preconditions.checkState(this.entry != null, "no calls to next() since the last call to remove()");
                     Collection<V> value = this.entry.getValue();
@@ -856,7 +812,7 @@ public abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K,
             };
         }
 
-        @Override // com.google.common.collect.Maps.KeySet, java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean remove(@CheckForNull Object key) {
             int i;
             Collection<V> remove = map().remove(key);
@@ -870,30 +826,28 @@ public abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K,
             return i > 0;
         }
 
-        @Override // com.google.common.collect.Maps.KeySet, java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public void clear() {
             Iterators.clear(iterator());
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean containsAll(Collection<?> c) {
             return map().keySet().containsAll(c);
         }
 
-        @Override // java.util.AbstractSet, java.util.Collection, java.util.Set
+        @Override
         public boolean equals(@CheckForNull Object object) {
             return this == object || map().keySet().equals(object);
         }
 
-        @Override // java.util.AbstractSet, java.util.Collection, java.util.Set
+        @Override
         public int hashCode() {
             return map().keySet().hashCode();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public class SortedKeySet extends AbstractMapBasedMultimap<K, V>.KeySet implements SortedSet<K> {
+    private class SortedKeySet extends AbstractMapBasedMultimap<K, V>.KeySet implements SortedSet<K> {
         SortedKeySet(SortedMap<K, Collection<V>> subMap) {
             super(subMap);
         }
@@ -902,13 +856,13 @@ public abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K,
             return (SortedMap) super.map();
         }
 
-        @Override // java.util.SortedSet
+        @Override
         @CheckForNull
         public Comparator<? super K> comparator() {
             return sortedMap().comparator();
         }
 
-        @Override // java.util.SortedSet
+        @Override
         @ParametricNullness
         public K first() {
             return sortedMap().firstKey();
@@ -918,7 +872,7 @@ public abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K,
             return new SortedKeySet(sortedMap().headMap(toElement));
         }
 
-        @Override // java.util.SortedSet
+        @Override
         @ParametricNullness
         public K last() {
             return sortedMap().lastKey();
@@ -933,16 +887,14 @@ public abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K,
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public final class NavigableKeySet extends AbstractMapBasedMultimap<K, V>.SortedKeySet implements NavigableSet<K> {
-        @Override // com.google.common.collect.AbstractMapBasedMultimap.SortedKeySet, java.util.SortedSet, java.util.NavigableSet
-        public /* bridge */ /* synthetic */ SortedSet headSet(@ParametricNullness Object toElement) {
+    private final class NavigableKeySet extends AbstractMapBasedMultimap<K, V>.SortedKeySet implements NavigableSet<K> {
+        @Override
+        public SortedSet headSet(@ParametricNullness Object toElement) {
             return headSet((NavigableKeySet) toElement);
         }
 
-        @Override // com.google.common.collect.AbstractMapBasedMultimap.SortedKeySet, java.util.SortedSet, java.util.NavigableSet
-        public /* bridge */ /* synthetic */ SortedSet tailSet(@ParametricNullness Object fromElement) {
+        @Override
+        public SortedSet tailSet(@ParametricNullness Object fromElement) {
             return tailSet((NavigableKeySet) fromElement);
         }
 
@@ -950,90 +902,88 @@ public abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K,
             super(subMap);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.AbstractMapBasedMultimap.SortedKeySet
+        @Override
         public NavigableMap<K, Collection<V>> sortedMap() {
             return (NavigableMap) super.sortedMap();
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         @CheckForNull
         public K lower(@ParametricNullness K k) {
             return sortedMap().lowerKey(k);
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         @CheckForNull
         public K floor(@ParametricNullness K k) {
             return sortedMap().floorKey(k);
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         @CheckForNull
         public K ceiling(@ParametricNullness K k) {
             return sortedMap().ceilingKey(k);
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         @CheckForNull
         public K higher(@ParametricNullness K k) {
             return sortedMap().higherKey(k);
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         @CheckForNull
         public K pollFirst() {
             return (K) Iterators.pollNext(iterator());
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         @CheckForNull
         public K pollLast() {
             return (K) Iterators.pollNext(descendingIterator());
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         public NavigableSet<K> descendingSet() {
             return new NavigableKeySet(sortedMap().descendingMap());
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         public Iterator<K> descendingIterator() {
             return descendingSet().iterator();
         }
 
-        @Override // com.google.common.collect.AbstractMapBasedMultimap.SortedKeySet, java.util.SortedSet, java.util.NavigableSet
+        @Override
         public NavigableSet<K> headSet(@ParametricNullness K toElement) {
             return headSet(toElement, false);
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         public NavigableSet<K> headSet(@ParametricNullness K toElement, boolean inclusive) {
             return new NavigableKeySet(sortedMap().headMap(toElement, inclusive));
         }
 
-        @Override // com.google.common.collect.AbstractMapBasedMultimap.SortedKeySet, java.util.SortedSet, java.util.NavigableSet
+        @Override
         public NavigableSet<K> subSet(@ParametricNullness K fromElement, @ParametricNullness K toElement) {
             return subSet(fromElement, true, toElement, false);
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         public NavigableSet<K> subSet(@ParametricNullness K fromElement, boolean fromInclusive, @ParametricNullness K toElement, boolean toInclusive) {
             return new NavigableKeySet(sortedMap().subMap(fromElement, fromInclusive, toElement, toInclusive));
         }
 
-        @Override // com.google.common.collect.AbstractMapBasedMultimap.SortedKeySet, java.util.SortedSet, java.util.NavigableSet
+        @Override
         public NavigableSet<K> tailSet(@ParametricNullness K fromElement) {
             return tailSet(fromElement, true);
         }
 
-        @Override // java.util.NavigableSet
+        @Override
         public NavigableSet<K> tailSet(@ParametricNullness K fromElement, boolean inclusive) {
             return new NavigableKeySet(sortedMap().tailMap(fromElement, inclusive));
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void removeValuesForKey(@CheckForNull Object key) {
         Collection collection = (Collection) Maps.safeRemove(this.map, key);
         if (collection != null) {
@@ -1043,7 +993,6 @@ public abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K,
         }
     }
 
-    /* loaded from: classes4.dex */
     private abstract class Itr<T> implements Iterator<T> {
         final Iterator<Map.Entry<K, Collection<V>>> keyIterator;
         @CheckForNull
@@ -1058,12 +1007,12 @@ public abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K,
             this.keyIterator = (Iterator<Map.Entry<K, V>>) AbstractMapBasedMultimap.this.map.entrySet().iterator();
         }
 
-        @Override // java.util.Iterator
+        @Override
         public boolean hasNext() {
             return this.keyIterator.hasNext() || this.valueIterator.hasNext();
         }
 
-        @Override // java.util.Iterator
+        @Override
         @ParametricNullness
         public T next() {
             if (!this.valueIterator.hasNext()) {
@@ -1076,7 +1025,7 @@ public abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K,
             return output(NullnessCasts.uncheckedCastNullableTToT(this.key), this.valueIterator.next());
         }
 
-        @Override // java.util.Iterator
+        @Override
         public void remove() {
             this.valueIterator.remove();
             if (((Collection) Objects.requireNonNull(this.collection)).isEmpty()) {
@@ -1086,20 +1035,20 @@ public abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K,
         }
     }
 
-    @Override // com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap
+    @Override
     public Collection<V> values() {
         return super.values();
     }
 
-    @Override // com.google.common.collect.AbstractMultimap
+    @Override
     Collection<V> createValues() {
         return new AbstractMultimap.Values();
     }
 
-    @Override // com.google.common.collect.AbstractMultimap
+    @Override
     Iterator<V> valueIterator() {
-        return new AbstractMapBasedMultimap<K, V>.Itr<V>() { // from class: com.google.common.collect.AbstractMapBasedMultimap.1
-            @Override // com.google.common.collect.AbstractMapBasedMultimap.Itr
+        return new AbstractMapBasedMultimap<K, V>.Itr<V>() {
+            @Override
             @ParametricNullness
             V output(@ParametricNullness K key, @ParametricNullness V value) {
                 return value;
@@ -1107,17 +1056,17 @@ public abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K,
         };
     }
 
-    @Override // com.google.common.collect.AbstractMultimap
+    @Override
     Multiset<K> createKeys() {
         return new Multimaps.Keys(this);
     }
 
-    @Override // com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap
+    @Override
     public Collection<Map.Entry<K, V>> entries() {
         return super.entries();
     }
 
-    @Override // com.google.common.collect.AbstractMultimap
+    @Override
     Collection<Map.Entry<K, V>> createEntries() {
         if (this instanceof SetMultimap) {
             return new AbstractMultimap.EntrySet();
@@ -1125,28 +1074,27 @@ public abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K,
         return new AbstractMultimap.Entries();
     }
 
-    @Override // com.google.common.collect.AbstractMultimap
+    @Override
     Iterator<Map.Entry<K, V>> entryIterator() {
-        return new AbstractMapBasedMultimap<K, V>.Itr<Map.Entry<K, V>>() { // from class: com.google.common.collect.AbstractMapBasedMultimap.2
-            @Override // com.google.common.collect.AbstractMapBasedMultimap.Itr
-            /* bridge */ /* synthetic */ Object output(@ParametricNullness Object key, @ParametricNullness Object value) {
+        return new AbstractMapBasedMultimap<K, V>.Itr<Map.Entry<K, V>>() {
+            @Override
+            Object output(@ParametricNullness Object key, @ParametricNullness Object value) {
                 return output((AnonymousClass2) key, value);
             }
 
-            @Override // com.google.common.collect.AbstractMapBasedMultimap.Itr
+            @Override
             Map.Entry<K, V> output(@ParametricNullness K key, @ParametricNullness V value) {
                 return Maps.immutableEntry(key, value);
             }
         };
     }
 
-    @Override // com.google.common.collect.AbstractMultimap
+    @Override
     Map<K, Collection<V>> createAsMap() {
         return new AsMap(this.map);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final Map<K, Collection<V>> createMaybeNavigableAsMap() {
+    final Map<K, Collection<V>> createMaybeNavigableAsMap() {
         Map<K, Collection<V>> map = this.map;
         if (map instanceof NavigableMap) {
             return new NavigableAsMap((NavigableMap) this.map);
@@ -1157,26 +1105,24 @@ public abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K,
         return new AsMap(this.map);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public class AsMap extends Maps.ViewCachingAbstractMap<K, Collection<V>> {
+    private class AsMap extends Maps.ViewCachingAbstractMap<K, Collection<V>> {
         final transient Map<K, Collection<V>> submap;
 
         AsMap(Map<K, Collection<V>> submap) {
             this.submap = submap;
         }
 
-        @Override // com.google.common.collect.Maps.ViewCachingAbstractMap
+        @Override
         protected Set<Map.Entry<K, Collection<V>>> createEntrySet() {
             return new AsMapEntries();
         }
 
-        @Override // java.util.AbstractMap, java.util.Map
+        @Override
         public boolean containsKey(@CheckForNull Object key) {
             return Maps.safeContainsKey(this.submap, key);
         }
 
-        @Override // java.util.AbstractMap, java.util.Map
+        @Override
         @CheckForNull
         public Collection<V> get(@CheckForNull Object key) {
             Collection<V> collection = (Collection) Maps.safeGet(this.submap, key);
@@ -1186,17 +1132,17 @@ public abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K,
             return AbstractMapBasedMultimap.this.wrapCollection(key, collection);
         }
 
-        @Override // com.google.common.collect.Maps.ViewCachingAbstractMap, java.util.AbstractMap, java.util.Map
+        @Override
         public Set<K> keySet() {
             return AbstractMapBasedMultimap.this.keySet();
         }
 
-        @Override // java.util.AbstractMap, java.util.Map
+        @Override
         public int size() {
             return this.submap.size();
         }
 
-        @Override // java.util.AbstractMap, java.util.Map
+        @Override
         @CheckForNull
         public Collection<V> remove(@CheckForNull Object key) {
             Collection<V> remove = this.submap.remove(key);
@@ -1210,22 +1156,22 @@ public abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K,
             return createCollection;
         }
 
-        @Override // java.util.AbstractMap, java.util.Map
+        @Override
         public boolean equals(@CheckForNull Object object) {
             return this == object || this.submap.equals(object);
         }
 
-        @Override // java.util.AbstractMap, java.util.Map
+        @Override
         public int hashCode() {
             return this.submap.hashCode();
         }
 
-        @Override // java.util.AbstractMap
+        @Override
         public String toString() {
             return this.submap.toString();
         }
 
-        @Override // java.util.AbstractMap, java.util.Map
+        @Override
         public void clear() {
             if (this.submap == AbstractMapBasedMultimap.this.map) {
                 AbstractMapBasedMultimap.this.clear();
@@ -1239,27 +1185,26 @@ public abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K,
             return Maps.immutableEntry(key, AbstractMapBasedMultimap.this.wrapCollection(key, entry.getValue()));
         }
 
-        /* loaded from: classes4.dex */
         class AsMapEntries extends Maps.EntrySet<K, Collection<V>> {
             AsMapEntries() {
             }
 
-            @Override // com.google.common.collect.Maps.EntrySet
+            @Override
             Map<K, Collection<V>> map() {
                 return AsMap.this;
             }
 
-            @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+            @Override
             public Iterator<Map.Entry<K, Collection<V>>> iterator() {
                 return new AsMapIterator();
             }
 
-            @Override // com.google.common.collect.Maps.EntrySet, java.util.AbstractCollection, java.util.Collection, java.util.Set
+            @Override
             public boolean contains(@CheckForNull Object o) {
                 return Collections2.safeContains(AsMap.this.submap.entrySet(), o);
             }
 
-            @Override // com.google.common.collect.Maps.EntrySet, java.util.AbstractCollection, java.util.Collection, java.util.Set
+            @Override
             public boolean remove(@CheckForNull Object o) {
                 if (contains(o)) {
                     AbstractMapBasedMultimap.this.removeValuesForKey(((Map.Entry) Objects.requireNonNull((Map.Entry) o)).getKey());
@@ -1269,7 +1214,6 @@ public abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K,
             }
         }
 
-        /* loaded from: classes4.dex */
         class AsMapIterator implements Iterator<Map.Entry<K, Collection<V>>> {
             @CheckForNull
             Collection<V> collection;
@@ -1279,19 +1223,19 @@ public abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K,
                 this.delegateIterator = AsMap.this.submap.entrySet().iterator();
             }
 
-            @Override // java.util.Iterator
+            @Override
             public boolean hasNext() {
                 return this.delegateIterator.hasNext();
             }
 
-            @Override // java.util.Iterator
+            @Override
             public Map.Entry<K, Collection<V>> next() {
                 Map.Entry<K, Collection<V>> next = this.delegateIterator.next();
                 this.collection = next.getValue();
                 return AsMap.this.wrapEntry(next);
             }
 
-            @Override // java.util.Iterator
+            @Override
             public void remove() {
                 Preconditions.checkState(this.collection != null, "no calls to next() since the last call to remove()");
                 this.delegateIterator.remove();
@@ -1302,9 +1246,7 @@ public abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K,
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public class SortedAsMap extends AbstractMapBasedMultimap<K, V>.AsMap implements SortedMap<K, Collection<V>> {
+    private class SortedAsMap extends AbstractMapBasedMultimap<K, V>.AsMap implements SortedMap<K, Collection<V>> {
         @CheckForNull
         SortedSet<K> sortedKeySet;
 
@@ -1316,19 +1258,19 @@ public abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K,
             return (SortedMap) this.submap;
         }
 
-        @Override // java.util.SortedMap
+        @Override
         @CheckForNull
         public Comparator<? super K> comparator() {
             return sortedMap().comparator();
         }
 
-        @Override // java.util.SortedMap
+        @Override
         @ParametricNullness
         public K firstKey() {
             return sortedMap().firstKey();
         }
 
-        @Override // java.util.SortedMap
+        @Override
         @ParametricNullness
         public K lastKey() {
             return sortedMap().lastKey();
@@ -1346,7 +1288,7 @@ public abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K,
             return new SortedAsMap(sortedMap().tailMap(fromKey));
         }
 
-        @Override // com.google.common.collect.AbstractMapBasedMultimap.AsMap, com.google.common.collect.Maps.ViewCachingAbstractMap, java.util.AbstractMap, java.util.Map
+        @Override
         public SortedSet<K> keySet() {
             SortedSet<K> sortedSet = this.sortedKeySet;
             if (sortedSet == null) {
@@ -1357,22 +1299,20 @@ public abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K,
             return sortedSet;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.Maps.ViewCachingAbstractMap
+        @Override
         public SortedSet<K> createKeySet() {
             return new SortedKeySet(sortedMap());
         }
     }
 
-    /* loaded from: classes4.dex */
     private final class NavigableAsMap extends AbstractMapBasedMultimap<K, V>.SortedAsMap implements NavigableMap<K, Collection<V>> {
-        @Override // com.google.common.collect.AbstractMapBasedMultimap.SortedAsMap, java.util.SortedMap, java.util.NavigableMap
-        public /* bridge */ /* synthetic */ SortedMap headMap(@ParametricNullness Object toKey) {
+        @Override
+        public SortedMap headMap(@ParametricNullness Object toKey) {
             return headMap((NavigableAsMap) toKey);
         }
 
-        @Override // com.google.common.collect.AbstractMapBasedMultimap.SortedAsMap, java.util.SortedMap, java.util.NavigableMap
-        public /* bridge */ /* synthetic */ SortedMap tailMap(@ParametricNullness Object fromKey) {
+        @Override
+        public SortedMap tailMap(@ParametricNullness Object fromKey) {
             return tailMap((NavigableAsMap) fromKey);
         }
 
@@ -1380,13 +1320,12 @@ public abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K,
             super(submap);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.AbstractMapBasedMultimap.SortedAsMap
+        @Override
         public NavigableMap<K, Collection<V>> sortedMap() {
             return (NavigableMap) super.sortedMap();
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         @CheckForNull
         public Map.Entry<K, Collection<V>> lowerEntry(@ParametricNullness K key) {
             Map.Entry<K, Collection<V>> lowerEntry = sortedMap().lowerEntry(key);
@@ -1396,13 +1335,13 @@ public abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K,
             return wrapEntry(lowerEntry);
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         @CheckForNull
         public K lowerKey(@ParametricNullness K key) {
             return sortedMap().lowerKey(key);
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         @CheckForNull
         public Map.Entry<K, Collection<V>> floorEntry(@ParametricNullness K key) {
             Map.Entry<K, Collection<V>> floorEntry = sortedMap().floorEntry(key);
@@ -1412,13 +1351,13 @@ public abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K,
             return wrapEntry(floorEntry);
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         @CheckForNull
         public K floorKey(@ParametricNullness K key) {
             return sortedMap().floorKey(key);
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         @CheckForNull
         public Map.Entry<K, Collection<V>> ceilingEntry(@ParametricNullness K key) {
             Map.Entry<K, Collection<V>> ceilingEntry = sortedMap().ceilingEntry(key);
@@ -1428,13 +1367,13 @@ public abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K,
             return wrapEntry(ceilingEntry);
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         @CheckForNull
         public K ceilingKey(@ParametricNullness K key) {
             return sortedMap().ceilingKey(key);
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         @CheckForNull
         public Map.Entry<K, Collection<V>> higherEntry(@ParametricNullness K key) {
             Map.Entry<K, Collection<V>> higherEntry = sortedMap().higherEntry(key);
@@ -1444,13 +1383,13 @@ public abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K,
             return wrapEntry(higherEntry);
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         @CheckForNull
         public K higherKey(@ParametricNullness K key) {
             return sortedMap().higherKey(key);
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         @CheckForNull
         public Map.Entry<K, Collection<V>> firstEntry() {
             Map.Entry<K, Collection<V>> firstEntry = sortedMap().firstEntry();
@@ -1460,7 +1399,7 @@ public abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K,
             return wrapEntry(firstEntry);
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         @CheckForNull
         public Map.Entry<K, Collection<V>> lastEntry() {
             Map.Entry<K, Collection<V>> lastEntry = sortedMap().lastEntry();
@@ -1470,13 +1409,13 @@ public abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K,
             return wrapEntry(lastEntry);
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         @CheckForNull
         public Map.Entry<K, Collection<V>> pollFirstEntry() {
             return pollAsMapEntry(entrySet().iterator());
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         @CheckForNull
         public Map.Entry<K, Collection<V>> pollLastEntry() {
             return pollAsMapEntry(descendingMap().entrySet().iterator());
@@ -1494,58 +1433,57 @@ public abstract class AbstractMapBasedMultimap<K, V> extends AbstractMultimap<K,
             return null;
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         public NavigableMap<K, Collection<V>> descendingMap() {
             return new NavigableAsMap(sortedMap().descendingMap());
         }
 
-        @Override // com.google.common.collect.AbstractMapBasedMultimap.SortedAsMap, com.google.common.collect.AbstractMapBasedMultimap.AsMap, com.google.common.collect.Maps.ViewCachingAbstractMap, java.util.AbstractMap, java.util.Map
+        @Override
         public NavigableSet<K> keySet() {
             return (NavigableSet) super.keySet();
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.AbstractMapBasedMultimap.SortedAsMap, com.google.common.collect.Maps.ViewCachingAbstractMap
+        @Override
         public NavigableSet<K> createKeySet() {
             return new NavigableKeySet(sortedMap());
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         public NavigableSet<K> navigableKeySet() {
             return keySet();
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         public NavigableSet<K> descendingKeySet() {
             return descendingMap().navigableKeySet();
         }
 
-        @Override // com.google.common.collect.AbstractMapBasedMultimap.SortedAsMap, java.util.SortedMap, java.util.NavigableMap
+        @Override
         public NavigableMap<K, Collection<V>> subMap(@ParametricNullness K fromKey, @ParametricNullness K toKey) {
             return subMap(fromKey, true, toKey, false);
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         public NavigableMap<K, Collection<V>> subMap(@ParametricNullness K fromKey, boolean fromInclusive, @ParametricNullness K toKey, boolean toInclusive) {
             return new NavigableAsMap(sortedMap().subMap(fromKey, fromInclusive, toKey, toInclusive));
         }
 
-        @Override // com.google.common.collect.AbstractMapBasedMultimap.SortedAsMap, java.util.SortedMap, java.util.NavigableMap
+        @Override
         public NavigableMap<K, Collection<V>> headMap(@ParametricNullness K toKey) {
             return headMap(toKey, false);
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         public NavigableMap<K, Collection<V>> headMap(@ParametricNullness K toKey, boolean inclusive) {
             return new NavigableAsMap(sortedMap().headMap(toKey, inclusive));
         }
 
-        @Override // com.google.common.collect.AbstractMapBasedMultimap.SortedAsMap, java.util.SortedMap, java.util.NavigableMap
+        @Override
         public NavigableMap<K, Collection<V>> tailMap(@ParametricNullness K fromKey) {
             return tailMap(fromKey, true);
         }
 
-        @Override // java.util.NavigableMap
+        @Override
         public NavigableMap<K, Collection<V>> tailMap(@ParametricNullness K fromKey, boolean inclusive) {
             return new NavigableAsMap(sortedMap().tailMap(fromKey, inclusive));
         }

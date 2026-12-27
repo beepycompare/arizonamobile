@@ -5,8 +5,6 @@ import android.os.Parcelable;
 import com.google.android.gms.common.internal.Objects;
 import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class ApiMetadata extends AbstractSafeParcelable {
     public static final ApiMetadata zza;
     private final ComplianceOptions zzc;
@@ -15,8 +13,6 @@ public final class ApiMetadata extends AbstractSafeParcelable {
     public static final Parcelable.Creator<ApiMetadata> CREATOR = zza.zza();
     private static final ApiMetadata zzb = newBuilder().build();
 
-    /* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-    /* loaded from: classes4.dex */
     public static final class Builder {
         private ComplianceOptions zza;
         private boolean zzb = false;
@@ -38,7 +34,7 @@ public final class ApiMetadata extends AbstractSafeParcelable {
             return this;
         }
 
-        final /* synthetic */ Builder zza(boolean z) {
+        final Builder zza(boolean z) {
             this.zzc = z;
             return this;
         }
@@ -50,8 +46,7 @@ public final class ApiMetadata extends AbstractSafeParcelable {
         zza = newBuilder.build();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ApiMetadata(ComplianceOptions complianceOptions, boolean z) {
+    ApiMetadata(ComplianceOptions complianceOptions, boolean z) {
         this.zzc = complianceOptions;
         this.zzd = z;
     }
@@ -99,7 +94,7 @@ public final class ApiMetadata extends AbstractSafeParcelable {
         return sb.toString();
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public final void writeToParcel(Parcel parcel, int i) {
         if (this.zze) {
             parcel.setDataPosition(parcel.dataPosition() - 4);
@@ -113,7 +108,7 @@ public final class ApiMetadata extends AbstractSafeParcelable {
         SafeParcelWriter.finishObjectHeader(parcel, beginObjectHeader);
     }
 
-    final /* synthetic */ void zza(boolean z) {
+    final void zza(boolean z) {
         this.zze = z;
     }
 }

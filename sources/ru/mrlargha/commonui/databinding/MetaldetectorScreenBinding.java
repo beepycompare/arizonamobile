@@ -13,7 +13,6 @@ import androidx.viewbinding.ViewBindings;
 import com.google.android.material.button.MaterialButton;
 import ru.mrlargha.commonui.R;
 import ru.mrlargha.commonui.elements.metaldetector.LocatorView;
-/* loaded from: classes6.dex */
 public final class MetaldetectorScreenBinding implements ViewBinding {
     public final MaterialButton digButton;
     public final Guideline guideline2;
@@ -35,7 +34,7 @@ public final class MetaldetectorScreenBinding implements ViewBinding {
         this.textView11 = textView11;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

@@ -37,9 +37,7 @@ import ru.mrlargha.feature.arizona.cases.CasesUsedModel;
 import ru.mrlargha.feature.arizona.cases.CasesUsedType;
 import ru.mrlargha.feature.arizona.cases.databinding.ArizonaCasesOpenItemBinding;
 import ru.mrlargha.feature.arizona.cases.pages.adapters.CasesOpenAdapter;
-/* compiled from: CasesOpenAdapter.kt */
 @Metadata(d1 = {"\u0000b\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\b\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0007\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010!\n\u0002\b\u0003\n\u0002\u0010#\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010 \n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0007\u0018\u00002\u0012\u0012\u0004\u0012\u00020\u0002\u0012\b\u0012\u00060\u0003R\u00020\u00000\u0001:\u0002./BM\u0012!\u0010\u0004\u001a\u001d\u0012\u0013\u0012\u00110\u0006¢\u0006\f\b\u0007\u0012\b\b\b\u0012\u0004\b\b(\t\u0012\u0004\u0012\u00020\n0\u0005\u0012!\u0010\u000b\u001a\u001d\u0012\u0013\u0012\u00110\u0006¢\u0006\f\b\u0007\u0012\b\b\b\u0012\u0004\b\b(\t\u0012\u0004\u0012\u00020\n0\u0005¢\u0006\u0004\b\f\u0010\rJ\u000e\u0010\u001f\u001a\u00020\n2\u0006\u0010 \u001a\u00020!J\u0006\u0010\"\u001a\u00020\nJ\u0006\u0010#\u001a\u00020\nJ\u0018\u0010$\u001a\u00020\n2\u000e\u0010%\u001a\n\u0012\u0004\u0012\u00020\u0002\u0018\u00010&H\u0016J\u001c\u0010'\u001a\u00060\u0003R\u00020\u00002\u0006\u0010(\u001a\u00020)2\u0006\u0010*\u001a\u00020\u0006H\u0016J\u001c\u0010+\u001a\u00020\n2\n\u0010,\u001a\u00060\u0003R\u00020\u00002\u0006\u0010-\u001a\u00020\u0006H\u0016R,\u0010\u0004\u001a\u001d\u0012\u0013\u0012\u00110\u0006¢\u0006\f\b\u0007\u0012\b\b\b\u0012\u0004\b\b(\t\u0012\u0004\u0012\u00020\n0\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000fR,\u0010\u000b\u001a\u001d\u0012\u0013\u0012\u00110\u0006¢\u0006\f\b\u0007\u0012\b\b\b\u0012\u0004\b\b(\t\u0012\u0004\u0012\u00020\n0\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u000fR\u001e\u0010\u0013\u001a\u00020\u00122\u0006\u0010\u0011\u001a\u00020\u0012@BX\u0086\u000e¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0014R*\u0010\u0016\u001a\b\u0012\u0004\u0012\u00020\u00060\u00152\f\u0010\u0011\u001a\b\u0012\u0004\u0012\u00020\u00060\u0015@BX\u0086\u000e¢\u0006\b\n\u0000\u001a\u0004\b\u0017\u0010\u0018R*\u0010\u001a\u001a\b\u0012\u0004\u0012\u00020\u00060\u00192\f\u0010\u0011\u001a\b\u0012\u0004\u0012\u00020\u00060\u0019@BX\u0086\u000e¢\u0006\b\n\u0000\u001a\u0004\b\u001b\u0010\u001cR\u0014\u0010\u001d\u001a\b\u0012\u0004\u0012\u00020\u001e0\u0015X\u0082\u000e¢\u0006\u0002\n\u0000¨\u00060"}, d2 = {"Lru/mrlargha/feature/arizona/cases/pages/adapters/CasesOpenAdapter;", "Landroidx/recyclerview/widget/ListAdapter;", "Lru/mrlargha/feature/arizona/cases/CasesGuaranteedPrizeModel;", "Lru/mrlargha/feature/arizona/cases/pages/adapters/CasesOpenAdapter$OpenViewHolder;", "onClick", "Lkotlin/Function1;", "", "Lkotlin/ParameterName;", "name", "cost", "", "updateCost", "<init>", "(Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)V", "getOnClick", "()Lkotlin/jvm/functions/Function1;", "getUpdateCost", "value", "", "isOpen", "()Z", "", "selectList", "getSelectList", "()Ljava/util/List;", "", "openList", "getOpenList", "()Ljava/util/Set;", "usedPrize", "Lru/mrlargha/feature/arizona/cases/CasesUsedModel;", "clearSelectList", "usedType", "Lru/mrlargha/feature/arizona/cases/CasesUsedType;", "switchIsOpen", "setOpenedList", "submitList", "list", "", "onCreateViewHolder", "parent", "Landroid/view/ViewGroup;", "viewType", "onBindViewHolder", "holder", "position", "OpenViewHolder", "DiffUtilCallback", "cases"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class CasesOpenAdapter extends ListAdapter<CasesGuaranteedPrizeModel, OpenViewHolder> {
     private boolean isOpen;
     private final Function1<Integer, Unit> onClick;
@@ -56,8 +54,6 @@ public final class CasesOpenAdapter extends ListAdapter<CasesGuaranteedPrizeMode
         return this.updateCost;
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
     public CasesOpenAdapter(Function1<? super Integer, Unit> onClick, Function1<? super Integer, Unit> updateCost) {
         super(new DiffUtilCallback());
         Intrinsics.checkNotNullParameter(onClick, "onClick");
@@ -103,7 +99,7 @@ public final class CasesOpenAdapter extends ListAdapter<CasesGuaranteedPrizeMode
         }
     }
 
-    @Override // androidx.recyclerview.widget.ListAdapter
+    @Override
     public void submitList(List<CasesGuaranteedPrizeModel> list) {
         this.openList.clear();
         this.isOpen = false;
@@ -112,18 +108,14 @@ public final class CasesOpenAdapter extends ListAdapter<CasesGuaranteedPrizeMode
         super.submitList(list);
     }
 
-    /* compiled from: CasesOpenAdapter.kt */
     @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0005\n\u0002\u0010\u000b\n\u0000\b\u0086\u0004\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0016\u0010\b\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\rJ\u0018\u0010\u000e\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\rH\u0002J \u0010\u000f\u001a\u00020\t2\u0006\u0010\u0010\u001a\u00020\r2\u0006\u0010\u0011\u001a\u00020\r2\u0006\u0010\u0012\u001a\u00020\u0013H\u0002R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007¨\u0006\u0014"}, d2 = {"Lru/mrlargha/feature/arizona/cases/pages/adapters/CasesOpenAdapter$OpenViewHolder;", "Landroidx/recyclerview/widget/RecyclerView$ViewHolder;", "binding", "Lru/mrlargha/feature/arizona/cases/databinding/ArizonaCasesOpenItemBinding;", "<init>", "(Lru/mrlargha/feature/arizona/cases/pages/adapters/CasesOpenAdapter;Lru/mrlargha/feature/arizona/cases/databinding/ArizonaCasesOpenItemBinding;)V", "getBinding", "()Lru/mrlargha/feature/arizona/cases/databinding/ArizonaCasesOpenItemBinding;", "onBind", "", CommonUrlParts.MODEL, "Lru/mrlargha/feature/arizona/cases/CasesGuaranteedPrizeModel;", "position", "", "initialize", "setupListeners", TtmlNode.ATTR_ID, "cost", "isHave", "", "cases"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public final class OpenViewHolder extends RecyclerView.ViewHolder {
         private final ArizonaCasesOpenItemBinding binding;
-        final /* synthetic */ CasesOpenAdapter this$0;
+        final CasesOpenAdapter this$0;
 
-        /* compiled from: CasesOpenAdapter.kt */
         @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes6.dex */
-        public static final /* synthetic */ class WhenMappings {
-            public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+        public static final class WhenMappings {
+            public static final int[] $EnumSwitchMapping$0;
 
             static {
                 int[] iArr = new int[CasesUsedType.values().length];
@@ -139,15 +131,12 @@ public final class CasesOpenAdapter extends ListAdapter<CasesGuaranteedPrizeMode
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public static final void initialize$lambda$0$3(View view) {
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public static final void setupListeners$lambda$0$1(View view) {
         }
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         public OpenViewHolder(CasesOpenAdapter casesOpenAdapter, ArizonaCasesOpenItemBinding binding) {
             super(binding.getRoot());
             Intrinsics.checkNotNullParameter(binding, "binding");
@@ -205,7 +194,7 @@ public final class CasesOpenAdapter extends ListAdapter<CasesGuaranteedPrizeMode
                     Intrinsics.checkNotNullExpressionValue(ivPrize2, "ivPrize");
                     CasesResponseKt.getCaseImageUrl(ivPrize2, itemsInfo.getIcon());
                 }
-                arizonaCasesOpenItemBinding.tvTitle.setText(itemsInfo.getName() + "\n" + casesGuaranteedPrizeModel.m11986getCount());
+                arizonaCasesOpenItemBinding.tvTitle.setText(itemsInfo.getName() + "\n" + casesGuaranteedPrizeModel.m11988getCount());
             }
             arizonaCasesOpenItemBinding.tvCost.setText("+" + casesGuaranteedPrizeModel.getShards());
             TextView tvClose = arizonaCasesOpenItemBinding.tvClose;
@@ -242,8 +231,8 @@ public final class CasesOpenAdapter extends ListAdapter<CasesGuaranteedPrizeMode
                     LinearLayout costContainer2 = arizonaCasesOpenItemBinding.costContainer;
                     Intrinsics.checkNotNullExpressionValue(costContainer2, "costContainer");
                     costContainer2.setVisibility(0);
-                    arizonaCasesOpenItemBinding.getRoot().setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.arizona.cases.pages.adapters.CasesOpenAdapter$OpenViewHolder$$ExternalSyntheticLambda0
-                        @Override // android.view.View.OnClickListener
+                    arizonaCasesOpenItemBinding.getRoot().setOnClickListener(new View.OnClickListener() {
+                        @Override
                         public final void onClick(View view) {
                             CasesOpenAdapter.OpenViewHolder.initialize$lambda$0$3(view);
                         }
@@ -331,16 +320,16 @@ public final class CasesOpenAdapter extends ListAdapter<CasesGuaranteedPrizeMode
             final CasesOpenAdapter casesOpenAdapter = this.this$0;
             if (casesOpenAdapter.isOpen()) {
                 if (!z && casesOpenAdapter.getCurrentList().size() > 1) {
-                    arizonaCasesOpenItemBinding.getRoot().setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.arizona.cases.pages.adapters.CasesOpenAdapter$OpenViewHolder$$ExternalSyntheticLambda1
-                        @Override // android.view.View.OnClickListener
+                    arizonaCasesOpenItemBinding.getRoot().setOnClickListener(new View.OnClickListener() {
+                        @Override
                         public final void onClick(View view) {
                             CasesOpenAdapter.OpenViewHolder.setupListeners$lambda$0$0(CasesOpenAdapter.this, i, i2, this, view);
                         }
                     });
                     return;
                 } else {
-                    arizonaCasesOpenItemBinding.getRoot().setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.arizona.cases.pages.adapters.CasesOpenAdapter$OpenViewHolder$$ExternalSyntheticLambda2
-                        @Override // android.view.View.OnClickListener
+                    arizonaCasesOpenItemBinding.getRoot().setOnClickListener(new View.OnClickListener() {
+                        @Override
                         public final void onClick(View view) {
                             CasesOpenAdapter.OpenViewHolder.setupListeners$lambda$0$1(view);
                         }
@@ -348,15 +337,14 @@ public final class CasesOpenAdapter extends ListAdapter<CasesGuaranteedPrizeMode
                     return;
                 }
             }
-            arizonaCasesOpenItemBinding.getRoot().setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.arizona.cases.pages.adapters.CasesOpenAdapter$OpenViewHolder$$ExternalSyntheticLambda3
-                @Override // android.view.View.OnClickListener
+            arizonaCasesOpenItemBinding.getRoot().setOnClickListener(new View.OnClickListener() {
+                @Override
                 public final void onClick(View view) {
                     CasesOpenAdapter.OpenViewHolder.setupListeners$lambda$0$2(CasesOpenAdapter.this, i, this, view);
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public static final void setupListeners$lambda$0$0(CasesOpenAdapter casesOpenAdapter, int i, int i2, OpenViewHolder openViewHolder, View view) {
             if (casesOpenAdapter.getSelectList().contains(Integer.valueOf(i))) {
                 casesOpenAdapter.getSelectList().remove(Integer.valueOf(i));
@@ -368,7 +356,6 @@ public final class CasesOpenAdapter extends ListAdapter<CasesGuaranteedPrizeMode
             casesOpenAdapter.notifyItemChanged(openViewHolder.getBindingAdapterPosition());
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public static final void setupListeners$lambda$0$2(CasesOpenAdapter casesOpenAdapter, int i, OpenViewHolder openViewHolder, View view) {
             casesOpenAdapter.getSelectList().add(Integer.valueOf(i));
             casesOpenAdapter.setOpenedList();
@@ -376,7 +363,7 @@ public final class CasesOpenAdapter extends ListAdapter<CasesGuaranteedPrizeMode
         }
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public OpenViewHolder onCreateViewHolder(ViewGroup parent, int i) {
         Intrinsics.checkNotNullParameter(parent, "parent");
         ArizonaCasesOpenItemBinding inflate = ArizonaCasesOpenItemBinding.inflate(LayoutInflater.from(parent.getContext()), parent, false);
@@ -384,7 +371,7 @@ public final class CasesOpenAdapter extends ListAdapter<CasesGuaranteedPrizeMode
         return new OpenViewHolder(this, inflate);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public void onBindViewHolder(OpenViewHolder holder, int i) {
         Intrinsics.checkNotNullParameter(holder, "holder");
         CasesGuaranteedPrizeModel casesGuaranteedPrizeModel = getCurrentList().get(i);
@@ -392,18 +379,16 @@ public final class CasesOpenAdapter extends ListAdapter<CasesGuaranteedPrizeMode
         holder.onBind(casesGuaranteedPrizeModel, i);
     }
 
-    /* compiled from: CasesOpenAdapter.kt */
     @Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0004\b\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001B\u0007¢\u0006\u0004\b\u0003\u0010\u0004J\u0018\u0010\u0005\u001a\u00020\u00062\u0006\u0010\u0007\u001a\u00020\u00022\u0006\u0010\b\u001a\u00020\u0002H\u0016J\u0018\u0010\t\u001a\u00020\u00062\u0006\u0010\u0007\u001a\u00020\u00022\u0006\u0010\b\u001a\u00020\u0002H\u0016¨\u0006\n"}, d2 = {"Lru/mrlargha/feature/arizona/cases/pages/adapters/CasesOpenAdapter$DiffUtilCallback;", "Landroidx/recyclerview/widget/DiffUtil$ItemCallback;", "Lru/mrlargha/feature/arizona/cases/CasesGuaranteedPrizeModel;", "<init>", "()V", "areItemsTheSame", "", "oldItem", "newItem", "areContentsTheSame", "cases"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     private static final class DiffUtilCallback extends DiffUtil.ItemCallback<CasesGuaranteedPrizeModel> {
-        @Override // androidx.recyclerview.widget.DiffUtil.ItemCallback
+        @Override
         public boolean areItemsTheSame(CasesGuaranteedPrizeModel oldItem, CasesGuaranteedPrizeModel newItem) {
             Intrinsics.checkNotNullParameter(oldItem, "oldItem");
             Intrinsics.checkNotNullParameter(newItem, "newItem");
             return oldItem.getItem() == newItem.getItem();
         }
 
-        @Override // androidx.recyclerview.widget.DiffUtil.ItemCallback
+        @Override
         public boolean areContentsTheSame(CasesGuaranteedPrizeModel oldItem, CasesGuaranteedPrizeModel newItem) {
             Intrinsics.checkNotNullParameter(oldItem, "oldItem");
             Intrinsics.checkNotNullParameter(newItem, "newItem");

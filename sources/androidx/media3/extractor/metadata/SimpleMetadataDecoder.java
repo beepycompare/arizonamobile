@@ -3,11 +3,10 @@ package androidx.media3.extractor.metadata;
 import androidx.media3.common.Metadata;
 import com.google.common.base.Preconditions;
 import java.nio.ByteBuffer;
-/* loaded from: classes3.dex */
 public abstract class SimpleMetadataDecoder implements MetadataDecoder {
     protected abstract Metadata decode(MetadataInputBuffer metadataInputBuffer, ByteBuffer byteBuffer);
 
-    @Override // androidx.media3.extractor.metadata.MetadataDecoder
+    @Override
     public final Metadata decode(MetadataInputBuffer metadataInputBuffer) {
         ByteBuffer byteBuffer = (ByteBuffer) Preconditions.checkNotNull(metadataInputBuffer.data);
         Preconditions.checkArgument(byteBuffer.position() == 0 && byteBuffer.hasArray() && byteBuffer.arrayOffset() == 0);

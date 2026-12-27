@@ -6,7 +6,6 @@ import android.view.ViewGroup;
 import androidx.emoji.widget.EmojiTextView;
 import androidx.viewbinding.ViewBinding;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class KeyboardEmojiItemViewBinding implements ViewBinding {
     private final EmojiTextView rootView;
 
@@ -14,7 +13,7 @@ public final class KeyboardEmojiItemViewBinding implements ViewBinding {
         this.rootView = rootView;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public EmojiTextView getRoot() {
         return this.rootView;
     }

@@ -4,7 +4,6 @@ import android.content.Context;
 import android.net.Uri;
 import android.provider.DocumentsContract;
 import java.io.File;
-/* loaded from: classes2.dex */
 public abstract class DocumentFile {
     static final String TAG = "DocumentFile";
     private final DocumentFile mParent;
@@ -41,8 +40,7 @@ public abstract class DocumentFile {
 
     public abstract boolean renameTo(String str);
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public DocumentFile(DocumentFile documentFile) {
+    DocumentFile(DocumentFile documentFile) {
         this.mParent = documentFile;
     }
 

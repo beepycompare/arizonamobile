@@ -9,7 +9,6 @@ import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* loaded from: classes5.dex */
 public final class Request {
     private static final long TOO_LONG_LOG = TimeUnit.SECONDS.toNanos(5);
     public final boolean centerCrop;
@@ -100,8 +99,7 @@ public final class Request {
         return sb.toString();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public String logId() {
+    String logId() {
         long nanoTime = System.nanoTime() - this.started;
         if (nanoTime > TOO_LONG_LOG) {
             return plainId() + '+' + TimeUnit.NANOSECONDS.toSeconds(nanoTime) + 's';
@@ -109,13 +107,11 @@ public final class Request {
         return plainId() + '+' + TimeUnit.NANOSECONDS.toMillis(nanoTime) + AccessibilityNodeInfoCompat.MathInfoCompat.MATH_TAG_STRING_LITERAL;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public String plainId() {
+    String plainId() {
         return "[R" + this.id + AbstractJsonLexerKt.END_LIST;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public String getName() {
+    String getName() {
         Uri uri = this.uri;
         if (uri != null) {
             return String.valueOf(uri.getPath());
@@ -127,18 +123,15 @@ public final class Request {
         return (this.targetWidth == 0 && this.targetHeight == 0) ? false : true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean needsTransformation() {
+    boolean needsTransformation() {
         return needsMatrixTransform() || hasCustomTransformations();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean needsMatrixTransform() {
+    boolean needsMatrixTransform() {
         return hasSize() || this.rotationDegrees != 0.0f;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean hasCustomTransformations() {
+    boolean hasCustomTransformations() {
         return this.transformations != null;
     }
 
@@ -146,7 +139,6 @@ public final class Request {
         return new Builder();
     }
 
-    /* loaded from: classes5.dex */
     public static final class Builder {
         private boolean centerCrop;
         private int centerCropGravity;
@@ -174,8 +166,7 @@ public final class Request {
             setResourceId(i);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public Builder(Uri uri, int i, Bitmap.Config config) {
+        Builder(Uri uri, int i, Bitmap.Config config) {
             this.uri = uri;
             this.resourceId = i;
             this.config = config;
@@ -203,18 +194,15 @@ public final class Request {
             this.priority = request.priority;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public boolean hasImage() {
+        boolean hasImage() {
             return (this.uri == null && this.resourceId == 0) ? false : true;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public boolean hasSize() {
+        boolean hasSize() {
             return (this.targetWidth == 0 && this.targetHeight == 0) ? false : true;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public boolean hasPriority() {
+        boolean hasPriority() {
             return this.priority != null;
         }
 

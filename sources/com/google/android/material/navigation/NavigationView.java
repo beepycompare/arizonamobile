@@ -9,7 +9,6 @@ import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.InsetDrawable;
-import android.graphics.drawable.RippleDrawable;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Parcel;
@@ -28,7 +27,6 @@ import android.view.ViewTreeObserver;
 import androidx.activity.BackEventCompat;
 import androidx.appcompat.content.res.AppCompatResources;
 import androidx.appcompat.view.SupportMenuInflater;
-import androidx.appcompat.view.menu.MenuBuilder;
 import androidx.appcompat.view.menu.MenuItemImpl;
 import androidx.appcompat.widget.TintTypedArray;
 import androidx.core.view.WindowInsetsCompat;
@@ -37,28 +35,21 @@ import androidx.drawerlayout.widget.DrawerLayout;
 import com.google.android.material.R;
 import com.google.android.material.animation.AnimationUtils;
 import com.google.android.material.canvas.CanvasCompat;
-import com.google.android.material.drawable.DrawableUtils;
-import com.google.android.material.focus.FocusRingDrawable;
 import com.google.android.material.internal.ContextUtils;
 import com.google.android.material.internal.EdgeToEdgeUtils;
 import com.google.android.material.internal.NavigationMenu;
 import com.google.android.material.internal.NavigationMenuPresenter;
 import com.google.android.material.internal.ScrimInsetsFrameLayout;
-import com.google.android.material.internal.ThemeEnforcement;
 import com.google.android.material.internal.WindowUtils;
 import com.google.android.material.motion.MaterialBackHandler;
 import com.google.android.material.motion.MaterialBackOrchestrator;
 import com.google.android.material.motion.MaterialSideContainerBackHelper;
 import com.google.android.material.resources.MaterialResources;
-import com.google.android.material.ripple.RippleUtils;
 import com.google.android.material.shape.MaterialShapeDrawable;
 import com.google.android.material.shape.MaterialShapeUtils;
 import com.google.android.material.shape.ShapeAppearanceModel;
 import com.google.android.material.shape.ShapeableDelegate;
-import com.google.android.material.theme.overlay.MaterialThemeOverlay;
 import java.lang.ref.WeakReference;
-import java.util.Objects;
-/* loaded from: classes4.dex */
 public class NavigationView extends ScrimInsetsFrameLayout implements MaterialBackHandler {
     private static final int PRESENTER_NAVIGATION_VIEW_ID = 1;
     private final DrawerLayout.DrawerListener backDrawerListener;
@@ -85,7 +76,6 @@ public class NavigationView extends ScrimInsetsFrameLayout implements MaterialBa
     private static final int[] DISABLED_STATE_SET = {-16842910};
     private static final int DEF_STYLE_RES = R.style.Widget_Design_NavigationView;
 
-    /* loaded from: classes4.dex */
     public interface OnNavigationItemSelectedListener {
         boolean onNavigationItemSelected(MenuItem menuItem);
     }
@@ -98,171 +88,19 @@ public class NavigationView extends ScrimInsetsFrameLayout implements MaterialBa
         this(context, attributeSet, R.attr.navigationViewStyle);
     }
 
-    /* JADX WARN: Illegal instructions before constructor call */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public NavigationView(Context context, AttributeSet attributeSet, int i) {
-        super(MaterialThemeOverlay.wrap(context, attributeSet, i, r5), attributeSet, i);
-        ColorStateList createDefaultColorStateList;
-        int i2;
-        int i3;
-        int i4 = DEF_STYLE_RES;
-        NavigationMenuPresenter navigationMenuPresenter = new NavigationMenuPresenter();
-        this.presenter = navigationMenuPresenter;
-        this.tmpLocation = new int[2];
-        this.topInsetScrimEnabled = true;
-        this.bottomInsetScrimEnabled = true;
-        this.startInsetScrimEnabled = true;
-        this.endInsetScrimEnabled = true;
-        this.drawerLayoutCornerSize = 0;
-        this.shapeableDelegate = ShapeableDelegate.create(this);
-        this.sideContainerBackHelper = new MaterialSideContainerBackHelper(this);
-        this.backOrchestrator = new MaterialBackOrchestrator(this);
-        this.backDrawerListener = new DrawerLayout.SimpleDrawerListener() { // from class: com.google.android.material.navigation.NavigationView.1
-            @Override // androidx.drawerlayout.widget.DrawerLayout.SimpleDrawerListener, androidx.drawerlayout.widget.DrawerLayout.DrawerListener
-            public void onDrawerOpened(View view) {
-                NavigationView navigationView = NavigationView.this;
-                if (view == navigationView) {
-                    final MaterialBackOrchestrator materialBackOrchestrator = navigationView.backOrchestrator;
-                    Objects.requireNonNull(materialBackOrchestrator);
-                    view.post(new Runnable() { // from class: com.google.android.material.navigation.NavigationView$1$$ExternalSyntheticLambda0
-                        @Override // java.lang.Runnable
-                        public final void run() {
-                            MaterialBackOrchestrator.this.startListeningForBackCallbacksWithPriorityOverlay();
-                        }
-                    });
-                }
-            }
-
-            @Override // androidx.drawerlayout.widget.DrawerLayout.SimpleDrawerListener, androidx.drawerlayout.widget.DrawerLayout.DrawerListener
-            public void onDrawerClosed(View view) {
-                NavigationView navigationView = NavigationView.this;
-                if (view == navigationView) {
-                    navigationView.backOrchestrator.stopListeningForBackCallbacks();
-                    NavigationView.this.maybeClearCornerSizeAnimationForDrawerLayout();
-                }
-            }
-        };
-        this.focusDrawerListener = new FocusDrawerListener();
-        Context context2 = getContext();
-        NavigationMenu navigationMenu = new NavigationMenu(context2);
-        this.menu = navigationMenu;
-        TintTypedArray obtainTintedStyledAttributes = ThemeEnforcement.obtainTintedStyledAttributes(context2, attributeSet, R.styleable.NavigationView, i, i4, new int[0]);
-        if (obtainTintedStyledAttributes.hasValue(R.styleable.NavigationView_android_background)) {
-            setBackground(obtainTintedStyledAttributes.getDrawable(R.styleable.NavigationView_android_background));
-        }
-        int dimensionPixelSize = obtainTintedStyledAttributes.getDimensionPixelSize(R.styleable.NavigationView_drawerLayoutCornerSize, 0);
-        this.drawerLayoutCornerSize = dimensionPixelSize;
-        this.drawerLayoutCornerSizeBackAnimationEnabled = dimensionPixelSize == 0;
-        this.drawerLayoutCornerSizeBackAnimationMax = getResources().getDimensionPixelSize(R.dimen.m3_navigation_drawer_layout_corner_size);
-        Drawable background = getBackground();
-        ColorStateList colorStateListOrNull = DrawableUtils.getColorStateListOrNull(background);
-        if (background == null || colorStateListOrNull != null) {
-            MaterialShapeDrawable materialShapeDrawable = new MaterialShapeDrawable(ShapeAppearanceModel.builder(context2, attributeSet, i, i4).build());
-            if (colorStateListOrNull != null) {
-                materialShapeDrawable.setFillColor(colorStateListOrNull);
-            }
-            materialShapeDrawable.initializeElevationOverlay(context2);
-            setBackground(materialShapeDrawable);
-        }
-        if (obtainTintedStyledAttributes.hasValue(R.styleable.NavigationView_elevation)) {
-            setElevation(obtainTintedStyledAttributes.getDimensionPixelSize(R.styleable.NavigationView_elevation, 0));
-        }
-        setFitsSystemWindows(obtainTintedStyledAttributes.getBoolean(R.styleable.NavigationView_android_fitsSystemWindows, false));
-        this.maxWidth = obtainTintedStyledAttributes.getDimensionPixelSize(R.styleable.NavigationView_android_maxWidth, 0);
-        ColorStateList colorStateList = obtainTintedStyledAttributes.hasValue(R.styleable.NavigationView_subheaderColor) ? obtainTintedStyledAttributes.getColorStateList(R.styleable.NavigationView_subheaderColor) : null;
-        int resourceId = obtainTintedStyledAttributes.hasValue(R.styleable.NavigationView_subheaderTextAppearance) ? obtainTintedStyledAttributes.getResourceId(R.styleable.NavigationView_subheaderTextAppearance, 0) : 0;
-        if (resourceId == 0 && colorStateList == null) {
-            colorStateList = createDefaultColorStateList(16842808);
-        }
-        if (obtainTintedStyledAttributes.hasValue(R.styleable.NavigationView_itemIconTint)) {
-            createDefaultColorStateList = obtainTintedStyledAttributes.getColorStateList(R.styleable.NavigationView_itemIconTint);
-        } else {
-            createDefaultColorStateList = createDefaultColorStateList(16842808);
-        }
-        int resourceId2 = obtainTintedStyledAttributes.hasValue(R.styleable.NavigationView_itemTextAppearance) ? obtainTintedStyledAttributes.getResourceId(R.styleable.NavigationView_itemTextAppearance, 0) : 0;
-        boolean z = obtainTintedStyledAttributes.getBoolean(R.styleable.NavigationView_itemTextAppearanceActiveBoldEnabled, true);
-        if (obtainTintedStyledAttributes.hasValue(R.styleable.NavigationView_itemIconSize)) {
-            setItemIconSize(obtainTintedStyledAttributes.getDimensionPixelSize(R.styleable.NavigationView_itemIconSize, 0));
-        }
-        ColorStateList colorStateList2 = obtainTintedStyledAttributes.hasValue(R.styleable.NavigationView_itemTextColor) ? obtainTintedStyledAttributes.getColorStateList(R.styleable.NavigationView_itemTextColor) : null;
-        if (resourceId2 == 0 && colorStateList2 == null) {
-            colorStateList2 = createDefaultColorStateList(16842806);
-        }
-        Drawable drawable = obtainTintedStyledAttributes.getDrawable(R.styleable.NavigationView_itemBackground);
-        if (drawable == null && hasShapeAppearance(obtainTintedStyledAttributes)) {
-            drawable = createDefaultItemBackground(obtainTintedStyledAttributes);
-            ColorStateList colorStateList3 = MaterialResources.getColorStateList(context2, obtainTintedStyledAttributes, R.styleable.NavigationView_itemRippleColor);
-            if (colorStateList3 != null) {
-                RippleDrawable rippleDrawable = new RippleDrawable(RippleUtils.sanitizeRippleDrawableColor(colorStateList3), null, createDefaultItemDrawable(obtainTintedStyledAttributes, null));
-                FocusRingDrawable layer = FocusRingDrawable.layer(context2, rippleDrawable);
-                if (layer != null) {
-                    layer.setFocusRingShapeAppearance(this.itemShapeAppearanceModel);
-                }
-                navigationMenuPresenter.setItemForeground(rippleDrawable);
-            }
-        }
-        if (obtainTintedStyledAttributes.hasValue(R.styleable.NavigationView_itemHorizontalPadding)) {
-            i2 = 0;
-            setItemHorizontalPadding(obtainTintedStyledAttributes.getDimensionPixelSize(R.styleable.NavigationView_itemHorizontalPadding, 0));
-        } else {
-            i2 = 0;
-        }
-        if (obtainTintedStyledAttributes.hasValue(R.styleable.NavigationView_itemVerticalPadding)) {
-            setItemVerticalPadding(obtainTintedStyledAttributes.getDimensionPixelSize(R.styleable.NavigationView_itemVerticalPadding, i2));
-        }
-        setDividerInsetStart(obtainTintedStyledAttributes.getDimensionPixelSize(R.styleable.NavigationView_dividerInsetStart, i2));
-        setDividerInsetEnd(obtainTintedStyledAttributes.getDimensionPixelSize(R.styleable.NavigationView_dividerInsetEnd, i2));
-        setSubheaderInsetStart(obtainTintedStyledAttributes.getDimensionPixelSize(R.styleable.NavigationView_subheaderInsetStart, i2));
-        setSubheaderInsetEnd(obtainTintedStyledAttributes.getDimensionPixelSize(R.styleable.NavigationView_subheaderInsetEnd, i2));
-        setTopInsetScrimEnabled(obtainTintedStyledAttributes.getBoolean(R.styleable.NavigationView_topInsetScrimEnabled, this.topInsetScrimEnabled));
-        setBottomInsetScrimEnabled(obtainTintedStyledAttributes.getBoolean(R.styleable.NavigationView_bottomInsetScrimEnabled, this.bottomInsetScrimEnabled));
-        setStartInsetScrimEnabled(obtainTintedStyledAttributes.getBoolean(R.styleable.NavigationView_startInsetScrimEnabled, this.startInsetScrimEnabled));
-        setEndInsetScrimEnabled(obtainTintedStyledAttributes.getBoolean(R.styleable.NavigationView_endInsetScrimEnabled, this.endInsetScrimEnabled));
-        int dimensionPixelSize2 = obtainTintedStyledAttributes.getDimensionPixelSize(R.styleable.NavigationView_itemIconPadding, 0);
-        setItemMaxLines(obtainTintedStyledAttributes.getInt(R.styleable.NavigationView_itemMaxLines, 1));
-        navigationMenu.setCallback(new MenuBuilder.Callback() { // from class: com.google.android.material.navigation.NavigationView.2
-            @Override // androidx.appcompat.view.menu.MenuBuilder.Callback
-            public void onMenuModeChange(MenuBuilder menuBuilder) {
-            }
-
-            @Override // androidx.appcompat.view.menu.MenuBuilder.Callback
-            public boolean onMenuItemSelected(MenuBuilder menuBuilder, MenuItem menuItem) {
-                return NavigationView.this.listener != null && NavigationView.this.listener.onNavigationItemSelected(menuItem);
-            }
-        });
-        navigationMenuPresenter.setId(1);
-        navigationMenuPresenter.initForMenu(context2, navigationMenu);
-        if (resourceId != 0) {
-            navigationMenuPresenter.setSubheaderTextAppearance(resourceId);
-        }
-        navigationMenuPresenter.setSubheaderColor(colorStateList);
-        navigationMenuPresenter.setItemIconTintList(createDefaultColorStateList);
-        navigationMenuPresenter.setOverScrollMode(getOverScrollMode());
-        if (resourceId2 != 0) {
-            navigationMenuPresenter.setItemTextAppearance(resourceId2);
-        }
-        navigationMenuPresenter.setItemTextAppearanceActiveBoldEnabled(z);
-        navigationMenuPresenter.setItemTextColor(colorStateList2);
-        navigationMenuPresenter.setItemBackground(drawable);
-        navigationMenuPresenter.setItemIconPadding(dimensionPixelSize2);
-        navigationMenu.addMenuPresenter(navigationMenuPresenter);
-        addView((View) navigationMenuPresenter.getMenuView(this));
-        if (obtainTintedStyledAttributes.hasValue(R.styleable.NavigationView_menu)) {
-            i3 = 0;
-            inflateMenu(obtainTintedStyledAttributes.getResourceId(R.styleable.NavigationView_menu, 0));
-        } else {
-            i3 = 0;
-        }
-        if (obtainTintedStyledAttributes.hasValue(R.styleable.NavigationView_headerLayout)) {
-            inflateHeaderView(obtainTintedStyledAttributes.getResourceId(R.styleable.NavigationView_headerLayout, i3));
-        }
-        obtainTintedStyledAttributes.recycle();
-        setupInsetScrimsListener();
+    public NavigationView(android.content.Context r17, android.util.AttributeSet r18, int r19) {
+        /*
+            Method dump skipped, instructions count: 630
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.material.navigation.NavigationView.<init>(android.content.Context, android.util.AttributeSet, int):void");
     }
 
-    @Override // android.view.View
+    @Override
     public void setOverScrollMode(int i) {
         super.setOverScrollMode(i);
         NavigationMenuPresenter navigationMenuPresenter = this.presenter;
@@ -297,7 +135,6 @@ public class NavigationView extends ScrimInsetsFrameLayout implements MaterialBa
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void maybeClearCornerSizeAnimationForDrawerLayout() {
         if (!this.drawerLayoutCornerSizeBackAnimationEnabled || this.drawerLayoutCornerSize == 0) {
             return;
@@ -310,9 +147,8 @@ public class NavigationView extends ScrimInsetsFrameLayout implements MaterialBa
         return tintTypedArray.hasValue(R.styleable.NavigationView_itemShapeAppearance) || tintTypedArray.hasValue(R.styleable.NavigationView_itemShapeAppearanceOverlay);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.android.material.internal.ScrimInsetsFrameLayout, android.view.ViewGroup, android.view.View
-    public void onAttachedToWindow() {
+    @Override
+    protected void onAttachedToWindow() {
         super.onAttachedToWindow();
         MaterialShapeUtils.setParentAbsoluteElevation(this);
         ViewParent parent = getParent();
@@ -331,9 +167,8 @@ public class NavigationView extends ScrimInsetsFrameLayout implements MaterialBa
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.android.material.internal.ScrimInsetsFrameLayout, android.view.ViewGroup, android.view.View
-    public void onDetachedFromWindow() {
+    @Override
+    protected void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         getViewTreeObserver().removeOnGlobalLayoutListener(this.onGlobalLayoutListener);
         ViewParent parent = getParent();
@@ -345,13 +180,13 @@ public class NavigationView extends ScrimInsetsFrameLayout implements MaterialBa
         this.backOrchestrator.stopListeningForBackCallbacks();
     }
 
-    @Override // android.view.View
+    @Override
     protected void onSizeChanged(int i, int i2, int i3, int i4) {
         super.onSizeChanged(i, i2, i3, i4);
         maybeUpdateCornerSizeForDrawerLayout(i, i2);
     }
 
-    @Override // android.view.View
+    @Override
     public void setElevation(float f) {
         super.setElevation(f);
         MaterialShapeUtils.setElevation(this, f);
@@ -368,7 +203,7 @@ public class NavigationView extends ScrimInsetsFrameLayout implements MaterialBa
         return new InsetDrawable((Drawable) materialShapeDrawable, tintTypedArray.getDimensionPixelSize(R.styleable.NavigationView_itemShapeInsetStart, 0), tintTypedArray.getDimensionPixelSize(R.styleable.NavigationView_itemShapeInsetTop, 0), tintTypedArray.getDimensionPixelSize(R.styleable.NavigationView_itemShapeInsetEnd, 0), tintTypedArray.getDimensionPixelSize(R.styleable.NavigationView_itemShapeInsetBottom, 0));
     }
 
-    @Override // android.view.View
+    @Override
     protected Parcelable onSaveInstanceState() {
         SavedState savedState = new SavedState(super.onSaveInstanceState());
         savedState.menuState = new Bundle();
@@ -376,7 +211,7 @@ public class NavigationView extends ScrimInsetsFrameLayout implements MaterialBa
         return savedState;
     }
 
-    @Override // android.view.View
+    @Override
     protected void onRestoreInstanceState(Parcelable parcelable) {
         if (!(parcelable instanceof SavedState)) {
             super.onRestoreInstanceState(parcelable);
@@ -391,7 +226,7 @@ public class NavigationView extends ScrimInsetsFrameLayout implements MaterialBa
         this.listener = onNavigationItemSelectedListener;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
+    @Override
     protected void onMeasure(int i, int i2) {
         int mode = View.MeasureSpec.getMode(i);
         if (mode == Integer.MIN_VALUE) {
@@ -402,23 +237,21 @@ public class NavigationView extends ScrimInsetsFrameLayout implements MaterialBa
         super.onMeasure(i, i2);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void dispatchDraw(Canvas canvas) {
-        this.shapeableDelegate.maybeClip(canvas, new CanvasCompat.CanvasOperation() { // from class: com.google.android.material.navigation.NavigationView$$ExternalSyntheticLambda0
-            @Override // com.google.android.material.canvas.CanvasCompat.CanvasOperation
+        this.shapeableDelegate.maybeClip(canvas, new CanvasCompat.CanvasOperation() {
+            @Override
             public final void run(Canvas canvas2) {
-                NavigationView.this.m9643xb790515(canvas2);
+                NavigationView.this.m9644xb790515(canvas2);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$dispatchDraw$0$com-google-android-material-navigation-NavigationView  reason: not valid java name */
-    public /* synthetic */ void m9643xb790515(Canvas canvas) {
+    void m9644xb790515(Canvas canvas) {
         super.dispatchDraw(canvas);
     }
 
-    @Override // com.google.android.material.internal.ScrimInsetsFrameLayout
+    @Override
     protected void onInsetsChanged(WindowInsetsCompat windowInsetsCompat) {
         this.presenter.dispatchApplyWindowInsets(windowInsetsCompat);
     }
@@ -622,13 +455,13 @@ public class NavigationView extends ScrimInsetsFrameLayout implements MaterialBa
         this.presenter.setSubheaderInsetEnd(i);
     }
 
-    @Override // com.google.android.material.motion.MaterialBackHandler
+    @Override
     public void startBackProgress(BackEventCompat backEventCompat) {
         requireDrawerLayoutParent();
         this.sideContainerBackHelper.startBackProgress(backEventCompat);
     }
 
-    @Override // com.google.android.material.motion.MaterialBackHandler
+    @Override
     public void updateBackProgress(BackEventCompat backEventCompat) {
         this.sideContainerBackHelper.updateBackProgress(backEventCompat, ((DrawerLayout.LayoutParams) requireDrawerLayoutParent().second).gravity);
         if (this.drawerLayoutCornerSizeBackAnimationEnabled) {
@@ -637,7 +470,7 @@ public class NavigationView extends ScrimInsetsFrameLayout implements MaterialBa
         }
     }
 
-    @Override // com.google.android.material.motion.MaterialBackHandler
+    @Override
     public void handleBackInvoked() {
         Pair<DrawerLayout, DrawerLayout.LayoutParams> requireDrawerLayoutParent = requireDrawerLayoutParent();
         DrawerLayout drawerLayout = (DrawerLayout) requireDrawerLayoutParent.first;
@@ -649,7 +482,7 @@ public class NavigationView extends ScrimInsetsFrameLayout implements MaterialBa
         this.sideContainerBackHelper.finishBackProgress(onHandleBackInvoked, ((DrawerLayout.LayoutParams) requireDrawerLayoutParent.second).gravity, DrawerLayoutUtils.getScrimCloseAnimatorListener(drawerLayout, this), DrawerLayoutUtils.getScrimCloseAnimatorUpdateListener(drawerLayout));
     }
 
-    @Override // com.google.android.material.motion.MaterialBackHandler
+    @Override
     public void cancelBackProgress() {
         requireDrawerLayoutParent();
         this.sideContainerBackHelper.cancelBackProgress();
@@ -692,8 +525,8 @@ public class NavigationView extends ScrimInsetsFrameLayout implements MaterialBa
     }
 
     private void setupInsetScrimsListener() {
-        this.onGlobalLayoutListener = new ViewTreeObserver.OnGlobalLayoutListener() { // from class: com.google.android.material.navigation.NavigationView.3
-            @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
+        this.onGlobalLayoutListener = new ViewTreeObserver.OnGlobalLayoutListener() {
+            @Override
             public void onGlobalLayout() {
                 NavigationView navigationView = NavigationView.this;
                 navigationView.getLocationOnScreen(navigationView.tmpLocation);
@@ -725,7 +558,6 @@ public class NavigationView extends ScrimInsetsFrameLayout implements MaterialBa
         getViewTreeObserver().addOnGlobalLayoutListener(this.onGlobalLayoutListener);
     }
 
-    /* loaded from: classes4.dex */
     private class FocusDrawerListener extends DrawerLayout.SimpleDrawerListener {
         private WeakReference<View> lastFocusedView;
 
@@ -751,7 +583,7 @@ public class NavigationView extends ScrimInsetsFrameLayout implements MaterialBa
             this.lastFocusedView = null;
         }
 
-        @Override // androidx.drawerlayout.widget.DrawerLayout.SimpleDrawerListener, androidx.drawerlayout.widget.DrawerLayout.DrawerListener
+        @Override
         public void onDrawerSlide(View view, float f) {
             if (view != NavigationView.this) {
                 return;
@@ -762,7 +594,7 @@ public class NavigationView extends ScrimInsetsFrameLayout implements MaterialBa
             saveLastFocusedView();
         }
 
-        @Override // androidx.drawerlayout.widget.DrawerLayout.SimpleDrawerListener, androidx.drawerlayout.widget.DrawerLayout.DrawerListener
+        @Override
         public void onDrawerOpened(View view) {
             if (view != NavigationView.this) {
                 return;
@@ -773,7 +605,7 @@ public class NavigationView extends ScrimInsetsFrameLayout implements MaterialBa
             }
         }
 
-        @Override // androidx.drawerlayout.widget.DrawerLayout.SimpleDrawerListener, androidx.drawerlayout.widget.DrawerLayout.DrawerListener
+        @Override
         public void onDrawerClosed(View view) {
             WeakReference<View> weakReference;
             if (view == NavigationView.this && (weakReference = this.lastFocusedView) != null) {
@@ -792,21 +624,19 @@ public class NavigationView extends ScrimInsetsFrameLayout implements MaterialBa
         }
     }
 
-    /* loaded from: classes4.dex */
     public static class SavedState extends AbsSavedState {
-        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.ClassLoaderCreator<SavedState>() { // from class: com.google.android.material.navigation.NavigationView.SavedState.1
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.ClassLoaderCreator
+        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.ClassLoaderCreator<SavedState>() {
+            @Override
             public SavedState createFromParcel(Parcel parcel, ClassLoader classLoader) {
                 return new SavedState(parcel, classLoader);
             }
 
-            @Override // android.os.Parcelable.Creator
+            @Override
             public SavedState createFromParcel(Parcel parcel) {
                 return new SavedState(parcel, null);
             }
 
-            @Override // android.os.Parcelable.Creator
+            @Override
             public SavedState[] newArray(int i) {
                 return new SavedState[i];
             }
@@ -822,7 +652,7 @@ public class NavigationView extends ScrimInsetsFrameLayout implements MaterialBa
             super(parcelable);
         }
 
-        @Override // androidx.customview.view.AbsSavedState, android.os.Parcelable
+        @Override
         public void writeToParcel(Parcel parcel, int i) {
             super.writeToParcel(parcel, i);
             parcel.writeBundle(this.menuState);

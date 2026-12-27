@@ -5,7 +5,6 @@ import com.google.android.datatransport.runtime.dagger.internal.Preconditions;
 import com.google.android.datatransport.runtime.scheduling.jobscheduling.SchedulerConfig;
 import com.google.android.datatransport.runtime.time.Clock;
 import javax.inject.Provider;
-/* loaded from: classes4.dex */
 public final class SchedulingConfigModule_ConfigFactory implements Factory<SchedulerConfig> {
     private final Provider<Clock> clockProvider;
 
@@ -13,7 +12,7 @@ public final class SchedulingConfigModule_ConfigFactory implements Factory<Sched
         this.clockProvider = provider;
     }
 
-    @Override // javax.inject.Provider, jakarta.inject.Provider
+    @Override
     public SchedulerConfig get() {
         return config(this.clockProvider.get());
     }

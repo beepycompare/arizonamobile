@@ -11,7 +11,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.arizona.common.ui.AvatarView;
 import ru.mrlargha.feature.mobile.R;
-/* loaded from: classes6.dex */
 public final class MobilePhoneMessengerItemContactBinding implements ViewBinding {
     public final LinearLayout actionsContainer;
     public final AppCompatImageView addOrRemoveUserBtn;
@@ -43,7 +42,7 @@ public final class MobilePhoneMessengerItemContactBinding implements ViewBinding
         this.statusContainer = linearLayout3;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

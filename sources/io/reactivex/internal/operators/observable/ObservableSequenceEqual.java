@@ -9,7 +9,6 @@ import io.reactivex.functions.BiPredicate;
 import io.reactivex.internal.disposables.ArrayCompositeDisposable;
 import io.reactivex.internal.queue.SpscLinkedArrayQueue;
 import java.util.concurrent.atomic.AtomicInteger;
-/* loaded from: classes5.dex */
 public final class ObservableSequenceEqual<T> extends Observable<Boolean> {
     final int bufferSize;
     final BiPredicate<? super T, ? super T> comparer;
@@ -23,14 +22,13 @@ public final class ObservableSequenceEqual<T> extends Observable<Boolean> {
         this.bufferSize = i;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     public void subscribeActual(Observer<? super Boolean> observer) {
         EqualCoordinator equalCoordinator = new EqualCoordinator(observer, this.bufferSize, this.first, this.second, this.comparer);
         observer.onSubscribe(equalCoordinator);
         equalCoordinator.subscribe();
     }
 
-    /* loaded from: classes5.dex */
     static final class EqualCoordinator<T> extends AtomicInteger implements Disposable {
         private static final long serialVersionUID = -6178010334400373240L;
         volatile boolean cancelled;
@@ -63,7 +61,7 @@ public final class ObservableSequenceEqual<T> extends Observable<Boolean> {
             this.second.subscribe(equalObserverArr[1]);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             if (this.cancelled) {
                 return;
@@ -77,7 +75,7 @@ public final class ObservableSequenceEqual<T> extends Observable<Boolean> {
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.cancelled;
         }
@@ -162,9 +160,7 @@ public final class ObservableSequenceEqual<T> extends Observable<Boolean> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class EqualObserver<T> implements Observer<T> {
+    static final class EqualObserver<T> implements Observer<T> {
         volatile boolean done;
         Throwable error;
         final int index;
@@ -177,25 +173,25 @@ public final class ObservableSequenceEqual<T> extends Observable<Boolean> {
             this.queue = new SpscLinkedArrayQueue<>(i2);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             this.parent.setDisposable(disposable, this.index);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             this.queue.offer(t);
             this.parent.drain();
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             this.error = th;
             this.done = true;
             this.parent.drain();
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             this.done = true;
             this.parent.drain();

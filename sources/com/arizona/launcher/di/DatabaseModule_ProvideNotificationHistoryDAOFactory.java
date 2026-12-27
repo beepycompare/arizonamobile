@@ -5,7 +5,6 @@ import com.arizona.launcher.data.database.NotificationHistoryDAO;
 import dagger.internal.Factory;
 import dagger.internal.Preconditions;
 import dagger.internal.Provider;
-/* loaded from: classes3.dex */
 public final class DatabaseModule_ProvideNotificationHistoryDAOFactory implements Factory<NotificationHistoryDAO> {
     private final Provider<ArizonaDatabase> databaseProvider;
     private final DatabaseModule module;
@@ -15,7 +14,7 @@ public final class DatabaseModule_ProvideNotificationHistoryDAOFactory implement
         this.databaseProvider = databaseProvider;
     }
 
-    @Override // javax.inject.Provider, jakarta.inject.Provider
+    @Override
     public NotificationHistoryDAO get() {
         return provideNotificationHistoryDAO(this.module, this.databaseProvider.get());
     }

@@ -4,7 +4,6 @@ import android.text.TextUtils;
 import androidx.appcompat.app.AppCompatDelegate;
 import androidx.media3.common.util.Util;
 import androidx.media3.extractor.ts.TsExtractor;
-import com.google.android.gms.location.LocationRequest;
 import com.google.common.base.Ascii;
 import com.google.common.base.Preconditions;
 import com.google.common.primitives.SignedBytes;
@@ -13,7 +12,6 @@ import java.util.ArrayList;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.checkerframework.dataflow.qual.Pure;
-/* loaded from: classes3.dex */
 public final class MimeTypes {
     public static final String APPLICATION_AIT = "application/vnd.dvb.ait";
     public static final String APPLICATION_CAMERA_MOTION = "application/x-camera-motion";
@@ -544,17 +542,17 @@ public final class MimeTypes {
                                                 case 103:
                                                 case 104:
                                                     return AUDIO_AAC;
-                                                case LocationRequest.PRIORITY_NO_POWER /* 105 */:
+                                                case 105:
                                                 case 107:
                                                     return AUDIO_MPEG;
                                                 case 106:
                                                     return VIDEO_MPEG;
-                                                case AppCompatDelegate.FEATURE_SUPPORT_ACTION_BAR /* 108 */:
+                                                case AppCompatDelegate.FEATURE_SUPPORT_ACTION_BAR:
                                                     return "image/jpeg";
                                                 default:
                                                     switch (i) {
                                                         case 169:
-                                                        case TsExtractor.TS_STREAM_TYPE_AC4 /* 172 */:
+                                                        case TsExtractor.TS_STREAM_TYPE_AC4:
                                                             return AUDIO_DTS;
                                                         case 170:
                                                         case 171:
@@ -873,9 +871,7 @@ public final class MimeTypes {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes3.dex */
-    public static final class Mp4aObjectType {
+    static final class Mp4aObjectType {
         public final int audioObjectTypeIndication;
         public final int objectTypeIndication;
 
@@ -905,9 +901,7 @@ public final class MimeTypes {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class CustomMimeType {
+    private static final class CustomMimeType {
         public final String codecPrefix;
         public final String mimeType;
         public final int trackType;

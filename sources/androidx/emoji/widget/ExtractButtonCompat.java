@@ -5,7 +5,6 @@ import android.util.AttributeSet;
 import android.view.ActionMode;
 import android.widget.Button;
 import androidx.core.widget.TextViewCompat;
-/* loaded from: classes2.dex */
 public class ExtractButtonCompat extends Button {
     public ExtractButtonCompat(Context context) {
         super(context, null);
@@ -23,12 +22,12 @@ public class ExtractButtonCompat extends Button {
         super(context, attributeSet, i, i2);
     }
 
-    @Override // android.view.View
+    @Override
     public boolean hasWindowFocus() {
         return isEnabled() && getVisibility() == 0;
     }
 
-    @Override // android.widget.TextView
+    @Override
     public void setCustomSelectionActionModeCallback(ActionMode.Callback callback) {
         super.setCustomSelectionActionModeCallback(TextViewCompat.wrapCustomSelectionActionModeCallback(this, callback));
     }

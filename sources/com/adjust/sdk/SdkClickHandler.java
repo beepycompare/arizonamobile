@@ -10,7 +10,6 @@ import java.util.List;
 import java.util.Map;
 import org.json.JSONArray;
 import org.json.JSONException;
-/* loaded from: classes3.dex */
 public class SdkClickHandler implements ISdkClickHandler {
     private static final double MILLISECONDS_TO_SECONDS_DIVISOR = 1000.0d;
     private static final String SCHEDULED_EXECUTOR_SOURCE = "SdkClickHandler";
@@ -54,17 +53,15 @@ public class SdkClickHandler implements ISdkClickHandler {
         sendSdkClick(activityPackage);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void sendNextSdkClick() {
-        this.scheduler.submit(new Runnable() { // from class: com.adjust.sdk.SdkClickHandler.4
-            @Override // java.lang.Runnable
+        this.scheduler.submit(new Runnable() {
+            @Override
             public final void run() {
                 SdkClickHandler.this.sendNextSdkClickI();
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void sendNextSdkClickI() {
         IActivityHandler iActivityHandler = this.activityHandlerWeakRef.get();
         if (iActivityHandler.getActivityState() == null || iActivityHandler.getActivityState().isGdprForgotten || this.paused || this.packageQueue.isEmpty()) {
@@ -72,8 +69,8 @@ public class SdkClickHandler implements ISdkClickHandler {
         }
         final ActivityPackage remove = this.packageQueue.remove(0);
         int retries = remove.getRetries();
-        Runnable runnable = new Runnable() { // from class: com.adjust.sdk.SdkClickHandler.5
-            @Override // java.lang.Runnable
+        Runnable runnable = new Runnable() {
+            @Override
             public final void run() {
                 SdkClickHandler.this.sendSdkClickI(remove);
                 SdkClickHandler.this.sendNextSdkClick();
@@ -87,7 +84,6 @@ public class SdkClickHandler implements ISdkClickHandler {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void sendSdkClickI(ActivityPackage activityPackage) {
         long j;
         String str;
@@ -203,7 +199,7 @@ public class SdkClickHandler implements ISdkClickHandler {
         return 0L;
     }
 
-    @Override // com.adjust.sdk.ISdkClickHandler
+    @Override
     public void init(IActivityHandler iActivityHandler, boolean z, IActivityPackageSender iActivityPackageSender) {
         this.paused = !z;
         this.packageQueue = new ArrayList();
@@ -211,21 +207,21 @@ public class SdkClickHandler implements ISdkClickHandler {
         this.activityPackageSender = iActivityPackageSender;
     }
 
-    @Override // com.adjust.sdk.ISdkClickHandler
+    @Override
     public void pauseSending() {
         this.paused = true;
     }
 
-    @Override // com.adjust.sdk.ISdkClickHandler
+    @Override
     public void resumeSending() {
         this.paused = false;
         sendNextSdkClick();
     }
 
-    @Override // com.adjust.sdk.ISdkClickHandler
+    @Override
     public void sendPreinstallPayload(final String str, final String str2) {
-        this.scheduler.submit(new Runnable() { // from class: com.adjust.sdk.SdkClickHandler.3
-            @Override // java.lang.Runnable
+        this.scheduler.submit(new Runnable() {
+            @Override
             public final void run() {
                 IActivityHandler iActivityHandler = (IActivityHandler) SdkClickHandler.this.activityHandlerWeakRef.get();
                 if (iActivityHandler == null) {
@@ -236,10 +232,10 @@ public class SdkClickHandler implements ISdkClickHandler {
         });
     }
 
-    @Override // com.adjust.sdk.ISdkClickHandler
+    @Override
     public void sendReftagReferrers() {
-        this.scheduler.submit(new Runnable() { // from class: com.adjust.sdk.SdkClickHandler.2
-            @Override // java.lang.Runnable
+        this.scheduler.submit(new Runnable() {
+            @Override
             public final void run() {
                 IActivityHandler iActivityHandler = (IActivityHandler) SdkClickHandler.this.activityHandlerWeakRef.get();
                 SharedPreferencesManager defaultInstance = SharedPreferencesManager.getDefaultInstance(iActivityHandler.getContext());
@@ -266,10 +262,10 @@ public class SdkClickHandler implements ISdkClickHandler {
         });
     }
 
-    @Override // com.adjust.sdk.ISdkClickHandler
+    @Override
     public void sendSdkClick(final ActivityPackage activityPackage) {
-        this.scheduler.submit(new Runnable() { // from class: com.adjust.sdk.SdkClickHandler.1
-            @Override // java.lang.Runnable
+        this.scheduler.submit(new Runnable() {
+            @Override
             public final void run() {
                 SdkClickHandler.this.packageQueue.add(activityPackage);
                 SdkClickHandler.this.logger.debug("Added sdk_click %d", Integer.valueOf(SdkClickHandler.this.packageQueue.size()));
@@ -279,7 +275,7 @@ public class SdkClickHandler implements ISdkClickHandler {
         });
     }
 
-    @Override // com.adjust.sdk.ISdkClickHandler
+    @Override
     public void teardown() {
         this.logger.verbose("SdkClickHandler teardown", new Object[0]);
         ThreadScheduler threadScheduler = this.scheduler;

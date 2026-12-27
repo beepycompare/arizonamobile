@@ -1,9 +1,8 @@
 package com.google.android.material.shape;
 
 import android.view.View;
-/* loaded from: classes4.dex */
 class ShapeableDelegateV14 extends ShapeableDelegate {
-    @Override // com.google.android.material.shape.ShapeableDelegate
+    @Override
     boolean shouldUseCompatClipping() {
         return true;
     }
@@ -11,7 +10,7 @@ class ShapeableDelegateV14 extends ShapeableDelegate {
     ShapeableDelegateV14() {
     }
 
-    @Override // com.google.android.material.shape.ShapeableDelegate
+    @Override
     void invalidateClippingMethod(View view) {
         if (this.shapeAppearanceModel == null || this.maskBounds.isEmpty() || !shouldUseCompatClipping()) {
             return;

@@ -3,10 +3,8 @@ package com.google.android.play.core.splitinstall.internal;
 import android.os.BadParcelableException;
 import android.os.Parcel;
 import android.os.Parcelable;
-/* compiled from: com.google.android.play:feature-delivery@@2.1.0 */
-/* loaded from: classes4.dex */
 public final class zzm {
-    public static final /* synthetic */ int zza = 0;
+    public static final int zza = 0;
     private static final ClassLoader zzb = zzm.class.getClassLoader();
 
     private zzm() {

@@ -4,7 +4,6 @@ import com.google.common.base.Preconditions;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 abstract class AbstractStreamingHasher extends AbstractHasher {
     private final ByteBuffer buffer;
     private final int bufferSize;
@@ -14,8 +13,7 @@ abstract class AbstractStreamingHasher extends AbstractHasher {
 
     protected abstract void process(ByteBuffer bb);
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public AbstractStreamingHasher(int chunkSize) {
+    protected AbstractStreamingHasher(int chunkSize) {
         this(chunkSize, chunkSize);
     }
 
@@ -43,12 +41,12 @@ abstract class AbstractStreamingHasher extends AbstractHasher {
         }
     }
 
-    @Override // com.google.common.hash.AbstractHasher, com.google.common.hash.Hasher, com.google.common.hash.PrimitiveSink
+    @Override
     public final Hasher putBytes(byte[] bytes, int off, int len) {
         return putBytesInternal(ByteBuffer.wrap(bytes, off, len).order(ByteOrder.LITTLE_ENDIAN));
     }
 
-    @Override // com.google.common.hash.AbstractHasher, com.google.common.hash.Hasher, com.google.common.hash.PrimitiveSink
+    @Override
     public final Hasher putBytes(ByteBuffer readBuffer) {
         ByteOrder order = readBuffer.order();
         try {
@@ -77,42 +75,42 @@ abstract class AbstractStreamingHasher extends AbstractHasher {
         return this;
     }
 
-    @Override // com.google.common.hash.Hasher, com.google.common.hash.PrimitiveSink
+    @Override
     public final Hasher putByte(byte b) {
         this.buffer.put(b);
         munchIfFull();
         return this;
     }
 
-    @Override // com.google.common.hash.AbstractHasher, com.google.common.hash.Hasher, com.google.common.hash.PrimitiveSink
+    @Override
     public final Hasher putShort(short s) {
         this.buffer.putShort(s);
         munchIfFull();
         return this;
     }
 
-    @Override // com.google.common.hash.AbstractHasher, com.google.common.hash.Hasher, com.google.common.hash.PrimitiveSink
+    @Override
     public final Hasher putChar(char c) {
         this.buffer.putChar(c);
         munchIfFull();
         return this;
     }
 
-    @Override // com.google.common.hash.AbstractHasher, com.google.common.hash.Hasher, com.google.common.hash.PrimitiveSink
+    @Override
     public final Hasher putInt(int i) {
         this.buffer.putInt(i);
         munchIfFull();
         return this;
     }
 
-    @Override // com.google.common.hash.AbstractHasher, com.google.common.hash.Hasher, com.google.common.hash.PrimitiveSink
+    @Override
     public final Hasher putLong(long l) {
         this.buffer.putLong(l);
         munchIfFull();
         return this;
     }
 
-    @Override // com.google.common.hash.Hasher
+    @Override
     public final HashCode hash() {
         munch();
         Java8Compatibility.flip(this.buffer);

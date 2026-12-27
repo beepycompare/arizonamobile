@@ -10,7 +10,6 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.mobile.R;
-/* loaded from: classes6.dex */
 public final class MobilePhoneCatchAppPageBinding implements ViewBinding {
     public final ImageView backButton;
     public final TextView bizCount;
@@ -58,7 +57,7 @@ public final class MobilePhoneCatchAppPageBinding implements ViewBinding {
         this.timerContainer = constraintLayout5;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

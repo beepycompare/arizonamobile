@@ -8,7 +8,6 @@ import com.google.android.material.R;
 import com.google.android.material.color.MaterialColors;
 import com.google.android.material.internal.ThemeEnforcement;
 import com.google.android.material.resources.MaterialResources;
-/* loaded from: classes4.dex */
 public abstract class BaseProgressIndicatorSpec {
     public int hideAnimationBehavior;
     public float indeterminateAnimatorDurationScale;
@@ -27,8 +26,7 @@ public abstract class BaseProgressIndicatorSpec {
     public int wavelengthDeterminate;
     public int wavelengthIndeterminate;
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public BaseProgressIndicatorSpec(Context context, AttributeSet attributeSet, int i, int i2) {
+    protected BaseProgressIndicatorSpec(Context context, AttributeSet attributeSet, int i, int i2) {
         int dimensionPixelSize = context.getResources().getDimensionPixelSize(R.dimen.mtrl_progress_track_thickness);
         TypedArray obtainStyledAttributes = ThemeEnforcement.obtainStyledAttributes(context, attributeSet, R.styleable.BaseProgressIndicator, i, i2, new int[0]);
         this.trackThickness = MaterialResources.getDimensionPixelSize(context, obtainStyledAttributes, R.styleable.BaseProgressIndicator_trackThickness, dimensionPixelSize);
@@ -113,8 +111,7 @@ public abstract class BaseProgressIndicatorSpec {
         return this.useRelativeTrackCornerRadius && this.trackCornerRadiusFraction == 0.5f;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void validateSpec() {
+    void validateSpec() {
         if (this.indicatorTrackGapSize < 0) {
             throw new IllegalArgumentException("indicatorTrackGapSize must be >= 0.");
         }

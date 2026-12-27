@@ -3,9 +3,11 @@ package com.bumptech.glide.load.engine.bitmap_recycle;
 import java.util.Map;
 import java.util.TreeMap;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* loaded from: classes4.dex */
 class PrettyPrintTreeMap<K, V> extends TreeMap<K, V> {
-    @Override // java.util.AbstractMap
+    PrettyPrintTreeMap() {
+    }
+
+    @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
         sb.append("( ");

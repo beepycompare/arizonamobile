@@ -10,7 +10,6 @@ import androidx.cardview.widget.CardView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.event.R;
-/* loaded from: classes6.dex */
 public final class EventEventsItemBinding implements ViewBinding {
     public final LinearLayout attempsContainer;
     public final TextView btnJoin;
@@ -44,7 +43,7 @@ public final class EventEventsItemBinding implements ViewBinding {
         this.tvParticipants = textView6;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public CardView getRoot() {
         return this.rootView;
     }

@@ -7,8 +7,6 @@ import android.util.Pair;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import com.google.firebase.messaging.Constants;
 import kotlin.time.DurationKt;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzx {
     private final zzic zza;
 
@@ -16,8 +14,7 @@ public final class zzx {
         this.zza = zzicVar;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zza() {
+    final void zza() {
         zzic zzicVar = this.zza;
         zzicVar.zzaX().zzg();
         if (zze()) {
@@ -50,8 +47,7 @@ public final class zzx {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zzb(String str, Bundle bundle) {
+    final void zzb(String str, Bundle bundle) {
         String uri;
         zzic zzicVar = this.zza;
         zzicVar.zzaX().zzg();
@@ -75,8 +71,7 @@ public final class zzx {
         zzicVar.zzd().zzs.zzb(zzicVar.zzba().currentTimeMillis());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zzc() {
+    final void zzc() {
         if (zze() && zzd()) {
             this.zza.zzd().zzr.zzb(null);
         }

@@ -10,11 +10,8 @@ import io.appmetrica.analytics.networktasks.internal.CommonUrlParts;
 import java.util.HashMap;
 import java.util.Map;
 import org.json.JSONObject;
-/* loaded from: classes5.dex */
 public final class X3 {
-
-    /* renamed from: a  reason: collision with root package name */
-    public volatile U7 f840a = new U7();
+    public volatile U7 f839a = new U7();
 
     public static Location b(String str) {
         if (TextUtils.isEmpty(str)) {
@@ -138,7 +135,7 @@ public final class X3 {
                 newConfigBuilder.withCustomHosts(Ib.a(jSONObject.optJSONArray("customHosts")));
             }
             if (jSONObject.has("additional_config")) {
-                U7 u7 = this.f840a;
+                U7 u7 = this.f839a;
                 jSONObject.optJSONObject("additional_config");
                 u7.getClass();
             }

@@ -11,14 +11,12 @@ import androidx.compose.ui.graphics.vector.ImageVector;
 import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function2;
-/* compiled from: Snackbar.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class ComposableSingletons$SnackbarKt {
     public static final ComposableSingletons$SnackbarKt INSTANCE = new ComposableSingletons$SnackbarKt();
-    private static Function2<Composer, Integer, Unit> lambda$984817901 = ComposableLambdaKt.composableLambdaInstance(984817901, false, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.ComposableSingletons$SnackbarKt$lambda$984817901$1
-        @Override // kotlin.jvm.functions.Function2
-        public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    private static Function2<Composer, Integer, Unit> lambda$984817901 = ComposableLambdaKt.composableLambdaInstance(984817901, false, new Function2<Composer, Integer, Unit>() {
+        @Override
+        public Unit invoke(Composer composer, Integer num) {
             invoke(composer, num.intValue());
             return Unit.INSTANCE;
         }

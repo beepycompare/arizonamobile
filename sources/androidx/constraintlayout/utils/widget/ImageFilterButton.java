@@ -17,7 +17,6 @@ import androidx.appcompat.content.res.AppCompatResources;
 import androidx.appcompat.widget.AppCompatImageButton;
 import androidx.constraintlayout.utils.widget.ImageFilterView;
 import androidx.constraintlayout.widget.R;
-/* loaded from: classes2.dex */
 public class ImageFilterButton extends AppCompatImageButton {
     private Drawable mAltDrawable;
     private float mCrossfade;
@@ -184,7 +183,7 @@ public class ImageFilterButton extends AppCompatImageButton {
         updateViewMatrix();
     }
 
-    @Override // androidx.appcompat.widget.AppCompatImageButton, android.widget.ImageView
+    @Override
     public void setImageDrawable(Drawable drawable) {
         if (this.mAltDrawable != null && drawable != null) {
             Drawable mutate = drawable.mutate();
@@ -201,7 +200,7 @@ public class ImageFilterButton extends AppCompatImageButton {
         super.setImageDrawable(drawable);
     }
 
-    @Override // androidx.appcompat.widget.AppCompatImageButton, android.widget.ImageView
+    @Override
     public void setImageResource(int i) {
         if (this.mAltDrawable != null) {
             Drawable mutate = AppCompatResources.getDrawable(getContext(), i).mutate();
@@ -324,8 +323,8 @@ public class ImageFilterButton extends AppCompatImageButton {
                 this.mRect = new RectF();
             }
             if (this.mViewOutlineProvider == null) {
-                ViewOutlineProvider viewOutlineProvider = new ViewOutlineProvider() { // from class: androidx.constraintlayout.utils.widget.ImageFilterButton.1
-                    @Override // android.view.ViewOutlineProvider
+                ViewOutlineProvider viewOutlineProvider = new ViewOutlineProvider() {
+                    @Override
                     public void getOutline(View view, Outline outline) {
                         int width = ImageFilterButton.this.getWidth();
                         int height = ImageFilterButton.this.getHeight();
@@ -368,8 +367,8 @@ public class ImageFilterButton extends AppCompatImageButton {
                 this.mRect = new RectF();
             }
             if (this.mViewOutlineProvider == null) {
-                ViewOutlineProvider viewOutlineProvider = new ViewOutlineProvider() { // from class: androidx.constraintlayout.utils.widget.ImageFilterButton.2
-                    @Override // android.view.ViewOutlineProvider
+                ViewOutlineProvider viewOutlineProvider = new ViewOutlineProvider() {
+                    @Override
                     public void getOutline(View view, Outline outline) {
                         outline.setRoundRect(0, 0, ImageFilterButton.this.getWidth(), ImageFilterButton.this.getHeight(), ImageFilterButton.this.mRound);
                     }
@@ -400,12 +399,12 @@ public class ImageFilterButton extends AppCompatImageButton {
         return this.mRound;
     }
 
-    @Override // android.view.View
+    @Override
     public void draw(Canvas canvas) {
         super.draw(canvas);
     }
 
-    @Override // android.view.View
+    @Override
     public void layout(int i, int i2, int i3, int i4) {
         super.layout(i, i2, i3, i4);
         setMatrix();

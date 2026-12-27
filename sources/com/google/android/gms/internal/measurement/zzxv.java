@@ -2,15 +2,12 @@ package com.google.android.gms.internal.measurement;
 
 import java.util.Iterator;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 final class zzxv extends zzyl {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzxv(String str, Class cls, boolean z) {
+    zzxv(String str, Class cls, boolean z) {
         super("group_by", cls, true);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzyl
+    @Override
     public final void zza(Iterator it, zzyk zzykVar) {
         if (it.hasNext()) {
             Object next = it.next();

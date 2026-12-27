@@ -17,7 +17,6 @@ import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.Callable;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class ObservableConcatMap<T, U> extends AbstractObservableWithUpstream<T, U> {
     final int bufferSize;
     final ErrorMode delayErrors;
@@ -30,7 +29,7 @@ public final class ObservableConcatMap<T, U> extends AbstractObservableWithUpstr
         this.bufferSize = Math.max(8, i);
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     public void subscribeActual(Observer<? super U> observer) {
         if (ObservableScalarXMap.tryScalarXMapSubscribe(this.source, observer, this.mapper)) {
             return;
@@ -42,7 +41,6 @@ public final class ObservableConcatMap<T, U> extends AbstractObservableWithUpstr
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class SourceObserver<T, U> extends AtomicInteger implements Observer<T>, Disposable {
         private static final long serialVersionUID = 8828587559905699186L;
         volatile boolean active;
@@ -63,7 +61,7 @@ public final class ObservableConcatMap<T, U> extends AbstractObservableWithUpstr
             this.inner = new InnerObserver<>(observer, this);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -89,7 +87,7 @@ public final class ObservableConcatMap<T, U> extends AbstractObservableWithUpstr
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             if (this.done) {
                 return;
@@ -100,7 +98,7 @@ public final class ObservableConcatMap<T, U> extends AbstractObservableWithUpstr
             drain();
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             if (this.done) {
                 RxJavaPlugins.onError(th);
@@ -111,7 +109,7 @@ public final class ObservableConcatMap<T, U> extends AbstractObservableWithUpstr
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;
@@ -125,12 +123,12 @@ public final class ObservableConcatMap<T, U> extends AbstractObservableWithUpstr
             drain();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.disposed;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.disposed = true;
             this.inner.dispose();
@@ -182,9 +180,7 @@ public final class ObservableConcatMap<T, U> extends AbstractObservableWithUpstr
             this.queue.clear();
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* loaded from: classes5.dex */
-        public static final class InnerObserver<U> extends AtomicReference<Disposable> implements Observer<U> {
+        static final class InnerObserver<U> extends AtomicReference<Disposable> implements Observer<U> {
             private static final long serialVersionUID = -7449079488798789337L;
             final Observer<? super U> downstream;
             final SourceObserver<?, ?> parent;
@@ -194,23 +190,23 @@ public final class ObservableConcatMap<T, U> extends AbstractObservableWithUpstr
                 this.parent = sourceObserver;
             }
 
-            @Override // io.reactivex.Observer
+            @Override
             public void onSubscribe(Disposable disposable) {
                 DisposableHelper.replace(this, disposable);
             }
 
-            @Override // io.reactivex.Observer
+            @Override
             public void onNext(U u) {
                 this.downstream.onNext(u);
             }
 
-            @Override // io.reactivex.Observer
+            @Override
             public void onError(Throwable th) {
                 this.parent.dispose();
                 this.downstream.onError(th);
             }
 
-            @Override // io.reactivex.Observer
+            @Override
             public void onComplete() {
                 this.parent.innerComplete();
             }
@@ -221,7 +217,6 @@ public final class ObservableConcatMap<T, U> extends AbstractObservableWithUpstr
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class ConcatMapDelayErrorObserver<T, R> extends AtomicInteger implements Observer<T>, Disposable {
         private static final long serialVersionUID = -6951100001833242599L;
         volatile boolean active;
@@ -245,7 +240,7 @@ public final class ObservableConcatMap<T, U> extends AbstractObservableWithUpstr
             this.observer = new DelayErrorInnerObserver<>(observer, this);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -271,7 +266,7 @@ public final class ObservableConcatMap<T, U> extends AbstractObservableWithUpstr
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             if (this.sourceMode == 0) {
                 this.queue.offer(t);
@@ -279,7 +274,7 @@ public final class ObservableConcatMap<T, U> extends AbstractObservableWithUpstr
             drain();
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             if (this.error.addThrowable(th)) {
                 this.done = true;
@@ -289,18 +284,18 @@ public final class ObservableConcatMap<T, U> extends AbstractObservableWithUpstr
             RxJavaPlugins.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             this.done = true;
             drain();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.cancelled;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.cancelled = true;
             this.upstream.dispose();
@@ -382,9 +377,7 @@ public final class ObservableConcatMap<T, U> extends AbstractObservableWithUpstr
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* loaded from: classes5.dex */
-        public static final class DelayErrorInnerObserver<R> extends AtomicReference<Disposable> implements Observer<R> {
+        static final class DelayErrorInnerObserver<R> extends AtomicReference<Disposable> implements Observer<R> {
             private static final long serialVersionUID = 2620149119579502636L;
             final Observer<? super R> downstream;
             final ConcatMapDelayErrorObserver<?, R> parent;
@@ -394,17 +387,17 @@ public final class ObservableConcatMap<T, U> extends AbstractObservableWithUpstr
                 this.parent = concatMapDelayErrorObserver;
             }
 
-            @Override // io.reactivex.Observer
+            @Override
             public void onSubscribe(Disposable disposable) {
                 DisposableHelper.replace(this, disposable);
             }
 
-            @Override // io.reactivex.Observer
+            @Override
             public void onNext(R r) {
                 this.downstream.onNext(r);
             }
 
-            @Override // io.reactivex.Observer
+            @Override
             public void onError(Throwable th) {
                 ConcatMapDelayErrorObserver<?, R> concatMapDelayErrorObserver = this.parent;
                 if (concatMapDelayErrorObserver.error.addThrowable(th)) {
@@ -418,7 +411,7 @@ public final class ObservableConcatMap<T, U> extends AbstractObservableWithUpstr
                 RxJavaPlugins.onError(th);
             }
 
-            @Override // io.reactivex.Observer
+            @Override
             public void onComplete() {
                 ConcatMapDelayErrorObserver<?, R> concatMapDelayErrorObserver = this.parent;
                 concatMapDelayErrorObserver.active = false;

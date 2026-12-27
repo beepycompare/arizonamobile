@@ -3,7 +3,6 @@ package androidx.datastore.preferences.protobuf;
 import java.lang.reflect.ParameterizedType;
 import java.lang.reflect.TypeVariable;
 import java.util.List;
-/* loaded from: classes2.dex */
 public enum FieldType {
     DOUBLE(0, Collection.SCALAR, JavaType.DOUBLE),
     FLOAT(1, Collection.SCALAR, JavaType.FLOAT),
@@ -56,7 +55,7 @@ public enum FieldType {
     SINT64_LIST_PACKED(48, Collection.PACKED_VECTOR, JavaType.LONG),
     GROUP_LIST(49, Collection.VECTOR, JavaType.MESSAGE),
     MAP(50, Collection.MAP, JavaType.VOID);
-    
+
     private static final java.lang.reflect.Type[] EMPTY_TYPES = new java.lang.reflect.Type[0];
     private static final FieldType[] VALUES;
     private final Collection collection;
@@ -90,11 +89,9 @@ public enum FieldType {
         this.primitiveScalar = (collection != Collection.SCALAR || (i = AnonymousClass1.$SwitchMap$com$google$protobuf$JavaType[javaType.ordinal()]) == 1 || i == 2 || i == 3) ? false : false;
     }
 
-    /* renamed from: androidx.datastore.preferences.protobuf.FieldType$1  reason: invalid class name */
-    /* loaded from: classes2.dex */
-    static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$google$protobuf$FieldType$Collection;
-        static final /* synthetic */ int[] $SwitchMap$com$google$protobuf$JavaType;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$google$protobuf$FieldType$Collection;
+        static final int[] $SwitchMap$com$google$protobuf$JavaType;
 
         static {
             int[] iArr = new int[JavaType.values().length];
@@ -255,13 +252,12 @@ public enum FieldType {
         }
     }
 
-    /* loaded from: classes2.dex */
     enum Collection {
         SCALAR(false),
         VECTOR(true),
         PACKED_VECTOR(true),
         MAP(false);
-        
+
         private final boolean isList;
 
         Collection(boolean isList) {

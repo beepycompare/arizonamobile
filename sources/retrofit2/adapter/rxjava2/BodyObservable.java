@@ -7,27 +7,24 @@ import io.reactivex.exceptions.CompositeException;
 import io.reactivex.exceptions.Exceptions;
 import io.reactivex.plugins.RxJavaPlugins;
 import retrofit2.Response;
-/* loaded from: classes6.dex */
 final class BodyObservable<T> extends Observable<T> {
     private final Observable<Response<T>> upstream;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public BodyObservable(Observable<Response<T>> observable) {
+    BodyObservable(Observable<Response<T>> observable) {
         this.upstream = observable;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     protected void subscribeActual(Observer<? super T> observer) {
         this.upstream.subscribe(new BodyObserver(observer));
     }
 
-    /* loaded from: classes6.dex */
     private static class BodyObserver<R> implements Observer<Response<R>> {
         private final Observer<? super R> observer;
         private boolean terminated;
 
-        @Override // io.reactivex.Observer
-        public /* bridge */ /* synthetic */ void onNext(Object obj) {
+        @Override
+        public void onNext(Object obj) {
             onNext((Response) ((Response) obj));
         }
 
@@ -35,7 +32,7 @@ final class BodyObservable<T> extends Observable<T> {
             this.observer = observer;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             this.observer.onSubscribe(disposable);
         }
@@ -55,7 +52,7 @@ final class BodyObservable<T> extends Observable<T> {
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             if (this.terminated) {
                 return;
@@ -63,7 +60,7 @@ final class BodyObservable<T> extends Observable<T> {
             this.observer.onComplete();
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             if (!this.terminated) {
                 this.observer.onError(th);

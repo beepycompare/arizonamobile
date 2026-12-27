@@ -12,9 +12,7 @@ import okio.BufferedSource;
 import okio.ForwardingSource;
 import okio.Okio;
 import okio.Timeout;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes6.dex */
-public final class OkHttpCall<T> implements Call<T> {
+final class OkHttpCall<T> implements Call<T> {
     private final Object[] args;
     private final Call.Factory callFactory;
     private volatile boolean canceled;
@@ -27,8 +25,7 @@ public final class OkHttpCall<T> implements Call<T> {
     private final RequestFactory requestFactory;
     private final Converter<ResponseBody, T> responseConverter;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public OkHttpCall(RequestFactory requestFactory, Object obj, Object[] objArr, Call.Factory factory, Converter<ResponseBody, T> converter) {
+    OkHttpCall(RequestFactory requestFactory, Object obj, Object[] objArr, Call.Factory factory, Converter<ResponseBody, T> converter) {
         this.requestFactory = requestFactory;
         this.instance = obj;
         this.args = objArr;
@@ -36,13 +33,12 @@ public final class OkHttpCall<T> implements Call<T> {
         this.responseConverter = converter;
     }
 
-    @Override // retrofit2.Call
-    /* renamed from: clone */
-    public OkHttpCall<T> mo9840clone() {
+    @Override
+    public OkHttpCall<T> mo9841clone() {
         return new OkHttpCall<>(this.requestFactory, this.instance, this.args, this.callFactory, this.responseConverter);
     }
 
-    @Override // retrofit2.Call
+    @Override
     public synchronized Request request() {
         try {
         } catch (IOException e) {
@@ -51,7 +47,7 @@ public final class OkHttpCall<T> implements Call<T> {
         return getRawCall().request();
     }
 
-    @Override // retrofit2.Call
+    @Override
     public synchronized Timeout timeout() {
         try {
         } catch (IOException e) {
@@ -86,7 +82,7 @@ public final class OkHttpCall<T> implements Call<T> {
         }
     }
 
-    @Override // retrofit2.Call
+    @Override
     public void enqueue(final Callback<T> callback) {
         okhttp3.Call call;
         Throwable th;
@@ -111,8 +107,8 @@ public final class OkHttpCall<T> implements Call<T> {
         if (this.canceled) {
             call.cancel();
         }
-        call.enqueue(new okhttp3.Callback() { // from class: retrofit2.OkHttpCall.1
-            @Override // okhttp3.Callback
+        call.enqueue(new okhttp3.Callback() {
+            @Override
             public void onResponse(okhttp3.Call call2, okhttp3.Response response) {
                 try {
                     try {
@@ -127,7 +123,7 @@ public final class OkHttpCall<T> implements Call<T> {
                 }
             }
 
-            @Override // okhttp3.Callback
+            @Override
             public void onFailure(okhttp3.Call call2, IOException iOException) {
                 callFailure(iOException);
             }
@@ -143,12 +139,12 @@ public final class OkHttpCall<T> implements Call<T> {
         });
     }
 
-    @Override // retrofit2.Call
+    @Override
     public synchronized boolean isExecuted() {
         return this.executed;
     }
 
-    @Override // retrofit2.Call
+    @Override
     public Response<T> execute() throws IOException {
         okhttp3.Call rawCall;
         synchronized (this) {
@@ -196,7 +192,7 @@ public final class OkHttpCall<T> implements Call<T> {
         }
     }
 
-    @Override // retrofit2.Call
+    @Override
     public void cancel() {
         okhttp3.Call call;
         this.canceled = true;
@@ -208,7 +204,7 @@ public final class OkHttpCall<T> implements Call<T> {
         }
     }
 
-    @Override // retrofit2.Call
+    @Override
     public boolean isCanceled() {
         boolean z = true;
         if (this.canceled) {
@@ -223,38 +219,33 @@ public final class OkHttpCall<T> implements Call<T> {
         return z;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes6.dex */
-    public static final class NoContentResponseBody extends ResponseBody {
+    static final class NoContentResponseBody extends ResponseBody {
         private final long contentLength;
         @Nullable
         private final MediaType contentType;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public NoContentResponseBody(@Nullable MediaType mediaType, long j) {
+        NoContentResponseBody(@Nullable MediaType mediaType, long j) {
             this.contentType = mediaType;
             this.contentLength = j;
         }
 
-        @Override // okhttp3.ResponseBody
+        @Override
         public MediaType contentType() {
             return this.contentType;
         }
 
-        @Override // okhttp3.ResponseBody
+        @Override
         public long contentLength() {
             return this.contentLength;
         }
 
-        @Override // okhttp3.ResponseBody
+        @Override
         public BufferedSource source() {
             throw new IllegalStateException("Cannot read raw response body of a converted body.");
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes6.dex */
-    public static final class ExceptionCatchingResponseBody extends ResponseBody {
+    static final class ExceptionCatchingResponseBody extends ResponseBody {
         private final ResponseBody delegate;
         private final BufferedSource delegateSource;
         @Nullable
@@ -262,8 +253,8 @@ public final class OkHttpCall<T> implements Call<T> {
 
         ExceptionCatchingResponseBody(ResponseBody responseBody) {
             this.delegate = responseBody;
-            this.delegateSource = Okio.buffer(new ForwardingSource(responseBody.source()) { // from class: retrofit2.OkHttpCall.ExceptionCatchingResponseBody.1
-                @Override // okio.ForwardingSource, okio.Source
+            this.delegateSource = Okio.buffer(new ForwardingSource(responseBody.source()) {
+                @Override
                 public long read(Buffer buffer, long j) throws IOException {
                     try {
                         return super.read(buffer, j);
@@ -275,22 +266,22 @@ public final class OkHttpCall<T> implements Call<T> {
             });
         }
 
-        @Override // okhttp3.ResponseBody
+        @Override
         public MediaType contentType() {
             return this.delegate.contentType();
         }
 
-        @Override // okhttp3.ResponseBody
+        @Override
         public long contentLength() {
             return this.delegate.contentLength();
         }
 
-        @Override // okhttp3.ResponseBody
+        @Override
         public BufferedSource source() {
             return this.delegateSource;
         }
 
-        @Override // okhttp3.ResponseBody, java.io.Closeable, java.lang.AutoCloseable
+        @Override
         public void close() {
             this.delegate.close();
         }

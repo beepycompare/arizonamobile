@@ -50,90 +50,74 @@ import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: Images.kt */
 @Metadata(d1 = {"\u00006\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\u0010\b\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\n\u001a'\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\u0001b\u0002\b\u0005b\f\b\u0006\u0012\b\b\u0007\u0012\u0004\b\b(\b¢\u0006\u0002\u0010\u0004\u001a\u001f\u0010\t\u001a\u00020\u0001H\u0001b\u0002\b\u0005b\f\b\u0006\u0012\b\b\u0007\u0012\u0004\b\b(\b¢\u0006\u0002\u0010\n\u001a'\u0010\u000b\u001a\u00020\u00012\u0006\u0010\f\u001a\u00020\rH\u0001b\u0002\b\u0005b\f\b\u0006\u0012\b\b\u0007\u0012\u0004\b\b(\b¢\u0006\u0002\u0010\u000e\u001a\u001f\u0010\u000f\u001a\u00020\u0001H\u0001b\u0002\b\u0005b\f\b\u0006\u0012\b\b\u0007\u0012\u0004\b\b(\b¢\u0006\u0002\u0010\n\u001a\u001f\u0010\u0010\u001a\u00020\u0001H\u0001b\u0002\b\u0005b\f\b\u0006\u0012\b\b\u0007\u0012\u0004\b\b(\b¢\u0006\u0002\u0010\n\u001a\u001f\u0010\u0011\u001a\u00020\u0001H\u0001b\u0002\b\u0005b\f\b\u0006\u0012\b\b\u0007\u0012\u0004\b\b(\b¢\u0006\u0002\u0010\n\u001a-\u0010\u0012\u001a\u00020\u00012\f\u0010\u0013\u001a\b\u0012\u0004\u0012\u00020\u00150\u0014H\u0001b\u0002\b\u0005b\f\b\u0006\u0012\b\b\u0007\u0012\u0004\b\b(\b¢\u0006\u0002\u0010\u0016\u001a\u001f\u0010\u0017\u001a\u00020\u0001H\u0001b\u0002\b\u0005b\f\b\u0006\u0012\b\b\u0007\u0012\u0004\b\b(\b¢\u0006\u0002\u0010\n\u001a/\u0010\u0018\u001a\u00020\u00012\u0006\u0010\u0019\u001a\u00020\u00152\u0006\u0010\u001a\u001a\u00020\rH\u0001b\u0002\b\u0005b\f\b\u0006\u0012\b\b\u0007\u0012\u0004\b\b(\b¢\u0006\u0002\u0010\u001b\u001a7\u0010\u001c\u001a\u00020\u00012\f\b\u0001\u0010\u001d\u001a\u00020\u0015:\u0002\b\u001e2\b\b\u0002\u0010\u001f\u001a\u00020\rH\u0003b\u0002\b\u0005b\f\b\u0006\u0012\b\b\u0007\u0012\u0004\b\b(\b¢\u0006\u0002\u0010 \u001a\u001f\u0010!\u001a\u00020\u0001H\u0001b\u0002\b\u0005b\f\b\u0006\u0012\b\b\u0007\u0012\u0004\b\b(\b¢\u0006\u0002\u0010\n\u001a\u001f\u0010\"\u001a\u00020\u0001H\u0001b\u0002\b\u0005b\f\b\u0006\u0012\b\b\u0007\u0012\u0004\b\b(\b¢\u0006\u0002\u0010\n\u001a\u001f\u0010#\u001a\u00020\u0001H\u0001b\u0002\b\u0005b\f\b\u0006\u0012\b\b\u0007\u0012\u0004\b\b(\b¢\u0006\u0002\u0010\n\u001a-\u0010$\u001a\u00020\u00012\f\b\u0001\u0010\u001d\u001a\u00020\u0015:\u0002\b\u001eH\u0003b\u0002\b\u0005b\f\b\u0006\u0012\b\b\u0007\u0012\u0004\b\b(\b¢\u0006\u0002\u0010%\u001a!\u0010&\u001a\u0004\u0018\u00010\u00032\f\b\u0001\u0010\u001d\u001a\u00020\u0015:\u0002\b\u001eH\u0003b\u0002\b\u0005¢\u0006\u0002\u0010'¨\u0006("}, d2 = {"BackgroundImage", "", "imageBitmap", "Landroidx/compose/ui/graphics/ImageBitmap;", "(Landroidx/compose/ui/graphics/ImageBitmap;Landroidx/compose/runtime/Composer;I)V", "Landroidx/compose/runtime/Composable;", "Landroidx/compose/runtime/ComposableTarget;", "applier", "androidx.compose.ui.UiComposable", "SettingsImage", "(Landroidx/compose/runtime/Composer;I)V", "PlayImage", "isCheckingFiles", "", "(ZLandroidx/compose/runtime/Composer;I)V", "UpdateImage", "SetupImage", "ForumImage", "NotificationsImage", "notificationState", "Landroidx/compose/runtime/State;", "", "(Landroidx/compose/runtime/State;Landroidx/compose/runtime/Composer;I)V", "AccountImage", "ShopImage", "xdonate", "isArizona", "(IZLandroidx/compose/runtime/Composer;I)V", "LauncherButtonAsset", "resId", "Landroidx/annotation/DrawableRes;", "enabled", "(IZLandroidx/compose/runtime/Composer;II)V", "DiscordImage", "TelegramImage", "VkImage", "SocialButtonImage", "(ILandroidx/compose/runtime/Composer;I)V", "safeImageBitmapResource", "(ILandroidx/compose/runtime/Composer;I)Landroidx/compose/ui/graphics/ImageBitmap;", "home"}, k = 2, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class ImagesKt {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit AccountImage$lambda$0(int i, Composer composer, int i2) {
+    static final Unit AccountImage$lambda$0(int i, Composer composer, int i2) {
         AccountImage(composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit BackgroundImage$lambda$0(ImageBitmap imageBitmap, int i, Composer composer, int i2) {
+    static final Unit BackgroundImage$lambda$0(ImageBitmap imageBitmap, int i, Composer composer, int i2) {
         BackgroundImage(imageBitmap, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit DiscordImage$lambda$0(int i, Composer composer, int i2) {
+    static final Unit DiscordImage$lambda$0(int i, Composer composer, int i2) {
         DiscordImage(composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit ForumImage$lambda$0(int i, Composer composer, int i2) {
+    static final Unit ForumImage$lambda$0(int i, Composer composer, int i2) {
         ForumImage(composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit LauncherButtonAsset$lambda$2(int i, boolean z, int i2, int i3, Composer composer, int i4) {
+    static final Unit LauncherButtonAsset$lambda$2(int i, boolean z, int i2, int i3, Composer composer, int i4) {
         LauncherButtonAsset(i, z, composer, RecomposeScopeImplKt.updateChangedFlags(i2 | 1), i3);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit NotificationsImage$lambda$1(State state, int i, Composer composer, int i2) {
+    static final Unit NotificationsImage$lambda$1(State state, int i, Composer composer, int i2) {
         NotificationsImage(state, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit PlayImage$lambda$0(boolean z, int i, Composer composer, int i2) {
+    static final Unit PlayImage$lambda$0(boolean z, int i, Composer composer, int i2) {
         PlayImage(z, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit SettingsImage$lambda$0(int i, Composer composer, int i2) {
+    static final Unit SettingsImage$lambda$0(int i, Composer composer, int i2) {
         SettingsImage(composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit SetupImage$lambda$0(int i, Composer composer, int i2) {
+    static final Unit SetupImage$lambda$0(int i, Composer composer, int i2) {
         SetupImage(composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit ShopImage$lambda$1(int i, boolean z, int i2, Composer composer, int i3) {
+    static final Unit ShopImage$lambda$1(int i, boolean z, int i2, Composer composer, int i3) {
         ShopImage(i, z, composer, RecomposeScopeImplKt.updateChangedFlags(i2 | 1));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit SocialButtonImage$lambda$0(int i, int i2, Composer composer, int i3) {
+    static final Unit SocialButtonImage$lambda$0(int i, int i2, Composer composer, int i3) {
         SocialButtonImage(i, composer, RecomposeScopeImplKt.updateChangedFlags(i2 | 1));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit TelegramImage$lambda$0(int i, Composer composer, int i2) {
+    static final Unit TelegramImage$lambda$0(int i, Composer composer, int i2) {
         TelegramImage(composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit UpdateImage$lambda$0(int i, Composer composer, int i2) {
+    static final Unit UpdateImage$lambda$0(int i, Composer composer, int i2) {
         UpdateImage(composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit VkImage$lambda$0(int i, Composer composer, int i2) {
+    static final Unit VkImage$lambda$0(int i, Composer composer, int i2) {
         VkImage(composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
@@ -164,8 +148,8 @@ public final class ImagesKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: com.miami.game.feature.home.ui.compose.ImagesKt$$ExternalSyntheticLambda14
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return ImagesKt.BackgroundImage$lambda$0(ImageBitmap.this, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -189,8 +173,8 @@ public final class ImagesKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: com.miami.game.feature.home.ui.compose.ImagesKt$$ExternalSyntheticLambda6
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return ImagesKt.SettingsImage$lambda$0(i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -220,8 +204,8 @@ public final class ImagesKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: com.miami.game.feature.home.ui.compose.ImagesKt$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return ImagesKt.PlayImage$lambda$0(z, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -245,8 +229,8 @@ public final class ImagesKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: com.miami.game.feature.home.ui.compose.ImagesKt$$ExternalSyntheticLambda13
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return ImagesKt.UpdateImage$lambda$0(i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -270,8 +254,8 @@ public final class ImagesKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: com.miami.game.feature.home.ui.compose.ImagesKt$$ExternalSyntheticLambda2
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return ImagesKt.SetupImage$lambda$0(i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -295,8 +279,8 @@ public final class ImagesKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: com.miami.game.feature.home.ui.compose.ImagesKt$$ExternalSyntheticLambda12
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return ImagesKt.ForumImage$lambda$0(i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -383,8 +367,8 @@ public final class ImagesKt {
                 ImageKt.Image(PainterResources_androidKt.painterResource(com.miami.game.ui.classic.home.R.drawable.btn_notification_count, startRestartGroup, 0), (String) null, (Modifier) null, (Alignment) null, ContentScale.Companion.getFillHeight(), 0.0f, (ColorFilter) null, startRestartGroup, Painter.$stable | 24624, (int) AppCompatDelegate.FEATURE_SUPPORT_ACTION_BAR);
                 String valueOf = String.valueOf(notificationState.getValue().intValue());
                 Modifier.Companion companion = Modifier.Companion;
-                long m9923dpToSp8Feqmps = TypeKt.m9923dpToSp8Feqmps(Dp.m8160constructorimpl(10.0f), startRestartGroup, 6);
-                TextKt.m3157TextNvy7gAk(valueOf, companion, Color.Companion.m5385getWhite0d7_KjU(), null, TypeKt.m9923dpToSp8Feqmps(Dp.m8160constructorimpl(10.0f), startRestartGroup, 6), null, null, null, 0L, null, null, m9923dpToSp8Feqmps, 0, false, 0, 0, null, null, startRestartGroup, 432, 0, 260072);
+                long m9924dpToSp8Feqmps = TypeKt.m9924dpToSp8Feqmps(Dp.m8160constructorimpl(10.0f), startRestartGroup, 6);
+                TextKt.m3157TextNvy7gAk(valueOf, companion, Color.Companion.m5385getWhite0d7_KjU(), null, TypeKt.m9924dpToSp8Feqmps(Dp.m8160constructorimpl(10.0f), startRestartGroup, 6), null, null, null, 0L, null, null, m9924dpToSp8Feqmps, 0, false, 0, 0, null, null, startRestartGroup, 432, 0, 260072);
                 startRestartGroup = startRestartGroup;
                 ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
                 ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
@@ -409,8 +393,8 @@ public final class ImagesKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: com.miami.game.feature.home.ui.compose.ImagesKt$$ExternalSyntheticLambda1
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return ImagesKt.NotificationsImage$lambda$1(State.this, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -434,8 +418,8 @@ public final class ImagesKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: com.miami.game.feature.home.ui.compose.ImagesKt$$ExternalSyntheticLambda3
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return ImagesKt.AccountImage$lambda$0(i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -520,7 +504,7 @@ public final class ImagesKt {
                 BoxScopeInstance boxScopeInstance2 = BoxScopeInstance.INSTANCE;
                 ComposerKt.sourceInformationMarkerStart(startRestartGroup, -493012355, "C159@4912L100,156@4795L283,167@5227L13,168@5273L13,171@5421L10,164@5095L366:Images.kt#dswm0d");
                 ImageKt.Image(PainterResources_androidKt.painterResource(com.miami.game.ui.classic.home.R.drawable.shop_notificaiotns_bg, startRestartGroup, 0), (String) null, SizeKt.m1103height3ABfNKs(Modifier.Companion, Dp.m8160constructorimpl(20.0f)), (Alignment) null, (ContentScale) null, 0.0f, (ColorFilter) null, startRestartGroup, Painter.$stable | 432, 120);
-                TextKt.m3157TextNvy7gAk("АКЦИЯ X" + i + " ДОНАТ", Modifier.Companion, Color.Companion.m5385getWhite0d7_KjU(), null, TypeKt.m9923dpToSp8Feqmps(Dp.m8160constructorimpl(12.0f), startRestartGroup, 6), null, FontWeight.Companion.getW900(), null, 0L, null, null, TypeKt.m9923dpToSp8Feqmps(Dp.m8160constructorimpl(12.0f), startRestartGroup, 6), 0, false, 0, 0, null, MaterialTheme.INSTANCE.getTypography(startRestartGroup, 6).getLabelMedium(), startRestartGroup, 1573296, 0, 128936);
+                TextKt.m3157TextNvy7gAk("АКЦИЯ X" + i + " ДОНАТ", Modifier.Companion, Color.Companion.m5385getWhite0d7_KjU(), null, TypeKt.m9924dpToSp8Feqmps(Dp.m8160constructorimpl(12.0f), startRestartGroup, 6), null, FontWeight.Companion.getW900(), null, 0L, null, null, TypeKt.m9924dpToSp8Feqmps(Dp.m8160constructorimpl(12.0f), startRestartGroup, 6), 0, false, 0, 0, null, MaterialTheme.INSTANCE.getTypography(startRestartGroup, 6).getLabelMedium(), startRestartGroup, 1573296, 0, 128936);
                 startRestartGroup = startRestartGroup;
                 ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
                 ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
@@ -545,8 +529,8 @@ public final class ImagesKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: com.miami.game.feature.home.ui.compose.ImagesKt$$ExternalSyntheticLambda15
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return ImagesKt.ShopImage$lambda$1(i, z, i2, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -582,8 +566,8 @@ public final class ImagesKt {
             ComposerKt.sourceInformationMarkerStart(startRestartGroup, 422110797, "CC(remember):Images.kt#9igjgp");
             Object rememberedValue = startRestartGroup.rememberedValue();
             if (rememberedValue == Composer.Companion.getEmpty()) {
-                rememberedValue = new Function1() { // from class: com.miami.game.feature.home.ui.compose.ImagesKt$$ExternalSyntheticLambda8
-                    @Override // kotlin.jvm.functions.Function1
+                rememberedValue = new Function1() {
+                    @Override
                     public final Object invoke(Object obj) {
                         Unit LauncherButtonAsset$lambda$0$0;
                         LauncherButtonAsset$lambda$0$0 = ImagesKt.LauncherButtonAsset$lambda$0$0((GraphicsLayerScope) obj);
@@ -598,8 +582,8 @@ public final class ImagesKt {
             boolean z2 = (i4 & 112) == 32;
             Object rememberedValue2 = startRestartGroup.rememberedValue();
             if (z2 || rememberedValue2 == Composer.Companion.getEmpty()) {
-                rememberedValue2 = new Function1() { // from class: com.miami.game.feature.home.ui.compose.ImagesKt$$ExternalSyntheticLambda9
-                    @Override // kotlin.jvm.functions.Function1
+                rememberedValue2 = new Function1() {
+                    @Override
                     public final Object invoke(Object obj) {
                         Unit LauncherButtonAsset$lambda$1$0;
                         LauncherButtonAsset$lambda$1$0 = ImagesKt.LauncherButtonAsset$lambda$1$0(z, (ContentDrawScope) obj);
@@ -616,8 +600,8 @@ public final class ImagesKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: com.miami.game.feature.home.ui.compose.ImagesKt$$ExternalSyntheticLambda10
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return ImagesKt.LauncherButtonAsset$lambda$2(i, z, i2, i3, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -625,14 +609,12 @@ public final class ImagesKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit LauncherButtonAsset$lambda$0$0(GraphicsLayerScope graphicsLayer) {
         Intrinsics.checkNotNullParameter(graphicsLayer, "$this$graphicsLayer");
         graphicsLayer.mo5547setCompositingStrategyaDBOjCE(CompositingStrategy.Companion.m5439getOffscreenNrFUSI());
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit LauncherButtonAsset$lambda$1$0(boolean z, ContentDrawScope drawWithContent) {
         Intrinsics.checkNotNullParameter(drawWithContent, "$this$drawWithContent");
         drawWithContent.drawContent();
@@ -658,8 +640,8 @@ public final class ImagesKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: com.miami.game.feature.home.ui.compose.ImagesKt$$ExternalSyntheticLambda7
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return ImagesKt.DiscordImage$lambda$0(i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -683,8 +665,8 @@ public final class ImagesKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: com.miami.game.feature.home.ui.compose.ImagesKt$$ExternalSyntheticLambda5
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return ImagesKt.TelegramImage$lambda$0(i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -708,8 +690,8 @@ public final class ImagesKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: com.miami.game.feature.home.ui.compose.ImagesKt$$ExternalSyntheticLambda11
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return ImagesKt.VkImage$lambda$0(i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -751,8 +733,8 @@ public final class ImagesKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: com.miami.game.feature.home.ui.compose.ImagesKt$$ExternalSyntheticLambda4
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return ImagesKt.SocialButtonImage$lambda$0(i, i2, (Composer) obj, ((Integer) obj2).intValue());
                 }

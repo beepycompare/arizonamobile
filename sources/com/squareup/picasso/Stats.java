@@ -5,9 +5,7 @@ import android.os.Handler;
 import android.os.HandlerThread;
 import android.os.Looper;
 import android.os.Message;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes5.dex */
-public class Stats {
+class Stats {
     private static final int BITMAP_DECODE_FINISHED = 2;
     private static final int BITMAP_TRANSFORMED_FINISHED = 3;
     private static final int CACHE_HIT = 0;
@@ -29,8 +27,7 @@ public class Stats {
     long totalTransformedBitmapSize;
     int transformedBitmapCount;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Stats(Cache cache) {
+    Stats(Cache cache) {
         this.cache = cache;
         HandlerThread handlerThread = new HandlerThread(STATS_THREAD_NAME, 10);
         this.statsThread = handlerThread;
@@ -39,34 +36,28 @@ public class Stats {
         this.handler = new StatsHandler(handlerThread.getLooper(), this);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void dispatchBitmapDecoded(Bitmap bitmap) {
+    void dispatchBitmapDecoded(Bitmap bitmap) {
         processBitmap(bitmap, 2);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void dispatchBitmapTransformed(Bitmap bitmap) {
+    void dispatchBitmapTransformed(Bitmap bitmap) {
         processBitmap(bitmap, 3);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void dispatchDownloadFinished(long j) {
+    void dispatchDownloadFinished(long j) {
         Handler handler = this.handler;
         handler.sendMessage(handler.obtainMessage(4, Long.valueOf(j)));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void dispatchCacheHit() {
+    void dispatchCacheHit() {
         this.handler.sendEmptyMessage(0);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void dispatchCacheMiss() {
+    void dispatchCacheMiss() {
         this.handler.sendEmptyMessage(1);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void shutdown() {
+    void shutdown() {
         this.statsThread.quit();
     }
 
@@ -100,8 +91,7 @@ public class Stats {
         this.averageTransformedBitmapSize = getAverage(this.originalBitmapCount, j2);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public StatsSnapshot createSnapshot() {
+    StatsSnapshot createSnapshot() {
         return new StatsSnapshot(this.cache.maxSize(), this.cache.size(), this.cacheHits, this.cacheMisses, this.totalDownloadSize, this.totalOriginalBitmapSize, this.totalTransformedBitmapSize, this.averageDownloadSize, this.averageOriginalBitmapSize, this.averageTransformedBitmapSize, this.downloadCount, this.originalBitmapCount, this.transformedBitmapCount, System.currentTimeMillis());
     }
 
@@ -115,7 +105,6 @@ public class Stats {
         return j / i;
     }
 
-    /* loaded from: classes5.dex */
     private static class StatsHandler extends Handler {
         private final Stats stats;
 
@@ -124,7 +113,7 @@ public class Stats {
             this.stats = stats;
         }
 
-        @Override // android.os.Handler
+        @Override
         public void handleMessage(final Message message) {
             int i = message.what;
             if (i == 0) {
@@ -138,8 +127,8 @@ public class Stats {
             } else if (i == 4) {
                 this.stats.performDownloadFinished((Long) message.obj);
             } else {
-                Picasso.HANDLER.post(new Runnable() { // from class: com.squareup.picasso.Stats.StatsHandler.1
-                    @Override // java.lang.Runnable
+                Picasso.HANDLER.post(new Runnable() {
+                    @Override
                     public void run() {
                         throw new AssertionError("Unhandled stats message." + message.what);
                     }

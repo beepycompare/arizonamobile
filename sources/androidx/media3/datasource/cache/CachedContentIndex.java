@@ -40,9 +40,7 @@ import javax.crypto.CipherOutputStream;
 import javax.crypto.NoSuchPaddingException;
 import javax.crypto.spec.IvParameterSpec;
 import javax.crypto.spec.SecretKeySpec;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes2.dex */
-public class CachedContentIndex {
+class CachedContentIndex {
     static final String FILE_NAME_ATOMIC = "cached_content_index.exi";
     private static final int INCREMENTAL_METADATA_READ_LENGTH = 10485760;
     private final SparseArray<String> idToKey;
@@ -52,9 +50,7 @@ public class CachedContentIndex {
     private final SparseBooleanArray removedIds;
     private Storage storage;
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public interface Storage {
+    private interface Storage {
         void delete() throws IOException;
 
         boolean exists() throws IOException;
@@ -216,7 +212,6 @@ public class CachedContentIndex {
         return keyAt;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static DefaultContentMetadata readContentMetadata(DataInputStream dataInputStream) throws IOException {
         int readInt = dataInputStream.readInt();
         HashMap hashMap = new HashMap();
@@ -241,7 +236,6 @@ public class CachedContentIndex {
         return new DefaultContentMetadata(hashMap);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static void writeContentMetadata(DefaultContentMetadata defaultContentMetadata, DataOutputStream dataOutputStream) throws IOException {
         Set<Map.Entry<String, byte[]>> entrySet = defaultContentMetadata.entrySet();
         dataOutputStream.writeInt(entrySet.size());
@@ -253,7 +247,6 @@ public class CachedContentIndex {
         }
     }
 
-    /* loaded from: classes2.dex */
     private static class LegacyStorage implements Storage {
         private static final int FLAG_ENCRYPTED_INDEX = 1;
         private static final int VERSION = 2;
@@ -266,7 +259,7 @@ public class CachedContentIndex {
         private final SecureRandom random;
         private final SecretKeySpec secretKeySpec;
 
-        @Override // androidx.media3.datasource.cache.CachedContentIndex.Storage
+        @Override
         public void initialize(long j) {
         }
 
@@ -294,17 +287,17 @@ public class CachedContentIndex {
             this.atomicFile = new AtomicFile(file);
         }
 
-        @Override // androidx.media3.datasource.cache.CachedContentIndex.Storage
+        @Override
         public boolean exists() {
             return this.atomicFile.exists();
         }
 
-        @Override // androidx.media3.datasource.cache.CachedContentIndex.Storage
+        @Override
         public void delete() {
             this.atomicFile.delete();
         }
 
-        @Override // androidx.media3.datasource.cache.CachedContentIndex.Storage
+        @Override
         public void load(HashMap<String, CachedContent> hashMap, SparseArray<String> sparseArray) {
             Preconditions.checkState(!this.changed);
             if (readFile(hashMap, sparseArray)) {
@@ -315,25 +308,25 @@ public class CachedContentIndex {
             this.atomicFile.delete();
         }
 
-        @Override // androidx.media3.datasource.cache.CachedContentIndex.Storage
+        @Override
         public void storeFully(HashMap<String, CachedContent> hashMap) throws IOException {
             writeFile(hashMap);
             this.changed = false;
         }
 
-        @Override // androidx.media3.datasource.cache.CachedContentIndex.Storage
+        @Override
         public void storeIncremental(HashMap<String, CachedContent> hashMap) throws IOException {
             if (this.changed) {
                 storeFully(hashMap);
             }
         }
 
-        @Override // androidx.media3.datasource.cache.CachedContentIndex.Storage
+        @Override
         public void onUpdate(CachedContent cachedContent) {
             this.changed = true;
         }
 
-        @Override // androidx.media3.datasource.cache.CachedContentIndex.Storage
+        @Override
         public void onRemove(CachedContent cachedContent, boolean z) {
             this.changed = true;
         }
@@ -499,7 +492,6 @@ public class CachedContentIndex {
         }
     }
 
-    /* loaded from: classes2.dex */
     private static final class DatabaseStorage implements Storage {
         private static final String COLUMN_ID = "id";
         private static final int COLUMN_INDEX_ID = 0;
@@ -525,14 +517,14 @@ public class CachedContentIndex {
             this.databaseProvider = databaseProvider;
         }
 
-        @Override // androidx.media3.datasource.cache.CachedContentIndex.Storage
+        @Override
         public void initialize(long j) {
             String hexString = Long.toHexString(j);
             this.hexUid = hexString;
             this.tableName = getTableName(hexString);
         }
 
-        @Override // androidx.media3.datasource.cache.CachedContentIndex.Storage
+        @Override
         public boolean exists() throws DatabaseIOException {
             try {
                 return VersionTable.getVersion(this.databaseProvider.getReadableDatabase(), 1, (String) Preconditions.checkNotNull(this.hexUid)) != -1;
@@ -541,12 +533,12 @@ public class CachedContentIndex {
             }
         }
 
-        @Override // androidx.media3.datasource.cache.CachedContentIndex.Storage
+        @Override
         public void delete() throws DatabaseIOException {
             delete(this.databaseProvider, (String) Preconditions.checkNotNull(this.hexUid));
         }
 
-        @Override // androidx.media3.datasource.cache.CachedContentIndex.Storage
+        @Override
         public void load(HashMap<String, CachedContent> hashMap, SparseArray<String> sparseArray) throws IOException {
             Preconditions.checkState(this.pendingUpdates.size() == 0);
             try {
@@ -573,7 +565,7 @@ public class CachedContentIndex {
             }
         }
 
-        @Override // androidx.media3.datasource.cache.CachedContentIndex.Storage
+        @Override
         public void storeFully(HashMap<String, CachedContent> hashMap) throws IOException {
             try {
                 SQLiteDatabase writableDatabase = this.databaseProvider.getWritableDatabase();
@@ -590,7 +582,7 @@ public class CachedContentIndex {
             }
         }
 
-        @Override // androidx.media3.datasource.cache.CachedContentIndex.Storage
+        @Override
         public void storeIncremental(HashMap<String, CachedContent> hashMap) throws IOException {
             if (this.pendingUpdates.size() == 0) {
                 return;
@@ -614,12 +606,12 @@ public class CachedContentIndex {
             }
         }
 
-        @Override // androidx.media3.datasource.cache.CachedContentIndex.Storage
+        @Override
         public void onUpdate(CachedContent cachedContent) {
             this.pendingUpdates.put(cachedContent.id, cachedContent);
         }
 
-        @Override // androidx.media3.datasource.cache.CachedContentIndex.Storage
+        @Override
         public void onRemove(CachedContent cachedContent, boolean z) {
             SparseArray<CachedContent> sparseArray = this.pendingUpdates;
             if (z) {

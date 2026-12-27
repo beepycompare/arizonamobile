@@ -6,7 +6,6 @@ import com.google.firebase.sessions.dagger.internal.Factory;
 import com.google.firebase.sessions.dagger.internal.Provider;
 import com.google.firebase.sessions.settings.SessionsSettings;
 import kotlin.coroutines.CoroutineContext;
-/* loaded from: classes5.dex */
 public final class SessionFirelogPublisherImpl_Factory implements Factory<SessionFirelogPublisherImpl> {
     private final Provider<CoroutineContext> backgroundDispatcherProvider;
     private final Provider<EventGDTLoggerInterface> eventGDTLoggerProvider;
@@ -22,7 +21,7 @@ public final class SessionFirelogPublisherImpl_Factory implements Factory<Sessio
         this.backgroundDispatcherProvider = provider5;
     }
 
-    @Override // javax.inject.Provider, jakarta.inject.Provider
+    @Override
     public SessionFirelogPublisherImpl get() {
         return newInstance(this.firebaseAppProvider.get(), this.firebaseInstallationsProvider.get(), this.sessionSettingsProvider.get(), this.eventGDTLoggerProvider.get(), this.backgroundDispatcherProvider.get());
     }

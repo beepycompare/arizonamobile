@@ -17,7 +17,6 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
-/* loaded from: classes2.dex */
 public class IntentSanitizer {
     private static final String TAG = "IntentSanitizer";
     private boolean mAllowAnyComponent;
@@ -36,15 +35,15 @@ public class IntentSanitizer {
     private Predicate<String> mAllowedPackages;
     private Predicate<String> mAllowedTypes;
 
-    public static /* synthetic */ void lambda$sanitizeByFiltering$0(String str) {
+    static void lambda$sanitizeByFiltering$0(String str) {
     }
 
     private IntentSanitizer() {
     }
 
     public Intent sanitizeByFiltering(Intent intent) {
-        return sanitize(intent, new Consumer() { // from class: androidx.core.content.IntentSanitizer$$ExternalSyntheticLambda1
-            @Override // androidx.core.util.Consumer
+        return sanitize(intent, new Consumer() {
+            @Override
             public final void accept(Object obj) {
                 IntentSanitizer.lambda$sanitizeByFiltering$0((String) obj);
             }
@@ -52,15 +51,15 @@ public class IntentSanitizer {
     }
 
     public Intent sanitizeByThrowing(Intent intent) {
-        return sanitize(intent, new Consumer() { // from class: androidx.core.content.IntentSanitizer$$ExternalSyntheticLambda0
-            @Override // androidx.core.util.Consumer
+        return sanitize(intent, new Consumer() {
+            @Override
             public final void accept(Object obj) {
                 IntentSanitizer.lambda$sanitizeByThrowing$1((String) obj);
             }
         });
     }
 
-    public static /* synthetic */ void lambda$sanitizeByThrowing$1(String str) {
+    static void lambda$sanitizeByThrowing$1(String str) {
         throw new SecurityException(str);
     }
 
@@ -170,7 +169,6 @@ public class IntentSanitizer {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static final class Builder {
         private static final int HISTORY_STACK_FLAGS = 2112614400;
         private static final int RECEIVER_FLAGS = 2015363072;
@@ -180,98 +178,98 @@ public class IntentSanitizer {
         private boolean mAllowSomeComponents;
         private boolean mAllowSourceBounds;
         private int mAllowedFlags;
-        private Predicate<String> mAllowedActions = new Predicate() { // from class: androidx.core.content.IntentSanitizer$Builder$$ExternalSyntheticLambda10
-            @Override // androidx.core.util.Predicate
+        private Predicate<String> mAllowedActions = new Predicate() {
+            @Override
             public final boolean test(Object obj) {
                 return IntentSanitizer.Builder.lambda$new$0((String) obj);
             }
         };
-        private Predicate<Uri> mAllowedData = new Predicate() { // from class: androidx.core.content.IntentSanitizer$Builder$$ExternalSyntheticLambda11
-            @Override // androidx.core.util.Predicate
+        private Predicate<Uri> mAllowedData = new Predicate() {
+            @Override
             public final boolean test(Object obj) {
                 return IntentSanitizer.Builder.lambda$new$1((Uri) obj);
             }
         };
-        private Predicate<String> mAllowedTypes = new Predicate() { // from class: androidx.core.content.IntentSanitizer$Builder$$ExternalSyntheticLambda12
-            @Override // androidx.core.util.Predicate
+        private Predicate<String> mAllowedTypes = new Predicate() {
+            @Override
             public final boolean test(Object obj) {
                 return IntentSanitizer.Builder.lambda$new$2((String) obj);
             }
         };
-        private Predicate<String> mAllowedCategories = new Predicate() { // from class: androidx.core.content.IntentSanitizer$Builder$$ExternalSyntheticLambda13
-            @Override // androidx.core.util.Predicate
+        private Predicate<String> mAllowedCategories = new Predicate() {
+            @Override
             public final boolean test(Object obj) {
                 return IntentSanitizer.Builder.lambda$new$3((String) obj);
             }
         };
-        private Predicate<String> mAllowedPackages = new Predicate() { // from class: androidx.core.content.IntentSanitizer$Builder$$ExternalSyntheticLambda14
-            @Override // androidx.core.util.Predicate
+        private Predicate<String> mAllowedPackages = new Predicate() {
+            @Override
             public final boolean test(Object obj) {
                 return IntentSanitizer.Builder.lambda$new$4((String) obj);
             }
         };
-        private Predicate<ComponentName> mAllowedComponents = new Predicate() { // from class: androidx.core.content.IntentSanitizer$Builder$$ExternalSyntheticLambda15
-            @Override // androidx.core.util.Predicate
+        private Predicate<ComponentName> mAllowedComponents = new Predicate() {
+            @Override
             public final boolean test(Object obj) {
                 return IntentSanitizer.Builder.lambda$new$5((ComponentName) obj);
             }
         };
         private Map<String, Predicate<Object>> mAllowedExtras = new HashMap();
         private boolean mAllowClipDataText = false;
-        private Predicate<Uri> mAllowedClipDataUri = new Predicate() { // from class: androidx.core.content.IntentSanitizer$Builder$$ExternalSyntheticLambda16
-            @Override // androidx.core.util.Predicate
+        private Predicate<Uri> mAllowedClipDataUri = new Predicate() {
+            @Override
             public final boolean test(Object obj) {
                 return IntentSanitizer.Builder.lambda$new$6((Uri) obj);
             }
         };
-        private Predicate<ClipData> mAllowedClipData = new Predicate() { // from class: androidx.core.content.IntentSanitizer$Builder$$ExternalSyntheticLambda17
-            @Override // androidx.core.util.Predicate
+        private Predicate<ClipData> mAllowedClipData = new Predicate() {
+            @Override
             public final boolean test(Object obj) {
                 return IntentSanitizer.Builder.lambda$new$7((ClipData) obj);
             }
         };
 
-        public static /* synthetic */ boolean lambda$allowAnyComponent$10(ComponentName componentName) {
+        static boolean lambda$allowAnyComponent$10(ComponentName componentName) {
             return true;
         }
 
-        public static /* synthetic */ boolean lambda$allowExtra$12(Object obj) {
+        static boolean lambda$allowExtra$12(Object obj) {
             return true;
         }
 
-        public static /* synthetic */ boolean lambda$allowExtra$14(Object obj) {
+        static boolean lambda$allowExtra$14(Object obj) {
             return false;
         }
 
-        public static /* synthetic */ boolean lambda$new$0(String str) {
+        static boolean lambda$new$0(String str) {
             return false;
         }
 
-        public static /* synthetic */ boolean lambda$new$1(Uri uri) {
+        static boolean lambda$new$1(Uri uri) {
             return false;
         }
 
-        public static /* synthetic */ boolean lambda$new$2(String str) {
+        static boolean lambda$new$2(String str) {
             return false;
         }
 
-        public static /* synthetic */ boolean lambda$new$3(String str) {
+        static boolean lambda$new$3(String str) {
             return false;
         }
 
-        public static /* synthetic */ boolean lambda$new$4(String str) {
+        static boolean lambda$new$4(String str) {
             return false;
         }
 
-        public static /* synthetic */ boolean lambda$new$5(ComponentName componentName) {
+        static boolean lambda$new$5(ComponentName componentName) {
             return false;
         }
 
-        public static /* synthetic */ boolean lambda$new$6(Uri uri) {
+        static boolean lambda$new$6(Uri uri) {
             return false;
         }
 
-        public static /* synthetic */ boolean lambda$new$7(ClipData clipData) {
+        static boolean lambda$new$7(ClipData clipData) {
             return false;
         }
 
@@ -305,8 +303,8 @@ public class IntentSanitizer {
 
         public Builder allowDataWithAuthority(final String str) {
             Preconditions.checkNotNull(str);
-            allowData(new Predicate() { // from class: androidx.core.content.IntentSanitizer$Builder$$ExternalSyntheticLambda3
-                @Override // androidx.core.util.Predicate
+            allowData(new Predicate() {
+                @Override
                 public final boolean test(Object obj) {
                     boolean equals;
                     equals = str.equals(((Uri) obj).getAuthority());
@@ -361,8 +359,8 @@ public class IntentSanitizer {
         public Builder allowComponent(final ComponentName componentName) {
             Preconditions.checkNotNull(componentName);
             Objects.requireNonNull(componentName);
-            return allowComponent(new Predicate() { // from class: androidx.core.content.IntentSanitizer$Builder$$ExternalSyntheticLambda5
-                @Override // androidx.core.util.Predicate
+            return allowComponent(new Predicate() {
+                @Override
                 public final boolean test(Object obj) {
                     boolean equals;
                     equals = componentName.equals((ComponentName) obj);
@@ -380,8 +378,8 @@ public class IntentSanitizer {
 
         public Builder allowComponentWithPackage(final String str) {
             Preconditions.checkNotNull(str);
-            return allowComponent(new Predicate() { // from class: androidx.core.content.IntentSanitizer$Builder$$ExternalSyntheticLambda2
-                @Override // androidx.core.util.Predicate
+            return allowComponent(new Predicate() {
+                @Override
                 public final boolean test(Object obj) {
                     boolean equals;
                     equals = str.equals(((ComponentName) obj).getPackageName());
@@ -392,8 +390,8 @@ public class IntentSanitizer {
 
         public Builder allowAnyComponent() {
             this.mAllowAnyComponent = true;
-            this.mAllowedComponents = new Predicate() { // from class: androidx.core.content.IntentSanitizer$Builder$$ExternalSyntheticLambda6
-                @Override // androidx.core.util.Predicate
+            this.mAllowedComponents = new Predicate() {
+                @Override
                 public final boolean test(Object obj) {
                     return IntentSanitizer.Builder.lambda$allowAnyComponent$10((ComponentName) obj);
                 }
@@ -408,8 +406,8 @@ public class IntentSanitizer {
 
         public Builder allowClipDataUriWithAuthority(final String str) {
             Preconditions.checkNotNull(str);
-            return allowClipDataUri(new Predicate() { // from class: androidx.core.content.IntentSanitizer$Builder$$ExternalSyntheticLambda7
-                @Override // androidx.core.util.Predicate
+            return allowClipDataUri(new Predicate() {
+                @Override
                 public final boolean test(Object obj) {
                     boolean equals;
                     equals = str.equals(((Uri) obj).getAuthority());
@@ -431,8 +429,8 @@ public class IntentSanitizer {
         }
 
         public Builder allowExtra(String str, Class<?> cls) {
-            return allowExtra(str, cls, new Predicate() { // from class: androidx.core.content.IntentSanitizer$Builder$$ExternalSyntheticLambda18
-                @Override // androidx.core.util.Predicate
+            return allowExtra(str, cls, new Predicate() {
+                @Override
                 public final boolean test(Object obj) {
                     return IntentSanitizer.Builder.lambda$allowExtra$12(obj);
                 }
@@ -443,15 +441,15 @@ public class IntentSanitizer {
             Preconditions.checkNotNull(str);
             Preconditions.checkNotNull(cls);
             Preconditions.checkNotNull(predicate);
-            return allowExtra(str, new Predicate() { // from class: androidx.core.content.IntentSanitizer$Builder$$ExternalSyntheticLambda4
-                @Override // androidx.core.util.Predicate
+            return allowExtra(str, new Predicate() {
+                @Override
                 public final boolean test(Object obj) {
                     return IntentSanitizer.Builder.lambda$allowExtra$13(cls, predicate, obj);
                 }
             });
         }
 
-        public static /* synthetic */ boolean lambda$allowExtra$13(Class cls, Predicate predicate, Object obj) {
+        static boolean lambda$allowExtra$13(Class cls, Predicate predicate, Object obj) {
             return cls.isInstance(obj) && predicate.test(cls.cast(obj));
         }
 
@@ -460,8 +458,8 @@ public class IntentSanitizer {
             Preconditions.checkNotNull(predicate);
             Predicate<Object> predicate2 = this.mAllowedExtras.get(str);
             if (predicate2 == null) {
-                predicate2 = new Predicate() { // from class: androidx.core.content.IntentSanitizer$Builder$$ExternalSyntheticLambda8
-                    @Override // androidx.core.util.Predicate
+                predicate2 = new Predicate() {
+                    @Override
                     public final boolean test(Object obj) {
                         return IntentSanitizer.Builder.lambda$allowExtra$14(obj);
                     }
@@ -473,8 +471,8 @@ public class IntentSanitizer {
 
         public Builder allowExtraStreamUriWithAuthority(final String str) {
             Preconditions.checkNotNull(str);
-            allowExtra("android.intent.extra.STREAM", Uri.class, new Predicate() { // from class: androidx.core.content.IntentSanitizer$Builder$$ExternalSyntheticLambda9
-                @Override // androidx.core.util.Predicate
+            allowExtra("android.intent.extra.STREAM", Uri.class, new Predicate() {
+                @Override
                 public final boolean test(Object obj) {
                     boolean equals;
                     equals = str.equals(((Uri) obj).getAuthority());
@@ -490,8 +488,8 @@ public class IntentSanitizer {
         }
 
         public Builder allowExtraOutput(final String str) {
-            allowExtra("output", Uri.class, new Predicate() { // from class: androidx.core.content.IntentSanitizer$Builder$$ExternalSyntheticLambda0
-                @Override // androidx.core.util.Predicate
+            allowExtra("output", Uri.class, new Predicate() {
+                @Override
                 public final boolean test(Object obj) {
                     boolean equals;
                     equals = str.equals(((Uri) obj).getAuthority());
@@ -546,63 +544,116 @@ public class IntentSanitizer {
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:90:0x00be  */
-    /* JADX WARN: Removed duplicated region for block: B:91:0x00cd  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    static void sanitizeClipData(Intent intent, Intent intent2, Predicate<ClipData> predicate, boolean z, Predicate<Uri> predicate2, Consumer<String> consumer) {
-        CharSequence charSequence;
-        Uri uri;
-        ClipData clipData = intent.getClipData();
-        if (clipData == null) {
-            return;
-        }
-        if (predicate != null && predicate.test(clipData)) {
-            intent2.setClipData(clipData);
-            return;
-        }
-        ClipData clipData2 = null;
-        for (int i = 0; i < clipData.getItemCount(); i++) {
-            ClipData.Item itemAt = clipData.getItemAt(i);
-            if (Build.VERSION.SDK_INT >= 31) {
-                Api31Impl.checkOtherMembers(i, itemAt, consumer);
-            } else {
-                checkOtherMembers(i, itemAt, consumer);
-            }
-            if (z) {
-                charSequence = itemAt.getText();
-            } else {
-                if (itemAt.getText() != null) {
-                    consumer.accept("Item text cannot contain value. Item position: " + i + ". Text: " + ((Object) itemAt.getText()));
-                }
-                charSequence = null;
-            }
-            if (predicate2 == null) {
-                if (itemAt.getUri() != null) {
-                    consumer.accept("Item URI is not allowed. Item position: " + i + ". URI: " + itemAt.getUri());
-                }
-            } else if (itemAt.getUri() == null || predicate2.test(itemAt.getUri())) {
-                uri = itemAt.getUri();
-                if (charSequence == null || uri != null) {
-                    if (clipData2 != null) {
-                        clipData2 = new ClipData(clipData.getDescription(), new ClipData.Item(charSequence, null, uri));
-                    } else {
-                        clipData2.addItem(new ClipData.Item(charSequence, null, uri));
-                    }
-                }
-            } else {
-                consumer.accept("Item URI is not allowed. Item position: " + i + ". URI: " + itemAt.getUri());
-            }
-            uri = null;
-            if (charSequence == null) {
-            }
-            if (clipData2 != null) {
-            }
-        }
-        if (clipData2 != null) {
-            intent2.setClipData(clipData2);
-        }
+    static void sanitizeClipData(android.content.Intent r7, android.content.Intent r8, androidx.core.util.Predicate<android.content.ClipData> r9, boolean r10, androidx.core.util.Predicate<android.net.Uri> r11, androidx.core.util.Consumer<java.lang.String> r12) {
+        /*
+            android.content.ClipData r7 = r7.getClipData()
+            if (r7 != 0) goto L8
+            goto Lde
+        L8:
+            if (r9 == 0) goto L14
+            boolean r9 = r9.test(r7)
+            if (r9 == 0) goto L14
+            r8.setClipData(r7)
+            return
+        L14:
+            r9 = 0
+            r0 = 0
+            r1 = r9
+        L17:
+            int r2 = r7.getItemCount()
+            if (r0 >= r2) goto Ld9
+            android.content.ClipData$Item r2 = r7.getItemAt(r0)
+            int r3 = android.os.Build.VERSION.SDK_INT
+            r4 = 31
+            if (r3 < r4) goto L2b
+            androidx.core.content.IntentSanitizer.Api31Impl.checkOtherMembers(r0, r2, r12)
+            goto L2e
+        L2b:
+            checkOtherMembers(r0, r2, r12)
+        L2e:
+            if (r10 == 0) goto L35
+            java.lang.CharSequence r3 = r2.getText()
+            goto L5c
+        L35:
+            java.lang.CharSequence r3 = r2.getText()
+            if (r3 == 0) goto L5b
+            java.lang.StringBuilder r3 = new java.lang.StringBuilder
+            java.lang.String r4 = "Item text cannot contain value. Item position: "
+            r3.<init>(r4)
+            java.lang.StringBuilder r3 = r3.append(r0)
+            java.lang.String r4 = ". Text: "
+            java.lang.StringBuilder r3 = r3.append(r4)
+            java.lang.CharSequence r4 = r2.getText()
+            java.lang.StringBuilder r3 = r3.append(r4)
+            java.lang.String r3 = r3.toString()
+            r12.accept(r3)
+        L5b:
+            r3 = r9
+        L5c:
+            java.lang.String r4 = ". URI: "
+            java.lang.String r5 = "Item URI is not allowed. Item position: "
+            if (r11 != 0) goto L85
+            android.net.Uri r6 = r2.getUri()
+            if (r6 == 0) goto Lb2
+            java.lang.StringBuilder r6 = new java.lang.StringBuilder
+            r6.<init>(r5)
+            java.lang.StringBuilder r5 = r6.append(r0)
+            java.lang.StringBuilder r4 = r5.append(r4)
+            android.net.Uri r2 = r2.getUri()
+            java.lang.StringBuilder r2 = r4.append(r2)
+            java.lang.String r2 = r2.toString()
+            r12.accept(r2)
+            goto Lb2
+        L85:
+            android.net.Uri r6 = r2.getUri()
+            if (r6 == 0) goto Lb4
+            android.net.Uri r6 = r2.getUri()
+            boolean r6 = r11.test(r6)
+            if (r6 == 0) goto L96
+            goto Lb4
+        L96:
+            java.lang.StringBuilder r6 = new java.lang.StringBuilder
+            r6.<init>(r5)
+            java.lang.StringBuilder r5 = r6.append(r0)
+            java.lang.StringBuilder r4 = r5.append(r4)
+            android.net.Uri r2 = r2.getUri()
+            java.lang.StringBuilder r2 = r4.append(r2)
+            java.lang.String r2 = r2.toString()
+            r12.accept(r2)
+        Lb2:
+            r2 = r9
+            goto Lb8
+        Lb4:
+            android.net.Uri r2 = r2.getUri()
+        Lb8:
+            if (r3 != 0) goto Lbc
+            if (r2 == 0) goto Ld5
+        Lbc:
+            if (r1 != 0) goto Lcd
+            android.content.ClipData r1 = new android.content.ClipData
+            android.content.ClipDescription r4 = r7.getDescription()
+            android.content.ClipData$Item r5 = new android.content.ClipData$Item
+            r5.<init>(r3, r9, r2)
+            r1.<init>(r4, r5)
+            goto Ld5
+        Lcd:
+            android.content.ClipData$Item r4 = new android.content.ClipData$Item
+            r4.<init>(r3, r9, r2)
+            r1.addItem(r4)
+        Ld5:
+            int r0 = r0 + 1
+            goto L17
+        Ld9:
+            if (r1 == 0) goto Lde
+            r8.setClipData(r1)
+        Lde:
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.core.content.IntentSanitizer.sanitizeClipData(android.content.Intent, android.content.Intent, androidx.core.util.Predicate, boolean, androidx.core.util.Predicate, androidx.core.util.Consumer):void");
     }
 
     private static void checkOtherMembers(int i, ClipData.Item item, Consumer<String> consumer) {
@@ -612,8 +663,7 @@ public class IntentSanitizer {
         consumer.accept("ClipData item at position " + i + " contains htmlText, textLinks or intent: " + item);
     }
 
-    /* loaded from: classes2.dex */
-    public static class Api31Impl {
+    private static class Api31Impl {
         private Api31Impl() {
         }
 
@@ -625,8 +675,7 @@ public class IntentSanitizer {
         }
     }
 
-    /* loaded from: classes2.dex */
-    public static class Api29Impl {
+    private static class Api29Impl {
         private Api29Impl() {
         }
 

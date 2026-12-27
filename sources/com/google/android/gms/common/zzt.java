@@ -10,8 +10,6 @@ import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import com.google.android.gms.dynamic.IObjectWrapper;
 import com.google.android.gms.dynamic.ObjectWrapper;
 import javax.annotation.Nullable;
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class zzt extends AbstractSafeParcelable {
     public static final Parcelable.Creator<zzt> CREATOR = new zzu();
     private final String zza;
@@ -20,8 +18,7 @@ public final class zzt extends AbstractSafeParcelable {
     private final boolean zzc;
     private final boolean zzd;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzt(String str, @Nullable IBinder iBinder, boolean z, boolean z2) {
+    zzt(String str, @Nullable IBinder iBinder, boolean z, boolean z2) {
         this.zza = str;
         zzk zzkVar = null;
         if (iBinder != null) {
@@ -42,15 +39,14 @@ public final class zzt extends AbstractSafeParcelable {
         this.zzd = z2;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzt(String str, @Nullable zzj zzjVar, boolean z, boolean z2) {
+    zzt(String str, @Nullable zzj zzjVar, boolean z, boolean z2) {
         this.zza = str;
         this.zzb = zzjVar;
         this.zzc = z;
         this.zzd = z2;
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public final void writeToParcel(Parcel parcel, int i) {
         String str = this.zza;
         int beginObjectHeader = SafeParcelWriter.beginObjectHeader(parcel);

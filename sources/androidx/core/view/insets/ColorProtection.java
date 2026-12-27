@@ -1,15 +1,13 @@
 package androidx.core.view.insets;
 
 import android.graphics.drawable.ColorDrawable;
-/* loaded from: classes2.dex */
 public class ColorProtection extends Protection {
     private int mColor;
     private final ColorDrawable mDrawable;
     private boolean mHasColor;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // androidx.core.view.insets.Protection
-    public boolean occupiesCorners() {
+    @Override
+    boolean occupiesCorners() {
         return true;
     }
 
@@ -24,9 +22,8 @@ public class ColorProtection extends Protection {
         setColor(i2);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // androidx.core.view.insets.Protection
-    public void dispatchColorHint(int i) {
+    @Override
+    void dispatchColorHint(int i) {
         if (this.mHasColor) {
             return;
         }

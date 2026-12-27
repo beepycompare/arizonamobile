@@ -8,7 +8,6 @@ import java.util.Locale;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public abstract class RateLimiter {
     @CheckForNull
     private volatile Object mutexDoNotUseDirectly;
@@ -59,8 +58,7 @@ public abstract class RateLimiter {
         return obj2;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public RateLimiter(SleepingStopwatch stopwatch) {
+    RateLimiter(SleepingStopwatch stopwatch) {
         this.stopwatch = (SleepingStopwatch) Preconditions.checkNotNull(stopwatch);
     }
 
@@ -135,9 +133,7 @@ public abstract class RateLimiter {
         return String.format(Locale.ROOT, "RateLimiter[stableRate=%3.1fqps]", Double.valueOf(getRate()));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static abstract class SleepingStopwatch {
+    static abstract class SleepingStopwatch {
         protected abstract long readMicros();
 
         protected abstract void sleepMicrosUninterruptibly(long micros);
@@ -146,15 +142,15 @@ public abstract class RateLimiter {
         }
 
         public static SleepingStopwatch createFromSystemTimer() {
-            return new SleepingStopwatch() { // from class: com.google.common.util.concurrent.RateLimiter.SleepingStopwatch.1
+            return new SleepingStopwatch() {
                 final Stopwatch stopwatch = Stopwatch.createStarted();
 
-                @Override // com.google.common.util.concurrent.RateLimiter.SleepingStopwatch
+                @Override
                 protected long readMicros() {
                     return this.stopwatch.elapsed(TimeUnit.MICROSECONDS);
                 }
 
-                @Override // com.google.common.util.concurrent.RateLimiter.SleepingStopwatch
+                @Override
                 protected void sleepMicrosUninterruptibly(long micros) {
                     if (micros > 0) {
                         Uninterruptibles.sleepUninterruptibly(micros, TimeUnit.MICROSECONDS);

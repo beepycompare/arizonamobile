@@ -8,7 +8,6 @@ import io.reactivex.disposables.Disposable;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class SingleCache<T> extends Single<T> implements SingleObserver<T> {
     static final CacheDisposable[] EMPTY = new CacheDisposable[0];
     static final CacheDisposable[] TERMINATED = new CacheDisposable[0];
@@ -18,7 +17,7 @@ public final class SingleCache<T> extends Single<T> implements SingleObserver<T>
     final AtomicInteger wip = new AtomicInteger();
     final AtomicReference<CacheDisposable<T>[]> observers = new AtomicReference<>(EMPTY);
 
-    @Override // io.reactivex.SingleObserver
+    @Override
     public void onSubscribe(Disposable disposable) {
     }
 
@@ -26,7 +25,7 @@ public final class SingleCache<T> extends Single<T> implements SingleObserver<T>
         this.source = singleSource;
     }
 
-    @Override // io.reactivex.Single
+    @Override
     protected void subscribeActual(SingleObserver<? super T> singleObserver) {
         CacheDisposable<T> cacheDisposable = new CacheDisposable<>(singleObserver, this);
         singleObserver.onSubscribe(cacheDisposable);
@@ -98,7 +97,7 @@ public final class SingleCache<T> extends Single<T> implements SingleObserver<T>
         } while (!MutatorMutex$$ExternalSyntheticBackportWithForwarding0.m(this.observers, cacheDisposableArr, cacheDisposableArr2));
     }
 
-    @Override // io.reactivex.SingleObserver
+    @Override
     public void onSuccess(T t) {
         CacheDisposable<T>[] andSet;
         this.value = t;
@@ -109,7 +108,7 @@ public final class SingleCache<T> extends Single<T> implements SingleObserver<T>
         }
     }
 
-    @Override // io.reactivex.SingleObserver
+    @Override
     public void onError(Throwable th) {
         CacheDisposable<T>[] andSet;
         this.error = th;
@@ -120,9 +119,7 @@ public final class SingleCache<T> extends Single<T> implements SingleObserver<T>
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class CacheDisposable<T> extends AtomicBoolean implements Disposable {
+    static final class CacheDisposable<T> extends AtomicBoolean implements Disposable {
         private static final long serialVersionUID = 7514387411091976596L;
         final SingleObserver<? super T> downstream;
         final SingleCache<T> parent;
@@ -132,12 +129,12 @@ public final class SingleCache<T> extends Single<T> implements SingleObserver<T>
             this.parent = singleCache;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return get();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             if (compareAndSet(false, true)) {
                 this.parent.remove(this);

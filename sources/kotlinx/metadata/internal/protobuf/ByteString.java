@@ -10,15 +10,13 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Iterator;
 import java.util.List;
-/* loaded from: classes5.dex */
 public abstract class ByteString implements Iterable<Byte> {
-    static final /* synthetic */ boolean $assertionsDisabled = false;
+    static final boolean $assertionsDisabled = false;
     static final int CONCATENATE_BY_COPY_SIZE = 128;
     public static final ByteString EMPTY = new LiteralByteString(new byte[0]);
     static final int MAX_READ_FROM_CHUNK_SIZE = 8192;
     static final int MIN_READ_FROM_CHUNK_SIZE = 256;
 
-    /* loaded from: classes5.dex */
     public interface ByteIterator extends Iterator<Byte> {
         byte nextByte();
     }
@@ -31,37 +29,30 @@ public abstract class ByteString implements Iterable<Byte> {
 
     public abstract void copyTo(ByteBuffer byteBuffer);
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public abstract void copyToInternal(byte[] bArr, int i, int i2, int i3);
+    protected abstract void copyToInternal(byte[] bArr, int i, int i2, int i3);
 
     public abstract boolean equals(Object obj);
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public abstract int getTreeDepth();
+    protected abstract int getTreeDepth();
 
     public abstract int hashCode();
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public abstract boolean isBalanced();
+    protected abstract boolean isBalanced();
 
     public abstract boolean isValidUtf8();
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // java.lang.Iterable
+    @Override
     public abstract Iterator<Byte> iterator();
 
     public abstract CodedInputStream newCodedInput();
 
     public abstract InputStream newInput();
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public abstract int partialHash(int i, int i2, int i3);
+    protected abstract int partialHash(int i, int i2, int i3);
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public abstract int partialIsValidUtf8(int i, int i2, int i3);
+    protected abstract int partialIsValidUtf8(int i, int i2, int i3);
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public abstract int peekCachedHashCode();
+    protected abstract int peekCachedHashCode();
 
     public abstract int size();
 
@@ -71,8 +62,10 @@ public abstract class ByteString implements Iterable<Byte> {
 
     public abstract void writeTo(OutputStream outputStream) throws IOException;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract void writeToInternal(OutputStream outputStream, int i, int i2) throws IOException;
+    abstract void writeToInternal(OutputStream outputStream, int i, int i2) throws IOException;
+
+    ByteString() {
+    }
 
     public boolean isEmpty() {
         return size() == 0;
@@ -229,8 +222,7 @@ public abstract class ByteString implements Iterable<Byte> {
         return bArr;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void writeTo(OutputStream outputStream, int i, int i2) throws IOException {
+    void writeTo(OutputStream outputStream, int i, int i2) throws IOException {
         if (i < 0) {
             throw new IndexOutOfBoundsException(new StringBuilder(30).append("Source offset < 0: ").append(i).toString());
         }
@@ -262,7 +254,6 @@ public abstract class ByteString implements Iterable<Byte> {
         return new Output(128);
     }
 
-    /* loaded from: classes5.dex */
     public static final class Output extends OutputStream {
         private static final byte[] EMPTY_BYTE_ARRAY = new byte[0];
         private byte[] buffer;
@@ -280,7 +271,7 @@ public abstract class ByteString implements Iterable<Byte> {
             this.buffer = new byte[i];
         }
 
-        @Override // java.io.OutputStream
+        @Override
         public synchronized void write(int i) {
             if (this.bufferPos == this.buffer.length) {
                 flushFullBuffer(1);
@@ -291,7 +282,7 @@ public abstract class ByteString implements Iterable<Byte> {
             bArr[i2] = (byte) i;
         }
 
-        @Override // java.io.OutputStream
+        @Override
         public synchronized void write(byte[] bArr, int i, int i2) {
             byte[] bArr2 = this.buffer;
             int length = bArr2.length;
@@ -372,12 +363,10 @@ public abstract class ByteString implements Iterable<Byte> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static CodedBuilder newCodedBuilder(int i) {
+    static CodedBuilder newCodedBuilder(int i) {
         return new CodedBuilder(i);
     }
 
-    /* loaded from: classes5.dex */
     static final class CodedBuilder {
         private final byte[] buffer;
         private final CodedOutputStream output;

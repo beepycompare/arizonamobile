@@ -8,28 +8,26 @@ import java.util.Iterator;
 import java.util.Map;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 abstract class MultiEdgesConnecting<E> extends AbstractSet<E> {
     private final Map<E, ?> outEdgeToNode;
     private final Object targetNode;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public MultiEdgesConnecting(Map<E, ?> outEdgeToNode, Object targetNode) {
+    MultiEdgesConnecting(Map<E, ?> outEdgeToNode, Object targetNode) {
         this.outEdgeToNode = (Map) Preconditions.checkNotNull(outEdgeToNode);
         this.targetNode = Preconditions.checkNotNull(targetNode);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    @Override
     public UnmodifiableIterator<E> iterator() {
         final Iterator<Map.Entry<E, ?>> it = this.outEdgeToNode.entrySet().iterator();
-        return new AbstractIterator<E>(this) { // from class: com.google.common.graph.MultiEdgesConnecting.1
-            final /* synthetic */ MultiEdgesConnecting this$0;
+        return new AbstractIterator<E>(this) {
+            final MultiEdgesConnecting this$0;
 
             {
                 this.this$0 = this;
             }
 
-            @Override // com.google.common.collect.AbstractIterator
+            @Override
             @CheckForNull
             protected E computeNext() {
                 while (it.hasNext()) {
@@ -43,7 +41,7 @@ abstract class MultiEdgesConnecting<E> extends AbstractSet<E> {
         };
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override
     public boolean contains(@CheckForNull Object edge) {
         return this.targetNode.equals(this.outEdgeToNode.get(edge));
     }

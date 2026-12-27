@@ -4,8 +4,6 @@ import android.database.CharArrayBuffer;
 import android.net.Uri;
 import com.google.android.gms.common.internal.Objects;
 import com.google.android.gms.common.internal.Preconditions;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public abstract class DataBufferRef {
     protected final DataHolder mDataHolder;
     protected int mDataRow;
@@ -86,8 +84,7 @@ public abstract class DataBufferRef {
         return Uri.parse(string);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void zaa(int i) {
+    protected final void zaa(int i) {
         boolean z = false;
         if (i >= 0 && i < this.mDataHolder.getCount()) {
             z = true;

@@ -8,10 +8,9 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.Ordering;
 import java.util.ArrayList;
 import java.util.List;
-/* loaded from: classes3.dex */
 public final class CueGroup {
-    private static final Ordering<Cue> CUES_PRIORITY_COMPARATOR = Ordering.natural().onResultOf(new Function() { // from class: androidx.media3.common.text.CueGroup$$ExternalSyntheticLambda0
-        @Override // com.google.common.base.Function
+    private static final Ordering<Cue> CUES_PRIORITY_COMPARATOR = Ordering.natural().onResultOf(new Function() {
+        @Override
         public final Object apply(Object obj) {
             Integer valueOf;
             valueOf = Integer.valueOf(((Cue) obj).zIndex);
@@ -31,8 +30,8 @@ public final class CueGroup {
 
     public Bundle toBundle() {
         Bundle bundle = new Bundle();
-        bundle.putParcelableArrayList(FIELD_CUES, BundleCollectionUtil.toBundleArrayList(filterOutBitmapCues(this.cues), new Function() { // from class: androidx.media3.common.text.CueGroup$$ExternalSyntheticLambda2
-            @Override // com.google.common.base.Function
+        bundle.putParcelableArrayList(FIELD_CUES, BundleCollectionUtil.toBundleArrayList(filterOutBitmapCues(this.cues), new Function() {
+            @Override
             public final Object apply(Object obj) {
                 return ((Cue) obj).toBinderBasedBundle();
             }
@@ -47,8 +46,8 @@ public final class CueGroup {
         if (parcelableArrayList == null) {
             fromBundleList = ImmutableList.of();
         } else {
-            fromBundleList = BundleCollectionUtil.fromBundleList(new Function() { // from class: androidx.media3.common.text.CueGroup$$ExternalSyntheticLambda1
-                @Override // com.google.common.base.Function
+            fromBundleList = BundleCollectionUtil.fromBundleList(new Function() {
+                @Override
                 public final Object apply(Object obj) {
                     return Cue.fromBundle((Bundle) obj);
                 }

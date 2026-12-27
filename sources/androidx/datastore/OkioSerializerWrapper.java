@@ -10,9 +10,7 @@ import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.jvm.internal.Intrinsics;
 import okio.BufferedSink;
 import okio.BufferedSource;
-/* compiled from: DataStoreDelegate.android.kt */
 @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0000\u0018\u0000*\u0004\b\u0000\u0010\u00012\b\u0012\u0004\u0012\u0002H\u00010\u0002B\u0015\u0012\f\u0010\u0003\u001a\b\u0012\u0004\u0012\u00028\u00000\u0004¢\u0006\u0004\b\u0005\u0010\u0006J\u0016\u0010\n\u001a\u00028\u00002\u0006\u0010\u000b\u001a\u00020\fH\u0096@¢\u0006\u0002\u0010\rJ\u001e\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u00028\u00002\u0006\u0010\u0011\u001a\u00020\u0012H\u0096@¢\u0006\u0002\u0010\u0013R\u0014\u0010\u0003\u001a\b\u0012\u0004\u0012\u00028\u00000\u0004X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0007\u001a\u00028\u00008VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\b\u0010\t¨\u0006\u0014"}, d2 = {"Landroidx/datastore/OkioSerializerWrapper;", ExifInterface.GPS_DIRECTION_TRUE, "Landroidx/datastore/core/okio/OkioSerializer;", "delegate", "Landroidx/datastore/core/Serializer;", "<init>", "(Landroidx/datastore/core/Serializer;)V", "defaultValue", "getDefaultValue", "()Ljava/lang/Object;", "readFrom", "source", "Lokio/BufferedSource;", "(Lokio/BufferedSource;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "writeTo", "", "t", "sink", "Lokio/BufferedSink;", "(Ljava/lang/Object;Lokio/BufferedSink;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "datastore"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class OkioSerializerWrapper<T> implements OkioSerializer<T> {
     private final Serializer<T> delegate;
 
@@ -21,17 +19,17 @@ public final class OkioSerializerWrapper<T> implements OkioSerializer<T> {
         this.delegate = delegate;
     }
 
-    @Override // androidx.datastore.core.okio.OkioSerializer
+    @Override
     public T getDefaultValue() {
         return this.delegate.getDefaultValue();
     }
 
-    @Override // androidx.datastore.core.okio.OkioSerializer
+    @Override
     public Object readFrom(BufferedSource bufferedSource, Continuation<? super T> continuation) {
         return this.delegate.readFrom(bufferedSource.inputStream(), continuation);
     }
 
-    @Override // androidx.datastore.core.okio.OkioSerializer
+    @Override
     public Object writeTo(T t, BufferedSink bufferedSink, Continuation<? super Unit> continuation) {
         Object writeTo = this.delegate.writeTo(t, bufferedSink.outputStream(), continuation);
         return writeTo == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? writeTo : Unit.INSTANCE;

@@ -9,7 +9,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class LayoutCarCharacteristicBinding implements ViewBinding {
     public final ConstraintLayout parentLayout;
     private final ConstraintLayout rootView;
@@ -23,7 +22,7 @@ public final class LayoutCarCharacteristicBinding implements ViewBinding {
         this.tvTitle = tvTitle;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

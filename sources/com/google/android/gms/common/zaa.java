@@ -6,16 +6,13 @@ import android.content.DialogInterface;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.IntentSenderRequest;
 import java.util.Objects;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 final class zaa implements DialogInterface.OnClickListener {
-    final /* synthetic */ Activity zaa;
-    final /* synthetic */ int zab;
-    final /* synthetic */ ActivityResultLauncher zac;
-    final /* synthetic */ GoogleApiAvailability zad;
+    final Activity zaa;
+    final int zab;
+    final ActivityResultLauncher zac;
+    final GoogleApiAvailability zad;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zaa(GoogleApiAvailability googleApiAvailability, Activity activity, int i, ActivityResultLauncher activityResultLauncher) {
+    zaa(GoogleApiAvailability googleApiAvailability, Activity activity, int i, ActivityResultLauncher activityResultLauncher) {
         this.zaa = activity;
         this.zab = i;
         this.zac = activityResultLauncher;
@@ -23,7 +20,7 @@ final class zaa implements DialogInterface.OnClickListener {
         this.zad = googleApiAvailability;
     }
 
-    @Override // android.content.DialogInterface.OnClickListener
+    @Override
     public final void onClick(DialogInterface dialogInterface, int i) {
         dialogInterface.dismiss();
         PendingIntent errorResolutionPendingIntent = this.zad.getErrorResolutionPendingIntent(this.zaa, this.zab, 0);

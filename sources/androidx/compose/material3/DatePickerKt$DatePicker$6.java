@@ -8,19 +8,15 @@ import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: DatePicker.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class DatePickerKt$DatePicker$6 implements Function2<Composer, Integer, Unit> {
-    final /* synthetic */ CalendarModel $calendarModel;
-    final /* synthetic */ DatePickerColors $colors;
-    final /* synthetic */ DatePickerFormatter $dateFormatter;
-    final /* synthetic */ FocusRequester $focusRequester;
-    final /* synthetic */ DatePickerState $state;
+final class DatePickerKt$DatePicker$6 implements Function2<Composer, Integer, Unit> {
+    final CalendarModel $calendarModel;
+    final DatePickerColors $colors;
+    final DatePickerFormatter $dateFormatter;
+    final FocusRequester $focusRequester;
+    final DatePickerState $state;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public DatePickerKt$DatePicker$6(DatePickerState datePickerState, CalendarModel calendarModel, DatePickerFormatter datePickerFormatter, DatePickerColors datePickerColors, FocusRequester focusRequester) {
+    DatePickerKt$DatePicker$6(DatePickerState datePickerState, CalendarModel calendarModel, DatePickerFormatter datePickerFormatter, DatePickerColors datePickerColors, FocusRequester focusRequester) {
         this.$state = datePickerState;
         this.$calendarModel = calendarModel;
         this.$dateFormatter = datePickerFormatter;
@@ -28,8 +24,8 @@ public final class DatePickerKt$DatePicker$6 implements Function2<Composer, Inte
         this.$focusRequester = focusRequester;
     }
 
-    @Override // kotlin.jvm.functions.Function2
-    public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    @Override
+    public Unit invoke(Composer composer, Integer num) {
         invoke(composer, num.intValue());
         return Unit.INSTANCE;
     }
@@ -51,8 +47,8 @@ public final class DatePickerKt$DatePicker$6 implements Function2<Composer, Inte
         final DatePickerState datePickerState = this.$state;
         Object rememberedValue = composer.rememberedValue();
         if (changed || rememberedValue == Composer.Companion.getEmpty()) {
-            rememberedValue = new Function1() { // from class: androidx.compose.material3.DatePickerKt$DatePicker$6$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function1
+            rememberedValue = new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return DatePickerKt$DatePicker$6.invoke$lambda$1$lambda$0(DatePickerState.this, (Long) obj);
                 }
@@ -66,8 +62,8 @@ public final class DatePickerKt$DatePicker$6 implements Function2<Composer, Inte
         final DatePickerState datePickerState2 = this.$state;
         Object rememberedValue2 = composer.rememberedValue();
         if (changed2 || rememberedValue2 == Composer.Companion.getEmpty()) {
-            rememberedValue2 = new Function1() { // from class: androidx.compose.material3.DatePickerKt$DatePicker$6$$ExternalSyntheticLambda1
-                @Override // kotlin.jvm.functions.Function1
+            rememberedValue2 = new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return DatePickerKt$DatePicker$6.invoke$lambda$3$lambda$2(DatePickerState.this, ((Long) obj).longValue());
                 }
@@ -81,14 +77,12 @@ public final class DatePickerKt$DatePicker$6 implements Function2<Composer, Inte
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invoke$lambda$1$lambda$0(DatePickerState datePickerState, Long l) {
+    static final Unit invoke$lambda$1$lambda$0(DatePickerState datePickerState, Long l) {
         datePickerState.setSelectedDateMillis(l);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invoke$lambda$3$lambda$2(DatePickerState datePickerState, long j) {
+    static final Unit invoke$lambda$3$lambda$2(DatePickerState datePickerState, long j) {
         datePickerState.setDisplayedMonthMillis(j);
         return Unit.INSTANCE;
     }

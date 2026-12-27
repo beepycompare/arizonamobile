@@ -7,14 +7,12 @@ import androidx.profileinstaller.ProfileVerifier;
 import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function2;
-/* compiled from: ModalBottomSheet.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class ComposableSingletons$ModalBottomSheetKt {
     public static final ComposableSingletons$ModalBottomSheetKt INSTANCE = new ComposableSingletons$ModalBottomSheetKt();
-    private static Function2<Composer, Integer, Unit> lambda$1121996006 = ComposableLambdaKt.composableLambdaInstance(1121996006, false, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.ComposableSingletons$ModalBottomSheetKt$lambda$1121996006$1
-        @Override // kotlin.jvm.functions.Function2
-        public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    private static Function2<Composer, Integer, Unit> lambda$1121996006 = ComposableLambdaKt.composableLambdaInstance(1121996006, false, new Function2<Composer, Integer, Unit>() {
+        @Override
+        public Unit invoke(Composer composer, Integer num) {
             invoke(composer, num.intValue());
             return Unit.INSTANCE;
         }
@@ -34,11 +32,9 @@ public final class ComposableSingletons$ModalBottomSheetKt {
             }
         }
     });
-
-    /* renamed from: lambda$-655173438  reason: not valid java name */
-    private static Function2<Composer, Integer, Unit> f27lambda$655173438 = ComposableLambdaKt.composableLambdaInstance(-655173438, false, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.ComposableSingletons$ModalBottomSheetKt$lambda$-655173438$1
-        @Override // kotlin.jvm.functions.Function2
-        public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    private static Function2<Composer, Integer, Unit> f27lambda$655173438 = ComposableLambdaKt.composableLambdaInstance(-655173438, false, new Function2<Composer, Integer, Unit>() {
+        @Override
+        public Unit invoke(Composer composer, Integer num) {
             invoke(composer, num.intValue());
             return Unit.INSTANCE;
         }
@@ -58,9 +54,9 @@ public final class ComposableSingletons$ModalBottomSheetKt {
             }
         }
     });
-    private static Function2<Composer, Integer, Unit> lambda$1716959002 = ComposableLambdaKt.composableLambdaInstance(1716959002, false, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.ComposableSingletons$ModalBottomSheetKt$lambda$1716959002$1
-        @Override // kotlin.jvm.functions.Function2
-        public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    private static Function2<Composer, Integer, Unit> lambda$1716959002 = ComposableLambdaKt.composableLambdaInstance(1716959002, false, new Function2<Composer, Integer, Unit>() {
+        @Override
+        public Unit invoke(Composer composer, Integer num) {
             invoke(composer, num.intValue());
             return Unit.INSTANCE;
         }
@@ -81,7 +77,6 @@ public final class ComposableSingletons$ModalBottomSheetKt {
         }
     });
 
-    /* renamed from: getLambda$-655173438$material3  reason: not valid java name */
     public final Function2<Composer, Integer, Unit> m2384getLambda$655173438$material3() {
         return f27lambda$655173438;
     }

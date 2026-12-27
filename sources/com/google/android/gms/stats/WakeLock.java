@@ -22,8 +22,6 @@ import java.util.concurrent.Future;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
-/* compiled from: com.google.android.gms:play-services-stats@@17.0.1 */
-/* loaded from: classes4.dex */
 public class WakeLock {
     private static final long zzb = TimeUnit.DAYS.toMillis(366);
     private static volatile ScheduledExecutorService zzc = null;
@@ -97,7 +95,7 @@ public class WakeLock {
         throw new zzi(sb.toString());
     }
 
-    public static /* synthetic */ void zza(WakeLock wakeLock) {
+    public static void zza(WakeLock wakeLock) {
         synchronized (wakeLock.zzf) {
             if (wakeLock.isHeld()) {
                 Log.e("WakeLock", String.valueOf(wakeLock.zzp).concat(" ** IS FORCE-RELEASED ON TIMEOUT **"));
@@ -214,8 +212,8 @@ public class WakeLock {
                 if (future != null) {
                     future.cancel(false);
                 }
-                this.zzi = this.zzu.schedule(new Runnable() { // from class: com.google.android.gms.stats.zza
-                    @Override // java.lang.Runnable
+                this.zzi = this.zzu.schedule(new Runnable() {
+                    @Override
                     public final void run() {
                         WakeLock.zza(WakeLock.this);
                     }

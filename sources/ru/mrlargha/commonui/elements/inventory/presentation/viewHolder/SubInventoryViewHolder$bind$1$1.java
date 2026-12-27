@@ -18,21 +18,16 @@ import kotlinx.coroutines.Dispatchers;
 import ru.mrlargha.commonui.databinding.ItemSubInventoryBinding;
 import ru.mrlargha.commonui.utils.InventoryIconRequest;
 import ru.mrlargha.commonui.utils.UtilsKt;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: SubInventoryViewHolder.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
 @DebugMetadata(c = "ru.mrlargha.commonui.elements.inventory.presentation.viewHolder.SubInventoryViewHolder$bind$1$1", f = "SubInventoryViewHolder.kt", i = {}, l = {73}, m = "invokeSuspend", n = {}, nl = {76}, s = {}, v = 2)
-/* loaded from: classes6.dex */
-public final class SubInventoryViewHolder$bind$1$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-    final /* synthetic */ InventoryIconRequest $iconRequest;
-    final /* synthetic */ long $requestGeneration;
-    final /* synthetic */ ItemSubInventoryBinding $this_with;
+final class SubInventoryViewHolder$bind$1$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+    final InventoryIconRequest $iconRequest;
+    final long $requestGeneration;
+    final ItemSubInventoryBinding $this_with;
     int label;
-    final /* synthetic */ SubInventoryViewHolder this$0;
+    final SubInventoryViewHolder this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public SubInventoryViewHolder$bind$1$1(long j, SubInventoryViewHolder subInventoryViewHolder, ItemSubInventoryBinding itemSubInventoryBinding, InventoryIconRequest inventoryIconRequest, Continuation<? super SubInventoryViewHolder$bind$1$1> continuation) {
+    SubInventoryViewHolder$bind$1$1(long j, SubInventoryViewHolder subInventoryViewHolder, ItemSubInventoryBinding itemSubInventoryBinding, InventoryIconRequest inventoryIconRequest, Continuation<? super SubInventoryViewHolder$bind$1$1> continuation) {
         super(2, continuation);
         this.$requestGeneration = j;
         this.this$0 = subInventoryViewHolder;
@@ -40,17 +35,17 @@ public final class SubInventoryViewHolder$bind$1$1 extends SuspendLambda impleme
         this.$iconRequest = inventoryIconRequest;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         return new SubInventoryViewHolder$bind$1$1(this.$requestGeneration, this.this$0, this.$this_with, this.$iconRequest, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
         return ((SubInventoryViewHolder$bind$1$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         long j;
         ItemSubInventoryBinding itemSubInventoryBinding;

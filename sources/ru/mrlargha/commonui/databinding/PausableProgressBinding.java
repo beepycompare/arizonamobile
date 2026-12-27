@@ -7,7 +7,6 @@ import android.widget.FrameLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class PausableProgressBinding implements ViewBinding {
     public final View backProgress;
     public final View frontProgress;
@@ -21,7 +20,7 @@ public final class PausableProgressBinding implements ViewBinding {
         this.maxProgress = maxProgress;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

@@ -5,7 +5,6 @@ import java.util.Set;
 import javax.annotation.CheckForNull;
 @DoNotMock("Use NetworkBuilder to create a real instance")
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public interface Network<N, E> extends SuccessorsFunction<N>, PredecessorsFunction<N> {
     Set<E> adjacentEdges(E edge);
 
@@ -61,17 +60,15 @@ public interface Network<N, E> extends SuccessorsFunction<N>, PredecessorsFuncti
 
     Set<N> predecessors(N node);
 
-    @Override // com.google.common.graph.SuccessorsFunction, com.google.common.graph.Graph
+    @Override
     Set<N> successors(N node);
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* bridge */ /* synthetic */ default Iterable predecessors(Object node) {
+    default Iterable predecessors(Object node) {
         return predecessors((Network<N, E>) node);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.graph.SuccessorsFunction, com.google.common.graph.Graph
-    /* bridge */ /* synthetic */ default Iterable successors(Object node) {
+    @Override
+    default Iterable successors(Object node) {
         return successors((Network<N, E>) node);
     }
 }

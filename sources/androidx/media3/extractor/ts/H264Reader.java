@@ -18,7 +18,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import org.checkerframework.checker.nullness.qual.EnsuresNonNull;
 import org.checkerframework.checker.nullness.qual.RequiresNonNull;
-/* loaded from: classes3.dex */
 public final class H264Reader implements ElementaryStreamReader {
     private final boolean allowNonIdrKeyframes;
     private final String containerMimeType;
@@ -44,7 +43,7 @@ public final class H264Reader implements ElementaryStreamReader {
         this.containerMimeType = str;
     }
 
-    @Override // androidx.media3.extractor.ts.ElementaryStreamReader
+    @Override
     public void seek() {
         this.totalBytesWritten = 0L;
         this.randomAccessIndicator = false;
@@ -60,7 +59,7 @@ public final class H264Reader implements ElementaryStreamReader {
         }
     }
 
-    @Override // androidx.media3.extractor.ts.ElementaryStreamReader
+    @Override
     public void createTracks(ExtractorOutput extractorOutput, TsPayloadReader.TrackIdGenerator trackIdGenerator) {
         trackIdGenerator.generateNewId();
         this.formatId = trackIdGenerator.getFormatId();
@@ -69,13 +68,13 @@ public final class H264Reader implements ElementaryStreamReader {
         this.seiReader.createTracks(extractorOutput, trackIdGenerator);
     }
 
-    @Override // androidx.media3.extractor.ts.ElementaryStreamReader
+    @Override
     public void packetStarted(long j, int i) {
         this.pesTimeUs = j;
         this.randomAccessIndicator |= (i & 2) != 0;
     }
 
-    @Override // androidx.media3.extractor.ts.ElementaryStreamReader
+    @Override
     public void consume(ParsableByteArray parsableByteArray) {
         int i;
         assertTracksCreated();
@@ -111,7 +110,7 @@ public final class H264Reader implements ElementaryStreamReader {
         }
     }
 
-    @Override // androidx.media3.extractor.ts.ElementaryStreamReader
+    @Override
     public void packetFinished(boolean z) {
         assertTracksCreated();
         if (z) {
@@ -190,9 +189,7 @@ public final class H264Reader implements ElementaryStreamReader {
         Util.castNonNull(this.sampleReader);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class SampleReader {
+    private static final class SampleReader {
         private static final int DEFAULT_BUFFER_SIZE = 128;
         private final boolean allowNonIdrKeyframes;
         private int bufferLength;
@@ -260,153 +257,16 @@ public final class H264Reader implements ElementaryStreamReader {
             this.isFilling = true;
         }
 
-        /* JADX WARN: Removed duplicated region for block: B:53:0x0108  */
-        /* JADX WARN: Removed duplicated region for block: B:54:0x010b  */
-        /* JADX WARN: Removed duplicated region for block: B:56:0x010f  */
-        /* JADX WARN: Removed duplicated region for block: B:60:0x0122  */
-        /* JADX WARN: Removed duplicated region for block: B:63:0x0128  */
-        /* JADX WARN: Removed duplicated region for block: B:74:0x015c  */
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        public void appendToNalUnit(byte[] bArr, int i, int i2) {
-            boolean z;
-            boolean z2;
-            boolean z3;
-            boolean z4;
-            int i3;
-            int i4;
-            int i5;
-            int i6;
-            int i7;
-            if (this.isFilling) {
-                int i8 = i2 - i;
-                byte[] bArr2 = this.buffer;
-                int length = bArr2.length;
-                int i9 = this.bufferLength;
-                if (length < i9 + i8) {
-                    this.buffer = Arrays.copyOf(bArr2, (i9 + i8) * 2);
-                }
-                System.arraycopy(bArr, i, this.buffer, this.bufferLength, i8);
-                int i10 = this.bufferLength + i8;
-                this.bufferLength = i10;
-                this.bitArray.reset(this.buffer, 0, i10);
-                if (this.bitArray.canReadBits(8)) {
-                    this.bitArray.skipBit();
-                    int readBits = this.bitArray.readBits(2);
-                    this.bitArray.skipBits(5);
-                    if (this.bitArray.canReadExpGolombCodedNum()) {
-                        this.bitArray.readUnsignedExpGolombCodedInt();
-                        if (this.bitArray.canReadExpGolombCodedNum()) {
-                            int readUnsignedExpGolombCodedInt = this.bitArray.readUnsignedExpGolombCodedInt();
-                            if (!this.detectAccessUnits) {
-                                this.isFilling = false;
-                                this.sliceHeader.setSliceType(readUnsignedExpGolombCodedInt);
-                            } else if (this.bitArray.canReadExpGolombCodedNum()) {
-                                int readUnsignedExpGolombCodedInt2 = this.bitArray.readUnsignedExpGolombCodedInt();
-                                if (this.pps.indexOfKey(readUnsignedExpGolombCodedInt2) < 0) {
-                                    this.isFilling = false;
-                                    return;
-                                }
-                                NalUnitUtil.PpsData ppsData = this.pps.get(readUnsignedExpGolombCodedInt2);
-                                NalUnitUtil.SpsData spsData = this.sps.get(ppsData.seqParameterSetId);
-                                if (spsData.separateColorPlaneFlag) {
-                                    if (!this.bitArray.canReadBits(2)) {
-                                        return;
-                                    }
-                                    this.bitArray.skipBits(2);
-                                }
-                                if (this.bitArray.canReadBits(spsData.frameNumLength)) {
-                                    int readBits2 = this.bitArray.readBits(spsData.frameNumLength);
-                                    if (spsData.frameMbsOnlyFlag) {
-                                        z = false;
-                                        z2 = false;
-                                    } else if (!this.bitArray.canReadBits(1)) {
-                                        return;
-                                    } else {
-                                        boolean readBit = this.bitArray.readBit();
-                                        if (readBit) {
-                                            if (this.bitArray.canReadBits(1)) {
-                                                z = readBit;
-                                                z2 = true;
-                                                z3 = this.bitArray.readBit();
-                                                z4 = this.nalUnitType != 5;
-                                                if (z4) {
-                                                    i3 = 0;
-                                                } else if (!this.bitArray.canReadExpGolombCodedNum()) {
-                                                    return;
-                                                } else {
-                                                    i3 = this.bitArray.readUnsignedExpGolombCodedInt();
-                                                }
-                                                if (spsData.picOrderCountType != 0) {
-                                                    if (!this.bitArray.canReadBits(spsData.picOrderCntLsbLength)) {
-                                                        return;
-                                                    }
-                                                    int readBits3 = this.bitArray.readBits(spsData.picOrderCntLsbLength);
-                                                    if (ppsData.bottomFieldPicOrderInFramePresentFlag && !z) {
-                                                        if (this.bitArray.canReadExpGolombCodedNum()) {
-                                                            i5 = this.bitArray.readSignedExpGolombCodedInt();
-                                                            i4 = readBits3;
-                                                            i6 = 0;
-                                                            i7 = i6;
-                                                            this.sliceHeader.setAll(spsData, readBits, readUnsignedExpGolombCodedInt, readBits2, readUnsignedExpGolombCodedInt2, z, z2, z3, z4, i3, i4, i5, i6, i7);
-                                                            this.isFilling = false;
-                                                        }
-                                                        return;
-                                                    }
-                                                    i4 = readBits3;
-                                                    i5 = 0;
-                                                } else if (spsData.picOrderCountType == 1 && !spsData.deltaPicOrderAlwaysZeroFlag) {
-                                                    if (this.bitArray.canReadExpGolombCodedNum()) {
-                                                        int readSignedExpGolombCodedInt = this.bitArray.readSignedExpGolombCodedInt();
-                                                        if (!ppsData.bottomFieldPicOrderInFramePresentFlag || z) {
-                                                            i6 = readSignedExpGolombCodedInt;
-                                                            i4 = 0;
-                                                            i5 = 0;
-                                                            i7 = 0;
-                                                        } else if (!this.bitArray.canReadExpGolombCodedNum()) {
-                                                            return;
-                                                        } else {
-                                                            i7 = this.bitArray.readSignedExpGolombCodedInt();
-                                                            i6 = readSignedExpGolombCodedInt;
-                                                            i4 = 0;
-                                                            i5 = 0;
-                                                        }
-                                                        this.sliceHeader.setAll(spsData, readBits, readUnsignedExpGolombCodedInt, readBits2, readUnsignedExpGolombCodedInt2, z, z2, z3, z4, i3, i4, i5, i6, i7);
-                                                        this.isFilling = false;
-                                                    }
-                                                    return;
-                                                } else {
-                                                    i4 = 0;
-                                                    i5 = 0;
-                                                }
-                                                i6 = i5;
-                                                i7 = i6;
-                                                this.sliceHeader.setAll(spsData, readBits, readUnsignedExpGolombCodedInt, readBits2, readUnsignedExpGolombCodedInt2, z, z2, z3, z4, i3, i4, i5, i6, i7);
-                                                this.isFilling = false;
-                                            }
-                                            return;
-                                        }
-                                        z = readBit;
-                                        z2 = false;
-                                    }
-                                    z3 = z2;
-                                    if (this.nalUnitType != 5) {
-                                    }
-                                    if (z4) {
-                                    }
-                                    if (spsData.picOrderCountType != 0) {
-                                    }
-                                    i6 = i5;
-                                    i7 = i6;
-                                    this.sliceHeader.setAll(spsData, readBits, readUnsignedExpGolombCodedInt, readBits2, readUnsignedExpGolombCodedInt2, z, z2, z3, z4, i3, i4, i5, i6, i7);
-                                    this.isFilling = false;
-                                }
-                            }
-                        }
-                    }
-                }
-            }
+        public void appendToNalUnit(byte[] r24, int r25, int r26) {
+            /*
+                Method dump skipped, instructions count: 426
+                To view this dump add '--comments-level debug' option
+            */
+            throw new UnsupportedOperationException("Method not decompiled: androidx.media3.extractor.ts.H264Reader.SampleReader.appendToNalUnit(byte[], int, int):void");
         }
 
         public boolean endNalUnit(long j, int i, boolean z) {
@@ -448,9 +308,7 @@ public final class H264Reader implements ElementaryStreamReader {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
-        /* loaded from: classes3.dex */
-        public static final class SliceHeaderData {
+        private static final class SliceHeaderData {
             private static final int SLICE_TYPE_ALL_I = 7;
             private static final int SLICE_TYPE_I = 2;
             private boolean bottomFieldFlag;
@@ -510,7 +368,6 @@ public final class H264Reader implements ElementaryStreamReader {
                 return false;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public boolean isFirstVclNalUnitOfPicture(SliceHeaderData sliceHeaderData) {
                 int i;
                 int i2;

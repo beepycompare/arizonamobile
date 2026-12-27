@@ -7,13 +7,10 @@ import android.os.Bundle;
 import com.google.android.gms.common.internal.Preconditions;
 import java.io.FileDescriptor;
 import java.io.PrintWriter;
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
 public class LifecycleCallback {
     protected final LifecycleFragment mLifecycleFragment;
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public LifecycleCallback(LifecycleFragment lifecycleFragment) {
+    protected LifecycleCallback(LifecycleFragment lifecycleFragment) {
         this.mLifecycleFragment = lifecycleFragment;
     }
 
@@ -55,8 +52,7 @@ public class LifecycleCallback {
         throw new UnsupportedOperationException();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public static LifecycleFragment getFragment(LifecycleActivity lifecycleActivity) {
+    protected static LifecycleFragment getFragment(LifecycleActivity lifecycleActivity) {
         if (lifecycleActivity.zza()) {
             return zzd.zza(lifecycleActivity.zzd());
         }

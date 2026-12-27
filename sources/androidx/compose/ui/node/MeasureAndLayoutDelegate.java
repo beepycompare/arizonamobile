@@ -14,9 +14,7 @@ import kotlin.NoWhenBranchMatchedException;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: MeasureAndLayoutDelegate.kt */
 @Metadata(d1 = {"\u0000d\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\n\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\r\n\u0002\u0018\u0002\n\u0002\b'\b\u0001\u0018\u00002\u00020\u0001:\u0001aB\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0015\u0010'\u001a\u00020(2\u0006\u0010)\u001a\u00020 ¢\u0006\u0004\b*\u0010+J\u0018\u0010.\u001a\u00020\t2\u0006\u0010/\u001a\u00020\u00032\b\b\u0002\u00100\u001a\u00020\tJ\u0018\u00101\u001a\u00020\t2\u0006\u0010/\u001a\u00020\u00032\b\b\u0002\u00100\u001a\u00020\tJ\u0018\u00102\u001a\u00020\t2\u0006\u0010/\u001a\u00020\u00032\b\b\u0002\u00100\u001a\u00020\tJ\u0018\u00103\u001a\u00020\t2\u0006\u0010/\u001a\u00020\u00032\b\b\u0002\u00100\u001a\u00020\tJ\u000e\u00104\u001a\u00020(2\u0006\u0010/\u001a\u00020\u0003J\u001f\u00105\u001a\u00020\t2\u0006\u0010/\u001a\u00020\u00032\b\u0010)\u001a\u0004\u0018\u00010 H\u0002¢\u0006\u0002\b6J\u001f\u00107\u001a\u00020\t2\u0006\u0010/\u001a\u00020\u00032\b\u0010)\u001a\u0004\u0018\u00010 H\u0002¢\u0006\u0002\b8J\u0018\u00109\u001a\u00020\t2\u0010\b\u0002\u0010:\u001a\n\u0012\u0004\u0012\u00020(\u0018\u00010;J\u0006\u0010<\u001a\u00020(J\u0010\u0010=\u001a\u00020(2\u0006\u0010/\u001a\u00020\u0003H\u0002J\u001d\u00109\u001a\u00020(2\u0006\u0010/\u001a\u00020\u00032\u0006\u0010)\u001a\u00020 ¢\u0006\u0004\b>\u0010?J\u0010\u0010@\u001a\u00020(2\u0006\u0010/\u001a\u00020\u0003H\u0002J\u001f\u0010A\u001a\u00020(2\u0006\u0010B\u001a\u00020\t2\f\u0010C\u001a\b\u0012\u0004\u0012\u00020(0;H\u0082\bJ\u000e\u0010D\u001a\u00020(2\u0006\u0010E\u001a\u00020\u0017J\b\u0010F\u001a\u00020(H\u0002J\u001a\u0010G\u001a\u00020\t2\u0006\u0010/\u001a\u00020\u00032\b\b\u0002\u0010H\u001a\u00020\tH\u0002J$\u0010I\u001a\u00020\t2\u0006\u0010/\u001a\u00020\u00032\b\b\u0002\u0010H\u001a\u00020\t2\b\b\u0002\u0010J\u001a\u00020\tH\u0002J\b\u0010M\u001a\u00020(H\u0002J\u0018\u0010N\u001a\u00020(2\u0006\u0010/\u001a\u00020\u00032\u0006\u0010H\u001a\u00020\tH\u0002J\u0016\u0010O\u001a\u00020(2\u0006\u0010/\u001a\u00020\u00032\u0006\u0010H\u001a\u00020\tJ\u0018\u0010P\u001a\u00020(2\u0006\u0010Q\u001a\u00020\u00032\u0006\u0010H\u001a\u00020\tH\u0002J\u0018\u0010R\u001a\u00020(2\u0006\u0010/\u001a\u00020\u00032\u0006\u0010H\u001a\u00020\tH\u0002J\u0010\u0010S\u001a\u00020(2\b\b\u0002\u0010T\u001a\u00020\tJ\u000e\u0010U\u001a\u00020(2\u0006\u0010Q\u001a\u00020\u0003J\u0014\u0010`\u001a\u00020\t*\u00020\u00032\u0006\u0010H\u001a\u00020\tH\u0002R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u0011\u0010\b\u001a\u00020\t8F¢\u0006\u0006\u001a\u0004\b\n\u0010\u000bR\u0011\u0010\f\u001a\u00020\t8F¢\u0006\u0006\u001a\u0004\b\r\u0010\u000bR\u001a\u0010\u000e\u001a\u00020\tX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u000f\u0010\u000b\"\u0004\b\u0010\u0010\u0011R\u000e\u0010\u0012\u001a\u00020\tX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\u0014X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0015\u001a\b\u0012\u0004\u0012\u00020\u00170\u0016X\u0082\u0004¢\u0006\u0002\n\u0000R \u0010\u001a\u001a\u00020\u00192\u0006\u0010\u0018\u001a\u00020\u00198F@BX\u0086\u000e¢\u0006\b\n\u0000\u001a\u0004\b\u001b\u0010\u001cR\u0014\u0010\u001d\u001a\b\u0012\u0004\u0012\u00020\u001e0\u0016X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u001f\u001a\u0004\u0018\u00010 X\u0082\u000e¢\u0006\u0002\n\u0000R\u001c\u0010!\u001a\u0004\u0018\u00010\"X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b#\u0010$\"\u0004\b%\u0010&R\u0010\u0010,\u001a\u0004\u0018\u00010-X\u0082\u0004¢\u0006\u0002\n\u0000R\u0018\u0010K\u001a\u00020\t*\u00020\u00038BX\u0082\u0004¢\u0006\u0006\u001a\u0004\bK\u0010LR\u0018\u0010V\u001a\u00020\t*\u00020\u00038BX\u0082\u0004¢\u0006\u0006\u001a\u0004\bW\u0010LR\u0018\u0010X\u001a\u00020\t*\u00020\u00038BX\u0082\u0004¢\u0006\u0006\u001a\u0004\bY\u0010LR\u0018\u0010Z\u001a\u00020\t*\u00020\u00038BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b[\u0010LR\u0018\u0010\\\u001a\u00020\t*\u00020\u00038BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b]\u0010LR\u0018\u0010^\u001a\u00020\t*\u00020\u00038BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b_\u0010L¨\u0006b"}, d2 = {"Landroidx/compose/ui/node/MeasureAndLayoutDelegate;", "", "root", "Landroidx/compose/ui/node/LayoutNode;", "<init>", "(Landroidx/compose/ui/node/LayoutNode;)V", "relayoutNodes", "Landroidx/compose/ui/node/DepthSortedSetsForDifferentPasses;", "hasPendingMeasureOrLayout", "", "getHasPendingMeasureOrLayout", "()Z", "hasPendingOnPositionedCallbacks", "getHasPendingOnPositionedCallbacks", "duringMeasureLayout", "getDuringMeasureLayout$ui", "setDuringMeasureLayout$ui", "(Z)V", "duringFullMeasureLayoutPass", "onPositionedDispatcher", "Landroidx/compose/ui/node/OnPositionedDispatcher;", "onLayoutCompletedListeners", "Landroidx/compose/runtime/collection/MutableVector;", "Landroidx/compose/ui/node/Owner$OnLayoutCompletedListener;", "value", "", "measureIteration", "getMeasureIteration", "()J", "postponedMeasureRequests", "Landroidx/compose/ui/node/MeasureAndLayoutDelegate$PostponedRequest;", "rootConstraints", "Landroidx/compose/ui/unit/Constraints;", "uncaughtExceptionHandler", "Landroidx/compose/ui/node/RootForTest$UncaughtExceptionHandler;", "getUncaughtExceptionHandler$ui", "()Landroidx/compose/ui/node/RootForTest$UncaughtExceptionHandler;", "setUncaughtExceptionHandler$ui", "(Landroidx/compose/ui/node/RootForTest$UncaughtExceptionHandler;)V", "updateRootConstraints", "", "constraints", "updateRootConstraints-BRTryo0", "(J)V", "consistencyChecker", "Landroidx/compose/ui/node/LayoutTreeConsistencyChecker;", "requestLookaheadRemeasure", "layoutNode", "forced", "requestRemeasure", "requestLookaheadRelayout", "requestRelayout", "requestOnPositionedCallback", "doLookaheadRemeasure", "doLookaheadRemeasure-sdFAvZA", "doRemeasure", "doRemeasure-sdFAvZA", "measureAndLayout", "onLayout", "Lkotlin/Function0;", "measureOnly", "remeasureLookaheadRootsInSubtree", "measureAndLayout-0kLqBqw", "(Landroidx/compose/ui/node/LayoutNode;J)V", "ensureSubtreeLookaheadReplaced", "performMeasureAndLayout", "fullPass", "block", "registerOnLayoutCompletedListener", ServiceSpecificExtraArgs.CastExtraArgs.LISTENER, "callOnLayoutCompletedListeners", "remeasureAndRelayoutIfNeeded", "affectsLookahead", "remeasureIfNeeded", "shouldTraceMeasure", "isUsedInMeasureOrLayout", "(Landroidx/compose/ui/node/LayoutNode;)Z", "drainPostponedMeasureRequests", "remeasureOnly", "forceMeasureTheSubtree", "onlyRemeasureIfPending", "node", "forceMeasureTheSubtreeInternal", "dispatchOnPositionedCallbacks", "forceDispatch", "onNodeDetached", "remeasureCanAffectParentSize", "getRemeasureCanAffectParentSize", "measuredByPlacedParent", "getMeasuredByPlacedParent", "canAffectPlacedParent", "getCanAffectPlacedParent", "canAffectParentInLookahead", "getCanAffectParentInLookahead", "lookaheadRemeasureCanAffectParentSize", "getLookaheadRemeasureCanAffectParentSize", "measurePending", "PostponedRequest", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class MeasureAndLayoutDelegate {
     public static final int $stable = 8;
     private final LayoutTreeConsistencyChecker consistencyChecker;
@@ -31,11 +29,9 @@ public final class MeasureAndLayoutDelegate {
     private Constraints rootConstraints;
     private RootForTest.UncaughtExceptionHandler uncaughtExceptionHandler;
 
-    /* compiled from: MeasureAndLayoutDelegate.kt */
     @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes2.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
 
         static {
             int[] iArr = new int[LayoutNode.LayoutState.values().length];
@@ -106,7 +102,6 @@ public final class MeasureAndLayoutDelegate {
         this.uncaughtExceptionHandler = uncaughtExceptionHandler;
     }
 
-    /* renamed from: updateRootConstraints-BRTryo0 */
     public final void m7083updateRootConstraintsBRTryo0(long j) {
         Invalidation invalidation;
         Constraints constraints = this.rootConstraints;
@@ -131,7 +126,7 @@ public final class MeasureAndLayoutDelegate {
         depthSortedSetsForDifferentPasses.add(layoutNode, invalidation);
     }
 
-    public static /* synthetic */ boolean requestLookaheadRemeasure$default(MeasureAndLayoutDelegate measureAndLayoutDelegate, LayoutNode layoutNode, boolean z, int i, Object obj) {
+    public static boolean requestLookaheadRemeasure$default(MeasureAndLayoutDelegate measureAndLayoutDelegate, LayoutNode layoutNode, boolean z, int i, Object obj) {
         if ((i & 2) != 0) {
             z = false;
         }
@@ -174,7 +169,7 @@ public final class MeasureAndLayoutDelegate {
         return false;
     }
 
-    public static /* synthetic */ boolean requestRemeasure$default(MeasureAndLayoutDelegate measureAndLayoutDelegate, LayoutNode layoutNode, boolean z, int i, Object obj) {
+    public static boolean requestRemeasure$default(MeasureAndLayoutDelegate measureAndLayoutDelegate, LayoutNode layoutNode, boolean z, int i, Object obj) {
         if ((i & 2) != 0) {
             z = false;
         }
@@ -213,7 +208,7 @@ public final class MeasureAndLayoutDelegate {
         return false;
     }
 
-    public static /* synthetic */ boolean requestLookaheadRelayout$default(MeasureAndLayoutDelegate measureAndLayoutDelegate, LayoutNode layoutNode, boolean z, int i, Object obj) {
+    public static boolean requestLookaheadRelayout$default(MeasureAndLayoutDelegate measureAndLayoutDelegate, LayoutNode layoutNode, boolean z, int i, Object obj) {
         if ((i & 2) != 0) {
             z = false;
         }
@@ -257,7 +252,7 @@ public final class MeasureAndLayoutDelegate {
         return false;
     }
 
-    public static /* synthetic */ boolean requestRelayout$default(MeasureAndLayoutDelegate measureAndLayoutDelegate, LayoutNode layoutNode, boolean z, int i, Object obj) {
+    public static boolean requestRelayout$default(MeasureAndLayoutDelegate measureAndLayoutDelegate, LayoutNode layoutNode, boolean z, int i, Object obj) {
         if ((i & 2) != 0) {
             z = false;
         }
@@ -301,7 +296,6 @@ public final class MeasureAndLayoutDelegate {
         this.onPositionedDispatcher.onNodePositioned(layoutNode);
     }
 
-    /* renamed from: doLookaheadRemeasure-sdFAvZA */
     private final boolean m7080doLookaheadRemeasuresdFAvZA(LayoutNode layoutNode, Constraints constraints) {
         boolean m7042lookaheadRemeasure_Sx5XlM$ui$default;
         if (layoutNode.getLookaheadRoot$ui() == null) {
@@ -327,7 +321,6 @@ public final class MeasureAndLayoutDelegate {
         return m7042lookaheadRemeasure_Sx5XlM$ui$default;
     }
 
-    /* renamed from: doRemeasure-sdFAvZA */
     private final boolean m7081doRemeasuresdFAvZA(LayoutNode layoutNode, Constraints constraints) {
         boolean m7043remeasure_Sx5XlM$ui$default;
         if (constraints != null) {
@@ -347,8 +340,7 @@ public final class MeasureAndLayoutDelegate {
         return m7043remeasure_Sx5XlM$ui$default;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public static /* synthetic */ boolean measureAndLayout$default(MeasureAndLayoutDelegate measureAndLayoutDelegate, Function0 function0, int i, Object obj) {
+    public static boolean measureAndLayout$default(MeasureAndLayoutDelegate measureAndLayoutDelegate, Function0 function0, int i, Object obj) {
         if ((i & 1) != 0) {
             function0 = null;
         }
@@ -423,7 +415,6 @@ public final class MeasureAndLayoutDelegate {
         }
     }
 
-    /* renamed from: measureAndLayout-0kLqBqw */
     public final void m7082measureAndLayout0kLqBqw(LayoutNode layoutNode, long j) {
         if (layoutNode.isDeactivated()) {
             return;
@@ -526,7 +517,7 @@ public final class MeasureAndLayoutDelegate {
         this.onLayoutCompletedListeners.clear();
     }
 
-    static /* synthetic */ boolean remeasureAndRelayoutIfNeeded$default(MeasureAndLayoutDelegate measureAndLayoutDelegate, LayoutNode layoutNode, boolean z, int i, Object obj) {
+    static boolean remeasureAndRelayoutIfNeeded$default(MeasureAndLayoutDelegate measureAndLayoutDelegate, LayoutNode layoutNode, boolean z, int i, Object obj) {
         if ((i & 2) != 0) {
             z = true;
         }
@@ -621,7 +612,7 @@ public final class MeasureAndLayoutDelegate {
         return z3;
     }
 
-    static /* synthetic */ boolean remeasureIfNeeded$default(MeasureAndLayoutDelegate measureAndLayoutDelegate, LayoutNode layoutNode, boolean z, boolean z2, int i, Object obj) {
+    static boolean remeasureIfNeeded$default(MeasureAndLayoutDelegate measureAndLayoutDelegate, LayoutNode layoutNode, boolean z, boolean z2, int i, Object obj) {
         if ((i & 2) != 0) {
             z = true;
         }
@@ -736,7 +727,7 @@ public final class MeasureAndLayoutDelegate {
         }
     }
 
-    public static /* synthetic */ void dispatchOnPositionedCallbacks$default(MeasureAndLayoutDelegate measureAndLayoutDelegate, boolean z, int i, Object obj) {
+    public static void dispatchOnPositionedCallbacks$default(MeasureAndLayoutDelegate measureAndLayoutDelegate, boolean z, int i, Object obj) {
         if ((i & 1) != 0) {
             z = false;
         }
@@ -806,9 +797,7 @@ public final class MeasureAndLayoutDelegate {
         return z ? layoutNode.getLookaheadMeasurePending$ui() : layoutNode.getMeasurePending$ui();
     }
 
-    /* compiled from: MeasureAndLayoutDelegate.kt */
     @Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0007\b\u0007\u0018\u00002\u00020\u0001B\u001f\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0005¢\u0006\u0004\b\u0007\u0010\bR\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0004\u0010\u000bR\u0011\u0010\u0006\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u000b¨\u0006\f"}, d2 = {"Landroidx/compose/ui/node/MeasureAndLayoutDelegate$PostponedRequest;", "", "node", "Landroidx/compose/ui/node/LayoutNode;", "isLookahead", "", "isForced", "<init>", "(Landroidx/compose/ui/node/LayoutNode;ZZ)V", "getNode", "()Landroidx/compose/ui/node/LayoutNode;", "()Z", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes2.dex */
     public static final class PostponedRequest {
         public static final int $stable = 8;
         private final boolean isForced;
@@ -834,108 +823,16 @@ public final class MeasureAndLayoutDelegate {
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:143:0x00d7  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final boolean measureAndLayout(Function0<Unit> function0) {
-        boolean z;
-        LayoutTreeConsistencyChecker layoutTreeConsistencyChecker;
-        LayoutNode pop;
-        boolean z2;
-        boolean z3;
-        boolean remeasureIfNeeded;
-        if (!this.root.isAttached()) {
-            InlineClassHelperKt.throwIllegalArgumentException("performMeasureAndLayout called with unattached root");
-        }
-        if (!this.root.isPlaced()) {
-            InlineClassHelperKt.throwIllegalArgumentException("performMeasureAndLayout called with unplaced root");
-        }
-        if (this.duringMeasureLayout) {
-            InlineClassHelperKt.throwIllegalArgumentException("performMeasureAndLayout called during measure layout");
-        }
-        boolean z4 = false;
-        if (this.rootConstraints != null) {
-            this.duringMeasureLayout = true;
-            this.duringFullMeasureLayoutPass = true;
-            try {
-                if (this.relayoutNodes.isNotEmpty()) {
-                    DepthSortedSetsForDifferentPasses depthSortedSetsForDifferentPasses = this.relayoutNodes;
-                    z = false;
-                    while (true) {
-                        try {
-                            if (!depthSortedSetsForDifferentPasses.lookaheadAndAncestorMeasureSet.isEmpty()) {
-                                pop = depthSortedSetsForDifferentPasses.lookaheadAndAncestorMeasureSet.pop();
-                                z3 = pop.getLookaheadRoot$ui() != null;
-                                z2 = false;
-                            } else if (!depthSortedSetsForDifferentPasses.lookaheadAndAncestorPlaceSet.isEmpty()) {
-                                pop = depthSortedSetsForDifferentPasses.lookaheadAndAncestorPlaceSet.pop();
-                                z3 = pop.getLookaheadRoot$ui() != null;
-                                z2 = true;
-                            } else if (depthSortedSetsForDifferentPasses.approachSet.isEmpty()) {
-                                break;
-                            } else {
-                                pop = depthSortedSetsForDifferentPasses.approachSet.pop();
-                                z2 = true;
-                                z3 = false;
-                            }
-                            if (z2) {
-                                remeasureIfNeeded = remeasureAndRelayoutIfNeeded(pop, z3);
-                            } else {
-                                remeasureIfNeeded = remeasureIfNeeded(pop, z3, true);
-                                if (pop.getLookaheadLayoutPending$ui()) {
-                                    this.relayoutNodes.add(pop, Invalidation.LookaheadPlacement);
-                                }
-                                if (pop.getLayoutPending$ui()) {
-                                    this.relayoutNodes.add(pop, Invalidation.Placement);
-                                }
-                            }
-                            if (pop == this.root && remeasureIfNeeded) {
-                                z = true;
-                            }
-                        } catch (Throwable th) {
-                            th = th;
-                            try {
-                                RootForTest.UncaughtExceptionHandler uncaughtExceptionHandler = this.uncaughtExceptionHandler;
-                                if (uncaughtExceptionHandler != null) {
-                                    uncaughtExceptionHandler.onUncaughtException(th);
-                                    this.duringMeasureLayout = false;
-                                    this.duringFullMeasureLayoutPass = false;
-                                    z4 = z;
-                                    layoutTreeConsistencyChecker = this.consistencyChecker;
-                                    if (layoutTreeConsistencyChecker != null) {
-                                    }
-                                    callOnLayoutCompletedListeners();
-                                    return z4;
-                                }
-                                throw th;
-                            } catch (Throwable th2) {
-                                this.duringMeasureLayout = false;
-                                this.duringFullMeasureLayoutPass = false;
-                                throw th2;
-                            }
-                        }
-                    }
-                    if (function0 != null) {
-                        function0.invoke();
-                    }
-                } else {
-                    z = false;
-                }
-            } catch (Throwable th3) {
-                th = th3;
-                z = false;
-            }
-            this.duringMeasureLayout = false;
-            this.duringFullMeasureLayoutPass = false;
-            z4 = z;
-            layoutTreeConsistencyChecker = this.consistencyChecker;
-            if (layoutTreeConsistencyChecker != null) {
-                layoutTreeConsistencyChecker.assertConsistent();
-            }
-        }
-        callOnLayoutCompletedListeners();
-        return z4;
+    public final boolean measureAndLayout(kotlin.jvm.functions.Function0<kotlin.Unit> r9) {
+        /*
+            Method dump skipped, instructions count: 230
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.ui.node.MeasureAndLayoutDelegate.measureAndLayout(kotlin.jvm.functions.Function0):boolean");
     }
 
     private final void remeasureLookaheadRootsInSubtree(LayoutNode layoutNode) {

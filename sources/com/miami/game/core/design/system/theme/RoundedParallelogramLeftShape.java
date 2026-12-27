@@ -12,15 +12,13 @@ import androidx.compose.ui.unit.LayoutDirection;
 import kotlin.Metadata;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: Shape.kt */
 @Metadata(d1 = {"\u00008\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0007\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\b\u0007\u0018\u00002\u00020\u0001B\u001b\u0012\b\b\u0002\u0010\u0002\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J'\u0010\t\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u0010H\u0016¢\u0006\u0004\b\u0011\u0010\u0012R\u0010\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0004\n\u0002\u0010\bR\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000Ê\u0001\f\b\u0014\u0012\b\b\u0015\u0012\u0004\b\u0003\u0010\u0002¨\u0006\u0013"}, d2 = {"Lcom/miami/game/core/design/system/theme/RoundedParallelogramLeftShape;", "Landroidx/compose/ui/graphics/Shape;", "cornerRadius", "Landroidx/compose/ui/unit/Dp;", "skewX", "", "<init>", "(FFLkotlin/jvm/internal/DefaultConstructorMarker;)V", "F", "createOutline", "Landroidx/compose/ui/graphics/Outline;", "size", "Landroidx/compose/ui/geometry/Size;", "layoutDirection", "Landroidx/compose/ui/unit/LayoutDirection;", "density", "Landroidx/compose/ui/unit/Density;", "createOutline-Pq9zytI", "(JLandroidx/compose/ui/unit/LayoutDirection;Landroidx/compose/ui/unit/Density;)Landroidx/compose/ui/graphics/Outline;", "design-system", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class RoundedParallelogramLeftShape implements Shape {
     public static final int $stable = 0;
     private final float cornerRadius;
     private final float skewX;
 
-    public /* synthetic */ RoundedParallelogramLeftShape(float f, float f2, DefaultConstructorMarker defaultConstructorMarker) {
+    public RoundedParallelogramLeftShape(float f, float f2, DefaultConstructorMarker defaultConstructorMarker) {
         this(f, f2);
     }
 
@@ -29,8 +27,7 @@ public final class RoundedParallelogramLeftShape implements Shape {
         this.skewX = f2;
     }
 
-    @Override // androidx.compose.ui.graphics.Shape
-    /* renamed from: createOutline-Pq9zytI */
+    @Override
     public Outline mo344createOutlinePq9zytI(long j, LayoutDirection layoutDirection, Density density) {
         float intBitsToFloat;
         Intrinsics.checkNotNullParameter(layoutDirection, "layoutDirection");
@@ -65,7 +62,7 @@ public final class RoundedParallelogramLeftShape implements Shape {
         return new Outline.Generic(Path);
     }
 
-    public /* synthetic */ RoundedParallelogramLeftShape(float f, float f2, int i, DefaultConstructorMarker defaultConstructorMarker) {
+    public RoundedParallelogramLeftShape(float f, float f2, int i, DefaultConstructorMarker defaultConstructorMarker) {
         this((i & 1) != 0 ? Dp.m8160constructorimpl(8.0f) : f, (i & 2) != 0 ? 0.45f : f2, null);
     }
 }

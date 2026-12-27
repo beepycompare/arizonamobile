@@ -9,7 +9,6 @@ import androidx.cardview.widget.CardView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.mobile.R;
-/* loaded from: classes6.dex */
 public final class MobilePhoneMessengerMessageBinding implements ViewBinding {
     public final CardView messageContainer;
     public final TextView messageText;
@@ -23,7 +22,7 @@ public final class MobilePhoneMessengerMessageBinding implements ViewBinding {
         this.time = textView2;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

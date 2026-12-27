@@ -4,7 +4,6 @@ import android.location.GpsSatellite;
 import android.location.GpsStatus;
 import androidx.core.util.Preconditions;
 import java.util.Iterator;
-/* loaded from: classes2.dex */
 class GpsStatusWrapper extends GnssStatusCompat {
     private static final int BEIDOU_PRN_COUNT = 35;
     private static final int BEIDOU_PRN_OFFSET = 200;
@@ -39,18 +38,17 @@ class GpsStatusWrapper extends GnssStatusCompat {
         return 1;
     }
 
-    @Override // androidx.core.location.GnssStatusCompat
+    @Override
     public boolean hasBasebandCn0DbHz(int i) {
         return false;
     }
 
-    @Override // androidx.core.location.GnssStatusCompat
+    @Override
     public boolean hasCarrierFrequencyHz(int i) {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public GpsStatusWrapper(GpsStatus gpsStatus) {
+    GpsStatusWrapper(GpsStatus gpsStatus) {
         GpsStatus gpsStatus2 = (GpsStatus) Preconditions.checkNotNull(gpsStatus);
         this.mWrapped = gpsStatus2;
         this.mCachedSatelliteCount = -1;
@@ -59,7 +57,7 @@ class GpsStatusWrapper extends GnssStatusCompat {
         this.mCachedSatellite = null;
     }
 
-    @Override // androidx.core.location.GnssStatusCompat
+    @Override
     public int getSatelliteCount() {
         int i;
         synchronized (this.mWrapped) {
@@ -74,52 +72,52 @@ class GpsStatusWrapper extends GnssStatusCompat {
         return i;
     }
 
-    @Override // androidx.core.location.GnssStatusCompat
+    @Override
     public int getConstellationType(int i) {
         return getConstellationFromPrn(getSatellite(i).getPrn());
     }
 
-    @Override // androidx.core.location.GnssStatusCompat
+    @Override
     public int getSvid(int i) {
         return getSvidFromPrn(getSatellite(i).getPrn());
     }
 
-    @Override // androidx.core.location.GnssStatusCompat
+    @Override
     public float getCn0DbHz(int i) {
         return getSatellite(i).getSnr();
     }
 
-    @Override // androidx.core.location.GnssStatusCompat
+    @Override
     public float getElevationDegrees(int i) {
         return getSatellite(i).getElevation();
     }
 
-    @Override // androidx.core.location.GnssStatusCompat
+    @Override
     public float getAzimuthDegrees(int i) {
         return getSatellite(i).getAzimuth();
     }
 
-    @Override // androidx.core.location.GnssStatusCompat
+    @Override
     public boolean hasEphemerisData(int i) {
         return getSatellite(i).hasEphemeris();
     }
 
-    @Override // androidx.core.location.GnssStatusCompat
+    @Override
     public boolean hasAlmanacData(int i) {
         return getSatellite(i).hasAlmanac();
     }
 
-    @Override // androidx.core.location.GnssStatusCompat
+    @Override
     public boolean usedInFix(int i) {
         return getSatellite(i).usedInFix();
     }
 
-    @Override // androidx.core.location.GnssStatusCompat
+    @Override
     public float getCarrierFrequencyHz(int i) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // androidx.core.location.GnssStatusCompat
+    @Override
     public float getBasebandCn0DbHz(int i) {
         throw new UnsupportedOperationException();
     }

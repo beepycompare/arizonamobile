@@ -47,24 +47,19 @@ import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.BuildersKt__Builders_commonKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineStart;
-/* compiled from: SelectionContainer.kt */
 @Metadata(d1 = {"\u0000(\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\u001a*\u0010\u0000\u001a\u00020\u00012\b\b\u0002\u0010\u0002\u001a\u00020\u00032\u0011\u0010\u0004\u001a\r\u0012\u0004\u0012\u00020\u00010\u0005¢\u0006\u0002\b\u0006H\u0007¢\u0006\u0002\u0010\u0007\u001a \u0010\b\u001a\u00020\u00012\u0011\u0010\u0004\u001a\r\u0012\u0004\u0012\u00020\u00010\u0005¢\u0006\u0002\b\u0006H\u0007¢\u0006\u0002\u0010\t\u001aJ\u0010\u0000\u001a\u00020\u00012\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\u0010\n\u001a\u0004\u0018\u00010\u000b2\u0014\u0010\f\u001a\u0010\u0012\u0006\u0012\u0004\u0018\u00010\u000b\u0012\u0004\u0012\u00020\u00010\r2\u0011\u0010\u000e\u001a\r\u0012\u0004\u0012\u00020\u00010\u0005¢\u0006\u0002\b\u0006H\u0001¢\u0006\u0002\u0010\u000f¨\u0006\u0010²\u0006\f\u0010\n\u001a\u0004\u0018\u00010\u000bX\u008a\u008e\u0002"}, d2 = {"SelectionContainer", "", "modifier", "Landroidx/compose/ui/Modifier;", FirebaseAnalytics.Param.CONTENT, "Lkotlin/Function0;", "Landroidx/compose/runtime/Composable;", "(Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V", "DisableSelection", "(Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;I)V", "selection", "Landroidx/compose/foundation/text/selection/Selection;", "onSelectionChange", "Lkotlin/Function1;", "children", "(Landroidx/compose/ui/Modifier;Landroidx/compose/foundation/text/selection/Selection;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V", "foundation"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class SelectionContainerKt {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit DisableSelection$lambda$0(Function2 function2, int i, Composer composer, int i2) {
+    static final Unit DisableSelection$lambda$0(Function2 function2, int i, Composer composer, int i2) {
         DisableSelection(function2, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit SelectionContainer$lambda$11(Modifier modifier, Selection selection, Function1 function1, Function2 function2, int i, int i2, Composer composer, int i3) {
+    static final Unit SelectionContainer$lambda$11(Modifier modifier, Selection selection, Function1 function1, Function2 function2, int i, int i2, Composer composer, int i3) {
         SelectionContainer(modifier, selection, function1, function2, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), i2);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit SelectionContainer$lambda$4(Modifier modifier, Function2 function2, int i, int i2, Composer composer, int i3) {
+    static final Unit SelectionContainer$lambda$4(Modifier modifier, Function2 function2, int i, int i2, Composer composer, int i3) {
         SelectionContainer(modifier, function2, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), i2);
         return Unit.INSTANCE;
     }
@@ -108,8 +103,8 @@ public final class SelectionContainerKt {
             ComposerKt.sourceInformationMarkerStart(startRestartGroup, 582937391, "CC(remember):SelectionContainer.kt#9igjgp");
             Object rememberedValue2 = startRestartGroup.rememberedValue();
             if (rememberedValue2 == Composer.Companion.getEmpty()) {
-                rememberedValue2 = new Function1() { // from class: androidx.compose.foundation.text.selection.SelectionContainerKt$$ExternalSyntheticLambda10
-                    @Override // kotlin.jvm.functions.Function1
+                rememberedValue2 = new Function1() {
+                    @Override
                     public final Object invoke(Object obj) {
                         Unit SelectionContainer$lambda$3$0;
                         SelectionContainer$lambda$3$0 = SelectionContainerKt.SelectionContainer$lambda$3$0(MutableState.this, (Selection) obj);
@@ -129,8 +124,8 @@ public final class SelectionContainerKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.foundation.text.selection.SelectionContainerKt$$ExternalSyntheticLambda11
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return SelectionContainerKt.SelectionContainer$lambda$4(Modifier.this, function22, i, i2, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -142,7 +137,6 @@ public final class SelectionContainerKt {
         return mutableState.getValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit SelectionContainer$lambda$3$0(MutableState mutableState, Selection selection) {
         mutableState.setValue(selection);
         return Unit.INSTANCE;
@@ -170,8 +164,8 @@ public final class SelectionContainerKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.foundation.text.selection.SelectionContainerKt$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return SelectionContainerKt.DisableSelection$lambda$0(Function2.this, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -218,8 +212,8 @@ public final class SelectionContainerKt {
             ComposerKt.sourceInformationMarkerStart(startRestartGroup, -1665249940, "CC(remember):SelectionContainer.kt#9igjgp");
             Object rememberedValue = startRestartGroup.rememberedValue();
             if (rememberedValue == Composer.Companion.getEmpty()) {
-                rememberedValue = new Function0() { // from class: androidx.compose.foundation.text.selection.SelectionContainerKt$$ExternalSyntheticLambda4
-                    @Override // kotlin.jvm.functions.Function0
+                rememberedValue = new Function0() {
+                    @Override
                     public final Object invoke() {
                         SelectionRegistrarImpl SelectionContainer$lambda$5$0;
                         SelectionContainer$lambda$5$0 = SelectionContainerKt.SelectionContainer$lambda$5$0();
@@ -260,8 +254,8 @@ public final class SelectionContainerKt {
             boolean changed = startRestartGroup.changed(coroutineScope) | startRestartGroup.changed(clipboard);
             Object rememberedValue4 = startRestartGroup.rememberedValue();
             if (changed || rememberedValue4 == Composer.Companion.getEmpty()) {
-                rememberedValue4 = ClipboardUtils_androidKt.isWriteSupported(clipboard) ? new Function1() { // from class: androidx.compose.foundation.text.selection.SelectionContainerKt$$ExternalSyntheticLambda5
-                    @Override // kotlin.jvm.functions.Function1
+                rememberedValue4 = ClipboardUtils_androidKt.isWriteSupported(clipboard) ? new Function1() {
+                    @Override
                     public final Object invoke(Object obj2) {
                         Unit SelectionContainer$lambda$7$0;
                         SelectionContainer$lambda$7$0 = SelectionContainerKt.SelectionContainer$lambda$7$0(CoroutineScope.this, clipboard, (AnnotatedString) obj2);
@@ -288,8 +282,8 @@ public final class SelectionContainerKt {
                 startRestartGroup.startReplaceGroup(-82105806);
                 startRestartGroup.endReplaceGroup();
             }
-            new Function0() { // from class: androidx.compose.foundation.text.selection.SelectionContainerKt$$ExternalSyntheticLambda6
-                @Override // kotlin.jvm.functions.Function0
+            new Function0() {
+                @Override
                 public final Object invoke() {
                     AnnotatedString selectedText$foundation;
                     selectedText$foundation = SelectionManager.this.getSelectedText$foundation();
@@ -302,8 +296,8 @@ public final class SelectionContainerKt {
             ClipboardEventsHandler_jvmAndAndroidKt$rememberClipboardEventsHandler$3 clipboardEventsHandler_jvmAndAndroidKt$rememberClipboardEventsHandler$3 = ClipboardEventsHandler_jvmAndAndroidKt$rememberClipboardEventsHandler$3.INSTANCE;
             ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
             selectionManager.setShouldIgnoreCopyKeyEvent$foundation(false);
-            SimpleLayoutKt.SimpleLayout(companion.then(selectionManager.getModifier()), ComposableLambdaKt.rememberComposableLambda(-1799563674, true, new Function2() { // from class: androidx.compose.foundation.text.selection.SelectionContainerKt$$ExternalSyntheticLambda7
-                @Override // kotlin.jvm.functions.Function2
+            SimpleLayoutKt.SimpleLayout(companion.then(selectionManager.getModifier()), ComposableLambdaKt.rememberComposableLambda(-1799563674, true, new Function2() {
+                @Override
                 public final Object invoke(Object obj2, Object obj3) {
                     return SelectionContainerKt.SelectionContainer$lambda$9(SelectionManager.this, selectionRegistrarImpl, function2, (Composer) obj2, ((Integer) obj3).intValue());
                 }
@@ -312,8 +306,8 @@ public final class SelectionContainerKt {
             boolean changedInstance = startRestartGroup.changedInstance(selectionManager);
             Object rememberedValue5 = startRestartGroup.rememberedValue();
             if (changedInstance || rememberedValue5 == Composer.Companion.getEmpty()) {
-                rememberedValue5 = new Function1() { // from class: androidx.compose.foundation.text.selection.SelectionContainerKt$$ExternalSyntheticLambda8
-                    @Override // kotlin.jvm.functions.Function1
+                rememberedValue5 = new Function1() {
+                    @Override
                     public final Object invoke(Object obj2) {
                         DisposableEffectResult SelectionContainer$lambda$10$0;
                         SelectionContainer$lambda$10$0 = SelectionContainerKt.SelectionContainer$lambda$10$0(SelectionManager.this, (DisposableEffectScope) obj2);
@@ -331,8 +325,8 @@ public final class SelectionContainerKt {
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
             final Modifier modifier2 = companion;
-            endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.foundation.text.selection.SelectionContainerKt$$ExternalSyntheticLambda9
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj2, Object obj3) {
                     return SelectionContainerKt.SelectionContainer$lambda$11(Modifier.this, selection, function1, function2, i, i2, (Composer) obj2, ((Integer) obj3).intValue());
                 }
@@ -340,19 +334,16 @@ public final class SelectionContainerKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final SelectionRegistrarImpl SelectionContainer$lambda$5$0() {
         return new SelectionRegistrarImpl();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit SelectionContainer$lambda$7$0(CoroutineScope coroutineScope, Clipboard clipboard, AnnotatedString annotatedString) {
         BuildersKt__Builders_commonKt.launch$default(coroutineScope, null, CoroutineStart.UNDISPATCHED, new SelectionContainerKt$SelectionContainer$3$1$1(clipboard, annotatedString, null), 1, null);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit SelectionContainer$lambda$9(final SelectionManager selectionManager, final SelectionRegistrarImpl selectionRegistrarImpl, final Function2 function2, Composer composer, int i) {
+    static final Unit SelectionContainer$lambda$9(final SelectionManager selectionManager, final SelectionRegistrarImpl selectionRegistrarImpl, final Function2 function2, Composer composer, int i) {
         ComposerKt.sourceInformation(composer, "C136@5510L2427,136@5485L2452:SelectionContainer.kt#eksfi3");
         if (!composer.shouldExecute((i & 3) != 2, i & 1)) {
             composer.skipToGroupEnd();
@@ -360,8 +351,8 @@ public final class SelectionContainerKt {
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventStart(-1799563674, i, -1, "androidx.compose.foundation.text.selection.SelectionContainer.<anonymous> (SelectionContainer.kt:136)");
             }
-            ContextMenu_androidKt.ContextMenuArea(selectionManager, ComposableLambdaKt.rememberComposableLambda(-284825865, true, new Function2() { // from class: androidx.compose.foundation.text.selection.SelectionContainerKt$$ExternalSyntheticLambda12
-                @Override // kotlin.jvm.functions.Function2
+            ContextMenu_androidKt.ContextMenuArea(selectionManager, ComposableLambdaKt.rememberComposableLambda(-284825865, true, new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     Unit SelectionContainer$lambda$9$0;
                     SelectionContainer$lambda$9$0 = SelectionContainerKt.SelectionContainer$lambda$9$0(SelectionRegistrarImpl.this, function2, selectionManager, (Composer) obj, ((Integer) obj2).intValue());
@@ -375,7 +366,6 @@ public final class SelectionContainerKt {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit SelectionContainer$lambda$9$0(SelectionRegistrarImpl selectionRegistrarImpl, final Function2 function2, final SelectionManager selectionManager, Composer composer, int i) {
         ComposerKt.sourceInformation(composer, "C137@5597L2330,137@5524L2403:SelectionContainer.kt#eksfi3");
         if (!composer.shouldExecute((i & 3) != 2, i & 1)) {
@@ -384,8 +374,8 @@ public final class SelectionContainerKt {
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventStart(-284825865, i, -1, "androidx.compose.foundation.text.selection.SelectionContainer.<anonymous>.<anonymous> (SelectionContainer.kt:137)");
             }
-            CompositionLocalKt.CompositionLocalProvider(SelectionRegistrarKt.getLocalSelectionRegistrar().provides(selectionRegistrarImpl), ComposableLambdaKt.rememberComposableLambda(610483127, true, new Function2() { // from class: androidx.compose.foundation.text.selection.SelectionContainerKt$$ExternalSyntheticLambda3
-                @Override // kotlin.jvm.functions.Function2
+            CompositionLocalKt.CompositionLocalProvider(SelectionRegistrarKt.getLocalSelectionRegistrar().provides(selectionRegistrarImpl), ComposableLambdaKt.rememberComposableLambda(610483127, true, new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     Unit SelectionContainer$lambda$9$0$0;
                     SelectionContainer$lambda$9$0$0 = SelectionContainerKt.SelectionContainer$lambda$9$0$0(Function2.this, selectionManager, (Composer) obj, ((Integer) obj2).intValue());
@@ -399,7 +389,6 @@ public final class SelectionContainerKt {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit SelectionContainer$lambda$9$0$0(Function2 function2, final SelectionManager selectionManager, Composer composer, int i) {
         Object obj;
         ResolvedTextDirection direction;
@@ -439,8 +428,8 @@ public final class SelectionContainerKt {
                         Object rememberedValue2 = composer.rememberedValue();
                         if (changed2 || rememberedValue2 == Composer.Companion.getEmpty()) {
                             if (booleanValue) {
-                                obj = new Function0() { // from class: androidx.compose.foundation.text.selection.SelectionContainerKt$$ExternalSyntheticLambda1
-                                    @Override // kotlin.jvm.functions.Function0
+                                obj = new Function0() {
+                                    @Override
                                     public final Object invoke() {
                                         Offset SelectionContainer$lambda$9$0$0$0$0$1$0;
                                         SelectionContainer$lambda$9$0$0$0$0$1$0 = SelectionContainerKt.SelectionContainer$lambda$9$0$0$0$0$1$0(SelectionManager.this);
@@ -448,8 +437,8 @@ public final class SelectionContainerKt {
                                     }
                                 };
                             } else {
-                                obj = new Function0() { // from class: androidx.compose.foundation.text.selection.SelectionContainerKt$$ExternalSyntheticLambda2
-                                    @Override // kotlin.jvm.functions.Function0
+                                obj = new Function0() {
+                                    @Override
                                     public final Object invoke() {
                                         Offset SelectionContainer$lambda$9$0$0$0$0$1$1;
                                         SelectionContainer$lambda$9$0$0$0$0$1$1 = SelectionContainerKt.SelectionContainer$lambda$9$0$0$0$0$1$1(SelectionManager.this);
@@ -480,8 +469,8 @@ public final class SelectionContainerKt {
                         boolean changedInstance = composer.changedInstance(textDragObserver);
                         Object rememberedValue3 = composer.rememberedValue();
                         if (changedInstance || rememberedValue3 == Composer.Companion.getEmpty()) {
-                            rememberedValue3 = (PointerInputEventHandler) new PointerInputEventHandler() { // from class: androidx.compose.foundation.text.selection.SelectionContainerKt$SelectionContainer$5$1$1$1$1$1$1
-                                @Override // androidx.compose.ui.input.pointer.PointerInputEventHandler
+                            rememberedValue3 = (PointerInputEventHandler) new PointerInputEventHandler() {
+                                @Override
                                 public final Object invoke(PointerInputScope pointerInputScope, Continuation<? super Unit> continuation) {
                                     Object detectDownAndDragGesturesWithObserver = LongPressTextDragObserverKt.detectDownAndDragGesturesWithObserver(pointerInputScope, TextDragObserver.this, continuation);
                                     return detectDownAndDragGesturesWithObserver == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? detectDownAndDragGesturesWithObserver : Unit.INSTANCE;
@@ -510,22 +499,19 @@ public final class SelectionContainerKt {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Offset SelectionContainer$lambda$9$0$0$0$0$1$0(SelectionManager selectionManager) {
         Offset m2073getStartHandlePosition_m7T9E = selectionManager.m2073getStartHandlePosition_m7T9E();
         return Offset.m5092boximpl(m2073getStartHandlePosition_m7T9E != null ? m2073getStartHandlePosition_m7T9E.m5113unboximpl() : Offset.Companion.m5118getUnspecifiedF1C5BW0());
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Offset SelectionContainer$lambda$9$0$0$0$0$1$1(SelectionManager selectionManager) {
         Offset m2072getEndHandlePosition_m7T9E = selectionManager.m2072getEndHandlePosition_m7T9E();
         return Offset.m5092boximpl(m2072getEndHandlePosition_m7T9E != null ? m2072getEndHandlePosition_m7T9E.m5113unboximpl() : Offset.Companion.m5118getUnspecifiedF1C5BW0());
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final DisposableEffectResult SelectionContainer$lambda$10$0(final SelectionManager selectionManager, DisposableEffectScope disposableEffectScope) {
-        return new DisposableEffectResult() { // from class: androidx.compose.foundation.text.selection.SelectionContainerKt$SelectionContainer$lambda$10$0$$inlined$onDispose$1
-            @Override // androidx.compose.runtime.DisposableEffectResult
+        return new DisposableEffectResult() {
+            @Override
             public void dispose() {
                 SelectionManager.this.onRelease();
                 SelectionManager.this.setHasFocus(false);

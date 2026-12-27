@@ -32,10 +32,7 @@ import kotlinx.metadata.KmTypeParameter;
 import kotlinx.metadata.KmTypeProjection;
 import kotlinx.metadata.KmValueParameter;
 import kotlinx.metadata.KmVariance;
-import kotlinx.metadata.KmVersion;
 import kotlinx.metadata.KmVersionRequirement;
-import kotlinx.metadata.KmVersionRequirementLevel;
-import kotlinx.metadata.KmVersionRequirementVersionKind;
 import kotlinx.metadata.internal.common.KmModuleFragment;
 import kotlinx.metadata.internal.extensions.MetadataExtensions;
 import kotlinx.metadata.internal.metadata.ProtoBuf;
@@ -43,24 +40,19 @@ import kotlinx.metadata.internal.metadata.deserialization.Flags;
 import kotlinx.metadata.internal.metadata.deserialization.NameResolver;
 import kotlinx.metadata.internal.metadata.deserialization.ProtoTypeTableUtilKt;
 import kotlinx.metadata.internal.metadata.deserialization.TypeTable;
-import kotlinx.metadata.internal.metadata.deserialization.VersionRequirement;
 import kotlinx.metadata.internal.metadata.deserialization.VersionRequirementTable;
-/* compiled from: Readers.kt */
 @Metadata(d1 = {"\u0000Ú\u0001\n\u0000\n\u0002\u0010\b\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\u001a\u0010\u0010\t\u001a\u00020\u00012\u0006\u0010\n\u001a\u00020\u0001H\u0000\u001a\u0018\u0010\u000b\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\u00012\u0006\u0010\u000e\u001a\u00020\u000fH\u0002\u001a\n\u0010\u0010\u001a\u00020\u0001*\u00020\u0011\u001a\n\u0010\u0012\u001a\u00020\u0001*\u00020\u0011\u001a\u0016\u0010\u0013\u001a\u0004\u0018\u00010\u0002*\u00020\u00142\u0006\u0010\u000e\u001a\u00020\u000fH\u0002\u001a,\u0010\u0015\u001a\u00020\u0016*\u00020\u00142\u0006\u0010\u0017\u001a\u00020\u00182\b\b\u0002\u0010\u0019\u001a\u00020\u001a2\u000e\b\u0002\u0010\u001b\u001a\b\u0012\u0004\u0012\u00020\u001d0\u001c\u001a\u0014\u0010\u001e\u001a\u00020\u001f*\u00020 2\u0006\u0010\u000e\u001a\u00020\u000fH\u0002\u001a\u0014\u0010!\u001a\u00020\"*\u00020#2\u0006\u0010\u000e\u001a\u00020\u000fH\u0003\u001a&\u0010$\u001a\u00020%*\u00020&2\u0006\u0010'\u001a\u00020(2\b\u0010)\u001a\u0004\u0018\u00010*2\u0006\u0010\u000e\u001a\u00020\u000fH\u0003\u001a\u0014\u0010+\u001a\u00020,*\u00020-2\u0006\u0010\u000e\u001a\u00020\u000fH\u0003\u001a\u0014\u0010.\u001a\u00020/*\u0002002\u0006\u00101\u001a\u00020\u000fH\u0002\u001a\u001c\u00102\u001a\u000203*\u0002002\u0006\u0010\u0017\u001a\u00020\u00182\b\b\u0002\u0010\u0019\u001a\u00020\u001a\u001a\"\u00104\u001a\u000205*\u0002062\u0006\u0010\u0017\u001a\u00020\u00182\u000e\b\u0002\u0010\u001b\u001a\b\u0012\u0004\u0012\u00020\u001d0\u001c\u001a,\u00107\u001a\u000208*\u0002092\u0006\u0010\u0017\u001a\u00020\u00182\b\b\u0002\u0010\u0019\u001a\u00020\u001a2\u000e\b\u0002\u0010\u001b\u001a\b\u0012\u0004\u0012\u00020\u001d0\u001c\u001a\u0012\u0010:\u001a\u00020;*\u00020\u00112\u0006\u00101\u001a\u00020\u000f\u001a\u0014\u0010<\u001a\u00020=*\u00020\u00022\u0006\u0010\u000e\u001a\u00020\u000fH\u0002\u001a\u0014\u0010>\u001a\u00020?*\u00020@2\u0006\u00101\u001a\u00020\u000fH\u0002\u001a\u0014\u0010A\u001a\u00020B*\u00020\u00062\u0006\u0010\u000e\u001a\u00020\u000fH\u0002\u001a\u0014\u0010C\u001a\u00020D*\u00020E2\u0006\u0010\u000e\u001a\u00020\u000fH\u0002\u001a>\u0010F\u001a\u00020G*\u00020H2\f\u0010I\u001a\b\u0012\u0004\u0012\u0002000\u001c2\f\u0010J\u001a\b\u0012\u0004\u0012\u00020\u00110\u001c2\f\u0010K\u001a\b\u0012\u0004\u0012\u00020@0\u001c2\u0006\u0010\u000e\u001a\u00020\u000fH\u0002\"\u0018\u0010\u0000\u001a\u00020\u0001*\u00020\u00028BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b\u0003\u0010\u0004\"\u0018\u0010\u0005\u001a\u00020\u0001*\u00020\u00068BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b\u0007\u0010\b¨\u0006L"}, d2 = {"typeFlags", "", "Lkotlinx/metadata/internal/metadata/ProtoBuf$Type;", "getTypeFlags", "(Lorg/jetbrains/kotlin/metadata/ProtoBuf$Type;)I", "typeParameterFlags", "Lkotlinx/metadata/internal/metadata/ProtoBuf$TypeParameter;", "getTypeParameterFlags", "(Lorg/jetbrains/kotlin/metadata/ProtoBuf$TypeParameter;)I", "getDefaultPropertyAccessorFlags", "flags", "readVersionRequirement", "Lkotlinx/metadata/KmVersionRequirement;", TtmlNode.ATTR_ID, "c", "Lkotlinx/metadata/internal/ReadContext;", "getPropertyGetterFlags", "Lkotlinx/metadata/internal/metadata/ProtoBuf$Property;", "getPropertySetterFlags", "loadInlineClassUnderlyingType", "Lkotlinx/metadata/internal/metadata/ProtoBuf$Class;", "toKmClass", "Lkotlinx/metadata/KmClass;", "strings", "Lkotlinx/metadata/internal/metadata/deserialization/NameResolver;", "ignoreUnknownVersionRequirements", "", "contextExtensions", "", "Lkotlinx/metadata/internal/ReadContextExtension;", "toKmConstructor", "Lkotlinx/metadata/KmConstructor;", "Lkotlinx/metadata/internal/metadata/ProtoBuf$Constructor;", "toKmContract", "Lkotlinx/metadata/KmContract;", "Lkotlinx/metadata/internal/metadata/ProtoBuf$Contract;", "toKmEffect", "Lkotlinx/metadata/KmEffect;", "Lkotlinx/metadata/internal/metadata/ProtoBuf$Effect;", ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "Lkotlinx/metadata/KmEffectType;", "kind", "Lkotlinx/metadata/KmEffectInvocationKind;", "toKmEffectExpression", "Lkotlinx/metadata/KmEffectExpression;", "Lkotlinx/metadata/internal/metadata/ProtoBuf$Expression;", "toKmFunction", "Lkotlinx/metadata/KmFunction;", "Lkotlinx/metadata/internal/metadata/ProtoBuf$Function;", "outer", "toKmLambda", "Lkotlinx/metadata/KmLambda;", "toKmModuleFragment", "Lkotlinx/metadata/internal/common/KmModuleFragment;", "Lkotlinx/metadata/internal/metadata/ProtoBuf$PackageFragment;", "toKmPackage", "Lkotlinx/metadata/KmPackage;", "Lkotlinx/metadata/internal/metadata/ProtoBuf$Package;", "toKmProperty", "Lkotlinx/metadata/KmProperty;", "toKmType", "Lkotlinx/metadata/KmType;", "toKmTypeAlias", "Lkotlinx/metadata/KmTypeAlias;", "Lkotlinx/metadata/internal/metadata/ProtoBuf$TypeAlias;", "toKmTypeParameter", "Lkotlinx/metadata/KmTypeParameter;", "toKmValueParameter", "Lkotlinx/metadata/KmValueParameter;", "Lkotlinx/metadata/internal/metadata/ProtoBuf$ValueParameter;", "visitDeclarations", "", "Lkotlinx/metadata/KmDeclarationContainer;", "protoFunctions", "protoProperties", "protoTypeAliases", "kotlinx-metadata"}, k = 2, mv = {1, 9, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class ReadersKt {
 
-    /* compiled from: Readers.kt */
     @Metadata(k = 3, mv = {1, 9, 0}, xi = 48)
-    /* loaded from: classes5.dex */
-    public /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
-        public static final /* synthetic */ int[] $EnumSwitchMapping$1;
-        public static final /* synthetic */ int[] $EnumSwitchMapping$2;
-        public static final /* synthetic */ int[] $EnumSwitchMapping$3;
-        public static final /* synthetic */ int[] $EnumSwitchMapping$4;
-        public static final /* synthetic */ int[] $EnumSwitchMapping$5;
-        public static final /* synthetic */ int[] $EnumSwitchMapping$6;
+    public class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
+        public static final int[] $EnumSwitchMapping$1;
+        public static final int[] $EnumSwitchMapping$2;
+        public static final int[] $EnumSwitchMapping$3;
+        public static final int[] $EnumSwitchMapping$4;
+        public static final int[] $EnumSwitchMapping$5;
+        public static final int[] $EnumSwitchMapping$6;
 
         static {
             int[] iArr = new int[ProtoBuf.TypeParameter.Variance.values().length];
@@ -168,7 +160,7 @@ public final class ReadersKt {
         }
     }
 
-    public static /* synthetic */ KmClass toKmClass$default(ProtoBuf.Class r0, NameResolver nameResolver, boolean z, List list, int i, Object obj) {
+    public static KmClass toKmClass$default(ProtoBuf.Class r0, NameResolver nameResolver, boolean z, List list, int i, Object obj) {
         if ((i & 2) != 0) {
             z = false;
         }
@@ -270,48 +262,68 @@ public final class ReadersKt {
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:18:0x005a, code lost:
-        if (r2 == false) goto L22;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private static final ProtoBuf.Type loadInlineClassUnderlyingType(ProtoBuf.Class r7, ReadContext readContext) {
-        ProtoBuf.Type inlineClassUnderlyingType = ProtoTypeTableUtilKt.inlineClassUnderlyingType(r7, readContext.getTypes());
-        if (inlineClassUnderlyingType != null) {
-            return inlineClassUnderlyingType;
-        }
-        if (r7.hasInlineClassUnderlyingPropertyName()) {
-            List<ProtoBuf.Property> propertyList = r7.getPropertyList();
-            Intrinsics.checkNotNullExpressionValue(propertyList, "getPropertyList(...)");
-            Iterator<T> it = propertyList.iterator();
-            boolean z = false;
-            Object obj = null;
-            while (true) {
-                if (it.hasNext()) {
-                    Object next = it.next();
-                    ProtoBuf.Property property = (ProtoBuf.Property) next;
-                    Intrinsics.checkNotNull(property);
-                    if (ProtoTypeTableUtilKt.receiverType(property, readContext.getTypes()) == null && Intrinsics.areEqual(readContext.get(property.getName()), readContext.get(r7.getInlineClassUnderlyingPropertyName()))) {
-                        if (z) {
-                            break;
-                        }
-                        z = true;
-                        obj = next;
-                    }
-                }
-            }
-            obj = null;
-            ProtoBuf.Property property2 = (ProtoBuf.Property) obj;
-            if (property2 != null) {
-                return ProtoTypeTableUtilKt.returnType(property2, readContext.getTypes());
-            }
-            return null;
-        }
-        return null;
+    private static final kotlinx.metadata.internal.metadata.ProtoBuf.Type loadInlineClassUnderlyingType(kotlinx.metadata.internal.metadata.ProtoBuf.Class r7, kotlinx.metadata.internal.ReadContext r8) {
+        /*
+            kotlinx.metadata.internal.metadata.deserialization.TypeTable r0 = r8.getTypes()
+            kotlinx.metadata.internal.metadata.ProtoBuf$Type r0 = kotlinx.metadata.internal.metadata.deserialization.ProtoTypeTableUtilKt.inlineClassUnderlyingType(r7, r0)
+            if (r0 == 0) goto Lb
+            return r0
+        Lb:
+            boolean r0 = r7.hasInlineClassUnderlyingPropertyName()
+            r1 = 0
+            if (r0 != 0) goto L13
+            return r1
+        L13:
+            java.util.List r0 = r7.getPropertyList()
+            java.lang.String r2 = "getPropertyList(...)"
+            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r0, r2)
+            java.lang.Iterable r0 = (java.lang.Iterable) r0
+            java.util.Iterator r0 = r0.iterator()
+            r2 = 0
+            r3 = r1
+        L24:
+            boolean r4 = r0.hasNext()
+            if (r4 == 0) goto L5a
+            java.lang.Object r4 = r0.next()
+            r5 = r4
+            kotlinx.metadata.internal.metadata.ProtoBuf$Property r5 = (kotlinx.metadata.internal.metadata.ProtoBuf.Property) r5
+            kotlin.jvm.internal.Intrinsics.checkNotNull(r5)
+            kotlinx.metadata.internal.metadata.deserialization.TypeTable r6 = r8.getTypes()
+            kotlinx.metadata.internal.metadata.ProtoBuf$Type r6 = kotlinx.metadata.internal.metadata.deserialization.ProtoTypeTableUtilKt.receiverType(r5, r6)
+            if (r6 != 0) goto L24
+            int r5 = r5.getName()
+            java.lang.String r5 = r8.get(r5)
+            int r6 = r7.getInlineClassUnderlyingPropertyName()
+            java.lang.String r6 = r8.get(r6)
+            boolean r5 = kotlin.jvm.internal.Intrinsics.areEqual(r5, r6)
+            if (r5 == 0) goto L24
+            if (r2 == 0) goto L57
+            goto L5c
+        L57:
+            r2 = 1
+            r3 = r4
+            goto L24
+        L5a:
+            if (r2 != 0) goto L5d
+        L5c:
+            r3 = r1
+        L5d:
+            kotlinx.metadata.internal.metadata.ProtoBuf$Property r3 = (kotlinx.metadata.internal.metadata.ProtoBuf.Property) r3
+            if (r3 == 0) goto L6a
+            kotlinx.metadata.internal.metadata.deserialization.TypeTable r7 = r8.getTypes()
+            kotlinx.metadata.internal.metadata.ProtoBuf$Type r7 = kotlinx.metadata.internal.metadata.deserialization.ProtoTypeTableUtilKt.returnType(r3, r7)
+            return r7
+        L6a:
+            return r1
+        */
+        throw new UnsupportedOperationException("Method not decompiled: kotlinx.metadata.internal.ReadersKt.loadInlineClassUnderlyingType(kotlinx.metadata.internal.metadata.ProtoBuf$Class, kotlinx.metadata.internal.ReadContext):kotlinx.metadata.internal.metadata.ProtoBuf$Type");
     }
 
-    public static /* synthetic */ KmPackage toKmPackage$default(ProtoBuf.Package r0, NameResolver nameResolver, boolean z, List list, int i, Object obj) {
+    public static KmPackage toKmPackage$default(ProtoBuf.Package r0, NameResolver nameResolver, boolean z, List list, int i, Object obj) {
         if ((i & 2) != 0) {
             z = false;
         }
@@ -346,7 +358,7 @@ public final class ReadersKt {
         return kmPackage;
     }
 
-    public static /* synthetic */ KmModuleFragment toKmModuleFragment$default(ProtoBuf.PackageFragment packageFragment, NameResolver nameResolver, List list, int i, Object obj) {
+    public static KmModuleFragment toKmModuleFragment$default(ProtoBuf.PackageFragment packageFragment, NameResolver nameResolver, List list, int i, Object obj) {
         if ((i & 2) != 0) {
             list = CollectionsKt.emptyList();
         }
@@ -392,7 +404,7 @@ public final class ReadersKt {
         }
     }
 
-    public static /* synthetic */ KmLambda toKmLambda$default(ProtoBuf.Function function, NameResolver nameResolver, boolean z, int i, Object obj) {
+    public static KmLambda toKmLambda$default(ProtoBuf.Function function, NameResolver nameResolver, boolean z, int i, Object obj) {
         if ((i & 2) != 0) {
             z = false;
         }
@@ -652,63 +664,126 @@ public final class ReadersKt {
         return kmType2;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:45:0x0089  */
-    /* JADX WARN: Removed duplicated region for block: B:46:0x008e  */
-    /* JADX WARN: Removed duplicated region for block: B:49:0x0094  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private static final KmVersionRequirement readVersionRequirement(int i, ReadContext readContext) {
-        KmVersionRequirementVersionKind kmVersionRequirementVersionKind;
-        KmVersionRequirementLevel kmVersionRequirementLevel;
-        KmVersionRequirement kmVersionRequirement = new KmVersionRequirement();
-        VersionRequirement create = VersionRequirement.Companion.create(i, readContext.getStrings(), readContext.getVersionRequirements$kotlinx_metadata());
-        if (create != null || readContext.getIgnoreUnknownVersionRequirements$kotlinx_metadata()) {
-            ProtoBuf.VersionRequirement.VersionKind kind = create != null ? create.getKind() : null;
-            int i2 = kind == null ? -1 : WhenMappings.$EnumSwitchMapping$2[kind.ordinal()];
-            if (i2 == -1) {
-                kmVersionRequirementVersionKind = KmVersionRequirementVersionKind.UNKNOWN;
-            } else if (i2 == 1) {
-                kmVersionRequirementVersionKind = KmVersionRequirementVersionKind.LANGUAGE_VERSION;
-            } else if (i2 == 2) {
-                kmVersionRequirementVersionKind = KmVersionRequirementVersionKind.COMPILER_VERSION;
-            } else if (i2 == 3) {
-                kmVersionRequirementVersionKind = KmVersionRequirementVersionKind.API_VERSION;
-            } else {
-                throw new NoWhenBranchMatchedException();
-            }
-            DeprecationLevel level = create != null ? create.getLevel() : null;
-            int i3 = level == null ? -1 : WhenMappings.$EnumSwitchMapping$3[level.ordinal()];
-            if (i3 != -1) {
-                if (i3 == 1) {
-                    kmVersionRequirementLevel = KmVersionRequirementLevel.WARNING;
-                } else if (i3 == 2) {
-                    kmVersionRequirementLevel = KmVersionRequirementLevel.ERROR;
-                } else if (i3 != 3) {
-                    throw new NoWhenBranchMatchedException();
-                }
-                kmVersionRequirement.setKind(kmVersionRequirementVersionKind);
-                kmVersionRequirement.setLevel(kmVersionRequirementLevel);
-                kmVersionRequirement.setErrorCode(create == null ? create.getErrorCode() : null);
-                kmVersionRequirement.setMessage(create != null ? create.getMessage() : null);
-                if (create != null || (r8 = create.getVersion()) == null) {
-                    VersionRequirement.Version version = VersionRequirement.Version.INFINITY;
-                }
-                kmVersionRequirement.setVersion(new KmVersion(version.component1(), version.component2(), version.component3()));
-                return kmVersionRequirement;
-            }
-            kmVersionRequirementLevel = KmVersionRequirementLevel.HIDDEN;
-            kmVersionRequirement.setKind(kmVersionRequirementVersionKind);
-            kmVersionRequirement.setLevel(kmVersionRequirementLevel);
-            kmVersionRequirement.setErrorCode(create == null ? create.getErrorCode() : null);
-            kmVersionRequirement.setMessage(create != null ? create.getMessage() : null);
-            if (create != null) {
-            }
-            VersionRequirement.Version version2 = VersionRequirement.Version.INFINITY;
-            kmVersionRequirement.setVersion(new KmVersion(version2.component1(), version2.component2(), version2.component3()));
-            return kmVersionRequirement;
-        }
-        throw new InconsistentKotlinMetadataException("No VersionRequirement with the given id in the table", null, 2, null);
+    private static final kotlinx.metadata.KmVersionRequirement readVersionRequirement(int r8, kotlinx.metadata.internal.ReadContext r9) {
+        /*
+            kotlinx.metadata.KmVersionRequirement r0 = new kotlinx.metadata.KmVersionRequirement
+            r0.<init>()
+            kotlinx.metadata.internal.metadata.deserialization.VersionRequirement$Companion r1 = kotlinx.metadata.internal.metadata.deserialization.VersionRequirement.Companion
+            kotlinx.metadata.internal.metadata.deserialization.NameResolver r2 = r9.getStrings()
+            kotlinx.metadata.internal.metadata.deserialization.VersionRequirementTable r3 = r9.getVersionRequirements$kotlinx_metadata()
+            kotlinx.metadata.internal.metadata.deserialization.VersionRequirement r8 = r1.create(r8, r2, r3)
+            r1 = 2
+            r2 = 0
+            if (r8 != 0) goto L26
+            boolean r9 = r9.getIgnoreUnknownVersionRequirements$kotlinx_metadata()
+            if (r9 == 0) goto L1e
+            goto L26
+        L1e:
+            kotlinx.metadata.InconsistentKotlinMetadataException r8 = new kotlinx.metadata.InconsistentKotlinMetadataException
+            java.lang.String r9 = "No VersionRequirement with the given id in the table"
+            r8.<init>(r9, r2, r1, r2)
+            throw r8
+        L26:
+            if (r8 == 0) goto L2d
+            kotlinx.metadata.internal.metadata.ProtoBuf$VersionRequirement$VersionKind r9 = r8.getKind()
+            goto L2e
+        L2d:
+            r9 = r2
+        L2e:
+            r3 = -1
+            if (r9 != 0) goto L33
+            r9 = r3
+            goto L3b
+        L33:
+            int[] r4 = kotlinx.metadata.internal.ReadersKt.WhenMappings.$EnumSwitchMapping$2
+            int r9 = r9.ordinal()
+            r9 = r4[r9]
+        L3b:
+            r4 = 3
+            r5 = 1
+            if (r9 == r3) goto L54
+            if (r9 == r5) goto L51
+            if (r9 == r1) goto L4e
+            if (r9 != r4) goto L48
+            kotlinx.metadata.KmVersionRequirementVersionKind r9 = kotlinx.metadata.KmVersionRequirementVersionKind.API_VERSION
+            goto L56
+        L48:
+            kotlin.NoWhenBranchMatchedException r8 = new kotlin.NoWhenBranchMatchedException
+            r8.<init>()
+            throw r8
+        L4e:
+            kotlinx.metadata.KmVersionRequirementVersionKind r9 = kotlinx.metadata.KmVersionRequirementVersionKind.COMPILER_VERSION
+            goto L56
+        L51:
+            kotlinx.metadata.KmVersionRequirementVersionKind r9 = kotlinx.metadata.KmVersionRequirementVersionKind.LANGUAGE_VERSION
+            goto L56
+        L54:
+            kotlinx.metadata.KmVersionRequirementVersionKind r9 = kotlinx.metadata.KmVersionRequirementVersionKind.UNKNOWN
+        L56:
+            if (r8 == 0) goto L5d
+            kotlin.DeprecationLevel r6 = r8.getLevel()
+            goto L5e
+        L5d:
+            r6 = r2
+        L5e:
+            if (r6 != 0) goto L62
+            r6 = r3
+            goto L6a
+        L62:
+            int[] r7 = kotlinx.metadata.internal.ReadersKt.WhenMappings.$EnumSwitchMapping$3
+            int r6 = r6.ordinal()
+            r6 = r7[r6]
+        L6a:
+            if (r6 == r3) goto L7f
+            if (r6 == r5) goto L7c
+            if (r6 == r1) goto L79
+            if (r6 != r4) goto L73
+            goto L7f
+        L73:
+            kotlin.NoWhenBranchMatchedException r8 = new kotlin.NoWhenBranchMatchedException
+            r8.<init>()
+            throw r8
+        L79:
+            kotlinx.metadata.KmVersionRequirementLevel r1 = kotlinx.metadata.KmVersionRequirementLevel.ERROR
+            goto L81
+        L7c:
+            kotlinx.metadata.KmVersionRequirementLevel r1 = kotlinx.metadata.KmVersionRequirementLevel.WARNING
+            goto L81
+        L7f:
+            kotlinx.metadata.KmVersionRequirementLevel r1 = kotlinx.metadata.KmVersionRequirementLevel.HIDDEN
+        L81:
+            r0.setKind(r9)
+            r0.setLevel(r1)
+            if (r8 == 0) goto L8e
+            java.lang.Integer r9 = r8.getErrorCode()
+            goto L8f
+        L8e:
+            r9 = r2
+        L8f:
+            r0.setErrorCode(r9)
+            if (r8 == 0) goto L98
+            java.lang.String r2 = r8.getMessage()
+        L98:
+            r0.setMessage(r2)
+            if (r8 == 0) goto La3
+            kotlinx.metadata.internal.metadata.deserialization.VersionRequirement$Version r8 = r8.getVersion()
+            if (r8 != 0) goto La5
+        La3:
+            kotlinx.metadata.internal.metadata.deserialization.VersionRequirement$Version r8 = kotlinx.metadata.internal.metadata.deserialization.VersionRequirement.Version.INFINITY
+        La5:
+            int r9 = r8.component1()
+            int r1 = r8.component2()
+            int r8 = r8.component3()
+            kotlinx.metadata.KmVersion r2 = new kotlinx.metadata.KmVersion
+            r2.<init>(r9, r1, r8)
+            r0.setVersion(r2)
+            return r0
+        */
+        throw new UnsupportedOperationException("Method not decompiled: kotlinx.metadata.internal.ReadersKt.readVersionRequirement(int, kotlinx.metadata.internal.ReadContext):kotlinx.metadata.KmVersionRequirement");
     }
 
     private static final KmContract toKmContract(ProtoBuf.Contract contract, ReadContext readContext) {

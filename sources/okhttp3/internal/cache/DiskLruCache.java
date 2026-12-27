@@ -3,7 +3,6 @@ package okhttp3.internal.cache;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.google.firebase.remoteconfig.RemoteConfigConstants;
 import java.io.Closeable;
-import java.io.EOFException;
 import java.io.FileNotFoundException;
 import java.io.Flushable;
 import java.io.IOException;
@@ -12,7 +11,6 @@ import java.util.Collection;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
-import kotlin.ExceptionsKt;
 import kotlin.KotlinNothingValueException;
 import kotlin.Metadata;
 import kotlin.Unit;
@@ -21,7 +19,6 @@ import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.Regex;
 import kotlin.text.StringsKt;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 import okhttp3.internal._UtilCommonKt;
 import okhttp3.internal._UtilJvmKt;
 import okhttp3.internal.cache.DiskLruCache;
@@ -31,7 +28,6 @@ import okhttp3.internal.concurrent.TaskQueue;
 import okhttp3.internal.concurrent.TaskRunner;
 import okhttp3.internal.platform.Platform;
 import okio.BufferedSink;
-import okio.BufferedSource;
 import okio.FileSystem;
 import okio.ForwardingFileSystem;
 import okio.ForwardingSource;
@@ -39,9 +35,7 @@ import okio.Okio;
 import okio.Path;
 import okio.Sink;
 import okio.Source;
-/* compiled from: DiskLruCache.kt */
 @Metadata(d1 = {"\u0000\u0083\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0012\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u000b\n\u0002\b\u000b\n\u0002\u0018\u0002\n\u0000\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0014\n\u0002\u0010)\n\u0002\b\u0005*\u00019\u0018\u0000 a2\u00020\u00012\u00020\u00022\u00020\u0003:\u0004^_`aB7\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\u0006\u0010\b\u001a\u00020\t\u0012\u0006\u0010\n\u001a\u00020\t\u0012\u0006\u0010\u000b\u001a\u00020\f\u0012\u0006\u0010\r\u001a\u00020\u000e¢\u0006\u0004\b\u000f\u0010\u0010J\u0006\u0010;\u001a\u00020<J\b\u0010=\u001a\u00020<H\u0002J\b\u0010>\u001a\u00020!H\u0002J\u0010\u0010?\u001a\u00020<2\u0006\u0010@\u001a\u00020$H\u0002J\b\u0010A\u001a\u00020<H\u0002J\r\u0010B\u001a\u00020<H\u0000¢\u0006\u0002\bCJ\u0017\u0010D\u001a\b\u0018\u00010ER\u00020\u00002\u0006\u0010F\u001a\u00020$H\u0086\u0002J \u0010G\u001a\b\u0018\u00010HR\u00020\u00002\u0006\u0010F\u001a\u00020$2\b\b\u0002\u0010I\u001a\u00020\fH\u0007J\u0006\u0010\u001f\u001a\u00020\fJ!\u0010J\u001a\u00020<2\n\u0010K\u001a\u00060HR\u00020\u00002\u0006\u0010L\u001a\u00020+H\u0000¢\u0006\u0002\bMJ\b\u0010N\u001a\u00020+H\u0002J\u000e\u0010O\u001a\u00020+2\u0006\u0010F\u001a\u00020$J\u0019\u0010P\u001a\u00020+2\n\u0010Q\u001a\u00060%R\u00020\u0000H\u0000¢\u0006\u0002\bRJ\b\u0010S\u001a\u00020<H\u0002J\b\u0010T\u001a\u00020<H\u0016J\u0006\u0010U\u001a\u00020+J\b\u0010V\u001a\u00020<H\u0016J\u0006\u0010W\u001a\u00020<J\b\u0010X\u001a\u00020+H\u0002J\u0006\u0010Y\u001a\u00020<J\u0006\u0010Z\u001a\u00020<J\u0010\u0010[\u001a\u00020<2\u0006\u0010F\u001a\u00020$H\u0002J\u0010\u0010\\\u001a\f\u0012\b\u0012\u00060ER\u00020\u00000]R\u0011\u0010\u0006\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0012R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\n\u001a\u00020\tX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0014R\u0014\u0010\u0004\u001a\u00020\u0005X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0015\u0010\u0016R$\u0010\u000b\u001a\u00020\f2\u0006\u0010\u0017\u001a\u00020\f@FX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0018\u0010\u0019\"\u0004\b\u001a\u0010\u001bR\u000e\u0010\u001c\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001d\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001e\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001f\u001a\u00020\fX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010 \u001a\u0004\u0018\u00010!X\u0082\u000e¢\u0006\u0002\n\u0000R8\u0010\"\u001a&\u0012\u0004\u0012\u00020$\u0012\b\u0012\u00060%R\u00020\u00000#j\u0012\u0012\u0004\u0012\u00020$\u0012\b\u0012\u00060%R\u00020\u0000`&X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b'\u0010(R\u000e\u0010)\u001a\u00020\tX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010*\u001a\u00020+X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010,\u001a\u00020+X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010-\u001a\u00020+X\u0082\u000e¢\u0006\u0002\n\u0000R\u001a\u0010.\u001a\u00020+X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b/\u00100\"\u0004\b1\u00102R\u000e\u00103\u001a\u00020+X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u00104\u001a\u00020+X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u00105\u001a\u00020\fX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u00106\u001a\u000207X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u00108\u001a\u000209X\u0082\u0004¢\u0006\u0004\n\u0002\u0010:¨\u0006b"}, d2 = {"Lokhttp3/internal/cache/DiskLruCache;", "Ljava/io/Closeable;", "Ljava/io/Flushable;", "Lokhttp3/internal/concurrent/Lockable;", "fileSystem", "Lokio/FileSystem;", "directory", "Lokio/Path;", RemoteConfigConstants.RequestFieldKey.APP_VERSION, "", "valueCount", "maxSize", "", "taskRunner", "Lokhttp3/internal/concurrent/TaskRunner;", "<init>", "(Lokio/FileSystem;Lokio/Path;IIJLokhttp3/internal/concurrent/TaskRunner;)V", "getDirectory", "()Lokio/Path;", "getValueCount$okhttp", "()I", "getFileSystem$okhttp", "()Lokio/FileSystem;", "value", "getMaxSize", "()J", "setMaxSize", "(J)V", "journalFile", "journalFileTmp", "journalFileBackup", "size", "journalWriter", "Lokio/BufferedSink;", "lruEntries", "Ljava/util/LinkedHashMap;", "", "Lokhttp3/internal/cache/DiskLruCache$Entry;", "Lkotlin/collections/LinkedHashMap;", "getLruEntries$okhttp", "()Ljava/util/LinkedHashMap;", "redundantOpCount", "hasJournalErrors", "", "civilizedFileSystem", "initialized", "closed", "getClosed$okhttp", "()Z", "setClosed$okhttp", "(Z)V", "mostRecentTrimFailed", "mostRecentRebuildFailed", "nextSequenceNumber", "cleanupQueue", "Lokhttp3/internal/concurrent/TaskQueue;", "cleanupTask", "okhttp3/internal/cache/DiskLruCache$cleanupTask$1", "Lokhttp3/internal/cache/DiskLruCache$cleanupTask$1;", "initialize", "", "readJournal", "newJournalWriter", "readJournalLine", "line", "processJournal", "rebuildJournal", "rebuildJournal$okhttp", "get", "Lokhttp3/internal/cache/DiskLruCache$Snapshot;", "key", "edit", "Lokhttp3/internal/cache/DiskLruCache$Editor;", "expectedSequenceNumber", "completeEdit", "editor", FirebaseAnalytics.Param.SUCCESS, "completeEdit$okhttp", "journalRebuildRequired", "remove", "removeEntry", "entry", "removeEntry$okhttp", "checkNotClosed", "flush", "isClosed", "close", "trimToSize", "removeOldestEntry", "delete", "evictAll", "validateKey", "snapshots", "", "Snapshot", "Editor", "Entry", "Companion", "okhttp"}, k = 1, mv = {2, 2, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class DiskLruCache implements Closeable, Flushable, Lockable {
     private final int appVersion;
     private boolean civilizedFileSystem;
@@ -82,7 +76,6 @@ public final class DiskLruCache implements Closeable, Flushable, Lockable {
         return edit$default(this, key, 0L, 2, null);
     }
 
-    /* JADX WARN: Type inference failed for: r5v6, types: [okhttp3.internal.cache.DiskLruCache$cleanupTask$1] */
     public DiskLruCache(FileSystem fileSystem, Path directory, int i, int i2, long j, TaskRunner taskRunner) {
         Intrinsics.checkNotNullParameter(fileSystem, "fileSystem");
         Intrinsics.checkNotNullParameter(directory, "directory");
@@ -90,8 +83,8 @@ public final class DiskLruCache implements Closeable, Flushable, Lockable {
         this.directory = directory;
         this.appVersion = i;
         this.valueCount = i2;
-        this.fileSystem = new ForwardingFileSystem(fileSystem) { // from class: okhttp3.internal.cache.DiskLruCache$fileSystem$1
-            @Override // okio.ForwardingFileSystem, okio.FileSystem
+        this.fileSystem = new ForwardingFileSystem(fileSystem) {
+            @Override
             public Sink sink(Path file, boolean z) {
                 Intrinsics.checkNotNullParameter(file, "file");
                 Path parent = file.parent();
@@ -104,8 +97,8 @@ public final class DiskLruCache implements Closeable, Flushable, Lockable {
         this.maxSize = j;
         this.lruEntries = new LinkedHashMap<>(0, 0.75f, true);
         this.cleanupQueue = taskRunner.newQueue();
-        this.cleanupTask = new Task(_UtilJvmKt.okHttpName + " Cache") { // from class: okhttp3.internal.cache.DiskLruCache$cleanupTask$1
-            @Override // okhttp3.internal.concurrent.Task
+        this.cleanupTask = new Task(_UtilJvmKt.okHttpName + " Cache") {
+            @Override
             public long runOnce() {
                 boolean z;
                 BufferedSink bufferedSink;
@@ -219,78 +212,122 @@ public final class DiskLruCache implements Closeable, Flushable, Lockable {
         this.initialized = true;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:87:0x00d1 A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:88:0x00d2  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private final void readJournal() throws IOException {
-        BufferedSource buffer = Okio.buffer(this.fileSystem.source(this.journalFile));
-        try {
-            BufferedSource bufferedSource = buffer;
-            String readUtf8LineStrict = bufferedSource.readUtf8LineStrict();
-            String readUtf8LineStrict2 = bufferedSource.readUtf8LineStrict();
-            String readUtf8LineStrict3 = bufferedSource.readUtf8LineStrict();
-            String readUtf8LineStrict4 = bufferedSource.readUtf8LineStrict();
-            String readUtf8LineStrict5 = bufferedSource.readUtf8LineStrict();
-            if (!Intrinsics.areEqual(MAGIC, readUtf8LineStrict) || !Intrinsics.areEqual(VERSION_1, readUtf8LineStrict2) || !Intrinsics.areEqual(String.valueOf(this.appVersion), readUtf8LineStrict3) || !Intrinsics.areEqual(String.valueOf(this.valueCount), readUtf8LineStrict4) || readUtf8LineStrict5.length() > 0) {
-                throw new IOException("unexpected journal header: [" + readUtf8LineStrict + ", " + readUtf8LineStrict2 + ", " + readUtf8LineStrict4 + ", " + readUtf8LineStrict5 + AbstractJsonLexerKt.END_LIST);
-            }
-            int i = 0;
-            while (true) {
-                try {
-                    readJournalLine(bufferedSource.readUtf8LineStrict());
-                    i++;
-                } catch (EOFException unused) {
-                    this.redundantOpCount = i - this.lruEntries.size();
-                    if (!bufferedSource.exhausted()) {
-                        rebuildJournal$okhttp();
-                    } else {
-                        BufferedSink bufferedSink = this.journalWriter;
-                        if (bufferedSink != null) {
-                            _UtilCommonKt.closeQuietly(bufferedSink);
-                        }
-                        this.journalWriter = newJournalWriter();
-                    }
-                    Unit unit = Unit.INSTANCE;
-                    if (buffer != null) {
-                        try {
-                            buffer.close();
-                        } catch (Throwable th) {
-                            th = th;
-                            if (th == null) {
-                            }
-                        }
-                    }
-                    th = null;
-                    if (th == null) {
-                        throw th;
-                    }
-                    return;
-                }
-            }
-        } catch (Throwable th2) {
-            th = th2;
-            if (buffer != null) {
-                try {
-                    buffer.close();
-                } catch (Throwable th3) {
-                    ExceptionsKt.addSuppressed(th, th3);
-                }
-            }
-        }
+    private final void readJournal() throws java.io.IOException {
+        /*
+            r10 = this;
+            java.lang.String r0 = ", "
+            java.lang.String r1 = "unexpected journal header: ["
+            okio.FileSystem r2 = r10.fileSystem
+            okio.Path r3 = r10.journalFile
+            okio.Source r2 = r2.source(r3)
+            okio.BufferedSource r2 = okio.Okio.buffer(r2)
+            java.io.Closeable r2 = (java.io.Closeable) r2
+            r3 = r2
+            okio.BufferedSource r3 = (okio.BufferedSource) r3     // Catch: java.lang.Throwable -> Lc4
+            java.lang.String r4 = r3.readUtf8LineStrict()     // Catch: java.lang.Throwable -> Lc4
+            java.lang.String r5 = r3.readUtf8LineStrict()     // Catch: java.lang.Throwable -> Lc4
+            java.lang.String r6 = r3.readUtf8LineStrict()     // Catch: java.lang.Throwable -> Lc4
+            java.lang.String r7 = r3.readUtf8LineStrict()     // Catch: java.lang.Throwable -> Lc4
+            java.lang.String r8 = r3.readUtf8LineStrict()     // Catch: java.lang.Throwable -> Lc4
+            java.lang.String r9 = okhttp3.internal.cache.DiskLruCache.MAGIC     // Catch: java.lang.Throwable -> Lc4
+            boolean r9 = kotlin.jvm.internal.Intrinsics.areEqual(r9, r4)     // Catch: java.lang.Throwable -> Lc4
+            if (r9 == 0) goto L93
+            java.lang.String r9 = okhttp3.internal.cache.DiskLruCache.VERSION_1     // Catch: java.lang.Throwable -> Lc4
+            boolean r9 = kotlin.jvm.internal.Intrinsics.areEqual(r9, r5)     // Catch: java.lang.Throwable -> Lc4
+            if (r9 == 0) goto L93
+            int r9 = r10.appVersion     // Catch: java.lang.Throwable -> Lc4
+            java.lang.String r9 = java.lang.String.valueOf(r9)     // Catch: java.lang.Throwable -> Lc4
+            boolean r6 = kotlin.jvm.internal.Intrinsics.areEqual(r9, r6)     // Catch: java.lang.Throwable -> Lc4
+            if (r6 == 0) goto L93
+            int r6 = r10.valueCount     // Catch: java.lang.Throwable -> Lc4
+            java.lang.String r6 = java.lang.String.valueOf(r6)     // Catch: java.lang.Throwable -> Lc4
+            boolean r6 = kotlin.jvm.internal.Intrinsics.areEqual(r6, r7)     // Catch: java.lang.Throwable -> Lc4
+            if (r6 == 0) goto L93
+            r6 = r8
+            java.lang.CharSequence r6 = (java.lang.CharSequence) r6     // Catch: java.lang.Throwable -> Lc4
+            int r6 = r6.length()     // Catch: java.lang.Throwable -> Lc4
+            if (r6 > 0) goto L93
+            r0 = 0
+        L5b:
+            java.lang.String r1 = r3.readUtf8LineStrict()     // Catch: java.io.EOFException -> L65 java.lang.Throwable -> Lc4
+            r10.readJournalLine(r1)     // Catch: java.io.EOFException -> L65 java.lang.Throwable -> Lc4
+            int r0 = r0 + 1
+            goto L5b
+        L65:
+            java.util.LinkedHashMap<java.lang.String, okhttp3.internal.cache.DiskLruCache$Entry> r1 = r10.lruEntries     // Catch: java.lang.Throwable -> Lc4
+            int r1 = r1.size()     // Catch: java.lang.Throwable -> Lc4
+            int r0 = r0 - r1
+            r10.redundantOpCount = r0     // Catch: java.lang.Throwable -> Lc4
+            boolean r0 = r3.exhausted()     // Catch: java.lang.Throwable -> Lc4
+            if (r0 != 0) goto L78
+            r10.rebuildJournal$okhttp()     // Catch: java.lang.Throwable -> Lc4
+            goto L87
+        L78:
+            okio.BufferedSink r0 = r10.journalWriter     // Catch: java.lang.Throwable -> Lc4
+            if (r0 == 0) goto L81
+            java.io.Closeable r0 = (java.io.Closeable) r0     // Catch: java.lang.Throwable -> Lc4
+            okhttp3.internal._UtilCommonKt.closeQuietly(r0)     // Catch: java.lang.Throwable -> Lc4
+        L81:
+            okio.BufferedSink r0 = r10.newJournalWriter()     // Catch: java.lang.Throwable -> Lc4
+            r10.journalWriter = r0     // Catch: java.lang.Throwable -> Lc4
+        L87:
+            kotlin.Unit r10 = kotlin.Unit.INSTANCE     // Catch: java.lang.Throwable -> Lc4
+            if (r2 == 0) goto L91
+            r2.close()     // Catch: java.lang.Throwable -> L8f
+            goto L91
+        L8f:
+            r10 = move-exception
+            goto Lcf
+        L91:
+            r10 = 0
+            goto Lcf
+        L93:
+            java.io.IOException r10 = new java.io.IOException     // Catch: java.lang.Throwable -> Lc4
+            java.lang.StringBuilder r3 = new java.lang.StringBuilder     // Catch: java.lang.Throwable -> Lc4
+            r3.<init>(r1)     // Catch: java.lang.Throwable -> Lc4
+            java.lang.StringBuilder r1 = r3.append(r4)     // Catch: java.lang.Throwable -> Lc4
+            java.lang.StringBuilder r1 = r1.append(r0)     // Catch: java.lang.Throwable -> Lc4
+            java.lang.StringBuilder r1 = r1.append(r5)     // Catch: java.lang.Throwable -> Lc4
+            java.lang.StringBuilder r1 = r1.append(r0)     // Catch: java.lang.Throwable -> Lc4
+            java.lang.StringBuilder r1 = r1.append(r7)     // Catch: java.lang.Throwable -> Lc4
+            java.lang.StringBuilder r0 = r1.append(r0)     // Catch: java.lang.Throwable -> Lc4
+            java.lang.StringBuilder r0 = r0.append(r8)     // Catch: java.lang.Throwable -> Lc4
+            r1 = 93
+            java.lang.StringBuilder r0 = r0.append(r1)     // Catch: java.lang.Throwable -> Lc4
+            java.lang.String r0 = r0.toString()     // Catch: java.lang.Throwable -> Lc4
+            r10.<init>(r0)     // Catch: java.lang.Throwable -> Lc4
+            throw r10     // Catch: java.lang.Throwable -> Lc4
+        Lc4:
+            r10 = move-exception
+            if (r2 == 0) goto Lcf
+            r2.close()     // Catch: java.lang.Throwable -> Lcb
+            goto Lcf
+        Lcb:
+            r0 = move-exception
+            kotlin.ExceptionsKt.addSuppressed(r10, r0)
+        Lcf:
+            if (r10 != 0) goto Ld2
+            return
+        Ld2:
+            throw r10
+        */
+        throw new UnsupportedOperationException("Method not decompiled: okhttp3.internal.cache.DiskLruCache.readJournal():void");
     }
 
     private final BufferedSink newJournalWriter() throws FileNotFoundException {
-        return Okio.buffer(new FaultHidingSink(this.fileSystem.appendingSink(this.journalFile), new Function1() { // from class: okhttp3.internal.cache.DiskLruCache$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        return Okio.buffer(new FaultHidingSink(this.fileSystem.appendingSink(this.journalFile), new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return DiskLruCache.newJournalWriter$lambda$0(DiskLruCache.this, (IOException) obj);
             }
         }));
     }
 
-    public static final Unit newJournalWriter$lambda$0(DiskLruCache diskLruCache, IOException it) {
+    static final Unit newJournalWriter$lambda$0(DiskLruCache diskLruCache, IOException it) {
         Intrinsics.checkNotNullParameter(it, "it");
         DiskLruCache diskLruCache2 = diskLruCache;
         if (!_UtilJvmKt.assertionsEnabled || Thread.holdsLock(diskLruCache2)) {
@@ -461,7 +498,7 @@ public final class DiskLruCache implements Closeable, Flushable, Lockable {
         return snapshot$okhttp;
     }
 
-    public static /* synthetic */ Editor edit$default(DiskLruCache diskLruCache, String str, long j, int i, Object obj) throws IOException {
+    public static Editor edit$default(DiskLruCache diskLruCache, String str, long j, int i, Object obj) throws IOException {
         if ((i & 2) != 0) {
             j = ANY_SEQUENCE_NUMBER;
         }
@@ -647,7 +684,7 @@ public final class DiskLruCache implements Closeable, Flushable, Lockable {
         }
     }
 
-    @Override // java.io.Flushable
+    @Override
     public synchronized void flush() throws IOException {
         if (this.initialized) {
             checkNotClosed();
@@ -662,7 +699,7 @@ public final class DiskLruCache implements Closeable, Flushable, Lockable {
         return this.closed;
     }
 
-    @Override // java.io.Closeable, java.lang.AutoCloseable
+    @Override
     public synchronized void close() throws IOException {
         Entry[] entryArr;
         Editor currentEditor$okhttp;
@@ -736,17 +773,14 @@ public final class DiskLruCache implements Closeable, Flushable, Lockable {
         return new DiskLruCache$snapshots$1(this);
     }
 
-    /* compiled from: DiskLruCache.kt */
     @Metadata(d1 = {"\u0000B\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\t\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0016\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0000\b\u0086\u0004\u0018\u00002\u00020\u0001B/\b\u0000\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\f\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\b0\u0007\u0012\u0006\u0010\t\u001a\u00020\n¢\u0006\u0004\b\u000b\u0010\fJ\u0006\u0010\u0002\u001a\u00020\u0003J\f\u0010\r\u001a\b\u0018\u00010\u000eR\u00020\u000fJ\u000e\u0010\u0010\u001a\u00020\b2\u0006\u0010\u0011\u001a\u00020\u0012J\u000e\u0010\u0013\u001a\u00020\u00052\u0006\u0010\u0011\u001a\u00020\u0012J\b\u0010\u0014\u001a\u00020\u0015H\u0016R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\b0\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\nX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0016"}, d2 = {"Lokhttp3/internal/cache/DiskLruCache$Snapshot;", "Ljava/io/Closeable;", "key", "", "sequenceNumber", "", "sources", "", "Lokio/Source;", "lengths", "", "<init>", "(Lokhttp3/internal/cache/DiskLruCache;Ljava/lang/String;JLjava/util/List;[J)V", "edit", "Lokhttp3/internal/cache/DiskLruCache$Editor;", "Lokhttp3/internal/cache/DiskLruCache;", "getSource", FirebaseAnalytics.Param.INDEX, "", "getLength", "close", "", "okhttp"}, k = 1, mv = {2, 2, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public final class Snapshot implements Closeable {
         private final String key;
         private final long[] lengths;
         private final long sequenceNumber;
         private final List<Source> sources;
-        final /* synthetic */ DiskLruCache this$0;
+        final DiskLruCache this$0;
 
-        /* JADX WARN: Multi-variable type inference failed */
         public Snapshot(DiskLruCache diskLruCache, String key, long j, List<? extends Source> sources, long[] lengths) {
             Intrinsics.checkNotNullParameter(key, "key");
             Intrinsics.checkNotNullParameter(sources, "sources");
@@ -774,7 +808,7 @@ public final class DiskLruCache implements Closeable, Flushable, Lockable {
             return this.lengths[i];
         }
 
-        @Override // java.io.Closeable, java.lang.AutoCloseable
+        @Override
         public void close() {
             for (Source source : this.sources) {
                 _UtilCommonKt.closeQuietly(source);
@@ -782,13 +816,11 @@ public final class DiskLruCache implements Closeable, Flushable, Lockable {
         }
     }
 
-    /* compiled from: DiskLruCache.kt */
     @Metadata(d1 = {"\u0000@\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u0018\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0086\u0004\u0018\u00002\u00020\u0001B\u0015\b\u0000\u0012\n\u0010\u0002\u001a\u00060\u0003R\u00020\u0004¢\u0006\u0004\b\u0005\u0010\u0006J\r\u0010\u000f\u001a\u00020\u0010H\u0000¢\u0006\u0002\b\u0011J\u0010\u0010\u0012\u001a\u0004\u0018\u00010\u00132\u0006\u0010\u0014\u001a\u00020\u0015J\u000e\u0010\u0016\u001a\u00020\u00172\u0006\u0010\u0014\u001a\u00020\u0015J\u0006\u0010\u0018\u001a\u00020\u0010J\u0006\u0010\u0019\u001a\u00020\u0010R\u0018\u0010\u0002\u001a\u00060\u0003R\u00020\u0004X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0016\u0010\t\u001a\u0004\u0018\u00010\nX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u000e\u0010\r\u001a\u00020\u000eX\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\u001a"}, d2 = {"Lokhttp3/internal/cache/DiskLruCache$Editor;", "", "entry", "Lokhttp3/internal/cache/DiskLruCache$Entry;", "Lokhttp3/internal/cache/DiskLruCache;", "<init>", "(Lokhttp3/internal/cache/DiskLruCache;Lokhttp3/internal/cache/DiskLruCache$Entry;)V", "getEntry$okhttp", "()Lokhttp3/internal/cache/DiskLruCache$Entry;", "written", "", "getWritten$okhttp", "()[Z", "done", "", "detach", "", "detach$okhttp", "newSource", "Lokio/Source;", FirebaseAnalytics.Param.INDEX, "", "newSink", "Lokio/Sink;", "commit", "abort", "okhttp"}, k = 1, mv = {2, 2, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public final class Editor {
         private boolean done;
         private final Entry entry;
-        final /* synthetic */ DiskLruCache this$0;
+        final DiskLruCache this$0;
         private final boolean[] written;
 
         public Editor(DiskLruCache diskLruCache, Entry entry) {
@@ -849,8 +881,8 @@ public final class DiskLruCache implements Closeable, Flushable, Lockable {
                     zArr[i] = true;
                 }
                 try {
-                    return new FaultHidingSink(diskLruCache.getFileSystem$okhttp().sink(this.entry.getDirtyFiles$okhttp().get(i)), new Function1() { // from class: okhttp3.internal.cache.DiskLruCache$Editor$$ExternalSyntheticLambda0
-                        @Override // kotlin.jvm.functions.Function1
+                    return new FaultHidingSink(diskLruCache.getFileSystem$okhttp().sink(this.entry.getDirtyFiles$okhttp().get(i)), new Function1() {
+                        @Override
                         public final Object invoke(Object obj) {
                             Unit newSink$lambda$0$0;
                             newSink$lambda$0$0 = DiskLruCache.Editor.newSink$lambda$0$0(DiskLruCache.this, this, (IOException) obj);
@@ -901,9 +933,7 @@ public final class DiskLruCache implements Closeable, Flushable, Lockable {
         }
     }
 
-    /* compiled from: DiskLruCache.kt */
     @Metadata(d1 = {"\u0000v\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0005\n\u0002\u0010\u0016\n\u0002\b\u0003\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u000b\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\b\n\u0002\b\u0005\n\u0002\u0010\t\n\u0002\b\u0005\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010 \n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0001\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0080\u0004\u0018\u00002\u00020\u0001B\u0011\b\u0000\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u001b\u0010/\u001a\u0002002\f\u00101\u001a\b\u0012\u0004\u0012\u00020\u000302H\u0000¢\u0006\u0002\b3J\u0015\u00104\u001a\u0002002\u0006\u00105\u001a\u000206H\u0000¢\u0006\u0002\b7J\u0016\u00108\u001a\u0002092\f\u00101\u001a\b\u0012\u0004\u0012\u00020\u000302H\u0002J\u0013\u0010:\u001a\b\u0018\u00010;R\u00020\u001eH\u0000¢\u0006\u0002\b<J\u0010\u0010=\u001a\u00020>2\u0006\u0010?\u001a\u00020$H\u0002R\u0014\u0010\u0002\u001a\u00020\u0003X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007R\u0014\u0010\b\u001a\u00020\tX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u001a\u0010\f\u001a\b\u0012\u0004\u0012\u00020\u000e0\rX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010R\u001a\u0010\u0011\u001a\b\u0012\u0004\u0012\u00020\u000e0\rX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0012\u0010\u0010R\u001a\u0010\u0013\u001a\u00020\u0014X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0015\u0010\u0016\"\u0004\b\u0017\u0010\u0018R\u001a\u0010\u0019\u001a\u00020\u0014X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u001a\u0010\u0016\"\u0004\b\u001b\u0010\u0018R \u0010\u001c\u001a\b\u0018\u00010\u001dR\u00020\u001eX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u001f\u0010 \"\u0004\b!\u0010\"R\u001a\u0010#\u001a\u00020$X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b%\u0010&\"\u0004\b'\u0010(R\u001a\u0010)\u001a\u00020*X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b+\u0010,\"\u0004\b-\u0010.¨\u0006@"}, d2 = {"Lokhttp3/internal/cache/DiskLruCache$Entry;", "", "key", "", "<init>", "(Lokhttp3/internal/cache/DiskLruCache;Ljava/lang/String;)V", "getKey$okhttp", "()Ljava/lang/String;", "lengths", "", "getLengths$okhttp", "()[J", "cleanFiles", "", "Lokio/Path;", "getCleanFiles$okhttp", "()Ljava/util/List;", "dirtyFiles", "getDirtyFiles$okhttp", "readable", "", "getReadable$okhttp", "()Z", "setReadable$okhttp", "(Z)V", "zombie", "getZombie$okhttp", "setZombie$okhttp", "currentEditor", "Lokhttp3/internal/cache/DiskLruCache$Editor;", "Lokhttp3/internal/cache/DiskLruCache;", "getCurrentEditor$okhttp", "()Lokhttp3/internal/cache/DiskLruCache$Editor;", "setCurrentEditor$okhttp", "(Lokhttp3/internal/cache/DiskLruCache$Editor;)V", "lockingSourceCount", "", "getLockingSourceCount$okhttp", "()I", "setLockingSourceCount$okhttp", "(I)V", "sequenceNumber", "", "getSequenceNumber$okhttp", "()J", "setSequenceNumber$okhttp", "(J)V", "setLengths", "", "strings", "", "setLengths$okhttp", "writeLengths", "writer", "Lokio/BufferedSink;", "writeLengths$okhttp", "invalidLengths", "", "snapshot", "Lokhttp3/internal/cache/DiskLruCache$Snapshot;", "snapshot$okhttp", "newSource", "Lokio/Source;", FirebaseAnalytics.Param.INDEX, "okhttp"}, k = 1, mv = {2, 2, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public final class Entry {
         private final List<Path> cleanFiles;
         private Editor currentEditor;
@@ -913,7 +943,7 @@ public final class DiskLruCache implements Closeable, Flushable, Lockable {
         private int lockingSourceCount;
         private boolean readable;
         private long sequenceNumber;
-        final /* synthetic */ DiskLruCache this$0;
+        final DiskLruCache this$0;
         private boolean zombie;
 
         public Entry(DiskLruCache diskLruCache, String key) {
@@ -1063,10 +1093,10 @@ public final class DiskLruCache implements Closeable, Flushable, Lockable {
             }
             this.lockingSourceCount++;
             final DiskLruCache diskLruCache = this.this$0;
-            return new ForwardingSource(source) { // from class: okhttp3.internal.cache.DiskLruCache$Entry$newSource$1
+            return new ForwardingSource(source) {
                 private boolean closed;
 
-                @Override // okio.ForwardingSource, okio.Source, java.io.Closeable, java.lang.AutoCloseable
+                @Override
                 public void close() {
                     super.close();
                     if (this.closed) {
@@ -1087,11 +1117,9 @@ public final class DiskLruCache implements Closeable, Flushable, Lockable {
         }
     }
 
-    /* compiled from: DiskLruCache.kt */
     @Metadata(d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0005\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u0010\u0010\u0004\u001a\u00020\u00058\u0006X\u0087D¢\u0006\u0002\n\u0000R\u0010\u0010\u0006\u001a\u00020\u00058\u0006X\u0087D¢\u0006\u0002\n\u0000R\u0010\u0010\u0007\u001a\u00020\u00058\u0006X\u0087D¢\u0006\u0002\n\u0000R\u0010\u0010\b\u001a\u00020\u00058\u0006X\u0087D¢\u0006\u0002\n\u0000R\u0010\u0010\t\u001a\u00020\u00058\u0006X\u0087D¢\u0006\u0002\n\u0000R\u0010\u0010\n\u001a\u00020\u000b8\u0006X\u0087D¢\u0006\u0002\n\u0000R\u0010\u0010\f\u001a\u00020\r8\u0006X\u0087\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u000e\u001a\u00020\u00058\u0006X\u0087D¢\u0006\u0002\n\u0000R\u0010\u0010\u000f\u001a\u00020\u00058\u0006X\u0087D¢\u0006\u0002\n\u0000R\u0010\u0010\u0010\u001a\u00020\u00058\u0006X\u0087D¢\u0006\u0002\n\u0000R\u0010\u0010\u0011\u001a\u00020\u00058\u0006X\u0087D¢\u0006\u0002\n\u0000¨\u0006\u0012"}, d2 = {"Lokhttp3/internal/cache/DiskLruCache$Companion;", "", "<init>", "()V", "JOURNAL_FILE", "", "JOURNAL_FILE_TEMP", "JOURNAL_FILE_BACKUP", "MAGIC", "VERSION_1", "ANY_SEQUENCE_NUMBER", "", "LEGAL_KEY_PATTERN", "Lkotlin/text/Regex;", "CLEAN", "DIRTY", "REMOVE", "READ", "okhttp"}, k = 1, mv = {2, 2, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

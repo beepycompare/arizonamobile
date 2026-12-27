@@ -28,7 +28,6 @@ import java.util.ArrayList;
 import java.util.Deque;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
-/* loaded from: classes3.dex */
 public final class MetadataRetrieverInternal implements AutoCloseable {
     private final Clock clock;
     private final MediaItem mediaItem;
@@ -53,13 +52,13 @@ public final class MetadataRetrieverInternal implements AutoCloseable {
             startPreparation();
             final SettableFuture create = SettableFuture.create();
             this.allFutures.add(create);
-            Futures.addCallback((ListenableFuture) Preconditions.checkNotNull(this.preparationFuture), new FutureCallback<InternalResult>() { // from class: androidx.media3.exoplayer.MetadataRetrieverInternal.1
-                @Override // com.google.common.util.concurrent.FutureCallback
+            Futures.addCallback((ListenableFuture) Preconditions.checkNotNull(this.preparationFuture), new FutureCallback<InternalResult>() {
+                @Override
                 public void onSuccess(InternalResult internalResult) {
                     create.set(internalResult.trackGroups);
                 }
 
-                @Override // com.google.common.util.concurrent.FutureCallback
+                @Override
                 public void onFailure(Throwable th) {
                     create.setException(th);
                 }
@@ -76,13 +75,13 @@ public final class MetadataRetrieverInternal implements AutoCloseable {
             startPreparation();
             final SettableFuture create = SettableFuture.create();
             this.allFutures.add(create);
-            Futures.addCallback((ListenableFuture) Preconditions.checkNotNull(this.preparationFuture), new FutureCallback<InternalResult>() { // from class: androidx.media3.exoplayer.MetadataRetrieverInternal.2
-                @Override // com.google.common.util.concurrent.FutureCallback
+            Futures.addCallback((ListenableFuture) Preconditions.checkNotNull(this.preparationFuture), new FutureCallback<InternalResult>() {
+                @Override
                 public void onSuccess(InternalResult internalResult) {
                     create.set(internalResult.timeline);
                 }
 
-                @Override // com.google.common.util.concurrent.FutureCallback
+                @Override
                 public void onFailure(Throwable th) {
                     create.setException(th);
                 }
@@ -99,8 +98,8 @@ public final class MetadataRetrieverInternal implements AutoCloseable {
             ListenableFuture<Timeline> retrieveTimeline = retrieveTimeline();
             final SettableFuture create = SettableFuture.create();
             this.allFutures.add(create);
-            Futures.addCallback(retrieveTimeline, new FutureCallback<Timeline>() { // from class: androidx.media3.exoplayer.MetadataRetrieverInternal.3
-                @Override // com.google.common.util.concurrent.FutureCallback
+            Futures.addCallback(retrieveTimeline, new FutureCallback<Timeline>() {
+                @Override
                 public void onSuccess(Timeline timeline) {
                     boolean isEmpty = timeline.isEmpty();
                     SettableFuture settableFuture = create;
@@ -111,7 +110,7 @@ public final class MetadataRetrieverInternal implements AutoCloseable {
                     }
                 }
 
-                @Override // com.google.common.util.concurrent.FutureCallback
+                @Override
                 public void onFailure(Throwable th) {
                     create.setException(th);
                 }
@@ -120,15 +119,15 @@ public final class MetadataRetrieverInternal implements AutoCloseable {
         }
     }
 
-    @Override // java.lang.AutoCloseable
+    @Override
     public void close() {
         synchronized (this.lock) {
             if (this.released) {
                 return;
             }
             this.released = true;
-            Futures.whenAllComplete(this.allFutures).run(new Runnable() { // from class: androidx.media3.exoplayer.MetadataRetrieverInternal$$ExternalSyntheticLambda0
-                @Override // java.lang.Runnable
+            Futures.whenAllComplete(this.allFutures).run(new Runnable() {
+                @Override
                 public final void run() {
                     MetadataRetrieverInternal.this.m8871xe88b021d();
                 }
@@ -136,9 +135,7 @@ public final class MetadataRetrieverInternal implements AutoCloseable {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$close$0$androidx-media3-exoplayer-MetadataRetrieverInternal  reason: not valid java name */
-    public /* synthetic */ void m8871xe88b021d() {
+    void m8871xe88b021d() {
         synchronized (this.lock) {
             RetrievalTask retrievalTask = this.retrievalTask;
             if (retrievalTask != null) {
@@ -150,13 +147,13 @@ public final class MetadataRetrieverInternal implements AutoCloseable {
     private void startPreparation() {
         if (this.preparationFuture == null) {
             this.preparationFuture = SettableFuture.create();
-            RetrievalTask retrievalTask = new RetrievalTask(this.mediaSourceFactory, this.mediaItem, this.clock, new RetrievalTask.OnPreparedListener() { // from class: androidx.media3.exoplayer.MetadataRetrieverInternal$$ExternalSyntheticLambda1
-                @Override // androidx.media3.exoplayer.MetadataRetrieverInternal.RetrievalTask.OnPreparedListener
+            RetrievalTask retrievalTask = new RetrievalTask(this.mediaSourceFactory, this.mediaItem, this.clock, new RetrievalTask.OnPreparedListener() {
+                @Override
                 public final void onPrepared(TrackGroupArray trackGroupArray, Timeline timeline) {
                     MetadataRetrieverInternal.this.m8872x26d3b195(trackGroupArray, timeline);
                 }
-            }, new RetrievalTask.OnFailureListener() { // from class: androidx.media3.exoplayer.MetadataRetrieverInternal$$ExternalSyntheticLambda2
-                @Override // androidx.media3.exoplayer.MetadataRetrieverInternal.RetrievalTask.OnFailureListener
+            }, new RetrievalTask.OnFailureListener() {
+                @Override
                 public final void onFailure(Exception exc) {
                     MetadataRetrieverInternal.this.m8873xb40e6316(exc);
                 }
@@ -166,25 +163,19 @@ public final class MetadataRetrieverInternal implements AutoCloseable {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$startPreparation$1$androidx-media3-exoplayer-MetadataRetrieverInternal  reason: not valid java name */
-    public /* synthetic */ void m8872x26d3b195(TrackGroupArray trackGroupArray, Timeline timeline) {
+    void m8872x26d3b195(TrackGroupArray trackGroupArray, Timeline timeline) {
         synchronized (this.lock) {
             ((SettableFuture) Preconditions.checkNotNull(this.preparationFuture)).set(new InternalResult(trackGroupArray, timeline));
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$startPreparation$2$androidx-media3-exoplayer-MetadataRetrieverInternal  reason: not valid java name */
-    public /* synthetic */ void m8873xb40e6316(Exception exc) {
+    void m8873xb40e6316(Exception exc) {
         synchronized (this.lock) {
             ((SettableFuture) Preconditions.checkNotNull(this.preparationFuture)).setException(exc);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class InternalResult {
+    private static final class InternalResult {
         public final Timeline timeline;
         public final TrackGroupArray trackGroups;
 
@@ -194,7 +185,6 @@ public final class MetadataRetrieverInternal implements AutoCloseable {
         }
     }
 
-    /* loaded from: classes3.dex */
     public static final class RetrievalTask {
         private static final int MESSAGE_CHECK_FOR_FAILURE = 2;
         private static final int MESSAGE_CONTINUE_LOADING = 3;
@@ -208,12 +198,10 @@ public final class MetadataRetrieverInternal implements AutoCloseable {
         private final OnPreparedListener onPreparedListener;
         private boolean sentReleaseMessage;
 
-        /* loaded from: classes3.dex */
         public interface OnFailureListener {
             void onFailure(Exception exc);
         }
 
-        /* loaded from: classes3.dex */
         public interface OnPreparedListener {
             void onPrepared(TrackGroupArray trackGroupArray, Timeline timeline);
         }
@@ -241,9 +229,7 @@ public final class MetadataRetrieverInternal implements AutoCloseable {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
-        /* loaded from: classes3.dex */
-        public final class MediaSourceHandlerCallback implements Handler.Callback {
+        private final class MediaSourceHandlerCallback implements Handler.Callback {
             private static final int ERROR_POLL_INTERVAL_MS = 100;
             private MediaPeriod mediaPeriod;
             private MediaSource mediaSource;
@@ -254,7 +240,7 @@ public final class MetadataRetrieverInternal implements AutoCloseable {
             public MediaSourceHandlerCallback() {
             }
 
-            @Override // android.os.Handler.Callback
+            @Override
             public boolean handleMessage(Message message) {
                 if (this.released) {
                     return true;
@@ -306,9 +292,7 @@ public final class MetadataRetrieverInternal implements AutoCloseable {
                 }
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
-            /* loaded from: classes3.dex */
-            public final class MediaSourceCaller implements MediaSource.MediaSourceCaller {
+            private final class MediaSourceCaller implements MediaSource.MediaSourceCaller {
                 private boolean mediaPeriodCreated;
                 private final MediaPeriodCallback mediaPeriodCallback = new MediaPeriodCallback();
                 private final Allocator allocator = new DefaultAllocator(true, 65536);
@@ -316,7 +300,7 @@ public final class MetadataRetrieverInternal implements AutoCloseable {
                 public MediaSourceCaller() {
                 }
 
-                @Override // androidx.media3.exoplayer.source.MediaSource.MediaSourceCaller
+                @Override
                 public void onSourceInfoRefreshed(MediaSource mediaSource, Timeline timeline) {
                     MediaSourceHandlerCallback.this.timeline = timeline;
                     if (this.mediaPeriodCreated) {
@@ -327,18 +311,17 @@ public final class MetadataRetrieverInternal implements AutoCloseable {
                     MediaSourceHandlerCallback.this.mediaPeriod.prepare(this.mediaPeriodCallback, 0L);
                 }
 
-                /* loaded from: classes3.dex */
                 private final class MediaPeriodCallback implements MediaPeriod.Callback {
                     private MediaPeriodCallback() {
                     }
 
-                    @Override // androidx.media3.exoplayer.source.MediaPeriod.Callback
+                    @Override
                     public void onPrepared(MediaPeriod mediaPeriod) {
                         RetrievalTask.this.onPreparedListener.onPrepared(mediaPeriod.getTrackGroups(), (Timeline) Preconditions.checkNotNull(MediaSourceHandlerCallback.this.timeline));
                         RetrievalTask.this.release();
                     }
 
-                    @Override // androidx.media3.exoplayer.source.SequenceableLoader.Callback
+                    @Override
                     public void onContinueLoadingRequested(MediaPeriod mediaPeriod) {
                         RetrievalTask.this.mediaSourceHandler.obtainMessage(3).sendToTarget();
                     }
@@ -347,7 +330,6 @@ public final class MetadataRetrieverInternal implements AutoCloseable {
         }
     }
 
-    /* loaded from: classes3.dex */
     public static final class SharedWorkerThread {
         public static final AtomicInteger MAX_PARALLEL_RETRIEVALS = new AtomicInteger(5);
         private HandlerThread mediaSourceThread;

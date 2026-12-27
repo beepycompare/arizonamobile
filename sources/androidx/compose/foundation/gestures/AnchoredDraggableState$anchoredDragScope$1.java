@@ -2,17 +2,14 @@ package androidx.compose.foundation.gestures;
 
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: AnchoredDraggable.kt */
 @Metadata(d1 = {"\u0000%\n\u0000\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0010\u0007\n\u0002\b\u0005\n\u0002\u0010\u0002\n\u0002\b\u0004\n\u0002\u0010\u000b\n\u0002\b\u0002*\u0001\u0000\b\n\u0018\u00002\u00020\u0001J\u0018\u0010\u0011\u001a\u00020\u00122\u0006\u0010\u0013\u001a\u00020\f2\u0006\u0010\u0014\u001a\u00020\fH\u0016J\u000e\u0010\u0015\u001a\u00020\u00122\u0006\u0010\u0016\u001a\u00020\u0017J\u000e\u0010\u0018\u001a\u00020\u00122\u0006\u0010\u0016\u001a\u00020\u0017R\u001e\u0010\u0002\u001a\u0004\u0018\u00018\u0000X\u0086\u000e¢\u0006\u0010\n\u0002\u0010\u0007\u001a\u0004\b\u0003\u0010\u0004\"\u0004\b\u0005\u0010\u0006R\u001e\u0010\b\u001a\u0004\u0018\u00018\u0000X\u0086\u000e¢\u0006\u0010\n\u0002\u0010\u0007\u001a\u0004\b\t\u0010\u0004\"\u0004\b\n\u0010\u0006R\u001a\u0010\u000b\u001a\u00020\fX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\r\u0010\u000e\"\u0004\b\u000f\u0010\u0010¨\u0006\u0019"}, d2 = {"androidx/compose/foundation/gestures/AnchoredDraggableState$anchoredDragScope$1", "Landroidx/compose/foundation/gestures/AnchoredDragScope;", "leftBound", "getLeftBound", "()Ljava/lang/Object;", "setLeftBound", "(Ljava/lang/Object;)V", "Ljava/lang/Object;", "rightBound", "getRightBound", "setRightBound", "distance", "", "getDistance", "()F", "setDistance", "(F)V", "dragTo", "", "newOffset", "lastKnownVelocity", "updateIfNeeded", "isMovingForward", "", "updateBounds", "foundation"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class AnchoredDraggableState$anchoredDragScope$1 implements AnchoredDragScope {
     private float distance = Float.NaN;
     private T leftBound;
     private T rightBound;
-    final /* synthetic */ AnchoredDraggableState<T> this$0;
+    final AnchoredDraggableState<T> this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public AnchoredDraggableState$anchoredDragScope$1(AnchoredDraggableState<T> anchoredDraggableState) {
+    AnchoredDraggableState$anchoredDragScope$1(AnchoredDraggableState<T> anchoredDraggableState) {
         this.this$0 = anchoredDraggableState;
     }
 
@@ -40,7 +37,7 @@ public final class AnchoredDraggableState$anchoredDragScope$1 implements Anchore
         this.distance = f;
     }
 
-    @Override // androidx.compose.foundation.gestures.AnchoredDragScope
+    @Override
     public void dragTo(float f, float f2) {
         float offset = this.this$0.getOffset();
         this.this$0.setOffset(f);
@@ -64,9 +61,6 @@ public final class AnchoredDraggableState$anchoredDragScope$1 implements Anchore
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r4v12, types: [T, java.lang.Object] */
-    /* JADX WARN: Type inference failed for: r4v14, types: [T, java.lang.Object] */
     public final void updateBounds(boolean z) {
         int i = (this.this$0.getOffset() > this.this$0.getAnchors().positionOf(this.this$0.getCurrentValue()) ? 1 : (this.this$0.getOffset() == this.this$0.getAnchors().positionOf(this.this$0.getCurrentValue()) ? 0 : -1));
         AnchoredDraggableState<T> anchoredDraggableState = this.this$0;

@@ -1,24 +1,22 @@
 package com.androidplot.ui;
-/* loaded from: classes3.dex */
 public class SizeMetric extends LayoutMetric<SizeMode> {
-    /* JADX WARN: Type inference failed for: r0v1, types: [java.lang.Enum, com.androidplot.ui.SizeMode] */
-    @Override // com.androidplot.ui.LayoutMetric
-    public /* bridge */ /* synthetic */ SizeMode getLayoutType() {
+    @Override
+    public SizeMode getLayoutType() {
         return super.getLayoutType();
     }
 
-    @Override // com.androidplot.ui.LayoutMetric
-    public /* bridge */ /* synthetic */ float getValue() {
+    @Override
+    public float getValue() {
         return super.getValue();
     }
 
-    @Override // com.androidplot.ui.LayoutMetric
-    public /* bridge */ /* synthetic */ void set(float f, SizeMode sizeMode) {
+    @Override
+    public void set(float f, SizeMode sizeMode) {
         super.set(f, sizeMode);
     }
 
-    @Override // com.androidplot.ui.LayoutMetric
-    public /* bridge */ /* synthetic */ void setValue(float f) {
+    @Override
+    public void setValue(float f) {
         super.setValue(f);
     }
 
@@ -26,11 +24,8 @@ public class SizeMetric extends LayoutMetric<SizeMode> {
         super(f, sizeMode);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: com.androidplot.ui.SizeMetric$1  reason: invalid class name */
-    /* loaded from: classes3.dex */
-    public static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$androidplot$ui$SizeMode;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$androidplot$ui$SizeMode;
 
         static {
             int[] iArr = new int[SizeMode.values().length];
@@ -50,8 +45,7 @@ public class SizeMetric extends LayoutMetric<SizeMode> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.androidplot.ui.LayoutMetric
+    @Override
     public void validatePair(float f, SizeMode sizeMode) {
         if (AnonymousClass1.$SwitchMap$com$androidplot$ui$SizeMode[sizeMode.ordinal()] != 1) {
             return;
@@ -61,7 +55,7 @@ public class SizeMetric extends LayoutMetric<SizeMode> {
         }
     }
 
-    @Override // com.androidplot.ui.LayoutMetric
+    @Override
     public float getPixelValue(float f) {
         int i = AnonymousClass1.$SwitchMap$com$androidplot$ui$SizeMode[((SizeMode) getLayoutType()).ordinal()];
         if (i != 1) {
@@ -76,7 +70,7 @@ public class SizeMetric extends LayoutMetric<SizeMode> {
         return getValue() * f;
     }
 
-    @Override // com.androidplot.ui.LayoutMetric
+    @Override
     public void setLayoutType(SizeMode sizeMode) {
         super.setLayoutType((SizeMetric) sizeMode);
     }

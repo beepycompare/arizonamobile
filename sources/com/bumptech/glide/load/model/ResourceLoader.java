@@ -8,13 +8,12 @@ import android.util.Log;
 import com.bumptech.glide.load.Options;
 import com.bumptech.glide.load.model.ModelLoader;
 import java.io.InputStream;
-/* loaded from: classes4.dex */
 public class ResourceLoader<Data> implements ModelLoader<Integer, Data> {
     private static final String TAG = "ResourceLoader";
     private final Resources resources;
     private final ModelLoader<Uri, Data> uriLoader;
 
-    @Override // com.bumptech.glide.load.model.ModelLoader
+    @Override
     public boolean handles(Integer num) {
         return true;
     }
@@ -24,7 +23,7 @@ public class ResourceLoader<Data> implements ModelLoader<Integer, Data> {
         this.uriLoader = modelLoader;
     }
 
-    @Override // com.bumptech.glide.load.model.ModelLoader
+    @Override
     public ModelLoader.LoadData<Data> buildLoadData(Integer num, int i, int i2, Options options) {
         Uri resourceUri = getResourceUri(num);
         if (resourceUri == null) {
@@ -45,11 +44,10 @@ public class ResourceLoader<Data> implements ModelLoader<Integer, Data> {
         }
     }
 
-    /* loaded from: classes4.dex */
     public static class StreamFactory implements ModelLoaderFactory<Integer, InputStream> {
         private final Resources resources;
 
-        @Override // com.bumptech.glide.load.model.ModelLoaderFactory
+        @Override
         public void teardown() {
         }
 
@@ -57,18 +55,17 @@ public class ResourceLoader<Data> implements ModelLoader<Integer, Data> {
             this.resources = resources;
         }
 
-        @Override // com.bumptech.glide.load.model.ModelLoaderFactory
+        @Override
         public ModelLoader<Integer, InputStream> build(MultiModelLoaderFactory multiModelLoaderFactory) {
             return new ResourceLoader(this.resources, multiModelLoaderFactory.build(Uri.class, InputStream.class));
         }
     }
 
     @Deprecated
-    /* loaded from: classes4.dex */
     public static class FileDescriptorFactory implements ModelLoaderFactory<Integer, ParcelFileDescriptor> {
         private final Resources resources;
 
-        @Override // com.bumptech.glide.load.model.ModelLoaderFactory
+        @Override
         public void teardown() {
         }
 
@@ -76,17 +73,16 @@ public class ResourceLoader<Data> implements ModelLoader<Integer, Data> {
             this.resources = resources;
         }
 
-        @Override // com.bumptech.glide.load.model.ModelLoaderFactory
+        @Override
         public ModelLoader<Integer, ParcelFileDescriptor> build(MultiModelLoaderFactory multiModelLoaderFactory) {
             return new ResourceLoader(this.resources, multiModelLoaderFactory.build(Uri.class, ParcelFileDescriptor.class));
         }
     }
 
-    /* loaded from: classes4.dex */
     public static final class AssetFileDescriptorFactory implements ModelLoaderFactory<Integer, AssetFileDescriptor> {
         private final Resources resources;
 
-        @Override // com.bumptech.glide.load.model.ModelLoaderFactory
+        @Override
         public void teardown() {
         }
 
@@ -94,17 +90,16 @@ public class ResourceLoader<Data> implements ModelLoader<Integer, Data> {
             this.resources = resources;
         }
 
-        @Override // com.bumptech.glide.load.model.ModelLoaderFactory
+        @Override
         public ModelLoader<Integer, AssetFileDescriptor> build(MultiModelLoaderFactory multiModelLoaderFactory) {
             return new ResourceLoader(this.resources, multiModelLoaderFactory.build(Uri.class, AssetFileDescriptor.class));
         }
     }
 
-    /* loaded from: classes4.dex */
     public static class UriFactory implements ModelLoaderFactory<Integer, Uri> {
         private final Resources resources;
 
-        @Override // com.bumptech.glide.load.model.ModelLoaderFactory
+        @Override
         public void teardown() {
         }
 
@@ -112,7 +107,7 @@ public class ResourceLoader<Data> implements ModelLoader<Integer, Data> {
             this.resources = resources;
         }
 
-        @Override // com.bumptech.glide.load.model.ModelLoaderFactory
+        @Override
         public ModelLoader<Integer, Uri> build(MultiModelLoaderFactory multiModelLoaderFactory) {
             return new ResourceLoader(this.resources, UnitModelLoader.getInstance());
         }

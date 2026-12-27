@@ -25,9 +25,7 @@ import java.util.Set;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
 @Deprecated
-/* loaded from: classes4.dex */
 public class GoogleSignInAccount extends AbstractSafeParcelable implements ReflectedParcelable {
     public static final Parcelable.Creator<GoogleSignInAccount> CREATOR = new zab();
     public static final Clock zaa = DefaultClock.getInstance();
@@ -44,8 +42,7 @@ public class GoogleSignInAccount extends AbstractSafeParcelable implements Refle
     private final String zal;
     private final Set zam = new HashSet();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public GoogleSignInAccount(String str, String str2, String str3, String str4, Uri uri, String str5, long j, String str6, List list, String str7, String str8) {
+    GoogleSignInAccount(String str, String str2, String str3, String str4, Uri uri, String str5, long j, String str6, List list, String str7, String str8) {
         this.zac = str;
         this.zad = str2;
         this.zae = str3;
@@ -182,7 +179,7 @@ public class GoogleSignInAccount extends AbstractSafeParcelable implements Refle
         return this;
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public void writeToParcel(Parcel parcel, int i) {
         int beginObjectHeader = SafeParcelWriter.beginObjectHeader(parcel);
         SafeParcelWriter.writeString(parcel, 2, getId(), false);

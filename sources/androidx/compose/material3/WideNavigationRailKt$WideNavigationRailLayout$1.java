@@ -45,27 +45,22 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.Ref;
 import kotlin.ranges.RangesKt;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: WideNavigationRail.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class WideNavigationRailKt$WideNavigationRailLayout$1 implements Function2<Composer, Integer, Unit> {
-    final /* synthetic */ MutableIntState $actualMaxExpandedWidth$delegate;
-    final /* synthetic */ Arrangement.Vertical $arrangement;
-    final /* synthetic */ Function2<Composer, Integer, Unit> $content;
-    final /* synthetic */ MutableIntState $currentWidth$delegate;
-    final /* synthetic */ boolean $expanded;
-    final /* synthetic */ Function2<Composer, Integer, Unit> $header;
-    final /* synthetic */ State<Dp> $itemMinHeight$delegate;
-    final /* synthetic */ State<Dp> $itemVerticalSpacedBy$delegate;
-    final /* synthetic */ State<Dp> $minWidth$delegate;
-    final /* synthetic */ float $minimumA11ySize;
-    final /* synthetic */ State<Dp> $widthFullRange$delegate;
-    final /* synthetic */ WindowInsets $windowInsets;
+final class WideNavigationRailKt$WideNavigationRailLayout$1 implements Function2<Composer, Integer, Unit> {
+    final MutableIntState $actualMaxExpandedWidth$delegate;
+    final Arrangement.Vertical $arrangement;
+    final Function2<Composer, Integer, Unit> $content;
+    final MutableIntState $currentWidth$delegate;
+    final boolean $expanded;
+    final Function2<Composer, Integer, Unit> $header;
+    final State<Dp> $itemMinHeight$delegate;
+    final State<Dp> $itemVerticalSpacedBy$delegate;
+    final State<Dp> $minWidth$delegate;
+    final float $minimumA11ySize;
+    final State<Dp> $widthFullRange$delegate;
+    final WindowInsets $windowInsets;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Multi-variable type inference failed */
-    public WideNavigationRailKt$WideNavigationRailLayout$1(WindowInsets windowInsets, Function2<? super Composer, ? super Integer, Unit> function2, boolean z, State<Dp> state, float f, State<Dp> state2, State<Dp> state3, MutableIntState mutableIntState, MutableIntState mutableIntState2, Arrangement.Vertical vertical, State<Dp> state4, Function2<? super Composer, ? super Integer, Unit> function22) {
+    WideNavigationRailKt$WideNavigationRailLayout$1(WindowInsets windowInsets, Function2<? super Composer, ? super Integer, Unit> function2, boolean z, State<Dp> state, float f, State<Dp> state2, State<Dp> state3, MutableIntState mutableIntState, MutableIntState mutableIntState2, Arrangement.Vertical vertical, State<Dp> state4, Function2<? super Composer, ? super Integer, Unit> function22) {
         this.$windowInsets = windowInsets;
         this.$header = function2;
         this.$expanded = z;
@@ -80,14 +75,13 @@ public final class WideNavigationRailKt$WideNavigationRailLayout$1 implements Fu
         this.$content = function22;
     }
 
-    @Override // kotlin.jvm.functions.Function2
-    public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    @Override
+    public Unit invoke(Composer composer, Integer num) {
         invoke(composer, num.intValue());
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invoke$lambda$1$lambda$0(SemanticsPropertyReceiver semanticsPropertyReceiver) {
+    static final Unit invoke$lambda$1$lambda$0(SemanticsPropertyReceiver semanticsPropertyReceiver) {
         SemanticsPropertiesKt.setTraversalGroup(semanticsPropertyReceiver, true);
         return Unit.INSTANCE;
     }
@@ -111,8 +105,8 @@ public final class WideNavigationRailKt$WideNavigationRailLayout$1 implements Fu
         ComposerKt.sourceInformationMarkerStart(composer, -1006965742, "CC(remember):WideNavigationRail.kt#9igjgp");
         Object rememberedValue = composer.rememberedValue();
         if (rememberedValue == Composer.Companion.getEmpty()) {
-            rememberedValue = new Function1() { // from class: androidx.compose.material3.WideNavigationRailKt$WideNavigationRailLayout$1$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function1
+            rememberedValue = new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return WideNavigationRailKt$WideNavigationRailLayout$1.invoke$lambda$1$lambda$0((SemanticsPropertyReceiver) obj);
                 }
@@ -204,23 +198,19 @@ public final class WideNavigationRailKt$WideNavigationRailLayout$1 implements Fu
         }
     }
 
-    /* compiled from: WideNavigationRail.kt */
     @Metadata(d1 = {"\u0000'\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003*\u0001\u0000\b\n\u0018\u00002\u00020\u0001J)\u0010\u0002\u001a\u00020\u0003*\u00020\u00042\f\u0010\u0005\u001a\b\u0012\u0004\u0012\u00020\u00070\u00062\u0006\u0010\b\u001a\u00020\tH\u0016¢\u0006\u0004\b\n\u0010\u000b¨\u0006\f"}, d2 = {"androidx/compose/material3/WideNavigationRailKt$WideNavigationRailLayout$1$2", "Landroidx/compose/ui/layout/MeasurePolicy;", "measure", "Landroidx/compose/ui/layout/MeasureResult;", "Landroidx/compose/ui/layout/MeasureScope;", "measurables", "", "Landroidx/compose/ui/layout/Measurable;", "constraints", "Landroidx/compose/ui/unit/Constraints;", "measure-3p2s80s", "(Landroidx/compose/ui/layout/MeasureScope;Ljava/util/List;J)Landroidx/compose/ui/layout/MeasureResult;", "material3"}, k = 1, mv = {2, 0, 0}, xi = 48)
-    /* renamed from: androidx.compose.material3.WideNavigationRailKt$WideNavigationRailLayout$1$2  reason: invalid class name */
-    /* loaded from: classes.dex */
     public static final class AnonymousClass2 implements MeasurePolicy {
-        final /* synthetic */ MutableIntState $actualMaxExpandedWidth$delegate;
-        final /* synthetic */ Arrangement.Vertical $arrangement;
-        final /* synthetic */ MutableIntState $currentWidth$delegate;
-        final /* synthetic */ boolean $expanded;
-        final /* synthetic */ Function2<Composer, Integer, Unit> $header;
-        final /* synthetic */ State<Dp> $itemMinHeight$delegate;
-        final /* synthetic */ State<Dp> $itemVerticalSpacedBy$delegate;
-        final /* synthetic */ State<Dp> $minWidth$delegate;
-        final /* synthetic */ float $minimumA11ySize;
-        final /* synthetic */ State<Dp> $widthFullRange$delegate;
+        final MutableIntState $actualMaxExpandedWidth$delegate;
+        final Arrangement.Vertical $arrangement;
+        final MutableIntState $currentWidth$delegate;
+        final boolean $expanded;
+        final Function2<Composer, Integer, Unit> $header;
+        final State<Dp> $itemMinHeight$delegate;
+        final State<Dp> $itemVerticalSpacedBy$delegate;
+        final State<Dp> $minWidth$delegate;
+        final float $minimumA11ySize;
+        final State<Dp> $widthFullRange$delegate;
 
-        /* JADX WARN: Multi-variable type inference failed */
         AnonymousClass2(Function2<? super Composer, ? super Integer, Unit> function2, boolean z, State<Dp> state, float f, State<Dp> state2, State<Dp> state3, MutableIntState mutableIntState, MutableIntState mutableIntState2, Arrangement.Vertical vertical, State<Dp> state4) {
             this.$header = function2;
             this.$expanded = z;
@@ -234,9 +224,7 @@ public final class WideNavigationRailKt$WideNavigationRailLayout$1 implements Fu
             this.$itemVerticalSpacedBy$delegate = state4;
         }
 
-        /* JADX WARN: Type inference failed for: r9v8, types: [T, androidx.compose.ui.layout.Placeable] */
-        @Override // androidx.compose.ui.layout.MeasurePolicy
-        /* renamed from: measure-3p2s80s */
+        @Override
         public MeasureResult mo41measure3p2s80s(final MeasureScope measureScope, List<? extends Measurable> list, long j) {
             int m8115getMinWidthimpl;
             int i;
@@ -267,8 +255,8 @@ public final class WideNavigationRailKt$WideNavigationRailLayout$1 implements Fu
                 m8115getMinWidthimpl = Constraints.m8115getMinWidthimpl(j);
             }
             if (size < 1) {
-                return MeasureScope.layout$default(measureScope, m8115getMinWidthimpl, m8112getMaxHeightimpl, null, new Function1() { // from class: androidx.compose.material3.WideNavigationRailKt$WideNavigationRailLayout$1$2$$ExternalSyntheticLambda0
-                    @Override // kotlin.jvm.functions.Function1
+                return MeasureScope.layout$default(measureScope, m8115getMinWidthimpl, m8112getMaxHeightimpl, null, new Function1() {
+                    @Override
                     public final Object invoke(Object obj) {
                         Unit unit;
                         Placeable.PlacementScope placementScope = (Placeable.PlacementScope) obj;
@@ -377,16 +365,15 @@ public final class WideNavigationRailKt$WideNavigationRailLayout$1 implements Fu
             final Arrangement.Vertical vertical = this.$arrangement;
             final State<Dp> state3 = this.$itemVerticalSpacedBy$delegate;
             final int i20 = i4;
-            return MeasureScope.layout$default(measureScope, i19, i20, null, new Function1() { // from class: androidx.compose.material3.WideNavigationRailKt$WideNavigationRailLayout$1$2$$ExternalSyntheticLambda1
-                @Override // kotlin.jvm.functions.Function1
+            return MeasureScope.layout$default(measureScope, i19, i20, null, new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return WideNavigationRailKt$WideNavigationRailLayout$1.AnonymousClass2.measure_3p2s80s$lambda$6(i20, measureScope, objectRef, arrayList, vertical, state3, (Placeable.PlacementScope) obj);
                 }
             }, 4, null);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static final Unit measure_3p2s80s$lambda$6(int i, MeasureScope measureScope, Ref.ObjectRef objectRef, List list, Arrangement.Vertical vertical, State state, Placeable.PlacementScope placementScope) {
+        static final Unit measure_3p2s80s$lambda$6(int i, MeasureScope measureScope, Ref.ObjectRef objectRef, List list, Arrangement.Vertical vertical, State state, Placeable.PlacementScope placementScope) {
             float f;
             int i2;
             float WideNavigationRailLayout$lambda$10;

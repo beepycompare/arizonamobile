@@ -2,15 +2,13 @@ package com.arizona.game.core;
 
 import com.google.common.base.Ascii;
 import java.util.Arrays;
-/* loaded from: classes3.dex */
 final class AdaptiveTriggerProtocol {
     static final int FEEDBACK_MODE = 33;
     static final int[] OFF = {5, 0, 0, 0, 5, 0, 0, 0};
     static final int OFF_MODE = 5;
     static final int SIZE = 48;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean dualSense(int i, int i2) {
+    static boolean dualSense(int i, int i2) {
         if (i == 1356) {
             return i2 == 3302 || i2 == 3570;
         }
@@ -27,13 +25,11 @@ final class AdaptiveTriggerProtocol {
     AdaptiveTriggerProtocol() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean supported(int i, int i2) {
+    static boolean supported(int i, int i2) {
         return dualSense(i, i2) || dualShock4(i, i2);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static byte[] report(int[] iArr) {
+    static byte[] report(int[] iArr) {
         byte[] bArr = new byte[48];
         bArr[0] = 2;
         bArr[1] = Ascii.FF;
@@ -70,8 +66,7 @@ final class AdaptiveTriggerProtocol {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean safe(byte[] bArr) {
+    static boolean safe(byte[] bArr) {
         if (bArr.length == 48) {
             if (bArr[0] == 2 && bArr[1] == 12) {
                 for (int i = 2; i < 48; i++) {
@@ -121,8 +116,7 @@ final class AdaptiveTriggerProtocol {
         return (i2 == 5 && i8 == 0 && i9 == 0 && i10 == 0) || (i2 == 2 && i8 < i9 && i10 > 0) || (i2 == 6 && i8 > 0 && i9 > 0);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static byte[] expireRecoil(byte[] bArr, long j, long j2) {
+    static byte[] expireRecoil(byte[] bArr, long j, long j2) {
         if (bArr[11] == 6) {
             if (j2 == 0 || j - j2 >= 0) {
                 byte[] bArr2 = (byte[]) bArr.clone();

@@ -2,7 +2,6 @@ package androidx.datastore.preferences.protobuf;
 
 import androidx.datastore.preferences.protobuf.MessageLite;
 import androidx.datastore.preferences.protobuf.WireFormat;
-/* loaded from: classes2.dex */
 public abstract class ExtensionLite<ContainingType extends MessageLite, Type> {
     public abstract Type getDefaultValue();
 
@@ -12,8 +11,7 @@ public abstract class ExtensionLite<ContainingType extends MessageLite, Type> {
 
     public abstract int getNumber();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean isLite() {
+    boolean isLite() {
         return true;
     }
 

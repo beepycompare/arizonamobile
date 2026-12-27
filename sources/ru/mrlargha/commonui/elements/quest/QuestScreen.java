@@ -23,9 +23,7 @@ import ru.mrlargha.commonui.databinding.RodinaQuestScreenBinding;
 import ru.mrlargha.commonui.utils.ConverterKt;
 import ru.mrlargha.commonui.utils.MapperKt;
 import ru.mrlargha.commonui.utils.emoji.ChatEmoji;
-/* compiled from: QuestScreen.kt */
 @Metadata(d1 = {"\u0000`\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0003\u0018\u00002\u00020\u0001:\u0001\"B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u0010\u0010\u0017\u001a\u00020\u00182\u0006\u0010\u0019\u001a\u00020\u0016H\u0016J\u0016\u0010\u001a\u001a\u00020\u00182\f\u0010\u001b\u001a\b\u0012\u0004\u0012\u00020\u001d0\u001cH\u0002J\u0018\u0010\u001e\u001a\u00020\u00182\u0006\u0010\u001f\u001a\u00020 2\u0006\u0010!\u001a\u00020\u0005H\u0016R\u0016\u0010\b\u001a\n \n*\u0004\u0018\u00010\t0\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u000eX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0010X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\u0012X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\u0014X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0015\u001a\u00020\u0016X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006#"}, d2 = {"Lru/mrlargha/commonui/elements/quest/QuestScreen;", "Lru/mrlargha/commonui/core/SAMPUIElement;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "<init>", "(Landroid/app/Activity;I)V", "quest", "Landroid/view/View;", "kotlin.jvm.PlatformType", "questBinding", "Lru/mrlargha/commonui/databinding/RodinaQuestScreenBinding;", "questAdapter", "Lru/mrlargha/commonui/elements/quest/QuestAdapter;", "questAwardsAdapter", "Lru/mrlargha/commonui/elements/quest/QuestAwardsAdapter;", "infoTextView", "Landroid/widget/TextView;", "sharedPref", "Landroid/content/SharedPreferences;", "isArizonaType", "", "setVisibility", "", "visible", "installQuestLayout", "quests", "", "Lru/mrlargha/commonui/elements/quest/QuestLine;", "onBackendMessageHandled", "data", "", "subId", "Spawner", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class QuestScreen extends SAMPUIElement {
     private final TextView infoTextView;
     private final boolean isArizonaType;
@@ -35,7 +33,6 @@ public final class QuestScreen extends SAMPUIElement {
     private final RodinaQuestScreenBinding questBinding;
     private final SharedPreferences sharedPref;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public QuestScreen(Activity targetActivity, int i) {
         super(targetActivity, i);
         Intrinsics.checkNotNullParameter(targetActivity, "targetActivity");
@@ -58,15 +55,15 @@ public final class QuestScreen extends SAMPUIElement {
         SAMPUIElement.addViewToConstraintLayout$default(this, quest, -1, -1, false, 8, null);
         bind.rodinaQuests.setLayoutManager(new GridLayoutManager((Context) targetActivity, 1, 0, false));
         bind.rodinaQuests.setAdapter(this.questAdapter);
-        bind.rodinaExitButton.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.quest.QuestScreen$$ExternalSyntheticLambda0
-            @Override // android.view.View.OnClickListener
+        bind.rodinaExitButton.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 SAMPUIElement.notifyClick$default(QuestScreen.this, 2, -2, null, 4, null);
             }
         });
     }
 
-    @Override // ru.mrlargha.commonui.core.SAMPUIElement
+    @Override
     public void setVisibility(boolean z) {
         if (!z) {
             this.questAdapter.clearQuests();
@@ -118,8 +115,8 @@ public final class QuestScreen extends SAMPUIElement {
                     rodinaQuestScreenBinding.rodinaQuestAwards.setAdapter(this.questAwardsAdapter);
                     this.questAwardsAdapter.addQuestAwards(questLine.getAwards());
                 }
-                rodinaQuestScreenBinding.rodinaQuestAwardsButton.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.quest.QuestScreen$$ExternalSyntheticLambda1
-                    @Override // android.view.View.OnClickListener
+                rodinaQuestScreenBinding.rodinaQuestAwardsButton.setOnClickListener(new View.OnClickListener() {
+                    @Override
                     public final void onClick(View view) {
                         QuestScreen.installQuestLayout$lambda$0$1(QuestScreen.this, questLine, view);
                     }
@@ -129,8 +126,8 @@ public final class QuestScreen extends SAMPUIElement {
                 } else {
                     rodinaQuestScreenBinding.rodinaQuestAwardsCancelButton.setVisibility(8);
                 }
-                rodinaQuestScreenBinding.rodinaQuestAwardsCancelButton.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.quest.QuestScreen$$ExternalSyntheticLambda2
-                    @Override // android.view.View.OnClickListener
+                rodinaQuestScreenBinding.rodinaQuestAwardsCancelButton.setOnClickListener(new View.OnClickListener() {
+                    @Override
                     public final void onClick(View view) {
                         QuestScreen.installQuestLayout$lambda$0$2(QuestScreen.this, questLine, view);
                     }
@@ -149,17 +146,15 @@ public final class QuestScreen extends SAMPUIElement {
         rodinaQuestScreenBinding2.emptyQuestTitle.setVisibility(0);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void installQuestLayout$lambda$0$1(QuestScreen questScreen, QuestLine questLine, View view) {
         SAMPUIElement.notifyClick$default(questScreen, 0, questLine.getId(), null, 4, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void installQuestLayout$lambda$0$2(QuestScreen questScreen, QuestLine questLine, View view) {
         SAMPUIElement.notifyClick$default(questScreen, 1, questLine.getId(), null, 4, null);
     }
 
-    @Override // ru.mrlargha.commonui.core.SAMPUIElement
+    @Override
     public void onBackendMessageHandled(String data, int i) {
         Intrinsics.checkNotNullParameter(data, "data");
         if (i == 2) {
@@ -170,19 +165,17 @@ public final class QuestScreen extends SAMPUIElement {
         }
     }
 
-    /* compiled from: QuestScreen.kt */
     @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\"\n\u0002\u0018\u0002\n\u0002\b\u0003\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0018\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\tH\u0016R\u001a\u0010\n\u001a\b\u0012\u0004\u0012\u00020\f0\u000bX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000e¨\u0006\u000f"}, d2 = {"Lru/mrlargha/commonui/elements/quest/QuestScreen$Spawner;", "Lru/mrlargha/commonui/core/UIElementAbstractSpawner;", "<init>", "()V", "create", "Lru/mrlargha/commonui/core/SAMPUIElement;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "correctIds", "", "Lru/mrlargha/commonui/core/UIElementID;", "getCorrectIds", "()Ljava/util/Set;", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Spawner extends UIElementAbstractSpawner {
         private final Set<UIElementID> correctIds = SetsKt.setOf(UIElementID.QUESTS_SCREEN);
 
-        @Override // ru.mrlargha.commonui.core.UIElementAbstractSpawner
+        @Override
         public SAMPUIElement create(Activity targetActivity, int i) {
             Intrinsics.checkNotNullParameter(targetActivity, "targetActivity");
             return new QuestScreen(targetActivity, i);
         }
 
-        @Override // ru.mrlargha.commonui.core.UIElementAbstractSpawner
+        @Override
         public Set<UIElementID> getCorrectIds() {
             return this.correctIds;
         }

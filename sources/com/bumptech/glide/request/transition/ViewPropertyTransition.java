@@ -2,11 +2,9 @@ package com.bumptech.glide.request.transition;
 
 import android.view.View;
 import com.bumptech.glide.request.transition.Transition;
-/* loaded from: classes4.dex */
 public class ViewPropertyTransition<R> implements Transition<R> {
     private final Animator animator;
 
-    /* loaded from: classes4.dex */
     public interface Animator {
         void animate(View view);
     }
@@ -15,7 +13,7 @@ public class ViewPropertyTransition<R> implements Transition<R> {
         this.animator = animator;
     }
 
-    @Override // com.bumptech.glide.request.transition.Transition
+    @Override
     public boolean transition(R r, Transition.ViewAdapter viewAdapter) {
         if (viewAdapter.getView() != null) {
             this.animator.animate(viewAdapter.getView());

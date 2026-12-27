@@ -4,7 +4,6 @@ import android.graphics.PointF;
 import android.view.animation.Interpolator;
 import com.airbnb.lottie.LottieComposition;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* loaded from: classes3.dex */
 public class Keyframe<T> {
     private static final float UNSET_FLOAT = -3987645.8f;
     private static final int UNSET_INT = 784923401;
@@ -63,8 +62,7 @@ public class Keyframe<T> {
         this.endFrame = f2;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public Keyframe(LottieComposition lottieComposition, T t, T t2, Interpolator interpolator, Interpolator interpolator2, Interpolator interpolator3, float f, Float f2) {
+    protected Keyframe(LottieComposition lottieComposition, T t, T t2, Interpolator interpolator, Interpolator interpolator2, Interpolator interpolator3, float f, Float f2) {
         this.startValueFloat = UNSET_FLOAT;
         this.endValueFloat = UNSET_FLOAT;
         this.startValueInt = UNSET_INT;

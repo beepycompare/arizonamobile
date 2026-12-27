@@ -17,26 +17,21 @@ import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.collections.CollectionsKt;
 import kotlin.jvm.functions.Function1;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: NavigationDrawer.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class NavigationDrawerKt$ModalNavigationDrawer$2$6$1 implements MeasurePolicy {
-    final /* synthetic */ MutableState<Boolean> $anchorsInitialized$delegate;
-    final /* synthetic */ DrawerState $drawerState;
-    final /* synthetic */ float $maxValue;
-    final /* synthetic */ MutableFloatState $minValue$delegate;
+final class NavigationDrawerKt$ModalNavigationDrawer$2$6$1 implements MeasurePolicy {
+    final MutableState<Boolean> $anchorsInitialized$delegate;
+    final DrawerState $drawerState;
+    final float $maxValue;
+    final MutableFloatState $minValue$delegate;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public NavigationDrawerKt$ModalNavigationDrawer$2$6$1(DrawerState drawerState, MutableState<Boolean> mutableState, MutableFloatState mutableFloatState, float f) {
+    NavigationDrawerKt$ModalNavigationDrawer$2$6$1(DrawerState drawerState, MutableState<Boolean> mutableState, MutableFloatState mutableFloatState, float f) {
         this.$drawerState = drawerState;
         this.$anchorsInitialized$delegate = mutableState;
         this.$minValue$delegate = mutableFloatState;
         this.$maxValue = f;
     }
 
-    @Override // androidx.compose.ui.layout.MeasurePolicy
-    /* renamed from: measure-3p2s80s */
+    @Override
     public final MeasureResult mo41measure3p2s80s(MeasureScope measureScope, List<? extends Measurable> list, long j) {
         Integer valueOf;
         long m8103copyZbe2FdA$default = Constraints.m8103copyZbe2FdA$default(j, 0, 0, 0, 0, 10, null);
@@ -93,16 +88,15 @@ public final class NavigationDrawerKt$ModalNavigationDrawer$2$6$1 implements Mea
         final int i4 = intValue;
         final MutableFloatState mutableFloatState = this.$minValue$delegate;
         final float f = this.$maxValue;
-        return MeasureScope.layout$default(measureScope, i4, intValue2, null, new Function1() { // from class: androidx.compose.material3.NavigationDrawerKt$ModalNavigationDrawer$2$6$1$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        return MeasureScope.layout$default(measureScope, i4, intValue2, null, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return NavigationDrawerKt$ModalNavigationDrawer$2$6$1.measure_3p2s80s$lambda$5(DrawerState.this, i4, arrayList2, mutableState, mutableFloatState, f, (Placeable.PlacementScope) obj);
             }
         }, 4, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit measure_3p2s80s$lambda$5(DrawerState drawerState, int i, List list, MutableState mutableState, final MutableFloatState mutableFloatState, final float f, Placeable.PlacementScope placementScope) {
+    static final Unit measure_3p2s80s$lambda$5(DrawerState drawerState, int i, List list, MutableState mutableState, final MutableFloatState mutableFloatState, final float f, Placeable.PlacementScope placementScope) {
         boolean ModalNavigationDrawer_FHprtrg$lambda$5;
         boolean ModalNavigationDrawer_FHprtrg$lambda$52;
         float positionOf = drawerState.getAnchoredDraggableState$material3().getAnchors().positionOf(DrawerValue.Closed);
@@ -114,8 +108,8 @@ public final class NavigationDrawerKt$ModalNavigationDrawer$2$6$1 implements Mea
                 NavigationDrawerKt.ModalNavigationDrawer_FHprtrg$lambda$6(mutableState, true);
             }
             mutableFloatState.setFloatValue(f2);
-            AnchoredDraggableState.updateAnchors$default(drawerState.getAnchoredDraggableState$material3(), AnchoredDraggableKt.DraggableAnchors(new Function1() { // from class: androidx.compose.material3.NavigationDrawerKt$ModalNavigationDrawer$2$6$1$$ExternalSyntheticLambda1
-                @Override // kotlin.jvm.functions.Function1
+            AnchoredDraggableState.updateAnchors$default(drawerState.getAnchoredDraggableState$material3(), AnchoredDraggableKt.DraggableAnchors(new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return NavigationDrawerKt$ModalNavigationDrawer$2$6$1.measure_3p2s80s$lambda$5$lambda$3(f, mutableFloatState, (DraggableAnchorsConfig) obj);
                 }
@@ -128,8 +122,7 @@ public final class NavigationDrawerKt$ModalNavigationDrawer$2$6$1 implements Mea
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit measure_3p2s80s$lambda$5$lambda$3(float f, MutableFloatState mutableFloatState, DraggableAnchorsConfig draggableAnchorsConfig) {
+    static final Unit measure_3p2s80s$lambda$5$lambda$3(float f, MutableFloatState mutableFloatState, DraggableAnchorsConfig draggableAnchorsConfig) {
         float ModalNavigationDrawer_FHprtrg$lambda$8;
         DrawerValue drawerValue = DrawerValue.Closed;
         ModalNavigationDrawer_FHprtrg$lambda$8 = NavigationDrawerKt.ModalNavigationDrawer_FHprtrg$lambda$8(mutableFloatState);

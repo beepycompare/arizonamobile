@@ -11,9 +11,7 @@ import kotlin.coroutines.Continuation;
 import kotlin.coroutines.jvm.internal.Boxing;
 import kotlin.jvm.internal.Intrinsics;
 import timber.log.Timber;
-/* compiled from: ConnectionResolverImpl.kt */
 @Metadata(d1 = {"\u00004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0002\u0010\b\n\u0002\b\b\n\u0002\u0010 \n\u0000\u0018\u00002\u00020\u0001B\u001d\b\u0007\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u001a\u0002\b\b¢\u0006\u0004\b\u0006\u0010\u0007J\"\u0010\t\u001a\u000e\u0012\u0004\u0012\u00020\u000b\u0012\u0004\u0012\u00020\f0\n2\u0006\u0010\r\u001a\u00020\fH\u0096@¢\u0006\u0002\u0010\u000eJ\"\u0010\u000f\u001a\u000e\u0012\u0004\u0012\u00020\u000b\u0012\u0004\u0012\u00020\f0\n2\u0006\u0010\r\u001a\u00020\fH\u0096@¢\u0006\u0002\u0010\u000eJ\"\u0010\u0010\u001a\u000e\u0012\u0004\u0012\u00020\u000b\u0012\u0004\u0012\u00020\f0\n2\u0006\u0010\r\u001a\u00020\fH\u0096@¢\u0006\u0002\u0010\u000eJ\"\u0010\u0011\u001a\u000e\u0012\u0004\u0012\u00020\u000b\u0012\u0004\u0012\u00020\f0\n2\u0006\u0010\r\u001a\u00020\fH\u0096@¢\u0006\u0002\u0010\u000eJ\"\u0010\u0012\u001a\u000e\u0012\u0004\u0012\u00020\u000b\u0012\u0004\u0012\u00020\f0\n2\u0006\u0010\r\u001a\u00020\fH\u0096@¢\u0006\u0002\u0010\u000eJ\"\u0010\u0013\u001a\u000e\u0012\u0004\u0012\u00020\u000b\u0012\u0004\u0012\u00020\f0\n2\f\u0010\u0014\u001a\b\u0012\u0004\u0012\u00020\u000b0\u0015H\u0002R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0016"}, d2 = {"Lcom/miami/game/core/connection/resolver/data/ConnectionResolverImpl;", "Lcom/miami/game/core/connection/resolver/api/ConnectionResolver;", "availabilityService", "Lcom/miami/game/core/connection/resolver/data/AvailabilityService;", "serversList", "Lcom/miami/game/core/connection/resolver/data/ServersList;", "<init>", "(Lcom/miami/game/core/connection/resolver/data/AvailabilityService;Lcom/miami/game/core/connection/resolver/data/ServersList;)V", "Ljavax/inject/Inject;", "getDownloadFilesChannel", "Lkotlin/Pair;", "", "", "channel", "(ILkotlin/coroutines/Continuation;)Ljava/lang/Object;", "getServerDesktopList", "getServerMobileList", "getServerVcList", "getNewsServer", "findAvailableServer", "servers", "", "connection-resolver"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class ConnectionResolverImpl implements ConnectionResolver {
     private final AvailabilityService availabilityService;
     private final ServersList serversList;
@@ -26,7 +24,7 @@ public final class ConnectionResolverImpl implements ConnectionResolver {
         this.serversList = serversList;
     }
 
-    @Override // com.miami.game.core.connection.resolver.api.ConnectionResolver
+    @Override
     public Object getDownloadFilesChannel(int i, Continuation<? super Pair<String, Integer>> continuation) {
         List<String> dataServers = this.serversList.dataServers();
         if (i == -1) {
@@ -35,7 +33,7 @@ public final class ConnectionResolverImpl implements ConnectionResolver {
         return i >= dataServers.size() ? TuplesKt.to(CollectionsKt.first((List<? extends Object>) dataServers), Boxing.boxInt(0)) : TuplesKt.to(dataServers.get(i), Boxing.boxInt(i));
     }
 
-    @Override // com.miami.game.core.connection.resolver.api.ConnectionResolver
+    @Override
     public Object getServerDesktopList(int i, Continuation<? super Pair<String, Integer>> continuation) {
         List<String> gameServersDesktop = this.serversList.gameServersDesktop();
         if (i == -1) {
@@ -44,7 +42,7 @@ public final class ConnectionResolverImpl implements ConnectionResolver {
         return i >= gameServersDesktop.size() ? TuplesKt.to(CollectionsKt.first((List<? extends Object>) gameServersDesktop), Boxing.boxInt(0)) : TuplesKt.to(gameServersDesktop.get(i), Boxing.boxInt(i));
     }
 
-    @Override // com.miami.game.core.connection.resolver.api.ConnectionResolver
+    @Override
     public Object getServerMobileList(int i, Continuation<? super Pair<String, Integer>> continuation) {
         List<String> gameServersMobile = this.serversList.gameServersMobile();
         if (i == -1) {
@@ -53,7 +51,7 @@ public final class ConnectionResolverImpl implements ConnectionResolver {
         return i >= gameServersMobile.size() ? TuplesKt.to(CollectionsKt.first((List<? extends Object>) gameServersMobile), Boxing.boxInt(0)) : TuplesKt.to(gameServersMobile.get(i), Boxing.boxInt(i));
     }
 
-    @Override // com.miami.game.core.connection.resolver.api.ConnectionResolver
+    @Override
     public Object getServerVcList(int i, Continuation<? super Pair<String, Integer>> continuation) {
         List<String> gameServersVc = this.serversList.gameServersVc();
         if (i == -1) {
@@ -62,7 +60,7 @@ public final class ConnectionResolverImpl implements ConnectionResolver {
         return i >= gameServersVc.size() ? TuplesKt.to(CollectionsKt.first((List<? extends Object>) gameServersVc), Boxing.boxInt(0)) : TuplesKt.to(gameServersVc.get(i), Boxing.boxInt(i));
     }
 
-    @Override // com.miami.game.core.connection.resolver.api.ConnectionResolver
+    @Override
     public Object getNewsServer(int i, Continuation<? super Pair<String, Integer>> continuation) {
         List<String> newsServers = this.serversList.newsServers();
         if (i == -1) {

@@ -11,7 +11,6 @@ import java.util.HashSet;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
-/* loaded from: classes5.dex */
 public class RolloutsStateFactory {
     ConfigCacheClient activatedConfigsCache;
     ConfigCacheClient defaultConfigsCache;
@@ -21,8 +20,7 @@ public class RolloutsStateFactory {
         this.defaultConfigsCache = configCacheClient2;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public RolloutsState getActiveRolloutsState(ConfigContainer configContainer) throws FirebaseRemoteConfigClientException {
+    RolloutsState getActiveRolloutsState(ConfigContainer configContainer) throws FirebaseRemoteConfigClientException {
         JSONArray rolloutMetadata = configContainer.getRolloutMetadata();
         long templateVersionNumber = configContainer.getTemplateVersionNumber();
         HashSet hashSet = new HashSet();

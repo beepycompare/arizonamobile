@@ -9,7 +9,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.arizonaui.R;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-/* loaded from: classes6.dex */
 public final class AzArizonaPlateScreenBinding implements ViewBinding {
     public final CustomCardView closeButton;
     public final CustomCardView getNumberButton;
@@ -25,7 +24,7 @@ public final class AzArizonaPlateScreenBinding implements ViewBinding {
         this.plateRegion = textView2;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

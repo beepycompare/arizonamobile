@@ -5,25 +5,20 @@ import kotlin.Metadata;
 import kotlin.coroutines.Continuation;
 import kotlin.coroutines.jvm.internal.ContinuationImpl;
 import kotlin.coroutines.jvm.internal.DebugMetadata;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: FontFamilyResolver.kt */
 @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
 @DebugMetadata(c = "androidx.compose.ui.text.font.FontFamilyResolverImpl", f = "FontFamilyResolver.kt", i = {0}, l = {43}, m = "preload", n = {TtmlNode.ATTR_TTS_FONT_FAMILY}, s = {"L$0"}, v = 1)
-/* loaded from: classes2.dex */
-public final class FontFamilyResolverImpl$preload$1 extends ContinuationImpl {
+final class FontFamilyResolverImpl$preload$1 extends ContinuationImpl {
     Object L$0;
     int label;
-    /* synthetic */ Object result;
-    final /* synthetic */ FontFamilyResolverImpl this$0;
+    Object result;
+    final FontFamilyResolverImpl this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public FontFamilyResolverImpl$preload$1(FontFamilyResolverImpl fontFamilyResolverImpl, Continuation<? super FontFamilyResolverImpl$preload$1> continuation) {
+    FontFamilyResolverImpl$preload$1(FontFamilyResolverImpl fontFamilyResolverImpl, Continuation<? super FontFamilyResolverImpl$preload$1> continuation) {
         super(continuation);
         this.this$0 = fontFamilyResolverImpl;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         this.result = obj;
         this.label |= Integer.MIN_VALUE;

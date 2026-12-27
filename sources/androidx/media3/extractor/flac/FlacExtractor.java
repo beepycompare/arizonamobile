@@ -22,11 +22,10 @@ import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
-/* loaded from: classes3.dex */
 public final class FlacExtractor implements Extractor {
     private static final int BUFFER_LENGTH = 32768;
-    public static final ExtractorsFactory FACTORY = new ExtractorsFactory() { // from class: androidx.media3.extractor.flac.FlacExtractor$$ExternalSyntheticLambda0
-        @Override // androidx.media3.extractor.ExtractorsFactory
+    public static final ExtractorsFactory FACTORY = new ExtractorsFactory() {
+        @Override
         public final Extractor[] createExtractors() {
             return FlacExtractor.lambda$static$0();
         }
@@ -57,16 +56,14 @@ public final class FlacExtractor implements Extractor {
     @Target({ElementType.TYPE_USE})
     @Documented
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes3.dex */
     public @interface Flags {
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public void release() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ Extractor[] lambda$static$0() {
+    static Extractor[] lambda$static$0() {
         return new Extractor[]{new FlacExtractor()};
     }
 
@@ -82,20 +79,20 @@ public final class FlacExtractor implements Extractor {
         this.state = 0;
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public boolean sniff(ExtractorInput extractorInput) throws IOException {
         FlacMetadataReader.peekId3Metadata(extractorInput, false);
         return FlacMetadataReader.checkAndPeekStreamMarker(extractorInput);
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public void init(ExtractorOutput extractorOutput) {
         this.extractorOutput = extractorOutput;
         this.trackOutput = extractorOutput.track(0, 1);
         extractorOutput.endTracks();
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public int read(ExtractorInput extractorInput, PositionHolder positionHolder) throws IOException {
         int i = this.state;
         if (i == 0) {
@@ -120,7 +117,7 @@ public final class FlacExtractor implements Extractor {
         }
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public void seek(long j, long j2) {
         if (j == 0) {
             this.state = 0;

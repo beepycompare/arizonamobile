@@ -8,7 +8,6 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.arizonaui.R;
-/* loaded from: classes6.dex */
 public final class MyHouseChildStatItemBinding implements ViewBinding {
     public final ConstraintLayout myHouseChildStatItem;
     private final ConstraintLayout rootView;
@@ -22,7 +21,7 @@ public final class MyHouseChildStatItemBinding implements ViewBinding {
         this.value = textView2;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

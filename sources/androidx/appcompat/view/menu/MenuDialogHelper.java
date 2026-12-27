@@ -9,7 +9,6 @@ import android.view.WindowManager;
 import androidx.appcompat.R;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.view.menu.MenuPresenter;
-/* loaded from: classes.dex */
 class MenuDialogHelper implements DialogInterface.OnKeyListener, DialogInterface.OnClickListener, DialogInterface.OnDismissListener, MenuPresenter.Callback {
     private AlertDialog mDialog;
     private MenuBuilder mMenu;
@@ -47,7 +46,7 @@ class MenuDialogHelper implements DialogInterface.OnKeyListener, DialogInterface
         this.mDialog.show();
     }
 
-    @Override // android.content.DialogInterface.OnKeyListener
+    @Override
     public boolean onKey(DialogInterface dialogInterface, int i, KeyEvent keyEvent) {
         Window window;
         View decorView;
@@ -81,12 +80,12 @@ class MenuDialogHelper implements DialogInterface.OnKeyListener, DialogInterface
         }
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
+    @Override
     public void onDismiss(DialogInterface dialogInterface) {
         this.mPresenter.onCloseMenu(this.mMenu, true);
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter.Callback
+    @Override
     public void onCloseMenu(MenuBuilder menuBuilder, boolean z) {
         if (z || menuBuilder == this.mMenu) {
             dismiss();
@@ -97,7 +96,7 @@ class MenuDialogHelper implements DialogInterface.OnKeyListener, DialogInterface
         }
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter.Callback
+    @Override
     public boolean onOpenSubMenu(MenuBuilder menuBuilder) {
         MenuPresenter.Callback callback = this.mPresenterCallback;
         if (callback != null) {
@@ -106,7 +105,7 @@ class MenuDialogHelper implements DialogInterface.OnKeyListener, DialogInterface
         return false;
     }
 
-    @Override // android.content.DialogInterface.OnClickListener
+    @Override
     public void onClick(DialogInterface dialogInterface, int i) {
         this.mMenu.performItemAction((MenuItemImpl) this.mPresenter.getAdapter().getItem(i), 0);
     }

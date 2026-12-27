@@ -1,16 +1,15 @@
 package androidx.media3.extractor;
 @Deprecated
-/* loaded from: classes3.dex */
 public final class DummyExtractorOutput implements ExtractorOutput {
-    @Override // androidx.media3.extractor.ExtractorOutput
+    @Override
     public void endTracks() {
     }
 
-    @Override // androidx.media3.extractor.ExtractorOutput
+    @Override
     public void seekMap(SeekMap seekMap) {
     }
 
-    @Override // androidx.media3.extractor.ExtractorOutput
+    @Override
     public TrackOutput track(int i, int i2) {
         return new DiscardingTrackOutput();
     }

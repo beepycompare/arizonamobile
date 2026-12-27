@@ -10,11 +10,8 @@ import io.appmetrica.analytics.coreutils.internal.time.SystemTimeProvider;
 import io.appmetrica.analytics.modulesapi.internal.service.ServiceContext;
 import io.appmetrica.analytics.networktasks.internal.CommonUrlParts;
 import java.util.concurrent.TimeUnit;
-/* loaded from: classes5.dex */
 public final class r implements s {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final ServiceContext f440a;
+    public final ServiceContext f439a;
     public final String b;
     public final String c = CommonUrlParts.ADV_ID;
     public final String d = CommonUrlParts.HUAWEI_OAID;
@@ -28,14 +25,14 @@ public final class r implements s {
     public final u l;
 
     public r(ServiceContext serviceContext, String str) {
-        this.f440a = serviceContext;
+        this.f439a = serviceContext;
         this.b = str;
         this.l = new u(serviceContext);
     }
 
-    @Override // io.appmetrica.analytics.idsync.impl.s
+    @Override
     public final void a(final String str, SdkIdentifiers sdkIdentifiers) {
-        PlatformIdentifiers platformIdentifiers = this.f440a.getPlatformIdentifiers();
+        PlatformIdentifiers platformIdentifiers = this.f439a.getPlatformIdentifiers();
         AdvertisingIdsHolder identifiers = platformIdentifiers.getAdvIdentifiersProvider().getIdentifiers();
         Uri.Builder buildUpon = Uri.parse(this.b).buildUpon();
         AdTrackingInfo adTrackingInfo = identifiers.getGoogle().mAdTrackingInfo;
@@ -57,10 +54,10 @@ public final class r implements s {
             buildUpon.appendQueryParameter(this.h, id);
         }
         final String uri = buildUpon.build().toString();
-        final IHandlerExecutor supportIOExecutor = this.f440a.getExecutorProvider().getSupportIOExecutor();
+        final IHandlerExecutor supportIOExecutor = this.f439a.getExecutorProvider().getSupportIOExecutor();
         final long currentTimeMillis = this.k.currentTimeMillis();
-        supportIOExecutor.execute(new Runnable() { // from class: io.appmetrica.analytics.idsync.impl.r$$ExternalSyntheticLambda0
-            @Override // java.lang.Runnable
+        supportIOExecutor.execute(new Runnable() {
+            @Override
             public final void run() {
                 r.a(r.this, uri, str, supportIOExecutor, currentTimeMillis);
             }
@@ -86,8 +83,8 @@ public final class r implements s {
     public final void a(final String str, final String str2, final IHandlerExecutor iHandlerExecutor, final long j, final int i, long j2) {
         final long j3 = j2 * 2;
         if ((this.k.currentTimeMillis() - j) + j3 <= this.i) {
-            iHandlerExecutor.executeDelayed(new Runnable() { // from class: io.appmetrica.analytics.idsync.impl.r$$ExternalSyntheticLambda1
-                @Override // java.lang.Runnable
+            iHandlerExecutor.executeDelayed(new Runnable() {
+                @Override
                 public final void run() {
                     r.a(r.this, str, str2, iHandlerExecutor, j, i, j3);
                 }

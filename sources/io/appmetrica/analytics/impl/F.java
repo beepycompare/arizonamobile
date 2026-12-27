@@ -14,47 +14,44 @@ import kotlin.collections.CollectionsKt;
 import kotlin.collections.MapsKt;
 import kotlin.jvm.functions.Function1;
 import kotlin.text.Charsets;
-/* loaded from: classes5.dex */
 public final class F {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final AdRevenue f540a;
+    public final AdRevenue f539a;
     public final boolean b;
-    public final InterfaceC0616u c;
-    public final C0770zn d;
-    public final C0692wn e;
+    public final InterfaceC0617u c;
+    public final C0771zn d;
+    public final C0693wn e;
 
     public F(AdRevenue adRevenue, boolean z, Gn gn, PublicLogger publicLogger) {
-        this.f540a = adRevenue;
+        this.f539a = adRevenue;
         this.b = z;
         this.c = gn;
-        this.d = new C0770zn(100, "ad revenue strings", publicLogger);
-        this.e = new C0692wn(30720, "ad revenue payload", publicLogger);
+        this.d = new C0771zn(100, "ad revenue strings", publicLogger);
+        this.e = new C0693wn(30720, "ad revenue payload", publicLogger);
     }
 
     public final Pair a() {
         Map linkedHashMap;
-        C0564s c0564s = new C0564s();
+        C0565s c0565s = new C0565s();
         int i = 0;
-        for (Pair pair : CollectionsKt.listOf((Object[]) new Pair[]{TuplesKt.to(this.f540a.adNetwork, new C0720y(c0564s)), TuplesKt.to(this.f540a.adPlacementId, new C0746z(c0564s)), TuplesKt.to(this.f540a.adPlacementName, new A(c0564s)), TuplesKt.to(this.f540a.adUnitId, new B(c0564s)), TuplesKt.to(this.f540a.adUnitName, new C(c0564s)), TuplesKt.to(this.f540a.precision, new D(c0564s)), TuplesKt.to(this.f540a.currency.getCurrencyCode(), new E(c0564s))})) {
+        for (Pair pair : CollectionsKt.listOf((Object[]) new Pair[]{TuplesKt.to(this.f539a.adNetwork, new C0721y(c0565s)), TuplesKt.to(this.f539a.adPlacementId, new C0747z(c0565s)), TuplesKt.to(this.f539a.adPlacementName, new A(c0565s)), TuplesKt.to(this.f539a.adUnitId, new B(c0565s)), TuplesKt.to(this.f539a.adUnitName, new C(c0565s)), TuplesKt.to(this.f539a.precision, new D(c0565s)), TuplesKt.to(this.f539a.currency.getCurrencyCode(), new E(c0565s))})) {
             String str = (String) pair.getFirst();
-            C0770zn c0770zn = this.d;
-            c0770zn.getClass();
-            String a2 = c0770zn.a(str);
+            C0771zn c0771zn = this.d;
+            c0771zn.getClass();
+            String a2 = c0771zn.a(str);
             byte[] stringToBytesForProtobuf = StringUtils.stringToBytesForProtobuf(str);
             byte[] stringToBytesForProtobuf2 = StringUtils.stringToBytesForProtobuf(a2);
             ((Function1) pair.getSecond()).invoke(stringToBytesForProtobuf2);
             i += stringToBytesForProtobuf.length - stringToBytesForProtobuf2.length;
         }
-        Integer num = (Integer) G.f559a.get(this.f540a.adType);
-        c0564s.d = num != null ? num.intValue() : 0;
+        Integer num = (Integer) G.f558a.get(this.f539a.adType);
+        c0565s.d = num != null ? num.intValue() : 0;
         r rVar = new r();
-        BigDecimal bigDecimal = this.f540a.adRevenue;
-        BigInteger bigInteger = P7.f719a;
+        BigDecimal bigDecimal = this.f539a.adRevenue;
+        BigInteger bigInteger = P7.f718a;
         int i2 = -bigDecimal.scale();
         BigInteger unscaledValue = bigDecimal.unscaledValue();
         while (true) {
-            if (unscaledValue.compareTo(P7.f719a) <= 0 && unscaledValue.compareTo(P7.b) >= 0) {
+            if (unscaledValue.compareTo(P7.f718a) <= 0 && unscaledValue.compareTo(P7.b) >= 0) {
                 break;
             }
             unscaledValue = unscaledValue.divide(BigInteger.TEN);
@@ -63,24 +60,24 @@ public final class F {
         Pair pair2 = TuplesKt.to(Long.valueOf(unscaledValue.longValue()), Integer.valueOf(i2));
         long longValue = ((Number) pair2.getFirst()).longValue();
         int intValue = ((Number) pair2.getSecond()).intValue();
-        rVar.f1177a = longValue;
+        rVar.f1176a = longValue;
         rVar.b = intValue;
-        c0564s.b = rVar;
-        Map<String, String> map = this.f540a.payload;
-        InterfaceC0616u interfaceC0616u = this.c;
+        c0565s.b = rVar;
+        Map<String, String> map = this.f539a.payload;
+        InterfaceC0617u interfaceC0617u = this.c;
         if (map == null || (linkedHashMap = MapsKt.toMutableMap(map)) == null) {
             linkedHashMap = new LinkedHashMap();
         }
-        String b = Ib.b(interfaceC0616u.a(linkedHashMap));
-        C0692wn c0692wn = this.e;
-        c0692wn.getClass();
-        byte[] stringToBytesForProtobuf3 = StringUtils.stringToBytesForProtobuf(c0692wn.a(b));
-        c0564s.k = stringToBytesForProtobuf3;
+        String b = Ib.b(interfaceC0617u.a(linkedHashMap));
+        C0693wn c0693wn = this.e;
+        c0693wn.getClass();
+        byte[] stringToBytesForProtobuf3 = StringUtils.stringToBytesForProtobuf(c0693wn.a(b));
+        c0565s.k = stringToBytesForProtobuf3;
         int length = (StringUtils.stringToBytesForProtobuf(b).length - stringToBytesForProtobuf3.length) + i;
         if (this.b) {
-            EnumC0590t[] enumC0590tArr = EnumC0590t.f1209a;
-            c0564s.f1193a = "autocollected".getBytes(Charsets.UTF_8);
+            EnumC0591t[] enumC0591tArr = EnumC0591t.f1208a;
+            c0565s.f1192a = "autocollected".getBytes(Charsets.UTF_8);
         }
-        return TuplesKt.to(MessageNano.toByteArray(c0564s), Integer.valueOf(length));
+        return TuplesKt.to(MessageNano.toByteArray(c0565s), Integer.valueOf(length));
     }
 }

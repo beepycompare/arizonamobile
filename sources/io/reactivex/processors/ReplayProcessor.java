@@ -16,7 +16,6 @@ import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class ReplayProcessor<T> extends FlowableProcessor<T> {
     final ReplayBuffer<T> buffer;
     boolean done;
@@ -25,9 +24,7 @@ public final class ReplayProcessor<T> extends FlowableProcessor<T> {
     static final ReplaySubscription[] EMPTY = new ReplaySubscription[0];
     static final ReplaySubscription[] TERMINATED = new ReplaySubscription[0];
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public interface ReplayBuffer<T> {
+    interface ReplayBuffer<T> {
         void complete();
 
         void error(Throwable th);
@@ -82,7 +79,7 @@ public final class ReplayProcessor<T> extends FlowableProcessor<T> {
         this.buffer = replayBuffer;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super T> subscriber) {
         ReplaySubscription<T> replaySubscription = new ReplaySubscription<>(subscriber, this);
         subscriber.onSubscribe(replaySubscription);
@@ -93,7 +90,7 @@ public final class ReplayProcessor<T> extends FlowableProcessor<T> {
         }
     }
 
-    @Override // org.reactivestreams.Subscriber
+    @Override
     public void onSubscribe(Subscription subscription) {
         if (this.done) {
             subscription.cancel();
@@ -102,7 +99,7 @@ public final class ReplayProcessor<T> extends FlowableProcessor<T> {
         }
     }
 
-    @Override // org.reactivestreams.Subscriber
+    @Override
     public void onNext(T t) {
         ObjectHelper.requireNonNull(t, "onNext called with null. Null values are generally not allowed in 2.x operators and sources.");
         if (this.done) {
@@ -115,7 +112,7 @@ public final class ReplayProcessor<T> extends FlowableProcessor<T> {
         }
     }
 
-    @Override // org.reactivestreams.Subscriber
+    @Override
     public void onError(Throwable th) {
         ObjectHelper.requireNonNull(th, "onError called with null. Null values are generally not allowed in 2.x operators and sources.");
         if (this.done) {
@@ -130,7 +127,7 @@ public final class ReplayProcessor<T> extends FlowableProcessor<T> {
         }
     }
 
-    @Override // org.reactivestreams.Subscriber
+    @Override
     public void onComplete() {
         if (this.done) {
             return;
@@ -143,7 +140,7 @@ public final class ReplayProcessor<T> extends FlowableProcessor<T> {
         }
     }
 
-    @Override // io.reactivex.processors.FlowableProcessor
+    @Override
     public boolean hasSubscribers() {
         return this.subscribers.get().length != 0;
     }
@@ -152,7 +149,7 @@ public final class ReplayProcessor<T> extends FlowableProcessor<T> {
         return this.subscribers.get().length;
     }
 
-    @Override // io.reactivex.processors.FlowableProcessor
+    @Override
     public Throwable getThrowable() {
         ReplayBuffer<T> replayBuffer = this.buffer;
         if (replayBuffer.isDone()) {
@@ -169,7 +166,6 @@ public final class ReplayProcessor<T> extends FlowableProcessor<T> {
         return this.buffer.getValue();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public Object[] getValues() {
         Object[] objArr = EMPTY_ARRAY;
         Object[] values = getValues(objArr);
@@ -180,13 +176,13 @@ public final class ReplayProcessor<T> extends FlowableProcessor<T> {
         return this.buffer.getValues(tArr);
     }
 
-    @Override // io.reactivex.processors.FlowableProcessor
+    @Override
     public boolean hasComplete() {
         ReplayBuffer<T> replayBuffer = this.buffer;
         return replayBuffer.isDone() && replayBuffer.getError() == null;
     }
 
-    @Override // io.reactivex.processors.FlowableProcessor
+    @Override
     public boolean hasThrowable() {
         ReplayBuffer<T> replayBuffer = this.buffer;
         return replayBuffer.isDone() && replayBuffer.getError() != null;
@@ -250,9 +246,7 @@ public final class ReplayProcessor<T> extends FlowableProcessor<T> {
         } while (!MutatorMutex$$ExternalSyntheticBackportWithForwarding0.m(this.subscribers, replaySubscriptionArr, replaySubscriptionArr2));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class ReplaySubscription<T> extends AtomicInteger implements Subscription {
+    static final class ReplaySubscription<T> extends AtomicInteger implements Subscription {
         private static final long serialVersionUID = 466549804534799122L;
         volatile boolean cancelled;
         final Subscriber<? super T> downstream;
@@ -266,7 +260,7 @@ public final class ReplayProcessor<T> extends FlowableProcessor<T> {
             this.state = replayProcessor;
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             if (SubscriptionHelper.validate(j)) {
                 BackpressureHelper.add(this.requested, j);
@@ -274,7 +268,7 @@ public final class ReplayProcessor<T> extends FlowableProcessor<T> {
             }
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             if (this.cancelled) {
                 return;
@@ -284,14 +278,13 @@ public final class ReplayProcessor<T> extends FlowableProcessor<T> {
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class UnboundedReplayBuffer<T> implements ReplayBuffer<T> {
         final List<T> buffer;
         volatile boolean done;
         Throwable error;
         volatile int size;
 
-        @Override // io.reactivex.processors.ReplayProcessor.ReplayBuffer
+        @Override
         public void trimHead() {
         }
 
@@ -299,24 +292,24 @@ public final class ReplayProcessor<T> extends FlowableProcessor<T> {
             this.buffer = new ArrayList(ObjectHelper.verifyPositive(i, "capacityHint"));
         }
 
-        @Override // io.reactivex.processors.ReplayProcessor.ReplayBuffer
+        @Override
         public void next(T t) {
             this.buffer.add(t);
             this.size++;
         }
 
-        @Override // io.reactivex.processors.ReplayProcessor.ReplayBuffer
+        @Override
         public void error(Throwable th) {
             this.error = th;
             this.done = true;
         }
 
-        @Override // io.reactivex.processors.ReplayProcessor.ReplayBuffer
+        @Override
         public void complete() {
             this.done = true;
         }
 
-        @Override // io.reactivex.processors.ReplayProcessor.ReplayBuffer
+        @Override
         public T getValue() {
             int i = this.size;
             if (i == 0) {
@@ -325,7 +318,7 @@ public final class ReplayProcessor<T> extends FlowableProcessor<T> {
             return this.buffer.get(i - 1);
         }
 
-        @Override // io.reactivex.processors.ReplayProcessor.ReplayBuffer
+        @Override
         public T[] getValues(T[] tArr) {
             int i = this.size;
             if (i == 0) {
@@ -347,127 +340,118 @@ public final class ReplayProcessor<T> extends FlowableProcessor<T> {
             return tArr;
         }
 
-        /* JADX WARN: Code restructure failed: missing block: B:29:0x005c, code lost:
-            if (r9 != 0) goto L42;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:31:0x0060, code lost:
-            if (r14.cancelled == false) goto L29;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:32:0x0062, code lost:
-            r14.index = null;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:33:0x0064, code lost:
-            return;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:34:0x0065, code lost:
-            r7 = r13.done;
-            r8 = r13.size;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:35:0x0069, code lost:
-            if (r7 == false) goto L42;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:36:0x006b, code lost:
-            if (r2 != r8) goto L42;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:37:0x006d, code lost:
-            r14.index = null;
-            r14.cancelled = true;
-            r13 = r13.error;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:38:0x0073, code lost:
-            if (r13 != null) goto L37;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:39:0x0075, code lost:
-            r1.onComplete();
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:40:0x0078, code lost:
-            return;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:41:0x0079, code lost:
-            r1.onError(r13);
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:42:0x007c, code lost:
-            return;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:43:0x007d, code lost:
-            r14.index = java.lang.Integer.valueOf(r2);
-            r14.emitted = r3;
-            r6 = r14.addAndGet(-r6);
-         */
-        @Override // io.reactivex.processors.ReplayProcessor.ReplayBuffer
+        @Override
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        public void replay(ReplaySubscription<T> replaySubscription) {
-            int i;
-            if (replaySubscription.getAndIncrement() != 0) {
-                return;
-            }
-            List<T> list = this.buffer;
-            Subscriber<? super T> subscriber = replaySubscription.downstream;
-            Integer num = (Integer) replaySubscription.index;
-            if (num != null) {
-                i = num.intValue();
-            } else {
-                i = 0;
-                replaySubscription.index = 0;
-            }
-            long j = replaySubscription.emitted;
-            int i2 = 1;
-            do {
-                long j2 = replaySubscription.requested.get();
-                while (true) {
-                    int i3 = (j > j2 ? 1 : (j == j2 ? 0 : -1));
-                    if (i3 == 0) {
-                        break;
-                    } else if (replaySubscription.cancelled) {
-                        replaySubscription.index = null;
-                        return;
-                    } else {
-                        boolean z = this.done;
-                        int i4 = this.size;
-                        if (z && i == i4) {
-                            replaySubscription.index = null;
-                            replaySubscription.cancelled = true;
-                            Throwable th = this.error;
-                            if (th == null) {
-                                subscriber.onComplete();
-                                return;
-                            } else {
-                                subscriber.onError(th);
-                                return;
-                            }
-                        } else if (i == i4) {
-                            break;
-                        } else {
-                            subscriber.onNext(list.get(i));
-                            i++;
-                            j++;
-                        }
-                    }
-                }
-            } while (i2 != 0);
+        public void replay(io.reactivex.processors.ReplayProcessor.ReplaySubscription<T> r14) {
+            /*
+                r13 = this;
+                int r0 = r14.getAndIncrement()
+                if (r0 == 0) goto L8
+                goto L8c
+            L8:
+                java.util.List<T> r0 = r13.buffer
+                org.reactivestreams.Subscriber<? super T> r1 = r14.downstream
+                java.lang.Object r2 = r14.index
+                java.lang.Integer r2 = (java.lang.Integer) r2
+                if (r2 == 0) goto L17
+                int r2 = r2.intValue()
+                goto L1e
+            L17:
+                r2 = 0
+                java.lang.Integer r3 = java.lang.Integer.valueOf(r2)
+                r14.index = r3
+            L1e:
+                long r3 = r14.emitted
+                r5 = 1
+                r6 = r5
+            L22:
+                java.util.concurrent.atomic.AtomicLong r7 = r14.requested
+                long r7 = r7.get()
+            L28:
+                int r9 = (r3 > r7 ? 1 : (r3 == r7 ? 0 : -1))
+                r10 = 0
+                if (r9 == 0) goto L5c
+                boolean r11 = r14.cancelled
+                if (r11 == 0) goto L34
+                r14.index = r10
+                return
+            L34:
+                boolean r11 = r13.done
+                int r12 = r13.size
+                if (r11 == 0) goto L4c
+                if (r2 != r12) goto L4c
+                r14.index = r10
+                r14.cancelled = r5
+                java.lang.Throwable r13 = r13.error
+                if (r13 != 0) goto L48
+                r1.onComplete()
+                return
+            L48:
+                r1.onError(r13)
+                return
+            L4c:
+                if (r2 != r12) goto L4f
+                goto L5c
+            L4f:
+                java.lang.Object r9 = r0.get(r2)
+                r1.onNext(r9)
+                int r2 = r2 + 1
+                r9 = 1
+                long r3 = r3 + r9
+                goto L28
+            L5c:
+                if (r9 != 0) goto L7d
+                boolean r7 = r14.cancelled
+                if (r7 == 0) goto L65
+                r14.index = r10
+                return
+            L65:
+                boolean r7 = r13.done
+                int r8 = r13.size
+                if (r7 == 0) goto L7d
+                if (r2 != r8) goto L7d
+                r14.index = r10
+                r14.cancelled = r5
+                java.lang.Throwable r13 = r13.error
+                if (r13 != 0) goto L79
+                r1.onComplete()
+                return
+            L79:
+                r1.onError(r13)
+                return
+            L7d:
+                java.lang.Integer r7 = java.lang.Integer.valueOf(r2)
+                r14.index = r7
+                r14.emitted = r3
+                int r6 = -r6
+                int r6 = r14.addAndGet(r6)
+                if (r6 != 0) goto L22
+            L8c:
+                return
+            */
+            throw new UnsupportedOperationException("Method not decompiled: io.reactivex.processors.ReplayProcessor.UnboundedReplayBuffer.replay(io.reactivex.processors.ReplayProcessor$ReplaySubscription):void");
         }
 
-        @Override // io.reactivex.processors.ReplayProcessor.ReplayBuffer
+        @Override
         public int size() {
             return this.size;
         }
 
-        @Override // io.reactivex.processors.ReplayProcessor.ReplayBuffer
+        @Override
         public boolean isDone() {
             return this.done;
         }
 
-        @Override // io.reactivex.processors.ReplayProcessor.ReplayBuffer
+        @Override
         public Throwable getError() {
             return this.error;
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class Node<T> extends AtomicReference<Node<T>> {
+    static final class Node<T> extends AtomicReference<Node<T>> {
         private static final long serialVersionUID = 6404226426336033100L;
         final T value;
 
@@ -476,9 +460,7 @@ public final class ReplayProcessor<T> extends FlowableProcessor<T> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class TimedNode<T> extends AtomicReference<TimedNode<T>> {
+    static final class TimedNode<T> extends AtomicReference<TimedNode<T>> {
         private static final long serialVersionUID = 6404226426336033100L;
         final long time;
         final T value;
@@ -489,7 +471,6 @@ public final class ReplayProcessor<T> extends FlowableProcessor<T> {
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class SizeBoundReplayBuffer<T> implements ReplayBuffer<T> {
         volatile boolean done;
         Throwable error;
@@ -513,7 +494,7 @@ public final class ReplayProcessor<T> extends FlowableProcessor<T> {
             }
         }
 
-        @Override // io.reactivex.processors.ReplayProcessor.ReplayBuffer
+        @Override
         public void next(T t) {
             Node<T> node = new Node<>(t);
             Node<T> node2 = this.tail;
@@ -523,20 +504,20 @@ public final class ReplayProcessor<T> extends FlowableProcessor<T> {
             trim();
         }
 
-        @Override // io.reactivex.processors.ReplayProcessor.ReplayBuffer
+        @Override
         public void error(Throwable th) {
             this.error = th;
             trimHead();
             this.done = true;
         }
 
-        @Override // io.reactivex.processors.ReplayProcessor.ReplayBuffer
+        @Override
         public void complete() {
             trimHead();
             this.done = true;
         }
 
-        @Override // io.reactivex.processors.ReplayProcessor.ReplayBuffer
+        @Override
         public void trimHead() {
             if (this.head.value != null) {
                 Node<T> node = new Node<>(null);
@@ -545,17 +526,17 @@ public final class ReplayProcessor<T> extends FlowableProcessor<T> {
             }
         }
 
-        @Override // io.reactivex.processors.ReplayProcessor.ReplayBuffer
+        @Override
         public boolean isDone() {
             return this.done;
         }
 
-        @Override // io.reactivex.processors.ReplayProcessor.ReplayBuffer
+        @Override
         public Throwable getError() {
             return this.error;
         }
 
-        @Override // io.reactivex.processors.ReplayProcessor.ReplayBuffer
+        @Override
         public T getValue() {
             Node<T> node = this.head;
             while (true) {
@@ -567,7 +548,7 @@ public final class ReplayProcessor<T> extends FlowableProcessor<T> {
             }
         }
 
-        @Override // io.reactivex.processors.ReplayProcessor.ReplayBuffer
+        @Override
         public T[] getValues(T[] tArr) {
             Node<T> node = this.head;
             Node<T> node2 = node;
@@ -592,7 +573,7 @@ public final class ReplayProcessor<T> extends FlowableProcessor<T> {
             return tArr;
         }
 
-        @Override // io.reactivex.processors.ReplayProcessor.ReplayBuffer
+        @Override
         public void replay(ReplaySubscription<T> replaySubscription) {
             int i;
             if (replaySubscription.getAndIncrement() != 0) {
@@ -661,7 +642,7 @@ public final class ReplayProcessor<T> extends FlowableProcessor<T> {
             } while (i2 != 0);
         }
 
-        @Override // io.reactivex.processors.ReplayProcessor.ReplayBuffer
+        @Override
         public int size() {
             Node<T> node = this.head;
             int i = 0;
@@ -672,7 +653,6 @@ public final class ReplayProcessor<T> extends FlowableProcessor<T> {
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class SizeAndTimeBoundReplayBuffer<T> implements ReplayBuffer<T> {
         volatile boolean done;
         Throwable error;
@@ -746,7 +726,7 @@ public final class ReplayProcessor<T> extends FlowableProcessor<T> {
             }
         }
 
-        @Override // io.reactivex.processors.ReplayProcessor.ReplayBuffer
+        @Override
         public void trimHead() {
             if (this.head.value != null) {
                 TimedNode<T> timedNode = new TimedNode<>(null, 0L);
@@ -755,7 +735,7 @@ public final class ReplayProcessor<T> extends FlowableProcessor<T> {
             }
         }
 
-        @Override // io.reactivex.processors.ReplayProcessor.ReplayBuffer
+        @Override
         public void next(T t) {
             TimedNode<T> timedNode = new TimedNode<>(t, this.scheduler.now(this.unit));
             TimedNode<T> timedNode2 = this.tail;
@@ -765,20 +745,20 @@ public final class ReplayProcessor<T> extends FlowableProcessor<T> {
             trim();
         }
 
-        @Override // io.reactivex.processors.ReplayProcessor.ReplayBuffer
+        @Override
         public void error(Throwable th) {
             trimFinal();
             this.error = th;
             this.done = true;
         }
 
-        @Override // io.reactivex.processors.ReplayProcessor.ReplayBuffer
+        @Override
         public void complete() {
             trimFinal();
             this.done = true;
         }
 
-        @Override // io.reactivex.processors.ReplayProcessor.ReplayBuffer
+        @Override
         public T getValue() {
             TimedNode<T> timedNode = this.head;
             while (true) {
@@ -794,7 +774,7 @@ public final class ReplayProcessor<T> extends FlowableProcessor<T> {
             return timedNode.value;
         }
 
-        @Override // io.reactivex.processors.ReplayProcessor.ReplayBuffer
+        @Override
         public T[] getValues(T[] tArr) {
             TimedNode<T> head = getHead();
             int size = size(head);
@@ -833,7 +813,7 @@ public final class ReplayProcessor<T> extends FlowableProcessor<T> {
             return timedNode;
         }
 
-        @Override // io.reactivex.processors.ReplayProcessor.ReplayBuffer
+        @Override
         public void replay(ReplaySubscription<T> replaySubscription) {
             int i;
             if (replaySubscription.getAndIncrement() != 0) {
@@ -902,7 +882,7 @@ public final class ReplayProcessor<T> extends FlowableProcessor<T> {
             } while (i2 != 0);
         }
 
-        @Override // io.reactivex.processors.ReplayProcessor.ReplayBuffer
+        @Override
         public int size() {
             return size(getHead());
         }
@@ -915,12 +895,12 @@ public final class ReplayProcessor<T> extends FlowableProcessor<T> {
             return i;
         }
 
-        @Override // io.reactivex.processors.ReplayProcessor.ReplayBuffer
+        @Override
         public Throwable getError() {
             return this.error;
         }
 
-        @Override // io.reactivex.processors.ReplayProcessor.ReplayBuffer
+        @Override
         public boolean isDone() {
             return this.done;
         }

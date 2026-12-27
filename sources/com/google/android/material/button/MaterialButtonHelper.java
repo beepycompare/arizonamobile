@@ -20,9 +20,7 @@ import com.google.android.material.shape.ShapeAppearance;
 import com.google.android.material.shape.ShapeAppearanceModel;
 import com.google.android.material.shape.Shapeable;
 import com.google.android.material.shape.StateListShapeAppearanceModel;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public class MaterialButtonHelper {
+class MaterialButtonHelper {
     private ColorStateList backgroundTint;
     private PorterDuff.Mode backgroundTintMode;
     private boolean checkable;
@@ -46,14 +44,12 @@ public class MaterialButtonHelper {
     private boolean cornerRadiusSet = false;
     private boolean toggleCheckedStateOnClick = true;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public MaterialButtonHelper(MaterialButton materialButton, ShapeAppearance shapeAppearance) {
+    MaterialButtonHelper(MaterialButton materialButton, ShapeAppearance shapeAppearance) {
         this.materialButton = materialButton;
         this.shapeAppearance = shapeAppearance;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void loadFromAttributes(TypedArray typedArray) {
+    void loadFromAttributes(TypedArray typedArray) {
         this.insetLeft = typedArray.getDimensionPixelOffset(R.styleable.MaterialButton_android_insetLeft, 0);
         this.insetRight = typedArray.getDimensionPixelOffset(R.styleable.MaterialButton_android_insetRight, 0);
         this.insetTop = typedArray.getDimensionPixelOffset(R.styleable.MaterialButton_android_insetTop, 0);
@@ -97,15 +93,13 @@ public class MaterialButtonHelper {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setBackgroundOverwritten() {
+    void setBackgroundOverwritten() {
         this.backgroundOverwritten = true;
         this.materialButton.setSupportBackgroundTintList(this.backgroundTint);
         this.materialButton.setSupportBackgroundTintMode(this.backgroundTintMode);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean isBackgroundOverwritten() {
+    boolean isBackgroundOverwritten() {
         return this.backgroundOverwritten;
     }
 
@@ -113,8 +107,7 @@ public class MaterialButtonHelper {
         return new InsetDrawable(drawable, this.insetLeft, this.insetTop, this.insetRight, this.insetBottom);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setSupportBackgroundTintList(ColorStateList colorStateList) {
+    void setSupportBackgroundTintList(ColorStateList colorStateList) {
         if (this.backgroundTint != colorStateList) {
             this.backgroundTint = colorStateList;
             if (getMaterialShapeDrawable() != null) {
@@ -123,13 +116,11 @@ public class MaterialButtonHelper {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ColorStateList getSupportBackgroundTintList() {
+    ColorStateList getSupportBackgroundTintList() {
         return this.backgroundTint;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
+    void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
         if (this.backgroundTintMode != mode) {
             this.backgroundTintMode = mode;
             if (getMaterialShapeDrawable() == null || this.backgroundTintMode == null) {
@@ -139,13 +130,11 @@ public class MaterialButtonHelper {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public PorterDuff.Mode getSupportBackgroundTintMode() {
+    PorterDuff.Mode getSupportBackgroundTintMode() {
         return this.backgroundTintMode;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setShouldDrawSurfaceColorStroke(boolean z) {
+    void setShouldDrawSurfaceColorStroke(boolean z) {
         this.shouldDrawSurfaceColorStroke = z;
         updateStroke();
     }
@@ -195,15 +184,13 @@ public class MaterialButtonHelper {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setBackgroundColor(int i) {
+    void setBackgroundColor(int i) {
         if (getMaterialShapeDrawable() != null) {
             getMaterialShapeDrawable().setTint(i);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setRippleColor(ColorStateList colorStateList) {
+    void setRippleColor(ColorStateList colorStateList) {
         if (this.rippleColor != colorStateList) {
             this.rippleColor = colorStateList;
             if (this.materialButton.getBackground() instanceof RippleDrawable) {
@@ -212,34 +199,29 @@ public class MaterialButtonHelper {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ColorStateList getRippleColor() {
+    ColorStateList getRippleColor() {
         return this.rippleColor;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setStrokeColor(ColorStateList colorStateList) {
+    void setStrokeColor(ColorStateList colorStateList) {
         if (this.strokeColor != colorStateList) {
             this.strokeColor = colorStateList;
             updateStroke();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ColorStateList getStrokeColor() {
+    ColorStateList getStrokeColor() {
         return this.strokeColor;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setStrokeWidth(int i) {
+    void setStrokeWidth(int i) {
         if (this.strokeWidth != i) {
             this.strokeWidth = i;
             updateStroke();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getStrokeWidth() {
+    int getStrokeWidth() {
         return this.strokeWidth;
     }
 
@@ -254,8 +236,7 @@ public class MaterialButtonHelper {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setCornerRadius(int i) {
+    void setCornerRadius(int i) {
         if (this.cornerRadiusSet && this.cornerRadius == i) {
             return;
         }
@@ -264,8 +245,7 @@ public class MaterialButtonHelper {
         setShapeAppearance(this.shapeAppearance.withCornerSize(i));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getCornerRadius() {
+    int getCornerRadius() {
         return this.cornerRadius;
     }
 
@@ -277,33 +257,27 @@ public class MaterialButtonHelper {
         return (MaterialShapeDrawable) ((LayerDrawable) ((InsetDrawable) this.rippleDrawable.getDrawable(0)).getDrawable()).getDrawable(!z ? 1 : 0);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public MaterialShapeDrawable getMaterialShapeDrawable() {
+    MaterialShapeDrawable getMaterialShapeDrawable() {
         return getMaterialShapeDrawable(false);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setCheckable(boolean z) {
+    void setCheckable(boolean z) {
         this.checkable = z;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean isCheckable() {
+    boolean isCheckable() {
         return this.checkable;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean isToggleCheckedStateOnClick() {
+    boolean isToggleCheckedStateOnClick() {
         return this.toggleCheckedStateOnClick;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setToggleCheckedStateOnClick(boolean z) {
+    void setToggleCheckedStateOnClick(boolean z) {
         this.toggleCheckedStateOnClick = z;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setCornerSizeChangeListener(MaterialShapeDrawable.OnCornerSizeChangeListener onCornerSizeChangeListener) {
+    void setCornerSizeChangeListener(MaterialShapeDrawable.OnCornerSizeChangeListener onCornerSizeChangeListener) {
         this.onCornerSizeChangeListener = onCornerSizeChangeListener;
         MaterialShapeDrawable materialShapeDrawable = getMaterialShapeDrawable();
         if (materialShapeDrawable != null) {
@@ -360,32 +334,27 @@ public class MaterialButtonHelper {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setCornerSpringForce(SpringForce springForce) {
+    void setCornerSpringForce(SpringForce springForce) {
         this.cornerSpringForce = springForce;
         if (this.shapeAppearance instanceof StateListShapeAppearanceModel) {
             updateButtonShape();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public SpringForce getCornerSpringForce() {
+    SpringForce getCornerSpringForce() {
         return this.cornerSpringForce;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setShapeAppearance(ShapeAppearance shapeAppearance) {
+    void setShapeAppearance(ShapeAppearance shapeAppearance) {
         this.shapeAppearance = shapeAppearance;
         updateButtonShape();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ShapeAppearance getShapeAppearance() {
+    ShapeAppearance getShapeAppearance() {
         return this.shapeAppearance;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ShapeAppearanceModel getShapeAppearanceModel() {
+    ShapeAppearanceModel getShapeAppearanceModel() {
         return this.shapeAppearance.getDefaultShape();
     }
 

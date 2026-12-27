@@ -9,7 +9,6 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.mobile.R;
-/* loaded from: classes6.dex */
 public final class MobilePhoneArizonamobilCarBinding implements ViewBinding {
     public final AppCompatImageView mpArizonamobileCarArrow;
     public final AppCompatImageView mpArizonamobileCarImage;
@@ -31,7 +30,7 @@ public final class MobilePhoneArizonamobilCarBinding implements ViewBinding {
         this.mpArizonamobileLocation = constraintLayout3;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

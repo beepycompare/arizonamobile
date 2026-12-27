@@ -2,7 +2,6 @@ package androidx.core.text;
 
 import java.nio.CharBuffer;
 import java.util.Locale;
-/* loaded from: classes2.dex */
 public final class TextDirectionHeuristicsCompat {
     private static final int STATE_FALSE = 1;
     private static final int STATE_TRUE = 0;
@@ -14,9 +13,7 @@ public final class TextDirectionHeuristicsCompat {
     public static final TextDirectionHeuristicCompat ANYRTL_LTR = new TextDirectionHeuristicInternal(AnyStrong.INSTANCE_RTL, false);
     public static final TextDirectionHeuristicCompat LOCALE = TextDirectionHeuristicLocale.INSTANCE;
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public interface TextDirectionAlgorithm {
+    private interface TextDirectionAlgorithm {
         int checkRtl(CharSequence charSequence, int i, int i2);
     }
 
@@ -46,7 +43,6 @@ public final class TextDirectionHeuristicsCompat {
         return 1;
     }
 
-    /* loaded from: classes2.dex */
     private static abstract class TextDirectionHeuristicImpl implements TextDirectionHeuristicCompat {
         private final TextDirectionAlgorithm mAlgorithm;
 
@@ -56,12 +52,12 @@ public final class TextDirectionHeuristicsCompat {
             this.mAlgorithm = textDirectionAlgorithm;
         }
 
-        @Override // androidx.core.text.TextDirectionHeuristicCompat
+        @Override
         public boolean isRtl(char[] cArr, int i, int i2) {
             return isRtl(CharBuffer.wrap(cArr), i, i2);
         }
 
-        @Override // androidx.core.text.TextDirectionHeuristicCompat
+        @Override
         public boolean isRtl(CharSequence charSequence, int i, int i2) {
             if (charSequence == null || i < 0 || i2 < 0 || charSequence.length() - i2 < i) {
                 throw new IllegalArgumentException();
@@ -84,7 +80,6 @@ public final class TextDirectionHeuristicsCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     private static class TextDirectionHeuristicInternal extends TextDirectionHeuristicImpl {
         private final boolean mDefaultIsRtl;
 
@@ -93,17 +88,16 @@ public final class TextDirectionHeuristicsCompat {
             this.mDefaultIsRtl = z;
         }
 
-        @Override // androidx.core.text.TextDirectionHeuristicsCompat.TextDirectionHeuristicImpl
+        @Override
         protected boolean defaultIsRtl() {
             return this.mDefaultIsRtl;
         }
     }
 
-    /* loaded from: classes2.dex */
     private static class FirstStrong implements TextDirectionAlgorithm {
         static final FirstStrong INSTANCE = new FirstStrong();
 
-        @Override // androidx.core.text.TextDirectionHeuristicsCompat.TextDirectionAlgorithm
+        @Override
         public int checkRtl(CharSequence charSequence, int i, int i2) {
             int i3 = i2 + i;
             int i4 = 2;
@@ -118,12 +112,11 @@ public final class TextDirectionHeuristicsCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     private static class AnyStrong implements TextDirectionAlgorithm {
         static final AnyStrong INSTANCE_RTL = new AnyStrong(true);
         private final boolean mLookForRtl;
 
-        @Override // androidx.core.text.TextDirectionHeuristicsCompat.TextDirectionAlgorithm
+        @Override
         public int checkRtl(CharSequence charSequence, int i, int i2) {
             int i3 = i2 + i;
             boolean z = false;
@@ -155,7 +148,6 @@ public final class TextDirectionHeuristicsCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     private static class TextDirectionHeuristicLocale extends TextDirectionHeuristicImpl {
         static final TextDirectionHeuristicLocale INSTANCE = new TextDirectionHeuristicLocale();
 
@@ -163,7 +155,7 @@ public final class TextDirectionHeuristicsCompat {
             super(null);
         }
 
-        @Override // androidx.core.text.TextDirectionHeuristicsCompat.TextDirectionHeuristicImpl
+        @Override
         protected boolean defaultIsRtl() {
             return TextUtilsCompat.getLayoutDirectionFromLocale(Locale.getDefault()) == 1;
         }

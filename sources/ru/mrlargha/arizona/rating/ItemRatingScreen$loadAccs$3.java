@@ -10,100 +10,113 @@ import kotlin.coroutines.jvm.internal.DebugMetadata;
 import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.CoroutineScope;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: ItemRatingScreen.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
 @DebugMetadata(c = "ru.mrlargha.arizona.rating.ItemRatingScreen$loadAccs$3", f = "ItemRatingScreen.kt", i = {}, l = {275, 276}, m = "invokeSuspend", n = {}, nl = {276, 279}, s = {}, v = 2)
-/* loaded from: classes6.dex */
-public final class ItemRatingScreen$loadAccs$3 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+final class ItemRatingScreen$loadAccs$3 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
     Object L$0;
     int label;
-    final /* synthetic */ ItemRatingScreen this$0;
+    final ItemRatingScreen this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ItemRatingScreen$loadAccs$3(ItemRatingScreen itemRatingScreen, Continuation<? super ItemRatingScreen$loadAccs$3> continuation) {
+    ItemRatingScreen$loadAccs$3(ItemRatingScreen itemRatingScreen, Continuation<? super ItemRatingScreen$loadAccs$3> continuation) {
         super(2, continuation);
         this.this$0 = itemRatingScreen;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         return new ItemRatingScreen$loadAccs$3(this.this$0, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
         return ((ItemRatingScreen$loadAccs$3) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x0037, code lost:
-        if (r7 == r0) goto L14;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:14:0x0059, code lost:
-        if (kotlinx.coroutines.BuildersKt.withContext(kotlinx.coroutines.Dispatchers.getMain(), new ru.mrlargha.arizona.rating.ItemRatingScreen$loadAccs$3.AnonymousClass1(r6.this$0, null), r6) == r0) goto L14;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:15:0x005b, code lost:
-        return r0;
-     */
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final Object invokeSuspend(Object obj) {
-        ItemRatingScreen itemRatingScreen;
-        RatingApi ratingApi;
-        Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        int i = this.label;
-        if (i == 0) {
-            ResultKt.throwOnFailure(obj);
-            itemRatingScreen = this.this$0;
-            ratingApi = itemRatingScreen.api;
-            this.L$0 = itemRatingScreen;
-            this.label = 1;
-            obj = RatingApi.getQualityBonusesAccs$default(ratingApi, null, this, 1, null);
-        } else if (i != 1) {
-            if (i == 2) {
-                ResultKt.throwOnFailure(obj);
-                return Unit.INSTANCE;
-            }
-            throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-        } else {
-            itemRatingScreen = (ItemRatingScreen) this.L$0;
-            ResultKt.throwOnFailure(obj);
-        }
-        itemRatingScreen.bonusType = (List) obj;
-        this.L$0 = null;
-        this.label = 2;
+    public final java.lang.Object invokeSuspend(java.lang.Object r7) {
+        /*
+            r6 = this;
+            java.lang.Object r0 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            int r1 = r6.label
+            r2 = 2
+            r3 = 1
+            r4 = 0
+            if (r1 == 0) goto L23
+            if (r1 == r3) goto L1b
+            if (r1 != r2) goto L13
+            kotlin.ResultKt.throwOnFailure(r7)
+            goto L5c
+        L13:
+            java.lang.IllegalStateException r6 = new java.lang.IllegalStateException
+            java.lang.String r7 = "call to 'resume' before 'invoke' with coroutine"
+            r6.<init>(r7)
+            throw r6
+        L1b:
+            java.lang.Object r1 = r6.L$0
+            ru.mrlargha.arizona.rating.ItemRatingScreen r1 = (ru.mrlargha.arizona.rating.ItemRatingScreen) r1
+            kotlin.ResultKt.throwOnFailure(r7)
+            goto L3a
+        L23:
+            kotlin.ResultKt.throwOnFailure(r7)
+            ru.mrlargha.arizona.rating.ItemRatingScreen r1 = r6.this$0
+            ru.mrlargha.arizona.rating.RatingApi r7 = ru.mrlargha.arizona.rating.ItemRatingScreen.access$getApi$p(r1)
+            r5 = r6
+            kotlin.coroutines.Continuation r5 = (kotlin.coroutines.Continuation) r5
+            r6.L$0 = r1
+            r6.label = r3
+            java.lang.Object r7 = ru.mrlargha.arizona.rating.RatingApi.getQualityBonusesAccs$default(r7, r4, r5, r3, r4)
+            if (r7 != r0) goto L3a
+            goto L5b
+        L3a:
+            java.util.List r7 = (java.util.List) r7
+            ru.mrlargha.arizona.rating.ItemRatingScreen.access$setBonusType$p(r1, r7)
+            kotlinx.coroutines.MainCoroutineDispatcher r7 = kotlinx.coroutines.Dispatchers.getMain()
+            kotlin.coroutines.CoroutineContext r7 = (kotlin.coroutines.CoroutineContext) r7
+            ru.mrlargha.arizona.rating.ItemRatingScreen$loadAccs$3$1 r1 = new ru.mrlargha.arizona.rating.ItemRatingScreen$loadAccs$3$1
+            ru.mrlargha.arizona.rating.ItemRatingScreen r3 = r6.this$0
+            r1.<init>(r3, r4)
+            kotlin.jvm.functions.Function2 r1 = (kotlin.jvm.functions.Function2) r1
+            r3 = r6
+            kotlin.coroutines.Continuation r3 = (kotlin.coroutines.Continuation) r3
+            r6.L$0 = r4
+            r6.label = r2
+            java.lang.Object r6 = kotlinx.coroutines.BuildersKt.withContext(r7, r1, r3)
+            if (r6 != r0) goto L5c
+        L5b:
+            return r0
+        L5c:
+            kotlin.Unit r6 = kotlin.Unit.INSTANCE
+            return r6
+        */
+        throw new UnsupportedOperationException("Method not decompiled: ru.mrlargha.arizona.rating.ItemRatingScreen$loadAccs$3.invokeSuspend(java.lang.Object):java.lang.Object");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* compiled from: ItemRatingScreen.kt */
     @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
     @DebugMetadata(c = "ru.mrlargha.arizona.rating.ItemRatingScreen$loadAccs$3$1", f = "ItemRatingScreen.kt", i = {}, l = {}, m = "invokeSuspend", n = {}, nl = {}, s = {}, v = 2)
-    /* renamed from: ru.mrlargha.arizona.rating.ItemRatingScreen$loadAccs$3$1  reason: invalid class name */
-    /* loaded from: classes6.dex */
-    public static final class AnonymousClass1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+    static final class AnonymousClass1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
         int label;
-        final /* synthetic */ ItemRatingScreen this$0;
+        final ItemRatingScreen this$0;
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         AnonymousClass1(ItemRatingScreen itemRatingScreen, Continuation<? super AnonymousClass1> continuation) {
             super(2, continuation);
             this.this$0 = itemRatingScreen;
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
             return new AnonymousClass1(this.this$0, continuation);
         }
 
-        @Override // kotlin.jvm.functions.Function2
+        @Override
         public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
             return ((AnonymousClass1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         public final Object invokeSuspend(Object obj) {
             ItemsAdapter itemsAdapter;
             List<BonusType> list;

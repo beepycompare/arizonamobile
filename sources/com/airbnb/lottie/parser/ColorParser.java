@@ -3,15 +3,13 @@ package com.airbnb.lottie.parser;
 import android.graphics.Color;
 import com.airbnb.lottie.parser.moshi.JsonReader;
 import java.io.IOException;
-/* loaded from: classes3.dex */
 public class ColorParser implements ValueParser<Integer> {
     public static final ColorParser INSTANCE = new ColorParser();
 
     private ColorParser() {
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // com.airbnb.lottie.parser.ValueParser
+    @Override
     public Integer parse(JsonReader jsonReader, float f) throws IOException {
         boolean z = jsonReader.peek() == JsonReader.Token.BEGIN_ARRAY;
         if (z) {

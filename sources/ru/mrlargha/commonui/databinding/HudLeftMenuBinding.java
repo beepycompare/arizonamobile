@@ -12,10 +12,10 @@ import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
 import ru.mrlargha.commonui.utils.CustomTextView;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-/* loaded from: classes6.dex */
 public final class HudLeftMenuBinding implements ViewBinding {
     public final CustomCardView btnOpenBattlePass;
     public final ImageView btnOpenBattlePassIcon;
+    public final ImageView btnOpenBattlePassRender;
     public final CustomTextView btnOpenBattlePassText;
     public final FrameLayout btnOpenChallenges;
     public final ImageView btnOpenMission;
@@ -24,10 +24,11 @@ public final class HudLeftMenuBinding implements ViewBinding {
     private final LinearLayout rootView;
     public final TextView tvChallenge;
 
-    private HudLeftMenuBinding(LinearLayout rootView, CustomCardView btnOpenBattlePass, ImageView btnOpenBattlePassIcon, CustomTextView btnOpenBattlePassText, FrameLayout btnOpenChallenges, ImageView btnOpenMission, ImageView btnOpenQuest, ImageView btnOpenRadialMenu, TextView tvChallenge) {
+    private HudLeftMenuBinding(LinearLayout rootView, CustomCardView btnOpenBattlePass, ImageView btnOpenBattlePassIcon, ImageView btnOpenBattlePassRender, CustomTextView btnOpenBattlePassText, FrameLayout btnOpenChallenges, ImageView btnOpenMission, ImageView btnOpenQuest, ImageView btnOpenRadialMenu, TextView tvChallenge) {
         this.rootView = rootView;
         this.btnOpenBattlePass = btnOpenBattlePass;
         this.btnOpenBattlePassIcon = btnOpenBattlePassIcon;
+        this.btnOpenBattlePassRender = btnOpenBattlePassRender;
         this.btnOpenBattlePassText = btnOpenBattlePassText;
         this.btnOpenChallenges = btnOpenChallenges;
         this.btnOpenMission = btnOpenMission;
@@ -36,7 +37,7 @@ public final class HudLeftMenuBinding implements ViewBinding {
         this.tvChallenge = tvChallenge;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }
@@ -60,25 +61,29 @@ public final class HudLeftMenuBinding implements ViewBinding {
             i = R.id.btn_open_battle_pass_icon;
             ImageView imageView = (ImageView) ViewBindings.findChildViewById(rootView, i);
             if (imageView != null) {
-                i = R.id.btn_open_battle_pass_text;
-                CustomTextView customTextView = (CustomTextView) ViewBindings.findChildViewById(rootView, i);
-                if (customTextView != null) {
-                    i = R.id.btn_open_challenges;
-                    FrameLayout frameLayout = (FrameLayout) ViewBindings.findChildViewById(rootView, i);
-                    if (frameLayout != null) {
-                        i = R.id.btn_open_mission;
-                        ImageView imageView2 = (ImageView) ViewBindings.findChildViewById(rootView, i);
-                        if (imageView2 != null) {
-                            i = R.id.btn_open_quest;
+                i = R.id.btn_open_battle_pass_render;
+                ImageView imageView2 = (ImageView) ViewBindings.findChildViewById(rootView, i);
+                if (imageView2 != null) {
+                    i = R.id.btn_open_battle_pass_text;
+                    CustomTextView customTextView = (CustomTextView) ViewBindings.findChildViewById(rootView, i);
+                    if (customTextView != null) {
+                        i = R.id.btn_open_challenges;
+                        FrameLayout frameLayout = (FrameLayout) ViewBindings.findChildViewById(rootView, i);
+                        if (frameLayout != null) {
+                            i = R.id.btn_open_mission;
                             ImageView imageView3 = (ImageView) ViewBindings.findChildViewById(rootView, i);
                             if (imageView3 != null) {
-                                i = R.id.btn_open_radial_menu;
+                                i = R.id.btn_open_quest;
                                 ImageView imageView4 = (ImageView) ViewBindings.findChildViewById(rootView, i);
                                 if (imageView4 != null) {
-                                    i = R.id.tv_challenge;
-                                    TextView textView = (TextView) ViewBindings.findChildViewById(rootView, i);
-                                    if (textView != null) {
-                                        return new HudLeftMenuBinding((LinearLayout) rootView, customCardView, imageView, customTextView, frameLayout, imageView2, imageView3, imageView4, textView);
+                                    i = R.id.btn_open_radial_menu;
+                                    ImageView imageView5 = (ImageView) ViewBindings.findChildViewById(rootView, i);
+                                    if (imageView5 != null) {
+                                        i = R.id.tv_challenge;
+                                        TextView textView = (TextView) ViewBindings.findChildViewById(rootView, i);
+                                        if (textView != null) {
+                                            return new HudLeftMenuBinding((LinearLayout) rootView, customCardView, imageView, imageView2, customTextView, frameLayout, imageView3, imageView4, imageView5, textView);
+                                        }
                                     }
                                 }
                             }

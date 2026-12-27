@@ -1,11 +1,8 @@
 package io.appmetrica.analytics.impl;
-/* loaded from: classes5.dex */
 public final class I9 {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final String f597a;
+    public final String f596a;
 
     public I9(String str) {
-        this.f597a = str;
+        this.f596a = str;
     }
 }

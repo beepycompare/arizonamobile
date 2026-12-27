@@ -18,7 +18,6 @@ import androidx.core.util.ObjectsCompat;
 import androidx.core.util.Preconditions;
 import androidx.core.view.ContentInfoCompat;
 import androidx.core.view.ViewCompat;
-/* loaded from: classes2.dex */
 public final class InputConnectionCompat {
     private static final String COMMIT_CONTENT_ACTION = "androidx.core.view.inputmethod.InputConnectionCompat.COMMIT_CONTENT";
     private static final String COMMIT_CONTENT_CONTENT_URI_INTEROP_KEY = "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_URI";
@@ -38,16 +37,10 @@ public final class InputConnectionCompat {
     public static final int INPUT_CONTENT_GRANT_READ_URI_PERMISSION = 1;
     private static final String LOG_TAG = "InputConnectionCompat";
 
-    /* loaded from: classes2.dex */
     public interface OnCommitContentListener {
         boolean onCommitContent(InputContentInfoCompat inputContentInfoCompat, int i, Bundle bundle);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r0v0 */
-    /* JADX WARN: Type inference failed for: r0v3, types: [int, boolean] */
-    /* JADX WARN: Type inference failed for: r0v5 */
-    /* JADX WARN: Type inference failed for: r0v6 */
     static boolean handlePerformPrivateCommand(String str, Bundle bundle, OnCommitContentListener onCommitContentListener) {
         boolean z;
         String str2;
@@ -192,8 +185,8 @@ public final class InputConnectionCompat {
         ObjectsCompat.requireNonNull(editorInfo, "editorInfo must be non-null");
         ObjectsCompat.requireNonNull(onCommitContentListener, "onCommitContentListener must be non-null");
         if (Build.VERSION.SDK_INT >= 25) {
-            return new InputConnectionWrapper(inputConnection, false) { // from class: androidx.core.view.inputmethod.InputConnectionCompat.1
-                @Override // android.view.inputmethod.InputConnectionWrapper, android.view.inputmethod.InputConnection
+            return new InputConnectionWrapper(inputConnection, false) {
+                @Override
                 public boolean commitContent(InputContentInfo inputContentInfo, int i, Bundle bundle) {
                     if (onCommitContentListener.onCommitContent(InputContentInfoCompat.wrap(inputContentInfo), i, bundle)) {
                         return true;
@@ -202,8 +195,8 @@ public final class InputConnectionCompat {
                 }
             };
         }
-        return EditorInfoCompat.getContentMimeTypes(editorInfo).length == 0 ? inputConnection : new InputConnectionWrapper(inputConnection, false) { // from class: androidx.core.view.inputmethod.InputConnectionCompat.2
-            @Override // android.view.inputmethod.InputConnectionWrapper, android.view.inputmethod.InputConnection
+        return EditorInfoCompat.getContentMimeTypes(editorInfo).length == 0 ? inputConnection : new InputConnectionWrapper(inputConnection, false) {
+            @Override
             public boolean performPrivateCommand(String str, Bundle bundle) {
                 if (InputConnectionCompat.handlePerformPrivateCommand(str, bundle, onCommitContentListener)) {
                     return true;
@@ -219,16 +212,15 @@ public final class InputConnectionCompat {
 
     private static OnCommitContentListener createOnCommitContentListenerUsingPerformReceiveContent(final View view) {
         Preconditions.checkNotNull(view);
-        return new OnCommitContentListener() { // from class: androidx.core.view.inputmethod.InputConnectionCompat$$ExternalSyntheticLambda0
-            @Override // androidx.core.view.inputmethod.InputConnectionCompat.OnCommitContentListener
+        return new OnCommitContentListener() {
+            @Override
             public final boolean onCommitContent(InputContentInfoCompat inputContentInfoCompat, int i, Bundle bundle) {
                 return InputConnectionCompat.lambda$createOnCommitContentListenerUsingPerformReceiveContent$0(view, inputContentInfoCompat, i, bundle);
             }
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ boolean lambda$createOnCommitContentListenerUsingPerformReceiveContent$0(View view, InputContentInfoCompat inputContentInfoCompat, int i, Bundle bundle) {
+    static boolean lambda$createOnCommitContentListenerUsingPerformReceiveContent$0(View view, InputContentInfoCompat inputContentInfoCompat, int i, Bundle bundle) {
         if (Build.VERSION.SDK_INT >= 25 && (i & 1) != 0) {
             try {
                 inputContentInfoCompat.requestPermission();
@@ -243,7 +235,6 @@ public final class InputConnectionCompat {
         return ViewCompat.performReceiveContent(view, new ContentInfoCompat.Builder(new ClipData(inputContentInfoCompat.getDescription(), new ClipData.Item(inputContentInfoCompat.getContentUri())), 2).setLinkUri(inputContentInfoCompat.getLinkUri()).setExtras(bundle).build()) == null;
     }
 
-    /* loaded from: classes2.dex */
     static class Api25Impl {
         private Api25Impl() {
         }

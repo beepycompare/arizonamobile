@@ -12,7 +12,6 @@ import androidx.appcompat.graphics.drawable.DrawerArrowDrawable;
 import androidx.appcompat.widget.Toolbar;
 import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
-/* loaded from: classes.dex */
 public class ActionBarDrawerToggle implements DrawerLayout.DrawerListener {
     private final Delegate mActivityImpl;
     private final int mCloseDrawerContentDescRes;
@@ -26,7 +25,6 @@ public class ActionBarDrawerToggle implements DrawerLayout.DrawerListener {
     View.OnClickListener mToolbarNavigationClickListener;
     private boolean mWarnedForDisplayHomeAsUp;
 
-    /* loaded from: classes.dex */
     public interface Delegate {
         Context getActionBarThemedContext();
 
@@ -39,12 +37,11 @@ public class ActionBarDrawerToggle implements DrawerLayout.DrawerListener {
         void setActionBarUpIndicator(Drawable drawable, int i);
     }
 
-    /* loaded from: classes.dex */
     public interface DelegateProvider {
         Delegate getDrawerToggleDelegate();
     }
 
-    @Override // androidx.drawerlayout.widget.DrawerLayout.DrawerListener
+    @Override
     public void onDrawerStateChanged(int i) {
     }
 
@@ -62,8 +59,8 @@ public class ActionBarDrawerToggle implements DrawerLayout.DrawerListener {
         this.mWarnedForDisplayHomeAsUp = false;
         if (toolbar != null) {
             this.mActivityImpl = new ToolbarCompatDelegate(toolbar);
-            toolbar.setNavigationOnClickListener(new View.OnClickListener() { // from class: androidx.appcompat.app.ActionBarDrawerToggle.1
-                @Override // android.view.View.OnClickListener
+            toolbar.setNavigationOnClickListener(new View.OnClickListener() {
+                @Override
                 public void onClick(View view) {
                     boolean z = ActionBarDrawerToggle.this.mDrawerIndicatorEnabled;
                     ActionBarDrawerToggle actionBarDrawerToggle = ActionBarDrawerToggle.this;
@@ -179,7 +176,7 @@ public class ActionBarDrawerToggle implements DrawerLayout.DrawerListener {
         return this.mDrawerSlideAnimationEnabled;
     }
 
-    @Override // androidx.drawerlayout.widget.DrawerLayout.DrawerListener
+    @Override
     public void onDrawerSlide(View view, float f) {
         if (this.mDrawerSlideAnimationEnabled) {
             setPosition(Math.min(1.0f, Math.max(0.0f, f)));
@@ -188,7 +185,7 @@ public class ActionBarDrawerToggle implements DrawerLayout.DrawerListener {
         }
     }
 
-    @Override // androidx.drawerlayout.widget.DrawerLayout.DrawerListener
+    @Override
     public void onDrawerOpened(View view) {
         setPosition(1.0f);
         if (this.mDrawerIndicatorEnabled) {
@@ -196,7 +193,7 @@ public class ActionBarDrawerToggle implements DrawerLayout.DrawerListener {
         }
     }
 
-    @Override // androidx.drawerlayout.widget.DrawerLayout.DrawerListener
+    @Override
     public void onDrawerClosed(View view) {
         setPosition(0.0f);
         if (this.mDrawerIndicatorEnabled) {
@@ -237,7 +234,6 @@ public class ActionBarDrawerToggle implements DrawerLayout.DrawerListener {
         this.mSlider.setProgress(f);
     }
 
-    /* loaded from: classes.dex */
     private static class FrameworkActionBarDelegate implements Delegate {
         private final Activity mActivity;
 
@@ -245,7 +241,7 @@ public class ActionBarDrawerToggle implements DrawerLayout.DrawerListener {
             this.mActivity = activity;
         }
 
-        @Override // androidx.appcompat.app.ActionBarDrawerToggle.Delegate
+        @Override
         public Drawable getThemeUpIndicator() {
             TypedArray obtainStyledAttributes = getActionBarThemedContext().obtainStyledAttributes(null, new int[]{16843531}, 16843470, 0);
             Drawable drawable = obtainStyledAttributes.getDrawable(0);
@@ -253,7 +249,7 @@ public class ActionBarDrawerToggle implements DrawerLayout.DrawerListener {
             return drawable;
         }
 
-        @Override // androidx.appcompat.app.ActionBarDrawerToggle.Delegate
+        @Override
         public Context getActionBarThemedContext() {
             android.app.ActionBar actionBar = this.mActivity.getActionBar();
             if (actionBar != null) {
@@ -262,13 +258,13 @@ public class ActionBarDrawerToggle implements DrawerLayout.DrawerListener {
             return this.mActivity;
         }
 
-        @Override // androidx.appcompat.app.ActionBarDrawerToggle.Delegate
+        @Override
         public boolean isNavigationVisible() {
             android.app.ActionBar actionBar = this.mActivity.getActionBar();
             return (actionBar == null || (actionBar.getDisplayOptions() & 4) == 0) ? false : true;
         }
 
-        @Override // androidx.appcompat.app.ActionBarDrawerToggle.Delegate
+        @Override
         public void setActionBarUpIndicator(Drawable drawable, int i) {
             android.app.ActionBar actionBar = this.mActivity.getActionBar();
             if (actionBar != null) {
@@ -277,7 +273,7 @@ public class ActionBarDrawerToggle implements DrawerLayout.DrawerListener {
             }
         }
 
-        @Override // androidx.appcompat.app.ActionBarDrawerToggle.Delegate
+        @Override
         public void setActionBarDescription(int i) {
             android.app.ActionBar actionBar = this.mActivity.getActionBar();
             if (actionBar != null) {
@@ -286,13 +282,12 @@ public class ActionBarDrawerToggle implements DrawerLayout.DrawerListener {
         }
     }
 
-    /* loaded from: classes.dex */
     static class ToolbarCompatDelegate implements Delegate {
         final CharSequence mDefaultContentDescription;
         final Drawable mDefaultUpIndicator;
         final Toolbar mToolbar;
 
-        @Override // androidx.appcompat.app.ActionBarDrawerToggle.Delegate
+        @Override
         public boolean isNavigationVisible() {
             return true;
         }
@@ -303,13 +298,13 @@ public class ActionBarDrawerToggle implements DrawerLayout.DrawerListener {
             this.mDefaultContentDescription = toolbar.getNavigationContentDescription();
         }
 
-        @Override // androidx.appcompat.app.ActionBarDrawerToggle.Delegate
+        @Override
         public void setActionBarUpIndicator(Drawable drawable, int i) {
             this.mToolbar.setNavigationIcon(drawable);
             setActionBarDescription(i);
         }
 
-        @Override // androidx.appcompat.app.ActionBarDrawerToggle.Delegate
+        @Override
         public void setActionBarDescription(int i) {
             Toolbar toolbar = this.mToolbar;
             if (i == 0) {
@@ -319,12 +314,12 @@ public class ActionBarDrawerToggle implements DrawerLayout.DrawerListener {
             }
         }
 
-        @Override // androidx.appcompat.app.ActionBarDrawerToggle.Delegate
+        @Override
         public Drawable getThemeUpIndicator() {
             return this.mDefaultUpIndicator;
         }
 
-        @Override // androidx.appcompat.app.ActionBarDrawerToggle.Delegate
+        @Override
         public Context getActionBarThemedContext() {
             return this.mToolbar.getContext();
         }

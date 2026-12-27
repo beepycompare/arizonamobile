@@ -11,22 +11,18 @@ import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: DatePicker.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class DatePickerKt$MonthsNavigation$1$1 implements Function2<Composer, Integer, Unit> {
-    final /* synthetic */ DatePickerColors $colors;
-    final /* synthetic */ String $yearPickerText;
+final class DatePickerKt$MonthsNavigation$1$1 implements Function2<Composer, Integer, Unit> {
+    final DatePickerColors $colors;
+    final String $yearPickerText;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public DatePickerKt$MonthsNavigation$1$1(String str, DatePickerColors datePickerColors) {
+    DatePickerKt$MonthsNavigation$1$1(String str, DatePickerColors datePickerColors) {
         this.$yearPickerText = str;
         this.$colors = datePickerColors;
     }
 
-    @Override // kotlin.jvm.functions.Function2
-    public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    @Override
+    public Unit invoke(Composer composer, Integer num) {
         invoke(composer, num.intValue());
         return Unit.INSTANCE;
     }
@@ -47,8 +43,8 @@ public final class DatePickerKt$MonthsNavigation$1$1 implements Function2<Compos
         final String str2 = this.$yearPickerText;
         Object rememberedValue = composer.rememberedValue();
         if (changed || rememberedValue == Composer.Companion.getEmpty()) {
-            rememberedValue = new Function1() { // from class: androidx.compose.material3.DatePickerKt$MonthsNavigation$1$1$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function1
+            rememberedValue = new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return DatePickerKt$MonthsNavigation$1$1.invoke$lambda$1$lambda$0(str2, (SemanticsPropertyReceiver) obj);
                 }
@@ -62,8 +58,7 @@ public final class DatePickerKt$MonthsNavigation$1$1 implements Function2<Compos
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invoke$lambda$1$lambda$0(String str, SemanticsPropertyReceiver semanticsPropertyReceiver) {
+    static final Unit invoke$lambda$1$lambda$0(String str, SemanticsPropertyReceiver semanticsPropertyReceiver) {
         SemanticsPropertiesKt.m7396setLiveRegionhR3wRGc(semanticsPropertyReceiver, LiveRegionMode.Companion.m7370getPolite0phEisY());
         SemanticsPropertiesKt.setContentDescription(semanticsPropertyReceiver, str);
         return Unit.INSTANCE;

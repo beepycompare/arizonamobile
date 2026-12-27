@@ -6,19 +6,15 @@ import androidx.datastore.preferences.protobuf.WireFormat;
 import com.google.common.base.Ascii;
 import java.io.IOException;
 import java.util.List;
-/* JADX INFO: Access modifiers changed from: package-private */
 @CheckReturnValue
-/* loaded from: classes2.dex */
-public final class ArrayDecoders {
+final class ArrayDecoders {
     static final int DEFAULT_RECURSION_LIMIT = 100;
     private static volatile int recursionLimit = 100;
 
     private ArrayDecoders() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static final class Registers {
+    static final class Registers {
         public final ExtensionRegistryLite extensionRegistry;
         public int int1;
         public long long1;
@@ -29,15 +25,13 @@ public final class ArrayDecoders {
             this.extensionRegistry = ExtensionRegistryLite.getEmptyRegistry();
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public Registers(ExtensionRegistryLite extensionRegistry) {
+        Registers(ExtensionRegistryLite extensionRegistry) {
             extensionRegistry.getClass();
             this.extensionRegistry = extensionRegistry;
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int decodeVarint32(byte[] data, int position, Registers registers) {
+    static int decodeVarint32(byte[] data, int position, Registers registers) {
         int i = position + 1;
         byte b = data[position];
         if (b >= 0) {
@@ -47,8 +41,7 @@ public final class ArrayDecoders {
         return decodeVarint32(b, data, i, registers);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int decodeVarint32(int firstByte, byte[] data, int position, Registers registers) {
+    static int decodeVarint32(int firstByte, byte[] data, int position, Registers registers) {
         int i = firstByte & 127;
         int i2 = position + 1;
         byte b = data[position];
@@ -88,8 +81,7 @@ public final class ArrayDecoders {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int decodeVarint64(byte[] data, int position, Registers registers) {
+    static int decodeVarint64(byte[] data, int position, Registers registers) {
         int i = position + 1;
         long j = data[position];
         if (j >= 0) {
@@ -116,28 +108,23 @@ public final class ArrayDecoders {
         return i;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int decodeFixed32(byte[] data, int position) {
+    static int decodeFixed32(byte[] data, int position) {
         return ((data[position + 3] & 255) << 24) | (data[position] & 255) | ((data[position + 1] & 255) << 8) | ((data[position + 2] & 255) << 16);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static long decodeFixed64(byte[] data, int position) {
+    static long decodeFixed64(byte[] data, int position) {
         return ((data[position + 7] & 255) << 56) | (data[position] & 255) | ((data[position + 1] & 255) << 8) | ((data[position + 2] & 255) << 16) | ((data[position + 3] & 255) << 24) | ((data[position + 4] & 255) << 32) | ((data[position + 5] & 255) << 40) | ((data[position + 6] & 255) << 48);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static double decodeDouble(byte[] data, int position) {
+    static double decodeDouble(byte[] data, int position) {
         return Double.longBitsToDouble(decodeFixed64(data, position));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static float decodeFloat(byte[] data, int position) {
+    static float decodeFloat(byte[] data, int position) {
         return Float.intBitsToFloat(decodeFixed32(data, position));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int decodeString(byte[] data, int position, Registers registers) throws InvalidProtocolBufferException {
+    static int decodeString(byte[] data, int position, Registers registers) throws InvalidProtocolBufferException {
         int decodeVarint32 = decodeVarint32(data, position, registers);
         int i = registers.int1;
         if (i >= 0) {
@@ -151,8 +138,7 @@ public final class ArrayDecoders {
         throw InvalidProtocolBufferException.negativeSize();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int decodeStringRequireUtf8(byte[] data, int position, Registers registers) throws InvalidProtocolBufferException {
+    static int decodeStringRequireUtf8(byte[] data, int position, Registers registers) throws InvalidProtocolBufferException {
         int decodeVarint32 = decodeVarint32(data, position, registers);
         int i = registers.int1;
         if (i >= 0) {
@@ -166,8 +152,7 @@ public final class ArrayDecoders {
         throw InvalidProtocolBufferException.negativeSize();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int decodeBytes(byte[] data, int position, Registers registers) throws InvalidProtocolBufferException {
+    static int decodeBytes(byte[] data, int position, Registers registers) throws InvalidProtocolBufferException {
         int decodeVarint32 = decodeVarint32(data, position, registers);
         int i = registers.int1;
         if (i < 0) {
@@ -184,8 +169,7 @@ public final class ArrayDecoders {
         throw InvalidProtocolBufferException.truncatedMessage();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int decodeMessageField(Schema schema, byte[] data, int position, int limit, Registers registers) throws IOException {
+    static int decodeMessageField(Schema schema, byte[] data, int position, int limit, Registers registers) throws IOException {
         Object newInstance = schema.newInstance();
         int mergeMessageField = mergeMessageField(newInstance, schema, data, position, limit, registers);
         schema.makeImmutable(newInstance);
@@ -201,8 +185,7 @@ public final class ArrayDecoders {
         return mergeGroupField;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int mergeMessageField(Object msg, Schema schema, byte[] data, int position, int limit, Registers registers) throws IOException {
+    static int mergeMessageField(Object msg, Schema schema, byte[] data, int position, int limit, Registers registers) throws IOException {
         int i = position + 1;
         int i2 = data[position];
         if (i2 < 0) {
@@ -222,8 +205,7 @@ public final class ArrayDecoders {
         return i4;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int mergeGroupField(Object msg, Schema schema, byte[] data, int position, int limit, int endGroup, Registers registers) throws IOException {
+    static int mergeGroupField(Object msg, Schema schema, byte[] data, int position, int limit, int endGroup, Registers registers) throws IOException {
         registers.recursionDepth++;
         checkRecursionLimit(registers.recursionDepth);
         int parseMessage = ((MessageSchema) schema).parseMessage(msg, data, position, limit, endGroup, registers);
@@ -232,8 +214,7 @@ public final class ArrayDecoders {
         return parseMessage;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int decodeVarint32List(int tag, byte[] data, int position, int limit, Internal.ProtobufList<?> list, Registers registers) {
+    static int decodeVarint32List(int tag, byte[] data, int position, int limit, Internal.ProtobufList<?> list, Registers registers) {
         IntArrayList intArrayList = (IntArrayList) list;
         int decodeVarint32 = decodeVarint32(data, position, registers);
         intArrayList.addInt(registers.int1);
@@ -248,8 +229,7 @@ public final class ArrayDecoders {
         return decodeVarint32;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int decodeVarint64List(int tag, byte[] data, int position, int limit, Internal.ProtobufList<?> list, Registers registers) {
+    static int decodeVarint64List(int tag, byte[] data, int position, int limit, Internal.ProtobufList<?> list, Registers registers) {
         LongArrayList longArrayList = (LongArrayList) list;
         int decodeVarint64 = decodeVarint64(data, position, registers);
         longArrayList.addLong(registers.long1);
@@ -264,8 +244,7 @@ public final class ArrayDecoders {
         return decodeVarint64;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int decodeFixed32List(int tag, byte[] data, int position, int limit, Internal.ProtobufList<?> list, Registers registers) {
+    static int decodeFixed32List(int tag, byte[] data, int position, int limit, Internal.ProtobufList<?> list, Registers registers) {
         IntArrayList intArrayList = (IntArrayList) list;
         intArrayList.addInt(decodeFixed32(data, position));
         int i = position + 4;
@@ -280,8 +259,7 @@ public final class ArrayDecoders {
         return i;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int decodeFixed64List(int tag, byte[] data, int position, int limit, Internal.ProtobufList<?> list, Registers registers) {
+    static int decodeFixed64List(int tag, byte[] data, int position, int limit, Internal.ProtobufList<?> list, Registers registers) {
         LongArrayList longArrayList = (LongArrayList) list;
         longArrayList.addLong(decodeFixed64(data, position));
         int i = position + 8;
@@ -296,8 +274,7 @@ public final class ArrayDecoders {
         return i;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int decodeFloatList(int tag, byte[] data, int position, int limit, Internal.ProtobufList<?> list, Registers registers) {
+    static int decodeFloatList(int tag, byte[] data, int position, int limit, Internal.ProtobufList<?> list, Registers registers) {
         FloatArrayList floatArrayList = (FloatArrayList) list;
         floatArrayList.addFloat(decodeFloat(data, position));
         int i = position + 4;
@@ -312,8 +289,7 @@ public final class ArrayDecoders {
         return i;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int decodeDoubleList(int tag, byte[] data, int position, int limit, Internal.ProtobufList<?> list, Registers registers) {
+    static int decodeDoubleList(int tag, byte[] data, int position, int limit, Internal.ProtobufList<?> list, Registers registers) {
         DoubleArrayList doubleArrayList = (DoubleArrayList) list;
         doubleArrayList.addDouble(decodeDouble(data, position));
         int i = position + 8;
@@ -328,8 +304,7 @@ public final class ArrayDecoders {
         return i;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int decodeBoolList(int tag, byte[] data, int position, int limit, Internal.ProtobufList<?> list, Registers registers) {
+    static int decodeBoolList(int tag, byte[] data, int position, int limit, Internal.ProtobufList<?> list, Registers registers) {
         BooleanArrayList booleanArrayList = (BooleanArrayList) list;
         int decodeVarint64 = decodeVarint64(data, position, registers);
         booleanArrayList.addBoolean(registers.long1 != 0);
@@ -344,8 +319,7 @@ public final class ArrayDecoders {
         return decodeVarint64;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int decodeSInt32List(int tag, byte[] data, int position, int limit, Internal.ProtobufList<?> list, Registers registers) {
+    static int decodeSInt32List(int tag, byte[] data, int position, int limit, Internal.ProtobufList<?> list, Registers registers) {
         IntArrayList intArrayList = (IntArrayList) list;
         int decodeVarint32 = decodeVarint32(data, position, registers);
         intArrayList.addInt(CodedInputStream.decodeZigZag32(registers.int1));
@@ -360,8 +334,7 @@ public final class ArrayDecoders {
         return decodeVarint32;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int decodeSInt64List(int tag, byte[] data, int position, int limit, Internal.ProtobufList<?> list, Registers registers) {
+    static int decodeSInt64List(int tag, byte[] data, int position, int limit, Internal.ProtobufList<?> list, Registers registers) {
         LongArrayList longArrayList = (LongArrayList) list;
         int decodeVarint64 = decodeVarint64(data, position, registers);
         longArrayList.addLong(CodedInputStream.decodeZigZag64(registers.long1));
@@ -376,8 +349,7 @@ public final class ArrayDecoders {
         return decodeVarint64;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int decodePackedVarint32List(byte[] data, int position, Internal.ProtobufList<?> list, Registers registers) throws IOException {
+    static int decodePackedVarint32List(byte[] data, int position, Internal.ProtobufList<?> list, Registers registers) throws IOException {
         IntArrayList intArrayList = (IntArrayList) list;
         int decodeVarint32 = decodeVarint32(data, position, registers);
         int i = registers.int1 + decodeVarint32;
@@ -391,8 +363,7 @@ public final class ArrayDecoders {
         throw InvalidProtocolBufferException.truncatedMessage();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int decodePackedVarint64List(byte[] data, int position, Internal.ProtobufList<?> list, Registers registers) throws IOException {
+    static int decodePackedVarint64List(byte[] data, int position, Internal.ProtobufList<?> list, Registers registers) throws IOException {
         LongArrayList longArrayList = (LongArrayList) list;
         int decodeVarint32 = decodeVarint32(data, position, registers);
         int i = registers.int1 + decodeVarint32;
@@ -406,8 +377,7 @@ public final class ArrayDecoders {
         throw InvalidProtocolBufferException.truncatedMessage();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int decodePackedFixed32List(byte[] data, int position, Internal.ProtobufList<?> list, Registers registers) throws IOException {
+    static int decodePackedFixed32List(byte[] data, int position, Internal.ProtobufList<?> list, Registers registers) throws IOException {
         IntArrayList intArrayList = (IntArrayList) list;
         int decodeVarint32 = decodeVarint32(data, position, registers);
         int i = registers.int1 + decodeVarint32;
@@ -421,8 +391,7 @@ public final class ArrayDecoders {
         throw InvalidProtocolBufferException.truncatedMessage();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int decodePackedFixed64List(byte[] data, int position, Internal.ProtobufList<?> list, Registers registers) throws IOException {
+    static int decodePackedFixed64List(byte[] data, int position, Internal.ProtobufList<?> list, Registers registers) throws IOException {
         LongArrayList longArrayList = (LongArrayList) list;
         int decodeVarint32 = decodeVarint32(data, position, registers);
         int i = registers.int1 + decodeVarint32;
@@ -436,8 +405,7 @@ public final class ArrayDecoders {
         throw InvalidProtocolBufferException.truncatedMessage();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int decodePackedFloatList(byte[] data, int position, Internal.ProtobufList<?> list, Registers registers) throws IOException {
+    static int decodePackedFloatList(byte[] data, int position, Internal.ProtobufList<?> list, Registers registers) throws IOException {
         FloatArrayList floatArrayList = (FloatArrayList) list;
         int decodeVarint32 = decodeVarint32(data, position, registers);
         int i = registers.int1 + decodeVarint32;
@@ -451,8 +419,7 @@ public final class ArrayDecoders {
         throw InvalidProtocolBufferException.truncatedMessage();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int decodePackedDoubleList(byte[] data, int position, Internal.ProtobufList<?> list, Registers registers) throws IOException {
+    static int decodePackedDoubleList(byte[] data, int position, Internal.ProtobufList<?> list, Registers registers) throws IOException {
         DoubleArrayList doubleArrayList = (DoubleArrayList) list;
         int decodeVarint32 = decodeVarint32(data, position, registers);
         int i = registers.int1 + decodeVarint32;
@@ -466,8 +433,7 @@ public final class ArrayDecoders {
         throw InvalidProtocolBufferException.truncatedMessage();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int decodePackedBoolList(byte[] data, int position, Internal.ProtobufList<?> list, Registers registers) throws IOException {
+    static int decodePackedBoolList(byte[] data, int position, Internal.ProtobufList<?> list, Registers registers) throws IOException {
         BooleanArrayList booleanArrayList = (BooleanArrayList) list;
         int decodeVarint32 = decodeVarint32(data, position, registers);
         int i = registers.int1 + decodeVarint32;
@@ -481,8 +447,7 @@ public final class ArrayDecoders {
         throw InvalidProtocolBufferException.truncatedMessage();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int decodePackedSInt32List(byte[] data, int position, Internal.ProtobufList<?> list, Registers registers) throws IOException {
+    static int decodePackedSInt32List(byte[] data, int position, Internal.ProtobufList<?> list, Registers registers) throws IOException {
         IntArrayList intArrayList = (IntArrayList) list;
         int decodeVarint32 = decodeVarint32(data, position, registers);
         int i = registers.int1 + decodeVarint32;
@@ -496,8 +461,7 @@ public final class ArrayDecoders {
         throw InvalidProtocolBufferException.truncatedMessage();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int decodePackedSInt64List(byte[] data, int position, Internal.ProtobufList<?> list, Registers registers) throws IOException {
+    static int decodePackedSInt64List(byte[] data, int position, Internal.ProtobufList<?> list, Registers registers) throws IOException {
         LongArrayList longArrayList = (LongArrayList) list;
         int decodeVarint32 = decodeVarint32(data, position, registers);
         int i = registers.int1 + decodeVarint32;
@@ -511,149 +475,181 @@ public final class ArrayDecoders {
         throw InvalidProtocolBufferException.truncatedMessage();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Removed duplicated region for block: B:10:0x001d  */
-    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:8:0x001a -> B:9:0x001b). Please submit an issue!!! */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static int decodeStringList(int tag, byte[] data, int position, int limit, Internal.ProtobufList<?> list, Registers registers) throws InvalidProtocolBufferException {
-        int decodeVarint32 = decodeVarint32(data, position, registers);
-        int i = registers.int1;
-        if (i >= 0) {
-            if (i == 0) {
-                list.add("");
-                while (decodeVarint32 < limit) {
-                    int decodeVarint322 = decodeVarint32(data, decodeVarint32, registers);
-                    if (tag != registers.int1) {
-                        break;
-                    }
-                    decodeVarint32 = decodeVarint32(data, decodeVarint322, registers);
-                    i = registers.int1;
-                    if (i < 0) {
-                        throw InvalidProtocolBufferException.negativeSize();
-                    }
-                    if (i == 0) {
-                        list.add("");
-                    } else {
-                        list.add(new String(data, decodeVarint32, i, Internal.UTF_8));
-                        decodeVarint32 += i;
-                        while (decodeVarint32 < limit) {
-                        }
-                    }
-                }
-                return decodeVarint32;
-            }
-            list.add(new String(data, decodeVarint32, i, Internal.UTF_8));
-            decodeVarint32 += i;
-            while (decodeVarint32 < limit) {
-            }
-            return decodeVarint32;
-        }
-        throw InvalidProtocolBufferException.negativeSize();
+    static int decodeStringList(int r4, byte[] r5, int r6, int r7, androidx.datastore.preferences.protobuf.Internal.ProtobufList<?> r8, androidx.datastore.preferences.protobuf.ArrayDecoders.Registers r9) throws androidx.datastore.preferences.protobuf.InvalidProtocolBufferException {
+        /*
+            int r6 = decodeVarint32(r5, r6, r9)
+            int r0 = r9.int1
+            if (r0 < 0) goto L45
+            java.lang.String r1 = ""
+            if (r0 != 0) goto L10
+            r8.add(r1)
+            goto L1b
+        L10:
+            java.lang.String r2 = new java.lang.String
+            java.nio.charset.Charset r3 = androidx.datastore.preferences.protobuf.Internal.UTF_8
+            r2.<init>(r5, r6, r0, r3)
+            r8.add(r2)
+        L1a:
+            int r6 = r6 + r0
+        L1b:
+            if (r6 >= r7) goto L44
+            int r0 = decodeVarint32(r5, r6, r9)
+            int r2 = r9.int1
+            if (r4 == r2) goto L26
+            goto L44
+        L26:
+            int r6 = decodeVarint32(r5, r0, r9)
+            int r0 = r9.int1
+            if (r0 < 0) goto L3f
+            if (r0 != 0) goto L34
+            r8.add(r1)
+            goto L1b
+        L34:
+            java.lang.String r2 = new java.lang.String
+            java.nio.charset.Charset r3 = androidx.datastore.preferences.protobuf.Internal.UTF_8
+            r2.<init>(r5, r6, r0, r3)
+            r8.add(r2)
+            goto L1a
+        L3f:
+            androidx.datastore.preferences.protobuf.InvalidProtocolBufferException r4 = androidx.datastore.preferences.protobuf.InvalidProtocolBufferException.negativeSize()
+            throw r4
+        L44:
+            return r6
+        L45:
+            androidx.datastore.preferences.protobuf.InvalidProtocolBufferException r4 = androidx.datastore.preferences.protobuf.InvalidProtocolBufferException.negativeSize()
+            throw r4
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.datastore.preferences.protobuf.ArrayDecoders.decodeStringList(int, byte[], int, int, androidx.datastore.preferences.protobuf.Internal$ProtobufList, androidx.datastore.preferences.protobuf.ArrayDecoders$Registers):int");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Removed duplicated region for block: B:12:0x0025  */
-    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:10:0x0022 -> B:11:0x0023). Please submit an issue!!! */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static int decodeStringListRequireUtf8(int tag, byte[] data, int position, int limit, Internal.ProtobufList<?> list, Registers registers) throws InvalidProtocolBufferException {
-        int i;
-        int decodeVarint32 = decodeVarint32(data, position, registers);
-        int i2 = registers.int1;
-        if (i2 >= 0) {
-            if (i2 == 0) {
-                list.add("");
-                while (decodeVarint32 < limit) {
-                    int decodeVarint322 = decodeVarint32(data, decodeVarint32, registers);
-                    if (tag != registers.int1) {
-                        break;
-                    }
-                    decodeVarint32 = decodeVarint32(data, decodeVarint322, registers);
-                    int i3 = registers.int1;
-                    if (i3 < 0) {
-                        throw InvalidProtocolBufferException.negativeSize();
-                    }
-                    if (i3 == 0) {
-                        list.add("");
-                    } else {
-                        i = decodeVarint32 + i3;
-                        if (!Utf8.isValidUtf8(data, decodeVarint32, i)) {
-                            throw InvalidProtocolBufferException.invalidUtf8();
-                        }
-                        list.add(new String(data, decodeVarint32, i3, Internal.UTF_8));
-                        decodeVarint32 = i;
-                        while (decodeVarint32 < limit) {
-                        }
-                    }
-                }
-                return decodeVarint32;
-            }
-            i = decodeVarint32 + i2;
-            if (!Utf8.isValidUtf8(data, decodeVarint32, i)) {
-                throw InvalidProtocolBufferException.invalidUtf8();
-            }
-            list.add(new String(data, decodeVarint32, i2, Internal.UTF_8));
-            decodeVarint32 = i;
-            while (decodeVarint32 < limit) {
-            }
-            return decodeVarint32;
-        }
-        throw InvalidProtocolBufferException.negativeSize();
+    static int decodeStringListRequireUtf8(int r5, byte[] r6, int r7, int r8, androidx.datastore.preferences.protobuf.Internal.ProtobufList<?> r9, androidx.datastore.preferences.protobuf.ArrayDecoders.Registers r10) throws androidx.datastore.preferences.protobuf.InvalidProtocolBufferException {
+        /*
+            int r7 = decodeVarint32(r6, r7, r10)
+            int r0 = r10.int1
+            if (r0 < 0) goto L5f
+            java.lang.String r1 = ""
+            if (r0 != 0) goto L10
+            r9.add(r1)
+            goto L23
+        L10:
+            int r2 = r7 + r0
+            boolean r3 = androidx.datastore.preferences.protobuf.Utf8.isValidUtf8(r6, r7, r2)
+            if (r3 == 0) goto L5a
+            java.lang.String r3 = new java.lang.String
+            java.nio.charset.Charset r4 = androidx.datastore.preferences.protobuf.Internal.UTF_8
+            r3.<init>(r6, r7, r0, r4)
+            r9.add(r3)
+        L22:
+            r7 = r2
+        L23:
+            if (r7 >= r8) goto L59
+            int r0 = decodeVarint32(r6, r7, r10)
+            int r2 = r10.int1
+            if (r5 == r2) goto L2e
+            goto L59
+        L2e:
+            int r7 = decodeVarint32(r6, r0, r10)
+            int r0 = r10.int1
+            if (r0 < 0) goto L54
+            if (r0 != 0) goto L3c
+            r9.add(r1)
+            goto L23
+        L3c:
+            int r2 = r7 + r0
+            boolean r3 = androidx.datastore.preferences.protobuf.Utf8.isValidUtf8(r6, r7, r2)
+            if (r3 == 0) goto L4f
+            java.lang.String r3 = new java.lang.String
+            java.nio.charset.Charset r4 = androidx.datastore.preferences.protobuf.Internal.UTF_8
+            r3.<init>(r6, r7, r0, r4)
+            r9.add(r3)
+            goto L22
+        L4f:
+            androidx.datastore.preferences.protobuf.InvalidProtocolBufferException r5 = androidx.datastore.preferences.protobuf.InvalidProtocolBufferException.invalidUtf8()
+            throw r5
+        L54:
+            androidx.datastore.preferences.protobuf.InvalidProtocolBufferException r5 = androidx.datastore.preferences.protobuf.InvalidProtocolBufferException.negativeSize()
+            throw r5
+        L59:
+            return r7
+        L5a:
+            androidx.datastore.preferences.protobuf.InvalidProtocolBufferException r5 = androidx.datastore.preferences.protobuf.InvalidProtocolBufferException.invalidUtf8()
+            throw r5
+        L5f:
+            androidx.datastore.preferences.protobuf.InvalidProtocolBufferException r5 = androidx.datastore.preferences.protobuf.InvalidProtocolBufferException.negativeSize()
+            throw r5
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.datastore.preferences.protobuf.ArrayDecoders.decodeStringListRequireUtf8(int, byte[], int, int, androidx.datastore.preferences.protobuf.Internal$ProtobufList, androidx.datastore.preferences.protobuf.ArrayDecoders$Registers):int");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Removed duplicated region for block: B:11:0x001e  */
-    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:9:0x001b -> B:10:0x001c). Please submit an issue!!! */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static int decodeBytesList(int tag, byte[] data, int position, int limit, Internal.ProtobufList<?> list, Registers registers) throws InvalidProtocolBufferException {
-        int decodeVarint32 = decodeVarint32(data, position, registers);
-        int i = registers.int1;
-        if (i < 0) {
-            throw InvalidProtocolBufferException.negativeSize();
-        }
-        if (i <= data.length - decodeVarint32) {
-            if (i == 0) {
-                list.add(ByteString.EMPTY);
-                while (decodeVarint32 < limit) {
-                    int decodeVarint322 = decodeVarint32(data, decodeVarint32, registers);
-                    if (tag != registers.int1) {
-                        break;
-                    }
-                    decodeVarint32 = decodeVarint32(data, decodeVarint322, registers);
-                    i = registers.int1;
-                    if (i < 0) {
-                        throw InvalidProtocolBufferException.negativeSize();
-                    }
-                    if (i > data.length - decodeVarint32) {
-                        throw InvalidProtocolBufferException.truncatedMessage();
-                    }
-                    if (i == 0) {
-                        list.add(ByteString.EMPTY);
-                    } else {
-                        list.add(ByteString.copyFrom(data, decodeVarint32, i));
-                        decodeVarint32 += i;
-                        while (decodeVarint32 < limit) {
-                        }
-                    }
-                }
-                return decodeVarint32;
-            }
-            list.add(ByteString.copyFrom(data, decodeVarint32, i));
-            decodeVarint32 += i;
-            while (decodeVarint32 < limit) {
-            }
-            return decodeVarint32;
-        }
-        throw InvalidProtocolBufferException.truncatedMessage();
+    static int decodeBytesList(int r2, byte[] r3, int r4, int r5, androidx.datastore.preferences.protobuf.Internal.ProtobufList<?> r6, androidx.datastore.preferences.protobuf.ArrayDecoders.Registers r7) throws androidx.datastore.preferences.protobuf.InvalidProtocolBufferException {
+        /*
+            int r4 = decodeVarint32(r3, r4, r7)
+            int r0 = r7.int1
+            if (r0 < 0) goto L53
+            int r1 = r3.length
+            int r1 = r1 - r4
+            if (r0 > r1) goto L4e
+            if (r0 != 0) goto L14
+            androidx.datastore.preferences.protobuf.ByteString r0 = androidx.datastore.preferences.protobuf.ByteString.EMPTY
+            r6.add(r0)
+            goto L1c
+        L14:
+            androidx.datastore.preferences.protobuf.ByteString r1 = androidx.datastore.preferences.protobuf.ByteString.copyFrom(r3, r4, r0)
+            r6.add(r1)
+        L1b:
+            int r4 = r4 + r0
+        L1c:
+            if (r4 >= r5) goto L4d
+            int r0 = decodeVarint32(r3, r4, r7)
+            int r1 = r7.int1
+            if (r2 == r1) goto L27
+            goto L4d
+        L27:
+            int r4 = decodeVarint32(r3, r0, r7)
+            int r0 = r7.int1
+            if (r0 < 0) goto L48
+            int r1 = r3.length
+            int r1 = r1 - r4
+            if (r0 > r1) goto L43
+            if (r0 != 0) goto L3b
+            androidx.datastore.preferences.protobuf.ByteString r0 = androidx.datastore.preferences.protobuf.ByteString.EMPTY
+            r6.add(r0)
+            goto L1c
+        L3b:
+            androidx.datastore.preferences.protobuf.ByteString r1 = androidx.datastore.preferences.protobuf.ByteString.copyFrom(r3, r4, r0)
+            r6.add(r1)
+            goto L1b
+        L43:
+            androidx.datastore.preferences.protobuf.InvalidProtocolBufferException r2 = androidx.datastore.preferences.protobuf.InvalidProtocolBufferException.truncatedMessage()
+            throw r2
+        L48:
+            androidx.datastore.preferences.protobuf.InvalidProtocolBufferException r2 = androidx.datastore.preferences.protobuf.InvalidProtocolBufferException.negativeSize()
+            throw r2
+        L4d:
+            return r4
+        L4e:
+            androidx.datastore.preferences.protobuf.InvalidProtocolBufferException r2 = androidx.datastore.preferences.protobuf.InvalidProtocolBufferException.truncatedMessage()
+            throw r2
+        L53:
+            androidx.datastore.preferences.protobuf.InvalidProtocolBufferException r2 = androidx.datastore.preferences.protobuf.InvalidProtocolBufferException.negativeSize()
+            throw r2
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.datastore.preferences.protobuf.ArrayDecoders.decodeBytesList(int, byte[], int, int, androidx.datastore.preferences.protobuf.Internal$ProtobufList, androidx.datastore.preferences.protobuf.ArrayDecoders$Registers):int");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int decodeMessageList(Schema<?> schema, int tag, byte[] data, int position, int limit, Internal.ProtobufList<?> list, Registers registers) throws IOException {
+    static int decodeMessageList(Schema<?> schema, int tag, byte[] data, int position, int limit, Internal.ProtobufList<?> list, Registers registers) throws IOException {
         int decodeMessageField = decodeMessageField(schema, data, position, limit, registers);
         list.add(registers.object1);
         while (decodeMessageField < limit) {
@@ -667,8 +663,7 @@ public final class ArrayDecoders {
         return decodeMessageField;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int decodeGroupList(Schema schema, int tag, byte[] data, int position, int limit, Internal.ProtobufList<?> list, Registers registers) throws IOException {
+    static int decodeGroupList(Schema schema, int tag, byte[] data, int position, int limit, Internal.ProtobufList<?> list, Registers registers) throws IOException {
         int i = (tag & (-8)) | 4;
         int decodeGroupField = decodeGroupField(schema, data, position, limit, i, registers);
         list.add(registers.object1);
@@ -683,8 +678,7 @@ public final class ArrayDecoders {
         return decodeGroupField;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int decodeExtensionOrUnknownField(int tag, byte[] data, int position, int limit, Object message, MessageLite defaultInstance, UnknownFieldSchema<UnknownFieldSetLite, UnknownFieldSetLite> unknownFieldSchema, Registers registers) throws IOException {
+    static int decodeExtensionOrUnknownField(int tag, byte[] data, int position, int limit, Object message, MessageLite defaultInstance, UnknownFieldSchema<UnknownFieldSetLite, UnknownFieldSetLite> unknownFieldSchema, Registers registers) throws IOException {
         GeneratedMessageLite.GeneratedExtension findLiteExtensionByNumber = registers.extensionRegistry.findLiteExtensionByNumber(defaultInstance, tag >>> 3);
         if (findLiteExtensionByNumber == null) {
             return decodeUnknownField(tag, data, position, limit, MessageSchema.getMutableUnknownFields(message), registers);
@@ -861,11 +855,8 @@ public final class ArrayDecoders {
         return position;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: androidx.datastore.preferences.protobuf.ArrayDecoders$1  reason: invalid class name */
-    /* loaded from: classes2.dex */
-    public static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$google$protobuf$WireFormat$FieldType;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$google$protobuf$WireFormat$FieldType;
 
         static {
             int[] iArr = new int[WireFormat.FieldType.values().length];
@@ -945,8 +936,7 @@ public final class ArrayDecoders {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int decodeUnknownField(int tag, byte[] data, int position, int limit, UnknownFieldSetLite unknownFields, Registers registers) throws InvalidProtocolBufferException {
+    static int decodeUnknownField(int tag, byte[] data, int position, int limit, UnknownFieldSetLite unknownFields, Registers registers) throws InvalidProtocolBufferException {
         if (WireFormat.getTagFieldNumber(tag) == 0) {
             throw InvalidProtocolBufferException.invalidTag();
         }
@@ -1006,8 +996,7 @@ public final class ArrayDecoders {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int skipField(int tag, byte[] data, int position, int limit, Registers registers) throws InvalidProtocolBufferException {
+    static int skipField(int tag, byte[] data, int position, int limit, Registers registers) throws InvalidProtocolBufferException {
         if (WireFormat.getTagFieldNumber(tag) == 0) {
             throw InvalidProtocolBufferException.invalidTag();
         }

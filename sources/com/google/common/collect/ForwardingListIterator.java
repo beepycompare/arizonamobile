@@ -2,42 +2,40 @@ package com.google.common.collect;
 
 import java.util.ListIterator;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public abstract class ForwardingListIterator<E> extends ForwardingIterator<E> implements ListIterator<E> {
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.common.collect.ForwardingIterator, com.google.common.collect.ForwardingObject
+    @Override
     public abstract ListIterator<E> delegate();
 
     protected ForwardingListIterator() {
     }
 
-    @Override // java.util.ListIterator
+    @Override
     public void add(@ParametricNullness E element) {
         delegate().add(element);
     }
 
-    @Override // java.util.ListIterator
+    @Override
     public boolean hasPrevious() {
         return delegate().hasPrevious();
     }
 
-    @Override // java.util.ListIterator
+    @Override
     public int nextIndex() {
         return delegate().nextIndex();
     }
 
-    @Override // java.util.ListIterator
+    @Override
     @ParametricNullness
     public E previous() {
         return delegate().previous();
     }
 
-    @Override // java.util.ListIterator
+    @Override
     public int previousIndex() {
         return delegate().previousIndex();
     }
 
-    @Override // java.util.ListIterator
+    @Override
     public void set(@ParametricNullness E element) {
         delegate().set(element);
     }

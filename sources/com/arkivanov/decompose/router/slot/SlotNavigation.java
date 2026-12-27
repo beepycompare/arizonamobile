@@ -7,19 +7,14 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: SlotNavigation.kt */
 @Metadata(d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\bf\u0018\u0000*\b\b\u0000\u0010\u0001*\u00020\u00022\b\u0012\u0004\u0012\u0002H\u00010\u00032\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\u00010\u00050\u0004:\u0001\u0006¨\u0006\u0007"}, d2 = {"Lcom/arkivanov/decompose/router/slot/SlotNavigation;", "C", "", "Lcom/arkivanov/decompose/router/slot/SlotNavigator;", "Lcom/arkivanov/decompose/router/children/NavigationSource;", "Lcom/arkivanov/decompose/router/slot/SlotNavigation$Event;", "Event", "decompose_release"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes4.dex */
 public interface SlotNavigation<C> extends SlotNavigator<C>, NavigationSource<Event<C>> {
 
-    /* compiled from: SlotNavigation.kt */
     @Metadata(d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0007\u0018\u0000*\b\b\u0001\u0010\u0001*\u00020\u00022\u00020\u0002Bl\u0012%\u0010\u0003\u001a!\u0012\u0015\u0012\u0013\u0018\u00018\u0001¢\u0006\f\b\u0005\u0012\b\b\u0006\u0012\u0004\b\b(\u0007\u0012\u0006\u0012\u0004\u0018\u00018\u00010\u0004\u0012<\b\u0002\u0010\b\u001a6\u0012\u0015\u0012\u0013\u0018\u00018\u0001¢\u0006\f\b\u0005\u0012\b\b\u0006\u0012\u0004\b\b(\n\u0012\u0015\u0012\u0013\u0018\u00018\u0001¢\u0006\f\b\u0005\u0012\b\b\u0006\u0012\u0004\b\b(\u000b\u0012\u0004\u0012\u00020\f0\t¢\u0006\u0004\b\r\u0010\u000eR0\u0010\u0003\u001a!\u0012\u0015\u0012\u0013\u0018\u00018\u0001¢\u0006\f\b\u0005\u0012\b\b\u0006\u0012\u0004\b\b(\u0007\u0012\u0006\u0012\u0004\u0018\u00018\u00010\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010RE\u0010\b\u001a6\u0012\u0015\u0012\u0013\u0018\u00018\u0001¢\u0006\f\b\u0005\u0012\b\b\u0006\u0012\u0004\b\b(\n\u0012\u0015\u0012\u0013\u0018\u00018\u0001¢\u0006\f\b\u0005\u0012\b\b\u0006\u0012\u0004\b\b(\u000b\u0012\u0004\u0012\u00020\f0\t¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0012¨\u0006\u0013"}, d2 = {"Lcom/arkivanov/decompose/router/slot/SlotNavigation$Event;", "C", "", "transformer", "Lkotlin/Function1;", "Lkotlin/ParameterName;", "name", "configuration", "onComplete", "Lkotlin/Function2;", "newConfiguration", "oldConfiguration", "", "<init>", "(Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function2;)V", "getTransformer", "()Lkotlin/jvm/functions/Function1;", "getOnComplete", "()Lkotlin/jvm/functions/Function2;", "decompose_release"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes4.dex */
     public static final class Event<C> {
         private final Function2<C, C, Unit> onComplete;
         private final Function1<C, C> transformer;
 
-        /* JADX WARN: Multi-variable type inference failed */
         public Event(Function1<? super C, ? extends C> transformer, Function2<? super C, ? super C, Unit> onComplete) {
             Intrinsics.checkNotNullParameter(transformer, "transformer");
             Intrinsics.checkNotNullParameter(onComplete, "onComplete");
@@ -31,9 +26,9 @@ public interface SlotNavigation<C> extends SlotNavigator<C>, NavigationSource<Ev
             return this.transformer;
         }
 
-        public /* synthetic */ Event(Function1 function1, Function2 function2, int i, DefaultConstructorMarker defaultConstructorMarker) {
-            this(function1, (i & 2) != 0 ? new Function2() { // from class: com.arkivanov.decompose.router.slot.SlotNavigation$Event$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function2
+        public Event(Function1 function1, Function2 function2, int i, DefaultConstructorMarker defaultConstructorMarker) {
+            this(function1, (i & 2) != 0 ? new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     Unit unit;
                     unit = Unit.INSTANCE;

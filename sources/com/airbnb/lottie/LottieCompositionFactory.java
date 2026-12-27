@@ -35,7 +35,6 @@ import okio.Okio;
 import okio.Source;
 import org.json.JSONObject;
 import ru.mrlargha.commonui.elements.hud.presentation.view.RodinaTrainSpeedGaugeView;
-/* loaded from: classes3.dex */
 public class LottieCompositionFactory {
     private static final Map<String, LottieTask<LottieComposition>> taskCache = new HashMap();
     private static final Set<LottieTaskIdleListener> taskIdleListeners = new HashSet();
@@ -77,16 +76,15 @@ public class LottieCompositionFactory {
     }
 
     public static LottieTask<LottieComposition> fromUrl(final Context context, final String str, final String str2) {
-        return cache(str2, new Callable() { // from class: com.airbnb.lottie.LottieCompositionFactory$$ExternalSyntheticLambda14
-            @Override // java.util.concurrent.Callable
+        return cache(str2, new Callable() {
+            @Override
             public final Object call() {
                 return LottieCompositionFactory.lambda$fromUrl$0(context, str, str2);
             }
         }, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ LottieResult lambda$fromUrl$0(Context context, String str, String str2) throws Exception {
+    static LottieResult lambda$fromUrl$0(Context context, String str, String str2) throws Exception {
         LottieResult<LottieComposition> fetchSync = L.networkFetcher(context).fetchSync(context, str, str2);
         if (str2 != null && fetchSync.getValue() != null) {
             LottieCompositionCache.getInstance().put(str2, fetchSync.getValue());
@@ -116,8 +114,8 @@ public class LottieCompositionFactory {
 
     public static LottieTask<LottieComposition> fromAsset(Context context, final String str, final String str2) {
         final Context applicationContext = context.getApplicationContext();
-        return cache(str2, new Callable() { // from class: com.airbnb.lottie.LottieCompositionFactory$$ExternalSyntheticLambda5
-            @Override // java.util.concurrent.Callable
+        return cache(str2, new Callable() {
+            @Override
             public final Object call() {
                 LottieResult fromAssetSync;
                 fromAssetSync = LottieCompositionFactory.fromAssetSync(applicationContext, str, str2);
@@ -144,8 +142,8 @@ public class LottieCompositionFactory {
 
     public static LottieTask<LottieComposition> fromInputStream(Context context, final InputStream inputStream, final String str) {
         final Context applicationContext = context == null ? null : context.getApplicationContext();
-        return cache(str, new Callable() { // from class: com.airbnb.lottie.LottieCompositionFactory$$ExternalSyntheticLambda15
-            @Override // java.util.concurrent.Callable
+        return cache(str, new Callable() {
+            @Override
             public final Object call() {
                 LottieResult fromInputStreamSync;
                 fromInputStreamSync = LottieCompositionFactory.fromInputStreamSync(applicationContext, inputStream, str);
@@ -180,16 +178,15 @@ public class LottieCompositionFactory {
     public static LottieTask<LottieComposition> fromRawRes(Context context, final int i, final String str) {
         final WeakReference weakReference = new WeakReference(context);
         final Context applicationContext = context.getApplicationContext();
-        return cache(str, new Callable() { // from class: com.airbnb.lottie.LottieCompositionFactory$$ExternalSyntheticLambda10
-            @Override // java.util.concurrent.Callable
+        return cache(str, new Callable() {
+            @Override
             public final Object call() {
                 return LottieCompositionFactory.lambda$fromRawRes$3(weakReference, applicationContext, i, str);
             }
         }, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ LottieResult lambda$fromRawRes$3(WeakReference weakReference, Context context, int i, String str) throws Exception {
+    static LottieResult lambda$fromRawRes$3(WeakReference weakReference, Context context, int i, String str) throws Exception {
         Context context2 = (Context) weakReference.get();
         if (context2 != null) {
             context = context2;
@@ -233,15 +230,15 @@ public class LottieCompositionFactory {
     }
 
     public static LottieTask<LottieComposition> fromJsonInputStream(final InputStream inputStream, final String str) {
-        return cache(str, new Callable() { // from class: com.airbnb.lottie.LottieCompositionFactory$$ExternalSyntheticLambda16
-            @Override // java.util.concurrent.Callable
+        return cache(str, new Callable() {
+            @Override
             public final Object call() {
                 LottieResult fromJsonInputStreamSync;
                 fromJsonInputStreamSync = LottieCompositionFactory.fromJsonInputStreamSync(inputStream, str);
                 return fromJsonInputStreamSync;
             }
-        }, new Runnable() { // from class: com.airbnb.lottie.LottieCompositionFactory$$ExternalSyntheticLambda17
-            @Override // java.lang.Runnable
+        }, new Runnable() {
+            @Override
             public final void run() {
                 Utils.closeQuietly(inputStream);
             }
@@ -249,23 +246,22 @@ public class LottieCompositionFactory {
     }
 
     public static LottieTask<LottieComposition> fromJsonInputStream(final InputStream inputStream, final String str, final boolean z) {
-        return cache(str, new Callable() { // from class: com.airbnb.lottie.LottieCompositionFactory$$ExternalSyntheticLambda19
-            @Override // java.util.concurrent.Callable
+        return cache(str, new Callable() {
+            @Override
             public final Object call() {
                 LottieResult fromJsonInputStreamSync;
                 fromJsonInputStreamSync = LottieCompositionFactory.fromJsonInputStreamSync(inputStream, str, z);
                 return fromJsonInputStreamSync;
             }
-        }, new Runnable() { // from class: com.airbnb.lottie.LottieCompositionFactory$$ExternalSyntheticLambda1
-            @Override // java.lang.Runnable
+        }, new Runnable() {
+            @Override
             public final void run() {
                 LottieCompositionFactory.lambda$fromJsonInputStream$7(z, inputStream);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ void lambda$fromJsonInputStream$7(boolean z, InputStream inputStream) {
+    static void lambda$fromJsonInputStream$7(boolean z, InputStream inputStream) {
         if (z) {
             Utils.closeQuietly(inputStream);
         }
@@ -281,8 +277,8 @@ public class LottieCompositionFactory {
 
     @Deprecated
     public static LottieTask<LottieComposition> fromJson(final JSONObject jSONObject, final String str) {
-        return cache(str, new Callable() { // from class: com.airbnb.lottie.LottieCompositionFactory$$ExternalSyntheticLambda18
-            @Override // java.util.concurrent.Callable
+        return cache(str, new Callable() {
+            @Override
             public final Object call() {
                 LottieResult fromJsonSync;
                 fromJsonSync = LottieCompositionFactory.fromJsonSync(jSONObject, str);
@@ -297,8 +293,8 @@ public class LottieCompositionFactory {
     }
 
     public static LottieTask<LottieComposition> fromJsonString(final String str, final String str2) {
-        return cache(str2, new Callable() { // from class: com.airbnb.lottie.LottieCompositionFactory$$ExternalSyntheticLambda2
-            @Override // java.util.concurrent.Callable
+        return cache(str2, new Callable() {
+            @Override
             public final Object call() {
                 LottieResult fromJsonStringSync;
                 fromJsonStringSync = LottieCompositionFactory.fromJsonStringSync(str, str2);
@@ -312,15 +308,15 @@ public class LottieCompositionFactory {
     }
 
     public static LottieTask<LottieComposition> fromJsonSource(final Source source, final String str) {
-        return cache(str, new Callable() { // from class: com.airbnb.lottie.LottieCompositionFactory$$ExternalSyntheticLambda0
-            @Override // java.util.concurrent.Callable
+        return cache(str, new Callable() {
+            @Override
             public final Object call() {
                 LottieResult fromJsonSourceSync;
                 fromJsonSourceSync = LottieCompositionFactory.fromJsonSourceSync(Source.this, str);
                 return fromJsonSourceSync;
             }
-        }, new Runnable() { // from class: com.airbnb.lottie.LottieCompositionFactory$$ExternalSyntheticLambda11
-            @Override // java.lang.Runnable
+        }, new Runnable() {
+            @Override
             public final void run() {
                 Utils.closeQuietly(Source.this);
             }
@@ -336,15 +332,15 @@ public class LottieCompositionFactory {
     }
 
     public static LottieTask<LottieComposition> fromJsonReader(final JsonReader jsonReader, final String str) {
-        return cache(str, new Callable() { // from class: com.airbnb.lottie.LottieCompositionFactory$$ExternalSyntheticLambda3
-            @Override // java.util.concurrent.Callable
+        return cache(str, new Callable() {
+            @Override
             public final Object call() {
                 LottieResult fromJsonReaderSync;
                 fromJsonReaderSync = LottieCompositionFactory.fromJsonReaderSync(JsonReader.this, str);
                 return fromJsonReaderSync;
             }
-        }, new Runnable() { // from class: com.airbnb.lottie.LottieCompositionFactory$$ExternalSyntheticLambda4
-            @Override // java.lang.Runnable
+        }, new Runnable() {
+            @Override
             public final void run() {
                 Utils.closeQuietly(JsonReader.this);
             }
@@ -408,15 +404,15 @@ public class LottieCompositionFactory {
     }
 
     public static LottieTask<LottieComposition> fromZipStream(final Context context, final ZipInputStream zipInputStream, final String str) {
-        return cache(str, new Callable() { // from class: com.airbnb.lottie.LottieCompositionFactory$$ExternalSyntheticLambda6
-            @Override // java.util.concurrent.Callable
+        return cache(str, new Callable() {
+            @Override
             public final Object call() {
                 LottieResult fromZipStreamSync;
                 fromZipStreamSync = LottieCompositionFactory.fromZipStreamSync(context, zipInputStream, str);
                 return fromZipStreamSync;
             }
-        }, new Runnable() { // from class: com.airbnb.lottie.LottieCompositionFactory$$ExternalSyntheticLambda7
-            @Override // java.lang.Runnable
+        }, new Runnable() {
+            @Override
             public final void run() {
                 Utils.closeQuietly(zipInputStream);
             }
@@ -424,15 +420,15 @@ public class LottieCompositionFactory {
     }
 
     public static LottieTask<LottieComposition> fromZipStream(final Context context, final ZipInputStream zipInputStream, final String str, boolean z) {
-        return cache(str, new Callable() { // from class: com.airbnb.lottie.LottieCompositionFactory$$ExternalSyntheticLambda12
-            @Override // java.util.concurrent.Callable
+        return cache(str, new Callable() {
+            @Override
             public final Object call() {
                 LottieResult fromZipStreamSync;
                 fromZipStreamSync = LottieCompositionFactory.fromZipStreamSync(context, zipInputStream, str);
                 return fromZipStreamSync;
             }
-        }, z ? new Runnable() { // from class: com.airbnb.lottie.LottieCompositionFactory$$ExternalSyntheticLambda13
-            @Override // java.lang.Runnable
+        }, z ? new Runnable() {
+            @Override
             public final void run() {
                 Utils.closeQuietly(zipInputStream);
             }
@@ -636,14 +632,14 @@ public class LottieCompositionFactory {
         LottieTask<LottieComposition> lottieTask2 = new LottieTask<>(callable);
         if (str != null) {
             final AtomicBoolean atomicBoolean = new AtomicBoolean(false);
-            lottieTask2.addListener(new LottieListener() { // from class: com.airbnb.lottie.LottieCompositionFactory$$ExternalSyntheticLambda8
-                @Override // com.airbnb.lottie.LottieListener
+            lottieTask2.addListener(new LottieListener() {
+                @Override
                 public final void onResult(Object obj) {
                     LottieCompositionFactory.lambda$cache$18(str, atomicBoolean, (LottieComposition) obj);
                 }
             });
-            lottieTask2.addFailureListener(new LottieListener() { // from class: com.airbnb.lottie.LottieCompositionFactory$$ExternalSyntheticLambda9
-                @Override // com.airbnb.lottie.LottieListener
+            lottieTask2.addFailureListener(new LottieListener() {
+                @Override
                 public final void onResult(Object obj) {
                     LottieCompositionFactory.lambda$cache$19(str, atomicBoolean, (Throwable) obj);
                 }
@@ -659,8 +655,7 @@ public class LottieCompositionFactory {
         return lottieTask2;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ void lambda$cache$18(String str, AtomicBoolean atomicBoolean, LottieComposition lottieComposition) {
+    static void lambda$cache$18(String str, AtomicBoolean atomicBoolean, LottieComposition lottieComposition) {
         Map<String, LottieTask<LottieComposition>> map = taskCache;
         map.remove(str);
         atomicBoolean.set(true);
@@ -669,8 +664,7 @@ public class LottieCompositionFactory {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ void lambda$cache$19(String str, AtomicBoolean atomicBoolean, Throwable th) {
+    static void lambda$cache$19(String str, AtomicBoolean atomicBoolean, Throwable th) {
         Map<String, LottieTask<LottieComposition>> map = taskCache;
         map.remove(str);
         atomicBoolean.set(true);

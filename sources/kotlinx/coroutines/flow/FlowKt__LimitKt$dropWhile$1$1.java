@@ -1,96 +1,114 @@
 package kotlinx.coroutines.flow;
 
 import kotlin.Metadata;
-import kotlin.ResultKt;
-import kotlin.Unit;
 import kotlin.coroutines.Continuation;
-import kotlin.coroutines.intrinsics.IntrinsicsKt;
-import kotlin.coroutines.jvm.internal.SpillingKt;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Ref;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: Limit.kt */
 @Metadata(k = 3, mv = {2, 2, 0}, xi = 48)
-/* loaded from: classes5.dex */
-public final class FlowKt__LimitKt$dropWhile$1$1<T> implements FlowCollector {
-    final /* synthetic */ Ref.BooleanRef $matched;
-    final /* synthetic */ Function2<T, Continuation<? super Boolean>, Object> $predicate;
-    final /* synthetic */ FlowCollector<T> $this_flow;
+final class FlowKt__LimitKt$dropWhile$1$1<T> implements FlowCollector {
+    final Ref.BooleanRef $matched;
+    final Function2<T, Continuation<? super Boolean>, Object> $predicate;
+    final FlowCollector<T> $this_flow;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Multi-variable type inference failed */
-    public FlowKt__LimitKt$dropWhile$1$1(Ref.BooleanRef booleanRef, FlowCollector<? super T> flowCollector, Function2<? super T, ? super Continuation<? super Boolean>, ? extends Object> function2) {
+    FlowKt__LimitKt$dropWhile$1$1(Ref.BooleanRef booleanRef, FlowCollector<? super T> flowCollector, Function2<? super T, ? super Continuation<? super Boolean>, ? extends Object> function2) {
         this.$matched = booleanRef;
         this.$this_flow = flowCollector;
         this.$predicate = function2;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:21:0x005d, code lost:
-        if (r6.emit(r7, r0) == r1) goto L22;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:26:0x006d, code lost:
-        if (r8 == r1) goto L22;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:31:0x008a, code lost:
-        if (r6.$this_flow.emit(r7, r0) == r1) goto L22;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0026  */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x0046  */
-    @Override // kotlinx.coroutines.flow.FlowCollector
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final Object emit(T t, Continuation<? super Unit> continuation) {
-        FlowKt__LimitKt$dropWhile$1$1$emit$1 flowKt__LimitKt$dropWhile$1$1$emit$1;
-        int i;
-        if (continuation instanceof FlowKt__LimitKt$dropWhile$1$1$emit$1) {
-            flowKt__LimitKt$dropWhile$1$1$emit$1 = (FlowKt__LimitKt$dropWhile$1$1$emit$1) continuation;
-            if ((flowKt__LimitKt$dropWhile$1$1$emit$1.label & Integer.MIN_VALUE) != 0) {
-                flowKt__LimitKt$dropWhile$1$1$emit$1.label -= Integer.MIN_VALUE;
-                Object obj = flowKt__LimitKt$dropWhile$1$1$emit$1.result;
-                Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                i = flowKt__LimitKt$dropWhile$1$1$emit$1.label;
-                if (i != 0) {
-                    ResultKt.throwOnFailure(obj);
-                    if (this.$matched.element) {
-                        FlowCollector<T> flowCollector = this.$this_flow;
-                        flowKt__LimitKt$dropWhile$1$1$emit$1.L$0 = SpillingKt.nullOutSpilledVariable(t);
-                        flowKt__LimitKt$dropWhile$1$1$emit$1.label = 1;
-                    } else {
-                        Function2<T, Continuation<? super Boolean>, Object> function2 = this.$predicate;
-                        flowKt__LimitKt$dropWhile$1$1$emit$1.L$0 = t;
-                        flowKt__LimitKt$dropWhile$1$1$emit$1.label = 2;
-                        obj = function2.invoke(t, flowKt__LimitKt$dropWhile$1$1$emit$1);
-                    }
-                    return coroutine_suspended;
-                } else if (i == 1) {
-                    Object obj2 = flowKt__LimitKt$dropWhile$1$1$emit$1.L$0;
-                    ResultKt.throwOnFailure(obj);
-                    return Unit.INSTANCE;
-                } else if (i != 2) {
-                    if (i == 3) {
-                        Object obj3 = flowKt__LimitKt$dropWhile$1$1$emit$1.L$0;
-                        ResultKt.throwOnFailure(obj);
-                        return Unit.INSTANCE;
-                    }
-                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                } else {
-                    t = (T) flowKt__LimitKt$dropWhile$1$1$emit$1.L$0;
-                    ResultKt.throwOnFailure(obj);
-                    if (((Boolean) obj).booleanValue()) {
-                        return Unit.INSTANCE;
-                    }
-                    this.$matched.element = true;
-                    flowKt__LimitKt$dropWhile$1$1$emit$1.L$0 = SpillingKt.nullOutSpilledVariable(t);
-                    flowKt__LimitKt$dropWhile$1$1$emit$1.label = 3;
-                }
-            }
-        }
-        flowKt__LimitKt$dropWhile$1$1$emit$1 = new FlowKt__LimitKt$dropWhile$1$1$emit$1(this, continuation);
-        Object obj4 = flowKt__LimitKt$dropWhile$1$1$emit$1.result;
-        Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i = flowKt__LimitKt$dropWhile$1$1$emit$1.label;
-        if (i != 0) {
-        }
+    public final java.lang.Object emit(T r7, kotlin.coroutines.Continuation<? super kotlin.Unit> r8) {
+        /*
+            r6 = this;
+            boolean r0 = r8 instanceof kotlinx.coroutines.flow.FlowKt__LimitKt$dropWhile$1$1$emit$1
+            if (r0 == 0) goto L14
+            r0 = r8
+            kotlinx.coroutines.flow.FlowKt__LimitKt$dropWhile$1$1$emit$1 r0 = (kotlinx.coroutines.flow.FlowKt__LimitKt$dropWhile$1$1$emit$1) r0
+            int r1 = r0.label
+            r2 = -2147483648(0xffffffff80000000, float:-0.0)
+            r1 = r1 & r2
+            if (r1 == 0) goto L14
+            int r8 = r0.label
+            int r8 = r8 - r2
+            r0.label = r8
+            goto L19
+        L14:
+            kotlinx.coroutines.flow.FlowKt__LimitKt$dropWhile$1$1$emit$1 r0 = new kotlinx.coroutines.flow.FlowKt__LimitKt$dropWhile$1$1$emit$1
+            r0.<init>(r6, r8)
+        L19:
+            java.lang.Object r8 = r0.result
+            java.lang.Object r1 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            int r2 = r0.label
+            r3 = 3
+            r4 = 2
+            r5 = 1
+            if (r2 == 0) goto L46
+            if (r2 == r5) goto L40
+            if (r2 == r4) goto L3a
+            if (r2 != r3) goto L32
+            java.lang.Object r6 = r0.L$0
+            kotlin.ResultKt.throwOnFailure(r8)
+            goto L8d
+        L32:
+            java.lang.IllegalStateException r6 = new java.lang.IllegalStateException
+            java.lang.String r7 = "call to 'resume' before 'invoke' with coroutine"
+            r6.<init>(r7)
+            throw r6
+        L3a:
+            java.lang.Object r7 = r0.L$0
+            kotlin.ResultKt.throwOnFailure(r8)
+            goto L70
+        L40:
+            java.lang.Object r6 = r0.L$0
+            kotlin.ResultKt.throwOnFailure(r8)
+            goto L60
+        L46:
+            kotlin.ResultKt.throwOnFailure(r8)
+            kotlin.jvm.internal.Ref$BooleanRef r8 = r6.$matched
+            boolean r8 = r8.element
+            if (r8 == 0) goto L63
+            kotlinx.coroutines.flow.FlowCollector<T> r6 = r6.$this_flow
+            java.lang.Object r8 = kotlin.coroutines.jvm.internal.SpillingKt.nullOutSpilledVariable(r7)
+            r0.L$0 = r8
+            r0.label = r5
+            java.lang.Object r6 = r6.emit(r7, r0)
+            if (r6 != r1) goto L60
+            goto L8c
+        L60:
+            kotlin.Unit r6 = kotlin.Unit.INSTANCE
+            return r6
+        L63:
+            kotlin.jvm.functions.Function2<T, kotlin.coroutines.Continuation<? super java.lang.Boolean>, java.lang.Object> r8 = r6.$predicate
+            r0.L$0 = r7
+            r0.label = r4
+            java.lang.Object r8 = r8.invoke(r7, r0)
+            if (r8 != r1) goto L70
+            goto L8c
+        L70:
+            java.lang.Boolean r8 = (java.lang.Boolean) r8
+            boolean r8 = r8.booleanValue()
+            if (r8 != 0) goto L90
+            kotlin.jvm.internal.Ref$BooleanRef r8 = r6.$matched
+            r8.element = r5
+            kotlinx.coroutines.flow.FlowCollector<T> r6 = r6.$this_flow
+            java.lang.Object r8 = kotlin.coroutines.jvm.internal.SpillingKt.nullOutSpilledVariable(r7)
+            r0.L$0 = r8
+            r0.label = r3
+            java.lang.Object r6 = r6.emit(r7, r0)
+            if (r6 != r1) goto L8d
+        L8c:
+            return r1
+        L8d:
+            kotlin.Unit r6 = kotlin.Unit.INSTANCE
+            return r6
+        L90:
+            kotlin.Unit r6 = kotlin.Unit.INSTANCE
+            return r6
+        */
+        throw new UnsupportedOperationException("Method not decompiled: kotlinx.coroutines.flow.FlowKt__LimitKt$dropWhile$1$1.emit(java.lang.Object, kotlin.coroutines.Continuation):java.lang.Object");
     }
 }

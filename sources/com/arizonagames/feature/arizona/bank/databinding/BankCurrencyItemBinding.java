@@ -11,7 +11,6 @@ import androidx.viewbinding.ViewBindings;
 import com.arizonagames.feature.arizona.bank.R;
 import com.arizonagames.feature.arizona.bank.views.BankCurrencyChartView;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-/* loaded from: classes3.dex */
 public final class BankCurrencyItemBinding implements ViewBinding {
     public final TextView bankCurrencyAvailable;
     public final CustomCardView bankCurrencyAvailableCard;
@@ -73,7 +72,7 @@ public final class BankCurrencyItemBinding implements ViewBinding {
         this.info = imageView3;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public CustomCardView getRoot() {
         return this.rootView;
     }

@@ -4221,6 +4221,10 @@
     </attr>
     <attr name="textFillColor" format="color">
     </attr>
+    <attr name="textGradientDirection">
+        <enum name="diagonal" value="0" />
+        <enum name="vertical" value="1" />
+    </attr>
     <attr name="textInputFilledDenseStyle" format="reference">
     </attr>
     <attr name="textInputFilledExposedDropdownMenuStyle" format="reference">
@@ -4761,6 +4765,8 @@
     </attr>
     <attr name="winterBpSelectedText" format="color">
     </attr>
+    <attr name="winterBpTaskBorder" format="color">
+    </attr>
     <attr name="winterBpTaskCategoryPremiumEnd" format="color">
     </attr>
     <attr name="winterBpTaskCategoryPremiumStart" format="color">
@@ -4788,6 +4794,8 @@
     <attr name="winterBpTaskRemainingBg" format="color">
     </attr>
     <attr name="winterBpTaskSelectedBg" format="color">
+    </attr>
+    <attr name="winterBpTaskSelectedBorder" format="color">
     </attr>
     <attr name="winterBpTaskSurfaceBg" format="color">
     </attr>

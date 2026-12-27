@@ -8,7 +8,6 @@ import io.reactivex.internal.disposables.DisposableHelper;
 import io.reactivex.internal.schedulers.TrampolineScheduler;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class ObservableIntervalRange extends Observable<Long> {
     final long end;
     final long initialDelay;
@@ -26,7 +25,7 @@ public final class ObservableIntervalRange extends Observable<Long> {
         this.end = j2;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     public void subscribeActual(Observer<? super Long> observer) {
         IntervalRangeObserver intervalRangeObserver = new IntervalRangeObserver(observer, this.start, this.end);
         observer.onSubscribe(intervalRangeObserver);
@@ -40,7 +39,6 @@ public final class ObservableIntervalRange extends Observable<Long> {
         intervalRangeObserver.setResource(scheduler.schedulePeriodicallyDirect(intervalRangeObserver, this.initialDelay, this.period, this.unit));
     }
 
-    /* loaded from: classes5.dex */
     static final class IntervalRangeObserver extends AtomicReference<Disposable> implements Disposable, Runnable {
         private static final long serialVersionUID = 1891866368734007884L;
         long count;
@@ -53,17 +51,17 @@ public final class ObservableIntervalRange extends Observable<Long> {
             this.end = j2;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             DisposableHelper.dispose(this);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return get() == DisposableHelper.DISPOSED;
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             if (isDisposed()) {
                 return;

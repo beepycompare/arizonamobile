@@ -17,7 +17,6 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class ObservableJoin<TLeft, TRight, TLeftEnd, TRightEnd, R> extends AbstractObservableWithUpstream<TLeft, R> {
     final Function<? super TLeft, ? extends ObservableSource<TLeftEnd>> leftEnd;
     final ObservableSource<? extends TRight> other;
@@ -32,7 +31,7 @@ public final class ObservableJoin<TLeft, TRight, TLeftEnd, TRightEnd, R> extends
         this.resultSelector = biFunction;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     protected void subscribeActual(Observer<? super R> observer) {
         JoinDisposable joinDisposable = new JoinDisposable(observer, this.leftEnd, this.rightEnd, this.resultSelector);
         observer.onSubscribe(joinDisposable);
@@ -44,7 +43,6 @@ public final class ObservableJoin<TLeft, TRight, TLeftEnd, TRightEnd, R> extends
         this.other.subscribe(leftRightObserver2);
     }
 
-    /* loaded from: classes5.dex */
     static final class JoinDisposable<TLeft, TRight, TLeftEnd, TRightEnd, R> extends AtomicInteger implements Disposable, ObservableGroupJoin.JoinSupport {
         private static final long serialVersionUID = -6071216598687999801L;
         volatile boolean cancelled;
@@ -72,7 +70,7 @@ public final class ObservableJoin<TLeft, TRight, TLeftEnd, TRightEnd, R> extends
             this.resultSelector = biFunction;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             if (this.cancelled) {
                 return;
@@ -84,7 +82,7 @@ public final class ObservableJoin<TLeft, TRight, TLeftEnd, TRightEnd, R> extends
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.cancelled;
         }
@@ -108,7 +106,6 @@ public final class ObservableJoin<TLeft, TRight, TLeftEnd, TRightEnd, R> extends
             errorAll(observer);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
         void drain() {
             if (getAndIncrement() != 0) {
                 return;
@@ -209,7 +206,7 @@ public final class ObservableJoin<TLeft, TRight, TLeftEnd, TRightEnd, R> extends
             spscLinkedArrayQueue.clear();
         }
 
-        @Override // io.reactivex.internal.operators.observable.ObservableGroupJoin.JoinSupport
+        @Override
         public void innerError(Throwable th) {
             if (ExceptionHelper.addThrowable(this.error, th)) {
                 this.active.decrementAndGet();
@@ -219,14 +216,14 @@ public final class ObservableJoin<TLeft, TRight, TLeftEnd, TRightEnd, R> extends
             RxJavaPlugins.onError(th);
         }
 
-        @Override // io.reactivex.internal.operators.observable.ObservableGroupJoin.JoinSupport
+        @Override
         public void innerComplete(ObservableGroupJoin.LeftRightObserver leftRightObserver) {
             this.disposables.delete(leftRightObserver);
             this.active.decrementAndGet();
             drain();
         }
 
-        @Override // io.reactivex.internal.operators.observable.ObservableGroupJoin.JoinSupport
+        @Override
         public void innerValue(boolean z, Object obj) {
             synchronized (this) {
                 this.queue.offer(z ? LEFT_VALUE : RIGHT_VALUE, obj);
@@ -234,7 +231,7 @@ public final class ObservableJoin<TLeft, TRight, TLeftEnd, TRightEnd, R> extends
             drain();
         }
 
-        @Override // io.reactivex.internal.operators.observable.ObservableGroupJoin.JoinSupport
+        @Override
         public void innerClose(boolean z, ObservableGroupJoin.LeftRightEndObserver leftRightEndObserver) {
             synchronized (this) {
                 this.queue.offer(z ? LEFT_CLOSE : RIGHT_CLOSE, leftRightEndObserver);
@@ -242,7 +239,7 @@ public final class ObservableJoin<TLeft, TRight, TLeftEnd, TRightEnd, R> extends
             drain();
         }
 
-        @Override // io.reactivex.internal.operators.observable.ObservableGroupJoin.JoinSupport
+        @Override
         public void innerCloseError(Throwable th) {
             if (ExceptionHelper.addThrowable(this.error, th)) {
                 drain();

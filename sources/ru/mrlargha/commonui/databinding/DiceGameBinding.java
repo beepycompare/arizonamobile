@@ -12,7 +12,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
 import ru.mrlargha.commonui.elements.keyboard.customKeyboard.KeyboardEditText;
-/* loaded from: classes6.dex */
 public final class DiceGameBinding implements ViewBinding {
     public final ConstraintLayout bet100kButton;
     public final TextView bet100kButtonText;
@@ -120,7 +119,7 @@ public final class DiceGameBinding implements ViewBinding {
         this.turnTitle = turnTitle;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

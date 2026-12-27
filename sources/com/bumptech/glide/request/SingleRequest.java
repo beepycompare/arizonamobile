@@ -20,7 +20,6 @@ import com.bumptech.glide.util.pool.GlideTrace;
 import com.bumptech.glide.util.pool.StateVerifier;
 import java.util.List;
 import java.util.concurrent.Executor;
-/* loaded from: classes4.dex */
 public final class SingleRequest<R> implements Request, SizeReadyCallback, ResourceCallback {
     private static final String GLIDE_TAG = "Glide";
     private final TransitionFactory<? super R> animationFactory;
@@ -56,9 +55,7 @@ public final class SingleRequest<R> implements Request, SizeReadyCallback, Resou
     private static final String TAG = "GlideRequest";
     private static final boolean IS_VERBOSE_LOGGABLE = Log.isLoggable(TAG, 2);
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public enum Status {
+    private enum Status {
         PENDING,
         RUNNING,
         WAITING_FOR_SIZE,
@@ -96,7 +93,7 @@ public final class SingleRequest<R> implements Request, SizeReadyCallback, Resou
         }
     }
 
-    @Override // com.bumptech.glide.request.Request
+    @Override
     public void begin() {
         synchronized (this.requestLock) {
             assertNotCallingCallbacks();
@@ -162,7 +159,7 @@ public final class SingleRequest<R> implements Request, SizeReadyCallback, Resou
         }
     }
 
-    @Override // com.bumptech.glide.request.Request
+    @Override
     public void clear() {
         synchronized (this.requestLock) {
             assertNotCallingCallbacks();
@@ -188,7 +185,7 @@ public final class SingleRequest<R> implements Request, SizeReadyCallback, Resou
         }
     }
 
-    @Override // com.bumptech.glide.request.Request
+    @Override
     public void pause() {
         synchronized (this.requestLock) {
             if (isRunning()) {
@@ -197,7 +194,7 @@ public final class SingleRequest<R> implements Request, SizeReadyCallback, Resou
         }
     }
 
-    @Override // com.bumptech.glide.request.Request
+    @Override
     public boolean isRunning() {
         boolean z;
         synchronized (this.requestLock) {
@@ -206,7 +203,7 @@ public final class SingleRequest<R> implements Request, SizeReadyCallback, Resou
         return z;
     }
 
-    @Override // com.bumptech.glide.request.Request
+    @Override
     public boolean isComplete() {
         boolean z;
         synchronized (this.requestLock) {
@@ -215,7 +212,7 @@ public final class SingleRequest<R> implements Request, SizeReadyCallback, Resou
         return z;
     }
 
-    @Override // com.bumptech.glide.request.Request
+    @Override
     public boolean isCleared() {
         boolean z;
         synchronized (this.requestLock) {
@@ -224,7 +221,7 @@ public final class SingleRequest<R> implements Request, SizeReadyCallback, Resou
         return z;
     }
 
-    @Override // com.bumptech.glide.request.Request
+    @Override
     public boolean isAnyResourceSet() {
         boolean z;
         synchronized (this.requestLock) {
@@ -283,7 +280,7 @@ public final class SingleRequest<R> implements Request, SizeReadyCallback, Resou
         }
     }
 
-    @Override // com.bumptech.glide.request.target.SizeReadyCallback
+    @Override
     public void onSizeReady(int i, int i2) {
         Object obj;
         this.stateVerifier.throwIfRecycled();
@@ -386,76 +383,120 @@ public final class SingleRequest<R> implements Request, SizeReadyCallback, Resou
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:19:0x0057, code lost:
-        if (r7 == null) goto L25;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:20:0x0059, code lost:
-        r6.engine.release(r7);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:21:0x005e, code lost:
-        return;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:35:0x00b9, code lost:
-        if (r7 == null) goto L38;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:37:0x00bc, code lost:
-        return;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:51:?, code lost:
-        return;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.bumptech.glide.request.ResourceCallback
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public void onResourceReady(Resource<?> resource, DataSource dataSource, boolean z) {
-        String str;
-        this.stateVerifier.throwIfRecycled();
-        Resource<?> resource2 = null;
-        try {
-            synchronized (this.requestLock) {
-                try {
-                    this.loadStatus = null;
-                    if (resource == null) {
-                        onLoadFailed(new GlideException("Expected to receive a Resource<R> with an object of " + this.transcodeClass + " inside, but instead got null."));
-                        return;
-                    }
-                    Object obj = resource.get();
-                    try {
-                        if (obj != null && this.transcodeClass.isAssignableFrom(obj.getClass())) {
-                            if (!canSetResource()) {
-                                this.resource = null;
-                                this.status = Status.COMPLETE;
-                                GlideTrace.endSectionAsync(TAG, this.cookie);
-                            } else {
-                                onResourceReady(resource, obj, dataSource, z);
-                                return;
-                            }
-                        }
-                        this.resource = null;
-                        StringBuilder append = new StringBuilder("Expected to receive an object of ").append(this.transcodeClass).append(" but instead got ").append(obj != null ? obj.getClass() : "").append("{").append(obj).append("} inside Resource{").append(resource).append("}.");
-                        if (obj != null) {
-                            str = "";
-                        } else {
-                            str = " To indicate failure return a null Resource object, rather than a Resource object containing null data.";
-                        }
-                        onLoadFailed(new GlideException(append.append(str).toString()));
-                    } catch (Throwable th) {
-                        resource2 = resource;
-                        th = th;
-                    }
-                } catch (Throwable th2) {
-                    th = th2;
-                }
-            }
-            throw th;
-        } catch (Throwable th3) {
-            if (resource2 != null) {
-                this.engine.release(resource2);
-            }
-            throw th3;
-        }
+    public void onResourceReady(com.bumptech.glide.load.engine.Resource<?> r7, com.bumptech.glide.load.DataSource r8, boolean r9) {
+        /*
+            r6 = this;
+            java.lang.String r0 = "Expected to receive an object of "
+            java.lang.String r1 = "Expected to receive a Resource<R> with an object of "
+            com.bumptech.glide.util.pool.StateVerifier r2 = r6.stateVerifier
+            r2.throwIfRecycled()
+            r2 = 0
+            java.lang.Object r3 = r6.requestLock     // Catch: java.lang.Throwable -> Lc4
+            monitor-enter(r3)     // Catch: java.lang.Throwable -> Lc4
+            r6.loadStatus = r2     // Catch: java.lang.Throwable -> Lc1
+            if (r7 != 0) goto L30
+            com.bumptech.glide.load.engine.GlideException r7 = new com.bumptech.glide.load.engine.GlideException     // Catch: java.lang.Throwable -> Lc1
+            java.lang.StringBuilder r8 = new java.lang.StringBuilder     // Catch: java.lang.Throwable -> Lc1
+            r8.<init>(r1)     // Catch: java.lang.Throwable -> Lc1
+            java.lang.Class<R> r9 = r6.transcodeClass     // Catch: java.lang.Throwable -> Lc1
+            java.lang.StringBuilder r8 = r8.append(r9)     // Catch: java.lang.Throwable -> Lc1
+            java.lang.String r9 = " inside, but instead got null."
+            java.lang.StringBuilder r8 = r8.append(r9)     // Catch: java.lang.Throwable -> Lc1
+            java.lang.String r8 = r8.toString()     // Catch: java.lang.Throwable -> Lc1
+            r7.<init>(r8)     // Catch: java.lang.Throwable -> Lc1
+            r6.onLoadFailed(r7)     // Catch: java.lang.Throwable -> Lc1
+            monitor-exit(r3)     // Catch: java.lang.Throwable -> Lc1
+            return
+        L30:
+            java.lang.Object r1 = r7.get()     // Catch: java.lang.Throwable -> Lc1
+            if (r1 == 0) goto L64
+            java.lang.Class<R> r4 = r6.transcodeClass     // Catch: java.lang.Throwable -> Lc1
+            java.lang.Class r5 = r1.getClass()     // Catch: java.lang.Throwable -> Lc1
+            boolean r4 = r4.isAssignableFrom(r5)     // Catch: java.lang.Throwable -> Lc1
+            if (r4 != 0) goto L43
+            goto L64
+        L43:
+            boolean r0 = r6.canSetResource()     // Catch: java.lang.Throwable -> Lc1
+            if (r0 != 0) goto L5f
+            r6.resource = r2     // Catch: java.lang.Throwable -> Lbd
+            com.bumptech.glide.request.SingleRequest$Status r8 = com.bumptech.glide.request.SingleRequest.Status.COMPLETE     // Catch: java.lang.Throwable -> Lbd
+            r6.status = r8     // Catch: java.lang.Throwable -> Lbd
+            java.lang.String r8 = "GlideRequest"
+            int r9 = r6.cookie     // Catch: java.lang.Throwable -> Lbd
+            com.bumptech.glide.util.pool.GlideTrace.endSectionAsync(r8, r9)     // Catch: java.lang.Throwable -> Lbd
+            monitor-exit(r3)     // Catch: java.lang.Throwable -> Lbd
+            if (r7 == 0) goto Lbc
+        L59:
+            com.bumptech.glide.load.engine.Engine r6 = r6.engine
+            r6.release(r7)
+            return
+        L5f:
+            r6.onResourceReady(r7, r1, r8, r9)     // Catch: java.lang.Throwable -> Lc1
+            monitor-exit(r3)     // Catch: java.lang.Throwable -> Lc1
+            return
+        L64:
+            r6.resource = r2     // Catch: java.lang.Throwable -> Lbd
+            com.bumptech.glide.load.engine.GlideException r8 = new com.bumptech.glide.load.engine.GlideException     // Catch: java.lang.Throwable -> Lbd
+            java.lang.StringBuilder r9 = new java.lang.StringBuilder     // Catch: java.lang.Throwable -> Lbd
+            r9.<init>(r0)     // Catch: java.lang.Throwable -> Lbd
+            java.lang.Class<R> r0 = r6.transcodeClass     // Catch: java.lang.Throwable -> Lbd
+            java.lang.StringBuilder r9 = r9.append(r0)     // Catch: java.lang.Throwable -> Lbd
+            java.lang.String r0 = " but instead got "
+            java.lang.StringBuilder r9 = r9.append(r0)     // Catch: java.lang.Throwable -> Lbd
+            if (r1 == 0) goto L80
+            java.lang.Class r0 = r1.getClass()     // Catch: java.lang.Throwable -> Lbd
+            goto L82
+        L80:
+            java.lang.String r0 = ""
+        L82:
+            java.lang.StringBuilder r9 = r9.append(r0)     // Catch: java.lang.Throwable -> Lbd
+            java.lang.String r0 = "{"
+            java.lang.StringBuilder r9 = r9.append(r0)     // Catch: java.lang.Throwable -> Lbd
+            java.lang.StringBuilder r9 = r9.append(r1)     // Catch: java.lang.Throwable -> Lbd
+            java.lang.String r0 = "} inside Resource{"
+            java.lang.StringBuilder r9 = r9.append(r0)     // Catch: java.lang.Throwable -> Lbd
+            java.lang.StringBuilder r9 = r9.append(r7)     // Catch: java.lang.Throwable -> Lbd
+            java.lang.String r0 = "}."
+            java.lang.StringBuilder r9 = r9.append(r0)     // Catch: java.lang.Throwable -> Lbd
+            if (r1 == 0) goto La8
+            java.lang.String r0 = ""
+            goto Laa
+        La8:
+            java.lang.String r0 = " To indicate failure return a null Resource object, rather than a Resource object containing null data."
+        Laa:
+            java.lang.StringBuilder r9 = r9.append(r0)     // Catch: java.lang.Throwable -> Lbd
+            java.lang.String r9 = r9.toString()     // Catch: java.lang.Throwable -> Lbd
+            r8.<init>(r9)     // Catch: java.lang.Throwable -> Lbd
+            r6.onLoadFailed(r8)     // Catch: java.lang.Throwable -> Lbd
+            monitor-exit(r3)     // Catch: java.lang.Throwable -> Lbd
+            if (r7 == 0) goto Lbc
+            goto L59
+        Lbc:
+            return
+        Lbd:
+            r8 = move-exception
+            r2 = r7
+            r7 = r8
+            goto Lc2
+        Lc1:
+            r7 = move-exception
+        Lc2:
+            monitor-exit(r3)     // Catch: java.lang.Throwable -> Lc1
+            throw r7     // Catch: java.lang.Throwable -> Lc4
+        Lc4:
+            r7 = move-exception
+            if (r2 == 0) goto Lcc
+            com.bumptech.glide.load.engine.Engine r6 = r6.engine
+            r6.release(r2)
+        Lcc:
+            throw r7
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.bumptech.glide.request.SingleRequest.onResourceReady(com.bumptech.glide.load.engine.Resource, com.bumptech.glide.load.DataSource, boolean):void");
     }
 
     private void onResourceReady(Resource<R> resource, R r, DataSource dataSource, boolean z) {
@@ -509,12 +550,12 @@ public final class SingleRequest<R> implements Request, SizeReadyCallback, Resou
         }
     }
 
-    @Override // com.bumptech.glide.request.ResourceCallback
+    @Override
     public void onLoadFailed(GlideException glideException) {
         onLoadFailed(glideException, 5);
     }
 
-    @Override // com.bumptech.glide.request.ResourceCallback
+    @Override
     public Object getLock() {
         this.stateVerifier.throwIfRecycled();
         return this.requestLock;
@@ -558,7 +599,7 @@ public final class SingleRequest<R> implements Request, SizeReadyCallback, Resou
         }
     }
 
-    @Override // com.bumptech.glide.request.Request
+    @Override
     public boolean isEquivalentTo(Request request) {
         int i;
         int i2;

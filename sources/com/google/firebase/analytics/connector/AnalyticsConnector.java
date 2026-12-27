@@ -4,12 +4,8 @@ import android.os.Bundle;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-/* compiled from: com.google.firebase:firebase-measurement-connector@@20.0.1 */
-/* loaded from: classes4.dex */
 public interface AnalyticsConnector {
 
-    /* compiled from: com.google.firebase:firebase-measurement-connector@@20.0.1 */
-    /* loaded from: classes3.dex */
     public interface AnalyticsConnectorHandle {
         void registerEventNames(Set<String> set);
 
@@ -18,14 +14,10 @@ public interface AnalyticsConnector {
         void unregisterEventNames();
     }
 
-    /* compiled from: com.google.firebase:firebase-measurement-connector@@20.0.1 */
-    /* loaded from: classes3.dex */
     public interface AnalyticsConnectorListener {
         void onMessageTriggered(int i, Bundle bundle);
     }
 
-    /* compiled from: com.google.firebase:firebase-measurement-connector@@20.0.1 */
-    /* loaded from: classes4.dex */
     public static class ConditionalUserProperty {
         public boolean active;
         public long creationTimestamp;

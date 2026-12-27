@@ -22,14 +22,11 @@ import kotlinx.coroutines.Dispatchers;
 import ru.mrlargha.commonui.R;
 import ru.mrlargha.commonui.databinding.HudGroupItemBinding;
 import ru.mrlargha.commonui.elements.hud.presentation.models.GroupItem;
-/* compiled from: GroupAdapter.kt */
 @Metadata(d1 = {"\u0000<\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0010!\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0006\n\u0002\u0010 \n\u0002\b\b\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001B\u001b\u0012\u0012\u0010\u0003\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u00060\u0004¢\u0006\u0004\b\u0007\u0010\bJ\u0018\u0010\r\u001a\u00020\u00022\u0006\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\u0011H\u0016J\u0018\u0010\u0012\u001a\u00020\u00062\u0006\u0010\u0013\u001a\u00020\u00022\u0006\u0010\u0014\u001a\u00020\u0011H\u0016J\b\u0010\u0015\u001a\u00020\u0011H\u0016J\u0014\u0010\u0016\u001a\u00020\u00062\f\u0010\u0017\u001a\b\u0012\u0004\u0012\u00020\u00050\u0018J\u000e\u0010\u0019\u001a\u00020\u00062\u0006\u0010\u001a\u001a\u00020\u0011J\u0014\u0010\u001b\u001a\u00020\u00062\f\u0010\u001c\u001a\b\u0012\u0004\u0012\u00020\u00050\u0018J\u000e\u0010\u001d\u001a\u00020\u00062\u0006\u0010\u001e\u001a\u00020\u0005J\u0006\u0010\u001f\u001a\u00020\u0006R\u001a\u0010\u0003\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u00060\u0004X\u0082\u0004¢\u0006\u0002\n\u0000R\u0017\u0010\t\u001a\b\u0012\u0004\u0012\u00020\u00050\n¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\f¨\u0006 "}, d2 = {"Lru/mrlargha/commonui/elements/hud/presentation/GroupAdapter;", "Landroidx/recyclerview/widget/RecyclerView$Adapter;", "Lru/mrlargha/commonui/elements/hud/presentation/GroupViewHolder;", "onClick", "Lkotlin/Function1;", "Lru/mrlargha/commonui/elements/hud/presentation/models/GroupItem;", "", "<init>", "(Lkotlin/jvm/functions/Function1;)V", "itemsList", "", "getItemsList", "()Ljava/util/List;", "onCreateViewHolder", "parent", "Landroid/view/ViewGroup;", "viewType", "", "onBindViewHolder", "holder", "position", "getItemCount", "addAllItems", "items", "", "deleteItem", TtmlNode.ATTR_ID, "updateList", "list", "addItem", "item", "clearList", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class GroupAdapter extends RecyclerView.Adapter<GroupViewHolder> {
     private final List<GroupItem> itemsList;
     private final Function1<GroupItem, Unit> onClick;
 
-    /* JADX WARN: Multi-variable type inference failed */
     public GroupAdapter(Function1<? super GroupItem, Unit> onClick) {
         Intrinsics.checkNotNullParameter(onClick, "onClick");
         this.onClick = onClick;
@@ -40,7 +37,7 @@ public final class GroupAdapter extends RecyclerView.Adapter<GroupViewHolder> {
         return this.itemsList;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public GroupViewHolder onCreateViewHolder(ViewGroup parent, int i) {
         Intrinsics.checkNotNullParameter(parent, "parent");
         View inflate = LayoutInflater.from(parent.getContext()).inflate(R.layout.hud_group_item, parent, false);
@@ -48,7 +45,7 @@ public final class GroupAdapter extends RecyclerView.Adapter<GroupViewHolder> {
         return new GroupViewHolder(inflate);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public void onBindViewHolder(GroupViewHolder holder, int i) {
         ImageView imageView;
         int i2;
@@ -92,20 +89,19 @@ public final class GroupAdapter extends RecyclerView.Adapter<GroupViewHolder> {
         binding.hp.setText(String.valueOf(groupItem.getHealth()));
         binding.name.setText(groupItem.getName());
         binding.def.setText(String.valueOf(groupItem.getArmor()));
-        binding.getRoot().setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.hud.presentation.GroupAdapter$$ExternalSyntheticLambda0
-            @Override // android.view.View.OnClickListener
+        binding.getRoot().setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 GroupAdapter.onBindViewHolder$lambda$0$2(GroupAdapter.this, groupItem, view);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void onBindViewHolder$lambda$0$2(GroupAdapter groupAdapter, GroupItem groupItem, View view) {
         groupAdapter.onClick.invoke(groupItem);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public int getItemCount() {
         return this.itemsList.size();
     }
@@ -118,22 +114,21 @@ public final class GroupAdapter extends RecyclerView.Adapter<GroupViewHolder> {
         BuildersKt__Builders_commonKt.launch$default(CoroutineScopeKt.CoroutineScope(Dispatchers.getMain()), null, null, new GroupAdapter$addAllItems$1(this, items, null), 3, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean deleteItem$lambda$0(int i, GroupItem it) {
+    static final boolean deleteItem$lambda$0(int i, GroupItem it) {
         Intrinsics.checkNotNullParameter(it, "it");
         return it.getId() == i;
     }
 
     public final void deleteItem(final int i) {
         List<GroupItem> list = this.itemsList;
-        final Function1 function1 = new Function1() { // from class: ru.mrlargha.commonui.elements.hud.presentation.GroupAdapter$$ExternalSyntheticLambda1
-            @Override // kotlin.jvm.functions.Function1
+        final Function1 function1 = new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return Boolean.valueOf(GroupAdapter.deleteItem$lambda$0(i, (GroupItem) obj));
             }
         };
-        list.removeIf(new Predicate() { // from class: ru.mrlargha.commonui.elements.hud.presentation.GroupAdapter$$ExternalSyntheticLambda2
-            @Override // java.util.function.Predicate
+        list.removeIf(new Predicate() {
+            @Override
             public final boolean test(Object obj) {
                 boolean booleanValue;
                 booleanValue = ((Boolean) Function1.this.invoke(obj)).booleanValue();

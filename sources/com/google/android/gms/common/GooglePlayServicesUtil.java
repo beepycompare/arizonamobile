@@ -10,8 +10,6 @@ import androidx.fragment.app.Fragment;
 import com.google.android.gms.common.api.internal.GoogleApiManager;
 import com.google.android.gms.common.internal.GmsClientSupervisor;
 import com.google.android.gms.common.internal.zaj;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class GooglePlayServicesUtil extends GooglePlayServicesUtilLight {
     public static final String GMS_ERROR_DIALOG = "GooglePlayServicesErrorDialog";
     @Deprecated

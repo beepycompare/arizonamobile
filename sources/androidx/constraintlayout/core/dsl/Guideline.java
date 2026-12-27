@@ -2,14 +2,12 @@ package androidx.constraintlayout.core.dsl;
 
 import androidx.constraintlayout.core.dsl.Helper;
 import androidx.media3.extractor.text.ttml.TtmlNode;
-/* loaded from: classes2.dex */
 public abstract class Guideline extends Helper {
     private int mEnd;
     private float mPercent;
     private int mStart;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Guideline(String str) {
+    Guideline(String str) {
         super(str, new Helper.HelperType(""));
         this.mStart = Integer.MIN_VALUE;
         this.mEnd = Integer.MIN_VALUE;

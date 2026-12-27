@@ -3,57 +3,53 @@ package io.appmetrica.analytics.impl;
 import io.appmetrica.analytics.coreapi.internal.data.Converter;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-/* loaded from: classes5.dex */
 public final class A7 implements Converter {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final Me f458a;
+    public final Me f457a;
 
     public A7() {
         this(null, 1, null);
     }
 
-    @Override // io.appmetrica.analytics.coreapi.internal.data.Converter
-    /* renamed from: a */
-    public final E7 fromModel(C0754z7 c0754z7) {
+    @Override
+    public final E7 fromModel(C0755z7 c0755z7) {
         E7 e7 = new E7();
-        Boolean bool = c0754z7.f1314a;
+        Boolean bool = c0755z7.f1313a;
         if (bool != null) {
-            e7.f528a = this.f458a.fromModel(Boolean.valueOf(bool.booleanValue())).intValue();
+            e7.f527a = this.f457a.fromModel(Boolean.valueOf(bool.booleanValue())).intValue();
         }
-        Double d = c0754z7.c;
+        Double d = c0755z7.c;
         if (d != null) {
             e7.c = d.doubleValue();
         }
-        Double d2 = c0754z7.b;
+        Double d2 = c0755z7.b;
         if (d2 != null) {
             e7.b = d2.doubleValue();
         }
-        Long l = c0754z7.h;
+        Long l = c0755z7.h;
         if (l != null) {
             e7.h = l.longValue();
         }
-        Integer num = c0754z7.f;
+        Integer num = c0755z7.f;
         if (num != null) {
             e7.f = num.intValue();
         }
-        Integer num2 = c0754z7.e;
+        Integer num2 = c0755z7.e;
         if (num2 != null) {
             e7.e = num2.intValue();
         }
-        Integer num3 = c0754z7.g;
+        Integer num3 = c0755z7.g;
         if (num3 != null) {
             e7.g = num3.intValue();
         }
-        Integer num4 = c0754z7.d;
+        Integer num4 = c0755z7.d;
         if (num4 != null) {
             e7.d = num4.intValue();
         }
-        String str = c0754z7.i;
+        String str = c0755z7.i;
         if (str != null) {
             e7.i = str;
         }
-        String str2 = c0754z7.j;
+        String str2 = c0755z7.j;
         if (str2 != null) {
             e7.j = str2;
         }
@@ -61,21 +57,20 @@ public final class A7 implements Converter {
     }
 
     public A7(Me me2) {
-        this.f458a = me2;
+        this.f457a = me2;
     }
 
-    public /* synthetic */ A7(Me me2, int i, DefaultConstructorMarker defaultConstructorMarker) {
+    public A7(Me me2, int i, DefaultConstructorMarker defaultConstructorMarker) {
         this((i & 1) != 0 ? new Me() : me2);
     }
 
-    @Override // io.appmetrica.analytics.coreapi.internal.data.Converter
-    /* renamed from: a */
-    public final C0754z7 toModel(E7 e7) {
+    @Override
+    public final C0755z7 toModel(E7 e7) {
         if (e7 == null) {
-            return new C0754z7(null, null, null, null, null, null, null, null, null, null);
+            return new C0755z7(null, null, null, null, null, null, null, null, null, null);
         }
         E7 e72 = new E7();
-        Boolean a2 = this.f458a.a(e7.f528a);
+        Boolean a2 = this.f457a.a(e7.f527a);
         Double valueOf = Double.valueOf(e7.c);
         if (valueOf.doubleValue() == e72.c) {
             valueOf = null;
@@ -95,6 +90,6 @@ public final class A7 implements Converter {
         String str = e7.i;
         String str2 = !Intrinsics.areEqual(str, e72.i) ? str : null;
         String str3 = e7.j;
-        return new C0754z7(a2, d, valueOf, num4, num2, num, num3, l, str2, !Intrinsics.areEqual(str3, e72.j) ? str3 : null);
+        return new C0755z7(a2, d, valueOf, num4, num2, num, num3, l, str2, !Intrinsics.areEqual(str3, e72.j) ? str3 : null);
     }
 }

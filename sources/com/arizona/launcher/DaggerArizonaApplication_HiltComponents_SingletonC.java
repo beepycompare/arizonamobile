@@ -67,7 +67,7 @@ import com.miami.game.core.news.data.NewsRepository;
 import com.miami.game.core.news.data.api.NewsApiRepository;
 import com.miami.game.core.news.data.store.NewsPrefRepository;
 import com.miami.game.core.news.domain.NewsInteractor;
-import com.miami.game.core.play.country.billing.BillingPlayCountryResolver;
+import com.miami.game.core.play.country.fake.FakePlayCountryResolver;
 import com.miami.game.core.privacy.privacyInteractor;
 import com.miami.game.core.server.ServersInteractor;
 import com.miami.game.core.server.data.FavoriteServerDatabase;
@@ -106,7 +106,6 @@ import dagger.internal.SingleCheck;
 import java.util.Map;
 import java.util.Set;
 import okhttp3.OkHttpClient;
-/* loaded from: classes3.dex */
 public final class DaggerArizonaApplication_HiltComponents_SingletonC {
     private DaggerArizonaApplication_HiltComponents_SingletonC() {
     }
@@ -115,7 +114,6 @@ public final class DaggerArizonaApplication_HiltComponents_SingletonC {
         return new Builder();
     }
 
-    /* loaded from: classes3.dex */
     public static final class Builder {
         private ApplicationContextModule applicationContextModule;
         private ArizonaLauncherAPIModule arizonaLauncherAPIModule;
@@ -201,7 +199,6 @@ public final class DaggerArizonaApplication_HiltComponents_SingletonC {
         }
     }
 
-    /* loaded from: classes3.dex */
     private static final class ActivityRetainedCBuilder implements ArizonaApplication_HiltComponents.ActivityRetainedC.Builder {
         private SavedStateHandleHolder savedStateHandleHolder;
         private final SingletonCImpl singletonCImpl;
@@ -210,20 +207,19 @@ public final class DaggerArizonaApplication_HiltComponents_SingletonC {
             this.singletonCImpl = singletonCImpl;
         }
 
-        @Override // dagger.hilt.android.internal.builders.ActivityRetainedComponentBuilder
+        @Override
         public ActivityRetainedCBuilder savedStateHandleHolder(SavedStateHandleHolder savedStateHandleHolder) {
             this.savedStateHandleHolder = (SavedStateHandleHolder) Preconditions.checkNotNull(savedStateHandleHolder);
             return this;
         }
 
-        @Override // dagger.hilt.android.internal.builders.ActivityRetainedComponentBuilder
+        @Override
         public ArizonaApplication_HiltComponents.ActivityRetainedC build() {
             Preconditions.checkBuilderRequirement(this.savedStateHandleHolder, SavedStateHandleHolder.class);
             return new ActivityRetainedCImpl(this.singletonCImpl, this.savedStateHandleHolder);
         }
     }
 
-    /* loaded from: classes3.dex */
     private static final class ActivityCBuilder implements ArizonaApplication_HiltComponents.ActivityC.Builder {
         private Activity activity;
         private final ActivityRetainedCImpl activityRetainedCImpl;
@@ -234,20 +230,19 @@ public final class DaggerArizonaApplication_HiltComponents_SingletonC {
             this.activityRetainedCImpl = activityRetainedCImpl;
         }
 
-        @Override // dagger.hilt.android.internal.builders.ActivityComponentBuilder
+        @Override
         public ActivityCBuilder activity(Activity activity) {
             this.activity = (Activity) Preconditions.checkNotNull(activity);
             return this;
         }
 
-        @Override // dagger.hilt.android.internal.builders.ActivityComponentBuilder
+        @Override
         public ArizonaApplication_HiltComponents.ActivityC build() {
             Preconditions.checkBuilderRequirement(this.activity, Activity.class);
             return new ActivityCImpl(this.singletonCImpl, this.activityRetainedCImpl, this.activity);
         }
     }
 
-    /* loaded from: classes3.dex */
     private static final class FragmentCBuilder implements ArizonaApplication_HiltComponents.FragmentC.Builder {
         private final ActivityCImpl activityCImpl;
         private final ActivityRetainedCImpl activityRetainedCImpl;
@@ -260,20 +255,19 @@ public final class DaggerArizonaApplication_HiltComponents_SingletonC {
             this.activityCImpl = activityCImpl;
         }
 
-        @Override // dagger.hilt.android.internal.builders.FragmentComponentBuilder
+        @Override
         public FragmentCBuilder fragment(Fragment fragment) {
             this.fragment = (Fragment) Preconditions.checkNotNull(fragment);
             return this;
         }
 
-        @Override // dagger.hilt.android.internal.builders.FragmentComponentBuilder
+        @Override
         public ArizonaApplication_HiltComponents.FragmentC build() {
             Preconditions.checkBuilderRequirement(this.fragment, Fragment.class);
             return new FragmentCImpl(this.singletonCImpl, this.activityRetainedCImpl, this.activityCImpl, this.fragment);
         }
     }
 
-    /* loaded from: classes3.dex */
     private static final class ViewWithFragmentCBuilder implements ArizonaApplication_HiltComponents.ViewWithFragmentC.Builder {
         private final ActivityCImpl activityCImpl;
         private final ActivityRetainedCImpl activityRetainedCImpl;
@@ -288,20 +282,19 @@ public final class DaggerArizonaApplication_HiltComponents_SingletonC {
             this.fragmentCImpl = fragmentCImpl;
         }
 
-        @Override // dagger.hilt.android.internal.builders.ViewWithFragmentComponentBuilder
+        @Override
         public ViewWithFragmentCBuilder view(View view) {
             this.view = (View) Preconditions.checkNotNull(view);
             return this;
         }
 
-        @Override // dagger.hilt.android.internal.builders.ViewWithFragmentComponentBuilder
+        @Override
         public ArizonaApplication_HiltComponents.ViewWithFragmentC build() {
             Preconditions.checkBuilderRequirement(this.view, View.class);
             return new ViewWithFragmentCImpl(this.singletonCImpl, this.activityRetainedCImpl, this.activityCImpl, this.fragmentCImpl, this.view);
         }
     }
 
-    /* loaded from: classes3.dex */
     private static final class ViewCBuilder implements ArizonaApplication_HiltComponents.ViewC.Builder {
         private final ActivityCImpl activityCImpl;
         private final ActivityRetainedCImpl activityRetainedCImpl;
@@ -314,22 +307,20 @@ public final class DaggerArizonaApplication_HiltComponents_SingletonC {
             this.activityCImpl = activityCImpl;
         }
 
-        @Override // dagger.hilt.android.internal.builders.ViewComponentBuilder
+        @Override
         public ViewCBuilder view(View view) {
             this.view = (View) Preconditions.checkNotNull(view);
             return this;
         }
 
-        @Override // dagger.hilt.android.internal.builders.ViewComponentBuilder
+        @Override
         public ArizonaApplication_HiltComponents.ViewC build() {
             Preconditions.checkBuilderRequirement(this.view, View.class);
             return new ViewCImpl(this.singletonCImpl, this.activityRetainedCImpl, this.activityCImpl, this.view);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class ViewModelCBuilder implements ArizonaApplication_HiltComponents.ViewModelC.Builder {
+    private static final class ViewModelCBuilder implements ArizonaApplication_HiltComponents.ViewModelC.Builder {
         private final ActivityRetainedCImpl activityRetainedCImpl;
         private SavedStateHandle savedStateHandle;
         private final SingletonCImpl singletonCImpl;
@@ -340,19 +331,19 @@ public final class DaggerArizonaApplication_HiltComponents_SingletonC {
             this.activityRetainedCImpl = activityRetainedCImpl;
         }
 
-        @Override // dagger.hilt.android.internal.builders.ViewModelComponentBuilder
+        @Override
         public ViewModelCBuilder savedStateHandle(SavedStateHandle handle) {
             this.savedStateHandle = (SavedStateHandle) Preconditions.checkNotNull(handle);
             return this;
         }
 
-        @Override // dagger.hilt.android.internal.builders.ViewModelComponentBuilder
+        @Override
         public ViewModelCBuilder viewModelLifecycle(ViewModelLifecycle viewModelLifecycle) {
             this.viewModelLifecycle = (ViewModelLifecycle) Preconditions.checkNotNull(viewModelLifecycle);
             return this;
         }
 
-        @Override // dagger.hilt.android.internal.builders.ViewModelComponentBuilder
+        @Override
         public ArizonaApplication_HiltComponents.ViewModelC build() {
             Preconditions.checkBuilderRequirement(this.savedStateHandle, SavedStateHandle.class);
             Preconditions.checkBuilderRequirement(this.viewModelLifecycle, ViewModelLifecycle.class);
@@ -360,7 +351,6 @@ public final class DaggerArizonaApplication_HiltComponents_SingletonC {
         }
     }
 
-    /* loaded from: classes3.dex */
     private static final class ServiceCBuilder implements ArizonaApplication_HiltComponents.ServiceC.Builder {
         private Service service;
         private final SingletonCImpl singletonCImpl;
@@ -369,22 +359,20 @@ public final class DaggerArizonaApplication_HiltComponents_SingletonC {
             this.singletonCImpl = singletonCImpl;
         }
 
-        @Override // dagger.hilt.android.internal.builders.ServiceComponentBuilder
+        @Override
         public ServiceCBuilder service(Service service) {
             this.service = (Service) Preconditions.checkNotNull(service);
             return this;
         }
 
-        @Override // dagger.hilt.android.internal.builders.ServiceComponentBuilder
+        @Override
         public ArizonaApplication_HiltComponents.ServiceC build() {
             Preconditions.checkBuilderRequirement(this.service, Service.class);
             return new ServiceCImpl(this.singletonCImpl, this.service);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class ViewWithFragmentCImpl extends ArizonaApplication_HiltComponents.ViewWithFragmentC {
+    private static final class ViewWithFragmentCImpl extends ArizonaApplication_HiltComponents.ViewWithFragmentC {
         private final ActivityCImpl activityCImpl;
         private final ActivityRetainedCImpl activityRetainedCImpl;
         private final FragmentCImpl fragmentCImpl;
@@ -399,9 +387,7 @@ public final class DaggerArizonaApplication_HiltComponents_SingletonC {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class FragmentCImpl extends ArizonaApplication_HiltComponents.FragmentC {
+    private static final class FragmentCImpl extends ArizonaApplication_HiltComponents.FragmentC {
         private final ActivityCImpl activityCImpl;
         private final ActivityRetainedCImpl activityRetainedCImpl;
         private final FragmentCImpl fragmentCImpl = this;
@@ -413,20 +399,18 @@ public final class DaggerArizonaApplication_HiltComponents_SingletonC {
             this.activityCImpl = activityCImpl;
         }
 
-        @Override // dagger.hilt.android.internal.lifecycle.DefaultViewModelFactories.FragmentEntryPoint
+        @Override
         public DefaultViewModelFactories.InternalFactoryFactory getHiltInternalFactoryFactory() {
             return this.activityCImpl.getHiltInternalFactoryFactory();
         }
 
-        @Override // dagger.hilt.android.internal.managers.ViewComponentManager.ViewWithFragmentComponentBuilderEntryPoint
+        @Override
         public ViewWithFragmentComponentBuilder viewWithFragmentComponentBuilder() {
             return new ViewWithFragmentCBuilder(this.singletonCImpl, this.activityRetainedCImpl, this.activityCImpl, this.fragmentCImpl);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class ViewCImpl extends ArizonaApplication_HiltComponents.ViewC {
+    private static final class ViewCImpl extends ArizonaApplication_HiltComponents.ViewC {
         private final ActivityCImpl activityCImpl;
         private final ActivityRetainedCImpl activityRetainedCImpl;
         private final SingletonCImpl singletonCImpl;
@@ -439,9 +423,7 @@ public final class DaggerArizonaApplication_HiltComponents_SingletonC {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class ActivityCImpl extends ArizonaApplication_HiltComponents.ActivityC {
+    private static final class ActivityCImpl extends ArizonaApplication_HiltComponents.ActivityC {
         private final ActivityCImpl activityCImpl = this;
         private final ActivityRetainedCImpl activityRetainedCImpl;
         Provider<HomeComponent.Factory> factoryProvider;
@@ -475,37 +457,37 @@ public final class DaggerArizonaApplication_HiltComponents_SingletonC {
             this.factoryProvider8 = SingleCheck.provider((Provider) new SwitchingProvider(this.singletonCImpl, this.activityRetainedCImpl, this.activityCImpl, 0));
         }
 
-        @Override // com.arizona.launcher.MainEntrench_GeneratedInjector
+        @Override
         public void injectMainEntrench(MainEntrench mainEntrench) {
             injectMainEntrench2(mainEntrench);
         }
 
-        @Override // com.arizona.launcher.UpdateActivity_GeneratedInjector
+        @Override
         public void injectUpdateActivity(UpdateActivity updateActivity) {
             injectUpdateActivity2(updateActivity);
         }
 
-        @Override // dagger.hilt.android.internal.lifecycle.DefaultViewModelFactories.ActivityEntryPoint
+        @Override
         public DefaultViewModelFactories.InternalFactoryFactory getHiltInternalFactoryFactory() {
             return DefaultViewModelFactories_InternalFactoryFactory_Factory.newInstance(getViewModelKeys(), new ViewModelCBuilder(this.singletonCImpl, this.activityRetainedCImpl));
         }
 
-        @Override // dagger.hilt.android.internal.lifecycle.HiltViewModelFactory.ActivityCreatorEntryPoint
+        @Override
         public Map<Class<?>, Boolean> getViewModelKeys() {
             return LazyClassKeyMap.of(ImmutableMap.of(MainViewModel_HiltModules_KeyModule_Provide_LazyMapKey.lazyClassKeyName, Boolean.valueOf(MainViewModel_HiltModules.KeyModule.provide()), NotificationsViewModel_HiltModules_KeyModule_Provide_LazyMapKey.lazyClassKeyName, Boolean.valueOf(NotificationsViewModel_HiltModules.KeyModule.provide())));
         }
 
-        @Override // dagger.hilt.android.internal.lifecycle.HiltViewModelFactory.ActivityCreatorEntryPoint
+        @Override
         public ViewModelComponentBuilder getViewModelComponentBuilder() {
             return new ViewModelCBuilder(this.singletonCImpl, this.activityRetainedCImpl);
         }
 
-        @Override // dagger.hilt.android.internal.managers.FragmentComponentManager.FragmentComponentBuilderEntryPoint
+        @Override
         public FragmentComponentBuilder fragmentComponentBuilder() {
             return new FragmentCBuilder(this.singletonCImpl, this.activityRetainedCImpl, this.activityCImpl);
         }
 
-        @Override // dagger.hilt.android.internal.managers.ViewComponentManager.ViewComponentBuilderEntryPoint
+        @Override
         public ViewComponentBuilder viewComponentBuilder() {
             return new ViewCBuilder(this.singletonCImpl, this.activityRetainedCImpl, this.activityCImpl);
         }
@@ -521,9 +503,7 @@ public final class DaggerArizonaApplication_HiltComponents_SingletonC {
             return instance2;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
-        /* loaded from: classes3.dex */
-        public static final class SwitchingProvider<T> implements Provider<T> {
+        private static final class SwitchingProvider<T> implements Provider<T> {
             private final ActivityCImpl activityCImpl;
             private final ActivityRetainedCImpl activityRetainedCImpl;
             private final int id;
@@ -536,61 +516,61 @@ public final class DaggerArizonaApplication_HiltComponents_SingletonC {
                 this.id = id;
             }
 
-            @Override // javax.inject.Provider, jakarta.inject.Provider
+            @Override
             public T get() {
                 switch (this.id) {
                     case 0:
-                        return (T) new MainComponent.Factory() { // from class: com.arizona.launcher.DaggerArizonaApplication_HiltComponents_SingletonC.ActivityCImpl.SwitchingProvider.1
-                            @Override // com.miami.game.core.app.root.nav.main.MainComponent.Factory
+                        return (T) new MainComponent.Factory() {
+                            @Override
                             public MainComponent invoke(ComponentContext componentContext) {
                                 return new MainComponent(componentContext, SwitchingProvider.this.activityCImpl.factoryProvider.get(), SwitchingProvider.this.activityCImpl.factoryProvider2.get(), SwitchingProvider.this.activityCImpl.factoryProvider3.get(), SwitchingProvider.this.activityCImpl.factoryProvider4.get(), SwitchingProvider.this.activityCImpl.factoryProvider5.get(), SwitchingProvider.this.activityCImpl.factoryProvider6.get(), SwitchingProvider.this.activityCImpl.factoryProvider7.get());
                             }
                         };
                     case 1:
-                        return (T) new HomeComponent.Factory() { // from class: com.arizona.launcher.DaggerArizonaApplication_HiltComponents_SingletonC.ActivityCImpl.SwitchingProvider.2
-                            @Override // com.miami.game.feature.home.ui.HomeComponent.Factory
+                        return (T) new HomeComponent.Factory() {
+                            @Override
                             public HomeComponent invoke(ComponentContext componentContext2) {
-                                return new HomeComponent(componentContext2, SwitchingProvider.this.singletonCImpl.privacyInteractorProvider.get(), SwitchingProvider.this.singletonCImpl.newsInteractorProvider.get(), CoreAppModule_ProvideBuildConfigRepositoryFactory.provideBuildConfigRepository(), SwitchingProvider.this.singletonCImpl.provideAppNetworkDataSourceProvider.get(), SwitchingProvider.this.singletonCImpl.billingPlayCountryResolver(), SwitchingProvider.this.singletonCImpl.serversInteractorProvider.get(), SwitchingProvider.this.singletonCImpl.settingsInteractorProvider.get(), SwitchingProvider.this.singletonCImpl.notificationStateHolderProvider.get());
+                                return new HomeComponent(componentContext2, SwitchingProvider.this.singletonCImpl.privacyInteractorProvider.get(), SwitchingProvider.this.singletonCImpl.newsInteractorProvider.get(), CoreAppModule_ProvideBuildConfigRepositoryFactory.provideBuildConfigRepository(), SwitchingProvider.this.singletonCImpl.provideAppNetworkDataSourceProvider.get(), new FakePlayCountryResolver(), SwitchingProvider.this.singletonCImpl.serversInteractorProvider.get(), SwitchingProvider.this.singletonCImpl.settingsInteractorProvider.get(), SwitchingProvider.this.singletonCImpl.notificationStateHolderProvider.get());
                             }
                         };
                     case 2:
-                        return (T) new SelectServerComponent.Factory() { // from class: com.arizona.launcher.DaggerArizonaApplication_HiltComponents_SingletonC.ActivityCImpl.SwitchingProvider.3
-                            @Override // com.miami.game.feature.select.server.ui.SelectServerComponent.Factory
+                        return (T) new SelectServerComponent.Factory() {
+                            @Override
                             public SelectServerComponent invoke(ComponentContext componentContext3) {
                                 return new SelectServerComponent(componentContext3, SwitchingProvider.this.singletonCImpl.serversInteractorProvider.get(), CoreAppModule_ProvideBuildConfigRepositoryFactory.provideBuildConfigRepository());
                             }
                         };
                     case 3:
-                        return (T) new SettingsComponent.Factory() { // from class: com.arizona.launcher.DaggerArizonaApplication_HiltComponents_SingletonC.ActivityCImpl.SwitchingProvider.4
-                            @Override // com.miami.game.feature.settings.ui.SettingsComponent.Factory
+                        return (T) new SettingsComponent.Factory() {
+                            @Override
                             public SettingsComponent invoke(ComponentContext componentContext4) {
                                 return new SettingsComponent(componentContext4, SwitchingProvider.this.singletonCImpl.filesUpdaterInteractorProvider.get(), CoreAppModule_ProvideBuildConfigRepositoryFactory.provideBuildConfigRepository(), SwitchingProvider.this.singletonCImpl.settingsInteractorProvider.get());
                             }
                         };
                     case 4:
-                        return (T) new CommonDialogComponent.Factory() { // from class: com.arizona.launcher.DaggerArizonaApplication_HiltComponents_SingletonC.ActivityCImpl.SwitchingProvider.5
-                            @Override // com.miami.game.feature.download.dialog.ui.common.CommonDialogComponent.Factory
+                        return (T) new CommonDialogComponent.Factory() {
+                            @Override
                             public CommonDialogComponent invoke(ComponentContext componentContext5, String description) {
                                 return new CommonDialogComponent(componentContext5, description, SwitchingProvider.this.singletonCImpl.resources(), CoreAppModule_ProvideBuildConfigRepositoryFactory.provideBuildConfigRepository(), SwitchingProvider.this.singletonCImpl.privacyInteractorProvider.get());
                             }
                         };
                     case 5:
-                        return (T) new ErrorDialogComponent.Factory() { // from class: com.arizona.launcher.DaggerArizonaApplication_HiltComponents_SingletonC.ActivityCImpl.SwitchingProvider.6
-                            @Override // com.miami.game.feature.download.dialog.ui.error.ErrorDialogComponent.Factory
+                        return (T) new ErrorDialogComponent.Factory() {
+                            @Override
                             public ErrorDialogComponent invoke(ComponentContext componentContext6, String errorMessage) {
                                 return new ErrorDialogComponent(errorMessage, componentContext6, SwitchingProvider.this.activityCImpl.errorDialogUiAssembler(), SwitchingProvider.this.singletonCImpl.resources());
                             }
                         };
                     case 6:
-                        return (T) new DownloadScreenComponent.Factory() { // from class: com.arizona.launcher.DaggerArizonaApplication_HiltComponents_SingletonC.ActivityCImpl.SwitchingProvider.7
-                            @Override // com.miami.game.feature.download.screen.ui.DownloadScreenComponent.Factory
+                        return (T) new DownloadScreenComponent.Factory() {
+                            @Override
                             public DownloadScreenComponent invoke(ComponentContext componentContext7) {
                                 return new DownloadScreenComponent(componentContext7, SwitchingProvider.this.singletonCImpl.filesUpdaterInteractorProvider.get(), CoreAppModule_ProvideBuildConfigRepositoryFactory.provideBuildConfigRepository(), SwitchingProvider.this.singletonCImpl.provideLocalRepositoryProvider.get());
                             }
                         };
                     case 7:
-                        return (T) new NotificationsComponent.Factory() { // from class: com.arizona.launcher.DaggerArizonaApplication_HiltComponents_SingletonC.ActivityCImpl.SwitchingProvider.8
-                            @Override // com.miami.game.feature.notifications.presentation.NotificationsComponent.Factory
+                        return (T) new NotificationsComponent.Factory() {
+                            @Override
                             public NotificationsComponent invoke(ComponentContext componentContext8) {
                                 return new NotificationsComponent(componentContext8, CoreAppModule_ProvideBuildConfigRepositoryFactory.provideBuildConfigRepository(), SwitchingProvider.this.singletonCImpl.notificationStateHolderProvider.get());
                             }
@@ -602,9 +582,7 @@ public final class DaggerArizonaApplication_HiltComponents_SingletonC {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class ViewModelCImpl extends ArizonaApplication_HiltComponents.ViewModelC {
+    private static final class ViewModelCImpl extends ArizonaApplication_HiltComponents.ViewModelC {
         private final ActivityRetainedCImpl activityRetainedCImpl;
         Provider<MainViewModel> mainViewModelProvider;
         Provider<NotificationsViewModel> notificationsViewModelProvider;
@@ -626,19 +604,17 @@ public final class DaggerArizonaApplication_HiltComponents_SingletonC {
             this.notificationsViewModelProvider = new SwitchingProvider(this.singletonCImpl, this.activityRetainedCImpl, this.viewModelCImpl, 1);
         }
 
-        @Override // dagger.hilt.android.internal.lifecycle.HiltViewModelFactory.ViewModelFactoriesEntryPoint
+        @Override
         public Map<Class<?>, javax.inject.Provider<ViewModel>> getHiltViewModelMap() {
             return LazyClassKeyMap.of(ImmutableMap.of(MainViewModel_HiltModules_BindsModule_Binds_LazyMapKey.lazyClassKeyName, (Provider<NotificationsViewModel>) this.mainViewModelProvider, NotificationsViewModel_HiltModules_BindsModule_Binds_LazyMapKey.lazyClassKeyName, this.notificationsViewModelProvider));
         }
 
-        @Override // dagger.hilt.android.internal.lifecycle.HiltViewModelFactory.ViewModelFactoriesEntryPoint
+        @Override
         public Map<Class<?>, Object> getHiltViewModelAssistedMap() {
             return ImmutableMap.of();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
-        /* loaded from: classes3.dex */
-        public static final class SwitchingProvider<T> implements Provider<T> {
+        private static final class SwitchingProvider<T> implements Provider<T> {
             private final ActivityRetainedCImpl activityRetainedCImpl;
             private final int id;
             private final SingletonCImpl singletonCImpl;
@@ -651,7 +627,7 @@ public final class DaggerArizonaApplication_HiltComponents_SingletonC {
                 this.id = id;
             }
 
-            @Override // javax.inject.Provider, jakarta.inject.Provider
+            @Override
             public T get() {
                 int i = this.id;
                 if (i != 0) {
@@ -665,9 +641,7 @@ public final class DaggerArizonaApplication_HiltComponents_SingletonC {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class ActivityRetainedCImpl extends ArizonaApplication_HiltComponents.ActivityRetainedC {
+    private static final class ActivityRetainedCImpl extends ArizonaApplication_HiltComponents.ActivityRetainedC {
         private final ActivityRetainedCImpl activityRetainedCImpl = this;
         Provider<ActivityRetainedLifecycle> provideActivityRetainedLifecycleProvider;
         private final SingletonCImpl singletonCImpl;
@@ -681,19 +655,17 @@ public final class DaggerArizonaApplication_HiltComponents_SingletonC {
             this.provideActivityRetainedLifecycleProvider = DoubleCheck.provider((Provider) new SwitchingProvider(this.singletonCImpl, this.activityRetainedCImpl, 0));
         }
 
-        @Override // dagger.hilt.android.internal.managers.ActivityComponentManager.ActivityComponentBuilderEntryPoint
+        @Override
         public ActivityComponentBuilder activityComponentBuilder() {
             return new ActivityCBuilder(this.singletonCImpl, this.activityRetainedCImpl);
         }
 
-        @Override // dagger.hilt.android.internal.managers.ActivityRetainedComponentManager.ActivityRetainedLifecycleEntryPoint
+        @Override
         public ActivityRetainedLifecycle getActivityRetainedLifecycle() {
             return this.provideActivityRetainedLifecycleProvider.get();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
-        /* loaded from: classes3.dex */
-        public static final class SwitchingProvider<T> implements Provider<T> {
+        private static final class SwitchingProvider<T> implements Provider<T> {
             private final ActivityRetainedCImpl activityRetainedCImpl;
             private final int id;
             private final SingletonCImpl singletonCImpl;
@@ -704,7 +676,7 @@ public final class DaggerArizonaApplication_HiltComponents_SingletonC {
                 this.id = id;
             }
 
-            @Override // javax.inject.Provider, jakarta.inject.Provider
+            @Override
             public T get() {
                 if (this.id == 0) {
                     return (T) ActivityRetainedComponentManager_LifecycleModule_ProvideActivityRetainedLifecycleFactory.provideActivityRetainedLifecycle();
@@ -714,13 +686,11 @@ public final class DaggerArizonaApplication_HiltComponents_SingletonC {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class ServiceCImpl extends ArizonaApplication_HiltComponents.ServiceC {
+    private static final class ServiceCImpl extends ArizonaApplication_HiltComponents.ServiceC {
         private final ServiceCImpl serviceCImpl = this;
         private final SingletonCImpl singletonCImpl;
 
-        @Override // com.arizona.launcher.UpdateService_GeneratedInjector
+        @Override
         public void injectUpdateService(UpdateService updateService) {
         }
 
@@ -732,12 +702,12 @@ public final class DaggerArizonaApplication_HiltComponents_SingletonC {
             return new MessagingRepository(this.singletonCImpl.provideLocalRepositoryProvider.get());
         }
 
-        @Override // com.miami.game.core.firebase.notification.MessagingService_GeneratedInjector
+        @Override
         public void injectMessagingService(com.miami.game.core.firebase.notification.MessagingService messagingService) {
             injectMessagingService2(messagingService);
         }
 
-        @Override // com.miami.game.core.foreground.service.DownloadService_GeneratedInjector
+        @Override
         public void injectDownloadService(DownloadService arg0) {
             injectDownloadService2(arg0);
         }
@@ -753,9 +723,7 @@ public final class DaggerArizonaApplication_HiltComponents_SingletonC {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class SingletonCImpl extends ArizonaApplication_HiltComponents.SingletonC {
+    private static final class SingletonCImpl extends ArizonaApplication_HiltComponents.SingletonC {
         private final ApplicationContextModule applicationContextModule;
         private final ArizonaLauncherAPIModule arizonaLauncherAPIModule;
         Provider<AvailabilityService> availabilityServiceProvider;
@@ -786,7 +754,7 @@ public final class DaggerArizonaApplication_HiltComponents_SingletonC {
         Provider<SettingsRepository> settingsRepositoryProvider;
         private final SingletonCImpl singletonCImpl = this;
 
-        @Override // com.arizona.launcher.ArizonaApplication_GeneratedInjector
+        @Override
         public void injectArizonaApplication(ArizonaApplication arizonaApplication) {
         }
 
@@ -820,10 +788,6 @@ public final class DaggerArizonaApplication_HiltComponents_SingletonC {
 
         NewsRepository newsRepository() {
             return new NewsRepository(newsApiRepository(), newsPrefRepository());
-        }
-
-        BillingPlayCountryResolver billingPlayCountryResolver() {
-            return new BillingPlayCountryResolver(ApplicationContextModule_ProvideContextFactory.provideContext(this.applicationContextModule));
         }
 
         Downloader downloader() {
@@ -873,24 +837,22 @@ public final class DaggerArizonaApplication_HiltComponents_SingletonC {
             this.provideNotificationHistoryDAOProvider = DoubleCheck.provider((Provider) new SwitchingProvider(this.singletonCImpl, 18));
         }
 
-        @Override // dagger.hilt.android.flags.FragmentGetContextFix.FragmentGetContextFixEntryPoint
+        @Override
         public Set<Boolean> getDisableFragmentGetContextFix() {
             return ImmutableSet.of();
         }
 
-        @Override // dagger.hilt.android.internal.managers.ActivityRetainedComponentManager.ActivityRetainedComponentBuilderEntryPoint
+        @Override
         public ActivityRetainedComponentBuilder retainedComponentBuilder() {
             return new ActivityRetainedCBuilder(this.singletonCImpl);
         }
 
-        @Override // dagger.hilt.android.internal.managers.ServiceComponentManager.ServiceComponentBuilderEntryPoint
+        @Override
         public ServiceComponentBuilder serviceComponentBuilder() {
             return new ServiceCBuilder(this.singletonCImpl);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
-        /* loaded from: classes3.dex */
-        public static final class SwitchingProvider<T> implements Provider<T> {
+        private static final class SwitchingProvider<T> implements Provider<T> {
             private final int id;
             private final SingletonCImpl singletonCImpl;
 
@@ -899,7 +861,7 @@ public final class DaggerArizonaApplication_HiltComponents_SingletonC {
                 this.id = id;
             }
 
-            @Override // javax.inject.Provider, jakarta.inject.Provider
+            @Override
             public T get() {
                 switch (this.id) {
                     case 0:

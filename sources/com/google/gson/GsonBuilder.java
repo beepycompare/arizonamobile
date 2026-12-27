@@ -28,7 +28,6 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicLongArray;
-/* loaded from: classes5.dex */
 public final class GsonBuilder {
     static final GsonBuilder DEFAULT;
     private static final boolean DEFAULT_COMPLEX_MAP_KEYS = false;
@@ -100,8 +99,7 @@ public final class GsonBuilder {
         this.reflectionFilters = new ArrayDeque<>();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public GsonBuilder(Gson gson) {
+    GsonBuilder(Gson gson) {
         this.excluder = Excluder.DEFAULT;
         this.longSerializationPolicy = LongSerializationPolicy.DEFAULT;
         this.fieldNamingPolicy = DEFAULT_FIELD_NAMING_STRATEGY;
@@ -356,8 +354,7 @@ public final class GsonBuilder {
         return new Gson(this);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public List<TypeAdapterFactory> createFactories(ConstructorConstructor constructorConstructor, JsonAdapterAnnotationTypeAdapterFactory jsonAdapterAnnotationTypeAdapterFactory) {
+    List<TypeAdapterFactory> createFactories(ConstructorConstructor constructorConstructor, JsonAdapterAnnotationTypeAdapterFactory jsonAdapterAnnotationTypeAdapterFactory) {
         ArrayList arrayList = new ArrayList();
         arrayList.add(TypeAdapters.JSON_ELEMENT_FACTORY);
         arrayList.add(ObjectTypeAdapter.getFactory(this.objectToNumberStrategy));
@@ -410,8 +407,7 @@ public final class GsonBuilder {
         return Collections.unmodifiableList(arrayList);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <E> List<E> newImmutableList(Collection<E> collection) {
+    static <E> List<E> newImmutableList(Collection<E> collection) {
         Object next;
         if (collection.isEmpty()) {
             return Collections.emptyList();

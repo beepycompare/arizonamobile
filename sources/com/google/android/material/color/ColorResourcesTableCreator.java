@@ -14,9 +14,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public final class ColorResourcesTableCreator {
+final class ColorResourcesTableCreator {
     private static final byte ANDROID_PACKAGE_ID = 1;
     private static final byte APPLICATION_PACKAGE_ID = Byte.MAX_VALUE;
     private static final short HEADER_TYPE_PACKAGE = 512;
@@ -27,8 +25,8 @@ public final class ColorResourcesTableCreator {
     private static final String RESOURCE_TYPE_NAME_COLOR = "color";
     private static byte typeIdColor;
     private static final PackageInfo ANDROID_PACKAGE_INFO = new PackageInfo(1, ConstantDeviceInfo.APP_PLATFORM);
-    private static final Comparator<ColorResource> COLOR_RESOURCE_COMPARATOR = new Comparator<ColorResource>() { // from class: com.google.android.material.color.ColorResourcesTableCreator.1
-        @Override // java.util.Comparator
+    private static final Comparator<ColorResource> COLOR_RESOURCE_COMPARATOR = new Comparator<ColorResource>() {
+        @Override
         public int compare(ColorResource colorResource, ColorResource colorResource2) {
             return colorResource.entryId - colorResource2.entryId;
         }
@@ -37,8 +35,7 @@ public final class ColorResourcesTableCreator {
     private ColorResourcesTableCreator() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static byte[] create(Context context, Map<Integer, Integer> map) throws IOException {
+    static byte[] create(Context context, Map<Integer, Integer> map) throws IOException {
         PackageInfo packageInfo;
         if (map.entrySet().isEmpty()) {
             throw new IllegalArgumentException("No color resources provided for harmonization.");
@@ -74,7 +71,6 @@ public final class ColorResourcesTableCreator {
         return byteArrayOutputStream.toByteArray();
     }
 
-    /* loaded from: classes4.dex */
     private static class ResTable {
         private static final short HEADER_SIZE = 12;
         private final ResChunkHeader header;
@@ -110,9 +106,7 @@ public final class ColorResourcesTableCreator {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class ResChunkHeader {
+    private static class ResChunkHeader {
         private final int chunkSize;
         private final short headerSize;
         private final short type;
@@ -130,9 +124,7 @@ public final class ColorResourcesTableCreator {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class StringPoolChunk {
+    private static class StringPoolChunk {
         private static final int FLAG_UTF8 = 256;
         private static final short HEADER_SIZE = 28;
         private static final int STYLED_SPAN_LIST_END = -1;
@@ -234,9 +226,7 @@ public final class ColorResourcesTableCreator {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class StringStyledSpan {
+    private static class StringStyledSpan {
         private int firstCharacterIndex;
         private int lastCharacterIndex;
         private int nameReference;
@@ -252,9 +242,7 @@ public final class ColorResourcesTableCreator {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class PackageChunk {
+    private static class PackageChunk {
         private static final short HEADER_SIZE = 288;
         private static final int PACKAGE_NAME_MAX_LENGTH = 128;
         private final ResChunkHeader header = new ResChunkHeader(ColorResourcesTableCreator.HEADER_TYPE_PACKAGE, HEADER_SIZE, getChunkSize());
@@ -324,9 +312,7 @@ public final class ColorResourcesTableCreator {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class TypeSpecChunk {
+    private static class TypeSpecChunk {
         private static final short HEADER_SIZE = 16;
         private static final int SPEC_PUBLIC = 1073741824;
         private final int entryCount;
@@ -369,9 +355,7 @@ public final class ColorResourcesTableCreator {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class TypeChunk {
+    private static class TypeChunk {
         private static final byte CONFIG_SIZE = 64;
         private static final short HEADER_SIZE = 84;
         private static final int OFFSET_NO_ENTRY = -1;
@@ -432,9 +416,7 @@ public final class ColorResourcesTableCreator {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class ResEntry {
+    private static class ResEntry {
         private static final byte DATA_TYPE_AARRGGBB = 28;
         private static final short ENTRY_SIZE = 8;
         private static final short FLAG_PUBLIC = 2;
@@ -458,9 +440,7 @@ public final class ColorResourcesTableCreator {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class PackageInfo {
+    static class PackageInfo {
         private final int id;
         private final String name;
 
@@ -470,9 +450,7 @@ public final class ColorResourcesTableCreator {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class ColorResource {
+    static class ColorResource {
         private final short entryId;
         private final String name;
         private final byte packageId;
@@ -488,22 +466,18 @@ public final class ColorResourcesTableCreator {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static byte[] shortToByteArray(short s) {
         return new byte[]{(byte) (s & 255), (byte) ((s >> 8) & 255)};
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static byte[] charToByteArray(char c) {
         return new byte[]{(byte) (c & 255), (byte) ((c >> '\b') & 255)};
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static byte[] intToByteArray(int i) {
         return new byte[]{(byte) (i & 255), (byte) ((i >> 8) & 255), (byte) ((i >> 16) & 255), (byte) ((i >> 24) & 255)};
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static byte[] stringToByteArray(String str) {
         char[] charArray = str.toCharArray();
         int length = charArray.length * 2;
@@ -522,7 +496,6 @@ public final class ColorResourcesTableCreator {
         return bArr;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static byte[] stringToByteArrayUtf8(String str) {
         byte[] bytes = str.getBytes(StandardCharsets.UTF_8);
         return concat(encodeLengthUtf8((short) str.length()), encodeLengthUtf8((short) bytes.length), bytes, new byte[]{0});

@@ -3,14 +3,10 @@ package androidx.compose.runtime.tooling;
 import androidx.compose.runtime.internal.Utils_androidKt;
 import java.util.ArrayList;
 import java.util.List;
-import kotlin.KotlinNothingValueException;
 import kotlin.Metadata;
-import kotlin.collections.CollectionsKt;
 import kotlin.text.StringsKt;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* compiled from: SourceInformation.kt */
 @Metadata(d1 = {"\u0000.\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\u001a\u0012\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\u0007\u001a\u0010\u0010\u0004\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\u0000\u001a\f\u0010\u0005\u001a\u00020\u0006*\u00020\u0007H\u0002\u001a\u0012\u0010\b\u001a\b\u0012\u0004\u0012\u00020\n0\t*\u00020\u0007H\u0002\u001a\u0012\u0010\u000b\u001a\b\u0012\u0004\u0012\u00020\n0\t*\u00020\u0007H\u0002\u001a\u0012\u0010\f\u001a\b\u0012\u0004\u0012\u00020\r0\t*\u00020\u0007H\u0002\u001a\f\u0010\u000e\u001a\u00020\u0003*\u00020\u0003H\u0002¨\u0006\u000f"}, d2 = {"parseSourceInformation", "Landroidx/compose/runtime/tooling/SourceInformation;", "data", "", "parseSourceInformationInternal", "hasSection", "", "Landroidx/compose/runtime/tooling/SourceInfoParserState;", "parseParameterIndex", "", "Landroidx/compose/runtime/tooling/ParameterSourceInformation;", "parseParameterNames", "parseLocations", "Landroidx/compose/runtime/tooling/LocationSourceInformation;", "replaceComposePrefix", "runtime"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class SourceInformationKt {
     public static final SourceInformation parseSourceInformation(String str) {
         if (str.length() == 0) {
@@ -24,101 +20,134 @@ public final class SourceInformationKt {
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:17:0x0049  */
-    /* JADX WARN: Removed duplicated region for block: B:42:0x00a7  */
-    /* JADX WARN: Removed duplicated region for block: B:43:0x00ac  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x00bf  */
-    /* JADX WARN: Removed duplicated region for block: B:50:0x00c8  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final SourceInformation parseSourceInformationInternal(String str) {
-        boolean z;
-        boolean z2;
-        String str2;
-        String takeUntil;
-        SourceInfoParserState sourceInfoParserState = new SourceInfoParserState(str);
-        String str3 = null;
-        if (sourceInfoParserState.matches('C')) {
-            SourceInfoParserState.advance$default(sourceInfoParserState, 0, 1, null);
-            if (sourceInfoParserState.matches('C')) {
-                SourceInfoParserState.advance$default(sourceInfoParserState, 0, 1, null);
-                z = true;
-            } else {
-                z = false;
-            }
-            if (sourceInfoParserState.matches('(')) {
-                SourceInfoParserState.advance$default(sourceInfoParserState, 0, 1, null);
-                str2 = sourceInfoParserState.takeUntil(")");
-                sourceInfoParserState.expect(')');
-                SourceInfoParserState.advance$default(sourceInfoParserState, 0, 1, null);
-                z2 = true;
-                List<ParameterSourceInformation> emptyList = CollectionsKt.emptyList();
-                while (hasSection(sourceInfoParserState)) {
-                    char current = sourceInfoParserState.current();
-                    if (current == 'N') {
-                        emptyList = parseParameterNames(sourceInfoParserState);
-                    } else if (current == 'P') {
-                        emptyList = parseParameterIndex(sourceInfoParserState);
-                    } else {
-                        sourceInfoParserState.advance(2);
-                        int i = 0;
-                        while (true) {
-                            if (i > 0 || !sourceInfoParserState.matches(')')) {
-                                if (sourceInfoParserState.atEnd()) {
-                                    sourceInfoParserState.throwParseError("unexpected end");
-                                    throw new KotlinNothingValueException();
-                                }
-                                if (sourceInfoParserState.matches('(')) {
-                                    i++;
-                                } else if (sourceInfoParserState.matches(')')) {
-                                    i--;
-                                }
-                                SourceInfoParserState.advance$default(sourceInfoParserState, 0, 1, null);
-                            } else {
-                                sourceInfoParserState.expect(')');
-                                SourceInfoParserState.advance$default(sourceInfoParserState, 0, 1, null);
-                                break;
-                            }
-                        }
-                    }
-                }
-                List<LocationSourceInformation> emptyList2 = CollectionsKt.emptyList();
-                if (sourceInfoParserState.matches(AbstractJsonLexerKt.COLON)) {
-                    emptyList2 = parseLocations(sourceInfoParserState);
-                } else {
-                    SourceInfoParserState.advance$default(sourceInfoParserState, 0, 1, null);
-                }
-                takeUntil = sourceInfoParserState.takeUntil("#");
-                if (takeUntil.length() <= 0) {
-                    takeUntil = null;
-                }
-                if (sourceInfoParserState.matches('#')) {
-                    SourceInfoParserState.advance$default(sourceInfoParserState, 0, 1, null);
-                    str3 = sourceInfoParserState.takeUntilEnd();
-                }
-                String str4 = takeUntil;
-                return new SourceInformation(z2, z, str2, str4, emptyList, str3, emptyList2, str);
-            }
-            z2 = true;
-        } else {
-            z = false;
-            z2 = false;
-        }
-        str2 = null;
-        List<ParameterSourceInformation> emptyList3 = CollectionsKt.emptyList();
-        while (hasSection(sourceInfoParserState)) {
-        }
-        List<LocationSourceInformation> emptyList22 = CollectionsKt.emptyList();
-        if (sourceInfoParserState.matches(AbstractJsonLexerKt.COLON)) {
-        }
-        takeUntil = sourceInfoParserState.takeUntil("#");
-        if (takeUntil.length() <= 0) {
-        }
-        if (sourceInfoParserState.matches('#')) {
-        }
-        String str42 = takeUntil;
-        return new SourceInformation(z2, z, str2, str42, emptyList3, str3, emptyList22, str);
+    public static final androidx.compose.runtime.tooling.SourceInformation parseSourceInformationInternal(java.lang.String r13) {
+        /*
+            androidx.compose.runtime.tooling.SourceInfoParserState r0 = new androidx.compose.runtime.tooling.SourceInfoParserState
+            r0.<init>(r13)
+            r1 = 67
+            boolean r2 = r0.matches(r1)
+            r3 = 40
+            r4 = 41
+            r5 = 1
+            r6 = 0
+            r7 = 0
+            if (r2 == 0) goto L3c
+            androidx.compose.runtime.tooling.SourceInfoParserState.advance$default(r0, r6, r5, r7)
+            boolean r1 = r0.matches(r1)
+            if (r1 == 0) goto L22
+            androidx.compose.runtime.tooling.SourceInfoParserState.advance$default(r0, r6, r5, r7)
+            r1 = r5
+            goto L23
+        L22:
+            r1 = r6
+        L23:
+            boolean r2 = r0.matches(r3)
+            if (r2 == 0) goto L3a
+            androidx.compose.runtime.tooling.SourceInfoParserState.advance$default(r0, r6, r5, r7)
+            java.lang.String r2 = ")"
+            java.lang.String r2 = r0.takeUntil(r2)
+            r0.expect(r4)
+            androidx.compose.runtime.tooling.SourceInfoParserState.advance$default(r0, r6, r5, r7)
+            r8 = r5
+            goto L3f
+        L3a:
+            r8 = r5
+            goto L3e
+        L3c:
+            r1 = r6
+            r8 = r1
+        L3e:
+            r2 = r7
+        L3f:
+            java.util.List r10 = kotlin.collections.CollectionsKt.emptyList()
+        L43:
+            boolean r11 = hasSection(r0)
+            if (r11 == 0) goto L9b
+            char r11 = r0.current()
+            r12 = 78
+            if (r11 == r12) goto L96
+            r12 = 80
+            if (r11 == r12) goto L91
+            r11 = 2
+            r0.advance(r11)
+            r11 = r6
+        L5a:
+            if (r11 > 0) goto L6a
+            boolean r12 = r0.matches(r4)
+            if (r12 != 0) goto L63
+            goto L6a
+        L63:
+            r0.expect(r4)
+            androidx.compose.runtime.tooling.SourceInfoParserState.advance$default(r0, r6, r5, r7)
+            goto L43
+        L6a:
+            boolean r12 = r0.atEnd()
+            if (r12 != 0) goto L85
+            boolean r12 = r0.matches(r3)
+            if (r12 == 0) goto L79
+            int r11 = r11 + 1
+            goto L81
+        L79:
+            boolean r12 = r0.matches(r4)
+            if (r12 == 0) goto L81
+            int r11 = r11 + (-1)
+        L81:
+            androidx.compose.runtime.tooling.SourceInfoParserState.advance$default(r0, r6, r5, r7)
+            goto L5a
+        L85:
+            java.lang.String r1 = "unexpected end"
+            r0.throwParseError(r1)
+            kotlin.KotlinNothingValueException r0 = new kotlin.KotlinNothingValueException
+            r0.<init>()
+            throw r0
+        L91:
+            java.util.List r10 = parseParameterIndex(r0)
+            goto L43
+        L96:
+            java.util.List r10 = parseParameterNames(r0)
+            goto L43
+        L9b:
+            java.util.List r3 = kotlin.collections.CollectionsKt.emptyList()
+            r4 = 58
+            boolean r4 = r0.matches(r4)
+            if (r4 != 0) goto Lac
+            java.util.List r3 = parseLocations(r0)
+            goto Laf
+        Lac:
+            androidx.compose.runtime.tooling.SourceInfoParserState.advance$default(r0, r6, r5, r7)
+        Laf:
+            java.lang.String r4 = "#"
+            java.lang.String r4 = r0.takeUntil(r4)
+            r11 = r4
+            java.lang.CharSequence r11 = (java.lang.CharSequence) r11
+            int r11 = r11.length()
+            if (r11 <= 0) goto Lbf
+            goto Lc0
+        Lbf:
+            r4 = r7
+        Lc0:
+            r11 = 35
+            boolean r11 = r0.matches(r11)
+            if (r11 == 0) goto Lcf
+            androidx.compose.runtime.tooling.SourceInfoParserState.advance$default(r0, r6, r5, r7)
+            java.lang.String r7 = r0.takeUntilEnd()
+        Lcf:
+            r5 = r4
+            r4 = r2
+            r2 = r8
+            r8 = r3
+            r3 = r1
+            androidx.compose.runtime.tooling.SourceInformation r1 = new androidx.compose.runtime.tooling.SourceInformation
+            r9 = r13
+            r6 = r10
+            r1.<init>(r2, r3, r4, r5, r6, r7, r8, r9)
+            return r1
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.runtime.tooling.SourceInformationKt.parseSourceInformationInternal(java.lang.String):androidx.compose.runtime.tooling.SourceInformation");
     }
 
     private static final boolean hasSection(SourceInfoParserState sourceInfoParserState) {

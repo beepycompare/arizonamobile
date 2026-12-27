@@ -13,7 +13,6 @@ import java.io.InputStreamReader;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
-/* loaded from: classes3.dex */
 public final class SteeringManifestParser implements ParsingLoadable.Parser<SteeringManifest> {
     private static final String STEERING_MANIFEST_JSON_NAME_BASE_ID = "BASE-ID";
     private static final String STEERING_MANIFEST_JSON_NAME_HOST = "HOST";
@@ -28,19 +27,15 @@ public final class SteeringManifestParser implements ParsingLoadable.Parser<Stee
     private static final String STEERING_MANIFEST_JSON_NAME_URI_REPLACEMENT = "URI-REPLACEMENT";
     private static final String STEERING_MANIFEST_JSON_NAME_VERSION = "VERSION";
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public interface StringConverter<T> {
+    private interface StringConverter<T> {
         T convert(String str);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ String lambda$parseUriReplacement$0(String str) {
+    static String lambda$parseUriReplacement$0(String str) {
         return str;
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // androidx.media3.exoplayer.upstream.ParsingLoadable.Parser
+    @Override
     public SteeringManifest parse(Uri uri, InputStream inputStream) throws IOException {
         JsonReader jsonReader = new JsonReader(new InputStreamReader(inputStream));
         try {
@@ -131,15 +126,15 @@ public final class SteeringManifestParser implements ParsingLoadable.Parser<Stee
                     throw ParserException.createForMalformedSteeringManifest("The HOST string is present but empty", null);
                 }
             } else if (nextName.equals(STEERING_MANIFEST_JSON_NAME_PARAMS) && jsonReader.peek().equals(JsonToken.BEGIN_OBJECT)) {
-                parseMap(jsonReader, new StringConverter() { // from class: androidx.media3.exoplayer.upstream.contentsteering.SteeringManifestParser$$ExternalSyntheticLambda0
-                    @Override // androidx.media3.exoplayer.upstream.contentsteering.SteeringManifestParser.StringConverter
+                parseMap(jsonReader, new StringConverter() {
+                    @Override
                     public final Object convert(String str2) {
                         return SteeringManifestParser.lambda$parseUriReplacement$0(str2);
                     }
                 }, hashMap);
             } else if (nextName.equals(STEERING_MANIFEST_JSON_NAME_PER_VARIANT_URIS) && jsonReader.peek().equals(JsonToken.BEGIN_OBJECT)) {
-                parseMap(jsonReader, new StringConverter() { // from class: androidx.media3.exoplayer.upstream.contentsteering.SteeringManifestParser$$ExternalSyntheticLambda1
-                    @Override // androidx.media3.exoplayer.upstream.contentsteering.SteeringManifestParser.StringConverter
+                parseMap(jsonReader, new StringConverter() {
+                    @Override
                     public final Object convert(String str2) {
                         Uri parse;
                         parse = Uri.parse(str2);
@@ -147,8 +142,8 @@ public final class SteeringManifestParser implements ParsingLoadable.Parser<Stee
                     }
                 }, hashMap2);
             } else if (nextName.equals(STEERING_MANIFEST_JSON_NAME_PER_RENDITION_URIS) && jsonReader.peek().equals(JsonToken.BEGIN_OBJECT)) {
-                parseMap(jsonReader, new StringConverter() { // from class: androidx.media3.exoplayer.upstream.contentsteering.SteeringManifestParser$$ExternalSyntheticLambda1
-                    @Override // androidx.media3.exoplayer.upstream.contentsteering.SteeringManifestParser.StringConverter
+                parseMap(jsonReader, new StringConverter() {
+                    @Override
                     public final Object convert(String str2) {
                         Uri parse;
                         parse = Uri.parse(str2);

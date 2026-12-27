@@ -18,22 +18,21 @@ import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
 import java.util.TimeZone;
-/* loaded from: classes4.dex */
 public final class JsonDataEncoderBuilder implements EncoderConfig<JsonDataEncoderBuilder> {
-    private static final ObjectEncoder<Object> DEFAULT_FALLBACK_ENCODER = new ObjectEncoder() { // from class: com.google.firebase.encoders.json.JsonDataEncoderBuilder$$ExternalSyntheticLambda0
-        @Override // com.google.firebase.encoders.Encoder
+    private static final ObjectEncoder<Object> DEFAULT_FALLBACK_ENCODER = new ObjectEncoder() {
+        @Override
         public final void encode(Object obj, ObjectEncoderContext objectEncoderContext) {
             JsonDataEncoderBuilder.lambda$static$0(obj, objectEncoderContext);
         }
     };
-    private static final ValueEncoder<String> STRING_ENCODER = new ValueEncoder() { // from class: com.google.firebase.encoders.json.JsonDataEncoderBuilder$$ExternalSyntheticLambda1
-        @Override // com.google.firebase.encoders.Encoder
+    private static final ValueEncoder<String> STRING_ENCODER = new ValueEncoder() {
+        @Override
         public final void encode(Object obj, ValueEncoderContext valueEncoderContext) {
             valueEncoderContext.add((String) obj);
         }
     };
-    private static final ValueEncoder<Boolean> BOOLEAN_ENCODER = new ValueEncoder() { // from class: com.google.firebase.encoders.json.JsonDataEncoderBuilder$$ExternalSyntheticLambda2
-        @Override // com.google.firebase.encoders.Encoder
+    private static final ValueEncoder<Boolean> BOOLEAN_ENCODER = new ValueEncoder() {
+        @Override
         public final void encode(Object obj, ValueEncoderContext valueEncoderContext) {
             valueEncoderContext.add(((Boolean) obj).booleanValue());
         }
@@ -44,12 +43,10 @@ public final class JsonDataEncoderBuilder implements EncoderConfig<JsonDataEncod
     private ObjectEncoder<Object> fallbackEncoder = DEFAULT_FALLBACK_ENCODER;
     private boolean ignoreNullValues = false;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ void lambda$static$0(Object obj, ObjectEncoderContext objectEncoderContext) throws IOException {
+    static void lambda$static$0(Object obj, ObjectEncoderContext objectEncoderContext) throws IOException {
         throw new EncodingException("Couldn't find encoder for type " + obj.getClass().getCanonicalName());
     }
 
-    /* loaded from: classes4.dex */
     private static final class TimestampEncoder implements ValueEncoder<Date> {
         private static final DateFormat rfc339;
 
@@ -62,7 +59,7 @@ public final class JsonDataEncoderBuilder implements EncoderConfig<JsonDataEncod
             simpleDateFormat.setTimeZone(TimeZone.getTimeZone("UTC"));
         }
 
-        @Override // com.google.firebase.encoders.Encoder
+        @Override
         public void encode(Date date, ValueEncoderContext valueEncoderContext) throws IOException {
             valueEncoderContext.add(rfc339.format(date));
         }
@@ -74,14 +71,14 @@ public final class JsonDataEncoderBuilder implements EncoderConfig<JsonDataEncod
         registerEncoder(Date.class, (ValueEncoder) TIMESTAMP_ENCODER);
     }
 
-    @Override // com.google.firebase.encoders.config.EncoderConfig
+    @Override
     public <T> JsonDataEncoderBuilder registerEncoder(Class<T> cls, ObjectEncoder<? super T> objectEncoder) {
         this.objectEncoders.put(cls, objectEncoder);
         this.valueEncoders.remove(cls);
         return this;
     }
 
-    @Override // com.google.firebase.encoders.config.EncoderConfig
+    @Override
     public <T> JsonDataEncoderBuilder registerEncoder(Class<T> cls, ValueEncoder<? super T> valueEncoder) {
         this.valueEncoders.put(cls, valueEncoder);
         this.objectEncoders.remove(cls);
@@ -104,15 +101,15 @@ public final class JsonDataEncoderBuilder implements EncoderConfig<JsonDataEncod
     }
 
     public DataEncoder build() {
-        return new DataEncoder() { // from class: com.google.firebase.encoders.json.JsonDataEncoderBuilder.1
-            @Override // com.google.firebase.encoders.DataEncoder
+        return new DataEncoder() {
+            @Override
             public void encode(Object obj, Writer writer) throws IOException {
                 JsonValueObjectEncoderContext jsonValueObjectEncoderContext = new JsonValueObjectEncoderContext(writer, JsonDataEncoderBuilder.this.objectEncoders, JsonDataEncoderBuilder.this.valueEncoders, JsonDataEncoderBuilder.this.fallbackEncoder, JsonDataEncoderBuilder.this.ignoreNullValues);
                 jsonValueObjectEncoderContext.add(obj, false);
                 jsonValueObjectEncoderContext.close();
             }
 
-            @Override // com.google.firebase.encoders.DataEncoder
+            @Override
             public String encode(Object obj) {
                 StringWriter stringWriter = new StringWriter();
                 try {

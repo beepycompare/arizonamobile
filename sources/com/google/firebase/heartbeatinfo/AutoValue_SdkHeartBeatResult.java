@@ -1,11 +1,9 @@
 package com.google.firebase.heartbeatinfo;
-/* loaded from: classes4.dex */
 final class AutoValue_SdkHeartBeatResult extends SdkHeartBeatResult {
     private final long millis;
     private final String sdkName;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public AutoValue_SdkHeartBeatResult(String str, long j) {
+    AutoValue_SdkHeartBeatResult(String str, long j) {
         if (str == null) {
             throw new NullPointerException("Null sdkName");
         }
@@ -13,12 +11,12 @@ final class AutoValue_SdkHeartBeatResult extends SdkHeartBeatResult {
         this.millis = j;
     }
 
-    @Override // com.google.firebase.heartbeatinfo.SdkHeartBeatResult
+    @Override
     public String getSdkName() {
         return this.sdkName;
     }
 
-    @Override // com.google.firebase.heartbeatinfo.SdkHeartBeatResult
+    @Override
     public long getMillis() {
         return this.millis;
     }

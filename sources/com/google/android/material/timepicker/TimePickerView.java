@@ -17,9 +17,7 @@ import com.google.android.material.chip.Chip;
 import com.google.android.material.timepicker.ClockFaceView;
 import com.google.android.material.timepicker.ClockHandView;
 import java.util.Locale;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public class TimePickerView extends ConstraintLayout implements TimePickerControls {
+class TimePickerView extends ConstraintLayout implements TimePickerControls {
     static final String GENERIC_VIEW_ACCESSIBILITY_CLASS_NAME = "android.view.View";
     private final ClockFaceView clockFace;
     private final ClockHandView clockHandView;
@@ -31,17 +29,14 @@ public class TimePickerView extends ConstraintLayout implements TimePickerContro
     private final View.OnClickListener selectionListener;
     private final MaterialButtonToggleGroup toggle;
 
-    /* loaded from: classes4.dex */
     interface OnDoubleTapListener {
         void onDoubleTap();
     }
 
-    /* loaded from: classes4.dex */
     interface OnPeriodChangeListener {
         void onPeriodChange(int i);
     }
 
-    /* loaded from: classes4.dex */
     interface OnSelectionChange {
         void onSelectionChanged(int i);
     }
@@ -56,8 +51,8 @@ public class TimePickerView extends ConstraintLayout implements TimePickerContro
 
     public TimePickerView(Context context, AttributeSet attributeSet, int i) {
         super(context, attributeSet, i);
-        this.selectionListener = new View.OnClickListener() { // from class: com.google.android.material.timepicker.TimePickerView.1
-            @Override // android.view.View.OnClickListener
+        this.selectionListener = new View.OnClickListener() {
+            @Override
             public void onClick(View view) {
                 if (TimePickerView.this.onSelectionChangeListener != null) {
                     TimePickerView.this.onSelectionChangeListener.onSelectionChanged(((Integer) view.getTag(R.id.selection_type)).intValue());
@@ -69,36 +64,32 @@ public class TimePickerView extends ConstraintLayout implements TimePickerContro
         this.clockFace = clockFaceView;
         MaterialButtonToggleGroup materialButtonToggleGroup = (MaterialButtonToggleGroup) findViewById(R.id.material_clock_period_toggle);
         this.toggle = materialButtonToggleGroup;
-        materialButtonToggleGroup.addOnButtonCheckedListener(new MaterialButtonToggleGroup.OnButtonCheckedListener() { // from class: com.google.android.material.timepicker.TimePickerView$$ExternalSyntheticLambda0
-            @Override // com.google.android.material.button.MaterialButtonToggleGroup.OnButtonCheckedListener
+        materialButtonToggleGroup.addOnButtonCheckedListener(new MaterialButtonToggleGroup.OnButtonCheckedListener() {
+            @Override
             public final void onButtonChecked(MaterialButtonToggleGroup materialButtonToggleGroup2, int i2, boolean z) {
-                TimePickerView.this.m9704x9f44237d(materialButtonToggleGroup2, i2, z);
+                TimePickerView.this.m9705x9f44237d(materialButtonToggleGroup2, i2, z);
             }
         });
         this.minuteView = (Chip) findViewById(R.id.material_minute_tv);
         this.hourView = (Chip) findViewById(R.id.material_hour_tv);
         this.clockHandView = (ClockHandView) findViewById(R.id.material_clock_hand);
-        clockFaceView.setOnEnterKeyPressedListener(new ClockFaceView.OnEnterKeyPressedListener() { // from class: com.google.android.material.timepicker.TimePickerView$$ExternalSyntheticLambda1
-            @Override // com.google.android.material.timepicker.ClockFaceView.OnEnterKeyPressedListener
+        clockFaceView.setOnEnterKeyPressedListener(new ClockFaceView.OnEnterKeyPressedListener() {
+            @Override
             public final void onEnterKeyPressed() {
-                TimePickerView.this.m9705xc89878be();
+                TimePickerView.this.m9706xc89878be();
             }
         });
         setupDoubleTap();
         setUpDisplay();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$new$0$com-google-android-material-timepicker-TimePickerView  reason: not valid java name */
-    public /* synthetic */ void m9704x9f44237d(MaterialButtonToggleGroup materialButtonToggleGroup, int i, boolean z) {
+    void m9705x9f44237d(MaterialButtonToggleGroup materialButtonToggleGroup, int i, boolean z) {
         if (z && this.onPeriodChangeListener != null) {
             this.onPeriodChangeListener.onPeriodChange(i == R.id.material_clock_period_pm_button ? 1 : 0);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$new$1$com-google-android-material-timepicker-TimePickerView  reason: not valid java name */
-    public /* synthetic */ void m9705xc89878be() {
+    void m9706xc89878be() {
         OnSelectionChange onSelectionChange;
         if (!this.hourView.isChecked() || (onSelectionChange = this.onSelectionChangeListener) == null) {
             return;
@@ -107,8 +98,8 @@ public class TimePickerView extends ConstraintLayout implements TimePickerContro
     }
 
     private void setupDoubleTap() {
-        final GestureDetector gestureDetector = new GestureDetector(getContext(), new GestureDetector.SimpleOnGestureListener() { // from class: com.google.android.material.timepicker.TimePickerView.2
-            @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnDoubleTapListener
+        final GestureDetector gestureDetector = new GestureDetector(getContext(), new GestureDetector.SimpleOnGestureListener() {
+            @Override
             public boolean onDoubleTap(MotionEvent motionEvent) {
                 OnDoubleTapListener onDoubleTapListener = TimePickerView.this.onDoubleTapListener;
                 if (onDoubleTapListener != null) {
@@ -118,8 +109,8 @@ public class TimePickerView extends ConstraintLayout implements TimePickerContro
                 return false;
             }
         });
-        View.OnTouchListener onTouchListener = new View.OnTouchListener() { // from class: com.google.android.material.timepicker.TimePickerView.3
-            @Override // android.view.View.OnTouchListener
+        View.OnTouchListener onTouchListener = new View.OnTouchListener() {
+            @Override
             public boolean onTouch(View view, MotionEvent motionEvent) {
                 if (((Checkable) view).isChecked()) {
                     return gestureDetector.onTouchEvent(motionEvent);
@@ -148,12 +139,12 @@ public class TimePickerView extends ConstraintLayout implements TimePickerContro
         this.hourView.setAccessibilityClassName("android.view.View");
     }
 
-    @Override // com.google.android.material.timepicker.TimePickerControls
+    @Override
     public void setValues(String[] strArr, int i) {
         this.clockFace.setValues(strArr, i);
     }
 
-    @Override // com.google.android.material.timepicker.TimePickerControls
+    @Override
     public void setHandRotation(float f) {
         this.clockHandView.setHandRotation(f);
     }
@@ -166,7 +157,7 @@ public class TimePickerView extends ConstraintLayout implements TimePickerContro
         this.clockHandView.setAnimateOnTouchUp(z);
     }
 
-    @Override // com.google.android.material.timepicker.TimePickerControls
+    @Override
     public void updateTime(int i, int i2, int i3) {
         int i4;
         if (i == 1) {
@@ -187,7 +178,7 @@ public class TimePickerView extends ConstraintLayout implements TimePickerContro
         this.hourView.setText(format2);
     }
 
-    @Override // com.google.android.material.timepicker.TimePickerControls
+    @Override
     public void setActiveSelection(int i) {
         updateSelection(this.minuteView, i == 12);
         updateSelection(this.hourView, i == 10);
@@ -206,18 +197,15 @@ public class TimePickerView extends ConstraintLayout implements TimePickerContro
         this.clockHandView.setOnActionUpListener(onActionUpListener);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setOnPeriodChangeListener(OnPeriodChangeListener onPeriodChangeListener) {
+    void setOnPeriodChangeListener(OnPeriodChangeListener onPeriodChangeListener) {
         this.onPeriodChangeListener = onPeriodChangeListener;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setOnSelectionChangeListener(OnSelectionChange onSelectionChange) {
+    void setOnSelectionChangeListener(OnSelectionChange onSelectionChange) {
         this.onSelectionChangeListener = onSelectionChange;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setOnDoubleTapListener(OnDoubleTapListener onDoubleTapListener) {
+    void setOnDoubleTapListener(OnDoubleTapListener onDoubleTapListener) {
         this.onDoubleTapListener = onDoubleTapListener;
     }
 
@@ -225,7 +213,7 @@ public class TimePickerView extends ConstraintLayout implements TimePickerContro
         this.toggle.setVisibility(0);
     }
 
-    @Override // android.view.View
+    @Override
     protected void onVisibilityChanged(View view, int i) {
         super.onVisibilityChanged(view, i);
         if (view == this && i == 0) {
@@ -233,13 +221,11 @@ public class TimePickerView extends ConstraintLayout implements TimePickerContro
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getCurrentLevel() {
+    int getCurrentLevel() {
         return this.clockFace.getCurrentLevel();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setCurrentLevel(int i) {
+    void setCurrentLevel(int i) {
         this.clockFace.setCurrentLevel(i);
     }
 }

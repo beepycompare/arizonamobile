@@ -1,8 +1,6 @@
 package com.google.android.gms.common.util.concurrent;
 
 import android.os.Process;
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
 final class zza implements Runnable {
     private final Runnable zza;
 
@@ -10,7 +8,7 @@ final class zza implements Runnable {
         this.zza = runnable;
     }
 
-    @Override // java.lang.Runnable
+    @Override
     public final void run() {
         Process.setThreadPriority(0);
         this.zza.run();

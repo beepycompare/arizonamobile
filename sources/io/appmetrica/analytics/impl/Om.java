@@ -7,12 +7,9 @@ import io.appmetrica.analytics.protobuf.nano.InvalidProtocolBufferNanoException;
 import io.appmetrica.analytics.protobuf.nano.MessageNano;
 import io.appmetrica.analytics.protobuf.nano.WireFormatNano;
 import java.io.IOException;
-/* loaded from: classes5.dex */
 public final class Om extends MessageNano {
     public static volatile Om[] c;
-
-    /* renamed from: a  reason: collision with root package name */
-    public String f713a;
+    public String f712a;
     public Nm b;
 
     public Om() {
@@ -31,26 +28,26 @@ public final class Om extends MessageNano {
     }
 
     public final Om a() {
-        this.f713a = "";
+        this.f712a = "";
         this.b = null;
         this.cachedSize = -1;
         return this;
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
+    @Override
     public final int computeSerializedSize() {
         int computeSerializedSize = super.computeSerializedSize();
-        if (!this.f713a.equals("")) {
-            computeSerializedSize += CodedOutputByteBufferNano.computeStringSize(1, this.f713a);
+        if (!this.f712a.equals("")) {
+            computeSerializedSize += CodedOutputByteBufferNano.computeStringSize(1, this.f712a);
         }
         Nm nm = this.b;
         return nm != null ? CodedOutputByteBufferNano.computeMessageSize(2, nm) + computeSerializedSize : computeSerializedSize;
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
+    @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        if (!this.f713a.equals("")) {
-            codedOutputByteBufferNano.writeString(1, this.f713a);
+        if (!this.f712a.equals("")) {
+            codedOutputByteBufferNano.writeString(1, this.f712a);
         }
         Nm nm = this.b;
         if (nm != null) {
@@ -59,15 +56,14 @@ public final class Om extends MessageNano {
         super.writeTo(codedOutputByteBufferNano);
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
-    /* renamed from: a */
+    @Override
     public final Om mergeFrom(CodedInputByteBufferNano codedInputByteBufferNano) throws IOException {
         while (true) {
             int readTag = codedInputByteBufferNano.readTag();
             if (readTag == 0) {
                 break;
             } else if (readTag == 10) {
-                this.f713a = codedInputByteBufferNano.readString();
+                this.f712a = codedInputByteBufferNano.readString();
             } else if (readTag != 18) {
                 if (!WireFormatNano.parseUnknownField(codedInputByteBufferNano, readTag)) {
                     break;

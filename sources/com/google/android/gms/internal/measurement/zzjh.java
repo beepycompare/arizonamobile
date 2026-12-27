@@ -10,8 +10,6 @@ import java.util.Map;
 import java.util.TreeMap;
 import javax.annotation.Nullable;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzjh extends AbstractSafeParcelable {
     public static final Parcelable.Creator<zzjh> CREATOR = new zzji();
     public final String zza;
@@ -70,7 +68,7 @@ public final class zzjh extends AbstractSafeParcelable {
         return sb.toString();
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public final void writeToParcel(Parcel parcel, int i) {
         String str = this.zza;
         int beginObjectHeader = SafeParcelWriter.beginObjectHeader(parcel);

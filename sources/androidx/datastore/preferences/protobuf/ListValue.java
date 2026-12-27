@@ -8,7 +8,6 @@ import java.io.InputStream;
 import java.nio.ByteBuffer;
 import java.util.Collections;
 import java.util.List;
-/* loaded from: classes2.dex */
 public final class ListValue extends GeneratedMessageLite<ListValue, Builder> implements ListValueOrBuilder {
     private static final ListValue DEFAULT_INSTANCE;
     private static volatile Parser<ListValue> PARSER = null;
@@ -18,7 +17,7 @@ public final class ListValue extends GeneratedMessageLite<ListValue, Builder> im
     private ListValue() {
     }
 
-    @Override // androidx.datastore.preferences.protobuf.ListValueOrBuilder
+    @Override
     public List<Value> getValuesList() {
         return this.values_;
     }
@@ -27,12 +26,12 @@ public final class ListValue extends GeneratedMessageLite<ListValue, Builder> im
         return this.values_;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.ListValueOrBuilder
+    @Override
     public int getValuesCount() {
         return this.values_.size();
     }
 
-    @Override // androidx.datastore.preferences.protobuf.ListValueOrBuilder
+    @Override
     public Value getValues(int index) {
         return this.values_.get(index);
     }
@@ -49,39 +48,33 @@ public final class ListValue extends GeneratedMessageLite<ListValue, Builder> im
         this.values_ = GeneratedMessageLite.mutableCopy(protobufList);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setValues(int index, Value value) {
         value.getClass();
         ensureValuesIsMutable();
         this.values_.set(index, value);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void addValues(Value value) {
         value.getClass();
         ensureValuesIsMutable();
         this.values_.add(value);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void addValues(int index, Value value) {
         value.getClass();
         ensureValuesIsMutable();
         this.values_.add(index, value);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void addAllValues(Iterable<? extends Value> values) {
         ensureValuesIsMutable();
         AbstractMessageLite.addAll(values, this.values_);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void clearValues() {
         this.values_ = emptyProtobufList();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void removeValues(int index) {
         ensureValuesIsMutable();
         this.values_.remove(index);
@@ -143,9 +136,8 @@ public final class ListValue extends GeneratedMessageLite<ListValue, Builder> im
         return DEFAULT_INSTANCE.createBuilder(prototype);
     }
 
-    /* loaded from: classes2.dex */
     public static final class Builder extends GeneratedMessageLite.Builder<ListValue, Builder> implements ListValueOrBuilder {
-        /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
+        Builder(AnonymousClass1 anonymousClass1) {
             this();
         }
 
@@ -153,17 +145,17 @@ public final class ListValue extends GeneratedMessageLite<ListValue, Builder> im
             super(ListValue.DEFAULT_INSTANCE);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ListValueOrBuilder
+        @Override
         public List<Value> getValuesList() {
             return Collections.unmodifiableList(((ListValue) this.instance).getValuesList());
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ListValueOrBuilder
+        @Override
         public int getValuesCount() {
             return ((ListValue) this.instance).getValuesCount();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ListValueOrBuilder
+        @Override
         public Value getValues(int index) {
             return ((ListValue) this.instance).getValues(index);
         }
@@ -223,10 +215,8 @@ public final class ListValue extends GeneratedMessageLite<ListValue, Builder> im
         }
     }
 
-    /* renamed from: androidx.datastore.preferences.protobuf.ListValue$1  reason: invalid class name */
-    /* loaded from: classes2.dex */
-    static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke;
 
         static {
             int[] iArr = new int[GeneratedMessageLite.MethodToInvoke.values().length];
@@ -262,7 +252,7 @@ public final class ListValue extends GeneratedMessageLite<ListValue, Builder> im
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite
+    @Override
     protected final Object dynamicMethod(GeneratedMessageLite.MethodToInvoke method, Object arg0, Object arg1) {
         Parser parser;
         switch (AnonymousClass1.$SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[method.ordinal()]) {

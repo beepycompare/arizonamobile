@@ -7,7 +7,6 @@ import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
-/* loaded from: classes5.dex */
 public class ReflectionHelper {
     private static final RecordHelper RECORD_HELPER;
 
@@ -130,12 +129,10 @@ public class ReflectionHelper {
         throw new RuntimeException("Unexpected IllegalAccessException occurred (Gson 2.14.0). Certain ReflectionAccessFilter features require Java >= 9 to work correctly. If you are not using ReflectionAccessFilter, report this to the Gson maintainers.", illegalAccessException);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static RuntimeException createExceptionForRecordReflectionException(ReflectiveOperationException reflectiveOperationException) {
         throw new RuntimeException("Unexpected ReflectiveOperationException occurred (Gson 2.14.0). To support Java records, reflection is utilized to read out information about records. All these invocations happens after it is established that records exist in the JVM. This exception is unexpected behavior.", reflectiveOperationException);
     }
 
-    /* loaded from: classes5.dex */
     private static abstract class RecordHelper {
         abstract Method getAccessor(Class<?> cls, Field field);
 
@@ -149,7 +146,6 @@ public class ReflectionHelper {
         }
     }
 
-    /* loaded from: classes5.dex */
     private static class RecordSupportedHelper extends RecordHelper {
         private final Method getName;
         private final Method getRecordComponents;
@@ -165,7 +161,7 @@ public class ReflectionHelper {
             this.getType = cls.getMethod("getType", new Class[0]);
         }
 
-        @Override // com.google.gson.internal.reflect.ReflectionHelper.RecordHelper
+        @Override
         boolean isRecord(Class<?> cls) {
             try {
                 return ((Boolean) this.isRecord.invoke(cls, new Object[0])).booleanValue();
@@ -174,7 +170,7 @@ public class ReflectionHelper {
             }
         }
 
-        @Override // com.google.gson.internal.reflect.ReflectionHelper.RecordHelper
+        @Override
         String[] getRecordComponentNames(Class<?> cls) {
             try {
                 Object[] objArr = (Object[]) this.getRecordComponents.invoke(cls, new Object[0]);
@@ -188,7 +184,7 @@ public class ReflectionHelper {
             }
         }
 
-        @Override // com.google.gson.internal.reflect.ReflectionHelper.RecordHelper
+        @Override
         public <T> Constructor<T> getCanonicalRecordConstructor(Class<T> cls) {
             try {
                 Object[] objArr = (Object[]) this.getRecordComponents.invoke(cls, new Object[0]);
@@ -202,7 +198,7 @@ public class ReflectionHelper {
             }
         }
 
-        @Override // com.google.gson.internal.reflect.ReflectionHelper.RecordHelper
+        @Override
         public Method getAccessor(Class<?> cls, Field field) {
             try {
                 return cls.getMethod(field.getName(), new Class[0]);
@@ -212,9 +208,8 @@ public class ReflectionHelper {
         }
     }
 
-    /* loaded from: classes5.dex */
     private static class RecordNotSupportedHelper extends RecordHelper {
-        @Override // com.google.gson.internal.reflect.ReflectionHelper.RecordHelper
+        @Override
         boolean isRecord(Class<?> cls) {
             return false;
         }
@@ -223,17 +218,17 @@ public class ReflectionHelper {
             super();
         }
 
-        @Override // com.google.gson.internal.reflect.ReflectionHelper.RecordHelper
+        @Override
         String[] getRecordComponentNames(Class<?> cls) {
             throw new UnsupportedOperationException("Records are not supported on this JVM, this method should not be called");
         }
 
-        @Override // com.google.gson.internal.reflect.ReflectionHelper.RecordHelper
+        @Override
         <T> Constructor<T> getCanonicalRecordConstructor(Class<T> cls) {
             throw new UnsupportedOperationException("Records are not supported on this JVM, this method should not be called");
         }
 
-        @Override // com.google.gson.internal.reflect.ReflectionHelper.RecordHelper
+        @Override
         public Method getAccessor(Class<?> cls, Field field) {
             throw new UnsupportedOperationException("Records are not supported on this JVM, this method should not be called");
         }

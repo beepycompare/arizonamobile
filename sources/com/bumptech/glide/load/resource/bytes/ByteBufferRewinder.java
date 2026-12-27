@@ -2,11 +2,10 @@ package com.bumptech.glide.load.resource.bytes;
 
 import com.bumptech.glide.load.data.DataRewinder;
 import java.nio.ByteBuffer;
-/* loaded from: classes4.dex */
 public class ByteBufferRewinder implements DataRewinder<ByteBuffer> {
     private final ByteBuffer buffer;
 
-    @Override // com.bumptech.glide.load.data.DataRewinder
+    @Override
     public void cleanup() {
     }
 
@@ -14,20 +13,19 @@ public class ByteBufferRewinder implements DataRewinder<ByteBuffer> {
         this.buffer = byteBuffer;
     }
 
-    @Override // com.bumptech.glide.load.data.DataRewinder
+    @Override
     public ByteBuffer rewindAndGet() {
         this.buffer.position(0);
         return this.buffer;
     }
 
-    /* loaded from: classes4.dex */
     public static class Factory implements DataRewinder.Factory<ByteBuffer> {
-        @Override // com.bumptech.glide.load.data.DataRewinder.Factory
+        @Override
         public DataRewinder<ByteBuffer> build(ByteBuffer byteBuffer) {
             return new ByteBufferRewinder(byteBuffer);
         }
 
-        @Override // com.bumptech.glide.load.data.DataRewinder.Factory
+        @Override
         public Class<ByteBuffer> getDataClass() {
             return ByteBuffer.class;
         }

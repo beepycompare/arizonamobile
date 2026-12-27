@@ -12,38 +12,36 @@ import android.graphics.drawable.InsetDrawable;
 import android.graphics.drawable.RippleDrawable;
 import android.util.Log;
 import java.lang.reflect.Method;
-/* loaded from: classes.dex */
 class WrappedDrawableApi21 extends WrappedDrawableApi14 {
     private static final String TAG = "WrappedDrawableApi21";
     private static Method sIsProjectedDrawableMethod;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public WrappedDrawableApi21(WrappedDrawableState wrappedDrawableState, Resources resources) {
+    WrappedDrawableApi21(WrappedDrawableState wrappedDrawableState, Resources resources) {
         super(wrappedDrawableState, resources);
         findAndCacheIsProjectedDrawableMethod();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void setHotspot(float f, float f2) {
         this.mDrawable.setHotspot(f, f2);
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void setHotspotBounds(int i, int i2, int i3, int i4) {
         this.mDrawable.setHotspotBounds(i, i2, i3, i4);
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void getOutline(Outline outline) {
         this.mDrawable.getOutline(outline);
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public Rect getDirtyBounds() {
         return this.mDrawable.getDirtyBounds();
     }
 
-    @Override // androidx.core.graphics.drawable.WrappedDrawableApi14, android.graphics.drawable.Drawable, androidx.core.graphics.drawable.TintAwareDrawable
+    @Override
     public void setTintList(ColorStateList colorStateList) {
         if (isCompatTintEnabled()) {
             super.setTintList(colorStateList);
@@ -52,7 +50,7 @@ class WrappedDrawableApi21 extends WrappedDrawableApi14 {
         }
     }
 
-    @Override // androidx.core.graphics.drawable.WrappedDrawableApi14, android.graphics.drawable.Drawable, androidx.core.graphics.drawable.TintAwareDrawable
+    @Override
     public void setTint(int i) {
         if (isCompatTintEnabled()) {
             super.setTint(i);
@@ -61,7 +59,7 @@ class WrappedDrawableApi21 extends WrappedDrawableApi14 {
         }
     }
 
-    @Override // androidx.core.graphics.drawable.WrappedDrawableApi14, android.graphics.drawable.Drawable, androidx.core.graphics.drawable.TintAwareDrawable
+    @Override
     public void setTintMode(PorterDuff.Mode mode) {
         if (isCompatTintEnabled()) {
             super.setTintMode(mode);
@@ -70,7 +68,7 @@ class WrappedDrawableApi21 extends WrappedDrawableApi14 {
         }
     }
 
-    @Override // androidx.core.graphics.drawable.WrappedDrawableApi14, android.graphics.drawable.Drawable
+    @Override
     public boolean setState(int[] iArr) {
         if (super.setState(iArr)) {
             invalidateSelf();
@@ -79,13 +77,13 @@ class WrappedDrawableApi21 extends WrappedDrawableApi14 {
         return false;
     }
 
-    @Override // androidx.core.graphics.drawable.WrappedDrawableApi14
+    @Override
     protected boolean isCompatTintEnabled() {
         Drawable drawable = this.mDrawable;
         return (drawable instanceof GradientDrawable) || (drawable instanceof DrawableContainer) || (drawable instanceof InsetDrawable) || (drawable instanceof RippleDrawable);
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public boolean isProjected() {
         Method method;
         if (this.mDrawable != null && (method = sIsProjectedDrawableMethod) != null) {

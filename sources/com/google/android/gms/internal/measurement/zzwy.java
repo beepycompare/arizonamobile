@@ -3,19 +3,16 @@ package com.google.android.gms.internal.measurement;
 import com.google.common.util.concurrent.AsyncFunction;
 import com.google.common.util.concurrent.ListenableFuture;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzwy implements AsyncFunction {
-    final /* synthetic */ zzws zza;
-    final /* synthetic */ AsyncFunction zzb;
+    final zzws zza;
+    final AsyncFunction zzb;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzwy(zzws zzwsVar, AsyncFunction asyncFunction) {
+    zzwy(zzws zzwsVar, AsyncFunction asyncFunction) {
         this.zza = zzwsVar;
         this.zzb = asyncFunction;
     }
 
-    @Override // com.google.common.util.concurrent.AsyncFunction
+    @Override
     public final ListenableFuture apply(Object obj) {
         zzws zzwsVar = this.zza;
         Intrinsics.checkNotNull(zzwsVar);

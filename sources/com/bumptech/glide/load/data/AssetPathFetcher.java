@@ -6,14 +6,13 @@ import com.bumptech.glide.Priority;
 import com.bumptech.glide.load.DataSource;
 import com.bumptech.glide.load.data.DataFetcher;
 import java.io.IOException;
-/* loaded from: classes4.dex */
 public abstract class AssetPathFetcher<T> implements DataFetcher<T> {
     private static final String TAG = "AssetPathFetcher";
     private final AssetManager assetManager;
     private final String assetPath;
     private T data;
 
-    @Override // com.bumptech.glide.load.data.DataFetcher
+    @Override
     public void cancel() {
     }
 
@@ -26,7 +25,7 @@ public abstract class AssetPathFetcher<T> implements DataFetcher<T> {
         this.assetPath = str;
     }
 
-    @Override // com.bumptech.glide.load.data.DataFetcher
+    @Override
     public void loadData(Priority priority, DataFetcher.DataCallback<? super T> dataCallback) {
         try {
             T loadResource = loadResource(this.assetManager, this.assetPath);
@@ -40,7 +39,7 @@ public abstract class AssetPathFetcher<T> implements DataFetcher<T> {
         }
     }
 
-    @Override // com.bumptech.glide.load.data.DataFetcher
+    @Override
     public void cleanup() {
         T t = this.data;
         if (t != null) {
@@ -51,7 +50,7 @@ public abstract class AssetPathFetcher<T> implements DataFetcher<T> {
         }
     }
 
-    @Override // com.bumptech.glide.load.data.DataFetcher
+    @Override
     public DataSource getDataSource() {
         return DataSource.LOCAL;
     }

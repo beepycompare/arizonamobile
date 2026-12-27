@@ -6,7 +6,6 @@ import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import androidx.viewbinding.ViewBinding;
 import ru.mrlargha.feature.mobile.R;
-/* loaded from: classes6.dex */
 public final class MobileRentAccessoryNothingFoundBinding implements ViewBinding {
     private final LinearLayout rootView;
 
@@ -14,7 +13,7 @@ public final class MobileRentAccessoryNothingFoundBinding implements ViewBinding
         this.rootView = linearLayout;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

@@ -7,9 +7,7 @@ import com.google.common.graph.ImmutableGraph;
 import com.google.errorprone.annotations.DoNotMock;
 @DoNotMock
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class GraphBuilder<N> extends AbstractGraphBuilder<N> {
-    /* JADX WARN: Multi-variable type inference failed */
     private <N1 extends N> GraphBuilder<N1> cast() {
         return this;
     }
@@ -61,8 +59,7 @@ public final class GraphBuilder<N> extends AbstractGraphBuilder<N> {
         return new StandardMutableGraph(this);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public GraphBuilder<N> copy() {
+    GraphBuilder<N> copy() {
         GraphBuilder<N> graphBuilder = new GraphBuilder<>(this.directed);
         graphBuilder.allowsSelfLoops = this.allowsSelfLoops;
         graphBuilder.nodeOrder = this.nodeOrder;

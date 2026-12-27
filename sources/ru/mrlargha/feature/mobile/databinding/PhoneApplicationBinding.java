@@ -10,7 +10,6 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.mobile.R;
-/* loaded from: classes6.dex */
 public final class PhoneApplicationBinding implements ViewBinding {
     public final AppCompatImageView mobilePhoneIcon;
     public final TextView mobilePhoneTittle;
@@ -28,7 +27,7 @@ public final class PhoneApplicationBinding implements ViewBinding {
         this.unreadMeassageContainer = frameLayout;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

@@ -21,11 +21,9 @@ import com.google.android.material.R;
 import com.google.android.material.drawable.DrawableUtils;
 import java.util.ArrayList;
 import java.util.List;
-/* loaded from: classes4.dex */
 public class ViewUtils {
     public static final int EDGE_TO_EDGE_FLAGS = 768;
 
-    /* loaded from: classes4.dex */
     public interface OnApplyWindowInsetsListener {
         WindowInsetsCompat onApplyWindowInsets(View view, WindowInsetsCompat windowInsetsCompat, RelativePadding relativePadding);
     }
@@ -52,8 +50,8 @@ public class ViewUtils {
 
     public static void requestFocusAndShowKeyboard(final View view, final boolean z) {
         view.requestFocus();
-        view.post(new Runnable() { // from class: com.google.android.material.internal.ViewUtils$$ExternalSyntheticLambda0
-            @Override // java.lang.Runnable
+        view.post(new Runnable() {
+            @Override
             public final void run() {
                 ViewUtils.showKeyboard(view, z);
             }
@@ -148,7 +146,6 @@ public class ViewUtils {
         return TypedValue.applyDimension(1, i, context.getResources().getDisplayMetrics());
     }
 
-    /* loaded from: classes4.dex */
     public static class RelativePadding {
         public int bottom;
         public int end;
@@ -184,8 +181,8 @@ public class ViewUtils {
         final boolean z2 = obtainStyledAttributes.getBoolean(R.styleable.Insets_paddingLeftSystemWindowInsets, false);
         final boolean z3 = obtainStyledAttributes.getBoolean(R.styleable.Insets_paddingRightSystemWindowInsets, false);
         obtainStyledAttributes.recycle();
-        doOnApplyWindowInsets(view, new OnApplyWindowInsetsListener() { // from class: com.google.android.material.internal.ViewUtils.1
-            @Override // com.google.android.material.internal.ViewUtils.OnApplyWindowInsetsListener
+        doOnApplyWindowInsets(view, new OnApplyWindowInsetsListener() {
+            @Override
             public WindowInsetsCompat onApplyWindowInsets(View view2, WindowInsetsCompat windowInsetsCompat, RelativePadding relativePadding) {
                 if (z) {
                     relativePadding.bottom += windowInsetsCompat.getSystemWindowInsetBottom();
@@ -214,8 +211,8 @@ public class ViewUtils {
 
     public static void doOnApplyWindowInsets(View view, final OnApplyWindowInsetsListener onApplyWindowInsetsListener) {
         final RelativePadding relativePadding = new RelativePadding(view.getPaddingStart(), view.getPaddingTop(), view.getPaddingEnd(), view.getPaddingBottom());
-        ViewCompat.setOnApplyWindowInsetsListener(view, new androidx.core.view.OnApplyWindowInsetsListener() { // from class: com.google.android.material.internal.ViewUtils.2
-            @Override // androidx.core.view.OnApplyWindowInsetsListener
+        ViewCompat.setOnApplyWindowInsetsListener(view, new androidx.core.view.OnApplyWindowInsetsListener() {
+            @Override
             public WindowInsetsCompat onApplyWindowInsets(View view2, WindowInsetsCompat windowInsetsCompat) {
                 return OnApplyWindowInsetsListener.this.onApplyWindowInsets(view2, windowInsetsCompat, new RelativePadding(relativePadding));
             }
@@ -227,12 +224,12 @@ public class ViewUtils {
         if (view.isAttachedToWindow()) {
             view.requestApplyInsets();
         } else {
-            view.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() { // from class: com.google.android.material.internal.ViewUtils.3
-                @Override // android.view.View.OnAttachStateChangeListener
+            view.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
+                @Override
                 public void onViewDetachedFromWindow(View view2) {
                 }
 
-                @Override // android.view.View.OnAttachStateChangeListener
+                @Override
                 public void onViewAttachedToWindow(View view2) {
                     view2.removeOnAttachStateChangeListener(this);
                     view2.requestApplyInsets();
@@ -254,13 +251,13 @@ public class ViewUtils {
         if (view == null) {
             return null;
         }
-        return new ViewOverlayImpl() { // from class: com.google.android.material.internal.ViewUtils.4
-            @Override // com.google.android.material.internal.ViewOverlayImpl
+        return new ViewOverlayImpl() {
+            @Override
             public void add(Drawable drawable) {
                 view.getOverlay().add(drawable);
             }
 
-            @Override // com.google.android.material.internal.ViewOverlayImpl
+            @Override
             public void remove(Drawable drawable) {
                 view.getOverlay().remove(drawable);
             }

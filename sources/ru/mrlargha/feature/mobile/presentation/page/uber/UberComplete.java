@@ -21,9 +21,7 @@ import ru.mrlargha.feature.mobile.domain.enums.MobilePhonePage;
 import ru.mrlargha.feature.mobile.presentation.HistoryManager;
 import ru.mrlargha.feature.mobile.presentation.MobileController;
 import ru.mrlargha.feature.mobile.presentation.adapter.MobilePhoneRateAdapter;
-/* compiled from: UberComplete.kt */
 @Metadata(d1 = {"\u00008\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\b\u0010\u0010\u001a\u00020\u0011H\u0016J\b\u0010\u0012\u001a\u00020\u0011H\u0016R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u000fX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0013"}, d2 = {"Lru/mrlargha/feature/mobile/presentation/page/uber/UberComplete;", "Lru/mrlargha/feature/mobile/presentation/MobileController;", "<init>", "()V", "mobilePhone", "Lru/mrlargha/arizonaui/mobile/presentation/MobilePhone;", "context", "Landroid/app/Activity;", "phoneBinding", "Lru/mrlargha/feature/mobile/databinding/MobilePhoneBinding;", "uberComplete", "Landroidx/constraintlayout/widget/ConstraintLayout;", "uberCompleteBinding", "Lru/mrlargha/feature/mobile/databinding/MobilePhoneUberCompletePageBinding;", "uberRateAdapter", "Lru/mrlargha/feature/mobile/presentation/adapter/MobilePhoneRateAdapter;", "renderPage", "", "removePage", "mobile"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class UberComplete implements MobileController {
     private final Activity context;
     private final MobilePhone mobilePhone;
@@ -64,20 +62,20 @@ public final class UberComplete implements MobileController {
         constraintSet.connect(bind.mpUberCompletePage.getId(), 2, binding.phoneCaseContainer.getId(), 2);
         constraintSet.connect(bind.mpUberCompletePage.getId(), 3, binding.phoneTopBarContainer.getId(), 4);
         constraintSet.applyTo(binding.phoneCaseContainer);
-        bind.mpUberHeaderBack.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.mobile.presentation.page.uber.UberComplete$$ExternalSyntheticLambda0
-            @Override // android.view.View.OnClickListener
+        bind.mpUberHeaderBack.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 HistoryManager.Companion.previousPage();
             }
         });
     }
 
-    @Override // ru.mrlargha.feature.mobile.presentation.MobileController
+    @Override
     public void renderPage() {
         throw new NotImplementedError("An operation is not implemented: Not yet implemented");
     }
 
-    @Override // ru.mrlargha.feature.mobile.presentation.MobileController
+    @Override
     public void removePage() {
         this.uberComplete.removeAllViews();
     }

@@ -1,5 +1,4 @@
 package androidx.constraintlayout.core.parser;
-/* loaded from: classes2.dex */
 public class CLParsingException extends Exception {
     private final String mElementClass;
     private final int mLineNumber;
@@ -21,7 +20,7 @@ public class CLParsingException extends Exception {
         return this.mReason + " (" + this.mElementClass + " at line " + this.mLineNumber + ")";
     }
 
-    @Override // java.lang.Throwable
+    @Override
     public String toString() {
         return "CLParsingException (" + hashCode() + ") : " + reason();
     }

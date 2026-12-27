@@ -3,15 +3,12 @@ package com.google.android.gms.measurement.internal;
 import android.os.IBinder;
 import android.os.Parcel;
 import android.os.RemoteException;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzgf extends com.google.android.gms.internal.measurement.zzbl implements zzgh {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzgf(IBinder iBinder) {
+    zzgf(IBinder iBinder) {
         super(iBinder, "com.google.android.gms.measurement.internal.IUploadBatchesCallback");
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzgh
+    @Override
     public final void zze(zzoq zzoqVar) throws RemoteException {
         Parcel zza = zza();
         com.google.android.gms.internal.measurement.zzbn.zzc(zza, zzoqVar);

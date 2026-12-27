@@ -5,11 +5,10 @@ import com.google.gson.internal.NumberLimits;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.util.Objects;
-/* loaded from: classes5.dex */
 public final class JsonPrimitive extends JsonElement {
     private final Object value;
 
-    @Override // com.google.gson.JsonElement
+    @Override
     public JsonPrimitive deepCopy() {
         return this;
     }
@@ -34,7 +33,7 @@ public final class JsonPrimitive extends JsonElement {
         return this.value instanceof Boolean;
     }
 
-    @Override // com.google.gson.JsonElement
+    @Override
     public boolean getAsBoolean() {
         if (isBoolean()) {
             return ((Boolean) this.value).booleanValue();
@@ -46,7 +45,7 @@ public final class JsonPrimitive extends JsonElement {
         return this.value instanceof Number;
     }
 
-    @Override // com.google.gson.JsonElement
+    @Override
     public Number getAsNumber() {
         Object obj = this.value;
         if (obj instanceof Number) {
@@ -62,7 +61,7 @@ public final class JsonPrimitive extends JsonElement {
         return this.value instanceof String;
     }
 
-    @Override // com.google.gson.JsonElement
+    @Override
     public String getAsString() {
         Object obj = this.value;
         if (obj instanceof String) {
@@ -79,12 +78,12 @@ public final class JsonPrimitive extends JsonElement {
         throw new AssertionError("Unexpected value type: " + obj2.getClass());
     }
 
-    @Override // com.google.gson.JsonElement
+    @Override
     public double getAsDouble() {
         return isNumber() ? getAsNumber().doubleValue() : Double.parseDouble(getAsString());
     }
 
-    @Override // com.google.gson.JsonElement
+    @Override
     public BigDecimal getAsBigDecimal() {
         Object obj = this.value;
         if (obj instanceof BigDecimal) {
@@ -93,7 +92,7 @@ public final class JsonPrimitive extends JsonElement {
         return NumberLimits.parseBigDecimal(getAsString());
     }
 
-    @Override // com.google.gson.JsonElement
+    @Override
     public BigInteger getAsBigInteger() {
         Object obj = this.value;
         if (obj instanceof BigInteger) {
@@ -105,32 +104,32 @@ public final class JsonPrimitive extends JsonElement {
         return NumberLimits.parseBigInteger(getAsString());
     }
 
-    @Override // com.google.gson.JsonElement
+    @Override
     public float getAsFloat() {
         return isNumber() ? getAsNumber().floatValue() : Float.parseFloat(getAsString());
     }
 
-    @Override // com.google.gson.JsonElement
+    @Override
     public long getAsLong() {
         return isNumber() ? getAsNumber().longValue() : Long.parseLong(getAsString());
     }
 
-    @Override // com.google.gson.JsonElement
+    @Override
     public short getAsShort() {
         return isNumber() ? getAsNumber().shortValue() : Short.parseShort(getAsString());
     }
 
-    @Override // com.google.gson.JsonElement
+    @Override
     public int getAsInt() {
         return isNumber() ? getAsNumber().intValue() : Integer.parseInt(getAsString());
     }
 
-    @Override // com.google.gson.JsonElement
+    @Override
     public byte getAsByte() {
         return isNumber() ? getAsNumber().byteValue() : Byte.parseByte(getAsString());
     }
 
-    @Override // com.google.gson.JsonElement
+    @Override
     @Deprecated
     public char getAsCharacter() {
         String asString = getAsString();

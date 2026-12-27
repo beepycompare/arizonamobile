@@ -2,23 +2,19 @@ package com.google.android.gms.measurement.internal;
 
 import java.util.Map;
 import java.util.Objects;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement@@23.2.0 */
-/* loaded from: classes4.dex */
-public final class zzox implements zzgw {
-    final /* synthetic */ String zza;
-    final /* synthetic */ zzpj zzb;
-    final /* synthetic */ zzpg zzc;
+final class zzox implements zzgw {
+    final String zza;
+    final zzpj zzb;
+    final zzpg zzc;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzox(zzpg zzpgVar, String str, zzpj zzpjVar) {
+    zzox(zzpg zzpgVar, String str, zzpj zzpjVar) {
         this.zza = str;
         this.zzb = zzpjVar;
         Objects.requireNonNull(zzpgVar);
         this.zzc = zzpgVar;
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzgw
+    @Override
     public final void zza(String str, int i, Throwable th, byte[] bArr, Map map) {
         this.zzc.zzQ(this.zza, i, th, bArr, this.zzb);
     }

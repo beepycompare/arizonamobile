@@ -2,17 +2,12 @@ package com.google.android.gms.internal.measurement;
 
 import android.os.Build;
 import dalvik.system.VMStack;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzaaj extends zzaad {
     private static final boolean zza = zza.zza();
     private static final boolean zzb;
     private static final zzaac zzc;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-    /* loaded from: classes4.dex */
-    public final class zza {
+    final class zza {
         zza() {
         }
 
@@ -27,8 +22,8 @@ public final class zzaaj extends zzaad {
             z = false;
         }
         zzb = z;
-        zzc = new zzaac() { // from class: com.google.android.gms.internal.measurement.zzaaj.1
-            @Override // com.google.android.gms.internal.measurement.zzaac
+        zzc = new zzaac() {
+            @Override
             public String zza(Class<? extends zzxi<?>> cls) {
                 StackTraceElement zza2;
                 if (zzaaj.zza) {
@@ -45,7 +40,7 @@ public final class zzaaj extends zzaad {
                 return zza2.getClassName();
             }
 
-            @Override // com.google.android.gms.internal.measurement.zzaac
+            @Override
             public zzyc zzb(Class<?> cls, int i) {
                 return zzyc.zza;
             }
@@ -73,22 +68,22 @@ public final class zzaaj extends zzaad {
         return VMStack.getStackClass2();
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzaad
+    @Override
     protected zzaac zzc() {
         return zzc;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzaad
+    @Override
     protected zzzf zze(String str) {
         return zzaao.zze(str);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzaad
+    @Override
     protected zzaat zzg() {
         return zzaap.zza();
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzaad
+    @Override
     protected String zzn() {
         return "platform: Android";
     }

@@ -8,7 +8,6 @@ import com.bumptech.glide.load.engine.Resource;
 import com.bumptech.glide.load.resource.bitmap.BitmapResource;
 import com.bumptech.glide.util.Preconditions;
 import java.security.MessageDigest;
-/* loaded from: classes4.dex */
 public class GifDrawableTransformation implements Transformation<GifDrawable> {
     private final Transformation<Bitmap> wrapped;
 
@@ -16,7 +15,7 @@ public class GifDrawableTransformation implements Transformation<GifDrawable> {
         this.wrapped = (Transformation) Preconditions.checkNotNull(transformation);
     }
 
-    @Override // com.bumptech.glide.load.Transformation
+    @Override
     public Resource<GifDrawable> transform(Context context, Resource<GifDrawable> resource, int i, int i2) {
         GifDrawable gifDrawable = resource.get();
         Resource<Bitmap> bitmapResource = new BitmapResource(gifDrawable.getFirstFrame(), Glide.get(context).getBitmapPool());
@@ -28,7 +27,7 @@ public class GifDrawableTransformation implements Transformation<GifDrawable> {
         return resource;
     }
 
-    @Override // com.bumptech.glide.load.Key
+    @Override
     public boolean equals(Object obj) {
         if (obj instanceof GifDrawableTransformation) {
             return this.wrapped.equals(((GifDrawableTransformation) obj).wrapped);
@@ -36,12 +35,12 @@ public class GifDrawableTransformation implements Transformation<GifDrawable> {
         return false;
     }
 
-    @Override // com.bumptech.glide.load.Key
+    @Override
     public int hashCode() {
         return this.wrapped.hashCode();
     }
 
-    @Override // com.bumptech.glide.load.Key
+    @Override
     public void updateDiskCacheKey(MessageDigest messageDigest) {
         this.wrapped.updateDiskCacheKey(messageDigest);
     }

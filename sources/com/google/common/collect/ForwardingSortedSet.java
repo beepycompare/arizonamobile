@@ -5,53 +5,52 @@ import java.util.Iterator;
 import java.util.SortedSet;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public abstract class ForwardingSortedSet<E> extends ForwardingSet<E> implements SortedSet<E> {
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.common.collect.ForwardingSet, com.google.common.collect.ForwardingCollection, com.google.common.collect.ForwardingObject
+    @Override
     public abstract SortedSet<E> delegate();
 
-    @Override // java.util.SortedSet
+    protected ForwardingSortedSet() {
+    }
+
+    @Override
     @CheckForNull
     public Comparator<? super E> comparator() {
         return delegate().comparator();
     }
 
-    @Override // java.util.SortedSet
+    @Override
     @ParametricNullness
     public E first() {
         return delegate().first();
     }
 
-    @Override // java.util.SortedSet
+    @Override
     public SortedSet<E> headSet(@ParametricNullness E toElement) {
         return delegate().headSet(toElement);
     }
 
-    @Override // java.util.SortedSet
+    @Override
     @ParametricNullness
     public E last() {
         return delegate().last();
     }
 
-    @Override // java.util.SortedSet
+    @Override
     public SortedSet<E> subSet(@ParametricNullness E fromElement, @ParametricNullness E toElement) {
         return delegate().subSet(fromElement, toElement);
     }
 
-    @Override // java.util.SortedSet
+    @Override
     public SortedSet<E> tailSet(@ParametricNullness E fromElement) {
         return delegate().tailSet(fromElement);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.collect.ForwardingCollection
+    @Override
     protected boolean standardContains(@CheckForNull Object object) {
         return ForwardingSortedMap.unsafeCompare(comparator(), tailSet(object).first(), object) == 0;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.collect.ForwardingCollection
+    @Override
     protected boolean standardRemove(@CheckForNull Object object) {
         try {
             Iterator<E> it = tailSet(object).iterator();

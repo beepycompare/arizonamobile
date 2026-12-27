@@ -5,9 +5,8 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class FakeTimeLimiter implements TimeLimiter {
-    @Override // com.google.common.util.concurrent.TimeLimiter
+    @Override
     public <T> T newProxy(T target, Class<T> interfaceType, long timeoutDuration, TimeUnit timeoutUnit) {
         Preconditions.checkNotNull(target);
         Preconditions.checkNotNull(interfaceType);
@@ -15,7 +14,7 @@ public final class FakeTimeLimiter implements TimeLimiter {
         return target;
     }
 
-    @Override // com.google.common.util.concurrent.TimeLimiter
+    @Override
     @ParametricNullness
     public <T> T callWithTimeout(Callable<T> callable, long timeoutDuration, TimeUnit timeoutUnit) throws ExecutionException {
         Preconditions.checkNotNull(callable);
@@ -32,13 +31,13 @@ public final class FakeTimeLimiter implements TimeLimiter {
         }
     }
 
-    @Override // com.google.common.util.concurrent.TimeLimiter
+    @Override
     @ParametricNullness
     public <T> T callUninterruptiblyWithTimeout(Callable<T> callable, long timeoutDuration, TimeUnit timeoutUnit) throws ExecutionException {
         return (T) callWithTimeout(callable, timeoutDuration, timeoutUnit);
     }
 
-    @Override // com.google.common.util.concurrent.TimeLimiter
+    @Override
     public void runWithTimeout(Runnable runnable, long timeoutDuration, TimeUnit timeoutUnit) {
         Preconditions.checkNotNull(runnable);
         Preconditions.checkNotNull(timeoutUnit);
@@ -51,7 +50,7 @@ public final class FakeTimeLimiter implements TimeLimiter {
         }
     }
 
-    @Override // com.google.common.util.concurrent.TimeLimiter
+    @Override
     public void runUninterruptiblyWithTimeout(Runnable runnable, long timeoutDuration, TimeUnit timeoutUnit) {
         runWithTimeout(runnable, timeoutDuration, timeoutUnit);
     }

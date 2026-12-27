@@ -8,7 +8,6 @@ import io.reactivex.internal.fuseable.ConditionalSubscriber;
 import io.reactivex.internal.subscribers.BasicFuseableConditionalSubscriber;
 import io.reactivex.internal.subscribers.BasicFuseableSubscriber;
 import org.reactivestreams.Subscriber;
-/* loaded from: classes5.dex */
 public final class FlowableMap<T, U> extends AbstractFlowableWithUpstream<T, U> {
     final Function<? super T, ? extends U> mapper;
 
@@ -17,9 +16,8 @@ public final class FlowableMap<T, U> extends AbstractFlowableWithUpstream<T, U> 
         this.mapper = function;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // io.reactivex.Flowable
-    public void subscribeActual(Subscriber<? super U> subscriber) {
+    @Override
+    protected void subscribeActual(Subscriber<? super U> subscriber) {
         if (subscriber instanceof ConditionalSubscriber) {
             this.source.subscribe((FlowableSubscriber) new MapConditionalSubscriber((ConditionalSubscriber) subscriber, this.mapper));
         } else {
@@ -27,17 +25,15 @@ public final class FlowableMap<T, U> extends AbstractFlowableWithUpstream<T, U> 
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class MapSubscriber<T, U> extends BasicFuseableSubscriber<T, U> {
         final Function<? super T, ? extends U> mapper;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public MapSubscriber(Subscriber<? super U> subscriber, Function<? super T, ? extends U> function) {
+        MapSubscriber(Subscriber<? super U> subscriber, Function<? super T, ? extends U> function) {
             super(subscriber);
             this.mapper = function;
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             if (this.done) {
                 return;
@@ -53,12 +49,12 @@ public final class FlowableMap<T, U> extends AbstractFlowableWithUpstream<T, U> 
             }
         }
 
-        @Override // io.reactivex.internal.fuseable.QueueFuseable
+        @Override
         public int requestFusion(int i) {
             return transitiveBoundaryFusion(i);
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public U poll() throws Exception {
             T poll = this.qs.poll();
             if (poll != null) {
@@ -68,7 +64,6 @@ public final class FlowableMap<T, U> extends AbstractFlowableWithUpstream<T, U> 
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class MapConditionalSubscriber<T, U> extends BasicFuseableConditionalSubscriber<T, U> {
         final Function<? super T, ? extends U> mapper;
 
@@ -77,7 +72,7 @@ public final class FlowableMap<T, U> extends AbstractFlowableWithUpstream<T, U> 
             this.mapper = function;
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             if (this.done) {
                 return;
@@ -93,7 +88,7 @@ public final class FlowableMap<T, U> extends AbstractFlowableWithUpstream<T, U> 
             }
         }
 
-        @Override // io.reactivex.internal.fuseable.ConditionalSubscriber
+        @Override
         public boolean tryOnNext(T t) {
             if (this.done) {
                 return false;
@@ -106,12 +101,12 @@ public final class FlowableMap<T, U> extends AbstractFlowableWithUpstream<T, U> 
             }
         }
 
-        @Override // io.reactivex.internal.fuseable.QueueFuseable
+        @Override
         public int requestFusion(int i) {
             return transitiveBoundaryFusion(i);
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public U poll() throws Exception {
             T poll = this.qs.poll();
             if (poll != null) {

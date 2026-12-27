@@ -4,12 +4,9 @@ import kotlin.Metadata;
 import kotlin.coroutines.Continuation;
 import kotlin.coroutines.jvm.internal.ContinuationImpl;
 import kotlin.coroutines.jvm.internal.DebugMetadata;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: Collection.kt */
 @Metadata(k = 3, mv = {2, 2, 0}, xi = 176)
 @DebugMetadata(c = "kotlinx.coroutines.flow.FlowKt__CollectionKt", f = "Collection.kt", i = {0, 0, 0, 0, 0, 0}, l = {365}, m = "associate", n = {"$this$associate", "transform", "$this$associateTo$iv", "destination$iv", "$i$f$associate", "$i$f$associateTo"}, s = {"L$0", "L$1", "L$2", "L$3", "I$0", "I$1"}, v = 1)
-/* loaded from: classes5.dex */
-public final class FlowKt__CollectionKt$associate$1<T, K, V> extends ContinuationImpl {
+final class FlowKt__CollectionKt$associate$1<T, K, V> extends ContinuationImpl {
     int I$0;
     int I$1;
     Object L$0;
@@ -17,14 +14,13 @@ public final class FlowKt__CollectionKt$associate$1<T, K, V> extends Continuatio
     Object L$2;
     Object L$3;
     int label;
-    /* synthetic */ Object result;
+    Object result;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public FlowKt__CollectionKt$associate$1(Continuation<? super FlowKt__CollectionKt$associate$1> continuation) {
+    FlowKt__CollectionKt$associate$1(Continuation<? super FlowKt__CollectionKt$associate$1> continuation) {
         super(continuation);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         this.result = obj;
         this.label |= Integer.MIN_VALUE;

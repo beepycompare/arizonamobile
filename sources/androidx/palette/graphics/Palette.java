@@ -15,20 +15,19 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* loaded from: classes3.dex */
 public final class Palette {
     static final int DEFAULT_CALCULATE_NUMBER_COLORS = 16;
-    static final Filter DEFAULT_FILTER = new Filter() { // from class: androidx.palette.graphics.Palette.1
+    static final Filter DEFAULT_FILTER = new Filter() {
         private static final float BLACK_MAX_LIGHTNESS = 0.05f;
         private static final float WHITE_MIN_LIGHTNESS = 0.95f;
 
-        @Override // androidx.palette.graphics.Palette.Filter
+        @Override
         public boolean isAllowed(int i, float[] fArr) {
             return (isWhite(fArr) || isBlack(fArr) || isNearRedILine(fArr)) ? false : true;
         }
 
         private boolean isBlack(float[] fArr) {
-            return fArr[2] <= BLACK_MAX_LIGHTNESS;
+            return fArr[2] <= 0.05f;
         }
 
         private boolean isWhite(float[] fArr) {
@@ -51,12 +50,10 @@ public final class Palette {
     private final Map<Target, Swatch> mSelectedSwatches = new ArrayMap();
     private final Swatch mDominantSwatch = findDominantSwatch();
 
-    /* loaded from: classes3.dex */
     public interface Filter {
         boolean isAllowed(int i, float[] fArr);
     }
 
-    /* loaded from: classes3.dex */
     public interface PaletteAsyncListener {
         void onGenerated(Palette palette);
     }
@@ -229,7 +226,6 @@ public final class Palette {
         return swatch;
     }
 
-    /* loaded from: classes3.dex */
     public static final class Swatch {
         private final int mBlue;
         private int mBodyTextColor;
@@ -347,7 +343,6 @@ public final class Palette {
         }
     }
 
-    /* loaded from: classes3.dex */
     public static final class Builder {
         private final Bitmap mBitmap;
         private final List<Filter> mFilters;
@@ -496,14 +491,12 @@ public final class Palette {
             return palette;
         }
 
-        /* JADX WARN: Type inference failed for: r0v0, types: [androidx.palette.graphics.Palette$Builder$1] */
         public AsyncTask<Bitmap, Void, Palette> generate(final PaletteAsyncListener paletteAsyncListener) {
             if (paletteAsyncListener == null) {
                 throw new IllegalArgumentException("listener can not be null");
             }
-            return new AsyncTask<Bitmap, Void, Palette>() { // from class: androidx.palette.graphics.Palette.Builder.1
-                /* JADX INFO: Access modifiers changed from: protected */
-                @Override // android.os.AsyncTask
+            return new AsyncTask<Bitmap, Void, Palette>() {
+                @Override
                 public Palette doInBackground(Bitmap... bitmapArr) {
                     try {
                         return Builder.this.generate();
@@ -513,8 +506,7 @@ public final class Palette {
                     }
                 }
 
-                /* JADX INFO: Access modifiers changed from: protected */
-                @Override // android.os.AsyncTask
+                @Override
                 public void onPostExecute(Palette palette) {
                     paletteAsyncListener.onGenerated(palette);
                 }

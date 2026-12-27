@@ -15,7 +15,6 @@ import com.google.android.material.R;
 import com.google.android.material.internal.ThemeEnforcement;
 import com.google.android.material.internal.ViewUtils;
 import com.google.android.material.resources.MaterialResources;
-/* loaded from: classes4.dex */
 public class MaterialDividerItemDecoration extends RecyclerView.ItemDecoration {
     private static final int DEF_STYLE_RES = R.style.Widget_MaterialComponents_MaterialDivider;
     public static final int HORIZONTAL = 0;
@@ -125,7 +124,7 @@ public class MaterialDividerItemDecoration extends RecyclerView.ItemDecoration {
         return this.lastItemDecorated;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.ItemDecoration
+    @Override
     public void onDraw(Canvas canvas, RecyclerView recyclerView, RecyclerView.State state) {
         if (recyclerView.getLayoutManager() == null) {
             return;
@@ -205,7 +204,7 @@ public class MaterialDividerItemDecoration extends RecyclerView.ItemDecoration {
         canvas.restore();
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.ItemDecoration
+    @Override
     public void getItemOffsets(Rect rect, View view, RecyclerView recyclerView, RecyclerView.State state) {
         rect.set(0, 0, 0, 0);
         if (shouldDrawDivider(recyclerView, view)) {

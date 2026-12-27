@@ -10,7 +10,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class HudGathersCountBinding implements ViewBinding {
     public final FrameLayout debuffContainer;
     public final ImageView ivDebuffBg;
@@ -32,7 +31,7 @@ public final class HudGathersCountBinding implements ViewBinding {
         this.tvTimer = tvTimer;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

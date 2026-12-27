@@ -15,14 +15,12 @@ import androidx.appcompat.content.res.AppCompatResources;
 import androidx.core.view.TintableBackgroundView;
 import androidx.core.widget.TintableCompoundButton;
 import androidx.core.widget.TintableCompoundDrawablesView;
-/* loaded from: classes.dex */
 public class AppCompatRadioButton extends RadioButton implements TintableCompoundButton, TintableBackgroundView, EmojiCompatConfigurationView, TintableCompoundDrawablesView {
     private AppCompatEmojiTextHelper mAppCompatEmojiTextHelper;
     private final AppCompatBackgroundHelper mBackgroundTintHelper;
     private final AppCompatCompoundButtonHelper mCompoundButtonHelper;
     private final AppCompatTextHelper mTextHelper;
 
-    /* loaded from: classes.dex */
     public final class InspectionCompanion implements android.view.inspector.InspectionCompanion<AppCompatRadioButton> {
         private int mBackgroundTintId;
         private int mBackgroundTintModeId;
@@ -32,7 +30,7 @@ public class AppCompatRadioButton extends RadioButton implements TintableCompoun
         private int mDrawableTintModeId;
         private boolean mPropertiesMapped = false;
 
-        @Override // android.view.inspector.InspectionCompanion
+        @Override
         public void mapProperties(PropertyMapper propertyMapper) {
             this.mBackgroundTintId = propertyMapper.mapObject("backgroundTint", R.attr.backgroundTint);
             this.mBackgroundTintModeId = propertyMapper.mapObject("backgroundTintMode", R.attr.backgroundTintMode);
@@ -43,7 +41,7 @@ public class AppCompatRadioButton extends RadioButton implements TintableCompoun
             this.mPropertiesMapped = true;
         }
 
-        @Override // android.view.inspector.InspectionCompanion
+        @Override
         public void readProperties(AppCompatRadioButton appCompatRadioButton, PropertyReader propertyReader) {
             if (!this.mPropertiesMapped) {
                 throw new InspectionCompanion.UninitializedPropertyMapException();
@@ -87,7 +85,7 @@ public class AppCompatRadioButton extends RadioButton implements TintableCompoun
         return this.mAppCompatEmojiTextHelper;
     }
 
-    @Override // android.widget.CompoundButton
+    @Override
     public void setButtonDrawable(Drawable drawable) {
         super.setButtonDrawable(drawable);
         AppCompatCompoundButtonHelper appCompatCompoundButtonHelper = this.mCompoundButtonHelper;
@@ -96,12 +94,12 @@ public class AppCompatRadioButton extends RadioButton implements TintableCompoun
         }
     }
 
-    @Override // android.widget.CompoundButton
+    @Override
     public void setButtonDrawable(int i) {
         setButtonDrawable(AppCompatResources.getDrawable(getContext(), i));
     }
 
-    @Override // androidx.core.widget.TintableCompoundButton
+    @Override
     public void setSupportButtonTintList(ColorStateList colorStateList) {
         AppCompatCompoundButtonHelper appCompatCompoundButtonHelper = this.mCompoundButtonHelper;
         if (appCompatCompoundButtonHelper != null) {
@@ -109,7 +107,7 @@ public class AppCompatRadioButton extends RadioButton implements TintableCompoun
         }
     }
 
-    @Override // androidx.core.widget.TintableCompoundButton
+    @Override
     public ColorStateList getSupportButtonTintList() {
         AppCompatCompoundButtonHelper appCompatCompoundButtonHelper = this.mCompoundButtonHelper;
         if (appCompatCompoundButtonHelper != null) {
@@ -118,7 +116,7 @@ public class AppCompatRadioButton extends RadioButton implements TintableCompoun
         return null;
     }
 
-    @Override // androidx.core.widget.TintableCompoundButton
+    @Override
     public void setSupportButtonTintMode(PorterDuff.Mode mode) {
         AppCompatCompoundButtonHelper appCompatCompoundButtonHelper = this.mCompoundButtonHelper;
         if (appCompatCompoundButtonHelper != null) {
@@ -126,7 +124,7 @@ public class AppCompatRadioButton extends RadioButton implements TintableCompoun
         }
     }
 
-    @Override // androidx.core.widget.TintableCompoundButton
+    @Override
     public PorterDuff.Mode getSupportButtonTintMode() {
         AppCompatCompoundButtonHelper appCompatCompoundButtonHelper = this.mCompoundButtonHelper;
         if (appCompatCompoundButtonHelper != null) {
@@ -135,7 +133,7 @@ public class AppCompatRadioButton extends RadioButton implements TintableCompoun
         return null;
     }
 
-    @Override // androidx.core.view.TintableBackgroundView
+    @Override
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
         AppCompatBackgroundHelper appCompatBackgroundHelper = this.mBackgroundTintHelper;
         if (appCompatBackgroundHelper != null) {
@@ -143,7 +141,7 @@ public class AppCompatRadioButton extends RadioButton implements TintableCompoun
         }
     }
 
-    @Override // androidx.core.view.TintableBackgroundView
+    @Override
     public ColorStateList getSupportBackgroundTintList() {
         AppCompatBackgroundHelper appCompatBackgroundHelper = this.mBackgroundTintHelper;
         if (appCompatBackgroundHelper != null) {
@@ -152,7 +150,7 @@ public class AppCompatRadioButton extends RadioButton implements TintableCompoun
         return null;
     }
 
-    @Override // androidx.core.view.TintableBackgroundView
+    @Override
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
         AppCompatBackgroundHelper appCompatBackgroundHelper = this.mBackgroundTintHelper;
         if (appCompatBackgroundHelper != null) {
@@ -160,7 +158,7 @@ public class AppCompatRadioButton extends RadioButton implements TintableCompoun
         }
     }
 
-    @Override // androidx.core.view.TintableBackgroundView
+    @Override
     public PorterDuff.Mode getSupportBackgroundTintMode() {
         AppCompatBackgroundHelper appCompatBackgroundHelper = this.mBackgroundTintHelper;
         if (appCompatBackgroundHelper != null) {
@@ -169,7 +167,7 @@ public class AppCompatRadioButton extends RadioButton implements TintableCompoun
         return null;
     }
 
-    @Override // android.view.View
+    @Override
     public void setBackgroundDrawable(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
         AppCompatBackgroundHelper appCompatBackgroundHelper = this.mBackgroundTintHelper;
@@ -178,7 +176,7 @@ public class AppCompatRadioButton extends RadioButton implements TintableCompoun
         }
     }
 
-    @Override // android.view.View
+    @Override
     public void setBackgroundResource(int i) {
         super.setBackgroundResource(i);
         AppCompatBackgroundHelper appCompatBackgroundHelper = this.mBackgroundTintHelper;
@@ -187,7 +185,7 @@ public class AppCompatRadioButton extends RadioButton implements TintableCompoun
         }
     }
 
-    @Override // android.widget.CompoundButton, android.widget.TextView, android.view.View
+    @Override
     protected void drawableStateChanged() {
         super.drawableStateChanged();
         AppCompatBackgroundHelper appCompatBackgroundHelper = this.mBackgroundTintHelper;
@@ -200,28 +198,28 @@ public class AppCompatRadioButton extends RadioButton implements TintableCompoun
         }
     }
 
-    @Override // android.widget.TextView
+    @Override
     public void setFilters(InputFilter[] inputFilterArr) {
         super.setFilters(getEmojiTextViewHelper().getFilters(inputFilterArr));
     }
 
-    @Override // android.widget.TextView
+    @Override
     public void setAllCaps(boolean z) {
         super.setAllCaps(z);
         getEmojiTextViewHelper().setAllCaps(z);
     }
 
-    @Override // androidx.appcompat.widget.EmojiCompatConfigurationView
+    @Override
     public void setEmojiCompatEnabled(boolean z) {
         getEmojiTextViewHelper().setEnabled(z);
     }
 
-    @Override // androidx.appcompat.widget.EmojiCompatConfigurationView
+    @Override
     public boolean isEmojiCompatEnabled() {
         return getEmojiTextViewHelper().isEnabled();
     }
 
-    @Override // android.widget.TextView
+    @Override
     public void setCompoundDrawables(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
         super.setCompoundDrawables(drawable, drawable2, drawable3, drawable4);
         AppCompatTextHelper appCompatTextHelper = this.mTextHelper;
@@ -230,7 +228,7 @@ public class AppCompatRadioButton extends RadioButton implements TintableCompoun
         }
     }
 
-    @Override // android.widget.TextView
+    @Override
     public void setCompoundDrawablesRelative(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
         super.setCompoundDrawablesRelative(drawable, drawable2, drawable3, drawable4);
         AppCompatTextHelper appCompatTextHelper = this.mTextHelper;
@@ -239,23 +237,23 @@ public class AppCompatRadioButton extends RadioButton implements TintableCompoun
         }
     }
 
-    @Override // androidx.core.widget.TintableCompoundDrawablesView
+    @Override
     public ColorStateList getSupportCompoundDrawablesTintList() {
         return this.mTextHelper.getCompoundDrawableTintList();
     }
 
-    @Override // androidx.core.widget.TintableCompoundDrawablesView
+    @Override
     public void setSupportCompoundDrawablesTintList(ColorStateList colorStateList) {
         this.mTextHelper.setCompoundDrawableTintList(colorStateList);
         this.mTextHelper.applyCompoundDrawablesTints();
     }
 
-    @Override // androidx.core.widget.TintableCompoundDrawablesView
+    @Override
     public PorterDuff.Mode getSupportCompoundDrawablesTintMode() {
         return this.mTextHelper.getCompoundDrawableTintMode();
     }
 
-    @Override // androidx.core.widget.TintableCompoundDrawablesView
+    @Override
     public void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode) {
         this.mTextHelper.setCompoundDrawableTintMode(mode);
         this.mTextHelper.applyCompoundDrawablesTints();

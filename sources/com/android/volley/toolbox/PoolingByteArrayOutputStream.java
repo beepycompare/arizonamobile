@@ -2,7 +2,6 @@ package com.android.volley.toolbox;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
-/* loaded from: classes3.dex */
 public class PoolingByteArrayOutputStream extends ByteArrayOutputStream {
     private static final int DEFAULT_SIZE = 256;
     private final ByteArrayPool mPool;
@@ -16,7 +15,7 @@ public class PoolingByteArrayOutputStream extends ByteArrayOutputStream {
         this.buf = byteArrayPool.getBuf(Math.max(i, 256));
     }
 
-    @Override // java.io.ByteArrayOutputStream, java.io.OutputStream, java.io.Closeable, java.lang.AutoCloseable
+    @Override
     public void close() throws IOException {
         this.mPool.returnBuf(this.buf);
         this.buf = null;
@@ -37,13 +36,13 @@ public class PoolingByteArrayOutputStream extends ByteArrayOutputStream {
         this.buf = buf;
     }
 
-    @Override // java.io.ByteArrayOutputStream, java.io.OutputStream
+    @Override
     public synchronized void write(byte[] bArr, int i, int i2) {
         expand(i2);
         super.write(bArr, i, i2);
     }
 
-    @Override // java.io.ByteArrayOutputStream, java.io.OutputStream
+    @Override
     public synchronized void write(int i) {
         expand(1);
         super.write(i);

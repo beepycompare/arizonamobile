@@ -1,9 +1,8 @@
 package com.androidplot.xy;
 
 import com.androidplot.Series;
-/* loaded from: classes3.dex */
 public abstract class CandlestickMaker {
-    static final /* synthetic */ boolean $assertionsDisabled = false;
+    static final boolean $assertionsDisabled = false;
 
     public static void make(XYPlot xYPlot, CandlestickFormatter candlestickFormatter, XYSeries xYSeries, XYSeries xYSeries2, XYSeries xYSeries3, XYSeries xYSeries4) {
         xYPlot.addSeries((XYPlot) candlestickFormatter, (Series[]) new XYSeries[]{xYSeries3, xYSeries4, xYSeries, xYSeries2});

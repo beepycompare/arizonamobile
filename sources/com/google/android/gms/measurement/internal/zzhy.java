@@ -1,15 +1,11 @@
 package com.google.android.gms.measurement.internal;
 
 import android.os.Process;
-import com.arizona.launcher.updater.archive.download.ArchiveNetworkMonitorKt;
 import com.google.android.gms.common.internal.Preconditions;
 import java.util.Objects;
 import java.util.concurrent.BlockingQueue;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
-public final class zzhy extends Thread {
-    final /* synthetic */ zzhz zza;
+final class zzhy extends Thread {
+    final zzhz zza;
     private final Object zzb;
     private final BlockingQueue zzc;
     private boolean zzd;
@@ -50,7 +46,7 @@ public final class zzhy extends Thread {
         zze.zzb(String.valueOf(name).concat(" was interrupted"), interruptedException);
     }
 
-    @Override // java.lang.Thread, java.lang.Runnable
+    @Override
     public final void run() {
         boolean z = false;
         while (!z) {
@@ -75,7 +71,7 @@ public final class zzhy extends Thread {
                         if (blockingQueue.peek() == null) {
                             this.zza.zzt();
                             try {
-                                obj.wait(ArchiveNetworkMonitorKt.ARCHIVE_NETWORK_RECONNECT_TIMEOUT_MS);
+                                obj.wait(30000L);
                             } catch (InterruptedException e2) {
                                 zzc(e2);
                             }

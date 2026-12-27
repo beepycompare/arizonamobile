@@ -8,9 +8,7 @@ import android.graphics.drawable.Drawable;
 import android.graphics.drawable.StateListDrawable;
 import android.view.MotionEvent;
 import androidx.recyclerview.widget.RecyclerView;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes3.dex */
-public class FastScroller extends RecyclerView.ItemDecoration implements RecyclerView.OnItemTouchListener {
+class FastScroller extends RecyclerView.ItemDecoration implements RecyclerView.OnItemTouchListener {
     private static final int ANIMATION_STATE_FADING_IN = 1;
     private static final int ANIMATION_STATE_FADING_OUT = 3;
     private static final int ANIMATION_STATE_IN = 2;
@@ -58,23 +56,22 @@ public class FastScroller extends RecyclerView.ItemDecoration implements Recycle
     private final int[] mVerticalRange = new int[2];
     private final int[] mHorizontalRange = new int[2];
 
-    @Override // androidx.recyclerview.widget.RecyclerView.OnItemTouchListener
+    @Override
     public void onRequestDisallowInterceptTouchEvent(boolean z) {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public FastScroller(RecyclerView recyclerView, StateListDrawable stateListDrawable, Drawable drawable, StateListDrawable stateListDrawable2, Drawable drawable2, int i, int i2, int i3) {
+    FastScroller(RecyclerView recyclerView, StateListDrawable stateListDrawable, Drawable drawable, StateListDrawable stateListDrawable2, Drawable drawable2, int i, int i2, int i3) {
         ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
         this.mShowHideAnimator = ofFloat;
         this.mAnimationState = 0;
-        this.mHideRunnable = new Runnable() { // from class: androidx.recyclerview.widget.FastScroller.1
-            @Override // java.lang.Runnable
+        this.mHideRunnable = new Runnable() {
+            @Override
             public void run() {
                 FastScroller.this.hide(500);
             }
         };
-        this.mOnScrollListener = new RecyclerView.OnScrollListener() { // from class: androidx.recyclerview.widget.FastScroller.2
-            @Override // androidx.recyclerview.widget.RecyclerView.OnScrollListener
+        this.mOnScrollListener = new RecyclerView.OnScrollListener() {
+            @Override
             public void onScrolled(RecyclerView recyclerView2, int i4, int i5) {
                 FastScroller.this.updateScrollPosition(recyclerView2.computeHorizontalScrollOffset(), recyclerView2.computeVerticalScrollOffset());
             }
@@ -197,7 +194,7 @@ public class FastScroller extends RecyclerView.ItemDecoration implements Recycle
         this.mRecyclerView.postDelayed(this.mHideRunnable, i);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.ItemDecoration
+    @Override
     public void onDrawOver(Canvas canvas, RecyclerView recyclerView, RecyclerView.State state) {
         if (this.mRecyclerViewWidth != this.mRecyclerView.getWidth() || this.mRecyclerViewHeight != this.mRecyclerView.getHeight()) {
             this.mRecyclerViewWidth = this.mRecyclerView.getWidth();
@@ -286,7 +283,7 @@ public class FastScroller extends RecyclerView.ItemDecoration implements Recycle
         }
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.OnItemTouchListener
+    @Override
     public boolean onInterceptTouchEvent(RecyclerView recyclerView, MotionEvent motionEvent) {
         int i = this.mState;
         if (i != 1) {
@@ -308,7 +305,7 @@ public class FastScroller extends RecyclerView.ItemDecoration implements Recycle
         return false;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.OnItemTouchListener
+    @Override
     public void onTouchEvent(RecyclerView recyclerView, MotionEvent motionEvent) {
         if (this.mState == 0) {
             return;
@@ -436,14 +433,13 @@ public class FastScroller extends RecyclerView.ItemDecoration implements Recycle
         return iArr;
     }
 
-    /* loaded from: classes3.dex */
     private class AnimatorListener extends AnimatorListenerAdapter {
         private boolean mCanceled = false;
 
         AnimatorListener() {
         }
 
-        @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        @Override
         public void onAnimationEnd(Animator animator) {
             if (this.mCanceled) {
                 this.mCanceled = false;
@@ -460,18 +456,17 @@ public class FastScroller extends RecyclerView.ItemDecoration implements Recycle
             FastScroller.this.requestRedraw();
         }
 
-        @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        @Override
         public void onAnimationCancel(Animator animator) {
             this.mCanceled = true;
         }
     }
 
-    /* loaded from: classes3.dex */
     private class AnimatorUpdater implements ValueAnimator.AnimatorUpdateListener {
         AnimatorUpdater() {
         }
 
-        @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+        @Override
         public void onAnimationUpdate(ValueAnimator valueAnimator) {
             int floatValue = (int) (((Float) valueAnimator.getAnimatedValue()).floatValue() * 255.0f);
             FastScroller.this.mVerticalThumbDrawable.setAlpha(floatValue);

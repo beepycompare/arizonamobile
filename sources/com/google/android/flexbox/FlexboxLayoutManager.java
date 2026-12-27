@@ -16,9 +16,8 @@ import com.google.android.flexbox.FlexboxHelper;
 import java.util.ArrayList;
 import java.util.List;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* loaded from: classes4.dex */
 public class FlexboxLayoutManager extends RecyclerView.LayoutManager implements FlexContainer, RecyclerView.SmoothScroller.ScrollVectorProvider {
-    static final /* synthetic */ boolean $assertionsDisabled = false;
+    static final boolean $assertionsDisabled = false;
     private static final boolean DEBUG = false;
     private static final String TAG = "FlexboxLayoutManager";
     private static final Rect TEMP_RECT = new Rect();
@@ -49,17 +48,17 @@ public class FlexboxLayoutManager extends RecyclerView.LayoutManager implements 
     private OrientationHelper mSubOrientationHelper;
     private SparseArray<View> mViewCache;
 
-    @Override // com.google.android.flexbox.FlexContainer
+    @Override
     public int getAlignContent() {
         return 5;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public boolean isAutoMeasureEnabled() {
         return true;
     }
 
-    @Override // com.google.android.flexbox.FlexContainer
+    @Override
     public void onNewFlexLineAdded(FlexLine flexLine) {
     }
 
@@ -121,12 +120,12 @@ public class FlexboxLayoutManager extends RecyclerView.LayoutManager implements 
         this.mContext = context;
     }
 
-    @Override // com.google.android.flexbox.FlexContainer
+    @Override
     public int getFlexDirection() {
         return this.mFlexDirection;
     }
 
-    @Override // com.google.android.flexbox.FlexContainer
+    @Override
     public void setFlexDirection(int flexDirection) {
         if (this.mFlexDirection != flexDirection) {
             removeAllViews();
@@ -138,12 +137,12 @@ public class FlexboxLayoutManager extends RecyclerView.LayoutManager implements 
         }
     }
 
-    @Override // com.google.android.flexbox.FlexContainer
+    @Override
     public int getFlexWrap() {
         return this.mFlexWrap;
     }
 
-    @Override // com.google.android.flexbox.FlexContainer
+    @Override
     public void setFlexWrap(int flexWrap) {
         if (flexWrap == 2) {
             throw new UnsupportedOperationException("wrap_reverse is not supported in FlexboxLayoutManager");
@@ -161,12 +160,12 @@ public class FlexboxLayoutManager extends RecyclerView.LayoutManager implements 
         }
     }
 
-    @Override // com.google.android.flexbox.FlexContainer
+    @Override
     public int getJustifyContent() {
         return this.mJustifyContent;
     }
 
-    @Override // com.google.android.flexbox.FlexContainer
+    @Override
     public void setJustifyContent(int justifyContent) {
         if (this.mJustifyContent != justifyContent) {
             this.mJustifyContent = justifyContent;
@@ -174,12 +173,12 @@ public class FlexboxLayoutManager extends RecyclerView.LayoutManager implements 
         }
     }
 
-    @Override // com.google.android.flexbox.FlexContainer
+    @Override
     public int getAlignItems() {
         return this.mAlignItems;
     }
 
-    @Override // com.google.android.flexbox.FlexContainer
+    @Override
     public void setAlignItems(int alignItems) {
         int i = this.mAlignItems;
         if (i != alignItems) {
@@ -192,17 +191,17 @@ public class FlexboxLayoutManager extends RecyclerView.LayoutManager implements 
         }
     }
 
-    @Override // com.google.android.flexbox.FlexContainer
+    @Override
     public void setAlignContent(int alignContent) {
         throw new UnsupportedOperationException("Setting the alignContent in the FlexboxLayoutManager is not supported. Use FlexboxLayout if you need to use this attribute.");
     }
 
-    @Override // com.google.android.flexbox.FlexContainer
+    @Override
     public int getMaxLine() {
         return this.mMaxLine;
     }
 
-    @Override // com.google.android.flexbox.FlexContainer
+    @Override
     public void setMaxLine(int maxLine) {
         if (this.mMaxLine != maxLine) {
             this.mMaxLine = maxLine;
@@ -210,7 +209,7 @@ public class FlexboxLayoutManager extends RecyclerView.LayoutManager implements 
         }
     }
 
-    @Override // com.google.android.flexbox.FlexContainer
+    @Override
     public List<FlexLine> getFlexLines() {
         ArrayList arrayList = new ArrayList(this.mFlexLines.size());
         int size = this.mFlexLines.size();
@@ -223,7 +222,7 @@ public class FlexboxLayoutManager extends RecyclerView.LayoutManager implements 
         return arrayList;
     }
 
-    @Override // com.google.android.flexbox.FlexContainer
+    @Override
     public int getDecorationLengthMainAxis(View view, int index, int indexInFlexLine) {
         int topDecorationHeight;
         int bottomDecorationHeight;
@@ -237,7 +236,7 @@ public class FlexboxLayoutManager extends RecyclerView.LayoutManager implements 
         return topDecorationHeight + bottomDecorationHeight;
     }
 
-    @Override // com.google.android.flexbox.FlexContainer
+    @Override
     public int getDecorationLengthCrossAxis(View view) {
         int leftDecorationWidth;
         int rightDecorationWidth;
@@ -251,7 +250,7 @@ public class FlexboxLayoutManager extends RecyclerView.LayoutManager implements 
         return leftDecorationWidth + rightDecorationWidth;
     }
 
-    @Override // com.google.android.flexbox.FlexContainer
+    @Override
     public void onNewFlexItemAdded(View view, int index, int indexInFlexLine, FlexLine flexLine) {
         calculateItemDecorationsForChild(view, TEMP_RECT);
         if (isMainAxisDirectionHorizontal()) {
@@ -265,33 +264,33 @@ public class FlexboxLayoutManager extends RecyclerView.LayoutManager implements 
         flexLine.mDividerLengthInMainSize += topDecorationHeight;
     }
 
-    @Override // com.google.android.flexbox.FlexContainer
+    @Override
     public int getFlexItemCount() {
         return this.mState.getItemCount();
     }
 
-    @Override // com.google.android.flexbox.FlexContainer
+    @Override
     public View getFlexItemAt(int index) {
         View view = this.mViewCache.get(index);
         return view != null ? view : this.mRecycler.getViewForPosition(index);
     }
 
-    @Override // com.google.android.flexbox.FlexContainer
+    @Override
     public View getReorderedFlexItemAt(int index) {
         return getFlexItemAt(index);
     }
 
-    @Override // com.google.android.flexbox.FlexContainer
+    @Override
     public int getChildWidthMeasureSpec(int widthSpec, int padding, int childDimension) {
         return getChildMeasureSpec(getWidth(), getWidthMode(), padding, childDimension, canScrollHorizontally());
     }
 
-    @Override // com.google.android.flexbox.FlexContainer
+    @Override
     public int getChildHeightMeasureSpec(int heightSpec, int padding, int childDimension) {
         return getChildMeasureSpec(getHeight(), getHeightMode(), padding, childDimension, canScrollVertically());
     }
 
-    @Override // com.google.android.flexbox.FlexContainer
+    @Override
     public int getLargestMainSize() {
         if (this.mFlexLines.size() == 0) {
             return 0;
@@ -304,7 +303,7 @@ public class FlexboxLayoutManager extends RecyclerView.LayoutManager implements 
         return i;
     }
 
-    @Override // com.google.android.flexbox.FlexContainer
+    @Override
     public int getSumOfCrossSize() {
         int size = this.mFlexLines.size();
         int i = 0;
@@ -314,22 +313,22 @@ public class FlexboxLayoutManager extends RecyclerView.LayoutManager implements 
         return i;
     }
 
-    @Override // com.google.android.flexbox.FlexContainer
+    @Override
     public void setFlexLines(List<FlexLine> flexLines) {
         this.mFlexLines = flexLines;
     }
 
-    @Override // com.google.android.flexbox.FlexContainer
+    @Override
     public List<FlexLine> getFlexLinesInternal() {
         return this.mFlexLines;
     }
 
-    @Override // com.google.android.flexbox.FlexContainer
+    @Override
     public void updateViewCache(int position, View view) {
         this.mViewCache.put(position, view);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.SmoothScroller.ScrollVectorProvider
+    @Override
     public PointF computeScrollVectorForPosition(int targetPosition) {
         View childAt;
         if (getChildCount() == 0 || (childAt = getChildAt(0)) == null) {
@@ -342,27 +341,27 @@ public class FlexboxLayoutManager extends RecyclerView.LayoutManager implements 
         return new PointF(i, 0.0f);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public RecyclerView.LayoutParams generateDefaultLayoutParams() {
         return new LayoutParams(-2, -2);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public RecyclerView.LayoutParams generateLayoutParams(Context c, AttributeSet attrs) {
         return new LayoutParams(c, attrs);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public boolean checkLayoutParams(RecyclerView.LayoutParams lp) {
         return lp instanceof LayoutParams;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void onAdapterChanged(RecyclerView.Adapter oldAdapter, RecyclerView.Adapter newAdapter) {
         removeAllViews();
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public Parcelable onSaveInstanceState() {
         if (this.mPendingSavedState != null) {
             return new SavedState(this.mPendingSavedState);
@@ -378,7 +377,7 @@ public class FlexboxLayoutManager extends RecyclerView.LayoutManager implements 
         return savedState;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void onRestoreInstanceState(Parcelable state) {
         if (state instanceof SavedState) {
             this.mPendingSavedState = (SavedState) state;
@@ -386,31 +385,31 @@ public class FlexboxLayoutManager extends RecyclerView.LayoutManager implements 
         }
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void onItemsAdded(RecyclerView recyclerView, int positionStart, int itemCount) {
         super.onItemsAdded(recyclerView, positionStart, itemCount);
         updateDirtyPosition(positionStart);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void onItemsUpdated(RecyclerView recyclerView, int positionStart, int itemCount, Object payload) {
         super.onItemsUpdated(recyclerView, positionStart, itemCount, payload);
         updateDirtyPosition(positionStart);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void onItemsUpdated(RecyclerView recyclerView, int positionStart, int itemCount) {
         super.onItemsUpdated(recyclerView, positionStart, itemCount);
         updateDirtyPosition(positionStart);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void onItemsRemoved(RecyclerView recyclerView, int positionStart, int itemCount) {
         super.onItemsRemoved(recyclerView, positionStart, itemCount);
         updateDirtyPosition(positionStart);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void onItemsMoved(RecyclerView recyclerView, int from, int to, int itemCount) {
         super.onItemsMoved(recyclerView, from, to, itemCount);
         updateDirtyPosition(Math.min(from, to));
@@ -440,7 +439,7 @@ public class FlexboxLayoutManager extends RecyclerView.LayoutManager implements 
         }
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void onLayoutChildren(RecyclerView.Recycler recycler, RecyclerView.State state) {
         int i;
         int i2;
@@ -633,7 +632,7 @@ public class FlexboxLayoutManager extends RecyclerView.LayoutManager implements 
         }
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void onLayoutCompleted(RecyclerView.State state) {
         super.onLayoutCompleted(state);
         this.mPendingSavedState = null;
@@ -644,8 +643,7 @@ public class FlexboxLayoutManager extends RecyclerView.LayoutManager implements 
         this.mViewCache.clear();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean isLayoutRtl() {
+    boolean isLayoutRtl() {
         return this.mIsRtl;
     }
 
@@ -976,246 +974,31 @@ public class FlexboxLayoutManager extends RecyclerView.LayoutManager implements 
         return layoutFlexLineMainAxisVertical(flexLine, layoutState);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:40:0x00d5  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private int layoutFlexLineMainAxisHorizontal(FlexLine flexLine, LayoutState layoutState) {
-        float f;
-        float f2;
-        float f3;
-        int itemCount;
-        int i;
-        LayoutParams layoutParams;
-        FlexLine flexLine2 = flexLine;
-        int paddingLeft = getPaddingLeft();
-        int paddingRight = getPaddingRight();
-        int width = getWidth();
-        int i2 = layoutState.mOffset;
-        if (layoutState.mLayoutDirection == -1) {
-            i2 -= flexLine2.mCrossSize;
-        }
-        int i3 = i2;
-        int i4 = layoutState.mPosition;
-        int i5 = this.mJustifyContent;
-        if (i5 == 0) {
-            f = paddingLeft;
-            f2 = width - paddingRight;
-        } else if (i5 == 1) {
-            float f4 = (width - flexLine2.mMainSize) + paddingRight;
-            f2 = flexLine2.mMainSize - paddingLeft;
-            f = f4;
-        } else if (i5 == 2) {
-            f = paddingLeft + ((width - flexLine2.mMainSize) / 2.0f);
-            f2 = (width - paddingRight) - ((width - flexLine2.mMainSize) / 2.0f);
-        } else {
-            if (i5 == 3) {
-                f = paddingLeft;
-                f3 = (width - flexLine2.mMainSize) / (flexLine2.mItemCount != 1 ? flexLine2.mItemCount - 1 : 1.0f);
-                f2 = width - paddingRight;
-            } else if (i5 == 4) {
-                f3 = flexLine2.mItemCount != 0 ? (width - flexLine2.mMainSize) / flexLine2.mItemCount : 0.0f;
-                float f5 = f3 / 2.0f;
-                f = paddingLeft + f5;
-                f2 = (width - paddingRight) - f5;
-            } else if (i5 == 5) {
-                f3 = flexLine2.mItemCount != 0 ? (width - flexLine2.mMainSize) / (flexLine2.mItemCount + 1) : 0.0f;
-                f = paddingLeft + f3;
-                f2 = (width - paddingRight) - f3;
-            } else {
-                throw new IllegalStateException("Invalid justifyContent is set: " + this.mJustifyContent);
-            }
-            float f6 = f - this.mAnchorInfo.mPerpendicularCoordinate;
-            float f7 = f2 - this.mAnchorInfo.mPerpendicularCoordinate;
-            float max = Math.max(f3, 0.0f);
-            itemCount = flexLine2.getItemCount();
-            int i6 = 0;
-            i = i4;
-            while (i < i4 + itemCount) {
-                float f8 = f7;
-                View flexItemAt = getFlexItemAt(i);
-                if (flexItemAt == null) {
-                    f7 = f8;
-                } else {
-                    if (layoutState.mLayoutDirection == 1) {
-                        calculateItemDecorationsForChild(flexItemAt, TEMP_RECT);
-                        addView(flexItemAt);
-                    } else {
-                        calculateItemDecorationsForChild(flexItemAt, TEMP_RECT);
-                        addView(flexItemAt, i6);
-                        i6++;
-                    }
-                    int i7 = i6;
-                    long j = this.mFlexboxHelper.mMeasureSpecCache[i];
-                    int extractLowerInt = this.mFlexboxHelper.extractLowerInt(j);
-                    int extractHigherInt = this.mFlexboxHelper.extractHigherInt(j);
-                    if (shouldMeasureChild(flexItemAt, extractLowerInt, extractHigherInt, (LayoutParams) flexItemAt.getLayoutParams())) {
-                        flexItemAt.measure(extractLowerInt, extractHigherInt);
-                    }
-                    float leftDecorationWidth = f6 + layoutParams.leftMargin + getLeftDecorationWidth(flexItemAt);
-                    float rightDecorationWidth = f8 - (layoutParams.rightMargin + getRightDecorationWidth(flexItemAt));
-                    int topDecorationHeight = i3 + getTopDecorationHeight(flexItemAt);
-                    boolean z = this.mIsRtl;
-                    FlexboxHelper flexboxHelper = this.mFlexboxHelper;
-                    if (z) {
-                        flexboxHelper.layoutSingleChildHorizontal(flexItemAt, flexLine2, Math.round(rightDecorationWidth) - flexItemAt.getMeasuredWidth(), topDecorationHeight, Math.round(rightDecorationWidth), flexItemAt.getMeasuredHeight() + topDecorationHeight);
-                    } else {
-                        flexboxHelper.layoutSingleChildHorizontal(flexItemAt, flexLine, Math.round(leftDecorationWidth), topDecorationHeight, flexItemAt.getMeasuredWidth() + Math.round(leftDecorationWidth), topDecorationHeight + flexItemAt.getMeasuredHeight());
-                    }
-                    i6 = i7;
-                    f6 = leftDecorationWidth + flexItemAt.getMeasuredWidth() + layoutParams.rightMargin + getRightDecorationWidth(flexItemAt) + max;
-                    f7 = rightDecorationWidth - (((flexItemAt.getMeasuredWidth() + layoutParams.leftMargin) + getLeftDecorationWidth(flexItemAt)) + max);
-                }
-                i++;
-                flexLine2 = flexLine;
-            }
-            LayoutState.access$1512(layoutState, this.mLayoutState.mLayoutDirection);
-            return flexLine.getCrossSize();
-        }
-        f3 = 0.0f;
-        float f62 = f - this.mAnchorInfo.mPerpendicularCoordinate;
-        float f72 = f2 - this.mAnchorInfo.mPerpendicularCoordinate;
-        float max2 = Math.max(f3, 0.0f);
-        itemCount = flexLine2.getItemCount();
-        int i62 = 0;
-        i = i4;
-        while (i < i4 + itemCount) {
-        }
-        LayoutState.access$1512(layoutState, this.mLayoutState.mLayoutDirection);
-        return flexLine.getCrossSize();
+    private int layoutFlexLineMainAxisHorizontal(com.google.android.flexbox.FlexLine r19, com.google.android.flexbox.FlexboxLayoutManager.LayoutState r20) {
+        /*
+            Method dump skipped, instructions count: 421
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.flexbox.FlexboxLayoutManager.layoutFlexLineMainAxisHorizontal(com.google.android.flexbox.FlexLine, com.google.android.flexbox.FlexboxLayoutManager$LayoutState):int");
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:40:0x00dd  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private int layoutFlexLineMainAxisVertical(FlexLine flexLine, LayoutState layoutState) {
-        float f;
-        float f2;
-        float f3;
-        int itemCount;
-        int i;
-        LayoutParams layoutParams;
-        boolean z;
-        FlexLine flexLine2 = flexLine;
-        int paddingTop = getPaddingTop();
-        int paddingBottom = getPaddingBottom();
-        int height = getHeight();
-        int i2 = layoutState.mOffset;
-        int i3 = layoutState.mOffset;
-        if (layoutState.mLayoutDirection == -1) {
-            i2 -= flexLine2.mCrossSize;
-            i3 += flexLine2.mCrossSize;
-        }
-        int i4 = i2;
-        int i5 = i3;
-        int i6 = layoutState.mPosition;
-        int i7 = this.mJustifyContent;
-        boolean z2 = true;
-        if (i7 == 0) {
-            f = paddingTop;
-            f2 = height - paddingBottom;
-        } else if (i7 == 1) {
-            float f4 = (height - flexLine2.mMainSize) + paddingBottom;
-            f2 = flexLine2.mMainSize - paddingTop;
-            f = f4;
-        } else if (i7 == 2) {
-            f = paddingTop + ((height - flexLine2.mMainSize) / 2.0f);
-            f2 = (height - paddingBottom) - ((height - flexLine2.mMainSize) / 2.0f);
-        } else {
-            if (i7 == 3) {
-                f = paddingTop;
-                f3 = (height - flexLine2.mMainSize) / (flexLine2.mItemCount != 1 ? flexLine2.mItemCount - 1 : 1.0f);
-                f2 = height - paddingBottom;
-            } else if (i7 == 4) {
-                f3 = flexLine2.mItemCount != 0 ? (height - flexLine2.mMainSize) / flexLine2.mItemCount : 0.0f;
-                float f5 = f3 / 2.0f;
-                f = paddingTop + f5;
-                f2 = (height - paddingBottom) - f5;
-            } else if (i7 == 5) {
-                f3 = flexLine2.mItemCount != 0 ? (height - flexLine2.mMainSize) / (flexLine2.mItemCount + 1) : 0.0f;
-                f = paddingTop + f3;
-                f2 = (height - paddingBottom) - f3;
-            } else {
-                throw new IllegalStateException("Invalid justifyContent is set: " + this.mJustifyContent);
-            }
-            float f6 = f - this.mAnchorInfo.mPerpendicularCoordinate;
-            float f7 = f2 - this.mAnchorInfo.mPerpendicularCoordinate;
-            float max = Math.max(f3, 0.0f);
-            itemCount = flexLine2.getItemCount();
-            int i8 = 0;
-            i = i6;
-            while (i < i6 + itemCount) {
-                float f8 = f7;
-                View flexItemAt = getFlexItemAt(i);
-                if (flexItemAt == null) {
-                    f7 = f8;
-                    z = z2;
-                } else {
-                    long j = this.mFlexboxHelper.mMeasureSpecCache[i];
-                    int extractLowerInt = this.mFlexboxHelper.extractLowerInt(j);
-                    int extractHigherInt = this.mFlexboxHelper.extractHigherInt(j);
-                    if (shouldMeasureChild(flexItemAt, extractLowerInt, extractHigherInt, (LayoutParams) flexItemAt.getLayoutParams())) {
-                        flexItemAt.measure(extractLowerInt, extractHigherInt);
-                    }
-                    float topDecorationHeight = f6 + layoutParams.topMargin + getTopDecorationHeight(flexItemAt);
-                    float bottomDecorationHeight = f8 - (layoutParams.rightMargin + getBottomDecorationHeight(flexItemAt));
-                    if (layoutState.mLayoutDirection == 1) {
-                        calculateItemDecorationsForChild(flexItemAt, TEMP_RECT);
-                        addView(flexItemAt);
-                    } else {
-                        calculateItemDecorationsForChild(flexItemAt, TEMP_RECT);
-                        addView(flexItemAt, i8);
-                        i8++;
-                    }
-                    int i9 = i8;
-                    int leftDecorationWidth = getLeftDecorationWidth(flexItemAt) + i4;
-                    int rightDecorationWidth = i5 - getRightDecorationWidth(flexItemAt);
-                    boolean z3 = this.mIsRtl;
-                    boolean z4 = this.mFromBottomToTop;
-                    if (z3) {
-                        FlexboxHelper flexboxHelper = this.mFlexboxHelper;
-                        if (z4) {
-                            z = true;
-                            flexboxHelper.layoutSingleChildVertical(flexItemAt, flexLine2, z3, rightDecorationWidth - flexItemAt.getMeasuredWidth(), Math.round(bottomDecorationHeight) - flexItemAt.getMeasuredHeight(), rightDecorationWidth, Math.round(bottomDecorationHeight));
-                        } else {
-                            z = true;
-                            flexboxHelper.layoutSingleChildVertical(flexItemAt, flexLine, z3, rightDecorationWidth - flexItemAt.getMeasuredWidth(), Math.round(topDecorationHeight), rightDecorationWidth, flexItemAt.getMeasuredHeight() + Math.round(topDecorationHeight));
-                        }
-                    } else {
-                        z = true;
-                        FlexboxHelper flexboxHelper2 = this.mFlexboxHelper;
-                        if (z4) {
-                            flexboxHelper2.layoutSingleChildVertical(flexItemAt, flexLine, z3, leftDecorationWidth, Math.round(bottomDecorationHeight) - flexItemAt.getMeasuredHeight(), leftDecorationWidth + flexItemAt.getMeasuredWidth(), Math.round(bottomDecorationHeight));
-                        } else {
-                            flexboxHelper2.layoutSingleChildVertical(flexItemAt, flexLine, z3, leftDecorationWidth, Math.round(topDecorationHeight), leftDecorationWidth + flexItemAt.getMeasuredWidth(), flexItemAt.getMeasuredHeight() + Math.round(topDecorationHeight));
-                        }
-                    }
-                    i8 = i9;
-                    f6 = topDecorationHeight + flexItemAt.getMeasuredHeight() + layoutParams.topMargin + getBottomDecorationHeight(flexItemAt) + max;
-                    f7 = bottomDecorationHeight - (((flexItemAt.getMeasuredHeight() + layoutParams.bottomMargin) + getTopDecorationHeight(flexItemAt)) + max);
-                }
-                i++;
-                flexLine2 = flexLine;
-                z2 = z;
-            }
-            LayoutState.access$1512(layoutState, this.mLayoutState.mLayoutDirection);
-            return flexLine.getCrossSize();
-        }
-        f3 = 0.0f;
-        float f62 = f - this.mAnchorInfo.mPerpendicularCoordinate;
-        float f72 = f2 - this.mAnchorInfo.mPerpendicularCoordinate;
-        float max2 = Math.max(f3, 0.0f);
-        itemCount = flexLine2.getItemCount();
-        int i82 = 0;
-        i = i6;
-        while (i < i6 + itemCount) {
-        }
-        LayoutState.access$1512(layoutState, this.mLayoutState.mLayoutDirection);
-        return flexLine.getCrossSize();
+    private int layoutFlexLineMainAxisVertical(com.google.android.flexbox.FlexLine r21, com.google.android.flexbox.FlexboxLayoutManager.LayoutState r22) {
+        /*
+            Method dump skipped, instructions count: 510
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.flexbox.FlexboxLayoutManager.layoutFlexLineMainAxisVertical(com.google.android.flexbox.FlexLine, com.google.android.flexbox.FlexboxLayoutManager$LayoutState):int");
     }
 
-    @Override // com.google.android.flexbox.FlexContainer
+    @Override
     public boolean isMainAxisDirectionHorizontal() {
         int i = this.mFlexDirection;
         return i == 0 || i == 1;
@@ -1308,7 +1091,7 @@ public class FlexboxLayoutManager extends RecyclerView.LayoutManager implements 
         }
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void scrollToPosition(int position) {
         this.mPendingScrollPosition = position;
         this.mPendingScrollPositionOffset = Integer.MIN_VALUE;
@@ -1319,7 +1102,7 @@ public class FlexboxLayoutManager extends RecyclerView.LayoutManager implements 
         requestLayout();
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void smoothScrollToPosition(RecyclerView recyclerView, RecyclerView.State state, int position) {
         LinearSmoothScroller linearSmoothScroller = new LinearSmoothScroller(recyclerView.getContext());
         linearSmoothScroller.setTargetPosition(position);
@@ -1334,13 +1117,13 @@ public class FlexboxLayoutManager extends RecyclerView.LayoutManager implements 
         this.mRecycleChildrenOnDetach = recycleChildrenOnDetach;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void onAttachedToWindow(RecyclerView recyclerView) {
         super.onAttachedToWindow(recyclerView);
         this.mParent = (View) recyclerView.getParent();
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void onDetachedFromWindow(RecyclerView view, RecyclerView.Recycler recycler) {
         super.onDetachedFromWindow(view, recycler);
         if (this.mRecycleChildrenOnDetach) {
@@ -1349,7 +1132,7 @@ public class FlexboxLayoutManager extends RecyclerView.LayoutManager implements 
         }
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public boolean canScrollHorizontally() {
         if (this.mFlexWrap == 0) {
             return isMainAxisDirectionHorizontal();
@@ -1362,7 +1145,7 @@ public class FlexboxLayoutManager extends RecyclerView.LayoutManager implements 
         return true;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public boolean canScrollVertically() {
         if (this.mFlexWrap == 0) {
             return !isMainAxisDirectionHorizontal();
@@ -1377,7 +1160,7 @@ public class FlexboxLayoutManager extends RecyclerView.LayoutManager implements 
         return true;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public int scrollHorizontallyBy(int dx, RecyclerView.Recycler recycler, RecyclerView.State state) {
         if (!isMainAxisDirectionHorizontal() || this.mFlexWrap == 0) {
             int handleScrollingMainOrientation = handleScrollingMainOrientation(dx, recycler, state);
@@ -1390,7 +1173,7 @@ public class FlexboxLayoutManager extends RecyclerView.LayoutManager implements 
         return handleScrollingSubOrientation;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public int scrollVerticallyBy(int dy, RecyclerView.Recycler recycler, RecyclerView.State state) {
         if (isMainAxisDirectionHorizontal() || (this.mFlexWrap == 0 && !isMainAxisDirectionHorizontal())) {
             int handleScrollingMainOrientation = handleScrollingMainOrientation(dy, recycler, state);
@@ -1585,12 +1368,12 @@ public class FlexboxLayoutManager extends RecyclerView.LayoutManager implements 
         return lastView;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public int computeHorizontalScrollExtent(RecyclerView.State state) {
         return computeScrollExtent(state);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public int computeVerticalScrollExtent(RecyclerView.State state) {
         return computeScrollExtent(state);
     }
@@ -1609,12 +1392,12 @@ public class FlexboxLayoutManager extends RecyclerView.LayoutManager implements 
         return Math.min(this.mOrientationHelper.getTotalSpace(), this.mOrientationHelper.getDecoratedEnd(findLastReferenceChild) - this.mOrientationHelper.getDecoratedStart(findFirstReferenceChild));
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public int computeHorizontalScrollOffset(RecyclerView.State state) {
         return computeScrollOffset(state);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public int computeVerticalScrollOffset(RecyclerView.State state) {
         return computeScrollOffset(state);
     }
@@ -1638,12 +1421,12 @@ public class FlexboxLayoutManager extends RecyclerView.LayoutManager implements 
         return 0;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public int computeHorizontalScrollRange(RecyclerView.State state) {
         return computeScrollRange(state);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public int computeVerticalScrollRange(RecyclerView.State state) {
         return computeScrollRange(state);
     }
@@ -1759,22 +1542,18 @@ public class FlexboxLayoutManager extends RecyclerView.LayoutManager implements 
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getPositionToFlexLineIndex(int position) {
+    int getPositionToFlexLineIndex(int position) {
         return this.mFlexboxHelper.mIndexToFlexLine[position];
     }
 
-    /* loaded from: classes4.dex */
     public static class LayoutParams extends RecyclerView.LayoutParams implements FlexItem {
-        public static final Parcelable.Creator<LayoutParams> CREATOR = new Parcelable.Creator<LayoutParams>() { // from class: com.google.android.flexbox.FlexboxLayoutManager.LayoutParams.1
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.Creator
+        public static final Parcelable.Creator<LayoutParams> CREATOR = new Parcelable.Creator<LayoutParams>() {
+            @Override
             public LayoutParams createFromParcel(Parcel source) {
                 return new LayoutParams(source);
             }
 
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.Creator
+            @Override
             public LayoutParams[] newArray(int size) {
                 return new LayoutParams[size];
             }
@@ -1789,142 +1568,142 @@ public class FlexboxLayoutManager extends RecyclerView.LayoutManager implements 
         private int mMinWidth;
         private boolean mWrapBefore;
 
-        @Override // android.os.Parcelable
+        @Override
         public int describeContents() {
             return 0;
         }
 
-        @Override // com.google.android.flexbox.FlexItem
+        @Override
         public int getOrder() {
             return 1;
         }
 
-        @Override // com.google.android.flexbox.FlexItem
+        @Override
         public int getWidth() {
             return this.width;
         }
 
-        @Override // com.google.android.flexbox.FlexItem
+        @Override
         public void setWidth(int width) {
             this.width = width;
         }
 
-        @Override // com.google.android.flexbox.FlexItem
+        @Override
         public int getHeight() {
             return this.height;
         }
 
-        @Override // com.google.android.flexbox.FlexItem
+        @Override
         public void setHeight(int height) {
             this.height = height;
         }
 
-        @Override // com.google.android.flexbox.FlexItem
+        @Override
         public float getFlexGrow() {
             return this.mFlexGrow;
         }
 
-        @Override // com.google.android.flexbox.FlexItem
+        @Override
         public void setFlexGrow(float flexGrow) {
             this.mFlexGrow = flexGrow;
         }
 
-        @Override // com.google.android.flexbox.FlexItem
+        @Override
         public float getFlexShrink() {
             return this.mFlexShrink;
         }
 
-        @Override // com.google.android.flexbox.FlexItem
+        @Override
         public void setFlexShrink(float flexShrink) {
             this.mFlexShrink = flexShrink;
         }
 
-        @Override // com.google.android.flexbox.FlexItem
+        @Override
         public int getAlignSelf() {
             return this.mAlignSelf;
         }
 
-        @Override // com.google.android.flexbox.FlexItem
+        @Override
         public void setAlignSelf(int alignSelf) {
             this.mAlignSelf = alignSelf;
         }
 
-        @Override // com.google.android.flexbox.FlexItem
+        @Override
         public int getMinWidth() {
             return this.mMinWidth;
         }
 
-        @Override // com.google.android.flexbox.FlexItem
+        @Override
         public void setMinWidth(int minWidth) {
             this.mMinWidth = minWidth;
         }
 
-        @Override // com.google.android.flexbox.FlexItem
+        @Override
         public int getMinHeight() {
             return this.mMinHeight;
         }
 
-        @Override // com.google.android.flexbox.FlexItem
+        @Override
         public void setMinHeight(int minHeight) {
             this.mMinHeight = minHeight;
         }
 
-        @Override // com.google.android.flexbox.FlexItem
+        @Override
         public int getMaxWidth() {
             return this.mMaxWidth;
         }
 
-        @Override // com.google.android.flexbox.FlexItem
+        @Override
         public void setMaxWidth(int maxWidth) {
             this.mMaxWidth = maxWidth;
         }
 
-        @Override // com.google.android.flexbox.FlexItem
+        @Override
         public int getMaxHeight() {
             return this.mMaxHeight;
         }
 
-        @Override // com.google.android.flexbox.FlexItem
+        @Override
         public void setMaxHeight(int maxHeight) {
             this.mMaxHeight = maxHeight;
         }
 
-        @Override // com.google.android.flexbox.FlexItem
+        @Override
         public boolean isWrapBefore() {
             return this.mWrapBefore;
         }
 
-        @Override // com.google.android.flexbox.FlexItem
+        @Override
         public void setWrapBefore(boolean wrapBefore) {
             this.mWrapBefore = wrapBefore;
         }
 
-        @Override // com.google.android.flexbox.FlexItem
+        @Override
         public float getFlexBasisPercent() {
             return this.mFlexBasisPercent;
         }
 
-        @Override // com.google.android.flexbox.FlexItem
+        @Override
         public void setFlexBasisPercent(float flexBasisPercent) {
             this.mFlexBasisPercent = flexBasisPercent;
         }
 
-        @Override // com.google.android.flexbox.FlexItem
+        @Override
         public int getMarginLeft() {
             return this.leftMargin;
         }
 
-        @Override // com.google.android.flexbox.FlexItem
+        @Override
         public int getMarginTop() {
             return this.topMargin;
         }
 
-        @Override // com.google.android.flexbox.FlexItem
+        @Override
         public int getMarginRight() {
             return this.rightMargin;
         }
 
-        @Override // com.google.android.flexbox.FlexItem
+        @Override
         public int getMarginBottom() {
             return this.bottomMargin;
         }
@@ -1998,12 +1777,12 @@ public class FlexboxLayoutManager extends RecyclerView.LayoutManager implements 
             this.mWrapBefore = source.mWrapBefore;
         }
 
-        @Override // com.google.android.flexbox.FlexItem
+        @Override
         public void setOrder(int order) {
             throw new UnsupportedOperationException("Setting the order in the FlexboxLayoutManager is not supported. Use FlexboxLayout if you need to reorder using the attribute.");
         }
 
-        @Override // android.os.Parcelable
+        @Override
         public void writeToParcel(Parcel dest, int flags) {
             dest.writeFloat(this.mFlexGrow);
             dest.writeFloat(this.mFlexShrink);
@@ -2048,10 +1827,8 @@ public class FlexboxLayoutManager extends RecyclerView.LayoutManager implements 
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public class AnchorInfo {
-        static final /* synthetic */ boolean $assertionsDisabled = false;
+    private class AnchorInfo {
+        static final boolean $assertionsDisabled = false;
         private boolean mAssignedFromSavedState;
         private int mCoordinate;
         private int mFlexLinePosition;
@@ -2064,13 +1841,12 @@ public class FlexboxLayoutManager extends RecyclerView.LayoutManager implements 
             this.mPerpendicularCoordinate = 0;
         }
 
-        static /* synthetic */ int access$2412(AnchorInfo anchorInfo, int i) {
+        static int access$2412(AnchorInfo anchorInfo, int i) {
             int i2 = anchorInfo.mPerpendicularCoordinate + i;
             anchorInfo.mPerpendicularCoordinate = i2;
             return i2;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void reset() {
             this.mPosition = -1;
             this.mFlexLinePosition = -1;
@@ -2099,7 +1875,6 @@ public class FlexboxLayoutManager extends RecyclerView.LayoutManager implements 
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void assignCoordinateFromPadding() {
             if (!FlexboxLayoutManager.this.isMainAxisDirectionHorizontal() && FlexboxLayoutManager.this.mIsRtl) {
                 boolean z = this.mLayoutFromEnd;
@@ -2112,7 +1887,6 @@ public class FlexboxLayoutManager extends RecyclerView.LayoutManager implements 
             this.mCoordinate = z2 ? flexboxLayoutManager2.mOrientationHelper.getEndAfterPadding() : flexboxLayoutManager2.mOrientationHelper.getStartAfterPadding();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void assignFromView(View anchor) {
             int i = FlexboxLayoutManager.this.mFlexWrap;
             FlexboxLayoutManager flexboxLayoutManager = FlexboxLayoutManager.this;
@@ -2147,9 +1921,7 @@ public class FlexboxLayoutManager extends RecyclerView.LayoutManager implements 
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class LayoutState {
+    private static class LayoutState {
         private static final int ITEM_DIRECTION_TAIL = 1;
         private static final int LAYOUT_END = 1;
         private static final int LAYOUT_START = -1;
@@ -2170,61 +1942,60 @@ public class FlexboxLayoutManager extends RecyclerView.LayoutManager implements 
             this.mLayoutDirection = 1;
         }
 
-        static /* synthetic */ int access$1012(LayoutState layoutState, int i) {
+        static int access$1012(LayoutState layoutState, int i) {
             int i2 = layoutState.mOffset + i;
             layoutState.mOffset = i2;
             return i2;
         }
 
-        static /* synthetic */ int access$1020(LayoutState layoutState, int i) {
+        static int access$1020(LayoutState layoutState, int i) {
             int i2 = layoutState.mOffset - i;
             layoutState.mOffset = i2;
             return i2;
         }
 
-        static /* synthetic */ int access$1220(LayoutState layoutState, int i) {
+        static int access$1220(LayoutState layoutState, int i) {
             int i2 = layoutState.mAvailable - i;
             layoutState.mAvailable = i2;
             return i2;
         }
 
-        static /* synthetic */ int access$1508(LayoutState layoutState) {
+        static int access$1508(LayoutState layoutState) {
             int i = layoutState.mFlexLinePosition;
             layoutState.mFlexLinePosition = i + 1;
             return i;
         }
 
-        static /* synthetic */ int access$1510(LayoutState layoutState) {
+        static int access$1510(LayoutState layoutState) {
             int i = layoutState.mFlexLinePosition;
             layoutState.mFlexLinePosition = i - 1;
             return i;
         }
 
-        static /* synthetic */ int access$1512(LayoutState layoutState, int i) {
+        static int access$1512(LayoutState layoutState, int i) {
             int i2 = layoutState.mFlexLinePosition + i;
             layoutState.mFlexLinePosition = i2;
             return i2;
         }
 
-        static /* synthetic */ int access$2012(LayoutState layoutState, int i) {
+        static int access$2012(LayoutState layoutState, int i) {
             int i2 = layoutState.mScrollingOffset + i;
             layoutState.mScrollingOffset = i2;
             return i2;
         }
 
-        static /* synthetic */ int access$2212(LayoutState layoutState, int i) {
+        static int access$2212(LayoutState layoutState, int i) {
             int i2 = layoutState.mPosition + i;
             layoutState.mPosition = i2;
             return i2;
         }
 
-        static /* synthetic */ int access$2220(LayoutState layoutState, int i) {
+        static int access$2220(LayoutState layoutState, int i) {
             int i2 = layoutState.mPosition - i;
             layoutState.mPosition = i2;
             return i2;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public boolean hasMore(RecyclerView.State state, List<FlexLine> flexLines) {
             int i;
             int i2 = this.mPosition;
@@ -2236,18 +2007,14 @@ public class FlexboxLayoutManager extends RecyclerView.LayoutManager implements 
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class SavedState implements Parcelable {
-        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.Creator<SavedState>() { // from class: com.google.android.flexbox.FlexboxLayoutManager.SavedState.1
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.Creator
+    private static class SavedState implements Parcelable {
+        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.Creator<SavedState>() {
+            @Override
             public SavedState createFromParcel(Parcel source) {
                 return new SavedState(source);
             }
 
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.Creator
+            @Override
             public SavedState[] newArray(int size) {
                 return new SavedState[size];
             }
@@ -2255,12 +2022,12 @@ public class FlexboxLayoutManager extends RecyclerView.LayoutManager implements 
         private int mAnchorOffset;
         private int mAnchorPosition;
 
-        @Override // android.os.Parcelable
+        @Override
         public int describeContents() {
             return 0;
         }
 
-        @Override // android.os.Parcelable
+        @Override
         public void writeToParcel(Parcel dest, int flags) {
             dest.writeInt(this.mAnchorPosition);
             dest.writeInt(this.mAnchorOffset);
@@ -2279,12 +2046,10 @@ public class FlexboxLayoutManager extends RecyclerView.LayoutManager implements 
             this.mAnchorOffset = savedState.mAnchorOffset;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void invalidateAnchor() {
             this.mAnchorPosition = -1;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public boolean hasValidAnchor(int itemCount) {
             int i = this.mAnchorPosition;
             return i >= 0 && i < itemCount;

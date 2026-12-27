@@ -21,7 +21,6 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 import org.xmlpull.v1.XmlPullParserException;
-/* loaded from: classes2.dex */
 public class FileProvider extends ContentProvider {
     private static final String ATTR_NAME = "name";
     private static final String ATTR_PATH = "path";
@@ -42,15 +41,13 @@ public class FileProvider extends ContentProvider {
     private static final File DEVICE_ROOT = new File("/");
     private static final HashMap<String, PathStrategy> sCache = new HashMap<>();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public interface PathStrategy {
+    interface PathStrategy {
         File getFileForUri(Uri uri);
 
         Uri getUriForFile(File file);
     }
 
-    @Override // android.content.ContentProvider
+    @Override
     public boolean onCreate() {
         return true;
     }
@@ -192,12 +189,11 @@ public class FileProvider extends ContentProvider {
         return objArr2;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static String removeTrailingSlash(String str) {
         return (str.length() <= 0 || str.charAt(str.length() + (-1)) != '/') ? str : str.substring(0, str.length() - 1);
     }
 
-    @Override // android.content.ContentProvider
+    @Override
     public void attachInfo(Context context, ProviderInfo providerInfo) {
         super.attachInfo(context, providerInfo);
         if (providerInfo.exported) {
@@ -219,7 +215,7 @@ public class FileProvider extends ContentProvider {
         }
     }
 
-    @Override // android.content.ContentProvider
+    @Override
     public Cursor query(Uri uri, String[] strArr, String str, String[] strArr2, String str2) {
         int i;
         File fileForUri = getLocalPathStrategy().getFileForUri(uri);
@@ -249,7 +245,7 @@ public class FileProvider extends ContentProvider {
         return matrixCursor;
     }
 
-    @Override // android.content.ContentProvider
+    @Override
     public String getType(Uri uri) {
         File fileForUri = getLocalPathStrategy().getFileForUri(uri);
         int lastIndexOf = fileForUri.getName().lastIndexOf(46);
@@ -264,22 +260,22 @@ public class FileProvider extends ContentProvider {
         return "application/octet-stream";
     }
 
-    @Override // android.content.ContentProvider
+    @Override
     public Uri insert(Uri uri, ContentValues contentValues) {
         throw new UnsupportedOperationException("No external inserts");
     }
 
-    @Override // android.content.ContentProvider
+    @Override
     public int update(Uri uri, ContentValues contentValues, String str, String[] strArr) {
         throw new UnsupportedOperationException("No external updates");
     }
 
-    @Override // android.content.ContentProvider
+    @Override
     public int delete(Uri uri, String str, String[] strArr) {
         return getLocalPathStrategy().getFileForUri(uri).delete() ? 1 : 0;
     }
 
-    @Override // android.content.ContentProvider
+    @Override
     public ParcelFileDescriptor openFile(Uri uri, String str) throws FileNotFoundException {
         return ParcelFileDescriptor.open(getLocalPathStrategy().getFileForUri(uri), modeToMode(str));
     }
@@ -296,9 +292,7 @@ public class FileProvider extends ContentProvider {
         return pathStrategy;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class SimplePathStrategy implements PathStrategy {
+    static class SimplePathStrategy implements PathStrategy {
         private final String mAuthority;
         private final HashMap<String, File> mRoots = new HashMap<>();
 
@@ -317,7 +311,7 @@ public class FileProvider extends ContentProvider {
             }
         }
 
-        @Override // androidx.core.content.FileProvider.PathStrategy
+        @Override
         public Uri getUriForFile(File file) {
             String substring;
             try {
@@ -344,7 +338,7 @@ public class FileProvider extends ContentProvider {
             }
         }
 
-        @Override // androidx.core.content.FileProvider.PathStrategy
+        @Override
         public File getFileForUri(Uri uri) {
             String encodedPath = uri.getEncodedPath();
             int indexOf = encodedPath.indexOf(47, 1);

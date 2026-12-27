@@ -17,7 +17,6 @@ import com.google.firebase.inject.Provider;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
-/* loaded from: classes4.dex */
 public class AnalyticsDeferredProxy {
     private final Deferred<AnalyticsConnector> analyticsConnectorDeferred;
     private volatile AnalyticsEventLogger analyticsEventLogger;
@@ -37,17 +36,15 @@ public class AnalyticsDeferredProxy {
     }
 
     public BreadcrumbSource getDeferredBreadcrumbSource() {
-        return new BreadcrumbSource() { // from class: com.google.firebase.crashlytics.AnalyticsDeferredProxy$$ExternalSyntheticLambda0
-            @Override // com.google.firebase.crashlytics.internal.breadcrumbs.BreadcrumbSource
+        return new BreadcrumbSource() {
+            @Override
             public final void registerBreadcrumbHandler(BreadcrumbHandler breadcrumbHandler) {
-                AnalyticsDeferredProxy.this.m9749x77abb2bd(breadcrumbHandler);
+                AnalyticsDeferredProxy.this.m9750x77abb2bd(breadcrumbHandler);
             }
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$getDeferredBreadcrumbSource$0$com-google-firebase-crashlytics-AnalyticsDeferredProxy  reason: not valid java name */
-    public /* synthetic */ void m9749x77abb2bd(BreadcrumbHandler breadcrumbHandler) {
+    void m9750x77abb2bd(BreadcrumbHandler breadcrumbHandler) {
         synchronized (this) {
             if (this.breadcrumbSource instanceof DisabledBreadcrumbSource) {
                 this.breadcrumbHandlerList.add(breadcrumbHandler);
@@ -57,32 +54,28 @@ public class AnalyticsDeferredProxy {
     }
 
     public AnalyticsEventLogger getAnalyticsEventLogger() {
-        return new AnalyticsEventLogger() { // from class: com.google.firebase.crashlytics.AnalyticsDeferredProxy$$ExternalSyntheticLambda1
-            @Override // com.google.firebase.crashlytics.internal.analytics.AnalyticsEventLogger
+        return new AnalyticsEventLogger() {
+            @Override
             public final void logEvent(String str, Bundle bundle) {
-                AnalyticsDeferredProxy.this.m9748xdd1a3d95(str, bundle);
+                AnalyticsDeferredProxy.this.m9749xdd1a3d95(str, bundle);
             }
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$getAnalyticsEventLogger$1$com-google-firebase-crashlytics-AnalyticsDeferredProxy  reason: not valid java name */
-    public /* synthetic */ void m9748xdd1a3d95(String str, Bundle bundle) {
+    void m9749xdd1a3d95(String str, Bundle bundle) {
         this.analyticsEventLogger.logEvent(str, bundle);
     }
 
     private void init() {
-        this.analyticsConnectorDeferred.whenAvailable(new Deferred.DeferredHandler() { // from class: com.google.firebase.crashlytics.AnalyticsDeferredProxy$$ExternalSyntheticLambda2
-            @Override // com.google.firebase.inject.Deferred.DeferredHandler
+        this.analyticsConnectorDeferred.whenAvailable(new Deferred.DeferredHandler() {
+            @Override
             public final void handle(Provider provider) {
-                AnalyticsDeferredProxy.this.m9750xec284ea4(provider);
+                AnalyticsDeferredProxy.this.m9751xec284ea4(provider);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$init$2$com-google-firebase-crashlytics-AnalyticsDeferredProxy  reason: not valid java name */
-    public /* synthetic */ void m9750xec284ea4(Provider provider) {
+    void m9751xec284ea4(Provider provider) {
         Logger.getLogger().d("AnalyticsConnector now available.");
         AnalyticsConnector analyticsConnector = (AnalyticsConnector) provider.get();
         CrashlyticsOriginAnalyticsEventLogger crashlyticsOriginAnalyticsEventLogger = new CrashlyticsOriginAnalyticsEventLogger(analyticsConnector);

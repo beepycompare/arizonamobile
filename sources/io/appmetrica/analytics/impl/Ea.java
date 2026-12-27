@@ -1,11 +1,10 @@
 package io.appmetrica.analytics.impl;
 
 import io.appmetrica.analytics.coreutils.internal.time.SystemTimeProvider;
-/* loaded from: classes5.dex */
-public final class Ea extends AbstractC0254g {
+public final class Ea extends AbstractC0255g {
     public static final String g = "foreground";
 
-    public Ea(C0441n5 c0441n5, C0638ul c0638ul, C0768zl c0768zl, C0534qk c0534qk, SystemTimeProvider systemTimeProvider) {
-        super(c0441n5, c0638ul, c0768zl, C0586sl.a(Al.FOREGROUND).a(), c0534qk, systemTimeProvider);
+    public Ea(C0442n5 c0442n5, C0639ul c0639ul, C0769zl c0769zl, C0535qk c0535qk, SystemTimeProvider systemTimeProvider) {
+        super(c0442n5, c0639ul, c0769zl, C0587sl.a(Al.FOREGROUND).a(), c0535qk, systemTimeProvider);
     }
 }

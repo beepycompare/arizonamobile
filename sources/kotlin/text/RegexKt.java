@@ -11,30 +11,27 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.ranges.IntRange;
 import kotlin.ranges.RangesKt;
-/* compiled from: Regex.kt */
 @Metadata(d1 = {"\u0000>\n\u0000\n\u0002\u0010\b\n\u0002\u0010\u001c\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\"\n\u0000\n\u0002\u0010\u0010\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\r\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\u001a\u0014\u0010\u0000\u001a\u00020\u0001*\b\u0012\u0004\u0012\u00020\u00030\u0002H\u0082\u0080\u0004\u001a.\u0010\u0004\u001a\b\u0012\u0004\u0012\u0002H\u00060\u0005\"\u0014\b\u0000\u0010\u0006\u0018\u0001*\u00020\u0003*\b\u0012\u0004\u0012\u0002H\u00060\u00072\u0006\u0010\b\u001a\u00020\u0001H\u0082\u0088\u0004\u001a \u0010\t\u001a\u0004\u0018\u00010\n*\u00020\u000b2\u0006\u0010\f\u001a\u00020\u00012\u0006\u0010\r\u001a\u00020\u000eH\u0082\u0080\u0004\u001a\u0018\u0010\u000f\u001a\u0004\u0018\u00010\n*\u00020\u000b2\u0006\u0010\r\u001a\u00020\u000eH\u0082\u0080\u0004\u001a\u000e\u0010\u0010\u001a\u00020\u0011*\u00020\u0012H\u0082\u0080\u0004\u001a\u0016\u0010\u0010\u001a\u00020\u0011*\u00020\u00122\u0006\u0010\u0013\u001a\u00020\u0001H\u0082\u0080\u0004¨\u0006\u0014"}, d2 = {"toInt", "", "", "Lkotlin/text/FlagEnum;", "fromInt", "", ExifInterface.GPS_DIRECTION_TRUE, "", "value", "findNext", "Lkotlin/text/MatchResult;", "Ljava/util/regex/Matcher;", "from", "input", "", "matchEntire", "range", "Lkotlin/ranges/IntRange;", "Ljava/util/regex/MatchResult;", "groupIndex", "kotlin-stdlib"}, k = 2, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class RegexKt {
-    public static final /* synthetic */ MatchResult access$findNext(Matcher matcher, int i, CharSequence charSequence) {
+    public static final MatchResult access$findNext(Matcher matcher, int i, CharSequence charSequence) {
         return findNext(matcher, i, charSequence);
     }
 
-    public static final /* synthetic */ MatchResult access$matchEntire(Matcher matcher, CharSequence charSequence) {
+    public static final MatchResult access$matchEntire(Matcher matcher, CharSequence charSequence) {
         return matchEntire(matcher, charSequence);
     }
 
-    public static final /* synthetic */ int access$toInt(Iterable iterable) {
+    public static final int access$toInt(Iterable iterable) {
         return toInt(iterable);
     }
 
-    private static final /* synthetic */ <T extends Enum<T> & FlagEnum> Set<T> fromInt(final int i) {
+    private static final <T extends Enum<T> & FlagEnum> Set<T> fromInt(final int i) {
         Intrinsics.reifiedOperationMarker(4, ExifInterface.GPS_DIRECTION_TRUE);
         EnumSet allOf = EnumSet.allOf(Enum.class);
         Intrinsics.checkNotNull(allOf);
         Intrinsics.needClassReification();
-        CollectionsKt.retainAll(allOf, new Function1<T, Boolean>() { // from class: kotlin.text.RegexKt$fromInt$1$1
-            /* JADX WARN: Incorrect types in method signature: (TT;)Ljava/lang/Boolean; */
-            @Override // kotlin.jvm.functions.Function1
+        CollectionsKt.retainAll(allOf, new Function1<T, Boolean>() {
+            @Override
             public final Boolean invoke(Enum r2) {
                 FlagEnum flagEnum = (FlagEnum) r2;
                 return Boolean.valueOf((i & flagEnum.getMask()) == flagEnum.getValue());

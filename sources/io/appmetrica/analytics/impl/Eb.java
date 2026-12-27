@@ -2,25 +2,22 @@ package io.appmetrica.analytics.impl;
 
 import android.os.HandlerThread;
 import io.appmetrica.analytics.coreapi.internal.executors.IInterruptionSafeThread;
-/* loaded from: classes5.dex */
 public final class Eb extends HandlerThread implements IInterruptionSafeThread {
-
-    /* renamed from: a  reason: collision with root package name */
-    public volatile boolean f531a;
+    public volatile boolean f530a;
 
     public Eb(String str) {
         super(str);
-        this.f531a = true;
+        this.f530a = true;
     }
 
-    @Override // io.appmetrica.analytics.coreapi.internal.executors.IInterruptionSafeThread
+    @Override
     public final synchronized boolean isRunning() {
-        return this.f531a;
+        return this.f530a;
     }
 
-    @Override // io.appmetrica.analytics.coreapi.internal.executors.IInterruptionSafeThread
+    @Override
     public final synchronized void stopRunning() {
-        this.f531a = false;
+        this.f530a = false;
         interrupt();
     }
 }

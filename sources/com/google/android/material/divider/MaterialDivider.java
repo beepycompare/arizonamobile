@@ -2,17 +2,12 @@ package com.google.android.material.divider;
 
 import android.content.Context;
 import android.content.res.ColorStateList;
-import android.content.res.TypedArray;
 import android.graphics.Canvas;
 import android.util.AttributeSet;
 import android.view.View;
 import androidx.core.content.ContextCompat;
 import com.google.android.material.R;
-import com.google.android.material.internal.ThemeEnforcement;
-import com.google.android.material.resources.MaterialResources;
 import com.google.android.material.shape.MaterialShapeDrawable;
-import com.google.android.material.theme.overlay.MaterialThemeOverlay;
-/* loaded from: classes4.dex */
 public class MaterialDivider extends View {
     private static final int DEF_STYLE_RES = R.style.Widget_MaterialComponents_MaterialDivider;
     private int color;
@@ -29,24 +24,49 @@ public class MaterialDivider extends View {
         this(context, attributeSet, R.attr.materialDividerStyle);
     }
 
-    /* JADX WARN: Illegal instructions before constructor call */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public MaterialDivider(Context context, AttributeSet attributeSet, int i) {
-        super(MaterialThemeOverlay.wrap(context, attributeSet, i, r4), attributeSet, i);
-        int i2 = DEF_STYLE_RES;
-        Context context2 = getContext();
-        this.dividerDrawable = new MaterialShapeDrawable();
-        TypedArray obtainStyledAttributes = ThemeEnforcement.obtainStyledAttributes(context2, attributeSet, R.styleable.MaterialDivider, i, i2, new int[0]);
-        this.thickness = obtainStyledAttributes.getDimensionPixelSize(R.styleable.MaterialDivider_dividerThickness, getResources().getDimensionPixelSize(R.dimen.material_divider_thickness));
-        this.insetStart = obtainStyledAttributes.getDimensionPixelOffset(R.styleable.MaterialDivider_dividerInsetStart, 0);
-        this.insetEnd = obtainStyledAttributes.getDimensionPixelOffset(R.styleable.MaterialDivider_dividerInsetEnd, 0);
-        setDividerColor(MaterialResources.getColorStateList(context2, obtainStyledAttributes, R.styleable.MaterialDivider_dividerColor).getDefaultColor());
-        obtainStyledAttributes.recycle();
+    public MaterialDivider(android.content.Context r7, android.util.AttributeSet r8, int r9) {
+        /*
+            r6 = this;
+            int r4 = com.google.android.material.divider.MaterialDivider.DEF_STYLE_RES
+            android.content.Context r7 = com.google.android.material.theme.overlay.MaterialThemeOverlay.wrap(r7, r8, r9, r4)
+            r6.<init>(r7, r8, r9)
+            android.content.Context r0 = r6.getContext()
+            com.google.android.material.shape.MaterialShapeDrawable r7 = new com.google.android.material.shape.MaterialShapeDrawable
+            r7.<init>()
+            r6.dividerDrawable = r7
+            int[] r2 = com.google.android.material.R.styleable.MaterialDivider
+            r7 = 0
+            int[] r5 = new int[r7]
+            r1 = r8
+            r3 = r9
+            android.content.res.TypedArray r8 = com.google.android.material.internal.ThemeEnforcement.obtainStyledAttributes(r0, r1, r2, r3, r4, r5)
+            int r9 = com.google.android.material.R.styleable.MaterialDivider_dividerThickness
+            android.content.res.Resources r1 = r6.getResources()
+            int r2 = com.google.android.material.R.dimen.material_divider_thickness
+            int r1 = r1.getDimensionPixelSize(r2)
+            int r9 = r8.getDimensionPixelSize(r9, r1)
+            r6.thickness = r9
+            int r9 = com.google.android.material.R.styleable.MaterialDivider_dividerInsetStart
+            int r9 = r8.getDimensionPixelOffset(r9, r7)
+            r6.insetStart = r9
+            int r9 = com.google.android.material.R.styleable.MaterialDivider_dividerInsetEnd
+            int r7 = r8.getDimensionPixelOffset(r9, r7)
+            r6.insetEnd = r7
+            int r7 = com.google.android.material.R.styleable.MaterialDivider_dividerColor
+            android.content.res.ColorStateList r7 = com.google.android.material.resources.MaterialResources.getColorStateList(r0, r8, r7)
+            int r7 = r7.getDefaultColor()
+            r6.setDividerColor(r7)
+            r8.recycle()
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.material.divider.MaterialDivider.<init>(android.content.Context, android.util.AttributeSet, int):void");
     }
 
-    @Override // android.view.View
+    @Override
     protected void onMeasure(int i, int i2) {
         super.onMeasure(i, i2);
         int mode = View.MeasureSpec.getMode(i2);
@@ -60,7 +80,7 @@ public class MaterialDivider extends View {
         }
     }
 
-    @Override // android.view.View
+    @Override
     protected void onDraw(Canvas canvas) {
         int width;
         int i;

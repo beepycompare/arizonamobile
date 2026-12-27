@@ -2,8 +2,6 @@ package com.google.android.gms.internal.measurement;
 
 import androidx.savedstate.serialization.ClassDiscriminatorModeKt;
 import java.util.List;
-/* compiled from: com.google.android.gms:play-services-measurement@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzv extends zzai {
     private final zzz zza;
 
@@ -12,7 +10,7 @@ public final class zzv extends zzai {
         this.zza = zzzVar;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzai
+    @Override
     public final zzao zza(zzg zzgVar, List list) {
         zzh.zza(this.zzd, 3, list);
         String zzc = zzgVar.zza((zzao) list.get(0)).zzc();

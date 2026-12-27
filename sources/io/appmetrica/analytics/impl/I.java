@@ -2,20 +2,17 @@ package io.appmetrica.analytics.impl;
 
 import android.content.Context;
 import io.appmetrica.analytics.coreapi.internal.backport.Provider;
-/* loaded from: classes5.dex */
 public final class I implements Provider {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final /* synthetic */ Context f589a;
-    public final /* synthetic */ K b;
+    public final Context f588a;
+    public final K b;
 
     public I(K k, Context context) {
         this.b = k;
-        this.f589a = context;
+        this.f588a = context;
     }
 
-    @Override // io.appmetrica.analytics.coreapi.internal.backport.Provider
+    @Override
     public final Object get() {
-        return this.b.f626a.a(this.f589a);
+        return this.b.f625a.a(this.f588a);
     }
 }

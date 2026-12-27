@@ -3,11 +3,8 @@ package io.appmetrica.analytics.impl;
 import io.appmetrica.analytics.networktasks.internal.RetryPolicyConfig;
 import java.util.List;
 import java.util.Map;
-/* loaded from: classes5.dex */
 public final class Fm {
-
-    /* renamed from: a  reason: collision with root package name */
-    public int f556a;
+    public int f555a;
     public List c;
     public List e;
     public String g;
@@ -18,11 +15,11 @@ public final class Fm {
     public String m;
     public List n;
     public Map o;
-    public C0329in p;
+    public C0330in p;
     public RetryPolicyConfig q;
-    public C0594t3 r;
-    public C0749z2 s;
-    public C0226en t;
+    public C0595t3 r;
+    public C0750z2 s;
+    public C0227en t;
     public Map u;
     public W9 v;
     public C4 b = new A4().a();

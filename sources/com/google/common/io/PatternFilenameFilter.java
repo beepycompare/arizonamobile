@@ -5,7 +5,6 @@ import java.io.File;
 import java.io.FilenameFilter;
 import java.util.regex.Pattern;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes5.dex */
 public final class PatternFilenameFilter implements FilenameFilter {
     private final Pattern pattern;
 
@@ -17,7 +16,7 @@ public final class PatternFilenameFilter implements FilenameFilter {
         this.pattern = (Pattern) Preconditions.checkNotNull(pattern);
     }
 
-    @Override // java.io.FilenameFilter
+    @Override
     public boolean accept(File dir, String fileName) {
         return this.pattern.matcher(fileName).matches();
     }

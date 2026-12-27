@@ -40,7 +40,6 @@ import androidx.appcompat.content.res.AppCompatResources;
 import androidx.appcompat.widget.AppCompatDrawableManager;
 import androidx.appcompat.widget.AppCompatTextView;
 import androidx.appcompat.widget.DrawableUtils;
-import androidx.appcompat.widget.TintTypedArray;
 import androidx.core.content.ContextCompat;
 import androidx.core.graphics.drawable.DrawableCompat;
 import androidx.core.text.BidiFormatter;
@@ -60,18 +59,15 @@ import com.google.android.material.internal.CollapsingTextHelper;
 import com.google.android.material.internal.DescendantOffsetUtils;
 import com.google.android.material.internal.StaticLayoutBuilderCompat;
 import com.google.android.material.internal.StaticLayoutBuilderConfigurer;
-import com.google.android.material.internal.ThemeEnforcement;
 import com.google.android.material.internal.ViewUtils;
 import com.google.android.material.motion.MotionUtils;
 import com.google.android.material.resources.MaterialResources;
 import com.google.android.material.shape.MaterialShapeDrawable;
 import com.google.android.material.shape.ShapeAppearanceModel;
-import com.google.android.material.theme.overlay.MaterialThemeOverlay;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.util.Iterator;
 import java.util.LinkedHashSet;
-/* loaded from: classes4.dex */
 public class TextInputLayout extends LinearLayout implements ViewTreeObserver.OnGlobalLayoutListener {
     public static final int BOX_BACKGROUND_FILLED = 1;
     public static final int BOX_BACKGROUND_NONE = 0;
@@ -170,32 +166,26 @@ public class TextInputLayout extends LinearLayout implements ViewTreeObserver.On
     private Typeface typeface;
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes4.dex */
     public @interface BoxBackgroundMode {
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes4.dex */
     public @interface EndIconMode {
     }
 
-    /* loaded from: classes4.dex */
     public interface LengthCounter {
         int countLength(Editable editable);
     }
 
-    /* loaded from: classes4.dex */
     public interface OnEditTextAttachedListener {
         void onEditTextAttached(TextInputLayout textInputLayout);
     }
 
-    /* loaded from: classes4.dex */
     public interface OnEndIconChangedListener {
         void onEndIconChanged(TextInputLayout textInputLayout, int i);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ int lambda$new$0(Editable editable) {
+    static int lambda$new$0(Editable editable) {
         if (editable != null) {
             return editable.length();
         }
@@ -210,208 +200,39 @@ public class TextInputLayout extends LinearLayout implements ViewTreeObserver.On
         this(context, attributeSet, R.attr.textInputStyle);
     }
 
-    /* JADX WARN: Illegal instructions before constructor call */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public TextInputLayout(Context context, AttributeSet attributeSet, int i) {
-        super(MaterialThemeOverlay.wrap(context, attributeSet, i, r5), attributeSet, i);
-        int i2 = DEF_STYLE_RES;
-        this.minEms = -1;
-        this.maxEms = -1;
-        this.minWidth = -1;
-        this.maxWidth = -1;
-        this.indicatorViewController = new IndicatorViewController(this);
-        this.lengthCounter = new LengthCounter() { // from class: com.google.android.material.textfield.TextInputLayout$$ExternalSyntheticLambda1
-            @Override // com.google.android.material.textfield.TextInputLayout.LengthCounter
-            public final int countLength(Editable editable) {
-                return TextInputLayout.lambda$new$0(editable);
-            }
-        };
-        this.tmpRect = new Rect();
-        this.tmpBoundsRect = new Rect();
-        this.tmpRectF = new RectF();
-        this.editTextAttachedListeners = new LinkedHashSet<>();
-        CollapsingTextHelper collapsingTextHelper = new CollapsingTextHelper(this);
-        this.collapsingTextHelper = collapsingTextHelper;
-        this.globalLayoutListenerAdded = false;
-        Context context2 = getContext();
-        setOrientation(1);
-        setWillNotDraw(false);
-        setAddStatesFromChildren(true);
-        FrameLayout frameLayout = new FrameLayout(context2);
-        this.inputFrame = frameLayout;
-        frameLayout.setAddStatesFromChildren(true);
-        collapsingTextHelper.setTextSizeInterpolator(AnimationUtils.LINEAR_INTERPOLATOR);
-        collapsingTextHelper.setPositionInterpolator(AnimationUtils.LINEAR_INTERPOLATOR);
-        collapsingTextHelper.setCollapsedTextGravity(8388659);
-        TintTypedArray obtainTintedStyledAttributes = ThemeEnforcement.obtainTintedStyledAttributes(context2, attributeSet, R.styleable.TextInputLayout, i, i2, R.styleable.TextInputLayout_counterTextAppearance, R.styleable.TextInputLayout_counterOverflowTextAppearance, R.styleable.TextInputLayout_errorTextAppearance, R.styleable.TextInputLayout_helperTextTextAppearance, R.styleable.TextInputLayout_hintTextAppearance);
-        StartCompoundLayout startCompoundLayout = new StartCompoundLayout(this, obtainTintedStyledAttributes);
-        this.startLayout = startCompoundLayout;
-        this.hintEnabled = obtainTintedStyledAttributes.getBoolean(R.styleable.TextInputLayout_hintEnabled, true);
-        setHint(obtainTintedStyledAttributes.getText(R.styleable.TextInputLayout_android_hint));
-        this.hintAnimationEnabled = obtainTintedStyledAttributes.getBoolean(R.styleable.TextInputLayout_hintAnimationEnabled, true);
-        this.expandedHintEnabled = obtainTintedStyledAttributes.getBoolean(R.styleable.TextInputLayout_expandedHintEnabled, true);
-        if (obtainTintedStyledAttributes.hasValue(R.styleable.TextInputLayout_android_minEms)) {
-            setMinEms(obtainTintedStyledAttributes.getInt(R.styleable.TextInputLayout_android_minEms, -1));
-        } else if (obtainTintedStyledAttributes.hasValue(R.styleable.TextInputLayout_android_minWidth)) {
-            setMinWidth(obtainTintedStyledAttributes.getDimensionPixelSize(R.styleable.TextInputLayout_android_minWidth, -1));
-        }
-        if (obtainTintedStyledAttributes.hasValue(R.styleable.TextInputLayout_android_maxEms)) {
-            setMaxEms(obtainTintedStyledAttributes.getInt(R.styleable.TextInputLayout_android_maxEms, -1));
-        } else if (obtainTintedStyledAttributes.hasValue(R.styleable.TextInputLayout_android_maxWidth)) {
-            setMaxWidth(obtainTintedStyledAttributes.getDimensionPixelSize(R.styleable.TextInputLayout_android_maxWidth, -1));
-        }
-        this.shapeAppearanceModel = ShapeAppearanceModel.builder(context2, attributeSet, i, i2).build();
-        this.boxLabelCutoutPaddingPx = context2.getResources().getDimensionPixelOffset(R.dimen.mtrl_textinput_box_label_cutout_padding);
-        this.boxCollapsedPaddingTopPx = obtainTintedStyledAttributes.getDimensionPixelOffset(R.styleable.TextInputLayout_boxCollapsedPaddingTop, 0);
-        this.extraSpaceBetweenPlaceholderAndHint = getResources().getDimensionPixelSize(R.dimen.m3_multiline_hint_filled_text_extra_space);
-        this.boxStrokeWidthDefaultPx = obtainTintedStyledAttributes.getDimensionPixelSize(R.styleable.TextInputLayout_boxStrokeWidth, context2.getResources().getDimensionPixelSize(R.dimen.mtrl_textinput_box_stroke_width_default));
-        this.boxStrokeWidthFocusedPx = obtainTintedStyledAttributes.getDimensionPixelSize(R.styleable.TextInputLayout_boxStrokeWidthFocused, context2.getResources().getDimensionPixelSize(R.dimen.mtrl_textinput_box_stroke_width_focused));
-        this.boxStrokeWidthPx = this.boxStrokeWidthDefaultPx;
-        float dimension = obtainTintedStyledAttributes.getDimension(R.styleable.TextInputLayout_boxCornerRadiusTopStart, -1.0f);
-        float dimension2 = obtainTintedStyledAttributes.getDimension(R.styleable.TextInputLayout_boxCornerRadiusTopEnd, -1.0f);
-        float dimension3 = obtainTintedStyledAttributes.getDimension(R.styleable.TextInputLayout_boxCornerRadiusBottomEnd, -1.0f);
-        float dimension4 = obtainTintedStyledAttributes.getDimension(R.styleable.TextInputLayout_boxCornerRadiusBottomStart, -1.0f);
-        ShapeAppearanceModel.Builder builder = this.shapeAppearanceModel.toBuilder();
-        if (dimension >= 0.0f) {
-            builder.setTopLeftCornerSize(dimension);
-        }
-        if (dimension2 >= 0.0f) {
-            builder.setTopRightCornerSize(dimension2);
-        }
-        if (dimension3 >= 0.0f) {
-            builder.setBottomRightCornerSize(dimension3);
-        }
-        if (dimension4 >= 0.0f) {
-            builder.setBottomLeftCornerSize(dimension4);
-        }
-        this.shapeAppearanceModel = builder.build();
-        ColorStateList colorStateList = MaterialResources.getColorStateList(context2, obtainTintedStyledAttributes, R.styleable.TextInputLayout_boxBackgroundColor);
-        if (colorStateList != null) {
-            int defaultColor = colorStateList.getDefaultColor();
-            this.defaultFilledBackgroundColor = defaultColor;
-            this.boxBackgroundColor = defaultColor;
-            if (colorStateList.isStateful()) {
-                this.disabledFilledBackgroundColor = colorStateList.getColorForState(new int[]{-16842910}, -1);
-                this.focusedFilledBackgroundColor = colorStateList.getColorForState(new int[]{16842908, 16842910}, -1);
-                this.hoveredFilledBackgroundColor = colorStateList.getColorForState(new int[]{16843623, 16842910}, -1);
-            } else {
-                this.focusedFilledBackgroundColor = this.defaultFilledBackgroundColor;
-                ColorStateList colorStateList2 = AppCompatResources.getColorStateList(context2, R.color.mtrl_filled_background_color);
-                this.disabledFilledBackgroundColor = colorStateList2.getColorForState(new int[]{-16842910}, -1);
-                this.hoveredFilledBackgroundColor = colorStateList2.getColorForState(new int[]{16843623}, -1);
-            }
-        } else {
-            this.boxBackgroundColor = 0;
-            this.defaultFilledBackgroundColor = 0;
-            this.disabledFilledBackgroundColor = 0;
-            this.focusedFilledBackgroundColor = 0;
-            this.hoveredFilledBackgroundColor = 0;
-        }
-        if (obtainTintedStyledAttributes.hasValue(R.styleable.TextInputLayout_android_textColorHint)) {
-            ColorStateList colorStateList3 = obtainTintedStyledAttributes.getColorStateList(R.styleable.TextInputLayout_android_textColorHint);
-            this.focusedTextColor = colorStateList3;
-            this.defaultHintTextColor = colorStateList3;
-        }
-        ColorStateList colorStateList4 = MaterialResources.getColorStateList(context2, obtainTintedStyledAttributes, R.styleable.TextInputLayout_boxStrokeColor);
-        this.focusedStrokeColor = obtainTintedStyledAttributes.getColor(R.styleable.TextInputLayout_boxStrokeColor, 0);
-        this.defaultStrokeColor = ContextCompat.getColor(context2, R.color.mtrl_textinput_default_box_stroke_color);
-        this.disabledColor = ContextCompat.getColor(context2, R.color.mtrl_textinput_disabled_color);
-        this.hoveredStrokeColor = ContextCompat.getColor(context2, R.color.mtrl_textinput_hovered_box_stroke_color);
-        if (colorStateList4 != null) {
-            setBoxStrokeColorStateList(colorStateList4);
-        }
-        if (obtainTintedStyledAttributes.hasValue(R.styleable.TextInputLayout_boxStrokeErrorColor)) {
-            setBoxStrokeErrorColor(MaterialResources.getColorStateList(context2, obtainTintedStyledAttributes, R.styleable.TextInputLayout_boxStrokeErrorColor));
-        }
-        if (obtainTintedStyledAttributes.getResourceId(R.styleable.TextInputLayout_hintTextAppearance, -1) != -1) {
-            setHintTextAppearance(obtainTintedStyledAttributes.getResourceId(R.styleable.TextInputLayout_hintTextAppearance, 0));
-        }
-        this.cursorColor = obtainTintedStyledAttributes.getColorStateList(R.styleable.TextInputLayout_cursorColor);
-        this.cursorErrorColor = obtainTintedStyledAttributes.getColorStateList(R.styleable.TextInputLayout_cursorErrorColor);
-        int resourceId = obtainTintedStyledAttributes.getResourceId(R.styleable.TextInputLayout_errorTextAppearance, 0);
-        CharSequence text = obtainTintedStyledAttributes.getText(R.styleable.TextInputLayout_errorContentDescription);
-        int i3 = obtainTintedStyledAttributes.getInt(R.styleable.TextInputLayout_errorAccessibilityLiveRegion, 1);
-        boolean z = obtainTintedStyledAttributes.getBoolean(R.styleable.TextInputLayout_errorEnabled, false);
-        int resourceId2 = obtainTintedStyledAttributes.getResourceId(R.styleable.TextInputLayout_helperTextTextAppearance, 0);
-        boolean z2 = obtainTintedStyledAttributes.getBoolean(R.styleable.TextInputLayout_helperTextEnabled, false);
-        CharSequence text2 = obtainTintedStyledAttributes.getText(R.styleable.TextInputLayout_helperText);
-        int resourceId3 = obtainTintedStyledAttributes.getResourceId(R.styleable.TextInputLayout_placeholderTextAppearance, 0);
-        CharSequence text3 = obtainTintedStyledAttributes.getText(R.styleable.TextInputLayout_placeholderText);
-        boolean z3 = obtainTintedStyledAttributes.getBoolean(R.styleable.TextInputLayout_counterEnabled, false);
-        setCounterMaxLength(obtainTintedStyledAttributes.getInt(R.styleable.TextInputLayout_counterMaxLength, -1));
-        this.counterTextAppearance = obtainTintedStyledAttributes.getResourceId(R.styleable.TextInputLayout_counterTextAppearance, 0);
-        this.counterOverflowTextAppearance = obtainTintedStyledAttributes.getResourceId(R.styleable.TextInputLayout_counterOverflowTextAppearance, 0);
-        setBoxBackgroundMode(obtainTintedStyledAttributes.getInt(R.styleable.TextInputLayout_boxBackgroundMode, 0));
-        setErrorContentDescription(text);
-        setErrorAccessibilityLiveRegion(i3);
-        setCounterOverflowTextAppearance(this.counterOverflowTextAppearance);
-        setHelperTextTextAppearance(resourceId2);
-        setErrorTextAppearance(resourceId);
-        setCounterTextAppearance(this.counterTextAppearance);
-        setPlaceholderText(text3);
-        setPlaceholderTextAppearance(resourceId3);
-        if (obtainTintedStyledAttributes.hasValue(R.styleable.TextInputLayout_errorTextColor)) {
-            setErrorTextColor(obtainTintedStyledAttributes.getColorStateList(R.styleable.TextInputLayout_errorTextColor));
-        }
-        if (obtainTintedStyledAttributes.hasValue(R.styleable.TextInputLayout_helperTextTextColor)) {
-            setHelperTextColor(obtainTintedStyledAttributes.getColorStateList(R.styleable.TextInputLayout_helperTextTextColor));
-        }
-        if (obtainTintedStyledAttributes.hasValue(R.styleable.TextInputLayout_hintTextColor)) {
-            setHintTextColor(obtainTintedStyledAttributes.getColorStateList(R.styleable.TextInputLayout_hintTextColor));
-        }
-        if (obtainTintedStyledAttributes.hasValue(R.styleable.TextInputLayout_counterTextColor)) {
-            setCounterTextColor(obtainTintedStyledAttributes.getColorStateList(R.styleable.TextInputLayout_counterTextColor));
-        }
-        if (obtainTintedStyledAttributes.hasValue(R.styleable.TextInputLayout_counterOverflowTextColor)) {
-            setCounterOverflowTextColor(obtainTintedStyledAttributes.getColorStateList(R.styleable.TextInputLayout_counterOverflowTextColor));
-        }
-        if (obtainTintedStyledAttributes.hasValue(R.styleable.TextInputLayout_placeholderTextColor)) {
-            setPlaceholderTextColor(obtainTintedStyledAttributes.getColorStateList(R.styleable.TextInputLayout_placeholderTextColor));
-        }
-        EndCompoundLayout endCompoundLayout = new EndCompoundLayout(this, obtainTintedStyledAttributes);
-        this.endLayout = endCompoundLayout;
-        boolean z4 = obtainTintedStyledAttributes.getBoolean(R.styleable.TextInputLayout_android_enabled, true);
-        setHintMaxLines(obtainTintedStyledAttributes.getInt(R.styleable.TextInputLayout_hintMaxLines, 1));
-        obtainTintedStyledAttributes.recycle();
-        setImportantForAccessibility(2);
-        if (Build.VERSION.SDK_INT >= 26) {
-            setImportantForAutofill(1);
-        }
-        frameLayout.addView(startCompoundLayout);
-        frameLayout.addView(endCompoundLayout);
-        addView(frameLayout);
-        setEnabled(z4);
-        setHelperTextEnabled(z2);
-        setErrorEnabled(z);
-        setCounterEnabled(z3);
-        setHelperText(text2);
+    public TextInputLayout(android.content.Context r17, android.util.AttributeSet r18, int r19) {
+        /*
+            Method dump skipped, instructions count: 904
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.material.textfield.TextInputLayout.<init>(android.content.Context, android.util.AttributeSet, int):void");
     }
 
-    @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
+    @Override
     public void onGlobalLayout() {
         this.endLayout.getViewTreeObserver().removeOnGlobalLayoutListener(this);
         this.globalLayoutListenerAdded = false;
         boolean updateEditTextHeightBasedOnIcon = updateEditTextHeightBasedOnIcon();
         boolean updateDummyDrawables = updateDummyDrawables();
         if (updateEditTextHeightBasedOnIcon || updateDummyDrawables) {
-            this.editText.post(new Runnable() { // from class: com.google.android.material.textfield.TextInputLayout$$ExternalSyntheticLambda0
-                @Override // java.lang.Runnable
+            this.editText.post(new Runnable() {
+                @Override
                 public final void run() {
-                    TextInputLayout.this.m9695xa47602b9();
+                    TextInputLayout.this.m9696xa47602b9();
                 }
             });
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$onGlobalLayout$1$com-google-android-material-textfield-TextInputLayout  reason: not valid java name */
-    public /* synthetic */ void m9695xa47602b9() {
+    void m9696xa47602b9() {
         this.editText.requestLayout();
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     public void addView(View view, int i, ViewGroup.LayoutParams layoutParams) {
         if (view instanceof EditText) {
             FrameLayout.LayoutParams layoutParams2 = new FrameLayout.LayoutParams(layoutParams);
@@ -482,8 +303,7 @@ public class TextInputLayout extends LinearLayout implements ViewTreeObserver.On
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void updateEditTextBoxBackgroundIfNeeded() {
+    void updateEditTextBoxBackgroundIfNeeded() {
         EditText editText = this.editText;
         if (editText == null || this.boxBackground == null) {
             return;
@@ -804,7 +624,7 @@ public class TextInputLayout extends LinearLayout implements ViewTreeObserver.On
         return this.lengthCounter;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     public void dispatchProvideAutofillStructure(ViewStructure viewStructure, int i) {
         EditText editText = this.editText;
         if (editText == null) {
@@ -868,15 +688,15 @@ public class TextInputLayout extends LinearLayout implements ViewTreeObserver.On
         this.collapsingTextHelper.setCollapsedTextGravity((gravity & (-113)) | 48);
         this.collapsingTextHelper.setExpandedTextGravity(gravity);
         this.originalEditTextMinimumHeight = editText.getMinimumHeight();
-        this.editText.addTextChangedListener(new TextWatcher(editText) { // from class: com.google.android.material.textfield.TextInputLayout.1
+        this.editText.addTextChangedListener(new TextWatcher(editText) {
             int previousLineCount;
-            final /* synthetic */ EditText val$editText;
+            final EditText val$editText;
 
-            @Override // android.text.TextWatcher
+            @Override
             public void beforeTextChanged(CharSequence charSequence, int i3, int i4, int i5) {
             }
 
-            @Override // android.text.TextWatcher
+            @Override
             public void onTextChanged(CharSequence charSequence, int i3, int i4, int i5) {
             }
 
@@ -885,7 +705,7 @@ public class TextInputLayout extends LinearLayout implements ViewTreeObserver.On
                 this.previousLineCount = editText.getLineCount();
             }
 
-            @Override // android.text.TextWatcher
+            @Override
             public void afterTextChanged(Editable editable) {
                 TextInputLayout textInputLayout = TextInputLayout.this;
                 textInputLayout.updateLabelState(!textInputLayout.restoringSavedState);
@@ -946,7 +766,7 @@ public class TextInputLayout extends LinearLayout implements ViewTreeObserver.On
         }
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
+    @Override
     public int getBaseline() {
         EditText editText = this.editText;
         if (editText != null) {
@@ -955,8 +775,7 @@ public class TextInputLayout extends LinearLayout implements ViewTreeObserver.On
         return super.getBaseline();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void updateLabelState(boolean z) {
+    void updateLabelState(boolean z) {
         updateLabelState(z, false);
     }
 
@@ -1412,8 +1231,8 @@ public class TextInputLayout extends LinearLayout implements ViewTreeObserver.On
             this.placeholderFadeOut = createPlaceholderFadeTransition();
             setPlaceholderTextAppearance(this.placeholderTextAppearance);
             setPlaceholderTextColor(this.placeholderTextColor);
-            ViewCompat.setAccessibilityDelegate(this.placeholderTextView, new AccessibilityDelegateCompat() { // from class: com.google.android.material.textfield.TextInputLayout.2
-                @Override // androidx.core.view.AccessibilityDelegateCompat
+            ViewCompat.setAccessibilityDelegate(this.placeholderTextView, new AccessibilityDelegateCompat() {
+                @Override
                 public void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
                     super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfoCompat);
                     accessibilityNodeInfoCompat.setVisibleToUser(false);
@@ -1463,7 +1282,6 @@ public class TextInputLayout extends LinearLayout implements ViewTreeObserver.On
         updatePlaceholderText(editText == null ? null : editText.getText());
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void updatePlaceholderText(Editable editable) {
         if (this.lengthCounter.countLength(editable) == 0 && !this.hintExpanded) {
             showPlaceholderText();
@@ -1606,7 +1424,7 @@ public class TextInputLayout extends LinearLayout implements ViewTreeObserver.On
         this.endLayout.setSuffixTextAppearance(i);
     }
 
-    @Override // android.view.View
+    @Override
     public void setEnabled(boolean z) {
         recursiveSetEnabled(this, z);
         super.setEnabled(z);
@@ -1651,8 +1469,7 @@ public class TextInputLayout extends LinearLayout implements ViewTreeObserver.On
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setTextAppearanceCompatWithErrorFallback(TextView textView, int i) {
+    void setTextAppearanceCompatWithErrorFallback(TextView textView, int i) {
         try {
             TextViewCompat.setTextAppearance(textView, i);
             if (textView.getTextColors().getDefaultColor() != -65281) {
@@ -1821,8 +1638,7 @@ public class TextInputLayout extends LinearLayout implements ViewTreeObserver.On
         return this.boxStrokeWidthPx > -1 && this.boxStrokeColor != 0;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void updateEditTextBackground() {
+    void updateEditTextBackground() {
         Drawable background;
         TextView textView;
         EditText editText = this.editText;
@@ -1842,27 +1658,23 @@ public class TextInputLayout extends LinearLayout implements ViewTreeObserver.On
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean shouldShowError() {
+    boolean shouldShowError() {
         return this.indicatorViewController.errorShouldBeShown();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class SavedState extends AbsSavedState {
-        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.ClassLoaderCreator<SavedState>() { // from class: com.google.android.material.textfield.TextInputLayout.SavedState.1
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.ClassLoaderCreator
+    static class SavedState extends AbsSavedState {
+        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.ClassLoaderCreator<SavedState>() {
+            @Override
             public SavedState createFromParcel(Parcel parcel, ClassLoader classLoader) {
                 return new SavedState(parcel, classLoader);
             }
 
-            @Override // android.os.Parcelable.Creator
+            @Override
             public SavedState createFromParcel(Parcel parcel) {
                 return new SavedState(parcel, null);
             }
 
-            @Override // android.os.Parcelable.Creator
+            @Override
             public SavedState[] newArray(int i) {
                 return new SavedState[i];
             }
@@ -1880,7 +1692,7 @@ public class TextInputLayout extends LinearLayout implements ViewTreeObserver.On
             this.isEndIconChecked = parcel.readInt() == 1;
         }
 
-        @Override // androidx.customview.view.AbsSavedState, android.os.Parcelable
+        @Override
         public void writeToParcel(Parcel parcel, int i) {
             super.writeToParcel(parcel, i);
             TextUtils.writeToParcel(this.error, parcel, i);
@@ -1892,7 +1704,7 @@ public class TextInputLayout extends LinearLayout implements ViewTreeObserver.On
         }
     }
 
-    @Override // android.view.View
+    @Override
     public Parcelable onSaveInstanceState() {
         SavedState savedState = new SavedState(super.onSaveInstanceState());
         if (shouldShowError()) {
@@ -1902,7 +1714,7 @@ public class TextInputLayout extends LinearLayout implements ViewTreeObserver.On
         return savedState;
     }
 
-    @Override // android.view.View
+    @Override
     protected void onRestoreInstanceState(Parcelable parcelable) {
         if (!(parcelable instanceof SavedState)) {
             super.onRestoreInstanceState(parcelable);
@@ -1912,8 +1724,8 @@ public class TextInputLayout extends LinearLayout implements ViewTreeObserver.On
         super.onRestoreInstanceState(savedState.getSuperState());
         setError(savedState.error);
         if (savedState.isEndIconChecked) {
-            post(new Runnable() { // from class: com.google.android.material.textfield.TextInputLayout.3
-                @Override // java.lang.Runnable
+            post(new Runnable() {
+                @Override
                 public void run() {
                     TextInputLayout.this.endLayout.checkEndIcon();
                 }
@@ -1922,7 +1734,7 @@ public class TextInputLayout extends LinearLayout implements ViewTreeObserver.On
         requestLayout();
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void dispatchRestoreInstanceState(SparseArray<Parcelable> sparseArray) {
         this.restoringSavedState = true;
         super.dispatchRestoreInstanceState(sparseArray);
@@ -1962,7 +1774,7 @@ public class TextInputLayout extends LinearLayout implements ViewTreeObserver.On
         }
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
+    @Override
     public void onRtlPropertiesChanged(int i) {
         super.onRtlPropertiesChanged(i);
         boolean z = i == 1;
@@ -1975,7 +1787,7 @@ public class TextInputLayout extends LinearLayout implements ViewTreeObserver.On
         }
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
+    @Override
     protected void onMeasure(int i, int i2) {
         super.onMeasure(i, i2);
         if (!this.globalLayoutListenerAdded) {
@@ -2013,10 +1825,10 @@ public class TextInputLayout extends LinearLayout implements ViewTreeObserver.On
             textPaint.setTypeface(this.placeholderTextView.getTypeface());
             textPaint.setLetterSpacing(this.placeholderTextView.getLetterSpacing());
             try {
-                f = StaticLayoutBuilderCompat.obtain(this.placeholderText, textPaint, i).setIsRtl(getLayoutDirection() == 1).setIncludePad(true).setLineSpacing(this.placeholderTextView.getLineSpacingExtra(), this.placeholderTextView.getLineSpacingMultiplier()).setStaticLayoutBuilderConfigurer(new StaticLayoutBuilderConfigurer() { // from class: com.google.android.material.textfield.TextInputLayout$$ExternalSyntheticLambda2
-                    @Override // com.google.android.material.internal.StaticLayoutBuilderConfigurer
+                f = StaticLayoutBuilderCompat.obtain(this.placeholderText, textPaint, i).setIsRtl(getLayoutDirection() == 1).setIncludePad(true).setLineSpacing(this.placeholderTextView.getLineSpacingExtra(), this.placeholderTextView.getLineSpacingMultiplier()).setStaticLayoutBuilderConfigurer(new StaticLayoutBuilderConfigurer() {
+                    @Override
                     public final void configure(StaticLayout.Builder builder) {
-                        TextInputLayout.this.m9696xd6b8ec95(builder);
+                        TextInputLayout.this.m9697xd6b8ec95(builder);
                     }
                 }).build().getHeight() + (this.boxBackgroundMode == 1 ? this.collapsingTextHelper.getCollapsedTextHeight() + this.boxCollapsedPaddingTopPx + this.extraSpaceBetweenPlaceholderAndHint : 0.0f);
             } catch (StaticLayoutBuilderCompat.StaticLayoutBuilderCompatException e) {
@@ -2029,9 +1841,7 @@ public class TextInputLayout extends LinearLayout implements ViewTreeObserver.On
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$updateEditTextHeight$2$com-google-android-material-textfield-TextInputLayout  reason: not valid java name */
-    public /* synthetic */ void m9696xd6b8ec95(StaticLayout.Builder builder) {
+    void m9697xd6b8ec95(StaticLayout.Builder builder) {
         builder.setBreakStrategy(this.placeholderTextView.getBreakStrategy());
     }
 
@@ -2318,8 +2128,7 @@ public class TextInputLayout extends LinearLayout implements ViewTreeObserver.On
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public CheckableImageButton getEndIconView() {
+    CheckableImageButton getEndIconView() {
         return this.endLayout.getEndIconView();
     }
 
@@ -2330,8 +2139,7 @@ public class TextInputLayout extends LinearLayout implements ViewTreeObserver.On
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean updateDummyDrawables() {
+    boolean updateDummyDrawables() {
         boolean z;
         if (this.editText == null) {
             return false;
@@ -2411,7 +2219,7 @@ public class TextInputLayout extends LinearLayout implements ViewTreeObserver.On
         return (this.endLayout.isErrorIconVisible() || ((this.endLayout.hasEndIcon() && isEndIconVisible()) || this.endLayout.getSuffixText() != null)) && this.endLayout.getMeasuredWidth() > 0;
     }
 
-    @Override // android.widget.LinearLayout, android.view.ViewGroup, android.view.View
+    @Override
     protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
         super.onLayout(z, i, i2, i3, i4);
         EditText editText = this.editText;
@@ -2444,14 +2252,14 @@ public class TextInputLayout extends LinearLayout implements ViewTreeObserver.On
         }
     }
 
-    @Override // android.view.View
+    @Override
     public void draw(Canvas canvas) {
         super.draw(canvas);
         drawHint(canvas);
         drawBoxUnderline(canvas);
     }
 
-    @Override // android.view.View
+    @Override
     protected void onConfigurationChanged(Configuration configuration) {
         super.onConfigurationChanged(configuration);
         this.collapsingTextHelper.maybeUpdateFontWeightAdjustment(configuration);
@@ -2540,7 +2348,7 @@ public class TextInputLayout extends LinearLayout implements ViewTreeObserver.On
         return cutoutEnabled() && ((CutoutDrawable) this.boxBackground).hasCutout();
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void drawableStateChanged() {
         if (this.inDrawableStateChanged) {
             return;
@@ -2565,8 +2373,7 @@ public class TextInputLayout extends LinearLayout implements ViewTreeObserver.On
         this.inDrawableStateChanged = false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void updateTextInputBoxState() {
+    void updateTextInputBoxState() {
         TextView textView;
         EditText editText;
         EditText editText2;
@@ -2701,8 +2508,8 @@ public class TextInputLayout extends LinearLayout implements ViewTreeObserver.On
             this.animator = valueAnimator;
             valueAnimator.setInterpolator(MotionUtils.resolveThemeInterpolator(getContext(), R.attr.motionEasingEmphasizedInterpolator, AnimationUtils.FAST_OUT_SLOW_IN_INTERPOLATOR));
             this.animator.setDuration(MotionUtils.resolveThemeDuration(getContext(), R.attr.motionDurationMedium4, LABEL_SCALE_ANIMATION_DURATION));
-            this.animator.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.google.android.material.textfield.TextInputLayout.4
-                @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+            this.animator.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+                @Override
                 public void onAnimationUpdate(ValueAnimator valueAnimator2) {
                     TextInputLayout.this.collapsingTextHelper.setExpansionFraction(((Float) valueAnimator2.getAnimatedValue()).floatValue());
                 }
@@ -2728,7 +2535,6 @@ public class TextInputLayout extends LinearLayout implements ViewTreeObserver.On
         return this.collapsingTextHelper.getCollapsedTextHeight();
     }
 
-    /* loaded from: classes4.dex */
     public static class AccessibilityDelegate extends AccessibilityDelegateCompat {
         private final TextInputLayout layout;
 
@@ -2736,7 +2542,7 @@ public class TextInputLayout extends LinearLayout implements ViewTreeObserver.On
             this.layout = textInputLayout;
         }
 
-        @Override // androidx.core.view.AccessibilityDelegateCompat
+        @Override
         public void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
             super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfoCompat);
             EditText editText = this.layout.getEditText();
@@ -2788,7 +2594,7 @@ public class TextInputLayout extends LinearLayout implements ViewTreeObserver.On
             this.layout.endLayout.getEndIconDelegate().onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfoCompat);
         }
 
-        @Override // androidx.core.view.AccessibilityDelegateCompat
+        @Override
         public void onPopulateAccessibilityEvent(View view, AccessibilityEvent accessibilityEvent) {
             super.onPopulateAccessibilityEvent(view, accessibilityEvent);
             this.layout.endLayout.getEndIconDelegate().onPopulateAccessibilityEvent(view, accessibilityEvent);

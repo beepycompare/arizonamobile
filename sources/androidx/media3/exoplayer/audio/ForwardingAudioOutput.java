@@ -6,7 +6,6 @@ import androidx.media3.exoplayer.analytics.PlayerId;
 import androidx.media3.exoplayer.audio.AudioOutput;
 import androidx.media3.exoplayer.audio.AudioOutputProvider;
 import java.nio.ByteBuffer;
-/* loaded from: classes3.dex */
 public class ForwardingAudioOutput implements AudioOutput {
     private final AudioOutput audioOutput;
 
@@ -14,122 +13,122 @@ public class ForwardingAudioOutput implements AudioOutput {
         this.audioOutput = audioOutput;
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioOutput
+    @Override
     public void addListener(AudioOutput.Listener listener) {
         this.audioOutput.addListener(listener);
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioOutput
+    @Override
     public void play() {
         this.audioOutput.play();
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioOutput
+    @Override
     public void pause() {
         this.audioOutput.pause();
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioOutput
+    @Override
     public boolean write(ByteBuffer byteBuffer, int i, long j) throws AudioOutput.WriteException {
         return this.audioOutput.write(byteBuffer, i, j);
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioOutput
+    @Override
     public void flush() {
         this.audioOutput.flush();
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioOutput
+    @Override
     public void stop() {
         this.audioOutput.stop();
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioOutput
+    @Override
     public void release() {
         this.audioOutput.release();
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioOutput
+    @Override
     public void setVolume(float f) {
         this.audioOutput.setVolume(f);
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioOutput
+    @Override
     public boolean isOffloadedPlayback() {
         return this.audioOutput.isOffloadedPlayback();
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioOutput
+    @Override
     public int getAudioSessionId() {
         return this.audioOutput.getAudioSessionId();
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioOutput
+    @Override
     public int getSampleRate() {
         return this.audioOutput.getSampleRate();
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioOutput
+    @Override
     public long getBufferSizeInFrames() {
         return this.audioOutput.getBufferSizeInFrames();
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioOutput
+    @Override
     public long getPositionUs() {
         return this.audioOutput.getPositionUs();
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioOutput
+    @Override
     public PlaybackParameters getPlaybackParameters() {
         return this.audioOutput.getPlaybackParameters();
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioOutput
+    @Override
     public boolean isStalled() {
         return this.audioOutput.isStalled();
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioOutput
+    @Override
     public void removeListener(AudioOutput.Listener listener) {
         this.audioOutput.removeListener(listener);
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioOutput
+    @Override
     public void setPlaybackParameters(PlaybackParameters playbackParameters) {
         this.audioOutput.setPlaybackParameters(playbackParameters);
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioOutput
+    @Override
     public void setOffloadDelayPadding(int i, int i2) {
         this.audioOutput.setOffloadDelayPadding(i, i2);
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioOutput
+    @Override
     public void setOffloadEndOfStream() {
         this.audioOutput.setOffloadEndOfStream();
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioOutput
+    @Override
     public void setPlayerId(PlayerId playerId) {
         this.audioOutput.setPlayerId(playerId);
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioOutput
+    @Override
     public void attachAuxEffect(int i) {
         this.audioOutput.attachAuxEffect(i);
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioOutput
+    @Override
     public void setAuxEffectSendLevel(float f) {
         this.audioOutput.setAuxEffectSendLevel(f);
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioOutput
+    @Override
     public void setPreferredDevice(AudioDeviceInfo audioDeviceInfo) {
         this.audioOutput.setPreferredDevice(audioDeviceInfo);
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioOutput
+    @Override
     public boolean canReuseAudioOutput(AudioOutputProvider.OutputConfig outputConfig, AudioOutputProvider.FormatConfig formatConfig, AudioOutputProvider.OutputConfig outputConfig2) {
         return this.audioOutput.canReuseAudioOutput(outputConfig, formatConfig, outputConfig2);
     }

@@ -2,7 +2,6 @@ package com.google.firebase.installations.local;
 
 import com.google.firebase.installations.local.PersistedInstallation;
 import com.google.firebase.installations.local.PersistedInstallationEntry;
-/* loaded from: classes4.dex */
 final class AutoValue_PersistedInstallationEntry extends PersistedInstallationEntry {
     private final String authToken;
     private final long expiresInSecs;
@@ -22,37 +21,37 @@ final class AutoValue_PersistedInstallationEntry extends PersistedInstallationEn
         this.fisError = str4;
     }
 
-    @Override // com.google.firebase.installations.local.PersistedInstallationEntry
+    @Override
     public String getFirebaseInstallationId() {
         return this.firebaseInstallationId;
     }
 
-    @Override // com.google.firebase.installations.local.PersistedInstallationEntry
+    @Override
     public PersistedInstallation.RegistrationStatus getRegistrationStatus() {
         return this.registrationStatus;
     }
 
-    @Override // com.google.firebase.installations.local.PersistedInstallationEntry
+    @Override
     public String getAuthToken() {
         return this.authToken;
     }
 
-    @Override // com.google.firebase.installations.local.PersistedInstallationEntry
+    @Override
     public String getRefreshToken() {
         return this.refreshToken;
     }
 
-    @Override // com.google.firebase.installations.local.PersistedInstallationEntry
+    @Override
     public long getExpiresInSecs() {
         return this.expiresInSecs;
     }
 
-    @Override // com.google.firebase.installations.local.PersistedInstallationEntry
+    @Override
     public long getTokenCreationEpochInSecs() {
         return this.tokenCreationEpochInSecs;
     }
 
-    @Override // com.google.firebase.installations.local.PersistedInstallationEntry
+    @Override
     public String getFisError() {
         return this.fisError;
     }
@@ -94,12 +93,11 @@ final class AutoValue_PersistedInstallationEntry extends PersistedInstallationEn
         return i ^ (str4 != null ? str4.hashCode() : 0);
     }
 
-    @Override // com.google.firebase.installations.local.PersistedInstallationEntry
+    @Override
     public PersistedInstallationEntry.Builder toBuilder() {
         return new Builder(this);
     }
 
-    /* loaded from: classes4.dex */
     static final class Builder extends PersistedInstallationEntry.Builder {
         private String authToken;
         private long expiresInSecs;
@@ -110,8 +108,7 @@ final class AutoValue_PersistedInstallationEntry extends PersistedInstallationEn
         private byte set$0;
         private long tokenCreationEpochInSecs;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public Builder() {
+        Builder() {
         }
 
         private Builder(PersistedInstallationEntry persistedInstallationEntry) {
@@ -125,13 +122,13 @@ final class AutoValue_PersistedInstallationEntry extends PersistedInstallationEn
             this.set$0 = (byte) 3;
         }
 
-        @Override // com.google.firebase.installations.local.PersistedInstallationEntry.Builder
+        @Override
         public PersistedInstallationEntry.Builder setFirebaseInstallationId(String str) {
             this.firebaseInstallationId = str;
             return this;
         }
 
-        @Override // com.google.firebase.installations.local.PersistedInstallationEntry.Builder
+        @Override
         public PersistedInstallationEntry.Builder setRegistrationStatus(PersistedInstallation.RegistrationStatus registrationStatus) {
             if (registrationStatus == null) {
                 throw new NullPointerException("Null registrationStatus");
@@ -140,39 +137,39 @@ final class AutoValue_PersistedInstallationEntry extends PersistedInstallationEn
             return this;
         }
 
-        @Override // com.google.firebase.installations.local.PersistedInstallationEntry.Builder
+        @Override
         public PersistedInstallationEntry.Builder setAuthToken(String str) {
             this.authToken = str;
             return this;
         }
 
-        @Override // com.google.firebase.installations.local.PersistedInstallationEntry.Builder
+        @Override
         public PersistedInstallationEntry.Builder setRefreshToken(String str) {
             this.refreshToken = str;
             return this;
         }
 
-        @Override // com.google.firebase.installations.local.PersistedInstallationEntry.Builder
+        @Override
         public PersistedInstallationEntry.Builder setExpiresInSecs(long j) {
             this.expiresInSecs = j;
             this.set$0 = (byte) (this.set$0 | 1);
             return this;
         }
 
-        @Override // com.google.firebase.installations.local.PersistedInstallationEntry.Builder
+        @Override
         public PersistedInstallationEntry.Builder setTokenCreationEpochInSecs(long j) {
             this.tokenCreationEpochInSecs = j;
             this.set$0 = (byte) (this.set$0 | 2);
             return this;
         }
 
-        @Override // com.google.firebase.installations.local.PersistedInstallationEntry.Builder
+        @Override
         public PersistedInstallationEntry.Builder setFisError(String str) {
             this.fisError = str;
             return this;
         }
 
-        @Override // com.google.firebase.installations.local.PersistedInstallationEntry.Builder
+        @Override
         public PersistedInstallationEntry build() {
             if (this.set$0 != 3 || this.registrationStatus == null) {
                 StringBuilder sb = new StringBuilder();

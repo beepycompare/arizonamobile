@@ -21,7 +21,6 @@ import androidx.preference.PreferenceGroup;
 import androidx.preference.PreferenceManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
-/* loaded from: classes3.dex */
 public abstract class PreferenceFragmentCompat extends Fragment implements PreferenceManager.OnPreferenceTreeClickListener, PreferenceManager.OnDisplayPreferenceDialogListener, PreferenceManager.OnNavigateToScreenListener, DialogPreference.TargetFragment {
     public static final String ARG_PREFERENCE_ROOT = "androidx.preference.PreferenceFragmentCompat.PREFERENCE_ROOT";
     private static final String DIALOG_FRAGMENT_TAG = "androidx.preference.PreferenceFragment.DIALOG";
@@ -35,8 +34,8 @@ public abstract class PreferenceFragmentCompat extends Fragment implements Prefe
     private Runnable mSelectPreferenceRunnable;
     private final DividerDecoration mDividerDecoration = new DividerDecoration();
     private int mLayoutResId = R.layout.preference_list_fragment;
-    private final Handler mHandler = new Handler(Looper.getMainLooper()) { // from class: androidx.preference.PreferenceFragmentCompat.1
-        @Override // android.os.Handler
+    private final Handler mHandler = new Handler(Looper.getMainLooper()) {
+        @Override
         public void handleMessage(Message message) {
             if (message.what != 1) {
                 return;
@@ -44,24 +43,21 @@ public abstract class PreferenceFragmentCompat extends Fragment implements Prefe
             PreferenceFragmentCompat.this.bindPreferences();
         }
     };
-    private final Runnable mRequestFocus = new Runnable() { // from class: androidx.preference.PreferenceFragmentCompat.2
-        @Override // java.lang.Runnable
+    private final Runnable mRequestFocus = new Runnable() {
+        @Override
         public void run() {
             PreferenceFragmentCompat.this.mList.focusableViewAvailable(PreferenceFragmentCompat.this.mList);
         }
     };
 
-    /* loaded from: classes3.dex */
     public interface OnPreferenceDisplayDialogCallback {
         boolean onPreferenceDisplayDialog(PreferenceFragmentCompat preferenceFragmentCompat, Preference preference);
     }
 
-    /* loaded from: classes3.dex */
     public interface OnPreferenceStartFragmentCallback {
         boolean onPreferenceStartFragment(PreferenceFragmentCompat preferenceFragmentCompat, Preference preference);
     }
 
-    /* loaded from: classes3.dex */
     public interface OnPreferenceStartScreenCallback {
         boolean onPreferenceStartScreen(PreferenceFragmentCompat preferenceFragmentCompat, PreferenceScreen preferenceScreen);
     }
@@ -78,7 +74,7 @@ public abstract class PreferenceFragmentCompat extends Fragment implements Prefe
     protected void onUnbindPreferences() {
     }
 
-    @Override // androidx.fragment.app.Fragment
+    @Override
     public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         TypedValue typedValue = new TypedValue();
@@ -94,7 +90,7 @@ public abstract class PreferenceFragmentCompat extends Fragment implements Prefe
         onCreatePreferences(bundle, getArguments() != null ? getArguments().getString("androidx.preference.PreferenceFragmentCompat.PREFERENCE_ROOT") : null);
     }
 
-    @Override // androidx.fragment.app.Fragment
+    @Override
     public View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
         TypedArray obtainStyledAttributes = requireContext().obtainStyledAttributes(null, R.styleable.PreferenceFragmentCompat, R.attr.preferenceFragmentCompatStyle, 0);
         this.mLayoutResId = obtainStyledAttributes.getResourceId(R.styleable.PreferenceFragmentCompat_android_layout, this.mLayoutResId);
@@ -135,7 +131,7 @@ public abstract class PreferenceFragmentCompat extends Fragment implements Prefe
         this.mDividerDecoration.setDividerHeight(i);
     }
 
-    @Override // androidx.fragment.app.Fragment
+    @Override
     public void onViewCreated(View view, Bundle bundle) {
         Bundle bundle2;
         PreferenceScreen preferenceScreen;
@@ -154,21 +150,21 @@ public abstract class PreferenceFragmentCompat extends Fragment implements Prefe
         this.mInitDone = true;
     }
 
-    @Override // androidx.fragment.app.Fragment
+    @Override
     public void onStart() {
         super.onStart();
         this.mPreferenceManager.setOnPreferenceTreeClickListener(this);
         this.mPreferenceManager.setOnDisplayPreferenceDialogListener(this);
     }
 
-    @Override // androidx.fragment.app.Fragment
+    @Override
     public void onStop() {
         super.onStop();
         this.mPreferenceManager.setOnPreferenceTreeClickListener(null);
         this.mPreferenceManager.setOnDisplayPreferenceDialogListener(null);
     }
 
-    @Override // androidx.fragment.app.Fragment
+    @Override
     public void onDestroyView() {
         this.mHandler.removeCallbacks(this.mRequestFocus);
         this.mHandler.removeMessages(1);
@@ -179,7 +175,7 @@ public abstract class PreferenceFragmentCompat extends Fragment implements Prefe
         super.onDestroyView();
     }
 
-    @Override // androidx.fragment.app.Fragment
+    @Override
     public void onSaveInstanceState(Bundle bundle) {
         super.onSaveInstanceState(bundle);
         PreferenceScreen preferenceScreen = getPreferenceScreen();
@@ -229,7 +225,7 @@ public abstract class PreferenceFragmentCompat extends Fragment implements Prefe
         setPreferenceScreen((PreferenceScreen) obj);
     }
 
-    @Override // androidx.preference.PreferenceManager.OnPreferenceTreeClickListener
+    @Override
     public boolean onPreferenceTreeClick(Preference preference) {
         if (preference.getFragment() != null) {
             boolean onPreferenceStartFragment = getCallbackFragment() instanceof OnPreferenceStartFragmentCallback ? ((OnPreferenceStartFragmentCallback) getCallbackFragment()).onPreferenceStartFragment(this, preference) : false;
@@ -259,7 +255,7 @@ public abstract class PreferenceFragmentCompat extends Fragment implements Prefe
         return false;
     }
 
-    @Override // androidx.preference.PreferenceManager.OnNavigateToScreenListener
+    @Override
     public void onNavigateToScreen(PreferenceScreen preferenceScreen) {
         boolean onPreferenceStartScreen = getCallbackFragment() instanceof OnPreferenceStartScreenCallback ? ((OnPreferenceStartScreenCallback) getCallbackFragment()).onPreferenceStartScreen(this, preferenceScreen) : false;
         for (Fragment fragment = this; !onPreferenceStartScreen && fragment != null; fragment = fragment.getParentFragment()) {
@@ -276,7 +272,7 @@ public abstract class PreferenceFragmentCompat extends Fragment implements Prefe
         ((OnPreferenceStartScreenCallback) getActivity()).onPreferenceStartScreen(this, preferenceScreen);
     }
 
-    @Override // androidx.preference.DialogPreference.TargetFragment
+    @Override
     public <T extends Preference> T findPreference(CharSequence charSequence) {
         PreferenceManager preferenceManager = this.mPreferenceManager;
         if (preferenceManager == null) {
@@ -339,7 +335,7 @@ public abstract class PreferenceFragmentCompat extends Fragment implements Prefe
         return new PreferenceGroupAdapter(preferenceScreen);
     }
 
-    @Override // androidx.preference.PreferenceManager.OnDisplayPreferenceDialogListener
+    @Override
     public void onDisplayPreferenceDialog(Preference preference) {
         DialogFragment newInstance;
         boolean onPreferenceDisplayDialog = getCallbackFragment() instanceof OnPreferenceDisplayDialogCallback ? ((OnPreferenceDisplayDialogCallback) getCallbackFragment()).onPreferenceDisplayDialog(this, preference) : false;
@@ -378,8 +374,8 @@ public abstract class PreferenceFragmentCompat extends Fragment implements Prefe
     }
 
     private void scrollToPreferenceInternal(final Preference preference, final String str) {
-        Runnable runnable = new Runnable() { // from class: androidx.preference.PreferenceFragmentCompat.3
-            @Override // java.lang.Runnable
+        Runnable runnable = new Runnable() {
+            @Override
             public void run() {
                 int preferenceAdapterPosition;
                 RecyclerView.Adapter adapter = PreferenceFragmentCompat.this.mList.getAdapter();
@@ -409,7 +405,6 @@ public abstract class PreferenceFragmentCompat extends Fragment implements Prefe
         }
     }
 
-    /* loaded from: classes3.dex */
     private static class ScrollToPreferenceObserver extends RecyclerView.AdapterDataObserver {
         private final RecyclerView.Adapter<?> mAdapter;
         private final String mKey;
@@ -438,40 +433,38 @@ public abstract class PreferenceFragmentCompat extends Fragment implements Prefe
             }
         }
 
-        @Override // androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
+        @Override
         public void onChanged() {
             scrollToPreference();
         }
 
-        @Override // androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
+        @Override
         public void onItemRangeChanged(int i, int i2) {
             scrollToPreference();
         }
 
-        @Override // androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
+        @Override
         public void onItemRangeChanged(int i, int i2, Object obj) {
             scrollToPreference();
         }
 
-        @Override // androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
+        @Override
         public void onItemRangeInserted(int i, int i2) {
             scrollToPreference();
         }
 
-        @Override // androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
+        @Override
         public void onItemRangeRemoved(int i, int i2) {
             scrollToPreference();
         }
 
-        @Override // androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
+        @Override
         public void onItemRangeMoved(int i, int i2, int i3) {
             scrollToPreference();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public class DividerDecoration extends RecyclerView.ItemDecoration {
+    private class DividerDecoration extends RecyclerView.ItemDecoration {
         private boolean mAllowDividerAfterLastItem = true;
         private Drawable mDivider;
         private int mDividerHeight;
@@ -479,7 +472,7 @@ public abstract class PreferenceFragmentCompat extends Fragment implements Prefe
         DividerDecoration() {
         }
 
-        @Override // androidx.recyclerview.widget.RecyclerView.ItemDecoration
+        @Override
         public void onDrawOver(Canvas canvas, RecyclerView recyclerView, RecyclerView.State state) {
             if (this.mDivider == null) {
                 return;
@@ -496,7 +489,7 @@ public abstract class PreferenceFragmentCompat extends Fragment implements Prefe
             }
         }
 
-        @Override // androidx.recyclerview.widget.RecyclerView.ItemDecoration
+        @Override
         public void getItemOffsets(Rect rect, View view, RecyclerView recyclerView, RecyclerView.State state) {
             if (shouldDrawDividerBelow(view, recyclerView)) {
                 rect.bottom = this.mDividerHeight;

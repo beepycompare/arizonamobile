@@ -4,14 +4,13 @@ import android.graphics.Canvas;
 import android.graphics.ColorFilter;
 import android.graphics.drawable.Drawable;
 import androidx.core.graphics.drawable.DrawableCompat;
-/* loaded from: classes4.dex */
 public class FadeThroughDrawable extends Drawable {
     private final float[] alphas;
     private final Drawable fadeInDrawable;
     private final Drawable fadeOutDrawable;
     private float progress;
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getOpacity() {
         return -3;
     }
@@ -39,40 +38,40 @@ public class FadeThroughDrawable extends Drawable {
         this.alphas = new float[2];
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void draw(Canvas canvas) {
         this.fadeOutDrawable.draw(canvas);
         this.fadeInDrawable.draw(canvas);
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void setBounds(int i, int i2, int i3, int i4) {
         super.setBounds(i, i2, i3, i4);
         this.fadeOutDrawable.setBounds(i, i2, i3, i4);
         this.fadeInDrawable.setBounds(i, i2, i3, i4);
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getIntrinsicWidth() {
         return Math.max(this.fadeOutDrawable.getIntrinsicWidth(), this.fadeInDrawable.getIntrinsicWidth());
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getIntrinsicHeight() {
         return Math.max(this.fadeOutDrawable.getIntrinsicHeight(), this.fadeInDrawable.getIntrinsicHeight());
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getMinimumWidth() {
         return Math.max(this.fadeOutDrawable.getMinimumWidth(), this.fadeInDrawable.getMinimumWidth());
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getMinimumHeight() {
         return Math.max(this.fadeOutDrawable.getMinimumHeight(), this.fadeInDrawable.getMinimumHeight());
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void setAlpha(int i) {
         int i2 = (this.progress > 0.5f ? 1 : (this.progress == 0.5f ? 0 : -1));
         Drawable drawable = this.fadeOutDrawable;
@@ -86,19 +85,19 @@ public class FadeThroughDrawable extends Drawable {
         invalidateSelf();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void setColorFilter(ColorFilter colorFilter) {
         this.fadeOutDrawable.setColorFilter(colorFilter);
         this.fadeInDrawable.setColorFilter(colorFilter);
         invalidateSelf();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public boolean isStateful() {
         return this.fadeOutDrawable.isStateful() || this.fadeInDrawable.isStateful();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public boolean setState(int[] iArr) {
         return this.fadeOutDrawable.setState(iArr) || this.fadeInDrawable.setState(iArr);
     }
@@ -113,22 +112,21 @@ public class FadeThroughDrawable extends Drawable {
         }
     }
 
-    /* loaded from: classes4.dex */
     private static class EmptyDrawable extends Drawable {
-        @Override // android.graphics.drawable.Drawable
+        @Override
         public void draw(Canvas canvas) {
         }
 
-        @Override // android.graphics.drawable.Drawable
+        @Override
         public int getOpacity() {
             return -2;
         }
 
-        @Override // android.graphics.drawable.Drawable
+        @Override
         public void setAlpha(int i) {
         }
 
-        @Override // android.graphics.drawable.Drawable
+        @Override
         public void setColorFilter(ColorFilter colorFilter) {
         }
 

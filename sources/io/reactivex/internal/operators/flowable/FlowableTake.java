@@ -8,7 +8,6 @@ import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.atomic.AtomicBoolean;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableTake<T> extends AbstractFlowableWithUpstream<T, T> {
     final long limit;
 
@@ -17,12 +16,11 @@ public final class FlowableTake<T> extends AbstractFlowableWithUpstream<T, T> {
         this.limit = j;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super T> subscriber) {
         this.source.subscribe((FlowableSubscriber) new TakeSubscriber(subscriber, this.limit));
     }
 
-    /* loaded from: classes5.dex */
     static final class TakeSubscriber<T> extends AtomicBoolean implements FlowableSubscriber<T>, Subscription {
         private static final long serialVersionUID = -5636543848937116287L;
         boolean done;
@@ -31,14 +29,13 @@ public final class FlowableTake<T> extends AbstractFlowableWithUpstream<T, T> {
         long remaining;
         Subscription upstream;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public TakeSubscriber(Subscriber<? super T> subscriber, long j) {
+        TakeSubscriber(Subscriber<? super T> subscriber, long j) {
             this.downstream = subscriber;
             this.limit = j;
             this.remaining = j;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
@@ -52,7 +49,7 @@ public final class FlowableTake<T> extends AbstractFlowableWithUpstream<T, T> {
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             if (this.done) {
                 return;
@@ -70,7 +67,7 @@ public final class FlowableTake<T> extends AbstractFlowableWithUpstream<T, T> {
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             if (!this.done) {
                 this.done = true;
@@ -81,7 +78,7 @@ public final class FlowableTake<T> extends AbstractFlowableWithUpstream<T, T> {
             RxJavaPlugins.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;
@@ -90,7 +87,7 @@ public final class FlowableTake<T> extends AbstractFlowableWithUpstream<T, T> {
             this.downstream.onComplete();
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             if (SubscriptionHelper.validate(j)) {
                 if (!get() && compareAndSet(false, true) && j >= this.limit) {
@@ -101,7 +98,7 @@ public final class FlowableTake<T> extends AbstractFlowableWithUpstream<T, T> {
             }
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             this.upstream.cancel();
         }

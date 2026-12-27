@@ -22,24 +22,16 @@ import androidx.appcompat.widget.Toolbar;
 import androidx.core.graphics.drawable.DrawableCompat;
 import androidx.core.math.MathUtils;
 import androidx.core.util.ObjectsCompat;
-import androidx.core.view.OnApplyWindowInsetsListener;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import com.google.android.material.R;
-import com.google.android.material.animation.AnimationUtils;
 import com.google.android.material.appbar.AppBarLayout;
 import com.google.android.material.color.MaterialColors;
 import com.google.android.material.elevation.ElevationOverlayProvider;
 import com.google.android.material.internal.CollapsingTextHelper;
 import com.google.android.material.internal.DescendantOffsetUtils;
-import com.google.android.material.internal.ThemeEnforcement;
-import com.google.android.material.motion.MotionUtils;
-import com.google.android.material.navigation.NavigationBarView;
-import com.google.android.material.resources.MaterialResources;
-import com.google.android.material.theme.overlay.MaterialThemeOverlay;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
-/* loaded from: classes4.dex */
 public class CollapsingToolbarLayout extends FrameLayout {
     private static final int COLLAPSED_TITLE_GRAVITY_AVAILABLE_SPACE = 1;
     private static final int COLLAPSED_TITLE_GRAVITY_ENTIRE_SPACE = 0;
@@ -86,16 +78,13 @@ public class CollapsingToolbarLayout extends FrameLayout {
     private int topInsetApplied;
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes4.dex */
     public @interface CollapsedTitleGravityMode {
     }
 
-    /* loaded from: classes4.dex */
     public interface StaticLayoutBuilderConfigurer extends com.google.android.material.internal.StaticLayoutBuilderConfigurer {
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes4.dex */
     public @interface TitleCollapseMode {
     }
 
@@ -107,130 +96,19 @@ public class CollapsingToolbarLayout extends FrameLayout {
         this(context, attributeSet, R.attr.collapsingToolbarLayoutStyle);
     }
 
-    /* JADX WARN: Illegal instructions before constructor call */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public CollapsingToolbarLayout(Context context, AttributeSet attributeSet, int i) {
-        super(MaterialThemeOverlay.wrap(context, attributeSet, i, r4), attributeSet, i);
-        int i2 = DEF_STYLE_RES;
-        this.refreshToolbar = true;
-        this.tmpRect = new Rect();
-        this.scrimVisibleHeightTrigger = -1;
-        this.topInsetApplied = 0;
-        this.extraMultilineTitleHeight = 0;
-        this.extraMultilineSubtitleHeight = 0;
-        this.extraHeightForTitles = 0;
-        Context context2 = getContext();
-        this.screenOrientation = getResources().getConfiguration().orientation;
-        CollapsingTextHelper collapsingTextHelper = new CollapsingTextHelper(this);
-        this.collapsingTitleHelper = collapsingTextHelper;
-        collapsingTextHelper.setTextSizeInterpolator(AnimationUtils.DECELERATE_INTERPOLATOR);
-        collapsingTextHelper.setRtlTextDirectionHeuristicsEnabled(false);
-        this.elevationOverlayProvider = new ElevationOverlayProvider(context2);
-        TypedArray obtainStyledAttributes = ThemeEnforcement.obtainStyledAttributes(context2, attributeSet, R.styleable.CollapsingToolbarLayout, i, i2, new int[0]);
-        int i3 = obtainStyledAttributes.getInt(R.styleable.CollapsingToolbarLayout_expandedTitleGravity, 8388691);
-        int i4 = obtainStyledAttributes.getInt(R.styleable.CollapsingToolbarLayout_collapsedTitleGravity, NavigationBarView.ITEM_GRAVITY_START_CENTER);
-        this.collapsedTitleGravityMode = obtainStyledAttributes.getInt(R.styleable.CollapsingToolbarLayout_collapsedTitleGravityMode, 1);
-        collapsingTextHelper.setExpandedTextGravity(i3);
-        collapsingTextHelper.setCollapsedTextGravity(i4);
-        int dimensionPixelSize = obtainStyledAttributes.getDimensionPixelSize(R.styleable.CollapsingToolbarLayout_expandedTitleMargin, 0);
-        this.expandedMarginBottom = dimensionPixelSize;
-        this.expandedMarginEnd = dimensionPixelSize;
-        this.expandedMarginTop = dimensionPixelSize;
-        this.expandedMarginStart = dimensionPixelSize;
-        if (obtainStyledAttributes.hasValue(R.styleable.CollapsingToolbarLayout_expandedTitleMarginStart)) {
-            this.expandedMarginStart = obtainStyledAttributes.getDimensionPixelSize(R.styleable.CollapsingToolbarLayout_expandedTitleMarginStart, 0);
-        }
-        if (obtainStyledAttributes.hasValue(R.styleable.CollapsingToolbarLayout_expandedTitleMarginEnd)) {
-            this.expandedMarginEnd = obtainStyledAttributes.getDimensionPixelSize(R.styleable.CollapsingToolbarLayout_expandedTitleMarginEnd, 0);
-        }
-        if (obtainStyledAttributes.hasValue(R.styleable.CollapsingToolbarLayout_expandedTitleMarginTop)) {
-            this.expandedMarginTop = obtainStyledAttributes.getDimensionPixelSize(R.styleable.CollapsingToolbarLayout_expandedTitleMarginTop, 0);
-        }
-        if (obtainStyledAttributes.hasValue(R.styleable.CollapsingToolbarLayout_expandedTitleMarginBottom)) {
-            this.expandedMarginBottom = obtainStyledAttributes.getDimensionPixelSize(R.styleable.CollapsingToolbarLayout_expandedTitleMarginBottom, 0);
-        }
-        if (obtainStyledAttributes.hasValue(R.styleable.CollapsingToolbarLayout_expandedTitleSpacing)) {
-            this.expandedTitleSpacing = obtainStyledAttributes.getDimensionPixelSize(R.styleable.CollapsingToolbarLayout_expandedTitleSpacing, 0);
-        }
-        this.collapsingTitleEnabled = obtainStyledAttributes.getBoolean(R.styleable.CollapsingToolbarLayout_titleEnabled, true);
-        setTitle(obtainStyledAttributes.getText(R.styleable.CollapsingToolbarLayout_title));
-        collapsingTextHelper.setExpandedTextAppearance(R.style.TextAppearance_Design_CollapsingToolbar_Expanded);
-        collapsingTextHelper.setCollapsedTextAppearance(androidx.appcompat.R.style.TextAppearance_AppCompat_Widget_ActionBar_Title);
-        if (obtainStyledAttributes.hasValue(R.styleable.CollapsingToolbarLayout_expandedTitleTextAppearance)) {
-            collapsingTextHelper.setExpandedTextAppearance(obtainStyledAttributes.getResourceId(R.styleable.CollapsingToolbarLayout_expandedTitleTextAppearance, 0));
-        }
-        if (obtainStyledAttributes.hasValue(R.styleable.CollapsingToolbarLayout_collapsedTitleTextAppearance)) {
-            collapsingTextHelper.setCollapsedTextAppearance(obtainStyledAttributes.getResourceId(R.styleable.CollapsingToolbarLayout_collapsedTitleTextAppearance, 0));
-        }
-        if (obtainStyledAttributes.hasValue(R.styleable.CollapsingToolbarLayout_titleTextEllipsize)) {
-            setTitleEllipsize(convertEllipsizeToTruncateAt(obtainStyledAttributes.getInt(R.styleable.CollapsingToolbarLayout_titleTextEllipsize, -1)));
-        }
-        if (obtainStyledAttributes.hasValue(R.styleable.CollapsingToolbarLayout_expandedTitleTextColor)) {
-            collapsingTextHelper.setExpandedTextColor(MaterialResources.getColorStateList(context2, obtainStyledAttributes, R.styleable.CollapsingToolbarLayout_expandedTitleTextColor));
-        }
-        if (obtainStyledAttributes.hasValue(R.styleable.CollapsingToolbarLayout_collapsedTitleTextColor)) {
-            collapsingTextHelper.setCollapsedTextColor(MaterialResources.getColorStateList(context2, obtainStyledAttributes, R.styleable.CollapsingToolbarLayout_collapsedTitleTextColor));
-        }
-        this.scrimVisibleHeightTrigger = obtainStyledAttributes.getDimensionPixelSize(R.styleable.CollapsingToolbarLayout_scrimVisibleHeightTrigger, -1);
-        if (obtainStyledAttributes.hasValue(R.styleable.CollapsingToolbarLayout_titleMaxLines)) {
-            collapsingTextHelper.setExpandedMaxLines(obtainStyledAttributes.getInt(R.styleable.CollapsingToolbarLayout_titleMaxLines, 1));
-        } else if (obtainStyledAttributes.hasValue(R.styleable.CollapsingToolbarLayout_maxLines)) {
-            collapsingTextHelper.setExpandedMaxLines(obtainStyledAttributes.getInt(R.styleable.CollapsingToolbarLayout_maxLines, 1));
-        }
-        if (obtainStyledAttributes.hasValue(R.styleable.CollapsingToolbarLayout_titlePositionInterpolator)) {
-            collapsingTextHelper.setPositionInterpolator(android.view.animation.AnimationUtils.loadInterpolator(context2, obtainStyledAttributes.getResourceId(R.styleable.CollapsingToolbarLayout_titlePositionInterpolator, 0)));
-        }
-        CollapsingTextHelper collapsingTextHelper2 = new CollapsingTextHelper(this);
-        this.collapsingSubtitleHelper = collapsingTextHelper2;
-        collapsingTextHelper2.setTextSizeInterpolator(AnimationUtils.DECELERATE_INTERPOLATOR);
-        collapsingTextHelper2.setRtlTextDirectionHeuristicsEnabled(false);
-        if (obtainStyledAttributes.hasValue(R.styleable.CollapsingToolbarLayout_subtitle)) {
-            setSubtitle(obtainStyledAttributes.getText(R.styleable.CollapsingToolbarLayout_subtitle));
-        }
-        collapsingTextHelper2.setExpandedTextGravity(i3);
-        collapsingTextHelper2.setCollapsedTextGravity(i4);
-        collapsingTextHelper2.setExpandedTextAppearance(androidx.appcompat.R.style.TextAppearance_AppCompat_Headline);
-        collapsingTextHelper2.setCollapsedTextAppearance(androidx.appcompat.R.style.TextAppearance_AppCompat_Widget_ActionBar_Subtitle);
-        if (obtainStyledAttributes.hasValue(R.styleable.CollapsingToolbarLayout_expandedSubtitleTextAppearance)) {
-            collapsingTextHelper2.setExpandedTextAppearance(obtainStyledAttributes.getResourceId(R.styleable.CollapsingToolbarLayout_expandedSubtitleTextAppearance, 0));
-        }
-        if (obtainStyledAttributes.hasValue(R.styleable.CollapsingToolbarLayout_collapsedSubtitleTextAppearance)) {
-            collapsingTextHelper2.setCollapsedTextAppearance(obtainStyledAttributes.getResourceId(R.styleable.CollapsingToolbarLayout_collapsedSubtitleTextAppearance, 0));
-        }
-        if (obtainStyledAttributes.hasValue(R.styleable.CollapsingToolbarLayout_expandedSubtitleTextColor)) {
-            collapsingTextHelper2.setExpandedTextColor(MaterialResources.getColorStateList(context2, obtainStyledAttributes, R.styleable.CollapsingToolbarLayout_expandedSubtitleTextColor));
-        }
-        if (obtainStyledAttributes.hasValue(R.styleable.CollapsingToolbarLayout_collapsedSubtitleTextColor)) {
-            collapsingTextHelper2.setCollapsedTextColor(MaterialResources.getColorStateList(context2, obtainStyledAttributes, R.styleable.CollapsingToolbarLayout_collapsedSubtitleTextColor));
-        }
-        if (obtainStyledAttributes.hasValue(R.styleable.CollapsingToolbarLayout_subtitleMaxLines)) {
-            collapsingTextHelper2.setExpandedMaxLines(obtainStyledAttributes.getInt(R.styleable.CollapsingToolbarLayout_subtitleMaxLines, 1));
-        }
-        if (obtainStyledAttributes.hasValue(R.styleable.CollapsingToolbarLayout_titlePositionInterpolator)) {
-            collapsingTextHelper2.setPositionInterpolator(android.view.animation.AnimationUtils.loadInterpolator(context2, obtainStyledAttributes.getResourceId(R.styleable.CollapsingToolbarLayout_titlePositionInterpolator, 0)));
-        }
-        this.scrimAnimationDuration = obtainStyledAttributes.getInt(R.styleable.CollapsingToolbarLayout_scrimAnimationDuration, 600);
-        this.scrimAnimationFadeInInterpolator = MotionUtils.resolveThemeInterpolator(context2, R.attr.motionEasingStandardInterpolator, AnimationUtils.FAST_OUT_LINEAR_IN_INTERPOLATOR);
-        this.scrimAnimationFadeOutInterpolator = MotionUtils.resolveThemeInterpolator(context2, R.attr.motionEasingStandardInterpolator, AnimationUtils.LINEAR_OUT_SLOW_IN_INTERPOLATOR);
-        setContentScrim(obtainStyledAttributes.getDrawable(R.styleable.CollapsingToolbarLayout_contentScrim));
-        setStatusBarScrim(obtainStyledAttributes.getDrawable(R.styleable.CollapsingToolbarLayout_statusBarScrim));
-        setTitleCollapseMode(obtainStyledAttributes.getInt(R.styleable.CollapsingToolbarLayout_titleCollapseMode, 0));
-        this.toolbarId = obtainStyledAttributes.getResourceId(R.styleable.CollapsingToolbarLayout_toolbarId, -1);
-        this.forceApplySystemWindowInsetTop = obtainStyledAttributes.getBoolean(R.styleable.CollapsingToolbarLayout_forceApplySystemWindowInsetTop, false);
-        this.extraMultilineHeightEnabled = obtainStyledAttributes.getBoolean(R.styleable.CollapsingToolbarLayout_extraMultilineHeightEnabled, false);
-        obtainStyledAttributes.recycle();
-        setWillNotDraw(false);
-        ViewCompat.setOnApplyWindowInsetsListener(this, new OnApplyWindowInsetsListener() { // from class: com.google.android.material.appbar.CollapsingToolbarLayout.1
-            @Override // androidx.core.view.OnApplyWindowInsetsListener
-            public WindowInsetsCompat onApplyWindowInsets(View view, WindowInsetsCompat windowInsetsCompat) {
-                return CollapsingToolbarLayout.this.onWindowInsetChanged(windowInsetsCompat);
-            }
-        });
+    public CollapsingToolbarLayout(android.content.Context r10, android.util.AttributeSet r11, int r12) {
+        /*
+            Method dump skipped, instructions count: 636
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.material.appbar.CollapsingToolbarLayout.<init>(android.content.Context, android.util.AttributeSet, int):void");
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
         ViewParent parent = getParent();
@@ -246,7 +124,7 @@ public class CollapsingToolbarLayout extends FrameLayout {
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void onDetachedFromWindow() {
         ViewParent parent = getParent();
         AppBarLayout.OnOffsetChangedListener onOffsetChangedListener = this.onOffsetChangedListener;
@@ -265,7 +143,7 @@ public class CollapsingToolbarLayout extends FrameLayout {
         return windowInsetsCompat.consumeSystemWindowInsets();
     }
 
-    @Override // android.view.View
+    @Override
     public void draw(Canvas canvas) {
         Drawable drawable;
         super.draw(canvas);
@@ -298,7 +176,7 @@ public class CollapsingToolbarLayout extends FrameLayout {
         }
     }
 
-    @Override // android.view.View
+    @Override
     protected void onConfigurationChanged(Configuration configuration) {
         super.onConfigurationChanged(configuration);
         this.collapsingTitleHelper.maybeUpdateFontWeightAdjustment(configuration);
@@ -318,7 +196,7 @@ public class CollapsingToolbarLayout extends FrameLayout {
         }
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     protected boolean drawChild(Canvas canvas, View view, long j) {
         boolean z;
         if (this.contentScrim == null || this.scrimAlpha <= 0 || !isToolbarChild(view)) {
@@ -332,7 +210,7 @@ public class CollapsingToolbarLayout extends FrameLayout {
         return super.drawChild(canvas, view, j) || z;
     }
 
-    @Override // android.view.View
+    @Override
     protected void onSizeChanged(int i, int i2, int i3, int i4) {
         super.onSizeChanged(i, i2, i3, i4);
         Drawable drawable = this.contentScrim;
@@ -433,7 +311,7 @@ public class CollapsingToolbarLayout extends FrameLayout {
         }
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
+    @Override
     protected void onMeasure(int i, int i2) {
         CollapsingToolbarLayout collapsingToolbarLayout;
         ensureToolbar();
@@ -497,7 +375,7 @@ public class CollapsingToolbarLayout extends FrameLayout {
         }
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    @Override
     protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
         super.onLayout(z, i, i2, i3, i4);
         WindowInsetsCompat windowInsetsCompat = this.lastInsets;
@@ -784,8 +662,8 @@ public class CollapsingToolbarLayout extends FrameLayout {
                 timeInterpolator = this.scrimAnimationFadeOutInterpolator;
             }
             valueAnimator2.setInterpolator(timeInterpolator);
-            this.scrimAnimator.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.google.android.material.appbar.CollapsingToolbarLayout.2
-                @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+            this.scrimAnimator.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+                @Override
                 public void onAnimationUpdate(ValueAnimator valueAnimator3) {
                     CollapsingToolbarLayout.this.setScrimAlpha(((Integer) valueAnimator3.getAnimatedValue()).intValue());
                 }
@@ -863,7 +741,7 @@ public class CollapsingToolbarLayout extends FrameLayout {
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void drawableStateChanged() {
         super.drawableStateChanged();
         int[] drawableState = getDrawableState();
@@ -882,12 +760,12 @@ public class CollapsingToolbarLayout extends FrameLayout {
         }
     }
 
-    @Override // android.view.View
+    @Override
     protected boolean verifyDrawable(Drawable drawable) {
         return super.verifyDrawable(drawable) || drawable == this.contentScrim || drawable == this.statusBarScrim;
     }
 
-    @Override // android.view.View
+    @Override
     public void setVisibility(int i) {
         super.setVisibility(i);
         boolean z = i == 0;
@@ -1199,29 +1077,26 @@ public class CollapsingToolbarLayout extends FrameLayout {
         return this.scrimAnimationDuration;
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup
+    @Override
     protected boolean checkLayoutParams(ViewGroup.LayoutParams layoutParams) {
         return layoutParams instanceof LayoutParams;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // android.widget.FrameLayout, android.view.ViewGroup
+    @Override
     public LayoutParams generateDefaultLayoutParams() {
         return new LayoutParams(-1, -1);
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup
+    @Override
     public FrameLayout.LayoutParams generateLayoutParams(AttributeSet attributeSet) {
         return new LayoutParams(getContext(), attributeSet);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // android.widget.FrameLayout, android.view.ViewGroup
+    @Override
     public FrameLayout.LayoutParams generateLayoutParams(ViewGroup.LayoutParams layoutParams) {
         return new LayoutParams(layoutParams);
     }
 
-    /* loaded from: classes4.dex */
     public static class LayoutParams extends FrameLayout.LayoutParams {
         public static final int COLLAPSE_MODE_OFF = 0;
         public static final int COLLAPSE_MODE_PARALLAX = 2;
@@ -1310,12 +1185,11 @@ public class CollapsingToolbarLayout extends FrameLayout {
         setContentDescription(getTitle());
     }
 
-    /* loaded from: classes4.dex */
     private class OffsetUpdateListener implements AppBarLayout.OnOffsetChangedListener {
         OffsetUpdateListener() {
         }
 
-        @Override // com.google.android.material.appbar.AppBarLayout.OnOffsetChangedListener, com.google.android.material.appbar.AppBarLayout.BaseOnOffsetChangedListener
+        @Override
         public void onOffsetChanged(AppBarLayout appBarLayout, int i) {
             CollapsingToolbarLayout collapsingToolbarLayout;
             CollapsingToolbarLayout.this.currentOffset = i;

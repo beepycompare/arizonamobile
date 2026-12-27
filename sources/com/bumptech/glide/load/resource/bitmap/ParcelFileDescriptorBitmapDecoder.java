@@ -7,7 +7,6 @@ import com.bumptech.glide.load.Options;
 import com.bumptech.glide.load.ResourceDecoder;
 import com.bumptech.glide.load.engine.Resource;
 import java.io.IOException;
-/* loaded from: classes4.dex */
 public final class ParcelFileDescriptorBitmapDecoder implements ResourceDecoder<ParcelFileDescriptor, Bitmap> {
     private static final int MAXIMUM_FILE_BYTE_SIZE_FOR_FILE_DESCRIPTOR_DECODER = 536870912;
     private final Downsampler downsampler;
@@ -16,7 +15,7 @@ public final class ParcelFileDescriptorBitmapDecoder implements ResourceDecoder<
         this.downsampler = downsampler;
     }
 
-    @Override // com.bumptech.glide.load.ResourceDecoder
+    @Override
     public boolean handles(ParcelFileDescriptor parcelFileDescriptor, Options options) {
         return isSafeToTryDecoding(parcelFileDescriptor) && this.downsampler.handles(parcelFileDescriptor);
     }
@@ -25,7 +24,7 @@ public final class ParcelFileDescriptorBitmapDecoder implements ResourceDecoder<
         return !("HUAWEI".equalsIgnoreCase(Build.MANUFACTURER) || "HONOR".equalsIgnoreCase(Build.MANUFACTURER)) || parcelFileDescriptor.getStatSize() <= 536870912;
     }
 
-    @Override // com.bumptech.glide.load.ResourceDecoder
+    @Override
     public Resource<Bitmap> decode(ParcelFileDescriptor parcelFileDescriptor, int i, int i2, Options options) throws IOException {
         return this.downsampler.decode(parcelFileDescriptor, i, i2, options);
     }

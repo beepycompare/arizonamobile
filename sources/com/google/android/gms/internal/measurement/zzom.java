@@ -1,9 +1,7 @@
 package com.google.android.gms.internal.measurement;
 
 import com.google.common.base.Supplier;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public interface zzom extends Supplier {
-    @Override // com.google.common.base.Supplier
+    @Override
     Object get();
 }

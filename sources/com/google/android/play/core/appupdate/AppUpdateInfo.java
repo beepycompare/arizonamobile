@@ -4,8 +4,6 @@ import android.app.PendingIntent;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
-/* compiled from: com.google.android.play:app-update@@2.1.0 */
-/* loaded from: classes4.dex */
 public class AppUpdateInfo {
     private final String zza;
     private final int zzb;
@@ -107,8 +105,7 @@ public class AppUpdateInfo {
         return this.zzf;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final PendingIntent zza(AppUpdateOptions appUpdateOptions) {
+    final PendingIntent zza(AppUpdateOptions appUpdateOptions) {
         if (appUpdateOptions.appUpdateType() == 0) {
             PendingIntent pendingIntent = this.zzl;
             if (pendingIntent != null) {
@@ -131,13 +128,11 @@ public class AppUpdateInfo {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zzc() {
+    final void zzc() {
         this.zzp = true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final boolean zzd() {
+    final boolean zzd() {
         return this.zzp;
     }
 

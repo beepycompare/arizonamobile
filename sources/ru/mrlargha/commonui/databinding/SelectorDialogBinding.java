@@ -11,7 +11,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-/* loaded from: classes6.dex */
 public final class SelectorDialogBinding implements ViewBinding {
     public final TextView btnClose;
     public final TextView btnFifthItem;
@@ -53,7 +52,7 @@ public final class SelectorDialogBinding implements ViewBinding {
         this.viewLine = viewLine;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

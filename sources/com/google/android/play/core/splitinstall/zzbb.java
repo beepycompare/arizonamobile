@@ -6,14 +6,11 @@ import com.arizona.launcher.UpdateAnalyticsContract;
 import com.google.android.gms.tasks.TaskCompletionSource;
 import com.google.android.play.core.splitinstall.internal.zzbp;
 import java.util.List;
-/* compiled from: com.google.android.play:feature-delivery@@2.1.0 */
-/* loaded from: classes4.dex */
 class zzbb extends zzbp {
     final TaskCompletionSource zza;
-    final /* synthetic */ zzbc zzb;
+    final zzbc zzb;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzbb(zzbc zzbcVar, TaskCompletionSource taskCompletionSource) {
+    zzbb(zzbc zzbcVar, TaskCompletionSource taskCompletionSource) {
         this.zzb = zzbcVar;
         this.zza = taskCompletionSource;
     }
@@ -74,7 +71,7 @@ class zzbb extends zzbp {
         zzuVar.zzd("onStartInstall(%d)", Integer.valueOf(i));
     }
 
-    @Override // com.google.android.play.core.splitinstall.internal.zzbq
+    @Override
     public final void zzj(int i, Bundle bundle) throws RemoteException {
         com.google.android.play.core.splitinstall.internal.zzu zzuVar;
         this.zzb.zza.zzu(this.zza);
@@ -82,7 +79,7 @@ class zzbb extends zzbp {
         zzuVar.zzd("onCompleteInstall(%d)", Integer.valueOf(i));
     }
 
-    @Override // com.google.android.play.core.splitinstall.internal.zzbq
+    @Override
     public final void zzk(Bundle bundle) throws RemoteException {
         com.google.android.play.core.splitinstall.internal.zzu zzuVar;
         this.zzb.zza.zzu(this.zza);
@@ -90,7 +87,7 @@ class zzbb extends zzbp {
         zzuVar.zzd("onCompleteInstallForAppUpdate", new Object[0]);
     }
 
-    @Override // com.google.android.play.core.splitinstall.internal.zzbq
+    @Override
     public final void zzl(Bundle bundle) throws RemoteException {
         com.google.android.play.core.splitinstall.internal.zzu zzuVar;
         this.zzb.zza.zzu(this.zza);
@@ -100,7 +97,7 @@ class zzbb extends zzbp {
         this.zza.trySetException(new SplitInstallException(i));
     }
 
-    @Override // com.google.android.play.core.splitinstall.internal.zzbq
+    @Override
     public final void zzm(Bundle bundle) throws RemoteException {
         com.google.android.play.core.splitinstall.internal.zzu zzuVar;
         this.zzb.zza.zzu(this.zza);

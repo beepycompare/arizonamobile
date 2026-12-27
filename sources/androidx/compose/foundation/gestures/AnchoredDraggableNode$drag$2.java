@@ -17,21 +17,15 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Intrinsics;
-/* JADX INFO: Add missing generic type declarations: [T] */
-/* compiled from: AnchoredDraggable.kt */
 @Metadata(d1 = {"\u0000\u0012\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002*\u00020\u00032\f\u0010\u0004\u001a\b\u0012\u0004\u0012\u0002H\u00020\u0005H\n"}, d2 = {"<anonymous>", "", ExifInterface.GPS_DIRECTION_TRUE, "Landroidx/compose/foundation/gestures/AnchoredDragScope;", "it", "Landroidx/compose/foundation/gestures/DraggableAnchors;"}, k = 3, mv = {2, 1, 0}, xi = 48)
 @DebugMetadata(c = "androidx.compose.foundation.gestures.AnchoredDraggableNode$drag$2", f = "AnchoredDraggable.kt", i = {}, l = {ArchiveResumableHttpEngine.HTTP_PRECONDITION_FAILED}, m = "invokeSuspend", n = {}, s = {}, v = 1)
-/* loaded from: classes.dex */
 final class AnchoredDraggableNode$drag$2<T> extends SuspendLambda implements Function3<AnchoredDragScope, DraggableAnchors<T>, Continuation<? super Unit>, Object> {
-    final /* synthetic */ Function2<Function1<? super DragEvent.DragDelta, Unit>, Continuation<? super Unit>, Object> $forEachDelta;
-    private /* synthetic */ Object L$0;
+    final Function2<Function1<? super DragEvent.DragDelta, Unit>, Continuation<? super Unit>, Object> $forEachDelta;
+    private Object L$0;
     int label;
-    final /* synthetic */ AnchoredDraggableNode<T> this$0;
+    final AnchoredDraggableNode<T> this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public AnchoredDraggableNode$drag$2(Function2<? super Function1<? super DragEvent.DragDelta, Unit>, ? super Continuation<? super Unit>, ? extends Object> function2, AnchoredDraggableNode<T> anchoredDraggableNode, Continuation<? super AnchoredDraggableNode$drag$2> continuation) {
+    AnchoredDraggableNode$drag$2(Function2<? super Function1<? super DragEvent.DragDelta, Unit>, ? super Continuation<? super Unit>, ? extends Object> function2, AnchoredDraggableNode<T> anchoredDraggableNode, Continuation<? super AnchoredDraggableNode$drag$2> continuation) {
         super(3, continuation);
         this.$forEachDelta = function2;
         this.this$0 = anchoredDraggableNode;
@@ -43,12 +37,12 @@ final class AnchoredDraggableNode$drag$2<T> extends SuspendLambda implements Fun
         return anchoredDraggableNode$drag$2.invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.jvm.functions.Function3
-    public /* bridge */ /* synthetic */ Object invoke(AnchoredDragScope anchoredDragScope, Object obj, Continuation<? super Unit> continuation) {
+    @Override
+    public Object invoke(AnchoredDragScope anchoredDragScope, Object obj, Continuation<? super Unit> continuation) {
         return invoke(anchoredDragScope, (DraggableAnchors) ((DraggableAnchors) obj), continuation);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;
@@ -57,8 +51,8 @@ final class AnchoredDraggableNode$drag$2<T> extends SuspendLambda implements Fun
             final AnchoredDragScope anchoredDragScope = (AnchoredDragScope) this.L$0;
             Function2<Function1<? super DragEvent.DragDelta, Unit>, Continuation<? super Unit>, Object> function2 = this.$forEachDelta;
             final AnchoredDraggableNode<T> anchoredDraggableNode = this.this$0;
-            Function1<? super DragEvent.DragDelta, Unit> function1 = new Function1() { // from class: androidx.compose.foundation.gestures.AnchoredDraggableNode$drag$2$$ExternalSyntheticLambda1
-                @Override // kotlin.jvm.functions.Function1
+            Function1<? super DragEvent.DragDelta, Unit> function1 = new Function1() {
+                @Override
                 public final Object invoke(Object obj2) {
                     return AnchoredDraggableNode$drag$2.invokeSuspend$lambda$0(AnchoredDraggableNode.this, anchoredDragScope, (DragEvent.DragDelta) obj2);
                 }
@@ -75,8 +69,7 @@ final class AnchoredDraggableNode$drag$2<T> extends SuspendLambda implements Fun
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invokeSuspend$lambda$0(final AnchoredDraggableNode anchoredDraggableNode, final AnchoredDragScope anchoredDragScope, DragEvent.DragDelta dragDelta) {
+    static final Unit invokeSuspend$lambda$0(final AnchoredDraggableNode anchoredDraggableNode, final AnchoredDragScope anchoredDragScope, DragEvent.DragDelta dragDelta) {
         long m447reverseIfNeededMKHz9U;
         float m449toFloatk4lQ0M;
         OverscrollEffect overscrollEffect;
@@ -93,8 +86,8 @@ final class AnchoredDraggableNode$drag$2<T> extends SuspendLambda implements Fun
             overscrollEffect2 = anchoredDraggableNode.overscrollEffect;
             Intrinsics.checkNotNull(overscrollEffect2);
             m450toOffsettuRUvjQ = anchoredDraggableNode.m450toOffsettuRUvjQ(m449toFloatk4lQ0M);
-            Offset.m5092boximpl(overscrollEffect2.mo266applyToScrollRhakbz0(m450toOffsettuRUvjQ, NestedScrollSource.Companion.m6554getUserInputWNlRxjI(), new Function1() { // from class: androidx.compose.foundation.gestures.AnchoredDraggableNode$drag$2$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function1
+            Offset.m5092boximpl(overscrollEffect2.mo266applyToScrollRhakbz0(m450toOffsettuRUvjQ, NestedScrollSource.Companion.m6554getUserInputWNlRxjI(), new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     Offset invokeSuspend$lambda$0$0;
                     invokeSuspend$lambda$0$0 = AnchoredDraggableNode$drag$2.invokeSuspend$lambda$0$0(AnchoredDraggableNode.this, anchoredDragScope, (Offset) obj);
@@ -105,7 +98,6 @@ final class AnchoredDraggableNode$drag$2<T> extends SuspendLambda implements Fun
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Offset invokeSuspend$lambda$0$0(AnchoredDraggableNode anchoredDraggableNode, AnchoredDragScope anchoredDragScope, Offset offset) {
         AnchoredDraggableState anchoredDraggableState;
         float m449toFloatk4lQ0M;

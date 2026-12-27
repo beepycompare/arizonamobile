@@ -73,9 +73,7 @@ import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOnChangeListener<S>, T extends BaseOnSliderTouchListener<S>> extends View {
+abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOnChangeListener<S>, T extends BaseOnSliderTouchListener<S>> extends View {
     private static final int DEFAULT_LABEL_ANIMATION_ENTER_DURATION = 83;
     private static final int DEFAULT_LABEL_ANIMATION_EXIT_DURATION = 117;
     private static final String EXCEPTION_ILLEGAL_CONTINUOUS_MODE_TICK_COUNT = "The continuousModeTickCount(%s) must be greater than or equal to 0";
@@ -219,9 +217,7 @@ public abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOn
     private static final int LABEL_ANIMATION_ENTER_EASING_ATTR = R.attr.motionEasingEmphasizedInterpolator;
     private static final int LABEL_ANIMATION_EXIT_EASING_ATTR = R.attr.motionEasingEmphasizedAccelerateInterpolator;
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public enum FullCornerDirection {
+    private enum FullCornerDirection {
         BOTH,
         LEFT,
         RIGHT,
@@ -229,7 +225,6 @@ public abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOn
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes4.dex */
     public @interface Orientation {
     }
 
@@ -241,9 +236,7 @@ public abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOn
         return 0.0f;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$new$0$com-google-android-material-slider-BaseSlider  reason: not valid java name */
-    public /* synthetic */ void m9676lambda$new$0$comgoogleandroidmaterialsliderBaseSlider() {
+    void m9677lambda$new$0$comgoogleandroidmaterialsliderBaseSlider() {
         setActiveThumbIndex(-1);
         invalidate();
     }
@@ -292,22 +285,22 @@ public abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOn
         this.defaultThumbDrawables = new ArrayList();
         this.customThumbDrawablesForValues = Collections.emptyList();
         this.separationUnit = 0;
-        this.onScrollChangedListener = new ViewTreeObserver.OnScrollChangedListener() { // from class: com.google.android.material.slider.BaseSlider$$ExternalSyntheticLambda1
-            @Override // android.view.ViewTreeObserver.OnScrollChangedListener
+        this.onScrollChangedListener = new ViewTreeObserver.OnScrollChangedListener() {
+            @Override
             public final void onScrollChanged() {
                 BaseSlider.this.updateLabels();
             }
         };
-        this.onGlobalLayoutListener = new ViewTreeObserver.OnGlobalLayoutListener() { // from class: com.google.android.material.slider.BaseSlider$$ExternalSyntheticLambda2
-            @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
+        this.onGlobalLayoutListener = new ViewTreeObserver.OnGlobalLayoutListener() {
+            @Override
             public final void onGlobalLayout() {
                 BaseSlider.this.updateLabels();
             }
         };
-        this.resetActiveThumbIndex = new Runnable() { // from class: com.google.android.material.slider.BaseSlider$$ExternalSyntheticLambda3
-            @Override // java.lang.Runnable
+        this.resetActiveThumbIndex = new Runnable() {
+            @Override
             public final void run() {
-                BaseSlider.this.m9676lambda$new$0$comgoogleandroidmaterialsliderBaseSlider();
+                BaseSlider.this.m9677lambda$new$0$comgoogleandroidmaterialsliderBaseSlider();
             }
         };
         Context context2 = getContext();
@@ -566,20 +559,17 @@ public abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOn
         postInvalidate();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public List<Float> getValues() {
+    List<Float> getValues() {
         return new ArrayList(this.values);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setValues(Float... fArr) {
+    void setValues(Float... fArr) {
         ArrayList<Float> arrayList = new ArrayList<>();
         Collections.addAll(arrayList, fArr);
         setValuesInternal(arrayList);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setValues(List<Float> list) {
+    void setValues(List<Float> list) {
         setValuesInternal(new ArrayList<>(list));
     }
 
@@ -679,20 +669,17 @@ public abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOn
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setCustomThumbDrawable(int i) {
+    void setCustomThumbDrawable(int i) {
         setCustomThumbDrawable(getResources().getDrawable(i));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setCustomThumbDrawable(Drawable drawable) {
+    void setCustomThumbDrawable(Drawable drawable) {
         this.customThumbDrawable = initializeCustomThumbDrawable(drawable);
         this.customThumbDrawablesForValues.clear();
         postInvalidate();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setCustomThumbDrawablesForValues(int... iArr) {
+    void setCustomThumbDrawablesForValues(int... iArr) {
         Drawable[] drawableArr = new Drawable[iArr.length];
         for (int i = 0; i < iArr.length; i++) {
             drawableArr[i] = getResources().getDrawable(iArr[i]);
@@ -700,8 +687,7 @@ public abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOn
         setCustomThumbDrawablesForValues(drawableArr);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setCustomThumbDrawablesForValues(Drawable... drawableArr) {
+    void setCustomThumbDrawablesForValues(Drawable... drawableArr) {
         this.customThumbDrawable = null;
         this.customThumbDrawablesForValues = new ArrayList();
         for (Drawable drawable : drawableArr) {
@@ -744,8 +730,7 @@ public abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOn
         postInvalidate();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void setActiveThumbIndex(int i) {
+    protected void setActiveThumbIndex(int i) {
         this.activeThumbIdx = i;
     }
 
@@ -1390,7 +1375,7 @@ public abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOn
         return this.trackIconInactiveColor;
     }
 
-    @Override // android.view.View
+    @Override
     protected void onVisibilityChanged(View view, int i) {
         ViewOverlay contentViewOverlay;
         super.onVisibilityChanged(view, i);
@@ -1402,7 +1387,6 @@ public abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOn
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public ViewOverlay getContentViewOverlay() {
         ViewGroup contentView = ViewUtils.getContentView(this);
         if (contentView == null) {
@@ -1411,7 +1395,7 @@ public abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOn
         return contentView.getOverlay();
     }
 
-    @Override // android.view.View
+    @Override
     public void setEnabled(boolean z) {
         super.setEnabled(z);
         setLayerType(z ? 0 : 2, null);
@@ -1438,7 +1422,7 @@ public abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOn
         updateWidgetLayout(true);
     }
 
-    @Override // android.view.View
+    @Override
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
         this.thisAndAncestorsVisible = isShown();
@@ -1453,7 +1437,7 @@ public abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOn
         tooltipDrawable.setRelativeToView(ViewUtils.getContentView(this));
     }
 
-    @Override // android.view.View
+    @Override
     protected void onDetachedFromWindow() {
         BaseSlider<S, L, T>.AccessibilityEventSender accessibilityEventSender = this.accessibilityEventSender;
         if (accessibilityEventSender != null) {
@@ -1477,7 +1461,7 @@ public abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOn
         tooltipDrawable.detachView(contentView);
     }
 
-    @Override // android.view.View
+    @Override
     protected void onMeasure(int i, int i2) {
         int i3 = 0;
         if (this.labelBehavior == 1 || shouldAlwaysShowLabel()) {
@@ -1491,7 +1475,7 @@ public abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOn
         }
     }
 
-    @Override // android.view.View
+    @Override
     protected void onSizeChanged(int i, int i2, int i3, int i4) {
         if (isVertical()) {
             i = i2;
@@ -1558,7 +1542,6 @@ public abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOn
         updateTicksCoordinates();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void updateHaloHotspot() {
         RippleDrawable backgroundRipple;
         float normalizeValue = (normalizeValue(this.values.get(this.focusedThumbIdx).floatValue()) * this.trackWidth) + this.trackSidePadding;
@@ -1619,7 +1602,7 @@ public abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOn
         return focusRing != null && focusRing.isFocusRingEnabled();
     }
 
-    @Override // android.view.View
+    @Override
     protected void onDraw(Canvas canvas) {
         if (this.dirtyConfig) {
             validateConfigurationIfDirty();
@@ -1705,89 +1688,16 @@ public abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOn
         return (isRtl() || isVertical()) ? 1.0f - f3 : f3;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:50:0x00dd  */
-    /* JADX WARN: Removed duplicated region for block: B:51:0x00e3  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private void drawActiveTracks(Canvas canvas, int i, int i2) {
-        int calculateThumbTrackGapSize;
-        int i3;
-        BaseSlider<S, L, T> baseSlider = this;
-        float[] activeRange = baseSlider.getActiveRange();
-        int i4 = baseSlider.trackSidePadding;
-        float f = i;
-        float f2 = i4 + (activeRange[1] * f);
-        float f3 = i4 + (activeRange[0] * f);
-        if (f3 >= f2) {
-            baseSlider.activeTrackRect.setEmpty();
-            return;
-        }
-        FullCornerDirection fullCornerDirection = FullCornerDirection.NONE;
-        if (baseSlider.values.size() == 1 && !baseSlider.isCentered()) {
-            fullCornerDirection = (baseSlider.isRtl() || baseSlider.isVertical()) ? FullCornerDirection.RIGHT : FullCornerDirection.LEFT;
-        }
-        FullCornerDirection fullCornerDirection2 = fullCornerDirection;
-        int i5 = 0;
-        while (i5 < baseSlider.values.size()) {
-            if (baseSlider.values.size() > 1) {
-                if (i5 > 0) {
-                    f3 = baseSlider.valueToX(baseSlider.values.get(i5 - 1).floatValue());
-                }
-                f2 = baseSlider.valueToX(baseSlider.values.get(i5).floatValue());
-                if (baseSlider.isRtl() || baseSlider.isVertical()) {
-                    f2 = f3;
-                    f3 = f2;
-                }
-            }
-            int trackCornerSize = baseSlider.getTrackCornerSize();
-            int ordinal = fullCornerDirection2.ordinal();
-            if (ordinal == 1) {
-                f3 -= trackCornerSize;
-                calculateThumbTrackGapSize = baseSlider.calculateThumbTrackGapSize(i5);
-            } else {
-                if (ordinal == 2) {
-                    f3 += baseSlider.calculateThumbTrackGapSize(i5);
-                    f2 += trackCornerSize;
-                } else if (ordinal == 3) {
-                    if (i5 > 0) {
-                        f3 += baseSlider.calculateThumbTrackGapSize(i5 - 1);
-                        calculateThumbTrackGapSize = baseSlider.calculateThumbTrackGapSize(i5);
-                    } else if (activeRange[1] == 0.5f) {
-                        f3 += baseSlider.calculateThumbTrackGapSize(i5);
-                    } else if (activeRange[0] == 0.5f) {
-                        calculateThumbTrackGapSize = baseSlider.calculateThumbTrackGapSize(i5);
-                    }
-                }
-                float f4 = f3;
-                float f5 = f2;
-                i3 = (f4 > f5 ? 1 : (f4 == f5 ? 0 : -1));
-                RectF rectF = baseSlider.activeTrackRect;
-                if (i3 < 0) {
-                    rectF.setEmpty();
-                } else {
-                    float f6 = i2;
-                    int i6 = baseSlider.trackThickness;
-                    rectF.set(f4, f6 - (i6 / 2.0f), f5, f6 + (i6 / 2.0f));
-                    baseSlider.updateTrack(canvas, baseSlider.activeTrackPaint, baseSlider.activeTrackRect, trackCornerSize, fullCornerDirection2);
-                }
-                i5++;
-                baseSlider = this;
-                f3 = f4;
-                f2 = f5;
-            }
-            f2 -= calculateThumbTrackGapSize;
-            float f42 = f3;
-            float f52 = f2;
-            i3 = (f42 > f52 ? 1 : (f42 == f52 ? 0 : -1));
-            RectF rectF2 = baseSlider.activeTrackRect;
-            if (i3 < 0) {
-            }
-            i5++;
-            baseSlider = this;
-            f3 = f42;
-            f2 = f52;
-        }
+    private void drawActiveTracks(android.graphics.Canvas r17, int r18, int r19) {
+        /*
+            Method dump skipped, instructions count: 264
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.material.slider.BaseSlider.drawActiveTracks(android.graphics.Canvas, int, int):void");
     }
 
     private float calculateStartTrackCornerSize(float f) {
@@ -1873,79 +1783,121 @@ public abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOn
         return this.thumbTrackGapSize;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:17:0x0038  */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x0046  */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x005a  */
-    /* JADX WARN: Removed duplicated region for block: B:25:0x006b  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private void updateTrack(Canvas canvas, Paint paint, RectF rectF, float f, FullCornerDirection fullCornerDirection) {
-        int i;
-        if (rectF.isEmpty()) {
-            return;
-        }
-        float calculateStartTrackCornerSize = calculateStartTrackCornerSize(f);
-        float calculateEndTrackCornerSize = calculateEndTrackCornerSize(f);
-        int ordinal = fullCornerDirection.ordinal();
-        if (ordinal == 1) {
-            i = this.trackInsideCornerSize;
-        } else {
-            if (ordinal == 2) {
-                calculateStartTrackCornerSize = this.trackInsideCornerSize;
-            } else if (ordinal == 3) {
-                i = this.trackInsideCornerSize;
-                calculateStartTrackCornerSize = i;
-            }
-            paint.setStyle(Paint.Style.FILL);
-            paint.setStrokeCap(Paint.Cap.BUTT);
-            if (hasGapBetweenThumbAndTrack()) {
-                paint.setAntiAlias(true);
-            }
-            RectF rectF2 = new RectF(rectF);
-            if (isVertical()) {
-                this.rotationMatrix.mapRect(rectF2);
-            }
-            this.trackPath.reset();
-            if (rectF.width() < calculateStartTrackCornerSize + calculateEndTrackCornerSize) {
-                this.trackPath.addRoundRect(rectF2, getCornerRadii(calculateStartTrackCornerSize, calculateEndTrackCornerSize), Path.Direction.CW);
-                canvas.drawPath(this.trackPath, paint);
-                return;
-            }
-            float min = Math.min(calculateStartTrackCornerSize, calculateEndTrackCornerSize);
-            float max = Math.max(calculateStartTrackCornerSize, calculateEndTrackCornerSize);
-            canvas.save();
-            this.trackPath.addRoundRect(rectF2, min, min, Path.Direction.CW);
-            canvas.clipPath(this.trackPath);
-            int ordinal2 = fullCornerDirection.ordinal();
-            if (ordinal2 == 1) {
-                this.cornerRect.set(rectF.left, rectF.top, rectF.left + (2.0f * max), rectF.bottom);
-            } else {
-                RectF rectF3 = this.cornerRect;
-                if (ordinal2 == 2) {
-                    rectF3.set(rectF.right - (2.0f * max), rectF.top, rectF.right, rectF.bottom);
-                } else {
-                    rectF3.set(rectF.centerX() - max, rectF.top, rectF.centerX() + max, rectF.bottom);
-                }
-            }
-            if (isVertical()) {
-                this.rotationMatrix.mapRect(this.cornerRect);
-            }
-            canvas.drawRoundRect(this.cornerRect, max, max, paint);
-            canvas.restore();
-            return;
-        }
-        calculateEndTrackCornerSize = i;
-        paint.setStyle(Paint.Style.FILL);
-        paint.setStrokeCap(Paint.Cap.BUTT);
-        if (hasGapBetweenThumbAndTrack()) {
-        }
-        RectF rectF22 = new RectF(rectF);
-        if (isVertical()) {
-        }
-        this.trackPath.reset();
-        if (rectF.width() < calculateStartTrackCornerSize + calculateEndTrackCornerSize) {
-        }
+    private void updateTrack(android.graphics.Canvas r7, android.graphics.Paint r8, android.graphics.RectF r9, float r10, com.google.android.material.slider.BaseSlider.FullCornerDirection r11) {
+        /*
+            r6 = this;
+            boolean r0 = r9.isEmpty()
+            if (r0 == 0) goto L7
+            return
+        L7:
+            float r0 = r6.calculateStartTrackCornerSize(r10)
+            float r10 = r6.calculateEndTrackCornerSize(r10)
+            int r1 = r11.ordinal()
+            r2 = 2
+            r3 = 1
+            if (r1 == r3) goto L25
+            if (r1 == r2) goto L21
+            r4 = 3
+            if (r1 == r4) goto L1d
+            goto L28
+        L1d:
+            int r10 = r6.trackInsideCornerSize
+            float r0 = (float) r10
+            goto L27
+        L21:
+            int r0 = r6.trackInsideCornerSize
+            float r0 = (float) r0
+            goto L28
+        L25:
+            int r10 = r6.trackInsideCornerSize
+        L27:
+            float r10 = (float) r10
+        L28:
+            android.graphics.Paint$Style r1 = android.graphics.Paint.Style.FILL
+            r8.setStyle(r1)
+            android.graphics.Paint$Cap r1 = android.graphics.Paint.Cap.BUTT
+            r8.setStrokeCap(r1)
+            boolean r1 = r6.hasGapBetweenThumbAndTrack()
+            if (r1 == 0) goto L3b
+            r8.setAntiAlias(r3)
+        L3b:
+            android.graphics.RectF r1 = new android.graphics.RectF
+            r1.<init>(r9)
+            boolean r4 = r6.isVertical()
+            if (r4 == 0) goto L4b
+            android.graphics.Matrix r4 = r6.rotationMatrix
+            r4.mapRect(r1)
+        L4b:
+            android.graphics.Path r4 = r6.trackPath
+            r4.reset()
+            float r4 = r9.width()
+            float r5 = r0 + r10
+            int r4 = (r4 > r5 ? 1 : (r4 == r5 ? 0 : -1))
+            if (r4 < 0) goto L6b
+            android.graphics.Path r9 = r6.trackPath
+            float[] r10 = r6.getCornerRadii(r0, r10)
+            android.graphics.Path$Direction r11 = android.graphics.Path.Direction.CW
+            r9.addRoundRect(r1, r10, r11)
+            android.graphics.Path r6 = r6.trackPath
+            r7.drawPath(r6, r8)
+            return
+        L6b:
+            float r4 = java.lang.Math.min(r0, r10)
+            float r10 = java.lang.Math.max(r0, r10)
+            r7.save()
+            android.graphics.Path r0 = r6.trackPath
+            android.graphics.Path$Direction r5 = android.graphics.Path.Direction.CW
+            r0.addRoundRect(r1, r4, r4, r5)
+            android.graphics.Path r0 = r6.trackPath
+            r7.clipPath(r0)
+            int r11 = r11.ordinal()
+            r0 = 1073741824(0x40000000, float:2.0)
+            if (r11 == r3) goto Lae
+            android.graphics.RectF r1 = r6.cornerRect
+            if (r11 == r2) goto La0
+            float r11 = r9.centerX()
+            float r11 = r11 - r10
+            float r0 = r9.top
+            float r2 = r9.centerX()
+            float r2 = r2 + r10
+            float r9 = r9.bottom
+            r1.set(r11, r0, r2, r9)
+            goto Lbd
+        La0:
+            float r11 = r9.right
+            float r0 = r0 * r10
+            float r11 = r11 - r0
+            float r0 = r9.top
+            float r2 = r9.right
+            float r9 = r9.bottom
+            r1.set(r11, r0, r2, r9)
+            goto Lbd
+        Lae:
+            android.graphics.RectF r11 = r6.cornerRect
+            float r1 = r9.left
+            float r2 = r9.top
+            float r3 = r9.left
+            float r0 = r0 * r10
+            float r3 = r3 + r0
+            float r9 = r9.bottom
+            r11.set(r1, r2, r3, r9)
+        Lbd:
+            boolean r9 = r6.isVertical()
+            if (r9 == 0) goto Lca
+            android.graphics.Matrix r9 = r6.rotationMatrix
+            android.graphics.RectF r11 = r6.cornerRect
+            r9.mapRect(r11)
+        Lca:
+            android.graphics.RectF r6 = r6.cornerRect
+            r7.drawRoundRect(r6, r10, r10, r8)
+            r7.restore()
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.material.slider.BaseSlider.updateTrack(android.graphics.Canvas, android.graphics.Paint, android.graphics.RectF, float, com.google.android.material.slider.BaseSlider$FullCornerDirection):void");
     }
 
     private float[] getCornerRadii(float f, float f2) {
@@ -2117,7 +2069,7 @@ public abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOn
         return null;
     }
 
-    @Override // android.view.View
+    @Override
     protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
         super.onLayout(z, i, i2, i3, i4);
         this.viewRect.left = 0;
@@ -2130,7 +2082,7 @@ public abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOn
         ViewCompat.setSystemGestureExclusionRects(this, this.exclusionRects);
     }
 
-    @Override // android.view.View
+    @Override
     public boolean onTouchEvent(MotionEvent motionEvent) {
         if (isEnabled()) {
             float y = isVertical() ? motionEvent.getY() : motionEvent.getX();
@@ -2283,7 +2235,6 @@ public abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOn
         return snapThumbToValue(this.activeThumbIdx, f);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public boolean snapThumbToValue(int i, float f) {
         this.focusedThumbIdx = i;
         if (Math.abs(f - this.values.get(i).floatValue()) < THRESHOLD) {
@@ -2328,8 +2279,7 @@ public abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOn
         return (f2 * (f3 - this.valueTo)) + f3;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void setSeparationUnit(int i) {
+    protected void setSeparationUnit(int i) {
         this.separationUnit = i;
         this.dirtyConfig = true;
         postInvalidate();
@@ -2371,18 +2321,16 @@ public abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOn
         }
         ofFloat.setDuration(resolveThemeDuration);
         ofFloat.setInterpolator(resolveThemeInterpolator);
-        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.google.android.material.slider.BaseSlider$$ExternalSyntheticLambda0
-            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+            @Override
             public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                BaseSlider.this.m9675x2eeddb89(valueAnimator);
+                BaseSlider.this.m9676x2eeddb89(valueAnimator);
             }
         });
         return ofFloat;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$createLabelAnimator$1$com-google-android-material-slider-BaseSlider  reason: not valid java name */
-    public /* synthetic */ void m9675x2eeddb89(ValueAnimator valueAnimator) {
+    void m9676x2eeddb89(ValueAnimator valueAnimator) {
         float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
         for (TooltipDrawable tooltipDrawable : this.labels) {
             tooltipDrawable.setRevealFraction(floatValue);
@@ -2390,7 +2338,6 @@ public abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOn
         postInvalidateOnAnimation();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void updateLabels() {
         updateLabelPivots();
         int i = this.labelBehavior;
@@ -2443,13 +2390,13 @@ public abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOn
         return this.thisAndAncestorsVisible;
     }
 
-    @Override // android.view.View
+    @Override
     public void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setVisibleToUser(false);
     }
 
-    @Override // android.view.View
+    @Override
     public void onVisibilityAggregated(boolean z) {
         super.onVisibilityAggregated(z);
         this.thisAndAncestorsVisible = z;
@@ -2461,8 +2408,8 @@ public abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOn
             ValueAnimator createLabelAnimator = createLabelAnimator(false);
             this.labelsOutAnimator = createLabelAnimator;
             this.labelsInAnimator = null;
-            createLabelAnimator.addListener(new AnimatorListenerAdapter() { // from class: com.google.android.material.slider.BaseSlider.1
-                @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+            createLabelAnimator.addListener(new AnimatorListenerAdapter() {
+                @Override
                 public void onAnimationEnd(Animator animator) {
                     super.onAnimationEnd(animator);
                     ViewOverlay contentViewOverlay = BaseSlider.this.getContentViewOverlay();
@@ -2500,7 +2447,6 @@ public abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOn
         setValueForLabel(it.next(), this.values.get(this.focusedThumbIdx).floatValue());
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public String formatValue(float f) {
         if (hasLabelFormatter()) {
             return this.formatter.getFormattedValue(f);
@@ -2629,7 +2575,7 @@ public abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOn
         }
     }
 
-    @Override // android.view.View
+    @Override
     protected void drawableStateChanged() {
         super.drawableStateChanged();
         this.inactiveTrackPaint.setColor(getColorForState(this.trackColorInactive));
@@ -2659,7 +2605,7 @@ public abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOn
         this.forceDrawCompatHalo = z;
     }
 
-    @Override // android.view.View, android.view.KeyEvent.Callback
+    @Override
     public boolean onKeyDown(int i, KeyEvent keyEvent) {
         if (!isEnabled()) {
             return super.onKeyDown(i, keyEvent);
@@ -2687,7 +2633,7 @@ public abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOn
         }
     }
 
-    @Override // android.view.View, android.view.KeyEvent.Callback
+    @Override
     public boolean onKeyUp(int i, KeyEvent keyEvent) {
         this.isLongPress = false;
         return super.onKeyUp(i, keyEvent);
@@ -2756,7 +2702,6 @@ public abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOn
         return f;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public float calculateStepIncrement(int i) {
         float f;
         float f2;
@@ -2764,7 +2709,7 @@ public abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOn
         return (this.valueTo - this.valueFrom) / calculateStepIncrement <= i ? calculateStepIncrement : Math.round(f / f2) * calculateStepIncrement;
     }
 
-    @Override // android.view.View
+    @Override
     protected void onFocusChanged(boolean z, int i, Rect rect) {
         super.onFocusChanged(z, i, rect);
         if (!z) {
@@ -2799,17 +2744,17 @@ public abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOn
         return this.accessibilityHelper.getAccessibilityFocusedVirtualViewId();
     }
 
-    @Override // android.view.View
+    @Override
     public CharSequence getAccessibilityClassName() {
         return SeekBar.class.getName();
     }
 
-    @Override // android.view.View
+    @Override
     public boolean dispatchHoverEvent(MotionEvent motionEvent) {
         return this.accessibilityHelper.dispatchHoverEvent(motionEvent) || super.dispatchHoverEvent(motionEvent);
     }
 
-    @Override // android.view.View
+    @Override
     public boolean dispatchKeyEvent(KeyEvent keyEvent) {
         return super.dispatchKeyEvent(keyEvent);
     }
@@ -2825,9 +2770,7 @@ public abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOn
         postDelayed(this.accessibilityEventSender, 200L);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public class AccessibilityEventSender implements Runnable {
+    private class AccessibilityEventSender implements Runnable {
         int virtualViewId;
 
         private AccessibilityEventSender() {
@@ -2838,15 +2781,14 @@ public abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOn
             this.virtualViewId = i;
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             BaseSlider.this.accessibilityHelper.sendEventForVirtualView(this.virtualViewId, 4);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // android.view.View
-    public Parcelable onSaveInstanceState() {
+    @Override
+    protected Parcelable onSaveInstanceState() {
         SliderState sliderState = new SliderState(super.onSaveInstanceState());
         sliderState.valueFrom = this.valueFrom;
         sliderState.valueTo = this.valueTo;
@@ -2856,9 +2798,8 @@ public abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOn
         return sliderState;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // android.view.View
-    public void onRestoreInstanceState(Parcelable parcelable) {
+    @Override
+    protected void onRestoreInstanceState(Parcelable parcelable) {
         SliderState sliderState = (SliderState) parcelable;
         super.onRestoreInstanceState(sliderState.getSuperState());
         this.valueFrom = sliderState.valueFrom;
@@ -2870,18 +2811,14 @@ public abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOn
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class SliderState extends View.BaseSavedState {
-        public static final Parcelable.Creator<SliderState> CREATOR = new Parcelable.Creator<SliderState>() { // from class: com.google.android.material.slider.BaseSlider.SliderState.1
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.Creator
+    static class SliderState extends View.BaseSavedState {
+        public static final Parcelable.Creator<SliderState> CREATOR = new Parcelable.Creator<SliderState>() {
+            @Override
             public SliderState createFromParcel(Parcel parcel) {
                 return new SliderState(parcel);
             }
 
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.Creator
+            @Override
             public SliderState[] newArray(int i) {
                 return new SliderState[i];
             }
@@ -2907,7 +2844,7 @@ public abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOn
             this.hasFocus = parcel.createBooleanArray()[0];
         }
 
-        @Override // android.view.View.BaseSavedState, android.view.AbsSavedState, android.os.Parcelable
+        @Override
         public void writeToParcel(Parcel parcel, int i) {
             super.writeToParcel(parcel, i);
             parcel.writeFloat(this.valueFrom);
@@ -2931,7 +2868,6 @@ public abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOn
         rect.set((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
     }
 
-    /* loaded from: classes4.dex */
     public static class AccessibilityHelper extends ExploreByTouchHelper {
         private final BaseSlider<?, ?, ?> slider;
         final Rect virtualViewBounds;
@@ -2942,7 +2878,7 @@ public abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOn
             this.slider = baseSlider;
         }
 
-        @Override // androidx.customview.widget.ExploreByTouchHelper
+        @Override
         protected int getVirtualViewAt(float f, float f2) {
             for (int i = 0; i < this.slider.getValues().size(); i++) {
                 this.slider.updateBoundsForVirtualViewId(i, this.virtualViewBounds);
@@ -2953,14 +2889,14 @@ public abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOn
             return -1;
         }
 
-        @Override // androidx.customview.widget.ExploreByTouchHelper
+        @Override
         protected void getVisibleVirtualViews(List<Integer> list) {
             for (int i = 0; i < this.slider.getValues().size(); i++) {
                 list.add(Integer.valueOf(i));
             }
         }
 
-        @Override // androidx.customview.widget.ExploreByTouchHelper
+        @Override
         protected void onPopulateNodeForVirtualView(int i, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
             accessibilityNodeInfoCompat.addAction(AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_SET_PROGRESS);
             List<Float> values = this.slider.getValues();
@@ -3016,7 +2952,7 @@ public abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOn
             return "";
         }
 
-        @Override // androidx.customview.widget.ExploreByTouchHelper
+        @Override
         protected boolean onPerformActionForVirtualView(int i, int i2, Bundle bundle) {
             if (this.slider.isEnabled()) {
                 if (i2 == 4096 || i2 == 8192) {

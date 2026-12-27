@@ -1,7 +1,6 @@
 package com.google.android.material.internal;
 
 import android.animation.TimeInterpolator;
-/* loaded from: classes4.dex */
 public class ReversableAnimatedValueInterpolator implements TimeInterpolator {
     private final TimeInterpolator sourceInterpolator;
 
@@ -13,7 +12,7 @@ public class ReversableAnimatedValueInterpolator implements TimeInterpolator {
         return z ? timeInterpolator : new ReversableAnimatedValueInterpolator(timeInterpolator);
     }
 
-    @Override // android.animation.TimeInterpolator
+    @Override
     public float getInterpolation(float f) {
         return 1.0f - this.sourceInterpolator.getInterpolation(f);
     }

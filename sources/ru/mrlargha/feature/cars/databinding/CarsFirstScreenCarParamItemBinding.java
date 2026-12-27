@@ -9,7 +9,6 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.cars.R;
-/* loaded from: classes6.dex */
 public final class CarsFirstScreenCarParamItemBinding implements ViewBinding {
     public final ConstraintLayout carsFirstScreenCarParamItem;
     public final ImageView itemIc;
@@ -23,7 +22,7 @@ public final class CarsFirstScreenCarParamItemBinding implements ViewBinding {
         this.itemValue = textView;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

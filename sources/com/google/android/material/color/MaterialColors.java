@@ -11,7 +11,6 @@ import androidx.core.graphics.ColorUtils;
 import com.google.android.material.color.utilities.Blend;
 import com.google.android.material.color.utilities.Hct;
 import com.google.android.material.resources.MaterialAttributes;
-/* loaded from: classes4.dex */
 public class MaterialColors {
     public static final float ALPHA_DISABLED = 0.38f;
     public static final float ALPHA_DISABLED_LOW = 0.12f;
@@ -134,7 +133,7 @@ public class MaterialColors {
         if (z) {
             return new ColorRoles(getColorRole(i, 40), getColorRole(i, 100), getColorRole(i, 90), getColorRole(i, 10));
         }
-        return new ColorRoles(getColorRole(i, TONE_ACCENT_DARK), getColorRole(i, 20), getColorRole(i, 30), getColorRole(i, 90));
+        return new ColorRoles(getColorRole(i, 80), getColorRole(i, 20), getColorRole(i, 30), getColorRole(i, 90));
     }
 
     public static int getSurfaceContainerFromSeed(Context context, int i) {
@@ -142,11 +141,10 @@ public class MaterialColors {
     }
 
     public static int getSurfaceContainerHighFromSeed(Context context, int i) {
-        return getColorRole(i, isLightTheme(context) ? TONE_SURFACE_CONTAINER_HIGH_LIGHT : 17, 6);
+        return getColorRole(i, isLightTheme(context) ? 92 : 17, 6);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean isLightTheme(Context context) {
+    static boolean isLightTheme(Context context) {
         return MaterialAttributes.resolveBoolean(context, R.attr.isLightTheme, true);
     }
 

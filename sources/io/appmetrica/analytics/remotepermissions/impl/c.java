@@ -6,21 +6,17 @@ import io.appmetrica.analytics.remotepermissions.internal.config.FeatureConfig;
 import java.util.HashSet;
 import org.json.JSONArray;
 import org.json.JSONObject;
-/* loaded from: classes5.dex */
 public final class c implements JsonParser {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final String f1428a = "permissions";
+    public final String f1427a = "permissions";
     public final String b = "name";
     public final String c = "list";
     public final String d = "enabled";
 
-    @Override // io.appmetrica.analytics.coreapi.internal.data.Parser
-    /* renamed from: a */
+    @Override
     public final FeatureConfig parse(JSONObject jSONObject) {
         JSONArray optJSONArray;
         HashSet hashSet = new HashSet();
-        JSONObject optJSONObject = jSONObject.optJSONObject(this.f1428a);
+        JSONObject optJSONObject = jSONObject.optJSONObject(this.f1427a);
         if (optJSONObject != null && (optJSONArray = optJSONObject.optJSONArray(this.c)) != null) {
             int length = optJSONArray.length();
             for (int i = 0; i < length; i++) {
@@ -40,7 +36,7 @@ public final class c implements JsonParser {
         return (FeatureConfig) JsonParser.DefaultImpls.parseOrNull(this, jSONObject);
     }
 
-    @Override // io.appmetrica.analytics.coreapi.internal.data.Parser
+    @Override
     public final Object parseOrNull(JSONObject jSONObject) {
         return (FeatureConfig) JsonParser.DefaultImpls.parseOrNull(this, jSONObject);
     }

@@ -6,7 +6,6 @@ import io.reactivex.MaybeObserver;
 import io.reactivex.MaybeSource;
 import io.reactivex.disposables.Disposable;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class MaybeCache<T> extends Maybe<T> implements MaybeObserver<T> {
     static final CacheDisposable[] EMPTY = new CacheDisposable[0];
     static final CacheDisposable[] TERMINATED = new CacheDisposable[0];
@@ -15,7 +14,7 @@ public final class MaybeCache<T> extends Maybe<T> implements MaybeObserver<T> {
     final AtomicReference<MaybeSource<T>> source;
     T value;
 
-    @Override // io.reactivex.MaybeObserver
+    @Override
     public void onSubscribe(Disposable disposable) {
     }
 
@@ -23,7 +22,7 @@ public final class MaybeCache<T> extends Maybe<T> implements MaybeObserver<T> {
         this.source = new AtomicReference<>(maybeSource);
     }
 
-    @Override // io.reactivex.Maybe
+    @Override
     protected void subscribeActual(MaybeObserver<? super T> maybeObserver) {
         CacheDisposable<T> cacheDisposable = new CacheDisposable<>(maybeObserver, this);
         maybeObserver.onSubscribe(cacheDisposable);
@@ -52,7 +51,7 @@ public final class MaybeCache<T> extends Maybe<T> implements MaybeObserver<T> {
         }
     }
 
-    @Override // io.reactivex.MaybeObserver
+    @Override
     public void onSuccess(T t) {
         CacheDisposable<T>[] andSet;
         this.value = t;
@@ -63,7 +62,7 @@ public final class MaybeCache<T> extends Maybe<T> implements MaybeObserver<T> {
         }
     }
 
-    @Override // io.reactivex.MaybeObserver
+    @Override
     public void onError(Throwable th) {
         CacheDisposable<T>[] andSet;
         this.error = th;
@@ -74,7 +73,7 @@ public final class MaybeCache<T> extends Maybe<T> implements MaybeObserver<T> {
         }
     }
 
-    @Override // io.reactivex.MaybeObserver
+    @Override
     public void onComplete() {
         CacheDisposable<T>[] andSet;
         for (CacheDisposable<T> cacheDisposable : this.observers.getAndSet(TERMINATED)) {
@@ -134,9 +133,7 @@ public final class MaybeCache<T> extends Maybe<T> implements MaybeObserver<T> {
         } while (!MutatorMutex$$ExternalSyntheticBackportWithForwarding0.m(this.observers, cacheDisposableArr, cacheDisposableArr2));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class CacheDisposable<T> extends AtomicReference<MaybeCache<T>> implements Disposable {
+    static final class CacheDisposable<T> extends AtomicReference<MaybeCache<T>> implements Disposable {
         private static final long serialVersionUID = -5791853038359966195L;
         final MaybeObserver<? super T> downstream;
 
@@ -145,7 +142,7 @@ public final class MaybeCache<T> extends Maybe<T> implements MaybeObserver<T> {
             this.downstream = maybeObserver;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             MaybeCache<T> andSet = getAndSet(null);
             if (andSet != null) {
@@ -153,7 +150,7 @@ public final class MaybeCache<T> extends Maybe<T> implements MaybeObserver<T> {
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return get() == null;
         }

@@ -3,8 +3,7 @@ package androidx.core.provider;
 import android.util.Base64;
 import androidx.core.util.Preconditions;
 import java.util.List;
-import kotlin.UByte$$ExternalSyntheticBackport0;
-/* loaded from: classes2.dex */
+import kotlin.UByte$$ExternalSyntheticBackportN;
 public final class FontRequest {
     private final List<List<byte[]>> mCertificates;
     private final int mCertificatesArray;
@@ -57,7 +56,7 @@ public final class FontRequest {
     private String createIdentifier(String str, String str2, String str3, String str4, String str5) {
         StringBuilder sb = new StringBuilder();
         sb.append(str).append("-").append(str2).append("-").append(str3).append("-").append(str4);
-        if (str5 != null && !UByte$$ExternalSyntheticBackport0.m10048m(str5)) {
+        if (str5 != null && !UByte$$ExternalSyntheticBackportN.mNm(str5)) {
             sb.append("-VF");
         }
         return sb.toString();
@@ -88,8 +87,7 @@ public final class FontRequest {
         return this.mIdentifier;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public String getId() {
+    String getId() {
         return this.mIdentifier;
     }
 

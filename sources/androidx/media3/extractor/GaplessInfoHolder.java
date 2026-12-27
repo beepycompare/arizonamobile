@@ -8,7 +8,6 @@ import com.google.common.base.Predicate;
 import com.google.common.collect.UnmodifiableIterator;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-/* loaded from: classes3.dex */
 public final class GaplessInfoHolder {
     private static final Pattern GAPLESS_COMMENT_PATTERN = Pattern.compile("^ [0-9a-fA-F]{8} ([0-9a-fA-F]{8}) ([0-9a-fA-F]{8})");
     private static final String GAPLESS_DESCRIPTION = "iTunSMPB";
@@ -17,8 +16,8 @@ public final class GaplessInfoHolder {
     public int encoderPadding = -1;
 
     public boolean setFromMetadata(Metadata metadata) {
-        UnmodifiableIterator it = metadata.getMatchingEntries(CommentFrame.class, new Predicate() { // from class: androidx.media3.extractor.GaplessInfoHolder$$ExternalSyntheticLambda0
-            @Override // com.google.common.base.Predicate
+        UnmodifiableIterator it = metadata.getMatchingEntries(CommentFrame.class, new Predicate() {
+            @Override
             public final boolean apply(Object obj) {
                 boolean equals;
                 equals = ((CommentFrame) obj).description.equals(GaplessInfoHolder.GAPLESS_DESCRIPTION);
@@ -30,8 +29,8 @@ public final class GaplessInfoHolder {
                 return true;
             }
         }
-        UnmodifiableIterator it2 = metadata.getMatchingEntries(InternalFrame.class, new Predicate() { // from class: androidx.media3.extractor.GaplessInfoHolder$$ExternalSyntheticLambda1
-            @Override // com.google.common.base.Predicate
+        UnmodifiableIterator it2 = metadata.getMatchingEntries(InternalFrame.class, new Predicate() {
+            @Override
             public final boolean apply(Object obj) {
                 return GaplessInfoHolder.lambda$setFromMetadata$1((InternalFrame) obj);
             }
@@ -44,8 +43,7 @@ public final class GaplessInfoHolder {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ boolean lambda$setFromMetadata$1(InternalFrame internalFrame) {
+    static boolean lambda$setFromMetadata$1(InternalFrame internalFrame) {
         return internalFrame.domain.equals(GAPLESS_DOMAIN) && internalFrame.description.equals(GAPLESS_DESCRIPTION);
     }
 

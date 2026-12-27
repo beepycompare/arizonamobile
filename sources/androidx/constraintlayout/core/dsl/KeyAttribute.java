@@ -1,7 +1,6 @@
 package androidx.constraintlayout.core.dsl;
 
 import androidx.constraintlayout.core.motion.utils.TypedValues;
-/* loaded from: classes2.dex */
 public class KeyAttribute extends Keys {
     private int mFrame;
     private String mTarget;
@@ -22,13 +21,11 @@ public class KeyAttribute extends Keys {
     private float mTranslationY = Float.NaN;
     private float mTranslationZ = Float.NaN;
 
-    /* loaded from: classes2.dex */
     public enum Fit {
         SPLINE,
         LINEAR
     }
 
-    /* loaded from: classes2.dex */
     public enum Visibility {
         VISIBLE,
         INVISIBLE,
@@ -177,8 +174,7 @@ public class KeyAttribute extends Keys {
         return sb.toString();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void attributesToString(StringBuilder sb) {
+    protected void attributesToString(StringBuilder sb) {
         append(sb, TypedValues.AttributesType.S_TARGET, this.mTarget);
         sb.append("frame:").append(this.mFrame).append(",\n");
         append(sb, "easing", this.mTransitionEasing);

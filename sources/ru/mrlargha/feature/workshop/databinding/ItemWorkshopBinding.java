@@ -9,7 +9,6 @@ import androidx.cardview.widget.CardView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.workshop.R;
-/* loaded from: classes6.dex */
 public final class ItemWorkshopBinding implements ViewBinding {
     public final ImageView ivItemImage;
     public final CardView parentLayout;
@@ -25,7 +24,7 @@ public final class ItemWorkshopBinding implements ViewBinding {
         this.tvTitleText = textView;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public CardView getRoot() {
         return this.rootView;
     }

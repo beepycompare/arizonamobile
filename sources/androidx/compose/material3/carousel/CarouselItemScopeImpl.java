@@ -21,9 +21,7 @@ import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function3;
 import okhttp3.internal.ws.WebSocketProtocol;
-/* compiled from: CarouselItemScope.kt */
 @Metadata(d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0001\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0019\u0010\t\u001a\u00020\n*\u00020\n2\u0006\u0010\u000b\u001a\u00020\fH\u0017¢\u0006\u0002\u0010\rJ!\u0010\u000e\u001a\u00020\n*\u00020\n2\u0006\u0010\u000f\u001a\u00020\u00102\u0006\u0010\u000b\u001a\u00020\fH\u0017¢\u0006\u0002\u0010\u0011J\u0015\u0010\u0012\u001a\u00020\u00132\u0006\u0010\u000b\u001a\u00020\fH\u0017¢\u0006\u0002\u0010\u0014R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0006\u001a\u00020\u00038VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u0007\u0010\b¨\u0006\u0015"}, d2 = {"Landroidx/compose/material3/carousel/CarouselItemScopeImpl;", "Landroidx/compose/material3/carousel/CarouselItemScope;", "itemInfo", "Landroidx/compose/material3/carousel/CarouselItemDrawInfo;", "<init>", "(Landroidx/compose/material3/carousel/CarouselItemDrawInfo;)V", "carouselItemDrawInfo", "getCarouselItemDrawInfo", "()Landroidx/compose/material3/carousel/CarouselItemDrawInfo;", "maskClip", "Landroidx/compose/ui/Modifier;", "shape", "Landroidx/compose/ui/graphics/Shape;", "(Landroidx/compose/ui/Modifier;Landroidx/compose/ui/graphics/Shape;Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/Modifier;", "maskBorder", "border", "Landroidx/compose/foundation/BorderStroke;", "(Landroidx/compose/ui/Modifier;Landroidx/compose/foundation/BorderStroke;Landroidx/compose/ui/graphics/Shape;Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/Modifier;", "rememberMaskShape", "Landroidx/compose/foundation/shape/GenericShape;", "(Landroidx/compose/ui/graphics/Shape;Landroidx/compose/runtime/Composer;I)Landroidx/compose/foundation/shape/GenericShape;", "material3"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class CarouselItemScopeImpl implements CarouselItemScope {
     public static final int $stable = 8;
     private final CarouselItemDrawInfo itemInfo;
@@ -32,12 +30,12 @@ public final class CarouselItemScopeImpl implements CarouselItemScope {
         this.itemInfo = carouselItemDrawInfo;
     }
 
-    @Override // androidx.compose.material3.carousel.CarouselItemScope
+    @Override
     public CarouselItemDrawInfo getCarouselItemDrawInfo() {
         return this.itemInfo;
     }
 
-    @Override // androidx.compose.material3.carousel.CarouselItemScope
+    @Override
     public Modifier maskClip(Modifier modifier, Shape shape, Composer composer, int i) {
         composer.startReplaceGroup(440683050);
         ComposerKt.sourceInformation(composer, "C(maskClip)N(shape)81@3262L32:CarouselItemScope.kt#dcf9yb");
@@ -52,7 +50,7 @@ public final class CarouselItemScopeImpl implements CarouselItemScope {
         return clip;
     }
 
-    @Override // androidx.compose.material3.carousel.CarouselItemScope
+    @Override
     public Modifier maskBorder(Modifier modifier, BorderStroke borderStroke, Shape shape, Composer composer, int i) {
         composer.startReplaceGroup(610897768);
         ComposerKt.sourceInformation(composer, "C(maskBorder)N(border,shape)85@3421L32:CarouselItemScope.kt#dcf9yb");
@@ -67,7 +65,7 @@ public final class CarouselItemScopeImpl implements CarouselItemScope {
         return border;
     }
 
-    @Override // androidx.compose.material3.carousel.CarouselItemScope
+    @Override
     public GenericShape rememberMaskShape(final Shape shape, Composer composer, int i) {
         composer.startReplaceGroup(152582312);
         ComposerKt.sourceInformation(composer, "C(rememberMaskShape)N(shape)89@3572L7,90@3595L327:CarouselItemScope.kt#dcf9yb");
@@ -83,8 +81,8 @@ public final class CarouselItemScopeImpl implements CarouselItemScope {
         boolean changed = composer.changed(carouselItemDrawInfo) | composer.changed(density);
         Object rememberedValue = composer.rememberedValue();
         if (changed || rememberedValue == Composer.Companion.getEmpty()) {
-            rememberedValue = new GenericShape(new Function3() { // from class: androidx.compose.material3.carousel.CarouselItemScopeImpl$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function3
+            rememberedValue = new GenericShape(new Function3() {
+                @Override
                 public final Object invoke(Object obj, Object obj2, Object obj3) {
                     return CarouselItemScopeImpl.rememberMaskShape$lambda$1$lambda$0(CarouselItemScopeImpl.this, shape, density, (Path) obj, (Size) obj2, (LayoutDirection) obj3);
                 }
@@ -100,8 +98,7 @@ public final class CarouselItemScopeImpl implements CarouselItemScope {
         return genericShape;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit rememberMaskShape$lambda$1$lambda$0(CarouselItemScopeImpl carouselItemScopeImpl, Shape shape, Density density, Path path, Size size, LayoutDirection layoutDirection) {
+    static final Unit rememberMaskShape$lambda$1$lambda$0(CarouselItemScopeImpl carouselItemScopeImpl, Shape shape, Density density, Path path, Size size, LayoutDirection layoutDirection) {
         Rect intersect = carouselItemScopeImpl.getCarouselItemDrawInfo().getMaskRect().intersect(SizeKt.m5193toRectuvyYCjk(size.m5177unboximpl()));
         OutlineKt.addOutline(path, shape.mo344createOutlinePq9zytI(intersect.m5136getSizeNHjbRc(), layoutDirection, density));
         path.mo5240translatek4lQ0M(Offset.m5095constructorimpl((Float.floatToRawIntBits(intersect.getLeft()) << 32) | (Float.floatToRawIntBits(intersect.getTop()) & 4294967295L)));

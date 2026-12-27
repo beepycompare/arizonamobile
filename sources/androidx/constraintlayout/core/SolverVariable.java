@@ -3,7 +3,6 @@ package androidx.constraintlayout.core;
 import androidx.exifinterface.media.ExifInterface;
 import java.util.Arrays;
 import java.util.HashSet;
-/* loaded from: classes2.dex */
 public class SolverVariable implements Comparable<SolverVariable> {
     private static final boolean DO_NOT_USE = false;
     private static final boolean INTERNAL_DEBUG = false;
@@ -41,7 +40,6 @@ public class SolverVariable implements Comparable<SolverVariable> {
     public int strength;
     public int usageInRowCount;
 
-    /* loaded from: classes2.dex */
     public enum Type {
         UNRESTRICTED,
         CONSTANT,
@@ -50,8 +48,7 @@ public class SolverVariable implements Comparable<SolverVariable> {
         UNKNOWN
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void increaseErrorId() {
+    static void increaseErrorId() {
         sUniqueErrorId++;
     }
 
@@ -268,7 +265,7 @@ public class SolverVariable implements Comparable<SolverVariable> {
         this.mType = type;
     }
 
-    @Override // java.lang.Comparable
+    @Override
     public int compareTo(SolverVariable solverVariable) {
         return this.id - solverVariable.id;
     }

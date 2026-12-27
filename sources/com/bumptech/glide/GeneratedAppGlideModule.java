@@ -4,19 +4,15 @@ import com.bumptech.glide.manager.RequestManagerRetriever;
 import com.bumptech.glide.module.AppGlideModule;
 import java.util.HashSet;
 import java.util.Set;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public abstract class GeneratedAppGlideModule extends AppGlideModule {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public RequestManagerRetriever.RequestManagerFactory getRequestManagerFactory() {
+abstract class GeneratedAppGlideModule extends AppGlideModule {
+    RequestManagerRetriever.RequestManagerFactory getRequestManagerFactory() {
         return null;
     }
 
     GeneratedAppGlideModule() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Set<Class<?>> getExcludedModuleClasses() {
+    Set<Class<?>> getExcludedModuleClasses() {
         return new HashSet();
     }
 }

@@ -1,21 +1,17 @@
 package com.google.android.gms.measurement.internal;
 
 import java.util.Objects;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
-public final class zzc implements Runnable {
-    final /* synthetic */ long zza;
-    final /* synthetic */ zzd zzb;
+final class zzc implements Runnable {
+    final long zza;
+    final zzd zzb;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzc(zzd zzdVar, long j) {
+    zzc(zzd zzdVar, long j) {
         this.zza = j;
         Objects.requireNonNull(zzdVar);
         this.zzb = zzdVar;
     }
 
-    @Override // java.lang.Runnable
+    @Override
     public final void run() {
         this.zzb.zzf(this.zza);
     }

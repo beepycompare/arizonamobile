@@ -1,14 +1,13 @@
 package io.appmetrica.analytics.impl;
-/* loaded from: classes5.dex */
-public final class Hh extends AbstractC0298hh {
-    public Hh(C0441n5 c0441n5) {
-        super(c0441n5);
+public final class Hh extends AbstractC0299hh {
+    public Hh(C0442n5 c0442n5) {
+        super(c0442n5);
     }
 
-    @Override // io.appmetrica.analytics.impl.AbstractC0298hh
-    public final boolean a(C0235f6 c0235f6) {
-        E9 e9 = this.f1022a.n;
-        e9.a(c0235f6, C0664vl.a(e9.c.b(c0235f6), c0235f6.i));
+    @Override
+    public final boolean a(C0236f6 c0236f6) {
+        E9 e9 = this.f1021a.n;
+        e9.a(c0236f6, C0665vl.a(e9.c.b(c0236f6), c0236f6.i));
         return false;
     }
 }

@@ -5,8 +5,6 @@ import android.animation.TimeInterpolator;
 import android.animation.ValueAnimator;
 import android.content.Context;
 import android.content.res.ColorStateList;
-import android.content.res.Resources;
-import android.content.res.TypedArray;
 import android.database.DataSetObserver;
 import android.graphics.Canvas;
 import android.graphics.PorterDuff;
@@ -30,7 +28,6 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import androidx.appcompat.content.res.AppCompatResources;
-import androidx.appcompat.widget.TooltipCompat;
 import androidx.core.graphics.drawable.DrawableCompat;
 import androidx.core.util.Pools;
 import androidx.core.view.GravityCompat;
@@ -41,26 +38,19 @@ import androidx.core.widget.TextViewCompat;
 import androidx.viewpager.widget.PagerAdapter;
 import androidx.viewpager.widget.ViewPager;
 import com.google.android.material.R;
-import com.google.android.material.animation.AnimationUtils;
 import com.google.android.material.badge.BadgeDrawable;
 import com.google.android.material.badge.BadgeUtils;
 import com.google.android.material.drawable.DrawableUtils;
 import com.google.android.material.focus.FocusRingDrawable;
-import com.google.android.material.internal.ThemeEnforcement;
 import com.google.android.material.internal.ViewUtils;
-import com.google.android.material.motion.MotionUtils;
-import com.google.android.material.resources.MaterialResources;
 import com.google.android.material.ripple.RippleUtils;
-import com.google.android.material.shape.MaterialShapeDrawable;
 import com.google.android.material.shape.MaterialShapeUtils;
-import com.google.android.material.theme.overlay.MaterialThemeOverlay;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Iterator;
 @ViewPager.DecorView
-/* loaded from: classes4.dex */
 public class TabLayout extends HorizontalScrollView {
     private static final int ANIMATION_DURATION = 300;
     static final int DEFAULT_GAP_TEXT_ICON = 8;
@@ -139,7 +129,6 @@ public class TabLayout extends HorizontalScrollView {
     private static final Pools.Pool<Tab> tabPool = new Pools.SynchronizedPool(16);
 
     @Deprecated
-    /* loaded from: classes4.dex */
     public interface BaseOnTabSelectedListener<T extends Tab> {
         void onTabReselected(T t);
 
@@ -149,31 +138,25 @@ public class TabLayout extends HorizontalScrollView {
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes4.dex */
     public @interface LabelVisibility {
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes4.dex */
     public @interface Mode {
     }
 
-    /* loaded from: classes4.dex */
     public interface OnTabSelectedListener extends BaseOnTabSelectedListener<Tab> {
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes4.dex */
     public @interface TabGravity {
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes4.dex */
     public @interface TabIndicatorAnimationMode {
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes4.dex */
     public @interface TabIndicatorGravity {
     }
 
@@ -185,103 +168,16 @@ public class TabLayout extends HorizontalScrollView {
         this(context, attributeSet, R.attr.tabStyle);
     }
 
-    /* JADX WARN: Illegal instructions before constructor call */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public TabLayout(Context context, AttributeSet attributeSet, int i) {
-        super(MaterialThemeOverlay.wrap(context, attributeSet, i, r4), attributeSet, i);
-        int i2 = DEF_STYLE_RES;
-        this.indicatorPosition = -1;
-        this.tabs = new ArrayList<>();
-        this.selectedTabTextAppearance = -1;
-        this.tabSelectedIndicatorColor = 0;
-        this.tabMaxWidth = Integer.MAX_VALUE;
-        this.tabIndicatorHeight = -1;
-        this.selectedListeners = new ArrayList<>();
-        this.tabViewPool = new Pools.SimplePool(12);
-        Context context2 = getContext();
-        setHorizontalScrollBarEnabled(false);
-        SlidingTabIndicator slidingTabIndicator = new SlidingTabIndicator(context2);
-        this.slidingTabIndicator = slidingTabIndicator;
-        super.addView(slidingTabIndicator, 0, new FrameLayout.LayoutParams(-2, -1));
-        TypedArray obtainStyledAttributes = ThemeEnforcement.obtainStyledAttributes(context2, attributeSet, R.styleable.TabLayout, i, i2, R.styleable.TabLayout_tabTextAppearance);
-        ColorStateList colorStateListOrNull = DrawableUtils.getColorStateListOrNull(getBackground());
-        if (colorStateListOrNull != null) {
-            MaterialShapeDrawable materialShapeDrawable = new MaterialShapeDrawable();
-            materialShapeDrawable.setFillColor(colorStateListOrNull);
-            materialShapeDrawable.initializeElevationOverlay(context2);
-            materialShapeDrawable.setElevation(getElevation());
-            setBackground(materialShapeDrawable);
-        }
-        setSelectedTabIndicator(MaterialResources.getDrawable(context2, obtainStyledAttributes, R.styleable.TabLayout_tabIndicator));
-        setSelectedTabIndicatorColor(obtainStyledAttributes.getColor(R.styleable.TabLayout_tabIndicatorColor, 0));
-        slidingTabIndicator.setSelectedIndicatorHeight(obtainStyledAttributes.getDimensionPixelSize(R.styleable.TabLayout_tabIndicatorHeight, -1));
-        setSelectedTabIndicatorGravity(obtainStyledAttributes.getInt(R.styleable.TabLayout_tabIndicatorGravity, 0));
-        setTabIndicatorAnimationMode(obtainStyledAttributes.getInt(R.styleable.TabLayout_tabIndicatorAnimationMode, 0));
-        setTabIndicatorFullWidth(obtainStyledAttributes.getBoolean(R.styleable.TabLayout_tabIndicatorFullWidth, true));
-        int dimensionPixelSize = obtainStyledAttributes.getDimensionPixelSize(R.styleable.TabLayout_tabPadding, 0);
-        this.tabPaddingBottom = dimensionPixelSize;
-        this.tabPaddingEnd = dimensionPixelSize;
-        this.tabPaddingTop = dimensionPixelSize;
-        this.tabPaddingStart = dimensionPixelSize;
-        this.tabPaddingStart = obtainStyledAttributes.getDimensionPixelSize(R.styleable.TabLayout_tabPaddingStart, this.tabPaddingStart);
-        this.tabPaddingTop = obtainStyledAttributes.getDimensionPixelSize(R.styleable.TabLayout_tabPaddingTop, this.tabPaddingTop);
-        this.tabPaddingEnd = obtainStyledAttributes.getDimensionPixelSize(R.styleable.TabLayout_tabPaddingEnd, this.tabPaddingEnd);
-        this.tabPaddingBottom = obtainStyledAttributes.getDimensionPixelSize(R.styleable.TabLayout_tabPaddingBottom, this.tabPaddingBottom);
-        if (ThemeEnforcement.isMaterial3Theme(context2)) {
-            this.defaultTabTextAppearance = R.attr.textAppearanceTitleSmall;
-        } else {
-            this.defaultTabTextAppearance = R.attr.textAppearanceButton;
-        }
-        int resourceId = obtainStyledAttributes.getResourceId(R.styleable.TabLayout_tabTextAppearance, R.style.TextAppearance_Design_Tab);
-        this.tabTextAppearance = resourceId;
-        TypedArray obtainStyledAttributes2 = context2.obtainStyledAttributes(resourceId, androidx.appcompat.R.styleable.TextAppearance);
-        try {
-            this.tabTextSize = obtainStyledAttributes2.getDimensionPixelSize(androidx.appcompat.R.styleable.TextAppearance_android_textSize, 0);
-            this.tabTextColors = MaterialResources.getColorStateList(context2, obtainStyledAttributes2, androidx.appcompat.R.styleable.TextAppearance_android_textColor);
-            obtainStyledAttributes2.recycle();
-            if (obtainStyledAttributes.hasValue(R.styleable.TabLayout_tabSelectedTextAppearance)) {
-                this.selectedTabTextAppearance = obtainStyledAttributes.getResourceId(R.styleable.TabLayout_tabSelectedTextAppearance, resourceId);
-            }
-            int i3 = this.selectedTabTextAppearance;
-            if (i3 != -1) {
-                obtainStyledAttributes2 = context2.obtainStyledAttributes(i3, androidx.appcompat.R.styleable.TextAppearance);
-                try {
-                    this.selectedTabTextSize = obtainStyledAttributes2.getDimensionPixelSize(androidx.appcompat.R.styleable.TextAppearance_android_textSize, (int) this.tabTextSize);
-                    ColorStateList colorStateList = MaterialResources.getColorStateList(context2, obtainStyledAttributes2, androidx.appcompat.R.styleable.TextAppearance_android_textColor);
-                    if (colorStateList != null) {
-                        this.tabTextColors = createColorStateList(this.tabTextColors.getDefaultColor(), colorStateList.getColorForState(new int[]{16842913}, colorStateList.getDefaultColor()));
-                    }
-                } finally {
-                }
-            }
-            if (obtainStyledAttributes.hasValue(R.styleable.TabLayout_tabTextColor)) {
-                this.tabTextColors = MaterialResources.getColorStateList(context2, obtainStyledAttributes, R.styleable.TabLayout_tabTextColor);
-            }
-            if (obtainStyledAttributes.hasValue(R.styleable.TabLayout_tabSelectedTextColor)) {
-                this.tabTextColors = createColorStateList(this.tabTextColors.getDefaultColor(), obtainStyledAttributes.getColor(R.styleable.TabLayout_tabSelectedTextColor, 0));
-            }
-            this.tabIconTint = MaterialResources.getColorStateList(context2, obtainStyledAttributes, R.styleable.TabLayout_tabIconTint);
-            this.tabIconTintMode = ViewUtils.parseTintMode(obtainStyledAttributes.getInt(R.styleable.TabLayout_tabIconTintMode, -1), null);
-            this.tabRippleColorStateList = MaterialResources.getColorStateList(context2, obtainStyledAttributes, R.styleable.TabLayout_tabRippleColor);
-            this.tabIndicatorAnimationDuration = obtainStyledAttributes.getInt(R.styleable.TabLayout_tabIndicatorAnimationDuration, 300);
-            this.tabIndicatorTimeInterpolator = MotionUtils.resolveThemeInterpolator(context2, R.attr.motionEasingEmphasizedInterpolator, AnimationUtils.FAST_OUT_SLOW_IN_INTERPOLATOR);
-            this.requestedTabMinWidth = obtainStyledAttributes.getDimensionPixelSize(R.styleable.TabLayout_tabMinWidth, -1);
-            this.requestedTabMaxWidth = obtainStyledAttributes.getDimensionPixelSize(R.styleable.TabLayout_tabMaxWidth, -1);
-            this.tabBackgroundResId = obtainStyledAttributes.getResourceId(R.styleable.TabLayout_tabBackground, 0);
-            this.contentInsetStart = obtainStyledAttributes.getDimensionPixelSize(R.styleable.TabLayout_tabContentStart, 0);
-            this.mode = obtainStyledAttributes.getInt(R.styleable.TabLayout_tabMode, 1);
-            this.tabGravity = obtainStyledAttributes.getInt(R.styleable.TabLayout_tabGravity, 0);
-            this.inlineLabel = obtainStyledAttributes.getBoolean(R.styleable.TabLayout_tabInlineLabel, false);
-            this.unboundedRipple = obtainStyledAttributes.getBoolean(R.styleable.TabLayout_tabUnboundedRipple, false);
-            obtainStyledAttributes.recycle();
-            Resources resources = getResources();
-            this.tabTextMultiLineSize = resources.getDimensionPixelSize(R.dimen.design_tab_text_size_2line);
-            this.scrollableTabMinWidth = resources.getDimensionPixelSize(R.dimen.design_tab_scrollable_min_width);
-            applyModeAndGravity();
-        } finally {
-        }
+    public TabLayout(android.content.Context r9, android.util.AttributeSet r10, int r11) {
+        /*
+            Method dump skipped, instructions count: 547
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.material.tabs.TabLayout.<init>(android.content.Context, android.util.AttributeSet, int):void");
     }
 
     public void setSelectedTabIndicatorColor(int i) {
@@ -304,8 +200,7 @@ public class TabLayout extends HorizontalScrollView {
         setScrollPosition(i, f, z, z2, true);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setScrollPosition(int i, float f, boolean z, boolean z2, boolean z3) {
+    void setScrollPosition(int i, float f, boolean z, boolean z2, boolean z3) {
         int round = Math.round(i + f);
         if (round < 0 || round >= this.slidingTabIndicator.getChildCount()) {
             return;
@@ -378,12 +273,12 @@ public class TabLayout extends HorizontalScrollView {
         return getTabMode() == 0 || getTabMode() == 2;
     }
 
-    @Override // android.widget.HorizontalScrollView, android.view.ViewGroup
+    @Override
     public boolean onInterceptTouchEvent(MotionEvent motionEvent) {
         return isScrollingEnabled() && super.onInterceptTouchEvent(motionEvent);
     }
 
-    @Override // android.widget.HorizontalScrollView, android.view.View
+    @Override
     public boolean onTouchEvent(MotionEvent motionEvent) {
         if (motionEvent.getActionMasked() != 8 || isScrollingEnabled()) {
             return super.onTouchEvent(motionEvent);
@@ -749,17 +644,16 @@ public class TabLayout extends HorizontalScrollView {
         setPagerAdapter(pagerAdapter, false);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void updateViewPagerScrollState(int i) {
+    void updateViewPagerScrollState(int i) {
         this.viewPagerScrollState = i;
     }
 
-    @Override // android.widget.HorizontalScrollView, android.widget.FrameLayout, android.view.ViewGroup
+    @Override
     public boolean shouldDelayChildPressedState() {
         return getTabScrollRange() > 0;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
         MaterialShapeUtils.setParentAbsoluteElevation(this);
@@ -771,7 +665,7 @@ public class TabLayout extends HorizontalScrollView {
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         if (this.setupViewPagerImplicitly) {
@@ -862,22 +756,22 @@ public class TabLayout extends HorizontalScrollView {
         this.slidingTabIndicator.addView(tabView, tab.getPosition(), createLayoutParamsForTabs());
     }
 
-    @Override // android.widget.HorizontalScrollView, android.view.ViewGroup
+    @Override
     public void addView(View view) {
         addViewInternal(view);
     }
 
-    @Override // android.widget.HorizontalScrollView, android.view.ViewGroup
+    @Override
     public void addView(View view, int i) {
         addViewInternal(view);
     }
 
-    @Override // android.widget.HorizontalScrollView, android.view.ViewGroup, android.view.ViewManager
+    @Override
     public void addView(View view, ViewGroup.LayoutParams layoutParams) {
         addViewInternal(view);
     }
 
-    @Override // android.widget.HorizontalScrollView, android.view.ViewGroup
+    @Override
     public void addView(View view, int i, ViewGroup.LayoutParams layoutParams) {
         addViewInternal(view);
     }
@@ -906,19 +800,19 @@ public class TabLayout extends HorizontalScrollView {
         layoutParams.weight = 0.0f;
     }
 
-    @Override // android.view.View
+    @Override
     public void setElevation(float f) {
         super.setElevation(f);
         MaterialShapeUtils.setElevation(this, f);
     }
 
-    @Override // android.view.View
+    @Override
     public void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         AccessibilityNodeInfoCompat.wrap(accessibilityNodeInfo).setCollectionInfo(AccessibilityNodeInfoCompat.CollectionInfoCompat.obtain(1, getTabCount(), false, 1));
     }
 
-    @Override // android.view.View
+    @Override
     protected void onDraw(Canvas canvas) {
         for (int i = 0; i < this.slidingTabIndicator.getChildCount(); i++) {
             View childAt = this.slidingTabIndicator.getChildAt(i);
@@ -929,7 +823,7 @@ public class TabLayout extends HorizontalScrollView {
         super.onDraw(canvas);
     }
 
-    @Override // android.widget.HorizontalScrollView, android.widget.FrameLayout, android.view.View
+    @Override
     protected void onMeasure(int i, int i2) {
         int round = Math.round(ViewUtils.dpToPx(getContext(), getDefaultHeight()));
         int mode = View.MeasureSpec.getMode(i2);
@@ -1003,8 +897,8 @@ public class TabLayout extends HorizontalScrollView {
             this.scrollAnimator = valueAnimator;
             valueAnimator.setInterpolator(this.tabIndicatorTimeInterpolator);
             this.scrollAnimator.setDuration(this.tabIndicatorAnimationDuration);
-            this.scrollAnimator.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.google.android.material.tabs.TabLayout.1
-                @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+            this.scrollAnimator.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+                @Override
                 public void onAnimationUpdate(ValueAnimator valueAnimator2) {
                     TabLayout.this.scrollTo(((Integer) valueAnimator2.getAnimatedValue()).intValue(), 0);
                 }
@@ -1143,7 +1037,6 @@ public class TabLayout extends HorizontalScrollView {
         }
     }
 
-    /* loaded from: classes4.dex */
     public static class Tab {
         public static final int INVALID_POSITION = -1;
         private CharSequence contentDesc;
@@ -1327,7 +1220,6 @@ public class TabLayout extends HorizontalScrollView {
         }
     }
 
-    /* loaded from: classes4.dex */
     public final class TabView extends LinearLayout {
         private View badgeAnchorView;
         private BadgeDrawable badgeDrawable;
@@ -1351,11 +1243,6 @@ public class TabLayout extends HorizontalScrollView {
             ViewCompat.setPointerIcon(this, PointerIconCompat.getSystemIcon(getContext(), 1002));
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
-        /* JADX WARN: Multi-variable type inference failed */
-        /* JADX WARN: Type inference failed for: r1v1, types: [android.graphics.drawable.LayerDrawable, android.graphics.drawable.RippleDrawable] */
-        /* JADX WARN: Type inference failed for: r5v0, types: [com.google.android.material.tabs.TabLayout$TabView] */
-        /* JADX WARN: Type inference failed for: r6v1, types: [android.graphics.drawable.Drawable] */
         public void updateBackgroundDrawable(Context context) {
             if (TabLayout.this.tabBackgroundResId != 0) {
                 Drawable drawable = AppCompatResources.getDrawable(context, TabLayout.this.tabBackgroundResId);
@@ -1385,7 +1272,6 @@ public class TabLayout extends HorizontalScrollView {
             TabLayout.this.invalidate();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void drawBackground(Canvas canvas) {
             Drawable drawable = this.baseBackgroundDrawable;
             if (drawable != null) {
@@ -1394,7 +1280,7 @@ public class TabLayout extends HorizontalScrollView {
             }
         }
 
-        @Override // android.view.ViewGroup, android.view.View
+        @Override
         protected void drawableStateChanged() {
             super.drawableStateChanged();
             int[] drawableState = getDrawableState();
@@ -1405,7 +1291,7 @@ public class TabLayout extends HorizontalScrollView {
             }
         }
 
-        @Override // android.view.View
+        @Override
         public boolean performClick() {
             boolean performClick = super.performClick();
             if (this.tab != null) {
@@ -1418,7 +1304,7 @@ public class TabLayout extends HorizontalScrollView {
             return performClick;
         }
 
-        @Override // android.view.View
+        @Override
         public void setSelected(boolean z) {
             isSelected();
             super.setSelected(z);
@@ -1436,7 +1322,7 @@ public class TabLayout extends HorizontalScrollView {
             }
         }
 
-        @Override // android.view.View
+        @Override
         public void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
             super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
             AccessibilityNodeInfoCompat wrap = AccessibilityNodeInfoCompat.wrap(accessibilityNodeInfo);
@@ -1452,7 +1338,7 @@ public class TabLayout extends HorizontalScrollView {
             wrap.setRoleDescription(getResources().getString(R.string.item_view_role_description));
         }
 
-        @Override // android.widget.LinearLayout, android.view.View
+        @Override
         public void onMeasure(int i, int i2) {
             Layout layout;
             int size = View.MeasureSpec.getSize(i);
@@ -1595,7 +1481,6 @@ public class TabLayout extends HorizontalScrollView {
             addView(textView);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public BadgeDrawable getOrCreateBadge() {
             if (this.badgeDrawable == null) {
                 this.badgeDrawable = BadgeDrawable.create(getContext());
@@ -1608,12 +1493,10 @@ public class TabLayout extends HorizontalScrollView {
             throw new IllegalStateException("Unable to create badge");
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public BadgeDrawable getBadge() {
             return this.badgeDrawable;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void removeBadge() {
             if (this.badgeAnchorView != null) {
                 tryRemoveBadgeFromAnchor();
@@ -1625,8 +1508,8 @@ public class TabLayout extends HorizontalScrollView {
             if (view == null) {
                 return;
             }
-            view.addOnLayoutChangeListener(new View.OnLayoutChangeListener() { // from class: com.google.android.material.tabs.TabLayout.TabView.1
-                @Override // android.view.View.OnLayoutChangeListener
+            view.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
+                @Override
                 public void onLayoutChange(View view2, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
                     if (view.getVisibility() == 0) {
                         TabView.this.tryUpdateBadgeDrawableBounds(view);
@@ -1704,74 +1587,134 @@ public class TabLayout extends HorizontalScrollView {
             }
         }
 
-        /* JADX WARN: Code restructure failed: missing block: B:25:0x0061, code lost:
-            if (r7.tab.labelVisibilityMode == 1) goto L23;
-         */
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        private void updateTextAndIcon(TextView textView, ImageView imageView, boolean z) {
-            boolean z2;
-            Tab tab = this.tab;
-            Drawable mutate = (tab == null || tab.getIcon() == null) ? null : DrawableCompat.wrap(this.tab.getIcon()).mutate();
-            if (mutate != null) {
-                mutate.setTintList(TabLayout.this.tabIconTint);
-                if (TabLayout.this.tabIconTintMode != null) {
-                    mutate.setTintMode(TabLayout.this.tabIconTintMode);
-                }
-            }
-            Tab tab2 = this.tab;
-            CharSequence text = tab2 != null ? tab2.getText() : null;
-            if (imageView != null) {
-                if (mutate != null) {
-                    imageView.setImageDrawable(mutate);
-                    imageView.setVisibility(0);
-                    setVisibility(0);
-                } else {
-                    imageView.setVisibility(8);
-                    imageView.setImageDrawable(null);
-                }
-            }
-            boolean isEmpty = TextUtils.isEmpty(text);
-            if (textView != null) {
-                if (!isEmpty) {
-                    z2 = true;
-                }
-                z2 = false;
-                textView.setText(!isEmpty ? text : null);
-                textView.setVisibility(z2 ? 0 : 8);
-                if (!isEmpty) {
-                    setVisibility(0);
-                }
-            } else {
-                z2 = false;
-            }
-            if (z && imageView != null) {
-                ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) imageView.getLayoutParams();
-                int dpToPx = (z2 && imageView.getVisibility() == 0) ? (int) ViewUtils.dpToPx(getContext(), 8) : 0;
-                if (TabLayout.this.inlineLabel) {
-                    if (dpToPx != marginLayoutParams.getMarginEnd()) {
-                        marginLayoutParams.setMarginEnd(dpToPx);
-                        marginLayoutParams.bottomMargin = 0;
-                        imageView.setLayoutParams(marginLayoutParams);
-                        imageView.requestLayout();
-                    }
-                } else if (dpToPx != marginLayoutParams.bottomMargin) {
-                    marginLayoutParams.bottomMargin = dpToPx;
-                    marginLayoutParams.setMarginEnd(0);
-                    imageView.setLayoutParams(marginLayoutParams);
-                    imageView.requestLayout();
-                }
-            }
-            Tab tab3 = this.tab;
-            CharSequence charSequence = tab3 != null ? tab3.contentDesc : null;
-            if (isEmpty) {
-                text = charSequence;
-            }
-            TooltipCompat.setTooltipText(this, text);
+        private void updateTextAndIcon(android.widget.TextView r8, android.widget.ImageView r9, boolean r10) {
+            /*
+                r7 = this;
+                com.google.android.material.tabs.TabLayout$Tab r0 = r7.tab
+                r1 = 0
+                if (r0 == 0) goto L1a
+                android.graphics.drawable.Drawable r0 = r0.getIcon()
+                if (r0 == 0) goto L1a
+                com.google.android.material.tabs.TabLayout$Tab r0 = r7.tab
+                android.graphics.drawable.Drawable r0 = r0.getIcon()
+                android.graphics.drawable.Drawable r0 = androidx.core.graphics.drawable.DrawableCompat.wrap(r0)
+                android.graphics.drawable.Drawable r0 = r0.mutate()
+                goto L1b
+            L1a:
+                r0 = r1
+            L1b:
+                if (r0 == 0) goto L31
+                com.google.android.material.tabs.TabLayout r2 = com.google.android.material.tabs.TabLayout.this
+                android.content.res.ColorStateList r2 = r2.tabIconTint
+                r0.setTintList(r2)
+                com.google.android.material.tabs.TabLayout r2 = com.google.android.material.tabs.TabLayout.this
+                android.graphics.PorterDuff$Mode r2 = r2.tabIconTintMode
+                if (r2 == 0) goto L31
+                com.google.android.material.tabs.TabLayout r2 = com.google.android.material.tabs.TabLayout.this
+                android.graphics.PorterDuff$Mode r2 = r2.tabIconTintMode
+                r0.setTintMode(r2)
+            L31:
+                com.google.android.material.tabs.TabLayout$Tab r2 = r7.tab
+                if (r2 == 0) goto L3a
+                java.lang.CharSequence r2 = r2.getText()
+                goto L3b
+            L3a:
+                r2 = r1
+            L3b:
+                r3 = 8
+                r4 = 0
+                if (r9 == 0) goto L52
+                if (r0 == 0) goto L4c
+                r9.setImageDrawable(r0)
+                r9.setVisibility(r4)
+                r7.setVisibility(r4)
+                goto L52
+            L4c:
+                r9.setVisibility(r3)
+                r9.setImageDrawable(r1)
+            L52:
+                boolean r0 = android.text.TextUtils.isEmpty(r2)
+                if (r8 == 0) goto L7b
+                if (r0 != 0) goto L64
+                com.google.android.material.tabs.TabLayout$Tab r5 = r7.tab
+                int r5 = com.google.android.material.tabs.TabLayout.Tab.access$1300(r5)
+                r6 = 1
+                if (r5 != r6) goto L64
+                goto L65
+            L64:
+                r6 = r4
+            L65:
+                if (r0 != 0) goto L69
+                r5 = r2
+                goto L6a
+            L69:
+                r5 = r1
+            L6a:
+                r8.setText(r5)
+                if (r6 == 0) goto L71
+                r5 = r4
+                goto L72
+            L71:
+                r5 = r3
+            L72:
+                r8.setVisibility(r5)
+                if (r0 != 0) goto L7c
+                r7.setVisibility(r4)
+                goto L7c
+            L7b:
+                r6 = r4
+            L7c:
+                if (r10 == 0) goto Lc0
+                if (r9 == 0) goto Lc0
+                android.view.ViewGroup$LayoutParams r8 = r9.getLayoutParams()
+                android.view.ViewGroup$MarginLayoutParams r8 = (android.view.ViewGroup.MarginLayoutParams) r8
+                if (r6 == 0) goto L98
+                int r10 = r9.getVisibility()
+                if (r10 != 0) goto L98
+                android.content.Context r10 = r7.getContext()
+                float r10 = com.google.android.material.internal.ViewUtils.dpToPx(r10, r3)
+                int r10 = (int) r10
+                goto L99
+            L98:
+                r10 = r4
+            L99:
+                com.google.android.material.tabs.TabLayout r3 = com.google.android.material.tabs.TabLayout.this
+                boolean r3 = r3.inlineLabel
+                if (r3 == 0) goto Lb1
+                int r3 = r8.getMarginEnd()
+                if (r10 == r3) goto Lc0
+                r8.setMarginEnd(r10)
+                r8.bottomMargin = r4
+                r9.setLayoutParams(r8)
+                r9.requestLayout()
+                goto Lc0
+            Lb1:
+                int r3 = r8.bottomMargin
+                if (r10 == r3) goto Lc0
+                r8.bottomMargin = r10
+                r8.setMarginEnd(r4)
+                r9.setLayoutParams(r8)
+                r9.requestLayout()
+            Lc0:
+                com.google.android.material.tabs.TabLayout$Tab r8 = r7.tab
+                if (r8 == 0) goto Lc8
+                java.lang.CharSequence r1 = com.google.android.material.tabs.TabLayout.Tab.access$300(r8)
+            Lc8:
+                if (r0 != 0) goto Lcb
+                goto Lcc
+            Lcb:
+                r2 = r1
+            Lcc:
+                androidx.appcompat.widget.TooltipCompat.setTooltipText(r7, r2)
+                return
+            */
+            throw new UnsupportedOperationException("Method not decompiled: com.google.android.material.tabs.TabLayout.TabView.updateTextAndIcon(android.widget.TextView, android.widget.ImageView, boolean):void");
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void tryUpdateBadgeDrawableBounds(View view) {
             if (hasBadgeDrawable() && view == this.badgeAnchorView) {
                 BadgeUtils.setBadgeDrawableBounds(this.badgeDrawable, view, null);
@@ -1782,8 +1725,7 @@ public class TabLayout extends HorizontalScrollView {
             return this.badgeDrawable != null;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public int getContentWidth() {
+        int getContentWidth() {
             View[] viewArr = {this.textView, this.iconView, this.customView};
             int i = 0;
             int i2 = 0;
@@ -1799,8 +1741,7 @@ public class TabLayout extends HorizontalScrollView {
             return i - i2;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public int getContentHeight() {
+        int getContentHeight() {
             View[] viewArr = {this.textView, this.iconView, this.customView};
             int i = 0;
             int i2 = 0;
@@ -1825,9 +1766,7 @@ public class TabLayout extends HorizontalScrollView {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public class SlidingTabIndicator extends LinearLayout {
+    class SlidingTabIndicator extends LinearLayout {
         ValueAnimator indicatorAnimator;
         private int layoutDirection;
 
@@ -1862,12 +1801,12 @@ public class TabLayout extends HorizontalScrollView {
             tweenIndicatorPosition(getChildAt(i), getChildAt(i + 1), f);
         }
 
-        @Override // android.widget.LinearLayout, android.view.View
+        @Override
         public void onRtlPropertiesChanged(int i) {
             super.onRtlPropertiesChanged(i);
         }
 
-        @Override // android.widget.LinearLayout, android.view.View
+        @Override
         protected void onMeasure(int i, int i2) {
             super.onMeasure(i, i2);
             if (View.MeasureSpec.getMode(i) != 1073741824) {
@@ -1907,7 +1846,7 @@ public class TabLayout extends HorizontalScrollView {
             }
         }
 
-        @Override // android.widget.LinearLayout, android.view.ViewGroup, android.view.View
+        @Override
         protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
             super.onLayout(z, i, i2, i3, i4);
             ValueAnimator valueAnimator = this.indicatorAnimator;
@@ -1928,7 +1867,6 @@ public class TabLayout extends HorizontalScrollView {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void jumpIndicatorToSelectedPosition() {
             jumpIndicatorToPosition(TabLayout.this.getSelectedTabPosition());
         }
@@ -1941,7 +1879,6 @@ public class TabLayout extends HorizontalScrollView {
             jumpIndicatorToPosition(TabLayout.this.indicatorPosition);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void tweenIndicatorPosition(View view, View view2, float f) {
             if (view != null && view.getWidth() > 0) {
                 TabIndicatorInterpolator tabIndicatorInterpolator = TabLayout.this.tabIndicatorInterpolator;
@@ -1972,8 +1909,8 @@ public class TabLayout extends HorizontalScrollView {
                 return;
             }
             TabLayout.this.indicatorPosition = i;
-            ValueAnimator.AnimatorUpdateListener animatorUpdateListener = new ValueAnimator.AnimatorUpdateListener() { // from class: com.google.android.material.tabs.TabLayout.SlidingTabIndicator.1
-                @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+            ValueAnimator.AnimatorUpdateListener animatorUpdateListener = new ValueAnimator.AnimatorUpdateListener() {
+                @Override
                 public void onAnimationUpdate(ValueAnimator valueAnimator) {
                     SlidingTabIndicator.this.tweenIndicatorPosition(childAt, childAt2, valueAnimator.getAnimatedFraction());
                 }
@@ -1992,7 +1929,7 @@ public class TabLayout extends HorizontalScrollView {
             this.indicatorAnimator.addUpdateListener(animatorUpdateListener);
         }
 
-        @Override // android.view.View
+        @Override
         public void draw(Canvas canvas) {
             int height;
             int height2 = TabLayout.this.tabSelectedIndicator.getBounds().height();
@@ -2051,7 +1988,7 @@ public class TabLayout extends HorizontalScrollView {
         return 0;
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup
+    @Override
     public FrameLayout.LayoutParams generateLayoutParams(AttributeSet attributeSet) {
         return generateDefaultLayoutParams();
     }
@@ -2060,7 +1997,6 @@ public class TabLayout extends HorizontalScrollView {
         return this.tabMaxWidth;
     }
 
-    /* loaded from: classes4.dex */
     public static class TabLayoutOnPageChangeListener implements ViewPager.OnPageChangeListener {
         private int previousScrollState;
         private int scrollState;
@@ -2070,7 +2006,7 @@ public class TabLayout extends HorizontalScrollView {
             this.tabLayoutRef = new WeakReference<>(tabLayout);
         }
 
-        @Override // androidx.viewpager.widget.ViewPager.OnPageChangeListener
+        @Override
         public void onPageScrollStateChanged(int i) {
             this.previousScrollState = this.scrollState;
             this.scrollState = i;
@@ -2080,7 +2016,7 @@ public class TabLayout extends HorizontalScrollView {
             }
         }
 
-        @Override // androidx.viewpager.widget.ViewPager.OnPageChangeListener
+        @Override
         public void onPageScrolled(int i, float f, int i2) {
             boolean z;
             TabLayout tabLayout = this.tabLayoutRef.get();
@@ -2100,7 +2036,7 @@ public class TabLayout extends HorizontalScrollView {
             }
         }
 
-        @Override // androidx.viewpager.widget.ViewPager.OnPageChangeListener
+        @Override
         public void onPageSelected(int i) {
             TabLayout tabLayout = this.tabLayoutRef.get();
             if (tabLayout == null || tabLayout.getSelectedTabPosition() == i || i >= tabLayout.getTabCount()) {
@@ -2116,15 +2052,14 @@ public class TabLayout extends HorizontalScrollView {
         }
     }
 
-    /* loaded from: classes4.dex */
     public static class ViewPagerOnTabSelectedListener implements OnTabSelectedListener {
         private final ViewPager viewPager;
 
-        @Override // com.google.android.material.tabs.TabLayout.BaseOnTabSelectedListener
+        @Override
         public void onTabReselected(Tab tab) {
         }
 
-        @Override // com.google.android.material.tabs.TabLayout.BaseOnTabSelectedListener
+        @Override
         public void onTabUnselected(Tab tab) {
         }
 
@@ -2132,38 +2067,34 @@ public class TabLayout extends HorizontalScrollView {
             this.viewPager = viewPager;
         }
 
-        @Override // com.google.android.material.tabs.TabLayout.BaseOnTabSelectedListener
+        @Override
         public void onTabSelected(Tab tab) {
             this.viewPager.setCurrentItem(tab.getPosition());
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public class PagerAdapterObserver extends DataSetObserver {
+    private class PagerAdapterObserver extends DataSetObserver {
         PagerAdapterObserver() {
         }
 
-        @Override // android.database.DataSetObserver
+        @Override
         public void onChanged() {
             TabLayout.this.populateFromPagerAdapter();
         }
 
-        @Override // android.database.DataSetObserver
+        @Override
         public void onInvalidated() {
             TabLayout.this.populateFromPagerAdapter();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public class AdapterChangeListener implements ViewPager.OnAdapterChangeListener {
+    private class AdapterChangeListener implements ViewPager.OnAdapterChangeListener {
         private boolean autoRefresh;
 
         AdapterChangeListener() {
         }
 
-        @Override // androidx.viewpager.widget.ViewPager.OnAdapterChangeListener
+        @Override
         public void onAdapterChanged(ViewPager viewPager, PagerAdapter pagerAdapter, PagerAdapter pagerAdapter2) {
             if (TabLayout.this.viewPager == viewPager) {
                 TabLayout.this.setPagerAdapter(pagerAdapter2, this.autoRefresh);

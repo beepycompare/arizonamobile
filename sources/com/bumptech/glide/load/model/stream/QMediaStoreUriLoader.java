@@ -20,7 +20,6 @@ import com.bumptech.glide.signature.ObjectKey;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.InputStream;
-/* loaded from: classes4.dex */
 public final class QMediaStoreUriLoader<DataT> implements ModelLoader<Uri, DataT> {
     private final Context context;
     private final Class<DataT> dataClass;
@@ -34,19 +33,17 @@ public final class QMediaStoreUriLoader<DataT> implements ModelLoader<Uri, DataT
         this.dataClass = cls;
     }
 
-    @Override // com.bumptech.glide.load.model.ModelLoader
+    @Override
     public ModelLoader.LoadData<DataT> buildLoadData(Uri uri, int i, int i2, Options options) {
         return new ModelLoader.LoadData<>(new ObjectKey(uri), new QMediaStoreUriFetcher(this.context, this.fileDelegate, this.uriDelegate, uri, i, i2, options, this.dataClass));
     }
 
-    @Override // com.bumptech.glide.load.model.ModelLoader
+    @Override
     public boolean handles(Uri uri) {
         return Build.VERSION.SDK_INT >= 29 && MediaStoreUtil.isMediaStoreUri(uri);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class QMediaStoreUriFetcher<DataT> implements DataFetcher<DataT> {
+    private static final class QMediaStoreUriFetcher<DataT> implements DataFetcher<DataT> {
         private static final String[] PROJECTION = {"_data"};
         private final Context context;
         private final Class<DataT> dataClass;
@@ -70,7 +67,7 @@ public final class QMediaStoreUriLoader<DataT> implements ModelLoader<Uri, DataT
             this.dataClass = cls;
         }
 
-        @Override // com.bumptech.glide.load.data.DataFetcher
+        @Override
         public void loadData(Priority priority, DataFetcher.DataCallback<? super DataT> dataCallback) {
             try {
                 DataFetcher<DataT> buildDelegateFetcher = buildDelegateFetcher();
@@ -112,7 +109,7 @@ public final class QMediaStoreUriLoader<DataT> implements ModelLoader<Uri, DataT
             return this.uriDelegate.buildLoadData(uri, this.width, this.height, this.options);
         }
 
-        @Override // com.bumptech.glide.load.data.DataFetcher
+        @Override
         public void cleanup() {
             DataFetcher<DataT> dataFetcher = this.delegate;
             if (dataFetcher != null) {
@@ -120,7 +117,7 @@ public final class QMediaStoreUriLoader<DataT> implements ModelLoader<Uri, DataT
             }
         }
 
-        @Override // com.bumptech.glide.load.data.DataFetcher
+        @Override
         public void cancel() {
             this.isCancelled = true;
             DataFetcher<DataT> dataFetcher = this.delegate;
@@ -129,12 +126,12 @@ public final class QMediaStoreUriLoader<DataT> implements ModelLoader<Uri, DataT
             }
         }
 
-        @Override // com.bumptech.glide.load.data.DataFetcher
+        @Override
         public Class<DataT> getDataClass() {
             return this.dataClass;
         }
 
-        @Override // com.bumptech.glide.load.data.DataFetcher
+        @Override
         public DataSource getDataSource() {
             return DataSource.LOCAL;
         }
@@ -168,26 +165,23 @@ public final class QMediaStoreUriLoader<DataT> implements ModelLoader<Uri, DataT
         }
     }
 
-    /* loaded from: classes4.dex */
     public static final class InputStreamFactory extends Factory<InputStream> {
         public InputStreamFactory(Context context) {
             super(context, InputStream.class);
         }
     }
 
-    /* loaded from: classes4.dex */
     public static final class FileDescriptorFactory extends Factory<ParcelFileDescriptor> {
         public FileDescriptorFactory(Context context) {
             super(context, ParcelFileDescriptor.class);
         }
     }
 
-    /* loaded from: classes4.dex */
     private static abstract class Factory<DataT> implements ModelLoaderFactory<Uri, DataT> {
         private final Context context;
         private final Class<DataT> dataClass;
 
-        @Override // com.bumptech.glide.load.model.ModelLoaderFactory
+        @Override
         public final void teardown() {
         }
 
@@ -196,7 +190,7 @@ public final class QMediaStoreUriLoader<DataT> implements ModelLoader<Uri, DataT
             this.dataClass = cls;
         }
 
-        @Override // com.bumptech.glide.load.model.ModelLoaderFactory
+        @Override
         public final ModelLoader<Uri, DataT> build(MultiModelLoaderFactory multiModelLoaderFactory) {
             return new QMediaStoreUriLoader(this.context, multiModelLoaderFactory.build(File.class, this.dataClass), multiModelLoaderFactory.build(Uri.class, this.dataClass), this.dataClass);
         }

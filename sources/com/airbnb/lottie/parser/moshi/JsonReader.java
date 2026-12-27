@@ -4,10 +4,8 @@ import java.io.Closeable;
 import java.io.IOException;
 import java.util.Arrays;
 import okio.Buffer;
-import okio.BufferedSink;
 import okio.BufferedSource;
 import okio.ByteString;
-/* loaded from: classes5.dex */
 public abstract class JsonReader implements Closeable {
     private static final String[] REPLACEMENT_CHARS = new String[128];
     boolean failOnUnknown;
@@ -17,7 +15,6 @@ public abstract class JsonReader implements Closeable {
     String[] pathNames = new String[32];
     int[] pathIndices = new int[32];
 
-    /* loaded from: classes5.dex */
     public enum Token {
         BEGIN_ARRAY,
         END_ARRAY,
@@ -77,8 +74,10 @@ public abstract class JsonReader implements Closeable {
         return new JsonUtf8Reader(bufferedSource);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void pushScope(int i) {
+    JsonReader() {
+    }
+
+    final void pushScope(int i) {
         int i2 = this.stackSize;
         int[] iArr = this.scopes;
         if (i2 == iArr.length) {
@@ -97,8 +96,7 @@ public abstract class JsonReader implements Closeable {
         iArr3[i3] = i;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final JsonEncodingException syntaxError(String str) throws JsonEncodingException {
+    final JsonEncodingException syntaxError(String str) throws JsonEncodingException {
         throw new JsonEncodingException(str + " at path " + getPath());
     }
 
@@ -106,7 +104,6 @@ public abstract class JsonReader implements Closeable {
         return JsonScope.getPath(this.stackSize, this.scopes, this.pathNames, this.pathIndices);
     }
 
-    /* loaded from: classes5.dex */
     public static final class Options {
         final okio.Options doubleQuoteSuffix;
         final String[] strings;
@@ -132,43 +129,51 @@ public abstract class JsonReader implements Closeable {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x002b  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static void string(BufferedSink bufferedSink, String str) throws IOException {
-        int i;
-        String str2;
-        String[] strArr = REPLACEMENT_CHARS;
-        bufferedSink.writeByte(34);
-        int length = str.length();
-        int i2 = 0;
-        while (i < length) {
-            char charAt = str.charAt(i);
-            if (charAt < 128) {
-                str2 = strArr[charAt];
-                i = str2 == null ? i + 1 : 0;
-                if (i2 < i) {
-                    bufferedSink.writeUtf8(str, i2, i);
-                }
-                bufferedSink.writeUtf8(str2);
-                i2 = i + 1;
-            } else {
-                if (charAt == 8232) {
-                    str2 = "\\u2028";
-                } else if (charAt == 8233) {
-                    str2 = "\\u2029";
-                }
-                if (i2 < i) {
-                }
-                bufferedSink.writeUtf8(str2);
-                i2 = i + 1;
-            }
-        }
-        if (i2 < length) {
-            bufferedSink.writeUtf8(str, i2, length);
-        }
-        bufferedSink.writeByte(34);
+    public static void string(okio.BufferedSink r7, java.lang.String r8) throws java.io.IOException {
+        /*
+            java.lang.String[] r0 = com.airbnb.lottie.parser.moshi.JsonReader.REPLACEMENT_CHARS
+            r1 = 34
+            r7.writeByte(r1)
+            int r2 = r8.length()
+            r3 = 0
+            r4 = r3
+        Ld:
+            if (r3 >= r2) goto L36
+            char r5 = r8.charAt(r3)
+            r6 = 128(0x80, float:1.8E-43)
+            if (r5 >= r6) goto L1c
+            r5 = r0[r5]
+            if (r5 != 0) goto L29
+            goto L33
+        L1c:
+            r6 = 8232(0x2028, float:1.1535E-41)
+            if (r5 != r6) goto L23
+            java.lang.String r5 = "\\u2028"
+            goto L29
+        L23:
+            r6 = 8233(0x2029, float:1.1537E-41)
+            if (r5 != r6) goto L33
+            java.lang.String r5 = "\\u2029"
+        L29:
+            if (r4 >= r3) goto L2e
+            r7.writeUtf8(r8, r4, r3)
+        L2e:
+            r7.writeUtf8(r5)
+            int r4 = r3 + 1
+        L33:
+            int r3 = r3 + 1
+            goto Ld
+        L36:
+            if (r4 >= r2) goto L3b
+            r7.writeUtf8(r8, r4, r2)
+        L3b:
+            r7.writeByte(r1)
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.airbnb.lottie.parser.moshi.JsonReader.string(okio.BufferedSink, java.lang.String):void");
     }
 }

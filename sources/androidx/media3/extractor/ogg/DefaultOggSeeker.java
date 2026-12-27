@@ -6,14 +6,11 @@ import androidx.media3.extractor.ExtractorInput;
 import androidx.media3.extractor.ExtractorUtil;
 import androidx.media3.extractor.SeekMap;
 import androidx.media3.extractor.SeekPoint;
-import com.arizona.launcher.updater.archive.download.ArchiveNetworkMonitorKt;
 import com.google.common.base.Preconditions;
 import java.io.EOFException;
 import java.io.IOException;
 import java.math.BigInteger;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes3.dex */
-public final class DefaultOggSeeker implements OggSeeker {
+final class DefaultOggSeeker implements OggSeeker {
     private static final int DEFAULT_OFFSET = 30000;
     private static final int MATCH_BYTE_RANGE = 100000;
     private static final int MATCH_RANGE = 72000;
@@ -49,7 +46,7 @@ public final class DefaultOggSeeker implements OggSeeker {
         this.pageHeader = new OggPageHeader();
     }
 
-    @Override // androidx.media3.extractor.ogg.OggSeeker
+    @Override
     public long read(ExtractorInput extractorInput) throws IOException {
         int i = this.state;
         if (i == 0) {
@@ -82,7 +79,7 @@ public final class DefaultOggSeeker implements OggSeeker {
         return this.positionBeforeSeekToEnd;
     }
 
-    @Override // androidx.media3.extractor.ogg.OggSeeker
+    @Override
     public OggSeekMap createSeekMap() {
         if (this.totalGranules != 0) {
             return new OggSeekMap();
@@ -90,7 +87,7 @@ public final class DefaultOggSeeker implements OggSeeker {
         return null;
     }
 
-    @Override // androidx.media3.extractor.ogg.OggSeeker
+    @Override
     public void startSeek(long j) {
         this.targetGranule = Util.constrainValue(j, 0L, this.totalGranules - 1);
         this.state = 2;
@@ -170,10 +167,8 @@ public final class DefaultOggSeeker implements OggSeeker {
         return j;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public final class OggSeekMap implements SeekMap {
-        @Override // androidx.media3.extractor.SeekMap
+    private final class OggSeekMap implements SeekMap {
+        @Override
         public boolean isSeekable() {
             return true;
         }
@@ -181,12 +176,12 @@ public final class DefaultOggSeeker implements OggSeeker {
         private OggSeekMap() {
         }
 
-        @Override // androidx.media3.extractor.SeekMap
+        @Override
         public SeekMap.SeekPoints getSeekPoints(long j) {
-            return new SeekMap.SeekPoints(new SeekPoint(j, Util.constrainValue((DefaultOggSeeker.this.payloadStartPosition + BigInteger.valueOf(DefaultOggSeeker.this.streamReader.convertTimeToGranule(j)).multiply(BigInteger.valueOf(DefaultOggSeeker.this.payloadEndPosition - DefaultOggSeeker.this.payloadStartPosition)).divide(BigInteger.valueOf(DefaultOggSeeker.this.totalGranules)).longValue()) - ArchiveNetworkMonitorKt.ARCHIVE_NETWORK_RECONNECT_TIMEOUT_MS, DefaultOggSeeker.this.payloadStartPosition, DefaultOggSeeker.this.payloadEndPosition - 1)));
+            return new SeekMap.SeekPoints(new SeekPoint(j, Util.constrainValue((DefaultOggSeeker.this.payloadStartPosition + BigInteger.valueOf(DefaultOggSeeker.this.streamReader.convertTimeToGranule(j)).multiply(BigInteger.valueOf(DefaultOggSeeker.this.payloadEndPosition - DefaultOggSeeker.this.payloadStartPosition)).divide(BigInteger.valueOf(DefaultOggSeeker.this.totalGranules)).longValue()) - 30000, DefaultOggSeeker.this.payloadStartPosition, DefaultOggSeeker.this.payloadEndPosition - 1)));
         }
 
-        @Override // androidx.media3.extractor.SeekMap
+        @Override
         public long getDurationUs() {
             return DefaultOggSeeker.this.streamReader.convertGranuleToTime(DefaultOggSeeker.this.totalGranules);
         }

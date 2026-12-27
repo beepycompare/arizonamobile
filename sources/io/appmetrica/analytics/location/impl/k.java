@@ -12,11 +12,8 @@ import io.appmetrica.analytics.locationapi.internal.LocationControllerObserver;
 import io.appmetrica.analytics.locationapi.internal.LocationReceiver;
 import io.appmetrica.analytics.locationapi.internal.LocationReceiverProvider;
 import java.util.HashMap;
-/* loaded from: classes5.dex */
 public final class k implements ILastKnownUpdater, LocationControllerObserver {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final Context f1341a;
+    public final Context f1340a;
     public final PermissionExtractor b;
     public final p c;
     public final IHandlerExecutor d;
@@ -28,7 +25,7 @@ public final class k implements ILastKnownUpdater, LocationControllerObserver {
     public Location j;
 
     public k(Context context, PermissionExtractor permissionExtractor, IHandlerExecutor iHandlerExecutor, p pVar) {
-        this.f1341a = context;
+        this.f1340a = context;
         this.c = pVar;
         this.b = permissionExtractor;
         this.d = iHandlerExecutor;
@@ -70,7 +67,7 @@ public final class k implements ILastKnownUpdater, LocationControllerObserver {
         }
     }
 
-    @Override // io.appmetrica.analytics.locationapi.internal.LocationControllerObserver
+    @Override
     public final synchronized void startLocationTracking() {
         if (!this.g) {
             this.g = true;
@@ -78,7 +75,7 @@ public final class k implements ILastKnownUpdater, LocationControllerObserver {
         }
     }
 
-    @Override // io.appmetrica.analytics.locationapi.internal.LocationControllerObserver
+    @Override
     public final synchronized void stopLocationTracking() {
         if (this.g) {
             this.g = false;
@@ -86,7 +83,7 @@ public final class k implements ILastKnownUpdater, LocationControllerObserver {
         }
     }
 
-    @Override // io.appmetrica.analytics.locationapi.internal.ILastKnownUpdater
+    @Override
     public final synchronized void updateLastKnown() {
         for (LastKnownLocationExtractor lastKnownLocationExtractor : this.h.values()) {
             lastKnownLocationExtractor.updateLastKnownLocation();
@@ -105,7 +102,7 @@ public final class k implements ILastKnownUpdater, LocationControllerObserver {
     }
 
     public final synchronized void a(LastKnownLocationExtractorProvider lastKnownLocationExtractorProvider) {
-        LastKnownLocationExtractor extractor = lastKnownLocationExtractorProvider.getExtractor(this.f1341a, this.b, this.d, this.e);
+        LastKnownLocationExtractor extractor = lastKnownLocationExtractorProvider.getExtractor(this.f1340a, this.b, this.d, this.e);
         this.h.put(lastKnownLocationExtractorProvider.getIdentifier(), extractor);
         if (this.g) {
             extractor.updateLastKnownLocation();
@@ -117,7 +114,7 @@ public final class k implements ILastKnownUpdater, LocationControllerObserver {
     }
 
     public final synchronized void a(LocationReceiverProvider locationReceiverProvider) {
-        LocationReceiver locationReceiver = locationReceiverProvider.getLocationReceiver(this.f1341a, this.b, this.d, this.e);
+        LocationReceiver locationReceiver = locationReceiverProvider.getLocationReceiver(this.f1340a, this.b, this.d, this.e);
         LocationReceiver locationReceiver2 = (LocationReceiver) this.i.put(locationReceiverProvider.getIdentifier(), locationReceiver);
         if (this.g) {
             if (locationReceiver2 != null) {

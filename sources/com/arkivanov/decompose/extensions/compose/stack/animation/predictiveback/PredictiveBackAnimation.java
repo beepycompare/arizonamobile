@@ -53,17 +53,13 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.PropertyReference0Impl;
 import kotlinx.coroutines.BuildersKt__Builders_commonKt;
 import kotlinx.coroutines.CoroutineScope;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: PredictiveBackAnimation.kt */
 @Metadata(d1 = {"\u0000h\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\b\b\u0002\u0018\u0000*\b\b\u0000\u0010\u0001*\u00020\u0002*\b\b\u0001\u0010\u0003*\u00020\u00022\u000e\u0012\u0004\u0012\u0002H\u0001\u0012\u0004\u0012\u0002H\u00030\u0004:\u0002)*B\u0089\u0001\u0012\u0006\u0010\u0005\u001a\u00020\u0006\u0012\u0014\u0010\u0007\u001a\u0010\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u0001\u0018\u00010\u0004\u0012T\u0010\b\u001aP\u0012\u0004\u0012\u00020\n\u0012\u001f\u0012\u001d\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\u000b¢\u0006\f\b\f\u0012\b\b\r\u0012\u0004\b\b(\u000e\u0012\u001f\u0012\u001d\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\u000b¢\u0006\f\b\f\u0012\b\b\r\u0012\u0004\b\b(\u000f\u0012\u0004\u0012\u00020\u00100\t\u0012\f\u0010\u0011\u001a\b\u0012\u0004\u0012\u00020\u00130\u0012¢\u0006\u0004\b\u0014\u0010\u0015J^\u0010\u0016\u001a\u00020\u00132\u0012\u0010\u0017\u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\u00182\u0006\u0010\u0019\u001a\u00020\u001a22\u0010\u001b\u001a.\u0012\u001f\u0012\u001d\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\u000b¢\u0006\f\b\f\u0012\b\b\r\u0012\u0004\b\b(\u001d\u0012\u0004\u0012\u00020\u00130\u001c¢\u0006\u0002\b\u001eH\u0097\u0002¢\u0006\u0002\u0010\u001fJ;\u0010 \u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010!2\u0012\u0010\u0017\u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\u00182\f\u0010\"\u001a\b\u0012\u0004\u0012\u00020#0\u0012H\u0003¢\u0006\u0002\u0010$J1\u0010%\u001a\u0002H\u0003\"\u0004\b\u0002\u0010\u00032\u0006\u0010&\u001a\u00020\u00022\u0014\u0010'\u001a\u0010\u0012\u0006\u0012\u0004\u0018\u0001H\u0003\u0012\u0004\u0012\u0002H\u00030\u001cH\u0003¢\u0006\u0002\u0010(R\u000e\u0010\u0005\u001a\u00020\u0006X\u0082\u0004¢\u0006\u0002\n\u0000R\u001c\u0010\u0007\u001a\u0010\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u0001\u0018\u00010\u0004X\u0082\u0004¢\u0006\u0002\n\u0000R\\\u0010\b\u001aP\u0012\u0004\u0012\u00020\n\u0012\u001f\u0012\u001d\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\u000b¢\u0006\f\b\f\u0012\b\b\r\u0012\u0004\b\b(\u000e\u0012\u001f\u0012\u001d\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\u000b¢\u0006\f\b\f\u0012\b\b\r\u0012\u0004\b\b(\u000f\u0012\u0004\u0012\u00020\u00100\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0011\u001a\b\u0012\u0004\u0012\u00020\u00130\u0012X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006+"}, d2 = {"Lcom/arkivanov/decompose/extensions/compose/stack/animation/predictiveback/PredictiveBackAnimation;", "C", "", ExifInterface.GPS_DIRECTION_TRUE, "Lcom/arkivanov/decompose/extensions/compose/stack/animation/StackAnimation;", "backHandler", "Lcom/arkivanov/essenty/backhandler/BackHandler;", "animation", "selector", "Lkotlin/Function3;", "Lcom/arkivanov/essenty/backhandler/BackEvent;", "Lcom/arkivanov/decompose/Child$Created;", "Lkotlin/ParameterName;", "name", "exitChild", "enterChild", "Lcom/arkivanov/decompose/extensions/compose/stack/animation/predictiveback/PredictiveBackAnimatable;", "onBack", "Lkotlin/Function0;", "", "<init>", "(Lcom/arkivanov/essenty/backhandler/BackHandler;Lcom/arkivanov/decompose/extensions/compose/stack/animation/StackAnimation;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function0;)V", "invoke", "stack", "Lcom/arkivanov/decompose/router/stack/ChildStack;", "modifier", "Landroidx/compose/ui/Modifier;", FirebaseAnalytics.Param.CONTENT, "Lkotlin/Function1;", "child", "Landroidx/compose/runtime/Composable;", "(Lcom/arkivanov/decompose/router/stack/ChildStack;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;I)V", "rememberHandler", "Lcom/arkivanov/decompose/extensions/compose/stack/animation/predictiveback/PredictiveBackAnimation$Handler;", "isGestureEnabled", "", "(Lcom/arkivanov/decompose/router/stack/ChildStack;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;I)Lcom/arkivanov/decompose/extensions/compose/stack/animation/predictiveback/PredictiveBackAnimation$Handler;", "rememberWithLatest", "key", "supplier", "(Ljava/lang/Object;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;I)Ljava/lang/Object;", "Item", "Handler", "extensions-compose_release"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
-public final class PredictiveBackAnimation<C, T> implements StackAnimation<C, T> {
+final class PredictiveBackAnimation<C, T> implements StackAnimation<C, T> {
     private final StackAnimation<C, T> animation;
     private final BackHandler backHandler;
     private final Function0<Unit> onBack;
     private final Function3<BackEvent, Child.Created<? extends C, ? extends T>, Child.Created<? extends C, ? extends T>, PredictiveBackAnimatable> selector;
 
-    /* JADX WARN: Multi-variable type inference failed */
     public PredictiveBackAnimation(BackHandler backHandler, StackAnimation<C, T> stackAnimation, Function3<? super BackEvent, ? super Child.Created<? extends C, ? extends T>, ? super Child.Created<? extends C, ? extends T>, ? extends PredictiveBackAnimatable> selector, Function0<Unit> onBack) {
         Intrinsics.checkNotNullParameter(backHandler, "backHandler");
         Intrinsics.checkNotNullParameter(selector, "selector");
@@ -74,11 +70,7 @@ public final class PredictiveBackAnimation<C, T> implements StackAnimation<C, T>
         this.onBack = onBack;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r18v0, types: [androidx.compose.runtime.Composer] */
-    /* JADX WARN: Type inference failed for: r6v16 */
-    /* JADX WARN: Type inference failed for: r9v10 */
-    @Override // com.arkivanov.decompose.extensions.compose.stack.animation.StackAnimation
+    @Override
     public void invoke(ChildStack<? extends C, ? extends T> stack, Modifier modifier, Function3<? super Child.Created<? extends C, ? extends T>, ? super Composer, ? super Integer, Unit> content, Composer composer, int i) {
         Intrinsics.checkNotNullParameter(stack, "stack");
         Intrinsics.checkNotNullParameter(modifier, "modifier");
@@ -99,8 +91,8 @@ public final class PredictiveBackAnimation<C, T> implements StackAnimation<C, T>
         boolean changedInstance = composer.changedInstance(hashSet);
         Object rememberedValue2 = composer.rememberedValue();
         if (changedInstance || rememberedValue2 == Composer.Companion.getEmpty()) {
-            rememberedValue2 = new Function0() { // from class: com.arkivanov.decompose.extensions.compose.stack.animation.predictiveback.PredictiveBackAnimation$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function0
+            rememberedValue2 = new Function0() {
+                @Override
                 public final Object invoke() {
                     return Boolean.valueOf(PredictiveBackAnimation.invoke$lambda$2$lambda$1(hashSet));
                 }
@@ -191,8 +183,8 @@ public final class PredictiveBackAnimation<C, T> implements StackAnimation<C, T>
             boolean changedInstance2 = composer.changedInstance(this) | composer.changedInstance(rememberHandler);
             Object rememberedValue5 = composer.rememberedValue();
             if (changedInstance2 || rememberedValue5 == Composer.Companion.getEmpty()) {
-                rememberedValue5 = new Function1() { // from class: com.arkivanov.decompose.extensions.compose.stack.animation.predictiveback.PredictiveBackAnimation$$ExternalSyntheticLambda1
-                    @Override // kotlin.jvm.functions.Function1
+                rememberedValue5 = new Function1() {
+                    @Override
                     public final Object invoke(Object obj) {
                         return PredictiveBackAnimation.invoke$lambda$8$lambda$7(PredictiveBackAnimation.this, rememberHandler, (DisposableEffectScope) obj);
                     }
@@ -208,17 +200,15 @@ public final class PredictiveBackAnimation<C, T> implements StackAnimation<C, T>
         composer.endReplaceGroup();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean invoke$lambda$2$lambda$1(HashSet hashSet) {
+    static final boolean invoke$lambda$2$lambda$1(HashSet hashSet) {
         return hashSet.size() == 1;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final DisposableEffectResult invoke$lambda$8$lambda$7(final PredictiveBackAnimation predictiveBackAnimation, final Handler handler, DisposableEffectScope DisposableEffect) {
+    static final DisposableEffectResult invoke$lambda$8$lambda$7(final PredictiveBackAnimation predictiveBackAnimation, final Handler handler, DisposableEffectScope DisposableEffect) {
         Intrinsics.checkNotNullParameter(DisposableEffect, "$this$DisposableEffect");
         predictiveBackAnimation.backHandler.register(handler);
-        return new DisposableEffectResult() { // from class: com.arkivanov.decompose.extensions.compose.stack.animation.predictiveback.PredictiveBackAnimation$invoke$lambda$8$lambda$7$$inlined$onDispose$1
-            @Override // androidx.compose.runtime.DisposableEffectResult
+        return new DisposableEffectResult() {
+            @Override
             public void dispose() {
                 BackHandler backHandler;
                 backHandler = PredictiveBackAnimation.this.backHandler;
@@ -248,8 +238,8 @@ public final class PredictiveBackAnimation<C, T> implements StackAnimation<C, T>
         boolean changedInstance = composer.changedInstance(childStack) | composer.changedInstance(coroutineScope) | ((((i & 112) ^ 48) > 32 && composer.changed(function0)) || (i & 48) == 32) | composer.changedInstance(this);
         Object rememberedValue2 = composer.rememberedValue();
         if (changedInstance || rememberedValue2 == Composer.Companion.getEmpty()) {
-            rememberedValue2 = new Function1() { // from class: com.arkivanov.decompose.extensions.compose.stack.animation.predictiveback.PredictiveBackAnimation$$ExternalSyntheticLambda2
-                @Override // kotlin.jvm.functions.Function1
+            rememberedValue2 = new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return PredictiveBackAnimation.rememberHandler$lambda$11$lambda$10(ChildStack.this, coroutineScope, function0, this, (PredictiveBackAnimation.Handler) obj);
                 }
@@ -265,8 +255,7 @@ public final class PredictiveBackAnimation<C, T> implements StackAnimation<C, T>
         return handler;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Handler rememberHandler$lambda$11$lambda$10(ChildStack childStack, CoroutineScope coroutineScope, Function0 function0, PredictiveBackAnimation predictiveBackAnimation, Handler handler) {
+    static final Handler rememberHandler$lambda$11$lambda$10(ChildStack childStack, CoroutineScope coroutineScope, Function0 function0, PredictiveBackAnimation predictiveBackAnimation, Handler handler) {
         int i;
         List<Item<C, T>> items;
         if (handler == null || (items = handler.getItems()) == null) {
@@ -316,17 +305,13 @@ public final class PredictiveBackAnimation<C, T> implements StackAnimation<C, T>
         return t;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: PredictiveBackAnimation.kt */
     @Metadata(d1 = {"\u00004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\r\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0000\b\u0082\b\u0018\u0000*\n\b\u0002\u0010\u0001 \u0001*\u00020\u0002*\n\b\u0003\u0010\u0003 \u0001*\u00020\u00022\u00020\u0002B3\u0012\u0012\u0010\u0004\u001a\u000e\u0012\u0004\u0012\u00028\u0002\u0012\u0004\u0012\u00028\u00030\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\u000e\b\u0002\u0010\b\u001a\b\u0012\u0004\u0012\u00020\n0\t¢\u0006\u0004\b\u000b\u0010\fJ\u0015\u0010\u0013\u001a\u000e\u0012\u0004\u0012\u00028\u0002\u0012\u0004\u0012\u00028\u00030\u0005HÆ\u0003J\t\u0010\u0014\u001a\u00020\u0007HÆ\u0003J\u000f\u0010\u0015\u001a\b\u0012\u0004\u0012\u00020\n0\tHÆ\u0003JE\u0010\u0016\u001a\u000e\u0012\u0004\u0012\u00028\u0002\u0012\u0004\u0012\u00028\u00030\u00002\u0014\b\u0002\u0010\u0004\u001a\u000e\u0012\u0004\u0012\u00028\u0002\u0012\u0004\u0012\u00028\u00030\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u00072\u000e\b\u0002\u0010\b\u001a\b\u0012\u0004\u0012\u00020\n0\tHÆ\u0001J\u0013\u0010\u0017\u001a\u00020\u00182\b\u0010\u0019\u001a\u0004\u0018\u00010\u0002HÖ\u0003J\t\u0010\u001a\u001a\u00020\u0007HÖ\u0001J\t\u0010\u001b\u001a\u00020\u001cHÖ\u0001R\u001d\u0010\u0004\u001a\u000e\u0012\u0004\u0012\u00028\u0002\u0012\u0004\u0012\u00028\u00030\u0005¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0011\u0010\u0006\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010R\u0017\u0010\b\u001a\b\u0012\u0004\u0012\u00020\n0\t¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0012¨\u0006\u001d"}, d2 = {"Lcom/arkivanov/decompose/extensions/compose/stack/animation/predictiveback/PredictiveBackAnimation$Item;", "C", "", ExifInterface.GPS_DIRECTION_TRUE, "stack", "Lcom/arkivanov/decompose/router/stack/ChildStack;", "key", "", "modifier", "Lkotlin/Function0;", "Landroidx/compose/ui/Modifier;", "<init>", "(Lcom/arkivanov/decompose/router/stack/ChildStack;ILkotlin/jvm/functions/Function0;)V", "getStack", "()Lcom/arkivanov/decompose/router/stack/ChildStack;", "getKey", "()I", "getModifier", "()Lkotlin/jvm/functions/Function0;", "component1", "component2", "component3", "copy", "equals", "", "other", "hashCode", "toString", "", "extensions-compose_release"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes2.dex */
-    public static final class Item<C, T> {
+    private static final class Item<C, T> {
         private final int key;
         private final Function0<Modifier> modifier;
         private final ChildStack<C, T> stack;
 
-        /* JADX WARN: Multi-variable type inference failed */
-        public static /* synthetic */ Item copy$default(Item item, ChildStack childStack, int i, Function0 function0, int i2, Object obj) {
+        public static Item copy$default(Item item, ChildStack childStack, int i, Function0 function0, int i2, Object obj) {
             if ((i2 & 1) != 0) {
                 childStack = item.stack;
             }
@@ -376,7 +361,6 @@ public final class PredictiveBackAnimation<C, T> implements StackAnimation<C, T>
             return "Item(stack=" + this.stack + ", key=" + this.key + ", modifier=" + this.modifier + ')';
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
         public Item(ChildStack<? extends C, ? extends T> stack, int i, Function0<? extends Modifier> modifier) {
             Intrinsics.checkNotNullParameter(stack, "stack");
             Intrinsics.checkNotNullParameter(modifier, "modifier");
@@ -393,9 +377,9 @@ public final class PredictiveBackAnimation<C, T> implements StackAnimation<C, T>
             return this.key;
         }
 
-        public /* synthetic */ Item(ChildStack childStack, int i, Function0 function0, int i2, DefaultConstructorMarker defaultConstructorMarker) {
-            this(childStack, i, (i2 & 4) != 0 ? new Function0() { // from class: com.arkivanov.decompose.extensions.compose.stack.animation.predictiveback.PredictiveBackAnimation$Item$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function0
+        public Item(ChildStack childStack, int i, Function0 function0, int i2, DefaultConstructorMarker defaultConstructorMarker) {
+            this(childStack, i, (i2 & 4) != 0 ? new Function0() {
+                @Override
                 public final Object invoke() {
                     Modifier.Companion companion;
                     companion = Modifier.Companion;
@@ -409,11 +393,8 @@ public final class PredictiveBackAnimation<C, T> implements StackAnimation<C, T>
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: PredictiveBackAnimation.kt */
     @Metadata(d1 = {"\u0000\\\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u000f\b\u0002\u0018\u0000*\b\b\u0002\u0010\u0001*\u00020\u0002*\b\b\u0003\u0010\u0003*\u00020\u00022\u00020\u0004B\u009d\u0001\u0012\u0012\u0010\u0005\u001a\u000e\u0012\u0004\u0012\u00028\u0002\u0012\u0004\u0012\u00028\u00030\u0006\u0012\u0006\u0010\u0007\u001a\u00020\b\u0012\f\u0010\t\u001a\b\u0012\u0004\u0012\u00020\u000b0\n\u0012\u0006\u0010\f\u001a\u00020\r\u0012T\u0010\u000e\u001aP\u0012\u0004\u0012\u00020\u0010\u0012\u001f\u0012\u001d\u0012\u0004\u0012\u00028\u0002\u0012\u0004\u0012\u00028\u00030\u0011¢\u0006\f\b\u0012\u0012\b\b\u0013\u0012\u0004\b\b(\u0014\u0012\u001f\u0012\u001d\u0012\u0004\u0012\u00028\u0002\u0012\u0004\u0012\u00028\u00030\u0011¢\u0006\f\b\u0012\u0012\b\b\u0013\u0012\u0004\b\b(\u0015\u0012\u0004\u0012\u00020\u00160\u000f\u0012\f\u0010\u0017\u001a\b\u0012\u0004\u0012\u00020\u00180\n¢\u0006\u0004\b\u0019\u0010\u001aJ\u0010\u0010'\u001a\u00020\u00182\u0006\u0010(\u001a\u00020\u0010H\u0016J\u0010\u0010)\u001a\u00020\u00182\u0006\u0010(\u001a\u00020\u0010H\u0016J8\u0010*\u001a\u000e\u0012\u0004\u0012\u0002H\u0001\u0012\u0004\u0012\u0002H\u00030\u0006\"\b\b\u0004\u0010\u0001*\u00020\u0002\"\b\b\u0005\u0010\u0003*\u00020\u0002*\u000e\u0012\u0004\u0012\u0002H\u0001\u0012\u0004\u0012\u0002H\u00030\u0006H\u0002J\b\u0010\u0017\u001a\u00020\u0018H\u0016J\b\u0010+\u001a\u00020\u0018H\u0016R\u001a\u0010\u0005\u001a\u000e\u0012\u0004\u0012\u00028\u0002\u0012\u0004\u0012\u00028\u00030\u0006X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\bX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\t\u001a\b\u0012\u0004\u0012\u00020\u000b0\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000R\\\u0010\u000e\u001aP\u0012\u0004\u0012\u00020\u0010\u0012\u001f\u0012\u001d\u0012\u0004\u0012\u00028\u0002\u0012\u0004\u0012\u00028\u00030\u0011¢\u0006\f\b\u0012\u0012\b\b\u0013\u0012\u0004\b\b(\u0014\u0012\u001f\u0012\u001d\u0012\u0004\u0012\u00028\u0002\u0012\u0004\u0012\u00028\u00030\u0011¢\u0006\f\b\u0012\u0012\b\b\u0013\u0012\u0004\b\b(\u0015\u0012\u0004\u0012\u00020\u00160\u000fX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0017\u001a\b\u0012\u0004\u0012\u00020\u00180\nX\u0082\u0004¢\u0006\u0002\n\u0000RO\u0010\u001e\u001a\u0014\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u00028\u0002\u0012\u0004\u0012\u00028\u00030\u001d0\u001c2\u0018\u0010\u001b\u001a\u0014\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u00028\u0002\u0012\u0004\u0012\u00028\u00030\u001d0\u001c8F@BX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\b#\u0010$\u001a\u0004\b\u001f\u0010 \"\u0004\b!\u0010\"R\u0010\u0010%\u001a\u0004\u0018\u00010\u0016X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010&\u001a\u0004\u0018\u00010\u0010X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006,"}, d2 = {"Lcom/arkivanov/decompose/extensions/compose/stack/animation/predictiveback/PredictiveBackAnimation$Handler;", "C", "", ExifInterface.GPS_DIRECTION_TRUE, "Lcom/arkivanov/essenty/backhandler/BackCallback;", "stack", "Lcom/arkivanov/decompose/router/stack/ChildStack;", "scope", "Lkotlinx/coroutines/CoroutineScope;", "isGestureEnabled", "Lkotlin/Function0;", "", "key", "", "selector", "Lkotlin/Function3;", "Lcom/arkivanov/essenty/backhandler/BackEvent;", "Lcom/arkivanov/decompose/Child$Created;", "Lkotlin/ParameterName;", "name", "exitChild", "enterChild", "Lcom/arkivanov/decompose/extensions/compose/stack/animation/predictiveback/PredictiveBackAnimatable;", "onBack", "", "<init>", "(Lcom/arkivanov/decompose/router/stack/ChildStack;Lkotlinx/coroutines/CoroutineScope;Lkotlin/jvm/functions/Function0;ILkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function0;)V", "<set-?>", "", "Lcom/arkivanov/decompose/extensions/compose/stack/animation/predictiveback/PredictiveBackAnimation$Item;", "items", "getItems", "()Ljava/util/List;", "setItems", "(Ljava/util/List;)V", "items$delegate", "Landroidx/compose/runtime/MutableState;", "animatable", "initialBackEvent", "onBackStarted", "backEvent", "onBackProgressed", "dropLast", "onBackCancelled", "extensions-compose_release"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes2.dex */
-    public static final class Handler<C, T> extends BackCallback {
+    private static final class Handler<C, T> extends BackCallback {
         private PredictiveBackAnimatable animatable;
         private BackEvent initialBackEvent;
         private final Function0<Boolean> isGestureEnabled;
@@ -424,8 +405,6 @@ public final class PredictiveBackAnimation<C, T> implements StackAnimation<C, T>
         private final Function3<BackEvent, Child.Created<? extends C, ? extends T>, Child.Created<? extends C, ? extends T>, PredictiveBackAnimatable> selector;
         private final ChildStack<C, T> stack;
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        /* JADX WARN: Multi-variable type inference failed */
         public Handler(ChildStack<? extends C, ? extends T> stack, CoroutineScope scope, Function0<Boolean> isGestureEnabled, int i, Function3<? super BackEvent, ? super Child.Created<? extends C, ? extends T>, ? super Child.Created<? extends C, ? extends T>, ? extends PredictiveBackAnimatable> selector, Function0<Unit> onBack) {
             super(false, 0, 3, null);
             MutableState mutableStateOf$default;
@@ -444,7 +423,6 @@ public final class PredictiveBackAnimation<C, T> implements StackAnimation<C, T>
             this.items$delegate = mutableStateOf$default;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public final void setItems(List<? extends Item<? extends C, ? extends T>> list) {
             this.items$delegate.setValue(list);
         }
@@ -453,14 +431,13 @@ public final class PredictiveBackAnimation<C, T> implements StackAnimation<C, T>
             return (List) this.items$delegate.getValue();
         }
 
-        @Override // com.arkivanov.essenty.backhandler.BackCallback
+        @Override
         public void onBackStarted(BackEvent backEvent) {
             Intrinsics.checkNotNullParameter(backEvent, "backEvent");
             this.initialBackEvent = backEvent;
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.arkivanov.essenty.backhandler.BackCallback
+        @Override
         public void onBackProgressed(BackEvent backEvent) {
             Intrinsics.checkNotNullParameter(backEvent, "backEvent");
             BackEvent backEvent2 = this.initialBackEvent;
@@ -468,13 +445,13 @@ public final class PredictiveBackAnimation<C, T> implements StackAnimation<C, T>
                 final PredictiveBackAnimatable predictiveBackAnimatable = (PredictiveBackAnimatable) this.selector.invoke(backEvent2, this.stack.getActive(), CollectionsKt.last((List<? extends Object>) this.stack.getBackStack()));
                 this.animatable = predictiveBackAnimatable;
                 this.initialBackEvent = null;
-                setItems(CollectionsKt.listOf((Object[]) new Item[]{new Item(dropLast(this.stack), this.key + 1, new PropertyReference0Impl(predictiveBackAnimatable) { // from class: com.arkivanov.decompose.extensions.compose.stack.animation.predictiveback.PredictiveBackAnimation$Handler$onBackProgressed$1
-                    @Override // kotlin.jvm.internal.PropertyReference0Impl, kotlin.reflect.KProperty0
+                setItems(CollectionsKt.listOf((Object[]) new Item[]{new Item(dropLast(this.stack), this.key + 1, new PropertyReference0Impl(predictiveBackAnimatable) {
+                    @Override
                     public Object get() {
                         return ((PredictiveBackAnimatable) this.receiver).getEnterModifier();
                     }
-                }), new Item(this.stack, this.key, new PropertyReference0Impl(predictiveBackAnimatable) { // from class: com.arkivanov.decompose.extensions.compose.stack.animation.predictiveback.PredictiveBackAnimation$Handler$onBackProgressed$2
-                    @Override // kotlin.jvm.internal.PropertyReference0Impl, kotlin.reflect.KProperty0
+                }), new Item(this.stack, this.key, new PropertyReference0Impl(predictiveBackAnimatable) {
+                    @Override
                     public Object get() {
                         return ((PredictiveBackAnimatable) this.receiver).getExitModifier();
                     }
@@ -487,7 +464,7 @@ public final class PredictiveBackAnimation<C, T> implements StackAnimation<C, T>
             return new ChildStack<>((Child.Created) CollectionsKt.last((List<? extends Object>) childStack.getBackStack()), CollectionsKt.dropLast(childStack.getBackStack(), 1));
         }
 
-        @Override // com.arkivanov.essenty.backhandler.BackCallback
+        @Override
         public void onBack() {
             if (this.animatable != null) {
                 BuildersKt__Builders_commonKt.launch$default(this.scope, null, null, new PredictiveBackAnimation$Handler$onBack$1(this, null), 3, null);
@@ -496,7 +473,7 @@ public final class PredictiveBackAnimation<C, T> implements StackAnimation<C, T>
             }
         }
 
-        @Override // com.arkivanov.essenty.backhandler.BackCallback
+        @Override
         public void onBackCancelled() {
             BuildersKt__Builders_commonKt.launch$default(this.scope, null, null, new PredictiveBackAnimation$Handler$onBackCancelled$1(this, null), 3, null);
         }

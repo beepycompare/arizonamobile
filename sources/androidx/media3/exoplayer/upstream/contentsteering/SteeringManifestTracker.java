@@ -22,7 +22,6 @@ import com.google.common.collect.UnmodifiableIterator;
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
-/* loaded from: classes3.dex */
 public final class SteeringManifestTracker {
     static final long FALLBACK_DELAY_UNTIL_NEXT_LOAD_MS = 300000;
     private static final String RETRY_AFTER_HEADER = "Retry-After";
@@ -39,7 +38,6 @@ public final class SteeringManifestTracker {
     private HandlerWrapper steeringManifestReloadHandler;
     private Uri steeringManifestUrl;
 
-    /* loaded from: classes3.dex */
     public interface Callback {
         ImmutableMap<String, String> getSteeringQueryParameters();
 
@@ -90,7 +88,6 @@ public final class SteeringManifestTracker {
         this.hasStarted = false;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void loadSteeringManifestImmediately() {
         Preconditions.checkState(this.hasStarted);
         Uri.Builder buildUpon = ((Uri) Preconditions.checkNotNull(this.steeringManifestUrl)).buildUpon();
@@ -102,30 +99,26 @@ public final class SteeringManifestTracker {
         ((Loader) Preconditions.checkNotNull(this.steeringManifestLoader)).startLoading(new ParsingLoadable(this.dataSourceFactory.createDataSource(), new DataSpec.Builder().setUri((Uri) Preconditions.checkNotNull(buildUpon.build())).build(), 8, new SteeringManifestParser()), this.steeringManifestLoaderCallback, 0);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static Uri getSteeringManifestUrl(Uri uri, Uri uri2) {
         return uri2 == null ? uri : UriUtil.isAbsolute(uri2.toString()) ? uri2 : UriUtil.resolveToUri(uri.toString(), uri2.toString());
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static LoadEventInfo buildLoadEventInfo(ParsingLoadable<SteeringManifest> parsingLoadable, long j, long j2) {
         return new LoadEventInfo(parsingLoadable.loadTaskId, parsingLoadable.dataSpec, parsingLoadable.getUri(), parsingLoadable.getResponseHeaders(), j, j2, parsingLoadable.bytesLoaded());
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public class SteeringManifestLoaderCallback implements Loader.Callback<ParsingLoadable<SteeringManifest>> {
+    private class SteeringManifestLoaderCallback implements Loader.Callback<ParsingLoadable<SteeringManifest>> {
         private SteeringManifestLoaderCallback() {
         }
 
-        @Override // androidx.media3.exoplayer.upstream.Loader.Callback
+        @Override
         public void onLoadStarted(ParsingLoadable<SteeringManifest> parsingLoadable, long j, long j2, int i) {
             if (SteeringManifestTracker.this.hasStarted) {
                 ((MediaSourceEventListener.EventDispatcher) Preconditions.checkNotNull(SteeringManifestTracker.this.eventDispatcher)).loadStarted(SteeringManifestTracker.buildLoadEventInfo(parsingLoadable, j, j2), 8, i);
             }
         }
 
-        @Override // androidx.media3.exoplayer.upstream.Loader.Callback
+        @Override
         public void onLoadCompleted(ParsingLoadable<SteeringManifest> parsingLoadable, long j, long j2) {
             if (SteeringManifestTracker.this.hasStarted) {
                 SteeringManifest steeringManifest = (SteeringManifest) Preconditions.checkNotNull(parsingLoadable.getResult());
@@ -135,8 +128,8 @@ public final class SteeringManifestTracker {
                 steeringManifestTracker.steeringManifestUrl = SteeringManifestTracker.getSteeringManifestUrl((Uri) Preconditions.checkNotNull(steeringManifestTracker.steeringManifestUrl), steeringManifest.reloadUri);
                 long j3 = steeringManifest.timeToLiveMs != C.TIME_UNSET ? steeringManifest.timeToLiveMs : 300000L;
                 final SteeringManifestTracker steeringManifestTracker2 = SteeringManifestTracker.this;
-                ((HandlerWrapper) Preconditions.checkNotNull(SteeringManifestTracker.this.steeringManifestReloadHandler)).postDelayed(new Runnable() { // from class: androidx.media3.exoplayer.upstream.contentsteering.SteeringManifestTracker$SteeringManifestLoaderCallback$$ExternalSyntheticLambda0
-                    @Override // java.lang.Runnable
+                ((HandlerWrapper) Preconditions.checkNotNull(SteeringManifestTracker.this.steeringManifestReloadHandler)).postDelayed(new Runnable() {
+                    @Override
                     public final void run() {
                         SteeringManifestTracker.this.loadSteeringManifestImmediately();
                     }
@@ -145,14 +138,14 @@ public final class SteeringManifestTracker {
             }
         }
 
-        @Override // androidx.media3.exoplayer.upstream.Loader.Callback
+        @Override
         public void onLoadCanceled(ParsingLoadable<SteeringManifest> parsingLoadable, long j, long j2, boolean z) {
             if (SteeringManifestTracker.this.hasStarted) {
                 ((MediaSourceEventListener.EventDispatcher) Preconditions.checkNotNull(SteeringManifestTracker.this.eventDispatcher)).loadCanceled(SteeringManifestTracker.buildLoadEventInfo(parsingLoadable, j, j2), 8);
             }
         }
 
-        @Override // androidx.media3.exoplayer.upstream.Loader.Callback
+        @Override
         public Loader.LoadErrorAction onLoadError(ParsingLoadable<SteeringManifest> parsingLoadable, long j, long j2, IOException iOException, int i) {
             long j3;
             if (!SteeringManifestTracker.this.hasStarted) {
@@ -183,8 +176,8 @@ public final class SteeringManifestTracker {
             int i3 = (j3 > C.TIME_UNSET ? 1 : (j3 == C.TIME_UNSET ? 0 : -1));
             if (i3 != 0) {
                 final SteeringManifestTracker steeringManifestTracker = SteeringManifestTracker.this;
-                ((HandlerWrapper) Preconditions.checkNotNull(SteeringManifestTracker.this.steeringManifestReloadHandler)).postDelayed(new Runnable() { // from class: androidx.media3.exoplayer.upstream.contentsteering.SteeringManifestTracker$SteeringManifestLoaderCallback$$ExternalSyntheticLambda1
-                    @Override // java.lang.Runnable
+                ((HandlerWrapper) Preconditions.checkNotNull(SteeringManifestTracker.this.steeringManifestReloadHandler)).postDelayed(new Runnable() {
+                    @Override
                     public final void run() {
                         SteeringManifestTracker.this.loadSteeringManifestImmediately();
                     }

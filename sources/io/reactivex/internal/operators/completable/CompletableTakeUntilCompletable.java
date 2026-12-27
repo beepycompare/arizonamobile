@@ -8,7 +8,6 @@ import io.reactivex.internal.disposables.DisposableHelper;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class CompletableTakeUntilCompletable extends Completable {
     final CompletableSource other;
     final Completable source;
@@ -18,7 +17,7 @@ public final class CompletableTakeUntilCompletable extends Completable {
         this.other = completableSource;
     }
 
-    @Override // io.reactivex.Completable
+    @Override
     protected void subscribeActual(CompletableObserver completableObserver) {
         TakeUntilMainObserver takeUntilMainObserver = new TakeUntilMainObserver(completableObserver);
         completableObserver.onSubscribe(takeUntilMainObserver);
@@ -26,7 +25,6 @@ public final class CompletableTakeUntilCompletable extends Completable {
         this.source.subscribe(takeUntilMainObserver);
     }
 
-    /* loaded from: classes5.dex */
     static final class TakeUntilMainObserver extends AtomicReference<Disposable> implements CompletableObserver, Disposable {
         private static final long serialVersionUID = 3533011714830024923L;
         final CompletableObserver downstream;
@@ -37,7 +35,7 @@ public final class CompletableTakeUntilCompletable extends Completable {
             this.downstream = completableObserver;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             if (this.once.compareAndSet(false, true)) {
                 DisposableHelper.dispose(this);
@@ -45,17 +43,17 @@ public final class CompletableTakeUntilCompletable extends Completable {
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.once.get();
         }
 
-        @Override // io.reactivex.CompletableObserver
+        @Override
         public void onSubscribe(Disposable disposable) {
             DisposableHelper.setOnce(this, disposable);
         }
 
-        @Override // io.reactivex.CompletableObserver, io.reactivex.MaybeObserver
+        @Override
         public void onComplete() {
             if (this.once.compareAndSet(false, true)) {
                 DisposableHelper.dispose(this.other);
@@ -63,7 +61,7 @@ public final class CompletableTakeUntilCompletable extends Completable {
             }
         }
 
-        @Override // io.reactivex.CompletableObserver
+        @Override
         public void onError(Throwable th) {
             if (this.once.compareAndSet(false, true)) {
                 DisposableHelper.dispose(this.other);
@@ -89,7 +87,6 @@ public final class CompletableTakeUntilCompletable extends Completable {
             RxJavaPlugins.onError(th);
         }
 
-        /* loaded from: classes5.dex */
         static final class OtherObserver extends AtomicReference<Disposable> implements CompletableObserver {
             private static final long serialVersionUID = 5176264485428790318L;
             final TakeUntilMainObserver parent;
@@ -98,17 +95,17 @@ public final class CompletableTakeUntilCompletable extends Completable {
                 this.parent = takeUntilMainObserver;
             }
 
-            @Override // io.reactivex.CompletableObserver
+            @Override
             public void onSubscribe(Disposable disposable) {
                 DisposableHelper.setOnce(this, disposable);
             }
 
-            @Override // io.reactivex.CompletableObserver, io.reactivex.MaybeObserver
+            @Override
             public void onComplete() {
                 this.parent.innerComplete();
             }
 
-            @Override // io.reactivex.CompletableObserver
+            @Override
             public void onError(Throwable th) {
                 this.parent.innerError(th);
             }

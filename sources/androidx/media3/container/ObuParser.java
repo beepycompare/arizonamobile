@@ -6,7 +6,6 @@ import java.nio.BufferUnderflowException;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.List;
-/* loaded from: classes2.dex */
 public final class ObuParser {
     public static final int OBU_FRAME = 6;
     public static final int OBU_FRAME_HEADER = 3;
@@ -15,7 +14,6 @@ public final class ObuParser {
     public static final int OBU_SEQUENCE_HEADER = 1;
     public static final int OBU_TEMPORAL_DELIMITER = 2;
 
-    /* loaded from: classes2.dex */
     public static final class Obu {
         public final ByteBuffer payload;
         public final int type;
@@ -67,7 +65,6 @@ public final class ObuParser {
         return i;
     }
 
-    /* loaded from: classes2.dex */
     public static final class SequenceHeader {
         public final int chromaSamplePosition;
         public final byte colorPrimaries;
@@ -98,10 +95,6 @@ public final class ObuParser {
             }
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        /* JADX WARN: Type inference failed for: r8v4, types: [int] */
-        /* JADX WARN: Type inference failed for: r8v5 */
-        /* JADX WARN: Type inference failed for: r8v6 */
         private SequenceHeader(Obu obu) throws NotYetImplementedException {
             int i;
             int i2;
@@ -285,7 +278,6 @@ public final class ObuParser {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static void skipUvlc(ParsableBitArray parsableBitArray) {
         int i = 0;
         while (!parsableBitArray.readBit()) {
@@ -296,7 +288,6 @@ public final class ObuParser {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static final class FrameHeader {
         private static final int FRAME_TYPE_INTRA_ONLY_FRAME = 2;
         private static final int FRAME_TYPE_KEY_FRAME = 0;
@@ -352,16 +343,13 @@ public final class ObuParser {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static void throwWhenFeatureRequired(boolean z) throws NotYetImplementedException {
         if (z) {
             throw new NotYetImplementedException();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class NotYetImplementedException extends Exception {
+    private static class NotYetImplementedException extends Exception {
         private NotYetImplementedException() {
         }
     }

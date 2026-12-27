@@ -11,7 +11,6 @@ import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.util.Arrays;
 import java.util.Iterator;
-/* loaded from: classes4.dex */
 public class StandardGifDecoder implements GifDecoder {
     private static final int BYTES_PER_INTEGER = 4;
     private static final int COLOR_TRANSPARENT_BLACK = 0;
@@ -58,32 +57,32 @@ public class StandardGifDecoder implements GifDecoder {
         this.header = new GifHeader();
     }
 
-    @Override // com.bumptech.glide.gifdecoder.GifDecoder
+    @Override
     public int getWidth() {
         return this.header.width;
     }
 
-    @Override // com.bumptech.glide.gifdecoder.GifDecoder
+    @Override
     public int getHeight() {
         return this.header.height;
     }
 
-    @Override // com.bumptech.glide.gifdecoder.GifDecoder
+    @Override
     public ByteBuffer getData() {
         return this.rawData;
     }
 
-    @Override // com.bumptech.glide.gifdecoder.GifDecoder
+    @Override
     public int getStatus() {
         return this.status;
     }
 
-    @Override // com.bumptech.glide.gifdecoder.GifDecoder
+    @Override
     public void advance() {
         this.framePointer = (this.framePointer + 1) % this.header.frameCount;
     }
 
-    @Override // com.bumptech.glide.gifdecoder.GifDecoder
+    @Override
     public int getDelay(int i) {
         if (i < 0 || i >= this.header.frameCount) {
             return -1;
@@ -91,7 +90,7 @@ public class StandardGifDecoder implements GifDecoder {
         return this.header.frames.get(i).delay;
     }
 
-    @Override // com.bumptech.glide.gifdecoder.GifDecoder
+    @Override
     public int getNextDelay() {
         int i;
         if (this.header.frameCount <= 0 || (i = this.framePointer) < 0) {
@@ -100,22 +99,22 @@ public class StandardGifDecoder implements GifDecoder {
         return getDelay(i);
     }
 
-    @Override // com.bumptech.glide.gifdecoder.GifDecoder
+    @Override
     public int getFrameCount() {
         return this.header.frameCount;
     }
 
-    @Override // com.bumptech.glide.gifdecoder.GifDecoder
+    @Override
     public int getCurrentFrameIndex() {
         return this.framePointer;
     }
 
-    @Override // com.bumptech.glide.gifdecoder.GifDecoder
+    @Override
     public void resetFrameIndex() {
         this.framePointer = -1;
     }
 
-    @Override // com.bumptech.glide.gifdecoder.GifDecoder
+    @Override
     @Deprecated
     public int getLoopCount() {
         if (this.header.loopCount == -1) {
@@ -124,12 +123,12 @@ public class StandardGifDecoder implements GifDecoder {
         return this.header.loopCount;
     }
 
-    @Override // com.bumptech.glide.gifdecoder.GifDecoder
+    @Override
     public int getNetscapeLoopCount() {
         return this.header.loopCount;
     }
 
-    @Override // com.bumptech.glide.gifdecoder.GifDecoder
+    @Override
     public int getTotalIterationCount() {
         if (this.header.loopCount == -1) {
             return 1;
@@ -140,12 +139,12 @@ public class StandardGifDecoder implements GifDecoder {
         return this.header.loopCount + 1;
     }
 
-    @Override // com.bumptech.glide.gifdecoder.GifDecoder
+    @Override
     public int getByteSize() {
         return this.rawData.limit() + this.mainPixels.length + (this.mainScratch.length * 4);
     }
 
-    @Override // com.bumptech.glide.gifdecoder.GifDecoder
+    @Override
     public synchronized Bitmap getNextFrame() {
         if (this.header.frameCount <= 0 || this.framePointer < 0) {
             String str = TAG;
@@ -192,7 +191,7 @@ public class StandardGifDecoder implements GifDecoder {
         return null;
     }
 
-    @Override // com.bumptech.glide.gifdecoder.GifDecoder
+    @Override
     public int read(InputStream inputStream, int i) {
         if (inputStream != null) {
             try {
@@ -223,7 +222,7 @@ public class StandardGifDecoder implements GifDecoder {
         return this.status;
     }
 
-    @Override // com.bumptech.glide.gifdecoder.GifDecoder
+    @Override
     public void clear() {
         this.header = null;
         byte[] bArr = this.mainPixels;
@@ -247,17 +246,17 @@ public class StandardGifDecoder implements GifDecoder {
         }
     }
 
-    @Override // com.bumptech.glide.gifdecoder.GifDecoder
+    @Override
     public synchronized void setData(GifHeader gifHeader, byte[] bArr) {
         setData(gifHeader, ByteBuffer.wrap(bArr));
     }
 
-    @Override // com.bumptech.glide.gifdecoder.GifDecoder
+    @Override
     public synchronized void setData(GifHeader gifHeader, ByteBuffer byteBuffer) {
         setData(gifHeader, byteBuffer, 1);
     }
 
-    @Override // com.bumptech.glide.gifdecoder.GifDecoder
+    @Override
     public synchronized void setData(GifHeader gifHeader, ByteBuffer byteBuffer, int i) {
         if (i <= 0) {
             throw new IllegalArgumentException("Sample size must be >=0, not: " + i);
@@ -294,7 +293,7 @@ public class StandardGifDecoder implements GifDecoder {
         return this.parser;
     }
 
-    @Override // com.bumptech.glide.gifdecoder.GifDecoder
+    @Override
     public synchronized int read(byte[] bArr) {
         GifHeader parseHeader = getHeaderParser().setData(bArr).parseHeader();
         this.header = parseHeader;
@@ -304,7 +303,7 @@ public class StandardGifDecoder implements GifDecoder {
         return this.status;
     }
 
-    @Override // com.bumptech.glide.gifdecoder.GifDecoder
+    @Override
     public void setDefaultBitmapConfig(Bitmap.Config config) {
         if (config != Bitmap.Config.ARGB_8888 && config != Bitmap.Config.RGB_565) {
             throw new IllegalArgumentException("Unsupported format: " + config + ", must be one of " + Bitmap.Config.ARGB_8888 + " or " + Bitmap.Config.RGB_565);

@@ -14,8 +14,6 @@ import android.widget.TextView;
 import com.google.android.gms.common.GoogleApiAvailability;
 import com.google.android.gms.dynamic.LifecycleDelegate;
 import java.util.LinkedList;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public abstract class DeferredLifecycleHelper<T extends LifecycleDelegate> {
     private LifecycleDelegate zaa;
     private Bundle zab;
@@ -164,23 +162,19 @@ public abstract class DeferredLifecycleHelper<T extends LifecycleDelegate> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ LifecycleDelegate zaa() {
+    final LifecycleDelegate zaa() {
         return this.zaa;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zab(LifecycleDelegate lifecycleDelegate) {
+    final void zab(LifecycleDelegate lifecycleDelegate) {
         this.zaa = lifecycleDelegate;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zac(Bundle bundle) {
+    final void zac(Bundle bundle) {
         this.zab = null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ LinkedList zad() {
+    final LinkedList zad() {
         return this.zac;
     }
 }

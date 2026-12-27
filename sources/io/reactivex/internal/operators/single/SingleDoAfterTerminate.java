@@ -8,7 +8,6 @@ import io.reactivex.exceptions.Exceptions;
 import io.reactivex.functions.Action;
 import io.reactivex.internal.disposables.DisposableHelper;
 import io.reactivex.plugins.RxJavaPlugins;
-/* loaded from: classes5.dex */
 public final class SingleDoAfterTerminate<T> extends Single<T> {
     final Action onAfterTerminate;
     final SingleSource<T> source;
@@ -18,12 +17,11 @@ public final class SingleDoAfterTerminate<T> extends Single<T> {
         this.onAfterTerminate = action;
     }
 
-    @Override // io.reactivex.Single
+    @Override
     protected void subscribeActual(SingleObserver<? super T> singleObserver) {
         this.source.subscribe(new DoAfterTerminateObserver(singleObserver, this.onAfterTerminate));
     }
 
-    /* loaded from: classes5.dex */
     static final class DoAfterTerminateObserver<T> implements SingleObserver<T>, Disposable {
         final SingleObserver<? super T> downstream;
         final Action onAfterTerminate;
@@ -34,7 +32,7 @@ public final class SingleDoAfterTerminate<T> extends Single<T> {
             this.onAfterTerminate = action;
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -42,24 +40,24 @@ public final class SingleDoAfterTerminate<T> extends Single<T> {
             }
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onSuccess(T t) {
             this.downstream.onSuccess(t);
             onAfterTerminate();
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onError(Throwable th) {
             this.downstream.onError(th);
             onAfterTerminate();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.upstream.dispose();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.upstream.isDisposed();
         }

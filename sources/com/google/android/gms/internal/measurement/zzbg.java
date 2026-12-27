@@ -2,11 +2,8 @@ package com.google.android.gms.internal.measurement;
 
 import java.util.Iterator;
 import java.util.List;
-/* compiled from: com.google.android.gms:play-services-measurement@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzbg extends zzav {
-    /* JADX INFO: Access modifiers changed from: protected */
-    public zzbg() {
+    protected zzbg() {
         this.zza.add(zzbk.FOR_IN);
         this.zza.add(zzbk.FOR_IN_CONST);
         this.zza.add(zzbk.FOR_IN_LET);
@@ -46,7 +43,7 @@ public final class zzbg extends zzav {
         return zzao.zzf;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzav
+    @Override
     public final zzao zza(String str, zzg zzgVar, List list) {
         zzbk zzbkVar = zzbk.ADD;
         int ordinal = zzh.zze(str).ordinal();

@@ -16,7 +16,6 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.concurrent.Executor;
 import java.util.concurrent.atomic.AtomicInteger;
-/* loaded from: classes4.dex */
 class EngineJob<R> implements DecodeJob.Callback<R>, FactoryPools.Poolable {
     private static final EngineResourceFactory DEFAULT_FACTORY = new EngineResourceFactory();
     private final GlideExecutor animationExecutor;
@@ -45,8 +44,7 @@ class EngineJob<R> implements DecodeJob.Callback<R>, FactoryPools.Poolable {
     private boolean useAnimationPool;
     private boolean useUnlimitedSourceGeneratorPool;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public EngineJob(GlideExecutor glideExecutor, GlideExecutor glideExecutor2, GlideExecutor glideExecutor3, GlideExecutor glideExecutor4, EngineJobListener engineJobListener, EngineResource.ResourceListener resourceListener, Pools.Pool<EngineJob<?>> pool) {
+    EngineJob(GlideExecutor glideExecutor, GlideExecutor glideExecutor2, GlideExecutor glideExecutor3, GlideExecutor glideExecutor4, EngineJobListener engineJobListener, EngineResource.ResourceListener resourceListener, Pools.Pool<EngineJob<?>> pool) {
         this(glideExecutor, glideExecutor2, glideExecutor3, glideExecutor4, engineJobListener, resourceListener, pool, DEFAULT_FACTORY);
     }
 
@@ -64,8 +62,7 @@ class EngineJob<R> implements DecodeJob.Callback<R>, FactoryPools.Poolable {
         this.engineResourceFactory = engineResourceFactory;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public synchronized EngineJob<R> init(Key key, boolean z, boolean z2, boolean z3, boolean z4) {
+    synchronized EngineJob<R> init(Key key, boolean z, boolean z2, boolean z3, boolean z4) {
         this.key = key;
         this.isCacheable = z;
         this.useUnlimitedSourceGeneratorPool = z2;
@@ -79,8 +76,7 @@ class EngineJob<R> implements DecodeJob.Callback<R>, FactoryPools.Poolable {
         (decodeJob.willDecodeFromCache() ? this.diskCacheExecutor : getActiveSourceExecutor()).execute(decodeJob);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public synchronized void addCallback(ResourceCallback resourceCallback, Executor executor) {
+    synchronized void addCallback(ResourceCallback resourceCallback, Executor executor) {
         this.stateVerifier.throwIfRecycled();
         this.cbs.add(resourceCallback, executor);
         if (this.hasResource) {
@@ -110,8 +106,7 @@ class EngineJob<R> implements DecodeJob.Callback<R>, FactoryPools.Poolable {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public synchronized void removeCallback(ResourceCallback resourceCallback) {
+    synchronized void removeCallback(ResourceCallback resourceCallback) {
         this.stateVerifier.throwIfRecycled();
         this.cbs.remove(resourceCallback);
         if (this.cbs.isEmpty()) {
@@ -122,8 +117,7 @@ class EngineJob<R> implements DecodeJob.Callback<R>, FactoryPools.Poolable {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean onlyRetrieveFromCache() {
+    boolean onlyRetrieveFromCache() {
         return this.onlyRetrieveFromCache;
     }
 
@@ -224,8 +218,7 @@ class EngineJob<R> implements DecodeJob.Callback<R>, FactoryPools.Poolable {
         this.pool.release(this);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.bumptech.glide.load.engine.DecodeJob.Callback
+    @Override
     public void onResourceReady(Resource<R> resource, DataSource dataSource, boolean z) {
         synchronized (this) {
             this.resource = resource;
@@ -235,7 +228,7 @@ class EngineJob<R> implements DecodeJob.Callback<R>, FactoryPools.Poolable {
         notifyCallbacksOfResult();
     }
 
-    @Override // com.bumptech.glide.load.engine.DecodeJob.Callback
+    @Override
     public void onLoadFailed(GlideException glideException) {
         synchronized (this) {
             this.exception = glideException;
@@ -243,7 +236,7 @@ class EngineJob<R> implements DecodeJob.Callback<R>, FactoryPools.Poolable {
         notifyCallbacksOfException();
     }
 
-    @Override // com.bumptech.glide.load.engine.DecodeJob.Callback
+    @Override
     public void reschedule(DecodeJob<?> decodeJob) {
         getActiveSourceExecutor().execute(decodeJob);
     }
@@ -274,21 +267,19 @@ class EngineJob<R> implements DecodeJob.Callback<R>, FactoryPools.Poolable {
         }
     }
 
-    @Override // com.bumptech.glide.util.pool.FactoryPools.Poolable
+    @Override
     public StateVerifier getVerifier() {
         return this.stateVerifier;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public class CallLoadFailed implements Runnable {
+    private class CallLoadFailed implements Runnable {
         private final ResourceCallback cb;
 
         CallLoadFailed(ResourceCallback resourceCallback) {
             this.cb = resourceCallback;
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             synchronized (this.cb.getLock()) {
                 synchronized (EngineJob.this) {
@@ -301,16 +292,14 @@ class EngineJob<R> implements DecodeJob.Callback<R>, FactoryPools.Poolable {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public class CallResourceReady implements Runnable {
+    private class CallResourceReady implements Runnable {
         private final ResourceCallback cb;
 
         CallResourceReady(ResourceCallback resourceCallback) {
             this.cb = resourceCallback;
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             synchronized (this.cb.getLock()) {
                 synchronized (EngineJob.this) {
@@ -325,9 +314,7 @@ class EngineJob<R> implements DecodeJob.Callback<R>, FactoryPools.Poolable {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class ResourceCallbacksAndExecutors implements Iterable<ResourceCallbackAndExecutor> {
+    static final class ResourceCallbacksAndExecutors implements Iterable<ResourceCallbackAndExecutor> {
         private final List<ResourceCallbackAndExecutor> callbacksAndExecutors;
 
         ResourceCallbacksAndExecutors() {
@@ -370,15 +357,13 @@ class EngineJob<R> implements DecodeJob.Callback<R>, FactoryPools.Poolable {
             return new ResourceCallbackAndExecutor(resourceCallback, Executors.directExecutor());
         }
 
-        @Override // java.lang.Iterable
+        @Override
         public Iterator<ResourceCallbackAndExecutor> iterator() {
             return this.callbacksAndExecutors.iterator();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class ResourceCallbackAndExecutor {
+    static final class ResourceCallbackAndExecutor {
         final ResourceCallback cb;
         final Executor executor;
 
@@ -399,9 +384,7 @@ class EngineJob<R> implements DecodeJob.Callback<R>, FactoryPools.Poolable {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class EngineResourceFactory {
+    static class EngineResourceFactory {
         EngineResourceFactory() {
         }
 

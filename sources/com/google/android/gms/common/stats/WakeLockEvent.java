@@ -7,9 +7,7 @@ import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import io.appmetrica.analytics.coreutils.internal.StringUtils;
 import java.util.List;
 import javax.annotation.Nullable;
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
 @Deprecated
-/* loaded from: classes4.dex */
 public final class WakeLockEvent extends StatsEvent {
     public static final Parcelable.Creator<WakeLockEvent> CREATOR = new zza();
     final int zza;
@@ -29,8 +27,7 @@ public final class WakeLockEvent extends StatsEvent {
     private final long zzn;
     private final boolean zzo;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public WakeLockEvent(int i, long j, int i2, String str, int i3, @Nullable List list, String str2, long j2, int i4, String str3, String str4, float f, long j3, String str5, boolean z) {
+    WakeLockEvent(int i, long j, int i2, String str, int i3, @Nullable List list, String str2, long j2, int i4, String str3, String str4, float f, long j3, String str5, boolean z) {
         this.zza = i;
         this.zzb = j;
         this.zzc = i2;
@@ -48,7 +45,7 @@ public final class WakeLockEvent extends StatsEvent {
         this.zzo = z;
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public final void writeToParcel(Parcel parcel, int i) {
         int beginObjectHeader = SafeParcelWriter.beginObjectHeader(parcel);
         SafeParcelWriter.writeInt(parcel, 1, this.zza);
@@ -69,17 +66,17 @@ public final class WakeLockEvent extends StatsEvent {
         SafeParcelWriter.finishObjectHeader(parcel, beginObjectHeader);
     }
 
-    @Override // com.google.android.gms.common.stats.StatsEvent
+    @Override
     public final long zza() {
         return this.zzb;
     }
 
-    @Override // com.google.android.gms.common.stats.StatsEvent
+    @Override
     public final int zzb() {
         return this.zzc;
     }
 
-    @Override // com.google.android.gms.common.stats.StatsEvent
+    @Override
     public final String zzc() {
         List list = this.zzh;
         String join = list == null ? "" : TextUtils.join(StringUtils.COMMA, list);

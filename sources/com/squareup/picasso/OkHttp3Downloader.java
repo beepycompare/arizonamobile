@@ -6,7 +6,6 @@ import java.io.IOException;
 import okhttp3.Call;
 import okhttp3.OkHttpClient;
 import okhttp3.Response;
-/* loaded from: classes5.dex */
 public final class OkHttp3Downloader implements Downloader {
     private final okhttp3.Cache cache;
     final Call.Factory client;
@@ -41,12 +40,12 @@ public final class OkHttp3Downloader implements Downloader {
         this.cache = null;
     }
 
-    @Override // com.squareup.picasso.Downloader
+    @Override
     public Response load(okhttp3.Request request) throws IOException {
         return this.client.newCall(request).execute();
     }
 
-    @Override // com.squareup.picasso.Downloader
+    @Override
     public void shutdown() {
         okhttp3.Cache cache;
         if (this.sharedClient || (cache = this.cache) == null) {

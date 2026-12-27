@@ -28,9 +28,7 @@ import androidx.core.view.MenuItemCompat;
 import java.io.IOException;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Method;
-import org.xmlpull.v1.XmlPullParser;
 import org.xmlpull.v1.XmlPullParserException;
-/* loaded from: classes.dex */
 public class SupportMenuInflater extends MenuInflater {
     static final Class<?>[] ACTION_PROVIDER_CONSTRUCTOR_SIGNATURE;
     static final Class<?>[] ACTION_VIEW_CONSTRUCTOR_SIGNATURE;
@@ -58,7 +56,7 @@ public class SupportMenuInflater extends MenuInflater {
         this.mActionProviderConstructorArguments = objArr;
     }
 
-    @Override // android.view.MenuInflater
+    @Override
     public void inflate(int i, Menu menu) {
         if (!(menu instanceof SupportMenu)) {
             super.inflate(i, menu);
@@ -93,124 +91,121 @@ public class SupportMenuInflater extends MenuInflater {
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:12:0x0039, code lost:
-        r6 = false;
-        r7 = false;
-        r8 = null;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:13:0x003e, code lost:
-        if (r6 != false) goto L64;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:14:0x0040, code lost:
-        if (r15 == 1) goto L60;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:16:0x0046, code lost:
-        if (r15 == 2) goto L44;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:18:0x0049, code lost:
-        if (r15 == 3) goto L14;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:20:0x004d, code lost:
-        r15 = r13.getName();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:21:0x0051, code lost:
-        if (r7 == false) goto L21;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:23:0x0057, code lost:
-        if (r15.equals(r8) == false) goto L21;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:24:0x0059, code lost:
-        r7 = false;
-        r8 = null;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:26:0x0061, code lost:
-        if (r15.equals("group") == false) goto L25;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:27:0x0063, code lost:
-        r0.resetGroup();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:29:0x006b, code lost:
-        if (r15.equals(androidx.appcompat.view.SupportMenuInflater.XML_ITEM) == false) goto L38;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:31:0x0071, code lost:
-        if (r0.hasAddedItem() != false) goto L37;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:33:0x0075, code lost:
-        if (r0.itemActionProvider == null) goto L35;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:35:0x007d, code lost:
-        if (r0.itemActionProvider.hasSubMenu() == false) goto L35;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:36:0x007f, code lost:
-        r0.addSubMenuItem();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:37:0x0083, code lost:
-        r0.addItem();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:39:0x008b, code lost:
-        if (r15.equals(androidx.appcompat.view.SupportMenuInflater.XML_MENU) == false) goto L42;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:40:0x008d, code lost:
-        r6 = true;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:41:0x008f, code lost:
-        if (r7 == false) goto L45;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:43:0x0092, code lost:
-        r15 = r13.getName();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:44:0x009a, code lost:
-        if (r15.equals("group") == false) goto L49;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:45:0x009c, code lost:
-        r0.readGroup(r14);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:47:0x00a4, code lost:
-        if (r15.equals(androidx.appcompat.view.SupportMenuInflater.XML_ITEM) == false) goto L53;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:48:0x00a6, code lost:
-        r0.readItem(r14);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:50:0x00ae, code lost:
-        if (r15.equals(androidx.appcompat.view.SupportMenuInflater.XML_MENU) == false) goto L57;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:51:0x00b0, code lost:
-        parseMenu(r13, r14, r0.addSubMenuItem());
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:52:0x00b8, code lost:
-        r8 = r15;
-        r7 = true;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:53:0x00ba, code lost:
-        r15 = r13.next();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:55:0x00c7, code lost:
-        throw new java.lang.RuntimeException("Unexpected end of document");
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:56:0x00c8, code lost:
-        return;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private void parseMenu(XmlPullParser xmlPullParser, AttributeSet attributeSet, Menu menu) throws XmlPullParserException, IOException {
-        MenuState menuState = new MenuState(menu);
-        int eventType = xmlPullParser.getEventType();
-        while (true) {
-            if (eventType == 2) {
-                String name = xmlPullParser.getName();
-                if (name.equals(XML_MENU)) {
-                    eventType = xmlPullParser.next();
-                } else {
-                    throw new RuntimeException("Expecting menu, got " + name);
-                }
-            } else {
-                eventType = xmlPullParser.next();
-                if (eventType == 1) {
-                    break;
-                }
-            }
-        }
+    private void parseMenu(org.xmlpull.v1.XmlPullParser r13, android.util.AttributeSet r14, android.view.Menu r15) throws org.xmlpull.v1.XmlPullParserException, java.io.IOException {
+        /*
+            r12 = this;
+            androidx.appcompat.view.SupportMenuInflater$MenuState r0 = new androidx.appcompat.view.SupportMenuInflater$MenuState
+            r0.<init>(r15)
+            int r15 = r13.getEventType()
+        L9:
+            r1 = 2
+            java.lang.String r2 = "menu"
+            r3 = 1
+            if (r15 != r1) goto L33
+            java.lang.String r15 = r13.getName()
+            boolean r4 = r15.equals(r2)
+            if (r4 == 0) goto L1e
+            int r15 = r13.next()
+            goto L39
+        L1e:
+            java.lang.RuntimeException r12 = new java.lang.RuntimeException
+            java.lang.StringBuilder r13 = new java.lang.StringBuilder
+            java.lang.String r14 = "Expecting menu, got "
+            r13.<init>(r14)
+            java.lang.StringBuilder r13 = r13.append(r15)
+            java.lang.String r13 = r13.toString()
+            r12.<init>(r13)
+            throw r12
+        L33:
+            int r15 = r13.next()
+            if (r15 != r3) goto L9
+        L39:
+            r4 = 0
+            r5 = 0
+            r6 = r4
+            r7 = r6
+            r8 = r5
+        L3e:
+            if (r6 != 0) goto Lc8
+            if (r15 == r3) goto Lc0
+            java.lang.String r9 = "item"
+            java.lang.String r10 = "group"
+            if (r15 == r1) goto L8f
+            r11 = 3
+            if (r15 == r11) goto L4d
+            goto Lba
+        L4d:
+            java.lang.String r15 = r13.getName()
+            if (r7 == 0) goto L5d
+            boolean r11 = r15.equals(r8)
+            if (r11 == 0) goto L5d
+            r7 = r4
+            r8 = r5
+            goto Lba
+        L5d:
+            boolean r10 = r15.equals(r10)
+            if (r10 == 0) goto L67
+            r0.resetGroup()
+            goto Lba
+        L67:
+            boolean r9 = r15.equals(r9)
+            if (r9 == 0) goto L87
+            boolean r15 = r0.hasAddedItem()
+            if (r15 != 0) goto Lba
+            androidx.core.view.ActionProvider r15 = r0.itemActionProvider
+            if (r15 == 0) goto L83
+            androidx.core.view.ActionProvider r15 = r0.itemActionProvider
+            boolean r15 = r15.hasSubMenu()
+            if (r15 == 0) goto L83
+            r0.addSubMenuItem()
+            goto Lba
+        L83:
+            r0.addItem()
+            goto Lba
+        L87:
+            boolean r15 = r15.equals(r2)
+            if (r15 == 0) goto Lba
+            r6 = r3
+            goto Lba
+        L8f:
+            if (r7 == 0) goto L92
+            goto Lba
+        L92:
+            java.lang.String r15 = r13.getName()
+            boolean r10 = r15.equals(r10)
+            if (r10 == 0) goto La0
+            r0.readGroup(r14)
+            goto Lba
+        La0:
+            boolean r9 = r15.equals(r9)
+            if (r9 == 0) goto Laa
+            r0.readItem(r14)
+            goto Lba
+        Laa:
+            boolean r9 = r15.equals(r2)
+            if (r9 == 0) goto Lb8
+            android.view.SubMenu r15 = r0.addSubMenuItem()
+            r12.parseMenu(r13, r14, r15)
+            goto Lba
+        Lb8:
+            r8 = r15
+            r7 = r3
+        Lba:
+            int r15 = r13.next()
+            goto L3e
+        Lc0:
+            java.lang.RuntimeException r12 = new java.lang.RuntimeException
+            java.lang.String r13 = "Unexpected end of document"
+            r12.<init>(r13)
+            throw r12
+        Lc8:
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.appcompat.view.SupportMenuInflater.parseMenu(org.xmlpull.v1.XmlPullParser, android.util.AttributeSet, android.view.Menu):void");
     }
 
     Object getRealOwner() {
@@ -224,9 +219,7 @@ public class SupportMenuInflater extends MenuInflater {
         return (!(obj instanceof Activity) && (obj instanceof ContextWrapper)) ? findRealOwner(((ContextWrapper) obj).getBaseContext()) : obj;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes.dex */
-    public static class InflatedOnMenuItemClickListener implements MenuItem.OnMenuItemClickListener {
+    private static class InflatedOnMenuItemClickListener implements MenuItem.OnMenuItemClickListener {
         private static final Class<?>[] PARAM_TYPES = {MenuItem.class};
         private Method mMethod;
         private Object mRealOwner;
@@ -243,7 +236,7 @@ public class SupportMenuInflater extends MenuInflater {
             }
         }
 
-        @Override // android.view.MenuItem.OnMenuItemClickListener
+        @Override
         public boolean onMenuItemClick(MenuItem menuItem) {
             try {
                 Class<?> returnType = this.mMethod.getReturnType();
@@ -260,9 +253,7 @@ public class SupportMenuInflater extends MenuInflater {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes.dex */
-    public class MenuState {
+    private class MenuState {
         private static final int defaultGroupId = 0;
         private static final int defaultItemCategory = 0;
         private static final int defaultItemCheckable = 0;

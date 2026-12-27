@@ -2,50 +2,49 @@ package com.google.common.io;
 
 import java.io.DataOutput;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public interface ByteArrayDataOutput extends DataOutput {
     byte[] toByteArray();
 
-    @Override // java.io.DataOutput
+    @Override
     void write(int b);
 
-    @Override // java.io.DataOutput
+    @Override
     void write(byte[] b);
 
-    @Override // java.io.DataOutput
+    @Override
     void write(byte[] b, int off, int len);
 
-    @Override // java.io.DataOutput
+    @Override
     void writeBoolean(boolean v);
 
-    @Override // java.io.DataOutput
+    @Override
     void writeByte(int v);
 
-    @Override // java.io.DataOutput
+    @Override
     @Deprecated
     void writeBytes(String s);
 
-    @Override // java.io.DataOutput
+    @Override
     void writeChar(int v);
 
-    @Override // java.io.DataOutput
+    @Override
     void writeChars(String s);
 
-    @Override // java.io.DataOutput
+    @Override
     void writeDouble(double v);
 
-    @Override // java.io.DataOutput
+    @Override
     void writeFloat(float v);
 
-    @Override // java.io.DataOutput
+    @Override
     void writeInt(int v);
 
-    @Override // java.io.DataOutput
+    @Override
     void writeLong(long v);
 
-    @Override // java.io.DataOutput
+    @Override
     void writeShort(int v);
 
-    @Override // java.io.DataOutput
+    @Override
     void writeUTF(String s);
 }

@@ -10,12 +10,11 @@ import android.view.View;
 import android.view.ViewGroup;
 import androidx.core.util.Pools;
 import java.util.concurrent.ArrayBlockingQueue;
-/* loaded from: classes.dex */
 public final class AsyncLayoutInflater {
     private static final String TAG = "AsyncLayoutInflater";
     LayoutInflater mInflater;
-    private Handler.Callback mHandlerCallback = new Handler.Callback() { // from class: androidx.asynclayoutinflater.view.AsyncLayoutInflater.1
-        @Override // android.os.Handler.Callback
+    private Handler.Callback mHandlerCallback = new Handler.Callback() {
+        @Override
         public boolean handleMessage(Message message) {
             InflateRequest inflateRequest = (InflateRequest) message.obj;
             if (inflateRequest.view == null) {
@@ -29,7 +28,6 @@ public final class AsyncLayoutInflater {
     Handler mHandler = new Handler(this.mHandlerCallback);
     InflateThread mInflateThread = InflateThread.getInstance();
 
-    /* loaded from: classes.dex */
     public interface OnInflateFinishedListener {
         void onInflateFinished(View view, int i, ViewGroup viewGroup);
     }
@@ -50,9 +48,7 @@ public final class AsyncLayoutInflater {
         this.mInflateThread.enqueue(obtainRequest);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes.dex */
-    public static class InflateRequest {
+    private static class InflateRequest {
         OnInflateFinishedListener callback;
         AsyncLayoutInflater inflater;
         ViewGroup parent;
@@ -63,7 +59,6 @@ public final class AsyncLayoutInflater {
         }
     }
 
-    /* loaded from: classes.dex */
     private static class BasicInflater extends LayoutInflater {
         private static final String[] sClassPrefixList = {"android.widget.", "android.webkit.", "android.app."};
 
@@ -71,12 +66,12 @@ public final class AsyncLayoutInflater {
             super(context);
         }
 
-        @Override // android.view.LayoutInflater
+        @Override
         public LayoutInflater cloneInContext(Context context) {
             return new BasicInflater(context);
         }
 
-        @Override // android.view.LayoutInflater
+        @Override
         protected View onCreateView(String str, AttributeSet attributeSet) throws ClassNotFoundException {
             View createView;
             for (String str2 : sClassPrefixList) {
@@ -92,7 +87,6 @@ public final class AsyncLayoutInflater {
         }
     }
 
-    /* loaded from: classes.dex */
     private static class InflateThread extends Thread {
         private static final InflateThread sInstance;
         private ArrayBlockingQueue<InflateRequest> mQueue = new ArrayBlockingQueue<>(10);
@@ -125,7 +119,7 @@ public final class AsyncLayoutInflater {
             }
         }
 
-        @Override // java.lang.Thread, java.lang.Runnable
+        @Override
         public void run() {
             while (true) {
                 runInner();

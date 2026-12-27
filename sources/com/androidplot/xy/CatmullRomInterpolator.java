@@ -3,16 +3,13 @@ package com.androidplot.xy;
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
 import java.util.ArrayList;
 import java.util.List;
-/* loaded from: classes3.dex */
 public class CatmullRomInterpolator implements Interpolator<Params> {
 
-    /* loaded from: classes3.dex */
     public enum Type {
         Uniform,
         Centripetal
     }
 
-    /* loaded from: classes3.dex */
     public static class Params implements InterpolationParams {
         private int pointPerSegment;
         private Type type;
@@ -22,7 +19,7 @@ public class CatmullRomInterpolator implements Interpolator<Params> {
             this.type = type;
         }
 
-        @Override // com.androidplot.xy.InterpolationParams
+        @Override
         public Class<CatmullRomInterpolator> getInterpolatorClass() {
             return CatmullRomInterpolator.class;
         }
@@ -44,9 +41,7 @@ public class CatmullRomInterpolator implements Interpolator<Params> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes3.dex */
-    public static class ExtrapolatedXYSeries implements XYSeries {
+    static class ExtrapolatedXYSeries implements XYSeries {
         private final XYCoords first;
         private final XYCoords last;
         private final XYSeries series;
@@ -57,7 +52,7 @@ public class CatmullRomInterpolator implements Interpolator<Params> {
             this.last = xYCoords2;
         }
 
-        @Override // com.androidplot.xy.XYSeries
+        @Override
         public Number getX(int i) {
             if (i == 0) {
                 return this.first.x;
@@ -68,7 +63,7 @@ public class CatmullRomInterpolator implements Interpolator<Params> {
             return this.series.getX(i - 1);
         }
 
-        @Override // com.androidplot.xy.XYSeries
+        @Override
         public Number getY(int i) {
             if (i == 0) {
                 return this.first.y;
@@ -79,18 +74,18 @@ public class CatmullRomInterpolator implements Interpolator<Params> {
             return this.series.getY(i - 1);
         }
 
-        @Override // com.androidplot.xy.XYSeries
+        @Override
         public int size() {
             return this.series.size() + 2;
         }
 
-        @Override // com.androidplot.Series
+        @Override
         public String getTitle() {
             return this.series.getTitle();
         }
     }
 
-    @Override // com.androidplot.xy.Interpolator
+    @Override
     public List<XYCoords> interpolate(XYSeries xYSeries, Params params) {
         if (params.getPointPerSegment() < 2) {
             throw new IllegalArgumentException("pointsPerSegment must be greater than 2, since 2 points is just the linear segment.");

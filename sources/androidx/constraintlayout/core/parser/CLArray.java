@@ -1,7 +1,6 @@
 package androidx.constraintlayout.core.parser;
 
 import java.util.Iterator;
-/* loaded from: classes2.dex */
 public class CLArray extends CLContainer {
     public CLArray(char[] cArr) {
         super(cArr);
@@ -11,9 +10,8 @@ public class CLArray extends CLContainer {
         return new CLArray(cArr);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.constraintlayout.core.parser.CLElement
-    public String toJSON() {
+    @Override
+    protected String toJSON() {
         StringBuilder sb = new StringBuilder(getDebugName() + "[");
         boolean z = true;
         for (int i = 0; i < this.mElements.size(); i++) {
@@ -27,9 +25,8 @@ public class CLArray extends CLContainer {
         return ((Object) sb) + "]";
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.constraintlayout.core.parser.CLElement
-    public String toFormattedJSON(int i, int i2) {
+    @Override
+    protected String toFormattedJSON(int i, int i2) {
         StringBuilder sb = new StringBuilder();
         String json = toJSON();
         if (i2 <= 0 && json.length() + i < sMaxLine) {

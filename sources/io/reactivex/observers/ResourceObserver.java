@@ -7,7 +7,6 @@ import io.reactivex.internal.disposables.ListCompositeDisposable;
 import io.reactivex.internal.functions.ObjectHelper;
 import io.reactivex.internal.util.EndConsumerHelper;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public abstract class ResourceObserver<T> implements Observer<T>, Disposable {
     private final AtomicReference<Disposable> upstream = new AtomicReference<>();
     private final ListCompositeDisposable resources = new ListCompositeDisposable();
@@ -20,21 +19,21 @@ public abstract class ResourceObserver<T> implements Observer<T>, Disposable {
         this.resources.add(disposable);
     }
 
-    @Override // io.reactivex.Observer
+    @Override
     public final void onSubscribe(Disposable disposable) {
         if (EndConsumerHelper.setOnce(this.upstream, disposable, getClass())) {
             onStart();
         }
     }
 
-    @Override // io.reactivex.disposables.Disposable
+    @Override
     public final void dispose() {
         if (DisposableHelper.dispose(this.upstream)) {
             this.resources.dispose();
         }
     }
 
-    @Override // io.reactivex.disposables.Disposable
+    @Override
     public final boolean isDisposed() {
         return DisposableHelper.isDisposed(this.upstream.get());
     }

@@ -7,7 +7,6 @@ import android.view.ViewParent;
 import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
-/* loaded from: classes3.dex */
 class ViewUtilsApi19 {
     private static final String TAG = "ViewUtilsApi19";
     private static final int VISIBILITY_MASK = 12;
@@ -22,6 +21,9 @@ class ViewUtilsApi19 {
     }
 
     public void saveNonTransitionAlpha(View view) {
+    }
+
+    ViewUtilsApi19() {
     }
 
     public void setTransitionAlpha(View view, float f) {
@@ -160,7 +162,6 @@ class ViewUtilsApi19 {
         sSetFrameFetched = true;
     }
 
-    /* loaded from: classes3.dex */
     static class Api29Impl {
         private Api29Impl() {
         }

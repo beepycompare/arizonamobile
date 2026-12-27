@@ -18,9 +18,7 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import ru.mrlargha.feature.battlepassWinter2025.R;
-/* compiled from: RouletteView.kt */
 @Metadata(d1 = {"\u0000h\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0004\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\t\u0018\u0000 -2\u00020\u0001:\u0001-B+\b\u0007\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005\u0012\b\b\u0002\u0010\u0006\u001a\u00020\u0007\u001a\u0002\b\n¢\u0006\u0004\b\b\u0010\tJ\"\u0010\u001c\u001a\u00020\u001d2\u0006\u0010\u001c\u001a\u00020\u00182\u0012\u0010\u001e\u001a\u000e\u0012\u0004\u0012\u00020\u0007\u0012\u0004\u0012\u00020\u001d0\u001fJ\"\u0010 \u001a\u00020\u001d2\f\u0010!\u001a\b\u0012\u0004\u0012\u00020#0\"2\f\u0010$\u001a\b\u0012\u0004\u0012\u00020\u001d0%J\u0006\u0010&\u001a\u00020\u001dJ$\u0010'\u001a\u00020\u001d2\f\u0010!\u001a\b\u0012\u0004\u0012\u00020#0\"2\f\u0010(\u001a\b\u0012\u0004\u0012\u00020\u001d0%H\u0002J$\u0010)\u001a\u00020\u001d2\u0006\u0010\u000b\u001a\u00020\u00072\u0012\u0010\u001e\u001a\u000e\u0012\u0004\u0012\u00020\u0007\u0012\u0004\u0012\u00020\u001d0\u001fH\u0002J\b\u0010*\u001a\u00020\u001dH\u0002J\b\u0010+\u001a\u00020\u001dH\u0002J\u0016\u0010,\u001a\u00020\u001d2\f\u0010\u001e\u001a\b\u0012\u0004\u0012\u00020\u001d0%H\u0002R\u000e\u0010\u000b\u001a\u00020\u0007X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010\f\u001a\b\u0012\u0004\u0012\u00020\u000e0\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u0011\u0010\u000f\u001a\u00020\u0010¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0012R\u0011\u0010\u0013\u001a\u00020\u0014¢\u0006\b\n\u0000\u001a\u0004\b\u0015\u0010\u0016R\u001a\u0010\u0017\u001a\u00020\u0018X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0017\u0010\u0019\"\u0004\b\u001a\u0010\u001b¨\u0006."}, d2 = {"Lru/mrlargha/feature/battlepassWinter2025/roulette/RouletteView;", "Landroid/widget/LinearLayout;", "context", "Landroid/content/Context;", "attrs", "Landroid/util/AttributeSet;", "defStyleAttr", "", "<init>", "(Landroid/content/Context;Landroid/util/AttributeSet;I)V", "Lkotlin/jvm/JvmOverloads;", "rouletteSlotCount", "rouletteSlotList", "", "Lru/mrlargha/feature/battlepassWinter2025/roulette/RouletteRecyclerView;", "backgroundLine", "Landroid/widget/ImageView;", "getBackgroundLine", "()Landroid/widget/ImageView;", "foregroundLayout", "Landroid/widget/FrameLayout;", "getForegroundLayout", "()Landroid/widget/FrameLayout;", "isFirstStart", "", "()Z", "setFirstStart", "(Z)V", "isPremium", "", "onSellPrise", "Lkotlin/Function1;", TtmlNode.START, "priseList", "", "Lru/mrlargha/feature/battlepassWinter2025/roulette/PriseModel;", "endRotation", "Lkotlin/Function0;", "notifyAdapter", "startRotation", "endScrolling", "initialization", "createBackgroundLind", "createForegroundView", "createRouletteSlot", "Companion", "battle-pass"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class RouletteView extends LinearLayout {
     public static final Companion Companion = new Companion(null);
     public static final int DEFAULT_ROULETTE_HEIGHT = 240;
@@ -38,19 +36,16 @@ public final class RouletteView extends LinearLayout {
     private int rouletteSlotCount;
     private final List<RouletteRecyclerView> rouletteSlotList;
 
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
     public RouletteView(Context context) {
         this(context, null, 0, 6, null);
         Intrinsics.checkNotNullParameter(context, "context");
     }
 
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
     public RouletteView(Context context, AttributeSet attributeSet) {
         this(context, attributeSet, 0, 4, null);
         Intrinsics.checkNotNullParameter(context, "context");
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public RouletteView(Context context, AttributeSet attributeSet, int i) {
         super(context, attributeSet, i);
         Intrinsics.checkNotNullParameter(context, "context");
@@ -62,7 +57,7 @@ public final class RouletteView extends LinearLayout {
         setOrientation(0);
     }
 
-    public /* synthetic */ RouletteView(Context context, AttributeSet attributeSet, int i, int i2, DefaultConstructorMarker defaultConstructorMarker) {
+    public RouletteView(Context context, AttributeSet attributeSet, int i, int i2, DefaultConstructorMarker defaultConstructorMarker) {
         this(context, (i2 & 2) != 0 ? null : attributeSet, (i2 & 4) != 0 ? 0 : i);
     }
 
@@ -120,8 +115,8 @@ public final class RouletteView extends LinearLayout {
         Intrinsics.checkNotNullParameter(priseList, "priseList");
         Intrinsics.checkNotNullParameter(endRotation, "endRotation");
         if (priseList.size() == this.rouletteSlotCount) {
-            startRotation(priseList, new Function0() { // from class: ru.mrlargha.feature.battlepassWinter2025.roulette.RouletteView$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function0
+            startRotation(priseList, new Function0() {
+                @Override
                 public final Object invoke() {
                     return RouletteView.start$lambda$0(Function0.this);
                 }
@@ -132,8 +127,7 @@ public final class RouletteView extends LinearLayout {
         throw new RuntimeException("Неправильное количество списка, ожидается: " + i + " полученно: " + priseList.size());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit start$lambda$0(Function0 function0) {
+    static final Unit start$lambda$0(Function0 function0) {
         function0.invoke();
         return Unit.INSTANCE;
     }
@@ -152,8 +146,8 @@ public final class RouletteView extends LinearLayout {
             if (i < 0) {
                 CollectionsKt.throwIndexOverflow();
             }
-            this.rouletteSlotList.get(i).startRotation(i2, (PriseModel) obj, new Function0() { // from class: ru.mrlargha.feature.battlepassWinter2025.roulette.RouletteView$$ExternalSyntheticLambda2
-                @Override // kotlin.jvm.functions.Function0
+            this.rouletteSlotList.get(i).startRotation(i2, (PriseModel) obj, new Function0() {
+                @Override
                 public final Object invoke() {
                     Unit startRotation$lambda$0$0;
                     startRotation$lambda$0$0 = RouletteView.startRotation$lambda$0$0(i, list, function0);
@@ -165,7 +159,6 @@ public final class RouletteView extends LinearLayout {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit startRotation$lambda$0$0(int i, List list, Function0 function0) {
         if (i == list.size() - 1) {
             function0.invoke();
@@ -181,8 +174,8 @@ public final class RouletteView extends LinearLayout {
         final int i2 = 1;
         if (1 <= i) {
             while (true) {
-                createRouletteSlot(new Function0() { // from class: ru.mrlargha.feature.battlepassWinter2025.roulette.RouletteView$$ExternalSyntheticLambda1
-                    @Override // kotlin.jvm.functions.Function0
+                createRouletteSlot(new Function0() {
+                    @Override
                     public final Object invoke() {
                         return RouletteView.initialization$lambda$0(Function1.this, i2);
                     }
@@ -196,8 +189,7 @@ public final class RouletteView extends LinearLayout {
         this.isFirstStart = false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit initialization$lambda$0(Function1 function1, int i) {
+    static final Unit initialization$lambda$0(Function1 function1, int i) {
         function1.invoke(Integer.valueOf(i - 1));
         return Unit.INSTANCE;
     }
@@ -249,11 +241,9 @@ public final class RouletteView extends LinearLayout {
         this.rouletteSlotList.add(rouletteRecyclerView);
     }
 
-    /* compiled from: RouletteView.kt */
     @Metadata(d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\t\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000¨\u0006\u000e"}, d2 = {"Lru/mrlargha/feature/battlepassWinter2025/roulette/RouletteView$Companion;", "", "<init>", "()V", "START_ROULETTE_SLOT", "", "DEFAULT_SLOT_COUNT", "PREMIUM_SLOT_COUNT", "DEFAULT_ROULETTE_WIDTH", "PREMIUM_ROULETTE_WIDTH", "DEFAULT_ROULETTE_HEIGHT", "PREMIUM_ROULETTE_HEIGHT", "ROULETTE_POSITION", "ROULETTE_POSITION_STEP", "battle-pass"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

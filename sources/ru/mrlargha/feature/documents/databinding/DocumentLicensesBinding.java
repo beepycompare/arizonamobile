@@ -10,7 +10,6 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.documents.R;
-/* loaded from: classes6.dex */
 public final class DocumentLicensesBinding implements ViewBinding {
     public final TextView advocate;
     public final LinearLayout advocateContainer;
@@ -150,7 +149,7 @@ public final class DocumentLicensesBinding implements ViewBinding {
         this.trolleybusTitle = textView32;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

@@ -3,8 +3,6 @@ package com.google.android.play.core.splitinstall;
 import com.google.android.play.core.splitinstall.internal.zzbz;
 import com.google.android.play.core.splitinstall.internal.zzcb;
 import java.io.File;
-/* compiled from: com.google.android.play:feature-delivery@@2.1.0 */
-/* loaded from: classes4.dex */
 final class zze implements zzp {
     private final zze zza = this;
     private final zzcb zzb;
@@ -19,8 +17,7 @@ final class zze implements zzp {
     private final zzcb zzk;
     private final zzcb zzl;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public /* synthetic */ zze(zzac zzacVar, zzd zzdVar) {
+    zze(zzac zzacVar, zzd zzdVar) {
         zzad zzadVar = new zzad(zzacVar);
         this.zzb = zzadVar;
         zzcb zzc = zzbz.zzc(new zzbd(zzadVar));
@@ -44,12 +41,12 @@ final class zze implements zzp {
         this.zzl = zzbz.zzc(new zzah(zzacVar, zzc8));
     }
 
-    @Override // com.google.android.play.core.splitinstall.zzp
+    @Override
     public final SplitInstallManager zza() {
         return (SplitInstallManager) this.zzl.zza();
     }
 
-    @Override // com.google.android.play.core.splitinstall.zzp
+    @Override
     public final File zzb() {
         return (File) this.zzh.zza();
     }

@@ -28,7 +28,6 @@ import com.google.android.material.motion.MotionUtils;
 import com.google.android.material.shape.MaterialShapeDrawable;
 import com.google.android.material.shape.ShapeAppearanceModel;
 import java.util.HashSet;
-/* loaded from: classes4.dex */
 public abstract class NavigationBarMenuView extends ViewGroup implements MenuView {
     private static final int DEFAULT_COLLAPSED_MAX_COUNT = 7;
     private static final int NO_PADDING = -1;
@@ -90,13 +89,12 @@ public abstract class NavigationBarMenuView extends ViewGroup implements MenuVie
 
     protected abstract NavigationBarItemView createNavigationBarItemView(Context context);
 
-    @Override // androidx.appcompat.view.menu.MenuView
+    @Override
     public int getWindowAnimations() {
         return 0;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public boolean isShifting(int i, int i2) {
+    protected boolean isShifting(int i, int i2) {
         return i == -1 ? i2 > 3 : i == 0;
     }
 
@@ -130,8 +128,8 @@ public abstract class NavigationBarMenuView extends ViewGroup implements MenuVie
             autoTransition.setInterpolator(MotionUtils.resolveThemeInterpolator(getContext(), R.attr.motionEasingStandard, AnimationUtils.FAST_OUT_SLOW_IN_INTERPOLATOR));
             autoTransition.addTransition(new TextScale());
         }
-        this.onClickListener = new View.OnClickListener() { // from class: com.google.android.material.navigation.NavigationBarMenuView.1
-            @Override // android.view.View.OnClickListener
+        this.onClickListener = new View.OnClickListener() {
+            @Override
             public void onClick(View view) {
                 MenuItemImpl itemData = ((NavigationBarItemView) view).getItemData();
                 boolean performItemAction = NavigationBarMenuView.this.menu.performItemAction(itemData, NavigationBarMenuView.this.presenter, 0);
@@ -172,12 +170,12 @@ public abstract class NavigationBarMenuView extends ViewGroup implements MenuVie
         return this.expanded;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView
+    @Override
     public void initialize(MenuBuilder menuBuilder) {
         this.menu = new NavigationBarMenuBuilder(menuBuilder);
     }
 
-    @Override // android.view.View
+    @Override
     public void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         AccessibilityNodeInfoCompat.wrap(accessibilityNodeInfo).setCollectionInfo(AccessibilityNodeInfoCompat.CollectionInfoCompat.obtain(1, getCurrentVisibleContentItemCount(), false, 1));
@@ -590,8 +588,7 @@ public abstract class NavigationBarMenuView extends ViewGroup implements MenuVie
         return this.itemActiveIndicatorResizeable;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void setItemActiveIndicatorResizeable(boolean z) {
+    protected void setItemActiveIndicatorResizeable(boolean z) {
         this.itemActiveIndicatorResizeable = z;
         NavigationBarMenuItemView[] navigationBarMenuItemViewArr = this.buttons;
         if (navigationBarMenuItemViewArr != null) {
@@ -884,34 +881,82 @@ public abstract class NavigationBarMenuView extends ViewGroup implements MenuVie
         setCheckedItem(this.buttons[min].getItemData());
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:33:0x0068, code lost:
-        return false;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
     private boolean isMenuStructureSame() {
-        NavigationBarMenuBuilder navigationBarMenuBuilder;
-        if (this.buttons == null || (navigationBarMenuBuilder = this.menu) == null || navigationBarMenuBuilder.size() != this.buttons.length) {
-            return false;
-        }
-        int i = 0;
-        while (true) {
-            boolean z = true;
-            if (i >= this.buttons.length) {
-                return true;
-            }
-            if ((this.menu.getItemAt(i) instanceof DividerMenuItem) && !(this.buttons[i] instanceof NavigationBarDividerView)) {
-                return false;
-            }
-            boolean z2 = this.menu.getItemAt(i).hasSubMenu() && !(this.buttons[i] instanceof NavigationBarSubheaderView);
-            if (this.menu.getItemAt(i).hasSubMenu() || (this.buttons[i] instanceof NavigationBarItemView)) {
-                z = false;
-            }
-            if ((this.menu.getItemAt(i) instanceof DividerMenuItem) || (!z2 && !z)) {
-                i++;
-            }
-        }
+        /*
+            r5 = this;
+            com.google.android.material.navigation.NavigationBarMenuItemView[] r0 = r5.buttons
+            r1 = 0
+            if (r0 == 0) goto L6d
+            com.google.android.material.navigation.NavigationBarMenuBuilder r0 = r5.menu
+            if (r0 == 0) goto L6d
+            int r0 = r0.size()
+            com.google.android.material.navigation.NavigationBarMenuItemView[] r2 = r5.buttons
+            int r2 = r2.length
+            if (r0 == r2) goto L13
+            goto L6d
+        L13:
+            r0 = r1
+        L14:
+            com.google.android.material.navigation.NavigationBarMenuItemView[] r2 = r5.buttons
+            int r2 = r2.length
+            r3 = 1
+            if (r0 >= r2) goto L6c
+            com.google.android.material.navigation.NavigationBarMenuBuilder r2 = r5.menu
+            android.view.MenuItem r2 = r2.getItemAt(r0)
+            boolean r2 = r2 instanceof com.google.android.material.navigation.DividerMenuItem
+            if (r2 == 0) goto L2d
+            com.google.android.material.navigation.NavigationBarMenuItemView[] r2 = r5.buttons
+            r2 = r2[r0]
+            boolean r2 = r2 instanceof com.google.android.material.navigation.NavigationBarDividerView
+            if (r2 != 0) goto L2d
+            return r1
+        L2d:
+            com.google.android.material.navigation.NavigationBarMenuBuilder r2 = r5.menu
+            android.view.MenuItem r2 = r2.getItemAt(r0)
+            boolean r2 = r2.hasSubMenu()
+            if (r2 == 0) goto L43
+            com.google.android.material.navigation.NavigationBarMenuItemView[] r2 = r5.buttons
+            r2 = r2[r0]
+            boolean r2 = r2 instanceof com.google.android.material.navigation.NavigationBarSubheaderView
+            if (r2 != 0) goto L43
+            r2 = r3
+            goto L44
+        L43:
+            r2 = r1
+        L44:
+            com.google.android.material.navigation.NavigationBarMenuBuilder r4 = r5.menu
+            android.view.MenuItem r4 = r4.getItemAt(r0)
+            boolean r4 = r4.hasSubMenu()
+            if (r4 != 0) goto L59
+            com.google.android.material.navigation.NavigationBarMenuItemView[] r4 = r5.buttons
+            r4 = r4[r0]
+            boolean r4 = r4 instanceof com.google.android.material.navigation.NavigationBarItemView
+            if (r4 != 0) goto L59
+            goto L5a
+        L59:
+            r3 = r1
+        L5a:
+            com.google.android.material.navigation.NavigationBarMenuBuilder r4 = r5.menu
+            android.view.MenuItem r4 = r4.getItemAt(r0)
+            boolean r4 = r4 instanceof com.google.android.material.navigation.DividerMenuItem
+            if (r4 != 0) goto L69
+            if (r2 != 0) goto L68
+            if (r3 == 0) goto L69
+        L68:
+            return r1
+        L69:
+            int r0 = r0 + 1
+            goto L14
+        L6c:
+            return r3
+        L6d:
+            return r1
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.material.navigation.NavigationBarMenuView.isMenuStructureSame():boolean");
     }
 
     public void updateMenuView() {
@@ -995,8 +1040,7 @@ public abstract class NavigationBarMenuView extends ViewGroup implements MenuVie
         return this.selectedItemId;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void tryRestoreSelectedItemId(int i) {
+    void tryRestoreSelectedItemId(int i) {
         int size = this.menu.size();
         for (int i2 = 0; i2 < size; i2++) {
             MenuItem itemAt = this.menu.getItemAt(i2);
@@ -1009,13 +1053,11 @@ public abstract class NavigationBarMenuView extends ViewGroup implements MenuVie
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public SparseArray<BadgeDrawable> getBadgeDrawables() {
+    SparseArray<BadgeDrawable> getBadgeDrawables() {
         return this.badgeDrawables;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void restoreBadgeDrawables(SparseArray<BadgeDrawable> sparseArray) {
+    void restoreBadgeDrawables(SparseArray<BadgeDrawable> sparseArray) {
         for (int i = 0; i < sparseArray.size(); i++) {
             int keyAt = sparseArray.keyAt(i);
             if (this.badgeDrawables.indexOfKey(keyAt) < 0) {
@@ -1040,8 +1082,7 @@ public abstract class NavigationBarMenuView extends ViewGroup implements MenuVie
         return this.badgeDrawables.get(i);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public BadgeDrawable getOrCreateBadge(int i) {
+    BadgeDrawable getOrCreateBadge(int i) {
         validateMenuItemId(i);
         BadgeDrawable badgeDrawable = this.badgeDrawables.get(i);
         if (badgeDrawable == null) {
@@ -1055,8 +1096,7 @@ public abstract class NavigationBarMenuView extends ViewGroup implements MenuVie
         return badgeDrawable;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void removeBadge(int i) {
+    void removeBadge(int i) {
         validateMenuItemId(i);
         NavigationBarItemView findItemView = findItemView(i);
         if (findItemView != null) {
@@ -1103,8 +1143,7 @@ public abstract class NavigationBarMenuView extends ViewGroup implements MenuVie
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public int getSelectedItemPosition() {
+    protected int getSelectedItemPosition() {
         return this.selectedItemPosition;
     }
 

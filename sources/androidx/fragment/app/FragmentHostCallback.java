@@ -13,7 +13,6 @@ import androidx.core.content.ContextCompat;
 import androidx.core.util.Preconditions;
 import java.io.FileDescriptor;
 import java.io.PrintWriter;
-/* loaded from: classes2.dex */
 public abstract class FragmentHostCallback<E> extends FragmentContainer {
     private final Activity mActivity;
     private final Context mContext;
@@ -24,14 +23,14 @@ public abstract class FragmentHostCallback<E> extends FragmentContainer {
     public void onDump(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
     }
 
-    @Override // androidx.fragment.app.FragmentContainer
+    @Override
     public View onFindViewById(int i) {
         return null;
     }
 
     public abstract E onGetHost();
 
-    @Override // androidx.fragment.app.FragmentContainer
+    @Override
     public boolean onHasView() {
         return true;
     }
@@ -59,8 +58,7 @@ public abstract class FragmentHostCallback<E> extends FragmentContainer {
         this(context instanceof Activity ? (Activity) context : null, context, handler, i);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public FragmentHostCallback(FragmentActivity fragmentActivity) {
+    FragmentHostCallback(FragmentActivity fragmentActivity) {
         this(fragmentActivity, fragmentActivity, new Handler(), 0);
     }
 
@@ -99,13 +97,11 @@ public abstract class FragmentHostCallback<E> extends FragmentContainer {
         return this.mWindowAnimations;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Activity getActivity() {
+    Activity getActivity() {
         return this.mActivity;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Context getContext() {
+    Context getContext() {
         return this.mContext;
     }
 

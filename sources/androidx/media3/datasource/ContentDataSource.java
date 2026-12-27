@@ -13,7 +13,6 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.nio.channels.FileChannel;
 import java.util.Objects;
-/* loaded from: classes2.dex */
 public final class ContentDataSource extends BaseDataSource {
     private AssetFileDescriptor assetFileDescriptor;
     private long bytesRemaining;
@@ -22,7 +21,6 @@ public final class ContentDataSource extends BaseDataSource {
     private final ContentResolver resolver;
     private Uri uri;
 
-    /* loaded from: classes2.dex */
     public static class ContentDataSourceException extends DataSourceException {
         @Deprecated
         public ContentDataSourceException(IOException iOException) {
@@ -39,7 +37,7 @@ public final class ContentDataSource extends BaseDataSource {
         this.resolver = context.getContentResolver();
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public long open(DataSpec dataSpec) throws ContentDataSourceException {
         int i;
         AssetFileDescriptor openAssetFileDescriptor;
@@ -112,7 +110,7 @@ public final class ContentDataSource extends BaseDataSource {
         }
     }
 
-    @Override // androidx.media3.common.DataReader
+    @Override
     public int read(byte[] bArr, int i, int i2) throws ContentDataSourceException {
         if (i2 == 0) {
             return 0;
@@ -140,12 +138,12 @@ public final class ContentDataSource extends BaseDataSource {
         return read;
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public Uri getUri() {
         return this.uri;
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public void close() throws ContentDataSourceException {
         this.uri = null;
         try {

@@ -5,14 +5,12 @@ import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.widget.ImageView;
 import java.lang.reflect.Field;
-/* loaded from: classes3.dex */
 class ImageViewUtils {
     private static Field sDrawMatrixField = null;
     private static boolean sDrawMatrixFieldFetched = false;
     private static boolean sTryHiddenAnimateTransform = true;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void animateTransform(ImageView imageView, Matrix matrix) {
+    static void animateTransform(ImageView imageView, Matrix matrix) {
         if (Build.VERSION.SDK_INT >= 29) {
             Api29Impl.animateTransform(imageView, matrix);
         } else if (matrix == null) {
@@ -52,9 +50,7 @@ class ImageViewUtils {
     private ImageViewUtils() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes3.dex */
-    public static class Api29Impl {
+    static class Api29Impl {
         private Api29Impl() {
         }
 

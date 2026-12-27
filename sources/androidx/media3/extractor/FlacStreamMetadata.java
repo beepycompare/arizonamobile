@@ -12,7 +12,6 @@ import androidx.media3.extractor.metadata.flac.PictureFrame;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-/* loaded from: classes3.dex */
 public final class FlacStreamMetadata {
     public static final int NOT_IN_LOOKUP_TABLE = -1;
     private static final String TAG = "FlacStreamMetadata";
@@ -52,7 +51,7 @@ public final class FlacStreamMetadata {
         switch (i) {
             case 8000:
                 return 4;
-            case AacUtil.AAC_HE_V1_MAX_RATE_BYTES_PER_SECOND /* 16000 */:
+            case AacUtil.AAC_HE_V1_MAX_RATE_BYTES_PER_SECOND:
                 return 5;
             case 22050:
                 return 6;
@@ -62,7 +61,7 @@ public final class FlacStreamMetadata {
                 return 8;
             case 44100:
                 return 9;
-            case OpusUtil.SAMPLE_RATE /* 48000 */:
+            case OpusUtil.SAMPLE_RATE:
                 return 10;
             case 88200:
                 return 1;
@@ -70,14 +69,13 @@ public final class FlacStreamMetadata {
                 return 11;
             case 176400:
                 return 2;
-            case DtsUtil.DTS_MAX_RATE_BYTES_PER_SECOND /* 192000 */:
+            case DtsUtil.DTS_MAX_RATE_BYTES_PER_SECOND:
                 return 3;
             default:
                 return -1;
         }
     }
 
-    /* loaded from: classes3.dex */
     public static class SeekTable {
         public final long[] pointOffsets;
         public final long[] pointSampleNumbers;

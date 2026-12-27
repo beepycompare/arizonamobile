@@ -7,8 +7,6 @@ import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.internal.IAccountAccessor;
 import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class zay extends AbstractSafeParcelable {
     public static final Parcelable.Creator<zay> CREATOR = new zaz();
     final int zaa;
@@ -17,8 +15,7 @@ public final class zay extends AbstractSafeParcelable {
     private final boolean zad;
     private final boolean zae;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zay(int i, IBinder iBinder, ConnectionResult connectionResult, boolean z, boolean z2) {
+    zay(int i, IBinder iBinder, ConnectionResult connectionResult, boolean z, boolean z2) {
         this.zaa = i;
         this.zab = iBinder;
         this.zac = connectionResult;
@@ -40,7 +37,7 @@ public final class zay extends AbstractSafeParcelable {
         return false;
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public final void writeToParcel(Parcel parcel, int i) {
         int beginObjectHeader = SafeParcelWriter.beginObjectHeader(parcel);
         SafeParcelWriter.writeInt(parcel, 1, this.zaa);

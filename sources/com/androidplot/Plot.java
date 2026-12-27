@@ -12,7 +12,6 @@ import android.os.Looper;
 import android.util.AttributeSet;
 import android.util.Log;
 import android.view.View;
-import com.androidplot.R;
 import com.androidplot.Series;
 import com.androidplot.SeriesRegistry;
 import com.androidplot.ui.Anchor;
@@ -31,12 +30,10 @@ import com.androidplot.ui.widget.TextLabelWidget;
 import com.androidplot.util.AttrUtils;
 import com.androidplot.util.DisplayDimensions;
 import com.androidplot.util.PixelUtils;
-import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
-/* loaded from: classes3.dex */
 public abstract class Plot<SeriesType extends Series, FormatterType extends Formatter, RendererType extends SeriesRenderer, BundleType extends SeriesBundle<SeriesType, FormatterType>, RegistryType extends SeriesRegistry<BundleType, SeriesType, FormatterType>> extends View implements Resizable {
     private static final String BASE_PACKAGE = "com.androidplot.";
     private static final int DEFAULT_TITLE_WIDGET_TEXT_SIZE_SP = 10;
@@ -61,14 +58,12 @@ public abstract class Plot<SeriesType extends Series, FormatterType extends Form
     private HashMap<Class<? extends RendererType>, RendererType> renderers;
     private TextLabelWidget title;
 
-    /* loaded from: classes3.dex */
     public enum BorderStyle {
         ROUNDED,
         SQUARE,
         NONE
     }
 
-    /* loaded from: classes3.dex */
     public enum RenderMode {
         USE_MAIN_THREAD,
         USE_BACKGROUND_THREAD
@@ -100,7 +95,6 @@ public abstract class Plot<SeriesType extends Series, FormatterType extends Form
         return this.registry;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public void setRegistry(RegistryType registrytype) {
         this.registry = registrytype;
         for (BundleType bundletype : registrytype.getSeriesAndFormatterList()) {
@@ -120,9 +114,7 @@ public abstract class Plot<SeriesType extends Series, FormatterType extends Form
         getTitle().setText(str);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static class BufferedCanvas {
+    private static class BufferedCanvas {
         private volatile Bitmap bgBuffer;
         private Canvas canvas;
         private volatile Bitmap fgBuffer;
@@ -303,16 +295,15 @@ public abstract class Plot<SeriesType extends Series, FormatterType extends Form
         if (this.renderThread != null) {
             return;
         }
-        this.renderThread = new Thread(new Runnable() { // from class: com.androidplot.Plot$$ExternalSyntheticLambda0
-            @Override // java.lang.Runnable
+        this.renderThread = new Thread(new Runnable() {
+            @Override
             public final void run() {
                 Plot.this.lambda$startBackgroundRendering$0();
             }
         }, "Androidplot renderThread");
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$startBackgroundRendering$0() {
+    public void lambda$startBackgroundRendering$0() {
         System.out.println("Thread started with id " + hashCode());
         this.keepRunning = true;
         while (this.keepRunning) {
@@ -351,102 +342,116 @@ public abstract class Plot<SeriesType extends Series, FormatterType extends Form
         AttrUtils.configureLinePaint(typedArray, getBorderPaint(), R.styleable.Plot_borderColor, R.styleable.Plot_borderThickness);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:18:0x006c, code lost:
-        if (r1 == null) goto L14;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:23:0x0078, code lost:
-        if (r1 == null) goto L14;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:28:0x0084, code lost:
-        if (r1 != null) goto L34;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:29:0x0086, code lost:
-        processBaseAttrs(r1);
-        r1.recycle();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:30:0x008c, code lost:
-        r8 = new java.util.HashMap();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:32:0x0095, code lost:
-        if (r3 >= r7.getAttributeCount()) goto L26;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:33:0x0097, code lost:
-        r0 = r7.getAttributeName(r3);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:34:0x009b, code lost:
-        if (r0 == null) goto L25;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:36:0x00ab, code lost:
-        if (r0.toUpperCase().startsWith(com.androidplot.Plot.XML_ATTR_PREFIX.toUpperCase()) == false) goto L24;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:37:0x00ad, code lost:
-        r8.put(r0.substring(com.androidplot.Plot.XML_ATTR_PREFIX.length() + 1), r7.getAttributeValue(r3));
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:38:0x00be, code lost:
-        r3 = r3 + 1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:39:0x00c1, code lost:
-        com.halfhp.fig.Fig.configure(getContext(), r6, r8);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:41:0x00c9, code lost:
-        r6 = move-exception;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:43:0x00cf, code lost:
-        throw new java.lang.RuntimeException(r6);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:57:?, code lost:
-        return;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:17:0x005e A[Catch: all -> 0x006f, NoSuchFieldException -> 0x0071, IllegalAccessException -> 0x0084, TRY_LEAVE, TryCatch #7 {IllegalAccessException -> 0x0084, NoSuchFieldException -> 0x0071, blocks: (B:15:0x0056, B:17:0x005e), top: B:50:0x0056, outer: #6 }] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private void loadAttrs(AttributeSet attributeSet, int i) {
-        Field field;
-        TypedArray obtainStyledAttributes;
-        Field field2;
-        if (attributeSet == null) {
-            return;
-        }
-        String replace = getClass().getName().substring(BASE_PACKAGE.length()).replace('.', '_');
-        try {
-            field = R.styleable.class.getField(replace);
-        } catch (NoSuchFieldException unused) {
-            Log.d(TAG, "Styleable definition not found for: " + replace);
-            field = null;
-        }
-        int i2 = 0;
-        try {
-            try {
-                if (field != null) {
-                    try {
-                        obtainStyledAttributes = getContext().obtainStyledAttributes(attributeSet, (int[]) field.get(null), i, 0);
-                        if (obtainStyledAttributes != null) {
-                            processAttrs(obtainStyledAttributes);
-                            obtainStyledAttributes.recycle();
-                        }
-                    } catch (IllegalAccessException unused2) {
-                    }
-                    field2 = R.styleable.class.getField("Plot");
-                    if (field2 != null) {
-                        obtainStyledAttributes = getContext().obtainStyledAttributes(attributeSet, (int[]) field2.get(null), i, 0);
-                    }
-                }
-                field2 = R.styleable.class.getField("Plot");
-                if (field2 != null) {
-                }
-            } catch (IllegalAccessException unused3) {
-            } catch (NoSuchFieldException unused4) {
-                Log.d(TAG, "Styleable definition not found for: Plot");
-            }
-        } catch (Throwable th) {
-            if (obtainStyledAttributes != null) {
-                processBaseAttrs(obtainStyledAttributes);
-                obtainStyledAttributes.recycle();
-            }
-            throw th;
-        }
-        obtainStyledAttributes = null;
+    private void loadAttrs(android.util.AttributeSet r7, int r8) {
+        /*
+            r6 = this;
+            if (r7 == 0) goto Ld0
+            java.lang.Class<com.androidplot.R$styleable> r0 = com.androidplot.R.styleable.class
+            java.lang.Class r1 = r6.getClass()
+            java.lang.String r1 = r1.getName()
+            java.lang.String r2 = "com.androidplot."
+            int r2 = r2.length()
+            java.lang.String r1 = r1.substring(r2)
+            r2 = 46
+            r3 = 95
+            java.lang.String r1 = r1.replace(r2, r3)
+            r2 = 0
+            java.lang.reflect.Field r1 = r0.getField(r1)     // Catch: java.lang.NoSuchFieldException -> L24
+            goto L39
+        L24:
+            java.lang.String r3 = com.androidplot.Plot.TAG
+            java.lang.StringBuilder r4 = new java.lang.StringBuilder
+            java.lang.String r5 = "Styleable definition not found for: "
+            r4.<init>(r5)
+            java.lang.StringBuilder r1 = r4.append(r1)
+            java.lang.String r1 = r1.toString()
+            android.util.Log.d(r3, r1)
+            r1 = r2
+        L39:
+            r3 = 0
+            if (r1 == 0) goto L55
+            java.lang.Object r1 = r1.get(r2)     // Catch: java.lang.Throwable -> L53 java.lang.IllegalAccessException -> L55
+            int[] r1 = (int[]) r1     // Catch: java.lang.Throwable -> L53 java.lang.IllegalAccessException -> L55
+            android.content.Context r4 = r6.getContext()     // Catch: java.lang.Throwable -> L53 java.lang.IllegalAccessException -> L55
+            android.content.res.TypedArray r1 = r4.obtainStyledAttributes(r7, r1, r8, r3)     // Catch: java.lang.Throwable -> L53 java.lang.IllegalAccessException -> L55
+            if (r1 == 0) goto L56
+            r6.processAttrs(r1)
+            r1.recycle()
+            goto L56
+        L53:
+            r6 = move-exception
+            throw r6
+        L55:
+            r1 = r2
+        L56:
+            java.lang.String r4 = "Plot"
+            java.lang.reflect.Field r0 = r0.getField(r4)     // Catch: java.lang.Throwable -> L6f java.lang.NoSuchFieldException -> L71 java.lang.IllegalAccessException -> L84
+            if (r0 == 0) goto L6c
+            java.lang.Object r0 = r0.get(r2)     // Catch: java.lang.Throwable -> L6f java.lang.NoSuchFieldException -> L71 java.lang.IllegalAccessException -> L84
+            int[] r0 = (int[]) r0     // Catch: java.lang.Throwable -> L6f java.lang.NoSuchFieldException -> L71 java.lang.IllegalAccessException -> L84
+            android.content.Context r2 = r6.getContext()     // Catch: java.lang.Throwable -> L6f java.lang.NoSuchFieldException -> L71 java.lang.IllegalAccessException -> L84
+            android.content.res.TypedArray r1 = r2.obtainStyledAttributes(r7, r0, r8, r3)     // Catch: java.lang.Throwable -> L6f java.lang.NoSuchFieldException -> L71 java.lang.IllegalAccessException -> L84
+        L6c:
+            if (r1 == 0) goto L8c
+            goto L86
+        L6f:
+            r7 = move-exception
+            goto L7b
+        L71:
+            java.lang.String r8 = com.androidplot.Plot.TAG     // Catch: java.lang.Throwable -> L6f
+            java.lang.String r0 = "Styleable definition not found for: Plot"
+            android.util.Log.d(r8, r0)     // Catch: java.lang.Throwable -> L6f
+            if (r1 == 0) goto L8c
+            goto L86
+        L7b:
+            if (r1 == 0) goto L83
+            r6.processBaseAttrs(r1)
+            r1.recycle()
+        L83:
+            throw r7
+        L84:
+            if (r1 == 0) goto L8c
+        L86:
+            r6.processBaseAttrs(r1)
+            r1.recycle()
+        L8c:
+            java.util.HashMap r8 = new java.util.HashMap
+            r8.<init>()
+        L91:
+            int r0 = r7.getAttributeCount()
+            if (r3 >= r0) goto Lc1
+            java.lang.String r0 = r7.getAttributeName(r3)
+            if (r0 == 0) goto Lbe
+            java.lang.String r1 = r0.toUpperCase()
+            java.lang.String r2 = "androidplot"
+            java.lang.String r4 = r2.toUpperCase()
+            boolean r1 = r1.startsWith(r4)
+            if (r1 == 0) goto Lbe
+            int r1 = r2.length()
+            int r1 = r1 + 1
+            java.lang.String r0 = r0.substring(r1)
+            java.lang.String r1 = r7.getAttributeValue(r3)
+            r8.put(r0, r1)
+        Lbe:
+            int r3 = r3 + 1
+            goto L91
+        Lc1:
+            android.content.Context r7 = r6.getContext()     // Catch: com.halfhp.fig.FigException -> Lc9
+            com.halfhp.fig.Fig.configure(r7, r6, r8)     // Catch: com.halfhp.fig.FigException -> Lc9
+            goto Ld0
+        Lc9:
+            r6 = move-exception
+            java.lang.RuntimeException r7 = new java.lang.RuntimeException
+            r7.<init>(r6)
+            throw r7
+        Ld0:
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.androidplot.Plot.loadAttrs(android.util.AttributeSet, int):void");
     }
 
     public RenderMode getRenderMode() {
@@ -469,8 +474,7 @@ public abstract class Plot<SeriesType extends Series, FormatterType extends Form
         return this.listeners;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void notifyListenersBeforeDraw(Canvas canvas) {
+    protected void notifyListenersBeforeDraw(Canvas canvas) {
         Iterator<PlotListener> it = this.listeners.iterator();
         while (it.hasNext()) {
             it.next().onBeforeDraw(this, canvas);
@@ -555,7 +559,6 @@ public abstract class Plot<SeriesType extends Series, FormatterType extends Form
         return getSeries(seriestype, cls).getFormatter();
     }
 
-    /* JADX WARN: Incorrect return type in method signature: <T:TRendererType;>(Ljava/lang/Class<TT;>;)TT; */
     public SeriesRenderer getRenderer(Class cls) {
         return getRenderers().get(cls);
     }
@@ -587,13 +590,13 @@ public abstract class Plot<SeriesType extends Series, FormatterType extends Form
         }
     }
 
-    @Override // com.androidplot.ui.Resizable
+    @Override
     public synchronized void layout(DisplayDimensions displayDimensions) {
         this.displayDims = displayDimensions;
         this.layoutManager.layout(displayDimensions);
     }
 
-    @Override // android.view.View
+    @Override
     protected void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         synchronized (this.renderSync) {
@@ -602,7 +605,7 @@ public abstract class Plot<SeriesType extends Series, FormatterType extends Form
         }
     }
 
-    @Override // android.view.View
+    @Override
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
         if (this.renderMode == RenderMode.USE_BACKGROUND_THREAD && this.renderThread == null) {
@@ -612,7 +615,7 @@ public abstract class Plot<SeriesType extends Series, FormatterType extends Form
         }
     }
 
-    @Override // android.view.View
+    @Override
     protected synchronized void onSizeChanged(int i, int i2, int i3, int i4) {
         PixelUtils.init(getContext());
         if (!isHwAccelerationSupported() && isHardwareAccelerated()) {
@@ -631,7 +634,7 @@ public abstract class Plot<SeriesType extends Series, FormatterType extends Form
         }
     }
 
-    @Override // android.view.View
+    @Override
     protected void onDraw(Canvas canvas) {
         if (this.renderMode == RenderMode.USE_BACKGROUND_THREAD) {
             synchronized (this.pingPong) {
@@ -687,11 +690,8 @@ public abstract class Plot<SeriesType extends Series, FormatterType extends Form
         drawRect(canvas, rectF, this.backgroundPaint);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: com.androidplot.Plot$1  reason: invalid class name */
-    /* loaded from: classes3.dex */
-    public static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$androidplot$Plot$BorderStyle;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$androidplot$Plot$BorderStyle;
 
         static {
             int[] iArr = new int[BorderStyle.values().length];

@@ -1,18 +1,16 @@
 package com.google.android.gms.internal.measurement;
-/* compiled from: com.google.android.gms:play-services-measurement-base@@23.2.0 */
-/* loaded from: classes4.dex */
 final class zzafw implements zzaez {
-    @Override // com.google.android.gms.internal.measurement.zzaez
+    @Override
     public final boolean zza() {
         throw null;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzaez
+    @Override
     public final zzafc zzb() {
         throw null;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzaez
+    @Override
     public final int zzc() {
         throw null;
     }

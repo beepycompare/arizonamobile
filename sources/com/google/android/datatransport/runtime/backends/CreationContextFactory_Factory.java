@@ -4,7 +4,6 @@ import android.content.Context;
 import com.google.android.datatransport.runtime.dagger.internal.Factory;
 import com.google.android.datatransport.runtime.time.Clock;
 import javax.inject.Provider;
-/* loaded from: classes4.dex */
 public final class CreationContextFactory_Factory implements Factory<CreationContextFactory> {
     private final Provider<Context> applicationContextProvider;
     private final Provider<Clock> monotonicClockProvider;
@@ -16,7 +15,7 @@ public final class CreationContextFactory_Factory implements Factory<CreationCon
         this.monotonicClockProvider = provider3;
     }
 
-    @Override // javax.inject.Provider, jakarta.inject.Provider
+    @Override
     public CreationContextFactory get() {
         return newInstance(this.applicationContextProvider.get(), this.wallClockProvider.get(), this.monotonicClockProvider.get());
     }

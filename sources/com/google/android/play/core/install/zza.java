@@ -1,16 +1,12 @@
 package com.google.android.play.core.install;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.play:app-update@@2.1.0 */
-/* loaded from: classes4.dex */
-public final class zza extends InstallState {
+final class zza extends InstallState {
     private final int zza;
     private final long zzb;
     private final long zzc;
     private final int zzd;
     private final String zze;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zza(int i, long j, long j2, int i2, String str) {
+    zza(int i, long j, long j2, int i2, String str) {
         this.zza = i;
         this.zzb = j;
         this.zzc = j2;
@@ -21,7 +17,7 @@ public final class zza extends InstallState {
         this.zze = str;
     }
 
-    @Override // com.google.android.play.core.install.InstallState
+    @Override
     public final long bytesDownloaded() {
         return this.zzb;
     }
@@ -46,17 +42,17 @@ public final class zza extends InstallState {
         return this.zze.hashCode() ^ ((((((((this.zza ^ 1000003) * 1000003) ^ ((int) j2)) * 1000003) ^ ((int) ((j3 >>> 32) ^ j3))) * 1000003) ^ this.zzd) * 1000003);
     }
 
-    @Override // com.google.android.play.core.install.InstallState
+    @Override
     public final int installErrorCode() {
         return this.zzd;
     }
 
-    @Override // com.google.android.play.core.install.InstallState
+    @Override
     public final int installStatus() {
         return this.zza;
     }
 
-    @Override // com.google.android.play.core.install.InstallState
+    @Override
     public final String packageName() {
         return this.zze;
     }
@@ -70,7 +66,7 @@ public final class zza extends InstallState {
         return "InstallState{installStatus=" + i + ", bytesDownloaded=" + j + ", totalBytesToDownload=" + j2 + ", installErrorCode=" + i2 + ", packageName=" + str + "}";
     }
 
-    @Override // com.google.android.play.core.install.InstallState
+    @Override
     public final long totalBytesToDownload() {
         return this.zzc;
     }

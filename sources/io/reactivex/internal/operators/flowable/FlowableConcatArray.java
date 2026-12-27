@@ -10,7 +10,6 @@ import java.util.concurrent.atomic.AtomicInteger;
 import org.reactivestreams.Publisher;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableConcatArray<T> extends Flowable<T> {
     final boolean delayError;
     final Publisher<? extends T>[] sources;
@@ -20,14 +19,13 @@ public final class FlowableConcatArray<T> extends Flowable<T> {
         this.delayError = z;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super T> subscriber) {
         ConcatArraySubscriber concatArraySubscriber = new ConcatArraySubscriber(this.sources, this.delayError, subscriber);
         subscriber.onSubscribe(concatArraySubscriber);
         concatArraySubscriber.onComplete();
     }
 
-    /* loaded from: classes5.dex */
     static final class ConcatArraySubscriber<T> extends SubscriptionArbiter implements FlowableSubscriber<T> {
         private static final long serialVersionUID = -8158322871608889516L;
         final boolean delayError;
@@ -46,18 +44,18 @@ public final class FlowableConcatArray<T> extends Flowable<T> {
             this.wip = new AtomicInteger();
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             setSubscription(subscription);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             this.produced++;
             this.downstream.onNext(t);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             if (this.delayError) {
                 List list = this.errors;
@@ -72,7 +70,7 @@ public final class FlowableConcatArray<T> extends Flowable<T> {
             this.downstream.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             if (this.wip.getAndIncrement() == 0) {
                 Publisher<? extends T>[] publisherArr = this.sources;

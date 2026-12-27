@@ -31,9 +31,7 @@ import kotlin.jvm.functions.Function1;
 import kotlinx.coroutines.Dispatchers;
 import kotlinx.coroutines.MainCoroutineDispatcher;
 import okio.FileSystem;
-/* compiled from: ImageLoader.kt */
 @Metadata(d1 = {"\u0000L\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\bf\u0018\u00002\u00020\u0001:\u0001\u001dJ\u0010\u0010\u0012\u001a\u00020\u00132\u0006\u0010\u0014\u001a\u00020\u0015H&J\u0016\u0010\u0016\u001a\u00020\u00172\u0006\u0010\u0014\u001a\u00020\u0015H¦@¢\u0006\u0002\u0010\u0018J\b\u0010\u0019\u001a\u00020\u001aH&J\b\u0010\u001b\u001a\u00020\u001cH&R\u0012\u0010\u0002\u001a\u00020\u0003X¦\u0004¢\u0006\u0006\u001a\u0004\b\u0004\u0010\u0005R\u0012\u0010\u0006\u001a\u00020\u0007X¦\u0004¢\u0006\u0006\u001a\u0004\b\b\u0010\tR\u0014\u0010\n\u001a\u0004\u0018\u00010\u000bX¦\u0004¢\u0006\u0006\u001a\u0004\b\f\u0010\rR\u0014\u0010\u000e\u001a\u0004\u0018\u00010\u000fX¦\u0004¢\u0006\u0006\u001a\u0004\b\u0010\u0010\u0011ø\u0001\u0000\u0082\u0002\u0006\n\u0004\b!0\u0001¨\u0006\u001eÀ\u0006\u0001"}, d2 = {"Lcoil3/ImageLoader;", "", RemoteConfigComponent.DEFAULTS_FILE_NAME, "Lcoil3/request/ImageRequest$Defaults;", "getDefaults", "()Lcoil3/request/ImageRequest$Defaults;", "components", "Lcoil3/ComponentRegistry;", "getComponents", "()Lcoil3/ComponentRegistry;", "memoryCache", "Lcoil3/memory/MemoryCache;", "getMemoryCache", "()Lcoil3/memory/MemoryCache;", "diskCache", "Lcoil3/disk/DiskCache;", "getDiskCache", "()Lcoil3/disk/DiskCache;", "enqueue", "Lcoil3/request/Disposable;", "request", "Lcoil3/request/ImageRequest;", "execute", "Lcoil3/request/ImageResult;", "(Lcoil3/request/ImageRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "shutdown", "", "newBuilder", "Lcoil3/ImageLoader$Builder;", "Builder", "coil-core_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public interface ImageLoader {
     Disposable enqueue(ImageRequest imageRequest);
 
@@ -51,9 +49,7 @@ public interface ImageLoader {
 
     void shutdown();
 
-    /* compiled from: ImageLoader.kt */
     @Metadata(d1 = {"\u0000¢\u0001\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\u0018\u00002\u00020\u0001B\u0015\b\u0016\u0012\n\u0010\u0002\u001a\u00060\u0003j\u0002`\u0004¢\u0006\u0004\b\u0005\u0010\u0006B\u0011\b\u0010\u0012\u0006\u0010\u0007\u001a\u00020\b¢\u0006\u0004\b\u0005\u0010\tJ\"\u0010\u001f\u001a\u00020\u00002\u0017\u0010 \u001a\u0013\u0012\u0004\u0012\u00020\"\u0012\u0004\u0012\u00020#0!¢\u0006\u0002\b$H\u0086\bJ\u000e\u0010\u001f\u001a\u00020\u00002\u0006\u0010\u001f\u001a\u00020\u0018J\u0010\u0010%\u001a\u00020\u00002\b\u0010%\u001a\u0004\u0018\u00010\u0012J\u0016\u0010%\u001a\u00020\u00002\u000e\u0010&\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00120'J\u0010\u0010(\u001a\u00020\u00002\b\u0010(\u001a\u0004\u0018\u00010\u0014J\u0016\u0010(\u001a\u00020\u00002\u000e\u0010&\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00140'J\u000e\u0010)\u001a\u00020\u00002\u0006\u0010)\u001a\u00020*J\u000e\u0010+\u001a\u00020\u00002\u0006\u0010,\u001a\u00020-J\u000e\u0010\u0015\u001a\u00020\u00002\u0006\u0010.\u001a\u00020\u0016J\u000e\u0010/\u001a\u00020\u00002\u0006\u0010/\u001a\u000200J\u000e\u00101\u001a\u00020\u00002\u0006\u0010\u0002\u001a\u00020\u0010J\u0010\u00102\u001a\u00020\u00002\u0006\u0010\u0002\u001a\u00020\u0010H\u0007J\u0016\u00102\u001a\u00020\u00002\f\u0010&\u001a\b\u0012\u0004\u0012\u00020\u00100'H\u0007J\u000e\u00103\u001a\u00020\u00002\u0006\u0010\u0002\u001a\u00020\u0010J\u000e\u00104\u001a\u00020\u00002\u0006\u0010\u0002\u001a\u00020\u0010J\u000e\u00105\u001a\u00020\u00002\u0006\u0010\u0002\u001a\u00020\u0010J\u0010\u00106\u001a\u00020\u00002\b\u00107\u001a\u0004\u0018\u000108J\u001c\u00106\u001a\u00020\u00002\u0014\u0010.\u001a\u0010\u0012\u0004\u0012\u000209\u0012\u0006\u0012\u0004\u0018\u0001080!J\u0010\u0010:\u001a\u00020\u00002\b\u00107\u001a\u0004\u0018\u000108J\u001c\u0010:\u001a\u00020\u00002\u0014\u0010.\u001a\u0010\u0012\u0004\u0012\u000209\u0012\u0006\u0012\u0004\u0018\u0001080!J\u0010\u0010;\u001a\u00020\u00002\b\u00107\u001a\u0004\u0018\u000108J\u001c\u0010;\u001a\u00020\u00002\u0014\u0010.\u001a\u0010\u0012\u0004\u0012\u000209\u0012\u0006\u0012\u0004\u0018\u0001080!J\u000e\u0010<\u001a\u00020\u00002\u0006\u0010=\u001a\u00020>J\u000e\u0010?\u001a\u00020\u00002\u0006\u0010=\u001a\u00020>J\u000e\u0010@\u001a\u00020\u00002\u0006\u0010=\u001a\u00020>J\u0010\u0010\u0019\u001a\u00020\u00002\b\u0010\u0019\u001a\u0004\u0018\u00010\u001aJ\u0006\u0010A\u001a\u00020BR\u0014\u0010\n\u001a\u00060\u0003j\u0002`\u0004X\u0082\u0004¢\u0006\u0004\n\u0002\u0010\u000bR\u000e\u0010\f\u001a\u00020\rX\u0082\u000e¢\u0006\u0002\n\u0000R\u0016\u0010\u000e\u001a\n\u0012\u0004\u0012\u00020\u0010\u0018\u00010\u000fX\u0082\u000e¢\u0006\u0002\n\u0000R\u0018\u0010\u0011\u001a\f\u0012\u0006\u0012\u0004\u0018\u00010\u0012\u0018\u00010\u000fX\u0082\u000e¢\u0006\u0002\n\u0000R\u0018\u0010\u0013\u001a\f\u0012\u0006\u0012\u0004\u0018\u00010\u0014\u0018\u00010\u000fX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0015\u001a\u0004\u0018\u00010\u0016X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0017\u001a\u0004\u0018\u00010\u0018X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0019\u001a\u0004\u0018\u00010\u001aX\u0082\u000e¢\u0006\u0002\n\u0000R\u0011\u0010\u001b\u001a\u00020\u001c¢\u0006\b\n\u0000\u001a\u0004\b\u001d\u0010\u001e¨\u0006C"}, d2 = {"Lcoil3/ImageLoader$Builder;", "", "context", "Landroid/content/Context;", "Lcoil3/PlatformContext;", "<init>", "(Landroid/content/Context;)V", "options", "Lcoil3/RealImageLoader$Options;", "(Lcoil3/RealImageLoader$Options;)V", MimeTypes.BASE_TYPE_APPLICATION, "Landroid/content/Context;", RemoteConfigComponent.DEFAULTS_FILE_NAME, "Lcoil3/request/ImageRequest$Defaults;", "mainCoroutineContextLazy", "Lkotlin/Lazy;", "Lkotlin/coroutines/CoroutineContext;", "memoryCacheLazy", "Lcoil3/memory/MemoryCache;", "diskCacheLazy", "Lcoil3/disk/DiskCache;", "eventListenerFactory", "Lcoil3/EventListener$Factory;", "componentRegistry", "Lcoil3/ComponentRegistry;", "logger", "Lcoil3/util/Logger;", "extras", "Lcoil3/Extras$Builder;", "getExtras", "()Lcoil3/Extras$Builder;", "components", "builder", "Lkotlin/Function1;", "Lcoil3/ComponentRegistry$Builder;", "", "Lkotlin/ExtensionFunctionType;", "memoryCache", "initializer", "Lkotlin/Function0;", "diskCache", "fileSystem", "Lokio/FileSystem;", "eventListener", ServiceSpecificExtraArgs.CastExtraArgs.LISTENER, "Lcoil3/EventListener;", "factory", "precision", "Lcoil3/size/Precision;", "coroutineContext", "mainCoroutineContext", "interceptorCoroutineContext", "fetcherCoroutineContext", "decoderCoroutineContext", "placeholder", "image", "Lcoil3/Image;", "Lcoil3/request/ImageRequest;", "error", "fallback", "memoryCachePolicy", "policy", "Lcoil3/request/CachePolicy;", "diskCachePolicy", "networkCachePolicy", "build", "Lcoil3/ImageLoader;", "coil-core_release"}, k = 1, mv = {2, 2, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class Builder {
         private final Context application;
         private ComponentRegistry componentRegistry;
@@ -65,28 +61,23 @@ public interface ImageLoader {
         private Lazy<? extends CoroutineContext> mainCoroutineContextLazy;
         private Lazy<? extends MemoryCache> memoryCacheLazy;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static final Image error$lambda$17(Image image, ImageRequest imageRequest) {
+        static final Image error$lambda$17(Image image, ImageRequest imageRequest) {
             return image;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static final EventListener eventListener$lambda$6(EventListener eventListener, ImageRequest imageRequest) {
+        static final EventListener eventListener$lambda$6(EventListener eventListener, ImageRequest imageRequest) {
             return eventListener;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static final Image fallback$lambda$19(Image image, ImageRequest imageRequest) {
+        static final Image fallback$lambda$19(Image image, ImageRequest imageRequest) {
             return image;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static final CoroutineContext mainCoroutineContext$lambda$10(CoroutineContext coroutineContext) {
+        static final CoroutineContext mainCoroutineContext$lambda$10(CoroutineContext coroutineContext) {
             return coroutineContext;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static final Image placeholder$lambda$15(Image image, ImageRequest imageRequest) {
+        static final Image placeholder$lambda$15(Image image, ImageRequest imageRequest) {
             return image;
         }
 
@@ -118,7 +109,7 @@ public interface ImageLoader {
             this.extras = options.getDefaults().getExtras().newBuilder();
         }
 
-        public final /* synthetic */ Builder components(Function1<? super ComponentRegistry.Builder, Unit> function1) {
+        public final Builder components(Function1<? super ComponentRegistry.Builder, Unit> function1) {
             ComponentRegistry.Builder builder = new ComponentRegistry.Builder();
             function1.invoke(builder);
             return components(builder.build());
@@ -155,8 +146,8 @@ public interface ImageLoader {
         }
 
         public final Builder eventListener(final EventListener eventListener) {
-            return eventListenerFactory(new EventListener.Factory() { // from class: coil3.ImageLoader$Builder$$ExternalSyntheticLambda6
-                @Override // coil3.EventListener.Factory
+            return eventListenerFactory(new EventListener.Factory() {
+                @Override
                 public final EventListener create(ImageRequest imageRequest) {
                     return ImageLoader.Builder.eventListener$lambda$6(EventListener.this, imageRequest);
                 }
@@ -179,8 +170,8 @@ public interface ImageLoader {
         }
 
         public final Builder mainCoroutineContext(final CoroutineContext coroutineContext) {
-            return mainCoroutineContext(new Function0() { // from class: coil3.ImageLoader$Builder$$ExternalSyntheticLambda7
-                @Override // kotlin.jvm.functions.Function0
+            return mainCoroutineContext(new Function0() {
+                @Override
                 public final Object invoke() {
                     return ImageLoader.Builder.mainCoroutineContext$lambda$10(CoroutineContext.this);
                 }
@@ -208,8 +199,8 @@ public interface ImageLoader {
         }
 
         public final Builder placeholder(final Image image) {
-            return placeholder(new Function1() { // from class: coil3.ImageLoader$Builder$$ExternalSyntheticLambda5
-                @Override // kotlin.jvm.functions.Function1
+            return placeholder(new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return ImageLoader.Builder.placeholder$lambda$15(Image.this, (ImageRequest) obj);
                 }
@@ -222,8 +213,8 @@ public interface ImageLoader {
         }
 
         public final Builder error(final Image image) {
-            return error(new Function1() { // from class: coil3.ImageLoader$Builder$$ExternalSyntheticLambda3
-                @Override // kotlin.jvm.functions.Function1
+            return error(new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return ImageLoader.Builder.error$lambda$17(Image.this, (ImageRequest) obj);
                 }
@@ -236,8 +227,8 @@ public interface ImageLoader {
         }
 
         public final Builder fallback(final Image image) {
-            return fallback(new Function1() { // from class: coil3.ImageLoader$Builder$$ExternalSyntheticLambda4
-                @Override // kotlin.jvm.functions.Function1
+            return fallback(new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return ImageLoader.Builder.fallback$lambda$19(Image.this, (ImageRequest) obj);
                 }
@@ -274,8 +265,8 @@ public interface ImageLoader {
             ImageRequest.Defaults copy$default = ImageRequest.Defaults.copy$default(this.defaults, null, null, null, null, null, null, null, null, null, null, null, null, null, this.extras.build(), 8191, null);
             Lazy<? extends CoroutineContext> lazy = this.mainCoroutineContextLazy;
             if (lazy == null) {
-                lazy = LazyKt.lazy(new Function0() { // from class: coil3.ImageLoader$Builder$$ExternalSyntheticLambda0
-                    @Override // kotlin.jvm.functions.Function0
+                lazy = LazyKt.lazy(new Function0() {
+                    @Override
                     public final Object invoke() {
                         MainCoroutineDispatcher immediate;
                         immediate = Dispatchers.getMain().getImmediate();
@@ -285,8 +276,8 @@ public interface ImageLoader {
             }
             Lazy<? extends MemoryCache> lazy2 = this.memoryCacheLazy;
             if (lazy2 == null) {
-                lazy2 = LazyKt.lazy(new Function0() { // from class: coil3.ImageLoader$Builder$$ExternalSyntheticLambda1
-                    @Override // kotlin.jvm.functions.Function0
+                lazy2 = LazyKt.lazy(new Function0() {
+                    @Override
                     public final Object invoke() {
                         MemoryCache build;
                         build = MemoryCache.Builder.maxSizePercent$default(new MemoryCache.Builder(), ImageLoader.Builder.this.application, FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE, 2, null).build();
@@ -296,8 +287,8 @@ public interface ImageLoader {
             }
             Lazy<? extends DiskCache> lazy3 = this.diskCacheLazy;
             if (lazy3 == null) {
-                lazy3 = LazyKt.lazy(new Function0() { // from class: coil3.ImageLoader$Builder$$ExternalSyntheticLambda2
-                    @Override // kotlin.jvm.functions.Function0
+                lazy3 = LazyKt.lazy(new Function0() {
+                    @Override
                     public final Object invoke() {
                         DiskCache singletonDiskCache;
                         singletonDiskCache = UtilsKt.singletonDiskCache();

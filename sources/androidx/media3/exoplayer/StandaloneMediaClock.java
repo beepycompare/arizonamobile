@@ -3,7 +3,6 @@ package androidx.media3.exoplayer;
 import androidx.media3.common.PlaybackParameters;
 import androidx.media3.common.util.Clock;
 import androidx.media3.common.util.Util;
-/* loaded from: classes3.dex */
 public final class StandaloneMediaClock implements MediaClock {
     private long baseElapsedMs;
     private long baseUs;
@@ -37,7 +36,7 @@ public final class StandaloneMediaClock implements MediaClock {
         }
     }
 
-    @Override // androidx.media3.exoplayer.MediaClock
+    @Override
     public long getPositionUs() {
         long mediaTimeUsForPlayoutTimeMs;
         long j = this.baseUs;
@@ -53,7 +52,7 @@ public final class StandaloneMediaClock implements MediaClock {
         return j;
     }
 
-    @Override // androidx.media3.exoplayer.MediaClock
+    @Override
     public void setPlaybackParameters(PlaybackParameters playbackParameters) {
         if (this.started) {
             resetPosition(getPositionUs());
@@ -61,7 +60,7 @@ public final class StandaloneMediaClock implements MediaClock {
         this.playbackParameters = playbackParameters;
     }
 
-    @Override // androidx.media3.exoplayer.MediaClock
+    @Override
     public PlaybackParameters getPlaybackParameters() {
         return this.playbackParameters;
     }

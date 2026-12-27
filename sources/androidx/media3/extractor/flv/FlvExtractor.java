@@ -6,16 +6,14 @@ import androidx.media3.extractor.Extractor;
 import androidx.media3.extractor.ExtractorInput;
 import androidx.media3.extractor.ExtractorOutput;
 import androidx.media3.extractor.ExtractorsFactory;
-import androidx.media3.extractor.IndexSeekMap;
 import androidx.media3.extractor.PositionHolder;
 import androidx.media3.extractor.SeekMap;
 import com.google.common.base.Preconditions;
 import java.io.IOException;
 import org.checkerframework.checker.nullness.qual.RequiresNonNull;
-/* loaded from: classes3.dex */
 public final class FlvExtractor implements Extractor {
-    public static final ExtractorsFactory FACTORY = new ExtractorsFactory() { // from class: androidx.media3.extractor.flv.FlvExtractor$$ExternalSyntheticLambda0
-        @Override // androidx.media3.extractor.ExtractorsFactory
+    public static final ExtractorsFactory FACTORY = new ExtractorsFactory() {
+        @Override
         public final Extractor[] createExtractors() {
             return FlvExtractor.lambda$static$0();
         }
@@ -47,16 +45,15 @@ public final class FlvExtractor implements Extractor {
     private final ScriptTagPayloadReader metadataReader = new ScriptTagPayloadReader();
     private int state = 1;
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public void release() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ Extractor[] lambda$static$0() {
+    static Extractor[] lambda$static$0() {
         return new Extractor[]{new FlvExtractor()};
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public boolean sniff(ExtractorInput extractorInput) throws IOException {
         extractorInput.peekFully(this.scratch.getData(), 0, 3);
         this.scratch.setPosition(0);
@@ -78,12 +75,12 @@ public final class FlvExtractor implements Extractor {
         return this.scratch.readInt() == 0;
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public void init(ExtractorOutput extractorOutput) {
         this.extractorOutput = extractorOutput;
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public void seek(long j, long j2) {
         if (j == 0) {
             this.state = 1;
@@ -94,7 +91,7 @@ public final class FlvExtractor implements Extractor {
         this.bytesToNextTagHeader = 0;
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public int read(ExtractorInput extractorInput, PositionHolder positionHolder) throws IOException {
         Preconditions.checkNotNull(this.extractorOutput);
         while (true) {
@@ -161,50 +158,90 @@ public final class FlvExtractor implements Extractor {
         return false;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:26:0x0087  */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x008b  */
-    @RequiresNonNull({"extractorOutput"})
+    @org.checkerframework.checker.nullness.qual.RequiresNonNull({"extractorOutput"})
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private boolean readTagData(ExtractorInput extractorInput) throws IOException {
-        boolean z;
-        boolean z2;
-        long currentTimestampUs = getCurrentTimestampUs();
-        int i = this.tagType;
-        if (i == 8 && this.audioReader != null) {
-            ensureReadyForMediaOutput();
-            z = this.audioReader.consume(prepareTagData(extractorInput), currentTimestampUs);
-        } else if (i == 9 && this.videoReader != null) {
-            ensureReadyForMediaOutput();
-            z = this.videoReader.consume(prepareTagData(extractorInput), currentTimestampUs);
-        } else if (i == 18 && !this.outputSeekMap) {
-            z = this.metadataReader.consume(prepareTagData(extractorInput), currentTimestampUs);
-            long durationUs = this.metadataReader.getDurationUs();
-            if (durationUs != C.TIME_UNSET) {
-                this.extractorOutput.seekMap(new IndexSeekMap(this.metadataReader.getKeyFrameTagPositions(), this.metadataReader.getKeyFrameTimesUs(), durationUs));
-                this.outputSeekMap = true;
-            }
-        } else {
-            extractorInput.skipFully(this.tagDataSize);
-            z = false;
-            z2 = false;
-            if (!this.outputFirstSample && z) {
-                this.outputFirstSample = true;
-                this.mediaTagTimestampOffsetUs = this.metadataReader.getDurationUs() != C.TIME_UNSET ? -this.tagTimestampUs : 0L;
-            }
-            this.bytesToNextTagHeader = 4;
-            this.state = 2;
-            return z2;
-        }
-        z2 = true;
-        if (!this.outputFirstSample) {
-            this.outputFirstSample = true;
-            this.mediaTagTimestampOffsetUs = this.metadataReader.getDurationUs() != C.TIME_UNSET ? -this.tagTimestampUs : 0L;
-        }
-        this.bytesToNextTagHeader = 4;
-        this.state = 2;
-        return z2;
+    private boolean readTagData(androidx.media3.extractor.ExtractorInput r10) throws java.io.IOException {
+        /*
+            r9 = this;
+            long r0 = r9.getCurrentTimestampUs()
+            int r2 = r9.tagType
+            r3 = 8
+            r4 = -9223372036854775807(0x8000000000000001, double:-4.9E-324)
+            r6 = 1
+            if (r2 != r3) goto L23
+            androidx.media3.extractor.flv.AudioTagPayloadReader r3 = r9.audioReader
+            if (r3 == 0) goto L23
+            r9.ensureReadyForMediaOutput()
+            androidx.media3.extractor.flv.AudioTagPayloadReader r2 = r9.audioReader
+            androidx.media3.common.util.ParsableByteArray r10 = r9.prepareTagData(r10)
+            boolean r10 = r2.consume(r10, r0)
+        L21:
+            r0 = r6
+            goto L75
+        L23:
+            r3 = 9
+            if (r2 != r3) goto L39
+            androidx.media3.extractor.flv.VideoTagPayloadReader r3 = r9.videoReader
+            if (r3 == 0) goto L39
+            r9.ensureReadyForMediaOutput()
+            androidx.media3.extractor.flv.VideoTagPayloadReader r2 = r9.videoReader
+            androidx.media3.common.util.ParsableByteArray r10 = r9.prepareTagData(r10)
+            boolean r10 = r2.consume(r10, r0)
+            goto L21
+        L39:
+            r3 = 18
+            if (r2 != r3) goto L6e
+            boolean r2 = r9.outputSeekMap
+            if (r2 != 0) goto L6e
+            androidx.media3.extractor.flv.ScriptTagPayloadReader r2 = r9.metadataReader
+            androidx.media3.common.util.ParsableByteArray r10 = r9.prepareTagData(r10)
+            boolean r10 = r2.consume(r10, r0)
+            androidx.media3.extractor.flv.ScriptTagPayloadReader r0 = r9.metadataReader
+            long r0 = r0.getDurationUs()
+            int r2 = (r0 > r4 ? 1 : (r0 == r4 ? 0 : -1))
+            if (r2 == 0) goto L21
+            androidx.media3.extractor.ExtractorOutput r2 = r9.extractorOutput
+            androidx.media3.extractor.IndexSeekMap r3 = new androidx.media3.extractor.IndexSeekMap
+            androidx.media3.extractor.flv.ScriptTagPayloadReader r7 = r9.metadataReader
+            long[] r7 = r7.getKeyFrameTagPositions()
+            androidx.media3.extractor.flv.ScriptTagPayloadReader r8 = r9.metadataReader
+            long[] r8 = r8.getKeyFrameTimesUs()
+            r3.<init>(r7, r8, r0)
+            r2.seekMap(r3)
+            r9.outputSeekMap = r6
+            goto L21
+        L6e:
+            int r0 = r9.tagDataSize
+            r10.skipFully(r0)
+            r10 = 0
+            r0 = r10
+        L75:
+            boolean r1 = r9.outputFirstSample
+            if (r1 != 0) goto L8f
+            if (r10 == 0) goto L8f
+            r9.outputFirstSample = r6
+            androidx.media3.extractor.flv.ScriptTagPayloadReader r10 = r9.metadataReader
+            long r1 = r10.getDurationUs()
+            int r10 = (r1 > r4 ? 1 : (r1 == r4 ? 0 : -1))
+            if (r10 != 0) goto L8b
+            long r1 = r9.tagTimestampUs
+            long r1 = -r1
+            goto L8d
+        L8b:
+            r1 = 0
+        L8d:
+            r9.mediaTagTimestampOffsetUs = r1
+        L8f:
+            r10 = 4
+            r9.bytesToNextTagHeader = r10
+            r10 = 2
+            r9.state = r10
+            return r0
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.extractor.flv.FlvExtractor.readTagData(androidx.media3.extractor.ExtractorInput):boolean");
     }
 
     private ParsableByteArray prepareTagData(ExtractorInput extractorInput) throws IOException {

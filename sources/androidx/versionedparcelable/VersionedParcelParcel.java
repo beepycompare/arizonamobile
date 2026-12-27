@@ -9,7 +9,6 @@ import android.text.TextUtils;
 import android.util.SparseIntArray;
 import androidx.collection.ArrayMap;
 import java.lang.reflect.Method;
-/* loaded from: classes3.dex */
 class VersionedParcelParcel extends VersionedParcel {
     private static final boolean DEBUG = false;
     private static final String TAG = "VersionedParcelParcel";
@@ -22,8 +21,7 @@ class VersionedParcelParcel extends VersionedParcel {
     private final SparseIntArray mPositionLookup;
     private final String mPrefix;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public VersionedParcelParcel(Parcel parcel) {
+    VersionedParcelParcel(Parcel parcel) {
         this(parcel, parcel.dataPosition(), parcel.dataSize(), "", new ArrayMap(), new ArrayMap(), new ArrayMap());
     }
 
@@ -39,7 +37,7 @@ class VersionedParcelParcel extends VersionedParcel {
         this.mPrefix = str;
     }
 
-    @Override // androidx.versionedparcelable.VersionedParcel
+    @Override
     public boolean readField(int i) {
         while (true) {
             int i2 = this.mNextRead;
@@ -61,7 +59,7 @@ class VersionedParcelParcel extends VersionedParcel {
         }
     }
 
-    @Override // androidx.versionedparcelable.VersionedParcel
+    @Override
     public void setOutputField(int i) {
         closeField();
         this.mCurrentField = i;
@@ -70,7 +68,7 @@ class VersionedParcelParcel extends VersionedParcel {
         writeInt(i);
     }
 
-    @Override // androidx.versionedparcelable.VersionedParcel
+    @Override
     public void closeField() {
         int i = this.mCurrentField;
         if (i >= 0) {
@@ -82,7 +80,7 @@ class VersionedParcelParcel extends VersionedParcel {
         }
     }
 
-    @Override // androidx.versionedparcelable.VersionedParcel
+    @Override
     protected VersionedParcel createSubParcel() {
         Parcel parcel = this.mParcel;
         int dataPosition = parcel.dataPosition();
@@ -93,7 +91,7 @@ class VersionedParcelParcel extends VersionedParcel {
         return new VersionedParcelParcel(parcel, dataPosition, i, this.mPrefix + "  ", this.mReadCache, this.mWriteCache, this.mParcelizerCache);
     }
 
-    @Override // androidx.versionedparcelable.VersionedParcel
+    @Override
     public void writeByteArray(byte[] bArr) {
         Parcel parcel = this.mParcel;
         if (bArr != null) {
@@ -104,7 +102,7 @@ class VersionedParcelParcel extends VersionedParcel {
         parcel.writeInt(-1);
     }
 
-    @Override // androidx.versionedparcelable.VersionedParcel
+    @Override
     public void writeByteArray(byte[] bArr, int i, int i2) {
         Parcel parcel = this.mParcel;
         if (bArr != null) {
@@ -115,97 +113,97 @@ class VersionedParcelParcel extends VersionedParcel {
         parcel.writeInt(-1);
     }
 
-    @Override // androidx.versionedparcelable.VersionedParcel
+    @Override
     public void writeInt(int i) {
         this.mParcel.writeInt(i);
     }
 
-    @Override // androidx.versionedparcelable.VersionedParcel
+    @Override
     public void writeLong(long j) {
         this.mParcel.writeLong(j);
     }
 
-    @Override // androidx.versionedparcelable.VersionedParcel
+    @Override
     public void writeFloat(float f) {
         this.mParcel.writeFloat(f);
     }
 
-    @Override // androidx.versionedparcelable.VersionedParcel
+    @Override
     public void writeDouble(double d) {
         this.mParcel.writeDouble(d);
     }
 
-    @Override // androidx.versionedparcelable.VersionedParcel
+    @Override
     public void writeString(String str) {
         this.mParcel.writeString(str);
     }
 
-    @Override // androidx.versionedparcelable.VersionedParcel
+    @Override
     public void writeStrongBinder(IBinder iBinder) {
         this.mParcel.writeStrongBinder(iBinder);
     }
 
-    @Override // androidx.versionedparcelable.VersionedParcel
+    @Override
     public void writeParcelable(Parcelable parcelable) {
         this.mParcel.writeParcelable(parcelable, 0);
     }
 
-    @Override // androidx.versionedparcelable.VersionedParcel
+    @Override
     public void writeBoolean(boolean z) {
         this.mParcel.writeInt(z ? 1 : 0);
     }
 
-    @Override // androidx.versionedparcelable.VersionedParcel
+    @Override
     public void writeStrongInterface(IInterface iInterface) {
         this.mParcel.writeStrongInterface(iInterface);
     }
 
-    @Override // androidx.versionedparcelable.VersionedParcel
+    @Override
     public void writeBundle(Bundle bundle) {
         this.mParcel.writeBundle(bundle);
     }
 
-    @Override // androidx.versionedparcelable.VersionedParcel
+    @Override
     protected void writeCharSequence(CharSequence charSequence) {
         TextUtils.writeToParcel(charSequence, this.mParcel, 0);
     }
 
-    @Override // androidx.versionedparcelable.VersionedParcel
+    @Override
     protected CharSequence readCharSequence() {
         return (CharSequence) TextUtils.CHAR_SEQUENCE_CREATOR.createFromParcel(this.mParcel);
     }
 
-    @Override // androidx.versionedparcelable.VersionedParcel
+    @Override
     public int readInt() {
         return this.mParcel.readInt();
     }
 
-    @Override // androidx.versionedparcelable.VersionedParcel
+    @Override
     public long readLong() {
         return this.mParcel.readLong();
     }
 
-    @Override // androidx.versionedparcelable.VersionedParcel
+    @Override
     public float readFloat() {
         return this.mParcel.readFloat();
     }
 
-    @Override // androidx.versionedparcelable.VersionedParcel
+    @Override
     public double readDouble() {
         return this.mParcel.readDouble();
     }
 
-    @Override // androidx.versionedparcelable.VersionedParcel
+    @Override
     public String readString() {
         return this.mParcel.readString();
     }
 
-    @Override // androidx.versionedparcelable.VersionedParcel
+    @Override
     public IBinder readStrongBinder() {
         return this.mParcel.readStrongBinder();
     }
 
-    @Override // androidx.versionedparcelable.VersionedParcel
+    @Override
     public byte[] readByteArray() {
         int readInt = this.mParcel.readInt();
         if (readInt < 0) {
@@ -216,17 +214,17 @@ class VersionedParcelParcel extends VersionedParcel {
         return bArr;
     }
 
-    @Override // androidx.versionedparcelable.VersionedParcel
+    @Override
     public <T extends Parcelable> T readParcelable() {
         return (T) this.mParcel.readParcelable(getClass().getClassLoader());
     }
 
-    @Override // androidx.versionedparcelable.VersionedParcel
+    @Override
     public Bundle readBundle() {
         return this.mParcel.readBundle(getClass().getClassLoader());
     }
 
-    @Override // androidx.versionedparcelable.VersionedParcel
+    @Override
     public boolean readBoolean() {
         return this.mParcel.readInt() != 0;
     }

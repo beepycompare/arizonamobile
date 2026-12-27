@@ -12,7 +12,6 @@ import com.google.android.datatransport.runtime.logging.Logging;
 import com.google.android.datatransport.runtime.scheduling.persistence.EventStore;
 import com.google.android.datatransport.runtime.time.Clock;
 import com.google.android.datatransport.runtime.util.PriorityMapping;
-/* loaded from: classes4.dex */
 public class AlarmManagerScheduler implements WorkScheduler {
     static final String ATTEMPT_NUMBER = "attemptNumber";
     static final String BACKEND_NAME = "backendName";
@@ -41,12 +40,12 @@ public class AlarmManagerScheduler implements WorkScheduler {
         return PendingIntent.getBroadcast(this.context, 0, intent, 603979776) != null;
     }
 
-    @Override // com.google.android.datatransport.runtime.scheduling.jobscheduling.WorkScheduler
+    @Override
     public void schedule(TransportContext transportContext, int i) {
         schedule(transportContext, i, false);
     }
 
-    @Override // com.google.android.datatransport.runtime.scheduling.jobscheduling.WorkScheduler
+    @Override
     public void schedule(TransportContext transportContext, int i, boolean z) {
         Uri.Builder builder = new Uri.Builder();
         builder.appendQueryParameter(BACKEND_NAME, transportContext.getBackendName());

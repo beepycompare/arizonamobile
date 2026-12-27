@@ -9,7 +9,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
 import ru.mrlargha.commonui.elements.hud.presentation.view.TrainRouteProgressView;
-/* loaded from: classes6.dex */
 public final class HudTrainRouteBinding implements ViewBinding {
     public final TextView maxKm;
     private final FrameLayout rootView;
@@ -29,7 +28,7 @@ public final class HudTrainRouteBinding implements ViewBinding {
         this.trainStartStation = trainStartStation;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

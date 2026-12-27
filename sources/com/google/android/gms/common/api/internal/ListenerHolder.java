@@ -4,20 +4,15 @@ import android.os.Looper;
 import com.google.android.gms.common.internal.Preconditions;
 import com.google.android.gms.common.util.concurrent.HandlerExecutor;
 import java.util.concurrent.Executor;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class ListenerHolder<L> {
     private final Executor zaa;
     private volatile ListenerKey zab;
 
-    /* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-    /* loaded from: classes4.dex */
     public static final class ListenerKey<L> {
         private final Object zaa;
         private final String zab;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public ListenerKey(L l, String str) {
+        ListenerKey(L l, String str) {
             this.zaa = l;
             this.zab = str;
         }
@@ -47,21 +42,18 @@ public final class ListenerHolder<L> {
             return sb.toString();
         }
 
-        final /* synthetic */ Object zaa() {
+        final Object zaa() {
             return this.zaa;
         }
     }
 
-    /* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-    /* loaded from: classes4.dex */
     public interface Notifier<L> {
         void notifyListener(L l);
 
         void onNotifyListenerFailed();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ListenerHolder(Looper looper, L l, String str) {
+    ListenerHolder(Looper looper, L l, String str) {
         this.zaa = new HandlerExecutor(looper);
         this.zab = new ListenerKey(Preconditions.checkNotNull(l, "Listener must not be null"), Preconditions.checkNotEmpty(str));
     }
@@ -80,17 +72,15 @@ public final class ListenerHolder<L> {
 
     public void notifyListener(final Notifier<? super L> notifier) {
         Preconditions.checkNotNull(notifier, "Notifier must not be null");
-        this.zaa.execute(new Runnable() { // from class: com.google.android.gms.common.api.internal.zabw
-            @Override // java.lang.Runnable
-            public final /* synthetic */ void run() {
+        this.zaa.execute(new Runnable() {
+            @Override
+            public final void run() {
                 ListenerHolder.this.zaa(notifier);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Multi-variable type inference failed */
-    public final /* synthetic */ void zaa(Notifier notifier) {
+    final void zaa(Notifier notifier) {
         ListenerKey listenerKey = this.zab;
         if (listenerKey == null) {
             notifier.onNotifyListenerFailed();
@@ -104,8 +94,7 @@ public final class ListenerHolder<L> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ListenerHolder(Executor executor, L l, String str) {
+    ListenerHolder(Executor executor, L l, String str) {
         this.zaa = (Executor) Preconditions.checkNotNull(executor, "Executor must not be null");
         this.zab = new ListenerKey(Preconditions.checkNotNull(l, "Listener must not be null"), Preconditions.checkNotEmpty(str));
     }

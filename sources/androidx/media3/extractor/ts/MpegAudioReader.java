@@ -9,7 +9,6 @@ import androidx.media3.extractor.TrackOutput;
 import androidx.media3.extractor.ts.TsPayloadReader;
 import com.google.common.base.Preconditions;
 import org.checkerframework.checker.nullness.qual.RequiresNonNull;
-/* loaded from: classes3.dex */
 public final class MpegAudioReader implements ElementaryStreamReader {
     private static final int HEADER_SIZE = 4;
     private static final int STATE_FINDING_HEADER = 0;
@@ -30,7 +29,7 @@ public final class MpegAudioReader implements ElementaryStreamReader {
     private int state;
     private long timeUs;
 
-    @Override // androidx.media3.extractor.ts.ElementaryStreamReader
+    @Override
     public void packetFinished(boolean z) {
     }
 
@@ -50,7 +49,7 @@ public final class MpegAudioReader implements ElementaryStreamReader {
         this.containerMimeType = str2;
     }
 
-    @Override // androidx.media3.extractor.ts.ElementaryStreamReader
+    @Override
     public void seek() {
         this.state = 0;
         this.frameBytesRead = 0;
@@ -58,19 +57,19 @@ public final class MpegAudioReader implements ElementaryStreamReader {
         this.timeUs = C.TIME_UNSET;
     }
 
-    @Override // androidx.media3.extractor.ts.ElementaryStreamReader
+    @Override
     public void createTracks(ExtractorOutput extractorOutput, TsPayloadReader.TrackIdGenerator trackIdGenerator) {
         trackIdGenerator.generateNewId();
         this.formatId = trackIdGenerator.getFormatId();
         this.output = extractorOutput.track(trackIdGenerator.getTrackId(), 1);
     }
 
-    @Override // androidx.media3.extractor.ts.ElementaryStreamReader
+    @Override
     public void packetStarted(long j, int i) {
         this.timeUs = j;
     }
 
-    @Override // androidx.media3.extractor.ts.ElementaryStreamReader
+    @Override
     public void consume(ParsableByteArray parsableByteArray) {
         Preconditions.checkNotNull(this.output);
         while (parsableByteArray.bytesLeft() > 0) {

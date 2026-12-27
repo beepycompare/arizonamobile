@@ -5,7 +5,6 @@ import android.util.AttributeSet;
 import android.view.MotionEvent;
 import android.view.View;
 import android.widget.FrameLayout;
-/* loaded from: classes4.dex */
 public class TouchObserverFrameLayout extends FrameLayout {
     private View.OnTouchListener onTouchListener;
 
@@ -21,7 +20,7 @@ public class TouchObserverFrameLayout extends FrameLayout {
         super(context, attributeSet, i);
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     public boolean onInterceptTouchEvent(MotionEvent motionEvent) {
         View.OnTouchListener onTouchListener = this.onTouchListener;
         if (onTouchListener != null) {
@@ -30,7 +29,7 @@ public class TouchObserverFrameLayout extends FrameLayout {
         return super.onInterceptTouchEvent(motionEvent);
     }
 
-    @Override // android.view.View
+    @Override
     public void setOnTouchListener(View.OnTouchListener onTouchListener) {
         this.onTouchListener = onTouchListener;
     }

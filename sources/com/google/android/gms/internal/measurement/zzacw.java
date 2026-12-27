@@ -2,11 +2,7 @@ package com.google.android.gms.internal.measurement;
 
 import java.io.IOException;
 import java.util.List;
-import java.util.Map;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement-base@@23.2.0 */
-/* loaded from: classes4.dex */
-public final class zzacw implements zzafo {
+final class zzacw implements zzafo {
     private final zzacv zza;
     private int zzb;
     private int zzc;
@@ -123,7 +119,7 @@ public final class zzacw implements zzafo {
         return obj != null ? (zzacw) obj : new zzacw(zzacvVar);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzafo
+    @Override
     public final void zzA(List list) throws IOException {
         int zza;
         int i;
@@ -177,7 +173,7 @@ public final class zzacw implements zzafo {
         this.zzd = i;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzafo
+    @Override
     public final void zzB(List list) throws IOException {
         int zza;
         int i;
@@ -231,7 +227,7 @@ public final class zzacw implements zzafo {
         this.zzd = i;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzafo
+    @Override
     public final void zzC(List list) throws IOException {
         int zza;
         int i;
@@ -287,7 +283,7 @@ public final class zzacw implements zzafo {
         this.zzd = i;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzafo
+    @Override
     public final void zzD(List list) throws IOException {
         int zza;
         int i;
@@ -343,7 +339,7 @@ public final class zzacw implements zzafo {
         this.zzd = i;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzafo
+    @Override
     public final void zzE(List list) throws IOException {
         int zza;
         int i;
@@ -429,7 +425,7 @@ public final class zzacw implements zzafo {
         throw new zzaeg("Protocol message tag had invalid wire type.");
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzafo
+    @Override
     public final void zzG(List list, zzafp zzafpVar, zzadf zzadfVar) throws IOException {
         int zza;
         int i = this.zzb;
@@ -448,7 +444,7 @@ public final class zzacw implements zzafo {
         throw new zzaeg("Protocol message tag had invalid wire type.");
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzafo
+    @Override
     @Deprecated
     public final void zzH(List list, zzafp zzafpVar, zzadf zzadfVar) throws IOException {
         int zza;
@@ -471,7 +467,7 @@ public final class zzacw implements zzafo {
         throw new zzaeg("Protocol message tag had invalid wire type.");
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzafo
+    @Override
     public final void zzJ(List list) throws IOException {
         int zza;
         int i;
@@ -525,7 +521,7 @@ public final class zzacw implements zzafo {
         this.zzd = i;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzafo
+    @Override
     public final void zzK(List list) throws IOException {
         int zza;
         int i;
@@ -579,7 +575,7 @@ public final class zzacw implements zzafo {
         this.zzd = i;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzafo
+    @Override
     public final void zzL(List list) throws IOException {
         int zza;
         int i;
@@ -635,7 +631,7 @@ public final class zzacw implements zzafo {
         this.zzd = i;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzafo
+    @Override
     public final void zzM(List list) throws IOException {
         int zza;
         int i;
@@ -691,7 +687,7 @@ public final class zzacw implements zzafo {
         this.zzd = i;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzafo
+    @Override
     public final void zzN(List list) throws IOException {
         int zza;
         int i;
@@ -745,7 +741,7 @@ public final class zzacw implements zzafo {
         this.zzd = i;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzafo
+    @Override
     public final void zzO(List list) throws IOException {
         int zza;
         int i;
@@ -799,51 +795,75 @@ public final class zzacw implements zzafo {
         this.zzd = i;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:25:0x0058, code lost:
-        r10.put(r4, r5);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:27:0x0060, code lost:
-        return;
-     */
-    @Override // com.google.android.gms.internal.measurement.zzafo
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final void zzP(Map map, zzaeu zzaeuVar, zzadf zzadfVar) throws IOException {
-        zzQ(2);
-        zzacv zzacvVar = this.zza;
-        int zzD = zzacvVar.zzD(zzacvVar.zzp());
-        Object obj = zzaeuVar.zzd;
-        Object obj2 = zzaeuVar.zzb;
-        Object obj3 = obj;
-        while (true) {
-            try {
-                int zzb = zzb();
-                if (zzb == Integer.MAX_VALUE || zzacvVar.zzG()) {
-                    break;
-                } else if (zzb == 1) {
-                    obj2 = zzU(zzaeuVar.zza, null, null);
-                } else if (zzb == 2) {
-                    obj3 = zzU(zzaeuVar.zzc, obj.getClass(), zzadfVar);
-                } else {
-                    try {
-                        if (!zzd()) {
-                            throw new zzaeh("Unable to parse map entry.");
-                            break;
-                        }
-                    } catch (zzaeg e) {
-                        if (!zzd()) {
-                            throw new zzaeh("Unable to parse map entry.", e);
-                        }
-                    }
-                }
-            } finally {
-                this.zza.zzE(zzD);
-            }
-        }
+    public final void zzP(java.util.Map r10, com.google.android.gms.internal.measurement.zzaeu r11, com.google.android.gms.internal.measurement.zzadf r12) throws java.io.IOException {
+        /*
+            r9 = this;
+            r0 = 2
+            r9.zzQ(r0)
+            com.google.android.gms.internal.measurement.zzacv r1 = r9.zza
+            int r2 = r1.zzp()
+            int r2 = r1.zzD(r2)
+            java.lang.Object r3 = r11.zzd
+            java.lang.Object r4 = r11.zzb
+            r5 = r3
+        L13:
+            int r6 = r9.zzb()     // Catch: java.lang.Throwable -> L61
+            r7 = 2147483647(0x7fffffff, float:NaN)
+            if (r6 == r7) goto L58
+            boolean r7 = r1.zzG()     // Catch: java.lang.Throwable -> L61
+            if (r7 == 0) goto L23
+            goto L58
+        L23:
+            r7 = 1
+            java.lang.String r8 = "Unable to parse map entry."
+            if (r6 == r7) goto L42
+            if (r6 == r0) goto L37
+            boolean r6 = r9.zzd()     // Catch: com.google.android.gms.internal.measurement.zzaeg -> L4a java.lang.Throwable -> L61
+            if (r6 == 0) goto L31
+            goto L13
+        L31:
+            com.google.android.gms.internal.measurement.zzaeh r6 = new com.google.android.gms.internal.measurement.zzaeh     // Catch: com.google.android.gms.internal.measurement.zzaeg -> L4a java.lang.Throwable -> L61
+            r6.<init>(r8)     // Catch: com.google.android.gms.internal.measurement.zzaeg -> L4a java.lang.Throwable -> L61
+            throw r6     // Catch: com.google.android.gms.internal.measurement.zzaeg -> L4a java.lang.Throwable -> L61
+        L37:
+            com.google.android.gms.internal.measurement.zzagm r6 = r11.zzc     // Catch: com.google.android.gms.internal.measurement.zzaeg -> L4a java.lang.Throwable -> L61
+            java.lang.Class r7 = r3.getClass()     // Catch: com.google.android.gms.internal.measurement.zzaeg -> L4a java.lang.Throwable -> L61
+            java.lang.Object r5 = r9.zzU(r6, r7, r12)     // Catch: com.google.android.gms.internal.measurement.zzaeg -> L4a java.lang.Throwable -> L61
+            goto L13
+        L42:
+            com.google.android.gms.internal.measurement.zzagm r6 = r11.zza     // Catch: com.google.android.gms.internal.measurement.zzaeg -> L4a java.lang.Throwable -> L61
+            r7 = 0
+            java.lang.Object r4 = r9.zzU(r6, r7, r7)     // Catch: com.google.android.gms.internal.measurement.zzaeg -> L4a java.lang.Throwable -> L61
+            goto L13
+        L4a:
+            r6 = move-exception
+            boolean r7 = r9.zzd()     // Catch: java.lang.Throwable -> L61
+            if (r7 == 0) goto L52
+            goto L13
+        L52:
+            com.google.android.gms.internal.measurement.zzaeh r10 = new com.google.android.gms.internal.measurement.zzaeh     // Catch: java.lang.Throwable -> L61
+            r10.<init>(r8, r6)     // Catch: java.lang.Throwable -> L61
+            throw r10     // Catch: java.lang.Throwable -> L61
+        L58:
+            r10.put(r4, r5)     // Catch: java.lang.Throwable -> L61
+            com.google.android.gms.internal.measurement.zzacv r9 = r9.zza
+            r9.zzE(r2)
+            return
+        L61:
+            r10 = move-exception
+            com.google.android.gms.internal.measurement.zzacv r9 = r9.zza
+            r9.zzE(r2)
+            throw r10
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.gms.internal.measurement.zzacw.zzP(java.util.Map, com.google.android.gms.internal.measurement.zzaeu, com.google.android.gms.internal.measurement.zzadf):void");
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzafo
+    @Override
     public final int zzb() throws IOException {
         int i = this.zzd;
         if (i != 0) {
@@ -859,7 +879,7 @@ public final class zzacw implements zzafo {
         return i >>> 3;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzafo
+    @Override
     public final int zzc() {
         return this.zzb;
     }
@@ -873,121 +893,121 @@ public final class zzacw implements zzafo {
         return zzacvVar.zzc(i);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzafo
+    @Override
     public final double zze() throws IOException {
         zzQ(1);
         return this.zza.zzd();
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzafo
+    @Override
     public final float zzf() throws IOException {
         zzQ(5);
         return this.zza.zze();
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzafo
+    @Override
     public final long zzg() throws IOException {
         zzQ(0);
         return this.zza.zzf();
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzafo
+    @Override
     public final long zzh() throws IOException {
         zzQ(0);
         return this.zza.zzg();
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzafo
+    @Override
     public final int zzi() throws IOException {
         zzQ(0);
         return this.zza.zzh();
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzafo
+    @Override
     public final long zzj() throws IOException {
         zzQ(1);
         return this.zza.zzi();
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzafo
+    @Override
     public final int zzk() throws IOException {
         zzQ(5);
         return this.zza.zzj();
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzafo
+    @Override
     public final boolean zzl() throws IOException {
         zzQ(0);
         return this.zza.zzk();
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzafo
+    @Override
     public final String zzm() throws IOException {
         zzQ(2);
         return this.zza.zzl();
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzafo
+    @Override
     public final String zzn() throws IOException {
         zzQ(2);
         return this.zza.zzm();
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzafo
+    @Override
     public final void zzo(Object obj, zzafp zzafpVar, zzadf zzadfVar) throws IOException {
         zzQ(2);
         zzR(obj, zzafpVar, zzadfVar);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzafo
+    @Override
     public final void zzp(Object obj, zzafp zzafpVar, zzadf zzadfVar) throws IOException {
         zzQ(3);
         zzT(obj, zzafpVar, zzadfVar);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzafo
+    @Override
     public final zzacr zzq() throws IOException {
         zzQ(2);
         return this.zza.zzn();
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzafo
+    @Override
     public final int zzr() throws IOException {
         zzQ(0);
         return this.zza.zzp();
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzafo
+    @Override
     public final int zzs() throws IOException {
         zzQ(0);
         return this.zza.zzq();
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzafo
+    @Override
     public final int zzt() throws IOException {
         zzQ(5);
         return this.zza.zzr();
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzafo
+    @Override
     public final long zzu() throws IOException {
         zzQ(1);
         return this.zza.zzs();
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzafo
+    @Override
     public final int zzv() throws IOException {
         zzQ(0);
         return this.zza.zzt();
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzafo
+    @Override
     public final long zzw() throws IOException {
         zzQ(0);
         return this.zza.zzu();
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzafo
+    @Override
     public final void zzx(List list) throws IOException {
         int zza;
         int i;
@@ -1043,7 +1063,7 @@ public final class zzacw implements zzafo {
         this.zzd = i;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzafo
+    @Override
     public final void zzy(List list) throws IOException {
         int zza;
         int i;
@@ -1099,7 +1119,7 @@ public final class zzacw implements zzafo {
         this.zzd = i;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzafo
+    @Override
     public final void zzz(List list) throws IOException {
         int zza;
         int i;
@@ -1153,7 +1173,7 @@ public final class zzacw implements zzafo {
         this.zzd = i;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzafo
+    @Override
     public final void zzI(List list) throws IOException {
         int zza;
         if ((this.zzb & 7) == 2) {

@@ -8,9 +8,7 @@ import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.Ref;
-/* compiled from: Transformations.kt */
 @Metadata(d1 = {"\u0000\u001c\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\u001aB\u0010\u0000\u001a\b\u0012\u0004\u0012\u0002H\u00020\u0001\"\u0004\b\u0000\u0010\u0003\"\u0004\b\u0001\u0010\u0002*\b\u0012\u0004\u0012\u0002H\u00030\u00012\u001c\u0010\u0004\u001a\u0018\u0012\t\u0012\u0007H\u0003¢\u0006\u0002\b\u0006\u0012\t\u0012\u0007H\u0002¢\u0006\u0002\b\u00060\u0005H\u0007\u001a8\u0010\u0000\u001a\b\u0012\u0004\u0012\u0002H\u00020\u0001\"\u0004\b\u0000\u0010\u0003\"\u0004\b\u0001\u0010\u0002*\b\u0012\u0004\u0012\u0002H\u00030\u00012\u0012\u0010\u0007\u001a\u000e\u0012\u0004\u0012\u0002H\u0003\u0012\u0004\u0012\u0002H\u00020\bH\u0007\u001aJ\u0010\t\u001a\b\u0012\u0004\u0012\u0002H\u00020\u0001\"\u0004\b\u0000\u0010\u0003\"\u0004\b\u0001\u0010\u0002*\b\u0012\u0004\u0012\u0002H\u00030\u00012$\u0010\u0004\u001a \u0012\t\u0012\u0007H\u0003¢\u0006\u0002\b\u0006\u0012\u0011\u0012\u000f\u0012\u0004\u0012\u0002H\u0002\u0018\u00010\u0001¢\u0006\u0002\b\u00060\u0005H\u0007\u001a>\u0010\t\u001a\b\u0012\u0004\u0012\u0002H\u00020\u0001\"\u0004\b\u0000\u0010\u0003\"\u0004\b\u0001\u0010\u0002*\b\u0012\u0004\u0012\u0002H\u00030\u00012\u0018\u0010\n\u001a\u0014\u0012\u0004\u0012\u0002H\u0003\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\u00020\u00010\bH\u0007\u001a\u001e\u0010\u000b\u001a\b\u0012\u0004\u0012\u0002H\u00030\u0001\"\u0004\b\u0000\u0010\u0003*\b\u0012\u0004\u0012\u0002H\u00030\u0001H\u0007¨\u0006\f"}, d2 = {"map", "Landroidx/lifecycle/LiveData;", "Y", "X", "transform", "Lkotlin/Function1;", "Lkotlin/jvm/JvmSuppressWildcards;", "mapFunction", "Landroidx/arch/core/util/Function;", "switchMap", "switchMapFunction", "distinctUntilChanged", "lifecycle-livedata"}, k = 2, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class Transformations {
     public static final <X, Y> LiveData<Y> map(LiveData<X> liveData, final Function1<X, Y> transform) {
         final MediatorLiveData mediatorLiveData;
@@ -21,8 +19,8 @@ public final class Transformations {
         } else {
             mediatorLiveData = new MediatorLiveData();
         }
-        mediatorLiveData.addSource(liveData, new Transformations$sam$androidx_lifecycle_Observer$0(new Function1() { // from class: androidx.lifecycle.Transformations$$ExternalSyntheticLambda1
-            @Override // kotlin.jvm.functions.Function1
+        mediatorLiveData.addSource(liveData, new Transformations$sam$androidx_lifecycle_Observer$0(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return Transformations.map$lambda$0(MediatorLiveData.this, transform, obj);
             }
@@ -30,19 +28,18 @@ public final class Transformations {
         return mediatorLiveData;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit map$lambda$0(MediatorLiveData mediatorLiveData, Function1 function1, Object obj) {
+    static final Unit map$lambda$0(MediatorLiveData mediatorLiveData, Function1 function1, Object obj) {
         mediatorLiveData.setValue(function1.invoke(obj));
         return Unit.INSTANCE;
     }
 
     @Deprecated(level = DeprecationLevel.HIDDEN, message = "Use kotlin functions, instead of outdated arch core Functions")
-    public static final /* synthetic */ LiveData map(LiveData liveData, final Function mapFunction) {
+    public static final LiveData map(LiveData liveData, final Function mapFunction) {
         Intrinsics.checkNotNullParameter(liveData, "<this>");
         Intrinsics.checkNotNullParameter(mapFunction, "mapFunction");
         final MediatorLiveData mediatorLiveData = new MediatorLiveData();
-        mediatorLiveData.addSource(liveData, new Transformations$sam$androidx_lifecycle_Observer$0(new Function1() { // from class: androidx.lifecycle.Transformations$$ExternalSyntheticLambda4
-            @Override // kotlin.jvm.functions.Function1
+        mediatorLiveData.addSource(liveData, new Transformations$sam$androidx_lifecycle_Observer$0(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return Transformations.map$lambda$1(MediatorLiveData.this, mapFunction, obj);
             }
@@ -50,8 +47,7 @@ public final class Transformations {
         return mediatorLiveData;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit map$lambda$1(MediatorLiveData mediatorLiveData, Function function, Object obj) {
+    static final Unit map$lambda$1(MediatorLiveData mediatorLiveData, Function function, Object obj) {
         mediatorLiveData.setValue(function.apply(obj));
         return Unit.INSTANCE;
     }
@@ -71,8 +67,8 @@ public final class Transformations {
         } else {
             mediatorLiveData = new MediatorLiveData();
         }
-        mediatorLiveData.addSource(liveData, new Transformations$sam$androidx_lifecycle_Observer$0(new Function1() { // from class: androidx.lifecycle.Transformations$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        mediatorLiveData.addSource(liveData, new Transformations$sam$androidx_lifecycle_Observer$0(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return Transformations.switchMap$lambda$0(Function1.this, objectRef, mediatorLiveData, obj);
             }
@@ -80,9 +76,7 @@ public final class Transformations {
         return mediatorLiveData;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Type inference failed for: r0v2, types: [androidx.lifecycle.LiveData, T] */
-    public static final Unit switchMap$lambda$0(Function1 function1, Ref.ObjectRef objectRef, final MediatorLiveData mediatorLiveData, Object obj) {
+    static final Unit switchMap$lambda$0(Function1 function1, Ref.ObjectRef objectRef, final MediatorLiveData mediatorLiveData, Object obj) {
         ?? r0 = (LiveData) function1.invoke(obj);
         if (objectRef.element != r0) {
             if (objectRef.element != 0) {
@@ -94,8 +88,8 @@ public final class Transformations {
             if (objectRef.element != 0) {
                 T t2 = objectRef.element;
                 Intrinsics.checkNotNull(t2);
-                mediatorLiveData.addSource((LiveData) t2, new Transformations$sam$androidx_lifecycle_Observer$0(new Function1() { // from class: androidx.lifecycle.Transformations$$ExternalSyntheticLambda2
-                    @Override // kotlin.jvm.functions.Function1
+                mediatorLiveData.addSource((LiveData) t2, new Transformations$sam$androidx_lifecycle_Observer$0(new Function1() {
+                    @Override
                     public final Object invoke(Object obj2) {
                         Unit switchMap$lambda$0$0;
                         switchMap$lambda$0$0 = Transformations.switchMap$lambda$0$0(MediatorLiveData.this, obj2);
@@ -107,14 +101,13 @@ public final class Transformations {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit switchMap$lambda$0$0(MediatorLiveData mediatorLiveData, Object obj) {
         mediatorLiveData.setValue(obj);
         return Unit.INSTANCE;
     }
 
     @Deprecated(level = DeprecationLevel.HIDDEN, message = "Use kotlin functions, instead of outdated arch core Functions")
-    public static final /* synthetic */ LiveData switchMap(LiveData liveData, Function switchMapFunction) {
+    public static final LiveData switchMap(LiveData liveData, Function switchMapFunction) {
         Intrinsics.checkNotNullParameter(liveData, "<this>");
         Intrinsics.checkNotNullParameter(switchMapFunction, "switchMapFunction");
         MediatorLiveData mediatorLiveData = new MediatorLiveData();
@@ -133,8 +126,8 @@ public final class Transformations {
         } else {
             mediatorLiveData = new MediatorLiveData();
         }
-        mediatorLiveData.addSource(liveData, new Transformations$sam$androidx_lifecycle_Observer$0(new Function1() { // from class: androidx.lifecycle.Transformations$$ExternalSyntheticLambda3
-            @Override // kotlin.jvm.functions.Function1
+        mediatorLiveData.addSource(liveData, new Transformations$sam$androidx_lifecycle_Observer$0(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return Transformations.distinctUntilChanged$lambda$0(MediatorLiveData.this, booleanRef, obj);
             }
@@ -142,8 +135,7 @@ public final class Transformations {
         return mediatorLiveData;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit distinctUntilChanged$lambda$0(MediatorLiveData mediatorLiveData, Ref.BooleanRef booleanRef, Object obj) {
+    static final Unit distinctUntilChanged$lambda$0(MediatorLiveData mediatorLiveData, Ref.BooleanRef booleanRef, Object obj) {
         T value = mediatorLiveData.getValue();
         if (booleanRef.element || ((value == 0 && obj != null) || (value != 0 && !Intrinsics.areEqual(value, obj)))) {
             booleanRef.element = false;

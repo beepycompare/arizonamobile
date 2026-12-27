@@ -8,7 +8,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class HudFootballBinding implements ViewBinding {
     private final FrameLayout rootView;
     public final RecyclerView rvCommands;
@@ -18,7 +17,7 @@ public final class HudFootballBinding implements ViewBinding {
         this.rvCommands = rvCommands;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

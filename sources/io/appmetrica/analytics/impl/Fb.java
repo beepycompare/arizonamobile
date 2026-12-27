@@ -3,13 +3,12 @@ package io.appmetrica.analytics.impl;
 import kotlin.NoWhenBranchMatchedException;
 import kotlin.text.Charsets;
 import org.json.JSONObject;
-/* loaded from: classes5.dex */
 public final class Fb {
-    public static final V9 a(Fb fb, EnumC0213ea enumC0213ea, JSONObject jSONObject) {
+    public static final V9 a(Fb fb, EnumC0214ea enumC0214ea, JSONObject jSONObject) {
         int i;
         fb.getClass();
         V9 v9 = new V9();
-        switch (enumC0213ea.ordinal()) {
+        switch (enumC0214ea.ordinal()) {
             case 0:
                 i = 0;
                 break;
@@ -34,7 +33,7 @@ public final class Fb {
             default:
                 throw new NoWhenBranchMatchedException();
         }
-        v9.f812a = i;
+        v9.f811a = i;
         v9.b = jSONObject.toString().getBytes(Charsets.UTF_8);
         return v9;
     }

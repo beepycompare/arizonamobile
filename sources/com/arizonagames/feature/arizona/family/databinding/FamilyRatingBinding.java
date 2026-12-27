@@ -11,7 +11,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.arizonagames.feature.arizona.family.R;
-/* loaded from: classes3.dex */
 public final class FamilyRatingBinding implements ViewBinding {
     public final LinearLayout container;
     public final TextView empty;
@@ -29,7 +28,7 @@ public final class FamilyRatingBinding implements ViewBinding {
         this.taskRecycleView = recyclerView;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

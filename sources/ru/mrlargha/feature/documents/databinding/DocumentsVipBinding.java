@@ -11,7 +11,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.documents.R;
-/* loaded from: classes6.dex */
 public final class DocumentsVipBinding implements ViewBinding {
     public final LinearLayout documentsButton1;
     public final TextView documentsButton1Desc;
@@ -55,7 +54,7 @@ public final class DocumentsVipBinding implements ViewBinding {
         this.vipInfo = linearLayout7;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

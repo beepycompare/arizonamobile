@@ -12,10 +12,8 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public class FlexboxHelper {
-    static final /* synthetic */ boolean $assertionsDisabled = false;
+class FlexboxHelper {
+    static final boolean $assertionsDisabled = false;
     private static final int INITIAL_CAPACITY = 10;
     private static final long MEASURE_SPEC_WIDTH_MASK = 4294967295L;
     private boolean[] mChildrenFrozen;
@@ -24,13 +22,11 @@ public class FlexboxHelper {
     long[] mMeasureSpecCache;
     private long[] mMeasuredSizeCache;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int extractHigherInt(long longValue) {
+    int extractHigherInt(long longValue) {
         return (int) (longValue >> 32);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int extractLowerInt(long longValue) {
+    int extractLowerInt(long longValue) {
         return (int) longValue;
     }
 
@@ -38,13 +34,11 @@ public class FlexboxHelper {
         return (widthMeasureSpec & 4294967295L) | (heightMeasureSpec << 32);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public FlexboxHelper(FlexContainer flexContainer) {
+    FlexboxHelper(FlexContainer flexContainer) {
         this.mFlexContainer = flexContainer;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int[] createReorderedIndices(View viewBeforeAdded, int indexForViewBeforeAdded, ViewGroup.LayoutParams paramsForViewBeforeAdded, SparseIntArray orderCache) {
+    int[] createReorderedIndices(View viewBeforeAdded, int indexForViewBeforeAdded, ViewGroup.LayoutParams paramsForViewBeforeAdded, SparseIntArray orderCache) {
         int flexItemCount = this.mFlexContainer.getFlexItemCount();
         List<Order> createOrders = createOrders(flexItemCount);
         Order order = new Order();
@@ -68,8 +62,7 @@ public class FlexboxHelper {
         return sortOrdersIntoReorderedIndices(flexItemCount + 1, createOrders, orderCache);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int[] createReorderedIndices(SparseIntArray orderCache) {
+    int[] createReorderedIndices(SparseIntArray orderCache) {
         int flexItemCount = this.mFlexContainer.getFlexItemCount();
         return sortOrdersIntoReorderedIndices(flexItemCount, createOrders(flexItemCount), orderCache);
     }
@@ -85,8 +78,7 @@ public class FlexboxHelper {
         return arrayList;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean isOrderChangedFromLastMeasurement(SparseIntArray orderCache) {
+    boolean isOrderChangedFromLastMeasurement(SparseIntArray orderCache) {
         int flexItemCount = this.mFlexContainer.getFlexItemCount();
         if (orderCache.size() != flexItemCount) {
             return true;
@@ -113,39 +105,31 @@ public class FlexboxHelper {
         return iArr;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void calculateHorizontalFlexLines(FlexLinesResult result, int widthMeasureSpec, int heightMeasureSpec) {
+    void calculateHorizontalFlexLines(FlexLinesResult result, int widthMeasureSpec, int heightMeasureSpec) {
         calculateFlexLines(result, widthMeasureSpec, heightMeasureSpec, Integer.MAX_VALUE, 0, -1, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void calculateHorizontalFlexLines(FlexLinesResult result, int widthMeasureSpec, int heightMeasureSpec, int needsCalcAmount, int fromIndex, List<FlexLine> existingLines) {
+    void calculateHorizontalFlexLines(FlexLinesResult result, int widthMeasureSpec, int heightMeasureSpec, int needsCalcAmount, int fromIndex, List<FlexLine> existingLines) {
         calculateFlexLines(result, widthMeasureSpec, heightMeasureSpec, needsCalcAmount, fromIndex, -1, existingLines);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void calculateHorizontalFlexLinesToIndex(FlexLinesResult result, int widthMeasureSpec, int heightMeasureSpec, int needsCalcAmount, int toIndex, List<FlexLine> existingLines) {
+    void calculateHorizontalFlexLinesToIndex(FlexLinesResult result, int widthMeasureSpec, int heightMeasureSpec, int needsCalcAmount, int toIndex, List<FlexLine> existingLines) {
         calculateFlexLines(result, widthMeasureSpec, heightMeasureSpec, needsCalcAmount, 0, toIndex, existingLines);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void calculateVerticalFlexLines(FlexLinesResult result, int widthMeasureSpec, int heightMeasureSpec) {
+    void calculateVerticalFlexLines(FlexLinesResult result, int widthMeasureSpec, int heightMeasureSpec) {
         calculateFlexLines(result, heightMeasureSpec, widthMeasureSpec, Integer.MAX_VALUE, 0, -1, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void calculateVerticalFlexLines(FlexLinesResult result, int widthMeasureSpec, int heightMeasureSpec, int needsCalcAmount, int fromIndex, List<FlexLine> existingLines) {
+    void calculateVerticalFlexLines(FlexLinesResult result, int widthMeasureSpec, int heightMeasureSpec, int needsCalcAmount, int fromIndex, List<FlexLine> existingLines) {
         calculateFlexLines(result, heightMeasureSpec, widthMeasureSpec, needsCalcAmount, fromIndex, -1, existingLines);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void calculateVerticalFlexLinesToIndex(FlexLinesResult result, int widthMeasureSpec, int heightMeasureSpec, int needsCalcAmount, int toIndex, List<FlexLine> existingLines) {
+    void calculateVerticalFlexLinesToIndex(FlexLinesResult result, int widthMeasureSpec, int heightMeasureSpec, int needsCalcAmount, int toIndex, List<FlexLine> existingLines) {
         calculateFlexLines(result, heightMeasureSpec, widthMeasureSpec, needsCalcAmount, 0, toIndex, existingLines);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Multi-variable type inference failed */
-    public void calculateFlexLines(FlexLinesResult result, int mainMeasureSpec, int crossMeasureSpec, int needsCalcAmount, int fromIndex, int toIndex, List<FlexLine> existingLines) {
+    void calculateFlexLines(FlexLinesResult result, int mainMeasureSpec, int crossMeasureSpec, int needsCalcAmount, int fromIndex, int toIndex, List<FlexLine> existingLines) {
         int i;
         FlexLinesResult flexLinesResult;
         int i2;
@@ -507,56 +491,63 @@ public class FlexboxHelper {
         flexLines.add(flexLine);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:12:0x002d  */
-    /* JADX WARN: Removed duplicated region for block: B:13:0x0032  */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x0040  */
-    /* JADX WARN: Removed duplicated region for block: B:20:? A[RETURN, SYNTHETIC] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private void checkSizeConstraints(View view, int index) {
-        boolean z;
-        FlexItem flexItem = (FlexItem) view.getLayoutParams();
-        int measuredWidth = view.getMeasuredWidth();
-        int measuredHeight = view.getMeasuredHeight();
-        boolean z2 = true;
-        if (measuredWidth < flexItem.getMinWidth()) {
-            measuredWidth = flexItem.getMinWidth();
-        } else if (measuredWidth > flexItem.getMaxWidth()) {
-            measuredWidth = flexItem.getMaxWidth();
-        } else {
-            z = false;
-            if (measuredHeight >= flexItem.getMinHeight()) {
-                measuredHeight = flexItem.getMinHeight();
-            } else if (measuredHeight > flexItem.getMaxHeight()) {
-                measuredHeight = flexItem.getMaxHeight();
-            } else {
-                z2 = z;
-            }
-            if (z2) {
-                return;
-            }
-            int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(measuredWidth, 1073741824);
-            int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(measuredHeight, 1073741824);
-            view.measure(makeMeasureSpec, makeMeasureSpec2);
-            updateMeasureCache(index, makeMeasureSpec, makeMeasureSpec2, view);
-            this.mFlexContainer.updateViewCache(index, view);
-            return;
-        }
-        z = true;
-        if (measuredHeight >= flexItem.getMinHeight()) {
-        }
-        if (z2) {
-        }
+    private void checkSizeConstraints(android.view.View r7, int r8) {
+        /*
+            r6 = this;
+            android.view.ViewGroup$LayoutParams r0 = r7.getLayoutParams()
+            com.google.android.flexbox.FlexItem r0 = (com.google.android.flexbox.FlexItem) r0
+            int r1 = r7.getMeasuredWidth()
+            int r2 = r7.getMeasuredHeight()
+            int r3 = r0.getMinWidth()
+            r4 = 1
+            if (r1 >= r3) goto L1b
+            int r1 = r0.getMinWidth()
+        L19:
+            r3 = r4
+            goto L27
+        L1b:
+            int r3 = r0.getMaxWidth()
+            if (r1 <= r3) goto L26
+            int r1 = r0.getMaxWidth()
+            goto L19
+        L26:
+            r3 = 0
+        L27:
+            int r5 = r0.getMinHeight()
+            if (r2 >= r5) goto L32
+            int r2 = r0.getMinHeight()
+            goto L3e
+        L32:
+            int r5 = r0.getMaxHeight()
+            if (r2 <= r5) goto L3d
+            int r2 = r0.getMaxHeight()
+            goto L3e
+        L3d:
+            r4 = r3
+        L3e:
+            if (r4 == 0) goto L55
+            r0 = 1073741824(0x40000000, float:2.0)
+            int r1 = android.view.View.MeasureSpec.makeMeasureSpec(r1, r0)
+            int r0 = android.view.View.MeasureSpec.makeMeasureSpec(r2, r0)
+            r7.measure(r1, r0)
+            r6.updateMeasureCache(r8, r1, r0, r7)
+            com.google.android.flexbox.FlexContainer r6 = r6.mFlexContainer
+            r6.updateViewCache(r8, r7)
+        L55:
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.flexbox.FlexboxHelper.checkSizeConstraints(android.view.View, int):void");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void determineMainSize(int widthMeasureSpec, int heightMeasureSpec) {
+    void determineMainSize(int widthMeasureSpec, int heightMeasureSpec) {
         determineMainSize(widthMeasureSpec, heightMeasureSpec, 0);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void determineMainSize(int widthMeasureSpec, int heightMeasureSpec, int fromIndex) {
+    void determineMainSize(int widthMeasureSpec, int heightMeasureSpec, int fromIndex) {
         int size;
         int paddingLeft;
         int paddingRight;
@@ -921,8 +912,7 @@ public class FlexboxHelper {
         return size < flexItem.getMinHeight() ? View.MeasureSpec.makeMeasureSpec(flexItem.getMinHeight(), View.MeasureSpec.getMode(childHeightMeasureSpec)) : childHeightMeasureSpec;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void determineCrossSize(int widthMeasureSpec, int heightMeasureSpec, int paddingAlongCrossAxis) {
+    void determineCrossSize(int widthMeasureSpec, int heightMeasureSpec, int paddingAlongCrossAxis) {
         int i;
         int i2;
         int flexDirection = this.mFlexContainer.getFlexDirection();
@@ -1042,13 +1032,11 @@ public class FlexboxHelper {
         return arrayList;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void stretchViews() {
+    void stretchViews() {
         stretchViews(0);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void stretchViews(int fromIndex) {
+    void stretchViews(int fromIndex) {
         View reorderedFlexItemAt;
         if (fromIndex >= this.mFlexContainer.getFlexItemCount()) {
             return;
@@ -1127,8 +1115,7 @@ public class FlexboxHelper {
         this.mFlexContainer.updateViewCache(index, view);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void layoutSingleChildHorizontal(View view, FlexLine flexLine, int left, int top, int right, int bottom) {
+    void layoutSingleChildHorizontal(View view, FlexLine flexLine, int left, int top, int right, int bottom) {
         FlexItem flexItem = (FlexItem) view.getLayoutParams();
         int alignItems = this.mFlexContainer.getAlignItems();
         if (flexItem.getAlignSelf() != -1) {
@@ -1174,8 +1161,7 @@ public class FlexboxHelper {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void layoutSingleChildVertical(View view, FlexLine flexLine, boolean isRtl, int left, int top, int right, int bottom) {
+    void layoutSingleChildVertical(View view, FlexLine flexLine, boolean isRtl, int left, int top, int right, int bottom) {
         FlexItem flexItem = (FlexItem) view.getLayoutParams();
         int alignItems = this.mFlexContainer.getAlignItems();
         if (flexItem.getAlignSelf() != -1) {
@@ -1212,8 +1198,7 @@ public class FlexboxHelper {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void ensureMeasuredSizeCache(int size) {
+    void ensureMeasuredSizeCache(int size) {
         long[] jArr = this.mMeasuredSizeCache;
         if (jArr == null) {
             this.mMeasuredSizeCache = new long[Math.max(size, 10)];
@@ -1222,8 +1207,7 @@ public class FlexboxHelper {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void ensureMeasureSpecCache(int size) {
+    void ensureMeasureSpecCache(int size) {
         long[] jArr = this.mMeasureSpecCache;
         if (jArr == null) {
             this.mMeasureSpecCache = new long[Math.max(size, 10)];
@@ -1243,8 +1227,7 @@ public class FlexboxHelper {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void ensureIndexToFlexLine(int size) {
+    void ensureIndexToFlexLine(int size) {
         int[] iArr = this.mIndexToFlexLine;
         if (iArr == null) {
             this.mIndexToFlexLine = new int[Math.max(size, 10)];
@@ -1253,8 +1236,7 @@ public class FlexboxHelper {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void clearFlexLines(List<FlexLine> flexLines, int fromFlexItem) {
+    void clearFlexLines(List<FlexLine> flexLines, int fromFlexItem) {
         int i = this.mIndexToFlexLine[fromFlexItem];
         if (i == -1) {
             i = 0;
@@ -1278,16 +1260,14 @@ public class FlexboxHelper {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class Order implements Comparable<Order> {
+    private static class Order implements Comparable<Order> {
         int index;
         int order;
 
         private Order() {
         }
 
-        @Override // java.lang.Comparable
+        @Override
         public int compareTo(Order another) {
             int i = this.order;
             int i2 = another.order;
@@ -1299,14 +1279,14 @@ public class FlexboxHelper {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class FlexLinesResult {
+    static class FlexLinesResult {
         int mChildState;
         List<FlexLine> mFlexLines;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public void reset() {
+        FlexLinesResult() {
+        }
+
+        void reset() {
             this.mFlexLines = null;
             this.mChildState = 0;
         }

@@ -3,7 +3,6 @@ package com.miami.game.core.files.updater.data;
 import android.content.ContentResolver;
 import dagger.internal.Factory;
 import dagger.internal.Provider;
-/* loaded from: classes5.dex */
 public final class FilesUpdaterRepository_Factory implements Factory<FilesUpdaterRepository> {
     private final Provider<ContentResolver> contentResolverProvider;
 
@@ -11,7 +10,7 @@ public final class FilesUpdaterRepository_Factory implements Factory<FilesUpdate
         this.contentResolverProvider = contentResolverProvider;
     }
 
-    @Override // javax.inject.Provider, jakarta.inject.Provider
+    @Override
     public FilesUpdaterRepository get() {
         return newInstance(this.contentResolverProvider.get());
     }

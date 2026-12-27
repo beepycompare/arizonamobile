@@ -4,22 +4,17 @@ import androidx.compose.animation.core.MutatorMutex$$ExternalSyntheticBackportWi
 import com.google.common.util.concurrent.AbstractFuture;
 import com.google.common.util.concurrent.AsyncCallable;
 import com.google.common.util.concurrent.ListenableFuture;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
-public final class zzvk extends AbstractFuture {
+final class zzvk extends AbstractFuture {
     private zzvm zza;
     private final int zzb;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public /* synthetic */ zzvk(zzvm zzvmVar, int i, byte[] bArr) {
+    zzvk(zzvm zzvmVar, int i, byte[] bArr) {
         this.zza = zzvmVar;
         this.zzb = i;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.common.util.concurrent.AbstractFuture
-    public final void afterDone() {
+    @Override
+    protected final void afterDone() {
         zzvl zzvlVar;
         zzvm zzvmVar = this.zza;
         this.zza = null;
@@ -37,9 +32,8 @@ public final class zzvk extends AbstractFuture {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.common.util.concurrent.AbstractFuture
-    public final String pendingToString() {
+    @Override
+    protected final String pendingToString() {
         AsyncCallable zza;
         zzvm zzvmVar = this.zza;
         if (zzvmVar == null || (zza = zzvmVar.zzf().zza()) == null) {
@@ -65,9 +59,8 @@ public final class zzvk extends AbstractFuture {
         return sb2;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.common.util.concurrent.AbstractFuture
-    public final boolean setFuture(ListenableFuture listenableFuture) {
+    @Override
+    protected final boolean setFuture(ListenableFuture listenableFuture) {
         return super.setFuture(listenableFuture);
     }
 }

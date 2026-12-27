@@ -78,19 +78,15 @@ import java.io.InputStream;
 import java.net.URL;
 import java.nio.ByteBuffer;
 import java.util.List;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public final class RegistryFactory {
+final class RegistryFactory {
     private RegistryFactory() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static GlideSuppliers.GlideSupplier<Registry> lazilyCreateAndInitializeRegistry(final Glide glide, final List<GlideModule> list, final AppGlideModule appGlideModule) {
-        return new GlideSuppliers.GlideSupplier<Registry>() { // from class: com.bumptech.glide.RegistryFactory.1
+    static GlideSuppliers.GlideSupplier<Registry> lazilyCreateAndInitializeRegistry(final Glide glide, final List<GlideModule> list, final AppGlideModule appGlideModule) {
+        return new GlideSuppliers.GlideSupplier<Registry>() {
             private boolean isInitializing;
 
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // com.bumptech.glide.util.GlideSuppliers.GlideSupplier
+            @Override
             public Registry get() {
                 if (this.isInitializing) {
                     throw new IllegalStateException("Recursive Registry initialization! In your AppGlideModule and LibraryGlideModules, Make sure you're using the provided Registry rather calling glide.getRegistry()!");

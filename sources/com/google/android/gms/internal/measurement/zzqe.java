@@ -10,8 +10,6 @@ import com.google.common.util.concurrent.ListenableFuture;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.Executor;
 import java.util.concurrent.Executors;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzqe {
     private final Context zza;
     private final Supplier zzb;
@@ -60,9 +58,9 @@ public final class zzqe {
                     if (zzky.zzb(context)) {
                         zzpz zzpzVar = zzpz.zza;
                         Supplier supplier = this.zzb;
-                        listenableFuture = Futures.transformAsync(zzky.zzd(context, Executors.callable(zzpzVar, null), (Executor) supplier.get()), new AsyncFunction() { // from class: com.google.android.gms.internal.measurement.zzqa
-                            @Override // com.google.common.util.concurrent.AsyncFunction
-                            public final /* synthetic */ ListenableFuture apply(Object obj) {
+                        listenableFuture = Futures.transformAsync(zzky.zzd(context, Executors.callable(zzpzVar, null), (Executor) supplier.get()), new AsyncFunction() {
+                            @Override
+                            public final ListenableFuture apply(Object obj) {
                                 return zzqe.this.zzb(zzqmVar, (Void) obj);
                             }
                         }, (Executor) supplier.get());
@@ -71,9 +69,9 @@ public final class zzqe {
                         listenableFuture = (ListenableFuture) Preconditions.checkNotNull(((zzmj) this.zzd.get()).zze(new zzqd(this, zzqmVar)));
                         this.zzh = listenableFuture;
                     }
-                    listenableFuture.addListener(new Runnable() { // from class: com.google.android.gms.internal.measurement.zzpy
-                        @Override // java.lang.Runnable
-                        public final /* synthetic */ void run() {
+                    listenableFuture.addListener(new Runnable() {
+                        @Override
+                        public final void run() {
                             try {
                                 Futures.getDone(ListenableFuture.this);
                             } catch (Exception e) {
@@ -88,13 +86,11 @@ public final class zzqe {
         return listenableFuture2;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ ListenableFuture zzb(zzqm zzqmVar, Void r3) {
+    final ListenableFuture zzb(zzqm zzqmVar, Void r3) {
         return (ListenableFuture) Preconditions.checkNotNull(((zzmj) this.zzd.get()).zze(new zzqd(this, zzqmVar)));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ CopyOnWriteArrayList zzc() {
+    final CopyOnWriteArrayList zzc() {
         return this.zzf;
     }
 }

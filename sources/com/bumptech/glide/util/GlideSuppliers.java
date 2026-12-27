@@ -1,8 +1,6 @@
 package com.bumptech.glide.util;
-/* loaded from: classes4.dex */
 public final class GlideSuppliers {
 
-    /* loaded from: classes4.dex */
     public interface GlideSupplier<T> {
         T get();
     }
@@ -11,10 +9,10 @@ public final class GlideSuppliers {
     }
 
     public static <T> GlideSupplier<T> memorize(final GlideSupplier<T> glideSupplier) {
-        return new GlideSupplier<T>() { // from class: com.bumptech.glide.util.GlideSuppliers.1
+        return new GlideSupplier<T>() {
             private volatile T instance;
 
-            @Override // com.bumptech.glide.util.GlideSuppliers.GlideSupplier
+            @Override
             public T get() {
                 if (this.instance == null) {
                     synchronized (this) {

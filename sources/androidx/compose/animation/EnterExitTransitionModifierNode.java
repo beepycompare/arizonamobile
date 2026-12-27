@@ -21,9 +21,7 @@ import kotlin.Unit;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: EnterExitTransition.kt */
 @Metadata(d1 = {"\u0000\u0086\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b!\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\b\b\u0002\u0018\u00002\u00020\u0001B\u009b\u0001\u0012\f\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00040\u0003\u0012\u001e\u0010\u0005\u001a\u001a\u0012\u0004\u0012\u00020\u0007\u0012\u0004\u0012\u00020\b\u0018\u00010\u0006R\b\u0012\u0004\u0012\u00020\u00040\u0003\u0012\u001e\u0010\t\u001a\u001a\u0012\u0004\u0012\u00020\n\u0012\u0004\u0012\u00020\b\u0018\u00010\u0006R\b\u0012\u0004\u0012\u00020\u00040\u0003\u0012\u001e\u0010\u000b\u001a\u001a\u0012\u0004\u0012\u00020\n\u0012\u0004\u0012\u00020\b\u0018\u00010\u0006R\b\u0012\u0004\u0012\u00020\u00040\u0003\u0012\u0006\u0010\f\u001a\u00020\r\u0012\u0006\u0010\u000e\u001a\u00020\u000f\u0012\f\u0010\u0010\u001a\b\u0012\u0004\u0012\u00020\u00120\u0011\u0012\u0006\u0010\u0013\u001a\u00020\u0014¢\u0006\u0004\b\u0015\u0010\u0016J\u001d\u0010I\u001a\u00020\u00072\u0006\u0010J\u001a\u00020\u00042\u0006\u0010K\u001a\u00020\u0007¢\u0006\u0004\bL\u0010MJ\b\u0010N\u001a\u00020OH\u0016J\u001d\u0010P\u001a\u00020\n2\u0006\u0010J\u001a\u00020\u00042\u0006\u0010K\u001a\u00020\u0007¢\u0006\u0004\bQ\u0010MJ#\u0010R\u001a\u00020S*\u00020T2\u0006\u0010U\u001a\u00020V2\u0006\u0010W\u001a\u000206H\u0016¢\u0006\u0004\bX\u0010YJ\u001d\u0010\\\u001a\u00020\n2\u0006\u0010J\u001a\u00020\u00042\u0006\u0010K\u001a\u00020\u0007¢\u0006\u0004\b]\u0010MR \u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00040\u0003X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0017\u0010\u0018\"\u0004\b\u0019\u0010\u001aR2\u0010\u0005\u001a\u001a\u0012\u0004\u0012\u00020\u0007\u0012\u0004\u0012\u00020\b\u0018\u00010\u0006R\b\u0012\u0004\u0012\u00020\u00040\u0003X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u001b\u0010\u001c\"\u0004\b\u001d\u0010\u001eR2\u0010\t\u001a\u001a\u0012\u0004\u0012\u00020\n\u0012\u0004\u0012\u00020\b\u0018\u00010\u0006R\b\u0012\u0004\u0012\u00020\u00040\u0003X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u001f\u0010\u001c\"\u0004\b \u0010\u001eR2\u0010\u000b\u001a\u001a\u0012\u0004\u0012\u00020\n\u0012\u0004\u0012\u00020\b\u0018\u00010\u0006R\b\u0012\u0004\u0012\u00020\u00040\u0003X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b!\u0010\u001c\"\u0004\b\"\u0010\u001eR\u001a\u0010\f\u001a\u00020\rX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b#\u0010$\"\u0004\b%\u0010&R\u001a\u0010\u000e\u001a\u00020\u000fX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b'\u0010(\"\u0004\b)\u0010*R \u0010\u0010\u001a\b\u0012\u0004\u0012\u00020\u00120\u0011X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0010\u0010+\"\u0004\b,\u0010-R\u001a\u0010\u0013\u001a\u00020\u0014X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b.\u0010/\"\u0004\b0\u00101R\u000e\u00102\u001a\u00020\u0012X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u00103\u001a\u00020\u0007X\u0082\u000e¢\u0006\u0004\n\u0002\u00104R \u00107\u001a\u0002062\u0006\u00105\u001a\u000206@BX\u0082\u000e¢\u0006\n\n\u0002\u00104\"\u0004\b8\u00109R\u001c\u0010:\u001a\u0004\u0018\u00010;X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b<\u0010=\"\u0004\b>\u0010?R\u0013\u0010@\u001a\u0004\u0018\u00010;8F¢\u0006\u0006\u001a\u0004\bA\u0010=R.\u0010B\u001a\u001f\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00040D\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00070E0C¢\u0006\u0002\bF¢\u0006\b\n\u0000\u001a\u0004\bG\u0010HR.\u0010Z\u001a\u001f\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00040D\u0012\n\u0012\b\u0012\u0004\u0012\u00020\n0E0C¢\u0006\u0002\bF¢\u0006\b\n\u0000\u001a\u0004\b[\u0010H¨\u0006^"}, d2 = {"Landroidx/compose/animation/EnterExitTransitionModifierNode;", "Landroidx/compose/animation/LayoutModifierNodeWithPassThroughIntrinsics;", "transition", "Landroidx/compose/animation/core/Transition;", "Landroidx/compose/animation/EnterExitState;", "sizeAnimation", "Landroidx/compose/animation/core/Transition$DeferredAnimation;", "Landroidx/compose/ui/unit/IntSize;", "Landroidx/compose/animation/core/AnimationVector2D;", "offsetAnimation", "Landroidx/compose/ui/unit/IntOffset;", "slideAnimation", "enter", "Landroidx/compose/animation/EnterTransition;", "exit", "Landroidx/compose/animation/ExitTransition;", "isEnabled", "Lkotlin/Function0;", "", "graphicsLayerBlock", "Landroidx/compose/animation/GraphicsLayerBlockForEnterExit;", "<init>", "(Landroidx/compose/animation/core/Transition;Landroidx/compose/animation/core/Transition$DeferredAnimation;Landroidx/compose/animation/core/Transition$DeferredAnimation;Landroidx/compose/animation/core/Transition$DeferredAnimation;Landroidx/compose/animation/EnterTransition;Landroidx/compose/animation/ExitTransition;Lkotlin/jvm/functions/Function0;Landroidx/compose/animation/GraphicsLayerBlockForEnterExit;)V", "getTransition", "()Landroidx/compose/animation/core/Transition;", "setTransition", "(Landroidx/compose/animation/core/Transition;)V", "getSizeAnimation", "()Landroidx/compose/animation/core/Transition$DeferredAnimation;", "setSizeAnimation", "(Landroidx/compose/animation/core/Transition$DeferredAnimation;)V", "getOffsetAnimation", "setOffsetAnimation", "getSlideAnimation", "setSlideAnimation", "getEnter", "()Landroidx/compose/animation/EnterTransition;", "setEnter", "(Landroidx/compose/animation/EnterTransition;)V", "getExit", "()Landroidx/compose/animation/ExitTransition;", "setExit", "(Landroidx/compose/animation/ExitTransition;)V", "()Lkotlin/jvm/functions/Function0;", "setEnabled", "(Lkotlin/jvm/functions/Function0;)V", "getGraphicsLayerBlock", "()Landroidx/compose/animation/GraphicsLayerBlockForEnterExit;", "setGraphicsLayerBlock", "(Landroidx/compose/animation/GraphicsLayerBlockForEnterExit;)V", "lookaheadConstraintsAvailable", "lookaheadSize", "J", "value", "Landroidx/compose/ui/unit/Constraints;", "lookaheadConstraints", "setLookaheadConstraints-BRTryo0", "(J)V", "currentAlignment", "Landroidx/compose/ui/Alignment;", "getCurrentAlignment", "()Landroidx/compose/ui/Alignment;", "setCurrentAlignment", "(Landroidx/compose/ui/Alignment;)V", "alignment", "getAlignment", "sizeTransitionSpec", "Lkotlin/Function1;", "Landroidx/compose/animation/core/Transition$Segment;", "Landroidx/compose/animation/core/FiniteAnimationSpec;", "Lkotlin/ExtensionFunctionType;", "getSizeTransitionSpec", "()Lkotlin/jvm/functions/Function1;", "sizeByState", "targetState", "fullSize", "sizeByState-Uzc_VyU", "(Landroidx/compose/animation/EnterExitState;J)J", "onAttach", "", "targetOffsetByState", "targetOffsetByState-oFUgxo0", "measure", "Landroidx/compose/ui/layout/MeasureResult;", "Landroidx/compose/ui/layout/MeasureScope;", "measurable", "Landroidx/compose/ui/layout/Measurable;", "constraints", "measure-3p2s80s", "(Landroidx/compose/ui/layout/MeasureScope;Landroidx/compose/ui/layout/Measurable;J)Landroidx/compose/ui/layout/MeasureResult;", "slideSpec", "getSlideSpec", "slideTargetValueByState", "slideTargetValueByState-oFUgxo0", "animation"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 final class EnterExitTransitionModifierNode extends LayoutModifierNodeWithPassThroughIntrinsics {
     private Alignment currentAlignment;
     private EnterTransition enter;
@@ -37,13 +35,12 @@ final class EnterExitTransitionModifierNode extends LayoutModifierNodeWithPassTh
     private Transition<EnterExitState> transition;
     private long lookaheadSize = AnimationModifierKt.getInvalidSize();
     private long lookaheadConstraints = ConstraintsKt.Constraints$default(0, 0, 0, 0, 15, null);
-    private final Function1<Transition.Segment<EnterExitState>, FiniteAnimationSpec<IntSize>> sizeTransitionSpec = new Function1<Transition.Segment<EnterExitState>, FiniteAnimationSpec<IntSize>>() { // from class: androidx.compose.animation.EnterExitTransitionModifierNode$sizeTransitionSpec$1
-        /* JADX INFO: Access modifiers changed from: package-private */
+    private final Function1<Transition.Segment<EnterExitState>, FiniteAnimationSpec<IntSize>> sizeTransitionSpec = new Function1<Transition.Segment<EnterExitState>, FiniteAnimationSpec<IntSize>>() {
         {
             super(1);
         }
 
-        @Override // kotlin.jvm.functions.Function1
+        @Override
         public final FiniteAnimationSpec<IntSize> invoke(Transition.Segment<EnterExitState> segment) {
             SpringSpec springSpec;
             SpringSpec springSpec2;
@@ -69,13 +66,12 @@ final class EnterExitTransitionModifierNode extends LayoutModifierNodeWithPassTh
             return springSpec3;
         }
     };
-    private final Function1<Transition.Segment<EnterExitState>, FiniteAnimationSpec<IntOffset>> slideSpec = new Function1<Transition.Segment<EnterExitState>, FiniteAnimationSpec<IntOffset>>() { // from class: androidx.compose.animation.EnterExitTransitionModifierNode$slideSpec$1
-        /* JADX INFO: Access modifiers changed from: package-private */
+    private final Function1<Transition.Segment<EnterExitState>, FiniteAnimationSpec<IntOffset>> slideSpec = new Function1<Transition.Segment<EnterExitState>, FiniteAnimationSpec<IntOffset>>() {
         {
             super(1);
         }
 
-        @Override // kotlin.jvm.functions.Function1
+        @Override
         public final FiniteAnimationSpec<IntOffset> invoke(Transition.Segment<EnterExitState> segment) {
             SpringSpec springSpec;
             SpringSpec springSpec2;
@@ -103,11 +99,9 @@ final class EnterExitTransitionModifierNode extends LayoutModifierNodeWithPassTh
         }
     };
 
-    /* compiled from: EnterExitTransition.kt */
     @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
 
         static {
             int[] iArr = new int[EnterExitState.values().length];
@@ -202,7 +196,6 @@ final class EnterExitTransitionModifierNode extends LayoutModifierNodeWithPassTh
         this.graphicsLayerBlock = graphicsLayerBlockForEnterExit;
     }
 
-    /* renamed from: setLookaheadConstraints-BRTryo0  reason: not valid java name */
     private final void m109setLookaheadConstraintsBRTryo0(long j) {
         this.lookaheadConstraintsAvailable = true;
         this.lookaheadConstraints = j;
@@ -245,7 +238,6 @@ final class EnterExitTransitionModifierNode extends LayoutModifierNodeWithPassTh
         return this.sizeTransitionSpec;
     }
 
-    /* renamed from: sizeByState-Uzc_VyU  reason: not valid java name */
     public final long m110sizeByStateUzc_VyU(EnterExitState enterExitState, long j) {
         Function1<IntSize, IntSize> size;
         Function1<IntSize, IntSize> size2;
@@ -268,14 +260,13 @@ final class EnterExitTransitionModifierNode extends LayoutModifierNodeWithPassTh
         return j;
     }
 
-    @Override // androidx.compose.ui.Modifier.Node
+    @Override
     public void onAttach() {
         super.onAttach();
         this.lookaheadConstraintsAvailable = false;
         this.lookaheadSize = AnimationModifierKt.getInvalidSize();
     }
 
-    /* renamed from: targetOffsetByState-oFUgxo0  reason: not valid java name */
     public final long m112targetOffsetByStateoFUgxo0(EnterExitState enterExitState, long j) {
         if (this.currentAlignment != null && getAlignment() != null && !Intrinsics.areEqual(this.currentAlignment, getAlignment())) {
             int i = WhenMappings.$EnumSwitchMapping$0[enterExitState.ordinal()];
@@ -303,8 +294,7 @@ final class EnterExitTransitionModifierNode extends LayoutModifierNodeWithPassTh
         return IntOffset.Companion.m8299getZeronOccac();
     }
 
-    @Override // androidx.compose.ui.node.LayoutModifierNode
-    /* renamed from: measure-3p2s80s */
+    @Override
     public MeasureResult mo69measure3p2s80s(MeasureScope measureScope, Measurable measurable, long j) {
         State<IntOffset> animate;
         State<IntOffset> animate2;
@@ -322,19 +312,17 @@ final class EnterExitTransitionModifierNode extends LayoutModifierNodeWithPassTh
             long m8326constructorimpl = IntSize.m8326constructorimpl((mo6818measureBRTryo0.getWidth() << 32) | (mo6818measureBRTryo0.getHeight() & 4294967295L));
             this.lookaheadSize = m8326constructorimpl;
             m109setLookaheadConstraintsBRTryo0(j);
-            return MeasureScope.layout$default(measureScope, (int) (m8326constructorimpl >> 32), (int) (m8326constructorimpl & 4294967295L), null, new Function1<Placeable.PlacementScope, Unit>() { // from class: androidx.compose.animation.EnterExitTransitionModifierNode$measure$1
-                /* JADX INFO: Access modifiers changed from: package-private */
+            return MeasureScope.layout$default(measureScope, (int) (m8326constructorimpl >> 32), (int) (m8326constructorimpl & 4294967295L), null, new Function1<Placeable.PlacementScope, Unit>() {
                 {
                     super(1);
                 }
 
-                @Override // kotlin.jvm.functions.Function1
-                public /* bridge */ /* synthetic */ Unit invoke(Placeable.PlacementScope placementScope) {
+                @Override
+                public Unit invoke(Placeable.PlacementScope placementScope) {
                     invoke2(placementScope);
                     return Unit.INSTANCE;
                 }
 
-                /* renamed from: invoke  reason: avoid collision after fix types in other method */
                 public final void invoke2(Placeable.PlacementScope placementScope) {
                     Placeable.PlacementScope.place$default(placementScope, Placeable.this, 0, 0, 0.0f, 4, null);
                 }
@@ -345,19 +333,16 @@ final class EnterExitTransitionModifierNode extends LayoutModifierNodeWithPassTh
             long m8326constructorimpl2 = IntSize.m8326constructorimpl((mo6818measureBRTryo02.getWidth() << 32) | (mo6818measureBRTryo02.getHeight() & 4294967295L));
             final long j2 = AnimationModifierKt.m73isValidozmzZPI(this.lookaheadSize) ? this.lookaheadSize : m8326constructorimpl2;
             Transition<EnterExitState>.DeferredAnimation<IntSize, AnimationVector2D> deferredAnimation = this.sizeAnimation;
-            State<IntSize> animate3 = deferredAnimation != null ? deferredAnimation.animate(this.sizeTransitionSpec, new Function1<EnterExitState, IntSize>() { // from class: androidx.compose.animation.EnterExitTransitionModifierNode$measure$animSize$1
-                /* JADX INFO: Access modifiers changed from: package-private */
-                /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+            State<IntSize> animate3 = deferredAnimation != null ? deferredAnimation.animate(this.sizeTransitionSpec, new Function1<EnterExitState, IntSize>() {
                 {
                     super(1);
                 }
 
-                @Override // kotlin.jvm.functions.Function1
-                public /* bridge */ /* synthetic */ IntSize invoke(EnterExitState enterExitState) {
+                @Override
+                public IntSize invoke(EnterExitState enterExitState) {
                     return IntSize.m8323boximpl(m113invokeYEO4UFw(enterExitState));
                 }
 
-                /* renamed from: invoke-YEO4UFw  reason: not valid java name */
                 public final long m113invokeYEO4UFw(EnterExitState enterExitState) {
                     return EnterExitTransitionModifierNode.this.m110sizeByStateUzc_VyU(enterExitState, j2);
                 }
@@ -367,44 +352,38 @@ final class EnterExitTransitionModifierNode extends LayoutModifierNodeWithPassTh
             }
             long m8127constrain4WqzIAM = ConstraintsKt.m8127constrain4WqzIAM(j, m8326constructorimpl2);
             Transition<EnterExitState>.DeferredAnimation<IntOffset, AnimationVector2D> deferredAnimation2 = this.offsetAnimation;
-            long m8299getZeronOccac = (deferredAnimation2 == null || (animate2 = deferredAnimation2.animate(new Function1<Transition.Segment<EnterExitState>, FiniteAnimationSpec<IntOffset>>() { // from class: androidx.compose.animation.EnterExitTransitionModifierNode$measure$offsetDelta$1
-                @Override // kotlin.jvm.functions.Function1
+            long m8299getZeronOccac = (deferredAnimation2 == null || (animate2 = deferredAnimation2.animate(new Function1<Transition.Segment<EnterExitState>, FiniteAnimationSpec<IntOffset>>() {
+                @Override
                 public final FiniteAnimationSpec<IntOffset> invoke(Transition.Segment<EnterExitState> segment) {
                     SpringSpec springSpec;
                     springSpec = EnterExitTransitionKt.DefaultOffsetAnimationSpec;
                     return springSpec;
                 }
-            }, new Function1<EnterExitState, IntOffset>() { // from class: androidx.compose.animation.EnterExitTransitionModifierNode$measure$offsetDelta$2
-                /* JADX INFO: Access modifiers changed from: package-private */
-                /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+            }, new Function1<EnterExitState, IntOffset>() {
                 {
                     super(1);
                 }
 
-                @Override // kotlin.jvm.functions.Function1
-                public /* bridge */ /* synthetic */ IntOffset invoke(EnterExitState enterExitState) {
+                @Override
+                public IntOffset invoke(EnterExitState enterExitState) {
                     return IntOffset.m8279boximpl(m114invokeBjo55l4(enterExitState));
                 }
 
-                /* renamed from: invoke-Bjo55l4  reason: not valid java name */
                 public final long m114invokeBjo55l4(EnterExitState enterExitState) {
                     return EnterExitTransitionModifierNode.this.m112targetOffsetByStateoFUgxo0(enterExitState, j2);
                 }
             })) == null) ? IntOffset.Companion.m8299getZeronOccac() : animate2.getValue().m8297unboximpl();
             Transition<EnterExitState>.DeferredAnimation<IntOffset, AnimationVector2D> deferredAnimation3 = this.slideAnimation;
-            long m8299getZeronOccac2 = (deferredAnimation3 == null || (animate = deferredAnimation3.animate(this.slideSpec, new Function1<EnterExitState, IntOffset>() { // from class: androidx.compose.animation.EnterExitTransitionModifierNode$measure$slideOffset$1
-                /* JADX INFO: Access modifiers changed from: package-private */
-                /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+            long m8299getZeronOccac2 = (deferredAnimation3 == null || (animate = deferredAnimation3.animate(this.slideSpec, new Function1<EnterExitState, IntOffset>() {
                 {
                     super(1);
                 }
 
-                @Override // kotlin.jvm.functions.Function1
-                public /* bridge */ /* synthetic */ IntOffset invoke(EnterExitState enterExitState) {
+                @Override
+                public IntOffset invoke(EnterExitState enterExitState) {
                     return IntOffset.m8279boximpl(m115invokeBjo55l4(enterExitState));
                 }
 
-                /* renamed from: invoke-Bjo55l4  reason: not valid java name */
                 public final long m115invokeBjo55l4(EnterExitState enterExitState) {
                     return EnterExitTransitionModifierNode.this.m111slideTargetValueByStateoFUgxo0(enterExitState, j2);
                 }
@@ -412,40 +391,34 @@ final class EnterExitTransitionModifierNode extends LayoutModifierNodeWithPassTh
             Alignment alignment2 = this.currentAlignment;
             final long m8292plusqkQi6aY = IntOffset.m8292plusqkQi6aY(alignment2 != null ? alignment2.mo4771alignKFBX0sM(j2, m8127constrain4WqzIAM, LayoutDirection.Ltr) : IntOffset.Companion.m8299getZeronOccac(), m8299getZeronOccac2);
             final long j3 = m8299getZeronOccac;
-            return MeasureScope.layout$default(measureScope, (int) (m8127constrain4WqzIAM >> 32), (int) (m8127constrain4WqzIAM & 4294967295L), null, new Function1<Placeable.PlacementScope, Unit>() { // from class: androidx.compose.animation.EnterExitTransitionModifierNode$measure$2
-                /* JADX INFO: Access modifiers changed from: package-private */
-                /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-                /* JADX WARN: Multi-variable type inference failed */
+            return MeasureScope.layout$default(measureScope, (int) (m8127constrain4WqzIAM >> 32), (int) (m8127constrain4WqzIAM & 4294967295L), null, new Function1<Placeable.PlacementScope, Unit>() {
                 {
                     super(1);
                 }
 
-                @Override // kotlin.jvm.functions.Function1
-                public /* bridge */ /* synthetic */ Unit invoke(Placeable.PlacementScope placementScope) {
+                @Override
+                public Unit invoke(Placeable.PlacementScope placementScope) {
                     invoke2(placementScope);
                     return Unit.INSTANCE;
                 }
 
-                /* renamed from: invoke  reason: avoid collision after fix types in other method */
                 public final void invoke2(Placeable.PlacementScope placementScope) {
                     placementScope.placeWithLayer(Placeable.this, IntOffset.m8288getXimpl(j3) + IntOffset.m8288getXimpl(m8292plusqkQi6aY), IntOffset.m8289getYimpl(j3) + IntOffset.m8289getYimpl(m8292plusqkQi6aY), 0.0f, init);
                 }
             }, 4, null);
         } else {
             final Placeable mo6818measureBRTryo03 = measurable.mo6818measureBRTryo0(j);
-            return MeasureScope.layout$default(measureScope, mo6818measureBRTryo03.getWidth(), mo6818measureBRTryo03.getHeight(), null, new Function1<Placeable.PlacementScope, Unit>() { // from class: androidx.compose.animation.EnterExitTransitionModifierNode$measure$3$1
-                /* JADX INFO: Access modifiers changed from: package-private */
+            return MeasureScope.layout$default(measureScope, mo6818measureBRTryo03.getWidth(), mo6818measureBRTryo03.getHeight(), null, new Function1<Placeable.PlacementScope, Unit>() {
                 {
                     super(1);
                 }
 
-                @Override // kotlin.jvm.functions.Function1
-                public /* bridge */ /* synthetic */ Unit invoke(Placeable.PlacementScope placementScope) {
+                @Override
+                public Unit invoke(Placeable.PlacementScope placementScope) {
                     invoke2(placementScope);
                     return Unit.INSTANCE;
                 }
 
-                /* renamed from: invoke  reason: avoid collision after fix types in other method */
                 public final void invoke2(Placeable.PlacementScope placementScope) {
                     Placeable.PlacementScope.place$default(placementScope, Placeable.this, 0, 0, 0.0f, 4, null);
                 }
@@ -457,7 +430,6 @@ final class EnterExitTransitionModifierNode extends LayoutModifierNodeWithPassTh
         return this.slideSpec;
     }
 
-    /* renamed from: slideTargetValueByState-oFUgxo0  reason: not valid java name */
     public final long m111slideTargetValueByStateoFUgxo0(EnterExitState enterExitState, long j) {
         Function1<IntSize, IntOffset> slideOffset;
         Function1<IntSize, IntOffset> slideOffset2;

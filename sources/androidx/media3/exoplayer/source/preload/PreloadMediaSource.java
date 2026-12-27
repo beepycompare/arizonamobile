@@ -30,7 +30,6 @@ import androidx.media3.exoplayer.upstream.PlayerIdAwareAllocator;
 import com.google.common.base.Preconditions;
 import java.io.IOException;
 import java.util.Arrays;
-/* loaded from: classes3.dex */
 public final class PreloadMediaSource extends WrappingMediaSource {
     private static final long CHECK_FOR_PRELOAD_ERROR_INTERVAL_MS = 100;
     private static final int CONTINUE_LOADING_RETRY_COUNT = 10;
@@ -54,7 +53,6 @@ public final class PreloadMediaSource extends WrappingMediaSource {
     private Timeline timeline;
     private final TrackSelector trackSelector;
 
-    /* loaded from: classes3.dex */
     public interface PreloadControl {
         boolean onContinueLoadingRequested(PreloadMediaSource preloadMediaSource, long j);
 
@@ -74,7 +72,6 @@ public final class PreloadMediaSource extends WrappingMediaSource {
         void onUsedByPlayer(PreloadMediaSource preloadMediaSource);
     }
 
-    /* loaded from: classes3.dex */
     public static final class Factory implements MediaSource.Factory {
         private final BandwidthMeter bandwidthMeter;
         private Clock clock = Clock.DEFAULT;
@@ -95,19 +92,19 @@ public final class PreloadMediaSource extends WrappingMediaSource {
             this.preloadLooper = looper;
         }
 
-        @Override // androidx.media3.exoplayer.source.MediaSource.Factory
+        @Override
         public Factory setCmcdConfigurationFactory(CmcdConfiguration.Factory factory) {
             this.mediaSourceFactory.setCmcdConfigurationFactory(factory);
             return this;
         }
 
-        @Override // androidx.media3.exoplayer.source.MediaSource.Factory
+        @Override
         public Factory setDrmSessionManagerProvider(DrmSessionManagerProvider drmSessionManagerProvider) {
             this.mediaSourceFactory.setDrmSessionManagerProvider(drmSessionManagerProvider);
             return this;
         }
 
-        @Override // androidx.media3.exoplayer.source.MediaSource.Factory
+        @Override
         public Factory setLoadErrorHandlingPolicy(LoadErrorHandlingPolicy loadErrorHandlingPolicy) {
             this.mediaSourceFactory.setLoadErrorHandlingPolicy(loadErrorHandlingPolicy);
             return this;
@@ -118,12 +115,12 @@ public final class PreloadMediaSource extends WrappingMediaSource {
             return this;
         }
 
-        @Override // androidx.media3.exoplayer.source.MediaSource.Factory
+        @Override
         public int[] getSupportedTypes() {
             return this.mediaSourceFactory.getSupportedTypes();
         }
 
-        @Override // androidx.media3.exoplayer.source.MediaSource.Factory
+        @Override
         public PreloadMediaSource createMediaSource(MediaItem mediaItem) {
             return new PreloadMediaSource(this.mediaSourceFactory.createMediaSource(mediaItem), this.preloadControl, this.trackSelector, this.bandwidthMeter, this.rendererCapabilities, this.loadControl, this.preloadLooper, this.clock);
         }
@@ -147,17 +144,15 @@ public final class PreloadMediaSource extends WrappingMediaSource {
     }
 
     public void preload(final long j) {
-        this.preloadHandler.post(new Runnable() { // from class: androidx.media3.exoplayer.source.preload.PreloadMediaSource$$ExternalSyntheticLambda3
-            @Override // java.lang.Runnable
+        this.preloadHandler.post(new Runnable() {
+            @Override
             public final void run() {
                 PreloadMediaSource.this.m8984xf99e9a56(j);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$preload$0$androidx-media3-exoplayer-source-preload-PreloadMediaSource  reason: not valid java name */
-    public /* synthetic */ void m8984xf99e9a56(long j) {
+    void m8984xf99e9a56(long j) {
         this.onSourcePreparedNotified = false;
         if (isUsedByPlayer()) {
             onUsedByPlayer();
@@ -172,24 +167,22 @@ public final class PreloadMediaSource extends WrappingMediaSource {
     }
 
     public void clear() {
-        Util.postOrRun(this.preloadHandler, new Runnable() { // from class: androidx.media3.exoplayer.source.preload.PreloadMediaSource$$ExternalSyntheticLambda1
-            @Override // java.lang.Runnable
+        Util.postOrRun(this.preloadHandler, new Runnable() {
+            @Override
             public final void run() {
                 PreloadMediaSource.this.m8982xcf4780db();
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$clear$1$androidx-media3-exoplayer-source-preload-PreloadMediaSource  reason: not valid java name */
-    public /* synthetic */ void m8982xcf4780db() {
+    void m8982xcf4780db() {
         if (this.preloadingMediaPeriodAndKey != null) {
             this.mediaSource.releasePeriod(((PreloadMediaPeriod) this.preloadingMediaPeriodAndKey.first).mediaPeriod);
             this.preloadingMediaPeriodAndKey = null;
         }
     }
 
-    @Override // androidx.media3.exoplayer.source.WrappingMediaSource
+    @Override
     protected void prepareSourceInternal() {
         Preconditions.checkState(Looper.myLooper() == this.preloadHandler.getLooper());
         if (isUsedByPlayer() && !this.onUsedByPlayerNotified) {
@@ -206,21 +199,19 @@ public final class PreloadMediaSource extends WrappingMediaSource {
         }
     }
 
-    @Override // androidx.media3.exoplayer.source.WrappingMediaSource
+    @Override
     protected void onChildSourceInfoRefreshed(final Timeline timeline) {
         this.timeline = timeline;
         refreshSourceInfo(timeline);
-        this.preloadHandler.post(new Runnable() { // from class: androidx.media3.exoplayer.source.preload.PreloadMediaSource$$ExternalSyntheticLambda4
-            @Override // java.lang.Runnable
+        this.preloadHandler.post(new Runnable() {
+            @Override
             public final void run() {
                 PreloadMediaSource.this.m8983xd674fafd(timeline);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$onChildSourceInfoRefreshed$2$androidx-media3-exoplayer-source-preload-PreloadMediaSource  reason: not valid java name */
-    public /* synthetic */ void m8983xd674fafd(Timeline timeline) {
+    void m8983xd674fafd(Timeline timeline) {
         if (isUsedByPlayer() || this.onSourcePreparedNotified) {
             return;
         }
@@ -233,7 +224,7 @@ public final class PreloadMediaSource extends WrappingMediaSource {
         createPeriod(new MediaSource.MediaPeriodId(periodPositionUs.first), this.allocator, ((Long) periodPositionUs.second).longValue()).preload(new PreloadMediaPeriodCallback(((Long) periodPositionUs.second).longValue()), ((Long) periodPositionUs.second).longValue());
     }
 
-    @Override // androidx.media3.exoplayer.source.WrappingMediaSource, androidx.media3.exoplayer.source.MediaSource
+    @Override
     public PreloadMediaPeriod createPeriod(MediaSource.MediaPeriodId mediaPeriodId, Allocator allocator, long j) {
         MediaPeriodKey mediaPeriodKey = new MediaPeriodKey(mediaPeriodId, j);
         Pair<PreloadMediaPeriod, MediaPeriodKey> pair = this.preloadingMediaPeriodAndKey;
@@ -256,13 +247,13 @@ public final class PreloadMediaSource extends WrappingMediaSource {
         return preloadMediaPeriod2;
     }
 
-    @Override // androidx.media3.exoplayer.source.WrappingMediaSource
+    @Override
     protected MediaSource.MediaPeriodId getMediaPeriodIdForChildMediaPeriodId(MediaSource.MediaPeriodId mediaPeriodId) {
         Pair<PreloadMediaPeriod, MediaSource.MediaPeriodId> pair = this.playingPreloadedMediaPeriodAndId;
         return (pair == null || !mediaPeriodIdEqualsWithoutWindowSequenceNumber(mediaPeriodId, (MediaSource.MediaPeriodId) ((Pair) Preconditions.checkNotNull(pair)).second)) ? mediaPeriodId : (MediaSource.MediaPeriodId) ((Pair) Preconditions.checkNotNull(this.playingPreloadedMediaPeriodAndId)).second;
     }
 
-    @Override // androidx.media3.exoplayer.source.WrappingMediaSource, androidx.media3.exoplayer.source.MediaSource
+    @Override
     public void releasePeriod(MediaPeriod mediaPeriod) {
         PreloadMediaPeriod preloadMediaPeriod = (PreloadMediaPeriod) mediaPeriod;
         Pair<PreloadMediaPeriod, MediaPeriodKey> pair = this.preloadingMediaPeriodAndKey;
@@ -277,9 +268,8 @@ public final class PreloadMediaSource extends WrappingMediaSource {
         this.mediaSource.releasePeriod(preloadMediaPeriod.mediaPeriod);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.media3.exoplayer.source.CompositeMediaSource, androidx.media3.exoplayer.source.BaseMediaSource
-    public void releaseSourceInternal() {
+    @Override
+    protected void releaseSourceInternal() {
         if (isUsedByPlayer()) {
             return;
         }
@@ -295,17 +285,15 @@ public final class PreloadMediaSource extends WrappingMediaSource {
     }
 
     public void releasePreloadMediaSource() {
-        this.releaseHandler.post(new Runnable() { // from class: androidx.media3.exoplayer.source.preload.PreloadMediaSource$$ExternalSyntheticLambda0
-            @Override // java.lang.Runnable
+        this.releaseHandler.post(new Runnable() {
+            @Override
             public final void run() {
                 PreloadMediaSource.this.m8985xd9831bcd();
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$releasePreloadMediaSource$3$androidx-media3-exoplayer-source-preload-PreloadMediaSource  reason: not valid java name */
-    public /* synthetic */ void m8985xd9831bcd() {
+    void m8985xd9831bcd() {
         if (this.preloadCalled) {
             this.loadControl.onReleased(PlayerId.PRELOAD);
         }
@@ -322,7 +310,6 @@ public final class PreloadMediaSource extends WrappingMediaSource {
         this.releaseHandler.removeCallbacksAndMessages(null);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public boolean isUsedByPlayer() {
         return prepareSourceCalled();
     }
@@ -333,7 +320,6 @@ public final class PreloadMediaSource extends WrappingMediaSource {
         this.onUsedByPlayerNotified = true;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void checkForPreloadError() {
         try {
             maybeThrowSourceInfoRefreshError();
@@ -346,8 +332,8 @@ public final class PreloadMediaSource extends WrappingMediaSource {
                     preloadMediaPeriod.maybeThrowStreamError();
                 }
             }
-            this.preloadHandler.postDelayed(new Runnable() { // from class: androidx.media3.exoplayer.source.preload.PreloadMediaSource$$ExternalSyntheticLambda2
-                @Override // java.lang.Runnable
+            this.preloadHandler.postDelayed(new Runnable() {
+                @Override
                 public final void run() {
                     PreloadMediaSource.this.checkForPreloadError();
                 }
@@ -358,12 +344,10 @@ public final class PreloadMediaSource extends WrappingMediaSource {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void stopPreloading() {
         this.preloadHandler.removeCallbacksAndMessages(null);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static boolean mediaPeriodIdEqualsWithoutWindowSequenceNumber(MediaSource.MediaPeriodId mediaPeriodId, MediaSource.MediaPeriodId mediaPeriodId2) {
         return mediaPeriodId.periodUid.equals(mediaPeriodId2.periodUid) && mediaPeriodId.adGroupIndex == mediaPeriodId2.adGroupIndex && mediaPeriodId.adIndexInAdGroup == mediaPeriodId2.adIndexInAdGroup && mediaPeriodId.nextAdGroupIndex == mediaPeriodId2.nextAdGroupIndex;
     }
@@ -375,9 +359,7 @@ public final class PreloadMediaSource extends WrappingMediaSource {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public class PreloadMediaPeriodCallback implements MediaPeriod.Callback {
+    private class PreloadMediaPeriodCallback implements MediaPeriod.Callback {
         private int continueLoadingRetryCountBeforeCallingPreloadControlAgain = -1;
         private Runnable maybeContinueLoadingRunnable;
         private boolean onLoadToTheEndOfSourceNotified;
@@ -388,20 +370,18 @@ public final class PreloadMediaSource extends WrappingMediaSource {
             this.periodStartPositionUs = j;
         }
 
-        @Override // androidx.media3.exoplayer.source.MediaPeriod.Callback
+        @Override
         public void onPrepared(final MediaPeriod mediaPeriod) {
             this.prepared = true;
-            PreloadMediaSource.this.preloadHandler.post(new Runnable() { // from class: androidx.media3.exoplayer.source.preload.PreloadMediaSource$PreloadMediaPeriodCallback$$ExternalSyntheticLambda1
-                @Override // java.lang.Runnable
+            PreloadMediaSource.this.preloadHandler.post(new Runnable() {
+                @Override
                 public final void run() {
                     PreloadMediaSource.PreloadMediaPeriodCallback.this.m8988x5a2a8722(mediaPeriod);
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$onPrepared$0$androidx-media3-exoplayer-source-preload-PreloadMediaSource$PreloadMediaPeriodCallback  reason: not valid java name */
-        public /* synthetic */ void m8988x5a2a8722(MediaPeriod mediaPeriod) {
+        void m8988x5a2a8722(MediaPeriod mediaPeriod) {
             TrackSelectorResult trackSelectorResult;
             if (PreloadMediaSource.this.preloadingMediaPeriodAndKey == null || PreloadMediaSource.this.isUsedByPlayer()) {
                 return;
@@ -431,19 +411,17 @@ public final class PreloadMediaSource extends WrappingMediaSource {
             m8986xe55d806f(preloadMediaPeriod, mediaPeriodId);
         }
 
-        @Override // androidx.media3.exoplayer.source.SequenceableLoader.Callback
+        @Override
         public void onContinueLoadingRequested(final MediaPeriod mediaPeriod) {
-            PreloadMediaSource.this.preloadHandler.post(new Runnable() { // from class: androidx.media3.exoplayer.source.preload.PreloadMediaSource$PreloadMediaPeriodCallback$$ExternalSyntheticLambda2
-                @Override // java.lang.Runnable
+            PreloadMediaSource.this.preloadHandler.post(new Runnable() {
+                @Override
                 public final void run() {
                     PreloadMediaSource.PreloadMediaPeriodCallback.this.m8987xba37e565(mediaPeriod);
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$onContinueLoadingRequested$1$androidx-media3-exoplayer-source-preload-PreloadMediaSource$PreloadMediaPeriodCallback  reason: not valid java name */
-        public /* synthetic */ void m8987xba37e565(MediaPeriod mediaPeriod) {
+        void m8987xba37e565(MediaPeriod mediaPeriod) {
             if (PreloadMediaSource.this.preloadingMediaPeriodAndKey == null || PreloadMediaSource.this.isUsedByPlayer()) {
                 return;
             }
@@ -464,8 +442,6 @@ public final class PreloadMediaSource extends WrappingMediaSource {
             m8986xe55d806f(preloadMediaPeriod, ((MediaPeriodKey) ((Pair) Preconditions.checkNotNull(PreloadMediaSource.this.preloadingMediaPeriodAndKey)).second).mediaPeriodId);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
-        /* renamed from: maybeContinueLoading */
         public void m8986xe55d806f(final MediaPeriod mediaPeriod, final MediaSource.MediaPeriodId mediaPeriodId) {
             if (PreloadMediaSource.this.preloadingMediaPeriodAndKey == null || PreloadMediaSource.this.preloadingMediaPeriodAndKey.first != mediaPeriod) {
                 return;
@@ -493,8 +469,8 @@ public final class PreloadMediaSource extends WrappingMediaSource {
             } else {
                 this.continueLoadingRetryCountBeforeCallingPreloadControlAgain = i + 1;
             }
-            this.maybeContinueLoadingRunnable = new Runnable() { // from class: androidx.media3.exoplayer.source.preload.PreloadMediaSource$PreloadMediaPeriodCallback$$ExternalSyntheticLambda0
-                @Override // java.lang.Runnable
+            this.maybeContinueLoadingRunnable = new Runnable() {
+                @Override
                 public final void run() {
                     PreloadMediaSource.PreloadMediaPeriodCallback.this.m8986xe55d806f(mediaPeriod, mediaPeriodId);
                 }
@@ -515,9 +491,7 @@ public final class PreloadMediaSource extends WrappingMediaSource {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static class MediaPeriodKey {
+    private static class MediaPeriodKey {
         public final MediaSource.MediaPeriodId mediaPeriodId;
         private final Long startPositionUs;
 

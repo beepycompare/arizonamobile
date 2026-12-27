@@ -5,19 +5,16 @@ import android.content.Context;
 import android.content.Intent;
 import io.appmetrica.analytics.coreapi.internal.backport.BiConsumer;
 import io.appmetrica.analytics.coreapi.internal.executors.ICommonExecutor;
-/* loaded from: classes5.dex */
 public final class G2 extends BroadcastReceiver {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final BiConsumer f561a;
+    public final BiConsumer f560a;
     public final ICommonExecutor b;
 
-    public G2(C0103a3 c0103a3, ICommonExecutor iCommonExecutor) {
-        this.f561a = c0103a3;
+    public G2(C0104a3 c0104a3, ICommonExecutor iCommonExecutor) {
+        this.f560a = c0104a3;
         this.b = iCommonExecutor;
     }
 
-    @Override // android.content.BroadcastReceiver
+    @Override
     public final void onReceive(Context context, Intent intent) {
         this.b.execute(new F2(this, context, intent));
     }

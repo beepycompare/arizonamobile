@@ -8,7 +8,6 @@ import io.reactivex.internal.functions.ObjectHelper;
 import java.util.Queue;
 import java.util.concurrent.PriorityBlockingQueue;
 import java.util.concurrent.TimeUnit;
-/* loaded from: classes5.dex */
 public final class TestScheduler extends Scheduler {
     long counter;
     final Queue<TimedRunnable> queue = new PriorityBlockingQueue(11);
@@ -21,9 +20,7 @@ public final class TestScheduler extends Scheduler {
         this.time = timeUnit.toNanos(j);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class TimedRunnable implements Comparable<TimedRunnable> {
+    static final class TimedRunnable implements Comparable<TimedRunnable> {
         final long count;
         final Runnable run;
         final TestWorker scheduler;
@@ -40,7 +37,7 @@ public final class TestScheduler extends Scheduler {
             return String.format("TimedRunnable(time = %d, run = %s)", Long.valueOf(this.time), this.run.toString());
         }
 
-        @Override // java.lang.Comparable
+        @Override
         public int compareTo(TimedRunnable timedRunnable) {
             long j = this.time;
             long j2 = timedRunnable.time;
@@ -51,7 +48,7 @@ public final class TestScheduler extends Scheduler {
         }
     }
 
-    @Override // io.reactivex.Scheduler
+    @Override
     public long now(TimeUnit timeUnit) {
         return timeUnit.convert(this.time, TimeUnit.NANOSECONDS);
     }
@@ -83,30 +80,28 @@ public final class TestScheduler extends Scheduler {
         this.time = j;
     }
 
-    @Override // io.reactivex.Scheduler
+    @Override
     public Scheduler.Worker createWorker() {
         return new TestWorker();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public final class TestWorker extends Scheduler.Worker {
+    final class TestWorker extends Scheduler.Worker {
         volatile boolean disposed;
 
         TestWorker() {
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.disposed = true;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.disposed;
         }
 
-        @Override // io.reactivex.Scheduler.Worker
+        @Override
         public Disposable schedule(Runnable runnable, long j, TimeUnit timeUnit) {
             if (this.disposed) {
                 return EmptyDisposable.INSTANCE;
@@ -120,7 +115,7 @@ public final class TestScheduler extends Scheduler {
             return Disposables.fromRunnable(new QueueRemove(timedRunnable));
         }
 
-        @Override // io.reactivex.Scheduler.Worker
+        @Override
         public Disposable schedule(Runnable runnable) {
             if (this.disposed) {
                 return EmptyDisposable.INSTANCE;
@@ -133,12 +128,11 @@ public final class TestScheduler extends Scheduler {
             return Disposables.fromRunnable(new QueueRemove(timedRunnable));
         }
 
-        @Override // io.reactivex.Scheduler.Worker
+        @Override
         public long now(TimeUnit timeUnit) {
             return TestScheduler.this.now(timeUnit);
         }
 
-        /* loaded from: classes5.dex */
         final class QueueRemove implements Runnable {
             final TimedRunnable timedAction;
 
@@ -146,7 +140,7 @@ public final class TestScheduler extends Scheduler {
                 this.timedAction = timedRunnable;
             }
 
-            @Override // java.lang.Runnable
+            @Override
             public void run() {
                 TestScheduler.this.queue.remove(this.timedAction);
             }

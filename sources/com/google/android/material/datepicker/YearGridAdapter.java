@@ -12,12 +12,9 @@ import com.google.android.material.focus.FocusRingDrawable;
 import com.google.android.material.timepicker.TimeModel;
 import java.util.Calendar;
 import java.util.Locale;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public class YearGridAdapter extends RecyclerView.Adapter<ViewHolder> {
+class YearGridAdapter extends RecyclerView.Adapter<ViewHolder> {
     private final MaterialCalendar<?> materialCalendar;
 
-    /* loaded from: classes4.dex */
     public static class ViewHolder extends RecyclerView.ViewHolder {
         final TextView textView;
 
@@ -27,17 +24,16 @@ public class YearGridAdapter extends RecyclerView.Adapter<ViewHolder> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public YearGridAdapter(MaterialCalendar<?> materialCalendar) {
+    YearGridAdapter(MaterialCalendar<?> materialCalendar) {
         this.materialCalendar = materialCalendar;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public ViewHolder onCreateViewHolder(ViewGroup viewGroup, int i) {
         return new ViewHolder((TextView) LayoutInflater.from(viewGroup.getContext()).inflate(R.layout.mtrl_calendar_year, viewGroup, false));
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public void onBindViewHolder(ViewHolder viewHolder, int i) {
         int yearForPosition = getYearForPosition(i);
         viewHolder.textView.setText(String.format(Locale.getDefault(), TimeModel.NUMBER_FORMAT, Integer.valueOf(yearForPosition)));
@@ -71,8 +67,8 @@ public class YearGridAdapter extends RecyclerView.Adapter<ViewHolder> {
     }
 
     private View.OnClickListener createYearClickListener(final int i) {
-        return new View.OnClickListener() { // from class: com.google.android.material.datepicker.YearGridAdapter.1
-            @Override // android.view.View.OnClickListener
+        return new View.OnClickListener() {
+            @Override
             public void onClick(View view) {
                 YearGridAdapter.this.materialCalendar.setCurrentMonth(YearGridAdapter.this.materialCalendar.getCalendarConstraints().clamp(Month.create(i, YearGridAdapter.this.materialCalendar.getCurrentMonth().month)));
                 YearGridAdapter.this.materialCalendar.setSelector(MaterialCalendar.CalendarSelector.DAY);
@@ -81,13 +77,12 @@ public class YearGridAdapter extends RecyclerView.Adapter<ViewHolder> {
         };
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public int getItemCount() {
         return this.materialCalendar.getCalendarConstraints().getYearSpan();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getPositionForYear(int i) {
+    int getPositionForYear(int i) {
         return i - this.materialCalendar.getCalendarConstraints().getStart().year;
     }
 

@@ -3,8 +3,6 @@ package com.google.android.gms.internal.measurement;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public enum zzabf {
     TIME_HOUR_OF_DAY_PADDED('H'),
     TIME_HOUR_OF_DAY('k'),
@@ -37,7 +35,7 @@ public enum zzabf {
     DATETIME_MONTH_DAY_YEAR('D'),
     DATETIME_YEAR_MONTH_DAY('F'),
     DATETIME_FULL('c');
-    
+
     private static final Map zzF;
     private final char zzG;
 

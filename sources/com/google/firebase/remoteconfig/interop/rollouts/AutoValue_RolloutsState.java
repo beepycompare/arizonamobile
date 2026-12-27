@@ -1,20 +1,17 @@
 package com.google.firebase.remoteconfig.interop.rollouts;
 
 import java.util.Set;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes5.dex */
-public final class AutoValue_RolloutsState extends RolloutsState {
+final class AutoValue_RolloutsState extends RolloutsState {
     private final Set<RolloutAssignment> rolloutAssignments;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public AutoValue_RolloutsState(Set<RolloutAssignment> set) {
+    AutoValue_RolloutsState(Set<RolloutAssignment> set) {
         if (set == null) {
             throw new NullPointerException("Null rolloutAssignments");
         }
         this.rolloutAssignments = set;
     }
 
-    @Override // com.google.firebase.remoteconfig.interop.rollouts.RolloutsState
+    @Override
     public Set<RolloutAssignment> getRolloutAssignments() {
         return this.rolloutAssignments;
     }

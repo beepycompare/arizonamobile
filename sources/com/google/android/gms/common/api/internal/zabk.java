@@ -29,10 +29,8 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Queue;
 import java.util.Set;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class zabk implements GoogleApiClient.ConnectionCallbacks, GoogleApiClient.OnConnectionFailedListener, zat {
-    final /* synthetic */ GoogleApiManager zaa;
+    final GoogleApiManager zaa;
     private final Queue zab;
     private final Api.Client zac;
     private final ApiKey zad;
@@ -67,8 +65,6 @@ public final class zabk implements GoogleApiClient.ConnectionCallbacks, GoogleAp
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: zaC */
     public final void zat() {
         zah();
         zaN(ConnectionResult.RESULT_SUCCESS);
@@ -99,8 +95,6 @@ public final class zabk implements GoogleApiClient.ConnectionCallbacks, GoogleAp
         zaL();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: zaD */
     public final void zau(int i) {
         zah();
         this.zaj = true;
@@ -240,8 +234,6 @@ public final class zabk implements GoogleApiClient.ConnectionCallbacks, GoogleAp
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: zaJ */
     public final void zav(Status status) {
         Preconditions.checkHandlerThread(this.zaa.zaF());
         zaI(status, null, false);
@@ -309,7 +301,7 @@ public final class zabk implements GoogleApiClient.ConnectionCallbacks, GoogleAp
         return null;
     }
 
-    @Override // com.google.android.gms.common.api.internal.ConnectionCallbacks
+    @Override
     public final void onConnected(Bundle bundle) {
         GoogleApiManager googleApiManager = this.zaa;
         if (Looper.myLooper() == googleApiManager.zaF().getLooper()) {
@@ -319,12 +311,12 @@ public final class zabk implements GoogleApiClient.ConnectionCallbacks, GoogleAp
         googleApiManager.zaF().post(new zabg(this));
     }
 
-    @Override // com.google.android.gms.common.api.internal.OnConnectionFailedListener
+    @Override
     public final void onConnectionFailed(ConnectionResult connectionResult) {
         zac(connectionResult, null);
     }
 
-    @Override // com.google.android.gms.common.api.internal.ConnectionCallbacks
+    @Override
     public final void onConnectionSuspended(int i) {
         GoogleApiManager googleApiManager = this.zaa;
         if (Looper.myLooper() == googleApiManager.zaF().getLooper()) {
@@ -334,17 +326,15 @@ public final class zabk implements GoogleApiClient.ConnectionCallbacks, GoogleAp
         googleApiManager.zaF().post(new zabh(this, i));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ ApiKey zaA() {
+    final ApiKey zaA() {
         return this.zad;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ boolean zaB() {
+    final boolean zaB() {
         return this.zaj;
     }
 
-    @Override // com.google.android.gms.common.api.internal.zat
+    @Override
     public final void zaa(ConnectionResult connectionResult, Api api, boolean z) {
         throw null;
     }
@@ -542,8 +532,7 @@ public final class zabk implements GoogleApiClient.ConnectionCallbacks, GoogleAp
         this.zaf.add(zalVar);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final boolean zao() {
+    final boolean zao() {
         return this.zac.isConnected();
     }
 
@@ -555,23 +544,19 @@ public final class zabk implements GoogleApiClient.ConnectionCallbacks, GoogleAp
         return this.zah;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final int zar() {
+    final int zar() {
         return this.zam;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zas() {
+    final void zas() {
         this.zam++;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ boolean zaw(boolean z) {
+    final boolean zaw(boolean z) {
         return zaM(false);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zax(zabl zablVar) {
+    final void zax(zabl zablVar) {
         if (this.zak.contains(zablVar) && !this.zaj) {
             if (!this.zac.isConnected()) {
                 zam();
@@ -581,8 +566,7 @@ public final class zabk implements GoogleApiClient.ConnectionCallbacks, GoogleAp
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zay(zabl zablVar) {
+    final void zay(zabl zablVar) {
         Feature[] zaa;
         if (this.zak.remove(zablVar)) {
             GoogleApiManager googleApiManager = this.zaa;
@@ -605,8 +589,7 @@ public final class zabk implements GoogleApiClient.ConnectionCallbacks, GoogleAp
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ Api.Client zaz() {
+    final Api.Client zaz() {
         return this.zac;
     }
 }

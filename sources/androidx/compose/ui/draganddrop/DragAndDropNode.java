@@ -8,7 +8,6 @@ import androidx.compose.ui.internal.InlineClassHelperKt;
 import androidx.compose.ui.layout.LayoutCoordinates;
 import androidx.compose.ui.node.DelegatableNodeKt;
 import androidx.compose.ui.node.TraversableNode;
-import androidx.compose.ui.node.TraversableNodeKt;
 import androidx.compose.ui.unit.IntSize;
 import androidx.compose.ui.unit.IntSizeKt;
 import androidx.constraintlayout.core.motion.utils.TypedValues;
@@ -19,11 +18,8 @@ import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.DefaultConstructorMarker;
-import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.Ref;
-/* compiled from: DragAndDropNode.kt */
 @Metadata(d1 = {"\u0000|\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u000e\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u000e\b\u0001\u0018\u0000 E2\u00020\u00012\u00020\u00022\u00020\u00032\u00020\u00042\u00020\u00052\u00020\u0006:\u0001EBD\u0012!\b\u0002\u0010\u0007\u001a\u001b\u0012\u0004\u0012\u00020\t\u0012\u0004\u0012\u00020\n\u0012\u0004\u0012\u00020\u000b\u0018\u00010\b¢\u0006\u0002\b\f\u0012\u0018\b\u0002\u0010\r\u001a\u0012\u0012\u0004\u0012\u00020\u000f\u0012\u0006\u0012\u0004\u0018\u00010\u0006\u0018\u00010\u000e¢\u0006\u0004\b\u0010\u0010\u0011J\b\u0010&\u001a\u00020\u000bH\u0016J\u0017\u0010'\u001a\u00020\u000b2\u0006\u0010\u001f\u001a\u00020 H\u0016¢\u0006\u0004\b(\u0010$J\u0017\u0010*\u001a\u00020\u000b2\u0006\u0010+\u001a\u00020\nH\u0016¢\u0006\u0004\b,\u0010$J'\u0010-\u001a\u00020\u000b*\u00020\t2\u0006\u0010+\u001a\u00020\n2\f\u0010.\u001a\b\u0012\u0004\u0012\u00020\u001d0/¢\u0006\u0004\b0\u00101J8\u00102\u001a\u00020\u000b2\u0006\u00103\u001a\u0002042\u0006\u00105\u001a\u0002062\u0017\u00107\u001a\u0013\u0012\u0004\u0012\u000208\u0012\u0004\u0012\u00020\u000b0\u000e¢\u0006\u0002\b\fH\u0017¢\u0006\u0004\b9\u0010:J\u0010\u0010;\u001a\u00020\u001d2\u0006\u0010<\u001a\u00020\u000fH\u0016J\u0010\u0010=\u001a\u00020\u000b2\u0006\u0010>\u001a\u00020\u000fH\u0016J\u0010\u0010?\u001a\u00020\u000b2\u0006\u0010>\u001a\u00020\u000fH\u0016J\u0010\u0010@\u001a\u00020\u000b2\u0006\u0010>\u001a\u00020\u000fH\u0016J\u0010\u0010A\u001a\u00020\u000b2\u0006\u0010>\u001a\u00020\u000fH\u0016J\u0010\u0010B\u001a\u00020\u000b2\u0006\u0010>\u001a\u00020\u000fH\u0016J\u0010\u0010C\u001a\u00020\u001d2\u0006\u0010>\u001a\u00020\u000fH\u0016J\u0010\u0010D\u001a\u00020\u000b2\u0006\u0010>\u001a\u00020\u000fH\u0016R'\u0010\u0007\u001a\u001b\u0012\u0004\u0012\u00020\t\u0012\u0004\u0012\u00020\n\u0012\u0004\u0012\u00020\u000b\u0018\u00010\b¢\u0006\u0002\b\fX\u0082\u000e¢\u0006\u0002\n\u0000R\u001e\u0010\r\u001a\u0012\u0012\u0004\u0012\u00020\u000f\u0012\u0006\u0012\u0004\u0018\u00010\u0006\u0018\u00010\u000eX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0012\u001a\u00020\u0013X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0014\u0010\u0015R\u0014\u0010\u0016\u001a\u00020\u00178BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b\u0018\u0010\u0019R\u0010\u0010\u001a\u001a\u0004\u0018\u00010\u0000X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u001b\u001a\u0004\u0018\u00010\u0006X\u0082\u000e¢\u0006\u0002\n\u0000R\u0011\u0010\u001c\u001a\u00020\u001d8G¢\u0006\u0006\u001a\u0004\b\u001c\u0010\u001eR\u001c\u0010\u001f\u001a\u00020 X\u0080\u000e¢\u0006\u0010\n\u0002\u0010%\u001a\u0004\b!\u0010\"\"\u0004\b#\u0010$R\u0014\u0010)\u001a\u00020\u001d8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b)\u0010\u001e¨\u0006F"}, d2 = {"Landroidx/compose/ui/draganddrop/DragAndDropNode;", "Landroidx/compose/ui/Modifier$Node;", "Landroidx/compose/ui/node/TraversableNode;", "Landroidx/compose/ui/draganddrop/DragAndDropModifierNode;", "Landroidx/compose/ui/draganddrop/DragAndDropSourceModifierNode;", "Landroidx/compose/ui/draganddrop/DragAndDropTargetModifierNode;", "Landroidx/compose/ui/draganddrop/DragAndDropTarget;", "onStartTransfer", "Lkotlin/Function2;", "Landroidx/compose/ui/draganddrop/DragAndDropStartTransferScope;", "Landroidx/compose/ui/geometry/Offset;", "", "Lkotlin/ExtensionFunctionType;", "onDropTargetValidate", "Lkotlin/Function1;", "Landroidx/compose/ui/draganddrop/DragAndDropEvent;", "<init>", "(Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function1;)V", "traverseKey", "", "getTraverseKey", "()Ljava/lang/Object;", "dragAndDropManager", "Landroidx/compose/ui/draganddrop/DragAndDropManager;", "getDragAndDropManager", "()Landroidx/compose/ui/draganddrop/DragAndDropManager;", "lastChildDragAndDropModifierNode", "thisDragAndDropTarget", "hasEligibleDropTarget", "", "()Z", "size", "Landroidx/compose/ui/unit/IntSize;", "getSize-YbymL2g$ui", "()J", "setSize-ozmzZPI$ui", "(J)V", "J", "onDetach", "onRemeasured", "onRemeasured-ozmzZPI", "isRequestDragAndDropTransferRequired", "requestDragAndDropTransfer", TypedValues.CycleType.S_WAVE_OFFSET, "requestDragAndDropTransfer-k-4lQ0M", "startDragAndDropTransfer", "isTransferStarted", "Lkotlin/Function0;", "startDragAndDropTransfer-d-4ec7I", "(Landroidx/compose/ui/draganddrop/DragAndDropStartTransferScope;JLkotlin/jvm/functions/Function0;)V", "drag", "transferData", "Landroidx/compose/ui/draganddrop/DragAndDropTransferData;", "decorationSize", "Landroidx/compose/ui/geometry/Size;", "drawDragDecoration", "Landroidx/compose/ui/graphics/drawscope/DrawScope;", "drag-12SF9DM", "(Landroidx/compose/ui/draganddrop/DragAndDropTransferData;JLkotlin/jvm/functions/Function1;)V", "acceptDragAndDropTransfer", "startEvent", "onStarted", "event", "onEntered", "onMoved", "onChanged", "onExited", "onDrop", "onEnded", "Companion", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class DragAndDropNode extends Modifier.Node implements TraversableNode, DragAndDropModifierNode, DragAndDropSourceModifierNode, DragAndDropTargetModifierNode, DragAndDropTarget {
     private DragAndDropNode lastChildDragAndDropModifierNode;
     private final Function1<DragAndDropEvent, DragAndDropTarget> onDropTargetValidate;
@@ -38,7 +34,6 @@ public final class DragAndDropNode extends Modifier.Node implements TraversableN
         this(null, null, 3, null);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public DragAndDropNode(Function2<? super DragAndDropStartTransferScope, ? super Offset, Unit> function2, Function1<? super DragAndDropEvent, ? extends DragAndDropTarget> function1) {
         this.onStartTransfer = function2;
         this.onDropTargetValidate = function1;
@@ -46,21 +41,17 @@ public final class DragAndDropNode extends Modifier.Node implements TraversableN
         this.size = IntSize.Companion.m8336getZeroYbymL2g();
     }
 
-    public /* synthetic */ DragAndDropNode(Function2 function2, Function1 function1, int i, DefaultConstructorMarker defaultConstructorMarker) {
+    public DragAndDropNode(Function2 function2, Function1 function1, int i, DefaultConstructorMarker defaultConstructorMarker) {
         this((i & 1) != 0 ? null : function2, (i & 2) != 0 ? null : function1);
     }
 
-    /* compiled from: DragAndDropNode.kt */
     @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0004\b\u0082\u0003\u0018\u00002\u00020\u0001:\u0001\u0004B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003¨\u0006\u0005"}, d2 = {"Landroidx/compose/ui/draganddrop/DragAndDropNode$Companion;", "", "<init>", "()V", "DragAndDropTraversableKey", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     private static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
-        /* compiled from: DragAndDropNode.kt */
         @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\bÂ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003¨\u0006\u0004"}, d2 = {"Landroidx/compose/ui/draganddrop/DragAndDropNode$Companion$DragAndDropTraversableKey;", "", "<init>", "()V", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-        /* loaded from: classes.dex */
         private static final class DragAndDropTraversableKey {
             public static final DragAndDropTraversableKey INSTANCE = new DragAndDropTraversableKey();
 
@@ -72,12 +63,11 @@ public final class DragAndDropNode extends Modifier.Node implements TraversableN
         }
     }
 
-    @Override // androidx.compose.ui.node.TraversableNode
+    @Override
     public Object getTraverseKey() {
         return this.traverseKey;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final DragAndDropManager getDragAndDropManager() {
         return DelegatableNodeKt.requireOwner(this).getDragAndDropManager();
     }
@@ -86,35 +76,31 @@ public final class DragAndDropNode extends Modifier.Node implements TraversableN
         return (this.lastChildDragAndDropModifierNode == null && this.thisDragAndDropTarget == null) ? false : true;
     }
 
-    /* renamed from: getSize-YbymL2g$ui  reason: not valid java name */
     public final long m4855getSizeYbymL2g$ui() {
         return this.size;
     }
 
-    /* renamed from: setSize-ozmzZPI$ui  reason: not valid java name */
     public final void m4857setSizeozmzZPI$ui(long j) {
         this.size = j;
     }
 
-    @Override // androidx.compose.ui.Modifier.Node
+    @Override
     public void onDetach() {
         this.thisDragAndDropTarget = null;
         this.lastChildDragAndDropModifierNode = null;
     }
 
-    @Override // androidx.compose.ui.node.LayoutAwareModifierNode, androidx.compose.ui.node.MeasuredSizeAwareModifierNode
-    /* renamed from: onRemeasured-ozmzZPI */
+    @Override
     public void mo423onRemeasuredozmzZPI(long j) {
         this.size = j;
     }
 
-    @Override // androidx.compose.ui.draganddrop.DragAndDropSourceModifierNode
+    @Override
     public boolean isRequestDragAndDropTransferRequired() {
         return getDragAndDropManager().isRequestDragAndDropTransferRequired();
     }
 
-    @Override // androidx.compose.ui.draganddrop.DragAndDropSourceModifierNode
-    /* renamed from: requestDragAndDropTransfer-k-4lQ0M  reason: not valid java name */
+    @Override
     public void mo4856requestDragAndDropTransferk4lQ0M(long j) {
         if (!(this.onStartTransfer != null)) {
             InlineClassHelperKt.throwIllegalStateException("Check failed.");
@@ -122,17 +108,14 @@ public final class DragAndDropNode extends Modifier.Node implements TraversableN
         getDragAndDropManager().mo4852requestDragAndDropTransferUv8p0NA(this, j);
     }
 
-    /* renamed from: startDragAndDropTransfer-d-4ec7I  reason: not valid java name */
     public final void m4858startDragAndDropTransferd4ec7I(final DragAndDropStartTransferScope dragAndDropStartTransferScope, final long j, final Function0<Boolean> function0) {
         final LayoutCoordinates coordinates = DelegatableNodeKt.requireLayoutNode(this).getCoordinates();
-        DragAndDropNodeKt.traverseSelfAndDescendants(this, new Function1<DragAndDropNode, TraversableNode.Companion.TraverseDescendantsAction>() { // from class: androidx.compose.ui.draganddrop.DragAndDropNode$startDragAndDropTransfer$1
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        DragAndDropNodeKt.traverseSelfAndDescendants(this, new Function1<DragAndDropNode, TraversableNode.Companion.TraverseDescendantsAction>() {
             {
                 super(1);
             }
 
-            @Override // kotlin.jvm.functions.Function1
+            @Override
             public final TraversableNode.Companion.TraverseDescendantsAction invoke(DragAndDropNode dragAndDropNode) {
                 Function2 function2;
                 if (dragAndDropNode.isAttached()) {
@@ -159,28 +142,23 @@ public final class DragAndDropNode extends Modifier.Node implements TraversableN
         });
     }
 
-    @Override // androidx.compose.ui.draganddrop.DragAndDropModifierNode
+    @Override
     @Deprecated(message = "Use DragAndDropSourceModifierNode.requestDragAndDropTransfer instead")
-    /* renamed from: drag-12SF9DM */
     public void mo4854drag12SF9DM(final DragAndDropTransferData dragAndDropTransferData, final long j, final Function1<? super DrawScope, Unit> function1) {
         if (!(this.onStartTransfer == null)) {
             InlineClassHelperKt.throwIllegalStateException("Check failed.");
         }
-        this.onStartTransfer = new Function2<DragAndDropStartTransferScope, Offset, Unit>() { // from class: androidx.compose.ui.draganddrop.DragAndDropNode$drag$1
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-            /* JADX WARN: Multi-variable type inference failed */
+        this.onStartTransfer = new Function2<DragAndDropStartTransferScope, Offset, Unit>() {
             {
                 super(2);
             }
 
-            @Override // kotlin.jvm.functions.Function2
-            public /* bridge */ /* synthetic */ Unit invoke(DragAndDropStartTransferScope dragAndDropStartTransferScope, Offset offset) {
+            @Override
+            public Unit invoke(DragAndDropStartTransferScope dragAndDropStartTransferScope, Offset offset) {
                 m4859invokeUv8p0NA(dragAndDropStartTransferScope, offset.m5113unboximpl());
                 return Unit.INSTANCE;
             }
 
-            /* renamed from: invoke-Uv8p0NA  reason: not valid java name */
             public final void m4859invokeUv8p0NA(DragAndDropStartTransferScope dragAndDropStartTransferScope, long j2) {
                 dragAndDropStartTransferScope.mo4853startDragAndDropTransfer12SF9DM(DragAndDropTransferData.this, j, function1);
             }
@@ -189,17 +167,15 @@ public final class DragAndDropNode extends Modifier.Node implements TraversableN
         this.onStartTransfer = null;
     }
 
-    @Override // androidx.compose.ui.draganddrop.DragAndDropModifierNode
+    @Override
     public boolean acceptDragAndDropTransfer(final DragAndDropEvent dragAndDropEvent) {
         final Ref.BooleanRef booleanRef = new Ref.BooleanRef();
-        DragAndDropNodeKt.traverseSelfAndDescendants(this, new Function1<DragAndDropNode, TraversableNode.Companion.TraverseDescendantsAction>() { // from class: androidx.compose.ui.draganddrop.DragAndDropNode$acceptDragAndDropTransfer$1
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        DragAndDropNodeKt.traverseSelfAndDescendants(this, new Function1<DragAndDropNode, TraversableNode.Companion.TraverseDescendantsAction>() {
             {
                 super(1);
             }
 
-            @Override // kotlin.jvm.functions.Function1
+            @Override
             public final TraversableNode.Companion.TraverseDescendantsAction invoke(DragAndDropNode dragAndDropNode) {
                 DragAndDropTarget dragAndDropTarget;
                 Function1 function1;
@@ -232,7 +208,7 @@ public final class DragAndDropNode extends Modifier.Node implements TraversableN
         return booleanRef.element;
     }
 
-    @Override // androidx.compose.ui.draganddrop.DragAndDropTarget
+    @Override
     public void onStarted(DragAndDropEvent dragAndDropEvent) {
         DragAndDropTarget dragAndDropTarget = this.thisDragAndDropTarget;
         if (dragAndDropTarget == null) {
@@ -246,7 +222,7 @@ public final class DragAndDropNode extends Modifier.Node implements TraversableN
         dragAndDropTarget.onStarted(dragAndDropEvent);
     }
 
-    @Override // androidx.compose.ui.draganddrop.DragAndDropTarget
+    @Override
     public void onEntered(DragAndDropEvent dragAndDropEvent) {
         DragAndDropTarget dragAndDropTarget = this.thisDragAndDropTarget;
         if (dragAndDropTarget == null) {
@@ -260,92 +236,89 @@ public final class DragAndDropNode extends Modifier.Node implements TraversableN
         dragAndDropTarget.onEntered(dragAndDropEvent);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:25:0x005f  */
-    /* JADX WARN: Removed duplicated region for block: B:29:0x006d  */
-    @Override // androidx.compose.ui.draganddrop.DragAndDropTarget
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public void onMoved(final DragAndDropEvent dragAndDropEvent) {
-        TraversableNode traversableNode;
-        DragAndDropNode dragAndDropNode;
-        boolean m4861containsUv8p0NA;
-        DragAndDropNode dragAndDropNode2 = this.lastChildDragAndDropModifierNode;
-        if (dragAndDropNode2 != null) {
-            m4861containsUv8p0NA = DragAndDropNodeKt.m4861containsUv8p0NA(dragAndDropNode2, DragAndDrop_androidKt.getPositionInRoot(dragAndDropEvent));
-            if (m4861containsUv8p0NA) {
-                dragAndDropNode = dragAndDropNode2;
-                if (dragAndDropNode == null && dragAndDropNode2 == null) {
-                    DragAndDropNodeKt.dispatchEntered(dragAndDropNode, dragAndDropEvent);
-                    DragAndDropTarget dragAndDropTarget = this.thisDragAndDropTarget;
-                    if (dragAndDropTarget != null) {
-                        dragAndDropTarget.onExited(dragAndDropEvent);
-                    }
-                } else if (dragAndDropNode != null && dragAndDropNode2 != null) {
-                    DragAndDropTarget dragAndDropTarget2 = this.thisDragAndDropTarget;
-                    if (dragAndDropTarget2 != null) {
-                        DragAndDropNodeKt.dispatchEntered(dragAndDropTarget2, dragAndDropEvent);
-                    }
-                    dragAndDropNode2.onExited(dragAndDropEvent);
-                } else if (Intrinsics.areEqual(dragAndDropNode, dragAndDropNode2)) {
-                    if (dragAndDropNode != null) {
-                        DragAndDropNodeKt.dispatchEntered(dragAndDropNode, dragAndDropEvent);
-                    }
-                    if (dragAndDropNode2 != null) {
-                        dragAndDropNode2.onExited(dragAndDropEvent);
-                    }
-                } else if (dragAndDropNode != null) {
-                    dragAndDropNode.onMoved(dragAndDropEvent);
-                } else {
-                    DragAndDropTarget dragAndDropTarget3 = this.thisDragAndDropTarget;
-                    if (dragAndDropTarget3 != null) {
-                        dragAndDropTarget3.onMoved(dragAndDropEvent);
-                    }
-                }
-                this.lastChildDragAndDropModifierNode = dragAndDropNode;
-            }
-        }
-        DragAndDropNode dragAndDropNode3 = this;
-        if (dragAndDropNode3.getNode().isAttached()) {
-            final Ref.ObjectRef objectRef = new Ref.ObjectRef();
-            TraversableNodeKt.traverseDescendants(dragAndDropNode3, new Function1<DragAndDropNode, TraversableNode.Companion.TraverseDescendantsAction>() { // from class: androidx.compose.ui.draganddrop.DragAndDropNode$onMoved$$inlined$firstDescendantOrNull$1
-                /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-                {
-                    super(1);
-                }
-
-                /* JADX WARN: Multi-variable type inference failed */
-                @Override // kotlin.jvm.functions.Function1
-                public final TraversableNode.Companion.TraverseDescendantsAction invoke(DragAndDropNode dragAndDropNode4) {
-                    DragAndDropManager dragAndDropManager;
-                    boolean m4861containsUv8p0NA2;
-                    DragAndDropNode dragAndDropNode5 = dragAndDropNode4;
-                    dragAndDropManager = this.getDragAndDropManager();
-                    if (dragAndDropManager.isInterestedTarget(dragAndDropNode5)) {
-                        m4861containsUv8p0NA2 = DragAndDropNodeKt.m4861containsUv8p0NA(dragAndDropNode5, DragAndDrop_androidKt.getPositionInRoot(dragAndDropEvent));
-                        if (m4861containsUv8p0NA2) {
-                            Ref.ObjectRef.this.element = dragAndDropNode4;
-                            return TraversableNode.Companion.TraverseDescendantsAction.CancelTraversal;
-                        }
-                    }
-                    return TraversableNode.Companion.TraverseDescendantsAction.ContinueTraversal;
-                }
-            });
-            traversableNode = (TraversableNode) objectRef.element;
-        } else {
-            traversableNode = null;
-        }
-        dragAndDropNode = (DragAndDropNode) traversableNode;
-        if (dragAndDropNode == null) {
-        }
-        if (dragAndDropNode != null) {
-        }
-        if (Intrinsics.areEqual(dragAndDropNode, dragAndDropNode2)) {
-        }
-        this.lastChildDragAndDropModifierNode = dragAndDropNode;
+    public void onMoved(final androidx.compose.ui.draganddrop.DragAndDropEvent r5) {
+        /*
+            r4 = this;
+            androidx.compose.ui.draganddrop.DragAndDropNode r0 = r4.lastChildDragAndDropModifierNode
+            if (r0 == 0) goto L11
+            long r1 = androidx.compose.ui.draganddrop.DragAndDrop_androidKt.getPositionInRoot(r5)
+            boolean r1 = androidx.compose.ui.draganddrop.DragAndDropNodeKt.m4860access$containsUv8p0NA(r0, r1)
+            r2 = 1
+            if (r1 != r2) goto L11
+            r1 = r0
+            goto L38
+        L11:
+            r1 = r4
+            androidx.compose.ui.node.TraversableNode r1 = (androidx.compose.ui.node.TraversableNode) r1
+            r2 = r1
+            androidx.compose.ui.node.DelegatableNode r2 = (androidx.compose.ui.node.DelegatableNode) r2
+            androidx.compose.ui.Modifier$Node r2 = r2.getNode()
+            boolean r2 = r2.isAttached()
+            if (r2 != 0) goto L23
+            r1 = 0
+            goto L36
+        L23:
+            kotlin.jvm.internal.Ref$ObjectRef r2 = new kotlin.jvm.internal.Ref$ObjectRef
+            r2.<init>()
+            androidx.compose.ui.draganddrop.DragAndDropNode$onMoved$$inlined$firstDescendantOrNull$1 r3 = new androidx.compose.ui.draganddrop.DragAndDropNode$onMoved$$inlined$firstDescendantOrNull$1
+            r3.<init>()
+            kotlin.jvm.functions.Function1 r3 = (kotlin.jvm.functions.Function1) r3
+            androidx.compose.ui.node.TraversableNodeKt.traverseDescendants(r1, r3)
+            T r1 = r2.element
+            androidx.compose.ui.node.TraversableNode r1 = (androidx.compose.ui.node.TraversableNode) r1
+        L36:
+            androidx.compose.ui.draganddrop.DragAndDropNode r1 = (androidx.compose.ui.draganddrop.DragAndDropNode) r1
+        L38:
+            if (r1 == 0) goto L4a
+            if (r0 != 0) goto L4a
+            r0 = r1
+            androidx.compose.ui.draganddrop.DragAndDropTarget r0 = (androidx.compose.ui.draganddrop.DragAndDropTarget) r0
+            androidx.compose.ui.draganddrop.DragAndDropNodeKt.access$dispatchEntered(r0, r5)
+            androidx.compose.ui.draganddrop.DragAndDropTarget r0 = r4.thisDragAndDropTarget
+            if (r0 == 0) goto L7a
+            r0.onExited(r5)
+            goto L7a
+        L4a:
+            if (r1 != 0) goto L59
+            if (r0 == 0) goto L59
+            androidx.compose.ui.draganddrop.DragAndDropTarget r2 = r4.thisDragAndDropTarget
+            if (r2 == 0) goto L55
+            androidx.compose.ui.draganddrop.DragAndDropNodeKt.access$dispatchEntered(r2, r5)
+        L55:
+            r0.onExited(r5)
+            goto L7a
+        L59:
+            boolean r2 = kotlin.jvm.internal.Intrinsics.areEqual(r1, r0)
+            if (r2 != 0) goto L6d
+            if (r1 == 0) goto L67
+            r2 = r1
+            androidx.compose.ui.draganddrop.DragAndDropTarget r2 = (androidx.compose.ui.draganddrop.DragAndDropTarget) r2
+            androidx.compose.ui.draganddrop.DragAndDropNodeKt.access$dispatchEntered(r2, r5)
+        L67:
+            if (r0 == 0) goto L7a
+            r0.onExited(r5)
+            goto L7a
+        L6d:
+            if (r1 == 0) goto L73
+            r1.onMoved(r5)
+            goto L7a
+        L73:
+            androidx.compose.ui.draganddrop.DragAndDropTarget r0 = r4.thisDragAndDropTarget
+            if (r0 == 0) goto L7a
+            r0.onMoved(r5)
+        L7a:
+            r4.lastChildDragAndDropModifierNode = r1
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.ui.draganddrop.DragAndDropNode.onMoved(androidx.compose.ui.draganddrop.DragAndDropEvent):void");
     }
 
-    @Override // androidx.compose.ui.draganddrop.DragAndDropTarget
+    @Override
     public void onChanged(DragAndDropEvent dragAndDropEvent) {
         DragAndDropTarget dragAndDropTarget = this.thisDragAndDropTarget;
         if (dragAndDropTarget == null) {
@@ -359,7 +332,7 @@ public final class DragAndDropNode extends Modifier.Node implements TraversableN
         dragAndDropTarget.onChanged(dragAndDropEvent);
     }
 
-    @Override // androidx.compose.ui.draganddrop.DragAndDropTarget
+    @Override
     public void onExited(DragAndDropEvent dragAndDropEvent) {
         DragAndDropTarget dragAndDropTarget = this.thisDragAndDropTarget;
         if (dragAndDropTarget != null) {
@@ -372,7 +345,7 @@ public final class DragAndDropNode extends Modifier.Node implements TraversableN
         this.lastChildDragAndDropModifierNode = null;
     }
 
-    @Override // androidx.compose.ui.draganddrop.DragAndDropTarget
+    @Override
     public boolean onDrop(DragAndDropEvent dragAndDropEvent) {
         DragAndDropNode dragAndDropNode = this.lastChildDragAndDropModifierNode;
         if (dragAndDropNode == null) {
@@ -385,15 +358,14 @@ public final class DragAndDropNode extends Modifier.Node implements TraversableN
         return dragAndDropNode.onDrop(dragAndDropEvent);
     }
 
-    @Override // androidx.compose.ui.draganddrop.DragAndDropTarget
+    @Override
     public void onEnded(final DragAndDropEvent dragAndDropEvent) {
-        DragAndDropNodeKt.traverseSelfAndDescendants(this, new Function1<DragAndDropNode, TraversableNode.Companion.TraverseDescendantsAction>() { // from class: androidx.compose.ui.draganddrop.DragAndDropNode$onEnded$1
-            /* JADX INFO: Access modifiers changed from: package-private */
+        DragAndDropNodeKt.traverseSelfAndDescendants(this, new Function1<DragAndDropNode, TraversableNode.Companion.TraverseDescendantsAction>() {
             {
                 super(1);
             }
 
-            @Override // kotlin.jvm.functions.Function1
+            @Override
             public final TraversableNode.Companion.TraverseDescendantsAction invoke(DragAndDropNode dragAndDropNode) {
                 DragAndDropTarget dragAndDropTarget;
                 if (dragAndDropNode.getNode().isAttached()) {

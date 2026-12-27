@@ -14,7 +14,6 @@ import android.view.WindowManager;
 import android.widget.TextView;
 import androidx.appcompat.R;
 import io.appmetrica.analytics.coreutils.internal.system.ConstantDeviceInfo;
-/* loaded from: classes.dex */
 class TooltipPopup {
     private static final String TAG = "TooltipPopup";
     private final View mContentView;
@@ -25,8 +24,7 @@ class TooltipPopup {
     private final int[] mTmpAppPos;
     private final Rect mTmpDisplayFrame;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public TooltipPopup(Context context) {
+    TooltipPopup(Context context) {
         WindowManager.LayoutParams layoutParams = new WindowManager.LayoutParams();
         this.mLayoutParams = layoutParams;
         this.mTmpDisplayFrame = new Rect();
@@ -46,8 +44,7 @@ class TooltipPopup {
         layoutParams.flags = 24;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void show(View view, int i, int i2, boolean z, CharSequence charSequence) {
+    void show(View view, int i, int i2, boolean z, CharSequence charSequence) {
         if (isShowing()) {
             hide();
         }
@@ -56,8 +53,7 @@ class TooltipPopup {
         ((WindowManager) this.mContext.getSystemService("window")).addView(this.mContentView, this.mLayoutParams);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void hide() {
+    void hide() {
         if (isShowing()) {
             ((WindowManager) this.mContext.getSystemService("window")).removeView(this.mContentView);
         }

@@ -11,19 +11,18 @@ import android.util.Property;
 import android.view.View;
 import android.view.ViewGroup;
 import androidx.transition.Transition;
-/* loaded from: classes3.dex */
 public class ChangeClipBounds extends Transition {
     private static final String PROPNAME_BOUNDS = "android:clipBounds:bounds";
     private static final String PROPNAME_CLIP = "android:clipBounds:clip";
     private static final String[] sTransitionProperties = {PROPNAME_CLIP};
     static final Rect NULL_SENTINEL = new Rect();
 
-    @Override // androidx.transition.Transition
+    @Override
     public boolean isSeekingSupported() {
         return true;
     }
 
-    @Override // androidx.transition.Transition
+    @Override
     public String[] getTransitionProperties() {
         return sTransitionProperties;
     }
@@ -51,17 +50,17 @@ public class ChangeClipBounds extends Transition {
         }
     }
 
-    @Override // androidx.transition.Transition
+    @Override
     public void captureStartValues(TransitionValues transitionValues) {
         captureValues(transitionValues, true);
     }
 
-    @Override // androidx.transition.Transition
+    @Override
     public void captureEndValues(TransitionValues transitionValues) {
         captureValues(transitionValues, false);
     }
 
-    @Override // androidx.transition.Transition
+    @Override
     public Animator createAnimator(ViewGroup viewGroup, TransitionValues transitionValues, TransitionValues transitionValues2) {
         if (transitionValues == null || transitionValues2 == null || !transitionValues.values.containsKey(PROPNAME_CLIP) || !transitionValues2.values.containsKey(PROPNAME_CLIP)) {
             return null;
@@ -84,21 +83,20 @@ public class ChangeClipBounds extends Transition {
         return ofObject;
     }
 
-    /* loaded from: classes3.dex */
     private static class Listener extends AnimatorListenerAdapter implements Transition.TransitionListener {
         private final Rect mEnd;
         private final Rect mStart;
         private final View mView;
 
-        @Override // androidx.transition.Transition.TransitionListener
+        @Override
         public void onTransitionCancel(Transition transition) {
         }
 
-        @Override // androidx.transition.Transition.TransitionListener
+        @Override
         public void onTransitionEnd(Transition transition) {
         }
 
-        @Override // androidx.transition.Transition.TransitionListener
+        @Override
         public void onTransitionStart(Transition transition) {
         }
 
@@ -108,7 +106,7 @@ public class ChangeClipBounds extends Transition {
             this.mEnd = rect2;
         }
 
-        @Override // androidx.transition.Transition.TransitionListener
+        @Override
         public void onTransitionPause(Transition transition) {
             Rect clipBounds = this.mView.getClipBounds();
             if (clipBounds == null) {
@@ -118,18 +116,18 @@ public class ChangeClipBounds extends Transition {
             this.mView.setClipBounds(this.mEnd);
         }
 
-        @Override // androidx.transition.Transition.TransitionListener
+        @Override
         public void onTransitionResume(Transition transition) {
             this.mView.setClipBounds((Rect) this.mView.getTag(R.id.transition_clip));
             this.mView.setTag(R.id.transition_clip, null);
         }
 
-        @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        @Override
         public void onAnimationEnd(Animator animator) {
             onAnimationEnd(animator, false);
         }
 
-        @Override // android.animation.Animator.AnimatorListener
+        @Override
         public void onAnimationEnd(Animator animator, boolean z) {
             View view = this.mView;
             if (!z) {

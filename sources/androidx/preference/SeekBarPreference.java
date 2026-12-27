@@ -11,7 +11,6 @@ import android.view.View;
 import android.widget.SeekBar;
 import android.widget.TextView;
 import androidx.preference.Preference;
-/* loaded from: classes3.dex */
 public class SeekBarPreference extends Preference {
     private static final String TAG = "SeekBarPreference";
     boolean mAdjustable;
@@ -29,8 +28,8 @@ public class SeekBarPreference extends Preference {
 
     public SeekBarPreference(Context context, AttributeSet attributeSet, int i, int i2) {
         super(context, attributeSet, i, i2);
-        this.mSeekBarChangeListener = new SeekBar.OnSeekBarChangeListener() { // from class: androidx.preference.SeekBarPreference.1
-            @Override // android.widget.SeekBar.OnSeekBarChangeListener
+        this.mSeekBarChangeListener = new SeekBar.OnSeekBarChangeListener() {
+            @Override
             public void onProgressChanged(SeekBar seekBar, int i3, boolean z) {
                 if (z && (SeekBarPreference.this.mUpdatesContinuously || !SeekBarPreference.this.mTrackingTouch)) {
                     SeekBarPreference.this.syncValueInternal(seekBar);
@@ -40,12 +39,12 @@ public class SeekBarPreference extends Preference {
                 seekBarPreference.updateLabelValue(i3 + seekBarPreference.mMin);
             }
 
-            @Override // android.widget.SeekBar.OnSeekBarChangeListener
+            @Override
             public void onStartTrackingTouch(SeekBar seekBar) {
                 SeekBarPreference.this.mTrackingTouch = true;
             }
 
-            @Override // android.widget.SeekBar.OnSeekBarChangeListener
+            @Override
             public void onStopTrackingTouch(SeekBar seekBar) {
                 SeekBarPreference.this.mTrackingTouch = false;
                 if (seekBar.getProgress() + SeekBarPreference.this.mMin != SeekBarPreference.this.mSeekBarValue) {
@@ -53,8 +52,8 @@ public class SeekBarPreference extends Preference {
                 }
             }
         };
-        this.mSeekBarKeyListener = new View.OnKeyListener() { // from class: androidx.preference.SeekBarPreference.2
-            @Override // android.view.View.OnKeyListener
+        this.mSeekBarKeyListener = new View.OnKeyListener() {
+            @Override
             public boolean onKey(View view, int i3, KeyEvent keyEvent) {
                 if (keyEvent.getAction() != 0) {
                     return false;
@@ -91,7 +90,7 @@ public class SeekBarPreference extends Preference {
         this(context, null);
     }
 
-    @Override // androidx.preference.Preference
+    @Override
     public void onBindViewHolder(PreferenceViewHolder preferenceViewHolder) {
         super.onBindViewHolder(preferenceViewHolder);
         preferenceViewHolder.itemView.setOnKeyListener(this.mSeekBarKeyListener);
@@ -123,7 +122,7 @@ public class SeekBarPreference extends Preference {
         this.mSeekBar.setEnabled(isEnabled());
     }
 
-    @Override // androidx.preference.Preference
+    @Override
     protected void onSetInitialValue(Object obj) {
         if (obj == null) {
             obj = 0;
@@ -131,7 +130,7 @@ public class SeekBarPreference extends Preference {
         setValue(getPersistedInt(((Integer) obj).intValue()));
     }
 
-    @Override // androidx.preference.Preference
+    @Override
     protected Object onGetDefaultValue(TypedArray typedArray, int i) {
         return Integer.valueOf(typedArray.getInt(i, 0));
     }
@@ -248,9 +247,8 @@ public class SeekBarPreference extends Preference {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.preference.Preference
-    public Parcelable onSaveInstanceState() {
+    @Override
+    protected Parcelable onSaveInstanceState() {
         Parcelable onSaveInstanceState = super.onSaveInstanceState();
         if (isPersistent()) {
             return onSaveInstanceState;
@@ -262,9 +260,8 @@ public class SeekBarPreference extends Preference {
         return savedState;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.preference.Preference
-    public void onRestoreInstanceState(Parcelable parcelable) {
+    @Override
+    protected void onRestoreInstanceState(Parcelable parcelable) {
         if (parcelable == null || !parcelable.getClass().equals(SavedState.class)) {
             super.onRestoreInstanceState(parcelable);
             return;
@@ -277,18 +274,14 @@ public class SeekBarPreference extends Preference {
         notifyChanged();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static class SavedState extends Preference.BaseSavedState {
-        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.Creator<SavedState>() { // from class: androidx.preference.SeekBarPreference.SavedState.1
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.Creator
+    private static class SavedState extends Preference.BaseSavedState {
+        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.Creator<SavedState>() {
+            @Override
             public SavedState createFromParcel(Parcel parcel) {
                 return new SavedState(parcel);
             }
 
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.Creator
+            @Override
             public SavedState[] newArray(int i) {
                 return new SavedState[i];
             }
@@ -308,7 +301,7 @@ public class SeekBarPreference extends Preference {
             super(parcelable);
         }
 
-        @Override // android.view.AbsSavedState, android.os.Parcelable
+        @Override
         public void writeToParcel(Parcel parcel, int i) {
             super.writeToParcel(parcel, i);
             parcel.writeInt(this.mSeekBarValue);

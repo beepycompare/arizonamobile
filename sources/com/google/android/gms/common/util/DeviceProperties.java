@@ -8,8 +8,6 @@ import android.content.res.Resources;
 import android.os.Build;
 import com.google.android.gms.common.GooglePlayServicesUtilLight;
 import com.google.android.gms.common.internal.Objects;
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class DeviceProperties {
     private static Boolean zza;
     private static Boolean zzb;
@@ -70,36 +68,77 @@ public final class DeviceProperties {
         return zzh.booleanValue();
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:34:0x0088, code lost:
-        if (com.google.android.gms.common.util.DeviceProperties.zzq.booleanValue() == false) goto L35;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static boolean isPhone(Context context) {
-        if (zza == null) {
-            boolean z = true;
-            if (!isFoldable(context)) {
-                if (!isTablet(context) && !isWearable(context) && !zzd(context)) {
-                    if (zzk == null) {
-                        zzk = Boolean.valueOf(context.getPackageManager().hasSystemFeature("org.chromium.arc"));
-                    }
-                    if (!zzk.booleanValue() && !isAuto(context) && !isTv(context)) {
-                        if (zzn == null) {
-                            zzn = Boolean.valueOf(context.getPackageManager().hasSystemFeature("com.google.android.feature.AMATI_EXPERIENCE"));
-                        }
-                        if (!zzn.booleanValue() && !isBstar(context) && !isXr(context)) {
-                            if (zzq == null) {
-                                zzq = Boolean.valueOf(context.getPackageManager().hasSystemFeature("com.google.desktop.gms"));
-                            }
-                        }
-                    }
-                }
-                z = false;
-            }
-            zza = Boolean.valueOf(z);
-        }
-        return zza.booleanValue();
+    public static boolean isPhone(android.content.Context r4) {
+        /*
+            java.lang.Boolean r0 = com.google.android.gms.common.util.DeviceProperties.zza
+            if (r0 != 0) goto L92
+            boolean r0 = isFoldable(r4)
+            r1 = 1
+            if (r0 != 0) goto L8c
+            boolean r0 = isTablet(r4)
+            r2 = 0
+            if (r0 != 0) goto L8b
+            boolean r0 = isWearable(r4)
+            if (r0 != 0) goto L8b
+            boolean r0 = zzd(r4)
+            if (r0 != 0) goto L8b
+            java.lang.Boolean r0 = com.google.android.gms.common.util.DeviceProperties.zzk
+            if (r0 != 0) goto L32
+            android.content.pm.PackageManager r0 = r4.getPackageManager()
+            java.lang.String r3 = "org.chromium.arc"
+            boolean r0 = r0.hasSystemFeature(r3)
+            java.lang.Boolean r0 = java.lang.Boolean.valueOf(r0)
+            com.google.android.gms.common.util.DeviceProperties.zzk = r0
+        L32:
+            java.lang.Boolean r0 = com.google.android.gms.common.util.DeviceProperties.zzk
+            boolean r0 = r0.booleanValue()
+            if (r0 != 0) goto L8b
+            boolean r0 = isAuto(r4)
+            if (r0 != 0) goto L8b
+            boolean r0 = isTv(r4)
+            if (r0 != 0) goto L8b
+            java.lang.Boolean r0 = com.google.android.gms.common.util.DeviceProperties.zzn
+            if (r0 != 0) goto L5a
+            android.content.pm.PackageManager r0 = r4.getPackageManager()
+            java.lang.String r3 = "com.google.android.feature.AMATI_EXPERIENCE"
+            boolean r0 = r0.hasSystemFeature(r3)
+            java.lang.Boolean r0 = java.lang.Boolean.valueOf(r0)
+            com.google.android.gms.common.util.DeviceProperties.zzn = r0
+        L5a:
+            java.lang.Boolean r0 = com.google.android.gms.common.util.DeviceProperties.zzn
+            boolean r0 = r0.booleanValue()
+            if (r0 != 0) goto L8b
+            boolean r0 = isBstar(r4)
+            if (r0 != 0) goto L8b
+            boolean r0 = isXr(r4)
+            if (r0 != 0) goto L8b
+            java.lang.Boolean r0 = com.google.android.gms.common.util.DeviceProperties.zzq
+            if (r0 != 0) goto L82
+            android.content.pm.PackageManager r4 = r4.getPackageManager()
+            java.lang.String r0 = "com.google.desktop.gms"
+            boolean r4 = r4.hasSystemFeature(r0)
+            java.lang.Boolean r4 = java.lang.Boolean.valueOf(r4)
+            com.google.android.gms.common.util.DeviceProperties.zzq = r4
+        L82:
+            java.lang.Boolean r4 = com.google.android.gms.common.util.DeviceProperties.zzq
+            boolean r4 = r4.booleanValue()
+            if (r4 != 0) goto L8b
+            goto L8c
+        L8b:
+            r1 = r2
+        L8c:
+            java.lang.Boolean r4 = java.lang.Boolean.valueOf(r1)
+            com.google.android.gms.common.util.DeviceProperties.zza = r4
+        L92:
+            java.lang.Boolean r4 = com.google.android.gms.common.util.DeviceProperties.zza
+            boolean r4 = r4.booleanValue()
+            return r4
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.gms.common.util.DeviceProperties.isPhone(android.content.Context):boolean");
     }
 
     public static boolean isPhoneGo(Context context) {

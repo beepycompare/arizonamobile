@@ -2,19 +2,16 @@ package io.appmetrica.analytics.idsync.impl;
 
 import io.appmetrica.analytics.coreapi.internal.identifiers.SdkIdentifiers;
 import io.appmetrica.analytics.modulesapi.internal.service.ServiceContext;
-/* loaded from: classes5.dex */
 public final class p implements s {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final ServiceContext f438a;
+    public final ServiceContext f437a;
     public final String b = "id_sync";
 
     public p(ServiceContext serviceContext) {
-        this.f438a = serviceContext;
+        this.f437a = serviceContext;
     }
 
-    @Override // io.appmetrica.analytics.idsync.impl.s
+    @Override
     public final void a(String str, SdkIdentifiers sdkIdentifiers) {
-        this.f438a.getSelfReporter().reportEvent(this.b, str);
+        this.f437a.getSelfReporter().reportEvent(this.b, str);
     }
 }

@@ -13,7 +13,6 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.atomic.AtomicLong;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableGenerate<T, S> extends Flowable<T> {
     final Consumer<? super S> disposeState;
     final BiFunction<S, Emitter<T>, S> generator;
@@ -25,7 +24,7 @@ public final class FlowableGenerate<T, S> extends Flowable<T> {
         this.disposeState = consumer;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     public void subscribeActual(Subscriber<? super T> subscriber) {
         try {
             subscriber.onSubscribe(new GeneratorSubscription(subscriber, this.generator, this.disposeState, this.stateSupplier.call()));
@@ -35,7 +34,6 @@ public final class FlowableGenerate<T, S> extends Flowable<T> {
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class GeneratorSubscription<T, S> extends AtomicLong implements Emitter<T>, Subscription {
         private static final long serialVersionUID = 7565982551505011832L;
         volatile boolean cancelled;
@@ -53,7 +51,7 @@ public final class FlowableGenerate<T, S> extends Flowable<T> {
             this.state = s;
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             if (SubscriptionHelper.validate(j) && BackpressureHelper.add(this, j) == 0) {
                 S s = this.state;
@@ -106,7 +104,7 @@ public final class FlowableGenerate<T, S> extends Flowable<T> {
             }
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             if (this.cancelled) {
                 return;
@@ -119,7 +117,7 @@ public final class FlowableGenerate<T, S> extends Flowable<T> {
             }
         }
 
-        @Override // io.reactivex.Emitter
+        @Override
         public void onNext(T t) {
             if (this.terminate) {
                 return;
@@ -134,7 +132,7 @@ public final class FlowableGenerate<T, S> extends Flowable<T> {
             }
         }
 
-        @Override // io.reactivex.Emitter
+        @Override
         public void onError(Throwable th) {
             if (this.terminate) {
                 RxJavaPlugins.onError(th);
@@ -147,7 +145,7 @@ public final class FlowableGenerate<T, S> extends Flowable<T> {
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.Emitter
+        @Override
         public void onComplete() {
             if (this.terminate) {
                 return;

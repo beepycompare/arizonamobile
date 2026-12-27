@@ -7,23 +7,20 @@ import io.appmetrica.analytics.coreapi.internal.system.PermissionExtractor;
 import io.appmetrica.analytics.coreutils.internal.permission.SinglePermissionStrategy;
 import io.appmetrica.analytics.locationapi.internal.LastKnownLocationExtractor;
 import io.appmetrica.analytics.locationapi.internal.LastKnownLocationExtractorProvider;
-/* loaded from: classes5.dex */
 public final class c implements LastKnownLocationExtractorProvider {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final String f1336a;
+    public final String f1335a;
 
     public c(String str) {
-        this.f1336a = str;
+        this.f1335a = str;
     }
 
-    @Override // io.appmetrica.analytics.locationapi.internal.LastKnownLocationExtractorProvider
+    @Override
     public final LastKnownLocationExtractor getExtractor(Context context, PermissionExtractor permissionExtractor, IHandlerExecutor iHandlerExecutor, LocationListener locationListener) {
         return new b(context, new SinglePermissionStrategy(permissionExtractor, "android.permission.ACCESS_COARSE_LOCATION"), locationListener, iHandlerExecutor);
     }
 
-    @Override // io.appmetrica.analytics.locationapi.internal.Identifiable
+    @Override
     public final String getIdentifier() {
-        return this.f1336a;
+        return this.f1335a;
     }
 }

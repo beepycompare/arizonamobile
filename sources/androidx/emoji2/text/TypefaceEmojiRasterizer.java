@@ -6,7 +6,6 @@ import android.graphics.Typeface;
 import androidx.emoji2.text.flatbuffer.MetadataItem;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
-/* loaded from: classes2.dex */
 public class TypefaceEmojiRasterizer {
     static final int HAS_GLYPH_ABSENT = 1;
     static final int HAS_GLYPH_EXISTS = 2;
@@ -17,12 +16,10 @@ public class TypefaceEmojiRasterizer {
     private final MetadataRepo mMetadataRepo;
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes2.dex */
     public @interface HasGlyph {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public TypefaceEmojiRasterizer(MetadataRepo metadataRepo, int i) {
+    TypefaceEmojiRasterizer(MetadataRepo metadataRepo, int i) {
         this.mMetadataRepo = metadataRepo;
         this.mIndex = i;
     }

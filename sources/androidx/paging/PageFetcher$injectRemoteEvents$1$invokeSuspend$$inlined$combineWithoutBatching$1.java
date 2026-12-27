@@ -25,19 +25,15 @@ import kotlinx.coroutines.channels.SendChannel;
 import kotlinx.coroutines.flow.Flow;
 import kotlinx.coroutines.flow.FlowCollector;
 import okhttp3.internal.ws.WebSocketProtocol;
-/* JADX INFO: Add missing generic type declarations: [Value] */
-/* compiled from: FlowExt.kt */
 @Metadata(d1 = {"\u0000\u000e\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002*\b\u0012\u0004\u0012\u0002H\u00020\u0003H\n¨\u0006\u0004"}, d2 = {"<anonymous>", "", "R", "Landroidx/paging/SimpleProducerScope;", "androidx/paging/FlowExtKt$combineWithoutBatching$2"}, k = 3, mv = {2, 1, 0}, xi = 48)
 @DebugMetadata(c = "androidx.paging.PageFetcher$injectRemoteEvents$1$invokeSuspend$$inlined$combineWithoutBatching$1", f = "PageFetcher.kt", i = {}, l = {146}, m = "invokeSuspend", n = {}, s = {}, v = 1)
-/* loaded from: classes3.dex */
 public final class PageFetcher$injectRemoteEvents$1$invokeSuspend$$inlined$combineWithoutBatching$1<Value> extends SuspendLambda implements Function2<SimpleProducerScope<PageEvent<Value>>, Continuation<? super Unit>, Object> {
-    final /* synthetic */ Flow $otherFlow;
-    final /* synthetic */ MutableLoadStateCollection $sourceStates$inlined;
-    final /* synthetic */ Flow $this_combineWithoutBatching;
-    private /* synthetic */ Object L$0;
+    final Flow $otherFlow;
+    final MutableLoadStateCollection $sourceStates$inlined;
+    final Flow $this_combineWithoutBatching;
+    private Object L$0;
     int label;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public PageFetcher$injectRemoteEvents$1$invokeSuspend$$inlined$combineWithoutBatching$1(Flow flow, Flow flow2, Continuation continuation, MutableLoadStateCollection mutableLoadStateCollection) {
         super(2, continuation);
         this.$this_combineWithoutBatching = flow;
@@ -45,7 +41,7 @@ public final class PageFetcher$injectRemoteEvents$1$invokeSuspend$$inlined$combi
         this.$sourceStates$inlined = mutableLoadStateCollection;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         PageFetcher$injectRemoteEvents$1$invokeSuspend$$inlined$combineWithoutBatching$1 pageFetcher$injectRemoteEvents$1$invokeSuspend$$inlined$combineWithoutBatching$1 = new PageFetcher$injectRemoteEvents$1$invokeSuspend$$inlined$combineWithoutBatching$1(this.$this_combineWithoutBatching, this.$otherFlow, continuation, this.$sourceStates$inlined);
         pageFetcher$injectRemoteEvents$1$invokeSuspend$$inlined$combineWithoutBatching$1.L$0 = obj;
@@ -56,25 +52,21 @@ public final class PageFetcher$injectRemoteEvents$1$invokeSuspend$$inlined$combi
         return ((PageFetcher$injectRemoteEvents$1$invokeSuspend$$inlined$combineWithoutBatching$1) create(simpleProducerScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.jvm.functions.Function2
-    public /* bridge */ /* synthetic */ Object invoke(Object obj, Continuation<? super Unit> continuation) {
+    @Override
+    public Object invoke(Object obj, Continuation<? super Unit> continuation) {
         return invoke((SimpleProducerScope) ((SimpleProducerScope) obj), continuation);
     }
 
-    /* compiled from: FlowExt.kt */
     @Metadata(d1 = {"\u0000\f\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n¨\u0006\u0003"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;", "androidx/paging/FlowExtKt$combineWithoutBatching$2$1$1"}, k = 3, mv = {2, 1, 0}, xi = 48)
     @DebugMetadata(c = "androidx.paging.FlowExtKt$combineWithoutBatching$2$1$1", f = "FlowExt.kt", i = {}, l = {132}, m = "invokeSuspend", n = {}, s = {}, v = 1)
-    /* renamed from: androidx.paging.PageFetcher$injectRemoteEvents$1$invokeSuspend$$inlined$combineWithoutBatching$1$2  reason: invalid class name */
-    /* loaded from: classes3.dex */
     public static final class AnonymousClass2 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-        final /* synthetic */ SimpleProducerScope<PageEvent<Value>> $$this$simpleChannelFlow;
-        final /* synthetic */ Flow $flow;
-        final /* synthetic */ AtomicInteger $incompleteFlows;
-        final /* synthetic */ int $index;
-        final /* synthetic */ UnbatchedFlowCombiner $unbatchedFlowCombiner;
+        final SimpleProducerScope<PageEvent<Value>> $$this$simpleChannelFlow;
+        final Flow $flow;
+        final AtomicInteger $incompleteFlows;
+        final int $index;
+        final UnbatchedFlowCombiner $unbatchedFlowCombiner;
         int label;
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         public AnonymousClass2(Flow flow, AtomicInteger atomicInteger, SimpleProducerScope simpleProducerScope, UnbatchedFlowCombiner unbatchedFlowCombiner, int i, Continuation continuation) {
             super(2, continuation);
             this.$flow = flow;
@@ -84,17 +76,17 @@ public final class PageFetcher$injectRemoteEvents$1$invokeSuspend$$inlined$combi
             this.$$this$simpleChannelFlow = simpleProducerScope;
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
             return new AnonymousClass2(this.$flow, this.$incompleteFlows, this.$$this$simpleChannelFlow, this.$unbatchedFlowCombiner, this.$index, continuation);
         }
 
-        @Override // kotlin.jvm.functions.Function2
+        @Override
         public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
             return ((AnonymousClass2) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         public final Object invokeSuspend(Object obj) {
             AtomicInteger atomicInteger;
             Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
@@ -122,27 +114,21 @@ public final class PageFetcher$injectRemoteEvents$1$invokeSuspend$$inlined$combi
             }
         }
 
-        /* compiled from: FlowExt.kt */
         @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
-        /* renamed from: androidx.paging.PageFetcher$injectRemoteEvents$1$invokeSuspend$$inlined$combineWithoutBatching$1$2$1  reason: invalid class name */
-        /* loaded from: classes3.dex */
         public static final class AnonymousClass1<T> implements FlowCollector {
-            final /* synthetic */ int $index;
-            final /* synthetic */ UnbatchedFlowCombiner $unbatchedFlowCombiner;
+            final int $index;
+            final UnbatchedFlowCombiner $unbatchedFlowCombiner;
 
-            /* JADX INFO: Access modifiers changed from: package-private */
             @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
-            /* renamed from: androidx.paging.PageFetcher$injectRemoteEvents$1$invokeSuspend$$inlined$combineWithoutBatching$1$2$1$1  reason: invalid class name and collision with other inner class name */
-            /* loaded from: classes3.dex */
-            public static final class C00361 extends ContinuationImpl {
+            static final class C00361 extends ContinuationImpl {
                 int label;
-                /* synthetic */ Object result;
+                Object result;
 
                 C00361(Continuation continuation) {
                     super(continuation);
                 }
 
-                @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+                @Override
                 public final Object invokeSuspend(Object obj) {
                     this.result = obj;
                     this.label |= Integer.MIN_VALUE;
@@ -155,80 +141,88 @@ public final class PageFetcher$injectRemoteEvents$1$invokeSuspend$$inlined$combi
                 this.$index = i;
             }
 
-            /* JADX WARN: Code restructure failed: missing block: B:17:0x0046, code lost:
-                if (r7.onNext(r5, r6, r0) == r1) goto L19;
-             */
-            /* JADX WARN: Code restructure failed: missing block: B:20:0x004f, code lost:
-                if (kotlinx.coroutines.YieldKt.yield(r0) != r1) goto L11;
-             */
-            /* JADX WARN: Code restructure failed: missing block: B:21:0x0051, code lost:
-                return r1;
-             */
-            /* JADX WARN: Removed duplicated region for block: B:10:0x0025  */
-            /* JADX WARN: Removed duplicated region for block: B:16:0x0039  */
-            @Override // kotlinx.coroutines.flow.FlowCollector
+            @Override
             /*
                 Code decompiled incorrectly, please refer to instructions dump.
+                To view partially-correct add '--show-bad-code' argument
             */
-            public final Object emit(Object obj, Continuation<? super Unit> continuation) {
-                C00361 c00361;
-                int i;
-                if (continuation instanceof C00361) {
-                    c00361 = (C00361) continuation;
-                    if ((c00361.label & Integer.MIN_VALUE) != 0) {
-                        c00361.label -= Integer.MIN_VALUE;
-                        Object obj2 = c00361.result;
-                        Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                        i = c00361.label;
-                        if (i != 0) {
-                            ResultKt.throwOnFailure(obj2);
-                            UnbatchedFlowCombiner unbatchedFlowCombiner = this.$unbatchedFlowCombiner;
-                            int i2 = this.$index;
-                            c00361.label = 1;
-                        } else if (i != 1) {
-                            if (i == 2) {
-                                ResultKt.throwOnFailure(obj2);
-                                return Unit.INSTANCE;
-                            }
-                            throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                        } else {
-                            ResultKt.throwOnFailure(obj2);
-                        }
-                        c00361.label = 2;
-                    }
-                }
-                c00361 = new C00361(continuation);
-                Object obj22 = c00361.result;
-                Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                i = c00361.label;
-                if (i != 0) {
-                }
-                c00361.label = 2;
+            public final java.lang.Object emit(java.lang.Object r6, kotlin.coroutines.Continuation<? super kotlin.Unit> r7) {
+                /*
+                    r5 = this;
+                    boolean r0 = r7 instanceof androidx.paging.PageFetcher$injectRemoteEvents$1$invokeSuspend$$inlined$combineWithoutBatching$1.AnonymousClass2.AnonymousClass1.C00361
+                    if (r0 == 0) goto L14
+                    r0 = r7
+                    androidx.paging.PageFetcher$injectRemoteEvents$1$invokeSuspend$$inlined$combineWithoutBatching$1$2$1$1 r0 = (androidx.paging.PageFetcher$injectRemoteEvents$1$invokeSuspend$$inlined$combineWithoutBatching$1.AnonymousClass2.AnonymousClass1.C00361) r0
+                    int r1 = r0.label
+                    r2 = -2147483648(0xffffffff80000000, float:-0.0)
+                    r1 = r1 & r2
+                    if (r1 == 0) goto L14
+                    int r7 = r0.label
+                    int r7 = r7 - r2
+                    r0.label = r7
+                    goto L19
+                L14:
+                    androidx.paging.PageFetcher$injectRemoteEvents$1$invokeSuspend$$inlined$combineWithoutBatching$1$2$1$1 r0 = new androidx.paging.PageFetcher$injectRemoteEvents$1$invokeSuspend$$inlined$combineWithoutBatching$1$2$1$1
+                    r0.<init>(r7)
+                L19:
+                    java.lang.Object r7 = r0.result
+                    java.lang.Object r1 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+                    int r2 = r0.label
+                    r3 = 2
+                    r4 = 1
+                    if (r2 == 0) goto L39
+                    if (r2 == r4) goto L35
+                    if (r2 != r3) goto L2d
+                    kotlin.ResultKt.throwOnFailure(r7)
+                    goto L52
+                L2d:
+                    java.lang.IllegalStateException r5 = new java.lang.IllegalStateException
+                    java.lang.String r6 = "call to 'resume' before 'invoke' with coroutine"
+                    r5.<init>(r6)
+                    throw r5
+                L35:
+                    kotlin.ResultKt.throwOnFailure(r7)
+                    goto L49
+                L39:
+                    kotlin.ResultKt.throwOnFailure(r7)
+                    androidx.paging.UnbatchedFlowCombiner r7 = r5.$unbatchedFlowCombiner
+                    int r5 = r5.$index
+                    r0.label = r4
+                    java.lang.Object r5 = r7.onNext(r5, r6, r0)
+                    if (r5 != r1) goto L49
+                    goto L51
+                L49:
+                    r0.label = r3
+                    java.lang.Object r5 = kotlinx.coroutines.YieldKt.yield(r0)
+                    if (r5 != r1) goto L52
+                L51:
+                    return r1
+                L52:
+                    kotlin.Unit r5 = kotlin.Unit.INSTANCE
+                    return r5
+                */
+                throw new UnsupportedOperationException("Method not decompiled: androidx.paging.PageFetcher$injectRemoteEvents$1$invokeSuspend$$inlined$combineWithoutBatching$1.AnonymousClass2.AnonymousClass1.emit(java.lang.Object, kotlin.coroutines.Continuation):java.lang.Object");
             }
         }
     }
 
-    /* compiled from: FlowExt.kt */
     @Metadata(d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002\"\u0004\b\u0001\u0010\u00032\u0006\u0010\u0004\u001a\u0002H\u00022\u0006\u0010\u0005\u001a\u0002H\u00032\u0006\u0010\u0006\u001a\u00020\u0007H\n¨\u0006\b"}, d2 = {"<anonymous>", "", "T1", "T2", "t1", "t2", "updateFrom", "Landroidx/paging/CombineSource;", "androidx/paging/FlowExtKt$combineWithoutBatching$2$unbatchedFlowCombiner$1"}, k = 3, mv = {2, 1, 0}, xi = 48)
     @DebugMetadata(c = "androidx.paging.PageFetcher$injectRemoteEvents$1$invokeSuspend$$inlined$combineWithoutBatching$1$1", f = "PageFetcher.kt", i = {}, l = {WebSocketProtocol.PAYLOAD_SHORT}, m = "invokeSuspend", n = {}, s = {}, v = 1)
-    /* renamed from: androidx.paging.PageFetcher$injectRemoteEvents$1$invokeSuspend$$inlined$combineWithoutBatching$1$1  reason: invalid class name */
-    /* loaded from: classes3.dex */
     public static final class AnonymousClass1 extends SuspendLambda implements Function4<LoadStates, PageEvent<Value>, CombineSource, Continuation<? super Unit>, Object> {
-        final /* synthetic */ SimpleProducerScope<PageEvent<Value>> $$this$simpleChannelFlow;
-        final /* synthetic */ MutableLoadStateCollection $sourceStates$inlined;
-        /* synthetic */ Object L$0;
-        /* synthetic */ Object L$1;
-        /* synthetic */ Object L$2;
+        final SimpleProducerScope<PageEvent<Value>> $$this$simpleChannelFlow;
+        final MutableLoadStateCollection $sourceStates$inlined;
+        Object L$0;
+        Object L$1;
+        Object L$2;
         int label;
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         public AnonymousClass1(SimpleProducerScope simpleProducerScope, Continuation continuation, MutableLoadStateCollection mutableLoadStateCollection) {
             super(4, continuation);
             this.$sourceStates$inlined = mutableLoadStateCollection;
             this.$$this$simpleChannelFlow = simpleProducerScope;
         }
 
-        @Override // kotlin.jvm.functions.Function4
+        @Override
         public final Object invoke(LoadStates loadStates, PageEvent<Value> pageEvent, CombineSource combineSource, Continuation<? super Unit> continuation) {
             AnonymousClass1 anonymousClass1 = new AnonymousClass1(this.$$this$simpleChannelFlow, continuation, this.$sourceStates$inlined);
             anonymousClass1.L$0 = loadStates;
@@ -237,7 +231,7 @@ public final class PageFetcher$injectRemoteEvents$1$invokeSuspend$$inlined$combi
             return anonymousClass1.invokeSuspend(Unit.INSTANCE);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         public final Object invokeSuspend(Object obj) {
             Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
             int i = this.label;
@@ -282,7 +276,7 @@ public final class PageFetcher$injectRemoteEvents$1$invokeSuspend$$inlined$combi
         }
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         final CompletableJob Job$default;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
@@ -302,14 +296,13 @@ public final class PageFetcher$injectRemoteEvents$1$invokeSuspend$$inlined$combi
                 i2++;
             }
             this.label = 1;
-            if (simpleProducerScope.awaitClose(new Function0<Unit>() { // from class: androidx.paging.PageFetcher$injectRemoteEvents$1$invokeSuspend$$inlined$combineWithoutBatching$1.3
-                @Override // kotlin.jvm.functions.Function0
-                public /* bridge */ /* synthetic */ Unit invoke() {
+            if (simpleProducerScope.awaitClose(new Function0<Unit>() {
+                @Override
+                public Unit invoke() {
                     invoke2();
                     return Unit.INSTANCE;
                 }
 
-                /* renamed from: invoke  reason: avoid collision after fix types in other method */
                 public final void invoke2() {
                     Job.cancel$default((Job) CompletableJob.this, (CancellationException) null, 1, (Object) null);
                 }

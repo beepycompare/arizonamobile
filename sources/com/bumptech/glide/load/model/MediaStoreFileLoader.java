@@ -13,7 +13,6 @@ import com.bumptech.glide.load.model.ModelLoader;
 import com.bumptech.glide.signature.ObjectKey;
 import java.io.File;
 import java.io.FileNotFoundException;
-/* loaded from: classes4.dex */
 public final class MediaStoreFileLoader implements ModelLoader<Uri, File> {
     private final Context context;
 
@@ -21,28 +20,26 @@ public final class MediaStoreFileLoader implements ModelLoader<Uri, File> {
         this.context = context;
     }
 
-    @Override // com.bumptech.glide.load.model.ModelLoader
+    @Override
     public ModelLoader.LoadData<File> buildLoadData(Uri uri, int i, int i2, Options options) {
         return new ModelLoader.LoadData<>(new ObjectKey(uri), new FilePathFetcher(this.context, uri));
     }
 
-    @Override // com.bumptech.glide.load.model.ModelLoader
+    @Override
     public boolean handles(Uri uri) {
         return MediaStoreUtil.isMediaStoreUri(uri);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class FilePathFetcher implements DataFetcher<File> {
+    private static class FilePathFetcher implements DataFetcher<File> {
         private static final String[] PROJECTION = {"_data"};
         private final Context context;
         private final Uri uri;
 
-        @Override // com.bumptech.glide.load.data.DataFetcher
+        @Override
         public void cancel() {
         }
 
-        @Override // com.bumptech.glide.load.data.DataFetcher
+        @Override
         public void cleanup() {
         }
 
@@ -51,7 +48,7 @@ public final class MediaStoreFileLoader implements ModelLoader<Uri, File> {
             this.uri = uri;
         }
 
-        @Override // com.bumptech.glide.load.data.DataFetcher
+        @Override
         public void loadData(Priority priority, DataFetcher.DataCallback<? super File> dataCallback) {
             Cursor query = this.context.getContentResolver().query(this.uri, PROJECTION, null, null, null);
             if (query != null) {
@@ -68,22 +65,21 @@ public final class MediaStoreFileLoader implements ModelLoader<Uri, File> {
             }
         }
 
-        @Override // com.bumptech.glide.load.data.DataFetcher
+        @Override
         public Class<File> getDataClass() {
             return File.class;
         }
 
-        @Override // com.bumptech.glide.load.data.DataFetcher
+        @Override
         public DataSource getDataSource() {
             return DataSource.LOCAL;
         }
     }
 
-    /* loaded from: classes4.dex */
     public static final class Factory implements ModelLoaderFactory<Uri, File> {
         private final Context context;
 
-        @Override // com.bumptech.glide.load.model.ModelLoaderFactory
+        @Override
         public void teardown() {
         }
 
@@ -91,7 +87,7 @@ public final class MediaStoreFileLoader implements ModelLoader<Uri, File> {
             this.context = context;
         }
 
-        @Override // com.bumptech.glide.load.model.ModelLoaderFactory
+        @Override
         public ModelLoader<Uri, File> build(MultiModelLoaderFactory multiModelLoaderFactory) {
             return new MediaStoreFileLoader(this.context);
         }

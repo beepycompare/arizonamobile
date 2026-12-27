@@ -6,7 +6,6 @@ import androidx.media3.common.util.Util;
 import androidx.media3.extractor.IndexSeekMap;
 import androidx.media3.extractor.SeekMap;
 import java.math.RoundingMode;
-/* loaded from: classes3.dex */
 final class IndexSeeker implements Seeker {
     static final long MIN_TIME_BETWEEN_POINTS_US = 100000;
     private final int averageBitrate;
@@ -31,37 +30,37 @@ final class IndexSeeker implements Seeker {
         this.averageBitrate = C.RATE_UNSET_INT;
     }
 
-    @Override // androidx.media3.extractor.mp3.Seeker
+    @Override
     public long getTimeUs(long j) {
         return this.indexSeekMap.getTimeUs(j);
     }
 
-    @Override // androidx.media3.extractor.mp3.Seeker
+    @Override
     public long getDataStartPosition() {
         return this.dataStartPosition;
     }
 
-    @Override // androidx.media3.extractor.mp3.Seeker
+    @Override
     public long getDataEndPosition() {
         return this.dataEndPosition;
     }
 
-    @Override // androidx.media3.extractor.SeekMap
+    @Override
     public boolean isSeekable() {
         return this.indexSeekMap.isSeekable();
     }
 
-    @Override // androidx.media3.extractor.SeekMap
+    @Override
     public long getDurationUs() {
         return this.indexSeekMap.getDurationUs();
     }
 
-    @Override // androidx.media3.extractor.SeekMap
+    @Override
     public SeekMap.SeekPoints getSeekPoints(long j) {
         return this.indexSeekMap.getSeekPoints(j);
     }
 
-    @Override // androidx.media3.extractor.mp3.Seeker
+    @Override
     public int getAverageBitrate() {
         return this.averageBitrate;
     }
@@ -77,8 +76,7 @@ final class IndexSeeker implements Seeker {
         return this.indexSeekMap.isTimeUsInIndex(j, 100000L);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setDurationUs(long j) {
+    void setDurationUs(long j) {
         this.indexSeekMap.setDurationUs(j);
     }
 }

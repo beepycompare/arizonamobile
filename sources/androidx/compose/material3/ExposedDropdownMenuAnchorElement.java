@@ -5,9 +5,7 @@ import androidx.compose.ui.platform.InspectorInfo;
 import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function0;
-/* compiled from: ExposedDropdownMenu.kt */
 @Metadata(d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\b\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001B\u0015\u0012\f\u0010\u0003\u001a\b\u0012\u0004\u0012\u00020\u00050\u0004¢\u0006\u0004\b\u0006\u0010\u0007J\b\u0010\n\u001a\u00020\u0002H\u0016J\u0010\u0010\u000b\u001a\u00020\u00052\u0006\u0010\f\u001a\u00020\u0002H\u0016J\f\u0010\r\u001a\u00020\u0005*\u00020\u000eH\u0016J\u0013\u0010\u000f\u001a\u00020\u00102\b\u0010\u0011\u001a\u0004\u0018\u00010\u0012H\u0096\u0002J\b\u0010\u0013\u001a\u00020\u0014H\u0016R\u0017\u0010\u0003\u001a\b\u0012\u0004\u0012\u00020\u00050\u0004¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\t¨\u0006\u0015"}, d2 = {"Landroidx/compose/material3/ExposedDropdownMenuAnchorElement;", "Landroidx/compose/ui/node/ModifierNodeElement;", "Landroidx/compose/material3/ExposedDropdownMenuAnchorNode;", "updateStateOnAttach", "Lkotlin/Function0;", "", "<init>", "(Lkotlin/jvm/functions/Function0;)V", "getUpdateStateOnAttach", "()Lkotlin/jvm/functions/Function0;", "create", "update", "node", "inspectableProperties", "Landroidx/compose/ui/platform/InspectorInfo;", "equals", "", "other", "", "hashCode", "", "material3"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 final class ExposedDropdownMenuAnchorElement extends ModifierNodeElement<ExposedDropdownMenuAnchorNode> {
     private final Function0<Unit> updateStateOnAttach;
 
@@ -19,24 +17,23 @@ final class ExposedDropdownMenuAnchorElement extends ModifierNodeElement<Exposed
         this.updateStateOnAttach = function0;
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // androidx.compose.ui.node.ModifierNodeElement
+    @Override
     public ExposedDropdownMenuAnchorNode create() {
         return new ExposedDropdownMenuAnchorNode(this.updateStateOnAttach);
     }
 
-    @Override // androidx.compose.ui.node.ModifierNodeElement
+    @Override
     public void update(ExposedDropdownMenuAnchorNode exposedDropdownMenuAnchorNode) {
         exposedDropdownMenuAnchorNode.setUpdateStateOnAttach(this.updateStateOnAttach);
     }
 
-    @Override // androidx.compose.ui.node.ModifierNodeElement
+    @Override
     public void inspectableProperties(InspectorInfo inspectorInfo) {
         inspectorInfo.setName("exposedDropdownMenuAnchorType");
         inspectorInfo.getProperties().set("updateStateOnAttach", this.updateStateOnAttach);
     }
 
-    @Override // androidx.compose.ui.node.ModifierNodeElement
+    @Override
     public boolean equals(Object obj) {
         if (this == obj) {
             return true;
@@ -44,7 +41,7 @@ final class ExposedDropdownMenuAnchorElement extends ModifierNodeElement<Exposed
         return (obj instanceof ExposedDropdownMenuAnchorElement) && this.updateStateOnAttach == ((ExposedDropdownMenuAnchorElement) obj).updateStateOnAttach;
     }
 
-    @Override // androidx.compose.ui.node.ModifierNodeElement
+    @Override
     public int hashCode() {
         return this.updateStateOnAttach.hashCode();
     }

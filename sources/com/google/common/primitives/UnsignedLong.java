@@ -5,7 +5,6 @@ import java.io.Serializable;
 import java.math.BigInteger;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class UnsignedLong extends Number implements Comparable<UnsignedLong>, Serializable {
     private static final long UNSIGNED_MASK = Long.MAX_VALUE;
     private final long value;
@@ -60,17 +59,17 @@ public final class UnsignedLong extends Number implements Comparable<UnsignedLon
         return fromLongBits(UnsignedLongs.remainder(this.value, ((UnsignedLong) Preconditions.checkNotNull(val)).value));
     }
 
-    @Override // java.lang.Number
+    @Override
     public int intValue() {
         return (int) this.value;
     }
 
-    @Override // java.lang.Number
+    @Override
     public long longValue() {
         return this.value;
     }
 
-    @Override // java.lang.Number
+    @Override
     public float floatValue() {
         long j = this.value;
         if (j >= 0) {
@@ -79,7 +78,7 @@ public final class UnsignedLong extends Number implements Comparable<UnsignedLon
         return ((float) ((j & 1) | (j >>> 1))) * 2.0f;
     }
 
-    @Override // java.lang.Number
+    @Override
     public double doubleValue() {
         long j = this.value;
         if (j >= 0) {
@@ -93,7 +92,7 @@ public final class UnsignedLong extends Number implements Comparable<UnsignedLon
         return this.value < 0 ? valueOf.setBit(63) : valueOf;
     }
 
-    @Override // java.lang.Comparable
+    @Override
     public int compareTo(UnsignedLong o) {
         Preconditions.checkNotNull(o);
         return UnsignedLongs.compare(this.value, o.value);

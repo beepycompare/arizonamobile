@@ -20,29 +20,23 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Intrinsics;
 import kotlinx.coroutines.CoroutineScope;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: HomeScreen.kt */
 @Metadata(d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u00022\u0006\u0010\u0003\u001a\u00020\u0004H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;", "uiAction", "Lcom/miami/game/feature/home/ui/model/HomeUiAction;"}, k = 3, mv = {2, 4, 0}, xi = 48)
 @DebugMetadata(c = "com.miami.game.feature.home.ui.compose.HomeScreenKt$HomeRoute$1$1", f = "HomeScreen.kt", i = {}, l = {}, m = "invokeSuspend", n = {}, nl = {}, s = {}, v = 2)
-/* loaded from: classes5.dex */
-public final class HomeScreenKt$HomeRoute$1$1 extends SuspendLambda implements Function3<CoroutineScope, HomeUiAction, Continuation<? super Unit>, Object> {
-    final /* synthetic */ HomeComponent $component;
-    final /* synthetic */ Context $context;
-    final /* synthetic */ Function1<String, Unit> $navigateToDownloadDialog;
-    final /* synthetic */ Function0<Unit> $navigateToDownloadScreen;
-    final /* synthetic */ Function2<Function0<Unit>, String, Unit> $navigateToErrorDialog;
-    final /* synthetic */ Function0<Unit> $navigateToNotification;
-    final /* synthetic */ Function0<Unit> $navigateToSelectServers;
-    final /* synthetic */ Function0<Unit> $navigateToSettings;
-    final /* synthetic */ Function0<Unit> $navigateTooRepairGameSuccess;
-    final /* synthetic */ State<HomeUiState> $uiState$delegate;
-    /* synthetic */ Object L$0;
+final class HomeScreenKt$HomeRoute$1$1 extends SuspendLambda implements Function3<CoroutineScope, HomeUiAction, Continuation<? super Unit>, Object> {
+    final HomeComponent $component;
+    final Context $context;
+    final Function1<String, Unit> $navigateToDownloadDialog;
+    final Function0<Unit> $navigateToDownloadScreen;
+    final Function2<Function0<Unit>, String, Unit> $navigateToErrorDialog;
+    final Function0<Unit> $navigateToNotification;
+    final Function0<Unit> $navigateToSelectServers;
+    final Function0<Unit> $navigateToSettings;
+    final Function0<Unit> $navigateTooRepairGameSuccess;
+    final State<HomeUiState> $uiState$delegate;
+    Object L$0;
     int label;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public HomeScreenKt$HomeRoute$1$1(Function0<Unit> function0, Function0<Unit> function02, Function1<? super String, Unit> function1, Function2<? super Function0<Unit>, ? super String, Unit> function2, HomeComponent homeComponent, Function0<Unit> function03, Function0<Unit> function04, Function0<Unit> function05, Context context, State<HomeUiState> state, Continuation<? super HomeScreenKt$HomeRoute$1$1> continuation) {
+    HomeScreenKt$HomeRoute$1$1(Function0<Unit> function0, Function0<Unit> function02, Function1<? super String, Unit> function1, Function2<? super Function0<Unit>, ? super String, Unit> function2, HomeComponent homeComponent, Function0<Unit> function03, Function0<Unit> function04, Function0<Unit> function05, Context context, State<HomeUiState> state, Continuation<? super HomeScreenKt$HomeRoute$1$1> continuation) {
         super(3, continuation);
         this.$navigateToSettings = function0;
         this.$navigateToSelectServers = function02;
@@ -56,14 +50,14 @@ public final class HomeScreenKt$HomeRoute$1$1 extends SuspendLambda implements F
         this.$uiState$delegate = state;
     }
 
-    @Override // kotlin.jvm.functions.Function3
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, HomeUiAction homeUiAction, Continuation<? super Unit> continuation) {
         HomeScreenKt$HomeRoute$1$1 homeScreenKt$HomeRoute$1$1 = new HomeScreenKt$HomeRoute$1$1(this.$navigateToSettings, this.$navigateToSelectServers, this.$navigateToDownloadDialog, this.$navigateToErrorDialog, this.$component, this.$navigateToDownloadScreen, this.$navigateTooRepairGameSuccess, this.$navigateToNotification, this.$context, this.$uiState$delegate, continuation);
         homeScreenKt$HomeRoute$1$1.L$0 = homeUiAction;
         return homeScreenKt$HomeRoute$1$1.invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         HomeUiState HomeRoute$lambda$0;
         HomeUiAction homeUiAction = (HomeUiAction) this.L$0;

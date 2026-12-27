@@ -9,10 +9,9 @@ import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.sql.Timestamp;
 import java.util.Date;
-/* loaded from: classes5.dex */
 class SqlTimestampTypeAdapter extends TypeAdapter<Timestamp> {
-    static final TypeAdapterFactory FACTORY = new TypeAdapterFactory() { // from class: com.google.gson.internal.sql.SqlTimestampTypeAdapter.1
-        @Override // com.google.gson.TypeAdapterFactory
+    static final TypeAdapterFactory FACTORY = new TypeAdapterFactory() {
+        @Override
         public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> typeToken) {
             if (typeToken.getRawType() == Timestamp.class) {
                 return new SqlTimestampTypeAdapter(gson.getAdapter(Date.class));
@@ -26,7 +25,7 @@ class SqlTimestampTypeAdapter extends TypeAdapter<Timestamp> {
         this.dateTypeAdapter = typeAdapter;
     }
 
-    @Override // com.google.gson.TypeAdapter
+    @Override
     public Timestamp read(JsonReader jsonReader) throws IOException {
         Date read = this.dateTypeAdapter.read(jsonReader);
         if (read != null) {
@@ -35,7 +34,7 @@ class SqlTimestampTypeAdapter extends TypeAdapter<Timestamp> {
         return null;
     }
 
-    @Override // com.google.gson.TypeAdapter
+    @Override
     public void write(JsonWriter jsonWriter, Timestamp timestamp) throws IOException {
         this.dateTypeAdapter.write(jsonWriter, timestamp);
     }

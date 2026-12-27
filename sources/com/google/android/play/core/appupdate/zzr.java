@@ -14,8 +14,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
-/* compiled from: com.google.android.play:app-update@@2.1.0 */
-/* loaded from: classes4.dex */
 final class zzr {
     private static final com.google.android.play.core.appupdate.internal.zzm zzb = new com.google.android.play.core.appupdate.internal.zzm("AppUpdateService");
     private static final Intent zzc = new Intent("com.google.android.play.core.install.BIND_UPDATE_SERVICE").setPackage("com.android.vending");
@@ -24,8 +22,7 @@ final class zzr {
     private final Context zze;
     private final zzt zzf;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzr(Context context, zzt zztVar) {
+    zzr(Context context, zzt zztVar) {
         this.zzd = context.getPackageName();
         this.zze = context;
         this.zzf = zztVar;
@@ -34,8 +31,7 @@ final class zzr {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* bridge */ /* synthetic */ Bundle zzb(zzr zzrVar, String str) {
+    static Bundle zzb(zzr zzrVar, String str) {
         Integer num;
         Bundle bundle = new Bundle();
         bundle.putAll(zzi());
@@ -52,8 +48,7 @@ final class zzr {
         return bundle;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* bridge */ /* synthetic */ AppUpdateInfo zzf(zzr zzrVar, Bundle bundle, String str) {
+    static AppUpdateInfo zzf(zzr zzrVar, Bundle bundle, String str) {
         int i = bundle.getInt("version.code", -1);
         int i2 = bundle.getInt("update.availability");
         int i3 = bundle.getInt("install.status", 0);
@@ -66,7 +61,6 @@ final class zzr {
         return AppUpdateInfo.zzb(str, i, i2, i3, valueOf, bundle.getInt("in.app.update.priority", 0), bundle.getLong("bytes.downloaded"), bundle.getLong("total.bytes.to.download"), bundle.getLong("additional.size.required"), zzrVar.zzf.zza(), (PendingIntent) bundle.getParcelable("blocking.intent"), (PendingIntent) bundle.getParcelable("nonblocking.intent"), (PendingIntent) bundle.getParcelable("blocking.destructive.intent"), (PendingIntent) bundle.getParcelable("nonblocking.destructive.intent"), hashMap);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static Bundle zzi() {
         Bundle bundle = new Bundle();
         Bundle bundle2 = new Bundle();

@@ -3,12 +3,10 @@ package com.google.android.gms.common.data;
 import com.google.android.gms.common.data.DataBufferObserver;
 import java.util.HashSet;
 import java.util.Iterator;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class DataBufferObserverSet implements DataBufferObserver, DataBufferObserver.Observable {
     private final HashSet zaa = new HashSet();
 
-    @Override // com.google.android.gms.common.data.DataBufferObserver.Observable
+    @Override
     public void addObserver(DataBufferObserver dataBufferObserver) {
         this.zaa.add(dataBufferObserver);
     }
@@ -21,7 +19,7 @@ public final class DataBufferObserverSet implements DataBufferObserver, DataBuff
         return !this.zaa.isEmpty();
     }
 
-    @Override // com.google.android.gms.common.data.DataBufferObserver
+    @Override
     public void onDataChanged() {
         Iterator it = this.zaa.iterator();
         while (it.hasNext()) {
@@ -29,7 +27,7 @@ public final class DataBufferObserverSet implements DataBufferObserver, DataBuff
         }
     }
 
-    @Override // com.google.android.gms.common.data.DataBufferObserver
+    @Override
     public void onDataRangeChanged(int i, int i2) {
         Iterator it = this.zaa.iterator();
         while (it.hasNext()) {
@@ -37,7 +35,7 @@ public final class DataBufferObserverSet implements DataBufferObserver, DataBuff
         }
     }
 
-    @Override // com.google.android.gms.common.data.DataBufferObserver
+    @Override
     public void onDataRangeInserted(int i, int i2) {
         Iterator it = this.zaa.iterator();
         while (it.hasNext()) {
@@ -45,7 +43,7 @@ public final class DataBufferObserverSet implements DataBufferObserver, DataBuff
         }
     }
 
-    @Override // com.google.android.gms.common.data.DataBufferObserver
+    @Override
     public void onDataRangeMoved(int i, int i2, int i3) {
         Iterator it = this.zaa.iterator();
         while (it.hasNext()) {
@@ -53,7 +51,7 @@ public final class DataBufferObserverSet implements DataBufferObserver, DataBuff
         }
     }
 
-    @Override // com.google.android.gms.common.data.DataBufferObserver
+    @Override
     public void onDataRangeRemoved(int i, int i2) {
         Iterator it = this.zaa.iterator();
         while (it.hasNext()) {
@@ -61,7 +59,7 @@ public final class DataBufferObserverSet implements DataBufferObserver, DataBuff
         }
     }
 
-    @Override // com.google.android.gms.common.data.DataBufferObserver.Observable
+    @Override
     public void removeObserver(DataBufferObserver dataBufferObserver) {
         this.zaa.remove(dataBufferObserver);
     }

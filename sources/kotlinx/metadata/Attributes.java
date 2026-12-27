@@ -19,9 +19,7 @@ import kotlinx.metadata.internal.FlagDelegatesImplKt;
 import kotlinx.metadata.internal.FlagImpl;
 import kotlinx.metadata.internal.metadata.ProtoBuf;
 import kotlinx.metadata.internal.metadata.deserialization.Flags;
-/* compiled from: Attributes.kt */
 @Metadata(d1 = {"\u0000x\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b&\n\u0002\u0018\u0002\n\u0002\b#\n\u0002\u0018\u0002\n\u0002\b\u0017\n\u0002\u0018\u0002\n\u0002\b\u0014\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u000f\n\u0002\u0018\u0002\n\u0002\b\u0016\"/\u0010\u0002\u001a\u00020\u0001*\u00020\u00032\u0006\u0010\u0000\u001a\u00020\u00018F@FX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\b\b\u0010\t\u001a\u0004\b\u0004\u0010\u0005\"\u0004\b\u0006\u0010\u0007\"/\u0010\n\u001a\u00020\u0001*\u00020\u000b2\u0006\u0010\u0000\u001a\u00020\u00018F@FX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\b\u0010\u0010\t\u001a\u0004\b\f\u0010\r\"\u0004\b\u000e\u0010\u000f\"/\u0010\n\u001a\u00020\u0001*\u00020\u00112\u0006\u0010\u0000\u001a\u00020\u00018F@FX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\b\u0014\u0010\t\u001a\u0004\b\f\u0010\u0012\"\u0004\b\u000e\u0010\u0013\"/\u0010\n\u001a\u00020\u0001*\u00020\u00152\u0006\u0010\u0000\u001a\u00020\u00018F@FX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\b\u0018\u0010\t\u001a\u0004\b\f\u0010\u0016\"\u0004\b\u000e\u0010\u0017\"/\u0010\n\u001a\u00020\u0001*\u00020\u00192\u0006\u0010\u0000\u001a\u00020\u00018F@FX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\b\u001c\u0010\t\u001a\u0004\b\f\u0010\u001a\"\u0004\b\u000e\u0010\u001b\"/\u0010\n\u001a\u00020\u0001*\u00020\u001d2\u0006\u0010\u0000\u001a\u00020\u00018F@FX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\b \u0010\t\u001a\u0004\b\f\u0010\u001e\"\u0004\b\u000e\u0010\u001f\"/\u0010\n\u001a\u00020\u0001*\u00020!2\u0006\u0010\u0000\u001a\u00020\u00018F@FX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\b$\u0010\t\u001a\u0004\b\f\u0010\"\"\u0004\b\u000e\u0010#\"/\u0010\n\u001a\u00020\u0001*\u00020\u00032\u0006\u0010\u0000\u001a\u00020\u00018F@FX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\b%\u0010\t\u001a\u0004\b\f\u0010\u0005\"\u0004\b\u000e\u0010\u0007\"/\u0010&\u001a\u00020\u0001*\u00020\u00192\u0006\u0010\u0000\u001a\u00020\u00018F@FX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\b)\u0010\t\u001a\u0004\b'\u0010\u001a\"\u0004\b(\u0010\u001b\"/\u0010*\u001a\u00020\u0001*\u00020\u000b2\u0006\u0010\u0000\u001a\u00020\u00018F@FX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\b-\u0010\t\u001a\u0004\b+\u0010\r\"\u0004\b,\u0010\u000f\"5\u0010.\u001a\u00020\u0001*\u00020\u00192\u0006\u0010\u0000\u001a\u00020\u00018F@FX\u0087\u008e\u0002¢\u0006\u0018\n\u0004\b3\u0010\t\u0012\u0004\b/\u00100\u001a\u0004\b1\u0010\u001a\"\u0004\b2\u0010\u001b\"/\u00104\u001a\u00020\u0001*\u00020\u00112\u0006\u0010\u0000\u001a\u00020\u00018F@FX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\b7\u0010\t\u001a\u0004\b5\u0010\u0012\"\u0004\b6\u0010\u0013\"/\u00104\u001a\u00020\u0001*\u00020\u00152\u0006\u0010\u0000\u001a\u00020\u00018F@FX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\b8\u0010\t\u001a\u0004\b5\u0010\u0016\"\u0004\b6\u0010\u0017\"5\u00109\u001a\u00020\u0001*\u00020\u00192\u0006\u0010\u0000\u001a\u00020\u00018F@FX\u0087\u008e\u0002¢\u0006\u0018\n\u0004\b=\u0010\t\u0012\u0004\b:\u00100\u001a\u0004\b;\u0010\u001a\"\u0004\b<\u0010\u001b\"/\u0010>\u001a\u00020\u0001*\u00020\u00192\u0006\u0010\u0000\u001a\u00020\u00018F@FX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\b@\u0010\t\u001a\u0004\b>\u0010\u001a\"\u0004\b?\u0010\u001b\"/\u0010A\u001a\u00020\u0001*\u00020\u00032\u0006\u0010\u0000\u001a\u00020\u00018F@FX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\bC\u0010\t\u001a\u0004\bA\u0010\u0005\"\u0004\bB\u0010\u0007\"/\u0010D\u001a\u00020\u0001*\u00020\u000b2\u0006\u0010\u0000\u001a\u00020\u00018F@FX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\bF\u0010\t\u001a\u0004\bD\u0010\r\"\u0004\bE\u0010\u000f\"/\u0010G\u001a\u00020\u0001*\u00020H2\u0006\u0010\u0000\u001a\u00020\u00018F@FX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\bL\u0010\t\u001a\u0004\bG\u0010I\"\u0004\bJ\u0010K\"/\u0010M\u001a\u00020\u0001*\u00020\u00192\u0006\u0010\u0000\u001a\u00020\u00018F@FX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\bO\u0010\t\u001a\u0004\bM\u0010\u001a\"\u0004\bN\u0010\u001b\"/\u0010P\u001a\u00020\u0001*\u00020\u000b2\u0006\u0010\u0000\u001a\u00020\u00018F@FX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\bR\u0010\t\u001a\u0004\bP\u0010\r\"\u0004\bQ\u0010\u000f\"/\u0010P\u001a\u00020\u0001*\u00020\u00152\u0006\u0010\u0000\u001a\u00020\u00018F@FX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\bS\u0010\t\u001a\u0004\bP\u0010\u0016\"\u0004\bQ\u0010\u0017\"/\u0010P\u001a\u00020\u0001*\u00020\u00192\u0006\u0010\u0000\u001a\u00020\u00018F@FX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\bT\u0010\t\u001a\u0004\bP\u0010\u001a\"\u0004\bQ\u0010\u001b\"/\u0010U\u001a\u00020\u0001*\u00020\u000b2\u0006\u0010\u0000\u001a\u00020\u00018F@FX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\bW\u0010\t\u001a\u0004\bU\u0010\r\"\u0004\bV\u0010\u000f\"/\u0010U\u001a\u00020\u0001*\u00020\u00152\u0006\u0010\u0000\u001a\u00020\u00018F@FX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\bX\u0010\t\u001a\u0004\bU\u0010\u0016\"\u0004\bV\u0010\u0017\"/\u0010U\u001a\u00020\u0001*\u00020\u00192\u0006\u0010\u0000\u001a\u00020\u00018F@FX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\bY\u0010\t\u001a\u0004\bU\u0010\u001a\"\u0004\bV\u0010\u001b\"/\u0010U\u001a\u00020\u0001*\u00020\u001d2\u0006\u0010\u0000\u001a\u00020\u00018F@FX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\bZ\u0010\t\u001a\u0004\bU\u0010\u001e\"\u0004\bV\u0010\u001f\"/\u0010[\u001a\u00020\u0001*\u00020\u000b2\u0006\u0010\u0000\u001a\u00020\u00018F@FX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\b]\u0010\t\u001a\u0004\b[\u0010\r\"\u0004\b\\\u0010\u000f\"/\u0010^\u001a\u00020\u0001*\u00020\u00152\u0006\u0010\u0000\u001a\u00020\u00018F@FX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\b`\u0010\t\u001a\u0004\b^\u0010\u0016\"\u0004\b_\u0010\u0017\"/\u0010a\u001a\u00020\u0001*\u00020\u00152\u0006\u0010\u0000\u001a\u00020\u00018F@FX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\bc\u0010\t\u001a\u0004\ba\u0010\u0016\"\u0004\bb\u0010\u0017\"/\u0010a\u001a\u00020\u0001*\u00020\u001d2\u0006\u0010\u0000\u001a\u00020\u00018F@FX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\bd\u0010\t\u001a\u0004\ba\u0010\u001e\"\u0004\bb\u0010\u001f\"/\u0010e\u001a\u00020\u0001*\u00020\u000b2\u0006\u0010\u0000\u001a\u00020\u00018F@FX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\bg\u0010\t\u001a\u0004\be\u0010\r\"\u0004\bf\u0010\u000f\"/\u0010h\u001a\u00020\u0001*\u00020\u00192\u0006\u0010\u0000\u001a\u00020\u00018F@FX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\bj\u0010\t\u001a\u0004\bh\u0010\u001a\"\u0004\bi\u0010\u001b\"5\u0010k\u001a\u00020\u0001*\u00020l2\u0006\u0010\u0000\u001a\u00020\u00018F@FX\u0087\u008e\u0002¢\u0006\u0018\n\u0004\br\u0010\t\u0012\u0004\bm\u0010n\u001a\u0004\bk\u0010o\"\u0004\bp\u0010q\"/\u0010s\u001a\u00020\u0001*\u00020\u00032\u0006\u0010\u0000\u001a\u00020\u00018F@FX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\bu\u0010\t\u001a\u0004\bs\u0010\u0005\"\u0004\bt\u0010\u0007\"/\u0010v\u001a\u00020\u0001*\u00020\u001d2\u0006\u0010\u0000\u001a\u00020\u00018F@FX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\bx\u0010\t\u001a\u0004\bv\u0010\u001e\"\u0004\bw\u0010\u001f\"5\u0010y\u001a\u00020\u0001*\u00020l2\u0006\u0010\u0000\u001a\u00020\u00018F@FX\u0087\u008e\u0002¢\u0006\u0018\n\u0004\b|\u0010\t\u0012\u0004\bz\u0010n\u001a\u0004\by\u0010o\"\u0004\b{\u0010q\"/\u0010}\u001a\u00020\u0001*\u00020H2\u0006\u0010\u0000\u001a\u00020\u00018F@FX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\b\u007f\u0010\t\u001a\u0004\b}\u0010I\"\u0004\b~\u0010K\"3\u0010\u0080\u0001\u001a\u00020\u0001*\u00020\u00152\u0006\u0010\u0000\u001a\u00020\u00018F@FX\u0086\u008e\u0002¢\u0006\u0015\n\u0005\b\u0082\u0001\u0010\t\u001a\u0005\b\u0080\u0001\u0010\u0016\"\u0005\b\u0081\u0001\u0010\u0017\"6\u0010\u0083\u0001\u001a\u00020\u0001*\u00030\u0084\u00012\u0006\u0010\u0000\u001a\u00020\u00018F@FX\u0086\u008e\u0002¢\u0006\u0017\n\u0005\b\u0088\u0001\u0010\t\u001a\u0006\b\u0083\u0001\u0010\u0085\u0001\"\u0006\b\u0086\u0001\u0010\u0087\u0001\"3\u0010\u0089\u0001\u001a\u00020\u0001*\u00020\u00112\u0006\u0010\u0000\u001a\u00020\u00018F@FX\u0086\u008e\u0002¢\u0006\u0015\n\u0005\b\u008b\u0001\u0010\t\u001a\u0005\b\u0089\u0001\u0010\u0012\"\u0005\b\u008a\u0001\u0010\u0013\"3\u0010\u008c\u0001\u001a\u00020\u0001*\u00020\u00152\u0006\u0010\u0000\u001a\u00020\u00018F@FX\u0086\u008e\u0002¢\u0006\u0015\n\u0005\b\u008e\u0001\u0010\t\u001a\u0005\b\u008c\u0001\u0010\u0016\"\u0005\b\u008d\u0001\u0010\u0017\"3\u0010\u008c\u0001\u001a\u00020\u0001*\u00020H2\u0006\u0010\u0000\u001a\u00020\u00018F@FX\u0086\u008e\u0002¢\u0006\u0015\n\u0005\b\u008f\u0001\u0010\t\u001a\u0005\b\u008c\u0001\u0010I\"\u0005\b\u008d\u0001\u0010K\"3\u0010\u0090\u0001\u001a\u00020\u0001*\u00020\u00152\u0006\u0010\u0000\u001a\u00020\u00018F@FX\u0086\u008e\u0002¢\u0006\u0015\n\u0005\b\u0092\u0001\u0010\t\u001a\u0005\b\u0090\u0001\u0010\u0016\"\u0005\b\u0091\u0001\u0010\u0017\"3\u0010\u0093\u0001\u001a\u00020\u0001*\u00020\u000b2\u0006\u0010\u0000\u001a\u00020\u00018F@FX\u0086\u008e\u0002¢\u0006\u0015\n\u0005\b\u0095\u0001\u0010\t\u001a\u0005\b\u0093\u0001\u0010\r\"\u0005\b\u0094\u0001\u0010\u000f\"3\u0010\u0096\u0001\u001a\u00020\u0001*\u00020\u00192\u0006\u0010\u0000\u001a\u00020\u00018F@FX\u0086\u008e\u0002¢\u0006\u0015\n\u0005\b\u0098\u0001\u0010\t\u001a\u0005\b\u0096\u0001\u0010\u001a\"\u0005\b\u0097\u0001\u0010\u001b\"8\u0010\u009a\u0001\u001a\u00030\u0099\u0001*\u00020\u000b2\u0007\u0010\u0000\u001a\u00030\u0099\u00018F@FX\u0086\u008e\u0002¢\u0006\u0018\n\u0006\b\u009f\u0001\u0010 \u0001\u001a\u0006\b\u009b\u0001\u0010\u009c\u0001\"\u0006\b\u009d\u0001\u0010\u009e\u0001\"8\u0010\u009a\u0001\u001a\u00030¡\u0001*\u00020\u00152\u0007\u0010\u0000\u001a\u00030¡\u00018F@FX\u0086\u008e\u0002¢\u0006\u0018\n\u0006\b¤\u0001\u0010 \u0001\u001a\u0006\b\u009b\u0001\u0010¢\u0001\"\u0006\b\u009d\u0001\u0010£\u0001\"8\u0010\u009a\u0001\u001a\u00030¡\u0001*\u00020\u00192\u0007\u0010\u0000\u001a\u00030¡\u00018F@FX\u0086\u008e\u0002¢\u0006\u0018\n\u0006\b§\u0001\u0010 \u0001\u001a\u0006\b\u009b\u0001\u0010¥\u0001\"\u0006\b\u009d\u0001\u0010¦\u0001\"8\u0010©\u0001\u001a\u00030¨\u0001*\u00020\u000b2\u0007\u0010\u0000\u001a\u00030¨\u00018F@FX\u0086\u008e\u0002¢\u0006\u0018\n\u0006\b®\u0001\u0010 \u0001\u001a\u0006\bª\u0001\u0010«\u0001\"\u0006\b¬\u0001\u0010\u00ad\u0001\"8\u0010©\u0001\u001a\u00030¨\u0001*\u00020\u00152\u0007\u0010\u0000\u001a\u00030¨\u00018F@FX\u0086\u008e\u0002¢\u0006\u0018\n\u0006\b±\u0001\u0010 \u0001\u001a\u0006\bª\u0001\u0010¯\u0001\"\u0006\b¬\u0001\u0010°\u0001\"8\u0010©\u0001\u001a\u00030¨\u0001*\u00020\u00192\u0007\u0010\u0000\u001a\u00030¨\u00018F@FX\u0086\u008e\u0002¢\u0006\u0018\n\u0006\b´\u0001\u0010 \u0001\u001a\u0006\bª\u0001\u0010²\u0001\"\u0006\b¬\u0001\u0010³\u0001\"8\u0010©\u0001\u001a\u00030¨\u0001*\u00020\u001d2\u0007\u0010\u0000\u001a\u00030¨\u00018F@FX\u0086\u008e\u0002¢\u0006\u0018\n\u0006\b·\u0001\u0010 \u0001\u001a\u0006\bª\u0001\u0010µ\u0001\"\u0006\b¬\u0001\u0010¶\u0001\"8\u0010¹\u0001\u001a\u00030¸\u0001*\u00020\u000b2\u0007\u0010\u0000\u001a\u00030¸\u00018F@FX\u0086\u008e\u0002¢\u0006\u0018\n\u0006\b¾\u0001\u0010 \u0001\u001a\u0006\bº\u0001\u0010»\u0001\"\u0006\b¼\u0001\u0010½\u0001\"8\u0010¹\u0001\u001a\u00030¸\u0001*\u00020\u00112\u0007\u0010\u0000\u001a\u00030¸\u00018F@FX\u0086\u008e\u0002¢\u0006\u0018\n\u0006\bÁ\u0001\u0010 \u0001\u001a\u0006\bº\u0001\u0010¿\u0001\"\u0006\b¼\u0001\u0010À\u0001\"8\u0010¹\u0001\u001a\u00030¸\u0001*\u00020\u00152\u0007\u0010\u0000\u001a\u00030¸\u00018F@FX\u0086\u008e\u0002¢\u0006\u0018\n\u0006\bÄ\u0001\u0010 \u0001\u001a\u0006\bº\u0001\u0010Â\u0001\"\u0006\b¼\u0001\u0010Ã\u0001\"8\u0010¹\u0001\u001a\u00030¸\u0001*\u00020\u00192\u0007\u0010\u0000\u001a\u00030¸\u00018F@FX\u0086\u008e\u0002¢\u0006\u0018\n\u0006\bÇ\u0001\u0010 \u0001\u001a\u0006\bº\u0001\u0010Å\u0001\"\u0006\b¼\u0001\u0010Æ\u0001\"8\u0010¹\u0001\u001a\u00030¸\u0001*\u00020\u001d2\u0007\u0010\u0000\u001a\u00030¸\u00018F@FX\u0086\u008e\u0002¢\u0006\u0018\n\u0006\bÊ\u0001\u0010 \u0001\u001a\u0006\bº\u0001\u0010È\u0001\"\u0006\b¼\u0001\u0010É\u0001\"8\u0010¹\u0001\u001a\u00030¸\u0001*\u00020!2\u0007\u0010\u0000\u001a\u00030¸\u00018F@FX\u0086\u008e\u0002¢\u0006\u0018\n\u0006\bÍ\u0001\u0010 \u0001\u001a\u0006\bº\u0001\u0010Ë\u0001\"\u0006\b¼\u0001\u0010Ì\u0001¨\u0006Î\u0001"}, d2 = {"<set-?>", "", "declaresDefaultValue", "Lkotlinx/metadata/KmValueParameter;", "getDeclaresDefaultValue", "(Lkotlinx/metadata/KmValueParameter;)Z", "setDeclaresDefaultValue", "(Lkotlinx/metadata/KmValueParameter;Z)V", "declaresDefaultValue$delegate", "Lkotlinx/metadata/internal/BooleanFlagDelegate;", "hasAnnotations", "Lkotlinx/metadata/KmClass;", "getHasAnnotations", "(Lkotlinx/metadata/KmClass;)Z", "setHasAnnotations", "(Lkotlinx/metadata/KmClass;Z)V", "hasAnnotations$delegate", "Lkotlinx/metadata/KmConstructor;", "(Lkotlinx/metadata/KmConstructor;)Z", "(Lkotlinx/metadata/KmConstructor;Z)V", "hasAnnotations$delegate$1", "Lkotlinx/metadata/KmFunction;", "(Lkotlinx/metadata/KmFunction;)Z", "(Lkotlinx/metadata/KmFunction;Z)V", "hasAnnotations$delegate$2", "Lkotlinx/metadata/KmProperty;", "(Lkotlinx/metadata/KmProperty;)Z", "(Lkotlinx/metadata/KmProperty;Z)V", "hasAnnotations$delegate$3", "Lkotlinx/metadata/KmPropertyAccessorAttributes;", "(Lkotlinx/metadata/KmPropertyAccessorAttributes;)Z", "(Lkotlinx/metadata/KmPropertyAccessorAttributes;Z)V", "hasAnnotations$delegate$4", "Lkotlinx/metadata/KmTypeAlias;", "(Lkotlinx/metadata/KmTypeAlias;)Z", "(Lkotlinx/metadata/KmTypeAlias;Z)V", "hasAnnotations$delegate$6", "hasAnnotations$delegate$5", "hasConstant", "getHasConstant", "setHasConstant", "hasConstant$delegate", "hasEnumEntries", "getHasEnumEntries", "setHasEnumEntries", "hasEnumEntries$delegate", "hasGetter", "getHasGetter$annotations", "(Lkotlinx/metadata/KmProperty;)V", "getHasGetter", "setHasGetter", "hasGetter$delegate", "hasNonStableParameterNames", "getHasNonStableParameterNames", "setHasNonStableParameterNames", "hasNonStableParameterNames$delegate", "hasNonStableParameterNames$delegate$1", "hasSetter", "getHasSetter$annotations", "getHasSetter", "setHasSetter", "hasSetter$delegate", "isConst", "setConst", "isConst$delegate", "isCrossinline", "setCrossinline", "isCrossinline$delegate", "isData", "setData", "isData$delegate", "isDefinitelyNonNull", "Lkotlinx/metadata/KmType;", "(Lkotlinx/metadata/KmType;)Z", "setDefinitelyNonNull", "(Lkotlinx/metadata/KmType;Z)V", "isDefinitelyNonNull$delegate", "isDelegated", "setDelegated", "isDelegated$delegate", "isExpect", "setExpect", "isExpect$delegate", "isExpect$delegate$1", "isExpect$delegate$2", "isExternal", "setExternal", "isExternal$delegate", "isExternal$delegate$1", "isExternal$delegate$2", "isExternal$delegate$3", "isFunInterface", "setFunInterface", "isFunInterface$delegate", "isInfix", "setInfix", "isInfix$delegate", "isInline", "setInline", "isInline$delegate", "isInline$delegate$1", "isInner", "setInner", "isInner$delegate", "isLateinit", "setLateinit", "isLateinit$delegate", "isNegated", "Lkotlinx/metadata/KmEffectExpression;", "isNegated$annotations", "(Lkotlinx/metadata/KmEffectExpression;)V", "(Lkotlinx/metadata/KmEffectExpression;)Z", "setNegated", "(Lkotlinx/metadata/KmEffectExpression;Z)V", "isNegated$delegate", "isNoinline", "setNoinline", "isNoinline$delegate", "isNotDefault", "setNotDefault", "isNotDefault$delegate", "isNullCheckPredicate", "isNullCheckPredicate$annotations", "setNullCheckPredicate", "isNullCheckPredicate$delegate", "isNullable", "setNullable", "isNullable$delegate", "isOperator", "setOperator", "isOperator$delegate", "isReified", "Lkotlinx/metadata/KmTypeParameter;", "(Lkotlinx/metadata/KmTypeParameter;)Z", "setReified", "(Lkotlinx/metadata/KmTypeParameter;Z)V", "isReified$delegate", "isSecondary", "setSecondary", "isSecondary$delegate", "isSuspend", "setSuspend", "isSuspend$delegate", "isSuspend$delegate$1", "isTailrec", "setTailrec", "isTailrec$delegate", "isValue", "setValue", "isValue$delegate", "isVar", "setVar", "isVar$delegate", "Lkotlinx/metadata/ClassKind;", "kind", "getKind", "(Lkotlinx/metadata/KmClass;)Lkotlinx/metadata/ClassKind;", "setKind", "(Lkotlinx/metadata/KmClass;Lkotlinx/metadata/ClassKind;)V", "kind$delegate", "Lkotlinx/metadata/internal/EnumFlagDelegate;", "Lkotlinx/metadata/MemberKind;", "(Lkotlinx/metadata/KmFunction;)Lkotlinx/metadata/MemberKind;", "(Lkotlinx/metadata/KmFunction;Lkotlinx/metadata/MemberKind;)V", "kind$delegate$1", "(Lkotlinx/metadata/KmProperty;)Lkotlinx/metadata/MemberKind;", "(Lkotlinx/metadata/KmProperty;Lkotlinx/metadata/MemberKind;)V", "kind$delegate$2", "Lkotlinx/metadata/Modality;", "modality", "getModality", "(Lkotlinx/metadata/KmClass;)Lkotlinx/metadata/Modality;", "setModality", "(Lkotlinx/metadata/KmClass;Lkotlinx/metadata/Modality;)V", "modality$delegate", "(Lkotlinx/metadata/KmFunction;)Lkotlinx/metadata/Modality;", "(Lkotlinx/metadata/KmFunction;Lkotlinx/metadata/Modality;)V", "modality$delegate$1", "(Lkotlinx/metadata/KmProperty;)Lkotlinx/metadata/Modality;", "(Lkotlinx/metadata/KmProperty;Lkotlinx/metadata/Modality;)V", "modality$delegate$2", "(Lkotlinx/metadata/KmPropertyAccessorAttributes;)Lkotlinx/metadata/Modality;", "(Lkotlinx/metadata/KmPropertyAccessorAttributes;Lkotlinx/metadata/Modality;)V", "modality$delegate$3", "Lkotlinx/metadata/Visibility;", "visibility", "getVisibility", "(Lkotlinx/metadata/KmClass;)Lkotlinx/metadata/Visibility;", "setVisibility", "(Lkotlinx/metadata/KmClass;Lkotlinx/metadata/Visibility;)V", "visibility$delegate", "(Lkotlinx/metadata/KmConstructor;)Lkotlinx/metadata/Visibility;", "(Lkotlinx/metadata/KmConstructor;Lkotlinx/metadata/Visibility;)V", "visibility$delegate$1", "(Lkotlinx/metadata/KmFunction;)Lkotlinx/metadata/Visibility;", "(Lkotlinx/metadata/KmFunction;Lkotlinx/metadata/Visibility;)V", "visibility$delegate$2", "(Lkotlinx/metadata/KmProperty;)Lkotlinx/metadata/Visibility;", "(Lkotlinx/metadata/KmProperty;Lkotlinx/metadata/Visibility;)V", "visibility$delegate$3", "(Lkotlinx/metadata/KmPropertyAccessorAttributes;)Lkotlinx/metadata/Visibility;", "(Lkotlinx/metadata/KmPropertyAccessorAttributes;Lkotlinx/metadata/Visibility;)V", "visibility$delegate$4", "(Lkotlinx/metadata/KmTypeAlias;)Lkotlinx/metadata/Visibility;", "(Lkotlinx/metadata/KmTypeAlias;Lkotlinx/metadata/Visibility;)V", "visibility$delegate$5", "kotlinx-metadata"}, k = 2, mv = {1, 9, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class Attributes {
     private static final BooleanFlagDelegate declaresDefaultValue$delegate;
     private static final BooleanFlagDelegate hasConstant$delegate;
@@ -72,279 +70,279 @@ public final class Attributes {
     private static final EnumFlagDelegate visibility$delegate$3;
     private static final EnumFlagDelegate visibility$delegate$4;
     private static final EnumFlagDelegate visibility$delegate$5;
-    static final /* synthetic */ KProperty<Object>[] $$delegatedProperties = {Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "hasAnnotations", "getHasAnnotations(Lkotlinx/metadata/KmClass;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "hasAnnotations", "getHasAnnotations(Lkotlinx/metadata/KmConstructor;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "hasAnnotations", "getHasAnnotations(Lkotlinx/metadata/KmFunction;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "hasAnnotations", "getHasAnnotations(Lkotlinx/metadata/KmProperty;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "hasAnnotations", "getHasAnnotations(Lkotlinx/metadata/KmPropertyAccessorAttributes;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "hasAnnotations", "getHasAnnotations(Lkotlinx/metadata/KmValueParameter;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "hasAnnotations", "getHasAnnotations(Lkotlinx/metadata/KmTypeAlias;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "modality", "getModality(Lkotlinx/metadata/KmClass;)Lkotlinx/metadata/Modality;")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "visibility", "getVisibility(Lkotlinx/metadata/KmClass;)Lkotlinx/metadata/Visibility;")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "kind", "getKind(Lkotlinx/metadata/KmClass;)Lkotlinx/metadata/ClassKind;")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "isInner", "isInner(Lkotlinx/metadata/KmClass;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "isData", "isData(Lkotlinx/metadata/KmClass;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "isExternal", "isExternal(Lkotlinx/metadata/KmClass;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "isExpect", "isExpect(Lkotlinx/metadata/KmClass;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "isValue", "isValue(Lkotlinx/metadata/KmClass;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "isFunInterface", "isFunInterface(Lkotlinx/metadata/KmClass;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "hasEnumEntries", "getHasEnumEntries(Lkotlinx/metadata/KmClass;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "visibility", "getVisibility(Lkotlinx/metadata/KmConstructor;)Lkotlinx/metadata/Visibility;")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "isSecondary", "isSecondary(Lkotlinx/metadata/KmConstructor;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "hasNonStableParameterNames", "getHasNonStableParameterNames(Lkotlinx/metadata/KmConstructor;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "kind", "getKind(Lkotlinx/metadata/KmFunction;)Lkotlinx/metadata/MemberKind;")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "visibility", "getVisibility(Lkotlinx/metadata/KmFunction;)Lkotlinx/metadata/Visibility;")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "modality", "getModality(Lkotlinx/metadata/KmFunction;)Lkotlinx/metadata/Modality;")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "isOperator", "isOperator(Lkotlinx/metadata/KmFunction;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "isInfix", "isInfix(Lkotlinx/metadata/KmFunction;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "isInline", "isInline(Lkotlinx/metadata/KmFunction;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "isTailrec", "isTailrec(Lkotlinx/metadata/KmFunction;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "isExternal", "isExternal(Lkotlinx/metadata/KmFunction;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "isSuspend", "isSuspend(Lkotlinx/metadata/KmFunction;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "isExpect", "isExpect(Lkotlinx/metadata/KmFunction;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "hasNonStableParameterNames", "getHasNonStableParameterNames(Lkotlinx/metadata/KmFunction;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "visibility", "getVisibility(Lkotlinx/metadata/KmProperty;)Lkotlinx/metadata/Visibility;")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "modality", "getModality(Lkotlinx/metadata/KmProperty;)Lkotlinx/metadata/Modality;")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "kind", "getKind(Lkotlinx/metadata/KmProperty;)Lkotlinx/metadata/MemberKind;")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "isVar", "isVar(Lkotlinx/metadata/KmProperty;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "hasGetter", "getHasGetter(Lkotlinx/metadata/KmProperty;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "hasSetter", "getHasSetter(Lkotlinx/metadata/KmProperty;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "isConst", "isConst(Lkotlinx/metadata/KmProperty;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "isLateinit", "isLateinit(Lkotlinx/metadata/KmProperty;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "hasConstant", "getHasConstant(Lkotlinx/metadata/KmProperty;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "isExternal", "isExternal(Lkotlinx/metadata/KmProperty;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "isDelegated", "isDelegated(Lkotlinx/metadata/KmProperty;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "isExpect", "isExpect(Lkotlinx/metadata/KmProperty;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "visibility", "getVisibility(Lkotlinx/metadata/KmPropertyAccessorAttributes;)Lkotlinx/metadata/Visibility;")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "modality", "getModality(Lkotlinx/metadata/KmPropertyAccessorAttributes;)Lkotlinx/metadata/Modality;")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "isNotDefault", "isNotDefault(Lkotlinx/metadata/KmPropertyAccessorAttributes;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "isExternal", "isExternal(Lkotlinx/metadata/KmPropertyAccessorAttributes;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "isInline", "isInline(Lkotlinx/metadata/KmPropertyAccessorAttributes;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "isNullable", "isNullable(Lkotlinx/metadata/KmType;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "isSuspend", "isSuspend(Lkotlinx/metadata/KmType;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "isDefinitelyNonNull", "isDefinitelyNonNull(Lkotlinx/metadata/KmType;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "isReified", "isReified(Lkotlinx/metadata/KmTypeParameter;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "visibility", "getVisibility(Lkotlinx/metadata/KmTypeAlias;)Lkotlinx/metadata/Visibility;")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "declaresDefaultValue", "getDeclaresDefaultValue(Lkotlinx/metadata/KmValueParameter;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "isCrossinline", "isCrossinline(Lkotlinx/metadata/KmValueParameter;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "isNoinline", "isNoinline(Lkotlinx/metadata/KmValueParameter;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "isNegated", "isNegated(Lkotlinx/metadata/KmEffectExpression;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "isNullCheckPredicate", "isNullCheckPredicate(Lkotlinx/metadata/KmEffectExpression;)Z"))};
-    private static final BooleanFlagDelegate hasAnnotations$delegate = FlagDelegatesImplKt.annotationsOn(new MutablePropertyReference1() { // from class: kotlinx.metadata.Attributes$hasAnnotations$2
-        @Override // kotlin.reflect.KProperty1
+    static final KProperty<Object>[] $$delegatedProperties = {Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "hasAnnotations", "getHasAnnotations(Lkotlinx/metadata/KmClass;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "hasAnnotations", "getHasAnnotations(Lkotlinx/metadata/KmConstructor;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "hasAnnotations", "getHasAnnotations(Lkotlinx/metadata/KmFunction;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "hasAnnotations", "getHasAnnotations(Lkotlinx/metadata/KmProperty;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "hasAnnotations", "getHasAnnotations(Lkotlinx/metadata/KmPropertyAccessorAttributes;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "hasAnnotations", "getHasAnnotations(Lkotlinx/metadata/KmValueParameter;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "hasAnnotations", "getHasAnnotations(Lkotlinx/metadata/KmTypeAlias;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "modality", "getModality(Lkotlinx/metadata/KmClass;)Lkotlinx/metadata/Modality;")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "visibility", "getVisibility(Lkotlinx/metadata/KmClass;)Lkotlinx/metadata/Visibility;")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "kind", "getKind(Lkotlinx/metadata/KmClass;)Lkotlinx/metadata/ClassKind;")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "isInner", "isInner(Lkotlinx/metadata/KmClass;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "isData", "isData(Lkotlinx/metadata/KmClass;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "isExternal", "isExternal(Lkotlinx/metadata/KmClass;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "isExpect", "isExpect(Lkotlinx/metadata/KmClass;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "isValue", "isValue(Lkotlinx/metadata/KmClass;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "isFunInterface", "isFunInterface(Lkotlinx/metadata/KmClass;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "hasEnumEntries", "getHasEnumEntries(Lkotlinx/metadata/KmClass;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "visibility", "getVisibility(Lkotlinx/metadata/KmConstructor;)Lkotlinx/metadata/Visibility;")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "isSecondary", "isSecondary(Lkotlinx/metadata/KmConstructor;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "hasNonStableParameterNames", "getHasNonStableParameterNames(Lkotlinx/metadata/KmConstructor;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "kind", "getKind(Lkotlinx/metadata/KmFunction;)Lkotlinx/metadata/MemberKind;")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "visibility", "getVisibility(Lkotlinx/metadata/KmFunction;)Lkotlinx/metadata/Visibility;")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "modality", "getModality(Lkotlinx/metadata/KmFunction;)Lkotlinx/metadata/Modality;")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "isOperator", "isOperator(Lkotlinx/metadata/KmFunction;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "isInfix", "isInfix(Lkotlinx/metadata/KmFunction;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "isInline", "isInline(Lkotlinx/metadata/KmFunction;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "isTailrec", "isTailrec(Lkotlinx/metadata/KmFunction;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "isExternal", "isExternal(Lkotlinx/metadata/KmFunction;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "isSuspend", "isSuspend(Lkotlinx/metadata/KmFunction;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "isExpect", "isExpect(Lkotlinx/metadata/KmFunction;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "hasNonStableParameterNames", "getHasNonStableParameterNames(Lkotlinx/metadata/KmFunction;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "visibility", "getVisibility(Lkotlinx/metadata/KmProperty;)Lkotlinx/metadata/Visibility;")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "modality", "getModality(Lkotlinx/metadata/KmProperty;)Lkotlinx/metadata/Modality;")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "kind", "getKind(Lkotlinx/metadata/KmProperty;)Lkotlinx/metadata/MemberKind;")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "isVar", "isVar(Lkotlinx/metadata/KmProperty;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "hasGetter", "getHasGetter(Lkotlinx/metadata/KmProperty;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "hasSetter", "getHasSetter(Lkotlinx/metadata/KmProperty;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "isConst", "isConst(Lkotlinx/metadata/KmProperty;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "isLateinit", "isLateinit(Lkotlinx/metadata/KmProperty;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "hasConstant", "getHasConstant(Lkotlinx/metadata/KmProperty;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "isExternal", "isExternal(Lkotlinx/metadata/KmProperty;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "isDelegated", "isDelegated(Lkotlinx/metadata/KmProperty;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "isExpect", "isExpect(Lkotlinx/metadata/KmProperty;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "visibility", "getVisibility(Lkotlinx/metadata/KmPropertyAccessorAttributes;)Lkotlinx/metadata/Visibility;")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "modality", "getModality(Lkotlinx/metadata/KmPropertyAccessorAttributes;)Lkotlinx/metadata/Modality;")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "isNotDefault", "isNotDefault(Lkotlinx/metadata/KmPropertyAccessorAttributes;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "isExternal", "isExternal(Lkotlinx/metadata/KmPropertyAccessorAttributes;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "isInline", "isInline(Lkotlinx/metadata/KmPropertyAccessorAttributes;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "isNullable", "isNullable(Lkotlinx/metadata/KmType;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "isSuspend", "isSuspend(Lkotlinx/metadata/KmType;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "isDefinitelyNonNull", "isDefinitelyNonNull(Lkotlinx/metadata/KmType;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "isReified", "isReified(Lkotlinx/metadata/KmTypeParameter;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "visibility", "getVisibility(Lkotlinx/metadata/KmTypeAlias;)Lkotlinx/metadata/Visibility;")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "declaresDefaultValue", "getDeclaresDefaultValue(Lkotlinx/metadata/KmValueParameter;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "isCrossinline", "isCrossinline(Lkotlinx/metadata/KmValueParameter;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "isNoinline", "isNoinline(Lkotlinx/metadata/KmValueParameter;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "isNegated", "isNegated(Lkotlinx/metadata/KmEffectExpression;)Z")), Reflection.mutableProperty1(new MutablePropertyReference1Impl(Reflection.getOrCreateKotlinPackage(Attributes.class, "kotlinx-metadata"), "isNullCheckPredicate", "isNullCheckPredicate(Lkotlinx/metadata/KmEffectExpression;)Z"))};
+    private static final BooleanFlagDelegate hasAnnotations$delegate = FlagDelegatesImplKt.annotationsOn(new MutablePropertyReference1() {
+        @Override
         public Object get(Object obj) {
             return Integer.valueOf(((KmClass) obj).getFlags());
         }
 
-        @Override // kotlin.jvm.internal.CallableReference, kotlin.reflect.KCallable
+        @Override
         public String getName() {
             return "flags";
         }
 
-        @Override // kotlin.jvm.internal.CallableReference
+        @Override
         public KDeclarationContainer getOwner() {
             return Reflection.getOrCreateKotlinClass(KmClass.class);
         }
 
-        @Override // kotlin.jvm.internal.CallableReference
+        @Override
         public String getSignature() {
             return "getFlags()I";
         }
 
-        @Override // kotlin.reflect.KMutableProperty1
+        @Override
         public void set(Object obj, Object obj2) {
             ((KmClass) obj).setFlags(((Number) obj2).intValue());
         }
     });
-    private static final BooleanFlagDelegate hasAnnotations$delegate$1 = FlagDelegatesImplKt.annotationsOn(new MutablePropertyReference1() { // from class: kotlinx.metadata.Attributes$hasAnnotations$6
-        @Override // kotlin.reflect.KProperty1
+    private static final BooleanFlagDelegate hasAnnotations$delegate$1 = FlagDelegatesImplKt.annotationsOn(new MutablePropertyReference1() {
+        @Override
         public Object get(Object obj) {
             return Integer.valueOf(((KmConstructor) obj).getFlags());
         }
 
-        @Override // kotlin.jvm.internal.CallableReference, kotlin.reflect.KCallable
+        @Override
         public String getName() {
             return "flags";
         }
 
-        @Override // kotlin.jvm.internal.CallableReference
+        @Override
         public KDeclarationContainer getOwner() {
             return Reflection.getOrCreateKotlinClass(KmConstructor.class);
         }
 
-        @Override // kotlin.jvm.internal.CallableReference
+        @Override
         public String getSignature() {
             return "getFlags()I";
         }
 
-        @Override // kotlin.reflect.KMutableProperty1
+        @Override
         public void set(Object obj, Object obj2) {
             ((KmConstructor) obj).setFlags(((Number) obj2).intValue());
         }
     });
-    private static final BooleanFlagDelegate hasAnnotations$delegate$2 = FlagDelegatesImplKt.annotationsOn(new MutablePropertyReference1() { // from class: kotlinx.metadata.Attributes$hasAnnotations$10
-        @Override // kotlin.reflect.KProperty1
+    private static final BooleanFlagDelegate hasAnnotations$delegate$2 = FlagDelegatesImplKt.annotationsOn(new MutablePropertyReference1() {
+        @Override
         public Object get(Object obj) {
             return Integer.valueOf(((KmFunction) obj).getFlags());
         }
 
-        @Override // kotlin.jvm.internal.CallableReference, kotlin.reflect.KCallable
+        @Override
         public String getName() {
             return "flags";
         }
 
-        @Override // kotlin.jvm.internal.CallableReference
+        @Override
         public KDeclarationContainer getOwner() {
             return Reflection.getOrCreateKotlinClass(KmFunction.class);
         }
 
-        @Override // kotlin.jvm.internal.CallableReference
+        @Override
         public String getSignature() {
             return "getFlags()I";
         }
 
-        @Override // kotlin.reflect.KMutableProperty1
+        @Override
         public void set(Object obj, Object obj2) {
             ((KmFunction) obj).setFlags(((Number) obj2).intValue());
         }
     });
-    private static final BooleanFlagDelegate hasAnnotations$delegate$3 = FlagDelegatesImplKt.annotationsOn(new MutablePropertyReference1() { // from class: kotlinx.metadata.Attributes$hasAnnotations$14
-        @Override // kotlin.reflect.KProperty1
+    private static final BooleanFlagDelegate hasAnnotations$delegate$3 = FlagDelegatesImplKt.annotationsOn(new MutablePropertyReference1() {
+        @Override
         public Object get(Object obj) {
             return Integer.valueOf(((KmProperty) obj).getFlags());
         }
 
-        @Override // kotlin.jvm.internal.CallableReference, kotlin.reflect.KCallable
+        @Override
         public String getName() {
             return "flags";
         }
 
-        @Override // kotlin.jvm.internal.CallableReference
+        @Override
         public KDeclarationContainer getOwner() {
             return Reflection.getOrCreateKotlinClass(KmProperty.class);
         }
 
-        @Override // kotlin.jvm.internal.CallableReference
+        @Override
         public String getSignature() {
             return "getFlags()I";
         }
 
-        @Override // kotlin.reflect.KMutableProperty1
+        @Override
         public void set(Object obj, Object obj2) {
             ((KmProperty) obj).setFlags(((Number) obj2).intValue());
         }
     });
-    private static final BooleanFlagDelegate hasAnnotations$delegate$4 = FlagDelegatesImplKt.annotationsOn(new MutablePropertyReference1() { // from class: kotlinx.metadata.Attributes$hasAnnotations$18
-        @Override // kotlin.reflect.KProperty1
+    private static final BooleanFlagDelegate hasAnnotations$delegate$4 = FlagDelegatesImplKt.annotationsOn(new MutablePropertyReference1() {
+        @Override
         public Object get(Object obj) {
             return Integer.valueOf(((KmPropertyAccessorAttributes) obj).getFlags$kotlinx_metadata());
         }
 
-        @Override // kotlin.jvm.internal.CallableReference, kotlin.reflect.KCallable
+        @Override
         public String getName() {
             return "flags";
         }
 
-        @Override // kotlin.jvm.internal.CallableReference
+        @Override
         public KDeclarationContainer getOwner() {
             return Reflection.getOrCreateKotlinClass(KmPropertyAccessorAttributes.class);
         }
 
-        @Override // kotlin.jvm.internal.CallableReference
+        @Override
         public String getSignature() {
             return "getFlags$kotlinx_metadata()I";
         }
 
-        @Override // kotlin.reflect.KMutableProperty1
+        @Override
         public void set(Object obj, Object obj2) {
             ((KmPropertyAccessorAttributes) obj).setFlags$kotlinx_metadata(((Number) obj2).intValue());
         }
     });
-    private static final BooleanFlagDelegate hasAnnotations$delegate$5 = FlagDelegatesImplKt.annotationsOn(new MutablePropertyReference1() { // from class: kotlinx.metadata.Attributes$hasAnnotations$22
-        @Override // kotlin.reflect.KProperty1
+    private static final BooleanFlagDelegate hasAnnotations$delegate$5 = FlagDelegatesImplKt.annotationsOn(new MutablePropertyReference1() {
+        @Override
         public Object get(Object obj) {
             return Integer.valueOf(((KmValueParameter) obj).getFlags());
         }
 
-        @Override // kotlin.jvm.internal.CallableReference, kotlin.reflect.KCallable
+        @Override
         public String getName() {
             return "flags";
         }
 
-        @Override // kotlin.jvm.internal.CallableReference
+        @Override
         public KDeclarationContainer getOwner() {
             return Reflection.getOrCreateKotlinClass(KmValueParameter.class);
         }
 
-        @Override // kotlin.jvm.internal.CallableReference
+        @Override
         public String getSignature() {
             return "getFlags()I";
         }
 
-        @Override // kotlin.reflect.KMutableProperty1
+        @Override
         public void set(Object obj, Object obj2) {
             ((KmValueParameter) obj).setFlags(((Number) obj2).intValue());
         }
     });
-    private static final BooleanFlagDelegate hasAnnotations$delegate$6 = FlagDelegatesImplKt.annotationsOn(new MutablePropertyReference1() { // from class: kotlinx.metadata.Attributes$hasAnnotations$26
-        @Override // kotlin.reflect.KProperty1
+    private static final BooleanFlagDelegate hasAnnotations$delegate$6 = FlagDelegatesImplKt.annotationsOn(new MutablePropertyReference1() {
+        @Override
         public Object get(Object obj) {
             return Integer.valueOf(((KmTypeAlias) obj).getFlags());
         }
 
-        @Override // kotlin.jvm.internal.CallableReference, kotlin.reflect.KCallable
+        @Override
         public String getName() {
             return "flags";
         }
 
-        @Override // kotlin.jvm.internal.CallableReference
+        @Override
         public KDeclarationContainer getOwner() {
             return Reflection.getOrCreateKotlinClass(KmTypeAlias.class);
         }
 
-        @Override // kotlin.jvm.internal.CallableReference
+        @Override
         public String getSignature() {
             return "getFlags()I";
         }
 
-        @Override // kotlin.reflect.KMutableProperty1
+        @Override
         public void set(Object obj, Object obj2) {
             ((KmTypeAlias) obj).setFlags(((Number) obj2).intValue());
         }
     });
-    private static final EnumFlagDelegate modality$delegate = FlagDelegatesImplKt.modalityDelegate(new MutablePropertyReference1() { // from class: kotlinx.metadata.Attributes$modality$2
-        @Override // kotlin.reflect.KProperty1
+    private static final EnumFlagDelegate modality$delegate = FlagDelegatesImplKt.modalityDelegate(new MutablePropertyReference1() {
+        @Override
         public Object get(Object obj) {
             return Integer.valueOf(((KmClass) obj).getFlags());
         }
 
-        @Override // kotlin.jvm.internal.CallableReference, kotlin.reflect.KCallable
+        @Override
         public String getName() {
             return "flags";
         }
 
-        @Override // kotlin.jvm.internal.CallableReference
+        @Override
         public KDeclarationContainer getOwner() {
             return Reflection.getOrCreateKotlinClass(KmClass.class);
         }
 
-        @Override // kotlin.jvm.internal.CallableReference
+        @Override
         public String getSignature() {
             return "getFlags()I";
         }
 
-        @Override // kotlin.reflect.KMutableProperty1
+        @Override
         public void set(Object obj, Object obj2) {
             ((KmClass) obj).setFlags(((Number) obj2).intValue());
         }
     });
-    private static final EnumFlagDelegate visibility$delegate = FlagDelegatesImplKt.visibilityDelegate(new MutablePropertyReference1() { // from class: kotlinx.metadata.Attributes$visibility$2
-        @Override // kotlin.reflect.KProperty1
+    private static final EnumFlagDelegate visibility$delegate = FlagDelegatesImplKt.visibilityDelegate(new MutablePropertyReference1() {
+        @Override
         public Object get(Object obj) {
             return Integer.valueOf(((KmClass) obj).getFlags());
         }
 
-        @Override // kotlin.jvm.internal.CallableReference, kotlin.reflect.KCallable
+        @Override
         public String getName() {
             return "flags";
         }
 
-        @Override // kotlin.jvm.internal.CallableReference
+        @Override
         public KDeclarationContainer getOwner() {
             return Reflection.getOrCreateKotlinClass(KmClass.class);
         }
 
-        @Override // kotlin.jvm.internal.CallableReference
+        @Override
         public String getSignature() {
             return "getFlags()I";
         }
 
-        @Override // kotlin.reflect.KMutableProperty1
+        @Override
         public void set(Object obj, Object obj2) {
             ((KmClass) obj).setFlags(((Number) obj2).intValue());
         }
     });
 
     @Deprecated(level = DeprecationLevel.ERROR, message = "Kotlin properties always have getters", replaceWith = @ReplaceWith(expression = "true", imports = {}))
-    public static /* synthetic */ void getHasGetter$annotations(KmProperty kmProperty) {
+    public static void getHasGetter$annotations(KmProperty kmProperty) {
     }
 
     @Deprecated(level = DeprecationLevel.ERROR, message = "Check .setter for nullability instead", replaceWith = @ReplaceWith(expression = "this.setter != null", imports = {}))
-    public static /* synthetic */ void getHasSetter$annotations(KmProperty kmProperty) {
+    public static void getHasSetter$annotations(KmProperty kmProperty) {
     }
 
-    public static /* synthetic */ void isNegated$annotations(KmEffectExpression kmEffectExpression) {
+    public static void isNegated$annotations(KmEffectExpression kmEffectExpression) {
     }
 
-    public static /* synthetic */ void isNullCheckPredicate$annotations(KmEffectExpression kmEffectExpression) {
+    public static void isNullCheckPredicate$annotations(KmEffectExpression kmEffectExpression) {
     }
 
     static {
-        Attributes$kind$2 attributes$kind$2 = new MutablePropertyReference1() { // from class: kotlinx.metadata.Attributes$kind$2
-            @Override // kotlin.reflect.KProperty1
+        Attributes$kind$2 attributes$kind$2 = new MutablePropertyReference1() {
+            @Override
             public Object get(Object obj) {
                 return Integer.valueOf(((KmClass) obj).getFlags());
             }
 
-            @Override // kotlin.jvm.internal.CallableReference, kotlin.reflect.KCallable
+            @Override
             public String getName() {
                 return "flags";
             }
 
-            @Override // kotlin.jvm.internal.CallableReference
+            @Override
             public KDeclarationContainer getOwner() {
                 return Reflection.getOrCreateKotlinClass(KmClass.class);
             }
 
-            @Override // kotlin.jvm.internal.CallableReference
+            @Override
             public String getSignature() {
                 return "getFlags()I";
             }
 
-            @Override // kotlin.reflect.KMutableProperty1
+            @Override
             public void set(Object obj, Object obj2) {
                 ((KmClass) obj).setFlags(((Number) obj2).intValue());
             }
@@ -379,28 +377,28 @@ public final class Attributes {
         Flags.BooleanFlagField HAS_ENUM_ENTRIES = Flags.HAS_ENUM_ENTRIES;
         Intrinsics.checkNotNullExpressionValue(HAS_ENUM_ENTRIES, "HAS_ENUM_ENTRIES");
         hasEnumEntries$delegate = FlagDelegatesImplKt.classBooleanFlag(new FlagImpl(HAS_ENUM_ENTRIES));
-        visibility$delegate$1 = FlagDelegatesImplKt.visibilityDelegate(new MutablePropertyReference1() { // from class: kotlinx.metadata.Attributes$visibility$6
-            @Override // kotlin.reflect.KProperty1
+        visibility$delegate$1 = FlagDelegatesImplKt.visibilityDelegate(new MutablePropertyReference1() {
+            @Override
             public Object get(Object obj) {
                 return Integer.valueOf(((KmConstructor) obj).getFlags());
             }
 
-            @Override // kotlin.jvm.internal.CallableReference, kotlin.reflect.KCallable
+            @Override
             public String getName() {
                 return "flags";
             }
 
-            @Override // kotlin.jvm.internal.CallableReference
+            @Override
             public KDeclarationContainer getOwner() {
                 return Reflection.getOrCreateKotlinClass(KmConstructor.class);
             }
 
-            @Override // kotlin.jvm.internal.CallableReference
+            @Override
             public String getSignature() {
                 return "getFlags()I";
             }
 
-            @Override // kotlin.reflect.KMutableProperty1
+            @Override
             public void set(Object obj, Object obj2) {
                 ((KmConstructor) obj).setFlags(((Number) obj2).intValue());
             }
@@ -411,80 +409,80 @@ public final class Attributes {
         Flags.BooleanFlagField IS_CONSTRUCTOR_WITH_NON_STABLE_PARAMETER_NAMES = Flags.IS_CONSTRUCTOR_WITH_NON_STABLE_PARAMETER_NAMES;
         Intrinsics.checkNotNullExpressionValue(IS_CONSTRUCTOR_WITH_NON_STABLE_PARAMETER_NAMES, "IS_CONSTRUCTOR_WITH_NON_STABLE_PARAMETER_NAMES");
         hasNonStableParameterNames$delegate = FlagDelegatesImplKt.constructorBooleanFlag(new FlagImpl(IS_CONSTRUCTOR_WITH_NON_STABLE_PARAMETER_NAMES));
-        kind$delegate$1 = FlagDelegatesImplKt.memberKindDelegate(new MutablePropertyReference1() { // from class: kotlinx.metadata.Attributes$kind$7
-            @Override // kotlin.reflect.KProperty1
+        kind$delegate$1 = FlagDelegatesImplKt.memberKindDelegate(new MutablePropertyReference1() {
+            @Override
             public Object get(Object obj) {
                 return Integer.valueOf(((KmFunction) obj).getFlags());
             }
 
-            @Override // kotlin.jvm.internal.CallableReference, kotlin.reflect.KCallable
+            @Override
             public String getName() {
                 return "flags";
             }
 
-            @Override // kotlin.jvm.internal.CallableReference
+            @Override
             public KDeclarationContainer getOwner() {
                 return Reflection.getOrCreateKotlinClass(KmFunction.class);
             }
 
-            @Override // kotlin.jvm.internal.CallableReference
+            @Override
             public String getSignature() {
                 return "getFlags()I";
             }
 
-            @Override // kotlin.reflect.KMutableProperty1
+            @Override
             public void set(Object obj, Object obj2) {
                 ((KmFunction) obj).setFlags(((Number) obj2).intValue());
             }
         });
-        visibility$delegate$2 = FlagDelegatesImplKt.visibilityDelegate(new MutablePropertyReference1() { // from class: kotlinx.metadata.Attributes$visibility$10
-            @Override // kotlin.reflect.KProperty1
+        visibility$delegate$2 = FlagDelegatesImplKt.visibilityDelegate(new MutablePropertyReference1() {
+            @Override
             public Object get(Object obj) {
                 return Integer.valueOf(((KmFunction) obj).getFlags());
             }
 
-            @Override // kotlin.jvm.internal.CallableReference, kotlin.reflect.KCallable
+            @Override
             public String getName() {
                 return "flags";
             }
 
-            @Override // kotlin.jvm.internal.CallableReference
+            @Override
             public KDeclarationContainer getOwner() {
                 return Reflection.getOrCreateKotlinClass(KmFunction.class);
             }
 
-            @Override // kotlin.jvm.internal.CallableReference
+            @Override
             public String getSignature() {
                 return "getFlags()I";
             }
 
-            @Override // kotlin.reflect.KMutableProperty1
+            @Override
             public void set(Object obj, Object obj2) {
                 ((KmFunction) obj).setFlags(((Number) obj2).intValue());
             }
         });
-        modality$delegate$1 = FlagDelegatesImplKt.modalityDelegate(new MutablePropertyReference1() { // from class: kotlinx.metadata.Attributes$modality$6
-            @Override // kotlin.reflect.KProperty1
+        modality$delegate$1 = FlagDelegatesImplKt.modalityDelegate(new MutablePropertyReference1() {
+            @Override
             public Object get(Object obj) {
                 return Integer.valueOf(((KmFunction) obj).getFlags());
             }
 
-            @Override // kotlin.jvm.internal.CallableReference, kotlin.reflect.KCallable
+            @Override
             public String getName() {
                 return "flags";
             }
 
-            @Override // kotlin.jvm.internal.CallableReference
+            @Override
             public KDeclarationContainer getOwner() {
                 return Reflection.getOrCreateKotlinClass(KmFunction.class);
             }
 
-            @Override // kotlin.jvm.internal.CallableReference
+            @Override
             public String getSignature() {
                 return "getFlags()I";
             }
 
-            @Override // kotlin.reflect.KMutableProperty1
+            @Override
             public void set(Object obj, Object obj2) {
                 ((KmFunction) obj).setFlags(((Number) obj2).intValue());
             }
@@ -513,80 +511,80 @@ public final class Attributes {
         Flags.BooleanFlagField IS_FUNCTION_WITH_NON_STABLE_PARAMETER_NAMES = Flags.IS_FUNCTION_WITH_NON_STABLE_PARAMETER_NAMES;
         Intrinsics.checkNotNullExpressionValue(IS_FUNCTION_WITH_NON_STABLE_PARAMETER_NAMES, "IS_FUNCTION_WITH_NON_STABLE_PARAMETER_NAMES");
         hasNonStableParameterNames$delegate$1 = FlagDelegatesImplKt.functionBooleanFlag(new FlagImpl(IS_FUNCTION_WITH_NON_STABLE_PARAMETER_NAMES));
-        visibility$delegate$3 = FlagDelegatesImplKt.visibilityDelegate(new MutablePropertyReference1() { // from class: kotlinx.metadata.Attributes$visibility$14
-            @Override // kotlin.reflect.KProperty1
+        visibility$delegate$3 = FlagDelegatesImplKt.visibilityDelegate(new MutablePropertyReference1() {
+            @Override
             public Object get(Object obj) {
                 return Integer.valueOf(((KmProperty) obj).getFlags());
             }
 
-            @Override // kotlin.jvm.internal.CallableReference, kotlin.reflect.KCallable
+            @Override
             public String getName() {
                 return "flags";
             }
 
-            @Override // kotlin.jvm.internal.CallableReference
+            @Override
             public KDeclarationContainer getOwner() {
                 return Reflection.getOrCreateKotlinClass(KmProperty.class);
             }
 
-            @Override // kotlin.jvm.internal.CallableReference
+            @Override
             public String getSignature() {
                 return "getFlags()I";
             }
 
-            @Override // kotlin.reflect.KMutableProperty1
+            @Override
             public void set(Object obj, Object obj2) {
                 ((KmProperty) obj).setFlags(((Number) obj2).intValue());
             }
         });
-        modality$delegate$2 = FlagDelegatesImplKt.modalityDelegate(new MutablePropertyReference1() { // from class: kotlinx.metadata.Attributes$modality$10
-            @Override // kotlin.reflect.KProperty1
+        modality$delegate$2 = FlagDelegatesImplKt.modalityDelegate(new MutablePropertyReference1() {
+            @Override
             public Object get(Object obj) {
                 return Integer.valueOf(((KmProperty) obj).getFlags());
             }
 
-            @Override // kotlin.jvm.internal.CallableReference, kotlin.reflect.KCallable
+            @Override
             public String getName() {
                 return "flags";
             }
 
-            @Override // kotlin.jvm.internal.CallableReference
+            @Override
             public KDeclarationContainer getOwner() {
                 return Reflection.getOrCreateKotlinClass(KmProperty.class);
             }
 
-            @Override // kotlin.jvm.internal.CallableReference
+            @Override
             public String getSignature() {
                 return "getFlags()I";
             }
 
-            @Override // kotlin.reflect.KMutableProperty1
+            @Override
             public void set(Object obj, Object obj2) {
                 ((KmProperty) obj).setFlags(((Number) obj2).intValue());
             }
         });
-        kind$delegate$2 = FlagDelegatesImplKt.memberKindDelegate(new MutablePropertyReference1() { // from class: kotlinx.metadata.Attributes$kind$11
-            @Override // kotlin.reflect.KProperty1
+        kind$delegate$2 = FlagDelegatesImplKt.memberKindDelegate(new MutablePropertyReference1() {
+            @Override
             public Object get(Object obj) {
                 return Integer.valueOf(((KmProperty) obj).getFlags());
             }
 
-            @Override // kotlin.jvm.internal.CallableReference, kotlin.reflect.KCallable
+            @Override
             public String getName() {
                 return "flags";
             }
 
-            @Override // kotlin.jvm.internal.CallableReference
+            @Override
             public KDeclarationContainer getOwner() {
                 return Reflection.getOrCreateKotlinClass(KmProperty.class);
             }
 
-            @Override // kotlin.jvm.internal.CallableReference
+            @Override
             public String getSignature() {
                 return "getFlags()I";
             }
 
-            @Override // kotlin.reflect.KMutableProperty1
+            @Override
             public void set(Object obj, Object obj2) {
                 ((KmProperty) obj).setFlags(((Number) obj2).intValue());
             }
@@ -618,54 +616,54 @@ public final class Attributes {
         Flags.BooleanFlagField IS_EXPECT_PROPERTY = Flags.IS_EXPECT_PROPERTY;
         Intrinsics.checkNotNullExpressionValue(IS_EXPECT_PROPERTY, "IS_EXPECT_PROPERTY");
         isExpect$delegate$2 = FlagDelegatesImplKt.propertyBooleanFlag(new FlagImpl(IS_EXPECT_PROPERTY));
-        visibility$delegate$4 = FlagDelegatesImplKt.visibilityDelegate(new MutablePropertyReference1() { // from class: kotlinx.metadata.Attributes$visibility$18
-            @Override // kotlin.reflect.KProperty1
+        visibility$delegate$4 = FlagDelegatesImplKt.visibilityDelegate(new MutablePropertyReference1() {
+            @Override
             public Object get(Object obj) {
                 return Integer.valueOf(((KmPropertyAccessorAttributes) obj).getFlags$kotlinx_metadata());
             }
 
-            @Override // kotlin.jvm.internal.CallableReference, kotlin.reflect.KCallable
+            @Override
             public String getName() {
                 return "flags";
             }
 
-            @Override // kotlin.jvm.internal.CallableReference
+            @Override
             public KDeclarationContainer getOwner() {
                 return Reflection.getOrCreateKotlinClass(KmPropertyAccessorAttributes.class);
             }
 
-            @Override // kotlin.jvm.internal.CallableReference
+            @Override
             public String getSignature() {
                 return "getFlags$kotlinx_metadata()I";
             }
 
-            @Override // kotlin.reflect.KMutableProperty1
+            @Override
             public void set(Object obj, Object obj2) {
                 ((KmPropertyAccessorAttributes) obj).setFlags$kotlinx_metadata(((Number) obj2).intValue());
             }
         });
-        modality$delegate$3 = FlagDelegatesImplKt.modalityDelegate(new MutablePropertyReference1() { // from class: kotlinx.metadata.Attributes$modality$14
-            @Override // kotlin.reflect.KProperty1
+        modality$delegate$3 = FlagDelegatesImplKt.modalityDelegate(new MutablePropertyReference1() {
+            @Override
             public Object get(Object obj) {
                 return Integer.valueOf(((KmPropertyAccessorAttributes) obj).getFlags$kotlinx_metadata());
             }
 
-            @Override // kotlin.jvm.internal.CallableReference, kotlin.reflect.KCallable
+            @Override
             public String getName() {
                 return "flags";
             }
 
-            @Override // kotlin.jvm.internal.CallableReference
+            @Override
             public KDeclarationContainer getOwner() {
                 return Reflection.getOrCreateKotlinClass(KmPropertyAccessorAttributes.class);
             }
 
-            @Override // kotlin.jvm.internal.CallableReference
+            @Override
             public String getSignature() {
                 return "getFlags$kotlinx_metadata()I";
             }
 
-            @Override // kotlin.reflect.KMutableProperty1
+            @Override
             public void set(Object obj, Object obj2) {
                 ((KmPropertyAccessorAttributes) obj).setFlags$kotlinx_metadata(((Number) obj2).intValue());
             }
@@ -682,54 +680,54 @@ public final class Attributes {
         isNullable$delegate = FlagDelegatesImplKt.typeBooleanFlag(new FlagImpl(0, 1, 1));
         isSuspend$delegate$1 = FlagDelegatesImplKt.typeBooleanFlag(new FlagImpl(Flags.SUSPEND_TYPE.offset + 1, Flags.SUSPEND_TYPE.bitWidth, 1));
         isDefinitelyNonNull$delegate = FlagDelegatesImplKt.typeBooleanFlag(new FlagImpl(Flags.DEFINITELY_NOT_NULL_TYPE.offset + 1, Flags.DEFINITELY_NOT_NULL_TYPE.bitWidth, 1));
-        isReified$delegate = new BooleanFlagDelegate(new MutablePropertyReference1() { // from class: kotlinx.metadata.Attributes$isReified$2
-            @Override // kotlin.reflect.KProperty1
+        isReified$delegate = new BooleanFlagDelegate(new MutablePropertyReference1() {
+            @Override
             public Object get(Object obj) {
                 return Integer.valueOf(((KmTypeParameter) obj).getFlags());
             }
 
-            @Override // kotlin.jvm.internal.CallableReference, kotlin.reflect.KCallable
+            @Override
             public String getName() {
                 return "flags";
             }
 
-            @Override // kotlin.jvm.internal.CallableReference
+            @Override
             public KDeclarationContainer getOwner() {
                 return Reflection.getOrCreateKotlinClass(KmTypeParameter.class);
             }
 
-            @Override // kotlin.jvm.internal.CallableReference
+            @Override
             public String getSignature() {
                 return "getFlags()I";
             }
 
-            @Override // kotlin.reflect.KMutableProperty1
+            @Override
             public void set(Object obj, Object obj2) {
                 ((KmTypeParameter) obj).setFlags(((Number) obj2).intValue());
             }
         }, new FlagImpl(0, 1, 1));
-        visibility$delegate$5 = FlagDelegatesImplKt.visibilityDelegate(new MutablePropertyReference1() { // from class: kotlinx.metadata.Attributes$visibility$22
-            @Override // kotlin.reflect.KProperty1
+        visibility$delegate$5 = FlagDelegatesImplKt.visibilityDelegate(new MutablePropertyReference1() {
+            @Override
             public Object get(Object obj) {
                 return Integer.valueOf(((KmTypeAlias) obj).getFlags());
             }
 
-            @Override // kotlin.jvm.internal.CallableReference, kotlin.reflect.KCallable
+            @Override
             public String getName() {
                 return "flags";
             }
 
-            @Override // kotlin.jvm.internal.CallableReference
+            @Override
             public KDeclarationContainer getOwner() {
                 return Reflection.getOrCreateKotlinClass(KmTypeAlias.class);
             }
 
-            @Override // kotlin.jvm.internal.CallableReference
+            @Override
             public String getSignature() {
                 return "getFlags()I";
             }
 
-            @Override // kotlin.reflect.KMutableProperty1
+            @Override
             public void set(Object obj, Object obj2) {
                 ((KmTypeAlias) obj).setFlags(((Number) obj2).intValue());
             }
@@ -745,56 +743,56 @@ public final class Attributes {
         isNoinline$delegate = FlagDelegatesImplKt.valueParameterBooleanFlag(new FlagImpl(IS_NOINLINE));
         Flags.BooleanFlagField IS_NEGATED = Flags.IS_NEGATED;
         Intrinsics.checkNotNullExpressionValue(IS_NEGATED, "IS_NEGATED");
-        isNegated$delegate = new BooleanFlagDelegate(new MutablePropertyReference1() { // from class: kotlinx.metadata.Attributes$isNegated$2
-            @Override // kotlin.reflect.KProperty1
+        isNegated$delegate = new BooleanFlagDelegate(new MutablePropertyReference1() {
+            @Override
             public Object get(Object obj) {
                 return Integer.valueOf(((KmEffectExpression) obj).getFlags());
             }
 
-            @Override // kotlin.jvm.internal.CallableReference, kotlin.reflect.KCallable
+            @Override
             public String getName() {
                 return "flags";
             }
 
-            @Override // kotlin.jvm.internal.CallableReference
+            @Override
             public KDeclarationContainer getOwner() {
                 return Reflection.getOrCreateKotlinClass(KmEffectExpression.class);
             }
 
-            @Override // kotlin.jvm.internal.CallableReference
+            @Override
             public String getSignature() {
                 return "getFlags()I";
             }
 
-            @Override // kotlin.reflect.KMutableProperty1
+            @Override
             public void set(Object obj, Object obj2) {
                 ((KmEffectExpression) obj).setFlags(((Number) obj2).intValue());
             }
         }, new FlagImpl(IS_NEGATED));
         Flags.BooleanFlagField IS_NULL_CHECK_PREDICATE = Flags.IS_NULL_CHECK_PREDICATE;
         Intrinsics.checkNotNullExpressionValue(IS_NULL_CHECK_PREDICATE, "IS_NULL_CHECK_PREDICATE");
-        isNullCheckPredicate$delegate = new BooleanFlagDelegate(new MutablePropertyReference1() { // from class: kotlinx.metadata.Attributes$isNullCheckPredicate$2
-            @Override // kotlin.reflect.KProperty1
+        isNullCheckPredicate$delegate = new BooleanFlagDelegate(new MutablePropertyReference1() {
+            @Override
             public Object get(Object obj) {
                 return Integer.valueOf(((KmEffectExpression) obj).getFlags());
             }
 
-            @Override // kotlin.jvm.internal.CallableReference, kotlin.reflect.KCallable
+            @Override
             public String getName() {
                 return "flags";
             }
 
-            @Override // kotlin.jvm.internal.CallableReference
+            @Override
             public KDeclarationContainer getOwner() {
                 return Reflection.getOrCreateKotlinClass(KmEffectExpression.class);
             }
 
-            @Override // kotlin.jvm.internal.CallableReference
+            @Override
             public String getSignature() {
                 return "getFlags()I";
             }
 
-            @Override // kotlin.reflect.KMutableProperty1
+            @Override
             public void set(Object obj, Object obj2) {
                 ((KmEffectExpression) obj).setFlags(((Number) obj2).intValue());
             }

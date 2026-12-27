@@ -6,31 +6,28 @@ import android.os.IBinder;
 import android.os.IInterface;
 import android.os.Parcel;
 import android.os.RemoteException;
-/* loaded from: classes5.dex */
 public interface IAppMetricaService extends IInterface {
     public static final String DESCRIPTOR = "io.appmetrica.analytics.internal.IAppMetricaService";
 
-    /* loaded from: classes5.dex */
     public static class Default implements IAppMetricaService {
-        @Override // android.os.IInterface
+        @Override
         public IBinder asBinder() {
             return null;
         }
 
-        @Override // io.appmetrica.analytics.internal.IAppMetricaService
+        @Override
         public void pauseUserSession(Bundle bundle) throws RemoteException {
         }
 
-        @Override // io.appmetrica.analytics.internal.IAppMetricaService
+        @Override
         public void reportData(int i, Bundle bundle) throws RemoteException {
         }
 
-        @Override // io.appmetrica.analytics.internal.IAppMetricaService
+        @Override
         public void resumeUserSession(Bundle bundle) throws RemoteException {
         }
     }
 
-    /* loaded from: classes5.dex */
     public static abstract class Stub extends Binder implements IAppMetricaService {
         public Stub() {
             attachInterface(this, IAppMetricaService.DESCRIPTOR);
@@ -47,12 +44,12 @@ public interface IAppMetricaService extends IInterface {
             return new b(iBinder);
         }
 
-        @Override // android.os.IInterface
+        @Override
         public IBinder asBinder() {
             return this;
         }
 
-        @Override // android.os.Binder
+        @Override
         public boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) throws RemoteException {
             if (i >= 1 && i <= 16777215) {
                 parcel.enforceInterface(IAppMetricaService.DESCRIPTOR);
@@ -74,7 +71,6 @@ public interface IAppMetricaService extends IInterface {
         }
     }
 
-    /* loaded from: classes5.dex */
     public static class _Parcel {
     }
 

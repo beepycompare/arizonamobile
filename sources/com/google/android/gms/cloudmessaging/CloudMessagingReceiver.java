@@ -22,14 +22,10 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
-/* compiled from: com.google.android.gms:play-services-cloud-messaging@@17.2.0 */
-/* loaded from: classes4.dex */
 public abstract class CloudMessagingReceiver extends BroadcastReceiver {
     private static SoftReference zza;
     private static SoftReference zzb;
 
-    /* compiled from: com.google.android.gms:play-services-cloud-messaging@@17.2.0 */
-    /* loaded from: classes4.dex */
     public static final class IntentActionKeys {
         public static final String NOTIFICATION_DISMISS = "com.google.firebase.messaging.NOTIFICATION_DISMISS";
         public static final String NOTIFICATION_OPEN = "com.google.firebase.messaging.NOTIFICATION_OPEN";
@@ -38,8 +34,6 @@ public abstract class CloudMessagingReceiver extends BroadcastReceiver {
         }
     }
 
-    /* compiled from: com.google.android.gms:play-services-cloud-messaging@@17.2.0 */
-    /* loaded from: classes4.dex */
     public static final class IntentKeys {
         public static final String PENDING_INTENT = "pending_intent";
         public static final String WRAPPED_INTENT = "wrapped_intent";
@@ -90,23 +84,22 @@ public abstract class CloudMessagingReceiver extends BroadcastReceiver {
     protected void onNotificationDismissed(Context context, Bundle bundle) {
     }
 
-    @Override // android.content.BroadcastReceiver
+    @Override
     public final void onReceive(final Context context, final Intent intent) {
         if (intent == null) {
             return;
         }
         final boolean isOrderedBroadcast = isOrderedBroadcast();
         final BroadcastReceiver.PendingResult goAsync = goAsync();
-        getBroadcastExecutor().execute(new Runnable() { // from class: com.google.android.gms.cloudmessaging.zzh
-            @Override // java.lang.Runnable
+        getBroadcastExecutor().execute(new Runnable() {
+            @Override
             public final void run() {
                 CloudMessagingReceiver.this.zza(intent, context, isOrderedBroadcast, goAsync);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zza(Intent intent, final Context context, boolean z, BroadcastReceiver.PendingResult pendingResult) {
+    final void zza(Intent intent, final Context context, boolean z, BroadcastReceiver.PendingResult pendingResult) {
         Executor executor;
         int i;
         try {
@@ -129,8 +122,8 @@ public abstract class CloudMessagingReceiver extends BroadcastReceiver {
                             zzb = new SoftReference(executor);
                         }
                     }
-                    executor.execute(new Runnable() { // from class: com.google.android.gms.cloudmessaging.zzg
-                        @Override // java.lang.Runnable
+                    executor.execute(new Runnable() {
+                        @Override
                         public final void run() {
                             Task zzc;
                             CloudMessage cloudMessage2 = cloudMessage;
@@ -148,13 +141,13 @@ public abstract class CloudMessagingReceiver extends BroadcastReceiver {
                                 zzc = zzv.zzb(context2).zzc(2, bundle);
                             }
                             final CountDownLatch countDownLatch2 = countDownLatch;
-                            zzc.addOnCompleteListener(new Executor() { // from class: com.google.android.gms.cloudmessaging.zze
-                                @Override // java.util.concurrent.Executor
+                            zzc.addOnCompleteListener(new Executor() {
+                                @Override
                                 public final void execute(Runnable runnable) {
                                     runnable.run();
                                 }
-                            }, new OnCompleteListener() { // from class: com.google.android.gms.cloudmessaging.zzf
-                                @Override // com.google.android.gms.tasks.OnCompleteListener
+                            }, new OnCompleteListener() {
+                                @Override
                                 public final void onComplete(Task task) {
                                     countDownLatch2.countDown();
                                 }

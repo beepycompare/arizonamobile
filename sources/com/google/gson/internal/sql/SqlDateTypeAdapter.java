@@ -14,10 +14,9 @@ import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.TimeZone;
-/* loaded from: classes5.dex */
 final class SqlDateTypeAdapter extends TypeAdapter<Date> {
-    static final TypeAdapterFactory FACTORY = new TypeAdapterFactory() { // from class: com.google.gson.internal.sql.SqlDateTypeAdapter.1
-        @Override // com.google.gson.TypeAdapterFactory
+    static final TypeAdapterFactory FACTORY = new TypeAdapterFactory() {
+        @Override
         public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> typeToken) {
             if (typeToken.getRawType() == Date.class) {
                 return new SqlDateTypeAdapter();
@@ -31,7 +30,7 @@ final class SqlDateTypeAdapter extends TypeAdapter<Date> {
         this.format = new SimpleDateFormat("MMM d, yyyy");
     }
 
-    @Override // com.google.gson.TypeAdapter
+    @Override
     public Date read(JsonReader jsonReader) throws IOException {
         Date date;
         if (jsonReader.peek() == JsonToken.NULL) {
@@ -51,7 +50,7 @@ final class SqlDateTypeAdapter extends TypeAdapter<Date> {
         return date;
     }
 
-    @Override // com.google.gson.TypeAdapter
+    @Override
     public void write(JsonWriter jsonWriter, Date date) throws IOException {
         String format;
         if (date == null) {

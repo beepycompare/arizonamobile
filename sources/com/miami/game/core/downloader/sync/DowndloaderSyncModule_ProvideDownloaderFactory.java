@@ -5,7 +5,6 @@ import com.miami.game.core.files.Files;
 import dagger.internal.Factory;
 import dagger.internal.Preconditions;
 import dagger.internal.Provider;
-/* loaded from: classes3.dex */
 public final class DowndloaderSyncModule_ProvideDownloaderFactory implements Factory<Files> {
     private final Provider<Context> contextProvider;
     private final DowndloaderSyncModule module;
@@ -15,7 +14,7 @@ public final class DowndloaderSyncModule_ProvideDownloaderFactory implements Fac
         this.contextProvider = contextProvider;
     }
 
-    @Override // javax.inject.Provider, jakarta.inject.Provider
+    @Override
     public Files get() {
         return provideDownloader(this.module, this.contextProvider.get());
     }

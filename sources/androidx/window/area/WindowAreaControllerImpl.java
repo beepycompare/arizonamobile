@@ -26,9 +26,7 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.Reflection;
 import kotlinx.coroutines.flow.Flow;
 import kotlinx.coroutines.flow.FlowKt;
-/* compiled from: WindowAreaControllerImpl.kt */
 @Metadata(d1 = {"\u0000\u008a\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010 \n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\b\u0001\u0018\u0000 62\u00020\u0001:\u0003456B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0010\u0010\u0019\u001a\u00020\u001a2\u0006\u0010\u001b\u001a\u00020\bH\u0002J\u0010\u0010\u001c\u001a\u00020\u001a2\u0006\u0010\u001d\u001a\u00020\u001eH\u0002J \u0010\u001f\u001a\u00020\u001a2\u0006\u0010 \u001a\u00020!2\u0006\u0010\u001b\u001a\u00020\n2\u0006\u0010\"\u001a\u00020#H\u0002J\u0010\u0010$\u001a\u00020\r2\u0006\u0010%\u001a\u00020\u0012H\u0002J(\u0010&\u001a\u00020\u001a2\u0006\u0010'\u001a\u00020(2\u0006\u0010)\u001a\u00020*2\u0006\u0010+\u001a\u00020,2\u0006\u0010-\u001a\u00020.H\u0016J(\u0010/\u001a\u00020\u001a2\u0006\u0010'\u001a\u00020(2\u0006\u0010)\u001a\u00020*2\u0006\u0010+\u001a\u00020,2\u0006\u00100\u001a\u000201H\u0016J \u00102\u001a\u00020\u001a2\u0006\u0010)\u001a\u00020*2\u0006\u0010+\u001a\u00020,2\u0006\u0010-\u001a\u00020.H\u0002J \u00103\u001a\u00020\u001a2\u0006\u0010)\u001a\u00020*2\u0006\u0010+\u001a\u00020,2\u0006\u00100\u001a\u000201H\u0002R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\b0\u0007X\u0082.¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\nX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\nX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\rX\u0082\u000e¢\u0006\u0002\n\u0000R*\u0010\u000f\u001a\u001e\u0012\u0004\u0012\u00020\u0011\u0012\u0004\u0012\u00020\u00120\u0010j\u000e\u0012\u0004\u0012\u00020\u0011\u0012\u0004\u0012\u00020\u0012`\u0013X\u0082\u0004¢\u0006\u0002\n\u0000R \u0010\u0014\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00120\u00160\u00158VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u0017\u0010\u0018¨\u00067"}, d2 = {"Landroidx/window/area/WindowAreaControllerImpl;", "Landroidx/window/area/WindowAreaController;", "windowAreaComponent", "Landroidx/window/extensions/area/WindowAreaComponent;", "<init>", "(Landroidx/window/extensions/area/WindowAreaComponent;)V", "rearDisplaySessionConsumer", "Landroidx/window/reflection/Consumer2;", "", "currentRearDisplayModeStatus", "Landroidx/window/area/WindowAreaCapability$Status;", "currentRearDisplayPresentationStatus", "activeWindowAreaSession", "", "presentationSessionActive", "currentWindowAreaInfoMap", "Ljava/util/HashMap;", "", "Landroidx/window/area/WindowAreaInfo;", "Lkotlin/collections/HashMap;", "windowAreaInfos", "Lkotlinx/coroutines/flow/Flow;", "", "getWindowAreaInfos", "()Lkotlinx/coroutines/flow/Flow;", "updateRearDisplayAvailability", "", "status", "updateRearDisplayPresentationAvailability", "extensionWindowAreaStatus", "Landroidx/window/extensions/area/ExtensionWindowAreaStatus;", "updateRearDisplayWindowArea", "operation", "Landroidx/window/area/WindowAreaCapability$Operation;", "metrics", "Landroidx/window/layout/WindowMetrics;", "shouldRemoveWindowAreaInfo", "windowAreaInfo", "transferActivityToWindowArea", "token", "Landroid/os/Binder;", "activity", "Landroid/app/Activity;", "executor", "Ljava/util/concurrent/Executor;", "windowAreaSessionCallback", "Landroidx/window/area/WindowAreaSessionCallback;", "presentContentOnWindowArea", "windowAreaPresentationSessionCallback", "Landroidx/window/area/WindowAreaPresentationSessionCallback;", "startRearDisplayMode", "startRearDisplayPresentationMode", "RearDisplaySessionConsumer", "RearDisplayPresentationSessionConsumer", "Companion", "window_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class WindowAreaControllerImpl extends WindowAreaController {
     private static final String REAR_DISPLAY_BINDER_DESCRIPTOR = "WINDOW_AREA_REAR_DISPLAY";
     private boolean activeWindowAreaSession;
@@ -49,12 +47,11 @@ public final class WindowAreaControllerImpl extends WindowAreaController {
         this.currentWindowAreaInfoMap = new HashMap<>();
     }
 
-    @Override // androidx.window.area.WindowAreaController
+    @Override
     public Flow<List<WindowAreaInfo>> getWindowAreaInfos() {
         return FlowKt.callbackFlow(new WindowAreaControllerImpl$windowAreaInfos$1(this, null));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void updateRearDisplayAvailability(int i) {
         WindowMetricsCalculator.Companion companion = WindowMetricsCalculator.Companion;
         DisplayMetrics rearDisplayMetrics = this.windowAreaComponent.getRearDisplayMetrics();
@@ -64,7 +61,6 @@ public final class WindowAreaControllerImpl extends WindowAreaController {
         updateRearDisplayWindowArea(WindowAreaCapability.Operation.OPERATION_TRANSFER_ACTIVITY_TO_AREA, this.currentRearDisplayModeStatus, fromDisplayMetrics$window_release);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void updateRearDisplayPresentationAvailability(ExtensionWindowAreaStatus extensionWindowAreaStatus) {
         this.currentRearDisplayPresentationStatus = WindowAreaAdapter.translate$window_release$default(WindowAreaAdapter.INSTANCE, extensionWindowAreaStatus.getWindowAreaStatus(), this.presentationSessionActive, 0, 4, null);
         WindowMetricsCalculator.Companion companion = WindowMetricsCalculator.Companion;
@@ -101,15 +97,15 @@ public final class WindowAreaControllerImpl extends WindowAreaController {
         return true;
     }
 
-    @Override // androidx.window.area.WindowAreaController
+    @Override
     public void transferActivityToWindowArea(Binder token, Activity activity, Executor executor, final WindowAreaSessionCallback windowAreaSessionCallback) {
         Intrinsics.checkNotNullParameter(token, "token");
         Intrinsics.checkNotNullParameter(activity, "activity");
         Intrinsics.checkNotNullParameter(executor, "executor");
         Intrinsics.checkNotNullParameter(windowAreaSessionCallback, "windowAreaSessionCallback");
         if (!Intrinsics.areEqual(token.getInterfaceDescriptor(), REAR_DISPLAY_BINDER_DESCRIPTOR)) {
-            executor.execute(new Runnable() { // from class: androidx.window.area.WindowAreaControllerImpl$$ExternalSyntheticLambda1
-                @Override // java.lang.Runnable
+            executor.execute(new Runnable() {
+                @Override
                 public final void run() {
                     WindowAreaSessionCallback.this.onSessionEnded(new IllegalArgumentException("Invalid WindowAreaInfo token"));
                 }
@@ -119,15 +115,15 @@ public final class WindowAreaControllerImpl extends WindowAreaController {
         }
     }
 
-    @Override // androidx.window.area.WindowAreaController
+    @Override
     public void presentContentOnWindowArea(Binder token, Activity activity, Executor executor, final WindowAreaPresentationSessionCallback windowAreaPresentationSessionCallback) {
         Intrinsics.checkNotNullParameter(token, "token");
         Intrinsics.checkNotNullParameter(activity, "activity");
         Intrinsics.checkNotNullParameter(executor, "executor");
         Intrinsics.checkNotNullParameter(windowAreaPresentationSessionCallback, "windowAreaPresentationSessionCallback");
         if (!Intrinsics.areEqual(token.getInterfaceDescriptor(), REAR_DISPLAY_BINDER_DESCRIPTOR)) {
-            executor.execute(new Runnable() { // from class: androidx.window.area.WindowAreaControllerImpl$$ExternalSyntheticLambda0
-                @Override // java.lang.Runnable
+            executor.execute(new Runnable() {
+                @Override
                 public final void run() {
                     WindowAreaPresentationSessionCallback.this.onSessionEnded(new IllegalArgumentException("Invalid WindowAreaInfo token"));
                 }
@@ -159,15 +155,13 @@ public final class WindowAreaControllerImpl extends WindowAreaController {
         this.windowAreaComponent.startRearDisplayPresentationSession(activity, new RearDisplayPresentationSessionConsumer(this, executor, windowAreaPresentationSessionCallback, this.windowAreaComponent));
     }
 
-    /* compiled from: WindowAreaControllerImpl.kt */
     @Metadata(d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0004\b\u0080\u0004\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001B\u001f\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\u0006\u0010\u0005\u001a\u00020\u0006\u0012\u0006\u0010\u0007\u001a\u00020\b¢\u0006\u0004\b\t\u0010\nJ\u0010\u0010\r\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u0002H\u0016J\b\u0010\u0010\u001a\u00020\u000eH\u0002J\b\u0010\u0011\u001a\u00020\u000eH\u0002R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0006X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\bX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u000b\u001a\u0004\u0018\u00010\fX\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\u0012"}, d2 = {"Landroidx/window/area/WindowAreaControllerImpl$RearDisplaySessionConsumer;", "Landroidx/window/reflection/Consumer2;", "", "executor", "Ljava/util/concurrent/Executor;", "appCallback", "Landroidx/window/area/WindowAreaSessionCallback;", "extensionsComponent", "Landroidx/window/extensions/area/WindowAreaComponent;", "<init>", "(Landroidx/window/area/WindowAreaControllerImpl;Ljava/util/concurrent/Executor;Landroidx/window/area/WindowAreaSessionCallback;Landroidx/window/extensions/area/WindowAreaComponent;)V", "session", "Landroidx/window/area/WindowAreaSession;", "accept", "", "value", "onSessionStarted", "onSessionFinished", "window_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public final class RearDisplaySessionConsumer implements Consumer2<Integer> {
         private final WindowAreaSessionCallback appCallback;
         private final Executor executor;
         private final WindowAreaComponent extensionsComponent;
         private WindowAreaSession session;
-        final /* synthetic */ WindowAreaControllerImpl this$0;
+        final WindowAreaControllerImpl this$0;
 
         public RearDisplaySessionConsumer(WindowAreaControllerImpl windowAreaControllerImpl, Executor executor, WindowAreaSessionCallback appCallback, WindowAreaComponent extensionsComponent) {
             Intrinsics.checkNotNullParameter(executor, "executor");
@@ -179,8 +173,8 @@ public final class WindowAreaControllerImpl extends WindowAreaController {
             this.extensionsComponent = extensionsComponent;
         }
 
-        @Override // androidx.window.reflection.Consumer2
-        public /* bridge */ /* synthetic */ void accept(Integer num) {
+        @Override
+        public void accept(Integer num) {
             accept(num.intValue());
         }
 
@@ -200,8 +194,8 @@ public final class WindowAreaControllerImpl extends WindowAreaController {
         private final void onSessionStarted() {
             final RearDisplaySessionImpl rearDisplaySessionImpl = new RearDisplaySessionImpl(this.extensionsComponent);
             this.session = rearDisplaySessionImpl;
-            this.executor.execute(new Runnable() { // from class: androidx.window.area.WindowAreaControllerImpl$RearDisplaySessionConsumer$$ExternalSyntheticLambda0
-                @Override // java.lang.Runnable
+            this.executor.execute(new Runnable() {
+                @Override
                 public final void run() {
                     WindowAreaControllerImpl.RearDisplaySessionConsumer.this.appCallback.onSessionStarted(rearDisplaySessionImpl);
                 }
@@ -211,8 +205,8 @@ public final class WindowAreaControllerImpl extends WindowAreaController {
         private final void onSessionFinished() {
             this.this$0.activeWindowAreaSession = false;
             this.session = null;
-            this.executor.execute(new Runnable() { // from class: androidx.window.area.WindowAreaControllerImpl$RearDisplaySessionConsumer$$ExternalSyntheticLambda1
-                @Override // java.lang.Runnable
+            this.executor.execute(new Runnable() {
+                @Override
                 public final void run() {
                     WindowAreaControllerImpl.RearDisplaySessionConsumer.this.appCallback.onSessionEnded(null);
                 }
@@ -220,13 +214,11 @@ public final class WindowAreaControllerImpl extends WindowAreaController {
         }
     }
 
-    /* compiled from: WindowAreaControllerImpl.kt */
     @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u0002\n\u0002\b\u0002\b\u0080\u0004\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001B\u001f\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\u0006\u0010\u0005\u001a\u00020\u0006\u0012\u0006\u0010\u0007\u001a\u00020\b¢\u0006\u0004\b\t\u0010\nJ\u0010\u0010\f\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u0002H\u0016R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0006X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\u0002X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\u000f"}, d2 = {"Landroidx/window/area/WindowAreaControllerImpl$RearDisplayPresentationSessionConsumer;", "Landroidx/window/reflection/Consumer2;", "", "executor", "Ljava/util/concurrent/Executor;", "windowAreaPresentationSessionCallback", "Landroidx/window/area/WindowAreaPresentationSessionCallback;", "windowAreaComponent", "Landroidx/window/extensions/area/WindowAreaComponent;", "<init>", "(Landroidx/window/area/WindowAreaControllerImpl;Ljava/util/concurrent/Executor;Landroidx/window/area/WindowAreaPresentationSessionCallback;Landroidx/window/extensions/area/WindowAreaComponent;)V", "lastReportedSessionStatus", "accept", "", "value", "window_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public final class RearDisplayPresentationSessionConsumer implements Consumer2<Integer> {
         private final Executor executor;
         private int lastReportedSessionStatus;
-        final /* synthetic */ WindowAreaControllerImpl this$0;
+        final WindowAreaControllerImpl this$0;
         private final WindowAreaComponent windowAreaComponent;
         private final WindowAreaPresentationSessionCallback windowAreaPresentationSessionCallback;
 
@@ -240,8 +232,8 @@ public final class WindowAreaControllerImpl extends WindowAreaController {
             this.windowAreaComponent = windowAreaComponent;
         }
 
-        @Override // androidx.window.reflection.Consumer2
-        public /* bridge */ /* synthetic */ void accept(Integer num) {
+        @Override
+        public void accept(Integer num) {
             accept(num.intValue());
         }
 
@@ -250,16 +242,15 @@ public final class WindowAreaControllerImpl extends WindowAreaController {
             this.lastReportedSessionStatus = i;
             Executor executor = this.executor;
             final WindowAreaControllerImpl windowAreaControllerImpl = this.this$0;
-            executor.execute(new Runnable() { // from class: androidx.window.area.WindowAreaControllerImpl$RearDisplayPresentationSessionConsumer$$ExternalSyntheticLambda0
-                @Override // java.lang.Runnable
+            executor.execute(new Runnable() {
+                @Override
                 public final void run() {
                     WindowAreaControllerImpl.RearDisplayPresentationSessionConsumer.accept$lambda$0(i, i2, this, windowAreaControllerImpl);
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static final void accept$lambda$0(int i, int i2, RearDisplayPresentationSessionConsumer rearDisplayPresentationSessionConsumer, WindowAreaControllerImpl windowAreaControllerImpl) {
+        static final void accept$lambda$0(int i, int i2, RearDisplayPresentationSessionConsumer rearDisplayPresentationSessionConsumer, WindowAreaControllerImpl windowAreaControllerImpl) {
             if (i == 0) {
                 windowAreaControllerImpl.presentationSessionActive = false;
                 rearDisplayPresentationSessionConsumer.windowAreaPresentationSessionCallback.onSessionEnded(null);
@@ -281,11 +272,9 @@ public final class WindowAreaControllerImpl extends WindowAreaController {
         }
     }
 
-    /* compiled from: WindowAreaControllerImpl.kt */
     @Metadata(d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0002\b\u0080\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u0010\u0010\u0004\u001a\u0004\u0018\u00010\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u0007"}, d2 = {"Landroidx/window/area/WindowAreaControllerImpl$Companion;", "", "<init>", "()V", "TAG", "", "REAR_DISPLAY_BINDER_DESCRIPTOR", "window_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

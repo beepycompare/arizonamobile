@@ -7,22 +7,19 @@ import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import com.google.android.gms.common.server.response.FastJsonResponse;
 import java.util.ArrayList;
 import java.util.Map;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class zal extends AbstractSafeParcelable {
     public static final Parcelable.Creator<zal> CREATOR = new zap();
     final int zaa;
     final String zab;
     final ArrayList zac;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zal(int i, String str, ArrayList arrayList) {
+    zal(int i, String str, ArrayList arrayList) {
         this.zaa = i;
         this.zab = str;
         this.zac = arrayList;
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public final void writeToParcel(Parcel parcel, int i) {
         int i2 = this.zaa;
         int beginObjectHeader = SafeParcelWriter.beginObjectHeader(parcel);
@@ -32,8 +29,7 @@ public final class zal extends AbstractSafeParcelable {
         SafeParcelWriter.finishObjectHeader(parcel, beginObjectHeader);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zal(String str, Map map) {
+    zal(String str, Map map) {
         ArrayList arrayList;
         this.zaa = 1;
         this.zab = str;

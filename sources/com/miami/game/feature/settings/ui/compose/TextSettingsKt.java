@@ -1,93 +1,26 @@
 package com.miami.game.feature.settings.ui.compose;
 
-import androidx.compose.foundation.layout.OffsetKt;
-import androidx.compose.material3.MaterialTheme;
-import androidx.compose.material3.TextKt;
 import androidx.compose.runtime.Composer;
-import androidx.compose.runtime.ComposerKt;
 import androidx.compose.runtime.RecomposeScopeImplKt;
-import androidx.compose.runtime.ScopeUpdateScope;
 import androidx.compose.ui.Modifier;
-import androidx.compose.ui.graphics.Color;
-import androidx.compose.ui.text.style.TextAlign;
-import androidx.compose.ui.unit.Dp;
-import androidx.media3.exoplayer.RendererCapabilities;
-import com.miami.game.ui.theme.TypeKt;
 import kotlin.Metadata;
 import kotlin.Unit;
-import kotlin.jvm.functions.Function2;
-import kotlin.jvm.internal.Intrinsics;
-/* compiled from: TextSettings.kt */
 @Metadata(d1 = {"\u0000 \n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\u001a1\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u0005H\u0007b\u0002\b\u0007b\f\b\b\u0012\b\b\t\u0012\u0004\b\b(\n¢\u0006\u0002\u0010\u0006¨\u0006\u000b"}, d2 = {"TextSettings", "", "text", "", "modifier", "Landroidx/compose/ui/Modifier;", "(Ljava/lang/String;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V", "Landroidx/compose/runtime/Composable;", "Landroidx/compose/runtime/ComposableTarget;", "applier", "androidx.compose.ui.UiComposable", "settings"}, k = 2, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class TextSettingsKt {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit TextSettings$lambda$0(String str, Modifier modifier, int i, int i2, Composer composer, int i3) {
+    static final Unit TextSettings$lambda$0(String str, Modifier modifier, int i, int i2, Composer composer, int i3) {
         TextSettings(str, modifier, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), i2);
         return Unit.INSTANCE;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:23:0x004a  */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x004c  */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x0055  */
-    /* JADX WARN: Removed duplicated region for block: B:37:0x00e4  */
-    /* JADX WARN: Removed duplicated region for block: B:40:0x00ef  */
-    /* JADX WARN: Removed duplicated region for block: B:42:? A[RETURN, SYNTHETIC] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final void TextSettings(final String text, Modifier modifier, Composer composer, final int i, final int i2) {
-        int i3;
-        final Object obj;
-        Composer composer2;
-        ScopeUpdateScope endRestartGroup;
-        Intrinsics.checkNotNullParameter(text, "text");
-        Composer startRestartGroup = composer.startRestartGroup(-1473964271);
-        ComposerKt.sourceInformation(startRestartGroup, "C(TextSettings)N(text,modifier)19@691L10,20@732L13,16@612L237:TextSettings.kt#1gr92h");
-        if ((i & 6) == 0) {
-            i3 = i | (startRestartGroup.changed(text) ? 4 : 2);
-        } else {
-            i3 = i;
-        }
-        int i4 = i2 & 2;
-        if (i4 != 0) {
-            i3 |= 48;
-        } else if ((i & 48) == 0) {
-            obj = modifier;
-            i3 |= startRestartGroup.changed(obj) ? 32 : 16;
-            if (startRestartGroup.shouldExecute((i3 & 19) == 18, i3 & 1)) {
-                composer2 = startRestartGroup;
-                composer2.skipToGroupEnd();
-            } else {
-                Modifier.Companion companion = i4 != 0 ? Modifier.Companion : obj;
-                if (ComposerKt.isTraceInProgress()) {
-                    ComposerKt.traceEventStart(-1473964271, i3, -1, "com.miami.game.feature.settings.ui.compose.TextSettings (TextSettings.kt:15)");
-                }
-                Modifier modifier2 = companion;
-                composer2 = startRestartGroup;
-                TextKt.m3157TextNvy7gAk(text, OffsetKt.m1010offsetVpY3zN4$default(companion, 0.0f, Dp.m8160constructorimpl(-Dp.m8160constructorimpl(1.0f)), 1, null), Color.Companion.m5385getWhite0d7_KjU(), null, TypeKt.m9923dpToSp8Feqmps(Dp.m8160constructorimpl(20.0f), startRestartGroup, 6), null, null, null, 0L, null, TextAlign.m8031boximpl(TextAlign.Companion.m8038getCentere0LSkKk()), 0L, 0, false, 0, 0, null, MaterialTheme.INSTANCE.getTypography(startRestartGroup, 6).getBodySmall(), composer2, (i3 & 14) | RendererCapabilities.DECODER_SUPPORT_MASK, 0, 130024);
-                if (ComposerKt.isTraceInProgress()) {
-                    ComposerKt.traceEventEnd();
-                }
-                obj = modifier2;
-            }
-            endRestartGroup = composer2.endRestartGroup();
-            if (endRestartGroup == null) {
-                endRestartGroup.updateScope(new Function2() { // from class: com.miami.game.feature.settings.ui.compose.TextSettingsKt$$ExternalSyntheticLambda0
-                    @Override // kotlin.jvm.functions.Function2
-                    public final Object invoke(Object obj2, Object obj3) {
-                        return TextSettingsKt.TextSettings$lambda$0(text, obj, i, i2, (Composer) obj2, ((Integer) obj3).intValue());
-                    }
-                });
-                return;
-            }
-            return;
-        }
-        obj = modifier;
-        if (startRestartGroup.shouldExecute((i3 & 19) == 18, i3 & 1)) {
-        }
-        endRestartGroup = composer2.endRestartGroup();
-        if (endRestartGroup == null) {
-        }
+    public static final void TextSettings(final java.lang.String r29, androidx.compose.ui.Modifier r30, androidx.compose.runtime.Composer r31, final int r32, final int r33) {
+        /*
+            Method dump skipped, instructions count: 252
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.miami.game.feature.settings.ui.compose.TextSettingsKt.TextSettings(java.lang.String, androidx.compose.ui.Modifier, androidx.compose.runtime.Composer, int, int):void");
     }
 }

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/sets_page" android:background="@color/rewards_sets_panel_bg" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="vertical" android:paddingLeft="@dimen/_20sdp" android:paddingTop="@dimen/_12sdp" android:paddingRight="@dimen/_20sdp" android:paddingBottom="@dimen/_14sdp" android:layout_width="match_parent" android:layout_height="match_parent">
+        <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+            <ru.mrlargha.commonui.utils.ui.CustomCardView android:layout_gravity="center" android:id="@+id/sets_back_button" android:layout_width="wrap_content" android:layout_height="@dimen/_22sdp" app:backgroundMainColor="@color/rewards_sets_header_button_bg" app:borderMainColor="@color/rewards_sets_button_border" app:borderWidth="@dimen/_1sdp" app:corners="@dimen/_4sdp">
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:paddingLeft="@dimen/_9sdp" android:paddingRight="@dimen/_10sdp" android:layout_width="wrap_content" android:layout_height="match_parent">
+                    <ImageView android:layout_width="@dimen/_4sdp" android:layout_height="@dimen/_7sdp" android:src="@drawable/rewards_sets_ic_back" android:importantForAccessibility="no"/>
+                    <TextView android:textSize="@dimen/_7sdp" android:textColor="@color/white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/_6sdp" android:text="@string/rewards_sets_back" android:includeFontPadding="false" android:fontFamily="@font/onest_medium"/>
+                </LinearLayout>
+            </ru.mrlargha.commonui.utils.ui.CustomCardView>
+            <LinearLayout android:gravity="center_horizontal" android:layout_gravity="center" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                <TextView android:textSize="@dimen/_16sdp" android:textColor="@color/white" android:id="@+id/sets_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:includeFontPadding="false" android:textAllCaps="true" android:fontFamily="@font/headingnow_67"/>
+                <TextView android:textSize="@dimen/_6sdp" android:textColor="@color/rewards_sets_subtitle" android:id="@+id/sets_subtitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_4sdp" android:maxLines="1" android:includeFontPadding="false" android:fontFamily="@font/onest_medium"/>
+            </LinearLayout>
+            <ImageView android:layout_gravity="center" android:id="@+id/sets_close_button" android:layout_width="@dimen/_22sdp" android:layout_height="@dimen/_22sdp" android:src="@drawable/linking_exit_ic" android:scaleType="fitCenter" android:contentDescription="@string/rewards_sets_close"/>
+        </FrameLayout>
+        <LinearLayout android:orientation="horizontal" android:id="@+id/sets_container" android:layout_width="match_parent" android:layout_height="0dp" android:layout_marginTop="@dimen/_10sdp" android:layout_weight="1"/>
+    </LinearLayout>
+</FrameLayout>

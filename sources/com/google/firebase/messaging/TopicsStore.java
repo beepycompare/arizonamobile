@@ -8,9 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.concurrent.Executor;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public final class TopicsStore {
+final class TopicsStore {
     private static final String DIVIDER_QUEUE_OPERATIONS = ",";
     static final String KEY_TOPIC_OPERATIONS_QUEUE = "topic_operation_queue";
     static final String PREFERENCES = "com.google.android.gms.appid";
@@ -51,18 +49,15 @@ public final class TopicsStore {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public synchronized TopicOperation getNextTopicOperation() {
+    synchronized TopicOperation getNextTopicOperation() {
         return TopicOperation.from(this.topicOperationsQueue.peek());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public synchronized boolean addTopicOperation(TopicOperation topicOperation) {
+    synchronized boolean addTopicOperation(TopicOperation topicOperation) {
         return this.topicOperationsQueue.add(topicOperation.serialize());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public synchronized boolean removeTopicOperation(TopicOperation topicOperation) {
+    synchronized boolean removeTopicOperation(TopicOperation topicOperation) {
         return this.topicOperationsQueue.remove(topicOperation.serialize());
     }
 

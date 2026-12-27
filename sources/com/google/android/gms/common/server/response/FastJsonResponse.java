@@ -16,12 +16,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public abstract class FastJsonResponse {
 
-    /* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-    /* loaded from: classes4.dex */
     public interface FieldConverter<I, O> {
         int zaa();
 
@@ -32,8 +28,7 @@ public abstract class FastJsonResponse {
         Object zad(Object obj);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public static final Object zaD(Field field, Object obj) {
+    protected static final Object zaD(Field field, Object obj) {
         return field.zaj() != null ? field.zai(obj) : obj;
     }
 
@@ -276,8 +271,6 @@ public abstract class FastJsonResponse {
         throw new UnsupportedOperationException("Double list not supported");
     }
 
-    /* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-    /* loaded from: classes4.dex */
     public static class Field<I, O> extends AbstractSafeParcelable {
         public static final zaj CREATOR = new zaj();
         protected final int zaa;
@@ -292,8 +285,7 @@ public abstract class FastJsonResponse {
         private zan zaj;
         private final FieldConverter zak;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public Field(int i, int i2, boolean z, int i3, boolean z2, String str, int i4, String str2, com.google.android.gms.common.server.converter.zaa zaaVar) {
+        Field(int i, int i2, boolean z, int i3, boolean z2, String str, int i4, String str2, com.google.android.gms.common.server.converter.zaa zaaVar) {
             this.zai = i;
             this.zaa = i2;
             this.zab = z;
@@ -382,7 +374,7 @@ public abstract class FastJsonResponse {
             return add.toString();
         }
 
-        @Override // android.os.Parcelable
+        @Override
         public final void writeToParcel(Parcel parcel, int i) {
             int i2 = this.zai;
             int beginObjectHeader = SafeParcelWriter.beginObjectHeader(parcel);
@@ -457,7 +449,7 @@ public abstract class FastJsonResponse {
             return fieldConverter.zac(obj);
         }
 
-        final /* synthetic */ FieldConverter zaj() {
+        final FieldConverter zaj() {
             return this.zak;
         }
 
@@ -479,8 +471,7 @@ public abstract class FastJsonResponse {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public Object getFieldValue(Field field) {
+    protected Object getFieldValue(Field field) {
         String str = field.zae;
         if (field.zag == null) {
             return getValueObject(str);
@@ -644,8 +635,7 @@ public abstract class FastJsonResponse {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public boolean isFieldSet(Field field) {
+    protected boolean isFieldSet(Field field) {
         if (field.zac == 11) {
             if (field.zad) {
                 String str = field.zae;

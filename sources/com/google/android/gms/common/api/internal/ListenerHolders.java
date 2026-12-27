@@ -7,8 +7,6 @@ import java.util.Collections;
 import java.util.Set;
 import java.util.WeakHashMap;
 import java.util.concurrent.Executor;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public class ListenerHolders {
     private final Set zaa = Collections.newSetFromMap(new WeakHashMap());
 

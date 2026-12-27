@@ -11,10 +11,8 @@ import android.service.media.MediaBrowserService;
 import android.support.v4.media.session.MediaSessionCompat;
 import java.util.ArrayList;
 import java.util.List;
-/* loaded from: classes2.dex */
 class MediaBrowserServiceCompatApi21 {
 
-    /* loaded from: classes2.dex */
     public interface ServiceCompatProxy {
         BrowserRoot onGetRoot(String str, int i, Bundle bundle);
 
@@ -41,16 +39,13 @@ class MediaBrowserServiceCompatApi21 {
         ((MediaBrowserService) obj).notifyChildrenChanged(str);
     }
 
-    /* loaded from: classes2.dex */
     static class ResultWrapper<T> {
         MediaBrowserService.Result mResultObj;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public ResultWrapper(MediaBrowserService.Result result) {
+        ResultWrapper(MediaBrowserService.Result result) {
             this.mResultObj = result;
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
         public void sendResult(T t) {
             if (t instanceof List) {
                 this.mResultObj.sendResult(parcelListToItemList((List) t));
@@ -82,29 +77,25 @@ class MediaBrowserServiceCompatApi21 {
         }
     }
 
-    /* loaded from: classes2.dex */
     static class BrowserRoot {
         final Bundle mExtras;
         final String mRootId;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public BrowserRoot(String str, Bundle bundle) {
+        BrowserRoot(String str, Bundle bundle) {
             this.mRootId = str;
             this.mExtras = bundle;
         }
     }
 
-    /* loaded from: classes2.dex */
     static class MediaBrowserServiceAdaptor extends MediaBrowserService {
         final ServiceCompatProxy mServiceProxy;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public MediaBrowserServiceAdaptor(Context context, ServiceCompatProxy serviceCompatProxy) {
+        MediaBrowserServiceAdaptor(Context context, ServiceCompatProxy serviceCompatProxy) {
             attachBaseContext(context);
             this.mServiceProxy = serviceCompatProxy;
         }
 
-        @Override // android.service.media.MediaBrowserService
+        @Override
         public MediaBrowserService.BrowserRoot onGetRoot(String str, int i, Bundle bundle) {
             MediaSessionCompat.ensureClassLoader(bundle);
             BrowserRoot onGetRoot = this.mServiceProxy.onGetRoot(str, i, bundle == null ? null : new Bundle(bundle));
@@ -114,7 +105,7 @@ class MediaBrowserServiceCompatApi21 {
             return new MediaBrowserService.BrowserRoot(onGetRoot.mRootId, onGetRoot.mExtras);
         }
 
-        @Override // android.service.media.MediaBrowserService
+        @Override
         public void onLoadChildren(String str, MediaBrowserService.Result<List<MediaBrowser.MediaItem>> result) {
             this.mServiceProxy.onLoadChildren(str, new ResultWrapper<>(result));
         }

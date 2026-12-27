@@ -4,24 +4,19 @@ import kotlin.Metadata;
 import kotlin.coroutines.Continuation;
 import kotlin.coroutines.jvm.internal.ContinuationImpl;
 import kotlin.coroutines.jvm.internal.DebugMetadata;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: SharedPreferencesMigration.android.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
 @DebugMetadata(c = "androidx.datastore.migrations.SharedPreferencesMigration", f = "SharedPreferencesMigration.android.kt", i = {}, l = {145}, m = "shouldMigrate", n = {}, s = {}, v = 1)
-/* loaded from: classes2.dex */
-public final class SharedPreferencesMigration$shouldMigrate$1 extends ContinuationImpl {
+final class SharedPreferencesMigration$shouldMigrate$1 extends ContinuationImpl {
     int label;
-    /* synthetic */ Object result;
-    final /* synthetic */ SharedPreferencesMigration<T> this$0;
+    Object result;
+    final SharedPreferencesMigration<T> this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public SharedPreferencesMigration$shouldMigrate$1(SharedPreferencesMigration<T> sharedPreferencesMigration, Continuation<? super SharedPreferencesMigration$shouldMigrate$1> continuation) {
+    SharedPreferencesMigration$shouldMigrate$1(SharedPreferencesMigration<T> sharedPreferencesMigration, Continuation<? super SharedPreferencesMigration$shouldMigrate$1> continuation) {
         super(continuation);
         this.this$0 = sharedPreferencesMigration;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         this.result = obj;
         this.label |= Integer.MIN_VALUE;

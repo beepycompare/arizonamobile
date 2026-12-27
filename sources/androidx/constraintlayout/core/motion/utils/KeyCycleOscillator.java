@@ -10,7 +10,6 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.Iterator;
 import java.util.Objects;
-/* loaded from: classes2.dex */
 public abstract class KeyCycleOscillator {
     private static final String TAG = "KeyCycleOscillator";
     private CurveFit mCurveFit;
@@ -34,7 +33,6 @@ public abstract class KeyCycleOscillator {
         return new CoreSpline(str);
     }
 
-    /* loaded from: classes2.dex */
     private static class CoreSpline extends KeyCycleOscillator {
         String mType;
         int mTypeId;
@@ -44,13 +42,12 @@ public abstract class KeyCycleOscillator {
             this.mTypeId = TypedValues.CycleType.getId(str);
         }
 
-        @Override // androidx.constraintlayout.core.motion.utils.KeyCycleOscillator
+        @Override
         public void setProperty(MotionWidget motionWidget, float f) {
             motionWidget.setValue(this.mTypeId, get(f));
         }
     }
 
-    /* loaded from: classes2.dex */
     public static class PathRotateSet extends KeyCycleOscillator {
         String mType;
         int mTypeId;
@@ -60,7 +57,7 @@ public abstract class KeyCycleOscillator {
             this.mTypeId = TypedValues.CycleType.getId(str);
         }
 
-        @Override // androidx.constraintlayout.core.motion.utils.KeyCycleOscillator
+        @Override
         public void setProperty(MotionWidget motionWidget, float f) {
             motionWidget.setValue(this.mTypeId, get(f));
         }
@@ -74,9 +71,7 @@ public abstract class KeyCycleOscillator {
         return this.mVariesBy == 1;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class WavePoint {
+    static class WavePoint {
         float mOffset;
         float mPeriod;
         float mPhase;
@@ -143,8 +138,8 @@ public abstract class KeyCycleOscillator {
         if (size == 0) {
             return;
         }
-        Collections.sort(this.mWavePoints, new Comparator<WavePoint>() { // from class: androidx.constraintlayout.core.motion.utils.KeyCycleOscillator.1
-            @Override // java.util.Comparator
+        Collections.sort(this.mWavePoints, new Comparator<WavePoint>() {
+            @Override
             public int compare(WavePoint wavePoint, WavePoint wavePoint2) {
                 return Integer.compare(wavePoint.mPosition, wavePoint2.mPosition);
             }
@@ -167,9 +162,7 @@ public abstract class KeyCycleOscillator {
         this.mCurveFit = CurveFit.get(0, dArr, dArr2);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class CycleOscillator {
+    static class CycleOscillator {
         private static final String TAG = "CycleOscillator";
         static final int UNSET = -1;
         CurveFit mCurveFit;

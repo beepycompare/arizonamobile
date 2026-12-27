@@ -3,7 +3,6 @@ package com.bumptech.glide.util;
 import java.io.FilterInputStream;
 import java.io.IOException;
 import java.io.InputStream;
-/* loaded from: classes4.dex */
 public class MarkEnforcingInputStream extends FilterInputStream {
     private static final int END_OF_STREAM = -1;
     private static final int UNSET = Integer.MIN_VALUE;
@@ -14,13 +13,13 @@ public class MarkEnforcingInputStream extends FilterInputStream {
         this.availableBytes = Integer.MIN_VALUE;
     }
 
-    @Override // java.io.FilterInputStream, java.io.InputStream
+    @Override
     public synchronized void mark(int i) {
         super.mark(i);
         this.availableBytes = i;
     }
 
-    @Override // java.io.FilterInputStream, java.io.InputStream
+    @Override
     public int read() throws IOException {
         if (getBytesToRead(1L) == -1) {
             return -1;
@@ -30,7 +29,7 @@ public class MarkEnforcingInputStream extends FilterInputStream {
         return read;
     }
 
-    @Override // java.io.FilterInputStream, java.io.InputStream
+    @Override
     public int read(byte[] bArr, int i, int i2) throws IOException {
         int bytesToRead = (int) getBytesToRead(i2);
         if (bytesToRead == -1) {
@@ -41,13 +40,13 @@ public class MarkEnforcingInputStream extends FilterInputStream {
         return read;
     }
 
-    @Override // java.io.FilterInputStream, java.io.InputStream
+    @Override
     public synchronized void reset() throws IOException {
         super.reset();
         this.availableBytes = Integer.MIN_VALUE;
     }
 
-    @Override // java.io.FilterInputStream, java.io.InputStream
+    @Override
     public long skip(long j) throws IOException {
         long bytesToRead = getBytesToRead(j);
         if (bytesToRead == -1) {
@@ -58,7 +57,7 @@ public class MarkEnforcingInputStream extends FilterInputStream {
         return skip;
     }
 
-    @Override // java.io.FilterInputStream, java.io.InputStream
+    @Override
     public int available() throws IOException {
         int i = this.availableBytes;
         if (i == Integer.MIN_VALUE) {

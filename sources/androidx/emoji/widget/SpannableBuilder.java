@@ -11,7 +11,6 @@ import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
-/* loaded from: classes2.dex */
 public final class SpannableBuilder extends SpannableStringBuilder {
     private final Class<?> mWatcherClass;
     private final List<WatcherWrapper> mWatchers;
@@ -36,8 +35,7 @@ public final class SpannableBuilder extends SpannableStringBuilder {
         this.mWatcherClass = cls;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static SpannableBuilder create(Class<?> cls, CharSequence charSequence) {
+    static SpannableBuilder create(Class<?> cls, CharSequence charSequence) {
         return new SpannableBuilder(cls, charSequence);
     }
 
@@ -49,12 +47,12 @@ public final class SpannableBuilder extends SpannableStringBuilder {
         return this.mWatcherClass == cls;
     }
 
-    @Override // android.text.SpannableStringBuilder, java.lang.CharSequence
+    @Override
     public CharSequence subSequence(int i, int i2) {
         return new SpannableBuilder(this.mWatcherClass, this, i, i2);
     }
 
-    @Override // android.text.SpannableStringBuilder, android.text.Spannable
+    @Override
     public void setSpan(Object obj, int i, int i2, int i3) {
         if (isWatcher(obj)) {
             WatcherWrapper watcherWrapper = new WatcherWrapper(obj);
@@ -64,8 +62,7 @@ public final class SpannableBuilder extends SpannableStringBuilder {
         super.setSpan(obj, i, i2, i3);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // android.text.SpannableStringBuilder, android.text.Spanned
+    @Override
     public <T> T[] getSpans(int i, int i2, Class<T> cls) {
         if (isWatcher((Class<?>) cls)) {
             WatcherWrapper[] watcherWrapperArr = (WatcherWrapper[]) super.getSpans(i, i2, WatcherWrapper.class);
@@ -78,7 +75,7 @@ public final class SpannableBuilder extends SpannableStringBuilder {
         return (T[]) super.getSpans(i, i2, cls);
     }
 
-    @Override // android.text.SpannableStringBuilder, android.text.Spannable
+    @Override
     public void removeSpan(Object obj) {
         WatcherWrapper watcherWrapper;
         if (isWatcher(obj)) {
@@ -95,7 +92,7 @@ public final class SpannableBuilder extends SpannableStringBuilder {
         }
     }
 
-    @Override // android.text.SpannableStringBuilder, android.text.Spanned
+    @Override
     public int getSpanStart(Object obj) {
         WatcherWrapper watcherFor;
         if (isWatcher(obj) && (watcherFor = getWatcherFor(obj)) != null) {
@@ -104,7 +101,7 @@ public final class SpannableBuilder extends SpannableStringBuilder {
         return super.getSpanStart(obj);
     }
 
-    @Override // android.text.SpannableStringBuilder, android.text.Spanned
+    @Override
     public int getSpanEnd(Object obj) {
         WatcherWrapper watcherFor;
         if (isWatcher(obj) && (watcherFor = getWatcherFor(obj)) != null) {
@@ -113,7 +110,7 @@ public final class SpannableBuilder extends SpannableStringBuilder {
         return super.getSpanEnd(obj);
     }
 
-    @Override // android.text.SpannableStringBuilder, android.text.Spanned
+    @Override
     public int getSpanFlags(Object obj) {
         WatcherWrapper watcherFor;
         if (isWatcher(obj) && (watcherFor = getWatcherFor(obj)) != null) {
@@ -122,7 +119,7 @@ public final class SpannableBuilder extends SpannableStringBuilder {
         return super.getSpanFlags(obj);
     }
 
-    @Override // android.text.SpannableStringBuilder, android.text.Spanned
+    @Override
     public int nextSpanTransition(int i, int i2, Class cls) {
         if (isWatcher((Class<?>) cls)) {
             cls = WatcherWrapper.class;
@@ -167,7 +164,7 @@ public final class SpannableBuilder extends SpannableStringBuilder {
         }
     }
 
-    @Override // android.text.SpannableStringBuilder, android.text.Editable
+    @Override
     public SpannableStringBuilder replace(int i, int i2, CharSequence charSequence) {
         blockWatchers();
         super.replace(i, i2, charSequence);
@@ -175,7 +172,7 @@ public final class SpannableBuilder extends SpannableStringBuilder {
         return this;
     }
 
-    @Override // android.text.SpannableStringBuilder, android.text.Editable
+    @Override
     public SpannableStringBuilder replace(int i, int i2, CharSequence charSequence, int i3, int i4) {
         blockWatchers();
         super.replace(i, i2, charSequence, i3, i4);
@@ -183,51 +180,49 @@ public final class SpannableBuilder extends SpannableStringBuilder {
         return this;
     }
 
-    @Override // android.text.SpannableStringBuilder, android.text.Editable
+    @Override
     public SpannableStringBuilder insert(int i, CharSequence charSequence) {
         super.insert(i, charSequence);
         return this;
     }
 
-    @Override // android.text.SpannableStringBuilder, android.text.Editable
+    @Override
     public SpannableStringBuilder insert(int i, CharSequence charSequence, int i2, int i3) {
         super.insert(i, charSequence, i2, i3);
         return this;
     }
 
-    @Override // android.text.SpannableStringBuilder, android.text.Editable
+    @Override
     public SpannableStringBuilder delete(int i, int i2) {
         super.delete(i, i2);
         return this;
     }
 
-    @Override // android.text.SpannableStringBuilder, android.text.Editable, java.lang.Appendable
+    @Override
     public SpannableStringBuilder append(CharSequence charSequence) {
         super.append(charSequence);
         return this;
     }
 
-    @Override // android.text.SpannableStringBuilder, android.text.Editable, java.lang.Appendable
+    @Override
     public SpannableStringBuilder append(char c) {
         super.append(c);
         return this;
     }
 
-    @Override // android.text.SpannableStringBuilder, android.text.Editable, java.lang.Appendable
+    @Override
     public SpannableStringBuilder append(CharSequence charSequence, int i, int i2) {
         super.append(charSequence, i, i2);
         return this;
     }
 
-    @Override // android.text.SpannableStringBuilder
+    @Override
     public SpannableStringBuilder append(CharSequence charSequence, Object obj, int i) {
         super.append(charSequence, obj, i);
         return this;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class WatcherWrapper implements TextWatcher, SpanWatcher {
+    private static class WatcherWrapper implements TextWatcher, SpanWatcher {
         private final AtomicInteger mBlockCalls = new AtomicInteger(0);
         final Object mObject;
 
@@ -235,36 +230,36 @@ public final class SpannableBuilder extends SpannableStringBuilder {
             this.mObject = obj;
         }
 
-        @Override // android.text.TextWatcher
+        @Override
         public void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
             ((TextWatcher) this.mObject).beforeTextChanged(charSequence, i, i2, i3);
         }
 
-        @Override // android.text.TextWatcher
+        @Override
         public void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
             ((TextWatcher) this.mObject).onTextChanged(charSequence, i, i2, i3);
         }
 
-        @Override // android.text.TextWatcher
+        @Override
         public void afterTextChanged(Editable editable) {
             ((TextWatcher) this.mObject).afterTextChanged(editable);
         }
 
-        @Override // android.text.SpanWatcher
+        @Override
         public void onSpanAdded(Spannable spannable, Object obj, int i, int i2) {
             if (this.mBlockCalls.get() <= 0 || !isEmojiSpan(obj)) {
                 ((SpanWatcher) this.mObject).onSpanAdded(spannable, obj, i, i2);
             }
         }
 
-        @Override // android.text.SpanWatcher
+        @Override
         public void onSpanRemoved(Spannable spannable, Object obj, int i, int i2) {
             if (this.mBlockCalls.get() <= 0 || !isEmojiSpan(obj)) {
                 ((SpanWatcher) this.mObject).onSpanRemoved(spannable, obj, i, i2);
             }
         }
 
-        @Override // android.text.SpanWatcher
+        @Override
         public void onSpanChanged(Spannable spannable, Object obj, int i, int i2, int i3, int i4) {
             if (this.mBlockCalls.get() <= 0 || !isEmojiSpan(obj)) {
                 ((SpanWatcher) this.mObject).onSpanChanged(spannable, obj, i, i2, i3, i4);

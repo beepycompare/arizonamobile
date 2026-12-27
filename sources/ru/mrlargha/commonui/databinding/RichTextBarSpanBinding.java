@@ -9,7 +9,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-/* loaded from: classes6.dex */
 public final class RichTextBarSpanBinding implements ViewBinding {
     public final TextView richTextBarLabel;
     public final CustomCardView richTextBarLevelBadge;
@@ -33,7 +32,7 @@ public final class RichTextBarSpanBinding implements ViewBinding {
         this.richTextBarValueText = richTextBarValueText;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

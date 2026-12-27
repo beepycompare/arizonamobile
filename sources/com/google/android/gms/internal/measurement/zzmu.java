@@ -4,8 +4,6 @@ import java.io.Closeable;
 import java.io.IOException;
 import java.util.zip.Inflater;
 import java.util.zip.InflaterInputStream;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzmu implements Closeable {
     private final Inflater zza = new Inflater(true);
 
@@ -16,7 +14,7 @@ public final class zzmu implements Closeable {
         return new zzmu();
     }
 
-    @Override // java.io.Closeable, java.lang.AutoCloseable
+    @Override
     public final void close() {
         this.zza.end();
     }
@@ -30,8 +28,7 @@ public final class zzmu implements Closeable {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ Inflater zzd() {
+    final Inflater zzd() {
         return this.zza;
     }
 

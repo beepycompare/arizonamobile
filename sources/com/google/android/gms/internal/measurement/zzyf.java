@@ -1,10 +1,11 @@
 package com.google.android.gms.internal.measurement;
 
 import java.util.concurrent.ConcurrentHashMap;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public abstract class zzyf {
     private final ConcurrentHashMap zza = new ConcurrentHashMap();
+
+    protected zzyf() {
+    }
 
     protected abstract Object zza();
 
@@ -35,8 +36,7 @@ public abstract class zzyf {
         return putIfAbsent;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ ConcurrentHashMap zzc() {
+    final ConcurrentHashMap zzc() {
         return this.zza;
     }
 }

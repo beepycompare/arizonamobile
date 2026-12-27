@@ -17,21 +17,16 @@ import kotlinx.coroutines.BuildersKt__Builders_commonKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.flow.FlowCollector;
 import kotlinx.coroutines.flow.FlowKt;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: SearchBar.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 0, 0}, xi = 48)
 @DebugMetadata(c = "androidx.compose.material3.SearchBarDefaults$InputField$9$1", f = "SearchBar.kt", i = {}, l = {1442}, m = "invokeSuspend", n = {}, s = {})
-/* loaded from: classes.dex */
-public final class SearchBarDefaults$InputField$9$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-    final /* synthetic */ CoroutineScope $coroutineScope;
-    final /* synthetic */ State<Boolean> $focused$delegate;
-    final /* synthetic */ SearchBarState $searchBarState;
-    final /* synthetic */ TextFieldState $textFieldState;
+final class SearchBarDefaults$InputField$9$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+    final CoroutineScope $coroutineScope;
+    final State<Boolean> $focused$delegate;
+    final SearchBarState $searchBarState;
+    final TextFieldState $textFieldState;
     int label;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public SearchBarDefaults$InputField$9$1(SearchBarState searchBarState, TextFieldState textFieldState, CoroutineScope coroutineScope, State<Boolean> state, Continuation<? super SearchBarDefaults$InputField$9$1> continuation) {
+    SearchBarDefaults$InputField$9$1(SearchBarState searchBarState, TextFieldState textFieldState, CoroutineScope coroutineScope, State<Boolean> state, Continuation<? super SearchBarDefaults$InputField$9$1> continuation) {
         super(2, continuation);
         this.$searchBarState = searchBarState;
         this.$textFieldState = textFieldState;
@@ -39,17 +34,17 @@ public final class SearchBarDefaults$InputField$9$1 extends SuspendLambda implem
         this.$focused$delegate = state;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         return new SearchBarDefaults$InputField$9$1(this.$searchBarState, this.$textFieldState, this.$coroutineScope, this.$focused$delegate, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
         return ((SearchBarDefaults$InputField$9$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         boolean isExpanded;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
@@ -62,20 +57,20 @@ public final class SearchBarDefaults$InputField$9$1 extends SuspendLambda implem
                 intRef.element = this.$textFieldState.getText().length();
                 final TextFieldState textFieldState = this.$textFieldState;
                 this.label = 1;
-                if (FlowKt.onEach(SnapshotStateKt.snapshotFlow(new Function0() { // from class: androidx.compose.material3.SearchBarDefaults$InputField$9$1$$ExternalSyntheticLambda0
-                    @Override // kotlin.jvm.functions.Function0
+                if (FlowKt.onEach(SnapshotStateKt.snapshotFlow(new Function0() {
+                    @Override
                     public final Object invoke() {
                         CharSequence text;
                         text = TextFieldState.this.getText();
                         return text;
                     }
-                }), new AnonymousClass2(intRef, this.$searchBarState, this.$coroutineScope, this.$focused$delegate, null)).collect(new FlowCollector() { // from class: androidx.compose.material3.SearchBarDefaults$InputField$9$1.3
+                }), new AnonymousClass2(intRef, this.$searchBarState, this.$coroutineScope, this.$focused$delegate, null)).collect(new FlowCollector() {
                     public final Object emit(CharSequence charSequence, Continuation<? super Unit> continuation) {
                         return Unit.INSTANCE;
                     }
 
-                    @Override // kotlinx.coroutines.flow.FlowCollector
-                    public /* bridge */ /* synthetic */ Object emit(Object obj2, Continuation continuation) {
+                    @Override
+                    public Object emit(Object obj2, Continuation continuation) {
                         return emit((CharSequence) obj2, (Continuation<? super Unit>) continuation);
                     }
                 }, this) == coroutine_suspended) {
@@ -90,21 +85,16 @@ public final class SearchBarDefaults$InputField$9$1 extends SuspendLambda implem
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* compiled from: SearchBar.kt */
     @Metadata(d1 = {"\u0000\f\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\r\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n"}, d2 = {"<anonymous>", "", "it", ""}, k = 3, mv = {2, 0, 0}, xi = 48)
     @DebugMetadata(c = "androidx.compose.material3.SearchBarDefaults$InputField$9$1$2", f = "SearchBar.kt", i = {}, l = {}, m = "invokeSuspend", n = {}, s = {})
-    /* renamed from: androidx.compose.material3.SearchBarDefaults$InputField$9$1$2  reason: invalid class name */
-    /* loaded from: classes.dex */
-    public static final class AnonymousClass2 extends SuspendLambda implements Function2<CharSequence, Continuation<? super Unit>, Object> {
-        final /* synthetic */ CoroutineScope $coroutineScope;
-        final /* synthetic */ State<Boolean> $focused$delegate;
-        final /* synthetic */ Ref.IntRef $prevLength;
-        final /* synthetic */ SearchBarState $searchBarState;
-        /* synthetic */ Object L$0;
+    static final class AnonymousClass2 extends SuspendLambda implements Function2<CharSequence, Continuation<? super Unit>, Object> {
+        final CoroutineScope $coroutineScope;
+        final State<Boolean> $focused$delegate;
+        final Ref.IntRef $prevLength;
+        final SearchBarState $searchBarState;
+        Object L$0;
         int label;
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         AnonymousClass2(Ref.IntRef intRef, SearchBarState searchBarState, CoroutineScope coroutineScope, State<Boolean> state, Continuation<? super AnonymousClass2> continuation) {
             super(2, continuation);
             this.$prevLength = intRef;
@@ -113,19 +103,19 @@ public final class SearchBarDefaults$InputField$9$1 extends SuspendLambda implem
             this.$focused$delegate = state;
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
             AnonymousClass2 anonymousClass2 = new AnonymousClass2(this.$prevLength, this.$searchBarState, this.$coroutineScope, this.$focused$delegate, continuation);
             anonymousClass2.L$0 = obj;
             return anonymousClass2;
         }
 
-        @Override // kotlin.jvm.functions.Function2
+        @Override
         public final Object invoke(CharSequence charSequence, Continuation<? super Unit> continuation) {
             return ((AnonymousClass2) create(charSequence, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         public final Object invokeSuspend(Object obj) {
             boolean InputField$lambda$5;
             boolean isExpanded;
@@ -148,33 +138,28 @@ public final class SearchBarDefaults$InputField$9$1 extends SuspendLambda implem
             return Unit.INSTANCE;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* compiled from: SearchBar.kt */
         @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 0, 0}, xi = 48)
         @DebugMetadata(c = "androidx.compose.material3.SearchBarDefaults$InputField$9$1$2$1", f = "SearchBar.kt", i = {}, l = {1438}, m = "invokeSuspend", n = {}, s = {})
-        /* renamed from: androidx.compose.material3.SearchBarDefaults$InputField$9$1$2$1  reason: invalid class name */
-        /* loaded from: classes.dex */
-        public static final class AnonymousClass1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-            final /* synthetic */ SearchBarState $searchBarState;
+        static final class AnonymousClass1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+            final SearchBarState $searchBarState;
             int label;
 
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
             AnonymousClass1(SearchBarState searchBarState, Continuation<? super AnonymousClass1> continuation) {
                 super(2, continuation);
                 this.$searchBarState = searchBarState;
             }
 
-            @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+            @Override
             public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
                 return new AnonymousClass1(this.$searchBarState, continuation);
             }
 
-            @Override // kotlin.jvm.functions.Function2
+            @Override
             public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
                 return ((AnonymousClass1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
             }
 
-            @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+            @Override
             public final Object invokeSuspend(Object obj) {
                 Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
                 int i = this.label;

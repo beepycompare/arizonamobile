@@ -11,15 +11,12 @@ import kotlinx.metadata.internal.protobuf.Internal;
 import kotlinx.metadata.internal.protobuf.LazyField;
 import kotlinx.metadata.internal.protobuf.MessageLite;
 import kotlinx.metadata.internal.protobuf.WireFormat;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes5.dex */
-public final class FieldSet<FieldDescriptorType extends FieldDescriptorLite<FieldDescriptorType>> {
+final class FieldSet<FieldDescriptorType extends FieldDescriptorLite<FieldDescriptorType>> {
     private static final FieldSet DEFAULT_INSTANCE = new FieldSet(true);
     private boolean isImmutable;
     private boolean hasLazyField = false;
     private final SmallSortedMap<FieldDescriptorType, Object> fields = SmallSortedMap.newFieldMap(16);
 
-    /* loaded from: classes5.dex */
     public interface FieldDescriptorLite<T extends FieldDescriptorLite<T>> extends Comparable<T> {
         Internal.EnumLiteMap<?> getEnumType();
 
@@ -222,66 +219,83 @@ public final class FieldSet<FieldDescriptorType extends FieldDescriptorLite<Fiel
         list.add(obj);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:13:0x0024, code lost:
-        if ((r3 instanceof kotlinx.metadata.internal.protobuf.Internal.EnumLite) == false) goto L7;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:18:0x002d, code lost:
-        if ((r3 instanceof byte[]) == false) goto L7;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:20:0x0030, code lost:
-        r0 = false;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:8:0x001b, code lost:
-        if ((r3 instanceof kotlinx.metadata.internal.protobuf.LazyField) == false) goto L7;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private static void verifyType(WireFormat.FieldType fieldType, Object obj) {
-        obj.getClass();
-        boolean z = true;
-        boolean z2 = false;
-        switch (AnonymousClass1.$SwitchMap$com$google$protobuf$WireFormat$JavaType[fieldType.getJavaType().ordinal()]) {
-            case 1:
-                z2 = obj instanceof Integer;
-                break;
-            case 2:
-                z2 = obj instanceof Long;
-                break;
-            case 3:
-                z2 = obj instanceof Float;
-                break;
-            case 4:
-                z2 = obj instanceof Double;
-                break;
-            case 5:
-                z2 = obj instanceof Boolean;
-                break;
-            case 6:
-                z2 = obj instanceof String;
-                break;
-            case 7:
-                if (!(obj instanceof ByteString)) {
-                    break;
-                }
-                z2 = z;
-                break;
-            case 8:
-                if (!(obj instanceof Integer)) {
-                    break;
-                }
-                z2 = z;
-                break;
-            case 9:
-                if (!(obj instanceof MessageLite)) {
-                    break;
-                }
-                z2 = z;
-                break;
-        }
-        if (!z2) {
-            throw new IllegalArgumentException("Wrong object type used with protocol message reflection.");
-        }
+    private static void verifyType(kotlinx.metadata.internal.protobuf.WireFormat.FieldType r2, java.lang.Object r3) {
+        /*
+            r3.getClass()
+            int[] r0 = kotlinx.metadata.internal.protobuf.FieldSet.AnonymousClass1.$SwitchMap$com$google$protobuf$WireFormat$JavaType
+            kotlinx.metadata.internal.protobuf.WireFormat$JavaType r2 = r2.getJavaType()
+            int r2 = r2.ordinal()
+            r2 = r0[r2]
+            r0 = 1
+            r1 = 0
+            switch(r2) {
+                case 1: goto L42;
+                case 2: goto L3f;
+                case 3: goto L3c;
+                case 4: goto L39;
+                case 5: goto L36;
+                case 6: goto L33;
+                case 7: goto L27;
+                case 8: goto L1e;
+                case 9: goto L15;
+                default: goto L14;
+            }
+        L14:
+            goto L44
+        L15:
+            boolean r2 = r3 instanceof kotlinx.metadata.internal.protobuf.MessageLite
+            if (r2 != 0) goto L31
+            boolean r2 = r3 instanceof kotlinx.metadata.internal.protobuf.LazyField
+            if (r2 == 0) goto L30
+            goto L31
+        L1e:
+            boolean r2 = r3 instanceof java.lang.Integer
+            if (r2 != 0) goto L31
+            boolean r2 = r3 instanceof kotlinx.metadata.internal.protobuf.Internal.EnumLite
+            if (r2 == 0) goto L30
+            goto L31
+        L27:
+            boolean r2 = r3 instanceof kotlinx.metadata.internal.protobuf.ByteString
+            if (r2 != 0) goto L31
+            boolean r2 = r3 instanceof byte[]
+            if (r2 == 0) goto L30
+            goto L31
+        L30:
+            r0 = r1
+        L31:
+            r1 = r0
+            goto L44
+        L33:
+            boolean r1 = r3 instanceof java.lang.String
+            goto L44
+        L36:
+            boolean r1 = r3 instanceof java.lang.Boolean
+            goto L44
+        L39:
+            boolean r1 = r3 instanceof java.lang.Double
+            goto L44
+        L3c:
+            boolean r1 = r3 instanceof java.lang.Float
+            goto L44
+        L3f:
+            boolean r1 = r3 instanceof java.lang.Long
+            goto L44
+        L42:
+            boolean r1 = r3 instanceof java.lang.Integer
+        L44:
+            if (r1 == 0) goto L47
+            return
+        L47:
+            java.lang.IllegalArgumentException r2 = new java.lang.IllegalArgumentException
+            java.lang.String r3 = "Wrong object type used with protocol message reflection."
+            r2.<init>(r3)
+            throw r2
+        */
+        throw new UnsupportedOperationException("Method not decompiled: kotlinx.metadata.internal.protobuf.FieldSet.verifyType(kotlinx.metadata.internal.protobuf.WireFormat$FieldType, java.lang.Object):void");
     }
 
     public boolean isInitialized() {
@@ -330,8 +344,7 @@ public final class FieldSet<FieldDescriptorType extends FieldDescriptorLite<Fiel
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int getWireFormatForFieldType(WireFormat.FieldType fieldType, boolean z) {
+    static int getWireFormatForFieldType(WireFormat.FieldType fieldType, boolean z) {
         if (z) {
             return 2;
         }
@@ -384,12 +397,9 @@ public final class FieldSet<FieldDescriptorType extends FieldDescriptorLite<Fiel
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: kotlinx.metadata.internal.protobuf.FieldSet$1  reason: invalid class name */
-    /* loaded from: classes5.dex */
-    public static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$google$protobuf$WireFormat$FieldType;
-        static final /* synthetic */ int[] $SwitchMap$com$google$protobuf$WireFormat$JavaType;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$google$protobuf$WireFormat$FieldType;
+        static final int[] $SwitchMap$com$google$protobuf$WireFormat$JavaType;
 
         static {
             int[] iArr = new int[WireFormat.FieldType.values().length];

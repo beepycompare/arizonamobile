@@ -37,19 +37,15 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: TimePicker.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class TimePickerKt$TimeInputImpl$2$1 implements Function2<Composer, Integer, Unit> {
-    final /* synthetic */ TimePickerColors $colors;
-    final /* synthetic */ MutableState<TextFieldValue> $hourValue$delegate;
-    final /* synthetic */ MutableState<TextFieldValue> $minuteValue$delegate;
-    final /* synthetic */ TimePickerState $state;
-    final /* synthetic */ Ref<Boolean> $userOverride;
+final class TimePickerKt$TimeInputImpl$2$1 implements Function2<Composer, Integer, Unit> {
+    final TimePickerColors $colors;
+    final MutableState<TextFieldValue> $hourValue$delegate;
+    final MutableState<TextFieldValue> $minuteValue$delegate;
+    final TimePickerState $state;
+    final Ref<Boolean> $userOverride;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public TimePickerKt$TimeInputImpl$2$1(MutableState<TextFieldValue> mutableState, TimePickerState timePickerState, Ref<Boolean> ref, TimePickerColors timePickerColors, MutableState<TextFieldValue> mutableState2) {
+    TimePickerKt$TimeInputImpl$2$1(MutableState<TextFieldValue> mutableState, TimePickerState timePickerState, Ref<Boolean> ref, TimePickerColors timePickerColors, MutableState<TextFieldValue> mutableState2) {
         this.$hourValue$delegate = mutableState;
         this.$state = timePickerState;
         this.$userOverride = ref;
@@ -57,17 +53,12 @@ public final class TimePickerKt$TimeInputImpl$2$1 implements Function2<Composer,
         this.$minuteValue$delegate = mutableState2;
     }
 
-    @Override // kotlin.jvm.functions.Function2
-    public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    @Override
+    public Unit invoke(Composer composer, Integer num) {
         invoke(composer, num.intValue());
         return Unit.INSTANCE;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r25v0, types: [androidx.compose.runtime.Composer] */
-    /* JADX WARN: Type inference failed for: r4v18 */
-    /* JADX WARN: Type inference failed for: r6v10 */
-    /* JADX WARN: Type inference failed for: r6v6 */
     public final void invoke(Composer composer, int i) {
         TextFieldValue TimeInputImpl$lambda$18;
         float f;
@@ -119,13 +110,12 @@ public final class TimePickerKt$TimeInputImpl$2$1 implements Function2<Composer,
         boolean changed = composer.changed(mutableState) | composer.changedInstance(timePickerState);
         Object rememberedValue = composer.rememberedValue();
         if (changed || rememberedValue == Composer.Companion.getEmpty()) {
-            rememberedValue = (Function1) new Function1<KeyEvent, Boolean>() { // from class: androidx.compose.material3.TimePickerKt$TimeInputImpl$2$1$1$1$1
-                @Override // kotlin.jvm.functions.Function1
-                public /* bridge */ /* synthetic */ Boolean invoke(KeyEvent keyEvent) {
+            rememberedValue = (Function1) new Function1<KeyEvent, Boolean>() {
+                @Override
+                public Boolean invoke(KeyEvent keyEvent) {
                     return m3209invokeZmokQxo(keyEvent.m6506unboximpl());
                 }
 
-                /* renamed from: invoke-ZmokQxo  reason: not valid java name */
                 public final Boolean m3209invokeZmokQxo(android.view.KeyEvent keyEvent) {
                     TextFieldValue TimeInputImpl$lambda$182;
                     TextFieldValue TimeInputImpl$lambda$183;
@@ -151,8 +141,8 @@ public final class TimePickerKt$TimeInputImpl$2$1 implements Function2<Composer,
         boolean changedInstance = composer.changedInstance(timePickerState) | composer.changed(mutableState) | composer.changedInstance(ref);
         Object rememberedValue2 = composer.rememberedValue();
         if (changedInstance || rememberedValue2 == Composer.Companion.getEmpty()) {
-            rememberedValue2 = new Function1() { // from class: androidx.compose.material3.TimePickerKt$TimeInputImpl$2$1$$ExternalSyntheticLambda2
-                @Override // kotlin.jvm.functions.Function1
+            rememberedValue2 = new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return TimePickerKt$TimeInputImpl$2$1.invoke$lambda$12$lambda$3$lambda$2(TimePickerState.this, ref, mutableState, (TextFieldValue) obj);
                 }
@@ -167,8 +157,8 @@ public final class TimePickerKt$TimeInputImpl$2$1 implements Function2<Composer,
         boolean changedInstance2 = composer.changedInstance(timePickerState);
         Object rememberedValue3 = composer.rememberedValue();
         if (changedInstance2 || rememberedValue3 == Composer.Companion.getEmpty()) {
-            rememberedValue3 = new Function1() { // from class: androidx.compose.material3.TimePickerKt$TimeInputImpl$2$1$$ExternalSyntheticLambda3
-                @Override // kotlin.jvm.functions.Function1
+            rememberedValue3 = new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return TimePickerKt$TimeInputImpl$2$1.invoke$lambda$12$lambda$5$lambda$4(TimePickerState.this, (KeyboardActionScope) obj);
                 }
@@ -184,34 +174,41 @@ public final class TimePickerKt$TimeInputImpl$2$1 implements Function2<Composer,
         boolean changed2 = composer.changed(mutableState2) | composer.changedInstance(timePickerState);
         Object rememberedValue4 = composer.rememberedValue();
         if (changed2 || rememberedValue4 == Composer.Companion.getEmpty()) {
-            rememberedValue4 = (Function1) new Function1<KeyEvent, Boolean>() { // from class: androidx.compose.material3.TimePickerKt$TimeInputImpl$2$1$1$4$1
-                @Override // kotlin.jvm.functions.Function1
-                public /* bridge */ /* synthetic */ Boolean invoke(KeyEvent keyEvent) {
+            rememberedValue4 = (Function1) new Function1<KeyEvent, Boolean>() {
+                @Override
+                public Boolean invoke(KeyEvent keyEvent) {
                     return m3210invokeZmokQxo(keyEvent.m6506unboximpl());
                 }
 
-                /* JADX WARN: Removed duplicated region for block: B:9:0x001b  */
-                /* renamed from: invoke-ZmokQxo  reason: not valid java name */
                 /*
                     Code decompiled incorrectly, please refer to instructions dump.
+                    To view partially-correct add '--show-bad-code' argument
                 */
-                public final Boolean m3210invokeZmokQxo(android.view.KeyEvent keyEvent) {
-                    boolean z;
-                    TextFieldValue TimeInputImpl$lambda$222;
-                    if (KeyEvent_androidKt.m6519getUtf16CodePointZmokQxo(keyEvent) == 0) {
-                        TimeInputImpl$lambda$222 = TimePickerKt.TimeInputImpl$lambda$22(mutableState2);
-                        if (TextRange.m7608getStartimpl(TimeInputImpl$lambda$222.m7858getSelectiond9O1mEE()) == 0) {
-                            z = true;
-                            if (z) {
-                                TimePickerState.this.mo2149setSelection6_8s6DQ(TimePickerSelectionMode.Companion.m3227getHouryecRtBI());
-                            }
-                            return Boolean.valueOf(z);
-                        }
-                    }
-                    z = false;
-                    if (z) {
-                    }
-                    return Boolean.valueOf(z);
+                public final java.lang.Boolean m3210invokeZmokQxo(android.view.KeyEvent r3) {
+                    /*
+                        r2 = this;
+                        int r3 = androidx.compose.ui.input.key.KeyEvent_androidKt.m6519getUtf16CodePointZmokQxo(r3)
+                        if (r3 != 0) goto L18
+                        androidx.compose.runtime.MutableState<androidx.compose.ui.text.input.TextFieldValue> r3 = r2
+                        androidx.compose.ui.text.input.TextFieldValue r3 = androidx.compose.material3.TimePickerKt.access$TimeInputImpl$lambda$22(r3)
+                        long r0 = r3.m7858getSelectiond9O1mEE()
+                        int r3 = androidx.compose.ui.text.TextRange.m7608getStartimpl(r0)
+                        if (r3 != 0) goto L18
+                        r3 = 1
+                        goto L19
+                    L18:
+                        r3 = 0
+                    L19:
+                        if (r3 == 0) goto L26
+                        androidx.compose.material3.TimePickerState r2 = androidx.compose.material3.TimePickerState.this
+                        androidx.compose.material3.TimePickerSelectionMode$Companion r0 = androidx.compose.material3.TimePickerSelectionMode.Companion
+                        int r0 = r0.m3227getHouryecRtBI()
+                        r2.mo2149setSelection6_8s6DQ(r0)
+                    L26:
+                        java.lang.Boolean r2 = java.lang.Boolean.valueOf(r3)
+                        return r2
+                    */
+                    throw new UnsupportedOperationException("Method not decompiled: androidx.compose.material3.TimePickerKt$TimeInputImpl$2$1$1$4$1.m3210invokeZmokQxo(android.view.KeyEvent):java.lang.Boolean");
                 }
             };
             composer.updateRememberedValue(rememberedValue4);
@@ -223,8 +220,8 @@ public final class TimePickerKt$TimeInputImpl$2$1 implements Function2<Composer,
         boolean changedInstance3 = composer.changedInstance(timePickerState) | composer.changed(mutableState2) | composer.changedInstance(ref);
         Object rememberedValue5 = composer.rememberedValue();
         if (changedInstance3 || rememberedValue5 == Composer.Companion.getEmpty()) {
-            rememberedValue5 = new Function1() { // from class: androidx.compose.material3.TimePickerKt$TimeInputImpl$2$1$$ExternalSyntheticLambda4
-                @Override // kotlin.jvm.functions.Function1
+            rememberedValue5 = new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return TimePickerKt$TimeInputImpl$2$1.invoke$lambda$12$lambda$9$lambda$8(TimePickerState.this, ref, mutableState2, (TextFieldValue) obj);
                 }
@@ -239,8 +236,8 @@ public final class TimePickerKt$TimeInputImpl$2$1 implements Function2<Composer,
         boolean changedInstance4 = composer.changedInstance(timePickerState);
         Object rememberedValue6 = composer.rememberedValue();
         if (changedInstance4 || rememberedValue6 == Composer.Companion.getEmpty()) {
-            rememberedValue6 = new Function1() { // from class: androidx.compose.material3.TimePickerKt$TimeInputImpl$2$1$$ExternalSyntheticLambda5
-                @Override // kotlin.jvm.functions.Function1
+            rememberedValue6 = new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return TimePickerKt$TimeInputImpl$2$1.invoke$lambda$12$lambda$11$lambda$10(TimePickerState.this, (KeyboardActionScope) obj);
                 }
@@ -260,13 +257,12 @@ public final class TimePickerKt$TimeInputImpl$2$1 implements Function2<Composer,
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invoke$lambda$12$lambda$3$lambda$2(TimePickerState timePickerState, Ref ref, final MutableState mutableState, TextFieldValue textFieldValue) {
+    static final Unit invoke$lambda$12$lambda$3$lambda$2(TimePickerState timePickerState, Ref ref, final MutableState mutableState, TextFieldValue textFieldValue) {
         TextFieldValue TimeInputImpl$lambda$18;
         int m3227getHouryecRtBI = TimePickerSelectionMode.Companion.m3227getHouryecRtBI();
         TimeInputImpl$lambda$18 = TimePickerKt.TimeInputImpl$lambda$18(mutableState);
-        TimePickerKt.m3208timeInputOnChange_K77t0(m3227getHouryecRtBI, timePickerState, textFieldValue, TimeInputImpl$lambda$18, timePickerState.is24hour() ? 23 : 12, ref, new Function1() { // from class: androidx.compose.material3.TimePickerKt$TimeInputImpl$2$1$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        TimePickerKt.m3208timeInputOnChange_K77t0(m3227getHouryecRtBI, timePickerState, textFieldValue, TimeInputImpl$lambda$18, timePickerState.is24hour() ? 23 : 12, ref, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return TimePickerKt$TimeInputImpl$2$1.invoke$lambda$12$lambda$3$lambda$2$lambda$1(MutableState.this, (TextFieldValue) obj);
             }
@@ -274,25 +270,22 @@ public final class TimePickerKt$TimeInputImpl$2$1 implements Function2<Composer,
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invoke$lambda$12$lambda$3$lambda$2$lambda$1(MutableState mutableState, TextFieldValue textFieldValue) {
+    static final Unit invoke$lambda$12$lambda$3$lambda$2$lambda$1(MutableState mutableState, TextFieldValue textFieldValue) {
         mutableState.setValue(textFieldValue);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invoke$lambda$12$lambda$5$lambda$4(TimePickerState timePickerState, KeyboardActionScope keyboardActionScope) {
+    static final Unit invoke$lambda$12$lambda$5$lambda$4(TimePickerState timePickerState, KeyboardActionScope keyboardActionScope) {
         timePickerState.mo2149setSelection6_8s6DQ(TimePickerSelectionMode.Companion.m3228getMinuteyecRtBI());
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invoke$lambda$12$lambda$9$lambda$8(TimePickerState timePickerState, Ref ref, final MutableState mutableState, TextFieldValue textFieldValue) {
+    static final Unit invoke$lambda$12$lambda$9$lambda$8(TimePickerState timePickerState, Ref ref, final MutableState mutableState, TextFieldValue textFieldValue) {
         TextFieldValue TimeInputImpl$lambda$22;
         int m3228getMinuteyecRtBI = TimePickerSelectionMode.Companion.m3228getMinuteyecRtBI();
         TimeInputImpl$lambda$22 = TimePickerKt.TimeInputImpl$lambda$22(mutableState);
-        TimePickerKt.m3208timeInputOnChange_K77t0(m3228getMinuteyecRtBI, timePickerState, textFieldValue, TimeInputImpl$lambda$22, 59, ref, new Function1() { // from class: androidx.compose.material3.TimePickerKt$TimeInputImpl$2$1$$ExternalSyntheticLambda1
-            @Override // kotlin.jvm.functions.Function1
+        TimePickerKt.m3208timeInputOnChange_K77t0(m3228getMinuteyecRtBI, timePickerState, textFieldValue, TimeInputImpl$lambda$22, 59, ref, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return TimePickerKt$TimeInputImpl$2$1.invoke$lambda$12$lambda$9$lambda$8$lambda$7(MutableState.this, (TextFieldValue) obj);
             }
@@ -300,14 +293,12 @@ public final class TimePickerKt$TimeInputImpl$2$1 implements Function2<Composer,
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invoke$lambda$12$lambda$9$lambda$8$lambda$7(MutableState mutableState, TextFieldValue textFieldValue) {
+    static final Unit invoke$lambda$12$lambda$9$lambda$8$lambda$7(MutableState mutableState, TextFieldValue textFieldValue) {
         mutableState.setValue(textFieldValue);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invoke$lambda$12$lambda$11$lambda$10(TimePickerState timePickerState, KeyboardActionScope keyboardActionScope) {
+    static final Unit invoke$lambda$12$lambda$11$lambda$10(TimePickerState timePickerState, KeyboardActionScope keyboardActionScope) {
         timePickerState.mo2149setSelection6_8s6DQ(TimePickerSelectionMode.Companion.m3228getMinuteyecRtBI());
         return Unit.INSTANCE;
     }

@@ -10,7 +10,6 @@ import io.reactivex.internal.disposables.EmptyDisposable;
 import io.reactivex.internal.functions.ObjectHelper;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.Callable;
-/* loaded from: classes5.dex */
 public final class ObservableScanSeed<T, R> extends AbstractObservableWithUpstream<T, R> {
     final BiFunction<R, ? super T, R> accumulator;
     final Callable<R> seedSupplier;
@@ -21,7 +20,7 @@ public final class ObservableScanSeed<T, R> extends AbstractObservableWithUpstre
         this.seedSupplier = callable;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     public void subscribeActual(Observer<? super R> observer) {
         try {
             this.source.subscribe(new ScanSeedObserver(observer, this.accumulator, ObjectHelper.requireNonNull(this.seedSupplier.call(), "The seed supplied is null")));
@@ -31,7 +30,6 @@ public final class ObservableScanSeed<T, R> extends AbstractObservableWithUpstre
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class ScanSeedObserver<T, R> implements Observer<T>, Disposable {
         final BiFunction<R, ? super T, R> accumulator;
         boolean done;
@@ -45,7 +43,7 @@ public final class ObservableScanSeed<T, R> extends AbstractObservableWithUpstre
             this.value = r;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -54,17 +52,17 @@ public final class ObservableScanSeed<T, R> extends AbstractObservableWithUpstre
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.upstream.dispose();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.upstream.isDisposed();
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             if (this.done) {
                 return;
@@ -80,7 +78,7 @@ public final class ObservableScanSeed<T, R> extends AbstractObservableWithUpstre
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             if (this.done) {
                 RxJavaPlugins.onError(th);
@@ -90,7 +88,7 @@ public final class ObservableScanSeed<T, R> extends AbstractObservableWithUpstre
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;

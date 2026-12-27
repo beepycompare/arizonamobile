@@ -14,7 +14,6 @@ import java.util.TreeSet;
 import java.util.concurrent.Executor;
 import java.util.regex.Pattern;
 import org.json.JSONException;
-/* loaded from: classes5.dex */
 public class ConfigGetParameterHandler {
     private final ConfigCacheClient activatedConfigsCache;
     private final ConfigCacheClient defaultConfigsCache;
@@ -175,8 +174,8 @@ public class ConfigGetParameterHandler {
         }
         synchronized (this.listeners) {
             for (final BiConsumer<String, ConfigContainer> biConsumer : this.listeners) {
-                this.executor.execute(new Runnable() { // from class: com.google.firebase.remoteconfig.internal.ConfigGetParameterHandler$$ExternalSyntheticLambda0
-                    @Override // java.lang.Runnable
+                this.executor.execute(new Runnable() {
+                    @Override
                     public final void run() {
                         BiConsumer.this.accept(str, configContainer);
                     }

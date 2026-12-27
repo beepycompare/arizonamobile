@@ -5,7 +5,6 @@ import androidx.media3.common.util.LongArray;
 import androidx.media3.common.util.Util;
 import androidx.media3.extractor.SeekMap;
 import com.google.common.base.Preconditions;
-/* loaded from: classes3.dex */
 public final class IndexSeekMap implements SeekMap {
     private long durationUs;
     private final LongArray positions;
@@ -31,17 +30,17 @@ public final class IndexSeekMap implements SeekMap {
         this.durationUs = j;
     }
 
-    @Override // androidx.media3.extractor.SeekMap
+    @Override
     public boolean isSeekable() {
         return this.timesUs.size() > 0;
     }
 
-    @Override // androidx.media3.extractor.SeekMap
+    @Override
     public long getDurationUs() {
         return this.durationUs;
     }
 
-    @Override // androidx.media3.extractor.SeekMap
+    @Override
     public SeekMap.SeekPoints getSeekPoints(long j) {
         if (this.timesUs.size() == 0) {
             return new SeekMap.SeekPoints(SeekPoint.START);

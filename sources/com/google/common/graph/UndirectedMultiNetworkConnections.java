@@ -13,7 +13,6 @@ import java.util.Map;
 import java.util.Set;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 final class UndirectedMultiNetworkConnections<N, E> extends AbstractUndirectedNetworkConnections<N, E> {
     @CheckForNull
     @LazyInit
@@ -23,22 +22,19 @@ final class UndirectedMultiNetworkConnections<N, E> extends AbstractUndirectedNe
         super(incidentEdges);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <N, E> UndirectedMultiNetworkConnections<N, E> of() {
+    static <N, E> UndirectedMultiNetworkConnections<N, E> of() {
         return new UndirectedMultiNetworkConnections<>(new HashMap(2, 1.0f));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <N, E> UndirectedMultiNetworkConnections<N, E> ofImmutable(Map<E, N> incidentEdges) {
+    static <N, E> UndirectedMultiNetworkConnections<N, E> ofImmutable(Map<E, N> incidentEdges) {
         return new UndirectedMultiNetworkConnections<>(ImmutableMap.copyOf((Map) incidentEdges));
     }
 
-    @Override // com.google.common.graph.NetworkConnections
+    @Override
     public Set<N> adjacentNodes() {
         return Collections.unmodifiableSet(adjacentNodesMultiset().elementSet());
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public Multiset<N> adjacentNodesMultiset() {
         Multiset<N> multiset = (Multiset) getReference(this.adjacentNodesReference);
         if (multiset == null) {
@@ -49,23 +45,23 @@ final class UndirectedMultiNetworkConnections<N, E> extends AbstractUndirectedNe
         return multiset;
     }
 
-    @Override // com.google.common.graph.NetworkConnections
+    @Override
     public Set<E> edgesConnecting(final N node) {
-        return new MultiEdgesConnecting<E>(this, this.incidentEdgeMap, node) { // from class: com.google.common.graph.UndirectedMultiNetworkConnections.1
-            final /* synthetic */ UndirectedMultiNetworkConnections this$0;
+        return new MultiEdgesConnecting<E>(this, this.incidentEdgeMap, node) {
+            final UndirectedMultiNetworkConnections this$0;
 
             {
                 this.this$0 = this;
             }
 
-            @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+            @Override
             public int size() {
                 return this.this$0.adjacentNodesMultiset().count(node);
             }
         };
     }
 
-    @Override // com.google.common.graph.AbstractUndirectedNetworkConnections, com.google.common.graph.NetworkConnections
+    @Override
     @CheckForNull
     public N removeInEdge(E edge, boolean isSelfLoop) {
         if (isSelfLoop) {
@@ -74,7 +70,7 @@ final class UndirectedMultiNetworkConnections<N, E> extends AbstractUndirectedNe
         return removeOutEdge(edge);
     }
 
-    @Override // com.google.common.graph.AbstractUndirectedNetworkConnections, com.google.common.graph.NetworkConnections
+    @Override
     public N removeOutEdge(E edge) {
         N n = (N) super.removeOutEdge(edge);
         Multiset multiset = (Multiset) getReference(this.adjacentNodesReference);
@@ -84,7 +80,7 @@ final class UndirectedMultiNetworkConnections<N, E> extends AbstractUndirectedNe
         return n;
     }
 
-    @Override // com.google.common.graph.AbstractUndirectedNetworkConnections, com.google.common.graph.NetworkConnections
+    @Override
     public void addInEdge(E edge, N node, boolean isSelfLoop) {
         if (isSelfLoop) {
             return;
@@ -92,7 +88,7 @@ final class UndirectedMultiNetworkConnections<N, E> extends AbstractUndirectedNe
         addOutEdge(edge, node);
     }
 
-    @Override // com.google.common.graph.AbstractUndirectedNetworkConnections, com.google.common.graph.NetworkConnections
+    @Override
     public void addOutEdge(E edge, N node) {
         super.addOutEdge(edge, node);
         Multiset multiset = (Multiset) getReference(this.adjacentNodesReference);

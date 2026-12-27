@@ -14,54 +14,43 @@ import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: ModsInstructionsDialog.kt */
 @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class ComposableSingletons$ModsInstructionsDialogKt {
     public static final ComposableSingletons$ModsInstructionsDialogKt INSTANCE = new ComposableSingletons$ModsInstructionsDialogKt();
-
-    /* renamed from: lambda$-160609614  reason: not valid java name */
-    private static Function3<BoxScope, Composer, Integer, Unit> f71lambda$160609614 = ComposableLambdaKt.composableLambdaInstance(-160609614, false, new Function3() { // from class: com.miami.game.feature.settings.ui.compose.ComposableSingletons$ModsInstructionsDialogKt$$ExternalSyntheticLambda0
-        @Override // kotlin.jvm.functions.Function3
+    private static Function3<BoxScope, Composer, Integer, Unit> f71lambda$160609614 = ComposableLambdaKt.composableLambdaInstance(-160609614, false, new Function3() {
+        @Override
         public final Object invoke(Object obj, Object obj2, Object obj3) {
             return ComposableSingletons$ModsInstructionsDialogKt.lambda__160609614$lambda$0((BoxScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
         }
     });
-
-    /* renamed from: lambda$-70836385  reason: not valid java name */
-    private static Function3<BoxScope, Composer, Integer, Unit> f73lambda$70836385 = ComposableLambdaKt.composableLambdaInstance(-70836385, false, new Function3() { // from class: com.miami.game.feature.settings.ui.compose.ComposableSingletons$ModsInstructionsDialogKt$$ExternalSyntheticLambda1
-        @Override // kotlin.jvm.functions.Function3
+    private static Function3<BoxScope, Composer, Integer, Unit> f73lambda$70836385 = ComposableLambdaKt.composableLambdaInstance(-70836385, false, new Function3() {
+        @Override
         public final Object invoke(Object obj, Object obj2, Object obj3) {
             return ComposableSingletons$ModsInstructionsDialogKt.lambda__70836385$lambda$0((BoxScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
         }
     });
-
-    /* renamed from: lambda$-1983831800  reason: not valid java name */
-    private static Function3<BoxScope, Composer, Integer, Unit> f72lambda$1983831800 = ComposableLambdaKt.composableLambdaInstance(-1983831800, false, new Function3() { // from class: com.miami.game.feature.settings.ui.compose.ComposableSingletons$ModsInstructionsDialogKt$$ExternalSyntheticLambda2
-        @Override // kotlin.jvm.functions.Function3
+    private static Function3<BoxScope, Composer, Integer, Unit> f72lambda$1983831800 = ComposableLambdaKt.composableLambdaInstance(-1983831800, false, new Function3() {
+        @Override
         public final Object invoke(Object obj, Object obj2, Object obj3) {
             return ComposableSingletons$ModsInstructionsDialogKt.lambda__1983831800$lambda$0((BoxScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
         }
     });
-    private static Function3<BoxScope, Composer, Integer, Unit> lambda$1244585443 = ComposableLambdaKt.composableLambdaInstance(1244585443, false, new Function3() { // from class: com.miami.game.feature.settings.ui.compose.ComposableSingletons$ModsInstructionsDialogKt$$ExternalSyntheticLambda3
-        @Override // kotlin.jvm.functions.Function3
+    private static Function3<BoxScope, Composer, Integer, Unit> lambda$1244585443 = ComposableLambdaKt.composableLambdaInstance(1244585443, false, new Function3() {
+        @Override
         public final Object invoke(Object obj, Object obj2, Object obj3) {
             return ComposableSingletons$ModsInstructionsDialogKt.lambda_1244585443$lambda$0((BoxScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
         }
     });
 
-    /* renamed from: getLambda$-160609614$settings  reason: not valid java name */
-    public final Function3<BoxScope, Composer, Integer, Unit> m9890getLambda$160609614$settings() {
+    public final Function3<BoxScope, Composer, Integer, Unit> m9891getLambda$160609614$settings() {
         return f71lambda$160609614;
     }
 
-    /* renamed from: getLambda$-1983831800$settings  reason: not valid java name */
-    public final Function3<BoxScope, Composer, Integer, Unit> m9891getLambda$1983831800$settings() {
+    public final Function3<BoxScope, Composer, Integer, Unit> m9892getLambda$1983831800$settings() {
         return f72lambda$1983831800;
     }
 
-    /* renamed from: getLambda$-70836385$settings  reason: not valid java name */
-    public final Function3<BoxScope, Composer, Integer, Unit> m9892getLambda$70836385$settings() {
+    public final Function3<BoxScope, Composer, Integer, Unit> m9893getLambda$70836385$settings() {
         return f73lambda$70836385;
     }
 
@@ -69,8 +58,7 @@ public final class ComposableSingletons$ModsInstructionsDialogKt {
         return lambda$1244585443;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit lambda__160609614$lambda$0(BoxScope DialogButtonNo, Composer composer, int i) {
+    static final Unit lambda__160609614$lambda$0(BoxScope DialogButtonNo, Composer composer, int i) {
         Intrinsics.checkNotNullParameter(DialogButtonNo, "$this$DialogButtonNo");
         ComposerKt.sourceInformation(composer, "C111@4829L44,112@4921L10,110@4792L217:ModsInstructionsDialog.kt#1gr92h");
         if (!composer.shouldExecute((i & 17) != 16, i & 1)) {
@@ -87,8 +75,7 @@ public final class ComposableSingletons$ModsInstructionsDialogKt {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit lambda__70836385$lambda$0(BoxScope DialogButtonNo, Composer composer, int i) {
+    static final Unit lambda__70836385$lambda$0(BoxScope DialogButtonNo, Composer composer, int i) {
         Intrinsics.checkNotNullParameter(DialogButtonNo, "$this$DialogButtonNo");
         ComposerKt.sourceInformation(composer, "C124@5482L44,125@5578L10,123@5441L233:ModsInstructionsDialog.kt#1gr92h");
         if (!composer.shouldExecute((i & 17) != 16, i & 1)) {
@@ -105,8 +92,7 @@ public final class ComposableSingletons$ModsInstructionsDialogKt {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit lambda__1983831800$lambda$0(BoxScope DialogButtonYes, Composer composer, int i) {
+    static final Unit lambda__1983831800$lambda$0(BoxScope DialogButtonYes, Composer composer, int i) {
         Intrinsics.checkNotNullParameter(DialogButtonYes, "$this$DialogButtonYes");
         ComposerKt.sourceInformation(composer, "C131@5821L52,132@5925L10,130@5780L241:ModsInstructionsDialog.kt#1gr92h");
         if (!composer.shouldExecute((i & 17) != 16, i & 1)) {
@@ -123,8 +109,7 @@ public final class ComposableSingletons$ModsInstructionsDialogKt {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit lambda_1244585443$lambda$0(BoxScope DialogButtonYes, Composer composer, int i) {
+    static final Unit lambda_1244585443$lambda$0(BoxScope DialogButtonYes, Composer composer, int i) {
         Intrinsics.checkNotNullParameter(DialogButtonYes, "$this$DialogButtonYes");
         ComposerKt.sourceInformation(composer, "C139@6229L53,140@6338L10,138@6184L304:ModsInstructionsDialog.kt#1gr92h");
         if (!composer.shouldExecute((i & 17) != 16, i & 1)) {

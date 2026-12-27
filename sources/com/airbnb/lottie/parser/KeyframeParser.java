@@ -15,7 +15,6 @@ import com.airbnb.lottie.utils.Utils;
 import com.airbnb.lottie.value.Keyframe;
 import java.io.IOException;
 import java.lang.ref.WeakReference;
-/* loaded from: classes3.dex */
 class KeyframeParser {
     private static final float MAX_CP_VALUE = 100.0f;
     private static SparseArrayCompat<WeakReference<Interpolator>> pathInterpolatorCache;
@@ -47,8 +46,7 @@ class KeyframeParser {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <T> Keyframe<T> parse(JsonReader jsonReader, LottieComposition lottieComposition, float f, ValueParser<T> valueParser, boolean z, boolean z2) throws IOException {
+    static <T> Keyframe<T> parse(JsonReader jsonReader, LottieComposition lottieComposition, float f, ValueParser<T> valueParser, boolean z, boolean z2) throws IOException {
         if (z && z2) {
             return parseMultiDimensionalKeyframe(lottieComposition, jsonReader, f, valueParser);
         }

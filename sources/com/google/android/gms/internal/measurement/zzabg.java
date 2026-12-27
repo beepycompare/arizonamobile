@@ -1,6 +1,4 @@
 package com.google.android.gms.internal.measurement;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzabg extends zzabh {
     private final zzabf zza;
 
@@ -17,7 +15,7 @@ public final class zzabg extends zzabh {
         return new zzabg(zzzaVar, i, zzabfVar);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzabh
+    @Override
     protected final void zzb(zzabi zzabiVar, Object obj) {
         zzabiVar.zzd(obj, this.zza, zzd());
     }

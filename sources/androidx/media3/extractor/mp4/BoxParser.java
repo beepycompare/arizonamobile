@@ -1,7 +1,6 @@
 package androidx.media3.extractor.mp4;
 
 import android.util.Pair;
-import androidx.collection.SieveCacheKt;
 import androidx.media3.common.C;
 import androidx.media3.common.ColorInfo;
 import androidx.media3.common.DrmInitData;
@@ -21,31 +20,22 @@ import androidx.media3.container.Mp4Box;
 import androidx.media3.container.Mp4LocationData;
 import androidx.media3.container.Mp4TimestampData;
 import androidx.media3.container.NalUnitUtil;
-import androidx.media3.container.OpusUtil;
-import androidx.media3.extractor.AacUtil;
-import androidx.media3.extractor.Ac3Util;
-import androidx.media3.extractor.Ac4Util;
 import androidx.media3.extractor.AvcConfig;
 import androidx.media3.extractor.ExtractorUtil;
 import androidx.media3.extractor.GaplessInfoHolder;
 import androidx.media3.extractor.HevcConfig;
-import androidx.media3.extractor.VorbisUtil;
 import androidx.media3.extractor.VvcConfig;
-import androidx.media3.extractor.mp4.FixedSampleSizeRechunker;
 import com.davemorrissey.labs.subscaleview.SubsamplingScaleImageView;
 import com.google.common.base.Function;
 import com.google.common.base.Joiner;
 import com.google.common.base.Preconditions;
 import com.google.common.collect.ImmutableList;
 import com.google.common.primitives.Ints;
-import java.math.RoundingMode;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Objects;
-/* loaded from: classes3.dex */
 public final class BoxParser {
     private static final int EDIT_LIST_DURATION_TOLERANCE_TIMESCALE_UNITS = 2;
     private static final int MAX_GAPLESS_TRIM_SIZE_SAMPLES = 4;
@@ -65,9 +55,7 @@ public final class BoxParser {
     private static final int TYPE_vide = 1986618469;
     private static final byte[] opusMagic = Util.getUtf8Bytes("OpusHead");
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public interface SampleSizeBox {
+    private interface SampleSizeBox {
         int getFixedSampleSize();
 
         int getSampleCount();
@@ -244,505 +232,16 @@ public final class BoxParser {
         return new Track(parseTkhd.id, trackTypeForHdlr, parseMdhd.timescale, j4, j5, parseMdhd.mediaDurationUs, format, parseStsd.requiredSampleTransformation, parseStsd.trackEncryptionBoxes, parseStsd.nalUnitLengthFieldLength, jArr, jArr2);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:137:0x02a1, code lost:
-        r4 = r0;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:161:0x0334  */
-    /* JADX WARN: Removed duplicated region for block: B:168:0x0375  */
-    /* JADX WARN: Removed duplicated region for block: B:172:0x0388  */
-    /* JADX WARN: Removed duplicated region for block: B:56:0x0131  */
-    /* JADX WARN: Removed duplicated region for block: B:57:0x0134  */
-    /* JADX WARN: Removed duplicated region for block: B:59:0x0138  */
-    /* JADX WARN: Removed duplicated region for block: B:78:0x018c  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static TrackSampleTable parseStbl(Track track, Mp4Box.ContainerBox containerBox, GaplessInfoHolder gaplessInfoHolder, boolean z) throws ParserException {
-        SampleSizeBox stz2SampleSizeBox;
-        boolean z2;
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        long[] jArr;
-        int[] iArr;
-        ArrayList arrayList;
-        int[] iArr2;
-        int i6;
-        int i7;
-        long[] jArr2;
-        long j;
-        int i8;
-        int[] iArr3;
-        long j2;
-        int i9;
-        ArrayList arrayList2;
-        int i10;
-        long j3;
-        long[] jArr3;
-        int i11;
-        int i12;
-        int i13;
-        int i14;
-        long scaleLargeTimestamp;
-        Track track2 = track;
-        Mp4Box.LeafBox leafBoxOfType = containerBox.getLeafBoxOfType(Mp4Box.TYPE_stsz);
-        if (leafBoxOfType != null) {
-            stz2SampleSizeBox = new StszSampleSizeBox(leafBoxOfType, track2.format);
-        } else {
-            Mp4Box.LeafBox leafBoxOfType2 = containerBox.getLeafBoxOfType(Mp4Box.TYPE_stz2);
-            if (leafBoxOfType2 == null) {
-                throw ParserException.createForMalformedContainer("Track has no sample table size information", null);
-            }
-            stz2SampleSizeBox = new Stz2SampleSizeBox(leafBoxOfType2);
-        }
-        int sampleCount = stz2SampleSizeBox.getSampleCount();
-        if (sampleCount == 0) {
-            return new TrackSampleTable(track2, new long[0], new int[0], 0, new long[0], new int[0], new int[0], false, 0L, 0);
-        }
-        if (track2.type == 2 && track2.mediaDurationUs > 0) {
-            track2 = track2.copyWithFormat(track2.format.buildUpon().setFrameRate(sampleCount / (((float) track2.mediaDurationUs) / 1000000.0f)).build());
-        }
-        Mp4Box.LeafBox leafBoxOfType3 = containerBox.getLeafBoxOfType(Mp4Box.TYPE_stco);
-        if (leafBoxOfType3 == null) {
-            leafBoxOfType3 = (Mp4Box.LeafBox) Preconditions.checkNotNull(containerBox.getLeafBoxOfType(Mp4Box.TYPE_co64));
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        ParsableByteArray parsableByteArray = leafBoxOfType3.data;
-        ParsableByteArray parsableByteArray2 = ((Mp4Box.LeafBox) Preconditions.checkNotNull(containerBox.getLeafBoxOfType(Mp4Box.TYPE_stsc))).data;
-        ParsableByteArray parsableByteArray3 = ((Mp4Box.LeafBox) Preconditions.checkNotNull(containerBox.getLeafBoxOfType(Mp4Box.TYPE_stts))).data;
-        Mp4Box.LeafBox leafBoxOfType4 = containerBox.getLeafBoxOfType(Mp4Box.TYPE_stss);
-        ParsableByteArray parsableByteArray4 = leafBoxOfType4 != null ? leafBoxOfType4.data : null;
-        Mp4Box.LeafBox leafBoxOfType5 = containerBox.getLeafBoxOfType(Mp4Box.TYPE_ctts);
-        ParsableByteArray parsableByteArray5 = leafBoxOfType5 != null ? leafBoxOfType5.data : null;
-        ChunkIterator chunkIterator = new ChunkIterator(parsableByteArray2, parsableByteArray, z2);
-        parsableByteArray3.setPosition(12);
-        int readUnsignedIntToInt = parsableByteArray3.readUnsignedIntToInt() - 1;
-        int readUnsignedIntToInt2 = parsableByteArray3.readUnsignedIntToInt();
-        int readUnsignedIntToInt3 = parsableByteArray3.readUnsignedIntToInt();
-        if (parsableByteArray5 != null) {
-            parsableByteArray5.setPosition(12);
-            i = parsableByteArray5.readUnsignedIntToInt();
-        } else {
-            i = 0;
-        }
-        if (parsableByteArray4 != null) {
-            parsableByteArray4.setPosition(12);
-            i2 = parsableByteArray4.readUnsignedIntToInt();
-            if (i2 <= 0) {
-                i3 = -1;
-                i4 = 1;
-                parsableByteArray4 = null;
-                int fixedSampleSize = stz2SampleSizeBox.getFixedSampleSize();
-                String str = track2.format.sampleMimeType;
-                i5 = (fixedSampleSize == -1 && (MimeTypes.AUDIO_RAW.equals(str) || MimeTypes.AUDIO_MLAW.equals(str) || MimeTypes.AUDIO_ALAW.equals(str)) && readUnsignedIntToInt == 0 && i == 0 && i2 == 0) ? i4 : 0;
-                ArrayList arrayList3 = new ArrayList();
-                boolean z3 = parsableByteArray4 != null ? i4 : false;
-                if (i5 == 0) {
-                    long[] jArr4 = new long[chunkIterator.length];
-                    int[] iArr4 = new int[chunkIterator.length];
-                    while (chunkIterator.moveNext()) {
-                        jArr4[chunkIterator.index] = chunkIterator.offset;
-                        iArr4[chunkIterator.index] = chunkIterator.numSamples;
-                    }
-                    FixedSampleSizeRechunker.Results rechunk = FixedSampleSizeRechunker.rechunk(fixedSampleSize, jArr4, iArr4, readUnsignedIntToInt3);
-                    long[] jArr5 = z ? new long[0] : rechunk.offsets;
-                    int[] iArr5 = z ? new int[0] : rechunk.sizes;
-                    jArr = z ? new long[0] : rechunk.timestamps;
-                    iArr = z ? new int[0] : rechunk.flags;
-                    int i15 = rechunk.maximumSize;
-                    long j4 = rechunk.duration;
-                    j = rechunk.totalSize;
-                    i7 = rechunk.offsets.length;
-                    jArr2 = jArr5;
-                    iArr3 = iArr5;
-                    arrayList = arrayList3;
-                    i8 = i15;
-                    j2 = j4;
-                } else {
-                    long[] jArr6 = z ? new long[0] : new long[sampleCount];
-                    ParsableByteArray parsableByteArray6 = parsableByteArray5;
-                    int[] iArr6 = z ? new int[0] : new int[sampleCount];
-                    SampleSizeBox sampleSizeBox = stz2SampleSizeBox;
-                    jArr = z ? new long[0] : new long[sampleCount];
-                    int i16 = i2;
-                    iArr = z ? new int[0] : new int[sampleCount];
-                    int i17 = i3;
-                    int i18 = i;
-                    int i19 = i17;
-                    int i20 = readUnsignedIntToInt;
-                    ParsableByteArray parsableByteArray7 = parsableByteArray4;
-                    long j5 = 0;
-                    long j6 = 0;
-                    int i21 = i16;
-                    int i22 = 0;
-                    int i23 = 0;
-                    int i24 = 0;
-                    int i25 = 0;
-                    int i26 = 0;
-                    long j7 = 0;
-                    while (true) {
-                        if (i23 >= sampleCount) {
-                            arrayList = arrayList3;
-                            break;
-                        }
-                        long j8 = j6;
-                        boolean z4 = i4;
-                        while (i25 == 0) {
-                            z4 = chunkIterator.moveNext();
-                            if (!z4) {
-                                break;
-                            }
-                            ArrayList arrayList4 = arrayList3;
-                            long j9 = chunkIterator.offset;
-                            i25 = chunkIterator.numSamples;
-                            j8 = j9;
-                            arrayList3 = arrayList4;
-                            readUnsignedIntToInt3 = readUnsignedIntToInt3;
-                            sampleCount = sampleCount;
-                        }
-                        int i27 = sampleCount;
-                        arrayList = arrayList3;
-                        int i28 = readUnsignedIntToInt3;
-                        if (!z4) {
-                            Log.w(TAG, "Unexpected end of chunk data");
-                            if (z) {
-                                iArr2 = iArr6;
-                                sampleCount = i23;
-                            } else {
-                                long[] copyOf = Arrays.copyOf(jArr6, i23);
-                                iArr6 = Arrays.copyOf(iArr6, i23);
-                                long[] copyOf2 = Arrays.copyOf(jArr, i23);
-                                jArr6 = copyOf;
-                                iArr = Arrays.copyOf(iArr, i23);
-                                sampleCount = i23;
-                                jArr = copyOf2;
-                            }
-                        } else {
-                            if (parsableByteArray6 != null) {
-                                while (i26 == 0 && i18 > 0) {
-                                    i26 = parsableByteArray6.readUnsignedIntToInt();
-                                    i24 = parsableByteArray6.readInt();
-                                    i18--;
-                                }
-                                i26--;
-                            }
-                            int readNextSampleSize = sampleSizeBox.readNextSampleSize();
-                            long j10 = readNextSampleSize;
-                            j5 += j10;
-                            if (readNextSampleSize > i22) {
-                                i22 = readNextSampleSize;
-                            }
-                            if (z) {
-                                i9 = i22;
-                            } else {
-                                jArr6[i23] = j8;
-                                iArr6[i23] = readNextSampleSize;
-                                i9 = i22;
-                                jArr[i23] = j7 + i24;
-                                iArr[i23] = parsableByteArray7 == null ? i4 : 0;
-                                if (i23 == i19) {
-                                    iArr[i23] = i4;
-                                    arrayList2 = arrayList;
-                                    arrayList2.add(Integer.valueOf(i23));
-                                    if (parsableByteArray7 != null && i23 == i19 && i21 - 1 > 0) {
-                                        i19 = ((ParsableByteArray) Preconditions.checkNotNull(parsableByteArray7)).readUnsignedIntToInt() - 1;
-                                    }
-                                    ArrayList arrayList5 = arrayList2;
-                                    ChunkIterator chunkIterator2 = chunkIterator;
-                                    i10 = i28;
-                                    j7 += i10;
-                                    readUnsignedIntToInt2--;
-                                    if (readUnsignedIntToInt2 == 0 && i20 > 0) {
-                                        i20--;
-                                        readUnsignedIntToInt2 = parsableByteArray3.readUnsignedIntToInt();
-                                        i10 = parsableByteArray3.readInt();
-                                    }
-                                    long j11 = j8 + j10;
-                                    i25--;
-                                    i23++;
-                                    readUnsignedIntToInt3 = i10;
-                                    i22 = i9;
-                                    arrayList3 = arrayList5;
-                                    chunkIterator = chunkIterator2;
-                                    j6 = j11;
-                                    sampleCount = i27;
-                                }
-                            }
-                            arrayList2 = arrayList;
-                            if (parsableByteArray7 != null) {
-                                i19 = ((ParsableByteArray) Preconditions.checkNotNull(parsableByteArray7)).readUnsignedIntToInt() - 1;
-                            }
-                            ArrayList arrayList52 = arrayList2;
-                            ChunkIterator chunkIterator22 = chunkIterator;
-                            i10 = i28;
-                            j7 += i10;
-                            readUnsignedIntToInt2--;
-                            if (readUnsignedIntToInt2 == 0) {
-                                i20--;
-                                readUnsignedIntToInt2 = parsableByteArray3.readUnsignedIntToInt();
-                                i10 = parsableByteArray3.readInt();
-                            }
-                            long j112 = j8 + j10;
-                            i25--;
-                            i23++;
-                            readUnsignedIntToInt3 = i10;
-                            i22 = i9;
-                            arrayList3 = arrayList52;
-                            chunkIterator = chunkIterator22;
-                            j6 = j112;
-                            sampleCount = i27;
-                        }
-                    }
-                    int i29 = i25;
-                    long j12 = j7 + i24;
-                    if (parsableByteArray6 != null) {
-                        for (int i30 = i18; i30 > 0; i30--) {
-                            if (parsableByteArray6.readUnsignedIntToInt() != 0) {
-                                i6 = 0;
-                                break;
-                            }
-                            parsableByteArray6.readInt();
-                        }
-                    }
-                    i6 = i4;
-                    if (i21 != 0 || readUnsignedIntToInt2 != 0 || i29 != 0 || i20 != 0 || i26 != 0 || i6 == 0) {
-                        Log.w(TAG, "Inconsistent stbl box for track " + track2.id + ": remainingSynchronizationSamples " + i21 + ", remainingSamplesAtTimestampDelta " + readUnsignedIntToInt2 + ", remainingSamplesInChunk " + i29 + ", remainingTimestampDeltaChanges " + i20 + ", remainingSamplesAtTimestampOffset " + i26 + (i6 == 0 ? ", ctts invalid" : ""));
-                    }
-                    i7 = sampleCount;
-                    jArr2 = jArr6;
-                    j = j5;
-                    i8 = i22;
-                    iArr3 = iArr2;
-                    j2 = j12;
-                }
-                long[] jArr7 = jArr;
-                if (track2.mediaDurationUs > 0) {
-                    long scaleLargeValue = Util.scaleLargeValue(j * 8, 1000000L, track2.mediaDurationUs, RoundingMode.HALF_DOWN);
-                    if (scaleLargeValue > 0 && scaleLargeValue < SieveCacheKt.NodeLinkMask) {
-                        track2 = track2.copyWithFormat(track2.format.buildUpon().setAverageBitrate((int) scaleLargeValue).build());
-                    }
-                }
-                long scaleLargeTimestamp2 = Util.scaleLargeTimestamp(j2, 1000000L, track2.timescale);
-                int[] array = Ints.toArray(arrayList);
-                if (track2.editListDurations != null) {
-                    if (!z) {
-                        Util.scaleLargeTimestampsInPlace(jArr7, 1000000L, track2.timescale);
-                    }
-                    return new TrackSampleTable(track2, jArr2, iArr3, i8, jArr7, iArr, array, z3, scaleLargeTimestamp2, i7);
-                }
-                ArrayList arrayList6 = arrayList;
-                int[] iArr7 = iArr;
-                if (z) {
-                    long[] jArr8 = (long[]) Preconditions.checkNotNull(track2.editListMediaTimes);
-                    if (track2.editListDurations.length == i4 && track2.editListDurations[0] == 0) {
-                        scaleLargeTimestamp = Util.scaleLargeTimestamp(j2 - jArr8[0], 1000000L, track2.timescale);
-                    } else {
-                        long j13 = 0;
-                        for (int i31 = 0; i31 < track2.editListDurations.length; i31++) {
-                            if (jArr8[i31] != -1) {
-                                j13 += track2.editListDurations[i31];
-                            }
-                        }
-                        scaleLargeTimestamp = Util.scaleLargeTimestamp(j13, 1000000L, track2.movieTimescale);
-                    }
-                    return new TrackSampleTable(track2, jArr2, iArr3, i8, jArr7, iArr7, array, z3, scaleLargeTimestamp, i7);
-                }
-                if (track2.editListDurations.length == 1 && track2.type == 1 && jArr7.length >= 2) {
-                    long j14 = ((long[]) Preconditions.checkNotNull(track2.editListMediaTimes))[0];
-                    j3 = -1;
-                    long scaleLargeTimestamp3 = Util.scaleLargeTimestamp(track2.editListDurations[0], track2.timescale, track2.movieTimescale) + j14;
-                    if (canApplyEditWithGaplessInfo(jArr7, j2, j14, scaleLargeTimestamp3)) {
-                        long max = Math.max(0L, j2 - scaleLargeTimestamp3);
-                        long scaleLargeTimestamp4 = Util.scaleLargeTimestamp(j14 - jArr7[0], track2.format.sampleRate, track2.timescale);
-                        long scaleLargeTimestamp5 = Util.scaleLargeTimestamp(max, track2.format.sampleRate, track2.timescale);
-                        if ((scaleLargeTimestamp4 != 0 || scaleLargeTimestamp5 != 0) && scaleLargeTimestamp4 <= SieveCacheKt.NodeLinkMask && scaleLargeTimestamp5 <= SieveCacheKt.NodeLinkMask) {
-                            gaplessInfoHolder.encoderDelay = (int) scaleLargeTimestamp4;
-                            gaplessInfoHolder.encoderPadding = (int) scaleLargeTimestamp5;
-                            Util.scaleLargeTimestampsInPlace(jArr7, 1000000L, track2.timescale);
-                            return new TrackSampleTable(track2, jArr2, iArr3, i8, jArr7, iArr7, array, z3, Util.scaleLargeTimestamp(track2.editListDurations[0], 1000000L, track2.movieTimescale), i7);
-                        }
-                    }
-                } else {
-                    j3 = -1;
-                }
-                if (track2.editListDurations.length == 1 && track2.editListDurations[0] == 0) {
-                    long j15 = ((long[]) Preconditions.checkNotNull(track2.editListMediaTimes))[0];
-                    for (int i32 = 0; i32 < jArr7.length; i32++) {
-                        jArr7[i32] = Util.scaleLargeTimestamp(jArr7[i32] - j15, 1000000L, track2.timescale);
-                    }
-                    return new TrackSampleTable(track2, jArr2, iArr3, i8, jArr7, iArr7, array, z3, Util.scaleLargeTimestamp(j2 - j15, 1000000L, track2.timescale), i7);
-                }
-                long[] jArr9 = jArr7;
-                long[] jArr10 = jArr2;
-                int[] iArr8 = iArr3;
-                int i33 = i7;
-                boolean z5 = track2.type == 1;
-                int[] iArr9 = new int[track2.editListDurations.length];
-                int[] iArr10 = new int[track2.editListDurations.length];
-                long[] jArr11 = (long[]) Preconditions.checkNotNull(track2.editListMediaTimes);
-                int i34 = 0;
-                boolean z6 = false;
-                int i35 = 0;
-                int i36 = 0;
-                while (i34 < track2.editListDurations.length) {
-                    int[] iArr11 = iArr9;
-                    int[] iArr12 = iArr10;
-                    long j16 = jArr11[i34];
-                    ArrayList arrayList7 = arrayList6;
-                    if (j16 != j3) {
-                        jArr3 = jArr11;
-                        long scaleLargeTimestamp6 = Util.scaleLargeTimestamp(track2.editListDurations[i34], track2.timescale, track2.movieTimescale) + j16;
-                        i11 = i34;
-                        iArr11[i11] = Util.binarySearchFloor(jArr9, j16, true, true);
-                        int binarySearchCeil = Util.binarySearchCeil(jArr9, scaleLargeTimestamp6, z5, false);
-                        int i37 = binarySearchCeil - 1;
-                        int i38 = binarySearchCeil;
-                        int i39 = 0;
-                        while (true) {
-                            i12 = i37;
-                            if (i38 >= jArr9.length) {
-                                break;
-                            }
-                            if (jArr9[i38] < scaleLargeTimestamp6) {
-                                i37 = i38;
-                            } else {
-                                i39++;
-                                if (i39 > track2.format.maxNumReorderSamples) {
-                                    break;
-                                }
-                                i37 = i12;
-                            }
-                            i38++;
-                        }
-                        iArr12[i11] = i12 + 1;
-                        int i40 = iArr11[i11];
-                        while (true) {
-                            i13 = iArr11[i11];
-                            if (i13 <= 0) {
-                                i14 = 1;
-                                break;
-                            }
-                            i14 = 1;
-                            if ((iArr7[i13] & 1) != 0) {
-                                break;
-                            }
-                            iArr11[i11] = i13 - 1;
-                        }
-                        if (i13 == 0 && (iArr7[0] & i14) == 0) {
-                            iArr11[i11] = i40;
-                            while (true) {
-                                int i41 = iArr11[i11];
-                                if (i41 >= iArr12[i11] || (iArr7[i41] & i14) != 0) {
-                                    break;
-                                }
-                                iArr11[i11] = i41 + 1;
-                                i14 = 1;
-                            }
-                        }
-                        int i42 = iArr12[i11];
-                        int i43 = iArr11[i11];
-                        i35 += i42 - i43;
-                        boolean z7 = i36 != i43;
-                        i36 = i42;
-                        z6 = z7 | z6;
-                    } else {
-                        jArr3 = jArr11;
-                        i11 = i34;
-                    }
-                    i34 = i11 + 1;
-                    jArr11 = jArr3;
-                    iArr9 = iArr11;
-                    iArr10 = iArr12;
-                    arrayList6 = arrayList7;
-                }
-                ArrayList arrayList8 = arrayList6;
-                int[] iArr13 = iArr9;
-                int[] iArr14 = iArr10;
-                boolean z8 = false;
-                boolean z9 = (i35 != i33) | z6;
-                long[] jArr12 = z9 ? new long[i35] : jArr10;
-                int[] iArr15 = z9 ? new int[i35] : iArr8;
-                if (z9) {
-                    i8 = 0;
-                }
-                int[] iArr16 = z9 ? new int[i35] : iArr7;
-                ArrayList arrayList9 = z9 ? new ArrayList() : arrayList8;
-                long[] jArr13 = new long[i35];
-                int i44 = 0;
-                int i45 = 0;
-                int i46 = i8;
-                long j17 = 0;
-                while (i44 < track2.editListDurations.length) {
-                    long j18 = track2.editListMediaTimes[i44];
-                    int i47 = iArr13[i44];
-                    boolean z10 = z9;
-                    int i48 = iArr14[i44];
-                    long[] jArr14 = jArr9;
-                    if (z10) {
-                        int i49 = i48 - i47;
-                        System.arraycopy(jArr10, i47, jArr12, i45, i49);
-                        System.arraycopy(iArr8, i47, iArr15, i45, i49);
-                        System.arraycopy(iArr7, i47, iArr16, i45, i49);
-                    }
-                    while (i47 < i48) {
-                        long[] jArr15 = jArr10;
-                        int[] iArr17 = iArr8;
-                        long scaleLargeTimestamp7 = Util.scaleLargeTimestamp(j17, 1000000L, track2.movieTimescale);
-                        long scaleLargeTimestamp8 = Util.scaleLargeTimestamp(jArr14[i47] - j18, 1000000L, track2.timescale);
-                        if (scaleLargeTimestamp8 < 0) {
-                            z8 = true;
-                        }
-                        jArr13[i45] = scaleLargeTimestamp7 + scaleLargeTimestamp8;
-                        if (z10 && iArr15[i45] > i46) {
-                            i46 = iArr17[i47];
-                        }
-                        if (z10 && !z3 && (iArr16[i45] & 1) != 0) {
-                            arrayList9.add(Integer.valueOf(i45));
-                        }
-                        i45++;
-                        i47++;
-                        jArr10 = jArr15;
-                        iArr8 = iArr17;
-                    }
-                    j17 += track2.editListDurations[i44];
-                    i44++;
-                    z9 = z10;
-                    jArr10 = jArr10;
-                    jArr9 = jArr14;
-                    iArr8 = iArr8;
-                }
-                long scaleLargeTimestamp9 = Util.scaleLargeTimestamp(j17, 1000000L, track2.movieTimescale);
-                if (z8) {
-                    track2 = track2.copyWithFormat(track2.format.buildUpon().setHasPrerollSamples(true).build());
-                }
-                return new TrackSampleTable(track2, jArr12, iArr15, i46, jArr13, iArr16, Ints.toArray(arrayList9), z3, scaleLargeTimestamp9, jArr12.length);
-            }
-            i3 = parsableByteArray4.readUnsignedIntToInt() - 1;
-        } else {
-            i2 = 0;
-            i3 = -1;
-        }
-        i4 = 1;
-        int fixedSampleSize2 = stz2SampleSizeBox.getFixedSampleSize();
-        String str2 = track2.format.sampleMimeType;
-        if (fixedSampleSize2 == -1) {
-        }
-        ArrayList arrayList32 = new ArrayList();
-        if (parsableByteArray4 != null) {
-        }
-        if (i5 == 0) {
-        }
-        long[] jArr72 = jArr;
-        if (track2.mediaDurationUs > 0) {
-        }
-        long scaleLargeTimestamp22 = Util.scaleLargeTimestamp(j2, 1000000L, track2.timescale);
-        int[] array2 = Ints.toArray(arrayList);
-        if (track2.editListDurations != null) {
-        }
+    public static androidx.media3.extractor.mp4.TrackSampleTable parseStbl(androidx.media3.extractor.mp4.Track r42, androidx.media3.container.Mp4Box.ContainerBox r43, androidx.media3.extractor.GaplessInfoHolder r44, boolean r45) throws androidx.media3.common.ParserException {
+        /*
+            Method dump skipped, instructions count: 1676
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.extractor.mp4.BoxParser.parseStbl(androidx.media3.extractor.mp4.Track, androidx.media3.container.Mp4Box$ContainerBox, androidx.media3.extractor.GaplessInfoHolder, boolean):androidx.media3.extractor.mp4.TrackSampleTable");
     }
 
     private static Metadata parseUdtaMeta(ParsableByteArray parsableByteArray, int i) {
@@ -1705,376 +1204,16 @@ public final class BoxParser {
         return parsableByteArray.readUnsignedIntToInt() / parsableByteArray.readUnsignedIntToInt();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:142:0x01e7  */
-    /* JADX WARN: Removed duplicated region for block: B:254:0x04a2 A[ADDED_TO_REGION] */
-    /* JADX WARN: Removed duplicated region for block: B:269:? A[ADDED_TO_REGION, RETURN, SYNTHETIC] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private static void parseAudioSampleEntry(ParsableByteArray parsableByteArray, int i, int i2, int i3, int i4, String str, boolean z, DrmInitData drmInitData, StsdData stsdData, int i5) throws ParserException {
-        int i6;
-        int readUnsignedShort;
-        int readUnsignedFixedPoint1616;
-        int readInt;
-        int i7;
-        int i8;
-        String str2;
-        int i9;
-        String str3;
-        String str4;
-        String str5;
-        String str6;
-        int i10;
-        int i11;
-        String format;
-        int i12 = i;
-        int i13 = i3;
-        DrmInitData drmInitData2 = drmInitData;
-        parsableByteArray.setPosition(i2 + 16);
-        if (z) {
-            i6 = parsableByteArray.readUnsignedShort();
-            parsableByteArray.skipBytes(6);
-        } else {
-            parsableByteArray.skipBytes(8);
-            i6 = 0;
-        }
-        if (i6 == 0 || i6 == 1) {
-            readUnsignedShort = parsableByteArray.readUnsignedShort();
-            parsableByteArray.skipBytes(6);
-            readUnsignedFixedPoint1616 = parsableByteArray.readUnsignedFixedPoint1616();
-            parsableByteArray.setPosition(parsableByteArray.getPosition() - 4);
-            readInt = parsableByteArray.readInt();
-            i7 = 2;
-            if (i6 == 1) {
-                parsableByteArray.skipBytes(16);
-            }
-            i8 = -1;
-        } else if (i6 != 2) {
-            return;
-        } else {
-            parsableByteArray.skipBytes(16);
-            readUnsignedFixedPoint1616 = (int) Math.round(parsableByteArray.readDouble());
-            int readUnsignedIntToInt = parsableByteArray.readUnsignedIntToInt();
-            parsableByteArray.skipBytes(4);
-            int readUnsignedIntToInt2 = parsableByteArray.readUnsignedIntToInt();
-            int readUnsignedIntToInt3 = parsableByteArray.readUnsignedIntToInt();
-            boolean z2 = (readUnsignedIntToInt3 & 1) != 0;
-            boolean z3 = (readUnsignedIntToInt3 & 2) != 0;
-            if (!z2) {
-                if (readUnsignedIntToInt2 == 8) {
-                    i8 = 3;
-                } else if (readUnsignedIntToInt2 == 16) {
-                    i8 = z3 ? 268435456 : 2;
-                } else if (readUnsignedIntToInt2 == 24) {
-                    i8 = z3 ? C.ENCODING_PCM_24BIT_BIG_ENDIAN : 21;
-                } else {
-                    if (readUnsignedIntToInt2 == 32) {
-                        i8 = z3 ? C.ENCODING_PCM_32BIT_BIG_ENDIAN : 22;
-                    }
-                    i8 = -1;
-                }
-                parsableByteArray.skipBytes(8);
-                readUnsignedShort = readUnsignedIntToInt;
-                i7 = 2;
-                readInt = 0;
-            } else {
-                if (!z3 && readUnsignedIntToInt2 == 32) {
-                    i8 = 4;
-                    parsableByteArray.skipBytes(8);
-                    readUnsignedShort = readUnsignedIntToInt;
-                    i7 = 2;
-                    readInt = 0;
-                }
-                i8 = -1;
-                parsableByteArray.skipBytes(8);
-                readUnsignedShort = readUnsignedIntToInt;
-                i7 = 2;
-                readInt = 0;
-            }
-        }
-        if (i12 == 1767992678) {
-            readUnsignedFixedPoint1616 = -1;
-            readUnsignedShort = -1;
-        } else {
-            if (i12 == 1935764850) {
-                readUnsignedFixedPoint1616 = 8000;
-            } else {
-                readUnsignedFixedPoint1616 = i12 == 1935767394 ? 16000 : 16000;
-            }
-            readUnsignedShort = 1;
-        }
-        int position = parsableByteArray.getPosition();
-        if (i12 == 1701733217) {
-            Pair<Integer, TrackEncryptionBox> parseSampleEntryEncryptionData = parseSampleEntryEncryptionData(parsableByteArray, i2, i13);
-            if (parseSampleEntryEncryptionData != null) {
-                i12 = ((Integer) parseSampleEntryEncryptionData.first).intValue();
-                drmInitData2 = drmInitData2 == null ? null : drmInitData2.copyWithSchemeType(((TrackEncryptionBox) parseSampleEntryEncryptionData.second).schemeType);
-                stsdData.trackEncryptionBoxes[i5] = (TrackEncryptionBox) parseSampleEntryEncryptionData.second;
-            }
-            parsableByteArray.setPosition(position);
-        }
-        String str7 = MimeTypes.AUDIO_MPEGH_MHM1;
-        if (i12 == 1633889587) {
-            str2 = MimeTypes.AUDIO_AC3;
-        } else if (i12 == 1700998451) {
-            str2 = MimeTypes.AUDIO_E_AC3;
-        } else if (i12 == 1633889588) {
-            str2 = MimeTypes.AUDIO_AC4;
-        } else if (i12 == 1685353315) {
-            str2 = MimeTypes.AUDIO_DTS;
-        } else if (i12 == 1685353320 || i12 == 1685353324) {
-            str2 = MimeTypes.AUDIO_DTS_HD;
-        } else if (i12 == 1685353317) {
-            str2 = MimeTypes.AUDIO_DTS_EXPRESS;
-        } else if (i12 == 1685353336) {
-            str2 = MimeTypes.AUDIO_DTS_X;
-        } else if (i12 == 1935764850) {
-            str2 = MimeTypes.AUDIO_AMR_NB;
-        } else if (i12 == 1935767394) {
-            str2 = MimeTypes.AUDIO_AMR_WB;
-        } else {
-            if (i12 != 1936684916) {
-                if (i12 == 1953984371) {
-                    str3 = MimeTypes.AUDIO_RAW;
-                    i9 = 268435456;
-                } else if (i12 == 1819304813) {
-                    if (i8 != -1) {
-                        i9 = i8;
-                        str3 = MimeTypes.AUDIO_RAW;
-                    }
-                } else if (i12 == 778924082 || i12 == 778924083) {
-                    str2 = MimeTypes.AUDIO_MPEG;
-                } else if (i12 == 1835557169) {
-                    str2 = MimeTypes.AUDIO_MPEGH_MHA1;
-                } else if (i12 == 1835560241) {
-                    i9 = i8;
-                    str3 = MimeTypes.AUDIO_MPEGH_MHM1;
-                } else if (i12 == 1634492771) {
-                    str2 = MimeTypes.AUDIO_ALAC;
-                } else if (i12 == 1634492791) {
-                    str2 = MimeTypes.AUDIO_ALAW;
-                } else if (i12 == 1970037111) {
-                    str2 = MimeTypes.AUDIO_MLAW;
-                } else if (i12 == 1332770163) {
-                    str2 = MimeTypes.AUDIO_OPUS;
-                } else if (i12 == 1716281667) {
-                    str2 = MimeTypes.AUDIO_FLAC;
-                } else if (i12 == 1835823201) {
-                    str2 = MimeTypes.AUDIO_TRUEHD;
-                } else if (i12 == 1767992678) {
-                    str2 = MimeTypes.AUDIO_IAMF;
-                } else {
-                    i9 = i8;
-                    str3 = null;
-                }
-                int i14 = i9;
-                ImmutableList immutableList = null;
-                String str8 = null;
-                EsdsData esdsData = null;
-                BtrtData btrtData = null;
-                while (position - i2 < i13) {
-                    parsableByteArray.setPosition(position);
-                    int readInt2 = parsableByteArray.readInt();
-                    String str9 = str8;
-                    ExtractorUtil.checkContainerInput(readInt2 > 0, "childAtomSize must be positive");
-                    int readInt3 = parsableByteArray.readInt();
-                    if (readInt3 == 1835557187) {
-                        parsableByteArray.setPosition(position + 8);
-                        parsableByteArray.skipBytes(1);
-                        int readUnsignedByte = parsableByteArray.readUnsignedByte();
-                        parsableByteArray.skipBytes(1);
-                        if (Objects.equals(str3, str7)) {
-                            format = String.format("mhm1.%02X", Integer.valueOf(readUnsignedByte));
-                        } else {
-                            format = String.format("mha1.%02X", Integer.valueOf(readUnsignedByte));
-                        }
-                        String str10 = format;
-                        int readUnsignedShort2 = parsableByteArray.readUnsignedShort();
-                        str9 = str10;
-                        byte[] bArr = new byte[readUnsignedShort2];
-                        str4 = str7;
-                        parsableByteArray.readBytes(bArr, 0, readUnsignedShort2);
-                        if (immutableList == null) {
-                            immutableList = ImmutableList.of(bArr);
-                        } else {
-                            immutableList = ImmutableList.of(bArr, immutableList.get(0));
-                        }
-                    } else {
-                        str4 = str7;
-                        if (readInt3 == 1835557200) {
-                            parsableByteArray.setPosition(position + 8);
-                            int readUnsignedByte2 = parsableByteArray.readUnsignedByte();
-                            if (readUnsignedByte2 > 0) {
-                                byte[] bArr2 = new byte[readUnsignedByte2];
-                                parsableByteArray.readBytes(bArr2, 0, readUnsignedByte2);
-                                if (immutableList == null) {
-                                    immutableList = ImmutableList.of(bArr2);
-                                } else {
-                                    immutableList = ImmutableList.of(immutableList.get(0), bArr2);
-                                }
-                            }
-                        } else {
-                            if (readInt3 == 1702061171 || (z && readInt3 == 2002876005)) {
-                                int findBoxPosition = readInt3 == 1702061171 ? position : findBoxPosition(parsableByteArray, Mp4Box.TYPE_esds, position, readInt2);
-                                if (findBoxPosition != -1) {
-                                    esdsData = parseEsdsFromParent(parsableByteArray, findBoxPosition);
-                                    str3 = esdsData.mimeType;
-                                    byte[] bArr3 = esdsData.initializationData;
-                                    if (bArr3 != null) {
-                                        if (MimeTypes.AUDIO_VORBIS.equals(str3)) {
-                                            immutableList = VorbisUtil.parseVorbisCsdFromEsdsInitializationData(bArr3);
-                                        } else {
-                                            if (MimeTypes.AUDIO_AAC.equals(str3)) {
-                                                AacUtil.Config parseAudioSpecificConfig = AacUtil.parseAudioSpecificConfig(bArr3);
-                                                readUnsignedFixedPoint1616 = parseAudioSpecificConfig.sampleRateHz;
-                                                readUnsignedShort = parseAudioSpecificConfig.channelCount;
-                                                str5 = parseAudioSpecificConfig.codecs;
-                                            } else {
-                                                str5 = str9;
-                                            }
-                                            ImmutableList of = ImmutableList.of(bArr3);
-                                            str6 = str5;
-                                            immutableList = of;
-                                        }
-                                    }
-                                }
-                                str6 = str9;
-                            } else if (readInt3 == 1651798644) {
-                                btrtData = parseBtrtFromParent(parsableByteArray, position);
-                            } else {
-                                if (readInt3 == 1684103987) {
-                                    parsableByteArray.setPosition(position + 8);
-                                    stsdData.format = Ac3Util.parseAc3AnnexFFormat(parsableByteArray, Integer.toString(i4), str, drmInitData2);
-                                } else if (readInt3 == 1684366131) {
-                                    parsableByteArray.setPosition(position + 8);
-                                    stsdData.format = Ac3Util.parseEAc3AnnexFFormat(parsableByteArray, Integer.toString(i4), str, drmInitData2);
-                                } else if (readInt3 == 1684103988) {
-                                    parsableByteArray.setPosition(position + 8);
-                                    stsdData.format = Ac4Util.parseAc4AnnexEFormat(parsableByteArray, Integer.toString(i4), str, drmInitData2);
-                                } else if (readInt3 == 1684892784) {
-                                    if (readInt <= 0) {
-                                        throw ParserException.createForMalformedContainer("Invalid sample rate for Dolby TrueHD MLP stream: " + readInt, null);
-                                    }
-                                    str6 = str9;
-                                    readUnsignedFixedPoint1616 = readInt;
-                                    readUnsignedShort = i7;
-                                } else if (readInt3 == 1684305011 || readInt3 == 1969517683) {
-                                    stsdData.format = new Format.Builder().setId(i4).setSampleMimeType(str3).setChannelCount(readUnsignedShort).setSampleRate(readUnsignedFixedPoint1616).setDrmInitData(drmInitData2).setLanguage(str).build();
-                                    str6 = str9;
-                                } else if (readInt3 == 1682927731) {
-                                    int i15 = readInt2 - 8;
-                                    byte[] bArr4 = opusMagic;
-                                    byte[] copyOf = Arrays.copyOf(bArr4, bArr4.length + i15);
-                                    parsableByteArray.setPosition(position + 8);
-                                    parsableByteArray.readBytes(copyOf, bArr4.length, i15);
-                                    immutableList = OpusUtil.buildInitializationData(copyOf);
-                                } else if (readInt3 == 1684425825) {
-                                    byte[] bArr5 = new byte[readInt2 - 8];
-                                    bArr5[0] = 102;
-                                    bArr5[1] = 76;
-                                    bArr5[i7] = 97;
-                                    bArr5[3] = 67;
-                                    parsableByteArray.setPosition(position + 12);
-                                    parsableByteArray.readBytes(bArr5, 4, readInt2 - 12);
-                                    immutableList = ImmutableList.of(bArr5);
-                                } else {
-                                    if (readInt3 == 1634492771) {
-                                        int i16 = readInt2 - 12;
-                                        byte[] bArr6 = new byte[i16];
-                                        parsableByteArray.setPosition(position + 12);
-                                        parsableByteArray.readBytes(bArr6, 0, i16);
-                                        int[] parseAlacAudioSpecificConfig = CodecSpecificDataUtil.parseAlacAudioSpecificConfig(bArr6);
-                                        int i17 = parseAlacAudioSpecificConfig[0];
-                                        readUnsignedShort = parseAlacAudioSpecificConfig[1];
-                                        readUnsignedFixedPoint1616 = i17;
-                                        i14 = Util.getPcmEncoding(parseAlacAudioSpecificConfig[i7]);
-                                        immutableList = ImmutableList.of(bArr6);
-                                    } else if (readInt3 == 1767990114) {
-                                        parsableByteArray.setPosition(position + 9);
-                                        int readUnsignedLeb128ToInt = parsableByteArray.readUnsignedLeb128ToInt();
-                                        byte[] bArr7 = new byte[readUnsignedLeb128ToInt];
-                                        parsableByteArray.readBytes(bArr7, 0, readUnsignedLeb128ToInt);
-                                        String buildIamfCodecString = CodecSpecificDataUtil.buildIamfCodecString(bArr7);
-                                        ImmutableList of2 = ImmutableList.of(bArr7);
-                                        str6 = buildIamfCodecString;
-                                        immutableList = of2;
-                                    } else if (readInt3 == 1885564227) {
-                                        parsableByteArray.setPosition(position + 12);
-                                        ByteOrder byteOrder = (parsableByteArray.readUnsignedByte() & 1) != 0 ? ByteOrder.LITTLE_ENDIAN : ByteOrder.BIG_ENDIAN;
-                                        int readUnsignedByte3 = parsableByteArray.readUnsignedByte();
-                                        if (i12 == 1768973165) {
-                                            i10 = Util.getPcmEncoding(readUnsignedByte3, byteOrder);
-                                            i11 = -1;
-                                        } else {
-                                            if (i12 == 1718641517 && readUnsignedByte3 == 32 && byteOrder.equals(ByteOrder.LITTLE_ENDIAN)) {
-                                                i10 = 4;
-                                                i11 = -1;
-                                            }
-                                            i10 = i14;
-                                            i11 = -1;
-                                        }
-                                        i14 = i10;
-                                        if (i10 != i11) {
-                                            str3 = MimeTypes.AUDIO_RAW;
-                                        }
-                                    }
-                                    str6 = str9;
-                                }
-                                str6 = str9;
-                            }
-                            position += readInt2;
-                            str7 = str4;
-                            str8 = str6;
-                            i13 = i3;
-                        }
-                    }
-                    str6 = str9;
-                    position += readInt2;
-                    str7 = str4;
-                    str8 = str6;
-                    i13 = i3;
-                }
-                String str11 = str8;
-                if (stsdData.format != null || str3 == null) {
-                    return;
-                }
-                Format.Builder language = new Format.Builder().setId(i4).setSampleMimeType(str3).setCodecs(str11).setChannelCount(readUnsignedShort).setSampleRate(readUnsignedFixedPoint1616).setPcmEncoding(i14).setInitializationData(immutableList).setDrmInitData(drmInitData2).setLanguage(str);
-                if (esdsData != null) {
-                    language.setAverageBitrate(Ints.saturatedCast(esdsData.bitrate)).setPeakBitrate(Ints.saturatedCast(esdsData.peakBitrate));
-                } else if (btrtData != null) {
-                    language.setAverageBitrate(Ints.saturatedCast(btrtData.avgBitrate)).setPeakBitrate(Ints.saturatedCast(btrtData.maxBitrate));
-                }
-                stsdData.format = language.build();
-                return;
-            }
-            i9 = i7;
-            str3 = MimeTypes.AUDIO_RAW;
-            int i142 = i9;
-            ImmutableList immutableList2 = null;
-            String str82 = null;
-            EsdsData esdsData2 = null;
-            BtrtData btrtData2 = null;
-            while (position - i2 < i13) {
-            }
-            String str112 = str82;
-            if (stsdData.format != null) {
-                return;
-            }
-            return;
-        }
-        String str12 = str2;
-        i9 = i8;
-        str3 = str12;
-        int i1422 = i9;
-        ImmutableList immutableList22 = null;
-        String str822 = null;
-        EsdsData esdsData22 = null;
-        BtrtData btrtData22 = null;
-        while (position - i2 < i13) {
-        }
-        String str1122 = str822;
-        if (stsdData.format != null) {
-        }
+    private static void parseAudioSampleEntry(androidx.media3.common.util.ParsableByteArray r26, int r27, int r28, int r29, int r30, java.lang.String r31, boolean r32, androidx.media3.common.DrmInitData r33, androidx.media3.extractor.mp4.BoxParser.StsdData r34, int r35) throws androidx.media3.common.ParserException {
+        /*
+            Method dump skipped, instructions count: 1291
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.extractor.mp4.BoxParser.parseAudioSampleEntry(androidx.media3.common.util.ParsableByteArray, int, int, int, int, java.lang.String, boolean, androidx.media3.common.DrmInitData, androidx.media3.extractor.mp4.BoxParser$StsdData, int):void");
     }
 
     private static int findBoxPosition(ParsableByteArray parsableByteArray, int i, int i2, int i3) throws ParserException {
@@ -2284,9 +1423,7 @@ public final class BoxParser {
     private BoxParser() {
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class ChunkIterator {
+    private static final class ChunkIterator {
         private final ParsableByteArray chunkOffsets;
         private final boolean chunkOffsetsAreLongs;
         public int index;
@@ -2335,9 +1472,7 @@ public final class BoxParser {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class TkhdData {
+    private static final class TkhdData {
         private final int alternateGroup;
         private final long duration;
         private final int height;
@@ -2355,9 +1490,7 @@ public final class BoxParser {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class StsdData {
+    private static final class StsdData {
         public static final int STSD_HEADER_SIZE = 8;
         public Format format;
         public int nalUnitLengthFieldLength;
@@ -2369,9 +1502,7 @@ public final class BoxParser {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class EsdsData {
+    private static final class EsdsData {
         private final long bitrate;
         private final byte[] initializationData;
         private final String mimeType;
@@ -2385,9 +1516,7 @@ public final class BoxParser {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class BtrtData {
+    private static final class BtrtData {
         private final long avgBitrate;
         private final long maxBitrate;
 
@@ -2397,9 +1526,7 @@ public final class BoxParser {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class StriData {
+    private static final class StriData {
         private final boolean eyeViewsReversed;
         private final boolean hasLeftEyeView;
         private final boolean hasRightEyeView;
@@ -2411,9 +1538,7 @@ public final class BoxParser {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class EyesData {
+    private static final class EyesData {
         private final StriData striData;
 
         public EyesData(StriData striData) {
@@ -2421,9 +1546,7 @@ public final class BoxParser {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class MdhdData {
+    private static final class MdhdData {
         private final String language;
         private final long mediaDurationUs;
         private final long timescale;
@@ -2435,9 +1558,7 @@ public final class BoxParser {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes3.dex */
-    public static final class VexuData {
+    static final class VexuData {
         private final EyesData eyesData;
 
         public VexuData(EyesData eyesData) {
@@ -2450,9 +1571,7 @@ public final class BoxParser {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes3.dex */
-    public static final class StszSampleSizeBox implements SampleSizeBox {
+    static final class StszSampleSizeBox implements SampleSizeBox {
         private final ParsableByteArray data;
         private final int fixedSampleSize;
         private final int sampleCount;
@@ -2473,33 +1592,31 @@ public final class BoxParser {
             this.sampleCount = parsableByteArray.readUnsignedIntToInt();
         }
 
-        @Override // androidx.media3.extractor.mp4.BoxParser.SampleSizeBox
+        @Override
         public int getSampleCount() {
             return this.sampleCount;
         }
 
-        @Override // androidx.media3.extractor.mp4.BoxParser.SampleSizeBox
+        @Override
         public int getFixedSampleSize() {
             return this.fixedSampleSize;
         }
 
-        @Override // androidx.media3.extractor.mp4.BoxParser.SampleSizeBox
+        @Override
         public int readNextSampleSize() {
             int i = this.fixedSampleSize;
             return i == -1 ? this.data.readUnsignedIntToInt() : i;
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes3.dex */
-    public static final class Stz2SampleSizeBox implements SampleSizeBox {
+    static final class Stz2SampleSizeBox implements SampleSizeBox {
         private int currentByte;
         private final ParsableByteArray data;
         private final int fieldSize;
         private final int sampleCount;
         private int sampleIndex;
 
-        @Override // androidx.media3.extractor.mp4.BoxParser.SampleSizeBox
+        @Override
         public int getFixedSampleSize() {
             return -1;
         }
@@ -2512,12 +1629,12 @@ public final class BoxParser {
             this.sampleCount = parsableByteArray.readUnsignedIntToInt();
         }
 
-        @Override // androidx.media3.extractor.mp4.BoxParser.SampleSizeBox
+        @Override
         public int getSampleCount() {
             return this.sampleCount;
         }
 
-        @Override // androidx.media3.extractor.mp4.BoxParser.SampleSizeBox
+        @Override
         public int readNextSampleSize() {
             int i = this.fieldSize;
             if (i == 8) {

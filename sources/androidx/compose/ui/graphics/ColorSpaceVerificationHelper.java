@@ -13,9 +13,7 @@ import kotlin.Metadata;
 import kotlin.jvm.JvmStatic;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: AndroidColorSpace.android.kt */
 @Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\bÃ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\f\u0010\u0004\u001a\u00020\u0005*\u00020\u0006H\u0007J\f\u0010\u0007\u001a\u00020\u0006*\u00020\u0005H\u0007¨\u0006\b"}, d2 = {"Landroidx/compose/ui/graphics/ColorSpaceVerificationHelper;", "", "<init>", "()V", "androidColorSpace", "Landroid/graphics/ColorSpace;", "Landroidx/compose/ui/graphics/colorspace/ColorSpace;", "composeColorSpace", "ui-graphics"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
 final class ColorSpaceVerificationHelper {
     public static final ColorSpaceVerificationHelper INSTANCE = new ColorSpaceVerificationHelper();
 
@@ -90,8 +88,8 @@ final class ColorSpaceVerificationHelper {
                     String name = colorSpace.getName();
                     float[] primaries$ui_graphics = rgb2.getPrimaries$ui_graphics();
                     final Function1<Double, Double> oetf = rgb2.getOetf();
-                    DoubleUnaryOperator doubleUnaryOperator = new DoubleUnaryOperator() { // from class: androidx.compose.ui.graphics.ColorSpaceVerificationHelper$$ExternalSyntheticLambda0
-                        @Override // java.util.function.DoubleUnaryOperator
+                    DoubleUnaryOperator doubleUnaryOperator = new DoubleUnaryOperator() {
+                        @Override
                         public final double applyAsDouble(double d) {
                             double doubleValue;
                             doubleValue = ((Number) Function1.this.invoke(Double.valueOf(d))).doubleValue();
@@ -99,8 +97,8 @@ final class ColorSpaceVerificationHelper {
                         }
                     };
                     final Function1<Double, Double> eotf = rgb2.getEotf();
-                    rgb = new ColorSpace.Rgb(name, primaries$ui_graphics, xyz$ui_graphics, doubleUnaryOperator, new DoubleUnaryOperator() { // from class: androidx.compose.ui.graphics.ColorSpaceVerificationHelper$$ExternalSyntheticLambda1
-                        @Override // java.util.function.DoubleUnaryOperator
+                    rgb = new ColorSpace.Rgb(name, primaries$ui_graphics, xyz$ui_graphics, doubleUnaryOperator, new DoubleUnaryOperator() {
+                        @Override
                         public final double applyAsDouble(double d) {
                             double doubleValue;
                             doubleValue = ((Number) Function1.this.invoke(Double.valueOf(d))).doubleValue();
@@ -182,15 +180,15 @@ final class ColorSpaceVerificationHelper {
             } else {
                 whitePoint = new WhitePoint(rgb.getWhitePoint()[0], rgb.getWhitePoint()[1]);
             }
-            srgb = new Rgb(rgb.getName(), rgb.getPrimaries(), whitePoint, rgb.getTransform(), new DoubleFunction() { // from class: androidx.compose.ui.graphics.ColorSpaceVerificationHelper$$ExternalSyntheticLambda2
-                @Override // androidx.compose.ui.graphics.colorspace.DoubleFunction
+            srgb = new Rgb(rgb.getName(), rgb.getPrimaries(), whitePoint, rgb.getTransform(), new DoubleFunction() {
+                @Override
                 public final double invoke(double d) {
                     double applyAsDouble;
                     applyAsDouble = ((ColorSpace.Rgb) colorSpace).getOetf().applyAsDouble(d);
                     return applyAsDouble;
                 }
-            }, new DoubleFunction() { // from class: androidx.compose.ui.graphics.ColorSpaceVerificationHelper$$ExternalSyntheticLambda3
-                @Override // androidx.compose.ui.graphics.colorspace.DoubleFunction
+            }, new DoubleFunction() {
+                @Override
                 public final double invoke(double d) {
                     double applyAsDouble;
                     applyAsDouble = ((ColorSpace.Rgb) colorSpace).getEotf().applyAsDouble(d);

@@ -8,7 +8,6 @@ import android.widget.TextView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class TestTestScreenBinding implements ViewBinding {
     public final FrameLayout baseTest;
     public final TextView btnMinus;
@@ -28,7 +27,7 @@ public final class TestTestScreenBinding implements ViewBinding {
         this.etValue3 = etValue3;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

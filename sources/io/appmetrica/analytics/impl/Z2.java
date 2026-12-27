@@ -1,16 +1,13 @@
 package io.appmetrica.analytics.impl;
 
 import io.appmetrica.analytics.logger.appmetrica.internal.PublicLogger;
-/* loaded from: classes5.dex */
-public abstract class Z2 implements InterfaceC0486oo {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final int f870a;
+public abstract class Z2 implements InterfaceC0487oo {
+    public final int f869a;
     public final String b;
     protected final PublicLogger c;
 
     public Z2(int i, String str, PublicLogger publicLogger) {
-        this.f870a = i;
+        this.f869a = i;
         this.b = str;
         this.c = publicLogger;
     }

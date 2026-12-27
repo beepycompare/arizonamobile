@@ -23,9 +23,7 @@
     </LinearLayout>
     <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@+id/switch_text_setting_container" android:background="@drawable/bg_setting_text_switcher" android:visibility="gone" android:layout_width="150dp" android:layout_height="30dp" android:layout_marginEnd="10dp">
         <ImageView android:id="@+id/switch_text_setting_back" android:padding="5dp" android:layout_width="30dp" android:layout_height="30dp" android:src="@drawable/ic_back_button" android:layout_marginStart="10dp"/>
-        <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_weight="1"/>
-        <TextView android:textSize="12sp" android:textColor="@color/white" android:id="@+id/switch_text_setting" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Отключено" android:fontFamily="@font/pfdindisplaypro_medium"/>
-        <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_weight="1"/>
+        <TextView android:textSize="12sp" android:textColor="@color/white" android:ellipsize="end" android:gravity="center" android:id="@+id/switch_text_setting" android:layout_width="0dp" android:layout_height="wrap_content" android:text="Отключено" android:maxLines="1" android:layout_weight="1" android:fontFamily="@font/pfdindisplaypro_medium"/>
         <ImageView android:id="@+id/switch_text_setting_forward" android:padding="5dp" android:layout_width="30dp" android:layout_height="30dp" android:src="@drawable/ic_forward_button" android:layout_marginEnd="10dp"/>
     </LinearLayout>
     <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/link_text_setting_container" android:background="@drawable/bg_setting_text_switcher" android:visibility="visible" android:layout_width="150dp" android:layout_height="30dp" android:layout_marginEnd="10dp">

@@ -17,7 +17,6 @@ import androidx.appcompat.view.menu.MenuItemImpl;
 import androidx.appcompat.view.menu.MenuPresenter;
 import androidx.appcompat.view.menu.MenuView;
 import androidx.appcompat.widget.LinearLayoutCompat;
-/* loaded from: classes.dex */
 public class ActionMenuView extends LinearLayoutCompat implements MenuBuilder.ItemInvoker, MenuView {
     static final int GENERATED_ITEM_PADDING = 4;
     static final int MIN_CELL_SIZE = 56;
@@ -35,24 +34,22 @@ public class ActionMenuView extends LinearLayoutCompat implements MenuBuilder.It
     private ActionMenuPresenter mPresenter;
     private boolean mReserveOverflow;
 
-    /* loaded from: classes.dex */
     public interface ActionMenuChildView {
         boolean needsDividerAfter();
 
         boolean needsDividerBefore();
     }
 
-    /* loaded from: classes.dex */
     public interface OnMenuItemClickListener {
         boolean onMenuItemClick(MenuItem menuItem);
     }
 
-    @Override // android.view.View
+    @Override
     public boolean dispatchPopulateAccessibilityEvent(AccessibilityEvent accessibilityEvent) {
         return false;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView
+    @Override
     public int getWindowAnimations() {
         return 0;
     }
@@ -91,7 +88,7 @@ public class ActionMenuView extends LinearLayoutCompat implements MenuBuilder.It
         actionMenuPresenter.setMenuView(this);
     }
 
-    @Override // android.view.View
+    @Override
     public void onConfigurationChanged(Configuration configuration) {
         super.onConfigurationChanged(configuration);
         ActionMenuPresenter actionMenuPresenter = this.mPresenter;
@@ -108,9 +105,8 @@ public class ActionMenuView extends LinearLayoutCompat implements MenuBuilder.It
         this.mOnMenuItemClickListener = onMenuItemClickListener;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.appcompat.widget.LinearLayoutCompat, android.view.View
-    public void onMeasure(int i, int i2) {
+    @Override
+    protected void onMeasure(int i, int i2) {
         MenuBuilder menuBuilder;
         boolean z = this.mFormatItems;
         boolean z2 = View.MeasureSpec.getMode(i) == 1073741824;
@@ -136,9 +132,6 @@ public class ActionMenuView extends LinearLayoutCompat implements MenuBuilder.It
         super.onMeasure(i, i2);
     }
 
-    /* JADX WARN: Type inference failed for: r3v34 */
-    /* JADX WARN: Type inference failed for: r3v35, types: [int, boolean] */
-    /* JADX WARN: Type inference failed for: r3v49 */
     private void onMeasureExactFormat(int i, int i2) {
         long j;
         int i3;
@@ -347,8 +340,7 @@ public class ActionMenuView extends LinearLayoutCompat implements MenuBuilder.It
         setMeasuredDimension(i6, mode != 1073741824 ? i11 : i18);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int measureChildForCells(View view, int i, int i2, int i3, int i4) {
+    static int measureChildForCells(View view, int i, int i2, int i3, int i4) {
         int i5;
         LayoutParams layoutParams = (LayoutParams) view.getLayoutParams();
         int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i3) - i4, View.MeasureSpec.getMode(i3));
@@ -386,9 +378,8 @@ public class ActionMenuView extends LinearLayoutCompat implements MenuBuilder.It
         return i5;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.appcompat.widget.LinearLayoutCompat, android.view.ViewGroup, android.view.View
-    public void onLayout(boolean z, int i, int i2, int i3, int i4) {
+    @Override
+    protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
         int width;
         int i5;
         if (!this.mFormatItems) {
@@ -473,7 +464,7 @@ public class ActionMenuView extends LinearLayoutCompat implements MenuBuilder.It
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     public void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         dismissPopupMenus();
@@ -497,21 +488,19 @@ public class ActionMenuView extends LinearLayoutCompat implements MenuBuilder.It
         this.mReserveOverflow = z;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.appcompat.widget.LinearLayoutCompat, android.view.ViewGroup
+    @Override
     public LayoutParams generateDefaultLayoutParams() {
         LayoutParams layoutParams = new LayoutParams(-2, -2);
         layoutParams.gravity = 16;
         return layoutParams;
     }
 
-    @Override // androidx.appcompat.widget.LinearLayoutCompat, android.view.ViewGroup
+    @Override
     public LayoutParams generateLayoutParams(AttributeSet attributeSet) {
         return new LayoutParams(getContext(), attributeSet);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.appcompat.widget.LinearLayoutCompat, android.view.ViewGroup
+    @Override
     public LayoutParams generateLayoutParams(ViewGroup.LayoutParams layoutParams) {
         LayoutParams layoutParams2;
         if (layoutParams != null) {
@@ -528,9 +517,8 @@ public class ActionMenuView extends LinearLayoutCompat implements MenuBuilder.It
         return generateDefaultLayoutParams();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.appcompat.widget.LinearLayoutCompat, android.view.ViewGroup
-    public boolean checkLayoutParams(ViewGroup.LayoutParams layoutParams) {
+    @Override
+    protected boolean checkLayoutParams(ViewGroup.LayoutParams layoutParams) {
         return layoutParams instanceof LayoutParams;
     }
 
@@ -540,12 +528,12 @@ public class ActionMenuView extends LinearLayoutCompat implements MenuBuilder.It
         return generateDefaultLayoutParams;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuBuilder.ItemInvoker
+    @Override
     public boolean invokeItem(MenuItemImpl menuItemImpl) {
         return this.mMenu.performItemAction(menuItemImpl, 0);
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView
+    @Override
     public void initialize(MenuBuilder menuBuilder) {
         this.mMenu = menuBuilder;
     }
@@ -624,18 +612,16 @@ public class ActionMenuView extends LinearLayoutCompat implements MenuBuilder.It
         this.mPresenter.setExpandedActionViewsExclusive(z);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes.dex */
-    public class MenuBuilderCallback implements MenuBuilder.Callback {
+    private class MenuBuilderCallback implements MenuBuilder.Callback {
         MenuBuilderCallback() {
         }
 
-        @Override // androidx.appcompat.view.menu.MenuBuilder.Callback
+        @Override
         public boolean onMenuItemSelected(MenuBuilder menuBuilder, MenuItem menuItem) {
             return ActionMenuView.this.mOnMenuItemClickListener != null && ActionMenuView.this.mOnMenuItemClickListener.onMenuItemClick(menuItem);
         }
 
-        @Override // androidx.appcompat.view.menu.MenuBuilder.Callback
+        @Override
         public void onMenuModeChange(MenuBuilder menuBuilder) {
             if (ActionMenuView.this.mMenuBuilderCallback != null) {
                 ActionMenuView.this.mMenuBuilderCallback.onMenuModeChange(menuBuilder);
@@ -643,14 +629,12 @@ public class ActionMenuView extends LinearLayoutCompat implements MenuBuilder.It
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes.dex */
-    public static class ActionMenuPresenterCallback implements MenuPresenter.Callback {
-        @Override // androidx.appcompat.view.menu.MenuPresenter.Callback
+    private static class ActionMenuPresenterCallback implements MenuPresenter.Callback {
+        @Override
         public void onCloseMenu(MenuBuilder menuBuilder, boolean z) {
         }
 
-        @Override // androidx.appcompat.view.menu.MenuPresenter.Callback
+        @Override
         public boolean onOpenSubMenu(MenuBuilder menuBuilder) {
             return false;
         }
@@ -659,7 +643,6 @@ public class ActionMenuView extends LinearLayoutCompat implements MenuBuilder.It
         }
     }
 
-    /* loaded from: classes.dex */
     public static class LayoutParams extends LinearLayoutCompat.LayoutParams {
         @ViewDebug.ExportedProperty
         public int cellsUsed;

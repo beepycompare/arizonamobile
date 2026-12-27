@@ -10,7 +10,6 @@ import java.io.IOException;
 import java.util.concurrent.TimeUnit;
 import org.json.JSONException;
 import org.json.JSONObject;
-/* loaded from: classes4.dex */
 class Store {
     static final String NO_BACKUP_FILE = "com.google.android.gms.appid-no-backup";
     static final String PREFERENCES = "com.google.android.gms.appid";
@@ -74,9 +73,7 @@ class Store {
         edit.commit();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class Token {
+    static class Token {
         private static final String KEY_APP_VERSION = "appVersion";
         private static final String KEY_TIMESTAMP = "timestamp";
         private static final String KEY_TOKEN = "token";
@@ -120,8 +117,7 @@ class Store {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public boolean needsRefresh(String str) {
+        boolean needsRefresh(String str) {
             return System.currentTimeMillis() > this.timestamp + REFRESH_PERIOD_MILLIS || !str.equals(this.appVersion);
         }
     }

@@ -13,7 +13,6 @@ import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
 import android.util.DisplayMetrics;
 import ru.mrlargha.commonui.elements.hud.presentation.view.RodinaTrainSpeedGaugeView;
-/* loaded from: classes2.dex */
 public abstract class RoundedBitmapDrawable extends Drawable {
     private static final int DEFAULT_PAINT_FLAGS = 3;
     final Bitmap mBitmap;
@@ -97,13 +96,13 @@ public abstract class RoundedBitmapDrawable extends Drawable {
         return this.mPaint.isAntiAlias();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void setFilterBitmap(boolean z) {
         this.mPaint.setFilterBitmap(z);
         invalidateSelf();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void setDither(boolean z) {
         this.mPaint.setDither(z);
         invalidateSelf();
@@ -113,8 +112,7 @@ public abstract class RoundedBitmapDrawable extends Drawable {
         throw new UnsupportedOperationException();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void updateDstRect() {
+    void updateDstRect() {
         RoundedBitmapDrawable roundedBitmapDrawable;
         if (this.mApplyGravity) {
             if (this.mIsCircular) {
@@ -139,7 +137,7 @@ public abstract class RoundedBitmapDrawable extends Drawable {
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void draw(Canvas canvas) {
         Bitmap bitmap = this.mBitmap;
         if (bitmap == null) {
@@ -155,7 +153,7 @@ public abstract class RoundedBitmapDrawable extends Drawable {
         canvas.drawRoundRect(rectF, f, f, this.mPaint);
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void setAlpha(int i) {
         if (i != this.mPaint.getAlpha()) {
             this.mPaint.setAlpha(i);
@@ -163,18 +161,18 @@ public abstract class RoundedBitmapDrawable extends Drawable {
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getAlpha() {
         return this.mPaint.getAlpha();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void setColorFilter(ColorFilter colorFilter) {
         this.mPaint.setColorFilter(colorFilter);
         invalidateSelf();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public ColorFilter getColorFilter() {
         return this.mPaint.getColorFilter();
     }
@@ -215,7 +213,7 @@ public abstract class RoundedBitmapDrawable extends Drawable {
         invalidateSelf();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     protected void onBoundsChange(Rect rect) {
         super.onBoundsChange(rect);
         if (this.mIsCircular) {
@@ -228,24 +226,23 @@ public abstract class RoundedBitmapDrawable extends Drawable {
         return this.mCornerRadius;
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getIntrinsicWidth() {
         return this.mBitmapWidth;
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getIntrinsicHeight() {
         return this.mBitmapHeight;
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getOpacity() {
         Bitmap bitmap;
         return (this.mGravity != 119 || this.mIsCircular || (bitmap = this.mBitmap) == null || bitmap.hasAlpha() || this.mPaint.getAlpha() < 255 || isGreaterThanZero(this.mCornerRadius)) ? -3 : -1;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public RoundedBitmapDrawable(Resources resources, Bitmap bitmap) {
+    RoundedBitmapDrawable(Resources resources, Bitmap bitmap) {
         this.mTargetDensity = RodinaTrainSpeedGaugeView.MAX_SPEED_KMH;
         if (resources != null) {
             this.mTargetDensity = resources.getDisplayMetrics().densityDpi;

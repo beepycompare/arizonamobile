@@ -1,16 +1,13 @@
 package io.appmetrica.analytics.impl;
-/* loaded from: classes5.dex */
-public final class Zj implements InterfaceC0473ob {
+public final class Zj implements InterfaceC0474ob {
+    public final C0616to f877a;
 
-    /* renamed from: a  reason: collision with root package name */
-    public final /* synthetic */ C0615to f878a;
-
-    public Zj(C0615to c0615to) {
-        this.f878a = c0615to;
+    public Zj(C0616to c0616to) {
+        this.f877a = c0616to;
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0473ob
-    public final void a(InterfaceC0499pb interfaceC0499pb) {
-        interfaceC0499pb.a(this.f878a);
+    @Override
+    public final void a(InterfaceC0500pb interfaceC0500pb) {
+        interfaceC0500pb.a(this.f877a);
     }
 }

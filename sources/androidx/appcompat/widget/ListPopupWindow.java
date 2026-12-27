@@ -24,7 +24,6 @@ import androidx.appcompat.R;
 import androidx.appcompat.view.menu.ShowableListMenu;
 import androidx.core.widget.PopupWindowCompat;
 import java.lang.reflect.Method;
-/* loaded from: classes.dex */
 public class ListPopupWindow implements ShowableListMenu {
     private static final boolean DEBUG = false;
     static final int EXPAND_LIST_TIMEOUT = 250;
@@ -308,7 +307,7 @@ public class ListPopupWindow implements ShowableListMenu {
         this.mHandler.post(this.mShowDropDownRunnable);
     }
 
-    @Override // androidx.appcompat.view.menu.ShowableListMenu
+    @Override
     public void show() {
         int buildDropDown = buildDropDown();
         boolean isInputMethodNotNeeded = isInputMethodNotNeeded();
@@ -395,7 +394,7 @@ public class ListPopupWindow implements ShowableListMenu {
         this.mHandler.post(this.mHideSelector);
     }
 
-    @Override // androidx.appcompat.view.menu.ShowableListMenu
+    @Override
     public void dismiss() {
         this.mPopup.dismiss();
         removePromptView();
@@ -446,7 +445,7 @@ public class ListPopupWindow implements ShowableListMenu {
         }
     }
 
-    @Override // androidx.appcompat.view.menu.ShowableListMenu
+    @Override
     public boolean isShowing() {
         return this.mPopup.isShowing();
     }
@@ -495,7 +494,7 @@ public class ListPopupWindow implements ShowableListMenu {
         return null;
     }
 
-    @Override // androidx.appcompat.view.menu.ShowableListMenu
+    @Override
     public ListView getListView() {
         return this.mDropDownList;
     }
@@ -590,15 +589,14 @@ public class ListPopupWindow implements ShowableListMenu {
     }
 
     public View.OnTouchListener createDragToOpenListener(View view) {
-        return new ForwardingListener(view) { // from class: androidx.appcompat.widget.ListPopupWindow.1
-            @Override // androidx.appcompat.widget.ForwardingListener
+        return new ForwardingListener(view) {
+            @Override
             public ListPopupWindow getPopup() {
                 return ListPopupWindow.this;
             }
         };
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     private int buildDropDown() {
         int i;
         int i2;
@@ -606,8 +604,8 @@ public class ListPopupWindow implements ShowableListMenu {
         int i3;
         if (this.mDropDownList == null) {
             Context context = this.mContext;
-            this.mShowDropDownRunnable = new Runnable() { // from class: androidx.appcompat.widget.ListPopupWindow.2
-                @Override // java.lang.Runnable
+            this.mShowDropDownRunnable = new Runnable() {
+                @Override
                 public void run() {
                     View anchorView = ListPopupWindow.this.getAnchorView();
                     if (anchorView == null || anchorView.getWindowToken() == null) {
@@ -626,12 +624,12 @@ public class ListPopupWindow implements ShowableListMenu {
             this.mDropDownList.setOnItemClickListener(this.mItemClickListener);
             this.mDropDownList.setFocusable(true);
             this.mDropDownList.setFocusableInTouchMode(true);
-            this.mDropDownList.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() { // from class: androidx.appcompat.widget.ListPopupWindow.3
-                @Override // android.widget.AdapterView.OnItemSelectedListener
+            this.mDropDownList.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+                @Override
                 public void onNothingSelected(AdapterView<?> adapterView) {
                 }
 
-                @Override // android.widget.AdapterView.OnItemSelectedListener
+                @Override
                 public void onItemSelected(AdapterView<?> adapterView, View view, int i4, long j) {
                     DropDownListView dropDownListView;
                     if (i4 == -1 || (dropDownListView = ListPopupWindow.this.mDropDownList) == null) {
@@ -722,43 +720,38 @@ public class ListPopupWindow implements ShowableListMenu {
         this.mOverlapAnchor = z;
     }
 
-    /* loaded from: classes.dex */
     private class PopupDataSetObserver extends DataSetObserver {
         PopupDataSetObserver() {
         }
 
-        @Override // android.database.DataSetObserver
+        @Override
         public void onChanged() {
             if (ListPopupWindow.this.isShowing()) {
                 ListPopupWindow.this.show();
             }
         }
 
-        @Override // android.database.DataSetObserver
+        @Override
         public void onInvalidated() {
             ListPopupWindow.this.dismiss();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes.dex */
-    public class ListSelectorHider implements Runnable {
+    private class ListSelectorHider implements Runnable {
         ListSelectorHider() {
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             ListPopupWindow.this.clearListSelection();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes.dex */
-    public class ResizePopupRunnable implements Runnable {
+    private class ResizePopupRunnable implements Runnable {
         ResizePopupRunnable() {
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             if (ListPopupWindow.this.mDropDownList == null || !ListPopupWindow.this.mDropDownList.isAttachedToWindow() || ListPopupWindow.this.mDropDownList.getCount() <= ListPopupWindow.this.mDropDownList.getChildCount() || ListPopupWindow.this.mDropDownList.getChildCount() > ListPopupWindow.this.mListItemExpandMaximum) {
                 return;
@@ -768,13 +761,11 @@ public class ListPopupWindow implements ShowableListMenu {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes.dex */
-    public class PopupTouchInterceptor implements View.OnTouchListener {
+    private class PopupTouchInterceptor implements View.OnTouchListener {
         PopupTouchInterceptor() {
         }
 
-        @Override // android.view.View.OnTouchListener
+        @Override
         public boolean onTouch(View view, MotionEvent motionEvent) {
             int action = motionEvent.getAction();
             int x = (int) motionEvent.getX();
@@ -791,17 +782,15 @@ public class ListPopupWindow implements ShowableListMenu {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes.dex */
-    public class PopupScrollListener implements AbsListView.OnScrollListener {
-        @Override // android.widget.AbsListView.OnScrollListener
+    private class PopupScrollListener implements AbsListView.OnScrollListener {
+        @Override
         public void onScroll(AbsListView absListView, int i, int i2, int i3) {
         }
 
         PopupScrollListener() {
         }
 
-        @Override // android.widget.AbsListView.OnScrollListener
+        @Override
         public void onScrollStateChanged(AbsListView absListView, int i) {
             if (i != 1 || ListPopupWindow.this.isInputMethodNotNeeded() || ListPopupWindow.this.mPopup.getContentView() == null) {
                 return;
@@ -832,9 +821,7 @@ public class ListPopupWindow implements ShowableListMenu {
         return Api24Impl.getMaxAvailableHeight(this.mPopup, view, i, z);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes.dex */
-    public static class Api29Impl {
+    static class Api29Impl {
         private Api29Impl() {
         }
 
@@ -847,9 +834,7 @@ public class ListPopupWindow implements ShowableListMenu {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes.dex */
-    public static class Api24Impl {
+    static class Api24Impl {
         private Api24Impl() {
         }
 

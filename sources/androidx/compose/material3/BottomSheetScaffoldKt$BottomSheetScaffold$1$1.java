@@ -13,29 +13,24 @@ import kotlin.Unit;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: BottomSheetScaffold.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class BottomSheetScaffoldKt$BottomSheetScaffold$1$1 implements Function2<Composer, Integer, Unit> {
-    final /* synthetic */ Function3<PaddingValues, Composer, Integer, Unit> $content;
-    final /* synthetic */ BottomSheetScaffoldState $scaffoldState;
-    final /* synthetic */ long $sheetContainerColor;
-    final /* synthetic */ Function3<ColumnScope, Composer, Integer, Unit> $sheetContent;
-    final /* synthetic */ long $sheetContentColor;
-    final /* synthetic */ Function2<Composer, Integer, Unit> $sheetDragHandle;
-    final /* synthetic */ float $sheetMaxWidth;
-    final /* synthetic */ float $sheetPeekHeight;
-    final /* synthetic */ float $sheetShadowElevation;
-    final /* synthetic */ Shape $sheetShape;
-    final /* synthetic */ boolean $sheetSwipeEnabled;
-    final /* synthetic */ float $sheetTonalElevation;
-    final /* synthetic */ Function3<SnackbarHostState, Composer, Integer, Unit> $snackbarHost;
-    final /* synthetic */ Function2<Composer, Integer, Unit> $topBar;
+final class BottomSheetScaffoldKt$BottomSheetScaffold$1$1 implements Function2<Composer, Integer, Unit> {
+    final Function3<PaddingValues, Composer, Integer, Unit> $content;
+    final BottomSheetScaffoldState $scaffoldState;
+    final long $sheetContainerColor;
+    final Function3<ColumnScope, Composer, Integer, Unit> $sheetContent;
+    final long $sheetContentColor;
+    final Function2<Composer, Integer, Unit> $sheetDragHandle;
+    final float $sheetMaxWidth;
+    final float $sheetPeekHeight;
+    final float $sheetShadowElevation;
+    final Shape $sheetShape;
+    final boolean $sheetSwipeEnabled;
+    final float $sheetTonalElevation;
+    final Function3<SnackbarHostState, Composer, Integer, Unit> $snackbarHost;
+    final Function2<Composer, Integer, Unit> $topBar;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Multi-variable type inference failed */
-    public BottomSheetScaffoldKt$BottomSheetScaffold$1$1(BottomSheetScaffoldState bottomSheetScaffoldState, Function2<? super Composer, ? super Integer, Unit> function2, Function3<? super PaddingValues, ? super Composer, ? super Integer, Unit> function3, float f, float f2, boolean z, Shape shape, long j, long j2, float f3, float f4, Function2<? super Composer, ? super Integer, Unit> function22, Function3<? super ColumnScope, ? super Composer, ? super Integer, Unit> function32, Function3<? super SnackbarHostState, ? super Composer, ? super Integer, Unit> function33) {
+    BottomSheetScaffoldKt$BottomSheetScaffold$1$1(BottomSheetScaffoldState bottomSheetScaffoldState, Function2<? super Composer, ? super Integer, Unit> function2, Function3<? super PaddingValues, ? super Composer, ? super Integer, Unit> function3, float f, float f2, boolean z, Shape shape, long j, long j2, float f3, float f4, Function2<? super Composer, ? super Integer, Unit> function22, Function3<? super ColumnScope, ? super Composer, ? super Integer, Unit> function32, Function3<? super SnackbarHostState, ? super Composer, ? super Integer, Unit> function33) {
         this.$scaffoldState = bottomSheetScaffoldState;
         this.$topBar = function2;
         this.$content = function3;
@@ -52,8 +47,8 @@ public final class BottomSheetScaffoldKt$BottomSheetScaffold$1$1 implements Func
         this.$snackbarHost = function33;
     }
 
-    @Override // kotlin.jvm.functions.Function2
-    public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    @Override
+    public Unit invoke(Composer composer, Integer num) {
         invoke(composer, num.intValue());
         return Unit.INSTANCE;
     }
@@ -71,9 +66,9 @@ public final class BottomSheetScaffoldKt$BottomSheetScaffold$1$1 implements Func
         Function2<Composer, Integer, Unit> function2 = this.$topBar;
         final Function3<PaddingValues, Composer, Integer, Unit> function3 = this.$content;
         final float f = this.$sheetPeekHeight;
-        ComposableLambda rememberComposableLambda = ComposableLambdaKt.rememberComposableLambda(-519581786, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.BottomSheetScaffoldKt$BottomSheetScaffold$1$1.1
-            @Override // kotlin.jvm.functions.Function2
-            public /* bridge */ /* synthetic */ Unit invoke(Composer composer2, Integer num) {
+        ComposableLambda rememberComposableLambda = ComposableLambdaKt.rememberComposableLambda(-519581786, true, new Function2<Composer, Integer, Unit>() {
+            @Override
+            public Unit invoke(Composer composer2, Integer num) {
                 invoke(composer2, num.intValue());
                 return Unit.INSTANCE;
             }
@@ -104,9 +99,9 @@ public final class BottomSheetScaffoldKt$BottomSheetScaffold$1$1 implements Func
         final float f5 = this.$sheetShadowElevation;
         final Function2<Composer, Integer, Unit> function22 = this.$sheetDragHandle;
         final Function3<ColumnScope, Composer, Integer, Unit> function32 = this.$sheetContent;
-        ComposableLambda rememberComposableLambda2 = ComposableLambdaKt.rememberComposableLambda(-815624571, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.BottomSheetScaffoldKt$BottomSheetScaffold$1$1.2
-            @Override // kotlin.jvm.functions.Function2
-            public /* bridge */ /* synthetic */ Unit invoke(Composer composer2, Integer num) {
+        ComposableLambda rememberComposableLambda2 = ComposableLambdaKt.rememberComposableLambda(-815624571, true, new Function2<Composer, Integer, Unit>() {
+            @Override
+            public Unit invoke(Composer composer2, Integer num) {
                 invoke(composer2, num.intValue());
                 return Unit.INSTANCE;
             }
@@ -129,9 +124,9 @@ public final class BottomSheetScaffoldKt$BottomSheetScaffold$1$1 implements Func
         }, composer, 54);
         final Function3<SnackbarHostState, Composer, Integer, Unit> function33 = this.$snackbarHost;
         final BottomSheetScaffoldState bottomSheetScaffoldState2 = this.$scaffoldState;
-        ComposableLambda rememberComposableLambda3 = ComposableLambdaKt.rememberComposableLambda(-1111667356, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.BottomSheetScaffoldKt$BottomSheetScaffold$1$1.3
-            @Override // kotlin.jvm.functions.Function2
-            public /* bridge */ /* synthetic */ Unit invoke(Composer composer2, Integer num) {
+        ComposableLambda rememberComposableLambda3 = ComposableLambdaKt.rememberComposableLambda(-1111667356, true, new Function2<Composer, Integer, Unit>() {
+            @Override
+            public Unit invoke(Composer composer2, Integer num) {
                 invoke(composer2, num.intValue());
                 return Unit.INSTANCE;
             }
@@ -156,8 +151,8 @@ public final class BottomSheetScaffoldKt$BottomSheetScaffold$1$1 implements Func
         final BottomSheetScaffoldState bottomSheetScaffoldState3 = this.$scaffoldState;
         Object rememberedValue = composer.rememberedValue();
         if (changed || rememberedValue == Composer.Companion.getEmpty()) {
-            rememberedValue = new Function0() { // from class: androidx.compose.material3.BottomSheetScaffoldKt$BottomSheetScaffold$1$1$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function0
+            rememberedValue = new Function0() {
+                @Override
                 public final Object invoke() {
                     float requireOffset;
                     requireOffset = BottomSheetScaffoldState.this.getBottomSheetState().requireOffset();

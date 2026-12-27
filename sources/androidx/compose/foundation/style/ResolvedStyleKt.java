@@ -32,9 +32,7 @@ import kotlin.Unit;
 import kotlin.collections.ArraysKt;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.Ref;
-/* compiled from: ResolvedStyle.kt */
 @Metadata(d1 = {"\u0000z\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0007\n\u0002\b\u0005\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0011\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0011\n\u0002\u0010\u000b\n\u0002\u0018\u0002\n\u0002\b\u001d\n\u0002\u0010\u000e\n\u0002\b\u0002\u001a(\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u00032\u0006\u0010\u0005\u001a\u00020\u00062\u0006\u0010\u0007\u001a\u00020\u0003H\u0000\u001a!\u0010\b\u001a\u00020\u00062\u0006\u0010\u0002\u001a\u00020\u00062\u0006\u0010\u0004\u001a\u00020\u00062\u0006\u0010\u0005\u001a\u00020\u0006H\u0080\b\u001a(\u0010\t\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u00032\u0006\u0010\u0005\u001a\u00020\u00062\u0006\u0010\u0007\u001a\u00020\u0003H\u0000\u001a(\u0010\n\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u00032\u0006\u0010\u0005\u001a\u00020\u00062\u0006\u0010\u0007\u001a\u00020\u0003H\u0000\u001a&\u0010\u000b\u001a\u0004\u0018\u00010\f2\b\u0010\u0002\u001a\u0004\u0018\u00010\f2\b\u0010\u0004\u001a\u0004\u0018\u00010\f2\u0006\u0010\u0005\u001a\u00020\u0006H\u0000\u001a9\u0010\r\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u000f0\u000e2\f\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u000f0\u000e2\f\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u000f0\u000e2\u0006\u0010\u0005\u001a\u00020\u0006H\u0000¢\u0006\u0002\u0010\u0010\u001a(\u0010\u0011\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u00032\u0006\u0010\u0005\u001a\u00020\u00062\u0006\u0010\u0007\u001a\u00020\u0003H\u0000\u001a(\u0010\u0012\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u00032\u0006\u0010\u0005\u001a\u00020\u00062\u0006\u0010\u0007\u001a\u00020\u0003H\u0000\u001a(\u0010\u0013\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u00032\u0006\u0010\u0005\u001a\u00020\u00062\u0006\u0010\u0007\u001a\u00020\u0003H\u0000\u001a0\u0010\u0014\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u00032\u0006\u0010\u0005\u001a\u00020\u00062\u0006\u0010\u0015\u001a\u00020\u00162\u0006\u0010\u0007\u001a\u00020\u0003H\u0000\u001a\r\u0010\u0017\u001a\u00020\u0016*\u00020\u0016H\u0082\b\u001a=\u0010\u0014\u001a\u0004\u0018\u00010\u00182\b\u0010\u0019\u001a\u0004\u0018\u00010\u00182\u0006\u0010\u001a\u001a\u00020\u001b2\b\u0010\u001c\u001a\u0004\u0018\u00010\u00182\u0006\u0010\u001d\u001a\u00020\u001b2\u0006\u0010\u0005\u001a\u00020\u0006H\u0002¢\u0006\u0004\b\u001e\u0010\u001f\u001a\"\u0010\u0014\u001a\u0004\u0018\u00010\u00182\u0006\u0010\u0002\u001a\u00020\u00182\u0006\u0010\u0004\u001a\u00020\u00182\u0006\u0010\u0005\u001a\u00020\u0006H\u0002\u001a \u0010\u0014\u001a\u00020 2\u0006\u0010\u0002\u001a\u00020 2\u0006\u0010\u0004\u001a\u00020 2\u0006\u0010\u0005\u001a\u00020\u0006H\u0002\u001a\u001c\u0010$\u001a\u00020%*\u00020%2\u0006\u0010&\u001a\u00020%H\u0080\b¢\u0006\u0004\b'\u0010(\u001a\u001c\u0010$\u001a\u00020)*\u00020)2\u0006\u0010&\u001a\u00020)H\u0080\b¢\u0006\u0004\b*\u0010+\u001a\u001c\u0010$\u001a\u00020,*\u00020,2\u0006\u0010&\u001a\u00020,H\u0080\b¢\u0006\u0004\b-\u0010.\u001a\u001c\u0010$\u001a\u00020\u001b*\u00020\u001b2\u0006\u0010&\u001a\u00020\u001bH\u0080\b¢\u0006\u0004\b/\u0010.\u001a\u0019\u00100\u001a\u00020\u00162\u0006\u00101\u001a\u00020\u00162\u0006\u00102\u001a\u00020\u0016H\u0080\b\u001a!\u00103\u001a\u00020\u00162\u0006\u00101\u001a\u00020\u00162\u0006\u00102\u001a\u00020\u00162\u0006\u00104\u001a\u00020\u0016H\u0080\b\u001a\u001d\u00105\u001a\u00020\u0016*\u00020\u00162\u0006\u00104\u001a\u00020\u00162\u0006\u00106\u001a\u00020\u0016H\u0080\b\u001a%\u00107\u001a\u00020\u0016*\u00020\u00162\u0006\u00104\u001a\u00020\u00162\u0006\u00106\u001a\u00020\u00162\u0006\u00108\u001a\u00020\u0016H\u0080\b\u001a\u0018\u00109\u001a\u00020\u00162\u0006\u0010:\u001a\u00020\u00162\u0006\u0010;\u001a\u00020\u0016H\u0002\u001a\u0018\u0010<\u001a\u00020\u00162\u0006\u0010:\u001a\u00020\u00162\u0006\u0010;\u001a\u00020\u0016H\u0002\u001a\u0015\u0010=\u001a\u00020>*\u00020?2\u0006\u00108\u001a\u00020\u0016H\u0082\b\u001a\r\u0010@\u001a\u00020\u0016*\u00020?H\u0082\b\u001a\f\u0010\\\u001a\u00020]*\u00020\u0003H\u0000\u001a\u0010\u0010^\u001a\u00020]2\u0006\u0010\u0015\u001a\u00020\u0016H\u0000\"\u0014\u0010!\u001a\b\u0012\u0004\u0012\u00020\u00060\"X\u0082\u0004¢\u0006\u0002\n\u0000\"\u000e\u0010#\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000\"\u0016\u0010A\u001a\u00020\u0001X\u0080\u0004¢\u0006\n\n\u0002\u0010D\u001a\u0004\bB\u0010C\"\u000e\u0010E\u001a\u00020\u0016X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010F\u001a\u00020\u0016X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010G\u001a\u00020\u0016X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010H\u001a\u00020\u0016X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010I\u001a\u00020\u0016X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010J\u001a\u00020\u0016X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010K\u001a\u00020\u0016X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010L\u001a\u00020\u0016X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010M\u001a\u00020\u0016X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010N\u001a\u00020\u0016X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010O\u001a\u00020\u0016X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010P\u001a\u00020\u0016X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010Q\u001a\u00020\u0016X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010R\u001a\u00020\u0016X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010S\u001a\u00020\u0016X\u0080T¢\u0006\u0002\n\u0000\"\u000e\u0010T\u001a\u00020\u0016X\u0080T¢\u0006\u0002\n\u0000\"\u000e\u0010U\u001a\u00020\u0016X\u0080T¢\u0006\u0002\n\u0000\"\u000e\u0010V\u001a\u00020\u0016X\u0080T¢\u0006\u0002\n\u0000\"\u000e\u0010W\u001a\u00020\u0016X\u0080T¢\u0006\u0002\n\u0000\"\u000e\u0010X\u001a\u00020\u0016X\u0080T¢\u0006\u0002\n\u0000\"\u000e\u0010Y\u001a\u00020\u0016X\u0080T¢\u0006\u0002\n\u0000\"\u000e\u0010Z\u001a\u00020\u0016X\u0080T¢\u0006\u0002\n\u0000\"\u000e\u0010[\u001a\u00020\u0016X\u0080T¢\u0006\u0002\n\u0000¨\u0006_"}, d2 = {"lerpOuterLayout", "", CmcdData.OBJECT_TYPE_AUDIO_ONLY, "Landroidx/compose/foundation/style/ResolvedStyle;", "b", "t", "", "result", "lerpMaybeNan", "lerpInnerLayout", "lerpDraw", "lerpShadows", "", "lerpArrayShadows", "", "Landroidx/compose/ui/graphics/shadow/Shadow;", "([Landroidx/compose/ui/graphics/shadow/Shadow;[Landroidx/compose/ui/graphics/shadow/Shadow;F)[Landroidx/compose/ui/graphics/shadow/Shadow;", "lerpLayer", "lerpTextDraw", "lerpTextLayout", "lerp", "flags", "", "floorToNearest100", "Landroidx/compose/ui/graphics/Brush;", "leftBrush", "leftColor", "Landroidx/compose/ui/graphics/Color;", "rightBrush", "rightColor", "lerp-wffgcV4", "(Landroidx/compose/ui/graphics/Brush;JLandroidx/compose/ui/graphics/Brush;JF)Landroidx/compose/ui/graphics/Brush;", "Landroidx/compose/ui/graphics/Shape;", "DefaultSpringSpec", "Landroidx/compose/animation/core/SpringSpec;", "EmptyResolvedStyle", "takeOrElse", "Landroidx/compose/ui/text/style/LineBreak;", "other", "takeOrElse-w1xZEK0", "(II)I", "Landroidx/compose/ui/text/style/BaselineShift;", "takeOrElse-y00tBZM", "(FF)F", "Landroidx/compose/ui/unit/TextUnit;", "takeOrElse-NB67dxo", "(JJ)J", "takeOrElse--OWjLjI", "applyTextEnum", TtmlNode.LEFT, TtmlNode.RIGHT, "setBitsIfNonZero", "mask", "getBits", "shift", "setBits", "value", "updateHashEnter", "hash", "key", "updateHashExit", Constants.PUSH, "", "Landroidx/collection/MutableIntList;", "pop", "TextDefaultsResolvedStyle", "getTextDefaultsResolvedStyle", "()Lkotlin/Unit;", "Lkotlin/Unit;", "FontStyleShift", "TextAlignShift", "TextDirectionShift", "HyphensShift", "FontSynthesisShift", "TextDecorationShift", "FontWeightShift", "FontStyleMask", "TextAlignMask", "TextDirectionMask", "HyphensMask", "FontSynthesisMask", "TextDecorationMask", "FontWeightMask", "InnerLayoutFlag", "DrawFlag", "LayerFlag", "OuterLayoutFlag", "AnimatedFlag", "TextLayoutFlag", "TextDrawFlag", "InheritedFlags", "AnimateGroup", "flagsAsString", "", "resolvedStyleFlagsToString", "foundation"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class ResolvedStyleKt {
     public static final int AnimateGroup = 1318433304;
     public static final int AnimatedFlag = 16;
@@ -63,19 +61,19 @@ public final class ResolvedStyleKt {
     private static final SpringSpec<Float> DefaultSpringSpec = AnimationSpecKt.spring$default(0.0f, 0.0f, null, 7, null);
     private static final ResolvedStyle EmptyResolvedStyle = new ResolvedStyle();
 
-    public static final /* synthetic */ SpringSpec access$getDefaultSpringSpec$p() {
+    public static final SpringSpec access$getDefaultSpringSpec$p() {
         return DefaultSpringSpec;
     }
 
-    public static final /* synthetic */ ResolvedStyle access$getEmptyResolvedStyle$p() {
+    public static final ResolvedStyle access$getEmptyResolvedStyle$p() {
         return EmptyResolvedStyle;
     }
 
-    public static final /* synthetic */ int access$updateHashEnter(int i, int i2) {
+    public static final int access$updateHashEnter(int i, int i2) {
         return updateHashEnter(i, i2);
     }
 
-    public static final /* synthetic */ int access$updateHashExit(int i, int i2) {
+    public static final int access$updateHashExit(int i, int i2) {
         return updateHashExit(i, i2);
     }
 
@@ -135,7 +133,6 @@ public final class ResolvedStyleKt {
         return i | i5;
     }
 
-    /* renamed from: takeOrElse--OWjLjI */
     public static final long m1463takeOrElseOWjLjI(long j, long j2) {
         return j != 16 ? j : j2;
     }
@@ -460,7 +457,6 @@ public final class ResolvedStyleKt {
         return (i / 100) * 100;
     }
 
-    /* renamed from: lerp-wffgcV4 */
     private static final Brush m1462lerpwffgcV4(Brush brush, long j, Brush brush2, long j2, float f) {
         if (brush == null && brush2 == null) {
             return null;
@@ -492,8 +488,8 @@ public final class ResolvedStyleKt {
     }
 
     static {
-        StyleScopeKt.apply(new ResolvedStyle(), new Style() { // from class: androidx.compose.foundation.style.ResolvedStyleKt$$ExternalSyntheticLambda0
-            @Override // androidx.compose.foundation.style.Style
+        StyleScopeKt.apply(new ResolvedStyle(), new Style() {
+            @Override
             public final void applyStyle(StyleScope styleScope) {
                 ResolvedStyleKt.TextDefaultsResolvedStyle$lambda$0(styleScope);
             }
@@ -501,7 +497,6 @@ public final class ResolvedStyleKt {
         TextDefaultsResolvedStyle = Unit.INSTANCE;
     }
 
-    /* renamed from: takeOrElse-y00tBZM */
     public static final float m1466takeOrElsey00tBZM(float f, float f2) {
         return BaselineShift.m7903equalsimpl0(f, BaselineShift.Companion.m7914getUnspecifiedy9eOQZs()) ? f : f2;
     }
@@ -526,7 +521,7 @@ public final class ResolvedStyleKt {
         return TextDefaultsResolvedStyle;
     }
 
-    public static final void TextDefaultsResolvedStyle$lambda$0(StyleScope styleScope) {
+    static final void TextDefaultsResolvedStyle$lambda$0(StyleScope styleScope) {
         styleScope.mo1409fontSizeR2X_6o(TextUnitKt.getSp(14));
         styleScope.mo1431letterSpacingR2X_6o(TextUnitKt.getSp(0));
         styleScope.mo1390contentColor8_81llA(Color.Companion.m5374getBlack0d7_KjU());
@@ -578,12 +573,10 @@ public final class ResolvedStyleKt {
         sb.append(str);
     }
 
-    /* renamed from: takeOrElse-w1xZEK0 */
     public static final int m1465takeOrElsew1xZEK0(int i, int i2) {
         return !LineBreak.m7942equalsimpl0(i, LineBreak.Companion.m7956getUnspecifiedrAG3T2k()) ? i : i2;
     }
 
-    /* renamed from: takeOrElse-NB67dxo */
     public static final long m1464takeOrElseNB67dxo(long j, long j2) {
         return !((TextUnit.m8352getRawTypeimpl(j) > 0L ? 1 : (TextUnit.m8352getRawTypeimpl(j) == 0L ? 0 : -1)) == 0) ? j : j2;
     }

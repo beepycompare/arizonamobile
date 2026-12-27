@@ -52,9 +52,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicReference;
 import org.checkerframework.checker.nullness.qual.EnsuresNonNull;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes3.dex */
-public final class ProgressiveMediaPeriod implements MediaPeriod, ExtractorOutput, Loader.Callback<ExtractingLoadable>, Loader.ReleaseCallback, SampleQueue.UpstreamFormatChangedListener {
+final class ProgressiveMediaPeriod implements MediaPeriod, ExtractorOutput, Loader.Callback<ExtractingLoadable>, Loader.ReleaseCallback, SampleQueue.UpstreamFormatChangedListener {
     private static final long DEFAULT_LAST_SAMPLE_DURATION_US = 10000;
     private static final String TAG = "ProgressiveMediaPeriod";
     private final Allocator allocator;
@@ -106,9 +104,7 @@ public final class ProgressiveMediaPeriod implements MediaPeriod, ExtractorOutpu
     private static final Map<String, String> ICY_METADATA_HEADERS = createIcyMetadataHeaders();
     private static final Format ICY_FORMAT = new Format.Builder().setId("icy").setSampleMimeType(MimeTypes.APPLICATION_ICY).build();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes3.dex */
-    public interface Listener {
+    interface Listener {
         void onSourceInfoRefreshed(long j, SeekMap seekMap, boolean z);
     }
 
@@ -149,14 +145,14 @@ public final class ProgressiveMediaPeriod implements MediaPeriod, ExtractorOutpu
         this.progressiveMediaExtractor = progressiveMediaExtractor;
         this.singleSampleDurationUs = j;
         this.loadCondition = new ConditionVariable();
-        this.maybeFinishPrepareRunnable = new Runnable() { // from class: androidx.media3.exoplayer.source.ProgressiveMediaPeriod$$ExternalSyntheticLambda1
-            @Override // java.lang.Runnable
+        this.maybeFinishPrepareRunnable = new Runnable() {
+            @Override
             public final void run() {
                 ProgressiveMediaPeriod.this.maybeFinishPrepare();
             }
         };
-        this.onContinueLoadingRequestedRunnable = new Runnable() { // from class: androidx.media3.exoplayer.source.ProgressiveMediaPeriod$$ExternalSyntheticLambda2
-            @Override // java.lang.Runnable
+        this.onContinueLoadingRequestedRunnable = new Runnable() {
+            @Override
             public final void run() {
                 ProgressiveMediaPeriod.this.m8952x97cae34d();
             }
@@ -169,9 +165,7 @@ public final class ProgressiveMediaPeriod implements MediaPeriod, ExtractorOutpu
         this.dataType = 1;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$new$0$androidx-media3-exoplayer-source-ProgressiveMediaPeriod  reason: not valid java name */
-    public /* synthetic */ void m8952x97cae34d() {
+    void m8952x97cae34d() {
         if (this.released) {
             return;
         }
@@ -190,7 +184,7 @@ public final class ProgressiveMediaPeriod implements MediaPeriod, ExtractorOutpu
         this.released = true;
     }
 
-    @Override // androidx.media3.exoplayer.upstream.Loader.ReleaseCallback
+    @Override
     public void onLoaderReleased() {
         for (SampleQueue sampleQueue : this.sampleQueues) {
             sampleQueue.release();
@@ -198,7 +192,7 @@ public final class ProgressiveMediaPeriod implements MediaPeriod, ExtractorOutpu
         this.progressiveMediaExtractor.release();
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod
+    @Override
     public void prepare(MediaPeriod.Callback callback, long j) {
         this.callback = callback;
         if (this.singleTrackFormat != null) {
@@ -212,7 +206,7 @@ public final class ProgressiveMediaPeriod implements MediaPeriod, ExtractorOutpu
         startLoading();
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod
+    @Override
     public void maybeThrowPrepareError() throws IOException {
         maybeThrowError();
         if (this.loadingFinished && !this.prepared) {
@@ -220,13 +214,13 @@ public final class ProgressiveMediaPeriod implements MediaPeriod, ExtractorOutpu
         }
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod
+    @Override
     public TrackGroupArray getTrackGroups() {
         assertPrepared();
         return this.trackState.tracks;
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod
+    @Override
     public long selectTracks(ExoTrackSelection[] exoTrackSelectionArr, boolean[] zArr, SampleStream[] sampleStreamArr, boolean[] zArr2, long j) {
         ExoTrackSelection exoTrackSelection;
         assertPrepared();
@@ -309,7 +303,7 @@ public final class ProgressiveMediaPeriod implements MediaPeriod, ExtractorOutpu
         return j;
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod
+    @Override
     public void discardBuffer(long j, boolean z) {
         if (this.isSingleSample) {
             return;
@@ -325,7 +319,7 @@ public final class ProgressiveMediaPeriod implements MediaPeriod, ExtractorOutpu
         }
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod, androidx.media3.exoplayer.source.SequenceableLoader
+    @Override
     public void reevaluateBuffer(long j) {
         if (this.enabledTrackCount <= 0 || isPendingReset() || !haveSampleQueuesReachedEndTimeUs()) {
             return;
@@ -333,7 +327,7 @@ public final class ProgressiveMediaPeriod implements MediaPeriod, ExtractorOutpu
         this.loadingFinished = true;
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod, androidx.media3.exoplayer.source.SequenceableLoader
+    @Override
     public boolean continueLoading(LoadingInfo loadingInfo) {
         if (this.loadingFinished || this.loader.hasFatalError() || this.pendingDeferredRetry) {
             return false;
@@ -349,17 +343,17 @@ public final class ProgressiveMediaPeriod implements MediaPeriod, ExtractorOutpu
         return true;
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod, androidx.media3.exoplayer.source.SequenceableLoader
+    @Override
     public boolean isLoading() {
         return !this.loadingFinished && this.loader.isLoading() && this.loadCondition.isOpen();
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod, androidx.media3.exoplayer.source.SequenceableLoader
+    @Override
     public long getNextLoadPositionUs() {
         return getBufferedPositionUs();
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod
+    @Override
     public long readDiscontinuity() {
         if (this.pendingInitialDiscontinuity) {
             this.pendingInitialDiscontinuity = false;
@@ -375,7 +369,7 @@ public final class ProgressiveMediaPeriod implements MediaPeriod, ExtractorOutpu
         }
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod, androidx.media3.exoplayer.source.SequenceableLoader
+    @Override
     public long getBufferedPositionUs() {
         long j;
         assertPrepared();
@@ -402,7 +396,7 @@ public final class ProgressiveMediaPeriod implements MediaPeriod, ExtractorOutpu
         return j == Long.MIN_VALUE ? this.lastSeekPositionUs : j;
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod
+    @Override
     public long seekToUs(long j) {
         assertPrepared();
         boolean[] zArr = this.trackState.trackIsAudioVideoFlags;
@@ -443,7 +437,7 @@ public final class ProgressiveMediaPeriod implements MediaPeriod, ExtractorOutpu
         return j;
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod
+    @Override
     public long getAdjustedSeekPositionUs(long j, SeekParameters seekParameters) {
         assertPrepared();
         if (this.seekMap.isSeekable()) {
@@ -453,7 +447,7 @@ public final class ProgressiveMediaPeriod implements MediaPeriod, ExtractorOutpu
         return 0L;
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod
+    @Override
     public long setEndPositionUs(long j) {
         this.endPositionUs = j;
         for (SampleQueue sampleQueue : this.sampleQueues) {
@@ -550,7 +544,7 @@ public final class ProgressiveMediaPeriod implements MediaPeriod, ExtractorOutpu
         return this.notifyDiscontinuity || isPendingReset();
     }
 
-    @Override // androidx.media3.exoplayer.upstream.Loader.Callback
+    @Override
     public void onLoadStarted(ExtractingLoadable extractingLoadable, long j, long j2, int i) {
         LoadEventInfo loadEventInfo;
         StatsDataSource statsDataSource = extractingLoadable.dataSource;
@@ -562,7 +556,7 @@ public final class ProgressiveMediaPeriod implements MediaPeriod, ExtractorOutpu
         this.mediaSourceEventDispatcher.loadStarted(loadEventInfo, 1, -1, null, 0, null, extractingLoadable.seekTimeUs, this.durationUs, i);
     }
 
-    @Override // androidx.media3.exoplayer.upstream.Loader.Callback
+    @Override
     public void onLoadCompleted(ExtractingLoadable extractingLoadable, long j, long j2) {
         if (this.durationUs == C.TIME_UNSET && this.seekMap != null) {
             long largestQueuedTimestampUs = getLargestQueuedTimestampUs(true);
@@ -578,7 +572,7 @@ public final class ProgressiveMediaPeriod implements MediaPeriod, ExtractorOutpu
         ((MediaPeriod.Callback) Preconditions.checkNotNull(this.callback)).onContinueLoadingRequested(this);
     }
 
-    @Override // androidx.media3.exoplayer.upstream.Loader.Callback
+    @Override
     public void onLoadCanceled(ExtractingLoadable extractingLoadable, long j, long j2, boolean z) {
         StatsDataSource statsDataSource = extractingLoadable.dataSource;
         LoadEventInfo loadEventInfo = new LoadEventInfo(extractingLoadable.loadTaskId, extractingLoadable.dataSpec, statsDataSource.getLastOpenedUri(), statsDataSource.getLastResponseHeaders(), j, j2, statsDataSource.getBytesRead());
@@ -595,7 +589,7 @@ public final class ProgressiveMediaPeriod implements MediaPeriod, ExtractorOutpu
         }
     }
 
-    @Override // androidx.media3.exoplayer.upstream.Loader.Callback
+    @Override
     public Loader.LoadErrorAction onLoadError(ExtractingLoadable extractingLoadable, long j, long j2, IOException iOException, int i) {
         ExtractingLoadable extractingLoadable2;
         Loader.LoadErrorAction loadErrorAction;
@@ -623,21 +617,21 @@ public final class ProgressiveMediaPeriod implements MediaPeriod, ExtractorOutpu
         return loadErrorAction;
     }
 
-    @Override // androidx.media3.extractor.ExtractorOutput
+    @Override
     public TrackOutput track(int i, int i2) {
         return prepareTrackOutput(new TrackId(i, false));
     }
 
-    @Override // androidx.media3.extractor.ExtractorOutput
+    @Override
     public void endTracks() {
         this.sampleQueuesBuilt = true;
         this.handler.post(this.maybeFinishPrepareRunnable);
     }
 
-    @Override // androidx.media3.extractor.ExtractorOutput
+    @Override
     public void seekMap(final SeekMap seekMap) {
-        this.handler.post(new Runnable() { // from class: androidx.media3.exoplayer.source.ProgressiveMediaPeriod$$ExternalSyntheticLambda3
-            @Override // java.lang.Runnable
+        this.handler.post(new Runnable() {
+            @Override
             public final void run() {
                 ProgressiveMediaPeriod.this.m8954x33ac0ff2(seekMap);
             }
@@ -648,24 +642,21 @@ public final class ProgressiveMediaPeriod implements MediaPeriod, ExtractorOutpu
         return prepareTrackOutput(new TrackId(0, true));
     }
 
-    @Override // androidx.media3.exoplayer.source.SampleQueue.UpstreamFormatChangedListener
+    @Override
     public void onUpstreamFormatChanged(Format format) {
         this.handler.post(this.maybeFinishPrepareRunnable);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void onLengthKnown() {
-        this.handler.post(new Runnable() { // from class: androidx.media3.exoplayer.source.ProgressiveMediaPeriod$$ExternalSyntheticLambda0
-            @Override // java.lang.Runnable
+        this.handler.post(new Runnable() {
+            @Override
             public final void run() {
                 ProgressiveMediaPeriod.this.m8953xa2bd730d();
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$onLengthKnown$2$androidx-media3-exoplayer-source-ProgressiveMediaPeriod  reason: not valid java name */
-    public /* synthetic */ void m8953xa2bd730d() {
+    void m8953xa2bd730d() {
         this.isLengthKnown = true;
     }
 
@@ -696,8 +687,6 @@ public final class ProgressiveMediaPeriod implements MediaPeriod, ExtractorOutpu
         return controlledTrackOutput;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: setSeekMap */
     public void m8954x33ac0ff2(SeekMap seekMap) {
         this.seekMap = this.icyHeaders == null ? seekMap : new SeekMap.Unseekable(C.TIME_UNSET);
         this.durationUs = seekMap.getDurationUs();
@@ -711,7 +700,6 @@ public final class ProgressiveMediaPeriod implements MediaPeriod, ExtractorOutpu
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void maybeFinishPrepare() {
         if (this.released || this.prepared || !this.sampleQueuesBuilt || this.seekMap == null) {
             return;
@@ -763,8 +751,8 @@ public final class ProgressiveMediaPeriod implements MediaPeriod, ExtractorOutpu
         this.trackState = new TrackState(new TrackGroupArray(trackGroupArr), zArr);
         if (this.isSingleSample && this.durationUs == C.TIME_UNSET) {
             this.durationUs = this.singleSampleDurationUs;
-            this.seekMap = new ForwardingSeekMap(this.seekMap) { // from class: androidx.media3.exoplayer.source.ProgressiveMediaPeriod.1
-                @Override // androidx.media3.extractor.ForwardingSeekMap, androidx.media3.extractor.SeekMap
+            this.seekMap = new ForwardingSeekMap(this.seekMap) {
+                @Override
                 public long getDurationUs() {
                     return ProgressiveMediaPeriod.this.durationUs;
                 }
@@ -845,7 +833,6 @@ public final class ProgressiveMediaPeriod implements MediaPeriod, ExtractorOutpu
         return i;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public long getLargestQueuedTimestampUs(boolean z) {
         long j = Long.MIN_VALUE;
         for (int i = 0; i < this.sampleQueues.length; i++) {
@@ -867,7 +854,6 @@ public final class ProgressiveMediaPeriod implements MediaPeriod, ExtractorOutpu
         Preconditions.checkNotNull(this.seekMap);
     }
 
-    /* loaded from: classes3.dex */
     private final class SampleStreamImpl implements SampleStream {
         private final int track;
 
@@ -875,30 +861,28 @@ public final class ProgressiveMediaPeriod implements MediaPeriod, ExtractorOutpu
             this.track = i;
         }
 
-        @Override // androidx.media3.exoplayer.source.SampleStream
+        @Override
         public boolean isReady() {
             return ProgressiveMediaPeriod.this.isReady(this.track);
         }
 
-        @Override // androidx.media3.exoplayer.source.SampleStream
+        @Override
         public void maybeThrowError() throws IOException {
             ProgressiveMediaPeriod.this.maybeThrowError(this.track);
         }
 
-        @Override // androidx.media3.exoplayer.source.SampleStream
+        @Override
         public int readData(FormatHolder formatHolder, DecoderInputBuffer decoderInputBuffer, int i) {
             return ProgressiveMediaPeriod.this.readData(this.track, formatHolder, decoderInputBuffer, i);
         }
 
-        @Override // androidx.media3.exoplayer.source.SampleStream
+        @Override
         public int skipData(long j) {
             return ProgressiveMediaPeriod.this.skipData(this.track, j);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes3.dex */
-    public final class ExtractingLoadable implements Loader.Loadable, IcyDataSource.Listener {
+    final class ExtractingLoadable implements Loader.Loadable, IcyDataSource.Listener {
         private final StatsDataSource dataSource;
         private final ExtractorOutput extractorOutput;
         private TrackOutput icyTrackOutput;
@@ -921,12 +905,12 @@ public final class ProgressiveMediaPeriod implements MediaPeriod, ExtractorOutpu
             this.loadCondition = conditionVariable;
         }
 
-        @Override // androidx.media3.exoplayer.upstream.Loader.Loadable
+        @Override
         public void cancelLoad() {
             this.loadCanceled = true;
         }
 
-        @Override // androidx.media3.exoplayer.upstream.Loader.Loadable
+        @Override
         public void load() throws IOException {
             int i = 0;
             String str = null;
@@ -997,7 +981,7 @@ public final class ProgressiveMediaPeriod implements MediaPeriod, ExtractorOutpu
             }
         }
 
-        @Override // androidx.media3.exoplayer.source.IcyDataSource.Listener
+        @Override
         public void onIcyMetadata(ParsableByteArray parsableByteArray) {
             long max;
             if (this.seenIcyMetadata) {
@@ -1020,7 +1004,6 @@ public final class ProgressiveMediaPeriod implements MediaPeriod, ExtractorOutpu
             return new DataSpec.Builder().setUri(this.uri).setPosition(j).setKey(ProgressiveMediaPeriod.this.customCacheKey).setFlags(6).setHttpRequestHeaders(map).build();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setLoadPosition(long j, long j2) {
             this.positionHolder.position = j;
             this.seekTimeUs = j2;
@@ -1029,9 +1012,7 @@ public final class ProgressiveMediaPeriod implements MediaPeriod, ExtractorOutpu
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class TrackState {
+    private static final class TrackState {
         public final boolean[] trackEnabledStates;
         public final boolean[] trackIsAudioVideoFlags;
         public final boolean[] trackNotifiedDownstreamFormats;
@@ -1045,9 +1026,7 @@ public final class ProgressiveMediaPeriod implements MediaPeriod, ExtractorOutpu
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class TrackId {
+    private static final class TrackId {
         public final int id;
         public final boolean isIcyTrack;
 
@@ -1080,16 +1059,12 @@ public final class ProgressiveMediaPeriod implements MediaPeriod, ExtractorOutpu
         return Collections.unmodifiableMap(hashMap);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static class ControlledTrackOutput extends ForwardingTrackOutput {
+    private static class ControlledTrackOutput extends ForwardingTrackOutput {
         private final DiscardingTrackOutput discardingTrackOutput;
         private final AtomicReference<OutputMode> outputMode;
         private final SampleQueue sampleQueue;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* loaded from: classes3.dex */
-        public enum OutputMode {
+        enum OutputMode {
             PASS_THROUGH,
             DISCARD_AFTER_NEXT_SAMPLE_METADATA,
             DISCARDING
@@ -1102,27 +1077,27 @@ public final class ProgressiveMediaPeriod implements MediaPeriod, ExtractorOutpu
             this.outputMode = new AtomicReference<>(OutputMode.PASS_THROUGH);
         }
 
-        @Override // androidx.media3.extractor.ForwardingTrackOutput, androidx.media3.extractor.TrackOutput
+        @Override
         public int sampleData(DataReader dataReader, int i, boolean z) throws IOException {
             return getCurrentOutput().sampleData(dataReader, i, z);
         }
 
-        @Override // androidx.media3.extractor.ForwardingTrackOutput, androidx.media3.extractor.TrackOutput
+        @Override
         public int sampleData(DataReader dataReader, int i, boolean z, int i2) throws IOException {
             return getCurrentOutput().sampleData(dataReader, i, z, i2);
         }
 
-        @Override // androidx.media3.extractor.ForwardingTrackOutput, androidx.media3.extractor.TrackOutput
+        @Override
         public void sampleData(ParsableByteArray parsableByteArray, int i) {
             getCurrentOutput().sampleData(parsableByteArray, i);
         }
 
-        @Override // androidx.media3.extractor.ForwardingTrackOutput, androidx.media3.extractor.TrackOutput
+        @Override
         public void sampleData(ParsableByteArray parsableByteArray, int i, int i2) {
             getCurrentOutput().sampleData(parsableByteArray, i, i2);
         }
 
-        @Override // androidx.media3.extractor.ForwardingTrackOutput, androidx.media3.extractor.TrackOutput
+        @Override
         public void sampleMetadata(long j, int i, int i2, int i3, TrackOutput.CryptoData cryptoData) {
             getCurrentOutput().sampleMetadata(j, i, i2, i3, cryptoData);
             if (this.outputMode.get() == OutputMode.DISCARD_AFTER_NEXT_SAMPLE_METADATA) {

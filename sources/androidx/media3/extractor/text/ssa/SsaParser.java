@@ -16,9 +16,7 @@ import androidx.media3.common.util.Util;
 import androidx.media3.extractor.text.CuesWithTiming;
 import androidx.media3.extractor.text.SubtitleParser;
 import androidx.media3.extractor.text.ssa.SsaStyle;
-import com.google.common.base.Ascii;
 import com.google.common.base.Preconditions;
-import io.appmetrica.analytics.coreutils.internal.StringUtils;
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
@@ -27,7 +25,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-/* loaded from: classes3.dex */
 public final class SsaParser implements SubtitleParser {
     public static final int CUE_REPLACEMENT_BEHAVIOR = 1;
     private static final float DEFAULT_MARGIN = 0.05f;
@@ -50,10 +47,10 @@ public final class SsaParser implements SubtitleParser {
             }
             return 0.5f;
         }
-        return DEFAULT_MARGIN;
+        return 0.05f;
     }
 
-    @Override // androidx.media3.extractor.text.SubtitleParser
+    @Override
     public int getCueReplacementBehavior() {
         return 1;
     }
@@ -78,7 +75,7 @@ public final class SsaParser implements SubtitleParser {
         this.dialogueFormatFromInitializationData = null;
     }
 
-    @Override // androidx.media3.extractor.text.SubtitleParser
+    @Override
     public void parse(byte[] bArr, int i, int i2, SubtitleParser.OutputOptions outputOptions, Consumer<CuesWithTiming> consumer) {
         ArrayList arrayList = new ArrayList();
         ArrayList arrayList2 = new ArrayList();
@@ -136,39 +133,58 @@ public final class SsaParser implements SubtitleParser {
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:24:0x005b A[SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:4:0x0006  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private void parseScriptInfo(ParsableByteArray parsableByteArray, Charset charset) {
-        while (true) {
-            String readLine = parsableByteArray.readLine(charset);
-            if (readLine == null) {
-                if (parsableByteArray.bytesLeft() != 0 && parsableByteArray.peekCodePoint(charset) == 91) {
-                    return;
-                }
-                String[] split = readLine.split(StringUtils.PROCESS_POSTFIX_DELIMITER);
-                if (split.length == 2) {
-                    String lowerCase = Ascii.toLowerCase(split[0].trim());
-                    lowerCase.hashCode();
-                    if (!lowerCase.equals("playresx")) {
-                        if (lowerCase.equals("playresy")) {
-                            try {
-                                this.screenHeight = Float.parseFloat(split[1].trim());
-                            } catch (NumberFormatException unused) {
-                            }
-                        }
-                        String readLine2 = parsableByteArray.readLine(charset);
-                        if (readLine2 == null) {
-                            return;
-                        }
-                    } else {
-                        this.screenWidth = Float.parseFloat(split[1].trim());
-                    }
-                }
-            }
-        }
+    private void parseScriptInfo(androidx.media3.common.util.ParsableByteArray r5, java.nio.charset.Charset r6) {
+        /*
+            r4 = this;
+        L0:
+            java.lang.String r0 = r5.readLine(r6)
+            if (r0 == 0) goto L59
+            int r1 = r5.bytesLeft()
+            if (r1 == 0) goto L14
+            int r1 = r5.peekCodePoint(r6)
+            r2 = 91
+            if (r1 == r2) goto L59
+        L14:
+            java.lang.String r1 = ":"
+            java.lang.String[] r0 = r0.split(r1)
+            int r1 = r0.length
+            r2 = 2
+            if (r1 == r2) goto L1f
+            goto L0
+        L1f:
+            r1 = 0
+            r1 = r0[r1]
+            java.lang.String r1 = r1.trim()
+            java.lang.String r1 = com.google.common.base.Ascii.toLowerCase(r1)
+            r1.hashCode()
+            java.lang.String r2 = "playresx"
+            boolean r2 = r1.equals(r2)
+            r3 = 1
+            if (r2 != 0) goto L4c
+            java.lang.String r2 = "playresy"
+            boolean r1 = r1.equals(r2)
+            if (r1 != 0) goto L3f
+            goto L0
+        L3f:
+            r0 = r0[r3]     // Catch: java.lang.NumberFormatException -> L0
+            java.lang.String r0 = r0.trim()     // Catch: java.lang.NumberFormatException -> L0
+            float r0 = java.lang.Float.parseFloat(r0)     // Catch: java.lang.NumberFormatException -> L0
+            r4.screenHeight = r0     // Catch: java.lang.NumberFormatException -> L0
+            goto L0
+        L4c:
+            r0 = r0[r3]     // Catch: java.lang.NumberFormatException -> L0
+            java.lang.String r0 = r0.trim()     // Catch: java.lang.NumberFormatException -> L0
+            float r0 = java.lang.Float.parseFloat(r0)     // Catch: java.lang.NumberFormatException -> L0
+            r4.screenWidth = r0     // Catch: java.lang.NumberFormatException -> L0
+            goto L0
+        L59:
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.extractor.text.ssa.SsaParser.parseScriptInfo(androidx.media3.common.util.ParsableByteArray, java.nio.charset.Charset):void");
     }
 
     private static Map<String, SsaStyle> parseStyles(ParsableByteArray parsableByteArray, Charset charset) {
@@ -213,51 +229,16 @@ public final class SsaParser implements SubtitleParser {
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:14:0x007a  */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x008b  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private void parseDialogueLine(String str, SsaDialogueFormat ssaDialogueFormat, List<List<Cue>> list, List<Long> list2) {
-        int parseInt;
-        long parseTimecodeUs;
-        Preconditions.checkArgument(str.startsWith(DIALOGUE_LINE_PREFIX));
-        String[] split = str.substring(DIALOGUE_LINE_PREFIX.length()).split(StringUtils.COMMA, ssaDialogueFormat.length);
-        if (split.length != ssaDialogueFormat.length) {
-            Log.w(TAG, "Skipping dialogue line with fewer columns than format: " + str);
-            return;
-        }
-        if (ssaDialogueFormat.layerIndex != -1) {
-            try {
-                parseInt = Integer.parseInt(split[ssaDialogueFormat.layerIndex].trim());
-            } catch (RuntimeException unused) {
-                Log.w(TAG, "Fail to parse layer: " + split[ssaDialogueFormat.layerIndex]);
-            }
-            int i = parseInt;
-            parseTimecodeUs = parseTimecodeUs(split[ssaDialogueFormat.startTimeIndex]);
-            if (parseTimecodeUs != C.TIME_UNSET) {
-                Log.w(TAG, "Skipping invalid timing: " + str);
-                return;
-            }
-            long parseTimecodeUs2 = parseTimecodeUs(split[ssaDialogueFormat.endTimeIndex]);
-            if (parseTimecodeUs2 == C.TIME_UNSET || parseTimecodeUs2 <= parseTimecodeUs) {
-                Log.w(TAG, "Skipping invalid timing: " + str);
-                return;
-            }
-            SsaStyle ssaStyle = (this.styles == null || ssaDialogueFormat.styleIndex == -1) ? null : this.styles.get(split[ssaDialogueFormat.styleIndex].trim());
-            String str2 = split[ssaDialogueFormat.textIndex];
-            Cue createCue = createCue(SsaStyle.Overrides.stripStyleOverrides(str2).replace("\\N", "\n").replace("\\n", "\n").replace("\\h", " "), i, ssaStyle, SsaStyle.Overrides.parseFromDialogue(str2), this.screenWidth, this.screenHeight);
-            int addCuePlacerholderByTime = addCuePlacerholderByTime(parseTimecodeUs2, list2, list);
-            for (int addCuePlacerholderByTime2 = addCuePlacerholderByTime(parseTimecodeUs, list2, list); addCuePlacerholderByTime2 < addCuePlacerholderByTime; addCuePlacerholderByTime2++) {
-                list.get(addCuePlacerholderByTime2).add(createCue);
-            }
-            return;
-        }
-        parseInt = 0;
-        int i2 = parseInt;
-        parseTimecodeUs = parseTimecodeUs(split[ssaDialogueFormat.startTimeIndex]);
-        if (parseTimecodeUs != C.TIME_UNSET) {
-        }
+    private void parseDialogueLine(java.lang.String r17, androidx.media3.extractor.text.ssa.SsaDialogueFormat r18, java.util.List<java.util.List<androidx.media3.common.text.Cue>> r19, java.util.List<java.lang.Long> r20) {
+        /*
+            Method dump skipped, instructions count: 269
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.extractor.text.ssa.SsaParser.parseDialogueLine(java.lang.String, androidx.media3.extractor.text.ssa.SsaDialogueFormat, java.util.List, java.util.List):void");
     }
 
     private static long parseTimecodeUs(String str) {

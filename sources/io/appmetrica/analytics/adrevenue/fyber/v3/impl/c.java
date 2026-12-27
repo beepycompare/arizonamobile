@@ -16,37 +16,34 @@ import java.math.BigDecimal;
 import java.util.Currency;
 import java.util.HashMap;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* loaded from: classes5.dex */
 public final class c implements ModuleAdRevenueProcessor {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final b f234a;
+    public final b f233a;
     public final ClientContext b;
 
     public c(b bVar, ClientContext clientContext) {
-        this.f234a = bVar;
+        this.f233a = bVar;
         this.b = clientContext;
     }
 
-    @Override // io.appmetrica.analytics.modulesapi.internal.client.adrevenue.ModuleAdRevenueProcessor
+    @Override
     public final String getDescription() {
         return "Fyber";
     }
 
-    @Override // io.appmetrica.analytics.modulesapi.internal.client.adrevenue.ModuleAdRevenueProcessor
+    @Override
     public final boolean process(Object... objArr) {
         ModuleAdType moduleAdType;
         if (ReflectionUtils.isArgumentsOfClasses(objArr, ImpressionData.class)) {
             ImpressionData impressionData = (ImpressionData) objArr[0];
             InternalClientModuleFacade internalClientModuleFacade = this.b.getInternalClientModuleFacade();
-            this.f234a.getClass();
+            this.f233a.getClass();
             PlacementType placementType = impressionData.getPlacementType();
             BigDecimal valueOf = BigDecimal.valueOf(WrapUtils.getFiniteDoubleOrDefault(impressionData.getNetPayout(), FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE));
             Currency currency = Currency.getInstance(impressionData.getCurrency());
             if (placementType == null) {
                 moduleAdType = null;
             } else {
-                int i = a.f233a[placementType.ordinal()];
+                int i = a.f232a[placementType.ordinal()];
                 if (i == 1) {
                     moduleAdType = ModuleAdType.BANNER;
                 } else if (i == 2) {

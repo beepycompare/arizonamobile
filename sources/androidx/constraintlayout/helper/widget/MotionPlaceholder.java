@@ -9,12 +9,11 @@ import androidx.constraintlayout.core.widgets.ConstraintWidgetContainer;
 import androidx.constraintlayout.core.widgets.Helper;
 import androidx.constraintlayout.core.widgets.Placeholder;
 import androidx.constraintlayout.widget.VirtualLayout;
-/* loaded from: classes2.dex */
 public class MotionPlaceholder extends VirtualLayout {
     private static final String TAG = "MotionPlaceholder";
     Placeholder mPlaceholder;
 
-    @Override // androidx.constraintlayout.widget.ConstraintHelper
+    @Override
     public void updatePreLayout(ConstraintWidgetContainer constraintWidgetContainer, Helper helper, SparseArray<ConstraintWidget> sparseArray) {
     }
 
@@ -34,12 +33,12 @@ public class MotionPlaceholder extends VirtualLayout {
         super(context, attributeSet, i);
     }
 
-    @Override // androidx.constraintlayout.widget.ConstraintHelper, android.view.View
+    @Override
     protected void onMeasure(int i, int i2) {
         onMeasure(this.mPlaceholder, i, i2);
     }
 
-    @Override // androidx.constraintlayout.widget.VirtualLayout
+    @Override
     public void onMeasure(androidx.constraintlayout.core.widgets.VirtualLayout virtualLayout, int i, int i2) {
         int mode = View.MeasureSpec.getMode(i);
         int size = View.MeasureSpec.getSize(i);
@@ -53,9 +52,8 @@ public class MotionPlaceholder extends VirtualLayout {
         setMeasuredDimension(0, 0);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.constraintlayout.widget.VirtualLayout, androidx.constraintlayout.widget.ConstraintHelper
-    public void init(AttributeSet attributeSet) {
+    @Override
+    protected void init(AttributeSet attributeSet) {
         super.init(attributeSet);
         this.mHelperWidget = new Placeholder();
         validateParams();

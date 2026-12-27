@@ -2,9 +2,7 @@ package androidx.navigationevent;
 
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: NavigationEventInput.kt */
 @Metadata(d1 = {"\u00004\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u000b\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\b\b&\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0015\u0010\r\u001a\u00020\u000e2\u0006\u0010\u0004\u001a\u00020\u0005H\u0001¢\u0006\u0002\b\u000fJ\u0010\u0010\u0010\u001a\u00020\u000e2\u0006\u0010\u0004\u001a\u00020\u0005H\u0015J\r\u0010\u0011\u001a\u00020\u000eH\u0001¢\u0006\u0002\b\u0012J\b\u0010\u0013\u001a\u00020\u000eH\u0015J\u0015\u0010\u0014\u001a\u00020\u000e2\u0006\u0010\u0015\u001a\u00020\u000bH\u0001¢\u0006\u0002\b\u0016J\u0010\u0010\u0017\u001a\u00020\u000e2\u0006\u0010\u0015\u001a\u00020\u000bH\u0015J\u0015\u0010\u0018\u001a\u00020\u000e2\u0006\u0010\u0019\u001a\u00020\u001aH\u0001¢\u0006\u0002\b\u001bJ\u0010\u0010\u001c\u001a\u00020\u000e2\u0006\u0010\u0019\u001a\u00020\u001aH\u0015J\u0010\u0010\u001d\u001a\u00020\u000e2\u0006\u0010\u001e\u001a\u00020\u001fH\u0005J\u0010\u0010 \u001a\u00020\u000e2\u0006\u0010\u001e\u001a\u00020\u001fH\u0005J\b\u0010!\u001a\u00020\u000eH\u0005J\b\u0010\"\u001a\u00020\u000eH\u0005J\u0010\u0010#\u001a\u00020\u000e2\u0006\u0010\u001e\u001a\u00020\u001fH\u0005J\u0010\u0010$\u001a\u00020\u000e2\u0006\u0010\u001e\u001a\u00020\u001fH\u0005J\b\u0010%\u001a\u00020\u000eH\u0005J\b\u0010&\u001a\u00020\u000eH\u0005R\u001c\u0010\u0004\u001a\u0004\u0018\u00010\u0005X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0006\u0010\u0007\"\u0004\b\b\u0010\tR\u000e\u0010\n\u001a\u00020\u000bX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\u000bX\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006'"}, d2 = {"Landroidx/navigationevent/NavigationEventInput;", "", "<init>", "()V", "dispatcher", "Landroidx/navigationevent/NavigationEventDispatcher;", "getDispatcher$navigationevent", "()Landroidx/navigationevent/NavigationEventDispatcher;", "setDispatcher$navigationevent", "(Landroidx/navigationevent/NavigationEventDispatcher;)V", "isPredictiveBackInProgress", "", "isPredictiveForwardInProgress", "doOnAdded", "", "doOnAdded$navigationevent", "onAdded", "doOnRemoved", "doOnRemoved$navigationevent", "onRemoved", "doOnHasEnabledHandlersChanged", "hasEnabledHandlers", "doOnHasEnabledHandlersChanged$navigationevent", "onHasEnabledHandlersChanged", "doOnHistoryChanged", "history", "Landroidx/navigationevent/NavigationEventHistory;", "doOnHistoryChanged$navigationevent", "onHistoryChanged", "dispatchOnBackStarted", "event", "Landroidx/navigationevent/NavigationEvent;", "dispatchOnBackProgressed", "dispatchOnBackCancelled", "dispatchOnBackCompleted", "dispatchOnForwardStarted", "dispatchOnForwardProgressed", "dispatchOnForwardCancelled", "dispatchOnForwardCompleted", "navigationevent"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public abstract class NavigationEventInput {
     private NavigationEventDispatcher dispatcher;
     private boolean isPredictiveBackInProgress;
@@ -50,8 +48,7 @@ public abstract class NavigationEventInput {
         onHistoryChanged(history);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void dispatchOnBackStarted(NavigationEvent event) {
+    protected final void dispatchOnBackStarted(NavigationEvent event) {
         Intrinsics.checkNotNullParameter(event, "event");
         NavigationEventDispatcher navigationEventDispatcher = this.dispatcher;
         if (navigationEventDispatcher == null) {
@@ -64,8 +61,7 @@ public abstract class NavigationEventInput {
         this.isPredictiveBackInProgress = true;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void dispatchOnBackProgressed(NavigationEvent event) {
+    protected final void dispatchOnBackProgressed(NavigationEvent event) {
         Intrinsics.checkNotNullParameter(event, "event");
         NavigationEventDispatcher navigationEventDispatcher = this.dispatcher;
         if (navigationEventDispatcher == null) {
@@ -76,8 +72,7 @@ public abstract class NavigationEventInput {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void dispatchOnBackCancelled() {
+    protected final void dispatchOnBackCancelled() {
         NavigationEventDispatcher navigationEventDispatcher = this.dispatcher;
         if (navigationEventDispatcher == null) {
             throw new IllegalStateException("This input is not added to any dispatcher.".toString());
@@ -89,8 +84,7 @@ public abstract class NavigationEventInput {
         this.isPredictiveBackInProgress = false;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void dispatchOnBackCompleted() {
+    protected final void dispatchOnBackCompleted() {
         NavigationEventDispatcher navigationEventDispatcher = this.dispatcher;
         if (navigationEventDispatcher == null) {
             throw new IllegalStateException("This input is not added to any dispatcher.".toString());
@@ -102,8 +96,7 @@ public abstract class NavigationEventInput {
         this.isPredictiveBackInProgress = false;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void dispatchOnForwardStarted(NavigationEvent event) {
+    protected final void dispatchOnForwardStarted(NavigationEvent event) {
         Intrinsics.checkNotNullParameter(event, "event");
         NavigationEventDispatcher navigationEventDispatcher = this.dispatcher;
         if (navigationEventDispatcher == null) {
@@ -116,8 +109,7 @@ public abstract class NavigationEventInput {
         this.isPredictiveForwardInProgress = true;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void dispatchOnForwardProgressed(NavigationEvent event) {
+    protected final void dispatchOnForwardProgressed(NavigationEvent event) {
         Intrinsics.checkNotNullParameter(event, "event");
         NavigationEventDispatcher navigationEventDispatcher = this.dispatcher;
         if (navigationEventDispatcher == null) {
@@ -128,8 +120,7 @@ public abstract class NavigationEventInput {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void dispatchOnForwardCancelled() {
+    protected final void dispatchOnForwardCancelled() {
         NavigationEventDispatcher navigationEventDispatcher = this.dispatcher;
         if (navigationEventDispatcher == null) {
             throw new IllegalStateException("This input is not added to any dispatcher.".toString());
@@ -141,8 +132,7 @@ public abstract class NavigationEventInput {
         this.isPredictiveForwardInProgress = false;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void dispatchOnForwardCompleted() {
+    protected final void dispatchOnForwardCompleted() {
         NavigationEventDispatcher navigationEventDispatcher = this.dispatcher;
         if (navigationEventDispatcher == null) {
             throw new IllegalStateException("This input is not added to any dispatcher.".toString());

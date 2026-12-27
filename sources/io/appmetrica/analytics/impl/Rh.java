@@ -8,17 +8,14 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.atomic.AtomicBoolean;
 import kotlin.Unit;
-/* loaded from: classes5.dex */
 public abstract class Rh implements Callable {
     public static final Qh d = new Qh();
-
-    /* renamed from: a  reason: collision with root package name */
-    public final C0539r0 f754a;
+    public final C0540r0 f753a;
     public final El b;
     public boolean c;
 
-    public Rh(C0539r0 c0539r0, El el) {
-        this.f754a = c0539r0;
+    public Rh(C0540r0 c0540r0, El el) {
+        this.f753a = c0540r0;
         this.b = el;
     }
 
@@ -27,32 +24,32 @@ public abstract class Rh implements Callable {
     public void a(Throwable th) {
     }
 
-    public final C0539r0 b() {
-        return this.f754a;
+    public final C0540r0 b() {
+        return this.f753a;
     }
 
     public boolean c() {
-        C0539r0 c0539r0 = this.f754a;
-        synchronized (c0539r0) {
-            if (c0539r0.d == null) {
-                c0539r0.e = new CountDownLatch(1);
-                T1 t1 = c0539r0.h;
-                Context context = c0539r0.f1178a;
+        C0540r0 c0540r0 = this.f753a;
+        synchronized (c0540r0) {
+            if (c0540r0.d == null) {
+                c0540r0.e = new CountDownLatch(1);
+                T1 t1 = c0540r0.h;
+                Context context = c0540r0.f1177a;
                 t1.getClass();
                 Intent a2 = T1.a(context);
                 try {
-                    c0539r0.g.b(c0539r0.f1178a);
-                    c0539r0.f1178a.bindService(a2, c0539r0.j, 1);
+                    c0540r0.g.b(c0540r0.f1177a);
+                    c0540r0.f1177a.bindService(a2, c0540r0.j, 1);
                 } catch (Throwable unused) {
                 }
             }
         }
-        this.f754a.a(5000L);
+        this.f753a.a(5000L);
         return true;
     }
 
-    @Override // java.util.concurrent.Callable
-    public /* bridge */ /* synthetic */ Object call() {
+    @Override
+    public Object call() {
         a();
         return Unit.INSTANCE;
     }
@@ -74,16 +71,16 @@ public abstract class Rh implements Callable {
             this.c = true;
             int i = 0;
             do {
-                C0539r0 c0539r0 = this.f754a;
-                synchronized (c0539r0) {
-                    iAppMetricaService = c0539r0.d;
+                C0540r0 c0540r0 = this.f753a;
+                synchronized (c0540r0) {
+                    iAppMetricaService = c0540r0.d;
                 }
                 if (iAppMetricaService != null) {
                     try {
                         a(iAppMetricaService);
                         El el = this.b;
                         if (el == null || ((Ci) el).a()) {
-                            this.f754a.c();
+                            this.f753a.c();
                             return;
                         }
                         return;
@@ -94,8 +91,8 @@ public abstract class Rh implements Callable {
                 if (!c()) {
                     return;
                 }
-                AtomicBoolean atomicBoolean = C0128b2.e;
-                if (C0128b2.e.get()) {
+                AtomicBoolean atomicBoolean = C0129b2.e;
+                if (C0129b2.e.get()) {
                     return;
                 }
             } while (i < 3);

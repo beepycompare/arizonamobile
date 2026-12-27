@@ -9,86 +9,71 @@ import java.util.concurrent.Future;
 import java.util.concurrent.FutureTask;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
-/* loaded from: classes4.dex */
 final class PausableExecutorServiceImpl implements PausableExecutorService {
     private final ExecutorService delegateService;
     private final PausableExecutor pausableDelegate;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public PausableExecutorServiceImpl(boolean z, ExecutorService executorService) {
+    PausableExecutorServiceImpl(boolean z, ExecutorService executorService) {
         this.delegateService = executorService;
         this.pausableDelegate = new PausableExecutorImpl(z, executorService);
     }
 
-    @Override // java.util.concurrent.Executor
+    @Override
     public void execute(Runnable runnable) {
         this.pausableDelegate.execute(runnable);
     }
 
-    @Override // com.google.firebase.concurrent.PausableExecutor
+    @Override
     public void pause() {
         this.pausableDelegate.pause();
     }
 
-    @Override // com.google.firebase.concurrent.PausableExecutor
+    @Override
     public void resume() {
         this.pausableDelegate.resume();
     }
 
-    @Override // com.google.firebase.concurrent.PausableExecutor
+    @Override
     public boolean isPaused() {
         return this.pausableDelegate.isPaused();
     }
 
-    @Override // java.util.concurrent.ExecutorService
+    @Override
     public void shutdown() {
         throw new UnsupportedOperationException("Shutting down is not allowed.");
     }
 
-    @Override // java.util.concurrent.ExecutorService
+    @Override
     public List<Runnable> shutdownNow() {
         throw new UnsupportedOperationException("Shutting down is not allowed.");
     }
 
-    @Override // java.util.concurrent.ExecutorService
+    @Override
     public boolean isShutdown() {
         return this.delegateService.isShutdown();
     }
 
-    @Override // java.util.concurrent.ExecutorService
+    @Override
     public boolean isTerminated() {
         return this.delegateService.isTerminated();
     }
 
-    @Override // java.util.concurrent.ExecutorService
+    @Override
     public boolean awaitTermination(long j, TimeUnit timeUnit) throws InterruptedException {
         return this.delegateService.awaitTermination(j, timeUnit);
     }
 
-    @Override // java.util.concurrent.ExecutorService
+    @Override
     public <T> Future<T> submit(Callable<T> callable) {
         FutureTask futureTask = new FutureTask(callable);
         execute(futureTask);
         return futureTask;
     }
 
-    @Override // java.util.concurrent.ExecutorService
+    @Override
     public <T> Future<T> submit(final Runnable runnable, final T t) {
-        return submit(new Callable() { // from class: com.google.firebase.concurrent.PausableExecutorServiceImpl$$ExternalSyntheticLambda1
-            /*  JADX ERROR: JadxRuntimeException in pass: InlineMethods
-                jadx.core.utils.exceptions.JadxRuntimeException: Failed to process method for inline: com.google.firebase.concurrent.PausableExecutorServiceImpl.lambda$submit$0(java.lang.Runnable, java.lang.Object):java.lang.Object
-                	at jadx.core.dex.visitors.InlineMethods.processInvokeInsn(InlineMethods.java:76)
-                	at jadx.core.dex.visitors.InlineMethods.visit(InlineMethods.java:51)
-                Caused by: java.lang.NullPointerException: Cannot invoke "jadx.core.dex.instructions.args.InsnArg.isRegister()" because "arg" is null
-                	at jadx.core.dex.instructions.args.RegisterArg.sameRegAndSVar(RegisterArg.java:173)
-                	at jadx.core.dex.instructions.args.InsnArg.isSameVar(InsnArg.java:269)
-                	at jadx.core.dex.visitors.MarkMethodsForInline.isSyntheticAccessPattern(MarkMethodsForInline.java:118)
-                	at jadx.core.dex.visitors.MarkMethodsForInline.inlineMth(MarkMethodsForInline.java:86)
-                	at jadx.core.dex.visitors.MarkMethodsForInline.process(MarkMethodsForInline.java:53)
-                	at jadx.core.dex.visitors.InlineMethods.processInvokeInsn(InlineMethods.java:65)
-                	... 1 more
-                */
-            @Override // java.util.concurrent.Callable
+        return submit(new Callable() {
+            @Override
             public final java.lang.Object call() {
                 /*
                     r1 = this;
@@ -102,17 +87,7 @@ final class PausableExecutorServiceImpl implements PausableExecutorService {
         });
     }
 
-    /*  JADX ERROR: NullPointerException in pass: MarkMethodsForInline
-        java.lang.NullPointerException: Cannot invoke "jadx.core.dex.instructions.args.InsnArg.isRegister()" because "arg" is null
-        	at jadx.core.dex.instructions.args.RegisterArg.sameRegAndSVar(RegisterArg.java:173)
-        	at jadx.core.dex.instructions.args.InsnArg.isSameVar(InsnArg.java:269)
-        	at jadx.core.dex.visitors.MarkMethodsForInline.isSyntheticAccessPattern(MarkMethodsForInline.java:118)
-        	at jadx.core.dex.visitors.MarkMethodsForInline.inlineMth(MarkMethodsForInline.java:86)
-        	at jadx.core.dex.visitors.MarkMethodsForInline.process(MarkMethodsForInline.java:53)
-        	at jadx.core.dex.visitors.MarkMethodsForInline.visit(MarkMethodsForInline.java:37)
-        */
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ java.lang.Object lambda$submit$0(java.lang.Runnable r0, java.lang.Object r1) throws java.lang.Exception {
+    static java.lang.Object lambda$submit$0(java.lang.Runnable r0, java.lang.Object r1) throws java.lang.Exception {
         /*
             r0.run()
             return r1
@@ -120,38 +95,37 @@ final class PausableExecutorServiceImpl implements PausableExecutorService {
         throw new UnsupportedOperationException("Method not decompiled: com.google.firebase.concurrent.PausableExecutorServiceImpl.lambda$submit$0(java.lang.Runnable, java.lang.Object):java.lang.Object");
     }
 
-    @Override // java.util.concurrent.ExecutorService
+    @Override
     public Future<?> submit(final Runnable runnable) {
-        return submit(new Callable() { // from class: com.google.firebase.concurrent.PausableExecutorServiceImpl$$ExternalSyntheticLambda0
-            @Override // java.util.concurrent.Callable
+        return submit(new Callable() {
+            @Override
             public final Object call() {
                 return PausableExecutorServiceImpl.lambda$submit$1(runnable);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ Object lambda$submit$1(Runnable runnable) throws Exception {
+    static Object lambda$submit$1(Runnable runnable) throws Exception {
         runnable.run();
         return null;
     }
 
-    @Override // java.util.concurrent.ExecutorService
+    @Override
     public <T> List<Future<T>> invokeAll(Collection<? extends Callable<T>> collection) throws InterruptedException {
         return this.delegateService.invokeAll(collection);
     }
 
-    @Override // java.util.concurrent.ExecutorService
+    @Override
     public <T> List<Future<T>> invokeAll(Collection<? extends Callable<T>> collection, long j, TimeUnit timeUnit) throws InterruptedException {
         return this.delegateService.invokeAll(collection, j, timeUnit);
     }
 
-    @Override // java.util.concurrent.ExecutorService
+    @Override
     public <T> T invokeAny(Collection<? extends Callable<T>> collection) throws ExecutionException, InterruptedException {
         return (T) this.delegateService.invokeAny(collection);
     }
 
-    @Override // java.util.concurrent.ExecutorService
+    @Override
     public <T> T invokeAny(Collection<? extends Callable<T>> collection, long j, TimeUnit timeUnit) throws ExecutionException, InterruptedException, TimeoutException {
         return (T) this.delegateService.invokeAny(collection, j, timeUnit);
     }

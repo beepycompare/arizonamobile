@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:focusable="false" android:clickable="false" android:clipChildren="false" android:clipToPadding="false" android:layout_width="@dimen/_110sdp" android:layout_height="@dimen/_43sdp">
+    <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/hud_counter_team_score_bg" android:scaleType="fitXY" android:contentDescription="@null" android:importantForAccessibility="no"/>
+    <include android:id="@+id/red_team" android:layout_width="@dimen/_27sdp" android:layout_height="match_parent" android:layout_marginStart="@dimen/_10sdp" layout="@layout/hud_counter_team_score_side"/>
+    <include android:id="@+id/blue_team" android:layout_width="@dimen/_27sdp" android:layout_height="match_parent" android:layout_marginStart="@dimen/_73sdp" layout="@layout/hud_counter_team_score_side"/>
+    <FrameLayout android:clipChildren="false" android:layout_width="@dimen/_24sdp" android:layout_height="match_parent" android:layout_marginStart="@dimen/_43sdp">
+        <TextView android:textSize="@dimen/_4sdp" android:textColor="#939393" android:gravity="center" android:id="@+id/tv_round" android:layout_width="match_parent" android:layout_height="@dimen/_5sdp" android:layout_marginTop="@dimen/_13sdp" android:maxLines="1" android:includeFontPadding="false" android:textAllCaps="true" android:fontFamily="@font/heading_now_66_bold"/>
+        <TextView android:textSize="@dimen/_8sdp" android:textColor="@color/white" android:gravity="center" android:id="@+id/tv_time" android:layout_width="match_parent" android:layout_height="@dimen/_9sdp" android:layout_marginTop="@dimen/_19sdp" android:maxLines="1" android:includeFontPadding="false" android:shadowColor="#40000000" android:shadowDx="2" android:shadowDy="2" android:shadowRadius="0.01" android:fontFamily="@font/heading_now_66_bold"/>
+    </FrameLayout>
+</FrameLayout>

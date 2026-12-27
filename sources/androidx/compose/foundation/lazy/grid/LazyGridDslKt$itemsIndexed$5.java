@@ -8,21 +8,18 @@ import kotlin.Unit;
 import kotlin.jvm.functions.Function4;
 import kotlin.jvm.functions.Function5;
 import okhttp3.internal.ws.WebSocketProtocol;
-/* compiled from: LazyGridDsl.kt */
 @Metadata(k = 3, mv = {2, 1, 0}, xi = 176)
-/* loaded from: classes.dex */
 public final class LazyGridDslKt$itemsIndexed$5 implements Function4<LazyGridItemScope, Integer, Composer, Integer, Unit> {
-    final /* synthetic */ Function5<LazyGridItemScope, Integer, T, Composer, Integer, Unit> $itemContent;
-    final /* synthetic */ List<T> $items;
+    final Function5<LazyGridItemScope, Integer, T, Composer, Integer, Unit> $itemContent;
+    final List<T> $items;
 
-    /* JADX WARN: Multi-variable type inference failed */
     public LazyGridDslKt$itemsIndexed$5(Function5<? super LazyGridItemScope, ? super Integer, ? super T, ? super Composer, ? super Integer, Unit> function5, List<? extends T> list) {
         this.$itemContent = function5;
         this.$items = list;
     }
 
-    @Override // kotlin.jvm.functions.Function4
-    public /* bridge */ /* synthetic */ Unit invoke(LazyGridItemScope lazyGridItemScope, Integer num, Composer composer, Integer num2) {
+    @Override
+    public Unit invoke(LazyGridItemScope lazyGridItemScope, Integer num, Composer composer, Integer num2) {
         invoke(lazyGridItemScope, num.intValue(), composer, num2.intValue());
         return Unit.INSTANCE;
     }

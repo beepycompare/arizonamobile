@@ -7,7 +7,6 @@ import java.util.Map;
 import java.util.NavigableMap;
 import java.util.TreeMap;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* loaded from: classes4.dex */
 public final class LruArrayPool implements ArrayPool {
     private static final int DEFAULT_SIZE = 4194304;
     static final int MAX_OVER_SIZE_MULTIPLE = 8;
@@ -35,13 +34,13 @@ public final class LruArrayPool implements ArrayPool {
         this.maxSize = i;
     }
 
-    @Override // com.bumptech.glide.load.engine.bitmap_recycle.ArrayPool
+    @Override
     @Deprecated
     public <T> void put(T t, Class<T> cls) {
         put(t);
     }
 
-    @Override // com.bumptech.glide.load.engine.bitmap_recycle.ArrayPool
+    @Override
     public synchronized <T> void put(T t) {
         Class<?> cls = t.getClass();
         ArrayAdapterInterface<T> adapterFromType = getAdapterFromType(cls);
@@ -63,12 +62,12 @@ public final class LruArrayPool implements ArrayPool {
         }
     }
 
-    @Override // com.bumptech.glide.load.engine.bitmap_recycle.ArrayPool
+    @Override
     public synchronized <T> T getExact(int i, Class<T> cls) {
         return (T) getForKey(this.keyPool.get(i, cls), cls);
     }
 
-    @Override // com.bumptech.glide.load.engine.bitmap_recycle.ArrayPool
+    @Override
     public synchronized <T> T get(int i, Class<T> cls) {
         Key key;
         Integer ceilingKey = getSizesForAdapter(cls).ceilingKey(Integer.valueOf(i));
@@ -118,12 +117,12 @@ public final class LruArrayPool implements ArrayPool {
         return i == 0 || this.maxSize / i >= 2;
     }
 
-    @Override // com.bumptech.glide.load.engine.bitmap_recycle.ArrayPool
+    @Override
     public synchronized void clearMemory() {
         evictToSize(0);
     }
 
-    @Override // com.bumptech.glide.load.engine.bitmap_recycle.ArrayPool
+    @Override
     public synchronized void trimMemory(int i) {
         try {
             if (i >= 40) {
@@ -207,9 +206,7 @@ public final class LruArrayPool implements ArrayPool {
         return i;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class KeyPool extends BaseKeyPool<Key> {
+    private static final class KeyPool extends BaseKeyPool<Key> {
         KeyPool() {
         }
 
@@ -219,17 +216,13 @@ public final class LruArrayPool implements ArrayPool {
             return key;
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // com.bumptech.glide.load.engine.bitmap_recycle.BaseKeyPool
+        @Override
         public Key create() {
             return new Key(this);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class Key implements Poolable {
+    private static final class Key implements Poolable {
         private Class<?> arrayClass;
         private final KeyPool pool;
         int size;
@@ -257,7 +250,7 @@ public final class LruArrayPool implements ArrayPool {
             return "Key{size=" + this.size + "array=" + this.arrayClass + AbstractJsonLexerKt.END_OBJ;
         }
 
-        @Override // com.bumptech.glide.load.engine.bitmap_recycle.Poolable
+        @Override
         public void offer() {
             this.pool.offer(this);
         }

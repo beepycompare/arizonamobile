@@ -40,16 +40,12 @@ import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.ranges.RangesKt;
-/* compiled from: TextFieldSelectionManager.kt */
 @Metadata(d1 = {"\u0000H\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\u001a%\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u0007H\u0001¢\u0006\u0002\u0010\b\u001a\u0014\u0010\t\u001a\u00020\u0003*\u00020\u00072\u0006\u0010\u0002\u001a\u00020\u0003H\u0000\u001a\u001f\u0010\n\u001a\u00020\u000b2\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\f\u001a\u00020\rH\u0000¢\u0006\u0004\b\u000e\u0010\u000f\u001a3\u0010\u0010\u001a\u0013\u0012\u0004\u0012\u00020\u0012\u0012\u0004\u0012\u00020\u00010\u0011¢\u0006\u0002\b\u0013*\u00020\u00072\u0006\u0010\u0014\u001a\u00020\u00152\f\u0010\u0016\u001a\b\u0012\u0004\u0012\u00020\u00180\u0017H\u0000¨\u0006\u0019"}, d2 = {"TextFieldSelectionHandle", "", "isStartHandle", "", "direction", "Landroidx/compose/ui/text/style/ResolvedTextDirection;", "manager", "Landroidx/compose/foundation/text/selection/TextFieldSelectionManager;", "(ZLandroidx/compose/ui/text/style/ResolvedTextDirection;Landroidx/compose/foundation/text/selection/TextFieldSelectionManager;Landroidx/compose/runtime/Composer;I)V", "isSelectionHandleInVisibleBoundDefault", "calculateSelectionMagnifierCenterAndroid", "Landroidx/compose/ui/geometry/Offset;", "magnifierSize", "Landroidx/compose/ui/unit/IntSize;", "calculateSelectionMagnifierCenterAndroid-O0kMr_c", "(Landroidx/compose/foundation/text/selection/TextFieldSelectionManager;J)J", "contextMenuBuilder", "Lkotlin/Function1;", "Landroidx/compose/foundation/contextmenu/ContextMenuScope;", "Lkotlin/ExtensionFunctionType;", "contextMenuState", "Landroidx/compose/foundation/contextmenu/ContextMenuState;", "itemsAvailability", "Landroidx/compose/runtime/State;", "Landroidx/compose/foundation/text/MenuItemsAvailability;", "foundation"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class TextFieldSelectionManagerKt {
 
-    /* compiled from: TextFieldSelectionManager.kt */
     @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
 
         static {
             int[] iArr = new int[Handle.values().length];
@@ -69,8 +65,7 @@ public final class TextFieldSelectionManagerKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit TextFieldSelectionHandle$lambda$3(boolean z, ResolvedTextDirection resolvedTextDirection, TextFieldSelectionManager textFieldSelectionManager, int i, Composer composer, int i2) {
+    static final Unit TextFieldSelectionHandle$lambda$3(boolean z, ResolvedTextDirection resolvedTextDirection, TextFieldSelectionManager textFieldSelectionManager, int i, Composer composer, int i2) {
         TextFieldSelectionHandle(z, resolvedTextDirection, textFieldSelectionManager, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
@@ -110,9 +105,8 @@ public final class TextFieldSelectionManagerKt {
             boolean changedInstance = startRestartGroup.changedInstance(textFieldSelectionManager) | (i3 == 4);
             OffsetProvider rememberedValue2 = startRestartGroup.rememberedValue();
             if (changedInstance || rememberedValue2 == Composer.Companion.getEmpty()) {
-                rememberedValue2 = new OffsetProvider() { // from class: androidx.compose.foundation.text.selection.TextFieldSelectionManagerKt$TextFieldSelectionHandle$1$1
-                    @Override // androidx.compose.foundation.text.selection.OffsetProvider
-                    /* renamed from: provide-F1C5BW0 */
+                rememberedValue2 = new OffsetProvider() {
+                    @Override
                     public final long mo1489provideF1C5BW0() {
                         return TextFieldSelectionManager.this.m2107getHandlePositiontuRUvjQ$foundation(z);
                     }
@@ -128,8 +122,8 @@ public final class TextFieldSelectionManagerKt {
             boolean changedInstance2 = startRestartGroup.changedInstance(textDragObserver);
             PointerInputEventHandler rememberedValue3 = startRestartGroup.rememberedValue();
             if (changedInstance2 || rememberedValue3 == Composer.Companion.getEmpty()) {
-                rememberedValue3 = new PointerInputEventHandler() { // from class: androidx.compose.foundation.text.selection.TextFieldSelectionManagerKt$TextFieldSelectionHandle$2$1
-                    @Override // androidx.compose.ui.input.pointer.PointerInputEventHandler
+                rememberedValue3 = new PointerInputEventHandler() {
+                    @Override
                     public final Object invoke(PointerInputScope pointerInputScope, Continuation<? super Unit> continuation) {
                         Object detectDownAndDragGesturesWithObserver = LongPressTextDragObserverKt.detectDownAndDragGesturesWithObserver(pointerInputScope, TextDragObserver.this, continuation);
                         return detectDownAndDragGesturesWithObserver == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? detectDownAndDragGesturesWithObserver : Unit.INSTANCE;
@@ -145,8 +139,8 @@ public final class TextFieldSelectionManagerKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.foundation.text.selection.TextFieldSelectionManagerKt$$ExternalSyntheticLambda1
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return TextFieldSelectionManagerKt.TextFieldSelectionHandle$lambda$3(z, resolvedTextDirection, textFieldSelectionManager, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -164,7 +158,6 @@ public final class TextFieldSelectionManagerKt {
         return SelectionManagerKt.m2080containsInclusiveUv8p0NA(visibleBounds, textFieldSelectionManager.m2107getHandlePositiontuRUvjQ$foundation(z));
     }
 
-    /* renamed from: calculateSelectionMagnifierCenterAndroid-O0kMr_c  reason: not valid java name */
     public static final long m2116calculateSelectionMagnifierCenterAndroidO0kMr_c(TextFieldSelectionManager textFieldSelectionManager, long j) {
         int m7608getStartimpl;
         TextLayoutResultProxy layoutResult;
@@ -214,43 +207,42 @@ public final class TextFieldSelectionManagerKt {
     }
 
     public static final Function1<ContextMenuScope, Unit> contextMenuBuilder(final TextFieldSelectionManager textFieldSelectionManager, final ContextMenuState contextMenuState, final State<MenuItemsAvailability> state) {
-        return new Function1() { // from class: androidx.compose.foundation.text.selection.TextFieldSelectionManagerKt$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        return new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return TextFieldSelectionManagerKt.contextMenuBuilder$lambda$0(State.this, textFieldSelectionManager, contextMenuState, (ContextMenuScope) obj);
             }
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit contextMenuBuilder$lambda$0(State state, final TextFieldSelectionManager textFieldSelectionManager, ContextMenuState contextMenuState, ContextMenuScope contextMenuScope) {
+    static final Unit contextMenuBuilder$lambda$0(State state, final TextFieldSelectionManager textFieldSelectionManager, ContextMenuState contextMenuState, ContextMenuScope contextMenuScope) {
         int m1627unboximpl = ((MenuItemsAvailability) state.getValue()).m1627unboximpl();
-        contextMenuBuilder$lambda$0$textFieldItem(contextMenuScope, contextMenuState, TextContextMenuItems.Cut, MenuItemsAvailability.m1622getCanCutimpl(m1627unboximpl), new Function0() { // from class: androidx.compose.foundation.text.selection.TextFieldSelectionManagerKt$$ExternalSyntheticLambda2
-            @Override // kotlin.jvm.functions.Function0
+        contextMenuBuilder$lambda$0$textFieldItem(contextMenuScope, contextMenuState, TextContextMenuItems.Cut, MenuItemsAvailability.m1622getCanCutimpl(m1627unboximpl), new Function0() {
+            @Override
             public final Object invoke() {
                 Unit contextMenuBuilder$lambda$0$0;
                 contextMenuBuilder$lambda$0$0 = TextFieldSelectionManagerKt.contextMenuBuilder$lambda$0$0(TextFieldSelectionManager.this);
                 return contextMenuBuilder$lambda$0$0;
             }
         });
-        contextMenuBuilder$lambda$0$textFieldItem(contextMenuScope, contextMenuState, TextContextMenuItems.Copy, MenuItemsAvailability.m1621getCanCopyimpl(m1627unboximpl), new Function0() { // from class: androidx.compose.foundation.text.selection.TextFieldSelectionManagerKt$$ExternalSyntheticLambda3
-            @Override // kotlin.jvm.functions.Function0
+        contextMenuBuilder$lambda$0$textFieldItem(contextMenuScope, contextMenuState, TextContextMenuItems.Copy, MenuItemsAvailability.m1621getCanCopyimpl(m1627unboximpl), new Function0() {
+            @Override
             public final Object invoke() {
                 Unit contextMenuBuilder$lambda$0$1;
                 contextMenuBuilder$lambda$0$1 = TextFieldSelectionManagerKt.contextMenuBuilder$lambda$0$1(TextFieldSelectionManager.this);
                 return contextMenuBuilder$lambda$0$1;
             }
         });
-        contextMenuBuilder$lambda$0$textFieldItem(contextMenuScope, contextMenuState, TextContextMenuItems.Paste, MenuItemsAvailability.m1623getCanPasteimpl(m1627unboximpl), new Function0() { // from class: androidx.compose.foundation.text.selection.TextFieldSelectionManagerKt$$ExternalSyntheticLambda4
-            @Override // kotlin.jvm.functions.Function0
+        contextMenuBuilder$lambda$0$textFieldItem(contextMenuScope, contextMenuState, TextContextMenuItems.Paste, MenuItemsAvailability.m1623getCanPasteimpl(m1627unboximpl), new Function0() {
+            @Override
             public final Object invoke() {
                 Unit contextMenuBuilder$lambda$0$2;
                 contextMenuBuilder$lambda$0$2 = TextFieldSelectionManagerKt.contextMenuBuilder$lambda$0$2(TextFieldSelectionManager.this);
                 return contextMenuBuilder$lambda$0$2;
             }
         });
-        contextMenuBuilder$lambda$0$textFieldItem(contextMenuScope, contextMenuState, TextContextMenuItems.SelectAll, MenuItemsAvailability.m1624getCanSelectAllimpl(m1627unboximpl), new Function0() { // from class: androidx.compose.foundation.text.selection.TextFieldSelectionManagerKt$$ExternalSyntheticLambda5
-            @Override // kotlin.jvm.functions.Function0
+        contextMenuBuilder$lambda$0$textFieldItem(contextMenuScope, contextMenuState, TextContextMenuItems.SelectAll, MenuItemsAvailability.m1624getCanSelectAllimpl(m1627unboximpl), new Function0() {
+            @Override
             public final Object invoke() {
                 Unit contextMenuBuilder$lambda$0$3;
                 contextMenuBuilder$lambda$0$3 = TextFieldSelectionManagerKt.contextMenuBuilder$lambda$0$3(TextFieldSelectionManager.this);
@@ -258,8 +250,8 @@ public final class TextFieldSelectionManagerKt {
             }
         });
         if (PlatformUtils_androidKt.isAutofillAvailable()) {
-            contextMenuBuilder$lambda$0$textFieldItem(contextMenuScope, contextMenuState, TextContextMenuItems.Autofill, MenuItemsAvailability.m1620getCanAutofillimpl(m1627unboximpl), new Function0() { // from class: androidx.compose.foundation.text.selection.TextFieldSelectionManagerKt$$ExternalSyntheticLambda6
-                @Override // kotlin.jvm.functions.Function0
+            contextMenuBuilder$lambda$0$textFieldItem(contextMenuScope, contextMenuState, TextContextMenuItems.Autofill, MenuItemsAvailability.m1620getCanAutofillimpl(m1627unboximpl), new Function0() {
+                @Override
                 public final Object invoke() {
                     Unit contextMenuBuilder$lambda$0$4;
                     contextMenuBuilder$lambda$0$4 = TextFieldSelectionManagerKt.contextMenuBuilder$lambda$0$4(TextFieldSelectionManager.this);
@@ -270,31 +262,26 @@ public final class TextFieldSelectionManagerKt {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit contextMenuBuilder$lambda$0$0(TextFieldSelectionManager textFieldSelectionManager) {
         textFieldSelectionManager.cut$foundation();
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit contextMenuBuilder$lambda$0$1(TextFieldSelectionManager textFieldSelectionManager) {
         textFieldSelectionManager.copy$foundation(false);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit contextMenuBuilder$lambda$0$2(TextFieldSelectionManager textFieldSelectionManager) {
         textFieldSelectionManager.paste$foundation();
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit contextMenuBuilder$lambda$0$3(TextFieldSelectionManager textFieldSelectionManager) {
         textFieldSelectionManager.selectAll$foundation();
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit contextMenuBuilder$lambda$0$4(TextFieldSelectionManager textFieldSelectionManager) {
         textFieldSelectionManager.autofill$foundation();
         return Unit.INSTANCE;

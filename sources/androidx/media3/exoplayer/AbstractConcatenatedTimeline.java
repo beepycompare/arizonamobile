@@ -4,7 +4,6 @@ import android.util.Pair;
 import androidx.media3.common.Timeline;
 import androidx.media3.exoplayer.source.ShuffleOrder;
 import com.google.common.base.Preconditions;
-/* loaded from: classes3.dex */
 public abstract class AbstractConcatenatedTimeline extends Timeline {
     private final int childCount;
     private final boolean isAtomic;
@@ -42,7 +41,7 @@ public abstract class AbstractConcatenatedTimeline extends Timeline {
         this.childCount = shuffleOrder.getLength();
     }
 
-    @Override // androidx.media3.common.Timeline
+    @Override
     public int getNextWindowIndex(int i, int i2, boolean z) {
         if (this.isAtomic) {
             if (i2 == 1) {
@@ -69,7 +68,7 @@ public abstract class AbstractConcatenatedTimeline extends Timeline {
         return -1;
     }
 
-    @Override // androidx.media3.common.Timeline
+    @Override
     public int getPreviousWindowIndex(int i, int i2, boolean z) {
         if (this.isAtomic) {
             if (i2 == 1) {
@@ -96,7 +95,7 @@ public abstract class AbstractConcatenatedTimeline extends Timeline {
         return -1;
     }
 
-    @Override // androidx.media3.common.Timeline
+    @Override
     public int getLastWindowIndex(boolean z) {
         int i = this.childCount;
         if (i == 0) {
@@ -115,7 +114,7 @@ public abstract class AbstractConcatenatedTimeline extends Timeline {
         return getFirstWindowIndexByChildIndex(lastIndex) + getTimelineByChildIndex(lastIndex).getLastWindowIndex(z);
     }
 
-    @Override // androidx.media3.common.Timeline
+    @Override
     public int getFirstWindowIndex(boolean z) {
         if (this.childCount == 0) {
             return -1;
@@ -133,7 +132,7 @@ public abstract class AbstractConcatenatedTimeline extends Timeline {
         return getFirstWindowIndexByChildIndex(firstIndex) + getTimelineByChildIndex(firstIndex).getFirstWindowIndex(z);
     }
 
-    @Override // androidx.media3.common.Timeline
+    @Override
     public final Timeline.Window getWindow(int i, Timeline.Window window, long j) {
         int childIndexByWindowIndex = getChildIndexByWindowIndex(i);
         int firstWindowIndexByChildIndex = getFirstWindowIndexByChildIndex(childIndexByWindowIndex);
@@ -149,7 +148,7 @@ public abstract class AbstractConcatenatedTimeline extends Timeline {
         return window;
     }
 
-    @Override // androidx.media3.common.Timeline
+    @Override
     public final Timeline.Period getPeriodByUid(Object obj, Timeline.Period period) {
         Object childTimelineUidFromConcatenatedUid = getChildTimelineUidFromConcatenatedUid(obj);
         Object childPeriodUidFromConcatenatedUid = getChildPeriodUidFromConcatenatedUid(obj);
@@ -161,7 +160,7 @@ public abstract class AbstractConcatenatedTimeline extends Timeline {
         return period;
     }
 
-    @Override // androidx.media3.common.Timeline
+    @Override
     public final Timeline.Period getPeriod(int i, Timeline.Period period, boolean z) {
         int childIndexByPeriodIndex = getChildIndexByPeriodIndex(i);
         int firstWindowIndexByChildIndex = getFirstWindowIndexByChildIndex(childIndexByPeriodIndex);
@@ -173,7 +172,7 @@ public abstract class AbstractConcatenatedTimeline extends Timeline {
         return period;
     }
 
-    @Override // androidx.media3.common.Timeline
+    @Override
     public final int getIndexOfPeriod(Object obj) {
         int indexOfPeriod;
         if (obj instanceof Pair) {
@@ -188,7 +187,7 @@ public abstract class AbstractConcatenatedTimeline extends Timeline {
         return -1;
     }
 
-    @Override // androidx.media3.common.Timeline
+    @Override
     public final Object getUidOfPeriod(int i) {
         int childIndexByPeriodIndex = getChildIndexByPeriodIndex(i);
         return getConcatenatedUid(getChildUidByChildIndex(childIndexByPeriodIndex), getTimelineByChildIndex(childIndexByPeriodIndex).getUidOfPeriod(i - getFirstPeriodIndexByChildIndex(childIndexByPeriodIndex)));

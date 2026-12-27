@@ -6,7 +6,6 @@ import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.RecyclerView.ViewHolder;
 import java.util.List;
-/* loaded from: classes3.dex */
 public abstract class ListAdapter<T, VH extends RecyclerView.ViewHolder> extends RecyclerView.Adapter<VH> {
     final AsyncListDiffer<T> mDiffer;
     private final AsyncListDiffer.ListListener<T> mListener;
@@ -14,10 +13,9 @@ public abstract class ListAdapter<T, VH extends RecyclerView.ViewHolder> extends
     public void onCurrentListChanged(List<T> list, List<T> list2) {
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public ListAdapter(DiffUtil.ItemCallback<T> itemCallback) {
-        AsyncListDiffer.ListListener<T> listListener = new AsyncListDiffer.ListListener<T>() { // from class: androidx.recyclerview.widget.ListAdapter.1
-            @Override // androidx.recyclerview.widget.AsyncListDiffer.ListListener
+    protected ListAdapter(DiffUtil.ItemCallback<T> itemCallback) {
+        AsyncListDiffer.ListListener<T> listListener = new AsyncListDiffer.ListListener<T>() {
+            @Override
             public void onCurrentListChanged(List<T> list, List<T> list2) {
                 ListAdapter.this.onCurrentListChanged(list, list2);
             }
@@ -29,8 +27,8 @@ public abstract class ListAdapter<T, VH extends RecyclerView.ViewHolder> extends
     }
 
     protected ListAdapter(AsyncDifferConfig<T> asyncDifferConfig) {
-        AsyncListDiffer.ListListener<T> listListener = new AsyncListDiffer.ListListener<T>() { // from class: androidx.recyclerview.widget.ListAdapter.1
-            @Override // androidx.recyclerview.widget.AsyncListDiffer.ListListener
+        AsyncListDiffer.ListListener<T> listListener = new AsyncListDiffer.ListListener<T>() {
+            @Override
             public void onCurrentListChanged(List<T> list, List<T> list2) {
                 ListAdapter.this.onCurrentListChanged(list, list2);
             }
@@ -49,12 +47,11 @@ public abstract class ListAdapter<T, VH extends RecyclerView.ViewHolder> extends
         this.mDiffer.submitList(list, runnable);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public T getItem(int i) {
+    protected T getItem(int i) {
         return this.mDiffer.getCurrentList().get(i);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public int getItemCount() {
         return this.mDiffer.getCurrentList().size();
     }

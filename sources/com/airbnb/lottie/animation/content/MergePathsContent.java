@@ -5,7 +5,6 @@ import com.airbnb.lottie.model.content.MergePaths;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.ListIterator;
-/* loaded from: classes3.dex */
 public class MergePathsContent implements PathContent, GreedyContent {
     private final MergePaths mergePaths;
     private final String name;
@@ -19,7 +18,7 @@ public class MergePathsContent implements PathContent, GreedyContent {
         this.mergePaths = mergePaths;
     }
 
-    @Override // com.airbnb.lottie.animation.content.GreedyContent
+    @Override
     public void absorbContent(ListIterator<Content> listIterator) {
         while (listIterator.hasPrevious() && listIterator.previous() != this) {
         }
@@ -32,14 +31,14 @@ public class MergePathsContent implements PathContent, GreedyContent {
         }
     }
 
-    @Override // com.airbnb.lottie.animation.content.Content
+    @Override
     public void setContents(List<Content> list, List<Content> list2) {
         for (int i = 0; i < this.pathContents.size(); i++) {
             this.pathContents.get(i).setContents(list, list2);
         }
     }
 
-    @Override // com.airbnb.lottie.animation.content.PathContent
+    @Override
     public Path getPath() {
         this.path.reset();
         if (this.mergePaths.isHidden()) {
@@ -60,10 +59,8 @@ public class MergePathsContent implements PathContent, GreedyContent {
         return this.path;
     }
 
-    /* renamed from: com.airbnb.lottie.animation.content.MergePathsContent$1  reason: invalid class name */
-    /* loaded from: classes3.dex */
-    static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$airbnb$lottie$model$content$MergePaths$MergePathsMode;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$airbnb$lottie$model$content$MergePaths$MergePathsMode;
 
         static {
             int[] iArr = new int[MergePaths.MergePathsMode.values().length];
@@ -91,7 +88,7 @@ public class MergePathsContent implements PathContent, GreedyContent {
         }
     }
 
-    @Override // com.airbnb.lottie.animation.content.Content
+    @Override
     public String getName() {
         return this.name;
     }

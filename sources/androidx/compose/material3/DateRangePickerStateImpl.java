@@ -16,17 +16,14 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.ranges.IntRange;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: DateRangePicker.kt */
 @Metadata(d1 = {"\u0000H\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\r\n\u0002\u0010\u0002\n\u0002\b\b\b\u0003\u0018\u0000 )2\u00020\u00012\u00020\u0002:\u0001)BI\u0012\b\u0010\u0003\u001a\u0004\u0018\u00010\u0004\u0012\b\u0010\u0005\u001a\u0004\u0018\u00010\u0004\u0012\b\u0010\u0006\u001a\u0004\u0018\u00010\u0004\u0012\u0006\u0010\u0007\u001a\u00020\b\u0012\u0006\u0010\t\u001a\u00020\n\u0012\u0006\u0010\u000b\u001a\u00020\f\u0012\n\u0010\r\u001a\u00060\u000ej\u0002`\u000f¢\u0006\u0004\b\u0010\u0010\u0011J!\u0010!\u001a\u00020\"2\b\u0010#\u001a\u0004\u0018\u00010\u00042\b\u0010$\u001a\u0004\u0018\u00010\u0004H\u0016¢\u0006\u0002\u0010%J\u0019\u0010&\u001a\u0004\u0018\u00010\u00142\b\u0010'\u001a\u0004\u0018\u00010\u0004H\u0002¢\u0006\u0002\u0010(R\u0016\u0010\u0012\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00140\u0013X\u0082\u000e¢\u0006\u0002\n\u0000R\u0016\u0010\u0015\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00140\u0013X\u0082\u000e¢\u0006\u0002\n\u0000R\u0016\u0010\u0016\u001a\u0004\u0018\u00010\u00048VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u0017\u0010\u0018R\u0016\u0010\u0019\u001a\u0004\u0018\u00010\u00048VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u001a\u0010\u0018R\u0014\u0010\u001b\u001a\b\u0012\u0004\u0012\u00020\n0\u0013X\u0082\u000e¢\u0006\u0002\n\u0000R$\u0010\u001c\u001a\u00020\n2\u0006\u0010\u001c\u001a\u00020\n8V@VX\u0096\u000e¢\u0006\f\u001a\u0004\b\u001d\u0010\u001e\"\u0004\b\u001f\u0010 ¨\u0006*"}, d2 = {"Landroidx/compose/material3/DateRangePickerStateImpl;", "Landroidx/compose/material3/BaseDatePickerStateImpl;", "Landroidx/compose/material3/DateRangePickerState;", "initialSelectedStartDateMillis", "", "initialSelectedEndDateMillis", "initialDisplayedMonthMillis", "yearRange", "Lkotlin/ranges/IntRange;", "initialDisplayMode", "Landroidx/compose/material3/DisplayMode;", "selectableDates", "Landroidx/compose/material3/SelectableDates;", "locale", "Ljava/util/Locale;", "Landroidx/compose/material3/CalendarLocale;", "<init>", "(Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/Long;Lkotlin/ranges/IntRange;ILandroidx/compose/material3/SelectableDates;Ljava/util/Locale;Lkotlin/jvm/internal/DefaultConstructorMarker;)V", "_selectedStartDate", "Landroidx/compose/runtime/MutableState;", "Landroidx/compose/material3/internal/CalendarDate;", "_selectedEndDate", "selectedStartDateMillis", "getSelectedStartDateMillis", "()Ljava/lang/Long;", "selectedEndDateMillis", "getSelectedEndDateMillis", "_displayMode", "displayMode", "getDisplayMode-jFl-4v0", "()I", "setDisplayMode-vCnGnXg", "(I)V", "setSelection", "", "startDateMillis", "endDateMillis", "(Ljava/lang/Long;Ljava/lang/Long;)V", "getDate", "dateMillis", "(Ljava/lang/Long;)Landroidx/compose/material3/internal/CalendarDate;", "Companion", "material3"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class DateRangePickerStateImpl extends BaseDatePickerStateImpl implements DateRangePickerState {
+final class DateRangePickerStateImpl extends BaseDatePickerStateImpl implements DateRangePickerState {
     public static final Companion Companion = new Companion(null);
     private MutableState<DisplayMode> _displayMode;
     private MutableState<CalendarDate> _selectedEndDate;
     private MutableState<CalendarDate> _selectedStartDate;
 
-    public /* synthetic */ DateRangePickerStateImpl(Long l, Long l2, Long l3, IntRange intRange, int i, SelectableDates selectableDates, Locale locale, DefaultConstructorMarker defaultConstructorMarker) {
+    public DateRangePickerStateImpl(Long l, Long l2, Long l3, IntRange intRange, int i, SelectableDates selectableDates, Locale locale, DefaultConstructorMarker defaultConstructorMarker) {
         this(l, l2, l3, intRange, i, selectableDates, locale);
     }
 
@@ -44,7 +41,7 @@ public final class DateRangePickerStateImpl extends BaseDatePickerStateImpl impl
         this._displayMode = mutableStateOf$default3;
     }
 
-    @Override // androidx.compose.material3.DateRangePickerState
+    @Override
     public Long getSelectedStartDateMillis() {
         CalendarDate value = this._selectedStartDate.getValue();
         if (value != null) {
@@ -53,7 +50,7 @@ public final class DateRangePickerStateImpl extends BaseDatePickerStateImpl impl
         return null;
     }
 
-    @Override // androidx.compose.material3.DateRangePickerState
+    @Override
     public Long getSelectedEndDateMillis() {
         CalendarDate value = this._selectedEndDate.getValue();
         if (value != null) {
@@ -62,14 +59,12 @@ public final class DateRangePickerStateImpl extends BaseDatePickerStateImpl impl
         return null;
     }
 
-    @Override // androidx.compose.material3.DateRangePickerState
-    /* renamed from: getDisplayMode-jFl-4v0 */
+    @Override
     public int mo2459getDisplayModejFl4v0() {
         return this._displayMode.getValue().m2479unboximpl();
     }
 
-    @Override // androidx.compose.material3.DateRangePickerState
-    /* renamed from: setDisplayMode-vCnGnXg */
+    @Override
     public void mo2460setDisplayModevCnGnXg(int i) {
         Long selectedStartDateMillis = getSelectedStartDateMillis();
         if (selectedStartDateMillis != null) {
@@ -78,7 +73,7 @@ public final class DateRangePickerStateImpl extends BaseDatePickerStateImpl impl
         this._displayMode.setValue(DisplayMode.m2473boximpl(i));
     }
 
-    @Override // androidx.compose.material3.DateRangePickerState
+    @Override
     public void setSelection(Long l, Long l2) {
         CalendarDate date = getDate(l);
         CalendarDate date2 = getDate(l2);
@@ -101,11 +96,9 @@ public final class DateRangePickerStateImpl extends BaseDatePickerStateImpl impl
         return null;
     }
 
-    /* compiled from: DateRangePicker.kt */
     @Metadata(d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J+\u0010\u0004\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u00010\u00052\u0006\u0010\u0007\u001a\u00020\b2\n\u0010\t\u001a\u00060\nj\u0002`\u000b¢\u0006\u0002\u0010\f¨\u0006\r"}, d2 = {"Landroidx/compose/material3/DateRangePickerStateImpl$Companion;", "", "<init>", "()V", "Saver", "Landroidx/compose/runtime/saveable/Saver;", "Landroidx/compose/material3/DateRangePickerStateImpl;", "selectableDates", "Landroidx/compose/material3/SelectableDates;", "locale", "Ljava/util/Locale;", "Landroidx/compose/material3/CalendarLocale;", "(Landroidx/compose/material3/SelectableDates;Ljava/util/Locale;)Landroidx/compose/runtime/saveable/Saver;", "material3"}, k = 1, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
@@ -113,24 +106,23 @@ public final class DateRangePickerStateImpl extends BaseDatePickerStateImpl impl
         }
 
         public final Saver<DateRangePickerStateImpl, Object> Saver(final SelectableDates selectableDates, final Locale locale) {
-            return ListSaverKt.listSaver(new Function2() { // from class: androidx.compose.material3.DateRangePickerStateImpl$Companion$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function2
+            return ListSaverKt.listSaver(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     List listOf;
                     SaverScope saverScope = (SaverScope) obj;
                     listOf = CollectionsKt.listOf(r2.getSelectedStartDateMillis(), r2.getSelectedEndDateMillis(), Long.valueOf(r2.getDisplayedMonthMillis()), Integer.valueOf(r2.getYearRange().getFirst()), Integer.valueOf(r2.getYearRange().getLast()), Integer.valueOf(((DateRangePickerStateImpl) obj2).mo2459getDisplayModejFl4v0()));
                     return listOf;
                 }
-            }, new Function1() { // from class: androidx.compose.material3.DateRangePickerStateImpl$Companion$$ExternalSyntheticLambda1
-                @Override // kotlin.jvm.functions.Function1
+            }, new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return DateRangePickerStateImpl.Companion.Saver$lambda$1(SelectableDates.this, locale, (List) obj);
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static final DateRangePickerStateImpl Saver$lambda$1(SelectableDates selectableDates, Locale locale, List list) {
+        static final DateRangePickerStateImpl Saver$lambda$1(SelectableDates selectableDates, Locale locale, List list) {
             Object obj = list.get(3);
             Intrinsics.checkNotNull(obj, "null cannot be cast to non-null type kotlin.Int");
             int intValue = ((Integer) obj).intValue();

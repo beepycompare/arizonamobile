@@ -9,7 +9,6 @@ import java.util.Arrays;
 import java.util.concurrent.atomic.AtomicReference;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class AsyncProcessor<T> extends FlowableProcessor<T> {
     static final AsyncSubscription[] EMPTY = new AsyncSubscription[0];
     static final AsyncSubscription[] TERMINATED = new AsyncSubscription[0];
@@ -25,7 +24,7 @@ public final class AsyncProcessor<T> extends FlowableProcessor<T> {
     AsyncProcessor() {
     }
 
-    @Override // org.reactivestreams.Subscriber
+    @Override
     public void onSubscribe(Subscription subscription) {
         if (this.subscribers.get() == TERMINATED) {
             subscription.cancel();
@@ -34,7 +33,7 @@ public final class AsyncProcessor<T> extends FlowableProcessor<T> {
         }
     }
 
-    @Override // org.reactivestreams.Subscriber
+    @Override
     public void onNext(T t) {
         ObjectHelper.requireNonNull(t, "onNext called with null. Null values are generally not allowed in 2.x operators and sources.");
         if (this.subscribers.get() == TERMINATED) {
@@ -43,7 +42,7 @@ public final class AsyncProcessor<T> extends FlowableProcessor<T> {
         this.value = t;
     }
 
-    @Override // org.reactivestreams.Subscriber
+    @Override
     public void onError(Throwable th) {
         ObjectHelper.requireNonNull(th, "onError called with null. Null values are generally not allowed in 2.x operators and sources.");
         AsyncSubscription<T>[] asyncSubscriptionArr = this.subscribers.get();
@@ -60,7 +59,7 @@ public final class AsyncProcessor<T> extends FlowableProcessor<T> {
         }
     }
 
-    @Override // org.reactivestreams.Subscriber
+    @Override
     public void onComplete() {
         AsyncSubscription<T>[] asyncSubscriptionArr = this.subscribers.get();
         AsyncSubscription<T>[] asyncSubscriptionArr2 = TERMINATED;
@@ -85,22 +84,22 @@ public final class AsyncProcessor<T> extends FlowableProcessor<T> {
         }
     }
 
-    @Override // io.reactivex.processors.FlowableProcessor
+    @Override
     public boolean hasSubscribers() {
         return this.subscribers.get().length != 0;
     }
 
-    @Override // io.reactivex.processors.FlowableProcessor
+    @Override
     public boolean hasThrowable() {
         return this.subscribers.get() == TERMINATED && this.error != null;
     }
 
-    @Override // io.reactivex.processors.FlowableProcessor
+    @Override
     public boolean hasComplete() {
         return this.subscribers.get() == TERMINATED && this.error == null;
     }
 
-    @Override // io.reactivex.processors.FlowableProcessor
+    @Override
     public Throwable getThrowable() {
         if (this.subscribers.get() == TERMINATED) {
             return this.error;
@@ -108,7 +107,7 @@ public final class AsyncProcessor<T> extends FlowableProcessor<T> {
         return null;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super T> subscriber) {
         AsyncSubscription<T> asyncSubscription = new AsyncSubscription<>(subscriber, this);
         subscriber.onSubscribe(asyncSubscription);
@@ -218,9 +217,7 @@ public final class AsyncProcessor<T> extends FlowableProcessor<T> {
         return tArr;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class AsyncSubscription<T> extends DeferredScalarSubscription<T> {
+    static final class AsyncSubscription<T> extends DeferredScalarSubscription<T> {
         private static final long serialVersionUID = 5629876084736248016L;
         final AsyncProcessor<T> parent;
 
@@ -229,7 +226,7 @@ public final class AsyncProcessor<T> extends FlowableProcessor<T> {
             this.parent = asyncProcessor;
         }
 
-        @Override // io.reactivex.internal.subscriptions.DeferredScalarSubscription, org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             if (super.tryCancel()) {
                 this.parent.remove(this);

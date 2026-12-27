@@ -19,12 +19,10 @@ import kotlin.reflect.KType;
 import kotlinx.serialization.SerializationStrategy;
 import kotlinx.serialization.SerializersKt;
 import kotlinx.serialization.modules.SerializersModule;
-/* compiled from: SavedStateEncoder.kt */
 @Metadata(d1 = {"\u0000$\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\u001a0\u0010\u0000\u001a\u00060\u0001j\u0002`\u0002\"\n\b\u0000\u0010\u0003\u0018\u0001*\u00020\u00042\u0006\u0010\u0005\u001a\u0002H\u00032\b\b\u0002\u0010\u0006\u001a\u00020\u0007H\u0087\b¢\u0006\u0002\u0010\b\u001a.\u0010\u0000\u001a\u00060\u0001j\u0002`\u0002\"\u0006\b\u0000\u0010\u0003\u0018\u00012\u0006\u0010\u0005\u001a\u0002H\u00032\b\b\u0002\u0010\u0006\u001a\u00020\u0007H\u0087\b¢\u0006\u0004\b\t\u0010\b\u001a;\u0010\u0000\u001a\u00060\u0001j\u0002`\u0002\"\b\b\u0000\u0010\u0003*\u00020\u00042\f\u0010\n\u001a\b\u0012\u0004\u0012\u0002H\u00030\u000b2\u0006\u0010\u0005\u001a\u0002H\u00032\b\b\u0002\u0010\u0006\u001a\u00020\u0007H\u0007¢\u0006\u0002\u0010\f\u001a9\u0010\u0000\u001a\u00060\u0001j\u0002`\u0002\"\u0004\b\u0000\u0010\u00032\f\u0010\n\u001a\b\u0012\u0004\u0012\u0002H\u00030\u000b2\u0006\u0010\u0005\u001a\u0002H\u00032\b\b\u0002\u0010\u0006\u001a\u00020\u0007H\u0007¢\u0006\u0004\b\t\u0010\f¨\u0006\r"}, d2 = {"encodeToSavedState", "Landroid/os/Bundle;", "Landroidx/savedstate/SavedState;", ExifInterface.GPS_DIRECTION_TRUE, "", "value", "configuration", "Landroidx/savedstate/serialization/SavedStateConfiguration;", "(Ljava/lang/Object;Landroidx/savedstate/serialization/SavedStateConfiguration;)Landroid/os/Bundle;", "encodeToSavedStateNullable", "serializer", "Lkotlinx/serialization/SerializationStrategy;", "(Lkotlinx/serialization/SerializationStrategy;Ljava/lang/Object;Landroidx/savedstate/serialization/SavedStateConfiguration;)Landroid/os/Bundle;", "savedstate"}, k = 2, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class SavedStateEncoderKt {
     @Deprecated(level = DeprecationLevel.HIDDEN, message = "Use the new 'encodeToSavedState' overload that supports both nullable and non-nullable types.")
-    public static final /* synthetic */ Bundle encodeToSavedState(SerializationStrategy serializer, Object value) {
+    public static final Bundle encodeToSavedState(SerializationStrategy serializer, Object value) {
         Intrinsics.checkNotNullParameter(serializer, "serializer");
         Intrinsics.checkNotNullParameter(value, "value");
         return encodeToSavedState$default(serializer, value, null, 4, null);
@@ -35,7 +33,7 @@ public final class SavedStateEncoderKt {
         return encodeToSavedStateNullable$default(serializer, t, null, 4, null);
     }
 
-    public static /* synthetic */ Bundle encodeToSavedState$default(Object value, SavedStateConfiguration configuration, int i, Object obj) {
+    public static Bundle encodeToSavedState$default(Object value, SavedStateConfiguration configuration, int i, Object obj) {
         if ((i & 2) != 0) {
             configuration = SavedStateConfiguration.DEFAULT;
         }
@@ -48,7 +46,7 @@ public final class SavedStateEncoderKt {
     }
 
     @Deprecated(level = DeprecationLevel.HIDDEN, message = "Use the new 'encodeToSavedState' overload that supports both nullable and non-nullable types.")
-    public static final /* synthetic */ <T> Bundle encodeToSavedState(T value, SavedStateConfiguration configuration) {
+    public static final <T> Bundle encodeToSavedState(T value, SavedStateConfiguration configuration) {
         Intrinsics.checkNotNullParameter(value, "value");
         Intrinsics.checkNotNullParameter(configuration, "configuration");
         SerializersModule serializersModule = configuration.getSerializersModule();
@@ -57,7 +55,7 @@ public final class SavedStateEncoderKt {
         return encodeToSavedStateNullable(SerializersKt.serializer(serializersModule, (KType) null), value, configuration);
     }
 
-    public static /* synthetic */ Bundle encodeToSavedStateNullable$default(Object obj, SavedStateConfiguration configuration, int i, Object obj2) {
+    public static Bundle encodeToSavedStateNullable$default(Object obj, SavedStateConfiguration configuration, int i, Object obj2) {
         if ((i & 2) != 0) {
             configuration = SavedStateConfiguration.DEFAULT;
         }
@@ -68,7 +66,7 @@ public final class SavedStateEncoderKt {
         return encodeToSavedStateNullable(SerializersKt.serializer(serializersModule, (KType) null), obj, configuration);
     }
 
-    public static final /* synthetic */ <T> Bundle encodeToSavedStateNullable(T t, SavedStateConfiguration configuration) {
+    public static final <T> Bundle encodeToSavedStateNullable(T t, SavedStateConfiguration configuration) {
         Intrinsics.checkNotNullParameter(configuration, "configuration");
         SerializersModule serializersModule = configuration.getSerializersModule();
         Intrinsics.reifiedOperationMarker(6, ExifInterface.GPS_DIRECTION_TRUE);
@@ -76,14 +74,14 @@ public final class SavedStateEncoderKt {
         return encodeToSavedStateNullable(SerializersKt.serializer(serializersModule, (KType) null), t, configuration);
     }
 
-    public static /* synthetic */ Bundle encodeToSavedState$default(SerializationStrategy serializationStrategy, Object obj, SavedStateConfiguration savedStateConfiguration, int i, Object obj2) {
+    public static Bundle encodeToSavedState$default(SerializationStrategy serializationStrategy, Object obj, SavedStateConfiguration savedStateConfiguration, int i, Object obj2) {
         if ((i & 4) != 0) {
             savedStateConfiguration = SavedStateConfiguration.DEFAULT;
         }
         return encodeToSavedState(serializationStrategy, obj, savedStateConfiguration);
     }
 
-    public static /* synthetic */ Bundle encodeToSavedStateNullable$default(SerializationStrategy serializationStrategy, Object obj, SavedStateConfiguration savedStateConfiguration, int i, Object obj2) {
+    public static Bundle encodeToSavedStateNullable$default(SerializationStrategy serializationStrategy, Object obj, SavedStateConfiguration savedStateConfiguration, int i, Object obj2) {
         if ((i & 4) != 0) {
             savedStateConfiguration = SavedStateConfiguration.DEFAULT;
         }
@@ -91,7 +89,7 @@ public final class SavedStateEncoderKt {
     }
 
     @Deprecated(level = DeprecationLevel.HIDDEN, message = "Use the new 'encodeToSavedState' overload that supports both nullable and non-nullable types.")
-    public static final /* synthetic */ Bundle encodeToSavedState(SerializationStrategy serializer, Object value, SavedStateConfiguration configuration) {
+    public static final Bundle encodeToSavedState(SerializationStrategy serializer, Object value, SavedStateConfiguration configuration) {
         Pair[] pairArr;
         Intrinsics.checkNotNullParameter(serializer, "serializer");
         Intrinsics.checkNotNullParameter(value, "value");

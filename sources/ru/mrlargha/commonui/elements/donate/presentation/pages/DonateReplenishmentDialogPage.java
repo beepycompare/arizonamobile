@@ -49,9 +49,7 @@ import ru.mrlargha.commonui.elements.donate.utils.DonateUtilsKt;
 import ru.mrlargha.commonui.utils.MapperKt;
 import ru.mrlargha.commonui.utils.StringKt;
 import ru.mrlargha.commonui.utils.UtilsKt;
-/* compiled from: DonateReplenishmentDialogPage.kt */
 @Metadata(d1 = {"\u0000p\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\t\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u000f\u0018\u00002\u00020\u0001:\u00017B5\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\u0006\u0010\b\u001a\u00020\t\u0012\f\u0010\n\u001a\b\u0012\u0004\u0012\u00020\f0\u000b¢\u0006\u0004\b\r\u0010\u000eJ\u0018\u0010#\u001a\u00020\f2\u0006\u0010$\u001a\u00020\u00032\u0006\u0010%\u001a\u00020&H\u0016J\u0010\u0010'\u001a\u00020\f2\u0006\u0010(\u001a\u00020)H\u0002J\u0018\u0010*\u001a\u00020\f2\u0006\u0010(\u001a\u00020)2\u0006\u0010$\u001a\u00020\u0003H\u0002J\u0017\u0010+\u001a\u0004\u0018\u00010\f2\u0006\u0010(\u001a\u00020)H\u0002¢\u0006\u0002\u0010,J\u0010\u0010-\u001a\u00020\f2\u0006\u0010(\u001a\u00020)H\u0002J\b\u0010.\u001a\u00020\fH\u0002J\u0010\u0010/\u001a\u00020\f2\u0006\u00100\u001a\u00020\u0003H\u0002J\u0010\u00101\u001a\u00020\f2\u0006\u00100\u001a\u00020\u0003H\u0002J\b\u00102\u001a\u00020\fH\u0002J\u0017\u00103\u001a\u0004\u0018\u00010\f2\u0006\u0010(\u001a\u00020)H\u0002¢\u0006\u0002\u0010,J\u0010\u00104\u001a\u00020\f2\u0006\u0010(\u001a\u00020)H\u0002J\b\u00105\u001a\u00020\fH\u0016J\b\u00106\u001a\u00020 H\u0002R\u0011\u0010\b\u001a\u00020\t¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010R\u0017\u0010\n\u001a\b\u0012\u0004\u0012\u00020\f0\u000b¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0012R\u000e\u0010\u0013\u001a\u00020\u0014X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0015\u001a\u00020\u0016X\u0082\u0004¢\u0006\u0002\n\u0000R \u0010\u0017\u001a\u0014\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u00020\u001a\u0012\u0004\u0012\u00020\u00030\u00190\u0018X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001b\u001a\u00020\u001aX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001c\u001a\u00020\u001dX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001e\u001a\u00020\u001aX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u001f\u001a\u0004\u0018\u00010 X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010!\u001a\u0004\u0018\u00010\"X\u0082\u000e¢\u0006\u0002\n\u0000¨\u00068"}, d2 = {"Lru/mrlargha/commonui/elements/donate/presentation/pages/DonateReplenishmentDialogPage;", "Lru/mrlargha/commonui/elements/donate/presentation/pages/DonatePage;", "backendId", "", "targetActivity", "Landroid/app/Activity;", "onItemCompleteListeners", "Lru/mrlargha/commonui/elements/donate/presentation/DonateOnItemCompleteListeners;", "binding", "Lru/mrlargha/commonui/databinding/DonateReplenishmentDialogBinding;", "closePage", "Lkotlin/Function0;", "", "<init>", "(ILandroid/app/Activity;Lru/mrlargha/commonui/elements/donate/presentation/DonateOnItemCompleteListeners;Lru/mrlargha/commonui/databinding/DonateReplenishmentDialogBinding;Lkotlin/jvm/functions/Function0;)V", "getBinding", "()Lru/mrlargha/commonui/databinding/DonateReplenishmentDialogBinding;", "getClosePage", "()Lkotlin/jvm/functions/Function0;", "adapter", "Lru/mrlargha/commonui/elements/donate/presentation/adapters/DonateBonusAdapter;", "scope", "Lkotlinx/coroutines/CoroutineScope;", "willReceiveState", "Lkotlinx/coroutines/flow/MutableStateFlow;", "Lkotlin/Pair;", "", "upp", "rateType", "Lru/mrlargha/commonui/elements/donate/presentation/models/DonateRateType;", "getAmount", "rateJob", "Lkotlinx/coroutines/Job;", "textWatcher", "Landroid/text/TextWatcher;", "onBackendMessage", "subId", "data", "", "setupListeners", CommonUrlParts.MODEL, "Lru/mrlargha/commonui/elements/donate/presentation/models/DonateBoostModelUi;", "sendConfirmClick", "dialogInit", "(Lru/mrlargha/commonui/elements/donate/presentation/models/DonateBoostModelUi;)Lkotlin/Unit;", "setRateType", "setExpType", "setBuyAzType", "moneyIc", "setExchangeRub", "setExchangeGreenRub", "setBoost", "setupControllers", "stopPendingWork", "clearPage", "DonateDialogConfirmPayload", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class DonateReplenishmentDialogPage extends DonatePage {
     private final DonateBonusAdapter adapter;
     private final DonateReplenishmentDialogBinding binding;
@@ -64,11 +62,9 @@ public final class DonateReplenishmentDialogPage extends DonatePage {
     private long upp;
     private final MutableStateFlow<Pair<Long, Integer>> willReceiveState;
 
-    /* compiled from: DonateReplenishmentDialogPage.kt */
     @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
 
         static {
             int[] iArr = new int[DonateRateType.values().length];
@@ -92,11 +88,9 @@ public final class DonateReplenishmentDialogPage extends DonatePage {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupListeners$lambda$0$0(View view) {
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public DonateReplenishmentDialogPage(int i, Activity targetActivity, DonateOnItemCompleteListeners onItemCompleteListeners, DonateReplenishmentDialogBinding binding, Function0<Unit> closePage) {
         super(i, targetActivity, onItemCompleteListeners);
         Intrinsics.checkNotNullParameter(targetActivity, "targetActivity");
@@ -119,7 +113,7 @@ public final class DonateReplenishmentDialogPage extends DonatePage {
         return this.closePage;
     }
 
-    @Override // ru.mrlargha.commonui.elements.donate.presentation.pages.DonatePage
+    @Override
     public void onBackendMessage(int i, String data) {
         Intrinsics.checkNotNullParameter(data, "data");
         if (i == DonateSubIds.DIALOG_INIT.getSubIds()) {
@@ -131,8 +125,8 @@ public final class DonateReplenishmentDialogPage extends DonatePage {
 
     private final void setupListeners(final DonateBoostModelUi donateBoostModelUi) {
         final DonateReplenishmentDialogBinding donateReplenishmentDialogBinding = this.binding;
-        donateReplenishmentDialogBinding.getRoot().setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.donate.presentation.pages.DonateReplenishmentDialogPage$$ExternalSyntheticLambda0
-            @Override // android.view.View.OnClickListener
+        donateReplenishmentDialogBinding.getRoot().setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 DonateReplenishmentDialogPage.setupListeners$lambda$0$0(view);
             }
@@ -141,16 +135,16 @@ public final class DonateReplenishmentDialogPage extends DonatePage {
         if (textWatcher != null) {
             donateReplenishmentDialogBinding.etReplenishmentSum.removeTextChangedListener(textWatcher);
         }
-        TextWatcher textWatcher2 = new TextWatcher() { // from class: ru.mrlargha.commonui.elements.donate.presentation.pages.DonateReplenishmentDialogPage$setupListeners$1$watcher$1
-            @Override // android.text.TextWatcher
+        TextWatcher textWatcher2 = new TextWatcher() {
+            @Override
             public void afterTextChanged(Editable editable) {
             }
 
-            @Override // android.text.TextWatcher
+            @Override
             public void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
             }
 
-            @Override // android.text.TextWatcher
+            @Override
             public void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
                 CoroutineScope coroutineScope;
                 CoroutineScope coroutineScope2;
@@ -180,26 +174,24 @@ public final class DonateReplenishmentDialogPage extends DonatePage {
         };
         this.textWatcher = textWatcher2;
         donateReplenishmentDialogBinding.etReplenishmentSum.addTextChangedListener(textWatcher2);
-        donateReplenishmentDialogBinding.btnClose.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.donate.presentation.pages.DonateReplenishmentDialogPage$$ExternalSyntheticLambda1
-            @Override // android.view.View.OnClickListener
+        donateReplenishmentDialogBinding.btnClose.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 DonateReplenishmentDialogPage.setupListeners$lambda$0$2(DonateReplenishmentDialogPage.this, view);
             }
         });
-        donateReplenishmentDialogBinding.btnUpp.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.donate.presentation.pages.DonateReplenishmentDialogPage$$ExternalSyntheticLambda2
-            @Override // android.view.View.OnClickListener
+        donateReplenishmentDialogBinding.btnUpp.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 DonateReplenishmentDialogPage.setupListeners$lambda$0$3(DonateReplenishmentDialogPage.this, donateReplenishmentDialogBinding, donateBoostModelUi, view);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupListeners$lambda$0$2(DonateReplenishmentDialogPage donateReplenishmentDialogPage, View view) {
         donateReplenishmentDialogPage.closePage.invoke();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupListeners$lambda$0$3(DonateReplenishmentDialogPage donateReplenishmentDialogPage, DonateReplenishmentDialogBinding donateReplenishmentDialogBinding, DonateBoostModelUi donateBoostModelUi, View view) {
         long j = donateReplenishmentDialogPage.getAmount;
         if (j <= 0) {
@@ -441,7 +433,7 @@ public final class DonateReplenishmentDialogPage extends DonatePage {
         this.rateJob = launch$default;
     }
 
-    @Override // ru.mrlargha.commonui.elements.donate.presentation.pages.DonatePage
+    @Override
     public void stopPendingWork() {
         TextWatcher textWatcher = this.textWatcher;
         if (textWatcher != null) {
@@ -471,14 +463,11 @@ public final class DonateReplenishmentDialogPage extends DonatePage {
         return launch$default;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: DonateReplenishmentDialogPage.kt */
     @Metadata(d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0082\b\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\t\u0010\b\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\t\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\u0014\u0010\n\u001a\u00020\u000b2\b\u0010\f\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010\r\u001a\u00020\u000eHÖ\u0081\u0004J\n\u0010\u000f\u001a\u00020\u0010HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007¨\u0006\u0011"}, d2 = {"Lru/mrlargha/commonui/elements/donate/presentation/pages/DonateReplenishmentDialogPage$DonateDialogConfirmPayload;", "", UpdateActivity.UPDATE_MODE, "Lcom/google/gson/JsonElement;", "<init>", "(Lcom/google/gson/JsonElement;)V", "getMode", "()Lcom/google/gson/JsonElement;", "component1", "copy", "equals", "", "other", "hashCode", "", "toString", "", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
-    public static final class DonateDialogConfirmPayload {
+    private static final class DonateDialogConfirmPayload {
         private final JsonElement mode;
 
-        public static /* synthetic */ DonateDialogConfirmPayload copy$default(DonateDialogConfirmPayload donateDialogConfirmPayload, JsonElement jsonElement, int i, Object obj) {
+        public static DonateDialogConfirmPayload copy$default(DonateDialogConfirmPayload donateDialogConfirmPayload, JsonElement jsonElement, int i, Object obj) {
             if ((i & 1) != 0) {
                 jsonElement = donateDialogConfirmPayload.mode;
             }

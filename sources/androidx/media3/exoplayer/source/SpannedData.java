@@ -3,19 +3,17 @@ package androidx.media3.exoplayer.source;
 import android.util.SparseArray;
 import androidx.media3.common.util.Consumer;
 import com.google.common.base.Preconditions;
-/* loaded from: classes3.dex */
 final class SpannedData<V> {
     private int memoizedReadIndex;
     private final Consumer<V> removeCallback;
     private final SparseArray<V> spans;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ void lambda$new$0(Object obj) {
+    static void lambda$new$0(Object obj) {
     }
 
     public SpannedData() {
-        this(new Consumer() { // from class: androidx.media3.exoplayer.source.SpannedData$$ExternalSyntheticLambda0
-            @Override // androidx.media3.common.util.Consumer
+        this(new Consumer() {
+            @Override
             public final void accept(Object obj) {
                 SpannedData.lambda$new$0(obj);
             }

@@ -1,37 +1,23 @@
 package androidx.compose.material3;
 
-import androidx.compose.foundation.layout.BoxKt;
-import androidx.compose.foundation.layout.PaddingKt;
-import androidx.compose.foundation.layout.SizeKt;
 import androidx.compose.foundation.layout.WindowInsets;
 import androidx.compose.foundation.layout.WindowInsetsKt;
 import androidx.compose.foundation.layout.WindowInsetsSides;
 import androidx.compose.foundation.layout.WindowInsets_androidKt;
-import androidx.compose.foundation.shape.CornerBasedShape;
-import androidx.compose.material3.internal.Strings;
-import androidx.compose.material3.internal.Strings_androidKt;
 import androidx.compose.material3.tokens.ScrimTokens;
 import androidx.compose.material3.tokens.SheetBottomTokens;
 import androidx.compose.runtime.Composer;
 import androidx.compose.runtime.ComposerKt;
 import androidx.compose.runtime.RecomposeScopeImplKt;
-import androidx.compose.runtime.ScopeUpdateScope;
-import androidx.compose.runtime.internal.ComposableLambdaKt;
 import androidx.compose.ui.Modifier;
 import androidx.compose.ui.graphics.Color;
 import androidx.compose.ui.graphics.Shape;
-import androidx.compose.ui.semantics.SemanticsModifierKt;
 import androidx.compose.ui.semantics.SemanticsPropertiesKt;
 import androidx.compose.ui.semantics.SemanticsPropertyReceiver;
 import androidx.compose.ui.unit.Dp;
-import androidx.media3.exoplayer.RendererCapabilities;
 import kotlin.Metadata;
 import kotlin.Unit;
-import kotlin.jvm.functions.Function1;
-import kotlin.jvm.functions.Function2;
-/* compiled from: SheetDefaults.kt */
 @Metadata(d1 = {"\u0000:\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\bÇ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003JA\u0010!\u001a\u00020\"2\b\b\u0002\u0010#\u001a\u00020$2\b\b\u0002\u0010%\u001a\u00020\u000f2\b\b\u0002\u0010&\u001a\u00020\u000f2\b\b\u0002\u0010'\u001a\u00020\u00052\b\b\u0002\u0010(\u001a\u00020\u000bH\u0007¢\u0006\u0004\b)\u0010*R\u0011\u0010\u0004\u001a\u00020\u00058G¢\u0006\u0006\u001a\u0004\b\u0006\u0010\u0007R\u0011\u0010\b\u001a\u00020\u00058G¢\u0006\u0006\u001a\u0004\b\t\u0010\u0007R\u0011\u0010\n\u001a\u00020\u000b8G¢\u0006\u0006\u001a\u0004\b\f\u0010\rR\u0013\u0010\u000e\u001a\u00020\u000f¢\u0006\n\n\u0002\u0010\u0012\u001a\u0004\b\u0010\u0010\u0011R\u0011\u0010\u0013\u001a\u00020\u000b8G¢\u0006\u0006\u001a\u0004\b\u0014\u0010\rR\u0013\u0010\u0015\u001a\u00020\u000f¢\u0006\n\n\u0002\u0010\u0012\u001a\u0004\b\u0016\u0010\u0011R\u0013\u0010\u0017\u001a\u00020\u000f¢\u0006\n\n\u0002\u0010\u0012\u001a\u0004\b\u0018\u0010\u0011R\u0011\u0010\u0019\u001a\u00020\u001a8G¢\u0006\u0006\u001a\u0004\b\u001b\u0010\u001cR\u0016\u0010\u001d\u001a\u00020\u000fX\u0080\u0004¢\u0006\n\n\u0002\u0010\u0012\u001a\u0004\b\u001e\u0010\u0011R\u0016\u0010\u001f\u001a\u00020\u000fX\u0080\u0004¢\u0006\n\n\u0002\u0010\u0012\u001a\u0004\b \u0010\u0011¨\u0006+"}, d2 = {"Landroidx/compose/material3/BottomSheetDefaults;", "", "<init>", "()V", "HiddenShape", "Landroidx/compose/ui/graphics/Shape;", "getHiddenShape", "(Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/graphics/Shape;", "ExpandedShape", "getExpandedShape", "ContainerColor", "Landroidx/compose/ui/graphics/Color;", "getContainerColor", "(Landroidx/compose/runtime/Composer;I)J", "Elevation", "Landroidx/compose/ui/unit/Dp;", "getElevation-D9Ej5fM", "()F", "F", "ScrimColor", "getScrimColor", "SheetPeekHeight", "getSheetPeekHeight-D9Ej5fM", "SheetMaxWidth", "getSheetMaxWidth-D9Ej5fM", "windowInsets", "Landroidx/compose/foundation/layout/WindowInsets;", "getWindowInsets", "(Landroidx/compose/runtime/Composer;I)Landroidx/compose/foundation/layout/WindowInsets;", "PositionalThreshold", "getPositionalThreshold-D9Ej5fM$material3", "VelocityThreshold", "getVelocityThreshold-D9Ej5fM$material3", "DragHandle", "", "modifier", "Landroidx/compose/ui/Modifier;", "width", "height", "shape", "color", "DragHandle-lgZ2HuY", "(Landroidx/compose/ui/Modifier;FFLandroidx/compose/ui/graphics/Shape;JLandroidx/compose/runtime/Composer;II)V", "material3"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class BottomSheetDefaults {
     public static final int $stable = 0;
     public static final BottomSheetDefaults INSTANCE = new BottomSheetDefaults();
@@ -41,8 +27,7 @@ public final class BottomSheetDefaults {
     private static final float PositionalThreshold = Dp.m8160constructorimpl(56.0f);
     private static final float VelocityThreshold = Dp.m8160constructorimpl(125.0f);
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit DragHandle_lgZ2HuY$lambda$2(BottomSheetDefaults bottomSheetDefaults, Modifier modifier, float f, float f2, Shape shape, long j, int i, int i2, Composer composer, int i3) {
+    static final Unit DragHandle_lgZ2HuY$lambda$2(BottomSheetDefaults bottomSheetDefaults, Modifier modifier, float f, float f2, Shape shape, long j, int i, int i2, Composer composer, int i3) {
         bottomSheetDefaults.m2191DragHandlelgZ2HuY(modifier, f, f2, shape, j, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), i2);
         return Unit.INSTANCE;
     }
@@ -89,7 +74,6 @@ public final class BottomSheetDefaults {
         return value;
     }
 
-    /* renamed from: getElevation-D9Ej5fM  reason: not valid java name */
     public final float m2192getElevationD9Ej5fM() {
         return Elevation;
     }
@@ -107,12 +91,10 @@ public final class BottomSheetDefaults {
         return m5347copywmQWz5c$default;
     }
 
-    /* renamed from: getSheetPeekHeight-D9Ej5fM  reason: not valid java name */
     public final float m2195getSheetPeekHeightD9Ej5fM() {
         return SheetPeekHeight;
     }
 
-    /* renamed from: getSheetMaxWidth-D9Ej5fM  reason: not valid java name */
     public final float m2194getSheetMaxWidthD9Ej5fM() {
         return SheetMaxWidth;
     }
@@ -130,235 +112,27 @@ public final class BottomSheetDefaults {
         return m1145onlybOOhFvg;
     }
 
-    /* renamed from: getPositionalThreshold-D9Ej5fM$material3  reason: not valid java name */
     public final float m2193getPositionalThresholdD9Ej5fM$material3() {
         return PositionalThreshold;
     }
 
-    /* renamed from: getVelocityThreshold-D9Ej5fM$material3  reason: not valid java name */
     public final float m2196getVelocityThresholdD9Ej5fM$material3() {
         return VelocityThreshold;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:101:0x019d  */
-    /* JADX WARN: Removed duplicated region for block: B:104:0x01ad  */
-    /* JADX WARN: Removed duplicated region for block: B:106:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:26:0x004e  */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x0051  */
-    /* JADX WARN: Removed duplicated region for block: B:37:0x006a  */
-    /* JADX WARN: Removed duplicated region for block: B:45:0x007f  */
-    /* JADX WARN: Removed duplicated region for block: B:48:0x0085  */
-    /* JADX WARN: Removed duplicated region for block: B:56:0x009a  */
-    /* JADX WARN: Removed duplicated region for block: B:59:0x00a3  */
-    /* JADX WARN: Removed duplicated region for block: B:60:0x00a5  */
-    /* JADX WARN: Removed duplicated region for block: B:63:0x00ae  */
-    /* renamed from: DragHandle-lgZ2HuY  reason: not valid java name */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final void m2191DragHandlelgZ2HuY(Modifier modifier, float f, float f2, Shape shape, long j, Composer composer, final int i, final int i2) {
-        Object obj;
-        int i3;
-        final float f3;
-        int i4;
-        float f4;
-        CornerBasedShape cornerBasedShape;
-        long j2;
-        Composer composer2;
-        final Modifier.Companion companion;
-        final float f5;
-        ScopeUpdateScope endRestartGroup;
-        int i5;
-        int i6;
-        Composer startRestartGroup = composer.startRestartGroup(-1364277227);
-        ComposerKt.sourceInformation(startRestartGroup, "C(DragHandle)N(modifier,width:c#ui.unit.Dp,height:c#ui.unit.Dp,shape,color:c#ui.graphics.Color)416@17418L51,419@17591L82,424@17739L74,417@17478L335:SheetDefaults.kt#uh7d8r");
-        int i7 = i2 & 1;
-        if (i7 != 0) {
-            i3 = i | 6;
-            obj = modifier;
-        } else if ((i & 6) == 0) {
-            obj = modifier;
-            i3 = (startRestartGroup.changed(obj) ? 4 : 2) | i;
-        } else {
-            obj = modifier;
-            i3 = i;
-        }
-        int i8 = i2 & 2;
-        if (i8 != 0) {
-            i3 |= 48;
-        } else if ((i & 48) == 0) {
-            f3 = f;
-            i3 |= startRestartGroup.changed(f3) ? 32 : 16;
-            i4 = i2 & 4;
-            if (i4 == 0) {
-                i3 |= RendererCapabilities.DECODER_SUPPORT_MASK;
-            } else if ((i & RendererCapabilities.DECODER_SUPPORT_MASK) == 0) {
-                f4 = f2;
-                i3 |= startRestartGroup.changed(f4) ? 256 : 128;
-                if ((i & 3072) == 0) {
-                    if ((i2 & 8) == 0) {
-                        cornerBasedShape = shape;
-                        if (startRestartGroup.changed(cornerBasedShape)) {
-                            i6 = 2048;
-                            i3 |= i6;
-                        }
-                    } else {
-                        cornerBasedShape = shape;
-                    }
-                    i6 = 1024;
-                    i3 |= i6;
-                } else {
-                    cornerBasedShape = shape;
-                }
-                if ((i & 24576) == 0) {
-                    if ((i2 & 16) == 0) {
-                        j2 = j;
-                        if (startRestartGroup.changed(j2)) {
-                            i5 = 16384;
-                            i3 |= i5;
-                        }
-                    } else {
-                        j2 = j;
-                    }
-                    i5 = 8192;
-                    i3 |= i5;
-                } else {
-                    j2 = j;
-                }
-                if (startRestartGroup.shouldExecute((i3 & 9363) != 9362, i3 & 1)) {
-                    startRestartGroup.startDefaults();
-                    ComposerKt.sourceInformation(startRestartGroup, "413@17285L6,414@17367L5");
-                    if ((i & 1) != 0 && !startRestartGroup.getDefaultsInvalid()) {
-                        startRestartGroup.skipToGroupEnd();
-                        if ((i2 & 8) != 0) {
-                            i3 &= -7169;
-                        }
-                        if ((i2 & 16) != 0) {
-                            i3 &= -57345;
-                        }
-                        companion = obj;
-                    } else {
-                        companion = i7 != 0 ? Modifier.Companion : obj;
-                        if (i8 != 0) {
-                            f3 = SheetBottomTokens.INSTANCE.m4159getDockedDragHandleWidthD9Ej5fM();
-                        }
-                        if (i4 != 0) {
-                            f4 = SheetBottomTokens.INSTANCE.m4158getDockedDragHandleHeightD9Ej5fM();
-                        }
-                        if ((i2 & 8) != 0) {
-                            i3 &= -7169;
-                            cornerBasedShape = MaterialTheme.INSTANCE.getShapes(startRestartGroup, 6).getExtraLarge();
-                        }
-                        if ((i2 & 16) != 0) {
-                            j2 = ColorSchemeKt.getValue(SheetBottomTokens.INSTANCE.getDockedDragHandleColor(), startRestartGroup, 6);
-                            i3 &= -57345;
-                        }
-                    }
-                    final float f6 = f4;
-                    startRestartGroup.endDefaults();
-                    if (ComposerKt.isTraceInProgress()) {
-                        ComposerKt.traceEventStart(-1364277227, i3, -1, "androidx.compose.material3.BottomSheetDefaults.DragHandle (SheetDefaults.kt:415)");
-                    }
-                    Strings.Companion companion2 = Strings.Companion;
-                    final String m3533getString2EP1pXo = Strings_androidKt.m3533getString2EP1pXo(Strings.m3454constructorimpl(R.string.m3c_bottom_sheet_drag_handle_description), startRestartGroup, 0);
-                    Modifier m1052paddingVpY3zN4$default = PaddingKt.m1052paddingVpY3zN4$default(companion, 0.0f, SheetDefaultsKt.access$getDragHandleVerticalPadding$p(), 1, null);
-                    ComposerKt.sourceInformationMarkerStart(startRestartGroup, -1105372569, "CC(remember):SheetDefaults.kt#9igjgp");
-                    boolean changed = startRestartGroup.changed(m3533getString2EP1pXo);
-                    Object rememberedValue = startRestartGroup.rememberedValue();
-                    if (changed || rememberedValue == Composer.Companion.getEmpty()) {
-                        rememberedValue = new Function1() { // from class: androidx.compose.material3.BottomSheetDefaults$$ExternalSyntheticLambda0
-                            @Override // kotlin.jvm.functions.Function1
-                            public final Object invoke(Object obj2) {
-                                return BottomSheetDefaults.DragHandle_lgZ2HuY$lambda$1$lambda$0(m3533getString2EP1pXo, (SemanticsPropertyReceiver) obj2);
-                            }
-                        };
-                        startRestartGroup.updateRememberedValue(rememberedValue);
-                    }
-                    ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-                    int i9 = i3 >> 6;
-                    composer2 = startRestartGroup;
-                    SurfaceKt.m3014SurfaceT9BRK9s(SemanticsModifierKt.semantics$default(m1052paddingVpY3zN4$default, false, (Function1) rememberedValue, 1, null), cornerBasedShape, j2, 0L, 0.0f, 0.0f, null, ComposableLambdaKt.rememberComposableLambda(-1039573072, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.BottomSheetDefaults$DragHandle$2
-                        @Override // kotlin.jvm.functions.Function2
-                        public /* bridge */ /* synthetic */ Unit invoke(Composer composer3, Integer num) {
-                            invoke(composer3, num.intValue());
-                            return Unit.INSTANCE;
-                        }
-
-                        public final void invoke(Composer composer3, int i10) {
-                            ComposerKt.sourceInformation(composer3, "C425@17753L50:SheetDefaults.kt#uh7d8r");
-                            if (!composer3.shouldExecute((i10 & 3) != 2, i10 & 1)) {
-                                composer3.skipToGroupEnd();
-                                return;
-                            }
-                            if (ComposerKt.isTraceInProgress()) {
-                                ComposerKt.traceEventStart(-1039573072, i10, -1, "androidx.compose.material3.BottomSheetDefaults.DragHandle.<anonymous> (SheetDefaults.kt:425)");
-                            }
-                            BoxKt.Box(SizeKt.m1119sizeVpY3zN4(Modifier.Companion, f3, f6), composer3, 0);
-                            if (ComposerKt.isTraceInProgress()) {
-                                ComposerKt.traceEventEnd();
-                            }
-                        }
-                    }, startRestartGroup, 54), composer2, (i9 & 112) | 12582912 | (i9 & 896), 120);
-                    if (ComposerKt.isTraceInProgress()) {
-                        ComposerKt.traceEventEnd();
-                    }
-                    f5 = f6;
-                } else {
-                    composer2 = startRestartGroup;
-                    composer2.skipToGroupEnd();
-                    companion = obj;
-                    f5 = f4;
-                }
-                final float f7 = f3;
-                final Shape shape2 = cornerBasedShape;
-                final long j3 = j2;
-                endRestartGroup = composer2.endRestartGroup();
-                if (endRestartGroup != null) {
-                    endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.material3.BottomSheetDefaults$$ExternalSyntheticLambda1
-                        @Override // kotlin.jvm.functions.Function2
-                        public final Object invoke(Object obj2, Object obj3) {
-                            return BottomSheetDefaults.DragHandle_lgZ2HuY$lambda$2(BottomSheetDefaults.this, companion, f7, f5, shape2, j3, i, i2, (Composer) obj2, ((Integer) obj3).intValue());
-                        }
-                    });
-                    return;
-                }
-                return;
-            }
-            f4 = f2;
-            if ((i & 3072) == 0) {
-            }
-            if ((i & 24576) == 0) {
-            }
-            if (startRestartGroup.shouldExecute((i3 & 9363) != 9362, i3 & 1)) {
-            }
-            final float f72 = f3;
-            final Shape shape22 = cornerBasedShape;
-            final long j32 = j2;
-            endRestartGroup = composer2.endRestartGroup();
-            if (endRestartGroup != null) {
-            }
-        }
-        f3 = f;
-        i4 = i2 & 4;
-        if (i4 == 0) {
-        }
-        f4 = f2;
-        if ((i & 3072) == 0) {
-        }
-        if ((i & 24576) == 0) {
-        }
-        if (startRestartGroup.shouldExecute((i3 & 9363) != 9362, i3 & 1)) {
-        }
-        final float f722 = f3;
-        final Shape shape222 = cornerBasedShape;
-        final long j322 = j2;
-        endRestartGroup = composer2.endRestartGroup();
-        if (endRestartGroup != null) {
-        }
+    public final void m2191DragHandlelgZ2HuY(androidx.compose.ui.Modifier r23, float r24, float r25, androidx.compose.ui.graphics.Shape r26, long r27, androidx.compose.runtime.Composer r29, final int r30, final int r31) {
+        /*
+            Method dump skipped, instructions count: 442
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.material3.BottomSheetDefaults.m2191DragHandlelgZ2HuY(androidx.compose.ui.Modifier, float, float, androidx.compose.ui.graphics.Shape, long, androidx.compose.runtime.Composer, int, int):void");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit DragHandle_lgZ2HuY$lambda$1$lambda$0(String str, SemanticsPropertyReceiver semanticsPropertyReceiver) {
+    static final Unit DragHandle_lgZ2HuY$lambda$1$lambda$0(String str, SemanticsPropertyReceiver semanticsPropertyReceiver) {
         SemanticsPropertiesKt.setContentDescription(semanticsPropertyReceiver, str);
         return Unit.INSTANCE;
     }

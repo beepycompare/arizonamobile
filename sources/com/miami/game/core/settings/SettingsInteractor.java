@@ -7,19 +7,14 @@ import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 import android.widget.Toast;
-import androidx.autofill.HintConstants;
 import androidx.constraintlayout.core.motion.utils.TypedValues;
 import androidx.exifinterface.media.ExifInterface;
-import androidx.preference.PreferenceManager;
 import com.miami.game.core.local.repository.common.LocalRepository;
 import com.miami.game.core.settings.game_test.GameTestSavedScript;
-import com.miami.game.core.settings.game_test.GameTestScriptPreferences;
-import com.miami.game.core.settings.game_test.GameTestScriptStorage;
 import com.miami.game.core.settings.logs.SaveLogToDownloadsKt;
 import java.io.File;
 import java.lang.reflect.Field;
 import java.util.Collection;
-import java.util.Iterator;
 import java.util.List;
 import javax.inject.Inject;
 import javax.inject.Singleton;
@@ -40,10 +35,8 @@ import kotlinx.coroutines.flow.FlowKt;
 import kotlinx.coroutines.flow.MutableStateFlow;
 import kotlinx.coroutines.flow.StateFlow;
 import kotlinx.coroutines.flow.StateFlowKt;
-/* compiled from: SettingsInteractor.kt */
 @Singleton
 @Metadata(d1 = {"\u0000x\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0006\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\b\u0007\u0018\u0000 <2\u00020\u0001:\u0001<B\u0015\b\u0007\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u001a\u0002\b\u0006¢\u0006\u0004\b\u0004\u0010\u0005J\u000e\u0010\u0015\u001a\u00020\u00162\u0006\u0010\u0017\u001a\u00020\u0010J\u0006\u0010\u0018\u001a\u00020\u0016J\u0006\u0010\u0019\u001a\u00020\u0016J\u0006\u0010\u001a\u001a\u00020\u0016J\u000e\u0010\u001b\u001a\u00020\u00162\u0006\u0010\u001c\u001a\u00020\u001dJ\u0006\u0010\u001e\u001a\u00020\u0016J\u000e\u0010\u001f\u001a\u00020\u00162\u0006\u0010 \u001a\u00020!J\u0018\u0010\"\u001a\u00020\u00162\u0006\u0010#\u001a\u00020!2\u0006\u0010$\u001a\u00020%H\u0002J\u0018\u0010&\u001a\u00020\u00102\u0006\u0010\u0017\u001a\u00020\u00102\u0006\u0010'\u001a\u00020\fH\u0002J*\u0010(\u001a\u0004\u0018\u00010!2\b\u0010)\u001a\u0004\u0018\u00010!2\u0006\u0010*\u001a\u00020\f2\f\u0010+\u001a\b\u0012\u0004\u0012\u00020-0,H\u0002J\u0010\u0010.\u001a\u00020/2\u0006\u00100\u001a\u00020/H\u0002J\u001a\u00101\u001a\u0004\u0018\u00010!2\u0006\u00102\u001a\u00020\u00012\u0006\u00103\u001a\u00020!H\u0002J%\u00104\u001a\u0004\u0018\u0001H5\"\u0004\b\u0000\u001052\u0006\u00102\u001a\u00020\u00012\u0006\u00103\u001a\u00020!H\u0002¢\u0006\u0002\u00106J\u001c\u00107\u001a\u00020\f*\u0002082\u0006\u00109\u001a\u00020!2\u0006\u0010:\u001a\u00020\fH\u0002J \u0010;\u001a\u0004\u0018\u00010!*\u0002082\u0006\u00109\u001a\u00020!2\b\u0010:\u001a\u0004\u0018\u00010!H\u0002R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u0011\u0010\u0007\u001a\u00020\b¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u0011\u0010\u000b\u001a\u00020\f¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\rR\u0014\u0010\u000e\u001a\b\u0012\u0004\u0012\u00020\u00100\u000fX\u0082\u0004¢\u0006\u0002\n\u0000R\u0017\u0010\u0011\u001a\b\u0012\u0004\u0012\u00020\u00100\u0012¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0014Ê\u0001\u0002\b=¨\u0006\u0017"}, d2 = {"Lcom/miami/game/core/settings/SettingsInteractor;", "", "localRepository", "Lcom/miami/game/core/local/repository/common/LocalRepository;", "<init>", "(Lcom/miami/game/core/local/repository/common/LocalRepository;)V", "Ljavax/inject/Inject;", "scope", "Lkotlinx/coroutines/CoroutineScope;", "getScope", "()Lkotlinx/coroutines/CoroutineScope;", "isTablet", "", "()Z", "stateStore", "Lkotlinx/coroutines/flow/MutableStateFlow;", "Lcom/miami/game/core/settings/SettingState;", "interactorStateFlow", "Lkotlinx/coroutines/flow/StateFlow;", "getInteractorStateFlow", "()Lkotlinx/coroutines/flow/StateFlow;", "saveSettings", "", "settings", "getSettings", "changeNotifications", "saveLogFile", "importGameTestScript", "uri", "Landroid/net/Uri;", "useBundledGameTestScript", "selectImportedGameTestScript", "fileName", "", "showToast", "message", TypedValues.TransitionType.S_DURATION, "", "normalizeLoadedSettings", "notifications", "resolveActiveImportedScriptFileName", "activeFileName", "useImported", "importedScripts", "", "Lcom/miami/game/core/settings/game_test/GameTestSavedScript;", "normalizeConnectionData", "Lcom/miami/game/core/settings/ConnectionData;", "connectionData", "readRawStringField", TypedValues.AttributesType.S_TARGET, "fieldName", "readRawField", ExifInterface.GPS_DIRECTION_TRUE, "(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;", "getBooleanCompat", "Landroid/content/SharedPreferences;", "key", "defaultValue", "getStringCompat", "Companion", "Ljavax/inject/Singleton;"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class SettingsInteractor {
     private static final String AMBIENT_SOUNDS_KEY = "ambient_sounds";
     private static final String CHAT_FONT_SIZE_KEY = "chat_fontsize";
@@ -132,76 +125,27 @@ public final class SettingsInteractor {
         BuildersKt__Builders_commonKt.launch$default(this.scope, null, null, new SettingsInteractor$selectImportedGameTestScript$1(this, fileName, null), 3, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void showToast(final String str, final int i) {
-        new Handler(Looper.getMainLooper()).post(new Runnable() { // from class: com.miami.game.core.settings.SettingsInteractor$$ExternalSyntheticLambda0
-            @Override // java.lang.Runnable
+        new Handler(Looper.getMainLooper()).post(new Runnable() {
+            @Override
             public final void run() {
                 Toast.makeText(SettingsInteractor.this.localRepository.getContext(), str, i).show();
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* JADX WARN: Code restructure failed: missing block: B:28:0x00a4, code lost:
-        if (r7 != null) goto L23;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final SettingState normalizeLoadedSettings(SettingState settingState, boolean z) {
-        Object obj;
-        String str;
-        String displayName;
-        ConnectionData normalizeConnectionData;
-        String obj2;
-        SharedPreferences defaultSharedPreferences = PreferenceManager.getDefaultSharedPreferences(this.localRepository.getContext());
-        List<GameTestSavedScript> listImportedScripts = GameTestScriptStorage.listImportedScripts(this.localRepository.getContext());
-        Intrinsics.checkNotNull(defaultSharedPreferences);
-        Boolean bool = (Boolean) readRawField(settingState, "debugUseImportedTestScript");
-        boolean z2 = false;
-        boolean booleanCompat = getBooleanCompat(defaultSharedPreferences, GameTestScriptPreferences.USE_IMPORTED_KEY, bool != null ? bool.booleanValue() : false);
-        String stringCompat = getStringCompat(defaultSharedPreferences, GameTestScriptPreferences.IMPORTED_SCRIPT_NAME_KEY, readRawStringField(settingState, "debugImportedTestScriptName"));
-        if (stringCompat == null || StringsKt.isBlank(stringCompat)) {
-            stringCompat = null;
-        }
-        String resolveActiveImportedScriptFileName = resolveActiveImportedScriptFileName(getStringCompat(defaultSharedPreferences, GameTestScriptPreferences.ACTIVE_IMPORTED_SCRIPT_FILE_KEY, readRawStringField(settingState, "debugActiveImportedTestScriptFileName")), booleanCompat, listImportedScripts);
-        Iterator<T> it = listImportedScripts.iterator();
-        while (true) {
-            if (!it.hasNext()) {
-                obj = null;
-                break;
-            }
-            obj = it.next();
-            if (Intrinsics.areEqual(((GameTestSavedScript) obj).getFileName(), resolveActiveImportedScriptFileName)) {
-                break;
-            }
-        }
-        GameTestSavedScript gameTestSavedScript = (GameTestSavedScript) obj;
-        String stringCompat2 = getStringCompat(defaultSharedPreferences, GameTestScriptPreferences.SCREENSHOT_PULL_PATH_KEY, readRawStringField(settingState, "debugGameTestScreenshotPullPath"));
-        if (stringCompat2 != null && (obj2 = StringsKt.trim((CharSequence) stringCompat2).toString()) != null) {
-            String str2 = obj2;
-            str = StringsKt.isBlank(str2) ? null : str2;
-        }
-        str = GameTestScriptPreferences.DEFAULT_SCREENSHOT_PULL_PATH;
-        String str3 = str;
-        Boolean bool2 = (Boolean) readRawField(settingState, "debugGameTestScreenshotButtonEnabled");
-        boolean booleanCompat2 = getBooleanCompat(defaultSharedPreferences, GameTestScriptPreferences.SCREENSHOT_BUTTON_ENABLED_KEY, bool2 != null ? bool2.booleanValue() : false);
-        Boolean bool3 = (Boolean) readRawField(settingState, "debugGameTestLogShareButtonEnabled");
-        boolean booleanCompat3 = getBooleanCompat(defaultSharedPreferences, GameTestScriptPreferences.LOG_SHARE_BUTTON_ENABLED_KEY, bool3 != null ? bool3.booleanValue() : false);
-        String stringCompat3 = getStringCompat(defaultSharedPreferences, GameTestScriptPreferences.SCREENSHOT_DEVICE_DIR_KEY, readRawStringField(settingState, "debugGameTestScreenshotDeviceDir"));
-        String str4 = (stringCompat3 == null || (r7 = StringsKt.trim((CharSequence) stringCompat3).toString()) == null) ? "" : "";
-        ConnectionData connectionData = (ConnectionData) readRawField(settingState, "connectionData");
-        ConnectionData connectionData2 = (connectionData == null || (normalizeConnectionData = normalizeConnectionData(connectionData)) == null) ? new ConnectionData(null, null, null, 7, null) : normalizeConnectionData;
-        boolean booleanCompat4 = getBooleanCompat(defaultSharedPreferences, "debug_auto_connect_test_server", settingState.getDebugAutoConnectTestServer());
-        boolean booleanCompat5 = getBooleanCompat(defaultSharedPreferences, GameTestScriptPreferences.AUTO_RUN_KEY, settingState.getDebugAutoRunTestScript());
-        if (booleanCompat && gameTestSavedScript != null) {
-            z2 = true;
-        }
-        return SettingState.copy$default(settingState, 0, 0, false, false, false, false, false, false, z, booleanCompat4, booleanCompat5, z2, (gameTestSavedScript == null || (displayName = gameTestSavedScript.getDisplayName()) == null) ? stringCompat : displayName, resolveActiveImportedScriptFileName, listImportedScripts, str3, booleanCompat2, booleanCompat3, str4, connectionData2, 255, null);
+    public final com.miami.game.core.settings.SettingState normalizeLoadedSettings(com.miami.game.core.settings.SettingState r28, boolean r29) {
+        /*
+            Method dump skipped, instructions count: 339
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.miami.game.core.settings.SettingsInteractor.normalizeLoadedSettings(com.miami.game.core.settings.SettingState, boolean):com.miami.game.core.settings.SettingState");
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final String resolveActiveImportedScriptFileName(String str, boolean z, List<GameTestSavedScript> list) {
         String str2 = (str == null || (str2 = StringsKt.trim((CharSequence) str).toString()) == null || StringsKt.isBlank(str2)) ? null : null;
         if (str2 != null) {
@@ -224,36 +168,58 @@ public final class SettingsInteractor {
         return str2;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* JADX WARN: Code restructure failed: missing block: B:15:0x0035, code lost:
-        if (r2 == null) goto L19;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:8:0x001d, code lost:
-        if (r1 == null) goto L20;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final ConnectionData normalizeConnectionData(ConnectionData connectionData) {
-        String port;
-        ConnectionData connectionData2 = new ConnectionData(null, null, null, 7, null);
-        String readRawStringField = readRawStringField(connectionData, "ip");
-        if (readRawStringField != null) {
-            if (StringsKt.isBlank(readRawStringField)) {
-                readRawStringField = null;
-            }
-        }
-        readRawStringField = connectionData2.getIp();
-        String readRawStringField2 = readRawStringField(connectionData, "port");
-        if (readRawStringField2 != null) {
-            port = StringsKt.isBlank(readRawStringField2) ? null : readRawStringField2;
-        }
-        port = connectionData2.getPort();
-        String readRawStringField3 = readRawStringField(connectionData, HintConstants.AUTOFILL_HINT_PASSWORD);
-        if (readRawStringField3 == null) {
-            readRawStringField3 = connectionData2.getPassword();
-        }
-        return new ConnectionData(readRawStringField, port, readRawStringField3);
+    public final com.miami.game.core.settings.ConnectionData normalizeConnectionData(com.miami.game.core.settings.ConnectionData r7) {
+        /*
+            r6 = this;
+            com.miami.game.core.settings.ConnectionData r0 = new com.miami.game.core.settings.ConnectionData
+            r4 = 7
+            r5 = 0
+            r1 = 0
+            r2 = 0
+            r3 = 0
+            r0.<init>(r1, r2, r3, r4, r5)
+            java.lang.String r1 = "ip"
+            java.lang.String r1 = r6.readRawStringField(r7, r1)
+            if (r1 == 0) goto L1f
+            r3 = r1
+            java.lang.CharSequence r3 = (java.lang.CharSequence) r3
+            boolean r3 = kotlin.text.StringsKt.isBlank(r3)
+            if (r3 != 0) goto L1c
+            goto L1d
+        L1c:
+            r1 = r2
+        L1d:
+            if (r1 != 0) goto L23
+        L1f:
+            java.lang.String r1 = r0.getIp()
+        L23:
+            java.lang.String r3 = "port"
+            java.lang.String r3 = r6.readRawStringField(r7, r3)
+            if (r3 == 0) goto L37
+            r4 = r3
+            java.lang.CharSequence r4 = (java.lang.CharSequence) r4
+            boolean r4 = kotlin.text.StringsKt.isBlank(r4)
+            if (r4 != 0) goto L35
+            r2 = r3
+        L35:
+            if (r2 != 0) goto L3b
+        L37:
+            java.lang.String r2 = r0.getPort()
+        L3b:
+            java.lang.String r3 = "password"
+            java.lang.String r6 = r6.readRawStringField(r7, r3)
+            if (r6 != 0) goto L47
+            java.lang.String r6 = r0.getPassword()
+        L47:
+            com.miami.game.core.settings.ConnectionData r7 = new com.miami.game.core.settings.ConnectionData
+            r7.<init>(r1, r2, r6)
+            return r7
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.miami.game.core.settings.SettingsInteractor.normalizeConnectionData(com.miami.game.core.settings.ConnectionData):com.miami.game.core.settings.ConnectionData");
     }
 
     private final String readRawStringField(Object obj, String str) {
@@ -265,7 +231,7 @@ public final class SettingsInteractor {
     }
 
     private final <T> T readRawField(Object obj, String str) {
-        Object m9974constructorimpl;
+        Object m9975constructorimpl;
         try {
             Result.Companion companion = Result.Companion;
             SettingsInteractor settingsInteractor = this;
@@ -276,15 +242,15 @@ public final class SettingsInteractor {
             if (obj2 == null) {
                 obj2 = null;
             }
-            m9974constructorimpl = Result.m9974constructorimpl(obj2);
+            m9975constructorimpl = Result.m9975constructorimpl(obj2);
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            m9974constructorimpl = Result.m9974constructorimpl(ResultKt.createFailure(th));
+            m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
         }
-        if (Result.m9980isFailureimpl(m9974constructorimpl)) {
+        if (Result.m9981isFailureimpl(m9975constructorimpl)) {
             return null;
         }
-        return (T) m9974constructorimpl;
+        return (T) m9975constructorimpl;
     }
 
     private final boolean getBooleanCompat(SharedPreferences sharedPreferences, String str, boolean z) {
@@ -295,11 +261,9 @@ public final class SettingsInteractor {
         return sharedPreferences.contains(str) ? sharedPreferences.getString(str, str2) : str2;
     }
 
-    /* compiled from: SettingsInteractor.kt */
     @Metadata(d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\f\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u0011"}, d2 = {"Lcom/miami/game/core/settings/SettingsInteractor$Companion;", "", "<init>", "()V", "SettingsKey", "", "USE_FULLSCREEN_KEY", "SHOW_FPS_KEY", "CHAT_PAGE_SIZE_KEY", "CHAT_FONT_SIZE_KEY", "CHAT_PRINT_TIMESTAMP_KEY", "AMBIENT_SOUNDS_KEY", "STREAMER_MODE_KEY", "DEBUG_AUTO_CONNECT_TEST_SERVER_KEY", "DEBUG_TEST_SERVER_IP_KEY", "DEBUG_TEST_SERVER_PORT_KEY", "DEBUG_TEST_SERVER_PASSWORD_KEY", "settings"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

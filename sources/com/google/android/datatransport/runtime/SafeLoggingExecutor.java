@@ -2,21 +2,18 @@ package com.google.android.datatransport.runtime;
 
 import com.google.android.datatransport.runtime.logging.Logging;
 import java.util.concurrent.Executor;
-/* loaded from: classes4.dex */
 class SafeLoggingExecutor implements Executor {
     private final Executor delegate;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public SafeLoggingExecutor(Executor executor) {
+    SafeLoggingExecutor(Executor executor) {
         this.delegate = executor;
     }
 
-    @Override // java.util.concurrent.Executor
+    @Override
     public void execute(Runnable runnable) {
         this.delegate.execute(new SafeLoggingRunnable(runnable));
     }
 
-    /* loaded from: classes4.dex */
     static class SafeLoggingRunnable implements Runnable {
         private final Runnable delegate;
 
@@ -24,7 +21,7 @@ class SafeLoggingExecutor implements Executor {
             this.delegate = runnable;
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             try {
                 this.delegate.run();

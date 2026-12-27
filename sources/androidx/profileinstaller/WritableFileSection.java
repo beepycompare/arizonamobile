@@ -1,13 +1,11 @@
 package androidx.profileinstaller;
-/* loaded from: classes3.dex */
 class WritableFileSection {
     final byte[] mContents;
     final int mExpectedInflateSize;
     final boolean mNeedsCompression;
     final FileSectionType mType;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public WritableFileSection(FileSectionType fileSectionType, int i, byte[] bArr, boolean z) {
+    WritableFileSection(FileSectionType fileSectionType, int i, byte[] bArr, boolean z) {
         this.mType = fileSectionType;
         this.mExpectedInflateSize = i;
         this.mContents = bArr;

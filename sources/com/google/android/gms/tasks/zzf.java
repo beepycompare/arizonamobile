@@ -1,8 +1,6 @@
 package com.google.android.gms.tasks;
 
 import java.util.concurrent.Executor;
-/* compiled from: com.google.android.gms:play-services-tasks@@18.4.0 */
-/* loaded from: classes4.dex */
 final class zzf<TResult, TContinuationResult> implements OnSuccessListener<TContinuationResult>, OnFailureListener, OnCanceledListener, zzq {
     private final Executor zza;
     private final Continuation zzb;
@@ -14,38 +12,36 @@ final class zzf<TResult, TContinuationResult> implements OnSuccessListener<TCont
         this.zzc = zzwVar;
     }
 
-    @Override // com.google.android.gms.tasks.OnCanceledListener
+    @Override
     public final void onCanceled() {
         this.zzc.zze();
     }
 
-    @Override // com.google.android.gms.tasks.OnFailureListener
+    @Override
     public final void onFailure(Exception exc) {
         this.zzc.zzc(exc);
     }
 
-    @Override // com.google.android.gms.tasks.OnSuccessListener
+    @Override
     public final void onSuccess(TContinuationResult tcontinuationresult) {
         this.zzc.zza(tcontinuationresult);
     }
 
-    @Override // com.google.android.gms.tasks.zzq
+    @Override
     public final void zza(Task task) {
         this.zza.execute(new zze(this, task));
     }
 
-    @Override // com.google.android.gms.tasks.zzq
+    @Override
     public final void zzb() {
         throw new UnsupportedOperationException();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ Continuation zzc() {
+    final Continuation zzc() {
         return this.zzb;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ zzw zzd() {
+    final zzw zzd() {
         return this.zzc;
     }
 }

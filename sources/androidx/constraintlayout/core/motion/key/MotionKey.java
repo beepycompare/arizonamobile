@@ -5,7 +5,6 @@ import androidx.constraintlayout.core.motion.utils.SplineSet;
 import androidx.constraintlayout.core.motion.utils.TypedValues;
 import java.util.HashMap;
 import java.util.HashSet;
-/* loaded from: classes2.dex */
 public abstract class MotionKey implements TypedValues {
     public static final String ALPHA = "alpha";
     public static final String CUSTOM = "CUSTOM";
@@ -27,8 +26,7 @@ public abstract class MotionKey implements TypedValues {
 
     public abstract void addValues(HashMap<String, SplineSet> hashMap);
 
-    @Override // 
-    /* renamed from: clone */
+    @Override
     public abstract MotionKey mo8640clone();
 
     public abstract void getAttributeNames(HashSet<String> hashSet);
@@ -36,12 +34,12 @@ public abstract class MotionKey implements TypedValues {
     public void setInterpolation(HashMap<String, Integer> hashMap) {
     }
 
-    @Override // androidx.constraintlayout.core.motion.utils.TypedValues
+    @Override
     public boolean setValue(int i, float f) {
         return false;
     }
 
-    @Override // androidx.constraintlayout.core.motion.utils.TypedValues
+    @Override
     public boolean setValue(int i, boolean z) {
         return false;
     }
@@ -61,13 +59,11 @@ public abstract class MotionKey implements TypedValues {
         return str.matches(str2);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public float toFloat(Object obj) {
+    float toFloat(Object obj) {
         return obj instanceof Float ? ((Float) obj).floatValue() : Float.parseFloat(obj.toString());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int toInt(Object obj) {
+    int toInt(Object obj) {
         return obj instanceof Integer ? ((Integer) obj).intValue() : Integer.parseInt(obj.toString());
     }
 
@@ -96,7 +92,7 @@ public abstract class MotionKey implements TypedValues {
         return this.mFramePosition;
     }
 
-    @Override // androidx.constraintlayout.core.motion.utils.TypedValues
+    @Override
     public boolean setValue(int i, int i2) {
         if (i != 100) {
             return false;
@@ -105,7 +101,7 @@ public abstract class MotionKey implements TypedValues {
         return true;
     }
 
-    @Override // androidx.constraintlayout.core.motion.utils.TypedValues
+    @Override
     public boolean setValue(int i, String str) {
         if (i != 101) {
             return false;

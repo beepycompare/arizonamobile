@@ -26,7 +26,6 @@ import com.google.android.material.navigation.NavigationBarDividerView;
 import com.google.android.material.navigation.NavigationBarItemView;
 import com.google.android.material.navigation.NavigationBarView;
 import com.google.android.material.resources.MaterialResources;
-/* loaded from: classes4.dex */
 public class NavigationRailView extends NavigationBarView {
     static final int COLLAPSED_MAX_ITEM_COUNT = 7;
     private static final TimeInterpolator CUBIC_BEZIER_INTERPOLATOR = new PathInterpolator(0.38f, 1.21f, 0.22f, 1.0f);
@@ -56,22 +55,22 @@ public class NavigationRailView extends NavigationBarView {
     private final boolean scrollingEnabled;
     private boolean submenuDividersEnabled;
 
-    @Override // com.google.android.material.navigation.NavigationBarView
+    @Override
     public int getCollapsedMaxItemCount() {
         return 7;
     }
 
-    @Override // com.google.android.material.navigation.NavigationBarView
+    @Override
     public int getMaxItemCount() {
         return Integer.MAX_VALUE;
     }
 
-    @Override // com.google.android.material.navigation.NavigationBarView
+    @Override
     protected boolean isSubMenuSupported() {
         return true;
     }
 
-    @Override // com.google.android.material.navigation.NavigationBarView
+    @Override
     public boolean shouldAddMenuView() {
         return true;
     }
@@ -184,26 +183,26 @@ public class NavigationRailView extends NavigationBarView {
         }
     }
 
-    @Override // com.google.android.material.navigation.NavigationBarView
+    @Override
     public void setItemIconGravity(int i) {
         this.collapsedIconGravity = i;
         this.expandedIconGravity = i;
         super.setItemIconGravity(i);
     }
 
-    @Override // com.google.android.material.navigation.NavigationBarView
+    @Override
     public int getItemIconGravity() {
         return getNavigationRailMenuView().getItemIconGravity();
     }
 
-    @Override // com.google.android.material.navigation.NavigationBarView
+    @Override
     public void setItemGravity(int i) {
         this.collapsedItemGravity = i;
         this.expandedItemGravity = i;
         super.setItemGravity(i);
     }
 
-    @Override // com.google.android.material.navigation.NavigationBarView
+    @Override
     public int getItemGravity() {
         return getNavigationRailMenuView().getItemGravity();
     }
@@ -251,8 +250,8 @@ public class NavigationRailView extends NavigationBarView {
     }
 
     private void applyWindowInsets() {
-        ViewUtils.doOnApplyWindowInsets(this, new ViewUtils.OnApplyWindowInsetsListener() { // from class: com.google.android.material.navigationrail.NavigationRailView.1
-            @Override // com.google.android.material.internal.ViewUtils.OnApplyWindowInsetsListener
+        ViewUtils.doOnApplyWindowInsets(this, new ViewUtils.OnApplyWindowInsetsListener() {
+            @Override
             public WindowInsetsCompat onApplyWindowInsets(View view, WindowInsetsCompat windowInsetsCompat, ViewUtils.RelativePadding relativePadding) {
                 Insets insets = windowInsetsCompat.getInsets(WindowInsetsCompat.Type.systemBars());
                 Insets insets2 = windowInsetsCompat.getInsets(WindowInsetsCompat.Type.displayCutout());
@@ -278,7 +277,6 @@ public class NavigationRailView extends NavigationBarView {
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public boolean shouldApplyWindowInsetPadding(Boolean bool) {
         return bool != null ? bool.booleanValue() : getFitsSystemWindows();
     }
@@ -295,7 +293,7 @@ public class NavigationRailView extends NavigationBarView {
         return i;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
+    @Override
     protected void onMeasure(int i, int i2) {
         int makeMinWidthSpec = makeMinWidthSpec(i);
         if (this.expanded) {
@@ -415,8 +413,7 @@ public class NavigationRailView extends NavigationBarView {
         return (NavigationRailMenuView) getMenuView();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.android.material.navigation.NavigationBarView
+    @Override
     public NavigationRailMenuView createNavigationBarMenuView(Context context) {
         return new NavigationRailMenuView(context);
     }
@@ -463,7 +460,7 @@ public class NavigationRailView extends NavigationBarView {
         addView(scrollView);
     }
 
-    @Override // android.view.View
+    @Override
     public boolean onTouchEvent(MotionEvent motionEvent) {
         super.onTouchEvent(motionEvent);
         return true;

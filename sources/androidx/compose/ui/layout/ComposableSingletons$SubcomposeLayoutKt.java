@@ -6,14 +6,12 @@ import androidx.compose.runtime.internal.ComposableLambdaKt;
 import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function2;
-/* compiled from: SubcomposeLayout.kt */
 @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class ComposableSingletons$SubcomposeLayoutKt {
     public static final ComposableSingletons$SubcomposeLayoutKt INSTANCE = new ComposableSingletons$SubcomposeLayoutKt();
-    private static Function2<Composer, Integer, Unit> lambda$641200809 = ComposableLambdaKt.composableLambdaInstance(641200809, false, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.ui.layout.ComposableSingletons$SubcomposeLayoutKt$lambda$641200809$1
-        @Override // kotlin.jvm.functions.Function2
-        public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    private static Function2<Composer, Integer, Unit> lambda$641200809 = ComposableLambdaKt.composableLambdaInstance(641200809, false, new Function2<Composer, Integer, Unit>() {
+        @Override
+        public Unit invoke(Composer composer, Integer num) {
             invoke(composer, num.intValue());
             return Unit.INSTANCE;
         }

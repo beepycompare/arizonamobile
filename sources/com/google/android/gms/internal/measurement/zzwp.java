@@ -1,10 +1,7 @@
 package com.google.android.gms.internal.measurement;
 
-import java.util.ArrayDeque;
 import java.util.Arrays;
 import java.util.Map;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 final class zzwp {
     private final int[] zza;
     private final zzwn zzb;
@@ -20,86 +17,16 @@ final class zzwp {
         this.zzc = zzwnVar;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x0021, code lost:
-        r6 = r7.zzd;
-        r7 = java.lang.Integer.valueOf(r3);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:12:0x002b, code lost:
-        if (r6.containsKey(r7) != false) goto L33;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:13:0x002d, code lost:
-        r0.zzc.zzd.put(r7, new com.google.android.gms.internal.measurement.zzwn(r1, 1073741824, null));
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:14:0x0039, code lost:
-        if (r5 == null) goto L32;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:15:0x003b, code lost:
-        r5.zzc = r0.zzc;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:17:0x0049, code lost:
-        if (r5 == null) goto L36;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:18:0x004b, code lost:
-        r5.zzc = r0.zzc;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:19:0x004f, code lost:
-        r0.zzd = r1;
-        r0.zze++;
-        r0.zzb();
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static zzwp zza(int[] iArr) {
-        int i;
-        zzwp zzwpVar = new zzwp(iArr);
-        int i2 = 0;
-        while (i2 < iArr.length) {
-            zzwpVar.zzf++;
-            int[] iArr2 = zzwpVar.zza;
-            int i3 = iArr2[i2];
-            while (true) {
-                zzwn zzwnVar = null;
-                while (true) {
-                    if (zzwpVar.zzf > 0) {
-                        int i4 = zzwpVar.zze;
-                        zzwn zzwnVar2 = zzwpVar.zzc;
-                        if (i4 == 0) {
-                            break;
-                        }
-                        int i5 = ((zzwn) zzwnVar2.zzd.get(Integer.valueOf(iArr2[zzwpVar.zzd]))).zza;
-                        int i6 = zzwpVar.zze;
-                        if (iArr2[i5 + i6] != i3) {
-                            zzwn zzwnVar3 = (zzwn) zzwpVar.zzc.zzd.get(Integer.valueOf(iArr2[zzwpVar.zzd]));
-                            zzwn zzwnVar4 = new zzwn(zzwnVar3.zza, (zzwpVar.zze + i) - 1, null);
-                            zzwpVar.zzc.zzd.put(Integer.valueOf(iArr2[zzwpVar.zzd]), zzwnVar4);
-                            Map map = zzwnVar4.zzd;
-                            int i7 = zzwnVar4.zzb + 1;
-                            map.put(Integer.valueOf(iArr2[i7]), zzwnVar3);
-                            zzwnVar3.zza = i7;
-                            if (zzwnVar != null) {
-                                zzwnVar.zzc = zzwnVar4;
-                            }
-                            map.put(Integer.valueOf(i3), new zzwn(i2, 1073741824, null));
-                            zzwpVar.zzf--;
-                            zzwpVar.zzc();
-                            zzwnVar = zzwnVar4;
-                        } else {
-                            if (zzwnVar != null) {
-                                zzwnVar.zzc = zzwpVar.zzc;
-                            }
-                            zzwpVar.zze = i6 + 1;
-                            zzwpVar.zzb();
-                        }
-                    }
-                }
-                zzwpVar.zzf--;
-                zzwpVar.zzc();
-            }
-            i2++;
-        }
-        return zzwpVar;
+    static com.google.android.gms.internal.measurement.zzwp zza(int[] r12) {
+        /*
+            Method dump skipped, instructions count: 226
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.gms.internal.measurement.zzwp.zza(int[]):com.google.android.gms.internal.measurement.zzwp");
     }
 
     private final void zze(zzwn zzwnVar, StringBuilder sb) {
@@ -181,62 +108,117 @@ final class zzwp {
         zzb();
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:13:0x0058, code lost:
-        if (zzf(r9, r10, r5, (r5 + r10) - r9) != false) goto L20;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:19:0x0076  */
-    /* JADX WARN: Removed duplicated region for block: B:38:0x0077 A[SYNTHETIC] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final zzwo zzd() {
-        int i;
-        int i2;
-        zzwm zzwmVar;
-        ArrayDeque arrayDeque = new ArrayDeque();
-        zzwn zzwnVar = this.zzb;
-        zzwm zzwmVar2 = new zzwm(zzwnVar, 0, -1, -1, null);
-        arrayDeque.push(zzwmVar2);
-        while (!arrayDeque.isEmpty()) {
-            zzwm zzwmVar3 = (zzwm) arrayDeque.pop();
-            for (zzwn zzwnVar2 : zzwmVar3.zzd.zzd.values()) {
-                int i3 = zzwmVar3.zzb;
-                int i4 = zzwmVar3.zzc;
-                int i5 = zzwnVar2.zza;
-                int i6 = zzwnVar2.zzb;
-                if (!zzf(i3, i4, i5, i6)) {
-                    if (zzwnVar2.zzd.isEmpty()) {
-                        int i7 = zzwnVar2.zza;
-                    }
-                    zzwmVar = new zzwm(zzwnVar2, 1, zzwnVar2.zza, i6, null);
-                    if (zzwmVar2.zza >= zzwmVar.zza) {
-                        zzwmVar2 = zzwmVar;
-                    }
-                    arrayDeque.push(zzwmVar);
-                }
-                zzwmVar = new zzwm(zzwnVar2, zzwmVar3.zza + 1, i3, i4, null);
-                if (zzwmVar2.zza >= zzwmVar.zza) {
-                }
-                arrayDeque.push(zzwmVar);
-            }
-        }
-        int[] iArr = this.zza;
-        int min = Math.min(iArr.length, zzwmVar2.zzc + 1);
-        int i8 = 0;
-        loop2: while (true) {
-            i = zzwmVar2.zzb;
-            i2 = min - i;
-            zzwnVar = (zzwn) zzwnVar.zzd.get(Integer.valueOf(iArr[(i8 % i2) + i]));
-            if (zzwnVar == null) {
-                break;
-            }
-            for (int i9 = zzwnVar.zza; i9 < zzwnVar.zzb + 1 && i9 < iArr.length; i9++) {
-                if (iArr[(i8 % i2) + i] != iArr[i9]) {
-                    break loop2;
-                }
-                i8++;
-            }
-        }
-        return new zzwo(i, min, i8 / i2);
+    public final com.google.android.gms.internal.measurement.zzwo zzd() {
+        /*
+            r12 = this;
+            java.util.ArrayDeque r0 = new java.util.ArrayDeque
+            r0.<init>()
+            com.google.android.gms.internal.measurement.zzwm r1 = new com.google.android.gms.internal.measurement.zzwm
+            com.google.android.gms.internal.measurement.zzwn r2 = r12.zzb
+            r5 = -1
+            r6 = 0
+            r3 = 0
+            r4 = -1
+            r1.<init>(r2, r3, r4, r5, r6)
+            r0.push(r1)
+        L13:
+            boolean r3 = r0.isEmpty()
+            if (r3 != 0) goto L7b
+            java.lang.Object r3 = r0.pop()
+            com.google.android.gms.internal.measurement.zzwm r3 = (com.google.android.gms.internal.measurement.zzwm) r3
+            com.google.android.gms.internal.measurement.zzwn r4 = r3.zzd
+            java.util.Map r4 = r4.zzd
+            java.util.Collection r4 = r4.values()
+            java.util.Iterator r4 = r4.iterator()
+        L2b:
+            boolean r5 = r4.hasNext()
+            if (r5 == 0) goto L13
+            java.lang.Object r5 = r4.next()
+            r7 = r5
+            com.google.android.gms.internal.measurement.zzwn r7 = (com.google.android.gms.internal.measurement.zzwn) r7
+            int r9 = r3.zzb
+            int r10 = r3.zzc
+            int r5 = r7.zza
+            r6 = r10
+            int r10 = r7.zzb
+            boolean r5 = r12.zzf(r9, r6, r5, r10)
+            if (r5 != 0) goto L65
+            java.util.Map r5 = r7.zzd
+            boolean r5 = r5.isEmpty()
+            if (r5 == 0) goto L5b
+            int r5 = r7.zza
+            int r8 = r5 + r6
+            int r8 = r8 - r9
+            boolean r5 = r12.zzf(r9, r6, r5, r8)
+            if (r5 == 0) goto L5b
+            goto L65
+        L5b:
+            com.google.android.gms.internal.measurement.zzwm r6 = new com.google.android.gms.internal.measurement.zzwm
+            int r9 = r7.zza
+            r11 = 0
+            r8 = 1
+            r6.<init>(r7, r8, r9, r10, r11)
+            goto L70
+        L65:
+            r10 = r6
+            com.google.android.gms.internal.measurement.zzwm r6 = new com.google.android.gms.internal.measurement.zzwm
+            int r5 = r3.zza
+            int r8 = r5 + 1
+            r11 = 0
+            r6.<init>(r7, r8, r9, r10, r11)
+        L70:
+            int r5 = r1.zza
+            int r7 = r6.zza
+            if (r5 >= r7) goto L77
+            r1 = r6
+        L77:
+            r0.push(r6)
+            goto L2b
+        L7b:
+            int[] r12 = r12.zza
+            int r0 = r1.zzc
+            int r0 = r0 + 1
+            int r3 = r12.length
+            int r0 = java.lang.Math.min(r3, r0)
+            r3 = 0
+        L87:
+            int r4 = r1.zzb
+            int r5 = r0 - r4
+            int r6 = r3 % r5
+            int r6 = r6 + r4
+            r6 = r12[r6]
+            java.util.Map r2 = r2.zzd
+            java.lang.Integer r6 = java.lang.Integer.valueOf(r6)
+            java.lang.Object r2 = r2.get(r6)
+            com.google.android.gms.internal.measurement.zzwn r2 = (com.google.android.gms.internal.measurement.zzwn) r2
+            if (r2 != 0) goto L9f
+            goto Lb8
+        L9f:
+            int r6 = r2.zza
+        La1:
+            int r7 = r2.zzb
+            int r7 = r7 + 1
+            if (r6 >= r7) goto L87
+            int r7 = r12.length
+            if (r6 >= r7) goto L87
+            int r7 = r3 % r5
+            int r7 = r7 + r4
+            r7 = r12[r7]
+            r8 = r12[r6]
+            if (r7 != r8) goto Lb8
+            int r3 = r3 + 1
+            int r6 = r6 + 1
+            goto La1
+        Lb8:
+            com.google.android.gms.internal.measurement.zzwo r12 = new com.google.android.gms.internal.measurement.zzwo
+            int r3 = r3 / r5
+            r12.<init>(r4, r0, r3)
+            return r12
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.gms.internal.measurement.zzwp.zzd():com.google.android.gms.internal.measurement.zzwo");
     }
 }

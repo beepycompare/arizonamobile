@@ -1,13 +1,11 @@
 package androidx.constraintlayout.core.motion.utils;
-/* loaded from: classes2.dex */
 public class Schlick extends Easing {
     private static final boolean DEBUG = false;
     double mEps;
     double mS;
     double mT;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Schlick(String str) {
+    Schlick(String str) {
         this.mStr = str;
         int indexOf = str.indexOf(40);
         int indexOf2 = str.indexOf(44, indexOf);
@@ -30,12 +28,12 @@ public class Schlick extends Easing {
         return i < 0 ? ((d3 * d2) * d2) / ((((d2 - d) * d3) + d) * ((d3 * (d2 - d)) + d)) : (((d2 - 1.0d) * d3) * (d2 - 1.0d)) / (((((-d3) * (d2 - d)) - d) + 1.0d) * ((((-d3) * (d2 - d)) - d) + 1.0d));
     }
 
-    @Override // androidx.constraintlayout.core.motion.utils.Easing
+    @Override
     public double getDiff(double d) {
         return dfunc(d);
     }
 
-    @Override // androidx.constraintlayout.core.motion.utils.Easing
+    @Override
     public double get(double d) {
         return func(d);
     }

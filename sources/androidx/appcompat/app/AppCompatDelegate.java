@@ -34,7 +34,6 @@ import java.util.Iterator;
 import java.util.Objects;
 import java.util.Queue;
 import java.util.concurrent.Executor;
-/* loaded from: classes.dex */
 public abstract class AppCompatDelegate {
     static final String APP_LOCALES_META_DATA_HOLDER_SERVICE_NAME = "androidx.appcompat.app.AppLocalesMetadataHolderService";
     static final boolean DEBUG = false;
@@ -62,7 +61,6 @@ public abstract class AppCompatDelegate {
     private static final Object sAppLocalesStorageSyncLock = new Object();
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes.dex */
     public @interface NightMode {
     }
 
@@ -144,9 +142,7 @@ public abstract class AppCompatDelegate {
 
     public abstract ActionMode startSupportActionMode(ActionMode.Callback callback);
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes.dex */
-    public static class SerialExecutor implements Executor {
+    static class SerialExecutor implements Executor {
         Runnable mActive;
         final Executor mExecutor;
         private final Object mLock = new Object();
@@ -156,11 +152,11 @@ public abstract class AppCompatDelegate {
             this.mExecutor = executor;
         }
 
-        @Override // java.util.concurrent.Executor
+        @Override
         public void execute(final Runnable runnable) {
             synchronized (this.mLock) {
-                this.mTasks.add(new Runnable() { // from class: androidx.appcompat.app.AppCompatDelegate$SerialExecutor$$ExternalSyntheticLambda0
-                    @Override // java.lang.Runnable
+                this.mTasks.add(new Runnable() {
+                    @Override
                     public final void run() {
                         AppCompatDelegate.SerialExecutor.this.m7x45c145d(runnable);
                     }
@@ -171,9 +167,7 @@ public abstract class AppCompatDelegate {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$execute$0$androidx-appcompat-app-AppCompatDelegate$SerialExecutor  reason: not valid java name */
-        public /* synthetic */ void m7x45c145d(Runnable runnable) {
+        void m7x45c145d(Runnable runnable) {
             try {
                 runnable.run();
             } finally {
@@ -192,12 +186,11 @@ public abstract class AppCompatDelegate {
         }
     }
 
-    /* loaded from: classes.dex */
     static class ThreadPerTaskExecutor implements Executor {
         ThreadPerTaskExecutor() {
         }
 
-        @Override // java.util.concurrent.Executor
+        @Override
         public void execute(Runnable runnable) {
             new Thread(runnable).start();
         }
@@ -217,6 +210,9 @@ public abstract class AppCompatDelegate {
 
     public static AppCompatDelegate create(Context context, Activity activity, AppCompatCallback appCompatCallback) {
         return new AppCompatDelegateImpl(context, activity, appCompatCallback);
+    }
+
+    AppCompatDelegate() {
     }
 
     public Context attachBaseContext2(Context context) {
@@ -271,13 +267,11 @@ public abstract class AppCompatDelegate {
         return sDefaultNightMode;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static LocaleListCompat getRequestedAppLocales() {
+    static LocaleListCompat getRequestedAppLocales() {
         return sRequestedAppLocales;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static LocaleListCompat getStoredAppLocales() {
+    static LocaleListCompat getStoredAppLocales() {
         return sStoredAppLocales;
     }
 
@@ -302,8 +296,7 @@ public abstract class AppCompatDelegate {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean isAutoStorageOptedIn(Context context) {
+    static boolean isAutoStorageOptedIn(Context context) {
         if (sIsAutoStoreLocalesOptedIn == null) {
             try {
                 ServiceInfo serviceInfo = AppLocalesMetadataHolderService.getServiceInfo(context);
@@ -318,25 +311,23 @@ public abstract class AppCompatDelegate {
         return sIsAutoStoreLocalesOptedIn.booleanValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void asyncExecuteSyncRequestedAndStoredLocales(final Context context) {
-        sSerialExecutorForLocalesStorage.execute(new Runnable() { // from class: androidx.appcompat.app.AppCompatDelegate$$ExternalSyntheticLambda1
-            @Override // java.lang.Runnable
+    void asyncExecuteSyncRequestedAndStoredLocales(final Context context) {
+        sSerialExecutorForLocalesStorage.execute(new Runnable() {
+            @Override
             public final void run() {
                 AppCompatDelegate.syncRequestedAndStoredLocales(context);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
     public static void syncRequestedAndStoredLocales(final Context context) {
         if (isAutoStorageOptedIn(context)) {
             if (Build.VERSION.SDK_INT >= 33) {
                 if (sIsFrameworkSyncChecked) {
                     return;
                 }
-                sSerialExecutorForLocalesStorage.execute(new Runnable() { // from class: androidx.appcompat.app.AppCompatDelegate$$ExternalSyntheticLambda0
-                    @Override // java.lang.Runnable
+                sSerialExecutorForLocalesStorage.execute(new Runnable() {
+                    @Override
                     public final void run() {
                         AppCompatDelegate.lambda$syncRequestedAndStoredLocales$1(context);
                     }
@@ -362,8 +353,7 @@ public abstract class AppCompatDelegate {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ void lambda$syncRequestedAndStoredLocales$1(Context context) {
+    static void lambda$syncRequestedAndStoredLocales$1(Context context) {
         syncLocalesToFramework(context);
         sIsFrameworkSyncChecked = true;
     }
@@ -376,16 +366,14 @@ public abstract class AppCompatDelegate {
         return VectorEnabledTintResources.isCompatVectorFromResourcesEnabled();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void addActiveDelegate(AppCompatDelegate appCompatDelegate) {
+    static void addActiveDelegate(AppCompatDelegate appCompatDelegate) {
         synchronized (sActivityDelegatesLock) {
             removeDelegateFromActives(appCompatDelegate);
             sActivityDelegates.add(new WeakReference<>(appCompatDelegate));
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void removeActivityDelegate(AppCompatDelegate appCompatDelegate) {
+    static void removeActivityDelegate(AppCompatDelegate appCompatDelegate) {
         synchronized (sActivityDelegatesLock) {
             removeDelegateFromActives(appCompatDelegate);
         }
@@ -441,9 +429,7 @@ public abstract class AppCompatDelegate {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes.dex */
-    public static class Api24Impl {
+    static class Api24Impl {
         private Api24Impl() {
         }
 
@@ -452,9 +438,7 @@ public abstract class AppCompatDelegate {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes.dex */
-    public static class Api33Impl {
+    static class Api33Impl {
         private Api33Impl() {
         }
 

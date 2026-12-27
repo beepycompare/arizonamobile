@@ -1,7 +1,6 @@
 package androidx.constraintlayout.core.dsl;
 
 import androidx.constraintlayout.core.motion.utils.TypedValues;
-/* loaded from: classes2.dex */
 public class KeyCycle extends KeyAttribute {
     private static final String TAG = "KeyCycle";
     private float mWaveOffset;
@@ -9,7 +8,6 @@ public class KeyCycle extends KeyAttribute {
     private float mWavePhase;
     private Wave mWaveShape;
 
-    /* loaded from: classes2.dex */
     public enum Wave {
         SIN,
         SQUARE,
@@ -60,9 +58,8 @@ public class KeyCycle extends KeyAttribute {
         this.mWavePhase = f;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.constraintlayout.core.dsl.KeyAttribute
-    public void attributesToString(StringBuilder sb) {
+    @Override
+    protected void attributesToString(StringBuilder sb) {
         super.attributesToString(sb);
         if (this.mWaveShape != null) {
             sb.append("shape:'").append(this.mWaveShape).append("',\n");

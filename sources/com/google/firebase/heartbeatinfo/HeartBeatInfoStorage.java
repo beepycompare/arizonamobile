@@ -18,12 +18,10 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
-import kotlin.UByte$$ExternalSyntheticBackport0;
+import kotlin.UByte$$ExternalSyntheticBackportN;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public class HeartBeatInfoStorage {
+class HeartBeatInfoStorage {
     private static final String HEARTBEAT_PREFERENCES_NAME = "FirebaseHeartBeat";
     private static final int HEART_BEAT_COUNT_LIMIT = 30;
     private static final String PREFERENCES_NAME = "FirebaseAppHeartBeat";
@@ -45,28 +43,25 @@ public class HeartBeatInfoStorage {
         return ((Long) this.firebaseDataStore.getSync(HEART_BEAT_COUNT_TAG, 0L)).intValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public synchronized void deleteAllHeartBeats() {
-        this.firebaseDataStore.editSync(new Function1() { // from class: com.google.firebase.heartbeatinfo.HeartBeatInfoStorage$$ExternalSyntheticLambda3
-            @Override // kotlin.jvm.functions.Function1
+    synchronized void deleteAllHeartBeats() {
+        this.firebaseDataStore.editSync(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
-                return HeartBeatInfoStorage.this.m9779xe97e9b5a((MutablePreferences) obj);
+                return HeartBeatInfoStorage.this.m9780xe97e9b5a((MutablePreferences) obj);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$deleteAllHeartBeats$0$com-google-firebase-heartbeatinfo-HeartBeatInfoStorage  reason: not valid java name */
-    public /* synthetic */ Unit m9779xe97e9b5a(MutablePreferences mutablePreferences) {
-        Set m10046m;
+    Unit m9780xe97e9b5a(MutablePreferences mutablePreferences) {
+        Set mNm;
         long j = 0;
         for (Map.Entry<Preferences.Key<?>, Object> entry : mutablePreferences.asMap().entrySet()) {
             if (entry.getValue() instanceof Set) {
                 Preferences.Key<?> key = entry.getKey();
                 String formattedDate = getFormattedDate(System.currentTimeMillis());
                 if (((Set) entry.getValue()).contains(formattedDate)) {
-                    m10046m = UByte$$ExternalSyntheticBackport0.m10046m(new Object[]{formattedDate});
-                    mutablePreferences.set(key, m10046m);
+                    mNm = UByte$$ExternalSyntheticBackportN.mNm(new Object[]{formattedDate});
+                    mutablePreferences.set(key, mNm);
                     j++;
                 } else {
                     mutablePreferences.remove(key);
@@ -81,8 +76,7 @@ public class HeartBeatInfoStorage {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public synchronized List<HeartBeatResult> getAllHeartBeats() {
+    synchronized List<HeartBeatResult> getAllHeartBeats() {
         ArrayList arrayList;
         arrayList = new ArrayList();
         String formattedDate = getFormattedDate(System.currentTimeMillis());
@@ -134,20 +128,17 @@ public class HeartBeatInfoStorage {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public synchronized void postHeartBeatCleanUp() {
+    synchronized void postHeartBeatCleanUp() {
         final String formattedDate = getFormattedDate(System.currentTimeMillis());
-        this.firebaseDataStore.editSync(new Function1() { // from class: com.google.firebase.heartbeatinfo.HeartBeatInfoStorage$$ExternalSyntheticLambda4
-            @Override // kotlin.jvm.functions.Function1
+        this.firebaseDataStore.editSync(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
-                return HeartBeatInfoStorage.this.m9780x44e9f764(formattedDate, (MutablePreferences) obj);
+                return HeartBeatInfoStorage.this.m9781x44e9f764(formattedDate, (MutablePreferences) obj);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$postHeartBeatCleanUp$1$com-google-firebase-heartbeatinfo-HeartBeatInfoStorage  reason: not valid java name */
-    public /* synthetic */ Unit m9780x44e9f764(String str, MutablePreferences mutablePreferences) {
+    Unit m9781x44e9f764(String str, MutablePreferences mutablePreferences) {
         mutablePreferences.set(LAST_STORED_DATE, str);
         removeStoredDate(mutablePreferences, str);
         return null;
@@ -160,21 +151,18 @@ public class HeartBeatInfoStorage {
         return new SimpleDateFormat("yyyy-MM-dd", Locale.UK).format(new Date(j));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public synchronized void storeHeartBeat(long j, final String str) {
+    synchronized void storeHeartBeat(long j, final String str) {
         final String formattedDate = getFormattedDate(j);
         final Preferences.Key<Set<String>> stringSetKey = PreferencesKeys.stringSetKey(str);
-        this.firebaseDataStore.editSync(new Function1() { // from class: com.google.firebase.heartbeatinfo.HeartBeatInfoStorage$$ExternalSyntheticLambda2
-            @Override // kotlin.jvm.functions.Function1
+        this.firebaseDataStore.editSync(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
-                return HeartBeatInfoStorage.this.m9781x76ccc570(formattedDate, str, stringSetKey, (MutablePreferences) obj);
+                return HeartBeatInfoStorage.this.m9782x76ccc570(formattedDate, str, stringSetKey, (MutablePreferences) obj);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$storeHeartBeat$2$com-google-firebase-heartbeatinfo-HeartBeatInfoStorage  reason: not valid java name */
-    public /* synthetic */ Unit m9781x76ccc570(String str, String str2, Preferences.Key key, MutablePreferences mutablePreferences) {
+    Unit m9782x76ccc570(String str, String str2, Preferences.Key key, MutablePreferences mutablePreferences) {
         Preferences.Key<String> key2 = LAST_STORED_DATE;
         if (((String) JavaDataStorageKt.getOrDefault(mutablePreferences, key2, "")).equals(str)) {
             Preferences.Key<Set<String>> storedUserAgentString = getStoredUserAgentString(mutablePreferences, str);
@@ -228,16 +216,15 @@ public class HeartBeatInfoStorage {
     }
 
     synchronized void updateGlobalHeartBeat(final long j) {
-        this.firebaseDataStore.editSync(new Function1() { // from class: com.google.firebase.heartbeatinfo.HeartBeatInfoStorage$$ExternalSyntheticLambda5
-            @Override // kotlin.jvm.functions.Function1
+        this.firebaseDataStore.editSync(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return HeartBeatInfoStorage.lambda$updateGlobalHeartBeat$3(j, (MutablePreferences) obj);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ Unit lambda$updateGlobalHeartBeat$3(long j, MutablePreferences mutablePreferences) {
+    static Unit lambda$updateGlobalHeartBeat$3(long j, MutablePreferences mutablePreferences) {
         mutablePreferences.set(GLOBAL, Long.valueOf(j));
         return null;
     }
@@ -254,8 +241,7 @@ public class HeartBeatInfoStorage {
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public synchronized boolean shouldSendGlobalHeartBeat(long j) {
+    synchronized boolean shouldSendGlobalHeartBeat(long j) {
         return shouldSendSdkHeartBeat(GLOBAL, j);
     }
 }

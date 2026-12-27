@@ -11,17 +11,14 @@ import java.util.List;
 import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
-/* compiled from: AnnotatedStringResolveInlineContent.kt */
 @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 final class AnnotatedStringResolveInlineContentKt$InlineChildren$1$2$1 implements MeasurePolicy {
     public static final AnnotatedStringResolveInlineContentKt$InlineChildren$1$2$1 INSTANCE = new AnnotatedStringResolveInlineContentKt$InlineChildren$1$2$1();
 
     AnnotatedStringResolveInlineContentKt$InlineChildren$1$2$1() {
     }
 
-    @Override // androidx.compose.ui.layout.MeasurePolicy
-    /* renamed from: measure-3p2s80s */
+    @Override
     public final MeasureResult mo41measure3p2s80s(MeasureScope measureScope, List<? extends Measurable> list, long j) {
         ArrayList arrayList = new ArrayList(list.size());
         int size = list.size();
@@ -29,16 +26,15 @@ final class AnnotatedStringResolveInlineContentKt$InlineChildren$1$2$1 implement
             arrayList.add(list.get(i).mo6818measureBRTryo0(j));
         }
         final ArrayList arrayList2 = arrayList;
-        return MeasureScope.layout$default(measureScope, Constraints.m8113getMaxWidthimpl(j), Constraints.m8112getMaxHeightimpl(j), null, new Function1() { // from class: androidx.compose.foundation.text.AnnotatedStringResolveInlineContentKt$InlineChildren$1$2$1$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        return MeasureScope.layout$default(measureScope, Constraints.m8113getMaxWidthimpl(j), Constraints.m8112getMaxHeightimpl(j), null, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return AnnotatedStringResolveInlineContentKt$InlineChildren$1$2$1.measure_3p2s80s$lambda$1(arrayList2, (Placeable.PlacementScope) obj);
             }
         }, 4, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit measure_3p2s80s$lambda$1(List list, Placeable.PlacementScope placementScope) {
+    static final Unit measure_3p2s80s$lambda$1(List list, Placeable.PlacementScope placementScope) {
         int size = list.size();
         for (int i = 0; i < size; i++) {
             Placeable.PlacementScope.placeRelative$default(placementScope, (Placeable) list.get(i), 0, 0, 0.0f, 4, null);

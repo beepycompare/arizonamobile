@@ -6,43 +6,38 @@ import com.google.errorprone.annotations.concurrent.LazyInit;
 import java.util.Comparator;
 import java.util.NavigableSet;
 import javax.annotation.CheckForNull;
-/* JADX INFO: Access modifiers changed from: package-private */
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
-public final class UnmodifiableSortedMultiset<E> extends Multisets.UnmodifiableMultiset<E> implements SortedMultiset<E> {
+final class UnmodifiableSortedMultiset<E> extends Multisets.UnmodifiableMultiset<E> implements SortedMultiset<E> {
     private static final long serialVersionUID = 0;
     @CheckForNull
     @LazyInit
     private transient UnmodifiableSortedMultiset<E> descendingMultiset;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public UnmodifiableSortedMultiset(SortedMultiset<E> delegate) {
+    UnmodifiableSortedMultiset(SortedMultiset<E> delegate) {
         super(delegate);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.common.collect.Multisets.UnmodifiableMultiset, com.google.common.collect.ForwardingMultiset, com.google.common.collect.ForwardingCollection, com.google.common.collect.ForwardingObject
+    @Override
     public SortedMultiset<E> delegate() {
         return (SortedMultiset) super.delegate();
     }
 
-    @Override // com.google.common.collect.SortedMultiset, com.google.common.collect.SortedIterable
+    @Override
     public Comparator<? super E> comparator() {
         return delegate().comparator();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.Multisets.UnmodifiableMultiset
+    @Override
     public NavigableSet<E> createElementSet() {
         return Sets.unmodifiableNavigableSet(delegate().elementSet());
     }
 
-    @Override // com.google.common.collect.Multisets.UnmodifiableMultiset, com.google.common.collect.ForwardingMultiset, com.google.common.collect.Multiset
+    @Override
     public NavigableSet<E> elementSet() {
         return (NavigableSet) super.elementSet();
     }
 
-    @Override // com.google.common.collect.SortedMultiset
+    @Override
     public SortedMultiset<E> descendingMultiset() {
         UnmodifiableSortedMultiset<E> unmodifiableSortedMultiset = this.descendingMultiset;
         if (unmodifiableSortedMultiset == null) {
@@ -54,41 +49,41 @@ public final class UnmodifiableSortedMultiset<E> extends Multisets.UnmodifiableM
         return unmodifiableSortedMultiset;
     }
 
-    @Override // com.google.common.collect.SortedMultiset
+    @Override
     @CheckForNull
     public Multiset.Entry<E> firstEntry() {
         return delegate().firstEntry();
     }
 
-    @Override // com.google.common.collect.SortedMultiset
+    @Override
     @CheckForNull
     public Multiset.Entry<E> lastEntry() {
         return delegate().lastEntry();
     }
 
-    @Override // com.google.common.collect.SortedMultiset
+    @Override
     @CheckForNull
     public Multiset.Entry<E> pollFirstEntry() {
         throw new UnsupportedOperationException();
     }
 
-    @Override // com.google.common.collect.SortedMultiset
+    @Override
     @CheckForNull
     public Multiset.Entry<E> pollLastEntry() {
         throw new UnsupportedOperationException();
     }
 
-    @Override // com.google.common.collect.SortedMultiset
+    @Override
     public SortedMultiset<E> headMultiset(@ParametricNullness E upperBound, BoundType boundType) {
         return Multisets.unmodifiableSortedMultiset(delegate().headMultiset(upperBound, boundType));
     }
 
-    @Override // com.google.common.collect.SortedMultiset
+    @Override
     public SortedMultiset<E> subMultiset(@ParametricNullness E lowerBound, BoundType lowerBoundType, @ParametricNullness E upperBound, BoundType upperBoundType) {
         return Multisets.unmodifiableSortedMultiset(delegate().subMultiset(lowerBound, lowerBoundType, upperBound, upperBoundType));
     }
 
-    @Override // com.google.common.collect.SortedMultiset
+    @Override
     public SortedMultiset<E> tailMultiset(@ParametricNullness E lowerBound, BoundType boundType) {
         return Multisets.unmodifiableSortedMultiset(delegate().tailMultiset(lowerBound, boundType));
     }

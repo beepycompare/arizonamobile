@@ -21,9 +21,7 @@ import ru.mrlargha.commonui.core.UIElementID;
 import ru.mrlargha.commonui.elements.menu.model.PersonStatisticData;
 import ru.mrlargha.commonui.utils.MapperKt;
 import ru.mrlargha.commonui.utils.UtilsKt;
-/* compiled from: Menu.kt */
 @Metadata(d1 = {"\u0000R\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0002\u0018\u00002\u00020\u0001:\u0001%B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\b\u0010\u0017\u001a\u00020\u0018H\u0002J\f\u0010\u0019\u001a\u00020\u0018H\u0003b\u0002\b\u001aJ\u0014\u0010\u001b\u001a\u00020\u00182\u0006\u0010\u001c\u001a\u00020\u001dH\u0003b\u0002\b\u001aJ\u0018\u0010\u001e\u001a\u00020\u00182\u0006\u0010\u001c\u001a\u00020\u001f2\u0006\u0010 \u001a\u00020\u0005H\u0016J\u0018\u0010!\u001a\u00020\u00182\u0006\u0010\"\u001a\u00020\u00052\u0006\u0010#\u001a\u00020$H\u0002R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0014\u001a\u00020\u0015X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006&"}, d2 = {"Lru/mrlargha/commonui/elements/menu/Menu;", "Lru/mrlargha/commonui/core/SAMPUIElement;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "<init>", "(Landroid/app/Activity;I)V", "menuLayout", "Landroidx/constraintlayout/widget/ConstraintLayout;", "donateButton", "Landroid/widget/RelativeLayout;", "helpButton", "personStatisticButton", "skillsButton", "awardsButton", "animationsButton", "navigatorButton", "employmentHistoryButton", "questsButton", "questsText", "Landroid/widget/TextView;", "settingsButton", "setupButtonsNavigation", "", "showPersonStatisticLoader", "Landroidx/annotation/MainThread;", "setPersonStatisticInfo", "data", "Lru/mrlargha/commonui/elements/menu/model/PersonStatisticData;", "onBackendMessageHandled", "", "subId", "clickMenuButton", "buttonId", "buttonView", "Landroid/view/View;", "Spawner", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class Menu extends SAMPUIElement {
     private final RelativeLayout animationsButton;
     private final RelativeLayout awardsButton;
@@ -38,7 +36,6 @@ public final class Menu extends SAMPUIElement {
     private final RelativeLayout settingsButton;
     private final RelativeLayout skillsButton;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public Menu(Activity targetActivity, final int i) {
         super(targetActivity, i);
         Intrinsics.checkNotNullParameter(targetActivity, "targetActivity");
@@ -81,8 +78,8 @@ public final class Menu extends SAMPUIElement {
         this.settingsButton = (RelativeLayout) findViewById11;
         constraintLayout.setClickable(true);
         SAMPUIElement.addViewToConstraintLayout$default(this, constraintLayout, -1, -1, false, 8, null);
-        ((AppCompatImageView) constraintLayout.findViewById(R.id.closeImage)).setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.menu.Menu$$ExternalSyntheticLambda0
-            @Override // android.view.View.OnClickListener
+        ((AppCompatImageView) constraintLayout.findViewById(R.id.closeImage)).setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 Menu.this.getNotifier().clickedWrapper(i, 13, -1);
             }
@@ -101,124 +98,114 @@ public final class Menu extends SAMPUIElement {
             relativeLayout.setBackgroundResource(R.drawable.bg_menu_element_gifts);
             this.questsText.setText(getTargetActivity().getString(R.string.menu_giveaway));
         }
-        this.donateButton.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.menu.Menu$$ExternalSyntheticLambda2
-            @Override // android.view.View.OnClickListener
+        this.donateButton.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 Menu.setupButtonsNavigation$lambda$0(Menu.this, view);
             }
         });
-        this.helpButton.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.menu.Menu$$ExternalSyntheticLambda3
-            @Override // android.view.View.OnClickListener
+        this.helpButton.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 Menu.setupButtonsNavigation$lambda$1(Menu.this, view);
             }
         });
-        this.personStatisticButton.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.menu.Menu$$ExternalSyntheticLambda4
-            @Override // android.view.View.OnClickListener
+        this.personStatisticButton.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 Menu.setupButtonsNavigation$lambda$2(Menu.this, view);
             }
         });
-        this.skillsButton.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.menu.Menu$$ExternalSyntheticLambda5
-            @Override // android.view.View.OnClickListener
+        this.skillsButton.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 Menu.setupButtonsNavigation$lambda$3(Menu.this, view);
             }
         });
-        this.awardsButton.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.menu.Menu$$ExternalSyntheticLambda6
-            @Override // android.view.View.OnClickListener
+        this.awardsButton.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 Menu.setupButtonsNavigation$lambda$4(Menu.this, view);
             }
         });
-        this.animationsButton.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.menu.Menu$$ExternalSyntheticLambda7
-            @Override // android.view.View.OnClickListener
+        this.animationsButton.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 Menu.setupButtonsNavigation$lambda$5(Menu.this, view);
             }
         });
-        this.navigatorButton.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.menu.Menu$$ExternalSyntheticLambda8
-            @Override // android.view.View.OnClickListener
+        this.navigatorButton.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 Menu.setupButtonsNavigation$lambda$6(Menu.this, view);
             }
         });
-        this.employmentHistoryButton.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.menu.Menu$$ExternalSyntheticLambda9
-            @Override // android.view.View.OnClickListener
+        this.employmentHistoryButton.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 Menu.setupButtonsNavigation$lambda$7(Menu.this, view);
             }
         });
-        this.questsButton.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.menu.Menu$$ExternalSyntheticLambda10
-            @Override // android.view.View.OnClickListener
+        this.questsButton.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 Menu.setupButtonsNavigation$lambda$8(Menu.this, view);
             }
         });
-        this.settingsButton.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.menu.Menu$$ExternalSyntheticLambda1
-            @Override // android.view.View.OnClickListener
+        this.settingsButton.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 Menu.setupButtonsNavigation$lambda$9(Menu.this, view);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void setupButtonsNavigation$lambda$0(Menu menu, View view) {
+    static final void setupButtonsNavigation$lambda$0(Menu menu, View view) {
         Intrinsics.checkNotNull(view);
         menu.clickMenuButton(8, view);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void setupButtonsNavigation$lambda$1(Menu menu, View view) {
+    static final void setupButtonsNavigation$lambda$1(Menu menu, View view) {
         Intrinsics.checkNotNull(view);
         menu.clickMenuButton(9, view);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void setupButtonsNavigation$lambda$2(Menu menu, View view) {
+    static final void setupButtonsNavigation$lambda$2(Menu menu, View view) {
         Intrinsics.checkNotNull(view);
         menu.clickMenuButton(7, view);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void setupButtonsNavigation$lambda$3(Menu menu, View view) {
+    static final void setupButtonsNavigation$lambda$3(Menu menu, View view) {
         Intrinsics.checkNotNull(view);
         menu.clickMenuButton(4, view);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void setupButtonsNavigation$lambda$4(Menu menu, View view) {
+    static final void setupButtonsNavigation$lambda$4(Menu menu, View view) {
         Intrinsics.checkNotNull(view);
         menu.clickMenuButton(2, view);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void setupButtonsNavigation$lambda$5(Menu menu, View view) {
+    static final void setupButtonsNavigation$lambda$5(Menu menu, View view) {
         Intrinsics.checkNotNull(view);
         menu.clickMenuButton(3, view);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void setupButtonsNavigation$lambda$6(Menu menu, View view) {
+    static final void setupButtonsNavigation$lambda$6(Menu menu, View view) {
         Intrinsics.checkNotNull(view);
         menu.clickMenuButton(0, view);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void setupButtonsNavigation$lambda$7(Menu menu, View view) {
+    static final void setupButtonsNavigation$lambda$7(Menu menu, View view) {
         Intrinsics.checkNotNull(view);
         menu.clickMenuButton(1, view);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void setupButtonsNavigation$lambda$8(Menu menu, View view) {
+    static final void setupButtonsNavigation$lambda$8(Menu menu, View view) {
         Intrinsics.checkNotNull(view);
         menu.clickMenuButton(6, view);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void setupButtonsNavigation$lambda$9(Menu menu, View view) {
+    static final void setupButtonsNavigation$lambda$9(Menu menu, View view) {
         Intrinsics.checkNotNull(view);
         menu.clickMenuButton(10, view);
     }
@@ -239,7 +226,7 @@ public final class Menu extends SAMPUIElement {
         ((ProgressBar) this.menuLayout.findViewById(R.id.level_progress)).setMax(personStatisticData.getMaxExp());
     }
 
-    @Override // ru.mrlargha.commonui.core.SAMPUIElement
+    @Override
     public void onBackendMessageHandled(String data, int i) {
         Intrinsics.checkNotNullParameter(data, "data");
         if (i == 0) {
@@ -252,19 +239,17 @@ public final class Menu extends SAMPUIElement {
         getNotifier().clickedWrapper(getBackendID(), i, -1);
     }
 
-    /* compiled from: Menu.kt */
     @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\"\n\u0002\u0018\u0002\n\u0002\b\u0003\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0018\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\tH\u0016R\u001a\u0010\n\u001a\b\u0012\u0004\u0012\u00020\f0\u000bX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000e¨\u0006\u000f"}, d2 = {"Lru/mrlargha/commonui/elements/menu/Menu$Spawner;", "Lru/mrlargha/commonui/core/UIElementAbstractSpawner;", "<init>", "()V", "create", "Lru/mrlargha/commonui/core/SAMPUIElement;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "correctIds", "", "Lru/mrlargha/commonui/core/UIElementID;", "getCorrectIds", "()Ljava/util/Set;", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Spawner extends UIElementAbstractSpawner {
         private final Set<UIElementID> correctIds = SetsKt.setOf(UIElementID.MAIN_MENU);
 
-        @Override // ru.mrlargha.commonui.core.UIElementAbstractSpawner
+        @Override
         public SAMPUIElement create(Activity targetActivity, int i) {
             Intrinsics.checkNotNullParameter(targetActivity, "targetActivity");
             return new Menu(targetActivity, i);
         }
 
-        @Override // ru.mrlargha.commonui.core.UIElementAbstractSpawner
+        @Override
         public Set<UIElementID> getCorrectIds() {
             return this.correctIds;
         }

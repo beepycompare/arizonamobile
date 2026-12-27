@@ -21,7 +21,6 @@ import java.util.Queue;
 import java.util.concurrent.Callable;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class ObservableFlatMap<T, U> extends AbstractObservableWithUpstream<T, U> {
     final int bufferSize;
     final boolean delayErrors;
@@ -36,7 +35,7 @@ public final class ObservableFlatMap<T, U> extends AbstractObservableWithUpstrea
         this.bufferSize = i2;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     public void subscribeActual(Observer<? super U> observer) {
         if (ObservableScalarXMap.tryScalarXMapSubscribe(this.source, observer, this.mapper)) {
             return;
@@ -44,7 +43,6 @@ public final class ObservableFlatMap<T, U> extends AbstractObservableWithUpstrea
         this.source.subscribe(new MergeObserver(observer, this.mapper, this.delayErrors, this.maxConcurrency, this.bufferSize));
     }
 
-    /* loaded from: classes5.dex */
     static final class MergeObserver<T, U> extends AtomicInteger implements Disposable, Observer<T> {
         private static final long serialVersionUID = -2117620485640801370L;
         final int bufferSize;
@@ -78,7 +76,7 @@ public final class ObservableFlatMap<T, U> extends AbstractObservableWithUpstrea
             this.observers = new AtomicReference<>(EMPTY);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -86,7 +84,7 @@ public final class ObservableFlatMap<T, U> extends AbstractObservableWithUpstrea
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             if (this.done) {
                 return;
@@ -248,7 +246,7 @@ public final class ObservableFlatMap<T, U> extends AbstractObservableWithUpstrea
             drainLoop();
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             if (this.done) {
                 RxJavaPlugins.onError(th);
@@ -260,7 +258,7 @@ public final class ObservableFlatMap<T, U> extends AbstractObservableWithUpstrea
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;
@@ -269,7 +267,7 @@ public final class ObservableFlatMap<T, U> extends AbstractObservableWithUpstrea
             drain();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             Throwable terminate;
             if (this.cancelled) {
@@ -282,7 +280,7 @@ public final class ObservableFlatMap<T, U> extends AbstractObservableWithUpstrea
             RxJavaPlugins.onError(terminate);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.cancelled;
         }
@@ -467,9 +465,7 @@ public final class ObservableFlatMap<T, U> extends AbstractObservableWithUpstrea
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class InnerObserver<T, U> extends AtomicReference<Disposable> implements Observer<U> {
+    static final class InnerObserver<T, U> extends AtomicReference<Disposable> implements Observer<U> {
         private static final long serialVersionUID = -4606175640614850599L;
         volatile boolean done;
         int fusionMode;
@@ -482,7 +478,7 @@ public final class ObservableFlatMap<T, U> extends AbstractObservableWithUpstrea
             this.parent = mergeObserver;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.setOnce(this, disposable) && (disposable instanceof QueueDisposable)) {
                 QueueDisposable queueDisposable = (QueueDisposable) disposable;
@@ -499,7 +495,7 @@ public final class ObservableFlatMap<T, U> extends AbstractObservableWithUpstrea
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(U u) {
             int i = this.fusionMode;
             MergeObserver<T, U> mergeObserver = this.parent;
@@ -510,7 +506,7 @@ public final class ObservableFlatMap<T, U> extends AbstractObservableWithUpstrea
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             if (this.parent.errors.addThrowable(th)) {
                 if (!this.parent.delayErrors) {
@@ -523,7 +519,7 @@ public final class ObservableFlatMap<T, U> extends AbstractObservableWithUpstrea
             RxJavaPlugins.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             this.done = true;
             this.parent.drain();

@@ -9,7 +9,6 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.Objects;
-/* loaded from: classes2.dex */
 public final class TextInformationFrame extends Id3Frame {
     public final String description;
     @Deprecated
@@ -30,8 +29,7 @@ public final class TextInformationFrame extends Id3Frame {
         this(str, str2, ImmutableList.of(str3));
     }
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    @Override // androidx.media3.common.Metadata.Entry
+    @Override
     public void populateMediaMetadata(MediaMetadata.Builder builder) {
         String str = this.id;
         str.hashCode();
@@ -286,7 +284,7 @@ public final class TextInformationFrame extends Id3Frame {
         return ((hashCode + (str != null ? str.hashCode() : 0)) * 31) + this.values.hashCode();
     }
 
-    @Override // androidx.media3.extractor.metadata.id3.Id3Frame
+    @Override
     public String toString() {
         return this.id + ": description=" + this.description + ": values=" + this.values;
     }

@@ -1,8 +1,6 @@
 package com.google.android.gms.common.api;
 
 import com.google.android.gms.common.internal.Preconditions;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public class BooleanResult implements Result {
     private final Status zaa;
     private final boolean zab;
@@ -26,7 +24,7 @@ public class BooleanResult implements Result {
         return false;
     }
 
-    @Override // com.google.android.gms.common.api.Result
+    @Override
     public Status getStatus() {
         return this.zaa;
     }

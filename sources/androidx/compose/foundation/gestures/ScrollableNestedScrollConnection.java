@@ -2,14 +2,8 @@ package androidx.compose.foundation.gestures;
 
 import androidx.compose.ui.geometry.Offset;
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection;
-import androidx.compose.ui.unit.Velocity;
 import kotlin.Metadata;
-import kotlin.ResultKt;
-import kotlin.coroutines.Continuation;
-import kotlin.coroutines.intrinsics.IntrinsicsKt;
-/* compiled from: Scrollable.kt */
 @Metadata(d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0001\u0018\u00002\u00020\u0001B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J'\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\u000f2\u0006\u0010\u0011\u001a\u00020\u000f2\u0006\u0010\u0012\u001a\u00020\u0013H\u0016¢\u0006\u0004\b\u0014\u0010\u0015J \u0010\u0016\u001a\u00020\u00172\u0006\u0010\u0010\u001a\u00020\u00172\u0006\u0010\u0011\u001a\u00020\u0017H\u0096@¢\u0006\u0004\b\u0018\u0010\u0019R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u001a\u0010\u0004\u001a\u00020\u0005X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\n\u0010\u000b\"\u0004\b\f\u0010\r¨\u0006\u001a"}, d2 = {"Landroidx/compose/foundation/gestures/ScrollableNestedScrollConnection;", "Landroidx/compose/ui/input/nestedscroll/NestedScrollConnection;", "scrollingLogic", "Landroidx/compose/foundation/gestures/ScrollLogic;", "enabled", "", "<init>", "(Landroidx/compose/foundation/gestures/ScrollLogic;Z)V", "getScrollingLogic", "()Landroidx/compose/foundation/gestures/ScrollLogic;", "getEnabled", "()Z", "setEnabled", "(Z)V", "onPostScroll", "Landroidx/compose/ui/geometry/Offset;", "consumed", "available", "source", "Landroidx/compose/ui/input/nestedscroll/NestedScrollSource;", "onPostScroll-DzOQY0M", "(JJI)J", "onPostFling", "Landroidx/compose/ui/unit/Velocity;", "onPostFling-RZ2iAVY", "(JJLkotlin/coroutines/Continuation;)Ljava/lang/Object;", "foundation"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class ScrollableNestedScrollConnection implements NestedScrollConnection {
     public static final int $stable = 8;
     private boolean enabled;
@@ -32,8 +26,7 @@ public final class ScrollableNestedScrollConnection implements NestedScrollConne
         this.enabled = z;
     }
 
-    @Override // androidx.compose.ui.input.nestedscroll.NestedScrollConnection
-    /* renamed from: onPostScroll-DzOQY0M  reason: not valid java name */
+    @Override
     public long mo603onPostScrollDzOQY0M(long j, long j2, int i) {
         if (this.enabled) {
             return this.scrollingLogic.mo592performRawScrollMKHz9U(j2);
@@ -41,64 +34,75 @@ public final class ScrollableNestedScrollConnection implements NestedScrollConne
         return Offset.Companion.m5119getZeroF1C5BW0();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0024  */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0035  */
-    @Override // androidx.compose.ui.input.nestedscroll.NestedScrollConnection
-    /* renamed from: onPostFling-RZ2iAVY  reason: not valid java name */
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public Object mo602onPostFlingRZ2iAVY(long j, long j2, Continuation<? super Velocity> continuation) {
-        ScrollableNestedScrollConnection$onPostFling$1 scrollableNestedScrollConnection$onPostFling$1;
-        int i;
-        long m8409getZero9UxMQ8M;
-        long m8409getZero9UxMQ8M2;
-        if (continuation instanceof ScrollableNestedScrollConnection$onPostFling$1) {
-            scrollableNestedScrollConnection$onPostFling$1 = (ScrollableNestedScrollConnection$onPostFling$1) continuation;
-            if ((scrollableNestedScrollConnection$onPostFling$1.label & Integer.MIN_VALUE) != 0) {
-                scrollableNestedScrollConnection$onPostFling$1.label -= Integer.MIN_VALUE;
-                Object obj = scrollableNestedScrollConnection$onPostFling$1.result;
-                Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                i = scrollableNestedScrollConnection$onPostFling$1.label;
-                if (i != 0) {
-                    ResultKt.throwOnFailure(obj);
-                    if (this.enabled) {
-                        if (this.scrollingLogic.isFlinging()) {
-                            m8409getZero9UxMQ8M2 = Velocity.Companion.m8409getZero9UxMQ8M();
-                            m8409getZero9UxMQ8M = Velocity.m8401minusAH228Gc(j2, m8409getZero9UxMQ8M2);
-                            return Velocity.m8389boximpl(m8409getZero9UxMQ8M);
-                        }
-                        ScrollLogic scrollLogic = this.scrollingLogic;
-                        scrollableNestedScrollConnection$onPostFling$1.J$0 = j2;
-                        scrollableNestedScrollConnection$onPostFling$1.label = 1;
-                        obj = scrollLogic.mo591doFlingAnimationQWom1Mo(j2, scrollableNestedScrollConnection$onPostFling$1);
-                        if (obj == coroutine_suspended) {
-                            return coroutine_suspended;
-                        }
-                    } else {
-                        m8409getZero9UxMQ8M = Velocity.Companion.m8409getZero9UxMQ8M();
-                        return Velocity.m8389boximpl(m8409getZero9UxMQ8M);
-                    }
-                } else if (i != 1) {
-                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                } else {
-                    long j3 = scrollableNestedScrollConnection$onPostFling$1.J$0;
-                    ResultKt.throwOnFailure(obj);
-                    j2 = j3;
-                }
-                m8409getZero9UxMQ8M2 = ((Velocity) obj).m8407unboximpl();
-                m8409getZero9UxMQ8M = Velocity.m8401minusAH228Gc(j2, m8409getZero9UxMQ8M2);
-                return Velocity.m8389boximpl(m8409getZero9UxMQ8M);
-            }
-        }
-        scrollableNestedScrollConnection$onPostFling$1 = new ScrollableNestedScrollConnection$onPostFling$1(this, continuation);
-        Object obj2 = scrollableNestedScrollConnection$onPostFling$1.result;
-        Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i = scrollableNestedScrollConnection$onPostFling$1.label;
-        if (i != 0) {
-        }
-        m8409getZero9UxMQ8M2 = ((Velocity) obj2).m8407unboximpl();
-        m8409getZero9UxMQ8M = Velocity.m8401minusAH228Gc(j2, m8409getZero9UxMQ8M2);
-        return Velocity.m8389boximpl(m8409getZero9UxMQ8M);
+    public java.lang.Object mo602onPostFlingRZ2iAVY(long r3, long r5, kotlin.coroutines.Continuation<? super androidx.compose.ui.unit.Velocity> r7) {
+        /*
+            r2 = this;
+            boolean r3 = r7 instanceof androidx.compose.foundation.gestures.ScrollableNestedScrollConnection$onPostFling$1
+            if (r3 == 0) goto L14
+            r3 = r7
+            androidx.compose.foundation.gestures.ScrollableNestedScrollConnection$onPostFling$1 r3 = (androidx.compose.foundation.gestures.ScrollableNestedScrollConnection$onPostFling$1) r3
+            int r4 = r3.label
+            r0 = -2147483648(0xffffffff80000000, float:-0.0)
+            r4 = r4 & r0
+            if (r4 == 0) goto L14
+            int r4 = r3.label
+            int r4 = r4 - r0
+            r3.label = r4
+            goto L19
+        L14:
+            androidx.compose.foundation.gestures.ScrollableNestedScrollConnection$onPostFling$1 r3 = new androidx.compose.foundation.gestures.ScrollableNestedScrollConnection$onPostFling$1
+            r3.<init>(r2, r7)
+        L19:
+            java.lang.Object r4 = r3.result
+            java.lang.Object r7 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            int r0 = r3.label
+            r1 = 1
+            if (r0 == 0) goto L35
+            if (r0 != r1) goto L2d
+            long r2 = r3.J$0
+            kotlin.ResultKt.throwOnFailure(r4)
+            r5 = r2
+            goto L58
+        L2d:
+            java.lang.IllegalStateException r2 = new java.lang.IllegalStateException
+            java.lang.String r3 = "call to 'resume' before 'invoke' with coroutine"
+            r2.<init>(r3)
+            throw r2
+        L35:
+            kotlin.ResultKt.throwOnFailure(r4)
+            boolean r4 = r2.enabled
+            if (r4 == 0) goto L63
+            androidx.compose.foundation.gestures.ScrollLogic r4 = r2.scrollingLogic
+            boolean r4 = r4.isFlinging()
+            if (r4 == 0) goto L4b
+            androidx.compose.ui.unit.Velocity$Companion r2 = androidx.compose.ui.unit.Velocity.Companion
+            long r2 = r2.m8409getZero9UxMQ8M()
+            goto L5e
+        L4b:
+            androidx.compose.foundation.gestures.ScrollLogic r2 = r2.scrollingLogic
+            r3.J$0 = r5
+            r3.label = r1
+            java.lang.Object r4 = r2.mo591doFlingAnimationQWom1Mo(r5, r3)
+            if (r4 != r7) goto L58
+            return r7
+        L58:
+            androidx.compose.ui.unit.Velocity r4 = (androidx.compose.ui.unit.Velocity) r4
+            long r2 = r4.m8407unboximpl()
+        L5e:
+            long r2 = androidx.compose.ui.unit.Velocity.m8401minusAH228Gc(r5, r2)
+            goto L69
+        L63:
+            androidx.compose.ui.unit.Velocity$Companion r2 = androidx.compose.ui.unit.Velocity.Companion
+            long r2 = r2.m8409getZero9UxMQ8M()
+        L69:
+            androidx.compose.ui.unit.Velocity r2 = androidx.compose.ui.unit.Velocity.m8389boximpl(r2)
+            return r2
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.foundation.gestures.ScrollableNestedScrollConnection.mo602onPostFlingRZ2iAVY(long, long, kotlin.coroutines.Continuation):java.lang.Object");
     }
 }

@@ -12,7 +12,6 @@ import com.google.common.base.Preconditions;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Objects;
-/* loaded from: classes3.dex */
 public abstract class CompositeMediaSource<T> extends BaseMediaSource {
     private final HashMap<T, MediaSourceAndListener<T>> childSources = new HashMap<>();
     private Handler eventHandler;
@@ -30,42 +29,40 @@ public abstract class CompositeMediaSource<T> extends BaseMediaSource {
         return i;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    /* renamed from: onChildSourceInfoRefreshed */
     public abstract void m8941x28f9175(T t, MediaSource mediaSource, Timeline timeline);
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.media3.exoplayer.source.BaseMediaSource
-    public void prepareSourceInternal(TransferListener transferListener) {
+    protected CompositeMediaSource() {
+    }
+
+    @Override
+    protected void prepareSourceInternal(TransferListener transferListener) {
         this.mediaTransferListener = transferListener;
         this.eventHandler = Util.createHandlerForCurrentLooper();
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource
+    @Override
     public void maybeThrowSourceInfoRefreshError() throws IOException {
         for (MediaSourceAndListener<T> mediaSourceAndListener : this.childSources.values()) {
             mediaSourceAndListener.mediaSource.maybeThrowSourceInfoRefreshError();
         }
     }
 
-    @Override // androidx.media3.exoplayer.source.BaseMediaSource
+    @Override
     protected void enableInternal() {
         for (MediaSourceAndListener<T> mediaSourceAndListener : this.childSources.values()) {
             mediaSourceAndListener.mediaSource.enable(mediaSourceAndListener.caller);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.media3.exoplayer.source.BaseMediaSource
-    public void disableInternal() {
+    @Override
+    protected void disableInternal() {
         for (MediaSourceAndListener<T> mediaSourceAndListener : this.childSources.values()) {
             mediaSourceAndListener.mediaSource.disable(mediaSourceAndListener.caller);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.media3.exoplayer.source.BaseMediaSource
-    public void releaseSourceInternal() {
+    @Override
+    protected void releaseSourceInternal() {
         for (MediaSourceAndListener<T> mediaSourceAndListener : this.childSources.values()) {
             mediaSourceAndListener.mediaSource.releaseSource(mediaSourceAndListener.caller);
             mediaSourceAndListener.mediaSource.removeEventListener(mediaSourceAndListener.eventListener);
@@ -74,11 +71,10 @@ public abstract class CompositeMediaSource<T> extends BaseMediaSource {
         this.childSources.clear();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
     public final void prepareChildSource(final T t, MediaSource mediaSource) {
         Preconditions.checkArgument(!this.childSources.containsKey(t));
-        MediaSource.MediaSourceCaller mediaSourceCaller = new MediaSource.MediaSourceCaller() { // from class: androidx.media3.exoplayer.source.CompositeMediaSource$$ExternalSyntheticLambda0
-            @Override // androidx.media3.exoplayer.source.MediaSource.MediaSourceCaller
+        MediaSource.MediaSourceCaller mediaSourceCaller = new MediaSource.MediaSourceCaller() {
+            @Override
             public final void onSourceInfoRefreshed(MediaSource mediaSource2, Timeline timeline) {
                 CompositeMediaSource.this.m8941x28f9175(t, mediaSource2, timeline);
             }
@@ -94,19 +90,16 @@ public abstract class CompositeMediaSource<T> extends BaseMediaSource {
         mediaSource.disable(mediaSourceCaller);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void enableChildSource(T t) {
+    protected final void enableChildSource(T t) {
         MediaSourceAndListener mediaSourceAndListener = (MediaSourceAndListener) Preconditions.checkNotNull(this.childSources.get(t));
         mediaSourceAndListener.mediaSource.enable(mediaSourceAndListener.caller);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void disableChildSource(T t) {
+    protected final void disableChildSource(T t) {
         MediaSourceAndListener mediaSourceAndListener = (MediaSourceAndListener) Preconditions.checkNotNull(this.childSources.get(t));
         mediaSourceAndListener.mediaSource.disable(mediaSourceAndListener.caller);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
     public final void releaseChildSource(T t) {
         MediaSourceAndListener mediaSourceAndListener = (MediaSourceAndListener) Preconditions.checkNotNull(this.childSources.remove(t));
         mediaSourceAndListener.mediaSource.releaseSource(mediaSourceAndListener.caller);
@@ -114,7 +107,6 @@ public abstract class CompositeMediaSource<T> extends BaseMediaSource {
         mediaSourceAndListener.mediaSource.removeDrmEventListener(mediaSourceAndListener.eventListener);
     }
 
-    /* loaded from: classes3.dex */
     private static final class MediaSourceAndListener<T> {
         public final MediaSource.MediaSourceCaller caller;
         public final CompositeMediaSource<T>.ForwardingEventListener eventListener;
@@ -127,7 +119,6 @@ public abstract class CompositeMediaSource<T> extends BaseMediaSource {
         }
     }
 
-    /* loaded from: classes3.dex */
     private final class ForwardingEventListener implements MediaSourceEventListener, DrmSessionEventListener {
         private DrmSessionEventListener.EventDispatcher drmEventDispatcher;
         private final T id;
@@ -139,84 +130,84 @@ public abstract class CompositeMediaSource<T> extends BaseMediaSource {
             this.id = t;
         }
 
-        @Override // androidx.media3.exoplayer.source.MediaSourceEventListener
+        @Override
         public void onLoadStarted(int i, MediaSource.MediaPeriodId mediaPeriodId, LoadEventInfo loadEventInfo, MediaLoadData mediaLoadData, int i2) {
             if (maybeUpdateEventDispatcher(i, mediaPeriodId)) {
                 this.mediaSourceEventDispatcher.loadStarted(loadEventInfo, maybeUpdateMediaLoadData(mediaLoadData, mediaPeriodId), i2);
             }
         }
 
-        @Override // androidx.media3.exoplayer.source.MediaSourceEventListener
+        @Override
         public void onLoadCompleted(int i, MediaSource.MediaPeriodId mediaPeriodId, LoadEventInfo loadEventInfo, MediaLoadData mediaLoadData) {
             if (maybeUpdateEventDispatcher(i, mediaPeriodId)) {
                 this.mediaSourceEventDispatcher.loadCompleted(loadEventInfo, maybeUpdateMediaLoadData(mediaLoadData, mediaPeriodId));
             }
         }
 
-        @Override // androidx.media3.exoplayer.source.MediaSourceEventListener
+        @Override
         public void onLoadCanceled(int i, MediaSource.MediaPeriodId mediaPeriodId, LoadEventInfo loadEventInfo, MediaLoadData mediaLoadData) {
             if (maybeUpdateEventDispatcher(i, mediaPeriodId)) {
                 this.mediaSourceEventDispatcher.loadCanceled(loadEventInfo, maybeUpdateMediaLoadData(mediaLoadData, mediaPeriodId));
             }
         }
 
-        @Override // androidx.media3.exoplayer.source.MediaSourceEventListener
+        @Override
         public void onLoadError(int i, MediaSource.MediaPeriodId mediaPeriodId, LoadEventInfo loadEventInfo, MediaLoadData mediaLoadData, IOException iOException, boolean z) {
             if (maybeUpdateEventDispatcher(i, mediaPeriodId)) {
                 this.mediaSourceEventDispatcher.loadError(loadEventInfo, maybeUpdateMediaLoadData(mediaLoadData, mediaPeriodId), iOException, z);
             }
         }
 
-        @Override // androidx.media3.exoplayer.source.MediaSourceEventListener
+        @Override
         public void onUpstreamDiscarded(int i, MediaSource.MediaPeriodId mediaPeriodId, MediaLoadData mediaLoadData) {
             if (maybeUpdateEventDispatcher(i, mediaPeriodId)) {
                 this.mediaSourceEventDispatcher.upstreamDiscarded(maybeUpdateMediaLoadData(mediaLoadData, mediaPeriodId));
             }
         }
 
-        @Override // androidx.media3.exoplayer.source.MediaSourceEventListener
+        @Override
         public void onDownstreamFormatChanged(int i, MediaSource.MediaPeriodId mediaPeriodId, MediaLoadData mediaLoadData) {
             if (maybeUpdateEventDispatcher(i, mediaPeriodId)) {
                 this.mediaSourceEventDispatcher.downstreamFormatChanged(maybeUpdateMediaLoadData(mediaLoadData, mediaPeriodId));
             }
         }
 
-        @Override // androidx.media3.exoplayer.drm.DrmSessionEventListener
+        @Override
         public void onDrmSessionAcquired(int i, MediaSource.MediaPeriodId mediaPeriodId, int i2) {
             if (maybeUpdateEventDispatcher(i, mediaPeriodId)) {
                 this.drmEventDispatcher.drmSessionAcquired(i2);
             }
         }
 
-        @Override // androidx.media3.exoplayer.drm.DrmSessionEventListener
+        @Override
         public void onDrmKeysLoaded(int i, MediaSource.MediaPeriodId mediaPeriodId, KeyRequestInfo keyRequestInfo) {
             if (maybeUpdateEventDispatcher(i, mediaPeriodId)) {
                 this.drmEventDispatcher.drmKeysLoaded(keyRequestInfo);
             }
         }
 
-        @Override // androidx.media3.exoplayer.drm.DrmSessionEventListener
+        @Override
         public void onDrmSessionManagerError(int i, MediaSource.MediaPeriodId mediaPeriodId, Exception exc) {
             if (maybeUpdateEventDispatcher(i, mediaPeriodId)) {
                 this.drmEventDispatcher.drmSessionManagerError(exc);
             }
         }
 
-        @Override // androidx.media3.exoplayer.drm.DrmSessionEventListener
+        @Override
         public void onDrmKeysRestored(int i, MediaSource.MediaPeriodId mediaPeriodId) {
             if (maybeUpdateEventDispatcher(i, mediaPeriodId)) {
                 this.drmEventDispatcher.drmKeysRestored();
             }
         }
 
-        @Override // androidx.media3.exoplayer.drm.DrmSessionEventListener
+        @Override
         public void onDrmKeysRemoved(int i, MediaSource.MediaPeriodId mediaPeriodId) {
             if (maybeUpdateEventDispatcher(i, mediaPeriodId)) {
                 this.drmEventDispatcher.drmKeysRemoved();
             }
         }
 
-        @Override // androidx.media3.exoplayer.drm.DrmSessionEventListener
+        @Override
         public void onDrmSessionReleased(int i, MediaSource.MediaPeriodId mediaPeriodId) {
             if (maybeUpdateEventDispatcher(i, mediaPeriodId)) {
                 this.drmEventDispatcher.drmSessionReleased();

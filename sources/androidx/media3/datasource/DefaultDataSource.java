@@ -12,7 +12,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
-/* loaded from: classes2.dex */
 public final class DefaultDataSource implements DataSource {
     private static final String SCHEME_ANDROID_RESOURCE = "android.resource";
     private static final String SCHEME_ASSET = "asset";
@@ -34,7 +33,6 @@ public final class DefaultDataSource implements DataSource {
     private final List<TransferListener> transferListeners;
     private DataSource udpDataSource;
 
-    /* loaded from: classes2.dex */
     public static final class Factory implements DataSource.Factory {
         private final DataSource.Factory baseDataSourceFactory;
         private final Context context;
@@ -54,7 +52,7 @@ public final class DefaultDataSource implements DataSource {
             return this;
         }
 
-        @Override // androidx.media3.datasource.DataSource.Factory
+        @Override
         public DefaultDataSource createDataSource() {
             DefaultDataSource defaultDataSource = new DefaultDataSource(this.context, this.baseDataSourceFactory.createDataSource());
             TransferListener transferListener = this.transferListener;
@@ -83,7 +81,7 @@ public final class DefaultDataSource implements DataSource {
         this.transferListeners = new ArrayList();
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public void addTransferListener(TransferListener transferListener) {
         Preconditions.checkNotNull(transferListener);
         this.baseDataSource.addTransferListener(transferListener);
@@ -97,7 +95,7 @@ public final class DefaultDataSource implements DataSource {
         maybeAddListenerToDataSource(this.rawResourceDataSource, transferListener);
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public long open(DataSpec dataSpec) throws IOException {
         Preconditions.checkState(this.dataSource == null);
         String scheme = dataSpec.uri.getScheme();
@@ -126,12 +124,12 @@ public final class DefaultDataSource implements DataSource {
         return this.dataSource.open(dataSpec);
     }
 
-    @Override // androidx.media3.common.DataReader
+    @Override
     public int read(byte[] bArr, int i, int i2) throws IOException {
         return ((DataSource) Preconditions.checkNotNull(this.dataSource)).read(bArr, i, i2);
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public Uri getUri() {
         DataSource dataSource = this.dataSource;
         if (dataSource == null) {
@@ -140,13 +138,13 @@ public final class DefaultDataSource implements DataSource {
         return dataSource.getUri();
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public Map<String, List<String>> getResponseHeaders() {
         DataSource dataSource = this.dataSource;
         return dataSource == null ? Collections.emptyMap() : dataSource.getResponseHeaders();
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public void close() throws IOException {
         DataSource dataSource = this.dataSource;
         if (dataSource != null) {

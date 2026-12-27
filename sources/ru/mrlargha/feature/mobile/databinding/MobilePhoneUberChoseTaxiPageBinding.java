@@ -10,7 +10,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.mobile.R;
-/* loaded from: classes6.dex */
 public final class MobilePhoneUberChoseTaxiPageBinding implements ViewBinding {
     public final ConstraintLayout mpUberActionButton;
     public final TextView mpUberActionButtonText;
@@ -46,7 +45,7 @@ public final class MobilePhoneUberChoseTaxiPageBinding implements ViewBinding {
         this.mpUberMyLocationContainer = constraintLayout8;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

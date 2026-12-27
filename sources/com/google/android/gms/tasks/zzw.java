@@ -4,16 +4,16 @@ import android.app.Activity;
 import com.google.android.gms.common.internal.Preconditions;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.Executor;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-tasks@@18.4.0 */
-/* loaded from: classes4.dex */
-public final class zzw<TResult> extends Task<TResult> {
+final class zzw<TResult> extends Task<TResult> {
     private final Object zza = new Object();
     private final zzr zzb = new zzr();
     private boolean zzc;
     private volatile boolean zzd;
     private Object zze;
     private Exception zzf;
+
+    zzw() {
+    }
 
     private final void zzf() {
         Preconditions.checkState(this.zzc, "Task is not yet complete");
@@ -39,7 +39,7 @@ public final class zzw<TResult> extends Task<TResult> {
         }
     }
 
-    @Override // com.google.android.gms.tasks.Task
+    @Override
     public final Task<TResult> addOnCanceledListener(Activity activity, OnCanceledListener onCanceledListener) {
         zzh zzhVar = new zzh(TaskExecutors.MAIN_THREAD, onCanceledListener);
         this.zzb.zza(zzhVar);
@@ -48,7 +48,7 @@ public final class zzw<TResult> extends Task<TResult> {
         return this;
     }
 
-    @Override // com.google.android.gms.tasks.Task
+    @Override
     public final Task<TResult> addOnCompleteListener(Activity activity, OnCompleteListener<TResult> onCompleteListener) {
         zzj zzjVar = new zzj(TaskExecutors.MAIN_THREAD, onCompleteListener);
         this.zzb.zza(zzjVar);
@@ -57,7 +57,7 @@ public final class zzw<TResult> extends Task<TResult> {
         return this;
     }
 
-    @Override // com.google.android.gms.tasks.Task
+    @Override
     public final Task<TResult> addOnFailureListener(Activity activity, OnFailureListener onFailureListener) {
         zzl zzlVar = new zzl(TaskExecutors.MAIN_THREAD, onFailureListener);
         this.zzb.zza(zzlVar);
@@ -66,7 +66,7 @@ public final class zzw<TResult> extends Task<TResult> {
         return this;
     }
 
-    @Override // com.google.android.gms.tasks.Task
+    @Override
     public final Task<TResult> addOnSuccessListener(Activity activity, OnSuccessListener<? super TResult> onSuccessListener) {
         zzn zznVar = new zzn(TaskExecutors.MAIN_THREAD, onSuccessListener);
         this.zzb.zza(zznVar);
@@ -75,17 +75,17 @@ public final class zzw<TResult> extends Task<TResult> {
         return this;
     }
 
-    @Override // com.google.android.gms.tasks.Task
+    @Override
     public final <TContinuationResult> Task<TContinuationResult> continueWith(Continuation<TResult, TContinuationResult> continuation) {
         return continueWith(TaskExecutors.MAIN_THREAD, continuation);
     }
 
-    @Override // com.google.android.gms.tasks.Task
+    @Override
     public final <TContinuationResult> Task<TContinuationResult> continueWithTask(Continuation<TResult, Task<TContinuationResult>> continuation) {
         return continueWithTask(TaskExecutors.MAIN_THREAD, continuation);
     }
 
-    @Override // com.google.android.gms.tasks.Task
+    @Override
     public final Exception getException() {
         Exception exc;
         synchronized (this.zza) {
@@ -94,7 +94,7 @@ public final class zzw<TResult> extends Task<TResult> {
         return exc;
     }
 
-    @Override // com.google.android.gms.tasks.Task
+    @Override
     public final TResult getResult() {
         TResult tresult;
         synchronized (this.zza) {
@@ -110,12 +110,12 @@ public final class zzw<TResult> extends Task<TResult> {
         return tresult;
     }
 
-    @Override // com.google.android.gms.tasks.Task
+    @Override
     public final boolean isCanceled() {
         return this.zzd;
     }
 
-    @Override // com.google.android.gms.tasks.Task
+    @Override
     public final boolean isComplete() {
         boolean z;
         synchronized (this.zza) {
@@ -124,7 +124,7 @@ public final class zzw<TResult> extends Task<TResult> {
         return z;
     }
 
-    @Override // com.google.android.gms.tasks.Task
+    @Override
     public final boolean isSuccessful() {
         boolean z;
         synchronized (this.zza) {
@@ -136,7 +136,7 @@ public final class zzw<TResult> extends Task<TResult> {
         return z;
     }
 
-    @Override // com.google.android.gms.tasks.Task
+    @Override
     public final <TContinuationResult> Task<TContinuationResult> onSuccessTask(SuccessContinuation<TResult, TContinuationResult> successContinuation) {
         Executor executor = TaskExecutors.MAIN_THREAD;
         zzw zzwVar = new zzw();
@@ -201,7 +201,7 @@ public final class zzw<TResult> extends Task<TResult> {
         }
     }
 
-    @Override // com.google.android.gms.tasks.Task
+    @Override
     public final <TContinuationResult> Task<TContinuationResult> continueWith(Executor executor, Continuation<TResult, TContinuationResult> continuation) {
         zzw zzwVar = new zzw();
         this.zzb.zza(new zzd(executor, continuation, zzwVar));
@@ -209,7 +209,7 @@ public final class zzw<TResult> extends Task<TResult> {
         return zzwVar;
     }
 
-    @Override // com.google.android.gms.tasks.Task
+    @Override
     public final <TContinuationResult> Task<TContinuationResult> continueWithTask(Executor executor, Continuation<TResult, Task<TContinuationResult>> continuation) {
         zzw zzwVar = new zzw();
         this.zzb.zza(new zzf(executor, continuation, zzwVar));
@@ -217,32 +217,32 @@ public final class zzw<TResult> extends Task<TResult> {
         return zzwVar;
     }
 
-    @Override // com.google.android.gms.tasks.Task
+    @Override
     public final Task<TResult> addOnCanceledListener(OnCanceledListener onCanceledListener) {
         addOnCanceledListener(TaskExecutors.MAIN_THREAD, onCanceledListener);
         return this;
     }
 
-    @Override // com.google.android.gms.tasks.Task
+    @Override
     public final Task<TResult> addOnCompleteListener(OnCompleteListener<TResult> onCompleteListener) {
         this.zzb.zza(new zzj(TaskExecutors.MAIN_THREAD, onCompleteListener));
         zzi();
         return this;
     }
 
-    @Override // com.google.android.gms.tasks.Task
+    @Override
     public final Task<TResult> addOnFailureListener(OnFailureListener onFailureListener) {
         addOnFailureListener(TaskExecutors.MAIN_THREAD, onFailureListener);
         return this;
     }
 
-    @Override // com.google.android.gms.tasks.Task
+    @Override
     public final Task<TResult> addOnSuccessListener(OnSuccessListener<? super TResult> onSuccessListener) {
         addOnSuccessListener(TaskExecutors.MAIN_THREAD, onSuccessListener);
         return this;
     }
 
-    @Override // com.google.android.gms.tasks.Task
+    @Override
     public final <TContinuationResult> Task<TContinuationResult> onSuccessTask(Executor executor, SuccessContinuation<TResult, TContinuationResult> successContinuation) {
         zzw zzwVar = new zzw();
         this.zzb.zza(new zzp(executor, successContinuation, zzwVar));
@@ -250,28 +250,28 @@ public final class zzw<TResult> extends Task<TResult> {
         return zzwVar;
     }
 
-    @Override // com.google.android.gms.tasks.Task
+    @Override
     public final Task<TResult> addOnCanceledListener(Executor executor, OnCanceledListener onCanceledListener) {
         this.zzb.zza(new zzh(executor, onCanceledListener));
         zzi();
         return this;
     }
 
-    @Override // com.google.android.gms.tasks.Task
+    @Override
     public final Task<TResult> addOnFailureListener(Executor executor, OnFailureListener onFailureListener) {
         this.zzb.zza(new zzl(executor, onFailureListener));
         zzi();
         return this;
     }
 
-    @Override // com.google.android.gms.tasks.Task
+    @Override
     public final Task<TResult> addOnSuccessListener(Executor executor, OnSuccessListener<? super TResult> onSuccessListener) {
         this.zzb.zza(new zzn(executor, onSuccessListener));
         zzi();
         return this;
     }
 
-    @Override // com.google.android.gms.tasks.Task
+    @Override
     public final <X extends Throwable> TResult getResult(Class<X> cls) throws Throwable {
         TResult tresult;
         synchronized (this.zza) {
@@ -291,7 +291,7 @@ public final class zzw<TResult> extends Task<TResult> {
         return tresult;
     }
 
-    @Override // com.google.android.gms.tasks.Task
+    @Override
     public final Task<TResult> addOnCompleteListener(Executor executor, OnCompleteListener<TResult> onCompleteListener) {
         this.zzb.zza(new zzj(executor, onCompleteListener));
         zzi();

@@ -10,10 +10,6 @@ import androidx.constraintlayout.core.parser.CLObject;
 import androidx.constraintlayout.core.parser.CLParser;
 import androidx.constraintlayout.core.parser.CLParsingException;
 import androidx.constraintlayout.core.parser.CLString;
-import androidx.constraintlayout.core.state.State;
-import androidx.constraintlayout.core.state.helpers.BarrierReference;
-import androidx.constraintlayout.core.state.helpers.ChainReference;
-import androidx.constraintlayout.core.state.helpers.FlowReference;
 import androidx.constraintlayout.core.state.helpers.GridReference;
 import androidx.constraintlayout.core.state.helpers.GuidelineReference;
 import androidx.media3.extractor.text.ttml.TtmlNode;
@@ -23,24 +19,19 @@ import io.reactivex.annotations.SchedulerSupport;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
-/* loaded from: classes2.dex */
 public class ConstraintSetParser {
     private static final boolean PARSER_DEBUG = false;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public interface GeneratedValue {
+    interface GeneratedValue {
         float value();
     }
 
-    /* loaded from: classes2.dex */
     public enum MotionLayoutDebugFlags {
         NONE,
         SHOW_ALL,
         UNKNOWN
     }
 
-    /* loaded from: classes2.dex */
     public static class DesignElement {
         String mId;
         HashMap<String, String> mParams;
@@ -65,7 +56,6 @@ public class ConstraintSetParser {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static class LayoutVariables {
         HashMap<String, Integer> mMargins = new HashMap<>();
         HashMap<String, GeneratedValue> mGenerators = new HashMap<>();
@@ -124,9 +114,7 @@ public class ConstraintSetParser {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class Generator implements GeneratedValue {
+    static class Generator implements GeneratedValue {
         float mCurrent;
         float mIncrementBy;
         float mStart;
@@ -138,7 +126,7 @@ public class ConstraintSetParser {
             this.mCurrent = f;
         }
 
-        @Override // androidx.constraintlayout.core.state.ConstraintSetParser.GeneratedValue
+        @Override
         public float value() {
             if (!this.mStop) {
                 this.mCurrent += this.mIncrementBy;
@@ -147,9 +135,7 @@ public class ConstraintSetParser {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class FiniteGenerator implements GeneratedValue {
+    static class FiniteGenerator implements GeneratedValue {
         float mFrom;
         float mInitial;
         float mMax;
@@ -170,7 +156,7 @@ public class ConstraintSetParser {
             this.mInitial = f;
         }
 
-        @Override // androidx.constraintlayout.core.state.ConstraintSetParser.GeneratedValue
+        @Override
         public float value() {
             float f = this.mCurrent;
             if (f >= this.mMax) {
@@ -196,16 +182,14 @@ public class ConstraintSetParser {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class OverrideValue implements GeneratedValue {
+    static class OverrideValue implements GeneratedValue {
         float mValue;
 
         OverrideValue(float f) {
             this.mValue = f;
         }
 
-        @Override // androidx.constraintlayout.core.state.ConstraintSetParser.GeneratedValue
+        @Override
         public float value() {
             return this.mValue;
         }
@@ -412,185 +396,16 @@ public class ConstraintSetParser {
         }
     }
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    /* JADX WARN: Code restructure failed: missing block: B:60:0x00bf, code lost:
-        if (r3.equals("hChain") == false) goto L51;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static void populateState(CLObject cLObject, State state, LayoutVariables layoutVariables) throws CLParsingException {
-        boolean z;
-        ArrayList<String> names = cLObject.names();
-        if (names == null) {
-            return;
-        }
-        Iterator<String> it = names.iterator();
-        while (it.hasNext()) {
-            String next = it.next();
-            CLElement cLElement = cLObject.get(next);
-            next.hashCode();
-            char c = 2;
-            switch (next.hashCode()) {
-                case -1824489883:
-                    if (next.equals("Helpers")) {
-                        z = false;
-                        break;
-                    }
-                    z = true;
-                    break;
-                case 1875016085:
-                    if (next.equals("Generate")) {
-                        z = true;
-                        break;
-                    }
-                    z = true;
-                    break;
-                case 1921490263:
-                    if (next.equals("Variables")) {
-                        z = true;
-                        break;
-                    }
-                    z = true;
-                    break;
-                default:
-                    z = true;
-                    break;
-            }
-            switch (z) {
-                case false:
-                    if (!(cLElement instanceof CLArray)) {
-                        break;
-                    } else {
-                        parseHelpers(state, layoutVariables, (CLArray) cLElement);
-                        break;
-                    }
-                case true:
-                    if (!(cLElement instanceof CLObject)) {
-                        break;
-                    } else {
-                        parseGenerate(state, layoutVariables, (CLObject) cLElement);
-                        break;
-                    }
-                case true:
-                    if (!(cLElement instanceof CLObject)) {
-                        break;
-                    } else {
-                        parseVariables(state, layoutVariables, (CLObject) cLElement);
-                        break;
-                    }
-                default:
-                    if (cLElement instanceof CLObject) {
-                        CLObject cLObject2 = (CLObject) cLElement;
-                        String lookForType = lookForType(cLObject2);
-                        if (lookForType != null) {
-                            lookForType.hashCode();
-                            switch (lookForType.hashCode()) {
-                                case -1785507558:
-                                    if (lookForType.equals("vGuideline")) {
-                                        c = 0;
-                                        break;
-                                    }
-                                    c = 65535;
-                                    break;
-                                case -1354837162:
-                                    if (lookForType.equals("column")) {
-                                        c = 1;
-                                        break;
-                                    }
-                                    c = 65535;
-                                    break;
-                                case -1252464839:
-                                    break;
-                                case -851656725:
-                                    if (lookForType.equals("vChain")) {
-                                        c = 3;
-                                        break;
-                                    }
-                                    c = 65535;
-                                    break;
-                                case -333143113:
-                                    if (lookForType.equals("barrier")) {
-                                        c = 4;
-                                        break;
-                                    }
-                                    c = 65535;
-                                    break;
-                                case 113114:
-                                    if (lookForType.equals("row")) {
-                                        c = 5;
-                                        break;
-                                    }
-                                    c = 65535;
-                                    break;
-                                case 3181382:
-                                    if (lookForType.equals("grid")) {
-                                        c = 6;
-                                        break;
-                                    }
-                                    c = 65535;
-                                    break;
-                                case 98238902:
-                                    if (lookForType.equals("hFlow")) {
-                                        c = 7;
-                                        break;
-                                    }
-                                    c = 65535;
-                                    break;
-                                case 111168196:
-                                    if (lookForType.equals("vFlow")) {
-                                        c = '\b';
-                                        break;
-                                    }
-                                    c = 65535;
-                                    break;
-                                case 965681512:
-                                    if (lookForType.equals("hGuideline")) {
-                                        c = '\t';
-                                        break;
-                                    }
-                                    c = 65535;
-                                    break;
-                                default:
-                                    c = 65535;
-                                    break;
-                            }
-                            switch (c) {
-                                case 0:
-                                    parseGuidelineParams(1, state, next, cLObject2);
-                                    continue;
-                                case 1:
-                                case 5:
-                                case 6:
-                                    parseGridType(lookForType, state, next, layoutVariables, cLObject2);
-                                    continue;
-                                case 2:
-                                case 3:
-                                    parseChainType(lookForType, state, next, layoutVariables, cLObject2);
-                                    continue;
-                                case 4:
-                                    parseBarrier(state, next, cLObject2);
-                                    continue;
-                                case 7:
-                                case '\b':
-                                    parseFlowType(lookForType, state, next, layoutVariables, cLObject2);
-                                    continue;
-                                case '\t':
-                                    parseGuidelineParams(0, state, next, cLObject2);
-                                    continue;
-                            }
-                        } else {
-                            parseWidget(state, layoutVariables, next, cLObject2);
-                            break;
-                        }
-                    } else if (!(cLElement instanceof CLNumber)) {
-                        break;
-                    } else {
-                        layoutVariables.put(next, cLElement.getInt());
-                        break;
-                    }
-            }
-        }
+    public static void populateState(androidx.constraintlayout.core.parser.CLObject r9, androidx.constraintlayout.core.state.State r10, androidx.constraintlayout.core.state.ConstraintSetParser.LayoutVariables r11) throws androidx.constraintlayout.core.parser.CLParsingException {
+        /*
+            Method dump skipped, instructions count: 392
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.constraintlayout.core.state.ConstraintSetParser.populateState(androidx.constraintlayout.core.parser.CLObject, androidx.constraintlayout.core.state.State, androidx.constraintlayout.core.state.ConstraintSetParser$LayoutVariables):void");
     }
 
     private static void parseVariables(State state, LayoutVariables layoutVariables, CLObject cLObject) throws CLParsingException {
@@ -730,288 +545,113 @@ public class ConstraintSetParser {
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:43:0x00a9 A[SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:46:0x0095 A[SYNTHETIC] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    static void parseChain(int i, State state, LayoutVariables layoutVariables, CLArray cLArray) throws CLParsingException {
-        String content;
-        ChainReference horizontalChain = i == 0 ? state.horizontalChain() : state.verticalChain();
-        CLElement cLElement = cLArray.get(1);
-        if (cLElement instanceof CLArray) {
-            CLArray cLArray2 = (CLArray) cLElement;
-            if (cLArray2.size() < 1) {
-                return;
-            }
-            for (int i2 = 0; i2 < cLArray2.size(); i2++) {
-                horizontalChain.add(cLArray2.getString(i2));
-            }
-            if (cLArray.size() > 2) {
-                CLElement cLElement2 = cLArray.get(2);
-                if (cLElement2 instanceof CLObject) {
-                    CLObject cLObject = (CLObject) cLElement2;
-                    Iterator<String> it = cLObject.names().iterator();
-                    while (it.hasNext()) {
-                        String next = it.next();
-                        next.hashCode();
-                        if (next.equals("style")) {
-                            CLElement cLElement3 = cLObject.get(next);
-                            if (cLElement3 instanceof CLArray) {
-                                CLArray cLArray3 = (CLArray) cLElement3;
-                                if (cLArray3.size() > 1) {
-                                    content = cLArray3.getString(0);
-                                    horizontalChain.bias(cLArray3.getFloat(1));
-                                    content.hashCode();
-                                    if (!content.equals("packed")) {
-                                        horizontalChain.style(State.Chain.PACKED);
-                                    } else if (content.equals("spread_inside")) {
-                                        horizontalChain.style(State.Chain.SPREAD_INSIDE);
-                                    } else {
-                                        horizontalChain.style(State.Chain.SPREAD);
-                                    }
-                                }
-                            }
-                            content = cLElement3.content();
-                            content.hashCode();
-                            if (!content.equals("packed")) {
-                            }
-                        } else {
-                            parseConstraint(state, layoutVariables, cLObject, horizontalChain, next);
-                        }
-                    }
-                }
-            }
-        }
+    static void parseChain(int r6, androidx.constraintlayout.core.state.State r7, androidx.constraintlayout.core.state.ConstraintSetParser.LayoutVariables r8, androidx.constraintlayout.core.parser.CLArray r9) throws androidx.constraintlayout.core.parser.CLParsingException {
+        /*
+            if (r6 != 0) goto L7
+            androidx.constraintlayout.core.state.helpers.HorizontalChainReference r6 = r7.horizontalChain()
+            goto Lb
+        L7:
+            androidx.constraintlayout.core.state.helpers.VerticalChainReference r6 = r7.verticalChain()
+        Lb:
+            r0 = 1
+            androidx.constraintlayout.core.parser.CLElement r1 = r9.get(r0)
+            boolean r2 = r1 instanceof androidx.constraintlayout.core.parser.CLArray
+            if (r2 == 0) goto Laf
+            androidx.constraintlayout.core.parser.CLArray r1 = (androidx.constraintlayout.core.parser.CLArray) r1
+            int r2 = r1.size()
+            if (r2 >= r0) goto L1e
+            goto Laf
+        L1e:
+            r2 = 0
+            r3 = r2
+        L20:
+            int r4 = r1.size()
+            if (r3 >= r4) goto L34
+            java.lang.String r4 = r1.getString(r3)
+            java.lang.Object[] r4 = new java.lang.Object[]{r4}
+            r6.add(r4)
+            int r3 = r3 + 1
+            goto L20
+        L34:
+            int r1 = r9.size()
+            r3 = 2
+            if (r1 <= r3) goto Laf
+            androidx.constraintlayout.core.parser.CLElement r9 = r9.get(r3)
+            boolean r1 = r9 instanceof androidx.constraintlayout.core.parser.CLObject
+            if (r1 != 0) goto L44
+            goto Laf
+        L44:
+            androidx.constraintlayout.core.parser.CLObject r9 = (androidx.constraintlayout.core.parser.CLObject) r9
+            java.util.ArrayList r1 = r9.names()
+            java.util.Iterator r1 = r1.iterator()
+        L4e:
+            boolean r3 = r1.hasNext()
+            if (r3 == 0) goto Laf
+            java.lang.Object r3 = r1.next()
+            java.lang.String r3 = (java.lang.String) r3
+            r3.hashCode()
+            java.lang.String r4 = "style"
+            boolean r4 = r3.equals(r4)
+            if (r4 != 0) goto L69
+            parseConstraint(r7, r8, r9, r6, r3)
+            goto L4e
+        L69:
+            androidx.constraintlayout.core.parser.CLElement r3 = r9.get(r3)
+            boolean r4 = r3 instanceof androidx.constraintlayout.core.parser.CLArray
+            if (r4 == 0) goto L86
+            r4 = r3
+            androidx.constraintlayout.core.parser.CLArray r4 = (androidx.constraintlayout.core.parser.CLArray) r4
+            int r5 = r4.size()
+            if (r5 <= r0) goto L86
+            java.lang.String r3 = r4.getString(r2)
+            float r4 = r4.getFloat(r0)
+            r6.bias(r4)
+            goto L8a
+        L86:
+            java.lang.String r3 = r3.content()
+        L8a:
+            r3.hashCode()
+            java.lang.String r4 = "packed"
+            boolean r4 = r3.equals(r4)
+            if (r4 != 0) goto La9
+            java.lang.String r4 = "spread_inside"
+            boolean r3 = r3.equals(r4)
+            if (r3 != 0) goto La3
+            androidx.constraintlayout.core.state.State$Chain r3 = androidx.constraintlayout.core.state.State.Chain.SPREAD
+            r6.style(r3)
+            goto L4e
+        La3:
+            androidx.constraintlayout.core.state.State$Chain r3 = androidx.constraintlayout.core.state.State.Chain.SPREAD_INSIDE
+            r6.style(r3)
+            goto L4e
+        La9:
+            androidx.constraintlayout.core.state.State$Chain r3 = androidx.constraintlayout.core.state.State.Chain.PACKED
+            r6.style(r3)
+            goto L4e
+        Laf:
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.constraintlayout.core.state.ConstraintSetParser.parseChain(int, androidx.constraintlayout.core.state.State, androidx.constraintlayout.core.state.ConstraintSetParser$LayoutVariables, androidx.constraintlayout.core.parser.CLArray):void");
     }
 
     private static float toPix(State state, float f) {
         return state.getDpToPixel().toPixels(f);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:54:0x00d0  */
-    /* JADX WARN: Removed duplicated region for block: B:58:0x00e4  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private static void parseChainType(String str, State state, String str2, LayoutVariables layoutVariables, CLObject cLObject) throws CLParsingException {
-        int i;
-        CLArray cLArray;
-        int i2;
-        int i3;
-        float f;
-        String str3;
-        float f2;
-        float f3;
-        float f4;
-        float f5;
-        String content;
-        int i4 = 0;
-        ChainReference horizontalChain = str.charAt(0) == 'h' ? state.horizontalChain() : state.verticalChain();
-        horizontalChain.setKey(str2);
-        Iterator<String> it = cLObject.names().iterator();
-        while (it.hasNext()) {
-            String next = it.next();
-            next.hashCode();
-            int i5 = 6;
-            int i6 = 3;
-            int i7 = 2;
-            int i8 = 1;
-            int i9 = -1;
-            switch (next.hashCode()) {
-                case -1383228885:
-                    if (next.equals("bottom")) {
-                        i9 = i4;
-                        break;
-                    }
-                    break;
-                case -567445985:
-                    if (next.equals("contains")) {
-                        i9 = 1;
-                        break;
-                    }
-                    break;
-                case 100571:
-                    if (next.equals(TtmlNode.END)) {
-                        i9 = 2;
-                        break;
-                    }
-                    break;
-                case 115029:
-                    if (next.equals("top")) {
-                        i9 = 3;
-                        break;
-                    }
-                    break;
-                case 3317767:
-                    if (next.equals(TtmlNode.LEFT)) {
-                        i9 = 4;
-                        break;
-                    }
-                    break;
-                case 108511772:
-                    if (next.equals(TtmlNode.RIGHT)) {
-                        i9 = 5;
-                        break;
-                    }
-                    break;
-                case 109757538:
-                    if (next.equals(TtmlNode.START)) {
-                        i9 = 6;
-                        break;
-                    }
-                    break;
-                case 109780401:
-                    if (next.equals("style")) {
-                        i9 = 7;
-                        break;
-                    }
-                    break;
-            }
-            switch (i9) {
-                case 0:
-                case 2:
-                case 3:
-                case 4:
-                case 5:
-                case 6:
-                    parseConstraint(state, layoutVariables, cLObject, horizontalChain, next);
-                    continue;
-                    i4 = 0;
-                case 1:
-                    CLElement cLElement = cLObject.get(next);
-                    if (cLElement instanceof CLArray) {
-                        CLArray cLArray2 = (CLArray) cLElement;
-                        if (cLArray2.size() >= 1) {
-                            int i10 = i4;
-                            while (i10 < cLArray2.size()) {
-                                CLElement cLElement2 = cLArray2.get(i10);
-                                if (cLElement2 instanceof CLArray) {
-                                    CLArray cLArray3 = (CLArray) cLElement2;
-                                    if (cLArray3.size() > 0) {
-                                        String content2 = cLArray3.get(i4).content();
-                                        int size = cLArray3.size();
-                                        if (size == i7) {
-                                            float f6 = cLArray3.getFloat(i8);
-                                            CLArray cLArray4 = cLArray2;
-                                            f = f6;
-                                            cLArray = cLArray4;
-                                            i = i10;
-                                            i3 = i8;
-                                            str3 = content2;
-                                            f2 = Float.NaN;
-                                        } else {
-                                            if (size == i6) {
-                                                CLArray cLArray5 = cLArray2;
-                                                f = cLArray3.getFloat(i8);
-                                                cLArray = cLArray5;
-                                                i = i10;
-                                                i3 = i8;
-                                                f2 = toPix(state, cLArray3.getFloat(i7));
-                                                str3 = content2;
-                                                f3 = Float.NaN;
-                                                i2 = i7;
-                                                f5 = f2;
-                                                f4 = Float.NaN;
-                                            } else if (size == 4) {
-                                                float f7 = cLArray3.getFloat(i8);
-                                                float pix = toPix(state, cLArray3.getFloat(i7));
-                                                i6 = 3;
-                                                CLArray cLArray6 = cLArray2;
-                                                f = f7;
-                                                cLArray = cLArray6;
-                                                i3 = i8;
-                                                f2 = toPix(state, cLArray3.getFloat(3));
-                                                f4 = Float.NaN;
-                                                i2 = i7;
-                                                f5 = pix;
-                                                i = i10;
-                                                str3 = content2;
-                                                f3 = Float.NaN;
-                                            } else if (size != i5) {
-                                                i = i10;
-                                                cLArray = cLArray2;
-                                                i3 = i8;
-                                                str3 = content2;
-                                                f = Float.NaN;
-                                                f2 = Float.NaN;
-                                            } else {
-                                                float f8 = cLArray3.getFloat(i8);
-                                                float pix2 = toPix(state, cLArray3.getFloat(i7));
-                                                float pix3 = toPix(state, cLArray3.getFloat(i6));
-                                                float pix4 = toPix(state, cLArray3.getFloat(4));
-                                                int i11 = i7;
-                                                f5 = pix2;
-                                                cLArray = cLArray2;
-                                                f = f8;
-                                                i2 = i11;
-                                                i3 = i8;
-                                                f2 = pix3;
-                                                i = i10;
-                                                str3 = content2;
-                                                f3 = toPix(state, cLArray3.getFloat(5));
-                                                f4 = pix4;
-                                                i6 = 3;
-                                            }
-                                            horizontalChain.addChainElement(str3, f, f5, f2, f4, f3);
-                                        }
-                                        f4 = f2;
-                                        f3 = f4;
-                                        i2 = i7;
-                                        f5 = f3;
-                                        horizontalChain.addChainElement(str3, f, f5, f2, f4, f3);
-                                    } else {
-                                        i = i10;
-                                        cLArray = cLArray2;
-                                        i2 = i7;
-                                        i3 = i8;
-                                    }
-                                } else {
-                                    i = i10;
-                                    cLArray = cLArray2;
-                                    i2 = i7;
-                                    i3 = i8;
-                                    horizontalChain.add(cLElement2.content());
-                                }
-                                i10 = i + 1;
-                                cLArray2 = cLArray;
-                                i7 = i2;
-                                i8 = i3;
-                                i4 = 0;
-                                i5 = 6;
-                            }
-                            break;
-                        }
-                    }
-                    System.err.println(str2 + " contains should be an array \"" + cLElement.content() + "\"");
-                    return;
-                case 7:
-                    CLElement cLElement3 = cLObject.get(next);
-                    if (cLElement3 instanceof CLArray) {
-                        CLArray cLArray7 = (CLArray) cLElement3;
-                        if (cLArray7.size() > 1) {
-                            content = cLArray7.getString(i4);
-                            horizontalChain.bias(cLArray7.getFloat(1));
-                            content.hashCode();
-                            if (!content.equals("packed")) {
-                                horizontalChain.style(State.Chain.PACKED);
-                                break;
-                            } else if (content.equals("spread_inside")) {
-                                horizontalChain.style(State.Chain.SPREAD_INSIDE);
-                                break;
-                            } else {
-                                horizontalChain.style(State.Chain.SPREAD);
-                                break;
-                            }
-                        }
-                    }
-                    content = cLElement3.content();
-                    content.hashCode();
-                    if (!content.equals("packed")) {
-                    }
-            }
-            i4 = 0;
-        }
+    private static void parseChainType(java.lang.String r18, androidx.constraintlayout.core.state.State r19, java.lang.String r20, androidx.constraintlayout.core.state.ConstraintSetParser.LayoutVariables r21, androidx.constraintlayout.core.parser.CLObject r22) throws androidx.constraintlayout.core.parser.CLParsingException {
+        /*
+            Method dump skipped, instructions count: 588
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.constraintlayout.core.state.ConstraintSetParser.parseChainType(java.lang.String, androidx.constraintlayout.core.state.State, java.lang.String, androidx.constraintlayout.core.state.ConstraintSetParser$LayoutVariables, androidx.constraintlayout.core.parser.CLObject):void");
     }
 
     private static void parseGridType(String str, State state, String str2, LayoutVariables layoutVariables, CLObject cLObject) throws CLParsingException {
@@ -1224,438 +864,16 @@ public class ConstraintSetParser {
         }
     }
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    /* JADX WARN: Removed duplicated region for block: B:111:0x0248 A[Catch: NumberFormatException -> 0x0021, TryCatch #1 {NumberFormatException -> 0x0021, blocks: (B:109:0x0239, B:111:0x0248, B:112:0x024f, B:114:0x0257, B:175:0x03b3, B:177:0x03c2, B:178:0x03c9, B:180:0x03d1), top: B:211:0x0239 }] */
-    /* JADX WARN: Removed duplicated region for block: B:140:0x02ff  */
-    /* JADX WARN: Removed duplicated region for block: B:143:0x030c  */
-    /* JADX WARN: Removed duplicated region for block: B:177:0x03c2 A[Catch: NumberFormatException -> 0x0021, TryCatch #1 {NumberFormatException -> 0x0021, blocks: (B:109:0x0239, B:111:0x0248, B:112:0x024f, B:114:0x0257, B:175:0x03b3, B:177:0x03c2, B:178:0x03c9, B:180:0x03d1), top: B:211:0x0239 }] */
-    /* JADX WARN: Removed duplicated region for block: B:193:0x040e  */
-    /* JADX WARN: Removed duplicated region for block: B:196:0x041b  */
-    /* JADX WARN: Removed duplicated region for block: B:232:0x0257 A[SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:234:0x0319 A[SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:239:0x03d1 A[SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:240:0x0428 A[SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:253:0x0021 A[SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:256:0x0021 A[SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:262:0x0021 A[SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:264:0x0021 A[SYNTHETIC] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private static void parseFlowType(String str, State state, String str2, LayoutVariables layoutVariables, CLObject cLObject) throws CLParsingException {
-        char c;
-        String content;
-        String str3;
-        String str4;
-        Float valueOf;
-        String content2;
-        String str5;
-        String str6;
-        float f;
-        float f2;
-        float f3;
-        float f4;
-        Float valueOf2;
-        float f5;
-        float f6;
-        float f7;
-        float f8;
-        FlowReference flow = state.getFlow(str2, str.charAt(0) == 'v');
-        Iterator<String> it = cLObject.names().iterator();
-        while (it.hasNext()) {
-            String next = it.next();
-            next.hashCode();
-            int i = 4;
-            char c2 = 65535;
-            switch (next.hashCode()) {
-                case -1254185091:
-                    if (next.equals("hAlign")) {
-                        c = 0;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case -1237307863:
-                    if (next.equals("hStyle")) {
-                        c = 1;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case -1198076529:
-                    if (next.equals("hFlowBias")) {
-                        c = 2;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case -853376977:
-                    if (next.equals("vAlign")) {
-                        c = 3;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case -836499749:
-                    if (next.equals("vStyle")) {
-                        c = 4;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case -806339567:
-                    if (next.equals("padding")) {
-                        c = 5;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case -732635235:
-                    if (next.equals("vFlowBias")) {
-                        c = 6;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case -567445985:
-                    if (next.equals("contains")) {
-                        c = 7;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case -488900360:
-                    if (next.equals("maxElement")) {
-                        c = '\b';
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case 3169614:
-                    if (next.equals("hGap")) {
-                        c = '\t';
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case 3575610:
-                    if (next.equals(ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY)) {
-                        c = '\n';
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case 3586688:
-                    if (next.equals("vGap")) {
-                        c = 11;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case 3657802:
-                    if (next.equals("wrap")) {
-                        c = '\f';
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                default:
-                    c = 65535;
-                    break;
-            }
-            switch (c) {
-                case 0:
-                    String content3 = cLObject.get(next).content();
-                    content3.hashCode();
-                    if (!content3.equals(TtmlNode.END)) {
-                        if (content3.equals(TtmlNode.START)) {
-                            flow.setHorizontalAlign(0);
-                            break;
-                        } else {
-                            flow.setHorizontalAlign(2);
-                            break;
-                        }
-                    } else {
-                        flow.setHorizontalAlign(1);
-                        break;
-                    }
-                case 1:
-                    CLElement cLElement = cLObject.get(next);
-                    if (cLElement instanceof CLArray) {
-                        CLArray cLArray = (CLArray) cLElement;
-                        if (cLArray.size() > 1) {
-                            str3 = cLArray.getString(0);
-                            content = cLArray.getString(1);
-                            if (cLArray.size() > 2) {
-                                str4 = cLArray.getString(2);
-                            } else {
-                                str4 = "";
-                            }
-                            if (!content.equals("")) {
-                                flow.setHorizontalStyle(State.Chain.getValueByString(content));
-                            }
-                            if (!str3.equals("")) {
-                                flow.setFirstHorizontalStyle(State.Chain.getValueByString(str3));
-                            }
-                            if (!str4.equals("")) {
-                                break;
-                            } else {
-                                flow.setLastHorizontalStyle(State.Chain.getValueByString(str4));
-                                break;
-                            }
-                        }
-                    }
-                    content = cLElement.content();
-                    str3 = "";
-                    str4 = str3;
-                    if (!content.equals("")) {
-                    }
-                    if (!str3.equals("")) {
-                    }
-                    if (!str4.equals("")) {
-                    }
-                case 2:
-                    CLElement cLElement2 = cLObject.get(next);
-                    Float.valueOf(0.5f);
-                    Float valueOf3 = Float.valueOf(0.5f);
-                    Float valueOf4 = Float.valueOf(0.5f);
-                    if (cLElement2 instanceof CLArray) {
-                        CLArray cLArray2 = (CLArray) cLElement2;
-                        if (cLArray2.size() > 1) {
-                            valueOf3 = Float.valueOf(cLArray2.getFloat(0));
-                            valueOf = Float.valueOf(cLArray2.getFloat(1));
-                            if (cLArray2.size() > 2) {
-                                valueOf4 = Float.valueOf(cLArray2.getFloat(2));
-                            }
-                            flow.horizontalBias(valueOf.floatValue());
-                            if (valueOf3.floatValue() != 0.5f) {
-                                flow.setFirstHorizontalBias(valueOf3.floatValue());
-                            }
-                            if (valueOf4.floatValue() != 0.5f) {
-                                break;
-                            } else {
-                                flow.setLastHorizontalBias(valueOf4.floatValue());
-                                break;
-                            }
-                        }
-                    }
-                    valueOf = Float.valueOf(cLElement2.getFloat());
-                    flow.horizontalBias(valueOf.floatValue());
-                    if (valueOf3.floatValue() != 0.5f) {
-                    }
-                    if (valueOf4.floatValue() != 0.5f) {
-                    }
-                case 3:
-                    String content4 = cLObject.get(next).content();
-                    content4.hashCode();
-                    switch (content4.hashCode()) {
-                        case -1720785339:
-                            if (content4.equals("baseline")) {
-                                c2 = 0;
-                                break;
-                            }
-                            break;
-                        case -1383228885:
-                            if (content4.equals("bottom")) {
-                                c2 = 1;
-                                break;
-                            }
-                            break;
-                        case 115029:
-                            if (content4.equals("top")) {
-                                c2 = 2;
-                                break;
-                            }
-                            break;
-                    }
-                    switch (c2) {
-                        case 0:
-                            flow.setVerticalAlign(3);
-                            continue;
-                        case 1:
-                            flow.setVerticalAlign(1);
-                            continue;
-                        case 2:
-                            flow.setVerticalAlign(0);
-                            continue;
-                        default:
-                            flow.setVerticalAlign(2);
-                            continue;
-                    }
-                case 4:
-                    CLElement cLElement3 = cLObject.get(next);
-                    if (cLElement3 instanceof CLArray) {
-                        CLArray cLArray3 = (CLArray) cLElement3;
-                        if (cLArray3.size() > 1) {
-                            str5 = cLArray3.getString(0);
-                            content2 = cLArray3.getString(1);
-                            if (cLArray3.size() > 2) {
-                                str6 = cLArray3.getString(2);
-                            } else {
-                                str6 = "";
-                            }
-                            if (!content2.equals("")) {
-                                flow.setVerticalStyle(State.Chain.getValueByString(content2));
-                            }
-                            if (!str5.equals("")) {
-                                flow.setFirstVerticalStyle(State.Chain.getValueByString(str5));
-                            }
-                            if (!str6.equals("")) {
-                                break;
-                            } else {
-                                flow.setLastVerticalStyle(State.Chain.getValueByString(str6));
-                                break;
-                            }
-                        }
-                    }
-                    content2 = cLElement3.content();
-                    str5 = "";
-                    str6 = str5;
-                    if (!content2.equals("")) {
-                    }
-                    if (!str5.equals("")) {
-                    }
-                    if (!str6.equals("")) {
-                    }
-                case 5:
-                    CLElement cLElement4 = cLObject.get(next);
-                    if (cLElement4 instanceof CLArray) {
-                        CLArray cLArray4 = (CLArray) cLElement4;
-                        if (cLArray4.size() > 1) {
-                            f = cLArray4.getInt(0);
-                            f4 = cLArray4.getInt(1);
-                            if (cLArray4.size() > 2) {
-                                f3 = cLArray4.getInt(2);
-                                try {
-                                    f2 = ((CLArray) cLElement4).getInt(3);
-                                } catch (ArrayIndexOutOfBoundsException unused) {
-                                    f2 = 0.0f;
-                                }
-                            } else {
-                                f3 = f;
-                                f2 = f4;
-                            }
-                            flow.setPaddingLeft(Math.round(toPix(state, f)));
-                            flow.setPaddingTop(Math.round(toPix(state, f4)));
-                            flow.setPaddingRight(Math.round(toPix(state, f3)));
-                            flow.setPaddingBottom(Math.round(toPix(state, f2)));
-                            break;
-                        }
-                    }
-                    f = cLElement4.getInt();
-                    f2 = f;
-                    f3 = f2;
-                    f4 = f3;
-                    flow.setPaddingLeft(Math.round(toPix(state, f)));
-                    flow.setPaddingTop(Math.round(toPix(state, f4)));
-                    flow.setPaddingRight(Math.round(toPix(state, f3)));
-                    flow.setPaddingBottom(Math.round(toPix(state, f2)));
-                case 6:
-                    CLElement cLElement5 = cLObject.get(next);
-                    Float.valueOf(0.5f);
-                    Float valueOf5 = Float.valueOf(0.5f);
-                    Float valueOf6 = Float.valueOf(0.5f);
-                    try {
-                        if (cLElement5 instanceof CLArray) {
-                            CLArray cLArray5 = (CLArray) cLElement5;
-                            if (cLArray5.size() > 1) {
-                                valueOf5 = Float.valueOf(cLArray5.getFloat(0));
-                                valueOf2 = Float.valueOf(cLArray5.getFloat(1));
-                                if (cLArray5.size() > 2) {
-                                    valueOf6 = Float.valueOf(cLArray5.getFloat(2));
-                                }
-                                flow.verticalBias(valueOf2.floatValue());
-                                if (valueOf5.floatValue() != 0.5f) {
-                                    flow.setFirstVerticalBias(valueOf5.floatValue());
-                                }
-                                if (valueOf6.floatValue() != 0.5f) {
-                                    break;
-                                } else {
-                                    flow.setLastVerticalBias(valueOf6.floatValue());
-                                    break;
-                                }
-                            }
-                        }
-                        flow.verticalBias(valueOf2.floatValue());
-                        if (valueOf5.floatValue() != 0.5f) {
-                        }
-                        if (valueOf6.floatValue() != 0.5f) {
-                        }
-                    } catch (NumberFormatException unused2) {
-                        break;
-                    }
-                    valueOf2 = Float.valueOf(cLElement5.getFloat());
-                case 7:
-                    CLElement cLElement6 = cLObject.get(next);
-                    if (cLElement6 instanceof CLArray) {
-                        CLArray cLArray6 = (CLArray) cLElement6;
-                        if (cLArray6.size() >= 1) {
-                            int i2 = 0;
-                            while (i2 < cLArray6.size()) {
-                                CLElement cLElement7 = cLArray6.get(i2);
-                                if (cLElement7 instanceof CLArray) {
-                                    CLArray cLArray7 = (CLArray) cLElement7;
-                                    if (cLArray7.size() > 0) {
-                                        String content5 = cLArray7.get(0).content();
-                                        int size = cLArray7.size();
-                                        if (size != 2) {
-                                            if (size == 3) {
-                                                f8 = cLArray7.getFloat(1);
-                                                f6 = toPix(state, cLArray7.getFloat(2));
-                                                f7 = f6;
-                                            } else if (size != i) {
-                                                f6 = Float.NaN;
-                                                f5 = Float.NaN;
-                                                f7 = Float.NaN;
-                                            } else {
-                                                f8 = cLArray7.getFloat(1);
-                                                f7 = toPix(state, cLArray7.getFloat(2));
-                                                f6 = toPix(state, cLArray7.getFloat(3));
-                                            }
-                                            f5 = f8;
-                                        } else {
-                                            f5 = cLArray7.getFloat(1);
-                                            f6 = Float.NaN;
-                                            f7 = Float.NaN;
-                                        }
-                                        flow.addFlowElement(content5, f5, f7, f6);
-                                    }
-                                } else {
-                                    flow.add(cLElement7.content());
-                                }
-                                i2++;
-                                i = 4;
-                            }
-                            break;
-                        }
-                    }
-                    System.err.println(str2 + " contains should be an array \"" + cLElement6.content() + "\"");
-                    return;
-                case '\b':
-                    flow.setMaxElementsWrap(cLObject.get(next).getInt());
-                    break;
-                case '\t':
-                    flow.setHorizontalGap(cLObject.get(next).getInt());
-                    break;
-                case '\n':
-                    if (cLObject.get(next).content().equals("hFlow")) {
-                        flow.setOrientation(0);
-                        break;
-                    } else {
-                        flow.setOrientation(1);
-                        break;
-                    }
-                case 11:
-                    flow.setVerticalGap(cLObject.get(next).getInt());
-                    break;
-                case '\f':
-                    flow.setWrapMode(State.Wrap.getValueByString(cLObject.get(next).content()));
-                    break;
-                default:
-                    applyAttribute(state, layoutVariables, state.constraints(str2), cLObject, next);
-                    break;
-            }
-        }
+    private static void parseFlowType(java.lang.String r17, androidx.constraintlayout.core.state.State r18, java.lang.String r19, androidx.constraintlayout.core.state.ConstraintSetParser.LayoutVariables r20, androidx.constraintlayout.core.parser.CLObject r21) throws androidx.constraintlayout.core.parser.CLParsingException {
+        /*
+            Method dump skipped, instructions count: 1226
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.constraintlayout.core.state.ConstraintSetParser.parseFlowType(java.lang.String, androidx.constraintlayout.core.state.State, java.lang.String, androidx.constraintlayout.core.state.ConstraintSetParser$LayoutVariables, androidx.constraintlayout.core.parser.CLObject):void");
     }
 
     static void parseGuideline(int i, State state, CLArray cLArray) throws CLParsingException {
@@ -1667,7 +885,6 @@ public class ConstraintSetParser {
         }
     }
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
     static void parseGuidelineParams(int i, State state, String str, CLObject cLObject) throws CLParsingException {
         String next;
         char c;
@@ -1832,480 +1049,32 @@ public class ConstraintSetParser {
         }
     }
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    /* JADX WARN: Code restructure failed: missing block: B:46:0x00af, code lost:
-        if (r2.equals("top") == false) goto L23;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    static void parseBarrier(State state, String str, CLObject cLObject) throws CLParsingException {
-        boolean z;
-        boolean isRtl = state.isRtl();
-        BarrierReference barrier = state.barrier(str, State.Direction.END);
-        ArrayList<String> names = cLObject.names();
-        if (names == null) {
-            return;
-        }
-        Iterator<String> it = names.iterator();
-        while (it.hasNext()) {
-            String next = it.next();
-            next.hashCode();
-            char c = 2;
-            switch (next.hashCode()) {
-                case -1081309778:
-                    if (next.equals("margin")) {
-                        z = false;
-                        break;
-                    }
-                    z = true;
-                    break;
-                case -962590849:
-                    if (next.equals("direction")) {
-                        z = true;
-                        break;
-                    }
-                    z = true;
-                    break;
-                case -567445985:
-                    if (next.equals("contains")) {
-                        z = true;
-                        break;
-                    }
-                    z = true;
-                    break;
-                default:
-                    z = true;
-                    break;
-            }
-            switch (z) {
-                case false:
-                    float floatOrNaN = cLObject.getFloatOrNaN(next);
-                    if (Float.isNaN(floatOrNaN)) {
-                        break;
-                    } else {
-                        barrier.margin(Float.valueOf(toPix(state, floatOrNaN)));
-                        break;
-                    }
-                case true:
-                    String string = cLObject.getString(next);
-                    string.hashCode();
-                    switch (string.hashCode()) {
-                        case -1383228885:
-                            if (string.equals("bottom")) {
-                                c = 0;
-                                break;
-                            }
-                            c = 65535;
-                            break;
-                        case 100571:
-                            if (string.equals(TtmlNode.END)) {
-                                c = 1;
-                                break;
-                            }
-                            c = 65535;
-                            break;
-                        case 115029:
-                            break;
-                        case 3317767:
-                            if (string.equals(TtmlNode.LEFT)) {
-                                c = 3;
-                                break;
-                            }
-                            c = 65535;
-                            break;
-                        case 108511772:
-                            if (string.equals(TtmlNode.RIGHT)) {
-                                c = 4;
-                                break;
-                            }
-                            c = 65535;
-                            break;
-                        case 109757538:
-                            if (string.equals(TtmlNode.START)) {
-                                c = 5;
-                                break;
-                            }
-                            c = 65535;
-                            break;
-                        default:
-                            c = 65535;
-                            break;
-                    }
-                    switch (c) {
-                        case 0:
-                            barrier.setBarrierDirection(State.Direction.BOTTOM);
-                            continue;
-                        case 1:
-                            if (!isRtl) {
-                                barrier.setBarrierDirection(State.Direction.RIGHT);
-                                break;
-                            } else {
-                                barrier.setBarrierDirection(State.Direction.LEFT);
-                                continue;
-                            }
-                        case 2:
-                            barrier.setBarrierDirection(State.Direction.TOP);
-                            continue;
-                        case 3:
-                            barrier.setBarrierDirection(State.Direction.LEFT);
-                            continue;
-                        case 4:
-                            barrier.setBarrierDirection(State.Direction.RIGHT);
-                            continue;
-                        case 5:
-                            if (!isRtl) {
-                                barrier.setBarrierDirection(State.Direction.LEFT);
-                                break;
-                            } else {
-                                barrier.setBarrierDirection(State.Direction.RIGHT);
-                                continue;
-                            }
-                    }
-                case true:
-                    CLArray arrayOrNull = cLObject.getArrayOrNull(next);
-                    if (arrayOrNull != null) {
-                        for (int i = 0; i < arrayOrNull.size(); i++) {
-                            barrier.add(state.constraints(arrayOrNull.get(i).content()));
-                        }
-                        break;
-                    } else {
-                        break;
-                    }
-            }
-        }
+    static void parseBarrier(androidx.constraintlayout.core.state.State r8, java.lang.String r9, androidx.constraintlayout.core.parser.CLObject r10) throws androidx.constraintlayout.core.parser.CLParsingException {
+        /*
+            Method dump skipped, instructions count: 354
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.constraintlayout.core.state.ConstraintSetParser.parseBarrier(androidx.constraintlayout.core.state.State, java.lang.String, androidx.constraintlayout.core.parser.CLObject):void");
     }
 
     static void parseWidget(State state, LayoutVariables layoutVariables, String str, CLObject cLObject) throws CLParsingException {
         parseWidget(state, layoutVariables, state.constraints(str), cLObject);
     }
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    /* JADX WARN: Code restructure failed: missing block: B:109:0x0168, code lost:
-        if (r8.equals("visible") == false) goto L11;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    static void applyAttribute(State state, LayoutVariables layoutVariables, ConstraintReference constraintReference, CLObject cLObject, String str) throws CLParsingException {
-        char c;
-        ConstraintReference constraints;
-        str.hashCode();
-        char c2 = 2;
-        switch (str.hashCode()) {
-            case -1448775240:
-                if (str.equals("centerVertically")) {
-                    c = 0;
-                    break;
-                }
-                c = 65535;
-                break;
-            case -1364013995:
-                if (str.equals(TtmlNode.CENTER)) {
-                    c = 1;
-                    break;
-                }
-                c = 65535;
-                break;
-            case -1349088399:
-                if (str.equals(SchedulerSupport.CUSTOM)) {
-                    c = 2;
-                    break;
-                }
-                c = 65535;
-                break;
-            case -1249320806:
-                if (str.equals("rotationX")) {
-                    c = 3;
-                    break;
-                }
-                c = 65535;
-                break;
-            case -1249320805:
-                if (str.equals("rotationY")) {
-                    c = 4;
-                    break;
-                }
-                c = 65535;
-                break;
-            case -1249320804:
-                if (str.equals("rotationZ")) {
-                    c = 5;
-                    break;
-                }
-                c = 65535;
-                break;
-            case -1225497657:
-                if (str.equals("translationX")) {
-                    c = 6;
-                    break;
-                }
-                c = 65535;
-                break;
-            case -1225497656:
-                if (str.equals("translationY")) {
-                    c = 7;
-                    break;
-                }
-                c = 65535;
-                break;
-            case -1225497655:
-                if (str.equals("translationZ")) {
-                    c = '\b';
-                    break;
-                }
-                c = 65535;
-                break;
-            case -1221029593:
-                if (str.equals("height")) {
-                    c = '\t';
-                    break;
-                }
-                c = 65535;
-                break;
-            case -1068318794:
-                if (str.equals("motion")) {
-                    c = '\n';
-                    break;
-                }
-                c = 65535;
-                break;
-            case -987906986:
-                if (str.equals("pivotX")) {
-                    c = 11;
-                    break;
-                }
-                c = 65535;
-                break;
-            case -987906985:
-                if (str.equals("pivotY")) {
-                    c = '\f';
-                    break;
-                }
-                c = 65535;
-                break;
-            case -908189618:
-                if (str.equals("scaleX")) {
-                    c = '\r';
-                    break;
-                }
-                c = 65535;
-                break;
-            case -908189617:
-                if (str.equals("scaleY")) {
-                    c = 14;
-                    break;
-                }
-                c = 65535;
-                break;
-            case -247669061:
-                if (str.equals("hRtlBias")) {
-                    c = 15;
-                    break;
-                }
-                c = 65535;
-                break;
-            case -61505906:
-                if (str.equals("vWeight")) {
-                    c = 16;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 92909918:
-                if (str.equals("alpha")) {
-                    c = 17;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 98116417:
-                if (str.equals("hBias")) {
-                    c = 18;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 111045711:
-                if (str.equals("vBias")) {
-                    c = 19;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 113126854:
-                if (str.equals("width")) {
-                    c = 20;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 398344448:
-                if (str.equals("hWeight")) {
-                    c = 21;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 1404070310:
-                if (str.equals("centerHorizontally")) {
-                    c = 22;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 1941332754:
-                if (str.equals("visibility")) {
-                    c = 23;
-                    break;
-                }
-                c = 65535;
-                break;
-            default:
-                c = 65535;
-                break;
-        }
-        switch (c) {
-            case 0:
-                String string = cLObject.getString(str);
-                boolean equals = string.equals("parent");
-                Object obj = string;
-                if (equals) {
-                    obj = State.PARENT;
-                }
-                ConstraintReference constraints2 = state.constraints(obj);
-                constraintReference.topToTop(constraints2);
-                constraintReference.bottomToBottom(constraints2);
-                return;
-            case 1:
-                String string2 = cLObject.getString(str);
-                if (string2.equals("parent")) {
-                    constraints = state.constraints(State.PARENT);
-                } else {
-                    constraints = state.constraints(string2);
-                }
-                constraintReference.startToStart(constraints);
-                constraintReference.endToEnd(constraints);
-                constraintReference.topToTop(constraints);
-                constraintReference.bottomToBottom(constraints);
-                return;
-            case 2:
-                parseCustomProperties(cLObject, constraintReference, str);
-                return;
-            case 3:
-                constraintReference.rotationX(layoutVariables.get(cLObject.get(str)));
-                return;
-            case 4:
-                constraintReference.rotationY(layoutVariables.get(cLObject.get(str)));
-                return;
-            case 5:
-                constraintReference.rotationZ(layoutVariables.get(cLObject.get(str)));
-                return;
-            case 6:
-                constraintReference.translationX(toPix(state, layoutVariables.get(cLObject.get(str))));
-                return;
-            case 7:
-                constraintReference.translationY(toPix(state, layoutVariables.get(cLObject.get(str))));
-                return;
-            case '\b':
-                constraintReference.translationZ(toPix(state, layoutVariables.get(cLObject.get(str))));
-                return;
-            case '\t':
-                constraintReference.setHeight(parseDimension(cLObject, str, state, state.getDpToPixel()));
-                return;
-            case '\n':
-                parseMotionProperties(cLObject.get(str), constraintReference);
-                return;
-            case 11:
-                constraintReference.pivotX(layoutVariables.get(cLObject.get(str)));
-                return;
-            case '\f':
-                constraintReference.pivotY(layoutVariables.get(cLObject.get(str)));
-                return;
-            case '\r':
-                constraintReference.scaleX(layoutVariables.get(cLObject.get(str)));
-                return;
-            case 14:
-                constraintReference.scaleY(layoutVariables.get(cLObject.get(str)));
-                return;
-            case 15:
-                float f = layoutVariables.get(cLObject.get(str));
-                if (state.isRtl()) {
-                    f = 1.0f - f;
-                }
-                constraintReference.horizontalBias(f);
-                return;
-            case 16:
-                constraintReference.setVerticalChainWeight(layoutVariables.get(cLObject.get(str)));
-                return;
-            case 17:
-                constraintReference.alpha(layoutVariables.get(cLObject.get(str)));
-                return;
-            case 18:
-                constraintReference.horizontalBias(layoutVariables.get(cLObject.get(str)));
-                return;
-            case 19:
-                constraintReference.verticalBias(layoutVariables.get(cLObject.get(str)));
-                return;
-            case 20:
-                constraintReference.setWidth(parseDimension(cLObject, str, state, state.getDpToPixel()));
-                return;
-            case 21:
-                constraintReference.setHorizontalChainWeight(layoutVariables.get(cLObject.get(str)));
-                return;
-            case 22:
-                String string3 = cLObject.getString(str);
-                boolean equals2 = string3.equals("parent");
-                Object obj2 = string3;
-                if (equals2) {
-                    obj2 = State.PARENT;
-                }
-                ConstraintReference constraints3 = state.constraints(obj2);
-                constraintReference.startToStart(constraints3);
-                constraintReference.endToEnd(constraints3);
-                return;
-            case 23:
-                String string4 = cLObject.getString(str);
-                string4.hashCode();
-                switch (string4.hashCode()) {
-                    case -1901805651:
-                        if (string4.equals("invisible")) {
-                            c2 = 0;
-                            break;
-                        }
-                        c2 = 65535;
-                        break;
-                    case 3178655:
-                        if (string4.equals("gone")) {
-                            c2 = 1;
-                            break;
-                        }
-                        c2 = 65535;
-                        break;
-                    case 466743410:
-                        break;
-                    default:
-                        c2 = 65535;
-                        break;
-                }
-                switch (c2) {
-                    case 0:
-                        constraintReference.visibility(4);
-                        constraintReference.alpha(0.0f);
-                        return;
-                    case 1:
-                        constraintReference.visibility(8);
-                        return;
-                    case 2:
-                        constraintReference.visibility(0);
-                        return;
-                    default:
-                        return;
-                }
-            default:
-                parseConstraint(state, layoutVariables, cLObject, constraintReference, str);
-                return;
-        }
+    static void applyAttribute(androidx.constraintlayout.core.state.State r8, androidx.constraintlayout.core.state.ConstraintSetParser.LayoutVariables r9, androidx.constraintlayout.core.state.ConstraintReference r10, androidx.constraintlayout.core.parser.CLObject r11, java.lang.String r12) throws androidx.constraintlayout.core.parser.CLParsingException {
+        /*
+            Method dump skipped, instructions count: 908
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.constraintlayout.core.state.ConstraintSetParser.applyAttribute(androidx.constraintlayout.core.state.State, androidx.constraintlayout.core.state.ConstraintSetParser$LayoutVariables, androidx.constraintlayout.core.state.ConstraintReference, androidx.constraintlayout.core.parser.CLObject, java.lang.String):void");
     }
 
     static void parseWidget(State state, LayoutVariables layoutVariables, ConstraintReference constraintReference, CLObject cLObject) throws CLParsingException {
@@ -2355,7 +1124,6 @@ public class ConstraintSetParser {
         return -1;
     }
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
     private static void parseMotionProperties(CLElement cLElement, ConstraintReference constraintReference) throws CLParsingException {
         boolean z;
         if (cLElement instanceof CLObject) {
@@ -2460,439 +1228,16 @@ public class ConstraintSetParser {
         }
     }
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    /* JADX WARN: Removed duplicated region for block: B:126:0x01e9  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    static void parseConstraint(State state, LayoutVariables layoutVariables, CLObject cLObject, ConstraintReference constraintReference, String str) throws CLParsingException {
-        ConstraintReference constraints;
-        char c;
-        ConstraintReference constraints2;
-        char c2;
-        char c3;
-        char c4;
-        boolean z;
-        char c5;
-        boolean z2;
-        char c6;
-        boolean z3;
-        char c7;
-        boolean isRtl = state.isRtl();
-        boolean z4 = !isRtl;
-        CLArray arrayOrNull = cLObject.getArrayOrNull(str);
-        char c8 = 65535;
-        if (arrayOrNull != null && arrayOrNull.size() > 1) {
-            String string = arrayOrNull.getString(0);
-            String stringOrNull = arrayOrNull.getStringOrNull(1);
-            float pix = arrayOrNull.size() > 2 ? toPix(state, layoutVariables.get(arrayOrNull.getOrNull(2))) : 0.0f;
-            float pix2 = arrayOrNull.size() > 3 ? toPix(state, layoutVariables.get(arrayOrNull.getOrNull(3))) : 0.0f;
-            if (string.equals("parent")) {
-                constraints2 = state.constraints(State.PARENT);
-            } else {
-                constraints2 = state.constraints(string);
-            }
-            str.hashCode();
-            float f = pix;
-            switch (str.hashCode()) {
-                case -1720785339:
-                    if (str.equals("baseline")) {
-                        c2 = 0;
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case -1498085729:
-                    if (str.equals("circular")) {
-                        c2 = 1;
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case -1383228885:
-                    if (str.equals("bottom")) {
-                        c2 = 2;
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case 100571:
-                    if (str.equals(TtmlNode.END)) {
-                        c2 = 3;
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case 115029:
-                    if (str.equals("top")) {
-                        c2 = 4;
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case 3317767:
-                    if (str.equals(TtmlNode.LEFT)) {
-                        c2 = 5;
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case 108511772:
-                    if (str.equals(TtmlNode.RIGHT)) {
-                        c2 = 6;
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case 109757538:
-                    if (str.equals(TtmlNode.START)) {
-                        c2 = 7;
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                default:
-                    c2 = 65535;
-                    break;
-            }
-            switch (c2) {
-                case 0:
-                    c3 = true;
-                    c4 = 2;
-                    stringOrNull.hashCode();
-                    switch (stringOrNull.hashCode()) {
-                        case -1720785339:
-                            if (stringOrNull.equals("baseline")) {
-                                z = false;
-                                break;
-                            }
-                            z = true;
-                            break;
-                        case -1383228885:
-                            if (stringOrNull.equals("bottom")) {
-                                z = true;
-                                break;
-                            }
-                            z = true;
-                            break;
-                        case 115029:
-                            if (stringOrNull.equals("top")) {
-                                z = true;
-                                break;
-                            }
-                            z = true;
-                            break;
-                        default:
-                            z = true;
-                            break;
-                    }
-                    switch (z) {
-                        case false:
-                            state.baselineNeededFor(constraintReference.getKey());
-                            state.baselineNeededFor(constraints2.getKey());
-                            constraintReference.baselineToBaseline(constraints2);
-                            break;
-                        case true:
-                            state.baselineNeededFor(constraintReference.getKey());
-                            constraintReference.baselineToBottom(constraints2);
-                            break;
-                        case true:
-                            state.baselineNeededFor(constraintReference.getKey());
-                            constraintReference.baselineToTop(constraints2);
-                            break;
-                    }
-                    z2 = c3;
-                    z3 = false;
-                    if (z3) {
-                        stringOrNull.hashCode();
-                        switch (stringOrNull.hashCode()) {
-                            case 100571:
-                                if (stringOrNull.equals(TtmlNode.END)) {
-                                    c8 = 0;
-                                    break;
-                                }
-                                break;
-                            case 3317767:
-                                if (stringOrNull.equals(TtmlNode.LEFT)) {
-                                    c8 = c3;
-                                    break;
-                                }
-                                break;
-                            case 108511772:
-                                if (stringOrNull.equals(TtmlNode.RIGHT)) {
-                                    c8 = c4;
-                                    break;
-                                }
-                                break;
-                            case 109757538:
-                                if (stringOrNull.equals(TtmlNode.START)) {
-                                    c8 = 3;
-                                    break;
-                                }
-                                break;
-                        }
-                        switch (c8) {
-                            case 0:
-                                c7 = isRtl;
-                                break;
-                            case 1:
-                            default:
-                                c7 = c3;
-                                break;
-                            case 2:
-                                c7 = false;
-                                break;
-                            case 3:
-                                c7 = z4;
-                                break;
-                        }
-                        if (z2) {
-                            if (c7) {
-                                constraintReference.leftToLeft(constraints2);
-                            } else {
-                                constraintReference.leftToRight(constraints2);
-                            }
-                        } else if (c7) {
-                            constraintReference.rightToLeft(constraints2);
-                        } else {
-                            constraintReference.rightToRight(constraints2);
-                        }
-                    }
-                    constraintReference.margin(Float.valueOf(f)).marginGone(Float.valueOf(pix2));
-                    return;
-                case 1:
-                    c3 = true;
-                    constraintReference.circularConstraint(constraints2, layoutVariables.get(arrayOrNull.get(1)), arrayOrNull.size() > 2 ? toPix(state, layoutVariables.get(arrayOrNull.getOrNull(2))) : 0.0f);
-                    c4 = 2;
-                    z2 = c3;
-                    z3 = false;
-                    if (z3) {
-                    }
-                    constraintReference.margin(Float.valueOf(f)).marginGone(Float.valueOf(pix2));
-                    return;
-                case 2:
-                    stringOrNull.hashCode();
-                    switch (stringOrNull.hashCode()) {
-                        case -1720785339:
-                            if (stringOrNull.equals("baseline")) {
-                                c5 = 0;
-                                break;
-                            }
-                            c5 = 65535;
-                            break;
-                        case -1383228885:
-                            if (stringOrNull.equals("bottom")) {
-                                c5 = 1;
-                                break;
-                            }
-                            c5 = 65535;
-                            break;
-                        case 115029:
-                            if (stringOrNull.equals("top")) {
-                                c5 = 2;
-                                break;
-                            }
-                            c5 = 65535;
-                            break;
-                        default:
-                            c5 = 65535;
-                            break;
-                    }
-                    switch (c5) {
-                        case 0:
-                            state.baselineNeededFor(constraints2.getKey());
-                            constraintReference.bottomToBaseline(constraints2);
-                            break;
-                        case 1:
-                            constraintReference.bottomToBottom(constraints2);
-                            break;
-                        case 2:
-                            constraintReference.bottomToTop(constraints2);
-                            break;
-                    }
-                    c3 = true;
-                    c4 = 2;
-                    z2 = c3;
-                    z3 = false;
-                    if (z3) {
-                    }
-                    constraintReference.margin(Float.valueOf(f)).marginGone(Float.valueOf(pix2));
-                    return;
-                case 3:
-                    z2 = isRtl;
-                    c3 = true;
-                    c4 = 2;
-                    z3 = true;
-                    if (z3) {
-                    }
-                    constraintReference.margin(Float.valueOf(f)).marginGone(Float.valueOf(pix2));
-                    return;
-                case 4:
-                    stringOrNull.hashCode();
-                    switch (stringOrNull.hashCode()) {
-                        case -1720785339:
-                            if (stringOrNull.equals("baseline")) {
-                                c6 = 0;
-                                break;
-                            }
-                            c6 = 65535;
-                            break;
-                        case -1383228885:
-                            if (stringOrNull.equals("bottom")) {
-                                c6 = 1;
-                                break;
-                            }
-                            c6 = 65535;
-                            break;
-                        case 115029:
-                            if (stringOrNull.equals("top")) {
-                                c6 = 2;
-                                break;
-                            }
-                            c6 = 65535;
-                            break;
-                        default:
-                            c6 = 65535;
-                            break;
-                    }
-                    switch (c6) {
-                        case 0:
-                            state.baselineNeededFor(constraints2.getKey());
-                            constraintReference.topToBaseline(constraints2);
-                            break;
-                        case 1:
-                            constraintReference.topToBottom(constraints2);
-                            break;
-                        case 2:
-                            constraintReference.topToTop(constraints2);
-                            break;
-                    }
-                    c3 = true;
-                    c4 = 2;
-                    z2 = c3;
-                    z3 = false;
-                    if (z3) {
-                    }
-                    constraintReference.margin(Float.valueOf(f)).marginGone(Float.valueOf(pix2));
-                    return;
-                case 5:
-                    z2 = true;
-                    c3 = true;
-                    c4 = 2;
-                    z3 = true;
-                    if (z3) {
-                    }
-                    constraintReference.margin(Float.valueOf(f)).marginGone(Float.valueOf(pix2));
-                    return;
-                case 6:
-                    z2 = false;
-                    c3 = true;
-                    c4 = 2;
-                    z3 = true;
-                    if (z3) {
-                    }
-                    constraintReference.margin(Float.valueOf(f)).marginGone(Float.valueOf(pix2));
-                    return;
-                case 7:
-                    z2 = z4;
-                    c3 = true;
-                    c4 = 2;
-                    z3 = true;
-                    if (z3) {
-                    }
-                    constraintReference.margin(Float.valueOf(f)).marginGone(Float.valueOf(pix2));
-                    return;
-                default:
-                    c3 = true;
-                    c4 = 2;
-                    z2 = c3;
-                    z3 = false;
-                    if (z3) {
-                    }
-                    constraintReference.margin(Float.valueOf(f)).marginGone(Float.valueOf(pix2));
-                    return;
-            }
-        }
-        String stringOrNull2 = cLObject.getStringOrNull(str);
-        if (stringOrNull2 != null) {
-            if (stringOrNull2.equals("parent")) {
-                constraints = state.constraints(State.PARENT);
-            } else {
-                constraints = state.constraints(stringOrNull2);
-            }
-            str.hashCode();
-            switch (str.hashCode()) {
-                case -1720785339:
-                    if (str.equals("baseline")) {
-                        c = 0;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case -1383228885:
-                    if (str.equals("bottom")) {
-                        c = 1;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case 100571:
-                    if (str.equals(TtmlNode.END)) {
-                        c = 2;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case 115029:
-                    if (str.equals("top")) {
-                        c = 3;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case 109757538:
-                    if (str.equals(TtmlNode.START)) {
-                        c = 4;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                default:
-                    c = 65535;
-                    break;
-            }
-            switch (c) {
-                case 0:
-                    state.baselineNeededFor(constraintReference.getKey());
-                    state.baselineNeededFor(constraints.getKey());
-                    constraintReference.baselineToBaseline(constraints);
-                    return;
-                case 1:
-                    constraintReference.bottomToBottom(constraints);
-                    return;
-                case 2:
-                    if (!isRtl) {
-                        constraintReference.rightToRight(constraints);
-                        return;
-                    } else {
-                        constraintReference.leftToLeft(constraints);
-                        return;
-                    }
-                case 3:
-                    constraintReference.topToTop(constraints);
-                    return;
-                case 4:
-                    if (!isRtl) {
-                        constraintReference.leftToLeft(constraints);
-                        return;
-                    } else {
-                        constraintReference.rightToRight(constraints);
-                        return;
-                    }
-                default:
-                    return;
-            }
-        }
+    static void parseConstraint(androidx.constraintlayout.core.state.State r22, androidx.constraintlayout.core.state.ConstraintSetParser.LayoutVariables r23, androidx.constraintlayout.core.parser.CLObject r24, androidx.constraintlayout.core.state.ConstraintReference r25, java.lang.String r26) throws androidx.constraintlayout.core.parser.CLParsingException {
+        /*
+            Method dump skipped, instructions count: 916
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.constraintlayout.core.state.ConstraintSetParser.parseConstraint(androidx.constraintlayout.core.state.State, androidx.constraintlayout.core.state.ConstraintSetParser$LayoutVariables, androidx.constraintlayout.core.parser.CLObject, androidx.constraintlayout.core.state.ConstraintReference, java.lang.String):void");
     }
 
     static Dimension parseDimensionMode(String str) {
@@ -2978,8 +1323,7 @@ public class ConstraintSetParser {
         return createFixed;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static long parseColorString(String str) {
+    static long parseColorString(String str) {
         if (str.startsWith("#")) {
             String substring = str.substring(1);
             if (substring.length() == 6) {

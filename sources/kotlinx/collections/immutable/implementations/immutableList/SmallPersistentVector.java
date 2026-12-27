@@ -15,9 +15,7 @@ import kotlinx.collections.immutable.PersistentCollection;
 import kotlinx.collections.immutable.PersistentList;
 import kotlinx.collections.immutable.internal.CommonFunctionsKt;
 import kotlinx.collections.immutable.internal.ListImplementation;
-/* compiled from: SmallPersistentVector.kt */
 @Metadata(d1 = {"\u0000P\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0011\n\u0002\u0010\u0000\n\u0002\b\u0004\n\u0002\u0010\b\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u001e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010*\n\u0002\b\u0005\b\u0000\u0018\u0000 )*\u0004\b\u0000\u0010\u00012\b\u0012\u0004\u0012\u0002H\u00010\u00022\b\u0012\u0004\u0012\u0002H\u00010\u0003:\u0001)B\u0017\u0012\u000e\u0010\u0004\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00060\u0005¢\u0006\u0004\b\u0007\u0010\bJ\u001d\u0010\u000e\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00060\u00052\u0006\u0010\n\u001a\u00020\u000bH\u0002¢\u0006\u0002\u0010\u000fJ\u001b\u0010\u0010\u001a\b\u0012\u0004\u0012\u00028\u00000\u00112\u0006\u0010\u0012\u001a\u00028\u0000H\u0016¢\u0006\u0002\u0010\u0013J\u001c\u0010\u0014\u001a\b\u0012\u0004\u0012\u00028\u00000\u00112\f\u0010\u0015\u001a\b\u0012\u0004\u0012\u00028\u00000\u0016H\u0016J\"\u0010\u0017\u001a\b\u0012\u0004\u0012\u00028\u00000\u00112\u0012\u0010\u0018\u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00020\u001a0\u0019H\u0016J$\u0010\u0014\u001a\b\u0012\u0004\u0012\u00028\u00000\u00112\u0006\u0010\u001b\u001a\u00020\u000b2\f\u0010\u001c\u001a\b\u0012\u0004\u0012\u00028\u00000\u0016H\u0016J#\u0010\u0010\u001a\b\u0012\u0004\u0012\u00028\u00000\u00112\u0006\u0010\u001b\u001a\u00020\u000b2\u0006\u0010\u0012\u001a\u00028\u0000H\u0016¢\u0006\u0002\u0010\u001dJ\u0016\u0010\u001e\u001a\b\u0012\u0004\u0012\u00028\u00000\u00112\u0006\u0010\u001b\u001a\u00020\u000bH\u0016J\u000e\u0010\u001f\u001a\b\u0012\u0004\u0012\u00028\u00000 H\u0016J\u0015\u0010!\u001a\u00020\u000b2\u0006\u0010\u0012\u001a\u00028\u0000H\u0016¢\u0006\u0002\u0010\"J\u0015\u0010#\u001a\u00020\u000b2\u0006\u0010\u0012\u001a\u00028\u0000H\u0016¢\u0006\u0002\u0010\"J\u0016\u0010$\u001a\b\u0012\u0004\u0012\u00028\u00000%2\u0006\u0010\u001b\u001a\u00020\u000bH\u0016J\u0016\u0010&\u001a\u00028\u00002\u0006\u0010\u001b\u001a\u00020\u000bH\u0096\u0002¢\u0006\u0002\u0010'J#\u0010(\u001a\b\u0012\u0004\u0012\u00028\u00000\u00112\u0006\u0010\u001b\u001a\u00020\u000b2\u0006\u0010\u0012\u001a\u00028\u0000H\u0016¢\u0006\u0002\u0010\u001dR\u0018\u0010\u0004\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00060\u0005X\u0082\u0004¢\u0006\u0004\n\u0002\u0010\tR\u0014\u0010\n\u001a\u00020\u000b8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\f\u0010\r¨\u0006*"}, d2 = {"Lkotlinx/collections/immutable/implementations/immutableList/SmallPersistentVector;", ExifInterface.LONGITUDE_EAST, "Lkotlinx/collections/immutable/ImmutableList;", "Lkotlinx/collections/immutable/implementations/immutableList/AbstractPersistentList;", "buffer", "", "", "<init>", "([Ljava/lang/Object;)V", "[Ljava/lang/Object;", "size", "", "getSize", "()I", "bufferOfSize", "(I)[Ljava/lang/Object;", "add", "Lkotlinx/collections/immutable/PersistentList;", "element", "(Ljava/lang/Object;)Lkotlinx/collections/immutable/PersistentList;", "addAll", "elements", "", "removeAll", "predicate", "Lkotlin/Function1;", "", FirebaseAnalytics.Param.INDEX, "c", "(ILjava/lang/Object;)Lkotlinx/collections/immutable/PersistentList;", "removeAt", "builder", "Lkotlinx/collections/immutable/PersistentList$Builder;", "indexOf", "(Ljava/lang/Object;)I", "lastIndexOf", "listIterator", "", "get", "(I)Ljava/lang/Object;", "set", "Companion", "kotlinx-collections-immutable"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class SmallPersistentVector<E> extends AbstractPersistentList<E> implements ImmutableList<E> {
     public static final Companion Companion = new Companion(null);
     private static final SmallPersistentVector EMPTY = new SmallPersistentVector(new Object[0]);
@@ -26,16 +24,15 @@ public final class SmallPersistentVector<E> extends AbstractPersistentList<E> im
     public SmallPersistentVector(Object[] buffer) {
         Intrinsics.checkNotNullParameter(buffer, "buffer");
         this.buffer = buffer;
-        CommonFunctionsKt.m11495assert(buffer.length <= 32);
+        CommonFunctionsKt.m11496assert(buffer.length <= 32);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // java.util.Collection, java.util.List, kotlinx.collections.immutable.PersistentCollection
-    public /* bridge */ /* synthetic */ PersistentCollection add(Object obj) {
+    @Override
+    public PersistentCollection add(Object obj) {
         return add((SmallPersistentVector<E>) obj);
     }
 
-    @Override // kotlin.collections.AbstractList, kotlin.collections.AbstractCollection
+    @Override
     public int getSize() {
         return this.buffer.length;
     }
@@ -44,7 +41,7 @@ public final class SmallPersistentVector<E> extends AbstractPersistentList<E> im
         return new Object[i];
     }
 
-    @Override // java.util.Collection, java.util.List, kotlinx.collections.immutable.PersistentList, kotlinx.collections.immutable.PersistentCollection
+    @Override
     public PersistentList<E> add(E e) {
         if (size() < 32) {
             Object[] copyOf = Arrays.copyOf(this.buffer, size() + 1);
@@ -55,7 +52,7 @@ public final class SmallPersistentVector<E> extends AbstractPersistentList<E> im
         return new PersistentVector(this.buffer, UtilsKt.presizedBufferWith(e), size() + 1, 0);
     }
 
-    @Override // kotlinx.collections.immutable.implementations.immutableList.AbstractPersistentList, java.util.Collection, java.util.List, kotlinx.collections.immutable.PersistentCollection
+    @Override
     public PersistentList<E> addAll(Collection<? extends E> elements) {
         Intrinsics.checkNotNullParameter(elements, "elements");
         if (elements.isEmpty()) {
@@ -76,7 +73,7 @@ public final class SmallPersistentVector<E> extends AbstractPersistentList<E> im
         return builder.build();
     }
 
-    @Override // kotlinx.collections.immutable.PersistentCollection
+    @Override
     public PersistentList<E> removeAll(Function1<? super E, Boolean> predicate) {
         Intrinsics.checkNotNullParameter(predicate, "predicate");
         int size = size();
@@ -107,7 +104,7 @@ public final class SmallPersistentVector<E> extends AbstractPersistentList<E> im
         return new SmallPersistentVector(copyOf);
     }
 
-    @Override // kotlinx.collections.immutable.implementations.immutableList.AbstractPersistentList, java.util.List, kotlinx.collections.immutable.PersistentList
+    @Override
     public PersistentList<E> addAll(int i, Collection<? extends E> c) {
         Intrinsics.checkNotNullParameter(c, "c");
         ListImplementation.checkPositionIndex$kotlinx_collections_immutable(i, size());
@@ -130,7 +127,7 @@ public final class SmallPersistentVector<E> extends AbstractPersistentList<E> im
         return builder.build();
     }
 
-    @Override // java.util.List, kotlinx.collections.immutable.PersistentList
+    @Override
     public PersistentList<E> add(int i, E e) {
         ListImplementation.checkPositionIndex$kotlinx_collections_immutable(i, size());
         if (i == size()) {
@@ -151,7 +148,7 @@ public final class SmallPersistentVector<E> extends AbstractPersistentList<E> im
         return new PersistentVector(copyOf, UtilsKt.presizedBufferWith(this.buffer[31]), size() + 1, 0);
     }
 
-    @Override // kotlinx.collections.immutable.PersistentList
+    @Override
     public PersistentList<E> removeAt(int i) {
         ListImplementation.checkElementIndex$kotlinx_collections_immutable(i, size());
         if (size() == 1) {
@@ -163,34 +160,34 @@ public final class SmallPersistentVector<E> extends AbstractPersistentList<E> im
         return new SmallPersistentVector(copyOf);
     }
 
-    @Override // kotlinx.collections.immutable.PersistentCollection
+    @Override
     public PersistentList.Builder<E> builder() {
         return new PersistentVectorBuilder(this, null, this.buffer, 0);
     }
 
-    @Override // kotlin.collections.AbstractList, java.util.List
+    @Override
     public int indexOf(Object obj) {
         return ArraysKt.indexOf(this.buffer, obj);
     }
 
-    @Override // kotlin.collections.AbstractList, java.util.List
+    @Override
     public int lastIndexOf(Object obj) {
         return ArraysKt.lastIndexOf(this.buffer, obj);
     }
 
-    @Override // kotlin.collections.AbstractList, java.util.List
+    @Override
     public ListIterator<E> listIterator(int i) {
         ListImplementation.checkPositionIndex$kotlinx_collections_immutable(i, size());
         return new BufferIterator(this.buffer, i, size());
     }
 
-    @Override // kotlin.collections.AbstractList, java.util.List
+    @Override
     public E get(int i) {
         ListImplementation.checkElementIndex$kotlinx_collections_immutable(i, size());
         return (E) this.buffer[i];
     }
 
-    @Override // kotlin.collections.AbstractList, java.util.List, androidx.compose.runtime.external.kotlinx.collections.immutable.PersistentList
+    @Override
     public PersistentList<E> set(int i, E e) {
         ListImplementation.checkElementIndex$kotlinx_collections_immutable(i, size());
         Object[] objArr = this.buffer;
@@ -200,11 +197,9 @@ public final class SmallPersistentVector<E> extends AbstractPersistentList<E> im
         return new SmallPersistentVector(copyOf);
     }
 
-    /* compiled from: SmallPersistentVector.kt */
     @Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0010\u0001\n\u0002\b\u0003\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u0017\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\b¨\u0006\t"}, d2 = {"Lkotlinx/collections/immutable/implementations/immutableList/SmallPersistentVector$Companion;", "", "<init>", "()V", "EMPTY", "Lkotlinx/collections/immutable/implementations/immutableList/SmallPersistentVector;", "", "getEMPTY", "()Lkotlinx/collections/immutable/implementations/immutableList/SmallPersistentVector;", "kotlinx-collections-immutable"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

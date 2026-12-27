@@ -6,8 +6,6 @@ import java.io.IOException;
 import org.xmlpull.v1.XmlPullParser;
 import org.xmlpull.v1.XmlPullParserException;
 import org.xmlpull.v1.XmlPullParserFactory;
-/* compiled from: com.google.android.play:feature-delivery@@2.1.0 */
-/* loaded from: classes4.dex */
 public final class zzaa {
     private static final com.google.android.play.core.splitinstall.internal.zzu zza = new com.google.android.play.core.splitinstall.internal.zzu("LocalTestingConfigParser");
     private final XmlPullParser zzb;
@@ -28,8 +26,8 @@ public final class zzaa {
                 XmlPullParser newPullParser = XmlPullParserFactory.newInstance().newPullParser();
                 newPullParser.setInput(fileReader);
                 final zzaa zzaaVar = new zzaa(newPullParser);
-                zzaaVar.zze("local-testing-config", new zzz() { // from class: com.google.android.play.core.splitinstall.testing.zzy
-                    @Override // com.google.android.play.core.splitinstall.testing.zzz
+                zzaaVar.zze("local-testing-config", new zzz() {
+                    @Override
                     public final void zza() {
                         zzaa.this.zzd();
                     }
@@ -54,21 +52,21 @@ public final class zzaa {
         }
     }
 
-    public static /* synthetic */ void zzb(final zzaa zzaaVar) {
+    public static void zzb(final zzaa zzaaVar) {
         for (int i = 0; i < zzaaVar.zzb.getAttributeCount(); i++) {
             if ("defaultErrorCode".equals(zzaaVar.zzb.getAttributeName(i))) {
                 zzaaVar.zzc.zza(com.google.android.play.core.splitinstall.model.zza.zza(zzaaVar.zzb.getAttributeValue(i)));
             }
         }
-        zzaaVar.zze("split-install-error", new zzz() { // from class: com.google.android.play.core.splitinstall.testing.zzw
-            @Override // com.google.android.play.core.splitinstall.testing.zzz
+        zzaaVar.zze("split-install-error", new zzz() {
+            @Override
             public final void zza() {
                 zzaa.zzc(zzaa.this);
             }
         });
     }
 
-    public static /* synthetic */ void zzc(zzaa zzaaVar) {
+    public static void zzc(zzaa zzaaVar) {
         String str = null;
         String str2 = null;
         for (int i = 0; i < zzaaVar.zzb.getAttributeCount(); i++) {
@@ -103,10 +101,9 @@ public final class zzaa {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzd() throws IOException, XmlPullParserException {
-        zze("split-install-errors", new zzz() { // from class: com.google.android.play.core.splitinstall.testing.zzx
-            @Override // com.google.android.play.core.splitinstall.testing.zzz
+    final void zzd() throws IOException, XmlPullParserException {
+        zze("split-install-errors", new zzz() {
+            @Override
             public final void zza() {
                 zzaa.zzb(zzaa.this);
             }

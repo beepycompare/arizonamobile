@@ -16,7 +16,6 @@ import io.reactivex.plugins.RxJavaPlugins;
 import java.util.Collection;
 import java.util.concurrent.Callable;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class ObservableBufferBoundarySupplier<T, U extends Collection<? super T>, B> extends AbstractObservableWithUpstream<T, U> {
     final Callable<? extends ObservableSource<B>> boundarySupplier;
     final Callable<U> bufferSupplier;
@@ -27,12 +26,11 @@ public final class ObservableBufferBoundarySupplier<T, U extends Collection<? su
         this.bufferSupplier = callable2;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     protected void subscribeActual(Observer<? super U> observer) {
         this.source.subscribe(new BufferBoundarySupplierObserver(new SerializedObserver(observer), this.bufferSupplier, this.boundarySupplier));
     }
 
-    /* loaded from: classes5.dex */
     static final class BufferBoundarySupplierObserver<T, U extends Collection<? super T>, B> extends QueueDrainObserver<T, U, U> implements Observer<T>, Disposable {
         final Callable<? extends ObservableSource<B>> boundarySupplier;
         U buffer;
@@ -40,9 +38,8 @@ public final class ObservableBufferBoundarySupplier<T, U extends Collection<? su
         final AtomicReference<Disposable> other;
         Disposable upstream;
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // io.reactivex.internal.observers.QueueDrainObserver, io.reactivex.internal.util.ObservableQueueDrain
-        public /* bridge */ /* synthetic */ void accept(Observer observer, Object obj) {
+        @Override
+        public void accept(Observer observer, Object obj) {
             accept((Observer<? super Observer>) observer, (Observer) ((Collection) obj));
         }
 
@@ -53,7 +50,7 @@ public final class ObservableBufferBoundarySupplier<T, U extends Collection<? su
             this.boundarySupplier = callable2;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -84,7 +81,7 @@ public final class ObservableBufferBoundarySupplier<T, U extends Collection<? su
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             synchronized (this) {
                 U u = this.buffer;
@@ -95,13 +92,13 @@ public final class ObservableBufferBoundarySupplier<T, U extends Collection<? su
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             dispose();
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             synchronized (this) {
                 U u = this.buffer;
@@ -117,7 +114,7 @@ public final class ObservableBufferBoundarySupplier<T, U extends Collection<? su
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             if (this.cancelled) {
                 return;
@@ -130,7 +127,7 @@ public final class ObservableBufferBoundarySupplier<T, U extends Collection<? su
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.cancelled;
         }
@@ -174,9 +171,7 @@ public final class ObservableBufferBoundarySupplier<T, U extends Collection<? su
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class BufferBoundaryObserver<T, U extends Collection<? super T>, B> extends DisposableObserver<B> {
+    static final class BufferBoundaryObserver<T, U extends Collection<? super T>, B> extends DisposableObserver<B> {
         boolean once;
         final BufferBoundarySupplierObserver<T, U, B> parent;
 
@@ -184,7 +179,7 @@ public final class ObservableBufferBoundarySupplier<T, U extends Collection<? su
             this.parent = bufferBoundarySupplierObserver;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(B b) {
             if (this.once) {
                 return;
@@ -194,7 +189,7 @@ public final class ObservableBufferBoundarySupplier<T, U extends Collection<? su
             this.parent.next();
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             if (this.once) {
                 RxJavaPlugins.onError(th);
@@ -204,7 +199,7 @@ public final class ObservableBufferBoundarySupplier<T, U extends Collection<? su
             this.parent.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             if (this.once) {
                 return;

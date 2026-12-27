@@ -10,7 +10,6 @@ import java.util.Arrays;
 import java.util.Comparator;
 import java.util.HashSet;
 import java.util.Set;
-/* loaded from: classes2.dex */
 public class GridCore extends VirtualLayout {
     private static final int DEFAULT_SIZE = 3;
     public static final int HORIZONTAL = 0;
@@ -545,8 +544,8 @@ public class GridCore extends VirtualLayout {
     private int[][] parseSpans(String str, boolean z) {
         try {
             String[] split = str.split(StringUtils.COMMA);
-            Arrays.sort(split, new Comparator() { // from class: androidx.constraintlayout.core.utils.GridCore$$ExternalSyntheticLambda0
-                @Override // java.util.Comparator
+            Arrays.sort(split, new Comparator() {
+                @Override
                 public final int compare(Object obj, Object obj2) {
                     return GridCore.lambda$parseSpans$0((String) obj, (String) obj2);
                 }
@@ -603,8 +602,7 @@ public class GridCore extends VirtualLayout {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ int lambda$parseSpans$0(String str, String str2) {
+    static int lambda$parseSpans$0(String str, String str2) {
         return Integer.parseInt(str.split(StringUtils.PROCESS_POSTFIX_DELIMITER)[0]) - Integer.parseInt(str2.split(StringUtils.PROCESS_POSTFIX_DELIMITER)[0]);
     }
 
@@ -666,7 +664,7 @@ public class GridCore extends VirtualLayout {
         return (this.mFlags & 2) > 0;
     }
 
-    @Override // androidx.constraintlayout.core.widgets.VirtualLayout
+    @Override
     public void measure(int i, int i2, int i3, int i4) {
         super.measure(i, i2, i3, i4);
         this.mContainer = (ConstraintWidgetContainer) getParent();
@@ -674,7 +672,7 @@ public class GridCore extends VirtualLayout {
         this.mContainer.add(this.mBoxWidgets);
     }
 
-    @Override // androidx.constraintlayout.core.widgets.ConstraintWidget
+    @Override
     public void addToSolver(LinearSystem linearSystem, boolean z) {
         super.addToSolver(linearSystem, z);
         addConstraints();

@@ -10,7 +10,6 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import org.xmlpull.v1.XmlPullParser;
 import org.xmlpull.v1.XmlPullParserException;
-/* loaded from: classes2.dex */
 public class StateSet {
     private static final boolean DEBUG = false;
     public static final String TAG = "ConstraintLayoutStates";
@@ -158,9 +157,7 @@ public class StateSet {
         return findMatch2 == -1 ? state2.mConstraintID : state2.mVariants.get(findMatch2).mConstraintID;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class State {
+    static class State {
         int mConstraintID;
         int mId;
         boolean mIsLayout;
@@ -201,9 +198,7 @@ public class StateSet {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class Variant {
+    static class Variant {
         int mConstraintID;
         int mId;
         boolean mIsLayout;

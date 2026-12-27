@@ -4,8 +4,6 @@ import android.os.Bundle;
 import android.os.IInterface;
 import android.os.RemoteException;
 import java.util.List;
-/* compiled from: com.google.android.play:feature-delivery@@2.1.0 */
-/* loaded from: classes4.dex */
 public interface zzbo extends IInterface {
     void zzc(String str, int i, Bundle bundle, zzbq zzbqVar) throws RemoteException;
 

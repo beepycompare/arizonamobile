@@ -11,7 +11,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
 import ru.mrlargha.feature.battlepassWinter2025.R;
-/* loaded from: classes6.dex */
 public final class WinterBattlepassLevelItemBinding implements ViewBinding {
     public final View boost1;
     public final View boost2;
@@ -89,7 +88,7 @@ public final class WinterBattlepassLevelItemBinding implements ViewBinding {
         this.viewBeforeLevel = customCardView14;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

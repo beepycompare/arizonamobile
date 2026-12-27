@@ -4,24 +4,20 @@ import kotlin.Metadata;
 import kotlin.coroutines.Continuation;
 import kotlin.coroutines.jvm.internal.ContinuationImpl;
 import kotlin.coroutines.jvm.internal.DebugMetadata;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: Produce.kt */
 @Metadata(k = 3, mv = {2, 2, 0}, xi = 48)
 @DebugMetadata(c = "kotlinx.coroutines.channels.ProduceKt", f = "Produce.kt", i = {0, 0, 0}, l = {361}, m = "awaitClose", n = {"$this$awaitClose", "block", "$i$f$suspendCancellableCoroutine"}, s = {"L$0", "L$1", "I$0"}, v = 1)
-/* loaded from: classes5.dex */
-public final class ProduceKt$awaitClose$1 extends ContinuationImpl {
+final class ProduceKt$awaitClose$1 extends ContinuationImpl {
     int I$0;
     Object L$0;
     Object L$1;
     int label;
-    /* synthetic */ Object result;
+    Object result;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ProduceKt$awaitClose$1(Continuation<? super ProduceKt$awaitClose$1> continuation) {
+    ProduceKt$awaitClose$1(Continuation<? super ProduceKt$awaitClose$1> continuation) {
         super(continuation);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         this.result = obj;
         this.label |= Integer.MIN_VALUE;

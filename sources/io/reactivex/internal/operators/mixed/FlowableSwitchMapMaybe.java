@@ -19,7 +19,6 @@ import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableSwitchMapMaybe<T, R> extends Flowable<R> {
     final boolean delayErrors;
     final Function<? super T, ? extends MaybeSource<? extends R>> mapper;
@@ -31,12 +30,11 @@ public final class FlowableSwitchMapMaybe<T, R> extends Flowable<R> {
         this.delayErrors = z;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super R> subscriber) {
         this.source.subscribe((FlowableSubscriber) new SwitchMapMaybeSubscriber(subscriber, this.mapper, this.delayErrors));
     }
 
-    /* loaded from: classes5.dex */
     static final class SwitchMapMaybeSubscriber<T, R> extends AtomicInteger implements FlowableSubscriber<T>, Subscription {
         static final SwitchMapMaybeObserver<Object> INNER_DISPOSED = new SwitchMapMaybeObserver<>(null);
         private static final long serialVersionUID = -5402190102429853762L;
@@ -57,7 +55,7 @@ public final class FlowableSwitchMapMaybe<T, R> extends Flowable<R> {
             this.delayErrors = z;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
@@ -66,8 +64,7 @@ public final class FlowableSwitchMapMaybe<T, R> extends Flowable<R> {
             }
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             SwitchMapMaybeObserver<R> switchMapMaybeObserver;
             SwitchMapMaybeObserver<R> switchMapMaybeObserver2 = this.inner.get();
@@ -92,7 +89,7 @@ public final class FlowableSwitchMapMaybe<T, R> extends Flowable<R> {
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             if (this.errors.addThrowable(th)) {
                 if (!this.delayErrors) {
@@ -105,13 +102,12 @@ public final class FlowableSwitchMapMaybe<T, R> extends Flowable<R> {
             RxJavaPlugins.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             this.done = true;
             drain();
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
         void disposeInner() {
             SwitchMapMaybeObserver<Object> switchMapMaybeObserver = INNER_DISPOSED;
             SwitchMapMaybeObserver<Object> switchMapMaybeObserver2 = (SwitchMapMaybeObserver) this.inner.getAndSet(switchMapMaybeObserver);
@@ -121,13 +117,13 @@ public final class FlowableSwitchMapMaybe<T, R> extends Flowable<R> {
             switchMapMaybeObserver2.dispose();
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             BackpressureHelper.add(this.requested, j);
             drain();
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             this.cancelled = true;
             this.upstream.cancel();
@@ -193,9 +189,7 @@ public final class FlowableSwitchMapMaybe<T, R> extends Flowable<R> {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* loaded from: classes5.dex */
-        public static final class SwitchMapMaybeObserver<R> extends AtomicReference<Disposable> implements MaybeObserver<R> {
+        static final class SwitchMapMaybeObserver<R> extends AtomicReference<Disposable> implements MaybeObserver<R> {
             private static final long serialVersionUID = 8042919737683345351L;
             volatile R item;
             final SwitchMapMaybeSubscriber<?, R> parent;
@@ -204,23 +198,23 @@ public final class FlowableSwitchMapMaybe<T, R> extends Flowable<R> {
                 this.parent = switchMapMaybeSubscriber;
             }
 
-            @Override // io.reactivex.MaybeObserver
+            @Override
             public void onSubscribe(Disposable disposable) {
                 DisposableHelper.setOnce(this, disposable);
             }
 
-            @Override // io.reactivex.MaybeObserver
+            @Override
             public void onSuccess(R r) {
                 this.item = r;
                 this.parent.drain();
             }
 
-            @Override // io.reactivex.MaybeObserver
+            @Override
             public void onError(Throwable th) {
                 this.parent.innerError(this, th);
             }
 
-            @Override // io.reactivex.MaybeObserver
+            @Override
             public void onComplete() {
                 this.parent.innerComplete(this);
             }

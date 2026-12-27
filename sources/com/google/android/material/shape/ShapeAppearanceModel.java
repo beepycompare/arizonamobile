@@ -8,7 +8,6 @@ import android.util.AttributeSet;
 import android.util.TypedValue;
 import android.view.ContextThemeWrapper;
 import com.google.android.material.R;
-/* loaded from: classes4.dex */
 public class ShapeAppearanceModel implements ShapeAppearance {
     public static final int CORNER_BOTTOM_LEFT = 4;
     public static final int CORNER_BOTTOM_RIGHT = 8;
@@ -29,32 +28,29 @@ public class ShapeAppearanceModel implements ShapeAppearance {
     CornerTreatment topRightCorner;
     CornerSize topRightCornerSize;
 
-    /* loaded from: classes4.dex */
     public interface CornerSizeUnaryOperator {
         CornerSize apply(CornerSize cornerSize);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean containsFlag(int i, int i2) {
+    static boolean containsFlag(int i, int i2) {
         return (i2 | i) == i;
     }
 
-    @Override // com.google.android.material.shape.ShapeAppearance
+    @Override
     public ShapeAppearanceModel getDefaultShape() {
         return this;
     }
 
-    @Override // com.google.android.material.shape.ShapeAppearance
+    @Override
     public ShapeAppearanceModel getShapeForState(int[] iArr) {
         return this;
     }
 
-    @Override // com.google.android.material.shape.ShapeAppearance
+    @Override
     public boolean isStateful() {
         return false;
     }
 
-    /* loaded from: classes4.dex */
     public static final class Builder {
         private EdgeTreatment bottomEdge;
         private CornerTreatment bottomLeftCorner;
@@ -442,12 +438,12 @@ public class ShapeAppearanceModel implements ShapeAppearance {
         return new Builder(this);
     }
 
-    @Override // com.google.android.material.shape.ShapeAppearance
+    @Override
     public ShapeAppearanceModel withCornerSize(float f) {
         return toBuilder().setAllCornerSizes(f).build();
     }
 
-    @Override // com.google.android.material.shape.ShapeAppearance
+    @Override
     public ShapeAppearanceModel withCornerSize(CornerSize cornerSize) {
         return toBuilder().setAllCornerSizes(cornerSize).build();
     }
@@ -466,7 +462,7 @@ public class ShapeAppearanceModel implements ShapeAppearance {
         return (this.topRightCorner instanceof RoundedCornerTreatment) && (this.topLeftCorner instanceof RoundedCornerTreatment) && (this.bottomRightCorner instanceof RoundedCornerTreatment) && (this.bottomLeftCorner instanceof RoundedCornerTreatment);
     }
 
-    @Override // com.google.android.material.shape.ShapeAppearance
+    @Override
     public ShapeAppearanceModel[] getShapeAppearanceModels() {
         return new ShapeAppearanceModel[]{this};
     }

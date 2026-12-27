@@ -12,21 +12,19 @@ import kotlin.jvm.internal.Intrinsics;
 import ru.mrlargha.commonui.databinding.ItemQuestStageBinding;
 import ru.mrlargha.commonui.elements.quest.domain.QuestStage;
 import ru.mrlargha.commonui.elements.quest.presentation.viewHolder.QuestStageViewHolder;
-/* compiled from: QuestStageAdapter.kt */
 @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0005\u0018\u0000 \u00112\u000e\u0012\u0004\u0012\u00020\u0002\u0012\u0004\u0012\u00020\u00030\u0001:\u0001\u0011B\u001b\u0012\u0012\u0010\u0004\u001a\u000e\u0012\u0004\u0012\u00020\u0002\u0012\u0004\u0012\u00020\u00060\u0005¢\u0006\u0004\b\u0007\u0010\bJ\u0018\u0010\t\u001a\u00020\u00032\u0006\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\rH\u0016J\u0018\u0010\u000e\u001a\u00020\u00062\u0006\u0010\u000f\u001a\u00020\u00032\u0006\u0010\u0010\u001a\u00020\rH\u0016R\u001a\u0010\u0004\u001a\u000e\u0012\u0004\u0012\u00020\u0002\u0012\u0004\u0012\u00020\u00060\u0005X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0012"}, d2 = {"Lru/mrlargha/commonui/elements/quest/presentation/adapter/QuestStageAdapter;", "Landroidx/recyclerview/widget/ListAdapter;", "Lru/mrlargha/commonui/elements/quest/domain/QuestStage;", "Lru/mrlargha/commonui/elements/quest/presentation/viewHolder/QuestStageViewHolder;", "onItemClick", "Lkotlin/Function1;", "", "<init>", "(Lkotlin/jvm/functions/Function1;)V", "onCreateViewHolder", "parent", "Landroid/view/ViewGroup;", "viewType", "", "onBindViewHolder", "holder", "position", "Companion", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class QuestStageAdapter extends ListAdapter<QuestStage, QuestStageViewHolder> {
     private final Function1<QuestStage, Unit> onItemClick;
     public static final Companion Companion = new Companion(null);
-    private static final QuestStageAdapter$Companion$COMPARATOR$1 COMPARATOR = new DiffUtil.ItemCallback<QuestStage>() { // from class: ru.mrlargha.commonui.elements.quest.presentation.adapter.QuestStageAdapter$Companion$COMPARATOR$1
-        @Override // androidx.recyclerview.widget.DiffUtil.ItemCallback
+    private static final QuestStageAdapter$Companion$COMPARATOR$1 COMPARATOR = new DiffUtil.ItemCallback<QuestStage>() {
+        @Override
         public boolean areItemsTheSame(QuestStage oldItem, QuestStage newItem) {
             Intrinsics.checkNotNullParameter(oldItem, "oldItem");
             Intrinsics.checkNotNullParameter(newItem, "newItem");
             return oldItem.getId() == newItem.getId();
         }
 
-        @Override // androidx.recyclerview.widget.DiffUtil.ItemCallback
+        @Override
         public boolean areContentsTheSame(QuestStage oldItem, QuestStage newItem) {
             Intrinsics.checkNotNullParameter(oldItem, "oldItem");
             Intrinsics.checkNotNullParameter(newItem, "newItem");
@@ -34,15 +32,13 @@ public final class QuestStageAdapter extends ListAdapter<QuestStage, QuestStageV
         }
     };
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
     public QuestStageAdapter(Function1<? super QuestStage, Unit> onItemClick) {
         super(COMPARATOR);
         Intrinsics.checkNotNullParameter(onItemClick, "onItemClick");
         this.onItemClick = onItemClick;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public QuestStageViewHolder onCreateViewHolder(ViewGroup parent, int i) {
         Intrinsics.checkNotNullParameter(parent, "parent");
         ItemQuestStageBinding inflate = ItemQuestStageBinding.inflate(LayoutInflater.from(parent.getContext()), parent, false);
@@ -50,7 +46,7 @@ public final class QuestStageAdapter extends ListAdapter<QuestStage, QuestStageV
         return new QuestStageViewHolder(inflate, this.onItemClick);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public void onBindViewHolder(QuestStageViewHolder holder, int i) {
         Intrinsics.checkNotNullParameter(holder, "holder");
         QuestStage item = getItem(i);
@@ -58,11 +54,9 @@ public final class QuestStageAdapter extends ListAdapter<QuestStage, QuestStageV
         holder.bind(item);
     }
 
-    /* compiled from: QuestStageAdapter.kt */
     @Metadata(d1 = {"\u0000\u0013\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\b\u0003*\u0001\u0005\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u0010\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0004\n\u0002\u0010\u0006¨\u0006\u0007"}, d2 = {"Lru/mrlargha/commonui/elements/quest/presentation/adapter/QuestStageAdapter$Companion;", "", "<init>", "()V", "COMPARATOR", "ru/mrlargha/commonui/elements/quest/presentation/adapter/QuestStageAdapter$Companion$COMPARATOR$1", "Lru/mrlargha/commonui/elements/quest/presentation/adapter/QuestStageAdapter$Companion$COMPARATOR$1;", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

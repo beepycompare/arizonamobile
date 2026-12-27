@@ -5,7 +5,6 @@ import dagger.hilt.android.internal.lifecycle.DefaultViewModelFactories;
 import dagger.internal.Factory;
 import dagger.internal.Provider;
 import java.util.Map;
-/* loaded from: classes3.dex */
 public final class DefaultViewModelFactories_InternalFactoryFactory_Factory implements Factory<DefaultViewModelFactories.InternalFactoryFactory> {
     private final Provider<Map<Class<?>, Boolean>> keySetProvider;
     private final Provider<ViewModelComponentBuilder> viewModelComponentBuilderProvider;
@@ -15,7 +14,7 @@ public final class DefaultViewModelFactories_InternalFactoryFactory_Factory impl
         this.viewModelComponentBuilderProvider = viewModelComponentBuilderProvider;
     }
 
-    @Override // javax.inject.Provider, jakarta.inject.Provider
+    @Override
     public DefaultViewModelFactories.InternalFactoryFactory get() {
         return newInstance(this.keySetProvider.get(), this.viewModelComponentBuilderProvider.get());
     }

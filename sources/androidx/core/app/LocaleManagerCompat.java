@@ -7,7 +7,6 @@ import android.content.res.Resources;
 import android.os.Build;
 import android.os.LocaleList;
 import androidx.core.os.LocaleListCompat;
-/* loaded from: classes2.dex */
 public final class LocaleManagerCompat {
     private LocaleManagerCompat() {
     }
@@ -40,9 +39,7 @@ public final class LocaleManagerCompat {
         return Api24Impl.getLocales(configuration);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class Api24Impl {
+    static class Api24Impl {
         private Api24Impl() {
         }
 
@@ -51,7 +48,6 @@ public final class LocaleManagerCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     static class Api33Impl {
         private Api33Impl() {
         }

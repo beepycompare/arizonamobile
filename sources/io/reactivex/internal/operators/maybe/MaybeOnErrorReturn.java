@@ -8,7 +8,6 @@ import io.reactivex.exceptions.Exceptions;
 import io.reactivex.functions.Function;
 import io.reactivex.internal.disposables.DisposableHelper;
 import io.reactivex.internal.functions.ObjectHelper;
-/* loaded from: classes5.dex */
 public final class MaybeOnErrorReturn<T> extends AbstractMaybeWithUpstream<T, T> {
     final Function<? super Throwable, ? extends T> valueSupplier;
 
@@ -17,12 +16,11 @@ public final class MaybeOnErrorReturn<T> extends AbstractMaybeWithUpstream<T, T>
         this.valueSupplier = function;
     }
 
-    @Override // io.reactivex.Maybe
+    @Override
     protected void subscribeActual(MaybeObserver<? super T> maybeObserver) {
         this.source.subscribe(new OnErrorReturnMaybeObserver(maybeObserver, this.valueSupplier));
     }
 
-    /* loaded from: classes5.dex */
     static final class OnErrorReturnMaybeObserver<T> implements MaybeObserver<T>, Disposable {
         final MaybeObserver<? super T> downstream;
         Disposable upstream;
@@ -33,17 +31,17 @@ public final class MaybeOnErrorReturn<T> extends AbstractMaybeWithUpstream<T, T>
             this.valueSupplier = function;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.upstream.dispose();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.upstream.isDisposed();
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -51,12 +49,12 @@ public final class MaybeOnErrorReturn<T> extends AbstractMaybeWithUpstream<T, T>
             }
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onSuccess(T t) {
             this.downstream.onSuccess(t);
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onError(Throwable th) {
             try {
                 this.downstream.onSuccess(ObjectHelper.requireNonNull(this.valueSupplier.apply(th), "The valueSupplier returned a null value"));
@@ -66,7 +64,7 @@ public final class MaybeOnErrorReturn<T> extends AbstractMaybeWithUpstream<T, T>
             }
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onComplete() {
             this.downstream.onComplete();
         }

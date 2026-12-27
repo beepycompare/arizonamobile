@@ -1,8 +1,6 @@
 package com.google.common.base;
-/* JADX INFO: Access modifiers changed from: package-private */
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
-public abstract class CommonPattern {
+abstract class CommonPattern {
     public abstract int flags();
 
     public abstract CommonMatcher matcher(CharSequence t);
@@ -10,6 +8,9 @@ public abstract class CommonPattern {
     public abstract String pattern();
 
     public abstract String toString();
+
+    CommonPattern() {
+    }
 
     public static CommonPattern compile(String pattern) {
         return Platform.compilePattern(pattern);

@@ -15,7 +15,6 @@ import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableSampleTimed<T> extends AbstractFlowableWithUpstream<T, T> {
     final boolean emitLast;
     final long period;
@@ -30,7 +29,7 @@ public final class FlowableSampleTimed<T> extends AbstractFlowableWithUpstream<T
         this.emitLast = z;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super T> subscriber) {
         SerializedSubscriber serializedSubscriber = new SerializedSubscriber(subscriber);
         if (this.emitLast) {
@@ -40,7 +39,6 @@ public final class FlowableSampleTimed<T> extends AbstractFlowableWithUpstream<T
         }
     }
 
-    /* loaded from: classes5.dex */
     static abstract class SampleTimedSubscriber<T> extends AtomicReference<T> implements FlowableSubscriber<T>, Subscription, Runnable {
         private static final long serialVersionUID = -3517602651313910099L;
         final Subscriber<? super T> downstream;
@@ -60,7 +58,7 @@ public final class FlowableSampleTimed<T> extends AbstractFlowableWithUpstream<T
             this.scheduler = scheduler;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
@@ -73,18 +71,18 @@ public final class FlowableSampleTimed<T> extends AbstractFlowableWithUpstream<T
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             lazySet(t);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             cancelTimer();
             this.downstream.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             cancelTimer();
             complete();
@@ -94,14 +92,14 @@ public final class FlowableSampleTimed<T> extends AbstractFlowableWithUpstream<T
             DisposableHelper.dispose(this.timer);
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             if (SubscriptionHelper.validate(j)) {
                 BackpressureHelper.add(this.requested, j);
             }
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             cancelTimer();
             this.upstream.cancel();
@@ -121,7 +119,6 @@ public final class FlowableSampleTimed<T> extends AbstractFlowableWithUpstream<T
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class SampleTimedNoLast<T> extends SampleTimedSubscriber<T> {
         private static final long serialVersionUID = -7139995637533111443L;
 
@@ -129,18 +126,17 @@ public final class FlowableSampleTimed<T> extends AbstractFlowableWithUpstream<T
             super(subscriber, j, timeUnit, scheduler);
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableSampleTimed.SampleTimedSubscriber
+        @Override
         void complete() {
             this.downstream.onComplete();
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             emit();
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class SampleTimedEmitLast<T> extends SampleTimedSubscriber<T> {
         private static final long serialVersionUID = -7139995637533111443L;
         final AtomicInteger wip;
@@ -150,7 +146,7 @@ public final class FlowableSampleTimed<T> extends AbstractFlowableWithUpstream<T
             this.wip = new AtomicInteger(1);
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableSampleTimed.SampleTimedSubscriber
+        @Override
         void complete() {
             emit();
             if (this.wip.decrementAndGet() == 0) {
@@ -158,7 +154,7 @@ public final class FlowableSampleTimed<T> extends AbstractFlowableWithUpstream<T
             }
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             if (this.wip.incrementAndGet() == 2) {
                 emit();

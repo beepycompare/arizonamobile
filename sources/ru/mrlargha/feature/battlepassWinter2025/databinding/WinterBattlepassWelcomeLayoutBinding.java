@@ -10,7 +10,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.utils.CustomTextView;
 import ru.mrlargha.feature.battlepassWinter2025.R;
-/* loaded from: classes6.dex */
 public final class WinterBattlepassWelcomeLayoutBinding implements ViewBinding {
     public final ImageView backWelcomeButton;
     public final ImageView battlepassWelcomeContainerBg;
@@ -36,7 +35,7 @@ public final class WinterBattlepassWelcomeLayoutBinding implements ViewBinding {
         this.welcomeTitle = customTextView2;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

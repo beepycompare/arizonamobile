@@ -7,7 +7,6 @@ import io.reactivex.SingleObserver;
 import io.reactivex.disposables.Disposable;
 import io.reactivex.internal.disposables.DisposableHelper;
 import java.util.NoSuchElementException;
-/* loaded from: classes5.dex */
 public final class ObservableLastSingle<T> extends Single<T> {
     final T defaultItem;
     final ObservableSource<T> source;
@@ -17,12 +16,11 @@ public final class ObservableLastSingle<T> extends Single<T> {
         this.defaultItem = t;
     }
 
-    @Override // io.reactivex.Single
+    @Override
     protected void subscribeActual(SingleObserver<? super T> singleObserver) {
         this.source.subscribe(new LastObserver(singleObserver, this.defaultItem));
     }
 
-    /* loaded from: classes5.dex */
     static final class LastObserver<T> implements Observer<T>, Disposable {
         final T defaultItem;
         final SingleObserver<? super T> downstream;
@@ -34,18 +32,18 @@ public final class ObservableLastSingle<T> extends Single<T> {
             this.defaultItem = t;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.upstream.dispose();
             this.upstream = DisposableHelper.DISPOSED;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.upstream == DisposableHelper.DISPOSED;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -53,19 +51,19 @@ public final class ObservableLastSingle<T> extends Single<T> {
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             this.item = t;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             this.upstream = DisposableHelper.DISPOSED;
             this.item = null;
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             this.upstream = DisposableHelper.DISPOSED;
             T t = this.item;

@@ -29,12 +29,10 @@ import kotlinx.coroutines.flow.MutableStateFlow;
 import kotlinx.coroutines.flow.SharingStarted;
 import kotlinx.coroutines.flow.StateFlow;
 import kotlinx.coroutines.flow.StateFlowKt;
-/* compiled from: ErrorDialogComponent.kt */
 @Metadata(d1 = {"\u0000\u0090\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\b\u0007\u0018\u0000 92\u00020\u00012\u00020\u0002:\u00029:B9\b\u0001\u0012\f\b\u0001\u0010\u0003\u001a\u00020\u0004:\u0002\b\u0005\u0012\f\b\u0001\u0010\u0006\u001a\u00020\u0001:\u0002\b\u0005\u0012\u0006\u0010\u0007\u001a\u00020\b\u0012\u0006\u0010\t\u001a\u00020\n\u001a\u0002\b\r¢\u0006\u0004\b\u000b\u0010\fJ\u0006\u0010\u001d\u001a\u00020\u001eJ\u0010\u0010\u001f\u001a\u00020\u001e2\u0006\u0010 \u001a\u00020\u001aH\u0002R\u0011\u0010\u0003\u001a\u00020\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000fR\u000e\u0010\t\u001a\u00020\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0010\u001a\b\u0012\u0004\u0012\u00020\u00120\u0011X\u0082\u0004¢\u0006\u0002\n\u0000R\u0017\u0010\u0013\u001a\b\u0012\u0004\u0012\u00020\u00150\u0014¢\u0006\b\n\u0000\u001a\u0004\b\u0016\u0010\u0017R\u0017\u0010\u0018\u001a\b\u0012\u0004\u0012\u00020\u001a0\u0019¢\u0006\b\n\u0000\u001a\u0004\b\u001b\u0010\u001cR\u0012\u0010!\u001a\u00020\"X\u0096\u0005¢\u0006\u0006\u001a\u0004\b#\u0010$R\u0018\u0010%\u001a\b\u0012\u0004\u0012\u00020\u00010&X\u0096\u0005¢\u0006\u0006\u001a\u0004\b'\u0010(R\u0012\u0010)\u001a\u00020*X\u0096\u0005¢\u0006\u0006\u001a\u0004\b+\u0010,R\u0012\u0010-\u001a\u00020.X\u0096\u0005¢\u0006\u0006\u001a\u0004\b/\u00100R\u0012\u00101\u001a\u000202X\u0096\u0005¢\u0006\u0006\u001a\u0004\b3\u00104R\u0012\u00105\u001a\u000206X\u0096\u0005¢\u0006\u0006\u001a\u0004\b7\u00108Ê\u0001\f\b<\u0012\b\b=\u0012\u0004\b\u0003\u0010\u0000¨\u0006;"}, d2 = {"Lcom/miami/game/feature/download/dialog/ui/error/ErrorDialogComponent;", "Lcom/arkivanov/decompose/ComponentContext;", "Lcom/miami/game/core/decompose/utils/CoroutineFeature;", "errorMessage", "", "Ldagger/assisted/Assisted;", "componentContext", "uiAssembler", "Lcom/miami/game/feature/download/dialog/ui/error/map/ErrorDialogUiAssembler;", "resources", "Landroid/content/res/Resources;", "<init>", "(Ljava/lang/String;Lcom/arkivanov/decompose/ComponentContext;Lcom/miami/game/feature/download/dialog/ui/error/map/ErrorDialogUiAssembler;Landroid/content/res/Resources;)V", "Ldagger/assisted/AssistedInject;", "getErrorMessage", "()Ljava/lang/String;", "stateStore", "Lkotlinx/coroutines/flow/MutableStateFlow;", "Lcom/miami/game/feature/download/dialog/ui/common/model/CommonDialogVmState;", "uiState", "Lkotlinx/coroutines/flow/StateFlow;", "Lcom/miami/game/feature/download/dialog/ui/error/model/ErrorDialogUiState;", "getUiState", "()Lkotlinx/coroutines/flow/StateFlow;", "uiAction", "Lcom/miami/game/core/decompose/utils/SharedEventFlow;", "Lcom/miami/game/feature/download/dialog/ui/error/model/ErrorDialogUiAction;", "getUiAction", "()Lcom/miami/game/core/decompose/utils/SharedEventFlow;", "onRetryFun", "", "emitUiAction", "action", "backHandler", "Lcom/arkivanov/essenty/backhandler/BackHandler;", "getBackHandler", "()Lcom/arkivanov/essenty/backhandler/BackHandler;", "componentContextFactory", "Lcom/arkivanov/decompose/ComponentContextFactory;", "getComponentContextFactory", "()Lcom/arkivanov/decompose/ComponentContextFactory;", "instanceKeeper", "Lcom/arkivanov/essenty/instancekeeper/InstanceKeeper;", "getInstanceKeeper", "()Lcom/arkivanov/essenty/instancekeeper/InstanceKeeper;", "lifecycle", "Lcom/arkivanov/essenty/lifecycle/Lifecycle;", "getLifecycle", "()Lcom/arkivanov/essenty/lifecycle/Lifecycle;", "scope", "Lkotlinx/coroutines/CoroutineScope;", "getScope", "()Lkotlinx/coroutines/CoroutineScope;", "stateKeeper", "Lcom/arkivanov/essenty/statekeeper/StateKeeper;", "getStateKeeper", "()Lcom/arkivanov/essenty/statekeeper/StateKeeper;", "Companion", "Factory", "dialogs", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class ErrorDialogComponent implements ComponentContext, CoroutineFeature {
-    private final /* synthetic */ ComponentContext $$delegate_0;
-    private final /* synthetic */ CoroutineFeatureImpl $$delegate_1;
+    private final ComponentContext $$delegate_0;
+    private final CoroutineFeatureImpl $$delegate_1;
     private final String errorMessage;
     private final Resources resources;
     private final MutableStateFlow<CommonDialogVmState> stateStore;
@@ -42,8 +40,8 @@ public final class ErrorDialogComponent implements ComponentContext, CoroutineFe
     private final StateFlow<ErrorDialogUiState> uiState;
     public static final Companion Companion = new Companion(null);
     public static final int $stable = 8;
-    private static Function0<Unit> onRetry = new Function0() { // from class: com.miami.game.feature.download.dialog.ui.error.ErrorDialogComponent$$ExternalSyntheticLambda0
-        @Override // kotlin.jvm.functions.Function0
+    private static Function0<Unit> onRetry = new Function0() {
+        @Override
         public final Object invoke() {
             Unit unit;
             unit = Unit.INSTANCE;
@@ -51,40 +49,38 @@ public final class ErrorDialogComponent implements ComponentContext, CoroutineFe
         }
     };
 
-    /* compiled from: ErrorDialogComponent.kt */
     @AssistedFactory
     @Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\bç\u0080\u0001\u0018\u00002\u00020\u0001J\u0019\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u0007H¦\u0002Ê\u0001\u0002\b\t¨\u0006\bÀ\u0006\u0003"}, d2 = {"Lcom/miami/game/feature/download/dialog/ui/error/ErrorDialogComponent$Factory;", "", "invoke", "Lcom/miami/game/feature/download/dialog/ui/error/ErrorDialogComponent;", "componentContext", "Lcom/arkivanov/decompose/ComponentContext;", "errorMessage", "", "dialogs", "Ldagger/assisted/AssistedFactory;"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public interface Factory {
         ErrorDialogComponent invoke(ComponentContext componentContext, String str);
     }
 
-    @Override // com.arkivanov.essenty.backhandler.BackHandlerOwner
+    @Override
     public BackHandler getBackHandler() {
         return this.$$delegate_0.getBackHandler();
     }
 
-    @Override // com.arkivanov.decompose.ComponentContextFactoryOwner
+    @Override
     public ComponentContextFactory<ComponentContext> getComponentContextFactory() {
         return this.$$delegate_0.getComponentContextFactory();
     }
 
-    @Override // com.arkivanov.essenty.instancekeeper.InstanceKeeperOwner
+    @Override
     public InstanceKeeper getInstanceKeeper() {
         return this.$$delegate_0.getInstanceKeeper();
     }
 
-    @Override // com.arkivanov.essenty.lifecycle.LifecycleOwner
+    @Override
     public Lifecycle getLifecycle() {
         return this.$$delegate_0.getLifecycle();
     }
 
-    @Override // com.miami.game.core.decompose.utils.CoroutineFeature
+    @Override
     public CoroutineScope getScope() {
         return this.$$delegate_1.getScope();
     }
 
-    @Override // com.arkivanov.essenty.statekeeper.StateKeeperOwner
+    @Override
     public StateKeeper getStateKeeper() {
         return this.$$delegate_0.getStateKeeper();
     }
@@ -126,11 +122,9 @@ public final class ErrorDialogComponent implements ComponentContext, CoroutineFe
         BuildersKt__Builders_commonKt.launch$default(getScope(), null, null, new ErrorDialogComponent$emitUiAction$1(this, errorDialogUiAction, null), 3, null);
     }
 
-    /* compiled from: ErrorDialogComponent.kt */
     @Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\b\u0005\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R \u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0007\u0010\b\"\u0004\b\t\u0010\n¨\u0006\u000b"}, d2 = {"Lcom/miami/game/feature/download/dialog/ui/error/ErrorDialogComponent$Companion;", "", "<init>", "()V", "onRetry", "Lkotlin/Function0;", "", "getOnRetry", "()Lkotlin/jvm/functions/Function0;", "setOnRetry", "(Lkotlin/jvm/functions/Function0;)V", "dialogs"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

@@ -13,7 +13,6 @@ import java.util.concurrent.atomic.AtomicReference;
 import org.reactivestreams.Publisher;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableWithLatestFrom<T, U, R> extends AbstractFlowableWithUpstream<T, R> {
     final BiFunction<? super T, ? super U, ? extends R> combiner;
     final Publisher<? extends U> other;
@@ -24,7 +23,7 @@ public final class FlowableWithLatestFrom<T, U, R> extends AbstractFlowableWithU
         this.other = publisher;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super R> subscriber) {
         SerializedSubscriber serializedSubscriber = new SerializedSubscriber(subscriber);
         WithLatestFromSubscriber withLatestFromSubscriber = new WithLatestFromSubscriber(serializedSubscriber, this.combiner);
@@ -33,7 +32,6 @@ public final class FlowableWithLatestFrom<T, U, R> extends AbstractFlowableWithU
         this.source.subscribe((FlowableSubscriber) withLatestFromSubscriber);
     }
 
-    /* loaded from: classes5.dex */
     static final class WithLatestFromSubscriber<T, U, R> extends AtomicReference<U> implements ConditionalSubscriber<T>, Subscription {
         private static final long serialVersionUID = -312246233408980075L;
         final BiFunction<? super T, ? super U, ? extends R> combiner;
@@ -47,12 +45,12 @@ public final class FlowableWithLatestFrom<T, U, R> extends AbstractFlowableWithU
             this.combiner = biFunction;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             SubscriptionHelper.deferredSetOnce(this.upstream, this.requested, subscription);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             if (tryOnNext(t)) {
                 return;
@@ -60,7 +58,7 @@ public final class FlowableWithLatestFrom<T, U, R> extends AbstractFlowableWithU
             this.upstream.get().request(1L);
         }
 
-        @Override // io.reactivex.internal.fuseable.ConditionalSubscriber
+        @Override
         public boolean tryOnNext(T t) {
             U u = get();
             if (u != null) {
@@ -76,24 +74,24 @@ public final class FlowableWithLatestFrom<T, U, R> extends AbstractFlowableWithU
             return false;
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             SubscriptionHelper.cancel(this.other);
             this.downstream.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             SubscriptionHelper.cancel(this.other);
             this.downstream.onComplete();
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             SubscriptionHelper.deferredRequest(this.upstream, this.requested, j);
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             SubscriptionHelper.cancel(this.upstream);
             SubscriptionHelper.cancel(this.other);
@@ -109,11 +107,10 @@ public final class FlowableWithLatestFrom<T, U, R> extends AbstractFlowableWithU
         }
     }
 
-    /* loaded from: classes5.dex */
     final class FlowableWithLatestSubscriber implements FlowableSubscriber<U> {
         private final WithLatestFromSubscriber<T, U, R> wlf;
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
         }
 
@@ -121,19 +118,19 @@ public final class FlowableWithLatestFrom<T, U, R> extends AbstractFlowableWithU
             this.wlf = withLatestFromSubscriber;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (this.wlf.setOther(subscription)) {
                 subscription.request(Long.MAX_VALUE);
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(U u) {
             this.wlf.lazySet(u);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             this.wlf.otherError(th);
         }

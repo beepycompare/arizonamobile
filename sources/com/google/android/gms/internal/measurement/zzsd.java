@@ -9,8 +9,6 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzsd implements zzsx {
     public zzsd() {
         new zzsh();
@@ -19,34 +17,34 @@ public final class zzsd implements zzsx {
     public zzsd(zzsh zzshVar) {
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzsx
+    @Override
     public final String zzc() {
         return UtilsKt.SCHEME_FILE;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzsx
+    @Override
     public final InputStream zzd(Uri uri) throws IOException {
         return zzsl.zzb(zzsc.zza(uri));
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzsx
+    @Override
     public final boolean zze(Uri uri) throws IOException {
         return zzsc.zza(uri).exists();
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzsx
+    @Override
     public final File zzg(Uri uri) throws IOException {
         return zzsc.zza(uri);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzsx
+    @Override
     public final OutputStream zzj(Uri uri) throws IOException {
         File zza = zzsc.zza(uri);
         Files.createParentDirs(zza);
         return new zzsm(new FileOutputStream(zza), zza);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzsx
+    @Override
     public final void zzk(Uri uri) throws IOException {
         File zza = zzsc.zza(uri);
         if (zza.isDirectory()) {
@@ -61,7 +59,7 @@ public final class zzsd implements zzsx {
         throw new IOException(String.format("%s could not be deleted", uri));
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzsx
+    @Override
     public final void zzl(Uri uri, Uri uri2) throws IOException {
         File zza = zzsc.zza(uri);
         File zza2 = zzsc.zza(uri2);

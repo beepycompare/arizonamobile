@@ -1,11 +1,9 @@
 package com.google.android.material.shape;
-/* loaded from: classes4.dex */
 public final class MarkerEdgeTreatment extends EdgeTreatment {
     private final float radius;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.material.shape.EdgeTreatment
-    public boolean forceIntersection() {
+    @Override
+    boolean forceIntersection() {
         return true;
     }
 
@@ -13,7 +11,7 @@ public final class MarkerEdgeTreatment extends EdgeTreatment {
         this.radius = f - 0.001f;
     }
 
-    @Override // com.google.android.material.shape.EdgeTreatment
+    @Override
     public void getEdgePath(float f, float f2, float f3, ShapePath shapePath) {
         float sqrt = (float) ((this.radius * Math.sqrt(2.0d)) / 2.0d);
         float sqrt2 = (float) Math.sqrt(Math.pow(this.radius, 2.0d) - Math.pow(sqrt, 2.0d));

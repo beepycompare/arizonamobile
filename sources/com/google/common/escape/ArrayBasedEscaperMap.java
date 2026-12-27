@@ -5,7 +5,6 @@ import java.lang.reflect.Array;
 import java.util.Collections;
 import java.util.Map;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class ArrayBasedEscaperMap {
     private static final char[][] EMPTY_REPLACEMENT_ARRAY = (char[][]) Array.newInstance(Character.TYPE, 0, 0);
     private final char[][] replacementArray;
@@ -18,8 +17,7 @@ public final class ArrayBasedEscaperMap {
         this.replacementArray = replacementArray;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public char[][] getReplacementArray() {
+    char[][] getReplacementArray() {
         return this.replacementArray;
     }
 

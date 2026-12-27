@@ -12,7 +12,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
 import ru.mrlargha.feature.battlepassWinter2025.R;
-/* loaded from: classes6.dex */
 public final class WinterBattlepassCommonTaskItemBinding implements ViewBinding {
     public final CustomCardView commonTaskItem;
     public final ProgressBar dayTaskProgressBar;
@@ -40,7 +39,7 @@ public final class WinterBattlepassCommonTaskItemBinding implements ViewBinding 
         this.progressInPercentText = textView5;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public CustomCardView getRoot() {
         return this.rootView;
     }

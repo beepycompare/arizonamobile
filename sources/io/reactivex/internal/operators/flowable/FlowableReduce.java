@@ -10,7 +10,6 @@ import io.reactivex.internal.subscriptions.SubscriptionHelper;
 import io.reactivex.plugins.RxJavaPlugins;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableReduce<T> extends AbstractFlowableWithUpstream<T, T> {
     final BiFunction<T, T, T> reducer;
 
@@ -19,12 +18,11 @@ public final class FlowableReduce<T> extends AbstractFlowableWithUpstream<T, T> 
         this.reducer = biFunction;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super T> subscriber) {
         this.source.subscribe((FlowableSubscriber) new ReduceSubscriber(subscriber, this.reducer));
     }
 
-    /* loaded from: classes5.dex */
     static final class ReduceSubscriber<T> extends DeferredScalarSubscription<T> implements FlowableSubscriber<T> {
         private static final long serialVersionUID = -4663883003264602070L;
         final BiFunction<T, T, T> reducer;
@@ -35,7 +33,7 @@ public final class FlowableReduce<T> extends AbstractFlowableWithUpstream<T, T> 
             this.reducer = biFunction;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
@@ -44,7 +42,7 @@ public final class FlowableReduce<T> extends AbstractFlowableWithUpstream<T, T> 
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             if (this.upstream == SubscriptionHelper.CANCELLED) {
                 return;
@@ -63,7 +61,7 @@ public final class FlowableReduce<T> extends AbstractFlowableWithUpstream<T, T> 
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             if (this.upstream == SubscriptionHelper.CANCELLED) {
                 RxJavaPlugins.onError(th);
@@ -73,7 +71,7 @@ public final class FlowableReduce<T> extends AbstractFlowableWithUpstream<T, T> 
             this.downstream.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             if (this.upstream == SubscriptionHelper.CANCELLED) {
                 return;
@@ -87,7 +85,7 @@ public final class FlowableReduce<T> extends AbstractFlowableWithUpstream<T, T> 
             }
         }
 
-        @Override // io.reactivex.internal.subscriptions.DeferredScalarSubscription, org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             super.cancel();
             this.upstream.cancel();

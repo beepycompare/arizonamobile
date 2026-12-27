@@ -12,9 +12,7 @@ import android.view.inputmethod.InputContentInfo;
 import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
-/* compiled from: NullableInputConnectionWrapper.android.kt */
 @Metadata(d1 = {"\u0000l\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\b\b\n\u0002\u0010\r\n\u0000\n\u0002\u0010\b\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0012\u0018\u00002\u00020\u0001B#\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0012\u0010\u0004\u001a\u000e\u0012\u0004\u0012\u00020\u0001\u0012\u0004\u0012\u00020\u00060\u0005¢\u0006\u0004\b\u0007\u0010\bJ\u0006\u0010\f\u001a\u00020\u0006J\u0006\u0010\r\u001a\u00020\u0006J\u001a\u0010\u000e\u001a\u0004\u0018\u00010\u000f2\u0006\u0010\u0010\u001a\u00020\u00112\u0006\u0010\u0012\u001a\u00020\u0011H\u0016J\u001a\u0010\u0013\u001a\u0004\u0018\u00010\u000f2\u0006\u0010\u0010\u001a\u00020\u00112\u0006\u0010\u0012\u001a\u00020\u0011H\u0016J\u0012\u0010\u0014\u001a\u0004\u0018\u00010\u000f2\u0006\u0010\u0010\u001a\u00020\u0011H\u0016J\u0010\u0010\u0015\u001a\u00020\u00112\u0006\u0010\u0010\u001a\u00020\u0011H\u0016J\u001c\u0010\u0016\u001a\u0004\u0018\u00010\u00172\b\u0010\u0010\u001a\u0004\u0018\u00010\u00182\u0006\u0010\u0012\u001a\u00020\u0011H\u0016J\u0018\u0010\u0019\u001a\u00020\u001a2\u0006\u0010\u0010\u001a\u00020\u00112\u0006\u0010\u0012\u001a\u00020\u0011H\u0016J\u0018\u0010\u001b\u001a\u00020\u001a2\u0006\u0010\u0010\u001a\u00020\u00112\u0006\u0010\u0012\u001a\u00020\u0011H\u0016J\u001a\u0010\u001c\u001a\u00020\u001a2\b\u0010\u0010\u001a\u0004\u0018\u00010\u000f2\u0006\u0010\u0012\u001a\u00020\u0011H\u0016J\u0018\u0010\u001d\u001a\u00020\u001a2\u0006\u0010\u0010\u001a\u00020\u00112\u0006\u0010\u0012\u001a\u00020\u0011H\u0016J\b\u0010\u001e\u001a\u00020\u001aH\u0016J\u001a\u0010\u001f\u001a\u00020\u001a2\b\u0010\u0010\u001a\u0004\u0018\u00010\u000f2\u0006\u0010\u0012\u001a\u00020\u0011H\u0016J\u0012\u0010 \u001a\u00020\u001a2\b\u0010\u0010\u001a\u0004\u0018\u00010!H\u0016J\u0012\u0010\"\u001a\u00020\u001a2\b\u0010\u0010\u001a\u0004\u0018\u00010#H\u0016J\u0018\u0010$\u001a\u00020\u001a2\u0006\u0010\u0010\u001a\u00020\u00112\u0006\u0010\u0012\u001a\u00020\u0011H\u0016J\u0010\u0010%\u001a\u00020\u001a2\u0006\u0010\u0010\u001a\u00020\u0011H\u0016J\u0010\u0010&\u001a\u00020\u001a2\u0006\u0010\u0010\u001a\u00020\u0011H\u0016J\b\u0010'\u001a\u00020\u001aH\u0016J\b\u0010(\u001a\u00020\u001aH\u0016J\u0012\u0010)\u001a\u00020\u001a2\b\u0010\u0010\u001a\u0004\u0018\u00010*H\u0016J\u0010\u0010+\u001a\u00020\u001a2\u0006\u0010\u0010\u001a\u00020\u0011H\u0016J\u0010\u0010,\u001a\u00020\u001a2\u0006\u0010\u0010\u001a\u00020\u001aH\u0016J\u001c\u0010-\u001a\u00020\u001a2\b\u0010\u0010\u001a\u0004\u0018\u00010.2\b\u0010\u0012\u001a\u0004\u0018\u00010/H\u0016J\u0010\u00100\u001a\u00020\u001a2\u0006\u0010\u0010\u001a\u00020\u0011H\u0016J\n\u00101\u001a\u0004\u0018\u000102H\u0016J\"\u00103\u001a\u00020\u001a2\u0006\u0010\u0010\u001a\u0002042\u0006\u0010\u0012\u001a\u00020\u00112\b\u00105\u001a\u0004\u0018\u00010/H\u0016J\u0010\u00106\u001a\u00020\u00062\u0006\u0010\u0002\u001a\u00020\u0003H\u0014R\u001a\u0010\u0004\u001a\u000e\u0012\u0004\u0012\u00020\u0001\u0012\u0004\u0012\u00020\u00060\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\"\u0010\u0002\u001a\u0004\u0018\u00010\u00032\b\u0010\t\u001a\u0004\u0018\u00010\u0003@BX\u0084\u000e¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000b¨\u00067"}, d2 = {"Landroidx/compose/ui/text/input/NullableInputConnectionWrapperApi21;", "Landroidx/compose/ui/text/input/NullableInputConnectionWrapper;", "delegate", "Landroid/view/inputmethod/InputConnection;", "onConnectionClosed", "Lkotlin/Function1;", "", "<init>", "(Landroid/view/inputmethod/InputConnection;Lkotlin/jvm/functions/Function1;)V", "value", "getDelegate", "()Landroid/view/inputmethod/InputConnection;", "disposeDelegate", "closeConnection", "getTextBeforeCursor", "", "p0", "", "p1", "getTextAfterCursor", "getSelectedText", "getCursorCapsMode", "getExtractedText", "Landroid/view/inputmethod/ExtractedText;", "Landroid/view/inputmethod/ExtractedTextRequest;", "deleteSurroundingText", "", "deleteSurroundingTextInCodePoints", "setComposingText", "setComposingRegion", "finishComposingText", "commitText", "commitCompletion", "Landroid/view/inputmethod/CompletionInfo;", "commitCorrection", "Landroid/view/inputmethod/CorrectionInfo;", "setSelection", "performEditorAction", "performContextMenuAction", "beginBatchEdit", "endBatchEdit", "sendKeyEvent", "Landroid/view/KeyEvent;", "clearMetaKeyStates", "reportFullscreenMode", "performPrivateCommand", "", "Landroid/os/Bundle;", "requestCursorUpdates", "getHandler", "Landroid/os/Handler;", "commitContent", "Landroid/view/inputmethod/InputContentInfo;", "p2", "closeDelegate", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 class NullableInputConnectionWrapperApi21 implements NullableInputConnectionWrapper {
     private InputConnection delegate;
     private final Function1<NullableInputConnectionWrapper, Unit> onConnectionClosed;
@@ -22,33 +20,31 @@ class NullableInputConnectionWrapperApi21 implements NullableInputConnectionWrap
     protected void closeDelegate(InputConnection inputConnection) {
     }
 
-    @Override // android.view.inputmethod.InputConnection
+    @Override
     public boolean commitContent(InputContentInfo inputContentInfo, int i, Bundle bundle) {
         return false;
     }
 
-    @Override // android.view.inputmethod.InputConnection
+    @Override
     public boolean deleteSurroundingTextInCodePoints(int i, int i2) {
         return false;
     }
 
-    @Override // android.view.inputmethod.InputConnection
+    @Override
     public Handler getHandler() {
         return null;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public NullableInputConnectionWrapperApi21(InputConnection inputConnection, Function1<? super NullableInputConnectionWrapper, Unit> function1) {
         this.onConnectionClosed = function1;
         this.delegate = inputConnection;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final InputConnection getDelegate() {
+    protected final InputConnection getDelegate() {
         return this.delegate;
     }
 
-    @Override // androidx.compose.ui.text.input.NullableInputConnectionWrapper
+    @Override
     public final void disposeDelegate() {
         InputConnection inputConnection = this.delegate;
         if (inputConnection != null) {
@@ -57,7 +53,7 @@ class NullableInputConnectionWrapperApi21 implements NullableInputConnectionWrap
         }
     }
 
-    @Override // android.view.inputmethod.InputConnection
+    @Override
     public final void closeConnection() {
         if (this.delegate != null) {
             disposeDelegate();
@@ -65,7 +61,7 @@ class NullableInputConnectionWrapperApi21 implements NullableInputConnectionWrap
         }
     }
 
-    @Override // android.view.inputmethod.InputConnection
+    @Override
     public CharSequence getTextBeforeCursor(int i, int i2) {
         InputConnection inputConnection = this.delegate;
         if (inputConnection != null) {
@@ -74,7 +70,7 @@ class NullableInputConnectionWrapperApi21 implements NullableInputConnectionWrap
         return null;
     }
 
-    @Override // android.view.inputmethod.InputConnection
+    @Override
     public CharSequence getTextAfterCursor(int i, int i2) {
         InputConnection inputConnection = this.delegate;
         if (inputConnection != null) {
@@ -83,7 +79,7 @@ class NullableInputConnectionWrapperApi21 implements NullableInputConnectionWrap
         return null;
     }
 
-    @Override // android.view.inputmethod.InputConnection
+    @Override
     public CharSequence getSelectedText(int i) {
         InputConnection inputConnection = this.delegate;
         if (inputConnection != null) {
@@ -92,7 +88,7 @@ class NullableInputConnectionWrapperApi21 implements NullableInputConnectionWrap
         return null;
     }
 
-    @Override // android.view.inputmethod.InputConnection
+    @Override
     public int getCursorCapsMode(int i) {
         InputConnection inputConnection = this.delegate;
         if (inputConnection != null) {
@@ -101,7 +97,7 @@ class NullableInputConnectionWrapperApi21 implements NullableInputConnectionWrap
         return 0;
     }
 
-    @Override // android.view.inputmethod.InputConnection
+    @Override
     public ExtractedText getExtractedText(ExtractedTextRequest extractedTextRequest, int i) {
         InputConnection inputConnection = this.delegate;
         if (inputConnection != null) {
@@ -110,7 +106,7 @@ class NullableInputConnectionWrapperApi21 implements NullableInputConnectionWrap
         return null;
     }
 
-    @Override // android.view.inputmethod.InputConnection
+    @Override
     public boolean deleteSurroundingText(int i, int i2) {
         InputConnection inputConnection = this.delegate;
         if (inputConnection != null) {
@@ -119,7 +115,7 @@ class NullableInputConnectionWrapperApi21 implements NullableInputConnectionWrap
         return false;
     }
 
-    @Override // android.view.inputmethod.InputConnection
+    @Override
     public boolean setComposingText(CharSequence charSequence, int i) {
         InputConnection inputConnection = this.delegate;
         if (inputConnection != null) {
@@ -128,7 +124,7 @@ class NullableInputConnectionWrapperApi21 implements NullableInputConnectionWrap
         return false;
     }
 
-    @Override // android.view.inputmethod.InputConnection
+    @Override
     public boolean setComposingRegion(int i, int i2) {
         InputConnection inputConnection = this.delegate;
         if (inputConnection != null) {
@@ -137,7 +133,7 @@ class NullableInputConnectionWrapperApi21 implements NullableInputConnectionWrap
         return false;
     }
 
-    @Override // android.view.inputmethod.InputConnection
+    @Override
     public boolean finishComposingText() {
         InputConnection inputConnection = this.delegate;
         if (inputConnection != null) {
@@ -146,7 +142,7 @@ class NullableInputConnectionWrapperApi21 implements NullableInputConnectionWrap
         return false;
     }
 
-    @Override // android.view.inputmethod.InputConnection
+    @Override
     public boolean commitText(CharSequence charSequence, int i) {
         InputConnection inputConnection = this.delegate;
         if (inputConnection != null) {
@@ -155,7 +151,7 @@ class NullableInputConnectionWrapperApi21 implements NullableInputConnectionWrap
         return false;
     }
 
-    @Override // android.view.inputmethod.InputConnection
+    @Override
     public boolean commitCompletion(CompletionInfo completionInfo) {
         InputConnection inputConnection = this.delegate;
         if (inputConnection != null) {
@@ -164,7 +160,7 @@ class NullableInputConnectionWrapperApi21 implements NullableInputConnectionWrap
         return false;
     }
 
-    @Override // android.view.inputmethod.InputConnection
+    @Override
     public boolean commitCorrection(CorrectionInfo correctionInfo) {
         InputConnection inputConnection = this.delegate;
         if (inputConnection != null) {
@@ -173,7 +169,7 @@ class NullableInputConnectionWrapperApi21 implements NullableInputConnectionWrap
         return false;
     }
 
-    @Override // android.view.inputmethod.InputConnection
+    @Override
     public boolean setSelection(int i, int i2) {
         InputConnection inputConnection = this.delegate;
         if (inputConnection != null) {
@@ -182,7 +178,7 @@ class NullableInputConnectionWrapperApi21 implements NullableInputConnectionWrap
         return false;
     }
 
-    @Override // android.view.inputmethod.InputConnection
+    @Override
     public boolean performEditorAction(int i) {
         InputConnection inputConnection = this.delegate;
         if (inputConnection != null) {
@@ -191,7 +187,7 @@ class NullableInputConnectionWrapperApi21 implements NullableInputConnectionWrap
         return false;
     }
 
-    @Override // android.view.inputmethod.InputConnection
+    @Override
     public boolean performContextMenuAction(int i) {
         InputConnection inputConnection = this.delegate;
         if (inputConnection != null) {
@@ -200,7 +196,7 @@ class NullableInputConnectionWrapperApi21 implements NullableInputConnectionWrap
         return false;
     }
 
-    @Override // android.view.inputmethod.InputConnection
+    @Override
     public boolean beginBatchEdit() {
         InputConnection inputConnection = this.delegate;
         if (inputConnection != null) {
@@ -209,7 +205,7 @@ class NullableInputConnectionWrapperApi21 implements NullableInputConnectionWrap
         return false;
     }
 
-    @Override // android.view.inputmethod.InputConnection
+    @Override
     public boolean endBatchEdit() {
         InputConnection inputConnection = this.delegate;
         if (inputConnection != null) {
@@ -218,7 +214,7 @@ class NullableInputConnectionWrapperApi21 implements NullableInputConnectionWrap
         return false;
     }
 
-    @Override // android.view.inputmethod.InputConnection
+    @Override
     public boolean sendKeyEvent(KeyEvent keyEvent) {
         InputConnection inputConnection = this.delegate;
         if (inputConnection != null) {
@@ -227,7 +223,7 @@ class NullableInputConnectionWrapperApi21 implements NullableInputConnectionWrap
         return false;
     }
 
-    @Override // android.view.inputmethod.InputConnection
+    @Override
     public boolean clearMetaKeyStates(int i) {
         InputConnection inputConnection = this.delegate;
         if (inputConnection != null) {
@@ -236,7 +232,7 @@ class NullableInputConnectionWrapperApi21 implements NullableInputConnectionWrap
         return false;
     }
 
-    @Override // android.view.inputmethod.InputConnection
+    @Override
     public boolean reportFullscreenMode(boolean z) {
         InputConnection inputConnection = this.delegate;
         if (inputConnection != null) {
@@ -245,7 +241,7 @@ class NullableInputConnectionWrapperApi21 implements NullableInputConnectionWrap
         return false;
     }
 
-    @Override // android.view.inputmethod.InputConnection
+    @Override
     public boolean performPrivateCommand(String str, Bundle bundle) {
         InputConnection inputConnection = this.delegate;
         if (inputConnection != null) {
@@ -254,7 +250,7 @@ class NullableInputConnectionWrapperApi21 implements NullableInputConnectionWrap
         return false;
     }
 
-    @Override // android.view.inputmethod.InputConnection
+    @Override
     public boolean requestCursorUpdates(int i) {
         InputConnection inputConnection = this.delegate;
         if (inputConnection != null) {

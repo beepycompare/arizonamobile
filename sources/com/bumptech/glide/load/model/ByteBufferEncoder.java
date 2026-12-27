@@ -7,11 +7,10 @@ import com.bumptech.glide.util.ByteBufferUtil;
 import java.io.File;
 import java.io.IOException;
 import java.nio.ByteBuffer;
-/* loaded from: classes4.dex */
 public class ByteBufferEncoder implements Encoder<ByteBuffer> {
     private static final String TAG = "ByteBufferEncoder";
 
-    @Override // com.bumptech.glide.load.Encoder
+    @Override
     public boolean encode(ByteBuffer byteBuffer, File file, Options options) {
         try {
             ByteBufferUtil.toFile(byteBuffer, file);

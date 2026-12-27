@@ -10,7 +10,6 @@ import java.util.Map;
 import java.util.Set;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 abstract class AbstractTable<R, C, V> implements Table<R, C, V> {
     @CheckForNull
     @LazyInit
@@ -21,27 +20,30 @@ abstract class AbstractTable<R, C, V> implements Table<R, C, V> {
 
     abstract Iterator<Table.Cell<R, C, V>> cellIterator();
 
-    @Override // com.google.common.collect.Table
+    AbstractTable() {
+    }
+
+    @Override
     public boolean containsRow(@CheckForNull Object rowKey) {
         return Maps.safeContainsKey(rowMap(), rowKey);
     }
 
-    @Override // com.google.common.collect.Table
+    @Override
     public boolean containsColumn(@CheckForNull Object columnKey) {
         return Maps.safeContainsKey(columnMap(), columnKey);
     }
 
-    @Override // com.google.common.collect.Table
+    @Override
     public Set<R> rowKeySet() {
         return rowMap().keySet();
     }
 
-    @Override // com.google.common.collect.Table
+    @Override
     public Set<C> columnKeySet() {
         return columnMap().keySet();
     }
 
-    @Override // com.google.common.collect.Table
+    @Override
     public boolean containsValue(@CheckForNull Object value) {
         for (Map<C, V> map : rowMap().values()) {
             if (map.containsValue(value)) {
@@ -51,13 +53,13 @@ abstract class AbstractTable<R, C, V> implements Table<R, C, V> {
         return false;
     }
 
-    @Override // com.google.common.collect.Table
+    @Override
     public boolean contains(@CheckForNull Object rowKey, @CheckForNull Object columnKey) {
         Map map = (Map) Maps.safeGet(rowMap(), rowKey);
         return map != null && Maps.safeContainsKey(map, columnKey);
     }
 
-    @Override // com.google.common.collect.Table
+    @Override
     @CheckForNull
     public V get(@CheckForNull Object rowKey, @CheckForNull Object columnKey) {
         Map map = (Map) Maps.safeGet(rowMap(), rowKey);
@@ -67,17 +69,17 @@ abstract class AbstractTable<R, C, V> implements Table<R, C, V> {
         return (V) Maps.safeGet(map, columnKey);
     }
 
-    @Override // com.google.common.collect.Table
+    @Override
     public boolean isEmpty() {
         return size() == 0;
     }
 
-    @Override // com.google.common.collect.Table
+    @Override
     public void clear() {
         Iterators.clear(cellSet().iterator());
     }
 
-    @Override // com.google.common.collect.Table
+    @Override
     @CheckForNull
     public V remove(@CheckForNull Object rowKey, @CheckForNull Object columnKey) {
         Map map = (Map) Maps.safeGet(rowMap(), rowKey);
@@ -87,20 +89,20 @@ abstract class AbstractTable<R, C, V> implements Table<R, C, V> {
         return (V) Maps.safeRemove(map, columnKey);
     }
 
-    @Override // com.google.common.collect.Table
+    @Override
     @CheckForNull
     public V put(@ParametricNullness R rowKey, @ParametricNullness C columnKey, @ParametricNullness V value) {
         return row(rowKey).put(columnKey, value);
     }
 
-    @Override // com.google.common.collect.Table
+    @Override
     public void putAll(Table<? extends R, ? extends C, ? extends V> table) {
         for (Table.Cell<? extends R, ? extends C, ? extends V> cell : table.cellSet()) {
             put(cell.getRowKey(), cell.getColumnKey(), cell.getValue());
         }
     }
 
-    @Override // com.google.common.collect.Table
+    @Override
     public Set<Table.Cell<R, C, V>> cellSet() {
         Set<Table.Cell<R, C, V>> set = this.cellSet;
         if (set == null) {
@@ -115,13 +117,11 @@ abstract class AbstractTable<R, C, V> implements Table<R, C, V> {
         return new CellSet();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public class CellSet extends AbstractSet<Table.Cell<R, C, V>> {
+    class CellSet extends AbstractSet<Table.Cell<R, C, V>> {
         CellSet() {
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean contains(@CheckForNull Object o) {
             if (o instanceof Table.Cell) {
                 Table.Cell cell = (Table.Cell) o;
@@ -133,7 +133,7 @@ abstract class AbstractTable<R, C, V> implements Table<R, C, V> {
             return false;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean remove(@CheckForNull Object o) {
             if (o instanceof Table.Cell) {
                 Table.Cell cell = (Table.Cell) o;
@@ -145,23 +145,23 @@ abstract class AbstractTable<R, C, V> implements Table<R, C, V> {
             return false;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public void clear() {
             AbstractTable.this.clear();
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+        @Override
         public Iterator<Table.Cell<R, C, V>> iterator() {
             return AbstractTable.this.cellIterator();
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public int size() {
             return AbstractTable.this.size();
         }
     }
 
-    @Override // com.google.common.collect.Table
+    @Override
     public Collection<V> values() {
         Collection<V> collection = this.values;
         if (collection == null) {
@@ -177,11 +177,10 @@ abstract class AbstractTable<R, C, V> implements Table<R, C, V> {
     }
 
     Iterator<V> valuesIterator() {
-        return new TransformedIterator<Table.Cell<R, C, V>, V>(cellSet().iterator()) { // from class: com.google.common.collect.AbstractTable.1
-            /* JADX INFO: Access modifiers changed from: package-private */
-            @Override // com.google.common.collect.TransformedIterator
+        return new TransformedIterator<Table.Cell<R, C, V>, V>(cellSet().iterator()) {
+            @Override
             @ParametricNullness
-            public /* bridge */ /* synthetic */ Object transform(Object cell) {
+            Object transform(Object cell) {
                 return transform((Table.Cell<R, C, Object>) cell);
             }
 
@@ -192,39 +191,37 @@ abstract class AbstractTable<R, C, V> implements Table<R, C, V> {
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public class Values extends AbstractCollection<V> {
+    class Values extends AbstractCollection<V> {
         Values() {
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable
+        @Override
         public Iterator<V> iterator() {
             return AbstractTable.this.valuesIterator();
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public boolean contains(@CheckForNull Object o) {
             return AbstractTable.this.containsValue(o);
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public void clear() {
             AbstractTable.this.clear();
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public int size() {
             return AbstractTable.this.size();
         }
     }
 
-    @Override // com.google.common.collect.Table
+    @Override
     public boolean equals(@CheckForNull Object obj) {
         return Tables.equalsImpl(this, obj);
     }
 
-    @Override // com.google.common.collect.Table
+    @Override
     public int hashCode() {
         return cellSet().hashCode();
     }

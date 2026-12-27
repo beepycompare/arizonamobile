@@ -1,9 +1,7 @@
 package com.google.firebase.crashlytics.internal.common;
-/* loaded from: classes4.dex */
 public interface InstallIdProvider {
     InstallIds getInstallIds();
 
-    /* loaded from: classes4.dex */
     public static abstract class InstallIds {
         public abstract String getCrashlyticsInstallId();
 
@@ -15,8 +13,7 @@ public interface InstallIdProvider {
             return new AutoValue_InstallIdProvider_InstallIds(str, null, null);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static InstallIds create(String str, FirebaseInstallationId firebaseInstallationId) {
+        static InstallIds create(String str, FirebaseInstallationId firebaseInstallationId) {
             return new AutoValue_InstallIdProvider_InstallIds(str, firebaseInstallationId.getFid(), firebaseInstallationId.getAuthToken());
         }
     }

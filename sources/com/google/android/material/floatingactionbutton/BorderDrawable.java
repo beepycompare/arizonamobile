@@ -15,9 +15,7 @@ import androidx.core.graphics.ColorUtils;
 import com.google.android.material.drawable.DrawableUtils;
 import com.google.android.material.shape.ShapeAppearanceModel;
 import com.google.android.material.shape.ShapeAppearancePathProvider;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public class BorderDrawable extends Drawable {
+class BorderDrawable extends Drawable {
     private static final float DRAW_STROKE_WIDTH_MULTIPLE = 1.3333f;
     private ColorStateList borderTint;
     float borderWidth;
@@ -36,8 +34,7 @@ public class BorderDrawable extends Drawable {
     private final BorderState state = new BorderState();
     private boolean invalidateShader = true;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public BorderDrawable(ShapeAppearanceModel shapeAppearanceModel) {
+    BorderDrawable(ShapeAppearanceModel shapeAppearanceModel) {
         this.shapeAppearanceModel = shapeAppearanceModel;
         Paint paint = new Paint(1);
         this.paint = paint;
@@ -53,8 +50,7 @@ public class BorderDrawable extends Drawable {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setBorderTint(ColorStateList colorStateList) {
+    void setBorderTint(ColorStateList colorStateList) {
         if (colorStateList != null) {
             this.currentBorderTintColor = colorStateList.getColorForState(getState(), this.currentBorderTintColor);
         }
@@ -63,21 +59,20 @@ public class BorderDrawable extends Drawable {
         invalidateSelf();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void setColorFilter(ColorFilter colorFilter) {
         this.paint.setColorFilter(colorFilter);
         invalidateSelf();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setGradientColors(int i, int i2, int i3, int i4) {
+    void setGradientColors(int i, int i2, int i3, int i4) {
         this.topOuterStrokeColor = i;
         this.topInnerStrokeColor = i2;
         this.bottomOuterStrokeColor = i3;
         this.bottomInnerStrokeColor = i4;
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void draw(Canvas canvas) {
         if (this.invalidateShader) {
             this.paint.setShader(createGradientShader());
@@ -93,7 +88,7 @@ public class BorderDrawable extends Drawable {
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void getOutline(Outline outline) {
         if (this.shapeAppearanceModel.isRoundRect(getBoundsAsRectF())) {
             outline.setRoundRect(getBounds(), this.shapeAppearanceModel.getTopLeftCornerSize().getCornerSize(getBoundsAsRectF()));
@@ -105,7 +100,7 @@ public class BorderDrawable extends Drawable {
         DrawableUtils.setOutlineToPath(outline, this.shapePath);
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public boolean getPadding(Rect rect) {
         if (this.shapeAppearanceModel.isRoundRect(getBoundsAsRectF())) {
             int round = Math.round(this.borderWidth);
@@ -129,29 +124,29 @@ public class BorderDrawable extends Drawable {
         invalidateSelf();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void setAlpha(int i) {
         this.paint.setAlpha(i);
         invalidateSelf();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getOpacity() {
         return this.borderWidth > 0.0f ? -3 : -2;
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     protected void onBoundsChange(Rect rect) {
         this.invalidateShader = true;
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public boolean isStateful() {
         ColorStateList colorStateList = this.borderTint;
         return (colorStateList != null && colorStateList.isStateful()) || super.isStateful();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     protected boolean onStateChange(int[] iArr) {
         int colorForState;
         ColorStateList colorStateList = this.borderTint;
@@ -172,14 +167,13 @@ public class BorderDrawable extends Drawable {
         return new LinearGradient(0.0f, rect.top, 0.0f, rect.bottom, new int[]{ColorUtils.compositeColors(this.topOuterStrokeColor, this.currentBorderTintColor), ColorUtils.compositeColors(this.topInnerStrokeColor, this.currentBorderTintColor), ColorUtils.compositeColors(ColorUtils.setAlphaComponent(this.topInnerStrokeColor, 0), this.currentBorderTintColor), ColorUtils.compositeColors(ColorUtils.setAlphaComponent(this.bottomInnerStrokeColor, 0), this.currentBorderTintColor), ColorUtils.compositeColors(this.bottomInnerStrokeColor, this.currentBorderTintColor), ColorUtils.compositeColors(this.bottomOuterStrokeColor, this.currentBorderTintColor)}, new float[]{0.0f, height, 0.5f, 0.5f, 1.0f - height, 1.0f}, Shader.TileMode.CLAMP);
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public Drawable.ConstantState getConstantState() {
         return this.state;
     }
 
-    /* loaded from: classes4.dex */
     private class BorderState extends Drawable.ConstantState {
-        @Override // android.graphics.drawable.Drawable.ConstantState
+        @Override
         public int getChangingConfigurations() {
             return 0;
         }
@@ -187,7 +181,7 @@ public class BorderDrawable extends Drawable {
         private BorderState() {
         }
 
-        @Override // android.graphics.drawable.Drawable.ConstantState
+        @Override
         public Drawable newDrawable() {
             return BorderDrawable.this;
         }

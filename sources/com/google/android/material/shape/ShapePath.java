@@ -7,7 +7,6 @@ import android.graphics.RectF;
 import com.google.android.material.shadow.ShadowRenderer;
 import java.util.ArrayList;
 import java.util.List;
-/* loaded from: classes4.dex */
 public class ShapePath {
     protected static final float ANGLE_LEFT = 180.0f;
     private static final float ANGLE_UP = 270.0f;
@@ -27,7 +26,6 @@ public class ShapePath {
     @Deprecated
     public float startY;
 
-    /* loaded from: classes4.dex */
     public static abstract class PathOperation {
         protected final Matrix matrix = new Matrix();
 
@@ -121,9 +119,9 @@ public class ShapePath {
         float f7 = f5 + f6;
         boolean z = f6 < 0.0f;
         if (z) {
-            f5 = (f5 + ANGLE_LEFT) % 360.0f;
+            f5 = (f5 + 180.0f) % 360.0f;
         }
-        addShadowCompatOperation(arcShadowOperation, f5, z ? (ANGLE_LEFT + f7) % 360.0f : f7);
+        addShadowCompatOperation(arcShadowOperation, f5, z ? (180.0f + f7) % 360.0f : f7);
         double d = f7;
         setEndX(((f + f3) * 0.5f) + (((f3 - f) / 2.0f) * ((float) Math.cos(Math.toRadians(d)))));
         setEndY(((f2 + f4) * 0.5f) + (((f4 - f2) / 2.0f) * ((float) Math.sin(Math.toRadians(d)))));
@@ -136,13 +134,12 @@ public class ShapePath {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ShadowCompatOperation createShadowCompatOperation(Matrix matrix) {
+    ShadowCompatOperation createShadowCompatOperation(Matrix matrix) {
         addConnectingShadowIfNecessary(getEndShadowAngle());
         final Matrix matrix2 = new Matrix(matrix);
         final ArrayList arrayList = new ArrayList(this.shadowCompatOperations);
-        return new ShadowCompatOperation() { // from class: com.google.android.material.shape.ShapePath.1
-            @Override // com.google.android.material.shape.ShapePath.ShadowCompatOperation
+        return new ShadowCompatOperation() {
+            @Override
             public void draw(Matrix matrix3, ShadowRenderer shadowRenderer, int i, Canvas canvas) {
                 for (ShadowCompatOperation shadowCompatOperation : arrayList) {
                     shadowCompatOperation.draw(matrix2, shadowRenderer, i, canvas);
@@ -157,8 +154,7 @@ public class ShapePath {
         setCurrentShadowAngle(f2);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean containsIncompatibleShadowOp() {
+    boolean containsIncompatibleShadowOp() {
         return this.containsIncompatibleShadowOp;
     }
 
@@ -167,7 +163,7 @@ public class ShapePath {
             return;
         }
         float currentShadowAngle = ((f - getCurrentShadowAngle()) + 360.0f) % 360.0f;
-        if (currentShadowAngle > ANGLE_LEFT) {
+        if (currentShadowAngle > 180.0f) {
             return;
         }
         PathArcOperation pathArcOperation = new PathArcOperation(getEndX(), getEndY(), getEndX(), getEndY());
@@ -177,23 +173,19 @@ public class ShapePath {
         setCurrentShadowAngle(f);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public float getStartX() {
+    float getStartX() {
         return this.startX;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public float getStartY() {
+    float getStartY() {
         return this.startY;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public float getEndX() {
+    float getEndX() {
         return this.endX;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public float getEndY() {
+    float getEndY() {
         return this.endY;
     }
 
@@ -229,9 +221,7 @@ public class ShapePath {
         this.endShadowAngle = f;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static abstract class ShadowCompatOperation {
+    static abstract class ShadowCompatOperation {
         static final Matrix IDENTITY_MATRIX = new Matrix();
         final Matrix renderMatrix = new Matrix();
 
@@ -245,9 +235,7 @@ public class ShapePath {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class LineShadowOperation extends ShadowCompatOperation {
+    static class LineShadowOperation extends ShadowCompatOperation {
         private final PathLineOperation operation;
         private final float startX;
         private final float startY;
@@ -258,7 +246,7 @@ public class ShapePath {
             this.startY = f2;
         }
 
-        @Override // com.google.android.material.shape.ShapePath.ShadowCompatOperation
+        @Override
         public void draw(Matrix matrix, ShadowRenderer shadowRenderer, int i, Canvas canvas) {
             RectF rectF = new RectF(0.0f, 0.0f, (float) Math.hypot(this.operation.y - this.startY, this.operation.x - this.startX), 0.0f);
             this.renderMatrix.set(matrix);
@@ -272,7 +260,6 @@ public class ShapePath {
         }
     }
 
-    /* loaded from: classes4.dex */
     static class InnerCornerShadowOperation extends ShadowCompatOperation {
         private final PathLineOperation operation1;
         private final PathLineOperation operation2;
@@ -286,7 +273,7 @@ public class ShapePath {
             this.startY = f2;
         }
 
-        @Override // com.google.android.material.shape.ShapePath.ShadowCompatOperation
+        @Override
         public void draw(Matrix matrix, ShadowRenderer shadowRenderer, int i, Canvas canvas) {
             int i2;
             float sweepAngle = getSweepAngle();
@@ -335,31 +322,28 @@ public class ShapePath {
 
         float getSweepAngle() {
             float endAngle = ((getEndAngle() - getStartAngle()) + 360.0f) % 360.0f;
-            return endAngle <= ShapePath.ANGLE_LEFT ? endAngle : endAngle - 360.0f;
+            return endAngle <= 180.0f ? endAngle : endAngle - 360.0f;
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class ArcShadowOperation extends ShadowCompatOperation {
+    static class ArcShadowOperation extends ShadowCompatOperation {
         private final PathArcOperation operation;
 
         public ArcShadowOperation(PathArcOperation pathArcOperation) {
             this.operation = pathArcOperation;
         }
 
-        @Override // com.google.android.material.shape.ShapePath.ShadowCompatOperation
+        @Override
         public void draw(Matrix matrix, ShadowRenderer shadowRenderer, int i, Canvas canvas) {
             shadowRenderer.drawCornerShadow(canvas, matrix, new RectF(this.operation.getLeft(), this.operation.getTop(), this.operation.getRight(), this.operation.getBottom()), i, this.operation.getStartAngle(), this.operation.getSweepAngle());
         }
     }
 
-    /* loaded from: classes4.dex */
     public static class PathLineOperation extends PathOperation {
         private float x;
         private float y;
 
-        @Override // com.google.android.material.shape.ShapePath.PathOperation
+        @Override
         public void applyToPath(Matrix matrix, Path path) {
             Matrix matrix2 = this.matrix;
             matrix.invert(matrix2);
@@ -369,7 +353,6 @@ public class ShapePath {
         }
     }
 
-    /* loaded from: classes4.dex */
     public static class PathQuadOperation extends PathOperation {
         @Deprecated
         public float controlX;
@@ -380,7 +363,7 @@ public class ShapePath {
         @Deprecated
         public float endY;
 
-        @Override // com.google.android.material.shape.ShapePath.PathOperation
+        @Override
         public void applyToPath(Matrix matrix, Path path) {
             Matrix matrix2 = this.matrix;
             matrix.invert(matrix2);
@@ -393,7 +376,6 @@ public class ShapePath {
             return this.endX;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setEndX(float f) {
             this.endX = f;
         }
@@ -402,7 +384,6 @@ public class ShapePath {
             return this.controlY;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setControlY(float f) {
             this.controlY = f;
         }
@@ -411,7 +392,6 @@ public class ShapePath {
             return this.endY;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setEndY(float f) {
             this.endY = f;
         }
@@ -420,13 +400,11 @@ public class ShapePath {
             return this.controlX;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setControlX(float f) {
             this.controlX = f;
         }
     }
 
-    /* loaded from: classes4.dex */
     public static class PathArcOperation extends PathOperation {
         private static final RectF rectF = new RectF();
         @Deprecated
@@ -449,7 +427,7 @@ public class ShapePath {
             setBottom(f4);
         }
 
-        @Override // com.google.android.material.shape.ShapePath.PathOperation
+        @Override
         public void applyToPath(Matrix matrix, Path path) {
             Matrix matrix2 = this.matrix;
             matrix.invert(matrix2);
@@ -460,22 +438,18 @@ public class ShapePath {
             path.transform(matrix);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public float getLeft() {
             return this.left;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public float getTop() {
             return this.top;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public float getRight() {
             return this.right;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public float getBottom() {
             return this.bottom;
         }
@@ -496,28 +470,23 @@ public class ShapePath {
             this.bottom = f;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public float getStartAngle() {
             return this.startAngle;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public float getSweepAngle() {
             return this.sweepAngle;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setStartAngle(float f) {
             this.startAngle = f;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setSweepAngle(float f) {
             this.sweepAngle = f;
         }
     }
 
-    /* loaded from: classes4.dex */
     public static class PathCubicOperation extends PathOperation {
         private float controlX1;
         private float controlX2;
@@ -535,7 +504,7 @@ public class ShapePath {
             setEndY(f6);
         }
 
-        @Override // com.google.android.material.shape.ShapePath.PathOperation
+        @Override
         public void applyToPath(Matrix matrix, Path path) {
             Matrix matrix2 = this.matrix;
             matrix.invert(matrix2);

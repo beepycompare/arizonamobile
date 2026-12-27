@@ -1,8 +1,6 @@
 package com.google.android.gms.internal.measurement;
 
 import java.util.Iterator;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public class zzyl {
     private final String zza;
     private final Class zzb;
@@ -10,8 +8,7 @@ public class zzyl {
     private final boolean zzd;
     private final long zze;
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public zzyl(String str, Class cls, boolean z) {
+    protected zzyl(String str, Class cls, boolean z) {
         this(str, cls, z, true);
     }
 

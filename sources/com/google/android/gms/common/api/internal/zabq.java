@@ -6,8 +6,6 @@ import com.google.android.gms.common.api.Api;
 import com.google.android.gms.common.api.GoogleApi;
 import com.google.android.gms.common.api.Result;
 import com.google.android.gms.common.api.internal.BaseImplementation;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class zabq extends zaad {
     private final GoogleApi zaa;
 
@@ -16,31 +14,31 @@ public final class zabq extends zaad {
         this.zaa = googleApi;
     }
 
-    @Override // com.google.android.gms.common.api.GoogleApiClient
+    @Override
     public final <A extends Api.AnyClient, R extends Result, T extends BaseImplementation.ApiMethodImpl<R, A>> T enqueue(T t) {
         return (T) this.zaa.doRead((GoogleApi) t);
     }
 
-    @Override // com.google.android.gms.common.api.GoogleApiClient
+    @Override
     public final <A extends Api.AnyClient, T extends BaseImplementation.ApiMethodImpl<? extends Result, A>> T execute(T t) {
         return (T) this.zaa.doWrite((GoogleApi) t);
     }
 
-    @Override // com.google.android.gms.common.api.GoogleApiClient
+    @Override
     public final Context getContext() {
         return this.zaa.getApplicationContext();
     }
 
-    @Override // com.google.android.gms.common.api.GoogleApiClient
+    @Override
     public final Looper getLooper() {
         return this.zaa.getLooper();
     }
 
-    @Override // com.google.android.gms.common.api.GoogleApiClient
+    @Override
     public final void zao(zacs zacsVar) {
     }
 
-    @Override // com.google.android.gms.common.api.GoogleApiClient
+    @Override
     public final void zap(zacs zacsVar) {
     }
 }

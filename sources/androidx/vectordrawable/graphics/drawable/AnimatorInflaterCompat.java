@@ -28,7 +28,6 @@ import java.util.Iterator;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 import org.xmlpull.v1.XmlPullParser;
 import org.xmlpull.v1.XmlPullParserException;
-/* loaded from: classes3.dex */
 public class AnimatorInflaterCompat {
     private static final boolean DBG_ANIMATOR_INFLATER = false;
     private static final int MAX_NUM_POINTS = 100;
@@ -76,9 +75,7 @@ public class AnimatorInflaterCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static class PathDataEvaluator implements TypeEvaluator<PathParser.PathDataNode[]> {
+    private static class PathDataEvaluator implements TypeEvaluator<PathParser.PathDataNode[]> {
         private PathParser.PathDataNode[] mNodeArray;
 
         PathDataEvaluator() {
@@ -88,7 +85,7 @@ public class AnimatorInflaterCompat {
             this.mNodeArray = pathDataNodeArr;
         }
 
-        @Override // android.animation.TypeEvaluator
+        @Override
         public PathParser.PathDataNode[] evaluate(float f, PathParser.PathDataNode[] pathDataNodeArr, PathParser.PathDataNode[] pathDataNodeArr2) {
             if (!PathParser.canMorph(pathDataNodeArr, pathDataNodeArr2)) {
                 throw new IllegalArgumentException("Can't interpolate between two incompatible pathData");

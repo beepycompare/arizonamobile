@@ -6,7 +6,6 @@ import io.reactivex.SingleSource;
 import io.reactivex.disposables.Disposable;
 import io.reactivex.exceptions.Exceptions;
 import io.reactivex.functions.BiPredicate;
-/* loaded from: classes5.dex */
 public final class SingleContains<T> extends Single<Boolean> {
     final BiPredicate<Object, Object> comparer;
     final SingleSource<T> source;
@@ -18,12 +17,11 @@ public final class SingleContains<T> extends Single<Boolean> {
         this.comparer = biPredicate;
     }
 
-    @Override // io.reactivex.Single
+    @Override
     protected void subscribeActual(SingleObserver<? super Boolean> singleObserver) {
         this.source.subscribe(new ContainsSingleObserver(singleObserver));
     }
 
-    /* loaded from: classes5.dex */
     final class ContainsSingleObserver implements SingleObserver<T> {
         private final SingleObserver<? super Boolean> downstream;
 
@@ -31,12 +29,12 @@ public final class SingleContains<T> extends Single<Boolean> {
             this.downstream = singleObserver;
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onSubscribe(Disposable disposable) {
             this.downstream.onSubscribe(disposable);
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onSuccess(T t) {
             try {
                 this.downstream.onSuccess(Boolean.valueOf(SingleContains.this.comparer.test(t, SingleContains.this.value)));
@@ -46,7 +44,7 @@ public final class SingleContains<T> extends Single<Boolean> {
             }
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onError(Throwable th) {
             this.downstream.onError(th);
         }

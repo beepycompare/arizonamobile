@@ -19,22 +19,20 @@ import kotlin.jvm.internal.Intrinsics;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
 import ru.mrlargha.feature.cars.R;
 import ru.mrlargha.feature.cars.databinding.CarsActionItemBinding;
-/* compiled from: ActionsListAdapter.kt */
 @Metadata(d1 = {"\u00006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0007\u0018\u0000 \u00162\u000e\u0012\u0004\u0012\u00020\u0002\u0012\u0004\u0012\u00020\u00030\u0001:\u0003\u0015\u0016\u0017B\u000f\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u000e\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\tJ\u0018\u0010\r\u001a\u00020\u00032\u0006\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\u0011H\u0016J\u0018\u0010\u0012\u001a\u00020\u000b2\u0006\u0010\u0013\u001a\u00020\u00032\u0006\u0010\u0014\u001a\u00020\u0011H\u0016R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082.¢\u0006\u0002\n\u0000¨\u0006\u0018"}, d2 = {"Lru/mrlargha/cars/ActionsListAdapter;", "Landroidx/recyclerview/widget/ListAdapter;", "Lru/mrlargha/cars/ActionButtonInfo;", "Lru/mrlargha/cars/ActionsListAdapter$ViewHolder;", "activity", "Landroid/app/Activity;", "<init>", "(Landroid/app/Activity;)V", "actionClickListener", "Lru/mrlargha/cars/ActionsListAdapter$OnActionClickListener;", "setOnActionClickListener", "", "onActionClickListener", "onCreateViewHolder", "parent", "Landroid/view/ViewGroup;", "viewType", "", "onBindViewHolder", "holder", "position", "OnActionClickListener", "Companion", "ViewHolder", "cars"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class ActionsListAdapter extends ListAdapter<ActionButtonInfo, ViewHolder> {
     private OnActionClickListener actionClickListener;
     private final Activity activity;
     public static final Companion Companion = new Companion(null);
-    private static final ActionsListAdapter$Companion$COMPARATOR$1 COMPARATOR = new DiffUtil.ItemCallback<ActionButtonInfo>() { // from class: ru.mrlargha.cars.ActionsListAdapter$Companion$COMPARATOR$1
-        @Override // androidx.recyclerview.widget.DiffUtil.ItemCallback
+    private static final ActionsListAdapter$Companion$COMPARATOR$1 COMPARATOR = new DiffUtil.ItemCallback<ActionButtonInfo>() {
+        @Override
         public boolean areItemsTheSame(ActionButtonInfo oldItem, ActionButtonInfo newItem) {
             Intrinsics.checkNotNullParameter(oldItem, "oldItem");
             Intrinsics.checkNotNullParameter(newItem, "newItem");
             return oldItem.getId() == newItem.getId();
         }
 
-        @Override // androidx.recyclerview.widget.DiffUtil.ItemCallback
+        @Override
         public boolean areContentsTheSame(ActionButtonInfo oldItem, ActionButtonInfo newItem) {
             Intrinsics.checkNotNullParameter(oldItem, "oldItem");
             Intrinsics.checkNotNullParameter(newItem, "newItem");
@@ -42,14 +40,11 @@ public final class ActionsListAdapter extends ListAdapter<ActionButtonInfo, View
         }
     };
 
-    /* compiled from: ActionsListAdapter.kt */
     @Metadata(d1 = {"\u0000\u0016\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\b\n\u0000\bf\u0018\u00002\u00020\u0001J\u0010\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u0005H&¨\u0006\u0006À\u0006\u0003"}, d2 = {"Lru/mrlargha/cars/ActionsListAdapter$OnActionClickListener;", "", "onActionClickListener", "", TtmlNode.ATTR_ID, "", "cars"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public interface OnActionClickListener {
         void onActionClickListener(int i);
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public ActionsListAdapter(Activity activity) {
         super(COMPARATOR);
         Intrinsics.checkNotNullParameter(activity, "activity");
@@ -61,7 +56,7 @@ public final class ActionsListAdapter extends ListAdapter<ActionButtonInfo, View
         this.actionClickListener = onActionClickListener;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public ViewHolder onCreateViewHolder(ViewGroup parent, int i) {
         Intrinsics.checkNotNullParameter(parent, "parent");
         View inflate = LayoutInflater.from(parent.getContext()).inflate(R.layout.cars_action_item, parent, false);
@@ -69,7 +64,7 @@ public final class ActionsListAdapter extends ListAdapter<ActionButtonInfo, View
         return new ViewHolder(inflate);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public void onBindViewHolder(ViewHolder holder, int i) {
         Intrinsics.checkNotNullParameter(holder, "holder");
         CarsActionItemBinding binding = holder.getBinding();
@@ -134,8 +129,8 @@ public final class ActionsListAdapter extends ListAdapter<ActionButtonInfo, View
         EasyAnimation easyAnimation = EasyAnimation.INSTANCE;
         CustomCardView carsActionItem = binding.carsActionItem;
         Intrinsics.checkNotNullExpressionValue(carsActionItem, "carsActionItem");
-        EasyAnimation.animateClick$default(easyAnimation, carsActionItem, 0L, null, new Function0() { // from class: ru.mrlargha.cars.ActionsListAdapter$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function0
+        EasyAnimation.animateClick$default(easyAnimation, carsActionItem, 0L, null, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit onBindViewHolder$lambda$0$1;
                 onBindViewHolder$lambda$0$1 = ActionsListAdapter.onBindViewHolder$lambda$0$1(ActionsListAdapter.this, item);
@@ -144,7 +139,6 @@ public final class ActionsListAdapter extends ListAdapter<ActionButtonInfo, View
         }, 3, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit onBindViewHolder$lambda$0$1(ActionsListAdapter actionsListAdapter, ActionButtonInfo actionButtonInfo) {
         OnActionClickListener onActionClickListener = actionsListAdapter.actionClickListener;
         if (onActionClickListener == null) {
@@ -155,11 +149,9 @@ public final class ActionsListAdapter extends ListAdapter<ActionButtonInfo, View
         return Unit.INSTANCE;
     }
 
-    /* compiled from: ActionsListAdapter.kt */
     @Metadata(d1 = {"\u0000\u0013\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\b\u0003*\u0001\u0005\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u0010\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0004\n\u0002\u0010\u0006¨\u0006\u0007"}, d2 = {"Lru/mrlargha/cars/ActionsListAdapter$Companion;", "", "<init>", "()V", "COMPARATOR", "ru/mrlargha/cars/ActionsListAdapter$Companion$COMPARATOR$1", "Lru/mrlargha/cars/ActionsListAdapter$Companion$COMPARATOR$1;", "cars"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
@@ -167,13 +159,10 @@ public final class ActionsListAdapter extends ListAdapter<ActionButtonInfo, View
         }
     }
 
-    /* compiled from: ActionsListAdapter.kt */
     @Metadata(d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005R\u0011\u0010\u0006\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\t¨\u0006\n"}, d2 = {"Lru/mrlargha/cars/ActionsListAdapter$ViewHolder;", "Landroidx/recyclerview/widget/RecyclerView$ViewHolder;", "view", "Landroid/view/View;", "<init>", "(Landroid/view/View;)V", "binding", "Lru/mrlargha/feature/cars/databinding/CarsActionItemBinding;", "getBinding", "()Lru/mrlargha/feature/cars/databinding/CarsActionItemBinding;", "cars"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class ViewHolder extends RecyclerView.ViewHolder {
         private final CarsActionItemBinding binding;
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         public ViewHolder(View view) {
             super(view);
             Intrinsics.checkNotNullParameter(view, "view");

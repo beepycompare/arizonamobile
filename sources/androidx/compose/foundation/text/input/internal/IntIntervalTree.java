@@ -15,9 +15,7 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: IntIntervalTree.kt */
 @Metadata(d1 = {"\u0000\\\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0004\n\u0002\u0010\b\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b!\n\u0002\u0010\u000b\n\u0002\b\u0006\n\u0002\u0010!\n\u0000\n\u0002\u0018\u0002\n\u0002\b\f\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b-\b\u0001\u0018\u0000 }*\u0004\b\u0000\u0010\u00012\u00020\u0002:\u0001}B\u0019\u0012\u0010\b\u0002\u0010\u0003\u001a\n\u0012\u0004\u0012\u00028\u0000\u0018\u00010\u0000¢\u0006\u0004\b\u0004\u0010\u0005J\u0011\u0010'\u001a\u00020\n*\u00020\n¢\u0006\u0004\b(\u0010\fJ\u0011\u0010)\u001a\u00020\n*\u00020\n¢\u0006\u0004\b*\u0010\fJ!\u0010+\u001a\u00020,*\u00020\n2\u0006\u0010\u0018\u001a\u00020\u00072\u0006\u0010\u001b\u001a\u00020\u0007¢\u0006\u0004\b-\u0010.J3\u0010/\u001a\u00020\n2\u0006\u0010\u0018\u001a\u00020\u00072\u0006\u0010\u001b\u001a\u00020\u00072\b\u0010$\u001a\u0004\u0018\u00018\u00002\b\b\u0002\u0010\t\u001a\u00020\u0007H\u0002¢\u0006\u0004\b0\u00101Jc\u0010G\u001a\u00020H2\u0006\u0010\u0018\u001a\u00020\u00072\u0006\u0010\u001b\u001a\u00020\u00072K\u0010I\u001aG\u0012\u0013\u0012\u00118\u0000¢\u0006\f\bK\u0012\b\bL\u0012\u0004\b\b($\u0012\u0013\u0012\u00110\u0007¢\u0006\f\bK\u0012\b\bL\u0012\u0004\b\b(\u0018\u0012\u0013\u0012\u00110\u0007¢\u0006\f\bK\u0012\b\bL\u0012\u0004\b\b(\u001b\u0012\u0004\u0012\u00020H0JJS\u0010M\u001a\u00020H2K\u0010I\u001aG\u0012\u0013\u0012\u00118\u0000¢\u0006\f\bK\u0012\b\bL\u0012\u0004\b\b($\u0012\u0013\u0012\u00110\u0007¢\u0006\f\bK\u0012\b\bL\u0012\u0004\b\b(\u0018\u0012\u0013\u0012\u00110\u0007¢\u0006\f\bK\u0012\b\bL\u0012\u0004\b\b(\u001b\u0012\u0004\u0012\u00020H0JJ\u0006\u0010N\u001a\u00020HJ\b\u0010O\u001a\u00020HH\u0002J/\u0010P\u001a\u00020H2\u0006\u0010\u0018\u001a\u00020\u00072\b\b\u0002\u0010\u001b\u001a\u00020\u00072\u0012\u0010I\u001a\u000e\u0012\u0004\u0012\u00020\u0007\u0012\u0004\u0012\u00020H0QH\u0082\bJ/\u0010R\u001a\u00020H2\u0006\u0010\u0018\u001a\u00020\u00072\b\b\u0002\u0010\u001b\u001a\u00020\u00072\u0012\u0010I\u001a\u000e\u0012\u0004\u0012\u00020\u0007\u0012\u0004\u0012\u00020H0QH\u0082\bJ-\u0010S\u001a\u00020H2\u0006\u0010\u0018\u001a\u00020\u00072\u0006\u0010\u001b\u001a\u00020\u00072\u0012\u0010T\u001a\u000e\u0012\u0004\u0012\u00020\u0007\u0012\u0004\u0012\u00020\u00070QH\u0086\bJ#\u0010U\u001a\u00020,2\u0006\u0010$\u001a\u00028\u00002\u0006\u0010\u0018\u001a\u00020\u00072\u0006\u0010\u001b\u001a\u00020\u0007¢\u0006\u0002\u0010VJ#\u0010W\u001a\u00020,2\u0006\u0010$\u001a\u00028\u00002\u0006\u0010\u0018\u001a\u00020\u00072\u0006\u0010\u001b\u001a\u00020\u0007¢\u0006\u0002\u0010VJ'\u0010X\u001a\u00020\n2\u0006\u0010$\u001a\u00028\u00002\u0006\u0010\u0018\u001a\u00020\u00072\u0006\u0010\u001b\u001a\u00020\u0007H\u0002¢\u0006\u0004\bY\u0010ZJ!\u0010[\u001a\u00020H2\u0006\u0010\\\u001a\u00020\n2\b\b\u0002\u0010]\u001a\u00020,H\u0002¢\u0006\u0004\b^\u0010_J\u001f\u0010`\u001a\u00020H2\u0006\u0010\\\u001a\u00020\n2\u0006\u0010a\u001a\u00020\nH\u0002¢\u0006\u0004\bb\u0010\u000eJ\u001f\u0010c\u001a\u00020H2\u0006\u0010d\u001a\u00020\n2\u0006\u0010]\u001a\u00020,H\u0002¢\u0006\u0004\be\u0010_J\b\u0010f\u001a\u00020HH\u0002J\u001f\u0010g\u001a\u00020H2\u0006\u0010\\\u001a\u00020\n2\u0006\u0010h\u001a\u00020\nH\u0002¢\u0006\u0004\bi\u0010\u000eJ\u0017\u0010j\u001a\u00020H2\u0006\u0010\\\u001a\u00020\nH\u0002¢\u0006\u0004\bk\u0010=J\u0017\u0010l\u001a\u00020H2\u0006\u0010d\u001a\u00020\nH\u0002¢\u0006\u0004\bm\u0010=J\u0017\u0010n\u001a\u00020H2\u0006\u0010d\u001a\u00020\nH\u0002¢\u0006\u0004\bo\u0010=J\u0017\u0010p\u001a\u00020H2\u0006\u0010d\u001a\u00020\nH\u0002¢\u0006\u0004\bq\u0010=J\u0013\u0010r\u001a\u00020,2\b\u0010s\u001a\u0004\u0018\u00010\u0002H\u0096\u0002J\b\u0010t\u001a\u00020\u0007H\u0016J\f\u0010u\u001a\b\u0012\u0004\u0012\u00028\u00000\u0000J\u0006\u0010v\u001a\u00020,J\u001d\u0010w\u001a\u00020H*\u00060Bj\u0002`C2\u0006\u0010d\u001a\u00020\n¢\u0006\u0004\bx\u0010yJ\u0015\u0010z\u001a\u00020\n*\u00060Bj\u0002`C¢\u0006\u0004\b{\u0010|R0\u0010\t\u001a\u00060\u0007j\u0002`\b*\u00020\n2\n\u0010\u0006\u001a\u00060\u0007j\u0002`\b8F@FX\u0086\u000e¢\u0006\f\u001a\u0004\b\u000b\u0010\f\"\u0004\b\r\u0010\u000eR(\u0010\u000f\u001a\u00020\n*\u00020\n2\u0006\u0010\u0006\u001a\u00020\n8F@FX\u0086\u000e¢\u0006\f\u001a\u0004\b\u0010\u0010\f\"\u0004\b\u0011\u0010\u000eR(\u0010\u0012\u001a\u00020\n*\u00020\n2\u0006\u0010\u0006\u001a\u00020\n8F@FX\u0086\u000e¢\u0006\f\u001a\u0004\b\u0013\u0010\f\"\u0004\b\u0014\u0010\u000eR(\u0010\u0015\u001a\u00020\n*\u00020\n2\u0006\u0010\u0006\u001a\u00020\n8F@FX\u0086\u000e¢\u0006\f\u001a\u0004\b\u0016\u0010\f\"\u0004\b\u0017\u0010\u000eR(\u0010\u0018\u001a\u00020\u0007*\u00020\n2\u0006\u0010\u0006\u001a\u00020\u00078F@FX\u0086\u000e¢\u0006\f\u001a\u0004\b\u0019\u0010\f\"\u0004\b\u001a\u0010\u000eR(\u0010\u001b\u001a\u00020\u0007*\u00020\n2\u0006\u0010\u0006\u001a\u00020\u00078F@FX\u0086\u000e¢\u0006\f\u001a\u0004\b\u001c\u0010\f\"\u0004\b\u001d\u0010\u000eR(\u0010\u001e\u001a\u00020\u0007*\u00020\n2\u0006\u0010\u0006\u001a\u00020\u00078F@FX\u0086\u000e¢\u0006\f\u001a\u0004\b\u001f\u0010\f\"\u0004\b \u0010\u000eR(\u0010!\u001a\u00020\u0007*\u00020\n2\u0006\u0010\u0006\u001a\u00020\u00078F@FX\u0086\u000e¢\u0006\f\u001a\u0004\b\"\u0010\f\"\u0004\b#\u0010\u000eR\u001a\u0010$\u001a\u0004\u0018\u00018\u0000*\u00020\n8BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b%\u0010&R\u0016\u00102\u001a\n\u0012\u0006\u0012\u0004\u0018\u00018\u000003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u00104\u001a\u000205X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u00106\u001a\u00020\u00078BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b7\u00108R\u000e\u00109\u001a\u00020\u0007X\u0082\u000e¢\u0006\u0002\n\u0000R\u001c\u0010:\u001a\u00020\nX\u0086\u000e¢\u0006\u0010\n\u0002\u0010>\u001a\u0004\b;\u00108\"\u0004\b<\u0010=R\u0013\u0010?\u001a\u00020\n¢\u0006\n\n\u0002\u0010>\u001a\u0004\b@\u00108R\u0016\u0010A\u001a\n\u0018\u00010Bj\u0004\u0018\u0001`CX\u0082\u000e¢\u0006\u0002\n\u0000R\u0018\u0010D\u001a\u00060Bj\u0002`C8BX\u0082\u0004¢\u0006\u0006\u001a\u0004\bE\u0010F¨\u0006~"}, d2 = {"Landroidx/compose/foundation/text/input/internal/IntIntervalTree;", ExifInterface.GPS_DIRECTION_TRUE, "", "source", "<init>", "(Landroidx/compose/foundation/text/input/internal/IntIntervalTree;)V", "value", "", "Landroidx/compose/foundation/text/input/internal/TreeColor;", "color", "Landroidx/compose/foundation/text/input/internal/Node;", "getColor-330cO7A", "(I)I", "setColor-9hnwElY", "(II)V", "parent", "getParent-bLpG9ms", "setParent-cfX_BQo", TtmlNode.LEFT, "getLeft-bLpG9ms", "setLeft-cfX_BQo", TtmlNode.RIGHT, "getRight-bLpG9ms", "setRight-cfX_BQo", TtmlNode.START, "getStart-330cO7A", "setStart-9hnwElY", TtmlNode.END, "getEnd-330cO7A", "setEnd-9hnwElY", "min", "getMin-330cO7A", "setMin-9hnwElY", "max", "getMax-330cO7A", "setMax-9hnwElY", "item", "getItem-330cO7A", "(I)Ljava/lang/Object;", "lowestNode", "lowestNode-bLpG9ms", "next", "next-bLpG9ms", "overlaps", "", "overlaps-XzpGiIY", "(III)Z", "Node", "Node-l-p996k", "(IILjava/lang/Object;I)I", "items", "", "nodeInfo", "Landroidx/collection/MutableLongList;", "totalNodeCount", "getTotalNodeCount", "()I", "deletedNodeCount", "root", "getRoot-27flxzM", "setRoot-330cO7A", "(I)V", "I", "terminator", "getTerminator-27flxzM", "_tempArray", "Landroidx/collection/MutableIntList;", "Landroidx/compose/foundation/text/input/internal/NodeList;", "tempArray", "getTempArray", "()Landroidx/collection/MutableIntList;", "forEachIntervalInRange", "", "block", "Lkotlin/Function3;", "Lkotlin/ParameterName;", "name", "forAllIntervals", "clear", "cleanDeletedNodes", "forEachNodeInRange", "Lkotlin/Function1;", "forEachNodeMinMaxInRange", "mapIntervals", "mapper", "addInterval", "(Ljava/lang/Object;II)Z", "removeInterval", "findNode", "findNode-cKdZwxc", "(Ljava/lang/Object;II)I", "removeNode", TypedValues.AttributesType.S_TARGET, "cleanUp", "removeNode-9hnwElY", "(IZ)V", "transplant", "replacement", "transplant-cfX_BQo", "deleteNode", "node", "deleteNode-9hnwElY", "cleanDeletedNodesIfNeeded", "rebalanceAfterDeletion", "targetParent", "rebalanceAfterDeletion-cfX_BQo", "rebalanceAfterInsertion", "rebalanceAfterInsertion-330cO7A", "rotateLeft", "rotateLeft-330cO7A", "rotateRight", "rotateRight-330cO7A", "updateNodeMinMax", "updateNodeMinMax-330cO7A", "equals", "other", "hashCode", "copy", "isEmpty", "add", "add-ZlWbn38", "(Landroidx/collection/MutableIntList;I)V", "pop", "pop-2SV_EgM", "(Landroidx/collection/MutableIntList;)I", "Companion", "foundation"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class IntIntervalTree<T> {
     private static final int COLOR_PARENT = 0;
     private static final int LEFT_RIGHT = 1;
@@ -38,11 +36,9 @@ public final class IntIntervalTree<T> {
         this(null, 1, null);
     }
 
-    /* compiled from: IntIntervalTree.kt */
     @Metadata(d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0006\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u000b"}, d2 = {"Landroidx/compose/foundation/text/input/internal/IntIntervalTree$Companion;", "", "<init>", "()V", "NODE_CLEANUP_SIZE_THRESHOLD", "", "COLOR_PARENT", "LEFT_RIGHT", "START_END", "MIN_MAX", "STRIDE", "foundation"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
@@ -69,110 +65,92 @@ public final class IntIntervalTree<T> {
         this.deletedNodeCount = 0;
     }
 
-    public /* synthetic */ IntIntervalTree(IntIntervalTree intIntervalTree, int i, DefaultConstructorMarker defaultConstructorMarker) {
+    public IntIntervalTree(IntIntervalTree intIntervalTree, int i, DefaultConstructorMarker defaultConstructorMarker) {
         this((i & 1) != 0 ? null : intIntervalTree);
     }
 
-    /* renamed from: getColor-330cO7A  reason: not valid java name */
     public final int m1806getColor330cO7A(int i) {
         return (int) (this.nodeInfo.get(i) >> 32);
     }
 
-    /* renamed from: setColor-9hnwElY  reason: not valid java name */
     public final void m1820setColor9hnwElY(int i, int i2) {
         MutableLongList mutableLongList = this.nodeInfo;
         mutableLongList.set(i, (((int) (mutableLongList.get(i) & 4294967295L)) & 4294967295L) | (i2 << 32));
     }
 
-    /* renamed from: getParent-bLpG9ms  reason: not valid java name */
     public final int m1811getParentbLpG9ms(int i) {
         return Node.m1832constructorimpl((int) (this.nodeInfo.get(i) & 4294967295L));
     }
 
-    /* renamed from: setParent-cfX_BQo  reason: not valid java name */
     public final void m1825setParentcfX_BQo(int i, int i2) {
         MutableLongList mutableLongList = this.nodeInfo;
         mutableLongList.set(i, (((int) (mutableLongList.get(i) >> 32)) << 32) | (i2 & 4294967295L));
     }
 
-    /* renamed from: getLeft-bLpG9ms  reason: not valid java name */
     public final int m1808getLeftbLpG9ms(int i) {
         return Node.m1832constructorimpl((int) (this.nodeInfo.get(i + 1) >> 32));
     }
 
-    /* renamed from: setLeft-cfX_BQo  reason: not valid java name */
     public final void m1822setLeftcfX_BQo(int i, int i2) {
         MutableLongList mutableLongList = this.nodeInfo;
         int i3 = i + 1;
         mutableLongList.set(i3, (((int) (mutableLongList.get(i3) & 4294967295L)) & 4294967295L) | (i2 << 32));
     }
 
-    /* renamed from: getRight-bLpG9ms  reason: not valid java name */
     public final int m1812getRightbLpG9ms(int i) {
         return Node.m1832constructorimpl((int) (this.nodeInfo.get(i + 1) & 4294967295L));
     }
 
-    /* renamed from: setRight-cfX_BQo  reason: not valid java name */
     public final void m1826setRightcfX_BQo(int i, int i2) {
         MutableLongList mutableLongList = this.nodeInfo;
         int i3 = i + 1;
         mutableLongList.set(i3, (((int) (mutableLongList.get(i3) >> 32)) << 32) | (i2 & 4294967295L));
     }
 
-    /* renamed from: getStart-330cO7A  reason: not valid java name */
     public final int m1814getStart330cO7A(int i) {
         return (int) (this.nodeInfo.get(i + 2) >> 32);
     }
 
-    /* renamed from: setStart-9hnwElY  reason: not valid java name */
     public final void m1828setStart9hnwElY(int i, int i2) {
         MutableLongList mutableLongList = this.nodeInfo;
         int i3 = i + 2;
         mutableLongList.set(i3, (((int) (mutableLongList.get(i3) & 4294967295L)) & 4294967295L) | (i2 << 32));
     }
 
-    /* renamed from: getEnd-330cO7A  reason: not valid java name */
     public final int m1807getEnd330cO7A(int i) {
         return (int) (this.nodeInfo.get(i + 2) & 4294967295L);
     }
 
-    /* renamed from: setEnd-9hnwElY  reason: not valid java name */
     public final void m1821setEnd9hnwElY(int i, int i2) {
         MutableLongList mutableLongList = this.nodeInfo;
         int i3 = i + 2;
         mutableLongList.set(i3, (((int) (mutableLongList.get(i3) >> 32)) << 32) | (i2 & 4294967295L));
     }
 
-    /* renamed from: getMin-330cO7A  reason: not valid java name */
     public final int m1810getMin330cO7A(int i) {
         return (int) (this.nodeInfo.get(i + 3) >> 32);
     }
 
-    /* renamed from: setMin-9hnwElY  reason: not valid java name */
     public final void m1824setMin9hnwElY(int i, int i2) {
         MutableLongList mutableLongList = this.nodeInfo;
         int i3 = i + 3;
         mutableLongList.set(i3, (((int) (mutableLongList.get(i3) & 4294967295L)) & 4294967295L) | (i2 << 32));
     }
 
-    /* renamed from: getMax-330cO7A  reason: not valid java name */
     public final int m1809getMax330cO7A(int i) {
         return (int) (this.nodeInfo.get(i + 3) & 4294967295L);
     }
 
-    /* renamed from: setMax-9hnwElY  reason: not valid java name */
     public final void m1823setMax9hnwElY(int i, int i2) {
         MutableLongList mutableLongList = this.nodeInfo;
         int i3 = i + 3;
         mutableLongList.set(i3, (((int) (mutableLongList.get(i3) >> 32)) << 32) | (i2 & 4294967295L));
     }
 
-    /* renamed from: getItem-330cO7A  reason: not valid java name */
     private final T m1796getItem330cO7A(int i) {
         return this.items.get(i / 4);
     }
 
-    /* renamed from: lowestNode-bLpG9ms  reason: not valid java name */
     public final int m1816lowestNodebLpG9ms(int i) {
         while (!Node.m1834equalsimpl0(m1808getLeftbLpG9ms(i), this.terminator)) {
             i = m1808getLeftbLpG9ms(i);
@@ -180,7 +158,6 @@ public final class IntIntervalTree<T> {
         return i;
     }
 
-    /* renamed from: next-bLpG9ms  reason: not valid java name */
     public final int m1817nextbLpG9ms(int i) {
         if (!Node.m1834equalsimpl0(m1812getRightbLpG9ms(i), this.terminator)) {
             return m1816lowestNodebLpG9ms(m1812getRightbLpG9ms(i));
@@ -198,20 +175,17 @@ public final class IntIntervalTree<T> {
         return i;
     }
 
-    /* renamed from: overlaps-XzpGiIY  reason: not valid java name */
     public final boolean m1818overlapsXzpGiIY(int i, int i2, int i3) {
         return IntIntervalTreeKt.intersect(i2, i3, m1814getStart330cO7A(i), m1807getEnd330cO7A(i));
     }
 
-    /* renamed from: Node-l-p996k$default  reason: not valid java name */
-    static /* synthetic */ int m1792Nodelp996k$default(IntIntervalTree intIntervalTree, int i, int i2, Object obj, int i3, int i4, Object obj2) {
+    static int m1792Nodelp996k$default(IntIntervalTree intIntervalTree, int i, int i2, Object obj, int i3, int i4, Object obj2) {
         if ((i4 & 8) != 0) {
             i3 = 0;
         }
         return intIntervalTree.m1791Nodelp996k(i, i2, obj, i3);
     }
 
-    /* renamed from: Node-l-p996k  reason: not valid java name */
     private final int m1791Nodelp996k(int i, int i2, T t, int i3) {
         int i4 = this.nodeInfo._size;
         this.nodeInfo.add(i3 << 32);
@@ -227,22 +201,18 @@ public final class IntIntervalTree<T> {
         return this.nodeInfo._size / 4;
     }
 
-    /* renamed from: getRoot-27flxzM  reason: not valid java name */
     public final int m1813getRoot27flxzM() {
         return this.root;
     }
 
-    /* renamed from: setRoot-330cO7A  reason: not valid java name */
     public final void m1827setRoot330cO7A(int i) {
         this.root = i;
     }
 
-    /* renamed from: getTerminator-27flxzM  reason: not valid java name */
     public final int m1815getTerminator27flxzM() {
         return this.terminator;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final MutableIntList getTempArray() {
         MutableIntList mutableIntList = this._tempArray;
         if (mutableIntList == null) {
@@ -436,7 +406,7 @@ public final class IntIntervalTree<T> {
         }
     }
 
-    static /* synthetic */ void forEachNodeMinMaxInRange$default(IntIntervalTree intIntervalTree, int i, int i2, Function1 function1, int i3, Object obj) {
+    static void forEachNodeMinMaxInRange$default(IntIntervalTree intIntervalTree, int i, int i2, Function1 function1, int i3, Object obj) {
         if ((i3 & 2) != 0) {
             i2 = i;
         }
@@ -561,7 +531,6 @@ public final class IntIntervalTree<T> {
         return true;
     }
 
-    /* renamed from: findNode-cKdZwxc  reason: not valid java name */
     private final int m1795findNodecKdZwxc(T t, int i, int i2) {
         if (Node.m1834equalsimpl0(this.root, this.terminator) || m1809getMax330cO7A(this.root) < i2 || m1810getMin330cO7A(this.root) > i) {
             return this.terminator;
@@ -590,16 +559,13 @@ public final class IntIntervalTree<T> {
         return this.terminator;
     }
 
-    /* renamed from: removeNode-9hnwElY$default  reason: not valid java name */
-    static /* synthetic */ void m1800removeNode9hnwElY$default(IntIntervalTree intIntervalTree, int i, boolean z, int i2, Object obj) {
+    static void m1800removeNode9hnwElY$default(IntIntervalTree intIntervalTree, int i, boolean z, int i2, Object obj) {
         if ((i2 & 2) != 0) {
             z = true;
         }
         intIntervalTree.m1799removeNode9hnwElY(i, z);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: removeNode-9hnwElY  reason: not valid java name */
     public final void m1799removeNode9hnwElY(int i, boolean z) {
         int m1811getParentbLpG9ms;
         int i2;
@@ -642,7 +608,6 @@ public final class IntIntervalTree<T> {
         m1794deleteNode9hnwElY(i, z);
     }
 
-    /* renamed from: transplant-cfX_BQo  reason: not valid java name */
     private final void m1803transplantcfX_BQo(int i, int i2) {
         if (Node.m1834equalsimpl0(i, i2)) {
             return;
@@ -660,7 +625,6 @@ public final class IntIntervalTree<T> {
         m1825setParentcfX_BQo(i2, m1811getParentbLpG9ms(i));
     }
 
-    /* renamed from: deleteNode-9hnwElY  reason: not valid java name */
     private final void m1794deleteNode9hnwElY(int i, boolean z) {
         m1820setColor9hnwElY(i, 2);
         this.deletedNodeCount++;
@@ -669,7 +633,6 @@ public final class IntIntervalTree<T> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void cleanDeletedNodesIfNeeded() {
         if (getTotalNodeCount() <= 64 || this.deletedNodeCount < getTotalNodeCount() / 2) {
             return;
@@ -677,7 +640,6 @@ public final class IntIntervalTree<T> {
         cleanDeletedNodes();
     }
 
-    /* renamed from: rebalanceAfterDeletion-cfX_BQo  reason: not valid java name */
     private final void m1797rebalanceAfterDeletioncfX_BQo(int i, int i2) {
         int m1811getParentbLpG9ms;
         while (!Node.m1834equalsimpl0(i, this.root) && m1806getColor330cO7A(i) == 1) {
@@ -740,7 +702,6 @@ public final class IntIntervalTree<T> {
         m1820setColor9hnwElY(i, 1);
     }
 
-    /* renamed from: rebalanceAfterInsertion-330cO7A  reason: not valid java name */
     private final void m1798rebalanceAfterInsertion330cO7A(int i) {
         while (!Node.m1834equalsimpl0(i, this.root) && m1806getColor330cO7A(m1811getParentbLpG9ms(i)) == 0) {
             int m1811getParentbLpG9ms = m1811getParentbLpG9ms(m1811getParentbLpG9ms(i));
@@ -781,7 +742,6 @@ public final class IntIntervalTree<T> {
         m1820setColor9hnwElY(this.root, 1);
     }
 
-    /* renamed from: rotateLeft-330cO7A  reason: not valid java name */
     private final void m1801rotateLeft330cO7A(int i) {
         int m1812getRightbLpG9ms = m1812getRightbLpG9ms(i);
         m1826setRightcfX_BQo(i, m1808getLeftbLpG9ms(m1812getRightbLpG9ms));
@@ -801,7 +761,6 @@ public final class IntIntervalTree<T> {
         m1804updateNodeMinMax330cO7A(i);
     }
 
-    /* renamed from: rotateRight-330cO7A  reason: not valid java name */
     private final void m1802rotateRight330cO7A(int i) {
         int m1808getLeftbLpG9ms = m1808getLeftbLpG9ms(i);
         m1822setLeftcfX_BQo(i, m1812getRightbLpG9ms(m1808getLeftbLpG9ms));
@@ -821,7 +780,6 @@ public final class IntIntervalTree<T> {
         m1804updateNodeMinMax330cO7A(i);
     }
 
-    /* renamed from: updateNodeMinMax-330cO7A  reason: not valid java name */
     private final void m1804updateNodeMinMax330cO7A(int i) {
         while (!Node.m1834equalsimpl0(i, this.terminator)) {
             m1824setMin9hnwElY(i, Math.min(m1814getStart330cO7A(i), Math.min(m1810getMin330cO7A(m1808getLeftbLpG9ms(i)), m1810getMin330cO7A(m1812getRightbLpG9ms(i)))));
@@ -881,12 +839,10 @@ public final class IntIntervalTree<T> {
         return Node.m1834equalsimpl0(this.root, this.terminator);
     }
 
-    /* renamed from: add-ZlWbn38  reason: not valid java name */
     public final void m1805addZlWbn38(MutableIntList mutableIntList, int i) {
         mutableIntList.add(i);
     }
 
-    /* renamed from: pop-2SV_EgM  reason: not valid java name */
     public final int m1819pop2SV_EgM(MutableIntList mutableIntList) {
         return Node.m1832constructorimpl(mutableIntList.removeAt(mutableIntList._size - 1));
     }
@@ -926,7 +882,7 @@ public final class IntIntervalTree<T> {
         }
     }
 
-    static /* synthetic */ void forEachNodeInRange$default(IntIntervalTree intIntervalTree, int i, int i2, Function1 function1, int i3, Object obj) {
+    static void forEachNodeInRange$default(IntIntervalTree intIntervalTree, int i, int i2, Function1 function1, int i3, Object obj) {
         if ((i3 & 2) != 0) {
             i2 = i;
         }

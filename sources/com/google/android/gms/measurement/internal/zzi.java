@@ -1,20 +1,17 @@
 package com.google.android.gms.measurement.internal;
 
 import java.util.Objects;
-/* compiled from: com.google.android.gms:play-services-measurement-sdk@@23.2.0 */
-/* loaded from: classes4.dex */
 final class zzi implements Runnable {
-    final /* synthetic */ com.google.android.gms.internal.measurement.zzcs zza;
-    final /* synthetic */ AppMeasurementDynamiteService zzb;
+    final com.google.android.gms.internal.measurement.zzcs zza;
+    final AppMeasurementDynamiteService zzb;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzi(AppMeasurementDynamiteService appMeasurementDynamiteService, com.google.android.gms.internal.measurement.zzcs zzcsVar) {
+    zzi(AppMeasurementDynamiteService appMeasurementDynamiteService, com.google.android.gms.internal.measurement.zzcs zzcsVar) {
         this.zza = zzcsVar;
         Objects.requireNonNull(appMeasurementDynamiteService);
         this.zzb = appMeasurementDynamiteService;
     }
 
-    @Override // java.lang.Runnable
+    @Override
     public final void run() {
         this.zzb.zza.zzt().zzD(this.zza);
     }

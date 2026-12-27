@@ -11,7 +11,6 @@ import com.google.firebase.messaging.Constants;
 import java.util.ArrayDeque;
 import java.util.Queue;
 import java.util.concurrent.ExecutorService;
-/* loaded from: classes4.dex */
 public class FirebaseMessagingService extends EnhancedIntentService {
     public static final String ACTION_DIRECT_BOOT_REMOTE_INTENT = "com.google.firebase.messaging.RECEIVE_DIRECT_BOOT";
     static final String ACTION_NEW_TOKEN = "com.google.firebase.messaging.NEW_TOKEN";
@@ -38,12 +37,12 @@ public class FirebaseMessagingService extends EnhancedIntentService {
     public void onSendError(String str, Exception exc) {
     }
 
-    @Override // com.google.firebase.messaging.EnhancedIntentService
+    @Override
     protected Intent getStartCommandIntent(Intent intent) {
         return ServiceStarter.getInstance().getMessagingEvent();
     }
 
-    @Override // com.google.firebase.messaging.EnhancedIntentService
+    @Override
     public void handleIntent(Intent intent) {
         String action = intent.getAction();
         if (ACTION_REMOTE_INTENT.equals(action) || ACTION_DIRECT_BOOT_REMOTE_INTENT.equals(action)) {

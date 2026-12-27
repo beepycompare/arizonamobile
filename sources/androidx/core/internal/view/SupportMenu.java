@@ -1,7 +1,6 @@
 package androidx.core.internal.view;
 
 import android.view.Menu;
-/* loaded from: classes2.dex */
 public interface SupportMenu extends Menu {
     public static final int CATEGORY_MASK = -65536;
     public static final int CATEGORY_SHIFT = 16;
@@ -10,6 +9,6 @@ public interface SupportMenu extends Menu {
     public static final int USER_MASK = 65535;
     public static final int USER_SHIFT = 0;
 
-    @Override // android.view.Menu
+    @Override
     void setGroupDividerEnabled(boolean z);
 }

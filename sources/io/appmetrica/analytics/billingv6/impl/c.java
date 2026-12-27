@@ -7,16 +7,13 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import kotlin.collections.CollectionsKt;
-/* loaded from: classes5.dex */
 public final class c implements BillingInfoManager {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final BillingInfoStorage f296a;
+    public final BillingInfoStorage f295a;
     public boolean b;
     public final LinkedHashMap c;
 
     public c(BillingInfoStorage billingInfoStorage) {
-        this.f296a = billingInfoStorage;
+        this.f295a = billingInfoStorage;
         this.b = billingInfoStorage.isFirstInappCheckOccurred();
         List<BillingInfo> billingInfo = billingInfoStorage.getBillingInfo();
         LinkedHashMap linkedHashMap = new LinkedHashMap();
@@ -26,30 +23,30 @@ public final class c implements BillingInfoManager {
         this.c = linkedHashMap;
     }
 
-    @Override // io.appmetrica.analytics.billinginterface.internal.storage.BillingInfoManager
+    @Override
     public final BillingInfo get(String str) {
         return (BillingInfo) this.c.get(str);
     }
 
-    @Override // io.appmetrica.analytics.billinginterface.internal.storage.BillingInfoManager
+    @Override
     public final boolean isFirstInappCheckOccurred() {
         return this.b;
     }
 
-    @Override // io.appmetrica.analytics.billinginterface.internal.storage.BillingInfoManager
+    @Override
     public final void markFirstInappCheckOccurred() {
         if (this.b) {
             return;
         }
         this.b = true;
-        this.f296a.saveInfo(CollectionsKt.toList(this.c.values()), this.b);
+        this.f295a.saveInfo(CollectionsKt.toList(this.c.values()), this.b);
     }
 
-    @Override // io.appmetrica.analytics.billinginterface.internal.storage.BillingInfoManager
+    @Override
     public final void update(Map<String, ? extends BillingInfo> map) {
         for (BillingInfo billingInfo : map.values()) {
             this.c.put(billingInfo.productId, billingInfo);
         }
-        this.f296a.saveInfo(CollectionsKt.toList(this.c.values()), this.b);
+        this.f295a.saveInfo(CollectionsKt.toList(this.c.values()), this.b);
     }
 }

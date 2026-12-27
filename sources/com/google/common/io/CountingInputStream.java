@@ -5,7 +5,6 @@ import java.io.FilterInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class CountingInputStream extends FilterInputStream {
     private long count;
     private long mark;
@@ -19,7 +18,7 @@ public final class CountingInputStream extends FilterInputStream {
         return this.count;
     }
 
-    @Override // java.io.FilterInputStream, java.io.InputStream
+    @Override
     public int read() throws IOException {
         int read = this.in.read();
         if (read != -1) {
@@ -28,7 +27,7 @@ public final class CountingInputStream extends FilterInputStream {
         return read;
     }
 
-    @Override // java.io.FilterInputStream, java.io.InputStream
+    @Override
     public int read(byte[] b, int off, int len) throws IOException {
         int read = this.in.read(b, off, len);
         if (read != -1) {
@@ -37,20 +36,20 @@ public final class CountingInputStream extends FilterInputStream {
         return read;
     }
 
-    @Override // java.io.FilterInputStream, java.io.InputStream
+    @Override
     public long skip(long n) throws IOException {
         long skip = this.in.skip(n);
         this.count += skip;
         return skip;
     }
 
-    @Override // java.io.FilterInputStream, java.io.InputStream
+    @Override
     public synchronized void mark(int readlimit) {
         this.in.mark(readlimit);
         this.mark = this.count;
     }
 
-    @Override // java.io.FilterInputStream, java.io.InputStream
+    @Override
     public synchronized void reset() throws IOException {
         if (!this.in.markSupported()) {
             throw new IOException("Mark not supported");

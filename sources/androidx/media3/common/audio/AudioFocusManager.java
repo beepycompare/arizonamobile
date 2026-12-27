@@ -16,7 +16,6 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 import java.util.Objects;
-/* loaded from: classes2.dex */
 public final class AudioFocusManager {
     private static final int AUDIO_FOCUS_STATE_HAVE_FOCUS = 2;
     private static final int AUDIO_FOCUS_STATE_LOSS_TRANSIENT = 3;
@@ -42,11 +41,9 @@ public final class AudioFocusManager {
     @Target({ElementType.TYPE_USE})
     @Documented
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes2.dex */
     public @interface PlayerCommand {
     }
 
-    /* loaded from: classes2.dex */
     public interface PlayerControl {
         void executePlayerCommand(int i);
 
@@ -54,8 +51,8 @@ public final class AudioFocusManager {
     }
 
     public AudioFocusManager(final Context context, Looper looper, PlayerControl playerControl) {
-        this.audioManager = Suppliers.memoize(new Supplier() { // from class: androidx.media3.common.audio.AudioFocusManager$$ExternalSyntheticLambda1
-            @Override // com.google.common.base.Supplier
+        this.audioManager = Suppliers.memoize(new Supplier() {
+            @Override
             public final Object get() {
                 AudioManager audioManager;
                 audioManager = AudioManagerCompat.getAudioManager(context);
@@ -155,7 +152,6 @@ public final class AudioFocusManager {
         return audioAttributes != null && audioAttributes.contentType == 1;
     }
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
     private static int convertAudioAttributesToFocusGain(AudioAttributes audioAttributes) {
         if (audioAttributes == null) {
             return 0;

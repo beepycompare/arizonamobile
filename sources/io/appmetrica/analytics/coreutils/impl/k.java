@@ -5,27 +5,23 @@ import android.content.Context;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.Lambda;
-/* loaded from: classes5.dex */
 public final class k extends Lambda implements Function0 {
+    public final Context f349a;
+    public final ComponentName b;
+    public final int c;
+    public final int d;
 
-    /* renamed from: a  reason: collision with root package name */
-    public final /* synthetic */ Context f350a;
-    public final /* synthetic */ ComponentName b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ int d;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public k(Context context, ComponentName componentName, int i, int i2) {
         super(0);
-        this.f350a = context;
+        this.f349a = context;
         this.b = componentName;
         this.c = i;
         this.d = i2;
     }
 
-    @Override // kotlin.jvm.functions.Function0
+    @Override
     public final Object invoke() {
-        this.f350a.getPackageManager().setComponentEnabledSetting(this.b, this.c, this.d);
+        this.f349a.getPackageManager().setComponentEnabledSetting(this.b, this.c, this.d);
         return Unit.INSTANCE;
     }
 }

@@ -10,13 +10,13 @@ import androidx.cardview.widget.CardView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.arizonagames.feature.arizona.family.R;
-/* loaded from: classes3.dex */
+import ru.mrlargha.commonui.utils.ui.CustomCardView;
 public final class FamilyMapFrameBinding implements ViewBinding {
     public final TextView balance;
     public final TextView businessTitle;
     public final CardView buttonClose;
     public final CardView buttonEvent;
-    public final CardView card1;
+    public final CustomCardView card1;
     public final TextView coins;
     public final LinearLayout containerBalance;
     public final LinearLayout containerBusiness;
@@ -28,13 +28,13 @@ public final class FamilyMapFrameBinding implements ViewBinding {
     private final LinearLayout rootView;
     public final TextView title;
 
-    private FamilyMapFrameBinding(LinearLayout linearLayout, TextView textView, TextView textView2, CardView cardView, CardView cardView2, CardView cardView3, TextView textView3, LinearLayout linearLayout2, LinearLayout linearLayout3, LinearLayout linearLayout4, LinearLayout linearLayout5, TextView textView4, ImageView imageView, ImageView imageView2, TextView textView5) {
+    private FamilyMapFrameBinding(LinearLayout linearLayout, TextView textView, TextView textView2, CardView cardView, CardView cardView2, CustomCardView customCardView, TextView textView3, LinearLayout linearLayout2, LinearLayout linearLayout3, LinearLayout linearLayout4, LinearLayout linearLayout5, TextView textView4, ImageView imageView, ImageView imageView2, TextView textView5) {
         this.rootView = linearLayout;
         this.balance = textView;
         this.businessTitle = textView2;
         this.buttonClose = cardView;
         this.buttonEvent = cardView2;
-        this.card1 = cardView3;
+        this.card1 = customCardView;
         this.coins = textView3;
         this.containerBalance = linearLayout2;
         this.containerBusiness = linearLayout3;
@@ -46,7 +46,7 @@ public final class FamilyMapFrameBinding implements ViewBinding {
         this.title = textView5;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }
@@ -77,8 +77,8 @@ public final class FamilyMapFrameBinding implements ViewBinding {
                     CardView cardView2 = (CardView) ViewBindings.findChildViewById(view, i);
                     if (cardView2 != null) {
                         i = R.id.card1;
-                        CardView cardView3 = (CardView) ViewBindings.findChildViewById(view, i);
-                        if (cardView3 != null) {
+                        CustomCardView customCardView = (CustomCardView) ViewBindings.findChildViewById(view, i);
+                        if (customCardView != null) {
                             i = R.id.coins;
                             TextView textView3 = (TextView) ViewBindings.findChildViewById(view, i);
                             if (textView3 != null) {
@@ -106,7 +106,7 @@ public final class FamilyMapFrameBinding implements ViewBinding {
                                                             i = R.id.title;
                                                             TextView textView5 = (TextView) ViewBindings.findChildViewById(view, i);
                                                             if (textView5 != null) {
-                                                                return new FamilyMapFrameBinding((LinearLayout) view, textView, textView2, cardView, cardView2, cardView3, textView3, linearLayout, linearLayout2, linearLayout3, linearLayout4, textView4, imageView, imageView2, textView5);
+                                                                return new FamilyMapFrameBinding((LinearLayout) view, textView, textView2, cardView, cardView2, customCardView, textView3, linearLayout, linearLayout2, linearLayout3, linearLayout4, textView4, imageView, imageView2, textView5);
                                                             }
                                                         }
                                                     }

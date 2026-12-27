@@ -7,7 +7,6 @@ import java.util.concurrent.atomic.AtomicInteger;
 import org.reactivestreams.Publisher;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableRepeat<T> extends AbstractFlowableWithUpstream<T, T> {
     final long count;
 
@@ -16,7 +15,7 @@ public final class FlowableRepeat<T> extends AbstractFlowableWithUpstream<T, T> 
         this.count = j;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     public void subscribeActual(Subscriber<? super T> subscriber) {
         SubscriptionArbiter subscriptionArbiter = new SubscriptionArbiter(false);
         subscriber.onSubscribe(subscriptionArbiter);
@@ -24,7 +23,6 @@ public final class FlowableRepeat<T> extends AbstractFlowableWithUpstream<T, T> 
         new RepeatSubscriber(subscriber, j != Long.MAX_VALUE ? j - 1 : Long.MAX_VALUE, subscriptionArbiter, this.source).subscribeNext();
     }
 
-    /* loaded from: classes5.dex */
     static final class RepeatSubscriber<T> extends AtomicInteger implements FlowableSubscriber<T> {
         private static final long serialVersionUID = -7098360935104053232L;
         final Subscriber<? super T> downstream;
@@ -40,23 +38,23 @@ public final class FlowableRepeat<T> extends AbstractFlowableWithUpstream<T, T> 
             this.remaining = j;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             this.sa.setSubscription(subscription);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             this.produced++;
             this.downstream.onNext(t);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             this.downstream.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             long j = this.remaining;
             if (j != Long.MAX_VALUE) {

@@ -11,8 +11,6 @@ import android.widget.Button;
 import androidx.core.graphics.drawable.DrawableCompat;
 import com.google.android.gms.base.R;
 import com.google.android.gms.common.util.DeviceProperties;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class zaad extends Button {
     public zaad(Context context, AttributeSet attributeSet) {
         super(context, null, 16842824);

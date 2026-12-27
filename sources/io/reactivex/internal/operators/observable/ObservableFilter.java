@@ -4,7 +4,6 @@ import io.reactivex.ObservableSource;
 import io.reactivex.Observer;
 import io.reactivex.functions.Predicate;
 import io.reactivex.internal.observers.BasicFuseableObserver;
-/* loaded from: classes5.dex */
 public final class ObservableFilter<T> extends AbstractObservableWithUpstream<T, T> {
     final Predicate<? super T> predicate;
 
@@ -13,12 +12,11 @@ public final class ObservableFilter<T> extends AbstractObservableWithUpstream<T,
         this.predicate = predicate;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     public void subscribeActual(Observer<? super T> observer) {
         this.source.subscribe(new FilterObserver(observer, this.predicate));
     }
 
-    /* loaded from: classes5.dex */
     static final class FilterObserver<T> extends BasicFuseableObserver<T, T> {
         final Predicate<? super T> filter;
 
@@ -27,7 +25,7 @@ public final class ObservableFilter<T> extends AbstractObservableWithUpstream<T,
             this.filter = predicate;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             if (this.sourceMode == 0) {
                 try {
@@ -44,12 +42,12 @@ public final class ObservableFilter<T> extends AbstractObservableWithUpstream<T,
             this.downstream.onNext(null);
         }
 
-        @Override // io.reactivex.internal.fuseable.QueueFuseable
+        @Override
         public int requestFusion(int i) {
             return transitiveBoundaryFusion(i);
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public T poll() throws Exception {
             T poll;
             do {

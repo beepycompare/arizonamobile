@@ -1,13 +1,9 @@
 package androidx.datastore.preferences.protobuf;
 
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes2.dex */
-public final class TextFormatEscaper {
+final class TextFormatEscaper {
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public interface ByteSequence {
+    private interface ByteSequence {
         byte byteAt(int offset);
 
         int size();
@@ -67,15 +63,14 @@ public final class TextFormatEscaper {
         return sb.toString();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static String escapeBytes(final ByteString input) {
-        return escapeBytes(new ByteSequence() { // from class: androidx.datastore.preferences.protobuf.TextFormatEscaper.1
-            @Override // androidx.datastore.preferences.protobuf.TextFormatEscaper.ByteSequence
+    static String escapeBytes(final ByteString input) {
+        return escapeBytes(new ByteSequence() {
+            @Override
             public int size() {
                 return ByteString.this.size();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.TextFormatEscaper.ByteSequence
+            @Override
             public byte byteAt(int offset) {
                 return ByteString.this.byteAt(offset);
             }
@@ -83,21 +78,20 @@ public final class TextFormatEscaper {
     }
 
     static String escapeBytes(final byte[] input) {
-        return escapeBytes(new ByteSequence() { // from class: androidx.datastore.preferences.protobuf.TextFormatEscaper.2
-            @Override // androidx.datastore.preferences.protobuf.TextFormatEscaper.ByteSequence
+        return escapeBytes(new ByteSequence() {
+            @Override
             public int size() {
                 return input.length;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.TextFormatEscaper.ByteSequence
+            @Override
             public byte byteAt(int offset) {
                 return input[offset];
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static String escapeText(String input) {
+    static String escapeText(String input) {
         return escapeBytes(ByteString.copyFromUtf8(input));
     }
 

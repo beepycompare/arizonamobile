@@ -9,26 +9,23 @@ import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.lang.reflect.Type;
 import java.lang.reflect.TypeVariable;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes5.dex */
-public final class TypeAdapterRuntimeTypeWrapper<T> extends TypeAdapter<T> {
+final class TypeAdapterRuntimeTypeWrapper<T> extends TypeAdapter<T> {
     private final Gson context;
     private final TypeAdapter<T> delegate;
     private final Type type;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public TypeAdapterRuntimeTypeWrapper(Gson gson, TypeAdapter<T> typeAdapter, Type type) {
+    TypeAdapterRuntimeTypeWrapper(Gson gson, TypeAdapter<T> typeAdapter, Type type) {
         this.context = gson;
         this.delegate = typeAdapter;
         this.type = type;
     }
 
-    @Override // com.google.gson.TypeAdapter
+    @Override
     public T read(JsonReader jsonReader) throws IOException {
         return this.delegate.read(jsonReader);
     }
 
-    @Override // com.google.gson.TypeAdapter
+    @Override
     public void write(JsonWriter jsonWriter, T t) throws IOException {
         TypeAdapter<T> typeAdapter = this.delegate;
         Type runtimeTypeIfMoreSpecific = getRuntimeTypeIfMoreSpecific(this.type, t);

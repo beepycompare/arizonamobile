@@ -16,7 +16,6 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Locale;
-/* loaded from: classes3.dex */
 public final class Id3Decoder extends SimpleMetadataDecoder {
     private static final int FRAME_FLAG_V3_HAS_GROUP_IDENTIFIER = 32;
     private static final int FRAME_FLAG_V3_IS_COMPRESSED = 128;
@@ -32,8 +31,8 @@ public final class Id3Decoder extends SimpleMetadataDecoder {
     private static final int ID3_TEXT_ENCODING_UTF_16 = 1;
     private static final int ID3_TEXT_ENCODING_UTF_16BE = 2;
     private static final int ID3_TEXT_ENCODING_UTF_8 = 3;
-    public static final FramePredicate NO_FRAMES_PREDICATE = new FramePredicate() { // from class: androidx.media3.extractor.metadata.id3.Id3Decoder$$ExternalSyntheticLambda0
-        @Override // androidx.media3.extractor.metadata.id3.Id3Decoder.FramePredicate
+    public static final FramePredicate NO_FRAMES_PREDICATE = new FramePredicate() {
+        @Override
         public final boolean evaluate(int i, int i2, int i3, int i4, int i5) {
             return Id3Decoder.lambda$static$0(i, i2, i3, i4, i5);
         }
@@ -41,7 +40,6 @@ public final class Id3Decoder extends SimpleMetadataDecoder {
     private static final String TAG = "Id3Decoder";
     private final FramePredicate framePredicate;
 
-    /* loaded from: classes3.dex */
     public interface FramePredicate {
         boolean evaluate(int i, int i2, int i3, int i4, int i5);
     }
@@ -50,8 +48,7 @@ public final class Id3Decoder extends SimpleMetadataDecoder {
         return (i == 0 || i == 3) ? 1 : 2;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ boolean lambda$static$0(int i, int i2, int i3, int i4, int i5) {
+    static boolean lambda$static$0(int i, int i2, int i3, int i4, int i5) {
         return false;
     }
 
@@ -63,7 +60,7 @@ public final class Id3Decoder extends SimpleMetadataDecoder {
         this.framePredicate = framePredicate;
     }
 
-    @Override // androidx.media3.extractor.metadata.SimpleMetadataDecoder
+    @Override
     protected Metadata decode(MetadataInputBuffer metadataInputBuffer, ByteBuffer byteBuffer) {
         return decode(byteBuffer.array(), byteBuffer.limit());
     }
@@ -141,390 +138,142 @@ public final class Id3Decoder extends SimpleMetadataDecoder {
         return new Id3Header(readUnsignedByte, (readUnsignedByte >= 4 || (readUnsignedByte2 & 128) == 0) ? false : false, readSynchSafeInt);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:31:0x0076, code lost:
-        if ((r10 & 1) != 0) goto L33;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:33:0x0079, code lost:
-        r4 = false;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:40:0x0086, code lost:
-        if ((r10 & 128) != 0) goto L33;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private static boolean validateFrames(ParsableByteArray parsableByteArray, int i, int i2, boolean z) {
-        int readUnsignedInt24;
-        long readUnsignedInt242;
-        int i3;
-        int i4;
-        int position = parsableByteArray.getPosition();
-        while (true) {
-            try {
-                boolean z2 = true;
-                if (parsableByteArray.bytesLeft() < i2) {
-                    return true;
-                }
-                if (i >= 3) {
-                    readUnsignedInt24 = parsableByteArray.readInt();
-                    readUnsignedInt242 = parsableByteArray.readUnsignedInt();
-                    i3 = parsableByteArray.readUnsignedShort();
-                } else {
-                    readUnsignedInt24 = parsableByteArray.readUnsignedInt24();
-                    readUnsignedInt242 = parsableByteArray.readUnsignedInt24();
-                    i3 = 0;
-                }
-                if (readUnsignedInt24 == 0 && readUnsignedInt242 == 0 && i3 == 0) {
-                    return true;
-                }
-                if (i == 4 && !z) {
-                    if ((8421504 & readUnsignedInt242) != 0) {
-                        return false;
-                    }
-                    readUnsignedInt242 = (((readUnsignedInt242 >> 24) & 255) << 21) | (readUnsignedInt242 & 255) | (((readUnsignedInt242 >> 8) & 255) << 7) | (((readUnsignedInt242 >> 16) & 255) << 14);
-                }
-                if (i == 4) {
-                    i4 = (i3 & 64) != 0 ? 1 : 0;
-                } else {
-                    if (i == 3) {
-                        i4 = (i3 & 32) != 0 ? 1 : 0;
-                    } else {
-                        i4 = 0;
-                        z2 = false;
-                    }
-                    if (z2) {
-                        i4 += 4;
-                    }
-                    if (readUnsignedInt242 < i4) {
-                        return false;
-                    }
-                    if (parsableByteArray.bytesLeft() < readUnsignedInt242) {
-                        return false;
-                    }
-                    parsableByteArray.skipBytes((int) readUnsignedInt242);
-                }
-            } finally {
-                parsableByteArray.setPosition(position);
-            }
-        }
+    private static boolean validateFrames(androidx.media3.common.util.ParsableByteArray r18, int r19, int r20, boolean r21) {
+        /*
+            r1 = r18
+            r0 = r19
+            int r2 = r1.getPosition()
+        L8:
+            int r3 = r1.bytesLeft()     // Catch: java.lang.Throwable -> Laf
+            r4 = 1
+            r5 = r20
+            if (r3 < r5) goto Lab
+            r3 = 3
+            r6 = 0
+            if (r0 < r3) goto L22
+            int r7 = r1.readInt()     // Catch: java.lang.Throwable -> Laf
+            long r8 = r1.readUnsignedInt()     // Catch: java.lang.Throwable -> Laf
+            int r10 = r1.readUnsignedShort()     // Catch: java.lang.Throwable -> Laf
+            goto L2c
+        L22:
+            int r7 = r1.readUnsignedInt24()     // Catch: java.lang.Throwable -> Laf
+            int r8 = r1.readUnsignedInt24()     // Catch: java.lang.Throwable -> Laf
+            long r8 = (long) r8
+            r10 = r6
+        L2c:
+            r11 = 0
+            if (r7 != 0) goto L3a
+            int r7 = (r8 > r11 ? 1 : (r8 == r11 ? 0 : -1))
+            if (r7 != 0) goto L3a
+            if (r10 != 0) goto L3a
+            r1.setPosition(r2)
+            return r4
+        L3a:
+            r7 = 4
+            if (r0 != r7) goto L6b
+            if (r21 != 0) goto L6b
+            r13 = 8421504(0x808080, double:4.160776E-317)
+            long r13 = r13 & r8
+            int r11 = (r13 > r11 ? 1 : (r13 == r11 ? 0 : -1))
+            if (r11 == 0) goto L4b
+            r1.setPosition(r2)
+            return r6
+        L4b:
+            r11 = 255(0xff, double:1.26E-321)
+            long r13 = r8 & r11
+            r15 = 8
+            long r15 = r8 >> r15
+            long r15 = r15 & r11
+            r17 = 7
+            long r15 = r15 << r17
+            long r13 = r13 | r15
+            r15 = 16
+            long r15 = r8 >> r15
+            long r15 = r15 & r11
+            r17 = 14
+            long r15 = r15 << r17
+            long r13 = r13 | r15
+            r15 = 24
+            long r8 = r8 >> r15
+            long r8 = r8 & r11
+            r11 = 21
+            long r8 = r8 << r11
+            long r8 = r8 | r13
+        L6b:
+            if (r0 != r7) goto L7b
+            r3 = r10 & 64
+            if (r3 == 0) goto L73
+            r3 = r4
+            goto L74
+        L73:
+            r3 = r6
+        L74:
+            r7 = r10 & 1
+            if (r7 == 0) goto L79
+            goto L8b
+        L79:
+            r4 = r6
+            goto L8b
+        L7b:
+            if (r0 != r3) goto L89
+            r3 = r10 & 32
+            if (r3 == 0) goto L83
+            r3 = r4
+            goto L84
+        L83:
+            r3 = r6
+        L84:
+            r7 = r10 & 128(0x80, float:1.8E-43)
+            if (r7 == 0) goto L79
+            goto L8b
+        L89:
+            r3 = r6
+            r4 = r3
+        L8b:
+            if (r4 == 0) goto L8f
+            int r3 = r3 + 4
+        L8f:
+            long r3 = (long) r3
+            int r3 = (r8 > r3 ? 1 : (r8 == r3 ? 0 : -1))
+            if (r3 >= 0) goto L98
+            r1.setPosition(r2)
+            return r6
+        L98:
+            int r3 = r1.bytesLeft()     // Catch: java.lang.Throwable -> Laf
+            long r3 = (long) r3
+            int r3 = (r3 > r8 ? 1 : (r3 == r8 ? 0 : -1))
+            if (r3 >= 0) goto La5
+            r1.setPosition(r2)
+            return r6
+        La5:
+            int r3 = (int) r8
+            r1.skipBytes(r3)     // Catch: java.lang.Throwable -> Laf
+            goto L8
+        Lab:
+            r1.setPosition(r2)
+            return r4
+        Laf:
+            r0 = move-exception
+            r1.setPosition(r2)
+            throw r0
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.extractor.metadata.id3.Id3Decoder.validateFrames(androidx.media3.common.util.ParsableByteArray, int, int, boolean):boolean");
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:190:0x0239  */
-    /* JADX WARN: Type inference failed for: r1v17 */
-    /* JADX WARN: Type inference failed for: r1v18 */
-    /* JADX WARN: Type inference failed for: r1v2, types: [int] */
-    /* JADX WARN: Type inference failed for: r1v20 */
-    /* JADX WARN: Type inference failed for: r1v21 */
-    /* JADX WARN: Type inference failed for: r1v22 */
-    /* JADX WARN: Type inference failed for: r1v23 */
-    /* JADX WARN: Type inference failed for: r1v25 */
-    /* JADX WARN: Type inference failed for: r1v30 */
-    /* JADX WARN: Type inference failed for: r1v31 */
-    /* JADX WARN: Type inference failed for: r1v32, types: [androidx.media3.common.util.ParsableByteArray] */
-    /* JADX WARN: Type inference failed for: r1v33 */
-    /* JADX WARN: Type inference failed for: r1v34 */
-    /* JADX WARN: Type inference failed for: r1v36 */
-    /* JADX WARN: Type inference failed for: r1v37 */
-    /* JADX WARN: Type inference failed for: r1v38 */
-    /* JADX WARN: Type inference failed for: r1v39 */
-    /* JADX WARN: Type inference failed for: r1v4 */
-    /* JADX WARN: Type inference failed for: r1v40 */
-    /* JADX WARN: Type inference failed for: r1v41 */
-    /* JADX WARN: Type inference failed for: r1v5 */
-    /* JADX WARN: Type inference failed for: r1v7 */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private static Id3Frame decodeFrame(int i, ParsableByteArray parsableByteArray, boolean z, int i2, FramePredicate framePredicate) {
-        int readUnsignedInt24;
-        int i3;
-        int i4;
-        boolean z2;
-        boolean z3;
-        boolean z4;
-        boolean z5;
-        int i5;
-        int i6;
-        int i7;
-        Id3Frame id3Frame;
-        int i8;
-        Id3Frame id3Frame2;
-        Id3Frame decodeBinaryFrame;
-        int i9 = i;
-        int readUnsignedByte = parsableByteArray.readUnsignedByte();
-        int readUnsignedByte2 = parsableByteArray.readUnsignedByte();
-        int readUnsignedByte3 = parsableByteArray.readUnsignedByte();
-        int readUnsignedByte4 = i9 >= 3 ? parsableByteArray.readUnsignedByte() : 0;
-        if (i9 == 4) {
-            readUnsignedInt24 = parsableByteArray.readUnsignedIntToInt();
-            if (!z) {
-                readUnsignedInt24 = (((readUnsignedInt24 >> 24) & 255) << 21) | (readUnsignedInt24 & 255) | (((readUnsignedInt24 >> 8) & 255) << 7) | (((readUnsignedInt24 >> 16) & 255) << 14);
-            }
-        } else if (i9 == 3) {
-            readUnsignedInt24 = parsableByteArray.readUnsignedIntToInt();
-        } else {
-            readUnsignedInt24 = parsableByteArray.readUnsignedInt24();
-        }
-        int i10 = readUnsignedInt24;
-        int readUnsignedShort = i9 >= 3 ? parsableByteArray.readUnsignedShort() : 0;
-        if (readUnsignedByte == 0 && readUnsignedByte2 == 0 && readUnsignedByte3 == 0 && readUnsignedByte4 == 0 && i10 == 0 && readUnsignedShort == 0) {
-            parsableByteArray.setPosition(parsableByteArray.limit());
-            return null;
-        }
-        int position = parsableByteArray.getPosition() + i10;
-        if (position > parsableByteArray.limit()) {
-            Log.w(TAG, "Frame size exceeds remaining tag data");
-            parsableByteArray.setPosition(parsableByteArray.limit());
-            return null;
-        }
-        if (framePredicate != null) {
-            boolean evaluate = framePredicate.evaluate(i9, readUnsignedByte, readUnsignedByte2, readUnsignedByte3, readUnsignedByte4);
-            i9 = i9;
-            i4 = readUnsignedByte;
-            i3 = readUnsignedByte2;
-            if (!evaluate) {
-                parsableByteArray.setPosition(position);
-                return null;
-            }
-        } else {
-            i3 = readUnsignedByte2;
-            i4 = readUnsignedByte;
-        }
-        if (i9 == 3) {
-            z2 = (readUnsignedShort & 128) != 0;
-            z4 = (readUnsignedShort & 64) != 0;
-            z3 = (readUnsignedShort & 32) != 0;
-            z5 = false;
-            r7 = z2;
-        } else if (i9 == 4) {
-            boolean z6 = (readUnsignedShort & 64) != 0;
-            boolean z7 = (readUnsignedShort & 8) != 0;
-            boolean z8 = (readUnsignedShort & 4) != 0;
-            z5 = (readUnsignedShort & 2) != 0;
-            r7 = (readUnsignedShort & 1) != 0;
-            z3 = z6;
-            z2 = r7;
-            r7 = z7;
-            z4 = z8;
-        } else {
-            z2 = false;
-            z3 = false;
-            z4 = false;
-            z5 = false;
-        }
-        if (r7 || z4) {
-            Log.w(TAG, "Skipping unsupported compressed or encrypted frame");
-            parsableByteArray.setPosition(position);
-            return null;
-        }
-        if (z3) {
-            i10--;
-            parsableByteArray.skipBytes(1);
-        }
-        if (z2) {
-            i10 -= 4;
-            parsableByteArray.skipBytes(4);
-        }
-        if (z5) {
-            i10 = removeUnsynchronization(parsableByteArray, i10);
-        }
-        try {
-            try {
-            } catch (Throwable th) {
-                th = th;
-                i4 = parsableByteArray;
-            }
-        } catch (Exception e) {
-            e = e;
-            i5 = i4;
-            i6 = i3;
-            i7 = readUnsignedByte4;
-            i4 = parsableByteArray;
-            i3 = i10;
-            id3Frame = null;
-            i8 = readUnsignedByte3;
-            i4.setPosition(position);
-            id3Frame2 = id3Frame;
-            if (id3Frame2 == null) {
-            }
-            return id3Frame2;
-        } catch (OutOfMemoryError e2) {
-            e = e2;
-            i5 = i4;
-            i6 = i3;
-            i7 = readUnsignedByte4;
-            i4 = parsableByteArray;
-            i3 = i10;
-            id3Frame = null;
-            i8 = readUnsignedByte3;
-            i4.setPosition(position);
-            id3Frame2 = id3Frame;
-            if (id3Frame2 == null) {
-            }
-            return id3Frame2;
-        }
-        if (i4 == 84 && i3 == 88 && readUnsignedByte3 == 88 && (i9 == 2 || readUnsignedByte4 == 88)) {
-            decodeBinaryFrame = decodeTxxxFrame(parsableByteArray, i10);
-        } else if (i4 == 84) {
-            decodeBinaryFrame = decodeTextInformationFrame(parsableByteArray, i10, getFrameId(i9, i4, i3, readUnsignedByte3, readUnsignedByte4));
-        } else if (i4 == 87 && i3 == 88 && readUnsignedByte3 == 88 && (i9 == 2 || readUnsignedByte4 == 88)) {
-            decodeBinaryFrame = decodeWxxxFrame(parsableByteArray, i10);
-        } else if (i4 == 87) {
-            decodeBinaryFrame = decodeUrlLinkFrame(parsableByteArray, i10, getFrameId(i9, i4, i3, readUnsignedByte3, readUnsignedByte4));
-        } else if (i4 == 80 && i3 == 82 && readUnsignedByte3 == 73 && readUnsignedByte4 == 86) {
-            decodeBinaryFrame = decodePrivFrame(parsableByteArray, i10);
-        } else if (i4 == 71 && i3 == 69 && readUnsignedByte3 == 79 && (readUnsignedByte4 == 66 || i9 == 2)) {
-            decodeBinaryFrame = decodeGeobFrame(parsableByteArray, i10);
-        } else {
-            id3Frame = null;
-            try {
-            } catch (Exception e3) {
-                e = e3;
-                i5 = i4;
-                i6 = i3;
-                i7 = readUnsignedByte4;
-                i4 = parsableByteArray;
-                i3 = i10;
-                i8 = readUnsignedByte3;
-                i4.setPosition(position);
-                id3Frame2 = id3Frame;
-                if (id3Frame2 == null) {
-                }
-                return id3Frame2;
-            } catch (OutOfMemoryError e4) {
-                e = e4;
-                i5 = i4;
-                i6 = i3;
-                i7 = readUnsignedByte4;
-                i4 = parsableByteArray;
-                i3 = i10;
-                i8 = readUnsignedByte3;
-                i4.setPosition(position);
-                id3Frame2 = id3Frame;
-                if (id3Frame2 == null) {
-                }
-                return id3Frame2;
-            }
-            if (i9 != 2 ? i4 == 65 && i3 == 80 && readUnsignedByte3 == 73 && readUnsignedByte4 == 67 : i4 == 80 && i3 == 73 && readUnsignedByte3 == 67) {
-                decodeBinaryFrame = decodeApicFrame(parsableByteArray, i10, i9);
-            } else if (i4 == 67 && i3 == 79 && readUnsignedByte3 == 77 && (readUnsignedByte4 == 77 || i9 == 2)) {
-                decodeBinaryFrame = decodeCommentFrame(parsableByteArray, i10);
-            } else {
-                if (i4 == 67 && i3 == 72 && readUnsignedByte3 == 65 && readUnsignedByte4 == 80) {
-                    i5 = i4;
-                    i6 = i3;
-                    i7 = readUnsignedByte4;
-                    i3 = i10;
-                    i8 = readUnsignedByte3;
-                    try {
-                        decodeBinaryFrame = decodeChapterFrame(parsableByteArray, i3, i9, z, i2, framePredicate);
-                        i9 = i;
-                        i4 = parsableByteArray;
-                    } catch (Exception e5) {
-                        e = e5;
-                        i9 = i;
-                        i4 = parsableByteArray;
-                        i4.setPosition(position);
-                        id3Frame2 = id3Frame;
-                        if (id3Frame2 == null) {
-                        }
-                        return id3Frame2;
-                    } catch (OutOfMemoryError e6) {
-                        e = e6;
-                        i9 = i;
-                        i4 = parsableByteArray;
-                        i4.setPosition(position);
-                        id3Frame2 = id3Frame;
-                        if (id3Frame2 == null) {
-                        }
-                        return id3Frame2;
-                    } catch (Throwable th2) {
-                        th = th2;
-                        i4 = parsableByteArray;
-                        i4.setPosition(position);
-                        throw th;
-                    }
-                } else {
-                    i5 = i4;
-                    i6 = i3;
-                    i7 = readUnsignedByte4;
-                    i3 = i10;
-                    i8 = readUnsignedByte3;
-                    try {
-                        if (i5 == 67 && i6 == 84 && i8 == 79 && i7 == 67) {
-                            i9 = i;
-                            ParsableByteArray parsableByteArray2 = parsableByteArray;
-                            decodeBinaryFrame = decodeChapterTOCFrame(parsableByteArray2, i3, i9, z, i2, framePredicate);
-                            i4 = parsableByteArray2;
-                        } else {
-                            i9 = i;
-                            ParsableByteArray parsableByteArray3 = parsableByteArray;
-                            if (i5 == 77 && i6 == 76 && i8 == 76 && i7 == 84) {
-                                decodeBinaryFrame = decodeMlltFrame(parsableByteArray3, i3);
-                                i4 = parsableByteArray3;
-                            } else {
-                                decodeBinaryFrame = decodeBinaryFrame(parsableByteArray3, i3, getFrameId(i9, i5, i6, i8, i7));
-                                i4 = parsableByteArray3;
-                            }
-                        }
-                    } catch (Exception e7) {
-                        e = e7;
-                        i4.setPosition(position);
-                        id3Frame2 = id3Frame;
-                        if (id3Frame2 == null) {
-                        }
-                        return id3Frame2;
-                    } catch (OutOfMemoryError e8) {
-                        e = e8;
-                        i4.setPosition(position);
-                        id3Frame2 = id3Frame;
-                        if (id3Frame2 == null) {
-                        }
-                        return id3Frame2;
-                    } catch (Throwable th3) {
-                        th = th3;
-                        i4.setPosition(position);
-                        throw th;
-                    }
-                }
-                i4.setPosition(position);
-                id3Frame2 = decodeBinaryFrame;
-                e = id3Frame;
-                if (id3Frame2 == null) {
-                    Log.w(TAG, "Failed to decode frame: id=" + getFrameId(i9, i5, i6, i8, i7) + ", frameSize=" + i3, e);
-                }
-                return id3Frame2;
-            }
-            i5 = i4;
-            i6 = i3;
-            i7 = readUnsignedByte4;
-            i4 = parsableByteArray;
-            i3 = i10;
-            i4 = i4;
-            id3Frame = id3Frame;
-            i8 = readUnsignedByte3;
-            i4.setPosition(position);
-            id3Frame2 = decodeBinaryFrame;
-            e = id3Frame;
-            if (id3Frame2 == null) {
-            }
-            return id3Frame2;
-        }
-        i5 = i4;
-        i6 = i3;
-        i7 = readUnsignedByte4;
-        i4 = parsableByteArray;
-        i3 = i10;
-        id3Frame = null;
-        i4 = i4;
-        i8 = readUnsignedByte3;
-        i4.setPosition(position);
-        id3Frame2 = decodeBinaryFrame;
-        e = id3Frame;
-        if (id3Frame2 == null) {
-        }
-        return id3Frame2;
+    private static androidx.media3.extractor.metadata.id3.Id3Frame decodeFrame(int r19, androidx.media3.common.util.ParsableByteArray r20, boolean r21, int r22, androidx.media3.extractor.metadata.id3.Id3Decoder.FramePredicate r23) {
+        /*
+            Method dump skipped, instructions count: 614
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.extractor.metadata.id3.Id3Decoder.decodeFrame(int, androidx.media3.common.util.ParsableByteArray, boolean, int, androidx.media3.extractor.metadata.id3.Id3Decoder$FramePredicate):androidx.media3.extractor.metadata.id3.Id3Frame");
     }
 
     private static TextInformationFrame decodeTxxxFrame(ParsableByteArray parsableByteArray, int i) {
@@ -802,9 +551,7 @@ public final class Id3Decoder extends SimpleMetadataDecoder {
         return new String(bArr, i, i2 - i, charset);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class Id3Header {
+    private static final class Id3Header {
         private final int framesSize;
         private final boolean isUnsynchronized;
         private final int majorVersion;

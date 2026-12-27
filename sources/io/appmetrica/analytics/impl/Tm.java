@@ -7,12 +7,9 @@ import io.appmetrica.analytics.protobuf.nano.InvalidProtocolBufferNanoException;
 import io.appmetrica.analytics.protobuf.nano.MessageNano;
 import io.appmetrica.analytics.protobuf.nano.WireFormatNano;
 import java.io.IOException;
-/* loaded from: classes5.dex */
 public final class Tm extends MessageNano {
     public static volatile Tm[] g;
-
-    /* renamed from: a  reason: collision with root package name */
-    public boolean f786a;
+    public boolean f785a;
     public boolean b;
     public boolean c;
     public boolean d;
@@ -35,7 +32,7 @@ public final class Tm extends MessageNano {
     }
 
     public final Tm a() {
-        this.f786a = false;
+        this.f785a = false;
         this.b = false;
         this.c = false;
         this.d = false;
@@ -45,9 +42,9 @@ public final class Tm extends MessageNano {
         return this;
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
+    @Override
     public final int computeSerializedSize() {
-        int computeBoolSize = CodedOutputByteBufferNano.computeBoolSize(4, this.d) + CodedOutputByteBufferNano.computeBoolSize(3, this.c) + CodedOutputByteBufferNano.computeBoolSize(2, this.b) + CodedOutputByteBufferNano.computeBoolSize(1, this.f786a) + super.computeSerializedSize();
+        int computeBoolSize = CodedOutputByteBufferNano.computeBoolSize(4, this.d) + CodedOutputByteBufferNano.computeBoolSize(3, this.c) + CodedOutputByteBufferNano.computeBoolSize(2, this.b) + CodedOutputByteBufferNano.computeBoolSize(1, this.f785a) + super.computeSerializedSize();
         boolean z = this.e;
         if (z) {
             computeBoolSize += CodedOutputByteBufferNano.computeBoolSize(5, z);
@@ -56,9 +53,9 @@ public final class Tm extends MessageNano {
         return i != -1 ? CodedOutputByteBufferNano.computeInt32Size(6, i) + computeBoolSize : computeBoolSize;
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
+    @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        codedOutputByteBufferNano.writeBool(1, this.f786a);
+        codedOutputByteBufferNano.writeBool(1, this.f785a);
         codedOutputByteBufferNano.writeBool(2, this.b);
         codedOutputByteBufferNano.writeBool(3, this.c);
         codedOutputByteBufferNano.writeBool(4, this.d);
@@ -73,15 +70,14 @@ public final class Tm extends MessageNano {
         super.writeTo(codedOutputByteBufferNano);
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
-    /* renamed from: a */
+    @Override
     public final Tm mergeFrom(CodedInputByteBufferNano codedInputByteBufferNano) throws IOException {
         while (true) {
             int readTag = codedInputByteBufferNano.readTag();
             if (readTag == 0) {
                 break;
             } else if (readTag == 8) {
-                this.f786a = codedInputByteBufferNano.readBool();
+                this.f785a = codedInputByteBufferNano.readBool();
             } else if (readTag == 16) {
                 this.b = codedInputByteBufferNano.readBool();
             } else if (readTag == 24) {

@@ -6,9 +6,7 @@ import androidx.collection.FloatFloatPair;
 import java.util.List;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: Shapes.android.kt */
 @Metadata(d1 = {"\u00000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0007\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\u001a\u0012\u0010\u0000\u001a\u00020\u0001*\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003\u001a\u0016\u0010\u0004\u001a\u00020\u0005*\u00020\u00012\b\b\u0002\u0010\u0006\u001a\u00020\u0005H\u0007\u001a\u001c\u0010\u0004\u001a\u00020\u0005*\u00020\u00072\u0006\u0010\b\u001a\u00020\t2\b\b\u0002\u0010\u0006\u001a\u00020\u0005\u001a\u001e\u0010\n\u001a\u00020\u000b2\u0006\u0010\u0006\u001a\u00020\u00052\f\u0010\f\u001a\b\u0012\u0004\u0012\u00020\u000e0\rH\u0002¨\u0006\u000f"}, d2 = {"transformed", "Landroidx/graphics/shapes/RoundedPolygon;", "matrix", "Landroid/graphics/Matrix;", "toPath", "Landroid/graphics/Path;", "path", "Landroidx/graphics/shapes/Morph;", "progress", "", "pathFromCubics", "", "cubics", "", "Landroidx/graphics/shapes/Cubic;", "graphics-shapes"}, k = 2, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class Shapes_androidKt {
     public static final Path toPath(RoundedPolygon roundedPolygon) {
         Intrinsics.checkNotNullParameter(roundedPolygon, "<this>");
@@ -19,9 +17,8 @@ public final class Shapes_androidKt {
         Intrinsics.checkNotNullParameter(roundedPolygon, "<this>");
         Intrinsics.checkNotNullParameter(matrix, "matrix");
         final float[] fArr = new float[2];
-        return roundedPolygon.transformed(new PointTransformer() { // from class: androidx.graphics.shapes.Shapes_androidKt$transformed$1
-            @Override // androidx.graphics.shapes.PointTransformer
-            /* renamed from: transform-XgqJiTY */
+        return roundedPolygon.transformed(new PointTransformer() {
+            @Override
             public final long mo8772transformXgqJiTY(float f, float f2) {
                 float[] fArr2 = fArr;
                 fArr2[0] = f;
@@ -33,7 +30,7 @@ public final class Shapes_androidKt {
         });
     }
 
-    public static /* synthetic */ Path toPath$default(RoundedPolygon roundedPolygon, Path path, int i, Object obj) {
+    public static Path toPath$default(RoundedPolygon roundedPolygon, Path path, int i, Object obj) {
         if ((i & 1) != 0) {
             path = new Path();
         }
@@ -47,7 +44,7 @@ public final class Shapes_androidKt {
         return path;
     }
 
-    public static /* synthetic */ Path toPath$default(Morph morph, float f, Path path, int i, Object obj) {
+    public static Path toPath$default(Morph morph, float f, Path path, int i, Object obj) {
         if ((i & 2) != 0) {
             path = new Path();
         }

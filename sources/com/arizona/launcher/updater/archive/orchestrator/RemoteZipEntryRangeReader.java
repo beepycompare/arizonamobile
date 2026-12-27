@@ -17,7 +17,6 @@ import com.google.common.base.Ascii;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import io.appmetrica.analytics.coreutils.internal.StringUtils;
 import java.io.BufferedOutputStream;
-import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -32,24 +31,17 @@ import java.util.zip.CRC32;
 import java.util.zip.DataFormatException;
 import java.util.zip.Inflater;
 import kotlin.Metadata;
-import kotlin.NoWhenBranchMatchedException;
-import kotlin.ResultKt;
 import kotlin.Unit;
 import kotlin.collections.CollectionsKt;
 import kotlin.collections.SetsKt;
 import kotlin.coroutines.Continuation;
-import kotlin.coroutines.intrinsics.IntrinsicsKt;
-import kotlin.coroutines.jvm.internal.Boxing;
-import kotlin.coroutines.jvm.internal.SpillingKt;
 import kotlin.io.CloseableKt;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.Ref;
 import okhttp3.internal.ws.WebSocketProtocol;
-/* compiled from: RemoteZipEntryRangeReader.kt */
 @Metadata(d1 = {"\u0000²\u0001\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0012\n\u0002\b\f\n\u0002\u0010\u0016\n\u0002\b\u000e\n\u0002\u0018\u0002\n\u0000\b\u0001\u0018\u0000 R2\u00020\u0001:\u0005NOPQRB#\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0005\u0012\b\b\u0002\u0010\u0006\u001a\u00020\u0007¢\u0006\u0004\b\b\u0010\tJ(\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u000f2\b\b\u0002\u0010\u0010\u001a\u00020\u0011H\u0086@¢\u0006\u0002\u0010\u0012JF\u0010\u0013\u001a\u00020\u00142\u0006\u0010\f\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0015\u001a\u00020\u00162\b\b\u0002\u0010\u0010\u001a\u00020\u00112\u0014\b\u0002\u0010\u0017\u001a\u000e\u0012\u0004\u0012\u00020\u0011\u0012\u0004\u0012\u00020\u00190\u0018H\u0086@¢\u0006\u0002\u0010\u001aJ<\u0010\u001b\u001a\u00020\u00142\u0006\u0010\f\u001a\u00020\r2\u0006\u0010\u001c\u001a\u00020\u001d2\u0006\u0010\u0015\u001a\u00020\u00162\u0014\b\u0002\u0010\u0017\u001a\u000e\u0012\u0004\u0012\u00020\u0011\u0012\u0004\u0012\u00020\u00190\u0018H\u0086@¢\u0006\u0002\u0010\u001eJ8\u0010\u001f\u001a\u00020\u00142\u0006\u0010\u0015\u001a\u00020\u00162\u0006\u0010\u000e\u001a\u00020\u000f2\u0006\u0010 \u001a\u00020!2\u0006\u0010\"\u001a\u00020\u00112\u0006\u0010#\u001a\u00020$2\u0006\u0010%\u001a\u00020&H\u0002J\"\u0010'\u001a\u00020(2\u0006\u0010\f\u001a\u00020\r2\b\u0010)\u001a\u0004\u0018\u00010*2\u0006\u0010+\u001a\u00020$H\u0002J\u0014\u0010,\u001a\u00020-*\u00020.2\u0006\u0010\"\u001a\u00020\u0011H\u0002J\u0014\u0010,\u001a\u00020-*\u00020/2\u0006\u0010\"\u001a\u00020\u0011H\u0002J$\u00100\u001a\u0002012\u0006\u00102\u001a\u0002032\b\u00104\u001a\u0004\u0018\u00010$2\b\b\u0002\u0010\"\u001a\u00020\u0011H\u0002J\u0012\u00105\u001a\u0004\u0018\u0001062\u0006\u00107\u001a\u000208H\u0002J\u0010\u00109\u001a\u00020\u00112\u0006\u0010\u000e\u001a\u00020\u000fH\u0002J\u001a\u0010:\u001a\u0004\u0018\u00010$2\u0006\u0010;\u001a\u0002082\u0006\u0010<\u001a\u00020&H\u0002J\u0010\u0010=\u001a\u00020(2\u0006\u0010>\u001a\u000208H\u0002J\u001a\u0010?\u001a\u0004\u0018\u00010-2\u0006\u0010@\u001a\u00020!2\u0006\u0010A\u001a\u000208H\u0002J\u0010\u0010B\u001a\u00020\u00192\u0006\u0010@\u001a\u00020!H\u0002J\u001b\u0010C\u001a\u0004\u0018\u00010\u00112\n\u0010D\u001a\u00020E\"\u00020\u0011H\u0002¢\u0006\u0002\u0010FJ\u0018\u0010G\u001a\u00020\u00112\u0006\u0010H\u001a\u00020\u00112\u0006\u0010I\u001a\u00020\u0011H\u0002J\u0018\u0010J\u001a\u00020&2\u0006\u00107\u001a\u0002082\u0006\u0010K\u001a\u00020&H\u0002J\u0018\u0010L\u001a\u00020\u00112\u0006\u00107\u001a\u0002082\u0006\u0010K\u001a\u00020&H\u0002J\f\u0010M\u001a\u00020$*\u000208H\u0002R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000Ê\u0001\f\bT\u0012\b\bU\u0012\u0004\b\u0003\u0010\u0002¨\u0006S"}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/RemoteZipEntryRangeReader;", "", "byteRangeSource", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveByteRangeSource;", "streamer", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveByteRangeStreamer;", "directoryCreator", "Lcom/arizona/launcher/updater/archive/io/ArchiveDirectoryCreator;", "<init>", "(Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveByteRangeSource;Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveByteRangeStreamer;Lcom/arizona/launcher/updater/archive/io/ArchiveDirectoryCreator;)V", "prepare", "Lcom/arizona/launcher/updater/archive/orchestrator/RemoteZipEntryPreparationResult;", "session", "Lcom/arizona/launcher/updater/archive/orchestrator/RemoteZipEntryRangeSession;", "entry", "Lcom/arizona/launcher/updater/archive/range/RemoteZipEntry;", "nextLocalHeaderOffset", "", "(Lcom/arizona/launcher/updater/archive/orchestrator/RemoteZipEntryRangeSession;Lcom/arizona/launcher/updater/archive/range/RemoteZipEntry;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;", "readToFile", "Lcom/arizona/launcher/updater/archive/orchestrator/RemoteZipEntryReadResult;", FirebaseAnalytics.Param.DESTINATION, "Ljava/io/File;", "onProgress", "Lkotlin/Function1;", "", "(Lcom/arizona/launcher/updater/archive/orchestrator/RemoteZipEntryRangeSession;Lcom/arizona/launcher/updater/archive/range/RemoteZipEntry;Ljava/io/File;JLkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "readPreparedToFile", "prepared", "Lcom/arizona/launcher/updater/archive/orchestrator/RemoteZipPreparedEntry;", "(Lcom/arizona/launcher/updater/archive/orchestrator/RemoteZipEntryRangeSession;Lcom/arizona/launcher/updater/archive/orchestrator/RemoteZipPreparedEntry;Ljava/io/File;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "writeDecompressed", "compressed", "Ljava/io/InputStream;", "fetchedBytes", "expectedName", "", "extraLength", "", "sameRepresentation", "", "observed", "Lcom/arizona/launcher/updater/archive/range/StrongEtag;", "effectiveUrl", "toReadFailure", "Lcom/arizona/launcher/updater/archive/orchestrator/RemoteZipEntryReadResult$Failure;", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveByteRangeResult$Failure;", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveByteRangeStreamResult$Failure;", "preparationFailure", "Lcom/arizona/launcher/updater/archive/orchestrator/RemoteZipEntryPreparationResult$Failure;", "code", "Lcom/arizona/launcher/updater/archive/orchestrator/RemoteZipEntryReadErrorCode;", UpdateServiceContract.BundleKey.DETAIL, "parseLocalHeader", "Lcom/arizona/launcher/updater/archive/orchestrator/RemoteZipEntryRangeReader$ParsedLocalHeader;", "bytes", "", "nameByteLength", "decodeName", "nameBytes", "flags", "containsZip64Extra", "extra", "readFully", "input", "buffer", "drain", "addOrNull", "values", "", "([J)Ljava/lang/Long;", "addOrSaturating", "first", "second", "u16", TypedValues.CycleType.S_WAVE_OFFSET, "u32", "toLowerHex", "ParsedLocalHeader", "LimitedCompressedStream", "ProgressInputStream", "EntryReadAbort", "Companion", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class RemoteZipEntryRangeReader {
     public static final int $stable = 0;
     @Deprecated
@@ -83,262 +75,47 @@ public final class RemoteZipEntryRangeReader {
         this.directoryCreator = directoryCreator;
     }
 
-    public /* synthetic */ RemoteZipEntryRangeReader(ArchiveByteRangeSource archiveByteRangeSource, ArchiveByteRangeStreamer archiveByteRangeStreamer, JvmArchiveDirectoryCreator jvmArchiveDirectoryCreator, int i, DefaultConstructorMarker defaultConstructorMarker) {
+    public RemoteZipEntryRangeReader(ArchiveByteRangeSource archiveByteRangeSource, ArchiveByteRangeStreamer archiveByteRangeStreamer, JvmArchiveDirectoryCreator jvmArchiveDirectoryCreator, int i, DefaultConstructorMarker defaultConstructorMarker) {
         this(archiveByteRangeSource, (i & 2) != 0 ? ArchiveManifestResolverKt.asBufferedStreamer(archiveByteRangeSource) : archiveByteRangeStreamer, (i & 4) != 0 ? JvmArchiveDirectoryCreator.INSTANCE : jvmArchiveDirectoryCreator);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:101:0x0245  */
-    /* JADX WARN: Removed duplicated region for block: B:10:0x002a  */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0048  */
-    /* JADX WARN: Removed duplicated region for block: B:31:0x00ca  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final Object prepare(RemoteZipEntryRangeSession remoteZipEntryRangeSession, RemoteZipEntry remoteZipEntry, long j, Continuation<? super RemoteZipEntryPreparationResult> continuation) {
-        RemoteZipEntryRangeReader$prepare$1 remoteZipEntryRangeReader$prepare$1;
-        int i;
-        long j2;
-        RemoteZipEntry remoteZipEntry2;
-        long j3;
-        RemoteZipEntryRangeSession remoteZipEntryRangeSession2;
-        ArchiveByteRangeResult archiveByteRangeResult;
-        if (continuation instanceof RemoteZipEntryRangeReader$prepare$1) {
-            remoteZipEntryRangeReader$prepare$1 = (RemoteZipEntryRangeReader$prepare$1) continuation;
-            if ((remoteZipEntryRangeReader$prepare$1.label & Integer.MIN_VALUE) != 0) {
-                remoteZipEntryRangeReader$prepare$1.label -= Integer.MIN_VALUE;
-                Object obj = remoteZipEntryRangeReader$prepare$1.result;
-                Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                i = remoteZipEntryRangeReader$prepare$1.label;
-                if (i != 0) {
-                    ResultKt.throwOnFailure(obj);
-                    if (remoteZipEntry.isDirectory()) {
-                        return preparationFailure$default(this, RemoteZipEntryReadErrorCode.LOCAL_HEADER_MISMATCH, "directory entries cannot be fetched", 0L, 4, null);
-                    }
-                    Long addOrNull = addOrNull(remoteZipEntry.getLocalHeaderOffset(), 30);
-                    if (addOrNull == null) {
-                        return preparationFailure$default(this, RemoteZipEntryReadErrorCode.LOCAL_HEADER_INVALID, "local header offset overflow", 0L, 4, null);
-                    }
-                    long longValue = addOrNull.longValue();
-                    if (longValue > remoteZipEntryRangeSession.getArchiveSize() || longValue > remoteZipEntryRangeSession.getCentralDirectoryOffset()) {
-                        return preparationFailure$default(this, RemoteZipEntryReadErrorCode.LOCAL_HEADER_INVALID, "local header exceeds central directory", 0L, 4, null);
-                    }
-                    ArchiveByteRangeSource archiveByteRangeSource = this.byteRangeSource;
-                    ArchiveByteRangeRequest archiveByteRangeRequest = new ArchiveByteRangeRequest(remoteZipEntryRangeSession.getPackageId(), remoteZipEntryRangeSession.getRequestUrl(), remoteZipEntry.getLocalHeaderOffset(), longValue - 1, remoteZipEntryRangeSession.getArchiveSize(), remoteZipEntryRangeSession.getFence());
-                    remoteZipEntryRangeReader$prepare$1.L$0 = remoteZipEntryRangeSession;
-                    remoteZipEntryRangeReader$prepare$1.L$1 = remoteZipEntry;
-                    j2 = j;
-                    remoteZipEntryRangeReader$prepare$1.J$0 = j2;
-                    remoteZipEntryRangeReader$prepare$1.J$1 = longValue;
-                    remoteZipEntryRangeReader$prepare$1.label = 1;
-                    obj = archiveByteRangeSource.fetch(archiveByteRangeRequest, remoteZipEntryRangeReader$prepare$1);
-                    if (obj == coroutine_suspended) {
-                        return coroutine_suspended;
-                    }
-                    remoteZipEntry2 = remoteZipEntry;
-                    j3 = longValue;
-                    remoteZipEntryRangeSession2 = remoteZipEntryRangeSession;
-                } else if (i != 1) {
-                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                } else {
-                    long j4 = remoteZipEntryRangeReader$prepare$1.J$1;
-                    long j5 = remoteZipEntryRangeReader$prepare$1.J$0;
-                    remoteZipEntryRangeSession2 = (RemoteZipEntryRangeSession) remoteZipEntryRangeReader$prepare$1.L$0;
-                    ResultKt.throwOnFailure(obj);
-                    j2 = j5;
-                    remoteZipEntry2 = (RemoteZipEntry) remoteZipEntryRangeReader$prepare$1.L$1;
-                    j3 = j4;
-                }
-                archiveByteRangeResult = (ArchiveByteRangeResult) obj;
-                if (archiveByteRangeResult instanceof ArchiveByteRangeResult.Success) {
-                    if (!(archiveByteRangeResult instanceof ArchiveByteRangeResult.Failure)) {
-                        throw new NoWhenBranchMatchedException();
-                    }
-                    RemoteZipEntryReadResult.Failure readFailure = toReadFailure((ArchiveByteRangeResult.Failure) archiveByteRangeResult, 0L);
-                    return preparationFailure(readFailure.getCode(), readFailure.getDetail(), readFailure.getFetchedBytes());
-                }
-                ArchiveByteRangeResponse response = ((ArchiveByteRangeResult.Success) archiveByteRangeResult).getResponse();
-                long length = response.getBytes().length;
-                if (!sameRepresentation(remoteZipEntryRangeSession2, response.getStrongEtag(), response.getEffectiveUrl())) {
-                    return preparationFailure(RemoteZipEntryReadErrorCode.REPRESENTATION_CHANGED, "ZIP representation changed before local header", length);
-                }
-                if (response.getBytes().length != 30) {
-                    return preparationFailure(RemoteZipEntryReadErrorCode.LOCAL_HEADER_INVALID, "local header length mismatch", length);
-                }
-                ParsedLocalHeader parseLocalHeader = parseLocalHeader(response.getBytes());
-                if (parseLocalHeader == null) {
-                    return preparationFailure(RemoteZipEntryReadErrorCode.LOCAL_HEADER_INVALID, "malformed local header", length);
-                }
-                if (parseLocalHeader.getSignature() != LOCAL_HEADER_SIGNATURE || parseLocalHeader.getMethod() != remoteZipEntry2.getMethod() || parseLocalHeader.getFlags() != remoteZipEntry2.getFlags() || parseLocalHeader.getNameLength() != nameByteLength(remoteZipEntry2)) {
-                    return preparationFailure(RemoteZipEntryReadErrorCode.LOCAL_HEADER_MISMATCH, "local header does not match central directory", length);
-                }
-                boolean z = (parseLocalHeader.getFlags() & 8) != 0;
-                if (!z && (parseLocalHeader.getCrc32() != remoteZipEntry2.getCrc32() || parseLocalHeader.getCompressedSize() != remoteZipEntry2.getCompressedSize() || parseLocalHeader.getSize() != remoteZipEntry2.getSize())) {
-                    return preparationFailure(RemoteZipEntryReadErrorCode.LOCAL_HEADER_MISMATCH, "local header size/CRC does not match central directory", length);
-                }
-                if (z && ((parseLocalHeader.getCrc32() != 0 && parseLocalHeader.getCrc32() != remoteZipEntry2.getCrc32()) || ((parseLocalHeader.getCompressedSize() != 0 && parseLocalHeader.getCompressedSize() != remoteZipEntry2.getCompressedSize()) || (parseLocalHeader.getSize() != 0 && parseLocalHeader.getSize() != remoteZipEntry2.getSize())))) {
-                    return preparationFailure(RemoteZipEntryReadErrorCode.LOCAL_HEADER_MISMATCH, "data-descriptor local header disagrees with central directory", length);
-                }
-                Long addOrNull2 = addOrNull(parseLocalHeader.getNameLength(), parseLocalHeader.getExtraLength(), remoteZipEntry2.getCompressedSize());
-                if (addOrNull2 != null) {
-                    Long addOrNull3 = addOrNull(j3, addOrNull2.longValue());
-                    if (addOrNull3 == null) {
-                        return preparationFailure(RemoteZipEntryReadErrorCode.LOCAL_HEADER_INVALID, "entry payload end overflow", length);
-                    }
-                    long longValue2 = addOrNull3.longValue();
-                    if (longValue2 > remoteZipEntryRangeSession2.getArchiveSize() || longValue2 > remoteZipEntryRangeSession2.getCentralDirectoryOffset() || longValue2 > j2) {
-                        return preparationFailure(RemoteZipEntryReadErrorCode.LOCAL_HEADER_INVALID, "entry payload overlaps later ZIP structures", length);
-                    }
-                    return new RemoteZipEntryPreparationResult.Success(new RemoteZipPreparedEntry(remoteZipEntry2, j3, longValue2, parseLocalHeader.getNameLength(), parseLocalHeader.getExtraLength()), length);
-                }
-                return preparationFailure(RemoteZipEntryReadErrorCode.LOCAL_HEADER_INVALID, "entry payload length overflow", length);
-            }
-        }
-        remoteZipEntryRangeReader$prepare$1 = new RemoteZipEntryRangeReader$prepare$1(this, continuation);
-        Object obj2 = remoteZipEntryRangeReader$prepare$1.result;
-        Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i = remoteZipEntryRangeReader$prepare$1.label;
-        if (i != 0) {
-        }
-        archiveByteRangeResult = (ArchiveByteRangeResult) obj2;
-        if (archiveByteRangeResult instanceof ArchiveByteRangeResult.Success) {
-        }
+    public final java.lang.Object prepare(com.arizona.launcher.updater.archive.orchestrator.RemoteZipEntryRangeSession r23, com.arizona.launcher.updater.archive.range.RemoteZipEntry r24, long r25, kotlin.coroutines.Continuation<? super com.arizona.launcher.updater.archive.orchestrator.RemoteZipEntryPreparationResult> r27) {
+        /*
+            Method dump skipped, instructions count: 642
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.arizona.launcher.updater.archive.orchestrator.RemoteZipEntryRangeReader.prepare(com.arizona.launcher.updater.archive.orchestrator.RemoteZipEntryRangeSession, com.arizona.launcher.updater.archive.range.RemoteZipEntry, long, kotlin.coroutines.Continuation):java.lang.Object");
     }
 
-    public static /* synthetic */ Object prepare$default(RemoteZipEntryRangeReader remoteZipEntryRangeReader, RemoteZipEntryRangeSession remoteZipEntryRangeSession, RemoteZipEntry remoteZipEntry, long j, Continuation continuation, int i, Object obj) {
+    public static Object prepare$default(RemoteZipEntryRangeReader remoteZipEntryRangeReader, RemoteZipEntryRangeSession remoteZipEntryRangeSession, RemoteZipEntry remoteZipEntry, long j, Continuation continuation, int i, Object obj) {
         if ((i & 4) != 0) {
             j = remoteZipEntryRangeSession.getCentralDirectoryOffset();
         }
         return remoteZipEntryRangeReader.prepare(remoteZipEntryRangeSession, remoteZipEntry, j, continuation);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0028  */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x0067  */
-    /* JADX WARN: Removed duplicated region for block: B:22:0x0097  */
-    /* JADX WARN: Removed duplicated region for block: B:28:0x00e5  */
-    /* JADX WARN: Removed duplicated region for block: B:30:0x0105  */
-    /* JADX WARN: Removed duplicated region for block: B:36:0x0132  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final Object readToFile(RemoteZipEntryRangeSession remoteZipEntryRangeSession, RemoteZipEntry remoteZipEntry, File file, long j, Function1<? super Long, Unit> function1, Continuation<? super RemoteZipEntryReadResult> continuation) {
-        RemoteZipEntryRangeReader$readToFile$1 remoteZipEntryRangeReader$readToFile$1;
-        int i;
-        final Function1<? super Long, Unit> function12;
-        RemoteZipEntry remoteZipEntry2;
-        long j2;
-        File file2;
-        RemoteZipEntryRangeSession remoteZipEntryRangeSession2;
-        RemoteZipEntryPreparationResult remoteZipEntryPreparationResult;
-        RemoteZipEntryPreparationResult.Success success;
-        RemoteZipEntryReadResult remoteZipEntryReadResult;
-        if (continuation instanceof RemoteZipEntryRangeReader$readToFile$1) {
-            remoteZipEntryRangeReader$readToFile$1 = (RemoteZipEntryRangeReader$readToFile$1) continuation;
-            if ((remoteZipEntryRangeReader$readToFile$1.label & Integer.MIN_VALUE) != 0) {
-                remoteZipEntryRangeReader$readToFile$1.label -= Integer.MIN_VALUE;
-                RemoteZipEntryRangeReader$readToFile$1 remoteZipEntryRangeReader$readToFile$12 = remoteZipEntryRangeReader$readToFile$1;
-                Object obj = remoteZipEntryRangeReader$readToFile$12.result;
-                Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                i = remoteZipEntryRangeReader$readToFile$12.label;
-                if (i != 0) {
-                    ResultKt.throwOnFailure(obj);
-                    remoteZipEntryRangeReader$readToFile$12.L$0 = remoteZipEntryRangeSession;
-                    remoteZipEntryRangeReader$readToFile$12.L$1 = SpillingKt.nullOutSpilledVariable(remoteZipEntry);
-                    remoteZipEntryRangeReader$readToFile$12.L$2 = file;
-                    function12 = function1;
-                    remoteZipEntryRangeReader$readToFile$12.L$3 = function12;
-                    remoteZipEntryRangeReader$readToFile$12.J$0 = j;
-                    remoteZipEntryRangeReader$readToFile$12.label = 1;
-                    obj = prepare(remoteZipEntryRangeSession, remoteZipEntry, j, remoteZipEntryRangeReader$readToFile$12);
-                    if (obj != coroutine_suspended) {
-                        remoteZipEntry2 = remoteZipEntry;
-                        j2 = j;
-                        file2 = file;
-                        remoteZipEntryRangeSession2 = remoteZipEntryRangeSession;
-                    }
-                    return coroutine_suspended;
-                } else if (i != 1) {
-                    if (i == 2) {
-                        long j3 = remoteZipEntryRangeReader$readToFile$12.J$0;
-                        success = (RemoteZipEntryPreparationResult.Success) remoteZipEntryRangeReader$readToFile$12.L$4;
-                        Function1 function13 = (Function1) remoteZipEntryRangeReader$readToFile$12.L$3;
-                        File file3 = (File) remoteZipEntryRangeReader$readToFile$12.L$2;
-                        RemoteZipEntry remoteZipEntry3 = (RemoteZipEntry) remoteZipEntryRangeReader$readToFile$12.L$1;
-                        RemoteZipEntryRangeSession remoteZipEntryRangeSession3 = (RemoteZipEntryRangeSession) remoteZipEntryRangeReader$readToFile$12.L$0;
-                        ResultKt.throwOnFailure(obj);
-                        remoteZipEntryReadResult = (RemoteZipEntryReadResult) obj;
-                        if (!(remoteZipEntryReadResult instanceof RemoteZipEntryReadResult.Success)) {
-                            RemoteZipEntryReadResult.Success success2 = (RemoteZipEntryReadResult.Success) remoteZipEntryReadResult;
-                            return RemoteZipEntryReadResult.Success.copy$default(success2, null, addOrSaturating(success.getFetchedBytes(), success2.getFetchedBytes()), 1, null);
-                        } else if (!(remoteZipEntryReadResult instanceof RemoteZipEntryReadResult.Failure)) {
-                            throw new NoWhenBranchMatchedException();
-                        } else {
-                            RemoteZipEntryReadResult.Failure failure = (RemoteZipEntryReadResult.Failure) remoteZipEntryReadResult;
-                            return RemoteZipEntryReadResult.Failure.copy$default(failure, null, null, addOrSaturating(success.getFetchedBytes(), failure.getFetchedBytes()), 3, null);
-                        }
-                    }
-                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                } else {
-                    long j4 = remoteZipEntryRangeReader$readToFile$12.J$0;
-                    file2 = (File) remoteZipEntryRangeReader$readToFile$12.L$2;
-                    remoteZipEntry2 = (RemoteZipEntry) remoteZipEntryRangeReader$readToFile$12.L$1;
-                    remoteZipEntryRangeSession2 = (RemoteZipEntryRangeSession) remoteZipEntryRangeReader$readToFile$12.L$0;
-                    ResultKt.throwOnFailure(obj);
-                    function12 = (Function1) remoteZipEntryRangeReader$readToFile$12.L$3;
-                    j2 = j4;
-                }
-                remoteZipEntryPreparationResult = (RemoteZipEntryPreparationResult) obj;
-                if (remoteZipEntryPreparationResult instanceof RemoteZipEntryPreparationResult.Success) {
-                    if (!(remoteZipEntryPreparationResult instanceof RemoteZipEntryPreparationResult.Failure)) {
-                        throw new NoWhenBranchMatchedException();
-                    }
-                    RemoteZipEntryPreparationResult.Failure failure2 = (RemoteZipEntryPreparationResult.Failure) remoteZipEntryPreparationResult;
-                    return new RemoteZipEntryReadResult.Failure(failure2.getCode(), failure2.getDetail(), failure2.getFetchedBytes());
-                }
-                final RemoteZipEntryPreparationResult.Success success3 = (RemoteZipEntryPreparationResult.Success) remoteZipEntryPreparationResult;
-                function12.invoke(Boxing.boxLong(success3.getFetchedBytes()));
-                RemoteZipPreparedEntry prepared = success3.getPrepared();
-                Function1<? super Long, Unit> function14 = new Function1() { // from class: com.arizona.launcher.updater.archive.orchestrator.RemoteZipEntryRangeReader$$ExternalSyntheticLambda2
-                    @Override // kotlin.jvm.functions.Function1
-                    public final Object invoke(Object obj2) {
-                        return RemoteZipEntryRangeReader.readToFile$lambda$1(Function1.this, this, success3, ((Long) obj2).longValue());
-                    }
-                };
-                remoteZipEntryRangeReader$readToFile$12.L$0 = SpillingKt.nullOutSpilledVariable(remoteZipEntryRangeSession2);
-                remoteZipEntryRangeReader$readToFile$12.L$1 = SpillingKt.nullOutSpilledVariable(remoteZipEntry2);
-                remoteZipEntryRangeReader$readToFile$12.L$2 = SpillingKt.nullOutSpilledVariable(file2);
-                remoteZipEntryRangeReader$readToFile$12.L$3 = SpillingKt.nullOutSpilledVariable(function12);
-                remoteZipEntryRangeReader$readToFile$12.L$4 = success3;
-                remoteZipEntryRangeReader$readToFile$12.J$0 = j2;
-                remoteZipEntryRangeReader$readToFile$12.label = 2;
-                Object readPreparedToFile = readPreparedToFile(remoteZipEntryRangeSession2, prepared, file2, function14, remoteZipEntryRangeReader$readToFile$12);
-                if (readPreparedToFile != coroutine_suspended) {
-                    success = success3;
-                    obj = readPreparedToFile;
-                    remoteZipEntryReadResult = (RemoteZipEntryReadResult) obj;
-                    if (!(remoteZipEntryReadResult instanceof RemoteZipEntryReadResult.Success)) {
-                    }
-                }
-                return coroutine_suspended;
-            }
-        }
-        remoteZipEntryRangeReader$readToFile$1 = new RemoteZipEntryRangeReader$readToFile$1(this, continuation);
-        RemoteZipEntryRangeReader$readToFile$1 remoteZipEntryRangeReader$readToFile$122 = remoteZipEntryRangeReader$readToFile$1;
-        Object obj2 = remoteZipEntryRangeReader$readToFile$122.result;
-        Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i = remoteZipEntryRangeReader$readToFile$122.label;
-        if (i != 0) {
-        }
-        remoteZipEntryPreparationResult = (RemoteZipEntryPreparationResult) obj2;
-        if (remoteZipEntryPreparationResult instanceof RemoteZipEntryPreparationResult.Success) {
-        }
+    public final java.lang.Object readToFile(com.arizona.launcher.updater.archive.orchestrator.RemoteZipEntryRangeSession r15, com.arizona.launcher.updater.archive.range.RemoteZipEntry r16, java.io.File r17, long r18, kotlin.jvm.functions.Function1<? super java.lang.Long, kotlin.Unit> r20, kotlin.coroutines.Continuation<? super com.arizona.launcher.updater.archive.orchestrator.RemoteZipEntryReadResult> r21) {
+        /*
+            Method dump skipped, instructions count: 336
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.arizona.launcher.updater.archive.orchestrator.RemoteZipEntryRangeReader.readToFile(com.arizona.launcher.updater.archive.orchestrator.RemoteZipEntryRangeSession, com.arizona.launcher.updater.archive.range.RemoteZipEntry, java.io.File, long, kotlin.jvm.functions.Function1, kotlin.coroutines.Continuation):java.lang.Object");
     }
 
-    public static /* synthetic */ Object readToFile$default(RemoteZipEntryRangeReader remoteZipEntryRangeReader, RemoteZipEntryRangeSession remoteZipEntryRangeSession, RemoteZipEntry remoteZipEntry, File file, long j, Function1 function1, Continuation continuation, int i, Object obj) {
+    public static Object readToFile$default(RemoteZipEntryRangeReader remoteZipEntryRangeReader, RemoteZipEntryRangeSession remoteZipEntryRangeSession, RemoteZipEntry remoteZipEntry, File file, long j, Function1 function1, Continuation continuation, int i, Object obj) {
         if ((i & 8) != 0) {
             j = remoteZipEntryRangeSession.getCentralDirectoryOffset();
         }
-        return remoteZipEntryRangeReader.readToFile(remoteZipEntryRangeSession, remoteZipEntry, file, j, (i & 16) != 0 ? new Function1() { // from class: com.arizona.launcher.updater.archive.orchestrator.RemoteZipEntryRangeReader$$ExternalSyntheticLambda1
-            @Override // kotlin.jvm.functions.Function1
+        return remoteZipEntryRangeReader.readToFile(remoteZipEntryRangeSession, remoteZipEntry, file, j, (i & 16) != 0 ? new Function1() {
+            @Override
             public final Object invoke(Object obj2) {
                 Unit unit;
                 ((Long) obj2).longValue();
@@ -348,138 +125,28 @@ public final class RemoteZipEntryRangeReader {
         } : function1, continuation);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit readToFile$lambda$1(Function1 function1, RemoteZipEntryRangeReader remoteZipEntryRangeReader, RemoteZipEntryPreparationResult.Success success, long j) {
+    static final Unit readToFile$lambda$1(Function1 function1, RemoteZipEntryRangeReader remoteZipEntryRangeReader, RemoteZipEntryPreparationResult.Success success, long j) {
         function1.invoke(Long.valueOf(remoteZipEntryRangeReader.addOrSaturating(success.getFetchedBytes(), j)));
         return Unit.INSTANCE;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0029  */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x005e  */
-    /* JADX WARN: Removed duplicated region for block: B:38:0x013b  */
-    /* JADX WARN: Removed duplicated region for block: B:40:0x014c  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final Object readPreparedToFile(RemoteZipEntryRangeSession remoteZipEntryRangeSession, RemoteZipPreparedEntry remoteZipPreparedEntry, final File file, final Function1<? super Long, Unit> function1, Continuation<? super RemoteZipEntryReadResult> continuation) {
-        RemoteZipEntryRangeReader$readPreparedToFile$1 remoteZipEntryRangeReader$readPreparedToFile$1;
-        int i;
-        final Ref.LongRef longRef;
-        final RemoteZipPreparedEntry remoteZipPreparedEntry2;
-        RemoteZipEntryRangeSession remoteZipEntryRangeSession2;
-        File file2;
-        Object stream;
-        Ref.ObjectRef objectRef;
-        RemoteZipEntryReadResult remoteZipEntryReadResult;
-        RemoteZipEntryRangeReader remoteZipEntryRangeReader = this;
-        if (continuation instanceof RemoteZipEntryRangeReader$readPreparedToFile$1) {
-            remoteZipEntryRangeReader$readPreparedToFile$1 = (RemoteZipEntryRangeReader$readPreparedToFile$1) continuation;
-            if ((remoteZipEntryRangeReader$readPreparedToFile$1.label & Integer.MIN_VALUE) != 0) {
-                remoteZipEntryRangeReader$readPreparedToFile$1.label -= Integer.MIN_VALUE;
-                RemoteZipEntryRangeReader$readPreparedToFile$1 remoteZipEntryRangeReader$readPreparedToFile$12 = remoteZipEntryRangeReader$readPreparedToFile$1;
-                Object obj = remoteZipEntryRangeReader$readPreparedToFile$12.result;
-                Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                i = remoteZipEntryRangeReader$readPreparedToFile$12.label;
-                if (i != 0) {
-                    ResultKt.throwOnFailure(obj);
-                    final RemoteZipEntry entry = remoteZipPreparedEntry.getEntry();
-                    File parentFile = file.getParentFile();
-                    if (parentFile != null && !parentFile.isDirectory() && !remoteZipEntryRangeReader.directoryCreator.createDirectories(parentFile)) {
-                        return new RemoteZipEntryReadResult.Failure(RemoteZipEntryReadErrorCode.IO_ERROR, null, 0L, 6, null);
-                    }
-                    if (file.exists() && !file.delete()) {
-                        return new RemoteZipEntryReadResult.Failure(RemoteZipEntryReadErrorCode.IO_ERROR, null, 0L, 6, null);
-                    }
-                    if (remoteZipPreparedEntry.getPayloadLength() == 0) {
-                        return remoteZipEntryRangeReader.writeDecompressed(file, entry, new ByteArrayInputStream(new byte[0]), 0L, entry.getPath(), remoteZipPreparedEntry.getExtraLength());
-                    }
-                    final Ref.ObjectRef objectRef2 = new Ref.ObjectRef();
-                    longRef = new Ref.LongRef();
-                    ArchiveByteRangeStreamer archiveByteRangeStreamer = remoteZipEntryRangeReader.streamer;
-                    ArchiveByteRangeRequest archiveByteRangeRequest = new ArchiveByteRangeRequest(remoteZipEntryRangeSession.getPackageId(), remoteZipEntryRangeSession.getRequestUrl(), remoteZipPreparedEntry.getPayloadStart(), remoteZipPreparedEntry.getPayloadEndExclusive() - 1, remoteZipEntryRangeSession.getArchiveSize(), remoteZipEntryRangeSession.getFence());
-                    remoteZipPreparedEntry2 = remoteZipPreparedEntry;
-                    Function1<? super InputStream, Unit> function12 = new Function1() { // from class: com.arizona.launcher.updater.archive.orchestrator.RemoteZipEntryRangeReader$$ExternalSyntheticLambda0
-                        @Override // kotlin.jvm.functions.Function1
-                        public final Object invoke(Object obj2) {
-                            return RemoteZipEntryRangeReader.readPreparedToFile$lambda$1(RemoteZipEntryRangeReader.this, file, entry, remoteZipPreparedEntry2, objectRef2, longRef, function1, (InputStream) obj2);
-                        }
-                    };
-                    remoteZipEntryRangeReader = this;
-                    remoteZipEntryRangeSession2 = remoteZipEntryRangeSession;
-                    remoteZipEntryRangeReader$readPreparedToFile$12.L$0 = remoteZipEntryRangeSession2;
-                    remoteZipEntryRangeReader$readPreparedToFile$12.L$1 = remoteZipPreparedEntry2;
-                    file2 = file;
-                    remoteZipEntryRangeReader$readPreparedToFile$12.L$2 = file2;
-                    remoteZipEntryRangeReader$readPreparedToFile$12.L$3 = SpillingKt.nullOutSpilledVariable(function1);
-                    remoteZipEntryRangeReader$readPreparedToFile$12.L$4 = SpillingKt.nullOutSpilledVariable(entry);
-                    remoteZipEntryRangeReader$readPreparedToFile$12.L$5 = SpillingKt.nullOutSpilledVariable(parentFile);
-                    remoteZipEntryRangeReader$readPreparedToFile$12.L$6 = objectRef2;
-                    remoteZipEntryRangeReader$readPreparedToFile$12.L$7 = longRef;
-                    remoteZipEntryRangeReader$readPreparedToFile$12.label = 1;
-                    stream = archiveByteRangeStreamer.stream(archiveByteRangeRequest, function12, remoteZipEntryRangeReader$readPreparedToFile$12);
-                    if (stream == coroutine_suspended) {
-                        return coroutine_suspended;
-                    }
-                    objectRef = objectRef2;
-                } else if (i != 1) {
-                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                } else {
-                    Ref.LongRef longRef2 = (Ref.LongRef) remoteZipEntryRangeReader$readPreparedToFile$12.L$7;
-                    objectRef = (Ref.ObjectRef) remoteZipEntryRangeReader$readPreparedToFile$12.L$6;
-                    File file3 = (File) remoteZipEntryRangeReader$readPreparedToFile$12.L$5;
-                    RemoteZipEntry remoteZipEntry = (RemoteZipEntry) remoteZipEntryRangeReader$readPreparedToFile$12.L$4;
-                    Function1 function13 = (Function1) remoteZipEntryRangeReader$readPreparedToFile$12.L$3;
-                    ResultKt.throwOnFailure(obj);
-                    stream = obj;
-                    remoteZipEntryRangeSession2 = (RemoteZipEntryRangeSession) remoteZipEntryRangeReader$readPreparedToFile$12.L$0;
-                    longRef = longRef2;
-                    file2 = (File) remoteZipEntryRangeReader$readPreparedToFile$12.L$2;
-                    remoteZipPreparedEntry2 = (RemoteZipPreparedEntry) remoteZipEntryRangeReader$readPreparedToFile$12.L$1;
-                }
-                ArchiveByteRangeStreamResult archiveByteRangeStreamResult = (ArchiveByteRangeStreamResult) stream;
-                remoteZipEntryReadResult = (RemoteZipEntryReadResult) objectRef.element;
-                if (!(remoteZipEntryReadResult instanceof RemoteZipEntryReadResult.Failure)) {
-                    file2.delete();
-                    return RemoteZipEntryReadResult.Failure.copy$default((RemoteZipEntryReadResult.Failure) remoteZipEntryReadResult, null, null, longRef.element, 3, null);
-                } else if (archiveByteRangeStreamResult instanceof ArchiveByteRangeStreamResult.Success) {
-                    ArchiveByteRangeStreamResult.Success success = (ArchiveByteRangeStreamResult.Success) archiveByteRangeStreamResult;
-                    if (!remoteZipEntryRangeReader.sameRepresentation(remoteZipEntryRangeSession2, success.getStrongEtag(), success.getEffectiveUrl())) {
-                        file2.delete();
-                        return new RemoteZipEntryReadResult.Failure(RemoteZipEntryReadErrorCode.REPRESENTATION_CHANGED, "ZIP representation changed during entry payload", longRef.element);
-                    } else if (success.getByteCount() != remoteZipPreparedEntry2.getPayloadLength() || longRef.element != remoteZipPreparedEntry2.getPayloadLength()) {
-                        file2.delete();
-                        return new RemoteZipEntryReadResult.Failure(RemoteZipEntryReadErrorCode.RANGE_FAILED, "entry payload length mismatch", longRef.element);
-                    } else if (remoteZipEntryReadResult instanceof RemoteZipEntryReadResult.Success) {
-                        return RemoteZipEntryReadResult.Success.copy$default((RemoteZipEntryReadResult.Success) remoteZipEntryReadResult, null, longRef.element, 1, null);
-                    } else {
-                        return new RemoteZipEntryReadResult.Failure(RemoteZipEntryReadErrorCode.IO_ERROR, null, longRef.element, 2, null);
-                    }
-                } else if (!(archiveByteRangeStreamResult instanceof ArchiveByteRangeStreamResult.Failure)) {
-                    throw new NoWhenBranchMatchedException();
-                } else {
-                    file2.delete();
-                    return remoteZipEntryRangeReader.toReadFailure((ArchiveByteRangeStreamResult.Failure) archiveByteRangeStreamResult, longRef.element);
-                }
-            }
-        }
-        remoteZipEntryRangeReader$readPreparedToFile$1 = new RemoteZipEntryRangeReader$readPreparedToFile$1(remoteZipEntryRangeReader, continuation);
-        RemoteZipEntryRangeReader$readPreparedToFile$1 remoteZipEntryRangeReader$readPreparedToFile$122 = remoteZipEntryRangeReader$readPreparedToFile$1;
-        Object obj2 = remoteZipEntryRangeReader$readPreparedToFile$122.result;
-        Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i = remoteZipEntryRangeReader$readPreparedToFile$122.label;
-        if (i != 0) {
-        }
-        ArchiveByteRangeStreamResult archiveByteRangeStreamResult2 = (ArchiveByteRangeStreamResult) stream;
-        remoteZipEntryReadResult = (RemoteZipEntryReadResult) objectRef.element;
-        if (!(remoteZipEntryReadResult instanceof RemoteZipEntryReadResult.Failure)) {
-        }
+    public final java.lang.Object readPreparedToFile(com.arizona.launcher.updater.archive.orchestrator.RemoteZipEntryRangeSession r24, com.arizona.launcher.updater.archive.orchestrator.RemoteZipPreparedEntry r25, final java.io.File r26, final kotlin.jvm.functions.Function1<? super java.lang.Long, kotlin.Unit> r27, kotlin.coroutines.Continuation<? super com.arizona.launcher.updater.archive.orchestrator.RemoteZipEntryReadResult> r28) {
+        /*
+            Method dump skipped, instructions count: 476
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.arizona.launcher.updater.archive.orchestrator.RemoteZipEntryRangeReader.readPreparedToFile(com.arizona.launcher.updater.archive.orchestrator.RemoteZipEntryRangeSession, com.arizona.launcher.updater.archive.orchestrator.RemoteZipPreparedEntry, java.io.File, kotlin.jvm.functions.Function1, kotlin.coroutines.Continuation):java.lang.Object");
     }
 
-    public static /* synthetic */ Object readPreparedToFile$default(RemoteZipEntryRangeReader remoteZipEntryRangeReader, RemoteZipEntryRangeSession remoteZipEntryRangeSession, RemoteZipPreparedEntry remoteZipPreparedEntry, File file, Function1 function1, Continuation continuation, int i, Object obj) {
+    public static Object readPreparedToFile$default(RemoteZipEntryRangeReader remoteZipEntryRangeReader, RemoteZipEntryRangeSession remoteZipEntryRangeSession, RemoteZipPreparedEntry remoteZipPreparedEntry, File file, Function1 function1, Continuation continuation, int i, Object obj) {
         Function1 function12 = function1;
         if ((i & 8) != 0) {
-            function12 = new Function1() { // from class: com.arizona.launcher.updater.archive.orchestrator.RemoteZipEntryRangeReader$$ExternalSyntheticLambda3
-                @Override // kotlin.jvm.functions.Function1
+            function12 = new Function1() {
+                @Override
                 public final Object invoke(Object obj2) {
                     Unit unit;
                     ((Long) obj2).longValue();
@@ -491,12 +158,10 @@ public final class RemoteZipEntryRangeReader {
         return remoteZipEntryRangeReader.readPreparedToFile(remoteZipEntryRangeSession, remoteZipPreparedEntry, file, function12, continuation);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Type inference failed for: r12v1, types: [T, com.arizona.launcher.updater.archive.orchestrator.RemoteZipEntryReadResult] */
-    public static final Unit readPreparedToFile$lambda$1(RemoteZipEntryRangeReader remoteZipEntryRangeReader, File file, RemoteZipEntry remoteZipEntry, RemoteZipPreparedEntry remoteZipPreparedEntry, Ref.ObjectRef objectRef, final Ref.LongRef longRef, final Function1 function1, InputStream input) {
+    static final Unit readPreparedToFile$lambda$1(RemoteZipEntryRangeReader remoteZipEntryRangeReader, File file, RemoteZipEntry remoteZipEntry, RemoteZipPreparedEntry remoteZipPreparedEntry, Ref.ObjectRef objectRef, final Ref.LongRef longRef, final Function1 function1, InputStream input) {
         Intrinsics.checkNotNullParameter(input, "input");
-        ProgressInputStream progressInputStream = new ProgressInputStream(input, new Function1() { // from class: com.arizona.launcher.updater.archive.orchestrator.RemoteZipEntryRangeReader$$ExternalSyntheticLambda4
-            @Override // kotlin.jvm.functions.Function1
+        ProgressInputStream progressInputStream = new ProgressInputStream(input, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 Unit readPreparedToFile$lambda$1$0;
                 readPreparedToFile$lambda$1$0 = RemoteZipEntryRangeReader.readPreparedToFile$lambda$1$0(Ref.LongRef.this, function1, ((Long) obj).longValue());
@@ -511,7 +176,6 @@ public final class RemoteZipEntryRangeReader {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit readPreparedToFile$lambda$1$0(Ref.LongRef longRef, Function1 function1, long j) {
         longRef.element = j;
         function1.invoke(Long.valueOf(j));
@@ -722,7 +386,7 @@ public final class RemoteZipEntryRangeReader {
         return new RemoteZipEntryReadResult.Failure(remoteZipEntryReadErrorCode, CollectionsKt.joinToString$default(CollectionsKt.listOfNotNull((Object[]) strArr), StringUtils.PROCESS_POSTFIX_DELIMITER, null, null, 0, null, null, 62, null), j);
     }
 
-    static /* synthetic */ RemoteZipEntryPreparationResult.Failure preparationFailure$default(RemoteZipEntryRangeReader remoteZipEntryRangeReader, RemoteZipEntryReadErrorCode remoteZipEntryReadErrorCode, String str, long j, int i, Object obj) {
+    static RemoteZipEntryPreparationResult.Failure preparationFailure$default(RemoteZipEntryRangeReader remoteZipEntryRangeReader, RemoteZipEntryReadErrorCode remoteZipEntryReadErrorCode, String str, long j, int i, Object obj) {
         if ((i & 4) != 0) {
             j = 0;
         }
@@ -829,11 +493,8 @@ public final class RemoteZipEntryRangeReader {
         return sb.toString();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: RemoteZipEntryRangeReader.kt */
     @Metadata(d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\t\n\u0000\n\u0002\u0010\b\n\u0002\b\u001c\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0000\b\u0082\b\u0018\u00002\u00020\u0001BG\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0005\u0012\u0006\u0010\u0007\u001a\u00020\u0003\u0012\u0006\u0010\b\u001a\u00020\u0003\u0012\u0006\u0010\t\u001a\u00020\u0003\u0012\u0006\u0010\n\u001a\u00020\u0005\u0012\u0006\u0010\u000b\u001a\u00020\u0005¢\u0006\u0004\b\f\u0010\rJ\t\u0010\u0018\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0019\u001a\u00020\u0005HÆ\u0003J\t\u0010\u001a\u001a\u00020\u0005HÆ\u0003J\t\u0010\u001b\u001a\u00020\u0003HÆ\u0003J\t\u0010\u001c\u001a\u00020\u0003HÆ\u0003J\t\u0010\u001d\u001a\u00020\u0003HÆ\u0003J\t\u0010\u001e\u001a\u00020\u0005HÆ\u0003J\t\u0010\u001f\u001a\u00020\u0005HÆ\u0003JY\u0010 \u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u00052\b\b\u0002\u0010\u0007\u001a\u00020\u00032\b\b\u0002\u0010\b\u001a\u00020\u00032\b\b\u0002\u0010\t\u001a\u00020\u00032\b\b\u0002\u0010\n\u001a\u00020\u00052\b\b\u0002\u0010\u000b\u001a\u00020\u0005HÆ\u0001J\u0014\u0010!\u001a\u00020\"2\b\u0010#\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010$\u001a\u00020\u0005HÖ\u0081\u0004J\n\u0010%\u001a\u00020&HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000fR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u0011R\u0011\u0010\u0006\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0012\u0010\u0011R\u0011\u0010\u0007\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u000fR\u0011\u0010\b\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0014\u0010\u000fR\u0011\u0010\t\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0015\u0010\u000fR\u0011\u0010\n\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0016\u0010\u0011R\u0011\u0010\u000b\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0017\u0010\u0011¨\u0006'"}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/RemoteZipEntryRangeReader$ParsedLocalHeader;", "", "signature", "", "flags", "", FirebaseAnalytics.Param.METHOD, "crc32", "compressedSize", "size", "nameLength", "extraLength", "<init>", "(JIIJJJII)V", "getSignature", "()J", "getFlags", "()I", "getMethod", "getCrc32", "getCompressedSize", "getSize", "getNameLength", "getExtraLength", "component1", "component2", "component3", "component4", "component5", "component6", "component7", "component8", "copy", "equals", "", "other", "hashCode", "toString", "", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public static final class ParsedLocalHeader {
+    private static final class ParsedLocalHeader {
         private final long compressedSize;
         private final long crc32;
         private final int extraLength;
@@ -843,7 +504,7 @@ public final class RemoteZipEntryRangeReader {
         private final long signature;
         private final long size;
 
-        public static /* synthetic */ ParsedLocalHeader copy$default(ParsedLocalHeader parsedLocalHeader, long j, int i, int i2, long j2, long j3, long j4, int i3, int i4, int i5, Object obj) {
+        public static ParsedLocalHeader copy$default(ParsedLocalHeader parsedLocalHeader, long j, int i, int i2, long j2, long j3, long j4, int i3, int i4, int i5, Object obj) {
             if ((i5 & 1) != 0) {
                 j = parsedLocalHeader.signature;
             }
@@ -956,11 +617,8 @@ public final class RemoteZipEntryRangeReader {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: RemoteZipEntryRangeReader.kt */
     @Metadata(d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\t\n\u0002\b\u0007\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u0012\n\u0002\b\u0003\b\u0002\u0018\u00002\u00020\u0001B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0001\u0012\u0006\u0010\u0003\u001a\u00020\u0004¢\u0006\u0004\b\u0005\u0010\u0006J\b\u0010\u000b\u001a\u00020\fH\u0016J \u0010\u000b\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\f2\u0006\u0010\u0010\u001a\u00020\fH\u0016R\u000e\u0010\u0002\u001a\u00020\u0001X\u0082\u0004¢\u0006\u0002\n\u0000R\u001e\u0010\b\u001a\u00020\u00042\u0006\u0010\u0007\u001a\u00020\u0004@BX\u0086\u000e¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\n¨\u0006\u0011"}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/RemoteZipEntryRangeReader$LimitedCompressedStream;", "Ljava/io/InputStream;", "delegate", "expectedBytes", "", "<init>", "(Ljava/io/InputStream;J)V", "value", "remaining", "getRemaining", "()J", "read", "", "buffer", "", TypedValues.CycleType.S_WAVE_OFFSET, "length", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public static final class LimitedCompressedStream extends InputStream {
+    private static final class LimitedCompressedStream extends InputStream {
         private final InputStream delegate;
         private long remaining;
 
@@ -974,7 +632,7 @@ public final class RemoteZipEntryRangeReader {
             return this.remaining;
         }
 
-        @Override // java.io.InputStream
+        @Override
         public int read() {
             int read;
             if (this.remaining > 0 && (read = this.delegate.read()) >= 0) {
@@ -984,7 +642,7 @@ public final class RemoteZipEntryRangeReader {
             return -1;
         }
 
-        @Override // java.io.InputStream
+        @Override
         public int read(byte[] buffer, int i, int i2) {
             Intrinsics.checkNotNullParameter(buffer, "buffer");
             long j = this.remaining;
@@ -1000,16 +658,12 @@ public final class RemoteZipEntryRangeReader {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: RemoteZipEntryRangeReader.kt */
     @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0010\t\n\u0002\u0010\u0002\n\u0002\b\u0004\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u0012\n\u0002\b\u0006\b\u0002\u0018\u00002\u00020\u0001B#\u0012\u0006\u0010\u0002\u001a\u00020\u0001\u0012\u0012\u0010\u0003\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u00060\u0004¢\u0006\u0004\b\u0007\u0010\bJ\b\u0010\n\u001a\u00020\u000bH\u0016J \u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u000b2\u0006\u0010\u000f\u001a\u00020\u000bH\u0016J\u0018\u0010\u0010\u001a\u00020\u00052\u0006\u0010\u0011\u001a\u00020\u00052\u0006\u0010\u0012\u001a\u00020\u0005H\u0002R\u000e\u0010\u0002\u001a\u00020\u0001X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\u0003\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u00060\u0004X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\u0013"}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/RemoteZipEntryRangeReader$ProgressInputStream;", "Ljava/io/InputStream;", "delegate", "onProgress", "Lkotlin/Function1;", "", "", "<init>", "(Ljava/io/InputStream;Lkotlin/jvm/functions/Function1;)V", "consumed", "read", "", "buffer", "", TypedValues.CycleType.S_WAVE_OFFSET, "length", "safeAdd", "first", "second", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public static final class ProgressInputStream extends InputStream {
+    private static final class ProgressInputStream extends InputStream {
         private long consumed;
         private final InputStream delegate;
         private final Function1<Long, Unit> onProgress;
 
-        /* JADX WARN: Multi-variable type inference failed */
         public ProgressInputStream(InputStream delegate, Function1<? super Long, Unit> onProgress) {
             Intrinsics.checkNotNullParameter(delegate, "delegate");
             Intrinsics.checkNotNullParameter(onProgress, "onProgress");
@@ -1017,7 +671,7 @@ public final class RemoteZipEntryRangeReader {
             this.onProgress = onProgress;
         }
 
-        @Override // java.io.InputStream
+        @Override
         public int read() {
             int read = this.delegate.read();
             if (read >= 0) {
@@ -1028,7 +682,7 @@ public final class RemoteZipEntryRangeReader {
             return read;
         }
 
-        @Override // java.io.InputStream
+        @Override
         public int read(byte[] buffer, int i, int i2) {
             Intrinsics.checkNotNullParameter(buffer, "buffer");
             int read = this.delegate.read(buffer, i, i2);
@@ -1049,34 +703,39 @@ public final class RemoteZipEntryRangeReader {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: RemoteZipEntryRangeReader.kt */
     @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\b\u0002\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007¨\u0006\b"}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/RemoteZipEntryRangeReader$EntryReadAbort;", "Ljava/io/IOException;", "result", "Lcom/arizona/launcher/updater/archive/orchestrator/RemoteZipEntryReadResult$Failure;", "<init>", "(Lcom/arizona/launcher/updater/archive/orchestrator/RemoteZipEntryReadResult$Failure;)V", "getResult", "()Lcom/arizona/launcher/updater/archive/orchestrator/RemoteZipEntryReadResult$Failure;", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public static final class EntryReadAbort extends IOException {
+    private static final class EntryReadAbort extends IOException {
         private final RemoteZipEntryReadResult.Failure result;
 
         public final RemoteZipEntryReadResult.Failure getResult() {
             return this.result;
         }
 
-        /* JADX WARN: Illegal instructions before constructor call */
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        public EntryReadAbort(RemoteZipEntryReadResult.Failure result) {
-            super(r0 == null ? result.getCode().name() : r0);
-            Intrinsics.checkNotNullParameter(result, "result");
-            String detail = result.getDetail();
-            this.result = result;
+        public EntryReadAbort(com.arizona.launcher.updater.archive.orchestrator.RemoteZipEntryReadResult.Failure r2) {
+            /*
+                r1 = this;
+                java.lang.String r0 = "result"
+                kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r2, r0)
+                java.lang.String r0 = r2.getDetail()
+                if (r0 != 0) goto L14
+                com.arizona.launcher.updater.archive.orchestrator.RemoteZipEntryReadErrorCode r0 = r2.getCode()
+                java.lang.String r0 = r0.name()
+            L14:
+                r1.<init>(r0)
+                r1.result = r2
+                return
+            */
+            throw new UnsupportedOperationException("Method not decompiled: com.arizona.launcher.updater.archive.orchestrator.RemoteZipEntryRangeReader.EntryReadAbort.<init>(com.arizona.launcher.updater.archive.orchestrator.RemoteZipEntryReadResult$Failure):void");
         }
     }
 
-    /* compiled from: RemoteZipEntryRangeReader.kt */
     @Metadata(d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\t\n\u0000\n\u0002\u0010\b\n\u0002\b\u0006\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0082\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0007X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\u0007X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u0007X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\u0007X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\u0007X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u000eX\u0086T¢\u0006\u0002\n\u0000R\u0011\u0010\u000f\u001a\u00020\u0010¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0012¨\u0006\u0013"}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/RemoteZipEntryRangeReader$Companion;", "", "<init>", "()V", "LOCAL_HEADER_SIGNATURE", "", "LOCAL_HEADER_FIXED_SIZE", "", "EXTRA_FIELD_HEADER_SIZE", "ZIP64_EXTRA_FIELD_ID", "UTF8_FLAG", "DATA_DESCRIPTOR_FLAG", "BUFFER_SIZE", "HEX_DIGITS", "", "CP437", "Ljava/nio/charset/Charset;", "getCP437", "()Ljava/nio/charset/Charset;", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     private static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

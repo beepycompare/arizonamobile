@@ -9,19 +9,18 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
-/* loaded from: classes4.dex */
 class CrashlyticsAppQualitySessionsStore {
     private static final String AQS_SESSION_ID_FILENAME_PREFIX = "aqs.";
-    private static final FilenameFilter AQS_SESSION_ID_FILE_FILTER = new FilenameFilter() { // from class: com.google.firebase.crashlytics.internal.common.CrashlyticsAppQualitySessionsStore$$ExternalSyntheticLambda0
-        @Override // java.io.FilenameFilter
+    private static final FilenameFilter AQS_SESSION_ID_FILE_FILTER = new FilenameFilter() {
+        @Override
         public final boolean accept(File file, String str) {
             boolean startsWith;
             startsWith = str.startsWith(CrashlyticsAppQualitySessionsStore.AQS_SESSION_ID_FILENAME_PREFIX);
             return startsWith;
         }
     };
-    private static final Comparator<File> FILE_RECENCY_COMPARATOR = new Comparator() { // from class: com.google.firebase.crashlytics.internal.common.CrashlyticsAppQualitySessionsStore$$ExternalSyntheticLambda1
-        @Override // java.util.Comparator
+    private static final Comparator<File> FILE_RECENCY_COMPARATOR = new Comparator() {
+        @Override
         public final int compare(Object obj, Object obj2) {
             int compare;
             compare = Long.compare(((File) obj2).lastModified(), ((File) obj).lastModified());
@@ -32,8 +31,7 @@ class CrashlyticsAppQualitySessionsStore {
     private String sessionId = null;
     private String appQualitySessionId = null;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public CrashlyticsAppQualitySessionsStore(FileStore fileStore) {
+    CrashlyticsAppQualitySessionsStore(FileStore fileStore) {
         this.fileStore = fileStore;
     }
 

@@ -14,7 +14,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.elements.keyboard.customKeyboard.KeyboardEditText;
 import ru.mrlargha.feature.current_container.R;
-/* loaded from: classes6.dex */
 public final class AuctionCurrentContainerBinding implements ViewBinding {
     public final LinearLayout acBetBg;
     public final AppCompatImageView acExitButton;
@@ -100,7 +99,7 @@ public final class AuctionCurrentContainerBinding implements ViewBinding {
         this.ccVerticalMenuName = guideline13;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

@@ -9,7 +9,6 @@ import io.reactivex.internal.functions.ObjectHelper;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class CompletableSubject extends Completable implements CompletableObserver {
     static final CompletableDisposable[] EMPTY = new CompletableDisposable[0];
     static final CompletableDisposable[] TERMINATED = new CompletableDisposable[0];
@@ -25,14 +24,14 @@ public final class CompletableSubject extends Completable implements Completable
     CompletableSubject() {
     }
 
-    @Override // io.reactivex.CompletableObserver
+    @Override
     public void onSubscribe(Disposable disposable) {
         if (this.observers.get() == TERMINATED) {
             disposable.dispose();
         }
     }
 
-    @Override // io.reactivex.CompletableObserver
+    @Override
     public void onError(Throwable th) {
         ObjectHelper.requireNonNull(th, "onError called with null. Null values are generally not allowed in 2.x operators and sources.");
         if (this.once.compareAndSet(false, true)) {
@@ -45,7 +44,7 @@ public final class CompletableSubject extends Completable implements Completable
         RxJavaPlugins.onError(th);
     }
 
-    @Override // io.reactivex.CompletableObserver, io.reactivex.MaybeObserver
+    @Override
     public void onComplete() {
         if (this.once.compareAndSet(false, true)) {
             for (CompletableDisposable completableDisposable : this.observers.getAndSet(TERMINATED)) {
@@ -54,7 +53,7 @@ public final class CompletableSubject extends Completable implements Completable
         }
     }
 
-    @Override // io.reactivex.Completable
+    @Override
     protected void subscribeActual(CompletableObserver completableObserver) {
         CompletableDisposable completableDisposable = new CompletableDisposable(completableObserver, this);
         completableObserver.onSubscribe(completableDisposable);
@@ -146,9 +145,7 @@ public final class CompletableSubject extends Completable implements Completable
         return this.observers.get().length;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class CompletableDisposable extends AtomicReference<CompletableSubject> implements Disposable {
+    static final class CompletableDisposable extends AtomicReference<CompletableSubject> implements Disposable {
         private static final long serialVersionUID = -7650903191002190468L;
         final CompletableObserver downstream;
 
@@ -157,7 +154,7 @@ public final class CompletableSubject extends Completable implements Completable
             lazySet(completableSubject);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             CompletableSubject andSet = getAndSet(null);
             if (andSet != null) {
@@ -165,7 +162,7 @@ public final class CompletableSubject extends Completable implements Completable
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return get() == null;
         }

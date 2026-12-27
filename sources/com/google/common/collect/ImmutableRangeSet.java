@@ -19,7 +19,6 @@ import java.util.Objects;
 import java.util.stream.Collector;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class ImmutableRangeSet<C extends Comparable> extends AbstractRangeSet<C> implements Serializable {
     @CheckForNull
     @LazyInit
@@ -28,29 +27,28 @@ public final class ImmutableRangeSet<C extends Comparable> extends AbstractRange
     private static final ImmutableRangeSet<Comparable<?>> EMPTY = new ImmutableRangeSet<>(ImmutableList.of());
     private static final ImmutableRangeSet<Comparable<?>> ALL = new ImmutableRangeSet<>(ImmutableList.of(Range.all()));
 
-    @Override // com.google.common.collect.AbstractRangeSet, com.google.common.collect.RangeSet
-    public /* bridge */ /* synthetic */ void clear() {
+    @Override
+    public void clear() {
         super.clear();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.collect.AbstractRangeSet, com.google.common.collect.RangeSet
-    public /* bridge */ /* synthetic */ boolean contains(Comparable value) {
+    @Override
+    public boolean contains(Comparable value) {
         return super.contains(value);
     }
 
-    @Override // com.google.common.collect.AbstractRangeSet, com.google.common.collect.RangeSet
-    public /* bridge */ /* synthetic */ boolean enclosesAll(RangeSet other) {
+    @Override
+    public boolean enclosesAll(RangeSet other) {
         return super.enclosesAll(other);
     }
 
-    @Override // com.google.common.collect.AbstractRangeSet, com.google.common.collect.RangeSet
-    public /* bridge */ /* synthetic */ boolean enclosesAll(Iterable ranges) {
+    @Override
+    public boolean enclosesAll(Iterable ranges) {
         return super.enclosesAll(ranges);
     }
 
-    @Override // com.google.common.collect.AbstractRangeSet, com.google.common.collect.RangeSet
-    public /* bridge */ /* synthetic */ boolean equals(@CheckForNull Object obj) {
+    @Override
+    public boolean equals(@CheckForNull Object obj) {
         return super.equals(obj);
     }
 
@@ -111,7 +109,7 @@ public final class ImmutableRangeSet<C extends Comparable> extends AbstractRange
         this.complement = complement;
     }
 
-    @Override // com.google.common.collect.AbstractRangeSet, com.google.common.collect.RangeSet
+    @Override
     public boolean intersects(Range<C> otherRange) {
         int binarySearch = SortedLists.binarySearch(this.ranges, new ImmutableRangeMap$$ExternalSyntheticLambda1(), otherRange.lowerBound, Ordering.natural(), SortedLists.KeyPresentBehavior.ANY_PRESENT, SortedLists.KeyAbsentBehavior.NEXT_HIGHER);
         if (binarySearch >= this.ranges.size() || !this.ranges.get(binarySearch).isConnected(otherRange) || this.ranges.get(binarySearch).intersection(otherRange).isEmpty()) {
@@ -124,13 +122,13 @@ public final class ImmutableRangeSet<C extends Comparable> extends AbstractRange
         return true;
     }
 
-    @Override // com.google.common.collect.AbstractRangeSet, com.google.common.collect.RangeSet
+    @Override
     public boolean encloses(Range<C> otherRange) {
         int binarySearch = SortedLists.binarySearch(this.ranges, new ImmutableRangeMap$$ExternalSyntheticLambda1(), otherRange.lowerBound, Ordering.natural(), SortedLists.KeyPresentBehavior.ANY_PRESENT, SortedLists.KeyAbsentBehavior.NEXT_LOWER);
         return binarySearch != -1 && this.ranges.get(binarySearch).encloses(otherRange);
     }
 
-    @Override // com.google.common.collect.AbstractRangeSet, com.google.common.collect.RangeSet
+    @Override
     @CheckForNull
     public Range<C> rangeContaining(C value) {
         int binarySearch = SortedLists.binarySearch(this.ranges, new ImmutableRangeMap$$ExternalSyntheticLambda1(), Cut.belowValue(value), Ordering.natural(), SortedLists.KeyPresentBehavior.ANY_PRESENT, SortedLists.KeyAbsentBehavior.NEXT_LOWER);
@@ -143,7 +141,7 @@ public final class ImmutableRangeSet<C extends Comparable> extends AbstractRange
         return null;
     }
 
-    @Override // com.google.common.collect.RangeSet
+    @Override
     public Range<C> span() {
         if (this.ranges.isEmpty()) {
             throw new NoSuchElementException();
@@ -153,48 +151,48 @@ public final class ImmutableRangeSet<C extends Comparable> extends AbstractRange
         return Range.create(cut, immutableList.get(immutableList.size() - 1).upperBound);
     }
 
-    @Override // com.google.common.collect.AbstractRangeSet, com.google.common.collect.RangeSet
+    @Override
     public boolean isEmpty() {
         return this.ranges.isEmpty();
     }
 
-    @Override // com.google.common.collect.AbstractRangeSet, com.google.common.collect.RangeSet
+    @Override
     @Deprecated
     public void add(Range<C> range) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // com.google.common.collect.AbstractRangeSet, com.google.common.collect.RangeSet
+    @Override
     @Deprecated
     public void addAll(RangeSet<C> other) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // com.google.common.collect.AbstractRangeSet, com.google.common.collect.RangeSet
+    @Override
     @Deprecated
     public void addAll(Iterable<Range<C>> other) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // com.google.common.collect.AbstractRangeSet, com.google.common.collect.RangeSet
+    @Override
     @Deprecated
     public void remove(Range<C> range) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // com.google.common.collect.AbstractRangeSet, com.google.common.collect.RangeSet
+    @Override
     @Deprecated
     public void removeAll(RangeSet<C> other) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // com.google.common.collect.AbstractRangeSet, com.google.common.collect.RangeSet
+    @Override
     @Deprecated
     public void removeAll(Iterable<Range<C>> other) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // com.google.common.collect.RangeSet
+    @Override
     public ImmutableSet<Range<C>> asRanges() {
         if (this.ranges.isEmpty()) {
             return ImmutableSet.of();
@@ -202,7 +200,7 @@ public final class ImmutableRangeSet<C extends Comparable> extends AbstractRange
         return new RegularImmutableSortedSet(this.ranges, Range.rangeLexOrdering());
     }
 
-    @Override // com.google.common.collect.RangeSet
+    @Override
     public ImmutableSet<Range<C>> asDescendingSetOfRanges() {
         if (this.ranges.isEmpty()) {
             return ImmutableSet.of();
@@ -210,16 +208,13 @@ public final class ImmutableRangeSet<C extends Comparable> extends AbstractRange
         return new RegularImmutableSortedSet(this.ranges.reverse(), Range.rangeLexOrdering().reverse());
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public final class ComplementRanges extends ImmutableList<Range<C>> {
+    private final class ComplementRanges extends ImmutableList<Range<C>> {
         private final boolean positiveBoundedAbove;
         private final boolean positiveBoundedBelow;
         private final int size;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.ImmutableCollection
-        public boolean isPartialView() {
+        @Override
+        boolean isPartialView() {
             return true;
         }
 
@@ -233,12 +228,12 @@ public final class ImmutableRangeSet<C extends Comparable> extends AbstractRange
             this.size = hasUpperBound ? size + 1 : size;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+        @Override
         public int size() {
             return this.size;
         }
 
-        @Override // java.util.List
+        @Override
         public Range<C> get(int index) {
             Cut<C> cut;
             Cut<C> cut2;
@@ -256,14 +251,13 @@ public final class ImmutableRangeSet<C extends Comparable> extends AbstractRange
             return Range.create(cut, cut2);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.ImmutableList, com.google.common.collect.ImmutableCollection
-        public Object writeReplace() {
+        @Override
+        Object writeReplace() {
             return super.writeReplace();
         }
     }
 
-    @Override // com.google.common.collect.RangeSet
+    @Override
     public ImmutableRangeSet<C> complement() {
         ImmutableRangeSet<C> immutableRangeSet = this.complement;
         if (immutableRangeSet != null) {
@@ -320,12 +314,11 @@ public final class ImmutableRangeSet<C extends Comparable> extends AbstractRange
         if (i == 0) {
             return ImmutableList.of();
         }
-        return (ImmutableList<Range<C>>) new ImmutableList<Range<C>>(this) { // from class: com.google.common.collect.ImmutableRangeSet.1
-            final /* synthetic */ ImmutableRangeSet this$0;
+        return (ImmutableList<Range<C>>) new ImmutableList<Range<C>>(this) {
+            final ImmutableRangeSet this$0;
 
-            /* JADX INFO: Access modifiers changed from: package-private */
-            @Override // com.google.common.collect.ImmutableCollection
-            public boolean isPartialView() {
+            @Override
+            boolean isPartialView() {
                 return true;
             }
 
@@ -333,26 +326,25 @@ public final class ImmutableRangeSet<C extends Comparable> extends AbstractRange
                 this.this$0 = this;
             }
 
-            @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+            @Override
             public int size() {
                 return i;
             }
 
-            @Override // java.util.List
+            @Override
             public Range<C> get(int index) {
                 Preconditions.checkElementIndex(index, i);
                 return (index == 0 || index == i + (-1)) ? ((Range) this.this$0.ranges.get(index + binarySearch)).intersection(range) : (Range) this.this$0.ranges.get(index + binarySearch);
             }
 
-            /* JADX INFO: Access modifiers changed from: package-private */
-            @Override // com.google.common.collect.ImmutableList, com.google.common.collect.ImmutableCollection
-            public Object writeReplace() {
+            @Override
+            Object writeReplace() {
                 return super.writeReplace();
             }
         };
     }
 
-    @Override // com.google.common.collect.RangeSet
+    @Override
     public ImmutableRangeSet<C> subRangeSet(Range<C> range) {
         if (!isEmpty()) {
             Range<C> span = span();
@@ -385,30 +377,24 @@ public final class ImmutableRangeSet<C extends Comparable> extends AbstractRange
         return new AsSet(domain);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public final class AsSet extends ImmutableSortedSet<C> {
+    private final class AsSet extends ImmutableSortedSet<C> {
         private final DiscreteDomain<C> domain;
         @CheckForNull
         @LazyInit
         private transient Integer size;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.common.collect.ImmutableSortedSet
-        public /* bridge */ /* synthetic */ ImmutableSortedSet headSetImpl(Object toElement, boolean inclusive) {
+        @Override
+        ImmutableSortedSet headSetImpl(Object toElement, boolean inclusive) {
             return headSetImpl((AsSet) ((Comparable) toElement), inclusive);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.common.collect.ImmutableSortedSet
-        /* bridge */ /* synthetic */ ImmutableSortedSet subSetImpl(Object fromElement, boolean fromInclusive, Object toElement, boolean toInclusive) {
+        @Override
+        ImmutableSortedSet subSetImpl(Object fromElement, boolean fromInclusive, Object toElement, boolean toInclusive) {
             return subSetImpl((boolean) ((Comparable) fromElement), fromInclusive, (boolean) ((Comparable) toElement), toInclusive);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.common.collect.ImmutableSortedSet
-        /* bridge */ /* synthetic */ ImmutableSortedSet tailSetImpl(Object fromElement, boolean inclusive) {
+        @Override
+        ImmutableSortedSet tailSetImpl(Object fromElement, boolean inclusive) {
             return tailSetImpl((AsSet) ((Comparable) fromElement), inclusive);
         }
 
@@ -417,7 +403,7 @@ public final class ImmutableRangeSet<C extends Comparable> extends AbstractRange
             this.domain = domain;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public int size() {
             Integer num = this.size;
             if (num == null) {
@@ -435,9 +421,9 @@ public final class ImmutableRangeSet<C extends Comparable> extends AbstractRange
             return num.intValue();
         }
 
-        @Override // com.google.common.collect.ImmutableSortedSet, com.google.common.collect.ImmutableSet, com.google.common.collect.ImmutableCollection, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set, java.util.NavigableSet, com.google.common.collect.SortedIterable
+        @Override
         public UnmodifiableIterator<C> iterator() {
-            return new AbstractIterator<C>() { // from class: com.google.common.collect.ImmutableRangeSet.AsSet.1
+            return new AbstractIterator<C>() {
                 Iterator<C> elemItr = Iterators.emptyIterator();
                 final Iterator<Range<C>> rangeItr;
 
@@ -445,8 +431,7 @@ public final class ImmutableRangeSet<C extends Comparable> extends AbstractRange
                     this.rangeItr = ImmutableRangeSet.this.ranges.iterator();
                 }
 
-                /* JADX INFO: Access modifiers changed from: protected */
-                @Override // com.google.common.collect.AbstractIterator
+                @Override
                 @CheckForNull
                 public C computeNext() {
                     while (!this.elemItr.hasNext()) {
@@ -461,9 +446,9 @@ public final class ImmutableRangeSet<C extends Comparable> extends AbstractRange
             };
         }
 
-        @Override // com.google.common.collect.ImmutableSortedSet, java.util.NavigableSet
+        @Override
         public UnmodifiableIterator<C> descendingIterator() {
-            return new AbstractIterator<C>() { // from class: com.google.common.collect.ImmutableRangeSet.AsSet.2
+            return new AbstractIterator<C>() {
                 Iterator<C> elemItr = Iterators.emptyIterator();
                 final Iterator<Range<C>> rangeItr;
 
@@ -471,8 +456,7 @@ public final class ImmutableRangeSet<C extends Comparable> extends AbstractRange
                     this.rangeItr = ImmutableRangeSet.this.ranges.reverse().iterator();
                 }
 
-                /* JADX INFO: Access modifiers changed from: protected */
-                @Override // com.google.common.collect.AbstractIterator
+                @Override
                 @CheckForNull
                 public C computeNext() {
                     while (!this.elemItr.hasNext()) {
@@ -506,7 +490,7 @@ public final class ImmutableRangeSet<C extends Comparable> extends AbstractRange
             return subSet(Range.downTo(fromElement, BoundType.forBoolean(inclusive)));
         }
 
-        @Override // com.google.common.collect.ImmutableCollection, java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean contains(@CheckForNull Object o) {
             if (o == null) {
                 return false;
@@ -518,10 +502,8 @@ public final class ImmutableRangeSet<C extends Comparable> extends AbstractRange
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.common.collect.ImmutableSortedSet
-        public int indexOf(@CheckForNull Object target) {
+        @Override
+        int indexOf(@CheckForNull Object target) {
             if (contains(target)) {
                 Comparable comparable = (Comparable) Objects.requireNonNull(target);
                 UnmodifiableIterator it = ImmutableRangeSet.this.ranges.iterator();
@@ -540,25 +522,23 @@ public final class ImmutableRangeSet<C extends Comparable> extends AbstractRange
             return -1;
         }
 
-        @Override // com.google.common.collect.ImmutableSortedSet
+        @Override
         ImmutableSortedSet<C> createDescendingSet() {
             return new DescendingImmutableSortedSet(this);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.ImmutableCollection
-        public boolean isPartialView() {
+        @Override
+        boolean isPartialView() {
             return ImmutableRangeSet.this.ranges.isPartialView();
         }
 
-        @Override // java.util.AbstractCollection
+        @Override
         public String toString() {
             return ImmutableRangeSet.this.ranges.toString();
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.ImmutableSortedSet, com.google.common.collect.ImmutableSet, com.google.common.collect.ImmutableCollection
-        public Object writeReplace() {
+        @Override
+        Object writeReplace() {
             return new AsSetSerializedForm(ImmutableRangeSet.this.ranges, this.domain);
         }
 
@@ -567,7 +547,6 @@ public final class ImmutableRangeSet<C extends Comparable> extends AbstractRange
         }
     }
 
-    /* loaded from: classes4.dex */
     private static class AsSetSerializedForm<C extends Comparable> implements Serializable {
         private final DiscreteDomain<C> domain;
         private final ImmutableList<Range<C>> ranges;
@@ -590,7 +569,6 @@ public final class ImmutableRangeSet<C extends Comparable> extends AbstractRange
         return new Builder<>();
     }
 
-    /* loaded from: classes4.dex */
     public static class Builder<C extends Comparable<?>> {
         private final List<Range<C>> ranges = Lists.newArrayList();
 
@@ -611,8 +589,7 @@ public final class ImmutableRangeSet<C extends Comparable> extends AbstractRange
             return this;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public Builder<C> combine(Builder<C> builder) {
+        Builder<C> combine(Builder<C> builder) {
             addAll(builder.ranges);
             return this;
         }
@@ -643,7 +620,6 @@ public final class ImmutableRangeSet<C extends Comparable> extends AbstractRange
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class SerializedForm<C extends Comparable> implements Serializable {
         private final ImmutableList<Range<C>> ranges;
 

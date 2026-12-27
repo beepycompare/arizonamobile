@@ -14,7 +14,6 @@ import kotlin.annotation.AnnotationTarget;
 import kotlin.annotation.MustBeDocumented;
 import kotlin.annotation.Repeatable;
 import kotlin.jvm.internal.RepeatableContainer;
-/* compiled from: Preview.kt */
 @Target({ElementType.METHOD, ElementType.ANNOTATION_TYPE})
 @Deprecated(message = "Use androidx.compose.ui.tooling.preview.Preview from org.jetbrains.compose.ui:ui-tooling-preview module instead", replaceWith = @ReplaceWith(expression = "Preview", imports = {"androidx.compose.ui.tooling.preview.Preview"}))
 @kotlin.annotation.Target(allowedTargets = {AnnotationTarget.ANNOTATION_CLASS, AnnotationTarget.FUNCTION})
@@ -25,17 +24,14 @@ import kotlin.jvm.internal.RepeatableContainer;
 @Repeatable
 @Documented
 @java.lang.annotation.Repeatable(Container.class)
-/* loaded from: classes6.dex */
 public @interface Preview {
 
-    /* compiled from: Preview.kt */
     @Target({ElementType.METHOD, ElementType.ANNOTATION_TYPE})
     @Metadata(k = 3, mv = {2, 2, 0}, xi = 48)
     @kotlin.annotation.Target(allowedTargets = {AnnotationTarget.ANNOTATION_CLASS, AnnotationTarget.FUNCTION})
     @Retention(RetentionPolicy.CLASS)
     @kotlin.annotation.Retention(AnnotationRetention.BINARY)
     @RepeatableContainer
-    /* loaded from: classes6.dex */
     public @interface Container {
         Preview[] value();
     }

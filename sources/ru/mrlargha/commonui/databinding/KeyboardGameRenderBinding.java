@@ -11,7 +11,6 @@ import android.widget.RelativeLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class KeyboardGameRenderBinding implements ViewBinding {
     public final Button mainButBinder;
     public final Button mainButInputNext;
@@ -35,7 +34,7 @@ public final class KeyboardGameRenderBinding implements ViewBinding {
         this.mainSv = mainSv;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public RelativeLayout getRoot() {
         return this.rootView;
     }

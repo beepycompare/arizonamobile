@@ -2,7 +2,6 @@ package com.androidplot.ui;
 
 import android.graphics.RectF;
 import java.util.Iterator;
-/* loaded from: classes3.dex */
 public class FixedTableModel extends TableModel {
     private float cellHeight;
     private float cellWidth;
@@ -13,7 +12,7 @@ public class FixedTableModel extends TableModel {
         setCellHeight(f2);
     }
 
-    @Override // com.androidplot.ui.TableModel
+    @Override
     public Iterator<RectF> getIterator(RectF rectF, int i) {
         return new FixedTableModelIterator(this, rectF, i);
     }
@@ -34,7 +33,6 @@ public class FixedTableModel extends TableModel {
         this.cellHeight = f;
     }
 
-    /* loaded from: classes3.dex */
     private class FixedTableModelIterator implements Iterator<RectF> {
         private int lastElement;
         private RectF lastRect;
@@ -49,7 +47,7 @@ public class FixedTableModel extends TableModel {
             this.lastRect = new RectF(rectF.left, rectF.top, rectF.left + fixedTableModel.getCellWidth(), rectF.top + fixedTableModel.getCellHeight());
         }
 
-        @Override // java.util.Iterator
+        @Override
         public boolean hasNext() {
             if (this.lastElement < this.numElements) {
                 return (isColumnFinished() && isRowFinished()) ? false : true;
@@ -65,8 +63,7 @@ public class FixedTableModel extends TableModel {
             return this.lastRect.right + this.model.getCellWidth() > this.tableRect.width();
         }
 
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // java.util.Iterator
+        @Override
         public RectF next() {
             try {
                 int i = this.lastElement;
@@ -119,17 +116,14 @@ public class FixedTableModel extends TableModel {
             rectF.offsetTo(rectF.left, this.lastRect.bottom);
         }
 
-        @Override // java.util.Iterator
+        @Override
         public void remove() {
             throw new UnsupportedOperationException();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: com.androidplot.ui.FixedTableModel$1  reason: invalid class name */
-    /* loaded from: classes3.dex */
-    public static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$androidplot$ui$TableOrder;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$androidplot$ui$TableOrder;
 
         static {
             int[] iArr = new int[TableOrder.values().length];

@@ -2,13 +2,14 @@ package com.google.android.gms.internal.common;
 
 import java.util.Iterator;
 import java.util.NoSuchElementException;
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
 abstract class zzk implements Iterator {
     private Object zza;
     private int zzb = 2;
 
-    @Override // java.util.Iterator
+    protected zzk() {
+    }
+
+    @Override
     public final boolean hasNext() {
         zzr.zza(this.zzb != 4);
         int i = this.zzb;
@@ -30,7 +31,7 @@ abstract class zzk implements Iterator {
         throw null;
     }
 
-    @Override // java.util.Iterator
+    @Override
     public final Object next() {
         if (hasNext()) {
             this.zzb = 2;
@@ -41,15 +42,14 @@ abstract class zzk implements Iterator {
         throw new NoSuchElementException();
     }
 
-    @Override // java.util.Iterator
+    @Override
     public final void remove() {
         throw new UnsupportedOperationException();
     }
 
     protected abstract Object zza();
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final Object zzb() {
+    protected final Object zzb() {
         this.zzb = 3;
         return null;
     }

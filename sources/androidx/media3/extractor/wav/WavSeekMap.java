@@ -3,7 +3,6 @@ package androidx.media3.extractor.wav;
 import androidx.media3.common.util.Util;
 import androidx.media3.extractor.SeekMap;
 import androidx.media3.extractor.SeekPoint;
-/* loaded from: classes3.dex */
 final class WavSeekMap implements SeekMap {
     private final long blockCount;
     private final long durationUs;
@@ -11,7 +10,7 @@ final class WavSeekMap implements SeekMap {
     private final int framesPerBlock;
     private final WavFormat wavFormat;
 
-    @Override // androidx.media3.extractor.SeekMap
+    @Override
     public boolean isSeekable() {
         return true;
     }
@@ -25,12 +24,12 @@ final class WavSeekMap implements SeekMap {
         this.durationUs = blockIndexToTimeUs(j3);
     }
 
-    @Override // androidx.media3.extractor.SeekMap
+    @Override
     public long getDurationUs() {
         return this.durationUs;
     }
 
-    @Override // androidx.media3.extractor.SeekMap
+    @Override
     public SeekMap.SeekPoints getSeekPoints(long j) {
         long constrainValue = Util.constrainValue((this.wavFormat.frameRateHz * j) / (this.framesPerBlock * 1000000), 0L, this.blockCount - 1);
         long j2 = this.firstBlockPosition + (this.wavFormat.blockSize * constrainValue);

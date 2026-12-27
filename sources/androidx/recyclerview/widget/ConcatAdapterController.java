@@ -15,9 +15,7 @@ import java.util.Collections;
 import java.util.IdentityHashMap;
 import java.util.Iterator;
 import java.util.List;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes3.dex */
-public class ConcatAdapterController implements NestedAdapterWrapper.Callback {
+class ConcatAdapterController implements NestedAdapterWrapper.Callback {
     private final ConcatAdapter mConcatAdapter;
     private final ConcatAdapter.Config.StableIdMode mStableIdMode;
     private final StableIdStorage mStableIdStorage;
@@ -27,8 +25,7 @@ public class ConcatAdapterController implements NestedAdapterWrapper.Callback {
     private List<NestedAdapterWrapper> mWrappers = new ArrayList();
     private WrapperAndLocalPosition mReusableHolder = new WrapperAndLocalPosition();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ConcatAdapterController(ConcatAdapter concatAdapter, ConcatAdapter.Config config) {
+    ConcatAdapterController(ConcatAdapter concatAdapter, ConcatAdapter.Config config) {
         this.mConcatAdapter = concatAdapter;
         if (config.isolateViewTypes) {
             this.mViewTypeStorage = new ViewTypeStorage.IsolatedViewTypeStorage();
@@ -65,13 +62,11 @@ public class ConcatAdapterController implements NestedAdapterWrapper.Callback {
         return -1;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean addAdapter(RecyclerView.Adapter<RecyclerView.ViewHolder> adapter) {
+    boolean addAdapter(RecyclerView.Adapter<RecyclerView.ViewHolder> adapter) {
         return addAdapter(this.mWrappers.size(), adapter);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean addAdapter(int i, RecyclerView.Adapter<RecyclerView.ViewHolder> adapter) {
+    boolean addAdapter(int i, RecyclerView.Adapter<RecyclerView.ViewHolder> adapter) {
         if (i < 0 || i > this.mWrappers.size()) {
             throw new IndexOutOfBoundsException("Index must be between 0 and " + this.mWrappers.size() + ". Given:" + i);
         }
@@ -98,8 +93,7 @@ public class ConcatAdapterController implements NestedAdapterWrapper.Callback {
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean removeAdapter(RecyclerView.Adapter<RecyclerView.ViewHolder> adapter) {
+    boolean removeAdapter(RecyclerView.Adapter<RecyclerView.ViewHolder> adapter) {
         int indexOfWrapper = indexOfWrapper(adapter);
         if (indexOfWrapper == -1) {
             return false;
@@ -136,39 +130,39 @@ public class ConcatAdapterController implements NestedAdapterWrapper.Callback {
         return itemId;
     }
 
-    @Override // androidx.recyclerview.widget.NestedAdapterWrapper.Callback
+    @Override
     public void onChanged(NestedAdapterWrapper nestedAdapterWrapper) {
         this.mConcatAdapter.notifyDataSetChanged();
         calculateAndUpdateStateRestorationPolicy();
     }
 
-    @Override // androidx.recyclerview.widget.NestedAdapterWrapper.Callback
+    @Override
     public void onItemRangeChanged(NestedAdapterWrapper nestedAdapterWrapper, int i, int i2) {
         this.mConcatAdapter.notifyItemRangeChanged(i + countItemsBefore(nestedAdapterWrapper), i2);
     }
 
-    @Override // androidx.recyclerview.widget.NestedAdapterWrapper.Callback
+    @Override
     public void onItemRangeChanged(NestedAdapterWrapper nestedAdapterWrapper, int i, int i2, Object obj) {
         this.mConcatAdapter.notifyItemRangeChanged(i + countItemsBefore(nestedAdapterWrapper), i2, obj);
     }
 
-    @Override // androidx.recyclerview.widget.NestedAdapterWrapper.Callback
+    @Override
     public void onItemRangeInserted(NestedAdapterWrapper nestedAdapterWrapper, int i, int i2) {
         this.mConcatAdapter.notifyItemRangeInserted(i + countItemsBefore(nestedAdapterWrapper), i2);
     }
 
-    @Override // androidx.recyclerview.widget.NestedAdapterWrapper.Callback
+    @Override
     public void onItemRangeRemoved(NestedAdapterWrapper nestedAdapterWrapper, int i, int i2) {
         this.mConcatAdapter.notifyItemRangeRemoved(i + countItemsBefore(nestedAdapterWrapper), i2);
     }
 
-    @Override // androidx.recyclerview.widget.NestedAdapterWrapper.Callback
+    @Override
     public void onItemRangeMoved(NestedAdapterWrapper nestedAdapterWrapper, int i, int i2) {
         int countItemsBefore = countItemsBefore(nestedAdapterWrapper);
         this.mConcatAdapter.notifyItemMoved(i + countItemsBefore, i2 + countItemsBefore);
     }
 
-    @Override // androidx.recyclerview.widget.NestedAdapterWrapper.Callback
+    @Override
     public void onStateRestorationPolicyChanged(NestedAdapterWrapper nestedAdapterWrapper) {
         calculateAndUpdateStateRestorationPolicy();
     }
@@ -380,9 +374,7 @@ public class ConcatAdapterController implements NestedAdapterWrapper.Callback {
         return this.mStableIdMode != ConcatAdapter.Config.StableIdMode.NO_STABLE_IDS;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes3.dex */
-    public static class WrapperAndLocalPosition {
+    static class WrapperAndLocalPosition {
         boolean mInUse;
         int mLocalPosition;
         NestedAdapterWrapper mWrapper;

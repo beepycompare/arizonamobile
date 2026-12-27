@@ -2,7 +2,6 @@ package com.google.firebase.crashlytics.internal.model;
 
 import com.google.firebase.crashlytics.internal.model.CrashlyticsReport;
 import com.google.firebase.encoders.annotations.Encodable;
-/* loaded from: classes4.dex */
 final class AutoValue_CrashlyticsReport_Session_Event_Application_Execution_BinaryImage extends CrashlyticsReport.Session.Event.Application.Execution.BinaryImage {
     private final long baseAddress;
     private final String name;
@@ -16,22 +15,22 @@ final class AutoValue_CrashlyticsReport_Session_Event_Application_Execution_Bina
         this.uuid = str2;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.Execution.BinaryImage
+    @Override
     public long getBaseAddress() {
         return this.baseAddress;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.Execution.BinaryImage
+    @Override
     public long getSize() {
         return this.size;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.Execution.BinaryImage
+    @Override
     public String getName() {
         return this.name;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.Execution.BinaryImage
+    @Override
     @Encodable.Ignore
     public String getUuid() {
         return this.uuid;
@@ -63,30 +62,31 @@ final class AutoValue_CrashlyticsReport_Session_Event_Application_Execution_Bina
         return (str == null ? 0 : str.hashCode()) ^ hashCode;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class Builder extends CrashlyticsReport.Session.Event.Application.Execution.BinaryImage.Builder {
+    static final class Builder extends CrashlyticsReport.Session.Event.Application.Execution.BinaryImage.Builder {
         private long baseAddress;
         private String name;
         private byte set$0;
         private long size;
         private String uuid;
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.Execution.BinaryImage.Builder
+        Builder() {
+        }
+
+        @Override
         public CrashlyticsReport.Session.Event.Application.Execution.BinaryImage.Builder setBaseAddress(long j) {
             this.baseAddress = j;
             this.set$0 = (byte) (this.set$0 | 1);
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.Execution.BinaryImage.Builder
+        @Override
         public CrashlyticsReport.Session.Event.Application.Execution.BinaryImage.Builder setSize(long j) {
             this.size = j;
             this.set$0 = (byte) (this.set$0 | 2);
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.Execution.BinaryImage.Builder
+        @Override
         public CrashlyticsReport.Session.Event.Application.Execution.BinaryImage.Builder setName(String str) {
             if (str == null) {
                 throw new NullPointerException("Null name");
@@ -95,13 +95,13 @@ final class AutoValue_CrashlyticsReport_Session_Event_Application_Execution_Bina
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.Execution.BinaryImage.Builder
+        @Override
         public CrashlyticsReport.Session.Event.Application.Execution.BinaryImage.Builder setUuid(String str) {
             this.uuid = str;
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.Execution.BinaryImage.Builder
+        @Override
         public CrashlyticsReport.Session.Event.Application.Execution.BinaryImage build() {
             if (this.set$0 != 3 || this.name == null) {
                 StringBuilder sb = new StringBuilder();

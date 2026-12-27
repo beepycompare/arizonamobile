@@ -17,35 +17,30 @@ import kotlinx.coroutines.flow.MutableStateFlow;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
 import ru.mrlargha.feature.mobile.databinding.MpArizonaRentAddPageBinding;
 import ru.mrlargha.feature.mobile.presentation.page.rent.models.ArizonaRentCreateAdModel;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: ArizonaRentAddPage.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
 @DebugMetadata(c = "ru.mrlargha.feature.mobile.presentation.page.rent.ArizonaRentAddPage$setupControllers$1$1", f = "ArizonaRentAddPage.kt", i = {}, l = {413}, m = "invokeSuspend", n = {}, nl = {-1}, s = {}, v = 2)
-/* loaded from: classes6.dex */
-public final class ArizonaRentAddPage$setupControllers$1$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-    final /* synthetic */ MpArizonaRentAddPageBinding $this_with;
+final class ArizonaRentAddPage$setupControllers$1$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+    final MpArizonaRentAddPageBinding $this_with;
     int label;
-    final /* synthetic */ ArizonaRentAddPage this$0;
+    final ArizonaRentAddPage this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ArizonaRentAddPage$setupControllers$1$1(ArizonaRentAddPage arizonaRentAddPage, MpArizonaRentAddPageBinding mpArizonaRentAddPageBinding, Continuation<? super ArizonaRentAddPage$setupControllers$1$1> continuation) {
+    ArizonaRentAddPage$setupControllers$1$1(ArizonaRentAddPage arizonaRentAddPage, MpArizonaRentAddPageBinding mpArizonaRentAddPageBinding, Continuation<? super ArizonaRentAddPage$setupControllers$1$1> continuation) {
         super(2, continuation);
         this.this$0 = arizonaRentAddPage;
         this.$this_with = mpArizonaRentAddPageBinding;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         return new ArizonaRentAddPage$setupControllers$1$1(this.this$0, this.$this_with, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
         return ((ArizonaRentAddPage$setupControllers$1$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         MutableStateFlow mutableStateFlow;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
@@ -55,9 +50,9 @@ public final class ArizonaRentAddPage$setupControllers$1$1 extends SuspendLambda
             mutableStateFlow = this.this$0.adState;
             final MpArizonaRentAddPageBinding mpArizonaRentAddPageBinding = this.$this_with;
             this.label = 1;
-            if (mutableStateFlow.collect(new FlowCollector() { // from class: ru.mrlargha.feature.mobile.presentation.page.rent.ArizonaRentAddPage$setupControllers$1$1.1
-                @Override // kotlinx.coroutines.flow.FlowCollector
-                public /* bridge */ /* synthetic */ Object emit(Object obj2, Continuation continuation) {
+            if (mutableStateFlow.collect(new FlowCollector() {
+                @Override
+                public Object emit(Object obj2, Continuation continuation) {
                     return emit((ArizonaRentCreateAdModel) obj2, (Continuation<? super Unit>) continuation);
                 }
 

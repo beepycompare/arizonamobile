@@ -21,8 +21,6 @@ import java.io.FileDescriptor;
 import java.io.PrintWriter;
 import java.util.Collections;
 import java.util.Set;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class NonGmsServiceBrokerClient implements Api.Client, ServiceConnection {
     private static final String zaa = "NonGmsServiceBrokerClient";
     private final String zab;
@@ -55,7 +53,7 @@ public final class NonGmsServiceBrokerClient implements Api.Client, ServiceConne
         String.valueOf(z);
     }
 
-    @Override // com.google.android.gms.common.api.Api.Client
+    @Override
     public final void connect(BaseGmsClient.ConnectionProgressReportCallbacks connectionProgressReportCallbacks) {
         zae();
         zaf("Connect started.");
@@ -87,7 +85,7 @@ public final class NonGmsServiceBrokerClient implements Api.Client, ServiceConne
         }
     }
 
-    @Override // com.google.android.gms.common.api.Api.Client
+    @Override
     public final void disconnect() {
         zae();
         zaf("Disconnect called.");
@@ -99,11 +97,11 @@ public final class NonGmsServiceBrokerClient implements Api.Client, ServiceConne
         this.zai = null;
     }
 
-    @Override // com.google.android.gms.common.api.Api.Client
+    @Override
     public final void dump(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
     }
 
-    @Override // com.google.android.gms.common.api.Api.Client
+    @Override
     public final Feature[] getAvailableFeatures() {
         return new Feature[0];
     }
@@ -113,7 +111,7 @@ public final class NonGmsServiceBrokerClient implements Api.Client, ServiceConne
         return this.zai;
     }
 
-    @Override // com.google.android.gms.common.api.Api.Client
+    @Override
     public final String getEndpointPackageName() {
         String str = this.zab;
         if (str != null) {
@@ -124,92 +122,92 @@ public final class NonGmsServiceBrokerClient implements Api.Client, ServiceConne
         return componentName.getPackageName();
     }
 
-    @Override // com.google.android.gms.common.api.Api.Client
+    @Override
     public final String getLastDisconnectMessage() {
         return this.zak;
     }
 
-    @Override // com.google.android.gms.common.api.Api.Client
+    @Override
     public final int getMinApkVersion() {
         return 0;
     }
 
-    @Override // com.google.android.gms.common.api.Api.Client
+    @Override
     public final void getRemoteService(IAccountAccessor iAccountAccessor, Set<Scope> set) {
     }
 
-    @Override // com.google.android.gms.common.api.Api.Client
+    @Override
     public final Feature[] getRequiredFeatures() {
         return new Feature[0];
     }
 
-    @Override // com.google.android.gms.common.api.Api.Client
+    @Override
     public final Set<Scope> getScopesForConnectionlessNonSignIn() {
         return Collections.emptySet();
     }
 
-    @Override // com.google.android.gms.common.api.Api.Client
+    @Override
     public final IBinder getServiceBrokerBinder() {
         return null;
     }
 
-    @Override // com.google.android.gms.common.api.Api.Client
+    @Override
     public final Intent getSignInIntent() {
         return new Intent();
     }
 
-    @Override // com.google.android.gms.common.api.Api.Client
+    @Override
     public final boolean isConnected() {
         zae();
         return this.zai != null;
     }
 
-    @Override // com.google.android.gms.common.api.Api.Client
+    @Override
     public final boolean isConnecting() {
         zae();
         return this.zaj;
     }
 
-    @Override // android.content.ServiceConnection
+    @Override
     public final void onServiceConnected(ComponentName componentName, final IBinder iBinder) {
-        this.zag.post(new Runnable() { // from class: com.google.android.gms.common.api.internal.zacb
-            @Override // java.lang.Runnable
-            public final /* synthetic */ void run() {
+        this.zag.post(new Runnable() {
+            @Override
+            public final void run() {
                 NonGmsServiceBrokerClient.this.zac(iBinder);
             }
         });
     }
 
-    @Override // android.content.ServiceConnection
+    @Override
     public final void onServiceDisconnected(ComponentName componentName) {
-        this.zag.post(new Runnable() { // from class: com.google.android.gms.common.api.internal.zaca
-            @Override // java.lang.Runnable
-            public final /* synthetic */ void run() {
+        this.zag.post(new Runnable() {
+            @Override
+            public final void run() {
                 NonGmsServiceBrokerClient.this.zad();
             }
         });
     }
 
-    @Override // com.google.android.gms.common.api.Api.Client
+    @Override
     public final void onUserSignOut(BaseGmsClient.SignOutCallbacks signOutCallbacks) {
     }
 
-    @Override // com.google.android.gms.common.api.Api.Client
+    @Override
     public final boolean providesSignIn() {
         return false;
     }
 
-    @Override // com.google.android.gms.common.api.Api.Client
+    @Override
     public final boolean requiresAccount() {
         return false;
     }
 
-    @Override // com.google.android.gms.common.api.Api.Client
+    @Override
     public final boolean requiresGooglePlayServices() {
         return false;
     }
 
-    @Override // com.google.android.gms.common.api.Api.Client
+    @Override
     public final boolean requiresSignIn() {
         return false;
     }
@@ -222,52 +220,64 @@ public final class NonGmsServiceBrokerClient implements Api.Client, ServiceConne
         this.zam = attributionSourceWrapper;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zac(IBinder iBinder) {
+    final void zac(IBinder iBinder) {
         this.zaj = false;
         this.zai = iBinder;
         zaf("Connected.");
         this.zaf.onConnected(new Bundle());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zad() {
+    final void zad() {
         this.zaj = false;
         this.zai = null;
         zaf("Disconnected.");
         this.zaf.onConnectionSuspended(1);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:7:0x001e, code lost:
-        if (r6 != null) goto L6;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private NonGmsServiceBrokerClient(Context context, Looper looper, String str, String str2, ComponentName componentName, ConnectionCallbacks connectionCallbacks, OnConnectionFailedListener onConnectionFailedListener) {
-        this.zaj = false;
-        this.zak = null;
-        this.zae = context;
-        this.zag = new com.google.android.gms.internal.base.zao(looper);
-        this.zaf = connectionCallbacks;
-        this.zah = onConnectionFailedListener;
-        if (str != null && str2 != null) {
-            if (componentName == null) {
-                componentName = null;
-                this.zab = str;
-                this.zac = str2;
-                this.zad = componentName;
-                return;
-            }
-            throw new AssertionError("Must specify either package or component, but not both");
-        }
+    private NonGmsServiceBrokerClient(android.content.Context r2, android.os.Looper r3, java.lang.String r4, java.lang.String r5, android.content.ComponentName r6, com.google.android.gms.common.api.internal.ConnectionCallbacks r7, com.google.android.gms.common.api.internal.OnConnectionFailedListener r8) {
+        /*
+            r1 = this;
+            r1.<init>()
+            r0 = 0
+            r1.zaj = r0
+            r0 = 0
+            r1.zak = r0
+            r1.zae = r2
+            com.google.android.gms.internal.base.zao r2 = new com.google.android.gms.internal.base.zao
+            r2.<init>(r3)
+            r1.zag = r2
+            r1.zaf = r7
+            r1.zah = r8
+            if (r4 == 0) goto L1e
+            if (r5 == 0) goto L1e
+            if (r6 != 0) goto L27
+            r6 = r0
+            goto L20
+        L1e:
+            if (r6 == 0) goto L27
+        L20:
+            r1.zab = r4
+            r1.zac = r5
+            r1.zad = r6
+            return
+        L27:
+            java.lang.AssertionError r1 = new java.lang.AssertionError
+            java.lang.String r2 = "Must specify either package or component, but not both"
+            r1.<init>(r2)
+            throw r1
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.gms.common.api.internal.NonGmsServiceBrokerClient.<init>(android.content.Context, android.os.Looper, java.lang.String, java.lang.String, android.content.ComponentName, com.google.android.gms.common.api.internal.ConnectionCallbacks, com.google.android.gms.common.api.internal.OnConnectionFailedListener):void");
     }
 
     public NonGmsServiceBrokerClient(Context context, Looper looper, String str, String str2, ConnectionCallbacks connectionCallbacks, OnConnectionFailedListener onConnectionFailedListener) {
         this(context, looper, str, str2, null, connectionCallbacks, onConnectionFailedListener);
     }
 
-    @Override // com.google.android.gms.common.api.Api.Client
+    @Override
     public final void disconnect(String str) {
         zae();
         this.zak = str;

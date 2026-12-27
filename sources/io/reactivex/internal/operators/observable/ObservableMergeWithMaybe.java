@@ -12,7 +12,6 @@ import io.reactivex.internal.util.AtomicThrowable;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class ObservableMergeWithMaybe<T> extends AbstractObservableWithUpstream<T, T> {
     final MaybeSource<? extends T> other;
 
@@ -21,7 +20,7 @@ public final class ObservableMergeWithMaybe<T> extends AbstractObservableWithUps
         this.other = maybeSource;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     protected void subscribeActual(Observer<? super T> observer) {
         MergeWithObserver mergeWithObserver = new MergeWithObserver(observer);
         observer.onSubscribe(mergeWithObserver);
@@ -29,7 +28,6 @@ public final class ObservableMergeWithMaybe<T> extends AbstractObservableWithUps
         this.other.subscribe(mergeWithObserver.otherObserver);
     }
 
-    /* loaded from: classes5.dex */
     static final class MergeWithObserver<T> extends AtomicInteger implements Observer<T>, Disposable {
         static final int OTHER_STATE_CONSUMED_OR_EMPTY = 2;
         static final int OTHER_STATE_HAS_VALUE = 1;
@@ -48,12 +46,12 @@ public final class ObservableMergeWithMaybe<T> extends AbstractObservableWithUps
             this.downstream = observer;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             DisposableHelper.setOnce(this.mainDisposable, disposable);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             if (compareAndSet(0, 1)) {
                 this.downstream.onNext(t);
@@ -69,7 +67,7 @@ public final class ObservableMergeWithMaybe<T> extends AbstractObservableWithUps
             drainLoop();
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             if (this.error.addThrowable(th)) {
                 DisposableHelper.dispose(this.otherObserver);
@@ -79,18 +77,18 @@ public final class ObservableMergeWithMaybe<T> extends AbstractObservableWithUps
             RxJavaPlugins.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             this.mainDone = true;
             drain();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return DisposableHelper.isDisposed(this.mainDisposable.get());
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.disposed = true;
             DisposableHelper.dispose(this.mainDisposable);
@@ -183,7 +181,6 @@ public final class ObservableMergeWithMaybe<T> extends AbstractObservableWithUps
             this.queue = null;
         }
 
-        /* loaded from: classes5.dex */
         static final class OtherObserver<T> extends AtomicReference<Disposable> implements MaybeObserver<T> {
             private static final long serialVersionUID = -2935427570954647017L;
             final MergeWithObserver<T> parent;
@@ -192,22 +189,22 @@ public final class ObservableMergeWithMaybe<T> extends AbstractObservableWithUps
                 this.parent = mergeWithObserver;
             }
 
-            @Override // io.reactivex.MaybeObserver
+            @Override
             public void onSubscribe(Disposable disposable) {
                 DisposableHelper.setOnce(this, disposable);
             }
 
-            @Override // io.reactivex.MaybeObserver
+            @Override
             public void onSuccess(T t) {
                 this.parent.otherSuccess(t);
             }
 
-            @Override // io.reactivex.MaybeObserver
+            @Override
             public void onError(Throwable th) {
                 this.parent.otherError(th);
             }
 
-            @Override // io.reactivex.MaybeObserver
+            @Override
             public void onComplete() {
                 this.parent.otherComplete();
             }

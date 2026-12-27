@@ -10,8 +10,6 @@ import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import java.util.Locale;
 import org.json.JSONException;
 import org.json.JSONObject;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class WebImage extends AbstractSafeParcelable {
     public static final Parcelable.Creator<WebImage> CREATOR = new zah();
     final int zaa;
@@ -19,8 +17,7 @@ public final class WebImage extends AbstractSafeParcelable {
     private final int zac;
     private final int zad;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public WebImage(int i, Uri uri, int i2, int i3) {
+    WebImage(int i, Uri uri, int i2, int i3) {
         this.zaa = i;
         this.zab = uri;
         this.zac = i2;
@@ -71,7 +68,7 @@ public final class WebImage extends AbstractSafeParcelable {
         return String.format(Locale.US, "Image %dx%d %s", Integer.valueOf(this.zac), Integer.valueOf(this.zad), this.zab.toString());
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public void writeToParcel(Parcel parcel, int i) {
         int i2 = this.zaa;
         int beginObjectHeader = SafeParcelWriter.beginObjectHeader(parcel);
@@ -96,18 +93,28 @@ public final class WebImage extends AbstractSafeParcelable {
         }
     }
 
-    /* JADX WARN: Illegal instructions before constructor call */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public WebImage(JSONObject jSONObject) throws IllegalArgumentException {
-        this(r0, jSONObject.optInt("width", 0), jSONObject.optInt("height", 0));
-        Uri uri = Uri.EMPTY;
-        if (jSONObject.has(ImagesContract.URL)) {
-            try {
-                uri = Uri.parse(jSONObject.getString(ImagesContract.URL));
-            } catch (JSONException unused) {
-            }
-        }
+    public WebImage(org.json.JSONObject r5) throws java.lang.IllegalArgumentException {
+        /*
+            r4 = this;
+            android.net.Uri r0 = android.net.Uri.EMPTY
+            java.lang.String r1 = "url"
+            boolean r2 = r5.has(r1)
+            if (r2 == 0) goto L12
+            java.lang.String r1 = r5.getString(r1)     // Catch: org.json.JSONException -> L12
+            android.net.Uri r0 = android.net.Uri.parse(r1)     // Catch: org.json.JSONException -> L12
+        L12:
+            java.lang.String r1 = "width"
+            r2 = 0
+            int r1 = r5.optInt(r1, r2)
+            java.lang.String r3 = "height"
+            int r5 = r5.optInt(r3, r2)
+            r4.<init>(r0, r1, r5)
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.gms.common.images.WebImage.<init>(org.json.JSONObject):void");
     }
 }

@@ -10,7 +10,6 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.concurrent.locks.ReentrantReadWriteLock;
-/* loaded from: classes3.dex */
 public class SimpleXYSeries implements EditableXYSeries, OrderedXYSeries, PlotListener {
     private ReentrantReadWriteLock lock;
     private volatile String title;
@@ -18,7 +17,6 @@ public class SimpleXYSeries implements EditableXYSeries, OrderedXYSeries, PlotLi
     private volatile LinkedList<Number> xVals;
     private volatile LinkedList<Number> yVals;
 
-    /* loaded from: classes3.dex */
     public enum ArrayFormat {
         Y_VALS_ONLY,
         XY_VALS_INTERLEAVED
@@ -37,7 +35,7 @@ public class SimpleXYSeries implements EditableXYSeries, OrderedXYSeries, PlotLi
         this(asNumberList(numberArr), arrayFormat, str);
     }
 
-    @Override // com.androidplot.xy.OrderedXYSeries
+    @Override
     public OrderedXYSeries.XOrder getXOrder() {
         return this.xOrder;
     }
@@ -46,12 +44,12 @@ public class SimpleXYSeries implements EditableXYSeries, OrderedXYSeries, PlotLi
         this.xOrder = xOrder;
     }
 
-    @Override // com.androidplot.PlotListener
+    @Override
     public void onBeforeDraw(Plot plot, Canvas canvas) {
         this.lock.readLock().lock();
     }
 
-    @Override // com.androidplot.PlotListener
+    @Override
     public void onAfterDraw(Plot plot, Canvas canvas) {
         this.lock.readLock().unlock();
     }
@@ -126,11 +124,8 @@ public class SimpleXYSeries implements EditableXYSeries, OrderedXYSeries, PlotLi
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: com.androidplot.xy.SimpleXYSeries$1  reason: invalid class name */
-    /* loaded from: classes3.dex */
-    public static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$androidplot$xy$SimpleXYSeries$ArrayFormat;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$androidplot$xy$SimpleXYSeries$ArrayFormat;
 
         static {
             int[] iArr = new int[ArrayFormat.values().length];
@@ -146,7 +141,7 @@ public class SimpleXYSeries implements EditableXYSeries, OrderedXYSeries, PlotLi
         }
     }
 
-    @Override // com.androidplot.xy.EditableXYSeries
+    @Override
     public void setX(Number number, int i) {
         this.lock.writeLock().lock();
         try {
@@ -156,7 +151,7 @@ public class SimpleXYSeries implements EditableXYSeries, OrderedXYSeries, PlotLi
         }
     }
 
-    @Override // com.androidplot.xy.EditableXYSeries
+    @Override
     public void setY(Number number, int i) {
         this.lock.writeLock().lock();
         try {
@@ -166,7 +161,7 @@ public class SimpleXYSeries implements EditableXYSeries, OrderedXYSeries, PlotLi
         }
     }
 
-    @Override // com.androidplot.xy.EditableXYSeries
+    @Override
     public void resize(int i) {
         try {
             this.lock.writeLock().lock();
@@ -246,7 +241,7 @@ public class SimpleXYSeries implements EditableXYSeries, OrderedXYSeries, PlotLi
         }
     }
 
-    @Override // com.androidplot.Series
+    @Override
     public String getTitle() {
         return this.title;
     }
@@ -260,7 +255,7 @@ public class SimpleXYSeries implements EditableXYSeries, OrderedXYSeries, PlotLi
         }
     }
 
-    @Override // com.androidplot.xy.XYSeries
+    @Override
     public int size() {
         if (this.yVals != null) {
             return this.yVals.size();
@@ -268,12 +263,12 @@ public class SimpleXYSeries implements EditableXYSeries, OrderedXYSeries, PlotLi
         return 0;
     }
 
-    @Override // com.androidplot.xy.XYSeries
+    @Override
     public Number getX(int i) {
         return this.xVals != null ? this.xVals.get(i) : Integer.valueOf(i);
     }
 
-    @Override // com.androidplot.xy.XYSeries
+    @Override
     public Number getY(int i) {
         return this.yVals.get(i);
     }

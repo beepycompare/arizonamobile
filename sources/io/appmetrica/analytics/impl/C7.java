@@ -3,11 +3,8 @@ package io.appmetrica.analytics.impl;
 import com.google.firebase.remoteconfig.RemoteConfigConstants;
 import io.appmetrica.analytics.coreutils.internal.services.FrameworkDetector;
 import io.appmetrica.analytics.networktasks.internal.CommonUrlParts;
-/* loaded from: classes5.dex */
 public final class C7 {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final String f495a;
+    public final String f494a;
     public final String b;
     public final String c;
     public final String d;
@@ -23,7 +20,7 @@ public final class C7 {
     public final String n;
 
     public C7(Hb hb) {
-        this.f495a = hb.c("dId");
+        this.f494a = hb.c("dId");
         this.b = hb.c("uId");
         this.c = hb.c("analyticsSdkVersionName");
         this.d = hb.c("kitBuildNumber");
@@ -42,11 +39,11 @@ public final class C7 {
     }
 
     public final String toString() {
-        return "DbNetworkTaskConfig{deviceId='" + this.f495a + "', uuid='" + this.b + "', analyticsSdkVersionName='" + this.c + "', kitBuildNumber='" + this.d + "', kitBuildType='" + this.e + "', appVersion='" + this.f + "', appDebuggable='" + this.g + "', appBuildNumber='" + this.h + "', osVersion='" + this.i + "', osApiLevel='" + this.j + "', locale='" + this.k + "', deviceRootStatus='" + this.l + "', appFramework='" + this.m + "', attributionId='" + this.n + "'}";
+        return "DbNetworkTaskConfig{deviceId='" + this.f494a + "', uuid='" + this.b + "', analyticsSdkVersionName='" + this.c + "', kitBuildNumber='" + this.d + "', kitBuildType='" + this.e + "', appVersion='" + this.f + "', appDebuggable='" + this.g + "', appBuildNumber='" + this.h + "', osVersion='" + this.i + "', osApiLevel='" + this.j + "', locale='" + this.k + "', deviceRootStatus='" + this.l + "', appFramework='" + this.m + "', attributionId='" + this.n + "'}";
     }
 
     public C7() {
-        this.f495a = null;
+        this.f494a = null;
         this.b = null;
         this.c = null;
         this.d = null;

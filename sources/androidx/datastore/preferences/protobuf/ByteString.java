@@ -23,7 +23,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.NoSuchElementException;
 @CheckReturnValue
-/* loaded from: classes2.dex */
 public abstract class ByteString implements Iterable<Byte>, Serializable {
     static final int CONCATENATE_BY_COPY_SIZE = 128;
     public static final ByteString EMPTY = new LiteralByteString(Internal.EMPTY_BYTE_ARRAY);
@@ -35,13 +34,10 @@ public abstract class ByteString implements Iterable<Byte>, Serializable {
     private static final long serialVersionUID = 1;
     private int hash = 0;
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public interface ByteArrayCopier {
+    private interface ByteArrayCopier {
         byte[] copyFrom(byte[] bytes, int offset, int size);
     }
 
-    /* loaded from: classes2.dex */
     public interface ByteIterator extends Iterator<Byte> {
         byte nextByte();
     }
@@ -59,7 +55,6 @@ public abstract class ByteString implements Iterable<Byte>, Serializable {
         return c - '0';
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static int toInt(byte value) {
         return value & 255;
     }
@@ -72,19 +67,15 @@ public abstract class ByteString implements Iterable<Byte>, Serializable {
 
     public abstract void copyTo(ByteBuffer target);
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public abstract void copyToInternal(byte[] target, int sourceOffset, int targetOffset, int numberToCopy);
+    protected abstract void copyToInternal(byte[] target, int sourceOffset, int targetOffset, int numberToCopy);
 
     public abstract boolean equals(Object o);
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public abstract int getTreeDepth();
+    protected abstract int getTreeDepth();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract byte internalByteAt(int index);
+    abstract byte internalByteAt(int index);
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public abstract boolean isBalanced();
+    protected abstract boolean isBalanced();
 
     public abstract boolean isValidUtf8();
 
@@ -92,11 +83,9 @@ public abstract class ByteString implements Iterable<Byte>, Serializable {
 
     public abstract InputStream newInput();
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public abstract int partialHash(int h, int offset, int length);
+    protected abstract int partialHash(int h, int offset, int length);
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public abstract int partialIsValidUtf8(int state, int offset, int length);
+    protected abstract int partialIsValidUtf8(int state, int offset, int length);
 
     public abstract int size();
 
@@ -104,23 +93,18 @@ public abstract class ByteString implements Iterable<Byte>, Serializable {
 
     protected abstract String toStringInternal(Charset charset);
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract void writeTo(ByteOutput byteOutput) throws IOException;
+    abstract void writeTo(ByteOutput byteOutput) throws IOException;
 
     public abstract void writeTo(OutputStream out) throws IOException;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract void writeToInternal(OutputStream out, int sourceOffset, int numberToWrite) throws IOException;
+    abstract void writeToInternal(OutputStream out, int sourceOffset, int numberToWrite) throws IOException;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract void writeToReverse(ByteOutput byteOutput) throws IOException;
+    abstract void writeToReverse(ByteOutput byteOutput) throws IOException;
 
     static {
         byteArrayCopier = Android.isOnAndroidDevice() ? new SystemByteArrayCopier() : new ArraysByteArrayCopier();
-        UNSIGNED_LEXICOGRAPHICAL_COMPARATOR = new Comparator<ByteString>() { // from class: androidx.datastore.preferences.protobuf.ByteString.2
-            /* JADX WARN: Type inference failed for: r0v0, types: [androidx.datastore.preferences.protobuf.ByteString$ByteIterator] */
-            /* JADX WARN: Type inference failed for: r3v1, types: [androidx.datastore.preferences.protobuf.ByteString$ByteIterator] */
-            @Override // java.util.Comparator
+        UNSIGNED_LEXICOGRAPHICAL_COMPARATOR = new Comparator<ByteString>() {
+            @Override
             public int compare(ByteString former, ByteString latter) {
                 ?? iterator2 = former.iterator2();
                 ?? iterator22 = latter.iterator2();
@@ -135,12 +119,11 @@ public abstract class ByteString implements Iterable<Byte>, Serializable {
         };
     }
 
-    /* loaded from: classes2.dex */
     private static final class SystemByteArrayCopier implements ByteArrayCopier {
         private SystemByteArrayCopier() {
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteString.ByteArrayCopier
+        @Override
         public byte[] copyFrom(byte[] bytes, int offset, int size) {
             byte[] bArr = new byte[size];
             System.arraycopy(bytes, offset, bArr, 0, size);
@@ -148,21 +131,22 @@ public abstract class ByteString implements Iterable<Byte>, Serializable {
         }
     }
 
-    /* loaded from: classes2.dex */
     private static final class ArraysByteArrayCopier implements ByteArrayCopier {
         private ArraysByteArrayCopier() {
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteString.ByteArrayCopier
+        @Override
         public byte[] copyFrom(byte[] bytes, int offset, int size) {
             return Arrays.copyOfRange(bytes, offset, size + offset);
         }
     }
 
-    @Override // java.lang.Iterable
-    /* renamed from: iterator */
+    ByteString() {
+    }
+
+    @Override
     public Iterator<Byte> iterator2() {
-        return new AbstractByteIterator() { // from class: androidx.datastore.preferences.protobuf.ByteString.1
+        return new AbstractByteIterator() {
             private final int limit;
             private int position = 0;
 
@@ -170,12 +154,12 @@ public abstract class ByteString implements Iterable<Byte>, Serializable {
                 this.limit = ByteString.this.size();
             }
 
-            @Override // java.util.Iterator
+            @Override
             public boolean hasNext() {
                 return this.position < this.limit;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.ByteString.ByteIterator
+            @Override
             public byte nextByte() {
                 int i = this.position;
                 if (i >= this.limit) {
@@ -187,15 +171,16 @@ public abstract class ByteString implements Iterable<Byte>, Serializable {
         };
     }
 
-    /* loaded from: classes2.dex */
     static abstract class AbstractByteIterator implements ByteIterator {
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // java.util.Iterator
+        AbstractByteIterator() {
+        }
+
+        @Override
         public final Byte next() {
             return Byte.valueOf(nextByte());
         }
 
-        @Override // java.util.Iterator
+        @Override
         public final void remove() {
             throw new UnsupportedOperationException();
         }
@@ -255,8 +240,7 @@ public abstract class ByteString implements Iterable<Byte>, Serializable {
         return copyFrom(bytes, 0, bytes.length);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static ByteString wrap(ByteBuffer buffer) {
+    static ByteString wrap(ByteBuffer buffer) {
         if (buffer.hasArray()) {
             return wrap(buffer.array(), buffer.arrayOffset() + buffer.position(), buffer.remaining());
         }
@@ -267,13 +251,11 @@ public abstract class ByteString implements Iterable<Byte>, Serializable {
         return new NioByteString(buffer);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static ByteString wrap(byte[] bytes) {
+    static ByteString wrap(byte[] bytes) {
         return new LiteralByteString(bytes);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static ByteString wrap(byte[] bytes, int offset, int length) {
+    static ByteString wrap(byte[] bytes, int offset, int length) {
         return new BoundedByteString(bytes, offset, length);
     }
 
@@ -421,29 +403,27 @@ public abstract class ByteString implements Iterable<Byte>, Serializable {
         return toString(Internal.UTF_8);
     }
 
-    /* loaded from: classes2.dex */
     static abstract class LeafByteString extends ByteString {
         private static final long serialVersionUID = 1;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public abstract boolean equalsRange(ByteString other, int offset, int length);
+        abstract boolean equalsRange(ByteString other, int offset, int length);
 
-        @Override // androidx.datastore.preferences.protobuf.ByteString
+        @Override
         protected final int getTreeDepth() {
             return 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteString
+        @Override
         protected final boolean isBalanced() {
             return true;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteString, java.lang.Iterable
-        public /* bridge */ /* synthetic */ Iterator<Byte> iterator() {
+        @Override
+        public Iterator<Byte> iterator() {
             return super.iterator2();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteString
+        @Override
         void writeToReverse(ByteOutput byteOutput) throws IOException {
             writeTo(byteOutput);
         }
@@ -473,7 +453,6 @@ public abstract class ByteString implements Iterable<Byte>, Serializable {
         return new Output(128);
     }
 
-    /* loaded from: classes2.dex */
     public static final class Output extends OutputStream {
         private static final byte[] EMPTY_BYTE_ARRAY = new byte[0];
         private byte[] buffer;
@@ -491,7 +470,7 @@ public abstract class ByteString implements Iterable<Byte>, Serializable {
             this.buffer = new byte[initialCapacity];
         }
 
-        @Override // java.io.OutputStream
+        @Override
         public synchronized void write(int b) {
             if (this.bufferPos == this.buffer.length) {
                 flushFullBuffer(1);
@@ -502,7 +481,7 @@ public abstract class ByteString implements Iterable<Byte>, Serializable {
             bArr[i] = (byte) b;
         }
 
-        @Override // java.io.OutputStream
+        @Override
         public synchronized void write(byte[] b, int offset, int length) {
             byte[] bArr = this.buffer;
             int length2 = bArr.length;
@@ -577,12 +556,10 @@ public abstract class ByteString implements Iterable<Byte>, Serializable {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static CodedBuilder newCodedBuilder(int size) {
+    static CodedBuilder newCodedBuilder(int size) {
         return new CodedBuilder(size);
     }
 
-    /* loaded from: classes2.dex */
     static final class CodedBuilder {
         private final byte[] buffer;
         private final CodedOutputStream output;
@@ -603,13 +580,11 @@ public abstract class ByteString implements Iterable<Byte>, Serializable {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final int peekCachedHashCode() {
+    protected final int peekCachedHashCode() {
         return this.hash;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void checkIndex(int index, int size) {
+    static void checkIndex(int index, int size) {
         if (((size - (index + 1)) | index) < 0) {
             if (index < 0) {
                 throw new ArrayIndexOutOfBoundsException("Index < 0: " + index);
@@ -618,8 +593,7 @@ public abstract class ByteString implements Iterable<Byte>, Serializable {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int checkRange(int startIndex, int endIndex, int size) {
+    static int checkRange(int startIndex, int endIndex, int size) {
         int i = endIndex - startIndex;
         if ((startIndex | endIndex | i | (size - endIndex)) < 0) {
             if (startIndex >= 0) {
@@ -641,9 +615,7 @@ public abstract class ByteString implements Iterable<Byte>, Serializable {
         return size() <= 50 ? TextFormatEscaper.escapeBytes(this) : TextFormatEscaper.escapeBytes(substring(0, 47)) + "...";
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class LiteralByteString extends LeafByteString {
+    private static class LiteralByteString extends LeafByteString {
         private static final long serialVersionUID = 1;
         protected final byte[] bytes;
 
@@ -657,22 +629,22 @@ public abstract class ByteString implements Iterable<Byte>, Serializable {
             this.bytes = bytes;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteString
+        @Override
         public byte byteAt(int index) {
             return this.bytes[index];
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteString
+        @Override
         byte internalByteAt(int index) {
             return this.bytes[index];
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteString
+        @Override
         public int size() {
             return this.bytes.length;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteString
+        @Override
         public final ByteString substring(int beginIndex, int endIndex) {
             int checkRange = checkRange(beginIndex, endIndex, size());
             if (checkRange == 0) {
@@ -681,59 +653,59 @@ public abstract class ByteString implements Iterable<Byte>, Serializable {
             return new BoundedByteString(this.bytes, getOffsetIntoBytes() + beginIndex, checkRange);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteString
+        @Override
         protected void copyToInternal(byte[] target, int sourceOffset, int targetOffset, int numberToCopy) {
             System.arraycopy(this.bytes, sourceOffset, target, targetOffset, numberToCopy);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteString
+        @Override
         public final void copyTo(ByteBuffer target) {
             target.put(this.bytes, getOffsetIntoBytes(), size());
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteString
+        @Override
         public final ByteBuffer asReadOnlyByteBuffer() {
             return ByteBuffer.wrap(this.bytes, getOffsetIntoBytes(), size()).asReadOnlyBuffer();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteString
+        @Override
         public final List<ByteBuffer> asReadOnlyByteBufferList() {
             return Collections.singletonList(asReadOnlyByteBuffer());
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteString
+        @Override
         public final void writeTo(OutputStream outputStream) throws IOException {
             outputStream.write(toByteArray());
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteString
+        @Override
         final void writeToInternal(OutputStream outputStream, int sourceOffset, int numberToWrite) throws IOException {
             outputStream.write(this.bytes, getOffsetIntoBytes() + sourceOffset, numberToWrite);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteString
+        @Override
         final void writeTo(ByteOutput output) throws IOException {
             output.writeLazy(this.bytes, getOffsetIntoBytes(), size());
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteString
+        @Override
         protected final String toStringInternal(Charset charset) {
             return new String(this.bytes, getOffsetIntoBytes(), size(), charset);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteString
+        @Override
         public final boolean isValidUtf8() {
             int offsetIntoBytes = getOffsetIntoBytes();
             return Utf8.isValidUtf8(this.bytes, offsetIntoBytes, size() + offsetIntoBytes);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteString
+        @Override
         protected final int partialIsValidUtf8(int state, int offset, int length) {
             int offsetIntoBytes = getOffsetIntoBytes() + offset;
             return Utf8.partialIsValidUtf8(state, this.bytes, offsetIntoBytes, length + offsetIntoBytes);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteString
+        @Override
         public final boolean equals(Object other) {
             if (other == this) {
                 return true;
@@ -756,9 +728,8 @@ public abstract class ByteString implements Iterable<Byte>, Serializable {
             return false;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // androidx.datastore.preferences.protobuf.ByteString.LeafByteString
-        public final boolean equalsRange(ByteString other, int offset, int length) {
+        @Override
+        final boolean equalsRange(ByteString other, int offset, int length) {
             if (length > other.size()) {
                 throw new IllegalArgumentException("Length too large: " + length + size());
             }
@@ -785,25 +756,23 @@ public abstract class ByteString implements Iterable<Byte>, Serializable {
             return other.substring(offset, i).equals(substring(0, length));
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteString
+        @Override
         protected final int partialHash(int h, int offset, int length) {
             return Internal.partialHash(h, this.bytes, getOffsetIntoBytes() + offset, length);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteString
+        @Override
         public final InputStream newInput() {
             return new ByteArrayInputStream(this.bytes, getOffsetIntoBytes(), size());
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteString
+        @Override
         public final CodedInputStream newCodedInput() {
             return CodedInputStream.newInstance(this.bytes, getOffsetIntoBytes(), size(), true);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static final class BoundedByteString extends LiteralByteString {
+    private static final class BoundedByteString extends LiteralByteString {
         private static final long serialVersionUID = 1;
         private final int bytesLength;
         private final int bytesOffset;
@@ -815,28 +784,28 @@ public abstract class ByteString implements Iterable<Byte>, Serializable {
             this.bytesLength = length;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteString.LiteralByteString, androidx.datastore.preferences.protobuf.ByteString
+        @Override
         public byte byteAt(int index) {
             checkIndex(index, size());
             return this.bytes[this.bytesOffset + index];
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteString.LiteralByteString, androidx.datastore.preferences.protobuf.ByteString
+        @Override
         byte internalByteAt(int index) {
             return this.bytes[this.bytesOffset + index];
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteString.LiteralByteString, androidx.datastore.preferences.protobuf.ByteString
+        @Override
         public int size() {
             return this.bytesLength;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteString.LiteralByteString
+        @Override
         protected int getOffsetIntoBytes() {
             return this.bytesOffset;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteString.LiteralByteString, androidx.datastore.preferences.protobuf.ByteString
+        @Override
         protected void copyToInternal(byte[] target, int sourceOffset, int targetOffset, int numberToCopy) {
             System.arraycopy(this.bytes, getOffsetIntoBytes() + sourceOffset, target, targetOffset, numberToCopy);
         }
@@ -850,7 +819,6 @@ public abstract class ByteString implements Iterable<Byte>, Serializable {
         }
     }
 
-    /* loaded from: classes2.dex */
     private static final class NioByteString extends LeafByteString {
         private final ByteBuffer buffer;
 
@@ -868,7 +836,7 @@ public abstract class ByteString implements Iterable<Byte>, Serializable {
             throw new InvalidObjectException("NioByteString instances are not to be serialized directly");
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteString
+        @Override
         public byte byteAt(int index) {
             try {
                 return this.buffer.get(index);
@@ -879,17 +847,17 @@ public abstract class ByteString implements Iterable<Byte>, Serializable {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteString
+        @Override
         public byte internalByteAt(int index) {
             return byteAt(index);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteString
+        @Override
         public int size() {
             return this.buffer.remaining();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteString
+        @Override
         public ByteString substring(int beginIndex, int endIndex) {
             try {
                 return new NioByteString(slice(beginIndex, endIndex));
@@ -900,30 +868,29 @@ public abstract class ByteString implements Iterable<Byte>, Serializable {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteString
+        @Override
         protected void copyToInternal(byte[] target, int sourceOffset, int targetOffset, int numberToCopy) {
             ByteBuffer slice = this.buffer.slice();
             Java8Compatibility.position(slice, sourceOffset);
             slice.get(target, targetOffset, numberToCopy);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteString
+        @Override
         public void copyTo(ByteBuffer target) {
             target.put(this.buffer.slice());
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteString
+        @Override
         public void writeTo(OutputStream out) throws IOException {
             out.write(toByteArray());
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // androidx.datastore.preferences.protobuf.ByteString.LeafByteString
-        public boolean equalsRange(ByteString other, int offset, int length) {
+        @Override
+        boolean equalsRange(ByteString other, int offset, int length) {
             return substring(0, length).equals(other.substring(offset, length + offset));
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteString
+        @Override
         void writeToInternal(OutputStream out, int sourceOffset, int numberToWrite) throws IOException {
             if (this.buffer.hasArray()) {
                 out.write(this.buffer.array(), this.buffer.arrayOffset() + this.buffer.position() + sourceOffset, numberToWrite);
@@ -932,22 +899,22 @@ public abstract class ByteString implements Iterable<Byte>, Serializable {
             ByteBufferWriter.write(slice(sourceOffset, numberToWrite + sourceOffset), out);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteString
+        @Override
         void writeTo(ByteOutput output) throws IOException {
             output.writeLazy(this.buffer.slice());
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteString
+        @Override
         public ByteBuffer asReadOnlyByteBuffer() {
             return this.buffer.asReadOnlyBuffer();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteString
+        @Override
         public List<ByteBuffer> asReadOnlyByteBufferList() {
             return Collections.singletonList(asReadOnlyByteBuffer());
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteString
+        @Override
         protected String toStringInternal(Charset charset) {
             byte[] byteArray;
             int length;
@@ -964,17 +931,17 @@ public abstract class ByteString implements Iterable<Byte>, Serializable {
             return new String(byteArray, i, length, charset);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteString
+        @Override
         public boolean isValidUtf8() {
             return Utf8.isValidUtf8(this.buffer);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteString
+        @Override
         protected int partialIsValidUtf8(int state, int offset, int length) {
             return Utf8.partialIsValidUtf8(state, this.buffer, offset, length + offset);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteString
+        @Override
         public boolean equals(Object other) {
             if (other == this) {
                 return true;
@@ -998,7 +965,7 @@ public abstract class ByteString implements Iterable<Byte>, Serializable {
             return false;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteString
+        @Override
         protected int partialHash(int h, int offset, int length) {
             for (int i = offset; i < offset + length; i++) {
                 h = (h * 31) + this.buffer.get(i);
@@ -1006,12 +973,12 @@ public abstract class ByteString implements Iterable<Byte>, Serializable {
             return h;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteString
+        @Override
         public InputStream newInput() {
-            return new InputStream() { // from class: androidx.datastore.preferences.protobuf.ByteString.NioByteString.1
+            return new InputStream() {
                 private final ByteBuffer buf;
 
-                @Override // java.io.InputStream
+                @Override
                 public boolean markSupported() {
                     return true;
                 }
@@ -1020,12 +987,12 @@ public abstract class ByteString implements Iterable<Byte>, Serializable {
                     this.buf = NioByteString.this.buffer.slice();
                 }
 
-                @Override // java.io.InputStream
+                @Override
                 public void mark(int readlimit) {
                     Java8Compatibility.mark(this.buf);
                 }
 
-                @Override // java.io.InputStream
+                @Override
                 public void reset() throws IOException {
                     try {
                         Java8Compatibility.reset(this.buf);
@@ -1034,12 +1001,12 @@ public abstract class ByteString implements Iterable<Byte>, Serializable {
                     }
                 }
 
-                @Override // java.io.InputStream
+                @Override
                 public int available() throws IOException {
                     return this.buf.remaining();
                 }
 
-                @Override // java.io.InputStream
+                @Override
                 public int read() throws IOException {
                     if (this.buf.hasRemaining()) {
                         return this.buf.get() & 255;
@@ -1047,7 +1014,7 @@ public abstract class ByteString implements Iterable<Byte>, Serializable {
                     return -1;
                 }
 
-                @Override // java.io.InputStream
+                @Override
                 public int read(byte[] bytes, int off, int len) throws IOException {
                     if (this.buf.hasRemaining()) {
                         int min = Math.min(len, this.buf.remaining());
@@ -1059,7 +1026,7 @@ public abstract class ByteString implements Iterable<Byte>, Serializable {
             };
         }
 
-        @Override // androidx.datastore.preferences.protobuf.ByteString
+        @Override
         public CodedInputStream newCodedInput() {
             return CodedInputStream.newInstance(this.buffer, true);
         }

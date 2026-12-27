@@ -10,7 +10,6 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import androidx.appcompat.R;
-/* loaded from: classes.dex */
 public class ActionBarContainer extends FrameLayout {
     private View mActionBarView;
     Drawable mBackground;
@@ -23,7 +22,7 @@ public class ActionBarContainer extends FrameLayout {
     Drawable mStackedBackground;
     private View mTabContainer;
 
-    @Override // android.view.ViewGroup, android.view.ViewParent
+    @Override
     public ActionMode startActionModeForChild(View view, ActionMode.Callback callback) {
         return null;
     }
@@ -51,7 +50,7 @@ public class ActionBarContainer extends FrameLayout {
         setWillNotDraw(z);
     }
 
-    @Override // android.view.View
+    @Override
     public void onFinishInflate() {
         super.onFinishInflate();
         this.mActionBarView = findViewById(R.id.action_bar);
@@ -127,7 +126,7 @@ public class ActionBarContainer extends FrameLayout {
         Api21Impl.invalidateOutline(this);
     }
 
-    @Override // android.view.View
+    @Override
     public void setVisibility(int i) {
         super.setVisibility(i);
         boolean z = i == 0;
@@ -145,7 +144,7 @@ public class ActionBarContainer extends FrameLayout {
         }
     }
 
-    @Override // android.view.View
+    @Override
     protected boolean verifyDrawable(Drawable drawable) {
         if (drawable != this.mBackground || this.mIsSplit) {
             if (drawable == this.mStackedBackground && this.mIsStacked) {
@@ -156,7 +155,7 @@ public class ActionBarContainer extends FrameLayout {
         return true;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void drawableStateChanged() {
         super.drawableStateChanged();
         Drawable drawable = this.mBackground;
@@ -174,7 +173,7 @@ public class ActionBarContainer extends FrameLayout {
         this.mSplitBackground.setState(getDrawableState());
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     public void jumpDrawablesToCurrentState() {
         super.jumpDrawablesToCurrentState();
         Drawable drawable = this.mBackground;
@@ -196,18 +195,18 @@ public class ActionBarContainer extends FrameLayout {
         setDescendantFocusability(z ? 393216 : 262144);
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     public boolean onInterceptTouchEvent(MotionEvent motionEvent) {
         return this.mIsTransitioning || super.onInterceptTouchEvent(motionEvent);
     }
 
-    @Override // android.view.View
+    @Override
     public boolean onTouchEvent(MotionEvent motionEvent) {
         super.onTouchEvent(motionEvent);
         return true;
     }
 
-    @Override // android.view.View
+    @Override
     public boolean onHoverEvent(MotionEvent motionEvent) {
         super.onHoverEvent(motionEvent);
         return true;
@@ -232,7 +231,7 @@ public class ActionBarContainer extends FrameLayout {
         return this.mTabContainer;
     }
 
-    @Override // android.view.ViewGroup, android.view.ViewParent
+    @Override
     public ActionMode startActionModeForChild(View view, ActionMode.Callback callback, int i) {
         if (i != 0) {
             return super.startActionModeForChild(view, callback, i);
@@ -249,7 +248,7 @@ public class ActionBarContainer extends FrameLayout {
         return view.getMeasuredHeight() + layoutParams.topMargin + layoutParams.bottomMargin;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
+    @Override
     public void onMeasure(int i, int i2) {
         int measuredHeightWithMargins;
         int i3;
@@ -273,7 +272,7 @@ public class ActionBarContainer extends FrameLayout {
         setMeasuredDimension(getMeasuredWidth(), Math.min(measuredHeightWithMargins + getMeasuredHeightWithMargins(this.mTabContainer), mode == Integer.MIN_VALUE ? View.MeasureSpec.getSize(i2) : Integer.MAX_VALUE));
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    @Override
     public void onLayout(boolean z, int i, int i2, int i3, int i4) {
         Drawable drawable;
         super.onLayout(z, i, i2, i3, i4);
@@ -317,7 +316,6 @@ public class ActionBarContainer extends FrameLayout {
         }
     }
 
-    /* loaded from: classes.dex */
     private static class Api21Impl {
         private Api21Impl() {
         }

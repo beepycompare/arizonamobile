@@ -13,7 +13,6 @@ import androidx.constraintlayout.widget.R;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
-/* loaded from: classes2.dex */
 public class KeyCycle extends Key {
     public static final int KEY_TYPE = 4;
     static final String NAME = "KeyCycle";
@@ -55,12 +54,12 @@ public class KeyCycle extends Key {
         this.mCustomConstraints = new HashMap<>();
     }
 
-    @Override // androidx.constraintlayout.motion.widget.Key
+    @Override
     public void load(Context context, AttributeSet attributeSet) {
         Loader.read(this, context.obtainStyledAttributes(attributeSet, R.styleable.KeyCycle));
     }
 
-    @Override // androidx.constraintlayout.motion.widget.Key
+    @Override
     public void getAttributeNames(HashSet<String> hashSet) {
         if (!Float.isNaN(this.mAlpha)) {
             hashSet.add("alpha");
@@ -248,7 +247,7 @@ public class KeyCycle extends Key {
         }
     }
 
-    @Override // androidx.constraintlayout.motion.widget.Key
+    @Override
     public void addValues(HashMap<String, ViewSpline> hashMap) {
         Debug.logStack(TypedValues.CycleType.NAME, "add " + hashMap.size() + " values", 2);
         for (String str : hashMap.keySet()) {
@@ -397,7 +396,6 @@ public class KeyCycle extends Key {
         }
     }
 
-    /* loaded from: classes2.dex */
     private static class Loader {
         private static final int ANDROID_ALPHA = 9;
         private static final int ANDROID_ELEVATION = 10;
@@ -451,7 +449,6 @@ public class KeyCycle extends Key {
             sAttrMap.append(R.styleable.KeyCycle_wavePhase, 21);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public static void read(KeyCycle keyCycle, TypedArray typedArray) {
             int indexCount = typedArray.getIndexCount();
             for (int i = 0; i < indexCount; i++) {
@@ -552,7 +549,7 @@ public class KeyCycle extends Key {
         }
     }
 
-    @Override // androidx.constraintlayout.motion.widget.Key
+    @Override
     public void setValue(String str, Object obj) {
         str.hashCode();
         char c = 65535;
@@ -731,7 +728,7 @@ public class KeyCycle extends Key {
         }
     }
 
-    @Override // androidx.constraintlayout.motion.widget.Key
+    @Override
     public Key copy(Key key) {
         super.copy(key);
         KeyCycle keyCycle = (KeyCycle) key;
@@ -758,8 +755,7 @@ public class KeyCycle extends Key {
         return this;
     }
 
-    @Override // androidx.constraintlayout.motion.widget.Key
-    /* renamed from: clone */
+    @Override
     public Key mo8643clone() {
         return new KeyCycle().copy(this);
     }

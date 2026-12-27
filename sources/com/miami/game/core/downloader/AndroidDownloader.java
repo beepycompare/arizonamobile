@@ -18,10 +18,8 @@ import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.Intrinsics;
 import kotlinx.coroutines.flow.Flow;
 import kotlinx.coroutines.flow.FlowKt;
-/* compiled from: AndroidDownloader.kt */
 @Singleton
 @Metadata(d1 = {"\u0000D\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\u0010\t\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010 \n\u0000\n\u0002\u0018\u0002\b\u0007\u0018\u00002\u00020\u0001B\u0015\b\u0007\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u001a\u0002\b\u0006¢\u0006\u0004\b\u0004\u0010\u0005J\u000e\u0010\u000e\u001a\b\u0012\u0004\u0012\u00020\u00100\u000fH\u0016J\u0018\u0010\u0014\u001a\u00020\u00102\u0006\u0010\u0015\u001a\u00020\u00162\u0006\u0010\u0017\u001a\u00020\u0016H\u0016J\u0010\u0010\u0018\u001a\u00020\u00102\u0006\u0010\u0013\u001a\u00020\u0010H\u0002J\u0016\u0010\u0019\u001a\u00020\u001a2\f\u0010\u001b\u001a\b\u0012\u0004\u0012\u00020\u00100\u001cH\u0016R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R#\u0010\u0007\u001a\n \t*\u0004\u0018\u00010\b0\b8BX\u0082\u0084\u0002¢\u0006\f\n\u0004\b\f\u0010\r\u001a\u0004\b\n\u0010\u000bR\u0017\u0010\u000e\u001a\b\u0012\u0004\u0012\u00020\u00100\u000f¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0012R\u000e\u0010\u0013\u001a\u00020\u0010X\u0082\u000e¢\u0006\u0002\n\u0000Ê\u0001\u0002\b\u001e¨\u0006\u001d"}, d2 = {"Lcom/miami/game/core/downloader/AndroidDownloader;", "Lcom/miami/game/core/downloader/Downloader;", "applicationContext", "Landroid/content/Context;", "<init>", "(Landroid/content/Context;)V", "Ljavax/inject/Inject;", "downloadManager", "Landroid/app/DownloadManager;", "kotlin.jvm.PlatformType", "getDownloadManager", "()Landroid/app/DownloadManager;", "downloadManager$delegate", "Lkotlin/Lazy;", "downloadBytesFlow", "Lkotlinx/coroutines/flow/Flow;", "", "getDownloadBytesFlow", "()Lkotlinx/coroutines/flow/Flow;", "downloadId", "downloadFile", "uri", "Landroid/net/Uri;", "destinationUri", "getDownloadProgress", "cancelDownloadFiles", "", "ids", "", "downloader", "Ljavax/inject/Singleton;"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class AndroidDownloader implements Downloader {
     private final Context applicationContext;
     private final Flow<Long> downloadBytesFlow;
@@ -32,8 +30,8 @@ public final class AndroidDownloader implements Downloader {
     public AndroidDownloader(Context applicationContext) {
         Intrinsics.checkNotNullParameter(applicationContext, "applicationContext");
         this.applicationContext = applicationContext;
-        this.downloadManager$delegate = LazyKt.lazy(new Function0() { // from class: com.miami.game.core.downloader.AndroidDownloader$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function0
+        this.downloadManager$delegate = LazyKt.lazy(new Function0() {
+            @Override
             public final Object invoke() {
                 return AndroidDownloader.downloadManager_delegate$lambda$0(AndroidDownloader.this);
             }
@@ -46,8 +44,7 @@ public final class AndroidDownloader implements Downloader {
         return (DownloadManager) this.downloadManager$delegate.getValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final DownloadManager downloadManager_delegate$lambda$0(AndroidDownloader androidDownloader) {
+    static final DownloadManager downloadManager_delegate$lambda$0(AndroidDownloader androidDownloader) {
         return (DownloadManager) androidDownloader.applicationContext.getSystemService(DownloadManager.class);
     }
 
@@ -55,12 +52,12 @@ public final class AndroidDownloader implements Downloader {
         return this.downloadBytesFlow;
     }
 
-    @Override // com.miami.game.core.downloader.Downloader
+    @Override
     public Flow<Long> downloadBytesFlow() {
         return this.downloadBytesFlow;
     }
 
-    @Override // com.miami.game.core.downloader.Downloader
+    @Override
     public long downloadFile(Uri uri, Uri destinationUri) throws Exception {
         Intrinsics.checkNotNullParameter(uri, "uri");
         Intrinsics.checkNotNullParameter(destinationUri, "destinationUri");
@@ -69,7 +66,6 @@ public final class AndroidDownloader implements Downloader {
         return enqueue;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final long getDownloadProgress(long j) {
         Cursor query = getDownloadManager().query(new DownloadManager.Query().setFilterById(j));
         if (query != null) {
@@ -96,7 +92,7 @@ public final class AndroidDownloader implements Downloader {
         return -1L;
     }
 
-    @Override // com.miami.game.core.downloader.Downloader
+    @Override
     public void cancelDownloadFiles(List<Long> ids) {
         Intrinsics.checkNotNullParameter(ids, "ids");
         DownloadManager downloadManager = getDownloadManager();

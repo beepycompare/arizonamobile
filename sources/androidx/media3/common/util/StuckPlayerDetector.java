@@ -6,7 +6,6 @@ import androidx.media3.common.C;
 import androidx.media3.common.Player;
 import androidx.media3.common.Timeline;
 import java.util.Objects;
-/* loaded from: classes2.dex */
 public final class StuckPlayerDetector {
     private static final int MSG_STUCK_BUFFERING_TIMEOUT = 1;
     private static final int MSG_STUCK_PLAYING_NOT_ENDING_TIMEOUT = 3;
@@ -23,7 +22,6 @@ public final class StuckPlayerDetector {
     private final StuckPlayingNotEndingDetector stuckPlayingNotEndingDetector;
     private final StuckSuppressedDetector stuckSuppressedDetector;
 
-    /* loaded from: classes2.dex */
     public interface Callback {
         void onStuckPlayerDetected(StuckPlayerException stuckPlayerException);
     }
@@ -32,8 +30,8 @@ public final class StuckPlayerDetector {
         this.player = player;
         this.callback = callback;
         this.clock = clock;
-        this.handler = clock.createHandler(player.getApplicationLooper(), new Handler.Callback() { // from class: androidx.media3.common.util.StuckPlayerDetector$$ExternalSyntheticLambda0
-            @Override // android.os.Handler.Callback
+        this.handler = clock.createHandler(player.getApplicationLooper(), new Handler.Callback() {
+            @Override
             public final boolean handleMessage(Message message) {
                 boolean handleMessage;
                 handleMessage = StuckPlayerDetector.this.handleMessage(message);
@@ -44,8 +42,8 @@ public final class StuckPlayerDetector {
         this.stuckPlayingDetector = new StuckPlayingDetector(i2);
         this.stuckPlayingNotEndingDetector = new StuckPlayingNotEndingDetector(i3);
         this.stuckSuppressedDetector = new StuckSuppressedDetector(i4);
-        Player.Listener listener = new Player.Listener() { // from class: androidx.media3.common.util.StuckPlayerDetector.1
-            @Override // androidx.media3.common.Player.Listener
+        Player.Listener listener = new Player.Listener() {
+            @Override
             public void onEvents(Player player2, Player.Events events) {
                 StuckPlayerDetector.this.onPlayerEvents();
             }
@@ -59,7 +57,6 @@ public final class StuckPlayerDetector {
         this.player.removeListener(this.playerListener);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void onPlayerEvents() {
         this.stuckBufferingDetector.update();
         this.stuckPlayingDetector.update();
@@ -67,7 +64,6 @@ public final class StuckPlayerDetector {
         this.stuckSuppressedDetector.update();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public boolean handleMessage(Message message) {
         int i = message.what;
         if (i == 1) {
@@ -87,9 +83,7 @@ public final class StuckPlayerDetector {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public final class StuckBufferingDetector {
+    private final class StuckBufferingDetector {
         private int adGroupIndex;
         private int adIndexInAdGroup;
         private long bufferedDurationInOtherPeriodsMs;
@@ -140,9 +134,7 @@ public final class StuckPlayerDetector {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public final class StuckPlayingDetector {
+    private final class StuckPlayingDetector {
         private int adGroupIndex;
         private int adIndexInAdGroup;
         private long currentPositionInPeriodMs;
@@ -190,9 +182,7 @@ public final class StuckPlayerDetector {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public final class StuckPlayingNotEndingDetector {
+    private final class StuckPlayingNotEndingDetector {
         private int adGroupIndex;
         private int adIndexInAdGroup;
         private boolean isPlayingAndReachedDuration;
@@ -245,9 +235,7 @@ public final class StuckPlayerDetector {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public final class StuckSuppressedDetector {
+    private final class StuckSuppressedDetector {
         private boolean isSuppressed;
         private long startRealtimeMs;
         private final int stuckSuppressedTimeoutMs;

@@ -30,20 +30,16 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
 import kotlinx.coroutines.CoroutineScope;
-/* compiled from: TabRow.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 final class TabRowKt$ScrollableTabRowWithSubcomposeImpl$1 implements Function2<Composer, Integer, Unit> {
-    final /* synthetic */ Function2<Composer, Integer, Unit> $divider;
-    final /* synthetic */ float $edgePadding;
-    final /* synthetic */ Function3<List<TabPosition>, Composer, Integer, Unit> $indicator;
-    final /* synthetic */ ScrollState $scrollState;
-    final /* synthetic */ int $selectedTabIndex;
-    final /* synthetic */ Function2<Composer, Integer, Unit> $tabs;
+    final Function2<Composer, Integer, Unit> $divider;
+    final float $edgePadding;
+    final Function3<List<TabPosition>, Composer, Integer, Unit> $indicator;
+    final ScrollState $scrollState;
+    final int $selectedTabIndex;
+    final Function2<Composer, Integer, Unit> $tabs;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Multi-variable type inference failed */
-    public TabRowKt$ScrollableTabRowWithSubcomposeImpl$1(ScrollState scrollState, float f, Function2<? super Composer, ? super Integer, Unit> function2, Function2<? super Composer, ? super Integer, Unit> function22, Function3<? super List<TabPosition>, ? super Composer, ? super Integer, Unit> function3, int i) {
+    TabRowKt$ScrollableTabRowWithSubcomposeImpl$1(ScrollState scrollState, float f, Function2<? super Composer, ? super Integer, Unit> function2, Function2<? super Composer, ? super Integer, Unit> function22, Function3<? super List<TabPosition>, ? super Composer, ? super Integer, Unit> function3, int i) {
         this.$scrollState = scrollState;
         this.$edgePadding = f;
         this.$tabs = function2;
@@ -52,15 +48,12 @@ final class TabRowKt$ScrollableTabRowWithSubcomposeImpl$1 implements Function2<C
         this.$selectedTabIndex = i;
     }
 
-    @Override // kotlin.jvm.functions.Function2
-    public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    @Override
+    public Unit invoke(Composer composer, Integer num) {
         invoke(composer, num.intValue());
         return Unit.INSTANCE;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r10v2 */
-    /* JADX WARN: Type inference failed for: r24v0, types: [androidx.compose.runtime.Composer] */
     public final void invoke(Composer composer, int i) {
         ComposerKt.sourceInformation(composer, "C836@36657L24,838@36829L14,840@36888L263,853@37402L3390,847@37160L3632:TabRow.kt#uh7d8r");
         if (!composer.shouldExecute((i & 3) != 2, i & 1)) {
@@ -101,8 +94,8 @@ final class TabRowKt$ScrollableTabRowWithSubcomposeImpl$1 implements Function2<C
         final Function3<List<TabPosition>, Composer, Integer, Unit> function3 = this.$indicator;
         Object rememberedValue3 = composer.rememberedValue();
         if (changed2 || rememberedValue3 == Composer.Companion.getEmpty()) {
-            Function2 function23 = new Function2() { // from class: androidx.compose.material3.TabRowKt$ScrollableTabRowWithSubcomposeImpl$1$$ExternalSyntheticLambda1
-                @Override // kotlin.jvm.functions.Function2
+            Function2 function23 = new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return TabRowKt$ScrollableTabRowWithSubcomposeImpl$1.invoke$lambda$9$lambda$8(f, function2, function22, scrollableTabData, i2, function3, (SubcomposeMeasureScope) obj, (Constraints) obj2);
                 }
@@ -117,8 +110,7 @@ final class TabRowKt$ScrollableTabRowWithSubcomposeImpl$1 implements Function2<C
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final MeasureResult invoke$lambda$9$lambda$8(float f, Function2 function2, final Function2 function22, final ScrollableTabData scrollableTabData, final int i, final Function3 function3, final SubcomposeMeasureScope subcomposeMeasureScope, final Constraints constraints) {
+    static final MeasureResult invoke$lambda$9$lambda$8(float f, Function2 function2, final Function2 function22, final ScrollableTabData scrollableTabData, final int i, final Function3 function3, final SubcomposeMeasureScope subcomposeMeasureScope, final Constraints constraints) {
         int i2 = subcomposeMeasureScope.mo428roundToPx0680j_4(TabRowDefaults.INSTANCE.m3058getScrollableTabRowMinTabWidthD9Ej5fM());
         final int i3 = subcomposeMeasureScope.mo428roundToPx0680j_4(f);
         List<Measurable> subcompose = subcomposeMeasureScope.subcompose(TabSlots.Tabs, function2);
@@ -146,16 +138,15 @@ final class TabRowKt$ScrollableTabRowWithSubcomposeImpl$1 implements Function2<C
             valueOf = Integer.valueOf(valueOf.intValue() + ((Placeable) arrayList.get(i7)).getWidth());
         }
         final int intValue2 = valueOf.intValue();
-        return MeasureScope.layout$default(subcomposeMeasureScope, intValue2, intValue, null, new Function1() { // from class: androidx.compose.material3.TabRowKt$ScrollableTabRowWithSubcomposeImpl$1$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        return MeasureScope.layout$default(subcomposeMeasureScope, intValue2, intValue, null, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return TabRowKt$ScrollableTabRowWithSubcomposeImpl$1.invoke$lambda$9$lambda$8$lambda$7(i3, arrayList, subcomposeMeasureScope, function22, scrollableTabData, i, arrayList2, constraints, intValue2, intValue, function3, (Placeable.PlacementScope) obj);
             }
         }, 4, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invoke$lambda$9$lambda$8$lambda$7(int i, List list, SubcomposeMeasureScope subcomposeMeasureScope, Function2 function2, ScrollableTabData scrollableTabData, int i2, List list2, Constraints constraints, int i3, int i4, final Function3 function3, Placeable.PlacementScope placementScope) {
+    static final Unit invoke$lambda$9$lambda$8$lambda$7(int i, List list, SubcomposeMeasureScope subcomposeMeasureScope, Function2 function2, ScrollableTabData scrollableTabData, int i2, List list2, Constraints constraints, int i3, int i4, final Function3 function3, Placeable.PlacementScope placementScope) {
         final ArrayList arrayList = new ArrayList();
         int size = list.size();
         int i5 = i;
@@ -171,9 +162,9 @@ final class TabRowKt$ScrollableTabRowWithSubcomposeImpl$1 implements Function2<C
             Placeable mo6818measureBRTryo0 = subcompose.get(i7).mo6818measureBRTryo0(Constraints.m8103copyZbe2FdA$default(constraints.m8119unboximpl(), i3, i3, 0, 0, 8, null));
             Placeable.PlacementScope.placeRelative$default(placementScope, mo6818measureBRTryo0, 0, i4 - mo6818measureBRTryo0.getHeight(), 0.0f, 4, null);
         }
-        List<Measurable> subcompose2 = subcomposeMeasureScope.subcompose(TabSlots.Indicator, ComposableLambdaKt.composableLambdaInstance(2125766411, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.TabRowKt$ScrollableTabRowWithSubcomposeImpl$1$1$1$2$3
-            @Override // kotlin.jvm.functions.Function2
-            public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+        List<Measurable> subcompose2 = subcomposeMeasureScope.subcompose(TabSlots.Indicator, ComposableLambdaKt.composableLambdaInstance(2125766411, true, new Function2<Composer, Integer, Unit>() {
+            @Override
+            public Unit invoke(Composer composer, Integer num) {
                 invoke(composer, num.intValue());
                 return Unit.INSTANCE;
             }

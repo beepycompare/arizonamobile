@@ -7,11 +7,8 @@ import kotlin.Unit;
 import kotlin.coroutines.Continuation;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlinx.coroutines.CancellableContinuation;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: BasicTooltip.kt */
 @Metadata(d1 = {"\u0000.\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\b\u0003\u0018\u00002\u00020\u0001B\u001f\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0006¢\u0006\u0004\b\u0007\u0010\bJ\u0016\u0010\u0013\u001a\u00020\u00122\u0006\u0010\u0014\u001a\u00020\u0015H\u0096@¢\u0006\u0002\u0010\u0016J\b\u0010\u0017\u001a\u00020\u0012H\u0016J\b\u0010\u0018\u001a\u00020\u0012H\u0016R\u0014\u0010\u0004\u001a\u00020\u0003X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0004\u0010\tR\u000e\u0010\u0005\u001a\u00020\u0006X\u0082\u0004¢\u0006\u0002\n\u0000R+\u0010\u000b\u001a\u00020\u00032\u0006\u0010\n\u001a\u00020\u00038V@VX\u0096\u008e\u0002¢\u0006\u0012\n\u0004\b\u000e\u0010\u000f\u001a\u0004\b\u000b\u0010\t\"\u0004\b\f\u0010\rR\u0016\u0010\u0010\u001a\n\u0012\u0004\u0012\u00020\u0012\u0018\u00010\u0011X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\u0019"}, d2 = {"Landroidx/compose/foundation/BasicTooltipStateImpl;", "Landroidx/compose/foundation/BasicTooltipState;", "initialIsVisible", "", "isPersistent", "mutatorMutex", "Landroidx/compose/foundation/MutatorMutex;", "<init>", "(ZZLandroidx/compose/foundation/MutatorMutex;)V", "()Z", "<set-?>", "isVisible", "setVisible", "(Z)V", "isVisible$delegate", "Landroidx/compose/runtime/MutableState;", "job", "Lkotlinx/coroutines/CancellableContinuation;", "", "show", "mutatePriority", "Landroidx/compose/foundation/MutatePriority;", "(Landroidx/compose/foundation/MutatePriority;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "dismiss", "onDispose", "foundation"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class BasicTooltipStateImpl implements BasicTooltipState {
+final class BasicTooltipStateImpl implements BasicTooltipState {
     private final boolean isPersistent;
     private final MutableState isVisible$delegate;
     private CancellableContinuation<? super Unit> job;
@@ -25,12 +22,12 @@ public final class BasicTooltipStateImpl implements BasicTooltipState {
         this.isVisible$delegate = mutableStateOf$default;
     }
 
-    @Override // androidx.compose.foundation.BasicTooltipState
+    @Override
     public boolean isPersistent() {
         return this.isPersistent;
     }
 
-    @Override // androidx.compose.foundation.BasicTooltipState
+    @Override
     public boolean isVisible() {
         return ((Boolean) this.isVisible$delegate.getValue()).booleanValue();
     }
@@ -39,18 +36,18 @@ public final class BasicTooltipStateImpl implements BasicTooltipState {
         this.isVisible$delegate.setValue(Boolean.valueOf(z));
     }
 
-    @Override // androidx.compose.foundation.BasicTooltipState
+    @Override
     public Object show(MutatePriority mutatePriority, Continuation<? super Unit> continuation) {
         Object mutate = this.mutatorMutex.mutate(mutatePriority, new BasicTooltipStateImpl$show$2(this, new BasicTooltipStateImpl$show$cancellableShow$1(this, null), null), continuation);
         return mutate == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? mutate : Unit.INSTANCE;
     }
 
-    @Override // androidx.compose.foundation.BasicTooltipState
+    @Override
     public void dismiss() {
         setVisible(false);
     }
 
-    @Override // androidx.compose.foundation.BasicTooltipState
+    @Override
     public void onDispose() {
         CancellableContinuation<? super Unit> cancellableContinuation = this.job;
         if (cancellableContinuation != null) {

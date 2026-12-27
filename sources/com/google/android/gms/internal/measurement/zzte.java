@@ -3,8 +3,6 @@ package com.google.android.gms.internal.measurement;
 import android.net.Uri;
 import com.google.common.base.Optional;
 import com.google.common.collect.ImmutableList;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 final class zzte extends zztr {
     private final Uri zza;
     private final zzafc zzb;
@@ -13,8 +11,7 @@ final class zzte extends zztr {
     private final zzuj zze;
     private final boolean zzf;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public /* synthetic */ zzte(Uri uri, zzafc zzafcVar, Optional optional, ImmutableList immutableList, zzuj zzujVar, boolean z, boolean z2, byte[] bArr) {
+    zzte(Uri uri, zzafc zzafcVar, Optional optional, ImmutableList immutableList, zzuj zzujVar, boolean z, boolean z2, byte[] bArr) {
         this.zza = uri;
         this.zzb = zzafcVar;
         this.zzc = optional;
@@ -72,39 +69,38 @@ final class zzte extends zztr {
         return sb.toString();
     }
 
-    @Override // com.google.android.gms.internal.measurement.zztr
+    @Override
     public final Uri zza() {
         return this.zza;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zztr
+    @Override
     public final zzafc zzb() {
         return this.zzb;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zztr
+    @Override
     public final Optional zzc() {
         return this.zzc;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zztr
+    @Override
     public final ImmutableList zzd() {
         return this.zzd;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zztr
+    @Override
     public final zzuj zze() {
         return this.zze;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zztr
+    @Override
     public final boolean zzf() {
         return this.zzf;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.gms.internal.measurement.zztr
-    public final boolean zzg() {
+    @Override
+    final boolean zzg() {
         return false;
     }
 }

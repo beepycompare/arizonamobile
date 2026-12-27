@@ -2,28 +2,27 @@ package com.arizona.game.core;
 
 import com.google.common.base.Ascii;
 import com.google.common.primitives.SignedBytes;
-/* loaded from: classes3.dex */
 final class DualSenseUsbInput extends SonyUsbInput {
     static final float TOUCH_MAX_X = 1919.0f;
     static final float TOUCH_MAX_Y = 1079.0f;
     private final float[] degreesPerCount = {0.0625f, 0.0625f, 0.0625f};
     private long previousTimestamp = -1;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.arizona.game.core.SonyUsbInput
-    public float touchMaxX() {
+    @Override
+    float touchMaxX() {
         return TOUCH_MAX_X;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.arizona.game.core.SonyUsbInput
-    public float touchMaxY() {
+    @Override
+    float touchMaxY() {
         return TOUCH_MAX_Y;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.arizona.game.core.SonyUsbInput
-    public void calibrate(byte[] bArr, int i) {
+    DualSenseUsbInput() {
+    }
+
+    @Override
+    void calibrate(byte[] bArr, int i) {
         if (i == 41 && bArr.length >= i && bArr[0] == 5) {
             int signed16 = signed16(bArr, 19) + signed16(bArr, 21);
             float[] fArr = new float[3];
@@ -44,9 +43,8 @@ final class DualSenseUsbInput extends SonyUsbInput {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.arizona.game.core.SonyUsbInput
-    public boolean decode(byte[] bArr) {
+    @Override
+    boolean decode(byte[] bArr) {
         if (bArr.length == 64 && bArr[0] == 1) {
             this.lx = stick(bArr[1] & 255);
             this.ly = stick(bArr[2] & 255);

@@ -36,7 +36,6 @@ import java.util.Objects;
 import java.util.Set;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public abstract class TypeToken<T> extends TypeCapture<T> implements Serializable {
     private static final long serialVersionUID = 3637540370352322684L;
     @CheckForNull
@@ -47,17 +46,15 @@ public abstract class TypeToken<T> extends TypeCapture<T> implements Serializabl
     private transient TypeResolver invariantTypeResolver;
     private final Type runtimeType;
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public enum TypeFilter implements Predicate<TypeToken<?>> {
-        IGNORE_TYPE_VARIABLE_OR_WILDCARD { // from class: com.google.common.reflect.TypeToken.TypeFilter.1
-            @Override // com.google.common.base.Predicate
+    private enum TypeFilter implements Predicate<TypeToken<?>> {
+        IGNORE_TYPE_VARIABLE_OR_WILDCARD {
+            @Override
             public boolean apply(TypeToken<?> type) {
                 return ((((TypeToken) type).runtimeType instanceof TypeVariable) || (((TypeToken) type).runtimeType instanceof WildcardType)) ? false : true;
             }
         },
-        INTERFACE_ONLY { // from class: com.google.common.reflect.TypeToken.TypeFilter.2
-            @Override // com.google.common.base.Predicate
+        INTERFACE_ONLY {
+            @Override
             public boolean apply(TypeToken<?> type) {
                 return type.getRawType().isInterface();
             }
@@ -275,31 +272,28 @@ public abstract class TypeToken<T> extends TypeCapture<T> implements Serializabl
 
     public final Invokable<T, Object> method(Method method) {
         Preconditions.checkArgument(someRawTypeIsSubclassOf(method.getDeclaringClass()), "%s not declared by %s", method, this);
-        return new Invokable.MethodInvokable<T>(method) { // from class: com.google.common.reflect.TypeToken.1
-            /* JADX INFO: Access modifiers changed from: package-private */
-            @Override // com.google.common.reflect.Invokable.MethodInvokable, com.google.common.reflect.Invokable
-            public Type getGenericReturnType() {
+        return new Invokable.MethodInvokable<T>(method) {
+            @Override
+            Type getGenericReturnType() {
                 return TypeToken.this.getCovariantTypeResolver().resolveType(super.getGenericReturnType());
             }
 
-            /* JADX INFO: Access modifiers changed from: package-private */
-            @Override // com.google.common.reflect.Invokable.MethodInvokable, com.google.common.reflect.Invokable
-            public Type[] getGenericParameterTypes() {
+            @Override
+            Type[] getGenericParameterTypes() {
                 return TypeToken.this.getInvariantTypeResolver().resolveTypesInPlace(super.getGenericParameterTypes());
             }
 
-            /* JADX INFO: Access modifiers changed from: package-private */
-            @Override // com.google.common.reflect.Invokable.MethodInvokable, com.google.common.reflect.Invokable
-            public Type[] getGenericExceptionTypes() {
+            @Override
+            Type[] getGenericExceptionTypes() {
                 return TypeToken.this.getCovariantTypeResolver().resolveTypesInPlace(super.getGenericExceptionTypes());
             }
 
-            @Override // com.google.common.reflect.Invokable
+            @Override
             public TypeToken<T> getOwnerType() {
                 return TypeToken.this;
             }
 
-            @Override // com.google.common.reflect.Invokable
+            @Override
             public String toString() {
                 return getOwnerType() + "." + super.toString();
             }
@@ -308,38 +302,34 @@ public abstract class TypeToken<T> extends TypeCapture<T> implements Serializabl
 
     public final Invokable<T, T> constructor(Constructor<?> constructor) {
         Preconditions.checkArgument(constructor.getDeclaringClass() == getRawType(), "%s not declared by %s", constructor, getRawType());
-        return new Invokable.ConstructorInvokable<T>(constructor) { // from class: com.google.common.reflect.TypeToken.2
-            /* JADX INFO: Access modifiers changed from: package-private */
-            @Override // com.google.common.reflect.Invokable.ConstructorInvokable, com.google.common.reflect.Invokable
-            public Type getGenericReturnType() {
+        return new Invokable.ConstructorInvokable<T>(constructor) {
+            @Override
+            Type getGenericReturnType() {
                 return TypeToken.this.getCovariantTypeResolver().resolveType(super.getGenericReturnType());
             }
 
-            /* JADX INFO: Access modifiers changed from: package-private */
-            @Override // com.google.common.reflect.Invokable.ConstructorInvokable, com.google.common.reflect.Invokable
-            public Type[] getGenericParameterTypes() {
+            @Override
+            Type[] getGenericParameterTypes() {
                 return TypeToken.this.getInvariantTypeResolver().resolveTypesInPlace(super.getGenericParameterTypes());
             }
 
-            /* JADX INFO: Access modifiers changed from: package-private */
-            @Override // com.google.common.reflect.Invokable.ConstructorInvokable, com.google.common.reflect.Invokable
-            public Type[] getGenericExceptionTypes() {
+            @Override
+            Type[] getGenericExceptionTypes() {
                 return TypeToken.this.getCovariantTypeResolver().resolveTypesInPlace(super.getGenericExceptionTypes());
             }
 
-            @Override // com.google.common.reflect.Invokable
+            @Override
             public TypeToken<T> getOwnerType() {
                 return TypeToken.this;
             }
 
-            @Override // com.google.common.reflect.Invokable
+            @Override
             public String toString() {
                 return getOwnerType() + "(" + Joiner.on(", ").join(getGenericParameterTypes()) + ")";
             }
         };
     }
 
-    /* loaded from: classes4.dex */
     public class TypeSet extends ForwardingSet<TypeToken<? super T>> implements Serializable {
         private static final long serialVersionUID = 0;
         @CheckForNull
@@ -356,8 +346,7 @@ public abstract class TypeToken<T> extends TypeCapture<T> implements Serializabl
             return new ClassSet();
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // com.google.common.collect.ForwardingSet, com.google.common.collect.ForwardingCollection, com.google.common.collect.ForwardingObject
+        @Override
         public Set<TypeToken<? super T>> delegate() {
             ImmutableSet<TypeToken<? super T>> immutableSet = this.types;
             if (immutableSet == null) {
@@ -373,15 +362,13 @@ public abstract class TypeToken<T> extends TypeCapture<T> implements Serializabl
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public final class InterfaceSet extends TypeToken<T>.TypeSet {
+    private final class InterfaceSet extends TypeToken<T>.TypeSet {
         private static final long serialVersionUID = 0;
         private final transient TypeToken<T>.TypeSet allTypes;
         @CheckForNull
         private transient ImmutableSet<TypeToken<? super T>> interfaces;
 
-        @Override // com.google.common.reflect.TypeToken.TypeSet
+        @Override
         public TypeToken<T>.TypeSet interfaces() {
             return this;
         }
@@ -391,8 +378,7 @@ public abstract class TypeToken<T> extends TypeCapture<T> implements Serializabl
             this.allTypes = allTypes;
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // com.google.common.reflect.TypeToken.TypeSet, com.google.common.collect.ForwardingSet, com.google.common.collect.ForwardingCollection, com.google.common.collect.ForwardingObject
+        @Override
         public Set<TypeToken<? super T>> delegate() {
             ImmutableSet<TypeToken<? super T>> immutableSet = this.interfaces;
             if (immutableSet == null) {
@@ -403,10 +389,10 @@ public abstract class TypeToken<T> extends TypeCapture<T> implements Serializabl
             return immutableSet;
         }
 
-        @Override // com.google.common.reflect.TypeToken.TypeSet
+        @Override
         public Set<Class<? super T>> rawTypes() {
-            return FluentIterable.from(TypeCollector.FOR_RAW_TYPE.collectTypes(TypeToken.this.getRawTypes())).filter(new Predicate() { // from class: com.google.common.reflect.TypeToken$InterfaceSet$$ExternalSyntheticLambda0
-                @Override // com.google.common.base.Predicate
+            return FluentIterable.from(TypeCollector.FOR_RAW_TYPE.collectTypes(TypeToken.this.getRawTypes())).filter(new Predicate() {
+                @Override
                 public final boolean apply(Object obj) {
                     boolean isInterface;
                     isInterface = ((Class) obj).isInterface();
@@ -415,7 +401,7 @@ public abstract class TypeToken<T> extends TypeCapture<T> implements Serializabl
             }).toSet();
         }
 
-        @Override // com.google.common.reflect.TypeToken.TypeSet
+        @Override
         public TypeToken<T>.TypeSet classes() {
             throw new UnsupportedOperationException("interfaces().classes() not supported.");
         }
@@ -425,14 +411,12 @@ public abstract class TypeToken<T> extends TypeCapture<T> implements Serializabl
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public final class ClassSet extends TypeToken<T>.TypeSet {
+    private final class ClassSet extends TypeToken<T>.TypeSet {
         private static final long serialVersionUID = 0;
         @CheckForNull
         private transient ImmutableSet<TypeToken<? super T>> classes;
 
-        @Override // com.google.common.reflect.TypeToken.TypeSet
+        @Override
         public TypeToken<T>.TypeSet classes() {
             return this;
         }
@@ -441,8 +425,7 @@ public abstract class TypeToken<T> extends TypeCapture<T> implements Serializabl
             super();
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // com.google.common.reflect.TypeToken.TypeSet, com.google.common.collect.ForwardingSet, com.google.common.collect.ForwardingCollection, com.google.common.collect.ForwardingObject
+        @Override
         public Set<TypeToken<? super T>> delegate() {
             ImmutableSet<TypeToken<? super T>> immutableSet = this.classes;
             if (immutableSet == null) {
@@ -453,12 +436,12 @@ public abstract class TypeToken<T> extends TypeCapture<T> implements Serializabl
             return immutableSet;
         }
 
-        @Override // com.google.common.reflect.TypeToken.TypeSet
+        @Override
         public Set<Class<? super T>> rawTypes() {
             return ImmutableSet.copyOf((Collection) TypeCollector.FOR_RAW_TYPE.classesOnly().collectTypes(TypeToken.this.getRawTypes()));
         }
 
-        @Override // com.google.common.reflect.TypeToken.TypeSet
+        @Override
         public TypeToken<T>.TypeSet interfaces() {
             throw new UnsupportedOperationException("classes().interfaces() not supported.");
         }
@@ -487,27 +470,26 @@ public abstract class TypeToken<T> extends TypeCapture<T> implements Serializabl
         return of(new TypeResolver().resolveType(this.runtimeType));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final TypeToken<T> rejectTypeVariables() {
-        new TypeVisitor() { // from class: com.google.common.reflect.TypeToken.3
-            @Override // com.google.common.reflect.TypeVisitor
+    final TypeToken<T> rejectTypeVariables() {
+        new TypeVisitor() {
+            @Override
             void visitTypeVariable(TypeVariable<?> type) {
                 throw new IllegalArgumentException(TypeToken.this.runtimeType + "contains a type variable and is not safe for the operation");
             }
 
-            @Override // com.google.common.reflect.TypeVisitor
+            @Override
             void visitWildcardType(WildcardType type) {
                 visit(type.getLowerBounds());
                 visit(type.getUpperBounds());
             }
 
-            @Override // com.google.common.reflect.TypeVisitor
+            @Override
             void visitParameterizedType(ParameterizedType type) {
                 visit(type.getActualTypeArguments());
                 visit(type.getOwnerType());
             }
 
-            @Override // com.google.common.reflect.TypeVisitor
+            @Override
             void visitGenericArrayType(GenericArrayType type) {
                 visit(type.getGenericComponentType());
             }
@@ -625,9 +607,7 @@ public abstract class TypeToken<T> extends TypeCapture<T> implements Serializabl
         return new Bounds(bounds, true);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class Bounds {
+    private static class Bounds {
         private final Type[] bounds;
         private final boolean target;
 
@@ -660,37 +640,36 @@ public abstract class TypeToken<T> extends TypeCapture<T> implements Serializabl
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public ImmutableSet<Class<? super T>> getRawTypes() {
         final ImmutableSet.Builder builder = ImmutableSet.builder();
-        new TypeVisitor(this) { // from class: com.google.common.reflect.TypeToken.4
-            final /* synthetic */ TypeToken this$0;
+        new TypeVisitor(this) {
+            final TypeToken this$0;
 
             {
                 this.this$0 = this;
             }
 
-            @Override // com.google.common.reflect.TypeVisitor
+            @Override
             void visitTypeVariable(TypeVariable<?> t) {
                 visit(t.getBounds());
             }
 
-            @Override // com.google.common.reflect.TypeVisitor
+            @Override
             void visitWildcardType(WildcardType t) {
                 visit(t.getUpperBounds());
             }
 
-            @Override // com.google.common.reflect.TypeVisitor
+            @Override
             void visitParameterizedType(ParameterizedType t) {
                 builder.add((ImmutableSet.Builder) ((Class) t.getRawType()));
             }
 
-            @Override // com.google.common.reflect.TypeVisitor
+            @Override
             void visitClass(Class<?> t) {
                 builder.add((ImmutableSet.Builder) t);
             }
 
-            @Override // com.google.common.reflect.TypeVisitor
+            @Override
             void visitGenericArrayType(GenericArrayType t) {
                 builder.add((ImmutableSet.Builder) Types.getArrayClass(TypeToken.of(t.getGenericComponentType()).getRawType()));
             }
@@ -733,7 +712,6 @@ public abstract class TypeToken<T> extends TypeCapture<T> implements Serializabl
         return of((Class) cls);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public TypeResolver getCovariantTypeResolver() {
         TypeResolver typeResolver = this.covariantTypeResolver;
         if (typeResolver == null) {
@@ -744,7 +722,6 @@ public abstract class TypeToken<T> extends TypeCapture<T> implements Serializabl
         return typeResolver;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public TypeResolver getInvariantTypeResolver() {
         TypeResolver typeResolver = this.invariantTypeResolver;
         if (typeResolver == null) {
@@ -800,9 +777,7 @@ public abstract class TypeToken<T> extends TypeCapture<T> implements Serializabl
         return Types.JavaVersion.JAVA7.newArrayType(componentType);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class SimpleTypeToken<T> extends TypeToken<T> {
+    private static final class SimpleTypeToken<T> extends TypeToken<T> {
         private static final long serialVersionUID = 0;
 
         SimpleTypeToken(Type type) {
@@ -810,44 +785,36 @@ public abstract class TypeToken<T> extends TypeCapture<T> implements Serializabl
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static abstract class TypeCollector<K> {
-        static final TypeCollector<TypeToken<?>> FOR_GENERIC_TYPE = new TypeCollector<TypeToken<?>>() { // from class: com.google.common.reflect.TypeToken.TypeCollector.1
-            /* JADX INFO: Access modifiers changed from: package-private */
-            @Override // com.google.common.reflect.TypeToken.TypeCollector
+    private static abstract class TypeCollector<K> {
+        static final TypeCollector<TypeToken<?>> FOR_GENERIC_TYPE = new TypeCollector<TypeToken<?>>() {
+            @Override
             public Class<?> getRawType(TypeToken<?> type) {
                 return type.getRawType();
             }
 
-            /* JADX INFO: Access modifiers changed from: package-private */
-            @Override // com.google.common.reflect.TypeToken.TypeCollector
+            @Override
             public Iterable<? extends TypeToken<?>> getInterfaces(TypeToken<?> type) {
                 return type.getGenericInterfaces();
             }
 
-            /* JADX INFO: Access modifiers changed from: package-private */
-            @Override // com.google.common.reflect.TypeToken.TypeCollector
+            @Override
             @CheckForNull
             public TypeToken<?> getSuperclass(TypeToken<?> type) {
                 return type.getGenericSuperclass();
             }
         };
-        static final TypeCollector<Class<?>> FOR_RAW_TYPE = new TypeCollector<Class<?>>() { // from class: com.google.common.reflect.TypeToken.TypeCollector.2
-            /* JADX INFO: Access modifiers changed from: package-private */
-            @Override // com.google.common.reflect.TypeToken.TypeCollector
+        static final TypeCollector<Class<?>> FOR_RAW_TYPE = new TypeCollector<Class<?>>() {
+            @Override
             public Class<?> getRawType(Class<?> type) {
                 return type;
             }
 
-            /* JADX INFO: Access modifiers changed from: package-private */
-            @Override // com.google.common.reflect.TypeToken.TypeCollector
+            @Override
             public Iterable<? extends Class<?>> getInterfaces(Class<?> type) {
                 return Arrays.asList(type.getInterfaces());
             }
 
-            /* JADX INFO: Access modifiers changed from: package-private */
-            @Override // com.google.common.reflect.TypeToken.TypeCollector
+            @Override
             @CheckForNull
             public Class<?> getSuperclass(Class<?> type) {
                 return type.getSuperclass();
@@ -865,13 +832,13 @@ public abstract class TypeToken<T> extends TypeCapture<T> implements Serializabl
         }
 
         final TypeCollector<K> classesOnly() {
-            return new ForwardingTypeCollector<K>(this) { // from class: com.google.common.reflect.TypeToken.TypeCollector.3
-                @Override // com.google.common.reflect.TypeToken.TypeCollector.ForwardingTypeCollector, com.google.common.reflect.TypeToken.TypeCollector
+            return new ForwardingTypeCollector<K>(this) {
+                @Override
                 Iterable<? extends K> getInterfaces(K type) {
                     return ImmutableSet.of();
                 }
 
-                @Override // com.google.common.reflect.TypeToken.TypeCollector
+                @Override
                 ImmutableList<K> collectTypes(Iterable<? extends K> types) {
                     ImmutableList.Builder builder = ImmutableList.builder();
                     for (K k : types) {
@@ -896,7 +863,6 @@ public abstract class TypeToken<T> extends TypeCapture<T> implements Serializabl
             return sortKeysByValue(newHashMap, Ordering.natural().reverse());
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
         private int collectTypes(K type, Map<? super K, Integer> map) {
             Integer num = map.get(type);
             if (num != null) {
@@ -918,16 +884,14 @@ public abstract class TypeToken<T> extends TypeCapture<T> implements Serializabl
         }
 
         private static <K, V> ImmutableList<K> sortKeysByValue(final Map<K, V> map, final Comparator<? super V> valueComparator) {
-            return (ImmutableList<K>) new Ordering<K>() { // from class: com.google.common.reflect.TypeToken.TypeCollector.4
-                /* JADX WARN: Multi-variable type inference failed */
-                @Override // com.google.common.collect.Ordering, java.util.Comparator
+            return (ImmutableList<K>) new Ordering<K>() {
+                @Override
                 public int compare(K left, K right) {
                     return valueComparator.compare(Objects.requireNonNull(map.get(left)), Objects.requireNonNull(map.get(right)));
                 }
             }.immutableSortedCopy(map.keySet());
         }
 
-        /* loaded from: classes4.dex */
         private static class ForwardingTypeCollector<K> extends TypeCollector<K> {
             private final TypeCollector<K> delegate;
 
@@ -936,17 +900,17 @@ public abstract class TypeToken<T> extends TypeCapture<T> implements Serializabl
                 this.delegate = delegate;
             }
 
-            @Override // com.google.common.reflect.TypeToken.TypeCollector
+            @Override
             Class<?> getRawType(K type) {
                 return this.delegate.getRawType(type);
             }
 
-            @Override // com.google.common.reflect.TypeToken.TypeCollector
+            @Override
             Iterable<? extends K> getInterfaces(K type) {
                 return this.delegate.getInterfaces(type);
             }
 
-            @Override // com.google.common.reflect.TypeToken.TypeCollector
+            @Override
             @CheckForNull
             K getSuperclass(K type) {
                 return this.delegate.getSuperclass(type);

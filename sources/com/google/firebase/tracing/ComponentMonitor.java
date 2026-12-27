@@ -7,16 +7,15 @@ import com.google.firebase.components.ComponentRegistrar;
 import com.google.firebase.components.ComponentRegistrarProcessor;
 import java.util.ArrayList;
 import java.util.List;
-/* loaded from: classes4.dex */
 public class ComponentMonitor implements ComponentRegistrarProcessor {
-    @Override // com.google.firebase.components.ComponentRegistrarProcessor
+    @Override
     public List<Component<?>> processRegistrar(ComponentRegistrar componentRegistrar) {
         ArrayList arrayList = new ArrayList();
         for (final Component<?> component : componentRegistrar.getComponents()) {
             final String name = component.getName();
             if (name != null) {
-                component = component.withFactory(new ComponentFactory() { // from class: com.google.firebase.tracing.ComponentMonitor$$ExternalSyntheticLambda0
-                    @Override // com.google.firebase.components.ComponentFactory
+                component = component.withFactory(new ComponentFactory() {
+                    @Override
                     public final Object create(ComponentContainer componentContainer) {
                         return ComponentMonitor.lambda$processRegistrar$0(name, component, componentContainer);
                     }
@@ -27,8 +26,7 @@ public class ComponentMonitor implements ComponentRegistrarProcessor {
         return arrayList;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ Object lambda$processRegistrar$0(String str, Component component, ComponentContainer componentContainer) {
+    static Object lambda$processRegistrar$0(String str, Component component, ComponentContainer componentContainer) {
         try {
             FirebaseTrace.pushTrace(str);
             return component.getFactory().create(componentContainer);

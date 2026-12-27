@@ -6,10 +6,8 @@ import com.google.common.primitives.Ints;
 import com.google.errorprone.annotations.concurrent.LazyInit;
 import java.io.Serializable;
 import javax.annotation.CheckForNull;
-/* JADX INFO: Access modifiers changed from: package-private */
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
-public class RegularImmutableMultiset<E> extends ImmutableMultiset<E> {
+class RegularImmutableMultiset<E> extends ImmutableMultiset<E> {
     static final RegularImmutableMultiset<Object> EMPTY = new RegularImmutableMultiset<>(ObjectCountHashMap.create());
     final transient ObjectCountHashMap<E> contents;
     @CheckForNull
@@ -17,14 +15,12 @@ public class RegularImmutableMultiset<E> extends ImmutableMultiset<E> {
     private transient ImmutableSet<E> elementSet;
     private final transient int size;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.ImmutableCollection
-    public boolean isPartialView() {
+    @Override
+    boolean isPartialView() {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public RegularImmutableMultiset(ObjectCountHashMap<E> contents) {
+    RegularImmutableMultiset(ObjectCountHashMap<E> contents) {
         this.contents = contents;
         long j = 0;
         for (int i = 0; i < contents.size(); i++) {
@@ -33,17 +29,17 @@ public class RegularImmutableMultiset<E> extends ImmutableMultiset<E> {
         this.size = Ints.saturatedCast(j);
     }
 
-    @Override // com.google.common.collect.Multiset
+    @Override
     public int count(@CheckForNull Object element) {
         return this.contents.get(element);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, com.google.common.collect.Multiset
+    @Override
     public int size() {
         return this.size;
     }
 
-    @Override // com.google.common.collect.ImmutableMultiset, com.google.common.collect.Multiset
+    @Override
     public ImmutableSet<E> elementSet() {
         ImmutableSet<E> immutableSet = this.elementSet;
         if (immutableSet == null) {
@@ -54,46 +50,41 @@ public class RegularImmutableMultiset<E> extends ImmutableMultiset<E> {
         return immutableSet;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public final class ElementSet extends IndexedImmutableSet<E> {
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.ImmutableCollection
-        public boolean isPartialView() {
+    private final class ElementSet extends IndexedImmutableSet<E> {
+        @Override
+        boolean isPartialView() {
             return true;
         }
 
         private ElementSet() {
         }
 
-        @Override // com.google.common.collect.IndexedImmutableSet
+        @Override
         E get(int index) {
             return RegularImmutableMultiset.this.contents.getKey(index);
         }
 
-        @Override // com.google.common.collect.ImmutableCollection, java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean contains(@CheckForNull Object object) {
             return RegularImmutableMultiset.this.contains(object);
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public int size() {
             return RegularImmutableMultiset.this.contents.size();
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.IndexedImmutableSet, com.google.common.collect.ImmutableSet, com.google.common.collect.ImmutableCollection
-        public Object writeReplace() {
+        @Override
+        Object writeReplace() {
             return super.writeReplace();
         }
     }
 
-    @Override // com.google.common.collect.ImmutableMultiset
+    @Override
     Multiset.Entry<E> getEntry(int index) {
         return this.contents.getEntry(index);
     }
 
-    /* loaded from: classes4.dex */
     private static class SerializedForm implements Serializable {
         private static final long serialVersionUID = 0;
         final int[] counts;
@@ -111,7 +102,6 @@ public class RegularImmutableMultiset<E> extends ImmutableMultiset<E> {
             }
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
         Object readResolve() {
             ImmutableMultiset.Builder builder = new ImmutableMultiset.Builder(this.elements.length);
             int i = 0;
@@ -127,9 +117,8 @@ public class RegularImmutableMultiset<E> extends ImmutableMultiset<E> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.ImmutableMultiset, com.google.common.collect.ImmutableCollection
-    public Object writeReplace() {
+    @Override
+    Object writeReplace() {
         return new SerializedForm(this);
     }
 }

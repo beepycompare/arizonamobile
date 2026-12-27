@@ -9,8 +9,6 @@ import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
 import java.util.Arrays;
 import javax.annotation.Nullable;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzjo extends AbstractSafeParcelable implements Comparable<zzjo> {
     public static final Parcelable.Creator<zzjo> CREATOR = new zzjp();
     public final String zza;
@@ -25,8 +23,7 @@ public final class zzjo extends AbstractSafeParcelable implements Comparable<zzj
     public final int zzh;
     private final int zzi;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzjo(String str, long j, boolean z, double d, @Nullable String str2, @Nullable byte[] bArr, int i, int i2, int i3) {
+    zzjo(String str, long j, boolean z, double d, @Nullable String str2, @Nullable byte[] bArr, int i, int i2, int i3) {
         this.zza = str;
         this.zzb = j;
         this.zzc = z;
@@ -45,8 +42,8 @@ public final class zzjo extends AbstractSafeParcelable implements Comparable<zzj
         return i != i2 ? 1 : 0;
     }
 
-    @Override // java.lang.Comparable
-    public final /* bridge */ /* synthetic */ int compareTo(zzjo zzjoVar) {
+    @Override
+    public final int compareTo(zzjo zzjoVar) {
         zzjo zzjoVar2 = zzjoVar;
         int compareTo = this.zza.compareTo(zzjoVar2.zza);
         if (compareTo != 0) {
@@ -152,7 +149,7 @@ public final class zzjo extends AbstractSafeParcelable implements Comparable<zzj
         return sb.toString();
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public final void writeToParcel(Parcel parcel, int i) {
         String str = this.zza;
         boolean zzb = zzjp.zzb(str);
@@ -229,8 +226,7 @@ public final class zzjo extends AbstractSafeParcelable implements Comparable<zzj
         return (byte[]) Preconditions.checkNotNull(this.zzf);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zzf(StringBuilder sb) {
+    final void zzf(StringBuilder sb) {
         sb.append("Flag(");
         String str = this.zza;
         sb.append(str);

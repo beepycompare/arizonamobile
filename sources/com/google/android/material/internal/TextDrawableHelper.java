@@ -6,14 +6,13 @@ import android.text.TextPaint;
 import com.google.android.material.resources.TextAppearance;
 import com.google.android.material.resources.TextAppearanceFontCallback;
 import java.lang.ref.WeakReference;
-/* loaded from: classes4.dex */
 public class TextDrawableHelper {
     private TextAppearance textAppearance;
     private float textHeight;
     private float textWidth;
     private final TextPaint textPaint = new TextPaint(1);
-    private final TextAppearanceFontCallback fontCallback = new TextAppearanceFontCallback() { // from class: com.google.android.material.internal.TextDrawableHelper.1
-        @Override // com.google.android.material.resources.TextAppearanceFontCallback
+    private final TextAppearanceFontCallback fontCallback = new TextAppearanceFontCallback() {
+        @Override
         public void onFontRetrieved(Typeface typeface, boolean z) {
             if (z) {
                 return;
@@ -25,7 +24,7 @@ public class TextDrawableHelper {
             }
         }
 
-        @Override // com.google.android.material.resources.TextAppearanceFontCallback
+        @Override
         public void onFontRetrievalFailed(int i) {
             TextDrawableHelper.this.textSizeDirty = true;
             TextDrawableDelegate textDrawableDelegate = (TextDrawableDelegate) TextDrawableHelper.this.delegate.get();
@@ -37,7 +36,6 @@ public class TextDrawableHelper {
     private boolean textSizeDirty = true;
     private WeakReference<TextDrawableDelegate> delegate = new WeakReference<>(null);
 
-    /* loaded from: classes4.dex */
     public interface TextDrawableDelegate {
         int[] getState();
 

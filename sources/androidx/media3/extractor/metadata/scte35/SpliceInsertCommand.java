@@ -6,7 +6,6 @@ import androidx.media3.common.util.TimestampAdjuster;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-/* loaded from: classes3.dex */
 public final class SpliceInsertCommand extends SpliceCommand {
     public final boolean autoReturn;
     public final int availNum;
@@ -38,8 +37,7 @@ public final class SpliceInsertCommand extends SpliceCommand {
         this.availsExpected = i3;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static SpliceInsertCommand parseFromSection(ParsableByteArray parsableByteArray, long j, TimestampAdjuster timestampAdjuster) {
+    static SpliceInsertCommand parseFromSection(ParsableByteArray parsableByteArray, long j, TimestampAdjuster timestampAdjuster) {
         List list;
         long j2;
         boolean z;
@@ -116,7 +114,6 @@ public final class SpliceInsertCommand extends SpliceCommand {
         return new SpliceInsertCommand(readUnsignedInt, z6, z, z2, z3, j4, timestampAdjuster.adjustTsTimestamp(j4), list, z4, j2, i, i2, i3);
     }
 
-    /* loaded from: classes3.dex */
     public static final class ComponentSplice {
         public final long componentSplicePlaybackPositionUs;
         public final long componentSplicePts;
@@ -129,7 +126,7 @@ public final class SpliceInsertCommand extends SpliceCommand {
         }
     }
 
-    @Override // androidx.media3.extractor.metadata.scte35.SpliceCommand
+    @Override
     public String toString() {
         return "SCTE-35 SpliceInsertCommand { programSplicePts=" + this.programSplicePts + ", programSplicePlaybackPositionUs= " + this.programSplicePlaybackPositionUs + " }";
     }

@@ -9,7 +9,6 @@ import java.io.FileDescriptor;
 import java.io.PrintWriter;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Executor;
-/* loaded from: classes2.dex */
 public abstract class AsyncTaskLoader<D> extends Loader<D> {
     static final boolean DEBUG = false;
     static final String TAG = "AsyncTaskLoader";
@@ -28,17 +27,14 @@ public abstract class AsyncTaskLoader<D> extends Loader<D> {
     public void onCanceled(D d) {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public final class LoadTask extends ModernAsyncTask<Void, Void, D> implements Runnable {
+    final class LoadTask extends ModernAsyncTask<Void, Void, D> implements Runnable {
         private final CountDownLatch mDone = new CountDownLatch(1);
         boolean waiting;
 
         LoadTask() {
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // androidx.loader.content.ModernAsyncTask
+        @Override
         public D doInBackground(Void... voidArr) {
             try {
                 return (D) AsyncTaskLoader.this.onLoadInBackground();
@@ -50,7 +46,7 @@ public abstract class AsyncTaskLoader<D> extends Loader<D> {
             }
         }
 
-        @Override // androidx.loader.content.ModernAsyncTask
+        @Override
         protected void onPostExecute(D d) {
             try {
                 AsyncTaskLoader.this.dispatchOnLoadComplete(this, d);
@@ -59,7 +55,7 @@ public abstract class AsyncTaskLoader<D> extends Loader<D> {
             }
         }
 
-        @Override // androidx.loader.content.ModernAsyncTask
+        @Override
         protected void onCancelled(D d) {
             try {
                 AsyncTaskLoader.this.dispatchOnCancelled(this, d);
@@ -68,7 +64,7 @@ public abstract class AsyncTaskLoader<D> extends Loader<D> {
             }
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             this.waiting = false;
             AsyncTaskLoader.this.executePendingTask();
@@ -99,16 +95,15 @@ public abstract class AsyncTaskLoader<D> extends Loader<D> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.loader.content.Loader
-    public void onForceLoad() {
+    @Override
+    protected void onForceLoad() {
         super.onForceLoad();
         cancelLoad();
         this.mTask = new LoadTask();
         executePendingTask();
     }
 
-    @Override // androidx.loader.content.Loader
+    @Override
     protected boolean onCancelLoad() {
         if (this.mTask != null) {
             if (!this.mStarted) {
@@ -198,7 +193,7 @@ public abstract class AsyncTaskLoader<D> extends Loader<D> {
         }
     }
 
-    @Override // androidx.loader.content.Loader
+    @Override
     @Deprecated
     public void dump(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
         super.dump(str, fileDescriptor, printWriter, strArr);

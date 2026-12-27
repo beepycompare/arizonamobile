@@ -25,7 +25,6 @@ import java.util.Objects;
 import java.util.concurrent.Executor;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
-/* loaded from: classes3.dex */
 public final class AudioTrackAudioOutput implements AudioOutput {
     private static final int AUDIO_TRACK_VOLUME_RAMP_TIME_MS = 20;
     private static final int ERROR_NATIVE_DEAD_OBJECT = -32;
@@ -53,9 +52,7 @@ public final class AudioTrackAudioOutput implements AudioOutput {
     private long writtenEncodedFrames;
     private long writtenPcmBytes;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes3.dex */
-    public interface CapabilityChangeListener {
+    interface CapabilityChangeListener {
         void onRecoverableWriteError();
 
         void onRoutedDeviceChanged(AudioDeviceInfo audioDeviceInfo);
@@ -94,48 +91,48 @@ public final class AudioTrackAudioOutput implements AudioOutput {
         return this.audioTrack;
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioOutput
+    @Override
     public void addListener(AudioOutput.Listener listener) {
         this.listeners.add(listener);
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioOutput
+    @Override
     public void removeListener(AudioOutput.Listener listener) {
         this.listeners.remove(listener);
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioOutput
+    @Override
     public boolean isOffloadedPlayback() {
         return Build.VERSION.SDK_INT >= 29 && this.audioTrack.isOffloadedPlayback();
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioOutput
+    @Override
     public int getAudioSessionId() {
         return this.audioTrack.getAudioSessionId();
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioOutput
+    @Override
     public int getSampleRate() {
         return this.audioTrack.getSampleRate();
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioOutput
+    @Override
     public long getBufferSizeInFrames() {
         return this.audioTrack.getBufferSizeInFrames();
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioOutput
+    @Override
     public long getPositionUs() {
         return this.audioTrackPositionTracker.getCurrentPositionUs();
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioOutput
+    @Override
     public PlaybackParameters getPlaybackParameters() {
         PlaybackParams playbackParams = this.audioTrack.getPlaybackParams();
         return new PlaybackParameters(playbackParams.getSpeed(), playbackParams.getPitch());
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioOutput
+    @Override
     public void play() {
         this.audioTrackPositionTracker.start();
         if (!this.hasBeenStopped || isOffloadedPlayback()) {
@@ -143,7 +140,7 @@ public final class AudioTrackAudioOutput implements AudioOutput {
         }
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioOutput
+    @Override
     public void pause() {
         this.audioTrackPositionTracker.pause();
         if (!this.hasBeenStopped || isOffloadedPlayback()) {
@@ -151,7 +148,7 @@ public final class AudioTrackAudioOutput implements AudioOutput {
         }
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioOutput
+    @Override
     public boolean write(ByteBuffer byteBuffer, int i, long j) throws AudioOutput.WriteException {
         int write;
         CapabilityChangeListener capabilityChangeListener;
@@ -188,7 +185,7 @@ public final class AudioTrackAudioOutput implements AudioOutput {
         return z;
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioOutput
+    @Override
     public void flush() {
         this.avSyncHeader = null;
         this.bytesUntilNextAvSync = 0;
@@ -200,7 +197,7 @@ public final class AudioTrackAudioOutput implements AudioOutput {
         this.audioTrackPositionTracker.reset();
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioOutput
+    @Override
     public void stop() {
         if (this.hasBeenStopped) {
             return;
@@ -211,7 +208,7 @@ public final class AudioTrackAudioOutput implements AudioOutput {
         this.bytesUntilNextAvSync = 0;
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioOutput
+    @Override
     public void release() {
         if (this.audioTrackPositionTracker.isPlaying()) {
             this.audioTrack.pause();
@@ -227,12 +224,12 @@ public final class AudioTrackAudioOutput implements AudioOutput {
         releaseAudioTrackAsync(this.audioTrack, this.listeners);
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioOutput
+    @Override
     public void setVolume(float f) {
         this.audioTrack.setVolume(f);
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioOutput
+    @Override
     public void setPlaybackParameters(PlaybackParameters playbackParameters) {
         try {
             this.audioTrack.setPlaybackParams(new PlaybackParams().allowDefaults().setSpeed(Util.constrainValue(playbackParameters.speed, 0.1f, this.maxPlaybackSpeed)).setPitch(Util.constrainValue(playbackParameters.pitch, 0.1f, 8.0f)).setAudioFallbackMode(2));
@@ -242,7 +239,7 @@ public final class AudioTrackAudioOutput implements AudioOutput {
         this.audioTrackPositionTracker.setAudioTrackPlaybackSpeed(this.audioTrack.getPlaybackParams().getSpeed());
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioOutput
+    @Override
     public void setOffloadDelayPadding(int i, int i2) {
         if (Build.VERSION.SDK_INT < 29) {
             return;
@@ -250,7 +247,7 @@ public final class AudioTrackAudioOutput implements AudioOutput {
         this.audioTrack.setOffloadDelayPadding(i, i2);
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioOutput
+    @Override
     public void setOffloadEndOfStream() {
         if (Build.VERSION.SDK_INT >= 29 && this.audioTrack.getPlayState() == 3) {
             this.audioTrack.setOffloadEndOfStream();
@@ -258,7 +255,7 @@ public final class AudioTrackAudioOutput implements AudioOutput {
         }
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioOutput
+    @Override
     public void setPlayerId(PlayerId playerId) {
         if (Build.VERSION.SDK_INT < 31) {
             return;
@@ -270,27 +267,26 @@ public final class AudioTrackAudioOutput implements AudioOutput {
         this.audioTrack.setLogSessionId(logSessionId);
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioOutput
+    @Override
     public void attachAuxEffect(int i) {
         this.audioTrack.attachAuxEffect(i);
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioOutput
+    @Override
     public void setAuxEffectSendLevel(float f) {
         this.audioTrack.setAuxEffectSendLevel(f);
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioOutput
+    @Override
     public void setPreferredDevice(AudioDeviceInfo audioDeviceInfo) {
         this.audioTrack.setPreferredDevice(audioDeviceInfo);
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioOutput
+    @Override
     public boolean isStalled() {
         return this.audioTrackPositionTracker.isStalled(getWrittenFrames());
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public long getWrittenFrames() {
         return this.isOutputPcm ? Util.ceilDivide(this.writtenPcmBytes, this.pcmFrameSize) : this.writtenEncodedFrames;
     }
@@ -333,8 +329,8 @@ public final class AudioTrackAudioOutput implements AudioOutput {
 
     private void maybeReportUnderrun() {
         if (this.listeners.isRunningOnCorrectThread() && hasPendingAudioTrackUnderruns(getWrittenFrames())) {
-            this.listeners.sendEvent(new ListenerSet.Event() { // from class: androidx.media3.exoplayer.audio.AudioTrackAudioOutput$$ExternalSyntheticLambda0
-                @Override // androidx.media3.common.util.ListenerSet.Event
+            this.listeners.sendEvent(new ListenerSet.Event() {
+                @Override
                 public final void invoke(Object obj) {
                     ((AudioOutput.Listener) obj).onUnderrun();
                 }
@@ -360,8 +356,8 @@ public final class AudioTrackAudioOutput implements AudioOutput {
                 releaseExecutor = Util.newSingleThreadScheduledExecutor("ExoPlayer:AudioTrackReleaseThread");
             }
             pendingReleaseCount++;
-            releaseExecutor.schedule(new Runnable() { // from class: androidx.media3.exoplayer.audio.AudioTrackAudioOutput$$ExternalSyntheticLambda3
-                @Override // java.lang.Runnable
+            releaseExecutor.schedule(new Runnable() {
+                @Override
                 public final void run() {
                     AudioTrackAudioOutput.lambda$releaseAudioTrackAsync$1(audioTrack, createHandlerForCurrentLooper, listenerSet);
                 }
@@ -369,14 +365,13 @@ public final class AudioTrackAudioOutput implements AudioOutput {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ void lambda$releaseAudioTrackAsync$1(AudioTrack audioTrack, Handler handler, final ListenerSet listenerSet) {
+    static void lambda$releaseAudioTrackAsync$1(AudioTrack audioTrack, Handler handler, final ListenerSet listenerSet) {
         try {
             audioTrack.flush();
             audioTrack.release();
             if (handler.getLooper().getThread().isAlive()) {
-                handler.post(new Runnable() { // from class: androidx.media3.exoplayer.audio.AudioTrackAudioOutput$$ExternalSyntheticLambda2
-                    @Override // java.lang.Runnable
+                handler.post(new Runnable() {
+                    @Override
                     public final void run() {
                         AudioTrackAudioOutput.lambda$releaseAudioTrackAsync$0(ListenerSet.this);
                     }
@@ -392,8 +387,8 @@ public final class AudioTrackAudioOutput implements AudioOutput {
             }
         } catch (Throwable th) {
             if (handler.getLooper().getThread().isAlive()) {
-                handler.post(new Runnable() { // from class: androidx.media3.exoplayer.audio.AudioTrackAudioOutput$$ExternalSyntheticLambda2
-                    @Override // java.lang.Runnable
+                handler.post(new Runnable() {
+                    @Override
                     public final void run() {
                         AudioTrackAudioOutput.lambda$releaseAudioTrackAsync$0(ListenerSet.this);
                     }
@@ -411,11 +406,10 @@ public final class AudioTrackAudioOutput implements AudioOutput {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ void lambda$releaseAudioTrackAsync$0(ListenerSet listenerSet) {
+    static void lambda$releaseAudioTrackAsync$0(ListenerSet listenerSet) {
         if (listenerSet.isRunningOnCorrectThread()) {
-            listenerSet.sendEvent(new ListenerSet.Event() { // from class: androidx.media3.exoplayer.audio.AudioTrackAudioOutput$$ExternalSyntheticLambda1
-                @Override // androidx.media3.common.util.ListenerSet.Event
+            listenerSet.sendEvent(new ListenerSet.Event() {
+                @Override
                 public final void invoke(Object obj) {
                     ((AudioOutput.Listener) obj).onReleased();
                 }
@@ -423,12 +417,11 @@ public final class AudioTrackAudioOutput implements AudioOutput {
         }
     }
 
-    /* loaded from: classes3.dex */
     private final class PositionTrackerListener implements AudioTrackPositionTracker.Listener {
         private PositionTrackerListener() {
         }
 
-        @Override // androidx.media3.exoplayer.audio.AudioTrackPositionTracker.Listener
+        @Override
         public void onPositionFramesMismatch(long j, long j2, long j3, long j4) {
             String str = "Spurious audio timestamp (frame position mismatch): " + j + ", " + j2 + ", " + j3 + ", " + j4 + ", " + AudioTrackAudioOutput.this.getWrittenFrames();
             if (AudioTrackAudioOutputProvider.failOnSpuriousAudioTimestamp) {
@@ -437,7 +430,7 @@ public final class AudioTrackAudioOutput implements AudioOutput {
             Log.w(AudioTrackAudioOutput.TAG, str);
         }
 
-        @Override // androidx.media3.exoplayer.audio.AudioTrackPositionTracker.Listener
+        @Override
         public void onSystemTimeUsMismatch(long j, long j2, long j3, long j4) {
             String str = "Spurious audio timestamp (system clock mismatch): " + j + ", " + j2 + ", " + j3 + ", " + j4 + ", " + AudioTrackAudioOutput.this.getWrittenFrames();
             if (AudioTrackAudioOutputProvider.failOnSpuriousAudioTimestamp) {
@@ -446,16 +439,16 @@ public final class AudioTrackAudioOutput implements AudioOutput {
             Log.w(AudioTrackAudioOutput.TAG, str);
         }
 
-        @Override // androidx.media3.exoplayer.audio.AudioTrackPositionTracker.Listener
+        @Override
         public void onInvalidLatency(long j) {
             Log.w(AudioTrackAudioOutput.TAG, "Ignoring impossibly large audio latency: " + j);
         }
 
-        @Override // androidx.media3.exoplayer.audio.AudioTrackPositionTracker.Listener
+        @Override
         public void onPositionAdvancing(final long j) {
             if (AudioTrackAudioOutput.this.listeners.isRunningOnCorrectThread()) {
-                AudioTrackAudioOutput.this.listeners.sendEvent(new ListenerSet.Event() { // from class: androidx.media3.exoplayer.audio.AudioTrackAudioOutput$PositionTrackerListener$$ExternalSyntheticLambda0
-                    @Override // androidx.media3.common.util.ListenerSet.Event
+                AudioTrackAudioOutput.this.listeners.sendEvent(new ListenerSet.Event() {
+                    @Override
                     public final void invoke(Object obj) {
                         ((AudioOutput.Listener) obj).onPositionAdvancing(j);
                     }
@@ -464,16 +457,13 @@ public final class AudioTrackAudioOutput implements AudioOutput {
         }
     }
 
-    /* loaded from: classes3.dex */
     public static final class InvalidAudioTrackTimestampException extends RuntimeException {
         private InvalidAudioTrackTimestampException(String str) {
             super(str);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class OnRoutingChangedListenerApi24 {
+    private static final class OnRoutingChangedListenerApi24 {
         private final AudioTrack audioTrack;
         private final CapabilityChangeListener capabilityChangeListener;
         private AudioRouting.OnRoutingChangedListener listener;
@@ -484,8 +474,8 @@ public final class AudioTrackAudioOutput implements AudioOutput {
             this.capabilityChangeListener = capabilityChangeListener;
             Handler createHandlerForCurrentLooper = Util.createHandlerForCurrentLooper();
             this.playbackThreadHandler = createHandlerForCurrentLooper;
-            AudioRouting.OnRoutingChangedListener onRoutingChangedListener = new AudioRouting.OnRoutingChangedListener() { // from class: androidx.media3.exoplayer.audio.AudioTrackAudioOutput$OnRoutingChangedListenerApi24$$ExternalSyntheticLambda0
-                @Override // android.media.AudioRouting.OnRoutingChangedListener
+            AudioRouting.OnRoutingChangedListener onRoutingChangedListener = new AudioRouting.OnRoutingChangedListener() {
+                @Override
                 public final void onRoutingChanged(AudioRouting audioRouting) {
                     AudioTrackAudioOutput.OnRoutingChangedListenerApi24.this.onRoutingChanged(audioRouting);
                 }
@@ -494,32 +484,28 @@ public final class AudioTrackAudioOutput implements AudioOutput {
             audioTrack.addOnRoutingChangedListener(onRoutingChangedListener, createHandlerForCurrentLooper);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void release() {
             this.audioTrack.removeOnRoutingChangedListener((AudioRouting.OnRoutingChangedListener) Preconditions.checkNotNull(this.listener));
             this.listener = null;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void onRoutingChanged(final AudioRouting audioRouting) {
             if (this.listener == null) {
                 return;
             }
-            BackgroundExecutor.get().execute(new Runnable() { // from class: androidx.media3.exoplayer.audio.AudioTrackAudioOutput$OnRoutingChangedListenerApi24$$ExternalSyntheticLambda2
-                @Override // java.lang.Runnable
+            BackgroundExecutor.get().execute(new Runnable() {
+                @Override
                 public final void run() {
                     AudioTrackAudioOutput.OnRoutingChangedListenerApi24.this.m8907xdb32c08b(audioRouting);
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$onRoutingChanged$1$androidx-media3-exoplayer-audio-AudioTrackAudioOutput$OnRoutingChangedListenerApi24  reason: not valid java name */
-        public /* synthetic */ void m8907xdb32c08b(AudioRouting audioRouting) {
+        void m8907xdb32c08b(AudioRouting audioRouting) {
             final AudioDeviceInfo routedDevice = audioRouting.getRoutedDevice();
             if (routedDevice != null) {
-                this.playbackThreadHandler.post(new Runnable() { // from class: androidx.media3.exoplayer.audio.AudioTrackAudioOutput$OnRoutingChangedListenerApi24$$ExternalSyntheticLambda1
-                    @Override // java.lang.Runnable
+                this.playbackThreadHandler.post(new Runnable() {
+                    @Override
                     public final void run() {
                         AudioTrackAudioOutput.OnRoutingChangedListenerApi24.this.m8906x2346530a(routedDevice);
                     }
@@ -527,9 +513,7 @@ public final class AudioTrackAudioOutput implements AudioOutput {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$onRoutingChanged$0$androidx-media3-exoplayer-audio-AudioTrackAudioOutput$OnRoutingChangedListenerApi24  reason: not valid java name */
-        public /* synthetic */ void m8906x2346530a(AudioDeviceInfo audioDeviceInfo) {
+        void m8906x2346530a(AudioDeviceInfo audioDeviceInfo) {
             if (this.listener == null) {
                 return;
             }
@@ -537,7 +521,6 @@ public final class AudioTrackAudioOutput implements AudioOutput {
         }
     }
 
-    /* loaded from: classes3.dex */
     private final class StreamEventCallbackV29 {
         private final AudioTrack.StreamEventCallback callback;
         private final Handler handler;
@@ -545,23 +528,23 @@ public final class AudioTrackAudioOutput implements AudioOutput {
         private StreamEventCallbackV29() {
             final Handler createHandlerForCurrentLooper = Util.createHandlerForCurrentLooper();
             this.handler = createHandlerForCurrentLooper;
-            AudioTrack.StreamEventCallback streamEventCallback = new AudioTrack.StreamEventCallback() { // from class: androidx.media3.exoplayer.audio.AudioTrackAudioOutput.StreamEventCallbackV29.1
-                @Override // android.media.AudioTrack.StreamEventCallback
+            AudioTrack.StreamEventCallback streamEventCallback = new AudioTrack.StreamEventCallback() {
+                @Override
                 public void onDataRequest(AudioTrack audioTrack, int i) {
                     AudioTrackAudioOutput.this.listeners.sendEvent(new AudioTrackAudioOutput$StreamEventCallbackV29$1$$ExternalSyntheticLambda0());
                 }
 
-                @Override // android.media.AudioTrack.StreamEventCallback
+                @Override
                 public void onPresentationEnded(AudioTrack audioTrack) {
-                    AudioTrackAudioOutput.this.listeners.sendEvent(new ListenerSet.Event() { // from class: androidx.media3.exoplayer.audio.AudioTrackAudioOutput$StreamEventCallbackV29$1$$ExternalSyntheticLambda1
-                        @Override // androidx.media3.common.util.ListenerSet.Event
+                    AudioTrackAudioOutput.this.listeners.sendEvent(new ListenerSet.Event() {
+                        @Override
                         public final void invoke(Object obj) {
                             ((AudioOutput.Listener) obj).onOffloadPresentationEnded();
                         }
                     });
                 }
 
-                @Override // android.media.AudioTrack.StreamEventCallback
+                @Override
                 public void onTearDown(AudioTrack audioTrack) {
                     AudioTrackAudioOutput.this.listeners.sendEvent(new AudioTrackAudioOutput$StreamEventCallbackV29$1$$ExternalSyntheticLambda0());
                 }
@@ -569,15 +552,14 @@ public final class AudioTrackAudioOutput implements AudioOutput {
             this.callback = streamEventCallback;
             AudioTrack audioTrack = AudioTrackAudioOutput.this.audioTrack;
             Objects.requireNonNull(createHandlerForCurrentLooper);
-            audioTrack.registerStreamEventCallback(new Executor() { // from class: androidx.media3.exoplayer.audio.AudioTrackAudioOutput$StreamEventCallbackV29$$ExternalSyntheticLambda0
-                @Override // java.util.concurrent.Executor
+            audioTrack.registerStreamEventCallback(new Executor() {
+                @Override
                 public final void execute(Runnable runnable) {
                     createHandlerForCurrentLooper.post(runnable);
                 }
             }, streamEventCallback);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void unregister() {
             AudioTrackAudioOutput.this.audioTrack.unregisterStreamEventCallback(this.callback);
             this.handler.removeCallbacksAndMessages(null);

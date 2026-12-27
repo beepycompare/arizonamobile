@@ -1,15 +1,13 @@
 package androidx.datastore.preferences.protobuf;
-/* JADX INFO: Access modifiers changed from: package-private */
 @CheckReturnValue
-/* loaded from: classes2.dex */
-public final class ManifestSchemaFactory implements SchemaFactory {
-    private static final MessageInfoFactory EMPTY_FACTORY = new MessageInfoFactory() { // from class: androidx.datastore.preferences.protobuf.ManifestSchemaFactory.1
-        @Override // androidx.datastore.preferences.protobuf.MessageInfoFactory
+final class ManifestSchemaFactory implements SchemaFactory {
+    private static final MessageInfoFactory EMPTY_FACTORY = new MessageInfoFactory() {
+        @Override
         public boolean isSupported(Class<?> clazz) {
             return false;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.MessageInfoFactory
+        @Override
         public MessageInfo messageInfoFor(Class<?> clazz) {
             throw new IllegalStateException("This should never be called.");
         }
@@ -24,7 +22,7 @@ public final class ManifestSchemaFactory implements SchemaFactory {
         this.messageInfoFactory = (MessageInfoFactory) Internal.checkNotNull(messageInfoFactory, "messageInfoFactory");
     }
 
-    @Override // androidx.datastore.preferences.protobuf.SchemaFactory
+    @Override
     public <T> Schema<T> createSchema(Class<T> messageType) {
         SchemaUtil.requireGeneratedMessage(messageType);
         MessageInfo messageInfoFor = this.messageInfoFactory.messageInfoFor(messageType);
@@ -51,11 +49,8 @@ public final class ManifestSchemaFactory implements SchemaFactory {
         return MessageSchema.newSchema(messageType, messageInfo, full, full2, unknownFieldSetFullSchema, extensionSchema, MapFieldSchemas.full());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: androidx.datastore.preferences.protobuf.ManifestSchemaFactory$2  reason: invalid class name */
-    /* loaded from: classes2.dex */
-    public static /* synthetic */ class AnonymousClass2 {
-        static final /* synthetic */ int[] $SwitchMap$com$google$protobuf$ProtoSyntax;
+    static class AnonymousClass2 {
+        static final int[] $SwitchMap$com$google$protobuf$ProtoSyntax;
 
         static {
             int[] iArr = new int[ProtoSyntax.values().length];
@@ -75,16 +70,14 @@ public final class ManifestSchemaFactory implements SchemaFactory {
         return new CompositeMessageInfoFactory(GeneratedMessageInfoFactory.getInstance(), getDescriptorMessageInfoFactory());
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class CompositeMessageInfoFactory implements MessageInfoFactory {
+    private static class CompositeMessageInfoFactory implements MessageInfoFactory {
         private MessageInfoFactory[] factories;
 
         CompositeMessageInfoFactory(MessageInfoFactory... factories) {
             this.factories = factories;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.MessageInfoFactory
+        @Override
         public boolean isSupported(Class<?> clazz) {
             for (MessageInfoFactory messageInfoFactory : this.factories) {
                 if (messageInfoFactory.isSupported(clazz)) {
@@ -94,7 +87,7 @@ public final class ManifestSchemaFactory implements SchemaFactory {
             return false;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.MessageInfoFactory
+        @Override
         public MessageInfo messageInfoFor(Class<?> clazz) {
             MessageInfoFactory[] messageInfoFactoryArr;
             for (MessageInfoFactory messageInfoFactory : this.factories) {

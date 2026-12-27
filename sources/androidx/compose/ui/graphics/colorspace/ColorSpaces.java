@@ -5,9 +5,7 @@ import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.ranges.RangesKt;
-/* compiled from: ColorSpaces.kt */
 @Metadata(d1 = {"\u0000D\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u0014\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u001d\n\u0002\u0018\u0002\n\u0002\b\u0011\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u0011\n\u0002\b\u0004\n\u0002\u0010\u0006\n\u0002\b\u000b\bÇ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u001a\u0010A\u001a\u0004\u0018\u0001042\b\b\u0001\u0010B\u001a\u00020\u00052\u0006\u0010C\u001a\u00020\rJ\u0016\u0010D\u001a\u0002042\u0006\u0010E\u001a\u00020FH\u0080\b¢\u0006\u0002\bGJ\u001d\u0010M\u001a\u00020N2\u0006\u0010O\u001a\u00020\r2\u0006\u0010P\u001a\u00020NH\u0000¢\u0006\u0002\bQJ\u001d\u0010R\u001a\u00020N2\u0006\u0010O\u001a\u00020\r2\u0006\u0010P\u001a\u00020NH\u0000¢\u0006\u0002\bSJ\u001d\u0010T\u001a\u00020N2\u0006\u0010O\u001a\u00020\r2\u0006\u0010P\u001a\u00020NH\u0000¢\u0006\u0002\bUJ\u001d\u0010V\u001a\u00020N2\u0006\u0010W\u001a\u00020\r2\u0006\u0010P\u001a\u00020NH\u0000¢\u0006\u0002\bXR\u0014\u0010\u0004\u001a\u00020\u0005X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007R\u0014\u0010\b\u001a\u00020\u0005X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\u0007R\u0014\u0010\n\u001a\u00020\u0005X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\u0007R\u0014\u0010\f\u001a\u00020\rX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000fR\u000e\u0010\u0010\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0011\u001a\u00020\rX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0012\u0010\u000fR\u0014\u0010\u0013\u001a\u00020\rX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0014\u0010\u000fR\u0011\u0010\u0015\u001a\u00020\u0016¢\u0006\b\n\u0000\u001a\u0004\b\u0017\u0010\u0018R\u0011\u0010\u0019\u001a\u00020\u0016¢\u0006\b\n\u0000\u001a\u0004\b\u001a\u0010\u0018R\u0011\u0010\u001b\u001a\u00020\u0016¢\u0006\b\n\u0000\u001a\u0004\b\u001c\u0010\u0018R\u0011\u0010\u001d\u001a\u00020\u0016¢\u0006\b\n\u0000\u001a\u0004\b\u001e\u0010\u0018R\u0011\u0010\u001f\u001a\u00020\u0016¢\u0006\b\n\u0000\u001a\u0004\b \u0010\u0018R\u0011\u0010!\u001a\u00020\u0016¢\u0006\b\n\u0000\u001a\u0004\b\"\u0010\u0018R\u0011\u0010#\u001a\u00020\u0016¢\u0006\b\n\u0000\u001a\u0004\b$\u0010\u0018R\u0011\u0010%\u001a\u00020\u0016¢\u0006\b\n\u0000\u001a\u0004\b&\u0010\u0018R\u0011\u0010'\u001a\u00020\u0016¢\u0006\b\n\u0000\u001a\u0004\b(\u0010\u0018R\u0011\u0010)\u001a\u00020\u0016¢\u0006\b\n\u0000\u001a\u0004\b*\u0010\u0018R\u0011\u0010+\u001a\u00020\u0016¢\u0006\b\n\u0000\u001a\u0004\b,\u0010\u0018R\u0011\u0010-\u001a\u00020\u0016¢\u0006\b\n\u0000\u001a\u0004\b.\u0010\u0018R\u0011\u0010/\u001a\u00020\u0016¢\u0006\b\n\u0000\u001a\u0004\b0\u0010\u0018R\u0011\u00101\u001a\u00020\u0016¢\u0006\b\n\u0000\u001a\u0004\b2\u0010\u0018R\u0011\u00103\u001a\u000204¢\u0006\b\n\u0000\u001a\u0004\b5\u00106R\u0011\u00107\u001a\u000204¢\u0006\b\n\u0000\u001a\u0004\b8\u00106R\u0014\u00109\u001a\u00020\u0016X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b:\u0010\u0018R\u0011\u0010;\u001a\u00020\u0016¢\u0006\b\n\u0000\u001a\u0004\b<\u0010\u0018R\u0011\u0010=\u001a\u00020\u0016¢\u0006\b\n\u0000\u001a\u0004\b>\u0010\u0018R\u0011\u0010?\u001a\u000204¢\u0006\b\n\u0000\u001a\u0004\b@\u00106R\u001c\u0010H\u001a\b\u0012\u0004\u0012\u0002040IX\u0080\u0004¢\u0006\n\n\u0002\u0010L\u001a\u0004\bJ\u0010K¨\u0006Y"}, d2 = {"Landroidx/compose/ui/graphics/colorspace/ColorSpaces;", "", "<init>", "()V", "SrgbPrimaries", "", "getSrgbPrimaries$ui_graphics", "()[F", "Ntsc1953Primaries", "getNtsc1953Primaries$ui_graphics", "Bt2020Primaries", "getBt2020Primaries$ui_graphics", "SrgbTransferParameters", "Landroidx/compose/ui/graphics/colorspace/TransferParameters;", "getSrgbTransferParameters$ui_graphics", "()Landroidx/compose/ui/graphics/colorspace/TransferParameters;", "NoneTransferParameters", "Bt2020HlgTransferParameters", "getBt2020HlgTransferParameters$ui_graphics", "Bt2020PqTransferParameters", "getBt2020PqTransferParameters$ui_graphics", "Srgb", "Landroidx/compose/ui/graphics/colorspace/Rgb;", "getSrgb", "()Landroidx/compose/ui/graphics/colorspace/Rgb;", "LinearSrgb", "getLinearSrgb", "ExtendedSrgb", "getExtendedSrgb", "LinearExtendedSrgb", "getLinearExtendedSrgb", "Bt709", "getBt709", "Bt2020", "getBt2020", "DciP3", "getDciP3", "DisplayP3", "getDisplayP3", "Ntsc1953", "getNtsc1953", "SmpteC", "getSmpteC", "AdobeRgb", "getAdobeRgb", "ProPhotoRgb", "getProPhotoRgb", "Aces", "getAces", "Acescg", "getAcescg", "CieXyz", "Landroidx/compose/ui/graphics/colorspace/ColorSpace;", "getCieXyz", "()Landroidx/compose/ui/graphics/colorspace/ColorSpace;", "CieLab", "getCieLab", "Unspecified", "getUnspecified$ui_graphics", "Bt2020Hlg", "getBt2020Hlg", "Bt2020Pq", "getBt2020Pq", "Oklab", "getOklab", "match", "toXYZD50", "function", "getColorSpace", TtmlNode.ATTR_ID, "", "getColorSpace$ui_graphics", "ColorSpacesArray", "", "getColorSpacesArray$ui_graphics", "()[Landroidx/compose/ui/graphics/colorspace/ColorSpace;", "[Landroidx/compose/ui/graphics/colorspace/ColorSpace;", "transferHlgOetf", "", "params", "x", "transferHlgOetf$ui_graphics", "transferHlgEotf", "transferHlgEotf$ui_graphics", "transferSt2048Oetf", "transferSt2048Oetf$ui_graphics", "transferSt2048Eotf", "pq", "transferSt2048Eotf$ui_graphics", "ui-graphics"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class ColorSpaces {
     public static final int $stable;
     private static final Rgb Aces;
@@ -62,15 +60,15 @@ public final class ColorSpaces {
         Srgb = rgb;
         Rgb rgb2 = new Rgb("sRGB IEC61966-2.1 (Linear)", fArr, Illuminant.INSTANCE.getD65(), 1.0d, 0.0f, 1.0f, 1);
         LinearSrgb = rgb2;
-        Rgb rgb3 = new Rgb("scRGB-nl IEC 61966-2-2:2003", fArr, Illuminant.INSTANCE.getD65(), null, new DoubleFunction() { // from class: androidx.compose.ui.graphics.colorspace.ColorSpaces$$ExternalSyntheticLambda0
-            @Override // androidx.compose.ui.graphics.colorspace.DoubleFunction
+        Rgb rgb3 = new Rgb("scRGB-nl IEC 61966-2-2:2003", fArr, Illuminant.INSTANCE.getD65(), null, new DoubleFunction() {
+            @Override
             public final double invoke(double d) {
                 double absRcpResponse;
                 absRcpResponse = ColorSpaceKt.absRcpResponse(d, 0.9478672985781991d, 0.05213270142180095d, 0.07739938080495357d, 0.04045d, 2.4d);
                 return absRcpResponse;
             }
-        }, new DoubleFunction() { // from class: androidx.compose.ui.graphics.colorspace.ColorSpaces$$ExternalSyntheticLambda1
-            @Override // androidx.compose.ui.graphics.colorspace.DoubleFunction
+        }, new DoubleFunction() {
+            @Override
             public final double invoke(double d) {
                 double absResponse;
                 absResponse = ColorSpaceKt.absResponse(d, 0.9478672985781991d, 0.05213270142180095d, 0.07739938080495357d, 0.04045d, 2.4d);
@@ -106,15 +104,15 @@ public final class ColorSpaces {
         CieLab = lab;
         Rgb rgb15 = new Rgb("None", fArr, Illuminant.INSTANCE.getD65(), transferParameters2, 16);
         Unspecified = rgb15;
-        Rgb rgb16 = new Rgb("Hybrid Log Gamma encoding", fArr3, Illuminant.INSTANCE.getD65(), null, new DoubleFunction() { // from class: androidx.compose.ui.graphics.colorspace.ColorSpaces$$ExternalSyntheticLambda2
-            @Override // androidx.compose.ui.graphics.colorspace.DoubleFunction
+        Rgb rgb16 = new Rgb("Hybrid Log Gamma encoding", fArr3, Illuminant.INSTANCE.getD65(), null, new DoubleFunction() {
+            @Override
             public final double invoke(double d) {
                 double transferHlgOetf$ui_graphics;
                 transferHlgOetf$ui_graphics = ColorSpaces.INSTANCE.transferHlgOetf$ui_graphics(ColorSpaces.Bt2020HlgTransferParameters, d);
                 return transferHlgOetf$ui_graphics;
             }
-        }, new DoubleFunction() { // from class: androidx.compose.ui.graphics.colorspace.ColorSpaces$$ExternalSyntheticLambda3
-            @Override // androidx.compose.ui.graphics.colorspace.DoubleFunction
+        }, new DoubleFunction() {
+            @Override
             public final double invoke(double d) {
                 double transferHlgEotf$ui_graphics;
                 transferHlgEotf$ui_graphics = ColorSpaces.INSTANCE.transferHlgEotf$ui_graphics(ColorSpaces.Bt2020HlgTransferParameters, d);
@@ -122,15 +120,15 @@ public final class ColorSpaces {
             }
         }, 0.0f, 1.0f, transferParameters3, 17);
         Bt2020Hlg = rgb16;
-        Rgb rgb17 = new Rgb("Perceptual Quantizer encoding", fArr3, Illuminant.INSTANCE.getD65(), null, new DoubleFunction() { // from class: androidx.compose.ui.graphics.colorspace.ColorSpaces$$ExternalSyntheticLambda4
-            @Override // androidx.compose.ui.graphics.colorspace.DoubleFunction
+        Rgb rgb17 = new Rgb("Perceptual Quantizer encoding", fArr3, Illuminant.INSTANCE.getD65(), null, new DoubleFunction() {
+            @Override
             public final double invoke(double d) {
                 double transferSt2048Oetf$ui_graphics;
                 transferSt2048Oetf$ui_graphics = ColorSpaces.INSTANCE.transferSt2048Oetf$ui_graphics(ColorSpaces.Bt2020PqTransferParameters, d);
                 return transferSt2048Oetf$ui_graphics;
             }
-        }, new DoubleFunction() { // from class: androidx.compose.ui.graphics.colorspace.ColorSpaces$$ExternalSyntheticLambda5
-            @Override // androidx.compose.ui.graphics.colorspace.DoubleFunction
+        }, new DoubleFunction() {
+            @Override
             public final double invoke(double d) {
                 double transferSt2048Eotf$ui_graphics;
                 transferSt2048Eotf$ui_graphics = ColorSpaces.INSTANCE.transferSt2048Eotf$ui_graphics(ColorSpaces.Bt2020PqTransferParameters, d);

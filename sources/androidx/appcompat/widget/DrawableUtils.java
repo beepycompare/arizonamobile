@@ -6,11 +6,9 @@ import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
 import androidx.core.graphics.drawable.DrawableCompat;
-import androidx.media3.extractor.text.ttml.TtmlNode;
 import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
-/* loaded from: classes.dex */
 public class DrawableUtils {
     private static final int[] CHECKED_STATE_SET = {16842912};
     private static final int[] EMPTY_STATE_SET = new int[0];
@@ -32,8 +30,7 @@ public class DrawableUtils {
         return Api18Impl.getOpticalInsets(DrawableCompat.unwrap(drawable));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void fixDrawable(Drawable drawable) {
+    static void fixDrawable(Drawable drawable) {
         String name = drawable.getClass().getName();
         if (Build.VERSION.SDK_INT < 29 || Build.VERSION.SDK_INT >= 31 || !"android.graphics.drawable.ColorStateListDrawable".equals(name)) {
             return;
@@ -73,7 +70,6 @@ public class DrawableUtils {
         return PorterDuff.Mode.SRC_OVER;
     }
 
-    /* loaded from: classes.dex */
     static class Api18Impl {
         private static final Field sBottom;
         private static final Method sGetOpticalInsets;
@@ -82,108 +78,90 @@ public class DrawableUtils {
         private static final Field sRight;
         private static final Field sTop;
 
-        /* JADX WARN: Removed duplicated region for block: B:25:0x004c  */
-        /* JADX WARN: Removed duplicated region for block: B:26:0x0059  */
         static {
-            Method method;
-            Field field;
-            Field field2;
-            Field field3;
-            Field field4;
-            boolean z;
-            try {
-                Class<?> cls = Class.forName("android.graphics.Insets");
-                method = Drawable.class.getMethod("getOpticalInsets", new Class[0]);
-                try {
-                    field = cls.getField(TtmlNode.LEFT);
-                } catch (ClassNotFoundException unused) {
-                    field = null;
-                    field2 = field;
-                    field3 = field2;
-                    field4 = null;
-                    z = false;
-                    if (!z) {
-                    }
-                } catch (NoSuchFieldException unused2) {
-                    field = null;
-                    field2 = field;
-                    field3 = field2;
-                    field4 = null;
-                    z = false;
-                    if (!z) {
-                    }
-                } catch (NoSuchMethodException unused3) {
-                    field = null;
-                    field2 = field;
-                    field3 = field2;
-                    field4 = null;
-                    z = false;
-                    if (!z) {
-                    }
-                }
-                try {
-                    field2 = cls.getField("top");
-                    try {
-                        field3 = cls.getField(TtmlNode.RIGHT);
-                    } catch (ClassNotFoundException | NoSuchFieldException | NoSuchMethodException unused4) {
-                        field3 = null;
-                    }
-                    try {
-                        field4 = cls.getField("bottom");
-                        z = true;
-                    } catch (ClassNotFoundException | NoSuchFieldException | NoSuchMethodException unused5) {
-                        field4 = null;
-                        z = false;
-                        if (!z) {
-                        }
-                    }
-                } catch (ClassNotFoundException unused6) {
-                    field2 = null;
-                    field3 = field2;
-                    field4 = null;
-                    z = false;
-                    if (!z) {
-                    }
-                } catch (NoSuchFieldException unused7) {
-                    field2 = null;
-                    field3 = field2;
-                    field4 = null;
-                    z = false;
-                    if (!z) {
-                    }
-                } catch (NoSuchMethodException unused8) {
-                    field2 = null;
-                    field3 = field2;
-                    field4 = null;
-                    z = false;
-                    if (!z) {
-                    }
-                }
-            } catch (ClassNotFoundException unused9) {
-                method = null;
-                field = null;
-            } catch (NoSuchFieldException unused10) {
-                method = null;
-                field = null;
-            } catch (NoSuchMethodException unused11) {
-                method = null;
-                field = null;
-            }
-            if (!z) {
-                sGetOpticalInsets = method;
-                sLeft = field;
-                sTop = field2;
-                sRight = field3;
-                sBottom = field4;
-                sReflectionSuccessful = true;
-                return;
-            }
-            sGetOpticalInsets = null;
-            sLeft = null;
-            sTop = null;
-            sRight = null;
-            sBottom = null;
-            sReflectionSuccessful = false;
+            /*
+                r0 = 1
+                r1 = 0
+                r2 = 0
+                java.lang.String r3 = "android.graphics.Insets"
+                java.lang.Class r3 = java.lang.Class.forName(r3)     // Catch: java.lang.NoSuchFieldException -> L3c java.lang.ClassNotFoundException -> L40 java.lang.NoSuchMethodException -> L44
+                java.lang.Class<android.graphics.drawable.Drawable> r4 = android.graphics.drawable.Drawable.class
+                java.lang.String r5 = "getOpticalInsets"
+                java.lang.Class[] r6 = new java.lang.Class[r2]     // Catch: java.lang.NoSuchFieldException -> L3c java.lang.ClassNotFoundException -> L40 java.lang.NoSuchMethodException -> L44
+                java.lang.reflect.Method r4 = r4.getMethod(r5, r6)     // Catch: java.lang.NoSuchFieldException -> L3c java.lang.ClassNotFoundException -> L40 java.lang.NoSuchMethodException -> L44
+                java.lang.String r5 = "left"
+                java.lang.reflect.Field r5 = r3.getField(r5)     // Catch: java.lang.NoSuchFieldException -> L36 java.lang.ClassNotFoundException -> L38 java.lang.NoSuchMethodException -> L3a
+                java.lang.String r6 = "top"
+                java.lang.reflect.Field r6 = r3.getField(r6)     // Catch: java.lang.NoSuchFieldException -> L30 java.lang.ClassNotFoundException -> L32 java.lang.NoSuchMethodException -> L34
+                java.lang.String r7 = "right"
+                java.lang.reflect.Field r7 = r3.getField(r7)     // Catch: java.lang.Throwable -> L2e
+                java.lang.String r8 = "bottom"
+                java.lang.reflect.Field r3 = r3.getField(r8)     // Catch: java.lang.Throwable -> L48
+                r8 = r0
+                goto L4a
+            L2e:
+                r7 = r1
+                goto L48
+            L30:
+                r6 = r1
+                goto L47
+            L32:
+                r6 = r1
+                goto L47
+            L34:
+                r6 = r1
+                goto L47
+            L36:
+                r5 = r1
+                goto L3e
+            L38:
+                r5 = r1
+                goto L42
+            L3a:
+                r5 = r1
+                goto L46
+            L3c:
+                r4 = r1
+                r5 = r4
+            L3e:
+                r6 = r5
+                goto L47
+            L40:
+                r4 = r1
+                r5 = r4
+            L42:
+                r6 = r5
+                goto L47
+            L44:
+                r4 = r1
+                r5 = r4
+            L46:
+                r6 = r5
+            L47:
+                r7 = r6
+            L48:
+                r3 = r1
+                r8 = r2
+            L4a:
+                if (r8 == 0) goto L59
+                androidx.appcompat.widget.DrawableUtils.Api18Impl.sGetOpticalInsets = r4
+                androidx.appcompat.widget.DrawableUtils.Api18Impl.sLeft = r5
+                androidx.appcompat.widget.DrawableUtils.Api18Impl.sTop = r6
+                androidx.appcompat.widget.DrawableUtils.Api18Impl.sRight = r7
+                androidx.appcompat.widget.DrawableUtils.Api18Impl.sBottom = r3
+                androidx.appcompat.widget.DrawableUtils.Api18Impl.sReflectionSuccessful = r0
+                goto L65
+            L59:
+                androidx.appcompat.widget.DrawableUtils.Api18Impl.sGetOpticalInsets = r1
+                androidx.appcompat.widget.DrawableUtils.Api18Impl.sLeft = r1
+                androidx.appcompat.widget.DrawableUtils.Api18Impl.sTop = r1
+                androidx.appcompat.widget.DrawableUtils.Api18Impl.sRight = r1
+                androidx.appcompat.widget.DrawableUtils.Api18Impl.sBottom = r1
+                androidx.appcompat.widget.DrawableUtils.Api18Impl.sReflectionSuccessful = r2
+            L65:
+                return
+            */
+            throw new UnsupportedOperationException("Method not decompiled: androidx.appcompat.widget.DrawableUtils.Api18Impl.<clinit>():void");
         }
 
         private Api18Impl() {
@@ -203,7 +181,6 @@ public class DrawableUtils {
         }
     }
 
-    /* loaded from: classes.dex */
     static class Api29Impl {
         private Api29Impl() {
         }

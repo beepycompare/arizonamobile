@@ -12,7 +12,6 @@ import androidx.appcompat.view.SupportMenuInflater;
 import androidx.appcompat.view.menu.MenuBuilder;
 import androidx.appcompat.view.menu.MenuPopupHelper;
 import androidx.appcompat.view.menu.ShowableListMenu;
-/* loaded from: classes.dex */
 public class PopupMenu {
     private final View mAnchor;
     private final Context mContext;
@@ -22,12 +21,10 @@ public class PopupMenu {
     OnDismissListener mOnDismissListener;
     final MenuPopupHelper mPopup;
 
-    /* loaded from: classes.dex */
     public interface OnDismissListener {
         void onDismiss(PopupMenu popupMenu);
     }
 
-    /* loaded from: classes.dex */
     public interface OnMenuItemClickListener {
         boolean onMenuItemClick(MenuItem menuItem);
     }
@@ -45,12 +42,12 @@ public class PopupMenu {
         this.mAnchor = view;
         MenuBuilder menuBuilder = new MenuBuilder(context);
         this.mMenu = menuBuilder;
-        menuBuilder.setCallback(new MenuBuilder.Callback() { // from class: androidx.appcompat.widget.PopupMenu.1
-            @Override // androidx.appcompat.view.menu.MenuBuilder.Callback
+        menuBuilder.setCallback(new MenuBuilder.Callback() {
+            @Override
             public void onMenuModeChange(MenuBuilder menuBuilder2) {
             }
 
-            @Override // androidx.appcompat.view.menu.MenuBuilder.Callback
+            @Override
             public boolean onMenuItemSelected(MenuBuilder menuBuilder2, MenuItem menuItem) {
                 if (PopupMenu.this.mMenuItemClickListener != null) {
                     return PopupMenu.this.mMenuItemClickListener.onMenuItemClick(menuItem);
@@ -61,8 +58,8 @@ public class PopupMenu {
         MenuPopupHelper menuPopupHelper = new MenuPopupHelper(context, menuBuilder, view, false, i2, i3);
         this.mPopup = menuPopupHelper;
         menuPopupHelper.setGravity(i);
-        menuPopupHelper.setOnDismissListener(new PopupWindow.OnDismissListener() { // from class: androidx.appcompat.widget.PopupMenu.2
-            @Override // android.widget.PopupWindow.OnDismissListener
+        menuPopupHelper.setOnDismissListener(new PopupWindow.OnDismissListener() {
+            @Override
             public void onDismiss() {
                 if (PopupMenu.this.mOnDismissListener != null) {
                     PopupMenu.this.mOnDismissListener.onDismiss(PopupMenu.this);
@@ -81,20 +78,20 @@ public class PopupMenu {
 
     public View.OnTouchListener getDragToOpenListener() {
         if (this.mDragListener == null) {
-            this.mDragListener = new ForwardingListener(this.mAnchor) { // from class: androidx.appcompat.widget.PopupMenu.3
-                @Override // androidx.appcompat.widget.ForwardingListener
+            this.mDragListener = new ForwardingListener(this.mAnchor) {
+                @Override
                 protected boolean onForwardingStarted() {
                     PopupMenu.this.show();
                     return true;
                 }
 
-                @Override // androidx.appcompat.widget.ForwardingListener
+                @Override
                 protected boolean onForwardingStopped() {
                     PopupMenu.this.dismiss();
                     return true;
                 }
 
-                @Override // androidx.appcompat.widget.ForwardingListener
+                @Override
                 public ShowableListMenu getPopup() {
                     return PopupMenu.this.mPopup.getPopup();
                 }

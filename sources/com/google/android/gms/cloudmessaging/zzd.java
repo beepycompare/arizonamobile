@@ -6,8 +6,6 @@ import android.os.Messenger;
 import android.os.Parcel;
 import android.os.Parcelable;
 import android.os.RemoteException;
-/* compiled from: com.google.android.gms:play-services-cloud-messaging@@17.2.0 */
-/* loaded from: classes4.dex */
 public final class zzd implements Parcelable {
     public static final Parcelable.Creator<zzd> CREATOR = new zzb();
     Messenger zza;
@@ -17,7 +15,7 @@ public final class zzd implements Parcelable {
         this.zza = new Messenger(iBinder);
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public final int describeContents() {
         return 0;
     }
@@ -37,7 +35,7 @@ public final class zzd implements Parcelable {
         return zza().hashCode();
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public final void writeToParcel(Parcel parcel, int i) {
         Messenger messenger = this.zza;
         if (messenger != null) {

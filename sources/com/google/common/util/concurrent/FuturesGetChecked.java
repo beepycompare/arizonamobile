@@ -15,22 +15,17 @@ import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import javax.annotation.CheckForNull;
-/* JADX INFO: Access modifiers changed from: package-private */
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
-public final class FuturesGetChecked {
+final class FuturesGetChecked {
     private static final Ordering<List<Class<?>>> ORDERING_BY_CONSTRUCTOR_PARAMETER_LIST;
     private static final Ordering<Constructor<?>> WITH_STRING_PARAM_THEN_WITH_THROWABLE_PARAM;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public interface GetCheckedTypeValidator {
+    interface GetCheckedTypeValidator {
         void validateClass(Class<? extends Exception> exceptionClass);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
     @ParametricNullness
-    public static <V, X extends Exception> V getChecked(Future<V> future, Class<X> exceptionClass) throws Exception {
+    static <V, X extends Exception> V getChecked(Future<V> future, Class<X> exceptionClass) throws Exception {
         return (V) getChecked(bestGetCheckedTypeValidator(), future, exceptionClass);
     }
 
@@ -48,9 +43,8 @@ public final class FuturesGetChecked {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
     @ParametricNullness
-    public static <V, X extends Exception> V getChecked(Future<V> future, Class<X> exceptionClass, long timeout, TimeUnit unit) throws Exception {
+    static <V, X extends Exception> V getChecked(Future<V> future, Class<X> exceptionClass, long timeout, TimeUnit unit) throws Exception {
         bestGetCheckedTypeValidator().validateClass(exceptionClass);
         try {
             return future.get(timeout, unit);
@@ -73,22 +67,18 @@ public final class FuturesGetChecked {
         return GetCheckedTypeValidatorHolder.WeakSetValidator.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class GetCheckedTypeValidatorHolder {
+    static class GetCheckedTypeValidatorHolder {
         static final GetCheckedTypeValidator BEST_VALIDATOR = getBestValidator();
 
         GetCheckedTypeValidatorHolder() {
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* loaded from: classes4.dex */
-        public enum WeakSetValidator implements GetCheckedTypeValidator {
+        enum WeakSetValidator implements GetCheckedTypeValidator {
             INSTANCE;
-            
+
             private static final Set<WeakReference<Class<? extends Exception>>> validClasses = new CopyOnWriteArraySet();
 
-            @Override // com.google.common.util.concurrent.FuturesGetChecked.GetCheckedTypeValidator
+            @Override
             public void validateClass(Class<? extends Exception> exceptionClass) {
                 for (WeakReference<Class<? extends Exception>> weakReference : validClasses) {
                     if (exceptionClass.equals(weakReference.get())) {
@@ -146,15 +136,15 @@ public final class FuturesGetChecked {
     }
 
     static {
-        Ordering<List<Class<?>>> reverse = Ordering.natural().onResultOf(new Function() { // from class: com.google.common.util.concurrent.FuturesGetChecked$$ExternalSyntheticLambda0
-            @Override // com.google.common.base.Function
+        Ordering<List<Class<?>>> reverse = Ordering.natural().onResultOf(new Function() {
+            @Override
             public final Object apply(Object obj) {
                 Comparable valueOf;
                 valueOf = Boolean.valueOf(((List) obj).contains(String.class));
                 return valueOf;
             }
-        }).compound(Ordering.natural().onResultOf(new Function() { // from class: com.google.common.util.concurrent.FuturesGetChecked$$ExternalSyntheticLambda1
-            @Override // com.google.common.base.Function
+        }).compound(Ordering.natural().onResultOf(new Function() {
+            @Override
             public final Object apply(Object obj) {
                 Comparable valueOf;
                 valueOf = Boolean.valueOf(((List) obj).contains(Throwable.class));
@@ -162,8 +152,8 @@ public final class FuturesGetChecked {
             }
         })).reverse();
         ORDERING_BY_CONSTRUCTOR_PARAMETER_LIST = reverse;
-        WITH_STRING_PARAM_THEN_WITH_THROWABLE_PARAM = reverse.onResultOf(new Function() { // from class: com.google.common.util.concurrent.FuturesGetChecked$$ExternalSyntheticLambda2
-            @Override // com.google.common.base.Function
+        WITH_STRING_PARAM_THEN_WITH_THROWABLE_PARAM = reverse.onResultOf(new Function() {
+            @Override
             public final Object apply(Object obj) {
                 List asList;
                 asList = Arrays.asList(((Constructor) obj).getParameterTypes());

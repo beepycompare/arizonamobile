@@ -24,7 +24,6 @@ import java.util.stream.Collector;
 import java.util.stream.Stream;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public class ImmutableSetMultimap<K, V> extends ImmutableMultimap<K, V> implements SetMultimap<K, V> {
     private static final long serialVersionUID = 0;
     private final transient ImmutableSet<V> emptySet;
@@ -35,42 +34,36 @@ public class ImmutableSetMultimap<K, V> extends ImmutableMultimap<K, V> implemen
     @LazyInit
     private transient ImmutableSetMultimap<V, K> inverse;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.collect.ImmutableMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
-    public /* bridge */ /* synthetic */ ImmutableCollection get(Object key) {
+    @Override
+    public ImmutableCollection get(Object key) {
         return get((ImmutableSetMultimap<K, V>) key);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.collect.ImmutableMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
-    public /* bridge */ /* synthetic */ Collection get(Object key) {
+    @Override
+    public Collection get(Object key) {
         return get((ImmutableSetMultimap<K, V>) key);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.collect.ImmutableMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
-    public /* bridge */ /* synthetic */ Set get(Object key) {
+    @Override
+    public Set get(Object key) {
         return get((ImmutableSetMultimap<K, V>) key);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.collect.ImmutableMultimap, com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
+    @Override
     @Deprecated
-    public /* bridge */ /* synthetic */ ImmutableCollection replaceValues(Object key, Iterable values) {
+    public ImmutableCollection replaceValues(Object key, Iterable values) {
         return replaceValues((ImmutableSetMultimap<K, V>) key, values);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.collect.ImmutableMultimap, com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
+    @Override
     @Deprecated
-    public /* bridge */ /* synthetic */ Collection replaceValues(Object key, Iterable values) {
+    public Collection replaceValues(Object key, Iterable values) {
         return replaceValues((ImmutableSetMultimap<K, V>) key, values);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.collect.ImmutableMultimap, com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
+    @Override
     @Deprecated
-    public /* bridge */ /* synthetic */ Set replaceValues(Object key, Iterable values) {
+    public Set replaceValues(Object key, Iterable values) {
         return replaceValues((ImmutableSetMultimap<K, V>) key, values);
     }
 
@@ -135,23 +128,19 @@ public class ImmutableSetMultimap<K, V> extends ImmutableMultimap<K, V> implemen
         return new Builder<>(expectedKeys);
     }
 
-    /* loaded from: classes4.dex */
     public static final class Builder<K, V> extends ImmutableMultimap.Builder<K, V> {
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.common.collect.ImmutableMultimap.Builder
-        public /* bridge */ /* synthetic */ ImmutableMultimap.Builder put(Object key, Object value) {
+        @Override
+        public ImmutableMultimap.Builder put(Object key, Object value) {
             return put((Builder<K, V>) key, value);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.common.collect.ImmutableMultimap.Builder
-        public /* bridge */ /* synthetic */ ImmutableMultimap.Builder putAll(Object key, Iterable values) {
+        @Override
+        public ImmutableMultimap.Builder putAll(Object key, Iterable values) {
             return putAll((Builder<K, V>) key, values);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.common.collect.ImmutableMultimap.Builder
-        public /* bridge */ /* synthetic */ ImmutableMultimap.Builder putAll(Object key, Object[] values) {
+        @Override
+        public ImmutableMultimap.Builder putAll(Object key, Object[] values) {
             return putAll((Builder<K, V>) key, values);
         }
 
@@ -162,7 +151,7 @@ public class ImmutableSetMultimap<K, V> extends ImmutableMultimap<K, V> implemen
             super(expectedKeys);
         }
 
-        @Override // com.google.common.collect.ImmutableMultimap.Builder
+        @Override
         ImmutableCollection.Builder<V> newValueCollectionBuilderWithExpectedSize(int expectedSize) {
             if (this.valueComparator == null) {
                 return ImmutableSet.builderWithExpectedSize(expectedSize);
@@ -170,47 +159,47 @@ public class ImmutableSetMultimap<K, V> extends ImmutableMultimap<K, V> implemen
             return new ImmutableSortedSet.Builder(this.valueComparator, expectedSize);
         }
 
-        @Override // com.google.common.collect.ImmutableMultimap.Builder
+        @Override
         int expectedValueCollectionSize(int defaultExpectedValues, Iterable<?> values) {
             return values instanceof Set ? Math.max(defaultExpectedValues, ((Set) values).size()) : defaultExpectedValues;
         }
 
-        @Override // com.google.common.collect.ImmutableMultimap.Builder
+        @Override
         public Builder<K, V> expectedValuesPerKey(int expectedValuesPerKey) {
             super.expectedValuesPerKey(expectedValuesPerKey);
             return this;
         }
 
-        @Override // com.google.common.collect.ImmutableMultimap.Builder
+        @Override
         public Builder<K, V> put(K key, V value) {
             super.put((Builder<K, V>) key, (K) value);
             return this;
         }
 
-        @Override // com.google.common.collect.ImmutableMultimap.Builder
+        @Override
         public Builder<K, V> put(Map.Entry<? extends K, ? extends V> entry) {
             super.put((Map.Entry) entry);
             return this;
         }
 
-        @Override // com.google.common.collect.ImmutableMultimap.Builder
+        @Override
         public Builder<K, V> putAll(Iterable<? extends Map.Entry<? extends K, ? extends V>> entries) {
             super.putAll((Iterable) entries);
             return this;
         }
 
-        @Override // com.google.common.collect.ImmutableMultimap.Builder
+        @Override
         public Builder<K, V> putAll(K key, Iterable<? extends V> values) {
             super.putAll((Builder<K, V>) key, (Iterable) values);
             return this;
         }
 
-        @Override // com.google.common.collect.ImmutableMultimap.Builder
+        @Override
         public Builder<K, V> putAll(K key, V... values) {
             return putAll((Builder<K, V>) key, (Iterable) Arrays.asList(values));
         }
 
-        @Override // com.google.common.collect.ImmutableMultimap.Builder
+        @Override
         public Builder<K, V> putAll(Multimap<? extends K, ? extends V> multimap) {
             for (Map.Entry<? extends K, Collection<? extends V>> entry : multimap.asMap().entrySet()) {
                 putAll((Builder<K, V>) entry.getKey(), (Iterable) entry.getValue());
@@ -218,26 +207,25 @@ public class ImmutableSetMultimap<K, V> extends ImmutableMultimap<K, V> implemen
             return this;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.ImmutableMultimap.Builder
+        @Override
         public Builder<K, V> combine(ImmutableMultimap.Builder<K, V> other) {
             super.combine((ImmutableMultimap.Builder) other);
             return this;
         }
 
-        @Override // com.google.common.collect.ImmutableMultimap.Builder
+        @Override
         public Builder<K, V> orderKeysBy(Comparator<? super K> keyComparator) {
             super.orderKeysBy((Comparator) keyComparator);
             return this;
         }
 
-        @Override // com.google.common.collect.ImmutableMultimap.Builder
+        @Override
         public Builder<K, V> orderValuesBy(Comparator<? super V> valueComparator) {
             super.orderValuesBy((Comparator) valueComparator);
             return this;
         }
 
-        @Override // com.google.common.collect.ImmutableMultimap.Builder
+        @Override
         public ImmutableSetMultimap<K, V> build() {
             if (this.builderMap == null) {
                 return ImmutableSetMultimap.of();
@@ -306,18 +294,17 @@ public class ImmutableSetMultimap<K, V> extends ImmutableMultimap<K, V> implemen
         return new ImmutableSetMultimap<>(builder.buildOrThrow(), i, valueComparator);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ImmutableSetMultimap(ImmutableMap<K, ImmutableSet<V>> map, int size, @CheckForNull Comparator<? super V> valueComparator) {
+    ImmutableSetMultimap(ImmutableMap<K, ImmutableSet<V>> map, int size, @CheckForNull Comparator<? super V> valueComparator) {
         super(map, size);
         this.emptySet = emptySet(valueComparator);
     }
 
-    @Override // com.google.common.collect.ImmutableMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
+    @Override
     public ImmutableSet<V> get(K key) {
         return (ImmutableSet) MoreObjects.firstNonNull((ImmutableSet) this.map.get(key), this.emptySet);
     }
 
-    @Override // com.google.common.collect.ImmutableMultimap
+    @Override
     public ImmutableSetMultimap<V, K> inverse() {
         ImmutableSetMultimap<V, K> immutableSetMultimap = this.inverse;
         if (immutableSetMultimap == null) {
@@ -328,7 +315,6 @@ public class ImmutableSetMultimap<K, V> extends ImmutableMultimap<K, V> implemen
         return immutableSetMultimap;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     private ImmutableSetMultimap<V, K> invert() {
         Builder builder = builder();
         UnmodifiableIterator it = entries().iterator();
@@ -341,19 +327,19 @@ public class ImmutableSetMultimap<K, V> extends ImmutableMultimap<K, V> implemen
         return build;
     }
 
-    @Override // com.google.common.collect.ImmutableMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
+    @Override
     @Deprecated
     public final ImmutableSet<V> removeAll(@CheckForNull Object key) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // com.google.common.collect.ImmutableMultimap, com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
+    @Override
     @Deprecated
     public final ImmutableSet<V> replaceValues(K key, Iterable<? extends V> values) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // com.google.common.collect.ImmutableMultimap, com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap
+    @Override
     public ImmutableSet<Map.Entry<K, V>> entries() {
         ImmutableSet<Map.Entry<K, V>> immutableSet = this.entries;
         if (immutableSet == null) {
@@ -364,14 +350,11 @@ public class ImmutableSetMultimap<K, V> extends ImmutableMultimap<K, V> implemen
         return immutableSet;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class EntrySet<K, V> extends ImmutableSet<Map.Entry<K, V>> {
+    private static final class EntrySet<K, V> extends ImmutableSet<Map.Entry<K, V>> {
         private final transient ImmutableSetMultimap<K, V> multimap;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.ImmutableCollection
-        public boolean isPartialView() {
+        @Override
+        boolean isPartialView() {
             return false;
         }
 
@@ -379,7 +362,7 @@ public class ImmutableSetMultimap<K, V> extends ImmutableMultimap<K, V> implemen
             this.multimap = multimap;
         }
 
-        @Override // com.google.common.collect.ImmutableCollection, java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean contains(@CheckForNull Object object) {
             if (object instanceof Map.Entry) {
                 Map.Entry entry = (Map.Entry) object;
@@ -388,19 +371,18 @@ public class ImmutableSetMultimap<K, V> extends ImmutableMultimap<K, V> implemen
             return false;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public int size() {
             return this.multimap.size();
         }
 
-        @Override // com.google.common.collect.ImmutableSet, com.google.common.collect.ImmutableCollection, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set, java.util.NavigableSet, com.google.common.collect.SortedIterable
+        @Override
         public UnmodifiableIterator<Map.Entry<K, V>> iterator() {
             return this.multimap.entryIterator();
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.ImmutableSet, com.google.common.collect.ImmutableCollection
-        public Object writeReplace() {
+        @Override
+        Object writeReplace() {
             return super.writeReplace();
         }
     }
@@ -441,7 +423,6 @@ public class ImmutableSetMultimap<K, V> extends ImmutableMultimap<K, V> implemen
         return null;
     }
 
-    /* loaded from: classes4.dex */
     private static final class SetFieldSettersHolder {
         static final Serialization.FieldSetter<? super ImmutableSetMultimap<?, ?>> EMPTY_SET_FIELD_SETTER = Serialization.getFieldSetter(ImmutableSetMultimap.class, "emptySet");
 
@@ -449,7 +430,6 @@ public class ImmutableSetMultimap<K, V> extends ImmutableMultimap<K, V> implemen
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         Comparator comparator = (Comparator) stream.readObject();

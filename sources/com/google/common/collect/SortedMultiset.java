@@ -7,16 +7,15 @@ import java.util.NavigableSet;
 import java.util.Set;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public interface SortedMultiset<E> extends SortedMultisetBridge<E>, SortedIterable<E> {
     Comparator<? super E> comparator();
 
     SortedMultiset<E> descendingMultiset();
 
-    @Override // com.google.common.collect.SortedMultisetBridge, com.google.common.collect.Multiset
+    @Override
     NavigableSet<E> elementSet();
 
-    @Override // com.google.common.collect.Multiset
+    @Override
     Set<Multiset.Entry<E>> entrySet();
 
     @CheckForNull
@@ -24,7 +23,7 @@ public interface SortedMultiset<E> extends SortedMultisetBridge<E>, SortedIterab
 
     SortedMultiset<E> headMultiset(@ParametricNullness E upperBound, BoundType boundType);
 
-    @Override // com.google.common.collect.Multiset, java.util.Collection, java.lang.Iterable
+    @Override
     Iterator<E> iterator();
 
     @CheckForNull

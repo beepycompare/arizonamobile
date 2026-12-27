@@ -11,7 +11,6 @@ import io.appmetrica.analytics.coreutils.internal.system.SystemServiceUtils;
 import io.appmetrica.analytics.locationapi.internal.LocationReceiver;
 import java.util.concurrent.TimeUnit;
 import kotlin.Unit;
-/* loaded from: classes5.dex */
 public final class r extends u implements LocationReceiver {
     public final Looper e;
     public final long f;
@@ -32,11 +31,11 @@ public final class r extends u implements LocationReceiver {
         return Unit.INSTANCE;
     }
 
-    @Override // io.appmetrica.analytics.locationapi.internal.LocationReceiver
+    @Override
     public final void startLocationUpdates() {
-        if (this.b.hasNecessaryPermissions(this.f1349a)) {
-            SystemServiceUtils.accessSystemServiceByNameSafely(this.f1349a, FirebaseAnalytics.Param.LOCATION, "request location updates for " + this.d + " provider", "location manager", new FunctionWithThrowable() { // from class: io.appmetrica.analytics.location.impl.r$$ExternalSyntheticLambda1
-                @Override // io.appmetrica.analytics.coreapi.internal.backport.FunctionWithThrowable
+        if (this.b.hasNecessaryPermissions(this.f1348a)) {
+            SystemServiceUtils.accessSystemServiceByNameSafely(this.f1348a, FirebaseAnalytics.Param.LOCATION, "request location updates for " + this.d + " provider", "location manager", new FunctionWithThrowable() {
+                @Override
                 public final Object apply(Object obj) {
                     return r.a(r.this, (LocationManager) obj);
                 }
@@ -44,10 +43,10 @@ public final class r extends u implements LocationReceiver {
         }
     }
 
-    @Override // io.appmetrica.analytics.locationapi.internal.LocationReceiver
+    @Override
     public final void stopLocationUpdates() {
-        SystemServiceUtils.accessSystemServiceByNameSafely(this.f1349a, FirebaseAnalytics.Param.LOCATION, "stop location updates for passive provider", "location manager", new FunctionWithThrowable() { // from class: io.appmetrica.analytics.location.impl.r$$ExternalSyntheticLambda0
-            @Override // io.appmetrica.analytics.coreapi.internal.backport.FunctionWithThrowable
+        SystemServiceUtils.accessSystemServiceByNameSafely(this.f1348a, FirebaseAnalytics.Param.LOCATION, "stop location updates for passive provider", "location manager", new FunctionWithThrowable() {
+            @Override
             public final Object apply(Object obj) {
                 return r.b(r.this, (LocationManager) obj);
             }

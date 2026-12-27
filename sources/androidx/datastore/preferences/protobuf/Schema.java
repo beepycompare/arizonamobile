@@ -2,10 +2,8 @@ package androidx.datastore.preferences.protobuf;
 
 import androidx.datastore.preferences.protobuf.ArrayDecoders;
 import java.io.IOException;
-/* JADX INFO: Access modifiers changed from: package-private */
 @CheckReturnValue
-/* loaded from: classes2.dex */
-public interface Schema<T> {
+interface Schema<T> {
     boolean equals(T message, T other);
 
     int getSerializedSize(T message);

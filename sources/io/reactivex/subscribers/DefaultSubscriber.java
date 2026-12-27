@@ -4,11 +4,10 @@ import io.reactivex.FlowableSubscriber;
 import io.reactivex.internal.subscriptions.SubscriptionHelper;
 import io.reactivex.internal.util.EndConsumerHelper;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public abstract class DefaultSubscriber<T> implements FlowableSubscriber<T> {
     Subscription upstream;
 
-    @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+    @Override
     public final void onSubscribe(Subscription subscription) {
         if (EndConsumerHelper.validate(this.upstream, subscription, getClass())) {
             this.upstream = subscription;

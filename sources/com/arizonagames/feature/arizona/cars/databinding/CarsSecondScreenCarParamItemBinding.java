@@ -10,7 +10,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.arizonagames.feature.arizona.cars.R;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-/* loaded from: classes3.dex */
 public final class CarsSecondScreenCarParamItemBinding implements ViewBinding {
     public final CustomCardView bg;
     public final ConstraintLayout carsFirstScreenCarParamItem;
@@ -28,7 +27,7 @@ public final class CarsSecondScreenCarParamItemBinding implements ViewBinding {
         this.qualityButton = customCardView2;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

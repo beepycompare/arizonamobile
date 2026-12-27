@@ -8,7 +8,6 @@ import io.reactivex.disposables.Disposable;
 import io.reactivex.internal.disposables.DisposableHelper;
 import io.reactivex.internal.fuseable.HasUpstreamMaybeSource;
 import io.reactivex.internal.observers.DeferredScalarDisposable;
-/* loaded from: classes5.dex */
 public final class MaybeToObservable<T> extends Observable<T> implements HasUpstreamMaybeSource<T> {
     final MaybeSource<T> source;
 
@@ -16,12 +15,12 @@ public final class MaybeToObservable<T> extends Observable<T> implements HasUpst
         this.source = maybeSource;
     }
 
-    @Override // io.reactivex.internal.fuseable.HasUpstreamMaybeSource
+    @Override
     public MaybeSource<T> source() {
         return this.source;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     protected void subscribeActual(Observer<? super T> observer) {
         this.source.subscribe(create(observer));
     }
@@ -30,9 +29,7 @@ public final class MaybeToObservable<T> extends Observable<T> implements HasUpst
         return new MaybeToObservableObserver(observer);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class MaybeToObservableObserver<T> extends DeferredScalarDisposable<T> implements MaybeObserver<T> {
+    static final class MaybeToObservableObserver<T> extends DeferredScalarDisposable<T> implements MaybeObserver<T> {
         private static final long serialVersionUID = 7603343402964826922L;
         Disposable upstream;
 
@@ -40,7 +37,7 @@ public final class MaybeToObservable<T> extends Observable<T> implements HasUpst
             super(observer);
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -48,22 +45,22 @@ public final class MaybeToObservable<T> extends Observable<T> implements HasUpst
             }
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onSuccess(T t) {
             complete(t);
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onError(Throwable th) {
             error(th);
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onComplete() {
             complete();
         }
 
-        @Override // io.reactivex.internal.observers.DeferredScalarDisposable, io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             super.dispose();
             this.upstream.dispose();

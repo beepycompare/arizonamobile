@@ -5,7 +5,6 @@ import androidx.arch.core.internal.SafeIterableMap;
 import androidx.lifecycle.Lifecycle;
 import java.util.Iterator;
 import java.util.Map;
-/* loaded from: classes2.dex */
 public abstract class LiveData<T> {
     static final Object NOT_SET = new Object();
     static final int START_VERSION = -1;
@@ -20,12 +19,10 @@ public abstract class LiveData<T> {
     private final Runnable mPostValueRunnable;
     private int mVersion;
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void onActive() {
+    protected void onActive() {
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void onInactive() {
+    protected void onInactive() {
     }
 
     public LiveData(T t) {
@@ -33,9 +30,8 @@ public abstract class LiveData<T> {
         this.mObservers = new SafeIterableMap<>();
         this.mActiveCount = 0;
         this.mPendingData = NOT_SET;
-        this.mPostValueRunnable = new Runnable() { // from class: androidx.lifecycle.LiveData.1
-            /* JADX WARN: Multi-variable type inference failed */
-            @Override // java.lang.Runnable
+        this.mPostValueRunnable = new Runnable() {
+            @Override
             public void run() {
                 Object obj;
                 synchronized (LiveData.this.mDataLock) {
@@ -55,9 +51,8 @@ public abstract class LiveData<T> {
         this.mActiveCount = 0;
         Object obj = NOT_SET;
         this.mPendingData = obj;
-        this.mPostValueRunnable = new Runnable() { // from class: androidx.lifecycle.LiveData.1
-            /* JADX WARN: Multi-variable type inference failed */
-            @Override // java.lang.Runnable
+        this.mPostValueRunnable = new Runnable() {
+            @Override
             public void run() {
                 Object obj2;
                 synchronized (LiveData.this.mDataLock) {
@@ -161,8 +156,7 @@ public abstract class LiveData<T> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void postValue(T t) {
+    protected void postValue(T t) {
         boolean z;
         synchronized (this.mDataLock) {
             z = this.mPendingData == NOT_SET;
@@ -173,8 +167,7 @@ public abstract class LiveData<T> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void setValue(T t) {
+    protected void setValue(T t) {
         assertMainThread("setValue");
         this.mVersion++;
         this.mData = t;
@@ -193,8 +186,7 @@ public abstract class LiveData<T> {
         return this.mData != NOT_SET;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getVersion() {
+    int getVersion() {
         return this.mVersion;
     }
 
@@ -233,7 +225,6 @@ public abstract class LiveData<T> {
         }
     }
 
-    /* loaded from: classes2.dex */
     class LifecycleBoundObserver extends LiveData<T>.ObserverWrapper implements LifecycleEventObserver {
         final LifecycleOwner mOwner;
 
@@ -242,12 +233,12 @@ public abstract class LiveData<T> {
             this.mOwner = lifecycleOwner;
         }
 
-        @Override // androidx.lifecycle.LiveData.ObserverWrapper
+        @Override
         boolean shouldBeActive() {
             return this.mOwner.getLifecycle().getCurrentState().isAtLeast(Lifecycle.State.STARTED);
         }
 
-        @Override // androidx.lifecycle.LifecycleEventObserver
+        @Override
         public void onStateChanged(LifecycleOwner lifecycleOwner, Lifecycle.Event event) {
             Lifecycle.State currentState = this.mOwner.getLifecycle().getCurrentState();
             if (currentState == Lifecycle.State.DESTROYED) {
@@ -262,20 +253,18 @@ public abstract class LiveData<T> {
             }
         }
 
-        @Override // androidx.lifecycle.LiveData.ObserverWrapper
+        @Override
         boolean isAttachedTo(LifecycleOwner lifecycleOwner) {
             return this.mOwner == lifecycleOwner;
         }
 
-        @Override // androidx.lifecycle.LiveData.ObserverWrapper
+        @Override
         void detachObserver() {
             this.mOwner.getLifecycle().removeObserver(this);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public abstract class ObserverWrapper {
+    private abstract class ObserverWrapper {
         boolean mActive;
         int mLastVersion = -1;
         final Observer<? super T> mObserver;
@@ -305,9 +294,8 @@ public abstract class LiveData<T> {
         }
     }
 
-    /* loaded from: classes2.dex */
     private class AlwaysActiveObserver extends LiveData<T>.ObserverWrapper {
-        @Override // androidx.lifecycle.LiveData.ObserverWrapper
+        @Override
         boolean shouldBeActive() {
             return true;
         }

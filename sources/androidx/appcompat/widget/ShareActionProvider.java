@@ -12,7 +12,6 @@ import androidx.appcompat.R;
 import androidx.appcompat.content.res.AppCompatResources;
 import androidx.appcompat.widget.ActivityChooserModel;
 import androidx.core.view.ActionProvider;
-/* loaded from: classes.dex */
 public class ShareActionProvider extends ActionProvider {
     private static final int DEFAULT_INITIAL_ACTIVITY_COUNT = 4;
     public static final String DEFAULT_SHARE_HISTORY_FILE_NAME = "share_history.xml";
@@ -23,12 +22,11 @@ public class ShareActionProvider extends ActionProvider {
     OnShareTargetSelectedListener mOnShareTargetSelectedListener;
     String mShareHistoryFileName;
 
-    /* loaded from: classes.dex */
     public interface OnShareTargetSelectedListener {
         boolean onShareTargetSelected(ShareActionProvider shareActionProvider, Intent intent);
     }
 
-    @Override // androidx.core.view.ActionProvider
+    @Override
     public boolean hasSubMenu() {
         return true;
     }
@@ -46,7 +44,7 @@ public class ShareActionProvider extends ActionProvider {
         setActivityChooserPolicyIfNeeded();
     }
 
-    @Override // androidx.core.view.ActionProvider
+    @Override
     public View onCreateActionView() {
         ActivityChooserView activityChooserView = new ActivityChooserView(this.mContext);
         if (!activityChooserView.isInEditMode()) {
@@ -61,7 +59,7 @@ public class ShareActionProvider extends ActionProvider {
         return activityChooserView;
     }
 
-    @Override // androidx.core.view.ActionProvider
+    @Override
     public void onPrepareSubMenu(SubMenu subMenu) {
         subMenu.clear();
         ActivityChooserModel activityChooserModel = ActivityChooserModel.get(this.mContext, this.mShareHistoryFileName);
@@ -96,12 +94,11 @@ public class ShareActionProvider extends ActionProvider {
         ActivityChooserModel.get(this.mContext, this.mShareHistoryFileName).setIntent(intent);
     }
 
-    /* loaded from: classes.dex */
     private class ShareMenuItemOnMenuItemClickListener implements MenuItem.OnMenuItemClickListener {
         ShareMenuItemOnMenuItemClickListener() {
         }
 
-        @Override // android.view.MenuItem.OnMenuItemClickListener
+        @Override
         public boolean onMenuItemClick(MenuItem menuItem) {
             Intent chooseActivity = ActivityChooserModel.get(ShareActionProvider.this.mContext, ShareActionProvider.this.mShareHistoryFileName).chooseActivity(menuItem.getItemId());
             if (chooseActivity != null) {
@@ -126,13 +123,11 @@ public class ShareActionProvider extends ActionProvider {
         ActivityChooserModel.get(this.mContext, this.mShareHistoryFileName).setOnChooseActivityListener(this.mOnChooseActivityListener);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes.dex */
-    public class ShareActivityChooserModelPolicy implements ActivityChooserModel.OnChooseActivityListener {
+    private class ShareActivityChooserModelPolicy implements ActivityChooserModel.OnChooseActivityListener {
         ShareActivityChooserModelPolicy() {
         }
 
-        @Override // androidx.appcompat.widget.ActivityChooserModel.OnChooseActivityListener
+        @Override
         public boolean onChooseActivity(ActivityChooserModel activityChooserModel, Intent intent) {
             if (ShareActionProvider.this.mOnShareTargetSelectedListener != null) {
                 ShareActionProvider.this.mOnShareTargetSelectedListener.onShareTargetSelected(ShareActionProvider.this, intent);

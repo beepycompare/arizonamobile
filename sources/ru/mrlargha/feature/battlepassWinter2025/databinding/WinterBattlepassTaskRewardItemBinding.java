@@ -9,7 +9,6 @@ import android.widget.TextView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.battlepassWinter2025.R;
-/* loaded from: classes6.dex */
 public final class WinterBattlepassTaskRewardItemBinding implements ViewBinding {
     private final LinearLayout rootView;
     public final ImageView taskInfoRewardItemImage;
@@ -21,7 +20,7 @@ public final class WinterBattlepassTaskRewardItemBinding implements ViewBinding 
         this.taskInfoRewardItemName = textView;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

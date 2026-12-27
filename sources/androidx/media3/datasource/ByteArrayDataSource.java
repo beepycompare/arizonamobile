@@ -3,7 +3,6 @@ package androidx.media3.datasource;
 import android.net.Uri;
 import com.google.common.base.Preconditions;
 import java.io.IOException;
-/* loaded from: classes2.dex */
 public final class ByteArrayDataSource extends BaseDataSource {
     private int bytesRemaining;
     private byte[] data;
@@ -12,19 +11,17 @@ public final class ByteArrayDataSource extends BaseDataSource {
     private Uri uri;
     private final UriResolver uriResolver;
 
-    /* loaded from: classes2.dex */
     public interface UriResolver {
         byte[] resolve(Uri uri) throws IOException;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ byte[] lambda$new$0(byte[] bArr, Uri uri) throws IOException {
+    static byte[] lambda$new$0(byte[] bArr, Uri uri) throws IOException {
         return bArr;
     }
 
     public ByteArrayDataSource(final byte[] bArr) {
-        this(new UriResolver() { // from class: androidx.media3.datasource.ByteArrayDataSource$$ExternalSyntheticLambda0
-            @Override // androidx.media3.datasource.ByteArrayDataSource.UriResolver
+        this(new UriResolver() {
+            @Override
             public final byte[] resolve(Uri uri) {
                 return ByteArrayDataSource.lambda$new$0(bArr, uri);
             }
@@ -37,7 +34,7 @@ public final class ByteArrayDataSource extends BaseDataSource {
         this.uriResolver = (UriResolver) Preconditions.checkNotNull(uriResolver);
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public long open(DataSpec dataSpec) throws IOException {
         transferInitializing(dataSpec);
         Uri uri = dataSpec.uri;
@@ -56,7 +53,7 @@ public final class ByteArrayDataSource extends BaseDataSource {
         return dataSpec.length != -1 ? dataSpec.length : this.bytesRemaining;
     }
 
-    @Override // androidx.media3.common.DataReader
+    @Override
     public int read(byte[] bArr, int i, int i2) {
         if (i2 == 0) {
             return 0;
@@ -73,12 +70,12 @@ public final class ByteArrayDataSource extends BaseDataSource {
         return min;
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public Uri getUri() {
         return this.uri;
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public void close() {
         if (this.opened) {
             this.opened = false;

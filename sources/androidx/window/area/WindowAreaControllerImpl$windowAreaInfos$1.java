@@ -20,40 +20,36 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlinx.coroutines.channels.ProduceKt;
 import kotlinx.coroutines.channels.ProducerScope;
 import kotlinx.coroutines.channels.SendChannel;
-/* compiled from: WindowAreaControllerImpl.kt */
+import ru.mrlargha.commonui.elements.hud.presentation.hud_screens.chicken_charge.ExpressTestRenderer;
 @Metadata(d1 = {"\u0000\u0012\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00040\u00030\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/channels/ProducerScope;", "", "Landroidx/window/area/WindowAreaInfo;"}, k = 3, mv = {2, 0, 0}, xi = 48)
-@DebugMetadata(c = "androidx.window.area.WindowAreaControllerImpl$windowAreaInfos$1", f = "WindowAreaControllerImpl.kt", i = {}, l = {92}, m = "invokeSuspend", n = {}, s = {})
-/* loaded from: classes3.dex */
+@DebugMetadata(c = "androidx.window.area.WindowAreaControllerImpl$windowAreaInfos$1", f = "WindowAreaControllerImpl.kt", i = {}, l = {ExpressTestRenderer.CLICK_CLOSE}, m = "invokeSuspend", n = {}, s = {})
 final class WindowAreaControllerImpl$windowAreaInfos$1 extends SuspendLambda implements Function2<ProducerScope<? super List<? extends WindowAreaInfo>>, Continuation<? super Unit>, Object> {
-    private /* synthetic */ Object L$0;
+    private Object L$0;
     int label;
-    final /* synthetic */ WindowAreaControllerImpl this$0;
+    final WindowAreaControllerImpl this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public WindowAreaControllerImpl$windowAreaInfos$1(WindowAreaControllerImpl windowAreaControllerImpl, Continuation<? super WindowAreaControllerImpl$windowAreaInfos$1> continuation) {
+    WindowAreaControllerImpl$windowAreaInfos$1(WindowAreaControllerImpl windowAreaControllerImpl, Continuation<? super WindowAreaControllerImpl$windowAreaInfos$1> continuation) {
         super(2, continuation);
         this.this$0 = windowAreaControllerImpl;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         WindowAreaControllerImpl$windowAreaInfos$1 windowAreaControllerImpl$windowAreaInfos$1 = new WindowAreaControllerImpl$windowAreaInfos$1(this.this$0, continuation);
         windowAreaControllerImpl$windowAreaInfos$1.L$0 = obj;
         return windowAreaControllerImpl$windowAreaInfos$1;
     }
 
-    @Override // kotlin.jvm.functions.Function2
-    public /* bridge */ /* synthetic */ Object invoke(ProducerScope<? super List<? extends WindowAreaInfo>> producerScope, Continuation<? super Unit> continuation) {
+    @Override
+    public Object invoke(ProducerScope<? super List<? extends WindowAreaInfo>> producerScope, Continuation<? super Unit> continuation) {
         return invoke2((ProducerScope<? super List<WindowAreaInfo>>) producerScope, continuation);
     }
 
-    /* renamed from: invoke  reason: avoid collision after fix types in other method */
     public final Object invoke2(ProducerScope<? super List<WindowAreaInfo>> producerScope, Continuation<? super Unit> continuation) {
         return ((WindowAreaControllerImpl$windowAreaInfos$1) create(producerScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         WindowAreaComponent windowAreaComponent;
         WindowAreaComponent windowAreaComponent2;
@@ -63,15 +59,15 @@ final class WindowAreaControllerImpl$windowAreaInfos$1 extends SuspendLambda imp
             ResultKt.throwOnFailure(obj);
             final ProducerScope producerScope = (ProducerScope) this.L$0;
             final WindowAreaControllerImpl windowAreaControllerImpl = this.this$0;
-            final Consumer2 consumer2 = new Consumer2() { // from class: androidx.window.area.WindowAreaControllerImpl$windowAreaInfos$1$$ExternalSyntheticLambda0
-                @Override // androidx.window.reflection.Consumer2
+            final Consumer2 consumer2 = new Consumer2() {
+                @Override
                 public final void accept(Object obj2) {
                     WindowAreaControllerImpl$windowAreaInfos$1.invokeSuspend$lambda$0(WindowAreaControllerImpl.this, producerScope, ((Integer) obj2).intValue());
                 }
             };
             final WindowAreaControllerImpl windowAreaControllerImpl2 = this.this$0;
-            final Consumer2 consumer22 = new Consumer2() { // from class: androidx.window.area.WindowAreaControllerImpl$windowAreaInfos$1$$ExternalSyntheticLambda1
-                @Override // androidx.window.reflection.Consumer2
+            final Consumer2 consumer22 = new Consumer2() {
+                @Override
                 public final void accept(Object obj2) {
                     WindowAreaControllerImpl$windowAreaInfos$1.invokeSuspend$lambda$1(WindowAreaControllerImpl.this, producerScope, (ExtensionWindowAreaStatus) obj2);
                 }
@@ -82,8 +78,8 @@ final class WindowAreaControllerImpl$windowAreaInfos$1 extends SuspendLambda imp
             windowAreaComponent2.addRearDisplayPresentationStatusListener(consumer22);
             final WindowAreaControllerImpl windowAreaControllerImpl3 = this.this$0;
             this.label = 1;
-            if (ProduceKt.awaitClose(producerScope, new Function0() { // from class: androidx.window.area.WindowAreaControllerImpl$windowAreaInfos$1$$ExternalSyntheticLambda2
-                @Override // kotlin.jvm.functions.Function0
+            if (ProduceKt.awaitClose(producerScope, new Function0() {
+                @Override
                 public final Object invoke() {
                     return WindowAreaControllerImpl$windowAreaInfos$1.invokeSuspend$lambda$2(WindowAreaControllerImpl.this, consumer2, consumer22);
                 }
@@ -98,8 +94,7 @@ final class WindowAreaControllerImpl$windowAreaInfos$1 extends SuspendLambda imp
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void invokeSuspend$lambda$0(WindowAreaControllerImpl windowAreaControllerImpl, ProducerScope producerScope, int i) {
+    static final void invokeSuspend$lambda$0(WindowAreaControllerImpl windowAreaControllerImpl, ProducerScope producerScope, int i) {
         HashMap hashMap;
         windowAreaControllerImpl.updateRearDisplayAvailability(i);
         SendChannel channel = producerScope.getChannel();
@@ -109,8 +104,7 @@ final class WindowAreaControllerImpl$windowAreaInfos$1 extends SuspendLambda imp
         channel.mo9057trySendJP2dKIU(CollectionsKt.toList(values));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void invokeSuspend$lambda$1(WindowAreaControllerImpl windowAreaControllerImpl, ProducerScope producerScope, ExtensionWindowAreaStatus extensionWindowAreaStatus) {
+    static final void invokeSuspend$lambda$1(WindowAreaControllerImpl windowAreaControllerImpl, ProducerScope producerScope, ExtensionWindowAreaStatus extensionWindowAreaStatus) {
         HashMap hashMap;
         windowAreaControllerImpl.updateRearDisplayPresentationAvailability(extensionWindowAreaStatus);
         SendChannel channel = producerScope.getChannel();
@@ -120,8 +114,7 @@ final class WindowAreaControllerImpl$windowAreaInfos$1 extends SuspendLambda imp
         channel.mo9057trySendJP2dKIU(CollectionsKt.toList(values));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invokeSuspend$lambda$2(WindowAreaControllerImpl windowAreaControllerImpl, Consumer2 consumer2, Consumer2 consumer22) {
+    static final Unit invokeSuspend$lambda$2(WindowAreaControllerImpl windowAreaControllerImpl, Consumer2 consumer2, Consumer2 consumer22) {
         WindowAreaComponent windowAreaComponent;
         WindowAreaComponent windowAreaComponent2;
         windowAreaComponent = windowAreaControllerImpl.windowAreaComponent;

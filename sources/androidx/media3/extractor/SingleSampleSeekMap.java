@@ -1,12 +1,11 @@
 package androidx.media3.extractor;
 
 import androidx.media3.extractor.SeekMap;
-/* loaded from: classes3.dex */
 public final class SingleSampleSeekMap implements SeekMap {
     private final long durationUs;
     private final long startPosition;
 
-    @Override // androidx.media3.extractor.SeekMap
+    @Override
     public boolean isSeekable() {
         return true;
     }
@@ -20,12 +19,12 @@ public final class SingleSampleSeekMap implements SeekMap {
         this.startPosition = j2;
     }
 
-    @Override // androidx.media3.extractor.SeekMap
+    @Override
     public long getDurationUs() {
         return this.durationUs;
     }
 
-    @Override // androidx.media3.extractor.SeekMap
+    @Override
     public SeekMap.SeekPoints getSeekPoints(long j) {
         return new SeekMap.SeekPoints(new SeekPoint(j, this.startPosition));
     }

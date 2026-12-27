@@ -5,7 +5,6 @@ import java.util.Map;
 import javax.annotation.CheckForNull;
 import kotlin.jvm.internal.CharCompanionObject;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public abstract class ArrayBasedCharEscaper extends CharEscaper {
     private final char[][] replacements;
     private final int replacementsLength;
@@ -15,8 +14,7 @@ public abstract class ArrayBasedCharEscaper extends CharEscaper {
     @CheckForNull
     protected abstract char[] escapeUnsafe(char c);
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public ArrayBasedCharEscaper(Map<Character, String> replacementMap, char safeMin, char safeMax) {
+    protected ArrayBasedCharEscaper(Map<Character, String> replacementMap, char safeMin, char safeMax) {
         this(ArrayBasedEscaperMap.create(replacementMap), safeMin, safeMax);
     }
 
@@ -33,7 +31,7 @@ public abstract class ArrayBasedCharEscaper extends CharEscaper {
         this.safeMax = safeMax;
     }
 
-    @Override // com.google.common.escape.CharEscaper, com.google.common.escape.Escaper
+    @Override
     public final String escape(String s) {
         Preconditions.checkNotNull(s);
         for (int i = 0; i < s.length(); i++) {
@@ -45,10 +43,9 @@ public abstract class ArrayBasedCharEscaper extends CharEscaper {
         return s;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.common.escape.CharEscaper
+    @Override
     @CheckForNull
-    public final char[] escape(char c) {
+    protected final char[] escape(char c) {
         char[] cArr;
         if (c >= this.replacementsLength || (cArr = this.replacements[c]) == null) {
             if (c < this.safeMin || c > this.safeMax) {

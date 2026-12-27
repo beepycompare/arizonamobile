@@ -4,15 +4,12 @@ import java.util.concurrent.Callable;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* compiled from: com.google.android.play:feature-delivery@@2.1.0 */
-/* loaded from: classes4.dex */
 public final class zzbx extends RuntimeException {
     private zzbx(Exception exc) {
         super("TunnelExceptions should always be unwrapped to deal with the checked exception underneath, this message should never be seen if TunnelException is used properly.", exc);
     }
 
-    @Override // java.lang.Throwable
-    /* renamed from: zza */
+    @Override
     public final synchronized Exception getCause() {
         Throwable cause;
         cause = super.getCause();

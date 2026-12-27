@@ -5,7 +5,6 @@ import android.graphics.PointF;
 import com.airbnb.lottie.LottieComposition;
 import com.airbnb.lottie.utils.Utils;
 import com.airbnb.lottie.value.Keyframe;
-/* loaded from: classes3.dex */
 public class PathKeyframe extends Keyframe<PointF> {
     private Path path;
     private final Keyframe<PointF> pointKeyFrame;
@@ -24,8 +23,7 @@ public class PathKeyframe extends Keyframe<PointF> {
         this.path = Utils.createPath((PointF) this.startValue, (PointF) this.endValue, this.pointKeyFrame.pathCp1, this.pointKeyFrame.pathCp2);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Path getPath() {
+    Path getPath() {
         return this.path;
     }
 }

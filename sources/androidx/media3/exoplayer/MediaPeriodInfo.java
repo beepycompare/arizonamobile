@@ -3,9 +3,7 @@ package androidx.media3.exoplayer;
 import androidx.media3.exoplayer.source.MediaSource;
 import com.google.common.base.Preconditions;
 import java.util.Objects;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes3.dex */
-public final class MediaPeriodInfo {
+final class MediaPeriodInfo {
     public final long durationUs;
     public final long endPositionUs;
     public final MediaSource.MediaPeriodId id;
@@ -18,8 +16,7 @@ public final class MediaPeriodInfo {
     public final long requestedContentPositionUs;
     public final long startPositionUs;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public MediaPeriodInfo(MediaSource.MediaPeriodId mediaPeriodId, long j, long j2, long j3, long j4, long j5, boolean z, boolean z2, boolean z3, boolean z4, boolean z5) {
+    MediaPeriodInfo(MediaSource.MediaPeriodId mediaPeriodId, long j, long j2, long j3, long j4, long j5, boolean z, boolean z2, boolean z3, boolean z4, boolean z5) {
         boolean z6 = false;
         Preconditions.checkArgument(!z5 || z3);
         Preconditions.checkArgument(!z4 || z3);

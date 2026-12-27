@@ -8,7 +8,6 @@ import android.view.SubMenu;
 import android.view.View;
 import androidx.appcompat.view.menu.MenuBuilder;
 import io.appmetrica.analytics.coreutils.internal.StringUtils;
-/* loaded from: classes.dex */
 public class SubMenuBuilder extends MenuBuilder implements SubMenu {
     private MenuItemImpl mItem;
     private MenuBuilder mParentMenu;
@@ -19,22 +18,22 @@ public class SubMenuBuilder extends MenuBuilder implements SubMenu {
         this.mItem = menuItemImpl;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuBuilder, android.view.Menu
+    @Override
     public void setQwertyMode(boolean z) {
         this.mParentMenu.setQwertyMode(z);
     }
 
-    @Override // androidx.appcompat.view.menu.MenuBuilder
+    @Override
     public boolean isQwertyMode() {
         return this.mParentMenu.isQwertyMode();
     }
 
-    @Override // androidx.appcompat.view.menu.MenuBuilder
+    @Override
     public void setShortcutsVisible(boolean z) {
         this.mParentMenu.setShortcutsVisible(z);
     }
 
-    @Override // androidx.appcompat.view.menu.MenuBuilder
+    @Override
     public boolean isShortcutsVisible() {
         return this.mParentMenu.isShortcutsVisible();
     }
@@ -43,75 +42,74 @@ public class SubMenuBuilder extends MenuBuilder implements SubMenu {
         return this.mParentMenu;
     }
 
-    @Override // android.view.SubMenu
+    @Override
     public MenuItem getItem() {
         return this.mItem;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuBuilder
+    @Override
     public void setCallback(MenuBuilder.Callback callback) {
         this.mParentMenu.setCallback(callback);
     }
 
-    @Override // androidx.appcompat.view.menu.MenuBuilder
+    @Override
     public MenuBuilder getRootMenu() {
         return this.mParentMenu.getRootMenu();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // androidx.appcompat.view.menu.MenuBuilder
-    public boolean dispatchMenuItemSelected(MenuBuilder menuBuilder, MenuItem menuItem) {
+    @Override
+    boolean dispatchMenuItemSelected(MenuBuilder menuBuilder, MenuItem menuItem) {
         return super.dispatchMenuItemSelected(menuBuilder, menuItem) || this.mParentMenu.dispatchMenuItemSelected(menuBuilder, menuItem);
     }
 
-    @Override // android.view.SubMenu
+    @Override
     public SubMenu setIcon(Drawable drawable) {
         this.mItem.setIcon(drawable);
         return this;
     }
 
-    @Override // android.view.SubMenu
+    @Override
     public SubMenu setIcon(int i) {
         this.mItem.setIcon(i);
         return this;
     }
 
-    @Override // android.view.SubMenu
+    @Override
     public SubMenu setHeaderIcon(Drawable drawable) {
         return (SubMenu) super.setHeaderIconInt(drawable);
     }
 
-    @Override // android.view.SubMenu
+    @Override
     public SubMenu setHeaderIcon(int i) {
         return (SubMenu) super.setHeaderIconInt(i);
     }
 
-    @Override // android.view.SubMenu
+    @Override
     public SubMenu setHeaderTitle(CharSequence charSequence) {
         return (SubMenu) super.setHeaderTitleInt(charSequence);
     }
 
-    @Override // android.view.SubMenu
+    @Override
     public SubMenu setHeaderTitle(int i) {
         return (SubMenu) super.setHeaderTitleInt(i);
     }
 
-    @Override // android.view.SubMenu
+    @Override
     public SubMenu setHeaderView(View view) {
         return (SubMenu) super.setHeaderViewInt(view);
     }
 
-    @Override // androidx.appcompat.view.menu.MenuBuilder
+    @Override
     public boolean expandItemActionView(MenuItemImpl menuItemImpl) {
         return this.mParentMenu.expandItemActionView(menuItemImpl);
     }
 
-    @Override // androidx.appcompat.view.menu.MenuBuilder
+    @Override
     public boolean collapseItemActionView(MenuItemImpl menuItemImpl) {
         return this.mParentMenu.collapseItemActionView(menuItemImpl);
     }
 
-    @Override // androidx.appcompat.view.menu.MenuBuilder
+    @Override
     public String getActionViewStatesKey() {
         MenuItemImpl menuItemImpl = this.mItem;
         int itemId = menuItemImpl != null ? menuItemImpl.getItemId() : 0;
@@ -121,12 +119,12 @@ public class SubMenuBuilder extends MenuBuilder implements SubMenu {
         return super.getActionViewStatesKey() + StringUtils.PROCESS_POSTFIX_DELIMITER + itemId;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuBuilder, androidx.core.internal.view.SupportMenu, android.view.Menu
+    @Override
     public void setGroupDividerEnabled(boolean z) {
         this.mParentMenu.setGroupDividerEnabled(z);
     }
 
-    @Override // androidx.appcompat.view.menu.MenuBuilder
+    @Override
     public boolean isGroupDividerEnabled() {
         return this.mParentMenu.isGroupDividerEnabled();
     }

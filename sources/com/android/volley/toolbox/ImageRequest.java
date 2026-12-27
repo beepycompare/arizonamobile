@@ -9,7 +9,6 @@ import com.android.volley.ParseError;
 import com.android.volley.Request;
 import com.android.volley.Response;
 import com.android.volley.VolleyLog;
-/* loaded from: classes3.dex */
 public class ImageRequest extends Request<Bitmap> {
     public static final float DEFAULT_IMAGE_BACKOFF_MULT = 2.0f;
     public static final int DEFAULT_IMAGE_MAX_RETRIES = 2;
@@ -38,7 +37,7 @@ public class ImageRequest extends Request<Bitmap> {
         this(str, listener, i, i2, ImageView.ScaleType.CENTER_INSIDE, config, errorListener);
     }
 
-    @Override // com.android.volley.Request
+    @Override
     public Request.Priority getPriority() {
         return Request.Priority.LOW;
     }
@@ -66,9 +65,8 @@ public class ImageRequest extends Request<Bitmap> {
         return i3;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.android.volley.Request
-    public Response<Bitmap> parseNetworkResponse(NetworkResponse networkResponse) {
+    @Override
+    protected Response<Bitmap> parseNetworkResponse(NetworkResponse networkResponse) {
         Response<Bitmap> doParse;
         synchronized (sDecodeLock) {
             try {
@@ -115,7 +113,7 @@ public class ImageRequest extends Request<Bitmap> {
         return Response.success(bitmap, HttpHeaderParser.parseCacheHeaders(networkResponse));
     }
 
-    @Override // com.android.volley.Request
+    @Override
     public void cancel() {
         super.cancel();
         synchronized (this.mLock) {
@@ -123,8 +121,7 @@ public class ImageRequest extends Request<Bitmap> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.android.volley.Request
+    @Override
     public void deliverResponse(Bitmap bitmap) {
         Response.Listener<Bitmap> listener;
         synchronized (this.mLock) {

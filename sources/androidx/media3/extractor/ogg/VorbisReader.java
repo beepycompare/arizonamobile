@@ -12,7 +12,6 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import org.checkerframework.checker.nullness.qual.EnsuresNonNullIf;
-/* loaded from: classes3.dex */
 final class VorbisReader extends StreamReader {
     private VorbisUtil.CommentHeader commentHeader;
     private int previousPacketBlockSize;
@@ -24,6 +23,9 @@ final class VorbisReader extends StreamReader {
         return (b >> i2) & (255 >>> (8 - i));
     }
 
+    VorbisReader() {
+    }
+
     public static boolean verifyBitstreamType(ParsableByteArray parsableByteArray) {
         try {
             return VorbisUtil.verifyVorbisHeaderCapturePattern(1, parsableByteArray, true);
@@ -32,9 +34,8 @@ final class VorbisReader extends StreamReader {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.media3.extractor.ogg.StreamReader
-    public void reset(boolean z) {
+    @Override
+    protected void reset(boolean z) {
         super.reset(z);
         if (z) {
             this.vorbisSetup = null;
@@ -45,16 +46,15 @@ final class VorbisReader extends StreamReader {
         this.seenFirstAudioPacket = false;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.media3.extractor.ogg.StreamReader
-    public void onSeekEnd(long j) {
+    @Override
+    protected void onSeekEnd(long j) {
         super.onSeekEnd(j);
         this.seenFirstAudioPacket = j != 0;
         VorbisUtil.VorbisIdHeader vorbisIdHeader = this.vorbisIdHeader;
         this.previousPacketBlockSize = vorbisIdHeader != null ? vorbisIdHeader.blockSize0 : 0;
     }
 
-    @Override // androidx.media3.extractor.ogg.StreamReader
+    @Override
     protected long preparePayload(ParsableByteArray parsableByteArray) {
         if ((parsableByteArray.getData()[0] & 1) == 1) {
             return -1L;
@@ -67,7 +67,7 @@ final class VorbisReader extends StreamReader {
         return j;
     }
 
-    @Override // androidx.media3.extractor.ogg.StreamReader
+    @Override
     @EnsuresNonNullIf(expression = {"#3.format"}, result = false)
     protected boolean readHeaders(ParsableByteArray parsableByteArray, long j, StreamReader.SetupData setupData) throws IOException {
         if (this.vorbisSetup != null) {
@@ -124,9 +124,7 @@ final class VorbisReader extends StreamReader {
         return vorbisSetup.idHeader.blockSize1;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes3.dex */
-    public static final class VorbisSetup {
+    static final class VorbisSetup {
         public final VorbisUtil.CommentHeader commentHeader;
         public final int iLogModes;
         public final VorbisUtil.VorbisIdHeader idHeader;

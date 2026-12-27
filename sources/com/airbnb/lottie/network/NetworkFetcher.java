@@ -11,7 +11,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.zip.GZIPInputStream;
 import java.util.zip.ZipInputStream;
-/* loaded from: classes3.dex */
 public class NetworkFetcher {
     private final LottieNetworkFetcher fetcher;
     private final NetworkCache networkCache;
@@ -56,11 +55,8 @@ public class NetworkFetcher {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: com.airbnb.lottie.network.NetworkFetcher$1  reason: invalid class name */
-    /* loaded from: classes3.dex */
-    public static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$airbnb$lottie$network$FileExtension;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$airbnb$lottie$network$FileExtension;
 
         static {
             int[] iArr = new int[FileExtension.values().length];
@@ -76,56 +72,95 @@ public class NetworkFetcher {
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x004c, code lost:
-        if (r2 != null) goto L13;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private LottieResult<LottieComposition> fetchFromNetwork(Context context, String str, String str2) {
-        LottieResult<LottieComposition> lottieResult;
-        Logger.debug("Fetching " + str);
-        LottieFetchResult lottieFetchResult = null;
-        try {
-            try {
-                LottieFetchResult fetchSync = this.fetcher.fetchSync(str);
-                if (fetchSync.isSuccessful()) {
-                    lottieResult = fromInputStream(context, str, fetchSync.bodyByteStream(), fetchSync.contentType(), str2);
-                    Logger.debug("Completed fetch from network. Success: " + (lottieResult.getValue() != null));
-                } else {
-                    lottieResult = new LottieResult<>(new IllegalArgumentException(fetchSync.error()));
-                    if (fetchSync == null) {
-                        return lottieResult;
-                    }
-                }
-                try {
-                    fetchSync.close();
-                    return lottieResult;
-                } catch (IOException e) {
-                    Logger.warning("LottieFetchResult close failed ", e);
-                    return lottieResult;
-                }
-            } catch (Exception e2) {
-                LottieResult<LottieComposition> lottieResult2 = new LottieResult<>(e2);
-                if (0 != 0) {
-                    try {
-                        lottieFetchResult.close();
-                    } catch (IOException e3) {
-                        Logger.warning("LottieFetchResult close failed ", e3);
-                    }
-                }
-                return lottieResult2;
-            }
-        } catch (Throwable th) {
-            if (0 != 0) {
-                try {
-                    lottieFetchResult.close();
-                } catch (IOException e4) {
-                    Logger.warning("LottieFetchResult close failed ", e4);
-                }
-            }
-            throw th;
-        }
+    private com.airbnb.lottie.LottieResult<com.airbnb.lottie.LottieComposition> fetchFromNetwork(android.content.Context r11, java.lang.String r12, java.lang.String r13) {
+        /*
+            r10 = this;
+            java.lang.String r1 = "LottieFetchResult close failed "
+            java.lang.String r0 = "Completed fetch from network. Success: "
+            java.lang.StringBuilder r2 = new java.lang.StringBuilder
+            java.lang.String r3 = "Fetching "
+            r2.<init>(r3)
+            java.lang.StringBuilder r2 = r2.append(r12)
+            java.lang.String r2 = r2.toString()
+            com.airbnb.lottie.utils.Logger.debug(r2)
+            r2 = 0
+            com.airbnb.lottie.network.LottieNetworkFetcher r3 = r10.fetcher     // Catch: java.lang.Throwable -> L6a java.lang.Exception -> L6d
+            com.airbnb.lottie.network.LottieFetchResult r2 = r3.fetchSync(r12)     // Catch: java.lang.Throwable -> L6a java.lang.Exception -> L6d
+            boolean r3 = r2.isSuccessful()     // Catch: java.lang.Throwable -> L6a java.lang.Exception -> L6d
+            if (r3 == 0) goto L58
+            java.io.InputStream r7 = r2.bodyByteStream()     // Catch: java.lang.Throwable -> L6a java.lang.Exception -> L6d
+            java.lang.String r8 = r2.contentType()     // Catch: java.lang.Throwable -> L6a java.lang.Exception -> L6d
+            r4 = r10
+            r5 = r11
+            r6 = r12
+            r9 = r13
+            com.airbnb.lottie.LottieResult r10 = r4.fromInputStream(r5, r6, r7, r8, r9)     // Catch: java.lang.Throwable -> L6a java.lang.Exception -> L6d
+            java.lang.StringBuilder r11 = new java.lang.StringBuilder     // Catch: java.lang.Throwable -> L6a java.lang.Exception -> L6d
+            r11.<init>(r0)     // Catch: java.lang.Throwable -> L6a java.lang.Exception -> L6d
+            java.lang.Object r12 = r10.getValue()     // Catch: java.lang.Throwable -> L6a java.lang.Exception -> L6d
+            if (r12 == 0) goto L40
+            r12 = 1
+            goto L41
+        L40:
+            r12 = 0
+        L41:
+            java.lang.StringBuilder r11 = r11.append(r12)     // Catch: java.lang.Throwable -> L6a java.lang.Exception -> L6d
+            java.lang.String r11 = r11.toString()     // Catch: java.lang.Throwable -> L6a java.lang.Exception -> L6d
+            com.airbnb.lottie.utils.Logger.debug(r11)     // Catch: java.lang.Throwable -> L6a java.lang.Exception -> L6d
+            if (r2 == 0) goto L57
+        L4e:
+            r2.close()     // Catch: java.io.IOException -> L52
+            return r10
+        L52:
+            r0 = move-exception
+            r11 = r0
+            com.airbnb.lottie.utils.Logger.warning(r1, r11)
+        L57:
+            return r10
+        L58:
+            com.airbnb.lottie.LottieResult r10 = new com.airbnb.lottie.LottieResult     // Catch: java.lang.Throwable -> L6a java.lang.Exception -> L6d
+            java.lang.IllegalArgumentException r11 = new java.lang.IllegalArgumentException     // Catch: java.lang.Throwable -> L6a java.lang.Exception -> L6d
+            java.lang.String r12 = r2.error()     // Catch: java.lang.Throwable -> L6a java.lang.Exception -> L6d
+            r11.<init>(r12)     // Catch: java.lang.Throwable -> L6a java.lang.Exception -> L6d
+            r10.<init>(r11)     // Catch: java.lang.Throwable -> L6a java.lang.Exception -> L6d
+            if (r2 == 0) goto L69
+            goto L4e
+        L69:
+            return r10
+        L6a:
+            r0 = move-exception
+            r10 = r0
+            goto L80
+        L6d:
+            r0 = move-exception
+            r10 = r0
+            com.airbnb.lottie.LottieResult r11 = new com.airbnb.lottie.LottieResult     // Catch: java.lang.Throwable -> L6a
+            r11.<init>(r10)     // Catch: java.lang.Throwable -> L6a
+            if (r2 == 0) goto L7f
+            r2.close()     // Catch: java.io.IOException -> L7a
+            goto L7f
+        L7a:
+            r0 = move-exception
+            r10 = r0
+            com.airbnb.lottie.utils.Logger.warning(r1, r10)
+        L7f:
+            return r11
+        L80:
+            if (r2 == 0) goto L8b
+            r2.close()     // Catch: java.io.IOException -> L86
+            goto L8b
+        L86:
+            r0 = move-exception
+            r11 = r0
+            com.airbnb.lottie.utils.Logger.warning(r1, r11)
+        L8b:
+            throw r10
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.airbnb.lottie.network.NetworkFetcher.fetchFromNetwork(android.content.Context, java.lang.String, java.lang.String):com.airbnb.lottie.LottieResult");
     }
 
     private LottieResult<LottieComposition> fromInputStream(Context context, String str, InputStream inputStream, String str2, String str3) throws IOException {

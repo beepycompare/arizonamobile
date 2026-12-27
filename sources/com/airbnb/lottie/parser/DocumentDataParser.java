@@ -5,7 +5,6 @@ import androidx.media3.exoplayer.upstream.CmcdData;
 import com.airbnb.lottie.model.DocumentData;
 import com.airbnb.lottie.parser.moshi.JsonReader;
 import java.io.IOException;
-/* loaded from: classes3.dex */
 public class DocumentDataParser implements ValueParser<DocumentData> {
     public static final DocumentDataParser INSTANCE = new DocumentDataParser();
     private static final JsonReader.Options NAMES = JsonReader.Options.of("t", "f", CmcdData.STREAMING_FORMAT_SS, "j", "tr", "lh", "ls", "fc", "sc", "sw", "of", "ps", "sz");
@@ -13,8 +12,7 @@ public class DocumentDataParser implements ValueParser<DocumentData> {
     private DocumentDataParser() {
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // com.airbnb.lottie.parser.ValueParser
+    @Override
     public DocumentData parse(JsonReader jsonReader, float f) throws IOException {
         DocumentData.Justification justification = DocumentData.Justification.CENTER;
         jsonReader.beginObject();

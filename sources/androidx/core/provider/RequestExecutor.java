@@ -14,18 +14,15 @@ import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
-/* loaded from: classes2.dex */
 class RequestExecutor {
     private RequestExecutor() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <T> void execute(Executor executor, Callable<T> callable, Consumer<T> consumer) {
+    static <T> void execute(Executor executor, Callable<T> callable, Consumer<T> consumer) {
         executor.execute(new ReplyRunnable(CalleeHandler.create(), callable, consumer));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <T> T submit(ExecutorService executorService, Callable<T> callable, int i) throws InterruptedException {
+    static <T> T submit(ExecutorService executorService, Callable<T> callable, int i) throws InterruptedException {
         try {
             return executorService.submit(callable).get(i, TimeUnit.MILLISECONDS);
         } catch (InterruptedException e) {
@@ -37,19 +34,16 @@ class RequestExecutor {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static ThreadPoolExecutor createDefaultExecutor(String str, int i, int i2) {
+    static ThreadPoolExecutor createDefaultExecutor(String str, int i, int i2) {
         ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(0, 1, i2, TimeUnit.MILLISECONDS, new LinkedBlockingDeque(), new DefaultThreadFactory(str, i));
         threadPoolExecutor.allowCoreThreadTimeOut(true);
         return threadPoolExecutor;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static Executor createHandlerExecutor(Handler handler) {
+    static Executor createHandlerExecutor(Handler handler) {
         return new HandlerExecutor(handler);
     }
 
-    /* loaded from: classes2.dex */
     private static class HandlerExecutor implements Executor {
         private final Handler mHandler;
 
@@ -57,7 +51,7 @@ class RequestExecutor {
             this.mHandler = (Handler) Preconditions.checkNotNull(handler);
         }
 
-        @Override // java.util.concurrent.Executor
+        @Override
         public void execute(Runnable runnable) {
             if (!this.mHandler.post((Runnable) Preconditions.checkNotNull(runnable))) {
                 throw new RejectedExecutionException(this.mHandler + " is shutting down");
@@ -65,7 +59,6 @@ class RequestExecutor {
         }
     }
 
-    /* loaded from: classes2.dex */
     private static class ReplyRunnable<T> implements Runnable {
         private Callable<T> mCallable;
         private Consumer<T> mConsumer;
@@ -77,7 +70,7 @@ class RequestExecutor {
             this.mHandler = handler;
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             final T t;
             try {
@@ -86,9 +79,8 @@ class RequestExecutor {
                 t = null;
             }
             final Consumer<T> consumer = this.mConsumer;
-            this.mHandler.post(new Runnable() { // from class: androidx.core.provider.RequestExecutor.ReplyRunnable.1
-                /* JADX WARN: Multi-variable type inference failed */
-                @Override // java.lang.Runnable
+            this.mHandler.post(new Runnable() {
+                @Override
                 public void run() {
                     consumer.accept(t);
                 }
@@ -96,7 +88,6 @@ class RequestExecutor {
         }
     }
 
-    /* loaded from: classes2.dex */
     private static class DefaultThreadFactory implements ThreadFactory {
         private int mPriority;
         private String mThreadName;
@@ -106,12 +97,11 @@ class RequestExecutor {
             this.mPriority = i;
         }
 
-        @Override // java.util.concurrent.ThreadFactory
+        @Override
         public Thread newThread(Runnable runnable) {
             return new ProcessPriorityThread(runnable, this.mThreadName, this.mPriority);
         }
 
-        /* loaded from: classes2.dex */
         private static class ProcessPriorityThread extends Thread {
             private final int mPriority;
 
@@ -120,7 +110,7 @@ class RequestExecutor {
                 this.mPriority = i;
             }
 
-            @Override // java.lang.Thread, java.lang.Runnable
+            @Override
             public void run() {
                 Process.setThreadPriority(this.mPriority);
                 super.run();

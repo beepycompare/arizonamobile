@@ -1,32 +1,22 @@
 package io.appmetrica.analytics.idsync.impl;
 
 import io.appmetrica.analytics.coreapi.internal.data.ProtobufConverter;
-import io.appmetrica.analytics.idsync.internal.model.NetworkType;
-import io.appmetrica.analytics.idsync.internal.model.Preconditions;
 import io.appmetrica.analytics.idsync.internal.model.RequestConfig;
 import java.nio.charset.Charset;
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import kotlin.Pair;
-import kotlin.TuplesKt;
-import kotlin.collections.ArraysKt;
 import kotlin.collections.CollectionsKt;
-import kotlin.collections.MapsKt;
-import kotlin.ranges.RangesKt;
 import kotlin.text.Charsets;
-/* loaded from: classes5.dex */
 public final class C implements ProtobufConverter {
-    @Override // io.appmetrica.analytics.coreapi.internal.data.Converter
-    /* renamed from: a */
+    @Override
     public final k fromModel(RequestConfig requestConfig) {
         k kVar = new k();
         String type = requestConfig.getType();
         Charset charset = Charsets.UTF_8;
-        kVar.f433a = type.getBytes(charset);
+        kVar.f432a = type.getBytes(charset);
         j jVar = new j();
-        jVar.f432a = B.f419a[requestConfig.getPreconditions().getNetworkType().ordinal()] != 1 ? 0 : 1;
+        jVar.f431a = B.f418a[requestConfig.getPreconditions().getNetworkType().ordinal()] != 1 ? 0 : 1;
         kVar.b = jVar;
         kVar.c = requestConfig.getUrl().getBytes(charset);
         Map<String, List<String>> headers = requestConfig.getHeaders();
@@ -34,7 +24,7 @@ public final class C implements ProtobufConverter {
         for (Map.Entry<String, List<String>> entry : headers.entrySet()) {
             List<String> value = entry.getValue();
             i iVar = new i();
-            iVar.f431a = entry.getKey().getBytes(Charsets.UTF_8);
+            iVar.f430a = entry.getKey().getBytes(Charsets.UTF_8);
             int size = value.size();
             byte[][] bArr = new byte[size];
             for (int i = 0; i < size; i++) {
@@ -56,50 +46,98 @@ public final class C implements ProtobufConverter {
         return kVar;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:8:0x001b, code lost:
-        if (r4 == null) goto L22;
-     */
-    @Override // io.appmetrica.analytics.coreapi.internal.data.Converter
-    /* renamed from: a */
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final RequestConfig toModel(k kVar) {
-        NetworkType networkType;
-        byte[] bArr = kVar.f433a;
-        Charset charset = Charsets.UTF_8;
-        String str = new String(bArr, charset);
-        j jVar = kVar.b;
-        if (jVar != null) {
-            if (jVar.f432a == 1) {
-                networkType = NetworkType.CELL;
-            } else {
-                networkType = NetworkType.ANY;
-            }
-        }
-        networkType = NetworkType.ANY;
-        Preconditions preconditions = new Preconditions(networkType);
-        String str2 = new String(kVar.c, charset);
-        i[] iVarArr = kVar.d;
-        LinkedHashMap linkedHashMap = new LinkedHashMap(RangesKt.coerceAtLeast(MapsKt.mapCapacity(iVarArr.length), 16));
-        for (i iVar : iVarArr) {
-            String str3 = new String(iVar.f431a, Charsets.UTF_8);
-            byte[][] bArr2 = iVar.b;
-            ArrayList arrayList = new ArrayList(bArr2.length);
-            for (byte[] bArr3 : bArr2) {
-                arrayList.add(new String(bArr3, Charsets.UTF_8));
-            }
-            Pair pair = TuplesKt.to(str3, arrayList);
-            linkedHashMap.put(pair.getFirst(), pair.getSecond());
-        }
-        long j = kVar.e;
-        long j2 = kVar.f;
-        List<Integer> list = ArraysKt.toList(kVar.g);
-        boolean z = kVar.h;
-        String str4 = kVar.i;
-        if (str4.length() <= 0) {
-            str4 = null;
-        }
-        return new RequestConfig(str, str2, preconditions, linkedHashMap, j, j2, list, z, str4);
+    public final io.appmetrica.analytics.idsync.internal.model.RequestConfig toModel(io.appmetrica.analytics.idsync.impl.k r17) {
+        /*
+            r16 = this;
+            r0 = r17
+            java.lang.String r1 = new java.lang.String
+            byte[] r2 = r0.f432a
+            java.nio.charset.Charset r3 = kotlin.text.Charsets.UTF_8
+            r1.<init>(r2, r3)
+            io.appmetrica.analytics.idsync.internal.model.Preconditions r2 = new io.appmetrica.analytics.idsync.internal.model.Preconditions
+            io.appmetrica.analytics.idsync.impl.j r4 = r0.b
+            if (r4 == 0) goto L1d
+            int r4 = r4.f431a
+            r5 = 1
+            if (r4 != r5) goto L19
+            io.appmetrica.analytics.idsync.internal.model.NetworkType r4 = io.appmetrica.analytics.idsync.internal.model.NetworkType.CELL
+            goto L1b
+        L19:
+            io.appmetrica.analytics.idsync.internal.model.NetworkType r4 = io.appmetrica.analytics.idsync.internal.model.NetworkType.ANY
+        L1b:
+            if (r4 != 0) goto L1f
+        L1d:
+            io.appmetrica.analytics.idsync.internal.model.NetworkType r4 = io.appmetrica.analytics.idsync.internal.model.NetworkType.ANY
+        L1f:
+            r2.<init>(r4)
+            r4 = r2
+            java.lang.String r2 = new java.lang.String
+            byte[] r5 = r0.c
+            r2.<init>(r5, r3)
+            io.appmetrica.analytics.idsync.impl.i[] r3 = r0.d
+            int r5 = r3.length
+            int r5 = kotlin.collections.MapsKt.mapCapacity(r5)
+            r6 = 16
+            int r5 = kotlin.ranges.RangesKt.coerceAtLeast(r5, r6)
+            r6 = r4
+            java.util.LinkedHashMap r4 = new java.util.LinkedHashMap
+            r4.<init>(r5)
+            int r5 = r3.length
+            r8 = 0
+        L3f:
+            if (r8 >= r5) goto L79
+            r9 = r3[r8]
+            java.lang.String r10 = new java.lang.String
+            byte[] r11 = r9.f430a
+            java.nio.charset.Charset r12 = kotlin.text.Charsets.UTF_8
+            r10.<init>(r11, r12)
+            byte[][] r9 = r9.b
+            java.util.ArrayList r11 = new java.util.ArrayList
+            int r12 = r9.length
+            r11.<init>(r12)
+            int r12 = r9.length
+            r13 = 0
+        L56:
+            if (r13 >= r12) goto L67
+            r14 = r9[r13]
+            java.lang.String r15 = new java.lang.String
+            java.nio.charset.Charset r7 = kotlin.text.Charsets.UTF_8
+            r15.<init>(r14, r7)
+            r11.add(r15)
+            int r13 = r13 + 1
+            goto L56
+        L67:
+            kotlin.Pair r7 = kotlin.TuplesKt.to(r10, r11)
+            java.lang.Object r9 = r7.getFirst()
+            java.lang.Object r7 = r7.getSecond()
+            r4.put(r9, r7)
+            int r8 = r8 + 1
+            goto L3f
+        L79:
+            long r7 = r0.e
+            r3 = r6
+            r5 = r7
+            long r7 = r0.f
+            int[] r9 = r0.g
+            java.util.List r9 = kotlin.collections.ArraysKt.toList(r9)
+            boolean r10 = r0.h
+            java.lang.String r0 = r0.i
+            int r11 = r0.length()
+            if (r11 <= 0) goto L90
+            goto L91
+        L90:
+            r0 = 0
+        L91:
+            r11 = r0
+            io.appmetrica.analytics.idsync.internal.model.RequestConfig r0 = new io.appmetrica.analytics.idsync.internal.model.RequestConfig
+            r0.<init>(r1, r2, r3, r4, r5, r7, r9, r10, r11)
+            return r0
+        */
+        throw new UnsupportedOperationException("Method not decompiled: io.appmetrica.analytics.idsync.impl.C.toModel(io.appmetrica.analytics.idsync.impl.k):io.appmetrica.analytics.idsync.internal.model.RequestConfig");
     }
 }

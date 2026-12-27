@@ -11,7 +11,6 @@ import io.reactivex.internal.fuseable.QueueDisposable;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.Callable;
 import java.util.concurrent.atomic.AtomicInteger;
-/* loaded from: classes5.dex */
 public final class ObservableScalarXMap {
     private ObservableScalarXMap() {
         throw new IllegalStateException("No instances!");
@@ -64,9 +63,7 @@ public final class ObservableScalarXMap {
         return RxJavaPlugins.onAssembly(new ScalarXMapObservable(t, function));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class ScalarXMapObservable<T, R> extends Observable<R> {
+    static final class ScalarXMapObservable<T, R> extends Observable<R> {
         final Function<? super T, ? extends ObservableSource<? extends R>> mapper;
         final T value;
 
@@ -75,7 +72,7 @@ public final class ObservableScalarXMap {
             this.mapper = function;
         }
 
-        @Override // io.reactivex.Observable
+        @Override
         public void subscribeActual(Observer<? super R> observer) {
             try {
                 ObservableSource observableSource = (ObservableSource) ObjectHelper.requireNonNull(this.mapper.apply((T) this.value), "The mapper returned a null ObservableSource");
@@ -103,7 +100,6 @@ public final class ObservableScalarXMap {
         }
     }
 
-    /* loaded from: classes5.dex */
     public static final class ScalarDisposable<T> extends AtomicInteger implements QueueDisposable<T>, Runnable {
         static final int FUSED = 1;
         static final int ON_COMPLETE = 3;
@@ -118,17 +114,17 @@ public final class ObservableScalarXMap {
             this.value = t;
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public boolean offer(T t) {
             throw new UnsupportedOperationException("Should not be called!");
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public boolean offer(T t, T t2) {
             throw new UnsupportedOperationException("Should not be called!");
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public T poll() throws Exception {
             if (get() == 1) {
                 lazySet(3);
@@ -137,27 +133,27 @@ public final class ObservableScalarXMap {
             return null;
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public boolean isEmpty() {
             return get() != 1;
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public void clear() {
             lazySet(3);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             set(3);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return get() == 3;
         }
 
-        @Override // io.reactivex.internal.fuseable.QueueFuseable
+        @Override
         public int requestFusion(int i) {
             if ((i & 1) != 0) {
                 lazySet(1);
@@ -166,7 +162,7 @@ public final class ObservableScalarXMap {
             return 0;
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             if (get() == 0 && compareAndSet(0, 2)) {
                 this.observer.onNext((T) this.value);

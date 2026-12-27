@@ -3,7 +3,6 @@ package com.miami.game.core.foreground.service;
 import com.miami.game.core.files.updater.domain.FilesUpdaterInteractor;
 import dagger.MembersInjector;
 import dagger.internal.Provider;
-/* loaded from: classes3.dex */
 public final class DownloadService_MembersInjector implements MembersInjector<DownloadService> {
     private final Provider<FilesUpdaterInteractor> filesUpdaterInteractorProvider;
 
@@ -11,7 +10,7 @@ public final class DownloadService_MembersInjector implements MembersInjector<Do
         this.filesUpdaterInteractorProvider = provider;
     }
 
-    @Override // dagger.MembersInjector
+    @Override
     public void injectMembers(DownloadService downloadService) {
         injectFilesUpdaterInteractor(downloadService, this.filesUpdaterInteractorProvider.get());
     }

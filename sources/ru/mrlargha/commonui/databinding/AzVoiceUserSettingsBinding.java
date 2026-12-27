@@ -11,7 +11,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class AzVoiceUserSettingsBinding implements ViewBinding {
     public final AppCompatImageView appCompatImageView2;
     public final ConstraintLayout azUserVoiceSettingsLayout;
@@ -35,7 +34,7 @@ public final class AzVoiceUserSettingsBinding implements ViewBinding {
         this.verticalGuide = verticalGuide;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

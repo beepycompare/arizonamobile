@@ -14,19 +14,16 @@ import dagger.hilt.android.internal.builders.ViewComponentBuilder;
 import dagger.hilt.android.internal.builders.ViewWithFragmentComponentBuilder;
 import dagger.hilt.internal.GeneratedComponentManager;
 import dagger.hilt.internal.Preconditions;
-/* loaded from: classes5.dex */
 public final class ViewComponentManager implements GeneratedComponentManager<Object> {
     private volatile Object component;
     private final Object componentLock = new Object();
     private final boolean hasFragmentBindings;
     private final View view;
 
-    /* loaded from: classes5.dex */
     public interface ViewComponentBuilderEntryPoint {
         ViewComponentBuilder viewComponentBuilder();
     }
 
-    /* loaded from: classes5.dex */
     public interface ViewWithFragmentComponentBuilderEntryPoint {
         ViewWithFragmentComponentBuilder viewWithFragmentComponentBuilder();
     }
@@ -36,7 +33,7 @@ public final class ViewComponentManager implements GeneratedComponentManager<Obj
         this.hasFragmentBindings = hasFragmentBindings;
     }
 
-    @Override // dagger.hilt.internal.GeneratedComponentManager
+    @Override
     public Object generatedComponent() {
         if (this.component == null) {
             synchronized (this.componentLock) {
@@ -99,18 +96,16 @@ public final class ViewComponentManager implements GeneratedComponentManager<Obj
         return context;
     }
 
-    /* loaded from: classes5.dex */
     public static final class FragmentContextWrapper extends ContextWrapper {
         private LayoutInflater baseInflater;
         private Fragment fragment;
         private final LifecycleEventObserver fragmentLifecycleObserver;
         private LayoutInflater inflater;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public FragmentContextWrapper(Context base, Fragment fragment) {
+        FragmentContextWrapper(Context base, Fragment fragment) {
             super((Context) Preconditions.checkNotNull(base));
-            LifecycleEventObserver lifecycleEventObserver = new LifecycleEventObserver() { // from class: dagger.hilt.android.internal.managers.ViewComponentManager.FragmentContextWrapper.1
-                @Override // androidx.lifecycle.LifecycleEventObserver
+            LifecycleEventObserver lifecycleEventObserver = new LifecycleEventObserver() {
+                @Override
                 public void onStateChanged(LifecycleOwner source, Lifecycle.Event event) {
                     if (event == Lifecycle.Event.ON_DESTROY) {
                         FragmentContextWrapper.this.fragment = null;
@@ -126,11 +121,10 @@ public final class ViewComponentManager implements GeneratedComponentManager<Obj
             fragment2.getLifecycle().addObserver(lifecycleEventObserver);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public FragmentContextWrapper(LayoutInflater baseInflater, Fragment fragment) {
+        FragmentContextWrapper(LayoutInflater baseInflater, Fragment fragment) {
             super((Context) Preconditions.checkNotNull(((LayoutInflater) Preconditions.checkNotNull(baseInflater)).getContext()));
-            LifecycleEventObserver lifecycleEventObserver = new LifecycleEventObserver() { // from class: dagger.hilt.android.internal.managers.ViewComponentManager.FragmentContextWrapper.1
-                @Override // androidx.lifecycle.LifecycleEventObserver
+            LifecycleEventObserver lifecycleEventObserver = new LifecycleEventObserver() {
+                @Override
                 public void onStateChanged(LifecycleOwner source, Lifecycle.Event event) {
                     if (event == Lifecycle.Event.ON_DESTROY) {
                         FragmentContextWrapper.this.fragment = null;
@@ -151,7 +145,7 @@ public final class ViewComponentManager implements GeneratedComponentManager<Obj
             return this.fragment;
         }
 
-        @Override // android.content.ContextWrapper, android.content.Context
+        @Override
         public Object getSystemService(String name) {
             if (!"layout_inflater".equals(name)) {
                 return getBaseContext().getSystemService(name);

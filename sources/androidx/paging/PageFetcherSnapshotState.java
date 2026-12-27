@@ -13,11 +13,9 @@ import java.util.List;
 import java.util.Map;
 import kotlin.Metadata;
 import kotlin.NoWhenBranchMatchedException;
-import kotlin.ResultKt;
 import kotlin.Unit;
 import kotlin.collections.CollectionsKt;
 import kotlin.coroutines.Continuation;
-import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
@@ -28,9 +26,7 @@ import kotlinx.coroutines.flow.Flow;
 import kotlinx.coroutines.flow.FlowKt;
 import kotlinx.coroutines.sync.Mutex;
 import kotlinx.coroutines.sync.MutexKt;
-/* compiled from: PageFetcherSnapshotState.kt */
 @Metadata(d1 = {"\u0000\u0088\u0001\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\b\u0003\n\u0002\u0010%\n\u0002\u0010\b\n\u0002\b\u0012\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0004\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0000\u0018\u0000*\b\b\u0000\u0010\u0001*\u00020\u0002*\b\b\u0001\u0010\u0003*\u00020\u00022\u00020\u0002:\u0001KB\u0011\b\u0002\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u0015\u0010&\u001a\u00020\u00112\u0006\u0010'\u001a\u00020(H\u0000¢\u0006\u0002\b)J\f\u00102\u001a\b\u0012\u0004\u0012\u00020\u001103J\f\u00104\u001a\b\u0012\u0004\u0012\u00020\u001103J!\u00105\u001a\u0004\u0018\u00018\u00002\u0012\u00106\u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\n¢\u0006\u0002\u00107J+\u00108\u001a\b\u0012\u0004\u0012\u00028\u000109*\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\n2\u0006\u0010'\u001a\u00020(H\u0000¢\u0006\u0002\b:J;\u0010;\u001a\u00020<2\u0006\u0010=\u001a\u00020\u00112\u0006\u0010'\u001a\u00020(2\u0012\u00106\u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\n2\b\u0010>\u001a\u0004\u0018\u00018\u0000H\u0007¢\u0006\u0002\u0010?J\u0014\u0010@\u001a\u00020A2\f\u0010B\u001a\b\u0012\u0004\u0012\u00028\u00010CJ\u001e\u0010D\u001a\n\u0012\u0004\u0012\u00028\u0001\u0018\u00010C2\u0006\u0010'\u001a\u00020(2\u0006\u0010E\u001a\u00020+J#\u0010F\u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010G2\b\u0010H\u001a\u0004\u0018\u00010IH\u0000¢\u0006\u0002\bJR\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R \u0010\b\u001a\u0014\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\n0\tX\u0082\u0004¢\u0006\u0002\n\u0000R&\u0010\u000b\u001a\u0014\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\n0\fX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u001c\u0010\u000f\u001a\u0010\u0012\u0004\u0012\u00020\u0011\u0012\u0006\u0012\u0004\u0018\u00018\u00000\u0010X\u0082\u0004¢\u0006\u0002\n\u0000R\u001e\u0010\u0013\u001a\u00020\u00112\u0006\u0010\u0012\u001a\u00020\u0011@BX\u0080\u000e¢\u0006\b\n\u0000\u001a\u0004\b\u0014\u0010\u0015R\u0014\u0010\u0016\u001a\u00020\u00118@X\u0080\u0004¢\u0006\u0006\u001a\u0004\b\u0017\u0010\u0015R\u000e\u0010\u0018\u001a\u00020\u0011X\u0082\u000e¢\u0006\u0002\n\u0000R$\u0010\u0019\u001a\u00020\u00112\u0006\u0010\u0012\u001a\u00020\u00118@@@X\u0080\u000e¢\u0006\f\u001a\u0004\b\u001a\u0010\u0015\"\u0004\b\u001b\u0010\u001cR\u000e\u0010\u001d\u001a\u00020\u0011X\u0082\u000e¢\u0006\u0002\n\u0000R$\u0010\u001e\u001a\u00020\u00112\u0006\u0010\u0012\u001a\u00020\u00118@@@X\u0080\u000e¢\u0006\f\u001a\u0004\b\u001f\u0010\u0015\"\u0004\b \u0010\u001cR\u000e\u0010!\u001a\u00020\u0011X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\"\u001a\u00020\u0011X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010#\u001a\b\u0012\u0004\u0012\u00020\u00110$X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010%\u001a\b\u0012\u0004\u0012\u00020\u00110$X\u0082\u0004¢\u0006\u0002\n\u0000R \u0010*\u001a\u000e\u0012\u0004\u0012\u00020(\u0012\u0004\u0012\u00020+0\u0010X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b,\u0010-R\u001e\u0010/\u001a\u00020.2\u0006\u0010\u0012\u001a\u00020.@BX\u0080\u000e¢\u0006\b\n\u0000\u001a\u0004\b0\u00101¨\u0006L"}, d2 = {"Landroidx/paging/PageFetcherSnapshotState;", "Key", "", "Value", "config", "Landroidx/paging/PagingConfig;", "<init>", "(Landroidx/paging/PagingConfig;)V", "_pages", "", "Landroidx/paging/PagingSource$LoadResult$Page;", "pages", "", "getPages$paging_common", "()Ljava/util/List;", "pageKeys", "", "", "value", "initialPageIndex", "getInitialPageIndex$paging_common", "()I", "storageCount", "getStorageCount$paging_common", "_placeholdersBefore", "placeholdersBefore", "getPlaceholdersBefore$paging_common", "setPlaceholdersBefore$paging_common", "(I)V", "_placeholdersAfter", "placeholdersAfter", "getPlaceholdersAfter$paging_common", "setPlaceholdersAfter$paging_common", "prependGenerationId", "appendGenerationId", "prependGenerationIdCh", "Lkotlinx/coroutines/channels/Channel;", "appendGenerationIdCh", "generationId", "loadType", "Landroidx/paging/LoadType;", "generationId$paging_common", "failedHintsByLoadType", "Landroidx/paging/ViewportHint;", "getFailedHintsByLoadType$paging_common", "()Ljava/util/Map;", "Landroidx/paging/MutableLoadStateCollection;", "sourceLoadStates", "getSourceLoadStates$paging_common", "()Landroidx/paging/MutableLoadStateCollection;", "consumePrependGenerationIdAsFlow", "Lkotlinx/coroutines/flow/Flow;", "consumeAppendGenerationIdAsFlow", "getLoadKey", "page", "(Landroidx/paging/PagingSource$LoadResult$Page;)Ljava/lang/Object;", "toPageEvent", "Landroidx/paging/PageEvent;", "toPageEvent$paging_common", "insert", "", "loadId", "loadKey", "(ILandroidx/paging/LoadType;Landroidx/paging/PagingSource$LoadResult$Page;Ljava/lang/Object;)Z", "drop", "", "event", "Landroidx/paging/PageEvent$Drop;", "dropEventOrNull", "hint", "currentPagingState", "Landroidx/paging/PagingState;", "viewportHint", "Landroidx/paging/ViewportHint$Access;", "currentPagingState$paging_common", "Holder", "paging-common"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class PageFetcherSnapshotState<Key, Value> {
     private final List<PagingSource.LoadResult.Page<Key, Value>> _pages;
     private int _placeholdersAfter;
@@ -46,11 +42,9 @@ public final class PageFetcherSnapshotState<Key, Value> {
     private final Channel<Integer> prependGenerationIdCh;
     private MutableLoadStateCollection sourceLoadStates;
 
-    /* compiled from: PageFetcherSnapshotState.kt */
     @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
 
         static {
             int[] iArr = new int[LoadType.values().length];
@@ -70,7 +64,7 @@ public final class PageFetcherSnapshotState<Key, Value> {
         }
     }
 
-    public /* synthetic */ PageFetcherSnapshotState(PagingConfig pagingConfig, DefaultConstructorMarker defaultConstructorMarker) {
+    public PageFetcherSnapshotState(PagingConfig pagingConfig, DefaultConstructorMarker defaultConstructorMarker) {
         this(pagingConfig);
     }
 
@@ -375,9 +369,7 @@ public final class PageFetcherSnapshotState<Key, Value> {
         return new PagingState<>(list, num, this.config, getPlaceholdersBefore$paging_common());
     }
 
-    /* compiled from: PageFetcherSnapshotState.kt */
     @Metadata(d1 = {"\u00000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0000\u0018\u0000*\b\b\u0002\u0010\u0001*\u00020\u0002*\b\b\u0003\u0010\u0003*\u00020\u00022\u00020\u0002B\u000f\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007JC\u0010\f\u001a\u0002H\r\"\u0004\b\u0004\u0010\r2-\u0010\u000e\u001a)\u0012\u001f\u0012\u001d\u0012\u0004\u0012\u00028\u0002\u0012\u0004\u0012\u00028\u00030\u000b¢\u0006\f\b\u0010\u0012\b\b\u0011\u0012\u0004\b\b(\n\u0012\u0004\u0012\u0002H\r0\u000fH\u0086H¢\u0006\u0002\u0010\u0012R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\n\u001a\u000e\u0012\u0004\u0012\u00028\u0002\u0012\u0004\u0012\u00028\u00030\u000bX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0013"}, d2 = {"Landroidx/paging/PageFetcherSnapshotState$Holder;", "Key", "", "Value", "config", "Landroidx/paging/PagingConfig;", "<init>", "(Landroidx/paging/PagingConfig;)V", "lock", "Lkotlinx/coroutines/sync/Mutex;", RemoteConfigConstants.ResponseFieldKey.STATE, "Landroidx/paging/PageFetcherSnapshotState;", "withLock", ExifInterface.GPS_DIRECTION_TRUE, "block", "Lkotlin/Function1;", "Lkotlin/ParameterName;", "name", "(Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "paging-common"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class Holder<Key, Value> {
         private final PagingConfig config;
         private final Mutex lock;
@@ -390,52 +382,69 @@ public final class PageFetcherSnapshotState<Key, Value> {
             this.state = new PageFetcherSnapshotState<>(config, null);
         }
 
-        /* JADX WARN: Removed duplicated region for block: B:10:0x0025  */
-        /* JADX WARN: Removed duplicated region for block: B:14:0x003d  */
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        public final <T> Object withLock(Function1<? super PageFetcherSnapshotState<Key, Value>, ? extends T> function1, Continuation<? super T> continuation) {
-            PageFetcherSnapshotState$Holder$withLock$1 pageFetcherSnapshotState$Holder$withLock$1;
-            int i;
-            Mutex mutex;
-            try {
-                if (continuation instanceof PageFetcherSnapshotState$Holder$withLock$1) {
-                    pageFetcherSnapshotState$Holder$withLock$1 = (PageFetcherSnapshotState$Holder$withLock$1) continuation;
-                    if ((pageFetcherSnapshotState$Holder$withLock$1.label & Integer.MIN_VALUE) != 0) {
-                        pageFetcherSnapshotState$Holder$withLock$1.label -= Integer.MIN_VALUE;
-                        Object obj = pageFetcherSnapshotState$Holder$withLock$1.result;
-                        Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                        i = pageFetcherSnapshotState$Holder$withLock$1.label;
-                        if (i != 0) {
-                            ResultKt.throwOnFailure(obj);
-                            mutex = this.lock;
-                            pageFetcherSnapshotState$Holder$withLock$1.L$0 = function1;
-                            pageFetcherSnapshotState$Holder$withLock$1.L$1 = mutex;
-                            pageFetcherSnapshotState$Holder$withLock$1.label = 1;
-                            if (mutex.lock(null, pageFetcherSnapshotState$Holder$withLock$1) == coroutine_suspended) {
-                                return coroutine_suspended;
-                            }
-                        } else if (i != 1) {
-                            throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                        } else {
-                            ResultKt.throwOnFailure(obj);
-                            mutex = (Mutex) pageFetcherSnapshotState$Holder$withLock$1.L$1;
-                            function1 = (Function1) pageFetcherSnapshotState$Holder$withLock$1.L$0;
-                        }
-                        return function1.invoke(this.state);
-                    }
-                }
-                return function1.invoke(this.state);
-            } finally {
-                mutex.unlock(null);
-            }
-            pageFetcherSnapshotState$Holder$withLock$1 = new PageFetcherSnapshotState$Holder$withLock$1(this, continuation);
-            Object obj2 = pageFetcherSnapshotState$Holder$withLock$1.result;
-            Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-            i = pageFetcherSnapshotState$Holder$withLock$1.label;
-            if (i != 0) {
-            }
+        public final <T> java.lang.Object withLock(kotlin.jvm.functions.Function1<? super androidx.paging.PageFetcherSnapshotState<Key, Value>, ? extends T> r6, kotlin.coroutines.Continuation<? super T> r7) {
+            /*
+                r5 = this;
+                boolean r0 = r7 instanceof androidx.paging.PageFetcherSnapshotState$Holder$withLock$1
+                if (r0 == 0) goto L14
+                r0 = r7
+                androidx.paging.PageFetcherSnapshotState$Holder$withLock$1 r0 = (androidx.paging.PageFetcherSnapshotState$Holder$withLock$1) r0
+                int r1 = r0.label
+                r2 = -2147483648(0xffffffff80000000, float:-0.0)
+                r1 = r1 & r2
+                if (r1 == 0) goto L14
+                int r7 = r0.label
+                int r7 = r7 - r2
+                r0.label = r7
+                goto L19
+            L14:
+                androidx.paging.PageFetcherSnapshotState$Holder$withLock$1 r0 = new androidx.paging.PageFetcherSnapshotState$Holder$withLock$1
+                r0.<init>(r5, r7)
+            L19:
+                java.lang.Object r7 = r0.result
+                java.lang.Object r1 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+                int r2 = r0.label
+                r3 = 0
+                r4 = 1
+                if (r2 == 0) goto L3d
+                if (r2 != r4) goto L35
+                java.lang.Object r6 = r0.L$1
+                kotlinx.coroutines.sync.Mutex r6 = (kotlinx.coroutines.sync.Mutex) r6
+                java.lang.Object r0 = r0.L$0
+                kotlin.jvm.functions.Function1 r0 = (kotlin.jvm.functions.Function1) r0
+                kotlin.ResultKt.throwOnFailure(r7)
+                r7 = r6
+                r6 = r0
+                goto L51
+            L35:
+                java.lang.IllegalStateException r5 = new java.lang.IllegalStateException
+                java.lang.String r6 = "call to 'resume' before 'invoke' with coroutine"
+                r5.<init>(r6)
+                throw r5
+            L3d:
+                kotlin.ResultKt.throwOnFailure(r7)
+                kotlinx.coroutines.sync.Mutex r7 = access$getLock$p(r5)
+                r0.L$0 = r6
+                r0.L$1 = r7
+                r0.label = r4
+                java.lang.Object r0 = r7.lock(r3, r0)
+                if (r0 != r1) goto L51
+                return r1
+            L51:
+                androidx.paging.PageFetcherSnapshotState r5 = access$getState$p(r5)     // Catch: java.lang.Throwable -> L5d
+                java.lang.Object r5 = r6.invoke(r5)     // Catch: java.lang.Throwable -> L5d
+                r7.unlock(r3)
+                return r5
+            L5d:
+                r5 = move-exception
+                r7.unlock(r3)
+                throw r5
+            */
+            throw new UnsupportedOperationException("Method not decompiled: androidx.paging.PageFetcherSnapshotState.Holder.withLock(kotlin.jvm.functions.Function1, kotlin.coroutines.Continuation):java.lang.Object");
         }
 
         private final <T> Object withLock$$forInline(Function1<? super PageFetcherSnapshotState<Key, Value>, ? extends T> function1, Continuation<? super T> continuation) {

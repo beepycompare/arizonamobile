@@ -11,7 +11,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.arizonagames.feature.minigames.atm.R;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-/* loaded from: classes.dex */
 public final class AtmScreenBinding implements ViewBinding {
     public final ImageView atmImage;
     public final ImageView backgroundImage;
@@ -77,7 +76,7 @@ public final class AtmScreenBinding implements ViewBinding {
         this.topRow = linearLayout6;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

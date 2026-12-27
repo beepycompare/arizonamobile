@@ -14,9 +14,7 @@ import java.util.Set;
 import kotlin.Metadata;
 import kotlin.collections.AbstractMutableMap;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: PersistentOrderedMapBuilder.kt */
 @Metadata(d1 = {"\u0000^\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0000\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010#\n\u0002\u0010'\n\u0002\b\u0005\n\u0002\u0010\u001f\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\t\n\u0002\u0010\u0002\n\u0000\b\u0001\u0018\u0000*\u0004\b\u0000\u0010\u0001*\u0004\b\u0001\u0010\u00022\u000e\u0012\u0004\u0012\u0002H\u0001\u0012\u0004\u0012\u0002H\u00020\u00032\u000e\u0012\u0004\u0012\u0002H\u0001\u0012\u0004\u0012\u0002H\u00020\u0004B\u001b\u0012\u0012\u0010\u0005\u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\u0006¢\u0006\u0004\b\u0007\u0010\bJ\u0014\u0010\u0018\u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\u0019H\u0016J\u0015\u0010%\u001a\u00020&2\u0006\u0010'\u001a\u00028\u0000H\u0016¢\u0006\u0002\u0010(J\u0018\u0010)\u001a\u0004\u0018\u00018\u00012\u0006\u0010'\u001a\u00028\u0000H\u0096\u0002¢\u0006\u0002\u0010*J\u001f\u0010+\u001a\u0004\u0018\u00018\u00012\u0006\u0010'\u001a\u00028\u00002\u0006\u0010\t\u001a\u00028\u0001H\u0016¢\u0006\u0002\u0010,J\u0017\u0010-\u001a\u0004\u0018\u00018\u00012\u0006\u0010'\u001a\u00028\u0000H\u0016¢\u0006\u0002\u0010*J\u001b\u0010-\u001a\u00020&2\u0006\u0010'\u001a\u00028\u00002\u0006\u0010\t\u001a\u00028\u0001¢\u0006\u0002\u0010.J\b\u0010/\u001a\u000200H\u0016R\u001a\u0010\u0005\u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\u0006X\u0082\u000e¢\u0006\u0002\n\u0000R\"\u0010\u000b\u001a\u0004\u0018\u00010\n2\b\u0010\t\u001a\u0004\u0018\u00010\n@BX\u0080\u000e¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u0010\u0010\u000e\u001a\u0004\u0018\u00010\nX\u0082\u000e¢\u0006\u0002\n\u0000R&\u0010\u000f\u001a\u0014\u0012\u0004\u0012\u00028\u0000\u0012\n\u0012\b\u0012\u0004\u0012\u00028\u00010\u00110\u0010X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0012\u0010\u0013R\u0014\u0010\u0014\u001a\u00020\u00158VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u0016\u0010\u0017R&\u0010\u001a\u001a\u0014\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\u001c0\u001b8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u001d\u0010\u001eR\u001a\u0010\u001f\u001a\b\u0012\u0004\u0012\u00028\u00000\u001b8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b \u0010\u001eR\u001a\u0010!\u001a\b\u0012\u0004\u0012\u00028\u00010\"8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b#\u0010$¨\u00061"}, d2 = {"Landroidx/compose/runtime/external/kotlinx/collections/immutable/implementations/persistentOrderedMap/PersistentOrderedMapBuilder;", "K", ExifInterface.GPS_MEASUREMENT_INTERRUPTED, "Lkotlin/collections/AbstractMutableMap;", "Landroidx/compose/runtime/external/kotlinx/collections/immutable/PersistentMap$Builder;", "map", "Landroidx/compose/runtime/external/kotlinx/collections/immutable/implementations/persistentOrderedMap/PersistentOrderedMap;", "<init>", "(Landroidx/compose/runtime/external/kotlinx/collections/immutable/implementations/persistentOrderedMap/PersistentOrderedMap;)V", "value", "", "firstKey", "getFirstKey$runtime", "()Ljava/lang/Object;", "lastKey", "hashMapBuilder", "Landroidx/compose/runtime/external/kotlinx/collections/immutable/implementations/immutableMap/PersistentHashMapBuilder;", "Landroidx/compose/runtime/external/kotlinx/collections/immutable/implementations/persistentOrderedMap/LinkedValue;", "getHashMapBuilder$runtime", "()Landroidx/compose/runtime/external/kotlinx/collections/immutable/implementations/immutableMap/PersistentHashMapBuilder;", "size", "", "getSize", "()I", "build", "Landroidx/compose/runtime/external/kotlinx/collections/immutable/PersistentMap;", RemoteConfigConstants.ResponseFieldKey.ENTRIES, "", "", "getEntries", "()Ljava/util/Set;", UserMetadata.KEYDATA_FILENAME, "getKeys", "values", "", "getValues", "()Ljava/util/Collection;", "containsKey", "", "key", "(Ljava/lang/Object;)Z", "get", "(Ljava/lang/Object;)Ljava/lang/Object;", "put", "(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;", "remove", "(Ljava/lang/Object;Ljava/lang/Object;)Z", "clear", "", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class PersistentOrderedMapBuilder<K, V> extends AbstractMutableMap<K, V> implements PersistentMap.Builder<K, V> {
     public static final int $stable = 8;
     private Object firstKey;
@@ -39,12 +37,12 @@ public final class PersistentOrderedMapBuilder<K, V> extends AbstractMutableMap<
         return this.hashMapBuilder;
     }
 
-    @Override // kotlin.collections.AbstractMutableMap
+    @Override
     public int getSize() {
         return this.hashMapBuilder.size();
     }
 
-    @Override // androidx.compose.runtime.external.kotlinx.collections.immutable.PersistentMap.Builder
+    @Override
     public PersistentMap<K, V> build() {
         PersistentOrderedMap<K, V> persistentOrderedMap;
         PersistentHashMap<K, LinkedValue<V>> build = this.hashMapBuilder.build();
@@ -59,27 +57,27 @@ public final class PersistentOrderedMapBuilder<K, V> extends AbstractMutableMap<
         return persistentOrderedMap;
     }
 
-    @Override // kotlin.collections.AbstractMutableMap
+    @Override
     public Set<Map.Entry<K, V>> getEntries() {
         return new PersistentOrderedMapBuilderEntries(this);
     }
 
-    @Override // kotlin.collections.AbstractMutableMap
+    @Override
     public Set<K> getKeys() {
         return new PersistentOrderedMapBuilderKeys(this);
     }
 
-    @Override // kotlin.collections.AbstractMutableMap
+    @Override
     public Collection<V> getValues() {
         return new PersistentOrderedMapBuilderValues(this);
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public boolean containsKey(Object obj) {
         return this.hashMapBuilder.containsKey(obj);
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public V get(Object obj) {
         LinkedValue<V> linkedValue = this.hashMapBuilder.get(obj);
         if (linkedValue != null) {
@@ -88,8 +86,7 @@ public final class PersistentOrderedMapBuilder<K, V> extends AbstractMutableMap<
         return null;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // kotlin.collections.AbstractMutableMap, java.util.AbstractMap, java.util.Map
+    @Override
     public V put(K k, V v) {
         LinkedValue<V> linkedValue = this.hashMapBuilder.get(k);
         if (linkedValue != null) {
@@ -116,8 +113,7 @@ public final class PersistentOrderedMapBuilder<K, V> extends AbstractMutableMap<
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public V remove(Object obj) {
         LinkedValue<V> remove = this.hashMapBuilder.remove(obj);
         if (remove == null) {
@@ -140,7 +136,7 @@ public final class PersistentOrderedMapBuilder<K, V> extends AbstractMutableMap<
         return remove.getValue();
     }
 
-    @Override // java.util.Map
+    @Override
     public final boolean remove(Object obj, Object obj2) {
         LinkedValue<V> linkedValue = this.hashMapBuilder.get(obj);
         if (linkedValue != null && Intrinsics.areEqual(linkedValue.getValue(), obj2)) {
@@ -150,7 +146,7 @@ public final class PersistentOrderedMapBuilder<K, V> extends AbstractMutableMap<
         return false;
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public void clear() {
         this.hashMapBuilder.clear();
         this.firstKey = EndOfChain.INSTANCE;

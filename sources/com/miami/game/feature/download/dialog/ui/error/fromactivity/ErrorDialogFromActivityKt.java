@@ -47,16 +47,12 @@ import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: ErrorDialogFromActivity.kt */
 @Metadata(d1 = {"\u00002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0002\u001aI\u0010\u0000\u001a\u00020\u00012\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u00032\f\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00010\u00052\u000e\b\u0002\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\u00010\u0005H\u0007b\u0002\b\bb\f\b\t\u0012\b\b\n\u0012\u0004\b\b(\u000b¢\u0006\u0002\u0010\u0007\u001a_\u0010\f\u001a\u00020\u00012\u0006\u0010\r\u001a\u00020\u000e2\f\u0010\u000f\u001a\b\u0012\u0004\u0012\u00020\u00010\u00052\f\u0010\u0010\u001a\b\u0012\u0004\u0012\u00020\u00010\u00052\f\u0010\u0011\u001a\b\u0012\u0004\u0012\u00020\u00010\u0005H\u0001b\f\b\u0013\u0012\b\b\u0014\u0012\u0004\b\u0003\u0010\u0004b\u0002\b\bb\f\b\t\u0012\b\b\n\u0012\u0004\b\b(\u000b¢\u0006\u0002\u0010\u0012¨\u0006\u0015²\u0006\n\u0010\r\u001a\u00020\u000eX\u008a\u0084\u0002"}, d2 = {"ErrorDialogFromActivityRoute", "", "component", "Lcom/miami/game/feature/download/dialog/ui/error/ErrorDialogComponent;", "onBackClick", "Lkotlin/Function0;", "onRetry", "(Lcom/miami/game/feature/download/dialog/ui/error/ErrorDialogComponent;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)V", "Landroidx/compose/runtime/Composable;", "Landroidx/compose/runtime/ComposableTarget;", "applier", "androidx.compose.ui.UiComposable", "ErrorDialogFromActivityScreen", "uiState", "Lcom/miami/game/feature/download/dialog/ui/error/fromactivity/ErrorDialogExternalUiState;", "onConfirm", "onDismiss", "onClose", "(Lcom/miami/game/feature/download/dialog/ui/error/fromactivity/ErrorDialogExternalUiState;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;I)V", "Landroidx/annotation/VisibleForTesting;", "otherwise", "dialogs"}, k = 2, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class ErrorDialogFromActivityKt {
 
-    /* compiled from: ErrorDialogFromActivity.kt */
     @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes5.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
 
         static {
             int[] iArr = new int[ErrorDialogType.values().length];
@@ -84,14 +80,12 @@ public final class ErrorDialogFromActivityKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit ErrorDialogFromActivityRoute$lambda$2(ErrorDialogComponent errorDialogComponent, Function0 function0, Function0 function02, int i, int i2, Composer composer, int i3) {
+    static final Unit ErrorDialogFromActivityRoute$lambda$2(ErrorDialogComponent errorDialogComponent, Function0 function0, Function0 function02, int i, int i2, Composer composer, int i3) {
         ErrorDialogFromActivityRoute(errorDialogComponent, function0, function02, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), i2);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit ErrorDialogFromActivityScreen$lambda$1(ErrorDialogExternalUiState errorDialogExternalUiState, Function0 function0, Function0 function02, Function0 function03, int i, Composer composer, int i2) {
+    static final Unit ErrorDialogFromActivityScreen$lambda$1(ErrorDialogExternalUiState errorDialogExternalUiState, Function0 function0, Function0 function02, Function0 function03, int i, Composer composer, int i2) {
         ErrorDialogFromActivityScreen(errorDialogExternalUiState, function0, function02, function03, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
@@ -121,8 +115,8 @@ public final class ErrorDialogFromActivityKt {
                 ComposerKt.sourceInformationMarkerStart(startRestartGroup, 502805587, "CC(remember):ErrorDialogFromActivity.kt#9igjgp");
                 Object rememberedValue = startRestartGroup.rememberedValue();
                 if (rememberedValue == Composer.Companion.getEmpty()) {
-                    rememberedValue = new Function0() { // from class: com.miami.game.feature.download.dialog.ui.error.fromactivity.ErrorDialogFromActivityKt$$ExternalSyntheticLambda0
-                        @Override // kotlin.jvm.functions.Function0
+                    rememberedValue = new Function0() {
+                        @Override
                         public final Object invoke() {
                             Unit unit;
                             unit = Unit.INSTANCE;
@@ -150,8 +144,8 @@ public final class ErrorDialogFromActivityKt {
         }
         ScopeUpdateScope endRestartGroup = composer2.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: com.miami.game.feature.download.dialog.ui.error.fromactivity.ErrorDialogFromActivityKt$$ExternalSyntheticLambda1
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return ErrorDialogFromActivityKt.ErrorDialogFromActivityRoute$lambda$2(ErrorDialogComponent.this, onBackClick, function02, i, i2, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -208,8 +202,8 @@ public final class ErrorDialogFromActivityKt {
             }
             final long j = Color;
             composer2 = startRestartGroup;
-            DialogFrameKt.DialogFrame(num2, onClose, null, ComposableLambdaKt.rememberComposableLambda(2001978914, true, new Function2() { // from class: com.miami.game.feature.download.dialog.ui.error.fromactivity.ErrorDialogFromActivityKt$$ExternalSyntheticLambda6
-                @Override // kotlin.jvm.functions.Function2
+            DialogFrameKt.DialogFrame(num2, onClose, null, ComposableLambdaKt.rememberComposableLambda(2001978914, true, new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return ErrorDialogFromActivityKt.ErrorDialogFromActivityScreen$lambda$0(ErrorDialogExternalUiState.this, j, onDismiss, onConfirm, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -220,8 +214,8 @@ public final class ErrorDialogFromActivityKt {
         }
         ScopeUpdateScope endRestartGroup = composer2.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: com.miami.game.feature.download.dialog.ui.error.fromactivity.ErrorDialogFromActivityKt$$ExternalSyntheticLambda7
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return ErrorDialogFromActivityKt.ErrorDialogFromActivityScreen$lambda$1(ErrorDialogExternalUiState.this, onConfirm, onDismiss, onClose, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -229,8 +223,7 @@ public final class ErrorDialogFromActivityKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit ErrorDialogFromActivityScreen$lambda$0(final ErrorDialogExternalUiState errorDialogExternalUiState, long j, final Function0 function0, final Function0 function02, Composer composer, int i) {
+    static final Unit ErrorDialogFromActivityScreen$lambda$0(final ErrorDialogExternalUiState errorDialogExternalUiState, long j, final Function0 function0, final Function0 function02, Composer composer, int i) {
         int i2;
         ComposerKt.sourceInformation(composer, "C74@2689L10,74@2662L114,96@3414L54,94@3394L186,103@3589L42,104@3640L710:ErrorDialogFromActivity.kt#11d4x");
         if (composer.shouldExecute((i & 3) != 2, i & 1)) {
@@ -290,8 +283,8 @@ public final class ErrorDialogFromActivityKt {
                 boolean changed = composer.changed(function0);
                 Object rememberedValue = composer.rememberedValue();
                 if (changed || rememberedValue == Composer.Companion.getEmpty()) {
-                    rememberedValue = new Function0() { // from class: com.miami.game.feature.download.dialog.ui.error.fromactivity.ErrorDialogFromActivityKt$$ExternalSyntheticLambda2
-                        @Override // kotlin.jvm.functions.Function0
+                    rememberedValue = new Function0() {
+                        @Override
                         public final Object invoke() {
                             Unit ErrorDialogFromActivityScreen$lambda$0$0$0$0;
                             ErrorDialogFromActivityScreen$lambda$0$0$0$0 = ErrorDialogFromActivityKt.ErrorDialogFromActivityScreen$lambda$0$0$0$0(Function0.this);
@@ -301,8 +294,8 @@ public final class ErrorDialogFromActivityKt {
                     composer.updateRememberedValue(rememberedValue);
                 }
                 ComposerKt.sourceInformationMarkerEnd(composer);
-                DialogButtonKt.DialogButtonNo((Function0) rememberedValue, ComposableLambdaKt.rememberComposableLambda(743164545, true, new Function3() { // from class: com.miami.game.feature.download.dialog.ui.error.fromactivity.ErrorDialogFromActivityKt$$ExternalSyntheticLambda3
-                    @Override // kotlin.jvm.functions.Function3
+                DialogButtonKt.DialogButtonNo((Function0) rememberedValue, ComposableLambdaKt.rememberComposableLambda(743164545, true, new Function3() {
+                    @Override
                     public final Object invoke(Object obj, Object obj2, Object obj3) {
                         Unit ErrorDialogFromActivityScreen$lambda$0$0$1;
                         ErrorDialogFromActivityScreen$lambda$0$0$1 = ErrorDialogFromActivityKt.ErrorDialogFromActivityScreen$lambda$0$0$1(ErrorDialogExternalUiState.this, (BoxScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
@@ -321,8 +314,8 @@ public final class ErrorDialogFromActivityKt {
                 boolean changed2 = composer.changed(function02);
                 Object rememberedValue2 = composer.rememberedValue();
                 if (changed2 || rememberedValue2 == Composer.Companion.getEmpty()) {
-                    rememberedValue2 = new Function0() { // from class: com.miami.game.feature.download.dialog.ui.error.fromactivity.ErrorDialogFromActivityKt$$ExternalSyntheticLambda4
-                        @Override // kotlin.jvm.functions.Function0
+                    rememberedValue2 = new Function0() {
+                        @Override
                         public final Object invoke() {
                             Unit ErrorDialogFromActivityScreen$lambda$0$0$2$0;
                             ErrorDialogFromActivityScreen$lambda$0$0$2$0 = ErrorDialogFromActivityKt.ErrorDialogFromActivityScreen$lambda$0$0$2$0(Function0.this);
@@ -332,8 +325,8 @@ public final class ErrorDialogFromActivityKt {
                     composer.updateRememberedValue(rememberedValue2);
                 }
                 ComposerKt.sourceInformationMarkerEnd(composer);
-                DialogButtonKt.DialogButtonYes((Function0) rememberedValue2, false, ComposableLambdaKt.rememberComposableLambda(-640181535, true, new Function3() { // from class: com.miami.game.feature.download.dialog.ui.error.fromactivity.ErrorDialogFromActivityKt$$ExternalSyntheticLambda5
-                    @Override // kotlin.jvm.functions.Function3
+                DialogButtonKt.DialogButtonYes((Function0) rememberedValue2, false, ComposableLambdaKt.rememberComposableLambda(-640181535, true, new Function3() {
+                    @Override
                     public final Object invoke(Object obj, Object obj2, Object obj3) {
                         Unit ErrorDialogFromActivityScreen$lambda$0$0$3;
                         ErrorDialogFromActivityScreen$lambda$0$0$3 = ErrorDialogFromActivityKt.ErrorDialogFromActivityScreen$lambda$0$0$3(ErrorDialogExternalUiState.this, (BoxScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
@@ -357,13 +350,11 @@ public final class ErrorDialogFromActivityKt {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit ErrorDialogFromActivityScreen$lambda$0$0$0$0(Function0 function0) {
         function0.invoke();
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit ErrorDialogFromActivityScreen$lambda$0$0$1(ErrorDialogExternalUiState errorDialogExternalUiState, BoxScope DialogButtonNo, Composer composer, int i) {
         Intrinsics.checkNotNullParameter(DialogButtonNo, "$this$DialogButtonNo");
         ComposerKt.sourceInformation(composer, "C110@3865L10,109@3813L147:ErrorDialogFromActivity.kt#11d4x");
@@ -381,13 +372,11 @@ public final class ErrorDialogFromActivityKt {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit ErrorDialogFromActivityScreen$lambda$0$0$2$0(Function0 function0) {
         function0.invoke();
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit ErrorDialogFromActivityScreen$lambda$0$0$3(ErrorDialogExternalUiState errorDialogExternalUiState, BoxScope DialogButtonYes, Composer composer, int i) {
         Intrinsics.checkNotNullParameter(DialogButtonYes, "$this$DialogButtonYes");
         ComposerKt.sourceInformation(composer, "C120@4213L10,119@4161L147:ErrorDialogFromActivity.kt#11d4x");

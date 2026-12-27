@@ -5,10 +5,8 @@ import androidx.compose.animation.core.AnimationScope;
 import androidx.compose.animation.core.AnimationSpec;
 import androidx.compose.animation.core.AnimationSpecKt;
 import androidx.compose.animation.core.AnimationState;
-import androidx.compose.animation.core.AnimationStateKt;
 import androidx.compose.animation.core.AnimationVector1D;
 import androidx.compose.animation.core.DecayAnimationSpec;
-import androidx.compose.animation.core.SuspendAnimationKt;
 import androidx.compose.foundation.gestures.ScrollScope;
 import androidx.compose.foundation.gestures.TargetedFlingBehavior;
 import androidx.compose.runtime.Composer;
@@ -20,26 +18,22 @@ import androidx.constraintlayout.core.motion.utils.TypedValues;
 import androidx.exifinterface.media.ExifInterface;
 import java.util.concurrent.CancellationException;
 import kotlin.Metadata;
-import kotlin.ResultKt;
 import kotlin.Unit;
 import kotlin.coroutines.Continuation;
-import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.coroutines.jvm.internal.Boxing;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Ref;
 import kotlin.ranges.ClosedFloatingPointRange;
 import kotlin.ranges.RangesKt;
-/* compiled from: SnapFlingBehavior.kt */
 @Metadata(d1 = {"\u0000\u0080\u0001\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0007\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0010\u000f\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0000\u001a*\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\f\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u00052\f\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\u00060\b\u001a\u0015\u0010\t\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\u0007¢\u0006\u0002\u0010\n\u001ae\u0010\u000b\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\r0\f*\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u00062\u0006\u0010\u0010\u001a\u00020\u00062\u0012\u0010\u0011\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\r0\u00122!\u0010\u0013\u001a\u001d\u0012\u0013\u0012\u00110\u0006¢\u0006\f\b\u0015\u0012\b\b\u0016\u0012\u0004\b\b(\u0017\u0012\u0004\u0012\u00020\u00180\u0014H\u0082@¢\u0006\u0002\u0010\u0019\u001a(\u0010\u001a\u001a\u0002H\u001b\"\u000e\b\u0000\u0010\u001b*\b\u0012\u0004\u0012\u0002H\u001b0\u001c*\b\u0012\u0004\u0012\u0002H\u001b0\u001dH\u0082\u0002¢\u0006\u0002\u0010\u001e\u001a(\u0010\u001f\u001a\u0002H\u001b\"\u000e\b\u0000\u0010\u001b*\b\u0012\u0004\u0012\u0002H\u001b0\u001c*\b\u0012\u0004\u0012\u0002H\u001b0\u001dH\u0082\u0002¢\u0006\u0002\u0010\u001e\u001ak\u0010 \u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\r0\f*\u00020\u000e2\u0006\u0010!\u001a\u00020\u00062\u0012\u0010\"\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\r0#2\f\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u00052!\u0010\u0013\u001a\u001d\u0012\u0013\u0012\u00110\u0006¢\u0006\f\b\u0015\u0012\b\b\u0016\u0012\u0004\b\b(\u0017\u0012\u0004\u0012\u00020\u00180\u0014H\u0082@¢\u0006\u0002\u0010$\u001as\u0010%\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\r0\f*\u00020\u000e2\u0006\u0010!\u001a\u00020\u00062\u0006\u0010&\u001a\u00020\u00062\u0012\u0010\"\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\r0#2\f\u0010'\u001a\b\u0012\u0004\u0012\u00020\u00060\b2!\u0010\u0013\u001a\u001d\u0012\u0013\u0012\u00110\u0006¢\u0006\f\b\u0015\u0012\b\b\u0016\u0012\u0004\b\b(\u0017\u0012\u0004\u0012\u00020\u00180\u0014H\u0082@¢\u0006\u0002\u0010(\u001a\u0014\u0010)\u001a\u00020\u0006*\u00020\u00062\u0006\u0010*\u001a\u00020\u0006H\u0002\u001a'\u00102\u001a\u00020\u00062\u0006\u00103\u001a\u0002042\u0006\u00105\u001a\u00020\u00062\u0006\u00106\u001a\u00020\u0006H\u0000¢\u0006\u0004\b7\u00108\u001a\u0017\u0010;\u001a\u00020\u00182\f\u0010<\u001a\b\u0012\u0004\u0012\u00020>0=H\u0082\b\"\u0016\u0010+\u001a\u00020,X\u0080\u0004¢\u0006\n\n\u0002\u0010/\u001a\u0004\b-\u0010.\"\u000e\u00100\u001a\u00020\u0006X\u0080T¢\u0006\u0002\n\u0000\"\u000e\u00101\u001a\u00020\u0006X\u0080T¢\u0006\u0002\n\u0000\"\u000e\u00109\u001a\u00020:X\u0082T¢\u0006\u0002\n\u0000¨\u0006?"}, d2 = {"snapFlingBehavior", "Landroidx/compose/foundation/gestures/TargetedFlingBehavior;", "snapLayoutInfoProvider", "Landroidx/compose/foundation/gestures/snapping/SnapLayoutInfoProvider;", "decayAnimationSpec", "Landroidx/compose/animation/core/DecayAnimationSpec;", "", "snapAnimationSpec", "Landroidx/compose/animation/core/AnimationSpec;", "rememberSnapFlingBehavior", "(Landroidx/compose/foundation/gestures/snapping/SnapLayoutInfoProvider;Landroidx/compose/runtime/Composer;I)Landroidx/compose/foundation/gestures/TargetedFlingBehavior;", "approach", "Landroidx/compose/foundation/gestures/snapping/AnimationResult;", "Landroidx/compose/animation/core/AnimationVector1D;", "Landroidx/compose/foundation/gestures/ScrollScope;", "initialTargetOffset", "initialVelocity", "animation", "Landroidx/compose/foundation/gestures/snapping/ApproachAnimation;", "onAnimationStep", "Lkotlin/Function1;", "Lkotlin/ParameterName;", "name", "delta", "", "(Landroidx/compose/foundation/gestures/ScrollScope;FFLandroidx/compose/foundation/gestures/snapping/ApproachAnimation;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "component1", ExifInterface.GPS_DIRECTION_TRUE, "", "Lkotlin/ranges/ClosedFloatingPointRange;", "(Lkotlin/ranges/ClosedFloatingPointRange;)Ljava/lang/Comparable;", "component2", "animateDecay", "targetOffset", "animationState", "Landroidx/compose/animation/core/AnimationState;", "(Landroidx/compose/foundation/gestures/ScrollScope;FLandroidx/compose/animation/core/AnimationState;Landroidx/compose/animation/core/DecayAnimationSpec;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "animateWithTarget", "cancelOffset", "animationSpec", "(Landroidx/compose/foundation/gestures/ScrollScope;FFLandroidx/compose/animation/core/AnimationState;Landroidx/compose/animation/core/AnimationSpec;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "coerceToTarget", TypedValues.AttributesType.S_TARGET, "MinFlingVelocityDp", "Landroidx/compose/ui/unit/Dp;", "getMinFlingVelocityDp", "()F", "F", "NoDistance", "NoVelocity", "calculateFinalOffset", "snappingOffset", "Landroidx/compose/foundation/gestures/snapping/FinalSnappingItem;", "lowerBound", "upperBound", "calculateFinalOffset-Fhqu1e0", "(IFF)F", "DEBUG", "", "debugLog", "generateMsg", "Lkotlin/Function0;", "", "foundation"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class SnapFlingBehaviorKt {
     private static final boolean DEBUG = false;
     private static final float MinFlingVelocityDp = Dp.m8160constructorimpl(400.0f);
     public static final float NoDistance = 0.0f;
     public static final float NoVelocity = 0.0f;
 
-    public static final /* synthetic */ Object access$animateDecay(ScrollScope scrollScope, float f, AnimationState animationState, DecayAnimationSpec decayAnimationSpec, Function1 function1, Continuation continuation) {
+    public static final Object access$animateDecay(ScrollScope scrollScope, float f, AnimationState animationState, DecayAnimationSpec decayAnimationSpec, Function1 function1, Continuation continuation) {
         return animateDecay(scrollScope, f, animationState, decayAnimationSpec, function1, continuation);
     }
 
@@ -92,58 +86,82 @@ public final class SnapFlingBehaviorKt {
         return closedFloatingPointRange.getEndInclusive();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:34:0x0024  */
-    /* JADX WARN: Removed duplicated region for block: B:38:0x003c  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final Object animateDecay(final ScrollScope scrollScope, final float f, AnimationState<Float, AnimationVector1D> animationState, DecayAnimationSpec<Float> decayAnimationSpec, final Function1<? super Float, Unit> function1, Continuation<? super AnimationResult<Float, AnimationVector1D>> continuation) {
-        SnapFlingBehaviorKt$animateDecay$1 snapFlingBehaviorKt$animateDecay$1;
-        int i;
-        Ref.FloatRef floatRef;
-        if (continuation instanceof SnapFlingBehaviorKt$animateDecay$1) {
-            snapFlingBehaviorKt$animateDecay$1 = (SnapFlingBehaviorKt$animateDecay$1) continuation;
-            if ((snapFlingBehaviorKt$animateDecay$1.label & Integer.MIN_VALUE) != 0) {
-                snapFlingBehaviorKt$animateDecay$1.label -= Integer.MIN_VALUE;
-                Object obj = snapFlingBehaviorKt$animateDecay$1.result;
-                Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                i = snapFlingBehaviorKt$animateDecay$1.label;
-                if (i != 0) {
-                    ResultKt.throwOnFailure(obj);
-                    final Ref.FloatRef floatRef2 = new Ref.FloatRef();
-                    boolean z = animationState.getVelocity().floatValue() == 0.0f;
-                    Function1 function12 = new Function1() { // from class: androidx.compose.foundation.gestures.snapping.SnapFlingBehaviorKt$$ExternalSyntheticLambda0
-                        @Override // kotlin.jvm.functions.Function1
-                        public final Object invoke(Object obj2) {
-                            return SnapFlingBehaviorKt.animateDecay$lambda$0(f, floatRef2, scrollScope, function1, (AnimationScope) obj2);
-                        }
-                    };
-                    snapFlingBehaviorKt$animateDecay$1.L$0 = animationState;
-                    snapFlingBehaviorKt$animateDecay$1.L$1 = floatRef2;
-                    snapFlingBehaviorKt$animateDecay$1.F$0 = f;
-                    snapFlingBehaviorKt$animateDecay$1.label = 1;
-                    if (SuspendAnimationKt.animateDecay(animationState, decayAnimationSpec, !z, function12, snapFlingBehaviorKt$animateDecay$1) == coroutine_suspended) {
-                        return coroutine_suspended;
-                    }
-                    floatRef = floatRef2;
-                } else if (i != 1) {
-                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                } else {
-                    f = snapFlingBehaviorKt$animateDecay$1.F$0;
-                    floatRef = (Ref.FloatRef) snapFlingBehaviorKt$animateDecay$1.L$1;
-                    animationState = (AnimationState) snapFlingBehaviorKt$animateDecay$1.L$0;
-                    ResultKt.throwOnFailure(obj);
-                }
-                return new AnimationResult(Boxing.boxFloat(f - floatRef.element), animationState);
-            }
-        }
-        snapFlingBehaviorKt$animateDecay$1 = new SnapFlingBehaviorKt$animateDecay$1(continuation);
-        Object obj2 = snapFlingBehaviorKt$animateDecay$1.result;
-        Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i = snapFlingBehaviorKt$animateDecay$1.label;
-        if (i != 0) {
-        }
-        return new AnimationResult(Boxing.boxFloat(f - floatRef.element), animationState);
+    public static final java.lang.Object animateDecay(final androidx.compose.foundation.gestures.ScrollScope r5, final float r6, androidx.compose.animation.core.AnimationState<java.lang.Float, androidx.compose.animation.core.AnimationVector1D> r7, androidx.compose.animation.core.DecayAnimationSpec<java.lang.Float> r8, final kotlin.jvm.functions.Function1<? super java.lang.Float, kotlin.Unit> r9, kotlin.coroutines.Continuation<? super androidx.compose.foundation.gestures.snapping.AnimationResult<java.lang.Float, androidx.compose.animation.core.AnimationVector1D>> r10) {
+        /*
+            boolean r0 = r10 instanceof androidx.compose.foundation.gestures.snapping.SnapFlingBehaviorKt$animateDecay$1
+            if (r0 == 0) goto L14
+            r0 = r10
+            androidx.compose.foundation.gestures.snapping.SnapFlingBehaviorKt$animateDecay$1 r0 = (androidx.compose.foundation.gestures.snapping.SnapFlingBehaviorKt$animateDecay$1) r0
+            int r1 = r0.label
+            r2 = -2147483648(0xffffffff80000000, float:-0.0)
+            r1 = r1 & r2
+            if (r1 == 0) goto L14
+            int r10 = r0.label
+            int r10 = r10 - r2
+            r0.label = r10
+            goto L19
+        L14:
+            androidx.compose.foundation.gestures.snapping.SnapFlingBehaviorKt$animateDecay$1 r0 = new androidx.compose.foundation.gestures.snapping.SnapFlingBehaviorKt$animateDecay$1
+            r0.<init>(r10)
+        L19:
+            java.lang.Object r10 = r0.result
+            java.lang.Object r1 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            int r2 = r0.label
+            r3 = 1
+            if (r2 == 0) goto L3c
+            if (r2 != r3) goto L34
+            float r6 = r0.F$0
+            java.lang.Object r5 = r0.L$1
+            kotlin.jvm.internal.Ref$FloatRef r5 = (kotlin.jvm.internal.Ref.FloatRef) r5
+            java.lang.Object r7 = r0.L$0
+            androidx.compose.animation.core.AnimationState r7 = (androidx.compose.animation.core.AnimationState) r7
+            kotlin.ResultKt.throwOnFailure(r10)
+            goto L6c
+        L34:
+            java.lang.IllegalStateException r5 = new java.lang.IllegalStateException
+            java.lang.String r6 = "call to 'resume' before 'invoke' with coroutine"
+            r5.<init>(r6)
+            throw r5
+        L3c:
+            kotlin.ResultKt.throwOnFailure(r10)
+            kotlin.jvm.internal.Ref$FloatRef r10 = new kotlin.jvm.internal.Ref$FloatRef
+            r10.<init>()
+            java.lang.Object r2 = r7.getVelocity()
+            java.lang.Number r2 = (java.lang.Number) r2
+            float r2 = r2.floatValue()
+            r4 = 0
+            int r2 = (r2 > r4 ? 1 : (r2 == r4 ? 0 : -1))
+            if (r2 != 0) goto L55
+            r2 = r3
+            goto L56
+        L55:
+            r2 = 0
+        L56:
+            r2 = r2 ^ r3
+            androidx.compose.foundation.gestures.snapping.SnapFlingBehaviorKt$$ExternalSyntheticLambda0 r4 = new androidx.compose.foundation.gestures.snapping.SnapFlingBehaviorKt$$ExternalSyntheticLambda0
+            r4.<init>()
+            r0.L$0 = r7
+            r0.L$1 = r10
+            r0.F$0 = r6
+            r0.label = r3
+            java.lang.Object r5 = androidx.compose.animation.core.SuspendAnimationKt.animateDecay(r7, r8, r2, r4, r0)
+            if (r5 != r1) goto L6b
+            return r1
+        L6b:
+            r5 = r10
+        L6c:
+            androidx.compose.foundation.gestures.snapping.AnimationResult r8 = new androidx.compose.foundation.gestures.snapping.AnimationResult
+            float r5 = r5.element
+            float r6 = r6 - r5
+            java.lang.Float r5 = kotlin.coroutines.jvm.internal.Boxing.boxFloat(r6)
+            r8.<init>(r5, r7)
+            return r8
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.foundation.gestures.snapping.SnapFlingBehaviorKt.animateDecay(androidx.compose.foundation.gestures.ScrollScope, float, androidx.compose.animation.core.AnimationState, androidx.compose.animation.core.DecayAnimationSpec, kotlin.jvm.functions.Function1, kotlin.coroutines.Continuation):java.lang.Object");
     }
 
     private static final void animateDecay$consumeDelta(AnimationScope<Float, AnimationVector1D> animationScope, ScrollScope scrollScope, Function1<? super Float, Unit> function1, float f) {
@@ -160,7 +178,7 @@ public final class SnapFlingBehaviorKt {
         }
     }
 
-    public static final Unit animateDecay$lambda$0(float f, Ref.FloatRef floatRef, ScrollScope scrollScope, Function1 function1, AnimationScope animationScope) {
+    static final Unit animateDecay$lambda$0(float f, Ref.FloatRef floatRef, ScrollScope scrollScope, Function1 function1, AnimationScope animationScope) {
         if (Math.abs(((Number) animationScope.getValue()).floatValue()) >= Math.abs(f)) {
             float coerceToTarget = coerceToTarget(((Number) animationScope.getValue()).floatValue(), f);
             animateDecay$consumeDelta(animationScope, scrollScope, function1, coerceToTarget - floatRef.element);
@@ -173,74 +191,116 @@ public final class SnapFlingBehaviorKt {
         return Unit.INSTANCE;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:34:0x0027  */
-    /* JADX WARN: Removed duplicated region for block: B:38:0x0043  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final Object animateWithTarget(final ScrollScope scrollScope, float f, final float f2, AnimationState<Float, AnimationVector1D> animationState, AnimationSpec<Float> animationSpec, final Function1<? super Float, Unit> function1, Continuation<? super AnimationResult<Float, AnimationVector1D>> continuation) {
-        SnapFlingBehaviorKt$animateWithTarget$1 snapFlingBehaviorKt$animateWithTarget$1;
-        int i;
-        float f3;
-        AnimationState<Float, AnimationVector1D> animationState2;
-        Ref.FloatRef floatRef;
-        float f4;
-        if (continuation instanceof SnapFlingBehaviorKt$animateWithTarget$1) {
-            snapFlingBehaviorKt$animateWithTarget$1 = (SnapFlingBehaviorKt$animateWithTarget$1) continuation;
-            if ((snapFlingBehaviorKt$animateWithTarget$1.label & Integer.MIN_VALUE) != 0) {
-                snapFlingBehaviorKt$animateWithTarget$1.label -= Integer.MIN_VALUE;
-                SnapFlingBehaviorKt$animateWithTarget$1 snapFlingBehaviorKt$animateWithTarget$12 = snapFlingBehaviorKt$animateWithTarget$1;
-                Object obj = snapFlingBehaviorKt$animateWithTarget$12.result;
-                Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                i = snapFlingBehaviorKt$animateWithTarget$12.label;
-                if (i != 0) {
-                    ResultKt.throwOnFailure(obj);
-                    final Ref.FloatRef floatRef2 = new Ref.FloatRef();
-                    float floatValue = animationState.getVelocity().floatValue();
-                    Float boxFloat = Boxing.boxFloat(f);
-                    boolean z = animationState.getVelocity().floatValue() == 0.0f;
-                    Function1 function12 = new Function1() { // from class: androidx.compose.foundation.gestures.snapping.SnapFlingBehaviorKt$$ExternalSyntheticLambda1
-                        @Override // kotlin.jvm.functions.Function1
-                        public final Object invoke(Object obj2) {
-                            return SnapFlingBehaviorKt.animateWithTarget$lambda$0(f2, floatRef2, scrollScope, function1, (AnimationScope) obj2);
-                        }
-                    };
-                    snapFlingBehaviorKt$animateWithTarget$12.L$0 = animationState;
-                    snapFlingBehaviorKt$animateWithTarget$12.L$1 = floatRef2;
-                    f3 = f;
-                    snapFlingBehaviorKt$animateWithTarget$12.F$0 = f3;
-                    snapFlingBehaviorKt$animateWithTarget$12.F$1 = floatValue;
-                    snapFlingBehaviorKt$animateWithTarget$12.label = 1;
-                    if (SuspendAnimationKt.animateTo(animationState, boxFloat, animationSpec, !z, function12, snapFlingBehaviorKt$animateWithTarget$12) == coroutine_suspended) {
-                        return coroutine_suspended;
-                    }
-                    animationState2 = animationState;
-                    floatRef = floatRef2;
-                    f4 = floatValue;
-                } else if (i != 1) {
-                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                } else {
-                    f4 = snapFlingBehaviorKt$animateWithTarget$12.F$1;
-                    float f5 = snapFlingBehaviorKt$animateWithTarget$12.F$0;
-                    floatRef = (Ref.FloatRef) snapFlingBehaviorKt$animateWithTarget$12.L$1;
-                    ResultKt.throwOnFailure(obj);
-                    f3 = f5;
-                    animationState2 = (AnimationState) snapFlingBehaviorKt$animateWithTarget$12.L$0;
-                }
-                return new AnimationResult(Boxing.boxFloat(f3 - floatRef.element), AnimationStateKt.copy$default((AnimationState) animationState2, 0.0f, coerceToTarget(animationState2.getVelocity().floatValue(), f4), 0L, 0L, false, 29, (Object) null));
-            }
-        }
-        snapFlingBehaviorKt$animateWithTarget$1 = new SnapFlingBehaviorKt$animateWithTarget$1(continuation);
-        SnapFlingBehaviorKt$animateWithTarget$1 snapFlingBehaviorKt$animateWithTarget$122 = snapFlingBehaviorKt$animateWithTarget$1;
-        Object obj2 = snapFlingBehaviorKt$animateWithTarget$122.result;
-        Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i = snapFlingBehaviorKt$animateWithTarget$122.label;
-        if (i != 0) {
-        }
-        return new AnimationResult(Boxing.boxFloat(f3 - floatRef.element), AnimationStateKt.copy$default((AnimationState) animationState2, 0.0f, coerceToTarget(animationState2.getVelocity().floatValue(), f4), 0L, 0L, false, 29, (Object) null));
+    public static final java.lang.Object animateWithTarget(final androidx.compose.foundation.gestures.ScrollScope r20, float r21, final float r22, androidx.compose.animation.core.AnimationState<java.lang.Float, androidx.compose.animation.core.AnimationVector1D> r23, androidx.compose.animation.core.AnimationSpec<java.lang.Float> r24, final kotlin.jvm.functions.Function1<? super java.lang.Float, kotlin.Unit> r25, kotlin.coroutines.Continuation<? super androidx.compose.foundation.gestures.snapping.AnimationResult<java.lang.Float, androidx.compose.animation.core.AnimationVector1D>> r26) {
+        /*
+            r0 = r26
+            boolean r1 = r0 instanceof androidx.compose.foundation.gestures.snapping.SnapFlingBehaviorKt$animateWithTarget$1
+            if (r1 == 0) goto L16
+            r1 = r0
+            androidx.compose.foundation.gestures.snapping.SnapFlingBehaviorKt$animateWithTarget$1 r1 = (androidx.compose.foundation.gestures.snapping.SnapFlingBehaviorKt$animateWithTarget$1) r1
+            int r2 = r1.label
+            r3 = -2147483648(0xffffffff80000000, float:-0.0)
+            r2 = r2 & r3
+            if (r2 == 0) goto L16
+            int r0 = r1.label
+            int r0 = r0 - r3
+            r1.label = r0
+            goto L1b
+        L16:
+            androidx.compose.foundation.gestures.snapping.SnapFlingBehaviorKt$animateWithTarget$1 r1 = new androidx.compose.foundation.gestures.snapping.SnapFlingBehaviorKt$animateWithTarget$1
+            r1.<init>(r0)
+        L1b:
+            r7 = r1
+            java.lang.Object r0 = r7.result
+            java.lang.Object r1 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            int r2 = r7.label
+            r3 = 1
+            if (r2 == 0) goto L43
+            if (r2 != r3) goto L3b
+            float r1 = r7.F$1
+            float r2 = r7.F$0
+            java.lang.Object r3 = r7.L$1
+            kotlin.jvm.internal.Ref$FloatRef r3 = (kotlin.jvm.internal.Ref.FloatRef) r3
+            java.lang.Object r4 = r7.L$0
+            androidx.compose.animation.core.AnimationState r4 = (androidx.compose.animation.core.AnimationState) r4
+            kotlin.ResultKt.throwOnFailure(r0)
+            r9 = r2
+            r10 = r4
+            goto L95
+        L3b:
+            java.lang.IllegalStateException r0 = new java.lang.IllegalStateException
+            java.lang.String r1 = "call to 'resume' before 'invoke' with coroutine"
+            r0.<init>(r1)
+            throw r0
+        L43:
+            kotlin.ResultKt.throwOnFailure(r0)
+            kotlin.jvm.internal.Ref$FloatRef r0 = new kotlin.jvm.internal.Ref$FloatRef
+            r0.<init>()
+            java.lang.Object r2 = r23.getVelocity()
+            java.lang.Number r2 = (java.lang.Number) r2
+            float r8 = r2.floatValue()
+            java.lang.Float r2 = kotlin.coroutines.jvm.internal.Boxing.boxFloat(r21)
+            java.lang.Object r4 = r23.getVelocity()
+            java.lang.Number r4 = (java.lang.Number) r4
+            float r4 = r4.floatValue()
+            r5 = 0
+            int r4 = (r4 > r5 ? 1 : (r4 == r5 ? 0 : -1))
+            if (r4 != 0) goto L6a
+            r4 = r3
+            goto L6b
+        L6a:
+            r4 = 0
+        L6b:
+            r5 = r4 ^ 1
+            androidx.compose.foundation.gestures.snapping.SnapFlingBehaviorKt$$ExternalSyntheticLambda1 r6 = new androidx.compose.foundation.gestures.snapping.SnapFlingBehaviorKt$$ExternalSyntheticLambda1
+            r4 = r20
+            r9 = r22
+            r10 = r25
+            r6.<init>()
+            r4 = r23
+            r7.L$0 = r4
+            r7.L$1 = r0
+            r9 = r21
+            r7.F$0 = r9
+            r7.F$1 = r8
+            r7.label = r3
+            r3 = r2
+            r2 = r4
+            r4 = r24
+            java.lang.Object r3 = androidx.compose.animation.core.SuspendAnimationKt.animateTo(r2, r3, r4, r5, r6, r7)
+            if (r3 != r1) goto L91
+            return r1
+        L91:
+            r10 = r23
+            r3 = r0
+            r1 = r8
+        L95:
+            java.lang.Object r0 = r10.getVelocity()
+            java.lang.Number r0 = (java.lang.Number) r0
+            float r0 = r0.floatValue()
+            float r12 = coerceToTarget(r0, r1)
+            androidx.compose.foundation.gestures.snapping.AnimationResult r0 = new androidx.compose.foundation.gestures.snapping.AnimationResult
+            float r1 = r3.element
+            float r9 = r9 - r1
+            java.lang.Float r1 = kotlin.coroutines.jvm.internal.Boxing.boxFloat(r9)
+            r18 = 29
+            r19 = 0
+            r11 = 0
+            r13 = 0
+            r15 = 0
+            r17 = 0
+            androidx.compose.animation.core.AnimationState r2 = androidx.compose.animation.core.AnimationStateKt.copy$default(r10, r11, r12, r13, r15, r17, r18, r19)
+            r0.<init>(r1, r2)
+            return r0
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.foundation.gestures.snapping.SnapFlingBehaviorKt.animateWithTarget(androidx.compose.foundation.gestures.ScrollScope, float, float, androidx.compose.animation.core.AnimationState, androidx.compose.animation.core.AnimationSpec, kotlin.jvm.functions.Function1, kotlin.coroutines.Continuation):java.lang.Object");
     }
 
-    public static final Unit animateWithTarget$lambda$0(float f, Ref.FloatRef floatRef, ScrollScope scrollScope, Function1 function1, AnimationScope animationScope) {
+    static final Unit animateWithTarget$lambda$0(float f, Ref.FloatRef floatRef, ScrollScope scrollScope, Function1 function1, AnimationScope animationScope) {
         float f2;
         float coerceToTarget = coerceToTarget(((Number) animationScope.getValue()).floatValue(), f);
         float f3 = coerceToTarget - floatRef.element;
@@ -269,25 +329,45 @@ public final class SnapFlingBehaviorKt {
         return MinFlingVelocityDp;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:23:0x0017, code lost:
-        if (java.lang.Math.abs(r4) <= java.lang.Math.abs(r3)) goto L10;
-     */
-    /* renamed from: calculateFinalOffset-Fhqu1e0 */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final float m682calculateFinalOffsetFhqu1e0(int i, float f, float f2) {
-        if (!FinalSnappingItem.m675equalsimpl0(i, FinalSnappingItem.Companion.m679getClosestItembbeMdSM())) {
-            if (!FinalSnappingItem.m675equalsimpl0(i, FinalSnappingItem.Companion.m680getNextItembbeMdSM())) {
-                if (!FinalSnappingItem.m675equalsimpl0(i, FinalSnappingItem.Companion.m681getPreviousItembbeMdSM())) {
-                    f = 0.0f;
-                }
-            }
-            f = f2;
-        }
-        if (calculateFinalOffset_Fhqu1e0$isValidDistance(f)) {
-            return f;
-        }
-        return 0.0f;
+    public static final float m682calculateFinalOffsetFhqu1e0(int r2, float r3, float r4) {
+        /*
+            androidx.compose.foundation.gestures.snapping.FinalSnappingItem$Companion r0 = androidx.compose.foundation.gestures.snapping.FinalSnappingItem.Companion
+            int r0 = r0.m679getClosestItembbeMdSM()
+            boolean r0 = androidx.compose.foundation.gestures.snapping.FinalSnappingItem.m675equalsimpl0(r2, r0)
+            r1 = 0
+            if (r0 == 0) goto L1a
+            float r2 = java.lang.Math.abs(r4)
+            float r0 = java.lang.Math.abs(r3)
+            int r2 = (r2 > r0 ? 1 : (r2 == r0 ? 0 : -1))
+            if (r2 > 0) goto L36
+            goto L26
+        L1a:
+            androidx.compose.foundation.gestures.snapping.FinalSnappingItem$Companion r0 = androidx.compose.foundation.gestures.snapping.FinalSnappingItem.Companion
+            int r0 = r0.m680getNextItembbeMdSM()
+            boolean r0 = androidx.compose.foundation.gestures.snapping.FinalSnappingItem.m675equalsimpl0(r2, r0)
+            if (r0 == 0) goto L28
+        L26:
+            r3 = r4
+            goto L36
+        L28:
+            androidx.compose.foundation.gestures.snapping.FinalSnappingItem$Companion r4 = androidx.compose.foundation.gestures.snapping.FinalSnappingItem.Companion
+            int r4 = r4.m681getPreviousItembbeMdSM()
+            boolean r2 = androidx.compose.foundation.gestures.snapping.FinalSnappingItem.m675equalsimpl0(r2, r4)
+            if (r2 == 0) goto L35
+            goto L36
+        L35:
+            r3 = r1
+        L36:
+            boolean r2 = calculateFinalOffset_Fhqu1e0$isValidDistance(r3)
+            if (r2 == 0) goto L3d
+            return r3
+        L3d:
+            return r1
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.foundation.gestures.snapping.SnapFlingBehaviorKt.m682calculateFinalOffsetFhqu1e0(int, float, float):float");
     }
 }

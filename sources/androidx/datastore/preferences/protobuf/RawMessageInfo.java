@@ -1,8 +1,6 @@
 package androidx.datastore.preferences.protobuf;
-/* JADX INFO: Access modifiers changed from: package-private */
 @CheckReturnValue
-/* loaded from: classes2.dex */
-public final class RawMessageInfo implements MessageInfo {
+final class RawMessageInfo implements MessageInfo {
     private static final int IS_EDITION_BIT = 4;
     private static final int IS_PROTO2_BIT = 1;
     private final MessageLite defaultInstance;
@@ -10,8 +8,7 @@ public final class RawMessageInfo implements MessageInfo {
     private final String info;
     private final Object[] objects;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public RawMessageInfo(MessageLite defaultInstance, String info, Object[] objects) {
+    RawMessageInfo(MessageLite defaultInstance, String info, Object[] objects) {
         this.defaultInstance = defaultInstance;
         this.info = info;
         this.objects = objects;
@@ -36,22 +33,20 @@ public final class RawMessageInfo implements MessageInfo {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public String getStringInfo() {
+    String getStringInfo() {
         return this.info;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Object[] getObjects() {
+    Object[] getObjects() {
         return this.objects;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.MessageInfo
+    @Override
     public MessageLite getDefaultInstance() {
         return this.defaultInstance;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.MessageInfo
+    @Override
     public ProtoSyntax getSyntax() {
         int i = this.flags;
         if ((i & 1) != 0) {
@@ -63,7 +58,7 @@ public final class RawMessageInfo implements MessageInfo {
         return ProtoSyntax.PROTO3;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.MessageInfo
+    @Override
     public boolean isMessageSetWireFormat() {
         return (this.flags & 2) == 2;
     }

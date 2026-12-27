@@ -4,42 +4,36 @@ import java.util.AbstractSet;
 import java.util.Arrays;
 import java.util.Iterator;
 import java.util.Objects;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
-public final class zzabb extends AbstractSet {
+final class zzabb extends AbstractSet {
     final int zza;
-    final /* synthetic */ zzabc zzb;
+    final zzabc zzb;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzabb(zzabc zzabcVar, int i) {
+    zzabb(zzabc zzabcVar, int i) {
         Objects.requireNonNull(zzabcVar);
         this.zzb = zzabcVar;
         this.zza = i;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override
     public final boolean contains(Object obj) {
         return Arrays.binarySearch(this.zzb.zzb(), zzb(), zzc(), obj, this.zza == -1 ? zzabc.zza : zzabe.zzb) >= 0;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    @Override
     public final Iterator iterator() {
         return new zzaba(this);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override
     public final int size() {
         return zzc() - zzb();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final Object zza(int i) {
+    final Object zza(int i) {
         return this.zzb.zzb()[zzb() + i];
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final int zzb() {
+    final int zzb() {
         int i = this.zza;
         if (i == -1) {
             return 0;
@@ -47,8 +41,7 @@ public final class zzabb extends AbstractSet {
         return this.zzb.zzc()[i];
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final int zzc() {
+    final int zzc() {
         return this.zzb.zzc()[this.zza + 1];
     }
 }

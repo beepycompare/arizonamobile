@@ -8,7 +8,6 @@ import io.reactivex.disposables.Disposable;
 import io.reactivex.internal.disposables.DisposableHelper;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class CompletableDelay extends Completable {
     final long delay;
     final boolean delayError;
@@ -24,12 +23,11 @@ public final class CompletableDelay extends Completable {
         this.delayError = z;
     }
 
-    @Override // io.reactivex.Completable
+    @Override
     protected void subscribeActual(CompletableObserver completableObserver) {
         this.source.subscribe(new Delay(completableObserver, this.delay, this.unit, this.scheduler, this.delayError));
     }
 
-    /* loaded from: classes5.dex */
     static final class Delay extends AtomicReference<Disposable> implements CompletableObserver, Runnable, Disposable {
         private static final long serialVersionUID = 465972761105851022L;
         final long delay;
@@ -47,35 +45,35 @@ public final class CompletableDelay extends Completable {
             this.delayError = z;
         }
 
-        @Override // io.reactivex.CompletableObserver
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.setOnce(this, disposable)) {
                 this.downstream.onSubscribe(this);
             }
         }
 
-        @Override // io.reactivex.CompletableObserver, io.reactivex.MaybeObserver
+        @Override
         public void onComplete() {
             DisposableHelper.replace(this, this.scheduler.scheduleDirect(this, this.delay, this.unit));
         }
 
-        @Override // io.reactivex.CompletableObserver
+        @Override
         public void onError(Throwable th) {
             this.error = th;
             DisposableHelper.replace(this, this.scheduler.scheduleDirect(this, this.delayError ? this.delay : 0L, this.unit));
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             DisposableHelper.dispose(this);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return DisposableHelper.isDisposed(get());
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             Throwable th = this.error;
             this.error = null;

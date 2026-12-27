@@ -11,7 +11,6 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class LayoutEmploymentInfoBinding implements ViewBinding {
     public final ConstraintLayout itemBlacklist;
     public final ConstraintLayout itemBonus;
@@ -93,7 +92,7 @@ public final class LayoutEmploymentInfoBinding implements ViewBinding {
         this.viewLockedRespect = viewLockedRespect;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

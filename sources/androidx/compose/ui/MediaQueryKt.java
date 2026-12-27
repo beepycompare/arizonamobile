@@ -13,19 +13,16 @@ import com.google.android.gms.actions.SearchIntents;
 import kotlin.Metadata;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
-/* compiled from: MediaQuery.kt */
 @Metadata(d1 = {"\u00002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\u001a&\u0010\u0007\u001a\u00020\b2\u0017\u0010\t\u001a\u0013\u0012\u0004\u0012\u00020\u0002\u0012\u0004\u0012\u00020\b0\n¢\u0006\u0002\b\u000bH\u0007¢\u0006\u0002\u0010\f\u001a,\u0010\r\u001a\b\u0012\u0004\u0012\u00020\b0\u000e2\u0017\u0010\t\u001a\u0013\u0012\u0004\u0012\u00020\u0002\u0012\u0004\u0012\u00020\b0\n¢\u0006\u0002\b\u000bH\u0007¢\u0006\u0002\u0010\u000f\u001a&\u0010\u0007\u001a\u00020\b*\u00020\u00102\u0017\u0010\t\u001a\u0013\u0012\u0004\u0012\u00020\u0002\u0012\u0004\u0012\u00020\b0\n¢\u0006\u0002\b\u000bH\u0087\b\u001a&\u0010\u0007\u001a\u00020\b*\u00020\u00112\u0017\u0010\t\u001a\u0013\u0012\u0004\u0012\u00020\u0002\u0012\u0004\u0012\u00020\b0\n¢\u0006\u0002\b\u000bH\u0087\b\"\"\u0010\u0000\u001a\b\u0012\u0004\u0012\u00020\u00020\u00018\u0006X\u0087\u0004¢\u0006\u000e\n\u0000\u0012\u0004\b\u0003\u0010\u0004\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u0012²\u0006\u001b\u0010\u0013\u001a\u0013\u0012\u0004\u0012\u00020\u0002\u0012\u0004\u0012\u00020\b0\n¢\u0006\u0002\b\u000bX\u008a\u0084\u0002"}, d2 = {"LocalUiMediaScope", "Landroidx/compose/runtime/ProvidableCompositionLocal;", "Landroidx/compose/ui/UiMediaScope;", "getLocalUiMediaScope$annotations", "()V", "getLocalUiMediaScope", "()Landroidx/compose/runtime/ProvidableCompositionLocal;", "mediaQuery", "", SearchIntents.EXTRA_QUERY, "Lkotlin/Function1;", "Lkotlin/ExtensionFunctionType;", "(Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;I)Z", "derivedMediaQuery", "Landroidx/compose/runtime/State;", "(Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;I)Landroidx/compose/runtime/State;", "Landroidx/compose/runtime/CompositionLocalAccessorScope;", "Landroidx/compose/ui/node/CompositionLocalConsumerModifierNode;", "ui", "currentQuery"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class MediaQueryKt {
-    private static final ProvidableCompositionLocal<UiMediaScope> LocalUiMediaScope = CompositionLocalKt.staticCompositionLocalOf(new Function0<UiMediaScope>() { // from class: androidx.compose.ui.MediaQueryKt$LocalUiMediaScope$1
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // kotlin.jvm.functions.Function0
+    private static final ProvidableCompositionLocal<UiMediaScope> LocalUiMediaScope = CompositionLocalKt.staticCompositionLocalOf(new Function0<UiMediaScope>() {
+        @Override
         public final UiMediaScope invoke() {
             throw new IllegalStateException("CompositionLocal LocalUiMediaScope not present".toString());
         }
     });
 
-    public static /* synthetic */ void getLocalUiMediaScope$annotations() {
+    public static void getLocalUiMediaScope$annotations() {
     }
 
     public static final ProvidableCompositionLocal<UiMediaScope> getLocalUiMediaScope() {
@@ -62,16 +59,12 @@ public final class MediaQueryKt {
         boolean changed = composer.changed(uiMediaScope);
         Object rememberedValue = composer.rememberedValue();
         if (changed || rememberedValue == Composer.Companion.getEmpty()) {
-            rememberedValue = SnapshotStateKt.derivedStateOf(new Function0<Boolean>() { // from class: androidx.compose.ui.MediaQueryKt$derivedMediaQuery$1$1
-                /* JADX INFO: Access modifiers changed from: package-private */
-                /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-                /* JADX WARN: Multi-variable type inference failed */
+            rememberedValue = SnapshotStateKt.derivedStateOf(new Function0<Boolean>() {
                 {
                     super(0);
                 }
 
-                /* JADX WARN: Can't rename method to resolve collision */
-                @Override // kotlin.jvm.functions.Function0
+                @Override
                 public final Boolean invoke() {
                     Function1 derivedMediaQuery$lambda$0;
                     derivedMediaQuery$lambda$0 = MediaQueryKt.derivedMediaQuery$lambda$0(rememberUpdatedState);
@@ -97,7 +90,6 @@ public final class MediaQueryKt {
         return function1.invoke(CompositionLocalConsumerModifierNodeKt.currentValueOf(compositionLocalConsumerModifierNode, getLocalUiMediaScope())).booleanValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Function1<UiMediaScope, Boolean> derivedMediaQuery$lambda$0(State<? extends Function1<? super UiMediaScope, Boolean>> state) {
         return (Function1) state.getValue();
     }

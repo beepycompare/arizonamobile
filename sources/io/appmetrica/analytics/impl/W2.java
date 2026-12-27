@@ -1,13 +1,10 @@
 package io.appmetrica.analytics.impl;
-/* loaded from: classes5.dex */
 public abstract class W2 {
+    public final InterfaceC0672w2 f822a;
 
-    /* renamed from: a  reason: collision with root package name */
-    public final InterfaceC0671w2 f823a;
-
-    public W2(InterfaceC0671w2 interfaceC0671w2) {
-        this.f823a = interfaceC0671w2;
+    public W2(InterfaceC0672w2 interfaceC0672w2) {
+        this.f822a = interfaceC0672w2;
     }
 
-    public abstract Io a(Go go, Io io2, InterfaceC0645v2 interfaceC0645v2);
+    public abstract Io a(Go go, Io io2, InterfaceC0646v2 interfaceC0646v2);
 }

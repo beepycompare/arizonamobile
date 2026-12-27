@@ -13,7 +13,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.event.R;
-/* loaded from: classes6.dex */
 public final class EventTaskItemBinding implements ViewBinding {
     public final ImageView bgImg;
     public final LinearLayout btnGet;
@@ -55,7 +54,7 @@ public final class EventTaskItemBinding implements ViewBinding {
         this.typeStory = cardView3;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

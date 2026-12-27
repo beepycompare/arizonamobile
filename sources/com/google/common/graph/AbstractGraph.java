@@ -3,54 +3,48 @@ package com.google.common.graph;
 import java.util.Set;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public abstract class AbstractGraph<N> extends AbstractBaseGraph<N> implements Graph<N> {
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.graph.AbstractBaseGraph, com.google.common.graph.BaseGraph
-    public /* bridge */ /* synthetic */ int degree(Object node) {
+    @Override
+    public int degree(Object node) {
         return super.degree(node);
     }
 
-    @Override // com.google.common.graph.AbstractBaseGraph, com.google.common.graph.BaseGraph
-    public /* bridge */ /* synthetic */ Set edges() {
+    @Override
+    public Set edges() {
         return super.edges();
     }
 
-    @Override // com.google.common.graph.AbstractBaseGraph, com.google.common.graph.BaseGraph
-    public /* bridge */ /* synthetic */ boolean hasEdgeConnecting(EndpointPair endpoints) {
+    @Override
+    public boolean hasEdgeConnecting(EndpointPair endpoints) {
         return super.hasEdgeConnecting(endpoints);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.graph.AbstractBaseGraph, com.google.common.graph.BaseGraph
-    public /* bridge */ /* synthetic */ boolean hasEdgeConnecting(Object nodeU, Object nodeV) {
+    @Override
+    public boolean hasEdgeConnecting(Object nodeU, Object nodeV) {
         return super.hasEdgeConnecting(nodeU, nodeV);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.graph.AbstractBaseGraph, com.google.common.graph.BaseGraph
-    public /* bridge */ /* synthetic */ int inDegree(Object node) {
+    @Override
+    public int inDegree(Object node) {
         return super.inDegree(node);
     }
 
-    @Override // com.google.common.graph.AbstractBaseGraph, com.google.common.graph.BaseGraph
-    public /* bridge */ /* synthetic */ ElementOrder incidentEdgeOrder() {
+    @Override
+    public ElementOrder incidentEdgeOrder() {
         return super.incidentEdgeOrder();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.graph.AbstractBaseGraph, com.google.common.graph.BaseGraph
-    public /* bridge */ /* synthetic */ Set incidentEdges(Object node) {
+    @Override
+    public Set incidentEdges(Object node) {
         return super.incidentEdges(node);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.graph.AbstractBaseGraph, com.google.common.graph.BaseGraph
-    public /* bridge */ /* synthetic */ int outDegree(Object node) {
+    @Override
+    public int outDegree(Object node) {
         return super.outDegree(node);
     }
 
-    @Override // com.google.common.graph.Graph
+    @Override
     public final boolean equals(@CheckForNull Object obj) {
         if (obj == this) {
             return true;
@@ -62,7 +56,7 @@ public abstract class AbstractGraph<N> extends AbstractBaseGraph<N> implements G
         return false;
     }
 
-    @Override // com.google.common.graph.Graph
+    @Override
     public final int hashCode() {
         return edges().hashCode();
     }

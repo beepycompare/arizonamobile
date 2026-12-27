@@ -9,7 +9,6 @@ import java.util.Iterator;
 import java.util.NavigableSet;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 abstract class AbstractSortedMultiset<E> extends AbstractMultiset<E> implements SortedMultiset<E> {
     @GwtTransient
     final Comparator<? super E> comparator;
@@ -23,28 +22,26 @@ abstract class AbstractSortedMultiset<E> extends AbstractMultiset<E> implements 
         this(Ordering.natural());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public AbstractSortedMultiset(Comparator<? super E> comparator) {
+    AbstractSortedMultiset(Comparator<? super E> comparator) {
         this.comparator = (Comparator) Preconditions.checkNotNull(comparator);
     }
 
-    @Override // com.google.common.collect.AbstractMultiset, com.google.common.collect.Multiset
+    @Override
     public NavigableSet<E> elementSet() {
         return (NavigableSet) super.elementSet();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.AbstractMultiset
+    @Override
     public NavigableSet<E> createElementSet() {
         return new SortedMultisets.NavigableElementSet(this);
     }
 
-    @Override // com.google.common.collect.SortedMultiset, com.google.common.collect.SortedIterable
+    @Override
     public Comparator<? super E> comparator() {
         return this.comparator;
     }
 
-    @Override // com.google.common.collect.SortedMultiset
+    @Override
     @CheckForNull
     public Multiset.Entry<E> firstEntry() {
         Iterator<Multiset.Entry<E>> entryIterator = entryIterator();
@@ -54,7 +51,7 @@ abstract class AbstractSortedMultiset<E> extends AbstractMultiset<E> implements 
         return null;
     }
 
-    @Override // com.google.common.collect.SortedMultiset
+    @Override
     @CheckForNull
     public Multiset.Entry<E> lastEntry() {
         Iterator<Multiset.Entry<E>> descendingEntryIterator = descendingEntryIterator();
@@ -64,7 +61,7 @@ abstract class AbstractSortedMultiset<E> extends AbstractMultiset<E> implements 
         return null;
     }
 
-    @Override // com.google.common.collect.SortedMultiset
+    @Override
     @CheckForNull
     public Multiset.Entry<E> pollFirstEntry() {
         Iterator<Multiset.Entry<E>> entryIterator = entryIterator();
@@ -77,7 +74,7 @@ abstract class AbstractSortedMultiset<E> extends AbstractMultiset<E> implements 
         return null;
     }
 
-    @Override // com.google.common.collect.SortedMultiset
+    @Override
     @CheckForNull
     public Multiset.Entry<E> pollLastEntry() {
         Iterator<Multiset.Entry<E>> descendingEntryIterator = descendingEntryIterator();
@@ -90,7 +87,7 @@ abstract class AbstractSortedMultiset<E> extends AbstractMultiset<E> implements 
         return null;
     }
 
-    @Override // com.google.common.collect.SortedMultiset
+    @Override
     public SortedMultiset<E> subMultiset(@ParametricNullness E fromElement, BoundType fromBoundType, @ParametricNullness E toElement, BoundType toBoundType) {
         Preconditions.checkNotNull(fromBoundType);
         Preconditions.checkNotNull(toBoundType);
@@ -101,7 +98,7 @@ abstract class AbstractSortedMultiset<E> extends AbstractMultiset<E> implements 
         return Multisets.iteratorImpl(descendingMultiset());
     }
 
-    @Override // com.google.common.collect.SortedMultiset
+    @Override
     public SortedMultiset<E> descendingMultiset() {
         SortedMultiset<E> sortedMultiset = this.descendingMultiset;
         if (sortedMultiset == null) {
@@ -113,18 +110,18 @@ abstract class AbstractSortedMultiset<E> extends AbstractMultiset<E> implements 
     }
 
     SortedMultiset<E> createDescendingMultiset() {
-        return new DescendingMultiset<E>() { // from class: com.google.common.collect.AbstractSortedMultiset.1DescendingMultisetImpl
-            @Override // com.google.common.collect.DescendingMultiset
+        return new DescendingMultiset<E>() {
+            @Override
             SortedMultiset<E> forwardMultiset() {
                 return AbstractSortedMultiset.this;
             }
 
-            @Override // com.google.common.collect.DescendingMultiset
+            @Override
             Iterator<Multiset.Entry<E>> entryIterator() {
                 return AbstractSortedMultiset.this.descendingEntryIterator();
             }
 
-            @Override // com.google.common.collect.DescendingMultiset, com.google.common.collect.ForwardingCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+            @Override
             public Iterator<E> iterator() {
                 return AbstractSortedMultiset.this.descendingIterator();
             }

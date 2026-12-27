@@ -6,7 +6,6 @@ import android.util.AttributeSet;
 import android.view.View;
 import android.widget.ImageView;
 import androidx.preference.R;
-/* loaded from: classes3.dex */
 public class PreferenceImageView extends ImageView {
     private int mMaxHeight;
     private int mMaxWidth;
@@ -29,29 +28,29 @@ public class PreferenceImageView extends ImageView {
         obtainStyledAttributes.recycle();
     }
 
-    @Override // android.widget.ImageView
+    @Override
     public void setMaxWidth(int i) {
         this.mMaxWidth = i;
         super.setMaxWidth(i);
     }
 
-    @Override // android.widget.ImageView
+    @Override
     public int getMaxWidth() {
         return this.mMaxWidth;
     }
 
-    @Override // android.widget.ImageView
+    @Override
     public void setMaxHeight(int i) {
         this.mMaxHeight = i;
         super.setMaxHeight(i);
     }
 
-    @Override // android.widget.ImageView
+    @Override
     public int getMaxHeight() {
         return this.mMaxHeight;
     }
 
-    @Override // android.widget.ImageView, android.view.View
+    @Override
     protected void onMeasure(int i, int i2) {
         int mode = View.MeasureSpec.getMode(i);
         if (mode == Integer.MIN_VALUE || mode == 0) {

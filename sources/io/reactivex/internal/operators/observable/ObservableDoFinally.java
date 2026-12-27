@@ -9,7 +9,6 @@ import io.reactivex.internal.disposables.DisposableHelper;
 import io.reactivex.internal.fuseable.QueueDisposable;
 import io.reactivex.internal.observers.BasicIntQueueDisposable;
 import io.reactivex.plugins.RxJavaPlugins;
-/* loaded from: classes5.dex */
 public final class ObservableDoFinally<T> extends AbstractObservableWithUpstream<T, T> {
     final Action onFinally;
 
@@ -18,12 +17,11 @@ public final class ObservableDoFinally<T> extends AbstractObservableWithUpstream
         this.onFinally = action;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     protected void subscribeActual(Observer<? super T> observer) {
         this.source.subscribe(new DoFinallyObserver(observer, this.onFinally));
     }
 
-    /* loaded from: classes5.dex */
     static final class DoFinallyObserver<T> extends BasicIntQueueDisposable<T> implements Observer<T> {
         private static final long serialVersionUID = 4109457741734051389L;
         final Observer<? super T> downstream;
@@ -37,7 +35,7 @@ public final class ObservableDoFinally<T> extends AbstractObservableWithUpstream
             this.onFinally = action;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -48,35 +46,35 @@ public final class ObservableDoFinally<T> extends AbstractObservableWithUpstream
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             this.downstream.onNext(t);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             this.downstream.onError(th);
             runFinally();
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             this.downstream.onComplete();
             runFinally();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.upstream.dispose();
             runFinally();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.upstream.isDisposed();
         }
 
-        @Override // io.reactivex.internal.fuseable.QueueFuseable
+        @Override
         public int requestFusion(int i) {
             QueueDisposable<T> queueDisposable = this.qd;
             if (queueDisposable == null || (i & 4) != 0) {
@@ -89,17 +87,17 @@ public final class ObservableDoFinally<T> extends AbstractObservableWithUpstream
             return requestFusion;
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public void clear() {
             this.qd.clear();
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public boolean isEmpty() {
             return this.qd.isEmpty();
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public T poll() throws Exception {
             T poll = this.qd.poll();
             if (poll == null && this.syncFused) {

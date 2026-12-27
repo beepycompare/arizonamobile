@@ -4,11 +4,8 @@ import io.appmetrica.analytics.coreutils.internal.ApiKeyUtils;
 import io.appmetrica.analytics.coreutils.internal.StringUtils;
 import io.appmetrica.analytics.logger.appmetrica.internal.PublicLogger;
 import java.util.HashMap;
-/* loaded from: classes5.dex */
 public abstract class LoggerStorage {
-
-    /* renamed from: a  reason: collision with root package name */
-    private static HashMap f367a = new HashMap();
+    private static HashMap f366a = new HashMap();
     private static final Object b = new Object();
     private static volatile PublicLogger c = PublicLogger.getAnonymousInstance();
 
@@ -26,13 +23,13 @@ public abstract class LoggerStorage {
         if (StringUtils.isNullOrEmpty(str)) {
             return PublicLogger.getAnonymousInstance();
         }
-        PublicLogger publicLogger2 = (PublicLogger) f367a.get(str);
+        PublicLogger publicLogger2 = (PublicLogger) f366a.get(str);
         if (publicLogger2 == null) {
             synchronized (b) {
-                publicLogger = (PublicLogger) f367a.get(str);
+                publicLogger = (PublicLogger) f366a.get(str);
                 if (publicLogger == null) {
                     publicLogger = new PublicLogger(ApiKeyUtils.createPartialApiKey(str));
-                    f367a.put(str, publicLogger);
+                    f366a.put(str, publicLogger);
                 }
             }
             return publicLogger;
@@ -41,7 +38,7 @@ public abstract class LoggerStorage {
     }
 
     public static void unsetPublicLoggers() {
-        f367a = new HashMap();
+        f366a = new HashMap();
         c = PublicLogger.getAnonymousInstance();
     }
 }

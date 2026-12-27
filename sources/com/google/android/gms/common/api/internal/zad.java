@@ -5,10 +5,7 @@ import android.os.RemoteException;
 import com.google.android.gms.common.api.ApiException;
 import com.google.android.gms.common.api.Status;
 import com.google.android.gms.tasks.TaskCompletionSource;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
-public abstract class zad extends zac {
+abstract class zad extends zac {
     protected final TaskCompletionSource zaa;
 
     public zad(int i, TaskCompletionSource taskCompletionSource) {
@@ -16,21 +13,21 @@ public abstract class zad extends zac {
         this.zaa = taskCompletionSource;
     }
 
-    @Override // com.google.android.gms.common.api.internal.zai
+    @Override
     public final void zad(Status status) {
         this.zaa.trySetException(new ApiException(status));
     }
 
-    @Override // com.google.android.gms.common.api.internal.zai
+    @Override
     public final void zae(Exception exc) {
         this.zaa.trySetException(exc);
     }
 
-    @Override // com.google.android.gms.common.api.internal.zai
+    @Override
     public void zaf(zaaa zaaaVar, boolean z) {
     }
 
-    @Override // com.google.android.gms.common.api.internal.zai
+    @Override
     public final void zag(zabk zabkVar) throws DeadObjectException {
         try {
             zah(zabkVar);

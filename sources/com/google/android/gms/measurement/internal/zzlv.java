@@ -3,18 +3,14 @@ package com.google.android.gms.measurement.internal;
 import android.os.Bundle;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import java.util.Objects;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
-public final class zzlv implements Runnable {
-    final /* synthetic */ Bundle zza;
-    final /* synthetic */ zzlu zzb;
-    final /* synthetic */ zzlu zzc;
-    final /* synthetic */ long zzd;
-    final /* synthetic */ zzmb zze;
+final class zzlv implements Runnable {
+    final Bundle zza;
+    final zzlu zzb;
+    final zzlu zzc;
+    final long zzd;
+    final zzmb zze;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzlv(zzmb zzmbVar, Bundle bundle, zzlu zzluVar, zzlu zzluVar2, long j) {
+    zzlv(zzmb zzmbVar, Bundle bundle, zzlu zzluVar, zzlu zzluVar2, long j) {
         this.zza = bundle;
         this.zzb = zzluVar;
         this.zzc = zzluVar2;
@@ -23,7 +19,7 @@ public final class zzlv implements Runnable {
         this.zze = zzmbVar;
     }
 
-    @Override // java.lang.Runnable
+    @Override
     public final void run() {
         Bundle bundle = this.zza;
         bundle.remove(FirebaseAnalytics.Param.SCREEN_NAME);

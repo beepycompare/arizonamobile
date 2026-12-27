@@ -10,16 +10,13 @@ import java.util.regex.Pattern;
 import javax.annotation.CheckForNull;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class Splitter {
     private final int limit;
     private final boolean omitEmptyStrings;
     private final Strategy strategy;
     private final CharMatcher trimmer;
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public interface Strategy {
+    private interface Strategy {
         Iterator<String> iterator(Splitter splitter, CharSequence toSplit);
     }
 
@@ -40,16 +37,16 @@ public final class Splitter {
 
     public static Splitter on(final CharMatcher separatorMatcher) {
         Preconditions.checkNotNull(separatorMatcher);
-        return new Splitter(new Strategy() { // from class: com.google.common.base.Splitter.1
-            @Override // com.google.common.base.Splitter.Strategy
+        return new Splitter(new Strategy() {
+            @Override
             public SplittingIterator iterator(Splitter splitter, final CharSequence toSplit) {
-                return new SplittingIterator(splitter, toSplit) { // from class: com.google.common.base.Splitter.1.1
-                    @Override // com.google.common.base.Splitter.SplittingIterator
+                return new SplittingIterator(splitter, toSplit) {
+                    @Override
                     int separatorEnd(int separatorPosition) {
                         return separatorPosition + 1;
                     }
 
-                    @Override // com.google.common.base.Splitter.SplittingIterator
+                    @Override
                     int separatorStart(int start) {
                         return CharMatcher.this.indexIn(this.toSplit, start);
                     }
@@ -63,32 +60,51 @@ public final class Splitter {
         if (separator.length() == 1) {
             return on(separator.charAt(0));
         }
-        return new Splitter(new Strategy() { // from class: com.google.common.base.Splitter.2
-            @Override // com.google.common.base.Splitter.Strategy
+        return new Splitter(new Strategy() {
+            @Override
             public SplittingIterator iterator(Splitter splitter, CharSequence toSplit) {
-                return new SplittingIterator(splitter, toSplit) { // from class: com.google.common.base.Splitter.2.1
-                    /* JADX WARN: Code restructure failed: missing block: B:8:0x0026, code lost:
-                        r6 = r6 + 1;
-                     */
-                    @Override // com.google.common.base.Splitter.SplittingIterator
+                return new SplittingIterator(splitter, toSplit) {
+                    @Override
                     /*
                         Code decompiled incorrectly, please refer to instructions dump.
+                        To view partially-correct add '--show-bad-code' argument
                     */
-                    public int separatorStart(int start) {
-                        int length = separator.length();
-                        int length2 = this.toSplit.length() - length;
-                        while (start <= length2) {
-                            for (int i = 0; i < length; i++) {
-                                if (this.toSplit.charAt(i + start) != separator.charAt(i)) {
-                                    break;
-                                }
-                            }
-                            return start;
-                        }
-                        return -1;
+                    public int separatorStart(int r6) {
+                        /*
+                            r5 = this;
+                            com.google.common.base.Splitter$2 r0 = com.google.common.base.Splitter.AnonymousClass2.this
+                            java.lang.String r0 = r1
+                            int r0 = r0.length()
+                            java.lang.CharSequence r1 = r5.toSplit
+                            int r1 = r1.length()
+                            int r1 = r1 - r0
+                        Lf:
+                            if (r6 > r1) goto L2d
+                            r2 = 0
+                        L12:
+                            if (r2 >= r0) goto L2c
+                            java.lang.CharSequence r3 = r5.toSplit
+                            int r4 = r2 + r6
+                            char r3 = r3.charAt(r4)
+                            com.google.common.base.Splitter$2 r4 = com.google.common.base.Splitter.AnonymousClass2.this
+                            java.lang.String r4 = r1
+                            char r4 = r4.charAt(r2)
+                            if (r3 == r4) goto L29
+                            int r6 = r6 + 1
+                            goto Lf
+                        L29:
+                            int r2 = r2 + 1
+                            goto L12
+                        L2c:
+                            return r6
+                        L2d:
+                            r5 = -1
+                            return r5
+                        */
+                        throw new UnsupportedOperationException("Method not decompiled: com.google.common.base.Splitter.AnonymousClass2.AnonymousClass1.separatorStart(int):int");
                     }
 
-                    @Override // com.google.common.base.Splitter.SplittingIterator
+                    @Override
                     public int separatorEnd(int separatorPosition) {
                         return separatorPosition + separator.length();
                     }
@@ -103,18 +119,18 @@ public final class Splitter {
 
     static Splitter onPatternInternal(final CommonPattern separatorPattern) {
         Preconditions.checkArgument(!separatorPattern.matcher("").matches(), "The pattern may not match the empty string: %s", separatorPattern);
-        return new Splitter(new Strategy() { // from class: com.google.common.base.Splitter.3
-            @Override // com.google.common.base.Splitter.Strategy
+        return new Splitter(new Strategy() {
+            @Override
             public SplittingIterator iterator(final Splitter splitter, CharSequence toSplit) {
                 final CommonMatcher matcher = CommonPattern.this.matcher(toSplit);
-                return new SplittingIterator(this, splitter, toSplit) { // from class: com.google.common.base.Splitter.3.1
-                    final /* synthetic */ AnonymousClass3 this$0;
+                return new SplittingIterator(this, splitter, toSplit) {
+                    final AnonymousClass3 this$0;
 
                     {
                         this.this$0 = this;
                     }
 
-                    @Override // com.google.common.base.Splitter.SplittingIterator
+                    @Override
                     public int separatorStart(int start) {
                         if (matcher.find(start)) {
                             return matcher.start();
@@ -122,7 +138,7 @@ public final class Splitter {
                         return -1;
                     }
 
-                    @Override // com.google.common.base.Splitter.SplittingIterator
+                    @Override
                     public int separatorEnd(int separatorPosition) {
                         return matcher.end();
                     }
@@ -137,16 +153,16 @@ public final class Splitter {
 
     public static Splitter fixedLength(final int length) {
         Preconditions.checkArgument(length > 0, "The length may not be less than 1");
-        return new Splitter(new Strategy() { // from class: com.google.common.base.Splitter.4
-            @Override // com.google.common.base.Splitter.Strategy
+        return new Splitter(new Strategy() {
+            @Override
             public SplittingIterator iterator(final Splitter splitter, CharSequence toSplit) {
-                return new SplittingIterator(splitter, toSplit) { // from class: com.google.common.base.Splitter.4.1
-                    @Override // com.google.common.base.Splitter.SplittingIterator
+                return new SplittingIterator(splitter, toSplit) {
+                    @Override
                     public int separatorEnd(int separatorPosition) {
                         return separatorPosition;
                     }
 
-                    @Override // com.google.common.base.Splitter.SplittingIterator
+                    @Override
                     public int separatorStart(int start) {
                         int i = start + length;
                         if (i < this.toSplit.length()) {
@@ -179,14 +195,14 @@ public final class Splitter {
 
     public Iterable<String> split(final CharSequence sequence) {
         Preconditions.checkNotNull(sequence);
-        return new Iterable<String>(this) { // from class: com.google.common.base.Splitter.5
-            final /* synthetic */ Splitter this$0;
+        return new Iterable<String>(this) {
+            final Splitter this$0;
 
             {
                 this.this$0 = this;
             }
 
-            @Override // java.lang.Iterable
+            @Override
             public Iterator<String> iterator() {
                 return this.this$0.splittingIterator(sequence);
             }
@@ -197,7 +213,6 @@ public final class Splitter {
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public Iterator<String> splittingIterator(CharSequence sequence) {
         return this.strategy.iterator(this, sequence);
     }
@@ -224,7 +239,6 @@ public final class Splitter {
         return new MapSplitter(keyValueSplitter);
     }
 
-    /* loaded from: classes4.dex */
     public static final class MapSplitter {
         private static final String INVALID_ENTRY_MESSAGE = "Chunk [%s] is not a valid entry";
         private final Splitter entrySplitter;
@@ -250,7 +264,6 @@ public final class Splitter {
         }
     }
 
-    /* loaded from: classes4.dex */
     private static abstract class SplittingIterator extends AbstractIterator<String> {
         int limit;
         int offset = 0;
@@ -269,8 +282,7 @@ public final class Splitter {
             this.toSplit = toSplit;
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // com.google.common.base.AbstractIterator
+        @Override
         @CheckForNull
         public String computeNext() {
             int separatorStart;

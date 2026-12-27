@@ -16,7 +16,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class MainInventoryBinding implements ViewBinding {
     public final AppCompatImageView btnBack;
     public final AppCompatButton btnMedbook;
@@ -98,7 +97,7 @@ public final class MainInventoryBinding implements ViewBinding {
         this.viewLine = viewLine;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

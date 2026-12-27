@@ -18,7 +18,6 @@ import androidx.media3.common.MimeTypes;
 import androidx.media3.common.Player;
 import androidx.media3.exoplayer.ExoPlayer;
 import androidx.savedstate.serialization.ClassDiscriminatorModeKt;
-import com.arizona.game.BuildConfig;
 import com.google.common.net.HttpHeaders;
 import java.io.File;
 import java.util.Set;
@@ -40,9 +39,8 @@ import ru.mrlargha.commonui.elements.authorization.domain.controller.Registratio
 import ru.mrlargha.commonui.elements.authorization.domain.controller.RegistrationVideoModeType;
 import ru.mrlargha.commonui.elements.authorization.presentation.InterfaceController;
 import ru.mrlargha.commonui.elements.authorization.presentation.InterfaceManager;
-/* compiled from: RegistrationVideoBackground.kt */
+import ru.mrlargha.commonui.utils.TokenManagerKt;
 @Metadata(d1 = {"\u0000X\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010\u000e\n\u0002\b\u001f\u0018\u0000 ?2\u00020\u00012\u00020\u0002:\u0002>?B\u0017\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\u0006\u0010\u0005\u001a\u00020\u0006¢\u0006\u0004\b\u0007\u0010\bJ\u0010\u0010\u0016\u001a\u00020\u00172\u0006\u0010\u0018\u001a\u00020\u0019H\u0016J\b\u0010\u001a\u001a\u00020\u0017H\u0016J\u0010\u0010\u001b\u001a\u00020\u00172\u0006\u0010\u001c\u001a\u00020\u0013H\u0016J\u000e\u0010\u001d\u001a\u00020\u00172\u0006\u0010\u001e\u001a\u00020\u000eJ\u0018\u0010\u001f\u001a\u00020\u00172\u0006\u0010 \u001a\u00020!2\u0006\u0010\"\u001a\u00020\u0006H\u0016J\u0010\u0010#\u001a\u00020\u00172\u0006\u0010$\u001a\u00020!H\u0002J\u0010\u0010%\u001a\u00020\u00172\u0006\u0010&\u001a\u00020!H\u0002J\u0010\u0010'\u001a\u00020\u00172\u0006\u0010(\u001a\u00020!H\u0002J\u0010\u0010)\u001a\u00020\u00172\u0006\u0010 \u001a\u00020!H\u0002J\b\u0010*\u001a\u00020\u0017H\u0002J\u0010\u0010+\u001a\u00020\u00172\u0006\u0010 \u001a\u00020!H\u0002J\u0018\u0010,\u001a\u00020\u00172\u0006\u0010-\u001a\u00020\u00062\u0006\u0010 \u001a\u00020!H\u0002J\u0010\u0010.\u001a\u00020\u00172\u0006\u0010 \u001a\u00020!H\u0002J\u0010\u0010/\u001a\u00020\u00172\u0006\u0010 \u001a\u00020!H\u0002J\n\u00100\u001a\u0004\u0018\u00010!H\u0002J\u0006\u00101\u001a\u00020\fJ\b\u00102\u001a\u00020\u0017H\u0002J\b\u00103\u001a\u00020\u0017H\u0002J\u0010\u00104\u001a\u00020\u00172\u0006\u00105\u001a\u00020!H\u0002J\b\u00106\u001a\u00020\u0017H\u0002J\b\u00107\u001a\u00020\u0017H\u0002J\u0006\u00108\u001a\u00020\u0017J\u000f\u00109\u001a\u0004\u0018\u00010\u0017H\u0002¢\u0006\u0002\u0010:J\u0006\u0010;\u001a\u00020\u0017J\b\u0010<\u001a\u00020\u0017H\u0002J\u0010\u0010=\u001a\u00020\u00172\u0006\u0010\u001c\u001a\u00020\u0013H\u0016R\u000e\u0010\t\u001a\u00020\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u000eX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0010X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\u0010X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0013X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0014\u001a\u0004\u0018\u00010\u0015X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006@"}, d2 = {"Lru/mrlargha/commonui/elements/authorization/presentation/screen/RegistrationVideoBackground;", "Lru/mrlargha/commonui/core/SAMPUIElement;", "Lru/mrlargha/commonui/elements/authorization/presentation/InterfaceController;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "<init>", "(Landroid/app/Activity;I)V", "videoBackground", "Landroidx/constraintlayout/widget/ConstraintLayout;", "videoBackgroundBinding", "Lru/mrlargha/commonui/databinding/BackgroundVideoBinding;", "lastChoseVideo", "Lru/mrlargha/commonui/elements/authorization/domain/controller/RegistrationVideoModeType;", "sharedPref", "Landroid/content/SharedPreferences;", "sharedPreferencesUI", "isVisible", "", "player", "Landroidx/media3/exoplayer/ExoPlayer;", "onRemovedFromStore", "", "reason", "Lru/mrlargha/commonui/core/cache/UIElementEvictionReason;", "onRemovedFromAuthorizationFlow", "setVisibility", "visible", "selectVideoMode", "videoMode", "onBackendMessageHandled", "data", "", "subId", "preload", "flavorType", "gameFlavorType", ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "setAwaitText", "text", "pushSelectSpawnData", "showAuthInterface", "pushRecoveryResponse", "pushAuthServerInfo", "actionId", "pushRegistrationAccountResponse", "pushPedSettingsResponse", "getSAMPPath", "getMainBinding", "stopVideo", "releasePlayer", "setVideo", "filename", "initialize", "setListeners", "turnVideoPlay", "checkVideoPlayStatus", "()Lkotlin/Unit;", "turnSound", "checkSoundStatus", "setVisible", "Spawner", "Companion", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class RegistrationVideoBackground extends SAMPUIElement implements InterfaceController {
     public static final Companion Companion = new Companion(null);
     public static final String SP_HAS_SOUND = "sp_has_sound";
@@ -55,11 +53,9 @@ public final class RegistrationVideoBackground extends SAMPUIElement implements 
     private final ConstraintLayout videoBackground;
     private final BackgroundVideoBinding videoBackgroundBinding;
 
-    /* compiled from: RegistrationVideoBackground.kt */
     @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
 
         static {
             int[] iArr = new int[RegistrationVideoModeType.values().length];
@@ -83,11 +79,10 @@ public final class RegistrationVideoBackground extends SAMPUIElement implements 
         }
     }
 
-    @Override // ru.mrlargha.commonui.elements.authorization.presentation.InterfaceController
+    @Override
     public void setVisible(boolean z) {
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public RegistrationVideoBackground(Activity targetActivity, int i) {
         super(targetActivity, i);
         Intrinsics.checkNotNullParameter(targetActivity, "targetActivity");
@@ -107,8 +102,8 @@ public final class RegistrationVideoBackground extends SAMPUIElement implements 
         this.sharedPreferencesUI = sharedPreferences2;
         InterfaceManager.Companion.putInterface(RegistrationInterfaceType.VIDEO_BACKGROUND.getId(), this);
         SAMPUIElement.addViewToConstraintLayout$default(this, constraintLayout, -1, -1, false, 8, null);
-        bind.exitButton.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.authorization.presentation.screen.RegistrationVideoBackground$$ExternalSyntheticLambda0
-            @Override // android.view.View.OnClickListener
+        bind.exitButton.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 SAMPUIElement.notifyClick$default(RegistrationVideoBackground.this, -1, -1, null, 4, null);
             }
@@ -116,19 +111,19 @@ public final class RegistrationVideoBackground extends SAMPUIElement implements 
         setListeners();
     }
 
-    @Override // ru.mrlargha.commonui.core.SAMPUIElement
+    @Override
     public void onRemovedFromStore(UIElementEvictionReason reason) {
         Intrinsics.checkNotNullParameter(reason, "reason");
         InterfaceManager.Companion.clearInterfaces();
         super.onRemovedFromStore(reason);
     }
 
-    @Override // ru.mrlargha.commonui.elements.authorization.presentation.InterfaceController
+    @Override
     public void onRemovedFromAuthorizationFlow() {
         stopVideo();
     }
 
-    @Override // ru.mrlargha.commonui.core.SAMPUIElement
+    @Override
     public void setVisibility(boolean z) {
         super.setVisibility(z);
         this.isVisible = z;
@@ -196,10 +191,11 @@ public final class RegistrationVideoBackground extends SAMPUIElement implements 
         initialize();
     }
 
-    @Override // ru.mrlargha.commonui.core.SAMPUIElement
+    @Override
     public void onBackendMessageHandled(String data, int i) {
         Intrinsics.checkNotNullParameter(data, "data");
         if (i == RegistrationServerResponse.AUTH_INIT.getId()) {
+            TokenManagerKt.resetLiveSession();
             this.sharedPreferencesUI.edit().putString("SERVER_ID", data).apply();
             showAuthInterface();
         } else if (i == RegistrationServerResponse.AUTH_SERVER_ID_INFO.getId()) {
@@ -224,6 +220,7 @@ public final class RegistrationVideoBackground extends SAMPUIElement implements 
     }
 
     private final void preload(String str) {
+        TokenManagerKt.resetLiveSession();
         gameFlavorType(str);
         selectVideoMode(RegistrationVideoModeType.VIDEO_AUTHORIZATION);
         BackgroundVideoBinding backgroundVideoBinding = this.videoBackgroundBinding;
@@ -234,7 +231,7 @@ public final class RegistrationVideoBackground extends SAMPUIElement implements 
 
     private final void gameFlavorType(String str) {
         SharedPreferences.Editor edit = this.sharedPref.edit();
-        if (Intrinsics.areEqual(str, BuildConfig.FLAVOR)) {
+        if (Intrinsics.areEqual(str, "arizona")) {
             edit.putBoolean("isArizonaType", true);
         } else if (Intrinsics.areEqual(str, "rodina")) {
             edit.putBoolean("isArizonaType", false);
@@ -367,14 +364,14 @@ public final class RegistrationVideoBackground extends SAMPUIElement implements 
 
     private final void setListeners() {
         BackgroundVideoBinding backgroundVideoBinding = this.videoBackgroundBinding;
-        backgroundVideoBinding.btnPlay.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.authorization.presentation.screen.RegistrationVideoBackground$$ExternalSyntheticLambda1
-            @Override // android.view.View.OnClickListener
+        backgroundVideoBinding.btnPlay.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 RegistrationVideoBackground.this.turnVideoPlay();
             }
         });
-        backgroundVideoBinding.btnSound.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.authorization.presentation.screen.RegistrationVideoBackground$$ExternalSyntheticLambda2
-            @Override // android.view.View.OnClickListener
+        backgroundVideoBinding.btnSound.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 RegistrationVideoBackground.this.turnSound();
             }
@@ -434,29 +431,25 @@ public final class RegistrationVideoBackground extends SAMPUIElement implements 
         backgroundVideoBinding.ivSound.setImageTintList(null);
     }
 
-    /* compiled from: RegistrationVideoBackground.kt */
     @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\"\n\u0002\u0018\u0002\n\u0002\b\u0003\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0018\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\tH\u0016R\u001a\u0010\n\u001a\b\u0012\u0004\u0012\u00020\f0\u000bX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000e¨\u0006\u000f"}, d2 = {"Lru/mrlargha/commonui/elements/authorization/presentation/screen/RegistrationVideoBackground$Spawner;", "Lru/mrlargha/commonui/core/UIElementAbstractSpawner;", "<init>", "()V", "create", "Lru/mrlargha/commonui/core/SAMPUIElement;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "correctIds", "", "Lru/mrlargha/commonui/core/UIElementID;", "getCorrectIds", "()Ljava/util/Set;", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Spawner extends UIElementAbstractSpawner {
         private final Set<UIElementID> correctIds = SetsKt.setOf(UIElementID.AUTHORIZATION);
 
-        @Override // ru.mrlargha.commonui.core.UIElementAbstractSpawner
+        @Override
         public SAMPUIElement create(Activity targetActivity, int i) {
             Intrinsics.checkNotNullParameter(targetActivity, "targetActivity");
             return new RegistrationVideoBackground(targetActivity, i);
         }
 
-        @Override // ru.mrlargha.commonui.core.UIElementAbstractSpawner
+        @Override
         public Set<UIElementID> getCorrectIds() {
             return this.correctIds;
         }
     }
 
-    /* compiled from: RegistrationVideoBackground.kt */
     @Metadata(d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0002\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000¨\u0006\u0007"}, d2 = {"Lru/mrlargha/commonui/elements/authorization/presentation/screen/RegistrationVideoBackground$Companion;", "", "<init>", "()V", "SP_IS_VIDEO_PLAY", "", "SP_HAS_SOUND", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

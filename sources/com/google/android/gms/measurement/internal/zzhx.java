@@ -6,18 +6,13 @@ import java.util.Objects;
 import java.util.concurrent.Callable;
 import java.util.concurrent.FutureTask;
 import java.util.concurrent.atomic.AtomicLong;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
-public final class zzhx extends FutureTask implements Comparable {
+final class zzhx extends FutureTask implements Comparable {
     final boolean zza;
-    final /* synthetic */ zzhz zzb;
+    final zzhz zzb;
     private final long zzc;
     private final String zzd;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzhx(zzhz zzhzVar, Runnable runnable, boolean z, String str) {
+    zzhx(zzhz zzhzVar, Runnable runnable, boolean z, String str) {
         super(runnable, null);
         AtomicLong atomicLong;
         Objects.requireNonNull(zzhzVar);
@@ -33,8 +28,8 @@ public final class zzhx extends FutureTask implements Comparable {
         }
     }
 
-    @Override // java.lang.Comparable
-    public final /* bridge */ /* synthetic */ int compareTo(Object obj) {
+    @Override
+    public final int compareTo(Object obj) {
         zzhx zzhxVar = (zzhx) obj;
         boolean z = zzhxVar.zza;
         boolean z2 = this.zza;
@@ -53,7 +48,7 @@ public final class zzhx extends FutureTask implements Comparable {
         return 0;
     }
 
-    @Override // java.util.concurrent.FutureTask
+    @Override
     protected final void setException(Throwable th) {
         Thread.UncaughtExceptionHandler defaultUncaughtExceptionHandler;
         this.zzb.zzu.zzaW().zzb().zzb(this.zzd, th);
@@ -63,9 +58,7 @@ public final class zzhx extends FutureTask implements Comparable {
         super.setException(th);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzhx(zzhz zzhzVar, Callable callable, boolean z, String str) {
+    zzhx(zzhz zzhzVar, Callable callable, boolean z, String str) {
         super(callable);
         AtomicLong atomicLong;
         Objects.requireNonNull(zzhzVar);

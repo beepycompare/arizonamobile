@@ -5,7 +5,6 @@ import androidx.constraintlayout.core.motion.utils.TypedValues;
 import com.google.firebase.crashlytics.internal.common.CommonUtils;
 import java.io.IOException;
 import java.io.InputStream;
-/* loaded from: classes4.dex */
 public class DevelopmentPlatformProvider {
     private static final String FLUTTER_ASSET_FILE = "flutter_assets/NOTICES.Z";
     private static final String FLUTTER_PLATFORM = "Flutter";
@@ -30,7 +29,6 @@ public class DevelopmentPlatformProvider {
         return CommonUtils.getResourcesIdentifier(context, UNITY_VERSION_FIELD, TypedValues.Custom.S_STRING) != 0;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public boolean assetFileExists(String str) {
         if (this.context.getAssets() == null) {
             return false;
@@ -53,9 +51,7 @@ public class DevelopmentPlatformProvider {
         return this.developmentPlatform;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public class DevelopmentPlatform {
+    private class DevelopmentPlatform {
         private final String developmentPlatform;
         private final String developmentPlatformVersion;
 

@@ -10,7 +10,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-/* loaded from: classes6.dex */
 public final class HudChickenGameItemBinding implements ViewBinding {
     public final CustomCardView bg;
     public final AppCompatImageView ivHeartIc;
@@ -26,7 +25,7 @@ public final class HudChickenGameItemBinding implements ViewBinding {
         this.tvHeartCount = tvHeartCount;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

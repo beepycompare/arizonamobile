@@ -10,11 +10,8 @@ import io.appmetrica.analytics.locationapi.internal.LastKnownLocationExtractorPr
 import io.appmetrica.analytics.locationapi.internal.LocationReceiver;
 import io.appmetrica.analytics.locationapi.internal.LocationReceiverProvider;
 import kotlin.jvm.internal.Intrinsics;
-/* loaded from: classes5.dex */
 public final class q implements LastKnownLocationExtractorProvider, LocationReceiverProvider {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final String f1347a = "location-passive-provider";
+    public final String f1346a = "location-passive-provider";
     public r b;
 
     public final r a(Context context, PermissionExtractor permissionExtractor, IHandlerExecutor iHandlerExecutor, LocationListener locationListener) {
@@ -38,17 +35,17 @@ public final class q implements LastKnownLocationExtractorProvider, LocationRece
         return rVar;
     }
 
-    @Override // io.appmetrica.analytics.locationapi.internal.LastKnownLocationExtractorProvider
+    @Override
     public final LastKnownLocationExtractor getExtractor(Context context, PermissionExtractor permissionExtractor, IHandlerExecutor iHandlerExecutor, LocationListener locationListener) {
         return c(context, permissionExtractor, iHandlerExecutor, locationListener);
     }
 
-    @Override // io.appmetrica.analytics.locationapi.internal.Identifiable
+    @Override
     public final String getIdentifier() {
-        return this.f1347a;
+        return this.f1346a;
     }
 
-    @Override // io.appmetrica.analytics.locationapi.internal.LocationReceiverProvider
+    @Override
     public final LocationReceiver getLocationReceiver(Context context, PermissionExtractor permissionExtractor, IHandlerExecutor iHandlerExecutor, LocationListener locationListener) {
         return c(context, permissionExtractor, iHandlerExecutor, locationListener);
     }

@@ -2,21 +2,17 @@ package com.google.android.gms.measurement.internal;
 
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicReference;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
-public final class zzkp implements Runnable {
-    final /* synthetic */ AtomicReference zza;
-    final /* synthetic */ zzlj zzb;
+final class zzkp implements Runnable {
+    final AtomicReference zza;
+    final zzlj zzb;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzkp(zzlj zzljVar, AtomicReference atomicReference) {
+    zzkp(zzlj zzljVar, AtomicReference atomicReference) {
         this.zza = atomicReference;
         Objects.requireNonNull(zzljVar);
         this.zzb = zzljVar;
     }
 
-    @Override // java.lang.Runnable
+    @Override
     public final void run() {
         AtomicReference atomicReference = this.zza;
         synchronized (atomicReference) {

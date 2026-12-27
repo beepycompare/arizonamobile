@@ -14,15 +14,13 @@ import android.view.View;
 import android.widget.TextView;
 import androidx.core.view.ContentInfoCompat;
 import androidx.core.view.ViewCompat;
-/* loaded from: classes.dex */
 final class AppCompatReceiveContentHelper {
     private static final String LOG_TAG = "ReceiveContent";
 
     private AppCompatReceiveContentHelper() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean maybeHandleMenuActionViaPerformReceiveContent(TextView textView, int i) {
+    static boolean maybeHandleMenuActionViaPerformReceiveContent(TextView textView, int i) {
         if (Build.VERSION.SDK_INT >= 31 || ViewCompat.getOnReceiveContentMimeTypes(textView) == null || !(i == 16908322 || i == 16908337)) {
             return false;
         }
@@ -34,8 +32,7 @@ final class AppCompatReceiveContentHelper {
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean maybeHandleDragEventViaPerformReceiveContent(View view, DragEvent dragEvent) {
+    static boolean maybeHandleDragEventViaPerformReceiveContent(View view, DragEvent dragEvent) {
         if (Build.VERSION.SDK_INT < 31 && dragEvent.getLocalState() == null && ViewCompat.getOnReceiveContentMimeTypes(view) != null) {
             Activity tryGetActivity = tryGetActivity(view);
             if (tryGetActivity == null) {
@@ -55,9 +52,7 @@ final class AppCompatReceiveContentHelper {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes.dex */
-    public static final class OnDropApi24Impl {
+    private static final class OnDropApi24Impl {
         private OnDropApi24Impl() {
         }
 

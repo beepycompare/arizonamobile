@@ -1,10 +1,8 @@
 package androidx.media3.datasource.cache;
 
-import androidx.media3.datasource.DataSourceUtil;
 import androidx.media3.datasource.DataSpec;
 import java.io.IOException;
 import java.io.InterruptedIOException;
-/* loaded from: classes2.dex */
 public final class CacheWriter {
     public static final int DEFAULT_BUFFER_SIZE_BYTES = 131072;
     private long bytesCached;
@@ -18,7 +16,6 @@ public final class CacheWriter {
     private final ProgressListener progressListener;
     private final byte[] temporaryBuffer;
 
-    /* loaded from: classes2.dex */
     public interface ProgressListener {
         void onProgress(long j, long j2, long j3);
     }
@@ -74,73 +71,104 @@ public final class CacheWriter {
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:17:0x003a  */
-    /* JADX WARN: Removed duplicated region for block: B:33:0x006f A[Catch: Exception -> 0x0068, TryCatch #0 {Exception -> 0x0068, blocks: (B:27:0x0064, B:33:0x006f, B:35:0x007d, B:37:0x0085), top: B:43:0x0064 }] */
-    /* JADX WARN: Removed duplicated region for block: B:37:0x0085 A[Catch: Exception -> 0x0068, TRY_LEAVE, TryCatch #0 {Exception -> 0x0068, blocks: (B:27:0x0064, B:33:0x006f, B:35:0x007d, B:37:0x0085), top: B:43:0x0064 }] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private long readBlockToCache(long j, long j2) throws IOException {
-        long j3;
-        int i;
-        boolean z = true;
-        boolean z2 = j + j2 == this.endPosition || j2 == -1;
-        if (j2 != -1) {
-            try {
-                j3 = this.dataSource.open(this.dataSpec.buildUpon().setPosition(j).setLength(j2).build());
-            } catch (Exception unused) {
-                DataSourceUtil.closeQuietly(this.dataSource);
-            }
-            if (!z) {
-                throwIfCanceled();
-                try {
-                    j3 = this.dataSource.open(this.dataSpec.buildUpon().setPosition(j).setLength(-1L).build());
-                } catch (Exception e) {
-                    DataSourceUtil.closeQuietly(this.dataSource);
-                    throw e;
-                }
-            }
-            if (z2 && j3 != -1) {
-                try {
-                    onRequestEndPosition(j3 + j);
-                } catch (Exception e2) {
-                    DataSourceUtil.closeQuietly(this.dataSource);
-                    throw e2;
-                }
-            }
-            i = 0;
-            int i2 = 0;
-            while (i != -1) {
-                throwIfCanceled();
-                CacheDataSource cacheDataSource = this.dataSource;
-                byte[] bArr = this.temporaryBuffer;
-                i = cacheDataSource.read(bArr, 0, bArr.length);
-                if (i != -1) {
-                    onNewBytesCached(i);
-                    i2 += i;
-                }
-            }
-            if (z2) {
-                onRequestEndPosition(j + i2);
-            }
-            this.dataSource.close();
-            return i2;
-        }
-        z = false;
-        j3 = -1;
-        if (!z) {
-        }
-        if (z2) {
-            onRequestEndPosition(j3 + j);
-        }
-        i = 0;
-        int i22 = 0;
-        while (i != -1) {
-        }
-        if (z2) {
-        }
-        this.dataSource.close();
-        return i22;
+    private long readBlockToCache(long r7, long r9) throws java.io.IOException {
+        /*
+            r6 = this;
+            long r0 = r7 + r9
+            long r2 = r6.endPosition
+            int r0 = (r0 > r2 ? 1 : (r0 == r2 ? 0 : -1))
+            r1 = 1
+            r2 = 0
+            r3 = -1
+            if (r0 == 0) goto L13
+            int r0 = (r9 > r3 ? 1 : (r9 == r3 ? 0 : -1))
+            if (r0 != 0) goto L11
+            goto L13
+        L11:
+            r0 = r2
+            goto L14
+        L13:
+            r0 = r1
+        L14:
+            int r5 = (r9 > r3 ? 1 : (r9 == r3 ? 0 : -1))
+            if (r5 == 0) goto L36
+            androidx.media3.datasource.DataSpec r5 = r6.dataSpec
+            androidx.media3.datasource.DataSpec$Builder r5 = r5.buildUpon()
+            androidx.media3.datasource.DataSpec$Builder r5 = r5.setPosition(r7)
+            androidx.media3.datasource.DataSpec$Builder r9 = r5.setLength(r9)
+            androidx.media3.datasource.DataSpec r9 = r9.build()
+            androidx.media3.datasource.cache.CacheDataSource r10 = r6.dataSource     // Catch: java.lang.Exception -> L31
+            long r9 = r10.open(r9)     // Catch: java.lang.Exception -> L31
+            goto L38
+        L31:
+            androidx.media3.datasource.cache.CacheDataSource r9 = r6.dataSource
+            androidx.media3.datasource.DataSourceUtil.closeQuietly(r9)
+        L36:
+            r1 = r2
+            r9 = r3
+        L38:
+            if (r1 != 0) goto L5d
+            r6.throwIfCanceled()
+            androidx.media3.datasource.DataSpec r9 = r6.dataSpec
+            androidx.media3.datasource.DataSpec$Builder r9 = r9.buildUpon()
+            androidx.media3.datasource.DataSpec$Builder r9 = r9.setPosition(r7)
+            androidx.media3.datasource.DataSpec$Builder r9 = r9.setLength(r3)
+            androidx.media3.datasource.DataSpec r9 = r9.build()
+            androidx.media3.datasource.cache.CacheDataSource r10 = r6.dataSource     // Catch: java.lang.Exception -> L56
+            long r9 = r10.open(r9)     // Catch: java.lang.Exception -> L56
+            goto L5d
+        L56:
+            r7 = move-exception
+            androidx.media3.datasource.cache.CacheDataSource r6 = r6.dataSource
+            androidx.media3.datasource.DataSourceUtil.closeQuietly(r6)
+            throw r7
+        L5d:
+            if (r0 == 0) goto L6a
+            int r1 = (r9 > r3 ? 1 : (r9 == r3 ? 0 : -1))
+            if (r1 == 0) goto L6a
+            long r9 = r9 + r7
+            r6.onRequestEndPosition(r9)     // Catch: java.lang.Exception -> L68
+            goto L6a
+        L68:
+            r7 = move-exception
+            goto L8b
+        L6a:
+            r9 = r2
+            r10 = r9
+        L6c:
+            r1 = -1
+            if (r9 == r1) goto L83
+            r6.throwIfCanceled()     // Catch: java.lang.Exception -> L68
+            androidx.media3.datasource.cache.CacheDataSource r9 = r6.dataSource     // Catch: java.lang.Exception -> L68
+            byte[] r3 = r6.temporaryBuffer     // Catch: java.lang.Exception -> L68
+            int r4 = r3.length     // Catch: java.lang.Exception -> L68
+            int r9 = r9.read(r3, r2, r4)     // Catch: java.lang.Exception -> L68
+            if (r9 == r1) goto L6c
+            long r3 = (long) r9     // Catch: java.lang.Exception -> L68
+            r6.onNewBytesCached(r3)     // Catch: java.lang.Exception -> L68
+            int r10 = r10 + r9
+            goto L6c
+        L83:
+            if (r0 == 0) goto L91
+            long r0 = (long) r10     // Catch: java.lang.Exception -> L68
+            long r7 = r7 + r0
+            r6.onRequestEndPosition(r7)     // Catch: java.lang.Exception -> L68
+            goto L91
+        L8b:
+            androidx.media3.datasource.cache.CacheDataSource r6 = r6.dataSource
+            androidx.media3.datasource.DataSourceUtil.closeQuietly(r6)
+            throw r7
+        L91:
+            androidx.media3.datasource.cache.CacheDataSource r6 = r6.dataSource
+            r6.close()
+            long r6 = (long) r10
+            return r6
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.datasource.cache.CacheWriter.readBlockToCache(long, long):long");
     }
 
     private void onRequestEndPosition(long j) {

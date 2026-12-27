@@ -13,7 +13,6 @@ import com.google.firebase.crashlytics.internal.model.CrashlyticsReport;
 import com.google.firebase.crashlytics.internal.model.serialization.CrashlyticsReportJsonTransform;
 import com.google.firebase.crashlytics.internal.settings.SettingsProvider;
 import java.nio.charset.Charset;
-/* loaded from: classes4.dex */
 public class DataTransportCrashlyticsReportSender {
     private static final String CRASHLYTICS_TRANSPORT_NAME = "FIREBASE_CRASHLYTICS_REPORT";
     private final ReportQueue reportQueue;
@@ -21,8 +20,8 @@ public class DataTransportCrashlyticsReportSender {
     private static final CrashlyticsReportJsonTransform TRANSFORM = new CrashlyticsReportJsonTransform();
     private static final String CRASHLYTICS_ENDPOINT = mergeStrings("hts/cahyiseot-agolai.o/1frlglgc/aclg", "tp:/rsltcrprsp.ogepscmv/ieo/eaybtho");
     private static final String CRASHLYTICS_API_KEY = mergeStrings("AzSBpY4F0rHiHFdinTvM", "IayrSTFL9eJ69YeSUO2");
-    private static final Transformer<CrashlyticsReport, byte[]> DEFAULT_TRANSFORM = new Transformer() { // from class: com.google.firebase.crashlytics.internal.send.DataTransportCrashlyticsReportSender$$ExternalSyntheticLambda0
-        @Override // com.google.android.datatransport.Transformer
+    private static final Transformer<CrashlyticsReport, byte[]> DEFAULT_TRANSFORM = new Transformer() {
+        @Override
         public final Object apply(Object obj) {
             byte[] bytes;
             bytes = DataTransportCrashlyticsReportSender.TRANSFORM.reportToJson((CrashlyticsReport) obj).getBytes(Charset.forName("UTF-8"));

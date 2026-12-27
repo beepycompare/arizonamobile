@@ -20,7 +20,6 @@ import java.util.Objects;
 import java.util.Set;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public class LinkedListMultimap<K, V> extends AbstractMultimap<K, V> implements ListMultimap<K, V>, Serializable {
     private static final long serialVersionUID = 0;
     @CheckForNull
@@ -31,72 +30,67 @@ public class LinkedListMultimap<K, V> extends AbstractMultimap<K, V> implements 
     @CheckForNull
     private transient Node<K, V> tail;
 
-    @Override // com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
-    public /* bridge */ /* synthetic */ Map asMap() {
+    @Override
+    public Map asMap() {
         return super.asMap();
     }
 
-    @Override // com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap
-    public /* bridge */ /* synthetic */ boolean containsEntry(@CheckForNull Object key, @CheckForNull Object value) {
+    @Override
+    public boolean containsEntry(@CheckForNull Object key, @CheckForNull Object value) {
         return super.containsEntry(key, value);
     }
 
-    @Override // com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
-    public /* bridge */ /* synthetic */ boolean equals(@CheckForNull Object object) {
+    @Override
+    public boolean equals(@CheckForNull Object object) {
         return super.equals(object);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
-    public /* bridge */ /* synthetic */ Collection get(@ParametricNullness final Object key) {
+    @Override
+    public Collection get(@ParametricNullness final Object key) {
         return get((LinkedListMultimap<K, V>) key);
     }
 
-    @Override // com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap
-    public /* bridge */ /* synthetic */ int hashCode() {
+    @Override
+    public int hashCode() {
         return super.hashCode();
     }
 
-    @Override // com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap
-    public /* bridge */ /* synthetic */ Set keySet() {
+    @Override
+    public Set keySet() {
         return super.keySet();
     }
 
-    @Override // com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap
-    public /* bridge */ /* synthetic */ Multiset keys() {
+    @Override
+    public Multiset keys() {
         return super.keys();
     }
 
-    @Override // com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap
-    public /* bridge */ /* synthetic */ boolean putAll(Multimap multimap) {
+    @Override
+    public boolean putAll(Multimap multimap) {
         return super.putAll(multimap);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap
-    public /* bridge */ /* synthetic */ boolean putAll(@ParametricNullness Object key, Iterable values) {
+    @Override
+    public boolean putAll(@ParametricNullness Object key, Iterable values) {
         return super.putAll(key, values);
     }
 
-    @Override // com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap
-    public /* bridge */ /* synthetic */ boolean remove(@CheckForNull Object key, @CheckForNull Object value) {
+    @Override
+    public boolean remove(@CheckForNull Object key, @CheckForNull Object value) {
         return super.remove(key, value);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
-    public /* bridge */ /* synthetic */ Collection replaceValues(@ParametricNullness Object key, Iterable values) {
+    @Override
+    public Collection replaceValues(@ParametricNullness Object key, Iterable values) {
         return replaceValues((LinkedListMultimap<K, V>) key, values);
     }
 
-    @Override // com.google.common.collect.AbstractMultimap
-    public /* bridge */ /* synthetic */ String toString() {
+    @Override
+    public String toString() {
         return super.toString();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class Node<K, V> extends AbstractMapEntry<K, V> {
+    static final class Node<K, V> extends AbstractMapEntry<K, V> {
         @ParametricNullness
         final K key;
         @CheckForNull
@@ -115,19 +109,19 @@ public class LinkedListMultimap<K, V> extends AbstractMultimap<K, V> implements 
             this.value = value;
         }
 
-        @Override // com.google.common.collect.AbstractMapEntry, java.util.Map.Entry
+        @Override
         @ParametricNullness
         public K getKey() {
             return this.key;
         }
 
-        @Override // com.google.common.collect.AbstractMapEntry, java.util.Map.Entry
+        @Override
         @ParametricNullness
         public V getValue() {
             return this.value;
         }
 
-        @Override // com.google.common.collect.AbstractMapEntry, java.util.Map.Entry
+        @Override
         @ParametricNullness
         public V setValue(@ParametricNullness V newValue) {
             V v = this.value;
@@ -136,9 +130,7 @@ public class LinkedListMultimap<K, V> extends AbstractMultimap<K, V> implements 
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class KeyList<K, V> {
+    private static class KeyList<K, V> {
         int count;
         Node<K, V> head;
         Node<K, V> tail;
@@ -177,7 +169,6 @@ public class LinkedListMultimap<K, V> extends AbstractMultimap<K, V> implements 
         putAll(multimap);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public Node<K, V> addNode(@ParametricNullness K key, @ParametricNullness V value, @CheckForNull Node<K, V> nextSibling) {
         Node<K, V> node = new Node<>(key, value);
         if (this.head == null) {
@@ -224,7 +215,6 @@ public class LinkedListMultimap<K, V> extends AbstractMultimap<K, V> implements 
         return node;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void removeNode(Node<K, V> node) {
         if (node.previous != null) {
             node.previous.next = node.next;
@@ -256,12 +246,10 @@ public class LinkedListMultimap<K, V> extends AbstractMultimap<K, V> implements 
         this.size--;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void removeAllNodes(@ParametricNullness K key) {
         Iterators.clear(new ValueForKeyIterator(key));
     }
 
-    /* loaded from: classes4.dex */
     private class NodeIterator implements ListIterator<Map.Entry<K, V>> {
         @CheckForNull
         Node<K, V> current;
@@ -272,13 +260,13 @@ public class LinkedListMultimap<K, V> extends AbstractMultimap<K, V> implements 
         @CheckForNull
         Node<K, V> previous;
 
-        @Override // java.util.ListIterator
-        public /* bridge */ /* synthetic */ void add(Object e) {
+        @Override
+        public void add(Object e) {
             add((Map.Entry) ((Map.Entry) e));
         }
 
-        @Override // java.util.ListIterator
-        public /* bridge */ /* synthetic */ void set(Object e) {
+        @Override
+        public void set(Object e) {
             set((Map.Entry) ((Map.Entry) e));
         }
 
@@ -317,13 +305,13 @@ public class LinkedListMultimap<K, V> extends AbstractMultimap<K, V> implements 
             }
         }
 
-        @Override // java.util.ListIterator, java.util.Iterator
+        @Override
         public boolean hasNext() {
             checkForConcurrentModification();
             return this.next != null;
         }
 
-        @Override // java.util.ListIterator, java.util.Iterator
+        @Override
         public Node<K, V> next() {
             checkForConcurrentModification();
             Node<K, V> node = this.next;
@@ -337,7 +325,7 @@ public class LinkedListMultimap<K, V> extends AbstractMultimap<K, V> implements 
             return this.current;
         }
 
-        @Override // java.util.ListIterator, java.util.Iterator
+        @Override
         public void remove() {
             checkForConcurrentModification();
             Preconditions.checkState(this.current != null, "no calls to next() since the last call to remove()");
@@ -353,13 +341,13 @@ public class LinkedListMultimap<K, V> extends AbstractMultimap<K, V> implements 
             this.expectedModCount = LinkedListMultimap.this.modCount;
         }
 
-        @Override // java.util.ListIterator
+        @Override
         public boolean hasPrevious() {
             checkForConcurrentModification();
             return this.previous != null;
         }
 
-        @Override // java.util.ListIterator
+        @Override
         public Node<K, V> previous() {
             checkForConcurrentModification();
             Node<K, V> node = this.previous;
@@ -373,12 +361,12 @@ public class LinkedListMultimap<K, V> extends AbstractMultimap<K, V> implements 
             return this.current;
         }
 
-        @Override // java.util.ListIterator
+        @Override
         public int nextIndex() {
             return this.nextIndex;
         }
 
-        @Override // java.util.ListIterator
+        @Override
         public int previousIndex() {
             return this.nextIndex - 1;
         }
@@ -397,7 +385,6 @@ public class LinkedListMultimap<K, V> extends AbstractMultimap<K, V> implements 
         }
     }
 
-    /* loaded from: classes4.dex */
     private class DistinctKeyIterator implements Iterator<K> {
         @CheckForNull
         Node<K, V> current;
@@ -418,13 +405,13 @@ public class LinkedListMultimap<K, V> extends AbstractMultimap<K, V> implements 
             }
         }
 
-        @Override // java.util.Iterator
+        @Override
         public boolean hasNext() {
             checkForConcurrentModification();
             return this.next != null;
         }
 
-        @Override // java.util.Iterator
+        @Override
         @ParametricNullness
         public K next() {
             Node<K, V> node;
@@ -445,7 +432,7 @@ public class LinkedListMultimap<K, V> extends AbstractMultimap<K, V> implements 
             return this.current.key;
         }
 
-        @Override // java.util.Iterator
+        @Override
         public void remove() {
             checkForConcurrentModification();
             Preconditions.checkState(this.current != null, "no calls to next() since the last call to remove()");
@@ -455,9 +442,7 @@ public class LinkedListMultimap<K, V> extends AbstractMultimap<K, V> implements 
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public class ValueForKeyIterator implements ListIterator<V> {
+    private class ValueForKeyIterator implements ListIterator<V> {
         @CheckForNull
         Node<K, V> current;
         @ParametricNullness
@@ -504,12 +489,12 @@ public class LinkedListMultimap<K, V> extends AbstractMultimap<K, V> implements 
             this.current = null;
         }
 
-        @Override // java.util.ListIterator, java.util.Iterator
+        @Override
         public boolean hasNext() {
             return this.next != null;
         }
 
-        @Override // java.util.ListIterator, java.util.Iterator
+        @Override
         @ParametricNullness
         public V next() {
             Node<K, V> node = this.next;
@@ -523,12 +508,12 @@ public class LinkedListMultimap<K, V> extends AbstractMultimap<K, V> implements 
             return this.current.value;
         }
 
-        @Override // java.util.ListIterator
+        @Override
         public boolean hasPrevious() {
             return this.previous != null;
         }
 
-        @Override // java.util.ListIterator
+        @Override
         @ParametricNullness
         public V previous() {
             Node<K, V> node = this.previous;
@@ -542,17 +527,17 @@ public class LinkedListMultimap<K, V> extends AbstractMultimap<K, V> implements 
             return this.current.value;
         }
 
-        @Override // java.util.ListIterator
+        @Override
         public int nextIndex() {
             return this.nextIndex;
         }
 
-        @Override // java.util.ListIterator
+        @Override
         public int previousIndex() {
             return this.nextIndex - 1;
         }
 
-        @Override // java.util.ListIterator, java.util.Iterator
+        @Override
         public void remove() {
             Preconditions.checkState(this.current != null, "no calls to next() since the last call to remove()");
             Node<K, V> node = this.current;
@@ -566,13 +551,13 @@ public class LinkedListMultimap<K, V> extends AbstractMultimap<K, V> implements 
             this.current = null;
         }
 
-        @Override // java.util.ListIterator
+        @Override
         public void set(@ParametricNullness V value) {
             Preconditions.checkState(this.current != null);
             this.current.value = value;
         }
 
-        @Override // java.util.ListIterator
+        @Override
         public void add(@ParametricNullness V value) {
             this.previous = LinkedListMultimap.this.addNode(this.key, value, this.next);
             this.nextIndex++;
@@ -580,33 +565,33 @@ public class LinkedListMultimap<K, V> extends AbstractMultimap<K, V> implements 
         }
     }
 
-    @Override // com.google.common.collect.Multimap
+    @Override
     public int size() {
         return this.size;
     }
 
-    @Override // com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap
+    @Override
     public boolean isEmpty() {
         return this.head == null;
     }
 
-    @Override // com.google.common.collect.Multimap
+    @Override
     public boolean containsKey(@CheckForNull Object key) {
         return this.keyToKeyList.containsKey(key);
     }
 
-    @Override // com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap
+    @Override
     public boolean containsValue(@CheckForNull Object value) {
         return values().contains(value);
     }
 
-    @Override // com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap
+    @Override
     public boolean put(@ParametricNullness K key, @ParametricNullness V value) {
         addNode(key, value, null);
         return true;
     }
 
-    @Override // com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
+    @Override
     public List<V> replaceValues(@ParametricNullness K key, Iterable<? extends V> values) {
         List<V> copy = getCopy(key);
         ValueForKeyIterator valueForKeyIterator = new ValueForKeyIterator(key);
@@ -629,15 +614,14 @@ public class LinkedListMultimap<K, V> extends AbstractMultimap<K, V> implements 
         return Collections.unmodifiableList(Lists.newArrayList(new ValueForKeyIterator(key)));
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
+    @Override
     public List<V> removeAll(@CheckForNull Object key) {
         List<V> copy = getCopy(key);
         removeAllNodes(key);
         return copy;
     }
 
-    @Override // com.google.common.collect.Multimap
+    @Override
     public void clear() {
         this.head = null;
         this.tail = null;
@@ -646,16 +630,16 @@ public class LinkedListMultimap<K, V> extends AbstractMultimap<K, V> implements 
         this.modCount++;
     }
 
-    @Override // com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
+    @Override
     public List<V> get(@ParametricNullness final K key) {
-        return new AbstractSequentialList<V>(this) { // from class: com.google.common.collect.LinkedListMultimap.1
-            final /* synthetic */ LinkedListMultimap this$0;
+        return new AbstractSequentialList<V>(this) {
+            final LinkedListMultimap this$0;
 
             {
                 this.this$0 = this;
             }
 
-            @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+            @Override
             public int size() {
                 KeyList keyList = (KeyList) this.this$0.keyToKeyList.get(key);
                 if (keyList == null) {
@@ -664,71 +648,69 @@ public class LinkedListMultimap<K, V> extends AbstractMultimap<K, V> implements 
                 return keyList.count;
             }
 
-            @Override // java.util.AbstractSequentialList, java.util.AbstractList, java.util.List
+            @Override
             public ListIterator<V> listIterator(int index) {
                 return new ValueForKeyIterator(key, index);
             }
         };
     }
 
-    @Override // com.google.common.collect.AbstractMultimap
+    @Override
     Set<K> createKeySet() {
-        return new Sets.ImprovedAbstractSet<K>() { // from class: com.google.common.collect.LinkedListMultimap.1KeySetImpl
-            @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        return new Sets.ImprovedAbstractSet<K>() {
+            @Override
             public int size() {
                 return LinkedListMultimap.this.keyToKeyList.size();
             }
 
-            @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+            @Override
             public Iterator<K> iterator() {
                 return new DistinctKeyIterator();
             }
 
-            @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+            @Override
             public boolean contains(@CheckForNull Object key) {
                 return LinkedListMultimap.this.containsKey(key);
             }
 
-            @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+            @Override
             public boolean remove(@CheckForNull Object o) {
                 return !LinkedListMultimap.this.removeAll(o).isEmpty();
             }
         };
     }
 
-    @Override // com.google.common.collect.AbstractMultimap
+    @Override
     Multiset<K> createKeys() {
         return new Multimaps.Keys(this);
     }
 
-    @Override // com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap
+    @Override
     public List<V> values() {
         return (List) super.values();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.AbstractMultimap
+    @Override
     public List<V> createValues() {
-        return new AbstractSequentialList<V>() { // from class: com.google.common.collect.LinkedListMultimap.1ValuesImpl
-            @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+        return new AbstractSequentialList<V>() {
+            @Override
             public int size() {
                 return LinkedListMultimap.this.size;
             }
 
-            @Override // java.util.AbstractSequentialList, java.util.AbstractList, java.util.List
+            @Override
             public ListIterator<V> listIterator(int index) {
                 final NodeIterator nodeIterator = new NodeIterator(index);
-                return new TransformedListIterator<Map.Entry<K, V>, V>(this, nodeIterator) { // from class: com.google.common.collect.LinkedListMultimap.1ValuesImpl.1
-                    final /* synthetic */ C1ValuesImpl this$1;
+                return new TransformedListIterator<Map.Entry<K, V>, V>(this, nodeIterator) {
+                    final C1ValuesImpl this$1;
 
                     {
                         this.this$1 = this;
                     }
 
-                    /* JADX INFO: Access modifiers changed from: package-private */
-                    @Override // com.google.common.collect.TransformedIterator
+                    @Override
                     @ParametricNullness
-                    public /* bridge */ /* synthetic */ Object transform(Object entry) {
+                    Object transform(Object entry) {
                         return transform((Map.Entry<K, Object>) entry);
                     }
 
@@ -737,7 +719,7 @@ public class LinkedListMultimap<K, V> extends AbstractMultimap<K, V> implements 
                         return entry.getValue();
                     }
 
-                    @Override // com.google.common.collect.TransformedListIterator, java.util.ListIterator
+                    @Override
                     public void set(@ParametricNullness V value) {
                         nodeIterator.setValue(value);
                     }
@@ -746,33 +728,32 @@ public class LinkedListMultimap<K, V> extends AbstractMultimap<K, V> implements 
         };
     }
 
-    @Override // com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap
+    @Override
     public List<Map.Entry<K, V>> entries() {
         return (List) super.entries();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.AbstractMultimap
+    @Override
     public List<Map.Entry<K, V>> createEntries() {
-        return new AbstractSequentialList<Map.Entry<K, V>>() { // from class: com.google.common.collect.LinkedListMultimap.1EntriesImpl
-            @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+        return new AbstractSequentialList<Map.Entry<K, V>>() {
+            @Override
             public int size() {
                 return LinkedListMultimap.this.size;
             }
 
-            @Override // java.util.AbstractSequentialList, java.util.AbstractList, java.util.List
+            @Override
             public ListIterator<Map.Entry<K, V>> listIterator(int index) {
                 return new NodeIterator(index);
             }
         };
     }
 
-    @Override // com.google.common.collect.AbstractMultimap
+    @Override
     Iterator<Map.Entry<K, V>> entryIterator() {
         throw new AssertionError("should never be called");
     }
 
-    @Override // com.google.common.collect.AbstractMultimap
+    @Override
     Map<K, Collection<V>> createAsMap() {
         return new Multimaps.AsMap(this);
     }
@@ -786,7 +767,6 @@ public class LinkedListMultimap<K, V> extends AbstractMultimap<K, V> implements 
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         this.keyToKeyList = CompactLinkedHashMap.create();

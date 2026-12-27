@@ -7,7 +7,6 @@ import com.androidplot.ui.RenderStack;
 import com.androidplot.ui.Size;
 import com.androidplot.ui.widget.Widget;
 import java.util.Iterator;
-/* loaded from: classes3.dex */
 public class PieWidget extends Widget {
     private PieChart pieChart;
     private RenderStack<? extends Segment, ? extends SegmentFormatter> renderStack;
@@ -18,7 +17,7 @@ public class PieWidget extends Widget {
         this.renderStack = new RenderStack<>(pieChart);
     }
 
-    @Override // com.androidplot.ui.widget.Widget
+    @Override
     protected void doOnDraw(Canvas canvas, RectF rectF) {
         this.renderStack.sync();
         Iterator<RenderStack<SeriesType, FormatterType>.StackElement<? extends Segment, ? extends SegmentFormatter>> it = this.renderStack.getElements().iterator();

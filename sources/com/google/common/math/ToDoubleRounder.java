@@ -4,7 +4,6 @@ import java.lang.Comparable;
 import java.lang.Number;
 import java.math.RoundingMode;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 abstract class ToDoubleRounder<X extends Number & Comparable<X>> {
     abstract X minus(X a2, X b);
 
@@ -14,13 +13,9 @@ abstract class ToDoubleRounder<X extends Number & Comparable<X>> {
 
     abstract X toX(double d, RoundingMode mode);
 
-    /*  JADX ERROR: JadxRuntimeException in pass: RegionMakerVisitor
-        jadx.core.utils.exceptions.JadxRuntimeException: Failed to find switch 'out' block
-        	at jadx.core.dex.visitors.regions.RegionMaker.processSwitch(RegionMaker.java:817)
-        	at jadx.core.dex.visitors.regions.RegionMaker.traverse(RegionMaker.java:160)
-        	at jadx.core.dex.visitors.regions.RegionMaker.makeRegion(RegionMaker.java:94)
-        	at jadx.core.dex.visitors.regions.RegionMakerVisitor.visit(RegionMakerVisitor.java:52)
-        */
+    ToDoubleRounder() {
+    }
+
     final double roundToDouble(X r13, java.math.RoundingMode r14) {
         /*
             Method dump skipped, instructions count: 348
@@ -29,10 +24,8 @@ abstract class ToDoubleRounder<X extends Number & Comparable<X>> {
         throw new UnsupportedOperationException("Method not decompiled: com.google.common.math.ToDoubleRounder.roundToDouble(java.lang.Number, java.math.RoundingMode):double");
     }
 
-    /* renamed from: com.google.common.math.ToDoubleRounder$1  reason: invalid class name */
-    /* loaded from: classes4.dex */
-    static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$java$math$RoundingMode;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$java$math$RoundingMode;
 
         static {
             int[] iArr = new int[RoundingMode.values().length];

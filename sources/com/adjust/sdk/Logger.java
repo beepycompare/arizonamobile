@@ -3,7 +3,6 @@ package com.adjust.sdk;
 import android.util.Log;
 import java.util.Arrays;
 import java.util.Locale;
-/* loaded from: classes3.dex */
 public class Logger implements ILogger {
     private static String formatErrorMessage = "Error formating log message: %s, with params: %s";
     private LogLevel logLevel;
@@ -14,7 +13,7 @@ public class Logger implements ILogger {
         setLogLevel(LogLevel.INFO, false);
     }
 
-    @Override // com.adjust.sdk.ILogger
+    @Override
     public void Assert(String str, Object... objArr) {
         if (!this.isProductionEnvironment && this.logLevel.androidLogLevel <= 7) {
             try {
@@ -25,7 +24,7 @@ public class Logger implements ILogger {
         }
     }
 
-    @Override // com.adjust.sdk.ILogger
+    @Override
     public void debug(String str, Object... objArr) {
         if (!this.isProductionEnvironment && this.logLevel.androidLogLevel <= 3) {
             try {
@@ -36,7 +35,7 @@ public class Logger implements ILogger {
         }
     }
 
-    @Override // com.adjust.sdk.ILogger
+    @Override
     public void error(String str, Object... objArr) {
         if (!this.isProductionEnvironment && this.logLevel.androidLogLevel <= 6) {
             try {
@@ -47,7 +46,7 @@ public class Logger implements ILogger {
         }
     }
 
-    @Override // com.adjust.sdk.ILogger
+    @Override
     public void info(String str, Object... objArr) {
         if (!this.isProductionEnvironment && this.logLevel.androidLogLevel <= 4) {
             try {
@@ -58,12 +57,12 @@ public class Logger implements ILogger {
         }
     }
 
-    @Override // com.adjust.sdk.ILogger
+    @Override
     public void lockLogLevel() {
         this.logLevelLocked = true;
     }
 
-    @Override // com.adjust.sdk.ILogger
+    @Override
     public void setLogLevel(LogLevel logLevel, boolean z) {
         if (this.logLevelLocked) {
             return;
@@ -72,7 +71,7 @@ public class Logger implements ILogger {
         this.isProductionEnvironment = z;
     }
 
-    @Override // com.adjust.sdk.ILogger
+    @Override
     public void setLogLevelString(String str, boolean z) {
         if (str != null) {
             try {
@@ -83,7 +82,7 @@ public class Logger implements ILogger {
         }
     }
 
-    @Override // com.adjust.sdk.ILogger
+    @Override
     public void verbose(String str, Object... objArr) {
         if (!this.isProductionEnvironment && this.logLevel.androidLogLevel <= 2) {
             try {
@@ -94,7 +93,7 @@ public class Logger implements ILogger {
         }
     }
 
-    @Override // com.adjust.sdk.ILogger
+    @Override
     public void warn(String str, Object... objArr) {
         if (!this.isProductionEnvironment && this.logLevel.androidLogLevel <= 5) {
             try {
@@ -105,7 +104,7 @@ public class Logger implements ILogger {
         }
     }
 
-    @Override // com.adjust.sdk.ILogger
+    @Override
     public void warnInProduction(String str, Object... objArr) {
         if (this.logLevel.androidLogLevel <= 5) {
             try {

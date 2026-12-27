@@ -22,30 +22,25 @@ import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: TimePicker.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class TimePickerKt$ClockFace$1 implements Function3<IntList, Composer, Integer, Unit> {
-    final /* synthetic */ boolean $autoSwitchToMinute;
-    final /* synthetic */ TimePickerColors $colors;
-    final /* synthetic */ AnalogTimePickerState $state;
+final class TimePickerKt$ClockFace$1 implements Function3<IntList, Composer, Integer, Unit> {
+    final boolean $autoSwitchToMinute;
+    final TimePickerColors $colors;
+    final AnalogTimePickerState $state;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public TimePickerKt$ClockFace$1(TimePickerColors timePickerColors, AnalogTimePickerState analogTimePickerState, boolean z) {
+    TimePickerKt$ClockFace$1(TimePickerColors timePickerColors, AnalogTimePickerState analogTimePickerState, boolean z) {
         this.$colors = timePickerColors;
         this.$state = analogTimePickerState;
         this.$autoSwitchToMinute = z;
     }
 
-    @Override // kotlin.jvm.functions.Function3
-    public /* bridge */ /* synthetic */ Unit invoke(IntList intList, Composer composer, Integer num) {
+    @Override
+    public Unit invoke(IntList intList, Composer composer, Integer num) {
         invoke(intList, composer, num.intValue());
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invoke$lambda$1$lambda$0(SemanticsPropertyReceiver semanticsPropertyReceiver) {
+    static final Unit invoke$lambda$1$lambda$0(SemanticsPropertyReceiver semanticsPropertyReceiver) {
         SemanticsPropertiesKt.selectableGroup(semanticsPropertyReceiver);
         return Unit.INSTANCE;
     }
@@ -60,8 +55,8 @@ public final class TimePickerKt$ClockFace$1 implements Function3<IntList, Compos
         ComposerKt.sourceInformationMarkerStart(composer, 617875526, "CC(remember):TimePicker.kt#9igjgp");
         Object rememberedValue = composer.rememberedValue();
         if (rememberedValue == Composer.Companion.getEmpty()) {
-            rememberedValue = new Function1() { // from class: androidx.compose.material3.TimePickerKt$ClockFace$1$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function1
+            rememberedValue = new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return TimePickerKt$ClockFace$1.invoke$lambda$1$lambda$0((SemanticsPropertyReceiver) obj);
                 }
@@ -74,22 +69,18 @@ public final class TimePickerKt$ClockFace$1 implements Function3<IntList, Compos
         final TimePickerColors timePickerColors = this.$colors;
         final AnalogTimePickerState analogTimePickerState = this.$state;
         final boolean z = this.$autoSwitchToMinute;
-        TimePickerKt.CircularLayout(semantics$default, f, ComposableLambdaKt.rememberComposableLambda(-99063847, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.TimePickerKt$ClockFace$1.2
-            @Override // kotlin.jvm.functions.Function2
-            public /* bridge */ /* synthetic */ Unit invoke(Composer composer2, Integer num) {
+        TimePickerKt.CircularLayout(semantics$default, f, ComposableLambdaKt.rememberComposableLambda(-99063847, true, new Function2<Composer, Integer, Unit>() {
+            @Override
+            public Unit invoke(Composer composer2, Integer num) {
                 invoke(composer2, num.intValue());
                 return Unit.INSTANCE;
             }
 
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* compiled from: TimePicker.kt */
             @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-            /* renamed from: androidx.compose.material3.TimePickerKt$ClockFace$1$2$1  reason: invalid class name */
-            /* loaded from: classes.dex */
-            public static final class AnonymousClass1 implements Function2<Composer, Integer, Unit> {
-                final /* synthetic */ boolean $autoSwitchToMinute;
-                final /* synthetic */ IntList $screen;
-                final /* synthetic */ AnalogTimePickerState $state;
+            static final class AnonymousClass1 implements Function2<Composer, Integer, Unit> {
+                final boolean $autoSwitchToMinute;
+                final IntList $screen;
+                final AnalogTimePickerState $state;
 
                 AnonymousClass1(IntList intList, AnalogTimePickerState analogTimePickerState, boolean z) {
                     this.$screen = intList;
@@ -97,8 +88,8 @@ public final class TimePickerKt$ClockFace$1 implements Function3<IntList, Compos
                     this.$autoSwitchToMinute = z;
                 }
 
-                @Override // kotlin.jvm.functions.Function2
-                public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+                @Override
+                public Unit invoke(Composer composer, Integer num) {
                     invoke(composer, num.intValue());
                     return Unit.INSTANCE;
                 }
@@ -131,8 +122,8 @@ public final class TimePickerKt$ClockFace$1 implements Function3<IntList, Compos
                         boolean changed = composer.changed(i4);
                         Object rememberedValue = composer.rememberedValue();
                         if (changed || rememberedValue == Composer.Companion.getEmpty()) {
-                            rememberedValue = new Function1() { // from class: androidx.compose.material3.TimePickerKt$ClockFace$1$2$1$$ExternalSyntheticLambda0
-                                @Override // kotlin.jvm.functions.Function1
+                            rememberedValue = new Function1() {
+                                @Override
                                 public final Object invoke(Object obj) {
                                     return TimePickerKt$ClockFace$1.AnonymousClass2.AnonymousClass1.invoke$lambda$2$lambda$1$lambda$0(i4, (SemanticsPropertyReceiver) obj);
                                 }
@@ -159,28 +150,23 @@ public final class TimePickerKt$ClockFace$1 implements Function3<IntList, Compos
                     }
                 }
 
-                /* JADX INFO: Access modifiers changed from: package-private */
-                public static final Unit invoke$lambda$2$lambda$1$lambda$0(int i, SemanticsPropertyReceiver semanticsPropertyReceiver) {
+                static final Unit invoke$lambda$2$lambda$1$lambda$0(int i, SemanticsPropertyReceiver semanticsPropertyReceiver) {
                     SemanticsPropertiesKt.setTraversalIndex(semanticsPropertyReceiver, i + 1.0f);
                     return Unit.INSTANCE;
                 }
 
-                /* JADX INFO: Access modifiers changed from: package-private */
-                /* compiled from: TimePicker.kt */
                 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-                /* renamed from: androidx.compose.material3.TimePickerKt$ClockFace$1$2$1$2  reason: invalid class name and collision with other inner class name */
-                /* loaded from: classes.dex */
-                public static final class C00212 implements Function2<Composer, Integer, Unit> {
-                    final /* synthetic */ boolean $autoSwitchToMinute;
-                    final /* synthetic */ AnalogTimePickerState $state;
+                static final class C00212 implements Function2<Composer, Integer, Unit> {
+                    final boolean $autoSwitchToMinute;
+                    final AnalogTimePickerState $state;
 
                     C00212(AnalogTimePickerState analogTimePickerState, boolean z) {
                         this.$state = analogTimePickerState;
                         this.$autoSwitchToMinute = z;
                     }
 
-                    @Override // kotlin.jvm.functions.Function2
-                    public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+                    @Override
+                    public Unit invoke(Composer composer, Integer num) {
                         invoke(composer, num.intValue());
                         return Unit.INSTANCE;
                     }
@@ -205,8 +191,8 @@ public final class TimePickerKt$ClockFace$1 implements Function3<IntList, Compos
                                 boolean changed = composer.changed(i3);
                                 Object rememberedValue = composer.rememberedValue();
                                 if (changed || rememberedValue == Composer.Companion.getEmpty()) {
-                                    rememberedValue = new Function1() { // from class: androidx.compose.material3.TimePickerKt$ClockFace$1$2$1$2$$ExternalSyntheticLambda0
-                                        @Override // kotlin.jvm.functions.Function1
+                                    rememberedValue = new Function1() {
+                                        @Override
                                         public final Object invoke(Object obj) {
                                             return TimePickerKt$ClockFace$1.AnonymousClass2.AnonymousClass1.C00212.invoke$lambda$2$lambda$1$lambda$0(i3, (SemanticsPropertyReceiver) obj);
                                         }
@@ -225,8 +211,7 @@ public final class TimePickerKt$ClockFace$1 implements Function3<IntList, Compos
                         composer.skipToGroupEnd();
                     }
 
-                    /* JADX INFO: Access modifiers changed from: package-private */
-                    public static final Unit invoke$lambda$2$lambda$1$lambda$0(int i, SemanticsPropertyReceiver semanticsPropertyReceiver) {
+                    static final Unit invoke$lambda$2$lambda$1$lambda$0(int i, SemanticsPropertyReceiver semanticsPropertyReceiver) {
                         SemanticsPropertiesKt.setTraversalIndex(semanticsPropertyReceiver, 12.0f + i);
                         return Unit.INSTANCE;
                     }

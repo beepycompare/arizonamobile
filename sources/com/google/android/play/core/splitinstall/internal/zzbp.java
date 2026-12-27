@@ -4,14 +4,12 @@ import android.os.Bundle;
 import android.os.Parcel;
 import android.os.RemoteException;
 import java.util.ArrayList;
-/* compiled from: com.google.android.play:feature-delivery@@2.1.0 */
-/* loaded from: classes4.dex */
 public abstract class zzbp extends zzl implements zzbq {
     public zzbp() {
         super("com.google.android.play.core.splitinstall.protocol.ISplitInstallServiceCallback");
     }
 
-    @Override // com.google.android.play.core.splitinstall.internal.zzl
+    @Override
     protected final boolean zza(int i, Parcel parcel, Parcel parcel2, int i2) throws RemoteException {
         switch (i) {
             case 2:

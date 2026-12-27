@@ -6,21 +6,18 @@ import java.util.List;
 import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function4;
-/* compiled from: LazyDsl.kt */
 @Metadata(k = 3, mv = {2, 1, 0}, xi = 176)
-/* loaded from: classes.dex */
 public final class LazyDslKt$items$4 implements Function4<LazyItemScope, Integer, Composer, Integer, Unit> {
-    final /* synthetic */ Function4<LazyItemScope, T, Composer, Integer, Unit> $itemContent;
-    final /* synthetic */ List<T> $items;
+    final Function4<LazyItemScope, T, Composer, Integer, Unit> $itemContent;
+    final List<T> $items;
 
-    /* JADX WARN: Multi-variable type inference failed */
     public LazyDslKt$items$4(Function4<? super LazyItemScope, ? super T, ? super Composer, ? super Integer, Unit> function4, List<? extends T> list) {
         this.$itemContent = function4;
         this.$items = list;
     }
 
-    @Override // kotlin.jvm.functions.Function4
-    public /* bridge */ /* synthetic */ Unit invoke(LazyItemScope lazyItemScope, Integer num, Composer composer, Integer num2) {
+    @Override
+    public Unit invoke(LazyItemScope lazyItemScope, Integer num, Composer composer, Integer num2) {
         invoke(lazyItemScope, num.intValue(), composer, num2.intValue());
         return Unit.INSTANCE;
     }

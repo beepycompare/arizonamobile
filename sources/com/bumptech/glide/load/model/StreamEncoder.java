@@ -8,7 +8,6 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
-/* loaded from: classes4.dex */
 public class StreamEncoder implements Encoder<InputStream> {
     private static final String TAG = "StreamEncoder";
     private final ArrayPool byteArrayPool;
@@ -17,7 +16,7 @@ public class StreamEncoder implements Encoder<InputStream> {
         this.byteArrayPool = arrayPool;
     }
 
-    @Override // com.bumptech.glide.load.Encoder
+    @Override
     public boolean encode(InputStream inputStream, File file, Options options) {
         byte[] bArr = (byte[]) this.byteArrayPool.get(65536, byte[].class);
         FileOutputStream fileOutputStream = null;

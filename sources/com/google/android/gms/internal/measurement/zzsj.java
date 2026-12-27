@@ -3,8 +3,6 @@ package com.google.android.gms.internal.measurement;
 import java.io.Closeable;
 import java.io.IOException;
 import javax.annotation.Nullable;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzsj implements Closeable {
     @Nullable
     private final Closeable zza;
@@ -17,7 +15,7 @@ public final class zzsj implements Closeable {
         return new zzsj(closeable);
     }
 
-    @Override // java.io.Closeable, java.lang.AutoCloseable
+    @Override
     public final void close() throws IOException {
         Closeable closeable = this.zza;
         if (closeable != null) {

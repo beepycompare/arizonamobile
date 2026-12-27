@@ -3,7 +3,6 @@ package com.arizona.launcher.di;
 import com.arizona.launcher.data.repository.UpdateApi;
 import dagger.internal.Factory;
 import dagger.internal.Preconditions;
-/* loaded from: classes3.dex */
 public final class UpdateApiModule_ProvideApiFactory implements Factory<UpdateApi> {
     private final UpdateApiModule module;
 
@@ -11,7 +10,7 @@ public final class UpdateApiModule_ProvideApiFactory implements Factory<UpdateAp
         this.module = module;
     }
 
-    @Override // javax.inject.Provider, jakarta.inject.Provider
+    @Override
     public UpdateApi get() {
         return provideApi(this.module);
     }

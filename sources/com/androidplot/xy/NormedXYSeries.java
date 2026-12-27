@@ -3,7 +3,6 @@ package com.androidplot.xy;
 import com.androidplot.Region;
 import com.androidplot.util.SeriesUtils;
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
-/* loaded from: classes3.dex */
 public class NormedXYSeries implements XYSeries {
     private Region minMaxX;
     private Region minMaxY;
@@ -11,7 +10,6 @@ public class NormedXYSeries implements XYSeries {
     private Region transformX;
     private Region transformY;
 
-    /* loaded from: classes3.dex */
     public static class Norm {
         final Region minMax;
         final double offset;
@@ -60,12 +58,12 @@ public class NormedXYSeries implements XYSeries {
         return new Region(Double.valueOf(norm.offset + FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE), Double.valueOf(norm.offset + 1.0d));
     }
 
-    @Override // com.androidplot.Series
+    @Override
     public String getTitle() {
         return this.rawData.getTitle();
     }
 
-    @Override // com.androidplot.xy.XYSeries
+    @Override
     public int size() {
         return this.rawData.size();
     }
@@ -84,13 +82,13 @@ public class NormedXYSeries implements XYSeries {
         return null;
     }
 
-    @Override // com.androidplot.xy.XYSeries
+    @Override
     public Number getX(int i) {
         Number x = this.rawData.getX(i);
         return (x == null || this.transformX == null) ? x : this.minMaxX.transform(x.doubleValue(), this.transformX);
     }
 
-    @Override // com.androidplot.xy.XYSeries
+    @Override
     public Number getY(int i) {
         Number y = this.rawData.getY(i);
         return (y == null || this.transformY == null) ? y : this.minMaxY.transform(y.doubleValue(), this.transformY);

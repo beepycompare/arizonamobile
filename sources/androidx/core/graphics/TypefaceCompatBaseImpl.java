@@ -15,19 +15,18 @@ import java.io.InputStream;
 import java.lang.reflect.Field;
 import java.util.List;
 import java.util.concurrent.ConcurrentHashMap;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes2.dex */
-public class TypefaceCompatBaseImpl {
+class TypefaceCompatBaseImpl {
     private static final int INVALID_KEY = 0;
     private static final String TAG = "TypefaceCompatBaseImpl";
     private ConcurrentHashMap<Long, FontResourcesParserCompat.FontFamilyFilesResourceEntry> mFontFamilies = new ConcurrentHashMap<>();
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public interface StyleExtractor<T> {
+    private interface StyleExtractor<T> {
         int getWeight(T t);
 
         boolean isItalic(T t);
+    }
+
+    TypefaceCompatBaseImpl() {
     }
 
     private static <T> T findBestFont(T[] tArr, int i, StyleExtractor<T> styleExtractor) {
@@ -64,23 +63,21 @@ public class TypefaceCompatBaseImpl {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public FontsContractCompat.FontInfo findBestInfo(FontsContractCompat.FontInfo[] fontInfoArr, int i) {
-        return (FontsContractCompat.FontInfo) findBestFont(fontInfoArr, i, new StyleExtractor<FontsContractCompat.FontInfo>() { // from class: androidx.core.graphics.TypefaceCompatBaseImpl.1
-            @Override // androidx.core.graphics.TypefaceCompatBaseImpl.StyleExtractor
+    protected FontsContractCompat.FontInfo findBestInfo(FontsContractCompat.FontInfo[] fontInfoArr, int i) {
+        return (FontsContractCompat.FontInfo) findBestFont(fontInfoArr, i, new StyleExtractor<FontsContractCompat.FontInfo>() {
+            @Override
             public int getWeight(FontsContractCompat.FontInfo fontInfo) {
                 return fontInfo.getWeight();
             }
 
-            @Override // androidx.core.graphics.TypefaceCompatBaseImpl.StyleExtractor
+            @Override
             public boolean isItalic(FontsContractCompat.FontInfo fontInfo) {
                 return fontInfo.isItalic();
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public Typeface createFromInputStream(Context context, InputStream inputStream) {
+    protected Typeface createFromInputStream(Context context, InputStream inputStream) {
         File tempFile = TypefaceCompatUtil.getTempFile(context);
         if (tempFile == null) {
             return null;
@@ -130,13 +127,13 @@ public class TypefaceCompatBaseImpl {
     }
 
     private FontResourcesParserCompat.FontFileResourceEntry findBestEntry(FontResourcesParserCompat.FontFamilyFilesResourceEntry fontFamilyFilesResourceEntry, int i) {
-        return (FontResourcesParserCompat.FontFileResourceEntry) findBestFont(fontFamilyFilesResourceEntry.getEntries(), i, new StyleExtractor<FontResourcesParserCompat.FontFileResourceEntry>() { // from class: androidx.core.graphics.TypefaceCompatBaseImpl.2
-            @Override // androidx.core.graphics.TypefaceCompatBaseImpl.StyleExtractor
+        return (FontResourcesParserCompat.FontFileResourceEntry) findBestFont(fontFamilyFilesResourceEntry.getEntries(), i, new StyleExtractor<FontResourcesParserCompat.FontFileResourceEntry>() {
+            @Override
             public int getWeight(FontResourcesParserCompat.FontFileResourceEntry fontFileResourceEntry) {
                 return fontFileResourceEntry.getWeight();
             }
 
-            @Override // androidx.core.graphics.TypefaceCompatBaseImpl.StyleExtractor
+            @Override
             public boolean isItalic(FontResourcesParserCompat.FontFileResourceEntry fontFileResourceEntry) {
                 return fontFileResourceEntry.isItalic();
             }
@@ -144,13 +141,13 @@ public class TypefaceCompatBaseImpl {
     }
 
     private FontResourcesParserCompat.FontFileResourceEntry findBestEntry(FontResourcesParserCompat.FontFamilyFilesResourceEntry fontFamilyFilesResourceEntry, int i, boolean z) {
-        return (FontResourcesParserCompat.FontFileResourceEntry) findBestFont(fontFamilyFilesResourceEntry.getEntries(), i, z, new StyleExtractor<FontResourcesParserCompat.FontFileResourceEntry>() { // from class: androidx.core.graphics.TypefaceCompatBaseImpl.3
-            @Override // androidx.core.graphics.TypefaceCompatBaseImpl.StyleExtractor
+        return (FontResourcesParserCompat.FontFileResourceEntry) findBestFont(fontFamilyFilesResourceEntry.getEntries(), i, z, new StyleExtractor<FontResourcesParserCompat.FontFileResourceEntry>() {
+            @Override
             public int getWeight(FontResourcesParserCompat.FontFileResourceEntry fontFileResourceEntry) {
                 return fontFileResourceEntry.getWeight();
             }
 
-            @Override // androidx.core.graphics.TypefaceCompatBaseImpl.StyleExtractor
+            @Override
             public boolean isItalic(FontResourcesParserCompat.FontFileResourceEntry fontFileResourceEntry) {
                 return fontFileResourceEntry.isItalic();
             }
@@ -167,8 +164,7 @@ public class TypefaceCompatBaseImpl {
         return createFromResourcesFontFile;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Typeface createFromFontFamilyFilesResourceEntry(Context context, FontResourcesParserCompat.FontFamilyFilesResourceEntry fontFamilyFilesResourceEntry, Resources resources, int i, boolean z) {
+    Typeface createFromFontFamilyFilesResourceEntry(Context context, FontResourcesParserCompat.FontFamilyFilesResourceEntry fontFamilyFilesResourceEntry, Resources resources, int i, boolean z) {
         FontResourcesParserCompat.FontFileResourceEntry findBestEntry = findBestEntry(fontFamilyFilesResourceEntry, i, z);
         if (findBestEntry == null) {
             return null;
@@ -195,8 +191,7 @@ public class TypefaceCompatBaseImpl {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Typeface createWeightStyle(Context context, Typeface typeface, int i, boolean z) {
+    Typeface createWeightStyle(Context context, Typeface typeface, int i, boolean z) {
         Typeface typeface2;
         try {
             typeface2 = WeightTypefaceApi14.createWeightStyle(this, context, typeface, i, z);
@@ -206,8 +201,7 @@ public class TypefaceCompatBaseImpl {
         return typeface2 == null ? typeface : typeface2;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public FontResourcesParserCompat.FontFamilyFilesResourceEntry getFontFamily(Typeface typeface) {
+    FontResourcesParserCompat.FontFamilyFilesResourceEntry getFontFamily(Typeface typeface) {
         long uniqueKey = getUniqueKey(typeface);
         if (uniqueKey == 0) {
             return null;

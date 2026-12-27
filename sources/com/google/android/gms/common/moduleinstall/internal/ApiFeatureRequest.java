@@ -15,8 +15,6 @@ import java.util.Comparator;
 import java.util.Iterator;
 import java.util.List;
 import java.util.TreeSet;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public class ApiFeatureRequest extends AbstractSafeParcelable {
     public static final Parcelable.Creator<ApiFeatureRequest> CREATOR = new zac();
     private static final Comparator zaa = zab.zaa;
@@ -37,8 +35,7 @@ public class ApiFeatureRequest extends AbstractSafeParcelable {
         return zaa(moduleInstallRequest.getApis(), true);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static ApiFeatureRequest zaa(List list, boolean z) {
+    static ApiFeatureRequest zaa(List list, boolean z) {
         TreeSet treeSet = new TreeSet(zaa);
         Iterator it = list.iterator();
         while (it.hasNext()) {
@@ -63,7 +60,7 @@ public class ApiFeatureRequest extends AbstractSafeParcelable {
         return Objects.hashCode(Boolean.valueOf(this.zac), this.zab, this.zad, this.zae);
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public final void writeToParcel(Parcel parcel, int i) {
         int beginObjectHeader = SafeParcelWriter.beginObjectHeader(parcel);
         SafeParcelWriter.writeTypedList(parcel, 1, getApiFeatures(), false);

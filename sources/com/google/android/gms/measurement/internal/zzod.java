@@ -7,13 +7,10 @@ import com.google.common.collect.ImmutableList;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzod {
     private final Map zza;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzod(Map map) {
+    zzod(Map map) {
         HashMap hashMap = new HashMap();
         this.zza = hashMap;
         hashMap.putAll(map);
@@ -45,8 +42,7 @@ public final class zzod {
         return zza();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final String zza() {
+    final String zza() {
         StringBuilder sb = new StringBuilder();
         ImmutableList immutableList = zzof.zza;
         int size = immutableList.size();

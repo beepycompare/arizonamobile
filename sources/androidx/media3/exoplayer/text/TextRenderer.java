@@ -29,7 +29,6 @@ import java.nio.ByteBuffer;
 import java.util.Objects;
 import org.checkerframework.checker.nullness.qual.RequiresNonNull;
 import org.checkerframework.dataflow.qual.SideEffectFree;
-/* loaded from: classes3.dex */
 public final class TextRenderer extends BaseRenderer implements Handler.Callback {
     private static final int MSG_UPDATE_OUTPUT = 1;
     private static final int REPLACEMENT_STATE_NONE = 0;
@@ -74,12 +73,12 @@ public final class TextRenderer extends BaseRenderer implements Handler.Callback
         this.legacyDecodingEnabled = false;
     }
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public String getName() {
         return TAG;
     }
 
-    @Override // androidx.media3.exoplayer.RendererCapabilities
+    @Override
     public int supportsFormat(Format format) {
         if (isCuesWithTiming(format) || this.subtitleDecoderFactory.supportsFormat(format)) {
             return RendererCapabilities.create(format.cryptoType == 0 ? 4 : 2);
@@ -95,9 +94,8 @@ public final class TextRenderer extends BaseRenderer implements Handler.Callback
         this.finalStreamEndPositionUs = j;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.media3.exoplayer.BaseRenderer
-    public void onStreamChanged(Format[] formatArr, long j, long j2, MediaSource.MediaPeriodId mediaPeriodId) {
+    @Override
+    protected void onStreamChanged(Format[] formatArr, long j, long j2, MediaSource.MediaPeriodId mediaPeriodId) {
         CuesResolver replacingCuesResolver;
         Format format = formatArr[0];
         this.streamFormat = format;
@@ -119,7 +117,7 @@ public final class TextRenderer extends BaseRenderer implements Handler.Callback
         this.cuesResolver = replacingCuesResolver;
     }
 
-    @Override // androidx.media3.exoplayer.BaseRenderer
+    @Override
     protected void onPositionReset(long j, boolean z, boolean z2) {
         this.lastRendererPositionUs = j;
         CuesResolver cuesResolver = this.cuesResolver;
@@ -144,7 +142,7 @@ public final class TextRenderer extends BaseRenderer implements Handler.Callback
         subtitleDecoder.setOutputStartTimeUs(getLastResetPositionUs());
     }
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public void render(long j, long j2) {
         if (isCurrentStreamFinal()) {
             long j3 = this.finalStreamEndPositionUs;
@@ -306,7 +304,7 @@ public final class TextRenderer extends BaseRenderer implements Handler.Callback
         }
     }
 
-    @Override // androidx.media3.exoplayer.BaseRenderer
+    @Override
     protected void onDisabled() {
         this.streamFormat = null;
         this.finalStreamEndPositionUs = C.TIME_UNSET;
@@ -317,12 +315,12 @@ public final class TextRenderer extends BaseRenderer implements Handler.Callback
         }
     }
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public boolean isEnded() {
         return this.outputStreamEnded;
     }
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public boolean isReady() {
         Format format = this.streamFormat;
         if (format == null) {
@@ -404,7 +402,7 @@ public final class TextRenderer extends BaseRenderer implements Handler.Callback
         updateOutput(new CueGroup(ImmutableList.of(), getPresentationTimeUs(this.lastRendererPositionUs)));
     }
 
-    @Override // android.os.Handler.Callback
+    @Override
     public boolean handleMessage(Message message) {
         if (message.what == 1) {
             invokeUpdateOutputInternal((CueGroup) message.obj);

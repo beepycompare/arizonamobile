@@ -9,7 +9,6 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class GasStationShopItemBinding implements ViewBinding {
     public final ConstraintLayout gsShopItem;
     public final ConstraintLayout gsShopItemBg;
@@ -29,7 +28,7 @@ public final class GasStationShopItemBinding implements ViewBinding {
         this.gsShopItemTitle = gsShopItemTitle;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

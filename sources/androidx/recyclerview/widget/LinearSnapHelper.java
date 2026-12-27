@@ -3,13 +3,12 @@ package androidx.recyclerview.widget;
 import android.graphics.PointF;
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
-/* loaded from: classes3.dex */
 public class LinearSnapHelper extends SnapHelper {
     private static final float INVALID_DISTANCE = 1.0f;
     private OrientationHelper mHorizontalHelper;
     private OrientationHelper mVerticalHelper;
 
-    @Override // androidx.recyclerview.widget.SnapHelper
+    @Override
     public int[] calculateDistanceToFinalSnap(RecyclerView.LayoutManager layoutManager, View view) {
         int[] iArr = new int[2];
         if (layoutManager.canScrollHorizontally()) {
@@ -25,7 +24,7 @@ public class LinearSnapHelper extends SnapHelper {
         return iArr;
     }
 
-    @Override // androidx.recyclerview.widget.SnapHelper
+    @Override
     public int findTargetSnapPosition(RecyclerView.LayoutManager layoutManager, int i, int i2) {
         int itemCount;
         View findSnapView;
@@ -64,7 +63,7 @@ public class LinearSnapHelper extends SnapHelper {
         return i7 >= itemCount ? i3 : i7;
     }
 
-    @Override // androidx.recyclerview.widget.SnapHelper
+    @Override
     public View findSnapView(RecyclerView.LayoutManager layoutManager) {
         if (layoutManager.canScrollVertically()) {
             return findCenterView(layoutManager, getVerticalHelper(layoutManager));

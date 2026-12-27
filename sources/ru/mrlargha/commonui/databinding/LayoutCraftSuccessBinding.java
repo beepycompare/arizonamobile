@@ -12,7 +12,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.google.android.material.card.MaterialCardView;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class LayoutCraftSuccessBinding implements ViewBinding {
     public final Button btnAcceptCraft;
     public final MaterialCardView cvSuccessCraft;
@@ -40,7 +39,7 @@ public final class LayoutCraftSuccessBinding implements ViewBinding {
         this.viewTopRight = viewTopRight;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

@@ -6,7 +6,6 @@ import io.reactivex.internal.disposables.DisposableHelper;
 import io.reactivex.internal.util.AppendOnlyLinkedArrayList;
 import io.reactivex.internal.util.NotificationLite;
 import io.reactivex.plugins.RxJavaPlugins;
-/* loaded from: classes5.dex */
 public final class SerializedObserver<T> implements Observer<T>, Disposable {
     static final int QUEUE_LINK_SIZE = 4;
     final boolean delayError;
@@ -25,7 +24,7 @@ public final class SerializedObserver<T> implements Observer<T>, Disposable {
         this.delayError = z;
     }
 
-    @Override // io.reactivex.Observer
+    @Override
     public void onSubscribe(Disposable disposable) {
         if (DisposableHelper.validate(this.upstream, disposable)) {
             this.upstream = disposable;
@@ -33,17 +32,17 @@ public final class SerializedObserver<T> implements Observer<T>, Disposable {
         }
     }
 
-    @Override // io.reactivex.disposables.Disposable
+    @Override
     public void dispose() {
         this.upstream.dispose();
     }
 
-    @Override // io.reactivex.disposables.Disposable
+    @Override
     public boolean isDisposed() {
         return this.upstream.isDisposed();
     }
 
-    @Override // io.reactivex.Observer
+    @Override
     public void onNext(T t) {
         if (this.done) {
             return;
@@ -72,7 +71,7 @@ public final class SerializedObserver<T> implements Observer<T>, Disposable {
         }
     }
 
-    @Override // io.reactivex.Observer
+    @Override
     public void onError(Throwable th) {
         if (this.done) {
             RxJavaPlugins.onError(th);
@@ -108,7 +107,7 @@ public final class SerializedObserver<T> implements Observer<T>, Disposable {
         }
     }
 
-    @Override // io.reactivex.Observer
+    @Override
     public void onComplete() {
         if (this.done) {
             return;

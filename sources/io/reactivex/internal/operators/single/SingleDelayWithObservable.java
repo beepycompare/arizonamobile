@@ -10,7 +10,6 @@ import io.reactivex.internal.disposables.DisposableHelper;
 import io.reactivex.internal.observers.ResumeSingleObserver;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class SingleDelayWithObservable<T, U> extends Single<T> {
     final ObservableSource<U> other;
     final SingleSource<T> source;
@@ -20,12 +19,11 @@ public final class SingleDelayWithObservable<T, U> extends Single<T> {
         this.other = observableSource;
     }
 
-    @Override // io.reactivex.Single
+    @Override
     protected void subscribeActual(SingleObserver<? super T> singleObserver) {
         this.other.subscribe(new OtherSubscriber(singleObserver, this.source));
     }
 
-    /* loaded from: classes5.dex */
     static final class OtherSubscriber<T, U> extends AtomicReference<Disposable> implements Observer<U>, Disposable {
         private static final long serialVersionUID = -8565274649390031272L;
         boolean done;
@@ -37,20 +35,20 @@ public final class SingleDelayWithObservable<T, U> extends Single<T> {
             this.source = singleSource;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.set(this, disposable)) {
                 this.downstream.onSubscribe(this);
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(U u) {
             get().dispose();
             onComplete();
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             if (this.done) {
                 RxJavaPlugins.onError(th);
@@ -60,7 +58,7 @@ public final class SingleDelayWithObservable<T, U> extends Single<T> {
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;
@@ -69,12 +67,12 @@ public final class SingleDelayWithObservable<T, U> extends Single<T> {
             this.source.subscribe(new ResumeSingleObserver(this, this.downstream));
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             DisposableHelper.dispose(this);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return DisposableHelper.isDisposed(get());
         }

@@ -24,9 +24,7 @@ import ru.mrlargha.feature.mobile.databinding.MobilePhoneBinding;
 import ru.mrlargha.feature.mobile.domain.enums.MobilePhonePage;
 import ru.mrlargha.feature.mobile.presentation.HistoryManager;
 import ru.mrlargha.feature.mobile.presentation.MobileController;
-/* compiled from: CarSharingMain.kt */
 @Metadata(d1 = {"\u0000>\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u000e\u0010\u0010\u001a\u00020\u00112\u0006\u0010\u0012\u001a\u00020\u0013J\b\u0010\u0014\u001a\u00020\u0011H\u0016J\b\u0010\u0015\u001a\u00020\u0011H\u0016R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u000fX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0016"}, d2 = {"Lru/mrlargha/feature/mobile/presentation/page/carsharing/CarSharingMain;", "Lru/mrlargha/feature/mobile/presentation/MobileController;", "<init>", "()V", "mobilePhone", "Lru/mrlargha/arizonaui/mobile/presentation/MobilePhone;", "context", "Landroid/app/Activity;", "phoneBinding", "Lru/mrlargha/feature/mobile/databinding/MobilePhoneBinding;", "sendFrontedMessage", "Lru/mrlargha/commonui/core/IBackendNotifier;", "arizonaMobilMain", "Landroidx/constraintlayout/widget/ConstraintLayout;", "arizonaMobilBinding", "Lru/mrlargha/feature/mobile/databinding/MobilePhoneArizonamobilMainPageBinding;", "addBalance", "", "balance", "", "renderPage", "removePage", "mobile"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class CarSharingMain implements MobileController {
     private final MobilePhoneArizonamobilMainPageBinding arizonaMobilBinding;
     private final ConstraintLayout arizonaMobilMain;
@@ -67,20 +65,20 @@ public final class CarSharingMain implements MobileController {
         constraintSet.connect(bind.mpArizonamobilMainPage.getId(), 3, binding.phoneTopBarContainer.getId(), 4);
         constraintSet.applyTo(binding.phoneCaseContainer);
         bind.mpArizonamobileBalanceCount.setText(MoneyElementKt.toMoneyFormattedSpannable$default(mobilePhone.getArizonaMobilBalance(), false, null, null, null, 15, null));
-        bind.mpArizonamobilAddBalance.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.mobile.presentation.page.carsharing.CarSharingMain$$ExternalSyntheticLambda0
-            @Override // android.view.View.OnClickListener
+        bind.mpArizonamobilAddBalance.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 CarSharingMain.this.sendFrontedMessage.clickedWrapper(UIElementID.ARIZONA_MOBILE_PHONE.getId(), -1, 4);
             }
         });
-        bind.mpArizonaMobileMyRent.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.mobile.presentation.page.carsharing.CarSharingMain$$ExternalSyntheticLambda1
-            @Override // android.view.View.OnClickListener
+        bind.mpArizonaMobileMyRent.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 CarSharingMain._init_$lambda$1(CarSharingMain.this, view);
             }
         });
-        bind.mpArizonamobileHeaderBack.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.mobile.presentation.page.carsharing.CarSharingMain$$ExternalSyntheticLambda2
-            @Override // android.view.View.OnClickListener
+        bind.mpArizonamobileHeaderBack.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 HistoryManager.Companion.previousPage();
             }
@@ -91,8 +89,7 @@ public final class CarSharingMain implements MobileController {
         this.arizonaMobilBinding.mpArizonamobileBalanceCount.setText(MoneyElementKt.toMoneyFormattedSpannable$default(i, false, null, null, null, 15, null));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void _init_$lambda$1(CarSharingMain carSharingMain, View view) {
+    static final void _init_$lambda$1(CarSharingMain carSharingMain, View view) {
         CharSequence text = carSharingMain.arizonaMobilBinding.mpArizonamobileBalanceCount.getText();
         Intrinsics.checkNotNullExpressionValue(text, "getText(...)");
         StringBuilder sb = new StringBuilder();
@@ -116,12 +113,12 @@ public final class CarSharingMain implements MobileController {
         }
     }
 
-    @Override // ru.mrlargha.feature.mobile.presentation.MobileController
+    @Override
     public void renderPage() {
         throw new NotImplementedError("An operation is not implemented: Not yet implemented");
     }
 
-    @Override // ru.mrlargha.feature.mobile.presentation.MobileController
+    @Override
     public void removePage() {
         HistoryManager.Companion.clearThisPage(MobilePhonePage.ARIZONAMOBIL_MAIN.getId());
         this.arizonaMobilMain.removeAllViews();

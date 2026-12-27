@@ -8,7 +8,6 @@ import androidx.constraintlayout.core.widgets.ConstraintAnchor;
 import androidx.constraintlayout.core.widgets.ConstraintWidget;
 import java.util.ArrayList;
 import java.util.HashMap;
-/* loaded from: classes2.dex */
 public class ConstraintReference implements Reference {
     private float mCircularAngle;
     private float mCircularDistance;
@@ -75,17 +74,16 @@ public class ConstraintReference implements Reference {
     private HashMap<String, Float> mCustomFloats = new HashMap<>();
     TypedBundle mMotionProperties = null;
 
-    /* loaded from: classes2.dex */
     public interface ConstraintReferenceFactory {
         ConstraintReference create(State state);
     }
 
-    @Override // androidx.constraintlayout.core.state.Reference
+    @Override
     public void setKey(Object obj) {
         this.mKey = obj;
     }
 
-    @Override // androidx.constraintlayout.core.state.Reference
+    @Override
     public Object getKey() {
         return this.mKey;
     }
@@ -117,12 +115,12 @@ public class ConstraintReference implements Reference {
         }
     }
 
-    @Override // androidx.constraintlayout.core.state.Reference
+    @Override
     public Facade getFacade() {
         return this.mFacade;
     }
 
-    @Override // androidx.constraintlayout.core.state.Reference
+    @Override
     public void setConstraintWidget(ConstraintWidget constraintWidget) {
         if (constraintWidget == null) {
             return;
@@ -131,7 +129,7 @@ public class ConstraintReference implements Reference {
         constraintWidget.setCompanionWidget(this.mView);
     }
 
-    @Override // androidx.constraintlayout.core.state.Reference
+    @Override
     public ConstraintWidget getConstraintWidget() {
         if (this.mConstraintWidget == null) {
             ConstraintWidget createConstraintWidget = createConstraintWidget();
@@ -145,7 +143,6 @@ public class ConstraintReference implements Reference {
         return new ConstraintWidget(getWidth().getValue(), getHeight().getValue());
     }
 
-    /* loaded from: classes2.dex */
     static class IncorrectConstraintException extends Exception {
         private final ArrayList<String> mErrors;
 
@@ -157,12 +154,12 @@ public class ConstraintReference implements Reference {
             return this.mErrors;
         }
 
-        @Override // java.lang.Throwable
+        @Override
         public String getMessage() {
             return toString();
         }
 
-        @Override // java.lang.Throwable
+        @Override
         public String toString() {
             return "IncorrectConstraintException: " + this.mErrors.toString();
         }
@@ -500,8 +497,7 @@ public class ConstraintReference implements Reference {
         return this;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ConstraintReference topToBaseline(Object obj) {
+    ConstraintReference topToBaseline(Object obj) {
         this.mLast = State.Constraint.TOP_TO_BASELINE;
         this.mTopToBaseline = obj;
         return this;
@@ -519,8 +515,7 @@ public class ConstraintReference implements Reference {
         return this;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ConstraintReference bottomToBaseline(Object obj) {
+    ConstraintReference bottomToBaseline(Object obj) {
         this.mLast = State.Constraint.BOTTOM_TO_BASELINE;
         this.mBottomToBaseline = obj;
         return this;
@@ -604,11 +599,8 @@ public class ConstraintReference implements Reference {
         return marginGone(this.mState.convertDimension(obj));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: androidx.constraintlayout.core.state.ConstraintReference$1  reason: invalid class name */
-    /* loaded from: classes2.dex */
-    public static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$androidx$constraintlayout$core$state$State$Constraint;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$androidx$constraintlayout$core$state$State$Constraint;
 
         static {
             int[] iArr = new int[State.Constraint.values().length];
@@ -1011,7 +1003,7 @@ public class ConstraintReference implements Reference {
         applyConnection(this.mConstraintWidget, this.mCircularConstraint, State.Constraint.CIRCULAR_CONSTRAINT);
     }
 
-    @Override // androidx.constraintlayout.core.state.Reference
+    @Override
     public void apply() {
         if (this.mConstraintWidget == null) {
             return;

@@ -4,17 +4,13 @@ import android.os.RemoteException;
 import com.google.android.gms.common.internal.Preconditions;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicReference;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
-public final class zzmd implements Runnable {
-    final /* synthetic */ AtomicReference zza;
-    final /* synthetic */ zzr zzb;
-    final /* synthetic */ boolean zzc;
-    final /* synthetic */ zznl zzd;
+final class zzmd implements Runnable {
+    final AtomicReference zza;
+    final zzr zzb;
+    final boolean zzc;
+    final zznl zzd;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzmd(zznl zznlVar, AtomicReference atomicReference, zzr zzrVar, boolean z) {
+    zzmd(zznl zznlVar, AtomicReference atomicReference, zzr zzrVar, boolean z) {
         this.zza = atomicReference;
         this.zzb = zzrVar;
         this.zzc = z;
@@ -22,7 +18,7 @@ public final class zzmd implements Runnable {
         this.zzd = zznlVar;
     }
 
-    @Override // java.lang.Runnable
+    @Override
     public final void run() {
         AtomicReference atomicReference;
         zznl zznlVar;

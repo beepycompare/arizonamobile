@@ -14,7 +14,6 @@ import androidx.media3.extractor.ts.TsPayloadReader;
 import com.google.common.base.Preconditions;
 import com.google.common.collect.ImmutableList;
 import org.checkerframework.checker.nullness.qual.RequiresNonNull;
-/* loaded from: classes3.dex */
 public final class MpeghReader implements ElementaryStreamReader {
     private static final int MAX_MHAS_PACKET_HEADER_SIZE = 15;
     private static final int MHAS_SYNC_WORD_LENGTH = 3;
@@ -49,7 +48,7 @@ public final class MpeghReader implements ElementaryStreamReader {
         return i == 1 || i == 17;
     }
 
-    @Override // androidx.media3.extractor.ts.ElementaryStreamReader
+    @Override
     public void packetFinished(boolean z) {
     }
 
@@ -57,7 +56,7 @@ public final class MpeghReader implements ElementaryStreamReader {
         this.containerMimeType = str;
     }
 
-    @Override // androidx.media3.extractor.ts.ElementaryStreamReader
+    @Override
     public void seek() {
         this.state = 0;
         this.syncBytes = 0;
@@ -76,14 +75,14 @@ public final class MpeghReader implements ElementaryStreamReader {
         this.timeUsPending = -9.223372036854776E18d;
     }
 
-    @Override // androidx.media3.extractor.ts.ElementaryStreamReader
+    @Override
     public void createTracks(ExtractorOutput extractorOutput, TsPayloadReader.TrackIdGenerator trackIdGenerator) {
         trackIdGenerator.generateNewId();
         this.formatId = trackIdGenerator.getFormatId();
         this.output = extractorOutput.track(trackIdGenerator.getTrackId(), 1);
     }
 
-    @Override // androidx.media3.extractor.ts.ElementaryStreamReader
+    @Override
     public void packetStarted(long j, int i) {
         this.flags = i;
         if (!this.rapPending && (this.frameBytes != 0 || !this.headerDataFinished)) {
@@ -98,7 +97,7 @@ public final class MpeghReader implements ElementaryStreamReader {
         }
     }
 
-    @Override // androidx.media3.extractor.ts.ElementaryStreamReader
+    @Override
     public void consume(ParsableByteArray parsableByteArray) throws ParserException {
         Preconditions.checkNotNull(this.output);
         while (parsableByteArray.bytesLeft() > 0) {

@@ -8,7 +8,6 @@ import io.reactivex.exceptions.Exceptions;
 import io.reactivex.functions.BooleanSupplier;
 import io.reactivex.internal.disposables.SequentialDisposable;
 import java.util.concurrent.atomic.AtomicInteger;
-/* loaded from: classes5.dex */
 public final class ObservableRepeatUntil<T> extends AbstractObservableWithUpstream<T, T> {
     final BooleanSupplier until;
 
@@ -17,14 +16,13 @@ public final class ObservableRepeatUntil<T> extends AbstractObservableWithUpstre
         this.until = booleanSupplier;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     public void subscribeActual(Observer<? super T> observer) {
         SequentialDisposable sequentialDisposable = new SequentialDisposable();
         observer.onSubscribe(sequentialDisposable);
         new RepeatUntilObserver(observer, this.until, sequentialDisposable, this.source).subscribeNext();
     }
 
-    /* loaded from: classes5.dex */
     static final class RepeatUntilObserver<T> extends AtomicInteger implements Observer<T> {
         private static final long serialVersionUID = -7098360935104053232L;
         final Observer<? super T> downstream;
@@ -39,22 +37,22 @@ public final class ObservableRepeatUntil<T> extends AbstractObservableWithUpstre
             this.stop = booleanSupplier;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             this.upstream.replace(disposable);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             this.downstream.onNext(t);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             try {
                 if (this.stop.getAsBoolean()) {

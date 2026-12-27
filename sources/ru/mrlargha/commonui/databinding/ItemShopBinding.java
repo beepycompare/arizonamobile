@@ -10,7 +10,6 @@ import androidx.cardview.widget.CardView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class ItemShopBinding implements ViewBinding {
     public final CardView item;
     public final AppCompatImageView ivActiveItem;
@@ -30,7 +29,7 @@ public final class ItemShopBinding implements ViewBinding {
         this.viewCenter = viewCenter;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public CardView getRoot() {
         return this.rootView;
     }

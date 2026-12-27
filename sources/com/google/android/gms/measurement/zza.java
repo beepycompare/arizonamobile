@@ -10,8 +10,6 @@ import com.google.android.gms.measurement.internal.zzlj;
 import com.google.android.gms.measurement.internal.zzpl;
 import java.util.List;
 import java.util.Map;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 final class zza extends zzc {
     private final zzic zza;
     private final zzlj zzb;
@@ -23,17 +21,17 @@ final class zza extends zzc {
         this.zzb = zzicVar.zzj();
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzlk
+    @Override
     public final void zza(String str, String str2, Bundle bundle) {
         this.zzb.zzA(str, str2, bundle);
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzlk
+    @Override
     public final void zzb(String str, String str2, Bundle bundle, long j, long j2) {
         this.zzb.zzB(str, str2, bundle, true, false, j, 0L);
     }
 
-    @Override // com.google.android.gms.measurement.zzc
+    @Override
     public final Map zzc(boolean z) {
         List<zzpl> zzN = this.zzb.zzN(z);
         ArrayMap arrayMap = new ArrayMap(zzN.size());
@@ -46,110 +44,110 @@ final class zza extends zzc {
         return arrayMap;
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzlk
+    @Override
     public final Map zzd(String str, String str2, boolean z) {
         return this.zzb.zzO(str, str2, z);
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzlk
+    @Override
     public final void zze(zzjp zzjpVar) {
         this.zzb.zzU(zzjpVar);
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzlk
+    @Override
     public final void zzf(zzjq zzjqVar) {
         this.zzb.zzV(zzjqVar);
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzlk
+    @Override
     public final void zzg(zzjq zzjqVar) {
         this.zzb.zzW(zzjqVar);
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzlk
+    @Override
     public final String zzh() {
         return this.zzb.zzac();
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzlk
+    @Override
     public final String zzi() {
         return this.zzb.zzad();
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzlk
+    @Override
     public final String zzj() {
         return this.zzb.zzP();
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzlk
+    @Override
     public final String zzk() {
         return this.zzb.zzae();
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzlk
+    @Override
     public final long zzl() {
         return this.zza.zzk().zzd();
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzlk
+    @Override
     public final void zzm(String str) {
         zzic zzicVar = this.zza;
         zzicVar.zzw().zza(str, zzicVar.zzba().elapsedRealtime());
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzlk
+    @Override
     public final void zzn(String str) {
         zzic zzicVar = this.zza;
         zzicVar.zzw().zzb(str, zzicVar.zzba().elapsedRealtime());
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzlk
+    @Override
     public final void zzo(Bundle bundle) {
         this.zzb.zzY(bundle);
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzlk
+    @Override
     public final void zzp(String str, String str2, Bundle bundle) {
         this.zza.zzj().zzaa(str, str2, bundle);
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzlk
+    @Override
     public final List zzq(String str, String str2) {
         return this.zzb.zzab(str, str2);
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzlk
+    @Override
     public final int zzr(String str) {
         this.zzb.zzX(str);
         return 25;
     }
 
-    @Override // com.google.android.gms.measurement.zzc
+    @Override
     public final Boolean zzs() {
         return this.zzb.zzi();
     }
 
-    @Override // com.google.android.gms.measurement.zzc
+    @Override
     public final Integer zzt() {
         return this.zzb.zzl();
     }
 
-    @Override // com.google.android.gms.measurement.zzc
+    @Override
     public final String zzu() {
         return this.zzb.zzj();
     }
 
-    @Override // com.google.android.gms.measurement.zzc
+    @Override
     public final Long zzv() {
         return this.zzb.zzk();
     }
 
-    @Override // com.google.android.gms.measurement.zzc
+    @Override
     public final Double zzw() {
         return this.zzb.zzm();
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzlk
+    @Override
     public final Object zzx(int i) {
         if (i != 0) {
             if (i != 1) {

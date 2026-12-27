@@ -7,12 +7,9 @@ import kotlin.coroutines.Continuation;
 import kotlin.coroutines.jvm.internal.ContinuationImpl;
 import kotlin.coroutines.jvm.internal.DebugMetadata;
 import kotlinx.metadata.internal.metadata.builtins.BuiltInsProtoBuf;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: PageEvent.kt */
 @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
 @DebugMetadata(c = "androidx.paging.PageEvent$Insert", f = "PageEvent.kt", i = {0, 0, 0, 0, 0, 0, 0, 0}, l = {BuiltInsProtoBuf.PROPERTY_GETTER_ANNOTATION_FIELD_NUMBER}, m = "flatMap", n = {"transform", "this_$iv$iv", "destination$iv$iv$iv", "it", "data", "originalIndices", "index$iv", FirebaseAnalytics.Param.INDEX}, s = {"L$0", "L$1", "L$3", "L$5", "L$6", "L$7", "I$0", "I$1"}, v = 1)
-/* loaded from: classes3.dex */
-public final class PageEvent$Insert$flatMap$1<R> extends ContinuationImpl {
+final class PageEvent$Insert$flatMap$1<R> extends ContinuationImpl {
     int I$0;
     int I$1;
     Object L$0;
@@ -27,17 +24,15 @@ public final class PageEvent$Insert$flatMap$1<R> extends ContinuationImpl {
     Object L$8;
     Object L$9;
     int label;
-    /* synthetic */ Object result;
-    final /* synthetic */ PageEvent.Insert<T> this$0;
+    Object result;
+    final PageEvent.Insert<T> this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public PageEvent$Insert$flatMap$1(PageEvent.Insert<T> insert, Continuation<? super PageEvent$Insert$flatMap$1> continuation) {
+    PageEvent$Insert$flatMap$1(PageEvent.Insert<T> insert, Continuation<? super PageEvent$Insert$flatMap$1> continuation) {
         super(continuation);
         this.this$0 = insert;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         this.result = obj;
         this.label |= Integer.MIN_VALUE;

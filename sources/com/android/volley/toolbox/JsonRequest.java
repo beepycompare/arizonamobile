@@ -5,7 +5,6 @@ import com.android.volley.Request;
 import com.android.volley.Response;
 import com.android.volley.VolleyLog;
 import java.io.UnsupportedEncodingException;
-/* loaded from: classes3.dex */
 public abstract class JsonRequest<T> extends Request<T> {
     protected static final String PROTOCOL_CHARSET = "utf-8";
     private static final String PROTOCOL_CONTENT_TYPE = String.format("application/json; charset=%s", PROTOCOL_CHARSET);
@@ -13,9 +12,8 @@ public abstract class JsonRequest<T> extends Request<T> {
     private final Object mLock;
     private final String mRequestBody;
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.android.volley.Request
-    public abstract Response<T> parseNetworkResponse(NetworkResponse networkResponse);
+    @Override
+    protected abstract Response<T> parseNetworkResponse(NetworkResponse networkResponse);
 
     @Deprecated
     public JsonRequest(String str, String str2, Response.Listener<T> listener, Response.ErrorListener errorListener) {
@@ -29,7 +27,7 @@ public abstract class JsonRequest<T> extends Request<T> {
         this.mRequestBody = str2;
     }
 
-    @Override // com.android.volley.Request
+    @Override
     public void cancel() {
         super.cancel();
         synchronized (this.mLock) {
@@ -37,9 +35,8 @@ public abstract class JsonRequest<T> extends Request<T> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.android.volley.Request
-    public void deliverResponse(T t) {
+    @Override
+    protected void deliverResponse(T t) {
         Response.Listener<T> listener;
         synchronized (this.mLock) {
             listener = this.mListener;
@@ -49,24 +46,24 @@ public abstract class JsonRequest<T> extends Request<T> {
         }
     }
 
-    @Override // com.android.volley.Request
+    @Override
     @Deprecated
     public String getPostBodyContentType() {
         return getBodyContentType();
     }
 
-    @Override // com.android.volley.Request
+    @Override
     @Deprecated
     public byte[] getPostBody() {
         return getBody();
     }
 
-    @Override // com.android.volley.Request
+    @Override
     public String getBodyContentType() {
         return PROTOCOL_CONTENT_TYPE;
     }
 
-    @Override // com.android.volley.Request
+    @Override
     public byte[] getBody() {
         try {
             String str = this.mRequestBody;

@@ -3,16 +3,15 @@ package androidx.arch.core.internal;
 import androidx.arch.core.internal.SafeIterableMap;
 import java.util.HashMap;
 import java.util.Map;
-/* loaded from: classes.dex */
 public class FastSafeIterableMap<K, V> extends SafeIterableMap<K, V> {
     private final HashMap<K, SafeIterableMap.Entry<K, V>> mHashMap = new HashMap<>();
 
-    @Override // androidx.arch.core.internal.SafeIterableMap
+    @Override
     protected SafeIterableMap.Entry<K, V> get(K k) {
         return this.mHashMap.get(k);
     }
 
-    @Override // androidx.arch.core.internal.SafeIterableMap
+    @Override
     public V putIfAbsent(K k, V v) {
         SafeIterableMap.Entry<K, V> entry = get(k);
         if (entry != null) {
@@ -22,7 +21,7 @@ public class FastSafeIterableMap<K, V> extends SafeIterableMap<K, V> {
         return null;
     }
 
-    @Override // androidx.arch.core.internal.SafeIterableMap
+    @Override
     public V remove(K k) {
         V v = (V) super.remove(k);
         this.mHashMap.remove(k);

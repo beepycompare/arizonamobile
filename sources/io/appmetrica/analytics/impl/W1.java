@@ -9,11 +9,8 @@ import java.util.Collection;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import kotlin.jvm.internal.Intrinsics;
-/* loaded from: classes5.dex */
 public final class W1 {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final Sa f822a = new Sa();
+    public final Sa f821a = new Sa();
     public final LinkedHashMap b = new LinkedHashMap();
     public final LinkedHashMap c = new LinkedHashMap();
 
@@ -36,7 +33,7 @@ public final class W1 {
         if (intent != null) {
             String action = intent.getAction();
             if (!TextUtils.isEmpty(action)) {
-                this.f822a.a(action, Integer.valueOf(a(intent)));
+                this.f821a.a(action, Integer.valueOf(a(intent)));
             }
             for (Map.Entry entry : this.b.entrySet()) {
                 V1 v1 = (V1) entry.getKey();
@@ -51,12 +48,12 @@ public final class W1 {
         if (intent != null) {
             String action = intent.getAction();
             if (!TextUtils.isEmpty(action)) {
-                Sa sa = this.f822a;
+                Sa sa = this.f821a;
                 Integer valueOf = Integer.valueOf(a(intent));
-                Collection collection = (Collection) sa.f768a.get(action);
+                Collection collection = (Collection) sa.f767a.get(action);
                 if (collection != null && collection.remove(valueOf)) {
                     if (collection.isEmpty() && sa.b) {
-                        sa.f768a.remove(action);
+                        sa.f767a.remove(action);
                     }
                     new ArrayList(collection);
                 }
@@ -74,7 +71,7 @@ public final class W1 {
         if (intent != null) {
             String action = intent.getAction();
             if (!TextUtils.isEmpty(action)) {
-                this.f822a.a(action, Integer.valueOf(a(intent)));
+                this.f821a.a(action, Integer.valueOf(a(intent)));
             }
             for (Map.Entry entry : this.b.entrySet()) {
                 V1 v1 = (V1) entry.getKey();
@@ -86,8 +83,8 @@ public final class W1 {
     }
 
     public final void a(V1 v1) {
-        this.c.put(v1, new U1() { // from class: io.appmetrica.analytics.impl.W1$$ExternalSyntheticLambda0
-            @Override // io.appmetrica.analytics.impl.U1
+        this.c.put(v1, new U1() {
+            @Override
             public final boolean a(Intent intent) {
                 return W1.a(W1.this, intent);
             }
@@ -97,7 +94,7 @@ public final class W1 {
     public static final boolean a(W1 w1, Intent intent) {
         w1.getClass();
         if (Intrinsics.areEqual("io.appmetrica.analytics.IAppMetricaService", intent.getAction())) {
-            Collection collection = (Collection) w1.f822a.f768a.get("io.appmetrica.analytics.IAppMetricaService");
+            Collection collection = (Collection) w1.f821a.f767a.get("io.appmetrica.analytics.IAppMetricaService");
             return collection == null || collection.size() == 0;
         }
         return false;
@@ -118,8 +115,8 @@ public final class W1 {
     }
 
     public final void c(V1 v1) {
-        this.b.put(v1, new U1() { // from class: io.appmetrica.analytics.impl.W1$$ExternalSyntheticLambda1
-            @Override // io.appmetrica.analytics.impl.U1
+        this.b.put(v1, new U1() {
+            @Override
             public final boolean a(Intent intent) {
                 return W1.c(W1.this, intent);
             }
@@ -132,8 +129,8 @@ public final class W1 {
     }
 
     public final void b(V1 v1) {
-        this.b.put(v1, new U1() { // from class: io.appmetrica.analytics.impl.W1$$ExternalSyntheticLambda2
-            @Override // io.appmetrica.analytics.impl.U1
+        this.b.put(v1, new U1() {
+            @Override
             public final boolean a(Intent intent) {
                 return W1.b(W1.this, intent);
             }
@@ -143,6 +140,6 @@ public final class W1 {
     public static final boolean b(W1 w1, Intent intent) {
         Collection collection;
         w1.getClass();
-        return Intrinsics.areEqual("io.appmetrica.analytics.IAppMetricaService", intent.getAction()) && (collection = (Collection) w1.f822a.f768a.get("io.appmetrica.analytics.IAppMetricaService")) != null && collection.size() == 1;
+        return Intrinsics.areEqual("io.appmetrica.analytics.IAppMetricaService", intent.getAction()) && (collection = (Collection) w1.f821a.f767a.get("io.appmetrica.analytics.IAppMetricaService")) != null && collection.size() == 1;
     }
 }

@@ -1,17 +1,14 @@
 package com.google.android.gms.internal.measurement;
 
 import java.util.List;
-/* compiled from: com.google.android.gms:play-services-measurement@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzbb extends zzav {
-    /* JADX INFO: Access modifiers changed from: protected */
-    public zzbb() {
+    protected zzbb() {
         this.zza.add(zzbk.AND);
         this.zza.add(zzbk.NOT);
         this.zza.add(zzbk.OR);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzav
+    @Override
     public final zzao zza(String str, zzg zzgVar, List list) {
         zzbk zzbkVar = zzbk.ADD;
         int ordinal = zzh.zze(str).ordinal();

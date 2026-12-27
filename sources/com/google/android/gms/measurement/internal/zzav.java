@@ -8,21 +8,16 @@ import com.google.android.gms.internal.measurement.zzaif;
 import com.miami.game.core.firebase.notification.NotificationStatsStore;
 import java.util.Objects;
 import kotlin.time.DurationKt;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement@@23.2.0 */
-/* loaded from: classes4.dex */
-public final class zzav extends com.google.android.gms.internal.measurement.zzcb {
-    final /* synthetic */ zzaw zza;
+final class zzav extends com.google.android.gms.internal.measurement.zzcb {
+    final zzaw zza;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzav(zzaw zzawVar, Context context, String str) {
+    zzav(zzaw zzawVar, Context context, String str) {
         super(context, "google_app_measurement.db", null, 1);
         Objects.requireNonNull(zzawVar);
         this.zza = zzawVar;
     }
 
-    @Override // android.database.sqlite.SQLiteOpenHelper
+    @Override
     public final SQLiteDatabase getWritableDatabase() {
         zzaw zzawVar = this.zza;
         zzawVar.zzu.zzc();
@@ -51,16 +46,16 @@ public final class zzav extends com.google.android.gms.internal.measurement.zzcb
         }
     }
 
-    @Override // android.database.sqlite.SQLiteOpenHelper
+    @Override
     public final void onCreate(SQLiteDatabase sQLiteDatabase) {
         zzax.zzb(this.zza.zzu.zzaW(), sQLiteDatabase);
     }
 
-    @Override // android.database.sqlite.SQLiteOpenHelper
+    @Override
     public final void onDowngrade(SQLiteDatabase sQLiteDatabase, int i, int i2) {
     }
 
-    @Override // android.database.sqlite.SQLiteOpenHelper
+    @Override
     public final void onOpen(SQLiteDatabase sQLiteDatabase) {
         String[] strArr;
         String[] strArr2;
@@ -106,7 +101,7 @@ public final class zzav extends com.google.android.gms.internal.measurement.zzcb
         zzax.zza(zzicVar.zzaW(), sQLiteDatabase, "no_data_mode_events", "CREATE TABLE IF NOT EXISTS no_data_mode_events ( app_id TEXT NOT NULL, name TEXT NOT NULL, data BLOB NOT NULL, timestamp_millis INTEGER NOT NULL);", "app_id,name,data,timestamp_millis", null);
     }
 
-    @Override // android.database.sqlite.SQLiteOpenHelper
+    @Override
     public final void onUpgrade(SQLiteDatabase sQLiteDatabase, int i, int i2) {
     }
 }

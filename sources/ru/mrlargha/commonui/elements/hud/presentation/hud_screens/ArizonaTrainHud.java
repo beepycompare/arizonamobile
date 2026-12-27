@@ -24,9 +24,7 @@ import ru.mrlargha.commonui.databinding.HudArizonaTrainSettingsBinding;
 import ru.mrlargha.commonui.elements.hud.presentation.Hud;
 import ru.mrlargha.commonui.utils.UtilsKt;
 import ru.mrlargha.commonui.utils.ui.money.MoneyElementKt;
-/* compiled from: ArizonaTrainHud.kt */
 @Metadata(d1 = {"\u0000X\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\t\u0018\u0000 %2\u00020\u0001:\u0001%B/\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\u0006\u0010\b\u001a\u00020\t\u0012\u0006\u0010\n\u001a\u00020\u000b¢\u0006\u0004\b\f\u0010\rJ\u000e\u0010\u0018\u001a\u00020\u00192\u0006\u0010\u001a\u001a\u00020\u0007J\u000e\u0010\u001b\u001a\u00020\u00192\u0006\u0010\u001c\u001a\u00020\u001dJ\u000e\u0010\u001e\u001a\u00020\u00192\u0006\u0010\u001f\u001a\u00020\u0007J\u000e\u0010 \u001a\u00020\u00192\u0006\u0010\u001a\u001a\u00020\u0007J\u000e\u0010!\u001a\u00020\u00192\u0006\u0010\"\u001a\u00020\u0007J\u0006\u0010#\u001a\u00020\u0019J\b\u0010$\u001a\u00020\u0019H\u0002R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u000fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0011X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0013X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0014\u001a\u00020\u0015X\u0082.¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0017X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006&"}, d2 = {"Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/ArizonaTrainHud;", "", "targetActivity", "Landroid/app/Activity;", "backendNotifier", "Lru/mrlargha/commonui/core/IBackendNotifier;", "backendId", "", "slot", "Landroid/view/ViewGroup;", "hideAll", "Landroidx/constraintlayout/widget/ConstraintLayout;", "<init>", "(Landroid/app/Activity;Lru/mrlargha/commonui/core/IBackendNotifier;ILandroid/view/ViewGroup;Landroidx/constraintlayout/widget/ConstraintLayout;)V", "driverBinding", "Lru/mrlargha/commonui/databinding/HudArizonaTrainJobBinding;", "settingsBinding", "Lru/mrlargha/commonui/databinding/HudArizonaTrainSettingsBinding;", "handler", "Landroid/os/Handler;", "trainTimer", "Landroid/os/CountDownTimer;", "resetHornState", "Ljava/lang/Runnable;", "setVisibility", "", "visible", "setInfo", "info", "Lru/mrlargha/commonui/elements/hud/presentation/Hud$Companion$TrainInfo;", "startTimer", "seconds", "setSettingsVisibility", "setDoorState", RemoteConfigConstants.ResponseFieldKey.STATE, "clear", "cancelTimer", "Companion", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class ArizonaTrainHud {
     private static final Companion Companion = new Companion(null);
     @Deprecated
@@ -45,8 +43,8 @@ public final class ArizonaTrainHud {
         Intrinsics.checkNotNullParameter(hideAll, "hideAll");
         this.targetActivity = targetActivity;
         this.handler = new Handler(Looper.getMainLooper());
-        this.resetHornState = new Runnable() { // from class: ru.mrlargha.commonui.elements.hud.presentation.hud_screens.ArizonaTrainHud$$ExternalSyntheticLambda0
-            @Override // java.lang.Runnable
+        this.resetHornState = new Runnable() {
+            @Override
             public final void run() {
                 ArizonaTrainHud.this.settingsBinding.ivHornState.setImageResource(R.drawable.ic_switch_none);
             }
@@ -64,25 +62,25 @@ public final class ArizonaTrainHud {
         HudArizonaTrainSettingsBinding bind2 = HudArizonaTrainSettingsBinding.bind(inflate);
         Intrinsics.checkNotNullExpressionValue(bind2, "bind(...)");
         this.settingsBinding = bind2;
-        bind2.ivDoors.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.hud.presentation.hud_screens.ArizonaTrainHud$$ExternalSyntheticLambda1
-            @Override // android.view.View.OnClickListener
+        bind2.ivDoors.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 IBackendNotifier.this.clickedWrapper(i, -1, 1);
             }
         });
-        bind2.ivHorn.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.hud.presentation.hud_screens.ArizonaTrainHud$$ExternalSyntheticLambda2
-            @Override // android.view.View.OnClickListener
+        bind2.ivHorn.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 ArizonaTrainHud._init_$lambda$1(IBackendNotifier.this, i, this, view);
             }
         });
-        bind.getRoot().addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() { // from class: ru.mrlargha.commonui.elements.hud.presentation.hud_screens.ArizonaTrainHud.3
-            @Override // android.view.View.OnAttachStateChangeListener
+        bind.getRoot().addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
+            @Override
             public void onViewAttachedToWindow(View v) {
                 Intrinsics.checkNotNullParameter(v, "v");
             }
 
-            @Override // android.view.View.OnAttachStateChangeListener
+            @Override
             public void onViewDetachedFromWindow(View v) {
                 Intrinsics.checkNotNullParameter(v, "v");
                 ArizonaTrainHud.this.clear();
@@ -90,8 +88,7 @@ public final class ArizonaTrainHud {
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void _init_$lambda$1(IBackendNotifier iBackendNotifier, int i, ArizonaTrainHud arizonaTrainHud, View view) {
+    static final void _init_$lambda$1(IBackendNotifier iBackendNotifier, int i, ArizonaTrainHud arizonaTrainHud, View view) {
         iBackendNotifier.clickedWrapper(i, -1, 2);
         arizonaTrainHud.settingsBinding.ivHornState.setImageResource(R.drawable.ic_switch_off);
         arizonaTrainHud.handler.removeCallbacks(arizonaTrainHud.resetHornState);
@@ -149,18 +146,16 @@ public final class ArizonaTrainHud {
         cancelTimer();
         final Ref.IntRef intRef = new Ref.IntRef();
         intRef.element = i;
-        CountDownTimer countDownTimer = new CountDownTimer() { // from class: ru.mrlargha.commonui.elements.hud.presentation.hud_screens.ArizonaTrainHud$startTimer$1
-            @Override // android.os.CountDownTimer
+        CountDownTimer countDownTimer = new CountDownTimer() {
+            @Override
             public void onFinish() {
             }
 
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
             {
                 super(SilenceSkippingAudioProcessor.DEFAULT_MINIMUM_SILENCE_DURATION_US, 1000L);
             }
 
-            @Override // android.os.CountDownTimer
+            @Override
             public void onTick(long j) {
                 HudArizonaTrainJobBinding hudArizonaTrainJobBinding;
                 hudArizonaTrainJobBinding = ArizonaTrainHud.this.driverBinding;
@@ -198,11 +193,9 @@ public final class ArizonaTrainHud {
         }
     }
 
-    /* compiled from: ArizonaTrainHud.kt */
     @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\t\n\u0000\b\u0082\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000¨\u0006\u0006"}, d2 = {"Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/ArizonaTrainHud$Companion;", "", "<init>", "()V", "HORN_STATE_RESET_MS", "", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     private static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

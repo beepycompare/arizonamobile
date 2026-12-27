@@ -8,10 +8,8 @@ import java.io.InputStream;
 import java.nio.ByteBuffer;
 import java.util.Collections;
 import java.util.List;
-/* loaded from: classes2.dex */
 public final class DescriptorProtos {
 
-    /* loaded from: classes2.dex */
     public interface DescriptorProtoOrBuilder extends MessageLiteOrBuilder {
         EnumDescriptorProto getEnumType(int index);
 
@@ -74,7 +72,6 @@ public final class DescriptorProtos {
         boolean hasOptions();
     }
 
-    /* loaded from: classes2.dex */
     public interface EnumDescriptorProtoOrBuilder extends MessageLiteOrBuilder {
         String getName();
 
@@ -107,7 +104,6 @@ public final class DescriptorProtos {
         boolean hasOptions();
     }
 
-    /* loaded from: classes2.dex */
     public interface EnumOptionsOrBuilder extends GeneratedMessageLite.ExtendableMessageOrBuilder<EnumOptions, EnumOptions.Builder> {
         boolean getAllowAlias();
 
@@ -134,7 +130,6 @@ public final class DescriptorProtos {
         boolean hasFeatures();
     }
 
-    /* loaded from: classes2.dex */
     public interface EnumValueDescriptorProtoOrBuilder extends MessageLiteOrBuilder {
         String getName();
 
@@ -151,7 +146,6 @@ public final class DescriptorProtos {
         boolean hasOptions();
     }
 
-    /* loaded from: classes2.dex */
     public interface EnumValueOptionsOrBuilder extends GeneratedMessageLite.ExtendableMessageOrBuilder<EnumValueOptions, EnumValueOptions.Builder> {
         boolean getDebugRedact();
 
@@ -176,7 +170,6 @@ public final class DescriptorProtos {
         boolean hasFeatures();
     }
 
-    /* loaded from: classes2.dex */
     public interface ExtensionRangeOptionsOrBuilder extends GeneratedMessageLite.ExtendableMessageOrBuilder<ExtensionRangeOptions, ExtensionRangeOptions.Builder> {
         ExtensionRangeOptions.Declaration getDeclaration(int index);
 
@@ -199,7 +192,6 @@ public final class DescriptorProtos {
         boolean hasVerification();
     }
 
-    /* loaded from: classes2.dex */
     public interface FeatureSetDefaultsOrBuilder extends MessageLiteOrBuilder {
         FeatureSetDefaults.FeatureSetEditionDefault getDefaults(int index);
 
@@ -216,7 +208,6 @@ public final class DescriptorProtos {
         boolean hasMinimumEdition();
     }
 
-    /* loaded from: classes2.dex */
     public interface FeatureSetOrBuilder extends GeneratedMessageLite.ExtendableMessageOrBuilder<FeatureSet, FeatureSet.Builder> {
         FeatureSet.EnumType getEnumType();
 
@@ -243,7 +234,6 @@ public final class DescriptorProtos {
         boolean hasUtf8Validation();
     }
 
-    /* loaded from: classes2.dex */
     public interface FieldDescriptorProtoOrBuilder extends MessageLiteOrBuilder {
         String getDefaultValue();
 
@@ -300,7 +290,6 @@ public final class DescriptorProtos {
         boolean hasTypeName();
     }
 
-    /* loaded from: classes2.dex */
     public interface FieldOptionsOrBuilder extends GeneratedMessageLite.ExtendableMessageOrBuilder<FieldOptions, FieldOptions.Builder> {
         FieldOptions.CType getCtype();
 
@@ -365,7 +354,6 @@ public final class DescriptorProtos {
         boolean hasWeak();
     }
 
-    /* loaded from: classes2.dex */
     public interface FileDescriptorProtoOrBuilder extends MessageLiteOrBuilder {
         String getDependency(int index);
 
@@ -442,7 +430,6 @@ public final class DescriptorProtos {
         boolean hasSyntax();
     }
 
-    /* loaded from: classes2.dex */
     public interface FileDescriptorSetOrBuilder extends MessageLiteOrBuilder {
         FileDescriptorProto getFile(int index);
 
@@ -451,7 +438,6 @@ public final class DescriptorProtos {
         List<FileDescriptorProto> getFileList();
     }
 
-    /* loaded from: classes2.dex */
     public interface FileOptionsOrBuilder extends GeneratedMessageLite.ExtendableMessageOrBuilder<FileOptions, FileOptions.Builder> {
         boolean getCcEnableArenas();
 
@@ -562,7 +548,6 @@ public final class DescriptorProtos {
         boolean hasSwiftPrefix();
     }
 
-    /* loaded from: classes2.dex */
     public interface GeneratedCodeInfoOrBuilder extends MessageLiteOrBuilder {
         GeneratedCodeInfo.Annotation getAnnotation(int index);
 
@@ -571,7 +556,6 @@ public final class DescriptorProtos {
         List<GeneratedCodeInfo.Annotation> getAnnotationList();
     }
 
-    /* loaded from: classes2.dex */
     public interface MessageOptionsOrBuilder extends GeneratedMessageLite.ExtendableMessageOrBuilder<MessageOptions, MessageOptions.Builder> {
         boolean getDeprecated();
 
@@ -606,7 +590,6 @@ public final class DescriptorProtos {
         boolean hasNoStandardDescriptorAccessor();
     }
 
-    /* loaded from: classes2.dex */
     public interface MethodDescriptorProtoOrBuilder extends MessageLiteOrBuilder {
         boolean getClientStreaming();
 
@@ -639,7 +622,6 @@ public final class DescriptorProtos {
         boolean hasServerStreaming();
     }
 
-    /* loaded from: classes2.dex */
     public interface MethodOptionsOrBuilder extends GeneratedMessageLite.ExtendableMessageOrBuilder<MethodOptions, MethodOptions.Builder> {
         boolean getDeprecated();
 
@@ -660,7 +642,6 @@ public final class DescriptorProtos {
         boolean hasIdempotencyLevel();
     }
 
-    /* loaded from: classes2.dex */
     public interface OneofDescriptorProtoOrBuilder extends MessageLiteOrBuilder {
         String getName();
 
@@ -673,7 +654,6 @@ public final class DescriptorProtos {
         boolean hasOptions();
     }
 
-    /* loaded from: classes2.dex */
     public interface OneofOptionsOrBuilder extends GeneratedMessageLite.ExtendableMessageOrBuilder<OneofOptions, OneofOptions.Builder> {
         FeatureSet getFeatures();
 
@@ -686,7 +666,6 @@ public final class DescriptorProtos {
         boolean hasFeatures();
     }
 
-    /* loaded from: classes2.dex */
     public interface ServiceDescriptorProtoOrBuilder extends MessageLiteOrBuilder {
         MethodDescriptorProto getMethod(int index);
 
@@ -705,7 +684,6 @@ public final class DescriptorProtos {
         boolean hasOptions();
     }
 
-    /* loaded from: classes2.dex */
     public interface ServiceOptionsOrBuilder extends GeneratedMessageLite.ExtendableMessageOrBuilder<ServiceOptions, ServiceOptions.Builder> {
         boolean getDeprecated();
 
@@ -722,7 +700,6 @@ public final class DescriptorProtos {
         boolean hasFeatures();
     }
 
-    /* loaded from: classes2.dex */
     public interface SourceCodeInfoOrBuilder extends MessageLiteOrBuilder {
         SourceCodeInfo.Location getLocation(int index);
 
@@ -731,7 +708,6 @@ public final class DescriptorProtos {
         List<SourceCodeInfo.Location> getLocationList();
     }
 
-    /* loaded from: classes2.dex */
     public interface UninterpretedOptionOrBuilder extends MessageLiteOrBuilder {
         String getAggregateValue();
 
@@ -774,7 +750,6 @@ public final class DescriptorProtos {
     private DescriptorProtos() {
     }
 
-    /* loaded from: classes2.dex */
     public enum Edition implements Internal.EnumLite {
         EDITION_UNKNOWN(0),
         EDITION_LEGACY(900),
@@ -788,7 +763,7 @@ public final class DescriptorProtos {
         EDITION_99998_TEST_ONLY(EDITION_99998_TEST_ONLY_VALUE),
         EDITION_99999_TEST_ONLY(EDITION_99999_TEST_ONLY_VALUE),
         EDITION_MAX(Integer.MAX_VALUE);
-        
+
         public static final int EDITION_1_TEST_ONLY_VALUE = 1;
         public static final int EDITION_2023_VALUE = 1000;
         public static final int EDITION_2024_VALUE = 1001;
@@ -801,16 +776,15 @@ public final class DescriptorProtos {
         public static final int EDITION_PROTO2_VALUE = 998;
         public static final int EDITION_PROTO3_VALUE = 999;
         public static final int EDITION_UNKNOWN_VALUE = 0;
-        private static final Internal.EnumLiteMap<Edition> internalValueMap = new Internal.EnumLiteMap<Edition>() { // from class: androidx.datastore.preferences.protobuf.DescriptorProtos.Edition.1
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // androidx.datastore.preferences.protobuf.Internal.EnumLiteMap
+        private static final Internal.EnumLiteMap<Edition> internalValueMap = new Internal.EnumLiteMap<Edition>() {
+            @Override
             public Edition findValueByNumber(int number) {
                 return Edition.forNumber(number);
             }
         };
         private final int value;
 
-        @Override // androidx.datastore.preferences.protobuf.Internal.EnumLite
+        @Override
         public final int getNumber() {
             return this.value;
         }
@@ -867,15 +841,13 @@ public final class DescriptorProtos {
             return EditionVerifier.INSTANCE;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
-        /* loaded from: classes2.dex */
-        public static final class EditionVerifier implements Internal.EnumVerifier {
+        private static final class EditionVerifier implements Internal.EnumVerifier {
             static final Internal.EnumVerifier INSTANCE = new EditionVerifier();
 
             private EditionVerifier() {
             }
 
-            @Override // androidx.datastore.preferences.protobuf.Internal.EnumVerifier
+            @Override
             public boolean isInRange(int number) {
                 return Edition.forNumber(number) != null;
             }
@@ -886,7 +858,6 @@ public final class DescriptorProtos {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static final class FileDescriptorSet extends GeneratedMessageLite<FileDescriptorSet, Builder> implements FileDescriptorSetOrBuilder {
         private static final FileDescriptorSet DEFAULT_INSTANCE;
         public static final int FILE_FIELD_NUMBER = 1;
@@ -897,7 +868,7 @@ public final class DescriptorProtos {
         private FileDescriptorSet() {
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorSetOrBuilder
+        @Override
         public List<FileDescriptorProto> getFileList() {
             return this.file_;
         }
@@ -906,12 +877,12 @@ public final class DescriptorProtos {
             return this.file_;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorSetOrBuilder
+        @Override
         public int getFileCount() {
             return this.file_.size();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorSetOrBuilder
+        @Override
         public FileDescriptorProto getFile(int index) {
             return this.file_.get(index);
         }
@@ -928,39 +899,33 @@ public final class DescriptorProtos {
             this.file_ = GeneratedMessageLite.mutableCopy(protobufList);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setFile(int index, FileDescriptorProto value) {
             value.getClass();
             ensureFileIsMutable();
             this.file_.set(index, value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addFile(FileDescriptorProto value) {
             value.getClass();
             ensureFileIsMutable();
             this.file_.add(value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addFile(int index, FileDescriptorProto value) {
             value.getClass();
             ensureFileIsMutable();
             this.file_.add(index, value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addAllFile(Iterable<? extends FileDescriptorProto> values) {
             ensureFileIsMutable();
             AbstractMessageLite.addAll(values, this.file_);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearFile() {
             this.file_ = emptyProtobufList();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void removeFile(int index) {
             ensureFileIsMutable();
             this.file_.remove(index);
@@ -1022,9 +987,8 @@ public final class DescriptorProtos {
             return DEFAULT_INSTANCE.createBuilder(prototype);
         }
 
-        /* loaded from: classes2.dex */
         public static final class Builder extends GeneratedMessageLite.Builder<FileDescriptorSet, Builder> implements FileDescriptorSetOrBuilder {
-            /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
+            Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
 
@@ -1032,17 +996,17 @@ public final class DescriptorProtos {
                 super(FileDescriptorSet.DEFAULT_INSTANCE);
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorSetOrBuilder
+            @Override
             public List<FileDescriptorProto> getFileList() {
                 return Collections.unmodifiableList(((FileDescriptorSet) this.instance).getFileList());
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorSetOrBuilder
+            @Override
             public int getFileCount() {
                 return ((FileDescriptorSet) this.instance).getFileCount();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorSetOrBuilder
+            @Override
             public FileDescriptorProto getFile(int index) {
                 return ((FileDescriptorSet) this.instance).getFile(index);
             }
@@ -1102,7 +1066,7 @@ public final class DescriptorProtos {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite
+        @Override
         protected final Object dynamicMethod(GeneratedMessageLite.MethodToInvoke method, Object arg0, Object arg1) {
             Parser parser;
             switch (AnonymousClass1.$SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[method.ordinal()]) {
@@ -1152,10 +1116,8 @@ public final class DescriptorProtos {
         }
     }
 
-    /* renamed from: androidx.datastore.preferences.protobuf.DescriptorProtos$1  reason: invalid class name */
-    /* loaded from: classes2.dex */
-    static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke;
 
         static {
             int[] iArr = new int[GeneratedMessageLite.MethodToInvoke.values().length];
@@ -1191,7 +1153,6 @@ public final class DescriptorProtos {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static final class FileDescriptorProto extends GeneratedMessageLite<FileDescriptorProto, Builder> implements FileDescriptorProtoOrBuilder {
         private static final FileDescriptorProto DEFAULT_INSTANCE;
         public static final int DEPENDENCY_FIELD_NUMBER = 3;
@@ -1227,90 +1188,84 @@ public final class DescriptorProtos {
         private FileDescriptorProto() {
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+        @Override
         public boolean hasName() {
             return (this.bitField0_ & 1) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+        @Override
         public String getName() {
             return this.name_;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+        @Override
         public ByteString getNameBytes() {
             return ByteString.copyFromUtf8(this.name_);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setName(String value) {
             value.getClass();
             this.bitField0_ |= 1;
             this.name_ = value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearName() {
             this.bitField0_ &= -2;
             this.name_ = getDefaultInstance().getName();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setNameBytes(ByteString value) {
             this.name_ = value.toStringUtf8();
             this.bitField0_ |= 1;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+        @Override
         public boolean hasPackage() {
             return (this.bitField0_ & 2) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+        @Override
         public String getPackage() {
             return this.package_;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+        @Override
         public ByteString getPackageBytes() {
             return ByteString.copyFromUtf8(this.package_);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setPackage(String value) {
             value.getClass();
             this.bitField0_ |= 2;
             this.package_ = value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearPackage() {
             this.bitField0_ &= -3;
             this.package_ = getDefaultInstance().getPackage();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setPackageBytes(ByteString value) {
             this.package_ = value.toStringUtf8();
             this.bitField0_ |= 2;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+        @Override
         public List<String> getDependencyList() {
             return this.dependency_;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+        @Override
         public int getDependencyCount() {
             return this.dependency_.size();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+        @Override
         public String getDependency(int index) {
             return this.dependency_.get(index);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+        @Override
         public ByteString getDependencyBytes(int index) {
             return ByteString.copyFromUtf8(this.dependency_.get(index));
         }
@@ -1323,48 +1278,43 @@ public final class DescriptorProtos {
             this.dependency_ = GeneratedMessageLite.mutableCopy(protobufList);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setDependency(int index, String value) {
             value.getClass();
             ensureDependencyIsMutable();
             this.dependency_.set(index, value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addDependency(String value) {
             value.getClass();
             ensureDependencyIsMutable();
             this.dependency_.add(value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addAllDependency(Iterable<String> values) {
             ensureDependencyIsMutable();
             AbstractMessageLite.addAll(values, this.dependency_);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearDependency() {
             this.dependency_ = GeneratedMessageLite.emptyProtobufList();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addDependencyBytes(ByteString value) {
             ensureDependencyIsMutable();
             this.dependency_.add(value.toStringUtf8());
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+        @Override
         public List<Integer> getPublicDependencyList() {
             return this.publicDependency_;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+        @Override
         public int getPublicDependencyCount() {
             return this.publicDependency_.size();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+        @Override
         public int getPublicDependency(int index) {
             return this.publicDependency_.getInt(index);
         }
@@ -1377,40 +1327,36 @@ public final class DescriptorProtos {
             this.publicDependency_ = GeneratedMessageLite.mutableCopy(intList);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setPublicDependency(int index, int value) {
             ensurePublicDependencyIsMutable();
             this.publicDependency_.setInt(index, value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addPublicDependency(int value) {
             ensurePublicDependencyIsMutable();
             this.publicDependency_.addInt(value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addAllPublicDependency(Iterable<? extends Integer> values) {
             ensurePublicDependencyIsMutable();
             AbstractMessageLite.addAll(values, this.publicDependency_);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearPublicDependency() {
             this.publicDependency_ = emptyIntList();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+        @Override
         public List<Integer> getWeakDependencyList() {
             return this.weakDependency_;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+        @Override
         public int getWeakDependencyCount() {
             return this.weakDependency_.size();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+        @Override
         public int getWeakDependency(int index) {
             return this.weakDependency_.getInt(index);
         }
@@ -1423,30 +1369,26 @@ public final class DescriptorProtos {
             this.weakDependency_ = GeneratedMessageLite.mutableCopy(intList);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setWeakDependency(int index, int value) {
             ensureWeakDependencyIsMutable();
             this.weakDependency_.setInt(index, value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addWeakDependency(int value) {
             ensureWeakDependencyIsMutable();
             this.weakDependency_.addInt(value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addAllWeakDependency(Iterable<? extends Integer> values) {
             ensureWeakDependencyIsMutable();
             AbstractMessageLite.addAll(values, this.weakDependency_);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearWeakDependency() {
             this.weakDependency_ = emptyIntList();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+        @Override
         public List<DescriptorProto> getMessageTypeList() {
             return this.messageType_;
         }
@@ -1455,12 +1397,12 @@ public final class DescriptorProtos {
             return this.messageType_;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+        @Override
         public int getMessageTypeCount() {
             return this.messageType_.size();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+        @Override
         public DescriptorProto getMessageType(int index) {
             return this.messageType_.get(index);
         }
@@ -1477,45 +1419,39 @@ public final class DescriptorProtos {
             this.messageType_ = GeneratedMessageLite.mutableCopy(protobufList);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setMessageType(int index, DescriptorProto value) {
             value.getClass();
             ensureMessageTypeIsMutable();
             this.messageType_.set(index, value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addMessageType(DescriptorProto value) {
             value.getClass();
             ensureMessageTypeIsMutable();
             this.messageType_.add(value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addMessageType(int index, DescriptorProto value) {
             value.getClass();
             ensureMessageTypeIsMutable();
             this.messageType_.add(index, value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addAllMessageType(Iterable<? extends DescriptorProto> values) {
             ensureMessageTypeIsMutable();
             AbstractMessageLite.addAll(values, this.messageType_);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearMessageType() {
             this.messageType_ = emptyProtobufList();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void removeMessageType(int index) {
             ensureMessageTypeIsMutable();
             this.messageType_.remove(index);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+        @Override
         public List<EnumDescriptorProto> getEnumTypeList() {
             return this.enumType_;
         }
@@ -1524,12 +1460,12 @@ public final class DescriptorProtos {
             return this.enumType_;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+        @Override
         public int getEnumTypeCount() {
             return this.enumType_.size();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+        @Override
         public EnumDescriptorProto getEnumType(int index) {
             return this.enumType_.get(index);
         }
@@ -1546,45 +1482,39 @@ public final class DescriptorProtos {
             this.enumType_ = GeneratedMessageLite.mutableCopy(protobufList);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setEnumType(int index, EnumDescriptorProto value) {
             value.getClass();
             ensureEnumTypeIsMutable();
             this.enumType_.set(index, value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addEnumType(EnumDescriptorProto value) {
             value.getClass();
             ensureEnumTypeIsMutable();
             this.enumType_.add(value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addEnumType(int index, EnumDescriptorProto value) {
             value.getClass();
             ensureEnumTypeIsMutable();
             this.enumType_.add(index, value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addAllEnumType(Iterable<? extends EnumDescriptorProto> values) {
             ensureEnumTypeIsMutable();
             AbstractMessageLite.addAll(values, this.enumType_);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearEnumType() {
             this.enumType_ = emptyProtobufList();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void removeEnumType(int index) {
             ensureEnumTypeIsMutable();
             this.enumType_.remove(index);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+        @Override
         public List<ServiceDescriptorProto> getServiceList() {
             return this.service_;
         }
@@ -1593,12 +1523,12 @@ public final class DescriptorProtos {
             return this.service_;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+        @Override
         public int getServiceCount() {
             return this.service_.size();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+        @Override
         public ServiceDescriptorProto getService(int index) {
             return this.service_.get(index);
         }
@@ -1615,45 +1545,39 @@ public final class DescriptorProtos {
             this.service_ = GeneratedMessageLite.mutableCopy(protobufList);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setService(int index, ServiceDescriptorProto value) {
             value.getClass();
             ensureServiceIsMutable();
             this.service_.set(index, value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addService(ServiceDescriptorProto value) {
             value.getClass();
             ensureServiceIsMutable();
             this.service_.add(value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addService(int index, ServiceDescriptorProto value) {
             value.getClass();
             ensureServiceIsMutable();
             this.service_.add(index, value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addAllService(Iterable<? extends ServiceDescriptorProto> values) {
             ensureServiceIsMutable();
             AbstractMessageLite.addAll(values, this.service_);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearService() {
             this.service_ = emptyProtobufList();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void removeService(int index) {
             ensureServiceIsMutable();
             this.service_.remove(index);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+        @Override
         public List<FieldDescriptorProto> getExtensionList() {
             return this.extension_;
         }
@@ -1662,12 +1586,12 @@ public final class DescriptorProtos {
             return this.extension_;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+        @Override
         public int getExtensionCount() {
             return this.extension_.size();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+        @Override
         public FieldDescriptorProto getExtension(int index) {
             return this.extension_.get(index);
         }
@@ -1684,63 +1608,55 @@ public final class DescriptorProtos {
             this.extension_ = GeneratedMessageLite.mutableCopy(protobufList);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setExtension(int index, FieldDescriptorProto value) {
             value.getClass();
             ensureExtensionIsMutable();
             this.extension_.set(index, value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addExtension(FieldDescriptorProto value) {
             value.getClass();
             ensureExtensionIsMutable();
             this.extension_.add(value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addExtension(int index, FieldDescriptorProto value) {
             value.getClass();
             ensureExtensionIsMutable();
             this.extension_.add(index, value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addAllExtension(Iterable<? extends FieldDescriptorProto> values) {
             ensureExtensionIsMutable();
             AbstractMessageLite.addAll(values, this.extension_);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearExtension() {
             this.extension_ = emptyProtobufList();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void removeExtension(int index) {
             ensureExtensionIsMutable();
             this.extension_.remove(index);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+        @Override
         public boolean hasOptions() {
             return (this.bitField0_ & 4) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+        @Override
         public FileOptions getOptions() {
             FileOptions fileOptions = this.options_;
             return fileOptions == null ? FileOptions.getDefaultInstance() : fileOptions;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setOptions(FileOptions value) {
             value.getClass();
             this.options_ = value;
             this.bitField0_ |= 4;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void mergeOptions(FileOptions value) {
             value.getClass();
             FileOptions fileOptions = this.options_;
@@ -1752,31 +1668,28 @@ public final class DescriptorProtos {
             this.bitField0_ |= 4;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearOptions() {
             this.options_ = null;
             this.bitField0_ &= -5;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+        @Override
         public boolean hasSourceCodeInfo() {
             return (this.bitField0_ & 8) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+        @Override
         public SourceCodeInfo getSourceCodeInfo() {
             SourceCodeInfo sourceCodeInfo = this.sourceCodeInfo_;
             return sourceCodeInfo == null ? SourceCodeInfo.getDefaultInstance() : sourceCodeInfo;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setSourceCodeInfo(SourceCodeInfo value) {
             value.getClass();
             this.sourceCodeInfo_ = value;
             this.bitField0_ |= 8;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void mergeSourceCodeInfo(SourceCodeInfo value) {
             value.getClass();
             SourceCodeInfo sourceCodeInfo = this.sourceCodeInfo_;
@@ -1788,64 +1701,58 @@ public final class DescriptorProtos {
             this.bitField0_ |= 8;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearSourceCodeInfo() {
             this.sourceCodeInfo_ = null;
             this.bitField0_ &= -9;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+        @Override
         public boolean hasSyntax() {
             return (this.bitField0_ & 16) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+        @Override
         public String getSyntax() {
             return this.syntax_;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+        @Override
         public ByteString getSyntaxBytes() {
             return ByteString.copyFromUtf8(this.syntax_);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setSyntax(String value) {
             value.getClass();
             this.bitField0_ |= 16;
             this.syntax_ = value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearSyntax() {
             this.bitField0_ &= -17;
             this.syntax_ = getDefaultInstance().getSyntax();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setSyntaxBytes(ByteString value) {
             this.syntax_ = value.toStringUtf8();
             this.bitField0_ |= 16;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+        @Override
         public boolean hasEdition() {
             return (this.bitField0_ & 32) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+        @Override
         public Edition getEdition() {
             Edition forNumber = Edition.forNumber(this.edition_);
             return forNumber == null ? Edition.EDITION_UNKNOWN : forNumber;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setEdition(Edition value) {
             this.edition_ = value.getNumber();
             this.bitField0_ |= 32;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearEdition() {
             this.bitField0_ &= -33;
             this.edition_ = 0;
@@ -1907,9 +1814,8 @@ public final class DescriptorProtos {
             return DEFAULT_INSTANCE.createBuilder(prototype);
         }
 
-        /* loaded from: classes2.dex */
         public static final class Builder extends GeneratedMessageLite.Builder<FileDescriptorProto, Builder> implements FileDescriptorProtoOrBuilder {
-            /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
+            Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
 
@@ -1917,17 +1823,17 @@ public final class DescriptorProtos {
                 super(FileDescriptorProto.DEFAULT_INSTANCE);
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+            @Override
             public boolean hasName() {
                 return ((FileDescriptorProto) this.instance).hasName();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+            @Override
             public String getName() {
                 return ((FileDescriptorProto) this.instance).getName();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+            @Override
             public ByteString getNameBytes() {
                 return ((FileDescriptorProto) this.instance).getNameBytes();
             }
@@ -1950,17 +1856,17 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+            @Override
             public boolean hasPackage() {
                 return ((FileDescriptorProto) this.instance).hasPackage();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+            @Override
             public String getPackage() {
                 return ((FileDescriptorProto) this.instance).getPackage();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+            @Override
             public ByteString getPackageBytes() {
                 return ((FileDescriptorProto) this.instance).getPackageBytes();
             }
@@ -1983,22 +1889,22 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+            @Override
             public List<String> getDependencyList() {
                 return Collections.unmodifiableList(((FileDescriptorProto) this.instance).getDependencyList());
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+            @Override
             public int getDependencyCount() {
                 return ((FileDescriptorProto) this.instance).getDependencyCount();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+            @Override
             public String getDependency(int index) {
                 return ((FileDescriptorProto) this.instance).getDependency(index);
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+            @Override
             public ByteString getDependencyBytes(int index) {
                 return ((FileDescriptorProto) this.instance).getDependencyBytes(index);
             }
@@ -2033,17 +1939,17 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+            @Override
             public List<Integer> getPublicDependencyList() {
                 return Collections.unmodifiableList(((FileDescriptorProto) this.instance).getPublicDependencyList());
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+            @Override
             public int getPublicDependencyCount() {
                 return ((FileDescriptorProto) this.instance).getPublicDependencyCount();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+            @Override
             public int getPublicDependency(int index) {
                 return ((FileDescriptorProto) this.instance).getPublicDependency(index);
             }
@@ -2072,17 +1978,17 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+            @Override
             public List<Integer> getWeakDependencyList() {
                 return Collections.unmodifiableList(((FileDescriptorProto) this.instance).getWeakDependencyList());
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+            @Override
             public int getWeakDependencyCount() {
                 return ((FileDescriptorProto) this.instance).getWeakDependencyCount();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+            @Override
             public int getWeakDependency(int index) {
                 return ((FileDescriptorProto) this.instance).getWeakDependency(index);
             }
@@ -2111,17 +2017,17 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+            @Override
             public List<DescriptorProto> getMessageTypeList() {
                 return Collections.unmodifiableList(((FileDescriptorProto) this.instance).getMessageTypeList());
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+            @Override
             public int getMessageTypeCount() {
                 return ((FileDescriptorProto) this.instance).getMessageTypeCount();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+            @Override
             public DescriptorProto getMessageType(int index) {
                 return ((FileDescriptorProto) this.instance).getMessageType(index);
             }
@@ -2180,17 +2086,17 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+            @Override
             public List<EnumDescriptorProto> getEnumTypeList() {
                 return Collections.unmodifiableList(((FileDescriptorProto) this.instance).getEnumTypeList());
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+            @Override
             public int getEnumTypeCount() {
                 return ((FileDescriptorProto) this.instance).getEnumTypeCount();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+            @Override
             public EnumDescriptorProto getEnumType(int index) {
                 return ((FileDescriptorProto) this.instance).getEnumType(index);
             }
@@ -2249,17 +2155,17 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+            @Override
             public List<ServiceDescriptorProto> getServiceList() {
                 return Collections.unmodifiableList(((FileDescriptorProto) this.instance).getServiceList());
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+            @Override
             public int getServiceCount() {
                 return ((FileDescriptorProto) this.instance).getServiceCount();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+            @Override
             public ServiceDescriptorProto getService(int index) {
                 return ((FileDescriptorProto) this.instance).getService(index);
             }
@@ -2318,17 +2224,17 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+            @Override
             public List<FieldDescriptorProto> getExtensionList() {
                 return Collections.unmodifiableList(((FileDescriptorProto) this.instance).getExtensionList());
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+            @Override
             public int getExtensionCount() {
                 return ((FileDescriptorProto) this.instance).getExtensionCount();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+            @Override
             public FieldDescriptorProto getExtension(int index) {
                 return ((FileDescriptorProto) this.instance).getExtension(index);
             }
@@ -2387,12 +2293,12 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+            @Override
             public boolean hasOptions() {
                 return ((FileDescriptorProto) this.instance).hasOptions();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+            @Override
             public FileOptions getOptions() {
                 return ((FileDescriptorProto) this.instance).getOptions();
             }
@@ -2421,12 +2327,12 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+            @Override
             public boolean hasSourceCodeInfo() {
                 return ((FileDescriptorProto) this.instance).hasSourceCodeInfo();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+            @Override
             public SourceCodeInfo getSourceCodeInfo() {
                 return ((FileDescriptorProto) this.instance).getSourceCodeInfo();
             }
@@ -2455,17 +2361,17 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+            @Override
             public boolean hasSyntax() {
                 return ((FileDescriptorProto) this.instance).hasSyntax();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+            @Override
             public String getSyntax() {
                 return ((FileDescriptorProto) this.instance).getSyntax();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+            @Override
             public ByteString getSyntaxBytes() {
                 return ((FileDescriptorProto) this.instance).getSyntaxBytes();
             }
@@ -2488,12 +2394,12 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+            @Override
             public boolean hasEdition() {
                 return ((FileDescriptorProto) this.instance).hasEdition();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileDescriptorProtoOrBuilder
+            @Override
             public Edition getEdition() {
                 return ((FileDescriptorProto) this.instance).getEdition();
             }
@@ -2511,7 +2417,7 @@ public final class DescriptorProtos {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite
+        @Override
         protected final Object dynamicMethod(GeneratedMessageLite.MethodToInvoke method, Object arg0, Object arg1) {
             Parser parser;
             switch (AnonymousClass1.$SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[method.ordinal()]) {
@@ -2561,7 +2467,6 @@ public final class DescriptorProtos {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static final class DescriptorProto extends GeneratedMessageLite<DescriptorProto, Builder> implements DescriptorProtoOrBuilder {
         private static final DescriptorProto DEFAULT_INSTANCE;
         public static final int ENUM_TYPE_FIELD_NUMBER = 4;
@@ -2588,7 +2493,6 @@ public final class DescriptorProtos {
         private Internal.ProtobufList<ReservedRange> reservedRange_ = emptyProtobufList();
         private Internal.ProtobufList<String> reservedName_ = GeneratedMessageLite.emptyProtobufList();
 
-        /* loaded from: classes2.dex */
         public interface ExtensionRangeOrBuilder extends MessageLiteOrBuilder {
             int getEnd();
 
@@ -2603,7 +2507,6 @@ public final class DescriptorProtos {
             boolean hasStart();
         }
 
-        /* loaded from: classes2.dex */
         public interface ReservedRangeOrBuilder extends MessageLiteOrBuilder {
             int getEnd();
 
@@ -2617,7 +2520,6 @@ public final class DescriptorProtos {
         private DescriptorProto() {
         }
 
-        /* loaded from: classes2.dex */
         public static final class ExtensionRange extends GeneratedMessageLite<ExtensionRange, Builder> implements ExtensionRangeOrBuilder {
             private static final ExtensionRange DEFAULT_INSTANCE;
             public static final int END_FIELD_NUMBER = 2;
@@ -2633,69 +2535,63 @@ public final class DescriptorProtos {
             private ExtensionRange() {
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProto.ExtensionRangeOrBuilder
+            @Override
             public boolean hasStart() {
                 return (this.bitField0_ & 1) != 0;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProto.ExtensionRangeOrBuilder
+            @Override
             public int getStart() {
                 return this.start_;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void setStart(int value) {
                 this.bitField0_ |= 1;
                 this.start_ = value;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void clearStart() {
                 this.bitField0_ &= -2;
                 this.start_ = 0;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProto.ExtensionRangeOrBuilder
+            @Override
             public boolean hasEnd() {
                 return (this.bitField0_ & 2) != 0;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProto.ExtensionRangeOrBuilder
+            @Override
             public int getEnd() {
                 return this.end_;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void setEnd(int value) {
                 this.bitField0_ |= 2;
                 this.end_ = value;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void clearEnd() {
                 this.bitField0_ &= -3;
                 this.end_ = 0;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProto.ExtensionRangeOrBuilder
+            @Override
             public boolean hasOptions() {
                 return (this.bitField0_ & 4) != 0;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProto.ExtensionRangeOrBuilder
+            @Override
             public ExtensionRangeOptions getOptions() {
                 ExtensionRangeOptions extensionRangeOptions = this.options_;
                 return extensionRangeOptions == null ? ExtensionRangeOptions.getDefaultInstance() : extensionRangeOptions;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void setOptions(ExtensionRangeOptions value) {
                 value.getClass();
                 this.options_ = value;
                 this.bitField0_ |= 4;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void mergeOptions(ExtensionRangeOptions value) {
                 value.getClass();
                 ExtensionRangeOptions extensionRangeOptions = this.options_;
@@ -2707,7 +2603,6 @@ public final class DescriptorProtos {
                 this.bitField0_ |= 4;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void clearOptions() {
                 this.options_ = null;
                 this.bitField0_ &= -5;
@@ -2769,9 +2664,8 @@ public final class DescriptorProtos {
                 return DEFAULT_INSTANCE.createBuilder(prototype);
             }
 
-            /* loaded from: classes2.dex */
             public static final class Builder extends GeneratedMessageLite.Builder<ExtensionRange, Builder> implements ExtensionRangeOrBuilder {
-                /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
+                Builder(AnonymousClass1 anonymousClass1) {
                     this();
                 }
 
@@ -2779,12 +2673,12 @@ public final class DescriptorProtos {
                     super(ExtensionRange.DEFAULT_INSTANCE);
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProto.ExtensionRangeOrBuilder
+                @Override
                 public boolean hasStart() {
                     return ((ExtensionRange) this.instance).hasStart();
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProto.ExtensionRangeOrBuilder
+                @Override
                 public int getStart() {
                     return ((ExtensionRange) this.instance).getStart();
                 }
@@ -2801,12 +2695,12 @@ public final class DescriptorProtos {
                     return this;
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProto.ExtensionRangeOrBuilder
+                @Override
                 public boolean hasEnd() {
                     return ((ExtensionRange) this.instance).hasEnd();
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProto.ExtensionRangeOrBuilder
+                @Override
                 public int getEnd() {
                     return ((ExtensionRange) this.instance).getEnd();
                 }
@@ -2823,12 +2717,12 @@ public final class DescriptorProtos {
                     return this;
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProto.ExtensionRangeOrBuilder
+                @Override
                 public boolean hasOptions() {
                     return ((ExtensionRange) this.instance).hasOptions();
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProto.ExtensionRangeOrBuilder
+                @Override
                 public ExtensionRangeOptions getOptions() {
                     return ((ExtensionRange) this.instance).getOptions();
                 }
@@ -2858,7 +2752,7 @@ public final class DescriptorProtos {
                 }
             }
 
-            @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite
+            @Override
             protected final Object dynamicMethod(GeneratedMessageLite.MethodToInvoke method, Object arg0, Object arg1) {
                 Parser parser;
                 switch (AnonymousClass1.$SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[method.ordinal()]) {
@@ -2908,7 +2802,6 @@ public final class DescriptorProtos {
             }
         }
 
-        /* loaded from: classes2.dex */
         public static final class ReservedRange extends GeneratedMessageLite<ReservedRange, Builder> implements ReservedRangeOrBuilder {
             private static final ReservedRange DEFAULT_INSTANCE;
             public static final int END_FIELD_NUMBER = 2;
@@ -2921,45 +2814,41 @@ public final class DescriptorProtos {
             private ReservedRange() {
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProto.ReservedRangeOrBuilder
+            @Override
             public boolean hasStart() {
                 return (this.bitField0_ & 1) != 0;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProto.ReservedRangeOrBuilder
+            @Override
             public int getStart() {
                 return this.start_;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void setStart(int value) {
                 this.bitField0_ |= 1;
                 this.start_ = value;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void clearStart() {
                 this.bitField0_ &= -2;
                 this.start_ = 0;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProto.ReservedRangeOrBuilder
+            @Override
             public boolean hasEnd() {
                 return (this.bitField0_ & 2) != 0;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProto.ReservedRangeOrBuilder
+            @Override
             public int getEnd() {
                 return this.end_;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void setEnd(int value) {
                 this.bitField0_ |= 2;
                 this.end_ = value;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void clearEnd() {
                 this.bitField0_ &= -3;
                 this.end_ = 0;
@@ -3021,9 +2910,8 @@ public final class DescriptorProtos {
                 return DEFAULT_INSTANCE.createBuilder(prototype);
             }
 
-            /* loaded from: classes2.dex */
             public static final class Builder extends GeneratedMessageLite.Builder<ReservedRange, Builder> implements ReservedRangeOrBuilder {
-                /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
+                Builder(AnonymousClass1 anonymousClass1) {
                     this();
                 }
 
@@ -3031,12 +2919,12 @@ public final class DescriptorProtos {
                     super(ReservedRange.DEFAULT_INSTANCE);
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProto.ReservedRangeOrBuilder
+                @Override
                 public boolean hasStart() {
                     return ((ReservedRange) this.instance).hasStart();
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProto.ReservedRangeOrBuilder
+                @Override
                 public int getStart() {
                     return ((ReservedRange) this.instance).getStart();
                 }
@@ -3053,12 +2941,12 @@ public final class DescriptorProtos {
                     return this;
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProto.ReservedRangeOrBuilder
+                @Override
                 public boolean hasEnd() {
                     return ((ReservedRange) this.instance).hasEnd();
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProto.ReservedRangeOrBuilder
+                @Override
                 public int getEnd() {
                     return ((ReservedRange) this.instance).getEnd();
                 }
@@ -3076,7 +2964,7 @@ public final class DescriptorProtos {
                 }
             }
 
-            @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite
+            @Override
             protected final Object dynamicMethod(GeneratedMessageLite.MethodToInvoke method, Object arg0, Object arg1) {
                 Parser parser;
                 switch (AnonymousClass1.$SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[method.ordinal()]) {
@@ -3125,41 +3013,38 @@ public final class DescriptorProtos {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProtoOrBuilder
+        @Override
         public boolean hasName() {
             return (this.bitField0_ & 1) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProtoOrBuilder
+        @Override
         public String getName() {
             return this.name_;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProtoOrBuilder
+        @Override
         public ByteString getNameBytes() {
             return ByteString.copyFromUtf8(this.name_);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setName(String value) {
             value.getClass();
             this.bitField0_ |= 1;
             this.name_ = value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearName() {
             this.bitField0_ &= -2;
             this.name_ = getDefaultInstance().getName();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setNameBytes(ByteString value) {
             this.name_ = value.toStringUtf8();
             this.bitField0_ |= 1;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProtoOrBuilder
+        @Override
         public List<FieldDescriptorProto> getFieldList() {
             return this.field_;
         }
@@ -3168,12 +3053,12 @@ public final class DescriptorProtos {
             return this.field_;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProtoOrBuilder
+        @Override
         public int getFieldCount() {
             return this.field_.size();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProtoOrBuilder
+        @Override
         public FieldDescriptorProto getField(int index) {
             return this.field_.get(index);
         }
@@ -3190,45 +3075,39 @@ public final class DescriptorProtos {
             this.field_ = GeneratedMessageLite.mutableCopy(protobufList);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setField(int index, FieldDescriptorProto value) {
             value.getClass();
             ensureFieldIsMutable();
             this.field_.set(index, value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addField(FieldDescriptorProto value) {
             value.getClass();
             ensureFieldIsMutable();
             this.field_.add(value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addField(int index, FieldDescriptorProto value) {
             value.getClass();
             ensureFieldIsMutable();
             this.field_.add(index, value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addAllField(Iterable<? extends FieldDescriptorProto> values) {
             ensureFieldIsMutable();
             AbstractMessageLite.addAll(values, this.field_);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearField() {
             this.field_ = emptyProtobufList();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void removeField(int index) {
             ensureFieldIsMutable();
             this.field_.remove(index);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProtoOrBuilder
+        @Override
         public List<FieldDescriptorProto> getExtensionList() {
             return this.extension_;
         }
@@ -3237,12 +3116,12 @@ public final class DescriptorProtos {
             return this.extension_;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProtoOrBuilder
+        @Override
         public int getExtensionCount() {
             return this.extension_.size();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProtoOrBuilder
+        @Override
         public FieldDescriptorProto getExtension(int index) {
             return this.extension_.get(index);
         }
@@ -3259,45 +3138,39 @@ public final class DescriptorProtos {
             this.extension_ = GeneratedMessageLite.mutableCopy(protobufList);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setExtension(int index, FieldDescriptorProto value) {
             value.getClass();
             ensureExtensionIsMutable();
             this.extension_.set(index, value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addExtension(FieldDescriptorProto value) {
             value.getClass();
             ensureExtensionIsMutable();
             this.extension_.add(value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addExtension(int index, FieldDescriptorProto value) {
             value.getClass();
             ensureExtensionIsMutable();
             this.extension_.add(index, value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addAllExtension(Iterable<? extends FieldDescriptorProto> values) {
             ensureExtensionIsMutable();
             AbstractMessageLite.addAll(values, this.extension_);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearExtension() {
             this.extension_ = emptyProtobufList();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void removeExtension(int index) {
             ensureExtensionIsMutable();
             this.extension_.remove(index);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProtoOrBuilder
+        @Override
         public List<DescriptorProto> getNestedTypeList() {
             return this.nestedType_;
         }
@@ -3306,12 +3179,12 @@ public final class DescriptorProtos {
             return this.nestedType_;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProtoOrBuilder
+        @Override
         public int getNestedTypeCount() {
             return this.nestedType_.size();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProtoOrBuilder
+        @Override
         public DescriptorProto getNestedType(int index) {
             return this.nestedType_.get(index);
         }
@@ -3328,45 +3201,39 @@ public final class DescriptorProtos {
             this.nestedType_ = GeneratedMessageLite.mutableCopy(protobufList);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setNestedType(int index, DescriptorProto value) {
             value.getClass();
             ensureNestedTypeIsMutable();
             this.nestedType_.set(index, value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addNestedType(DescriptorProto value) {
             value.getClass();
             ensureNestedTypeIsMutable();
             this.nestedType_.add(value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addNestedType(int index, DescriptorProto value) {
             value.getClass();
             ensureNestedTypeIsMutable();
             this.nestedType_.add(index, value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addAllNestedType(Iterable<? extends DescriptorProto> values) {
             ensureNestedTypeIsMutable();
             AbstractMessageLite.addAll(values, this.nestedType_);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearNestedType() {
             this.nestedType_ = emptyProtobufList();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void removeNestedType(int index) {
             ensureNestedTypeIsMutable();
             this.nestedType_.remove(index);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProtoOrBuilder
+        @Override
         public List<EnumDescriptorProto> getEnumTypeList() {
             return this.enumType_;
         }
@@ -3375,12 +3242,12 @@ public final class DescriptorProtos {
             return this.enumType_;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProtoOrBuilder
+        @Override
         public int getEnumTypeCount() {
             return this.enumType_.size();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProtoOrBuilder
+        @Override
         public EnumDescriptorProto getEnumType(int index) {
             return this.enumType_.get(index);
         }
@@ -3397,45 +3264,39 @@ public final class DescriptorProtos {
             this.enumType_ = GeneratedMessageLite.mutableCopy(protobufList);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setEnumType(int index, EnumDescriptorProto value) {
             value.getClass();
             ensureEnumTypeIsMutable();
             this.enumType_.set(index, value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addEnumType(EnumDescriptorProto value) {
             value.getClass();
             ensureEnumTypeIsMutable();
             this.enumType_.add(value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addEnumType(int index, EnumDescriptorProto value) {
             value.getClass();
             ensureEnumTypeIsMutable();
             this.enumType_.add(index, value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addAllEnumType(Iterable<? extends EnumDescriptorProto> values) {
             ensureEnumTypeIsMutable();
             AbstractMessageLite.addAll(values, this.enumType_);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearEnumType() {
             this.enumType_ = emptyProtobufList();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void removeEnumType(int index) {
             ensureEnumTypeIsMutable();
             this.enumType_.remove(index);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProtoOrBuilder
+        @Override
         public List<ExtensionRange> getExtensionRangeList() {
             return this.extensionRange_;
         }
@@ -3444,12 +3305,12 @@ public final class DescriptorProtos {
             return this.extensionRange_;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProtoOrBuilder
+        @Override
         public int getExtensionRangeCount() {
             return this.extensionRange_.size();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProtoOrBuilder
+        @Override
         public ExtensionRange getExtensionRange(int index) {
             return this.extensionRange_.get(index);
         }
@@ -3466,45 +3327,39 @@ public final class DescriptorProtos {
             this.extensionRange_ = GeneratedMessageLite.mutableCopy(protobufList);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setExtensionRange(int index, ExtensionRange value) {
             value.getClass();
             ensureExtensionRangeIsMutable();
             this.extensionRange_.set(index, value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addExtensionRange(ExtensionRange value) {
             value.getClass();
             ensureExtensionRangeIsMutable();
             this.extensionRange_.add(value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addExtensionRange(int index, ExtensionRange value) {
             value.getClass();
             ensureExtensionRangeIsMutable();
             this.extensionRange_.add(index, value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addAllExtensionRange(Iterable<? extends ExtensionRange> values) {
             ensureExtensionRangeIsMutable();
             AbstractMessageLite.addAll(values, this.extensionRange_);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearExtensionRange() {
             this.extensionRange_ = emptyProtobufList();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void removeExtensionRange(int index) {
             ensureExtensionRangeIsMutable();
             this.extensionRange_.remove(index);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProtoOrBuilder
+        @Override
         public List<OneofDescriptorProto> getOneofDeclList() {
             return this.oneofDecl_;
         }
@@ -3513,12 +3368,12 @@ public final class DescriptorProtos {
             return this.oneofDecl_;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProtoOrBuilder
+        @Override
         public int getOneofDeclCount() {
             return this.oneofDecl_.size();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProtoOrBuilder
+        @Override
         public OneofDescriptorProto getOneofDecl(int index) {
             return this.oneofDecl_.get(index);
         }
@@ -3535,63 +3390,55 @@ public final class DescriptorProtos {
             this.oneofDecl_ = GeneratedMessageLite.mutableCopy(protobufList);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setOneofDecl(int index, OneofDescriptorProto value) {
             value.getClass();
             ensureOneofDeclIsMutable();
             this.oneofDecl_.set(index, value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addOneofDecl(OneofDescriptorProto value) {
             value.getClass();
             ensureOneofDeclIsMutable();
             this.oneofDecl_.add(value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addOneofDecl(int index, OneofDescriptorProto value) {
             value.getClass();
             ensureOneofDeclIsMutable();
             this.oneofDecl_.add(index, value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addAllOneofDecl(Iterable<? extends OneofDescriptorProto> values) {
             ensureOneofDeclIsMutable();
             AbstractMessageLite.addAll(values, this.oneofDecl_);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearOneofDecl() {
             this.oneofDecl_ = emptyProtobufList();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void removeOneofDecl(int index) {
             ensureOneofDeclIsMutable();
             this.oneofDecl_.remove(index);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProtoOrBuilder
+        @Override
         public boolean hasOptions() {
             return (this.bitField0_ & 2) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProtoOrBuilder
+        @Override
         public MessageOptions getOptions() {
             MessageOptions messageOptions = this.options_;
             return messageOptions == null ? MessageOptions.getDefaultInstance() : messageOptions;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setOptions(MessageOptions value) {
             value.getClass();
             this.options_ = value;
             this.bitField0_ |= 2;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void mergeOptions(MessageOptions value) {
             value.getClass();
             MessageOptions messageOptions = this.options_;
@@ -3603,13 +3450,12 @@ public final class DescriptorProtos {
             this.bitField0_ |= 2;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearOptions() {
             this.options_ = null;
             this.bitField0_ &= -3;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProtoOrBuilder
+        @Override
         public List<ReservedRange> getReservedRangeList() {
             return this.reservedRange_;
         }
@@ -3618,12 +3464,12 @@ public final class DescriptorProtos {
             return this.reservedRange_;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProtoOrBuilder
+        @Override
         public int getReservedRangeCount() {
             return this.reservedRange_.size();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProtoOrBuilder
+        @Override
         public ReservedRange getReservedRange(int index) {
             return this.reservedRange_.get(index);
         }
@@ -3640,60 +3486,54 @@ public final class DescriptorProtos {
             this.reservedRange_ = GeneratedMessageLite.mutableCopy(protobufList);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setReservedRange(int index, ReservedRange value) {
             value.getClass();
             ensureReservedRangeIsMutable();
             this.reservedRange_.set(index, value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addReservedRange(ReservedRange value) {
             value.getClass();
             ensureReservedRangeIsMutable();
             this.reservedRange_.add(value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addReservedRange(int index, ReservedRange value) {
             value.getClass();
             ensureReservedRangeIsMutable();
             this.reservedRange_.add(index, value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addAllReservedRange(Iterable<? extends ReservedRange> values) {
             ensureReservedRangeIsMutable();
             AbstractMessageLite.addAll(values, this.reservedRange_);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearReservedRange() {
             this.reservedRange_ = emptyProtobufList();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void removeReservedRange(int index) {
             ensureReservedRangeIsMutable();
             this.reservedRange_.remove(index);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProtoOrBuilder
+        @Override
         public List<String> getReservedNameList() {
             return this.reservedName_;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProtoOrBuilder
+        @Override
         public int getReservedNameCount() {
             return this.reservedName_.size();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProtoOrBuilder
+        @Override
         public String getReservedName(int index) {
             return this.reservedName_.get(index);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProtoOrBuilder
+        @Override
         public ByteString getReservedNameBytes(int index) {
             return ByteString.copyFromUtf8(this.reservedName_.get(index));
         }
@@ -3706,32 +3546,27 @@ public final class DescriptorProtos {
             this.reservedName_ = GeneratedMessageLite.mutableCopy(protobufList);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setReservedName(int index, String value) {
             value.getClass();
             ensureReservedNameIsMutable();
             this.reservedName_.set(index, value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addReservedName(String value) {
             value.getClass();
             ensureReservedNameIsMutable();
             this.reservedName_.add(value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addAllReservedName(Iterable<String> values) {
             ensureReservedNameIsMutable();
             AbstractMessageLite.addAll(values, this.reservedName_);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearReservedName() {
             this.reservedName_ = GeneratedMessageLite.emptyProtobufList();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addReservedNameBytes(ByteString value) {
             ensureReservedNameIsMutable();
             this.reservedName_.add(value.toStringUtf8());
@@ -3793,9 +3628,8 @@ public final class DescriptorProtos {
             return DEFAULT_INSTANCE.createBuilder(prototype);
         }
 
-        /* loaded from: classes2.dex */
         public static final class Builder extends GeneratedMessageLite.Builder<DescriptorProto, Builder> implements DescriptorProtoOrBuilder {
-            /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
+            Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
 
@@ -3803,17 +3637,17 @@ public final class DescriptorProtos {
                 super(DescriptorProto.DEFAULT_INSTANCE);
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProtoOrBuilder
+            @Override
             public boolean hasName() {
                 return ((DescriptorProto) this.instance).hasName();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProtoOrBuilder
+            @Override
             public String getName() {
                 return ((DescriptorProto) this.instance).getName();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProtoOrBuilder
+            @Override
             public ByteString getNameBytes() {
                 return ((DescriptorProto) this.instance).getNameBytes();
             }
@@ -3836,17 +3670,17 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProtoOrBuilder
+            @Override
             public List<FieldDescriptorProto> getFieldList() {
                 return Collections.unmodifiableList(((DescriptorProto) this.instance).getFieldList());
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProtoOrBuilder
+            @Override
             public int getFieldCount() {
                 return ((DescriptorProto) this.instance).getFieldCount();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProtoOrBuilder
+            @Override
             public FieldDescriptorProto getField(int index) {
                 return ((DescriptorProto) this.instance).getField(index);
             }
@@ -3905,17 +3739,17 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProtoOrBuilder
+            @Override
             public List<FieldDescriptorProto> getExtensionList() {
                 return Collections.unmodifiableList(((DescriptorProto) this.instance).getExtensionList());
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProtoOrBuilder
+            @Override
             public int getExtensionCount() {
                 return ((DescriptorProto) this.instance).getExtensionCount();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProtoOrBuilder
+            @Override
             public FieldDescriptorProto getExtension(int index) {
                 return ((DescriptorProto) this.instance).getExtension(index);
             }
@@ -3974,17 +3808,17 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProtoOrBuilder
+            @Override
             public List<DescriptorProto> getNestedTypeList() {
                 return Collections.unmodifiableList(((DescriptorProto) this.instance).getNestedTypeList());
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProtoOrBuilder
+            @Override
             public int getNestedTypeCount() {
                 return ((DescriptorProto) this.instance).getNestedTypeCount();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProtoOrBuilder
+            @Override
             public DescriptorProto getNestedType(int index) {
                 return ((DescriptorProto) this.instance).getNestedType(index);
             }
@@ -4043,17 +3877,17 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProtoOrBuilder
+            @Override
             public List<EnumDescriptorProto> getEnumTypeList() {
                 return Collections.unmodifiableList(((DescriptorProto) this.instance).getEnumTypeList());
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProtoOrBuilder
+            @Override
             public int getEnumTypeCount() {
                 return ((DescriptorProto) this.instance).getEnumTypeCount();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProtoOrBuilder
+            @Override
             public EnumDescriptorProto getEnumType(int index) {
                 return ((DescriptorProto) this.instance).getEnumType(index);
             }
@@ -4112,17 +3946,17 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProtoOrBuilder
+            @Override
             public List<ExtensionRange> getExtensionRangeList() {
                 return Collections.unmodifiableList(((DescriptorProto) this.instance).getExtensionRangeList());
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProtoOrBuilder
+            @Override
             public int getExtensionRangeCount() {
                 return ((DescriptorProto) this.instance).getExtensionRangeCount();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProtoOrBuilder
+            @Override
             public ExtensionRange getExtensionRange(int index) {
                 return ((DescriptorProto) this.instance).getExtensionRange(index);
             }
@@ -4181,17 +4015,17 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProtoOrBuilder
+            @Override
             public List<OneofDescriptorProto> getOneofDeclList() {
                 return Collections.unmodifiableList(((DescriptorProto) this.instance).getOneofDeclList());
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProtoOrBuilder
+            @Override
             public int getOneofDeclCount() {
                 return ((DescriptorProto) this.instance).getOneofDeclCount();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProtoOrBuilder
+            @Override
             public OneofDescriptorProto getOneofDecl(int index) {
                 return ((DescriptorProto) this.instance).getOneofDecl(index);
             }
@@ -4250,12 +4084,12 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProtoOrBuilder
+            @Override
             public boolean hasOptions() {
                 return ((DescriptorProto) this.instance).hasOptions();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProtoOrBuilder
+            @Override
             public MessageOptions getOptions() {
                 return ((DescriptorProto) this.instance).getOptions();
             }
@@ -4284,17 +4118,17 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProtoOrBuilder
+            @Override
             public List<ReservedRange> getReservedRangeList() {
                 return Collections.unmodifiableList(((DescriptorProto) this.instance).getReservedRangeList());
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProtoOrBuilder
+            @Override
             public int getReservedRangeCount() {
                 return ((DescriptorProto) this.instance).getReservedRangeCount();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProtoOrBuilder
+            @Override
             public ReservedRange getReservedRange(int index) {
                 return ((DescriptorProto) this.instance).getReservedRange(index);
             }
@@ -4353,22 +4187,22 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProtoOrBuilder
+            @Override
             public List<String> getReservedNameList() {
                 return Collections.unmodifiableList(((DescriptorProto) this.instance).getReservedNameList());
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProtoOrBuilder
+            @Override
             public int getReservedNameCount() {
                 return ((DescriptorProto) this.instance).getReservedNameCount();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProtoOrBuilder
+            @Override
             public String getReservedName(int index) {
                 return ((DescriptorProto) this.instance).getReservedName(index);
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.DescriptorProtoOrBuilder
+            @Override
             public ByteString getReservedNameBytes(int index) {
                 return ((DescriptorProto) this.instance).getReservedNameBytes(index);
             }
@@ -4404,7 +4238,7 @@ public final class DescriptorProtos {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite
+        @Override
         protected final Object dynamicMethod(GeneratedMessageLite.MethodToInvoke method, Object arg0, Object arg1) {
             Parser parser;
             switch (AnonymousClass1.$SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[method.ordinal()]) {
@@ -4454,7 +4288,6 @@ public final class DescriptorProtos {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static final class ExtensionRangeOptions extends GeneratedMessageLite.ExtendableMessage<ExtensionRangeOptions, Builder> implements ExtensionRangeOptionsOrBuilder {
         public static final int DECLARATION_FIELD_NUMBER = 2;
         private static final ExtensionRangeOptions DEFAULT_INSTANCE;
@@ -4469,7 +4302,6 @@ public final class DescriptorProtos {
         private Internal.ProtobufList<Declaration> declaration_ = emptyProtobufList();
         private int verification_ = 1;
 
-        /* loaded from: classes2.dex */
         public interface DeclarationOrBuilder extends MessageLiteOrBuilder {
             String getFullName();
 
@@ -4499,23 +4331,21 @@ public final class DescriptorProtos {
         private ExtensionRangeOptions() {
         }
 
-        /* loaded from: classes2.dex */
         public enum VerificationState implements Internal.EnumLite {
             DECLARATION(0),
             UNVERIFIED(1);
-            
+
             public static final int DECLARATION_VALUE = 0;
             public static final int UNVERIFIED_VALUE = 1;
-            private static final Internal.EnumLiteMap<VerificationState> internalValueMap = new Internal.EnumLiteMap<VerificationState>() { // from class: androidx.datastore.preferences.protobuf.DescriptorProtos.ExtensionRangeOptions.VerificationState.1
-                /* JADX WARN: Can't rename method to resolve collision */
-                @Override // androidx.datastore.preferences.protobuf.Internal.EnumLiteMap
+            private static final Internal.EnumLiteMap<VerificationState> internalValueMap = new Internal.EnumLiteMap<VerificationState>() {
+                @Override
                 public VerificationState findValueByNumber(int number) {
                     return VerificationState.forNumber(number);
                 }
             };
             private final int value;
 
-            @Override // androidx.datastore.preferences.protobuf.Internal.EnumLite
+            @Override
             public final int getNumber() {
                 return this.value;
             }
@@ -4543,15 +4373,13 @@ public final class DescriptorProtos {
                 return VerificationStateVerifier.INSTANCE;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
-            /* loaded from: classes2.dex */
-            public static final class VerificationStateVerifier implements Internal.EnumVerifier {
+            private static final class VerificationStateVerifier implements Internal.EnumVerifier {
                 static final Internal.EnumVerifier INSTANCE = new VerificationStateVerifier();
 
                 private VerificationStateVerifier() {
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.Internal.EnumVerifier
+                @Override
                 public boolean isInRange(int number) {
                     return VerificationState.forNumber(number) != null;
                 }
@@ -4562,7 +4390,6 @@ public final class DescriptorProtos {
             }
         }
 
-        /* loaded from: classes2.dex */
         public static final class Declaration extends GeneratedMessageLite<Declaration, Builder> implements DeclarationOrBuilder {
             private static final Declaration DEFAULT_INSTANCE;
             public static final int FULL_NAME_FIELD_NUMBER = 2;
@@ -4581,135 +4408,123 @@ public final class DescriptorProtos {
             private Declaration() {
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ExtensionRangeOptions.DeclarationOrBuilder
+            @Override
             public boolean hasNumber() {
                 return (this.bitField0_ & 1) != 0;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ExtensionRangeOptions.DeclarationOrBuilder
+            @Override
             public int getNumber() {
                 return this.number_;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void setNumber(int value) {
                 this.bitField0_ |= 1;
                 this.number_ = value;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void clearNumber() {
                 this.bitField0_ &= -2;
                 this.number_ = 0;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ExtensionRangeOptions.DeclarationOrBuilder
+            @Override
             public boolean hasFullName() {
                 return (this.bitField0_ & 2) != 0;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ExtensionRangeOptions.DeclarationOrBuilder
+            @Override
             public String getFullName() {
                 return this.fullName_;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ExtensionRangeOptions.DeclarationOrBuilder
+            @Override
             public ByteString getFullNameBytes() {
                 return ByteString.copyFromUtf8(this.fullName_);
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void setFullName(String value) {
                 value.getClass();
                 this.bitField0_ |= 2;
                 this.fullName_ = value;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void clearFullName() {
                 this.bitField0_ &= -3;
                 this.fullName_ = getDefaultInstance().getFullName();
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void setFullNameBytes(ByteString value) {
                 this.fullName_ = value.toStringUtf8();
                 this.bitField0_ |= 2;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ExtensionRangeOptions.DeclarationOrBuilder
+            @Override
             public boolean hasType() {
                 return (this.bitField0_ & 4) != 0;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ExtensionRangeOptions.DeclarationOrBuilder
+            @Override
             public String getType() {
                 return this.type_;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ExtensionRangeOptions.DeclarationOrBuilder
+            @Override
             public ByteString getTypeBytes() {
                 return ByteString.copyFromUtf8(this.type_);
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void setType(String value) {
                 value.getClass();
                 this.bitField0_ |= 4;
                 this.type_ = value;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void clearType() {
                 this.bitField0_ &= -5;
                 this.type_ = getDefaultInstance().getType();
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void setTypeBytes(ByteString value) {
                 this.type_ = value.toStringUtf8();
                 this.bitField0_ |= 4;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ExtensionRangeOptions.DeclarationOrBuilder
+            @Override
             public boolean hasReserved() {
                 return (this.bitField0_ & 8) != 0;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ExtensionRangeOptions.DeclarationOrBuilder
+            @Override
             public boolean getReserved() {
                 return this.reserved_;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void setReserved(boolean value) {
                 this.bitField0_ |= 8;
                 this.reserved_ = value;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void clearReserved() {
                 this.bitField0_ &= -9;
                 this.reserved_ = false;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ExtensionRangeOptions.DeclarationOrBuilder
+            @Override
             public boolean hasRepeated() {
                 return (this.bitField0_ & 16) != 0;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ExtensionRangeOptions.DeclarationOrBuilder
+            @Override
             public boolean getRepeated() {
                 return this.repeated_;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void setRepeated(boolean value) {
                 this.bitField0_ |= 16;
                 this.repeated_ = value;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void clearRepeated() {
                 this.bitField0_ &= -17;
                 this.repeated_ = false;
@@ -4771,9 +4586,8 @@ public final class DescriptorProtos {
                 return DEFAULT_INSTANCE.createBuilder(prototype);
             }
 
-            /* loaded from: classes2.dex */
             public static final class Builder extends GeneratedMessageLite.Builder<Declaration, Builder> implements DeclarationOrBuilder {
-                /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
+                Builder(AnonymousClass1 anonymousClass1) {
                     this();
                 }
 
@@ -4781,12 +4595,12 @@ public final class DescriptorProtos {
                     super(Declaration.DEFAULT_INSTANCE);
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ExtensionRangeOptions.DeclarationOrBuilder
+                @Override
                 public boolean hasNumber() {
                     return ((Declaration) this.instance).hasNumber();
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ExtensionRangeOptions.DeclarationOrBuilder
+                @Override
                 public int getNumber() {
                     return ((Declaration) this.instance).getNumber();
                 }
@@ -4803,17 +4617,17 @@ public final class DescriptorProtos {
                     return this;
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ExtensionRangeOptions.DeclarationOrBuilder
+                @Override
                 public boolean hasFullName() {
                     return ((Declaration) this.instance).hasFullName();
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ExtensionRangeOptions.DeclarationOrBuilder
+                @Override
                 public String getFullName() {
                     return ((Declaration) this.instance).getFullName();
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ExtensionRangeOptions.DeclarationOrBuilder
+                @Override
                 public ByteString getFullNameBytes() {
                     return ((Declaration) this.instance).getFullNameBytes();
                 }
@@ -4836,17 +4650,17 @@ public final class DescriptorProtos {
                     return this;
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ExtensionRangeOptions.DeclarationOrBuilder
+                @Override
                 public boolean hasType() {
                     return ((Declaration) this.instance).hasType();
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ExtensionRangeOptions.DeclarationOrBuilder
+                @Override
                 public String getType() {
                     return ((Declaration) this.instance).getType();
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ExtensionRangeOptions.DeclarationOrBuilder
+                @Override
                 public ByteString getTypeBytes() {
                     return ((Declaration) this.instance).getTypeBytes();
                 }
@@ -4869,12 +4683,12 @@ public final class DescriptorProtos {
                     return this;
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ExtensionRangeOptions.DeclarationOrBuilder
+                @Override
                 public boolean hasReserved() {
                     return ((Declaration) this.instance).hasReserved();
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ExtensionRangeOptions.DeclarationOrBuilder
+                @Override
                 public boolean getReserved() {
                     return ((Declaration) this.instance).getReserved();
                 }
@@ -4891,12 +4705,12 @@ public final class DescriptorProtos {
                     return this;
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ExtensionRangeOptions.DeclarationOrBuilder
+                @Override
                 public boolean hasRepeated() {
                     return ((Declaration) this.instance).hasRepeated();
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ExtensionRangeOptions.DeclarationOrBuilder
+                @Override
                 public boolean getRepeated() {
                     return ((Declaration) this.instance).getRepeated();
                 }
@@ -4914,7 +4728,7 @@ public final class DescriptorProtos {
                 }
             }
 
-            @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite
+            @Override
             protected final Object dynamicMethod(GeneratedMessageLite.MethodToInvoke method, Object arg0, Object arg1) {
                 Parser parser;
                 switch (AnonymousClass1.$SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[method.ordinal()]) {
@@ -4963,7 +4777,7 @@ public final class DescriptorProtos {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ExtensionRangeOptionsOrBuilder
+        @Override
         public List<UninterpretedOption> getUninterpretedOptionList() {
             return this.uninterpretedOption_;
         }
@@ -4972,12 +4786,12 @@ public final class DescriptorProtos {
             return this.uninterpretedOption_;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ExtensionRangeOptionsOrBuilder
+        @Override
         public int getUninterpretedOptionCount() {
             return this.uninterpretedOption_.size();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ExtensionRangeOptionsOrBuilder
+        @Override
         public UninterpretedOption getUninterpretedOption(int index) {
             return this.uninterpretedOption_.get(index);
         }
@@ -4994,45 +4808,39 @@ public final class DescriptorProtos {
             this.uninterpretedOption_ = GeneratedMessageLite.mutableCopy(protobufList);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setUninterpretedOption(int index, UninterpretedOption value) {
             value.getClass();
             ensureUninterpretedOptionIsMutable();
             this.uninterpretedOption_.set(index, value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addUninterpretedOption(UninterpretedOption value) {
             value.getClass();
             ensureUninterpretedOptionIsMutable();
             this.uninterpretedOption_.add(value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addUninterpretedOption(int index, UninterpretedOption value) {
             value.getClass();
             ensureUninterpretedOptionIsMutable();
             this.uninterpretedOption_.add(index, value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addAllUninterpretedOption(Iterable<? extends UninterpretedOption> values) {
             ensureUninterpretedOptionIsMutable();
             AbstractMessageLite.addAll(values, this.uninterpretedOption_);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearUninterpretedOption() {
             this.uninterpretedOption_ = emptyProtobufList();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void removeUninterpretedOption(int index) {
             ensureUninterpretedOptionIsMutable();
             this.uninterpretedOption_.remove(index);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ExtensionRangeOptionsOrBuilder
+        @Override
         public List<Declaration> getDeclarationList() {
             return this.declaration_;
         }
@@ -5041,12 +4849,12 @@ public final class DescriptorProtos {
             return this.declaration_;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ExtensionRangeOptionsOrBuilder
+        @Override
         public int getDeclarationCount() {
             return this.declaration_.size();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ExtensionRangeOptionsOrBuilder
+        @Override
         public Declaration getDeclaration(int index) {
             return this.declaration_.get(index);
         }
@@ -5063,63 +4871,55 @@ public final class DescriptorProtos {
             this.declaration_ = GeneratedMessageLite.mutableCopy(protobufList);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setDeclaration(int index, Declaration value) {
             value.getClass();
             ensureDeclarationIsMutable();
             this.declaration_.set(index, value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addDeclaration(Declaration value) {
             value.getClass();
             ensureDeclarationIsMutable();
             this.declaration_.add(value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addDeclaration(int index, Declaration value) {
             value.getClass();
             ensureDeclarationIsMutable();
             this.declaration_.add(index, value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addAllDeclaration(Iterable<? extends Declaration> values) {
             ensureDeclarationIsMutable();
             AbstractMessageLite.addAll(values, this.declaration_);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearDeclaration() {
             this.declaration_ = emptyProtobufList();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void removeDeclaration(int index) {
             ensureDeclarationIsMutable();
             this.declaration_.remove(index);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ExtensionRangeOptionsOrBuilder
+        @Override
         public boolean hasFeatures() {
             return (this.bitField0_ & 1) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ExtensionRangeOptionsOrBuilder
+        @Override
         public FeatureSet getFeatures() {
             FeatureSet featureSet = this.features_;
             return featureSet == null ? FeatureSet.getDefaultInstance() : featureSet;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setFeatures(FeatureSet value) {
             value.getClass();
             this.features_ = value;
             this.bitField0_ |= 1;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void mergeFeatures(FeatureSet value) {
             value.getClass();
             FeatureSet featureSet = this.features_;
@@ -5131,30 +4931,27 @@ public final class DescriptorProtos {
             this.bitField0_ |= 1;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearFeatures() {
             this.features_ = null;
             this.bitField0_ &= -2;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ExtensionRangeOptionsOrBuilder
+        @Override
         public boolean hasVerification() {
             return (this.bitField0_ & 2) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ExtensionRangeOptionsOrBuilder
+        @Override
         public VerificationState getVerification() {
             VerificationState forNumber = VerificationState.forNumber(this.verification_);
             return forNumber == null ? VerificationState.UNVERIFIED : forNumber;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setVerification(VerificationState value) {
             this.verification_ = value.getNumber();
             this.bitField0_ |= 2;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearVerification() {
             this.bitField0_ &= -3;
             this.verification_ = 1;
@@ -5216,9 +5013,8 @@ public final class DescriptorProtos {
             return (Builder) DEFAULT_INSTANCE.createBuilder(prototype);
         }
 
-        /* loaded from: classes2.dex */
         public static final class Builder extends GeneratedMessageLite.ExtendableBuilder<ExtensionRangeOptions, Builder> implements ExtensionRangeOptionsOrBuilder {
-            /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
+            Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
 
@@ -5226,17 +5022,17 @@ public final class DescriptorProtos {
                 super(ExtensionRangeOptions.DEFAULT_INSTANCE);
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ExtensionRangeOptionsOrBuilder
+            @Override
             public List<UninterpretedOption> getUninterpretedOptionList() {
                 return Collections.unmodifiableList(((ExtensionRangeOptions) this.instance).getUninterpretedOptionList());
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ExtensionRangeOptionsOrBuilder
+            @Override
             public int getUninterpretedOptionCount() {
                 return ((ExtensionRangeOptions) this.instance).getUninterpretedOptionCount();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ExtensionRangeOptionsOrBuilder
+            @Override
             public UninterpretedOption getUninterpretedOption(int index) {
                 return ((ExtensionRangeOptions) this.instance).getUninterpretedOption(index);
             }
@@ -5295,17 +5091,17 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ExtensionRangeOptionsOrBuilder
+            @Override
             public List<Declaration> getDeclarationList() {
                 return Collections.unmodifiableList(((ExtensionRangeOptions) this.instance).getDeclarationList());
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ExtensionRangeOptionsOrBuilder
+            @Override
             public int getDeclarationCount() {
                 return ((ExtensionRangeOptions) this.instance).getDeclarationCount();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ExtensionRangeOptionsOrBuilder
+            @Override
             public Declaration getDeclaration(int index) {
                 return ((ExtensionRangeOptions) this.instance).getDeclaration(index);
             }
@@ -5364,12 +5160,12 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ExtensionRangeOptionsOrBuilder
+            @Override
             public boolean hasFeatures() {
                 return ((ExtensionRangeOptions) this.instance).hasFeatures();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ExtensionRangeOptionsOrBuilder
+            @Override
             public FeatureSet getFeatures() {
                 return ((ExtensionRangeOptions) this.instance).getFeatures();
             }
@@ -5398,12 +5194,12 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ExtensionRangeOptionsOrBuilder
+            @Override
             public boolean hasVerification() {
                 return ((ExtensionRangeOptions) this.instance).hasVerification();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ExtensionRangeOptionsOrBuilder
+            @Override
             public VerificationState getVerification() {
                 return ((ExtensionRangeOptions) this.instance).getVerification();
             }
@@ -5421,7 +5217,7 @@ public final class DescriptorProtos {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite
+        @Override
         protected final Object dynamicMethod(GeneratedMessageLite.MethodToInvoke method, Object arg0, Object arg1) {
             Parser parser;
             switch (AnonymousClass1.$SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[method.ordinal()]) {
@@ -5471,7 +5267,6 @@ public final class DescriptorProtos {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static final class FieldDescriptorProto extends GeneratedMessageLite<FieldDescriptorProto, Builder> implements FieldDescriptorProtoOrBuilder {
         private static final FieldDescriptorProto DEFAULT_INSTANCE;
         public static final int DEFAULT_VALUE_FIELD_NUMBER = 7;
@@ -5503,7 +5298,6 @@ public final class DescriptorProtos {
         private FieldDescriptorProto() {
         }
 
-        /* loaded from: classes2.dex */
         public enum Type implements Internal.EnumLite {
             TYPE_DOUBLE(1),
             TYPE_FLOAT(2),
@@ -5523,7 +5317,7 @@ public final class DescriptorProtos {
             TYPE_SFIXED64(16),
             TYPE_SINT32(17),
             TYPE_SINT64(18);
-            
+
             public static final int TYPE_BOOL_VALUE = 8;
             public static final int TYPE_BYTES_VALUE = 12;
             public static final int TYPE_DOUBLE_VALUE = 1;
@@ -5542,16 +5336,15 @@ public final class DescriptorProtos {
             public static final int TYPE_STRING_VALUE = 9;
             public static final int TYPE_UINT32_VALUE = 13;
             public static final int TYPE_UINT64_VALUE = 4;
-            private static final Internal.EnumLiteMap<Type> internalValueMap = new Internal.EnumLiteMap<Type>() { // from class: androidx.datastore.preferences.protobuf.DescriptorProtos.FieldDescriptorProto.Type.1
-                /* JADX WARN: Can't rename method to resolve collision */
-                @Override // androidx.datastore.preferences.protobuf.Internal.EnumLiteMap
+            private static final Internal.EnumLiteMap<Type> internalValueMap = new Internal.EnumLiteMap<Type>() {
+                @Override
                 public Type findValueByNumber(int number) {
                     return Type.forNumber(number);
                 }
             };
             private final int value;
 
-            @Override // androidx.datastore.preferences.protobuf.Internal.EnumLite
+            @Override
             public final int getNumber() {
                 return this.value;
             }
@@ -5612,15 +5405,13 @@ public final class DescriptorProtos {
                 return TypeVerifier.INSTANCE;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
-            /* loaded from: classes2.dex */
-            public static final class TypeVerifier implements Internal.EnumVerifier {
+            private static final class TypeVerifier implements Internal.EnumVerifier {
                 static final Internal.EnumVerifier INSTANCE = new TypeVerifier();
 
                 private TypeVerifier() {
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.Internal.EnumVerifier
+                @Override
                 public boolean isInRange(int number) {
                     return Type.forNumber(number) != null;
                 }
@@ -5631,25 +5422,23 @@ public final class DescriptorProtos {
             }
         }
 
-        /* loaded from: classes2.dex */
         public enum Label implements Internal.EnumLite {
             LABEL_OPTIONAL(1),
             LABEL_REPEATED(3),
             LABEL_REQUIRED(2);
-            
+
             public static final int LABEL_OPTIONAL_VALUE = 1;
             public static final int LABEL_REPEATED_VALUE = 3;
             public static final int LABEL_REQUIRED_VALUE = 2;
-            private static final Internal.EnumLiteMap<Label> internalValueMap = new Internal.EnumLiteMap<Label>() { // from class: androidx.datastore.preferences.protobuf.DescriptorProtos.FieldDescriptorProto.Label.1
-                /* JADX WARN: Can't rename method to resolve collision */
-                @Override // androidx.datastore.preferences.protobuf.Internal.EnumLiteMap
+            private static final Internal.EnumLiteMap<Label> internalValueMap = new Internal.EnumLiteMap<Label>() {
+                @Override
                 public Label findValueByNumber(int number) {
                     return Label.forNumber(number);
                 }
             };
             private final int value;
 
-            @Override // androidx.datastore.preferences.protobuf.Internal.EnumLite
+            @Override
             public final int getNumber() {
                 return this.value;
             }
@@ -5680,15 +5469,13 @@ public final class DescriptorProtos {
                 return LabelVerifier.INSTANCE;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
-            /* loaded from: classes2.dex */
-            public static final class LabelVerifier implements Internal.EnumVerifier {
+            private static final class LabelVerifier implements Internal.EnumVerifier {
                 static final Internal.EnumVerifier INSTANCE = new LabelVerifier();
 
                 private LabelVerifier() {
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.Internal.EnumVerifier
+                @Override
                 public boolean isInRange(int number) {
                     return Label.forNumber(number) != null;
                 }
@@ -5699,285 +5486,260 @@ public final class DescriptorProtos {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldDescriptorProtoOrBuilder
+        @Override
         public boolean hasName() {
             return (this.bitField0_ & 1) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldDescriptorProtoOrBuilder
+        @Override
         public String getName() {
             return this.name_;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldDescriptorProtoOrBuilder
+        @Override
         public ByteString getNameBytes() {
             return ByteString.copyFromUtf8(this.name_);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setName(String value) {
             value.getClass();
             this.bitField0_ |= 1;
             this.name_ = value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearName() {
             this.bitField0_ &= -2;
             this.name_ = getDefaultInstance().getName();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setNameBytes(ByteString value) {
             this.name_ = value.toStringUtf8();
             this.bitField0_ |= 1;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldDescriptorProtoOrBuilder
+        @Override
         public boolean hasNumber() {
             return (this.bitField0_ & 2) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldDescriptorProtoOrBuilder
+        @Override
         public int getNumber() {
             return this.number_;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setNumber(int value) {
             this.bitField0_ |= 2;
             this.number_ = value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearNumber() {
             this.bitField0_ &= -3;
             this.number_ = 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldDescriptorProtoOrBuilder
+        @Override
         public boolean hasLabel() {
             return (this.bitField0_ & 4) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldDescriptorProtoOrBuilder
+        @Override
         public Label getLabel() {
             Label forNumber = Label.forNumber(this.label_);
             return forNumber == null ? Label.LABEL_OPTIONAL : forNumber;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setLabel(Label value) {
             this.label_ = value.getNumber();
             this.bitField0_ |= 4;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearLabel() {
             this.bitField0_ &= -5;
             this.label_ = 1;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldDescriptorProtoOrBuilder
+        @Override
         public boolean hasType() {
             return (this.bitField0_ & 8) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldDescriptorProtoOrBuilder
+        @Override
         public Type getType() {
             Type forNumber = Type.forNumber(this.type_);
             return forNumber == null ? Type.TYPE_DOUBLE : forNumber;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setType(Type value) {
             this.type_ = value.getNumber();
             this.bitField0_ |= 8;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearType() {
             this.bitField0_ &= -9;
             this.type_ = 1;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldDescriptorProtoOrBuilder
+        @Override
         public boolean hasTypeName() {
             return (this.bitField0_ & 16) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldDescriptorProtoOrBuilder
+        @Override
         public String getTypeName() {
             return this.typeName_;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldDescriptorProtoOrBuilder
+        @Override
         public ByteString getTypeNameBytes() {
             return ByteString.copyFromUtf8(this.typeName_);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setTypeName(String value) {
             value.getClass();
             this.bitField0_ |= 16;
             this.typeName_ = value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearTypeName() {
             this.bitField0_ &= -17;
             this.typeName_ = getDefaultInstance().getTypeName();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setTypeNameBytes(ByteString value) {
             this.typeName_ = value.toStringUtf8();
             this.bitField0_ |= 16;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldDescriptorProtoOrBuilder
+        @Override
         public boolean hasExtendee() {
             return (this.bitField0_ & 32) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldDescriptorProtoOrBuilder
+        @Override
         public String getExtendee() {
             return this.extendee_;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldDescriptorProtoOrBuilder
+        @Override
         public ByteString getExtendeeBytes() {
             return ByteString.copyFromUtf8(this.extendee_);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setExtendee(String value) {
             value.getClass();
             this.bitField0_ |= 32;
             this.extendee_ = value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearExtendee() {
             this.bitField0_ &= -33;
             this.extendee_ = getDefaultInstance().getExtendee();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setExtendeeBytes(ByteString value) {
             this.extendee_ = value.toStringUtf8();
             this.bitField0_ |= 32;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldDescriptorProtoOrBuilder
+        @Override
         public boolean hasDefaultValue() {
             return (this.bitField0_ & 64) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldDescriptorProtoOrBuilder
+        @Override
         public String getDefaultValue() {
             return this.defaultValue_;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldDescriptorProtoOrBuilder
+        @Override
         public ByteString getDefaultValueBytes() {
             return ByteString.copyFromUtf8(this.defaultValue_);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setDefaultValue(String value) {
             value.getClass();
             this.bitField0_ |= 64;
             this.defaultValue_ = value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearDefaultValue() {
             this.bitField0_ &= -65;
             this.defaultValue_ = getDefaultInstance().getDefaultValue();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setDefaultValueBytes(ByteString value) {
             this.defaultValue_ = value.toStringUtf8();
             this.bitField0_ |= 64;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldDescriptorProtoOrBuilder
+        @Override
         public boolean hasOneofIndex() {
             return (this.bitField0_ & 128) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldDescriptorProtoOrBuilder
+        @Override
         public int getOneofIndex() {
             return this.oneofIndex_;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setOneofIndex(int value) {
             this.bitField0_ |= 128;
             this.oneofIndex_ = value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearOneofIndex() {
             this.bitField0_ &= -129;
             this.oneofIndex_ = 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldDescriptorProtoOrBuilder
+        @Override
         public boolean hasJsonName() {
             return (this.bitField0_ & 256) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldDescriptorProtoOrBuilder
+        @Override
         public String getJsonName() {
             return this.jsonName_;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldDescriptorProtoOrBuilder
+        @Override
         public ByteString getJsonNameBytes() {
             return ByteString.copyFromUtf8(this.jsonName_);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setJsonName(String value) {
             value.getClass();
             this.bitField0_ |= 256;
             this.jsonName_ = value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearJsonName() {
             this.bitField0_ &= -257;
             this.jsonName_ = getDefaultInstance().getJsonName();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setJsonNameBytes(ByteString value) {
             this.jsonName_ = value.toStringUtf8();
             this.bitField0_ |= 256;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldDescriptorProtoOrBuilder
+        @Override
         public boolean hasOptions() {
             return (this.bitField0_ & 512) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldDescriptorProtoOrBuilder
+        @Override
         public FieldOptions getOptions() {
             FieldOptions fieldOptions = this.options_;
             return fieldOptions == null ? FieldOptions.getDefaultInstance() : fieldOptions;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setOptions(FieldOptions value) {
             value.getClass();
             this.options_ = value;
             this.bitField0_ |= 512;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void mergeOptions(FieldOptions value) {
             value.getClass();
             FieldOptions fieldOptions = this.options_;
@@ -5989,29 +5751,26 @@ public final class DescriptorProtos {
             this.bitField0_ |= 512;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearOptions() {
             this.options_ = null;
             this.bitField0_ &= -513;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldDescriptorProtoOrBuilder
+        @Override
         public boolean hasProto3Optional() {
             return (this.bitField0_ & 1024) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldDescriptorProtoOrBuilder
+        @Override
         public boolean getProto3Optional() {
             return this.proto3Optional_;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setProto3Optional(boolean value) {
             this.bitField0_ |= 1024;
             this.proto3Optional_ = value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearProto3Optional() {
             this.bitField0_ &= -1025;
             this.proto3Optional_ = false;
@@ -6073,9 +5832,8 @@ public final class DescriptorProtos {
             return DEFAULT_INSTANCE.createBuilder(prototype);
         }
 
-        /* loaded from: classes2.dex */
         public static final class Builder extends GeneratedMessageLite.Builder<FieldDescriptorProto, Builder> implements FieldDescriptorProtoOrBuilder {
-            /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
+            Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
 
@@ -6083,17 +5841,17 @@ public final class DescriptorProtos {
                 super(FieldDescriptorProto.DEFAULT_INSTANCE);
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldDescriptorProtoOrBuilder
+            @Override
             public boolean hasName() {
                 return ((FieldDescriptorProto) this.instance).hasName();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldDescriptorProtoOrBuilder
+            @Override
             public String getName() {
                 return ((FieldDescriptorProto) this.instance).getName();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldDescriptorProtoOrBuilder
+            @Override
             public ByteString getNameBytes() {
                 return ((FieldDescriptorProto) this.instance).getNameBytes();
             }
@@ -6116,12 +5874,12 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldDescriptorProtoOrBuilder
+            @Override
             public boolean hasNumber() {
                 return ((FieldDescriptorProto) this.instance).hasNumber();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldDescriptorProtoOrBuilder
+            @Override
             public int getNumber() {
                 return ((FieldDescriptorProto) this.instance).getNumber();
             }
@@ -6138,12 +5896,12 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldDescriptorProtoOrBuilder
+            @Override
             public boolean hasLabel() {
                 return ((FieldDescriptorProto) this.instance).hasLabel();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldDescriptorProtoOrBuilder
+            @Override
             public Label getLabel() {
                 return ((FieldDescriptorProto) this.instance).getLabel();
             }
@@ -6160,12 +5918,12 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldDescriptorProtoOrBuilder
+            @Override
             public boolean hasType() {
                 return ((FieldDescriptorProto) this.instance).hasType();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldDescriptorProtoOrBuilder
+            @Override
             public Type getType() {
                 return ((FieldDescriptorProto) this.instance).getType();
             }
@@ -6182,17 +5940,17 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldDescriptorProtoOrBuilder
+            @Override
             public boolean hasTypeName() {
                 return ((FieldDescriptorProto) this.instance).hasTypeName();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldDescriptorProtoOrBuilder
+            @Override
             public String getTypeName() {
                 return ((FieldDescriptorProto) this.instance).getTypeName();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldDescriptorProtoOrBuilder
+            @Override
             public ByteString getTypeNameBytes() {
                 return ((FieldDescriptorProto) this.instance).getTypeNameBytes();
             }
@@ -6215,17 +5973,17 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldDescriptorProtoOrBuilder
+            @Override
             public boolean hasExtendee() {
                 return ((FieldDescriptorProto) this.instance).hasExtendee();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldDescriptorProtoOrBuilder
+            @Override
             public String getExtendee() {
                 return ((FieldDescriptorProto) this.instance).getExtendee();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldDescriptorProtoOrBuilder
+            @Override
             public ByteString getExtendeeBytes() {
                 return ((FieldDescriptorProto) this.instance).getExtendeeBytes();
             }
@@ -6248,17 +6006,17 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldDescriptorProtoOrBuilder
+            @Override
             public boolean hasDefaultValue() {
                 return ((FieldDescriptorProto) this.instance).hasDefaultValue();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldDescriptorProtoOrBuilder
+            @Override
             public String getDefaultValue() {
                 return ((FieldDescriptorProto) this.instance).getDefaultValue();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldDescriptorProtoOrBuilder
+            @Override
             public ByteString getDefaultValueBytes() {
                 return ((FieldDescriptorProto) this.instance).getDefaultValueBytes();
             }
@@ -6281,12 +6039,12 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldDescriptorProtoOrBuilder
+            @Override
             public boolean hasOneofIndex() {
                 return ((FieldDescriptorProto) this.instance).hasOneofIndex();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldDescriptorProtoOrBuilder
+            @Override
             public int getOneofIndex() {
                 return ((FieldDescriptorProto) this.instance).getOneofIndex();
             }
@@ -6303,17 +6061,17 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldDescriptorProtoOrBuilder
+            @Override
             public boolean hasJsonName() {
                 return ((FieldDescriptorProto) this.instance).hasJsonName();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldDescriptorProtoOrBuilder
+            @Override
             public String getJsonName() {
                 return ((FieldDescriptorProto) this.instance).getJsonName();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldDescriptorProtoOrBuilder
+            @Override
             public ByteString getJsonNameBytes() {
                 return ((FieldDescriptorProto) this.instance).getJsonNameBytes();
             }
@@ -6336,12 +6094,12 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldDescriptorProtoOrBuilder
+            @Override
             public boolean hasOptions() {
                 return ((FieldDescriptorProto) this.instance).hasOptions();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldDescriptorProtoOrBuilder
+            @Override
             public FieldOptions getOptions() {
                 return ((FieldDescriptorProto) this.instance).getOptions();
             }
@@ -6370,12 +6128,12 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldDescriptorProtoOrBuilder
+            @Override
             public boolean hasProto3Optional() {
                 return ((FieldDescriptorProto) this.instance).hasProto3Optional();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldDescriptorProtoOrBuilder
+            @Override
             public boolean getProto3Optional() {
                 return ((FieldDescriptorProto) this.instance).getProto3Optional();
             }
@@ -6393,7 +6151,7 @@ public final class DescriptorProtos {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite
+        @Override
         protected final Object dynamicMethod(GeneratedMessageLite.MethodToInvoke method, Object arg0, Object arg1) {
             Parser parser;
             switch (AnonymousClass1.$SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[method.ordinal()]) {
@@ -6443,7 +6201,6 @@ public final class DescriptorProtos {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static final class OneofDescriptorProto extends GeneratedMessageLite<OneofDescriptorProto, Builder> implements OneofDescriptorProtoOrBuilder {
         private static final OneofDescriptorProto DEFAULT_INSTANCE;
         public static final int NAME_FIELD_NUMBER = 1;
@@ -6457,59 +6214,54 @@ public final class DescriptorProtos {
         private OneofDescriptorProto() {
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.OneofDescriptorProtoOrBuilder
+        @Override
         public boolean hasName() {
             return (this.bitField0_ & 1) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.OneofDescriptorProtoOrBuilder
+        @Override
         public String getName() {
             return this.name_;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.OneofDescriptorProtoOrBuilder
+        @Override
         public ByteString getNameBytes() {
             return ByteString.copyFromUtf8(this.name_);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setName(String value) {
             value.getClass();
             this.bitField0_ |= 1;
             this.name_ = value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearName() {
             this.bitField0_ &= -2;
             this.name_ = getDefaultInstance().getName();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setNameBytes(ByteString value) {
             this.name_ = value.toStringUtf8();
             this.bitField0_ |= 1;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.OneofDescriptorProtoOrBuilder
+        @Override
         public boolean hasOptions() {
             return (this.bitField0_ & 2) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.OneofDescriptorProtoOrBuilder
+        @Override
         public OneofOptions getOptions() {
             OneofOptions oneofOptions = this.options_;
             return oneofOptions == null ? OneofOptions.getDefaultInstance() : oneofOptions;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setOptions(OneofOptions value) {
             value.getClass();
             this.options_ = value;
             this.bitField0_ |= 2;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void mergeOptions(OneofOptions value) {
             value.getClass();
             OneofOptions oneofOptions = this.options_;
@@ -6521,7 +6273,6 @@ public final class DescriptorProtos {
             this.bitField0_ |= 2;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearOptions() {
             this.options_ = null;
             this.bitField0_ &= -3;
@@ -6583,9 +6334,8 @@ public final class DescriptorProtos {
             return DEFAULT_INSTANCE.createBuilder(prototype);
         }
 
-        /* loaded from: classes2.dex */
         public static final class Builder extends GeneratedMessageLite.Builder<OneofDescriptorProto, Builder> implements OneofDescriptorProtoOrBuilder {
-            /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
+            Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
 
@@ -6593,17 +6343,17 @@ public final class DescriptorProtos {
                 super(OneofDescriptorProto.DEFAULT_INSTANCE);
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.OneofDescriptorProtoOrBuilder
+            @Override
             public boolean hasName() {
                 return ((OneofDescriptorProto) this.instance).hasName();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.OneofDescriptorProtoOrBuilder
+            @Override
             public String getName() {
                 return ((OneofDescriptorProto) this.instance).getName();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.OneofDescriptorProtoOrBuilder
+            @Override
             public ByteString getNameBytes() {
                 return ((OneofDescriptorProto) this.instance).getNameBytes();
             }
@@ -6626,12 +6376,12 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.OneofDescriptorProtoOrBuilder
+            @Override
             public boolean hasOptions() {
                 return ((OneofDescriptorProto) this.instance).hasOptions();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.OneofDescriptorProtoOrBuilder
+            @Override
             public OneofOptions getOptions() {
                 return ((OneofDescriptorProto) this.instance).getOptions();
             }
@@ -6661,7 +6411,7 @@ public final class DescriptorProtos {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite
+        @Override
         protected final Object dynamicMethod(GeneratedMessageLite.MethodToInvoke method, Object arg0, Object arg1) {
             Parser parser;
             switch (AnonymousClass1.$SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[method.ordinal()]) {
@@ -6711,7 +6461,6 @@ public final class DescriptorProtos {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static final class EnumDescriptorProto extends GeneratedMessageLite<EnumDescriptorProto, Builder> implements EnumDescriptorProtoOrBuilder {
         private static final EnumDescriptorProto DEFAULT_INSTANCE;
         public static final int NAME_FIELD_NUMBER = 1;
@@ -6728,7 +6477,6 @@ public final class DescriptorProtos {
         private Internal.ProtobufList<EnumReservedRange> reservedRange_ = emptyProtobufList();
         private Internal.ProtobufList<String> reservedName_ = GeneratedMessageLite.emptyProtobufList();
 
-        /* loaded from: classes2.dex */
         public interface EnumReservedRangeOrBuilder extends MessageLiteOrBuilder {
             int getEnd();
 
@@ -6742,7 +6490,6 @@ public final class DescriptorProtos {
         private EnumDescriptorProto() {
         }
 
-        /* loaded from: classes2.dex */
         public static final class EnumReservedRange extends GeneratedMessageLite<EnumReservedRange, Builder> implements EnumReservedRangeOrBuilder {
             private static final EnumReservedRange DEFAULT_INSTANCE;
             public static final int END_FIELD_NUMBER = 2;
@@ -6755,45 +6502,41 @@ public final class DescriptorProtos {
             private EnumReservedRange() {
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumDescriptorProto.EnumReservedRangeOrBuilder
+            @Override
             public boolean hasStart() {
                 return (this.bitField0_ & 1) != 0;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumDescriptorProto.EnumReservedRangeOrBuilder
+            @Override
             public int getStart() {
                 return this.start_;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void setStart(int value) {
                 this.bitField0_ |= 1;
                 this.start_ = value;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void clearStart() {
                 this.bitField0_ &= -2;
                 this.start_ = 0;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumDescriptorProto.EnumReservedRangeOrBuilder
+            @Override
             public boolean hasEnd() {
                 return (this.bitField0_ & 2) != 0;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumDescriptorProto.EnumReservedRangeOrBuilder
+            @Override
             public int getEnd() {
                 return this.end_;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void setEnd(int value) {
                 this.bitField0_ |= 2;
                 this.end_ = value;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void clearEnd() {
                 this.bitField0_ &= -3;
                 this.end_ = 0;
@@ -6855,9 +6598,8 @@ public final class DescriptorProtos {
                 return DEFAULT_INSTANCE.createBuilder(prototype);
             }
 
-            /* loaded from: classes2.dex */
             public static final class Builder extends GeneratedMessageLite.Builder<EnumReservedRange, Builder> implements EnumReservedRangeOrBuilder {
-                /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
+                Builder(AnonymousClass1 anonymousClass1) {
                     this();
                 }
 
@@ -6865,12 +6607,12 @@ public final class DescriptorProtos {
                     super(EnumReservedRange.DEFAULT_INSTANCE);
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumDescriptorProto.EnumReservedRangeOrBuilder
+                @Override
                 public boolean hasStart() {
                     return ((EnumReservedRange) this.instance).hasStart();
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumDescriptorProto.EnumReservedRangeOrBuilder
+                @Override
                 public int getStart() {
                     return ((EnumReservedRange) this.instance).getStart();
                 }
@@ -6887,12 +6629,12 @@ public final class DescriptorProtos {
                     return this;
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumDescriptorProto.EnumReservedRangeOrBuilder
+                @Override
                 public boolean hasEnd() {
                     return ((EnumReservedRange) this.instance).hasEnd();
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumDescriptorProto.EnumReservedRangeOrBuilder
+                @Override
                 public int getEnd() {
                     return ((EnumReservedRange) this.instance).getEnd();
                 }
@@ -6910,7 +6652,7 @@ public final class DescriptorProtos {
                 }
             }
 
-            @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite
+            @Override
             protected final Object dynamicMethod(GeneratedMessageLite.MethodToInvoke method, Object arg0, Object arg1) {
                 Parser parser;
                 switch (AnonymousClass1.$SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[method.ordinal()]) {
@@ -6959,41 +6701,38 @@ public final class DescriptorProtos {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumDescriptorProtoOrBuilder
+        @Override
         public boolean hasName() {
             return (this.bitField0_ & 1) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumDescriptorProtoOrBuilder
+        @Override
         public String getName() {
             return this.name_;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumDescriptorProtoOrBuilder
+        @Override
         public ByteString getNameBytes() {
             return ByteString.copyFromUtf8(this.name_);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setName(String value) {
             value.getClass();
             this.bitField0_ |= 1;
             this.name_ = value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearName() {
             this.bitField0_ &= -2;
             this.name_ = getDefaultInstance().getName();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setNameBytes(ByteString value) {
             this.name_ = value.toStringUtf8();
             this.bitField0_ |= 1;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumDescriptorProtoOrBuilder
+        @Override
         public List<EnumValueDescriptorProto> getValueList() {
             return this.value_;
         }
@@ -7002,12 +6741,12 @@ public final class DescriptorProtos {
             return this.value_;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumDescriptorProtoOrBuilder
+        @Override
         public int getValueCount() {
             return this.value_.size();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumDescriptorProtoOrBuilder
+        @Override
         public EnumValueDescriptorProto getValue(int index) {
             return this.value_.get(index);
         }
@@ -7024,63 +6763,55 @@ public final class DescriptorProtos {
             this.value_ = GeneratedMessageLite.mutableCopy(protobufList);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setValue(int index, EnumValueDescriptorProto value) {
             value.getClass();
             ensureValueIsMutable();
             this.value_.set(index, value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addValue(EnumValueDescriptorProto value) {
             value.getClass();
             ensureValueIsMutable();
             this.value_.add(value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addValue(int index, EnumValueDescriptorProto value) {
             value.getClass();
             ensureValueIsMutable();
             this.value_.add(index, value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addAllValue(Iterable<? extends EnumValueDescriptorProto> values) {
             ensureValueIsMutable();
             AbstractMessageLite.addAll(values, this.value_);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearValue() {
             this.value_ = emptyProtobufList();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void removeValue(int index) {
             ensureValueIsMutable();
             this.value_.remove(index);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumDescriptorProtoOrBuilder
+        @Override
         public boolean hasOptions() {
             return (this.bitField0_ & 2) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumDescriptorProtoOrBuilder
+        @Override
         public EnumOptions getOptions() {
             EnumOptions enumOptions = this.options_;
             return enumOptions == null ? EnumOptions.getDefaultInstance() : enumOptions;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setOptions(EnumOptions value) {
             value.getClass();
             this.options_ = value;
             this.bitField0_ |= 2;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void mergeOptions(EnumOptions value) {
             value.getClass();
             EnumOptions enumOptions = this.options_;
@@ -7092,13 +6823,12 @@ public final class DescriptorProtos {
             this.bitField0_ |= 2;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearOptions() {
             this.options_ = null;
             this.bitField0_ &= -3;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumDescriptorProtoOrBuilder
+        @Override
         public List<EnumReservedRange> getReservedRangeList() {
             return this.reservedRange_;
         }
@@ -7107,12 +6837,12 @@ public final class DescriptorProtos {
             return this.reservedRange_;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumDescriptorProtoOrBuilder
+        @Override
         public int getReservedRangeCount() {
             return this.reservedRange_.size();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumDescriptorProtoOrBuilder
+        @Override
         public EnumReservedRange getReservedRange(int index) {
             return this.reservedRange_.get(index);
         }
@@ -7129,60 +6859,54 @@ public final class DescriptorProtos {
             this.reservedRange_ = GeneratedMessageLite.mutableCopy(protobufList);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setReservedRange(int index, EnumReservedRange value) {
             value.getClass();
             ensureReservedRangeIsMutable();
             this.reservedRange_.set(index, value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addReservedRange(EnumReservedRange value) {
             value.getClass();
             ensureReservedRangeIsMutable();
             this.reservedRange_.add(value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addReservedRange(int index, EnumReservedRange value) {
             value.getClass();
             ensureReservedRangeIsMutable();
             this.reservedRange_.add(index, value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addAllReservedRange(Iterable<? extends EnumReservedRange> values) {
             ensureReservedRangeIsMutable();
             AbstractMessageLite.addAll(values, this.reservedRange_);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearReservedRange() {
             this.reservedRange_ = emptyProtobufList();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void removeReservedRange(int index) {
             ensureReservedRangeIsMutable();
             this.reservedRange_.remove(index);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumDescriptorProtoOrBuilder
+        @Override
         public List<String> getReservedNameList() {
             return this.reservedName_;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumDescriptorProtoOrBuilder
+        @Override
         public int getReservedNameCount() {
             return this.reservedName_.size();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumDescriptorProtoOrBuilder
+        @Override
         public String getReservedName(int index) {
             return this.reservedName_.get(index);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumDescriptorProtoOrBuilder
+        @Override
         public ByteString getReservedNameBytes(int index) {
             return ByteString.copyFromUtf8(this.reservedName_.get(index));
         }
@@ -7195,32 +6919,27 @@ public final class DescriptorProtos {
             this.reservedName_ = GeneratedMessageLite.mutableCopy(protobufList);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setReservedName(int index, String value) {
             value.getClass();
             ensureReservedNameIsMutable();
             this.reservedName_.set(index, value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addReservedName(String value) {
             value.getClass();
             ensureReservedNameIsMutable();
             this.reservedName_.add(value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addAllReservedName(Iterable<String> values) {
             ensureReservedNameIsMutable();
             AbstractMessageLite.addAll(values, this.reservedName_);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearReservedName() {
             this.reservedName_ = GeneratedMessageLite.emptyProtobufList();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addReservedNameBytes(ByteString value) {
             ensureReservedNameIsMutable();
             this.reservedName_.add(value.toStringUtf8());
@@ -7282,9 +7001,8 @@ public final class DescriptorProtos {
             return DEFAULT_INSTANCE.createBuilder(prototype);
         }
 
-        /* loaded from: classes2.dex */
         public static final class Builder extends GeneratedMessageLite.Builder<EnumDescriptorProto, Builder> implements EnumDescriptorProtoOrBuilder {
-            /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
+            Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
 
@@ -7292,17 +7010,17 @@ public final class DescriptorProtos {
                 super(EnumDescriptorProto.DEFAULT_INSTANCE);
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumDescriptorProtoOrBuilder
+            @Override
             public boolean hasName() {
                 return ((EnumDescriptorProto) this.instance).hasName();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumDescriptorProtoOrBuilder
+            @Override
             public String getName() {
                 return ((EnumDescriptorProto) this.instance).getName();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumDescriptorProtoOrBuilder
+            @Override
             public ByteString getNameBytes() {
                 return ((EnumDescriptorProto) this.instance).getNameBytes();
             }
@@ -7325,17 +7043,17 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumDescriptorProtoOrBuilder
+            @Override
             public List<EnumValueDescriptorProto> getValueList() {
                 return Collections.unmodifiableList(((EnumDescriptorProto) this.instance).getValueList());
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumDescriptorProtoOrBuilder
+            @Override
             public int getValueCount() {
                 return ((EnumDescriptorProto) this.instance).getValueCount();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumDescriptorProtoOrBuilder
+            @Override
             public EnumValueDescriptorProto getValue(int index) {
                 return ((EnumDescriptorProto) this.instance).getValue(index);
             }
@@ -7394,12 +7112,12 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumDescriptorProtoOrBuilder
+            @Override
             public boolean hasOptions() {
                 return ((EnumDescriptorProto) this.instance).hasOptions();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumDescriptorProtoOrBuilder
+            @Override
             public EnumOptions getOptions() {
                 return ((EnumDescriptorProto) this.instance).getOptions();
             }
@@ -7428,17 +7146,17 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumDescriptorProtoOrBuilder
+            @Override
             public List<EnumReservedRange> getReservedRangeList() {
                 return Collections.unmodifiableList(((EnumDescriptorProto) this.instance).getReservedRangeList());
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumDescriptorProtoOrBuilder
+            @Override
             public int getReservedRangeCount() {
                 return ((EnumDescriptorProto) this.instance).getReservedRangeCount();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumDescriptorProtoOrBuilder
+            @Override
             public EnumReservedRange getReservedRange(int index) {
                 return ((EnumDescriptorProto) this.instance).getReservedRange(index);
             }
@@ -7497,22 +7215,22 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumDescriptorProtoOrBuilder
+            @Override
             public List<String> getReservedNameList() {
                 return Collections.unmodifiableList(((EnumDescriptorProto) this.instance).getReservedNameList());
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumDescriptorProtoOrBuilder
+            @Override
             public int getReservedNameCount() {
                 return ((EnumDescriptorProto) this.instance).getReservedNameCount();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumDescriptorProtoOrBuilder
+            @Override
             public String getReservedName(int index) {
                 return ((EnumDescriptorProto) this.instance).getReservedName(index);
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumDescriptorProtoOrBuilder
+            @Override
             public ByteString getReservedNameBytes(int index) {
                 return ((EnumDescriptorProto) this.instance).getReservedNameBytes(index);
             }
@@ -7548,7 +7266,7 @@ public final class DescriptorProtos {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite
+        @Override
         protected final Object dynamicMethod(GeneratedMessageLite.MethodToInvoke method, Object arg0, Object arg1) {
             Parser parser;
             switch (AnonymousClass1.$SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[method.ordinal()]) {
@@ -7598,7 +7316,6 @@ public final class DescriptorProtos {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static final class EnumValueDescriptorProto extends GeneratedMessageLite<EnumValueDescriptorProto, Builder> implements EnumValueDescriptorProtoOrBuilder {
         private static final EnumValueDescriptorProto DEFAULT_INSTANCE;
         public static final int NAME_FIELD_NUMBER = 1;
@@ -7614,81 +7331,74 @@ public final class DescriptorProtos {
         private EnumValueDescriptorProto() {
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumValueDescriptorProtoOrBuilder
+        @Override
         public boolean hasName() {
             return (this.bitField0_ & 1) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumValueDescriptorProtoOrBuilder
+        @Override
         public String getName() {
             return this.name_;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumValueDescriptorProtoOrBuilder
+        @Override
         public ByteString getNameBytes() {
             return ByteString.copyFromUtf8(this.name_);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setName(String value) {
             value.getClass();
             this.bitField0_ |= 1;
             this.name_ = value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearName() {
             this.bitField0_ &= -2;
             this.name_ = getDefaultInstance().getName();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setNameBytes(ByteString value) {
             this.name_ = value.toStringUtf8();
             this.bitField0_ |= 1;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumValueDescriptorProtoOrBuilder
+        @Override
         public boolean hasNumber() {
             return (this.bitField0_ & 2) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumValueDescriptorProtoOrBuilder
+        @Override
         public int getNumber() {
             return this.number_;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setNumber(int value) {
             this.bitField0_ |= 2;
             this.number_ = value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearNumber() {
             this.bitField0_ &= -3;
             this.number_ = 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumValueDescriptorProtoOrBuilder
+        @Override
         public boolean hasOptions() {
             return (this.bitField0_ & 4) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumValueDescriptorProtoOrBuilder
+        @Override
         public EnumValueOptions getOptions() {
             EnumValueOptions enumValueOptions = this.options_;
             return enumValueOptions == null ? EnumValueOptions.getDefaultInstance() : enumValueOptions;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setOptions(EnumValueOptions value) {
             value.getClass();
             this.options_ = value;
             this.bitField0_ |= 4;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void mergeOptions(EnumValueOptions value) {
             value.getClass();
             EnumValueOptions enumValueOptions = this.options_;
@@ -7700,7 +7410,6 @@ public final class DescriptorProtos {
             this.bitField0_ |= 4;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearOptions() {
             this.options_ = null;
             this.bitField0_ &= -5;
@@ -7762,9 +7471,8 @@ public final class DescriptorProtos {
             return DEFAULT_INSTANCE.createBuilder(prototype);
         }
 
-        /* loaded from: classes2.dex */
         public static final class Builder extends GeneratedMessageLite.Builder<EnumValueDescriptorProto, Builder> implements EnumValueDescriptorProtoOrBuilder {
-            /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
+            Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
 
@@ -7772,17 +7480,17 @@ public final class DescriptorProtos {
                 super(EnumValueDescriptorProto.DEFAULT_INSTANCE);
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumValueDescriptorProtoOrBuilder
+            @Override
             public boolean hasName() {
                 return ((EnumValueDescriptorProto) this.instance).hasName();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumValueDescriptorProtoOrBuilder
+            @Override
             public String getName() {
                 return ((EnumValueDescriptorProto) this.instance).getName();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumValueDescriptorProtoOrBuilder
+            @Override
             public ByteString getNameBytes() {
                 return ((EnumValueDescriptorProto) this.instance).getNameBytes();
             }
@@ -7805,12 +7513,12 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumValueDescriptorProtoOrBuilder
+            @Override
             public boolean hasNumber() {
                 return ((EnumValueDescriptorProto) this.instance).hasNumber();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumValueDescriptorProtoOrBuilder
+            @Override
             public int getNumber() {
                 return ((EnumValueDescriptorProto) this.instance).getNumber();
             }
@@ -7827,12 +7535,12 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumValueDescriptorProtoOrBuilder
+            @Override
             public boolean hasOptions() {
                 return ((EnumValueDescriptorProto) this.instance).hasOptions();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumValueDescriptorProtoOrBuilder
+            @Override
             public EnumValueOptions getOptions() {
                 return ((EnumValueDescriptorProto) this.instance).getOptions();
             }
@@ -7862,7 +7570,7 @@ public final class DescriptorProtos {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite
+        @Override
         protected final Object dynamicMethod(GeneratedMessageLite.MethodToInvoke method, Object arg0, Object arg1) {
             Parser parser;
             switch (AnonymousClass1.$SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[method.ordinal()]) {
@@ -7912,7 +7620,6 @@ public final class DescriptorProtos {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static final class ServiceDescriptorProto extends GeneratedMessageLite<ServiceDescriptorProto, Builder> implements ServiceDescriptorProtoOrBuilder {
         private static final ServiceDescriptorProto DEFAULT_INSTANCE;
         public static final int METHOD_FIELD_NUMBER = 2;
@@ -7928,41 +7635,38 @@ public final class DescriptorProtos {
         private ServiceDescriptorProto() {
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ServiceDescriptorProtoOrBuilder
+        @Override
         public boolean hasName() {
             return (this.bitField0_ & 1) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ServiceDescriptorProtoOrBuilder
+        @Override
         public String getName() {
             return this.name_;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ServiceDescriptorProtoOrBuilder
+        @Override
         public ByteString getNameBytes() {
             return ByteString.copyFromUtf8(this.name_);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setName(String value) {
             value.getClass();
             this.bitField0_ |= 1;
             this.name_ = value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearName() {
             this.bitField0_ &= -2;
             this.name_ = getDefaultInstance().getName();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setNameBytes(ByteString value) {
             this.name_ = value.toStringUtf8();
             this.bitField0_ |= 1;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ServiceDescriptorProtoOrBuilder
+        @Override
         public List<MethodDescriptorProto> getMethodList() {
             return this.method_;
         }
@@ -7971,12 +7675,12 @@ public final class DescriptorProtos {
             return this.method_;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ServiceDescriptorProtoOrBuilder
+        @Override
         public int getMethodCount() {
             return this.method_.size();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ServiceDescriptorProtoOrBuilder
+        @Override
         public MethodDescriptorProto getMethod(int index) {
             return this.method_.get(index);
         }
@@ -7993,63 +7697,55 @@ public final class DescriptorProtos {
             this.method_ = GeneratedMessageLite.mutableCopy(protobufList);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setMethod(int index, MethodDescriptorProto value) {
             value.getClass();
             ensureMethodIsMutable();
             this.method_.set(index, value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addMethod(MethodDescriptorProto value) {
             value.getClass();
             ensureMethodIsMutable();
             this.method_.add(value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addMethod(int index, MethodDescriptorProto value) {
             value.getClass();
             ensureMethodIsMutable();
             this.method_.add(index, value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addAllMethod(Iterable<? extends MethodDescriptorProto> values) {
             ensureMethodIsMutable();
             AbstractMessageLite.addAll(values, this.method_);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearMethod() {
             this.method_ = emptyProtobufList();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void removeMethod(int index) {
             ensureMethodIsMutable();
             this.method_.remove(index);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ServiceDescriptorProtoOrBuilder
+        @Override
         public boolean hasOptions() {
             return (this.bitField0_ & 2) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ServiceDescriptorProtoOrBuilder
+        @Override
         public ServiceOptions getOptions() {
             ServiceOptions serviceOptions = this.options_;
             return serviceOptions == null ? ServiceOptions.getDefaultInstance() : serviceOptions;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setOptions(ServiceOptions value) {
             value.getClass();
             this.options_ = value;
             this.bitField0_ |= 2;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void mergeOptions(ServiceOptions value) {
             value.getClass();
             ServiceOptions serviceOptions = this.options_;
@@ -8061,7 +7757,6 @@ public final class DescriptorProtos {
             this.bitField0_ |= 2;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearOptions() {
             this.options_ = null;
             this.bitField0_ &= -3;
@@ -8123,9 +7818,8 @@ public final class DescriptorProtos {
             return DEFAULT_INSTANCE.createBuilder(prototype);
         }
 
-        /* loaded from: classes2.dex */
         public static final class Builder extends GeneratedMessageLite.Builder<ServiceDescriptorProto, Builder> implements ServiceDescriptorProtoOrBuilder {
-            /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
+            Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
 
@@ -8133,17 +7827,17 @@ public final class DescriptorProtos {
                 super(ServiceDescriptorProto.DEFAULT_INSTANCE);
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ServiceDescriptorProtoOrBuilder
+            @Override
             public boolean hasName() {
                 return ((ServiceDescriptorProto) this.instance).hasName();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ServiceDescriptorProtoOrBuilder
+            @Override
             public String getName() {
                 return ((ServiceDescriptorProto) this.instance).getName();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ServiceDescriptorProtoOrBuilder
+            @Override
             public ByteString getNameBytes() {
                 return ((ServiceDescriptorProto) this.instance).getNameBytes();
             }
@@ -8166,17 +7860,17 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ServiceDescriptorProtoOrBuilder
+            @Override
             public List<MethodDescriptorProto> getMethodList() {
                 return Collections.unmodifiableList(((ServiceDescriptorProto) this.instance).getMethodList());
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ServiceDescriptorProtoOrBuilder
+            @Override
             public int getMethodCount() {
                 return ((ServiceDescriptorProto) this.instance).getMethodCount();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ServiceDescriptorProtoOrBuilder
+            @Override
             public MethodDescriptorProto getMethod(int index) {
                 return ((ServiceDescriptorProto) this.instance).getMethod(index);
             }
@@ -8235,12 +7929,12 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ServiceDescriptorProtoOrBuilder
+            @Override
             public boolean hasOptions() {
                 return ((ServiceDescriptorProto) this.instance).hasOptions();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ServiceDescriptorProtoOrBuilder
+            @Override
             public ServiceOptions getOptions() {
                 return ((ServiceDescriptorProto) this.instance).getOptions();
             }
@@ -8270,7 +7964,7 @@ public final class DescriptorProtos {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite
+        @Override
         protected final Object dynamicMethod(GeneratedMessageLite.MethodToInvoke method, Object arg0, Object arg1) {
             Parser parser;
             switch (AnonymousClass1.$SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[method.ordinal()]) {
@@ -8320,7 +8014,6 @@ public final class DescriptorProtos {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static final class MethodDescriptorProto extends GeneratedMessageLite<MethodDescriptorProto, Builder> implements MethodDescriptorProtoOrBuilder {
         public static final int CLIENT_STREAMING_FIELD_NUMBER = 5;
         private static final MethodDescriptorProto DEFAULT_INSTANCE;
@@ -8342,127 +8035,116 @@ public final class DescriptorProtos {
         private MethodDescriptorProto() {
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MethodDescriptorProtoOrBuilder
+        @Override
         public boolean hasName() {
             return (this.bitField0_ & 1) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MethodDescriptorProtoOrBuilder
+        @Override
         public String getName() {
             return this.name_;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MethodDescriptorProtoOrBuilder
+        @Override
         public ByteString getNameBytes() {
             return ByteString.copyFromUtf8(this.name_);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setName(String value) {
             value.getClass();
             this.bitField0_ |= 1;
             this.name_ = value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearName() {
             this.bitField0_ &= -2;
             this.name_ = getDefaultInstance().getName();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setNameBytes(ByteString value) {
             this.name_ = value.toStringUtf8();
             this.bitField0_ |= 1;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MethodDescriptorProtoOrBuilder
+        @Override
         public boolean hasInputType() {
             return (this.bitField0_ & 2) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MethodDescriptorProtoOrBuilder
+        @Override
         public String getInputType() {
             return this.inputType_;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MethodDescriptorProtoOrBuilder
+        @Override
         public ByteString getInputTypeBytes() {
             return ByteString.copyFromUtf8(this.inputType_);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setInputType(String value) {
             value.getClass();
             this.bitField0_ |= 2;
             this.inputType_ = value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearInputType() {
             this.bitField0_ &= -3;
             this.inputType_ = getDefaultInstance().getInputType();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setInputTypeBytes(ByteString value) {
             this.inputType_ = value.toStringUtf8();
             this.bitField0_ |= 2;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MethodDescriptorProtoOrBuilder
+        @Override
         public boolean hasOutputType() {
             return (this.bitField0_ & 4) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MethodDescriptorProtoOrBuilder
+        @Override
         public String getOutputType() {
             return this.outputType_;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MethodDescriptorProtoOrBuilder
+        @Override
         public ByteString getOutputTypeBytes() {
             return ByteString.copyFromUtf8(this.outputType_);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setOutputType(String value) {
             value.getClass();
             this.bitField0_ |= 4;
             this.outputType_ = value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearOutputType() {
             this.bitField0_ &= -5;
             this.outputType_ = getDefaultInstance().getOutputType();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setOutputTypeBytes(ByteString value) {
             this.outputType_ = value.toStringUtf8();
             this.bitField0_ |= 4;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MethodDescriptorProtoOrBuilder
+        @Override
         public boolean hasOptions() {
             return (this.bitField0_ & 8) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MethodDescriptorProtoOrBuilder
+        @Override
         public MethodOptions getOptions() {
             MethodOptions methodOptions = this.options_;
             return methodOptions == null ? MethodOptions.getDefaultInstance() : methodOptions;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setOptions(MethodOptions value) {
             value.getClass();
             this.options_ = value;
             this.bitField0_ |= 8;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void mergeOptions(MethodOptions value) {
             value.getClass();
             MethodOptions methodOptions = this.options_;
@@ -8474,51 +8156,46 @@ public final class DescriptorProtos {
             this.bitField0_ |= 8;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearOptions() {
             this.options_ = null;
             this.bitField0_ &= -9;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MethodDescriptorProtoOrBuilder
+        @Override
         public boolean hasClientStreaming() {
             return (this.bitField0_ & 16) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MethodDescriptorProtoOrBuilder
+        @Override
         public boolean getClientStreaming() {
             return this.clientStreaming_;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setClientStreaming(boolean value) {
             this.bitField0_ |= 16;
             this.clientStreaming_ = value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearClientStreaming() {
             this.bitField0_ &= -17;
             this.clientStreaming_ = false;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MethodDescriptorProtoOrBuilder
+        @Override
         public boolean hasServerStreaming() {
             return (this.bitField0_ & 32) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MethodDescriptorProtoOrBuilder
+        @Override
         public boolean getServerStreaming() {
             return this.serverStreaming_;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setServerStreaming(boolean value) {
             this.bitField0_ |= 32;
             this.serverStreaming_ = value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearServerStreaming() {
             this.bitField0_ &= -33;
             this.serverStreaming_ = false;
@@ -8580,9 +8257,8 @@ public final class DescriptorProtos {
             return DEFAULT_INSTANCE.createBuilder(prototype);
         }
 
-        /* loaded from: classes2.dex */
         public static final class Builder extends GeneratedMessageLite.Builder<MethodDescriptorProto, Builder> implements MethodDescriptorProtoOrBuilder {
-            /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
+            Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
 
@@ -8590,17 +8266,17 @@ public final class DescriptorProtos {
                 super(MethodDescriptorProto.DEFAULT_INSTANCE);
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MethodDescriptorProtoOrBuilder
+            @Override
             public boolean hasName() {
                 return ((MethodDescriptorProto) this.instance).hasName();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MethodDescriptorProtoOrBuilder
+            @Override
             public String getName() {
                 return ((MethodDescriptorProto) this.instance).getName();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MethodDescriptorProtoOrBuilder
+            @Override
             public ByteString getNameBytes() {
                 return ((MethodDescriptorProto) this.instance).getNameBytes();
             }
@@ -8623,17 +8299,17 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MethodDescriptorProtoOrBuilder
+            @Override
             public boolean hasInputType() {
                 return ((MethodDescriptorProto) this.instance).hasInputType();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MethodDescriptorProtoOrBuilder
+            @Override
             public String getInputType() {
                 return ((MethodDescriptorProto) this.instance).getInputType();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MethodDescriptorProtoOrBuilder
+            @Override
             public ByteString getInputTypeBytes() {
                 return ((MethodDescriptorProto) this.instance).getInputTypeBytes();
             }
@@ -8656,17 +8332,17 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MethodDescriptorProtoOrBuilder
+            @Override
             public boolean hasOutputType() {
                 return ((MethodDescriptorProto) this.instance).hasOutputType();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MethodDescriptorProtoOrBuilder
+            @Override
             public String getOutputType() {
                 return ((MethodDescriptorProto) this.instance).getOutputType();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MethodDescriptorProtoOrBuilder
+            @Override
             public ByteString getOutputTypeBytes() {
                 return ((MethodDescriptorProto) this.instance).getOutputTypeBytes();
             }
@@ -8689,12 +8365,12 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MethodDescriptorProtoOrBuilder
+            @Override
             public boolean hasOptions() {
                 return ((MethodDescriptorProto) this.instance).hasOptions();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MethodDescriptorProtoOrBuilder
+            @Override
             public MethodOptions getOptions() {
                 return ((MethodDescriptorProto) this.instance).getOptions();
             }
@@ -8723,12 +8399,12 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MethodDescriptorProtoOrBuilder
+            @Override
             public boolean hasClientStreaming() {
                 return ((MethodDescriptorProto) this.instance).hasClientStreaming();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MethodDescriptorProtoOrBuilder
+            @Override
             public boolean getClientStreaming() {
                 return ((MethodDescriptorProto) this.instance).getClientStreaming();
             }
@@ -8745,12 +8421,12 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MethodDescriptorProtoOrBuilder
+            @Override
             public boolean hasServerStreaming() {
                 return ((MethodDescriptorProto) this.instance).hasServerStreaming();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MethodDescriptorProtoOrBuilder
+            @Override
             public boolean getServerStreaming() {
                 return ((MethodDescriptorProto) this.instance).getServerStreaming();
             }
@@ -8768,7 +8444,7 @@ public final class DescriptorProtos {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite
+        @Override
         protected final Object dynamicMethod(GeneratedMessageLite.MethodToInvoke method, Object arg0, Object arg1) {
             Parser parser;
             switch (AnonymousClass1.$SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[method.ordinal()]) {
@@ -8818,7 +8494,6 @@ public final class DescriptorProtos {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static final class FileOptions extends GeneratedMessageLite.ExtendableMessage<FileOptions, Builder> implements FileOptionsOrBuilder {
         public static final int CC_ENABLE_ARENAS_FIELD_NUMBER = 31;
         public static final int CC_GENERIC_SERVICES_FIELD_NUMBER = 16;
@@ -8870,25 +8545,23 @@ public final class DescriptorProtos {
         private FileOptions() {
         }
 
-        /* loaded from: classes2.dex */
         public enum OptimizeMode implements Internal.EnumLite {
             SPEED(1),
             CODE_SIZE(2),
             LITE_RUNTIME(3);
-            
+
             public static final int CODE_SIZE_VALUE = 2;
             public static final int LITE_RUNTIME_VALUE = 3;
             public static final int SPEED_VALUE = 1;
-            private static final Internal.EnumLiteMap<OptimizeMode> internalValueMap = new Internal.EnumLiteMap<OptimizeMode>() { // from class: androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptions.OptimizeMode.1
-                /* JADX WARN: Can't rename method to resolve collision */
-                @Override // androidx.datastore.preferences.protobuf.Internal.EnumLiteMap
+            private static final Internal.EnumLiteMap<OptimizeMode> internalValueMap = new Internal.EnumLiteMap<OptimizeMode>() {
+                @Override
                 public OptimizeMode findValueByNumber(int number) {
                     return OptimizeMode.forNumber(number);
                 }
             };
             private final int value;
 
-            @Override // androidx.datastore.preferences.protobuf.Internal.EnumLite
+            @Override
             public final int getNumber() {
                 return this.value;
             }
@@ -8919,15 +8592,13 @@ public final class DescriptorProtos {
                 return OptimizeModeVerifier.INSTANCE;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
-            /* loaded from: classes2.dex */
-            public static final class OptimizeModeVerifier implements Internal.EnumVerifier {
+            private static final class OptimizeModeVerifier implements Internal.EnumVerifier {
                 static final Internal.EnumVerifier INSTANCE = new OptimizeModeVerifier();
 
                 private OptimizeModeVerifier() {
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.Internal.EnumVerifier
+                @Override
                 public boolean isInRange(int number) {
                     return OptimizeMode.forNumber(number) != null;
                 }
@@ -8938,566 +8609,516 @@ public final class DescriptorProtos {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+        @Override
         public boolean hasJavaPackage() {
             return (this.bitField0_ & 1) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+        @Override
         public String getJavaPackage() {
             return this.javaPackage_;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+        @Override
         public ByteString getJavaPackageBytes() {
             return ByteString.copyFromUtf8(this.javaPackage_);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setJavaPackage(String value) {
             value.getClass();
             this.bitField0_ |= 1;
             this.javaPackage_ = value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearJavaPackage() {
             this.bitField0_ &= -2;
             this.javaPackage_ = getDefaultInstance().getJavaPackage();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setJavaPackageBytes(ByteString value) {
             this.javaPackage_ = value.toStringUtf8();
             this.bitField0_ |= 1;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+        @Override
         public boolean hasJavaOuterClassname() {
             return (this.bitField0_ & 2) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+        @Override
         public String getJavaOuterClassname() {
             return this.javaOuterClassname_;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+        @Override
         public ByteString getJavaOuterClassnameBytes() {
             return ByteString.copyFromUtf8(this.javaOuterClassname_);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setJavaOuterClassname(String value) {
             value.getClass();
             this.bitField0_ |= 2;
             this.javaOuterClassname_ = value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearJavaOuterClassname() {
             this.bitField0_ &= -3;
             this.javaOuterClassname_ = getDefaultInstance().getJavaOuterClassname();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setJavaOuterClassnameBytes(ByteString value) {
             this.javaOuterClassname_ = value.toStringUtf8();
             this.bitField0_ |= 2;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+        @Override
         public boolean hasJavaMultipleFiles() {
             return (this.bitField0_ & 4) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+        @Override
         public boolean getJavaMultipleFiles() {
             return this.javaMultipleFiles_;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setJavaMultipleFiles(boolean value) {
             this.bitField0_ |= 4;
             this.javaMultipleFiles_ = value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearJavaMultipleFiles() {
             this.bitField0_ &= -5;
             this.javaMultipleFiles_ = false;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+        @Override
         @Deprecated
         public boolean hasJavaGenerateEqualsAndHash() {
             return (this.bitField0_ & 8) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+        @Override
         @Deprecated
         public boolean getJavaGenerateEqualsAndHash() {
             return this.javaGenerateEqualsAndHash_;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setJavaGenerateEqualsAndHash(boolean value) {
             this.bitField0_ |= 8;
             this.javaGenerateEqualsAndHash_ = value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearJavaGenerateEqualsAndHash() {
             this.bitField0_ &= -9;
             this.javaGenerateEqualsAndHash_ = false;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+        @Override
         public boolean hasJavaStringCheckUtf8() {
             return (this.bitField0_ & 16) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+        @Override
         public boolean getJavaStringCheckUtf8() {
             return this.javaStringCheckUtf8_;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setJavaStringCheckUtf8(boolean value) {
             this.bitField0_ |= 16;
             this.javaStringCheckUtf8_ = value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearJavaStringCheckUtf8() {
             this.bitField0_ &= -17;
             this.javaStringCheckUtf8_ = false;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+        @Override
         public boolean hasOptimizeFor() {
             return (this.bitField0_ & 32) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+        @Override
         public OptimizeMode getOptimizeFor() {
             OptimizeMode forNumber = OptimizeMode.forNumber(this.optimizeFor_);
             return forNumber == null ? OptimizeMode.SPEED : forNumber;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setOptimizeFor(OptimizeMode value) {
             this.optimizeFor_ = value.getNumber();
             this.bitField0_ |= 32;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearOptimizeFor() {
             this.bitField0_ &= -33;
             this.optimizeFor_ = 1;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+        @Override
         public boolean hasGoPackage() {
             return (this.bitField0_ & 64) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+        @Override
         public String getGoPackage() {
             return this.goPackage_;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+        @Override
         public ByteString getGoPackageBytes() {
             return ByteString.copyFromUtf8(this.goPackage_);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setGoPackage(String value) {
             value.getClass();
             this.bitField0_ |= 64;
             this.goPackage_ = value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearGoPackage() {
             this.bitField0_ &= -65;
             this.goPackage_ = getDefaultInstance().getGoPackage();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setGoPackageBytes(ByteString value) {
             this.goPackage_ = value.toStringUtf8();
             this.bitField0_ |= 64;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+        @Override
         public boolean hasCcGenericServices() {
             return (this.bitField0_ & 128) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+        @Override
         public boolean getCcGenericServices() {
             return this.ccGenericServices_;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setCcGenericServices(boolean value) {
             this.bitField0_ |= 128;
             this.ccGenericServices_ = value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearCcGenericServices() {
             this.bitField0_ &= -129;
             this.ccGenericServices_ = false;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+        @Override
         public boolean hasJavaGenericServices() {
             return (this.bitField0_ & 256) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+        @Override
         public boolean getJavaGenericServices() {
             return this.javaGenericServices_;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setJavaGenericServices(boolean value) {
             this.bitField0_ |= 256;
             this.javaGenericServices_ = value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearJavaGenericServices() {
             this.bitField0_ &= -257;
             this.javaGenericServices_ = false;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+        @Override
         public boolean hasPyGenericServices() {
             return (this.bitField0_ & 512) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+        @Override
         public boolean getPyGenericServices() {
             return this.pyGenericServices_;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setPyGenericServices(boolean value) {
             this.bitField0_ |= 512;
             this.pyGenericServices_ = value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearPyGenericServices() {
             this.bitField0_ &= -513;
             this.pyGenericServices_ = false;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+        @Override
         public boolean hasDeprecated() {
             return (this.bitField0_ & 1024) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+        @Override
         public boolean getDeprecated() {
             return this.deprecated_;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setDeprecated(boolean value) {
             this.bitField0_ |= 1024;
             this.deprecated_ = value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearDeprecated() {
             this.bitField0_ &= -1025;
             this.deprecated_ = false;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+        @Override
         public boolean hasCcEnableArenas() {
             return (this.bitField0_ & 2048) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+        @Override
         public boolean getCcEnableArenas() {
             return this.ccEnableArenas_;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setCcEnableArenas(boolean value) {
             this.bitField0_ |= 2048;
             this.ccEnableArenas_ = value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearCcEnableArenas() {
             this.bitField0_ &= -2049;
             this.ccEnableArenas_ = true;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+        @Override
         public boolean hasObjcClassPrefix() {
             return (this.bitField0_ & 4096) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+        @Override
         public String getObjcClassPrefix() {
             return this.objcClassPrefix_;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+        @Override
         public ByteString getObjcClassPrefixBytes() {
             return ByteString.copyFromUtf8(this.objcClassPrefix_);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setObjcClassPrefix(String value) {
             value.getClass();
             this.bitField0_ |= 4096;
             this.objcClassPrefix_ = value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearObjcClassPrefix() {
             this.bitField0_ &= -4097;
             this.objcClassPrefix_ = getDefaultInstance().getObjcClassPrefix();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setObjcClassPrefixBytes(ByteString value) {
             this.objcClassPrefix_ = value.toStringUtf8();
             this.bitField0_ |= 4096;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+        @Override
         public boolean hasCsharpNamespace() {
             return (this.bitField0_ & 8192) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+        @Override
         public String getCsharpNamespace() {
             return this.csharpNamespace_;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+        @Override
         public ByteString getCsharpNamespaceBytes() {
             return ByteString.copyFromUtf8(this.csharpNamespace_);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setCsharpNamespace(String value) {
             value.getClass();
             this.bitField0_ |= 8192;
             this.csharpNamespace_ = value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearCsharpNamespace() {
             this.bitField0_ &= -8193;
             this.csharpNamespace_ = getDefaultInstance().getCsharpNamespace();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setCsharpNamespaceBytes(ByteString value) {
             this.csharpNamespace_ = value.toStringUtf8();
             this.bitField0_ |= 8192;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+        @Override
         public boolean hasSwiftPrefix() {
             return (this.bitField0_ & 16384) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+        @Override
         public String getSwiftPrefix() {
             return this.swiftPrefix_;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+        @Override
         public ByteString getSwiftPrefixBytes() {
             return ByteString.copyFromUtf8(this.swiftPrefix_);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setSwiftPrefix(String value) {
             value.getClass();
             this.bitField0_ |= 16384;
             this.swiftPrefix_ = value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearSwiftPrefix() {
             this.bitField0_ &= -16385;
             this.swiftPrefix_ = getDefaultInstance().getSwiftPrefix();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setSwiftPrefixBytes(ByteString value) {
             this.swiftPrefix_ = value.toStringUtf8();
             this.bitField0_ |= 16384;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+        @Override
         public boolean hasPhpClassPrefix() {
             return (this.bitField0_ & 32768) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+        @Override
         public String getPhpClassPrefix() {
             return this.phpClassPrefix_;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+        @Override
         public ByteString getPhpClassPrefixBytes() {
             return ByteString.copyFromUtf8(this.phpClassPrefix_);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setPhpClassPrefix(String value) {
             value.getClass();
             this.bitField0_ |= 32768;
             this.phpClassPrefix_ = value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearPhpClassPrefix() {
             this.bitField0_ &= -32769;
             this.phpClassPrefix_ = getDefaultInstance().getPhpClassPrefix();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setPhpClassPrefixBytes(ByteString value) {
             this.phpClassPrefix_ = value.toStringUtf8();
             this.bitField0_ |= 32768;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+        @Override
         public boolean hasPhpNamespace() {
             return (this.bitField0_ & 65536) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+        @Override
         public String getPhpNamespace() {
             return this.phpNamespace_;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+        @Override
         public ByteString getPhpNamespaceBytes() {
             return ByteString.copyFromUtf8(this.phpNamespace_);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setPhpNamespace(String value) {
             value.getClass();
             this.bitField0_ |= 65536;
             this.phpNamespace_ = value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearPhpNamespace() {
             this.bitField0_ &= -65537;
             this.phpNamespace_ = getDefaultInstance().getPhpNamespace();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setPhpNamespaceBytes(ByteString value) {
             this.phpNamespace_ = value.toStringUtf8();
             this.bitField0_ |= 65536;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+        @Override
         public boolean hasPhpMetadataNamespace() {
             return (this.bitField0_ & 131072) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+        @Override
         public String getPhpMetadataNamespace() {
             return this.phpMetadataNamespace_;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+        @Override
         public ByteString getPhpMetadataNamespaceBytes() {
             return ByteString.copyFromUtf8(this.phpMetadataNamespace_);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setPhpMetadataNamespace(String value) {
             value.getClass();
             this.bitField0_ |= 131072;
             this.phpMetadataNamespace_ = value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearPhpMetadataNamespace() {
             this.bitField0_ &= -131073;
             this.phpMetadataNamespace_ = getDefaultInstance().getPhpMetadataNamespace();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setPhpMetadataNamespaceBytes(ByteString value) {
             this.phpMetadataNamespace_ = value.toStringUtf8();
             this.bitField0_ |= 131072;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+        @Override
         public boolean hasRubyPackage() {
             return (this.bitField0_ & 262144) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+        @Override
         public String getRubyPackage() {
             return this.rubyPackage_;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+        @Override
         public ByteString getRubyPackageBytes() {
             return ByteString.copyFromUtf8(this.rubyPackage_);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setRubyPackage(String value) {
             value.getClass();
             this.bitField0_ |= 262144;
             this.rubyPackage_ = value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearRubyPackage() {
             this.bitField0_ &= -262145;
             this.rubyPackage_ = getDefaultInstance().getRubyPackage();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setRubyPackageBytes(ByteString value) {
             this.rubyPackage_ = value.toStringUtf8();
             this.bitField0_ |= 262144;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+        @Override
         public boolean hasFeatures() {
             return (this.bitField0_ & 524288) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+        @Override
         public FeatureSet getFeatures() {
             FeatureSet featureSet = this.features_;
             return featureSet == null ? FeatureSet.getDefaultInstance() : featureSet;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setFeatures(FeatureSet value) {
             value.getClass();
             this.features_ = value;
             this.bitField0_ |= 524288;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void mergeFeatures(FeatureSet value) {
             value.getClass();
             FeatureSet featureSet = this.features_;
@@ -9509,13 +9130,12 @@ public final class DescriptorProtos {
             this.bitField0_ |= 524288;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearFeatures() {
             this.features_ = null;
             this.bitField0_ &= -524289;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+        @Override
         public List<UninterpretedOption> getUninterpretedOptionList() {
             return this.uninterpretedOption_;
         }
@@ -9524,12 +9144,12 @@ public final class DescriptorProtos {
             return this.uninterpretedOption_;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+        @Override
         public int getUninterpretedOptionCount() {
             return this.uninterpretedOption_.size();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+        @Override
         public UninterpretedOption getUninterpretedOption(int index) {
             return this.uninterpretedOption_.get(index);
         }
@@ -9546,39 +9166,33 @@ public final class DescriptorProtos {
             this.uninterpretedOption_ = GeneratedMessageLite.mutableCopy(protobufList);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setUninterpretedOption(int index, UninterpretedOption value) {
             value.getClass();
             ensureUninterpretedOptionIsMutable();
             this.uninterpretedOption_.set(index, value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addUninterpretedOption(UninterpretedOption value) {
             value.getClass();
             ensureUninterpretedOptionIsMutable();
             this.uninterpretedOption_.add(value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addUninterpretedOption(int index, UninterpretedOption value) {
             value.getClass();
             ensureUninterpretedOptionIsMutable();
             this.uninterpretedOption_.add(index, value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addAllUninterpretedOption(Iterable<? extends UninterpretedOption> values) {
             ensureUninterpretedOptionIsMutable();
             AbstractMessageLite.addAll(values, this.uninterpretedOption_);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearUninterpretedOption() {
             this.uninterpretedOption_ = emptyProtobufList();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void removeUninterpretedOption(int index) {
             ensureUninterpretedOptionIsMutable();
             this.uninterpretedOption_.remove(index);
@@ -9640,9 +9254,8 @@ public final class DescriptorProtos {
             return (Builder) DEFAULT_INSTANCE.createBuilder(prototype);
         }
 
-        /* loaded from: classes2.dex */
         public static final class Builder extends GeneratedMessageLite.ExtendableBuilder<FileOptions, Builder> implements FileOptionsOrBuilder {
-            /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
+            Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
 
@@ -9650,17 +9263,17 @@ public final class DescriptorProtos {
                 super(FileOptions.DEFAULT_INSTANCE);
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+            @Override
             public boolean hasJavaPackage() {
                 return ((FileOptions) this.instance).hasJavaPackage();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+            @Override
             public String getJavaPackage() {
                 return ((FileOptions) this.instance).getJavaPackage();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+            @Override
             public ByteString getJavaPackageBytes() {
                 return ((FileOptions) this.instance).getJavaPackageBytes();
             }
@@ -9683,17 +9296,17 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+            @Override
             public boolean hasJavaOuterClassname() {
                 return ((FileOptions) this.instance).hasJavaOuterClassname();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+            @Override
             public String getJavaOuterClassname() {
                 return ((FileOptions) this.instance).getJavaOuterClassname();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+            @Override
             public ByteString getJavaOuterClassnameBytes() {
                 return ((FileOptions) this.instance).getJavaOuterClassnameBytes();
             }
@@ -9716,12 +9329,12 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+            @Override
             public boolean hasJavaMultipleFiles() {
                 return ((FileOptions) this.instance).hasJavaMultipleFiles();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+            @Override
             public boolean getJavaMultipleFiles() {
                 return ((FileOptions) this.instance).getJavaMultipleFiles();
             }
@@ -9738,13 +9351,13 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+            @Override
             @Deprecated
             public boolean hasJavaGenerateEqualsAndHash() {
                 return ((FileOptions) this.instance).hasJavaGenerateEqualsAndHash();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+            @Override
             @Deprecated
             public boolean getJavaGenerateEqualsAndHash() {
                 return ((FileOptions) this.instance).getJavaGenerateEqualsAndHash();
@@ -9764,12 +9377,12 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+            @Override
             public boolean hasJavaStringCheckUtf8() {
                 return ((FileOptions) this.instance).hasJavaStringCheckUtf8();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+            @Override
             public boolean getJavaStringCheckUtf8() {
                 return ((FileOptions) this.instance).getJavaStringCheckUtf8();
             }
@@ -9786,12 +9399,12 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+            @Override
             public boolean hasOptimizeFor() {
                 return ((FileOptions) this.instance).hasOptimizeFor();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+            @Override
             public OptimizeMode getOptimizeFor() {
                 return ((FileOptions) this.instance).getOptimizeFor();
             }
@@ -9808,17 +9421,17 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+            @Override
             public boolean hasGoPackage() {
                 return ((FileOptions) this.instance).hasGoPackage();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+            @Override
             public String getGoPackage() {
                 return ((FileOptions) this.instance).getGoPackage();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+            @Override
             public ByteString getGoPackageBytes() {
                 return ((FileOptions) this.instance).getGoPackageBytes();
             }
@@ -9841,12 +9454,12 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+            @Override
             public boolean hasCcGenericServices() {
                 return ((FileOptions) this.instance).hasCcGenericServices();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+            @Override
             public boolean getCcGenericServices() {
                 return ((FileOptions) this.instance).getCcGenericServices();
             }
@@ -9863,12 +9476,12 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+            @Override
             public boolean hasJavaGenericServices() {
                 return ((FileOptions) this.instance).hasJavaGenericServices();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+            @Override
             public boolean getJavaGenericServices() {
                 return ((FileOptions) this.instance).getJavaGenericServices();
             }
@@ -9885,12 +9498,12 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+            @Override
             public boolean hasPyGenericServices() {
                 return ((FileOptions) this.instance).hasPyGenericServices();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+            @Override
             public boolean getPyGenericServices() {
                 return ((FileOptions) this.instance).getPyGenericServices();
             }
@@ -9907,12 +9520,12 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+            @Override
             public boolean hasDeprecated() {
                 return ((FileOptions) this.instance).hasDeprecated();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+            @Override
             public boolean getDeprecated() {
                 return ((FileOptions) this.instance).getDeprecated();
             }
@@ -9929,12 +9542,12 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+            @Override
             public boolean hasCcEnableArenas() {
                 return ((FileOptions) this.instance).hasCcEnableArenas();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+            @Override
             public boolean getCcEnableArenas() {
                 return ((FileOptions) this.instance).getCcEnableArenas();
             }
@@ -9951,17 +9564,17 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+            @Override
             public boolean hasObjcClassPrefix() {
                 return ((FileOptions) this.instance).hasObjcClassPrefix();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+            @Override
             public String getObjcClassPrefix() {
                 return ((FileOptions) this.instance).getObjcClassPrefix();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+            @Override
             public ByteString getObjcClassPrefixBytes() {
                 return ((FileOptions) this.instance).getObjcClassPrefixBytes();
             }
@@ -9984,17 +9597,17 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+            @Override
             public boolean hasCsharpNamespace() {
                 return ((FileOptions) this.instance).hasCsharpNamespace();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+            @Override
             public String getCsharpNamespace() {
                 return ((FileOptions) this.instance).getCsharpNamespace();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+            @Override
             public ByteString getCsharpNamespaceBytes() {
                 return ((FileOptions) this.instance).getCsharpNamespaceBytes();
             }
@@ -10017,17 +9630,17 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+            @Override
             public boolean hasSwiftPrefix() {
                 return ((FileOptions) this.instance).hasSwiftPrefix();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+            @Override
             public String getSwiftPrefix() {
                 return ((FileOptions) this.instance).getSwiftPrefix();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+            @Override
             public ByteString getSwiftPrefixBytes() {
                 return ((FileOptions) this.instance).getSwiftPrefixBytes();
             }
@@ -10050,17 +9663,17 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+            @Override
             public boolean hasPhpClassPrefix() {
                 return ((FileOptions) this.instance).hasPhpClassPrefix();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+            @Override
             public String getPhpClassPrefix() {
                 return ((FileOptions) this.instance).getPhpClassPrefix();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+            @Override
             public ByteString getPhpClassPrefixBytes() {
                 return ((FileOptions) this.instance).getPhpClassPrefixBytes();
             }
@@ -10083,17 +9696,17 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+            @Override
             public boolean hasPhpNamespace() {
                 return ((FileOptions) this.instance).hasPhpNamespace();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+            @Override
             public String getPhpNamespace() {
                 return ((FileOptions) this.instance).getPhpNamespace();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+            @Override
             public ByteString getPhpNamespaceBytes() {
                 return ((FileOptions) this.instance).getPhpNamespaceBytes();
             }
@@ -10116,17 +9729,17 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+            @Override
             public boolean hasPhpMetadataNamespace() {
                 return ((FileOptions) this.instance).hasPhpMetadataNamespace();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+            @Override
             public String getPhpMetadataNamespace() {
                 return ((FileOptions) this.instance).getPhpMetadataNamespace();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+            @Override
             public ByteString getPhpMetadataNamespaceBytes() {
                 return ((FileOptions) this.instance).getPhpMetadataNamespaceBytes();
             }
@@ -10149,17 +9762,17 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+            @Override
             public boolean hasRubyPackage() {
                 return ((FileOptions) this.instance).hasRubyPackage();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+            @Override
             public String getRubyPackage() {
                 return ((FileOptions) this.instance).getRubyPackage();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+            @Override
             public ByteString getRubyPackageBytes() {
                 return ((FileOptions) this.instance).getRubyPackageBytes();
             }
@@ -10182,12 +9795,12 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+            @Override
             public boolean hasFeatures() {
                 return ((FileOptions) this.instance).hasFeatures();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+            @Override
             public FeatureSet getFeatures() {
                 return ((FileOptions) this.instance).getFeatures();
             }
@@ -10216,17 +9829,17 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+            @Override
             public List<UninterpretedOption> getUninterpretedOptionList() {
                 return Collections.unmodifiableList(((FileOptions) this.instance).getUninterpretedOptionList());
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+            @Override
             public int getUninterpretedOptionCount() {
                 return ((FileOptions) this.instance).getUninterpretedOptionCount();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FileOptionsOrBuilder
+            @Override
             public UninterpretedOption getUninterpretedOption(int index) {
                 return ((FileOptions) this.instance).getUninterpretedOption(index);
             }
@@ -10286,7 +9899,7 @@ public final class DescriptorProtos {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite
+        @Override
         protected final Object dynamicMethod(GeneratedMessageLite.MethodToInvoke method, Object arg0, Object arg1) {
             Parser parser;
             switch (AnonymousClass1.$SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[method.ordinal()]) {
@@ -10336,7 +9949,6 @@ public final class DescriptorProtos {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static final class MessageOptions extends GeneratedMessageLite.ExtendableMessage<MessageOptions, Builder> implements MessageOptionsOrBuilder {
         private static final MessageOptions DEFAULT_INSTANCE;
         public static final int DEPRECATED_FIELD_NUMBER = 3;
@@ -10360,137 +9972,125 @@ public final class DescriptorProtos {
         private MessageOptions() {
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MessageOptionsOrBuilder
+        @Override
         public boolean hasMessageSetWireFormat() {
             return (this.bitField0_ & 1) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MessageOptionsOrBuilder
+        @Override
         public boolean getMessageSetWireFormat() {
             return this.messageSetWireFormat_;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setMessageSetWireFormat(boolean value) {
             this.bitField0_ |= 1;
             this.messageSetWireFormat_ = value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearMessageSetWireFormat() {
             this.bitField0_ &= -2;
             this.messageSetWireFormat_ = false;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MessageOptionsOrBuilder
+        @Override
         public boolean hasNoStandardDescriptorAccessor() {
             return (this.bitField0_ & 2) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MessageOptionsOrBuilder
+        @Override
         public boolean getNoStandardDescriptorAccessor() {
             return this.noStandardDescriptorAccessor_;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setNoStandardDescriptorAccessor(boolean value) {
             this.bitField0_ |= 2;
             this.noStandardDescriptorAccessor_ = value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearNoStandardDescriptorAccessor() {
             this.bitField0_ &= -3;
             this.noStandardDescriptorAccessor_ = false;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MessageOptionsOrBuilder
+        @Override
         public boolean hasDeprecated() {
             return (this.bitField0_ & 4) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MessageOptionsOrBuilder
+        @Override
         public boolean getDeprecated() {
             return this.deprecated_;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setDeprecated(boolean value) {
             this.bitField0_ |= 4;
             this.deprecated_ = value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearDeprecated() {
             this.bitField0_ &= -5;
             this.deprecated_ = false;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MessageOptionsOrBuilder
+        @Override
         public boolean hasMapEntry() {
             return (this.bitField0_ & 8) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MessageOptionsOrBuilder
+        @Override
         public boolean getMapEntry() {
             return this.mapEntry_;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setMapEntry(boolean value) {
             this.bitField0_ |= 8;
             this.mapEntry_ = value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearMapEntry() {
             this.bitField0_ &= -9;
             this.mapEntry_ = false;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MessageOptionsOrBuilder
+        @Override
         @Deprecated
         public boolean hasDeprecatedLegacyJsonFieldConflicts() {
             return (this.bitField0_ & 16) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MessageOptionsOrBuilder
+        @Override
         @Deprecated
         public boolean getDeprecatedLegacyJsonFieldConflicts() {
             return this.deprecatedLegacyJsonFieldConflicts_;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setDeprecatedLegacyJsonFieldConflicts(boolean value) {
             this.bitField0_ |= 16;
             this.deprecatedLegacyJsonFieldConflicts_ = value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearDeprecatedLegacyJsonFieldConflicts() {
             this.bitField0_ &= -17;
             this.deprecatedLegacyJsonFieldConflicts_ = false;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MessageOptionsOrBuilder
+        @Override
         public boolean hasFeatures() {
             return (this.bitField0_ & 32) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MessageOptionsOrBuilder
+        @Override
         public FeatureSet getFeatures() {
             FeatureSet featureSet = this.features_;
             return featureSet == null ? FeatureSet.getDefaultInstance() : featureSet;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setFeatures(FeatureSet value) {
             value.getClass();
             this.features_ = value;
             this.bitField0_ |= 32;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void mergeFeatures(FeatureSet value) {
             value.getClass();
             FeatureSet featureSet = this.features_;
@@ -10502,13 +10102,12 @@ public final class DescriptorProtos {
             this.bitField0_ |= 32;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearFeatures() {
             this.features_ = null;
             this.bitField0_ &= -33;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MessageOptionsOrBuilder
+        @Override
         public List<UninterpretedOption> getUninterpretedOptionList() {
             return this.uninterpretedOption_;
         }
@@ -10517,12 +10116,12 @@ public final class DescriptorProtos {
             return this.uninterpretedOption_;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MessageOptionsOrBuilder
+        @Override
         public int getUninterpretedOptionCount() {
             return this.uninterpretedOption_.size();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MessageOptionsOrBuilder
+        @Override
         public UninterpretedOption getUninterpretedOption(int index) {
             return this.uninterpretedOption_.get(index);
         }
@@ -10539,39 +10138,33 @@ public final class DescriptorProtos {
             this.uninterpretedOption_ = GeneratedMessageLite.mutableCopy(protobufList);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setUninterpretedOption(int index, UninterpretedOption value) {
             value.getClass();
             ensureUninterpretedOptionIsMutable();
             this.uninterpretedOption_.set(index, value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addUninterpretedOption(UninterpretedOption value) {
             value.getClass();
             ensureUninterpretedOptionIsMutable();
             this.uninterpretedOption_.add(value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addUninterpretedOption(int index, UninterpretedOption value) {
             value.getClass();
             ensureUninterpretedOptionIsMutable();
             this.uninterpretedOption_.add(index, value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addAllUninterpretedOption(Iterable<? extends UninterpretedOption> values) {
             ensureUninterpretedOptionIsMutable();
             AbstractMessageLite.addAll(values, this.uninterpretedOption_);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearUninterpretedOption() {
             this.uninterpretedOption_ = emptyProtobufList();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void removeUninterpretedOption(int index) {
             ensureUninterpretedOptionIsMutable();
             this.uninterpretedOption_.remove(index);
@@ -10633,9 +10226,8 @@ public final class DescriptorProtos {
             return (Builder) DEFAULT_INSTANCE.createBuilder(prototype);
         }
 
-        /* loaded from: classes2.dex */
         public static final class Builder extends GeneratedMessageLite.ExtendableBuilder<MessageOptions, Builder> implements MessageOptionsOrBuilder {
-            /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
+            Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
 
@@ -10643,12 +10235,12 @@ public final class DescriptorProtos {
                 super(MessageOptions.DEFAULT_INSTANCE);
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MessageOptionsOrBuilder
+            @Override
             public boolean hasMessageSetWireFormat() {
                 return ((MessageOptions) this.instance).hasMessageSetWireFormat();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MessageOptionsOrBuilder
+            @Override
             public boolean getMessageSetWireFormat() {
                 return ((MessageOptions) this.instance).getMessageSetWireFormat();
             }
@@ -10665,12 +10257,12 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MessageOptionsOrBuilder
+            @Override
             public boolean hasNoStandardDescriptorAccessor() {
                 return ((MessageOptions) this.instance).hasNoStandardDescriptorAccessor();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MessageOptionsOrBuilder
+            @Override
             public boolean getNoStandardDescriptorAccessor() {
                 return ((MessageOptions) this.instance).getNoStandardDescriptorAccessor();
             }
@@ -10687,12 +10279,12 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MessageOptionsOrBuilder
+            @Override
             public boolean hasDeprecated() {
                 return ((MessageOptions) this.instance).hasDeprecated();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MessageOptionsOrBuilder
+            @Override
             public boolean getDeprecated() {
                 return ((MessageOptions) this.instance).getDeprecated();
             }
@@ -10709,12 +10301,12 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MessageOptionsOrBuilder
+            @Override
             public boolean hasMapEntry() {
                 return ((MessageOptions) this.instance).hasMapEntry();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MessageOptionsOrBuilder
+            @Override
             public boolean getMapEntry() {
                 return ((MessageOptions) this.instance).getMapEntry();
             }
@@ -10731,13 +10323,13 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MessageOptionsOrBuilder
+            @Override
             @Deprecated
             public boolean hasDeprecatedLegacyJsonFieldConflicts() {
                 return ((MessageOptions) this.instance).hasDeprecatedLegacyJsonFieldConflicts();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MessageOptionsOrBuilder
+            @Override
             @Deprecated
             public boolean getDeprecatedLegacyJsonFieldConflicts() {
                 return ((MessageOptions) this.instance).getDeprecatedLegacyJsonFieldConflicts();
@@ -10757,12 +10349,12 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MessageOptionsOrBuilder
+            @Override
             public boolean hasFeatures() {
                 return ((MessageOptions) this.instance).hasFeatures();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MessageOptionsOrBuilder
+            @Override
             public FeatureSet getFeatures() {
                 return ((MessageOptions) this.instance).getFeatures();
             }
@@ -10791,17 +10383,17 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MessageOptionsOrBuilder
+            @Override
             public List<UninterpretedOption> getUninterpretedOptionList() {
                 return Collections.unmodifiableList(((MessageOptions) this.instance).getUninterpretedOptionList());
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MessageOptionsOrBuilder
+            @Override
             public int getUninterpretedOptionCount() {
                 return ((MessageOptions) this.instance).getUninterpretedOptionCount();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MessageOptionsOrBuilder
+            @Override
             public UninterpretedOption getUninterpretedOption(int index) {
                 return ((MessageOptions) this.instance).getUninterpretedOption(index);
             }
@@ -10861,7 +10453,7 @@ public final class DescriptorProtos {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite
+        @Override
         protected final Object dynamicMethod(GeneratedMessageLite.MethodToInvoke method, Object arg0, Object arg1) {
             Parser parser;
             switch (AnonymousClass1.$SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[method.ordinal()]) {
@@ -10911,7 +10503,6 @@ public final class DescriptorProtos {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static final class FieldOptions extends GeneratedMessageLite.ExtendableMessage<FieldOptions, Builder> implements FieldOptionsOrBuilder {
         public static final int CTYPE_FIELD_NUMBER = 1;
         public static final int DEBUG_REDACT_FIELD_NUMBER = 16;
@@ -10929,9 +10520,8 @@ public final class DescriptorProtos {
         public static final int UNINTERPRETED_OPTION_FIELD_NUMBER = 999;
         public static final int UNVERIFIED_LAZY_FIELD_NUMBER = 15;
         public static final int WEAK_FIELD_NUMBER = 10;
-        private static final Internal.IntListAdapter.IntConverter<OptionTargetType> targets_converter_ = new Internal.IntListAdapter.IntConverter<OptionTargetType>() { // from class: androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptions.1
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // androidx.datastore.preferences.protobuf.Internal.IntListAdapter.IntConverter
+        private static final Internal.IntListAdapter.IntConverter<OptionTargetType> targets_converter_ = new Internal.IntListAdapter.IntConverter<OptionTargetType>() {
+            @Override
             public OptionTargetType convert(int from) {
                 OptionTargetType forNumber = OptionTargetType.forNumber(from);
                 return forNumber == null ? OptionTargetType.TARGET_TYPE_UNKNOWN : forNumber;
@@ -10954,7 +10544,6 @@ public final class DescriptorProtos {
         private Internal.ProtobufList<EditionDefault> editionDefaults_ = emptyProtobufList();
         private Internal.ProtobufList<UninterpretedOption> uninterpretedOption_ = emptyProtobufList();
 
-        /* loaded from: classes2.dex */
         public interface EditionDefaultOrBuilder extends MessageLiteOrBuilder {
             Edition getEdition();
 
@@ -10967,7 +10556,6 @@ public final class DescriptorProtos {
             boolean hasValue();
         }
 
-        /* loaded from: classes2.dex */
         public interface FeatureSupportOrBuilder extends MessageLiteOrBuilder {
             String getDeprecationWarning();
 
@@ -10991,25 +10579,23 @@ public final class DescriptorProtos {
         private FieldOptions() {
         }
 
-        /* loaded from: classes2.dex */
         public enum CType implements Internal.EnumLite {
             STRING(0),
             CORD(1),
             STRING_PIECE(2);
-            
+
             public static final int CORD_VALUE = 1;
             public static final int STRING_PIECE_VALUE = 2;
             public static final int STRING_VALUE = 0;
-            private static final Internal.EnumLiteMap<CType> internalValueMap = new Internal.EnumLiteMap<CType>() { // from class: androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptions.CType.1
-                /* JADX WARN: Can't rename method to resolve collision */
-                @Override // androidx.datastore.preferences.protobuf.Internal.EnumLiteMap
+            private static final Internal.EnumLiteMap<CType> internalValueMap = new Internal.EnumLiteMap<CType>() {
+                @Override
                 public CType findValueByNumber(int number) {
                     return CType.forNumber(number);
                 }
             };
             private final int value;
 
-            @Override // androidx.datastore.preferences.protobuf.Internal.EnumLite
+            @Override
             public final int getNumber() {
                 return this.value;
             }
@@ -11040,15 +10626,13 @@ public final class DescriptorProtos {
                 return CTypeVerifier.INSTANCE;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
-            /* loaded from: classes2.dex */
-            public static final class CTypeVerifier implements Internal.EnumVerifier {
+            private static final class CTypeVerifier implements Internal.EnumVerifier {
                 static final Internal.EnumVerifier INSTANCE = new CTypeVerifier();
 
                 private CTypeVerifier() {
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.Internal.EnumVerifier
+                @Override
                 public boolean isInRange(int number) {
                     return CType.forNumber(number) != null;
                 }
@@ -11059,25 +10643,23 @@ public final class DescriptorProtos {
             }
         }
 
-        /* loaded from: classes2.dex */
         public enum JSType implements Internal.EnumLite {
             JS_NORMAL(0),
             JS_STRING(1),
             JS_NUMBER(2);
-            
+
             public static final int JS_NORMAL_VALUE = 0;
             public static final int JS_NUMBER_VALUE = 2;
             public static final int JS_STRING_VALUE = 1;
-            private static final Internal.EnumLiteMap<JSType> internalValueMap = new Internal.EnumLiteMap<JSType>() { // from class: androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptions.JSType.1
-                /* JADX WARN: Can't rename method to resolve collision */
-                @Override // androidx.datastore.preferences.protobuf.Internal.EnumLiteMap
+            private static final Internal.EnumLiteMap<JSType> internalValueMap = new Internal.EnumLiteMap<JSType>() {
+                @Override
                 public JSType findValueByNumber(int number) {
                     return JSType.forNumber(number);
                 }
             };
             private final int value;
 
-            @Override // androidx.datastore.preferences.protobuf.Internal.EnumLite
+            @Override
             public final int getNumber() {
                 return this.value;
             }
@@ -11108,15 +10690,13 @@ public final class DescriptorProtos {
                 return JSTypeVerifier.INSTANCE;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
-            /* loaded from: classes2.dex */
-            public static final class JSTypeVerifier implements Internal.EnumVerifier {
+            private static final class JSTypeVerifier implements Internal.EnumVerifier {
                 static final Internal.EnumVerifier INSTANCE = new JSTypeVerifier();
 
                 private JSTypeVerifier() {
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.Internal.EnumVerifier
+                @Override
                 public boolean isInRange(int number) {
                     return JSType.forNumber(number) != null;
                 }
@@ -11127,25 +10707,23 @@ public final class DescriptorProtos {
             }
         }
 
-        /* loaded from: classes2.dex */
         public enum OptionRetention implements Internal.EnumLite {
             RETENTION_UNKNOWN(0),
             RETENTION_RUNTIME(1),
             RETENTION_SOURCE(2);
-            
+
             public static final int RETENTION_RUNTIME_VALUE = 1;
             public static final int RETENTION_SOURCE_VALUE = 2;
             public static final int RETENTION_UNKNOWN_VALUE = 0;
-            private static final Internal.EnumLiteMap<OptionRetention> internalValueMap = new Internal.EnumLiteMap<OptionRetention>() { // from class: androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptions.OptionRetention.1
-                /* JADX WARN: Can't rename method to resolve collision */
-                @Override // androidx.datastore.preferences.protobuf.Internal.EnumLiteMap
+            private static final Internal.EnumLiteMap<OptionRetention> internalValueMap = new Internal.EnumLiteMap<OptionRetention>() {
+                @Override
                 public OptionRetention findValueByNumber(int number) {
                     return OptionRetention.forNumber(number);
                 }
             };
             private final int value;
 
-            @Override // androidx.datastore.preferences.protobuf.Internal.EnumLite
+            @Override
             public final int getNumber() {
                 return this.value;
             }
@@ -11176,15 +10754,13 @@ public final class DescriptorProtos {
                 return OptionRetentionVerifier.INSTANCE;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
-            /* loaded from: classes2.dex */
-            public static final class OptionRetentionVerifier implements Internal.EnumVerifier {
+            private static final class OptionRetentionVerifier implements Internal.EnumVerifier {
                 static final Internal.EnumVerifier INSTANCE = new OptionRetentionVerifier();
 
                 private OptionRetentionVerifier() {
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.Internal.EnumVerifier
+                @Override
                 public boolean isInRange(int number) {
                     return OptionRetention.forNumber(number) != null;
                 }
@@ -11195,7 +10771,6 @@ public final class DescriptorProtos {
             }
         }
 
-        /* loaded from: classes2.dex */
         public enum OptionTargetType implements Internal.EnumLite {
             TARGET_TYPE_UNKNOWN(0),
             TARGET_TYPE_FILE(1),
@@ -11207,7 +10782,7 @@ public final class DescriptorProtos {
             TARGET_TYPE_ENUM_ENTRY(7),
             TARGET_TYPE_SERVICE(8),
             TARGET_TYPE_METHOD(9);
-            
+
             public static final int TARGET_TYPE_ENUM_ENTRY_VALUE = 7;
             public static final int TARGET_TYPE_ENUM_VALUE = 6;
             public static final int TARGET_TYPE_EXTENSION_RANGE_VALUE = 2;
@@ -11218,16 +10793,15 @@ public final class DescriptorProtos {
             public static final int TARGET_TYPE_ONEOF_VALUE = 5;
             public static final int TARGET_TYPE_SERVICE_VALUE = 8;
             public static final int TARGET_TYPE_UNKNOWN_VALUE = 0;
-            private static final Internal.EnumLiteMap<OptionTargetType> internalValueMap = new Internal.EnumLiteMap<OptionTargetType>() { // from class: androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptions.OptionTargetType.1
-                /* JADX WARN: Can't rename method to resolve collision */
-                @Override // androidx.datastore.preferences.protobuf.Internal.EnumLiteMap
+            private static final Internal.EnumLiteMap<OptionTargetType> internalValueMap = new Internal.EnumLiteMap<OptionTargetType>() {
+                @Override
                 public OptionTargetType findValueByNumber(int number) {
                     return OptionTargetType.forNumber(number);
                 }
             };
             private final int value;
 
-            @Override // androidx.datastore.preferences.protobuf.Internal.EnumLite
+            @Override
             public final int getNumber() {
                 return this.value;
             }
@@ -11272,15 +10846,13 @@ public final class DescriptorProtos {
                 return OptionTargetTypeVerifier.INSTANCE;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
-            /* loaded from: classes2.dex */
-            public static final class OptionTargetTypeVerifier implements Internal.EnumVerifier {
+            private static final class OptionTargetTypeVerifier implements Internal.EnumVerifier {
                 static final Internal.EnumVerifier INSTANCE = new OptionTargetTypeVerifier();
 
                 private OptionTargetTypeVerifier() {
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.Internal.EnumVerifier
+                @Override
                 public boolean isInRange(int number) {
                     return OptionTargetType.forNumber(number) != null;
                 }
@@ -11291,7 +10863,6 @@ public final class DescriptorProtos {
             }
         }
 
-        /* loaded from: classes2.dex */
         public static final class EditionDefault extends GeneratedMessageLite<EditionDefault, Builder> implements EditionDefaultOrBuilder {
             private static final EditionDefault DEFAULT_INSTANCE;
             public static final int EDITION_FIELD_NUMBER = 3;
@@ -11304,58 +10875,53 @@ public final class DescriptorProtos {
             private EditionDefault() {
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptions.EditionDefaultOrBuilder
+            @Override
             public boolean hasEdition() {
                 return (this.bitField0_ & 1) != 0;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptions.EditionDefaultOrBuilder
+            @Override
             public Edition getEdition() {
                 Edition forNumber = Edition.forNumber(this.edition_);
                 return forNumber == null ? Edition.EDITION_UNKNOWN : forNumber;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void setEdition(Edition value) {
                 this.edition_ = value.getNumber();
                 this.bitField0_ |= 1;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void clearEdition() {
                 this.bitField0_ &= -2;
                 this.edition_ = 0;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptions.EditionDefaultOrBuilder
+            @Override
             public boolean hasValue() {
                 return (this.bitField0_ & 2) != 0;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptions.EditionDefaultOrBuilder
+            @Override
             public String getValue() {
                 return this.value_;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptions.EditionDefaultOrBuilder
+            @Override
             public ByteString getValueBytes() {
                 return ByteString.copyFromUtf8(this.value_);
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void setValue(String value) {
                 value.getClass();
                 this.bitField0_ |= 2;
                 this.value_ = value;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void clearValue() {
                 this.bitField0_ &= -3;
                 this.value_ = getDefaultInstance().getValue();
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void setValueBytes(ByteString value) {
                 this.value_ = value.toStringUtf8();
                 this.bitField0_ |= 2;
@@ -11417,9 +10983,8 @@ public final class DescriptorProtos {
                 return DEFAULT_INSTANCE.createBuilder(prototype);
             }
 
-            /* loaded from: classes2.dex */
             public static final class Builder extends GeneratedMessageLite.Builder<EditionDefault, Builder> implements EditionDefaultOrBuilder {
-                /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
+                Builder(AnonymousClass1 anonymousClass1) {
                     this();
                 }
 
@@ -11427,12 +10992,12 @@ public final class DescriptorProtos {
                     super(EditionDefault.DEFAULT_INSTANCE);
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptions.EditionDefaultOrBuilder
+                @Override
                 public boolean hasEdition() {
                     return ((EditionDefault) this.instance).hasEdition();
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptions.EditionDefaultOrBuilder
+                @Override
                 public Edition getEdition() {
                     return ((EditionDefault) this.instance).getEdition();
                 }
@@ -11449,17 +11014,17 @@ public final class DescriptorProtos {
                     return this;
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptions.EditionDefaultOrBuilder
+                @Override
                 public boolean hasValue() {
                     return ((EditionDefault) this.instance).hasValue();
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptions.EditionDefaultOrBuilder
+                @Override
                 public String getValue() {
                     return ((EditionDefault) this.instance).getValue();
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptions.EditionDefaultOrBuilder
+                @Override
                 public ByteString getValueBytes() {
                     return ((EditionDefault) this.instance).getValueBytes();
                 }
@@ -11483,7 +11048,7 @@ public final class DescriptorProtos {
                 }
             }
 
-            @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite
+            @Override
             protected final Object dynamicMethod(GeneratedMessageLite.MethodToInvoke method, Object arg0, Object arg1) {
                 Parser parser;
                 switch (AnonymousClass1.$SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[method.ordinal()]) {
@@ -11532,7 +11097,6 @@ public final class DescriptorProtos {
             }
         }
 
-        /* loaded from: classes2.dex */
         public static final class FeatureSupport extends GeneratedMessageLite<FeatureSupport, Builder> implements FeatureSupportOrBuilder {
             private static final FeatureSupport DEFAULT_INSTANCE;
             public static final int DEPRECATION_WARNING_FIELD_NUMBER = 3;
@@ -11549,104 +11113,95 @@ public final class DescriptorProtos {
             private FeatureSupport() {
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptions.FeatureSupportOrBuilder
+            @Override
             public boolean hasEditionIntroduced() {
                 return (this.bitField0_ & 1) != 0;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptions.FeatureSupportOrBuilder
+            @Override
             public Edition getEditionIntroduced() {
                 Edition forNumber = Edition.forNumber(this.editionIntroduced_);
                 return forNumber == null ? Edition.EDITION_UNKNOWN : forNumber;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void setEditionIntroduced(Edition value) {
                 this.editionIntroduced_ = value.getNumber();
                 this.bitField0_ |= 1;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void clearEditionIntroduced() {
                 this.bitField0_ &= -2;
                 this.editionIntroduced_ = 0;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptions.FeatureSupportOrBuilder
+            @Override
             public boolean hasEditionDeprecated() {
                 return (this.bitField0_ & 2) != 0;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptions.FeatureSupportOrBuilder
+            @Override
             public Edition getEditionDeprecated() {
                 Edition forNumber = Edition.forNumber(this.editionDeprecated_);
                 return forNumber == null ? Edition.EDITION_UNKNOWN : forNumber;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void setEditionDeprecated(Edition value) {
                 this.editionDeprecated_ = value.getNumber();
                 this.bitField0_ |= 2;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void clearEditionDeprecated() {
                 this.bitField0_ &= -3;
                 this.editionDeprecated_ = 0;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptions.FeatureSupportOrBuilder
+            @Override
             public boolean hasDeprecationWarning() {
                 return (this.bitField0_ & 4) != 0;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptions.FeatureSupportOrBuilder
+            @Override
             public String getDeprecationWarning() {
                 return this.deprecationWarning_;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptions.FeatureSupportOrBuilder
+            @Override
             public ByteString getDeprecationWarningBytes() {
                 return ByteString.copyFromUtf8(this.deprecationWarning_);
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void setDeprecationWarning(String value) {
                 value.getClass();
                 this.bitField0_ |= 4;
                 this.deprecationWarning_ = value;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void clearDeprecationWarning() {
                 this.bitField0_ &= -5;
                 this.deprecationWarning_ = getDefaultInstance().getDeprecationWarning();
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void setDeprecationWarningBytes(ByteString value) {
                 this.deprecationWarning_ = value.toStringUtf8();
                 this.bitField0_ |= 4;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptions.FeatureSupportOrBuilder
+            @Override
             public boolean hasEditionRemoved() {
                 return (this.bitField0_ & 8) != 0;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptions.FeatureSupportOrBuilder
+            @Override
             public Edition getEditionRemoved() {
                 Edition forNumber = Edition.forNumber(this.editionRemoved_);
                 return forNumber == null ? Edition.EDITION_UNKNOWN : forNumber;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void setEditionRemoved(Edition value) {
                 this.editionRemoved_ = value.getNumber();
                 this.bitField0_ |= 8;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void clearEditionRemoved() {
                 this.bitField0_ &= -9;
                 this.editionRemoved_ = 0;
@@ -11708,9 +11263,8 @@ public final class DescriptorProtos {
                 return DEFAULT_INSTANCE.createBuilder(prototype);
             }
 
-            /* loaded from: classes2.dex */
             public static final class Builder extends GeneratedMessageLite.Builder<FeatureSupport, Builder> implements FeatureSupportOrBuilder {
-                /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
+                Builder(AnonymousClass1 anonymousClass1) {
                     this();
                 }
 
@@ -11718,12 +11272,12 @@ public final class DescriptorProtos {
                     super(FeatureSupport.DEFAULT_INSTANCE);
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptions.FeatureSupportOrBuilder
+                @Override
                 public boolean hasEditionIntroduced() {
                     return ((FeatureSupport) this.instance).hasEditionIntroduced();
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptions.FeatureSupportOrBuilder
+                @Override
                 public Edition getEditionIntroduced() {
                     return ((FeatureSupport) this.instance).getEditionIntroduced();
                 }
@@ -11740,12 +11294,12 @@ public final class DescriptorProtos {
                     return this;
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptions.FeatureSupportOrBuilder
+                @Override
                 public boolean hasEditionDeprecated() {
                     return ((FeatureSupport) this.instance).hasEditionDeprecated();
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptions.FeatureSupportOrBuilder
+                @Override
                 public Edition getEditionDeprecated() {
                     return ((FeatureSupport) this.instance).getEditionDeprecated();
                 }
@@ -11762,17 +11316,17 @@ public final class DescriptorProtos {
                     return this;
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptions.FeatureSupportOrBuilder
+                @Override
                 public boolean hasDeprecationWarning() {
                     return ((FeatureSupport) this.instance).hasDeprecationWarning();
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptions.FeatureSupportOrBuilder
+                @Override
                 public String getDeprecationWarning() {
                     return ((FeatureSupport) this.instance).getDeprecationWarning();
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptions.FeatureSupportOrBuilder
+                @Override
                 public ByteString getDeprecationWarningBytes() {
                     return ((FeatureSupport) this.instance).getDeprecationWarningBytes();
                 }
@@ -11795,12 +11349,12 @@ public final class DescriptorProtos {
                     return this;
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptions.FeatureSupportOrBuilder
+                @Override
                 public boolean hasEditionRemoved() {
                     return ((FeatureSupport) this.instance).hasEditionRemoved();
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptions.FeatureSupportOrBuilder
+                @Override
                 public Edition getEditionRemoved() {
                     return ((FeatureSupport) this.instance).getEditionRemoved();
                 }
@@ -11818,7 +11372,7 @@ public final class DescriptorProtos {
                 }
             }
 
-            @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite
+            @Override
             protected final Object dynamicMethod(GeneratedMessageLite.MethodToInvoke method, Object arg0, Object arg1) {
                 Parser parser;
                 switch (AnonymousClass1.$SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[method.ordinal()]) {
@@ -11867,202 +11421,184 @@ public final class DescriptorProtos {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptionsOrBuilder
+        @Override
         public boolean hasCtype() {
             return (this.bitField0_ & 1) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptionsOrBuilder
+        @Override
         public CType getCtype() {
             CType forNumber = CType.forNumber(this.ctype_);
             return forNumber == null ? CType.STRING : forNumber;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setCtype(CType value) {
             this.ctype_ = value.getNumber();
             this.bitField0_ |= 1;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearCtype() {
             this.bitField0_ &= -2;
             this.ctype_ = 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptionsOrBuilder
+        @Override
         public boolean hasPacked() {
             return (this.bitField0_ & 2) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptionsOrBuilder
+        @Override
         public boolean getPacked() {
             return this.packed_;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setPacked(boolean value) {
             this.bitField0_ |= 2;
             this.packed_ = value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearPacked() {
             this.bitField0_ &= -3;
             this.packed_ = false;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptionsOrBuilder
+        @Override
         public boolean hasJstype() {
             return (this.bitField0_ & 4) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptionsOrBuilder
+        @Override
         public JSType getJstype() {
             JSType forNumber = JSType.forNumber(this.jstype_);
             return forNumber == null ? JSType.JS_NORMAL : forNumber;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setJstype(JSType value) {
             this.jstype_ = value.getNumber();
             this.bitField0_ |= 4;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearJstype() {
             this.bitField0_ &= -5;
             this.jstype_ = 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptionsOrBuilder
+        @Override
         public boolean hasLazy() {
             return (this.bitField0_ & 8) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptionsOrBuilder
+        @Override
         public boolean getLazy() {
             return this.lazy_;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setLazy(boolean value) {
             this.bitField0_ |= 8;
             this.lazy_ = value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearLazy() {
             this.bitField0_ &= -9;
             this.lazy_ = false;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptionsOrBuilder
+        @Override
         public boolean hasUnverifiedLazy() {
             return (this.bitField0_ & 16) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptionsOrBuilder
+        @Override
         public boolean getUnverifiedLazy() {
             return this.unverifiedLazy_;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setUnverifiedLazy(boolean value) {
             this.bitField0_ |= 16;
             this.unverifiedLazy_ = value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearUnverifiedLazy() {
             this.bitField0_ &= -17;
             this.unverifiedLazy_ = false;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptionsOrBuilder
+        @Override
         public boolean hasDeprecated() {
             return (this.bitField0_ & 32) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptionsOrBuilder
+        @Override
         public boolean getDeprecated() {
             return this.deprecated_;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setDeprecated(boolean value) {
             this.bitField0_ |= 32;
             this.deprecated_ = value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearDeprecated() {
             this.bitField0_ &= -33;
             this.deprecated_ = false;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptionsOrBuilder
+        @Override
         public boolean hasWeak() {
             return (this.bitField0_ & 64) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptionsOrBuilder
+        @Override
         public boolean getWeak() {
             return this.weak_;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setWeak(boolean value) {
             this.bitField0_ |= 64;
             this.weak_ = value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearWeak() {
             this.bitField0_ &= -65;
             this.weak_ = false;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptionsOrBuilder
+        @Override
         public boolean hasDebugRedact() {
             return (this.bitField0_ & 128) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptionsOrBuilder
+        @Override
         public boolean getDebugRedact() {
             return this.debugRedact_;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setDebugRedact(boolean value) {
             this.bitField0_ |= 128;
             this.debugRedact_ = value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearDebugRedact() {
             this.bitField0_ &= -129;
             this.debugRedact_ = false;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptionsOrBuilder
+        @Override
         public boolean hasRetention() {
             return (this.bitField0_ & 256) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptionsOrBuilder
+        @Override
         public OptionRetention getRetention() {
             OptionRetention forNumber = OptionRetention.forNumber(this.retention_);
             return forNumber == null ? OptionRetention.RETENTION_UNKNOWN : forNumber;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setRetention(OptionRetention value) {
             this.retention_ = value.getNumber();
             this.bitField0_ |= 256;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearRetention() {
             this.bitField0_ &= -257;
             this.retention_ = 0;
@@ -12074,17 +11610,17 @@ public final class DescriptorProtos {
             GeneratedMessageLite.registerDefaultInstance(FieldOptions.class, fieldOptions);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptionsOrBuilder
+        @Override
         public List<OptionTargetType> getTargetsList() {
             return new Internal.IntListAdapter(this.targets_, targets_converter_);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptionsOrBuilder
+        @Override
         public int getTargetsCount() {
             return this.targets_.size();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptionsOrBuilder
+        @Override
         public OptionTargetType getTargets(int index) {
             OptionTargetType forNumber = OptionTargetType.forNumber(this.targets_.getInt(index));
             return forNumber == null ? OptionTargetType.TARGET_TYPE_UNKNOWN : forNumber;
@@ -12098,21 +11634,18 @@ public final class DescriptorProtos {
             this.targets_ = GeneratedMessageLite.mutableCopy(intList);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setTargets(int index, OptionTargetType value) {
             value.getClass();
             ensureTargetsIsMutable();
             this.targets_.setInt(index, value.getNumber());
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addTargets(OptionTargetType value) {
             value.getClass();
             ensureTargetsIsMutable();
             this.targets_.addInt(value.getNumber());
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addAllTargets(Iterable<? extends OptionTargetType> values) {
             ensureTargetsIsMutable();
             for (OptionTargetType optionTargetType : values) {
@@ -12120,12 +11653,11 @@ public final class DescriptorProtos {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearTargets() {
             this.targets_ = emptyIntList();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptionsOrBuilder
+        @Override
         public List<EditionDefault> getEditionDefaultsList() {
             return this.editionDefaults_;
         }
@@ -12134,12 +11666,12 @@ public final class DescriptorProtos {
             return this.editionDefaults_;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptionsOrBuilder
+        @Override
         public int getEditionDefaultsCount() {
             return this.editionDefaults_.size();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptionsOrBuilder
+        @Override
         public EditionDefault getEditionDefaults(int index) {
             return this.editionDefaults_.get(index);
         }
@@ -12156,63 +11688,55 @@ public final class DescriptorProtos {
             this.editionDefaults_ = GeneratedMessageLite.mutableCopy(protobufList);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setEditionDefaults(int index, EditionDefault value) {
             value.getClass();
             ensureEditionDefaultsIsMutable();
             this.editionDefaults_.set(index, value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addEditionDefaults(EditionDefault value) {
             value.getClass();
             ensureEditionDefaultsIsMutable();
             this.editionDefaults_.add(value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addEditionDefaults(int index, EditionDefault value) {
             value.getClass();
             ensureEditionDefaultsIsMutable();
             this.editionDefaults_.add(index, value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addAllEditionDefaults(Iterable<? extends EditionDefault> values) {
             ensureEditionDefaultsIsMutable();
             AbstractMessageLite.addAll(values, this.editionDefaults_);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearEditionDefaults() {
             this.editionDefaults_ = emptyProtobufList();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void removeEditionDefaults(int index) {
             ensureEditionDefaultsIsMutable();
             this.editionDefaults_.remove(index);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptionsOrBuilder
+        @Override
         public boolean hasFeatures() {
             return (this.bitField0_ & 512) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptionsOrBuilder
+        @Override
         public FeatureSet getFeatures() {
             FeatureSet featureSet = this.features_;
             return featureSet == null ? FeatureSet.getDefaultInstance() : featureSet;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setFeatures(FeatureSet value) {
             value.getClass();
             this.features_ = value;
             this.bitField0_ |= 512;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void mergeFeatures(FeatureSet value) {
             value.getClass();
             FeatureSet featureSet = this.features_;
@@ -12224,31 +11748,28 @@ public final class DescriptorProtos {
             this.bitField0_ |= 512;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearFeatures() {
             this.features_ = null;
             this.bitField0_ &= -513;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptionsOrBuilder
+        @Override
         public boolean hasFeatureSupport() {
             return (this.bitField0_ & 1024) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptionsOrBuilder
+        @Override
         public FeatureSupport getFeatureSupport() {
             FeatureSupport featureSupport = this.featureSupport_;
             return featureSupport == null ? FeatureSupport.getDefaultInstance() : featureSupport;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setFeatureSupport(FeatureSupport value) {
             value.getClass();
             this.featureSupport_ = value;
             this.bitField0_ |= 1024;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void mergeFeatureSupport(FeatureSupport value) {
             value.getClass();
             FeatureSupport featureSupport = this.featureSupport_;
@@ -12260,13 +11781,12 @@ public final class DescriptorProtos {
             this.bitField0_ |= 1024;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearFeatureSupport() {
             this.featureSupport_ = null;
             this.bitField0_ &= -1025;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptionsOrBuilder
+        @Override
         public List<UninterpretedOption> getUninterpretedOptionList() {
             return this.uninterpretedOption_;
         }
@@ -12275,12 +11795,12 @@ public final class DescriptorProtos {
             return this.uninterpretedOption_;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptionsOrBuilder
+        @Override
         public int getUninterpretedOptionCount() {
             return this.uninterpretedOption_.size();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptionsOrBuilder
+        @Override
         public UninterpretedOption getUninterpretedOption(int index) {
             return this.uninterpretedOption_.get(index);
         }
@@ -12297,39 +11817,33 @@ public final class DescriptorProtos {
             this.uninterpretedOption_ = GeneratedMessageLite.mutableCopy(protobufList);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setUninterpretedOption(int index, UninterpretedOption value) {
             value.getClass();
             ensureUninterpretedOptionIsMutable();
             this.uninterpretedOption_.set(index, value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addUninterpretedOption(UninterpretedOption value) {
             value.getClass();
             ensureUninterpretedOptionIsMutable();
             this.uninterpretedOption_.add(value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addUninterpretedOption(int index, UninterpretedOption value) {
             value.getClass();
             ensureUninterpretedOptionIsMutable();
             this.uninterpretedOption_.add(index, value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addAllUninterpretedOption(Iterable<? extends UninterpretedOption> values) {
             ensureUninterpretedOptionIsMutable();
             AbstractMessageLite.addAll(values, this.uninterpretedOption_);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearUninterpretedOption() {
             this.uninterpretedOption_ = emptyProtobufList();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void removeUninterpretedOption(int index) {
             ensureUninterpretedOptionIsMutable();
             this.uninterpretedOption_.remove(index);
@@ -12391,9 +11905,8 @@ public final class DescriptorProtos {
             return (Builder) DEFAULT_INSTANCE.createBuilder(prototype);
         }
 
-        /* loaded from: classes2.dex */
         public static final class Builder extends GeneratedMessageLite.ExtendableBuilder<FieldOptions, Builder> implements FieldOptionsOrBuilder {
-            /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
+            Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
 
@@ -12401,12 +11914,12 @@ public final class DescriptorProtos {
                 super(FieldOptions.DEFAULT_INSTANCE);
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptionsOrBuilder
+            @Override
             public boolean hasCtype() {
                 return ((FieldOptions) this.instance).hasCtype();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptionsOrBuilder
+            @Override
             public CType getCtype() {
                 return ((FieldOptions) this.instance).getCtype();
             }
@@ -12423,12 +11936,12 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptionsOrBuilder
+            @Override
             public boolean hasPacked() {
                 return ((FieldOptions) this.instance).hasPacked();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptionsOrBuilder
+            @Override
             public boolean getPacked() {
                 return ((FieldOptions) this.instance).getPacked();
             }
@@ -12445,12 +11958,12 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptionsOrBuilder
+            @Override
             public boolean hasJstype() {
                 return ((FieldOptions) this.instance).hasJstype();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptionsOrBuilder
+            @Override
             public JSType getJstype() {
                 return ((FieldOptions) this.instance).getJstype();
             }
@@ -12467,12 +11980,12 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptionsOrBuilder
+            @Override
             public boolean hasLazy() {
                 return ((FieldOptions) this.instance).hasLazy();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptionsOrBuilder
+            @Override
             public boolean getLazy() {
                 return ((FieldOptions) this.instance).getLazy();
             }
@@ -12489,12 +12002,12 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptionsOrBuilder
+            @Override
             public boolean hasUnverifiedLazy() {
                 return ((FieldOptions) this.instance).hasUnverifiedLazy();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptionsOrBuilder
+            @Override
             public boolean getUnverifiedLazy() {
                 return ((FieldOptions) this.instance).getUnverifiedLazy();
             }
@@ -12511,12 +12024,12 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptionsOrBuilder
+            @Override
             public boolean hasDeprecated() {
                 return ((FieldOptions) this.instance).hasDeprecated();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptionsOrBuilder
+            @Override
             public boolean getDeprecated() {
                 return ((FieldOptions) this.instance).getDeprecated();
             }
@@ -12533,12 +12046,12 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptionsOrBuilder
+            @Override
             public boolean hasWeak() {
                 return ((FieldOptions) this.instance).hasWeak();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptionsOrBuilder
+            @Override
             public boolean getWeak() {
                 return ((FieldOptions) this.instance).getWeak();
             }
@@ -12555,12 +12068,12 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptionsOrBuilder
+            @Override
             public boolean hasDebugRedact() {
                 return ((FieldOptions) this.instance).hasDebugRedact();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptionsOrBuilder
+            @Override
             public boolean getDebugRedact() {
                 return ((FieldOptions) this.instance).getDebugRedact();
             }
@@ -12577,12 +12090,12 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptionsOrBuilder
+            @Override
             public boolean hasRetention() {
                 return ((FieldOptions) this.instance).hasRetention();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptionsOrBuilder
+            @Override
             public OptionRetention getRetention() {
                 return ((FieldOptions) this.instance).getRetention();
             }
@@ -12599,17 +12112,17 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptionsOrBuilder
+            @Override
             public List<OptionTargetType> getTargetsList() {
                 return ((FieldOptions) this.instance).getTargetsList();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptionsOrBuilder
+            @Override
             public int getTargetsCount() {
                 return ((FieldOptions) this.instance).getTargetsCount();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptionsOrBuilder
+            @Override
             public OptionTargetType getTargets(int index) {
                 return ((FieldOptions) this.instance).getTargets(index);
             }
@@ -12638,17 +12151,17 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptionsOrBuilder
+            @Override
             public List<EditionDefault> getEditionDefaultsList() {
                 return Collections.unmodifiableList(((FieldOptions) this.instance).getEditionDefaultsList());
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptionsOrBuilder
+            @Override
             public int getEditionDefaultsCount() {
                 return ((FieldOptions) this.instance).getEditionDefaultsCount();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptionsOrBuilder
+            @Override
             public EditionDefault getEditionDefaults(int index) {
                 return ((FieldOptions) this.instance).getEditionDefaults(index);
             }
@@ -12707,12 +12220,12 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptionsOrBuilder
+            @Override
             public boolean hasFeatures() {
                 return ((FieldOptions) this.instance).hasFeatures();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptionsOrBuilder
+            @Override
             public FeatureSet getFeatures() {
                 return ((FieldOptions) this.instance).getFeatures();
             }
@@ -12741,12 +12254,12 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptionsOrBuilder
+            @Override
             public boolean hasFeatureSupport() {
                 return ((FieldOptions) this.instance).hasFeatureSupport();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptionsOrBuilder
+            @Override
             public FeatureSupport getFeatureSupport() {
                 return ((FieldOptions) this.instance).getFeatureSupport();
             }
@@ -12775,17 +12288,17 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptionsOrBuilder
+            @Override
             public List<UninterpretedOption> getUninterpretedOptionList() {
                 return Collections.unmodifiableList(((FieldOptions) this.instance).getUninterpretedOptionList());
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptionsOrBuilder
+            @Override
             public int getUninterpretedOptionCount() {
                 return ((FieldOptions) this.instance).getUninterpretedOptionCount();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FieldOptionsOrBuilder
+            @Override
             public UninterpretedOption getUninterpretedOption(int index) {
                 return ((FieldOptions) this.instance).getUninterpretedOption(index);
             }
@@ -12845,7 +12358,7 @@ public final class DescriptorProtos {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite
+        @Override
         protected final Object dynamicMethod(GeneratedMessageLite.MethodToInvoke method, Object arg0, Object arg1) {
             Parser parser;
             switch (AnonymousClass1.$SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[method.ordinal()]) {
@@ -12889,7 +12402,6 @@ public final class DescriptorProtos {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static final class OneofOptions extends GeneratedMessageLite.ExtendableMessage<OneofOptions, Builder> implements OneofOptionsOrBuilder {
         private static final OneofOptions DEFAULT_INSTANCE;
         public static final int FEATURES_FIELD_NUMBER = 1;
@@ -12903,25 +12415,23 @@ public final class DescriptorProtos {
         private OneofOptions() {
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.OneofOptionsOrBuilder
+        @Override
         public boolean hasFeatures() {
             return (this.bitField0_ & 1) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.OneofOptionsOrBuilder
+        @Override
         public FeatureSet getFeatures() {
             FeatureSet featureSet = this.features_;
             return featureSet == null ? FeatureSet.getDefaultInstance() : featureSet;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setFeatures(FeatureSet value) {
             value.getClass();
             this.features_ = value;
             this.bitField0_ |= 1;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void mergeFeatures(FeatureSet value) {
             value.getClass();
             FeatureSet featureSet = this.features_;
@@ -12933,13 +12443,12 @@ public final class DescriptorProtos {
             this.bitField0_ |= 1;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearFeatures() {
             this.features_ = null;
             this.bitField0_ &= -2;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.OneofOptionsOrBuilder
+        @Override
         public List<UninterpretedOption> getUninterpretedOptionList() {
             return this.uninterpretedOption_;
         }
@@ -12948,12 +12457,12 @@ public final class DescriptorProtos {
             return this.uninterpretedOption_;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.OneofOptionsOrBuilder
+        @Override
         public int getUninterpretedOptionCount() {
             return this.uninterpretedOption_.size();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.OneofOptionsOrBuilder
+        @Override
         public UninterpretedOption getUninterpretedOption(int index) {
             return this.uninterpretedOption_.get(index);
         }
@@ -12970,39 +12479,33 @@ public final class DescriptorProtos {
             this.uninterpretedOption_ = GeneratedMessageLite.mutableCopy(protobufList);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setUninterpretedOption(int index, UninterpretedOption value) {
             value.getClass();
             ensureUninterpretedOptionIsMutable();
             this.uninterpretedOption_.set(index, value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addUninterpretedOption(UninterpretedOption value) {
             value.getClass();
             ensureUninterpretedOptionIsMutable();
             this.uninterpretedOption_.add(value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addUninterpretedOption(int index, UninterpretedOption value) {
             value.getClass();
             ensureUninterpretedOptionIsMutable();
             this.uninterpretedOption_.add(index, value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addAllUninterpretedOption(Iterable<? extends UninterpretedOption> values) {
             ensureUninterpretedOptionIsMutable();
             AbstractMessageLite.addAll(values, this.uninterpretedOption_);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearUninterpretedOption() {
             this.uninterpretedOption_ = emptyProtobufList();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void removeUninterpretedOption(int index) {
             ensureUninterpretedOptionIsMutable();
             this.uninterpretedOption_.remove(index);
@@ -13064,9 +12567,8 @@ public final class DescriptorProtos {
             return (Builder) DEFAULT_INSTANCE.createBuilder(prototype);
         }
 
-        /* loaded from: classes2.dex */
         public static final class Builder extends GeneratedMessageLite.ExtendableBuilder<OneofOptions, Builder> implements OneofOptionsOrBuilder {
-            /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
+            Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
 
@@ -13074,12 +12576,12 @@ public final class DescriptorProtos {
                 super(OneofOptions.DEFAULT_INSTANCE);
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.OneofOptionsOrBuilder
+            @Override
             public boolean hasFeatures() {
                 return ((OneofOptions) this.instance).hasFeatures();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.OneofOptionsOrBuilder
+            @Override
             public FeatureSet getFeatures() {
                 return ((OneofOptions) this.instance).getFeatures();
             }
@@ -13108,17 +12610,17 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.OneofOptionsOrBuilder
+            @Override
             public List<UninterpretedOption> getUninterpretedOptionList() {
                 return Collections.unmodifiableList(((OneofOptions) this.instance).getUninterpretedOptionList());
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.OneofOptionsOrBuilder
+            @Override
             public int getUninterpretedOptionCount() {
                 return ((OneofOptions) this.instance).getUninterpretedOptionCount();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.OneofOptionsOrBuilder
+            @Override
             public UninterpretedOption getUninterpretedOption(int index) {
                 return ((OneofOptions) this.instance).getUninterpretedOption(index);
             }
@@ -13178,7 +12680,7 @@ public final class DescriptorProtos {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite
+        @Override
         protected final Object dynamicMethod(GeneratedMessageLite.MethodToInvoke method, Object arg0, Object arg1) {
             Parser parser;
             switch (AnonymousClass1.$SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[method.ordinal()]) {
@@ -13228,7 +12730,6 @@ public final class DescriptorProtos {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static final class EnumOptions extends GeneratedMessageLite.ExtendableMessage<EnumOptions, Builder> implements EnumOptionsOrBuilder {
         public static final int ALLOW_ALIAS_FIELD_NUMBER = 2;
         private static final EnumOptions DEFAULT_INSTANCE;
@@ -13248,93 +12749,85 @@ public final class DescriptorProtos {
         private EnumOptions() {
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumOptionsOrBuilder
+        @Override
         public boolean hasAllowAlias() {
             return (this.bitField0_ & 1) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumOptionsOrBuilder
+        @Override
         public boolean getAllowAlias() {
             return this.allowAlias_;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setAllowAlias(boolean value) {
             this.bitField0_ |= 1;
             this.allowAlias_ = value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearAllowAlias() {
             this.bitField0_ &= -2;
             this.allowAlias_ = false;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumOptionsOrBuilder
+        @Override
         public boolean hasDeprecated() {
             return (this.bitField0_ & 2) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumOptionsOrBuilder
+        @Override
         public boolean getDeprecated() {
             return this.deprecated_;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setDeprecated(boolean value) {
             this.bitField0_ |= 2;
             this.deprecated_ = value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearDeprecated() {
             this.bitField0_ &= -3;
             this.deprecated_ = false;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumOptionsOrBuilder
+        @Override
         @Deprecated
         public boolean hasDeprecatedLegacyJsonFieldConflicts() {
             return (this.bitField0_ & 4) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumOptionsOrBuilder
+        @Override
         @Deprecated
         public boolean getDeprecatedLegacyJsonFieldConflicts() {
             return this.deprecatedLegacyJsonFieldConflicts_;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setDeprecatedLegacyJsonFieldConflicts(boolean value) {
             this.bitField0_ |= 4;
             this.deprecatedLegacyJsonFieldConflicts_ = value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearDeprecatedLegacyJsonFieldConflicts() {
             this.bitField0_ &= -5;
             this.deprecatedLegacyJsonFieldConflicts_ = false;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumOptionsOrBuilder
+        @Override
         public boolean hasFeatures() {
             return (this.bitField0_ & 8) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumOptionsOrBuilder
+        @Override
         public FeatureSet getFeatures() {
             FeatureSet featureSet = this.features_;
             return featureSet == null ? FeatureSet.getDefaultInstance() : featureSet;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setFeatures(FeatureSet value) {
             value.getClass();
             this.features_ = value;
             this.bitField0_ |= 8;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void mergeFeatures(FeatureSet value) {
             value.getClass();
             FeatureSet featureSet = this.features_;
@@ -13346,13 +12839,12 @@ public final class DescriptorProtos {
             this.bitField0_ |= 8;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearFeatures() {
             this.features_ = null;
             this.bitField0_ &= -9;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumOptionsOrBuilder
+        @Override
         public List<UninterpretedOption> getUninterpretedOptionList() {
             return this.uninterpretedOption_;
         }
@@ -13361,12 +12853,12 @@ public final class DescriptorProtos {
             return this.uninterpretedOption_;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumOptionsOrBuilder
+        @Override
         public int getUninterpretedOptionCount() {
             return this.uninterpretedOption_.size();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumOptionsOrBuilder
+        @Override
         public UninterpretedOption getUninterpretedOption(int index) {
             return this.uninterpretedOption_.get(index);
         }
@@ -13383,39 +12875,33 @@ public final class DescriptorProtos {
             this.uninterpretedOption_ = GeneratedMessageLite.mutableCopy(protobufList);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setUninterpretedOption(int index, UninterpretedOption value) {
             value.getClass();
             ensureUninterpretedOptionIsMutable();
             this.uninterpretedOption_.set(index, value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addUninterpretedOption(UninterpretedOption value) {
             value.getClass();
             ensureUninterpretedOptionIsMutable();
             this.uninterpretedOption_.add(value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addUninterpretedOption(int index, UninterpretedOption value) {
             value.getClass();
             ensureUninterpretedOptionIsMutable();
             this.uninterpretedOption_.add(index, value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addAllUninterpretedOption(Iterable<? extends UninterpretedOption> values) {
             ensureUninterpretedOptionIsMutable();
             AbstractMessageLite.addAll(values, this.uninterpretedOption_);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearUninterpretedOption() {
             this.uninterpretedOption_ = emptyProtobufList();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void removeUninterpretedOption(int index) {
             ensureUninterpretedOptionIsMutable();
             this.uninterpretedOption_.remove(index);
@@ -13477,9 +12963,8 @@ public final class DescriptorProtos {
             return (Builder) DEFAULT_INSTANCE.createBuilder(prototype);
         }
 
-        /* loaded from: classes2.dex */
         public static final class Builder extends GeneratedMessageLite.ExtendableBuilder<EnumOptions, Builder> implements EnumOptionsOrBuilder {
-            /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
+            Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
 
@@ -13487,12 +12972,12 @@ public final class DescriptorProtos {
                 super(EnumOptions.DEFAULT_INSTANCE);
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumOptionsOrBuilder
+            @Override
             public boolean hasAllowAlias() {
                 return ((EnumOptions) this.instance).hasAllowAlias();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumOptionsOrBuilder
+            @Override
             public boolean getAllowAlias() {
                 return ((EnumOptions) this.instance).getAllowAlias();
             }
@@ -13509,12 +12994,12 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumOptionsOrBuilder
+            @Override
             public boolean hasDeprecated() {
                 return ((EnumOptions) this.instance).hasDeprecated();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumOptionsOrBuilder
+            @Override
             public boolean getDeprecated() {
                 return ((EnumOptions) this.instance).getDeprecated();
             }
@@ -13531,13 +13016,13 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumOptionsOrBuilder
+            @Override
             @Deprecated
             public boolean hasDeprecatedLegacyJsonFieldConflicts() {
                 return ((EnumOptions) this.instance).hasDeprecatedLegacyJsonFieldConflicts();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumOptionsOrBuilder
+            @Override
             @Deprecated
             public boolean getDeprecatedLegacyJsonFieldConflicts() {
                 return ((EnumOptions) this.instance).getDeprecatedLegacyJsonFieldConflicts();
@@ -13557,12 +13042,12 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumOptionsOrBuilder
+            @Override
             public boolean hasFeatures() {
                 return ((EnumOptions) this.instance).hasFeatures();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumOptionsOrBuilder
+            @Override
             public FeatureSet getFeatures() {
                 return ((EnumOptions) this.instance).getFeatures();
             }
@@ -13591,17 +13076,17 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumOptionsOrBuilder
+            @Override
             public List<UninterpretedOption> getUninterpretedOptionList() {
                 return Collections.unmodifiableList(((EnumOptions) this.instance).getUninterpretedOptionList());
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumOptionsOrBuilder
+            @Override
             public int getUninterpretedOptionCount() {
                 return ((EnumOptions) this.instance).getUninterpretedOptionCount();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumOptionsOrBuilder
+            @Override
             public UninterpretedOption getUninterpretedOption(int index) {
                 return ((EnumOptions) this.instance).getUninterpretedOption(index);
             }
@@ -13661,7 +13146,7 @@ public final class DescriptorProtos {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite
+        @Override
         protected final Object dynamicMethod(GeneratedMessageLite.MethodToInvoke method, Object arg0, Object arg1) {
             Parser parser;
             switch (AnonymousClass1.$SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[method.ordinal()]) {
@@ -13711,7 +13196,6 @@ public final class DescriptorProtos {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static final class EnumValueOptions extends GeneratedMessageLite.ExtendableMessage<EnumValueOptions, Builder> implements EnumValueOptionsOrBuilder {
         public static final int DEBUG_REDACT_FIELD_NUMBER = 3;
         private static final EnumValueOptions DEFAULT_INSTANCE;
@@ -13731,47 +13215,43 @@ public final class DescriptorProtos {
         private EnumValueOptions() {
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumValueOptionsOrBuilder
+        @Override
         public boolean hasDeprecated() {
             return (this.bitField0_ & 1) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumValueOptionsOrBuilder
+        @Override
         public boolean getDeprecated() {
             return this.deprecated_;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setDeprecated(boolean value) {
             this.bitField0_ |= 1;
             this.deprecated_ = value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearDeprecated() {
             this.bitField0_ &= -2;
             this.deprecated_ = false;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumValueOptionsOrBuilder
+        @Override
         public boolean hasFeatures() {
             return (this.bitField0_ & 2) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumValueOptionsOrBuilder
+        @Override
         public FeatureSet getFeatures() {
             FeatureSet featureSet = this.features_;
             return featureSet == null ? FeatureSet.getDefaultInstance() : featureSet;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setFeatures(FeatureSet value) {
             value.getClass();
             this.features_ = value;
             this.bitField0_ |= 2;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void mergeFeatures(FeatureSet value) {
             value.getClass();
             FeatureSet featureSet = this.features_;
@@ -13783,53 +13263,48 @@ public final class DescriptorProtos {
             this.bitField0_ |= 2;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearFeatures() {
             this.features_ = null;
             this.bitField0_ &= -3;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumValueOptionsOrBuilder
+        @Override
         public boolean hasDebugRedact() {
             return (this.bitField0_ & 4) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumValueOptionsOrBuilder
+        @Override
         public boolean getDebugRedact() {
             return this.debugRedact_;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setDebugRedact(boolean value) {
             this.bitField0_ |= 4;
             this.debugRedact_ = value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearDebugRedact() {
             this.bitField0_ &= -5;
             this.debugRedact_ = false;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumValueOptionsOrBuilder
+        @Override
         public boolean hasFeatureSupport() {
             return (this.bitField0_ & 8) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumValueOptionsOrBuilder
+        @Override
         public FieldOptions.FeatureSupport getFeatureSupport() {
             FieldOptions.FeatureSupport featureSupport = this.featureSupport_;
             return featureSupport == null ? FieldOptions.FeatureSupport.getDefaultInstance() : featureSupport;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setFeatureSupport(FieldOptions.FeatureSupport value) {
             value.getClass();
             this.featureSupport_ = value;
             this.bitField0_ |= 8;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void mergeFeatureSupport(FieldOptions.FeatureSupport value) {
             value.getClass();
             FieldOptions.FeatureSupport featureSupport = this.featureSupport_;
@@ -13841,13 +13316,12 @@ public final class DescriptorProtos {
             this.bitField0_ |= 8;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearFeatureSupport() {
             this.featureSupport_ = null;
             this.bitField0_ &= -9;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumValueOptionsOrBuilder
+        @Override
         public List<UninterpretedOption> getUninterpretedOptionList() {
             return this.uninterpretedOption_;
         }
@@ -13856,12 +13330,12 @@ public final class DescriptorProtos {
             return this.uninterpretedOption_;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumValueOptionsOrBuilder
+        @Override
         public int getUninterpretedOptionCount() {
             return this.uninterpretedOption_.size();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumValueOptionsOrBuilder
+        @Override
         public UninterpretedOption getUninterpretedOption(int index) {
             return this.uninterpretedOption_.get(index);
         }
@@ -13878,39 +13352,33 @@ public final class DescriptorProtos {
             this.uninterpretedOption_ = GeneratedMessageLite.mutableCopy(protobufList);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setUninterpretedOption(int index, UninterpretedOption value) {
             value.getClass();
             ensureUninterpretedOptionIsMutable();
             this.uninterpretedOption_.set(index, value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addUninterpretedOption(UninterpretedOption value) {
             value.getClass();
             ensureUninterpretedOptionIsMutable();
             this.uninterpretedOption_.add(value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addUninterpretedOption(int index, UninterpretedOption value) {
             value.getClass();
             ensureUninterpretedOptionIsMutable();
             this.uninterpretedOption_.add(index, value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addAllUninterpretedOption(Iterable<? extends UninterpretedOption> values) {
             ensureUninterpretedOptionIsMutable();
             AbstractMessageLite.addAll(values, this.uninterpretedOption_);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearUninterpretedOption() {
             this.uninterpretedOption_ = emptyProtobufList();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void removeUninterpretedOption(int index) {
             ensureUninterpretedOptionIsMutable();
             this.uninterpretedOption_.remove(index);
@@ -13972,9 +13440,8 @@ public final class DescriptorProtos {
             return (Builder) DEFAULT_INSTANCE.createBuilder(prototype);
         }
 
-        /* loaded from: classes2.dex */
         public static final class Builder extends GeneratedMessageLite.ExtendableBuilder<EnumValueOptions, Builder> implements EnumValueOptionsOrBuilder {
-            /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
+            Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
 
@@ -13982,12 +13449,12 @@ public final class DescriptorProtos {
                 super(EnumValueOptions.DEFAULT_INSTANCE);
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumValueOptionsOrBuilder
+            @Override
             public boolean hasDeprecated() {
                 return ((EnumValueOptions) this.instance).hasDeprecated();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumValueOptionsOrBuilder
+            @Override
             public boolean getDeprecated() {
                 return ((EnumValueOptions) this.instance).getDeprecated();
             }
@@ -14004,12 +13471,12 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumValueOptionsOrBuilder
+            @Override
             public boolean hasFeatures() {
                 return ((EnumValueOptions) this.instance).hasFeatures();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumValueOptionsOrBuilder
+            @Override
             public FeatureSet getFeatures() {
                 return ((EnumValueOptions) this.instance).getFeatures();
             }
@@ -14038,12 +13505,12 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumValueOptionsOrBuilder
+            @Override
             public boolean hasDebugRedact() {
                 return ((EnumValueOptions) this.instance).hasDebugRedact();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumValueOptionsOrBuilder
+            @Override
             public boolean getDebugRedact() {
                 return ((EnumValueOptions) this.instance).getDebugRedact();
             }
@@ -14060,12 +13527,12 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumValueOptionsOrBuilder
+            @Override
             public boolean hasFeatureSupport() {
                 return ((EnumValueOptions) this.instance).hasFeatureSupport();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumValueOptionsOrBuilder
+            @Override
             public FieldOptions.FeatureSupport getFeatureSupport() {
                 return ((EnumValueOptions) this.instance).getFeatureSupport();
             }
@@ -14094,17 +13561,17 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumValueOptionsOrBuilder
+            @Override
             public List<UninterpretedOption> getUninterpretedOptionList() {
                 return Collections.unmodifiableList(((EnumValueOptions) this.instance).getUninterpretedOptionList());
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumValueOptionsOrBuilder
+            @Override
             public int getUninterpretedOptionCount() {
                 return ((EnumValueOptions) this.instance).getUninterpretedOptionCount();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.EnumValueOptionsOrBuilder
+            @Override
             public UninterpretedOption getUninterpretedOption(int index) {
                 return ((EnumValueOptions) this.instance).getUninterpretedOption(index);
             }
@@ -14164,7 +13631,7 @@ public final class DescriptorProtos {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite
+        @Override
         protected final Object dynamicMethod(GeneratedMessageLite.MethodToInvoke method, Object arg0, Object arg1) {
             Parser parser;
             switch (AnonymousClass1.$SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[method.ordinal()]) {
@@ -14214,7 +13681,6 @@ public final class DescriptorProtos {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static final class ServiceOptions extends GeneratedMessageLite.ExtendableMessage<ServiceOptions, Builder> implements ServiceOptionsOrBuilder {
         private static final ServiceOptions DEFAULT_INSTANCE;
         public static final int DEPRECATED_FIELD_NUMBER = 33;
@@ -14230,25 +13696,23 @@ public final class DescriptorProtos {
         private ServiceOptions() {
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ServiceOptionsOrBuilder
+        @Override
         public boolean hasFeatures() {
             return (this.bitField0_ & 1) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ServiceOptionsOrBuilder
+        @Override
         public FeatureSet getFeatures() {
             FeatureSet featureSet = this.features_;
             return featureSet == null ? FeatureSet.getDefaultInstance() : featureSet;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setFeatures(FeatureSet value) {
             value.getClass();
             this.features_ = value;
             this.bitField0_ |= 1;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void mergeFeatures(FeatureSet value) {
             value.getClass();
             FeatureSet featureSet = this.features_;
@@ -14260,35 +13724,32 @@ public final class DescriptorProtos {
             this.bitField0_ |= 1;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearFeatures() {
             this.features_ = null;
             this.bitField0_ &= -2;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ServiceOptionsOrBuilder
+        @Override
         public boolean hasDeprecated() {
             return (this.bitField0_ & 2) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ServiceOptionsOrBuilder
+        @Override
         public boolean getDeprecated() {
             return this.deprecated_;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setDeprecated(boolean value) {
             this.bitField0_ |= 2;
             this.deprecated_ = value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearDeprecated() {
             this.bitField0_ &= -3;
             this.deprecated_ = false;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ServiceOptionsOrBuilder
+        @Override
         public List<UninterpretedOption> getUninterpretedOptionList() {
             return this.uninterpretedOption_;
         }
@@ -14297,12 +13758,12 @@ public final class DescriptorProtos {
             return this.uninterpretedOption_;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ServiceOptionsOrBuilder
+        @Override
         public int getUninterpretedOptionCount() {
             return this.uninterpretedOption_.size();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ServiceOptionsOrBuilder
+        @Override
         public UninterpretedOption getUninterpretedOption(int index) {
             return this.uninterpretedOption_.get(index);
         }
@@ -14319,39 +13780,33 @@ public final class DescriptorProtos {
             this.uninterpretedOption_ = GeneratedMessageLite.mutableCopy(protobufList);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setUninterpretedOption(int index, UninterpretedOption value) {
             value.getClass();
             ensureUninterpretedOptionIsMutable();
             this.uninterpretedOption_.set(index, value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addUninterpretedOption(UninterpretedOption value) {
             value.getClass();
             ensureUninterpretedOptionIsMutable();
             this.uninterpretedOption_.add(value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addUninterpretedOption(int index, UninterpretedOption value) {
             value.getClass();
             ensureUninterpretedOptionIsMutable();
             this.uninterpretedOption_.add(index, value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addAllUninterpretedOption(Iterable<? extends UninterpretedOption> values) {
             ensureUninterpretedOptionIsMutable();
             AbstractMessageLite.addAll(values, this.uninterpretedOption_);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearUninterpretedOption() {
             this.uninterpretedOption_ = emptyProtobufList();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void removeUninterpretedOption(int index) {
             ensureUninterpretedOptionIsMutable();
             this.uninterpretedOption_.remove(index);
@@ -14413,9 +13868,8 @@ public final class DescriptorProtos {
             return (Builder) DEFAULT_INSTANCE.createBuilder(prototype);
         }
 
-        /* loaded from: classes2.dex */
         public static final class Builder extends GeneratedMessageLite.ExtendableBuilder<ServiceOptions, Builder> implements ServiceOptionsOrBuilder {
-            /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
+            Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
 
@@ -14423,12 +13877,12 @@ public final class DescriptorProtos {
                 super(ServiceOptions.DEFAULT_INSTANCE);
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ServiceOptionsOrBuilder
+            @Override
             public boolean hasFeatures() {
                 return ((ServiceOptions) this.instance).hasFeatures();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ServiceOptionsOrBuilder
+            @Override
             public FeatureSet getFeatures() {
                 return ((ServiceOptions) this.instance).getFeatures();
             }
@@ -14457,12 +13911,12 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ServiceOptionsOrBuilder
+            @Override
             public boolean hasDeprecated() {
                 return ((ServiceOptions) this.instance).hasDeprecated();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ServiceOptionsOrBuilder
+            @Override
             public boolean getDeprecated() {
                 return ((ServiceOptions) this.instance).getDeprecated();
             }
@@ -14479,17 +13933,17 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ServiceOptionsOrBuilder
+            @Override
             public List<UninterpretedOption> getUninterpretedOptionList() {
                 return Collections.unmodifiableList(((ServiceOptions) this.instance).getUninterpretedOptionList());
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ServiceOptionsOrBuilder
+            @Override
             public int getUninterpretedOptionCount() {
                 return ((ServiceOptions) this.instance).getUninterpretedOptionCount();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.ServiceOptionsOrBuilder
+            @Override
             public UninterpretedOption getUninterpretedOption(int index) {
                 return ((ServiceOptions) this.instance).getUninterpretedOption(index);
             }
@@ -14549,7 +14003,7 @@ public final class DescriptorProtos {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite
+        @Override
         protected final Object dynamicMethod(GeneratedMessageLite.MethodToInvoke method, Object arg0, Object arg1) {
             Parser parser;
             switch (AnonymousClass1.$SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[method.ordinal()]) {
@@ -14599,7 +14053,6 @@ public final class DescriptorProtos {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static final class MethodOptions extends GeneratedMessageLite.ExtendableMessage<MethodOptions, Builder> implements MethodOptionsOrBuilder {
         private static final MethodOptions DEFAULT_INSTANCE;
         public static final int DEPRECATED_FIELD_NUMBER = 33;
@@ -14617,25 +14070,23 @@ public final class DescriptorProtos {
         private MethodOptions() {
         }
 
-        /* loaded from: classes2.dex */
         public enum IdempotencyLevel implements Internal.EnumLite {
             IDEMPOTENCY_UNKNOWN(0),
             NO_SIDE_EFFECTS(1),
             IDEMPOTENT(2);
-            
+
             public static final int IDEMPOTENCY_UNKNOWN_VALUE = 0;
             public static final int IDEMPOTENT_VALUE = 2;
             public static final int NO_SIDE_EFFECTS_VALUE = 1;
-            private static final Internal.EnumLiteMap<IdempotencyLevel> internalValueMap = new Internal.EnumLiteMap<IdempotencyLevel>() { // from class: androidx.datastore.preferences.protobuf.DescriptorProtos.MethodOptions.IdempotencyLevel.1
-                /* JADX WARN: Can't rename method to resolve collision */
-                @Override // androidx.datastore.preferences.protobuf.Internal.EnumLiteMap
+            private static final Internal.EnumLiteMap<IdempotencyLevel> internalValueMap = new Internal.EnumLiteMap<IdempotencyLevel>() {
+                @Override
                 public IdempotencyLevel findValueByNumber(int number) {
                     return IdempotencyLevel.forNumber(number);
                 }
             };
             private final int value;
 
-            @Override // androidx.datastore.preferences.protobuf.Internal.EnumLite
+            @Override
             public final int getNumber() {
                 return this.value;
             }
@@ -14666,15 +14117,13 @@ public final class DescriptorProtos {
                 return IdempotencyLevelVerifier.INSTANCE;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
-            /* loaded from: classes2.dex */
-            public static final class IdempotencyLevelVerifier implements Internal.EnumVerifier {
+            private static final class IdempotencyLevelVerifier implements Internal.EnumVerifier {
                 static final Internal.EnumVerifier INSTANCE = new IdempotencyLevelVerifier();
 
                 private IdempotencyLevelVerifier() {
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.Internal.EnumVerifier
+                @Override
                 public boolean isInRange(int number) {
                     return IdempotencyLevel.forNumber(number) != null;
                 }
@@ -14685,70 +14134,64 @@ public final class DescriptorProtos {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MethodOptionsOrBuilder
+        @Override
         public boolean hasDeprecated() {
             return (this.bitField0_ & 1) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MethodOptionsOrBuilder
+        @Override
         public boolean getDeprecated() {
             return this.deprecated_;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setDeprecated(boolean value) {
             this.bitField0_ |= 1;
             this.deprecated_ = value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearDeprecated() {
             this.bitField0_ &= -2;
             this.deprecated_ = false;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MethodOptionsOrBuilder
+        @Override
         public boolean hasIdempotencyLevel() {
             return (this.bitField0_ & 2) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MethodOptionsOrBuilder
+        @Override
         public IdempotencyLevel getIdempotencyLevel() {
             IdempotencyLevel forNumber = IdempotencyLevel.forNumber(this.idempotencyLevel_);
             return forNumber == null ? IdempotencyLevel.IDEMPOTENCY_UNKNOWN : forNumber;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setIdempotencyLevel(IdempotencyLevel value) {
             this.idempotencyLevel_ = value.getNumber();
             this.bitField0_ |= 2;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearIdempotencyLevel() {
             this.bitField0_ &= -3;
             this.idempotencyLevel_ = 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MethodOptionsOrBuilder
+        @Override
         public boolean hasFeatures() {
             return (this.bitField0_ & 4) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MethodOptionsOrBuilder
+        @Override
         public FeatureSet getFeatures() {
             FeatureSet featureSet = this.features_;
             return featureSet == null ? FeatureSet.getDefaultInstance() : featureSet;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setFeatures(FeatureSet value) {
             value.getClass();
             this.features_ = value;
             this.bitField0_ |= 4;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void mergeFeatures(FeatureSet value) {
             value.getClass();
             FeatureSet featureSet = this.features_;
@@ -14760,13 +14203,12 @@ public final class DescriptorProtos {
             this.bitField0_ |= 4;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearFeatures() {
             this.features_ = null;
             this.bitField0_ &= -5;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MethodOptionsOrBuilder
+        @Override
         public List<UninterpretedOption> getUninterpretedOptionList() {
             return this.uninterpretedOption_;
         }
@@ -14775,12 +14217,12 @@ public final class DescriptorProtos {
             return this.uninterpretedOption_;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MethodOptionsOrBuilder
+        @Override
         public int getUninterpretedOptionCount() {
             return this.uninterpretedOption_.size();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MethodOptionsOrBuilder
+        @Override
         public UninterpretedOption getUninterpretedOption(int index) {
             return this.uninterpretedOption_.get(index);
         }
@@ -14797,39 +14239,33 @@ public final class DescriptorProtos {
             this.uninterpretedOption_ = GeneratedMessageLite.mutableCopy(protobufList);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setUninterpretedOption(int index, UninterpretedOption value) {
             value.getClass();
             ensureUninterpretedOptionIsMutable();
             this.uninterpretedOption_.set(index, value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addUninterpretedOption(UninterpretedOption value) {
             value.getClass();
             ensureUninterpretedOptionIsMutable();
             this.uninterpretedOption_.add(value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addUninterpretedOption(int index, UninterpretedOption value) {
             value.getClass();
             ensureUninterpretedOptionIsMutable();
             this.uninterpretedOption_.add(index, value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addAllUninterpretedOption(Iterable<? extends UninterpretedOption> values) {
             ensureUninterpretedOptionIsMutable();
             AbstractMessageLite.addAll(values, this.uninterpretedOption_);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearUninterpretedOption() {
             this.uninterpretedOption_ = emptyProtobufList();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void removeUninterpretedOption(int index) {
             ensureUninterpretedOptionIsMutable();
             this.uninterpretedOption_.remove(index);
@@ -14891,9 +14327,8 @@ public final class DescriptorProtos {
             return (Builder) DEFAULT_INSTANCE.createBuilder(prototype);
         }
 
-        /* loaded from: classes2.dex */
         public static final class Builder extends GeneratedMessageLite.ExtendableBuilder<MethodOptions, Builder> implements MethodOptionsOrBuilder {
-            /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
+            Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
 
@@ -14901,12 +14336,12 @@ public final class DescriptorProtos {
                 super(MethodOptions.DEFAULT_INSTANCE);
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MethodOptionsOrBuilder
+            @Override
             public boolean hasDeprecated() {
                 return ((MethodOptions) this.instance).hasDeprecated();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MethodOptionsOrBuilder
+            @Override
             public boolean getDeprecated() {
                 return ((MethodOptions) this.instance).getDeprecated();
             }
@@ -14923,12 +14358,12 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MethodOptionsOrBuilder
+            @Override
             public boolean hasIdempotencyLevel() {
                 return ((MethodOptions) this.instance).hasIdempotencyLevel();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MethodOptionsOrBuilder
+            @Override
             public IdempotencyLevel getIdempotencyLevel() {
                 return ((MethodOptions) this.instance).getIdempotencyLevel();
             }
@@ -14945,12 +14380,12 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MethodOptionsOrBuilder
+            @Override
             public boolean hasFeatures() {
                 return ((MethodOptions) this.instance).hasFeatures();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MethodOptionsOrBuilder
+            @Override
             public FeatureSet getFeatures() {
                 return ((MethodOptions) this.instance).getFeatures();
             }
@@ -14979,17 +14414,17 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MethodOptionsOrBuilder
+            @Override
             public List<UninterpretedOption> getUninterpretedOptionList() {
                 return Collections.unmodifiableList(((MethodOptions) this.instance).getUninterpretedOptionList());
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MethodOptionsOrBuilder
+            @Override
             public int getUninterpretedOptionCount() {
                 return ((MethodOptions) this.instance).getUninterpretedOptionCount();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.MethodOptionsOrBuilder
+            @Override
             public UninterpretedOption getUninterpretedOption(int index) {
                 return ((MethodOptions) this.instance).getUninterpretedOption(index);
             }
@@ -15049,7 +14484,7 @@ public final class DescriptorProtos {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite
+        @Override
         protected final Object dynamicMethod(GeneratedMessageLite.MethodToInvoke method, Object arg0, Object arg1) {
             Parser parser;
             switch (AnonymousClass1.$SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[method.ordinal()]) {
@@ -15099,7 +14534,6 @@ public final class DescriptorProtos {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static final class UninterpretedOption extends GeneratedMessageLite<UninterpretedOption, Builder> implements UninterpretedOptionOrBuilder {
         public static final int AGGREGATE_VALUE_FIELD_NUMBER = 8;
         private static final UninterpretedOption DEFAULT_INSTANCE;
@@ -15120,7 +14554,6 @@ public final class DescriptorProtos {
         private ByteString stringValue_ = ByteString.EMPTY;
         private String aggregateValue_ = "";
 
-        /* loaded from: classes2.dex */
         public interface NamePartOrBuilder extends MessageLiteOrBuilder {
             boolean getIsExtension();
 
@@ -15136,7 +14569,6 @@ public final class DescriptorProtos {
         private UninterpretedOption() {
         }
 
-        /* loaded from: classes2.dex */
         public static final class NamePart extends GeneratedMessageLite<NamePart, Builder> implements NamePartOrBuilder {
             private static final NamePart DEFAULT_INSTANCE;
             public static final int IS_EXTENSION_FIELD_NUMBER = 2;
@@ -15150,57 +14582,52 @@ public final class DescriptorProtos {
             private NamePart() {
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.UninterpretedOption.NamePartOrBuilder
+            @Override
             public boolean hasNamePart() {
                 return (this.bitField0_ & 1) != 0;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.UninterpretedOption.NamePartOrBuilder
+            @Override
             public String getNamePart() {
                 return this.namePart_;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.UninterpretedOption.NamePartOrBuilder
+            @Override
             public ByteString getNamePartBytes() {
                 return ByteString.copyFromUtf8(this.namePart_);
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void setNamePart(String value) {
                 value.getClass();
                 this.bitField0_ |= 1;
                 this.namePart_ = value;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void clearNamePart() {
                 this.bitField0_ &= -2;
                 this.namePart_ = getDefaultInstance().getNamePart();
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void setNamePartBytes(ByteString value) {
                 this.namePart_ = value.toStringUtf8();
                 this.bitField0_ |= 1;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.UninterpretedOption.NamePartOrBuilder
+            @Override
             public boolean hasIsExtension() {
                 return (this.bitField0_ & 2) != 0;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.UninterpretedOption.NamePartOrBuilder
+            @Override
             public boolean getIsExtension() {
                 return this.isExtension_;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void setIsExtension(boolean value) {
                 this.bitField0_ |= 2;
                 this.isExtension_ = value;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void clearIsExtension() {
                 this.bitField0_ &= -3;
                 this.isExtension_ = false;
@@ -15262,9 +14689,8 @@ public final class DescriptorProtos {
                 return DEFAULT_INSTANCE.createBuilder(prototype);
             }
 
-            /* loaded from: classes2.dex */
             public static final class Builder extends GeneratedMessageLite.Builder<NamePart, Builder> implements NamePartOrBuilder {
-                /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
+                Builder(AnonymousClass1 anonymousClass1) {
                     this();
                 }
 
@@ -15272,17 +14698,17 @@ public final class DescriptorProtos {
                     super(NamePart.DEFAULT_INSTANCE);
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.UninterpretedOption.NamePartOrBuilder
+                @Override
                 public boolean hasNamePart() {
                     return ((NamePart) this.instance).hasNamePart();
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.UninterpretedOption.NamePartOrBuilder
+                @Override
                 public String getNamePart() {
                     return ((NamePart) this.instance).getNamePart();
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.UninterpretedOption.NamePartOrBuilder
+                @Override
                 public ByteString getNamePartBytes() {
                     return ((NamePart) this.instance).getNamePartBytes();
                 }
@@ -15305,12 +14731,12 @@ public final class DescriptorProtos {
                     return this;
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.UninterpretedOption.NamePartOrBuilder
+                @Override
                 public boolean hasIsExtension() {
                     return ((NamePart) this.instance).hasIsExtension();
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.UninterpretedOption.NamePartOrBuilder
+                @Override
                 public boolean getIsExtension() {
                     return ((NamePart) this.instance).getIsExtension();
                 }
@@ -15328,7 +14754,7 @@ public final class DescriptorProtos {
                 }
             }
 
-            @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite
+            @Override
             protected final Object dynamicMethod(GeneratedMessageLite.MethodToInvoke method, Object arg0, Object arg1) {
                 Parser parser;
                 switch (AnonymousClass1.$SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[method.ordinal()]) {
@@ -15378,7 +14804,7 @@ public final class DescriptorProtos {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.UninterpretedOptionOrBuilder
+        @Override
         public List<NamePart> getNameList() {
             return this.name_;
         }
@@ -15387,12 +14813,12 @@ public final class DescriptorProtos {
             return this.name_;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.UninterpretedOptionOrBuilder
+        @Override
         public int getNameCount() {
             return this.name_.size();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.UninterpretedOptionOrBuilder
+        @Override
         public NamePart getName(int index) {
             return this.name_.get(index);
         }
@@ -15409,196 +14835,176 @@ public final class DescriptorProtos {
             this.name_ = GeneratedMessageLite.mutableCopy(protobufList);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setName(int index, NamePart value) {
             value.getClass();
             ensureNameIsMutable();
             this.name_.set(index, value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addName(NamePart value) {
             value.getClass();
             ensureNameIsMutable();
             this.name_.add(value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addName(int index, NamePart value) {
             value.getClass();
             ensureNameIsMutable();
             this.name_.add(index, value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addAllName(Iterable<? extends NamePart> values) {
             ensureNameIsMutable();
             AbstractMessageLite.addAll(values, this.name_);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearName() {
             this.name_ = emptyProtobufList();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void removeName(int index) {
             ensureNameIsMutable();
             this.name_.remove(index);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.UninterpretedOptionOrBuilder
+        @Override
         public boolean hasIdentifierValue() {
             return (this.bitField0_ & 1) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.UninterpretedOptionOrBuilder
+        @Override
         public String getIdentifierValue() {
             return this.identifierValue_;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.UninterpretedOptionOrBuilder
+        @Override
         public ByteString getIdentifierValueBytes() {
             return ByteString.copyFromUtf8(this.identifierValue_);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setIdentifierValue(String value) {
             value.getClass();
             this.bitField0_ |= 1;
             this.identifierValue_ = value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearIdentifierValue() {
             this.bitField0_ &= -2;
             this.identifierValue_ = getDefaultInstance().getIdentifierValue();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setIdentifierValueBytes(ByteString value) {
             this.identifierValue_ = value.toStringUtf8();
             this.bitField0_ |= 1;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.UninterpretedOptionOrBuilder
+        @Override
         public boolean hasPositiveIntValue() {
             return (this.bitField0_ & 2) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.UninterpretedOptionOrBuilder
+        @Override
         public long getPositiveIntValue() {
             return this.positiveIntValue_;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setPositiveIntValue(long value) {
             this.bitField0_ |= 2;
             this.positiveIntValue_ = value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearPositiveIntValue() {
             this.bitField0_ &= -3;
             this.positiveIntValue_ = 0L;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.UninterpretedOptionOrBuilder
+        @Override
         public boolean hasNegativeIntValue() {
             return (this.bitField0_ & 4) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.UninterpretedOptionOrBuilder
+        @Override
         public long getNegativeIntValue() {
             return this.negativeIntValue_;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setNegativeIntValue(long value) {
             this.bitField0_ |= 4;
             this.negativeIntValue_ = value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearNegativeIntValue() {
             this.bitField0_ &= -5;
             this.negativeIntValue_ = 0L;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.UninterpretedOptionOrBuilder
+        @Override
         public boolean hasDoubleValue() {
             return (this.bitField0_ & 8) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.UninterpretedOptionOrBuilder
+        @Override
         public double getDoubleValue() {
             return this.doubleValue_;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setDoubleValue(double value) {
             this.bitField0_ |= 8;
             this.doubleValue_ = value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearDoubleValue() {
             this.bitField0_ &= -9;
             this.doubleValue_ = FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.UninterpretedOptionOrBuilder
+        @Override
         public boolean hasStringValue() {
             return (this.bitField0_ & 16) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.UninterpretedOptionOrBuilder
+        @Override
         public ByteString getStringValue() {
             return this.stringValue_;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setStringValue(ByteString value) {
             value.getClass();
             this.bitField0_ |= 16;
             this.stringValue_ = value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearStringValue() {
             this.bitField0_ &= -17;
             this.stringValue_ = getDefaultInstance().getStringValue();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.UninterpretedOptionOrBuilder
+        @Override
         public boolean hasAggregateValue() {
             return (this.bitField0_ & 32) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.UninterpretedOptionOrBuilder
+        @Override
         public String getAggregateValue() {
             return this.aggregateValue_;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.UninterpretedOptionOrBuilder
+        @Override
         public ByteString getAggregateValueBytes() {
             return ByteString.copyFromUtf8(this.aggregateValue_);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setAggregateValue(String value) {
             value.getClass();
             this.bitField0_ |= 32;
             this.aggregateValue_ = value;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearAggregateValue() {
             this.bitField0_ &= -33;
             this.aggregateValue_ = getDefaultInstance().getAggregateValue();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setAggregateValueBytes(ByteString value) {
             this.aggregateValue_ = value.toStringUtf8();
             this.bitField0_ |= 32;
@@ -15660,9 +15066,8 @@ public final class DescriptorProtos {
             return DEFAULT_INSTANCE.createBuilder(prototype);
         }
 
-        /* loaded from: classes2.dex */
         public static final class Builder extends GeneratedMessageLite.Builder<UninterpretedOption, Builder> implements UninterpretedOptionOrBuilder {
-            /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
+            Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
 
@@ -15670,17 +15075,17 @@ public final class DescriptorProtos {
                 super(UninterpretedOption.DEFAULT_INSTANCE);
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.UninterpretedOptionOrBuilder
+            @Override
             public List<NamePart> getNameList() {
                 return Collections.unmodifiableList(((UninterpretedOption) this.instance).getNameList());
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.UninterpretedOptionOrBuilder
+            @Override
             public int getNameCount() {
                 return ((UninterpretedOption) this.instance).getNameCount();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.UninterpretedOptionOrBuilder
+            @Override
             public NamePart getName(int index) {
                 return ((UninterpretedOption) this.instance).getName(index);
             }
@@ -15739,17 +15144,17 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.UninterpretedOptionOrBuilder
+            @Override
             public boolean hasIdentifierValue() {
                 return ((UninterpretedOption) this.instance).hasIdentifierValue();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.UninterpretedOptionOrBuilder
+            @Override
             public String getIdentifierValue() {
                 return ((UninterpretedOption) this.instance).getIdentifierValue();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.UninterpretedOptionOrBuilder
+            @Override
             public ByteString getIdentifierValueBytes() {
                 return ((UninterpretedOption) this.instance).getIdentifierValueBytes();
             }
@@ -15772,12 +15177,12 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.UninterpretedOptionOrBuilder
+            @Override
             public boolean hasPositiveIntValue() {
                 return ((UninterpretedOption) this.instance).hasPositiveIntValue();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.UninterpretedOptionOrBuilder
+            @Override
             public long getPositiveIntValue() {
                 return ((UninterpretedOption) this.instance).getPositiveIntValue();
             }
@@ -15794,12 +15199,12 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.UninterpretedOptionOrBuilder
+            @Override
             public boolean hasNegativeIntValue() {
                 return ((UninterpretedOption) this.instance).hasNegativeIntValue();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.UninterpretedOptionOrBuilder
+            @Override
             public long getNegativeIntValue() {
                 return ((UninterpretedOption) this.instance).getNegativeIntValue();
             }
@@ -15816,12 +15221,12 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.UninterpretedOptionOrBuilder
+            @Override
             public boolean hasDoubleValue() {
                 return ((UninterpretedOption) this.instance).hasDoubleValue();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.UninterpretedOptionOrBuilder
+            @Override
             public double getDoubleValue() {
                 return ((UninterpretedOption) this.instance).getDoubleValue();
             }
@@ -15838,12 +15243,12 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.UninterpretedOptionOrBuilder
+            @Override
             public boolean hasStringValue() {
                 return ((UninterpretedOption) this.instance).hasStringValue();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.UninterpretedOptionOrBuilder
+            @Override
             public ByteString getStringValue() {
                 return ((UninterpretedOption) this.instance).getStringValue();
             }
@@ -15860,17 +15265,17 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.UninterpretedOptionOrBuilder
+            @Override
             public boolean hasAggregateValue() {
                 return ((UninterpretedOption) this.instance).hasAggregateValue();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.UninterpretedOptionOrBuilder
+            @Override
             public String getAggregateValue() {
                 return ((UninterpretedOption) this.instance).getAggregateValue();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.UninterpretedOptionOrBuilder
+            @Override
             public ByteString getAggregateValueBytes() {
                 return ((UninterpretedOption) this.instance).getAggregateValueBytes();
             }
@@ -15894,7 +15299,7 @@ public final class DescriptorProtos {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite
+        @Override
         protected final Object dynamicMethod(GeneratedMessageLite.MethodToInvoke method, Object arg0, Object arg1) {
             Parser parser;
             switch (AnonymousClass1.$SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[method.ordinal()]) {
@@ -15944,7 +15349,6 @@ public final class DescriptorProtos {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static final class FeatureSet extends GeneratedMessageLite.ExtendableMessage<FeatureSet, Builder> implements FeatureSetOrBuilder {
         private static final FeatureSet DEFAULT_INSTANCE;
         public static final int ENUM_TYPE_FIELD_NUMBER = 2;
@@ -15966,27 +15370,25 @@ public final class DescriptorProtos {
         private FeatureSet() {
         }
 
-        /* loaded from: classes2.dex */
         public enum FieldPresence implements Internal.EnumLite {
             FIELD_PRESENCE_UNKNOWN(0),
             EXPLICIT(1),
             IMPLICIT(2),
             LEGACY_REQUIRED(3);
-            
+
             public static final int EXPLICIT_VALUE = 1;
             public static final int FIELD_PRESENCE_UNKNOWN_VALUE = 0;
             public static final int IMPLICIT_VALUE = 2;
             public static final int LEGACY_REQUIRED_VALUE = 3;
-            private static final Internal.EnumLiteMap<FieldPresence> internalValueMap = new Internal.EnumLiteMap<FieldPresence>() { // from class: androidx.datastore.preferences.protobuf.DescriptorProtos.FeatureSet.FieldPresence.1
-                /* JADX WARN: Can't rename method to resolve collision */
-                @Override // androidx.datastore.preferences.protobuf.Internal.EnumLiteMap
+            private static final Internal.EnumLiteMap<FieldPresence> internalValueMap = new Internal.EnumLiteMap<FieldPresence>() {
+                @Override
                 public FieldPresence findValueByNumber(int number) {
                     return FieldPresence.forNumber(number);
                 }
             };
             private final int value;
 
-            @Override // androidx.datastore.preferences.protobuf.Internal.EnumLite
+            @Override
             public final int getNumber() {
                 return this.value;
             }
@@ -16020,15 +15422,13 @@ public final class DescriptorProtos {
                 return FieldPresenceVerifier.INSTANCE;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
-            /* loaded from: classes2.dex */
-            public static final class FieldPresenceVerifier implements Internal.EnumVerifier {
+            private static final class FieldPresenceVerifier implements Internal.EnumVerifier {
                 static final Internal.EnumVerifier INSTANCE = new FieldPresenceVerifier();
 
                 private FieldPresenceVerifier() {
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.Internal.EnumVerifier
+                @Override
                 public boolean isInRange(int number) {
                     return FieldPresence.forNumber(number) != null;
                 }
@@ -16039,25 +15439,23 @@ public final class DescriptorProtos {
             }
         }
 
-        /* loaded from: classes2.dex */
         public enum EnumType implements Internal.EnumLite {
             ENUM_TYPE_UNKNOWN(0),
             OPEN(1),
             CLOSED(2);
-            
+
             public static final int CLOSED_VALUE = 2;
             public static final int ENUM_TYPE_UNKNOWN_VALUE = 0;
             public static final int OPEN_VALUE = 1;
-            private static final Internal.EnumLiteMap<EnumType> internalValueMap = new Internal.EnumLiteMap<EnumType>() { // from class: androidx.datastore.preferences.protobuf.DescriptorProtos.FeatureSet.EnumType.1
-                /* JADX WARN: Can't rename method to resolve collision */
-                @Override // androidx.datastore.preferences.protobuf.Internal.EnumLiteMap
+            private static final Internal.EnumLiteMap<EnumType> internalValueMap = new Internal.EnumLiteMap<EnumType>() {
+                @Override
                 public EnumType findValueByNumber(int number) {
                     return EnumType.forNumber(number);
                 }
             };
             private final int value;
 
-            @Override // androidx.datastore.preferences.protobuf.Internal.EnumLite
+            @Override
             public final int getNumber() {
                 return this.value;
             }
@@ -16088,15 +15486,13 @@ public final class DescriptorProtos {
                 return EnumTypeVerifier.INSTANCE;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
-            /* loaded from: classes2.dex */
-            public static final class EnumTypeVerifier implements Internal.EnumVerifier {
+            private static final class EnumTypeVerifier implements Internal.EnumVerifier {
                 static final Internal.EnumVerifier INSTANCE = new EnumTypeVerifier();
 
                 private EnumTypeVerifier() {
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.Internal.EnumVerifier
+                @Override
                 public boolean isInRange(int number) {
                     return EnumType.forNumber(number) != null;
                 }
@@ -16107,25 +15503,23 @@ public final class DescriptorProtos {
             }
         }
 
-        /* loaded from: classes2.dex */
         public enum RepeatedFieldEncoding implements Internal.EnumLite {
             REPEATED_FIELD_ENCODING_UNKNOWN(0),
             PACKED(1),
             EXPANDED(2);
-            
+
             public static final int EXPANDED_VALUE = 2;
             public static final int PACKED_VALUE = 1;
             public static final int REPEATED_FIELD_ENCODING_UNKNOWN_VALUE = 0;
-            private static final Internal.EnumLiteMap<RepeatedFieldEncoding> internalValueMap = new Internal.EnumLiteMap<RepeatedFieldEncoding>() { // from class: androidx.datastore.preferences.protobuf.DescriptorProtos.FeatureSet.RepeatedFieldEncoding.1
-                /* JADX WARN: Can't rename method to resolve collision */
-                @Override // androidx.datastore.preferences.protobuf.Internal.EnumLiteMap
+            private static final Internal.EnumLiteMap<RepeatedFieldEncoding> internalValueMap = new Internal.EnumLiteMap<RepeatedFieldEncoding>() {
+                @Override
                 public RepeatedFieldEncoding findValueByNumber(int number) {
                     return RepeatedFieldEncoding.forNumber(number);
                 }
             };
             private final int value;
 
-            @Override // androidx.datastore.preferences.protobuf.Internal.EnumLite
+            @Override
             public final int getNumber() {
                 return this.value;
             }
@@ -16156,15 +15550,13 @@ public final class DescriptorProtos {
                 return RepeatedFieldEncodingVerifier.INSTANCE;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
-            /* loaded from: classes2.dex */
-            public static final class RepeatedFieldEncodingVerifier implements Internal.EnumVerifier {
+            private static final class RepeatedFieldEncodingVerifier implements Internal.EnumVerifier {
                 static final Internal.EnumVerifier INSTANCE = new RepeatedFieldEncodingVerifier();
 
                 private RepeatedFieldEncodingVerifier() {
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.Internal.EnumVerifier
+                @Override
                 public boolean isInRange(int number) {
                     return RepeatedFieldEncoding.forNumber(number) != null;
                 }
@@ -16175,25 +15567,23 @@ public final class DescriptorProtos {
             }
         }
 
-        /* loaded from: classes2.dex */
         public enum Utf8Validation implements Internal.EnumLite {
             UTF8_VALIDATION_UNKNOWN(0),
             VERIFY(2),
             NONE(3);
-            
+
             public static final int NONE_VALUE = 3;
             public static final int UTF8_VALIDATION_UNKNOWN_VALUE = 0;
             public static final int VERIFY_VALUE = 2;
-            private static final Internal.EnumLiteMap<Utf8Validation> internalValueMap = new Internal.EnumLiteMap<Utf8Validation>() { // from class: androidx.datastore.preferences.protobuf.DescriptorProtos.FeatureSet.Utf8Validation.1
-                /* JADX WARN: Can't rename method to resolve collision */
-                @Override // androidx.datastore.preferences.protobuf.Internal.EnumLiteMap
+            private static final Internal.EnumLiteMap<Utf8Validation> internalValueMap = new Internal.EnumLiteMap<Utf8Validation>() {
+                @Override
                 public Utf8Validation findValueByNumber(int number) {
                     return Utf8Validation.forNumber(number);
                 }
             };
             private final int value;
 
-            @Override // androidx.datastore.preferences.protobuf.Internal.EnumLite
+            @Override
             public final int getNumber() {
                 return this.value;
             }
@@ -16224,15 +15614,13 @@ public final class DescriptorProtos {
                 return Utf8ValidationVerifier.INSTANCE;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
-            /* loaded from: classes2.dex */
-            public static final class Utf8ValidationVerifier implements Internal.EnumVerifier {
+            private static final class Utf8ValidationVerifier implements Internal.EnumVerifier {
                 static final Internal.EnumVerifier INSTANCE = new Utf8ValidationVerifier();
 
                 private Utf8ValidationVerifier() {
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.Internal.EnumVerifier
+                @Override
                 public boolean isInRange(int number) {
                     return Utf8Validation.forNumber(number) != null;
                 }
@@ -16243,25 +15631,23 @@ public final class DescriptorProtos {
             }
         }
 
-        /* loaded from: classes2.dex */
         public enum MessageEncoding implements Internal.EnumLite {
             MESSAGE_ENCODING_UNKNOWN(0),
             LENGTH_PREFIXED(1),
             DELIMITED(2);
-            
+
             public static final int DELIMITED_VALUE = 2;
             public static final int LENGTH_PREFIXED_VALUE = 1;
             public static final int MESSAGE_ENCODING_UNKNOWN_VALUE = 0;
-            private static final Internal.EnumLiteMap<MessageEncoding> internalValueMap = new Internal.EnumLiteMap<MessageEncoding>() { // from class: androidx.datastore.preferences.protobuf.DescriptorProtos.FeatureSet.MessageEncoding.1
-                /* JADX WARN: Can't rename method to resolve collision */
-                @Override // androidx.datastore.preferences.protobuf.Internal.EnumLiteMap
+            private static final Internal.EnumLiteMap<MessageEncoding> internalValueMap = new Internal.EnumLiteMap<MessageEncoding>() {
+                @Override
                 public MessageEncoding findValueByNumber(int number) {
                     return MessageEncoding.forNumber(number);
                 }
             };
             private final int value;
 
-            @Override // androidx.datastore.preferences.protobuf.Internal.EnumLite
+            @Override
             public final int getNumber() {
                 return this.value;
             }
@@ -16292,15 +15678,13 @@ public final class DescriptorProtos {
                 return MessageEncodingVerifier.INSTANCE;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
-            /* loaded from: classes2.dex */
-            public static final class MessageEncodingVerifier implements Internal.EnumVerifier {
+            private static final class MessageEncodingVerifier implements Internal.EnumVerifier {
                 static final Internal.EnumVerifier INSTANCE = new MessageEncodingVerifier();
 
                 private MessageEncodingVerifier() {
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.Internal.EnumVerifier
+                @Override
                 public boolean isInRange(int number) {
                     return MessageEncoding.forNumber(number) != null;
                 }
@@ -16311,25 +15695,23 @@ public final class DescriptorProtos {
             }
         }
 
-        /* loaded from: classes2.dex */
         public enum JsonFormat implements Internal.EnumLite {
             JSON_FORMAT_UNKNOWN(0),
             ALLOW(1),
             LEGACY_BEST_EFFORT(2);
-            
+
             public static final int ALLOW_VALUE = 1;
             public static final int JSON_FORMAT_UNKNOWN_VALUE = 0;
             public static final int LEGACY_BEST_EFFORT_VALUE = 2;
-            private static final Internal.EnumLiteMap<JsonFormat> internalValueMap = new Internal.EnumLiteMap<JsonFormat>() { // from class: androidx.datastore.preferences.protobuf.DescriptorProtos.FeatureSet.JsonFormat.1
-                /* JADX WARN: Can't rename method to resolve collision */
-                @Override // androidx.datastore.preferences.protobuf.Internal.EnumLiteMap
+            private static final Internal.EnumLiteMap<JsonFormat> internalValueMap = new Internal.EnumLiteMap<JsonFormat>() {
+                @Override
                 public JsonFormat findValueByNumber(int number) {
                     return JsonFormat.forNumber(number);
                 }
             };
             private final int value;
 
-            @Override // androidx.datastore.preferences.protobuf.Internal.EnumLite
+            @Override
             public final int getNumber() {
                 return this.value;
             }
@@ -16360,15 +15742,13 @@ public final class DescriptorProtos {
                 return JsonFormatVerifier.INSTANCE;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
-            /* loaded from: classes2.dex */
-            public static final class JsonFormatVerifier implements Internal.EnumVerifier {
+            private static final class JsonFormatVerifier implements Internal.EnumVerifier {
                 static final Internal.EnumVerifier INSTANCE = new JsonFormatVerifier();
 
                 private JsonFormatVerifier() {
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.Internal.EnumVerifier
+                @Override
                 public boolean isInRange(int number) {
                     return JsonFormat.forNumber(number) != null;
                 }
@@ -16379,139 +15759,127 @@ public final class DescriptorProtos {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FeatureSetOrBuilder
+        @Override
         public boolean hasFieldPresence() {
             return (this.bitField0_ & 1) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FeatureSetOrBuilder
+        @Override
         public FieldPresence getFieldPresence() {
             FieldPresence forNumber = FieldPresence.forNumber(this.fieldPresence_);
             return forNumber == null ? FieldPresence.FIELD_PRESENCE_UNKNOWN : forNumber;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setFieldPresence(FieldPresence value) {
             this.fieldPresence_ = value.getNumber();
             this.bitField0_ |= 1;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearFieldPresence() {
             this.bitField0_ &= -2;
             this.fieldPresence_ = 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FeatureSetOrBuilder
+        @Override
         public boolean hasEnumType() {
             return (this.bitField0_ & 2) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FeatureSetOrBuilder
+        @Override
         public EnumType getEnumType() {
             EnumType forNumber = EnumType.forNumber(this.enumType_);
             return forNumber == null ? EnumType.ENUM_TYPE_UNKNOWN : forNumber;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setEnumType(EnumType value) {
             this.enumType_ = value.getNumber();
             this.bitField0_ |= 2;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearEnumType() {
             this.bitField0_ &= -3;
             this.enumType_ = 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FeatureSetOrBuilder
+        @Override
         public boolean hasRepeatedFieldEncoding() {
             return (this.bitField0_ & 4) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FeatureSetOrBuilder
+        @Override
         public RepeatedFieldEncoding getRepeatedFieldEncoding() {
             RepeatedFieldEncoding forNumber = RepeatedFieldEncoding.forNumber(this.repeatedFieldEncoding_);
             return forNumber == null ? RepeatedFieldEncoding.REPEATED_FIELD_ENCODING_UNKNOWN : forNumber;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setRepeatedFieldEncoding(RepeatedFieldEncoding value) {
             this.repeatedFieldEncoding_ = value.getNumber();
             this.bitField0_ |= 4;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearRepeatedFieldEncoding() {
             this.bitField0_ &= -5;
             this.repeatedFieldEncoding_ = 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FeatureSetOrBuilder
+        @Override
         public boolean hasUtf8Validation() {
             return (this.bitField0_ & 8) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FeatureSetOrBuilder
+        @Override
         public Utf8Validation getUtf8Validation() {
             Utf8Validation forNumber = Utf8Validation.forNumber(this.utf8Validation_);
             return forNumber == null ? Utf8Validation.UTF8_VALIDATION_UNKNOWN : forNumber;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setUtf8Validation(Utf8Validation value) {
             this.utf8Validation_ = value.getNumber();
             this.bitField0_ |= 8;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearUtf8Validation() {
             this.bitField0_ &= -9;
             this.utf8Validation_ = 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FeatureSetOrBuilder
+        @Override
         public boolean hasMessageEncoding() {
             return (this.bitField0_ & 16) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FeatureSetOrBuilder
+        @Override
         public MessageEncoding getMessageEncoding() {
             MessageEncoding forNumber = MessageEncoding.forNumber(this.messageEncoding_);
             return forNumber == null ? MessageEncoding.MESSAGE_ENCODING_UNKNOWN : forNumber;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setMessageEncoding(MessageEncoding value) {
             this.messageEncoding_ = value.getNumber();
             this.bitField0_ |= 16;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearMessageEncoding() {
             this.bitField0_ &= -17;
             this.messageEncoding_ = 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FeatureSetOrBuilder
+        @Override
         public boolean hasJsonFormat() {
             return (this.bitField0_ & 32) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FeatureSetOrBuilder
+        @Override
         public JsonFormat getJsonFormat() {
             JsonFormat forNumber = JsonFormat.forNumber(this.jsonFormat_);
             return forNumber == null ? JsonFormat.JSON_FORMAT_UNKNOWN : forNumber;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setJsonFormat(JsonFormat value) {
             this.jsonFormat_ = value.getNumber();
             this.bitField0_ |= 32;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearJsonFormat() {
             this.bitField0_ &= -33;
             this.jsonFormat_ = 0;
@@ -16573,9 +15941,8 @@ public final class DescriptorProtos {
             return (Builder) DEFAULT_INSTANCE.createBuilder(prototype);
         }
 
-        /* loaded from: classes2.dex */
         public static final class Builder extends GeneratedMessageLite.ExtendableBuilder<FeatureSet, Builder> implements FeatureSetOrBuilder {
-            /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
+            Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
 
@@ -16583,12 +15950,12 @@ public final class DescriptorProtos {
                 super(FeatureSet.DEFAULT_INSTANCE);
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FeatureSetOrBuilder
+            @Override
             public boolean hasFieldPresence() {
                 return ((FeatureSet) this.instance).hasFieldPresence();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FeatureSetOrBuilder
+            @Override
             public FieldPresence getFieldPresence() {
                 return ((FeatureSet) this.instance).getFieldPresence();
             }
@@ -16605,12 +15972,12 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FeatureSetOrBuilder
+            @Override
             public boolean hasEnumType() {
                 return ((FeatureSet) this.instance).hasEnumType();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FeatureSetOrBuilder
+            @Override
             public EnumType getEnumType() {
                 return ((FeatureSet) this.instance).getEnumType();
             }
@@ -16627,12 +15994,12 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FeatureSetOrBuilder
+            @Override
             public boolean hasRepeatedFieldEncoding() {
                 return ((FeatureSet) this.instance).hasRepeatedFieldEncoding();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FeatureSetOrBuilder
+            @Override
             public RepeatedFieldEncoding getRepeatedFieldEncoding() {
                 return ((FeatureSet) this.instance).getRepeatedFieldEncoding();
             }
@@ -16649,12 +16016,12 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FeatureSetOrBuilder
+            @Override
             public boolean hasUtf8Validation() {
                 return ((FeatureSet) this.instance).hasUtf8Validation();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FeatureSetOrBuilder
+            @Override
             public Utf8Validation getUtf8Validation() {
                 return ((FeatureSet) this.instance).getUtf8Validation();
             }
@@ -16671,12 +16038,12 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FeatureSetOrBuilder
+            @Override
             public boolean hasMessageEncoding() {
                 return ((FeatureSet) this.instance).hasMessageEncoding();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FeatureSetOrBuilder
+            @Override
             public MessageEncoding getMessageEncoding() {
                 return ((FeatureSet) this.instance).getMessageEncoding();
             }
@@ -16693,12 +16060,12 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FeatureSetOrBuilder
+            @Override
             public boolean hasJsonFormat() {
                 return ((FeatureSet) this.instance).hasJsonFormat();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FeatureSetOrBuilder
+            @Override
             public JsonFormat getJsonFormat() {
                 return ((FeatureSet) this.instance).getJsonFormat();
             }
@@ -16716,7 +16083,7 @@ public final class DescriptorProtos {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite
+        @Override
         protected final Object dynamicMethod(GeneratedMessageLite.MethodToInvoke method, Object arg0, Object arg1) {
             Parser parser;
             switch (AnonymousClass1.$SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[method.ordinal()]) {
@@ -16766,7 +16133,6 @@ public final class DescriptorProtos {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static final class FeatureSetDefaults extends GeneratedMessageLite<FeatureSetDefaults, Builder> implements FeatureSetDefaultsOrBuilder {
         public static final int DEFAULTS_FIELD_NUMBER = 1;
         private static final FeatureSetDefaults DEFAULT_INSTANCE;
@@ -16779,7 +16145,6 @@ public final class DescriptorProtos {
         private byte memoizedIsInitialized = 2;
         private Internal.ProtobufList<FeatureSetEditionDefault> defaults_ = emptyProtobufList();
 
-        /* loaded from: classes2.dex */
         public interface FeatureSetEditionDefaultOrBuilder extends MessageLiteOrBuilder {
             Edition getEdition();
 
@@ -16797,7 +16162,6 @@ public final class DescriptorProtos {
         private FeatureSetDefaults() {
         }
 
-        /* loaded from: classes2.dex */
         public static final class FeatureSetEditionDefault extends GeneratedMessageLite<FeatureSetEditionDefault, Builder> implements FeatureSetEditionDefaultOrBuilder {
             private static final FeatureSetEditionDefault DEFAULT_INSTANCE;
             public static final int EDITION_FIELD_NUMBER = 3;
@@ -16813,48 +16177,44 @@ public final class DescriptorProtos {
             private FeatureSetEditionDefault() {
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FeatureSetDefaults.FeatureSetEditionDefaultOrBuilder
+            @Override
             public boolean hasEdition() {
                 return (this.bitField0_ & 1) != 0;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FeatureSetDefaults.FeatureSetEditionDefaultOrBuilder
+            @Override
             public Edition getEdition() {
                 Edition forNumber = Edition.forNumber(this.edition_);
                 return forNumber == null ? Edition.EDITION_UNKNOWN : forNumber;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void setEdition(Edition value) {
                 this.edition_ = value.getNumber();
                 this.bitField0_ |= 1;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void clearEdition() {
                 this.bitField0_ &= -2;
                 this.edition_ = 0;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FeatureSetDefaults.FeatureSetEditionDefaultOrBuilder
+            @Override
             public boolean hasOverridableFeatures() {
                 return (this.bitField0_ & 2) != 0;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FeatureSetDefaults.FeatureSetEditionDefaultOrBuilder
+            @Override
             public FeatureSet getOverridableFeatures() {
                 FeatureSet featureSet = this.overridableFeatures_;
                 return featureSet == null ? FeatureSet.getDefaultInstance() : featureSet;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void setOverridableFeatures(FeatureSet value) {
                 value.getClass();
                 this.overridableFeatures_ = value;
                 this.bitField0_ |= 2;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void mergeOverridableFeatures(FeatureSet value) {
                 value.getClass();
                 FeatureSet featureSet = this.overridableFeatures_;
@@ -16866,31 +16226,28 @@ public final class DescriptorProtos {
                 this.bitField0_ |= 2;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void clearOverridableFeatures() {
                 this.overridableFeatures_ = null;
                 this.bitField0_ &= -3;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FeatureSetDefaults.FeatureSetEditionDefaultOrBuilder
+            @Override
             public boolean hasFixedFeatures() {
                 return (this.bitField0_ & 4) != 0;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FeatureSetDefaults.FeatureSetEditionDefaultOrBuilder
+            @Override
             public FeatureSet getFixedFeatures() {
                 FeatureSet featureSet = this.fixedFeatures_;
                 return featureSet == null ? FeatureSet.getDefaultInstance() : featureSet;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void setFixedFeatures(FeatureSet value) {
                 value.getClass();
                 this.fixedFeatures_ = value;
                 this.bitField0_ |= 4;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void mergeFixedFeatures(FeatureSet value) {
                 value.getClass();
                 FeatureSet featureSet = this.fixedFeatures_;
@@ -16902,7 +16259,6 @@ public final class DescriptorProtos {
                 this.bitField0_ |= 4;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void clearFixedFeatures() {
                 this.fixedFeatures_ = null;
                 this.bitField0_ &= -5;
@@ -16964,9 +16320,8 @@ public final class DescriptorProtos {
                 return DEFAULT_INSTANCE.createBuilder(prototype);
             }
 
-            /* loaded from: classes2.dex */
             public static final class Builder extends GeneratedMessageLite.Builder<FeatureSetEditionDefault, Builder> implements FeatureSetEditionDefaultOrBuilder {
-                /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
+                Builder(AnonymousClass1 anonymousClass1) {
                     this();
                 }
 
@@ -16974,12 +16329,12 @@ public final class DescriptorProtos {
                     super(FeatureSetEditionDefault.DEFAULT_INSTANCE);
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FeatureSetDefaults.FeatureSetEditionDefaultOrBuilder
+                @Override
                 public boolean hasEdition() {
                     return ((FeatureSetEditionDefault) this.instance).hasEdition();
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FeatureSetDefaults.FeatureSetEditionDefaultOrBuilder
+                @Override
                 public Edition getEdition() {
                     return ((FeatureSetEditionDefault) this.instance).getEdition();
                 }
@@ -16996,12 +16351,12 @@ public final class DescriptorProtos {
                     return this;
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FeatureSetDefaults.FeatureSetEditionDefaultOrBuilder
+                @Override
                 public boolean hasOverridableFeatures() {
                     return ((FeatureSetEditionDefault) this.instance).hasOverridableFeatures();
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FeatureSetDefaults.FeatureSetEditionDefaultOrBuilder
+                @Override
                 public FeatureSet getOverridableFeatures() {
                     return ((FeatureSetEditionDefault) this.instance).getOverridableFeatures();
                 }
@@ -17030,12 +16385,12 @@ public final class DescriptorProtos {
                     return this;
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FeatureSetDefaults.FeatureSetEditionDefaultOrBuilder
+                @Override
                 public boolean hasFixedFeatures() {
                     return ((FeatureSetEditionDefault) this.instance).hasFixedFeatures();
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FeatureSetDefaults.FeatureSetEditionDefaultOrBuilder
+                @Override
                 public FeatureSet getFixedFeatures() {
                     return ((FeatureSetEditionDefault) this.instance).getFixedFeatures();
                 }
@@ -17065,7 +16420,7 @@ public final class DescriptorProtos {
                 }
             }
 
-            @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite
+            @Override
             protected final Object dynamicMethod(GeneratedMessageLite.MethodToInvoke method, Object arg0, Object arg1) {
                 Parser parser;
                 switch (AnonymousClass1.$SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[method.ordinal()]) {
@@ -17115,7 +16470,7 @@ public final class DescriptorProtos {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FeatureSetDefaultsOrBuilder
+        @Override
         public List<FeatureSetEditionDefault> getDefaultsList() {
             return this.defaults_;
         }
@@ -17124,12 +16479,12 @@ public final class DescriptorProtos {
             return this.defaults_;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FeatureSetDefaultsOrBuilder
+        @Override
         public int getDefaultsCount() {
             return this.defaults_.size();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FeatureSetDefaultsOrBuilder
+        @Override
         public FeatureSetEditionDefault getDefaults(int index) {
             return this.defaults_.get(index);
         }
@@ -17146,85 +16501,75 @@ public final class DescriptorProtos {
             this.defaults_ = GeneratedMessageLite.mutableCopy(protobufList);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setDefaults(int index, FeatureSetEditionDefault value) {
             value.getClass();
             ensureDefaultsIsMutable();
             this.defaults_.set(index, value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addDefaults(FeatureSetEditionDefault value) {
             value.getClass();
             ensureDefaultsIsMutable();
             this.defaults_.add(value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addDefaults(int index, FeatureSetEditionDefault value) {
             value.getClass();
             ensureDefaultsIsMutable();
             this.defaults_.add(index, value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addAllDefaults(Iterable<? extends FeatureSetEditionDefault> values) {
             ensureDefaultsIsMutable();
             AbstractMessageLite.addAll(values, this.defaults_);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearDefaults() {
             this.defaults_ = emptyProtobufList();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void removeDefaults(int index) {
             ensureDefaultsIsMutable();
             this.defaults_.remove(index);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FeatureSetDefaultsOrBuilder
+        @Override
         public boolean hasMinimumEdition() {
             return (this.bitField0_ & 1) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FeatureSetDefaultsOrBuilder
+        @Override
         public Edition getMinimumEdition() {
             Edition forNumber = Edition.forNumber(this.minimumEdition_);
             return forNumber == null ? Edition.EDITION_UNKNOWN : forNumber;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setMinimumEdition(Edition value) {
             this.minimumEdition_ = value.getNumber();
             this.bitField0_ |= 1;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearMinimumEdition() {
             this.bitField0_ &= -2;
             this.minimumEdition_ = 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FeatureSetDefaultsOrBuilder
+        @Override
         public boolean hasMaximumEdition() {
             return (this.bitField0_ & 2) != 0;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FeatureSetDefaultsOrBuilder
+        @Override
         public Edition getMaximumEdition() {
             Edition forNumber = Edition.forNumber(this.maximumEdition_);
             return forNumber == null ? Edition.EDITION_UNKNOWN : forNumber;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setMaximumEdition(Edition value) {
             this.maximumEdition_ = value.getNumber();
             this.bitField0_ |= 2;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearMaximumEdition() {
             this.bitField0_ &= -3;
             this.maximumEdition_ = 0;
@@ -17286,9 +16631,8 @@ public final class DescriptorProtos {
             return DEFAULT_INSTANCE.createBuilder(prototype);
         }
 
-        /* loaded from: classes2.dex */
         public static final class Builder extends GeneratedMessageLite.Builder<FeatureSetDefaults, Builder> implements FeatureSetDefaultsOrBuilder {
-            /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
+            Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
 
@@ -17296,17 +16640,17 @@ public final class DescriptorProtos {
                 super(FeatureSetDefaults.DEFAULT_INSTANCE);
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FeatureSetDefaultsOrBuilder
+            @Override
             public List<FeatureSetEditionDefault> getDefaultsList() {
                 return Collections.unmodifiableList(((FeatureSetDefaults) this.instance).getDefaultsList());
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FeatureSetDefaultsOrBuilder
+            @Override
             public int getDefaultsCount() {
                 return ((FeatureSetDefaults) this.instance).getDefaultsCount();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FeatureSetDefaultsOrBuilder
+            @Override
             public FeatureSetEditionDefault getDefaults(int index) {
                 return ((FeatureSetDefaults) this.instance).getDefaults(index);
             }
@@ -17365,12 +16709,12 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FeatureSetDefaultsOrBuilder
+            @Override
             public boolean hasMinimumEdition() {
                 return ((FeatureSetDefaults) this.instance).hasMinimumEdition();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FeatureSetDefaultsOrBuilder
+            @Override
             public Edition getMinimumEdition() {
                 return ((FeatureSetDefaults) this.instance).getMinimumEdition();
             }
@@ -17387,12 +16731,12 @@ public final class DescriptorProtos {
                 return this;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FeatureSetDefaultsOrBuilder
+            @Override
             public boolean hasMaximumEdition() {
                 return ((FeatureSetDefaults) this.instance).hasMaximumEdition();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.FeatureSetDefaultsOrBuilder
+            @Override
             public Edition getMaximumEdition() {
                 return ((FeatureSetDefaults) this.instance).getMaximumEdition();
             }
@@ -17410,7 +16754,7 @@ public final class DescriptorProtos {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite
+        @Override
         protected final Object dynamicMethod(GeneratedMessageLite.MethodToInvoke method, Object arg0, Object arg1) {
             Parser parser;
             switch (AnonymousClass1.$SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[method.ordinal()]) {
@@ -17460,14 +16804,12 @@ public final class DescriptorProtos {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static final class SourceCodeInfo extends GeneratedMessageLite<SourceCodeInfo, Builder> implements SourceCodeInfoOrBuilder {
         private static final SourceCodeInfo DEFAULT_INSTANCE;
         public static final int LOCATION_FIELD_NUMBER = 1;
         private static volatile Parser<SourceCodeInfo> PARSER;
         private Internal.ProtobufList<Location> location_ = emptyProtobufList();
 
-        /* loaded from: classes2.dex */
         public interface LocationOrBuilder extends MessageLiteOrBuilder {
             String getLeadingComments();
 
@@ -17505,7 +16847,6 @@ public final class DescriptorProtos {
         private SourceCodeInfo() {
         }
 
-        /* loaded from: classes2.dex */
         public static final class Location extends GeneratedMessageLite<Location, Builder> implements LocationOrBuilder {
             private static final Location DEFAULT_INSTANCE;
             public static final int LEADING_COMMENTS_FIELD_NUMBER = 3;
@@ -17526,17 +16867,17 @@ public final class DescriptorProtos {
             private Location() {
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.SourceCodeInfo.LocationOrBuilder
+            @Override
             public List<Integer> getPathList() {
                 return this.path_;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.SourceCodeInfo.LocationOrBuilder
+            @Override
             public int getPathCount() {
                 return this.path_.size();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.SourceCodeInfo.LocationOrBuilder
+            @Override
             public int getPath(int index) {
                 return this.path_.getInt(index);
             }
@@ -17549,40 +16890,36 @@ public final class DescriptorProtos {
                 this.path_ = GeneratedMessageLite.mutableCopy(intList);
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void setPath(int index, int value) {
                 ensurePathIsMutable();
                 this.path_.setInt(index, value);
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void addPath(int value) {
                 ensurePathIsMutable();
                 this.path_.addInt(value);
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void addAllPath(Iterable<? extends Integer> values) {
                 ensurePathIsMutable();
                 AbstractMessageLite.addAll(values, this.path_);
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void clearPath() {
                 this.path_ = emptyIntList();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.SourceCodeInfo.LocationOrBuilder
+            @Override
             public List<Integer> getSpanList() {
                 return this.span_;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.SourceCodeInfo.LocationOrBuilder
+            @Override
             public int getSpanCount() {
                 return this.span_.size();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.SourceCodeInfo.LocationOrBuilder
+            @Override
             public int getSpan(int index) {
                 return this.span_.getInt(index);
             }
@@ -17595,113 +16932,103 @@ public final class DescriptorProtos {
                 this.span_ = GeneratedMessageLite.mutableCopy(intList);
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void setSpan(int index, int value) {
                 ensureSpanIsMutable();
                 this.span_.setInt(index, value);
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void addSpan(int value) {
                 ensureSpanIsMutable();
                 this.span_.addInt(value);
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void addAllSpan(Iterable<? extends Integer> values) {
                 ensureSpanIsMutable();
                 AbstractMessageLite.addAll(values, this.span_);
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void clearSpan() {
                 this.span_ = emptyIntList();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.SourceCodeInfo.LocationOrBuilder
+            @Override
             public boolean hasLeadingComments() {
                 return (this.bitField0_ & 1) != 0;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.SourceCodeInfo.LocationOrBuilder
+            @Override
             public String getLeadingComments() {
                 return this.leadingComments_;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.SourceCodeInfo.LocationOrBuilder
+            @Override
             public ByteString getLeadingCommentsBytes() {
                 return ByteString.copyFromUtf8(this.leadingComments_);
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void setLeadingComments(String value) {
                 value.getClass();
                 this.bitField0_ |= 1;
                 this.leadingComments_ = value;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void clearLeadingComments() {
                 this.bitField0_ &= -2;
                 this.leadingComments_ = getDefaultInstance().getLeadingComments();
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void setLeadingCommentsBytes(ByteString value) {
                 this.leadingComments_ = value.toStringUtf8();
                 this.bitField0_ |= 1;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.SourceCodeInfo.LocationOrBuilder
+            @Override
             public boolean hasTrailingComments() {
                 return (this.bitField0_ & 2) != 0;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.SourceCodeInfo.LocationOrBuilder
+            @Override
             public String getTrailingComments() {
                 return this.trailingComments_;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.SourceCodeInfo.LocationOrBuilder
+            @Override
             public ByteString getTrailingCommentsBytes() {
                 return ByteString.copyFromUtf8(this.trailingComments_);
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void setTrailingComments(String value) {
                 value.getClass();
                 this.bitField0_ |= 2;
                 this.trailingComments_ = value;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void clearTrailingComments() {
                 this.bitField0_ &= -3;
                 this.trailingComments_ = getDefaultInstance().getTrailingComments();
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void setTrailingCommentsBytes(ByteString value) {
                 this.trailingComments_ = value.toStringUtf8();
                 this.bitField0_ |= 2;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.SourceCodeInfo.LocationOrBuilder
+            @Override
             public List<String> getLeadingDetachedCommentsList() {
                 return this.leadingDetachedComments_;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.SourceCodeInfo.LocationOrBuilder
+            @Override
             public int getLeadingDetachedCommentsCount() {
                 return this.leadingDetachedComments_.size();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.SourceCodeInfo.LocationOrBuilder
+            @Override
             public String getLeadingDetachedComments(int index) {
                 return this.leadingDetachedComments_.get(index);
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.SourceCodeInfo.LocationOrBuilder
+            @Override
             public ByteString getLeadingDetachedCommentsBytes(int index) {
                 return ByteString.copyFromUtf8(this.leadingDetachedComments_.get(index));
             }
@@ -17714,32 +17041,27 @@ public final class DescriptorProtos {
                 this.leadingDetachedComments_ = GeneratedMessageLite.mutableCopy(protobufList);
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void setLeadingDetachedComments(int index, String value) {
                 value.getClass();
                 ensureLeadingDetachedCommentsIsMutable();
                 this.leadingDetachedComments_.set(index, value);
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void addLeadingDetachedComments(String value) {
                 value.getClass();
                 ensureLeadingDetachedCommentsIsMutable();
                 this.leadingDetachedComments_.add(value);
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void addAllLeadingDetachedComments(Iterable<String> values) {
                 ensureLeadingDetachedCommentsIsMutable();
                 AbstractMessageLite.addAll(values, this.leadingDetachedComments_);
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void clearLeadingDetachedComments() {
                 this.leadingDetachedComments_ = GeneratedMessageLite.emptyProtobufList();
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void addLeadingDetachedCommentsBytes(ByteString value) {
                 ensureLeadingDetachedCommentsIsMutable();
                 this.leadingDetachedComments_.add(value.toStringUtf8());
@@ -17801,9 +17123,8 @@ public final class DescriptorProtos {
                 return DEFAULT_INSTANCE.createBuilder(prototype);
             }
 
-            /* loaded from: classes2.dex */
             public static final class Builder extends GeneratedMessageLite.Builder<Location, Builder> implements LocationOrBuilder {
-                /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
+                Builder(AnonymousClass1 anonymousClass1) {
                     this();
                 }
 
@@ -17811,17 +17132,17 @@ public final class DescriptorProtos {
                     super(Location.DEFAULT_INSTANCE);
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.SourceCodeInfo.LocationOrBuilder
+                @Override
                 public List<Integer> getPathList() {
                     return Collections.unmodifiableList(((Location) this.instance).getPathList());
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.SourceCodeInfo.LocationOrBuilder
+                @Override
                 public int getPathCount() {
                     return ((Location) this.instance).getPathCount();
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.SourceCodeInfo.LocationOrBuilder
+                @Override
                 public int getPath(int index) {
                     return ((Location) this.instance).getPath(index);
                 }
@@ -17850,17 +17171,17 @@ public final class DescriptorProtos {
                     return this;
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.SourceCodeInfo.LocationOrBuilder
+                @Override
                 public List<Integer> getSpanList() {
                     return Collections.unmodifiableList(((Location) this.instance).getSpanList());
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.SourceCodeInfo.LocationOrBuilder
+                @Override
                 public int getSpanCount() {
                     return ((Location) this.instance).getSpanCount();
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.SourceCodeInfo.LocationOrBuilder
+                @Override
                 public int getSpan(int index) {
                     return ((Location) this.instance).getSpan(index);
                 }
@@ -17889,17 +17210,17 @@ public final class DescriptorProtos {
                     return this;
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.SourceCodeInfo.LocationOrBuilder
+                @Override
                 public boolean hasLeadingComments() {
                     return ((Location) this.instance).hasLeadingComments();
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.SourceCodeInfo.LocationOrBuilder
+                @Override
                 public String getLeadingComments() {
                     return ((Location) this.instance).getLeadingComments();
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.SourceCodeInfo.LocationOrBuilder
+                @Override
                 public ByteString getLeadingCommentsBytes() {
                     return ((Location) this.instance).getLeadingCommentsBytes();
                 }
@@ -17922,17 +17243,17 @@ public final class DescriptorProtos {
                     return this;
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.SourceCodeInfo.LocationOrBuilder
+                @Override
                 public boolean hasTrailingComments() {
                     return ((Location) this.instance).hasTrailingComments();
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.SourceCodeInfo.LocationOrBuilder
+                @Override
                 public String getTrailingComments() {
                     return ((Location) this.instance).getTrailingComments();
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.SourceCodeInfo.LocationOrBuilder
+                @Override
                 public ByteString getTrailingCommentsBytes() {
                     return ((Location) this.instance).getTrailingCommentsBytes();
                 }
@@ -17955,22 +17276,22 @@ public final class DescriptorProtos {
                     return this;
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.SourceCodeInfo.LocationOrBuilder
+                @Override
                 public List<String> getLeadingDetachedCommentsList() {
                     return Collections.unmodifiableList(((Location) this.instance).getLeadingDetachedCommentsList());
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.SourceCodeInfo.LocationOrBuilder
+                @Override
                 public int getLeadingDetachedCommentsCount() {
                     return ((Location) this.instance).getLeadingDetachedCommentsCount();
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.SourceCodeInfo.LocationOrBuilder
+                @Override
                 public String getLeadingDetachedComments(int index) {
                     return ((Location) this.instance).getLeadingDetachedComments(index);
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.SourceCodeInfo.LocationOrBuilder
+                @Override
                 public ByteString getLeadingDetachedCommentsBytes(int index) {
                     return ((Location) this.instance).getLeadingDetachedCommentsBytes(index);
                 }
@@ -18006,7 +17327,7 @@ public final class DescriptorProtos {
                 }
             }
 
-            @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite
+            @Override
             protected final Object dynamicMethod(GeneratedMessageLite.MethodToInvoke method, Object arg0, Object arg1) {
                 Parser parser;
                 switch (AnonymousClass1.$SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[method.ordinal()]) {
@@ -18055,7 +17376,7 @@ public final class DescriptorProtos {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.SourceCodeInfoOrBuilder
+        @Override
         public List<Location> getLocationList() {
             return this.location_;
         }
@@ -18064,12 +17385,12 @@ public final class DescriptorProtos {
             return this.location_;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.SourceCodeInfoOrBuilder
+        @Override
         public int getLocationCount() {
             return this.location_.size();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.SourceCodeInfoOrBuilder
+        @Override
         public Location getLocation(int index) {
             return this.location_.get(index);
         }
@@ -18086,39 +17407,33 @@ public final class DescriptorProtos {
             this.location_ = GeneratedMessageLite.mutableCopy(protobufList);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setLocation(int index, Location value) {
             value.getClass();
             ensureLocationIsMutable();
             this.location_.set(index, value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addLocation(Location value) {
             value.getClass();
             ensureLocationIsMutable();
             this.location_.add(value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addLocation(int index, Location value) {
             value.getClass();
             ensureLocationIsMutable();
             this.location_.add(index, value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addAllLocation(Iterable<? extends Location> values) {
             ensureLocationIsMutable();
             AbstractMessageLite.addAll(values, this.location_);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearLocation() {
             this.location_ = emptyProtobufList();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void removeLocation(int index) {
             ensureLocationIsMutable();
             this.location_.remove(index);
@@ -18180,9 +17495,8 @@ public final class DescriptorProtos {
             return DEFAULT_INSTANCE.createBuilder(prototype);
         }
 
-        /* loaded from: classes2.dex */
         public static final class Builder extends GeneratedMessageLite.Builder<SourceCodeInfo, Builder> implements SourceCodeInfoOrBuilder {
-            /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
+            Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
 
@@ -18190,17 +17504,17 @@ public final class DescriptorProtos {
                 super(SourceCodeInfo.DEFAULT_INSTANCE);
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.SourceCodeInfoOrBuilder
+            @Override
             public List<Location> getLocationList() {
                 return Collections.unmodifiableList(((SourceCodeInfo) this.instance).getLocationList());
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.SourceCodeInfoOrBuilder
+            @Override
             public int getLocationCount() {
                 return ((SourceCodeInfo) this.instance).getLocationCount();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.SourceCodeInfoOrBuilder
+            @Override
             public Location getLocation(int index) {
                 return ((SourceCodeInfo) this.instance).getLocation(index);
             }
@@ -18260,7 +17574,7 @@ public final class DescriptorProtos {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite
+        @Override
         protected final Object dynamicMethod(GeneratedMessageLite.MethodToInvoke method, Object arg0, Object arg1) {
             Parser parser;
             switch (AnonymousClass1.$SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[method.ordinal()]) {
@@ -18309,14 +17623,12 @@ public final class DescriptorProtos {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static final class GeneratedCodeInfo extends GeneratedMessageLite<GeneratedCodeInfo, Builder> implements GeneratedCodeInfoOrBuilder {
         public static final int ANNOTATION_FIELD_NUMBER = 1;
         private static final GeneratedCodeInfo DEFAULT_INSTANCE;
         private static volatile Parser<GeneratedCodeInfo> PARSER;
         private Internal.ProtobufList<Annotation> annotation_ = emptyProtobufList();
 
-        /* loaded from: classes2.dex */
         public interface AnnotationOrBuilder extends MessageLiteOrBuilder {
             int getBegin();
 
@@ -18346,7 +17658,6 @@ public final class DescriptorProtos {
         private GeneratedCodeInfo() {
         }
 
-        /* loaded from: classes2.dex */
         public static final class Annotation extends GeneratedMessageLite<Annotation, Builder> implements AnnotationOrBuilder {
             public static final int BEGIN_FIELD_NUMBER = 3;
             private static final Annotation DEFAULT_INSTANCE;
@@ -18366,25 +17677,23 @@ public final class DescriptorProtos {
             private Annotation() {
             }
 
-            /* loaded from: classes2.dex */
             public enum Semantic implements Internal.EnumLite {
                 NONE(0),
                 SET(1),
                 ALIAS(2);
-                
+
                 public static final int ALIAS_VALUE = 2;
                 public static final int NONE_VALUE = 0;
                 public static final int SET_VALUE = 1;
-                private static final Internal.EnumLiteMap<Semantic> internalValueMap = new Internal.EnumLiteMap<Semantic>() { // from class: androidx.datastore.preferences.protobuf.DescriptorProtos.GeneratedCodeInfo.Annotation.Semantic.1
-                    /* JADX WARN: Can't rename method to resolve collision */
-                    @Override // androidx.datastore.preferences.protobuf.Internal.EnumLiteMap
+                private static final Internal.EnumLiteMap<Semantic> internalValueMap = new Internal.EnumLiteMap<Semantic>() {
+                    @Override
                     public Semantic findValueByNumber(int number) {
                         return Semantic.forNumber(number);
                     }
                 };
                 private final int value;
 
-                @Override // androidx.datastore.preferences.protobuf.Internal.EnumLite
+                @Override
                 public final int getNumber() {
                     return this.value;
                 }
@@ -18415,15 +17724,13 @@ public final class DescriptorProtos {
                     return SemanticVerifier.INSTANCE;
                 }
 
-                /* JADX INFO: Access modifiers changed from: private */
-                /* loaded from: classes2.dex */
-                public static final class SemanticVerifier implements Internal.EnumVerifier {
+                private static final class SemanticVerifier implements Internal.EnumVerifier {
                     static final Internal.EnumVerifier INSTANCE = new SemanticVerifier();
 
                     private SemanticVerifier() {
                     }
 
-                    @Override // androidx.datastore.preferences.protobuf.Internal.EnumVerifier
+                    @Override
                     public boolean isInRange(int number) {
                         return Semantic.forNumber(number) != null;
                     }
@@ -18434,17 +17741,17 @@ public final class DescriptorProtos {
                 }
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.GeneratedCodeInfo.AnnotationOrBuilder
+            @Override
             public List<Integer> getPathList() {
                 return this.path_;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.GeneratedCodeInfo.AnnotationOrBuilder
+            @Override
             public int getPathCount() {
                 return this.path_.size();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.GeneratedCodeInfo.AnnotationOrBuilder
+            @Override
             public int getPath(int index) {
                 return this.path_.getInt(index);
             }
@@ -18457,125 +17764,112 @@ public final class DescriptorProtos {
                 this.path_ = GeneratedMessageLite.mutableCopy(intList);
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void setPath(int index, int value) {
                 ensurePathIsMutable();
                 this.path_.setInt(index, value);
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void addPath(int value) {
                 ensurePathIsMutable();
                 this.path_.addInt(value);
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void addAllPath(Iterable<? extends Integer> values) {
                 ensurePathIsMutable();
                 AbstractMessageLite.addAll(values, this.path_);
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void clearPath() {
                 this.path_ = emptyIntList();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.GeneratedCodeInfo.AnnotationOrBuilder
+            @Override
             public boolean hasSourceFile() {
                 return (this.bitField0_ & 1) != 0;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.GeneratedCodeInfo.AnnotationOrBuilder
+            @Override
             public String getSourceFile() {
                 return this.sourceFile_;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.GeneratedCodeInfo.AnnotationOrBuilder
+            @Override
             public ByteString getSourceFileBytes() {
                 return ByteString.copyFromUtf8(this.sourceFile_);
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void setSourceFile(String value) {
                 value.getClass();
                 this.bitField0_ |= 1;
                 this.sourceFile_ = value;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void clearSourceFile() {
                 this.bitField0_ &= -2;
                 this.sourceFile_ = getDefaultInstance().getSourceFile();
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void setSourceFileBytes(ByteString value) {
                 this.sourceFile_ = value.toStringUtf8();
                 this.bitField0_ |= 1;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.GeneratedCodeInfo.AnnotationOrBuilder
+            @Override
             public boolean hasBegin() {
                 return (this.bitField0_ & 2) != 0;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.GeneratedCodeInfo.AnnotationOrBuilder
+            @Override
             public int getBegin() {
                 return this.begin_;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void setBegin(int value) {
                 this.bitField0_ |= 2;
                 this.begin_ = value;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void clearBegin() {
                 this.bitField0_ &= -3;
                 this.begin_ = 0;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.GeneratedCodeInfo.AnnotationOrBuilder
+            @Override
             public boolean hasEnd() {
                 return (this.bitField0_ & 4) != 0;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.GeneratedCodeInfo.AnnotationOrBuilder
+            @Override
             public int getEnd() {
                 return this.end_;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void setEnd(int value) {
                 this.bitField0_ |= 4;
                 this.end_ = value;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void clearEnd() {
                 this.bitField0_ &= -5;
                 this.end_ = 0;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.GeneratedCodeInfo.AnnotationOrBuilder
+            @Override
             public boolean hasSemantic() {
                 return (this.bitField0_ & 8) != 0;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.GeneratedCodeInfo.AnnotationOrBuilder
+            @Override
             public Semantic getSemantic() {
                 Semantic forNumber = Semantic.forNumber(this.semantic_);
                 return forNumber == null ? Semantic.NONE : forNumber;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void setSemantic(Semantic value) {
                 this.semantic_ = value.getNumber();
                 this.bitField0_ |= 8;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public void clearSemantic() {
                 this.bitField0_ &= -9;
                 this.semantic_ = 0;
@@ -18637,9 +17931,8 @@ public final class DescriptorProtos {
                 return DEFAULT_INSTANCE.createBuilder(prototype);
             }
 
-            /* loaded from: classes2.dex */
             public static final class Builder extends GeneratedMessageLite.Builder<Annotation, Builder> implements AnnotationOrBuilder {
-                /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
+                Builder(AnonymousClass1 anonymousClass1) {
                     this();
                 }
 
@@ -18647,17 +17940,17 @@ public final class DescriptorProtos {
                     super(Annotation.DEFAULT_INSTANCE);
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.GeneratedCodeInfo.AnnotationOrBuilder
+                @Override
                 public List<Integer> getPathList() {
                     return Collections.unmodifiableList(((Annotation) this.instance).getPathList());
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.GeneratedCodeInfo.AnnotationOrBuilder
+                @Override
                 public int getPathCount() {
                     return ((Annotation) this.instance).getPathCount();
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.GeneratedCodeInfo.AnnotationOrBuilder
+                @Override
                 public int getPath(int index) {
                     return ((Annotation) this.instance).getPath(index);
                 }
@@ -18686,17 +17979,17 @@ public final class DescriptorProtos {
                     return this;
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.GeneratedCodeInfo.AnnotationOrBuilder
+                @Override
                 public boolean hasSourceFile() {
                     return ((Annotation) this.instance).hasSourceFile();
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.GeneratedCodeInfo.AnnotationOrBuilder
+                @Override
                 public String getSourceFile() {
                     return ((Annotation) this.instance).getSourceFile();
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.GeneratedCodeInfo.AnnotationOrBuilder
+                @Override
                 public ByteString getSourceFileBytes() {
                     return ((Annotation) this.instance).getSourceFileBytes();
                 }
@@ -18719,12 +18012,12 @@ public final class DescriptorProtos {
                     return this;
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.GeneratedCodeInfo.AnnotationOrBuilder
+                @Override
                 public boolean hasBegin() {
                     return ((Annotation) this.instance).hasBegin();
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.GeneratedCodeInfo.AnnotationOrBuilder
+                @Override
                 public int getBegin() {
                     return ((Annotation) this.instance).getBegin();
                 }
@@ -18741,12 +18034,12 @@ public final class DescriptorProtos {
                     return this;
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.GeneratedCodeInfo.AnnotationOrBuilder
+                @Override
                 public boolean hasEnd() {
                     return ((Annotation) this.instance).hasEnd();
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.GeneratedCodeInfo.AnnotationOrBuilder
+                @Override
                 public int getEnd() {
                     return ((Annotation) this.instance).getEnd();
                 }
@@ -18763,12 +18056,12 @@ public final class DescriptorProtos {
                     return this;
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.GeneratedCodeInfo.AnnotationOrBuilder
+                @Override
                 public boolean hasSemantic() {
                     return ((Annotation) this.instance).hasSemantic();
                 }
 
-                @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.GeneratedCodeInfo.AnnotationOrBuilder
+                @Override
                 public Semantic getSemantic() {
                     return ((Annotation) this.instance).getSemantic();
                 }
@@ -18786,7 +18079,7 @@ public final class DescriptorProtos {
                 }
             }
 
-            @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite
+            @Override
             protected final Object dynamicMethod(GeneratedMessageLite.MethodToInvoke method, Object arg0, Object arg1) {
                 Parser parser;
                 switch (AnonymousClass1.$SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[method.ordinal()]) {
@@ -18835,7 +18128,7 @@ public final class DescriptorProtos {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.GeneratedCodeInfoOrBuilder
+        @Override
         public List<Annotation> getAnnotationList() {
             return this.annotation_;
         }
@@ -18844,12 +18137,12 @@ public final class DescriptorProtos {
             return this.annotation_;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.GeneratedCodeInfoOrBuilder
+        @Override
         public int getAnnotationCount() {
             return this.annotation_.size();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.GeneratedCodeInfoOrBuilder
+        @Override
         public Annotation getAnnotation(int index) {
             return this.annotation_.get(index);
         }
@@ -18866,39 +18159,33 @@ public final class DescriptorProtos {
             this.annotation_ = GeneratedMessageLite.mutableCopy(protobufList);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setAnnotation(int index, Annotation value) {
             value.getClass();
             ensureAnnotationIsMutable();
             this.annotation_.set(index, value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addAnnotation(Annotation value) {
             value.getClass();
             ensureAnnotationIsMutable();
             this.annotation_.add(value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addAnnotation(int index, Annotation value) {
             value.getClass();
             ensureAnnotationIsMutable();
             this.annotation_.add(index, value);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void addAllAnnotation(Iterable<? extends Annotation> values) {
             ensureAnnotationIsMutable();
             AbstractMessageLite.addAll(values, this.annotation_);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void clearAnnotation() {
             this.annotation_ = emptyProtobufList();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void removeAnnotation(int index) {
             ensureAnnotationIsMutable();
             this.annotation_.remove(index);
@@ -18960,9 +18247,8 @@ public final class DescriptorProtos {
             return DEFAULT_INSTANCE.createBuilder(prototype);
         }
 
-        /* loaded from: classes2.dex */
         public static final class Builder extends GeneratedMessageLite.Builder<GeneratedCodeInfo, Builder> implements GeneratedCodeInfoOrBuilder {
-            /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
+            Builder(AnonymousClass1 anonymousClass1) {
                 this();
             }
 
@@ -18970,17 +18256,17 @@ public final class DescriptorProtos {
                 super(GeneratedCodeInfo.DEFAULT_INSTANCE);
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.GeneratedCodeInfoOrBuilder
+            @Override
             public List<Annotation> getAnnotationList() {
                 return Collections.unmodifiableList(((GeneratedCodeInfo) this.instance).getAnnotationList());
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.GeneratedCodeInfoOrBuilder
+            @Override
             public int getAnnotationCount() {
                 return ((GeneratedCodeInfo) this.instance).getAnnotationCount();
             }
 
-            @Override // androidx.datastore.preferences.protobuf.DescriptorProtos.GeneratedCodeInfoOrBuilder
+            @Override
             public Annotation getAnnotation(int index) {
                 return ((GeneratedCodeInfo) this.instance).getAnnotation(index);
             }
@@ -19040,7 +18326,7 @@ public final class DescriptorProtos {
             }
         }
 
-        @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite
+        @Override
         protected final Object dynamicMethod(GeneratedMessageLite.MethodToInvoke method, Object arg0, Object arg1) {
             Parser parser;
             switch (AnonymousClass1.$SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[method.ordinal()]) {

@@ -4,9 +4,7 @@ import androidx.datastore.preferences.protobuf.Internal;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.RandomAccess;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes2.dex */
-public final class DoubleArrayList extends AbstractProtobufList<Double> implements Internal.DoubleList, RandomAccess, PrimitiveNonBoxingCollection {
+final class DoubleArrayList extends AbstractProtobufList<Double> implements Internal.DoubleList, RandomAccess, PrimitiveNonBoxingCollection {
     private static final DoubleArrayList EMPTY_LIST = new DoubleArrayList(new double[0], 0, false);
     private double[] array;
     private int size;
@@ -15,8 +13,7 @@ public final class DoubleArrayList extends AbstractProtobufList<Double> implemen
         return EMPTY_LIST;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public DoubleArrayList() {
+    DoubleArrayList() {
         this(new double[10], 0, true);
     }
 
@@ -26,7 +23,7 @@ public final class DoubleArrayList extends AbstractProtobufList<Double> implemen
         this.size = size;
     }
 
-    @Override // java.util.AbstractList
+    @Override
     protected void removeRange(int fromIndex, int toIndex) {
         ensureIsMutable();
         if (toIndex < fromIndex) {
@@ -38,7 +35,7 @@ public final class DoubleArrayList extends AbstractProtobufList<Double> implemen
         this.modCount++;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.Collection, java.util.List
+    @Override
     public boolean equals(Object o) {
         if (this == o) {
             return true;
@@ -59,7 +56,7 @@ public final class DoubleArrayList extends AbstractProtobufList<Double> implemen
         return true;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.Collection, java.util.List
+    @Override
     public int hashCode() {
         int i = 1;
         for (int i2 = 0; i2 < this.size; i2++) {
@@ -68,8 +65,7 @@ public final class DoubleArrayList extends AbstractProtobufList<Double> implemen
         return i;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Internal.ProtobufList, androidx.datastore.preferences.protobuf.Internal.BooleanList
-    /* renamed from: mutableCopyWithCapacity */
+    @Override
     public Internal.ProtobufList<Double> mutableCopyWithCapacity2(int capacity) {
         if (capacity < this.size) {
             throw new IllegalArgumentException();
@@ -77,18 +73,18 @@ public final class DoubleArrayList extends AbstractProtobufList<Double> implemen
         return new DoubleArrayList(Arrays.copyOf(this.array, capacity), this.size, true);
     }
 
-    @Override // java.util.AbstractList, java.util.List
+    @Override
     public Double get(int index) {
         return Double.valueOf(getDouble(index));
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Internal.DoubleList
+    @Override
     public double getDouble(int index) {
         ensureIndexInRange(index);
         return this.array[index];
     }
 
-    @Override // java.util.AbstractList, java.util.List
+    @Override
     public int indexOf(Object element) {
         if (element instanceof Double) {
             double doubleValue = ((Double) element).doubleValue();
@@ -103,22 +99,22 @@ public final class DoubleArrayList extends AbstractProtobufList<Double> implemen
         return -1;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override
     public boolean contains(Object element) {
         return indexOf(element) != -1;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override
     public int size() {
         return this.size;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.List
+    @Override
     public Double set(int index, Double element) {
         return Double.valueOf(setDouble(index, element.doubleValue()));
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Internal.DoubleList
+    @Override
     public double setDouble(int index, double element) {
         ensureIsMutable();
         ensureIndexInRange(index);
@@ -128,18 +124,18 @@ public final class DoubleArrayList extends AbstractProtobufList<Double> implemen
         return d;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override
     public boolean add(Double element) {
         addDouble(element.doubleValue());
         return true;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.List
+    @Override
     public void add(int index, Double element) {
         addDouble(index, element.doubleValue());
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Internal.DoubleList
+    @Override
     public void addDouble(double element) {
         ensureIsMutable();
         int i = this.size;
@@ -175,7 +171,7 @@ public final class DoubleArrayList extends AbstractProtobufList<Double> implemen
         this.modCount++;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.AbstractProtobufList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override
     public boolean addAll(Collection<? extends Double> collection) {
         ensureIsMutable();
         Internal.checkNotNull(collection);
@@ -202,7 +198,7 @@ public final class DoubleArrayList extends AbstractProtobufList<Double> implemen
         return true;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.List
+    @Override
     public Double remove(int index) {
         int i;
         ensureIsMutable();

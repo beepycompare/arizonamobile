@@ -4,10 +4,8 @@ import android.content.Context;
 import android.util.AttributeSet;
 import android.view.LayoutInflater;
 import android.view.View;
-/* loaded from: classes2.dex */
 public final class LayoutInflaterCompat {
 
-    /* loaded from: classes2.dex */
     static class Factory2Wrapper implements LayoutInflater.Factory2 {
         final LayoutInflaterFactory mDelegateFactory;
 
@@ -15,12 +13,12 @@ public final class LayoutInflaterCompat {
             this.mDelegateFactory = layoutInflaterFactory;
         }
 
-        @Override // android.view.LayoutInflater.Factory
+        @Override
         public View onCreateView(String str, Context context, AttributeSet attributeSet) {
             return this.mDelegateFactory.onCreateView(null, str, context, attributeSet);
         }
 
-        @Override // android.view.LayoutInflater.Factory2
+        @Override
         public View onCreateView(View view, String str, Context context, AttributeSet attributeSet) {
             return this.mDelegateFactory.onCreateView(view, str, context, attributeSet);
         }

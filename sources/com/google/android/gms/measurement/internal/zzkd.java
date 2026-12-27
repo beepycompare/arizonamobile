@@ -1,18 +1,14 @@
 package com.google.android.gms.measurement.internal;
 
 import java.util.Objects;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
-public final class zzkd implements Runnable {
-    final /* synthetic */ String zza;
-    final /* synthetic */ String zzb;
-    final /* synthetic */ Object zzc;
-    final /* synthetic */ long zzd;
-    final /* synthetic */ zzlj zze;
+final class zzkd implements Runnable {
+    final String zza;
+    final String zzb;
+    final Object zzc;
+    final long zzd;
+    final zzlj zze;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzkd(zzlj zzljVar, String str, String str2, Object obj, long j) {
+    zzkd(zzlj zzljVar, String str, String str2, Object obj, long j) {
         this.zza = str;
         this.zzb = str2;
         this.zzc = obj;
@@ -21,7 +17,7 @@ public final class zzkd implements Runnable {
         this.zze = zzljVar;
     }
 
-    @Override // java.lang.Runnable
+    @Override
     public final void run() {
         this.zze.zzM(this.zza, this.zzb, this.zzc, this.zzd);
     }

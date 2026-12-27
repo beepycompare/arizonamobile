@@ -14,7 +14,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.google.android.material.textview.MaterialTextView;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class ItemQuestTaskBinding implements ViewBinding {
     public final Button btnShowClue;
     public final ConstraintLayout expandedLayout;
@@ -50,7 +49,7 @@ public final class ItemQuestTaskBinding implements ViewBinding {
         this.tvTaskReward = tvTaskReward;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

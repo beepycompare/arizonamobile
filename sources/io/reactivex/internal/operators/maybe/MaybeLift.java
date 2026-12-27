@@ -6,7 +6,6 @@ import io.reactivex.MaybeSource;
 import io.reactivex.exceptions.Exceptions;
 import io.reactivex.internal.disposables.EmptyDisposable;
 import io.reactivex.internal.functions.ObjectHelper;
-/* loaded from: classes5.dex */
 public final class MaybeLift<T, R> extends AbstractMaybeWithUpstream<T, R> {
     final MaybeOperator<? extends R, ? super T> operator;
 
@@ -15,7 +14,7 @@ public final class MaybeLift<T, R> extends AbstractMaybeWithUpstream<T, R> {
         this.operator = maybeOperator;
     }
 
-    @Override // io.reactivex.Maybe
+    @Override
     protected void subscribeActual(MaybeObserver<? super R> maybeObserver) {
         try {
             this.source.subscribe((MaybeObserver) ObjectHelper.requireNonNull(this.operator.apply(maybeObserver), "The operator returned a null MaybeObserver"));

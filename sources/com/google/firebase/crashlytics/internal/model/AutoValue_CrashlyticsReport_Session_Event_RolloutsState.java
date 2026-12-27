@@ -3,7 +3,6 @@ package com.google.firebase.crashlytics.internal.model;
 import com.google.firebase.crashlytics.internal.model.CrashlyticsReport;
 import com.google.firebase.encoders.annotations.Encodable;
 import java.util.List;
-/* loaded from: classes4.dex */
 final class AutoValue_CrashlyticsReport_Session_Event_RolloutsState extends CrashlyticsReport.Session.Event.RolloutsState {
     private final List<CrashlyticsReport.Session.Event.RolloutAssignment> rolloutAssignments;
 
@@ -11,7 +10,7 @@ final class AutoValue_CrashlyticsReport_Session_Event_RolloutsState extends Cras
         this.rolloutAssignments = list;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.RolloutsState
+    @Override
     @Encodable.Field(name = "assignments")
     public List<CrashlyticsReport.Session.Event.RolloutAssignment> getRolloutAssignments() {
         return this.rolloutAssignments;
@@ -35,12 +34,13 @@ final class AutoValue_CrashlyticsReport_Session_Event_RolloutsState extends Cras
         return this.rolloutAssignments.hashCode() ^ 1000003;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class Builder extends CrashlyticsReport.Session.Event.RolloutsState.Builder {
+    static final class Builder extends CrashlyticsReport.Session.Event.RolloutsState.Builder {
         private List<CrashlyticsReport.Session.Event.RolloutAssignment> rolloutAssignments;
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.RolloutsState.Builder
+        Builder() {
+        }
+
+        @Override
         public CrashlyticsReport.Session.Event.RolloutsState.Builder setRolloutAssignments(List<CrashlyticsReport.Session.Event.RolloutAssignment> list) {
             if (list == null) {
                 throw new NullPointerException("Null rolloutAssignments");
@@ -49,7 +49,7 @@ final class AutoValue_CrashlyticsReport_Session_Event_RolloutsState extends Cras
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.RolloutsState.Builder
+        @Override
         public CrashlyticsReport.Session.Event.RolloutsState build() {
             if (this.rolloutAssignments == null) {
                 throw new IllegalStateException("Missing required properties: rolloutAssignments");

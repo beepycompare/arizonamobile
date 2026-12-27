@@ -23,12 +23,10 @@ import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: GapComposer.kt */
 @Metadata(d1 = {"\u0000\u0086\u0001\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010!\n\u0000\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\u001a\f\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\u0000\u001a\f\u0010\u0000\u001a\u00020\u0003*\u00020\u0003H\u0000\u001a\u0014\u0010\u0004\u001a\u00020\u0005*\u00020\u00062\u0006\u0010\u0007\u001a\u00020\bH\u0000\u001a\u001e\u0010\t\u001a\u00020\u0005*\u00020\u00062\u0006\u0010\n\u001a\u00020\u000b2\b\u0010\f\u001a\u0004\u0018\u00010\rH\u0002\u001a5\u0010\u000e\u001a\u000e\u0012\u0004\u0012\u0002H\u0010\u0012\u0004\u0012\u0002H\u00110\u000f\"\b\b\u0000\u0010\u0010*\u00020\r\"\b\b\u0001\u0010\u0011*\u00020\r2\u0006\u0010\u0012\u001a\u00020\u000bH\u0002¢\u0006\u0002\u0010\u0013\u001a(\u0010\u0014\u001a\u0004\u0018\u00010\r2\b\u0010\u0015\u001a\u0004\u0018\u00010\r2\b\u0010\u0016\u001a\u0004\u0018\u00010\r2\b\u0010\u0017\u001a\u0004\u0018\u00010\rH\u0002\u001a\u001a\u0010\u0018\u001a\u00020\u000b*\b\u0012\u0004\u0012\u00020\u001a0\u00192\u0006\u0010\u001b\u001a\u00020\u000bH\u0002\u001a\u001a\u0010\u001c\u001a\u00020\u000b*\b\u0012\u0004\u0012\u00020\u001a0\u00192\u0006\u0010\u001b\u001a\u00020\u000bH\u0002\u001a,\u0010\u001d\u001a\u00020\u0005*\b\u0012\u0004\u0012\u00020\u001a0\u001e2\u0006\u0010\u001b\u001a\u00020\u000b2\u0006\u0010\u001f\u001a\u00020 2\b\u0010!\u001a\u0004\u0018\u00010\rH\u0002\u001a$\u0010\"\u001a\u0004\u0018\u00010\u001a*\b\u0012\u0004\u0012\u00020\u001a0\u001e2\u0006\u0010#\u001a\u00020\u000b2\u0006\u0010$\u001a\u00020\u000bH\u0002\u001a\u001c\u0010%\u001a\u0004\u0018\u00010\u001a*\b\u0012\u0004\u0012\u00020\u001a0\u001e2\u0006\u0010\u001b\u001a\u00020\u000bH\u0002\u001a\"\u0010&\u001a\u00020\u0005*\b\u0012\u0004\u0012\u00020\u001a0\u001e2\u0006\u0010#\u001a\u00020\u000b2\u0006\u0010$\u001a\u00020\u000bH\u0002\u001a7\u0010'\u001a\u00020\u0005*\b\u0012\u0004\u0012\u00020\u001a0\u00192\u0006\u0010#\u001a\u00020\u000b2\u0006\u0010$\u001a\u00020\u000b2\u0012\u0010(\u001a\u000e\u0012\u0004\u0012\u00020\u001a\u0012\u0004\u0012\u00020\u00050)H\u0082\b\u001a\f\u0010*\u001a\u00020\u000b*\u00020+H\u0002\u001a\f\u0010,\u001a\u00020+*\u00020\u000bH\u0002\u001a\u001c\u0010-\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\r0\u0019*\u00020.2\u0006\u0010/\u001a\u000200H\u0002\u001a\u001c\u00101\u001a\u00020\u000b*\u0002022\u0006\u0010\n\u001a\u00020\u000b2\u0006\u00103\u001a\u00020\u000bH\u0002\u001a$\u00104\u001a\u00020\u000b*\u0002022\u0006\u00105\u001a\u00020\u000b2\u0006\u00106\u001a\u00020\u000b2\u0006\u00107\u001a\u00020\u000bH\u0002\"\u0018\u00108\u001a\u00020\r*\u0002098BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b:\u0010;\"\u001e\u0010<\u001a\u0012\u0012\u0004\u0012\u00020\u001a0=j\b\u0012\u0004\u0012\u00020\u001a`>X\u0082\u0004¢\u0006\u0002\n\u0000\"\u000e\u0010?\u001a\u00020\u000bX\u0080T¢\u0006\u0002\n\u0000\"\u000e\u0010@\u001a\u00020\u000bX\u0080T¢\u0006\u0002\n\u0000¨\u0006A"}, d2 = {"asGapRememberObserverHolder", "Landroidx/compose/runtime/GapRememberObserverHolder;", "Landroidx/compose/runtime/RememberObserverHolder;", "Landroidx/compose/runtime/ReusableGapRememberObserverHolder;", "deactivateCurrentGroup", "", "Landroidx/compose/runtime/composer/gapbuffer/SlotWriter;", "rememberManager", "Landroidx/compose/runtime/composer/RememberManager;", "removeData", FirebaseAnalytics.Param.INDEX, "", "data", "", "multiMap", "Landroidx/compose/runtime/collection/MultiValueMap;", "K", ExifInterface.GPS_MEASUREMENT_INTERRUPTED, "initialCapacity", "(I)Landroidx/collection/MutableScatterMap;", "getKey", "value", TtmlNode.LEFT, TtmlNode.RIGHT, "findLocation", "", "Landroidx/compose/runtime/Invalidation;", FirebaseAnalytics.Param.LOCATION, "findInsertLocation", "insertIfMissing", "", "scope", "Landroidx/compose/runtime/RecomposeScopeImpl;", "instance", "firstInRange", TtmlNode.START, TtmlNode.END, "removeLocation", "removeRange", "forEachInRange", "block", "Lkotlin/Function1;", "asInt", "", "asBool", "collectNodesFrom", "Landroidx/compose/runtime/composer/gapbuffer/SlotTable;", "anchor", "Landroidx/compose/runtime/composer/gapbuffer/GapAnchor;", "distanceFrom", "Landroidx/compose/runtime/composer/gapbuffer/SlotReader;", "root", "nearestCommonRootOf", CmcdData.OBJECT_TYPE_AUDIO_ONLY, "b", "common", "joinedKey", "Landroidx/compose/runtime/composer/gapbuffer/KeyInfo;", "getJoinedKey", "(Landroidx/compose/runtime/composer/gapbuffer/KeyInfo;)Ljava/lang/Object;", "InvalidationLocationAscending", "Ljava/util/Comparator;", "Lkotlin/Comparator;", "rootKey", "nodeKey", "runtime"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class GapComposerKt {
-    private static final Comparator<Invalidation> InvalidationLocationAscending = new Comparator() { // from class: androidx.compose.runtime.GapComposerKt$$ExternalSyntheticLambda1
-        @Override // java.util.Comparator
+    private static final Comparator<Invalidation> InvalidationLocationAscending = new Comparator() {
+        @Override
         public final int compare(Object obj, Object obj2) {
             int compare;
             compare = Intrinsics.compare(((Invalidation) obj).getLocation(), ((Invalidation) obj2).getLocation());
@@ -38,12 +36,10 @@ public final class GapComposerKt {
     public static final int nodeKey = 125;
     public static final int rootKey = 100;
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final boolean asBool(int i) {
         return i != 0;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final int asInt(boolean z) {
         return z ? 1 : 0;
     }
@@ -69,16 +65,15 @@ public final class GapComposerKt {
     }
 
     public static final void deactivateCurrentGroup(final SlotWriter slotWriter, final RememberManager rememberManager) {
-        slotWriter.forAllDataInRememberOrder(slotWriter.getCurrentGroup(), new Function2() { // from class: androidx.compose.runtime.GapComposerKt$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function2
+        slotWriter.forAllDataInRememberOrder(slotWriter.getCurrentGroup(), new Function2() {
+            @Override
             public final Object invoke(Object obj, Object obj2) {
                 return GapComposerKt.deactivateCurrentGroup$lambda$0(RememberManager.this, slotWriter, ((Integer) obj).intValue(), obj2);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit deactivateCurrentGroup$lambda$0(RememberManager rememberManager, SlotWriter slotWriter, int i, Object obj) {
+    static final Unit deactivateCurrentGroup$lambda$0(RememberManager rememberManager, SlotWriter slotWriter, int i, Object obj) {
         if (obj instanceof ComposeNodeLifecycleCallback) {
             rememberManager.deactivating((ComposeNodeLifecycleCallback) obj);
         } else if (!(obj instanceof ReusableRememberObserverHolder)) {
@@ -101,12 +96,10 @@ public final class GapComposerKt {
         ComposerKt.composeImmediateRuntimeError("Slot table is out of sync (expected " + obj + ", got " + clear + ')');
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final <K, V> MutableScatterMap<Object, Object> multiMap(int i) {
         return MultiValueMap.m4483constructorimpl(new MutableScatterMap(i));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Object getKey(Object obj, Object obj2, Object obj3) {
         JoinedKey joinedKey = obj instanceof JoinedKey ? (JoinedKey) obj : null;
         if (joinedKey != null) {
@@ -136,13 +129,11 @@ public final class GapComposerKt {
         return -(i2 + 1);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final int findInsertLocation(List<Invalidation> list, int i) {
         int findLocation = findLocation(list, i);
         return findLocation < 0 ? -(findLocation + 1) : findLocation;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void insertIfMissing(List<Invalidation> list, int i, RecomposeScopeImpl recomposeScopeImpl, Object obj) {
         int findLocation = findLocation(list, i);
         if (findLocation < 0) {
@@ -170,7 +161,6 @@ public final class GapComposerKt {
         invalidation.setInstances(null);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Invalidation firstInRange(List<Invalidation> list, int i, int i2) {
         int findInsertLocation = findInsertLocation(list, i);
         if (findInsertLocation < list.size()) {
@@ -183,7 +173,6 @@ public final class GapComposerKt {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Invalidation removeLocation(List<Invalidation> list, int i) {
         int findLocation = findLocation(list, i);
         if (findLocation >= 0) {
@@ -192,7 +181,6 @@ public final class GapComposerKt {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void removeRange(List<Invalidation> list, int i, int i2) {
         int findInsertLocation = findInsertLocation(list, i);
         while (findInsertLocation < list.size() && list.get(findInsertLocation).getLocation() < i2) {
@@ -210,7 +198,6 @@ public final class GapComposerKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final List<Object> collectNodesFrom(SlotTable slotTable, GapAnchor gapAnchor) {
         ArrayList arrayList = new ArrayList();
         SlotReader openReader = slotTable.openReader();
@@ -245,7 +232,6 @@ public final class GapComposerKt {
         return i3;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final int nearestCommonRootOf(SlotReader slotReader, int i, int i2, int i3) {
         if (i != i2) {
             if (i == i3 || i2 == i3) {
@@ -278,7 +264,6 @@ public final class GapComposerKt {
         return i;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Object getJoinedKey(KeyInfo keyInfo) {
         return keyInfo.getObjectKey() != null ? new JoinedKey(Integer.valueOf(keyInfo.getKey()), keyInfo.getObjectKey()) : Integer.valueOf(keyInfo.getKey());
     }

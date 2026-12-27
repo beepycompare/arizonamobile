@@ -11,8 +11,6 @@ import java.net.URI;
 import java.net.URISyntaxException;
 import java.net.URL;
 import java.util.Map;
-/* compiled from: com.google.android.gms:play-services-measurement@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzgz extends zzos {
     public zzgz(zzpg zzpgVar) {
         super(zzpgVar);
@@ -31,7 +29,7 @@ public final class zzgz extends zzos {
         return networkInfo != null && networkInfo.isConnected();
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzos
+    @Override
     protected final boolean zzbc() {
         return false;
     }

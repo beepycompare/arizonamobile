@@ -9,11 +9,9 @@ import java.lang.reflect.Array;
 import java.util.Map;
 import java.util.Objects;
 import javax.annotation.CheckForNull;
-/* JADX INFO: Access modifiers changed from: package-private */
 @Immutable(containerOf = {"R", "C", ExifInterface.GPS_MEASUREMENT_INTERRUPTED})
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
-public final class DenseImmutableTable<R, C, V> extends RegularImmutableTable<R, C, V> {
+final class DenseImmutableTable<R, C, V> extends RegularImmutableTable<R, C, V> {
     private final int[] cellColumnIndices;
     private final int[] cellRowIndices;
     private final int[] columnCounts;
@@ -24,8 +22,7 @@ public final class DenseImmutableTable<R, C, V> extends RegularImmutableTable<R,
     private final ImmutableMap<R, ImmutableMap<C, V>> rowMap;
     private final V[][] values;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public DenseImmutableTable(ImmutableList<Table.Cell<R, C, V>> cellList, ImmutableSet<R> rowSpace, ImmutableSet<C> columnSpace) {
+    DenseImmutableTable(ImmutableList<Table.Cell<R, C, V>> cellList, ImmutableSet<R> rowSpace, ImmutableSet<C> columnSpace) {
         this.values = (V[][]) ((Object[][]) Array.newInstance(Object.class, rowSpace.size(), columnSpace.size()));
         ImmutableMap<R, Integer> indexMap = Maps.indexMap(rowSpace);
         this.rowKeyToIndex = indexMap;
@@ -56,9 +53,7 @@ public final class DenseImmutableTable<R, C, V> extends RegularImmutableTable<R,
         this.columnMap = new ColumnMap();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static abstract class ImmutableArrayMap<K, V> extends ImmutableMap.IteratorBasedImmutableMap<K, V> {
+    private static abstract class ImmutableArrayMap<K, V> extends ImmutableMap.IteratorBasedImmutableMap<K, V> {
         private final int size;
 
         @CheckForNull
@@ -78,18 +73,17 @@ public final class DenseImmutableTable<R, C, V> extends RegularImmutableTable<R,
             return keyToIndex().keySet().asList().get(index);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.ImmutableMap.IteratorBasedImmutableMap, com.google.common.collect.ImmutableMap
-        public ImmutableSet<K> createKeySet() {
+        @Override
+        ImmutableSet<K> createKeySet() {
             return isFull() ? keyToIndex().keySet() : super.createKeySet();
         }
 
-        @Override // java.util.Map
+        @Override
         public int size() {
             return this.size;
         }
 
-        @Override // com.google.common.collect.ImmutableMap, java.util.Map
+        @Override
         @CheckForNull
         public V get(@CheckForNull Object key) {
             Integer num = keyToIndex().get(key);
@@ -99,9 +93,9 @@ public final class DenseImmutableTable<R, C, V> extends RegularImmutableTable<R,
             return getValue(num.intValue());
         }
 
-        @Override // com.google.common.collect.ImmutableMap.IteratorBasedImmutableMap
+        @Override
         UnmodifiableIterator<Map.Entry<K, V>> entryIterator() {
-            return new AbstractIterator<Map.Entry<K, V>>() { // from class: com.google.common.collect.DenseImmutableTable.ImmutableArrayMap.1
+            return new AbstractIterator<Map.Entry<K, V>>() {
                 private int index = -1;
                 private final int maxIndex;
 
@@ -109,8 +103,7 @@ public final class DenseImmutableTable<R, C, V> extends RegularImmutableTable<R,
                     this.maxIndex = ImmutableArrayMap.this.keyToIndex().size();
                 }
 
-                /* JADX INFO: Access modifiers changed from: protected */
-                @Override // com.google.common.collect.AbstractIterator
+                @Override
                 @CheckForNull
                 public Map.Entry<K, V> computeNext() {
                     int i = this.index;
@@ -132,21 +125,17 @@ public final class DenseImmutableTable<R, C, V> extends RegularImmutableTable<R,
             };
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.ImmutableMap.IteratorBasedImmutableMap, com.google.common.collect.ImmutableMap
-        public Object writeReplace() {
+        @Override
+        Object writeReplace() {
             return super.writeReplace();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public final class Row extends ImmutableArrayMap<C, V> {
+    private final class Row extends ImmutableArrayMap<C, V> {
         private final int rowIndex;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.ImmutableMap
-        public boolean isPartialView() {
+        @Override
+        boolean isPartialView() {
             return true;
         }
 
@@ -155,32 +144,28 @@ public final class DenseImmutableTable<R, C, V> extends RegularImmutableTable<R,
             this.rowIndex = rowIndex;
         }
 
-        @Override // com.google.common.collect.DenseImmutableTable.ImmutableArrayMap
+        @Override
         ImmutableMap<C, Integer> keyToIndex() {
             return DenseImmutableTable.this.columnKeyToIndex;
         }
 
-        @Override // com.google.common.collect.DenseImmutableTable.ImmutableArrayMap
+        @Override
         @CheckForNull
         V getValue(int keyIndex) {
             return (V) DenseImmutableTable.this.values[this.rowIndex][keyIndex];
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.DenseImmutableTable.ImmutableArrayMap, com.google.common.collect.ImmutableMap.IteratorBasedImmutableMap, com.google.common.collect.ImmutableMap
-        public Object writeReplace() {
+        @Override
+        Object writeReplace() {
             return super.writeReplace();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public final class Column extends ImmutableArrayMap<R, V> {
+    private final class Column extends ImmutableArrayMap<R, V> {
         private final int columnIndex;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.ImmutableMap
-        public boolean isPartialView() {
+        @Override
+        boolean isPartialView() {
             return true;
         }
 
@@ -189,28 +174,26 @@ public final class DenseImmutableTable<R, C, V> extends RegularImmutableTable<R,
             this.columnIndex = columnIndex;
         }
 
-        @Override // com.google.common.collect.DenseImmutableTable.ImmutableArrayMap
+        @Override
         ImmutableMap<R, Integer> keyToIndex() {
             return DenseImmutableTable.this.rowKeyToIndex;
         }
 
-        @Override // com.google.common.collect.DenseImmutableTable.ImmutableArrayMap
+        @Override
         @CheckForNull
         V getValue(int keyIndex) {
             return (V) DenseImmutableTable.this.values[keyIndex][this.columnIndex];
         }
 
-        @Override // com.google.common.collect.DenseImmutableTable.ImmutableArrayMap, com.google.common.collect.ImmutableMap.IteratorBasedImmutableMap, com.google.common.collect.ImmutableMap
+        @Override
         Object writeReplace() {
             return super.writeReplace();
         }
     }
 
-    /* loaded from: classes4.dex */
     private final class RowMap extends ImmutableArrayMap<R, ImmutableMap<C, V>> {
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.ImmutableMap
-        public boolean isPartialView() {
+        @Override
+        boolean isPartialView() {
             return false;
         }
 
@@ -218,29 +201,25 @@ public final class DenseImmutableTable<R, C, V> extends RegularImmutableTable<R,
             super(DenseImmutableTable.this.rowCounts.length);
         }
 
-        @Override // com.google.common.collect.DenseImmutableTable.ImmutableArrayMap
+        @Override
         ImmutableMap<R, Integer> keyToIndex() {
             return DenseImmutableTable.this.rowKeyToIndex;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.DenseImmutableTable.ImmutableArrayMap
+        @Override
         public ImmutableMap<C, V> getValue(int keyIndex) {
             return new Row(keyIndex);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.DenseImmutableTable.ImmutableArrayMap, com.google.common.collect.ImmutableMap.IteratorBasedImmutableMap, com.google.common.collect.ImmutableMap
-        public Object writeReplace() {
+        @Override
+        Object writeReplace() {
             return super.writeReplace();
         }
     }
 
-    /* loaded from: classes4.dex */
     private final class ColumnMap extends ImmutableArrayMap<C, ImmutableMap<R, V>> {
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.ImmutableMap
-        public boolean isPartialView() {
+        @Override
+        boolean isPartialView() {
             return false;
         }
 
@@ -248,34 +227,33 @@ public final class DenseImmutableTable<R, C, V> extends RegularImmutableTable<R,
             super(DenseImmutableTable.this.columnCounts.length);
         }
 
-        @Override // com.google.common.collect.DenseImmutableTable.ImmutableArrayMap
+        @Override
         ImmutableMap<C, Integer> keyToIndex() {
             return DenseImmutableTable.this.columnKeyToIndex;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.DenseImmutableTable.ImmutableArrayMap
+        @Override
         public ImmutableMap<R, V> getValue(int keyIndex) {
             return new Column(keyIndex);
         }
 
-        @Override // com.google.common.collect.DenseImmutableTable.ImmutableArrayMap, com.google.common.collect.ImmutableMap.IteratorBasedImmutableMap, com.google.common.collect.ImmutableMap
+        @Override
         Object writeReplace() {
             return super.writeReplace();
         }
     }
 
-    @Override // com.google.common.collect.ImmutableTable, com.google.common.collect.Table
+    @Override
     public ImmutableMap<C, Map<R, V>> columnMap() {
         return ImmutableMap.copyOf((Map) this.columnMap);
     }
 
-    @Override // com.google.common.collect.ImmutableTable, com.google.common.collect.Table
+    @Override
     public ImmutableMap<R, Map<C, V>> rowMap() {
         return ImmutableMap.copyOf((Map) this.rowMap);
     }
 
-    @Override // com.google.common.collect.ImmutableTable, com.google.common.collect.AbstractTable, com.google.common.collect.Table
+    @Override
     @CheckForNull
     public V get(@CheckForNull Object rowKey, @CheckForNull Object columnKey) {
         Integer num = this.rowKeyToIndex.get(rowKey);
@@ -286,24 +264,24 @@ public final class DenseImmutableTable<R, C, V> extends RegularImmutableTable<R,
         return this.values[num.intValue()][num2.intValue()];
     }
 
-    @Override // com.google.common.collect.Table
+    @Override
     public int size() {
         return this.cellRowIndices.length;
     }
 
-    @Override // com.google.common.collect.RegularImmutableTable
+    @Override
     Table.Cell<R, C, V> getCell(int index) {
         int i = this.cellRowIndices[index];
         int i2 = this.cellColumnIndices[index];
         return cellOf(rowKeySet().asList().get(i), columnKeySet().asList().get(i2), Objects.requireNonNull(this.values[i][i2]));
     }
 
-    @Override // com.google.common.collect.RegularImmutableTable
+    @Override
     V getValue(int index) {
         return (V) Objects.requireNonNull(this.values[this.cellRowIndices[index]][this.cellColumnIndices[index]]);
     }
 
-    @Override // com.google.common.collect.RegularImmutableTable, com.google.common.collect.ImmutableTable
+    @Override
     Object writeReplace() {
         return ImmutableTable.SerializedForm.create(this, this.cellRowIndices, this.cellColumnIndices);
     }

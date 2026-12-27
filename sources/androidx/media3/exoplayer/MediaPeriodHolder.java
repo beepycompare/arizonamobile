@@ -15,9 +15,7 @@ import androidx.media3.exoplayer.trackselection.TrackSelectorResult;
 import androidx.media3.exoplayer.upstream.Allocator;
 import com.google.common.base.Preconditions;
 import java.io.IOException;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes3.dex */
-public final class MediaPeriodHolder {
+final class MediaPeriodHolder {
     private static final String TAG = "MediaPeriodHolder";
     public boolean allRenderersInCorrectState;
     public boolean hasEnabledTracks;
@@ -37,7 +35,6 @@ public final class MediaPeriodHolder {
     private TrackSelectorResult trackSelectorResult;
     public final Object uid;
 
-    /* loaded from: classes3.dex */
     interface Factory {
         MediaPeriodHolder create(MediaPeriodInfo mediaPeriodInfo, long j);
     }

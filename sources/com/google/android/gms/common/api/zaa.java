@@ -2,19 +2,15 @@ package com.google.android.gms.common.api;
 
 import com.google.android.gms.common.api.PendingResult;
 import java.util.Objects;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
-public final class zaa implements PendingResult.StatusListener {
-    final /* synthetic */ Batch zaa;
+final class zaa implements PendingResult.StatusListener {
+    final Batch zaa;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zaa(Batch batch) {
+    zaa(Batch batch) {
         Objects.requireNonNull(batch);
         this.zaa = batch;
     }
 
-    @Override // com.google.android.gms.common.api.PendingResult.StatusListener
+    @Override
     public final void onComplete(Status status) {
         Status status2;
         Batch batch = this.zaa;

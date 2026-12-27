@@ -11,30 +11,26 @@ import android.os.Parcel;
 import java.io.IOException;
 import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.TimeUnit;
-/* loaded from: classes3.dex */
 public class GooglePlayServicesClient {
 
-    /* loaded from: classes3.dex */
     public static final class GooglePlayServicesConnection implements ServiceConnection {
-
-        /* renamed from: a  reason: collision with root package name */
-        public final long f170a;
+        public final long f169a;
         public boolean b = false;
         public final LinkedBlockingQueue c = new LinkedBlockingQueue(1);
 
         public GooglePlayServicesConnection(long j) {
-            this.f170a = j;
+            this.f169a = j;
         }
 
         public final IBinder a() {
             if (!this.b) {
                 this.b = true;
-                return (IBinder) this.c.poll(this.f170a, TimeUnit.MILLISECONDS);
+                return (IBinder) this.c.poll(this.f169a, TimeUnit.MILLISECONDS);
             }
             throw new IllegalStateException();
         }
 
-        @Override // android.content.ServiceConnection
+        @Override
         public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
             try {
                 this.c.put(iBinder);
@@ -42,12 +38,11 @@ public class GooglePlayServicesClient {
             }
         }
 
-        @Override // android.content.ServiceConnection
+        @Override
         public final void onServiceDisconnected(ComponentName componentName) {
         }
     }
 
-    /* loaded from: classes3.dex */
     public static final class GooglePlayServicesInfo {
         private final String gpsAdid;
         private final Boolean trackingEnabled;
@@ -66,14 +61,11 @@ public class GooglePlayServicesClient {
         }
     }
 
-    /* loaded from: classes3.dex */
     public static final class GooglePlayServicesInterface implements IInterface {
-
-        /* renamed from: a  reason: collision with root package name */
-        public final IBinder f171a;
+        public final IBinder f170a;
 
         public GooglePlayServicesInterface(IBinder iBinder) {
-            this.f171a = iBinder;
+            this.f170a = iBinder;
         }
 
         public final String a() {
@@ -81,7 +73,7 @@ public class GooglePlayServicesClient {
             Parcel obtain2 = Parcel.obtain();
             try {
                 obtain.writeInterfaceToken("com.google.android.gms.ads.identifier.internal.IAdvertisingIdService");
-                this.f171a.transact(1, obtain, obtain2, 0);
+                this.f170a.transact(1, obtain, obtain2, 0);
                 obtain2.readException();
                 return obtain2.readString();
             } finally {
@@ -90,9 +82,9 @@ public class GooglePlayServicesClient {
             }
         }
 
-        @Override // android.os.IInterface
+        @Override
         public final IBinder asBinder() {
-            return this.f171a;
+            return this.f170a;
         }
 
         public final Boolean b() {
@@ -101,7 +93,7 @@ public class GooglePlayServicesClient {
             try {
                 obtain.writeInterfaceToken("com.google.android.gms.ads.identifier.internal.IAdvertisingIdService");
                 obtain.writeInt(1);
-                this.f171a.transact(2, obtain, obtain2, 0);
+                this.f170a.transact(2, obtain, obtain2, 0);
                 obtain2.readException();
                 boolean z = obtain2.readInt() != 0;
                 obtain2.recycle();

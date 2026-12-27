@@ -9,7 +9,6 @@ import io.reactivex.observers.SerializedObserver;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class ObservableThrottleFirstTimed<T> extends AbstractObservableWithUpstream<T, T> {
     final Scheduler scheduler;
     final long timeout;
@@ -22,12 +21,11 @@ public final class ObservableThrottleFirstTimed<T> extends AbstractObservableWit
         this.scheduler = scheduler;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     public void subscribeActual(Observer<? super T> observer) {
         this.source.subscribe(new DebounceTimedObserver(new SerializedObserver(observer), this.timeout, this.unit, this.scheduler.createWorker()));
     }
 
-    /* loaded from: classes5.dex */
     static final class DebounceTimedObserver<T> extends AtomicReference<Disposable> implements Observer<T>, Disposable, Runnable {
         private static final long serialVersionUID = 786994795061867455L;
         boolean done;
@@ -45,7 +43,7 @@ public final class ObservableThrottleFirstTimed<T> extends AbstractObservableWit
             this.worker = worker;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -53,7 +51,7 @@ public final class ObservableThrottleFirstTimed<T> extends AbstractObservableWit
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             if (this.gate || this.done) {
                 return;
@@ -67,12 +65,12 @@ public final class ObservableThrottleFirstTimed<T> extends AbstractObservableWit
             DisposableHelper.replace(this, this.worker.schedule(this, this.timeout, this.unit));
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             this.gate = false;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             if (this.done) {
                 RxJavaPlugins.onError(th);
@@ -83,7 +81,7 @@ public final class ObservableThrottleFirstTimed<T> extends AbstractObservableWit
             this.worker.dispose();
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;
@@ -93,13 +91,13 @@ public final class ObservableThrottleFirstTimed<T> extends AbstractObservableWit
             this.worker.dispose();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.upstream.dispose();
             this.worker.dispose();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.worker.isDisposed();
         }

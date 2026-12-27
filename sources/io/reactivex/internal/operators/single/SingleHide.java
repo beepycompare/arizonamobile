@@ -5,7 +5,6 @@ import io.reactivex.SingleObserver;
 import io.reactivex.SingleSource;
 import io.reactivex.disposables.Disposable;
 import io.reactivex.internal.disposables.DisposableHelper;
-/* loaded from: classes5.dex */
 public final class SingleHide<T> extends Single<T> {
     final SingleSource<? extends T> source;
 
@@ -13,12 +12,11 @@ public final class SingleHide<T> extends Single<T> {
         this.source = singleSource;
     }
 
-    @Override // io.reactivex.Single
+    @Override
     protected void subscribeActual(SingleObserver<? super T> singleObserver) {
         this.source.subscribe(new HideSingleObserver(singleObserver));
     }
 
-    /* loaded from: classes5.dex */
     static final class HideSingleObserver<T> implements SingleObserver<T>, Disposable {
         final SingleObserver<? super T> downstream;
         Disposable upstream;
@@ -27,17 +25,17 @@ public final class SingleHide<T> extends Single<T> {
             this.downstream = singleObserver;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.upstream.dispose();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.upstream.isDisposed();
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -45,12 +43,12 @@ public final class SingleHide<T> extends Single<T> {
             }
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onSuccess(T t) {
             this.downstream.onSuccess(t);
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onError(Throwable th) {
             this.downstream.onError(th);
         }

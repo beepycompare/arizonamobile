@@ -46,9 +46,7 @@ import ru.mrlargha.commonui.utils.GsonStore;
 import ru.mrlargha.commonui.utils.ItemsInfo;
 import ru.mrlargha.commonui.utils.StringKt;
 import ru.mrlargha.commonui.utils.UtilsKt;
-/* compiled from: PreviewInventoryScreen.kt */
 @Metadata(d1 = {"\u0000t\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010 \n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\u0018\u00002\u00020\u00012\u00020\u0002:\u0001.B\u0017\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\u0006\u0010\u0005\u001a\u00020\u0006¢\u0006\u0004\b\u0007\u0010\bJ\u0010\u0010\u001a\u001a\u00020\u001b2\u0006\u0010\u001c\u001a\u00020\u001dH\u0016J\u0018\u0010\u001e\u001a\u00020\u001b2\u0006\u0010\u001f\u001a\u00020 2\u0006\u0010!\u001a\u00020\u0006H\u0016J\u0018\u0010\"\u001a\u00020\u001b2\u0006\u0010#\u001a\u00020$2\u0006\u0010%\u001a\u00020 H\u0002J\u0016\u0010&\u001a\b\u0012\u0004\u0012\u00020\u00110'2\u0006\u0010(\u001a\u00020)H\u0002J\u0010\u0010*\u001a\u00020\u001b2\u0006\u0010+\u001a\u00020\u0011H\u0002J\u0010\u0010,\u001a\u00020\u001b2\u0006\u0010\u001f\u001a\u00020 H\u0002J\b\u0010-\u001a\u00020\u001bH\u0002R\u000e\u0010\t\u001a\u00020\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u000eX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u000f\u001a\b\u0012\u0004\u0012\u00020\u00110\u0010X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010\u0012\u001a\b\u0012\u0004\u0012\u00020\u00110\u0010X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010\u0013\u001a\b\u0012\u0004\u0012\u00020\u00110\u0010X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0014\u001a\u0004\u0018\u00010\u0011X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0015\u001a\u00020\u0016X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0017\u001a\u00020\u0018X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0019\u001a\u00020\u0018X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006/"}, d2 = {"Lru/mrlargha/commonui/elements/previewInventory/PreviewInventoryScreen;", "Lru/mrlargha/commonui/core/SAMPUIElement;", "Lru/mrlargha/commonui/elements/authorization/presentation/InterfaceController;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "<init>", "(Landroid/app/Activity;I)V", "previewScreen", "Landroidx/constraintlayout/widget/ConstraintLayout;", "binding", "Lru/mrlargha/commonui/databinding/PreviewInventoryScreenBinding;", "frontendNotifier", "Lru/mrlargha/commonui/core/IBackendNotifier;", "subCaseArmorSkinList", "", "Lru/mrlargha/commonui/elements/inventory/domain/models/InventoryItem;", "subAccessoriesList", "subUpgradesList", "selectedInventoryItem", "subInventoryAdapter", "Lru/mrlargha/commonui/elements/inventory/presentation/adapter/SubInventoryAdapter;", "accessoriesInventoryAdapter", "Lru/mrlargha/commonui/elements/inventory/presentation/adapter/UpgradesInventoryAdapter;", "upgradesInventoryAdapter", "setVisible", "", "visible", "", "onBackendMessageHandled", "data", "", "subId", "observeUserSkin", "view", "Landroid/widget/ImageView;", ImagesContract.URL, "editResponseInfo", "", "inventoryList", "Lru/mrlargha/commonui/elements/inventory/domain/InventoryResponse;", "showSelectorDialog", "item", "sendRequestTo", "closeScreen", "Spawner", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class PreviewInventoryScreen extends SAMPUIElement implements InterfaceController {
     private final UpgradesInventoryAdapter accessoriesInventoryAdapter;
     private final PreviewInventoryScreenBinding binding;
@@ -61,7 +59,6 @@ public final class PreviewInventoryScreen extends SAMPUIElement implements Inter
     private List<InventoryItem> subUpgradesList;
     private final UpgradesInventoryAdapter upgradesInventoryAdapter;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public PreviewInventoryScreen(Activity targetActivity, int i) {
         super(targetActivity, i);
         Intrinsics.checkNotNullParameter(targetActivity, "targetActivity");
@@ -77,52 +74,52 @@ public final class PreviewInventoryScreen extends SAMPUIElement implements Inter
         this.subAccessoriesList = new ArrayList();
         this.subUpgradesList = new ArrayList();
         Activity activity = targetActivity;
-        SubInventoryAdapter subInventoryAdapter = new SubInventoryAdapter(new Function1() { // from class: ru.mrlargha.commonui.elements.previewInventory.PreviewInventoryScreen$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        SubInventoryAdapter subInventoryAdapter = new SubInventoryAdapter(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return PreviewInventoryScreen.subInventoryAdapter$lambda$0((DraggedItem) obj);
             }
-        }, activity, new Function1() { // from class: ru.mrlargha.commonui.elements.previewInventory.PreviewInventoryScreen$$ExternalSyntheticLambda1
-            @Override // kotlin.jvm.functions.Function1
+        }, activity, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return PreviewInventoryScreen.subInventoryAdapter$lambda$1((InventoryItem) obj);
             }
-        }, new Function1() { // from class: ru.mrlargha.commonui.elements.previewInventory.PreviewInventoryScreen$$ExternalSyntheticLambda2
-            @Override // kotlin.jvm.functions.Function1
+        }, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return PreviewInventoryScreen.subInventoryAdapter$lambda$2(PreviewInventoryScreen.this, (InventoryItem) obj);
             }
         });
         this.subInventoryAdapter = subInventoryAdapter;
-        UpgradesInventoryAdapter upgradesInventoryAdapter = new UpgradesInventoryAdapter(UpgradesInventoryAdapter.Companion.Type.ACCESS, new Function1() { // from class: ru.mrlargha.commonui.elements.previewInventory.PreviewInventoryScreen$$ExternalSyntheticLambda3
-            @Override // kotlin.jvm.functions.Function1
+        UpgradesInventoryAdapter upgradesInventoryAdapter = new UpgradesInventoryAdapter(UpgradesInventoryAdapter.Companion.Type.ACCESS, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return PreviewInventoryScreen.accessoriesInventoryAdapter$lambda$0((DraggedItem) obj);
             }
-        }, activity, new Function1() { // from class: ru.mrlargha.commonui.elements.previewInventory.PreviewInventoryScreen$$ExternalSyntheticLambda4
-            @Override // kotlin.jvm.functions.Function1
+        }, activity, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return PreviewInventoryScreen.accessoriesInventoryAdapter$lambda$1((InventoryItem) obj);
             }
-        }, new Function1() { // from class: ru.mrlargha.commonui.elements.previewInventory.PreviewInventoryScreen$$ExternalSyntheticLambda5
-            @Override // kotlin.jvm.functions.Function1
+        }, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return PreviewInventoryScreen.accessoriesInventoryAdapter$lambda$2(PreviewInventoryScreen.this, (InventoryItem) obj);
             }
         });
         this.accessoriesInventoryAdapter = upgradesInventoryAdapter;
-        UpgradesInventoryAdapter upgradesInventoryAdapter2 = new UpgradesInventoryAdapter(UtilsKt.isArizonaType() ? UpgradesInventoryAdapter.Companion.Type.GUN : UpgradesInventoryAdapter.Companion.Type.NONE, new Function1() { // from class: ru.mrlargha.commonui.elements.previewInventory.PreviewInventoryScreen$$ExternalSyntheticLambda6
-            @Override // kotlin.jvm.functions.Function1
+        UpgradesInventoryAdapter upgradesInventoryAdapter2 = new UpgradesInventoryAdapter(UtilsKt.isArizonaType() ? UpgradesInventoryAdapter.Companion.Type.GUN : UpgradesInventoryAdapter.Companion.Type.NONE, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return PreviewInventoryScreen.upgradesInventoryAdapter$lambda$0((DraggedItem) obj);
             }
-        }, activity, new Function1() { // from class: ru.mrlargha.commonui.elements.previewInventory.PreviewInventoryScreen$$ExternalSyntheticLambda7
-            @Override // kotlin.jvm.functions.Function1
+        }, activity, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return PreviewInventoryScreen.upgradesInventoryAdapter$lambda$1((InventoryItem) obj);
             }
-        }, new Function1() { // from class: ru.mrlargha.commonui.elements.previewInventory.PreviewInventoryScreen$$ExternalSyntheticLambda8
-            @Override // kotlin.jvm.functions.Function1
+        }, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return PreviewInventoryScreen.upgradesInventoryAdapter$lambda$2(PreviewInventoryScreen.this, (InventoryItem) obj);
             }
@@ -131,8 +128,8 @@ public final class PreviewInventoryScreen extends SAMPUIElement implements Inter
         SAMPUIElement.addViewToConstraintLayout$default(this, constraintLayout, -1, -1, false, 8, null);
         UtilsKt.checkItemsName$default(activity, UtilsKt.isArizonaType(), null, 4, null);
         setVisible(false);
-        bind.btnBack.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.previewInventory.PreviewInventoryScreen$$ExternalSyntheticLambda9
-            @Override // android.view.View.OnClickListener
+        bind.btnBack.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 PreviewInventoryScreen.this.closeScreen();
             }
@@ -142,25 +139,22 @@ public final class PreviewInventoryScreen extends SAMPUIElement implements Inter
         bind.rvUserUpgrades.setAdapter(upgradesInventoryAdapter2);
     }
 
-    @Override // ru.mrlargha.commonui.elements.authorization.presentation.InterfaceController
-    public /* bridge */ void onRemovedFromAuthorizationFlow() {
+    @Override
+    public void onRemovedFromAuthorizationFlow() {
         super.onRemovedFromAuthorizationFlow();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit subInventoryAdapter$lambda$0(DraggedItem draggedItem) {
+    static final Unit subInventoryAdapter$lambda$0(DraggedItem draggedItem) {
         Intrinsics.checkNotNullParameter(draggedItem, "<unused var>");
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit subInventoryAdapter$lambda$1(InventoryItem it) {
+    static final Unit subInventoryAdapter$lambda$1(InventoryItem it) {
         Intrinsics.checkNotNullParameter(it, "it");
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit subInventoryAdapter$lambda$2(PreviewInventoryScreen previewInventoryScreen, InventoryItem it) {
+    static final Unit subInventoryAdapter$lambda$2(PreviewInventoryScreen previewInventoryScreen, InventoryItem it) {
         Intrinsics.checkNotNullParameter(it, "it");
         if (it.getItem() != null) {
             previewInventoryScreen.sendRequestTo(StringKt.toStringJson(new ChangeToSlot(it.getSlot(), it.getInventoryType())));
@@ -169,20 +163,17 @@ public final class PreviewInventoryScreen extends SAMPUIElement implements Inter
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit accessoriesInventoryAdapter$lambda$0(DraggedItem draggedItem) {
+    static final Unit accessoriesInventoryAdapter$lambda$0(DraggedItem draggedItem) {
         Intrinsics.checkNotNullParameter(draggedItem, "<unused var>");
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit accessoriesInventoryAdapter$lambda$1(InventoryItem it) {
+    static final Unit accessoriesInventoryAdapter$lambda$1(InventoryItem it) {
         Intrinsics.checkNotNullParameter(it, "it");
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit accessoriesInventoryAdapter$lambda$2(PreviewInventoryScreen previewInventoryScreen, InventoryItem it) {
+    static final Unit accessoriesInventoryAdapter$lambda$2(PreviewInventoryScreen previewInventoryScreen, InventoryItem it) {
         Intrinsics.checkNotNullParameter(it, "it");
         if (it.getItem() != null) {
             previewInventoryScreen.sendRequestTo(StringKt.toStringJson(new ChangeToSlot(it.getSlot(), it.getInventoryType())));
@@ -191,20 +182,17 @@ public final class PreviewInventoryScreen extends SAMPUIElement implements Inter
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit upgradesInventoryAdapter$lambda$0(DraggedItem draggedItem) {
+    static final Unit upgradesInventoryAdapter$lambda$0(DraggedItem draggedItem) {
         Intrinsics.checkNotNullParameter(draggedItem, "<unused var>");
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit upgradesInventoryAdapter$lambda$1(InventoryItem it) {
+    static final Unit upgradesInventoryAdapter$lambda$1(InventoryItem it) {
         Intrinsics.checkNotNullParameter(it, "it");
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit upgradesInventoryAdapter$lambda$2(PreviewInventoryScreen previewInventoryScreen, InventoryItem it) {
+    static final Unit upgradesInventoryAdapter$lambda$2(PreviewInventoryScreen previewInventoryScreen, InventoryItem it) {
         Intrinsics.checkNotNullParameter(it, "it");
         if (it.getItem() != null) {
             previewInventoryScreen.sendRequestTo(StringKt.toStringJson(new ChangeToSlot(it.getSlot(), it.getInventoryType())));
@@ -213,12 +201,12 @@ public final class PreviewInventoryScreen extends SAMPUIElement implements Inter
         return Unit.INSTANCE;
     }
 
-    @Override // ru.mrlargha.commonui.elements.authorization.presentation.InterfaceController
+    @Override
     public void setVisible(boolean z) {
         this.binding.parentLayout.setVisibility(z ? 0 : 8);
     }
 
-    @Override // ru.mrlargha.commonui.core.SAMPUIElement
+    @Override
     public void onBackendMessageHandled(String data, int i) {
         Intrinsics.checkNotNullParameter(data, "data");
         if (i != 0) {
@@ -305,25 +293,22 @@ public final class PreviewInventoryScreen extends SAMPUIElement implements Inter
         iBackendNotifier.clickedWrapper(id, -1, 2, bytes);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void closeScreen() {
         this.frontendNotifier.setUIElementVisible(UIElementID.PREVIEW_USER_INVENTORY.getId(), false);
         getNotifier().requestRemoveUIElement(this);
     }
 
-    /* compiled from: PreviewInventoryScreen.kt */
     @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\"\n\u0002\u0018\u0002\n\u0002\b\u0003\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0018\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\tH\u0016R\u001a\u0010\n\u001a\b\u0012\u0004\u0012\u00020\f0\u000bX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000e¨\u0006\u000f"}, d2 = {"Lru/mrlargha/commonui/elements/previewInventory/PreviewInventoryScreen$Spawner;", "Lru/mrlargha/commonui/core/UIElementAbstractSpawner;", "<init>", "()V", "create", "Lru/mrlargha/commonui/core/SAMPUIElement;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "correctIds", "", "Lru/mrlargha/commonui/core/UIElementID;", "getCorrectIds", "()Ljava/util/Set;", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Spawner extends UIElementAbstractSpawner {
         private final Set<UIElementID> correctIds = SetsKt.setOf(UIElementID.PREVIEW_USER_INVENTORY);
 
-        @Override // ru.mrlargha.commonui.core.UIElementAbstractSpawner
+        @Override
         public SAMPUIElement create(Activity targetActivity, int i) {
             Intrinsics.checkNotNullParameter(targetActivity, "targetActivity");
             return new PreviewInventoryScreen(targetActivity, i);
         }
 
-        @Override // ru.mrlargha.commonui.core.UIElementAbstractSpawner
+        @Override
         public Set<UIElementID> getCorrectIds() {
             return this.correctIds;
         }

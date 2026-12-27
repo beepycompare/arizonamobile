@@ -6,12 +6,9 @@ import android.os.Bundle;
 import android.support.v4.media.session.MediaSessionCompatApi23;
 import android.util.Log;
 import java.lang.reflect.InvocationTargetException;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes.dex */
-public class MediaSessionCompatApi24 {
+class MediaSessionCompatApi24 {
     private static final String TAG = "MediaSessionCompatApi24";
 
-    /* loaded from: classes.dex */
     public interface Callback extends MediaSessionCompatApi23.Callback {
         void onPrepare();
 
@@ -36,31 +33,29 @@ public class MediaSessionCompatApi24 {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes.dex */
-    public static class CallbackProxy<T extends Callback> extends MediaSessionCompatApi23.CallbackProxy<T> {
+    static class CallbackProxy<T extends Callback> extends MediaSessionCompatApi23.CallbackProxy<T> {
         public CallbackProxy(T t) {
             super(t);
         }
 
-        @Override // android.media.session.MediaSession.Callback
+        @Override
         public void onPrepare() {
             ((Callback) this.mCallback).onPrepare();
         }
 
-        @Override // android.media.session.MediaSession.Callback
+        @Override
         public void onPrepareFromMediaId(String str, Bundle bundle) {
             MediaSessionCompat.ensureClassLoader(bundle);
             ((Callback) this.mCallback).onPrepareFromMediaId(str, bundle);
         }
 
-        @Override // android.media.session.MediaSession.Callback
+        @Override
         public void onPrepareFromSearch(String str, Bundle bundle) {
             MediaSessionCompat.ensureClassLoader(bundle);
             ((Callback) this.mCallback).onPrepareFromSearch(str, bundle);
         }
 
-        @Override // android.media.session.MediaSession.Callback
+        @Override
         public void onPrepareFromUri(Uri uri, Bundle bundle) {
             MediaSessionCompat.ensureClassLoader(bundle);
             ((Callback) this.mCallback).onPrepareFromUri(uri, bundle);

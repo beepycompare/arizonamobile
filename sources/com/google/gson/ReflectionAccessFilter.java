@@ -1,10 +1,9 @@
 package com.google.gson;
 
 import com.google.gson.internal.ReflectionAccessFilterHelper;
-/* loaded from: classes5.dex */
 public interface ReflectionAccessFilter {
-    public static final ReflectionAccessFilter BLOCK_INACCESSIBLE_JAVA = new ReflectionAccessFilter() { // from class: com.google.gson.ReflectionAccessFilter.1
-        @Override // com.google.gson.ReflectionAccessFilter
+    public static final ReflectionAccessFilter BLOCK_INACCESSIBLE_JAVA = new ReflectionAccessFilter() {
+        @Override
         public FilterResult check(Class<?> cls) {
             if (ReflectionAccessFilterHelper.isJavaType(cls)) {
                 return FilterResult.BLOCK_INACCESSIBLE;
@@ -16,8 +15,8 @@ public interface ReflectionAccessFilter {
             return "ReflectionAccessFilter#BLOCK_INACCESSIBLE_JAVA";
         }
     };
-    public static final ReflectionAccessFilter BLOCK_ALL_JAVA = new ReflectionAccessFilter() { // from class: com.google.gson.ReflectionAccessFilter.2
-        @Override // com.google.gson.ReflectionAccessFilter
+    public static final ReflectionAccessFilter BLOCK_ALL_JAVA = new ReflectionAccessFilter() {
+        @Override
         public FilterResult check(Class<?> cls) {
             if (ReflectionAccessFilterHelper.isJavaType(cls)) {
                 return FilterResult.BLOCK_ALL;
@@ -29,8 +28,8 @@ public interface ReflectionAccessFilter {
             return "ReflectionAccessFilter#BLOCK_ALL_JAVA";
         }
     };
-    public static final ReflectionAccessFilter BLOCK_ALL_ANDROID = new ReflectionAccessFilter() { // from class: com.google.gson.ReflectionAccessFilter.3
-        @Override // com.google.gson.ReflectionAccessFilter
+    public static final ReflectionAccessFilter BLOCK_ALL_ANDROID = new ReflectionAccessFilter() {
+        @Override
         public FilterResult check(Class<?> cls) {
             if (ReflectionAccessFilterHelper.isAndroidType(cls)) {
                 return FilterResult.BLOCK_ALL;
@@ -42,8 +41,8 @@ public interface ReflectionAccessFilter {
             return "ReflectionAccessFilter#BLOCK_ALL_ANDROID";
         }
     };
-    public static final ReflectionAccessFilter BLOCK_ALL_PLATFORM = new ReflectionAccessFilter() { // from class: com.google.gson.ReflectionAccessFilter.4
-        @Override // com.google.gson.ReflectionAccessFilter
+    public static final ReflectionAccessFilter BLOCK_ALL_PLATFORM = new ReflectionAccessFilter() {
+        @Override
         public FilterResult check(Class<?> cls) {
             if (ReflectionAccessFilterHelper.isAnyPlatformType(cls)) {
                 return FilterResult.BLOCK_ALL;
@@ -56,7 +55,6 @@ public interface ReflectionAccessFilter {
         }
     };
 
-    /* loaded from: classes5.dex */
     public enum FilterResult {
         ALLOW,
         INDECISIVE,

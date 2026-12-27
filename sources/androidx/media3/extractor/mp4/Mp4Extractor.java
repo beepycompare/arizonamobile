@@ -20,7 +20,6 @@ import androidx.media3.extractor.GaplessInfoHolder;
 import androidx.media3.extractor.MpegAudioUtil;
 import androidx.media3.extractor.PositionHolder;
 import androidx.media3.extractor.SeekMap;
-import androidx.media3.extractor.SeekPoint;
 import androidx.media3.extractor.SniffFailure;
 import androidx.media3.extractor.TrackAwareSeekMap;
 import androidx.media3.extractor.TrackOutput;
@@ -44,11 +43,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
-/* loaded from: classes3.dex */
 public final class Mp4Extractor implements Extractor {
     @Deprecated
-    public static final ExtractorsFactory FACTORY = new ExtractorsFactory() { // from class: androidx.media3.extractor.mp4.Mp4Extractor$$ExternalSyntheticLambda4
-        @Override // androidx.media3.extractor.ExtractorsFactory
+    public static final ExtractorsFactory FACTORY = new ExtractorsFactory() {
+        @Override
         public final Extractor[] createExtractors() {
             return Mp4Extractor.lambda$static$1();
         }
@@ -110,7 +108,6 @@ public final class Mp4Extractor implements Extractor {
     @Target({ElementType.TYPE_USE})
     @Documented
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes3.dex */
     public @interface Flags {
     }
 
@@ -126,8 +123,7 @@ public final class Mp4Extractor implements Extractor {
         return (i & 2) != 0 ? i2 | 128 : i2;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ Track lambda$processMoovAtom$2(Track track) {
+    static Track lambda$processMoovAtom$2(Track track) {
         return track;
     }
 
@@ -139,26 +135,24 @@ public final class Mp4Extractor implements Extractor {
         return i == 1835296868 || i == 1836476516 || i == 1751411826 || i == 1937011556 || i == 1937011827 || i == 1937011571 || i == 1668576371 || i == 1701606260 || i == 1937011555 || i == 1937011578 || i == 1937013298 || i == 1937007471 || i == 1668232756 || i == 1953196132 || i == 1718909296 || i == 1969517665 || i == 1801812339 || i == 1768715124;
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public void release() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ Extractor[] lambda$newFactory$0(SubtitleParser.Factory factory) {
+    static Extractor[] lambda$newFactory$0(SubtitleParser.Factory factory) {
         return new Extractor[]{new Mp4Extractor(factory)};
     }
 
     public static ExtractorsFactory newFactory(final SubtitleParser.Factory factory) {
-        return new ExtractorsFactory() { // from class: androidx.media3.extractor.mp4.Mp4Extractor$$ExternalSyntheticLambda0
-            @Override // androidx.media3.extractor.ExtractorsFactory
+        return new ExtractorsFactory() {
+            @Override
             public final Extractor[] createExtractors() {
                 return Mp4Extractor.lambda$newFactory$0(SubtitleParser.Factory.this);
             }
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ Extractor[] lambda$static$1() {
+    static Extractor[] lambda$static$1() {
         return new Extractor[]{new Mp4Extractor(SubtitleParser.Factory.UNSUPPORTED, 16)};
     }
 
@@ -194,19 +188,19 @@ public final class Mp4Extractor implements Extractor {
         this.tracks = new Mp4Track[0];
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public boolean sniff(ExtractorInput extractorInput) throws IOException {
         SniffFailure sniffUnfragmented = Sniffer.sniffUnfragmented(extractorInput, (this.flags & 2) != 0);
         this.lastSniffFailures = sniffUnfragmented != null ? ImmutableList.of(sniffUnfragmented) : ImmutableList.of();
         return sniffUnfragmented == null;
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public ImmutableList<SniffFailure> getSniffFailureDetails() {
         return this.lastSniffFailures;
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public void init(ExtractorOutput extractorOutput) {
         if ((this.flags & 16) == 0) {
             extractorOutput = new SubtitleTranscodingExtractorOutput(extractorOutput, this.subtitleParserFactory);
@@ -214,7 +208,7 @@ public final class Mp4Extractor implements Extractor {
         this.extractorOutput = extractorOutput;
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public void seek(long j, long j2) {
         Mp4Track[] mp4TrackArr;
         this.containerAtoms.clear();
@@ -242,7 +236,7 @@ public final class Mp4Extractor implements Extractor {
         }
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public int read(ExtractorInput extractorInput, PositionHolder positionHolder) throws IOException {
         if (this.omitTrackSampleTable && this.moovAtomProcessed) {
             return -1;
@@ -344,48 +338,86 @@ public final class Mp4Extractor implements Extractor {
         return true;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:22:0x006f  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private boolean readAtomPayload(ExtractorInput extractorInput, PositionHolder positionHolder) throws IOException {
-        boolean z;
-        long j = this.atomSize - this.atomHeaderBytesRead;
-        long position = extractorInput.getPosition() + j;
-        ParsableByteArray parsableByteArray = this.atomData;
-        if (parsableByteArray != null) {
-            extractorInput.readFully(parsableByteArray.getData(), this.atomHeaderBytesRead, (int) j);
-            if (this.atomType == 1718909296) {
-                this.seenFtypAtom = true;
-                this.fileType = processFtypAtom(parsableByteArray);
-            } else if (!this.containerAtoms.isEmpty()) {
-                this.containerAtoms.peek().add(new Mp4Box.LeafBox(this.atomType, parsableByteArray));
-            }
-        } else {
-            if (!this.seenFtypAtom && this.atomType == 1835295092) {
-                this.fileType = 1;
-            }
-            if (j < 262144) {
-                extractorInput.skipFully((int) j);
-            } else {
-                positionHolder.position = extractorInput.getPosition() + j;
-                z = true;
-                processAtomEnded(position);
-                if (this.seekToAxteAtom) {
-                    this.readingAuxiliaryTracks = true;
-                    positionHolder.position = this.axteAtomOffset;
-                    this.seekToAxteAtom = false;
-                    z = true;
-                }
-                return (z || this.parserState == 2) ? false : true;
-            }
-        }
-        z = false;
-        processAtomEnded(position);
-        if (this.seekToAxteAtom) {
-        }
-        if (z) {
-        }
+    private boolean readAtomPayload(androidx.media3.extractor.ExtractorInput r10, androidx.media3.extractor.PositionHolder r11) throws java.io.IOException {
+        /*
+            r9 = this;
+            long r0 = r9.atomSize
+            int r2 = r9.atomHeaderBytesRead
+            long r2 = (long) r2
+            long r0 = r0 - r2
+            long r2 = r10.getPosition()
+            long r2 = r2 + r0
+            androidx.media3.common.util.ParsableByteArray r4 = r9.atomData
+            r5 = 1
+            r6 = 0
+            if (r4 == 0) goto L46
+            byte[] r7 = r4.getData()
+            int r8 = r9.atomHeaderBytesRead
+            int r0 = (int) r0
+            r10.readFully(r7, r8, r0)
+            int r10 = r9.atomType
+            r0 = 1718909296(0x66747970, float:2.8862439E23)
+            if (r10 != r0) goto L2b
+            r9.seenFtypAtom = r5
+            int r10 = processFtypAtom(r4)
+            r9.fileType = r10
+            goto L5e
+        L2b:
+            java.util.ArrayDeque<androidx.media3.container.Mp4Box$ContainerBox> r10 = r9.containerAtoms
+            boolean r10 = r10.isEmpty()
+            if (r10 != 0) goto L5e
+            java.util.ArrayDeque<androidx.media3.container.Mp4Box$ContainerBox> r10 = r9.containerAtoms
+            java.lang.Object r10 = r10.peek()
+            androidx.media3.container.Mp4Box$ContainerBox r10 = (androidx.media3.container.Mp4Box.ContainerBox) r10
+            androidx.media3.container.Mp4Box$LeafBox r0 = new androidx.media3.container.Mp4Box$LeafBox
+            int r1 = r9.atomType
+            r0.<init>(r1, r4)
+            r10.add(r0)
+            goto L5e
+        L46:
+            boolean r4 = r9.seenFtypAtom
+            if (r4 != 0) goto L53
+            int r4 = r9.atomType
+            r7 = 1835295092(0x6d646174, float:4.4175247E27)
+            if (r4 != r7) goto L53
+            r9.fileType = r5
+        L53:
+            r7 = 262144(0x40000, double:1.295163E-318)
+            int r4 = (r0 > r7 ? 1 : (r0 == r7 ? 0 : -1))
+            if (r4 >= 0) goto L60
+            int r0 = (int) r0
+            r10.skipFully(r0)
+        L5e:
+            r10 = r6
+            goto L68
+        L60:
+            long r7 = r10.getPosition()
+            long r7 = r7 + r0
+            r11.position = r7
+            r10 = r5
+        L68:
+            r9.processAtomEnded(r2)
+            boolean r0 = r9.seekToAxteAtom
+            if (r0 == 0) goto L78
+            r9.readingAuxiliaryTracks = r5
+            long r0 = r9.axteAtomOffset
+            r11.position = r0
+            r9.seekToAxteAtom = r6
+            r10 = r5
+        L78:
+            if (r10 == 0) goto L80
+            int r9 = r9.parserState
+            r10 = 2
+            if (r9 == r10) goto L80
+            return r5
+        L80:
+            return r6
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.extractor.mp4.Mp4Extractor.readAtomPayload(androidx.media3.extractor.ExtractorInput, androidx.media3.extractor.PositionHolder):boolean");
     }
 
     private int readSefData(ExtractorInput extractorInput, PositionHolder positionHolder) throws IOException {
@@ -459,8 +491,8 @@ public final class Mp4Extractor implements Extractor {
             metadata2 = null;
         }
         Metadata metadata5 = new Metadata(BoxParser.parseMvhd(((Mp4Box.LeafBox) Preconditions.checkNotNull(containerBox.getLeafBoxOfType(Mp4Box.TYPE_mvhd))).data));
-        List<TrackSampleTable> parseTraks = BoxParser.parseTraks(containerBox, gaplessInfoHolder2, C.TIME_UNSET, null, (this.flags & 1) != 0, z3, new Function() { // from class: androidx.media3.extractor.mp4.Mp4Extractor$$ExternalSyntheticLambda2
-            @Override // com.google.common.base.Function
+        List<TrackSampleTable> parseTraks = BoxParser.parseTraks(containerBox, gaplessInfoHolder2, C.TIME_UNSET, null, (this.flags & 1) != 0, z3, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 return Mp4Extractor.lambda$processMoovAtom$2((Track) obj);
             }
@@ -593,8 +625,8 @@ public final class Mp4Extractor implements Extractor {
 
     private boolean shouldSeekToAxteAtom(Metadata metadata) {
         MdtaMetadataEntry mdtaMetadataEntry;
-        if (metadata == null || (this.flags & 64) == 0 || (mdtaMetadataEntry = (MdtaMetadataEntry) metadata.getFirstMatchingEntry(MdtaMetadataEntry.class, new Predicate() { // from class: androidx.media3.extractor.mp4.Mp4Extractor$$ExternalSyntheticLambda3
-            @Override // com.google.common.base.Predicate
+        if (metadata == null || (this.flags & 64) == 0 || (mdtaMetadataEntry = (MdtaMetadataEntry) metadata.getFirstMatchingEntry(MdtaMetadataEntry.class, new Predicate() {
+            @Override
             public final boolean apply(Object obj) {
                 boolean equals;
                 equals = ((MdtaMetadataEntry) obj).key.equals(MdtaMetadataEntry.KEY_AUXILIARY_TRACKS_OFFSET);
@@ -612,8 +644,8 @@ public final class Mp4Extractor implements Extractor {
     }
 
     private void maybeSetDefaultSampleOffsetForAuxiliaryTracks(Metadata metadata) {
-        MdtaMetadataEntry mdtaMetadataEntry = (MdtaMetadataEntry) metadata.getFirstMatchingEntry(MdtaMetadataEntry.class, new Predicate() { // from class: androidx.media3.extractor.mp4.Mp4Extractor$$ExternalSyntheticLambda1
-            @Override // com.google.common.base.Predicate
+        MdtaMetadataEntry mdtaMetadataEntry = (MdtaMetadataEntry) metadata.getFirstMatchingEntry(MdtaMetadataEntry.class, new Predicate() {
+            @Override
             public final boolean apply(Object obj) {
                 boolean equals;
                 equals = ((MdtaMetadataEntry) obj).key.equals(MdtaMetadataEntry.KEY_AUXILIARY_TRACKS_INTERLEAVED);
@@ -627,8 +659,8 @@ public final class Mp4Extractor implements Extractor {
     }
 
     private List<Integer> getAuxiliaryTrackTypesForAuxiliaryTracks(Metadata metadata) {
-        List<Integer> auxiliaryTrackTypesFromMap = ((MdtaMetadataEntry) Preconditions.checkNotNull((MdtaMetadataEntry) metadata.getFirstMatchingEntry(MdtaMetadataEntry.class, new Predicate() { // from class: androidx.media3.extractor.mp4.Mp4Extractor$$ExternalSyntheticLambda5
-            @Override // com.google.common.base.Predicate
+        List<Integer> auxiliaryTrackTypesFromMap = ((MdtaMetadataEntry) Preconditions.checkNotNull((MdtaMetadataEntry) metadata.getFirstMatchingEntry(MdtaMetadataEntry.class, new Predicate() {
+            @Override
             public final boolean apply(Object obj) {
                 boolean equals;
                 equals = ((MdtaMetadataEntry) obj).key.equals(MdtaMetadataEntry.KEY_AUXILIARY_TRACKS_MAP);
@@ -654,10 +686,6 @@ public final class Mp4Extractor implements Extractor {
         return arrayList;
     }
 
-    /* JADX WARN: Type inference failed for: r1v11 */
-    /* JADX WARN: Type inference failed for: r1v12 */
-    /* JADX WARN: Type inference failed for: r1v7 */
-    /* JADX WARN: Type inference failed for: r1v8, types: [int, boolean] */
     private int readSample(ExtractorInput extractorInput, PositionHolder positionHolder) throws IOException {
         ?? r1;
         int i;
@@ -906,13 +934,11 @@ public final class Mp4Extractor implements Extractor {
         return jArr;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static long maybeAdjustSeekOffset(TrackSampleTable trackSampleTable, long j, long j2) {
         int synchronizationSampleIndex = getSynchronizationSampleIndex(trackSampleTable, j);
         return synchronizationSampleIndex == -1 ? j2 : Math.min(trackSampleTable.offsets[synchronizationSampleIndex], j2);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static int getSynchronizationSampleIndex(TrackSampleTable trackSampleTable, long j) {
         int indexOfEarlierOrEqualSynchronizationSample = trackSampleTable.getIndexOfEarlierOrEqualSynchronizationSample(j);
         return indexOfEarlierOrEqualSynchronizationSample == -1 ? trackSampleTable.getIndexOfLaterOrEqualSynchronizationSample(j) : indexOfEarlierOrEqualSynchronizationSample;
@@ -934,9 +960,7 @@ public final class Mp4Extractor implements Extractor {
         return 0;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class Mp4Track {
+    private static final class Mp4Track {
         public Format pendingFormat;
         public int sampleIndex;
         public final TrackSampleTable sampleTable;
@@ -952,19 +976,17 @@ public final class Mp4Extractor implements Extractor {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class Mp4SeekMap implements TrackAwareSeekMap {
+    private static final class Mp4SeekMap implements TrackAwareSeekMap {
         private final long durationUs;
         private final int firstVideoTrackIndex;
         private final Mp4Track[] tracks;
 
-        @Override // androidx.media3.extractor.SeekMap
+        @Override
         public boolean isSeekable() {
             return true;
         }
 
-        @Override // androidx.media3.extractor.TrackAwareSeekMap
+        @Override
         public boolean isSeekable(int i) {
             return true;
         }
@@ -975,79 +997,111 @@ public final class Mp4Extractor implements Extractor {
             this.firstVideoTrackIndex = i;
         }
 
-        @Override // androidx.media3.extractor.SeekMap
+        @Override
         public long getDurationUs() {
             return this.durationUs;
         }
 
-        @Override // androidx.media3.extractor.SeekMap
+        @Override
         public SeekMap.SeekPoints getSeekPoints(long j) {
             return getSeekPoints(j, -1);
         }
 
-        /* JADX WARN: Removed duplicated region for block: B:27:0x0062  */
-        /* JADX WARN: Removed duplicated region for block: B:38:0x0088  */
-        /* JADX WARN: Removed duplicated region for block: B:40:0x008e  */
-        @Override // androidx.media3.extractor.TrackAwareSeekMap
+        @Override
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        public SeekMap.SeekPoints getSeekPoints(long j, int i) {
-            long j2;
-            long j3;
-            long j4;
-            long j5;
-            int indexOfLaterOrEqualSynchronizationSample;
-            Mp4Track[] mp4TrackArr = this.tracks;
-            if (mp4TrackArr.length == 0) {
-                return new SeekMap.SeekPoints(SeekPoint.START);
-            }
-            int i2 = i != -1 ? i : this.firstVideoTrackIndex;
-            if (i2 != -1) {
-                TrackSampleTable trackSampleTable = mp4TrackArr[i2].sampleTable;
-                int synchronizationSampleIndex = Mp4Extractor.getSynchronizationSampleIndex(trackSampleTable, j);
-                if (synchronizationSampleIndex == -1) {
-                    return new SeekMap.SeekPoints(SeekPoint.START);
-                }
-                j3 = trackSampleTable.timestampsUs[synchronizationSampleIndex];
-                j2 = trackSampleTable.offsets[synchronizationSampleIndex];
-                if (j3 < j && synchronizationSampleIndex < trackSampleTable.sampleCount - 1 && (indexOfLaterOrEqualSynchronizationSample = trackSampleTable.getIndexOfLaterOrEqualSynchronizationSample(j)) != -1 && indexOfLaterOrEqualSynchronizationSample != synchronizationSampleIndex) {
-                    j5 = trackSampleTable.timestampsUs[indexOfLaterOrEqualSynchronizationSample];
-                    j4 = trackSampleTable.offsets[indexOfLaterOrEqualSynchronizationSample];
-                    if (i == -1) {
-                        int i3 = 0;
-                        while (true) {
-                            Mp4Track[] mp4TrackArr2 = this.tracks;
-                            if (i3 >= mp4TrackArr2.length) {
-                                break;
-                            }
-                            if (i3 != this.firstVideoTrackIndex) {
-                                TrackSampleTable trackSampleTable2 = mp4TrackArr2[i3].sampleTable;
-                                j2 = Mp4Extractor.maybeAdjustSeekOffset(trackSampleTable2, j3, j2);
-                                if (j5 != C.TIME_UNSET) {
-                                    j4 = Mp4Extractor.maybeAdjustSeekOffset(trackSampleTable2, j5, j4);
-                                }
-                            }
-                            i3++;
-                        }
-                    }
-                    SeekPoint seekPoint = new SeekPoint(j3, j2);
-                    if (j5 != C.TIME_UNSET) {
-                        return new SeekMap.SeekPoints(seekPoint);
-                    }
-                    return new SeekMap.SeekPoints(seekPoint, new SeekPoint(j5, j4));
-                }
-            } else {
-                j2 = Long.MAX_VALUE;
-                j3 = j;
-            }
-            j4 = -1;
-            j5 = -9223372036854775807L;
-            if (i == -1) {
-            }
-            SeekPoint seekPoint2 = new SeekPoint(j3, j2);
-            if (j5 != C.TIME_UNSET) {
-            }
+        public androidx.media3.extractor.SeekMap.SeekPoints getSeekPoints(long r17, int r19) {
+            /*
+                r16 = this;
+                r0 = r16
+                r1 = r17
+                r3 = r19
+                androidx.media3.extractor.mp4.Mp4Extractor$Mp4Track[] r4 = r0.tracks
+                int r5 = r4.length
+                if (r5 != 0) goto L13
+                androidx.media3.extractor.SeekMap$SeekPoints r0 = new androidx.media3.extractor.SeekMap$SeekPoints
+                androidx.media3.extractor.SeekPoint r1 = androidx.media3.extractor.SeekPoint.START
+                r0.<init>(r1)
+                return r0
+            L13:
+                r5 = -1
+                if (r3 == r5) goto L18
+                r6 = r3
+                goto L1a
+            L18:
+                int r6 = r0.firstVideoTrackIndex
+            L1a:
+                r7 = -9223372036854775807(0x8000000000000001, double:-4.9E-324)
+                r9 = -1
+                if (r6 == r5) goto L58
+                r4 = r4[r6]
+                androidx.media3.extractor.mp4.TrackSampleTable r4 = r4.sampleTable
+                int r6 = androidx.media3.extractor.mp4.Mp4Extractor.access$000(r4, r1)
+                if (r6 != r5) goto L35
+                androidx.media3.extractor.SeekMap$SeekPoints r0 = new androidx.media3.extractor.SeekMap$SeekPoints
+                androidx.media3.extractor.SeekPoint r1 = androidx.media3.extractor.SeekPoint.START
+                r0.<init>(r1)
+                return r0
+            L35:
+                long[] r11 = r4.timestampsUs
+                r12 = r11[r6]
+                long[] r11 = r4.offsets
+                r14 = r11[r6]
+                int r11 = (r12 > r1 ? 1 : (r12 == r1 ? 0 : -1))
+                if (r11 >= 0) goto L5e
+                int r11 = r4.sampleCount
+                int r11 = r11 + (-1)
+                if (r6 >= r11) goto L5e
+                int r1 = r4.getIndexOfLaterOrEqualSynchronizationSample(r1)
+                if (r1 == r5) goto L5e
+                if (r1 == r6) goto L5e
+                long[] r2 = r4.timestampsUs
+                r9 = r2[r1]
+                long[] r2 = r4.offsets
+                r1 = r2[r1]
+                goto L60
+            L58:
+                r14 = 9223372036854775807(0x7fffffffffffffff, double:NaN)
+                r12 = r1
+            L5e:
+                r1 = r9
+                r9 = r7
+            L60:
+                if (r3 != r5) goto L7f
+                r3 = 0
+            L63:
+                androidx.media3.extractor.mp4.Mp4Extractor$Mp4Track[] r4 = r0.tracks
+                int r5 = r4.length
+                if (r3 >= r5) goto L7f
+                int r5 = r0.firstVideoTrackIndex
+                if (r3 == r5) goto L7c
+                r4 = r4[r3]
+                androidx.media3.extractor.mp4.TrackSampleTable r4 = r4.sampleTable
+                long r14 = androidx.media3.extractor.mp4.Mp4Extractor.access$100(r4, r12, r14)
+                int r5 = (r9 > r7 ? 1 : (r9 == r7 ? 0 : -1))
+                if (r5 == 0) goto L7c
+                long r1 = androidx.media3.extractor.mp4.Mp4Extractor.access$100(r4, r9, r1)
+            L7c:
+                int r3 = r3 + 1
+                goto L63
+            L7f:
+                androidx.media3.extractor.SeekPoint r0 = new androidx.media3.extractor.SeekPoint
+                r0.<init>(r12, r14)
+                int r3 = (r9 > r7 ? 1 : (r9 == r7 ? 0 : -1))
+                if (r3 != 0) goto L8e
+                androidx.media3.extractor.SeekMap$SeekPoints r1 = new androidx.media3.extractor.SeekMap$SeekPoints
+                r1.<init>(r0)
+                return r1
+            L8e:
+                androidx.media3.extractor.SeekPoint r3 = new androidx.media3.extractor.SeekPoint
+                r3.<init>(r9, r1)
+                androidx.media3.extractor.SeekMap$SeekPoints r1 = new androidx.media3.extractor.SeekMap$SeekPoints
+                r1.<init>(r0, r3)
+                return r1
+            */
+            throw new UnsupportedOperationException("Method not decompiled: androidx.media3.extractor.mp4.Mp4Extractor.Mp4SeekMap.getSeekPoints(long, int):androidx.media3.extractor.SeekMap$SeekPoints");
         }
     }
 }

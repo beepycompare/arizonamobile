@@ -8,7 +8,6 @@ import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.Arrays;
 import kotlinx.metadata.internal.protobuf.MessageLite;
-/* loaded from: classes5.dex */
 public final class CodedInputStream {
     private static final int BUFFER_SIZE = 4096;
     private static final int DEFAULT_RECURSION_LIMIT = 64;
@@ -28,9 +27,7 @@ public final class CodedInputStream {
     private int sizeLimit;
     private int totalBytesRetired;
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes5.dex */
-    public interface RefillCallback {
+    private interface RefillCallback {
         void onRefill();
     }
 
@@ -70,8 +67,7 @@ public final class CodedInputStream {
         return newInstance(bArr);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static CodedInputStream newInstance(LiteralByteString literalByteString) {
+    static CodedInputStream newInstance(LiteralByteString literalByteString) {
         CodedInputStream codedInputStream = new CodedInputStream(literalByteString);
         try {
             codedInputStream.pushLimit(literalByteString.size());
@@ -187,7 +183,6 @@ public final class CodedInputStream {
         } while (skipField(readTag, codedOutputStream));
     }
 
-    /* loaded from: classes5.dex */
     private class SkippedDataSink implements RefillCallback {
         private ByteArrayOutputStream byteArrayStream;
         private int lastPos;
@@ -196,7 +191,7 @@ public final class CodedInputStream {
             this.lastPos = CodedInputStream.this.bufferPos;
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.CodedInputStream.RefillCallback
+        @Override
         public void onRefill() {
             if (this.byteArrayStream == null) {
                 this.byteArrayStream = new ByteArrayOutputStream();

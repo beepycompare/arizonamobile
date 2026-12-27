@@ -36,16 +36,12 @@ import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: ComposeExtensions.kt */
 @Metadata(d1 = {"\u00000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0007\u001a8\u0010\u0000\u001a\u00020\u0001*\u00020\u00012\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u00072\u000e\u0010\b\u001a\n\u0012\u0004\u0012\u00020\n\u0018\u00010\t\u001a.\u0010\u000b\u001a\u00020\u0001*\u00020\u00012\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\u000e\u0010\b\u001a\n\u0012\u0004\u0012\u00020\n\u0018\u00010\t\u001a\n\u0010\f\u001a\u00020\u0001*\u00020\u0001\u001a\n\u0010\r\u001a\u00020\u0001*\u00020\u0001¨\u0006\u000e²\u0006\n\u0010\u000f\u001a\u00020\u0010X\u008a\u008e\u0002²\u0006\n\u0010\u0011\u001a\u00020\u0012X\u008a\u0084\u0002"}, d2 = {"clickWithDelay", "Landroidx/compose/ui/Modifier;", "enabled", "", "clicksDelayTimeMs", "", "indicationType", "Lcom/miami/game/core/ui/utils/extensions/ClickIndicationType;", "onClick", "Lkotlin/Function0;", "", "clickWithDelayNoRipple", "interceptClick", "shimmerEffect", "ui-utils", "size", "Landroidx/compose/ui/unit/IntSize;", "startOffsetX", ""}, k = 2, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class ComposeExtensionsKt {
 
-    /* compiled from: ComposeExtensions.kt */
     @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes5.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
 
         static {
             int[] iArr = new int[ClickIndicationType.values().length];
@@ -65,7 +61,7 @@ public final class ComposeExtensionsKt {
         }
     }
 
-    public static /* synthetic */ Modifier clickWithDelay$default(Modifier modifier, boolean z, long j, ClickIndicationType clickIndicationType, Function0 function0, int i, Object obj) {
+    public static Modifier clickWithDelay$default(Modifier modifier, boolean z, long j, ClickIndicationType clickIndicationType, Function0 function0, int i, Object obj) {
         if ((i & 1) != 0) {
             z = true;
         }
@@ -78,10 +74,7 @@ public final class ComposeExtensionsKt {
         return clickWithDelay(modifier, z, j, clickIndicationType, function0);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r1v8 */
-    /* JADX WARN: Type inference failed for: r22v0, types: [androidx.compose.runtime.Composer] */
-    public static final Modifier clickWithDelay$lambda$1(long j, ClickIndicationType clickIndicationType, boolean z, final Function0 function0, Modifier composed, Composer composer, int i) {
+    static final Modifier clickWithDelay$lambda$1(long j, ClickIndicationType clickIndicationType, boolean z, final Function0 function0, Modifier composed, Composer composer, int i) {
         IndicationNodeFactory indicationNodeFactory;
         Intrinsics.checkNotNullParameter(composed, "$this$composed");
         composer.startReplaceGroup(1586224657);
@@ -135,8 +128,8 @@ public final class ComposeExtensionsKt {
         boolean changedInstance = composer.changedInstance(multipleClicksCutter) | composer.changed(function0);
         Object rememberedValue3 = composer.rememberedValue();
         if (changedInstance || rememberedValue3 == Composer.Companion.getEmpty()) {
-            rememberedValue3 = new Function0() { // from class: com.miami.game.core.ui.utils.extensions.ComposeExtensionsKt$$ExternalSyntheticLambda2
-                @Override // kotlin.jvm.functions.Function0
+            rememberedValue3 = new Function0() {
+                @Override
                 public final Object invoke() {
                     Unit clickWithDelay$lambda$1$2$0;
                     clickWithDelay$lambda$1$2$0 = ComposeExtensionsKt.clickWithDelay$lambda$1$2$0(MultipleClicksCutter.this, function0);
@@ -155,8 +148,8 @@ public final class ComposeExtensionsKt {
     }
 
     public static final Unit clickWithDelay$lambda$1$2$0(MultipleClicksCutter multipleClicksCutter, final Function0 function0) {
-        multipleClicksCutter.onClickCutter(new Function0() { // from class: com.miami.game.core.ui.utils.extensions.ComposeExtensionsKt$$ExternalSyntheticLambda1
-            @Override // kotlin.jvm.functions.Function0
+        multipleClicksCutter.onClickCutter(new Function0() {
+            @Override
             public final Object invoke() {
                 Unit clickWithDelay$lambda$1$2$0$0;
                 clickWithDelay$lambda$1$2$0$0 = ComposeExtensionsKt.clickWithDelay$lambda$1$2$0$0(Function0.this);
@@ -171,7 +164,7 @@ public final class ComposeExtensionsKt {
         return Unit.INSTANCE;
     }
 
-    public static /* synthetic */ Modifier clickWithDelayNoRipple$default(Modifier modifier, boolean z, long j, Function0 function0, int i, Object obj) {
+    public static Modifier clickWithDelayNoRipple$default(Modifier modifier, boolean z, long j, Function0 function0, int i, Object obj) {
         if ((i & 1) != 0) {
             z = true;
         }
@@ -188,8 +181,8 @@ public final class ComposeExtensionsKt {
 
     public static final Modifier interceptClick(Modifier modifier) {
         Intrinsics.checkNotNullParameter(modifier, "<this>");
-        return clickWithDelayNoRipple$default(modifier, false, 0L, new Function0() { // from class: com.miami.game.core.ui.utils.extensions.ComposeExtensionsKt$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function0
+        return clickWithDelayNoRipple$default(modifier, false, 0L, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit unit;
                 unit = Unit.INSTANCE;
@@ -200,15 +193,15 @@ public final class ComposeExtensionsKt {
 
     public static final Modifier shimmerEffect(Modifier modifier) {
         Intrinsics.checkNotNullParameter(modifier, "<this>");
-        return ComposedModifierKt.composed$default(modifier, null, new Function3() { // from class: com.miami.game.core.ui.utils.extensions.ComposeExtensionsKt$$ExternalSyntheticLambda5
-            @Override // kotlin.jvm.functions.Function3
+        return ComposedModifierKt.composed$default(modifier, null, new Function3() {
+            @Override
             public final Object invoke(Object obj, Object obj2, Object obj3) {
                 return ComposeExtensionsKt.shimmerEffect$lambda$0((Modifier) obj, (Composer) obj2, ((Integer) obj3).intValue());
             }
         }, 1, null);
     }
 
-    public static final Modifier shimmerEffect$lambda$0(Modifier composed, Composer composer, int i) {
+    static final Modifier shimmerEffect$lambda$0(Modifier composed, Composer composer, int i) {
         Intrinsics.checkNotNullParameter(composed, "$this$composed");
         composer.startReplaceGroup(311100490);
         ComposerKt.sourceInformation(composer, "C124@4602L53,127@4677L38,128@4751L219,147@5352L38:ComposeExtensions.kt#iw6472");
@@ -228,8 +221,8 @@ public final class ComposeExtensionsKt {
         ComposerKt.sourceInformationMarkerStart(composer, -1680115216, "CC(remember):ComposeExtensions.kt#9igjgp");
         Object rememberedValue2 = composer.rememberedValue();
         if (rememberedValue2 == Composer.Companion.getEmpty()) {
-            rememberedValue2 = new Function1() { // from class: com.miami.game.core.ui.utils.extensions.ComposeExtensionsKt$$ExternalSyntheticLambda4
-                @Override // kotlin.jvm.functions.Function1
+            rememberedValue2 = new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     Unit shimmerEffect$lambda$0$4$0;
                     shimmerEffect$lambda$0$4$0 = ComposeExtensionsKt.shimmerEffect$lambda$0$4$0(MutableState.this, (LayoutCoordinates) obj);
@@ -277,19 +270,17 @@ public final class ComposeExtensionsKt {
             function02 = function0;
             j2 = j;
             clickIndicationType = indicationType;
-            noInspectorInfo = new Function1<InspectorInfo, Unit>() { // from class: com.miami.game.core.ui.utils.extensions.ComposeExtensionsKt$clickWithDelay$$inlined$debugInspectorInfo$1
-                /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+            noInspectorInfo = new Function1<InspectorInfo, Unit>() {
                 {
                     super(1);
                 }
 
-                @Override // kotlin.jvm.functions.Function1
-                public /* bridge */ /* synthetic */ Unit invoke(InspectorInfo inspectorInfo) {
+                @Override
+                public Unit invoke(InspectorInfo inspectorInfo) {
                     invoke2(inspectorInfo);
                     return Unit.INSTANCE;
                 }
 
-                /* renamed from: invoke  reason: avoid collision after fix types in other method */
                 public final void invoke2(InspectorInfo inspectorInfo) {
                     inspectorInfo.setName("clickable");
                     inspectorInfo.getProperties().set("enabled", Boolean.valueOf(z2));
@@ -306,8 +297,8 @@ public final class ComposeExtensionsKt {
             noInspectorInfo = InspectableValueKt.getNoInspectorInfo();
         }
         final boolean z3 = z2;
-        return ComposedModifierKt.composed(modifier, noInspectorInfo, new Function3() { // from class: com.miami.game.core.ui.utils.extensions.ComposeExtensionsKt$$ExternalSyntheticLambda3
-            @Override // kotlin.jvm.functions.Function3
+        return ComposedModifierKt.composed(modifier, noInspectorInfo, new Function3() {
+            @Override
             public final Object invoke(Object obj, Object obj2, Object obj3) {
                 return ComposeExtensionsKt.clickWithDelay$lambda$1(j2, clickIndicationType, z3, function02, (Modifier) obj, (Composer) obj2, ((Integer) obj3).intValue());
             }

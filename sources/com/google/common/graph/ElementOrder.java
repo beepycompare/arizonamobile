@@ -12,13 +12,11 @@ import java.util.Map;
 import javax.annotation.CheckForNull;
 @Immutable
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class ElementOrder<T> {
     @CheckForNull
     private final Comparator<T> comparator;
     private final Type type;
 
-    /* loaded from: classes4.dex */
     public enum Type {
         UNORDERED,
         STABLE,
@@ -26,9 +24,7 @@ public final class ElementOrder<T> {
         SORTED
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Multi-variable type inference failed */
-    public <T1 extends T> ElementOrder<T1> cast() {
+    <T1 extends T> ElementOrder<T1> cast() {
         return this;
     }
 
@@ -94,8 +90,7 @@ public final class ElementOrder<T> {
         return add.toString();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public <K extends T, V> Map<K, V> createMap(int expectedSize) {
+    <K extends T, V> Map<K, V> createMap(int expectedSize) {
         int ordinal = this.type.ordinal();
         if (ordinal != 0) {
             if (ordinal == 1 || ordinal == 2) {

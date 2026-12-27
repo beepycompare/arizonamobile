@@ -4,8 +4,6 @@ import androidx.collection.SimpleArrayMap;
 import com.google.common.base.Preconditions;
 import com.google.common.collect.ImmutableSet;
 import javax.annotation.Nullable;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public class zzwl {
     private static final zzwj zza = zzwj.zza(Boolean.class);
     @Nullable
@@ -13,8 +11,7 @@ public class zzwl {
     private final SimpleArrayMap zzc;
     private boolean zzd = false;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public /* synthetic */ zzwl(zzwl zzwlVar, SimpleArrayMap simpleArrayMap, byte[] bArr) {
+    zzwl(zzwl zzwlVar, SimpleArrayMap simpleArrayMap, byte[] bArr) {
         if (zzwlVar != null) {
             Preconditions.checkArgument(zzwlVar.zzd);
         }
@@ -22,8 +19,7 @@ public class zzwl {
         this.zzc = simpleArrayMap;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static zzwl zza(zzwl zzwlVar, zzwl zzwlVar2) {
+    static zzwl zza(zzwl zzwlVar, zzwl zzwlVar2) {
         if (zzwlVar.zzc()) {
             return zzwlVar2;
         }
@@ -78,8 +74,7 @@ public class zzwl {
         return sb.toString();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final zzwl zzb() {
+    final zzwl zzb() {
         if (this.zzd) {
             throw new IllegalStateException("Already frozen");
         }
@@ -92,8 +87,7 @@ public class zzwl {
         return this == zzwk.zza;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final boolean zzd(zzwj zzwjVar) {
+    final boolean zzd(zzwj zzwjVar) {
         if (this.zzc.containsKey(zzwjVar)) {
             return true;
         }
@@ -101,18 +95,15 @@ public class zzwl {
         return zzwlVar != null && zzwlVar.zzd(zzwjVar);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final boolean zze() {
+    final boolean zze() {
         return this.zzd;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ SimpleArrayMap zzg() {
+    final SimpleArrayMap zzg() {
         return this.zzc;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ boolean zzh() {
+    final boolean zzh() {
         return this.zzd;
     }
 }

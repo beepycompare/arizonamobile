@@ -5,16 +5,15 @@ import android.graphics.Bitmap;
 import com.google.android.material.color.DynamicColors;
 import com.google.android.material.color.utilities.QuantizerCelebi;
 import com.google.android.material.color.utilities.Score;
-/* loaded from: classes4.dex */
 public class DynamicColorsOptions {
-    private static final DynamicColors.Precondition ALWAYS_ALLOW = new DynamicColors.Precondition() { // from class: com.google.android.material.color.DynamicColorsOptions.1
-        @Override // com.google.android.material.color.DynamicColors.Precondition
+    private static final DynamicColors.Precondition ALWAYS_ALLOW = new DynamicColors.Precondition() {
+        @Override
         public boolean shouldApplyDynamicColors(Activity activity, int i) {
             return true;
         }
     };
-    private static final DynamicColors.OnAppliedCallback NO_OP_CALLBACK = new DynamicColors.OnAppliedCallback() { // from class: com.google.android.material.color.DynamicColorsOptions.2
-        @Override // com.google.android.material.color.DynamicColors.OnAppliedCallback
+    private static final DynamicColors.OnAppliedCallback NO_OP_CALLBACK = new DynamicColors.OnAppliedCallback() {
+        @Override
         public void onApplied(Activity activity) {
         }
     };
@@ -50,7 +49,6 @@ public class DynamicColorsOptions {
         return this.contentBasedSeedColor;
     }
 
-    /* loaded from: classes4.dex */
     public static class Builder {
         private Bitmap contentBasedSourceBitmap;
         private Integer contentBasedSourceColor;

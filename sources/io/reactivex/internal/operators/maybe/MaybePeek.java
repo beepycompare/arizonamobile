@@ -10,7 +10,6 @@ import io.reactivex.functions.Consumer;
 import io.reactivex.internal.disposables.DisposableHelper;
 import io.reactivex.internal.disposables.EmptyDisposable;
 import io.reactivex.plugins.RxJavaPlugins;
-/* loaded from: classes5.dex */
 public final class MaybePeek<T> extends AbstractMaybeWithUpstream<T, T> {
     final Action onAfterTerminate;
     final Action onCompleteCall;
@@ -29,12 +28,11 @@ public final class MaybePeek<T> extends AbstractMaybeWithUpstream<T, T> {
         this.onDisposeCall = action3;
     }
 
-    @Override // io.reactivex.Maybe
+    @Override
     protected void subscribeActual(MaybeObserver<? super T> maybeObserver) {
         this.source.subscribe(new MaybePeekObserver(maybeObserver, this));
     }
 
-    /* loaded from: classes5.dex */
     static final class MaybePeekObserver<T> implements MaybeObserver<T>, Disposable {
         final MaybeObserver<? super T> downstream;
         final MaybePeek<T> parent;
@@ -45,7 +43,7 @@ public final class MaybePeek<T> extends AbstractMaybeWithUpstream<T, T> {
             this.parent = maybePeek;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             try {
                 this.parent.onDisposeCall.run();
@@ -57,12 +55,12 @@ public final class MaybePeek<T> extends AbstractMaybeWithUpstream<T, T> {
             this.upstream = DisposableHelper.DISPOSED;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.upstream.isDisposed();
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 try {
@@ -78,7 +76,7 @@ public final class MaybePeek<T> extends AbstractMaybeWithUpstream<T, T> {
             }
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onSuccess(T t) {
             if (this.upstream == DisposableHelper.DISPOSED) {
                 return;
@@ -94,7 +92,7 @@ public final class MaybePeek<T> extends AbstractMaybeWithUpstream<T, T> {
             }
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onError(Throwable th) {
             if (this.upstream == DisposableHelper.DISPOSED) {
                 RxJavaPlugins.onError(th);
@@ -115,7 +113,7 @@ public final class MaybePeek<T> extends AbstractMaybeWithUpstream<T, T> {
             onAfterTerminate();
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onComplete() {
             if (this.upstream == DisposableHelper.DISPOSED) {
                 return;

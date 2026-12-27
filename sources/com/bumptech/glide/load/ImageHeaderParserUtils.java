@@ -10,25 +10,18 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.ByteBuffer;
 import java.util.List;
-/* loaded from: classes4.dex */
 public final class ImageHeaderParserUtils {
     private static final int MARK_READ_LIMIT = 5242880;
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public interface JpegMpfReader {
+    private interface JpegMpfReader {
         boolean getHasJpegMpfAndRewind(ImageHeaderParser imageHeaderParser) throws IOException;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public interface OrientationReader {
+    private interface OrientationReader {
         int getOrientationAndRewind(ImageHeaderParser imageHeaderParser) throws IOException;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public interface TypeReader {
+    private interface TypeReader {
         ImageHeaderParser.ImageType getTypeAndRewind(ImageHeaderParser imageHeaderParser) throws IOException;
     }
 
@@ -43,8 +36,8 @@ public final class ImageHeaderParserUtils {
             inputStream = new RecyclableBufferedInputStream(inputStream, arrayPool);
         }
         inputStream.mark(MARK_READ_LIMIT);
-        return getTypeInternal(list, new TypeReader() { // from class: com.bumptech.glide.load.ImageHeaderParserUtils.1
-            @Override // com.bumptech.glide.load.ImageHeaderParserUtils.TypeReader
+        return getTypeInternal(list, new TypeReader() {
+            @Override
             public ImageHeaderParser.ImageType getTypeAndRewind(ImageHeaderParser imageHeaderParser) throws IOException {
                 try {
                     return imageHeaderParser.getType(inputStream);
@@ -59,8 +52,8 @@ public final class ImageHeaderParserUtils {
         if (byteBuffer == null) {
             return ImageHeaderParser.ImageType.UNKNOWN;
         }
-        return getTypeInternal(list, new TypeReader() { // from class: com.bumptech.glide.load.ImageHeaderParserUtils.2
-            @Override // com.bumptech.glide.load.ImageHeaderParserUtils.TypeReader
+        return getTypeInternal(list, new TypeReader() {
+            @Override
             public ImageHeaderParser.ImageType getTypeAndRewind(ImageHeaderParser imageHeaderParser) throws IOException {
                 try {
                     return imageHeaderParser.getType(byteBuffer);
@@ -72,8 +65,8 @@ public final class ImageHeaderParserUtils {
     }
 
     public static ImageHeaderParser.ImageType getType(List<ImageHeaderParser> list, final ParcelFileDescriptorRewinder parcelFileDescriptorRewinder, final ArrayPool arrayPool) throws IOException {
-        return getTypeInternal(list, new TypeReader() { // from class: com.bumptech.glide.load.ImageHeaderParserUtils.3
-            @Override // com.bumptech.glide.load.ImageHeaderParserUtils.TypeReader
+        return getTypeInternal(list, new TypeReader() {
+            @Override
             public ImageHeaderParser.ImageType getTypeAndRewind(ImageHeaderParser imageHeaderParser) throws IOException {
                 RecyclableBufferedInputStream recyclableBufferedInputStream = null;
                 try {
@@ -114,8 +107,8 @@ public final class ImageHeaderParserUtils {
         if (byteBuffer == null) {
             return -1;
         }
-        return getOrientationInternal(list, new OrientationReader() { // from class: com.bumptech.glide.load.ImageHeaderParserUtils.4
-            @Override // com.bumptech.glide.load.ImageHeaderParserUtils.OrientationReader
+        return getOrientationInternal(list, new OrientationReader() {
+            @Override
             public int getOrientationAndRewind(ImageHeaderParser imageHeaderParser) throws IOException {
                 try {
                     return imageHeaderParser.getOrientation(byteBuffer, arrayPool);
@@ -134,8 +127,8 @@ public final class ImageHeaderParserUtils {
             inputStream = new RecyclableBufferedInputStream(inputStream, arrayPool);
         }
         inputStream.mark(MARK_READ_LIMIT);
-        return getOrientationInternal(list, new OrientationReader() { // from class: com.bumptech.glide.load.ImageHeaderParserUtils.5
-            @Override // com.bumptech.glide.load.ImageHeaderParserUtils.OrientationReader
+        return getOrientationInternal(list, new OrientationReader() {
+            @Override
             public int getOrientationAndRewind(ImageHeaderParser imageHeaderParser) throws IOException {
                 try {
                     return imageHeaderParser.getOrientation(inputStream, arrayPool);
@@ -147,8 +140,8 @@ public final class ImageHeaderParserUtils {
     }
 
     public static int getOrientation(List<ImageHeaderParser> list, final ParcelFileDescriptorRewinder parcelFileDescriptorRewinder, final ArrayPool arrayPool) throws IOException {
-        return getOrientationInternal(list, new OrientationReader() { // from class: com.bumptech.glide.load.ImageHeaderParserUtils.6
-            @Override // com.bumptech.glide.load.ImageHeaderParserUtils.OrientationReader
+        return getOrientationInternal(list, new OrientationReader() {
+            @Override
             public int getOrientationAndRewind(ImageHeaderParser imageHeaderParser) throws IOException {
                 RecyclableBufferedInputStream recyclableBufferedInputStream = null;
                 try {
@@ -189,8 +182,8 @@ public final class ImageHeaderParserUtils {
         if (byteBuffer == null) {
             return false;
         }
-        return hasJpegMpfInternal(list, new JpegMpfReader() { // from class: com.bumptech.glide.load.ImageHeaderParserUtils.7
-            @Override // com.bumptech.glide.load.ImageHeaderParserUtils.JpegMpfReader
+        return hasJpegMpfInternal(list, new JpegMpfReader() {
+            @Override
             public boolean getHasJpegMpfAndRewind(ImageHeaderParser imageHeaderParser) throws IOException {
                 try {
                     return imageHeaderParser.hasJpegMpf(byteBuffer, arrayPool);
@@ -209,8 +202,8 @@ public final class ImageHeaderParserUtils {
             inputStream = new RecyclableBufferedInputStream(inputStream, arrayPool);
         }
         inputStream.mark(MARK_READ_LIMIT);
-        return hasJpegMpfInternal(list, new JpegMpfReader() { // from class: com.bumptech.glide.load.ImageHeaderParserUtils.8
-            @Override // com.bumptech.glide.load.ImageHeaderParserUtils.JpegMpfReader
+        return hasJpegMpfInternal(list, new JpegMpfReader() {
+            @Override
             public boolean getHasJpegMpfAndRewind(ImageHeaderParser imageHeaderParser) throws IOException {
                 try {
                     return imageHeaderParser.hasJpegMpf(inputStream, arrayPool);
@@ -222,8 +215,8 @@ public final class ImageHeaderParserUtils {
     }
 
     public static boolean hasJpegMpf(List<ImageHeaderParser> list, final ParcelFileDescriptorRewinder parcelFileDescriptorRewinder, final ArrayPool arrayPool) throws IOException {
-        return hasJpegMpfInternal(list, new JpegMpfReader() { // from class: com.bumptech.glide.load.ImageHeaderParserUtils.9
-            @Override // com.bumptech.glide.load.ImageHeaderParserUtils.JpegMpfReader
+        return hasJpegMpfInternal(list, new JpegMpfReader() {
+            @Override
             public boolean getHasJpegMpfAndRewind(ImageHeaderParser imageHeaderParser) throws IOException {
                 RecyclableBufferedInputStream recyclableBufferedInputStream = null;
                 try {

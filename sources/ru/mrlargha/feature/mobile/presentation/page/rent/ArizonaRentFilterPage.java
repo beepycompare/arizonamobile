@@ -19,9 +19,7 @@ import ru.mrlargha.commonui.utils.ui.CustomCardView;
 import ru.mrlargha.feature.mobile.R;
 import ru.mrlargha.feature.mobile.databinding.MpArizonaRentFilterBinding;
 import ru.mrlargha.feature.mobile.presentation.page.rent.models.ArizonaRentFilterModel;
-/* compiled from: ArizonaRentFilterPage.kt */
 @Metadata(d1 = {"\u0000R\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\bÆ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0006\u0010\u0010\u001a\u00020\u0011J`\u0010\u0012\u001a\u00020\u00112\u0006\u0010\u0013\u001a\u00020\u000b2\u0006\u0010\u0004\u001a\u00020\u00052\n\b\u0002\u0010\u0014\u001a\u0004\u0018\u00010\u000f2<\b\u0002\u0010\u0015\u001a6\u0012\u0013\u0012\u00110\u000b¢\u0006\f\b\u0017\u0012\b\b\u0018\u0012\u0004\b\b(\u0019\u0012\u0015\u0012\u0013\u0018\u00010\u000f¢\u0006\f\b\u0017\u0012\b\b\u0018\u0012\u0004\b\b(\u0014\u0012\u0004\u0012\u00020\u0011\u0018\u00010\u0016J\u0012\u0010\u001a\u001a\u00020\u00112\b\u0010\u0014\u001a\u0004\u0018\u00010\u000fH\u0002J\u000f\u0010\u001b\u001a\u0004\u0018\u00010\u0011H\u0002¢\u0006\u0002\u0010\u001cJ\u000f\u0010\u001d\u001a\u0004\u0018\u00010\u0011H\u0002¢\u0006\u0002\u0010\u001cJM\u0010\u001e\u001a\u0004\u0018\u00010\u00112<\b\u0002\u0010\u0015\u001a6\u0012\u0013\u0012\u00110\u000b¢\u0006\f\b\u0017\u0012\b\b\u0018\u0012\u0004\b\b(\u0019\u0012\u0015\u0012\u0013\u0018\u00010\u000f¢\u0006\f\b\u0017\u0012\b\b\u0018\u0012\u0004\b\b(\u0014\u0012\u0004\u0012\u00020\u0011\u0018\u00010\u0016H\u0002¢\u0006\u0002\u0010\u001fJ\u0018\u0010 \u001a\u00020\u00112\u0006\u0010!\u001a\u00020\"2\u0006\u0010#\u001a\u00020$H\u0002J\u0018\u0010%\u001a\u00020\u00112\u0006\u0010!\u001a\u00020\"2\u0006\u0010#\u001a\u00020$H\u0002J(\u0010&\u001a\u00020\u00112\u0006\u0010!\u001a\u00020\"2\u0006\u0010'\u001a\u00020(2\u0006\u0010)\u001a\u00020*2\u0006\u0010+\u001a\u00020*H\u0002J(\u0010,\u001a\u00020\u00112\u0006\u0010!\u001a\u00020\"2\u0006\u0010'\u001a\u00020(2\u0006\u0010)\u001a\u00020*2\u0006\u0010+\u001a\u00020*H\u0002J(\u0010-\u001a\u00020\u00112\u0006\u0010!\u001a\u00020\"2\u0006\u0010'\u001a\u00020(2\u0006\u0010)\u001a\u00020*2\u0006\u0010+\u001a\u00020*H\u0002J(\u0010.\u001a\u00020\u00112\u0006\u0010!\u001a\u00020\"2\u0006\u0010'\u001a\u00020(2\u0006\u0010)\u001a\u00020*2\u0006\u0010+\u001a\u00020*H\u0002J(\u0010/\u001a\u00020\u00112\u0006\u0010!\u001a\u00020\"2\u0006\u0010'\u001a\u00020(2\u0006\u0010)\u001a\u00020*2\u0006\u0010+\u001a\u00020*H\u0002R\u001c\u0010\u0004\u001a\u0004\u0018\u00010\u0005X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0006\u0010\u0007\"\u0004\b\b\u0010\tR\u0012\u0010\n\u001a\u0004\u0018\u00010\u000bX\u0082\u000e¢\u0006\u0004\n\u0002\u0010\fR\u0012\u0010\r\u001a\u0004\u0018\u00010\u000bX\u0082\u000e¢\u0006\u0004\n\u0002\u0010\fR\u0010\u0010\u000e\u001a\u0004\u0018\u00010\u000fX\u0082\u000e¢\u0006\u0002\n\u0000¨\u00060"}, d2 = {"Lru/mrlargha/feature/mobile/presentation/page/rent/ArizonaRentFilterPage;", "", "<init>", "()V", "binding", "Lru/mrlargha/feature/mobile/databinding/MpArizonaRentFilterBinding;", "getBinding", "()Lru/mrlargha/feature/mobile/databinding/MpArizonaRentFilterBinding;", "setBinding", "(Lru/mrlargha/feature/mobile/databinding/MpArizonaRentFilterBinding;)V", "isCostSortUp", "", "Ljava/lang/Boolean;", "isRatingSortUp", "currentFilter", "Lru/mrlargha/feature/mobile/presentation/page/rent/models/ArizonaRentFilterModel;", "setDefault", "", "setVisibleFilter", "isVisible", "filterModel", "close", "Lkotlin/Function2;", "Lkotlin/ParameterName;", "name", "isFind", "setDefaultFilter", "showFilter", "()Lkotlin/Unit;", "hideFilter", "setupListeners", "(Lkotlin/jvm/functions/Function2;)Lkotlin/Unit;", "setSelectedSwitch", "customCardView", "Lru/mrlargha/commonui/utils/ui/CustomCardView;", "switch", "Landroidx/appcompat/widget/SwitchCompat;", "setUnselectedSwitch", "checkCostSelected", "tv", "Landroid/widget/TextView;", "arrowUp", "Landroid/widget/ImageView;", "arrowDown", "checkRatingSelected", "setSelectUp", "setSelectDown", "setUnselect", "mobile"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class ArizonaRentFilterPage {
     public static final ArizonaRentFilterPage INSTANCE = new ArizonaRentFilterPage();
     private static MpArizonaRentFilterBinding binding;
@@ -29,7 +27,6 @@ public final class ArizonaRentFilterPage {
     private static Boolean isCostSortUp;
     private static Boolean isRatingSortUp;
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupListeners$lambda$0$0(View view) {
     }
 
@@ -49,8 +46,7 @@ public final class ArizonaRentFilterPage {
         isRatingSortUp = null;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public static /* synthetic */ void setVisibleFilter$default(ArizonaRentFilterPage arizonaRentFilterPage, boolean z, MpArizonaRentFilterBinding mpArizonaRentFilterBinding, ArizonaRentFilterModel arizonaRentFilterModel, Function2 function2, int i, Object obj) {
+    public static void setVisibleFilter$default(ArizonaRentFilterPage arizonaRentFilterPage, boolean z, MpArizonaRentFilterBinding mpArizonaRentFilterBinding, ArizonaRentFilterModel arizonaRentFilterModel, Function2 function2, int i, Object obj) {
         if ((i & 4) != 0) {
             arizonaRentFilterModel = null;
         }
@@ -158,8 +154,7 @@ public final class ArizonaRentFilterPage {
         return null;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    static /* synthetic */ Unit setupListeners$default(ArizonaRentFilterPage arizonaRentFilterPage, Function2 function2, int i, Object obj) {
+    static Unit setupListeners$default(ArizonaRentFilterPage arizonaRentFilterPage, Function2 function2, int i, Object obj) {
         if ((i & 1) != 0) {
             function2 = null;
         }
@@ -169,44 +164,44 @@ public final class ArizonaRentFilterPage {
     private final Unit setupListeners(final Function2<? super Boolean, ? super ArizonaRentFilterModel, Unit> function2) {
         final MpArizonaRentFilterBinding mpArizonaRentFilterBinding = binding;
         if (mpArizonaRentFilterBinding != null) {
-            mpArizonaRentFilterBinding.getRoot().setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.mobile.presentation.page.rent.ArizonaRentFilterPage$$ExternalSyntheticLambda0
-                @Override // android.view.View.OnClickListener
+            mpArizonaRentFilterBinding.getRoot().setOnClickListener(new View.OnClickListener() {
+                @Override
                 public final void onClick(View view) {
                     ArizonaRentFilterPage.setupListeners$lambda$0$0(view);
                 }
             });
-            mpArizonaRentFilterBinding.btnFind.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.mobile.presentation.page.rent.ArizonaRentFilterPage$$ExternalSyntheticLambda1
-                @Override // android.view.View.OnClickListener
+            mpArizonaRentFilterBinding.btnFind.setOnClickListener(new View.OnClickListener() {
+                @Override
                 public final void onClick(View view) {
                     ArizonaRentFilterPage.setupListeners$lambda$0$1(MpArizonaRentFilterBinding.this, function2, view);
                 }
             });
-            mpArizonaRentFilterBinding.btnClose.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.mobile.presentation.page.rent.ArizonaRentFilterPage$$ExternalSyntheticLambda2
-                @Override // android.view.View.OnClickListener
+            mpArizonaRentFilterBinding.btnClose.setOnClickListener(new View.OnClickListener() {
+                @Override
                 public final void onClick(View view) {
                     ArizonaRentFilterPage.setupListeners$lambda$0$2(Function2.this, view);
                 }
             });
-            mpArizonaRentFilterBinding.btnCost.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.mobile.presentation.page.rent.ArizonaRentFilterPage$$ExternalSyntheticLambda3
-                @Override // android.view.View.OnClickListener
+            mpArizonaRentFilterBinding.btnCost.setOnClickListener(new View.OnClickListener() {
+                @Override
                 public final void onClick(View view) {
                     ArizonaRentFilterPage.setupListeners$lambda$0$3(MpArizonaRentFilterBinding.this, view);
                 }
             });
-            mpArizonaRentFilterBinding.btnRating.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.mobile.presentation.page.rent.ArizonaRentFilterPage$$ExternalSyntheticLambda4
-                @Override // android.view.View.OnClickListener
+            mpArizonaRentFilterBinding.btnRating.setOnClickListener(new View.OnClickListener() {
+                @Override
                 public final void onClick(View view) {
                     ArizonaRentFilterPage.setupListeners$lambda$0$4(MpArizonaRentFilterBinding.this, view);
                 }
             });
-            mpArizonaRentFilterBinding.switchGarage.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() { // from class: ru.mrlargha.feature.mobile.presentation.page.rent.ArizonaRentFilterPage$$ExternalSyntheticLambda5
-                @Override // android.widget.CompoundButton.OnCheckedChangeListener
+            mpArizonaRentFilterBinding.switchGarage.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+                @Override
                 public final void onCheckedChanged(CompoundButton compoundButton, boolean z) {
                     ArizonaRentFilterPage.setupListeners$lambda$0$5(MpArizonaRentFilterBinding.this, compoundButton, z);
                 }
             });
-            mpArizonaRentFilterBinding.switchBasement.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() { // from class: ru.mrlargha.feature.mobile.presentation.page.rent.ArizonaRentFilterPage$$ExternalSyntheticLambda6
-                @Override // android.widget.CompoundButton.OnCheckedChangeListener
+            mpArizonaRentFilterBinding.switchBasement.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+                @Override
                 public final void onCheckedChanged(CompoundButton compoundButton, boolean z) {
                     ArizonaRentFilterPage.setupListeners$lambda$0$6(MpArizonaRentFilterBinding.this, compoundButton, z);
                 }
@@ -216,7 +211,6 @@ public final class ArizonaRentFilterPage {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupListeners$lambda$0$1(MpArizonaRentFilterBinding mpArizonaRentFilterBinding, Function2 function2, View view) {
         String obj = mpArizonaRentFilterBinding.etSearchByNumber.getText().toString();
         ArizonaRentFilterModel arizonaRentFilterModel = new ArizonaRentFilterModel(obj.length() == 0 ? -1 : Integer.parseInt(obj), mpArizonaRentFilterBinding.switchGarage.isChecked(), mpArizonaRentFilterBinding.switchBasement.isChecked(), isCostSortUp, isRatingSortUp);
@@ -229,14 +223,12 @@ public final class ArizonaRentFilterPage {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupListeners$lambda$0$2(Function2 function2, View view) {
         if (function2 != null) {
             function2.invoke(false, currentFilter);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupListeners$lambda$0$3(MpArizonaRentFilterBinding mpArizonaRentFilterBinding, View view) {
         Boolean bool = isCostSortUp;
         Boolean bool2 = null;
@@ -270,7 +262,6 @@ public final class ArizonaRentFilterPage {
         arizonaRentFilterPage.checkRatingSelected(btnRating, tvRating, ratingArrowUp, ratingArrowDown);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupListeners$lambda$0$4(MpArizonaRentFilterBinding mpArizonaRentFilterBinding, View view) {
         Boolean bool = isRatingSortUp;
         Boolean bool2 = null;
@@ -304,7 +295,6 @@ public final class ArizonaRentFilterPage {
         arizonaRentFilterPage.checkRatingSelected(btnRating, tvRating, ratingArrowUp, ratingArrowDown);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupListeners$lambda$0$5(MpArizonaRentFilterBinding mpArizonaRentFilterBinding, CompoundButton compoundButton, boolean z) {
         Intrinsics.checkNotNullParameter(compoundButton, "<unused var>");
         if (z) {
@@ -324,7 +314,6 @@ public final class ArizonaRentFilterPage {
         arizonaRentFilterPage2.setUnselectedSwitch(switchGarageBg2, switchGarage2);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupListeners$lambda$0$6(MpArizonaRentFilterBinding mpArizonaRentFilterBinding, CompoundButton compoundButton, boolean z) {
         Intrinsics.checkNotNullParameter(compoundButton, "<unused var>");
         if (z) {

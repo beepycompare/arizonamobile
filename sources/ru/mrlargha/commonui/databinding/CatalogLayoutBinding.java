@@ -12,7 +12,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-/* loaded from: classes6.dex */
 public final class CatalogLayoutBinding implements ViewBinding {
     public final AppCompatImageButton catalogBtnClose;
     public final TextView catalogDescText;
@@ -34,7 +33,7 @@ public final class CatalogLayoutBinding implements ViewBinding {
         this.searchContainer = searchContainer;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

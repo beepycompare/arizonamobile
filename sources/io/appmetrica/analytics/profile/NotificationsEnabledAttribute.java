@@ -1,11 +1,9 @@
 package io.appmetrica.analytics.profile;
 
-import io.appmetrica.analytics.impl.C0122am;
-import io.appmetrica.analytics.impl.C0599t8;
-/* loaded from: classes5.dex */
+import io.appmetrica.analytics.impl.C0123am;
+import io.appmetrica.analytics.impl.C0600t8;
 public class NotificationsEnabledAttribute extends BooleanAttribute {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public NotificationsEnabledAttribute() {
-        super("appmetrica_notifications_enabled", new C0599t8(), new C0122am());
+    NotificationsEnabledAttribute() {
+        super("appmetrica_notifications_enabled", new C0600t8(), new C0123am());
     }
 }

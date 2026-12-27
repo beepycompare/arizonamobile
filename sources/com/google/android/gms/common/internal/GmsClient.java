@@ -15,8 +15,6 @@ import com.google.android.gms.common.api.internal.OnConnectionFailedListener;
 import java.util.Collections;
 import java.util.Set;
 import java.util.concurrent.Executor;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public abstract class GmsClient<T extends IInterface> extends BaseGmsClient<T> implements Api.Client, zam {
     private static volatile Executor zaa;
     private final ClientSettings zab;
@@ -44,12 +42,12 @@ public abstract class GmsClient<T extends IInterface> extends BaseGmsClient<T> i
         zaa = executor;
     }
 
-    @Override // com.google.android.gms.common.internal.BaseGmsClient
+    @Override
     public final Account getAccount() {
         return this.zad;
     }
 
-    @Override // com.google.android.gms.common.internal.BaseGmsClient
+    @Override
     protected Executor getBindServiceExecutor() {
         return zaa;
     }
@@ -58,17 +56,17 @@ public abstract class GmsClient<T extends IInterface> extends BaseGmsClient<T> i
         return this.zab;
     }
 
-    @Override // com.google.android.gms.common.api.Api.Client
+    @Override
     public Feature[] getRequiredFeatures() {
         return new Feature[0];
     }
 
-    @Override // com.google.android.gms.common.internal.BaseGmsClient
+    @Override
     protected final Set<Scope> getScopes() {
         return this.zac;
     }
 
-    @Override // com.google.android.gms.common.api.Api.Client
+    @Override
     public Set<Scope> getScopesForConnectionlessNonSignIn() {
         return requiresSignIn() ? this.zac : Collections.emptySet();
     }
@@ -81,14 +79,12 @@ public abstract class GmsClient<T extends IInterface> extends BaseGmsClient<T> i
         this(context, looper, GmsClientSupervisor.getInstance(context), GoogleApiAvailability.getInstance(), i, clientSettings, null, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
     @Deprecated
-    public GmsClient(Context context, Looper looper, int i, ClientSettings clientSettings, GoogleApiClient.ConnectionCallbacks connectionCallbacks, GoogleApiClient.OnConnectionFailedListener onConnectionFailedListener) {
+    protected GmsClient(Context context, Looper looper, int i, ClientSettings clientSettings, GoogleApiClient.ConnectionCallbacks connectionCallbacks, GoogleApiClient.OnConnectionFailedListener onConnectionFailedListener) {
         this(context, looper, i, clientSettings, (ConnectionCallbacks) connectionCallbacks, (OnConnectionFailedListener) onConnectionFailedListener);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public GmsClient(Context context, Looper looper, int i, ClientSettings clientSettings, ConnectionCallbacks connectionCallbacks, OnConnectionFailedListener onConnectionFailedListener) {
+    protected GmsClient(Context context, Looper looper, int i, ClientSettings clientSettings, ConnectionCallbacks connectionCallbacks, OnConnectionFailedListener onConnectionFailedListener) {
         this(context, looper, GmsClientSupervisor.getInstance(context), GoogleApiAvailability.getInstance(), i, clientSettings, (ConnectionCallbacks) Preconditions.checkNotNull(connectionCallbacks), (OnConnectionFailedListener) Preconditions.checkNotNull(onConnectionFailedListener));
     }
 

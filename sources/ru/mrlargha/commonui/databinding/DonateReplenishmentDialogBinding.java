@@ -13,7 +13,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
 import ru.mrlargha.commonui.elements.keyboard.customKeyboard.KeyboardEditText;
-/* loaded from: classes6.dex */
 public final class DonateReplenishmentDialogBinding implements ViewBinding {
     public final LinearLayout bonusContainer;
     public final CardView boostContainer;
@@ -71,7 +70,7 @@ public final class DonateReplenishmentDialogBinding implements ViewBinding {
         this.tvYouReceive = tvYouReceive;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

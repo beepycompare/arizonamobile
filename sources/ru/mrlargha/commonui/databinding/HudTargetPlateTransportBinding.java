@@ -8,7 +8,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-/* loaded from: classes6.dex */
 public final class HudTargetPlateTransportBinding implements ViewBinding {
     public final CustomCardView countContainer;
     public final CustomCardView legendTag;
@@ -48,7 +47,7 @@ public final class HudTargetPlateTransportBinding implements ViewBinding {
         this.tvUserNumber = tvUserNumber;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public CustomCardView getRoot() {
         return this.rootView;
     }

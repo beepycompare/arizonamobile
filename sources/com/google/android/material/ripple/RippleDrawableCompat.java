@@ -12,11 +12,10 @@ import com.google.android.material.shape.MaterialShapeDrawable;
 import com.google.android.material.shape.ShapeAppearanceModel;
 import com.google.android.material.shape.Shapeable;
 import com.google.android.material.shape.StateListShapeAppearanceModel;
-/* loaded from: classes4.dex */
 public class RippleDrawableCompat extends Drawable implements Shapeable, TintAwareDrawable {
     private RippleDrawableCompatState drawableState;
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public boolean isStateful() {
         return true;
     }
@@ -29,27 +28,27 @@ public class RippleDrawableCompat extends Drawable implements Shapeable, TintAwa
         this.drawableState = rippleDrawableCompatState;
     }
 
-    @Override // android.graphics.drawable.Drawable, androidx.core.graphics.drawable.TintAwareDrawable
+    @Override
     public void setTint(int i) {
         this.drawableState.delegate.setTint(i);
     }
 
-    @Override // android.graphics.drawable.Drawable, androidx.core.graphics.drawable.TintAwareDrawable
+    @Override
     public void setTintMode(PorterDuff.Mode mode) {
         this.drawableState.delegate.setTintMode(mode);
     }
 
-    @Override // android.graphics.drawable.Drawable, androidx.core.graphics.drawable.TintAwareDrawable
+    @Override
     public void setTintList(ColorStateList colorStateList) {
         this.drawableState.delegate.setTintList(colorStateList);
     }
 
-    @Override // com.google.android.material.shape.Shapeable
+    @Override
     public void setShapeAppearanceModel(ShapeAppearanceModel shapeAppearanceModel) {
         this.drawableState.delegate.setShapeAppearanceModel(shapeAppearanceModel);
     }
 
-    @Override // com.google.android.material.shape.Shapeable
+    @Override
     public ShapeAppearanceModel getShapeAppearanceModel() {
         return this.drawableState.delegate.getShapeAppearanceModel();
     }
@@ -70,7 +69,7 @@ public class RippleDrawableCompat extends Drawable implements Shapeable, TintAwa
         return this.drawableState.delegate.getCornerSpringForce();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     protected boolean onStateChange(int[] iArr) {
         boolean onStateChange = super.onStateChange(iArr);
         if (this.drawableState.delegate.setState(iArr)) {
@@ -84,52 +83,50 @@ public class RippleDrawableCompat extends Drawable implements Shapeable, TintAwa
         return onStateChange;
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void draw(Canvas canvas) {
         if (this.drawableState.shouldDrawDelegate) {
             this.drawableState.delegate.draw(canvas);
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     protected void onBoundsChange(Rect rect) {
         super.onBoundsChange(rect);
         this.drawableState.delegate.setBounds(rect);
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public Drawable.ConstantState getConstantState() {
         return this.drawableState;
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public RippleDrawableCompat mutate() {
         this.drawableState = new RippleDrawableCompatState(this.drawableState);
         return this;
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void setAlpha(int i) {
         this.drawableState.delegate.setAlpha(i);
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void setColorFilter(ColorFilter colorFilter) {
         this.drawableState.delegate.setColorFilter(colorFilter);
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getOpacity() {
         return this.drawableState.delegate.getOpacity();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class RippleDrawableCompatState extends Drawable.ConstantState {
+    static final class RippleDrawableCompatState extends Drawable.ConstantState {
         MaterialShapeDrawable delegate;
         boolean shouldDrawDelegate;
 
-        @Override // android.graphics.drawable.Drawable.ConstantState
+        @Override
         public int getChangingConfigurations() {
             return 0;
         }
@@ -144,7 +141,7 @@ public class RippleDrawableCompat extends Drawable implements Shapeable, TintAwa
             this.shouldDrawDelegate = rippleDrawableCompatState.shouldDrawDelegate;
         }
 
-        @Override // android.graphics.drawable.Drawable.ConstantState
+        @Override
         public RippleDrawableCompat newDrawable() {
             return new RippleDrawableCompat(new RippleDrawableCompatState(this));
         }

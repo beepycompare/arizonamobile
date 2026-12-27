@@ -16,11 +16,8 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.TypeIntrinsics;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: IntrinsicsJvm.kt */
 @Metadata(d1 = {"\u0000D\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\t\u001aT\u0010\u0000\u001a\u0004\u0018\u00010\u0001\"\u0004\b\u0000\u0010\u0002*\u0018\b\u0001\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\u00020\u0004\u0012\u0006\u0012\u0004\u0018\u00010\u00010\u00032\f\u0010\u0005\u001a\b\u0012\u0004\u0012\u0002H\u00020\u0004H\u0087\u0088\u0004b\f\b\u0007\u0012\b\b\b\u0012\u0004\b\b(\tb\u0002\b\nø\u0001\u0000¢\u0006\u0002\u0010\u0006\u001aC\u0010\u000b\u001a\u0004\u0018\u00010\u0001\"\u0004\b\u0000\u0010\u0002*\u0018\b\u0001\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\u00020\u0004\u0012\u0006\u0012\u0004\u0018\u00010\u00010\u00032\f\u0010\u0005\u001a\b\u0012\u0004\u0012\u0002H\u00020\u0004H\u0081\u0080\u0004b\u0002\b\f¢\u0006\u0002\u0010\u0006\u001am\u0010\u0000\u001a\u0004\u0018\u00010\u0001\"\u0004\b\u0000\u0010\r\"\u0004\b\u0001\u0010\u0002*#\b\u0001\u0012\u0004\u0012\u0002H\r\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\u00020\u0004\u0012\u0006\u0012\u0004\u0018\u00010\u00010\u000e¢\u0006\u0002\b\u000f2\u0006\u0010\u0010\u001a\u0002H\r2\f\u0010\u0005\u001a\b\u0012\u0004\u0012\u0002H\u00020\u0004H\u0087\u0088\u0004b\f\b\u0007\u0012\b\b\b\u0012\u0004\b\b(\tb\u0002\b\nø\u0001\u0000¢\u0006\u0002\u0010\u0011\u001a\\\u0010\u000b\u001a\u0004\u0018\u00010\u0001\"\u0004\b\u0000\u0010\r\"\u0004\b\u0001\u0010\u0002*#\b\u0001\u0012\u0004\u0012\u0002H\r\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\u00020\u0004\u0012\u0006\u0012\u0004\u0018\u00010\u00010\u000e¢\u0006\u0002\b\u000f2\u0006\u0010\u0010\u001a\u0002H\r2\f\u0010\u0005\u001a\b\u0012\u0004\u0012\u0002H\u00020\u0004H\u0081\u0080\u0004b\u0002\b\f¢\u0006\u0002\u0010\u0011\u001as\u0010\u0000\u001a\u0004\u0018\u00010\u0001\"\u0004\b\u0000\u0010\r\"\u0004\b\u0001\u0010\u0012\"\u0004\b\u0002\u0010\u0002*)\b\u0001\u0012\u0004\u0012\u0002H\r\u0012\u0004\u0012\u0002H\u0012\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\u00020\u0004\u0012\u0006\u0012\u0004\u0018\u00010\u00010\u0013¢\u0006\u0002\b\u000f2\u0006\u0010\u0010\u001a\u0002H\r2\u0006\u0010\u0014\u001a\u0002H\u00122\f\u0010\u0005\u001a\b\u0012\u0004\u0012\u0002H\u00020\u0004H\u0081\u0088\u0004b\u0002\b\nø\u0001\u0000¢\u0006\u0002\u0010\u0015\u001ap\u0010\u000b\u001a\u0004\u0018\u00010\u0001\"\u0004\b\u0000\u0010\r\"\u0004\b\u0001\u0010\u0012\"\u0004\b\u0002\u0010\u0002*)\b\u0001\u0012\u0004\u0012\u0002H\r\u0012\u0004\u0012\u0002H\u0012\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\u00020\u0004\u0012\u0006\u0012\u0004\u0018\u00010\u00010\u0013¢\u0006\u0002\b\u000f2\u0006\u0010\u0010\u001a\u0002H\r2\u0006\u0010\u0014\u001a\u0002H\u00122\f\u0010\u0005\u001a\b\u0012\u0004\u0012\u0002H\u00020\u0004H\u0081\u0080\u0004b\u0002\b\f¢\u0006\u0002\u0010\u0015\u001aQ\u0010\u0016\u001a\b\u0012\u0004\u0012\u00020\u00170\u0004\"\u0004\b\u0000\u0010\u0002*\u0018\b\u0001\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\u00020\u0004\u0012\u0006\u0012\u0004\u0018\u00010\u00010\u00032\f\u0010\u0005\u001a\b\u0012\u0004\u0012\u0002H\u00020\u0004H\u0087\u0080\u0004b\f\b\u0007\u0012\b\b\b\u0012\u0004\b\b(\t¢\u0006\u0002\u0010\u0018\u001aj\u0010\u0016\u001a\b\u0012\u0004\u0012\u00020\u00170\u0004\"\u0004\b\u0000\u0010\r\"\u0004\b\u0001\u0010\u0002*#\b\u0001\u0012\u0004\u0012\u0002H\r\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\u00020\u0004\u0012\u0006\u0012\u0004\u0018\u00010\u00010\u000e¢\u0006\u0002\b\u000f2\u0006\u0010\u0010\u001a\u0002H\r2\f\u0010\u0005\u001a\b\u0012\u0004\u0012\u0002H\u00020\u0004H\u0087\u0080\u0004b\f\b\u0007\u0012\b\b\b\u0012\u0004\b\b(\t¢\u0006\u0002\u0010\u0019\u001a.\u0010\u001a\u001a\b\u0012\u0004\u0012\u0002H\u00020\u0004\"\u0004\b\u0000\u0010\u0002*\b\u0012\u0004\u0012\u0002H\u00020\u0004H\u0087\u0080\u0004b\f\b\u0007\u0012\b\b\b\u0012\u0004\b\b(\t\u001aU\u0010\u001b\u001a\b\u0012\u0004\u0012\u00020\u00170\u0004\"\u0004\b\u0000\u0010\u00022\f\u0010\u0005\u001a\b\u0012\u0004\u0012\u0002H\u00020\u00042\u001c\b\u0004\u0010\u001c\u001a\u0016\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\u00020\u0004\u0012\u0006\u0012\u0004\u0018\u00010\u00010\u0003H\u0083\u0088\u0004b\f\b\u0007\u0012\b\b\b\u0012\u0004\b\b(\t¢\u0006\u0002\b\u001d\u001a)\u0010\u001e\u001a\b\u0012\u0004\u0012\u0002H\u00020\u0004\"\u0004\b\u0000\u0010\u00022\f\u0010\u0005\u001a\b\u0012\u0004\u0012\u0002H\u00020\u0004H\u0082\u0080\u0004¢\u0006\u0002\b\u001f\u0082\u0002\u0007\n\u0005\b\u009920\u0001¨\u0006 "}, d2 = {"startCoroutineUninterceptedOrReturn", "", ExifInterface.GPS_DIRECTION_TRUE, "Lkotlin/Function1;", "Lkotlin/coroutines/Continuation;", "completion", "(Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "Lkotlin/SinceKotlin;", "version", "1.3", "Lkotlin/internal/InlineOnly;", "wrapWithContinuationImpl", "Lkotlin/PublishedApi;", "R", "Lkotlin/Function2;", "Lkotlin/ExtensionFunctionType;", "receiver", "(Lkotlin/jvm/functions/Function2;Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "P", "Lkotlin/Function3;", "param", "(Lkotlin/jvm/functions/Function3;Ljava/lang/Object;Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "createCoroutineUnintercepted", "", "(Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Lkotlin/coroutines/Continuation;", "(Lkotlin/jvm/functions/Function2;Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Lkotlin/coroutines/Continuation;", "intercepted", "createCoroutineFromSuspendFunction", "block", "createCoroutineFromSuspendFunction$IntrinsicsKt__IntrinsicsJvmKt", "createSimpleCoroutineForSuspendFunction", "createSimpleCoroutineForSuspendFunction$IntrinsicsKt__IntrinsicsJvmKt", "kotlin-stdlib"}, k = 5, mv = {2, 4, 0}, xi = 49, xs = "kotlin/coroutines/intrinsics/IntrinsicsKt")
-/* loaded from: classes5.dex */
-public class IntrinsicsKt__IntrinsicsJvmKt {
+class IntrinsicsKt__IntrinsicsJvmKt {
     private static final <T> Object startCoroutineUninterceptedOrReturn(Function1<? super Continuation<? super T>, ? extends Object> function1, Continuation<? super T> completion) {
         Intrinsics.checkNotNullParameter(function1, "<this>");
         Intrinsics.checkNotNullParameter(completion, "completion");
@@ -66,18 +63,17 @@ public class IntrinsicsKt__IntrinsicsJvmKt {
         }
         final CoroutineContext context = probeCoroutineCreated.getContext();
         if (context == EmptyCoroutineContext.INSTANCE) {
-            return new RestrictedContinuationImpl(probeCoroutineCreated, function1) { // from class: kotlin.coroutines.intrinsics.IntrinsicsKt__IntrinsicsJvmKt$createCoroutineUnintercepted$$inlined$createCoroutineFromSuspendFunction$IntrinsicsKt__IntrinsicsJvmKt$1
-                final /* synthetic */ Function1 $this_createCoroutineUnintercepted$inlined;
+            return new RestrictedContinuationImpl(probeCoroutineCreated, function1) {
+                final Function1 $this_createCoroutineUnintercepted$inlined;
                 private int label;
 
-                /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
                 {
                     super(probeCoroutineCreated);
                     this.$this_createCoroutineUnintercepted$inlined = function1;
                     Intrinsics.checkNotNull(probeCoroutineCreated, "null cannot be cast to non-null type kotlin.coroutines.Continuation<kotlin.Any?>");
                 }
 
-                @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+                @Override
                 protected Object invokeSuspend(Object obj) {
                     int i = this.label;
                     if (i != 0) {
@@ -96,18 +92,17 @@ public class IntrinsicsKt__IntrinsicsJvmKt {
                 }
             };
         }
-        return new ContinuationImpl(probeCoroutineCreated, context, function1) { // from class: kotlin.coroutines.intrinsics.IntrinsicsKt__IntrinsicsJvmKt$createCoroutineUnintercepted$$inlined$createCoroutineFromSuspendFunction$IntrinsicsKt__IntrinsicsJvmKt$2
-            final /* synthetic */ Function1 $this_createCoroutineUnintercepted$inlined;
+        return new ContinuationImpl(probeCoroutineCreated, context, function1) {
+            final Function1 $this_createCoroutineUnintercepted$inlined;
             private int label;
 
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
             {
                 super(probeCoroutineCreated, context);
                 this.$this_createCoroutineUnintercepted$inlined = function1;
                 Intrinsics.checkNotNull(probeCoroutineCreated, "null cannot be cast to non-null type kotlin.coroutines.Continuation<kotlin.Any?>");
             }
 
-            @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+            @Override
             protected Object invokeSuspend(Object obj) {
                 int i = this.label;
                 if (i != 0) {
@@ -136,12 +131,11 @@ public class IntrinsicsKt__IntrinsicsJvmKt {
         }
         final CoroutineContext context = probeCoroutineCreated.getContext();
         if (context == EmptyCoroutineContext.INSTANCE) {
-            return new RestrictedContinuationImpl(probeCoroutineCreated, function2, r) { // from class: kotlin.coroutines.intrinsics.IntrinsicsKt__IntrinsicsJvmKt$createCoroutineUnintercepted$$inlined$createCoroutineFromSuspendFunction$IntrinsicsKt__IntrinsicsJvmKt$3
-                final /* synthetic */ Object $receiver$inlined;
-                final /* synthetic */ Function2 $this_createCoroutineUnintercepted$inlined;
+            return new RestrictedContinuationImpl(probeCoroutineCreated, function2, r) {
+                final Object $receiver$inlined;
+                final Function2 $this_createCoroutineUnintercepted$inlined;
                 private int label;
 
-                /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
                 {
                     super(probeCoroutineCreated);
                     this.$this_createCoroutineUnintercepted$inlined = function2;
@@ -149,7 +143,7 @@ public class IntrinsicsKt__IntrinsicsJvmKt {
                     Intrinsics.checkNotNull(probeCoroutineCreated, "null cannot be cast to non-null type kotlin.coroutines.Continuation<kotlin.Any?>");
                 }
 
-                @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+                @Override
                 protected Object invokeSuspend(Object obj) {
                     int i = this.label;
                     if (i != 0) {
@@ -168,12 +162,11 @@ public class IntrinsicsKt__IntrinsicsJvmKt {
                 }
             };
         }
-        return new ContinuationImpl(probeCoroutineCreated, context, function2, r) { // from class: kotlin.coroutines.intrinsics.IntrinsicsKt__IntrinsicsJvmKt$createCoroutineUnintercepted$$inlined$createCoroutineFromSuspendFunction$IntrinsicsKt__IntrinsicsJvmKt$4
-            final /* synthetic */ Object $receiver$inlined;
-            final /* synthetic */ Function2 $this_createCoroutineUnintercepted$inlined;
+        return new ContinuationImpl(probeCoroutineCreated, context, function2, r) {
+            final Object $receiver$inlined;
+            final Function2 $this_createCoroutineUnintercepted$inlined;
             private int label;
 
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
             {
                 super(probeCoroutineCreated, context);
                 this.$this_createCoroutineUnintercepted$inlined = function2;
@@ -181,7 +174,7 @@ public class IntrinsicsKt__IntrinsicsJvmKt {
                 Intrinsics.checkNotNull(probeCoroutineCreated, "null cannot be cast to non-null type kotlin.coroutines.Continuation<kotlin.Any?>");
             }
 
-            @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+            @Override
             protected Object invokeSuspend(Object obj) {
                 int i = this.label;
                 if (i != 0) {
@@ -201,7 +194,6 @@ public class IntrinsicsKt__IntrinsicsJvmKt {
         };
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public static final <T> Continuation<T> intercepted(Continuation<? super T> continuation) {
         Continuation<T> continuation2;
         Intrinsics.checkNotNullParameter(continuation, "<this>");
@@ -212,19 +204,17 @@ public class IntrinsicsKt__IntrinsicsJvmKt {
     private static final <T> Continuation<Unit> createCoroutineFromSuspendFunction$IntrinsicsKt__IntrinsicsJvmKt(final Continuation<? super T> continuation, final Function1<? super Continuation<? super T>, ? extends Object> function1) {
         final CoroutineContext context = continuation.getContext();
         if (context == EmptyCoroutineContext.INSTANCE) {
-            return new RestrictedContinuationImpl(continuation, function1) { // from class: kotlin.coroutines.intrinsics.IntrinsicsKt__IntrinsicsJvmKt$createCoroutineFromSuspendFunction$1
-                final /* synthetic */ Function1<Continuation<? super T>, Object> $block;
+            return new RestrictedContinuationImpl(continuation, function1) {
+                final Function1<Continuation<? super T>, Object> $block;
                 private int label;
 
-                /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-                /* JADX WARN: Multi-variable type inference failed */
                 {
                     super(continuation);
                     this.$block = function1;
                     Intrinsics.checkNotNull(continuation, "null cannot be cast to non-null type kotlin.coroutines.Continuation<kotlin.Any?>");
                 }
 
-                @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+                @Override
                 protected Object invokeSuspend(Object obj) {
                     int i = this.label;
                     if (i == 0) {
@@ -241,19 +231,17 @@ public class IntrinsicsKt__IntrinsicsJvmKt {
                 }
             };
         }
-        return new ContinuationImpl(continuation, context, function1) { // from class: kotlin.coroutines.intrinsics.IntrinsicsKt__IntrinsicsJvmKt$createCoroutineFromSuspendFunction$2
-            final /* synthetic */ Function1<Continuation<? super T>, Object> $block;
+        return new ContinuationImpl(continuation, context, function1) {
+            final Function1<Continuation<? super T>, Object> $block;
             private int label;
 
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-            /* JADX WARN: Multi-variable type inference failed */
             {
                 super(continuation, context);
                 this.$block = function1;
                 Intrinsics.checkNotNull(continuation, "null cannot be cast to non-null type kotlin.coroutines.Continuation<kotlin.Any?>");
             }
 
-            @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+            @Override
             protected Object invokeSuspend(Object obj) {
                 int i = this.label;
                 if (i == 0) {
@@ -274,30 +262,26 @@ public class IntrinsicsKt__IntrinsicsJvmKt {
     private static final <T> Continuation<T> createSimpleCoroutineForSuspendFunction$IntrinsicsKt__IntrinsicsJvmKt(final Continuation<? super T> continuation) {
         final CoroutineContext context = continuation.getContext();
         if (context == EmptyCoroutineContext.INSTANCE) {
-            return new RestrictedContinuationImpl(continuation) { // from class: kotlin.coroutines.intrinsics.IntrinsicsKt__IntrinsicsJvmKt$createSimpleCoroutineForSuspendFunction$1
-                /* JADX INFO: Access modifiers changed from: package-private */
-                /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+            return new RestrictedContinuationImpl(continuation) {
                 {
                     super(continuation);
                     Intrinsics.checkNotNull(continuation, "null cannot be cast to non-null type kotlin.coroutines.Continuation<kotlin.Any?>");
                 }
 
-                @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+                @Override
                 protected Object invokeSuspend(Object obj) {
                     ResultKt.throwOnFailure(obj);
                     return obj;
                 }
             };
         }
-        return new ContinuationImpl(continuation, context) { // from class: kotlin.coroutines.intrinsics.IntrinsicsKt__IntrinsicsJvmKt$createSimpleCoroutineForSuspendFunction$2
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        return new ContinuationImpl(continuation, context) {
             {
                 super(continuation, context);
                 Intrinsics.checkNotNull(continuation, "null cannot be cast to non-null type kotlin.coroutines.Continuation<kotlin.Any?>");
             }
 
-            @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+            @Override
             protected Object invokeSuspend(Object obj) {
                 ResultKt.throwOnFailure(obj);
                 return obj;

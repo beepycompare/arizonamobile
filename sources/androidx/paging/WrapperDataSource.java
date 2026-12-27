@@ -5,24 +5,18 @@ import androidx.paging.DataSource;
 import java.util.IdentityHashMap;
 import java.util.List;
 import kotlin.Metadata;
-import kotlin.ResultKt;
 import kotlin.Unit;
 import kotlin.coroutines.Continuation;
-import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: WrapperDataSource.jvmAndAndroid.kt */
 @Metadata(d1 = {"\u0000L\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0010 \n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\b\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0010\u0018\u0000*\b\b\u0000\u0010\u0001*\u00020\u0002*\b\b\u0001\u0010\u0003*\u00020\u0002*\b\b\u0002\u0010\u0004*\u00020\u00022\u000e\u0012\u0004\u0012\u0002H\u0001\u0012\u0004\u0012\u0002H\u00040\u0005B;\u0012\u0012\u0010\u0006\u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\u0005\u0012\u001e\u0010\u0007\u001a\u001a\u0012\n\u0012\b\u0012\u0004\u0012\u00028\u00010\t\u0012\n\u0012\b\u0012\u0004\u0012\u00028\u00020\t0\b¢\u0006\u0004\b\n\u0010\u000bJ\u0010\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\u0011H\u0016J\u0010\u0010\u0012\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\u0011H\u0016J\b\u0010\u0013\u001a\u00020\u000fH\u0016J\u0017\u0010\u0017\u001a\u00028\u00002\u0006\u0010\u0018\u001a\u00028\u0002H\u0010¢\u0006\u0004\b\u0019\u0010\u001aJ\"\u0010\u001b\u001a\u00020\u000f2\f\u0010\u0006\u001a\b\u0012\u0004\u0012\u00028\u00010\t2\f\u0010\u001c\u001a\b\u0012\u0004\u0012\u00028\u00020\tJ$\u0010\u001d\u001a\b\u0012\u0004\u0012\u00028\u00020\u001e2\f\u0010\u001f\u001a\b\u0012\u0004\u0012\u00028\u00000 H\u0090@¢\u0006\u0004\b!\u0010\"R\u001a\u0010\u0006\u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R&\u0010\u0007\u001a\u001a\u0012\n\u0012\b\u0012\u0004\u0012\u00028\u00010\t\u0012\n\u0012\b\u0012\u0004\u0012\u00028\u00020\t0\bX\u0082\u0004¢\u0006\u0002\n\u0000R\u001c\u0010\f\u001a\u0010\u0012\u0004\u0012\u00028\u0002\u0012\u0004\u0012\u00028\u0000\u0018\u00010\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0014\u001a\u00020\u00158VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u0014\u0010\u0016¨\u0006#"}, d2 = {"Landroidx/paging/WrapperDataSource;", "Key", "", "ValueFrom", "ValueTo", "Landroidx/paging/DataSource;", "source", "listFunction", "Landroidx/arch/core/util/Function;", "", "<init>", "(Landroidx/paging/DataSource;Landroidx/arch/core/util/Function;)V", "keyMap", "Ljava/util/IdentityHashMap;", "addInvalidatedCallback", "", "onInvalidatedCallback", "Landroidx/paging/DataSource$InvalidatedCallback;", "removeInvalidatedCallback", "invalidate", "isInvalid", "", "()Z", "getKeyInternal", "item", "getKeyInternal$paging_common", "(Ljava/lang/Object;)Ljava/lang/Object;", "stashKeysIfNeeded", "dest", "load", "Landroidx/paging/DataSource$BaseResult;", "params", "Landroidx/paging/DataSource$Params;", "load$paging_common", "(Landroidx/paging/DataSource$Params;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "paging-common"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public class WrapperDataSource<Key, ValueFrom, ValueTo> extends DataSource<Key, ValueTo> {
     private final IdentityHashMap<ValueTo, Key> keyMap;
     private final Function<List<ValueFrom>, List<ValueTo>> listFunction;
     private final DataSource<Key, ValueFrom> source;
 
-    /* compiled from: WrapperDataSource.jvmAndAndroid.kt */
     @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
 
         static {
             int[] iArr = new int[DataSource.KeyType.values().length];
@@ -34,12 +28,11 @@ public class WrapperDataSource<Key, ValueFrom, ValueTo> extends DataSource<Key, 
         }
     }
 
-    @Override // androidx.paging.DataSource
+    @Override
     public Object load$paging_common(DataSource.Params<Key> params, Continuation<? super DataSource.BaseResult<ValueTo>> continuation) {
         return load$suspendImpl(this, params, continuation);
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public WrapperDataSource(DataSource<Key, ValueFrom> source, Function<List<ValueFrom>, List<ValueTo>> listFunction) {
         super(source.getType$paging_common());
         Intrinsics.checkNotNullParameter(source, "source");
@@ -49,29 +42,29 @@ public class WrapperDataSource<Key, ValueFrom, ValueTo> extends DataSource<Key, 
         this.keyMap = WhenMappings.$EnumSwitchMapping$0[source.getType$paging_common().ordinal()] == 1 ? new IdentityHashMap<>() : null;
     }
 
-    @Override // androidx.paging.DataSource
+    @Override
     public void addInvalidatedCallback(DataSource.InvalidatedCallback onInvalidatedCallback) {
         Intrinsics.checkNotNullParameter(onInvalidatedCallback, "onInvalidatedCallback");
         this.source.addInvalidatedCallback(onInvalidatedCallback);
     }
 
-    @Override // androidx.paging.DataSource
+    @Override
     public void removeInvalidatedCallback(DataSource.InvalidatedCallback onInvalidatedCallback) {
         Intrinsics.checkNotNullParameter(onInvalidatedCallback, "onInvalidatedCallback");
         this.source.removeInvalidatedCallback(onInvalidatedCallback);
     }
 
-    @Override // androidx.paging.DataSource
+    @Override
     public void invalidate() {
         this.source.invalidate();
     }
 
-    @Override // androidx.paging.DataSource
+    @Override
     public boolean isInvalid() {
         return this.source.isInvalid();
     }
 
-    @Override // androidx.paging.DataSource
+    @Override
     public Key getKeyInternal$paging_common(ValueTo item) {
         Key key;
         Intrinsics.checkNotNullParameter(item, "item");
@@ -104,54 +97,61 @@ public class WrapperDataSource<Key, ValueFrom, ValueTo> extends DataSource<Key, 
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0024  */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0036  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static /* synthetic */ <Key, ValueFrom, ValueTo> Object load$suspendImpl(WrapperDataSource<Key, ValueFrom, ValueTo> wrapperDataSource, DataSource.Params<Key> params, Continuation<? super DataSource.BaseResult<ValueTo>> continuation) {
-        WrapperDataSource$load$1 wrapperDataSource$load$1;
-        int i;
-        WrapperDataSource<Key, ValueFrom, ValueTo> wrapperDataSource2;
-        if (continuation instanceof WrapperDataSource$load$1) {
-            wrapperDataSource$load$1 = (WrapperDataSource$load$1) continuation;
-            if ((wrapperDataSource$load$1.label & Integer.MIN_VALUE) != 0) {
-                wrapperDataSource$load$1.label -= Integer.MIN_VALUE;
-                Object obj = wrapperDataSource$load$1.result;
-                Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                i = wrapperDataSource$load$1.label;
-                if (i != 0) {
-                    ResultKt.throwOnFailure(obj);
-                    DataSource<Key, ValueFrom> dataSource = ((WrapperDataSource) wrapperDataSource).source;
-                    wrapperDataSource$load$1.L$0 = wrapperDataSource;
-                    wrapperDataSource$load$1.label = 1;
-                    obj = dataSource.load$paging_common(params, wrapperDataSource$load$1);
-                    wrapperDataSource2 = wrapperDataSource;
-                    if (obj == coroutine_suspended) {
-                        return coroutine_suspended;
-                    }
-                } else if (i != 1) {
-                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                } else {
-                    ResultKt.throwOnFailure(obj);
-                    wrapperDataSource2 = (WrapperDataSource) wrapperDataSource$load$1.L$0;
-                }
-                DataSource.BaseResult baseResult = (DataSource.BaseResult) obj;
-                DataSource.BaseResult convert$paging_common = DataSource.BaseResult.Companion.convert$paging_common(baseResult, ((WrapperDataSource) wrapperDataSource2).listFunction);
-                wrapperDataSource2.stashKeysIfNeeded(baseResult.data, convert$paging_common.data);
-                return convert$paging_common;
-            }
-        }
-        wrapperDataSource$load$1 = new WrapperDataSource$load$1(wrapperDataSource, continuation);
-        Object obj2 = wrapperDataSource$load$1.result;
-        Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i = wrapperDataSource$load$1.label;
-        if (i != 0) {
-        }
-        DataSource.BaseResult baseResult2 = (DataSource.BaseResult) obj2;
-        DataSource.BaseResult convert$paging_common2 = DataSource.BaseResult.Companion.convert$paging_common(baseResult2, ((WrapperDataSource) wrapperDataSource2).listFunction);
-        wrapperDataSource2.stashKeysIfNeeded(baseResult2.data, convert$paging_common2.data);
-        return convert$paging_common2;
+    static <Key, ValueFrom, ValueTo> java.lang.Object load$suspendImpl(androidx.paging.WrapperDataSource<Key, ValueFrom, ValueTo> r4, androidx.paging.DataSource.Params<Key> r5, kotlin.coroutines.Continuation<? super androidx.paging.DataSource.BaseResult<ValueTo>> r6) {
+        /*
+            boolean r0 = r6 instanceof androidx.paging.WrapperDataSource$load$1
+            if (r0 == 0) goto L14
+            r0 = r6
+            androidx.paging.WrapperDataSource$load$1 r0 = (androidx.paging.WrapperDataSource$load$1) r0
+            int r1 = r0.label
+            r2 = -2147483648(0xffffffff80000000, float:-0.0)
+            r1 = r1 & r2
+            if (r1 == 0) goto L14
+            int r6 = r0.label
+            int r6 = r6 - r2
+            r0.label = r6
+            goto L19
+        L14:
+            androidx.paging.WrapperDataSource$load$1 r0 = new androidx.paging.WrapperDataSource$load$1
+            r0.<init>(r4, r6)
+        L19:
+            java.lang.Object r6 = r0.result
+            java.lang.Object r1 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            int r2 = r0.label
+            r3 = 1
+            if (r2 == 0) goto L36
+            if (r2 != r3) goto L2e
+            java.lang.Object r4 = r0.L$0
+            androidx.paging.WrapperDataSource r4 = (androidx.paging.WrapperDataSource) r4
+            kotlin.ResultKt.throwOnFailure(r6)
+            goto L46
+        L2e:
+            java.lang.IllegalStateException r4 = new java.lang.IllegalStateException
+            java.lang.String r5 = "call to 'resume' before 'invoke' with coroutine"
+            r4.<init>(r5)
+            throw r4
+        L36:
+            kotlin.ResultKt.throwOnFailure(r6)
+            androidx.paging.DataSource<Key, ValueFrom> r6 = r4.source
+            r0.L$0 = r4
+            r0.label = r3
+            java.lang.Object r6 = r6.load$paging_common(r5, r0)
+            if (r6 != r1) goto L46
+            return r1
+        L46:
+            androidx.paging.DataSource$BaseResult r6 = (androidx.paging.DataSource.BaseResult) r6
+            androidx.paging.DataSource$BaseResult$Companion r5 = androidx.paging.DataSource.BaseResult.Companion
+            androidx.arch.core.util.Function<java.util.List<ValueFrom>, java.util.List<ValueTo>> r0 = r4.listFunction
+            androidx.paging.DataSource$BaseResult r5 = r5.convert$paging_common(r6, r0)
+            java.util.List<Value> r6 = r6.data
+            java.util.List<Value> r0 = r5.data
+            r4.stashKeysIfNeeded(r6, r0)
+            return r5
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.paging.WrapperDataSource.load$suspendImpl(androidx.paging.WrapperDataSource, androidx.paging.DataSource$Params, kotlin.coroutines.Continuation):java.lang.Object");
     }
 }

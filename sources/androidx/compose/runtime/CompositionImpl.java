@@ -40,9 +40,7 @@ import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: Composition.kt */
 @Metadata(d1 = {"\u0000¬\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010#\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\"\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010 \n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u000b\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0002\b\r\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0011\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u000e\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u000f\b\u0001\u0018\u00002\u00020\u00012\u00020\u00022\u00020\u00032\u00020\u00042\u00020\u00052\u00020\u0006B\u001b\u0012\u0006\u0010\u0007\u001a\u00020\b\u0012\n\u0010\t\u001a\u0006\u0012\u0002\b\u00030\n¢\u0006\u0004\b\u000b\u0010\fJ\b\u0010!\u001a\u00020\u001dH\u0002J\b\u0010R\u001a\u00020OH\u0002J\b\u0010S\u001a\u000206H\u0002J \u0010e\u001a\u00020Z2\u0011\u0010f\u001a\r\u0012\u0004\u0012\u00020Z0Y¢\u0006\u0002\b[H\u0016¢\u0006\u0002\u0010_J \u0010g\u001a\u00020Z2\u0011\u0010f\u001a\r\u0012\u0004\u0012\u00020Z0Y¢\u0006\u0002\b[H\u0016¢\u0006\u0002\u0010_J \u0010h\u001a\u00020i2\u0011\u0010f\u001a\r\u0012\u0004\u0012\u00020Z0Y¢\u0006\u0002\b[H\u0016¢\u0006\u0002\u0010jJ \u0010k\u001a\u00020i2\u0011\u0010f\u001a\r\u0012\u0004\u0012\u00020Z0Y¢\u0006\u0002\b[H\u0016¢\u0006\u0002\u0010jJ\u001d\u0010l\u001a\u00020Z2\u000e\u0010m\u001a\n\u0012\u0004\u0012\u00020o\u0018\u00010nH\u0000¢\u0006\u0002\bpJ \u0010q\u001a\u00020Z2\u0011\u0010f\u001a\r\u0012\u0004\u0012\u00020Z0Y¢\u0006\u0002\b[H\u0002¢\u0006\u0002\u0010_J(\u0010r\u001a\u00020i2\u0006\u0010s\u001a\u00020;2\u0011\u0010f\u001a\r\u0012\u0004\u0012\u00020Z0Y¢\u0006\u0002\b[H\u0002¢\u0006\u0002\u0010tJ \u0010u\u001a\u00020Z2\u0011\u0010f\u001a\r\u0012\u0004\u0012\u00020Z0Y¢\u0006\u0002\b[H\u0002¢\u0006\u0002\u0010_J\b\u0010v\u001a\u00020ZH\u0002J\b\u0010w\u001a\u00020;H\u0002J\u0010\u0010x\u001a\u00020y2\u0006\u0010z\u001a\u00020{H\u0016J\u000e\u0010|\u001a\u00020Z2\u0006\u0010}\u001a\u00020GJ\b\u0010~\u001a\u00020ZH\u0002J\b\u0010\u007f\u001a\u00020ZH\u0002J\t\u0010\u0080\u0001\u001a\u00020ZH\u0002J!\u0010\u0081\u0001\u001a\u00020Z2\u0011\u0010f\u001a\r\u0012\u0004\u0012\u00020Z0Y¢\u0006\u0002\b[H\u0017¢\u0006\u0002\u0010_J\u000f\u0010\u0082\u0001\u001a\u00020ZH\u0000¢\u0006\u0003\b\u0083\u0001J\t\u0010\u0084\u0001\u001a\u00020ZH\u0016J\u0018\u0010\u0087\u0001\u001a\u00020Z2\r\u0010\u0088\u0001\u001a\b\u0012\u0004\u0012\u00020\u00110'H\u0016J\u0018\u0010\u0089\u0001\u001a\u00020;2\r\u0010\u0088\u0001\u001a\b\u0012\u0004\u0012\u00020\u00110'H\u0016J\u0018\u0010\u008a\u0001\u001a\u00020Z2\r\u0010\u008b\u0001\u001a\b\u0012\u0004\u0012\u00020Z0YH\u0016J,\u0010\u008c\u0001\u001a\u0015\u0012\u0011\u0012\u000f\u0012\u0004\u0012\u00020$\u0012\u0004\u0012\u00020\u00110\u008d\u0001022\b\u0010\u008e\u0001\u001a\u00030\u008f\u0001H\u0000¢\u0006\u0003\b\u0090\u0001J:\u0010\u0091\u0001\u001a\u0015\u0012\u0011\u0012\u000f\u0012\u0004\u0012\u00020$\u0012\u0004\u0012\u00020\u00110\u008d\u0001022\u0015\u0010\u0092\u0001\u001a\u0010\u0012\u0005\u0012\u00030\u008f\u0001\u0012\u0004\u0012\u00020;0\u0093\u0001H\u0080\b¢\u0006\u0003\b\u0094\u0001J\u001b\u0010\u0095\u0001\u001a\u00020Z2\u0007\u0010\u0096\u0001\u001a\u00020\u00112\u0007\u0010\u0097\u0001\u001a\u00020;H\u0002J!\u0010\u0095\u0001\u001a\u00020Z2\r\u0010\u0088\u0001\u001a\b\u0012\u0004\u0012\u00020\u00110'2\u0007\u0010\u0097\u0001\u001a\u00020;H\u0002J\t\u0010\u0098\u0001\u001a\u00020ZH\u0002J\u0012\u0010\u0099\u0001\u001a\u00020Z2\u0007\u0010\u0096\u0001\u001a\u00020\u0011H\u0016J\u0012\u0010\u009a\u0001\u001a\u00020Z2\u0007\u0010\u0096\u0001\u001a\u00020\u0011H\u0002J\u0012\u0010\u009b\u0001\u001a\u00020Z2\u0007\u0010\u0096\u0001\u001a\u00020\u0011H\u0016J\t\u0010\u009c\u0001\u001a\u00020;H\u0016J)\u0010\u009d\u0001\u001a\u00020Z2\u001e\u0010\u009e\u0001\u001a\u0019\u0012\u0015\u0012\u0013\u0012\u0005\u0012\u00030\u009f\u0001\u0012\u0007\u0012\u0005\u0018\u00010\u009f\u00010\u008d\u000102H\u0016J\u0012\u0010 \u0001\u001a\u00020Z2\u0007\u0010U\u001a\u00030¡\u0001H\u0016J\u0011\u0010¢\u0001\u001a\u00020Z2\u0006\u00105\u001a\u000206H\u0002J\t\u0010£\u0001\u001a\u00020ZH\u0016J\t\u0010¤\u0001\u001a\u00020ZH\u0016J\t\u0010¥\u0001\u001a\u00020ZH\u0016JL\u0010¦\u0001\u001a\u0003H§\u0001\"\u0005\b\u0000\u0010§\u000122\u0010\u008b\u0001\u001a-\u0012!\u0012\u001f\u0012\u0004\u0012\u00020$\u0012\u0004\u0012\u00020\u00110#¢\u0006\u000e\b¨\u0001\u0012\t\b©\u0001\u0012\u0004\b\b(5\u0012\u0005\u0012\u0003H§\u00010\u0093\u0001H\u0082\b¢\u0006\u0003\u0010ª\u0001J(\u0010«\u0001\u001a\u0003H§\u0001\"\u0005\b\u0000\u0010§\u00012\u000e\u0010\u008b\u0001\u001a\t\u0012\u0005\u0012\u0003H§\u00010YH\u0082\b¢\u0006\u0003\u0010¬\u0001J\t\u0010\u00ad\u0001\u001a\u00020ZH\u0016J\t\u0010®\u0001\u001a\u00020ZH\u0016J\t\u0010¯\u0001\u001a\u00020ZH\u0016J;\u0010°\u0001\u001a\u0003H±\u0001\"\u0005\b\u0000\u0010±\u00012\t\u0010²\u0001\u001a\u0004\u0018\u00010\u00012\u0007\u0010³\u0001\u001a\u00020G2\u000e\u0010\u008b\u0001\u001a\t\u0012\u0005\u0012\u0003H±\u00010YH\u0016¢\u0006\u0003\u0010´\u0001J\u0015\u0010µ\u0001\u001a\u0004\u0018\u00010B2\b\u0010A\u001a\u0004\u0018\u00010BH\u0016J\u001e\u0010¶\u0001\u001a\u00030·\u00012\u0007\u0010¸\u0001\u001a\u00020$2\t\u0010¹\u0001\u001a\u0004\u0018\u00010\u0011H\u0016J\u0012\u0010º\u0001\u001a\u00020Z2\u0007\u0010¸\u0001\u001a\u00020$H\u0016J)\u0010»\u0001\u001a\u0005\u0018\u0001H§\u0001\"\u0005\b\u0000\u0010§\u00012\u000e\u0010}\u001a\n\u0012\u0005\u0012\u0003H§\u00010¼\u0001H\u0016¢\u0006\u0003\u0010½\u0001J\u001d\u0010¾\u0001\u001a\u00020;2\u0007\u0010¸\u0001\u001a\u00020$2\t\u0010¹\u0001\u001a\u0004\u0018\u00010\u0011H\u0002J(\u0010¿\u0001\u001a\u00030·\u00012\u0007\u0010¸\u0001\u001a\u00020$2\b\u0010\u008e\u0001\u001a\u00030\u008f\u00012\t\u0010¹\u0001\u001a\u0004\u0018\u00010\u0011H\u0002J!\u0010À\u0001\u001a\u00020Z2\u0007\u0010¹\u0001\u001a\u00020\u00112\u0007\u0010¸\u0001\u001a\u00020$H\u0000¢\u0006\u0003\bÁ\u0001J\u001b\u0010Â\u0001\u001a\u00020Z2\n\u0010U\u001a\u0006\u0012\u0002\b\u00030.H\u0000¢\u0006\u0003\bÃ\u0001J\u001e\u0010Ä\u0001\u001a\u000e\u0012\u0004\u0012\u00020$\u0012\u0004\u0012\u00020\u00110#H\u0002¢\u0006\u0006\bÅ\u0001\u0010Æ\u0001J(\u0010Ç\u0001\u001a\u0003H§\u0001\"\u0005\b\u0000\u0010§\u00012\u000e\u0010\u008b\u0001\u001a\t\u0012\u0005\u0012\u0003H§\u00010YH\u0082\b¢\u0006\u0003\u0010¬\u0001J\n\u0010z\u001a\u0004\u0018\u00010{H\u0002J\t\u0010È\u0001\u001a\u00020ZH\u0016J\u000f\u0010É\u0001\u001a\u00020GH\u0000¢\u0006\u0003\bÊ\u0001R\u0013\u0010\u0007\u001a\u00020\b8\u0007¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0012\u0010\t\u001a\u0006\u0012\u0002\b\u00030\nX\u0082\u0004¢\u0006\u0002\n\u0000R$\u0010\u000f\u001a\u0016\u0012\u0006\u0012\u0004\u0018\u00010\u00110\u0010j\n\u0012\u0006\u0012\u0004\u0018\u00010\u0011`\u0012X\u0082\u0004¢\u0006\u0004\n\u0002\u0010\u0013R\u0014\u0010\u0014\u001a\u00060\u0011j\u0002`\u0015X\u0082\u0004¢\u0006\u0004\n\u0002\u0010\u0016R\u001a\u0010\u0017\u001a\b\u0012\u0004\u0012\u00020\u00190\u0018X\u0082\u0004¢\u0006\b\n\u0000\u0012\u0004\b\u001a\u0010\u001bR\u001a\u0010\u001c\u001a\u00020\u001dX\u0080\u0004¢\u0006\u000e\n\u0000\u0012\u0004\b\u001e\u0010\u001b\u001a\u0004\b\u001f\u0010 R\u001c\u0010\"\u001a\u000e\u0012\u0004\u0012\u00020\u0011\u0012\u0004\u0012\u00020$0#X\u0082\u0004¢\u0006\u0004\n\u0002\u0010%R\u001a\u0010&\u001a\b\u0012\u0004\u0012\u00020\u00110'8AX\u0080\u0004¢\u0006\u0006\u001a\u0004\b(\u0010)R\u0014\u0010*\u001a\b\u0012\u0004\u0012\u00020$0+X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010,\u001a\b\u0012\u0004\u0012\u00020$0+X\u0082\u0004¢\u0006\u0002\n\u0000R \u0010-\u001a\u0012\u0012\u0004\u0012\u00020\u0011\u0012\b\u0012\u0006\u0012\u0002\b\u00030.0#X\u0082\u0004¢\u0006\u0004\n\u0002\u0010%R\u001a\u0010/\u001a\b\u0012\u0004\u0012\u00020\u00110'8AX\u0080\u0004¢\u0006\u0006\u001a\u0004\b0\u0010)R\u001a\u00101\u001a\b\u0012\u0004\u0012\u00020$028AX\u0080\u0004¢\u0006\u0006\u001a\u0004\b3\u00104R\u000e\u00105\u001a\u000206X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u00107\u001a\u000206X\u0082\u0004¢\u0006\u0002\n\u0000R\u001c\u00108\u001a\u000e\u0012\u0004\u0012\u00020\u0011\u0012\u0004\u0012\u00020$0#X\u0082\u0004¢\u0006\u0004\n\u0002\u0010%R\u001c\u00109\u001a\u000e\u0012\u0004\u0012\u00020$\u0012\u0004\u0012\u00020\u00110#X\u0082\u000e¢\u0006\u0004\n\u0002\u0010%R \u0010:\u001a\u00020;X\u0080\u000e¢\u0006\u0014\n\u0000\u0012\u0004\b<\u0010\u001b\u001a\u0004\b=\u0010>\"\u0004\b?\u0010@R\u0010\u0010A\u001a\u0004\u0018\u00010BX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010C\u001a\u0004\u0018\u00010DX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010E\u001a\u0004\u0018\u00010\u0000X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010F\u001a\u00020GX\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010H\u001a\u00020IX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\bJ\u0010KR\u000e\u0010L\u001a\u00020MX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010N\u001a\u00020OX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\bP\u0010QR\u0011\u0010T\u001a\u00020;¢\u0006\b\n\u0000\u001a\u0004\bT\u0010>R\u000e\u0010U\u001a\u00020GX\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010V\u001a\u00020;8BX\u0082\u0004¢\u0006\u0006\u001a\u0004\bW\u0010>R'\u0010X\u001a\r\u0012\u0004\u0012\u00020Z0Y¢\u0006\u0002\b[X\u0086\u000e¢\u0006\u0010\n\u0002\u0010`\u001a\u0004\b\\\u0010]\"\u0004\b^\u0010_R\u0014\u0010a\u001a\u00020;8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\ba\u0010>R\u0014\u0010b\u001a\u00020;8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\bb\u0010>R\u0014\u0010c\u001a\u00020;8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\bd\u0010>R\u0016\u0010\u0085\u0001\u001a\u00020;8VX\u0096\u0004¢\u0006\u0007\u001a\u0005\b\u0086\u0001\u0010>¨\u0006Ë\u0001"}, d2 = {"Landroidx/compose/runtime/CompositionImpl;", "Landroidx/compose/runtime/ControlledComposition;", "Landroidx/compose/runtime/ReusableComposition;", "Landroidx/compose/runtime/RecomposeScopeOwner;", "Landroidx/compose/runtime/CompositionServices;", "Landroidx/compose/runtime/PausableComposition;", "Landroidx/compose/runtime/tooling/ObservableComposition;", "parent", "Landroidx/compose/runtime/CompositionContext;", "applier", "Landroidx/compose/runtime/Applier;", "<init>", "(Landroidx/compose/runtime/CompositionContext;Landroidx/compose/runtime/Applier;)V", "getParent", "()Landroidx/compose/runtime/CompositionContext;", "pendingModifications", "Ljava/util/concurrent/atomic/AtomicReference;", "", "Landroidx/compose/runtime/internal/AtomicReference;", "Ljava/util/concurrent/atomic/AtomicReference;", "lock", "Landroidx/compose/runtime/platform/SynchronizedObject;", "Ljava/lang/Object;", "abandonSet", "", "Landroidx/compose/runtime/RememberObserver;", "getAbandonSet$annotations", "()V", "slotStorage", "Landroidx/compose/runtime/SlotStorage;", "getSlotStorage$runtime$annotations", "getSlotStorage$runtime", "()Landroidx/compose/runtime/SlotStorage;", "createSlotStorage", "observations", "Landroidx/compose/runtime/collection/ScopeMap;", "Landroidx/compose/runtime/RecomposeScopeImpl;", "Landroidx/collection/MutableScatterMap;", "observedObjects", "", "getObservedObjects$runtime", "()Ljava/util/Set;", "invalidatedScopes", "Landroidx/collection/MutableScatterSet;", "conditionallyInvalidatedScopes", "derivedStates", "Landroidx/compose/runtime/DerivedState;", "derivedStateDependencies", "getDerivedStateDependencies$runtime", "conditionalScopes", "", "getConditionalScopes$runtime", "()Ljava/util/List;", "changes", "Landroidx/compose/runtime/Changes;", "lateChanges", "observationsProcessed", "invalidations", "pendingInvalidScopes", "", "getPendingInvalidScopes$runtime$annotations", "getPendingInvalidScopes$runtime", "()Z", "setPendingInvalidScopes$runtime", "(Z)V", "shouldPause", "Landroidx/compose/runtime/ShouldPauseCallback;", "pendingPausedComposition", "Landroidx/compose/runtime/PausedCompositionImpl;", "invalidationDelegate", "invalidationDelegateGroup", "", "observerHolder", "Landroidx/compose/runtime/CompositionObserverHolder;", "getObserverHolder$runtime", "()Landroidx/compose/runtime/CompositionObserverHolder;", "rememberManager", "Landroidx/compose/runtime/internal/RememberEventDispatcher;", "composer", "Landroidx/compose/runtime/InternalComposer;", "getComposer$runtime", "()Landroidx/compose/runtime/InternalComposer;", "createComposer", "createChangeList", "isRoot", RemoteConfigConstants.ResponseFieldKey.STATE, "areChildrenComposing", "getAreChildrenComposing", ComposeNavigator.NAME, "Lkotlin/Function0;", "", "Landroidx/compose/runtime/Composable;", "getComposable", "()Lkotlin/jvm/functions/Function2;", "setComposable", "(Lkotlin/jvm/functions/Function2;)V", "Lkotlin/jvm/functions/Function2;", "isComposing", "isDisposed", "hasPendingChanges", "getHasPendingChanges", "setContent", FirebaseAnalytics.Param.CONTENT, "setContentWithReuse", "setPausableContent", "Landroidx/compose/runtime/PausedComposition;", "(Lkotlin/jvm/functions/Function2;)Landroidx/compose/runtime/PausedComposition;", "setPausableContentWithReuse", "pausedCompositionFinished", "ignoreSet", "Landroidx/collection/ScatterSet;", "Landroidx/compose/runtime/RememberObserverHolder;", "pausedCompositionFinished$runtime", "composeInitial", "composeInitialPaused", "reusable", "(ZLkotlin/jvm/functions/Function2;)Landroidx/compose/runtime/PausedComposition;", "composeInitialWithReuse", "ensureRunning", "clearDeactivated", "setObserver", "Landroidx/compose/runtime/tooling/CompositionObserverHandle;", "observer", "Landroidx/compose/runtime/tooling/CompositionObserver;", "invalidateGroupsWithKey", "key", "drainPendingModificationsForCompositionLocked", "drainPendingModificationsLocked", "drainPendingModificationsOutOfBandLocked", "composeContent", "updateMovingInvalidations", "updateMovingInvalidations$runtime", "dispose", "hasInvalidations", "getHasInvalidations", "recordModificationsOf", "values", "observesAnyOf", "prepareCompose", "block", "extractInvalidationsOf", "Lkotlin/Pair;", "anchor", "Landroidx/compose/runtime/Anchor;", "extractInvalidationsOf$runtime", "extractInvalidationsOfGroup", "inGroup", "Lkotlin/Function1;", "extractInvalidationsOfGroup$runtime", "addPendingInvalidationsLocked", "value", "forgetConditionalScopes", "cleanUpDerivedStateObservations", "recordReadOf", "invalidateScopeOfLocked", "recordWriteOf", "recompose", "insertMovableContent", "references", "Landroidx/compose/runtime/MovableContentStateReference;", "disposeUnusedMovableContent", "Landroidx/compose/runtime/MovableContentState;", "applyChangesInLocked", "applyChanges", "applyLateChanges", "changesApplied", "guardInvalidationsLocked", ExifInterface.GPS_DIRECTION_TRUE, "Lkotlin/ParameterName;", "name", "(Lkotlin/jvm/functions/Function1;)Ljava/lang/Object;", "guardChanges", "(Lkotlin/jvm/functions/Function0;)Ljava/lang/Object;", "abandonChanges", "invalidateAll", "verifyConsistent", "delegateInvalidations", "R", TypedValues.TransitionType.S_TO, "groupIndex", "(Landroidx/compose/runtime/ControlledComposition;ILkotlin/jvm/functions/Function0;)Ljava/lang/Object;", "getAndSetShouldPauseCallback", "invalidate", "Landroidx/compose/runtime/InvalidationResult;", "scope", "instance", "recomposeScopeReleased", "getCompositionService", "Landroidx/compose/runtime/CompositionServiceKey;", "(Landroidx/compose/runtime/CompositionServiceKey;)Ljava/lang/Object;", "tryImminentInvalidation", "invalidateChecked", "removeObservation", "removeObservation$runtime", "removeDerivedStateObservation", "removeDerivedStateObservation$runtime", "takeInvalidations", "takeInvalidations-afanTW4", "()Landroidx/collection/MutableScatterMap;", "trackAbandonedValues", "deactivate", "composerStacksSizes", "composerStacksSizes$runtime", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class CompositionImpl implements ControlledComposition, ReusableComposition, RecomposeScopeOwner, CompositionServices, PausableComposition, ObservableComposition {
     public static final int $stable = 8;
     private final Applier<?> applier;
@@ -71,13 +69,13 @@ public final class CompositionImpl implements ControlledComposition, ReusableCom
     private final Object lock = new Object();
     private final Set<RememberObserver> abandonSet = new MutableScatterSet(0, 1, null).asMutableSet();
 
-    private static /* synthetic */ void getAbandonSet$annotations() {
+    private static void getAbandonSet$annotations() {
     }
 
-    public static /* synthetic */ void getPendingInvalidScopes$runtime$annotations() {
+    public static void getPendingInvalidScopes$runtime$annotations() {
     }
 
-    public static /* synthetic */ void getSlotStorage$runtime$annotations() {
+    public static void getSlotStorage$runtime$annotations() {
     }
 
     public CompositionImpl(CompositionContext compositionContext, Applier<?> applier) {
@@ -183,17 +181,17 @@ public final class CompositionImpl implements ControlledComposition, ReusableCom
         this.composable = function2;
     }
 
-    @Override // androidx.compose.runtime.ControlledComposition
+    @Override
     public boolean isComposing() {
         return this.composer.isComposing$runtime();
     }
 
-    @Override // androidx.compose.runtime.Composition
+    @Override
     public boolean isDisposed() {
         return this.state == 3;
     }
 
-    @Override // androidx.compose.runtime.ControlledComposition
+    @Override
     public boolean getHasPendingChanges() {
         boolean hasPendingChanges$runtime;
         synchronized (this.lock) {
@@ -202,7 +200,7 @@ public final class CompositionImpl implements ControlledComposition, ReusableCom
         return hasPendingChanges$runtime;
     }
 
-    @Override // androidx.compose.runtime.Composition
+    @Override
     public void setContent(Function2<? super Composer, ? super Integer, Unit> function2) {
         boolean clearDeactivated = clearDeactivated();
         ensureRunning();
@@ -213,19 +211,19 @@ public final class CompositionImpl implements ControlledComposition, ReusableCom
         }
     }
 
-    @Override // androidx.compose.runtime.ReusableComposition
+    @Override
     public void setContentWithReuse(Function2<? super Composer, ? super Integer, Unit> function2) {
         clearDeactivated();
         ensureRunning();
         composeInitialWithReuse(function2);
     }
 
-    @Override // androidx.compose.runtime.PausableComposition
+    @Override
     public PausedComposition setPausableContent(Function2<? super Composer, ? super Integer, Unit> function2) {
         return composeInitialPaused(clearDeactivated(), function2);
     }
 
-    @Override // androidx.compose.runtime.PausableComposition
+    @Override
     public PausedComposition setPausableContentWithReuse(Function2<? super Composer, ? super Integer, Unit> function2) {
         clearDeactivated();
         ensureRunning();
@@ -295,15 +293,15 @@ public final class CompositionImpl implements ControlledComposition, ReusableCom
         return z;
     }
 
-    @Override // androidx.compose.runtime.tooling.ObservableComposition
+    @Override
     public CompositionObserverHandle setObserver(final CompositionObserver compositionObserver) {
         synchronized (this.lock) {
             this.observerHolder.setObserver(compositionObserver);
             this.observerHolder.setRoot(true);
             Unit unit = Unit.INSTANCE;
         }
-        return new CompositionObserverHandle() { // from class: androidx.compose.runtime.CompositionImpl$setObserver$2
-            @Override // androidx.compose.runtime.tooling.CompositionObserverHandle
+        return new CompositionObserverHandle() {
+            @Override
             public void dispose() {
                 Object obj;
                 obj = CompositionImpl.this.lock;
@@ -404,7 +402,7 @@ public final class CompositionImpl implements ControlledComposition, ReusableCom
         }
     }
 
-    @Override // androidx.compose.runtime.ControlledComposition
+    @Override
     public void composeContent(Function2<? super Composer, ? super Integer, Unit> function2) {
         try {
             synchronized (this.lock) {
@@ -445,7 +443,7 @@ public final class CompositionImpl implements ControlledComposition, ReusableCom
         }
     }
 
-    @Override // androidx.compose.runtime.Composition
+    @Override
     public void dispose() {
         synchronized (this.lock) {
             if (this.composer.isComposing$runtime()) {
@@ -479,7 +477,7 @@ public final class CompositionImpl implements ControlledComposition, ReusableCom
         this.parent.unregisterComposition$runtime(this);
     }
 
-    @Override // androidx.compose.runtime.Composition
+    @Override
     public boolean getHasInvalidations() {
         boolean z;
         synchronized (this.lock) {
@@ -488,10 +486,7 @@ public final class CompositionImpl implements ControlledComposition, ReusableCom
         return z;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r1v11, types: [java.lang.Object[]] */
-    /* JADX WARN: Type inference failed for: r1v13, types: [java.util.Set[]] */
-    @Override // androidx.compose.runtime.ControlledComposition
+    @Override
     public void recordModificationsOf(Set<? extends Object> set) {
         Object obj;
         Set<? extends Object> set2;
@@ -521,7 +516,7 @@ public final class CompositionImpl implements ControlledComposition, ReusableCom
         }
     }
 
-    @Override // androidx.compose.runtime.ControlledComposition
+    @Override
     public void prepareCompose(Function0<Unit> function0) {
         this.composer.prepareCompose$runtime(function0);
     }
@@ -1066,7 +1061,7 @@ public final class CompositionImpl implements ControlledComposition, ReusableCom
         }
     }
 
-    @Override // androidx.compose.runtime.ControlledComposition, androidx.compose.runtime.RecomposeScopeOwner
+    @Override
     public void recordReadOf(Object obj) {
         RecomposeScopeImpl currentRecomposeScope$runtime;
         int i;
@@ -1189,7 +1184,7 @@ public final class CompositionImpl implements ControlledComposition, ReusableCom
         }
     }
 
-    @Override // androidx.compose.runtime.ControlledComposition
+    @Override
     public void recordWriteOf(Object obj) {
         synchronized (this.lock) {
             invalidateScopeOfLocked(obj);
@@ -1230,7 +1225,7 @@ public final class CompositionImpl implements ControlledComposition, ReusableCom
         }
     }
 
-    @Override // androidx.compose.runtime.ControlledComposition
+    @Override
     public boolean recompose() {
         synchronized (this.lock) {
             PausedCompositionImpl pausedCompositionImpl = this.pendingPausedComposition;
@@ -1254,7 +1249,7 @@ public final class CompositionImpl implements ControlledComposition, ReusableCom
         }
     }
 
-    @Override // androidx.compose.runtime.ControlledComposition
+    @Override
     public void disposeUnusedMovableContent(MovableContentState movableContentState) {
         RememberEventDispatcher rememberEventDispatcher = this.rememberManager;
         try {
@@ -1445,7 +1440,7 @@ public final class CompositionImpl implements ControlledComposition, ReusableCom
         }
     }
 
-    @Override // androidx.compose.runtime.ControlledComposition
+    @Override
     public void applyChanges() {
         synchronized (this.lock) {
             applyChangesInLocked(this.changes);
@@ -1455,7 +1450,7 @@ public final class CompositionImpl implements ControlledComposition, ReusableCom
         }
     }
 
-    @Override // androidx.compose.runtime.ControlledComposition
+    @Override
     public void applyLateChanges() {
         synchronized (this.lock) {
             if (this.lateChanges.isNotEmpty()) {
@@ -1466,7 +1461,7 @@ public final class CompositionImpl implements ControlledComposition, ReusableCom
         }
     }
 
-    @Override // androidx.compose.runtime.ControlledComposition
+    @Override
     public void changesApplied() {
         synchronized (this.lock) {
             this.composer.changesApplied$runtime();
@@ -1491,7 +1486,7 @@ public final class CompositionImpl implements ControlledComposition, ReusableCom
         }
     }
 
-    @Override // androidx.compose.runtime.ControlledComposition
+    @Override
     public void abandonChanges() {
         this.pendingModifications.set(null);
         this.changes.clear();
@@ -1508,12 +1503,12 @@ public final class CompositionImpl implements ControlledComposition, ReusableCom
         }
     }
 
-    @Override // androidx.compose.runtime.ControlledComposition
+    @Override
     public void invalidateAll() {
         this.slotStorage.invalidateAll();
     }
 
-    @Override // androidx.compose.runtime.ControlledComposition
+    @Override
     public void verifyConsistent() {
         synchronized (this.lock) {
             if (!isComposing()) {
@@ -1524,7 +1519,7 @@ public final class CompositionImpl implements ControlledComposition, ReusableCom
         }
     }
 
-    @Override // androidx.compose.runtime.ControlledComposition
+    @Override
     public <R> R delegateInvalidations(ControlledComposition controlledComposition, int i, Function0<? extends R> function0) {
         if (controlledComposition != null && !Intrinsics.areEqual(controlledComposition, this) && i >= 0) {
             this.invalidationDelegate = (CompositionImpl) controlledComposition;
@@ -1539,14 +1534,14 @@ public final class CompositionImpl implements ControlledComposition, ReusableCom
         return function0.invoke();
     }
 
-    @Override // androidx.compose.runtime.ControlledComposition
+    @Override
     public ShouldPauseCallback getAndSetShouldPauseCallback(ShouldPauseCallback shouldPauseCallback) {
         ShouldPauseCallback shouldPauseCallback2 = this.shouldPause;
         this.shouldPause = shouldPauseCallback;
         return shouldPauseCallback2;
     }
 
-    @Override // androidx.compose.runtime.RecomposeScopeOwner
+    @Override
     public InvalidationResult invalidate(RecomposeScopeImpl recomposeScopeImpl, Object obj) {
         CompositionObserver observer;
         CompositionImpl compositionImpl;
@@ -1576,7 +1571,7 @@ public final class CompositionImpl implements ControlledComposition, ReusableCom
         return InvalidationResult.IGNORED;
     }
 
-    @Override // androidx.compose.runtime.RecomposeScopeOwner
+    @Override
     public void recomposeScopeReleased(RecomposeScopeImpl recomposeScopeImpl) {
         this.pendingInvalidScopes = true;
         CompositionObserver observer = observer();
@@ -1585,7 +1580,7 @@ public final class CompositionImpl implements ControlledComposition, ReusableCom
         }
     }
 
-    @Override // androidx.compose.runtime.CompositionServices
+    @Override
     public <T> T getCompositionService(CompositionServiceKey<T> compositionServiceKey) {
         if (Intrinsics.areEqual(compositionServiceKey, CompositionKt.getObservableCompositionServiceKey())) {
             return (T) this;
@@ -1683,7 +1678,6 @@ public final class CompositionImpl implements ControlledComposition, ReusableCom
         ScopeMap.m4522removeScopeimpl(this.derivedStates, derivedState);
     }
 
-    /* renamed from: takeInvalidations-afanTW4 */
     private final MutableScatterMap<Object, Object> m4423takeInvalidationsafanTW4() {
         MutableScatterMap<Object, Object> mutableScatterMap = this.invalidations;
         this.invalidations = ScopeMap.m4507constructorimpl$default(null, 1, null);
@@ -1711,7 +1705,7 @@ public final class CompositionImpl implements ControlledComposition, ReusableCom
         return this.observerHolder.current();
     }
 
-    @Override // androidx.compose.runtime.ReusableComposition
+    @Override
     public void deactivate() {
         synchronized (this.lock) {
             if (!(this.pendingPausedComposition == null)) {
@@ -1753,55 +1747,89 @@ public final class CompositionImpl implements ControlledComposition, ReusableCom
         return this.composer.stacksSize$runtime();
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:58:0x0050, code lost:
-        return true;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:66:0x0068  */
-    @Override // androidx.compose.runtime.ControlledComposition
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public boolean observesAnyOf(Set<? extends Object> set) {
-        if (set instanceof ScatterSetWrapper) {
-            ScatterSet set$runtime = ((ScatterSetWrapper) set).getSet$runtime();
-            Object[] objArr = set$runtime.elements;
-            long[] jArr = set$runtime.metadata;
-            int length = jArr.length - 2;
-            if (length >= 0) {
-                int i = 0;
-                loop0: while (true) {
-                    long j = jArr[i];
-                    if ((((~j) << 7) & j & (-9187201950435737472L)) != -9187201950435737472L) {
-                        int i2 = 8 - ((~(i - length)) >>> 31);
-                        for (int i3 = 0; i3 < i2; i3++) {
-                            if ((255 & j) < 128) {
-                                Object obj = objArr[(i << 3) + i3];
-                                if (ScopeMap.m4508containsimpl(this.observations, obj) || ScopeMap.m4508containsimpl(this.derivedStates, obj)) {
-                                    break loop0;
-                                }
-                            }
-                            j >>= 8;
-                        }
-                        if (i2 != 8) {
-                            break;
-                        }
-                    }
-                    if (i == length) {
-                        break;
-                    }
-                    i++;
-                }
-            }
-        } else {
-            for (Object obj2 : set) {
-                if (ScopeMap.m4508containsimpl(this.observations, obj2) || ScopeMap.m4508containsimpl(this.derivedStates, obj2)) {
-                    return true;
-                }
-                while (r15.hasNext()) {
-                }
-            }
-        }
-        return false;
+    public boolean observesAnyOf(java.util.Set<? extends java.lang.Object> r15) {
+        /*
+            r14 = this;
+            boolean r0 = r15 instanceof androidx.compose.runtime.collection.ScatterSetWrapper
+            r1 = 0
+            r2 = 1
+            if (r0 == 0) goto L5c
+            androidx.compose.runtime.collection.ScatterSetWrapper r15 = (androidx.compose.runtime.collection.ScatterSetWrapper) r15
+            androidx.collection.ScatterSet r15 = r15.getSet$runtime()
+            java.lang.Object[] r0 = r15.elements
+            long[] r15 = r15.metadata
+            int r3 = r15.length
+            int r3 = r3 + (-2)
+            if (r3 < 0) goto L7d
+            r4 = r1
+        L16:
+            r5 = r15[r4]
+            long r7 = ~r5
+            r9 = 7
+            long r7 = r7 << r9
+            long r7 = r7 & r5
+            r9 = -9187201950435737472(0x8080808080808080, double:-2.937446524422997E-306)
+            long r7 = r7 & r9
+            int r7 = (r7 > r9 ? 1 : (r7 == r9 ? 0 : -1))
+            if (r7 == 0) goto L57
+            int r7 = r4 - r3
+            int r7 = ~r7
+            int r7 = r7 >>> 31
+            r8 = 8
+            int r7 = 8 - r7
+            r9 = r1
+        L30:
+            if (r9 >= r7) goto L55
+            r10 = 255(0xff, double:1.26E-321)
+            long r10 = r10 & r5
+            r12 = 128(0x80, double:6.3E-322)
+            int r10 = (r10 > r12 ? 1 : (r10 == r12 ? 0 : -1))
+            if (r10 >= 0) goto L51
+            int r10 = r4 << 3
+            int r10 = r10 + r9
+            r10 = r0[r10]
+            androidx.collection.MutableScatterMap<java.lang.Object, java.lang.Object> r11 = r14.observations
+            boolean r11 = androidx.compose.runtime.collection.ScopeMap.m4508containsimpl(r11, r10)
+            if (r11 != 0) goto L50
+            androidx.collection.MutableScatterMap<java.lang.Object, java.lang.Object> r11 = r14.derivedStates
+            boolean r10 = androidx.compose.runtime.collection.ScopeMap.m4508containsimpl(r11, r10)
+            if (r10 == 0) goto L51
+        L50:
+            return r2
+        L51:
+            long r5 = r5 >> r8
+            int r9 = r9 + 1
+            goto L30
+        L55:
+            if (r7 != r8) goto L7d
+        L57:
+            if (r4 == r3) goto L7d
+            int r4 = r4 + 1
+            goto L16
+        L5c:
+            java.lang.Iterable r15 = (java.lang.Iterable) r15
+            java.util.Iterator r15 = r15.iterator()
+        L62:
+            boolean r0 = r15.hasNext()
+            if (r0 == 0) goto L7d
+            java.lang.Object r0 = r15.next()
+            androidx.collection.MutableScatterMap<java.lang.Object, java.lang.Object> r3 = r14.observations
+            boolean r3 = androidx.compose.runtime.collection.ScopeMap.m4508containsimpl(r3, r0)
+            if (r3 != 0) goto L7c
+            androidx.collection.MutableScatterMap<java.lang.Object, java.lang.Object> r3 = r14.derivedStates
+            boolean r0 = androidx.compose.runtime.collection.ScopeMap.m4508containsimpl(r3, r0)
+            if (r0 == 0) goto L62
+        L7c:
+            return r2
+        L7d:
+            return r1
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.runtime.CompositionImpl.observesAnyOf(java.util.Set):boolean");
     }
 
     private final void addPendingInvalidationsLocked(Set<? extends Object> set, boolean z) {
@@ -2233,7 +2261,7 @@ public final class CompositionImpl implements ControlledComposition, ReusableCom
         }
     }
 
-    @Override // androidx.compose.runtime.ControlledComposition
+    @Override
     public void insertMovableContent(List<Pair<MovableContentStateReference, MovableContentStateReference>> list) {
         int size = list.size();
         boolean z = false;

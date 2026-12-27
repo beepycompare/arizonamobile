@@ -9,7 +9,6 @@ import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class PairedStats implements Serializable {
     private static final int BYTES = 88;
     private static final long serialVersionUID = 0;
@@ -34,8 +33,7 @@ public final class PairedStats implements Serializable {
         return Double.MIN_VALUE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public PairedStats(Stats xStats, Stats yStats, double sumOfProductsOfDeltas) {
+    PairedStats(Stats xStats, Stats yStats, double sumOfProductsOfDeltas) {
         this.xStats = xStats;
         this.yStats = yStats;
         this.sumOfProductsOfDeltas = sumOfProductsOfDeltas;
@@ -112,8 +110,7 @@ public final class PairedStats implements Serializable {
         return MoreObjects.toStringHelper(this).add("xStats", this.xStats).add("yStats", this.yStats).toString();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public double sumOfProductsOfDeltas() {
+    double sumOfProductsOfDeltas() {
         return this.sumOfProductsOfDeltas;
     }
 

@@ -3,7 +3,6 @@ package androidx.media;
 import androidx.media.VolumeProviderCompatApi21;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
-/* loaded from: classes2.dex */
 public abstract class VolumeProviderCompat {
     public static final int VOLUME_CONTROL_ABSOLUTE = 2;
     public static final int VOLUME_CONTROL_FIXED = 0;
@@ -14,13 +13,11 @@ public abstract class VolumeProviderCompat {
     private final int mMaxVolume;
     private Object mVolumeProviderObj;
 
-    /* loaded from: classes2.dex */
     public static abstract class Callback {
         public abstract void onVolumeChanged(VolumeProviderCompat volumeProviderCompat);
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes2.dex */
     public @interface ControlType {
     }
 
@@ -66,13 +63,13 @@ public abstract class VolumeProviderCompat {
 
     public Object getVolumeProvider() {
         if (this.mVolumeProviderObj == null) {
-            this.mVolumeProviderObj = VolumeProviderCompatApi21.createVolumeProvider(this.mControlType, this.mMaxVolume, this.mCurrentVolume, new VolumeProviderCompatApi21.Delegate() { // from class: androidx.media.VolumeProviderCompat.1
-                @Override // androidx.media.VolumeProviderCompatApi21.Delegate
+            this.mVolumeProviderObj = VolumeProviderCompatApi21.createVolumeProvider(this.mControlType, this.mMaxVolume, this.mCurrentVolume, new VolumeProviderCompatApi21.Delegate() {
+                @Override
                 public void onSetVolumeTo(int i) {
                     VolumeProviderCompat.this.onSetVolumeTo(i);
                 }
 
-                @Override // androidx.media.VolumeProviderCompatApi21.Delegate
+                @Override
                 public void onAdjustVolume(int i) {
                     VolumeProviderCompat.this.onAdjustVolume(i);
                 }

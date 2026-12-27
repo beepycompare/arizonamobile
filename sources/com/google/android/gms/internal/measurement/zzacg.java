@@ -1,6 +1,4 @@
 package com.google.android.gms.internal.measurement;
-/* compiled from: com.google.android.gms:play-services-measurement-base@@23.2.0 */
-/* loaded from: classes4.dex */
 final class zzacg {
     public int zza;
     public long zzb;
@@ -14,8 +12,7 @@ final class zzacg {
         this.zzd = zzadf.zza;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ String zza(int i, int i2, byte b, String str, String str2) {
+    static String zza(int i, int i2, byte b, String str, String str2) {
         StringBuilder sb = new StringBuilder(String.valueOf(i2).length() + b + String.valueOf(i).length());
         sb.append(str);
         sb.append(i2);
@@ -24,8 +21,7 @@ final class zzacg {
         return sb.toString();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzacg(zzadf zzadfVar) {
+    zzacg(zzadf zzadfVar) {
         zzadfVar.getClass();
         this.zzd = zzadfVar;
     }

@@ -11,7 +11,6 @@ import java.util.Collections;
 import java.util.List;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class Throwables {
     private static final String JAVA_LANG_ACCESS_CLASSNAME = "sun.misc.JavaLangAccess";
     static final String SHARED_SECRETS_CLASSNAME = "sun.misc.SharedSecrets";
@@ -148,20 +147,19 @@ public final class Throwables {
 
     private static List<StackTraceElement> jlaStackTrace(final Throwable t) {
         Preconditions.checkNotNull(t);
-        return new AbstractList<StackTraceElement>() { // from class: com.google.common.base.Throwables.1
-            @Override // java.util.AbstractList, java.util.List
+        return new AbstractList<StackTraceElement>() {
+            @Override
             public StackTraceElement get(int n) {
                 return (StackTraceElement) Throwables.invokeAccessibleNonThrowingMethod((Method) java.util.Objects.requireNonNull(Throwables.getStackTraceElementMethod), java.util.Objects.requireNonNull(Throwables.jla), t, Integer.valueOf(n));
             }
 
-            @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+            @Override
             public int size() {
                 return ((Integer) Throwables.invokeAccessibleNonThrowingMethod((Method) java.util.Objects.requireNonNull(Throwables.getStackTraceDepthMethod), java.util.Objects.requireNonNull(Throwables.jla), t)).intValue();
             }
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static Object invokeAccessibleNonThrowingMethod(Method method, Object receiver, Object... params) {
         try {
             return method.invoke(receiver, params);

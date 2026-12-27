@@ -11,7 +11,6 @@ import androidx.viewbinding.ViewBindings;
 import com.google.android.material.button.MaterialButton;
 import ru.mrlargha.commonui.R;
 import ru.mrlargha.commonui.elements.keyboard.customKeyboard.KeyboardEditText;
-/* loaded from: classes6.dex */
 public final class InputPopupBinding implements ViewBinding {
     public final ConstraintLayout layout;
     public final LinearLayout mainInput;
@@ -29,7 +28,7 @@ public final class InputPopupBinding implements ViewBinding {
         this.textInput = textInput;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

@@ -10,7 +10,6 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class CaseRouletteItemBinding implements ViewBinding {
     public final ConstraintLayout caseRouletteItem;
     public final ConstraintLayout itemContainer;
@@ -30,7 +29,7 @@ public final class CaseRouletteItemBinding implements ViewBinding {
         this.itemRarityStick = itemRarityStick;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

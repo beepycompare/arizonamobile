@@ -4,7 +4,6 @@ import java.lang.Thread;
 import java.util.Locale;
 import java.util.logging.Level;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class UncaughtExceptionHandlers {
     private UncaughtExceptionHandlers() {
     }
@@ -13,7 +12,6 @@ public final class UncaughtExceptionHandlers {
         return new Exiter(Runtime.getRuntime());
     }
 
-    /* loaded from: classes4.dex */
     static final class Exiter implements Thread.UncaughtExceptionHandler {
         private static final LazyLogger logger = new LazyLogger(Exiter.class);
         private final Runtime runtime;
@@ -22,7 +20,7 @@ public final class UncaughtExceptionHandlers {
             this.runtime = runtime;
         }
 
-        @Override // java.lang.Thread.UncaughtExceptionHandler
+        @Override
         public void uncaughtException(Thread t, Throwable e) {
             try {
                 logger.get().log(Level.SEVERE, String.format(Locale.ROOT, "Caught an exception in %s.  Shutting down.", t), e);

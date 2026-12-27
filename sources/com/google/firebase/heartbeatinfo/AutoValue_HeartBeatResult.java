@@ -1,13 +1,11 @@
 package com.google.firebase.heartbeatinfo;
 
 import java.util.List;
-/* loaded from: classes4.dex */
 final class AutoValue_HeartBeatResult extends HeartBeatResult {
     private final List<String> usedDates;
     private final String userAgent;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public AutoValue_HeartBeatResult(String str, List<String> list) {
+    AutoValue_HeartBeatResult(String str, List<String> list) {
         if (str == null) {
             throw new NullPointerException("Null userAgent");
         }
@@ -18,12 +16,12 @@ final class AutoValue_HeartBeatResult extends HeartBeatResult {
         this.usedDates = list;
     }
 
-    @Override // com.google.firebase.heartbeatinfo.HeartBeatResult
+    @Override
     public String getUserAgent() {
         return this.userAgent;
     }
 
-    @Override // com.google.firebase.heartbeatinfo.HeartBeatResult
+    @Override
     public List<String> getUsedDates() {
         return this.usedDates;
     }

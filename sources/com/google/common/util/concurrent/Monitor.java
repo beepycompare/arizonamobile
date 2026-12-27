@@ -7,14 +7,12 @@ import java.util.concurrent.locks.Condition;
 import java.util.concurrent.locks.ReentrantLock;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class Monitor {
     @CheckForNull
     private Guard activeGuards;
     private final boolean fair;
     private final ReentrantLock lock;
 
-    /* loaded from: classes4.dex */
     public static abstract class Guard {
         final Condition condition;
         final Monitor monitor;
@@ -24,8 +22,7 @@ public final class Monitor {
 
         public abstract boolean isSatisfied();
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        public Guard(Monitor monitor) {
+        protected Guard(Monitor monitor) {
             this.monitor = (Monitor) Preconditions.checkNotNull(monitor, "monitor");
             this.condition = monitor.lock.newCondition();
         }
@@ -114,61 +111,73 @@ public final class Monitor {
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:23:0x0047, code lost:
-        if (awaitNanos(r11, r0, r3) != false) goto L24;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x003a  */
-    /* JADX WARN: Removed duplicated region for block: B:26:0x004c A[DONT_GENERATE] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public boolean enterWhen(Guard guard, long time, TimeUnit unit) throws InterruptedException {
-        long initNanoTime;
-        long safeNanos = toSafeNanos(time, unit);
-        if (guard.monitor != this) {
-            throw new IllegalMonitorStateException();
-        }
-        ReentrantLock reentrantLock = this.lock;
-        boolean isHeldByCurrentThread = reentrantLock.isHeldByCurrentThread();
-        boolean z = false;
-        try {
-            if (!this.fair) {
-                if (Thread.interrupted()) {
-                    throw new InterruptedException();
-                }
-                if (reentrantLock.tryLock()) {
-                    initNanoTime = 0;
-                    if (!guard.isSatisfied()) {
-                        if (initNanoTime != 0) {
-                            safeNanos = remainingNanos(initNanoTime, safeNanos);
-                        }
-                    }
-                    z = true;
-                    if (!z) {
-                    }
-                    return z;
-                }
-            }
-            if (!guard.isSatisfied()) {
-            }
-            z = true;
-            if (!z) {
-            }
-            return z;
-        } catch (Throwable th) {
-            if (!isHeldByCurrentThread) {
-                try {
-                    this.signalNextWaiter();
-                } finally {
-                    reentrantLock.unlock();
-                }
-            }
-            throw th;
-        }
-        initNanoTime = initNanoTime(safeNanos);
-        if (!reentrantLock.tryLock(time, unit)) {
-            return false;
-        }
+    public boolean enterWhen(com.google.common.util.concurrent.Monitor.Guard r11, long r12, java.util.concurrent.TimeUnit r14) throws java.lang.InterruptedException {
+        /*
+            r10 = this;
+            long r0 = toSafeNanos(r12, r14)
+            com.google.common.util.concurrent.Monitor r2 = r11.monitor
+            if (r2 != r10) goto L60
+            java.util.concurrent.locks.ReentrantLock r2 = r10.lock
+            boolean r3 = r2.isHeldByCurrentThread()
+            boolean r4 = r10.fair
+            r5 = 0
+            r6 = 0
+            if (r4 != 0) goto L29
+            boolean r4 = java.lang.Thread.interrupted()
+            if (r4 != 0) goto L23
+            boolean r4 = r2.tryLock()
+            if (r4 == 0) goto L29
+            r8 = r6
+            goto L34
+        L23:
+            java.lang.InterruptedException r10 = new java.lang.InterruptedException
+            r10.<init>()
+            throw r10
+        L29:
+            long r8 = initNanoTime(r0)
+            boolean r12 = r2.tryLock(r12, r14)
+            if (r12 != 0) goto L34
+            return r5
+        L34:
+            boolean r12 = r11.isSatisfied()     // Catch: java.lang.Throwable -> L50
+            if (r12 != 0) goto L49
+            int r12 = (r8 > r6 ? 1 : (r8 == r6 ? 0 : -1))
+            if (r12 != 0) goto L3f
+            goto L43
+        L3f:
+            long r0 = remainingNanos(r8, r0)     // Catch: java.lang.Throwable -> L50
+        L43:
+            boolean r10 = r10.awaitNanos(r11, r0, r3)     // Catch: java.lang.Throwable -> L50
+            if (r10 == 0) goto L4a
+        L49:
+            r5 = 1
+        L4a:
+            if (r5 != 0) goto L4f
+            r2.unlock()
+        L4f:
+            return r5
+        L50:
+            r11 = move-exception
+            if (r3 != 0) goto L5c
+            r10.signalNextWaiter()     // Catch: java.lang.Throwable -> L57
+            goto L5c
+        L57:
+            r10 = move-exception
+            r2.unlock()
+            throw r10
+        L5c:
+            r2.unlock()
+            throw r11
+        L60:
+            java.lang.IllegalMonitorStateException r10 = new java.lang.IllegalMonitorStateException
+            r10.<init>()
+            throw r10
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.common.util.concurrent.Monitor.enterWhen(com.google.common.util.concurrent.Monitor$Guard, long, java.util.concurrent.TimeUnit):boolean");
     }
 
     public void enterWhenUninterruptibly(Guard guard) {
@@ -189,83 +198,96 @@ public final class Monitor {
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:18:0x0037  */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x004b A[Catch: all -> 0x0073, TRY_ENTER, TRY_LEAVE, TryCatch #1 {all -> 0x0073, blocks: (B:5:0x0012, B:7:0x001a, B:24:0x004b, B:11:0x0023, B:13:0x0028, B:15:0x0030, B:20:0x003b, B:22:0x0045, B:21:0x0041), top: B:45:0x0012 }] */
-    /* JADX WARN: Removed duplicated region for block: B:26:0x0050  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public boolean enterWhenUninterruptibly(Guard guard, long time, TimeUnit unit) {
-        long initNanoTime;
-        long remainingNanos;
-        long safeNanos = toSafeNanos(time, unit);
-        if (guard.monitor != this) {
-            throw new IllegalMonitorStateException();
-        }
-        ReentrantLock reentrantLock = this.lock;
-        boolean isHeldByCurrentThread = reentrantLock.isHeldByCurrentThread();
-        boolean interrupted = Thread.interrupted();
-        try {
-            boolean z = true;
-            if (!this.fair && reentrantLock.tryLock()) {
-                initNanoTime = 0;
-                while (!guard.isSatisfied()) {
-                    try {
-                        if (initNanoTime == 0) {
-                            initNanoTime = initNanoTime(safeNanos);
-                            remainingNanos = safeNanos;
-                        } else {
-                            remainingNanos = remainingNanos(initNanoTime, safeNanos);
-                        }
-                        z = awaitNanos(guard, remainingNanos, isHeldByCurrentThread);
-                    } catch (InterruptedException unused) {
-                        isHeldByCurrentThread = false;
-                        interrupted = z;
-                    }
-                }
-                if (!z) {
-                    reentrantLock.unlock();
-                }
-                if (interrupted) {
-                    Thread.currentThread().interrupt();
-                }
-                return z;
-            }
-            initNanoTime = initNanoTime(safeNanos);
-            long j = safeNanos;
-            while (true) {
-                try {
-                    try {
-                        break;
-                    } catch (InterruptedException unused2) {
-                        j = remainingNanos(initNanoTime, safeNanos);
-                        interrupted = true;
-                    }
-                } catch (Throwable th) {
-                    th = th;
-                    interrupted = true;
-                    if (interrupted) {
-                        Thread.currentThread().interrupt();
-                    }
-                    throw th;
-                }
-            }
-            if (!reentrantLock.tryLock(j, TimeUnit.NANOSECONDS)) {
-                if (interrupted) {
-                    Thread.currentThread().interrupt();
-                }
-                return false;
-            }
-            while (!guard.isSatisfied()) {
-            }
-            if (!z) {
-            }
-            if (interrupted) {
-            }
-            return z;
-        } catch (Throwable th2) {
-            th = th2;
-        }
+    public boolean enterWhenUninterruptibly(com.google.common.util.concurrent.Monitor.Guard r12, long r13, java.util.concurrent.TimeUnit r15) {
+        /*
+            r11 = this;
+            long r13 = toSafeNanos(r13, r15)
+            com.google.common.util.concurrent.Monitor r15 = r12.monitor
+            if (r15 != r11) goto L7e
+            java.util.concurrent.locks.ReentrantLock r15 = r11.lock
+            boolean r0 = r15.isHeldByCurrentThread()
+            boolean r1 = java.lang.Thread.interrupted()
+            boolean r2 = r11.fair     // Catch: java.lang.Throwable -> L73
+            r3 = 0
+            r4 = 0
+            r6 = 1
+            if (r2 != 0) goto L23
+            boolean r2 = r15.tryLock()     // Catch: java.lang.Throwable -> L73
+            if (r2 != 0) goto L21
+            goto L23
+        L21:
+            r7 = r4
+            goto L30
+        L23:
+            long r7 = initNanoTime(r13)     // Catch: java.lang.Throwable -> L73
+            r9 = r13
+        L28:
+            java.util.concurrent.TimeUnit r2 = java.util.concurrent.TimeUnit.NANOSECONDS     // Catch: java.lang.InterruptedException -> L6a java.lang.Throwable -> L73
+            boolean r2 = r15.tryLock(r9, r2)     // Catch: java.lang.InterruptedException -> L6a java.lang.Throwable -> L73
+            if (r2 == 0) goto L60
+        L30:
+            boolean r2 = r12.isSatisfied()     // Catch: java.lang.Throwable -> L58 java.lang.InterruptedException -> L5d
+            if (r2 == 0) goto L37
+            goto L49
+        L37:
+            int r2 = (r7 > r4 ? 1 : (r7 == r4 ? 0 : -1))
+            if (r2 != 0) goto L41
+            long r7 = initNanoTime(r13)     // Catch: java.lang.Throwable -> L58 java.lang.InterruptedException -> L5d
+            r9 = r13
+            goto L45
+        L41:
+            long r9 = remainingNanos(r7, r13)     // Catch: java.lang.Throwable -> L58 java.lang.InterruptedException -> L5d
+        L45:
+            boolean r6 = r11.awaitNanos(r12, r9, r0)     // Catch: java.lang.Throwable -> L58 java.lang.InterruptedException -> L5d
+        L49:
+            if (r6 != 0) goto L4e
+            r15.unlock()     // Catch: java.lang.Throwable -> L73
+        L4e:
+            if (r1 == 0) goto L57
+            java.lang.Thread r11 = java.lang.Thread.currentThread()
+            r11.interrupt()
+        L57:
+            return r6
+        L58:
+            r11 = move-exception
+            r15.unlock()     // Catch: java.lang.Throwable -> L73
+            throw r11     // Catch: java.lang.Throwable -> L73
+        L5d:
+            r0 = r3
+            r1 = r6
+            goto L30
+        L60:
+            if (r1 == 0) goto L69
+            java.lang.Thread r11 = java.lang.Thread.currentThread()
+            r11.interrupt()
+        L69:
+            return r3
+        L6a:
+            long r9 = remainingNanos(r7, r13)     // Catch: java.lang.Throwable -> L70
+            r1 = r6
+            goto L28
+        L70:
+            r11 = move-exception
+            r1 = r6
+            goto L74
+        L73:
+            r11 = move-exception
+        L74:
+            if (r1 == 0) goto L7d
+            java.lang.Thread r12 = java.lang.Thread.currentThread()
+            r12.interrupt()
+        L7d:
+            throw r11
+        L7e:
+            java.lang.IllegalMonitorStateException r11 = new java.lang.IllegalMonitorStateException
+            r11.<init>()
+            throw r11
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.common.util.concurrent.Monitor.enterWhenUninterruptibly(com.google.common.util.concurrent.Monitor$Guard, long, java.util.concurrent.TimeUnit):boolean");
     }
 
     public boolean enterIf(Guard guard) {
@@ -387,55 +409,64 @@ public final class Monitor {
         awaitUninterruptibly(guard, true);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:24:0x004b  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public boolean waitForUninterruptibly(Guard guard, long time, TimeUnit unit) {
-        long safeNanos = toSafeNanos(time, unit);
-        if (guard.monitor != this || !this.lock.isHeldByCurrentThread()) {
-            throw new IllegalMonitorStateException();
-        }
-        boolean z = true;
-        if (guard.isSatisfied()) {
-            return true;
-        }
-        long initNanoTime = initNanoTime(safeNanos);
-        boolean interrupted = Thread.interrupted();
-        long j = safeNanos;
-        boolean z2 = true;
-        while (true) {
-            try {
-                try {
-                    boolean awaitNanos = this.awaitNanos(guard, j, z2);
-                    if (interrupted) {
-                        Thread.currentThread().interrupt();
-                    }
-                    return awaitNanos;
-                } catch (Throwable th) {
-                    th = th;
-                    if (z) {
-                        Thread.currentThread().interrupt();
-                    }
-                    throw th;
-                }
-            } catch (InterruptedException unused) {
-                if (!guard.isSatisfied()) {
-                    j = remainingNanos(initNanoTime, safeNanos);
-                    z2 = false;
-                    interrupted = true;
-                } else {
-                    Thread.currentThread().interrupt();
-                    return true;
-                }
-            } catch (Throwable th2) {
-                th = th2;
-                z = interrupted;
-                if (z) {
-                }
-                throw th;
-            }
-        }
+    public boolean waitForUninterruptibly(com.google.common.util.concurrent.Monitor.Guard r7, long r8, java.util.concurrent.TimeUnit r10) {
+        /*
+            r6 = this;
+            long r8 = toSafeNanos(r8, r10)
+            com.google.common.util.concurrent.Monitor r10 = r7.monitor
+            if (r10 != r6) goto L53
+            java.util.concurrent.locks.ReentrantLock r10 = r6.lock
+            boolean r10 = r10.isHeldByCurrentThread()
+            if (r10 == 0) goto L53
+            boolean r10 = r7.isSatisfied()
+            r0 = 1
+            if (r10 == 0) goto L18
+            return r0
+        L18:
+            long r1 = initNanoTime(r8)
+            boolean r10 = java.lang.Thread.interrupted()
+            r3 = r8
+            r5 = r0
+        L22:
+            boolean r6 = r6.awaitNanos(r7, r3, r5)     // Catch: java.lang.Throwable -> L30 java.lang.InterruptedException -> L33
+            if (r10 == 0) goto L2f
+            java.lang.Thread r7 = java.lang.Thread.currentThread()
+            r7.interrupt()
+        L2f:
+            return r6
+        L30:
+            r6 = move-exception
+            r0 = r10
+            goto L49
+        L33:
+            boolean r10 = r7.isSatisfied()     // Catch: java.lang.Throwable -> L48
+            if (r10 == 0) goto L41
+            java.lang.Thread r6 = java.lang.Thread.currentThread()
+            r6.interrupt()
+            return r0
+        L41:
+            long r3 = remainingNanos(r1, r8)     // Catch: java.lang.Throwable -> L48
+            r5 = 0
+            r10 = r0
+            goto L22
+        L48:
+            r6 = move-exception
+        L49:
+            if (r0 == 0) goto L52
+            java.lang.Thread r7 = java.lang.Thread.currentThread()
+            r7.interrupt()
+        L52:
+            throw r6
+        L53:
+            java.lang.IllegalMonitorStateException r6 = new java.lang.IllegalMonitorStateException
+            r6.<init>()
+            throw r6
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.common.util.concurrent.Monitor.waitForUninterruptibly(com.google.common.util.concurrent.Monitor$Guard, long, java.util.concurrent.TimeUnit):boolean");
     }
 
     public void leave() {

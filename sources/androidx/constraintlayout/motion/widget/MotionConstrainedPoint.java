@@ -11,9 +11,7 @@ import io.appmetrica.analytics.coreutils.internal.StringUtils;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes2.dex */
-public class MotionConstrainedPoint implements Comparable<MotionConstrainedPoint> {
+class MotionConstrainedPoint implements Comparable<MotionConstrainedPoint> {
     static final int CARTESIAN = 2;
     public static final boolean DEBUG = false;
     static final int PERPENDICULAR = 1;
@@ -49,12 +47,14 @@ public class MotionConstrainedPoint implements Comparable<MotionConstrainedPoint
     private float mProgress = Float.NaN;
     private int mAnimateRelativeTo = -1;
 
+    MotionConstrainedPoint() {
+    }
+
     private boolean diff(float f, float f2) {
         return (Float.isNaN(f) || Float.isNaN(f2)) ? Float.isNaN(f) != Float.isNaN(f2) : Math.abs(f - f2) > 1.0E-6f;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void different(MotionConstrainedPoint motionConstrainedPoint, HashSet<String> hashSet) {
+    void different(MotionConstrainedPoint motionConstrainedPoint, HashSet<String> hashSet) {
         if (diff(this.mAlpha, motionConstrainedPoint.mAlpha)) {
             hashSet.add("alpha");
         }
@@ -156,7 +156,7 @@ public class MotionConstrainedPoint implements Comparable<MotionConstrainedPoint
         this.mHeight = f4;
     }
 
-    @Override // java.lang.Comparable
+    @Override
     public int compareTo(MotionConstrainedPoint motionConstrainedPoint) {
         return Float.compare(this.mPosition, motionConstrainedPoint.mPosition);
     }

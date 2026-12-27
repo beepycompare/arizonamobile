@@ -4,18 +4,14 @@ import android.os.Bundle;
 import android.os.RemoteException;
 import com.google.android.gms.common.internal.Preconditions;
 import java.util.Objects;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
-public final class zzmo implements Runnable {
-    final /* synthetic */ zzr zza;
-    final /* synthetic */ boolean zzb;
-    final /* synthetic */ zzbf zzc;
-    final /* synthetic */ Bundle zzd;
-    final /* synthetic */ zznl zze;
+final class zzmo implements Runnable {
+    final zzr zza;
+    final boolean zzb;
+    final zzbf zzc;
+    final Bundle zzd;
+    final zznl zze;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzmo(zznl zznlVar, boolean z, zzr zzrVar, boolean z2, zzbf zzbfVar, Bundle bundle) {
+    zzmo(zznl zznlVar, boolean z, zzr zzrVar, boolean z2, zzbf zzbfVar, Bundle bundle) {
         this.zza = zzrVar;
         this.zzb = z2;
         this.zzc = zzbfVar;
@@ -24,7 +20,7 @@ public final class zzmo implements Runnable {
         this.zze = zznlVar;
     }
 
-    @Override // java.lang.Runnable
+    @Override
     public final void run() {
         zznl zznlVar = this.zze;
         zzgb zzZ = zznlVar.zzZ();

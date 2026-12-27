@@ -11,7 +11,6 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonToken;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
-/* loaded from: classes5.dex */
 public final class NumberTypeAdapter extends TypeAdapter<Number> {
     private static final TypeAdapterFactory LAZILY_PARSED_NUMBER_FACTORY = newFactory(ToNumberPolicy.LAZILY_PARSED_NUMBER);
     private final ToNumberStrategy toNumberStrategy;
@@ -21,8 +20,8 @@ public final class NumberTypeAdapter extends TypeAdapter<Number> {
     }
 
     private static TypeAdapterFactory newFactory(ToNumberStrategy toNumberStrategy) {
-        return new TypeAdapterFactory() { // from class: com.google.gson.internal.bind.NumberTypeAdapter.1
-            @Override // com.google.gson.TypeAdapterFactory
+        return new TypeAdapterFactory() {
+            @Override
             public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> typeToken) {
                 if (typeToken.getRawType() == Number.class) {
                     return NumberTypeAdapter.this;
@@ -39,11 +38,8 @@ public final class NumberTypeAdapter extends TypeAdapter<Number> {
         return newFactory(toNumberStrategy);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: com.google.gson.internal.bind.NumberTypeAdapter$2  reason: invalid class name */
-    /* loaded from: classes5.dex */
-    public static /* synthetic */ class AnonymousClass2 {
-        static final /* synthetic */ int[] $SwitchMap$com$google$gson$stream$JsonToken;
+    static class AnonymousClass2 {
+        static final int[] $SwitchMap$com$google$gson$stream$JsonToken;
 
         static {
             int[] iArr = new int[JsonToken.values().length];
@@ -63,8 +59,7 @@ public final class NumberTypeAdapter extends TypeAdapter<Number> {
         }
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // com.google.gson.TypeAdapter
+    @Override
     public Number read(JsonReader jsonReader) throws IOException {
         JsonToken peek = jsonReader.peek();
         int i = AnonymousClass2.$SwitchMap$com$google$gson$stream$JsonToken[peek.ordinal()];
@@ -78,7 +73,7 @@ public final class NumberTypeAdapter extends TypeAdapter<Number> {
         }
     }
 
-    @Override // com.google.gson.TypeAdapter
+    @Override
     public void write(JsonWriter jsonWriter, Number number) throws IOException {
         jsonWriter.value(number);
     }

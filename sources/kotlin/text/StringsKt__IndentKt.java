@@ -7,21 +7,8 @@ import kotlin.collections.CollectionsKt;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.sequences.SequencesKt;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: Indent.kt */
 @Metadata(d1 = {"\u0000(\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\b\u0005\u001a\u001c\u0010\u0000\u001a\u00020\u0001*\u00020\u00012\b\b\u0002\u0010\u0002\u001a\u00020\u0001H\u0087\u0080\u0004b\u0002\b\u0003\u001a\"\u0010\u0004\u001a\u00020\u0001*\u00020\u00012\b\b\u0002\u0010\u0005\u001a\u00020\u00012\b\b\u0002\u0010\u0002\u001a\u00020\u0001H\u0086\u0080\u0004\u001a\u0012\u0010\u0006\u001a\u00020\u0001*\u00020\u0001H\u0087\u0080\u0004b\u0002\b\u0003\u001a\u0018\u0010\u0007\u001a\u00020\u0001*\u00020\u00012\b\b\u0002\u0010\u0005\u001a\u00020\u0001H\u0086\u0080\u0004\u001a\u0018\u0010\b\u001a\u00020\u0001*\u00020\u00012\b\b\u0002\u0010\t\u001a\u00020\u0001H\u0086\u0080\u0004\u001a\u0013\u0010\n\u001a\u00020\u000b*\u00020\u0001H\u0082\u0080\u0004¢\u0006\u0002\b\f\u001a#\u0010\r\u001a\u000e\u0012\u0004\u0012\u00020\u0001\u0012\u0004\u0012\u00020\u00010\u000e2\u0006\u0010\t\u001a\u00020\u0001H\u0082\u0080\u0004¢\u0006\u0002\b\u000f\u001aK\u0010\u0010\u001a\u00020\u0001*\b\u0012\u0004\u0012\u00020\u00010\u00112\u0006\u0010\u0012\u001a\u00020\u000b2\u0012\u0010\u0013\u001a\u000e\u0012\u0004\u0012\u00020\u0001\u0012\u0004\u0012\u00020\u00010\u000e2\u0014\u0010\u0014\u001a\u0010\u0012\u0004\u0012\u00020\u0001\u0012\u0006\u0012\u0004\u0018\u00010\u00010\u000eH\u0082\u0088\u0004¢\u0006\u0002\b\u0015¨\u0006\u0016"}, d2 = {"trimMargin", "", "marginPrefix", "Lkotlin/internal/IntrinsicConstEvaluation;", "replaceIndentByMargin", "newIndent", "trimIndent", "replaceIndent", "prependIndent", "indent", "indentWidth", "", "indentWidth$StringsKt__IndentKt", "getIndentFunction", "Lkotlin/Function1;", "getIndentFunction$StringsKt__IndentKt", "reindent", "", "resultSizeEstimate", "indentAddFunction", "indentCutFunction", "reindent$StringsKt__IndentKt", "kotlin-stdlib"}, k = 5, mv = {2, 4, 0}, xi = 49, xs = "kotlin/text/StringsKt")
-/* loaded from: classes5.dex */
-public class StringsKt__IndentKt extends StringsKt__AppendableKt {
-    /*  JADX ERROR: NullPointerException in pass: MarkMethodsForInline
-        java.lang.NullPointerException: Cannot invoke "jadx.core.dex.instructions.args.InsnArg.isRegister()" because "arg" is null
-        	at jadx.core.dex.instructions.args.RegisterArg.sameRegAndSVar(RegisterArg.java:173)
-        	at jadx.core.dex.instructions.args.InsnArg.isSameVar(InsnArg.java:269)
-        	at jadx.core.dex.visitors.MarkMethodsForInline.isSyntheticAccessPattern(MarkMethodsForInline.java:118)
-        	at jadx.core.dex.visitors.MarkMethodsForInline.inlineMth(MarkMethodsForInline.java:86)
-        	at jadx.core.dex.visitors.MarkMethodsForInline.process(MarkMethodsForInline.java:53)
-        	at jadx.core.dex.visitors.MarkMethodsForInline.visit(MarkMethodsForInline.java:37)
-        */
-    /* JADX INFO: Access modifiers changed from: private */
+class StringsKt__IndentKt extends StringsKt__AppendableKt {
     public static final java.lang.String getIndentFunction$lambda$0$StringsKt__IndentKt(java.lang.String r1) {
         /*
             java.lang.String r0 = "line"
@@ -31,7 +18,7 @@ public class StringsKt__IndentKt extends StringsKt__AppendableKt {
         throw new UnsupportedOperationException("Method not decompiled: kotlin.text.StringsKt__IndentKt.getIndentFunction$lambda$0$StringsKt__IndentKt(java.lang.String):java.lang.String");
     }
 
-    public static /* synthetic */ String trimMargin$default(String str, String str2, int i, Object obj) {
+    public static String trimMargin$default(String str, String str2, int i, Object obj) {
         if ((i & 1) != 0) {
             str2 = "|";
         }
@@ -44,7 +31,7 @@ public class StringsKt__IndentKt extends StringsKt__AppendableKt {
         return StringsKt.replaceIndentByMargin(str, "", marginPrefix);
     }
 
-    public static /* synthetic */ String replaceIndentByMargin$default(String str, String str2, String str3, int i, Object obj) {
+    public static String replaceIndentByMargin$default(String str, String str2, String str3, int i, Object obj) {
         if ((i & 1) != 0) {
             str2 = "";
         }
@@ -121,7 +108,7 @@ public class StringsKt__IndentKt extends StringsKt__AppendableKt {
         return StringsKt.replaceIndent(str, "");
     }
 
-    public static /* synthetic */ String replaceIndent$default(String str, String str2, int i, Object obj) {
+    public static String replaceIndent$default(String str, String str2, int i, Object obj) {
         if ((i & 1) != 0) {
             str2 = "";
         }
@@ -174,7 +161,7 @@ public class StringsKt__IndentKt extends StringsKt__AppendableKt {
         return ((StringBuilder) CollectionsKt.joinTo$default(arrayList4, new StringBuilder(length), "\n", null, null, 0, null, null, 124, null)).toString();
     }
 
-    public static /* synthetic */ String prependIndent$default(String str, String str2, int i, Object obj) {
+    public static String prependIndent$default(String str, String str2, int i, Object obj) {
         if ((i & 1) != 0) {
             str2 = "    ";
         }
@@ -184,8 +171,8 @@ public class StringsKt__IndentKt extends StringsKt__AppendableKt {
     public static final String prependIndent(String str, final String indent) {
         Intrinsics.checkNotNullParameter(str, "<this>");
         Intrinsics.checkNotNullParameter(indent, "indent");
-        return SequencesKt.joinToString$default(SequencesKt.map(StringsKt.lineSequence(str), new Function1() { // from class: kotlin.text.StringsKt__IndentKt$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        return SequencesKt.joinToString$default(SequencesKt.map(StringsKt.lineSequence(str), new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 String prependIndent$lambda$0$StringsKt__IndentKt;
                 prependIndent$lambda$0$StringsKt__IndentKt = StringsKt__IndentKt.prependIndent$lambda$0$StringsKt__IndentKt(indent, (String) obj);
@@ -194,7 +181,6 @@ public class StringsKt__IndentKt extends StringsKt__AppendableKt {
         }), "\n", null, null, 0, null, null, 62, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final String prependIndent$lambda$0$StringsKt__IndentKt(String str, String it) {
         Intrinsics.checkNotNullParameter(it, "it");
         if (StringsKt.isBlank(it)) {
@@ -221,13 +207,13 @@ public class StringsKt__IndentKt extends StringsKt__AppendableKt {
     }
 
     private static final Function1<String, String> getIndentFunction$StringsKt__IndentKt(final String str) {
-        return str.length() == 0 ? new Function1() { // from class: kotlin.text.StringsKt__IndentKt$$ExternalSyntheticLambda1
-            @Override // kotlin.jvm.functions.Function1
+        return str.length() == 0 ? new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return StringsKt__IndentKt.getIndentFunction$lambda$0$StringsKt__IndentKt((String) obj);
             }
-        } : new Function1() { // from class: kotlin.text.StringsKt__IndentKt$$ExternalSyntheticLambda2
-            @Override // kotlin.jvm.functions.Function1
+        } : new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 String indentFunction$lambda$1$StringsKt__IndentKt;
                 indentFunction$lambda$1$StringsKt__IndentKt = StringsKt__IndentKt.getIndentFunction$lambda$1$StringsKt__IndentKt(str, (String) obj);
@@ -236,7 +222,6 @@ public class StringsKt__IndentKt extends StringsKt__AppendableKt {
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final String getIndentFunction$lambda$1$StringsKt__IndentKt(String str, String line) {
         Intrinsics.checkNotNullParameter(line, "line");
         return str + line;

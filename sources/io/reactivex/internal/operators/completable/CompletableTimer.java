@@ -7,7 +7,6 @@ import io.reactivex.disposables.Disposable;
 import io.reactivex.internal.disposables.DisposableHelper;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class CompletableTimer extends Completable {
     final long delay;
     final Scheduler scheduler;
@@ -19,14 +18,13 @@ public final class CompletableTimer extends Completable {
         this.scheduler = scheduler;
     }
 
-    @Override // io.reactivex.Completable
+    @Override
     protected void subscribeActual(CompletableObserver completableObserver) {
         TimerDisposable timerDisposable = new TimerDisposable(completableObserver);
         completableObserver.onSubscribe(timerDisposable);
         timerDisposable.setFuture(this.scheduler.scheduleDirect(timerDisposable, this.delay, this.unit));
     }
 
-    /* loaded from: classes5.dex */
     static final class TimerDisposable extends AtomicReference<Disposable> implements Disposable, Runnable {
         private static final long serialVersionUID = 3167244060586201109L;
         final CompletableObserver downstream;
@@ -35,17 +33,17 @@ public final class CompletableTimer extends Completable {
             this.downstream = completableObserver;
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             this.downstream.onComplete();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             DisposableHelper.dispose(this);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return DisposableHelper.isDisposed(get());
         }

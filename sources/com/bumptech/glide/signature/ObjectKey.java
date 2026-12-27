@@ -4,7 +4,6 @@ import com.bumptech.glide.load.Key;
 import com.bumptech.glide.util.Preconditions;
 import java.security.MessageDigest;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* loaded from: classes4.dex */
 public final class ObjectKey implements Key {
     private final Object object;
 
@@ -16,7 +15,7 @@ public final class ObjectKey implements Key {
         return "ObjectKey{object=" + this.object + AbstractJsonLexerKt.END_OBJ;
     }
 
-    @Override // com.bumptech.glide.load.Key
+    @Override
     public boolean equals(Object obj) {
         if (obj instanceof ObjectKey) {
             return this.object.equals(((ObjectKey) obj).object);
@@ -24,12 +23,12 @@ public final class ObjectKey implements Key {
         return false;
     }
 
-    @Override // com.bumptech.glide.load.Key
+    @Override
     public int hashCode() {
         return this.object.hashCode();
     }
 
-    @Override // com.bumptech.glide.load.Key
+    @Override
     public void updateDiskCacheKey(MessageDigest messageDigest) {
         messageDigest.update(this.object.toString().getBytes(CHARSET));
     }

@@ -7,7 +7,6 @@ import io.reactivex.internal.util.NotificationLite;
 import io.reactivex.plugins.RxJavaPlugins;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class SerializedSubscriber<T> implements FlowableSubscriber<T>, Subscription {
     static final int QUEUE_LINK_SIZE = 4;
     final boolean delayError;
@@ -26,7 +25,7 @@ public final class SerializedSubscriber<T> implements FlowableSubscriber<T>, Sub
         this.delayError = z;
     }
 
-    @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+    @Override
     public void onSubscribe(Subscription subscription) {
         if (SubscriptionHelper.validate(this.upstream, subscription)) {
             this.upstream = subscription;
@@ -34,7 +33,7 @@ public final class SerializedSubscriber<T> implements FlowableSubscriber<T>, Sub
         }
     }
 
-    @Override // org.reactivestreams.Subscriber
+    @Override
     public void onNext(T t) {
         if (this.done) {
             return;
@@ -63,7 +62,7 @@ public final class SerializedSubscriber<T> implements FlowableSubscriber<T>, Sub
         }
     }
 
-    @Override // org.reactivestreams.Subscriber
+    @Override
     public void onError(Throwable th) {
         if (this.done) {
             RxJavaPlugins.onError(th);
@@ -99,7 +98,7 @@ public final class SerializedSubscriber<T> implements FlowableSubscriber<T>, Sub
         }
     }
 
-    @Override // org.reactivestreams.Subscriber
+    @Override
     public void onComplete() {
         if (this.done) {
             return;
@@ -137,12 +136,12 @@ public final class SerializedSubscriber<T> implements FlowableSubscriber<T>, Sub
         } while (!appendOnlyLinkedArrayList.accept((Subscriber<? super T>) this.downstream));
     }
 
-    @Override // org.reactivestreams.Subscription
+    @Override
     public void request(long j) {
         this.upstream.request(j);
     }
 
-    @Override // org.reactivestreams.Subscription
+    @Override
     public void cancel() {
         this.upstream.cancel();
     }

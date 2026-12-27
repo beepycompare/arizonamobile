@@ -9,7 +9,6 @@ import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
-/* loaded from: classes4.dex */
 public final class Utils {
     private static final int BACKGROUND_TIMEOUT_MILLIS = 4000;
     private static final int MAIN_TIMEOUT_MILLIS = 3000;
@@ -18,8 +17,8 @@ public final class Utils {
     @Deprecated
     public static <T> T awaitEvenIfOnMainThread(Task<T> task) throws InterruptedException, TimeoutException {
         final CountDownLatch countDownLatch = new CountDownLatch(1);
-        task.continueWith(TASK_CONTINUATION_EXECUTOR_SERVICE, new Continuation() { // from class: com.google.firebase.crashlytics.internal.common.Utils$$ExternalSyntheticLambda0
-            @Override // com.google.android.gms.tasks.Continuation
+        task.continueWith(TASK_CONTINUATION_EXECUTOR_SERVICE, new Continuation() {
+            @Override
             public final Object then(Task task2) {
                 return Utils.lambda$awaitEvenIfOnMainThread$0(countDownLatch, task2);
             }
@@ -41,8 +40,7 @@ public final class Utils {
         throw new TimeoutException();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ Object lambda$awaitEvenIfOnMainThread$0(CountDownLatch countDownLatch, Task task) throws Exception {
+    static Object lambda$awaitEvenIfOnMainThread$0(CountDownLatch countDownLatch, Task task) throws Exception {
         countDownLatch.countDown();
         return null;
     }

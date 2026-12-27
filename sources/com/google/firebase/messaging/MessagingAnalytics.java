@@ -22,7 +22,6 @@ import com.google.firebase.messaging.reporting.MessagingClientEvent;
 import com.google.firebase.messaging.reporting.MessagingClientEventExtension;
 import io.appmetrica.analytics.coreutils.internal.StringUtils;
 import java.util.concurrent.ExecutionException;
-/* loaded from: classes4.dex */
 public class MessagingAnalytics {
     private static final int DEFAULT_PRODUCT_ID = 111881503;
     private static final String DELIVERY_METRICS_EXPORT_TO_BIG_QUERY_PREF = "export_to_big_query";
@@ -78,8 +77,7 @@ public class MessagingAnalytics {
         return FirebaseMessagingService.ACTION_DIRECT_BOOT_REMOTE_INTENT.equals(intent.getAction());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean deliveryMetricsExportToBigQueryEnabled() {
+    static boolean deliveryMetricsExportToBigQueryEnabled() {
         ApplicationInfo applicationInfo;
         try {
             FirebaseApp.getInstance();
@@ -198,8 +196,8 @@ public class MessagingAnalytics {
             return;
         }
         try {
-            transportFactory.getTransport(Constants.FirelogAnalytics.FCM_LOG_SOURCE, MessagingClientEventExtension.class, Encoding.of("proto"), new Transformer() { // from class: com.google.firebase.messaging.MessagingAnalytics$$ExternalSyntheticLambda0
-                @Override // com.google.android.datatransport.Transformer
+            transportFactory.getTransport(Constants.FirelogAnalytics.FCM_LOG_SOURCE, MessagingClientEventExtension.class, Encoding.of("proto"), new Transformer() {
+                @Override
                 public final Object apply(Object obj) {
                     return ((MessagingClientEventExtension) obj).toByteArray();
                 }
@@ -209,8 +207,7 @@ public class MessagingAnalytics {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void setDeliveryMetricsExportToBigQuery(boolean z) {
+    static void setDeliveryMetricsExportToBigQuery(boolean z) {
         FirebaseApp.getInstance().getApplicationContext().getSharedPreferences("com.google.firebase.messaging", 0).edit().putBoolean(DELIVERY_METRICS_EXPORT_TO_BIG_QUERY_PREF, z).apply();
     }
 
@@ -254,8 +251,7 @@ public class MessagingAnalytics {
         return bundle.getString(Constants.AnalyticsKeys.MESSAGE_TIMESTAMP);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static String getMessageId(Bundle bundle) {
+    static String getMessageId(Bundle bundle) {
         String string = bundle.getString(Constants.MessagePayloadKeys.MSGID);
         return string == null ? bundle.getString(Constants.MessagePayloadKeys.MSGID_SERVER) : string;
     }

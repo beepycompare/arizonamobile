@@ -1,16 +1,15 @@
 package dagger.internal;
 
 import dagger.Lazy;
-/* loaded from: classes5.dex */
 public final class ProviderOfLazy<T> implements Provider<Lazy<T>> {
-    static final /* synthetic */ boolean $assertionsDisabled = false;
+    static final boolean $assertionsDisabled = false;
     private final Provider<T> provider;
 
     private ProviderOfLazy(Provider<T> provider) {
         this.provider = provider;
     }
 
-    @Override // javax.inject.Provider, jakarta.inject.Provider
+    @Override
     public Lazy<T> get() {
         return DoubleCheck.lazy((Provider) this.provider);
     }

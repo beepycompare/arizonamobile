@@ -8,7 +8,6 @@ import io.reactivex.plugins.RxJavaPlugins;
 import java.util.NoSuchElementException;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableElementAt<T> extends AbstractFlowableWithUpstream<T, T> {
     final T defaultValue;
     final boolean errorOnFewer;
@@ -21,12 +20,11 @@ public final class FlowableElementAt<T> extends AbstractFlowableWithUpstream<T, 
         this.errorOnFewer = z;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super T> subscriber) {
         this.source.subscribe((FlowableSubscriber) new ElementAtSubscriber(subscriber, this.index, this.defaultValue, this.errorOnFewer));
     }
 
-    /* loaded from: classes5.dex */
     static final class ElementAtSubscriber<T> extends DeferredScalarSubscription<T> implements FlowableSubscriber<T> {
         private static final long serialVersionUID = 4066607327284737757L;
         long count;
@@ -43,7 +41,7 @@ public final class FlowableElementAt<T> extends AbstractFlowableWithUpstream<T, 
             this.errorOnFewer = z;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
@@ -52,7 +50,7 @@ public final class FlowableElementAt<T> extends AbstractFlowableWithUpstream<T, 
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             if (this.done) {
                 return;
@@ -67,7 +65,7 @@ public final class FlowableElementAt<T> extends AbstractFlowableWithUpstream<T, 
             this.count = j + 1;
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             if (this.done) {
                 RxJavaPlugins.onError(th);
@@ -77,7 +75,7 @@ public final class FlowableElementAt<T> extends AbstractFlowableWithUpstream<T, 
             this.downstream.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;
@@ -96,7 +94,7 @@ public final class FlowableElementAt<T> extends AbstractFlowableWithUpstream<T, 
             complete(t);
         }
 
-        @Override // io.reactivex.internal.subscriptions.DeferredScalarSubscription, org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             super.cancel();
             this.upstream.cancel();

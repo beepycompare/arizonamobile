@@ -17,7 +17,6 @@ import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableMergeWithMaybe<T> extends AbstractFlowableWithUpstream<T, T> {
     final MaybeSource<? extends T> other;
 
@@ -26,7 +25,7 @@ public final class FlowableMergeWithMaybe<T> extends AbstractFlowableWithUpstrea
         this.other = maybeSource;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super T> subscriber) {
         MergeWithObserver mergeWithObserver = new MergeWithObserver(subscriber);
         subscriber.onSubscribe(mergeWithObserver);
@@ -34,7 +33,6 @@ public final class FlowableMergeWithMaybe<T> extends AbstractFlowableWithUpstrea
         this.other.subscribe(mergeWithObserver.otherObserver);
     }
 
-    /* loaded from: classes5.dex */
     static final class MergeWithObserver<T> extends AtomicInteger implements FlowableSubscriber<T>, Subscription {
         static final int OTHER_STATE_CONSUMED_OR_EMPTY = 2;
         static final int OTHER_STATE_HAS_VALUE = 1;
@@ -61,12 +59,12 @@ public final class FlowableMergeWithMaybe<T> extends AbstractFlowableWithUpstrea
             this.limit = bufferSize - (bufferSize >> 2);
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             SubscriptionHelper.setOnce(this.mainSubscription, subscription, this.prefetch);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             if (compareAndSet(0, 1)) {
                 long j = this.emitted;
@@ -100,7 +98,7 @@ public final class FlowableMergeWithMaybe<T> extends AbstractFlowableWithUpstrea
             drainLoop();
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             if (this.error.addThrowable(th)) {
                 DisposableHelper.dispose(this.otherObserver);
@@ -110,19 +108,19 @@ public final class FlowableMergeWithMaybe<T> extends AbstractFlowableWithUpstrea
             RxJavaPlugins.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             this.mainDone = true;
             drain();
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             BackpressureHelper.add(this.requested, j);
             drain();
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             this.cancelled = true;
             SubscriptionHelper.cancel(this.mainSubscription);
@@ -187,134 +185,18 @@ public final class FlowableMergeWithMaybe<T> extends AbstractFlowableWithUpstrea
             }
         }
 
-        /* JADX WARN: Code restructure failed: missing block: B:35:0x0081, code lost:
-            if (r10 != 0) goto L56;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:37:0x0085, code lost:
-            if (r18.cancelled == false) goto L35;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:38:0x0087, code lost:
-            r18.singleItem = null;
-            r18.queue = null;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:39:0x008b, code lost:
-            return;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:41:0x0092, code lost:
-            if (r18.error.get() == null) goto L37;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:42:0x0094, code lost:
-            r18.singleItem = null;
-            r18.queue = null;
-            r1.onError(r18.error.terminate());
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:43:0x00a1, code lost:
-            return;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:44:0x00a2, code lost:
-            r6 = r18.mainDone;
-            r8 = r18.queue;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:45:0x00a6, code lost:
-            if (r8 == null) goto L49;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:47:0x00ac, code lost:
-            if (r8.isEmpty() == false) goto L41;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:49:0x00af, code lost:
-            r11 = false;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:50:0x00b1, code lost:
-            r11 = true;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:51:0x00b2, code lost:
-            if (r6 == false) goto L56;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:52:0x00b4, code lost:
-            if (r11 == false) goto L56;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:54:0x00b8, code lost:
-            if (r18.otherState != 2) goto L56;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:55:0x00ba, code lost:
-            r18.queue = null;
-            r1.onComplete();
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:56:0x00bf, code lost:
-            return;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:57:0x00c0, code lost:
-            r18.emitted = r2;
-            r18.consumed = r4;
-            r7 = addAndGet(-r7);
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:58:0x00c9, code lost:
-            if (r7 != 0) goto L58;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:59:0x00cb, code lost:
-            return;
-         */
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
         void drainLoop() {
-            Subscriber<? super T> subscriber = this.downstream;
-            long j = this.emitted;
-            int i = this.consumed;
-            int i2 = this.limit;
-            int i3 = 1;
-            int i4 = 1;
-            while (true) {
-                long j2 = this.requested.get();
-                while (true) {
-                    int i5 = (j > j2 ? 1 : (j == j2 ? 0 : -1));
-                    if (i5 == 0) {
-                        break;
-                    } else if (this.cancelled) {
-                        this.singleItem = null;
-                        this.queue = null;
-                        return;
-                    } else if (this.error.get() != null) {
-                        this.singleItem = null;
-                        this.queue = null;
-                        subscriber.onError(this.error.terminate());
-                        return;
-                    } else {
-                        int i6 = this.otherState;
-                        if (i6 == i3) {
-                            this.singleItem = null;
-                            this.otherState = 2;
-                            subscriber.onNext((T) this.singleItem);
-                            j++;
-                        } else {
-                            boolean z = this.mainDone;
-                            SimplePlainQueue<T> simplePlainQueue = this.queue;
-                            T poll = simplePlainQueue != null ? simplePlainQueue.poll() : (Object) null;
-                            boolean z2 = poll == null;
-                            if (z && z2 && i6 == 2) {
-                                this.queue = null;
-                                subscriber.onComplete();
-                                return;
-                            } else if (z2) {
-                                break;
-                            } else {
-                                subscriber.onNext(poll);
-                                j++;
-                                i++;
-                                if (i == i2) {
-                                    this.mainSubscription.get().request(i2);
-                                    i = 0;
-                                }
-                                i3 = 1;
-                            }
-                        }
-                    }
-                }
-                i3 = 1;
-            }
+            /*
+                Method dump skipped, instructions count: 207
+                To view this dump add '--comments-level debug' option
+            */
+            throw new UnsupportedOperationException("Method not decompiled: io.reactivex.internal.operators.flowable.FlowableMergeWithMaybe.MergeWithObserver.drainLoop():void");
         }
 
-        /* loaded from: classes5.dex */
         static final class OtherObserver<T> extends AtomicReference<Disposable> implements MaybeObserver<T> {
             private static final long serialVersionUID = -2935427570954647017L;
             final MergeWithObserver<T> parent;
@@ -323,22 +205,22 @@ public final class FlowableMergeWithMaybe<T> extends AbstractFlowableWithUpstrea
                 this.parent = mergeWithObserver;
             }
 
-            @Override // io.reactivex.MaybeObserver
+            @Override
             public void onSubscribe(Disposable disposable) {
                 DisposableHelper.setOnce(this, disposable);
             }
 
-            @Override // io.reactivex.MaybeObserver
+            @Override
             public void onSuccess(T t) {
                 this.parent.otherSuccess(t);
             }
 
-            @Override // io.reactivex.MaybeObserver
+            @Override
             public void onError(Throwable th) {
                 this.parent.otherError(th);
             }
 
-            @Override // io.reactivex.MaybeObserver
+            @Override
             public void onComplete() {
                 this.parent.otherComplete();
             }

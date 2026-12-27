@@ -2,16 +2,12 @@ package com.google.android.gms.internal.measurement;
 
 import java.io.IOException;
 import java.util.Locale;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement-base@@23.2.0 */
-/* loaded from: classes4.dex */
-public final class zzacx extends zzada {
+final class zzacx extends zzada {
     private final byte[] zzc;
     private final int zzd;
     private int zze;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzacx(byte[] bArr, int i, int i2) {
+    zzacx(byte[] bArr, int i, int i2) {
         super(null);
         int length = bArr.length;
         if (((length - i2) | i2) < 0) {
@@ -22,77 +18,77 @@ public final class zzacx extends zzada {
         this.zzd = i2;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzacj
+    @Override
     public final void zza(byte[] bArr, int i, int i2) throws IOException {
         zzv(bArr, i, i2);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzada
+    @Override
     public final void zzb(int i, int i2) throws IOException {
         zzr((i << 3) | i2);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzada
+    @Override
     public final void zzc(int i, int i2) throws IOException {
         zzr(i << 3);
         zzq(i2);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzada
+    @Override
     public final void zzd(int i, int i2) throws IOException {
         zzr(i << 3);
         zzr(i2);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzada
+    @Override
     public final void zze(int i, int i2) throws IOException {
         zzr((i << 3) | 5);
         zzs(i2);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzada
+    @Override
     public final void zzf(int i, long j) throws IOException {
         zzr(i << 3);
         zzt(j);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzada
+    @Override
     public final void zzg(int i, long j) throws IOException {
         zzr((i << 3) | 1);
         zzu(j);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzada
+    @Override
     public final void zzh(int i, boolean z) throws IOException {
         zzr(i << 3);
         zzp(z ? (byte) 1 : (byte) 0);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzada
+    @Override
     public final void zzi(int i, String str) throws IOException {
         zzr((i << 3) | 2);
         zzw(str);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzada
+    @Override
     public final void zzj(int i, zzacr zzacrVar) throws IOException {
         zzr((i << 3) | 2);
         zzk(zzacrVar);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzada
+    @Override
     public final void zzk(zzacr zzacrVar) throws IOException {
         zzr(zzacrVar.zzb());
         zzacrVar.zze(this);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzada
+    @Override
     public final void zzl(byte[] bArr, int i, int i2) throws IOException {
         zzr(i2);
         zzv(bArr, 0, i2);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzada
+    @Override
     public final void zzm(int i, zzafc zzafcVar) throws IOException {
         zzr(11);
         zzd(2, i);
@@ -101,7 +97,7 @@ public final class zzacx extends zzada {
         zzr(12);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzada
+    @Override
     public final void zzn(int i, zzacr zzacrVar) throws IOException {
         zzr(11);
         zzd(2, i);
@@ -109,13 +105,13 @@ public final class zzacx extends zzada {
         zzr(12);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzada
+    @Override
     public final void zzo(zzafc zzafcVar) throws IOException {
         zzr(zzafcVar.zzcq());
         zzafcVar.zzcH(this);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzada
+    @Override
     public final void zzp(byte b) throws IOException {
         int i = this.zze;
         try {
@@ -133,7 +129,7 @@ public final class zzacx extends zzada {
         }
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzada
+    @Override
     public final void zzq(int i) throws IOException {
         if (i >= 0) {
             zzr(i);
@@ -142,7 +138,7 @@ public final class zzacx extends zzada {
         }
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzada
+    @Override
     public final void zzs(int i) throws IOException {
         int i2 = this.zze;
         try {
@@ -157,7 +153,7 @@ public final class zzacx extends zzada {
         }
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzada
+    @Override
     public final void zzu(long j) throws IOException {
         int i = this.zze;
         try {
@@ -185,7 +181,7 @@ public final class zzacx extends zzada {
         }
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzada
+    @Override
     public final void zzw(String str) throws IOException {
         int i = this.zze;
         try {
@@ -210,16 +206,16 @@ public final class zzacx extends zzada {
         }
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzada
+    @Override
     public final void zzx() {
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzada
+    @Override
     public final int zzy() {
         return this.zzd - this.zze;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzada
+    @Override
     public final void zzr(int i) throws IOException {
         int i2;
         int i3 = this.zze;
@@ -244,7 +240,7 @@ public final class zzacx extends zzada {
         }
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzada
+    @Override
     public final void zzt(long j) throws IOException {
         boolean z;
         byte[] bArr;

@@ -11,7 +11,6 @@ import com.airbnb.lottie.utils.Utils;
 import com.airbnb.lottie.value.Keyframe;
 import java.io.IOException;
 import java.util.ArrayList;
-/* loaded from: classes3.dex */
 public class AnimatablePathValueParser {
     private static final JsonReader.Options NAMES = JsonReader.Options.of("k", "x", "y");
 
@@ -33,8 +32,7 @@ public class AnimatablePathValueParser {
         return new AnimatablePathValue(arrayList);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static AnimatableValue<PointF, PointF> parseSplitPath(JsonReader jsonReader, LottieComposition lottieComposition) throws IOException {
+    static AnimatableValue<PointF, PointF> parseSplitPath(JsonReader jsonReader, LottieComposition lottieComposition) throws IOException {
         jsonReader.beginObject();
         AnimatablePathValue animatablePathValue = null;
         AnimatableFloatValue animatableFloatValue = null;

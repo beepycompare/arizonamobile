@@ -3,8 +3,6 @@ package com.google.android.play.core.splitinstall.internal;
 import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.security.MessageDigest;
-/* compiled from: com.google.android.play:feature-delivery@@2.1.0 */
-/* loaded from: classes4.dex */
 final class zza implements zzb {
     private final ByteBuffer zza;
 
@@ -12,12 +10,12 @@ final class zza implements zzb {
         this.zza = byteBuffer.slice();
     }
 
-    @Override // com.google.android.play.core.splitinstall.internal.zzb
+    @Override
     public final long zza() {
         return this.zza.capacity();
     }
 
-    @Override // com.google.android.play.core.splitinstall.internal.zzb
+    @Override
     public final void zzb(MessageDigest[] messageDigestArr, long j, int i) throws IOException {
         ByteBuffer slice;
         synchronized (this.zza) {

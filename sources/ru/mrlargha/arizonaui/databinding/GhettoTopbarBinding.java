@@ -8,7 +8,6 @@ import androidx.cardview.widget.CardView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.arizonaui.R;
-/* loaded from: classes6.dex */
 public final class GhettoTopbarBinding implements ViewBinding {
     public final CardView backButton;
     public final CardView closeButton;
@@ -22,7 +21,7 @@ public final class GhettoTopbarBinding implements ViewBinding {
         this.nameContainer = linearLayout2;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

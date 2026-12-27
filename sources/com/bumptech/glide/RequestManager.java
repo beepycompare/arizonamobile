@@ -28,7 +28,6 @@ import java.io.File;
 import java.net.URL;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
-/* loaded from: classes4.dex */
 public class RequestManager implements ComponentCallbacks2, LifecycleListener, ModelTypes<RequestBuilder<Drawable>> {
     private static final RequestOptions DECODE_TYPE_BITMAP = RequestOptions.decodeTypeOf(Bitmap.class).lock();
     private static final RequestOptions DECODE_TYPE_GIF = RequestOptions.decodeTypeOf(GifDrawable.class).lock();
@@ -46,11 +45,11 @@ public class RequestManager implements ComponentCallbacks2, LifecycleListener, M
     private final TargetTracker targetTracker;
     private final RequestManagerTreeNode treeNode;
 
-    @Override // android.content.ComponentCallbacks
+    @Override
     public void onConfigurationChanged(Configuration configuration) {
     }
 
-    @Override // android.content.ComponentCallbacks
+    @Override
     public void onLowMemory() {
     }
 
@@ -60,8 +59,8 @@ public class RequestManager implements ComponentCallbacks2, LifecycleListener, M
 
     RequestManager(Glide glide, Lifecycle lifecycle, RequestManagerTreeNode requestManagerTreeNode, RequestTracker requestTracker, ConnectivityMonitorFactory connectivityMonitorFactory, Context context) {
         this.targetTracker = new TargetTracker();
-        Runnable runnable = new Runnable() { // from class: com.bumptech.glide.RequestManager.1
-            @Override // java.lang.Runnable
+        Runnable runnable = new Runnable() {
+            @Override
             public void run() {
                 RequestManager.this.lifecycle.addListener(RequestManager.this);
             }
@@ -86,7 +85,7 @@ public class RequestManager implements ComponentCallbacks2, LifecycleListener, M
     }
 
     protected synchronized void setRequestOptions(RequestOptions requestOptions) {
-        this.requestOptions = requestOptions.mo9540clone().autoClone();
+        this.requestOptions = requestOptions.mo9541clone().autoClone();
     }
 
     private synchronized void updateRequestOptions(RequestOptions requestOptions) {
@@ -155,13 +154,13 @@ public class RequestManager implements ComponentCallbacks2, LifecycleListener, M
         }
     }
 
-    @Override // com.bumptech.glide.manager.LifecycleListener
+    @Override
     public synchronized void onStart() {
         resumeRequests();
         this.targetTracker.onStart();
     }
 
-    @Override // com.bumptech.glide.manager.LifecycleListener
+    @Override
     public synchronized void onStop() {
         this.targetTracker.onStop();
         if (this.clearOnStop) {
@@ -171,7 +170,7 @@ public class RequestManager implements ComponentCallbacks2, LifecycleListener, M
         }
     }
 
-    @Override // com.bumptech.glide.manager.LifecycleListener
+    @Override
     public synchronized void onDestroy() {
         this.targetTracker.onDestroy();
         clearRequests();
@@ -194,57 +193,48 @@ public class RequestManager implements ComponentCallbacks2, LifecycleListener, M
         return as(Drawable.class);
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // com.bumptech.glide.ModelTypes
+    @Override
     public RequestBuilder<Drawable> load(Bitmap bitmap) {
         return asDrawable().load(bitmap);
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // com.bumptech.glide.ModelTypes
+    @Override
     public RequestBuilder<Drawable> load(Drawable drawable) {
         return asDrawable().load(drawable);
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // com.bumptech.glide.ModelTypes
+    @Override
     public RequestBuilder<Drawable> load(String str) {
         return asDrawable().load(str);
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // com.bumptech.glide.ModelTypes
+    @Override
     public RequestBuilder<Drawable> load(Uri uri) {
         return asDrawable().load(uri);
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // com.bumptech.glide.ModelTypes
+    @Override
     public RequestBuilder<Drawable> load(File file) {
         return asDrawable().load(file);
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // com.bumptech.glide.ModelTypes
+    @Override
     public RequestBuilder<Drawable> load(Integer num) {
         return asDrawable().load(num);
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // com.bumptech.glide.ModelTypes
+    @Override
     @Deprecated
     public RequestBuilder<Drawable> load(URL url) {
         return asDrawable().load(url);
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // com.bumptech.glide.ModelTypes
+    @Override
     public RequestBuilder<Drawable> load(byte[] bArr) {
         return asDrawable().load(bArr);
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // com.bumptech.glide.ModelTypes
+    @Override
     public RequestBuilder<Drawable> load(Object obj) {
         return asDrawable().load(obj);
     }
@@ -286,8 +276,7 @@ public class RequestManager implements ComponentCallbacks2, LifecycleListener, M
         request.clear();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public synchronized boolean untrack(Target<?> target) {
+    synchronized boolean untrack(Target<?> target) {
         Request request = target.getRequest();
         if (request == null) {
             return true;
@@ -300,24 +289,20 @@ public class RequestManager implements ComponentCallbacks2, LifecycleListener, M
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public synchronized void track(Target<?> target, Request request) {
+    synchronized void track(Target<?> target, Request request) {
         this.targetTracker.track(target);
         this.requestTracker.runRequest(request);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public List<RequestListener<Object>> getDefaultRequestListeners() {
+    List<RequestListener<Object>> getDefaultRequestListeners() {
         return this.defaultRequestListeners;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public synchronized RequestOptions getDefaultRequestOptions() {
+    synchronized RequestOptions getDefaultRequestOptions() {
         return this.requestOptions;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public <T> TransitionOptions<?, T> getDefaultTransitionOptions(Class<T> cls) {
+    <T> TransitionOptions<?, T> getDefaultTransitionOptions(Class<T> cls) {
         return this.glide.getGlideContext().getDefaultTransitionOptions(cls);
     }
 
@@ -325,7 +310,7 @@ public class RequestManager implements ComponentCallbacks2, LifecycleListener, M
         return super.toString() + "{tracker=" + this.requestTracker + ", treeNode=" + this.treeNode + "}";
     }
 
-    @Override // android.content.ComponentCallbacks2
+    @Override
     public void onTrimMemory(int i) {
         if (i == 60 && this.pauseAllRequestsOnTrimMemoryModerate) {
             pauseAllRequestsRecursive();
@@ -339,7 +324,6 @@ public class RequestManager implements ComponentCallbacks2, LifecycleListener, M
         this.targetTracker.clear();
     }
 
-    /* loaded from: classes4.dex */
     private class RequestManagerConnectivityListener implements ConnectivityMonitor.ConnectivityListener {
         private final RequestTracker requestTracker;
 
@@ -347,7 +331,7 @@ public class RequestManager implements ComponentCallbacks2, LifecycleListener, M
             this.requestTracker = requestTracker;
         }
 
-        @Override // com.bumptech.glide.manager.ConnectivityMonitor.ConnectivityListener
+        @Override
         public void onConnectivityChanged(boolean z) {
             if (z) {
                 synchronized (RequestManager.this) {
@@ -357,17 +341,16 @@ public class RequestManager implements ComponentCallbacks2, LifecycleListener, M
         }
     }
 
-    /* loaded from: classes4.dex */
     private static class ClearTarget extends CustomViewTarget<View, Object> {
-        @Override // com.bumptech.glide.request.target.Target
+        @Override
         public void onLoadFailed(Drawable drawable) {
         }
 
-        @Override // com.bumptech.glide.request.target.CustomViewTarget
+        @Override
         protected void onResourceCleared(Drawable drawable) {
         }
 
-        @Override // com.bumptech.glide.request.target.Target
+        @Override
         public void onResourceReady(Object obj, Transition<? super Object> transition) {
         }
 

@@ -12,22 +12,18 @@ import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
-/* compiled from: RetainedValuesStoreRegistry.kt */
 @Metadata(d1 = {"\u0000D\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0007\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J*\u0010\t\u001a\u00020\n2\b\u0010\u000b\u001a\u0004\u0018\u00010\u00012\u0011\u0010\f\u001a\r\u0012\u0004\u0012\u00020\n0\r¢\u0006\u0002\b\u000eH\u0007¢\u0006\u0002\u0010\u000fJ\u0012\u0010\u0010\u001a\u00020\u00112\b\u0010\u000b\u001a\u0004\u0018\u00010\u0001H\u0002J\u0010\u0010\u0012\u001a\u00020\n2\b\u0010\u000b\u001a\u0004\u0018\u00010\u0001J+\u0010\u0013\u001a\u00020\n2#\u0010\u0014\u001a\u001f\u0012\u0015\u0012\u0013\u0018\u00010\u0001¢\u0006\f\b\u0016\u0012\b\b\u0017\u0012\u0004\b\b(\u000b\u0012\u0004\u0012\u00020\u00050\u0015J\u0006\u0010\u0018\u001a\u00020\nR\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u001c\u0010\u0006\u001a\u0010\u0012\u0006\u0012\u0004\u0018\u00010\u0001\u0012\u0004\u0012\u00020\b0\u0007X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0019"}, d2 = {"Landroidx/compose/runtime/retain/RetainedValuesStoreRegistry;", "", "<init>", "()V", "isDisposed", "", "childStores", "Landroidx/collection/MutableScatterMap;", "Landroidx/compose/runtime/retain/ManagedRetainedValuesStore;", "LocalRetainedValuesStoreProvider", "", "key", FirebaseAnalytics.Param.CONTENT, "Lkotlin/Function0;", "Landroidx/compose/runtime/Composable;", "(Ljava/lang/Object;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;I)V", "getOrCreateRetainedValuesStoreForChild", "Landroidx/compose/runtime/retain/RetainedValuesStore;", "clearChild", "clearChildren", "predicate", "Lkotlin/Function1;", "Lkotlin/ParameterName;", "name", "dispose", "runtime-retain"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class RetainedValuesStoreRegistry {
     public static final int $stable = 8;
     private final MutableScatterMap<Object, ManagedRetainedValuesStore> childStores = new MutableScatterMap<>(0, 1, null);
     private boolean isDisposed;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit LocalRetainedValuesStoreProvider$lambda$0(RetainedValuesStoreRegistry retainedValuesStoreRegistry, Object obj, Function2 function2, int i, Composer composer, int i2) {
+    static final Unit LocalRetainedValuesStoreProvider$lambda$0(RetainedValuesStoreRegistry retainedValuesStoreRegistry, Object obj, Function2 function2, int i, Composer composer, int i2) {
         retainedValuesStoreRegistry.LocalRetainedValuesStoreProvider(obj, function2, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean dispose$lambda$0(Object obj) {
+    static final boolean dispose$lambda$0(Object obj) {
         return true;
     }
 
@@ -59,8 +55,8 @@ public final class RetainedValuesStoreRegistry {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.runtime.retain.RetainedValuesStoreRegistry$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj2, Object obj3) {
                     return RetainedValuesStoreRegistry.LocalRetainedValuesStoreProvider$lambda$0(RetainedValuesStoreRegistry.this, obj, function2, i, (Composer) obj2, ((Integer) obj3).intValue());
                 }
@@ -128,8 +124,8 @@ public final class RetainedValuesStoreRegistry {
 
     public final void dispose() {
         this.isDisposed = true;
-        clearChildren(new Function1() { // from class: androidx.compose.runtime.retain.RetainedValuesStoreRegistry$$ExternalSyntheticLambda1
-            @Override // kotlin.jvm.functions.Function1
+        clearChildren(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return Boolean.valueOf(RetainedValuesStoreRegistry.dispose$lambda$0(obj));
             }

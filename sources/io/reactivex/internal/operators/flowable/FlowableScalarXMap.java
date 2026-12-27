@@ -10,7 +10,6 @@ import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.Callable;
 import org.reactivestreams.Publisher;
 import org.reactivestreams.Subscriber;
-/* loaded from: classes5.dex */
 public final class FlowableScalarXMap {
     private FlowableScalarXMap() {
         throw new IllegalStateException("No instances!");
@@ -61,9 +60,7 @@ public final class FlowableScalarXMap {
         return RxJavaPlugins.onAssembly(new ScalarXMapFlowable(t, function));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class ScalarXMapFlowable<T, R> extends Flowable<R> {
+    static final class ScalarXMapFlowable<T, R> extends Flowable<R> {
         final Function<? super T, ? extends Publisher<? extends R>> mapper;
         final T value;
 
@@ -72,7 +69,7 @@ public final class FlowableScalarXMap {
             this.mapper = function;
         }
 
-        @Override // io.reactivex.Flowable
+        @Override
         public void subscribeActual(Subscriber<? super R> subscriber) {
             try {
                 Publisher publisher = (Publisher) ObjectHelper.requireNonNull(this.mapper.apply((T) this.value), "The mapper returned a null Publisher");

@@ -18,13 +18,11 @@ import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: SelectServerScreen.kt */
 @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class ComposableSingletons$SelectServerScreenKt {
     public static final ComposableSingletons$SelectServerScreenKt INSTANCE = new ComposableSingletons$SelectServerScreenKt();
-    private static Function3<BoxScope, Composer, Integer, Unit> lambda$22973248 = ComposableLambdaKt.composableLambdaInstance(22973248, false, new Function3() { // from class: com.miami.game.feature.select.server.ui.compose.ComposableSingletons$SelectServerScreenKt$$ExternalSyntheticLambda0
-        @Override // kotlin.jvm.functions.Function3
+    private static Function3<BoxScope, Composer, Integer, Unit> lambda$22973248 = ComposableLambdaKt.composableLambdaInstance(22973248, false, new Function3() {
+        @Override
         public final Object invoke(Object obj, Object obj2, Object obj3) {
             return ComposableSingletons$SelectServerScreenKt.lambda_22973248$lambda$0((BoxScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
         }
@@ -34,8 +32,7 @@ public final class ComposableSingletons$SelectServerScreenKt {
         return lambda$22973248;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit lambda_22973248$lambda$0(BoxScope ScalingButton, Composer composer, int i) {
+    static final Unit lambda_22973248$lambda$0(BoxScope ScalingButton, Composer composer, int i) {
         Intrinsics.checkNotNullParameter(ScalingButton, "$this$ScalingButton");
         ComposerKt.sourceInformation(composer, "C151@6055L76,150@6032L227:SelectServerScreen.kt#2ojkxh");
         if (!composer.shouldExecute((i & 17) != 16, i & 1)) {

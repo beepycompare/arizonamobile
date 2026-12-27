@@ -3,7 +3,6 @@ package com.bumptech.glide.load.data;
 import com.bumptech.glide.load.engine.bitmap_recycle.ArrayPool;
 import java.io.IOException;
 import java.io.OutputStream;
-/* loaded from: classes4.dex */
 public final class BufferedOutputStream extends OutputStream {
     private ArrayPool arrayPool;
     private byte[] buffer;
@@ -20,7 +19,7 @@ public final class BufferedOutputStream extends OutputStream {
         this.buffer = (byte[]) arrayPool.get(i, byte[].class);
     }
 
-    @Override // java.io.OutputStream
+    @Override
     public void write(int i) throws IOException {
         byte[] bArr = this.buffer;
         int i2 = this.index;
@@ -29,12 +28,12 @@ public final class BufferedOutputStream extends OutputStream {
         maybeFlushBuffer();
     }
 
-    @Override // java.io.OutputStream
+    @Override
     public void write(byte[] bArr) throws IOException {
         write(bArr, 0, bArr.length);
     }
 
-    @Override // java.io.OutputStream
+    @Override
     public void write(byte[] bArr, int i, int i2) throws IOException {
         int i3 = 0;
         do {
@@ -53,7 +52,7 @@ public final class BufferedOutputStream extends OutputStream {
         } while (i3 < i2);
     }
 
-    @Override // java.io.OutputStream, java.io.Flushable
+    @Override
     public void flush() throws IOException {
         flushBuffer();
         this.out.flush();
@@ -73,7 +72,7 @@ public final class BufferedOutputStream extends OutputStream {
         }
     }
 
-    @Override // java.io.OutputStream, java.io.Closeable, java.lang.AutoCloseable
+    @Override
     public void close() throws IOException {
         try {
             flush();

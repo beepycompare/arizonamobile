@@ -1,9 +1,8 @@
 package dagger.internal;
-/* loaded from: classes5.dex */
 public final class DelegateFactory<T> implements Factory<T> {
     private Provider<T> delegate;
 
-    @Override // javax.inject.Provider, jakarta.inject.Provider
+    @Override
     public T get() {
         Provider<T> provider = this.delegate;
         if (provider == null) {
@@ -39,8 +38,7 @@ public final class DelegateFactory<T> implements Factory<T> {
         ((DelegateFactory) delegateFactory).delegate = delegate;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Provider<T> getDelegate() {
+    Provider<T> getDelegate() {
         return (Provider) Preconditions.checkNotNull(this.delegate);
     }
 }

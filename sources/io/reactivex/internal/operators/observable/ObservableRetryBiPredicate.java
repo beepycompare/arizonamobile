@@ -9,7 +9,6 @@ import io.reactivex.exceptions.Exceptions;
 import io.reactivex.functions.BiPredicate;
 import io.reactivex.internal.disposables.SequentialDisposable;
 import java.util.concurrent.atomic.AtomicInteger;
-/* loaded from: classes5.dex */
 public final class ObservableRetryBiPredicate<T> extends AbstractObservableWithUpstream<T, T> {
     final BiPredicate<? super Integer, ? super Throwable> predicate;
 
@@ -18,14 +17,13 @@ public final class ObservableRetryBiPredicate<T> extends AbstractObservableWithU
         this.predicate = biPredicate;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     public void subscribeActual(Observer<? super T> observer) {
         SequentialDisposable sequentialDisposable = new SequentialDisposable();
         observer.onSubscribe(sequentialDisposable);
         new RetryBiObserver(observer, this.predicate, sequentialDisposable, this.source).subscribeNext();
     }
 
-    /* loaded from: classes5.dex */
     static final class RetryBiObserver<T> extends AtomicInteger implements Observer<T> {
         private static final long serialVersionUID = -7098360935104053232L;
         final Observer<? super T> downstream;
@@ -41,17 +39,17 @@ public final class ObservableRetryBiPredicate<T> extends AbstractObservableWithU
             this.predicate = biPredicate;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             this.upstream.replace(disposable);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             this.downstream.onNext(t);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             try {
                 BiPredicate<? super Integer, ? super Throwable> biPredicate = this.predicate;
@@ -68,7 +66,7 @@ public final class ObservableRetryBiPredicate<T> extends AbstractObservableWithU
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             this.downstream.onComplete();
         }

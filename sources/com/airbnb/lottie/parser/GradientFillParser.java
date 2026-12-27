@@ -13,7 +13,6 @@ import com.airbnb.lottie.parser.moshi.JsonReader;
 import com.airbnb.lottie.value.Keyframe;
 import java.io.IOException;
 import java.util.Collections;
-/* loaded from: classes3.dex */
 class GradientFillParser {
     private static final JsonReader.Options NAMES = JsonReader.Options.of("nm", "g", "o", "t", CmcdData.STREAMING_FORMAT_SS, "e", "r", "hd");
     private static final JsonReader.Options GRADIENT_NAMES = JsonReader.Options.of(TtmlNode.TAG_P, "k");
@@ -21,8 +20,7 @@ class GradientFillParser {
     private GradientFillParser() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static GradientFill parse(JsonReader jsonReader, LottieComposition lottieComposition) throws IOException {
+    static GradientFill parse(JsonReader jsonReader, LottieComposition lottieComposition) throws IOException {
         AnimatableIntegerValue animatableIntegerValue = null;
         Path.FillType fillType = Path.FillType.WINDING;
         String str = null;

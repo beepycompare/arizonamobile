@@ -1,7 +1,6 @@
 package androidx.emoji.widget;
 
 import android.text.Editable;
-/* loaded from: classes2.dex */
 final class EmojiEditableFactory extends Editable.Factory {
     private static volatile Editable.Factory sInstance;
     private static final Object sInstanceLock = new Object();
@@ -25,7 +24,7 @@ final class EmojiEditableFactory extends Editable.Factory {
         return sInstance;
     }
 
-    @Override // android.text.Editable.Factory
+    @Override
     public Editable newEditable(CharSequence charSequence) {
         Class<?> cls = sWatcherClass;
         if (cls != null) {

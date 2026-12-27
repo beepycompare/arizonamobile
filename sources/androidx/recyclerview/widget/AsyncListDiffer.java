@@ -9,7 +9,6 @@ import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.Executor;
-/* loaded from: classes3.dex */
 public class AsyncListDiffer<T> {
     private static final Executor sMainThreadExecutor = new MainThreadExecutor();
     final AsyncDifferConfig<T> mConfig;
@@ -20,19 +19,17 @@ public class AsyncListDiffer<T> {
     private List<T> mReadOnlyList;
     private final ListUpdateCallback mUpdateCallback;
 
-    /* loaded from: classes3.dex */
     public interface ListListener<T> {
         void onCurrentListChanged(List<T> list, List<T> list2);
     }
 
-    /* loaded from: classes3.dex */
     private static class MainThreadExecutor implements Executor {
         final Handler mHandler = new Handler(Looper.getMainLooper());
 
         MainThreadExecutor() {
         }
 
-        @Override // java.util.concurrent.Executor
+        @Override
         public void execute(Runnable runnable) {
             this.mHandler.post(runnable);
         }
@@ -86,21 +83,21 @@ public class AsyncListDiffer<T> {
             this.mUpdateCallback.onInserted(0, list.size());
             onCurrentListChanged(list3, runnable);
         } else {
-            this.mConfig.getBackgroundThreadExecutor().execute(new Runnable() { // from class: androidx.recyclerview.widget.AsyncListDiffer.1
-                @Override // java.lang.Runnable
+            this.mConfig.getBackgroundThreadExecutor().execute(new Runnable() {
+                @Override
                 public void run() {
-                    final DiffUtil.DiffResult calculateDiff = DiffUtil.calculateDiff(new DiffUtil.Callback() { // from class: androidx.recyclerview.widget.AsyncListDiffer.1.1
-                        @Override // androidx.recyclerview.widget.DiffUtil.Callback
+                    final DiffUtil.DiffResult calculateDiff = DiffUtil.calculateDiff(new DiffUtil.Callback() {
+                        @Override
                         public int getOldListSize() {
                             return list2.size();
                         }
 
-                        @Override // androidx.recyclerview.widget.DiffUtil.Callback
+                        @Override
                         public int getNewListSize() {
                             return list.size();
                         }
 
-                        @Override // androidx.recyclerview.widget.DiffUtil.Callback
+                        @Override
                         public boolean areItemsTheSame(int i2, int i3) {
                             Object obj = list2.get(i2);
                             Object obj2 = list.get(i3);
@@ -110,7 +107,7 @@ public class AsyncListDiffer<T> {
                             return AsyncListDiffer.this.mConfig.getDiffCallback().areItemsTheSame(obj, obj2);
                         }
 
-                        @Override // androidx.recyclerview.widget.DiffUtil.Callback
+                        @Override
                         public boolean areContentsTheSame(int i2, int i3) {
                             Object obj = list2.get(i2);
                             Object obj2 = list.get(i3);
@@ -123,7 +120,7 @@ public class AsyncListDiffer<T> {
                             return AsyncListDiffer.this.mConfig.getDiffCallback().areContentsTheSame(obj, obj2);
                         }
 
-                        @Override // androidx.recyclerview.widget.DiffUtil.Callback
+                        @Override
                         public Object getChangePayload(int i2, int i3) {
                             Object obj = list2.get(i2);
                             Object obj2 = list.get(i3);
@@ -133,8 +130,8 @@ public class AsyncListDiffer<T> {
                             throw new AssertionError();
                         }
                     });
-                    AsyncListDiffer.this.mMainThreadExecutor.execute(new Runnable() { // from class: androidx.recyclerview.widget.AsyncListDiffer.1.2
-                        @Override // java.lang.Runnable
+                    AsyncListDiffer.this.mMainThreadExecutor.execute(new Runnable() {
+                        @Override
                         public void run() {
                             if (AsyncListDiffer.this.mMaxScheduledGeneration == i) {
                                 AsyncListDiffer.this.latchList(list, calculateDiff, runnable);

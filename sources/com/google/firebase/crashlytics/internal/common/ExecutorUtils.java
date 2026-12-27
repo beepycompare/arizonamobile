@@ -13,7 +13,6 @@ import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicLong;
-/* loaded from: classes4.dex */
 public final class ExecutorUtils {
     private static final long DEFAULT_TERMINATION_TIMEOUT = 2;
 
@@ -38,11 +37,11 @@ public final class ExecutorUtils {
 
     public static ThreadFactory getNamedThreadFactory(final String str) {
         final AtomicLong atomicLong = new AtomicLong(1L);
-        return new ThreadFactory() { // from class: com.google.firebase.crashlytics.internal.common.ExecutorUtils.1
-            @Override // java.util.concurrent.ThreadFactory
+        return new ThreadFactory() {
+            @Override
             public Thread newThread(final Runnable runnable) {
-                Thread newThread = Executors.defaultThreadFactory().newThread(new BackgroundPriorityRunnable() { // from class: com.google.firebase.crashlytics.internal.common.ExecutorUtils.1.1
-                    @Override // com.google.firebase.crashlytics.internal.common.BackgroundPriorityRunnable
+                Thread newThread = Executors.defaultThreadFactory().newThread(new BackgroundPriorityRunnable() {
+                    @Override
                     public void onRun() {
                         runnable.run();
                     }
@@ -62,8 +61,8 @@ public final class ExecutorUtils {
     }
 
     private static void addDelayedShutdownHook(final String str, final ExecutorService executorService, final long j, final TimeUnit timeUnit) {
-        Runtime.getRuntime().addShutdownHook(new Thread(new BackgroundPriorityRunnable() { // from class: com.google.firebase.crashlytics.internal.common.ExecutorUtils.2
-            @Override // com.google.firebase.crashlytics.internal.common.BackgroundPriorityRunnable
+        Runtime.getRuntime().addShutdownHook(new Thread(new BackgroundPriorityRunnable() {
+            @Override
             public void onRun() {
                 try {
                     Logger.getLogger().d("Executing shutdown hook for " + str);

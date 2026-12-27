@@ -3,19 +3,14 @@ package io.appmetrica.analytics.gpllibrary.internal;
 import android.location.LocationListener;
 import com.google.android.gms.location.LocationCallback;
 import com.google.android.gms.location.LocationResult;
-/* loaded from: classes5.dex */
 class GplLocationCallback extends LocationCallback {
+    private final LocationListener f401a;
 
-    /* renamed from: a  reason: collision with root package name */
-    private final LocationListener f402a;
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public GplLocationCallback(LocationListener locationListener) {
-        this.f402a = locationListener;
+    GplLocationCallback(LocationListener locationListener) {
+        this.f401a = locationListener;
     }
 
-    @Override // com.google.android.gms.location.LocationCallback
     public void onLocationResult(LocationResult locationResult) {
-        this.f402a.onLocationChanged(locationResult.getLastLocation());
+        this.f401a.onLocationChanged(locationResult.getLastLocation());
     }
 }

@@ -17,118 +17,113 @@ import java.util.SortedSet;
 import java.util.TreeMap;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public class TreeBasedTable<R, C, V> extends StandardRowSortedTable<R, C, V> {
     private static final long serialVersionUID = 0;
     private final Comparator<? super C> columnComparator;
 
-    @Override // com.google.common.collect.StandardTable, com.google.common.collect.AbstractTable, com.google.common.collect.Table
-    public /* bridge */ /* synthetic */ Set cellSet() {
+    @Override
+    public Set cellSet() {
         return super.cellSet();
     }
 
-    @Override // com.google.common.collect.StandardTable, com.google.common.collect.AbstractTable, com.google.common.collect.Table
-    public /* bridge */ /* synthetic */ void clear() {
+    @Override
+    public void clear() {
         super.clear();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.collect.StandardTable, com.google.common.collect.Table
-    public /* bridge */ /* synthetic */ Map column(Object columnKey) {
+    @Override
+    public Map column(Object columnKey) {
         return super.column(columnKey);
     }
 
-    @Override // com.google.common.collect.StandardTable, com.google.common.collect.AbstractTable, com.google.common.collect.Table
-    public /* bridge */ /* synthetic */ Set columnKeySet() {
+    @Override
+    public Set columnKeySet() {
         return super.columnKeySet();
     }
 
-    @Override // com.google.common.collect.StandardTable, com.google.common.collect.Table
-    public /* bridge */ /* synthetic */ Map columnMap() {
+    @Override
+    public Map columnMap() {
         return super.columnMap();
     }
 
-    @Override // com.google.common.collect.StandardTable, com.google.common.collect.AbstractTable, com.google.common.collect.Table
-    public /* bridge */ /* synthetic */ boolean contains(@CheckForNull Object rowKey, @CheckForNull Object columnKey) {
+    @Override
+    public boolean contains(@CheckForNull Object rowKey, @CheckForNull Object columnKey) {
         return super.contains(rowKey, columnKey);
     }
 
-    @Override // com.google.common.collect.StandardTable, com.google.common.collect.AbstractTable, com.google.common.collect.Table
-    public /* bridge */ /* synthetic */ boolean containsColumn(@CheckForNull Object columnKey) {
+    @Override
+    public boolean containsColumn(@CheckForNull Object columnKey) {
         return super.containsColumn(columnKey);
     }
 
-    @Override // com.google.common.collect.StandardTable, com.google.common.collect.AbstractTable, com.google.common.collect.Table
-    public /* bridge */ /* synthetic */ boolean containsRow(@CheckForNull Object rowKey) {
+    @Override
+    public boolean containsRow(@CheckForNull Object rowKey) {
         return super.containsRow(rowKey);
     }
 
-    @Override // com.google.common.collect.StandardTable, com.google.common.collect.AbstractTable, com.google.common.collect.Table
-    public /* bridge */ /* synthetic */ boolean containsValue(@CheckForNull Object value) {
+    @Override
+    public boolean containsValue(@CheckForNull Object value) {
         return super.containsValue(value);
     }
 
-    @Override // com.google.common.collect.AbstractTable, com.google.common.collect.Table
-    public /* bridge */ /* synthetic */ boolean equals(@CheckForNull Object obj) {
+    @Override
+    public boolean equals(@CheckForNull Object obj) {
         return super.equals(obj);
     }
 
-    @Override // com.google.common.collect.StandardTable, com.google.common.collect.AbstractTable, com.google.common.collect.Table
+    @Override
     @CheckForNull
-    public /* bridge */ /* synthetic */ Object get(@CheckForNull Object rowKey, @CheckForNull Object columnKey) {
+    public Object get(@CheckForNull Object rowKey, @CheckForNull Object columnKey) {
         return super.get(rowKey, columnKey);
     }
 
-    @Override // com.google.common.collect.AbstractTable, com.google.common.collect.Table
-    public /* bridge */ /* synthetic */ int hashCode() {
+    @Override
+    public int hashCode() {
         return super.hashCode();
     }
 
-    @Override // com.google.common.collect.StandardTable, com.google.common.collect.AbstractTable, com.google.common.collect.Table
-    public /* bridge */ /* synthetic */ boolean isEmpty() {
+    @Override
+    public boolean isEmpty() {
         return super.isEmpty();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.collect.StandardTable, com.google.common.collect.AbstractTable, com.google.common.collect.Table
+    @Override
     @CheckForNull
-    public /* bridge */ /* synthetic */ Object put(Object rowKey, Object columnKey, Object value) {
+    public Object put(Object rowKey, Object columnKey, Object value) {
         return super.put(rowKey, columnKey, value);
     }
 
-    @Override // com.google.common.collect.AbstractTable, com.google.common.collect.Table
-    public /* bridge */ /* synthetic */ void putAll(Table table) {
+    @Override
+    public void putAll(Table table) {
         super.putAll(table);
     }
 
-    @Override // com.google.common.collect.StandardTable, com.google.common.collect.AbstractTable, com.google.common.collect.Table
+    @Override
     @CheckForNull
-    public /* bridge */ /* synthetic */ Object remove(@CheckForNull Object rowKey, @CheckForNull Object columnKey) {
+    public Object remove(@CheckForNull Object rowKey, @CheckForNull Object columnKey) {
         return super.remove(rowKey, columnKey);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.collect.StandardTable, com.google.common.collect.Table
-    public /* bridge */ /* synthetic */ Map row(Object rowKey) {
+    @Override
+    public Map row(Object rowKey) {
         return row((TreeBasedTable<R, C, V>) rowKey);
     }
 
-    @Override // com.google.common.collect.StandardTable, com.google.common.collect.Table
-    public /* bridge */ /* synthetic */ int size() {
+    @Override
+    public int size() {
         return super.size();
     }
 
-    @Override // com.google.common.collect.AbstractTable
-    public /* bridge */ /* synthetic */ String toString() {
+    @Override
+    public String toString() {
         return super.toString();
     }
 
-    @Override // com.google.common.collect.StandardTable, com.google.common.collect.AbstractTable, com.google.common.collect.Table
-    public /* bridge */ /* synthetic */ Collection values() {
+    @Override
+    public Collection values() {
         return super.values();
     }
 
-    /* loaded from: classes4.dex */
     private static class Factory<C, V> implements Supplier<Map<C, V>>, Serializable {
         private static final long serialVersionUID = 0;
         final Comparator<? super C> comparator;
@@ -137,7 +132,7 @@ public class TreeBasedTable<R, C, V> extends StandardRowSortedTable<R, C, V> {
             this.comparator = comparator;
         }
 
-        @Override // com.google.common.base.Supplier
+        @Override
         public Map<C, V> get() {
             return new TreeMap(this.comparator);
         }
@@ -174,14 +169,12 @@ public class TreeBasedTable<R, C, V> extends StandardRowSortedTable<R, C, V> {
         return this.columnComparator;
     }
 
-    @Override // com.google.common.collect.StandardTable, com.google.common.collect.Table
+    @Override
     public SortedMap<C, V> row(R rowKey) {
         return new TreeRow(this, rowKey);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public class TreeRow extends StandardTable<R, C, V>.Row implements SortedMap<C, V> {
+    private class TreeRow extends StandardTable<R, C, V>.Row implements SortedMap<C, V> {
         @CheckForNull
         final C lowerBound;
         @CheckForNull
@@ -200,12 +193,12 @@ public class TreeBasedTable<R, C, V> extends StandardRowSortedTable<R, C, V> {
             Preconditions.checkArgument(lowerBound == null || upperBound == null || compare(lowerBound, upperBound) <= 0);
         }
 
-        @Override // java.util.AbstractMap, java.util.Map, java.util.SortedMap
+        @Override
         public SortedSet<C> keySet() {
             return new Maps.SortedKeySet(this);
         }
 
-        @Override // java.util.SortedMap
+        @Override
         public Comparator<? super C> comparator() {
             return TreeBasedTable.this.columnComparator();
         }
@@ -226,25 +219,25 @@ public class TreeBasedTable<R, C, V> extends StandardRowSortedTable<R, C, V> {
             return false;
         }
 
-        @Override // java.util.SortedMap
+        @Override
         public SortedMap<C, V> subMap(C fromKey, C toKey) {
             Preconditions.checkArgument(rangeContains(Preconditions.checkNotNull(fromKey)) && rangeContains(Preconditions.checkNotNull(toKey)));
             return new TreeRow(this.rowKey, fromKey, toKey);
         }
 
-        @Override // java.util.SortedMap
+        @Override
         public SortedMap<C, V> headMap(C toKey) {
             Preconditions.checkArgument(rangeContains(Preconditions.checkNotNull(toKey)));
             return new TreeRow(this.rowKey, this.lowerBound, toKey);
         }
 
-        @Override // java.util.SortedMap
+        @Override
         public SortedMap<C, V> tailMap(C fromKey) {
             Preconditions.checkArgument(rangeContains(Preconditions.checkNotNull(fromKey)));
             return new TreeRow(this.rowKey, fromKey, this.upperBound);
         }
 
-        @Override // java.util.SortedMap
+        @Override
         public C firstKey() {
             updateBackingRowMapField();
             if (this.backingRowMap == null) {
@@ -253,7 +246,7 @@ public class TreeBasedTable<R, C, V> extends StandardRowSortedTable<R, C, V> {
             return (C) ((SortedMap) this.backingRowMap).firstKey();
         }
 
-        @Override // java.util.SortedMap
+        @Override
         public C lastKey() {
             updateBackingRowMapField();
             if (this.backingRowMap == null) {
@@ -269,8 +262,7 @@ public class TreeBasedTable<R, C, V> extends StandardRowSortedTable<R, C, V> {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.StandardTable.Row
+        @Override
         @CheckForNull
         public SortedMap<C, V> computeBackingRowMap() {
             updateWholeRowField();
@@ -286,7 +278,7 @@ public class TreeBasedTable<R, C, V> extends StandardRowSortedTable<R, C, V> {
             return null;
         }
 
-        @Override // com.google.common.collect.StandardTable.Row
+        @Override
         void maintainEmptyInvariant() {
             updateWholeRowField();
             SortedMap<C, V> sortedMap = this.wholeRow;
@@ -298,12 +290,12 @@ public class TreeBasedTable<R, C, V> extends StandardRowSortedTable<R, C, V> {
             this.backingRowMap = null;
         }
 
-        @Override // com.google.common.collect.StandardTable.Row, java.util.AbstractMap, java.util.Map
+        @Override
         public boolean containsKey(@CheckForNull Object key) {
             return rangeContains(key) && super.containsKey(key);
         }
 
-        @Override // com.google.common.collect.StandardTable.Row, java.util.AbstractMap, java.util.Map
+        @Override
         @CheckForNull
         public V put(C key, V value) {
             Preconditions.checkArgument(rangeContains(Preconditions.checkNotNull(key)));
@@ -311,55 +303,67 @@ public class TreeBasedTable<R, C, V> extends StandardRowSortedTable<R, C, V> {
         }
     }
 
-    @Override // com.google.common.collect.StandardRowSortedTable, com.google.common.collect.StandardTable, com.google.common.collect.AbstractTable, com.google.common.collect.Table
+    @Override
     public SortedSet<R> rowKeySet() {
         return super.rowKeySet();
     }
 
-    @Override // com.google.common.collect.StandardRowSortedTable, com.google.common.collect.StandardTable, com.google.common.collect.Table
+    @Override
     public SortedMap<R, Map<C, V>> rowMap() {
         return super.rowMap();
     }
 
-    @Override // com.google.common.collect.StandardTable
+    @Override
     Iterator<C> createColumnKeyIterator() {
         final Comparator<? super C> columnComparator = columnComparator();
-        final UnmodifiableIterator mergeSorted = Iterators.mergeSorted(Iterables.transform(this.backingMap.values(), new Function() { // from class: com.google.common.collect.TreeBasedTable$$ExternalSyntheticLambda0
-            @Override // com.google.common.base.Function
+        final UnmodifiableIterator mergeSorted = Iterators.mergeSorted(Iterables.transform(this.backingMap.values(), new Function() {
+            @Override
             public final Object apply(Object obj) {
                 Iterator it;
                 it = ((Map) obj).keySet().iterator();
                 return it;
             }
         }), columnComparator);
-        return new AbstractIterator<C>(this) { // from class: com.google.common.collect.TreeBasedTable.1
+        return new AbstractIterator<C>(this) {
             @CheckForNull
             C lastValue;
-            final /* synthetic */ TreeBasedTable this$0;
+            final TreeBasedTable this$0;
 
             {
                 this.this$0 = this;
             }
 
-            /* JADX WARN: Removed duplicated region for block: B:4:0x0008  */
-            @Override // com.google.common.collect.AbstractIterator
-            @CheckForNull
+            @Override
+            @javax.annotation.CheckForNull
             /*
                 Code decompiled incorrectly, please refer to instructions dump.
+                To view partially-correct add '--show-bad-code' argument
             */
             protected C computeNext() {
-                while (mergeSorted.hasNext()) {
-                    C c = (C) mergeSorted.next();
-                    C c2 = this.lastValue;
-                    if (c2 == null || columnComparator.compare(c, c2) != 0) {
-                        this.lastValue = c;
-                        return c;
-                    }
-                    while (mergeSorted.hasNext()) {
-                    }
-                }
-                this.lastValue = null;
-                return endOfData();
+                /*
+                    r3 = this;
+                L0:
+                    java.util.Iterator r0 = r2
+                    boolean r0 = r0.hasNext()
+                    if (r0 == 0) goto L1e
+                    java.util.Iterator r0 = r2
+                    java.lang.Object r0 = r0.next()
+                    C r1 = r3.lastValue
+                    if (r1 == 0) goto L1b
+                    java.util.Comparator r2 = r3
+                    int r1 = r2.compare(r0, r1)
+                    if (r1 != 0) goto L1b
+                    goto L0
+                L1b:
+                    r3.lastValue = r0
+                    return r0
+                L1e:
+                    r0 = 0
+                    r3.lastValue = r0
+                    java.lang.Object r3 = r3.endOfData()
+                    return r3
+                */
+                throw new UnsupportedOperationException("Method not decompiled: com.google.common.collect.TreeBasedTable.AnonymousClass1.computeNext():java.lang.Object");
             }
         };
     }

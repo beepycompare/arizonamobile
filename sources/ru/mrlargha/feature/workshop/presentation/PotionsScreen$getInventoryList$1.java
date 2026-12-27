@@ -20,33 +20,28 @@ import kotlinx.coroutines.flow.FlowCollector;
 import ru.mrlargha.commonui.domain.db.AppDatabase;
 import ru.mrlargha.commonui.domain.db.inventory.InventoryItemEntity;
 import ru.mrlargha.commonui.elements.inventory.domain.models.InventoryItemKt;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: PotionsScreen.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
 @DebugMetadata(c = "ru.mrlargha.feature.workshop.presentation.PotionsScreen$getInventoryList$1", f = "PotionsScreen.kt", i = {}, l = {831}, m = "invokeSuspend", n = {}, nl = {839}, s = {}, v = 2)
-/* loaded from: classes6.dex */
-public final class PotionsScreen$getInventoryList$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+final class PotionsScreen$getInventoryList$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
     int label;
-    final /* synthetic */ PotionsScreen this$0;
+    final PotionsScreen this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public PotionsScreen$getInventoryList$1(PotionsScreen potionsScreen, Continuation<? super PotionsScreen$getInventoryList$1> continuation) {
+    PotionsScreen$getInventoryList$1(PotionsScreen potionsScreen, Continuation<? super PotionsScreen$getInventoryList$1> continuation) {
         super(2, continuation);
         this.this$0 = potionsScreen;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         return new PotionsScreen$getInventoryList$1(this.this$0, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
         return ((PotionsScreen$getInventoryList$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         AppDatabase appDatabase;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
@@ -57,9 +52,9 @@ public final class PotionsScreen$getInventoryList$1 extends SuspendLambda implem
             Flow<List<InventoryItemEntity>> collectInventoryList = appDatabase.inventoryItemDao().getCollectInventoryList();
             final PotionsScreen potionsScreen = this.this$0;
             this.label = 1;
-            if (collectInventoryList.collect(new FlowCollector() { // from class: ru.mrlargha.feature.workshop.presentation.PotionsScreen$getInventoryList$1.1
-                @Override // kotlinx.coroutines.flow.FlowCollector
-                public /* bridge */ /* synthetic */ Object emit(Object obj2, Continuation continuation) {
+            if (collectInventoryList.collect(new FlowCollector() {
+                @Override
+                public Object emit(Object obj2, Continuation continuation) {
                     return emit((List) obj2, (Continuation<? super Unit>) continuation);
                 }
 
@@ -80,33 +75,28 @@ public final class PotionsScreen$getInventoryList$1 extends SuspendLambda implem
                     return Unit.INSTANCE;
                 }
 
-                /* JADX INFO: Access modifiers changed from: package-private */
-                /* compiled from: PotionsScreen.kt */
                 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
                 @DebugMetadata(c = "ru.mrlargha.feature.workshop.presentation.PotionsScreen$getInventoryList$1$1$2", f = "PotionsScreen.kt", i = {}, l = {}, m = "invokeSuspend", n = {}, nl = {}, s = {}, v = 2)
-                /* renamed from: ru.mrlargha.feature.workshop.presentation.PotionsScreen$getInventoryList$1$1$2  reason: invalid class name */
-                /* loaded from: classes6.dex */
-                public static final class AnonymousClass2 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+                static final class AnonymousClass2 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
                     int label;
-                    final /* synthetic */ PotionsScreen this$0;
+                    final PotionsScreen this$0;
 
-                    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
                     AnonymousClass2(PotionsScreen potionsScreen, Continuation<? super AnonymousClass2> continuation) {
                         super(2, continuation);
                         this.this$0 = potionsScreen;
                     }
 
-                    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+                    @Override
                     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
                         return new AnonymousClass2(this.this$0, continuation);
                     }
 
-                    @Override // kotlin.jvm.functions.Function2
+                    @Override
                     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
                         return ((AnonymousClass2) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
                     }
 
-                    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+                    @Override
                     public final Object invokeSuspend(Object obj) {
                         IntrinsicsKt.getCOROUTINE_SUSPENDED();
                         if (this.label == 0) {

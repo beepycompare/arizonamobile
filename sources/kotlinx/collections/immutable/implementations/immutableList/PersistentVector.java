@@ -13,22 +13,19 @@ import kotlinx.collections.immutable.PersistentCollection;
 import kotlinx.collections.immutable.PersistentList;
 import kotlinx.collections.immutable.internal.CommonFunctionsKt;
 import kotlinx.collections.immutable.internal.ListImplementation;
-/* compiled from: PersistentVector.kt */
 @Metadata(d1 = {"\u0000D\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0011\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0018\n\u0002\u0018\u0002\n\u0002\b\f\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010*\n\u0002\b\t\b\u0000\u0018\u0000*\u0004\b\u0000\u0010\u00012\b\u0012\u0004\u0012\u0002H\u00010\u00022\b\u0012\u0004\u0012\u0002H\u00010\u0003B7\u0012\u000e\u0010\u0004\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00060\u0005\u0012\u000e\u0010\u0007\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00060\u0005\u0012\u0006\u0010\b\u001a\u00020\t\u0012\u0006\u0010\n\u001a\u00020\t¢\u0006\u0004\b\u000b\u0010\fJ\b\u0010\u0010\u001a\u00020\tH\u0002J\u001b\u0010\u0011\u001a\b\u0012\u0004\u0012\u00028\u00000\u00022\u0006\u0010\u0012\u001a\u00028\u0000H\u0016¢\u0006\u0002\u0010\u0013JC\u0010\u0014\u001a\b\u0012\u0004\u0012\u00028\u00000\u00002\u000e\u0010\u0004\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00060\u00052\u000e\u0010\u0015\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00060\u00052\u000e\u0010\u0016\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00060\u0005H\u0002¢\u0006\u0002\u0010\u0017J?\u0010\u0018\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00060\u00052\u0010\u0010\u0004\u001a\f\u0012\u0006\u0012\u0004\u0018\u00010\u0006\u0018\u00010\u00052\u0006\u0010\u0019\u001a\u00020\t2\u000e\u0010\u0007\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00060\u0005H\u0002¢\u0006\u0002\u0010\u001aJ#\u0010\u0011\u001a\b\u0012\u0004\u0012\u00028\u00000\u00022\u0006\u0010\u001b\u001a\u00020\t2\u0006\u0010\u0012\u001a\u00028\u0000H\u0016¢\u0006\u0002\u0010\u001cJ5\u0010\u001d\u001a\b\u0012\u0004\u0012\u00028\u00000\u00002\u000e\u0010\u0004\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00060\u00052\u0006\u0010\u001e\u001a\u00020\t2\b\u0010\u0012\u001a\u0004\u0018\u00010\u0006H\u0002¢\u0006\u0002\u0010\u001fJG\u0010 \u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00060\u00052\u000e\u0010\u0004\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00060\u00052\u0006\u0010\u0019\u001a\u00020\t2\u0006\u0010\u001b\u001a\u00020\t2\b\u0010\u0012\u001a\u0004\u0018\u00010\u00062\u0006\u0010!\u001a\u00020\"H\u0002¢\u0006\u0002\u0010#J\u0016\u0010$\u001a\b\u0012\u0004\u0012\u00028\u00000\u00022\u0006\u0010\u001b\u001a\u00020\tH\u0016J;\u0010%\u001a\b\u0012\u0004\u0012\u00028\u00000\u00022\u000e\u0010\u0004\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00060\u00052\u0006\u0010\u0010\u001a\u00020\t2\u0006\u0010\u0019\u001a\u00020\t2\u0006\u0010\u001b\u001a\u00020\tH\u0002¢\u0006\u0002\u0010&J3\u0010'\u001a\b\u0012\u0004\u0012\u00028\u00000\u00022\u000e\u0010\u0004\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00060\u00052\u0006\u0010\u0010\u001a\u00020\t2\u0006\u0010\u0019\u001a\u00020\tH\u0002¢\u0006\u0002\u0010(J?\u0010)\u001a\f\u0012\u0006\u0012\u0004\u0018\u00010\u0006\u0018\u00010\u00052\u000e\u0010\u0004\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00060\u00052\u0006\u0010\u0019\u001a\u00020\t2\u0006\u0010\u001b\u001a\u00020\t2\u0006\u0010*\u001a\u00020\"H\u0002¢\u0006\u0002\u0010+J=\u0010,\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00060\u00052\u000e\u0010\u0004\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00060\u00052\u0006\u0010\u0019\u001a\u00020\t2\u0006\u0010\u001b\u001a\u00020\t2\u0006\u0010*\u001a\u00020\"H\u0002¢\u0006\u0002\u0010+J\"\u0010-\u001a\b\u0012\u0004\u0012\u00028\u00000\u00022\u0012\u0010.\u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u0002000/H\u0016J\u000e\u00101\u001a\b\u0012\u0004\u0012\u00028\u000002H\u0016J\u0016\u00103\u001a\b\u0012\u0004\u0012\u00028\u0000042\u0006\u0010\u001b\u001a\u00020\tH\u0016J\u001d\u00105\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00060\u00052\u0006\u0010\u001b\u001a\u00020\tH\u0002¢\u0006\u0002\u00106J\u0016\u00107\u001a\u00028\u00002\u0006\u0010\u001b\u001a\u00020\tH\u0096\u0002¢\u0006\u0002\u00108J#\u00109\u001a\b\u0012\u0004\u0012\u00028\u00000\u00022\u0006\u0010\u001b\u001a\u00020\t2\u0006\u0010\u0012\u001a\u00028\u0000H\u0016¢\u0006\u0002\u0010\u001cJ?\u0010:\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00060\u00052\u000e\u0010\u0004\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00060\u00052\u0006\u0010\u0019\u001a\u00020\t2\u0006\u0010\u001b\u001a\u00020\t2\b\u0010;\u001a\u0004\u0018\u00010\u0006H\u0002¢\u0006\u0002\u0010<R\u0018\u0010\u0004\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00060\u0005X\u0082\u0004¢\u0006\u0004\n\u0002\u0010\rR\u0018\u0010\u0007\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00060\u0005X\u0082\u0004¢\u0006\u0004\n\u0002\u0010\rR\u0014\u0010\b\u001a\u00020\tX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000fR\u000e\u0010\n\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006="}, d2 = {"Lkotlinx/collections/immutable/implementations/immutableList/PersistentVector;", ExifInterface.LONGITUDE_EAST, "Lkotlinx/collections/immutable/PersistentList;", "Lkotlinx/collections/immutable/implementations/immutableList/AbstractPersistentList;", "root", "", "", "tail", "size", "", "rootShift", "<init>", "([Ljava/lang/Object;[Ljava/lang/Object;II)V", "[Ljava/lang/Object;", "getSize", "()I", "rootSize", "add", "element", "(Ljava/lang/Object;)Lkotlinx/collections/immutable/PersistentList;", "pushFilledTail", "filledTail", "newTail", "([Ljava/lang/Object;[Ljava/lang/Object;[Ljava/lang/Object;)Lkotlinx/collections/immutable/implementations/immutableList/PersistentVector;", "pushTail", "shift", "([Ljava/lang/Object;I[Ljava/lang/Object;)[Ljava/lang/Object;", FirebaseAnalytics.Param.INDEX, "(ILjava/lang/Object;)Lkotlinx/collections/immutable/PersistentList;", "insertIntoTail", "tailIndex", "([Ljava/lang/Object;ILjava/lang/Object;)Lkotlinx/collections/immutable/implementations/immutableList/PersistentVector;", "insertIntoRoot", "elementCarry", "Lkotlinx/collections/immutable/implementations/immutableList/ObjectRef;", "([Ljava/lang/Object;IILjava/lang/Object;Lkotlinx/collections/immutable/implementations/immutableList/ObjectRef;)[Ljava/lang/Object;", "removeAt", "removeFromTailAt", "([Ljava/lang/Object;III)Lkotlinx/collections/immutable/PersistentList;", "pullLastBufferFromRoot", "([Ljava/lang/Object;II)Lkotlinx/collections/immutable/PersistentList;", "pullLastBuffer", "tailCarry", "([Ljava/lang/Object;IILkotlinx/collections/immutable/implementations/immutableList/ObjectRef;)[Ljava/lang/Object;", "removeFromRootAt", "removeAll", "predicate", "Lkotlin/Function1;", "", "builder", "Lkotlinx/collections/immutable/implementations/immutableList/PersistentVectorBuilder;", "listIterator", "", "bufferFor", "(I)[Ljava/lang/Object;", "get", "(I)Ljava/lang/Object;", "set", "setInRoot", "e", "([Ljava/lang/Object;IILjava/lang/Object;)[Ljava/lang/Object;", "kotlinx-collections-immutable"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class PersistentVector<E> extends AbstractPersistentList<E> implements PersistentList<E> {
     private final Object[] root;
     private final int rootShift;
     private final int size;
     private final Object[] tail;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // java.util.Collection, java.util.List, kotlinx.collections.immutable.PersistentCollection
-    public /* bridge */ /* synthetic */ PersistentCollection add(Object obj) {
+    @Override
+    public PersistentCollection add(Object obj) {
         return add((PersistentVector<E>) obj);
     }
 
-    @Override // kotlin.collections.AbstractList, kotlin.collections.AbstractCollection
+    @Override
     public int getSize() {
         return this.size;
     }
@@ -43,14 +40,14 @@ public final class PersistentVector<E> extends AbstractPersistentList<E> impleme
         if (size() <= 32) {
             throw new IllegalArgumentException(("Trie-based persistent vector should have at least 33 elements, got " + size()).toString());
         }
-        CommonFunctionsKt.m11495assert(size() - UtilsKt.rootSize(size()) <= RangesKt.coerceAtMost(tail.length, 32));
+        CommonFunctionsKt.m11496assert(size() - UtilsKt.rootSize(size()) <= RangesKt.coerceAtMost(tail.length, 32));
     }
 
     private final int rootSize() {
         return UtilsKt.rootSize(size());
     }
 
-    @Override // java.util.Collection, java.util.List, kotlinx.collections.immutable.PersistentList, kotlinx.collections.immutable.PersistentCollection
+    @Override
     public PersistentList<E> add(E e) {
         int size = size() - rootSize();
         if (size < 32) {
@@ -73,29 +70,41 @@ public final class PersistentVector<E> extends AbstractPersistentList<E> impleme
         return new PersistentVector<>(pushTail(objArr, i, objArr2), objArr3, size() + 1, this.rootShift);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:5:0x0017, code lost:
-        if (r4 == null) goto L12;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private final Object[] pushTail(Object[] objArr, int i, Object[] objArr2) {
-        Object[] objArr3;
-        int indexSegment = UtilsKt.indexSegment(size() - 1, i);
-        if (objArr != null) {
-            objArr3 = Arrays.copyOf(objArr, 32);
-            Intrinsics.checkNotNullExpressionValue(objArr3, "copyOf(...)");
-        }
-        objArr3 = new Object[32];
-        if (i == 5) {
-            objArr3[indexSegment] = objArr2;
-            return objArr3;
-        }
-        objArr3[indexSegment] = pushTail((Object[]) objArr3[indexSegment], i - 5, objArr2);
-        return objArr3;
+    private final java.lang.Object[] pushTail(java.lang.Object[] r4, int r5, java.lang.Object[] r6) {
+        /*
+            r3 = this;
+            int r0 = r3.size()
+            int r0 = r0 + (-1)
+            int r0 = kotlinx.collections.immutable.implementations.immutableList.UtilsKt.indexSegment(r0, r5)
+            r1 = 32
+            if (r4 == 0) goto L19
+            java.lang.Object[] r4 = java.util.Arrays.copyOf(r4, r1)
+            java.lang.String r2 = "copyOf(...)"
+            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r4, r2)
+            if (r4 != 0) goto L1b
+        L19:
+            java.lang.Object[] r4 = new java.lang.Object[r1]
+        L1b:
+            r1 = 5
+            if (r5 != r1) goto L21
+            r4[r0] = r6
+            return r4
+        L21:
+            r2 = r4[r0]
+            java.lang.Object[] r2 = (java.lang.Object[]) r2
+            int r5 = r5 - r1
+            java.lang.Object[] r3 = r3.pushTail(r2, r5, r6)
+            r4[r0] = r3
+            return r4
+        */
+        throw new UnsupportedOperationException("Method not decompiled: kotlinx.collections.immutable.implementations.immutableList.PersistentVector.pushTail(java.lang.Object[], int, java.lang.Object[]):java.lang.Object[]");
     }
 
-    @Override // java.util.List, kotlinx.collections.immutable.PersistentList
+    @Override
     public PersistentList<E> add(int i, E e) {
         ListImplementation.checkPositionIndex$kotlinx_collections_immutable(i, size());
         if (i == size()) {
@@ -158,7 +167,7 @@ public final class PersistentVector<E> extends AbstractPersistentList<E> impleme
         return copyOf2;
     }
 
-    @Override // kotlinx.collections.immutable.PersistentList
+    @Override
     public PersistentList<E> removeAt(int i) {
         ListImplementation.checkElementIndex$kotlinx_collections_immutable(i, size());
         int rootSize = rootSize();
@@ -171,7 +180,7 @@ public final class PersistentVector<E> extends AbstractPersistentList<E> impleme
 
     private final PersistentList<E> removeFromTailAt(Object[] objArr, int i, int i2, int i3) {
         int size = size() - i;
-        CommonFunctionsKt.m11495assert(i3 < size);
+        CommonFunctionsKt.m11496assert(i3 < size);
         if (size == 1) {
             return pullLastBufferFromRoot(objArr, i, i2);
         }
@@ -264,7 +273,7 @@ public final class PersistentVector<E> extends AbstractPersistentList<E> impleme
         return copyOf2;
     }
 
-    @Override // kotlinx.collections.immutable.PersistentCollection
+    @Override
     public PersistentList<E> removeAll(Function1<? super E, Boolean> predicate) {
         Intrinsics.checkNotNullParameter(predicate, "predicate");
         PersistentVectorBuilder<E> builder = builder();
@@ -272,12 +281,12 @@ public final class PersistentVector<E> extends AbstractPersistentList<E> impleme
         return builder.build();
     }
 
-    @Override // kotlinx.collections.immutable.PersistentList, kotlinx.collections.immutable.PersistentCollection
+    @Override
     public PersistentVectorBuilder<E> builder() {
         return new PersistentVectorBuilder<>(this, this.root, this.tail, this.rootShift);
     }
 
-    @Override // kotlin.collections.AbstractList, java.util.List
+    @Override
     public ListIterator<E> listIterator(int i) {
         ListImplementation.checkPositionIndex$kotlinx_collections_immutable(i, size());
         return new PersistentVectorIterator(this.root, this.tail, i, size(), (this.rootShift / 5) + 1);
@@ -296,13 +305,13 @@ public final class PersistentVector<E> extends AbstractPersistentList<E> impleme
         return objArr;
     }
 
-    @Override // kotlin.collections.AbstractList, java.util.List
+    @Override
     public E get(int i) {
         ListImplementation.checkElementIndex$kotlinx_collections_immutable(i, size());
         return (E) bufferFor(i)[i & 31];
     }
 
-    @Override // kotlin.collections.AbstractList, java.util.List, androidx.compose.runtime.external.kotlinx.collections.immutable.PersistentList
+    @Override
     public PersistentList<E> set(int i, E e) {
         ListImplementation.checkElementIndex$kotlinx_collections_immutable(i, size());
         if (rootSize() <= i) {

@@ -6,7 +6,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
-/* loaded from: classes3.dex */
 public class DefaultLottieFetchResult implements LottieFetchResult {
     private final HttpURLConnection connection;
 
@@ -14,22 +13,22 @@ public class DefaultLottieFetchResult implements LottieFetchResult {
         this.connection = httpURLConnection;
     }
 
-    @Override // com.airbnb.lottie.network.LottieFetchResult
+    @Override
     public boolean isSuccessful() {
         return this.connection.getResponseCode() / 100 == 2;
     }
 
-    @Override // com.airbnb.lottie.network.LottieFetchResult
+    @Override
     public InputStream bodyByteStream() throws IOException {
         return this.connection.getInputStream();
     }
 
-    @Override // com.airbnb.lottie.network.LottieFetchResult
+    @Override
     public String contentType() {
         return this.connection.getContentType();
     }
 
-    @Override // com.airbnb.lottie.network.LottieFetchResult
+    @Override
     public String error() {
         try {
             if (isSuccessful()) {
@@ -42,7 +41,7 @@ public class DefaultLottieFetchResult implements LottieFetchResult {
         }
     }
 
-    @Override // java.io.Closeable, java.lang.AutoCloseable
+    @Override
     public void close() {
         this.connection.disconnect();
     }

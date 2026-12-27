@@ -3,7 +3,6 @@ package com.miami.game.core.firebase.notification;
 import com.miami.game.core.firebase.notification.data.MessagingRepository;
 import dagger.MembersInjector;
 import dagger.internal.Provider;
-/* loaded from: classes3.dex */
 public final class MessagingService_MembersInjector implements MembersInjector<MessagingService> {
     private final Provider<MessagingRepository> messagingRepositoryProvider;
 
@@ -11,7 +10,7 @@ public final class MessagingService_MembersInjector implements MembersInjector<M
         this.messagingRepositoryProvider = messagingRepositoryProvider;
     }
 
-    @Override // dagger.MembersInjector
+    @Override
     public void injectMembers(MessagingService instance) {
         injectMessagingRepository(instance, this.messagingRepositoryProvider.get());
     }

@@ -4,8 +4,6 @@ import android.os.RemoteException;
 import com.google.android.gms.common.Feature;
 import com.google.android.gms.common.api.internal.ListenerHolder;
 import com.google.android.gms.tasks.TaskCompletionSource;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class zah extends zad {
     public final ListenerHolder.ListenerKey zab;
 
@@ -14,7 +12,7 @@ public final class zah extends zad {
         this.zab = listenerKey;
     }
 
-    @Override // com.google.android.gms.common.api.internal.zac
+    @Override
     public final Feature[] zaa(zabk zabkVar) {
         zacd zacdVar = (zacd) zabkVar.zag().get(this.zab);
         if (zacdVar == null) {
@@ -23,13 +21,13 @@ public final class zah extends zad {
         return zacdVar.zaa.getRequiredFeatures();
     }
 
-    @Override // com.google.android.gms.common.api.internal.zac
+    @Override
     public final boolean zab(zabk zabkVar) {
         zacd zacdVar = (zacd) zabkVar.zag().get(this.zab);
         return zacdVar != null && zacdVar.zaa.zaa();
     }
 
-    @Override // com.google.android.gms.common.api.internal.zac
+    @Override
     public final int zac(zabk zabkVar) {
         zacd zacdVar = (zacd) zabkVar.zag().get(this.zab);
         if (zacdVar != null) {
@@ -38,11 +36,11 @@ public final class zah extends zad {
         return -1;
     }
 
-    @Override // com.google.android.gms.common.api.internal.zad, com.google.android.gms.common.api.internal.zai
-    public final /* bridge */ /* synthetic */ void zaf(zaaa zaaaVar, boolean z) {
+    @Override
+    public final void zaf(zaaa zaaaVar, boolean z) {
     }
 
-    @Override // com.google.android.gms.common.api.internal.zad
+    @Override
     public final void zah(zabk zabkVar) throws RemoteException {
         zacd zacdVar = (zacd) zabkVar.zag().remove(this.zab);
         if (zacdVar != null) {

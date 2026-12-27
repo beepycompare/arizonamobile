@@ -9,7 +9,6 @@ import android.widget.TextView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.arizona.promo.R;
-/* loaded from: classes6.dex */
 public final class ManagementItemBinding implements ViewBinding {
     public final View colorBottom;
     public final ImageView image;
@@ -23,7 +22,7 @@ public final class ManagementItemBinding implements ViewBinding {
         this.text = textView;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

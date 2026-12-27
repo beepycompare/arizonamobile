@@ -5,7 +5,6 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-/* loaded from: classes4.dex */
 public final class QuantizerWu implements Quantizer {
     private static final int INDEX_BITS = 5;
     private static final int INDEX_COUNT = 33;
@@ -17,9 +16,7 @@ public final class QuantizerWu implements Quantizer {
     int[] momentsR;
     int[] weights;
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public enum Direction {
+    private enum Direction {
         RED,
         GREEN,
         BLUE
@@ -29,7 +26,7 @@ public final class QuantizerWu implements Quantizer {
         return (i << 10) + (i << 6) + i + (i2 << 5) + i2 + i3;
     }
 
-    @Override // com.google.android.material.color.utilities.Quantizer
+    @Override
     public QuantizerResult quantize(int[] iArr, int i) {
         constructHistogram(new QuantizerMap().quantize(iArr, i).colorToCount);
         createMoments();
@@ -312,9 +309,7 @@ public final class QuantizerWu implements Quantizer {
         return i2 + i3;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class MaximizeResult {
+    private static final class MaximizeResult {
         int cutLocation;
         double maximum;
 
@@ -324,9 +319,7 @@ public final class QuantizerWu implements Quantizer {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class CreateBoxesResult {
+    private static final class CreateBoxesResult {
         int resultCount;
 
         CreateBoxesResult(int i, int i2) {
@@ -334,9 +327,7 @@ public final class QuantizerWu implements Quantizer {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class Box {
+    private static final class Box {
         int b0;
         int b1;
         int g0;

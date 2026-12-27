@@ -23,12 +23,9 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function4;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: NewsContent.kt */
 @Metadata(d1 = {"\u0000$\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\u001a;\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\u0012\u0010\u0004\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u00010\u0005H\u0001b\u0002\b\bb\f\b\t\u0012\b\b\n\u0012\u0004\b\b(\u000b¢\u0006\u0002\u0010\u0007¨\u0006\f"}, d2 = {"NewsContent", "", "uiState", "Lcom/miami/game/feature/home/ui/model/HomeUiState;", "onClickNews", "Lkotlin/Function1;", "", "(Lcom/miami/game/feature/home/ui/model/HomeUiState;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;I)V", "Landroidx/compose/runtime/Composable;", "Landroidx/compose/runtime/ComposableTarget;", "applier", "androidx.compose.ui.UiComposable", "home"}, k = 2, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class NewsContentKt {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit NewsContent$lambda$1(HomeUiState homeUiState, Function1 function1, int i, Composer composer, int i2) {
+    static final Unit NewsContent$lambda$1(HomeUiState homeUiState, Function1 function1, int i, Composer composer, int i2) {
         NewsContent(homeUiState, function1, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
@@ -61,8 +58,8 @@ public final class NewsContentKt {
             boolean z = ((i2 & 14) == 4) | ((i2 & 112) == 32);
             Object rememberedValue = startRestartGroup.rememberedValue();
             if (z || rememberedValue == Composer.Companion.getEmpty()) {
-                rememberedValue = new Function1() { // from class: com.miami.game.feature.home.ui.compose.NewsContentKt$$ExternalSyntheticLambda0
-                    @Override // kotlin.jvm.functions.Function1
+                rememberedValue = new Function1() {
+                    @Override
                     public final Object invoke(Object obj) {
                         Unit NewsContent$lambda$0$0;
                         NewsContent$lambda$0$0 = NewsContentKt.NewsContent$lambda$0$0(HomeUiState.this, onClickNews, (LazyListScope) obj);
@@ -79,8 +76,8 @@ public final class NewsContentKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: com.miami.game.feature.home.ui.compose.NewsContentKt$$ExternalSyntheticLambda1
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return NewsContentKt.NewsContent$lambda$1(HomeUiState.this, onClickNews, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -88,33 +85,32 @@ public final class NewsContentKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit NewsContent$lambda$0$0(HomeUiState homeUiState, final Function1 function1, LazyListScope LazyColumn) {
         Intrinsics.checkNotNullParameter(LazyColumn, "$this$LazyColumn");
         final List<NewsModel> newsList = homeUiState.getNewsList();
-        final NewsContentKt$NewsContent$lambda$0$0$$inlined$items$default$1 newsContentKt$NewsContent$lambda$0$0$$inlined$items$default$1 = new Function1() { // from class: com.miami.game.feature.home.ui.compose.NewsContentKt$NewsContent$lambda$0$0$$inlined$items$default$1
-            @Override // kotlin.jvm.functions.Function1
+        final NewsContentKt$NewsContent$lambda$0$0$$inlined$items$default$1 newsContentKt$NewsContent$lambda$0$0$$inlined$items$default$1 = new Function1() {
+            @Override
             public final Void invoke(NewsModel newsModel) {
                 return null;
             }
 
-            @Override // kotlin.jvm.functions.Function1
-            public /* bridge */ /* synthetic */ Object invoke(Object obj) {
+            @Override
+            public Object invoke(Object obj) {
                 return invoke((NewsModel) obj);
             }
         };
-        LazyColumn.items(newsList.size(), null, new Function1<Integer, Object>() { // from class: com.miami.game.feature.home.ui.compose.NewsContentKt$NewsContent$lambda$0$0$$inlined$items$default$3
-            @Override // kotlin.jvm.functions.Function1
-            public /* bridge */ /* synthetic */ Object invoke(Integer num) {
+        LazyColumn.items(newsList.size(), null, new Function1<Integer, Object>() {
+            @Override
+            public Object invoke(Integer num) {
                 return invoke(num.intValue());
             }
 
             public final Object invoke(int i) {
                 return Function1.this.invoke(newsList.get(i));
             }
-        }, ComposableLambdaKt.composableLambdaInstance(802480018, true, new Function4<LazyItemScope, Integer, Composer, Integer, Unit>() { // from class: com.miami.game.feature.home.ui.compose.NewsContentKt$NewsContent$lambda$0$0$$inlined$items$default$4
-            @Override // kotlin.jvm.functions.Function4
-            public /* bridge */ /* synthetic */ Unit invoke(LazyItemScope lazyItemScope, Integer num, Composer composer, Integer num2) {
+        }, ComposableLambdaKt.composableLambdaInstance(802480018, true, new Function4<LazyItemScope, Integer, Composer, Integer, Unit>() {
+            @Override
+            public Unit invoke(LazyItemScope lazyItemScope, Integer num, Composer composer, Integer num2) {
                 invoke(lazyItemScope, num.intValue(), composer, num2.intValue());
                 return Unit.INSTANCE;
             }

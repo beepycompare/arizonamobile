@@ -2,16 +2,13 @@ package com.google.android.gms.internal.measurement;
 
 import android.os.RemoteException;
 import java.util.Objects;
-/* compiled from: com.google.android.gms:play-services-measurement-sdk-api@@23.2.0 */
-/* loaded from: classes4.dex */
 abstract class zzeo implements Runnable {
     final long zzi;
     final long zzj;
     final boolean zzk;
-    final /* synthetic */ zzez zzl;
+    final zzez zzl;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzeo(zzez zzezVar, boolean z) {
+    zzeo(zzez zzezVar, boolean z) {
         Objects.requireNonNull(zzezVar);
         this.zzl = zzezVar;
         this.zzi = zzezVar.zza.currentTimeMillis();
@@ -19,7 +16,7 @@ abstract class zzeo implements Runnable {
         this.zzk = z;
     }
 
-    @Override // java.lang.Runnable
+    @Override
     public final void run() {
         if (this.zzl.zzR()) {
             zzb();

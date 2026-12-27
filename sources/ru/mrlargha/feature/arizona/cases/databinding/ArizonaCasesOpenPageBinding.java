@@ -10,7 +10,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.arizona.cases.R;
-/* loaded from: classes6.dex */
 public final class ArizonaCasesOpenPageBinding implements ViewBinding {
     public final ImageView caseImg;
     public final LinearLayout getContainer;
@@ -36,7 +35,7 @@ public final class ArizonaCasesOpenPageBinding implements ViewBinding {
         this.tvSchism = textView4;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

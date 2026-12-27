@@ -1,13 +1,10 @@
 package io.appmetrica.analytics.impl;
-/* loaded from: classes5.dex */
 public final class Lc {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final InterfaceC0369kb f650a;
+    public final InterfaceC0370kb f649a;
     public final Q7 b;
 
-    public Lc(InterfaceC0369kb interfaceC0369kb, Q7 q7) {
-        this.f650a = interfaceC0369kb;
+    public Lc(InterfaceC0370kb interfaceC0370kb, Q7 q7) {
+        this.f649a = interfaceC0370kb;
         this.b = q7;
     }
 }

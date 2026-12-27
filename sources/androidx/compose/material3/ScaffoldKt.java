@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.PaddingKt;
 import androidx.compose.foundation.layout.PaddingValues;
 import androidx.compose.foundation.layout.WindowInsets;
 import androidx.compose.foundation.layout.WindowInsetsKt;
-import androidx.compose.foundation.layout.WindowInsetsPaddingKt;
 import androidx.compose.material3.internal.MutableWindowInsets;
 import androidx.compose.runtime.Applier;
 import androidx.compose.runtime.ComposablesKt;
@@ -16,7 +15,6 @@ import androidx.compose.runtime.CompositionLocalMap;
 import androidx.compose.runtime.RecomposeScopeImplKt;
 import androidx.compose.runtime.ScopeUpdateScope;
 import androidx.compose.runtime.Updater;
-import androidx.compose.runtime.composer.linkbuffer.GroupFlagsKt;
 import androidx.compose.runtime.internal.ComposableLambda;
 import androidx.compose.runtime.internal.ComposableLambdaKt;
 import androidx.compose.ui.Alignment;
@@ -35,7 +33,6 @@ import androidx.compose.ui.unit.ConstraintsKt;
 import androidx.compose.ui.unit.Dp;
 import androidx.compose.ui.unit.LayoutDirection;
 import androidx.media3.exoplayer.RendererCapabilities;
-import androidx.profileinstaller.ProfileVerifier;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import java.util.List;
 import kotlin.Metadata;
@@ -46,410 +43,37 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: Scaffold.kt */
 @Metadata(d1 = {"\u0000B\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\b\u0002\u001a®\u0001\u0010\u0000\u001a\u00020\u00012\b\b\u0002\u0010\u0002\u001a\u00020\u00032\u0013\b\u0002\u0010\u0004\u001a\r\u0012\u0004\u0012\u00020\u00010\u0005¢\u0006\u0002\b\u00062\u0013\b\u0002\u0010\u0007\u001a\r\u0012\u0004\u0012\u00020\u00010\u0005¢\u0006\u0002\b\u00062\u0013\b\u0002\u0010\b\u001a\r\u0012\u0004\u0012\u00020\u00010\u0005¢\u0006\u0002\b\u00062\u0013\b\u0002\u0010\t\u001a\r\u0012\u0004\u0012\u00020\u00010\u0005¢\u0006\u0002\b\u00062\b\b\u0002\u0010\n\u001a\u00020\u000b2\b\b\u0002\u0010\f\u001a\u00020\r2\b\b\u0002\u0010\u000e\u001a\u00020\r2\b\b\u0002\u0010\u000f\u001a\u00020\u00102\u0017\u0010\u0011\u001a\u0013\u0012\u0004\u0012\u00020\u0013\u0012\u0004\u0012\u00020\u00010\u0012¢\u0006\u0002\b\u0006H\u0007¢\u0006\u0004\b\u0014\u0010\u0015\u001a\u0084\u0001\u0010\u0016\u001a\u00020\u00012\u0006\u0010\u0017\u001a\u00020\u000b2\u0011\u0010\u0004\u001a\r\u0012\u0004\u0012\u00020\u00010\u0005¢\u0006\u0002\b\u00062\u0017\u0010\u0011\u001a\u0013\u0012\u0004\u0012\u00020\u0013\u0012\u0004\u0012\u00020\u00010\u0012¢\u0006\u0002\b\u00062\u0011\u0010\u0018\u001a\r\u0012\u0004\u0012\u00020\u00010\u0005¢\u0006\u0002\b\u00062\u0011\u0010\u0019\u001a\r\u0012\u0004\u0012\u00020\u00010\u0005¢\u0006\u0002\b\u00062\u0006\u0010\u000f\u001a\u00020\u00102\u0011\u0010\u0007\u001a\r\u0012\u0004\u0012\u00020\u00010\u0005¢\u0006\u0002\b\u0006H\u0003¢\u0006\u0004\b\u001a\u0010\u001b\"\u0010\u0010\u001c\u001a\u00020\u001dX\u0082\u0004¢\u0006\u0004\n\u0002\u0010\u001e¨\u0006\u001f"}, d2 = {"Scaffold", "", "modifier", "Landroidx/compose/ui/Modifier;", "topBar", "Lkotlin/Function0;", "Landroidx/compose/runtime/Composable;", "bottomBar", "snackbarHost", "floatingActionButton", "floatingActionButtonPosition", "Landroidx/compose/material3/FabPosition;", "containerColor", "Landroidx/compose/ui/graphics/Color;", "contentColor", "contentWindowInsets", "Landroidx/compose/foundation/layout/WindowInsets;", FirebaseAnalytics.Param.CONTENT, "Lkotlin/Function1;", "Landroidx/compose/foundation/layout/PaddingValues;", "Scaffold-TvnljyQ", "(Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;IJJLandroidx/compose/foundation/layout/WindowInsets;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V", "ScaffoldLayout", "fabPosition", "snackbar", "fab", "ScaffoldLayout-FMILGgc", "(ILkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Landroidx/compose/foundation/layout/WindowInsets;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;I)V", "FabSpacing", "Landroidx/compose/ui/unit/Dp;", "F", "material3"}, k = 2, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class ScaffoldKt {
     private static final float FabSpacing = Dp.m8160constructorimpl(16.0f);
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit ScaffoldLayout_FMILGgc$lambda$16(int i, Function2 function2, Function3 function3, Function2 function22, Function2 function23, WindowInsets windowInsets, Function2 function24, int i2, Composer composer, int i3) {
+    static final Unit ScaffoldLayout_FMILGgc$lambda$16(int i, Function2 function2, Function3 function3, Function2 function22, Function2 function23, WindowInsets windowInsets, Function2 function24, int i2, Composer composer, int i3) {
         m2851ScaffoldLayoutFMILGgc(i, function2, function3, function22, function23, windowInsets, function24, composer, RecomposeScopeImplKt.updateChangedFlags(i2 | 1));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit Scaffold_TvnljyQ$lambda$3(Modifier modifier, Function2 function2, Function2 function22, Function2 function23, Function2 function24, int i, long j, long j2, WindowInsets windowInsets, Function3 function3, int i2, int i3, Composer composer, int i4) {
+    static final Unit Scaffold_TvnljyQ$lambda$3(Modifier modifier, Function2 function2, Function2 function22, Function2 function23, Function2 function24, int i, long j, long j2, WindowInsets windowInsets, Function3 function3, int i2, int i3, Composer composer, int i4) {
         m2850ScaffoldTvnljyQ(modifier, function2, function22, function23, function24, i, j, j2, windowInsets, function3, composer, RecomposeScopeImplKt.updateChangedFlags(i2 | 1), i3);
         return Unit.INSTANCE;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:100:0x011f  */
-    /* JADX WARN: Removed duplicated region for block: B:101:0x0122  */
-    /* JADX WARN: Removed duplicated region for block: B:111:0x0142  */
-    /* JADX WARN: Removed duplicated region for block: B:112:0x0144  */
-    /* JADX WARN: Removed duplicated region for block: B:115:0x014d  */
-    /* JADX WARN: Removed duplicated region for block: B:195:0x02ec  */
-    /* JADX WARN: Removed duplicated region for block: B:198:0x0305  */
-    /* JADX WARN: Removed duplicated region for block: B:200:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:26:0x0050  */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x0053  */
-    /* JADX WARN: Removed duplicated region for block: B:37:0x006c  */
-    /* JADX WARN: Removed duplicated region for block: B:38:0x006f  */
-    /* JADX WARN: Removed duplicated region for block: B:48:0x0088  */
-    /* JADX WARN: Removed duplicated region for block: B:49:0x008b  */
-    /* JADX WARN: Removed duplicated region for block: B:59:0x00a6  */
-    /* JADX WARN: Removed duplicated region for block: B:60:0x00ab  */
-    /* JADX WARN: Removed duplicated region for block: B:69:0x00c4  */
-    /* JADX WARN: Removed duplicated region for block: B:76:0x00da  */
-    /* JADX WARN: Removed duplicated region for block: B:79:0x00e4  */
-    /* JADX WARN: Removed duplicated region for block: B:86:0x00f7  */
-    /* JADX WARN: Removed duplicated region for block: B:89:0x0101  */
-    /* JADX WARN: Removed duplicated region for block: B:97:0x0117  */
-    /* renamed from: Scaffold-TvnljyQ  reason: not valid java name */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final void m2850ScaffoldTvnljyQ(Modifier modifier, Function2<? super Composer, ? super Integer, Unit> function2, Function2<? super Composer, ? super Integer, Unit> function22, Function2<? super Composer, ? super Integer, Unit> function23, Function2<? super Composer, ? super Integer, Unit> function24, int i, long j, long j2, WindowInsets windowInsets, final Function3<? super PaddingValues, ? super Composer, ? super Integer, Unit> function3, Composer composer, final int i2, final int i3) {
-        int i4;
-        Object obj;
-        int i5;
-        Object obj2;
-        int i6;
-        Object obj3;
-        int i7;
-        Object obj4;
-        int i8;
-        int i9;
-        Composer composer2;
-        final Modifier modifier2;
-        final WindowInsets windowInsets2;
-        final Function2<? super Composer, ? super Integer, Unit> function25;
-        final Function2<? super Composer, ? super Integer, Unit> function26;
-        final Function2<? super Composer, ? super Integer, Unit> function27;
-        final Function2<? super Composer, ? super Integer, Unit> function28;
-        final int i10;
-        final long j3;
-        final long j4;
-        ScopeUpdateScope endRestartGroup;
-        Modifier.Companion companion;
-        Function2<Composer, Integer, Unit> m2388getLambda$39202156$material3;
-        Function2<Composer, Integer, Unit> lambda$1582488484$material3;
-        Function2<Composer, Integer, Unit> lambda$414328099$material3;
-        Function2<Composer, Integer, Unit> m2387getLambda$1514016380$material3;
-        int m2538getEndERTFSPs;
-        int i11;
-        long j5;
-        long j6;
-        final WindowInsets windowInsets3;
-        int i12;
-        long j7;
-        int i13;
-        int i14;
-        Composer startRestartGroup = composer.startRestartGroup(-1211482744);
-        ComposerKt.sourceInformation(startRestartGroup, "C(Scaffold)N(modifier,topBar,bottomBar,snackbarHost,floatingActionButton,floatingActionButtonPosition:c#material3.FabPosition,containerColor:c#ui.graphics.Color,contentColor:c#ui.graphics.Color,contentWindowInsets,content)94@4873L74,97@5031L224,103@5332L315,95@4952L695:Scaffold.kt#uh7d8r");
-        int i15 = i3 & 1;
-        if (i15 != 0) {
-            i4 = i2 | 6;
-        } else if ((i2 & 6) == 0) {
-            i4 = (startRestartGroup.changed(modifier) ? 4 : 2) | i2;
-        } else {
-            i4 = i2;
-        }
-        int i16 = i3 & 2;
-        if (i16 != 0) {
-            i4 |= 48;
-        } else if ((i2 & 48) == 0) {
-            obj = function2;
-            i4 |= startRestartGroup.changedInstance(obj) ? 32 : 16;
-            i5 = i3 & 4;
-            if (i5 == 0) {
-                i4 |= RendererCapabilities.DECODER_SUPPORT_MASK;
-            } else if ((i2 & RendererCapabilities.DECODER_SUPPORT_MASK) == 0) {
-                obj2 = function22;
-                i4 |= startRestartGroup.changedInstance(obj2) ? 256 : 128;
-                i6 = i3 & 8;
-                if (i6 != 0) {
-                    i4 |= 3072;
-                } else if ((i2 & 3072) == 0) {
-                    obj3 = function23;
-                    i4 |= startRestartGroup.changedInstance(obj3) ? 2048 : 1024;
-                    i7 = i3 & 16;
-                    if (i7 == 0) {
-                        i4 |= 24576;
-                    } else if ((i2 & 24576) == 0) {
-                        obj4 = function24;
-                        i4 |= startRestartGroup.changedInstance(obj4) ? 16384 : 8192;
-                        i8 = i3 & 32;
-                        if (i8 != 0) {
-                            i4 |= ProfileVerifier.CompilationStatus.RESULT_CODE_ERROR_CANT_WRITE_PROFILE_VERIFICATION_RESULT_CACHE_FILE;
-                        } else if ((i2 & ProfileVerifier.CompilationStatus.RESULT_CODE_ERROR_CANT_WRITE_PROFILE_VERIFICATION_RESULT_CACHE_FILE) == 0) {
-                            i4 |= startRestartGroup.changed(i) ? 131072 : 65536;
-                        }
-                        if ((i2 & 1572864) == 0) {
-                            i9 = i15;
-                            i4 |= ((i3 & 64) == 0 && startRestartGroup.changed(j)) ? 1048576 : 524288;
-                        } else {
-                            i9 = i15;
-                        }
-                        if ((i2 & 12582912) == 0) {
-                            i4 |= ((i3 & 128) == 0 && startRestartGroup.changed(j2)) ? 8388608 : 4194304;
-                        }
-                        if ((i2 & 100663296) == 0) {
-                            if ((i3 & 256) == 0 && startRestartGroup.changed(windowInsets)) {
-                                i14 = 67108864;
-                                i4 |= i14;
-                            }
-                            i14 = GroupFlagsKt.HasAuxSlotFlag;
-                            i4 |= i14;
-                        }
-                        if ((i3 & 512) != 0) {
-                            i4 |= 805306368;
-                        } else if ((i2 & 805306368) == 0) {
-                            i4 |= startRestartGroup.changedInstance(function3) ? 536870912 : 268435456;
-                            if (!startRestartGroup.shouldExecute((i4 & 306783379) == 306783378, i4 & 1)) {
-                                startRestartGroup.startDefaults();
-                                ComposerKt.sourceInformation(startRestartGroup, "89@4637L11,90@4687L31,91@4777L19");
-                                if ((i2 & 1) != 0 && !startRestartGroup.getDefaultsInvalid()) {
-                                    startRestartGroup.skipToGroupEnd();
-                                    if ((i3 & 64) != 0) {
-                                        i4 &= -3670017;
-                                    }
-                                    if ((i3 & 128) != 0) {
-                                        i4 &= -29360129;
-                                    }
-                                    if ((i3 & 256) != 0) {
-                                        i4 &= -234881025;
-                                    }
-                                    companion = modifier;
-                                    m2538getEndERTFSPs = i;
-                                    j5 = j;
-                                    m2388getLambda$39202156$material3 = obj;
-                                    lambda$1582488484$material3 = obj2;
-                                    lambda$414328099$material3 = obj3;
-                                    m2387getLambda$1514016380$material3 = obj4;
-                                    i12 = 100663296;
-                                    j7 = j2;
-                                    windowInsets3 = windowInsets;
-                                } else {
-                                    companion = i9 != 0 ? Modifier.Companion : modifier;
-                                    m2388getLambda$39202156$material3 = i16 != 0 ? ComposableSingletons$ScaffoldKt.INSTANCE.m2388getLambda$39202156$material3() : obj;
-                                    lambda$1582488484$material3 = i5 != 0 ? ComposableSingletons$ScaffoldKt.INSTANCE.getLambda$1582488484$material3() : obj2;
-                                    lambda$414328099$material3 = i6 != 0 ? ComposableSingletons$ScaffoldKt.INSTANCE.getLambda$414328099$material3() : obj3;
-                                    m2387getLambda$1514016380$material3 = i7 != 0 ? ComposableSingletons$ScaffoldKt.INSTANCE.m2387getLambda$1514016380$material3() : obj4;
-                                    m2538getEndERTFSPs = i8 != 0 ? FabPosition.Companion.m2538getEndERTFSPs() : i;
-                                    if ((i3 & 64) != 0) {
-                                        i4 &= -3670017;
-                                        i11 = -29360129;
-                                        j5 = MaterialTheme.INSTANCE.getColorScheme(startRestartGroup, 6).m2297getBackground0d7_KjU();
-                                    } else {
-                                        i11 = -29360129;
-                                        j5 = j;
-                                    }
-                                    if ((i3 & 128) != 0) {
-                                        j6 = ColorSchemeKt.m2347contentColorForek8zF_U(j5, startRestartGroup, (i4 >> 18) & 14);
-                                        i4 &= i11;
-                                    } else {
-                                        j6 = j2;
-                                    }
-                                    if ((i3 & 256) != 0) {
-                                        windowInsets3 = ScaffoldDefaults.INSTANCE.getContentWindowInsets(startRestartGroup, 6);
-                                        i4 &= -234881025;
-                                    } else {
-                                        windowInsets3 = windowInsets;
-                                    }
-                                    i12 = 100663296;
-                                    j7 = j6;
-                                }
-                                startRestartGroup.endDefaults();
-                                if (ComposerKt.isTraceInProgress()) {
-                                    i13 = i12;
-                                    ComposerKt.traceEventStart(-1211482744, i4, -1, "androidx.compose.material3.Scaffold (Scaffold.kt:93)");
-                                } else {
-                                    i13 = i12;
-                                }
-                                ComposerKt.sourceInformationMarkerStart(startRestartGroup, -298760782, "CC(remember):Scaffold.kt#9igjgp");
-                                int i17 = (234881024 & i4) ^ i13;
-                                boolean z = (i17 > 67108864 && startRestartGroup.changed(windowInsets3)) || (i4 & i13) == 67108864;
-                                Object rememberedValue = startRestartGroup.rememberedValue();
-                                if (z || rememberedValue == Composer.Companion.getEmpty()) {
-                                    rememberedValue = new MutableWindowInsets(windowInsets3);
-                                    startRestartGroup.updateRememberedValue(rememberedValue);
-                                }
-                                final MutableWindowInsets mutableWindowInsets = (MutableWindowInsets) rememberedValue;
-                                ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-                                long j8 = j5;
-                                ComposerKt.sourceInformationMarkerStart(startRestartGroup, -298755576, "CC(remember):Scaffold.kt#9igjgp");
-                                boolean changed = startRestartGroup.changed(mutableWindowInsets) | ((i17 > 67108864 && startRestartGroup.changed(windowInsets3)) || (i4 & i13) == 67108864);
-                                Object rememberedValue2 = startRestartGroup.rememberedValue();
-                                if (changed || rememberedValue2 == Composer.Companion.getEmpty()) {
-                                    rememberedValue2 = new Function1() { // from class: androidx.compose.material3.ScaffoldKt$$ExternalSyntheticLambda0
-                                        @Override // kotlin.jvm.functions.Function1
-                                        public final Object invoke(Object obj5) {
-                                            return ScaffoldKt.Scaffold_TvnljyQ$lambda$2$lambda$1(MutableWindowInsets.this, windowInsets3, (WindowInsets) obj5);
-                                        }
-                                    };
-                                    startRestartGroup.updateRememberedValue(rememberedValue2);
-                                }
-                                ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-                                final Function2<? super Composer, ? super Integer, Unit> function29 = m2388getLambda$39202156$material3;
-                                final Function2<? super Composer, ? super Integer, Unit> function210 = lambda$1582488484$material3;
-                                final Function2<? super Composer, ? super Integer, Unit> function211 = lambda$414328099$material3;
-                                final Function2<? super Composer, ? super Integer, Unit> function212 = m2387getLambda$1514016380$material3;
-                                final int i18 = m2538getEndERTFSPs;
-                                int i19 = i4 >> 12;
-                                composer2 = startRestartGroup;
-                                SurfaceKt.m3014SurfaceT9BRK9s(WindowInsetsPaddingKt.onConsumedWindowInsetsChanged(companion, (Function1) rememberedValue2), null, j8, j7, 0.0f, 0.0f, null, ComposableLambdaKt.rememberComposableLambda(848889571, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.ScaffoldKt$Scaffold$2
-                                    @Override // kotlin.jvm.functions.Function2
-                                    public /* bridge */ /* synthetic */ Unit invoke(Composer composer3, Integer num) {
-                                        invoke(composer3, num.intValue());
-                                        return Unit.INSTANCE;
-                                    }
-
-                                    public final void invoke(Composer composer3, int i20) {
-                                        ComposerKt.sourceInformation(composer3, "C104@5342L299:Scaffold.kt#uh7d8r");
-                                        if (composer3.shouldExecute((i20 & 3) != 2, i20 & 1)) {
-                                            if (ComposerKt.isTraceInProgress()) {
-                                                ComposerKt.traceEventStart(848889571, i20, -1, "androidx.compose.material3.Scaffold.<anonymous> (Scaffold.kt:104)");
-                                            }
-                                            ScaffoldKt.m2851ScaffoldLayoutFMILGgc(i18, function29, function3, function211, function212, mutableWindowInsets, function210, composer3, 0);
-                                            if (ComposerKt.isTraceInProgress()) {
-                                                ComposerKt.traceEventEnd();
-                                                return;
-                                            }
-                                            return;
-                                        }
-                                        composer3.skipToGroupEnd();
-                                    }
-                                }, startRestartGroup, 54), composer2, (i19 & 896) | 12582912 | (i19 & 7168), 114);
-                                if (ComposerKt.isTraceInProgress()) {
-                                    ComposerKt.traceEventEnd();
-                                }
-                                modifier2 = companion;
-                                function25 = m2388getLambda$39202156$material3;
-                                function26 = lambda$1582488484$material3;
-                                function27 = lambda$414328099$material3;
-                                function28 = m2387getLambda$1514016380$material3;
-                                i10 = m2538getEndERTFSPs;
-                                windowInsets2 = windowInsets3;
-                                j3 = j8;
-                                j4 = j7;
-                            } else {
-                                composer2 = startRestartGroup;
-                                composer2.skipToGroupEnd();
-                                modifier2 = modifier;
-                                windowInsets2 = windowInsets;
-                                function25 = obj;
-                                function26 = obj2;
-                                function27 = obj3;
-                                function28 = obj4;
-                                i10 = i;
-                                j3 = j;
-                                j4 = j2;
-                            }
-                            endRestartGroup = composer2.endRestartGroup();
-                            if (endRestartGroup == null) {
-                                endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.material3.ScaffoldKt$$ExternalSyntheticLambda1
-                                    @Override // kotlin.jvm.functions.Function2
-                                    public final Object invoke(Object obj5, Object obj6) {
-                                        return ScaffoldKt.Scaffold_TvnljyQ$lambda$3(Modifier.this, function25, function26, function27, function28, i10, j3, j4, windowInsets2, function3, i2, i3, (Composer) obj5, ((Integer) obj6).intValue());
-                                    }
-                                });
-                                return;
-                            }
-                            return;
-                        }
-                        if (!startRestartGroup.shouldExecute((i4 & 306783379) == 306783378, i4 & 1)) {
-                        }
-                        endRestartGroup = composer2.endRestartGroup();
-                        if (endRestartGroup == null) {
-                        }
-                    }
-                    obj4 = function24;
-                    i8 = i3 & 32;
-                    if (i8 != 0) {
-                    }
-                    if ((i2 & 1572864) == 0) {
-                    }
-                    if ((i2 & 12582912) == 0) {
-                    }
-                    if ((i2 & 100663296) == 0) {
-                    }
-                    if ((i3 & 512) != 0) {
-                    }
-                    if (!startRestartGroup.shouldExecute((i4 & 306783379) == 306783378, i4 & 1)) {
-                    }
-                    endRestartGroup = composer2.endRestartGroup();
-                    if (endRestartGroup == null) {
-                    }
-                }
-                obj3 = function23;
-                i7 = i3 & 16;
-                if (i7 == 0) {
-                }
-                obj4 = function24;
-                i8 = i3 & 32;
-                if (i8 != 0) {
-                }
-                if ((i2 & 1572864) == 0) {
-                }
-                if ((i2 & 12582912) == 0) {
-                }
-                if ((i2 & 100663296) == 0) {
-                }
-                if ((i3 & 512) != 0) {
-                }
-                if (!startRestartGroup.shouldExecute((i4 & 306783379) == 306783378, i4 & 1)) {
-                }
-                endRestartGroup = composer2.endRestartGroup();
-                if (endRestartGroup == null) {
-                }
-            }
-            obj2 = function22;
-            i6 = i3 & 8;
-            if (i6 != 0) {
-            }
-            obj3 = function23;
-            i7 = i3 & 16;
-            if (i7 == 0) {
-            }
-            obj4 = function24;
-            i8 = i3 & 32;
-            if (i8 != 0) {
-            }
-            if ((i2 & 1572864) == 0) {
-            }
-            if ((i2 & 12582912) == 0) {
-            }
-            if ((i2 & 100663296) == 0) {
-            }
-            if ((i3 & 512) != 0) {
-            }
-            if (!startRestartGroup.shouldExecute((i4 & 306783379) == 306783378, i4 & 1)) {
-            }
-            endRestartGroup = composer2.endRestartGroup();
-            if (endRestartGroup == null) {
-            }
-        }
-        obj = function2;
-        i5 = i3 & 4;
-        if (i5 == 0) {
-        }
-        obj2 = function22;
-        i6 = i3 & 8;
-        if (i6 != 0) {
-        }
-        obj3 = function23;
-        i7 = i3 & 16;
-        if (i7 == 0) {
-        }
-        obj4 = function24;
-        i8 = i3 & 32;
-        if (i8 != 0) {
-        }
-        if ((i2 & 1572864) == 0) {
-        }
-        if ((i2 & 12582912) == 0) {
-        }
-        if ((i2 & 100663296) == 0) {
-        }
-        if ((i3 & 512) != 0) {
-        }
-        if (!startRestartGroup.shouldExecute((i4 & 306783379) == 306783378, i4 & 1)) {
-        }
-        endRestartGroup = composer2.endRestartGroup();
-        if (endRestartGroup == null) {
-        }
+    public static final void m2850ScaffoldTvnljyQ(androidx.compose.ui.Modifier r28, kotlin.jvm.functions.Function2<? super androidx.compose.runtime.Composer, ? super java.lang.Integer, kotlin.Unit> r29, kotlin.jvm.functions.Function2<? super androidx.compose.runtime.Composer, ? super java.lang.Integer, kotlin.Unit> r30, kotlin.jvm.functions.Function2<? super androidx.compose.runtime.Composer, ? super java.lang.Integer, kotlin.Unit> r31, kotlin.jvm.functions.Function2<? super androidx.compose.runtime.Composer, ? super java.lang.Integer, kotlin.Unit> r32, int r33, long r34, long r36, androidx.compose.foundation.layout.WindowInsets r38, final kotlin.jvm.functions.Function3<? super androidx.compose.foundation.layout.PaddingValues, ? super androidx.compose.runtime.Composer, ? super java.lang.Integer, kotlin.Unit> r39, androidx.compose.runtime.Composer r40, final int r41, final int r42) {
+        /*
+            Method dump skipped, instructions count: 784
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.material3.ScaffoldKt.m2850ScaffoldTvnljyQ(androidx.compose.ui.Modifier, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, int, long, long, androidx.compose.foundation.layout.WindowInsets, kotlin.jvm.functions.Function3, androidx.compose.runtime.Composer, int, int):void");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit Scaffold_TvnljyQ$lambda$2$lambda$1(MutableWindowInsets mutableWindowInsets, WindowInsets windowInsets, WindowInsets windowInsets2) {
+    static final Unit Scaffold_TvnljyQ$lambda$2$lambda$1(MutableWindowInsets mutableWindowInsets, WindowInsets windowInsets, WindowInsets windowInsets2) {
         mutableWindowInsets.setInsets(WindowInsetsKt.exclude(windowInsets, windowInsets2));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: ScaffoldLayout-FMILGgc  reason: not valid java name */
     public static final void m2851ScaffoldLayoutFMILGgc(final int i, final Function2<? super Composer, ? super Integer, Unit> function2, final Function3<? super PaddingValues, ? super Composer, ? super Integer, Unit> function3, final Function2<? super Composer, ? super Integer, Unit> function22, final Function2<? super Composer, ? super Integer, Unit> function23, final WindowInsets windowInsets, final Function2<? super Composer, ? super Integer, Unit> function24, Composer composer, final int i2) {
         int i3;
         ScaffoldKt$ScaffoldLayout$contentPadding$1$1 scaffoldKt$ScaffoldLayout$contentPadding$1$1;
@@ -499,9 +123,9 @@ public final class ScaffoldKt {
             boolean z = (i3 & 112) == 32;
             ComposableLambda rememberedValue2 = startRestartGroup.rememberedValue();
             if (z || rememberedValue2 == Composer.Companion.getEmpty()) {
-                rememberedValue2 = ComposableLambdaKt.composableLambdaInstance(605195056, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.ScaffoldKt$ScaffoldLayout$topBarContent$1$1
-                    @Override // kotlin.jvm.functions.Function2
-                    public /* bridge */ /* synthetic */ Unit invoke(Composer composer2, Integer num) {
+                rememberedValue2 = ComposableLambdaKt.composableLambdaInstance(605195056, true, new Function2<Composer, Integer, Unit>() {
+                    @Override
+                    public Unit invoke(Composer composer2, Integer num) {
                         invoke(composer2, num.intValue());
                         return Unit.INSTANCE;
                     }
@@ -566,9 +190,9 @@ public final class ScaffoldKt {
             boolean z2 = (i3 & 7168) == 2048;
             ComposableLambda rememberedValue3 = startRestartGroup.rememberedValue();
             if (z2 || rememberedValue3 == Composer.Companion.getEmpty()) {
-                rememberedValue3 = ComposableLambdaKt.composableLambdaInstance(418899191, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.ScaffoldKt$ScaffoldLayout$snackbarContent$1$1
-                    @Override // kotlin.jvm.functions.Function2
-                    public /* bridge */ /* synthetic */ Unit invoke(Composer composer2, Integer num) {
+                rememberedValue3 = ComposableLambdaKt.composableLambdaInstance(418899191, true, new Function2<Composer, Integer, Unit>() {
+                    @Override
+                    public Unit invoke(Composer composer2, Integer num) {
                         invoke(composer2, num.intValue());
                         return Unit.INSTANCE;
                     }
@@ -633,9 +257,9 @@ public final class ScaffoldKt {
             boolean z3 = (57344 & i3) == 16384;
             ComposableLambda rememberedValue4 = startRestartGroup.rememberedValue();
             if (z3 || rememberedValue4 == Composer.Companion.getEmpty()) {
-                rememberedValue4 = ComposableLambdaKt.composableLambdaInstance(338600263, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.ScaffoldKt$ScaffoldLayout$fabContent$1$1
-                    @Override // kotlin.jvm.functions.Function2
-                    public /* bridge */ /* synthetic */ Unit invoke(Composer composer2, Integer num) {
+                rememberedValue4 = ComposableLambdaKt.composableLambdaInstance(338600263, true, new Function2<Composer, Integer, Unit>() {
+                    @Override
+                    public Unit invoke(Composer composer2, Integer num) {
                         invoke(composer2, num.intValue());
                         return Unit.INSTANCE;
                     }
@@ -701,9 +325,9 @@ public final class ScaffoldKt {
             ComposableLambda rememberedValue5 = startRestartGroup.rememberedValue();
             if (z4 || rememberedValue5 == Composer.Companion.getEmpty()) {
                 scaffoldKt$ScaffoldLayout$contentPadding$1$1 = scaffoldKt$ScaffoldLayout$contentPadding$1$12;
-                rememberedValue5 = ComposableLambdaKt.composableLambdaInstance(-1776388365, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.ScaffoldKt$ScaffoldLayout$bodyContent$1$1
-                    @Override // kotlin.jvm.functions.Function2
-                    public /* bridge */ /* synthetic */ Unit invoke(Composer composer2, Integer num) {
+                rememberedValue5 = ComposableLambdaKt.composableLambdaInstance(-1776388365, true, new Function2<Composer, Integer, Unit>() {
+                    @Override
+                    public Unit invoke(Composer composer2, Integer num) {
                         invoke(composer2, num.intValue());
                         return Unit.INSTANCE;
                     }
@@ -772,9 +396,9 @@ public final class ScaffoldKt {
             ComposableLambda rememberedValue6 = startRestartGroup.rememberedValue();
             if (z5 || rememberedValue6 == Composer.Companion.getEmpty()) {
                 i4 = 1;
-                rememberedValue6 = ComposableLambdaKt.composableLambdaInstance(-1731662488, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.ScaffoldKt$ScaffoldLayout$bottomBarContent$1$1
-                    @Override // kotlin.jvm.functions.Function2
-                    public /* bridge */ /* synthetic */ Unit invoke(Composer composer2, Integer num) {
+                rememberedValue6 = ComposableLambdaKt.composableLambdaInstance(-1731662488, true, new Function2<Composer, Integer, Unit>() {
+                    @Override
+                    public Unit invoke(Composer composer2, Integer num) {
                         invoke(composer2, num.intValue());
                         return Unit.INSTANCE;
                     }
@@ -844,8 +468,8 @@ public final class ScaffoldKt {
                 i5 = i4;
                 final ScaffoldKt$ScaffoldLayout$contentPadding$1$1 scaffoldKt$ScaffoldLayout$contentPadding$1$13 = scaffoldKt$ScaffoldLayout$contentPadding$1$1;
                 i6 = 0;
-                Function2 function210 = new Function2() { // from class: androidx.compose.material3.ScaffoldKt$$ExternalSyntheticLambda2
-                    @Override // kotlin.jvm.functions.Function2
+                Function2 function210 = new Function2() {
+                    @Override
                     public final Object invoke(Object obj, Object obj2) {
                         return ScaffoldKt.ScaffoldLayout_FMILGgc$lambda$15$lambda$14(WindowInsets.this, function25, function26, function27, i, function29, scaffoldKt$ScaffoldLayout$contentPadding$1$13, function28, (SubcomposeMeasureScope) obj, (Constraints) obj2);
                     }
@@ -864,8 +488,8 @@ public final class ScaffoldKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.material3.ScaffoldKt$$ExternalSyntheticLambda3
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return ScaffoldKt.ScaffoldLayout_FMILGgc$lambda$16(i, function2, function3, function22, function23, windowInsets, function24, i2, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -873,8 +497,7 @@ public final class ScaffoldKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final MeasureResult ScaffoldLayout_FMILGgc$lambda$15$lambda$14(final WindowInsets windowInsets, Function2 function2, Function2 function22, Function2 function23, int i, Function2 function24, ScaffoldKt$ScaffoldLayout$contentPadding$1$1 scaffoldKt$ScaffoldLayout$contentPadding$1$1, Function2 function25, final SubcomposeMeasureScope subcomposeMeasureScope, Constraints constraints) {
+    static final MeasureResult ScaffoldLayout_FMILGgc$lambda$15$lambda$14(final WindowInsets windowInsets, Function2 function2, Function2 function22, Function2 function23, int i, Function2 function24, ScaffoldKt$ScaffoldLayout$contentPadding$1$1 scaffoldKt$ScaffoldLayout$contentPadding$1$1, Function2 function25, final SubcomposeMeasureScope subcomposeMeasureScope, Constraints constraints) {
         int i2;
         int i3;
         int i4;
@@ -967,16 +590,15 @@ public final class ScaffoldKt {
         scaffoldKt$ScaffoldLayout$contentPadding$1$1.setPaddingHolder(PaddingKt.m1046PaddingValuesa9UjIt4(PaddingKt.calculateStartPadding(asPaddingValues, subcomposeMeasureScope.getLayoutDirection()), f, PaddingKt.calculateEndPadding(asPaddingValues, subcomposeMeasureScope.getLayoutDirection()), f2));
         final Placeable mo6818measureBRTryo05 = ((Measurable) CollectionsKt.first((List<? extends Object>) subcomposeMeasureScope.subcompose(ScaffoldLayoutContent.MainContent, function25))).mo6818measureBRTryo0(m8103copyZbe2FdA$default);
         final int i8 = i7;
-        return MeasureScope.layout$default(subcomposeMeasureScope, m8113getMaxWidthimpl, m8112getMaxHeightimpl, null, new Function1() { // from class: androidx.compose.material3.ScaffoldKt$$ExternalSyntheticLambda4
-            @Override // kotlin.jvm.functions.Function1
+        return MeasureScope.layout$default(subcomposeMeasureScope, m8113getMaxWidthimpl, m8112getMaxHeightimpl, null, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return ScaffoldKt.ScaffoldLayout_FMILGgc$lambda$15$lambda$14$lambda$13(Placeable.this, mo6818measureBRTryo0, mo6818measureBRTryo02, m8113getMaxWidthimpl, windowInsets, subcomposeMeasureScope, m8112getMaxHeightimpl, i8, mo6818measureBRTryo04, fabPlacement, mo6818measureBRTryo03, num2, (Placeable.PlacementScope) obj);
             }
         }, 4, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit ScaffoldLayout_FMILGgc$lambda$15$lambda$14$lambda$13(Placeable placeable, Placeable placeable2, Placeable placeable3, int i, WindowInsets windowInsets, SubcomposeMeasureScope subcomposeMeasureScope, int i2, int i3, Placeable placeable4, FabPlacement fabPlacement, Placeable placeable5, Integer num, Placeable.PlacementScope placementScope) {
+    static final Unit ScaffoldLayout_FMILGgc$lambda$15$lambda$14$lambda$13(Placeable placeable, Placeable placeable2, Placeable placeable3, int i, WindowInsets windowInsets, SubcomposeMeasureScope subcomposeMeasureScope, int i2, int i3, Placeable placeable4, FabPlacement fabPlacement, Placeable placeable5, Integer num, Placeable.PlacementScope placementScope) {
         Placeable.PlacementScope.place$default(placementScope, placeable, 0, 0, 0.0f, 4, null);
         Placeable.PlacementScope.place$default(placementScope, placeable2, 0, 0, 0.0f, 4, null);
         SubcomposeMeasureScope subcomposeMeasureScope2 = subcomposeMeasureScope;

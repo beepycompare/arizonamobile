@@ -5,7 +5,6 @@ import java.util.Arrays;
 import javax.annotation.CheckForNull;
 import kotlin.UShort;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 final class CompactHashing {
     private static final int BYTE_MASK = 255;
     private static final int BYTE_MAX_SIZE = 256;
@@ -19,36 +18,30 @@ final class CompactHashing {
     private static final int SHORT_MAX_SIZE = 65536;
     static final byte UNSET = 0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int getHashPrefix(int value, int mask) {
+    static int getHashPrefix(int value, int mask) {
         return value & (~mask);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int getNext(int entry, int mask) {
+    static int getNext(int entry, int mask) {
         return entry & mask;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int maskCombine(int prefix, int suffix, int mask) {
+    static int maskCombine(int prefix, int suffix, int mask) {
         return (prefix & (~mask)) | (suffix & mask);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int newCapacity(int mask) {
+    static int newCapacity(int mask) {
         return (mask < 32 ? 4 : 2) * (mask + 1);
     }
 
     private CompactHashing() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int tableSize(int expectedSize) {
+    static int tableSize(int expectedSize) {
         return Math.max(4, Hashing.closedTableSize(expectedSize + 1, 1.0d));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static Object createTable(int buckets) {
+    static Object createTable(int buckets) {
         if (buckets < 2 || buckets > 1073741824 || Integer.highestOneBit(buckets) != buckets) {
             throw new IllegalArgumentException("must be power of 2 between 2^1 and 2^30: " + buckets);
         }
@@ -61,8 +54,7 @@ final class CompactHashing {
         return new int[buckets];
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void tableClear(Object table) {
+    static void tableClear(Object table) {
         if (table instanceof byte[]) {
             Arrays.fill((byte[]) table, (byte) 0);
         } else if (table instanceof short[]) {
@@ -72,8 +64,7 @@ final class CompactHashing {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int tableGet(Object table, int index) {
+    static int tableGet(Object table, int index) {
         if (table instanceof byte[]) {
             return ((byte[]) table)[index] & 255;
         }
@@ -83,8 +74,7 @@ final class CompactHashing {
         return ((int[]) table)[index];
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void tableSet(Object table, int index, int entry) {
+    static void tableSet(Object table, int index, int entry) {
         if (table instanceof byte[]) {
             ((byte[]) table)[index] = (byte) entry;
         } else if (table instanceof short[]) {
@@ -94,8 +84,7 @@ final class CompactHashing {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int remove(@CheckForNull Object key, @CheckForNull Object value, int mask, Object table, int[] entries, Object[] keys, @CheckForNull Object[] values) {
+    static int remove(@CheckForNull Object key, @CheckForNull Object value, int mask, Object table, int[] entries, Object[] keys, @CheckForNull Object[] values) {
         int i;
         int i2;
         int smearedHash = Hashing.smearedHash(key);

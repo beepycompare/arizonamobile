@@ -1,5 +1,4 @@
 package androidx.constraintlayout.core.motion.utils;
-/* loaded from: classes2.dex */
 public interface TypedValues {
     public static final int BOOLEAN_MASK = 1;
     public static final int FLOAT_MASK = 4;
@@ -9,7 +8,6 @@ public interface TypedValues {
     public static final int TYPE_FRAME_POSITION = 100;
     public static final int TYPE_TARGET = 101;
 
-    /* loaded from: classes2.dex */
     public interface OnSwipe {
         public static final String AUTOCOMPLETE_MODE = "autocompletemode";
         public static final String DRAG_DIRECTION = "dragdirection";
@@ -46,7 +44,6 @@ public interface TypedValues {
 
     boolean setValue(int i, boolean z);
 
-    /* loaded from: classes2.dex */
     public interface AttributesType {
         public static final String NAME = "KeyAttributes";
         public static final String S_ALPHA = "alpha";
@@ -110,10 +107,10 @@ public interface TypedValues {
                         case 313:
                         case 314:
                         case 315:
-                        case TYPE_PATH_ROTATE /* 316 */:
+                        case TYPE_PATH_ROTATE:
                             return 4;
-                        case TYPE_EASING /* 317 */:
-                        case TYPE_PIVOT_TARGET /* 318 */:
+                        case TYPE_EASING:
+                        case TYPE_PIVOT_TARGET:
                             return 8;
                         default:
                             return -1;
@@ -124,7 +121,6 @@ public interface TypedValues {
             return 2;
         }
 
-        /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
         static int getId(String str) {
             char c;
             str.hashCode();
@@ -320,7 +316,6 @@ public interface TypedValues {
         }
     }
 
-    /* loaded from: classes2.dex */
     public interface CycleType {
         public static final String NAME = "KeyCycle";
         public static final String S_ALPHA = "alpha";
@@ -393,15 +388,15 @@ public interface TypedValues {
                             default:
                                 switch (i) {
                                     case 401:
-                                    case TYPE_VISIBILITY /* 402 */:
+                                    case TYPE_VISIBILITY:
                                         return 2;
-                                    case TYPE_ALPHA /* 403 */:
+                                    case TYPE_ALPHA:
                                         return 4;
                                     default:
                                         switch (i) {
-                                            case TYPE_WAVE_PERIOD /* 423 */:
-                                            case TYPE_WAVE_OFFSET /* 424 */:
-                                            case TYPE_WAVE_PHASE /* 425 */:
+                                            case TYPE_WAVE_PERIOD:
+                                            case TYPE_WAVE_OFFSET:
+                                            case TYPE_WAVE_PHASE:
                                                 return 4;
                                             default:
                                                 return -1;
@@ -416,7 +411,6 @@ public interface TypedValues {
             return 2;
         }
 
-        /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
         static int getId(String str) {
             char c;
             str.hashCode();
@@ -576,7 +570,6 @@ public interface TypedValues {
         }
     }
 
-    /* loaded from: classes2.dex */
     public interface TriggerType {
         public static final String CROSS = "CROSS";
         public static final String[] KEY_WORDS = {"viewTransitionOnCross", "viewTransitionOnPositiveCross", "viewTransitionOnNegativeCross", "postLayout", "triggerSlack", "triggerCollisionView", "triggerCollisionId", "triggerID", "positiveCross", "negativeCross", "triggerReceiver", "CROSS"};
@@ -605,7 +598,6 @@ public interface TypedValues {
         public static final String VIEW_TRANSITION_ON_NEGATIVE_CROSS = "viewTransitionOnNegativeCross";
         public static final String VIEW_TRANSITION_ON_POSITIVE_CROSS = "viewTransitionOnPositiveCross";
 
-        /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
         static int getId(String str) {
             char c;
             str.hashCode();
@@ -729,7 +721,6 @@ public interface TypedValues {
         }
     }
 
-    /* loaded from: classes2.dex */
     public interface PositionType {
         public static final String[] KEY_WORDS = {"transitionEasing", "drawPath", "percentWidth", "percentHeight", "sizePercent", "percentX", "percentY"};
         public static final String NAME = "KeyPosition";
@@ -755,16 +746,16 @@ public interface TypedValues {
             if (i != 100) {
                 if (i != 101) {
                     switch (i) {
-                        case TYPE_TRANSITION_EASING /* 501 */:
-                        case TYPE_DRAWPATH /* 502 */:
+                        case TYPE_TRANSITION_EASING:
+                        case TYPE_DRAWPATH:
                             return 8;
-                        case TYPE_PERCENT_WIDTH /* 503 */:
-                        case TYPE_PERCENT_HEIGHT /* 504 */:
-                        case TYPE_SIZE_PERCENT /* 505 */:
-                        case TYPE_PERCENT_X /* 506 */:
-                        case TYPE_PERCENT_Y /* 507 */:
+                        case TYPE_PERCENT_WIDTH:
+                        case TYPE_PERCENT_HEIGHT:
+                        case TYPE_SIZE_PERCENT:
+                        case TYPE_PERCENT_X:
+                        case TYPE_PERCENT_Y:
                             return 4;
-                        case TYPE_CURVE_FIT /* 508 */:
+                        case TYPE_CURVE_FIT:
                             return 2;
                         default:
                             return -1;
@@ -775,7 +766,6 @@ public interface TypedValues {
             return 2;
         }
 
-        /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
         static int getId(String str) {
             char c;
             str.hashCode();
@@ -854,7 +844,6 @@ public interface TypedValues {
         }
     }
 
-    /* loaded from: classes2.dex */
     public interface MotionType {
         public static final String NAME = "Motion";
         public static final int TYPE_ANIMATE_CIRCLEANGLE_TO = 606;
@@ -885,7 +874,6 @@ public interface TypedValues {
         public static final String S_QUANTIZE_INTERPOLATOR_ID = "QuantizeInterpolatorID";
         public static final String[] KEY_WORDS = {S_STAGGER, S_PATH_ROTATE, S_QUANTIZE_MOTION_PHASE, S_EASING, S_QUANTIZE_INTERPOLATOR, S_ANIMATE_RELATIVE_TO, S_ANIMATE_CIRCLEANGLE_TO, S_PATHMOTION_ARC, S_DRAW_PATH, S_POLAR_RELATIVETO, S_QUANTIZE_MOTIONSTEPS, S_QUANTIZE_INTERPOLATOR_TYPE, S_QUANTIZE_INTERPOLATOR_ID};
 
-        /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
         static int getId(String str) {
             char c;
             str.hashCode();
@@ -1018,7 +1006,6 @@ public interface TypedValues {
         }
     }
 
-    /* loaded from: classes2.dex */
     public interface Custom {
         public static final String NAME = "Custom";
         public static final String S_COLOR = "color";
@@ -1037,7 +1024,6 @@ public interface TypedValues {
         public static final String S_REFERENCE = "reference";
         public static final String[] KEY_WORDS = {S_FLOAT, "color", S_STRING, S_BOOLEAN, S_DIMENSION, S_REFERENCE};
 
-        /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
         static int getId(String str) {
             char c;
             str.hashCode();
@@ -1116,7 +1102,6 @@ public interface TypedValues {
         }
     }
 
-    /* loaded from: classes2.dex */
     public interface MotionScene {
         public static final String NAME = "MotionScene";
         public static final int TYPE_DEFAULT_DURATION = 600;
@@ -1141,7 +1126,6 @@ public interface TypedValues {
         }
     }
 
-    /* loaded from: classes2.dex */
     public interface TransitionType {
         public static final String NAME = "Transitions";
         public static final String S_FROM = "from";
@@ -1165,17 +1149,17 @@ public interface TypedValues {
         static int getType(int i) {
             if (i != 509) {
                 switch (i) {
-                    case TYPE_DURATION /* 700 */:
+                    case TYPE_DURATION:
                         return 2;
-                    case TYPE_FROM /* 701 */:
-                    case TYPE_TO /* 702 */:
+                    case TYPE_FROM:
+                    case TYPE_TO:
                         return 8;
                     default:
                         switch (i) {
-                            case TYPE_INTERPOLATOR /* 705 */:
-                            case TYPE_TRANSITION_FLAGS /* 707 */:
+                            case TYPE_INTERPOLATOR:
+                            case TYPE_TRANSITION_FLAGS:
                                 return 8;
-                            case TYPE_STAGGERED /* 706 */:
+                            case TYPE_STAGGERED:
                                 return 4;
                             default:
                                 return -1;
@@ -1185,7 +1169,6 @@ public interface TypedValues {
             return 2;
         }
 
-        /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
         static int getId(String str) {
             char c;
             str.hashCode();

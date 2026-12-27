@@ -19,10 +19,8 @@ import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.math.MathKt;
 import kotlinx.coroutines.CoroutineScope;
-/* compiled from: Ripple.android.kt */
 @Deprecated(message = "Replaced by the new RippleNode implementation")
 @Metadata(d1 = {"\u0000r\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u000e\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\b\b\u0001\u0018\u00002\u00020\u00012\u00020\u00022\u00020\u0003B;\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\f\u0010\b\u001a\b\u0012\u0004\u0012\u00020\n0\t\u0012\f\u0010\u000b\u001a\b\u0012\u0004\u0012\u00020\f0\t\u0012\u0006\u0010\r\u001a\u00020\u000e¢\u0006\u0004\b\u000f\u0010\u0010J\f\u0010+\u001a\u00020**\u00020,H\u0016J\u0018\u0010-\u001a\u00020*2\u0006\u0010.\u001a\u00020/2\u0006\u00100\u001a\u000201H\u0016J\u0010\u00102\u001a\u00020*2\u0006\u0010.\u001a\u00020/H\u0016J\b\u00103\u001a\u00020*H\u0016J\b\u00104\u001a\u00020*H\u0016J\b\u00105\u001a\u00020*H\u0016J\b\u00106\u001a\u00020*H\u0002J\b\u00107\u001a\u00020*H\u0016J\b\u00108\u001a\u00020\u0013H\u0002R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0004\n\u0002\u0010\u0011R\u0014\u0010\b\u001a\b\u0012\u0004\u0012\u00020\n0\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u000b\u001a\b\u0012\u0004\u0012\u00020\f0\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u000eX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u0012\u001a\u0004\u0018\u00010\u0013X\u0082\u000e¢\u0006\u0002\n\u0000R/\u0010\u0016\u001a\u0004\u0018\u00010\u00152\b\u0010\u0014\u001a\u0004\u0018\u00010\u00158B@BX\u0082\u008e\u0002¢\u0006\u0012\n\u0004\b\u001b\u0010\u001c\u001a\u0004\b\u0017\u0010\u0018\"\u0004\b\u0019\u0010\u001aR+\u0010\u001d\u001a\u00020\u00052\u0006\u0010\u0014\u001a\u00020\u00058B@BX\u0082\u008e\u0002¢\u0006\u0012\n\u0004\b\"\u0010\u001c\u001a\u0004\b\u001e\u0010\u001f\"\u0004\b \u0010!R\u0010\u0010#\u001a\u00020$X\u0082\u000e¢\u0006\u0004\n\u0002\u0010%R\u000e\u0010&\u001a\u00020'X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010(\u001a\b\u0012\u0004\u0012\u00020*0)X\u0082\u0004¢\u0006\u0002\n\u0000¨\u00069"}, d2 = {"Landroidx/compose/material/ripple/AndroidRippleIndicationInstance;", "Landroidx/compose/material/ripple/RippleIndicationInstance;", "Landroidx/compose/runtime/RememberObserver;", "Landroidx/compose/material/ripple/RippleHostKey;", "bounded", "", "radius", "Landroidx/compose/ui/unit/Dp;", "color", "Landroidx/compose/runtime/State;", "Landroidx/compose/ui/graphics/Color;", "rippleAlpha", "Landroidx/compose/material/ripple/RippleAlpha;", "view", "Landroid/view/ViewGroup;", "<init>", "(ZFLandroidx/compose/runtime/State;Landroidx/compose/runtime/State;Landroid/view/ViewGroup;Lkotlin/jvm/internal/DefaultConstructorMarker;)V", "F", "rippleContainer", "Landroidx/compose/material/ripple/RippleContainer;", "<set-?>", "Landroidx/compose/material/ripple/RippleHostView;", "rippleHostView", "getRippleHostView", "()Landroidx/compose/material/ripple/RippleHostView;", "setRippleHostView", "(Landroidx/compose/material/ripple/RippleHostView;)V", "rippleHostView$delegate", "Landroidx/compose/runtime/MutableState;", "invalidateTick", "getInvalidateTick", "()Z", "setInvalidateTick", "(Z)V", "invalidateTick$delegate", "rippleSize", "Landroidx/compose/ui/geometry/Size;", "J", "rippleRadius", "", "onInvalidateRipple", "Lkotlin/Function0;", "", "drawIndication", "Landroidx/compose/ui/graphics/drawscope/ContentDrawScope;", "addRipple", "interaction", "Landroidx/compose/foundation/interaction/PressInteraction$Press;", "scope", "Lkotlinx/coroutines/CoroutineScope;", "removeRipple", "onRemembered", "onForgotten", "onAbandoned", "dispose", "onResetRippleHostView", "getOrCreateRippleContainer", "material-ripple"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class AndroidRippleIndicationInstance extends RippleIndicationInstance implements RememberObserver, RippleHostKey {
     public static final int $stable = 8;
     private final boolean bounded;
@@ -37,11 +35,11 @@ public final class AndroidRippleIndicationInstance extends RippleIndicationInsta
     private long rippleSize;
     private final ViewGroup view;
 
-    public /* synthetic */ AndroidRippleIndicationInstance(boolean z, float f, State state, State state2, ViewGroup viewGroup, DefaultConstructorMarker defaultConstructorMarker) {
+    public AndroidRippleIndicationInstance(boolean z, float f, State state, State state2, ViewGroup viewGroup, DefaultConstructorMarker defaultConstructorMarker) {
         this(z, f, state, state2, viewGroup);
     }
 
-    @Override // androidx.compose.runtime.RememberObserver
+    @Override
     public void onRemembered() {
     }
 
@@ -60,8 +58,8 @@ public final class AndroidRippleIndicationInstance extends RippleIndicationInsta
         this.invalidateTick$delegate = mutableStateOf$default2;
         this.rippleSize = Size.Companion.m5181getZeroNHjbRc();
         this.rippleRadius = -1;
-        this.onInvalidateRipple = new Function0() { // from class: androidx.compose.material.ripple.AndroidRippleIndicationInstance$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function0
+        this.onInvalidateRipple = new Function0() {
+            @Override
             public final Object invoke() {
                 return AndroidRippleIndicationInstance.onInvalidateRipple$lambda$0(AndroidRippleIndicationInstance.this);
             }
@@ -84,13 +82,12 @@ public final class AndroidRippleIndicationInstance extends RippleIndicationInsta
         this.invalidateTick$delegate.setValue(Boolean.valueOf(z));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit onInvalidateRipple$lambda$0(AndroidRippleIndicationInstance androidRippleIndicationInstance) {
+    static final Unit onInvalidateRipple$lambda$0(AndroidRippleIndicationInstance androidRippleIndicationInstance) {
         androidRippleIndicationInstance.setInvalidateTick(!androidRippleIndicationInstance.getInvalidateTick());
         return Unit.INSTANCE;
     }
 
-    @Override // androidx.compose.foundation.IndicationInstance
+    @Override
     public void drawIndication(ContentDrawScope contentDrawScope) {
         int i;
         this.rippleSize = contentDrawScope.mo5922getSizeNHjbRc();
@@ -114,14 +111,14 @@ public final class AndroidRippleIndicationInstance extends RippleIndicationInsta
         }
     }
 
-    @Override // androidx.compose.material.ripple.RippleIndicationInstance
+    @Override
     public void addRipple(PressInteraction.Press press, CoroutineScope coroutineScope) {
         RippleHostView rippleHostView = getOrCreateRippleContainer().getRippleHostView(this);
         rippleHostView.m2129addRippleKOepWvA(press, this.bounded, this.rippleSize, this.rippleRadius, this.color.getValue().m5358unboximpl(), this.rippleAlpha.getValue().getPressedAlpha(), this.onInvalidateRipple);
         setRippleHostView(rippleHostView);
     }
 
-    @Override // androidx.compose.material.ripple.RippleIndicationInstance
+    @Override
     public void removeRipple(PressInteraction.Press press) {
         RippleHostView rippleHostView = getRippleHostView();
         if (rippleHostView != null) {
@@ -129,12 +126,12 @@ public final class AndroidRippleIndicationInstance extends RippleIndicationInsta
         }
     }
 
-    @Override // androidx.compose.runtime.RememberObserver
+    @Override
     public void onForgotten() {
         dispose();
     }
 
-    @Override // androidx.compose.runtime.RememberObserver
+    @Override
     public void onAbandoned() {
         dispose();
     }
@@ -146,7 +143,7 @@ public final class AndroidRippleIndicationInstance extends RippleIndicationInsta
         }
     }
 
-    @Override // androidx.compose.material.ripple.RippleHostKey
+    @Override
     public void onResetRippleHostView() {
         setRippleHostView(null);
     }

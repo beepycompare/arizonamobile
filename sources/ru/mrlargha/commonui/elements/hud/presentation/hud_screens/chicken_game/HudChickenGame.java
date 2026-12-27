@@ -28,9 +28,7 @@ import ru.mrlargha.commonui.elements.hud.presentation.hud_screens.chicken_game.m
 import ru.mrlargha.commonui.elements.hud.presentation.hud_screens.chicken_game.models.HudChickenGameToolsModel;
 import ru.mrlargha.commonui.utils.PicassoLoadSafeKt;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-/* compiled from: HudChickenGame.kt */
 @Metadata(d1 = {"\u0000Z\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0005\n\u0002\u0010\u000e\n\u0002\b\u0007\u0018\u00002\u00020\u0001B\u001f\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007¢\u0006\u0004\b\b\u0010\tJ\u000e\u0010\u0014\u001a\u00020\u00152\u0006\u0010\u0014\u001a\u00020\u0016J\u0014\u0010\u0017\u001a\u00020\u00152\f\u0010\u0018\u001a\b\u0012\u0004\u0012\u00020\u001a0\u0019J\u000e\u0010\u001b\u001a\u00020\u00152\u0006\u0010\u001c\u001a\u00020\u001dJ\u000e\u0010\u001e\u001a\u00020\u00152\u0006\u0010\u001f\u001a\u00020 J\u000e\u0010!\u001a\u00020\u00152\u0006\u0010\u001f\u001a\u00020 J\u000e\u0010\"\u001a\u00020\u00152\u0006\u0010#\u001a\u00020\u001aJ\u000e\u0010$\u001a\u00020\u00152\u0006\u0010%\u001a\u00020&J\u000e\u0010'\u001a\u00020\u00152\u0006\u0010(\u001a\u00020&J\u000e\u0010)\u001a\u00020\u00152\u0006\u0010*\u001a\u00020&J\u000e\u0010+\u001a\u00020\u00152\u0006\u0010,\u001a\u00020&R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u0011\u0010\u0006\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000fR\u000e\u0010\u0010\u001a\u00020\u0011X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0013X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006-"}, d2 = {"Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/chicken_game/HudChickenGame;", "", "binding", "Lru/mrlargha/commonui/databinding/HudPageBinding;", "notifier", "Lru/mrlargha/commonui/core/SAMPUIElement;", "hudListener", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/HudListener;", "<init>", "(Lru/mrlargha/commonui/databinding/HudPageBinding;Lru/mrlargha/commonui/core/SAMPUIElement;Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/HudListener;)V", "getBinding", "()Lru/mrlargha/commonui/databinding/HudPageBinding;", "getNotifier", "()Lru/mrlargha/commonui/core/SAMPUIElement;", "getHudListener", "()Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/HudListener;", "chickenGameBinding", "Lru/mrlargha/commonui/databinding/HudElementChickenGameBinding;", "chickenGameAdapter", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/chicken_game/HudChickenGameRatingAdapter;", "isVisible", "", "", "setRatingList", "list", "", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/chicken_game/models/HudChickenGameRatingModel;", "setToolsInfo", "gameModel", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/chicken_game/models/HudChickenGameModel;", "setKilledChicken", "count", "", "setOnline", "setPlayerRating", CommonUrlParts.MODEL, "setMoney", "money", "", "setSize", "size", "setZone", "zone", "startTimer", "data", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class HudChickenGame {
     private final HudPageBinding binding;
     private final HudChickenGameRatingAdapter chickenGameAdapter;
@@ -51,8 +49,8 @@ public final class HudChickenGame {
         HudChickenGameRatingAdapter hudChickenGameRatingAdapter = new HudChickenGameRatingAdapter();
         this.chickenGameAdapter = hudChickenGameRatingAdapter;
         chickenGame.rvGamerList.setAdapter(hudChickenGameRatingAdapter);
-        chickenGame.hudImposterGameTasks.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.hud.presentation.hud_screens.chicken_game.HudChickenGame$$ExternalSyntheticLambda0
-            @Override // android.view.View.OnClickListener
+        chickenGame.hudImposterGameTasks.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 SAMPUIElement.notifyClick$default(HudChickenGame.this.notifier, 12, 0, null, 4, null);
             }
@@ -86,8 +84,8 @@ public final class HudChickenGame {
 
     public final void setRatingList(List<HudChickenGameRatingModel> list) {
         Intrinsics.checkNotNullParameter(list, "list");
-        this.chickenGameAdapter.submitList(CollectionsKt.sortedWith(list, new Comparator() { // from class: ru.mrlargha.commonui.elements.hud.presentation.hud_screens.chicken_game.HudChickenGame$setRatingList$$inlined$sortedBy$1
-            @Override // java.util.Comparator
+        this.chickenGameAdapter.submitList(CollectionsKt.sortedWith(list, new Comparator() {
+            @Override
             public final int compare(T t, T t2) {
                 return ComparisonsKt.compareValues(Integer.valueOf(((HudChickenGameRatingModel) t).getPosition()), Integer.valueOf(((HudChickenGameRatingModel) t2).getPosition()));
             }
@@ -132,8 +130,8 @@ public final class HudChickenGame {
                     CustomCardView.setBorder$default(hudImposterGameItem13, Color.parseColor("#B3FF1D38"), 0, null, 4, null);
                     hudChickenGameToolsItemBinding2.ivIc.setImageResource(R.drawable.hud_chicken_game_ic_lock);
                 }
-                hudChickenGameToolsItemBinding2.getRoot().setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.hud.presentation.hud_screens.chicken_game.HudChickenGame$$ExternalSyntheticLambda1
-                    @Override // android.view.View.OnClickListener
+                hudChickenGameToolsItemBinding2.getRoot().setOnClickListener(new View.OnClickListener() {
+                    @Override
                     public final void onClick(View view) {
                         HudChickenGame.setToolsInfo$lambda$0$1$0$0(HudChickenGame.this, hudChickenGameToolsModel, view);
                     }
@@ -143,7 +141,6 @@ public final class HudChickenGame {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setToolsInfo$lambda$0$1$0$0(HudChickenGame hudChickenGame, HudChickenGameToolsModel hudChickenGameToolsModel, View view) {
         SAMPUIElement.notifyClick$default(hudChickenGame.notifier, 11, hudChickenGameToolsModel.getId(), null, 4, null);
     }

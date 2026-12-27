@@ -5,66 +5,63 @@ import java.util.Set;
 import javax.annotation.CheckForNull;
 @DoNotMock("Use GraphBuilder to create a real instance")
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public interface Graph<N> extends BaseGraph<N> {
-    @Override // 
+    @Override
     Set<N> adjacentNodes(N node);
 
-    @Override // 
+    @Override
     boolean allowsSelfLoops();
 
-    @Override // com.google.common.graph.BaseGraph
+    @Override
     int degree(N node);
 
-    @Override // com.google.common.graph.BaseGraph
+    @Override
     Set<EndpointPair<N>> edges();
 
     boolean equals(@CheckForNull Object object);
 
-    @Override // com.google.common.graph.BaseGraph
+    @Override
     boolean hasEdgeConnecting(EndpointPair<N> endpoints);
 
-    @Override // com.google.common.graph.BaseGraph
+    @Override
     boolean hasEdgeConnecting(N nodeU, N nodeV);
 
     int hashCode();
 
-    @Override // com.google.common.graph.BaseGraph
+    @Override
     int inDegree(N node);
 
-    @Override // com.google.common.graph.BaseGraph
+    @Override
     ElementOrder<N> incidentEdgeOrder();
 
-    @Override // com.google.common.graph.BaseGraph
+    @Override
     Set<EndpointPair<N>> incidentEdges(N node);
 
-    @Override // 
+    @Override
     boolean isDirected();
 
-    @Override // 
+    @Override
     ElementOrder<N> nodeOrder();
 
-    @Override // 
+    @Override
     Set<N> nodes();
 
-    @Override // com.google.common.graph.BaseGraph
+    @Override
     int outDegree(N node);
 
-    @Override // com.google.common.graph.BaseGraph, com.google.common.graph.PredecessorsFunction, com.google.common.graph.Graph
+    @Override
     Set<N> predecessors(N node);
 
-    @Override // com.google.common.graph.BaseGraph, com.google.common.graph.SuccessorsFunction, com.google.common.graph.Graph
+    @Override
     Set<N> successors(N node);
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // 
-    /* bridge */ /* synthetic */ default Iterable predecessors(Object node) {
+    @Override
+    default Iterable predecessors(Object node) {
         return predecessors((Graph<N>) node);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // 
-    /* bridge */ /* synthetic */ default Iterable successors(Object node) {
+    @Override
+    default Iterable successors(Object node) {
         return successors((Graph<N>) node);
     }
 }

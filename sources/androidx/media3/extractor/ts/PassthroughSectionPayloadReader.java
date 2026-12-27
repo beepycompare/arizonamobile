@@ -10,7 +10,6 @@ import androidx.media3.extractor.TrackOutput;
 import androidx.media3.extractor.ts.TsPayloadReader;
 import com.google.common.base.Preconditions;
 import org.checkerframework.checker.nullness.qual.EnsuresNonNull;
-/* loaded from: classes3.dex */
 public final class PassthroughSectionPayloadReader implements SectionPayloadReader {
     private Format format;
     private TrackOutput output;
@@ -20,7 +19,7 @@ public final class PassthroughSectionPayloadReader implements SectionPayloadRead
         this.format = new Format.Builder().setContainerMimeType(str2).setSampleMimeType(str).build();
     }
 
-    @Override // androidx.media3.extractor.ts.SectionPayloadReader
+    @Override
     public void init(TimestampAdjuster timestampAdjuster, ExtractorOutput extractorOutput, TsPayloadReader.TrackIdGenerator trackIdGenerator) {
         this.timestampAdjuster = timestampAdjuster;
         trackIdGenerator.generateNewId();
@@ -29,7 +28,7 @@ public final class PassthroughSectionPayloadReader implements SectionPayloadRead
         track.format(this.format);
     }
 
-    @Override // androidx.media3.extractor.ts.SectionPayloadReader
+    @Override
     public void consume(ParsableByteArray parsableByteArray) {
         assertInitialized();
         long lastAdjustedTimestampUs = this.timestampAdjuster.getLastAdjustedTimestampUs();

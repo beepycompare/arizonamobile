@@ -15,7 +15,6 @@ import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
-/* loaded from: classes2.dex */
 public final class EGLSurfaceTexture implements SurfaceTexture.OnFrameAvailableListener, Runnable {
     private static final int[] EGL_CONFIG_ATTRIBUTES = {12352, 4, 12324, 8, 12323, 8, 12322, 8, 12321, 8, 12325, 0, 12327, 12344, 12339, 4, 12344};
     private static final int EGL_PROTECTED_CONTENT_EXT = 12992;
@@ -35,11 +34,9 @@ public final class EGLSurfaceTexture implements SurfaceTexture.OnFrameAvailableL
     @Target({ElementType.TYPE_USE})
     @Documented
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes2.dex */
     public @interface SecureMode {
     }
 
-    /* loaded from: classes2.dex */
     public interface TextureImageListener {
         void onFrameAvailable();
     }
@@ -67,7 +64,6 @@ public final class EGLSurfaceTexture implements SurfaceTexture.OnFrameAvailableL
         surfaceTexture.setOnFrameAvailableListener(this);
     }
 
-    /* JADX WARN: Type inference failed for: r0v1, types: [android.opengl.EGLContext, android.graphics.SurfaceTexture, android.opengl.EGLSurface, android.opengl.EGLDisplay] */
     public void release() {
         this.handler.removeCallbacks(this);
         try {
@@ -105,12 +101,12 @@ public final class EGLSurfaceTexture implements SurfaceTexture.OnFrameAvailableL
         return (SurfaceTexture) Preconditions.checkNotNull(this.texture);
     }
 
-    @Override // android.graphics.SurfaceTexture.OnFrameAvailableListener
+    @Override
     public void onFrameAvailable(SurfaceTexture surfaceTexture) {
         this.handler.post(this);
     }
 
-    @Override // java.lang.Runnable
+    @Override
     public void run() {
         dispatchOnFrameAvailable();
         SurfaceTexture surfaceTexture = this.texture;

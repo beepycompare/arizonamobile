@@ -37,7 +37,7 @@ import androidx.core.widget.TextViewCompat;
 import androidx.emoji2.text.EmojiCompat;
 import java.lang.ref.Reference;
 import java.lang.ref.WeakReference;
-/* loaded from: classes.dex */
+import ru.mrlargha.feature.mobile.presentation.page.spotify.SpotifyTrackInfo;
 public class SwitchCompat extends CompoundButton implements EmojiCompatConfigurationView {
     private static final String ACCESSIBILITY_EVENT_CLASS_NAME = "android.widget.Switch";
     private static final int MONOSPACE = 3;
@@ -91,13 +91,13 @@ public class SwitchCompat extends CompoundButton implements EmojiCompatConfigura
     private ColorStateList mTrackTintList;
     private PorterDuff.Mode mTrackTintMode;
     private VelocityTracker mVelocityTracker;
-    private static final Property<SwitchCompat, Float> THUMB_POS = new Property<SwitchCompat, Float>(Float.class, "thumbPos") { // from class: androidx.appcompat.widget.SwitchCompat.1
-        @Override // android.util.Property
+    private static final Property<SwitchCompat, Float> THUMB_POS = new Property<SwitchCompat, Float>(Float.class, "thumbPos") {
+        @Override
         public Float get(SwitchCompat switchCompat) {
             return Float.valueOf(switchCompat.mThumbPosition);
         }
 
-        @Override // android.util.Property
+        @Override
         public void set(SwitchCompat switchCompat, Float f) {
             switchCompat.setThumbPosition(f.floatValue());
         }
@@ -108,7 +108,6 @@ public class SwitchCompat extends CompoundButton implements EmojiCompatConfigura
         return f < f2 ? f2 : f > f3 ? f3 : f;
     }
 
-    /* loaded from: classes.dex */
     public final class InspectionCompanion implements android.view.inspector.InspectionCompanion<SwitchCompat> {
         private boolean mPropertiesMapped = false;
         private int mShowTextId;
@@ -125,7 +124,7 @@ public class SwitchCompat extends CompoundButton implements EmojiCompatConfigura
         private int mTrackTintId;
         private int mTrackTintModeId;
 
-        @Override // android.view.inspector.InspectionCompanion
+        @Override
         public void mapProperties(PropertyMapper propertyMapper) {
             this.mTextOffId = propertyMapper.mapObject("textOff", 16843045);
             this.mTextOnId = propertyMapper.mapObject("textOn", 16843044);
@@ -137,13 +136,13 @@ public class SwitchCompat extends CompoundButton implements EmojiCompatConfigura
             this.mThumbTextPaddingId = propertyMapper.mapInt("thumbTextPadding", R.attr.thumbTextPadding);
             this.mThumbTintId = propertyMapper.mapObject("thumbTint", R.attr.thumbTint);
             this.mThumbTintModeId = propertyMapper.mapObject("thumbTintMode", R.attr.thumbTintMode);
-            this.mTrackId = propertyMapper.mapObject("track", R.attr.track);
+            this.mTrackId = propertyMapper.mapObject(SpotifyTrackInfo.KIND_TRACK, R.attr.track);
             this.mTrackTintId = propertyMapper.mapObject("trackTint", R.attr.trackTint);
             this.mTrackTintModeId = propertyMapper.mapObject("trackTintMode", R.attr.trackTintMode);
             this.mPropertiesMapped = true;
         }
 
-        @Override // android.view.inspector.InspectionCompanion
+        @Override
         public void readProperties(SwitchCompat switchCompat, PropertyReader propertyReader) {
             if (!this.mPropertiesMapped) {
                 throw new InspectionCompanion.UninitializedPropertyMapException();
@@ -533,7 +532,7 @@ public class SwitchCompat extends CompoundButton implements EmojiCompatConfigura
         return this.mShowText;
     }
 
-    @Override // android.widget.TextView, android.view.View
+    @Override
     public void onMeasure(int i, int i2) {
         int i3;
         int i4;
@@ -586,7 +585,7 @@ public class SwitchCompat extends CompoundButton implements EmojiCompatConfigura
         }
     }
 
-    @Override // android.view.View
+    @Override
     public void onPopulateAccessibilityEvent(AccessibilityEvent accessibilityEvent) {
         super.onPopulateAccessibilityEvent(accessibilityEvent);
         CharSequence charSequence = isChecked() ? this.mTextOn : this.mTextOff;
@@ -615,64 +614,115 @@ public class SwitchCompat extends CompoundButton implements EmojiCompatConfigura
         return f > ((float) i4) && f < ((float) (i5 + i6)) && f2 > ((float) i3) && f2 < ((float) (this.mSwitchBottom + i6));
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:8:0x0012, code lost:
-        if (r0 != 3) goto L8;
-     */
-    @Override // android.widget.TextView, android.view.View
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public boolean onTouchEvent(MotionEvent motionEvent) {
-        this.mVelocityTracker.addMovement(motionEvent);
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked == 0) {
-            float x = motionEvent.getX();
-            float y = motionEvent.getY();
-            if (isEnabled() && hitThumb(x, y)) {
-                this.mTouchMode = 1;
-                this.mTouchX = x;
-                this.mTouchY = y;
-            }
-        } else {
-            if (actionMasked != 1) {
-                if (actionMasked == 2) {
-                    int i = this.mTouchMode;
-                    if (i == 1) {
-                        float x2 = motionEvent.getX();
-                        float y2 = motionEvent.getY();
-                        if (Math.abs(x2 - this.mTouchX) > this.mTouchSlop || Math.abs(y2 - this.mTouchY) > this.mTouchSlop) {
-                            this.mTouchMode = 2;
-                            getParent().requestDisallowInterceptTouchEvent(true);
-                            this.mTouchX = x2;
-                            this.mTouchY = y2;
-                            return true;
-                        }
-                    } else if (i == 2) {
-                        float x3 = motionEvent.getX();
-                        int thumbScrollRange = getThumbScrollRange();
-                        float f = x3 - this.mTouchX;
-                        float f2 = thumbScrollRange != 0 ? f / thumbScrollRange : f > 0.0f ? 1.0f : -1.0f;
-                        if (ViewUtils.isLayoutRtl(this)) {
-                            f2 = -f2;
-                        }
-                        float constrain = constrain(this.mThumbPosition + f2, 0.0f, 1.0f);
-                        if (constrain != this.mThumbPosition) {
-                            this.mTouchX = x3;
-                            setThumbPosition(constrain);
-                        }
-                        return true;
-                    }
-                }
-            }
-            if (this.mTouchMode == 2) {
-                stopDrag(motionEvent);
-                super.onTouchEvent(motionEvent);
-                return true;
-            }
-            this.mTouchMode = 0;
-            this.mVelocityTracker.clear();
-        }
-        return super.onTouchEvent(motionEvent);
+    public boolean onTouchEvent(android.view.MotionEvent r7) {
+        /*
+            r6 = this;
+            android.view.VelocityTracker r0 = r6.mVelocityTracker
+            r0.addMovement(r7)
+            int r0 = r7.getActionMasked()
+            r1 = 1
+            if (r0 == 0) goto L9d
+            r2 = 2
+            if (r0 == r1) goto L89
+            if (r0 == r2) goto L16
+            r3 = 3
+            if (r0 == r3) goto L89
+            goto Lb7
+        L16:
+            int r0 = r6.mTouchMode
+            if (r0 == r1) goto L55
+            if (r0 == r2) goto L1e
+            goto Lb7
+        L1e:
+            float r7 = r7.getX()
+            int r0 = r6.getThumbScrollRange()
+            float r2 = r6.mTouchX
+            float r2 = r7 - r2
+            r3 = 1065353216(0x3f800000, float:1.0)
+            r4 = 0
+            if (r0 == 0) goto L32
+            float r0 = (float) r0
+            float r2 = r2 / r0
+            goto L3b
+        L32:
+            int r0 = (r2 > r4 ? 1 : (r2 == r4 ? 0 : -1))
+            if (r0 <= 0) goto L38
+            r2 = r3
+            goto L3b
+        L38:
+            r0 = -1082130432(0xffffffffbf800000, float:-1.0)
+            r2 = r0
+        L3b:
+            boolean r0 = androidx.appcompat.widget.ViewUtils.isLayoutRtl(r6)
+            if (r0 == 0) goto L42
+            float r2 = -r2
+        L42:
+            float r0 = r6.mThumbPosition
+            float r0 = r0 + r2
+            float r0 = constrain(r0, r4, r3)
+            float r2 = r6.mThumbPosition
+            int r2 = (r0 > r2 ? 1 : (r0 == r2 ? 0 : -1))
+            if (r2 == 0) goto L54
+            r6.mTouchX = r7
+            r6.setThumbPosition(r0)
+        L54:
+            return r1
+        L55:
+            float r0 = r7.getX()
+            float r3 = r7.getY()
+            float r4 = r6.mTouchX
+            float r4 = r0 - r4
+            float r4 = java.lang.Math.abs(r4)
+            int r5 = r6.mTouchSlop
+            float r5 = (float) r5
+            int r4 = (r4 > r5 ? 1 : (r4 == r5 ? 0 : -1))
+            if (r4 > 0) goto L7b
+            float r4 = r6.mTouchY
+            float r4 = r3 - r4
+            float r4 = java.lang.Math.abs(r4)
+            int r5 = r6.mTouchSlop
+            float r5 = (float) r5
+            int r4 = (r4 > r5 ? 1 : (r4 == r5 ? 0 : -1))
+            if (r4 <= 0) goto Lb7
+        L7b:
+            r6.mTouchMode = r2
+            android.view.ViewParent r7 = r6.getParent()
+            r7.requestDisallowInterceptTouchEvent(r1)
+            r6.mTouchX = r0
+            r6.mTouchY = r3
+            return r1
+        L89:
+            int r0 = r6.mTouchMode
+            if (r0 != r2) goto L94
+            r6.stopDrag(r7)
+            super.onTouchEvent(r7)
+            return r1
+        L94:
+            r0 = 0
+            r6.mTouchMode = r0
+            android.view.VelocityTracker r0 = r6.mVelocityTracker
+            r0.clear()
+            goto Lb7
+        L9d:
+            float r0 = r7.getX()
+            float r2 = r7.getY()
+            boolean r3 = r6.isEnabled()
+            if (r3 == 0) goto Lb7
+            boolean r3 = r6.hitThumb(r0, r2)
+            if (r3 == 0) goto Lb7
+            r6.mTouchMode = r1
+            r6.mTouchX = r0
+            r6.mTouchY = r2
+        Lb7:
+            boolean r6 = super.onTouchEvent(r7)
+            return r6
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.appcompat.widget.SwitchCompat.onTouchEvent(android.view.MotionEvent):boolean");
     }
 
     private void cancelSuperTouch(MotionEvent motionEvent) {
@@ -726,8 +776,7 @@ public class SwitchCompat extends CompoundButton implements EmojiCompatConfigura
         return this.mThumbPosition > 0.5f;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final float getThumbPosition() {
+    protected final float getThumbPosition() {
         return this.mThumbPosition;
     }
 
@@ -736,12 +785,12 @@ public class SwitchCompat extends CompoundButton implements EmojiCompatConfigura
         invalidate();
     }
 
-    @Override // android.widget.CompoundButton, android.widget.Checkable
+    @Override
     public void toggle() {
         setChecked(!isChecked());
     }
 
-    @Override // android.widget.CompoundButton, android.widget.Checkable
+    @Override
     public void setChecked(boolean z) {
         super.setChecked(z);
         boolean isChecked = isChecked();
@@ -758,9 +807,8 @@ public class SwitchCompat extends CompoundButton implements EmojiCompatConfigura
         setThumbPosition(isChecked ? 1.0f : 0.0f);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // android.widget.TextView, android.view.View
-    public void onLayout(boolean z, int i, int i2, int i3, int i4) {
+    @Override
+    protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
         int i5;
         int width;
         int i6;
@@ -812,7 +860,7 @@ public class SwitchCompat extends CompoundButton implements EmojiCompatConfigura
         this.mSwitchRight = width;
     }
 
-    @Override // android.view.View
+    @Override
     public void draw(Canvas canvas) {
         Rect rect;
         int i;
@@ -865,7 +913,7 @@ public class SwitchCompat extends CompoundButton implements EmojiCompatConfigura
         super.draw(canvas);
     }
 
-    @Override // android.widget.CompoundButton, android.widget.TextView, android.view.View
+    @Override
     protected void onDraw(Canvas canvas) {
         int width;
         super.onDraw(canvas);
@@ -919,7 +967,7 @@ public class SwitchCompat extends CompoundButton implements EmojiCompatConfigura
         canvas.restoreToCount(save2);
     }
 
-    @Override // android.widget.CompoundButton, android.widget.TextView
+    @Override
     public int getCompoundPaddingLeft() {
         if (!ViewUtils.isLayoutRtl(this)) {
             return super.getCompoundPaddingLeft();
@@ -928,7 +976,7 @@ public class SwitchCompat extends CompoundButton implements EmojiCompatConfigura
         return !TextUtils.isEmpty(getText()) ? compoundPaddingLeft + this.mSwitchPadding : compoundPaddingLeft;
     }
 
-    @Override // android.widget.CompoundButton, android.widget.TextView
+    @Override
     public int getCompoundPaddingRight() {
         if (ViewUtils.isLayoutRtl(this)) {
             return super.getCompoundPaddingRight();
@@ -963,9 +1011,8 @@ public class SwitchCompat extends CompoundButton implements EmojiCompatConfigura
         return 0;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // android.widget.CompoundButton, android.widget.TextView, android.view.View
-    public int[] onCreateDrawableState(int i) {
+    @Override
+    protected int[] onCreateDrawableState(int i) {
         int[] onCreateDrawableState = super.onCreateDrawableState(i + 1);
         if (isChecked()) {
             mergeDrawableStates(onCreateDrawableState, CHECKED_STATE_SET);
@@ -973,7 +1020,7 @@ public class SwitchCompat extends CompoundButton implements EmojiCompatConfigura
         return onCreateDrawableState;
     }
 
-    @Override // android.widget.CompoundButton, android.widget.TextView, android.view.View
+    @Override
     protected void drawableStateChanged() {
         super.drawableStateChanged();
         int[] drawableState = getDrawableState();
@@ -988,7 +1035,7 @@ public class SwitchCompat extends CompoundButton implements EmojiCompatConfigura
         }
     }
 
-    @Override // android.widget.CompoundButton, android.widget.TextView, android.view.View
+    @Override
     public void drawableHotspotChanged(float f, float f2) {
         super.drawableHotspotChanged(f, f2);
         Drawable drawable = this.mThumbDrawable;
@@ -1001,12 +1048,12 @@ public class SwitchCompat extends CompoundButton implements EmojiCompatConfigura
         }
     }
 
-    @Override // android.widget.CompoundButton, android.widget.TextView, android.view.View
+    @Override
     protected boolean verifyDrawable(Drawable drawable) {
         return super.verifyDrawable(drawable) || drawable == this.mThumbDrawable || drawable == this.mTrackDrawable;
     }
 
-    @Override // android.widget.CompoundButton, android.widget.TextView, android.view.View
+    @Override
     public void jumpDrawablesToCurrentState() {
         super.jumpDrawablesToCurrentState();
         Drawable drawable = this.mThumbDrawable;
@@ -1025,13 +1072,13 @@ public class SwitchCompat extends CompoundButton implements EmojiCompatConfigura
         this.mPositionAnimator = null;
     }
 
-    @Override // android.view.View
+    @Override
     public void onInitializeAccessibilityEvent(AccessibilityEvent accessibilityEvent) {
         super.onInitializeAccessibilityEvent(accessibilityEvent);
         accessibilityEvent.setClassName(ACCESSIBILITY_EVENT_CLASS_NAME);
     }
 
-    @Override // android.view.View
+    @Override
     public void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setClassName(ACCESSIBILITY_EVENT_CLASS_NAME);
@@ -1051,18 +1098,17 @@ public class SwitchCompat extends CompoundButton implements EmojiCompatConfigura
         }
     }
 
-    @Override // android.widget.TextView
+    @Override
     public void setCustomSelectionActionModeCallback(ActionMode.Callback callback) {
         super.setCustomSelectionActionModeCallback(TextViewCompat.wrapCustomSelectionActionModeCallback(this, callback));
     }
 
-    @Override // android.widget.TextView
+    @Override
     public ActionMode.Callback getCustomSelectionActionModeCallback() {
         return TextViewCompat.unwrapCustomSelectionActionModeCallback(super.getCustomSelectionActionModeCallback());
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void setEnforceSwitchWidth(boolean z) {
+    protected final void setEnforceSwitchWidth(boolean z) {
         this.mEnforceSwitchWidth = z;
         invalidate();
     }
@@ -1087,13 +1133,13 @@ public class SwitchCompat extends CompoundButton implements EmojiCompatConfigura
         }
     }
 
-    @Override // android.widget.TextView
+    @Override
     public void setAllCaps(boolean z) {
         super.setAllCaps(z);
         getEmojiTextViewHelper().setAllCaps(z);
     }
 
-    @Override // android.widget.TextView
+    @Override
     public void setFilters(InputFilter[] inputFilterArr) {
         super.setFilters(getEmojiTextViewHelper().getFilters(inputFilterArr));
     }
@@ -1105,7 +1151,7 @@ public class SwitchCompat extends CompoundButton implements EmojiCompatConfigura
         return this.mAppCompatEmojiTextHelper;
     }
 
-    @Override // androidx.appcompat.widget.EmojiCompatConfigurationView
+    @Override
     public void setEmojiCompatEnabled(boolean z) {
         getEmojiTextViewHelper().setEnabled(z);
         setTextOnInternal(this.mTextOn);
@@ -1113,7 +1159,7 @@ public class SwitchCompat extends CompoundButton implements EmojiCompatConfigura
         requestLayout();
     }
 
-    @Override // androidx.appcompat.widget.EmojiCompatConfigurationView
+    @Override
     public boolean isEmojiCompatEnabled() {
         return getEmojiTextViewHelper().isEnabled();
     }
@@ -1136,16 +1182,14 @@ public class SwitchCompat extends CompoundButton implements EmojiCompatConfigura
         requestLayout();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes.dex */
-    public static class EmojiCompatInitCallback extends EmojiCompat.InitCallback {
+    static class EmojiCompatInitCallback extends EmojiCompat.InitCallback {
         private final Reference<SwitchCompat> mOuterWeakRef;
 
         EmojiCompatInitCallback(SwitchCompat switchCompat) {
             this.mOuterWeakRef = new WeakReference(switchCompat);
         }
 
-        @Override // androidx.emoji2.text.EmojiCompat.InitCallback
+        @Override
         public void onInitialized() {
             SwitchCompat switchCompat = this.mOuterWeakRef.get();
             if (switchCompat != null) {
@@ -1153,7 +1197,7 @@ public class SwitchCompat extends CompoundButton implements EmojiCompatConfigura
             }
         }
 
-        @Override // androidx.emoji2.text.EmojiCompat.InitCallback
+        @Override
         public void onFailed(Throwable th) {
             SwitchCompat switchCompat = this.mOuterWeakRef.get();
             if (switchCompat != null) {

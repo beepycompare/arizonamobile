@@ -4,13 +4,11 @@ import android.os.LocaleList;
 import androidx.core.os.LocaleListCompat;
 import java.util.LinkedHashSet;
 import java.util.Locale;
-/* loaded from: classes.dex */
 final class LocaleOverlayHelper {
     private LocaleOverlayHelper() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static LocaleListCompat combineLocalesIfOverlayExists(LocaleListCompat localeListCompat, LocaleListCompat localeListCompat2) {
+    static LocaleListCompat combineLocalesIfOverlayExists(LocaleListCompat localeListCompat, LocaleListCompat localeListCompat2) {
         if (localeListCompat == null || localeListCompat.isEmpty()) {
             return LocaleListCompat.getEmptyLocaleList();
         }

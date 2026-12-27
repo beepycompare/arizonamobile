@@ -10,15 +10,13 @@ import java.io.FileDescriptor;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
-/* loaded from: classes2.dex */
 class ExifInterfaceUtils {
     private static final String TAG = "ExifInterfaceUtils";
 
     private ExifInterfaceUtils() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int copy(InputStream inputStream, OutputStream outputStream) throws IOException {
+    static int copy(InputStream inputStream, OutputStream outputStream) throws IOException {
         byte[] bArr = new byte[8192];
         int i = 0;
         while (true) {
@@ -31,8 +29,7 @@ class ExifInterfaceUtils {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void copy(InputStream inputStream, OutputStream outputStream, int i) throws IOException {
+    static void copy(InputStream inputStream, OutputStream outputStream, int i) throws IOException {
         byte[] bArr = new byte[8192];
         while (i > 0) {
             int min = Math.min(i, 8192);
@@ -45,8 +42,7 @@ class ExifInterfaceUtils {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static long[] convertToLongArray(Object obj) {
+    static long[] convertToLongArray(Object obj) {
         if (obj instanceof int[]) {
             int[] iArr = (int[]) obj;
             long[] jArr = new long[iArr.length];
@@ -61,8 +57,7 @@ class ExifInterfaceUtils {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean startsWith(byte[] bArr, byte[] bArr2) {
+    static boolean startsWith(byte[] bArr, byte[] bArr2) {
         if (bArr == null || bArr2 == null || bArr.length < bArr2.length) {
             return false;
         }
@@ -82,8 +77,7 @@ class ExifInterfaceUtils {
         return sb.toString();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static long parseSubSeconds(String str) {
+    static long parseSubSeconds(String str) {
         try {
             int min = Math.min(str.length(), 3);
             long parseLong = Long.parseLong(str.substring(0, min));
@@ -97,8 +91,7 @@ class ExifInterfaceUtils {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void closeQuietly(Closeable closeable) {
+    static void closeQuietly(Closeable closeable) {
         if (closeable != null) {
             try {
                 closeable.close();
@@ -109,8 +102,7 @@ class ExifInterfaceUtils {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void closeFileDescriptor(FileDescriptor fileDescriptor) {
+    static void closeFileDescriptor(FileDescriptor fileDescriptor) {
         try {
             Os.close(fileDescriptor);
         } catch (ErrnoException e) {
@@ -118,13 +110,11 @@ class ExifInterfaceUtils {
         }
     }
 
-    /* loaded from: classes2.dex */
     static class Api23Impl {
         private Api23Impl() {
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static void setDataSource(MediaMetadataRetriever mediaMetadataRetriever, MediaDataSource mediaDataSource) {
+        static void setDataSource(MediaMetadataRetriever mediaMetadataRetriever, MediaDataSource mediaDataSource) {
             mediaMetadataRetriever.setDataSource(mediaDataSource);
         }
     }

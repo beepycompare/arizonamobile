@@ -22,49 +22,43 @@ import java.util.concurrent.locks.ReentrantReadWriteLock;
 import java.util.logging.Level;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public class CycleDetectingLockFactory {
     final Policy policy;
     private static final ConcurrentMap<Class<? extends Enum<?>>, Map<? extends Enum<?>, LockGraphNode>> lockGraphNodesPerType = new MapMaker().weakKeys().makeMap();
     private static final LazyLogger logger = new LazyLogger(CycleDetectingLockFactory.class);
-    private static final ThreadLocal<ArrayList<LockGraphNode>> acquiredLocks = new ThreadLocal<ArrayList<LockGraphNode>>() { // from class: com.google.common.util.concurrent.CycleDetectingLockFactory.1
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // java.lang.ThreadLocal
+    private static final ThreadLocal<ArrayList<LockGraphNode>> acquiredLocks = new ThreadLocal<ArrayList<LockGraphNode>>() {
+        @Override
         public ArrayList<LockGraphNode> initialValue() {
             return Lists.newArrayListWithCapacity(3);
         }
     };
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public interface CycleDetectingLock {
+    private interface CycleDetectingLock {
         LockGraphNode getLockGraphNode();
 
         boolean isAcquiredByCurrentThread();
     }
 
-    /* loaded from: classes4.dex */
     public enum Policies implements Policy {
-        THROW { // from class: com.google.common.util.concurrent.CycleDetectingLockFactory.Policies.1
-            @Override // com.google.common.util.concurrent.CycleDetectingLockFactory.Policy
+        THROW {
+            @Override
             public void handlePotentialDeadlock(PotentialDeadlockException e) {
                 throw e;
             }
         },
-        WARN { // from class: com.google.common.util.concurrent.CycleDetectingLockFactory.Policies.2
-            @Override // com.google.common.util.concurrent.CycleDetectingLockFactory.Policy
+        WARN {
+            @Override
             public void handlePotentialDeadlock(PotentialDeadlockException e) {
                 CycleDetectingLockFactory.logger.get().log(Level.SEVERE, "Detected potential deadlock", (Throwable) e);
             }
         },
-        DISABLED { // from class: com.google.common.util.concurrent.CycleDetectingLockFactory.Policies.3
-            @Override // com.google.common.util.concurrent.CycleDetectingLockFactory.Policy
+        DISABLED {
+            @Override
             public void handlePotentialDeadlock(PotentialDeadlockException e) {
             }
         }
     }
 
-    /* loaded from: classes4.dex */
     public interface Policy {
         void handlePotentialDeadlock(PotentialDeadlockException exception);
     }
@@ -136,7 +130,6 @@ public class CycleDetectingLockFactory {
         return rank.getDeclaringClass().getSimpleName() + "." + rank.name();
     }
 
-    /* loaded from: classes4.dex */
     public static final class WithExplicitOrdering<E extends Enum<E>> extends CycleDetectingLockFactory {
         private final Map<E, LockGraphNode> lockGraphNodes;
 
@@ -172,9 +165,7 @@ public class CycleDetectingLockFactory {
         this.policy = (Policy) Preconditions.checkNotNull(policy);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class ExampleStackTrace extends IllegalStateException {
+    private static class ExampleStackTrace extends IllegalStateException {
         static final StackTraceElement[] EMPTY_STACK_TRACE = new StackTraceElement[0];
         static final ImmutableSet<String> EXCLUDED_CLASS_NAMES = ImmutableSet.of(CycleDetectingLockFactory.class.getName(), ExampleStackTrace.class.getName(), LockGraphNode.class.getName());
 
@@ -194,7 +185,6 @@ public class CycleDetectingLockFactory {
         }
     }
 
-    /* loaded from: classes4.dex */
     public static final class PotentialDeadlockException extends ExampleStackTrace {
         private final ExampleStackTrace conflictingStackTrace;
 
@@ -208,7 +198,7 @@ public class CycleDetectingLockFactory {
             return this.conflictingStackTrace;
         }
 
-        @Override // java.lang.Throwable
+        @Override
         public String getMessage() {
             StringBuilder sb = new StringBuilder((String) Objects.requireNonNull(super.getMessage()));
             for (Throwable th = this.conflictingStackTrace; th != null; th = th.getCause()) {
@@ -218,9 +208,7 @@ public class CycleDetectingLockFactory {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class LockGraphNode {
+    private static class LockGraphNode {
         final Map<LockGraphNode, ExampleStackTrace> allowedPriorLocks = new MapMaker().weakKeys().makeMap();
         final Map<LockGraphNode, PotentialDeadlockException> disallowedPriorLocks = new MapMaker().weakKeys().makeMap();
         final String lockName;
@@ -282,7 +270,6 @@ public class CycleDetectingLockFactory {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void aboutToAcquire(CycleDetectingLock lock) {
         if (lock.isAcquiredByCurrentThread()) {
             return;
@@ -293,7 +280,6 @@ public class CycleDetectingLockFactory {
         arrayList.add(lockGraphNode);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static void lockStateChanged(CycleDetectingLock lock) {
         if (lock.isAcquiredByCurrentThread()) {
             return;
@@ -308,9 +294,7 @@ public class CycleDetectingLockFactory {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public final class CycleDetectingReentrantLock extends ReentrantLock implements CycleDetectingLock {
+    final class CycleDetectingReentrantLock extends ReentrantLock implements CycleDetectingLock {
         private final LockGraphNode lockGraphNode;
 
         private CycleDetectingReentrantLock(LockGraphNode lockGraphNode, boolean fair) {
@@ -318,17 +302,17 @@ public class CycleDetectingLockFactory {
             this.lockGraphNode = (LockGraphNode) Preconditions.checkNotNull(lockGraphNode);
         }
 
-        @Override // com.google.common.util.concurrent.CycleDetectingLockFactory.CycleDetectingLock
+        @Override
         public LockGraphNode getLockGraphNode() {
             return this.lockGraphNode;
         }
 
-        @Override // com.google.common.util.concurrent.CycleDetectingLockFactory.CycleDetectingLock
+        @Override
         public boolean isAcquiredByCurrentThread() {
             return isHeldByCurrentThread();
         }
 
-        @Override // java.util.concurrent.locks.ReentrantLock, java.util.concurrent.locks.Lock
+        @Override
         public void lock() {
             CycleDetectingLockFactory.this.aboutToAcquire(this);
             try {
@@ -338,7 +322,7 @@ public class CycleDetectingLockFactory {
             }
         }
 
-        @Override // java.util.concurrent.locks.ReentrantLock, java.util.concurrent.locks.Lock
+        @Override
         public void lockInterruptibly() throws InterruptedException {
             CycleDetectingLockFactory.this.aboutToAcquire(this);
             try {
@@ -348,7 +332,7 @@ public class CycleDetectingLockFactory {
             }
         }
 
-        @Override // java.util.concurrent.locks.ReentrantLock, java.util.concurrent.locks.Lock
+        @Override
         public boolean tryLock() {
             CycleDetectingLockFactory.this.aboutToAcquire(this);
             try {
@@ -358,7 +342,7 @@ public class CycleDetectingLockFactory {
             }
         }
 
-        @Override // java.util.concurrent.locks.ReentrantLock, java.util.concurrent.locks.Lock
+        @Override
         public boolean tryLock(long timeout, TimeUnit unit) throws InterruptedException {
             CycleDetectingLockFactory.this.aboutToAcquire(this);
             try {
@@ -368,7 +352,7 @@ public class CycleDetectingLockFactory {
             }
         }
 
-        @Override // java.util.concurrent.locks.ReentrantLock, java.util.concurrent.locks.Lock
+        @Override
         public void unlock() {
             try {
                 super.unlock();
@@ -378,9 +362,7 @@ public class CycleDetectingLockFactory {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public final class CycleDetectingReentrantReadWriteLock extends ReentrantReadWriteLock implements CycleDetectingLock {
+    final class CycleDetectingReentrantReadWriteLock extends ReentrantReadWriteLock implements CycleDetectingLock {
         private final LockGraphNode lockGraphNode;
         private final CycleDetectingReentrantReadLock readLock;
         private final CycleDetectingReentrantWriteLock writeLock;
@@ -392,30 +374,28 @@ public class CycleDetectingLockFactory {
             this.lockGraphNode = (LockGraphNode) Preconditions.checkNotNull(lockGraphNode);
         }
 
-        @Override // java.util.concurrent.locks.ReentrantReadWriteLock, java.util.concurrent.locks.ReadWriteLock
+        @Override
         public ReentrantReadWriteLock.ReadLock readLock() {
             return this.readLock;
         }
 
-        @Override // java.util.concurrent.locks.ReentrantReadWriteLock, java.util.concurrent.locks.ReadWriteLock
+        @Override
         public ReentrantReadWriteLock.WriteLock writeLock() {
             return this.writeLock;
         }
 
-        @Override // com.google.common.util.concurrent.CycleDetectingLockFactory.CycleDetectingLock
+        @Override
         public LockGraphNode getLockGraphNode() {
             return this.lockGraphNode;
         }
 
-        @Override // com.google.common.util.concurrent.CycleDetectingLockFactory.CycleDetectingLock
+        @Override
         public boolean isAcquiredByCurrentThread() {
             return isWriteLockedByCurrentThread() || getReadHoldCount() > 0;
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public class CycleDetectingReentrantReadLock extends ReentrantReadWriteLock.ReadLock {
+    private class CycleDetectingReentrantReadLock extends ReentrantReadWriteLock.ReadLock {
         final CycleDetectingReentrantReadWriteLock readWriteLock;
 
         CycleDetectingReentrantReadLock(CycleDetectingReentrantReadWriteLock readWriteLock) {
@@ -423,7 +403,7 @@ public class CycleDetectingLockFactory {
             this.readWriteLock = readWriteLock;
         }
 
-        @Override // java.util.concurrent.locks.ReentrantReadWriteLock.ReadLock, java.util.concurrent.locks.Lock
+        @Override
         public void lock() {
             CycleDetectingLockFactory.this.aboutToAcquire(this.readWriteLock);
             try {
@@ -433,7 +413,7 @@ public class CycleDetectingLockFactory {
             }
         }
 
-        @Override // java.util.concurrent.locks.ReentrantReadWriteLock.ReadLock, java.util.concurrent.locks.Lock
+        @Override
         public void lockInterruptibly() throws InterruptedException {
             CycleDetectingLockFactory.this.aboutToAcquire(this.readWriteLock);
             try {
@@ -443,7 +423,7 @@ public class CycleDetectingLockFactory {
             }
         }
 
-        @Override // java.util.concurrent.locks.ReentrantReadWriteLock.ReadLock, java.util.concurrent.locks.Lock
+        @Override
         public boolean tryLock() {
             CycleDetectingLockFactory.this.aboutToAcquire(this.readWriteLock);
             try {
@@ -453,7 +433,7 @@ public class CycleDetectingLockFactory {
             }
         }
 
-        @Override // java.util.concurrent.locks.ReentrantReadWriteLock.ReadLock, java.util.concurrent.locks.Lock
+        @Override
         public boolean tryLock(long timeout, TimeUnit unit) throws InterruptedException {
             CycleDetectingLockFactory.this.aboutToAcquire(this.readWriteLock);
             try {
@@ -463,7 +443,7 @@ public class CycleDetectingLockFactory {
             }
         }
 
-        @Override // java.util.concurrent.locks.ReentrantReadWriteLock.ReadLock, java.util.concurrent.locks.Lock
+        @Override
         public void unlock() {
             try {
                 super.unlock();
@@ -473,9 +453,7 @@ public class CycleDetectingLockFactory {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public class CycleDetectingReentrantWriteLock extends ReentrantReadWriteLock.WriteLock {
+    private class CycleDetectingReentrantWriteLock extends ReentrantReadWriteLock.WriteLock {
         final CycleDetectingReentrantReadWriteLock readWriteLock;
 
         CycleDetectingReentrantWriteLock(CycleDetectingReentrantReadWriteLock readWriteLock) {
@@ -483,7 +461,7 @@ public class CycleDetectingLockFactory {
             this.readWriteLock = readWriteLock;
         }
 
-        @Override // java.util.concurrent.locks.ReentrantReadWriteLock.WriteLock, java.util.concurrent.locks.Lock
+        @Override
         public void lock() {
             CycleDetectingLockFactory.this.aboutToAcquire(this.readWriteLock);
             try {
@@ -493,7 +471,7 @@ public class CycleDetectingLockFactory {
             }
         }
 
-        @Override // java.util.concurrent.locks.ReentrantReadWriteLock.WriteLock, java.util.concurrent.locks.Lock
+        @Override
         public void lockInterruptibly() throws InterruptedException {
             CycleDetectingLockFactory.this.aboutToAcquire(this.readWriteLock);
             try {
@@ -503,7 +481,7 @@ public class CycleDetectingLockFactory {
             }
         }
 
-        @Override // java.util.concurrent.locks.ReentrantReadWriteLock.WriteLock, java.util.concurrent.locks.Lock
+        @Override
         public boolean tryLock() {
             CycleDetectingLockFactory.this.aboutToAcquire(this.readWriteLock);
             try {
@@ -513,7 +491,7 @@ public class CycleDetectingLockFactory {
             }
         }
 
-        @Override // java.util.concurrent.locks.ReentrantReadWriteLock.WriteLock, java.util.concurrent.locks.Lock
+        @Override
         public boolean tryLock(long timeout, TimeUnit unit) throws InterruptedException {
             CycleDetectingLockFactory.this.aboutToAcquire(this.readWriteLock);
             try {
@@ -523,7 +501,7 @@ public class CycleDetectingLockFactory {
             }
         }
 
-        @Override // java.util.concurrent.locks.ReentrantReadWriteLock.WriteLock, java.util.concurrent.locks.Lock
+        @Override
         public void unlock() {
             try {
                 super.unlock();

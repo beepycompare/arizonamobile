@@ -25,7 +25,6 @@ import com.google.android.material.shape.MaterialShapeDrawable;
 import com.google.android.material.timepicker.TimePickerView;
 import java.util.LinkedHashSet;
 import java.util.Set;
-/* loaded from: classes4.dex */
 public final class MaterialTimePicker extends DialogFragment implements TimePickerView.OnDoubleTapListener {
     public static final int INPUT_MODE_CLOCK = 0;
     static final String INPUT_MODE_EXTRA = "TIME_PICKER_INPUT_MODE";
@@ -62,7 +61,6 @@ public final class MaterialTimePicker extends DialogFragment implements TimePick
     private int inputMode = 0;
     private int overrideThemeResId = 0;
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static MaterialTimePicker newInstance(Builder builder) {
         MaterialTimePicker materialTimePicker = new MaterialTimePicker();
         Bundle bundle = new Bundle();
@@ -115,7 +113,7 @@ public final class MaterialTimePicker extends DialogFragment implements TimePick
         return this.inputMode;
     }
 
-    @Override // androidx.fragment.app.DialogFragment
+    @Override
     public final Dialog onCreateDialog(Bundle bundle) {
         Dialog dialog = new Dialog(requireContext(), getThemeResId());
         Context context = dialog.getContext();
@@ -135,7 +133,7 @@ public final class MaterialTimePicker extends DialogFragment implements TimePick
         return dialog;
     }
 
-    @Override // androidx.fragment.app.DialogFragment, androidx.fragment.app.Fragment
+    @Override
     public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         if (bundle == null) {
@@ -144,7 +142,7 @@ public final class MaterialTimePicker extends DialogFragment implements TimePick
         restoreState(bundle);
     }
 
-    @Override // androidx.fragment.app.DialogFragment, androidx.fragment.app.Fragment
+    @Override
     public void onSaveInstanceState(Bundle bundle) {
         super.onSaveInstanceState(bundle);
         bundle.putParcelable(TIME_MODEL_EXTRA, this.time);
@@ -181,7 +179,7 @@ public final class MaterialTimePicker extends DialogFragment implements TimePick
         this.overrideThemeResId = bundle.getInt(OVERRIDE_THEME_RES_ID, 0);
     }
 
-    @Override // androidx.fragment.app.Fragment
+    @Override
     public final View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
         final ViewGroup viewGroup2 = (ViewGroup) layoutInflater.inflate(R.layout.material_timepicker_dialog, viewGroup);
         TimePickerView timePickerView = (TimePickerView) viewGroup2.findViewById(R.id.material_timepicker_view);
@@ -199,10 +197,10 @@ public final class MaterialTimePicker extends DialogFragment implements TimePick
             textView.setText(this.titleText);
         }
         updateInputMode(this.modeButton);
-        this.okButton.setOnClickListener(new View.OnClickListener() { // from class: com.google.android.material.timepicker.MaterialTimePicker$$ExternalSyntheticLambda0
-            @Override // android.view.View.OnClickListener
+        this.okButton.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
-                MaterialTimePicker.this.m9698x6d8f60b9(viewGroup2, view);
+                MaterialTimePicker.this.m9699x6d8f60b9(viewGroup2, view);
             }
         });
         int i2 = this.positiveButtonTextResId;
@@ -211,10 +209,10 @@ public final class MaterialTimePicker extends DialogFragment implements TimePick
         } else if (!TextUtils.isEmpty(this.positiveButtonText)) {
             this.okButton.setText(this.positiveButtonText);
         }
-        this.cancelButton.setOnClickListener(new View.OnClickListener() { // from class: com.google.android.material.timepicker.MaterialTimePicker$$ExternalSyntheticLambda1
-            @Override // android.view.View.OnClickListener
+        this.cancelButton.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
-                MaterialTimePicker.this.m9699x7e452d7a(view);
+                MaterialTimePicker.this.m9700x7e452d7a(view);
             }
         });
         int i3 = this.negativeButtonTextResId;
@@ -224,18 +222,16 @@ public final class MaterialTimePicker extends DialogFragment implements TimePick
             this.cancelButton.setText(this.negativeButtonText);
         }
         updateCancelButtonVisibility();
-        this.modeButton.setOnClickListener(new View.OnClickListener() { // from class: com.google.android.material.timepicker.MaterialTimePicker$$ExternalSyntheticLambda2
-            @Override // android.view.View.OnClickListener
+        this.modeButton.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
-                MaterialTimePicker.this.m9700x8efafa3b(view);
+                MaterialTimePicker.this.m9701x8efafa3b(view);
             }
         });
         return viewGroup2;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$onCreateView$0$com-google-android-material-timepicker-MaterialTimePicker  reason: not valid java name */
-    public /* synthetic */ void m9698x6d8f60b9(ViewGroup viewGroup, View view) {
+    void m9699x6d8f60b9(ViewGroup viewGroup, View view) {
         TimePickerPresenter timePickerPresenter = this.activePresenter;
         if (timePickerPresenter instanceof TimePickerTextInputPresenter) {
             TimePickerTextInputPresenter timePickerTextInputPresenter = (TimePickerTextInputPresenter) timePickerPresenter;
@@ -251,45 +247,39 @@ public final class MaterialTimePicker extends DialogFragment implements TimePick
         dismiss();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$onCreateView$1$com-google-android-material-timepicker-MaterialTimePicker  reason: not valid java name */
-    public /* synthetic */ void m9699x7e452d7a(View view) {
+    void m9700x7e452d7a(View view) {
         for (View.OnClickListener onClickListener : this.negativeButtonListeners) {
             onClickListener.onClick(view);
         }
         dismiss();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$onCreateView$2$com-google-android-material-timepicker-MaterialTimePicker  reason: not valid java name */
-    public /* synthetic */ void m9700x8efafa3b(View view) {
+    void m9701x8efafa3b(View view) {
         this.inputMode = this.inputMode == 0 ? 1 : 0;
         updateInputMode(this.modeButton);
     }
 
-    @Override // androidx.fragment.app.Fragment
+    @Override
     public void onViewCreated(View view, Bundle bundle) {
         super.onViewCreated(view, bundle);
         if (this.activePresenter instanceof TimePickerTextInputPresenter) {
-            view.postDelayed(new Runnable() { // from class: com.google.android.material.timepicker.MaterialTimePicker$$ExternalSyntheticLambda3
-                @Override // java.lang.Runnable
+            view.postDelayed(new Runnable() {
+                @Override
                 public final void run() {
-                    MaterialTimePicker.this.m9701xde954046();
+                    MaterialTimePicker.this.m9702xde954046();
                 }
             }, 100L);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$onViewCreated$3$com-google-android-material-timepicker-MaterialTimePicker  reason: not valid java name */
-    public /* synthetic */ void m9701xde954046() {
+    void m9702xde954046() {
         TimePickerPresenter timePickerPresenter = this.activePresenter;
         if (timePickerPresenter instanceof TimePickerTextInputPresenter) {
             ((TimePickerTextInputPresenter) timePickerPresenter).resetChecked();
         }
     }
 
-    @Override // androidx.fragment.app.DialogFragment, androidx.fragment.app.Fragment
+    @Override
     public void onDestroyView() {
         super.onDestroyView();
         this.activePresenter = null;
@@ -302,7 +292,7 @@ public final class MaterialTimePicker extends DialogFragment implements TimePick
         }
     }
 
-    @Override // androidx.fragment.app.DialogFragment, android.content.DialogInterface.OnCancelListener
+    @Override
     public final void onCancel(DialogInterface dialogInterface) {
         for (DialogInterface.OnCancelListener onCancelListener : this.cancelListeners) {
             onCancelListener.onCancel(dialogInterface);
@@ -310,7 +300,7 @@ public final class MaterialTimePicker extends DialogFragment implements TimePick
         super.onCancel(dialogInterface);
     }
 
-    @Override // androidx.fragment.app.DialogFragment, android.content.DialogInterface.OnDismissListener
+    @Override
     public final void onDismiss(DialogInterface dialogInterface) {
         for (DialogInterface.OnDismissListener onDismissListener : this.dismissListeners) {
             onDismissListener.onDismiss(dialogInterface);
@@ -318,13 +308,13 @@ public final class MaterialTimePicker extends DialogFragment implements TimePick
         super.onDismiss(dialogInterface);
     }
 
-    @Override // androidx.fragment.app.DialogFragment
+    @Override
     public void setCancelable(boolean z) {
         super.setCancelable(z);
         updateCancelButtonVisibility();
     }
 
-    @Override // com.google.android.material.timepicker.TimePickerView.OnDoubleTapListener
+    @Override
     public void onDoubleTap() {
         this.inputMode = 1;
         updateInputMode(this.modeButton);
@@ -452,7 +442,6 @@ public final class MaterialTimePicker extends DialogFragment implements TimePick
         return resolve.data;
     }
 
-    /* loaded from: classes4.dex */
     public static final class Builder {
         private Integer inputMode;
         private CharSequence negativeButtonText;
@@ -529,9 +518,7 @@ public final class MaterialTimePicker extends DialogFragment implements TimePick
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class ModeButtonData {
+    private static final class ModeButtonData {
         final int contentDescriptionResId;
         final int iconResId;
         final int tooltipTextResId;

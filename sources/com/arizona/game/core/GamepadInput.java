@@ -9,10 +9,7 @@ import android.view.MotionEvent;
 import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.view.InputDeviceCompat;
 import com.arizona.game.natives;
-import com.google.android.gms.location.LocationRequest;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes3.dex */
-public final class GamepadInput implements InputManager.InputDeviceListener {
+final class GamepadInput implements InputManager.InputDeviceListener {
     private static final int CIRCLE = 2;
     private static final int CROSS = 1;
     private static final int DOWN = 2048;
@@ -65,15 +62,15 @@ public final class GamepadInput implements InputManager.InputDeviceListener {
                                         return 32;
                                     case 104:
                                         return 64;
-                                    case LocationRequest.PRIORITY_NO_POWER /* 105 */:
+                                    case 105:
                                         return 128;
                                     case 106:
                                         return 256;
                                     case 107:
                                         return 512;
-                                    case AppCompatDelegate.FEATURE_SUPPORT_ACTION_BAR /* 108 */:
+                                    case AppCompatDelegate.FEATURE_SUPPORT_ACTION_BAR:
                                         return 32768;
-                                    case AppCompatDelegate.FEATURE_SUPPORT_ACTION_BAR_OVERLAY /* 109 */:
+                                    case AppCompatDelegate.FEATURE_SUPPORT_ACTION_BAR_OVERLAY:
                                         return 16384;
                                     default:
                                         return 0;
@@ -89,20 +86,21 @@ public final class GamepadInput implements InputManager.InputDeviceListener {
         return 1;
     }
 
-    @Override // android.hardware.input.InputManager.InputDeviceListener
+    @Override
     public void onInputDeviceAdded(int i) {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void register(Context context) {
+    GamepadInput() {
+    }
+
+    void register(Context context) {
         InputManager inputManager = (InputManager) context.getSystemService("input");
         if (inputManager != null) {
             inputManager.registerInputDeviceListener(this, null);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void unregister(Context context) {
+    void unregister(Context context) {
         InputManager inputManager = (InputManager) context.getSystemService("input");
         if (inputManager != null) {
             inputManager.unregisterInputDeviceListener(this);
@@ -115,8 +113,7 @@ public final class GamepadInput implements InputManager.InputDeviceListener {
         return (sources & 1025) == 1025 || (sources & InputDeviceCompat.SOURCE_JOYSTICK) == 16777232;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean isControllerKey(KeyEvent keyEvent) {
+    static boolean isControllerKey(KeyEvent keyEvent) {
         return isController(keyEvent) && buttonForKey(keyEvent.getKeyCode()) != 0;
     }
 
@@ -130,8 +127,7 @@ public final class GamepadInput implements InputManager.InputDeviceListener {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean onKeyEvent(KeyEvent keyEvent) {
+    boolean onKeyEvent(KeyEvent keyEvent) {
         if (isController(keyEvent)) {
             if (keyEvent.getAction() == 0 && keyEvent.getRepeatCount() == 0) {
                 AdaptiveTriggers.onGamepadActivity(keyEvent.getDeviceId());
@@ -163,8 +159,7 @@ public final class GamepadInput implements InputManager.InputDeviceListener {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean onMotionEvent(MotionEvent motionEvent) {
+    boolean onMotionEvent(MotionEvent motionEvent) {
         InputDevice device;
         observeTouchpadEvent(motionEvent);
         if (motionEvent.getActionMasked() == 2 && (motionEvent.getSource() & InputDeviceCompat.SOURCE_JOYSTICK) == 16777232) {
@@ -201,8 +196,7 @@ public final class GamepadInput implements InputManager.InputDeviceListener {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void observeTouchpadEvent(MotionEvent motionEvent) {
+    void observeTouchpadEvent(MotionEvent motionEvent) {
         InputDevice device = motionEvent.getDevice();
         if (device == null || !AdaptiveTriggerProtocol.supported(device.getVendorId(), device.getProductId()) || (motionEvent.getSource() & 2) == 0) {
             return;
@@ -273,8 +267,7 @@ public final class GamepadInput implements InputManager.InputDeviceListener {
         AdaptiveTriggers.onGamepadActivity(this.deviceId);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void reset() {
+    void reset() {
         if (this.deviceId == -1) {
             return;
         }
@@ -292,7 +285,7 @@ public final class GamepadInput implements InputManager.InputDeviceListener {
         send(true);
     }
 
-    @Override // android.hardware.input.InputManager.InputDeviceListener
+    @Override
     public void onInputDeviceChanged(int i) {
         if (this.deviceId != i) {
             return;
@@ -303,7 +296,7 @@ public final class GamepadInput implements InputManager.InputDeviceListener {
         }
     }
 
-    @Override // android.hardware.input.InputManager.InputDeviceListener
+    @Override
     public void onInputDeviceRemoved(int i) {
         if (this.deviceId == i) {
             reset();

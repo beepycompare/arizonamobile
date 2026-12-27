@@ -5,21 +5,19 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import androidx.collection.SimpleArrayMap;
 import androidx.customview.view.AbsSavedState;
-/* loaded from: classes4.dex */
 public class ExtendableSavedState extends AbsSavedState {
-    public static final Parcelable.Creator<ExtendableSavedState> CREATOR = new Parcelable.ClassLoaderCreator<ExtendableSavedState>() { // from class: com.google.android.material.stateful.ExtendableSavedState.1
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // android.os.Parcelable.ClassLoaderCreator
+    public static final Parcelable.Creator<ExtendableSavedState> CREATOR = new Parcelable.ClassLoaderCreator<ExtendableSavedState>() {
+        @Override
         public ExtendableSavedState createFromParcel(Parcel parcel, ClassLoader classLoader) {
             return new ExtendableSavedState(parcel, classLoader);
         }
 
-        @Override // android.os.Parcelable.Creator
+        @Override
         public ExtendableSavedState createFromParcel(Parcel parcel) {
             return new ExtendableSavedState(parcel, null);
         }
 
-        @Override // android.os.Parcelable.Creator
+        @Override
         public ExtendableSavedState[] newArray(int i) {
             return new ExtendableSavedState[i];
         }
@@ -44,7 +42,7 @@ public class ExtendableSavedState extends AbsSavedState {
         }
     }
 
-    @Override // androidx.customview.view.AbsSavedState, android.os.Parcelable
+    @Override
     public void writeToParcel(Parcel parcel, int i) {
         super.writeToParcel(parcel, i);
         int size = this.extendableStates.size();

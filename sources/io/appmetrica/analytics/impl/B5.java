@@ -1,25 +1,22 @@
 package io.appmetrica.analytics.impl;
-/* loaded from: classes5.dex */
 public final class B5 implements Runnable {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final /* synthetic */ Be f473a;
-    public final /* synthetic */ C5 b;
+    public final Be f472a;
+    public final C5 b;
 
     public B5(C5 c5, Be be) {
         this.b = c5;
-        this.f473a = be;
+        this.f472a = be;
     }
 
-    @Override // java.lang.Runnable
+    @Override
     public final void run() {
         synchronized (this.b) {
             C5 c5 = this.b;
-            Object obj = c5.f493a;
+            Object obj = c5.f492a;
             if (obj == null) {
-                c5.b.add(this.f473a);
+                c5.b.add(this.f472a);
             } else {
-                this.f473a.consume(obj);
+                this.f472a.consume(obj);
             }
         }
     }

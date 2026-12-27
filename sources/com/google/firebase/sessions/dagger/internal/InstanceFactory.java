@@ -1,7 +1,6 @@
 package com.google.firebase.sessions.dagger.internal;
 
 import com.google.firebase.sessions.dagger.Lazy;
-/* loaded from: classes5.dex */
 public final class InstanceFactory<T> implements Factory<T>, Lazy<T> {
     private static final InstanceFactory<Object> NULL_INSTANCE_FACTORY = new InstanceFactory<>(null);
     private final T instance;
@@ -25,7 +24,7 @@ public final class InstanceFactory<T> implements Factory<T>, Lazy<T> {
         this.instance = instance;
     }
 
-    @Override // javax.inject.Provider, jakarta.inject.Provider
+    @Override
     public T get() {
         return this.instance;
     }

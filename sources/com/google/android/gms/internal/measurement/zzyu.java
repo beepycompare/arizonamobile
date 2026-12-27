@@ -1,6 +1,4 @@
 package com.google.android.gms.internal.measurement;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 final class zzyu implements zzyd {
     private final zzyd zza;
     private final Object zzb;
@@ -12,8 +10,7 @@ final class zzyu implements zzyd {
         this.zzb = obj;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static zzyd zza(zzyd zzydVar, Object obj) {
+    static zzyd zza(zzyd zzydVar, Object obj) {
         return new zzyu(zzydVar, obj);
     }
 

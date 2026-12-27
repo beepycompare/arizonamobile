@@ -1,7 +1,6 @@
 package androidx.compose.ui.text.android;
 
 import android.text.Layout;
-import android.text.TextUtils;
 import androidx.constraintlayout.core.motion.utils.TypedValues;
 import androidx.media3.extractor.text.ttml.TtmlNode;
 import java.text.Bidi;
@@ -13,9 +12,7 @@ import kotlin.collections.CollectionsKt;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.ranges.RangesKt;
 import kotlin.text.StringsKt;
-/* compiled from: LayoutHelper.android.kt */
 @Metadata(d1 = {"\u0000X\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010 \n\u0002\u0010\b\n\u0000\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0018\n\u0000\n\u0002\u0010\u0019\n\u0002\b\b\n\u0002\u0010\u000b\n\u0002\b\u0004\n\u0002\u0010\u0007\n\u0002\b\t\n\u0002\u0010\u0011\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\f\n\u0002\b\u0002\b\u0001\u0018\u00002\u00020\u0001:\u00010B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0010\u0010\u0012\u001a\u0004\u0018\u00010\r2\u0006\u0010\u0013\u001a\u00020\nJ\u001a\u0010\u0017\u001a\u00020\n2\b\b\u0001\u0010\u0018\u001a\u00020\n2\b\b\u0002\u0010\u0019\u001a\u00020\u001aJ\u0010\u0010\u001b\u001a\u00020\n2\b\b\u0001\u0010\u0013\u001a\u00020\nJ\u0010\u0010\u001c\u001a\u00020\n2\b\b\u0001\u0010\u0013\u001a\u00020\nJ\u0010\u0010\u001d\u001a\u00020\u001a2\b\b\u0001\u0010\u0013\u001a\u00020\nJ\u001e\u0010\u001e\u001a\u00020\u001f2\u0006\u0010\u0018\u001a\u00020\n2\u0006\u0010 \u001a\u00020\u001a2\u0006\u0010\u0019\u001a\u00020\u001aJ\u000e\u0010!\u001a\u00020\n2\u0006\u0010\"\u001a\u00020\nJ\u0018\u0010#\u001a\u00020\u001f2\u0006\u0010\u0018\u001a\u00020\n2\u0006\u0010$\u001a\u00020\u001aH\u0002J\u0018\u0010%\u001a\u00020\n2\u0006\u0010&\u001a\u00020\n2\u0006\u0010'\u001a\u00020\nH\u0002J\u001d\u0010(\u001a\b\u0012\u0004\u0012\u00020*0)2\u0006\u0010\"\u001a\u00020\nH\u0000¢\u0006\u0004\b+\u0010,J\u000e\u0010-\u001a\u00020\u001a2\u0006\u0010.\u001a\u00020/R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007R\u0014\u0010\b\u001a\b\u0012\u0004\u0012\u00020\n0\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010\u000b\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\r0\fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u000fX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u0010\u001a\u0004\u0018\u00010\u0011X\u0082\u000e¢\u0006\u0002\n\u0000R\u0011\u0010\u0014\u001a\u00020\n¢\u0006\b\n\u0000\u001a\u0004\b\u0015\u0010\u0016¨\u00061"}, d2 = {"Landroidx/compose/ui/text/android/LayoutHelper;", "", "layout", "Landroid/text/Layout;", "<init>", "(Landroid/text/Layout;)V", "getLayout", "()Landroid/text/Layout;", "paragraphEnds", "", "", "paragraphBidi", "", "Ljava/text/Bidi;", "bidiProcessedParagraphs", "", "tmpBuffer", "", "analyzeBidi", "paragraphIndex", "paragraphCount", "getParagraphCount", "()I", "getParagraphForOffset", TypedValues.CycleType.S_WAVE_OFFSET, "upstream", "", "getParagraphStart", "getParagraphEnd", "isRtlParagraph", "getHorizontalPosition", "", "usePrimaryDirection", "getLineVisibleEnd", "lineIndex", "getDownstreamHorizontal", "primary", "lineEndToVisibleEnd", "lineEnd", "lineStart", "getLineBidiRuns", "", "Landroidx/compose/ui/text/android/LayoutHelper$BidiRun;", "getLineBidiRuns$ui_text", "(I)[Landroidx/compose/ui/text/android/LayoutHelper$BidiRun;", "isLineEndSpace", "c", "", "BidiRun", "ui-text"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class LayoutHelper {
     public static final int $stable = 8;
     private final boolean[] bidiProcessedParagraphs;
@@ -49,45 +46,86 @@ public final class LayoutHelper {
         return this.layout;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:18:0x005b, code lost:
-        if (r3.getRunCount() == 1) goto L25;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final Bidi analyzeBidi(int i) {
-        Bidi bidi;
-        if (this.bidiProcessedParagraphs[i]) {
-            return this.paragraphBidi.get(i);
-        }
-        int intValue = i == 0 ? 0 : this.paragraphEnds.get(i - 1).intValue();
-        int intValue2 = this.paragraphEnds.get(i).intValue();
-        int i2 = intValue2 - intValue;
-        char[] cArr = this.tmpBuffer;
-        if (cArr == null || cArr.length < i2) {
-            cArr = new char[i2];
-        }
-        char[] cArr2 = cArr;
-        TextUtils.getChars(this.layout.getText(), intValue, intValue2, cArr2, 0);
-        if (Bidi.requiresBidi(cArr2, 0, i2)) {
-            bidi = new Bidi(cArr2, 0, null, 0, i2, isRtlParagraph(i) ? 1 : 0);
-        }
-        bidi = null;
-        this.paragraphBidi.set(i, bidi);
-        this.bidiProcessedParagraphs[i] = true;
-        if (bidi != null) {
-            char[] cArr3 = this.tmpBuffer;
-            cArr2 = cArr2 == cArr3 ? null : cArr3;
-        }
-        this.tmpBuffer = cArr2;
-        return bidi;
+    public final java.text.Bidi analyzeBidi(int r11) {
+        /*
+            r10 = this;
+            boolean[] r0 = r10.bidiProcessedParagraphs
+            boolean r0 = r0[r11]
+            if (r0 == 0) goto Lf
+            java.util.List<java.text.Bidi> r10 = r10.paragraphBidi
+            java.lang.Object r10 = r10.get(r11)
+            java.text.Bidi r10 = (java.text.Bidi) r10
+            return r10
+        Lf:
+            r0 = 0
+            if (r11 != 0) goto L14
+            r1 = r0
+            goto L22
+        L14:
+            java.util.List<java.lang.Integer> r1 = r10.paragraphEnds
+            int r2 = r11 + (-1)
+            java.lang.Object r1 = r1.get(r2)
+            java.lang.Number r1 = (java.lang.Number) r1
+            int r1 = r1.intValue()
+        L22:
+            java.util.List<java.lang.Integer> r2 = r10.paragraphEnds
+            java.lang.Object r2 = r2.get(r11)
+            java.lang.Number r2 = (java.lang.Number) r2
+            int r2 = r2.intValue()
+            int r8 = r2 - r1
+            char[] r3 = r10.tmpBuffer
+            if (r3 == 0) goto L37
+            int r4 = r3.length
+            if (r4 >= r8) goto L39
+        L37:
+            char[] r3 = new char[r8]
+        L39:
+            r4 = r3
+            android.text.Layout r3 = r10.layout
+            java.lang.CharSequence r3 = r3.getText()
+            android.text.TextUtils.getChars(r3, r1, r2, r4, r0)
+            boolean r0 = java.text.Bidi.requiresBidi(r4, r0, r8)
+            r1 = 0
+            r2 = 1
+            if (r0 == 0) goto L5d
+            boolean r9 = r10.isRtlParagraph(r11)
+            java.text.Bidi r3 = new java.text.Bidi
+            r6 = 0
+            r7 = 0
+            r5 = 0
+            r3.<init>(r4, r5, r6, r7, r8, r9)
+            int r0 = r3.getRunCount()
+            if (r0 != r2) goto L5e
+        L5d:
+            r3 = r1
+        L5e:
+            java.util.List<java.text.Bidi> r0 = r10.paragraphBidi
+            r0.set(r11, r3)
+            boolean[] r0 = r10.bidiProcessedParagraphs
+            r0[r11] = r2
+            if (r3 == 0) goto L70
+            char[] r11 = r10.tmpBuffer
+            if (r4 != r11) goto L6f
+            r4 = r1
+            goto L70
+        L6f:
+            r4 = r11
+        L70:
+            r10.tmpBuffer = r4
+            return r3
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.ui.text.android.LayoutHelper.analyzeBidi(int):java.text.Bidi");
     }
 
     public final int getParagraphCount() {
         return this.paragraphCount;
     }
 
-    public static /* synthetic */ int getParagraphForOffset$default(LayoutHelper layoutHelper, int i, boolean z, int i2, Object obj) {
+    public static int getParagraphForOffset$default(LayoutHelper layoutHelper, int i, boolean z, int i2, Object obj) {
         if ((i2 & 2) != 0) {
             z = false;
         }
@@ -241,16 +279,14 @@ public final class LayoutHelper {
         return layout.getSecondaryHorizontal(coerceAtMost);
     }
 
-    /* compiled from: LayoutHelper.android.kt */
     @Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u000e\n\u0002\u0010\u000e\n\u0000\b\u0081\b\u0018\u00002\u00020\u0001B\u001f\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0006¢\u0006\u0004\b\u0007\u0010\bJ\t\u0010\r\u001a\u00020\u0003HÆ\u0003J\t\u0010\u000e\u001a\u00020\u0003HÆ\u0003J\t\u0010\u000f\u001a\u00020\u0006HÆ\u0003J'\u0010\u0010\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u0006HÆ\u0001J\u0014\u0010\u0011\u001a\u00020\u00062\b\u0010\u0012\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010\u0013\u001a\u00020\u0003HÖ\u0081\u0004J\n\u0010\u0014\u001a\u00020\u0015HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\nR\u0011\u0010\u0005\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\f¨\u0006\u0016"}, d2 = {"Landroidx/compose/ui/text/android/LayoutHelper$BidiRun;", "", TtmlNode.START, "", TtmlNode.END, "isRtl", "", "<init>", "(IIZ)V", "getStart", "()I", "getEnd", "()Z", "component1", "component2", "component3", "copy", "equals", "other", "hashCode", "toString", "", "ui-text"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes2.dex */
     public static final class BidiRun {
         public static final int $stable = 0;
         private final int end;
         private final boolean isRtl;
         private final int start;
 
-        public static /* synthetic */ BidiRun copy$default(BidiRun bidiRun, int i, int i2, boolean z, int i3, Object obj) {
+        public static BidiRun copy$default(BidiRun bidiRun, int i, int i2, boolean z, int i3, Object obj) {
             if ((i3 & 1) != 0) {
                 i = bidiRun.start;
             }

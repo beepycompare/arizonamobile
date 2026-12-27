@@ -52,11 +52,10 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.RandomAccess;
 import java.util.Set;
-/* loaded from: classes3.dex */
 public class DefaultTrackSelector extends MappingTrackSelector implements RendererCapabilities.Listener {
     private static final String AUDIO_CHANNEL_COUNT_CONSTRAINTS_WARN_MESSAGE = "Audio channel count constraints cannot be applied without reference to Context. Build the track selector instance with one of the non-deprecated constructors that take a Context argument.";
-    private static final Ordering<Integer> FORMAT_VALUE_ORDERING = Ordering.from(new Comparator() { // from class: androidx.media3.exoplayer.trackselection.DefaultTrackSelector$$ExternalSyntheticLambda0
-        @Override // java.util.Comparator
+    private static final Ordering<Integer> FORMAT_VALUE_ORDERING = Ordering.from(new Comparator() {
+        @Override
         public final int compare(Object obj, Object obj2) {
             return DefaultTrackSelector.lambda$static$0((Integer) obj, (Integer) obj2);
         }
@@ -75,23 +74,22 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
     private SpatializerWrapper spatializer;
     private final ExoTrackSelection.Factory trackSelectionFactory;
 
-    @Override // androidx.media3.exoplayer.trackselection.TrackSelector
+    @Override
     public RendererCapabilities.Listener getRendererCapabilitiesListener() {
         return this;
     }
 
-    @Override // androidx.media3.exoplayer.trackselection.TrackSelector
+    @Override
     public boolean isSetParametersSupported() {
         return true;
     }
 
     @Deprecated
-    /* loaded from: classes3.dex */
     public static final class ParametersBuilder extends TrackSelectionParameters.Builder {
         private final Parameters.Builder delegate = new Parameters.Builder();
 
-        @Override // androidx.media3.common.TrackSelectionParameters.Builder
-        public /* bridge */ /* synthetic */ TrackSelectionParameters.Builder setDisabledTrackTypes(Set set) {
+        @Override
+        public TrackSelectionParameters.Builder setDisabledTrackTypes(Set set) {
             return setDisabledTrackTypes((Set<Integer>) set);
         }
 
@@ -101,56 +99,55 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
         public ParametersBuilder(Context context) {
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // androidx.media3.common.TrackSelectionParameters.Builder
+        @Override
         public ParametersBuilder set(TrackSelectionParameters trackSelectionParameters) {
             this.delegate.set(trackSelectionParameters);
             return this;
         }
 
-        @Override // androidx.media3.common.TrackSelectionParameters.Builder
+        @Override
         public ParametersBuilder setMaxVideoSizeSd() {
             this.delegate.setMaxVideoSizeSd();
             return this;
         }
 
-        @Override // androidx.media3.common.TrackSelectionParameters.Builder
+        @Override
         public ParametersBuilder clearVideoSizeConstraints() {
             this.delegate.clearVideoSizeConstraints();
             return this;
         }
 
-        @Override // androidx.media3.common.TrackSelectionParameters.Builder
+        @Override
         public ParametersBuilder setMaxVideoSize(int i, int i2) {
             this.delegate.setMaxVideoSize(i, i2);
             return this;
         }
 
-        @Override // androidx.media3.common.TrackSelectionParameters.Builder
+        @Override
         public ParametersBuilder setMaxVideoFrameRate(int i) {
             this.delegate.setMaxVideoFrameRate(i);
             return this;
         }
 
-        @Override // androidx.media3.common.TrackSelectionParameters.Builder
+        @Override
         public ParametersBuilder setMaxVideoBitrate(int i) {
             this.delegate.setMaxVideoBitrate(i);
             return this;
         }
 
-        @Override // androidx.media3.common.TrackSelectionParameters.Builder
+        @Override
         public ParametersBuilder setMinVideoSize(int i, int i2) {
             this.delegate.setMinVideoSize(i, i2);
             return this;
         }
 
-        @Override // androidx.media3.common.TrackSelectionParameters.Builder
+        @Override
         public ParametersBuilder setMinVideoFrameRate(int i) {
             this.delegate.setMinVideoFrameRate(i);
             return this;
         }
 
-        @Override // androidx.media3.common.TrackSelectionParameters.Builder
+        @Override
         public ParametersBuilder setMinVideoBitrate(int i) {
             this.delegate.setMinVideoBitrate(i);
             return this;
@@ -176,91 +173,91 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
             return this;
         }
 
-        @Override // androidx.media3.common.TrackSelectionParameters.Builder
+        @Override
         public ParametersBuilder setViewportSizeToPhysicalDisplaySize(boolean z) {
             this.delegate.setViewportSizeToPhysicalDisplaySize(z);
             return this;
         }
 
-        @Override // androidx.media3.common.TrackSelectionParameters.Builder
+        @Override
         public ParametersBuilder setViewportSizeToPhysicalDisplaySize(Context context, boolean z) {
             this.delegate.setViewportSizeToPhysicalDisplaySize(context, z);
             return this;
         }
 
-        @Override // androidx.media3.common.TrackSelectionParameters.Builder
+        @Override
         public ParametersBuilder clearViewportSizeConstraints() {
             this.delegate.clearViewportSizeConstraints();
             return this;
         }
 
-        @Override // androidx.media3.common.TrackSelectionParameters.Builder
+        @Override
         public ParametersBuilder setViewportSize(int i, int i2, boolean z) {
             this.delegate.setViewportSize(i, i2, z);
             return this;
         }
 
-        @Override // androidx.media3.common.TrackSelectionParameters.Builder
+        @Override
         public ParametersBuilder setPreferredVideoMimeType(String str) {
             this.delegate.setPreferredVideoMimeType(str);
             return this;
         }
 
-        @Override // androidx.media3.common.TrackSelectionParameters.Builder
+        @Override
         public ParametersBuilder setPreferredVideoMimeTypes(String... strArr) {
             this.delegate.setPreferredVideoMimeTypes(strArr);
             return this;
         }
 
-        @Override // androidx.media3.common.TrackSelectionParameters.Builder
+        @Override
         public ParametersBuilder setPreferredVideoLanguage(String str) {
             this.delegate.setPreferredVideoLanguage(str);
             return this;
         }
 
-        @Override // androidx.media3.common.TrackSelectionParameters.Builder
+        @Override
         public ParametersBuilder setPreferredVideoLanguages(String... strArr) {
             this.delegate.setPreferredVideoLanguages(strArr);
             return this;
         }
 
-        @Override // androidx.media3.common.TrackSelectionParameters.Builder
+        @Override
         public ParametersBuilder setPreferredVideoLabels(String... strArr) {
             this.delegate.setPreferredVideoLabels(strArr);
             return this;
         }
 
-        @Override // androidx.media3.common.TrackSelectionParameters.Builder
+        @Override
         public ParametersBuilder setPreferredVideoRoleFlags(int i) {
             this.delegate.setPreferredVideoRoleFlags(i);
             return this;
         }
 
-        @Override // androidx.media3.common.TrackSelectionParameters.Builder
+        @Override
         public ParametersBuilder setPreferredAudioLanguage(String str) {
             this.delegate.setPreferredAudioLanguage(str);
             return this;
         }
 
-        @Override // androidx.media3.common.TrackSelectionParameters.Builder
+        @Override
         public ParametersBuilder setPreferredAudioLanguages(String... strArr) {
             this.delegate.setPreferredAudioLanguages(strArr);
             return this;
         }
 
-        @Override // androidx.media3.common.TrackSelectionParameters.Builder
+        @Override
         public ParametersBuilder setPreferredAudioRoleFlags(int i) {
             this.delegate.setPreferredAudioRoleFlags(i);
             return this;
         }
 
-        @Override // androidx.media3.common.TrackSelectionParameters.Builder
+        @Override
         public ParametersBuilder setMaxAudioChannelCount(int i) {
             this.delegate.setMaxAudioChannelCount(i);
             return this;
         }
 
-        @Override // androidx.media3.common.TrackSelectionParameters.Builder
+        @Override
         public ParametersBuilder setMaxAudioBitrate(int i) {
             this.delegate.setMaxAudioBitrate(i);
             return this;
@@ -291,79 +288,79 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
             return this;
         }
 
-        @Override // androidx.media3.common.TrackSelectionParameters.Builder
+        @Override
         public ParametersBuilder setPreferredAudioMimeType(String str) {
             this.delegate.setPreferredAudioMimeType(str);
             return this;
         }
 
-        @Override // androidx.media3.common.TrackSelectionParameters.Builder
+        @Override
         public ParametersBuilder setPreferredAudioMimeTypes(String... strArr) {
             this.delegate.setPreferredAudioMimeTypes(strArr);
             return this;
         }
 
-        @Override // androidx.media3.common.TrackSelectionParameters.Builder
+        @Override
         public ParametersBuilder setPreferredAudioLabels(String... strArr) {
             this.delegate.setPreferredAudioLabels(strArr);
             return this;
         }
 
-        @Override // androidx.media3.common.TrackSelectionParameters.Builder
+        @Override
         public ParametersBuilder setAudioOffloadPreferences(TrackSelectionParameters.AudioOffloadPreferences audioOffloadPreferences) {
             this.delegate.setAudioOffloadPreferences(audioOffloadPreferences);
             return this;
         }
 
-        @Override // androidx.media3.common.TrackSelectionParameters.Builder
+        @Override
         public ParametersBuilder setSelectTextByDefault(boolean z) {
             this.delegate.setSelectTextByDefault(z);
             return this;
         }
 
-        @Override // androidx.media3.common.TrackSelectionParameters.Builder
+        @Override
         public ParametersBuilder setPreferredTextLanguageAndRoleFlagsToCaptioningManagerSettings() {
             this.delegate.setPreferredTextLanguageAndRoleFlagsToCaptioningManagerSettings();
             return this;
         }
 
-        @Override // androidx.media3.common.TrackSelectionParameters.Builder
+        @Override
         public ParametersBuilder setPreferredTextLanguageAndRoleFlagsToCaptioningManagerSettings(Context context) {
             this.delegate.setPreferredTextLanguageAndRoleFlagsToCaptioningManagerSettings(context);
             return this;
         }
 
-        @Override // androidx.media3.common.TrackSelectionParameters.Builder
+        @Override
         public ParametersBuilder setPreferredTextLanguage(String str) {
             this.delegate.setPreferredTextLanguage(str);
             return this;
         }
 
-        @Override // androidx.media3.common.TrackSelectionParameters.Builder
+        @Override
         public ParametersBuilder setPreferredTextLanguages(String... strArr) {
             this.delegate.setPreferredTextLanguages(strArr);
             return this;
         }
 
-        @Override // androidx.media3.common.TrackSelectionParameters.Builder
+        @Override
         public ParametersBuilder setPreferredTextRoleFlags(int i) {
             this.delegate.setPreferredTextRoleFlags(i);
             return this;
         }
 
-        @Override // androidx.media3.common.TrackSelectionParameters.Builder
+        @Override
         public ParametersBuilder setPreferredTextLabels(String... strArr) {
             this.delegate.setPreferredTextLabels(strArr);
             return this;
         }
 
-        @Override // androidx.media3.common.TrackSelectionParameters.Builder
+        @Override
         public ParametersBuilder setIgnoredTextSelectionFlags(int i) {
             this.delegate.setIgnoredTextSelectionFlags(i);
             return this;
         }
 
-        @Override // androidx.media3.common.TrackSelectionParameters.Builder
+        @Override
         public ParametersBuilder setSelectUndeterminedTextLanguage(boolean z) {
             this.delegate.setSelectUndeterminedTextLanguage(z);
             return this;
@@ -375,61 +372,61 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
             return this;
         }
 
-        @Override // androidx.media3.common.TrackSelectionParameters.Builder
+        @Override
         public ParametersBuilder setPrioritizeImageOverVideoEnabled(boolean z) {
             this.delegate.setPrioritizeImageOverVideoEnabled(z);
             return this;
         }
 
-        @Override // androidx.media3.common.TrackSelectionParameters.Builder
+        @Override
         public ParametersBuilder setForceLowestBitrate(boolean z) {
             this.delegate.setForceLowestBitrate(z);
             return this;
         }
 
-        @Override // androidx.media3.common.TrackSelectionParameters.Builder
+        @Override
         public ParametersBuilder setForceHighestSupportedBitrate(boolean z) {
             this.delegate.setForceHighestSupportedBitrate(z);
             return this;
         }
 
-        @Override // androidx.media3.common.TrackSelectionParameters.Builder
+        @Override
         public ParametersBuilder addOverride(TrackSelectionOverride trackSelectionOverride) {
             this.delegate.addOverride(trackSelectionOverride);
             return this;
         }
 
-        @Override // androidx.media3.common.TrackSelectionParameters.Builder
+        @Override
         public ParametersBuilder clearOverride(TrackGroup trackGroup) {
             this.delegate.clearOverride(trackGroup);
             return this;
         }
 
-        @Override // androidx.media3.common.TrackSelectionParameters.Builder
+        @Override
         public ParametersBuilder setOverrideForType(TrackSelectionOverride trackSelectionOverride) {
             this.delegate.setOverrideForType(trackSelectionOverride);
             return this;
         }
 
-        @Override // androidx.media3.common.TrackSelectionParameters.Builder
+        @Override
         public ParametersBuilder clearOverridesOfType(int i) {
             this.delegate.clearOverridesOfType(i);
             return this;
         }
 
-        @Override // androidx.media3.common.TrackSelectionParameters.Builder
+        @Override
         public ParametersBuilder clearOverrides() {
             this.delegate.clearOverrides();
             return this;
         }
 
-        @Override // androidx.media3.common.TrackSelectionParameters.Builder
+        @Override
         public ParametersBuilder setDisabledTrackTypes(Set<Integer> set) {
             this.delegate.setDisabledTrackTypes(set);
             return this;
         }
 
-        @Override // androidx.media3.common.TrackSelectionParameters.Builder
+        @Override
         public ParametersBuilder setTrackTypeDisabled(int i, boolean z) {
             this.delegate.setTrackTypeDisabled(i, z);
             return this;
@@ -479,13 +476,12 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
             return this;
         }
 
-        @Override // androidx.media3.common.TrackSelectionParameters.Builder
+        @Override
         public Parameters build() {
             return this.delegate.build();
         }
     }
 
-    /* loaded from: classes3.dex */
     public static final class Parameters extends TrackSelectionParameters {
         public static final Parameters DEFAULT;
         @Deprecated
@@ -527,7 +523,6 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
         private final SparseArray<Map<TrackGroupArray, SelectionOverride>> selectionOverrides;
         public final boolean tunnelingEnabled;
 
-        /* loaded from: classes3.dex */
         public static final class Builder extends TrackSelectionParameters.Builder {
             private boolean allowAudioMixedChannelCountAdaptiveness;
             private boolean allowAudioMixedDecoderSupportAdaptiveness;
@@ -547,8 +542,8 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
             private final SparseArray<Map<TrackGroupArray, SelectionOverride>> selectionOverrides;
             private boolean tunnelingEnabled;
 
-            @Override // androidx.media3.common.TrackSelectionParameters.Builder
-            public /* bridge */ /* synthetic */ TrackSelectionParameters.Builder setDisabledTrackTypes(Set set) {
+            @Override
+            public TrackSelectionParameters.Builder setDisabledTrackTypes(Set set) {
                 return setDisabledTrackTypes((Set<Integer>) set);
             }
 
@@ -608,56 +603,55 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
                 this.rendererDisabledFlags = makeSparseBooleanArrayFromTrueKeys(bundle.getIntArray(Parameters.FIELD_RENDERER_DISABLED_INDICES));
             }
 
-            /* JADX INFO: Access modifiers changed from: protected */
-            @Override // androidx.media3.common.TrackSelectionParameters.Builder
+            @Override
             public Builder set(TrackSelectionParameters trackSelectionParameters) {
                 super.set(trackSelectionParameters);
                 return this;
             }
 
-            @Override // androidx.media3.common.TrackSelectionParameters.Builder
+            @Override
             public Builder setMaxVideoSizeSd() {
                 super.setMaxVideoSizeSd();
                 return this;
             }
 
-            @Override // androidx.media3.common.TrackSelectionParameters.Builder
+            @Override
             public Builder clearVideoSizeConstraints() {
                 super.clearVideoSizeConstraints();
                 return this;
             }
 
-            @Override // androidx.media3.common.TrackSelectionParameters.Builder
+            @Override
             public Builder setMaxVideoSize(int i, int i2) {
                 super.setMaxVideoSize(i, i2);
                 return this;
             }
 
-            @Override // androidx.media3.common.TrackSelectionParameters.Builder
+            @Override
             public Builder setMaxVideoFrameRate(int i) {
                 super.setMaxVideoFrameRate(i);
                 return this;
             }
 
-            @Override // androidx.media3.common.TrackSelectionParameters.Builder
+            @Override
             public Builder setMaxVideoBitrate(int i) {
                 super.setMaxVideoBitrate(i);
                 return this;
             }
 
-            @Override // androidx.media3.common.TrackSelectionParameters.Builder
+            @Override
             public Builder setMinVideoSize(int i, int i2) {
                 super.setMinVideoSize(i, i2);
                 return this;
             }
 
-            @Override // androidx.media3.common.TrackSelectionParameters.Builder
+            @Override
             public Builder setMinVideoFrameRate(int i) {
                 super.setMinVideoFrameRate(i);
                 return this;
             }
 
-            @Override // androidx.media3.common.TrackSelectionParameters.Builder
+            @Override
             public Builder setMinVideoBitrate(int i) {
                 super.setMinVideoBitrate(i);
                 return this;
@@ -683,98 +677,98 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
                 return this;
             }
 
-            @Override // androidx.media3.common.TrackSelectionParameters.Builder
+            @Override
             public Builder setViewportSizeToPhysicalDisplaySize(boolean z) {
                 super.setViewportSizeToPhysicalDisplaySize(z);
                 return this;
             }
 
-            @Override // androidx.media3.common.TrackSelectionParameters.Builder
+            @Override
             @Deprecated
             public Builder setViewportSizeToPhysicalDisplaySize(Context context, boolean z) {
                 super.setViewportSizeToPhysicalDisplaySize(context, z);
                 return this;
             }
 
-            @Override // androidx.media3.common.TrackSelectionParameters.Builder
+            @Override
             public Builder clearViewportSizeConstraints() {
                 super.clearViewportSizeConstraints();
                 return this;
             }
 
-            @Override // androidx.media3.common.TrackSelectionParameters.Builder
+            @Override
             public Builder setViewportSize(int i, int i2, boolean z) {
                 super.setViewportSize(i, i2, z);
                 return this;
             }
 
-            @Override // androidx.media3.common.TrackSelectionParameters.Builder
+            @Override
             public Builder setPreferredVideoMimeType(String str) {
                 super.setPreferredVideoMimeType(str);
                 return this;
             }
 
-            @Override // androidx.media3.common.TrackSelectionParameters.Builder
+            @Override
             public Builder setPreferredVideoMimeTypes(String... strArr) {
                 super.setPreferredVideoMimeTypes(strArr);
                 return this;
             }
 
-            @Override // androidx.media3.common.TrackSelectionParameters.Builder
+            @Override
             public Builder setPreferredVideoLanguage(String str) {
                 super.setPreferredVideoLanguage(str);
                 return this;
             }
 
-            @Override // androidx.media3.common.TrackSelectionParameters.Builder
+            @Override
             public Builder setPreferredVideoLanguages(String... strArr) {
                 super.setPreferredVideoLanguages(strArr);
                 return this;
             }
 
-            @Override // androidx.media3.common.TrackSelectionParameters.Builder
+            @Override
             public Builder setPreferredVideoLabels(String... strArr) {
                 super.setPreferredVideoLabels(strArr);
                 return this;
             }
 
-            @Override // androidx.media3.common.TrackSelectionParameters.Builder
+            @Override
             public Builder setPreferredVideoRoleFlags(int i) {
                 super.setPreferredVideoRoleFlags(i);
                 return this;
             }
 
-            @Override // androidx.media3.common.TrackSelectionParameters.Builder
+            @Override
             public Builder setPreferredAudioLanguage(String str) {
                 super.setPreferredAudioLanguage(str);
                 return this;
             }
 
-            @Override // androidx.media3.common.TrackSelectionParameters.Builder
+            @Override
             public Builder setPreferredAudioLanguages(String... strArr) {
                 super.setPreferredAudioLanguages(strArr);
                 return this;
             }
 
-            @Override // androidx.media3.common.TrackSelectionParameters.Builder
+            @Override
             public Builder setPreferredAudioRoleFlags(int i) {
                 super.setPreferredAudioRoleFlags(i);
                 return this;
             }
 
-            @Override // androidx.media3.common.TrackSelectionParameters.Builder
+            @Override
             public Builder setPreferredAudioLabels(String... strArr) {
                 super.setPreferredAudioLabels(strArr);
                 return this;
             }
 
-            @Override // androidx.media3.common.TrackSelectionParameters.Builder
+            @Override
             public Builder setMaxAudioChannelCount(int i) {
                 super.setMaxAudioChannelCount(i);
                 return this;
             }
 
-            @Override // androidx.media3.common.TrackSelectionParameters.Builder
+            @Override
             public Builder setMaxAudioBitrate(int i) {
                 super.setMaxAudioBitrate(i);
                 return this;
@@ -805,19 +799,19 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
                 return this;
             }
 
-            @Override // androidx.media3.common.TrackSelectionParameters.Builder
+            @Override
             public Builder setPreferredAudioMimeType(String str) {
                 super.setPreferredAudioMimeType(str);
                 return this;
             }
 
-            @Override // androidx.media3.common.TrackSelectionParameters.Builder
+            @Override
             public Builder setPreferredAudioMimeTypes(String... strArr) {
                 super.setPreferredAudioMimeTypes(strArr);
                 return this;
             }
 
-            @Override // androidx.media3.common.TrackSelectionParameters.Builder
+            @Override
             public Builder setAudioOffloadPreferences(TrackSelectionParameters.AudioOffloadPreferences audioOffloadPreferences) {
                 super.setAudioOffloadPreferences(audioOffloadPreferences);
                 return this;
@@ -833,56 +827,56 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
                 return this;
             }
 
-            @Override // androidx.media3.common.TrackSelectionParameters.Builder
+            @Override
             public Builder setSelectTextByDefault(boolean z) {
                 super.setSelectTextByDefault(z);
                 return this;
             }
 
-            @Override // androidx.media3.common.TrackSelectionParameters.Builder
+            @Override
             public Builder setPreferredTextLanguageAndRoleFlagsToCaptioningManagerSettings() {
                 super.setPreferredTextLanguageAndRoleFlagsToCaptioningManagerSettings();
                 return this;
             }
 
-            @Override // androidx.media3.common.TrackSelectionParameters.Builder
+            @Override
             @Deprecated
             public Builder setPreferredTextLanguageAndRoleFlagsToCaptioningManagerSettings(Context context) {
                 super.setPreferredTextLanguageAndRoleFlagsToCaptioningManagerSettings(context);
                 return this;
             }
 
-            @Override // androidx.media3.common.TrackSelectionParameters.Builder
+            @Override
             public Builder setPreferredTextLanguage(String str) {
                 super.setPreferredTextLanguage(str);
                 return this;
             }
 
-            @Override // androidx.media3.common.TrackSelectionParameters.Builder
+            @Override
             public Builder setPreferredTextLanguages(String... strArr) {
                 super.setPreferredTextLanguages(strArr);
                 return this;
             }
 
-            @Override // androidx.media3.common.TrackSelectionParameters.Builder
+            @Override
             public Builder setPreferredTextRoleFlags(int i) {
                 super.setPreferredTextRoleFlags(i);
                 return this;
             }
 
-            @Override // androidx.media3.common.TrackSelectionParameters.Builder
+            @Override
             public Builder setIgnoredTextSelectionFlags(int i) {
                 super.setIgnoredTextSelectionFlags(i);
                 return this;
             }
 
-            @Override // androidx.media3.common.TrackSelectionParameters.Builder
+            @Override
             public Builder setPreferredTextLabels(String... strArr) {
                 super.setPreferredTextLabels(strArr);
                 return this;
             }
 
-            @Override // androidx.media3.common.TrackSelectionParameters.Builder
+            @Override
             public Builder setSelectUndeterminedTextLanguage(boolean z) {
                 super.setSelectUndeterminedTextLanguage(z);
                 return this;
@@ -893,19 +887,19 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
                 return setIgnoredTextSelectionFlags(i);
             }
 
-            @Override // androidx.media3.common.TrackSelectionParameters.Builder
+            @Override
             public Builder setPrioritizeImageOverVideoEnabled(boolean z) {
                 super.setPrioritizeImageOverVideoEnabled(z);
                 return this;
             }
 
-            @Override // androidx.media3.common.TrackSelectionParameters.Builder
+            @Override
             public Builder setForceLowestBitrate(boolean z) {
                 super.setForceLowestBitrate(z);
                 return this;
             }
 
-            @Override // androidx.media3.common.TrackSelectionParameters.Builder
+            @Override
             public Builder setForceHighestSupportedBitrate(boolean z) {
                 super.setForceHighestSupportedBitrate(z);
                 return this;
@@ -916,43 +910,43 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
                 return this;
             }
 
-            @Override // androidx.media3.common.TrackSelectionParameters.Builder
+            @Override
             public Builder addOverride(TrackSelectionOverride trackSelectionOverride) {
                 super.addOverride(trackSelectionOverride);
                 return this;
             }
 
-            @Override // androidx.media3.common.TrackSelectionParameters.Builder
+            @Override
             public Builder clearOverride(TrackGroup trackGroup) {
                 super.clearOverride(trackGroup);
                 return this;
             }
 
-            @Override // androidx.media3.common.TrackSelectionParameters.Builder
+            @Override
             public Builder setOverrideForType(TrackSelectionOverride trackSelectionOverride) {
                 super.setOverrideForType(trackSelectionOverride);
                 return this;
             }
 
-            @Override // androidx.media3.common.TrackSelectionParameters.Builder
+            @Override
             public Builder clearOverridesOfType(int i) {
                 super.clearOverridesOfType(i);
                 return this;
             }
 
-            @Override // androidx.media3.common.TrackSelectionParameters.Builder
+            @Override
             public Builder clearOverrides() {
                 super.clearOverrides();
                 return this;
             }
 
-            @Override // androidx.media3.common.TrackSelectionParameters.Builder
+            @Override
             public Builder setDisabledTrackTypes(Set<Integer> set) {
                 super.setDisabledTrackTypes(set);
                 return this;
             }
 
-            @Override // androidx.media3.common.TrackSelectionParameters.Builder
+            @Override
             public Builder setTrackTypeDisabled(int i, boolean z) {
                 super.setTrackTypeDisabled(i, z);
                 return this;
@@ -1030,7 +1024,7 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
                 return this;
             }
 
-            @Override // androidx.media3.common.TrackSelectionParameters.Builder
+            @Override
             public Parameters build() {
                 return new Parameters(this);
             }
@@ -1069,8 +1063,8 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
                 if (parcelableArrayList == null) {
                     fromBundleList = ImmutableList.of();
                 } else {
-                    fromBundleList = BundleCollectionUtil.fromBundleList(new Function() { // from class: androidx.media3.exoplayer.trackselection.DefaultTrackSelector$Parameters$Builder$$ExternalSyntheticLambda0
-                        @Override // com.google.common.base.Function
+                    fromBundleList = BundleCollectionUtil.fromBundleList(new Function() {
+                        @Override
                         public final Object apply(Object obj) {
                             return TrackGroupArray.fromBundle((Bundle) obj);
                         }
@@ -1080,8 +1074,8 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
                 if (sparseParcelableArray == null) {
                     fromBundleSparseArray = new SparseArray();
                 } else {
-                    fromBundleSparseArray = BundleCollectionUtil.fromBundleSparseArray(new Function() { // from class: androidx.media3.exoplayer.trackselection.DefaultTrackSelector$Parameters$Builder$$ExternalSyntheticLambda1
-                        @Override // com.google.common.base.Function
+                    fromBundleSparseArray = BundleCollectionUtil.fromBundleSparseArray(new Function() {
+                        @Override
                         public final Object apply(Object obj) {
                             return DefaultTrackSelector.SelectionOverride.fromBundle((Bundle) obj);
                         }
@@ -1177,12 +1171,12 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
             return null;
         }
 
-        @Override // androidx.media3.common.TrackSelectionParameters
+        @Override
         public Builder buildUpon() {
             return new Builder();
         }
 
-        @Override // androidx.media3.common.TrackSelectionParameters
+        @Override
         public boolean equals(Object obj) {
             if (this == obj) {
                 return true;
@@ -1196,12 +1190,12 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
             return false;
         }
 
-        @Override // androidx.media3.common.TrackSelectionParameters
+        @Override
         public int hashCode() {
             return ((((((((((((((((((((((((((((((super.hashCode() + 31) * 31) + (this.exceedVideoConstraintsIfNecessary ? 1 : 0)) * 31) + (this.allowVideoMixedMimeTypeAdaptiveness ? 1 : 0)) * 31) + (this.allowVideoNonSeamlessAdaptiveness ? 1 : 0)) * 31) + (this.allowVideoMixedDecoderSupportAdaptiveness ? 1 : 0)) * 31) + (this.exceedAudioConstraintsIfNecessary ? 1 : 0)) * 31) + (this.allowAudioMixedMimeTypeAdaptiveness ? 1 : 0)) * 31) + (this.allowAudioMixedSampleRateAdaptiveness ? 1 : 0)) * 31) + (this.allowAudioMixedChannelCountAdaptiveness ? 1 : 0)) * 31) + (this.allowAudioMixedDecoderSupportAdaptiveness ? 1 : 0)) * 31) + (this.allowAudioNonSeamlessAdaptiveness ? 1 : 0)) * 31) + (this.constrainAudioChannelCountToDeviceCapabilities ? 1 : 0)) * 31) + (this.exceedRendererCapabilitiesIfNecessary ? 1 : 0)) * 31) + (this.tunnelingEnabled ? 1 : 0)) * 31) + (this.allowMultipleAdaptiveSelections ? 1 : 0)) * 31) + (this.allowInvalidateSelectionsOnRendererCapabilitiesChange ? 1 : 0);
         }
 
-        @Override // androidx.media3.common.TrackSelectionParameters
+        @Override
         public Bundle toBundle() {
             Bundle bundle = super.toBundle();
             bundle.putBoolean(FIELD_EXCEED_VIDEO_CONSTRAINTS_IF_NECESSARY, this.exceedVideoConstraintsIfNecessary);
@@ -1243,14 +1237,14 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
                     arrayList.add(Integer.valueOf(keyAt));
                 }
                 bundle.putIntArray(FIELD_SELECTION_OVERRIDES_RENDERER_INDICES, Ints.toArray(arrayList));
-                bundle.putParcelableArrayList(FIELD_SELECTION_OVERRIDES_TRACK_GROUP_ARRAYS, BundleCollectionUtil.toBundleArrayList(arrayList2, new Function() { // from class: androidx.media3.exoplayer.trackselection.DefaultTrackSelector$Parameters$$ExternalSyntheticLambda0
-                    @Override // com.google.common.base.Function
+                bundle.putParcelableArrayList(FIELD_SELECTION_OVERRIDES_TRACK_GROUP_ARRAYS, BundleCollectionUtil.toBundleArrayList(arrayList2, new Function() {
+                    @Override
                     public final Object apply(Object obj) {
                         return ((TrackGroupArray) obj).toBundle();
                     }
                 }));
-                bundle.putSparseParcelableArray(FIELD_SELECTION_OVERRIDES, BundleCollectionUtil.toBundleSparseArray(sparseArray2, new Function() { // from class: androidx.media3.exoplayer.trackselection.DefaultTrackSelector$Parameters$$ExternalSyntheticLambda1
-                    @Override // com.google.common.base.Function
+                bundle.putSparseParcelableArray(FIELD_SELECTION_OVERRIDES, BundleCollectionUtil.toBundleSparseArray(sparseArray2, new Function() {
+                    @Override
                     public final Object apply(Object obj) {
                         return ((DefaultTrackSelector.SelectionOverride) obj).toBundle();
                     }
@@ -1293,27 +1287,43 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
             return true;
         }
 
-        /* JADX WARN: Removed duplicated region for block: B:8:0x001a  */
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        private static boolean areSelectionOverridesEqual(Map<TrackGroupArray, SelectionOverride> map, Map<TrackGroupArray, SelectionOverride> map2) {
-            if (map2.size() != map.size()) {
-                return false;
-            }
-            for (Map.Entry<TrackGroupArray, SelectionOverride> entry : map.entrySet()) {
-                TrackGroupArray key = entry.getKey();
-                if (!map2.containsKey(key) || !Objects.equals(entry.getValue(), map2.get(key))) {
-                    return false;
-                }
-                while (r4.hasNext()) {
-                }
-            }
-            return true;
+        private static boolean areSelectionOverridesEqual(java.util.Map<androidx.media3.exoplayer.source.TrackGroupArray, androidx.media3.exoplayer.trackselection.DefaultTrackSelector.SelectionOverride> r4, java.util.Map<androidx.media3.exoplayer.source.TrackGroupArray, androidx.media3.exoplayer.trackselection.DefaultTrackSelector.SelectionOverride> r5) {
+            /*
+                int r0 = r4.size()
+                int r1 = r5.size()
+                r2 = 0
+                if (r1 == r0) goto Lc
+                return r2
+            Lc:
+                java.util.Set r4 = r4.entrySet()
+                java.util.Iterator r4 = r4.iterator()
+            L14:
+                boolean r0 = r4.hasNext()
+                if (r0 == 0) goto L3b
+                java.lang.Object r0 = r4.next()
+                java.util.Map$Entry r0 = (java.util.Map.Entry) r0
+                java.lang.Object r1 = r0.getKey()
+                androidx.media3.exoplayer.source.TrackGroupArray r1 = (androidx.media3.exoplayer.source.TrackGroupArray) r1
+                boolean r3 = r5.containsKey(r1)
+                if (r3 == 0) goto L3a
+                java.lang.Object r0 = r0.getValue()
+                java.lang.Object r1 = r5.get(r1)
+                boolean r0 = java.util.Objects.equals(r0, r1)
+                if (r0 != 0) goto L14
+            L3a:
+                return r2
+            L3b:
+                r4 = 1
+                return r4
+            */
+            throw new UnsupportedOperationException("Method not decompiled: androidx.media3.exoplayer.trackselection.DefaultTrackSelector.Parameters.areSelectionOverridesEqual(java.util.Map, java.util.Map):boolean");
         }
     }
 
-    /* loaded from: classes3.dex */
     public static final class SelectionOverride {
         private static final String FIELD_GROUP_INDEX = Util.intToStringMaxRadix(0);
         private static final String FIELD_TRACKS = Util.intToStringMaxRadix(1);
@@ -1380,8 +1390,7 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ int lambda$static$0(Integer num, Integer num2) {
+    static int lambda$static$0(Integer num, Integer num2) {
         if (num.intValue() == -1) {
             return num2.intValue() == -1 ? 0 : -1;
         } else if (num2.intValue() == -1) {
@@ -1427,7 +1436,7 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
         }
     }
 
-    @Override // androidx.media3.exoplayer.trackselection.TrackSelector
+    @Override
     public void release() {
         SpatializerWrapper spatializerWrapper;
         synchronized (this.lock) {
@@ -1443,7 +1452,7 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
         super.release();
     }
 
-    @Override // androidx.media3.exoplayer.trackselection.TrackSelector
+    @Override
     public Parameters getParameters() {
         Parameters parameters;
         synchronized (this.lock) {
@@ -1452,7 +1461,7 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
         return parameters;
     }
 
-    @Override // androidx.media3.exoplayer.trackselection.TrackSelector
+    @Override
     public void setParameters(TrackSelectionParameters trackSelectionParameters) {
         if (trackSelectionParameters instanceof Parameters) {
             setParametersInternal((Parameters) trackSelectionParameters);
@@ -1460,7 +1469,7 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
         setParametersInternal(new Parameters.Builder().set(trackSelectionParameters).build());
     }
 
-    @Override // androidx.media3.exoplayer.trackselection.TrackSelector
+    @Override
     public void setAudioAttributes(AudioAttributes audioAttributes) {
         if (this.audioAttributes.equals(audioAttributes)) {
             return;
@@ -1498,12 +1507,12 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
         invalidate();
     }
 
-    @Override // androidx.media3.exoplayer.RendererCapabilities.Listener
+    @Override
     public void onRendererCapabilitiesChanged(Renderer renderer) {
         maybeInvalidateForRendererCapabilitiesChange(renderer);
     }
 
-    @Override // androidx.media3.exoplayer.trackselection.MappingTrackSelector
+    @Override
     protected final Pair<RendererConfiguration[], ExoTrackSelection[]> selectTracks(MappingTrackSelector.MappedTrackInfo mappedTrackInfo, int[][][] iArr, int[] iArr2, MediaSource.MediaPeriodId mediaPeriodId, Timeline timeline) throws ExoPlaybackException {
         Parameters parameters;
         Context context;
@@ -1515,8 +1524,8 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
             this.deviceIsTV = Boolean.valueOf(Util.isTv(context));
         }
         if (parameters.constrainAudioChannelCountToDeviceCapabilities && Build.VERSION.SDK_INT >= 32 && this.spatializer == null) {
-            this.spatializer = new SpatializerWrapper(this.context, new Runnable() { // from class: androidx.media3.exoplayer.trackselection.DefaultTrackSelector$$ExternalSyntheticLambda2
-                @Override // java.lang.Runnable
+            this.spatializer = new SpatializerWrapper(this.context, new Runnable() {
+                @Override
                 public final void run() {
                     DefaultTrackSelector.this.maybeInvalidateForAudioChannelCountConstraints();
                 }
@@ -1592,15 +1601,15 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
         if (parameters.isViewportSizeLimitedByPhysicalDisplaySize && (context = this.context) != null) {
             point = Util.getCurrentDisplayModeSize(context);
         }
-        return selectTracksForType(2, mappedTrackInfo, iArr, new TrackInfo.Factory() { // from class: androidx.media3.exoplayer.trackselection.DefaultTrackSelector$$ExternalSyntheticLambda6
-            @Override // androidx.media3.exoplayer.trackselection.DefaultTrackSelector.TrackInfo.Factory
+        return selectTracksForType(2, mappedTrackInfo, iArr, new TrackInfo.Factory() {
+            @Override
             public final List create(int i, TrackGroup trackGroup, int[] iArr3) {
                 List createForTrackGroup;
                 createForTrackGroup = DefaultTrackSelector.VideoTrackInfo.createForTrackGroup(i, trackGroup, DefaultTrackSelector.Parameters.this, iArr3, str, iArr2[i], point);
                 return createForTrackGroup;
             }
-        }, new Comparator() { // from class: androidx.media3.exoplayer.trackselection.DefaultTrackSelector$$ExternalSyntheticLambda7
-            @Override // java.util.Comparator
+        }, new Comparator() {
+            @Override
             public final int compare(Object obj, Object obj2) {
                 return DefaultTrackSelector.VideoTrackInfo.compareSelections((List) obj, (List) obj2);
             }
@@ -1621,32 +1630,28 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
                 break;
             }
         }
-        return selectTracksForType(1, mappedTrackInfo, iArr, new TrackInfo.Factory() { // from class: androidx.media3.exoplayer.trackselection.DefaultTrackSelector$$ExternalSyntheticLambda8
-            @Override // androidx.media3.exoplayer.trackselection.DefaultTrackSelector.TrackInfo.Factory
+        return selectTracksForType(1, mappedTrackInfo, iArr, new TrackInfo.Factory() {
+            @Override
             public final List create(int i2, TrackGroup trackGroup, int[] iArr3) {
                 return DefaultTrackSelector.this.m8991x86684b84(parameters, z, iArr2, i2, trackGroup, iArr3);
             }
-        }, new Comparator() { // from class: androidx.media3.exoplayer.trackselection.DefaultTrackSelector$$ExternalSyntheticLambda9
-            @Override // java.util.Comparator
+        }, new Comparator() {
+            @Override
             public final int compare(Object obj, Object obj2) {
                 return DefaultTrackSelector.AudioTrackInfo.compareSelections((List) obj, (List) obj2);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$selectAudioTrack$3$androidx-media3-exoplayer-trackselection-DefaultTrackSelector  reason: not valid java name */
-    public /* synthetic */ List m8991x86684b84(final Parameters parameters, boolean z, int[] iArr, int i, TrackGroup trackGroup, int[] iArr2) {
-        return AudioTrackInfo.createForTrackGroup(i, trackGroup, parameters, iArr2, z, new Predicate() { // from class: androidx.media3.exoplayer.trackselection.DefaultTrackSelector$$ExternalSyntheticLambda5
-            @Override // com.google.common.base.Predicate
+    List m8991x86684b84(final Parameters parameters, boolean z, int[] iArr, int i, TrackGroup trackGroup, int[] iArr2) {
+        return AudioTrackInfo.createForTrackGroup(i, trackGroup, parameters, iArr2, z, new Predicate() {
+            @Override
             public final boolean apply(Object obj) {
                 return DefaultTrackSelector.this.m8990x92d8c743(parameters, (Format) obj);
             }
         }, iArr[i]);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: isAudioFormatWithinAudioChannelCountConstraints */
     public boolean m8990x92d8c743(Format format, Parameters parameters) {
         SpatializerWrapper spatializerWrapper;
         SpatializerWrapper spatializerWrapper2;
@@ -1668,15 +1673,15 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
             return null;
         }
         final String preferredLanguageFromCaptioningManager = parameters.usePreferredTextLanguagesAndRoleFlagsFromCaptioningManager ? getPreferredLanguageFromCaptioningManager(this.context) : null;
-        return selectTracksForType(3, mappedTrackInfo, iArr, new TrackInfo.Factory() { // from class: androidx.media3.exoplayer.trackselection.DefaultTrackSelector$$ExternalSyntheticLambda10
-            @Override // androidx.media3.exoplayer.trackselection.DefaultTrackSelector.TrackInfo.Factory
+        return selectTracksForType(3, mappedTrackInfo, iArr, new TrackInfo.Factory() {
+            @Override
             public final List create(int i, TrackGroup trackGroup, int[] iArr2) {
                 List createForTrackGroup;
                 createForTrackGroup = DefaultTrackSelector.TextTrackInfo.createForTrackGroup(i, trackGroup, DefaultTrackSelector.Parameters.this, iArr2, str, preferredLanguageFromCaptioningManager);
                 return createForTrackGroup;
             }
-        }, new Comparator() { // from class: androidx.media3.exoplayer.trackselection.DefaultTrackSelector$$ExternalSyntheticLambda1
-            @Override // java.util.Comparator
+        }, new Comparator() {
+            @Override
             public final int compare(Object obj, Object obj2) {
                 return DefaultTrackSelector.TextTrackInfo.compareSelections((List) obj, (List) obj2);
             }
@@ -1687,15 +1692,15 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
         if (parameters.audioOffloadPreferences.audioOffloadMode == 2) {
             return null;
         }
-        return selectTracksForType(4, mappedTrackInfo, iArr, new TrackInfo.Factory() { // from class: androidx.media3.exoplayer.trackselection.DefaultTrackSelector$$ExternalSyntheticLambda3
-            @Override // androidx.media3.exoplayer.trackselection.DefaultTrackSelector.TrackInfo.Factory
+        return selectTracksForType(4, mappedTrackInfo, iArr, new TrackInfo.Factory() {
+            @Override
             public final List create(int i, TrackGroup trackGroup, int[] iArr2) {
                 List createForTrackGroup;
                 createForTrackGroup = DefaultTrackSelector.ImageTrackInfo.createForTrackGroup(i, trackGroup, DefaultTrackSelector.Parameters.this, iArr2);
                 return createForTrackGroup;
             }
-        }, new Comparator() { // from class: androidx.media3.exoplayer.trackselection.DefaultTrackSelector$$ExternalSyntheticLambda4
-            @Override // java.util.Comparator
+        }, new Comparator() {
+            @Override
             public final int compare(Object obj, Object obj2) {
                 return DefaultTrackSelector.ImageTrackInfo.compareSelections((List) obj, (List) obj2);
             }
@@ -1850,7 +1855,6 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
         return Pair.create(new ExoTrackSelection.Definition(trackInfo.trackGroup, iArr2), Integer.valueOf(trackInfo.rendererIndex));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void maybeInvalidateForAudioChannelCountConstraints() {
         boolean z;
         SpatializerWrapper spatializerWrapper;
@@ -1987,7 +1991,6 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static boolean rendererSupportsOffload(Parameters parameters, int i, Format format) {
         if (RendererCapabilities.getAudioOffloadSupport(i) == 0) {
             return false;
@@ -2032,7 +2035,6 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
         return 4;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static int getMaxVideoPixelsToRetainForViewport(TrackGroup trackGroup, int i, int i2, boolean z) {
         int i3 = Integer.MAX_VALUE;
         if (i != Integer.MAX_VALUE && i2 != Integer.MAX_VALUE) {
@@ -2050,7 +2052,6 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
         return i3;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static int getRoleFlagMatchScore(int i, int i2) {
         if (i == 0 || i != i2) {
             return Integer.bitCount(i & i2);
@@ -2058,7 +2059,6 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
         return Integer.MAX_VALUE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static int getBestLabelMatchIndex(Format format, ImmutableList<String> immutableList) {
         for (int i = 0; i < immutableList.size(); i++) {
             for (int i2 = 0; i2 < format.labels.size(); i2++) {
@@ -2070,7 +2070,6 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
         return Integer.MAX_VALUE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static int getVideoCodecPreferenceScore(String str) {
         if (str == null) {
             return 0;
@@ -2125,7 +2124,6 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static boolean isObjectBasedAudio(Format format) {
         if (format.sampleMimeType == null) {
             return false;
@@ -2226,15 +2224,12 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static abstract class TrackInfo<T extends TrackInfo<T>> {
+    private static abstract class TrackInfo<T extends TrackInfo<T>> {
         public final Format format;
         public final int rendererIndex;
         public final TrackGroup trackGroup;
         public final int trackIndex;
 
-        /* loaded from: classes3.dex */
         public interface Factory<T extends TrackInfo<T>> {
             List<T> create(int i, TrackGroup trackGroup, int[] iArr);
         }
@@ -2251,9 +2246,7 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class VideoTrackInfo extends TrackInfo<VideoTrackInfo> {
+    private static final class VideoTrackInfo extends TrackInfo<VideoTrackInfo> {
         private static final float MIN_REASONABLE_FRAME_RATE = 10.0f;
         private final boolean allowMixedMimeTypes;
         private final int bitrate;
@@ -2351,12 +2344,12 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
             this.selectionEligibility = evaluateSelectionEligibility(i3, i7);
         }
 
-        @Override // androidx.media3.exoplayer.trackselection.DefaultTrackSelector.TrackInfo
+        @Override
         public int getSelectionEligibility() {
             return this.selectionEligibility;
         }
 
-        @Override // androidx.media3.exoplayer.trackselection.DefaultTrackSelector.TrackInfo
+        @Override
         public boolean isCompatibleForAdaptationWith(VideoTrackInfo videoTrackInfo) {
             if (this.allowMixedMimeTypes || Objects.equals(this.resolvedMimeType, videoTrackInfo.resolvedMimeType)) {
                 if (this.parameters.allowVideoMixedDecoderSupportAdaptiveness) {
@@ -2377,12 +2370,10 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
             return 0;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public static int compareNonQualityPreferences(VideoTrackInfo videoTrackInfo, VideoTrackInfo videoTrackInfo2) {
             return ComparisonChain.start().compareFalseFirst(videoTrackInfo.isWithinRendererCapabilities, videoTrackInfo2.isWithinRendererCapabilities).compare(Integer.valueOf(videoTrackInfo.preferredLanguageIndex), Integer.valueOf(videoTrackInfo2.preferredLanguageIndex), Ordering.natural().reverse()).compare(videoTrackInfo.preferredLanguageScore, videoTrackInfo2.preferredLanguageScore).compare(videoTrackInfo.preferredRoleFlagsScore, videoTrackInfo2.preferredRoleFlagsScore).compare(Integer.valueOf(videoTrackInfo.preferredLabelMatchIndex), Integer.valueOf(videoTrackInfo2.preferredLabelMatchIndex), Ordering.natural().reverse()).compareFalseFirst(videoTrackInfo.hasMainOrNoRoleFlag, videoTrackInfo2.hasMainOrNoRoleFlag).compare(videoTrackInfo.selectedAudioLanguageScore, videoTrackInfo2.selectedAudioLanguageScore).compareFalseFirst(videoTrackInfo.hasReasonableFrameRate, videoTrackInfo2.hasReasonableFrameRate).compareFalseFirst(videoTrackInfo.isWithinMaxConstraints, videoTrackInfo2.isWithinMaxConstraints).compareFalseFirst(videoTrackInfo.isWithinMinConstraints, videoTrackInfo2.isWithinMinConstraints).compare(Integer.valueOf(videoTrackInfo.preferredMimeTypeMatchIndex), Integer.valueOf(videoTrackInfo2.preferredMimeTypeMatchIndex), Ordering.natural().reverse()).compareFalseFirst(videoTrackInfo.usesPrimaryOrFallbackDecoder, videoTrackInfo2.usesPrimaryOrFallbackDecoder).compareFalseFirst(videoTrackInfo.usesHardwareAcceleration, videoTrackInfo2.usesHardwareAcceleration).result();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public static int compareQualityPreferences(VideoTrackInfo videoTrackInfo, VideoTrackInfo videoTrackInfo2) {
             Ordering reverse = (videoTrackInfo.isWithinMaxConstraints && videoTrackInfo.isWithinRendererCapabilities) ? DefaultTrackSelector.FORMAT_VALUE_ORDERING : DefaultTrackSelector.FORMAT_VALUE_ORDERING.reverse();
             ComparisonChain start = ComparisonChain.start();
@@ -2397,43 +2388,43 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
         }
 
         public static int compareSelections(List<VideoTrackInfo> list, List<VideoTrackInfo> list2) {
-            return ComparisonChain.start().compare((VideoTrackInfo) Collections.max(list, new Comparator() { // from class: androidx.media3.exoplayer.trackselection.DefaultTrackSelector$VideoTrackInfo$$ExternalSyntheticLambda0
-                @Override // java.util.Comparator
+            return ComparisonChain.start().compare((VideoTrackInfo) Collections.max(list, new Comparator() {
+                @Override
                 public final int compare(Object obj, Object obj2) {
                     int compareNonQualityPreferences;
                     compareNonQualityPreferences = DefaultTrackSelector.VideoTrackInfo.compareNonQualityPreferences((DefaultTrackSelector.VideoTrackInfo) obj, (DefaultTrackSelector.VideoTrackInfo) obj2);
                     return compareNonQualityPreferences;
                 }
-            }), (VideoTrackInfo) Collections.max(list2, new Comparator() { // from class: androidx.media3.exoplayer.trackselection.DefaultTrackSelector$VideoTrackInfo$$ExternalSyntheticLambda0
-                @Override // java.util.Comparator
+            }), (VideoTrackInfo) Collections.max(list2, new Comparator() {
+                @Override
                 public final int compare(Object obj, Object obj2) {
                     int compareNonQualityPreferences;
                     compareNonQualityPreferences = DefaultTrackSelector.VideoTrackInfo.compareNonQualityPreferences((DefaultTrackSelector.VideoTrackInfo) obj, (DefaultTrackSelector.VideoTrackInfo) obj2);
                     return compareNonQualityPreferences;
                 }
-            }), new Comparator() { // from class: androidx.media3.exoplayer.trackselection.DefaultTrackSelector$VideoTrackInfo$$ExternalSyntheticLambda0
-                @Override // java.util.Comparator
+            }), new Comparator() {
+                @Override
                 public final int compare(Object obj, Object obj2) {
                     int compareNonQualityPreferences;
                     compareNonQualityPreferences = DefaultTrackSelector.VideoTrackInfo.compareNonQualityPreferences((DefaultTrackSelector.VideoTrackInfo) obj, (DefaultTrackSelector.VideoTrackInfo) obj2);
                     return compareNonQualityPreferences;
                 }
-            }).compare(list.size(), list2.size()).compare((VideoTrackInfo) Collections.max(list, new Comparator() { // from class: androidx.media3.exoplayer.trackselection.DefaultTrackSelector$VideoTrackInfo$$ExternalSyntheticLambda1
-                @Override // java.util.Comparator
+            }).compare(list.size(), list2.size()).compare((VideoTrackInfo) Collections.max(list, new Comparator() {
+                @Override
                 public final int compare(Object obj, Object obj2) {
                     int compareQualityPreferences;
                     compareQualityPreferences = DefaultTrackSelector.VideoTrackInfo.compareQualityPreferences((DefaultTrackSelector.VideoTrackInfo) obj, (DefaultTrackSelector.VideoTrackInfo) obj2);
                     return compareQualityPreferences;
                 }
-            }), (VideoTrackInfo) Collections.max(list2, new Comparator() { // from class: androidx.media3.exoplayer.trackselection.DefaultTrackSelector$VideoTrackInfo$$ExternalSyntheticLambda1
-                @Override // java.util.Comparator
+            }), (VideoTrackInfo) Collections.max(list2, new Comparator() {
+                @Override
                 public final int compare(Object obj, Object obj2) {
                     int compareQualityPreferences;
                     compareQualityPreferences = DefaultTrackSelector.VideoTrackInfo.compareQualityPreferences((DefaultTrackSelector.VideoTrackInfo) obj, (DefaultTrackSelector.VideoTrackInfo) obj2);
                     return compareQualityPreferences;
                 }
-            }), new Comparator() { // from class: androidx.media3.exoplayer.trackselection.DefaultTrackSelector$VideoTrackInfo$$ExternalSyntheticLambda1
-                @Override // java.util.Comparator
+            }), new Comparator() {
+                @Override
                 public final int compare(Object obj, Object obj2) {
                     int compareQualityPreferences;
                     compareQualityPreferences = DefaultTrackSelector.VideoTrackInfo.compareQualityPreferences((DefaultTrackSelector.VideoTrackInfo) obj, (DefaultTrackSelector.VideoTrackInfo) obj2);
@@ -2443,9 +2434,7 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class AudioTrackInfo extends TrackInfo<AudioTrackInfo> implements Comparable<AudioTrackInfo> {
+    private static final class AudioTrackInfo extends TrackInfo<AudioTrackInfo> implements Comparable<AudioTrackInfo> {
         private final boolean allowMixedMimeTypes;
         private final int bitrate;
         private final int channelCount;
@@ -2545,12 +2534,12 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
             this.selectionEligibility = evaluateSelectionEligibility(i3, z, i8);
         }
 
-        @Override // androidx.media3.exoplayer.trackselection.DefaultTrackSelector.TrackInfo
+        @Override
         public int getSelectionEligibility() {
             return this.selectionEligibility;
         }
 
-        @Override // androidx.media3.exoplayer.trackselection.DefaultTrackSelector.TrackInfo
+        @Override
         public boolean isCompatibleForAdaptationWith(AudioTrackInfo audioTrackInfo) {
             if (this.parameters.allowAudioMixedChannelCountAdaptiveness || (this.format.channelCount != -1 && this.format.channelCount == audioTrackInfo.format.channelCount)) {
                 if (this.allowMixedMimeTypes || (this.format.sampleMimeType != null && TextUtils.equals(this.format.sampleMimeType, audioTrackInfo.format.sampleMimeType))) {
@@ -2567,7 +2556,7 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
             return false;
         }
 
-        @Override // java.lang.Comparable
+        @Override
         public int compareTo(AudioTrackInfo audioTrackInfo) {
             Ordering reverse = (this.isWithinConstraints && this.isWithinRendererCapabilities) ? DefaultTrackSelector.FORMAT_VALUE_ORDERING : DefaultTrackSelector.FORMAT_VALUE_ORDERING.reverse();
             ComparisonChain compare = ComparisonChain.start().compareFalseFirst(this.isWithinRendererCapabilities, audioTrackInfo.isWithinRendererCapabilities).compare(Integer.valueOf(this.preferredLanguageIndex), Integer.valueOf(audioTrackInfo.preferredLanguageIndex), Ordering.natural().reverse()).compare(this.preferredLanguageScore, audioTrackInfo.preferredLanguageScore).compare(this.preferredRoleFlagsScore, audioTrackInfo.preferredRoleFlagsScore).compare(Integer.valueOf(this.preferredLabelMatchIndex), Integer.valueOf(audioTrackInfo.preferredLabelMatchIndex), Ordering.natural().reverse()).compareFalseFirst(this.isDefaultSelectionFlag, audioTrackInfo.isDefaultSelectionFlag).compareFalseFirst(this.hasMainOrNoRoleFlag, audioTrackInfo.hasMainOrNoRoleFlag).compare(Integer.valueOf(this.localeLanguageMatchIndex), Integer.valueOf(audioTrackInfo.localeLanguageMatchIndex), Ordering.natural().reverse()).compare(this.localeLanguageScore, audioTrackInfo.localeLanguageScore).compareFalseFirst(this.isWithinConstraints, audioTrackInfo.isWithinConstraints).compare(Integer.valueOf(this.preferredMimeTypeMatchIndex), Integer.valueOf(audioTrackInfo.preferredMimeTypeMatchIndex), Ordering.natural().reverse());
@@ -2602,9 +2591,7 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class TextTrackInfo extends TrackInfo<TextTrackInfo> implements Comparable<TextTrackInfo> {
+    private static final class TextTrackInfo extends TrackInfo<TextTrackInfo> implements Comparable<TextTrackInfo> {
         private final boolean hasCaptionRoleFlags;
         private final boolean isDefault;
         private final boolean isForced;
@@ -2616,7 +2603,7 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
         private final int selectedAudioLanguageScore;
         private final int selectionEligibility;
 
-        @Override // androidx.media3.exoplayer.trackselection.DefaultTrackSelector.TrackInfo
+        @Override
         public boolean isCompatibleForAdaptationWith(TextTrackInfo textTrackInfo) {
             return false;
         }
@@ -2674,12 +2661,12 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
             this.selectionEligibility = i5;
         }
 
-        @Override // androidx.media3.exoplayer.trackselection.DefaultTrackSelector.TrackInfo
+        @Override
         public int getSelectionEligibility() {
             return this.selectionEligibility;
         }
 
-        @Override // java.lang.Comparable
+        @Override
         public int compareTo(TextTrackInfo textTrackInfo) {
             ComparisonChain compare = ComparisonChain.start().compareFalseFirst(this.isWithinRendererCapabilities, textTrackInfo.isWithinRendererCapabilities).compare(Integer.valueOf(this.preferredLanguageIndex), Integer.valueOf(textTrackInfo.preferredLanguageIndex), Ordering.natural().reverse()).compare(this.preferredLanguageScore, textTrackInfo.preferredLanguageScore).compare(this.preferredRoleFlagsScore, textTrackInfo.preferredRoleFlagsScore).compare(Integer.valueOf(this.preferredLabelMatchIndex), Integer.valueOf(textTrackInfo.preferredLabelMatchIndex), Ordering.natural().reverse()).compareFalseFirst(this.isDefault, textTrackInfo.isDefault).compare(Boolean.valueOf(this.isForced), Boolean.valueOf(textTrackInfo.isForced), this.preferredLanguageScore == 0 ? Ordering.natural() : Ordering.natural().reverse()).compare(this.selectedAudioLanguageScore, textTrackInfo.selectedAudioLanguageScore);
             if (this.preferredRoleFlagsScore == 0) {
@@ -2693,13 +2680,11 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class ImageTrackInfo extends TrackInfo<ImageTrackInfo> implements Comparable<ImageTrackInfo> {
+    private static final class ImageTrackInfo extends TrackInfo<ImageTrackInfo> implements Comparable<ImageTrackInfo> {
         private final int pixelCount;
         private final int selectionEligibility;
 
-        @Override // androidx.media3.exoplayer.trackselection.DefaultTrackSelector.TrackInfo
+        @Override
         public boolean isCompatibleForAdaptationWith(ImageTrackInfo imageTrackInfo) {
             return false;
         }
@@ -2718,12 +2703,12 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
             this.pixelCount = this.format.getPixelCount();
         }
 
-        @Override // androidx.media3.exoplayer.trackselection.DefaultTrackSelector.TrackInfo
+        @Override
         public int getSelectionEligibility() {
             return this.selectionEligibility;
         }
 
-        @Override // java.lang.Comparable
+        @Override
         public int compareTo(ImageTrackInfo imageTrackInfo) {
             return Integer.compare(this.pixelCount, imageTrackInfo.pixelCount);
         }
@@ -2733,9 +2718,7 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class OtherTrackScore implements Comparable<OtherTrackScore> {
+    private static final class OtherTrackScore implements Comparable<OtherTrackScore> {
         private final boolean isDefault;
         private final boolean isWithinRendererCapabilities;
 
@@ -2744,7 +2727,7 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
             this.isWithinRendererCapabilities = RendererCapabilities.isFormatSupported(i, false);
         }
 
-        @Override // java.lang.Comparable
+        @Override
         public int compareTo(OtherTrackScore otherTrackScore) {
             return ComparisonChain.start().compareFalseFirst(this.isWithinRendererCapabilities, otherTrackScore.isWithinRendererCapabilities).compareFalseFirst(this.isDefault, otherTrackScore.isDefault).result();
         }

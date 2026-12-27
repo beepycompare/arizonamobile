@@ -4,9 +4,7 @@ import androidx.datastore.preferences.protobuf.Internal;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.RandomAccess;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes2.dex */
-public final class BooleanArrayList extends AbstractProtobufList<Boolean> implements Internal.BooleanList, RandomAccess, PrimitiveNonBoxingCollection {
+final class BooleanArrayList extends AbstractProtobufList<Boolean> implements Internal.BooleanList, RandomAccess, PrimitiveNonBoxingCollection {
     private static final BooleanArrayList EMPTY_LIST = new BooleanArrayList(new boolean[0], 0, false);
     private boolean[] array;
     private int size;
@@ -15,8 +13,7 @@ public final class BooleanArrayList extends AbstractProtobufList<Boolean> implem
         return EMPTY_LIST;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public BooleanArrayList() {
+    BooleanArrayList() {
         this(new boolean[10], 0, true);
     }
 
@@ -26,7 +23,7 @@ public final class BooleanArrayList extends AbstractProtobufList<Boolean> implem
         this.size = size;
     }
 
-    @Override // java.util.AbstractList
+    @Override
     protected void removeRange(int fromIndex, int toIndex) {
         ensureIsMutable();
         if (toIndex < fromIndex) {
@@ -38,7 +35,7 @@ public final class BooleanArrayList extends AbstractProtobufList<Boolean> implem
         this.modCount++;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.Collection, java.util.List
+    @Override
     public boolean equals(Object o) {
         if (this == o) {
             return true;
@@ -59,7 +56,7 @@ public final class BooleanArrayList extends AbstractProtobufList<Boolean> implem
         return true;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.Collection, java.util.List
+    @Override
     public int hashCode() {
         int i = 1;
         for (int i2 = 0; i2 < this.size; i2++) {
@@ -68,8 +65,7 @@ public final class BooleanArrayList extends AbstractProtobufList<Boolean> implem
         return i;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Internal.ProtobufList, androidx.datastore.preferences.protobuf.Internal.BooleanList
-    /* renamed from: mutableCopyWithCapacity */
+    @Override
     public Internal.ProtobufList<Boolean> mutableCopyWithCapacity2(int capacity) {
         if (capacity < this.size) {
             throw new IllegalArgumentException();
@@ -77,18 +73,18 @@ public final class BooleanArrayList extends AbstractProtobufList<Boolean> implem
         return new BooleanArrayList(Arrays.copyOf(this.array, capacity), this.size, true);
     }
 
-    @Override // java.util.AbstractList, java.util.List
+    @Override
     public Boolean get(int index) {
         return Boolean.valueOf(getBoolean(index));
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Internal.BooleanList
+    @Override
     public boolean getBoolean(int index) {
         ensureIndexInRange(index);
         return this.array[index];
     }
 
-    @Override // java.util.AbstractList, java.util.List
+    @Override
     public int indexOf(Object element) {
         if (element instanceof Boolean) {
             boolean booleanValue = ((Boolean) element).booleanValue();
@@ -103,22 +99,22 @@ public final class BooleanArrayList extends AbstractProtobufList<Boolean> implem
         return -1;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override
     public boolean contains(Object element) {
         return indexOf(element) != -1;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override
     public int size() {
         return this.size;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.List
+    @Override
     public Boolean set(int index, Boolean element) {
         return Boolean.valueOf(setBoolean(index, element.booleanValue()));
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Internal.BooleanList
+    @Override
     public boolean setBoolean(int index, boolean element) {
         ensureIsMutable();
         ensureIndexInRange(index);
@@ -128,18 +124,18 @@ public final class BooleanArrayList extends AbstractProtobufList<Boolean> implem
         return z;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override
     public boolean add(Boolean element) {
         addBoolean(element.booleanValue());
         return true;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.List
+    @Override
     public void add(int index, Boolean element) {
         addBoolean(index, element.booleanValue());
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Internal.BooleanList
+    @Override
     public void addBoolean(boolean element) {
         ensureIsMutable();
         int i = this.size;
@@ -175,7 +171,7 @@ public final class BooleanArrayList extends AbstractProtobufList<Boolean> implem
         this.modCount++;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.AbstractProtobufList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override
     public boolean addAll(Collection<? extends Boolean> collection) {
         ensureIsMutable();
         Internal.checkNotNull(collection);
@@ -202,7 +198,7 @@ public final class BooleanArrayList extends AbstractProtobufList<Boolean> implem
         return true;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.List
+    @Override
     public Boolean remove(int index) {
         int i;
         ensureIsMutable();

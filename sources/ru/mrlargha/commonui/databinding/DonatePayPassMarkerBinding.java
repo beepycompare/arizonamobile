@@ -9,7 +9,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-/* loaded from: classes6.dex */
 public final class DonatePayPassMarkerBinding implements ViewBinding {
     public final CustomCardView paypassMarkerChip;
     public final ImageView paypassMarkerIcon;
@@ -21,7 +20,7 @@ public final class DonatePayPassMarkerBinding implements ViewBinding {
         this.paypassMarkerIcon = paypassMarkerIcon;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

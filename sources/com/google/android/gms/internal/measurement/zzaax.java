@@ -1,10 +1,11 @@
 package com.google.android.gms.internal.measurement;
 
 import java.util.Comparator;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 final class zzaax implements Comparator {
-    @Override // java.util.Comparator
+    zzaax() {
+    }
+
+    @Override
     public final int compare(Object obj, Object obj2) {
         zzabd zza = zzabd.zza(obj);
         zzabd zza2 = zzabd.zza(obj2);

@@ -5,54 +5,50 @@ import com.google.android.gms.common.api.Result;
 import com.google.android.gms.common.data.AbstractDataBuffer;
 import com.google.android.gms.common.data.DataBuffer;
 import java.util.Iterator;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public class DataBufferResponse<T, R extends AbstractDataBuffer<T> & Result> extends Response<R> implements DataBuffer<T> {
     public DataBufferResponse() {
     }
 
-    @Override // com.google.android.gms.common.data.DataBuffer, java.io.Closeable, java.lang.AutoCloseable
+    @Override
     public final void close() {
         ((AbstractDataBuffer) getResult()).close();
     }
 
-    @Override // com.google.android.gms.common.data.DataBuffer
+    @Override
     public final T get(int i) {
         return (T) ((AbstractDataBuffer) getResult()).get(i);
     }
 
-    @Override // com.google.android.gms.common.data.DataBuffer
+    @Override
     public final int getCount() {
         return ((AbstractDataBuffer) getResult()).getCount();
     }
 
-    @Override // com.google.android.gms.common.data.DataBuffer
+    @Override
     public final Bundle getMetadata() {
         return ((AbstractDataBuffer) getResult()).getMetadata();
     }
 
-    @Override // com.google.android.gms.common.data.DataBuffer
+    @Override
     public final boolean isClosed() {
         return ((AbstractDataBuffer) getResult()).isClosed();
     }
 
-    @Override // com.google.android.gms.common.data.DataBuffer, java.lang.Iterable
+    @Override
     public final Iterator<T> iterator() {
         return ((AbstractDataBuffer) getResult()).iterator();
     }
 
-    @Override // com.google.android.gms.common.data.DataBuffer, com.google.android.gms.common.api.Releasable
+    @Override
     public final void release() {
         ((AbstractDataBuffer) getResult()).release();
     }
 
-    @Override // com.google.android.gms.common.data.DataBuffer
+    @Override
     public final Iterator<T> singleRefIterator() {
         return ((AbstractDataBuffer) getResult()).singleRefIterator();
     }
 
-    /* JADX WARN: Incorrect types in method signature: (TR;)V */
-    /* JADX WARN: Multi-variable type inference failed */
     public DataBufferResponse(AbstractDataBuffer abstractDataBuffer) {
         super(abstractDataBuffer);
     }

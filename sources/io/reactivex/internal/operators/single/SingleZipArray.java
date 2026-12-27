@@ -12,7 +12,6 @@ import io.reactivex.internal.operators.single.SingleMap;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class SingleZipArray<T, R> extends Single<R> {
     final SingleSource<? extends T>[] sources;
     final Function<? super Object[], ? extends R> zipper;
@@ -22,7 +21,7 @@ public final class SingleZipArray<T, R> extends Single<R> {
         this.zipper = function;
     }
 
-    @Override // io.reactivex.Single
+    @Override
     protected void subscribeActual(SingleObserver<? super R> singleObserver) {
         SingleSource<? extends T>[] singleSourceArr = this.sources;
         int length = singleSourceArr.length;
@@ -42,7 +41,6 @@ public final class SingleZipArray<T, R> extends Single<R> {
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class ZipCoordinator<T, R> extends AtomicInteger implements Disposable {
         private static final long serialVersionUID = -5556924161382950569L;
         final SingleObserver<? super R> downstream;
@@ -50,8 +48,7 @@ public final class SingleZipArray<T, R> extends Single<R> {
         final Object[] values;
         final Function<? super Object[], ? extends R> zipper;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public ZipCoordinator(SingleObserver<? super R> singleObserver, int i, Function<? super Object[], ? extends R> function) {
+        ZipCoordinator(SingleObserver<? super R> singleObserver, int i, Function<? super Object[], ? extends R> function) {
             super(i);
             this.downstream = singleObserver;
             this.zipper = function;
@@ -63,12 +60,12 @@ public final class SingleZipArray<T, R> extends Single<R> {
             this.values = new Object[i];
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return get() <= 0;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             if (getAndSet(0) > 0) {
                 for (ZipSingleObserver<T> zipSingleObserver : this.observers) {
@@ -114,9 +111,7 @@ public final class SingleZipArray<T, R> extends Single<R> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class ZipSingleObserver<T> extends AtomicReference<Disposable> implements SingleObserver<T> {
+    static final class ZipSingleObserver<T> extends AtomicReference<Disposable> implements SingleObserver<T> {
         private static final long serialVersionUID = 3323743579927613702L;
         final int index;
         final ZipCoordinator<T, ?> parent;
@@ -130,28 +125,27 @@ public final class SingleZipArray<T, R> extends Single<R> {
             DisposableHelper.dispose(this);
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onSubscribe(Disposable disposable) {
             DisposableHelper.setOnce(this, disposable);
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onSuccess(T t) {
             this.parent.innerSuccess(t, this.index);
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onError(Throwable th) {
             this.parent.innerError(th, this.index);
         }
     }
 
-    /* loaded from: classes5.dex */
     final class SingletonArrayFunc implements Function<T, R> {
         SingletonArrayFunc() {
         }
 
-        @Override // io.reactivex.functions.Function
+        @Override
         public R apply(T t) throws Exception {
             return (R) ObjectHelper.requireNonNull(SingleZipArray.this.zipper.apply(new Object[]{t}), "The zipper returned a null value");
         }

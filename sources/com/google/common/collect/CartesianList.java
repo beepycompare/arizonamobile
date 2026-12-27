@@ -9,15 +9,12 @@ import java.util.List;
 import java.util.ListIterator;
 import java.util.RandomAccess;
 import javax.annotation.CheckForNull;
-/* JADX INFO: Access modifiers changed from: package-private */
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
-public final class CartesianList<E> extends AbstractList<List<E>> implements RandomAccess {
+final class CartesianList<E> extends AbstractList<List<E>> implements RandomAccess {
     private final transient ImmutableList<List<E>> axes;
     private final transient int[] axesSizeProduct;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <E> List<List<E>> create(List<? extends List<? extends E>> lists) {
+    static <E> List<List<E>> create(List<? extends List<? extends E>> lists) {
         ImmutableList.Builder builder = new ImmutableList.Builder(lists.size());
         for (List<? extends E> list : lists) {
             ImmutableList copyOf = ImmutableList.copyOf((Collection) list);
@@ -29,8 +26,7 @@ public final class CartesianList<E> extends AbstractList<List<E>> implements Ran
         return new CartesianList(builder.build());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public CartesianList(ImmutableList<List<E>> axes) {
+    CartesianList(ImmutableList<List<E>> axes) {
         this.axes = axes;
         int[] iArr = new int[axes.size() + 1];
         iArr[axes.size()] = 1;
@@ -44,12 +40,11 @@ public final class CartesianList<E> extends AbstractList<List<E>> implements Ran
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public int getAxisIndexForProductIndex(int index, int axis) {
         return (index / this.axesSizeProduct[axis + 1]) % this.axes.get(axis).size();
     }
 
-    @Override // java.util.AbstractList, java.util.List
+    @Override
     public int indexOf(@CheckForNull Object o) {
         if (o instanceof List) {
             List list = (List) o;
@@ -71,7 +66,7 @@ public final class CartesianList<E> extends AbstractList<List<E>> implements Ran
         return -1;
     }
 
-    @Override // java.util.AbstractList, java.util.List
+    @Override
     public int lastIndexOf(@CheckForNull Object o) {
         if (o instanceof List) {
             List list = (List) o;
@@ -93,15 +88,14 @@ public final class CartesianList<E> extends AbstractList<List<E>> implements Ran
         return -1;
     }
 
-    @Override // java.util.AbstractList, java.util.List
+    @Override
     public ImmutableList<E> get(final int index) {
         Preconditions.checkElementIndex(index, size());
-        return new ImmutableList<E>(this) { // from class: com.google.common.collect.CartesianList.1
-            final /* synthetic */ CartesianList this$0;
+        return new ImmutableList<E>(this) {
+            final CartesianList this$0;
 
-            /* JADX INFO: Access modifiers changed from: package-private */
-            @Override // com.google.common.collect.ImmutableCollection
-            public boolean isPartialView() {
+            @Override
+            boolean isPartialView() {
                 return true;
             }
 
@@ -109,31 +103,30 @@ public final class CartesianList<E> extends AbstractList<List<E>> implements Ran
                 this.this$0 = this;
             }
 
-            @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+            @Override
             public int size() {
                 return this.this$0.axes.size();
             }
 
-            @Override // java.util.List
+            @Override
             public E get(int axis) {
                 Preconditions.checkElementIndex(axis, size());
                 return (E) ((List) this.this$0.axes.get(axis)).get(this.this$0.getAxisIndexForProductIndex(index, axis));
             }
 
-            /* JADX INFO: Access modifiers changed from: package-private */
-            @Override // com.google.common.collect.ImmutableList, com.google.common.collect.ImmutableCollection
-            public Object writeReplace() {
+            @Override
+            Object writeReplace() {
                 return super.writeReplace();
             }
         };
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override
     public int size() {
         return this.axesSizeProduct[0];
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override
     public boolean contains(@CheckForNull Object object) {
         if (object instanceof List) {
             List<E> list = (List) object;

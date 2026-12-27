@@ -8,7 +8,6 @@ import java.util.ArrayDeque;
 import java.util.Queue;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class LineReader {
     private final char[] buf;
     private final CharBuffer cbuf;
@@ -23,8 +22,8 @@ public final class LineReader {
         this.cbuf = createBuffer;
         this.buf = createBuffer.array();
         this.lines = new ArrayDeque();
-        this.lineBuf = new LineBuffer() { // from class: com.google.common.io.LineReader.1
-            @Override // com.google.common.io.LineBuffer
+        this.lineBuf = new LineBuffer() {
+            @Override
             protected void handleLine(String line, String end) {
                 LineReader.this.lines.add(line);
             }

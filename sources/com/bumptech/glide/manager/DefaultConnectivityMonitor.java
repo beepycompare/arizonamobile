@@ -2,17 +2,15 @@ package com.bumptech.glide.manager;
 
 import android.content.Context;
 import com.bumptech.glide.manager.ConnectivityMonitor;
-/* loaded from: classes4.dex */
 final class DefaultConnectivityMonitor implements ConnectivityMonitor {
     private final Context context;
     final ConnectivityMonitor.ConnectivityListener listener;
 
-    @Override // com.bumptech.glide.manager.LifecycleListener
+    @Override
     public void onDestroy() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public DefaultConnectivityMonitor(Context context, ConnectivityMonitor.ConnectivityListener connectivityListener) {
+    DefaultConnectivityMonitor(Context context, ConnectivityMonitor.ConnectivityListener connectivityListener) {
         this.context = context.getApplicationContext();
         this.listener = connectivityListener;
     }
@@ -25,12 +23,12 @@ final class DefaultConnectivityMonitor implements ConnectivityMonitor {
         SingletonConnectivityReceiver.get(this.context).unregister(this.listener);
     }
 
-    @Override // com.bumptech.glide.manager.LifecycleListener
+    @Override
     public void onStart() {
         register();
     }
 
-    @Override // com.bumptech.glide.manager.LifecycleListener
+    @Override
     public void onStop() {
         unregister();
     }

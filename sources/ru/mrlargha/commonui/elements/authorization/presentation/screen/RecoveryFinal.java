@@ -18,9 +18,7 @@ import ru.mrlargha.commonui.elements.authorization.domain.controller.Registratio
 import ru.mrlargha.commonui.elements.authorization.domain.recovery.RecoveryMethodType;
 import ru.mrlargha.commonui.elements.authorization.presentation.InterfaceController;
 import ru.mrlargha.commonui.elements.authorization.presentation.InterfaceManager;
-/* compiled from: RecoveryFinal.kt */
 @Metadata(d1 = {"\u0000N\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0002\u0018\u00002\u00020\u0001B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u0016\u0010\u0012\u001a\u00020\u00132\u0006\u0010\u0014\u001a\u00020\u00052\u0006\u0010\u0015\u001a\u00020\u0016J\u0006\u0010\u0017\u001a\u00020\u0013J\u0010\u0010\u0018\u001a\u00020\u00132\u0006\u0010\u0019\u001a\u00020\u001aH\u0016J\b\u0010\u001b\u001a\u00020\u0013H\u0016R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\f\u001a\u0004\u0018\u00010\rX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u000fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0011X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u001c"}, d2 = {"Lru/mrlargha/commonui/elements/authorization/presentation/screen/RecoveryFinal;", "Lru/mrlargha/commonui/elements/authorization/presentation/InterfaceController;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "<init>", "(Landroid/app/Activity;I)V", "recoveryFinal", "Landroidx/constraintlayout/widget/ConstraintLayout;", "recoveryFinalBinding", "Lru/mrlargha/commonui/databinding/AccountRecoveryFinalBinding;", "timer", "Landroid/os/CountDownTimer;", "videoBinding", "Lru/mrlargha/commonui/databinding/BackgroundVideoBinding;", "notifier", "Lru/mrlargha/commonui/core/IBackendNotifier;", "setRecoveryValue", "", "recoveryMethodType", "recoveryValue", "", "resetRecoveryFinal", "setVisible", "visible", "", "onRemovedFromAuthorizationFlow", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class RecoveryFinal implements InterfaceController {
     private final IBackendNotifier notifier;
     private final ConstraintLayout recoveryFinal;
@@ -29,8 +27,7 @@ public final class RecoveryFinal implements InterfaceController {
     private CountDownTimer timer;
     private final BackgroundVideoBinding videoBinding;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void _init_$lambda$2(View view) {
+    static final void _init_$lambda$2(View view) {
     }
 
     public RecoveryFinal(Activity targetActivity, final int i) {
@@ -56,29 +53,27 @@ public final class RecoveryFinal implements InterfaceController {
         constraintSet.connect(bind.accountRecoveryFinal.getId(), 3, mainBinding.video.getId(), 3);
         constraintSet.connect(bind.accountRecoveryFinal.getId(), 4, mainBinding.video.getId(), 4);
         constraintSet.applyTo(mainBinding.video);
-        bind.accountRecoveryFinalReplyButton.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.authorization.presentation.screen.RecoveryFinal$$ExternalSyntheticLambda0
-            @Override // android.view.View.OnClickListener
+        bind.accountRecoveryFinalReplyButton.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 RecoveryFinal._init_$lambda$0(RecoveryFinal.this, i, view);
             }
         });
-        bind.accountRecoveryFinalLoginButton.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.authorization.presentation.screen.RecoveryFinal$$ExternalSyntheticLambda1
-            @Override // android.view.View.OnClickListener
+        bind.accountRecoveryFinalLoginButton.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 RecoveryFinal._init_$lambda$1(RecoveryFinal.this, i, view);
             }
         });
-        bind.accountRecoveryFinal.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.authorization.presentation.screen.RecoveryFinal$$ExternalSyntheticLambda2
-            @Override // android.view.View.OnClickListener
+        bind.accountRecoveryFinal.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 RecoveryFinal._init_$lambda$2(view);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Type inference failed for: r3v3, types: [ru.mrlargha.commonui.elements.authorization.presentation.screen.RecoveryFinal$1$2] */
-    public static final void _init_$lambda$0(final RecoveryFinal recoveryFinal, int i, View view) {
+    static final void _init_$lambda$0(final RecoveryFinal recoveryFinal, int i, View view) {
         if (recoveryFinal.timer != null) {
             Activity activity = recoveryFinal.targetActivity;
             Toast.makeText(activity, activity.getString(R.string.recovery_wait_resend_timer), 0).show();
@@ -86,20 +81,19 @@ public final class RecoveryFinal implements InterfaceController {
         }
         recoveryFinal.notifier.clickedWrapper(i, 5, 0);
         recoveryFinal.recoveryFinalBinding.accountRecoveryFinalIsExist.setText(recoveryFinal.targetActivity.getString(R.string.recovery_sent_label));
-        recoveryFinal.timer = new CountDownTimer() { // from class: ru.mrlargha.commonui.elements.authorization.presentation.screen.RecoveryFinal$1$2
-            /* JADX INFO: Access modifiers changed from: package-private */
+        recoveryFinal.timer = new CountDownTimer() {
             {
                 super(59000L, 1000L);
             }
 
-            @Override // android.os.CountDownTimer
+            @Override
             public void onTick(long j) {
                 AccountRecoveryFinalBinding accountRecoveryFinalBinding;
                 accountRecoveryFinalBinding = RecoveryFinal.this.recoveryFinalBinding;
                 accountRecoveryFinalBinding.accountRecoveryFinalReplyButton.setText(String.valueOf(j / 1000));
             }
 
-            @Override // android.os.CountDownTimer
+            @Override
             public void onFinish() {
                 AccountRecoveryFinalBinding accountRecoveryFinalBinding;
                 Activity activity2;
@@ -118,8 +112,7 @@ public final class RecoveryFinal implements InterfaceController {
         }.start();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void _init_$lambda$1(RecoveryFinal recoveryFinal, int i, View view) {
+    static final void _init_$lambda$1(RecoveryFinal recoveryFinal, int i, View view) {
         recoveryFinal.resetRecoveryFinal();
         InterfaceController orCreateInterface = InterfaceManager.Companion.getOrCreateInterface(RegistrationInterfaceType.AUTH_INIT.getId(), recoveryFinal.targetActivity, i);
         InterfaceManager.Companion.getOrCreateInterface(RegistrationInterfaceType.AUTHORIZATION_NEWS.getId(), recoveryFinal.targetActivity, i).setVisible(true);
@@ -154,12 +147,12 @@ public final class RecoveryFinal implements InterfaceController {
         this.timer = null;
     }
 
-    @Override // ru.mrlargha.commonui.elements.authorization.presentation.InterfaceController
+    @Override
     public void setVisible(boolean z) {
         this.recoveryFinalBinding.accountRecoveryFinal.setVisibility(z ? 0 : 8);
     }
 
-    @Override // ru.mrlargha.commonui.elements.authorization.presentation.InterfaceController
+    @Override
     public void onRemovedFromAuthorizationFlow() {
         CountDownTimer countDownTimer = this.timer;
         if (countDownTimer != null) {

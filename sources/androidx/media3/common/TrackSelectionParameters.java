@@ -25,7 +25,6 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.Set;
 import org.checkerframework.checker.nullness.qual.EnsuresNonNull;
-/* loaded from: classes2.dex */
 public class TrackSelectionParameters {
     public static final TrackSelectionParameters DEFAULT;
     @Deprecated
@@ -105,7 +104,6 @@ public class TrackSelectionParameters {
     public final boolean viewportOrientationMayChange;
     public final int viewportWidth;
 
-    /* loaded from: classes2.dex */
     public static class Builder {
         private AudioOffloadPreferences audioOffloadPreferences;
         private HashSet<Integer> disabledTrackTypes;
@@ -182,13 +180,11 @@ public class TrackSelectionParameters {
             this();
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        public Builder(TrackSelectionParameters trackSelectionParameters) {
+        protected Builder(TrackSelectionParameters trackSelectionParameters) {
             init(trackSelectionParameters);
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        public Builder(Bundle bundle) {
+        protected Builder(Bundle bundle) {
             ImmutableList fromBundleList;
             this.maxVideoWidth = bundle.getInt(TrackSelectionParameters.FIELD_MAX_VIDEO_WIDTH, TrackSelectionParameters.DEFAULT.maxVideoWidth);
             this.maxVideoHeight = bundle.getInt(TrackSelectionParameters.FIELD_MAX_VIDEO_HEIGHT, TrackSelectionParameters.DEFAULT.maxVideoHeight);
@@ -229,8 +225,8 @@ public class TrackSelectionParameters {
             if (parcelableArrayList == null) {
                 fromBundleList = ImmutableList.of();
             } else {
-                fromBundleList = BundleCollectionUtil.fromBundleList(new Function() { // from class: androidx.media3.common.TrackSelectionParameters$Builder$$ExternalSyntheticLambda0
-                    @Override // com.google.common.base.Function
+                fromBundleList = BundleCollectionUtil.fromBundleList(new Function() {
+                    @Override
                     public final Object apply(Object obj) {
                         return TrackSelectionOverride.fromBundle((Bundle) obj);
                     }
@@ -295,8 +291,7 @@ public class TrackSelectionParameters {
             this.overrides = new HashMap<>(trackSelectionParameters.overrides);
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        public Builder set(TrackSelectionParameters trackSelectionParameters) {
+        protected Builder set(TrackSelectionParameters trackSelectionParameters) {
             init(trackSelectionParameters);
             return this;
         }
@@ -560,7 +555,6 @@ public class TrackSelectionParameters {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static final class AudioOffloadPreferences {
         public static final int AUDIO_OFFLOAD_MODE_DISABLED = 0;
         public static final int AUDIO_OFFLOAD_MODE_ENABLED = 1;
@@ -576,11 +570,9 @@ public class TrackSelectionParameters {
         @Target({ElementType.TYPE_USE})
         @Documented
         @Retention(RetentionPolicy.SOURCE)
-        /* loaded from: classes2.dex */
         public @interface AudioOffloadMode {
         }
 
-        /* loaded from: classes2.dex */
         public static final class Builder {
             private int audioOffloadMode = 0;
             private boolean isGaplessSupportRequired = false;
@@ -698,8 +690,7 @@ public class TrackSelectionParameters {
         return DEFAULT;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public TrackSelectionParameters(Builder builder) {
+    protected TrackSelectionParameters(Builder builder) {
         this.maxVideoWidth = builder.maxVideoWidth;
         this.maxVideoHeight = builder.maxVideoHeight;
         this.maxVideoFrameRate = builder.maxVideoFrameRate;
@@ -796,8 +787,8 @@ public class TrackSelectionParameters {
         bundle.putBoolean(FIELD_IS_PREFER_IMAGE_OVER_VIDEO_ENABLED, this.isPrioritizeImageOverVideoEnabled);
         bundle.putBoolean(FIELD_FORCE_LOWEST_BITRATE, this.forceLowestBitrate);
         bundle.putBoolean(FIELD_FORCE_HIGHEST_SUPPORTED_BITRATE, this.forceHighestSupportedBitrate);
-        bundle.putParcelableArrayList(FIELD_SELECTION_OVERRIDES, BundleCollectionUtil.toBundleArrayList(this.overrides.values(), new Function() { // from class: androidx.media3.common.TrackSelectionParameters$$ExternalSyntheticLambda0
-            @Override // com.google.common.base.Function
+        bundle.putParcelableArrayList(FIELD_SELECTION_OVERRIDES, BundleCollectionUtil.toBundleArrayList(this.overrides.values(), new Function() {
+            @Override
             public final Object apply(Object obj) {
                 return ((TrackSelectionOverride) obj).toBundle();
             }

@@ -12,7 +12,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
 import ru.mrlargha.feature.battlepassWinter2025.R;
-/* loaded from: classes6.dex */
 public final class WinterBattlepassPinkTasksLayoutBinding implements ViewBinding {
     public final CustomCardView rodinaTasksBuyPremiumLockButton;
     public final LinearLayout rodinaTasksCategories;
@@ -74,7 +73,7 @@ public final class WinterBattlepassPinkTasksLayoutBinding implements ViewBinding
         this.tasksLevelSummary = winterBattlepassPinkLevelSummaryBinding;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

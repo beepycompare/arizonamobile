@@ -3,16 +3,14 @@ package com.google.android.gms.internal.measurement;
 import android.app.ActivityManager;
 import android.util.Log;
 import com.google.common.base.Supplier;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
-final /* synthetic */ class zzqh implements Supplier {
-    static final /* synthetic */ zzqh zza = new zzqh();
+final class zzqh implements Supplier {
+    static final zzqh zza = new zzqh();
 
-    private /* synthetic */ zzqh() {
+    private zzqh() {
     }
 
-    @Override // com.google.common.base.Supplier
-    public final /* synthetic */ Object get() {
+    @Override
+    public final Object get() {
         ActivityManager.RunningAppProcessInfo runningAppProcessInfo = new ActivityManager.RunningAppProcessInfo();
         boolean z = false;
         try {

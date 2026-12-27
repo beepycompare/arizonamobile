@@ -10,7 +10,6 @@ import io.reactivex.functions.Consumer;
 import io.reactivex.internal.disposables.EmptyDisposable;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.Callable;
-/* loaded from: classes5.dex */
 public final class ObservableGenerate<T, S> extends Observable<T> {
     final Consumer<? super S> disposeState;
     final BiFunction<S, Emitter<T>, S> generator;
@@ -22,7 +21,7 @@ public final class ObservableGenerate<T, S> extends Observable<T> {
         this.disposeState = consumer;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     public void subscribeActual(Observer<? super T> observer) {
         try {
             GeneratorDisposable generatorDisposable = new GeneratorDisposable(observer, this.generator, this.disposeState, this.stateSupplier.call());
@@ -34,7 +33,6 @@ public final class ObservableGenerate<T, S> extends Observable<T> {
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class GeneratorDisposable<T, S> implements Emitter<T>, Disposable {
         volatile boolean cancelled;
         final Consumer<? super S> disposeState;
@@ -91,17 +89,17 @@ public final class ObservableGenerate<T, S> extends Observable<T> {
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.cancelled = true;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.cancelled;
         }
 
-        @Override // io.reactivex.Emitter
+        @Override
         public void onNext(T t) {
             if (this.terminate) {
                 return;
@@ -116,7 +114,7 @@ public final class ObservableGenerate<T, S> extends Observable<T> {
             }
         }
 
-        @Override // io.reactivex.Emitter
+        @Override
         public void onError(Throwable th) {
             if (this.terminate) {
                 RxJavaPlugins.onError(th);
@@ -129,7 +127,7 @@ public final class ObservableGenerate<T, S> extends Observable<T> {
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.Emitter
+        @Override
         public void onComplete() {
             if (this.terminate) {
                 return;

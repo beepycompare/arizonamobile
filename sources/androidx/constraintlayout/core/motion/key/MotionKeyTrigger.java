@@ -7,7 +7,6 @@ import androidx.constraintlayout.core.motion.utils.SplineSet;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Locale;
-/* loaded from: classes2.dex */
 public class MotionKeyTrigger extends MotionKey {
     public static final String CROSS = "CROSS";
     public static final int KEY_TYPE = 5;
@@ -55,14 +54,14 @@ public class MotionKeyTrigger extends MotionKey {
     FloatRect mCollisionRect = new FloatRect();
     FloatRect mTargetRect = new FloatRect();
 
-    @Override // androidx.constraintlayout.core.motion.key.MotionKey
+    @Override
     public void addValues(HashMap<String, SplineSet> hashMap) {
     }
 
     public void conditionallyFire(float f, MotionWidget motionWidget) {
     }
 
-    @Override // androidx.constraintlayout.core.motion.key.MotionKey
+    @Override
     public void getAttributeNames(HashSet<String> hashSet) {
     }
 
@@ -71,8 +70,7 @@ public class MotionKeyTrigger extends MotionKey {
         this.mCustom = new HashMap<>();
     }
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    @Override // androidx.constraintlayout.core.motion.utils.TypedValues
+    @Override
     public int getId(String str) {
         char c;
         str.hashCode();
@@ -186,7 +184,7 @@ public class MotionKeyTrigger extends MotionKey {
         }
     }
 
-    @Override // androidx.constraintlayout.core.motion.key.MotionKey
+    @Override
     public MotionKeyTrigger copy(MotionKey motionKey) {
         super.copy(motionKey);
         MotionKeyTrigger motionKeyTrigger = (MotionKeyTrigger) motionKey;
@@ -209,8 +207,7 @@ public class MotionKeyTrigger extends MotionKey {
         return this;
     }
 
-    @Override // androidx.constraintlayout.core.motion.key.MotionKey
-    /* renamed from: clone */
+    @Override
     public MotionKey mo8640clone() {
         return new MotionKeyTrigger().copy((MotionKey) this);
     }
@@ -231,7 +228,7 @@ public class MotionKeyTrigger extends MotionKey {
         }
     }
 
-    @Override // androidx.constraintlayout.core.motion.key.MotionKey, androidx.constraintlayout.core.motion.utils.TypedValues
+    @Override
     public boolean setValue(int i, int i2) {
         if (i == 307) {
             this.mTriggerCollisionId = i2;
@@ -259,7 +256,7 @@ public class MotionKeyTrigger extends MotionKey {
         }
     }
 
-    @Override // androidx.constraintlayout.core.motion.key.MotionKey, androidx.constraintlayout.core.motion.utils.TypedValues
+    @Override
     public boolean setValue(int i, float f) {
         if (i == 305) {
             this.mTriggerSlack = f;
@@ -268,7 +265,7 @@ public class MotionKeyTrigger extends MotionKey {
         return super.setValue(i, f);
     }
 
-    @Override // androidx.constraintlayout.core.motion.key.MotionKey, androidx.constraintlayout.core.motion.utils.TypedValues
+    @Override
     public boolean setValue(int i, String str) {
         if (i == 309) {
             this.mPositiveCross = str;
@@ -284,7 +281,7 @@ public class MotionKeyTrigger extends MotionKey {
         }
     }
 
-    @Override // androidx.constraintlayout.core.motion.key.MotionKey, androidx.constraintlayout.core.motion.utils.TypedValues
+    @Override
     public boolean setValue(int i, boolean z) {
         if (i == 304) {
             this.mPostLayout = z;

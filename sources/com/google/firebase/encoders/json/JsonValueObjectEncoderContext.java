@@ -13,9 +13,7 @@ import java.io.Writer;
 import java.util.Collection;
 import java.util.Date;
 import java.util.Map;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public final class JsonValueObjectEncoderContext implements ObjectEncoderContext, ValueEncoderContext {
+final class JsonValueObjectEncoderContext implements ObjectEncoderContext, ValueEncoderContext {
     private final ObjectEncoder<Object> fallbackEncoder;
     private final boolean ignoreNullValues;
     private final JsonWriter jsonWriter;
@@ -24,8 +22,7 @@ public final class JsonValueObjectEncoderContext implements ObjectEncoderContext
     private JsonValueObjectEncoderContext childContext = null;
     private boolean active = true;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public JsonValueObjectEncoderContext(Writer writer, Map<Class<?>, ObjectEncoder<?>> map, Map<Class<?>, ValueEncoder<?>> map2, ObjectEncoder<Object> objectEncoder, boolean z) {
+    JsonValueObjectEncoderContext(Writer writer, Map<Class<?>, ObjectEncoder<?>> map, Map<Class<?>, ValueEncoder<?>> map2, ObjectEncoder<Object> objectEncoder, boolean z) {
         this.jsonWriter = new JsonWriter(writer);
         this.objectEncoders = map;
         this.valueEncoders = map2;
@@ -41,7 +38,7 @@ public final class JsonValueObjectEncoderContext implements ObjectEncoderContext
         this.ignoreNullValues = jsonValueObjectEncoderContext.ignoreNullValues;
     }
 
-    @Override // com.google.firebase.encoders.ObjectEncoderContext
+    @Override
     public JsonValueObjectEncoderContext add(String str, Object obj) throws IOException {
         if (this.ignoreNullValues) {
             return internalAddIgnoreNullValues(str, obj);
@@ -49,70 +46,70 @@ public final class JsonValueObjectEncoderContext implements ObjectEncoderContext
         return internalAdd(str, obj);
     }
 
-    @Override // com.google.firebase.encoders.ObjectEncoderContext
+    @Override
     public JsonValueObjectEncoderContext add(String str, double d) throws IOException {
         maybeUnNest();
         this.jsonWriter.name(str);
         return add(d);
     }
 
-    @Override // com.google.firebase.encoders.ObjectEncoderContext
+    @Override
     public JsonValueObjectEncoderContext add(String str, int i) throws IOException {
         maybeUnNest();
         this.jsonWriter.name(str);
         return add(i);
     }
 
-    @Override // com.google.firebase.encoders.ObjectEncoderContext
+    @Override
     public JsonValueObjectEncoderContext add(String str, long j) throws IOException {
         maybeUnNest();
         this.jsonWriter.name(str);
         return add(j);
     }
 
-    @Override // com.google.firebase.encoders.ObjectEncoderContext
+    @Override
     public JsonValueObjectEncoderContext add(String str, boolean z) throws IOException {
         maybeUnNest();
         this.jsonWriter.name(str);
         return add(z);
     }
 
-    @Override // com.google.firebase.encoders.ObjectEncoderContext
+    @Override
     public ObjectEncoderContext add(FieldDescriptor fieldDescriptor, Object obj) throws IOException {
         return add(fieldDescriptor.getName(), obj);
     }
 
-    @Override // com.google.firebase.encoders.ObjectEncoderContext
+    @Override
     public ObjectEncoderContext add(FieldDescriptor fieldDescriptor, float f) throws IOException {
         return add(fieldDescriptor.getName(), f);
     }
 
-    @Override // com.google.firebase.encoders.ObjectEncoderContext
+    @Override
     public ObjectEncoderContext add(FieldDescriptor fieldDescriptor, double d) throws IOException {
         return add(fieldDescriptor.getName(), d);
     }
 
-    @Override // com.google.firebase.encoders.ObjectEncoderContext
+    @Override
     public ObjectEncoderContext add(FieldDescriptor fieldDescriptor, int i) throws IOException {
         return add(fieldDescriptor.getName(), i);
     }
 
-    @Override // com.google.firebase.encoders.ObjectEncoderContext
+    @Override
     public ObjectEncoderContext add(FieldDescriptor fieldDescriptor, long j) throws IOException {
         return add(fieldDescriptor.getName(), j);
     }
 
-    @Override // com.google.firebase.encoders.ObjectEncoderContext
+    @Override
     public ObjectEncoderContext add(FieldDescriptor fieldDescriptor, boolean z) throws IOException {
         return add(fieldDescriptor.getName(), z);
     }
 
-    @Override // com.google.firebase.encoders.ObjectEncoderContext
+    @Override
     public ObjectEncoderContext inline(Object obj) throws IOException {
         return add(obj, true);
     }
 
-    @Override // com.google.firebase.encoders.ObjectEncoderContext
+    @Override
     public ObjectEncoderContext nested(String str) throws IOException {
         maybeUnNest();
         this.childContext = new JsonValueObjectEncoderContext(this);
@@ -121,54 +118,54 @@ public final class JsonValueObjectEncoderContext implements ObjectEncoderContext
         return this.childContext;
     }
 
-    @Override // com.google.firebase.encoders.ObjectEncoderContext
+    @Override
     public ObjectEncoderContext nested(FieldDescriptor fieldDescriptor) throws IOException {
         return nested(fieldDescriptor.getName());
     }
 
-    @Override // com.google.firebase.encoders.ValueEncoderContext
+    @Override
     public JsonValueObjectEncoderContext add(String str) throws IOException {
         maybeUnNest();
         this.jsonWriter.value(str);
         return this;
     }
 
-    @Override // com.google.firebase.encoders.ValueEncoderContext
+    @Override
     public JsonValueObjectEncoderContext add(float f) throws IOException {
         maybeUnNest();
         this.jsonWriter.value(f);
         return this;
     }
 
-    @Override // com.google.firebase.encoders.ValueEncoderContext
+    @Override
     public JsonValueObjectEncoderContext add(double d) throws IOException {
         maybeUnNest();
         this.jsonWriter.value(d);
         return this;
     }
 
-    @Override // com.google.firebase.encoders.ValueEncoderContext
+    @Override
     public JsonValueObjectEncoderContext add(int i) throws IOException {
         maybeUnNest();
         this.jsonWriter.value(i);
         return this;
     }
 
-    @Override // com.google.firebase.encoders.ValueEncoderContext
+    @Override
     public JsonValueObjectEncoderContext add(long j) throws IOException {
         maybeUnNest();
         this.jsonWriter.value(j);
         return this;
     }
 
-    @Override // com.google.firebase.encoders.ValueEncoderContext
+    @Override
     public JsonValueObjectEncoderContext add(boolean z) throws IOException {
         maybeUnNest();
         this.jsonWriter.value(z);
         return this;
     }
 
-    @Override // com.google.firebase.encoders.ValueEncoderContext
+    @Override
     public JsonValueObjectEncoderContext add(byte[] bArr) throws IOException {
         maybeUnNest();
         JsonWriter jsonWriter = this.jsonWriter;
@@ -180,8 +177,7 @@ public final class JsonValueObjectEncoderContext implements ObjectEncoderContext
         return this;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public JsonValueObjectEncoderContext add(Object obj, boolean z) throws IOException {
+    JsonValueObjectEncoderContext add(Object obj, boolean z) throws IOException {
         int[] iArr;
         if (z && cannotBeInline(obj)) {
             throw new EncodingException(String.format("%s cannot be encoded inline", obj == null ? null : obj.getClass()));
@@ -293,8 +289,7 @@ public final class JsonValueObjectEncoderContext implements ObjectEncoderContext
         return obj == null || obj.getClass().isArray() || (obj instanceof Collection) || (obj instanceof Date) || (obj instanceof Enum) || (obj instanceof Number);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void close() throws IOException {
+    void close() throws IOException {
         maybeUnNest();
         this.jsonWriter.flush();
     }

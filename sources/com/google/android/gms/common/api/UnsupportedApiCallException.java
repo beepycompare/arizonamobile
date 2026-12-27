@@ -1,8 +1,6 @@
 package com.google.android.gms.common.api;
 
 import com.google.android.gms.common.Feature;
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class UnsupportedApiCallException extends UnsupportedOperationException {
     private final Feature zza;
 
@@ -10,7 +8,7 @@ public final class UnsupportedApiCallException extends UnsupportedOperationExcep
         this.zza = feature;
     }
 
-    @Override // java.lang.Throwable
+    @Override
     public String getMessage() {
         String valueOf = String.valueOf(this.zza);
         String.valueOf(valueOf);

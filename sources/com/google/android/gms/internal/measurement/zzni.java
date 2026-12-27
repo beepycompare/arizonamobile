@@ -2,8 +2,6 @@ package com.google.android.gms.internal.measurement;
 
 import com.google.android.gms.internal.measurement.zzaed;
 import java.util.List;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzni extends zzadu implements zzafd {
     private static final zzaec zzl = new zzng();
     private static final zzni zzq;
@@ -92,13 +90,13 @@ public final class zzni extends zzadu implements zzafd {
         return zznfVar == null ? zznf.zzb() : zznfVar;
     }
 
-    public final /* synthetic */ void zzq(long j) {
+    final void zzq(long j) {
         this.zzb |= 8;
         this.zzh = j;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzadu
-    public final Object zzg(int i, Object obj, Object obj2) {
+    @Override
+    protected final Object zzg(int i, Object obj, Object obj2) {
         zzafj zzafjVar;
         int i2 = i - 1;
         if (i2 != 0) {

@@ -27,7 +27,6 @@ import javax.annotation.CheckForNull;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 @Immutable
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class MediaType {
     private static final String APPLICATION_TYPE = "application";
     private static final String AUDIO_TYPE = "audio";
@@ -207,8 +206,8 @@ public final class MediaType {
     }
 
     private Map<String, ImmutableMultiset<String>> parametersAsMap() {
-        return Maps.transformValues(this.parameters.asMap(), new Function() { // from class: com.google.common.net.MediaType$$ExternalSyntheticLambda1
-            @Override // com.google.common.base.Function
+        return Maps.transformValues(this.parameters.asMap(), new Function() {
+            @Override
             public final Object apply(Object obj) {
                 return ImmutableMultiset.copyOf((Collection) obj);
             }
@@ -392,9 +391,7 @@ public final class MediaType {
         tokenizer.consumeTokenIfPresent(charMatcher);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class Tokenizer {
+    private static final class Tokenizer {
         final String input;
         int position = 0;
 
@@ -481,8 +478,8 @@ public final class MediaType {
         StringBuilder append = new StringBuilder().append(this.type).append('/').append(this.subtype);
         if (!this.parameters.isEmpty()) {
             append.append("; ");
-            PARAMETER_JOINER.appendTo(append, Multimaps.transformValues((ListMultimap) this.parameters, new Function() { // from class: com.google.common.net.MediaType$$ExternalSyntheticLambda0
-                @Override // com.google.common.base.Function
+            PARAMETER_JOINER.appendTo(append, Multimaps.transformValues((ListMultimap) this.parameters, new Function() {
+                @Override
                 public final Object apply(Object obj) {
                     return MediaType.lambda$computeToString$0((String) obj);
                 }
@@ -491,8 +488,7 @@ public final class MediaType {
         return append.toString();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ String lambda$computeToString$0(String str) {
+    static String lambda$computeToString$0(String str) {
         return (!TOKEN_MATCHER.matchesAllOf(str) || str.isEmpty()) ? escapeAndQuote(str) : str;
     }
 

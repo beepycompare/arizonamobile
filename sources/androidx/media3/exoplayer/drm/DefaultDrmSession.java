@@ -33,9 +33,7 @@ import java.util.Map;
 import java.util.UUID;
 import org.checkerframework.checker.nullness.qual.EnsuresNonNullIf;
 import org.checkerframework.checker.nullness.qual.RequiresNonNull;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes3.dex */
-public class DefaultDrmSession implements DrmSession {
+class DefaultDrmSession implements DrmSession {
     private static final int MAX_LICENSE_DURATION_TO_RENEW_SECONDS = 60;
     private static final int MSG_KEYS = 2;
     private static final int MSG_PROVISION = 1;
@@ -68,7 +66,6 @@ public class DefaultDrmSession implements DrmSession {
     private int state;
     private final UUID uuid;
 
-    /* loaded from: classes3.dex */
     public interface ProvisioningManager {
         void onProvisionCompleted();
 
@@ -77,14 +74,12 @@ public class DefaultDrmSession implements DrmSession {
         void provisionRequired(DefaultDrmSession defaultDrmSession);
     }
 
-    /* loaded from: classes3.dex */
     public interface ReferenceCountListener {
         void onReferenceCountDecremented(DefaultDrmSession defaultDrmSession, int i);
 
         void onReferenceCountIncremented(DefaultDrmSession defaultDrmSession, int i);
     }
 
-    /* loaded from: classes3.dex */
     public static final class UnexpectedDrmSessionException extends IOException {
         public UnexpectedDrmSessionException(Throwable th) {
             super(th);
@@ -124,45 +119,41 @@ public class DefaultDrmSession implements DrmSession {
         return Arrays.equals(this.sessionId, bArr);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void onMediaDrmEvent(int i) {
+    void onMediaDrmEvent(int i) {
         if (i != 2) {
             return;
         }
         onKeysRequired();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void provision() {
+    void provision() {
         this.currentProvisionRequest = this.mediaDrm.getProvisionRequest();
         ((RequestHandler) Util.castNonNull(this.requestHandler)).post(1, Preconditions.checkNotNull(this.currentProvisionRequest), true);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void onProvisionCompleted() {
+    void onProvisionCompleted() {
         if (openInternal()) {
             doLicense(true);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void onProvisionError(Exception exc, boolean z) {
+    void onProvisionError(Exception exc, boolean z) {
         onError(exc, z ? 1 : 3);
     }
 
-    @Override // androidx.media3.exoplayer.drm.DrmSession
+    @Override
     public final int getState() {
         verifyPlaybackThread();
         return this.state;
     }
 
-    @Override // androidx.media3.exoplayer.drm.DrmSession
+    @Override
     public boolean playClearSamplesWithoutKeys() {
         verifyPlaybackThread();
         return this.playClearSamplesWithoutKeys;
     }
 
-    @Override // androidx.media3.exoplayer.drm.DrmSession
+    @Override
     public final DrmSession.DrmSessionException getError() {
         verifyPlaybackThread();
         if (this.state == 1) {
@@ -171,19 +162,19 @@ public class DefaultDrmSession implements DrmSession {
         return null;
     }
 
-    @Override // androidx.media3.exoplayer.drm.DrmSession
+    @Override
     public final UUID getSchemeUuid() {
         verifyPlaybackThread();
         return this.uuid;
     }
 
-    @Override // androidx.media3.exoplayer.drm.DrmSession
+    @Override
     public final CryptoConfig getCryptoConfig() {
         verifyPlaybackThread();
         return this.cryptoConfig;
     }
 
-    @Override // androidx.media3.exoplayer.drm.DrmSession
+    @Override
     public Map<String, String> queryKeyStatus() {
         verifyPlaybackThread();
         byte[] bArr = this.sessionId;
@@ -193,19 +184,19 @@ public class DefaultDrmSession implements DrmSession {
         return this.mediaDrm.queryKeyStatus(bArr);
     }
 
-    @Override // androidx.media3.exoplayer.drm.DrmSession
+    @Override
     public byte[] getOfflineLicenseKeySetId() {
         verifyPlaybackThread();
         return this.offlineLicenseKeySetId;
     }
 
-    @Override // androidx.media3.exoplayer.drm.DrmSession
+    @Override
     public boolean requiresSecureDecoder(String str) {
         verifyPlaybackThread();
         return this.mediaDrm.requiresSecureDecoder((byte[]) Preconditions.checkNotNull(this.sessionId), str);
     }
 
-    @Override // androidx.media3.exoplayer.drm.DrmSession
+    @Override
     public void acquire(DrmSessionEventListener.EventDispatcher eventDispatcher) {
         verifyPlaybackThread();
         if (this.referenceCount < 0) {
@@ -232,7 +223,7 @@ public class DefaultDrmSession implements DrmSession {
         this.referenceCountListener.onReferenceCountIncremented(this, this.referenceCount);
     }
 
-    @Override // androidx.media3.exoplayer.drm.DrmSession
+    @Override
     public void release(DrmSessionEventListener.EventDispatcher eventDispatcher) {
         verifyPlaybackThread();
         int i = this.referenceCount;
@@ -271,49 +262,61 @@ public class DefaultDrmSession implements DrmSession {
         this.referenceCountListener.onReferenceCountDecremented(this, this.referenceCount);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:12:0x003b  */
-    /* JADX WARN: Removed duplicated region for block: B:13:0x0041  */
-    @EnsuresNonNullIf(expression = {"sessionId"}, result = true)
+    @org.checkerframework.checker.nullness.qual.EnsuresNonNullIf(expression = {"sessionId"}, result = true)
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
     private boolean openInternal() {
-        if (isOpen()) {
-            return true;
-        }
-        try {
-            byte[] openSession = this.mediaDrm.openSession();
-            this.sessionId = openSession;
-            this.mediaDrm.setPlayerIdForSession(openSession, this.playerId);
-            this.cryptoConfig = this.mediaDrm.createCryptoConfig(this.sessionId);
-            this.state = 3;
-            dispatchEvent(new Consumer() { // from class: androidx.media3.exoplayer.drm.DefaultDrmSession$$ExternalSyntheticLambda0
-                @Override // androidx.media3.common.util.Consumer
-                public final void accept(Object obj) {
-                    ((DrmSessionEventListener.EventDispatcher) obj).drmSessionAcquired(r1);
-                }
-            });
-            Preconditions.checkNotNull(this.sessionId);
-            return true;
-        } catch (NotProvisionedException unused) {
-            this.provisioningManager.provisionRequired(this);
-            return false;
-        } catch (Exception e) {
-            e = e;
-            if (!DrmUtil.isFailureToConstructNotProvisionedException(e)) {
-                this.provisioningManager.provisionRequired(this);
-                return false;
-            }
-            onError(e, 1);
-            return false;
-        } catch (NoSuchMethodError e2) {
-            e = e2;
-            if (!DrmUtil.isFailureToConstructNotProvisionedException(e)) {
-            }
-        }
+        /*
+            r4 = this;
+            boolean r0 = r4.isOpen()
+            r1 = 1
+            if (r0 == 0) goto L8
+            return r1
+        L8:
+            androidx.media3.exoplayer.drm.ExoMediaDrm r0 = r4.mediaDrm     // Catch: java.lang.NoSuchMethodError -> L32 java.lang.Exception -> L34 android.media.NotProvisionedException -> L45
+            byte[] r0 = r0.openSession()     // Catch: java.lang.NoSuchMethodError -> L32 java.lang.Exception -> L34 android.media.NotProvisionedException -> L45
+            r4.sessionId = r0     // Catch: java.lang.NoSuchMethodError -> L32 java.lang.Exception -> L34 android.media.NotProvisionedException -> L45
+            androidx.media3.exoplayer.drm.ExoMediaDrm r2 = r4.mediaDrm     // Catch: java.lang.NoSuchMethodError -> L32 java.lang.Exception -> L34 android.media.NotProvisionedException -> L45
+            androidx.media3.exoplayer.analytics.PlayerId r3 = r4.playerId     // Catch: java.lang.NoSuchMethodError -> L32 java.lang.Exception -> L34 android.media.NotProvisionedException -> L45
+            r2.setPlayerIdForSession(r0, r3)     // Catch: java.lang.NoSuchMethodError -> L32 java.lang.Exception -> L34 android.media.NotProvisionedException -> L45
+            androidx.media3.exoplayer.drm.ExoMediaDrm r0 = r4.mediaDrm     // Catch: java.lang.NoSuchMethodError -> L32 java.lang.Exception -> L34 android.media.NotProvisionedException -> L45
+            byte[] r2 = r4.sessionId     // Catch: java.lang.NoSuchMethodError -> L32 java.lang.Exception -> L34 android.media.NotProvisionedException -> L45
+            androidx.media3.decoder.CryptoConfig r0 = r0.createCryptoConfig(r2)     // Catch: java.lang.NoSuchMethodError -> L32 java.lang.Exception -> L34 android.media.NotProvisionedException -> L45
+            r4.cryptoConfig = r0     // Catch: java.lang.NoSuchMethodError -> L32 java.lang.Exception -> L34 android.media.NotProvisionedException -> L45
+            r0 = 3
+            r4.state = r0     // Catch: java.lang.NoSuchMethodError -> L32 java.lang.Exception -> L34 android.media.NotProvisionedException -> L45
+            androidx.media3.exoplayer.drm.DefaultDrmSession$$ExternalSyntheticLambda0 r2 = new androidx.media3.exoplayer.drm.DefaultDrmSession$$ExternalSyntheticLambda0     // Catch: java.lang.NoSuchMethodError -> L32 java.lang.Exception -> L34 android.media.NotProvisionedException -> L45
+            r2.<init>()     // Catch: java.lang.NoSuchMethodError -> L32 java.lang.Exception -> L34 android.media.NotProvisionedException -> L45
+            r4.dispatchEvent(r2)     // Catch: java.lang.NoSuchMethodError -> L32 java.lang.Exception -> L34 android.media.NotProvisionedException -> L45
+            byte[] r0 = r4.sessionId     // Catch: java.lang.NoSuchMethodError -> L32 java.lang.Exception -> L34 android.media.NotProvisionedException -> L45
+            com.google.common.base.Preconditions.checkNotNull(r0)     // Catch: java.lang.NoSuchMethodError -> L32 java.lang.Exception -> L34 android.media.NotProvisionedException -> L45
+            return r1
+        L32:
+            r0 = move-exception
+            goto L35
+        L34:
+            r0 = move-exception
+        L35:
+            boolean r2 = androidx.media3.exoplayer.drm.DrmUtil.isFailureToConstructNotProvisionedException(r0)
+            if (r2 == 0) goto L41
+            androidx.media3.exoplayer.drm.DefaultDrmSession$ProvisioningManager r0 = r4.provisioningManager
+            r0.provisionRequired(r4)
+            goto L4a
+        L41:
+            r4.onError(r0, r1)
+            goto L4a
+        L45:
+            androidx.media3.exoplayer.drm.DefaultDrmSession$ProvisioningManager r0 = r4.provisioningManager
+            r0.provisionRequired(r4)
+        L4a:
+            r4 = 0
+            return r4
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.exoplayer.drm.DefaultDrmSession.openInternal():boolean");
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void onProvisionResponse(Object obj, Object obj2) {
         if (obj == this.currentProvisionRequest) {
             if (this.state == 2 || isOpen()) {
@@ -361,8 +364,8 @@ public class DefaultDrmSession implements DrmSession {
                 onError(new KeysExpiredException(), 2);
             } else {
                 this.state = 4;
-                dispatchEvent(new Consumer() { // from class: androidx.media3.exoplayer.drm.DefaultDrmSession$$ExternalSyntheticLambda4
-                    @Override // androidx.media3.common.util.Consumer
+                dispatchEvent(new Consumer() {
+                    @Override
                     public final void accept(Object obj) {
                         ((DrmSessionEventListener.EventDispatcher) obj).drmKeysRestored();
                     }
@@ -407,7 +410,6 @@ public class DefaultDrmSession implements DrmSession {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void onKeyResponse(Object obj, Object obj2) {
         final KeyRequestInfo build;
         if (obj == this.currentKeyRequest && isOpen()) {
@@ -426,8 +428,8 @@ public class DefaultDrmSession implements DrmSession {
                 ExoMediaDrm exoMediaDrm = this.mediaDrm;
                 if (i == 3) {
                     exoMediaDrm.provideKeyResponse((byte[]) Util.castNonNull(this.offlineLicenseKeySetId), bArr);
-                    dispatchEvent(new Consumer() { // from class: androidx.media3.exoplayer.drm.DefaultDrmSession$$ExternalSyntheticLambda1
-                        @Override // androidx.media3.common.util.Consumer
+                    dispatchEvent(new Consumer() {
+                        @Override
                         public final void accept(Object obj3) {
                             ((DrmSessionEventListener.EventDispatcher) obj3).drmKeysRemoved();
                         }
@@ -440,8 +442,8 @@ public class DefaultDrmSession implements DrmSession {
                     this.offlineLicenseKeySetId = provideKeyResponse;
                 }
                 this.state = 4;
-                dispatchEvent(new Consumer() { // from class: androidx.media3.exoplayer.drm.DefaultDrmSession$$ExternalSyntheticLambda2
-                    @Override // androidx.media3.common.util.Consumer
+                dispatchEvent(new Consumer() {
+                    @Override
                     public final void accept(Object obj3) {
                         ((DrmSessionEventListener.EventDispatcher) obj3).drmKeysLoaded(KeyRequestInfo.this);
                     }
@@ -471,8 +473,8 @@ public class DefaultDrmSession implements DrmSession {
         this.lastException = new DrmSession.DrmSessionException(th, DrmUtil.getErrorCodeForMediaDrmException(th, i));
         Log.e(TAG, "DRM session error", th);
         if (th instanceof Exception) {
-            dispatchEvent(new Consumer() { // from class: androidx.media3.exoplayer.drm.DefaultDrmSession$$ExternalSyntheticLambda3
-                @Override // androidx.media3.common.util.Consumer
+            dispatchEvent(new Consumer() {
+                @Override
                 public final void accept(Object obj) {
                     ((DrmSessionEventListener.EventDispatcher) obj).drmSessionManagerError((Exception) th);
                 }
@@ -507,14 +509,12 @@ public class DefaultDrmSession implements DrmSession {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public class ResponseHandler extends Handler {
+    private class ResponseHandler extends Handler {
         public ResponseHandler(Looper looper) {
             super(looper);
         }
 
-        @Override // android.os.Handler
+        @Override
         public void handleMessage(Message message) {
             Pair pair = (Pair) message.obj;
             Object obj = pair.first;
@@ -529,9 +529,7 @@ public class DefaultDrmSession implements DrmSession {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public class RequestHandler extends Handler {
+    private class RequestHandler extends Handler {
         private boolean isReleased;
 
         public RequestHandler(Looper looper) {
@@ -542,9 +540,7 @@ public class DefaultDrmSession implements DrmSession {
             obtainMessage(i, new RequestTask(LoadEventInfo.getNewId(), z, SystemClock.elapsedRealtime(), obj)).sendToTarget();
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        /* JADX WARN: Type inference failed for: r1v0, types: [java.lang.Throwable, java.lang.Exception] */
-        @Override // android.os.Handler
+        @Override
         public void handleMessage(Message message) {
             MediaDrmCallback.Response response;
             RequestTask requestTask = (RequestTask) message.obj;
@@ -622,9 +618,7 @@ public class DefaultDrmSession implements DrmSession {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class RequestTask {
+    private static final class RequestTask {
         public final boolean allowRetry;
         public int errorCount;
         public final Object request;

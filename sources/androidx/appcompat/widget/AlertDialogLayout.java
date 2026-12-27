@@ -1,15 +1,12 @@
 package androidx.appcompat.widget;
 
 import android.content.Context;
-import android.graphics.drawable.Drawable;
 import android.util.AttributeSet;
 import android.view.View;
 import android.view.ViewGroup;
 import androidx.appcompat.R;
 import androidx.appcompat.widget.LinearLayoutCompat;
-import androidx.core.view.GravityCompat;
 import androidx.core.view.ViewCompat;
-/* loaded from: classes.dex */
 public class AlertDialogLayout extends LinearLayoutCompat {
     public AlertDialogLayout(Context context) {
         super(context);
@@ -19,9 +16,8 @@ public class AlertDialogLayout extends LinearLayoutCompat {
         super(context, attributeSet);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.appcompat.widget.LinearLayoutCompat, android.view.View
-    public void onMeasure(int i, int i2) {
+    @Override
+    protected void onMeasure(int i, int i2) {
         if (tryOnMeasure(i, i2)) {
             return;
         }
@@ -156,79 +152,117 @@ public class AlertDialogLayout extends LinearLayoutCompat {
         return 0;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    /* JADX WARN: Removed duplicated region for block: B:31:0x009f  */
-    @Override // androidx.appcompat.widget.LinearLayoutCompat, android.view.ViewGroup, android.view.View
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int paddingTop;
-        AlertDialogLayout alertDialogLayout;
-        int i5;
-        int i6;
-        int i7;
-        int paddingLeft = getPaddingLeft();
-        int i8 = i3 - i;
-        int paddingRight = i8 - getPaddingRight();
-        int paddingRight2 = (i8 - paddingLeft) - getPaddingRight();
-        int measuredHeight = getMeasuredHeight();
-        int childCount = getChildCount();
-        int gravity = getGravity();
-        int i9 = gravity & 112;
-        int i10 = gravity & GravityCompat.RELATIVE_HORIZONTAL_GRAVITY_MASK;
-        if (i9 == 16) {
-            paddingTop = getPaddingTop() + (((i4 - i2) - measuredHeight) / 2);
-        } else if (i9 == 80) {
-            paddingTop = ((getPaddingTop() + i4) - i2) - measuredHeight;
-        } else {
-            paddingTop = getPaddingTop();
-        }
-        Drawable dividerDrawable = getDividerDrawable();
-        int i11 = 0;
-        int intrinsicHeight = dividerDrawable == null ? 0 : dividerDrawable.getIntrinsicHeight();
-        while (i11 < childCount) {
-            View childAt = this.getChildAt(i11);
-            if (childAt == null || childAt.getVisibility() == 8) {
-                alertDialogLayout = this;
-            } else {
-                int measuredWidth = childAt.getMeasuredWidth();
-                int measuredHeight2 = childAt.getMeasuredHeight();
-                LinearLayoutCompat.LayoutParams layoutParams = (LinearLayoutCompat.LayoutParams) childAt.getLayoutParams();
-                int i12 = layoutParams.gravity;
-                if (i12 < 0) {
-                    i12 = i10;
-                }
-                int absoluteGravity = GravityCompat.getAbsoluteGravity(i12, this.getLayoutDirection()) & 7;
-                if (absoluteGravity == 1) {
-                    i5 = ((paddingRight2 - measuredWidth) / 2) + paddingLeft + layoutParams.leftMargin;
-                    i6 = layoutParams.rightMargin;
-                } else if (absoluteGravity == 5) {
-                    i5 = paddingRight - measuredWidth;
-                    i6 = layoutParams.rightMargin;
-                } else {
-                    i7 = layoutParams.leftMargin + paddingLeft;
-                    int i13 = i7;
-                    if (this.hasDividerBeforeChildAt(i11)) {
-                        paddingTop += intrinsicHeight;
-                    }
-                    int i14 = paddingTop + layoutParams.topMargin;
-                    alertDialogLayout = this;
-                    alertDialogLayout.setChildFrame(childAt, i13, i14, measuredWidth, measuredHeight2);
-                    paddingTop = i14 + measuredHeight2 + layoutParams.bottomMargin;
-                }
-                i7 = i5 - i6;
-                int i132 = i7;
-                if (this.hasDividerBeforeChildAt(i11)) {
-                }
-                int i142 = paddingTop + layoutParams.topMargin;
-                alertDialogLayout = this;
-                alertDialogLayout.setChildFrame(childAt, i132, i142, measuredWidth, measuredHeight2);
-                paddingTop = i142 + measuredHeight2 + layoutParams.bottomMargin;
-            }
-            i11++;
-            this = alertDialogLayout;
-        }
+    protected void onLayout(boolean r11, int r12, int r13, int r14, int r15) {
+        /*
+            r10 = this;
+            int r11 = r10.getPaddingLeft()
+            int r14 = r14 - r12
+            int r12 = r10.getPaddingRight()
+            int r12 = r14 - r12
+            int r14 = r14 - r11
+            int r0 = r10.getPaddingRight()
+            int r14 = r14 - r0
+            int r0 = r10.getMeasuredHeight()
+            int r1 = r10.getChildCount()
+            int r2 = r10.getGravity()
+            r3 = r2 & 112(0x70, float:1.57E-43)
+            r4 = 8388615(0x800007, float:1.1754953E-38)
+            r2 = r2 & r4
+            r4 = 16
+            if (r3 == r4) goto L39
+            r4 = 80
+            if (r3 == r4) goto L30
+            int r13 = r10.getPaddingTop()
+            goto L43
+        L30:
+            int r3 = r10.getPaddingTop()
+            int r3 = r3 + r15
+            int r3 = r3 - r13
+            int r13 = r3 - r0
+            goto L43
+        L39:
+            int r3 = r10.getPaddingTop()
+            int r15 = r15 - r13
+            int r15 = r15 - r0
+            int r15 = r15 / 2
+            int r13 = r3 + r15
+        L43:
+            android.graphics.drawable.Drawable r15 = r10.getDividerDrawable()
+            r0 = 0
+            if (r15 != 0) goto L4c
+            r15 = r0
+            goto L50
+        L4c:
+            int r15 = r15.getIntrinsicHeight()
+        L50:
+            if (r0 >= r1) goto Lb3
+            android.view.View r4 = r10.getChildAt(r0)
+            if (r4 == 0) goto Lae
+            int r3 = r4.getVisibility()
+            r5 = 8
+            if (r3 == r5) goto Lae
+            int r7 = r4.getMeasuredWidth()
+            int r8 = r4.getMeasuredHeight()
+            android.view.ViewGroup$LayoutParams r3 = r4.getLayoutParams()
+            r9 = r3
+            androidx.appcompat.widget.LinearLayoutCompat$LayoutParams r9 = (androidx.appcompat.widget.LinearLayoutCompat.LayoutParams) r9
+            int r3 = r9.gravity
+            if (r3 >= 0) goto L74
+            r3 = r2
+        L74:
+            int r5 = r10.getLayoutDirection()
+            int r3 = androidx.core.view.GravityCompat.getAbsoluteGravity(r3, r5)
+            r3 = r3 & 7
+            r5 = 1
+            if (r3 == r5) goto L8d
+            r5 = 5
+            if (r3 == r5) goto L88
+            int r3 = r9.leftMargin
+            int r3 = r3 + r11
+            goto L98
+        L88:
+            int r3 = r12 - r7
+            int r5 = r9.rightMargin
+            goto L97
+        L8d:
+            int r3 = r14 - r7
+            int r3 = r3 / 2
+            int r3 = r3 + r11
+            int r5 = r9.leftMargin
+            int r3 = r3 + r5
+            int r5 = r9.rightMargin
+        L97:
+            int r3 = r3 - r5
+        L98:
+            r5 = r3
+            boolean r3 = r10.hasDividerBeforeChildAt(r0)
+            if (r3 == 0) goto La0
+            int r13 = r13 + r15
+        La0:
+            int r3 = r9.topMargin
+            int r6 = r13 + r3
+            r3 = r10
+            r3.setChildFrame(r4, r5, r6, r7, r8)
+            int r10 = r9.bottomMargin
+            int r8 = r8 + r10
+            int r6 = r6 + r8
+            r13 = r6
+            goto Laf
+        Lae:
+            r3 = r10
+        Laf:
+            int r0 = r0 + 1
+            r10 = r3
+            goto L50
+        Lb3:
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.appcompat.widget.AlertDialogLayout.onLayout(boolean, int, int, int, int):void");
     }
 
     private void setChildFrame(View view, int i, int i2, int i3, int i4) {

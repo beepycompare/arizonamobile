@@ -10,12 +10,9 @@ import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: ClassicDownloadScreenRoute.kt */
 @Metadata(d1 = {"\u0000\u001a\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\u001a'\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\u0007b\u0002\b\u0005b\f\b\u0006\u0012\b\b\u0007\u0012\u0004\b\b(\b¢\u0006\u0002\u0010\u0004¨\u0006\t"}, d2 = {"ClassicDownloadScreenRoute", "", "component", "Lcom/miami/game/feature/download/screen/ui/DownloadScreenComponent;", "(Lcom/miami/game/feature/download/screen/ui/DownloadScreenComponent;Landroidx/compose/runtime/Composer;I)V", "Landroidx/compose/runtime/Composable;", "Landroidx/compose/runtime/ComposableTarget;", "applier", "androidx.compose.ui.UiComposable", "download-screen"}, k = 2, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class ClassicDownloadScreenRouteKt {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit ClassicDownloadScreenRoute$lambda$0(DownloadScreenComponent downloadScreenComponent, int i, Composer composer, int i2) {
+    static final Unit ClassicDownloadScreenRoute$lambda$0(DownloadScreenComponent downloadScreenComponent, int i, Composer composer, int i2) {
         ClassicDownloadScreenRoute(downloadScreenComponent, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
@@ -43,8 +40,8 @@ public final class ClassicDownloadScreenRouteKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: com.miami.game.ui.classic.download.screen.ClassicDownloadScreenRouteKt$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return ClassicDownloadScreenRouteKt.ClassicDownloadScreenRoute$lambda$0(DownloadScreenComponent.this, i, (Composer) obj, ((Integer) obj2).intValue());
                 }

@@ -4,37 +4,34 @@ import io.appmetrica.analytics.ecommerce.ECommerceEvent;
 import io.appmetrica.analytics.ecommerce.ECommerceScreen;
 import java.util.List;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* loaded from: classes5.dex */
 public final class Kl extends ECommerceEvent {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final Dj f637a;
-    public final InterfaceC0625u8 b;
+    public final Dj f636a;
+    public final InterfaceC0626u8 b;
 
     public Kl(ECommerceScreen eCommerceScreen) {
         this(new Dj(eCommerceScreen), new Ll());
     }
 
-    public final InterfaceC0625u8 a() {
+    public final InterfaceC0626u8 a() {
         return this.b;
     }
 
-    @Override // io.appmetrica.analytics.ecommerce.ECommerceEvent
+    @Override
     public final String getPublicDescription() {
         return "shown screen info";
     }
 
-    @Override // io.appmetrica.analytics.ecommerce.ECommerceEvent, io.appmetrica.analytics.impl.InterfaceC0400lg
+    @Override
     public final List<Xi> toProto() {
         return (List) this.b.fromModel(this);
     }
 
     public final String toString() {
-        return "ShownScreenInfoEvent{screen=" + this.f637a + ", converter=" + this.b + AbstractJsonLexerKt.END_OBJ;
+        return "ShownScreenInfoEvent{screen=" + this.f636a + ", converter=" + this.b + AbstractJsonLexerKt.END_OBJ;
     }
 
-    public Kl(Dj dj, InterfaceC0625u8 interfaceC0625u8) {
-        this.f637a = dj;
-        this.b = interfaceC0625u8;
+    public Kl(Dj dj, InterfaceC0626u8 interfaceC0626u8) {
+        this.f636a = dj;
+        this.b = interfaceC0626u8;
     }
 }

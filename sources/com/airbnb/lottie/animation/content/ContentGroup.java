@@ -19,7 +19,6 @@ import com.airbnb.lottie.utils.OffscreenLayer;
 import com.airbnb.lottie.value.LottieValueCallback;
 import java.util.ArrayList;
 import java.util.List;
-/* loaded from: classes3.dex */
 public class ContentGroup implements DrawingContent, PathContent, BaseKeyframeAnimation.AnimationListener, KeyPathElement {
     private final List<Content> contents;
     private final boolean hidden;
@@ -59,8 +58,7 @@ public class ContentGroup implements DrawingContent, PathContent, BaseKeyframeAn
         this(lottieDrawable, baseLayer, shapeGroup.getName(), shapeGroup.isHidden(), contentsFromModels(lottieDrawable, lottieComposition, baseLayer, shapeGroup.getItems()), findTransform(shapeGroup.getItems()));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ContentGroup(LottieDrawable lottieDrawable, BaseLayer baseLayer, String str, boolean z, List<Content> list, AnimatableTransform animatableTransform) {
+    ContentGroup(LottieDrawable lottieDrawable, BaseLayer baseLayer, String str, boolean z, List<Content> list, AnimatableTransform animatableTransform) {
         this.offscreenOp = new OffscreenLayer.ComposeOp();
         this.offScreenRectF = new RectF();
         this.offscreenLayer = new OffscreenLayer();
@@ -89,17 +87,17 @@ public class ContentGroup implements DrawingContent, PathContent, BaseKeyframeAn
         }
     }
 
-    @Override // com.airbnb.lottie.animation.keyframe.BaseKeyframeAnimation.AnimationListener
+    @Override
     public void onValueChanged() {
         this.lottieDrawable.invalidateSelf();
     }
 
-    @Override // com.airbnb.lottie.animation.content.Content
+    @Override
     public String getName() {
         return this.name;
     }
 
-    @Override // com.airbnb.lottie.animation.content.Content
+    @Override
     public void setContents(List<Content> list, List<Content> list2) {
         ArrayList arrayList = new ArrayList(list.size() + this.contents.size());
         arrayList.addAll(list);
@@ -114,8 +112,7 @@ public class ContentGroup implements DrawingContent, PathContent, BaseKeyframeAn
         return this.contents;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public List<PathContent> getPathList() {
+    List<PathContent> getPathList() {
         if (this.pathContents == null) {
             this.pathContents = new ArrayList();
             for (int i = 0; i < this.contents.size(); i++) {
@@ -128,8 +125,7 @@ public class ContentGroup implements DrawingContent, PathContent, BaseKeyframeAn
         return this.pathContents;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Matrix getTransformationMatrix() {
+    Matrix getTransformationMatrix() {
         TransformKeyframeAnimation transformKeyframeAnimation = this.transformAnimation;
         if (transformKeyframeAnimation != null) {
             return transformKeyframeAnimation.getMatrix();
@@ -138,7 +134,7 @@ public class ContentGroup implements DrawingContent, PathContent, BaseKeyframeAn
         return this.matrix;
     }
 
-    @Override // com.airbnb.lottie.animation.content.PathContent
+    @Override
     public Path getPath() {
         this.matrix.reset();
         TransformKeyframeAnimation transformKeyframeAnimation = this.transformAnimation;
@@ -158,7 +154,7 @@ public class ContentGroup implements DrawingContent, PathContent, BaseKeyframeAn
         return this.path;
     }
 
-    @Override // com.airbnb.lottie.animation.content.DrawingContent
+    @Override
     public void draw(Canvas canvas, Matrix matrix, int i, DropShadow dropShadow) {
         if (this.hidden) {
             return;
@@ -209,7 +205,7 @@ public class ContentGroup implements DrawingContent, PathContent, BaseKeyframeAn
         return false;
     }
 
-    @Override // com.airbnb.lottie.animation.content.DrawingContent
+    @Override
     public void getBounds(RectF rectF, Matrix matrix, boolean z) {
         this.matrix.set(matrix);
         TransformKeyframeAnimation transformKeyframeAnimation = this.transformAnimation;
@@ -226,7 +222,7 @@ public class ContentGroup implements DrawingContent, PathContent, BaseKeyframeAn
         }
     }
 
-    @Override // com.airbnb.lottie.model.KeyPathElement
+    @Override
     public void resolveKeyPath(KeyPath keyPath, int i, List<KeyPath> list, KeyPath keyPath2) {
         if (keyPath.matches(getName(), i) || "__container".equals(getName())) {
             if (!"__container".equals(getName())) {
@@ -247,7 +243,7 @@ public class ContentGroup implements DrawingContent, PathContent, BaseKeyframeAn
         }
     }
 
-    @Override // com.airbnb.lottie.model.KeyPathElement
+    @Override
     public <T> void addValueCallback(T t, LottieValueCallback<T> lottieValueCallback) {
         TransformKeyframeAnimation transformKeyframeAnimation = this.transformAnimation;
         if (transformKeyframeAnimation != null) {

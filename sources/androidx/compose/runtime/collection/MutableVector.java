@@ -24,16 +24,14 @@ import kotlin.jvm.internal.markers.KMutableList;
 import kotlin.jvm.internal.markers.KMutableListIterator;
 import kotlin.ranges.IntRange;
 import kotlin.ranges.RangesKt;
-/* compiled from: MutableVector.kt */
 @Metadata(d1 = {"\u0000\u0082\u0001\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0011\n\u0000\n\u0002\u0010\b\n\u0002\b\u0006\n\u0002\u0010!\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0004\n\u0002\u0010 \n\u0000\n\u0002\u0010\u001e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u000e\n\u0002\u0010\u0001\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b+\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\b\u0007\u0018\u0000*\u0004\b\u0000\u0010\u00012\u00060\u0002j\u0002`\u0003:\u0003uvwB!\b\u0001\u0012\u000e\u0010\u0004\u001a\n\u0012\u0006\u0012\u0004\u0018\u00018\u00000\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007¢\u0006\u0004\b\b\u0010\tJ\u0015\u0010\u0018\u001a\n\u0012\u0006\u0012\u0004\u0018\u00018\u00000\u0005H\u0001¢\u0006\u0002\u0010\u0019J\u0013\u0010\u001a\u001a\u00020\u001b2\u0006\u0010\u001c\u001a\u00028\u0000¢\u0006\u0002\u0010\u001dJ\u001b\u0010\u001a\u001a\u00020\u001e2\u0006\u0010\u001f\u001a\u00020\u00072\u0006\u0010\u001c\u001a\u00028\u0000¢\u0006\u0002\u0010 J\u001c\u0010!\u001a\u00020\u001b2\u0006\u0010\u001f\u001a\u00020\u00072\f\u0010\"\u001a\b\u0012\u0004\u0012\u00028\u00000#J\u001c\u0010!\u001a\u00020\u001b2\u0006\u0010\u001f\u001a\u00020\u00072\f\u0010\"\u001a\b\u0012\u0004\u0012\u00028\u00000\u0000J\u0017\u0010!\u001a\u00020\u001b2\f\u0010\"\u001a\b\u0012\u0004\u0012\u00028\u00000#H\u0086\bJ\u0017\u0010!\u001a\u00020\u001b2\f\u0010\"\u001a\b\u0012\u0004\u0012\u00028\u00000\u0000H\u0086\bJ\u0019\u0010!\u001a\u00020\u001b2\f\u0010\"\u001a\b\u0012\u0004\u0012\u00028\u00000\u0005¢\u0006\u0002\u0010$J\u001c\u0010!\u001a\u00020\u001b2\u0006\u0010\u001f\u001a\u00020\u00072\f\u0010\"\u001a\b\u0012\u0004\u0012\u00028\u00000%J\u0014\u0010!\u001a\u00020\u001b2\f\u0010\"\u001a\b\u0012\u0004\u0012\u00028\u00000%J(\u0010&\u001a\u00020\u001b2\u0012\u0010'\u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00020\u001b0(H\u0086\b\u0082\u0002\b\n\u0006\b\u0001\u0012\u0002\u0010\u0001J(\u0010)\u001a\u00020\u001b2\u0012\u0010'\u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00020\u001b0(H\u0086\b\u0082\u0002\b\n\u0006\b\u0001\u0012\u0002\u0010\u0001J\f\u0010*\u001a\b\u0012\u0004\u0012\u00028\u00000\u000eJ\u0006\u0010+\u001a\u00020\u001eJ\u0016\u0010,\u001a\u00020\u001b2\u0006\u0010\u001c\u001a\u00028\u0000H\u0086\u0002¢\u0006\u0002\u0010\u001dJ\u0014\u0010-\u001a\u00020\u001b2\f\u0010\"\u001a\b\u0012\u0004\u0012\u00028\u00000#J\u0014\u0010-\u001a\u00020\u001b2\f\u0010\"\u001a\b\u0012\u0004\u0012\u00028\u00000%J\u0014\u0010-\u001a\u00020\u001b2\f\u0010\"\u001a\b\u0012\u0004\u0012\u00028\u00000\u0000J\u0014\u0010.\u001a\u00020\u001b2\f\u0010/\u001a\b\u0012\u0004\u0012\u00028\u00000\u0000J\u0011\u00100\u001a\u00020\u001e2\u0006\u00101\u001a\u00020\u0007H\u0086\bJ\u0010\u00102\u001a\u00020\u001e2\u0006\u00101\u001a\u00020\u0007H\u0001J\u000b\u00103\u001a\u00028\u0000¢\u0006\u0002\u00104J-\u00103\u001a\u00028\u00002\u0012\u0010'\u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00020\u001b0(H\u0086\b\u0082\u0002\b\n\u0006\b\u0001\u0012\u0002\u0010\u0001¢\u0006\u0002\u00105J\t\u00106\u001a\u000207H\u0081\bJ\u0010\u00106\u001a\u0002072\u0006\u00108\u001a\u000209H\u0001J\u0010\u0010:\u001a\u0004\u0018\u00018\u0000H\u0086\b¢\u0006\u0002\u00104J/\u0010:\u001a\u0004\u0018\u00018\u00002\u0012\u0010'\u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00020\u001b0(H\u0086\b\u0082\u0002\b\n\u0006\b\u0001\u0012\u0002\u0010\u0001¢\u0006\u0002\u00105JP\u0010;\u001a\u0002H<\"\u0004\b\u0001\u0010<2\u0006\u0010=\u001a\u0002H<2'\u0010>\u001a#\u0012\u0013\u0012\u0011H<¢\u0006\f\b@\u0012\b\bA\u0012\u0004\b\b(B\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u0002H<0?H\u0086\b\u0082\u0002\b\n\u0006\b\u0001\u0012\u0002\u0010\u0002¢\u0006\u0002\u0010CJe\u0010D\u001a\u0002H<\"\u0004\b\u0001\u0010<2\u0006\u0010=\u001a\u0002H<2<\u0010>\u001a8\u0012\u0013\u0012\u00110\u0007¢\u0006\f\b@\u0012\b\bA\u0012\u0004\b\b(\u001f\u0012\u0013\u0012\u0011H<¢\u0006\f\b@\u0012\b\bA\u0012\u0004\b\b(B\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u0002H<0EH\u0086\b\u0082\u0002\b\n\u0006\b\u0001\u0012\u0002\u0010\u0002¢\u0006\u0002\u0010FJP\u0010G\u001a\u0002H<\"\u0004\b\u0001\u0010<2\u0006\u0010=\u001a\u0002H<2'\u0010>\u001a#\u0012\u0004\u0012\u00028\u0000\u0012\u0013\u0012\u0011H<¢\u0006\f\b@\u0012\b\bA\u0012\u0004\b\b(B\u0012\u0004\u0012\u0002H<0?H\u0086\b\u0082\u0002\b\n\u0006\b\u0001\u0012\u0002\u0010\u0002¢\u0006\u0002\u0010CJe\u0010H\u001a\u0002H<\"\u0004\b\u0001\u0010<2\u0006\u0010=\u001a\u0002H<2<\u0010>\u001a8\u0012\u0013\u0012\u00110\u0007¢\u0006\f\b@\u0012\b\bA\u0012\u0004\b\b(\u001f\u0012\u0004\u0012\u00028\u0000\u0012\u0013\u0012\u0011H<¢\u0006\f\b@\u0012\b\bA\u0012\u0004\b\b(B\u0012\u0004\u0012\u0002H<0EH\u0086\b\u0082\u0002\b\n\u0006\b\u0001\u0012\u0002\u0010\u0002¢\u0006\u0002\u0010FJ(\u0010I\u001a\u00020\u001e2\u0012\u0010J\u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00020\u001e0(H\u0086\b\u0082\u0002\b\n\u0006\b\u0001\u0012\u0002\u0010\u0001J.\u0010K\u001a\u00020\u001e2\u0018\u0010J\u001a\u0014\u0012\u0004\u0012\u00020\u0007\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00020\u001e0?H\u0086\b\u0082\u0002\b\n\u0006\b\u0001\u0012\u0002\u0010\u0001J(\u0010L\u001a\u00020\u001e2\u0012\u0010J\u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00020\u001e0(H\u0086\b\u0082\u0002\b\n\u0006\b\u0001\u0012\u0002\u0010\u0001J.\u0010M\u001a\u00020\u001e2\u0018\u0010J\u001a\u0014\u0012\u0004\u0012\u00020\u0007\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00020\u001e0?H\u0086\b\u0082\u0002\b\n\u0006\b\u0001\u0012\u0002\u0010\u0001J\u0016\u0010N\u001a\u00028\u00002\u0006\u0010\u001f\u001a\u00020\u0007H\u0086\n¢\u0006\u0002\u0010OJ\u0013\u0010P\u001a\u00020\u00072\u0006\u0010\u001c\u001a\u00028\u0000¢\u0006\u0002\u0010QJ(\u0010R\u001a\u00020\u00072\u0012\u0010'\u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00020\u001b0(H\u0086\b\u0082\u0002\b\n\u0006\b\u0001\u0012\u0002\u0010\u0001J(\u0010S\u001a\u00020\u00072\u0012\u0010'\u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00020\u001b0(H\u0086\b\u0082\u0002\b\n\u0006\b\u0001\u0012\u0002\u0010\u0001J\t\u0010T\u001a\u00020\u001bH\u0086\bJ\t\u0010U\u001a\u00020\u001bH\u0086\bJ\u000b\u0010V\u001a\u00028\u0000¢\u0006\u0002\u00104J-\u0010V\u001a\u00028\u00002\u0012\u0010'\u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00020\u001b0(H\u0086\b\u0082\u0002\b\n\u0006\b\u0001\u0012\u0002\u0010\u0001¢\u0006\u0002\u00105J\u0013\u0010W\u001a\u00020\u00072\u0006\u0010\u001c\u001a\u00028\u0000¢\u0006\u0002\u0010QJ\u0010\u0010X\u001a\u0004\u0018\u00018\u0000H\u0086\b¢\u0006\u0002\u00104J/\u0010X\u001a\u0004\u0018\u00018\u00002\u0012\u0010'\u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00020\u001b0(H\u0086\b\u0082\u0002\b\n\u0006\b\u0001\u0012\u0002\u0010\u0001¢\u0006\u0002\u00105J;\u0010Y\u001a\b\u0012\u0004\u0012\u0002H<0\u0005\"\u0006\b\u0001\u0010<\u0018\u00012\u0012\u0010Z\u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u0002H<0(H\u0086\b\u0082\u0002\b\n\u0006\b\u0001\u0012\u0002\u0010\u0001¢\u0006\u0002\u0010[JP\u0010\\\u001a\b\u0012\u0004\u0012\u0002H<0\u0005\"\u0006\b\u0001\u0010<\u0018\u00012'\u0010Z\u001a#\u0012\u0013\u0012\u00110\u0007¢\u0006\f\b@\u0012\b\bA\u0012\u0004\b\b(\u001f\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u0002H<0?H\u0086\b\u0082\u0002\b\n\u0006\b\u0001\u0012\u0002\u0010\u0001¢\u0006\u0002\u0010]JM\u0010^\u001a\b\u0012\u0004\u0012\u0002H<0\u0000\"\u0006\b\u0001\u0010<\u0018\u00012)\u0010Z\u001a%\u0012\u0013\u0012\u00110\u0007¢\u0006\f\b@\u0012\b\bA\u0012\u0004\b\b(\u001f\u0012\u0004\u0012\u00028\u0000\u0012\u0006\u0012\u0004\u0018\u0001H<0?H\u0086\b\u0082\u0002\b\n\u0006\b\u0001\u0012\u0002\u0010\u0001J8\u0010_\u001a\b\u0012\u0004\u0012\u0002H<0\u0000\"\u0006\b\u0001\u0010<\u0018\u00012\u0014\u0010Z\u001a\u0010\u0012\u0004\u0012\u00028\u0000\u0012\u0006\u0012\u0004\u0018\u0001H<0(H\u0086\b\u0082\u0002\b\n\u0006\b\u0001\u0012\u0002\u0010\u0001J\u0016\u0010`\u001a\u00020\u001e2\u0006\u0010\u001c\u001a\u00028\u0000H\u0086\n¢\u0006\u0002\u0010aJ\u0016\u0010b\u001a\u00020\u001e2\u0006\u0010\u001c\u001a\u00028\u0000H\u0086\n¢\u0006\u0002\u0010aJ\u0013\u0010c\u001a\u00020\u001b2\u0006\u0010\u001c\u001a\u00028\u0000¢\u0006\u0002\u0010\u001dJ\u0014\u0010d\u001a\u00020\u001b2\f\u0010\"\u001a\b\u0012\u0004\u0012\u00028\u00000#J\u0014\u0010d\u001a\u00020\u001b2\f\u0010\"\u001a\b\u0012\u0004\u0012\u00028\u00000\u0000J\u0014\u0010d\u001a\u00020\u001b2\f\u0010\"\u001a\b\u0012\u0004\u0012\u00028\u00000%J\u0013\u0010e\u001a\u00028\u00002\u0006\u0010\u001f\u001a\u00020\u0007¢\u0006\u0002\u0010OJ\u0016\u0010f\u001a\u00020\u001e2\u0006\u0010g\u001a\u00020\u00072\u0006\u0010h\u001a\u00020\u0007J\u0010\u0010i\u001a\u00020\u001e2\u0006\u0010j\u001a\u00020\u0007H\u0001J\u001d\u0010k\u001a\u00020\u001e2\u0012\u0010'\u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00020\u001b0(H\u0086\bJ\u0014\u0010l\u001a\u00020\u001b2\f\u0010\"\u001a\b\u0012\u0004\u0012\u00028\u00000%J\u001e\u0010m\u001a\u00028\u00002\u0006\u0010\u001f\u001a\u00020\u00072\u0006\u0010\u001c\u001a\u00028\u0000H\u0086\u0002¢\u0006\u0002\u0010nJ\u001e\u0010o\u001a\u00020\u001e2\u0016\u0010p\u001a\u0012\u0012\u0004\u0012\u00028\u00000qj\b\u0012\u0004\u0012\u00028\u0000`rJ(\u0010s\u001a\u00020\u00072\u0012\u0010t\u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00020\u00070(H\u0086\b\u0082\u0002\b\n\u0006\b\u0001\u0012\u0002\u0010\u0001R\"\u0010\u0004\u001a\n\u0012\u0006\u0012\u0004\u0018\u00018\u00000\u00058\u0000@\u0000X\u0081\u000e¢\u0006\n\n\u0002\u0010\f\u0012\u0004\b\n\u0010\u000bR\u0016\u0010\r\u001a\n\u0012\u0004\u0012\u00028\u0000\u0018\u00010\u000eX\u0082\u000e¢\u0006\u0002\n\u0000R\u001e\u0010\u0006\u001a\u00020\u00072\u0006\u0010\u000f\u001a\u00020\u0007@BX\u0086\u000e¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u0011R\u0012\u0010\u0012\u001a\u00020\u00078Æ\u0002¢\u0006\u0006\u001a\u0004\b\u0013\u0010\u0011R\u0012\u0010\u0014\u001a\u00020\u00158Æ\u0002¢\u0006\u0006\u001a\u0004\b\u0016\u0010\u0017¨\u0006x"}, d2 = {"Landroidx/compose/runtime/collection/MutableVector;", ExifInterface.GPS_DIRECTION_TRUE, "Ljava/util/RandomAccess;", "Lkotlin/collections/RandomAccess;", FirebaseAnalytics.Param.CONTENT, "", "size", "", "<init>", "([Ljava/lang/Object;I)V", "getContent$annotations", "()V", "[Ljava/lang/Object;", "list", "", "value", "getSize", "()I", "lastIndex", "getLastIndex", "indices", "Lkotlin/ranges/IntRange;", "getIndices", "()Lkotlin/ranges/IntRange;", "getContent", "()[Ljava/lang/Object;", "add", "", "element", "(Ljava/lang/Object;)Z", "", FirebaseAnalytics.Param.INDEX, "(ILjava/lang/Object;)V", "addAll", "elements", "", "([Ljava/lang/Object;)Z", "", "any", "predicate", "Lkotlin/Function1;", "reversedAny", "asMutableList", "clear", "contains", "containsAll", "contentEquals", "other", "ensureCapacity", "capacity", "resizeStorage", "first", "()Ljava/lang/Object;", "(Lkotlin/jvm/functions/Function1;)Ljava/lang/Object;", "throwNoSuchElementException", "", "message", "", "firstOrNull", "fold", "R", "initial", "operation", "Lkotlin/Function2;", "Lkotlin/ParameterName;", "name", "acc", "(Ljava/lang/Object;Lkotlin/jvm/functions/Function2;)Ljava/lang/Object;", "foldIndexed", "Lkotlin/Function3;", "(Ljava/lang/Object;Lkotlin/jvm/functions/Function3;)Ljava/lang/Object;", "foldRight", "foldRightIndexed", "forEach", "block", "forEachIndexed", "forEachReversed", "forEachReversedIndexed", "get", "(I)Ljava/lang/Object;", "indexOf", "(Ljava/lang/Object;)I", "indexOfFirst", "indexOfLast", "isEmpty", "isNotEmpty", "last", "lastIndexOf", "lastOrNull", "map", "transform", "(Lkotlin/jvm/functions/Function1;)[Ljava/lang/Object;", "mapIndexed", "(Lkotlin/jvm/functions/Function2;)[Ljava/lang/Object;", "mapIndexedNotNull", "mapNotNull", "plusAssign", "(Ljava/lang/Object;)V", "minusAssign", "remove", "removeAll", "removeAt", "removeRange", TtmlNode.START, TtmlNode.END, "setSize", "newSize", "removeIf", "retainAll", "set", "(ILjava/lang/Object;)Ljava/lang/Object;", "sortWith", "comparator", "Ljava/util/Comparator;", "Lkotlin/Comparator;", "sumBy", "selector", "VectorListIterator", "MutableVectorList", "SubList", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class MutableVector<T> implements RandomAccess {
     public static final int $stable = 8;
     public T[] content;
     private List<T> list;
     private int size;
 
-    public static /* synthetic */ void getContent$annotations() {
+    public static void getContent$annotations() {
     }
 
     public MutableVector(T[] tArr, int i) {
@@ -265,7 +263,6 @@ public final class MutableVector<T> implements RandomAccess {
         this.content = tArr2;
     }
 
-    /* JADX WARN: Type inference failed for: r3v0, types: [T, java.lang.Object] */
     public final T first(Function1<? super T, Boolean> function1) {
         T[] tArr = this.content;
         int size = getSize();
@@ -288,7 +285,6 @@ public final class MutableVector<T> implements RandomAccess {
         throw new NoSuchElementException(str);
     }
 
-    /* JADX WARN: Type inference failed for: r2v0, types: [T, java.lang.Object] */
     public final T firstOrNull(Function1<? super T, Boolean> function1) {
         T[] tArr = this.content;
         int size = getSize();
@@ -434,7 +430,6 @@ public final class MutableVector<T> implements RandomAccess {
         return getSize() != 0;
     }
 
-    /* JADX WARN: Type inference failed for: r2v0, types: [T, java.lang.Object] */
     public final T last(Function1<? super T, Boolean> function1) {
         T[] tArr = this.content;
         for (int size = getSize() - 1; size >= 0; size--) {
@@ -457,7 +452,6 @@ public final class MutableVector<T> implements RandomAccess {
         return -1;
     }
 
-    /* JADX WARN: Type inference failed for: r1v0, types: [T, java.lang.Object] */
     public final T lastOrNull(Function1<? super T, Boolean> function1) {
         T[] tArr = this.content;
         for (int size = getSize() - 1; size >= 0; size--) {
@@ -469,7 +463,7 @@ public final class MutableVector<T> implements RandomAccess {
         return null;
     }
 
-    public final /* synthetic */ <R> R[] map(Function1<? super T, ? extends R> function1) {
+    public final <R> R[] map(Function1<? super T, ? extends R> function1) {
         int size = getSize();
         Intrinsics.reifiedOperationMarker(0, "R");
         R[] rArr = (R[]) new Object[size];
@@ -479,7 +473,7 @@ public final class MutableVector<T> implements RandomAccess {
         return rArr;
     }
 
-    public final /* synthetic */ <R> R[] mapIndexed(Function2<? super Integer, ? super T, ? extends R> function2) {
+    public final <R> R[] mapIndexed(Function2<? super Integer, ? super T, ? extends R> function2) {
         int size = getSize();
         Intrinsics.reifiedOperationMarker(0, "R");
         R[] rArr = (R[]) new Object[size];
@@ -489,7 +483,7 @@ public final class MutableVector<T> implements RandomAccess {
         return rArr;
     }
 
-    public final /* synthetic */ <R> MutableVector<R> mapIndexedNotNull(Function2<? super Integer, ? super T, ? extends R> function2) {
+    public final <R> MutableVector<R> mapIndexedNotNull(Function2<? super Integer, ? super T, ? extends R> function2) {
         int size = getSize();
         Intrinsics.reifiedOperationMarker(0, "R?");
         Object[] objArr = new Object[size];
@@ -505,7 +499,7 @@ public final class MutableVector<T> implements RandomAccess {
         return new MutableVector<>(objArr, i);
     }
 
-    public final /* synthetic */ <R> MutableVector<R> mapNotNull(Function1<? super T, ? extends R> function1) {
+    public final <R> MutableVector<R> mapNotNull(Function1<? super T, ? extends R> function1) {
         int size = getSize();
         Intrinsics.reifiedOperationMarker(0, "R?");
         Object[] objArr = new Object[size];
@@ -667,9 +661,7 @@ public final class MutableVector<T> implements RandomAccess {
         return i;
     }
 
-    /* compiled from: MutableVector.kt */
     @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010+\n\u0000\n\u0002\u0010!\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\t\b\u0002\u0018\u0000*\u0004\b\u0001\u0010\u00012\b\u0012\u0004\u0012\u0002H\u00010\u0002B\u001d\u0012\f\u0010\u0003\u001a\b\u0012\u0004\u0012\u00028\u00010\u0004\u0012\u0006\u0010\u0005\u001a\u00020\u0006¢\u0006\u0004\b\u0007\u0010\bJ\t\u0010\t\u001a\u00020\nH\u0096\u0002J\u000e\u0010\u000b\u001a\u00028\u0001H\u0096\u0002¢\u0006\u0002\u0010\fJ\b\u0010\r\u001a\u00020\u000eH\u0016J\b\u0010\u000f\u001a\u00020\nH\u0016J\b\u0010\u0010\u001a\u00020\u0006H\u0016J\r\u0010\u0011\u001a\u00028\u0001H\u0016¢\u0006\u0002\u0010\fJ\b\u0010\u0012\u001a\u00020\u0006H\u0016J\u0015\u0010\u0013\u001a\u00020\u000e2\u0006\u0010\u0014\u001a\u00028\u0001H\u0016¢\u0006\u0002\u0010\u0015J\u0015\u0010\u0016\u001a\u00020\u000e2\u0006\u0010\u0014\u001a\u00028\u0001H\u0016¢\u0006\u0002\u0010\u0015R\u0014\u0010\u0003\u001a\b\u0012\u0004\u0012\u00028\u00010\u0004X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0006X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\u0017"}, d2 = {"Landroidx/compose/runtime/collection/MutableVector$VectorListIterator;", ExifInterface.GPS_DIRECTION_TRUE, "", "list", "", FirebaseAnalytics.Param.INDEX, "", "<init>", "(Ljava/util/List;I)V", "hasNext", "", "next", "()Ljava/lang/Object;", "remove", "", "hasPrevious", "nextIndex", "previous", "previousIndex", "add", "element", "(Ljava/lang/Object;)V", "set", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     private static final class VectorListIterator<T> implements ListIterator<T>, KMutableListIterator {
         private int index;
         private final List<T> list;
@@ -679,12 +671,12 @@ public final class MutableVector<T> implements RandomAccess {
             this.index = i;
         }
 
-        @Override // java.util.ListIterator, java.util.Iterator
+        @Override
         public boolean hasNext() {
             return this.index < this.list.size();
         }
 
-        @Override // java.util.ListIterator, java.util.Iterator
+        @Override
         public T next() {
             List<T> list = this.list;
             int i = this.index;
@@ -692,60 +684,57 @@ public final class MutableVector<T> implements RandomAccess {
             return list.get(i);
         }
 
-        @Override // java.util.ListIterator, java.util.Iterator
+        @Override
         public void remove() {
             int i = this.index - 1;
             this.index = i;
             this.list.remove(i);
         }
 
-        @Override // java.util.ListIterator
+        @Override
         public boolean hasPrevious() {
             return this.index > 0;
         }
 
-        @Override // java.util.ListIterator
+        @Override
         public int nextIndex() {
             return this.index;
         }
 
-        @Override // java.util.ListIterator
+        @Override
         public T previous() {
             int i = this.index - 1;
             this.index = i;
             return this.list.get(i);
         }
 
-        @Override // java.util.ListIterator
+        @Override
         public int previousIndex() {
             return this.index - 1;
         }
 
-        @Override // java.util.ListIterator
+        @Override
         public void add(T t) {
             this.list.add(this.index, t);
             this.index++;
         }
 
-        @Override // java.util.ListIterator
+        @Override
         public void set(T t) {
             this.list.set(this.index, t);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: MutableVector.kt */
     @Metadata(d1 = {"\u0000D\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010!\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0004\n\u0002\u0010\u001e\n\u0002\b\u0007\n\u0002\u0010)\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0004\n\u0002\u0010+\n\u0002\b\n\b\u0002\u0018\u0000*\u0004\b\u0001\u0010\u00012\b\u0012\u0004\u0012\u0002H\u00010\u0002B\u0015\u0012\f\u0010\u0003\u001a\b\u0012\u0004\u0012\u00028\u00010\u0004¢\u0006\u0004\b\u0005\u0010\u0006J\u0016\u0010\u000b\u001a\u00020\f2\u0006\u0010\r\u001a\u00028\u0001H\u0096\u0002¢\u0006\u0002\u0010\u000eJ\u0016\u0010\u000f\u001a\u00020\f2\f\u0010\u0010\u001a\b\u0012\u0004\u0012\u00028\u00010\u0011H\u0016J\u0016\u0010\u0012\u001a\u00028\u00012\u0006\u0010\u0013\u001a\u00020\bH\u0096\u0002¢\u0006\u0002\u0010\u0014J\u0015\u0010\u0015\u001a\u00020\b2\u0006\u0010\r\u001a\u00028\u0001H\u0016¢\u0006\u0002\u0010\u0016J\b\u0010\u0017\u001a\u00020\fH\u0016J\u000f\u0010\u0018\u001a\b\u0012\u0004\u0012\u00028\u00010\u0019H\u0096\u0002J\u0015\u0010\u001a\u001a\u00020\b2\u0006\u0010\r\u001a\u00028\u0001H\u0016¢\u0006\u0002\u0010\u0016J\u0015\u0010\u001b\u001a\u00020\f2\u0006\u0010\r\u001a\u00028\u0001H\u0016¢\u0006\u0002\u0010\u000eJ\u001d\u0010\u001b\u001a\u00020\u001c2\u0006\u0010\u0013\u001a\u00020\b2\u0006\u0010\r\u001a\u00028\u0001H\u0016¢\u0006\u0002\u0010\u001dJ\u001e\u0010\u001e\u001a\u00020\f2\u0006\u0010\u0013\u001a\u00020\b2\f\u0010\u0010\u001a\b\u0012\u0004\u0012\u00028\u00010\u0011H\u0016J\u0016\u0010\u001e\u001a\u00020\f2\f\u0010\u0010\u001a\b\u0012\u0004\u0012\u00028\u00010\u0011H\u0016J\b\u0010\u001f\u001a\u00020\u001cH\u0016J\u000e\u0010 \u001a\b\u0012\u0004\u0012\u00028\u00010!H\u0016J\u0016\u0010 \u001a\b\u0012\u0004\u0012\u00028\u00010!2\u0006\u0010\u0013\u001a\u00020\bH\u0016J\u0015\u0010\"\u001a\u00020\f2\u0006\u0010\r\u001a\u00028\u0001H\u0016¢\u0006\u0002\u0010\u000eJ\u0016\u0010#\u001a\u00020\f2\f\u0010\u0010\u001a\b\u0012\u0004\u0012\u00028\u00010\u0011H\u0016J\u0015\u0010$\u001a\u00028\u00012\u0006\u0010\u0013\u001a\u00020\bH\u0016¢\u0006\u0002\u0010\u0014J\u0016\u0010%\u001a\u00020\f2\f\u0010\u0010\u001a\b\u0012\u0004\u0012\u00028\u00010\u0011H\u0016J\u001e\u0010&\u001a\u00028\u00012\u0006\u0010\u0013\u001a\u00020\b2\u0006\u0010\r\u001a\u00028\u0001H\u0096\u0002¢\u0006\u0002\u0010'J\u001e\u0010(\u001a\b\u0012\u0004\u0012\u00028\u00010\u00022\u0006\u0010)\u001a\u00020\b2\u0006\u0010*\u001a\u00020\bH\u0016R\u0014\u0010\u0003\u001a\b\u0012\u0004\u0012\u00028\u00010\u0004X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0007\u001a\u00020\b8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\t\u0010\n¨\u0006+"}, d2 = {"Landroidx/compose/runtime/collection/MutableVector$MutableVectorList;", ExifInterface.GPS_DIRECTION_TRUE, "", "vector", "Landroidx/compose/runtime/collection/MutableVector;", "<init>", "(Landroidx/compose/runtime/collection/MutableVector;)V", "size", "", "getSize", "()I", "contains", "", "element", "(Ljava/lang/Object;)Z", "containsAll", "elements", "", "get", FirebaseAnalytics.Param.INDEX, "(I)Ljava/lang/Object;", "indexOf", "(Ljava/lang/Object;)I", "isEmpty", "iterator", "", "lastIndexOf", "add", "", "(ILjava/lang/Object;)V", "addAll", "clear", "listIterator", "", "remove", "removeAll", "removeAt", "retainAll", "set", "(ILjava/lang/Object;)Ljava/lang/Object;", "subList", "fromIndex", "toIndex", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
-    public static final class MutableVectorList<T> implements List<T>, KMutableList {
+    private static final class MutableVectorList<T> implements List<T>, KMutableList {
         private final MutableVector<T> vector;
 
-        @Override // java.util.List, java.util.Collection
+        @Override
         public Object[] toArray() {
             return CollectionToArray.toArray(this);
         }
 
-        @Override // java.util.List, java.util.Collection
+        @Override
         public <T> T[] toArray(T[] tArr) {
             return (T[]) CollectionToArray.toArray(this, tArr);
         }
@@ -754,13 +743,13 @@ public final class MutableVector<T> implements RandomAccess {
             this.vector = mutableVector;
         }
 
-        @Override // java.util.List
-        public final /* bridge */ T remove(int i) {
+        @Override
+        public final T remove(int i) {
             return removeAt(i);
         }
 
-        @Override // java.util.List, java.util.Collection
-        public final /* bridge */ int size() {
+        @Override
+        public final int size() {
             return getSize();
         }
 
@@ -768,83 +757,83 @@ public final class MutableVector<T> implements RandomAccess {
             return this.vector.getSize();
         }
 
-        @Override // java.util.List, java.util.Collection
+        @Override
         public boolean contains(Object obj) {
             return this.vector.contains(obj);
         }
 
-        @Override // java.util.List, java.util.Collection
+        @Override
         public boolean containsAll(Collection<?> collection) {
             return this.vector.containsAll(collection);
         }
 
-        @Override // java.util.List
+        @Override
         public T get(int i) {
             MutableVectorKt.checkIndex(this, i);
             return this.vector.content[i];
         }
 
-        @Override // java.util.List
+        @Override
         public int indexOf(Object obj) {
             return this.vector.indexOf(obj);
         }
 
-        @Override // java.util.List, java.util.Collection
+        @Override
         public boolean isEmpty() {
             return this.vector.getSize() == 0;
         }
 
-        @Override // java.util.List, java.util.Collection, java.lang.Iterable
+        @Override
         public Iterator<T> iterator() {
             return new VectorListIterator(this, 0);
         }
 
-        @Override // java.util.List
+        @Override
         public int lastIndexOf(Object obj) {
             return this.vector.lastIndexOf(obj);
         }
 
-        @Override // java.util.List, java.util.Collection
+        @Override
         public boolean add(T t) {
             return this.vector.add(t);
         }
 
-        @Override // java.util.List
+        @Override
         public void add(int i, T t) {
             this.vector.add(i, t);
         }
 
-        @Override // java.util.List
+        @Override
         public boolean addAll(int i, Collection<? extends T> collection) {
             return this.vector.addAll(i, collection);
         }
 
-        @Override // java.util.List, java.util.Collection
+        @Override
         public boolean addAll(Collection<? extends T> collection) {
             return this.vector.addAll(collection);
         }
 
-        @Override // java.util.List, java.util.Collection
+        @Override
         public void clear() {
             this.vector.clear();
         }
 
-        @Override // java.util.List
+        @Override
         public ListIterator<T> listIterator() {
             return new VectorListIterator(this, 0);
         }
 
-        @Override // java.util.List
+        @Override
         public ListIterator<T> listIterator(int i) {
             return new VectorListIterator(this, i);
         }
 
-        @Override // java.util.List, java.util.Collection
+        @Override
         public boolean remove(Object obj) {
             return this.vector.remove(obj);
         }
 
-        @Override // java.util.List, java.util.Collection
+        @Override
         public boolean removeAll(Collection<?> collection) {
             return this.vector.removeAll(collection);
         }
@@ -854,18 +843,18 @@ public final class MutableVector<T> implements RandomAccess {
             return this.vector.removeAt(i);
         }
 
-        @Override // java.util.List, java.util.Collection
+        @Override
         public boolean retainAll(Collection<?> collection) {
             return this.vector.retainAll(collection);
         }
 
-        @Override // java.util.List
+        @Override
         public T set(int i, T t) {
             MutableVectorKt.checkIndex(this, i);
             return this.vector.set(i, t);
         }
 
-        @Override // java.util.List
+        @Override
         public List<T> subList(int i, int i2) {
             MutableVectorList<T> mutableVectorList = this;
             MutableVectorKt.checkSubIndex(mutableVectorList, i, i2);
@@ -873,20 +862,18 @@ public final class MutableVector<T> implements RandomAccess {
         }
     }
 
-    /* compiled from: MutableVector.kt */
     @Metadata(d1 = {"\u0000>\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010!\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0007\n\u0002\u0010\u000b\n\u0002\b\u0004\n\u0002\u0010\u001e\n\u0002\b\u0007\n\u0002\u0010)\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0004\n\u0002\u0010+\n\u0002\b\n\b\u0002\u0018\u0000*\u0004\b\u0001\u0010\u00012\b\u0012\u0004\u0012\u0002H\u00010\u0002B%\u0012\f\u0010\u0003\u001a\b\u0012\u0004\u0012\u00028\u00010\u0002\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0005¢\u0006\u0004\b\u0007\u0010\bJ\u0016\u0010\f\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00028\u0001H\u0096\u0002¢\u0006\u0002\u0010\u000fJ\u0016\u0010\u0010\u001a\u00020\r2\f\u0010\u0011\u001a\b\u0012\u0004\u0012\u00028\u00010\u0012H\u0016J\u0016\u0010\u0013\u001a\u00028\u00012\u0006\u0010\u0014\u001a\u00020\u0005H\u0096\u0002¢\u0006\u0002\u0010\u0015J\u0015\u0010\u0016\u001a\u00020\u00052\u0006\u0010\u000e\u001a\u00028\u0001H\u0016¢\u0006\u0002\u0010\u0017J\b\u0010\u0018\u001a\u00020\rH\u0016J\u000f\u0010\u0019\u001a\b\u0012\u0004\u0012\u00028\u00010\u001aH\u0096\u0002J\u0015\u0010\u001b\u001a\u00020\u00052\u0006\u0010\u000e\u001a\u00028\u0001H\u0016¢\u0006\u0002\u0010\u0017J\u0015\u0010\u001c\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00028\u0001H\u0016¢\u0006\u0002\u0010\u000fJ\u001d\u0010\u001c\u001a\u00020\u001d2\u0006\u0010\u0014\u001a\u00020\u00052\u0006\u0010\u000e\u001a\u00028\u0001H\u0016¢\u0006\u0002\u0010\u001eJ\u001e\u0010\u001f\u001a\u00020\r2\u0006\u0010\u0014\u001a\u00020\u00052\f\u0010\u0011\u001a\b\u0012\u0004\u0012\u00028\u00010\u0012H\u0016J\u0016\u0010\u001f\u001a\u00020\r2\f\u0010\u0011\u001a\b\u0012\u0004\u0012\u00028\u00010\u0012H\u0016J\b\u0010 \u001a\u00020\u001dH\u0016J\u000e\u0010!\u001a\b\u0012\u0004\u0012\u00028\u00010\"H\u0016J\u0016\u0010!\u001a\b\u0012\u0004\u0012\u00028\u00010\"2\u0006\u0010\u0014\u001a\u00020\u0005H\u0016J\u0015\u0010#\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00028\u0001H\u0016¢\u0006\u0002\u0010\u000fJ\u0016\u0010$\u001a\u00020\r2\f\u0010\u0011\u001a\b\u0012\u0004\u0012\u00028\u00010\u0012H\u0016J\u0015\u0010%\u001a\u00028\u00012\u0006\u0010\u0014\u001a\u00020\u0005H\u0016¢\u0006\u0002\u0010\u0015J\u0016\u0010&\u001a\u00020\r2\f\u0010\u0011\u001a\b\u0012\u0004\u0012\u00028\u00010\u0012H\u0016J\u001e\u0010'\u001a\u00028\u00012\u0006\u0010\u0014\u001a\u00020\u00052\u0006\u0010\u000e\u001a\u00028\u0001H\u0096\u0002¢\u0006\u0002\u0010(J\u001e\u0010)\u001a\b\u0012\u0004\u0012\u00028\u00010\u00022\u0006\u0010*\u001a\u00020\u00052\u0006\u0010+\u001a\u00020\u0005H\u0016R\u0014\u0010\u0003\u001a\b\u0012\u0004\u0012\u00028\u00010\u0002X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010\t\u001a\u00020\u00058VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\n\u0010\u000b¨\u0006,"}, d2 = {"Landroidx/compose/runtime/collection/MutableVector$SubList;", ExifInterface.GPS_DIRECTION_TRUE, "", "list", TtmlNode.START, "", TtmlNode.END, "<init>", "(Ljava/util/List;II)V", "size", "getSize", "()I", "contains", "", "element", "(Ljava/lang/Object;)Z", "containsAll", "elements", "", "get", FirebaseAnalytics.Param.INDEX, "(I)Ljava/lang/Object;", "indexOf", "(Ljava/lang/Object;)I", "isEmpty", "iterator", "", "lastIndexOf", "add", "", "(ILjava/lang/Object;)V", "addAll", "clear", "listIterator", "", "remove", "removeAll", "removeAt", "retainAll", "set", "(ILjava/lang/Object;)Ljava/lang/Object;", "subList", "fromIndex", "toIndex", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     private static final class SubList<T> implements List<T>, KMutableList {
         private int end;
         private final List<T> list;
         private final int start;
 
-        @Override // java.util.List, java.util.Collection
+        @Override
         public Object[] toArray() {
             return CollectionToArray.toArray(this);
         }
 
-        @Override // java.util.List, java.util.Collection
+        @Override
         public <T> T[] toArray(T[] tArr) {
             return (T[]) CollectionToArray.toArray(this, tArr);
         }
@@ -897,13 +884,13 @@ public final class MutableVector<T> implements RandomAccess {
             this.end = i2;
         }
 
-        @Override // java.util.List
-        public final /* bridge */ T remove(int i) {
+        @Override
+        public final T remove(int i) {
             return removeAt(i);
         }
 
-        @Override // java.util.List, java.util.Collection
-        public final /* bridge */ int size() {
+        @Override
+        public final int size() {
             return getSize();
         }
 
@@ -911,7 +898,7 @@ public final class MutableVector<T> implements RandomAccess {
             return this.end - this.start;
         }
 
-        @Override // java.util.List, java.util.Collection
+        @Override
         public boolean contains(Object obj) {
             int i = this.end;
             for (int i2 = this.start; i2 < i; i2++) {
@@ -922,7 +909,7 @@ public final class MutableVector<T> implements RandomAccess {
             return false;
         }
 
-        @Override // java.util.List, java.util.Collection
+        @Override
         public boolean containsAll(Collection<?> collection) {
             Iterator<T> it = collection.iterator();
             while (it.hasNext()) {
@@ -933,13 +920,13 @@ public final class MutableVector<T> implements RandomAccess {
             return true;
         }
 
-        @Override // java.util.List
+        @Override
         public T get(int i) {
             MutableVectorKt.checkIndex(this, i);
             return this.list.get(i + this.start);
         }
 
-        @Override // java.util.List
+        @Override
         public int indexOf(Object obj) {
             int i = this.end;
             for (int i2 = this.start; i2 < i; i2++) {
@@ -950,17 +937,17 @@ public final class MutableVector<T> implements RandomAccess {
             return -1;
         }
 
-        @Override // java.util.List, java.util.Collection
+        @Override
         public boolean isEmpty() {
             return this.end == this.start;
         }
 
-        @Override // java.util.List, java.util.Collection, java.lang.Iterable
+        @Override
         public Iterator<T> iterator() {
             return new VectorListIterator(this, 0);
         }
 
-        @Override // java.util.List
+        @Override
         public int lastIndexOf(Object obj) {
             int i = this.end - 1;
             int i2 = this.start;
@@ -976,7 +963,7 @@ public final class MutableVector<T> implements RandomAccess {
             return -1;
         }
 
-        @Override // java.util.List, java.util.Collection
+        @Override
         public boolean add(T t) {
             List<T> list = this.list;
             int i = this.end;
@@ -985,13 +972,13 @@ public final class MutableVector<T> implements RandomAccess {
             return true;
         }
 
-        @Override // java.util.List
+        @Override
         public void add(int i, T t) {
             this.list.add(i + this.start, t);
             this.end++;
         }
 
-        @Override // java.util.List
+        @Override
         public boolean addAll(int i, Collection<? extends T> collection) {
             this.list.addAll(i + this.start, collection);
             int size = collection.size();
@@ -999,7 +986,7 @@ public final class MutableVector<T> implements RandomAccess {
             return size > 0;
         }
 
-        @Override // java.util.List, java.util.Collection
+        @Override
         public boolean addAll(Collection<? extends T> collection) {
             this.list.addAll(this.end, collection);
             int size = collection.size();
@@ -1007,7 +994,7 @@ public final class MutableVector<T> implements RandomAccess {
             return size > 0;
         }
 
-        @Override // java.util.List, java.util.Collection
+        @Override
         public void clear() {
             int i = this.end - 1;
             int i2 = this.start;
@@ -1023,17 +1010,17 @@ public final class MutableVector<T> implements RandomAccess {
             this.end = this.start;
         }
 
-        @Override // java.util.List
+        @Override
         public ListIterator<T> listIterator() {
             return new VectorListIterator(this, 0);
         }
 
-        @Override // java.util.List
+        @Override
         public ListIterator<T> listIterator(int i) {
             return new VectorListIterator(this, i);
         }
 
-        @Override // java.util.List, java.util.Collection
+        @Override
         public boolean remove(Object obj) {
             int i = this.end;
             for (int i2 = this.start; i2 < i; i2++) {
@@ -1046,7 +1033,7 @@ public final class MutableVector<T> implements RandomAccess {
             return false;
         }
 
-        @Override // java.util.List, java.util.Collection
+        @Override
         public boolean removeAll(Collection<?> collection) {
             int i = this.end;
             Iterator<T> it = collection.iterator();
@@ -1062,7 +1049,7 @@ public final class MutableVector<T> implements RandomAccess {
             return this.list.remove(i + this.start);
         }
 
-        @Override // java.util.List, java.util.Collection
+        @Override
         public boolean retainAll(Collection<?> collection) {
             int i = this.end;
             int i2 = i - 1;
@@ -1082,13 +1069,13 @@ public final class MutableVector<T> implements RandomAccess {
             return i != this.end;
         }
 
-        @Override // java.util.List
+        @Override
         public T set(int i, T t) {
             MutableVectorKt.checkIndex(this, i);
             return this.list.set(i + this.start, t);
         }
 
-        @Override // java.util.List
+        @Override
         public List<T> subList(int i, int i2) {
             SubList<T> subList = this;
             MutableVectorKt.checkSubIndex(subList, i, i2);

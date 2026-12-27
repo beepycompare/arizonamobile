@@ -13,7 +13,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class LayoutGuardInventoryBinding implements ViewBinding {
     public final LayoutGuardBtnInventoryBinding btnGuardInventory;
     public final LayoutGuardBtnMenuBinding btnGuardMenu;
@@ -77,7 +76,7 @@ public final class LayoutGuardInventoryBinding implements ViewBinding {
         this.tvGuardType = tvGuardType;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

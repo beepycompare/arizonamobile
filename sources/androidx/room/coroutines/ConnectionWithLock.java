@@ -18,49 +18,46 @@ import kotlin.text.StringsKt;
 import kotlinx.coroutines.selects.SelectClause2;
 import kotlinx.coroutines.sync.Mutex;
 import kotlinx.coroutines.sync.MutexKt;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: ConnectionPoolImpl.kt */
 @Metadata(d1 = {"\u0000`\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0003\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0005\b\u0002\u0018\u00002\u00020\u00012\u00020\u0002:\u0002+,B!\u0012\u0006\u0010\u0003\u001a\u00020\u0001\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0002\u0012\u0006\u0010\u0005\u001a\u00020\u0006¢\u0006\u0004\b\u0007\u0010\bJ\u0010\u0010\u000f\u001a\u00020\u00102\u0006\u0010\u0011\u001a\u00020\u0012H\u0016J\b\u0010\u0013\u001a\u00020\u0014H\u0016J\u000e\u0010\u0015\u001a\u00020\u00002\u0006\u0010\u0016\u001a\u00020\nJ\u0006\u0010\u0017\u001a\u00020\u0000J\u0012\u0010\u0018\u001a\u00020\u00142\n\u0010\u0019\u001a\u00060\u001aj\u0002`\u001bJ\b\u0010\u001c\u001a\u00020\u0012H\u0016J\u0011\u0010\u001d\u001a\u00020\u001e2\u0006\u0010\u001f\u001a\u00020 H\u0096\u0001J\t\u0010!\u001a\u00020\u001eH\u0096\u0001J\u0018\u0010\u0004\u001a\u00020\u00142\b\u0010\u001f\u001a\u0004\u0018\u00010 H\u0096A¢\u0006\u0002\u0010\"J\u0013\u0010#\u001a\u00020\u001e2\b\u0010\u001f\u001a\u0004\u0018\u00010 H\u0096\u0001J\u0013\u0010$\u001a\u00020\u00142\b\u0010\u001f\u001a\u0004\u0018\u00010 H\u0096\u0001R\u000e\u0010\u0003\u001a\u00020\u0001X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0002X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\t\u001a\u0004\u0018\u00010\nX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u000b\u001a\u0004\u0018\u00010\fX\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010\r\u001a\b\u0018\u00010\u000eR\u00020\u0000X\u0082\u0004¢\u0006\u0002\n\u0000R\u0012\u0010%\u001a\u00020\u001eX\u0096\u0005¢\u0006\u0006\u001a\u0004\b%\u0010&R\"\u0010'\u001a\u0010\u0012\u0006\u0012\u0004\u0018\u00010 \u0012\u0004\u0012\u00020\u00020(8\u0016X\u0097\u0005¢\u0006\u0006\u001a\u0004\b)\u0010*¨\u0006-"}, d2 = {"Landroidx/room/coroutines/ConnectionWithLock;", "Landroidx/sqlite/SQLiteConnection;", "Lkotlinx/coroutines/sync/Mutex;", "delegate", "lock", "preparedStatementCacheSize", "", "<init>", "(Landroidx/sqlite/SQLiteConnection;Lkotlinx/coroutines/sync/Mutex;I)V", "acquireCoroutineContext", "Lkotlin/coroutines/CoroutineContext;", "acquireThrowable", "", "preparedStatementCache", "Landroidx/room/coroutines/ConnectionWithLock$PreparedStatementCache;", "prepare", "Landroidx/sqlite/SQLiteStatement;", "sql", "", "close", "", "markAcquired", "context", "markReleased", "dump", "builder", "Ljava/lang/StringBuilder;", "Lkotlin/text/StringBuilder;", "toString", "holdsLock", "", "owner", "", "inTransaction", "(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "tryLock", "unlock", "isLocked", "()Z", "onLock", "Lkotlinx/coroutines/selects/SelectClause2;", "getOnLock", "()Lkotlinx/coroutines/selects/SelectClause2;", "PreparedStatementCache", "CachedStatement", "room-runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes3.dex */
-public final class ConnectionWithLock implements SQLiteConnection, Mutex {
+final class ConnectionWithLock implements SQLiteConnection, Mutex {
     private CoroutineContext acquireCoroutineContext;
     private Throwable acquireThrowable;
     private final SQLiteConnection delegate;
     private final Mutex lock;
     private final PreparedStatementCache preparedStatementCache;
 
-    @Override // kotlinx.coroutines.sync.Mutex
+    @Override
     public SelectClause2<Object, Mutex> getOnLock() {
         return this.lock.getOnLock();
     }
 
-    @Override // kotlinx.coroutines.sync.Mutex
+    @Override
     public boolean holdsLock(Object owner) {
         Intrinsics.checkNotNullParameter(owner, "owner");
         return this.lock.holdsLock(owner);
     }
 
-    @Override // androidx.sqlite.SQLiteConnection
+    @Override
     public boolean inTransaction() {
         return this.delegate.inTransaction();
     }
 
-    @Override // kotlinx.coroutines.sync.Mutex
+    @Override
     public boolean isLocked() {
         return this.lock.isLocked();
     }
 
-    @Override // kotlinx.coroutines.sync.Mutex
+    @Override
     public Object lock(Object obj, Continuation<? super Unit> continuation) {
         return this.lock.lock(obj, continuation);
     }
 
-    @Override // kotlinx.coroutines.sync.Mutex
+    @Override
     public boolean tryLock(Object obj) {
         return this.lock.tryLock(obj);
     }
 
-    @Override // kotlinx.coroutines.sync.Mutex
+    @Override
     public void unlock(Object obj) {
         this.lock.unlock(obj);
     }
@@ -73,11 +70,11 @@ public final class ConnectionWithLock implements SQLiteConnection, Mutex {
         this.preparedStatementCache = i > 0 ? new PreparedStatementCache(i) : null;
     }
 
-    public /* synthetic */ ConnectionWithLock(SQLiteConnection sQLiteConnection, Mutex mutex, int i, int i2, DefaultConstructorMarker defaultConstructorMarker) {
+    public ConnectionWithLock(SQLiteConnection sQLiteConnection, Mutex mutex, int i, int i2, DefaultConstructorMarker defaultConstructorMarker) {
         this(sQLiteConnection, (i2 & 2) != 0 ? MutexKt.Mutex$default(false, 1, null) : mutex, i);
     }
 
-    @Override // androidx.sqlite.SQLiteConnection
+    @Override
     public SQLiteStatement prepare(String sql) {
         Intrinsics.checkNotNullParameter(sql, "sql");
         if (this.preparedStatementCache != null) {
@@ -88,7 +85,7 @@ public final class ConnectionWithLock implements SQLiteConnection, Mutex {
         return this.delegate.prepare(sql);
     }
 
-    @Override // androidx.sqlite.SQLiteConnection, java.lang.AutoCloseable
+    @Override
     public void close() {
         PreparedStatementCache preparedStatementCache = this.preparedStatementCache;
         if (preparedStatementCache != null) {
@@ -138,28 +135,23 @@ public final class ConnectionWithLock implements SQLiteConnection, Mutex {
         return this.delegate.toString();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: ConnectionPoolImpl.kt */
     @Metadata(d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0005\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\b\u0082\u0004\u0018\u00002\u000e\u0012\u0004\u0012\u00020\u0002\u0012\u0004\u0012\u00020\u00030\u0001B\u0011\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u0010\u0010\b\u001a\u00020\u00032\u0006\u0010\t\u001a\u00020\u0002H\u0014J*\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\r2\u0006\u0010\t\u001a\u00020\u00022\u0006\u0010\u000e\u001a\u00020\u00032\b\u0010\u000f\u001a\u0004\u0018\u00010\u0003H\u0014¨\u0006\u0010"}, d2 = {"Landroidx/room/coroutines/ConnectionWithLock$PreparedStatementCache;", "Landroidx/collection/LruCache;", "", "Landroidx/sqlite/SQLiteStatement;", "maxSize", "", "<init>", "(Landroidx/room/coroutines/ConnectionWithLock;I)V", "create", "key", "entryRemoved", "", "evicted", "", "oldValue", "newValue", "room-runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public final class PreparedStatementCache extends LruCache<String, SQLiteStatement> {
+    private final class PreparedStatementCache extends LruCache<String, SQLiteStatement> {
         public PreparedStatementCache(int i) {
             super(i);
         }
 
-        public /* synthetic */ PreparedStatementCache(ConnectionWithLock connectionWithLock, int i, int i2, DefaultConstructorMarker defaultConstructorMarker) {
+        public PreparedStatementCache(ConnectionWithLock connectionWithLock, int i, int i2, DefaultConstructorMarker defaultConstructorMarker) {
             this((i2 & 1) != 0 ? 25 : i);
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // androidx.collection.LruCache
+        @Override
         public SQLiteStatement create(String key) {
             Intrinsics.checkNotNullParameter(key, "key");
             return ConnectionWithLock.this.delegate.prepare(key);
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // androidx.collection.LruCache
+        @Override
         public void entryRemoved(boolean z, String key, SQLiteStatement oldValue, SQLiteStatement sQLiteStatement) {
             Intrinsics.checkNotNullParameter(key, "key");
             Intrinsics.checkNotNullParameter(oldValue, "oldValue");
@@ -168,132 +160,123 @@ public final class ConnectionWithLock implements SQLiteConnection, Mutex {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: ConnectionPoolImpl.kt */
     @Metadata(d1 = {"\u0000L\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u0012\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0006\n\u0000\n\u0002\u0010\u0007\n\u0002\b\u0002\n\u0002\u0010\t\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0006\n\u0002\u0010 \n\u0002\b\n\b\u0002\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0001¢\u0006\u0004\b\u0003\u0010\u0004J\b\u0010\u0007\u001a\u00020\bH\u0016J\u001b\u0010\t\u001a\u00020\b2\b\b\u0001\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\rH\u0096\u0001J\u001b\u0010\u000e\u001a\u00020\b2\b\b\u0001\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\u000fH\u0096\u0001J\u001b\u0010\u0010\u001a\u00020\b2\b\b\u0001\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\u0011H\u0096\u0001J\u001b\u0010\u0012\u001a\u00020\b2\b\b\u0001\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\u0013H\u0096\u0001J\u001b\u0010\u0014\u001a\u00020\b2\b\b\u0001\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\u000bH\u0096\u0001J\u001b\u0010\u0015\u001a\u00020\b2\b\b\u0001\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\u0016H\u0096\u0001J\u0013\u0010\u0017\u001a\u00020\b2\b\b\u0001\u0010\n\u001a\u00020\u000bH\u0096\u0001J\u001b\u0010\u0018\u001a\u00020\b2\b\b\u0001\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\u0019H\u0096\u0001J\t\u0010\u001a\u001a\u00020\bH\u0096\u0001J\u0013\u0010\u001b\u001a\u00020\r2\b\b\u0001\u0010\n\u001a\u00020\u000bH\u0096\u0001J\u0013\u0010\u001c\u001a\u00020\u000f2\b\b\u0001\u0010\n\u001a\u00020\u000bH\u0096\u0001J\t\u0010\u001d\u001a\u00020\u000bH\u0096\u0001J\u0013\u0010\u001e\u001a\u00020\u00192\b\b\u0001\u0010\n\u001a\u00020\u000bH\u0096\u0001J\u000f\u0010\u001f\u001a\b\u0012\u0004\u0012\u00020\u00190 H\u0096\u0001J\u0013\u0010!\u001a\u00020\u000b2\b\b\u0001\u0010\n\u001a\u00020\u000bH\u0096\u0001J\u0013\u0010\"\u001a\u00020\u00112\b\b\u0001\u0010\n\u001a\u00020\u000bH\u0096\u0001J\u0013\u0010#\u001a\u00020\u00132\b\b\u0001\u0010\n\u001a\u00020\u000bH\u0096\u0001J\u0013\u0010$\u001a\u00020\u000b2\b\b\u0001\u0010\n\u001a\u00020\u000bH\u0096\u0001J\u0013\u0010%\u001a\u00020\u00162\b\b\u0001\u0010\n\u001a\u00020\u000bH\u0096\u0001J\u0013\u0010&\u001a\u00020\u00192\b\b\u0001\u0010\n\u001a\u00020\u000bH\u0096\u0001J\u0013\u0010'\u001a\u00020\u000f2\b\b\u0001\u0010\n\u001a\u00020\u000bH\u0096\u0001J\t\u0010(\u001a\u00020\bH\u0096\u0001J\t\u0010)\u001a\u00020\u000fH\u0096\u0001R\u0011\u0010\u0002\u001a\u00020\u0001¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006*"}, d2 = {"Landroidx/room/coroutines/ConnectionWithLock$CachedStatement;", "Landroidx/sqlite/SQLiteStatement;", "delegate", "<init>", "(Landroidx/sqlite/SQLiteStatement;)V", "getDelegate", "()Landroidx/sqlite/SQLiteStatement;", "close", "", "bindBlob", FirebaseAnalytics.Param.INDEX, "", "value", "", "bindBoolean", "", "bindDouble", "", "bindFloat", "", "bindInt", "bindLong", "", "bindNull", "bindText", "", "clearBindings", "getBlob", "getBoolean", "getColumnCount", "getColumnName", "getColumnNames", "", "getColumnType", "getDouble", "getFloat", "getInt", "getLong", "getText", "isNull", "reset", "step", "room-runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public static final class CachedStatement implements SQLiteStatement {
+    private static final class CachedStatement implements SQLiteStatement {
         private final SQLiteStatement delegate;
 
-        @Override // androidx.sqlite.SQLiteStatement
-        /* renamed from: bindBlob */
+        @Override
         public void mo9066bindBlob(int i, byte[] value) {
             Intrinsics.checkNotNullParameter(value, "value");
             this.delegate.mo9066bindBlob(i, value);
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
+        @Override
         public void bindBoolean(int i, boolean z) {
             this.delegate.bindBoolean(i, z);
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
-        /* renamed from: bindDouble */
+        @Override
         public void mo9067bindDouble(int i, double d) {
             this.delegate.mo9067bindDouble(i, d);
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
+        @Override
         public void bindFloat(int i, float f) {
             this.delegate.bindFloat(i, f);
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
+        @Override
         public void bindInt(int i, int i2) {
             this.delegate.bindInt(i, i2);
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
-        /* renamed from: bindLong */
+        @Override
         public void mo9068bindLong(int i, long j) {
             this.delegate.mo9068bindLong(i, j);
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
-        /* renamed from: bindNull */
+        @Override
         public void mo9069bindNull(int i) {
             this.delegate.mo9069bindNull(i);
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
-        /* renamed from: bindText */
+        @Override
         public void mo9070bindText(int i, String value) {
             Intrinsics.checkNotNullParameter(value, "value");
             this.delegate.mo9070bindText(i, value);
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
-        /* renamed from: clearBindings */
+        @Override
         public void mo9071clearBindings() {
             this.delegate.mo9071clearBindings();
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
+        @Override
         public byte[] getBlob(int i) {
             return this.delegate.getBlob(i);
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
+        @Override
         public boolean getBoolean(int i) {
             return this.delegate.getBoolean(i);
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
+        @Override
         public int getColumnCount() {
             return this.delegate.getColumnCount();
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
+        @Override
         public String getColumnName(int i) {
             return this.delegate.getColumnName(i);
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
+        @Override
         public List<String> getColumnNames() {
             return this.delegate.getColumnNames();
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
+        @Override
         public int getColumnType(int i) {
             return this.delegate.getColumnType(i);
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
+        @Override
         public double getDouble(int i) {
             return this.delegate.getDouble(i);
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
+        @Override
         public float getFloat(int i) {
             return this.delegate.getFloat(i);
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
+        @Override
         public int getInt(int i) {
             return this.delegate.getInt(i);
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
+        @Override
         public long getLong(int i) {
             return this.delegate.getLong(i);
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
+        @Override
         public String getText(int i) {
             return this.delegate.getText(i);
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
+        @Override
         public boolean isNull(int i) {
             return this.delegate.isNull(i);
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
+        @Override
         public void reset() {
             this.delegate.reset();
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
+        @Override
         public boolean step() {
             return this.delegate.step();
         }
@@ -307,7 +290,7 @@ public final class ConnectionWithLock implements SQLiteConnection, Mutex {
             return this.delegate;
         }
 
-        @Override // androidx.sqlite.SQLiteStatement, java.lang.AutoCloseable
+        @Override
         public void close() {
             this.delegate.reset();
             this.delegate.mo9071clearBindings();

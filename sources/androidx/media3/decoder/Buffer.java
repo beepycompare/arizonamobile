@@ -1,5 +1,4 @@
 package androidx.media3.decoder;
-/* loaded from: classes3.dex */
 public abstract class Buffer {
     private int flags;
 
@@ -43,8 +42,7 @@ public abstract class Buffer {
         this.flags = (~i) & this.flags;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final boolean getFlag(int i) {
+    protected final boolean getFlag(int i) {
         return (this.flags & i) == i;
     }
 }

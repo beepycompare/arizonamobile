@@ -14,10 +14,11 @@ import java.util.AbstractSet;
 import java.util.Iterator;
 import java.util.Set;
 import javax.annotation.CheckForNull;
-/* JADX INFO: Access modifiers changed from: package-private */
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
-public abstract class AbstractBaseGraph<N> implements BaseGraph<N> {
+abstract class AbstractBaseGraph<N> implements BaseGraph<N> {
+    AbstractBaseGraph() {
+    }
+
     protected long edgeCount() {
         Iterator<N> it;
         long j = 0;
@@ -28,25 +29,25 @@ public abstract class AbstractBaseGraph<N> implements BaseGraph<N> {
         return j >>> 1;
     }
 
-    @Override // com.google.common.graph.BaseGraph
+    @Override
     public Set<EndpointPair<N>> edges() {
-        return new AbstractSet<EndpointPair<N>>() { // from class: com.google.common.graph.AbstractBaseGraph.1
-            @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+        return new AbstractSet<EndpointPair<N>>() {
+            @Override
             public UnmodifiableIterator<EndpointPair<N>> iterator() {
                 return EndpointPairIterator.of(AbstractBaseGraph.this);
             }
 
-            @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+            @Override
             public int size() {
                 return Ints.saturatedCast(AbstractBaseGraph.this.edgeCount());
             }
 
-            @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+            @Override
             public boolean remove(@CheckForNull Object o) {
                 throw new UnsupportedOperationException();
             }
 
-            @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+            @Override
             public boolean contains(@CheckForNull Object obj) {
                 if (obj instanceof EndpointPair) {
                     EndpointPair<?> endpointPair = (EndpointPair) obj;
@@ -57,69 +58,60 @@ public abstract class AbstractBaseGraph<N> implements BaseGraph<N> {
         };
     }
 
-    @Override // com.google.common.graph.BaseGraph
+    @Override
     public ElementOrder<N> incidentEdgeOrder() {
         return ElementOrder.unordered();
     }
 
-    @Override // com.google.common.graph.BaseGraph
+    @Override
     public Set<EndpointPair<N>> incidentEdges(N node) {
         Preconditions.checkNotNull(node);
         Preconditions.checkArgument(nodes().contains(node), "Node %s is not an element of this graph.", node);
         return (Set<EndpointPair<N>>) nodeInvalidatableSet(new AnonymousClass2(this, node), node);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: com.google.common.graph.AbstractBaseGraph$2  reason: invalid class name */
-    /* loaded from: classes4.dex */
-    public class AnonymousClass2 extends IncidentEdgeSet<N> {
+    class AnonymousClass2 extends IncidentEdgeSet<N> {
         AnonymousClass2(BaseGraph graph, Object node) {
             super(graph, node);
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+        @Override
         public UnmodifiableIterator<EndpointPair<N>> iterator() {
             if (this.graph.isDirected()) {
-                return Iterators.unmodifiableIterator(Iterators.concat(Iterators.transform(this.graph.predecessors((BaseGraph<N>) this.node).iterator(), new Function() { // from class: com.google.common.graph.AbstractBaseGraph$2$$ExternalSyntheticLambda0
-                    @Override // com.google.common.base.Function
+                return Iterators.unmodifiableIterator(Iterators.concat(Iterators.transform(this.graph.predecessors((BaseGraph<N>) this.node).iterator(), new Function() {
+                    @Override
                     public final Object apply(Object obj) {
-                        return AbstractBaseGraph.AnonymousClass2.this.m9713lambda$iterator$0$comgooglecommongraphAbstractBaseGraph$2(obj);
+                        return AbstractBaseGraph.AnonymousClass2.this.m9714lambda$iterator$0$comgooglecommongraphAbstractBaseGraph$2(obj);
                     }
-                }), Iterators.transform(Sets.difference(this.graph.successors((BaseGraph<N>) this.node), ImmutableSet.of(this.node)).iterator(), new Function() { // from class: com.google.common.graph.AbstractBaseGraph$2$$ExternalSyntheticLambda1
-                    @Override // com.google.common.base.Function
+                }), Iterators.transform(Sets.difference(this.graph.successors((BaseGraph<N>) this.node), ImmutableSet.of(this.node)).iterator(), new Function() {
+                    @Override
                     public final Object apply(Object obj) {
-                        return AbstractBaseGraph.AnonymousClass2.this.m9714lambda$iterator$1$comgooglecommongraphAbstractBaseGraph$2(obj);
+                        return AbstractBaseGraph.AnonymousClass2.this.m9715lambda$iterator$1$comgooglecommongraphAbstractBaseGraph$2(obj);
                     }
                 })));
             }
-            return Iterators.unmodifiableIterator(Iterators.transform(this.graph.adjacentNodes(this.node).iterator(), new Function() { // from class: com.google.common.graph.AbstractBaseGraph$2$$ExternalSyntheticLambda2
-                @Override // com.google.common.base.Function
+            return Iterators.unmodifiableIterator(Iterators.transform(this.graph.adjacentNodes(this.node).iterator(), new Function() {
+                @Override
                 public final Object apply(Object obj) {
-                    return AbstractBaseGraph.AnonymousClass2.this.m9715lambda$iterator$2$comgooglecommongraphAbstractBaseGraph$2(obj);
+                    return AbstractBaseGraph.AnonymousClass2.this.m9716lambda$iterator$2$comgooglecommongraphAbstractBaseGraph$2(obj);
                 }
             }));
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$iterator$0$com-google-common-graph-AbstractBaseGraph$2  reason: not valid java name */
-        public /* synthetic */ EndpointPair m9713lambda$iterator$0$comgooglecommongraphAbstractBaseGraph$2(Object obj) {
+        EndpointPair m9714lambda$iterator$0$comgooglecommongraphAbstractBaseGraph$2(Object obj) {
             return EndpointPair.ordered(obj, this.node);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$iterator$1$com-google-common-graph-AbstractBaseGraph$2  reason: not valid java name */
-        public /* synthetic */ EndpointPair m9714lambda$iterator$1$comgooglecommongraphAbstractBaseGraph$2(Object obj) {
+        EndpointPair m9715lambda$iterator$1$comgooglecommongraphAbstractBaseGraph$2(Object obj) {
             return EndpointPair.ordered(this.node, obj);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$iterator$2$com-google-common-graph-AbstractBaseGraph$2  reason: not valid java name */
-        public /* synthetic */ EndpointPair m9715lambda$iterator$2$comgooglecommongraphAbstractBaseGraph$2(Object obj) {
+        EndpointPair m9716lambda$iterator$2$comgooglecommongraphAbstractBaseGraph$2(Object obj) {
             return EndpointPair.unordered(this.node, obj);
         }
     }
 
-    @Override // com.google.common.graph.BaseGraph
+    @Override
     public int degree(N node) {
         if (isDirected()) {
             return IntMath.saturatedAdd(predecessors((Object) node).size(), successors((Object) node).size());
@@ -128,24 +120,24 @@ public abstract class AbstractBaseGraph<N> implements BaseGraph<N> {
         return IntMath.saturatedAdd(adjacentNodes.size(), (allowsSelfLoops() && adjacentNodes.contains(node)) ? 1 : 0);
     }
 
-    @Override // com.google.common.graph.BaseGraph
+    @Override
     public int inDegree(N node) {
         return isDirected() ? predecessors((Object) node).size() : degree(node);
     }
 
-    @Override // com.google.common.graph.BaseGraph
+    @Override
     public int outDegree(N node) {
         return isDirected() ? successors((Object) node).size() : degree(node);
     }
 
-    @Override // com.google.common.graph.BaseGraph
+    @Override
     public boolean hasEdgeConnecting(N nodeU, N nodeV) {
         Preconditions.checkNotNull(nodeU);
         Preconditions.checkNotNull(nodeV);
         return nodes().contains(nodeU) && successors((Object) nodeU).contains(nodeV);
     }
 
-    @Override // com.google.common.graph.BaseGraph
+    @Override
     public boolean hasEdgeConnecting(EndpointPair<N> endpoints) {
         Preconditions.checkNotNull(endpoints);
         if (isOrderingCompatible(endpoints)) {
@@ -155,26 +147,23 @@ public abstract class AbstractBaseGraph<N> implements BaseGraph<N> {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void validateEndpoints(EndpointPair<?> endpoints) {
+    protected final void validateEndpoints(EndpointPair<?> endpoints) {
         Preconditions.checkNotNull(endpoints);
         Preconditions.checkArgument(isOrderingCompatible(endpoints), "Mismatch: endpoints' ordering is not compatible with directionality of the graph");
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final boolean isOrderingCompatible(EndpointPair<?> endpoints) {
+    protected final boolean isOrderingCompatible(EndpointPair<?> endpoints) {
         return endpoints.isOrdered() == isDirected();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final <T> Set<T> nodeInvalidatableSet(Set<T> set, final N node) {
-        return InvalidatableSet.of((Set) set, (Supplier<Boolean>) new Supplier() { // from class: com.google.common.graph.AbstractBaseGraph$$ExternalSyntheticLambda2
-            @Override // com.google.common.base.Supplier
+    protected final <T> Set<T> nodeInvalidatableSet(Set<T> set, final N node) {
+        return InvalidatableSet.of((Set) set, (Supplier<Boolean>) new Supplier() {
+            @Override
             public final Object get() {
-                return AbstractBaseGraph.this.m9711xbbd68347(node);
+                return AbstractBaseGraph.this.m9712xbbd68347(node);
             }
-        }, (Supplier<String>) new Supplier() { // from class: com.google.common.graph.AbstractBaseGraph$$ExternalSyntheticLambda3
-            @Override // com.google.common.base.Supplier
+        }, (Supplier<String>) new Supplier() {
+            @Override
             public final Object get() {
                 String format;
                 format = String.format("Node %s that was used to generate this set is no longer in the graph.", node);
@@ -183,20 +172,18 @@ public abstract class AbstractBaseGraph<N> implements BaseGraph<N> {
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$nodeInvalidatableSet$0$com-google-common-graph-AbstractBaseGraph  reason: not valid java name */
-    public /* synthetic */ Boolean m9711xbbd68347(Object obj) {
+    Boolean m9712xbbd68347(Object obj) {
         return Boolean.valueOf(nodes().contains(obj));
     }
 
     protected final <T> Set<T> nodePairInvalidatableSet(Set<T> set, final N nodeU, final N nodeV) {
-        return InvalidatableSet.of((Set) set, (Supplier<Boolean>) new Supplier() { // from class: com.google.common.graph.AbstractBaseGraph$$ExternalSyntheticLambda0
-            @Override // com.google.common.base.Supplier
+        return InvalidatableSet.of((Set) set, (Supplier<Boolean>) new Supplier() {
+            @Override
             public final Object get() {
-                return AbstractBaseGraph.this.m9712xe4abd43(nodeU, nodeV);
+                return AbstractBaseGraph.this.m9713xe4abd43(nodeU, nodeV);
             }
-        }, (Supplier<String>) new Supplier() { // from class: com.google.common.graph.AbstractBaseGraph$$ExternalSyntheticLambda1
-            @Override // com.google.common.base.Supplier
+        }, (Supplier<String>) new Supplier() {
+            @Override
             public final Object get() {
                 String format;
                 format = String.format("Node %s or node %s that were used to generate this set are no longer in the graph.", nodeU, nodeV);
@@ -205,9 +192,7 @@ public abstract class AbstractBaseGraph<N> implements BaseGraph<N> {
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$nodePairInvalidatableSet$2$com-google-common-graph-AbstractBaseGraph  reason: not valid java name */
-    public /* synthetic */ Boolean m9712xe4abd43(Object obj, Object obj2) {
+    Boolean m9713xe4abd43(Object obj, Object obj2) {
         return Boolean.valueOf(nodes().contains(obj) && nodes().contains(obj2));
     }
 }

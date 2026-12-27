@@ -10,7 +10,6 @@ import io.reactivex.internal.functions.Functions;
 import io.reactivex.internal.functions.ObjectHelper;
 import java.util.Collection;
 import java.util.concurrent.Callable;
-/* loaded from: classes5.dex */
 public final class ObservableToList<T, U extends Collection<? super T>> extends AbstractObservableWithUpstream<T, U> {
     final Callable<U> collectionSupplier;
 
@@ -24,7 +23,7 @@ public final class ObservableToList<T, U extends Collection<? super T>> extends 
         this.collectionSupplier = callable;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     public void subscribeActual(Observer<? super U> observer) {
         try {
             this.source.subscribe(new ToListObserver(observer, (Collection) ObjectHelper.requireNonNull(this.collectionSupplier.call(), "The collectionSupplier returned a null collection. Null values are generally not allowed in 2.x operators and sources.")));
@@ -34,7 +33,6 @@ public final class ObservableToList<T, U extends Collection<? super T>> extends 
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class ToListObserver<T, U extends Collection<? super T>> implements Observer<T>, Disposable {
         U collection;
         final Observer<? super U> downstream;
@@ -45,7 +43,7 @@ public final class ObservableToList<T, U extends Collection<? super T>> extends 
             this.collection = u;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -53,28 +51,28 @@ public final class ObservableToList<T, U extends Collection<? super T>> extends 
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.upstream.dispose();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.upstream.isDisposed();
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             this.collection.add(t);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             this.collection = null;
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             U u = this.collection;
             this.collection = null;

@@ -3,7 +3,6 @@ package io.reactivex.internal.operators.observable;
 import io.reactivex.Observable;
 import io.reactivex.ObservableSource;
 import io.reactivex.Observer;
-/* loaded from: classes5.dex */
 public final class ObservableFromUnsafeSource<T> extends Observable<T> {
     final ObservableSource<T> source;
 
@@ -11,7 +10,7 @@ public final class ObservableFromUnsafeSource<T> extends Observable<T> {
         this.source = observableSource;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     protected void subscribeActual(Observer<? super T> observer) {
         this.source.subscribe(observer);
     }

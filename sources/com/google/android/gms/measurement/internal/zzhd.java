@@ -10,10 +10,8 @@ import java.util.Objects;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzhd {
-    final /* synthetic */ zzhh zza;
+    final zzhh zza;
     private final String zzb;
     private final Bundle zzc;
     private Bundle zzd;

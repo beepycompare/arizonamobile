@@ -6,14 +6,12 @@ import androidx.compose.runtime.internal.ComposableLambdaKt;
 import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function2;
-/* compiled from: SearchBar.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class ComposableSingletons$SearchBarKt {
     public static final ComposableSingletons$SearchBarKt INSTANCE = new ComposableSingletons$SearchBarKt();
-    private static Function2<Composer, Integer, Unit> lambda$1165377840 = ComposableLambdaKt.composableLambdaInstance(1165377840, false, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.ComposableSingletons$SearchBarKt$lambda$1165377840$1
-        @Override // kotlin.jvm.functions.Function2
-        public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    private static Function2<Composer, Integer, Unit> lambda$1165377840 = ComposableLambdaKt.composableLambdaInstance(1165377840, false, new Function2<Composer, Integer, Unit>() {
+        @Override
+        public Unit invoke(Composer composer, Integer num) {
             invoke(composer, num.intValue());
             return Unit.INSTANCE;
         }
@@ -32,11 +30,9 @@ public final class ComposableSingletons$SearchBarKt {
             }
         }
     });
-
-    /* renamed from: lambda$-1146652811  reason: not valid java name */
-    private static Function2<Composer, Integer, Unit> f32lambda$1146652811 = ComposableLambdaKt.composableLambdaInstance(-1146652811, false, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.ComposableSingletons$SearchBarKt$lambda$-1146652811$1
-        @Override // kotlin.jvm.functions.Function2
-        public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    private static Function2<Composer, Integer, Unit> f32lambda$1146652811 = ComposableLambdaKt.composableLambdaInstance(-1146652811, false, new Function2<Composer, Integer, Unit>() {
+        @Override
+        public Unit invoke(Composer composer, Integer num) {
             invoke(composer, num.intValue());
             return Unit.INSTANCE;
         }
@@ -56,7 +52,6 @@ public final class ComposableSingletons$SearchBarKt {
         }
     });
 
-    /* renamed from: getLambda$-1146652811$material3  reason: not valid java name */
     public final Function2<Composer, Integer, Unit> m2389getLambda$1146652811$material3() {
         return f32lambda$1146652811;
     }

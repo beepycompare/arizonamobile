@@ -22,29 +22,23 @@ import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Intrinsics;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: Tooltip.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class TooltipKt$TooltipBox$wrappedContent$1 implements Function2<Composer, Integer, Unit> {
-    final /* synthetic */ MutableState<LayoutCoordinates> $anchorBounds;
-    final /* synthetic */ Function2<Composer, Integer, Unit> $content;
+final class TooltipKt$TooltipBox$wrappedContent$1 implements Function2<Composer, Integer, Unit> {
+    final MutableState<LayoutCoordinates> $anchorBounds;
+    final Function2<Composer, Integer, Unit> $content;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Multi-variable type inference failed */
-    public TooltipKt$TooltipBox$wrappedContent$1(MutableState<LayoutCoordinates> mutableState, Function2<? super Composer, ? super Integer, Unit> function2) {
+    TooltipKt$TooltipBox$wrappedContent$1(MutableState<LayoutCoordinates> mutableState, Function2<? super Composer, ? super Integer, Unit> function2) {
         this.$anchorBounds = mutableState;
         this.$content = function2;
     }
 
-    @Override // kotlin.jvm.functions.Function2
-    public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    @Override
+    public Unit invoke(Composer composer, Integer num) {
         invoke(composer, num.intValue());
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invoke$lambda$1$lambda$0(MutableState mutableState, LayoutCoordinates layoutCoordinates) {
+    static final Unit invoke$lambda$1$lambda$0(MutableState mutableState, LayoutCoordinates layoutCoordinates) {
         mutableState.setValue(layoutCoordinates);
         return Unit.INSTANCE;
     }
@@ -63,8 +57,8 @@ public final class TooltipKt$TooltipBox$wrappedContent$1 implements Function2<Co
         final MutableState<LayoutCoordinates> mutableState = this.$anchorBounds;
         Object rememberedValue = composer.rememberedValue();
         if (rememberedValue == Composer.Companion.getEmpty()) {
-            rememberedValue = new Function1() { // from class: androidx.compose.material3.TooltipKt$TooltipBox$wrappedContent$1$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function1
+            rememberedValue = new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return TooltipKt$TooltipBox$wrappedContent$1.invoke$lambda$1$lambda$0(MutableState.this, (LayoutCoordinates) obj);
                 }

@@ -5,7 +5,6 @@ import androidx.media3.common.Metadata;
 import androidx.media3.common.MimeTypes;
 import java.util.Arrays;
 import java.util.Objects;
-/* loaded from: classes3.dex */
 public final class EventMessage implements Metadata.Entry {
     public static final String ID3_SCHEME_ID_AOM = "https://aomedia.org/emsg/ID3";
     private static final String ID3_SCHEME_ID_APPLE = "https://developer.apple.com/streaming/emsg-id3";
@@ -27,7 +26,7 @@ public final class EventMessage implements Metadata.Entry {
         this.messageData = bArr;
     }
 
-    @Override // androidx.media3.common.Metadata.Entry
+    @Override
     public Format getWrappedMetadataFormat() {
         String str = this.schemeIdUri;
         str.hashCode();
@@ -63,7 +62,7 @@ public final class EventMessage implements Metadata.Entry {
         }
     }
 
-    @Override // androidx.media3.common.Metadata.Entry
+    @Override
     public byte[] getWrappedMetadataBytes() {
         if (getWrappedMetadataFormat() != null) {
             return this.messageData;

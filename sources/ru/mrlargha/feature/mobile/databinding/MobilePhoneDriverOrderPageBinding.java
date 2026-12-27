@@ -9,7 +9,6 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.mobile.R;
-/* loaded from: classes6.dex */
 public final class MobilePhoneDriverOrderPageBinding implements ViewBinding {
     public final ConstraintLayout driverAcceptButton;
     public final TextView driverAcceptButtonText;
@@ -55,7 +54,7 @@ public final class MobilePhoneDriverOrderPageBinding implements ViewBinding {
         this.mpDriverOrderPage = constraintLayout7;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

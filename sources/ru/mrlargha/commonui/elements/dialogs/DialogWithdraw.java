@@ -49,9 +49,7 @@ import ru.mrlargha.commonui.databinding.DialogWithdrawBinding;
 import ru.mrlargha.commonui.utils.MapperKt;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
 import ru.mrlargha.commonui.utils.ui.money.MoneyElementKt;
-/* compiled from: DialogWithdraw.kt */
 @Metadata(d1 = {"\u0000r\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0010\t\n\u0002\b\u0010\u0018\u0000 ?2\u00020\u0001:\u0001?BO\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\u0006\u0010\b\u001a\u00020\u0007\u0012\u0006\u0010\t\u001a\u00020\u0007\u0012\u0006\u0010\n\u001a\u00020\u0007\u0012\u0006\u0010\u000b\u001a\u00020\f\u0012\u0006\u0010\r\u001a\u00020\u0005\u0012\u0006\u0010\u000e\u001a\u00020\u000f¢\u0006\u0004\b\u0010\u0010\u0011J\u0006\u0010\u001f\u001a\u00020\u000fJ\b\u0010 \u001a\u00020!H\u0002J$\u0010\"\u001a\u00020!*\u00020#2\u0006\u0010$\u001a\u00020#2\u0006\u0010%\u001a\u00020&2\b\b\u0002\u0010'\u001a\u00020\fJ\u001e\u0010(\u001a\u00020!*\u00020#2\u0006\u0010%\u001a\u00020&2\b\b\u0002\u0010'\u001a\u00020\fH\u0002J \u0010)\u001a\u00020!*\u00020&2\b\b\u0002\u0010*\u001a\u00020\u00052\b\b\u0002\u0010'\u001a\u00020\fH\u0002J \u0010+\u001a\u00020!*\u00020&2\b\b\u0002\u0010,\u001a\u00020\u00052\b\b\u0002\u0010'\u001a\u00020\fH\u0002J\f\u0010-\u001a\u00020\f*\u00020&H\u0002J\u0016\u0010.\u001a\u00020!*\u00020&2\b\b\u0002\u0010'\u001a\u00020\fH\u0002J\f\u0010/\u001a\u000200*\u00020&H\u0002J\b\u00101\u001a\u000200H\u0002J\u0014\u00102\u001a\u00020!*\u00020&2\u0006\u00103\u001a\u000200H\u0002J\f\u00104\u001a\u00020!*\u00020&H\u0002J\u0014\u00105\u001a\u00020!*\u00020&2\u0006\u00106\u001a\u00020#H\u0002J\f\u00107\u001a\u00020!*\u00020&H\u0002J\u001c\u00108\u001a\u00020\f*\u00020&2\u0006\u0010$\u001a\u00020#2\u0006\u00109\u001a\u00020#H\u0002J\u0010\u0010:\u001a\u00020!2\u0006\u0010;\u001a\u00020\u000fH\u0002J\u000e\u0010<\u001a\u00020!2\u0006\u0010=\u001a\u00020\fJ\b\u0010>\u001a\u00020!H\u0002R\u000e\u0010\u000b\u001a\u00020\fX\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010\u0012\u001a\n \u0014*\u0004\u0018\u00010\u00130\u0013X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0015\u001a\u00020\u0016X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0017\u001a\u00020\fX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0018\u001a\u00020\u0019X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u001a\u001a\u0004\u0018\u00010\u001bX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u001c\u001a\u0004\u0018\u00010\u001bX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u001d\u001a\u0004\u0018\u00010\u001eX\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006@"}, d2 = {"Lru/mrlargha/commonui/elements/dialogs/DialogWithdraw;", "Lru/mrlargha/commonui/elements/dialogs/AbstractDialog;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "caption", "Landroid/text/SpannableString;", "info", "leftButtonText", "rightButtonText", "passwordMode", "", "sampDialogId", "hintInput", "", "<init>", "(Landroid/app/Activity;ILandroid/text/SpannableString;Landroid/text/SpannableString;Landroid/text/SpannableString;Landroid/text/SpannableString;ZILjava/lang/String;)V", "dialogLayout", "Landroid/view/View;", "kotlin.jvm.PlatformType", "binding", "Lru/mrlargha/commonui/databinding/DialogWithdrawBinding;", "isKeyboardShowing", "scope", "Lkotlinx/coroutines/CoroutineScope;", "plusJob", "Lkotlinx/coroutines/Job;", "minusJob", "limits", "Lru/mrlargha/commonui/elements/dialogs/DialogWithdrawLimit;", "getInputCost", "setupListeners", "", "onClickPlus", "Lru/mrlargha/commonui/utils/ui/CustomCardView;", "btnMinus", "et", "Landroid/widget/EditText;", "isDouble", "onClickMinus", "minusOne", "minusCount", "plusOne", "plusCount", "checkIsZero", "setFilter", "getMoneyValue", "", "getMaxMoney", "setMoneyValue", "value", "setMoneyIconSize", "setFocus", "cardView", "setLimit", "checkValidate", "customFieldLayout", "savePassword", HintConstants.AUTOFILL_HINT_NEW_PASSWORD, "checkActiveButton", AppMeasurementSdk.ConditionalUserProperty.ACTIVE, "checkEtValidates", "Companion", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class DialogWithdraw extends AbstractDialog {
     private static final long DEFAULT_MAX_MONEY = 999999999999L;
     public static final String PASSWORD_SP_NAME = "PASSWORD_SP_FIELD";
@@ -67,11 +65,9 @@ public final class DialogWithdraw extends AbstractDialog {
     public static final Companion Companion = new Companion(null);
     private static final Map<Integer, String> inputHistory = new LinkedHashMap();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void lambda$0$0(View view) {
+    static final void lambda$0$0(View view) {
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public DialogWithdraw(final Activity targetActivity, int i, SpannableString caption, SpannableString info, SpannableString leftButtonText, SpannableString rightButtonText, boolean z, final int i2, String hintInput) {
         super(targetActivity, i, i2);
         Intrinsics.checkNotNullParameter(targetActivity, "targetActivity");
@@ -98,14 +94,14 @@ public final class DialogWithdraw extends AbstractDialog {
         Intrinsics.checkNotNullExpressionValue(dialogLayout, "dialogLayout");
         SAMPUIElement.addViewToConstraintLayout$default(this, dialogLayout, -2, -2, false, 8, null);
         setPosition(SAMPUIElement.PositionType.CENTER, 0, 0);
-        bind.getRoot().setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.dialogs.DialogWithdraw$$ExternalSyntheticLambda0
-            @Override // android.view.View.OnClickListener
+        bind.getRoot().setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 DialogWithdraw.lambda$0$0(view);
             }
         });
-        dialogLayout.getViewTreeObserver().addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() { // from class: ru.mrlargha.commonui.elements.dialogs.DialogWithdraw$$ExternalSyntheticLambda1
-            @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
+        dialogLayout.getViewTreeObserver().addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() {
+            @Override
             public final void onGlobalLayout() {
                 DialogWithdraw.lambda$0$1(DialogWithdraw.this);
             }
@@ -119,8 +115,8 @@ public final class DialogWithdraw extends AbstractDialog {
             bind.buttons.button1.setVisibility(8);
         } else {
             bind.buttons.tvAccept.setText(spannableString);
-            bind.buttons.button1.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.dialogs.DialogWithdraw$$ExternalSyntheticLambda2
-                @Override // android.view.View.OnClickListener
+            bind.buttons.button1.setOnClickListener(new View.OnClickListener() {
+                @Override
                 public final void onClick(View view) {
                     DialogWithdraw.lambda$0$2(targetActivity, this, i2, view);
                 }
@@ -131,15 +127,15 @@ public final class DialogWithdraw extends AbstractDialog {
             bind.buttons.button2.setVisibility(8);
         } else {
             bind.buttons.tvCancel.setText(spannableString2);
-            bind.buttons.button2.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.dialogs.DialogWithdraw$$ExternalSyntheticLambda3
-                @Override // android.view.View.OnClickListener
+            bind.buttons.button2.setOnClickListener(new View.OnClickListener() {
+                @Override
                 public final void onClick(View view) {
                     DialogWithdraw.lambda$0$3(targetActivity, this, i2, view);
                 }
             });
         }
-        bind.btnCancel.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.dialogs.DialogWithdraw$$ExternalSyntheticLambda4
-            @Override // android.view.View.OnClickListener
+        bind.btnCancel.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 DialogWithdraw.lambda$0$4(targetActivity, this, i2, view);
             }
@@ -147,8 +143,7 @@ public final class DialogWithdraw extends AbstractDialog {
         setupListeners();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void lambda$0$1(DialogWithdraw dialogWithdraw) {
+    static final void lambda$0$1(DialogWithdraw dialogWithdraw) {
         Rect rect = new Rect();
         dialogWithdraw.dialogLayout.getWindowVisibleDisplayFrame(rect);
         int height = dialogWithdraw.dialogLayout.getRootView().getRootView().getHeight();
@@ -167,8 +162,7 @@ public final class DialogWithdraw extends AbstractDialog {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void lambda$0$2(Activity activity, DialogWithdraw dialogWithdraw, int i, View view) {
+    static final void lambda$0$2(Activity activity, DialogWithdraw dialogWithdraw, int i, View view) {
         SAMPUIElement.Companion.hideKeyboard(activity);
         if (!dialogWithdraw.passwordMode) {
             Intrinsics.checkNotNull(activity, "null cannot be cast to non-null type ru.mrlargha.commonui.elements.dialogs.IAutocompleteStateProvider");
@@ -183,15 +177,13 @@ public final class DialogWithdraw extends AbstractDialog {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void lambda$0$3(Activity activity, DialogWithdraw dialogWithdraw, int i, View view) {
+    static final void lambda$0$3(Activity activity, DialogWithdraw dialogWithdraw, int i, View view) {
         SAMPUIElement.Companion.hideKeyboard(activity);
         dialogWithdraw.getNotifier().onDialogResponseWrapper(i, 0, -1, StringsKt.encodeToByteArray(dialogWithdraw.getInputCost()));
         dialogWithdraw.getNotifier().destroyDialog();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void lambda$0$4(Activity activity, DialogWithdraw dialogWithdraw, int i, View view) {
+    static final void lambda$0$4(Activity activity, DialogWithdraw dialogWithdraw, int i, View view) {
         SAMPUIElement.Companion.hideKeyboard(activity);
         dialogWithdraw.getNotifier().onDialogResponseWrapper(i, 0, -1, StringsKt.encodeToByteArray(dialogWithdraw.getInputCost()));
         dialogWithdraw.getNotifier().destroyDialog();
@@ -233,16 +225,16 @@ public final class DialogWithdraw extends AbstractDialog {
         setMoneyIconSize(etMoney6);
         EditText etMoney7 = dialogWithdrawBinding.etMoney;
         Intrinsics.checkNotNullExpressionValue(etMoney7, "etMoney");
-        etMoney7.addTextChangedListener(new TextWatcher() { // from class: ru.mrlargha.commonui.elements.dialogs.DialogWithdraw$setupListeners$lambda$0$$inlined$addTextChangedListener$default$1
-            @Override // android.text.TextWatcher
+        etMoney7.addTextChangedListener(new TextWatcher() {
+            @Override
             public void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
             }
 
-            @Override // android.text.TextWatcher
+            @Override
             public void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
             }
 
-            @Override // android.text.TextWatcher
+            @Override
             public void afterTextChanged(Editable editable) {
                 DialogWithdraw.this.checkEtValidates();
             }
@@ -250,7 +242,7 @@ public final class DialogWithdraw extends AbstractDialog {
         checkEtValidates();
     }
 
-    public static /* synthetic */ void onClickPlus$default(DialogWithdraw dialogWithdraw, CustomCardView customCardView, CustomCardView customCardView2, EditText editText, boolean z, int i, Object obj) {
+    public static void onClickPlus$default(DialogWithdraw dialogWithdraw, CustomCardView customCardView, CustomCardView customCardView2, EditText editText, boolean z, int i, Object obj) {
         if ((i & 4) != 0) {
             z = false;
         }
@@ -262,16 +254,15 @@ public final class DialogWithdraw extends AbstractDialog {
         Intrinsics.checkNotNullParameter(btnMinus, "btnMinus");
         Intrinsics.checkNotNullParameter(et, "et");
         final Ref.BooleanRef booleanRef = new Ref.BooleanRef();
-        customCardView.setOnTouchListener(new View.OnTouchListener() { // from class: ru.mrlargha.commonui.elements.dialogs.DialogWithdraw$$ExternalSyntheticLambda9
-            @Override // android.view.View.OnTouchListener
+        customCardView.setOnTouchListener(new View.OnTouchListener() {
+            @Override
             public final boolean onTouch(View view, MotionEvent motionEvent) {
                 return DialogWithdraw.onClickPlus$lambda$0(Ref.BooleanRef.this, this, et, z, btnMinus, view, motionEvent);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean onClickPlus$lambda$0(Ref.BooleanRef booleanRef, DialogWithdraw dialogWithdraw, EditText editText, boolean z, CustomCardView customCardView, View view, MotionEvent motionEvent) {
+    static final boolean onClickPlus$lambda$0(Ref.BooleanRef booleanRef, DialogWithdraw dialogWithdraw, EditText editText, boolean z, CustomCardView customCardView, View view, MotionEvent motionEvent) {
         Job launch$default;
         int action = motionEvent.getAction();
         if (action == 0) {
@@ -307,7 +298,7 @@ public final class DialogWithdraw extends AbstractDialog {
         }
     }
 
-    static /* synthetic */ void onClickMinus$default(DialogWithdraw dialogWithdraw, CustomCardView customCardView, EditText editText, boolean z, int i, Object obj) {
+    static void onClickMinus$default(DialogWithdraw dialogWithdraw, CustomCardView customCardView, EditText editText, boolean z, int i, Object obj) {
         if ((i & 2) != 0) {
             z = false;
         }
@@ -317,16 +308,15 @@ public final class DialogWithdraw extends AbstractDialog {
     private final void onClickMinus(final CustomCardView customCardView, final EditText editText, final boolean z) {
         CustomCardView.changeValidate$default(customCardView, checkIsZero(editText), 0.0f, 2, null);
         final Ref.BooleanRef booleanRef = new Ref.BooleanRef();
-        customCardView.setOnTouchListener(new View.OnTouchListener() { // from class: ru.mrlargha.commonui.elements.dialogs.DialogWithdraw$$ExternalSyntheticLambda8
-            @Override // android.view.View.OnTouchListener
+        customCardView.setOnTouchListener(new View.OnTouchListener() {
+            @Override
             public final boolean onTouch(View view, MotionEvent motionEvent) {
                 return DialogWithdraw.onClickMinus$lambda$0(Ref.BooleanRef.this, this, editText, z, customCardView, view, motionEvent);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean onClickMinus$lambda$0(Ref.BooleanRef booleanRef, DialogWithdraw dialogWithdraw, EditText editText, boolean z, CustomCardView customCardView, View view, MotionEvent motionEvent) {
+    static final boolean onClickMinus$lambda$0(Ref.BooleanRef booleanRef, DialogWithdraw dialogWithdraw, EditText editText, boolean z, CustomCardView customCardView, View view, MotionEvent motionEvent) {
         Job launch$default;
         int action = motionEvent.getAction();
         if (action == 0) {
@@ -362,7 +352,7 @@ public final class DialogWithdraw extends AbstractDialog {
         }
     }
 
-    static /* synthetic */ void minusOne$default(DialogWithdraw dialogWithdraw, EditText editText, int i, boolean z, int i2, Object obj) {
+    static void minusOne$default(DialogWithdraw dialogWithdraw, EditText editText, int i, boolean z, int i2, Object obj) {
         if ((i2 & 1) != 0) {
             i = 1;
         }
@@ -372,7 +362,6 @@ public final class DialogWithdraw extends AbstractDialog {
         dialogWithdraw.minusOne(editText, i, z);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void minusOne(EditText editText, int i, boolean z) {
         if (z) {
             Float floatOrNull = StringsKt.toFloatOrNull(editText.getText().toString());
@@ -422,7 +411,7 @@ public final class DialogWithdraw extends AbstractDialog {
         }
     }
 
-    static /* synthetic */ void plusOne$default(DialogWithdraw dialogWithdraw, EditText editText, int i, boolean z, int i2, Object obj) {
+    static void plusOne$default(DialogWithdraw dialogWithdraw, EditText editText, int i, boolean z, int i2, Object obj) {
         if ((i2 & 1) != 0) {
             i = 1;
         }
@@ -432,7 +421,6 @@ public final class DialogWithdraw extends AbstractDialog {
         dialogWithdraw.plusOne(editText, i, z);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void plusOne(EditText editText, int i, boolean z) {
         if (z) {
             Float floatOrNull = StringsKt.toFloatOrNull(editText.getText().toString());
@@ -479,12 +467,11 @@ public final class DialogWithdraw extends AbstractDialog {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final boolean checkIsZero(EditText editText) {
         return getMoneyValue(editText) != 0;
     }
 
-    static /* synthetic */ void setFilter$default(DialogWithdraw dialogWithdraw, EditText editText, boolean z, int i, Object obj) {
+    static void setFilter$default(DialogWithdraw dialogWithdraw, EditText editText, boolean z, int i, Object obj) {
         if ((i & 1) != 0) {
             z = false;
         }
@@ -492,8 +479,8 @@ public final class DialogWithdraw extends AbstractDialog {
     }
 
     private final void setFilter(EditText editText, final boolean z) {
-        InputFilter inputFilter = new InputFilter() { // from class: ru.mrlargha.commonui.elements.dialogs.DialogWithdraw$$ExternalSyntheticLambda5
-            @Override // android.text.InputFilter
+        InputFilter inputFilter = new InputFilter() {
+            @Override
             public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
                 return DialogWithdraw.setFilter$lambda$0(z, this, charSequence, i, i2, spanned, i3, i4);
             }
@@ -503,8 +490,7 @@ public final class DialogWithdraw extends AbstractDialog {
         editText.setFilters((InputFilter[]) ArraysKt.plus(filters, inputFilter));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final CharSequence setFilter$lambda$0(boolean z, DialogWithdraw dialogWithdraw, CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
+    static final CharSequence setFilter$lambda$0(boolean z, DialogWithdraw dialogWithdraw, CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
         String sb = new StringBuilder(spanned).replace(i3, i4, charSequence.subSequence(i, i2).toString()).toString();
         Intrinsics.checkNotNullExpressionValue(sb, "toString(...)");
         String str = null;
@@ -553,16 +539,15 @@ public final class DialogWithdraw extends AbstractDialog {
     }
 
     private final void setFocus(EditText editText, final CustomCardView customCardView) {
-        editText.setOnFocusChangeListener(new View.OnFocusChangeListener() { // from class: ru.mrlargha.commonui.elements.dialogs.DialogWithdraw$$ExternalSyntheticLambda6
-            @Override // android.view.View.OnFocusChangeListener
+        editText.setOnFocusChangeListener(new View.OnFocusChangeListener() {
+            @Override
             public final void onFocusChange(View view, boolean z) {
                 DialogWithdraw.setFocus$lambda$0(CustomCardView.this, this, view, z);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void setFocus$lambda$0(CustomCardView customCardView, DialogWithdraw dialogWithdraw, View view, boolean z) {
+    static final void setFocus$lambda$0(CustomCardView customCardView, DialogWithdraw dialogWithdraw, View view, boolean z) {
         Log.d(TAG, "setFocus: " + z);
         if (z) {
             customCardView.setBorder(Color.parseColor("#FFF600"));
@@ -580,16 +565,15 @@ public final class DialogWithdraw extends AbstractDialog {
     }
 
     private final void setLimit(EditText editText) {
-        editText.setOnEditorActionListener(new TextView.OnEditorActionListener() { // from class: ru.mrlargha.commonui.elements.dialogs.DialogWithdraw$$ExternalSyntheticLambda7
-            @Override // android.widget.TextView.OnEditorActionListener
+        editText.setOnEditorActionListener(new TextView.OnEditorActionListener() {
+            @Override
             public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
                 return DialogWithdraw.setLimit$lambda$0(DialogWithdraw.this, textView, i, keyEvent);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean setLimit$lambda$0(DialogWithdraw dialogWithdraw, TextView textView, int i, KeyEvent keyEvent) {
+    static final boolean setLimit$lambda$0(DialogWithdraw dialogWithdraw, TextView textView, int i, KeyEvent keyEvent) {
         if (i == 6) {
             dialogWithdraw.checkEtValidates();
             Job job = dialogWithdraw.plusJob;
@@ -677,7 +661,6 @@ public final class DialogWithdraw extends AbstractDialog {
         this.binding.buttons.button1.setEnabled(false);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void checkEtValidates() {
         EditText etMoney = this.binding.etMoney;
         Intrinsics.checkNotNullExpressionValue(etMoney, "etMoney");
@@ -688,11 +671,9 @@ public final class DialogWithdraw extends AbstractDialog {
         checkValidate(etMoney, btnMinus, cardViewMoney);
     }
 
-    /* compiled from: DialogWithdraw.kt */
     @Metadata(d1 = {"\u0000$\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\t\n\u0002\b\u0002\n\u0002\u0010%\n\u0002\u0010\b\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u001a\u0010\t\u001a\u000e\u0012\u0004\u0012\u00020\u000b\u0012\u0004\u0012\u00020\u00050\nX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\f"}, d2 = {"Lru/mrlargha/commonui/elements/dialogs/DialogWithdraw$Companion;", "", "<init>", "()V", "TAG", "", "DEFAULT_MAX_MONEY", "", "PASSWORD_SP_NAME", "inputHistory", "", "", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

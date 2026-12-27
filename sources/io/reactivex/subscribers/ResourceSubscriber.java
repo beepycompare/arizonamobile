@@ -9,7 +9,6 @@ import io.reactivex.internal.util.EndConsumerHelper;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public abstract class ResourceSubscriber<T> implements FlowableSubscriber<T>, Disposable {
     private final AtomicReference<Subscription> upstream = new AtomicReference<>();
     private final ListCompositeDisposable resources = new ListCompositeDisposable();
@@ -20,7 +19,7 @@ public abstract class ResourceSubscriber<T> implements FlowableSubscriber<T>, Di
         this.resources.add(disposable);
     }
 
-    @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+    @Override
     public final void onSubscribe(Subscription subscription) {
         if (EndConsumerHelper.setOnce(this.upstream, subscription, getClass())) {
             long andSet = this.missedRequested.getAndSet(0L);
@@ -39,14 +38,14 @@ public abstract class ResourceSubscriber<T> implements FlowableSubscriber<T>, Di
         SubscriptionHelper.deferredRequest(this.upstream, this.missedRequested, j);
     }
 
-    @Override // io.reactivex.disposables.Disposable
+    @Override
     public final void dispose() {
         if (SubscriptionHelper.cancel(this.upstream)) {
             this.resources.dispose();
         }
     }
 
-    @Override // io.reactivex.disposables.Disposable
+    @Override
     public final boolean isDisposed() {
         return this.upstream.get() == SubscriptionHelper.CANCELLED;
     }

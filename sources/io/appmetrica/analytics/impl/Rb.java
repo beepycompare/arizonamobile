@@ -5,21 +5,18 @@ import io.appmetrica.analytics.logger.appmetrica.internal.PublicLogger;
 import java.lang.ref.WeakReference;
 import java.util.Map;
 import java.util.Set;
-/* loaded from: classes5.dex */
 public final class Rb implements Runnable {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final WeakReference f749a;
+    public final WeakReference f748a;
     public final WeakReference b;
 
     public Rb(Handler handler, V2 v2) {
-        this.f749a = new WeakReference(handler);
+        this.f748a = new WeakReference(handler);
         this.b = new WeakReference(v2);
     }
 
-    @Override // java.lang.Runnable
+    @Override
     public final void run() {
-        Handler handler = (Handler) this.f749a.get();
+        Handler handler = (Handler) this.f748a.get();
         V2 v2 = (V2) this.b.get();
         if (handler == null || v2 == null) {
             return;
@@ -27,13 +24,13 @@ public final class Rb implements Runnable {
         boolean f = v2.b.f();
         if (!f) {
             PublicLogger publicLogger = v2.c;
-            Set set = Q9.f733a;
+            Set set = Q9.f732a;
             Db db = Db.EVENT_TYPE_UNDEFINED;
-            C0182d4 c0182d4 = new C0182d4("", "", 3, 0, publicLogger);
+            C0183d4 c0183d4 = new C0183d4("", "", 3, 0, publicLogger);
             Qi qi = v2.h;
             Zh zh = v2.b;
             qi.getClass();
-            qi.a(Qi.a(c0182d4, zh), zh, 1, (Map) null);
+            qi.a(Qi.a(c0183d4, zh), zh, 1, (Map) null);
         }
         if (f) {
             return;

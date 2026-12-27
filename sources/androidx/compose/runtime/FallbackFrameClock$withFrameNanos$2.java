@@ -12,30 +12,24 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.DelayKt;
-/* JADX INFO: Add missing generic type declarations: [R] */
-/* compiled from: MonotonicFrameClock.android.kt */
 @Metadata(d1 = {"\u0000\b\n\u0002\b\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u0002H\u0001\"\u0004\b\u0000\u0010\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "R", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 1, 0}, xi = 48)
 @DebugMetadata(c = "androidx.compose.runtime.FallbackFrameClock$withFrameNanos$2", f = "MonotonicFrameClock.android.kt", i = {}, l = {40}, m = "invokeSuspend", n = {}, s = {}, v = 1)
-/* loaded from: classes.dex */
 final class FallbackFrameClock$withFrameNanos$2<R> extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super R>, Object> {
-    final /* synthetic */ Function1<Long, R> $onFrame;
+    final Function1<Long, R> $onFrame;
     int label;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public FallbackFrameClock$withFrameNanos$2(Function1<? super Long, ? extends R> function1, Continuation<? super FallbackFrameClock$withFrameNanos$2> continuation) {
+    FallbackFrameClock$withFrameNanos$2(Function1<? super Long, ? extends R> function1, Continuation<? super FallbackFrameClock$withFrameNanos$2> continuation) {
         super(2, continuation);
         this.$onFrame = function1;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         return new FallbackFrameClock$withFrameNanos$2(this.$onFrame, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
-    public /* bridge */ /* synthetic */ Object invoke(CoroutineScope coroutineScope, Object obj) {
+    @Override
+    public Object invoke(CoroutineScope coroutineScope, Object obj) {
         return invoke(coroutineScope, (Continuation) ((Continuation) obj));
     }
 
@@ -43,7 +37,7 @@ final class FallbackFrameClock$withFrameNanos$2<R> extends SuspendLambda impleme
         return ((FallbackFrameClock$withFrameNanos$2) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;

@@ -2,9 +2,7 @@ package androidx.compose.material3.tokens;
 
 import androidx.compose.ui.unit.Dp;
 import kotlin.Metadata;
-/* compiled from: OutlinedAutocompleteTokens.kt */
 @Metadata(d1 = {"\u00004\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0010\u0007\n\u0002\b\\\n\u0002\u0018\u0002\n\u0002\b\u0017\bÁ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007R\u0013\u0010\b\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\b\n\u0010\u000bR\u0011\u0010\r\u001a\u00020\u000e¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010R\u0011\u0010\u0011\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0012\u0010\u0007R\u0011\u0010\u0013\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0014\u0010\u0007R\u0011\u0010\u0015\u001a\u00020\u000e¢\u0006\b\n\u0000\u001a\u0004\b\u0016\u0010\u0010R\u0011\u0010\u0017\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0018\u0010\u0007R\u0014\u0010\u0019\u001a\u00020\u001aX\u0086D¢\u0006\b\n\u0000\u001a\u0004\b\u001b\u0010\u000bR\u0011\u0010\u001c\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u001d\u0010\u0007R\u0014\u0010\u001e\u001a\u00020\u001aX\u0086D¢\u0006\b\n\u0000\u001a\u0004\b\u001f\u0010\u000bR\u0011\u0010 \u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b!\u0010\u0007R\u0014\u0010\"\u001a\u00020\u001aX\u0086D¢\u0006\b\n\u0000\u001a\u0004\b#\u0010\u000bR\u0011\u0010$\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b%\u0010\u0007R\u0014\u0010&\u001a\u00020\u001aX\u0086D¢\u0006\b\n\u0000\u001a\u0004\b'\u0010\u000bR\u0013\u0010(\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\b)\u0010\u000bR\u0011\u0010*\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b+\u0010\u0007R\u0014\u0010,\u001a\u00020\u001aX\u0086D¢\u0006\b\n\u0000\u001a\u0004\b-\u0010\u000bR\u0011\u0010.\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b/\u0010\u0007R\u0014\u00100\u001a\u00020\u001aX\u0086D¢\u0006\b\n\u0000\u001a\u0004\b1\u0010\u000bR\u0011\u00102\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b3\u0010\u0007R\u0011\u00104\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b5\u0010\u0007R\u0011\u00106\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b7\u0010\u0007R\u0011\u00108\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b9\u0010\u0007R\u0011\u0010:\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b;\u0010\u0007R\u0011\u0010<\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b=\u0010\u0007R\u0011\u0010>\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b?\u0010\u0007R\u0011\u0010@\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\bA\u0010\u0007R\u0011\u0010B\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\bC\u0010\u0007R\u0011\u0010D\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\bE\u0010\u0007R\u0011\u0010F\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\bG\u0010\u0007R\u0011\u0010H\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\bI\u0010\u0007R\u0011\u0010J\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\bK\u0010\u0007R\u0011\u0010L\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\bM\u0010\u0007R\u0011\u0010N\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\bO\u0010\u0007R\u0011\u0010P\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\bQ\u0010\u0007R\u0011\u0010R\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\bS\u0010\u0007R\u0011\u0010T\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\bU\u0010\u0007R\u0011\u0010V\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\bW\u0010\u0007R\u0011\u0010X\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\bY\u0010\u0007R\u0011\u0010Z\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b[\u0010\u0007R\u0011\u0010\\\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b]\u0010\u0007R\u0011\u0010^\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b_\u0010\u0007R\u0013\u0010`\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\ba\u0010\u000bR\u0011\u0010b\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\bc\u0010\u0007R\u0011\u0010d\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\be\u0010\u0007R\u0011\u0010f\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\bg\u0010\u0007R\u0011\u0010h\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\bi\u0010\u0007R\u0011\u0010j\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\bk\u0010\u0007R\u0011\u0010l\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\bm\u0010\u0007R\u0013\u0010n\u001a\u00020\t¢\u0006\n\n\u0002\u0010\f\u001a\u0004\bo\u0010\u000bR\u0011\u0010p\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\bq\u0010\u0007R\u0011\u0010r\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\bs\u0010\u0007R\u0011\u0010t\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\bu\u0010\u0007R\u0011\u0010v\u001a\u00020w¢\u0006\b\n\u0000\u001a\u0004\bx\u0010yR\u0011\u0010z\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b{\u0010\u0007R\u0011\u0010|\u001a\u00020w¢\u0006\b\n\u0000\u001a\u0004\b}\u0010yR\u0011\u0010~\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u007f\u0010\u0007R\u0015\u0010\u0080\u0001\u001a\u00020\t¢\u0006\u000b\n\u0002\u0010\f\u001a\u0005\b\u0081\u0001\u0010\u000bR\u0013\u0010\u0082\u0001\u001a\u00020\u0005¢\u0006\t\n\u0000\u001a\u0005\b\u0083\u0001\u0010\u0007R\u0015\u0010\u0084\u0001\u001a\u00020\t¢\u0006\u000b\n\u0002\u0010\f\u001a\u0005\b\u0085\u0001\u0010\u000bR\u0013\u0010\u0086\u0001\u001a\u00020\u0005¢\u0006\t\n\u0000\u001a\u0005\b\u0087\u0001\u0010\u0007R\u0013\u0010\u0088\u0001\u001a\u00020w¢\u0006\t\n\u0000\u001a\u0005\b\u0089\u0001\u0010yR\u0013\u0010\u008a\u0001\u001a\u00020\u0005¢\u0006\t\n\u0000\u001a\u0005\b\u008b\u0001\u0010\u0007R\u0015\u0010\u008c\u0001\u001a\u00020\t¢\u0006\u000b\n\u0002\u0010\f\u001a\u0005\b\u008d\u0001\u0010\u000b¨\u0006\u008e\u0001"}, d2 = {"Landroidx/compose/material3/tokens/OutlinedAutocompleteTokens;", "", "<init>", "()V", "MenuContainerColor", "Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;", "getMenuContainerColor", "()Landroidx/compose/material3/tokens/ColorSchemeKeyTokens;", "MenuContainerElevation", "Landroidx/compose/ui/unit/Dp;", "getMenuContainerElevation-D9Ej5fM", "()F", "F", "MenuContainerShape", "Landroidx/compose/material3/tokens/ShapeKeyTokens;", "getMenuContainerShape", "()Landroidx/compose/material3/tokens/ShapeKeyTokens;", "TextFieldCaretColor", "getTextFieldCaretColor", "TextFieldContainerColor", "getTextFieldContainerColor", "TextFieldContainerShape", "getTextFieldContainerShape", "FieldDisabledInputTextColor", "getFieldDisabledInputTextColor", "FieldDisabledInputTextOpacity", "", "getFieldDisabledInputTextOpacity", "FieldDisabledLabelTextColor", "getFieldDisabledLabelTextColor", "FieldDisabledLabelTextOpacity", "getFieldDisabledLabelTextOpacity", "TextFieldDisabledLeadingIconColor", "getTextFieldDisabledLeadingIconColor", "TextFieldDisabledLeadingIconOpacity", "getTextFieldDisabledLeadingIconOpacity", "TextFieldDisabledOutlineColor", "getTextFieldDisabledOutlineColor", "TextFieldDisabledOutlineOpacity", "getTextFieldDisabledOutlineOpacity", "TextFieldDisabledOutlineWidth", "getTextFieldDisabledOutlineWidth-D9Ej5fM", "FieldDisabledSupportingTextColor", "getFieldDisabledSupportingTextColor", "FieldDisabledSupportingTextOpacity", "getFieldDisabledSupportingTextOpacity", "TextFieldDisabledTrailingIconColor", "getTextFieldDisabledTrailingIconColor", "TextFieldDisabledTrailingIconOpacity", "getTextFieldDisabledTrailingIconOpacity", "TextFieldErrorFocusCaretColor", "getTextFieldErrorFocusCaretColor", "FieldErrorFocusInputTextColor", "getFieldErrorFocusInputTextColor", "FieldErrorFocusLabelTextColor", "getFieldErrorFocusLabelTextColor", "TextFieldErrorFocusLeadingIconColor", "getTextFieldErrorFocusLeadingIconColor", "TextFieldErrorFocusOutlineColor", "getTextFieldErrorFocusOutlineColor", "FieldErrorFocusSupportingTextColor", "getFieldErrorFocusSupportingTextColor", "TextFieldErrorFocusTrailingIconColor", "getTextFieldErrorFocusTrailingIconColor", "FieldErrorHoverInputTextColor", "getFieldErrorHoverInputTextColor", "FieldErrorHoverLabelTextColor", "getFieldErrorHoverLabelTextColor", "TextFieldErrorHoverLeadingIconColor", "getTextFieldErrorHoverLeadingIconColor", "TextFieldErrorHoverOutlineColor", "getTextFieldErrorHoverOutlineColor", "FieldErrorHoverSupportingTextColor", "getFieldErrorHoverSupportingTextColor", "TextFieldErrorHoverTrailingIconColor", "getTextFieldErrorHoverTrailingIconColor", "FieldErrorInputTextColor", "getFieldErrorInputTextColor", "FieldErrorLabelTextColor", "getFieldErrorLabelTextColor", "TextFieldErrorLeadingIconColor", "getTextFieldErrorLeadingIconColor", "TextFieldErrorOutlineColor", "getTextFieldErrorOutlineColor", "FieldErrorSupportingTextColor", "getFieldErrorSupportingTextColor", "TextFieldErrorTrailingIconColor", "getTextFieldErrorTrailingIconColor", "FieldFocusInputTextColor", "getFieldFocusInputTextColor", "FieldFocusLabelTextColor", "getFieldFocusLabelTextColor", "TextFieldFocusLeadingIconColor", "getTextFieldFocusLeadingIconColor", "TextFieldFocusOutlineColor", "getTextFieldFocusOutlineColor", "TextFieldFocusOutlineWidth", "getTextFieldFocusOutlineWidth-D9Ej5fM", "FieldFocusSupportingTextColor", "getFieldFocusSupportingTextColor", "TextFieldFocusTrailingIconColor", "getTextFieldFocusTrailingIconColor", "FieldHoverInputTextColor", "getFieldHoverInputTextColor", "FieldHoverLabelTextColor", "getFieldHoverLabelTextColor", "TextFieldHoverLeadingIconColor", "getTextFieldHoverLeadingIconColor", "TextFieldHoverOutlineColor", "getTextFieldHoverOutlineColor", "TextFieldHoverOutlineWidth", "getTextFieldHoverOutlineWidth-D9Ej5fM", "FieldHoverSupportingTextColor", "getFieldHoverSupportingTextColor", "TextFieldHoverTrailingIconColor", "getTextFieldHoverTrailingIconColor", "FieldInputTextColor", "getFieldInputTextColor", "FieldInputTextFont", "Landroidx/compose/material3/tokens/TypographyKeyTokens;", "getFieldInputTextFont", "()Landroidx/compose/material3/tokens/TypographyKeyTokens;", "FieldLabelTextColor", "getFieldLabelTextColor", "FieldLabelTextFont", "getFieldLabelTextFont", "TextFieldLeadingIconColor", "getTextFieldLeadingIconColor", "TextFieldLeadingIconSize", "getTextFieldLeadingIconSize-D9Ej5fM", "TextFieldOutlineColor", "getTextFieldOutlineColor", "TextFieldOutlineWidth", "getTextFieldOutlineWidth-D9Ej5fM", "FieldSupportingTextColor", "getFieldSupportingTextColor", "FieldSupportingTextFont", "getFieldSupportingTextFont", "TextFieldTrailingIconColor", "getTextFieldTrailingIconColor", "TextFieldTrailingIconSize", "getTextFieldTrailingIconSize-D9Ej5fM", "material3"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class OutlinedAutocompleteTokens {
     public static final int $stable = 0;
     public static final OutlinedAutocompleteTokens INSTANCE = new OutlinedAutocompleteTokens();
@@ -80,7 +78,6 @@ public final class OutlinedAutocompleteTokens {
         return MenuContainerColor;
     }
 
-    /* renamed from: getMenuContainerElevation-D9Ej5fM  reason: not valid java name */
     public final float m4024getMenuContainerElevationD9Ej5fM() {
         return MenuContainerElevation;
     }
@@ -133,7 +130,6 @@ public final class OutlinedAutocompleteTokens {
         return TextFieldDisabledOutlineOpacity;
     }
 
-    /* renamed from: getTextFieldDisabledOutlineWidth-D9Ej5fM  reason: not valid java name */
     public final float m4025getTextFieldDisabledOutlineWidthD9Ej5fM() {
         return TextFieldDisabledOutlineWidth;
     }
@@ -246,7 +242,6 @@ public final class OutlinedAutocompleteTokens {
         return TextFieldFocusOutlineColor;
     }
 
-    /* renamed from: getTextFieldFocusOutlineWidth-D9Ej5fM  reason: not valid java name */
     public final float m4026getTextFieldFocusOutlineWidthD9Ej5fM() {
         return TextFieldFocusOutlineWidth;
     }
@@ -275,7 +270,6 @@ public final class OutlinedAutocompleteTokens {
         return TextFieldHoverOutlineColor;
     }
 
-    /* renamed from: getTextFieldHoverOutlineWidth-D9Ej5fM  reason: not valid java name */
     public final float m4027getTextFieldHoverOutlineWidthD9Ej5fM() {
         return TextFieldHoverOutlineWidth;
     }
@@ -308,7 +302,6 @@ public final class OutlinedAutocompleteTokens {
         return TextFieldLeadingIconColor;
     }
 
-    /* renamed from: getTextFieldLeadingIconSize-D9Ej5fM  reason: not valid java name */
     public final float m4028getTextFieldLeadingIconSizeD9Ej5fM() {
         return TextFieldLeadingIconSize;
     }
@@ -317,7 +310,6 @@ public final class OutlinedAutocompleteTokens {
         return TextFieldOutlineColor;
     }
 
-    /* renamed from: getTextFieldOutlineWidth-D9Ej5fM  reason: not valid java name */
     public final float m4029getTextFieldOutlineWidthD9Ej5fM() {
         return TextFieldOutlineWidth;
     }
@@ -334,7 +326,6 @@ public final class OutlinedAutocompleteTokens {
         return TextFieldTrailingIconColor;
     }
 
-    /* renamed from: getTextFieldTrailingIconSize-D9Ej5fM  reason: not valid java name */
     public final float m4030getTextFieldTrailingIconSizeD9Ej5fM() {
         return TextFieldTrailingIconSize;
     }

@@ -15,7 +15,6 @@ import java.lang.reflect.Array;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
-/* loaded from: classes2.dex */
 public class Grid extends VirtualLayout {
     private static final boolean DEBUG_BOXES = false;
     public static final int HORIZONTAL = 0;
@@ -75,9 +74,8 @@ public class Grid extends VirtualLayout {
         this.mSpanIds = new HashSet();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.constraintlayout.widget.VirtualLayout, androidx.constraintlayout.widget.ConstraintHelper
-    public void init(AttributeSet attributeSet) {
+    @Override
+    protected void init(AttributeSet attributeSet) {
         super.init(attributeSet);
         this.mUseViewMeasure = true;
         if (attributeSet != null) {
@@ -142,7 +140,7 @@ public class Grid extends VirtualLayout {
         this.mColumns = i;
     }
 
-    @Override // androidx.constraintlayout.widget.VirtualLayout, androidx.constraintlayout.widget.ConstraintHelper, android.view.View
+    @Override
     public void onAttachedToWindow() {
         super.onAttachedToWindow();
         this.mContainer = (ConstraintLayout) getParent();
@@ -339,7 +337,7 @@ public class Grid extends VirtualLayout {
         return true;
     }
 
-    @Override // androidx.constraintlayout.widget.ConstraintHelper, android.view.View
+    @Override
     public void onDraw(Canvas canvas) {
         super.onDraw(canvas);
         if (isInEditMode()) {

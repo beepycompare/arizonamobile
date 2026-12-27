@@ -4,41 +4,43 @@ import java.util.Date;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.locks.Condition;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 abstract class ForwardingCondition implements Condition {
     abstract Condition delegate();
 
-    @Override // java.util.concurrent.locks.Condition
+    ForwardingCondition() {
+    }
+
+    @Override
     public void await() throws InterruptedException {
         delegate().await();
     }
 
-    @Override // java.util.concurrent.locks.Condition
+    @Override
     public boolean await(long time, TimeUnit unit) throws InterruptedException {
         return delegate().await(time, unit);
     }
 
-    @Override // java.util.concurrent.locks.Condition
+    @Override
     public void awaitUninterruptibly() {
         delegate().awaitUninterruptibly();
     }
 
-    @Override // java.util.concurrent.locks.Condition
+    @Override
     public long awaitNanos(long nanosTimeout) throws InterruptedException {
         return delegate().awaitNanos(nanosTimeout);
     }
 
-    @Override // java.util.concurrent.locks.Condition
+    @Override
     public boolean awaitUntil(Date deadline) throws InterruptedException {
         return delegate().awaitUntil(deadline);
     }
 
-    @Override // java.util.concurrent.locks.Condition
+    @Override
     public void signal() {
         delegate().signal();
     }
 
-    @Override // java.util.concurrent.locks.Condition
+    @Override
     public void signalAll() {
         delegate().signalAll();
     }

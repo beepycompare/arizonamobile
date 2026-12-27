@@ -12,7 +12,6 @@ import java.util.NoSuchElementException;
 import java.util.concurrent.Semaphore;
 import java.util.concurrent.atomic.AtomicReference;
 import org.reactivestreams.Publisher;
-/* loaded from: classes5.dex */
 public final class BlockingFlowableLatest<T> implements Iterable<T> {
     final Publisher<? extends T> source;
 
@@ -20,28 +19,27 @@ public final class BlockingFlowableLatest<T> implements Iterable<T> {
         this.source = publisher;
     }
 
-    @Override // java.lang.Iterable
+    @Override
     public Iterator<T> iterator() {
         LatestSubscriberIterator latestSubscriberIterator = new LatestSubscriberIterator();
         Flowable.fromPublisher(this.source).materialize().subscribe((FlowableSubscriber<? super Notification<T>>) latestSubscriberIterator);
         return latestSubscriberIterator;
     }
 
-    /* loaded from: classes5.dex */
     static final class LatestSubscriberIterator<T> extends DisposableSubscriber<Notification<T>> implements Iterator<T> {
         Notification<T> iteratorNotification;
         final Semaphore notify = new Semaphore(0);
         final AtomicReference<Notification<T>> value = new AtomicReference<>();
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
         }
 
         LatestSubscriberIterator() {
         }
 
-        @Override // org.reactivestreams.Subscriber
-        public /* bridge */ /* synthetic */ void onNext(Object obj) {
+        @Override
+        public void onNext(Object obj) {
             onNext((Notification) ((Notification) obj));
         }
 
@@ -51,12 +49,12 @@ public final class BlockingFlowableLatest<T> implements Iterable<T> {
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             RxJavaPlugins.onError(th);
         }
 
-        @Override // java.util.Iterator
+        @Override
         public boolean hasNext() {
             Notification<T> notification = this.iteratorNotification;
             if (notification != null && notification.isOnError()) {
@@ -81,7 +79,7 @@ public final class BlockingFlowableLatest<T> implements Iterable<T> {
             return this.iteratorNotification.isOnNext();
         }
 
-        @Override // java.util.Iterator
+        @Override
         public T next() {
             if (hasNext() && this.iteratorNotification.isOnNext()) {
                 T value = this.iteratorNotification.getValue();
@@ -91,7 +89,7 @@ public final class BlockingFlowableLatest<T> implements Iterable<T> {
             throw new NoSuchElementException();
         }
 
-        @Override // java.util.Iterator
+        @Override
         public void remove() {
             throw new UnsupportedOperationException("Read-only iterator.");
         }

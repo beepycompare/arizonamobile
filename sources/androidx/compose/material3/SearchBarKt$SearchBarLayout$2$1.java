@@ -24,19 +24,15 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.math.MathKt;
 import kotlin.ranges.RangesKt;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: SearchBar.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class SearchBarKt$SearchBarLayout$2$1 implements MeasurePolicy {
-    final /* synthetic */ Animatable<Float, AnimationVector1D> $animationProgress;
-    final /* synthetic */ MutableState<BackEventCompat> $currentBackEvent;
-    final /* synthetic */ MutableFloatState $finalBackProgress;
-    final /* synthetic */ MutableState<BackEventCompat> $firstBackEvent;
-    final /* synthetic */ MutableWindowInsets $unconsumedInsets;
+final class SearchBarKt$SearchBarLayout$2$1 implements MeasurePolicy {
+    final Animatable<Float, AnimationVector1D> $animationProgress;
+    final MutableState<BackEventCompat> $currentBackEvent;
+    final MutableFloatState $finalBackProgress;
+    final MutableState<BackEventCompat> $firstBackEvent;
+    final MutableWindowInsets $unconsumedInsets;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public SearchBarKt$SearchBarLayout$2$1(Animatable<Float, AnimationVector1D> animatable, MutableWindowInsets mutableWindowInsets, MutableState<BackEventCompat> mutableState, MutableFloatState mutableFloatState, MutableState<BackEventCompat> mutableState2) {
+    SearchBarKt$SearchBarLayout$2$1(Animatable<Float, AnimationVector1D> animatable, MutableWindowInsets mutableWindowInsets, MutableState<BackEventCompat> mutableState, MutableFloatState mutableFloatState, MutableState<BackEventCompat> mutableState2) {
         this.$animationProgress = animatable;
         this.$unconsumedInsets = mutableWindowInsets;
         this.$currentBackEvent = mutableState;
@@ -44,8 +40,7 @@ public final class SearchBarKt$SearchBarLayout$2$1 implements MeasurePolicy {
         this.$firstBackEvent = mutableState2;
     }
 
-    @Override // androidx.compose.ui.layout.MeasurePolicy
-    /* renamed from: measure-3p2s80s */
+    @Override
     public final MeasureResult mo41measure3p2s80s(final MeasureScope measureScope, List<? extends Measurable> list, final long j) {
         Measurable measurable;
         final float calculatePredictiveBackMultiplier;
@@ -113,8 +108,8 @@ public final class SearchBarKt$SearchBarLayout$2$1 implements MeasurePolicy {
                         }
                         final MutableState<BackEventCompat> mutableState = this.$currentBackEvent;
                         final MutableState<BackEventCompat> mutableState2 = this.$firstBackEvent;
-                        return MeasureScope.layout$default(measureScope, width, lerp4, null, new Function1() { // from class: androidx.compose.material3.SearchBarKt$SearchBarLayout$2$1$$ExternalSyntheticLambda0
-                            @Override // kotlin.jvm.functions.Function1
+                        return MeasureScope.layout$default(measureScope, width, lerp4, null, new Function1() {
+                            @Override
                             public final Object invoke(Object obj) {
                                 return SearchBarKt$SearchBarLayout$2$1.measure_3p2s80s$lambda$3(MeasureScope.this, j, mutableState, floatValue, calculatePredictiveBackMultiplier, mutableState2, lerp4, mo6818measureBRTryo02, lerp5, mo6818measureBRTryo0, top, placeable, lerp6, (Placeable.PlacementScope) obj);
                             }
@@ -135,8 +130,7 @@ public final class SearchBarKt$SearchBarLayout$2$1 implements MeasurePolicy {
         throw new KotlinNothingValueException();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit measure_3p2s80s$lambda$3(MeasureScope measureScope, long j, MutableState mutableState, float f, float f2, MutableState mutableState2, int i, Placeable placeable, int i2, Placeable placeable2, int i3, Placeable placeable3, int i4, Placeable.PlacementScope placementScope) {
+    static final Unit measure_3p2s80s$lambda$3(MeasureScope measureScope, long j, MutableState mutableState, float f, float f2, MutableState mutableState2, int i, Placeable placeable, int i2, Placeable placeable2, int i3, Placeable placeable3, int i4, Placeable.PlacementScope placementScope) {
         float f3;
         int m2881calculatePredictiveBackOffsetXrOvwMX4;
         float f4;

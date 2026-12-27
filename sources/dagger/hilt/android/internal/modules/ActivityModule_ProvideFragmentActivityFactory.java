@@ -5,7 +5,6 @@ import androidx.fragment.app.FragmentActivity;
 import dagger.internal.Factory;
 import dagger.internal.Preconditions;
 import dagger.internal.Provider;
-/* loaded from: classes5.dex */
 public final class ActivityModule_ProvideFragmentActivityFactory implements Factory<FragmentActivity> {
     private final Provider<Activity> activityProvider;
 
@@ -13,7 +12,7 @@ public final class ActivityModule_ProvideFragmentActivityFactory implements Fact
         this.activityProvider = activityProvider;
     }
 
-    @Override // javax.inject.Provider, jakarta.inject.Provider
+    @Override
     public FragmentActivity get() {
         return provideFragmentActivity(this.activityProvider.get());
     }

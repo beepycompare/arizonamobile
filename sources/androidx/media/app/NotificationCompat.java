@@ -10,12 +10,10 @@ import android.widget.RemoteViews;
 import androidx.core.app.NotificationBuilderWithBuilderAccessor;
 import androidx.core.app.NotificationCompat;
 import androidx.media.R;
-/* loaded from: classes2.dex */
 public class NotificationCompat {
     private NotificationCompat() {
     }
 
-    /* loaded from: classes2.dex */
     public static class MediaStyle extends NotificationCompat.Style {
         private static final int MAX_MEDIA_BUTTONS = 5;
         private static final int MAX_MEDIA_BUTTONS_IN_COMPACT = 3;
@@ -24,12 +22,12 @@ public class NotificationCompat {
         boolean mShowCancelButton;
         MediaSessionCompat.Token mToken;
 
-        @Override // androidx.core.app.NotificationCompat.Style
+        @Override
         public RemoteViews makeBigContentView(NotificationBuilderWithBuilderAccessor notificationBuilderWithBuilderAccessor) {
             return null;
         }
 
-        @Override // androidx.core.app.NotificationCompat.Style
+        @Override
         public RemoteViews makeContentView(NotificationBuilderWithBuilderAccessor notificationBuilderWithBuilderAccessor) {
             return null;
         }
@@ -69,7 +67,7 @@ public class NotificationCompat {
             return this;
         }
 
-        @Override // androidx.core.app.NotificationCompat.Style
+        @Override
         public void apply(NotificationBuilderWithBuilderAccessor notificationBuilderWithBuilderAccessor) {
             notificationBuilderWithBuilderAccessor.getBuilder().setStyle(fillInMediaStyle(new Notification.MediaStyle()));
         }
@@ -151,34 +149,33 @@ public class NotificationCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static class DecoratedMediaCustomViewStyle extends MediaStyle {
-        @Override // androidx.media.app.NotificationCompat.MediaStyle, androidx.core.app.NotificationCompat.Style
+        @Override
         public RemoteViews makeBigContentView(NotificationBuilderWithBuilderAccessor notificationBuilderWithBuilderAccessor) {
             return null;
         }
 
-        @Override // androidx.media.app.NotificationCompat.MediaStyle, androidx.core.app.NotificationCompat.Style
+        @Override
         public RemoteViews makeContentView(NotificationBuilderWithBuilderAccessor notificationBuilderWithBuilderAccessor) {
             return null;
         }
 
-        @Override // androidx.core.app.NotificationCompat.Style
+        @Override
         public RemoteViews makeHeadsUpContentView(NotificationBuilderWithBuilderAccessor notificationBuilderWithBuilderAccessor) {
             return null;
         }
 
-        @Override // androidx.media.app.NotificationCompat.MediaStyle, androidx.core.app.NotificationCompat.Style
+        @Override
         public void apply(NotificationBuilderWithBuilderAccessor notificationBuilderWithBuilderAccessor) {
             notificationBuilderWithBuilderAccessor.getBuilder().setStyle(fillInMediaStyle(new Notification.DecoratedMediaCustomViewStyle()));
         }
 
-        @Override // androidx.media.app.NotificationCompat.MediaStyle
+        @Override
         int getContentViewLayoutResource() {
             return this.mBuilder.getContentView() != null ? R.layout.notification_template_media_custom : super.getContentViewLayoutResource();
         }
 
-        @Override // androidx.media.app.NotificationCompat.MediaStyle
+        @Override
         int getBigContentViewLayoutResource(int i) {
             return i <= 3 ? R.layout.notification_template_big_media_narrow_custom : R.layout.notification_template_big_media_custom;
         }

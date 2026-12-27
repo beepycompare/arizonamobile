@@ -10,7 +10,6 @@ import android.view.ViewGroup;
 import android.view.ViewParent;
 import androidx.appcompat.R;
 import java.lang.ref.WeakReference;
-/* loaded from: classes.dex */
 public final class ViewStubCompat extends View {
     private OnInflateListener mInflateListener;
     private int mInflatedId;
@@ -18,16 +17,15 @@ public final class ViewStubCompat extends View {
     private LayoutInflater mInflater;
     private int mLayoutResource;
 
-    /* loaded from: classes.dex */
     public interface OnInflateListener {
         void onInflate(ViewStubCompat viewStubCompat, View view);
     }
 
-    @Override // android.view.View
+    @Override
     protected void dispatchDraw(Canvas canvas) {
     }
 
-    @Override // android.view.View
+    @Override
     public void draw(Canvas canvas) {
     }
 
@@ -71,12 +69,12 @@ public final class ViewStubCompat extends View {
         return this.mInflater;
     }
 
-    @Override // android.view.View
+    @Override
     protected void onMeasure(int i, int i2) {
         setMeasuredDimension(0, 0);
     }
 
-    @Override // android.view.View
+    @Override
     public void setVisibility(int i) {
         WeakReference<View> weakReference = this.mInflatedViewRef;
         if (weakReference != null) {

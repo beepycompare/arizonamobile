@@ -4,9 +4,7 @@ import androidx.constraintlayout.core.motion.utils.TypedValues;
 import androidx.media3.exoplayer.upstream.CmcdData;
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
 import kotlin.Metadata;
-/* compiled from: HCTSolver.android.kt */
 @Metadata(d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u0011\n\u0002\u0010\u0013\n\u0002\b\u0005\n\u0002\u0010\u0006\n\u0002\b\b\n\u0002\u0010\u000b\n\u0002\b\f\n\u0002\u0010\b\n\u0002\b\u0016\bÁ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0010\u0010\u000b\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\fH\u0002J\u0010\u0010\u000e\u001a\u00020\f2\u0006\u0010\u000f\u001a\u00020\fH\u0002J\u0010\u0010\u0010\u001a\u00020\f2\u0006\u0010\u0011\u001a\u00020\fH\u0002J\u0010\u0010\u0012\u001a\u00020\f2\u0006\u0010\u0013\u001a\u00020\u0006H\u0002J \u0010\u0014\u001a\u00020\u00152\u0006\u0010\u0016\u001a\u00020\f2\u0006\u0010\u0017\u001a\u00020\f2\u0006\u0010\u0018\u001a\u00020\fH\u0002J \u0010\u0019\u001a\u00020\f2\u0006\u0010\u001a\u001a\u00020\f2\u0006\u0010\u001b\u001a\u00020\f2\u0006\u0010\u001c\u001a\u00020\fH\u0002J \u0010\u001d\u001a\u00020\u00062\u0006\u0010\u001a\u001a\u00020\u00062\u0006\u0010\u001e\u001a\u00020\f2\u0006\u0010\u001c\u001a\u00020\u0006H\u0002J(\u0010\u001f\u001a\u00020\u00062\u0006\u0010\u001a\u001a\u00020\u00062\u0006\u0010 \u001a\u00020\f2\u0006\u0010\u001c\u001a\u00020\u00062\u0006\u0010!\u001a\u00020\"H\u0002J\u0010\u0010#\u001a\u00020\u00152\u0006\u0010$\u001a\u00020\fH\u0002J\u0018\u0010%\u001a\u00020\u00062\u0006\u0010&\u001a\u00020\f2\u0006\u0010'\u001a\u00020\"H\u0002J#\u0010(\u001a\b\u0012\u0004\u0012\u00020\u00060\u00052\u0006\u0010&\u001a\u00020\f2\u0006\u0010)\u001a\u00020\fH\u0002¢\u0006\u0002\u0010*J\u0010\u0010+\u001a\u00020\"2\u0006\u0010$\u001a\u00020\fH\u0002J\u0010\u0010,\u001a\u00020\"2\u0006\u0010$\u001a\u00020\fH\u0002J\u0018\u0010-\u001a\u00020\"2\u0006\u0010&\u001a\u00020\f2\u0006\u0010)\u001a\u00020\fH\u0002J\u0010\u0010.\u001a\u00020\f2\u0006\u0010/\u001a\u00020\fH\u0002J \u00100\u001a\u00020\"2\u0006\u00101\u001a\u00020\f2\u0006\u00102\u001a\u00020\f2\u0006\u0010&\u001a\u00020\fH\u0002J\u001e\u00103\u001a\u00020\"2\u0006\u00104\u001a\u00020\f2\u0006\u00102\u001a\u00020\f2\u0006\u00105\u001a\u00020\fJ\u0010\u00106\u001a\u00020\f2\u0006\u00107\u001a\u00020\fH\u0002R\u0016\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005X\u0082\u0004¢\u0006\u0004\n\u0002\u0010\u0007R\u0016\u0010\b\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005X\u0082\u0004¢\u0006\u0004\n\u0002\u0010\u0007R\u000e\u0010\t\u001a\u00020\u0006X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u0006X\u0082\u0004¢\u0006\u0002\n\u0000¨\u00068"}, d2 = {"Landroidx/compose/material3/internal/colorUtil/HctSolver;", "", "<init>", "()V", "SCALED_DISCOUNT_FROM_LINRGB", "", "", "[[D", "LINRGB_FROM_SCALED_DISCOUNT", "Y_FROM_LINRGB", "CRITICAL_PLANES", "sanitizeRadians", "", "angle", "trueDelinearized", "rgbComponent", "chromaticAdaptation", "component", "hueOf", "linrgb", "areInCyclicOrder", "", CmcdData.OBJECT_TYPE_AUDIO_ONLY, "b", "c", "intercept", "source", "mid", TypedValues.AttributesType.S_TARGET, "lerpPoint", "t", "setCoordinate", "coordinate", "axis", "", "isBounded", "x", "nthVertex", "y", "n", "bisectToSegment", "targetHue", "(DD)[[D", "criticalPlaneBelow", "criticalPlaneAbove", "bisectToLimit", "inverseChromaticAdaptation", "adapted", "findResultByJ", "hueRadians", "chroma", "solveToInt", "hueDegrees", "lstar", "sanitizeDegreesDouble", "degrees", "material3"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes4.dex */
 public final class HctSolver {
     public static final HctSolver INSTANCE = new HctSolver();
     private static final double[][] SCALED_DISCOUNT_FROM_LINRGB = {new double[]{0.001200833568784504d, 0.002389694492170889d, 2.795742885861124E-4d}, new double[]{5.891086651375999E-4d, 0.0029785502573438758d, 3.270666104008398E-4d}, new double[]{1.0146692491640572E-4d, 5.364214359186694E-4d, 0.0032979401770712076d}};
@@ -99,62 +97,88 @@ public final class HctSolver {
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:13:0x0042, code lost:
-        if (r0.areInCyclicOrder(r1, r3, r5) != false) goto L17;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private final double[][] bisectToSegment(double d, double d2) {
-        double d3;
-        HctSolver hctSolver = this;
-        char c = 0;
-        double[] dArr = {-1.0d, -1.0d, -1.0d};
-        double[] dArr2 = dArr;
-        int i = 0;
-        boolean z = false;
-        char c2 = 1;
-        double d4 = 0.0d;
-        double d5 = 0.0d;
-        while (i < 12) {
-            char c3 = c;
-            double[] nthVertex = hctSolver.nthVertex(d, i);
-            if (nthVertex[c3] < FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE) {
-                d3 = d5;
-            } else {
-                double hueOf = hctSolver.hueOf(nthVertex);
-                if (z) {
-                    if (c2 == 0) {
-                        d3 = d5;
-                    } else {
-                        d3 = d5;
-                    }
-                    if (areInCyclicOrder(d4, d2, hueOf)) {
-                        d5 = hueOf;
-                        dArr2 = nthVertex;
-                        c2 = c3;
-                    } else {
-                        d4 = hueOf;
-                        dArr = nthVertex;
-                        c2 = c3;
-                    }
-                } else {
-                    d4 = hueOf;
-                    d5 = d4;
-                    dArr = nthVertex;
-                    dArr2 = dArr;
-                    z = true;
-                }
-                i++;
-                hctSolver = this;
-                c = c3;
-            }
-            d5 = d3;
-            i++;
-            hctSolver = this;
-            c = c3;
-        }
-        return new double[][]{dArr, dArr2};
+    private final double[][] bisectToSegment(double r21, double r23) {
+        /*
+            r20 = this;
+            r0 = r20
+            r1 = 3
+            double[] r1 = new double[r1]
+            r7 = 0
+            r2 = -4616189618054758400(0xbff0000000000000, double:-1.0)
+            r1[r7] = r2
+            r8 = 1
+            r1[r8] = r2
+            r4 = 2
+            r1[r4] = r2
+            r9 = 0
+            r11 = r1
+            r12 = r11
+            r13 = r7
+            r14 = r13
+            r15 = r8
+            r1 = r9
+            r5 = r1
+        L19:
+            r3 = 12
+            if (r13 >= r3) goto L67
+            r3 = r21
+            r16 = r7
+            double[] r7 = r0.nthVertex(r3, r13)
+            r17 = r7[r16]
+            int r17 = (r17 > r9 ? 1 : (r17 == r9 ? 0 : -1))
+            if (r17 >= 0) goto L2e
+            r18 = r5
+            goto L45
+        L2e:
+            double r3 = r0.hueOf(r7)
+            if (r14 != 0) goto L3a
+            r1 = r3
+            r5 = r1
+            r11 = r7
+            r12 = r11
+            r14 = r8
+            goto L60
+        L3a:
+            if (r15 != 0) goto L48
+            boolean r17 = r0.areInCyclicOrder(r1, r3, r5)
+            r18 = r5
+            if (r17 == 0) goto L45
+            goto L4a
+        L45:
+            r5 = r18
+            goto L60
+        L48:
+            r18 = r5
+        L4a:
+            r0 = r20
+            r5 = r3
+            r3 = r23
+            boolean r15 = r0.areInCyclicOrder(r1, r3, r5)
+            r3 = r5
+            if (r15 == 0) goto L5b
+            r5 = r3
+            r12 = r7
+            r15 = r16
+            goto L60
+        L5b:
+            r1 = r3
+            r11 = r7
+            r15 = r16
+            goto L45
+        L60:
+            int r13 = r13 + 1
+            r0 = r20
+            r7 = r16
+            goto L19
+        L67:
+            double[][] r0 = new double[][]{r11, r12}
+            return r0
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.material3.internal.colorUtil.HctSolver.bisectToSegment(double, double):double[][]");
     }
 
     private final int criticalPlaneBelow(double d) {

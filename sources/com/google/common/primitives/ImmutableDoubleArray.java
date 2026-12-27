@@ -13,7 +13,6 @@ import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 import okhttp3.internal.url._UrlKt;
 @ElementTypesAreNonnullByDefault
 @Immutable
-/* loaded from: classes4.dex */
 public final class ImmutableDoubleArray implements Serializable {
     private static final ImmutableDoubleArray EMPTY = new ImmutableDoubleArray(new double[0]);
     private final double[] array;
@@ -83,7 +82,6 @@ public final class ImmutableDoubleArray implements Serializable {
         return new Builder(10);
     }
 
-    /* loaded from: classes4.dex */
     public static final class Builder {
         private double[] array;
         private int count = 0;
@@ -230,31 +228,29 @@ public final class ImmutableDoubleArray implements Serializable {
         return new AsList();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class AsList extends AbstractList<Double> implements RandomAccess, Serializable {
+    static class AsList extends AbstractList<Double> implements RandomAccess, Serializable {
         private final ImmutableDoubleArray parent;
 
         private AsList(ImmutableDoubleArray parent) {
             this.parent = parent;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+        @Override
         public int size() {
             return this.parent.length();
         }
 
-        @Override // java.util.AbstractList, java.util.List
+        @Override
         public Double get(int index) {
             return Double.valueOf(this.parent.get(index));
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+        @Override
         public boolean contains(@CheckForNull Object target) {
             return indexOf(target) >= 0;
         }
 
-        @Override // java.util.AbstractList, java.util.List
+        @Override
         public int indexOf(@CheckForNull Object target) {
             if (target instanceof Double) {
                 return this.parent.indexOf(((Double) target).doubleValue());
@@ -262,7 +258,7 @@ public final class ImmutableDoubleArray implements Serializable {
             return -1;
         }
 
-        @Override // java.util.AbstractList, java.util.List
+        @Override
         public int lastIndexOf(@CheckForNull Object target) {
             if (target instanceof Double) {
                 return this.parent.lastIndexOf(((Double) target).doubleValue());
@@ -270,12 +266,12 @@ public final class ImmutableDoubleArray implements Serializable {
             return -1;
         }
 
-        @Override // java.util.AbstractList, java.util.List
+        @Override
         public List<Double> subList(int fromIndex, int toIndex) {
             return this.parent.subArray(fromIndex, toIndex).asList();
         }
 
-        @Override // java.util.AbstractList, java.util.Collection, java.util.List
+        @Override
         public boolean equals(@CheckForNull Object object) {
             if (object instanceof AsList) {
                 return this.parent.equals(((AsList) object).parent);
@@ -300,12 +296,12 @@ public final class ImmutableDoubleArray implements Serializable {
             return false;
         }
 
-        @Override // java.util.AbstractList, java.util.Collection, java.util.List
+        @Override
         public int hashCode() {
             return this.parent.hashCode();
         }
 
-        @Override // java.util.AbstractCollection
+        @Override
         public String toString() {
             return this.parent.toString();
         }
@@ -330,7 +326,6 @@ public final class ImmutableDoubleArray implements Serializable {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static boolean areEqual(double a2, double b) {
         return Double.doubleToLongBits(a2) == Double.doubleToLongBits(b);
     }

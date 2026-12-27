@@ -6,7 +6,6 @@ import androidx.media3.common.util.Util;
 import com.google.common.base.Preconditions;
 import java.nio.ByteBuffer;
 import java.util.Arrays;
-/* loaded from: classes2.dex */
 public final class ChannelMappingAudioProcessor extends BaseAudioProcessor {
     private int[] outputChannels;
     private int[] pendingOutputChannels;
@@ -15,7 +14,7 @@ public final class ChannelMappingAudioProcessor extends BaseAudioProcessor {
         this.pendingOutputChannels = iArr;
     }
 
-    @Override // androidx.media3.common.audio.BaseAudioProcessor
+    @Override
     public AudioProcessor.AudioFormat onConfigure(AudioProcessor.AudioFormat audioFormat) throws AudioProcessor.UnhandledAudioFormatException {
         int[] iArr = this.pendingOutputChannels;
         if (iArr == null) {
@@ -40,7 +39,7 @@ public final class ChannelMappingAudioProcessor extends BaseAudioProcessor {
         return AudioProcessor.AudioFormat.NOT_SET;
     }
 
-    @Override // androidx.media3.common.audio.AudioProcessor
+    @Override
     public void queueInput(ByteBuffer byteBuffer) {
         int[] iArr = (int[]) Preconditions.checkNotNull(this.outputChannels);
         int position = byteBuffer.position();
@@ -83,12 +82,12 @@ public final class ChannelMappingAudioProcessor extends BaseAudioProcessor {
         replaceOutputBuffer.flip();
     }
 
-    @Override // androidx.media3.common.audio.BaseAudioProcessor
+    @Override
     protected void onFlush(AudioProcessor.StreamMetadata streamMetadata) {
         this.outputChannels = this.pendingOutputChannels;
     }
 
-    @Override // androidx.media3.common.audio.BaseAudioProcessor
+    @Override
     protected void onReset() {
         this.outputChannels = null;
         this.pendingOutputChannels = null;

@@ -15,38 +15,38 @@ import java.util.Spliterators;
 import javax.annotation.CheckForNull;
 @DoNotMock("Use ImmutableList.of or another implementation")
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public abstract class ImmutableCollection<E> extends AbstractCollection<E> implements Serializable {
     private static final Object[] EMPTY_ARRAY = new Object[0];
     static final int SPLITERATOR_CHARACTERISTICS = 1296;
     private static final long serialVersionUID = 912559;
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override
     public abstract boolean contains(@CheckForNull Object object);
 
-    /* JADX INFO: Access modifiers changed from: package-private */
     @CheckForNull
-    public Object[] internalArray() {
+    Object[] internalArray() {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract boolean isPartialView();
+    abstract boolean isPartialView();
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set, java.util.NavigableSet, com.google.common.collect.SortedIterable
+    @Override
     public abstract UnmodifiableIterator<E> iterator();
 
-    @Override // java.util.Collection, java.lang.Iterable
+    ImmutableCollection() {
+    }
+
+    @Override
     public Spliterator<E> spliterator() {
         return Spliterators.spliterator(this, (int) SPLITERATOR_CHARACTERISTICS);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection
+    @Override
     public final Object[] toArray() {
         return toArray(EMPTY_ARRAY);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection
+    @Override
     public final <T> T[] toArray(T[] other) {
         Preconditions.checkNotNull(other);
         int size = size();
@@ -63,47 +63,45 @@ public abstract class ImmutableCollection<E> extends AbstractCollection<E> imple
         return other;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int internalArrayStart() {
+    int internalArrayStart() {
         throw new UnsupportedOperationException();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int internalArrayEnd() {
+    int internalArrayEnd() {
         throw new UnsupportedOperationException();
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection
+    @Override
     @Deprecated
     public final boolean add(E e) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection
+    @Override
     @Deprecated
     public final boolean remove(@CheckForNull Object object) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection
+    @Override
     @Deprecated
     public final boolean addAll(Collection<? extends E> newElements) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection
+    @Override
     @Deprecated
     public final boolean removeAll(Collection<?> oldElements) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection
+    @Override
     @Deprecated
     public final boolean retainAll(Collection<?> elementsToKeep) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection
+    @Override
     @Deprecated
     public final void clear() {
         throw new UnsupportedOperationException();
@@ -113,8 +111,7 @@ public abstract class ImmutableCollection<E> extends AbstractCollection<E> imple
         return isEmpty() ? ImmutableList.of() : ImmutableList.asImmutableList(toArray());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int copyIntoArray(Object[] dst, int offset) {
+    int copyIntoArray(Object[] dst, int offset) {
         UnmodifiableIterator<E> it = iterator();
         while (it.hasNext()) {
             dst[offset] = it.next();
@@ -123,8 +120,7 @@ public abstract class ImmutableCollection<E> extends AbstractCollection<E> imple
         return offset;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Object writeReplace() {
+    Object writeReplace() {
         return new ImmutableList.SerializedForm(toArray());
     }
 
@@ -133,7 +129,6 @@ public abstract class ImmutableCollection<E> extends AbstractCollection<E> imple
     }
 
     @DoNotMock
-    /* loaded from: classes4.dex */
     public static abstract class Builder<E> {
         static final int DEFAULT_INITIAL_CAPACITY = 4;
 
@@ -141,8 +136,7 @@ public abstract class ImmutableCollection<E> extends AbstractCollection<E> imple
 
         public abstract ImmutableCollection<E> build();
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static int expandedCapacity(int oldCapacity, int minCapacity) {
+        static int expandedCapacity(int oldCapacity, int minCapacity) {
             if (minCapacity >= 0) {
                 if (minCapacity <= oldCapacity) {
                     return oldCapacity;
@@ -157,6 +151,9 @@ public abstract class ImmutableCollection<E> extends AbstractCollection<E> imple
                 return i;
             }
             throw new IllegalArgumentException("cannot store more than MAX_VALUE elements");
+        }
+
+        Builder() {
         }
 
         public Builder<E> add(E... elements) {
@@ -181,21 +178,17 @@ public abstract class ImmutableCollection<E> extends AbstractCollection<E> imple
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static abstract class ArrayBasedBuilder<E> extends Builder<E> {
+    static abstract class ArrayBasedBuilder<E> extends Builder<E> {
         Object[] contents;
         boolean forceCopy;
         int size;
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // com.google.common.collect.ImmutableCollection.Builder
-        public /* bridge */ /* synthetic */ Builder add(Object element) {
+        @Override
+        public Builder add(Object element) {
             return add((ArrayBasedBuilder<E>) element);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public ArrayBasedBuilder(int initialCapacity) {
+        ArrayBasedBuilder(int initialCapacity) {
             CollectPreconditions.checkNonnegative(initialCapacity, "initialCapacity");
             this.contents = new Object[initialCapacity];
             this.size = 0;
@@ -210,7 +203,7 @@ public abstract class ImmutableCollection<E> extends AbstractCollection<E> imple
             }
         }
 
-        @Override // com.google.common.collect.ImmutableCollection.Builder
+        @Override
         public ArrayBasedBuilder<E> add(E element) {
             Preconditions.checkNotNull(element);
             ensureRoomFor(1);
@@ -221,21 +214,20 @@ public abstract class ImmutableCollection<E> extends AbstractCollection<E> imple
             return this;
         }
 
-        @Override // com.google.common.collect.ImmutableCollection.Builder
+        @Override
         public Builder<E> add(E... elements) {
             addAll(elements, elements.length);
             return this;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public final void addAll(Object[] elements, int n) {
+        final void addAll(Object[] elements, int n) {
             ObjectArrays.checkElementsNotNull(elements, n);
             ensureRoomFor(n);
             System.arraycopy(elements, 0, this.contents, this.size, n);
             this.size += n;
         }
 
-        @Override // com.google.common.collect.ImmutableCollection.Builder
+        @Override
         public Builder<E> addAll(Iterable<? extends E> elements) {
             if (elements instanceof Collection) {
                 Collection collection = (Collection) elements;

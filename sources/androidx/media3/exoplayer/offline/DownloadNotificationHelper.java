@@ -5,8 +5,6 @@ import android.app.PendingIntent;
 import android.content.Context;
 import android.os.Build;
 import androidx.media3.exoplayer.R;
-import java.util.List;
-/* loaded from: classes2.dex */
 public final class DownloadNotificationHelper {
     private static final int NULL_STRING_ID = 0;
     private final Notification.Builder notificationBuilder;
@@ -22,94 +20,136 @@ public final class DownloadNotificationHelper {
         this.notificationBuilder = builder;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:43:0x0071  */
-    /* JADX WARN: Removed duplicated region for block: B:52:0x0089  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public Notification buildProgressNotification(Context context, int i, PendingIntent pendingIntent, String str, List<Download> list, int i2) {
-        int i3;
-        int i4;
-        int i5;
-        boolean z;
-        int i6;
-        int i7;
-        boolean z2;
-        float f = 0.0f;
-        boolean z3 = false;
-        boolean z4 = false;
-        boolean z5 = false;
-        boolean z6 = false;
-        boolean z7 = false;
-        int i8 = 0;
-        boolean z8 = true;
-        for (int i9 = 0; i9 < list.size(); i9++) {
-            Download download = list.get(i9);
-            int i10 = download.state;
-            if (i10 != 0) {
-                if (i10 != 2) {
-                    if (i10 == 5) {
-                        z7 = true;
-                    } else if (i10 != 7) {
-                    }
-                }
-                float percentDownloaded = download.getPercentDownloaded();
-                if (percentDownloaded != -1.0f) {
-                    f += percentDownloaded;
-                    z8 = false;
-                }
-                z6 |= download.getBytesDownloaded() > 0;
-                i8++;
-                z4 = true;
-            } else {
-                z5 = true;
-            }
-        }
-        if (z4) {
-            i4 = R.string.exo_download_downloading;
-        } else if (z5 && i2 != 0) {
-            if ((i2 & 2) != 0) {
-                i5 = R.string.exo_download_paused_for_wifi;
-            } else if ((i2 & 1) != 0) {
-                i5 = R.string.exo_download_paused_for_network;
-            } else {
-                i5 = R.string.exo_download_paused;
-            }
-            i3 = i5;
-            z = false;
-            if (z) {
-            }
-            return buildNotification(context, i, pendingIntent, str, i3, i6, i7, z2, true, false);
-        } else if (z7) {
-            i4 = R.string.exo_download_removing;
-        } else {
-            i3 = 0;
-            z = true;
-            if (z) {
-                if (z4) {
-                    int i11 = (int) (f / i8);
-                    if (z8 && z6) {
-                        z3 = true;
-                    }
-                    i7 = i11;
-                    z2 = z3;
-                } else {
-                    i7 = 0;
-                    z2 = true;
-                }
-                i6 = 100;
-            } else {
-                i6 = 0;
-                i7 = 0;
-                z2 = false;
-            }
-            return buildNotification(context, i, pendingIntent, str, i3, i6, i7, z2, true, false);
-        }
-        i3 = i4;
-        z = true;
-        if (z) {
-        }
-        return buildNotification(context, i, pendingIntent, str, i3, i6, i7, z2, true, false);
+    public android.app.Notification buildProgressNotification(android.content.Context r22, int r23, android.app.PendingIntent r24, java.lang.String r25, java.util.List<androidx.media3.exoplayer.offline.Download> r26, int r27) {
+        /*
+            r21 = this;
+            r0 = 0
+            r1 = 0
+            r2 = 1
+            r3 = r1
+            r4 = r3
+            r5 = r4
+            r6 = r5
+            r7 = r6
+            r8 = r7
+            r9 = r2
+        La:
+            int r10 = r26.size()
+            if (r3 >= r10) goto L4a
+            r10 = r26
+            java.lang.Object r11 = r10.get(r3)
+            androidx.media3.exoplayer.offline.Download r11 = (androidx.media3.exoplayer.offline.Download) r11
+            int r12 = r11.state
+            if (r12 == 0) goto L46
+            r13 = 2
+            if (r12 == r13) goto L28
+            r13 = 5
+            if (r12 == r13) goto L26
+            r13 = 7
+            if (r12 == r13) goto L28
+            goto L47
+        L26:
+            r7 = r2
+            goto L47
+        L28:
+            float r4 = r11.getPercentDownloaded()
+            r12 = -1082130432(0xffffffffbf800000, float:-1.0)
+            int r12 = (r4 > r12 ? 1 : (r4 == r12 ? 0 : -1))
+            if (r12 == 0) goto L34
+            float r0 = r0 + r4
+            r9 = r1
+        L34:
+            long r11 = r11.getBytesDownloaded()
+            r13 = 0
+            int r4 = (r11 > r13 ? 1 : (r11 == r13 ? 0 : -1))
+            if (r4 <= 0) goto L40
+            r4 = r2
+            goto L41
+        L40:
+            r4 = r1
+        L41:
+            r6 = r6 | r4
+            int r8 = r8 + 1
+            r4 = r2
+            goto L47
+        L46:
+            r5 = r2
+        L47:
+            int r3 = r3 + 1
+            goto La
+        L4a:
+            if (r4 == 0) goto L51
+            int r3 = androidx.media3.exoplayer.R.string.exo_download_downloading
+        L4e:
+            r15 = r3
+        L4f:
+            r3 = r2
+            goto L6f
+        L51:
+            if (r5 == 0) goto L68
+            if (r27 == 0) goto L68
+            r3 = r27 & 2
+            if (r3 == 0) goto L5e
+            int r3 = androidx.media3.exoplayer.R.string.exo_download_paused_for_wifi
+        L5b:
+            r15 = r3
+            r3 = r1
+            goto L6f
+        L5e:
+            r3 = r27 & 1
+            if (r3 == 0) goto L65
+            int r3 = androidx.media3.exoplayer.R.string.exo_download_paused_for_network
+            goto L5b
+        L65:
+            int r3 = androidx.media3.exoplayer.R.string.exo_download_paused
+            goto L5b
+        L68:
+            if (r7 == 0) goto L6d
+            int r3 = androidx.media3.exoplayer.R.string.exo_download_removing
+            goto L4e
+        L6d:
+            r15 = r1
+            goto L4f
+        L6f:
+            if (r3 == 0) goto L89
+            r3 = 100
+            if (r4 == 0) goto L82
+            float r4 = (float) r8
+            float r0 = r0 / r4
+            int r0 = (int) r0
+            if (r9 == 0) goto L7d
+            if (r6 == 0) goto L7d
+            r1 = r2
+        L7d:
+            r17 = r0
+            r18 = r1
+            goto L86
+        L82:
+            r17 = r1
+            r18 = r2
+        L86:
+            r16 = r3
+            goto L8f
+        L89:
+            r16 = r1
+            r17 = r16
+            r18 = r17
+        L8f:
+            r19 = 1
+            r20 = 0
+            r10 = r21
+            r11 = r22
+            r12 = r23
+            r13 = r24
+            r14 = r25
+            android.app.Notification r0 = r10.buildNotification(r11, r12, r13, r14, r15, r16, r17, r18, r19, r20)
+            return r0
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.exoplayer.offline.DownloadNotificationHelper.buildProgressNotification(android.content.Context, int, android.app.PendingIntent, java.lang.String, java.util.List, int):android.app.Notification");
     }
 
     public Notification buildDownloadCompletedNotification(Context context, int i, PendingIntent pendingIntent, String str) {

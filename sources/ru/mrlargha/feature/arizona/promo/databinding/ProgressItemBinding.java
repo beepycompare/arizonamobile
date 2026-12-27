@@ -11,7 +11,6 @@ import android.widget.TextView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.arizona.promo.R;
-/* loaded from: classes6.dex */
 public final class ProgressItemBinding implements ViewBinding {
     public final TextView buttonGet;
     public final RelativeLayout center;
@@ -41,7 +40,7 @@ public final class ProgressItemBinding implements ViewBinding {
         this.viewBeforeLevel = view3;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

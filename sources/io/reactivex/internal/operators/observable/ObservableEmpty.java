@@ -4,11 +4,10 @@ import io.reactivex.Observable;
 import io.reactivex.Observer;
 import io.reactivex.internal.disposables.EmptyDisposable;
 import io.reactivex.internal.fuseable.ScalarCallable;
-/* loaded from: classes5.dex */
 public final class ObservableEmpty extends Observable<Object> implements ScalarCallable<Object> {
     public static final Observable<Object> INSTANCE = new ObservableEmpty();
 
-    @Override // io.reactivex.internal.fuseable.ScalarCallable, java.util.concurrent.Callable
+    @Override
     public Object call() {
         return null;
     }
@@ -16,7 +15,7 @@ public final class ObservableEmpty extends Observable<Object> implements ScalarC
     private ObservableEmpty() {
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     protected void subscribeActual(Observer<? super Object> observer) {
         EmptyDisposable.complete(observer);
     }

@@ -10,7 +10,6 @@ import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.atomic.AtomicReference;
 import org.reactivestreams.Publisher;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class MaybeTakeUntilPublisher<T, U> extends AbstractMaybeWithUpstream<T, T> {
     final Publisher<U> other;
 
@@ -19,7 +18,7 @@ public final class MaybeTakeUntilPublisher<T, U> extends AbstractMaybeWithUpstre
         this.other = publisher;
     }
 
-    @Override // io.reactivex.Maybe
+    @Override
     protected void subscribeActual(MaybeObserver<? super T> maybeObserver) {
         TakeUntilMainMaybeObserver takeUntilMainMaybeObserver = new TakeUntilMainMaybeObserver(maybeObserver);
         maybeObserver.onSubscribe(takeUntilMainMaybeObserver);
@@ -27,7 +26,6 @@ public final class MaybeTakeUntilPublisher<T, U> extends AbstractMaybeWithUpstre
         this.source.subscribe(takeUntilMainMaybeObserver);
     }
 
-    /* loaded from: classes5.dex */
     static final class TakeUntilMainMaybeObserver<T, U> extends AtomicReference<Disposable> implements MaybeObserver<T>, Disposable {
         private static final long serialVersionUID = -2187421758664251153L;
         final MaybeObserver<? super T> downstream;
@@ -37,23 +35,23 @@ public final class MaybeTakeUntilPublisher<T, U> extends AbstractMaybeWithUpstre
             this.downstream = maybeObserver;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             DisposableHelper.dispose(this);
             SubscriptionHelper.cancel(this.other);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return DisposableHelper.isDisposed(get());
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onSubscribe(Disposable disposable) {
             DisposableHelper.setOnce(this, disposable);
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onSuccess(T t) {
             SubscriptionHelper.cancel(this.other);
             if (getAndSet(DisposableHelper.DISPOSED) != DisposableHelper.DISPOSED) {
@@ -61,7 +59,7 @@ public final class MaybeTakeUntilPublisher<T, U> extends AbstractMaybeWithUpstre
             }
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onError(Throwable th) {
             SubscriptionHelper.cancel(this.other);
             if (getAndSet(DisposableHelper.DISPOSED) != DisposableHelper.DISPOSED) {
@@ -71,7 +69,7 @@ public final class MaybeTakeUntilPublisher<T, U> extends AbstractMaybeWithUpstre
             }
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onComplete() {
             SubscriptionHelper.cancel(this.other);
             if (getAndSet(DisposableHelper.DISPOSED) != DisposableHelper.DISPOSED) {
@@ -93,7 +91,6 @@ public final class MaybeTakeUntilPublisher<T, U> extends AbstractMaybeWithUpstre
             }
         }
 
-        /* loaded from: classes5.dex */
         static final class TakeUntilOtherMaybeObserver<U> extends AtomicReference<Subscription> implements FlowableSubscriber<U> {
             private static final long serialVersionUID = -1266041316834525931L;
             final TakeUntilMainMaybeObserver<?, U> parent;
@@ -102,23 +99,23 @@ public final class MaybeTakeUntilPublisher<T, U> extends AbstractMaybeWithUpstre
                 this.parent = takeUntilMainMaybeObserver;
             }
 
-            @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+            @Override
             public void onSubscribe(Subscription subscription) {
                 SubscriptionHelper.setOnce(this, subscription, Long.MAX_VALUE);
             }
 
-            @Override // org.reactivestreams.Subscriber
+            @Override
             public void onNext(Object obj) {
                 SubscriptionHelper.cancel(this);
                 this.parent.otherComplete();
             }
 
-            @Override // org.reactivestreams.Subscriber
+            @Override
             public void onError(Throwable th) {
                 this.parent.otherError(th);
             }
 
-            @Override // org.reactivestreams.Subscriber
+            @Override
             public void onComplete() {
                 this.parent.otherComplete();
             }

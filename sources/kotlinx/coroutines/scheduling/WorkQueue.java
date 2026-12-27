@@ -9,49 +9,47 @@ import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Ref;
 import kotlinx.coroutines.DebugKt;
-/* compiled from: WorkQueue.kt */
 @Metadata(d1 = {"\u0000V\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\b\u0000\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\b\u0010\u0013\u001a\u0004\u0018\u00010\fJ\u001a\u0010\u0014\u001a\u0004\u0018\u00010\f2\u0006\u0010\u0015\u001a\u00020\f2\b\b\u0002\u0010\u0016\u001a\u00020\u0017J\u0012\u0010\u0018\u001a\u0004\u0018\u00010\f2\u0006\u0010\u0015\u001a\u00020\fH\u0002J\"\u0010\u0019\u001a\u00020\u001a2\n\u0010\u001b\u001a\u00060\u0005j\u0002`\u001c2\u000e\u0010\u001d\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\f0\u001eJ\u0012\u0010\u001f\u001a\u0004\u0018\u00010\f2\u0006\u0010 \u001a\u00020\u0017H\u0002J\b\u0010!\u001a\u0004\u0018\u00010\fJ\u0012\u0010\"\u001a\u0004\u0018\u00010\f2\u0006\u0010 \u001a\u00020\u0017H\u0002J\u001a\u0010#\u001a\u0004\u0018\u00010\f2\u0006\u0010$\u001a\u00020\u00052\u0006\u0010 \u001a\u00020\u0017H\u0002J\u000e\u0010%\u001a\u00020&2\u0006\u0010'\u001a\u00020(J$\u0010)\u001a\u00020\u001a2\n\u0010\u001b\u001a\u00060\u0005j\u0002`\u001c2\u000e\u0010\u001d\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\f0\u001eH\u0002J\u0010\u0010*\u001a\u00020\u00172\u0006\u0010+\u001a\u00020(H\u0002J\n\u0010,\u001a\u0004\u0018\u00010\fH\u0002J\u000e\u0010-\u001a\u00020&*\u0004\u0018\u00010\fH\u0002R\u0014\u0010\u0004\u001a\u00020\u00058BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b\u0006\u0010\u0007R\u0014\u0010\b\u001a\u00020\u00058@X\u0080\u0004¢\u0006\u0006\u001a\u0004\b\t\u0010\u0007R\u0016\u0010\n\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\f0\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u0011\u0010\r\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\f0\u000eX\u0082\u0004R\t\u0010\u000f\u001a\u00020\u0010X\u0082\u0004R\t\u0010\u0011\u001a\u00020\u0010X\u0082\u0004R\t\u0010\u0012\u001a\u00020\u0010X\u0082\u0004¨\u0006."}, d2 = {"Lkotlinx/coroutines/scheduling/WorkQueue;", "", "<init>", "()V", "bufferSize", "", "getBufferSize", "()I", "size", "getSize$kotlinx_coroutines_core", "buffer", "Ljava/util/concurrent/atomic/AtomicReferenceArray;", "Lkotlinx/coroutines/scheduling/Task;", "lastScheduledTask", "Lkotlinx/atomicfu/AtomicRef;", "producerIndex", "Lkotlinx/atomicfu/AtomicInt;", "consumerIndex", "blockingTasksInBuffer", "poll", "add", "task", "fair", "", "addLast", "trySteal", "", "stealingMode", "Lkotlinx/coroutines/scheduling/StealingMode;", "stolenTaskRef", "Lkotlin/jvm/internal/Ref$ObjectRef;", "stealWithExclusiveMode", "onlyBlocking", "pollBlocking", "pollWithExclusiveMode", "tryExtractFromTheMiddle", FirebaseAnalytics.Param.INDEX, "offloadAllWorkTo", "", "globalQueue", "Lkotlinx/coroutines/scheduling/GlobalQueue;", "tryStealLastScheduled", "pollTo", "queue", "pollBuffer", "decrementIfBlocking", "kotlinx-coroutines-core"}, k = 1, mv = {2, 2, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class WorkQueue {
-    private volatile /* synthetic */ int blockingTasksInBuffer$volatile;
+    private volatile int blockingTasksInBuffer$volatile;
     private final AtomicReferenceArray<Task> buffer = new AtomicReferenceArray<>(128);
-    private volatile /* synthetic */ int consumerIndex$volatile;
-    private volatile /* synthetic */ Object lastScheduledTask$volatile;
-    private volatile /* synthetic */ int producerIndex$volatile;
-    private static final /* synthetic */ AtomicReferenceFieldUpdater lastScheduledTask$volatile$FU = AtomicReferenceFieldUpdater.newUpdater(WorkQueue.class, Object.class, "lastScheduledTask$volatile");
-    private static final /* synthetic */ AtomicIntegerFieldUpdater producerIndex$volatile$FU = AtomicIntegerFieldUpdater.newUpdater(WorkQueue.class, "producerIndex$volatile");
-    private static final /* synthetic */ AtomicIntegerFieldUpdater consumerIndex$volatile$FU = AtomicIntegerFieldUpdater.newUpdater(WorkQueue.class, "consumerIndex$volatile");
-    private static final /* synthetic */ AtomicIntegerFieldUpdater blockingTasksInBuffer$volatile$FU = AtomicIntegerFieldUpdater.newUpdater(WorkQueue.class, "blockingTasksInBuffer$volatile");
+    private volatile int consumerIndex$volatile;
+    private volatile Object lastScheduledTask$volatile;
+    private volatile int producerIndex$volatile;
+    private static final AtomicReferenceFieldUpdater lastScheduledTask$volatile$FU = AtomicReferenceFieldUpdater.newUpdater(WorkQueue.class, Object.class, "lastScheduledTask$volatile");
+    private static final AtomicIntegerFieldUpdater producerIndex$volatile$FU = AtomicIntegerFieldUpdater.newUpdater(WorkQueue.class, "producerIndex$volatile");
+    private static final AtomicIntegerFieldUpdater consumerIndex$volatile$FU = AtomicIntegerFieldUpdater.newUpdater(WorkQueue.class, "consumerIndex$volatile");
+    private static final AtomicIntegerFieldUpdater blockingTasksInBuffer$volatile$FU = AtomicIntegerFieldUpdater.newUpdater(WorkQueue.class, "blockingTasksInBuffer$volatile");
 
-    private final /* synthetic */ int getBlockingTasksInBuffer$volatile() {
+    private final int getBlockingTasksInBuffer$volatile() {
         return this.blockingTasksInBuffer$volatile;
     }
 
-    private final /* synthetic */ int getConsumerIndex$volatile() {
+    private final int getConsumerIndex$volatile() {
         return this.consumerIndex$volatile;
     }
 
-    private final /* synthetic */ Object getLastScheduledTask$volatile() {
+    private final Object getLastScheduledTask$volatile() {
         return this.lastScheduledTask$volatile;
     }
 
-    private final /* synthetic */ int getProducerIndex$volatile() {
+    private final int getProducerIndex$volatile() {
         return this.producerIndex$volatile;
     }
 
-    private final /* synthetic */ void setBlockingTasksInBuffer$volatile(int i) {
+    private final void setBlockingTasksInBuffer$volatile(int i) {
         this.blockingTasksInBuffer$volatile = i;
     }
 
-    private final /* synthetic */ void setConsumerIndex$volatile(int i) {
+    private final void setConsumerIndex$volatile(int i) {
         this.consumerIndex$volatile = i;
     }
 
-    private final /* synthetic */ void setLastScheduledTask$volatile(Object obj) {
+    private final void setLastScheduledTask$volatile(Object obj) {
         this.lastScheduledTask$volatile = obj;
     }
 
-    private final /* synthetic */ void setProducerIndex$volatile(int i) {
+    private final void setProducerIndex$volatile(int i) {
         this.producerIndex$volatile = i;
     }
 
@@ -70,7 +68,7 @@ public final class WorkQueue {
         return task == null ? pollBuffer() : task;
     }
 
-    public static /* synthetic */ Task add$default(WorkQueue workQueue, Task task, boolean z, int i, Object obj) {
+    public static Task add$default(WorkQueue workQueue, Task task, boolean z, int i, Object obj) {
         if ((i & 2) != 0) {
             z = false;
         }
@@ -104,7 +102,6 @@ public final class WorkQueue {
         return null;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public final long trySteal(int i, Ref.ObjectRef<Task> objectRef) {
         T t;
         if (i == 3) {
@@ -184,7 +181,6 @@ public final class WorkQueue {
         } while (pollTo(globalQueue));
     }
 
-    /* JADX WARN: Type inference failed for: r0v2, types: [T, kotlinx.coroutines.scheduling.Task, java.lang.Object] */
     private final long tryStealLastScheduled(int i, Ref.ObjectRef<Task> objectRef) {
         ?? r0;
         do {

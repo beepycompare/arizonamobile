@@ -3,7 +3,6 @@ package com.android.volley;
 import android.os.Process;
 import com.android.volley.Cache;
 import java.util.concurrent.BlockingQueue;
-/* loaded from: classes3.dex */
 public class CacheDispatcher extends Thread {
     private static final boolean DEBUG = VolleyLog.DEBUG;
     private final Cache mCache;
@@ -26,7 +25,7 @@ public class CacheDispatcher extends Thread {
         interrupt();
     }
 
-    @Override // java.lang.Thread, java.lang.Runnable
+    @Override
     public void run() {
         if (DEBUG) {
             VolleyLog.v("start new dispatcher", new Object[0]);
@@ -96,8 +95,8 @@ public class CacheDispatcher extends Thread {
                 if (maybeAddToWaitingRequests) {
                     responseDelivery.postResponse(request, parseNetworkResponse);
                 } else {
-                    responseDelivery.postResponse(request, parseNetworkResponse, new Runnable() { // from class: com.android.volley.CacheDispatcher.1
-                        @Override // java.lang.Runnable
+                    responseDelivery.postResponse(request, parseNetworkResponse, new Runnable() {
+                        @Override
                         public void run() {
                             try {
                                 CacheDispatcher.this.mNetworkQueue.put(request);

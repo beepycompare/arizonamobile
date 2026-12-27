@@ -95,6 +95,7 @@ import com.miami.game.core.firebase.notification.NotificationInteractionType;
 import com.miami.game.core.firebase.notification.NotificationStatsPayloadFactory;
 import com.miami.game.core.firebase.notification.NotificationStatsTracker;
 import com.miami.game.core.privacy.privacyInteractor;
+import com.miami.game.core.settings.ChatFontSizePreferencesKt;
 import com.miami.game.core.settings.SettingsMenuDefaults;
 import com.miami.game.feature.download.dialog.ui.connection.ConnectionHolder;
 import com.miami.game.feature.download.dialog.ui.connection.ServerModel;
@@ -150,10 +151,8 @@ import ru.mrlargha.commonui.utils.UtilsKt;
 import ru.mrlargha.commonui.utils.metrics.MetricsFunsKt;
 import ru.mrlargha.huawei.CheckHuaweiVersionImpl;
 import ru.mrlargha.rustore.CheckRuStoreVersionImpl;
-/* compiled from: MainEntrench.kt */
 @Metadata(d1 = {"\u0000\u0082\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u000e\n\u0002\b\b\n\u0002\u0010%\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u001f\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010$\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0010\u0000\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000*\u0002\u00ad\u0001\b\u0007\u0018\u0000 ¯\u00012\u00020\u0001:\u0006¯\u0001°\u0001±\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0010\u0010?\u001a\u0002012\u0006\u0010@\u001a\u00020AH\u0014J*\u0010B\u001a\u0002012\b\u0010C\u001a\u0004\u0018\u00010DH\u0015b\u0016\bE\u0012\u0012\bF\u0012\u000e\b\fJ\u0004\b\b(GJ\u0004\b\b(HJ\u0010\u0010I\u001a\u0002012\u0006\u0010J\u001a\u00020DH\u0014J\u0010\u0010K\u001a\u0002012\u0006\u0010L\u001a\u00020MH\u0014J\b\u0010N\u001a\u000201H\u0014J\u0010\u0010O\u001a\u00020\"2\u0006\u0010P\u001a\u00020\u001bH\u0002J\u001e\u0010Q\u001a\u0002012\u0014\u0010R\u001a\u0010\u0012\u0006\u0012\u0004\u0018\u00010\"\u0012\u0004\u0012\u0002010SH\u0002J\b\u0010T\u001a\u000201H\u0002J\b\u0010U\u001a\u000201H\u0002J\b\u0010V\u001a\u000201H\u0002J\b\u0010W\u001a\u000201H\u0002J\b\u0010X\u001a\u000201H\u0002J\b\u0010Y\u001a\u000201H\u0002J\u0010\u0010Z\u001a\u00020\u00172\u0006\u0010[\u001a\u00020AH\u0002J\u0010\u0010\\\u001a\u0002012\u0006\u0010[\u001a\u00020AH\u0002J\b\u0010]\u001a\u000201H\u0002J\b\u0010^\u001a\u000201H\u0002J\b\u0010_\u001a\u000201H\u0002J\u0018\u0010`\u001a\u0002012\u0006\u0010a\u001a\u00020\"2\u0006\u0010b\u001a\u00020\"H\u0002J\b\u0010c\u001a\u000201H\u0002J\b\u0010d\u001a\u000201H\u0014J\b\u0010e\u001a\u000201H\u0014J\b\u0010f\u001a\u000201H\u0014J\b\u0010g\u001a\u000201H\u0002J\b\u0010h\u001a\u000201H\u0002J\b\u0010i\u001a\u00020\u0017H\u0002J\b\u0010j\u001a\u000201H\u0002J\u001c\u0010k\u001a\u0002012\u0012\u0010l\u001a\u000e\u0012\u0004\u0012\u00020\u0017\u0012\u0004\u0012\u0002010SH\u0002J\u001e\u0010m\u001a\u0002012\u0014\u0010n\u001a\u0010\u0012\u0006\u0012\u0004\u0018\u00010\u001b\u0012\u0004\u0012\u0002010SH\u0002J\u001c\u0010o\u001a\u0002012\u0012\u0010l\u001a\u000e\u0012\u0004\u0012\u00020\u0017\u0012\u0004\u0012\u0002010SH\u0002J\u001c\u0010p\u001a\u0002012\u0012\u0010l\u001a\u000e\u0012\u0004\u0012\u00020\u0017\u0012\u0004\u0012\u0002010SH\u0002JH\u0010q\u001a\u0002012\u0006\u0010r\u001a\u00020s26\u0010n\u001a2\u0012\u0013\u0012\u00110\u0017¢\u0006\f\b-\u0012\b\b.\u0012\u0004\b\b(/\u0012\u0013\u0012\u00110\u001b¢\u0006\f\b-\u0012\b\b.\u0012\u0004\b\b(0\u0012\u0004\u0012\u0002010,H\u0002J\u0010\u0010t\u001a\u0002012\u0006\u0010a\u001a\u00020uH\u0002J\b\u0010v\u001a\u000201H\u0002J\u000e\u0010w\u001a\u00020\u00172\u0006\u0010[\u001a\u00020AJ\u0010\u0010x\u001a\u0002012\u0006\u0010y\u001a\u00020\u0017H\u0002J\b\u0010z\u001a\u000201H\u0002J\u0016\u0010{\u001a\u0002012\f\u0010|\u001a\b\u0012\u0004\u0012\u0002010}H\u0002J\b\u0010~\u001a\u000201H\u0002J\b\u0010\u007f\u001a\u000201H\u0002J\t\u0010\u0080\u0001\u001a\u00020\u0017H\u0002J\t\u0010\u0081\u0001\u001a\u000201H\u0002J\t\u0010\u0082\u0001\u001a\u000201H\u0002J\u0013\u0010\u0083\u0001\u001a\u0002012\b\u0010\u0084\u0001\u001a\u00030\u0085\u0001H\u0002J\t\u0010\u0086\u0001\u001a\u000201H\u0002J,\u0010\u0087\u0001\u001a\u00030\u0088\u0001*\u00030\u0089\u00012\u0006\u0010b\u001a\u00020\"2\u0007\u0010\u008a\u0001\u001a\u00020s2\n\b\u0002\u0010\u008b\u0001\u001a\u00030\u008c\u0001H\u0002J\t\u0010\u008d\u0001\u001a\u000201H\u0002J!\u0010\u008e\u0001\u001a\u0002012\u0016\b\u0002\u0010\u008f\u0001\u001a\u000f\u0012\u0004\u0012\u00020\"\u0012\u0004\u0012\u00020\"0\u0090\u0001H\u0002J\u0013\u0010\u0091\u0001\u001a\u0002012\b\u0010C\u001a\u0004\u0018\u00010DH\u0002J\u0013\u0010\u0092\u0001\u001a\u0002012\b\u0010L\u001a\u0004\u0018\u00010MH\u0002J-\u0010\u0093\u0001\u001a\u0002012\u0014\u0010\u0094\u0001\u001a\u000f\u0012\u0004\u0012\u00020\"\u0012\u0004\u0012\u00020\"0\u0090\u00012\f\b\u0002\u0010\u0095\u0001\u001a\u0005\u0018\u00010\u0096\u0001H\u0002J\f\u0010\u0097\u0001\u001a\u0005\u0018\u00010\u0096\u0001H\u0002J\f\u0010\u0098\u0001\u001a\u0005\u0018\u00010\u0096\u0001H\u0002J\t\u0010\u0099\u0001\u001a\u000201H\u0002J\f\u0010\u009a\u0001\u001a\u0005\u0018\u00010\u0096\u0001H\u0002J\u0013\u0010\u009b\u0001\u001a\u0002012\b\u0010\u0095\u0001\u001a\u00030\u0096\u0001H\u0002J\t\u0010\u009c\u0001\u001a\u000201H\u0002J\f\u0010\u009d\u0001\u001a\u0005\u0018\u00010\u0096\u0001H\u0002J\u0013\u0010\u009e\u0001\u001a\u0002012\b\u0010\u0095\u0001\u001a\u00030\u0096\u0001H\u0002J\t\u0010\u009f\u0001\u001a\u000201H\u0002J\u0018\u0010 \u0001\u001a\u0004\u0018\u00010\u001b*\u0005\u0018\u00010¡\u0001H\u0002¢\u0006\u0003\u0010¢\u0001J\u0019\u0010£\u0001\u001a\u00020\u0017*\u00030\u0096\u00012\t\b\u0002\u0010¤\u0001\u001a\u00020\u001bH\u0002J \u0010¥\u0001\u001a\u000f\u0012\u0004\u0012\u00020\"\u0012\u0004\u0012\u00020\"0\u0090\u00012\b\u0010¦\u0001\u001a\u00030§\u0001H\u0002J \u0010¨\u0001\u001a\u000f\u0012\u0004\u0012\u00020\"\u0012\u0004\u0012\u00020\"0\u0090\u00012\b\u0010¦\u0001\u001a\u00030§\u0001H\u0002J\u000b\u0010©\u0001\u001a\u0004\u0018\u00010\"H\u0002J\u000b\u0010ª\u0001\u001a\u0004\u0018\u00010\"H\u0002J\t\u0010«\u0001\u001a\u000201H\u0002R\u0010\u0010\u0004\u001a\u0004\u0018\u00010\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\bX\u0082\u0004¢\u0006\u0002\n\u0000R\u001b\u0010\t\u001a\u00020\n8BX\u0082\u0084\u0002¢\u0006\f\n\u0004\b\r\u0010\u000e\u001a\u0004\b\u000b\u0010\fR\u001b\u0010\u000f\u001a\u00020\u00108BX\u0082\u0084\u0002¢\u0006\f\n\u0004\b\u0013\u0010\u000e\u001a\u0004\b\u0011\u0010\u0012R\u000e\u0010\u0014\u001a\u00020\u0015X\u0082.¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0017X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0018\u001a\u00020\u0017X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0019\u001a\u00020\u0017X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001a\u001a\u00020\u001bX\u0082\u000e¢\u0006\u0002\n\u0000R\u001b\u0010\u001c\u001a\u00020\u001d8BX\u0082\u0084\u0002¢\u0006\f\n\u0004\b \u0010\u000e\u001a\u0004\b\u001e\u0010\u001fR\u0010\u0010!\u001a\u0004\u0018\u00010\"X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010#\u001a\u0004\u0018\u00010\"X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010$\u001a\u0004\u0018\u00010\"X\u0082\u000e¢\u0006\u0002\n\u0000R\u0012\u0010%\u001a\u0004\u0018\u00010\u001bX\u0082\u000e¢\u0006\u0004\n\u0002\u0010&R\u0012\u0010'\u001a\u0004\u0018\u00010\u001bX\u0082\u000e¢\u0006\u0004\n\u0002\u0010&R\u000e\u0010(\u001a\u00020\u0017X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010)\u001a\u00020\u001bX\u0082\u000e¢\u0006\u0002\n\u0000RJ\u0010*\u001a>\u0012\u0004\u0012\u00020\u001b\u00124\u00122\u0012\u0013\u0012\u00110\u0017¢\u0006\f\b-\u0012\b\b.\u0012\u0004\b\b(/\u0012\u0013\u0012\u00110\u001b¢\u0006\f\b-\u0012\b\b.\u0012\u0004\b\b(0\u0012\u0004\u0012\u0002010,0+X\u0082\u0004¢\u0006\u0002\n\u0000R#\u00102\u001a\u0002038\u0006@\u0006X\u0087.\u0092\u0002\u0002\b8¢\u0006\u000e\n\u0000\u001a\u0004\b4\u00105\"\u0004\b6\u00107R#\u00109\u001a\u00020:8\u0006@\u0006X\u0087.\u0092\u0002\u0002\b8¢\u0006\u000e\n\u0000\u001a\u0004\b;\u0010<\"\u0004\b=\u0010>R\u0013\u0010¬\u0001\u001a\u00030\u00ad\u0001X\u0082\u0004¢\u0006\u0005\n\u0003\u0010®\u0001Ê\u0001\u0003\b³\u0001Ê\u0001\u000e\b´\u0001\u0012\t\bµ\u0001\u0012\u0004\b\u0003\u0010\u0000¨\u0006²\u0001"}, d2 = {"Lcom/arizona/launcher/MainEntrench;", "Landroidx/appcompat/app/AppCompatActivity;", "<init>", "()V", "mService", "Landroid/os/Messenger;", "mMessenger", "startupCheckGate", "Lcom/arizona/launcher/StartupCheckGate;", "mainViewModel", "Lcom/arizona/launcher/MainViewModel;", "getMainViewModel", "()Lcom/arizona/launcher/MainViewModel;", "mainViewModel$delegate", "Lkotlin/Lazy;", "notificationsViewModel", "Lcom/arizona/launcher/ui/notifications/NotificationsViewModel;", "getNotificationsViewModel", "()Lcom/arizona/launcher/ui/notifications/NotificationsViewModel;", "notificationsViewModel$delegate", "referrerClient", "Lcom/android/installreferrer/api/InstallReferrerClient;", "isStartApp", "", "didRunStartupDebugAutoConnect", "permissionAsk", "lastStartGameTime", "", "notificationStatsTracker", "Lcom/miami/game/core/firebase/notification/NotificationStatsTracker;", "getNotificationStatsTracker", "()Lcom/miami/game/core/firebase/notification/NotificationStatsTracker;", "notificationStatsTracker$delegate", "handledNotificationOpenKey", "", "notificationLaunchRef", "notificationLaunchSentAt", "notificationLaunchReceivedAtMillis", "Ljava/lang/Long;", "notificationLaunchOpenedAtMillis", "didReportNotificationGameLaunch", "nextViceCityRequestId", "pendingViceCityRequests", "", "Lkotlin/Function2;", "Lkotlin/ParameterName;", "name", FirebaseAnalytics.Param.SUCCESS, "sizeBytes", "", "rootFactory", "Lcom/miami/game/core/app/root/nav/main/MainComponent$Factory;", "getRootFactory", "()Lcom/miami/game/core/app/root/nav/main/MainComponent$Factory;", "setRootFactory", "(Lcom/miami/game/core/app/root/nav/main/MainComponent$Factory;)V", "Ljavax/inject/Inject;", "notificationStateHolder", "Lcom/miami/game/feature/notifications/NotificationStateHolder;", "getNotificationStateHolder", "()Lcom/miami/game/feature/notifications/NotificationStateHolder;", "setNotificationStateHolder", "(Lcom/miami/game/feature/notifications/NotificationStateHolder;)V", "attachBaseContext", "newBase", "Landroid/content/Context;", "onCreate", "savedInstanceState", "Landroid/os/Bundle;", "Landroid/annotation/SuppressLint;", "value", "SourceLockedOrientationActivity", "SetTextI18n", "onSaveInstanceState", "outState", "onNewIntent", AccessibilityNodeInfoCompat.MathInfoCompat.MATH_ATTRIBUTE_INTENT, "Landroid/content/Intent;", "onStart", "convertBytesToHumanReadable", "bytes", "getCurrentToken", "callback", "Lkotlin/Function1;", "checkHuaweiUpdate", "checkRUStoreUpdate", "saveGameType", "getBuildType", "initTracking", "obtainReferrerDetails", "checkNotificationPermission", "context", "openNotificationSettings", "askPermission", "checkUpdate", "observeData", "createDialog", "message", ImagesContract.URL, "startApp", "onResume", "onPause", "onDestroy", "check", "checkLauncherUpdate", "getFirstOpen", "checkGameUpdate", "enableViceCity", "onComplete", "inspectViceCityBeforeDisable", "onResult", "keepViceCityContent", "deleteViceCityContent", "sendViceCityRequest", "messageCode", "", "resolveViceCityRequest", "Landroid/os/Message;", "failPendingViceCityRequests", "isOnline", "setProgressVisible", "visible", "showDialog", "showUpdateServerConnectionErrorDialog", "onRetry", "Lkotlin/Function0;", "hideDialog", "checkGame", "viceCityEnabledForGame", "connectToTestServer", "tryAutoConnectToSavedDebugServer", "syncConnectionHolderSettings", "sharedPreferences", "Landroid/content/SharedPreferences;", "shareLogs", "sendRequests", "Lkotlinx/coroutines/Job;", "Landroidx/activity/ComponentActivity;", "iterations", "queue", "Lcom/android/volley/RequestQueue;", "startGame", "launchGameActivity", "notificationMetadata", "", "restoreNotificationLaunchState", "handleNotificationIntent", "trackNotificationGameLaunchIfNeeded", TtmlNode.TAG_METADATA, "attribution", "Lcom/arizona/launcher/MainEntrench$NotificationLaunchAttribution;", "currentActiveNotificationLaunchAttribution", "currentNotificationLaunchAttribution", "restoreStoredNotificationLaunchAttribution", "activeStoredNotificationLaunchAttribution", "applyNotificationLaunchAttribution", "clearNotificationLaunchState", "readStoredNotificationLaunchAttribution", "saveNotificationLaunchAttribution", "clearStoredNotificationLaunchAttribution", "toLongOrNull", "", "(Ljava/lang/Object;)Ljava/lang/Long;", "isActive", "nowMillis", "notificationSelectedServerGameLaunchMetadata", "serverType", "Lcom/arizona/launcher/model/servers/ServerType;", "notificationTestServerGameLaunchMetadata", "getNotificationStatsNickname", "getSavedAuthorizationNickname", "flushPendingNotificationStats", "mConnection", "com/arizona/launcher/MainEntrench$mConnection$1", "Lcom/arizona/launcher/MainEntrench$mConnection$1;", "Companion", "IncomingHandler", "NotificationLaunchAttribution", "app", "Ldagger/hilt/android/AndroidEntryPoint;", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
 @AndroidEntryPoint
-/* loaded from: classes3.dex */
 public final class MainEntrench extends Hilt_MainEntrench {
     private static final String AUTH_PREFS_NAME = "UI_ELEMENTS_SP";
     private static final String AUTH_REG_DATA_KEY = "REGDATA";
@@ -197,16 +196,16 @@ public final class MainEntrench extends Hilt_MainEntrench {
     public static final int $stable = 8;
     private final Messenger mMessenger = new Messenger(new IncomingHandler(this));
     private final StartupCheckGate startupCheckGate = new StartupCheckGate(new MainEntrench$startupCheckGate$1(this));
-    private final Lazy notificationStatsTracker$delegate = LazyKt.lazy(new Function0() { // from class: com.arizona.launcher.MainEntrench$$ExternalSyntheticLambda20
-        @Override // kotlin.jvm.functions.Function0
+    private final Lazy notificationStatsTracker$delegate = LazyKt.lazy(new Function0() {
+        @Override
         public final Object invoke() {
             return MainEntrench.notificationStatsTracker_delegate$lambda$0(MainEntrench.this);
         }
     });
     private long nextViceCityRequestId = 1;
     private final Map<Long, Function2<Boolean, Long, Unit>> pendingViceCityRequests = new LinkedHashMap();
-    private final MainEntrench$mConnection$1 mConnection = new ServiceConnection() { // from class: com.arizona.launcher.MainEntrench$mConnection$1
-        @Override // android.content.ServiceConnection
+    private final MainEntrench$mConnection$1 mConnection = new ServiceConnection() {
+        @Override
         public void onServiceConnected(ComponentName componentName, IBinder service) {
             StartupCheckGate startupCheckGate;
             Intrinsics.checkNotNullParameter(componentName, "componentName");
@@ -216,7 +215,7 @@ public final class MainEntrench extends Hilt_MainEntrench {
             startupCheckGate.onServiceReady();
         }
 
-        @Override // android.content.ServiceConnection
+        @Override
         public void onServiceDisconnected(ComponentName componentName) {
             StartupCheckGate startupCheckGate;
             Intrinsics.checkNotNullParameter(componentName, "componentName");
@@ -230,45 +229,38 @@ public final class MainEntrench extends Hilt_MainEntrench {
     private final void tryAutoConnectToSavedDebugServer() {
     }
 
-    /* JADX WARN: Type inference failed for: r0v9, types: [com.arizona.launcher.MainEntrench$mConnection$1] */
     public MainEntrench() {
         final MainEntrench mainEntrench = this;
-        this.mainViewModel$delegate = new ViewModelLazy(Reflection.getOrCreateKotlinClass(MainViewModel.class), new Function0<ViewModelStore>() { // from class: com.arizona.launcher.MainEntrench$special$$inlined$viewModels$default$2
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // kotlin.jvm.functions.Function0
+        this.mainViewModel$delegate = new ViewModelLazy(Reflection.getOrCreateKotlinClass(MainViewModel.class), new Function0<ViewModelStore>() {
+            @Override
             public final ViewModelStore invoke() {
                 return ComponentActivity.this.getViewModelStore();
             }
-        }, new Function0<ViewModelProvider.Factory>() { // from class: com.arizona.launcher.MainEntrench$special$$inlined$viewModels$default$1
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // kotlin.jvm.functions.Function0
+        }, new Function0<ViewModelProvider.Factory>() {
+            @Override
             public final ViewModelProvider.Factory invoke() {
                 return ComponentActivity.this.getDefaultViewModelProviderFactory();
             }
-        }, new Function0<CreationExtras>() { // from class: com.arizona.launcher.MainEntrench$special$$inlined$viewModels$default$3
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // kotlin.jvm.functions.Function0
+        }, new Function0<CreationExtras>() {
+            @Override
             public final CreationExtras invoke() {
                 CreationExtras creationExtras;
                 Function0 function0 = Function0.this;
                 return (function0 == null || (creationExtras = (CreationExtras) function0.invoke()) == null) ? mainEntrench.getDefaultViewModelCreationExtras() : creationExtras;
             }
         });
-        this.notificationsViewModel$delegate = new ViewModelLazy(Reflection.getOrCreateKotlinClass(NotificationsViewModel.class), new Function0<ViewModelStore>() { // from class: com.arizona.launcher.MainEntrench$special$$inlined$viewModels$default$5
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // kotlin.jvm.functions.Function0
+        this.notificationsViewModel$delegate = new ViewModelLazy(Reflection.getOrCreateKotlinClass(NotificationsViewModel.class), new Function0<ViewModelStore>() {
+            @Override
             public final ViewModelStore invoke() {
                 return ComponentActivity.this.getViewModelStore();
             }
-        }, new Function0<ViewModelProvider.Factory>() { // from class: com.arizona.launcher.MainEntrench$special$$inlined$viewModels$default$4
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // kotlin.jvm.functions.Function0
+        }, new Function0<ViewModelProvider.Factory>() {
+            @Override
             public final ViewModelProvider.Factory invoke() {
                 return ComponentActivity.this.getDefaultViewModelProviderFactory();
             }
-        }, new Function0<CreationExtras>() { // from class: com.arizona.launcher.MainEntrench$special$$inlined$viewModels$default$6
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // kotlin.jvm.functions.Function0
+        }, new Function0<CreationExtras>() {
+            @Override
             public final CreationExtras invoke() {
                 CreationExtras creationExtras;
                 Function0 function0 = Function0.this;
@@ -277,11 +269,9 @@ public final class MainEntrench extends Hilt_MainEntrench {
         });
     }
 
-    /* compiled from: MainEntrench.kt */
     @Metadata(d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0013\n\u0002\u0010\t\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0014\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0015\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0017\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0018\u001a\u00020\u0019X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u001a"}, d2 = {"Lcom/arizona/launcher/MainEntrench$Companion;", "", "<init>", "()V", "TAG", "", "STATE_DID_RUN_STARTUP_DEBUG_AUTO_CONNECT", "STATE_NOTIFICATION_OPEN_KEY", "STATE_NOTIFICATION_OPEN_REF", "STATE_NOTIFICATION_SENT_AT", "STATE_NOTIFICATION_RECEIVED_AT_MILLIS", "STATE_DID_REPORT_NOTIFICATION_GAME_LAUNCH", "AUTH_PREFS_NAME", "AUTH_REG_DATA_KEY", "AUTH_SERVER_ID_KEY", "AUTH_USERNAME_KEY", "STATE_NOTIFICATION_OPENED_AT_MILLIS", "NOTIFICATION_ATTRIBUTION_PREFS_NAME", "PREF_NOTIFICATION_OPEN_KEY", "PREF_NOTIFICATION_REF", "PREF_NOTIFICATION_SENT_AT", "PREF_NOTIFICATION_RECEIVED_AT_MILLIS", "PREF_NOTIFICATION_OPENED_AT_MILLIS", "PREF_NOTIFICATION_DID_REPORT_GAME_LAUNCH", "NOTIFICATION_GAME_ENTRY_WINDOW_MS", "", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
@@ -305,13 +295,11 @@ public final class MainEntrench extends Hilt_MainEntrench {
         return (NotificationsViewModel) this.notificationsViewModel$delegate.getValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final NotificationStatsTracker getNotificationStatsTracker() {
         return (NotificationStatsTracker) this.notificationStatsTracker$delegate.getValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final NotificationStatsTracker notificationStatsTracker_delegate$lambda$0(MainEntrench mainEntrench) {
+    static final NotificationStatsTracker notificationStatsTracker_delegate$lambda$0(MainEntrench mainEntrench) {
         Context applicationContext = mainEntrench.getApplicationContext();
         Intrinsics.checkNotNullExpressionValue(applicationContext, "getApplicationContext(...)");
         return new NotificationStatsTracker(applicationContext, null, 2, null);
@@ -345,14 +333,13 @@ public final class MainEntrench extends Hilt_MainEntrench {
         this.notificationStateHolder = notificationStateHolder;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.appcompat.app.AppCompatActivity, android.app.Activity, android.view.ContextThemeWrapper, android.content.ContextWrapper
-    public void attachBaseContext(Context newBase) {
+    @Override
+    protected void attachBaseContext(Context newBase) {
         Intrinsics.checkNotNullParameter(newBase, "newBase");
         super.attachBaseContext(ProjectLocale.wrap(newBase));
     }
 
-    @Override // com.arizona.launcher.Hilt_MainEntrench, androidx.fragment.app.FragmentActivity, androidx.activity.ComponentActivity, androidx.core.app.ComponentActivity, android.app.Activity
+    @Override
     protected void onCreate(Bundle bundle) {
         ProjectLocale.applyDefault();
         super.onCreate(bundle);
@@ -367,26 +354,26 @@ public final class MainEntrench extends Hilt_MainEntrench {
             insetsController.setSystemBarsBehavior(2);
             insetsController.hide(WindowInsetsCompat.Type.systemBars());
             SplashScreen.Companion.installSplashScreen(this);
-            ConnectionHolder.INSTANCE.setOnConnectTest(new Function0() { // from class: com.arizona.launcher.MainEntrench$$ExternalSyntheticLambda30
-                @Override // kotlin.jvm.functions.Function0
+            ConnectionHolder.INSTANCE.setOnConnectTest(new Function0() {
+                @Override
                 public final Object invoke() {
                     return MainEntrench.onCreate$lambda$0(MainEntrench.this);
                 }
             });
-            ConnectionHolder.INSTANCE.setOnShareLogs(new Function0() { // from class: com.arizona.launcher.MainEntrench$$ExternalSyntheticLambda31
-                @Override // kotlin.jvm.functions.Function0
+            ConnectionHolder.INSTANCE.setOnShareLogs(new Function0() {
+                @Override
                 public final Object invoke() {
                     return MainEntrench.onCreate$lambda$1(MainEntrench.this);
                 }
             });
-            ConnectionHolder.INSTANCE.setOnStartGame(new Function0() { // from class: com.arizona.launcher.MainEntrench$$ExternalSyntheticLambda32
-                @Override // kotlin.jvm.functions.Function0
+            ConnectionHolder.INSTANCE.setOnStartGame(new Function0() {
+                @Override
                 public final Object invoke() {
                     return MainEntrench.onCreate$lambda$2(MainEntrench.this);
                 }
             });
-            ConnectionHolder.INSTANCE.setOnCheckGame(new Function0() { // from class: com.arizona.launcher.MainEntrench$$ExternalSyntheticLambda33
-                @Override // kotlin.jvm.functions.Function0
+            ConnectionHolder.INSTANCE.setOnCheckGame(new Function0() {
+                @Override
                 public final Object invoke() {
                     return MainEntrench.onCreate$lambda$3(MainEntrench.this);
                 }
@@ -403,8 +390,8 @@ public final class MainEntrench extends Hilt_MainEntrench {
             saveGameType();
             String string = defaultSharedPreferences.getString("token", "");
             if (string != null && string.length() == 0) {
-                getCurrentToken(new Function1() { // from class: com.arizona.launcher.MainEntrench$$ExternalSyntheticLambda1
-                    @Override // kotlin.jvm.functions.Function1
+                getCurrentToken(new Function1() {
+                    @Override
                     public final Object invoke(Object obj) {
                         return MainEntrench.onCreate$lambda$4(defaultSharedPreferences, (String) obj);
                     }
@@ -440,8 +427,8 @@ public final class MainEntrench extends Hilt_MainEntrench {
         Context applicationContext3 = getApplicationContext();
         Intrinsics.checkNotNullExpressionValue(applicationContext3, "getApplicationContext(...)");
         gpuCapabilitiesProbe.start(applicationContext3);
-        ComponentActivityKt.setContent$default(mainEntrench, null, ComposableLambdaKt.composableLambdaInstance(1553775207, true, new Function2() { // from class: com.arizona.launcher.MainEntrench$$ExternalSyntheticLambda2
-            @Override // kotlin.jvm.functions.Function2
+        ComponentActivityKt.setContent$default(mainEntrench, null, ComposableLambdaKt.composableLambdaInstance(1553775207, true, new Function2() {
+            @Override
             public final Object invoke(Object obj, Object obj2) {
                 return MainEntrench.onCreate$lambda$5(MainComponent.this, this, (Composer) obj, ((Integer) obj2).intValue());
             }
@@ -454,8 +441,7 @@ public final class MainEntrench extends Hilt_MainEntrench {
         tryAutoConnectToSavedDebugServer();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit onCreate$lambda$0(MainEntrench mainEntrench) {
+    static final Unit onCreate$lambda$0(MainEntrench mainEntrench) {
         if (UtilsKt.getZipFileIcons() == null) {
             com.arizona.launcher.util.UtilsKt.initZip(mainEntrench);
         }
@@ -463,14 +449,12 @@ public final class MainEntrench extends Hilt_MainEntrench {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit onCreate$lambda$1(MainEntrench mainEntrench) {
+    static final Unit onCreate$lambda$1(MainEntrench mainEntrench) {
         mainEntrench.shareLogs();
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit onCreate$lambda$2(MainEntrench mainEntrench) {
+    static final Unit onCreate$lambda$2(MainEntrench mainEntrench) {
         Context applicationContext = mainEntrench.getApplicationContext();
         Intrinsics.checkNotNullExpressionValue(applicationContext, "getApplicationContext(...)");
         com.arizona.launcher.util.UtilsKt.checkItemsNameLauncher(applicationContext, FlavorUtilKt.isArizona());
@@ -483,8 +467,7 @@ public final class MainEntrench extends Hilt_MainEntrench {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit onCreate$lambda$3(MainEntrench mainEntrench) {
+    static final Unit onCreate$lambda$3(MainEntrench mainEntrench) {
         HomeExternalUiState value;
         MutableStateFlow<HomeExternalUiState> homeStateStore = HomeExternalUiStateHolder.INSTANCE.getHomeStateStore();
         do {
@@ -494,8 +477,7 @@ public final class MainEntrench extends Hilt_MainEntrench {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit onCreate$lambda$4(SharedPreferences sharedPreferences, String str) {
+    static final Unit onCreate$lambda$4(SharedPreferences sharedPreferences, String str) {
         if (str != null) {
             sharedPreferences.edit().putString("token", str).apply();
             System.out.println((Object) ("Current token: " + str));
@@ -503,17 +485,16 @@ public final class MainEntrench extends Hilt_MainEntrench {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit onCreate$lambda$5(final MainComponent mainComponent, final MainEntrench mainEntrench, Composer composer, int i) {
-        ComposerKt.sourceInformation(composer, "C308@12995L435,308@12976L454:MainEntrench.kt#5ji0rp");
+    static final Unit onCreate$lambda$5(final MainComponent mainComponent, final MainEntrench mainEntrench, Composer composer, int i) {
+        ComposerKt.sourceInformation(composer, "C310@13105L435,310@13086L454:MainEntrench.kt#5ji0rp");
         if (!composer.shouldExecute((i & 3) != 2, i & 1)) {
             composer.skipToGroupEnd();
         } else {
             if (ComposerKt.isTraceInProgress()) {
-                ComposerKt.traceEventStart(1553775207, i, -1, "com.arizona.launcher.MainEntrench.onCreate.<anonymous> (MainEntrench.kt:308)");
+                ComposerKt.traceEventStart(1553775207, i, -1, "com.arizona.launcher.MainEntrench.onCreate.<anonymous> (MainEntrench.kt:310)");
             }
-            ThemeKt.MyApplicationTheme(false, false, ComposableLambdaKt.rememberComposableLambda(783987227, true, new Function2() { // from class: com.arizona.launcher.MainEntrench$$ExternalSyntheticLambda5
-                @Override // kotlin.jvm.functions.Function2
+            ThemeKt.MyApplicationTheme(false, false, ComposableLambdaKt.rememberComposableLambda(783987227, true, new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     Unit onCreate$lambda$5$0;
                     onCreate$lambda$5$0 = MainEntrench.onCreate$lambda$5$0(MainComponent.this, mainEntrench, (Composer) obj, ((Integer) obj2).intValue());
@@ -527,14 +508,13 @@ public final class MainEntrench extends Hilt_MainEntrench {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit onCreate$lambda$5$0(MainComponent mainComponent, MainEntrench mainEntrench, Composer composer, int i) {
-        ComposerKt.sourceInformation(composer, "C309@13013L403:MainEntrench.kt#5ji0rp");
+        ComposerKt.sourceInformation(composer, "C311@13123L403:MainEntrench.kt#5ji0rp");
         if (!composer.shouldExecute((i & 3) != 2, i & 1)) {
             composer.skipToGroupEnd();
         } else {
             if (ComposerKt.isTraceInProgress()) {
-                ComposerKt.traceEventStart(783987227, i, -1, "com.arizona.launcher.MainEntrench.onCreate.<anonymous>.<anonymous> (MainEntrench.kt:309)");
+                ComposerKt.traceEventStart(783987227, i, -1, "com.arizona.launcher.MainEntrench.onCreate.<anonymous>.<anonymous> (MainEntrench.kt:311)");
             }
             ComposerKt.sourceInformationMarkerStart(composer, 1341605231, "CC(Column)N(modifier,verticalArrangement,horizontalAlignment,content)87@4443L61,88@4509L134:Column.kt#2w3rfo");
             MeasurePolicy columnMeasurePolicy = ColumnKt.columnMeasurePolicy(Arrangement.INSTANCE.getTop(), Alignment.Companion.getStart(), composer, 0);
@@ -561,7 +541,7 @@ public final class MainEntrench extends Hilt_MainEntrench {
             Updater.m4475setimpl(m4467constructorimpl, materializeModifier, ComposeUiNode.Companion.getSetModifier());
             ComposerKt.sourceInformationMarkerStart(composer, 2093002350, "C89@4557L9:Column.kt#2w3rfo");
             ColumnScopeInstance columnScopeInstance = ColumnScopeInstance.INSTANCE;
-            ComposerKt.sourceInformationMarkerStart(composer, 1707300654, "C312@13138L16,313@13213L30,314@13286L21,315@13352L23,310@13042L356:MainEntrench.kt#5ji0rp");
+            ComposerKt.sourceInformationMarkerStart(composer, 1707300654, "C314@13248L16,315@13323L30,316@13396L21,317@13462L23,312@13152L356:MainEntrench.kt#5ji0rp");
             ComposerKt.sourceInformationMarkerStart(composer, -1607491039, "CC(remember):MainEntrench.kt#9igjgp");
             boolean changedInstance = composer.changedInstance(mainEntrench);
             MainEntrench$onCreate$8$1$1$1$1 rememberedValue = composer.rememberedValue();
@@ -611,9 +591,8 @@ public final class MainEntrench extends Hilt_MainEntrench {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.activity.ComponentActivity, androidx.core.app.ComponentActivity, android.app.Activity
-    public void onSaveInstanceState(Bundle outState) {
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
         Intrinsics.checkNotNullParameter(outState, "outState");
         outState.putBoolean(STATE_DID_RUN_STARTUP_DEBUG_AUTO_CONNECT, this.didRunStartupDebugAutoConnect);
         outState.putString(STATE_NOTIFICATION_OPEN_KEY, this.handledNotificationOpenKey);
@@ -631,24 +610,21 @@ public final class MainEntrench extends Hilt_MainEntrench {
         super.onSaveInstanceState(outState);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.activity.ComponentActivity, android.app.Activity
-    public void onNewIntent(Intent intent) {
+    @Override
+    protected void onNewIntent(Intent intent) {
         Intrinsics.checkNotNullParameter(intent, "intent");
         super.onNewIntent(intent);
         setIntent(intent);
         handleNotificationIntent(intent);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.appcompat.app.AppCompatActivity, androidx.fragment.app.FragmentActivity, android.app.Activity
-    public void onStart() {
+    @Override
+    protected void onStart() {
         super.onStart();
         Log.d(TAG, "onStart: ");
         flushPendingNotificationStats();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final String convertBytesToHumanReadable(long j) {
         if (j >= LauncherApkDownloader.DEFAULT_MAX_APK_BYTES) {
             StringCompanionObject stringCompanionObject = StringCompanionObject.INSTANCE;
@@ -671,16 +647,15 @@ public final class MainEntrench extends Hilt_MainEntrench {
     }
 
     private final void getCurrentToken(final Function1<? super String, Unit> function1) {
-        FirebaseMessaging.getInstance().getToken().addOnCompleteListener(new OnCompleteListener() { // from class: com.arizona.launcher.MainEntrench$$ExternalSyntheticLambda24
-            @Override // com.google.android.gms.tasks.OnCompleteListener
+        FirebaseMessaging.getInstance().getToken().addOnCompleteListener(new OnCompleteListener() {
+            @Override
             public final void onComplete(Task task) {
                 MainEntrench.getCurrentToken$lambda$0(Function1.this, task);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void getCurrentToken$lambda$0(Function1 function1, Task task) {
+    static final void getCurrentToken$lambda$0(Function1 function1, Task task) {
         Intrinsics.checkNotNullParameter(task, "task");
         if (!task.isSuccessful()) {
             function1.invoke(null);
@@ -690,33 +665,32 @@ public final class MainEntrench extends Hilt_MainEntrench {
     }
 
     private final void checkHuaweiUpdate() {
-        new CheckHuaweiVersionImpl(new Function0() { // from class: com.arizona.launcher.MainEntrench$$ExternalSyntheticLambda6
-            @Override // kotlin.jvm.functions.Function0
+        new CheckHuaweiVersionImpl(new Function0() {
+            @Override
             public final Object invoke() {
                 return MainEntrench.checkHuaweiUpdate$lambda$0(MainEntrench.this);
             }
-        }, new Function0() { // from class: com.arizona.launcher.MainEntrench$$ExternalSyntheticLambda7
-            @Override // kotlin.jvm.functions.Function0
+        }, new Function0() {
+            @Override
             public final Object invoke() {
                 return MainEntrench.checkHuaweiUpdate$lambda$1(MainEntrench.this);
             }
         }).start(this);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit checkHuaweiUpdate$lambda$0(final MainEntrench mainEntrench) {
+    static final Unit checkHuaweiUpdate$lambda$0(final MainEntrench mainEntrench) {
         mainEntrench.setProgressVisible(false);
         mainEntrench.showDialog();
-        ErrorDialogExternalUiStateHolder.INSTANCE.setOnNegative(new Function0() { // from class: com.arizona.launcher.MainEntrench$$ExternalSyntheticLambda22
-            @Override // kotlin.jvm.functions.Function0
+        ErrorDialogExternalUiStateHolder.INSTANCE.setOnNegative(new Function0() {
+            @Override
             public final Object invoke() {
                 Unit checkHuaweiUpdate$lambda$0$0;
                 checkHuaweiUpdate$lambda$0$0 = MainEntrench.checkHuaweiUpdate$lambda$0$0(MainEntrench.this);
                 return checkHuaweiUpdate$lambda$0$0;
             }
         });
-        ErrorDialogExternalUiStateHolder.INSTANCE.setOnPositive(new Function0() { // from class: com.arizona.launcher.MainEntrench$$ExternalSyntheticLambda27
-            @Override // kotlin.jvm.functions.Function0
+        ErrorDialogExternalUiStateHolder.INSTANCE.setOnPositive(new Function0() {
+            @Override
             public final Object invoke() {
                 Unit checkHuaweiUpdate$lambda$0$1;
                 checkHuaweiUpdate$lambda$0$1 = MainEntrench.checkHuaweiUpdate$lambda$0$1(MainEntrench.this);
@@ -729,14 +703,12 @@ public final class MainEntrench extends Hilt_MainEntrench {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit checkHuaweiUpdate$lambda$0$0(MainEntrench mainEntrench) {
         mainEntrench.finishAffinity();
         System.exit(0);
         throw new RuntimeException("System.exit returned normally, while it was supposed to halt JVM.");
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit checkHuaweiUpdate$lambda$0$1(MainEntrench mainEntrench) {
         if (FlavorUtilKt.isArizona()) {
             mainEntrench.startActivity(new Intent("android.intent.action.VIEW", Uri.parse("https://appgallery.huawei.com/app/C113309931")));
@@ -748,8 +720,7 @@ public final class MainEntrench extends Hilt_MainEntrench {
         throw new RuntimeException("System.exit returned normally, while it was supposed to halt JVM.");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit checkHuaweiUpdate$lambda$1(MainEntrench mainEntrench) {
+    static final Unit checkHuaweiUpdate$lambda$1(MainEntrench mainEntrench) {
         if (!mainEntrench.isStartApp) {
             mainEntrench.startApp();
         }
@@ -757,33 +728,32 @@ public final class MainEntrench extends Hilt_MainEntrench {
     }
 
     private final void checkRUStoreUpdate() {
-        new CheckRuStoreVersionImpl(new Function0() { // from class: com.arizona.launcher.MainEntrench$$ExternalSyntheticLambda14
-            @Override // kotlin.jvm.functions.Function0
+        new CheckRuStoreVersionImpl(new Function0() {
+            @Override
             public final Object invoke() {
                 return MainEntrench.checkRUStoreUpdate$lambda$0(MainEntrench.this);
             }
-        }, new Function0() { // from class: com.arizona.launcher.MainEntrench$$ExternalSyntheticLambda15
-            @Override // kotlin.jvm.functions.Function0
+        }, new Function0() {
+            @Override
             public final Object invoke() {
                 return MainEntrench.checkRUStoreUpdate$lambda$1(MainEntrench.this);
             }
         }).start(this);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit checkRUStoreUpdate$lambda$0(final MainEntrench mainEntrench) {
+    static final Unit checkRUStoreUpdate$lambda$0(final MainEntrench mainEntrench) {
         mainEntrench.setProgressVisible(false);
         mainEntrench.showDialog();
-        ErrorDialogExternalUiStateHolder.INSTANCE.setOnNegative(new Function0() { // from class: com.arizona.launcher.MainEntrench$$ExternalSyntheticLambda18
-            @Override // kotlin.jvm.functions.Function0
+        ErrorDialogExternalUiStateHolder.INSTANCE.setOnNegative(new Function0() {
+            @Override
             public final Object invoke() {
                 Unit checkRUStoreUpdate$lambda$0$0;
                 checkRUStoreUpdate$lambda$0$0 = MainEntrench.checkRUStoreUpdate$lambda$0$0(MainEntrench.this);
                 return checkRUStoreUpdate$lambda$0$0;
             }
         });
-        ErrorDialogExternalUiStateHolder.INSTANCE.setOnPositive(new Function0() { // from class: com.arizona.launcher.MainEntrench$$ExternalSyntheticLambda19
-            @Override // kotlin.jvm.functions.Function0
+        ErrorDialogExternalUiStateHolder.INSTANCE.setOnPositive(new Function0() {
+            @Override
             public final Object invoke() {
                 Unit checkRUStoreUpdate$lambda$0$1;
                 checkRUStoreUpdate$lambda$0$1 = MainEntrench.checkRUStoreUpdate$lambda$0$1(MainEntrench.this);
@@ -796,14 +766,12 @@ public final class MainEntrench extends Hilt_MainEntrench {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit checkRUStoreUpdate$lambda$0$0(MainEntrench mainEntrench) {
         mainEntrench.finishAffinity();
         System.exit(0);
         throw new RuntimeException("System.exit returned normally, while it was supposed to halt JVM.");
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit checkRUStoreUpdate$lambda$0$1(MainEntrench mainEntrench) {
         if (FlavorUtilKt.isArizona()) {
             mainEntrench.startActivity(new Intent("android.intent.action.VIEW", Uri.parse("https://apps.rustore.ru/app/com.arizona21.game.ru")));
@@ -815,8 +783,7 @@ public final class MainEntrench extends Hilt_MainEntrench {
         throw new RuntimeException("System.exit returned normally, while it was supposed to halt JVM.");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit checkRUStoreUpdate$lambda$1(MainEntrench mainEntrench) {
+    static final Unit checkRUStoreUpdate$lambda$1(MainEntrench mainEntrench) {
         if (!mainEntrench.isStartApp) {
             mainEntrench.startApp();
         }
@@ -855,8 +822,8 @@ public final class MainEntrench extends Hilt_MainEntrench {
                 Intrinsics.throwUninitializedPropertyAccessException("referrerClient");
                 build = null;
             }
-            build.startConnection(new InstallReferrerStateListener() { // from class: com.arizona.launcher.MainEntrench$initTracking$1
-                @Override // com.android.installreferrer.api.InstallReferrerStateListener
+            build.startConnection(new InstallReferrerStateListener() {
+                @Override
                 public void onInstallReferrerSetupFinished(int i) {
                     if (i == 0) {
                         Log.d("REFERRER", "RESPONSE_OK");
@@ -869,7 +836,7 @@ public final class MainEntrench extends Hilt_MainEntrench {
                     }
                 }
 
-                @Override // com.android.installreferrer.api.InstallReferrerStateListener
+                @Override
                 public void onInstallReferrerServiceDisconnected() {
                     Log.d("REFERRER", "SERVICE_DISCONNECTED");
                 }
@@ -880,7 +847,6 @@ public final class MainEntrench extends Hilt_MainEntrench {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void obtainReferrerDetails() {
         try {
             SharedPreferences sharedPreferences = getApplicationContext().getSharedPreferences("SP_NAME", 0);
@@ -935,14 +901,14 @@ public final class MainEntrench extends Hilt_MainEntrench {
         }
         setProgressVisible(false);
         showDialog();
-        ErrorDialogExternalUiStateHolder.INSTANCE.setOnNegative(new Function0() { // from class: com.arizona.launcher.MainEntrench$$ExternalSyntheticLambda8
-            @Override // kotlin.jvm.functions.Function0
+        ErrorDialogExternalUiStateHolder.INSTANCE.setOnNegative(new Function0() {
+            @Override
             public final Object invoke() {
                 return MainEntrench.askPermission$lambda$0(MainEntrench.this);
             }
         });
-        ErrorDialogExternalUiStateHolder.INSTANCE.setOnPositive(new Function0() { // from class: com.arizona.launcher.MainEntrench$$ExternalSyntheticLambda9
-            @Override // kotlin.jvm.functions.Function0
+        ErrorDialogExternalUiStateHolder.INSTANCE.setOnPositive(new Function0() {
+            @Override
             public final Object invoke() {
                 return MainEntrench.askPermission$lambda$1(MainEntrench.this);
             }
@@ -953,16 +919,14 @@ public final class MainEntrench extends Hilt_MainEntrench {
         this.permissionAsk = false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit askPermission$lambda$0(MainEntrench mainEntrench) {
+    static final Unit askPermission$lambda$0(MainEntrench mainEntrench) {
         mainEntrench.hideDialog();
         mainEntrench.permissionAsk = false;
         mainEntrench.getBuildType();
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit askPermission$lambda$1(MainEntrench mainEntrench) {
+    static final Unit askPermission$lambda$1(MainEntrench mainEntrench) {
         Context applicationContext = mainEntrench.getApplicationContext();
         Intrinsics.checkNotNullExpressionValue(applicationContext, "getApplicationContext(...)");
         mainEntrench.openNotificationSettings(applicationContext);
@@ -977,40 +941,39 @@ public final class MainEntrench extends Hilt_MainEntrench {
         Intrinsics.checkNotNullExpressionValue(create, "create(...)");
         Task<AppUpdateInfo> appUpdateInfo = create.getAppUpdateInfo();
         Intrinsics.checkNotNullExpressionValue(appUpdateInfo, "getAppUpdateInfo(...)");
-        final Function1 function1 = new Function1() { // from class: com.arizona.launcher.MainEntrench$$ExternalSyntheticLambda10
-            @Override // kotlin.jvm.functions.Function1
+        final Function1 function1 = new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return MainEntrench.checkUpdate$lambda$0(MainEntrench.this, (AppUpdateInfo) obj);
             }
         };
-        appUpdateInfo.addOnSuccessListener(new OnSuccessListener() { // from class: com.arizona.launcher.MainEntrench$$ExternalSyntheticLambda12
-            @Override // com.google.android.gms.tasks.OnSuccessListener
+        appUpdateInfo.addOnSuccessListener(new OnSuccessListener() {
+            @Override
             public final void onSuccess(Object obj) {
                 Function1.this.invoke(obj);
             }
-        }).addOnFailureListener(new OnFailureListener() { // from class: com.arizona.launcher.MainEntrench$$ExternalSyntheticLambda13
-            @Override // com.google.android.gms.tasks.OnFailureListener
+        }).addOnFailureListener(new OnFailureListener() {
+            @Override
             public final void onFailure(Exception exc) {
                 MainEntrench.checkUpdate$lambda$2(MainEntrench.this, exc);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit checkUpdate$lambda$0(final MainEntrench mainEntrench, AppUpdateInfo appUpdateInfo) {
+    static final Unit checkUpdate$lambda$0(final MainEntrench mainEntrench, AppUpdateInfo appUpdateInfo) {
         if (appUpdateInfo.updateAvailability() == 2) {
             mainEntrench.setProgressVisible(false);
             mainEntrench.showDialog();
-            ErrorDialogExternalUiStateHolder.INSTANCE.setOnNegative(new Function0() { // from class: com.arizona.launcher.MainEntrench$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function0
+            ErrorDialogExternalUiStateHolder.INSTANCE.setOnNegative(new Function0() {
+                @Override
                 public final Object invoke() {
                     Unit checkUpdate$lambda$0$0;
                     checkUpdate$lambda$0$0 = MainEntrench.checkUpdate$lambda$0$0(MainEntrench.this);
                     return checkUpdate$lambda$0$0;
                 }
             });
-            ErrorDialogExternalUiStateHolder.INSTANCE.setOnPositive(new Function0() { // from class: com.arizona.launcher.MainEntrench$$ExternalSyntheticLambda11
-                @Override // kotlin.jvm.functions.Function0
+            ErrorDialogExternalUiStateHolder.INSTANCE.setOnPositive(new Function0() {
+                @Override
                 public final Object invoke() {
                     Unit checkUpdate$lambda$0$1;
                     checkUpdate$lambda$0$1 = MainEntrench.checkUpdate$lambda$0$1(MainEntrench.this);
@@ -1026,14 +989,12 @@ public final class MainEntrench extends Hilt_MainEntrench {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit checkUpdate$lambda$0$0(MainEntrench mainEntrench) {
         mainEntrench.finishAffinity();
         System.exit(0);
         throw new RuntimeException("System.exit returned normally, while it was supposed to halt JVM.");
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit checkUpdate$lambda$0$1(MainEntrench mainEntrench) {
         if (FlavorUtilKt.isArizona()) {
             mainEntrench.startActivity(new Intent("android.intent.action.VIEW", Uri.parse("https://play.google.com/store/apps/details?id=com.arizona21.game&hl=ru&gl=US")));
@@ -1045,8 +1006,7 @@ public final class MainEntrench extends Hilt_MainEntrench {
         throw new RuntimeException("System.exit returned normally, while it was supposed to halt JVM.");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void checkUpdate$lambda$2(MainEntrench mainEntrench, Exception it) {
+    static final void checkUpdate$lambda$2(MainEntrench mainEntrench, Exception it) {
         Intrinsics.checkNotNullParameter(it, "it");
         if (mainEntrench.isStartApp) {
             return;
@@ -1065,14 +1025,14 @@ public final class MainEntrench extends Hilt_MainEntrench {
     }
 
     private final void createDialog(final String str, final String str2) {
-        MaterialAlertDialogBuilder positiveButton = new MaterialAlertDialogBuilder(this).setMessage((CharSequence) str).setPositiveButton((CharSequence) getString(R.string.open_website), new DialogInterface.OnClickListener() { // from class: com.arizona.launcher.MainEntrench$$ExternalSyntheticLambda28
-            @Override // android.content.DialogInterface.OnClickListener
+        MaterialAlertDialogBuilder positiveButton = new MaterialAlertDialogBuilder(this).setMessage((CharSequence) str).setPositiveButton((CharSequence) getString(R.string.open_website), new DialogInterface.OnClickListener() {
+            @Override
             public final void onClick(DialogInterface dialogInterface, int i) {
                 MainEntrench.createDialog$lambda$0(MainEntrench.this, str, str2, dialogInterface, i);
             }
         });
-        positiveButton.setNegativeButton(R.string.exit, new DialogInterface.OnClickListener() { // from class: com.arizona.launcher.MainEntrench$$ExternalSyntheticLambda29
-            @Override // android.content.DialogInterface.OnClickListener
+        positiveButton.setNegativeButton(R.string.exit, new DialogInterface.OnClickListener() {
+            @Override
             public final void onClick(DialogInterface dialogInterface, int i) {
                 MainEntrench.createDialog$lambda$1$0(MainEntrench.this, dialogInterface, i);
             }
@@ -1083,13 +1043,11 @@ public final class MainEntrench extends Hilt_MainEntrench {
         create.show();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void createDialog$lambda$0(MainEntrench mainEntrench, String str, String str2, DialogInterface dialogInterface, int i) {
+    static final void createDialog$lambda$0(MainEntrench mainEntrench, String str, String str2, DialogInterface dialogInterface, int i) {
         mainEntrench.createDialog(str, str2);
         StringKt.openLink(str2, mainEntrench);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void createDialog$lambda$1$0(MainEntrench mainEntrench, DialogInterface dialogInterface, int i) {
         mainEntrench.finishAffinity();
         System.exit(0);
@@ -1101,9 +1059,8 @@ public final class MainEntrench extends Hilt_MainEntrench {
         bindService(new Intent(this, UpdateService.class), this.mConnection, 1);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.fragment.app.FragmentActivity, android.app.Activity
-    public void onResume() {
+    @Override
+    protected void onResume() {
         super.onResume();
         if (this.permissionAsk) {
             hideDialog();
@@ -1112,13 +1069,12 @@ public final class MainEntrench extends Hilt_MainEntrench {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.fragment.app.FragmentActivity, android.app.Activity
-    public void onPause() {
+    @Override
+    protected void onPause() {
         super.onPause();
     }
 
-    @Override // com.arizona.launcher.Hilt_MainEntrench, androidx.appcompat.app.AppCompatActivity, androidx.fragment.app.FragmentActivity, android.app.Activity
+    @Override
     protected void onDestroy() {
         this.startupCheckGate.close();
         failPendingViceCityRequests();
@@ -1129,7 +1085,6 @@ public final class MainEntrench extends Hilt_MainEntrench {
         super.onDestroy();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void check() {
         setProgressVisible(true);
         Context applicationContext = getApplicationContext();
@@ -1144,14 +1099,14 @@ public final class MainEntrench extends Hilt_MainEntrench {
         }
         setProgressVisible(false);
         showDialog();
-        ErrorDialogExternalUiStateHolder.INSTANCE.setOnNegative(new Function0() { // from class: com.arizona.launcher.MainEntrench$$ExternalSyntheticLambda25
-            @Override // kotlin.jvm.functions.Function0
+        ErrorDialogExternalUiStateHolder.INSTANCE.setOnNegative(new Function0() {
+            @Override
             public final Object invoke() {
                 return MainEntrench.check$lambda$0(MainEntrench.this);
             }
         });
-        ErrorDialogExternalUiStateHolder.INSTANCE.setOnPositive(new Function0() { // from class: com.arizona.launcher.MainEntrench$$ExternalSyntheticLambda26
-            @Override // kotlin.jvm.functions.Function0
+        ErrorDialogExternalUiStateHolder.INSTANCE.setOnPositive(new Function0() {
+            @Override
             public final Object invoke() {
                 return MainEntrench.check$lambda$1(MainEntrench.this);
             }
@@ -1161,21 +1116,18 @@ public final class MainEntrench extends Hilt_MainEntrench {
         } while (!stateStore.compareAndSet(stateStore.getValue(), new ErrorDialogExternalUiState(ErrorDialogType.ConnectionError, "Повторить", "Выйти", "Нет подключения к сети", "Проверьте ваше интернет соединение и попробуйте снова")));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit check$lambda$0(MainEntrench mainEntrench) {
+    static final Unit check$lambda$0(MainEntrench mainEntrench) {
         mainEntrench.finishAffinity();
         System.exit(0);
         throw new RuntimeException("System.exit returned normally, while it was supposed to halt JVM.");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit check$lambda$1(MainEntrench mainEntrench) {
+    static final Unit check$lambda$1(MainEntrench mainEntrench) {
         mainEntrench.hideDialog();
         mainEntrench.check();
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void checkLauncherUpdate() {
         if (Intrinsics.areEqual("release", getString(R.string.staging)) || Intrinsics.areEqual("release", getString(R.string.release_web)) || Intrinsics.areEqual("release", getString(R.string.release_old))) {
             if (this.mService == null) {
@@ -1201,7 +1153,6 @@ public final class MainEntrench extends Hilt_MainEntrench {
         return getApplicationContext().getSharedPreferences("SP_NAME", 0).getBoolean(privacyInteractor.PRIVACY_ACCEPTED_KEY, false);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void checkGameUpdate() {
         if (this.mService == null) {
             return;
@@ -1219,34 +1170,37 @@ public final class MainEntrench extends Hilt_MainEntrench {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void enableViceCity(final Function1<? super Boolean, Unit> function1) {
-        sendViceCityRequest(14, new Function2() { // from class: com.arizona.launcher.MainEntrench$$ExternalSyntheticLambda16
-            @Override // kotlin.jvm.functions.Function2
+        final MutableStateFlow<HomeExternalUiState> homeStateStore = HomeExternalUiStateHolder.INSTANCE.getHomeStateStore();
+        final HomeExternalUiState value = homeStateStore.getValue();
+        final HomeExternalUiState copy$default = HomeExternalUiState.copy$default(value, false, null, null, true, false, false, 7, null);
+        homeStateStore.setValue(copy$default);
+        sendViceCityRequest(14, new Function2() {
+            @Override
             public final Object invoke(Object obj, Object obj2) {
-                return MainEntrench.enableViceCity$lambda$0(Function1.this, ((Boolean) obj).booleanValue(), ((Long) obj2).longValue());
+                return MainEntrench.enableViceCity$lambda$0(MutableStateFlow.this, copy$default, value, function1, ((Boolean) obj).booleanValue(), ((Long) obj2).longValue());
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit enableViceCity$lambda$0(Function1 function1, boolean z, long j) {
+    static final Unit enableViceCity$lambda$0(MutableStateFlow mutableStateFlow, HomeExternalUiState homeExternalUiState, HomeExternalUiState homeExternalUiState2, Function1 function1, boolean z, long j) {
+        if (!z) {
+            mutableStateFlow.compareAndSet(homeExternalUiState, homeExternalUiState2);
+        }
         function1.invoke(Boolean.valueOf(z));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void inspectViceCityBeforeDisable(final Function1<? super Long, Unit> function1) {
-        sendViceCityRequest(11, new Function2() { // from class: com.arizona.launcher.MainEntrench$$ExternalSyntheticLambda23
-            @Override // kotlin.jvm.functions.Function2
+        sendViceCityRequest(11, new Function2() {
+            @Override
             public final Object invoke(Object obj, Object obj2) {
                 return MainEntrench.inspectViceCityBeforeDisable$lambda$0(Function1.this, ((Boolean) obj).booleanValue(), ((Long) obj2).longValue());
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit inspectViceCityBeforeDisable$lambda$0(Function1 function1, boolean z, long j) {
+    static final Unit inspectViceCityBeforeDisable$lambda$0(Function1 function1, boolean z, long j) {
         Long valueOf = Long.valueOf(j);
         valueOf.longValue();
         if (!z) {
@@ -1256,34 +1210,30 @@ public final class MainEntrench extends Hilt_MainEntrench {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void keepViceCityContent(final Function1<? super Boolean, Unit> function1) {
-        sendViceCityRequest(12, new Function2() { // from class: com.arizona.launcher.MainEntrench$$ExternalSyntheticLambda21
-            @Override // kotlin.jvm.functions.Function2
+        sendViceCityRequest(12, new Function2() {
+            @Override
             public final Object invoke(Object obj, Object obj2) {
                 return MainEntrench.keepViceCityContent$lambda$0(Function1.this, ((Boolean) obj).booleanValue(), ((Long) obj2).longValue());
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit keepViceCityContent$lambda$0(Function1 function1, boolean z, long j) {
+    static final Unit keepViceCityContent$lambda$0(Function1 function1, boolean z, long j) {
         function1.invoke(Boolean.valueOf(z));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void deleteViceCityContent(final Function1<? super Boolean, Unit> function1) {
-        sendViceCityRequest(13, new Function2() { // from class: com.arizona.launcher.MainEntrench$$ExternalSyntheticLambda17
-            @Override // kotlin.jvm.functions.Function2
+        sendViceCityRequest(13, new Function2() {
+            @Override
             public final Object invoke(Object obj, Object obj2) {
                 return MainEntrench.deleteViceCityContent$lambda$0(Function1.this, ((Boolean) obj).booleanValue(), ((Long) obj2).longValue());
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit deleteViceCityContent$lambda$0(Function1 function1, boolean z, long j) {
+    static final Unit deleteViceCityContent$lambda$0(Function1 function1, boolean z, long j) {
         function1.invoke(Boolean.valueOf(z));
         return Unit.INSTANCE;
     }
@@ -1313,7 +1263,6 @@ public final class MainEntrench extends Hilt_MainEntrench {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void resolveViceCityRequest(Message message) {
         Function2<Boolean, Long, Unit> remove = this.pendingViceCityRequests.remove(Long.valueOf(message.getData().getLong(UpdateServiceContract.BundleKey.REQUEST_ID, -1L)));
         if (remove == null) {
@@ -1322,7 +1271,6 @@ public final class MainEntrench extends Hilt_MainEntrench {
         remove.invoke(Boolean.valueOf(message.getData().getBoolean("status", false)), Long.valueOf(message.getData().getLong(UpdateServiceContract.BundleKey.TOTAL_SIZE, 0L)));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void failPendingViceCityRequests() {
         List<Function2> list = CollectionsKt.toList(this.pendingViceCityRequests.values());
         this.pendingViceCityRequests.clear();
@@ -1344,7 +1292,6 @@ public final class MainEntrench extends Hilt_MainEntrench {
         return networkCapabilities.hasCapability(12);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void setProgressVisible(boolean z) {
         MutableStateFlow<HomeExternalUiState> homeStateStore = HomeExternalUiStateHolder.INSTANCE.getHomeStateStore();
         while (true) {
@@ -1357,17 +1304,13 @@ public final class MainEntrench extends Hilt_MainEntrench {
         }
     }
 
-    /* compiled from: MainEntrench.kt */
     @Metadata(d1 = {"\u0000$\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0002\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0010\u0010\b\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000bH\u0016R\u0014\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\u00030\u0007X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\f"}, d2 = {"Lcom/arizona/launcher/MainEntrench$IncomingHandler;", "Landroid/os/Handler;", "ref", "Lcom/arizona/launcher/MainEntrench;", "<init>", "(Lcom/arizona/launcher/MainEntrench;)V", "activityRef", "Ljava/lang/ref/WeakReference;", "handleMessage", "", NotificationCompat.CATEGORY_MESSAGE, "Landroid/os/Message;", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     private static final class IncomingHandler extends Handler {
         private final WeakReference<MainEntrench> activityRef;
 
-        /* compiled from: MainEntrench.kt */
         @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes3.dex */
-        public static final /* synthetic */ class WhenMappings {
-            public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+        public static final class WhenMappings {
+            public static final int[] $EnumSwitchMapping$0;
 
             static {
                 int[] iArr = new int[UpdateService.Errno.values().length];
@@ -1383,14 +1326,13 @@ public final class MainEntrench extends Hilt_MainEntrench {
             }
         }
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         public IncomingHandler(MainEntrench ref) {
             super(Looper.getMainLooper());
             Intrinsics.checkNotNullParameter(ref, "ref");
             this.activityRef = new WeakReference<>(ref);
         }
 
-        @Override // android.os.Handler
+        @Override
         public void handleMessage(Message msg) {
             HomeExternalUiState value;
             HomeExternalUiState value2;
@@ -1408,8 +1350,8 @@ public final class MainEntrench extends Hilt_MainEntrench {
                 Intrinsics.checkNotNull(serializable, "null cannot be cast to non-null type com.arizona.launcher.UpdateService.Errno");
                 int i2 = WhenMappings.$EnumSwitchMapping$0[((UpdateService.Errno) serializable).ordinal()];
                 if (i2 == 1 || i2 == 2) {
-                    mainEntrench.showUpdateServerConnectionErrorDialog(new Function0() { // from class: com.arizona.launcher.MainEntrench$IncomingHandler$$ExternalSyntheticLambda3
-                        @Override // kotlin.jvm.functions.Function0
+                    mainEntrench.showUpdateServerConnectionErrorDialog(new Function0() {
+                        @Override
                         public final Object invoke() {
                             return MainEntrench.IncomingHandler.handleMessage$lambda$4(MainEntrench.this);
                         }
@@ -1421,8 +1363,8 @@ public final class MainEntrench extends Hilt_MainEntrench {
                     do {
                         value3 = homeStateStore.getValue();
                     } while (!homeStateStore.compareAndSet(value3, HomeExternalUiState.copy$default(value3, false, null, null, false, false, false, 7, null)));
-                    mainEntrench.showUpdateServerConnectionErrorDialog(new Function0() { // from class: com.arizona.launcher.MainEntrench$IncomingHandler$$ExternalSyntheticLambda4
-                        @Override // kotlin.jvm.functions.Function0
+                    mainEntrench.showUpdateServerConnectionErrorDialog(new Function0() {
+                        @Override
                         public final Object invoke() {
                             return MainEntrench.IncomingHandler.handleMessage$lambda$6(MainEntrench.this);
                         }
@@ -1436,8 +1378,8 @@ public final class MainEntrench extends Hilt_MainEntrench {
                         do {
                             value2 = homeStateStore2.getValue();
                         } while (!homeStateStore2.compareAndSet(value2, HomeExternalUiState.copy$default(value2, false, null, convertBytesToHumanReadable, false, true, false, 11, null)));
-                        DownloadExternalUiStateHolder.INSTANCE.setOnStartDownload(new Function0() { // from class: com.arizona.launcher.MainEntrench$IncomingHandler$$ExternalSyntheticLambda5
-                            @Override // kotlin.jvm.functions.Function0
+                        DownloadExternalUiStateHolder.INSTANCE.setOnStartDownload(new Function0() {
+                            @Override
                             public final Object invoke() {
                                 return MainEntrench.IncomingHandler.handleMessage$lambda$8(MainEntrench.this);
                             }
@@ -1453,8 +1395,8 @@ public final class MainEntrench extends Hilt_MainEntrench {
                 Serializable serializable2 = msg.getData().getSerializable("errno");
                 Intrinsics.checkNotNull(serializable2, "null cannot be cast to non-null type com.arizona.launcher.UpdateService.Errno");
                 if (WhenMappings.$EnumSwitchMapping$0[((UpdateService.Errno) serializable2).ordinal()] == 1) {
-                    mainEntrench.showUpdateServerConnectionErrorDialog(new Function0() { // from class: com.arizona.launcher.MainEntrench$IncomingHandler$$ExternalSyntheticLambda0
-                        @Override // kotlin.jvm.functions.Function0
+                    mainEntrench.showUpdateServerConnectionErrorDialog(new Function0() {
+                        @Override
                         public final Object invoke() {
                             return MainEntrench.IncomingHandler.handleMessage$lambda$0(MainEntrench.this);
                         }
@@ -1462,14 +1404,14 @@ public final class MainEntrench extends Hilt_MainEntrench {
                 } else if (msg.getData().getBoolean("needUpdateMsg", false)) {
                     mainEntrench.setProgressVisible(false);
                     mainEntrench.showDialog();
-                    ErrorDialogExternalUiStateHolder.INSTANCE.setOnNegative(new Function0() { // from class: com.arizona.launcher.MainEntrench$IncomingHandler$$ExternalSyntheticLambda1
-                        @Override // kotlin.jvm.functions.Function0
+                    ErrorDialogExternalUiStateHolder.INSTANCE.setOnNegative(new Function0() {
+                        @Override
                         public final Object invoke() {
                             return MainEntrench.IncomingHandler.handleMessage$lambda$1(MainEntrench.this);
                         }
                     });
-                    ErrorDialogExternalUiStateHolder.INSTANCE.setOnPositive(new Function0() { // from class: com.arizona.launcher.MainEntrench$IncomingHandler$$ExternalSyntheticLambda2
-                        @Override // kotlin.jvm.functions.Function0
+                    ErrorDialogExternalUiStateHolder.INSTANCE.setOnPositive(new Function0() {
+                        @Override
                         public final Object invoke() {
                             return MainEntrench.IncomingHandler.handleMessage$lambda$2(MainEntrench.this);
                         }
@@ -1494,8 +1436,8 @@ public final class MainEntrench extends Hilt_MainEntrench {
                 }
             } else if (msg.getData().getBoolean("status", true)) {
                 mainEntrench.showDialog();
-                ErrorDialogExternalUiStateHolder.INSTANCE.setOnNegative(new Function0() { // from class: com.arizona.launcher.MainEntrench$IncomingHandler$$ExternalSyntheticLambda6
-                    @Override // kotlin.jvm.functions.Function0
+                ErrorDialogExternalUiStateHolder.INSTANCE.setOnNegative(new Function0() {
+                    @Override
                     public final Object invoke() {
                         return MainEntrench.IncomingHandler.handleMessage$lambda$10(MainEntrench.this);
                     }
@@ -1512,8 +1454,8 @@ public final class MainEntrench extends Hilt_MainEntrench {
                 do {
                     value4 = homeStateStore5.getValue();
                 } while (!homeStateStore5.compareAndSet(value4, HomeExternalUiState.copy$default(value4, false, null, null, false, true, false, 7, null)));
-                ErrorDialogExternalUiStateHolder.INSTANCE.setOnPositive(new Function0() { // from class: com.arizona.launcher.MainEntrench$IncomingHandler$$ExternalSyntheticLambda7
-                    @Override // kotlin.jvm.functions.Function0
+                ErrorDialogExternalUiStateHolder.INSTANCE.setOnPositive(new Function0() {
+                    @Override
                     public final Object invoke() {
                         return MainEntrench.IncomingHandler.handleMessage$lambda$14(MainEntrench.this);
                     }
@@ -1525,21 +1467,18 @@ public final class MainEntrench extends Hilt_MainEntrench {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static final Unit handleMessage$lambda$0(MainEntrench mainEntrench) {
+        static final Unit handleMessage$lambda$0(MainEntrench mainEntrench) {
             mainEntrench.checkLauncherUpdate();
             return Unit.INSTANCE;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static final Unit handleMessage$lambda$1(MainEntrench mainEntrench) {
+        static final Unit handleMessage$lambda$1(MainEntrench mainEntrench) {
             mainEntrench.finishAffinity();
             System.exit(0);
             throw new RuntimeException("System.exit returned normally, while it was supposed to halt JVM.");
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static final Unit handleMessage$lambda$2(MainEntrench mainEntrench) {
+        static final Unit handleMessage$lambda$2(MainEntrench mainEntrench) {
             mainEntrench.hideDialog();
             Intent intent = new Intent(mainEntrench, UpdateActivity.class);
             intent.putExtra(UpdateActivity.UPDATE_MODE, "LauncherUpdate");
@@ -1548,41 +1487,35 @@ public final class MainEntrench extends Hilt_MainEntrench {
             return Unit.INSTANCE;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static final Unit handleMessage$lambda$4(MainEntrench mainEntrench) {
+        static final Unit handleMessage$lambda$4(MainEntrench mainEntrench) {
             mainEntrench.checkGameUpdate();
             return Unit.INSTANCE;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static final Unit handleMessage$lambda$6(MainEntrench mainEntrench) {
+        static final Unit handleMessage$lambda$6(MainEntrench mainEntrench) {
             mainEntrench.checkGameUpdate();
             return Unit.INSTANCE;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static final Unit handleMessage$lambda$8(MainEntrench mainEntrench) {
+        static final Unit handleMessage$lambda$8(MainEntrench mainEntrench) {
             Intent intent = new Intent(mainEntrench, UpdateActivity.class);
             intent.putExtra(UpdateActivity.UPDATE_MODE, "GameUpdate");
             mainEntrench.startActivity(intent);
             return Unit.INSTANCE;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static final Unit handleMessage$lambda$10(MainEntrench mainEntrench) {
+        static final Unit handleMessage$lambda$10(MainEntrench mainEntrench) {
             mainEntrench.hideDialog();
             return Unit.INSTANCE;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static final Unit handleMessage$lambda$14(MainEntrench mainEntrench) {
+        static final Unit handleMessage$lambda$14(MainEntrench mainEntrench) {
             mainEntrench.finishAffinity();
             System.exit(0);
             throw new RuntimeException("System.exit returned normally, while it was supposed to halt JVM.");
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void showDialog() {
         MainState value;
         MutableStateFlow<MainState> stateStore = MainExternalUiStateHolder.INSTANCE.getStateStore();
@@ -1591,7 +1524,6 @@ public final class MainEntrench extends Hilt_MainEntrench {
         } while (!stateStore.compareAndSet(value, MainState.copy$default(value, DialogMainState.Error.INSTANCE, null, 2, null)));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void showUpdateServerConnectionErrorDialog(final Function0<Unit> function0) {
         ErrorDialogExternalUiState value;
         ErrorDialogType errorDialogType;
@@ -1601,14 +1533,14 @@ public final class MainEntrench extends Hilt_MainEntrench {
         String string4;
         setProgressVisible(false);
         showDialog();
-        ErrorDialogExternalUiStateHolder.INSTANCE.setOnNegative(new Function0() { // from class: com.arizona.launcher.MainEntrench$$ExternalSyntheticLambda3
-            @Override // kotlin.jvm.functions.Function0
+        ErrorDialogExternalUiStateHolder.INSTANCE.setOnNegative(new Function0() {
+            @Override
             public final Object invoke() {
                 return MainEntrench.showUpdateServerConnectionErrorDialog$lambda$0(MainEntrench.this);
             }
         });
-        ErrorDialogExternalUiStateHolder.INSTANCE.setOnPositive(new Function0() { // from class: com.arizona.launcher.MainEntrench$$ExternalSyntheticLambda4
-            @Override // kotlin.jvm.functions.Function0
+        ErrorDialogExternalUiStateHolder.INSTANCE.setOnPositive(new Function0() {
+            @Override
             public final Object invoke() {
                 return MainEntrench.showUpdateServerConnectionErrorDialog$lambda$1(MainEntrench.this, function0);
             }
@@ -1628,21 +1560,18 @@ public final class MainEntrench extends Hilt_MainEntrench {
         } while (!stateStore.compareAndSet(value, new ErrorDialogExternalUiState(errorDialogType, string4, string3, string, string2)));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit showUpdateServerConnectionErrorDialog$lambda$0(MainEntrench mainEntrench) {
+    static final Unit showUpdateServerConnectionErrorDialog$lambda$0(MainEntrench mainEntrench) {
         mainEntrench.finishAffinity();
         System.exit(0);
         throw new RuntimeException("System.exit returned normally, while it was supposed to halt JVM.");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit showUpdateServerConnectionErrorDialog$lambda$1(MainEntrench mainEntrench, Function0 function0) {
+    static final Unit showUpdateServerConnectionErrorDialog$lambda$1(MainEntrench mainEntrench, Function0 function0) {
         mainEntrench.hideDialog();
         function0.invoke();
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void hideDialog() {
         MainState value;
         MutableStateFlow<MainState> stateStore = MainExternalUiStateHolder.INSTANCE.getStateStore();
@@ -1687,11 +1616,13 @@ public final class MainEntrench extends Hilt_MainEntrench {
             file.delete();
         }
         file.createNewFile();
-        SharedPreferences defaultSharedPreferences = PreferenceManager.getDefaultSharedPreferences(this);
+        MainEntrench mainEntrench = this;
+        SharedPreferences defaultSharedPreferences = PreferenceManager.getDefaultSharedPreferences(mainEntrench);
         ServerType serverType = FlavorUtilKt.isArizona() ? ServerType.ARIZONA : ServerType.RODINA;
         if (defaultSharedPreferences != null && (edit = defaultSharedPreferences.edit()) != null && (putInt = edit.putInt(SettingsConstants.PROJECT_ID, serverType.getBackendLaunchCode())) != null) {
             putInt.apply();
         }
+        UtilsKt.saveGameServerPort(mainEntrench, StringsKt.toIntOrNull(ConnectionHolder.INSTANCE.getSettingsData().getPort()));
         BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(file));
         JSONObject jSONObject = new JSONObject();
         JSONObject put = new JSONObject().put("enabled_vc", viceCityEnabledForGame()).put("server", new JSONObject().put(TtmlNode.ATTR_ID, defaultSharedPreferences != null ? Integer.valueOf(defaultSharedPreferences.getInt(SettingsConstants.PROJECT_ID, 0)) : null).put("serverid", 0));
@@ -1720,7 +1651,7 @@ public final class MainEntrench extends Hilt_MainEntrench {
         ConnectionHolder connectionHolder = ConnectionHolder.INSTANCE;
         SettingsData settingsData = ConnectionHolder.INSTANCE.getSettingsData();
         int i = sharedPreferences.getInt(SettingsConstants.CHAT_PAGE_SIZE, ConnectionHolder.INSTANCE.getSettingsData().getPageSize());
-        int i2 = sharedPreferences.getInt(SettingsConstants.CHAT_FONT_SIZE, ConnectionHolder.INSTANCE.getSettingsData().getChatFontSize());
+        int chatFontSizeIndex$default = ChatFontSizePreferencesKt.getChatFontSizeIndex$default(sharedPreferences, SettingsConstants.CHAT_FONT_SIZE, ConnectionHolder.INSTANCE.getSettingsData().getChatFontSize(), false, 4, null);
         boolean z = sharedPreferences.getBoolean(SettingsConstants.CHAT_PRINT_TIMESTAMP, ConnectionHolder.INSTANCE.getSettingsData().getShowChatTime());
         boolean z2 = sharedPreferences.getBoolean(SettingsConstants.AMBIENT_SOUNDS, ConnectionHolder.INSTANCE.getSettingsData().getAmbientSounds());
         boolean z3 = sharedPreferences.getBoolean(SettingsConstants.SHOW_FPS, ConnectionHolder.INSTANCE.getSettingsData().getShowFps());
@@ -1745,14 +1676,14 @@ public final class MainEntrench extends Hilt_MainEntrench {
         }
         String str4 = str3;
         String string3 = sharedPreferences.getString(SettingsConstants.DEBUG_TEST_SERVER_PASSWORD, ConnectionHolder.INSTANCE.getSettingsData().getPassword());
-        connectionHolder.setSettingsData(SettingsData.copy$default(settingsData, i2, i, false, z, z2, z3, false, z4, z5, str2, str4, string3 == null ? "" : string3, 68, null));
+        connectionHolder.setSettingsData(SettingsData.copy$default(settingsData, chatFontSizeIndex$default, i, false, z, z2, z3, false, z4, z5, str2, str4, string3 == null ? "" : string3, 68, null));
     }
 
     private final void shareLogs() {
         LogShareHelper.shareAllLogs(this);
     }
 
-    static /* synthetic */ Job sendRequests$default(MainEntrench mainEntrench, ComponentActivity componentActivity, String str, int i, RequestQueue requestQueue, int i2, Object obj) {
+    static Job sendRequests$default(MainEntrench mainEntrench, ComponentActivity componentActivity, String str, int i, RequestQueue requestQueue, int i2, Object obj) {
         if ((i2 & 4) != 0) {
             requestQueue = Volley.newRequestQueue(componentActivity.getApplicationContext());
             Intrinsics.checkNotNullExpressionValue(requestQueue, "newRequestQueue(...)");
@@ -1770,6 +1701,9 @@ public final class MainEntrench extends Hilt_MainEntrench {
         ServerType serverType;
         SharedPreferences.Editor edit;
         SharedPreferences.Editor putInt;
+        if (HomeExternalUiStateHolder.INSTANCE.getHomeStateStore().getValue().isCheckingFiles()) {
+            return;
+        }
         long elapsedRealtime = SystemClock.elapsedRealtime();
         if (elapsedRealtime - this.lastStartGameTime < C.DEFAULT_MAX_SEEK_TO_PREVIOUS_POSITION_MS) {
             return;
@@ -1785,10 +1719,12 @@ public final class MainEntrench extends Hilt_MainEntrench {
             serverType = ServerType.RODINA;
         }
         ServerType serverType2 = serverType;
-        SharedPreferences defaultSharedPreferences = PreferenceManager.getDefaultSharedPreferences(this);
+        MainEntrench mainEntrench = this;
+        SharedPreferences defaultSharedPreferences = PreferenceManager.getDefaultSharedPreferences(mainEntrench);
         if (defaultSharedPreferences != null && (edit = defaultSharedPreferences.edit()) != null && (putInt = edit.putInt(SettingsConstants.PROJECT_ID, serverType2.getBackendLaunchCode())) != null) {
             putInt.apply();
         }
+        UtilsKt.saveGameServerPort(mainEntrench, StringsKt.toIntOrNull(ConnectionHolder.INSTANCE.getSelectedServer().getPort()));
         File externalFilesDir = getExternalFilesDir(null);
         new File((externalFilesDir != null ? externalFilesDir.getPath() : null) + "/SAMP/").mkdirs();
         File externalFilesDir2 = getExternalFilesDir(null);
@@ -1810,9 +1746,9 @@ public final class MainEntrench extends Hilt_MainEntrench {
             Log.e("ServerInfoActivity", "write failed: ENOSPC (No space left on device)");
         }
         int nextInt = Random.Default.nextInt(3, 6);
-        MainEntrench mainEntrench = this;
-        sendRequests$default(this, mainEntrench, "http://" + ConnectionHolder.INSTANCE.getSelectedServer().getIp() + ":825/", nextInt, null, 4, null);
-        sendRequests$default(this, mainEntrench, "http://" + ConnectionHolder.INSTANCE.getSelectedServer().getIp() + "/", nextInt, null, 4, null);
+        MainEntrench mainEntrench2 = this;
+        sendRequests$default(this, mainEntrench2, "http://" + ConnectionHolder.INSTANCE.getSelectedServer().getIp() + ":825/", nextInt, null, 4, null);
+        sendRequests$default(this, mainEntrench2, "http://" + ConnectionHolder.INSTANCE.getSelectedServer().getIp() + "/", nextInt, null, 4, null);
         getMainViewModel().setNotFirstRun();
         LogcatHelper.Companion companion = LogcatHelper.Companion;
         Context applicationContext = getApplicationContext();
@@ -1824,8 +1760,7 @@ public final class MainEntrench extends Hilt_MainEntrench {
         launchGameActivity(notificationSelectedServerGameLaunchMetadata(serverType2));
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    static /* synthetic */ void launchGameActivity$default(MainEntrench mainEntrench, Map map, int i, Object obj) {
+    static void launchGameActivity$default(MainEntrench mainEntrench, Map map, int i, Object obj) {
         if ((i & 1) != 0) {
             map = MapsKt.emptyMap();
         }
@@ -1851,79 +1786,125 @@ public final class MainEntrench extends Hilt_MainEntrench {
         startActivity(intent);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:8:0x003e, code lost:
-        if (r0.longValue() > 0) goto L9;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private final void restoreNotificationLaunchState(Bundle bundle) {
-        Long l;
-        if (bundle == null) {
-            restoreStoredNotificationLaunchAttribution();
-            return;
-        }
-        this.handledNotificationOpenKey = bundle.getString(STATE_NOTIFICATION_OPEN_KEY);
-        this.notificationLaunchRef = bundle.getString(STATE_NOTIFICATION_OPEN_REF);
-        this.notificationLaunchSentAt = bundle.getString(STATE_NOTIFICATION_SENT_AT);
-        Long l2 = null;
-        if (bundle.containsKey(STATE_NOTIFICATION_RECEIVED_AT_MILLIS)) {
-            l = Long.valueOf(bundle.getLong(STATE_NOTIFICATION_RECEIVED_AT_MILLIS));
-        }
-        l = null;
-        this.notificationLaunchReceivedAtMillis = l;
-        if (bundle.containsKey(STATE_NOTIFICATION_OPENED_AT_MILLIS)) {
-            Long valueOf = Long.valueOf(bundle.getLong(STATE_NOTIFICATION_OPENED_AT_MILLIS));
-            if (valueOf.longValue() > 0) {
-                l2 = valueOf;
-            }
-        }
-        this.notificationLaunchOpenedAtMillis = l2;
-        this.didReportNotificationGameLaunch = bundle.getBoolean(STATE_DID_REPORT_NOTIFICATION_GAME_LAUNCH, false);
+    private final void restoreNotificationLaunchState(android.os.Bundle r8) {
+        /*
+            r7 = this;
+            if (r8 != 0) goto L6
+            r7.restoreStoredNotificationLaunchAttribution()
+            return
+        L6:
+            java.lang.String r0 = "state_notification_open_key"
+            java.lang.String r0 = r8.getString(r0)
+            r7.handledNotificationOpenKey = r0
+            java.lang.String r0 = "state_notification_open_ref"
+            java.lang.String r0 = r8.getString(r0)
+            r7.notificationLaunchRef = r0
+            java.lang.String r0 = "state_notification_sent_at"
+            java.lang.String r0 = r8.getString(r0)
+            r7.notificationLaunchSentAt = r0
+            java.lang.String r0 = "state_notification_received_at_millis"
+            boolean r1 = r8.containsKey(r0)
+            r2 = 0
+            r4 = 0
+            if (r1 == 0) goto L41
+            long r0 = r8.getLong(r0)
+            java.lang.Long r0 = java.lang.Long.valueOf(r0)
+            r1 = r0
+            java.lang.Number r1 = (java.lang.Number) r1
+            long r5 = r1.longValue()
+            int r1 = (r5 > r2 ? 1 : (r5 == r2 ? 0 : -1))
+            if (r1 <= 0) goto L41
+            goto L42
+        L41:
+            r0 = r4
+        L42:
+            r7.notificationLaunchReceivedAtMillis = r0
+            java.lang.String r0 = "state_notification_opened_at_millis"
+            boolean r1 = r8.containsKey(r0)
+            if (r1 == 0) goto L61
+            long r0 = r8.getLong(r0)
+            java.lang.Long r0 = java.lang.Long.valueOf(r0)
+            r1 = r0
+            java.lang.Number r1 = (java.lang.Number) r1
+            long r5 = r1.longValue()
+            int r1 = (r5 > r2 ? 1 : (r5 == r2 ? 0 : -1))
+            if (r1 <= 0) goto L61
+            r4 = r0
+        L61:
+            r7.notificationLaunchOpenedAtMillis = r4
+            java.lang.String r0 = "state_did_report_notification_game_launch"
+            r1 = 0
+            boolean r8 = r8.getBoolean(r0, r1)
+            r7.didReportNotificationGameLaunch = r8
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.arizona.launcher.MainEntrench.restoreNotificationLaunchState(android.os.Bundle):void");
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x0020, code lost:
-        if (r0 == null) goto L18;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:15:0x0030, code lost:
-        if (kotlin.jvm.internal.Intrinsics.areEqual(r0.getOpenKey(), r1) != false) goto L9;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:16:0x0032, code lost:
-        r2 = r0;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private final void handleNotificationIntent(Intent intent) {
-        NotificationInteractionEvent openedEventFrom = NotificationIntentExtras.INSTANCE.openedEventFrom(intent);
-        if (openedEventFrom == null) {
-            return;
-        }
-        String attributionKey = openedEventFrom.getAttributionKey();
-        NotificationLaunchAttribution readStoredNotificationLaunchAttribution = readStoredNotificationLaunchAttribution();
-        NotificationLaunchAttribution notificationLaunchAttribution = null;
-        if (readStoredNotificationLaunchAttribution != null) {
-            if (!Intrinsics.areEqual(readStoredNotificationLaunchAttribution.getOpenKey(), attributionKey)) {
-                readStoredNotificationLaunchAttribution = null;
-            }
-        }
-        readStoredNotificationLaunchAttribution = currentNotificationLaunchAttribution();
-        if (readStoredNotificationLaunchAttribution != null) {
-        }
-        if (notificationLaunchAttribution == null) {
-            notificationLaunchAttribution = new NotificationLaunchAttribution(attributionKey, openedEventFrom.getNotifRef(), openedEventFrom.getSentAt(), openedEventFrom.getReceivedAtMillis(), openedEventFrom.getOccurredAtMillis(), false);
-        }
-        boolean areEqual = Intrinsics.areEqual(this.handledNotificationOpenKey, attributionKey);
-        applyNotificationLaunchAttribution(notificationLaunchAttribution);
-        saveNotificationLaunchAttribution(notificationLaunchAttribution);
-        if (areEqual) {
-            return;
-        }
-        this.handledNotificationOpenKey = attributionKey;
-        getNotificationStatsTracker().recordAndFlush(openedEventFrom);
+    private final void handleNotificationIntent(android.content.Intent r9) {
+        /*
+            r8 = this;
+            com.miami.game.core.firebase.notification.NotificationIntentExtras r0 = com.miami.game.core.firebase.notification.NotificationIntentExtras.INSTANCE
+            com.miami.game.core.firebase.notification.NotificationInteractionEvent r9 = r0.openedEventFrom(r9)
+            if (r9 != 0) goto L9
+            goto L5a
+        L9:
+            java.lang.String r1 = r9.getAttributionKey()
+            com.arizona.launcher.MainEntrench$NotificationLaunchAttribution r0 = r8.readStoredNotificationLaunchAttribution()
+            r2 = 0
+            if (r0 == 0) goto L22
+            java.lang.String r3 = r0.getOpenKey()
+            boolean r3 = kotlin.jvm.internal.Intrinsics.areEqual(r3, r1)
+            if (r3 == 0) goto L1f
+            goto L20
+        L1f:
+            r0 = r2
+        L20:
+            if (r0 != 0) goto L32
+        L22:
+            com.arizona.launcher.MainEntrench$NotificationLaunchAttribution r0 = r8.currentNotificationLaunchAttribution()
+            if (r0 == 0) goto L33
+            java.lang.String r3 = r0.getOpenKey()
+            boolean r3 = kotlin.jvm.internal.Intrinsics.areEqual(r3, r1)
+            if (r3 == 0) goto L33
+        L32:
+            r2 = r0
+        L33:
+            if (r2 != 0) goto L4c
+            com.arizona.launcher.MainEntrench$NotificationLaunchAttribution r0 = new com.arizona.launcher.MainEntrench$NotificationLaunchAttribution
+            java.lang.String r2 = r9.getNotifRef()
+            java.lang.String r3 = r9.getSentAt()
+            java.lang.Long r4 = r9.getReceivedAtMillis()
+            long r5 = r9.getOccurredAtMillis()
+            r7 = 0
+            r0.<init>(r1, r2, r3, r4, r5, r7)
+            r2 = r0
+        L4c:
+            java.lang.String r0 = r8.handledNotificationOpenKey
+            boolean r0 = kotlin.jvm.internal.Intrinsics.areEqual(r0, r1)
+            r8.applyNotificationLaunchAttribution(r2)
+            r8.saveNotificationLaunchAttribution(r2)
+            if (r0 == 0) goto L5b
+        L5a:
+            return
+        L5b:
+            r8.handledNotificationOpenKey = r1
+            com.miami.game.core.firebase.notification.NotificationStatsTracker r8 = r8.getNotificationStatsTracker()
+            r8.recordAndFlush(r9)
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.arizona.launcher.MainEntrench.handleNotificationIntent(android.content.Intent):void");
     }
 
-    static /* synthetic */ void trackNotificationGameLaunchIfNeeded$default(MainEntrench mainEntrench, Map map, NotificationLaunchAttribution notificationLaunchAttribution, int i, Object obj) {
+    static void trackNotificationGameLaunchIfNeeded$default(MainEntrench mainEntrench, Map map, NotificationLaunchAttribution notificationLaunchAttribution, int i, Object obj) {
         if ((i & 2) != 0) {
             notificationLaunchAttribution = mainEntrench.currentActiveNotificationLaunchAttribution();
         }
@@ -2019,7 +2000,7 @@ public final class MainEntrench extends Hilt_MainEntrench {
     }
 
     private final NotificationLaunchAttribution readStoredNotificationLaunchAttribution() {
-        Object m9974constructorimpl;
+        Object m9975constructorimpl;
         Map<String, ?> all;
         String str;
         Long longOrNull;
@@ -2031,7 +2012,7 @@ public final class MainEntrench extends Hilt_MainEntrench {
             str = obj instanceof String ? (String) obj : null;
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            m9974constructorimpl = Result.m9974constructorimpl(ResultKt.createFailure(th));
+            m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
         }
         if (str == null) {
             return null;
@@ -2047,16 +2028,16 @@ public final class MainEntrench extends Hilt_MainEntrench {
         Long longOrNull2 = toLongOrNull(all.get(PREF_NOTIFICATION_RECEIVED_AT_MILLIS));
         Object obj4 = all.get(PREF_NOTIFICATION_DID_REPORT_GAME_LAUNCH);
         Boolean bool = obj4 instanceof Boolean ? (Boolean) obj4 : null;
-        m9974constructorimpl = Result.m9974constructorimpl(new NotificationLaunchAttribution(str, str2, str3, longOrNull2, longValue, bool != null ? bool.booleanValue() : false));
-        Throwable m9977exceptionOrNullimpl = Result.m9977exceptionOrNullimpl(m9974constructorimpl);
-        if (m9977exceptionOrNullimpl != null) {
-            Log.w(TAG, "Failed to read notification launch attribution", m9977exceptionOrNullimpl);
+        m9975constructorimpl = Result.m9975constructorimpl(new NotificationLaunchAttribution(str, str2, str3, longOrNull2, longValue, bool != null ? bool.booleanValue() : false));
+        Throwable m9978exceptionOrNullimpl = Result.m9978exceptionOrNullimpl(m9975constructorimpl);
+        if (m9978exceptionOrNullimpl != null) {
+            Log.w(TAG, "Failed to read notification launch attribution", m9978exceptionOrNullimpl);
         }
-        return Result.m9980isFailureimpl(m9974constructorimpl) ? null : m9974constructorimpl;
+        return Result.m9981isFailureimpl(m9975constructorimpl) ? null : m9975constructorimpl;
     }
 
     private final void saveNotificationLaunchAttribution(NotificationLaunchAttribution notificationLaunchAttribution) {
-        Object m9974constructorimpl;
+        Object m9975constructorimpl;
         try {
             Result.Companion companion = Result.Companion;
             MainEntrench mainEntrench = this;
@@ -2066,31 +2047,31 @@ public final class MainEntrench extends Hilt_MainEntrench {
                 putBoolean.remove(PREF_NOTIFICATION_RECEIVED_AT_MILLIS);
             }
             putBoolean.apply();
-            m9974constructorimpl = Result.m9974constructorimpl(Unit.INSTANCE);
+            m9975constructorimpl = Result.m9975constructorimpl(Unit.INSTANCE);
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            m9974constructorimpl = Result.m9974constructorimpl(ResultKt.createFailure(th));
+            m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
         }
-        Throwable m9977exceptionOrNullimpl = Result.m9977exceptionOrNullimpl(m9974constructorimpl);
-        if (m9977exceptionOrNullimpl != null) {
-            Log.w(TAG, "Failed to save notification launch attribution", m9977exceptionOrNullimpl);
+        Throwable m9978exceptionOrNullimpl = Result.m9978exceptionOrNullimpl(m9975constructorimpl);
+        if (m9978exceptionOrNullimpl != null) {
+            Log.w(TAG, "Failed to save notification launch attribution", m9978exceptionOrNullimpl);
         }
     }
 
     private final void clearStoredNotificationLaunchAttribution() {
-        Object m9974constructorimpl;
+        Object m9975constructorimpl;
         try {
             Result.Companion companion = Result.Companion;
             MainEntrench mainEntrench = this;
             getSharedPreferences(NOTIFICATION_ATTRIBUTION_PREFS_NAME, 0).edit().clear().apply();
-            m9974constructorimpl = Result.m9974constructorimpl(Unit.INSTANCE);
+            m9975constructorimpl = Result.m9975constructorimpl(Unit.INSTANCE);
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            m9974constructorimpl = Result.m9974constructorimpl(ResultKt.createFailure(th));
+            m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
         }
-        Throwable m9977exceptionOrNullimpl = Result.m9977exceptionOrNullimpl(m9974constructorimpl);
-        if (m9977exceptionOrNullimpl != null) {
-            Log.w(TAG, "Failed to clear notification launch attribution", m9977exceptionOrNullimpl);
+        Throwable m9978exceptionOrNullimpl = Result.m9978exceptionOrNullimpl(m9975constructorimpl);
+        if (m9978exceptionOrNullimpl != null) {
+            Log.w(TAG, "Failed to clear notification launch attribution", m9978exceptionOrNullimpl);
         }
     }
 
@@ -2111,11 +2092,8 @@ public final class MainEntrench extends Hilt_MainEntrench {
         return longOrNull;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: MainEntrench.kt */
     @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0010\t\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0018\n\u0002\u0010\b\n\u0002\b\u0002\b\u0082\b\u0018\u00002\u00020\u0001B;\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\b\u0010\u0005\u001a\u0004\u0018\u00010\u0003\u0012\b\u0010\u0006\u001a\u0004\u0018\u00010\u0007\u0012\u0006\u0010\b\u001a\u00020\u0007\u0012\u0006\u0010\t\u001a\u00020\n¢\u0006\u0004\b\u000b\u0010\fJ\t\u0010\u0018\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0019\u001a\u00020\u0003HÆ\u0003J\u000b\u0010\u001a\u001a\u0004\u0018\u00010\u0003HÆ\u0003J\u0010\u0010\u001b\u001a\u0004\u0018\u00010\u0007HÆ\u0003¢\u0006\u0002\u0010\u0012J\t\u0010\u001c\u001a\u00020\u0007HÆ\u0003J\t\u0010\u001d\u001a\u00020\nHÆ\u0003JN\u0010\u001e\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\n\b\u0002\u0010\u0005\u001a\u0004\u0018\u00010\u00032\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u00072\b\b\u0002\u0010\b\u001a\u00020\u00072\b\b\u0002\u0010\t\u001a\u00020\nHÆ\u0001¢\u0006\u0002\u0010\u001fJ\u0014\u0010 \u001a\u00020\n2\b\u0010!\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010\"\u001a\u00020#HÖ\u0081\u0004J\n\u0010$\u001a\u00020\u0003HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u000eR\u0013\u0010\u0005\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u000eR\u0015\u0010\u0006\u001a\u0004\u0018\u00010\u0007¢\u0006\n\n\u0002\u0010\u0013\u001a\u0004\b\u0011\u0010\u0012R\u0011\u0010\b\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u0014\u0010\u0015R\u0011\u0010\t\u001a\u00020\n¢\u0006\b\n\u0000\u001a\u0004\b\u0016\u0010\u0017¨\u0006%"}, d2 = {"Lcom/arizona/launcher/MainEntrench$NotificationLaunchAttribution;", "", "openKey", "", "notifRef", "sentAt", "receivedAtMillis", "", "openedAtMillis", "didReportGameLaunch", "", "<init>", "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Long;JZ)V", "getOpenKey", "()Ljava/lang/String;", "getNotifRef", "getSentAt", "getReceivedAtMillis", "()Ljava/lang/Long;", "Ljava/lang/Long;", "getOpenedAtMillis", "()J", "getDidReportGameLaunch", "()Z", "component1", "component2", "component3", "component4", "component5", "component6", "copy", "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Long;JZ)Lcom/arizona/launcher/MainEntrench$NotificationLaunchAttribution;", "equals", "other", "hashCode", "", "toString", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public static final class NotificationLaunchAttribution {
+    private static final class NotificationLaunchAttribution {
         private final boolean didReportGameLaunch;
         private final String notifRef;
         private final String openKey;
@@ -2123,7 +2101,7 @@ public final class MainEntrench extends Hilt_MainEntrench {
         private final Long receivedAtMillis;
         private final String sentAt;
 
-        public static /* synthetic */ NotificationLaunchAttribution copy$default(NotificationLaunchAttribution notificationLaunchAttribution, String str, String str2, String str3, Long l, long j, boolean z, int i, Object obj) {
+        public static NotificationLaunchAttribution copy$default(NotificationLaunchAttribution notificationLaunchAttribution, String str, String str2, String str3, Long l, long j, boolean z, int i, Object obj) {
             if ((i & 1) != 0) {
                 str = notificationLaunchAttribution.openKey;
             }
@@ -2241,7 +2219,7 @@ public final class MainEntrench extends Hilt_MainEntrench {
         }
     }
 
-    static /* synthetic */ boolean isActive$default(MainEntrench mainEntrench, NotificationLaunchAttribution notificationLaunchAttribution, long j, int i, Object obj) {
+    static boolean isActive$default(MainEntrench mainEntrench, NotificationLaunchAttribution notificationLaunchAttribution, long j, int i, Object obj) {
         if ((i & 1) != 0) {
             j = System.currentTimeMillis();
         }
@@ -2315,7 +2293,7 @@ public final class MainEntrench extends Hilt_MainEntrench {
     }
 
     private final String getSavedAuthorizationNickname() {
-        Object m9974constructorimpl;
+        Object m9975constructorimpl;
         SharedPreferences sharedPreferences;
         Object obj;
         String obj2;
@@ -2327,7 +2305,7 @@ public final class MainEntrench extends Hilt_MainEntrench {
             obj = sharedPreferences.getAll().get(AUTH_SERVER_ID_KEY);
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            m9974constructorimpl = Result.m9974constructorimpl(ResultKt.createFailure(th));
+            m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
         }
         if (obj != null && (obj2 = obj.toString()) != null) {
             if (StringsKt.isBlank(obj2)) {
@@ -2343,12 +2321,12 @@ public final class MainEntrench extends Hilt_MainEntrench {
                 if (optJSONObject == null || (str = optJSONObject.optString("username")) == null || StringsKt.isBlank(str)) {
                     str = null;
                 }
-                m9974constructorimpl = Result.m9974constructorimpl(str);
-                Throwable m9977exceptionOrNullimpl = Result.m9977exceptionOrNullimpl(m9974constructorimpl);
-                if (m9977exceptionOrNullimpl != null) {
-                    Log.w(TAG, "Failed to read saved authorization nickname", m9977exceptionOrNullimpl);
+                m9975constructorimpl = Result.m9975constructorimpl(str);
+                Throwable m9978exceptionOrNullimpl = Result.m9978exceptionOrNullimpl(m9975constructorimpl);
+                if (m9978exceptionOrNullimpl != null) {
+                    Log.w(TAG, "Failed to read saved authorization nickname", m9978exceptionOrNullimpl);
                 }
-                return Result.m9980isFailureimpl(m9974constructorimpl) ? null : m9974constructorimpl;
+                return Result.m9981isFailureimpl(m9975constructorimpl) ? null : m9975constructorimpl;
             }
         }
         return null;

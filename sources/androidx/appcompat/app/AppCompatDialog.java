@@ -11,20 +11,19 @@ import androidx.activity.ComponentDialog;
 import androidx.appcompat.R;
 import androidx.appcompat.view.ActionMode;
 import androidx.core.view.KeyEventDispatcher;
-/* loaded from: classes.dex */
 public class AppCompatDialog extends ComponentDialog implements AppCompatCallback {
     private AppCompatDelegate mDelegate;
     private final KeyEventDispatcher.Component mKeyDispatcher;
 
-    @Override // androidx.appcompat.app.AppCompatCallback
+    @Override
     public void onSupportActionModeFinished(ActionMode actionMode) {
     }
 
-    @Override // androidx.appcompat.app.AppCompatCallback
+    @Override
     public void onSupportActionModeStarted(ActionMode actionMode) {
     }
 
-    @Override // androidx.appcompat.app.AppCompatCallback
+    @Override
     public ActionMode onWindowStartingSupportActionMode(ActionMode.Callback callback) {
         return null;
     }
@@ -35,8 +34,8 @@ public class AppCompatDialog extends ComponentDialog implements AppCompatCallbac
 
     public AppCompatDialog(Context context, int i) {
         super(context, getThemeResId(context, i));
-        this.mKeyDispatcher = new KeyEventDispatcher.Component() { // from class: androidx.appcompat.app.AppCompatDialog$$ExternalSyntheticLambda0
-            @Override // androidx.core.view.KeyEventDispatcher.Component
+        this.mKeyDispatcher = new KeyEventDispatcher.Component() {
+            @Override
             public final boolean superDispatchKeyEvent(KeyEvent keyEvent) {
                 return AppCompatDialog.this.superDispatchKeyEvent(keyEvent);
             }
@@ -46,11 +45,10 @@ public class AppCompatDialog extends ComponentDialog implements AppCompatCallbac
         delegate.onCreate(null);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public AppCompatDialog(Context context, boolean z, DialogInterface.OnCancelListener onCancelListener) {
+    protected AppCompatDialog(Context context, boolean z, DialogInterface.OnCancelListener onCancelListener) {
         super(context);
-        this.mKeyDispatcher = new KeyEventDispatcher.Component() { // from class: androidx.appcompat.app.AppCompatDialog$$ExternalSyntheticLambda0
-            @Override // androidx.core.view.KeyEventDispatcher.Component
+        this.mKeyDispatcher = new KeyEventDispatcher.Component() {
+            @Override
             public final boolean superDispatchKeyEvent(KeyEvent keyEvent) {
                 return AppCompatDialog.this.superDispatchKeyEvent(keyEvent);
             }
@@ -59,9 +57,8 @@ public class AppCompatDialog extends ComponentDialog implements AppCompatCallbac
         setOnCancelListener(onCancelListener);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.activity.ComponentDialog, android.app.Dialog
-    public void onCreate(Bundle bundle) {
+    @Override
+    protected void onCreate(Bundle bundle) {
         getDelegate().installViewFactory();
         super.onCreate(bundle);
         getDelegate().onCreate(bundle);
@@ -71,54 +68,54 @@ public class AppCompatDialog extends ComponentDialog implements AppCompatCallbac
         return getDelegate().getSupportActionBar();
     }
 
-    @Override // androidx.activity.ComponentDialog, android.app.Dialog
+    @Override
     public void setContentView(int i) {
         initializeViewTreeOwners();
         getDelegate().setContentView(i);
     }
 
-    @Override // androidx.activity.ComponentDialog, android.app.Dialog
+    @Override
     public void setContentView(View view) {
         initializeViewTreeOwners();
         getDelegate().setContentView(view);
     }
 
-    @Override // androidx.activity.ComponentDialog, android.app.Dialog
+    @Override
     public void setContentView(View view, ViewGroup.LayoutParams layoutParams) {
         initializeViewTreeOwners();
         getDelegate().setContentView(view, layoutParams);
     }
 
-    @Override // android.app.Dialog
+    @Override
     public <T extends View> T findViewById(int i) {
         return (T) getDelegate().findViewById(i);
     }
 
-    @Override // android.app.Dialog
+    @Override
     public void setTitle(CharSequence charSequence) {
         super.setTitle(charSequence);
         getDelegate().setTitle(charSequence);
     }
 
-    @Override // android.app.Dialog
+    @Override
     public void setTitle(int i) {
         super.setTitle(i);
         getDelegate().setTitle(getContext().getString(i));
     }
 
-    @Override // androidx.activity.ComponentDialog, android.app.Dialog
+    @Override
     public void addContentView(View view, ViewGroup.LayoutParams layoutParams) {
         initializeViewTreeOwners();
         getDelegate().addContentView(view, layoutParams);
     }
 
-    @Override // androidx.activity.ComponentDialog, android.app.Dialog
+    @Override
     protected void onStop() {
         super.onStop();
         getDelegate().onStop();
     }
 
-    @Override // android.app.Dialog, android.content.DialogInterface
+    @Override
     public void dismiss() {
         super.dismiss();
         getDelegate().onDestroy();
@@ -128,7 +125,7 @@ public class AppCompatDialog extends ComponentDialog implements AppCompatCallbac
         return getDelegate().requestWindowFeature(i);
     }
 
-    @Override // android.app.Dialog
+    @Override
     public void invalidateOptionsMenu() {
         getDelegate().invalidateOptionsMenu();
     }
@@ -149,12 +146,11 @@ public class AppCompatDialog extends ComponentDialog implements AppCompatCallbac
         return i;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean superDispatchKeyEvent(KeyEvent keyEvent) {
+    boolean superDispatchKeyEvent(KeyEvent keyEvent) {
         return super.dispatchKeyEvent(keyEvent);
     }
 
-    @Override // android.app.Dialog, android.view.Window.Callback
+    @Override
     public boolean dispatchKeyEvent(KeyEvent keyEvent) {
         return KeyEventDispatcher.dispatchKeyEvent(this.mKeyDispatcher, getWindow().getDecorView(), this, keyEvent);
     }

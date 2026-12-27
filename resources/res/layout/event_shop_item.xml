@@ -10,10 +10,10 @@
         </LinearLayout>
         <LinearLayout android:id="@+id/btn_select" android:layout_width="match_parent" android:layout_height="@dimen/_20sdp" app:layout_constraintBottom_toBottomOf="0">
             <LinearLayout android:gravity="center" android:background="@drawable/event_shop_unselect_button_bg" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="3" android:layout_marginEnd="@dimen/_2sdp">
-                <TextView android:textSize="@dimen/_8sdp" android:textColor="@color/white" android:id="@+id/price" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="2500"/>
+                <TextView android:textSize="@dimen/_8sdp" android:textColor="@color/white" android:id="@+id/price" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="2500" android:fontFamily="@font/heading_now_66_bold"/>
                 <ImageView android:id="@+id/iv_currency" android:layout_width="@dimen/_11sdp" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/_4sdp" android:src="@drawable/event_coin"/>
             </LinearLayout>
-            <TextView android:textSize="@dimen/_8sdp" android:textColor="#16191d" android:gravity="center" android:layout_gravity="center" android:id="@+id/buy_button" android:background="@drawable/event_shop_select_button_bg" android:layout_width="0dp" android:layout_height="match_parent" android:text="Купить" android:layout_weight="4"/>
+            <TextView android:textSize="@dimen/_8sdp" android:textColor="#16191d" android:gravity="center" android:layout_gravity="center" android:id="@+id/buy_button" android:background="@drawable/event_shop_select_button_bg" android:layout_width="0dp" android:layout_height="match_parent" android:text="@string/event_shop_buy" android:layout_weight="4" android:fontFamily="@font/heading_now_66_bold"/>
         </LinearLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>
 </FrameLayout>

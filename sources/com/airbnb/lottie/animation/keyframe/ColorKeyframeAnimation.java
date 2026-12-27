@@ -4,10 +4,9 @@ import com.airbnb.lottie.utils.GammaEvaluator;
 import com.airbnb.lottie.utils.MiscUtils;
 import com.airbnb.lottie.value.Keyframe;
 import java.util.List;
-/* loaded from: classes3.dex */
 public class ColorKeyframeAnimation extends KeyframeAnimation<Integer> {
-    @Override // com.airbnb.lottie.animation.keyframe.BaseKeyframeAnimation
-    /* bridge */ /* synthetic */ Object getValue(Keyframe keyframe, float f) {
+    @Override
+    Object getValue(Keyframe keyframe, float f) {
         return getValue((Keyframe<Integer>) keyframe, f);
     }
 
@@ -15,7 +14,7 @@ public class ColorKeyframeAnimation extends KeyframeAnimation<Integer> {
         super(list);
     }
 
-    @Override // com.airbnb.lottie.animation.keyframe.BaseKeyframeAnimation
+    @Override
     Integer getValue(Keyframe<Integer> keyframe, float f) {
         return Integer.valueOf(getIntValue(keyframe, f));
     }

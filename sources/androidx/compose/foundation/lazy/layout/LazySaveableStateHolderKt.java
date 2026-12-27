@@ -22,12 +22,9 @@ import kotlin.collections.MapsKt;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
-/* compiled from: LazySaveableStateHolder.kt */
 @Metadata(d1 = {"\u0000\u0018\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\u001a&\u0010\u0000\u001a\u00020\u00012\u0017\u0010\u0002\u001a\u0013\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00010\u0003¢\u0006\u0002\b\u0005H\u0001¢\u0006\u0002\u0010\u0006¨\u0006\u0007"}, d2 = {"LazySaveableStateHolderProvider", "", FirebaseAnalytics.Param.CONTENT, "Lkotlin/Function1;", "Landroidx/compose/runtime/saveable/SaveableStateHolder;", "Landroidx/compose/runtime/Composable;", "(Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;I)V", "foundation"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class LazySaveableStateHolderKt {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit LazySaveableStateHolderProvider$lambda$2(Function3 function3, int i, Composer composer, int i2) {
+    static final Unit LazySaveableStateHolderProvider$lambda$2(Function3 function3, int i, Composer composer, int i2) {
         LazySaveableStateHolderProvider(function3, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
@@ -58,8 +55,8 @@ public final class LazySaveableStateHolderKt {
             boolean changedInstance = startRestartGroup.changedInstance(saveableStateRegistry) | startRestartGroup.changedInstance(rememberSaveableStateHolder);
             Object rememberedValue = startRestartGroup.rememberedValue();
             if (changedInstance || rememberedValue == Composer.Companion.getEmpty()) {
-                rememberedValue = new Function0() { // from class: androidx.compose.foundation.lazy.layout.LazySaveableStateHolderKt$$ExternalSyntheticLambda0
-                    @Override // kotlin.jvm.functions.Function0
+                rememberedValue = new Function0() {
+                    @Override
                     public final Object invoke() {
                         LazySaveableStateHolder LazySaveableStateHolderProvider$lambda$0$0;
                         LazySaveableStateHolderProvider$lambda$0$0 = LazySaveableStateHolderKt.LazySaveableStateHolderProvider$lambda$0$0(SaveableStateRegistry.this, rememberSaveableStateHolder);
@@ -70,8 +67,8 @@ public final class LazySaveableStateHolderKt {
             }
             ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
             final LazySaveableStateHolder lazySaveableStateHolder = (LazySaveableStateHolder) RememberSaveableKt.m4739rememberSaveable(objArr, saver, (Function0<? extends Object>) rememberedValue, startRestartGroup, 0);
-            CompositionLocalKt.CompositionLocalProvider(SaveableStateRegistryKt.getLocalSaveableStateRegistry().provides(lazySaveableStateHolder), ComposableLambdaKt.rememberComposableLambda(-412824043, true, new Function2() { // from class: androidx.compose.foundation.lazy.layout.LazySaveableStateHolderKt$$ExternalSyntheticLambda1
-                @Override // kotlin.jvm.functions.Function2
+            CompositionLocalKt.CompositionLocalProvider(SaveableStateRegistryKt.getLocalSaveableStateRegistry().provides(lazySaveableStateHolder), ComposableLambdaKt.rememberComposableLambda(-412824043, true, new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return LazySaveableStateHolderKt.LazySaveableStateHolderProvider$lambda$1(Function3.this, lazySaveableStateHolder, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -82,8 +79,8 @@ public final class LazySaveableStateHolderKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.foundation.lazy.layout.LazySaveableStateHolderKt$$ExternalSyntheticLambda2
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return LazySaveableStateHolderKt.LazySaveableStateHolderProvider$lambda$2(Function3.this, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -91,13 +88,11 @@ public final class LazySaveableStateHolderKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final LazySaveableStateHolder LazySaveableStateHolderProvider$lambda$0$0(SaveableStateRegistry saveableStateRegistry, SaveableStateHolder saveableStateHolder) {
         return new LazySaveableStateHolder(saveableStateRegistry, MapsKt.emptyMap(), saveableStateHolder);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit LazySaveableStateHolderProvider$lambda$1(Function3 function3, LazySaveableStateHolder lazySaveableStateHolder, Composer composer, int i) {
+    static final Unit LazySaveableStateHolderProvider$lambda$1(Function3 function3, LazySaveableStateHolder lazySaveableStateHolder, Composer composer, int i) {
         ComposerKt.sourceInformation(composer, "C49@2401L15:LazySaveableStateHolder.kt#wow0x6");
         if (composer.shouldExecute((i & 3) != 2, i & 1)) {
             if (ComposerKt.isTraceInProgress()) {

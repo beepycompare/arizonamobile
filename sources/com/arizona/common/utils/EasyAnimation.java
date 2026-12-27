@@ -15,17 +15,13 @@ import kotlin.enums.EnumEntries;
 import kotlin.enums.EnumEntriesKt;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: EasyAnimation.kt */
 @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\bÆ\u0002\u0018\u00002\u00020\u0001:\u0001\u000fB\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J8\u0010\u0004\u001a\u00020\u0005*\u00020\u00062\b\b\u0002\u0010\u0007\u001a\u00020\b2\u0010\b\u0002\u0010\t\u001a\n\u0012\u0004\u0012\u00020\u0005\u0018\u00010\n2\u0010\b\u0002\u0010\u000b\u001a\n\u0012\u0004\u0012\u00020\u0005\u0018\u00010\nJ@\u0010\f\u001a\u00020\u0005*\u00020\u00062\u0006\u0010\r\u001a\u00020\u000e2\b\b\u0002\u0010\u0007\u001a\u00020\b2\u0010\b\u0002\u0010\t\u001a\n\u0012\u0004\u0012\u00020\u0005\u0018\u00010\n2\u0010\b\u0002\u0010\u000b\u001a\n\u0012\u0004\u0012\u00020\u0005\u0018\u00010\n¨\u0006\u0010"}, d2 = {"Lcom/arizona/common/utils/EasyAnimation;", "", "<init>", "()V", "animateClick", "", "Landroid/view/View;", TypedValues.TransitionType.S_DURATION, "", "withStartAction", "Lkotlin/Function0;", "withEndAction", "slideWithFade", "direction", "Lcom/arizona/common/utils/EasyAnimation$SlideDirection;", "SlideDirection", "CommonLibs"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class EasyAnimation {
     public static final EasyAnimation INSTANCE = new EasyAnimation();
 
-    /* compiled from: EasyAnimation.kt */
     @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
 
         static {
             int[] iArr = new int[SlideDirection.values().length];
@@ -72,7 +68,7 @@ public final class EasyAnimation {
     private EasyAnimation() {
     }
 
-    public static /* synthetic */ void animateClick$default(EasyAnimation easyAnimation, View view, long j, Function0 function0, Function0 function02, int i, Object obj) {
+    public static void animateClick$default(EasyAnimation easyAnimation, View view, long j, Function0 function0, Function0 function02, int i, Object obj) {
         if ((i & 1) != 0) {
             j = 100;
         }
@@ -85,12 +81,12 @@ public final class EasyAnimation {
         scaleAnimation.setDuration(j);
         scaleAnimation.setRepeatCount(1);
         scaleAnimation.setRepeatMode(2);
-        scaleAnimation.setAnimationListener(new Animation.AnimationListener() { // from class: com.arizona.common.utils.EasyAnimation$animateClick$1
-            @Override // android.view.animation.Animation.AnimationListener
+        scaleAnimation.setAnimationListener(new Animation.AnimationListener() {
+            @Override
             public void onAnimationRepeat(Animation animation) {
             }
 
-            @Override // android.view.animation.Animation.AnimationListener
+            @Override
             public void onAnimationStart(Animation animation) {
                 Function0<Unit> function03 = function0;
                 if (function03 != null) {
@@ -98,7 +94,7 @@ public final class EasyAnimation {
                 }
             }
 
-            @Override // android.view.animation.Animation.AnimationListener
+            @Override
             public void onAnimationEnd(Animation animation) {
                 Function0<Unit> function03 = function02;
                 if (function03 != null) {
@@ -106,15 +102,15 @@ public final class EasyAnimation {
                 }
             }
         });
-        view.setOnClickListener(new View.OnClickListener() { // from class: com.arizona.common.utils.EasyAnimation$$ExternalSyntheticLambda0
-            @Override // android.view.View.OnClickListener
+        view.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view2) {
                 view2.startAnimation(scaleAnimation);
             }
         });
     }
 
-    public static /* synthetic */ void slideWithFade$default(EasyAnimation easyAnimation, View view, SlideDirection slideDirection, long j, Function0 function0, Function0 function02, int i, Object obj) {
+    public static void slideWithFade$default(EasyAnimation easyAnimation, View view, SlideDirection slideDirection, long j, Function0 function0, Function0 function02, int i, Object obj) {
         if ((i & 2) != 0) {
             j = 300;
         }
@@ -165,18 +161,18 @@ public final class EasyAnimation {
         AnimatorSet animatorSet = new AnimatorSet();
         animatorSet.playTogether(ofFloat, ofFloat2);
         animatorSet.setDuration(j);
-        animatorSet.addListener(new Animator.AnimatorListener() { // from class: com.arizona.common.utils.EasyAnimation$slideWithFade$1
-            @Override // android.animation.Animator.AnimatorListener
+        animatorSet.addListener(new Animator.AnimatorListener() {
+            @Override
             public void onAnimationCancel(Animator animation) {
                 Intrinsics.checkNotNullParameter(animation, "animation");
             }
 
-            @Override // android.animation.Animator.AnimatorListener
+            @Override
             public void onAnimationRepeat(Animator animation) {
                 Intrinsics.checkNotNullParameter(animation, "animation");
             }
 
-            @Override // android.animation.Animator.AnimatorListener
+            @Override
             public void onAnimationStart(Animator animation) {
                 Intrinsics.checkNotNullParameter(animation, "animation");
                 Function0<Unit> function03 = function0;
@@ -185,7 +181,7 @@ public final class EasyAnimation {
                 }
             }
 
-            @Override // android.animation.Animator.AnimatorListener
+            @Override
             public void onAnimationEnd(Animator animation) {
                 Intrinsics.checkNotNullParameter(animation, "animation");
                 Function0<Unit> function03 = function02;
@@ -197,14 +193,10 @@ public final class EasyAnimation {
         animatorSet.start();
     }
 
-    /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-    /* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-    /* compiled from: EasyAnimation.kt */
     @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\b\f\b\u0086\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003j\u0002\b\u0004j\u0002\b\u0005j\u0002\b\u0006j\u0002\b\u0007j\u0002\b\bj\u0002\b\tj\u0002\b\nj\u0002\b\u000bj\u0002\b\f¨\u0006\r"}, d2 = {"Lcom/arizona/common/utils/EasyAnimation$SlideDirection;", "", "<init>", "(Ljava/lang/String;I)V", "TOP_TO_BOTTOM", "BOTTOM_TO_TOP", "LEFT_TO_RIGHT", "RIGHT_TO_LEFT", "OUT_SCREEN_DOWN", "OUT_SCREEN_LEFT", "OUT_SCREEN_RIGHT", "OUT_SCREEN_UP", "SCREEN_TO_DEFAULT", "CommonLibs"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class SlideDirection {
-        private static final /* synthetic */ EnumEntries $ENTRIES;
-        private static final /* synthetic */ SlideDirection[] $VALUES;
+        private static final EnumEntries $ENTRIES;
+        private static final SlideDirection[] $VALUES;
         public static final SlideDirection TOP_TO_BOTTOM = new SlideDirection("TOP_TO_BOTTOM", 0);
         public static final SlideDirection BOTTOM_TO_TOP = new SlideDirection("BOTTOM_TO_TOP", 1);
         public static final SlideDirection LEFT_TO_RIGHT = new SlideDirection("LEFT_TO_RIGHT", 2);
@@ -215,7 +207,7 @@ public final class EasyAnimation {
         public static final SlideDirection OUT_SCREEN_UP = new SlideDirection("OUT_SCREEN_UP", 7);
         public static final SlideDirection SCREEN_TO_DEFAULT = new SlideDirection("SCREEN_TO_DEFAULT", 8);
 
-        private static final /* synthetic */ SlideDirection[] $values() {
+        private static final SlideDirection[] $values() {
             return new SlideDirection[]{TOP_TO_BOTTOM, BOTTOM_TO_TOP, LEFT_TO_RIGHT, RIGHT_TO_LEFT, OUT_SCREEN_DOWN, OUT_SCREEN_LEFT, OUT_SCREEN_RIGHT, OUT_SCREEN_UP, SCREEN_TO_DEFAULT};
         }
 

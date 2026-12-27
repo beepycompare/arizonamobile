@@ -15,7 +15,6 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
-/* loaded from: classes3.dex */
 public abstract class BasePreloadManager<T, PreloadStatusT> {
     private final Handler applicationHandler;
     private int indexForSourceHolderToClear;
@@ -40,7 +39,6 @@ public abstract class BasePreloadManager<T, PreloadStatusT> {
         return true;
     }
 
-    /* loaded from: classes3.dex */
     protected static abstract class BuilderBase<T, PreloadStatusT> {
         protected MediaSourceFactorySupplier mediaSourceFactorySupplier;
         protected RankingDataComparator<T> rankingDataComparator;
@@ -55,8 +53,7 @@ public abstract class BasePreloadManager<T, PreloadStatusT> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public BasePreloadManager(RankingDataComparator<T> rankingDataComparator, TargetPreloadStatusControl<T, PreloadStatusT> targetPreloadStatusControl, MediaSource.Factory factory) {
+    protected BasePreloadManager(RankingDataComparator<T> rankingDataComparator, TargetPreloadStatusControl<T, PreloadStatusT> targetPreloadStatusControl, MediaSource.Factory factory) {
         Handler createHandlerForCurrentOrMainLooper = Util.createHandlerForCurrentOrMainLooper();
         this.applicationHandler = createHandlerForCurrentOrMainLooper;
         this.rankingDataComparator = rankingDataComparator;
@@ -64,8 +61,8 @@ public abstract class BasePreloadManager<T, PreloadStatusT> {
         this.mediaSourceFactory = factory;
         this.listeners = new ListenerSet<>(createHandlerForCurrentOrMainLooper.getLooper());
         this.mediaSourceHolderMap = new MediaSourceHolderMap();
-        rankingDataComparator.setInvalidationListener(new RankingDataComparator.InvalidationListener() { // from class: androidx.media3.exoplayer.source.preload.BasePreloadManager$$ExternalSyntheticLambda2
-            @Override // androidx.media3.exoplayer.source.preload.RankingDataComparator.InvalidationListener
+        rankingDataComparator.setInvalidationListener(new RankingDataComparator.InvalidationListener() {
+            @Override
             public final void onRankingDataComparatorInvalidated() {
                 BasePreloadManager.this.invalidate();
             }
@@ -221,27 +218,24 @@ public abstract class BasePreloadManager<T, PreloadStatusT> {
         clearListeners();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void onCompleted(final MediaSource mediaSource, final Predicate<PreloadStatusT> predicate) {
-        this.applicationHandler.post(new Runnable() { // from class: androidx.media3.exoplayer.source.preload.BasePreloadManager$$ExternalSyntheticLambda1
-            @Override // java.lang.Runnable
+    protected final void onCompleted(final MediaSource mediaSource, final Predicate<PreloadStatusT> predicate) {
+        this.applicationHandler.post(new Runnable() {
+            @Override
             public final void run() {
                 BasePreloadManager.this.m8962x3eecb679(mediaSource, predicate);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$onCompleted$1$androidx-media3-exoplayer-source-preload-BasePreloadManager  reason: not valid java name */
-    public /* synthetic */ void m8962x3eecb679(MediaSource mediaSource, Predicate predicate) {
+    void m8962x3eecb679(MediaSource mediaSource, Predicate predicate) {
         PreloadStatusT targetPreloadStatusIfCurrentlyPreloading = getTargetPreloadStatusIfCurrentlyPreloading(mediaSource);
         if (targetPreloadStatusIfCurrentlyPreloading == null) {
             return;
         }
         final MediaSourceHolder mediaSourceHolder = (MediaSourceHolder) Preconditions.checkNotNull(this.mediaSourceHolderMap.get(mediaSource));
         if (predicate.apply(targetPreloadStatusIfCurrentlyPreloading)) {
-            this.listeners.sendEvent(new ListenerSet.Event() { // from class: androidx.media3.exoplayer.source.preload.BasePreloadManager$$ExternalSyntheticLambda7
-                @Override // androidx.media3.common.util.ListenerSet.Event
+            this.listeners.sendEvent(new ListenerSet.Event() {
+                @Override
                 public final void invoke(Object obj) {
                     ((PreloadManagerListener) obj).onCompleted(BasePreloadManager.MediaSourceHolder.this.mediaItem);
                 }
@@ -250,27 +244,24 @@ public abstract class BasePreloadManager<T, PreloadStatusT> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void onCompleted(final MediaItem mediaItem, final Predicate<PreloadStatusT> predicate) {
-        this.applicationHandler.post(new Runnable() { // from class: androidx.media3.exoplayer.source.preload.BasePreloadManager$$ExternalSyntheticLambda10
-            @Override // java.lang.Runnable
+    protected final void onCompleted(final MediaItem mediaItem, final Predicate<PreloadStatusT> predicate) {
+        this.applicationHandler.post(new Runnable() {
+            @Override
             public final void run() {
                 BasePreloadManager.this.m8963xb3d7f77b(mediaItem, predicate);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$onCompleted$3$androidx-media3-exoplayer-source-preload-BasePreloadManager  reason: not valid java name */
-    public /* synthetic */ void m8963xb3d7f77b(MediaItem mediaItem, Predicate predicate) {
+    void m8963xb3d7f77b(MediaItem mediaItem, Predicate predicate) {
         PreloadStatusT targetPreloadStatusIfCurrentlyPreloading = getTargetPreloadStatusIfCurrentlyPreloading(mediaItem);
         if (targetPreloadStatusIfCurrentlyPreloading == null) {
             return;
         }
         final MediaSourceHolder mediaSourceHolder = (MediaSourceHolder) Preconditions.checkNotNull(this.mediaSourceHolderMap.get(mediaItem));
         if (predicate.apply(targetPreloadStatusIfCurrentlyPreloading)) {
-            this.listeners.sendEvent(new ListenerSet.Event() { // from class: androidx.media3.exoplayer.source.preload.BasePreloadManager$$ExternalSyntheticLambda8
-                @Override // androidx.media3.common.util.ListenerSet.Event
+            this.listeners.sendEvent(new ListenerSet.Event() {
+                @Override
                 public final void invoke(Object obj) {
                     ((PreloadManagerListener) obj).onCompleted(BasePreloadManager.MediaSourceHolder.this.mediaItem);
                 }
@@ -279,23 +270,20 @@ public abstract class BasePreloadManager<T, PreloadStatusT> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void onError(final PreloadException preloadException, final MediaSource mediaSource, final Predicate<PreloadStatusT> predicate) {
-        this.applicationHandler.post(new Runnable() { // from class: androidx.media3.exoplayer.source.preload.BasePreloadManager$$ExternalSyntheticLambda9
-            @Override // java.lang.Runnable
+    protected final void onError(final PreloadException preloadException, final MediaSource mediaSource, final Predicate<PreloadStatusT> predicate) {
+        this.applicationHandler.post(new Runnable() {
+            @Override
             public final void run() {
                 BasePreloadManager.this.m8964x72a3597a(mediaSource, predicate, preloadException);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$onError$5$androidx-media3-exoplayer-source-preload-BasePreloadManager  reason: not valid java name */
-    public /* synthetic */ void m8964x72a3597a(MediaSource mediaSource, Predicate predicate, final PreloadException preloadException) {
+    void m8964x72a3597a(MediaSource mediaSource, Predicate predicate, final PreloadException preloadException) {
         PreloadStatusT targetPreloadStatusIfCurrentlyPreloading = getTargetPreloadStatusIfCurrentlyPreloading(mediaSource);
         if (targetPreloadStatusIfCurrentlyPreloading != null && predicate.apply(targetPreloadStatusIfCurrentlyPreloading)) {
-            this.listeners.sendEvent(new ListenerSet.Event() { // from class: androidx.media3.exoplayer.source.preload.BasePreloadManager$$ExternalSyntheticLambda5
-                @Override // androidx.media3.common.util.ListenerSet.Event
+            this.listeners.sendEvent(new ListenerSet.Event() {
+                @Override
                 public final void invoke(Object obj) {
                     ((PreloadManagerListener) obj).onError(PreloadException.this);
                 }
@@ -304,23 +292,20 @@ public abstract class BasePreloadManager<T, PreloadStatusT> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void onError(final PreloadException preloadException, final MediaItem mediaItem, final Predicate<PreloadStatusT> predicate) {
-        this.applicationHandler.post(new Runnable() { // from class: androidx.media3.exoplayer.source.preload.BasePreloadManager$$ExternalSyntheticLambda3
-            @Override // java.lang.Runnable
+    protected final void onError(final PreloadException preloadException, final MediaItem mediaItem, final Predicate<PreloadStatusT> predicate) {
+        this.applicationHandler.post(new Runnable() {
+            @Override
             public final void run() {
                 BasePreloadManager.this.m8965xe78e9a7c(mediaItem, predicate, preloadException);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$onError$7$androidx-media3-exoplayer-source-preload-BasePreloadManager  reason: not valid java name */
-    public /* synthetic */ void m8965xe78e9a7c(MediaItem mediaItem, Predicate predicate, final PreloadException preloadException) {
+    void m8965xe78e9a7c(MediaItem mediaItem, Predicate predicate, final PreloadException preloadException) {
         PreloadStatusT targetPreloadStatusIfCurrentlyPreloading = getTargetPreloadStatusIfCurrentlyPreloading(mediaItem);
         if (targetPreloadStatusIfCurrentlyPreloading != null && predicate.apply(targetPreloadStatusIfCurrentlyPreloading)) {
-            this.listeners.sendEvent(new ListenerSet.Event() { // from class: androidx.media3.exoplayer.source.preload.BasePreloadManager$$ExternalSyntheticLambda6
-                @Override // androidx.media3.common.util.ListenerSet.Event
+            this.listeners.sendEvent(new ListenerSet.Event() {
+                @Override
                 public final void invoke(Object obj) {
                     ((PreloadManagerListener) obj).onError(PreloadException.this);
                 }
@@ -329,45 +314,38 @@ public abstract class BasePreloadManager<T, PreloadStatusT> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void onSkipped(final MediaSource mediaSource, final Predicate<PreloadStatusT> predicate) {
-        Util.postOrRun(this.applicationHandler, new Runnable() { // from class: androidx.media3.exoplayer.source.preload.BasePreloadManager$$ExternalSyntheticLambda0
-            @Override // java.lang.Runnable
+    protected final void onSkipped(final MediaSource mediaSource, final Predicate<PreloadStatusT> predicate) {
+        Util.postOrRun(this.applicationHandler, new Runnable() {
+            @Override
             public final void run() {
                 BasePreloadManager.this.m8967x83a22925(mediaSource, predicate);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$onSkipped$8$androidx-media3-exoplayer-source-preload-BasePreloadManager  reason: not valid java name */
-    public /* synthetic */ void m8967x83a22925(MediaSource mediaSource, Predicate predicate) {
+    void m8967x83a22925(MediaSource mediaSource, Predicate predicate) {
         PreloadStatusT targetPreloadStatusIfCurrentlyPreloading = getTargetPreloadStatusIfCurrentlyPreloading(mediaSource);
         if (targetPreloadStatusIfCurrentlyPreloading != null && predicate.apply(targetPreloadStatusIfCurrentlyPreloading)) {
             maybeAdvanceToNextMediaSourceHolder();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void onSourceCleared() {
+    protected final void onSourceCleared() {
         synchronized (this.lock) {
             this.indexForSourceHolderToClear--;
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void onMediaSourceUpdated(final MediaItem mediaItem, final MediaSource mediaSource) {
-        Util.postOrRun(this.applicationHandler, new Runnable() { // from class: androidx.media3.exoplayer.source.preload.BasePreloadManager$$ExternalSyntheticLambda4
-            @Override // java.lang.Runnable
+    protected final void onMediaSourceUpdated(final MediaItem mediaItem, final MediaSource mediaSource) {
+        Util.postOrRun(this.applicationHandler, new Runnable() {
+            @Override
             public final void run() {
                 BasePreloadManager.this.m8966xfe00ce8a(mediaItem, mediaSource);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$onMediaSourceUpdated$9$androidx-media3-exoplayer-source-preload-BasePreloadManager  reason: not valid java name */
-    public /* synthetic */ void m8966xfe00ce8a(MediaItem mediaItem, MediaSource mediaSource) {
+    void m8966xfe00ce8a(MediaItem mediaItem, MediaSource mediaSource) {
         if (getTargetPreloadStatusIfCurrentlyPreloading(mediaItem) == null) {
             return;
         }
@@ -396,8 +374,7 @@ public abstract class BasePreloadManager<T, PreloadStatusT> {
         return this.sourceHolderPriorityList.get(this.indexForSourceHolderToPreload);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public BasePreloadManager<T, PreloadStatusT>.MediaSourceHolder getMediaSourceHolderToClear() {
+    protected BasePreloadManager<T, PreloadStatusT>.MediaSourceHolder getMediaSourceHolderToClear() {
         synchronized (this.lock) {
             int i = this.indexForSourceHolderToPreload;
             int i2 = this.indexForSourceHolderToClear;
@@ -408,8 +385,7 @@ public abstract class BasePreloadManager<T, PreloadStatusT> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final PreloadStatusT getTargetPreloadStatusIfCurrentlyPreloading(MediaSource mediaSource) {
+    protected final PreloadStatusT getTargetPreloadStatusIfCurrentlyPreloading(MediaSource mediaSource) {
         synchronized (this.lock) {
             BasePreloadManager<T, PreloadStatusT>.MediaSourceHolder currentlyPreloadingMediaSourceHolder = getCurrentlyPreloadingMediaSourceHolder();
             if (currentlyPreloadingMediaSourceHolder != null && mediaSource == currentlyPreloadingMediaSourceHolder.getMediaSource()) {
@@ -419,8 +395,7 @@ public abstract class BasePreloadManager<T, PreloadStatusT> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final PreloadStatusT getTargetPreloadStatusIfCurrentlyPreloading(MediaItem mediaItem) {
+    protected final PreloadStatusT getTargetPreloadStatusIfCurrentlyPreloading(MediaItem mediaItem) {
         synchronized (this.lock) {
             BasePreloadManager<T, PreloadStatusT>.MediaSourceHolder currentlyPreloadingMediaSourceHolder = getCurrentlyPreloadingMediaSourceHolder();
             if (currentlyPreloadingMediaSourceHolder != null && mediaItem.equals(currentlyPreloadingMediaSourceHolder.mediaItem)) {
@@ -438,8 +413,7 @@ public abstract class BasePreloadManager<T, PreloadStatusT> {
         return z;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void releaseMediaSourceHolderInternal(BasePreloadManager<T, PreloadStatusT>.MediaSourceHolder mediaSourceHolder) {
+    protected void releaseMediaSourceHolderInternal(BasePreloadManager<T, PreloadStatusT>.MediaSourceHolder mediaSourceHolder) {
         mediaSourceHolder.release();
     }
 
@@ -463,16 +437,14 @@ public abstract class BasePreloadManager<T, PreloadStatusT> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    /* loaded from: classes3.dex */
-    public class MediaSourceHolder implements Comparable<BasePreloadManager<T, PreloadStatusT>.MediaSourceHolder> {
+    protected class MediaSourceHolder implements Comparable<BasePreloadManager<T, PreloadStatusT>.MediaSourceHolder> {
         public final MediaItem mediaItem;
         private MediaSource mediaSource;
         public final T rankingData;
         private boolean released;
 
-        @Override // java.lang.Comparable
-        public /* bridge */ /* synthetic */ int compareTo(Object obj) {
+        @Override
+        public int compareTo(Object obj) {
             return compareTo((MediaSourceHolder) ((MediaSourceHolder) obj));
         }
 
@@ -503,9 +475,7 @@ public abstract class BasePreloadManager<T, PreloadStatusT> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public final class MediaSourceHolderMap {
+    private final class MediaSourceHolderMap {
         private final HashMap<MediaItem, BasePreloadManager<T, PreloadStatusT>.MediaSourceHolder> mediaItemToMediaSourceHolder = new HashMap<>();
         private final HashMap<MediaSource, MediaItem> mediaSourceToMediaItem = new HashMap<>();
 

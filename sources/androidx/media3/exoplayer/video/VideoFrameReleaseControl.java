@@ -6,14 +6,12 @@ import androidx.media3.common.C;
 import androidx.media3.common.util.Clock;
 import androidx.media3.common.util.Util;
 import androidx.media3.exoplayer.ExoPlaybackException;
-import com.arizona.launcher.updater.archive.download.ArchiveNetworkMonitorKt;
 import com.google.common.base.Preconditions;
 import java.lang.annotation.Documented;
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
-/* loaded from: classes3.dex */
 public final class VideoFrameReleaseControl {
     public static final int FRAME_RELEASE_DROP = 2;
     public static final int FRAME_RELEASE_IGNORE = 4;
@@ -42,11 +40,9 @@ public final class VideoFrameReleaseControl {
     @Target({ElementType.TYPE_USE})
     @Documented
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes3.dex */
     public @interface FrameReleaseAction {
     }
 
-    /* loaded from: classes3.dex */
     public interface FrameTimingEvaluator {
         boolean shouldDropFrame(long j, long j2, boolean z);
 
@@ -55,7 +51,6 @@ public final class VideoFrameReleaseControl {
         boolean shouldIgnoreFrame(long j, long j2, long j3, boolean z, boolean z2) throws ExoPlaybackException;
     }
 
-    /* loaded from: classes3.dex */
     public static class FrameReleaseInfo {
         private long earlyUs = C.TIME_UNSET;
         private long releaseTimeNs = C.TIME_UNSET;
@@ -68,7 +63,6 @@ public final class VideoFrameReleaseControl {
             return this.releaseTimeNs;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void reset() {
             this.earlyUs = C.TIME_UNSET;
             this.releaseTimeNs = C.TIME_UNSET;
@@ -173,7 +167,7 @@ public final class VideoFrameReleaseControl {
                 if (this.frameTimingEvaluator.shouldIgnoreFrame(frameReleaseInfo.earlyUs, j2, j3, z2, true)) {
                     return 4;
                 }
-                if (!this.started || frameReleaseInfo.earlyUs >= ArchiveNetworkMonitorKt.ARCHIVE_NETWORK_RECONNECT_TIMEOUT_MS) {
+                if (!this.started || frameReleaseInfo.earlyUs >= 30000) {
                     this.frameReadyWithoutSurface = true;
                     return 5;
                 }
@@ -222,8 +216,7 @@ public final class VideoFrameReleaseControl {
         this.frameReleaseHelper.onPlaybackSpeed(f);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void experimentalDisableAdvancingTimestampChecks() {
+    void experimentalDisableAdvancingTimestampChecks() {
         this.disableAdvancingTimestampChecks = true;
     }
 
@@ -236,40 +229,67 @@ public final class VideoFrameReleaseControl {
         return this.started ? j4 - (Util.msToUs(this.clock.elapsedRealtime()) - j2) : j4;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:22:0x003b, code lost:
-        if (r5 != r8) goto L23;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private boolean shouldForceRelease(long j, long j2, long j3) {
-        if (this.joiningDeadlineMs == C.TIME_UNSET || this.joiningRenderNextFrameImmediately) {
-            int i = this.firstFrameState;
-            if (i != 0) {
-                if (i != 1) {
-                    if (i == 2) {
-                        return j >= j3;
-                    } else if (i == 3) {
-                        long msToUs = Util.msToUs(this.clock.elapsedRealtime()) - this.lastReleaseRealtimeUs;
-                        if (this.started) {
-                            if (!this.disableAdvancingTimestampChecks) {
-                                long j4 = this.initialPositionUs;
-                                if (j4 != C.TIME_UNSET) {
-                                }
-                            }
-                            if (this.frameTimingEvaluator.shouldForceReleaseFrame(j2, msToUs)) {
-                                return true;
-                            }
-                        }
-                        return false;
-                    } else {
-                        throw new IllegalStateException();
-                    }
-                }
-                return true;
-            }
-            return this.started;
-        }
-        return false;
+    private boolean shouldForceRelease(long r8, long r10, long r12) {
+        /*
+            r7 = this;
+            long r0 = r7.joiningDeadlineMs
+            r2 = -9223372036854775807(0x8000000000000001, double:-4.9E-324)
+            int r0 = (r0 > r2 ? 1 : (r0 == r2 ? 0 : -1))
+            r1 = 0
+            if (r0 == 0) goto L11
+            boolean r0 = r7.joiningRenderNextFrameImmediately
+            if (r0 != 0) goto L11
+            return r1
+        L11:
+            int r0 = r7.firstFrameState
+            if (r0 == 0) goto L54
+            r4 = 1
+            if (r0 == r4) goto L53
+            r5 = 2
+            if (r0 == r5) goto L4d
+            r12 = 3
+            if (r0 != r12) goto L47
+            androidx.media3.common.util.Clock r12 = r7.clock
+            long r12 = r12.elapsedRealtime()
+            long r12 = androidx.media3.common.util.Util.msToUs(r12)
+            long r5 = r7.lastReleaseRealtimeUs
+            long r12 = r12 - r5
+            boolean r0 = r7.started
+            if (r0 == 0) goto L46
+            boolean r0 = r7.disableAdvancingTimestampChecks
+            if (r0 != 0) goto L3d
+            long r5 = r7.initialPositionUs
+            int r0 = (r5 > r2 ? 1 : (r5 == r2 ? 0 : -1))
+            if (r0 == 0) goto L46
+            int r8 = (r5 > r8 ? 1 : (r5 == r8 ? 0 : -1))
+            if (r8 == 0) goto L46
+        L3d:
+            androidx.media3.exoplayer.video.VideoFrameReleaseControl$FrameTimingEvaluator r7 = r7.frameTimingEvaluator
+            boolean r7 = r7.shouldForceReleaseFrame(r10, r12)
+            if (r7 == 0) goto L46
+            return r4
+        L46:
+            return r1
+        L47:
+            java.lang.IllegalStateException r7 = new java.lang.IllegalStateException
+            r7.<init>()
+            throw r7
+        L4d:
+            int r7 = (r8 > r12 ? 1 : (r8 == r12 ? 0 : -1))
+            if (r7 < 0) goto L52
+            return r4
+        L52:
+            return r1
+        L53:
+            return r4
+        L54:
+            boolean r7 = r7.started
+            return r7
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.exoplayer.video.VideoFrameReleaseControl.shouldForceRelease(long, long, long):boolean");
     }
 }

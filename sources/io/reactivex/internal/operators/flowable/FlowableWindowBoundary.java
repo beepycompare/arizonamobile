@@ -17,7 +17,6 @@ import java.util.concurrent.atomic.AtomicReference;
 import org.reactivestreams.Publisher;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableWindowBoundary<T, B> extends AbstractFlowableWithUpstream<T, Flowable<T>> {
     final int capacityHint;
     final Publisher<B> other;
@@ -28,7 +27,7 @@ public final class FlowableWindowBoundary<T, B> extends AbstractFlowableWithUpst
         this.capacityHint = i;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super Flowable<T>> subscriber) {
         WindowBoundaryMainSubscriber windowBoundaryMainSubscriber = new WindowBoundaryMainSubscriber(subscriber, this.capacityHint);
         subscriber.onSubscribe(windowBoundaryMainSubscriber);
@@ -37,7 +36,6 @@ public final class FlowableWindowBoundary<T, B> extends AbstractFlowableWithUpst
         this.source.subscribe((FlowableSubscriber) windowBoundaryMainSubscriber);
     }
 
-    /* loaded from: classes5.dex */
     static final class WindowBoundaryMainSubscriber<T, B> extends AtomicInteger implements FlowableSubscriber<T>, Subscription, Runnable {
         static final Object NEXT_WINDOW = new Object();
         private static final long serialVersionUID = 2233020065421370272L;
@@ -59,18 +57,18 @@ public final class FlowableWindowBoundary<T, B> extends AbstractFlowableWithUpst
             this.capacityHint = i;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             SubscriptionHelper.setOnce(this.upstream, subscription, Long.MAX_VALUE);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             this.queue.offer(t);
             drain();
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             this.boundarySubscriber.dispose();
             if (this.errors.addThrowable(th)) {
@@ -81,14 +79,14 @@ public final class FlowableWindowBoundary<T, B> extends AbstractFlowableWithUpst
             RxJavaPlugins.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             this.boundarySubscriber.dispose();
             this.done = true;
             drain();
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             if (this.stopWindows.compareAndSet(false, true)) {
                 this.boundarySubscriber.dispose();
@@ -98,12 +96,12 @@ public final class FlowableWindowBoundary<T, B> extends AbstractFlowableWithUpst
             }
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             BackpressureHelper.add(this.requested, j);
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             if (this.windows.decrementAndGet() == 0) {
                 SubscriptionHelper.cancel(this.upstream);
@@ -131,7 +129,6 @@ public final class FlowableWindowBoundary<T, B> extends AbstractFlowableWithUpst
             drain();
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
         void drain() {
             if (getAndIncrement() != 0) {
                 return;
@@ -208,9 +205,7 @@ public final class FlowableWindowBoundary<T, B> extends AbstractFlowableWithUpst
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class WindowBoundaryInnerSubscriber<T, B> extends DisposableSubscriber<B> {
+    static final class WindowBoundaryInnerSubscriber<T, B> extends DisposableSubscriber<B> {
         boolean done;
         final WindowBoundaryMainSubscriber<T, B> parent;
 
@@ -218,7 +213,7 @@ public final class FlowableWindowBoundary<T, B> extends AbstractFlowableWithUpst
             this.parent = windowBoundaryMainSubscriber;
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(B b) {
             if (this.done) {
                 return;
@@ -226,7 +221,7 @@ public final class FlowableWindowBoundary<T, B> extends AbstractFlowableWithUpst
             this.parent.innerNext();
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             if (this.done) {
                 RxJavaPlugins.onError(th);
@@ -236,7 +231,7 @@ public final class FlowableWindowBoundary<T, B> extends AbstractFlowableWithUpst
             this.parent.innerError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;

@@ -3,21 +3,17 @@ package com.google.android.gms.measurement.internal;
 import android.os.RemoteException;
 import com.google.android.gms.common.internal.Preconditions;
 import java.util.Objects;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
-public final class zzms implements Runnable {
-    final /* synthetic */ zzr zza;
-    final /* synthetic */ zznl zzb;
+final class zzms implements Runnable {
+    final zzr zza;
+    final zznl zzb;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzms(zznl zznlVar, zzr zzrVar) {
+    zzms(zznl zznlVar, zzr zzrVar) {
         this.zza = zzrVar;
         Objects.requireNonNull(zznlVar);
         this.zzb = zznlVar;
     }
 
-    @Override // java.lang.Runnable
+    @Override
     public final void run() {
         zznl zznlVar = this.zzb;
         zzgb zzZ = zznlVar.zzZ();

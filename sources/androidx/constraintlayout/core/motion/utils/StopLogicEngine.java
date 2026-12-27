@@ -1,5 +1,4 @@
 package androidx.constraintlayout.core.motion.utils;
-/* loaded from: classes2.dex */
 public class StopLogicEngine implements StopEngine {
     private static final float EPSILON = 1.0E-5f;
     private boolean mBackwards = false;
@@ -19,7 +18,7 @@ public class StopLogicEngine implements StopEngine {
     private float mStartPosition;
     private String mType;
 
-    @Override // androidx.constraintlayout.core.motion.utils.StopEngine
+    @Override
     public String debug(String str, float f) {
         String str2 = ((str + " ===== " + this.mType + "\n") + str + (this.mBackwards ? "backwards" : "forward ") + " time = " + f + "  stages " + this.mNumberOfStages + "\n") + str + " dur " + this.mStage1Duration + " vel " + this.mStage1Velocity + " pos " + this.mStage1EndPosition + "\n";
         if (this.mNumberOfStages > 1) {
@@ -50,7 +49,7 @@ public class StopLogicEngine implements StopEngine {
         return str2 + str + " end stage 2\n";
     }
 
-    @Override // androidx.constraintlayout.core.motion.utils.StopEngine
+    @Override
     public float getVelocity(float f) {
         float f2;
         float f3;
@@ -127,7 +126,7 @@ public class StopLogicEngine implements StopEngine {
         }
     }
 
-    @Override // androidx.constraintlayout.core.motion.utils.StopEngine
+    @Override
     public float getInterpolation(float f) {
         float calcY = calcY(f);
         this.mLastPosition = calcY;
@@ -137,14 +136,14 @@ public class StopLogicEngine implements StopEngine {
         return z ? f2 - calcY : f2 + calcY;
     }
 
-    @Override // androidx.constraintlayout.core.motion.utils.StopEngine
+    @Override
     public float getVelocity() {
         boolean z = this.mBackwards;
         float velocity = getVelocity(this.mLastTime);
         return z ? -velocity : velocity;
     }
 
-    @Override // androidx.constraintlayout.core.motion.utils.StopEngine
+    @Override
     public boolean isStopped() {
         return getVelocity() < EPSILON && Math.abs(this.mStage3EndPosition - this.mLastPosition) < EPSILON;
     }
@@ -245,7 +244,6 @@ public class StopLogicEngine implements StopEngine {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static class Decelerate implements StopEngine {
         private float mAcceleration;
         private float mDestination;
@@ -255,12 +253,12 @@ public class StopLogicEngine implements StopEngine {
         private float mInitialVelocity;
         private float mLastVelocity;
 
-        @Override // androidx.constraintlayout.core.motion.utils.StopEngine
+        @Override
         public String debug(String str, float f) {
             return this.mDuration + " " + this.mLastVelocity;
         }
 
-        @Override // androidx.constraintlayout.core.motion.utils.StopEngine
+        @Override
         public float getVelocity(float f) {
             if (f > this.mDuration) {
                 return 0.0f;
@@ -270,7 +268,7 @@ public class StopLogicEngine implements StopEngine {
             return f2;
         }
 
-        @Override // androidx.constraintlayout.core.motion.utils.StopEngine
+        @Override
         public float getInterpolation(float f) {
             if (f > this.mDuration) {
                 this.mDone = true;
@@ -280,12 +278,12 @@ public class StopLogicEngine implements StopEngine {
             return this.mInitialPos + ((this.mInitialVelocity + ((this.mAcceleration * f) / 2.0f)) * f);
         }
 
-        @Override // androidx.constraintlayout.core.motion.utils.StopEngine
+        @Override
         public float getVelocity() {
             return this.mLastVelocity;
         }
 
-        @Override // androidx.constraintlayout.core.motion.utils.StopEngine
+        @Override
         public boolean isStopped() {
             return this.mDone;
         }

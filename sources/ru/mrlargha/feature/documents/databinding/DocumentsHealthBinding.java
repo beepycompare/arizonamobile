@@ -10,7 +10,6 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.documents.R;
-/* loaded from: classes6.dex */
 public final class DocumentsHealthBinding implements ViewBinding {
     public final ImageView alertNot;
     public final DocumentsHealthBarItemBinding bar1;
@@ -27,6 +26,9 @@ public final class DocumentsHealthBinding implements ViewBinding {
     public final TextView descText;
     public final TextView drugs;
     public final TextView duration;
+    public final TextView fluVaccine;
+    public final TextView fluVaccineDesc;
+    public final TextView fluVaccineLabel;
     public final LinearLayout gpsButton;
     public final TextView hpState;
     public final TextView insurance;
@@ -47,7 +49,7 @@ public final class DocumentsHealthBinding implements ViewBinding {
     public final TextView tvDrugs;
     public final TextView tvInsurance;
 
-    private DocumentsHealthBinding(ConstraintLayout constraintLayout, ImageView imageView, DocumentsHealthBarItemBinding documentsHealthBarItemBinding, DocumentsHealthBarItemBinding documentsHealthBarItemBinding2, DocumentsHealthBarItemBinding documentsHealthBarItemBinding3, DocumentsHealthBarItemBinding documentsHealthBarItemBinding4, DocumentsHealthBarItemBinding documentsHealthBarItemBinding5, DocumentsHealthBarItemBinding documentsHealthBarItemBinding6, DocumentsHealthBarItemBinding documentsHealthBarItemBinding7, DocumentsHealthBarItemBinding documentsHealthBarItemBinding8, DocumentsHealthBarItemBinding documentsHealthBarItemBinding9, DocumentsHealthBarItemBinding documentsHealthBarItemBinding10, TextView textView, TextView textView2, TextView textView3, TextView textView4, LinearLayout linearLayout, TextView textView5, TextView textView6, LinearLayout linearLayout2, TextView textView7, ImageView imageView2, TextView textView8, TextView textView9, LinearLayout linearLayout3, ImageView imageView3, TextView textView10, TextView textView11, TextView textView12, LinearLayout linearLayout4, LinearLayout linearLayout5, LinearLayout linearLayout6, TextView textView13, TextView textView14) {
+    private DocumentsHealthBinding(ConstraintLayout constraintLayout, ImageView imageView, DocumentsHealthBarItemBinding documentsHealthBarItemBinding, DocumentsHealthBarItemBinding documentsHealthBarItemBinding2, DocumentsHealthBarItemBinding documentsHealthBarItemBinding3, DocumentsHealthBarItemBinding documentsHealthBarItemBinding4, DocumentsHealthBarItemBinding documentsHealthBarItemBinding5, DocumentsHealthBarItemBinding documentsHealthBarItemBinding6, DocumentsHealthBarItemBinding documentsHealthBarItemBinding7, DocumentsHealthBarItemBinding documentsHealthBarItemBinding8, DocumentsHealthBarItemBinding documentsHealthBarItemBinding9, DocumentsHealthBarItemBinding documentsHealthBarItemBinding10, TextView textView, TextView textView2, TextView textView3, TextView textView4, TextView textView5, TextView textView6, TextView textView7, LinearLayout linearLayout, TextView textView8, TextView textView9, LinearLayout linearLayout2, TextView textView10, ImageView imageView2, TextView textView11, TextView textView12, LinearLayout linearLayout3, ImageView imageView3, TextView textView13, TextView textView14, TextView textView15, LinearLayout linearLayout4, LinearLayout linearLayout5, LinearLayout linearLayout6, TextView textView16, TextView textView17) {
         this.rootView = constraintLayout;
         this.alertNot = imageView;
         this.bar1 = documentsHealthBarItemBinding;
@@ -64,27 +66,30 @@ public final class DocumentsHealthBinding implements ViewBinding {
         this.descText = textView2;
         this.drugs = textView3;
         this.duration = textView4;
+        this.fluVaccine = textView5;
+        this.fluVaccineDesc = textView6;
+        this.fluVaccineLabel = textView7;
         this.gpsButton = linearLayout;
-        this.hpState = textView5;
-        this.insurance = textView6;
+        this.hpState = textView8;
+        this.insurance = textView9;
         this.medReviewBars = linearLayout2;
-        this.medReviewCount = textView7;
+        this.medReviewCount = textView10;
         this.medReviewImage = imageView2;
-        this.medReviewText = textView8;
-        this.name = textView9;
+        this.medReviewText = textView11;
+        this.name = textView12;
         this.notAvailableContainer = linearLayout3;
         this.photo = imageView3;
-        this.psych = textView10;
-        this.psychDesc = textView11;
-        this.psychLabel = textView12;
+        this.psych = textView13;
+        this.psychDesc = textView14;
+        this.psychLabel = textView15;
         this.reviewContainer = linearLayout4;
         this.table1 = linearLayout5;
         this.table2 = linearLayout6;
-        this.tvDrugs = textView13;
-        this.tvInsurance = textView14;
+        this.tvDrugs = textView16;
+        this.tvInsurance = textView17;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }
@@ -155,61 +160,73 @@ public final class DocumentsHealthBinding implements ViewBinding {
                                                             i = R.id.duration;
                                                             TextView textView4 = (TextView) ViewBindings.findChildViewById(view, i);
                                                             if (textView4 != null) {
-                                                                i = R.id.gps_button;
-                                                                LinearLayout linearLayout = (LinearLayout) ViewBindings.findChildViewById(view, i);
-                                                                if (linearLayout != null) {
-                                                                    i = R.id.hp_state;
-                                                                    TextView textView5 = (TextView) ViewBindings.findChildViewById(view, i);
-                                                                    if (textView5 != null) {
-                                                                        i = R.id.insurance;
-                                                                        TextView textView6 = (TextView) ViewBindings.findChildViewById(view, i);
-                                                                        if (textView6 != null) {
-                                                                            i = R.id.medReviewBars;
-                                                                            LinearLayout linearLayout2 = (LinearLayout) ViewBindings.findChildViewById(view, i);
-                                                                            if (linearLayout2 != null) {
-                                                                                i = R.id.medReviewCount;
-                                                                                TextView textView7 = (TextView) ViewBindings.findChildViewById(view, i);
-                                                                                if (textView7 != null) {
-                                                                                    i = R.id.medReviewImage;
-                                                                                    ImageView imageView2 = (ImageView) ViewBindings.findChildViewById(view, i);
-                                                                                    if (imageView2 != null) {
-                                                                                        i = R.id.medReviewText;
-                                                                                        TextView textView8 = (TextView) ViewBindings.findChildViewById(view, i);
-                                                                                        if (textView8 != null) {
-                                                                                            i = R.id.name;
-                                                                                            TextView textView9 = (TextView) ViewBindings.findChildViewById(view, i);
-                                                                                            if (textView9 != null) {
-                                                                                                i = R.id.notAvailableContainer;
-                                                                                                LinearLayout linearLayout3 = (LinearLayout) ViewBindings.findChildViewById(view, i);
-                                                                                                if (linearLayout3 != null) {
-                                                                                                    i = R.id.photo;
-                                                                                                    ImageView imageView3 = (ImageView) ViewBindings.findChildViewById(view, i);
-                                                                                                    if (imageView3 != null) {
-                                                                                                        i = R.id.psych;
-                                                                                                        TextView textView10 = (TextView) ViewBindings.findChildViewById(view, i);
-                                                                                                        if (textView10 != null) {
-                                                                                                            i = R.id.psychDesc;
-                                                                                                            TextView textView11 = (TextView) ViewBindings.findChildViewById(view, i);
-                                                                                                            if (textView11 != null) {
-                                                                                                                i = R.id.psychLabel;
-                                                                                                                TextView textView12 = (TextView) ViewBindings.findChildViewById(view, i);
-                                                                                                                if (textView12 != null) {
-                                                                                                                    i = R.id.review_container;
-                                                                                                                    LinearLayout linearLayout4 = (LinearLayout) ViewBindings.findChildViewById(view, i);
-                                                                                                                    if (linearLayout4 != null) {
-                                                                                                                        i = R.id.table1;
-                                                                                                                        LinearLayout linearLayout5 = (LinearLayout) ViewBindings.findChildViewById(view, i);
-                                                                                                                        if (linearLayout5 != null) {
-                                                                                                                            i = R.id.table2;
-                                                                                                                            LinearLayout linearLayout6 = (LinearLayout) ViewBindings.findChildViewById(view, i);
-                                                                                                                            if (linearLayout6 != null) {
-                                                                                                                                i = R.id.tv_drugs;
-                                                                                                                                TextView textView13 = (TextView) ViewBindings.findChildViewById(view, i);
-                                                                                                                                if (textView13 != null) {
-                                                                                                                                    i = R.id.tv_insurance;
-                                                                                                                                    TextView textView14 = (TextView) ViewBindings.findChildViewById(view, i);
-                                                                                                                                    if (textView14 != null) {
-                                                                                                                                        return new DocumentsHealthBinding((ConstraintLayout) view, imageView, bind, bind2, bind3, bind4, bind5, bind6, bind7, bind8, bind9, bind10, textView, textView2, textView3, textView4, linearLayout, textView5, textView6, linearLayout2, textView7, imageView2, textView8, textView9, linearLayout3, imageView3, textView10, textView11, textView12, linearLayout4, linearLayout5, linearLayout6, textView13, textView14);
+                                                                i = R.id.fluVaccine;
+                                                                TextView textView5 = (TextView) ViewBindings.findChildViewById(view, i);
+                                                                if (textView5 != null) {
+                                                                    i = R.id.fluVaccineDesc;
+                                                                    TextView textView6 = (TextView) ViewBindings.findChildViewById(view, i);
+                                                                    if (textView6 != null) {
+                                                                        i = R.id.fluVaccineLabel;
+                                                                        TextView textView7 = (TextView) ViewBindings.findChildViewById(view, i);
+                                                                        if (textView7 != null) {
+                                                                            i = R.id.gps_button;
+                                                                            LinearLayout linearLayout = (LinearLayout) ViewBindings.findChildViewById(view, i);
+                                                                            if (linearLayout != null) {
+                                                                                i = R.id.hp_state;
+                                                                                TextView textView8 = (TextView) ViewBindings.findChildViewById(view, i);
+                                                                                if (textView8 != null) {
+                                                                                    i = R.id.insurance;
+                                                                                    TextView textView9 = (TextView) ViewBindings.findChildViewById(view, i);
+                                                                                    if (textView9 != null) {
+                                                                                        i = R.id.medReviewBars;
+                                                                                        LinearLayout linearLayout2 = (LinearLayout) ViewBindings.findChildViewById(view, i);
+                                                                                        if (linearLayout2 != null) {
+                                                                                            i = R.id.medReviewCount;
+                                                                                            TextView textView10 = (TextView) ViewBindings.findChildViewById(view, i);
+                                                                                            if (textView10 != null) {
+                                                                                                i = R.id.medReviewImage;
+                                                                                                ImageView imageView2 = (ImageView) ViewBindings.findChildViewById(view, i);
+                                                                                                if (imageView2 != null) {
+                                                                                                    i = R.id.medReviewText;
+                                                                                                    TextView textView11 = (TextView) ViewBindings.findChildViewById(view, i);
+                                                                                                    if (textView11 != null) {
+                                                                                                        i = R.id.name;
+                                                                                                        TextView textView12 = (TextView) ViewBindings.findChildViewById(view, i);
+                                                                                                        if (textView12 != null) {
+                                                                                                            i = R.id.notAvailableContainer;
+                                                                                                            LinearLayout linearLayout3 = (LinearLayout) ViewBindings.findChildViewById(view, i);
+                                                                                                            if (linearLayout3 != null) {
+                                                                                                                i = R.id.photo;
+                                                                                                                ImageView imageView3 = (ImageView) ViewBindings.findChildViewById(view, i);
+                                                                                                                if (imageView3 != null) {
+                                                                                                                    i = R.id.psych;
+                                                                                                                    TextView textView13 = (TextView) ViewBindings.findChildViewById(view, i);
+                                                                                                                    if (textView13 != null) {
+                                                                                                                        i = R.id.psychDesc;
+                                                                                                                        TextView textView14 = (TextView) ViewBindings.findChildViewById(view, i);
+                                                                                                                        if (textView14 != null) {
+                                                                                                                            i = R.id.psychLabel;
+                                                                                                                            TextView textView15 = (TextView) ViewBindings.findChildViewById(view, i);
+                                                                                                                            if (textView15 != null) {
+                                                                                                                                i = R.id.review_container;
+                                                                                                                                LinearLayout linearLayout4 = (LinearLayout) ViewBindings.findChildViewById(view, i);
+                                                                                                                                if (linearLayout4 != null) {
+                                                                                                                                    i = R.id.table1;
+                                                                                                                                    LinearLayout linearLayout5 = (LinearLayout) ViewBindings.findChildViewById(view, i);
+                                                                                                                                    if (linearLayout5 != null) {
+                                                                                                                                        i = R.id.table2;
+                                                                                                                                        LinearLayout linearLayout6 = (LinearLayout) ViewBindings.findChildViewById(view, i);
+                                                                                                                                        if (linearLayout6 != null) {
+                                                                                                                                            i = R.id.tv_drugs;
+                                                                                                                                            TextView textView16 = (TextView) ViewBindings.findChildViewById(view, i);
+                                                                                                                                            if (textView16 != null) {
+                                                                                                                                                i = R.id.tv_insurance;
+                                                                                                                                                TextView textView17 = (TextView) ViewBindings.findChildViewById(view, i);
+                                                                                                                                                if (textView17 != null) {
+                                                                                                                                                    return new DocumentsHealthBinding((ConstraintLayout) view, imageView, bind, bind2, bind3, bind4, bind5, bind6, bind7, bind8, bind9, bind10, textView, textView2, textView3, textView4, textView5, textView6, textView7, linearLayout, textView8, textView9, linearLayout2, textView10, imageView2, textView11, textView12, linearLayout3, imageView3, textView13, textView14, textView15, linearLayout4, linearLayout5, linearLayout6, textView16, textView17);
+                                                                                                                                                }
+                                                                                                                                            }
+                                                                                                                                        }
                                                                                                                                     }
                                                                                                                                 }
                                                                                                                             }

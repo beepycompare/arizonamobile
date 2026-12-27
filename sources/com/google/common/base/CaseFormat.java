@@ -3,15 +3,14 @@ package com.google.common.base;
 import java.io.Serializable;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public enum CaseFormat {
-    LOWER_HYPHEN(CharMatcher.is('-'), "-") { // from class: com.google.common.base.CaseFormat.1
-        @Override // com.google.common.base.CaseFormat
+    LOWER_HYPHEN(CharMatcher.is('-'), "-") {
+        @Override
         String normalizeWord(String word) {
             return Ascii.toLowerCase(word);
         }
 
-        @Override // com.google.common.base.CaseFormat
+        @Override
         String convert(CaseFormat format, String s) {
             if (format == LOWER_UNDERSCORE) {
                 return s.replace('-', '_');
@@ -22,13 +21,13 @@ public enum CaseFormat {
             return super.convert(format, s);
         }
     },
-    LOWER_UNDERSCORE(CharMatcher.is('_'), "_") { // from class: com.google.common.base.CaseFormat.2
-        @Override // com.google.common.base.CaseFormat
+    LOWER_UNDERSCORE(CharMatcher.is('_'), "_") {
+        @Override
         String normalizeWord(String word) {
             return Ascii.toLowerCase(word);
         }
 
-        @Override // com.google.common.base.CaseFormat
+        @Override
         String convert(CaseFormat format, String s) {
             if (format == LOWER_HYPHEN) {
                 return s.replace('_', '-');
@@ -39,30 +38,30 @@ public enum CaseFormat {
             return super.convert(format, s);
         }
     },
-    LOWER_CAMEL(CharMatcher.inRange('A', 'Z'), "") { // from class: com.google.common.base.CaseFormat.3
-        @Override // com.google.common.base.CaseFormat
+    LOWER_CAMEL(CharMatcher.inRange('A', 'Z'), "") {
+        @Override
         String normalizeWord(String word) {
             return CaseFormat.firstCharOnlyToUpper(word);
         }
 
-        @Override // com.google.common.base.CaseFormat
+        @Override
         String normalizeFirstWord(String word) {
             return Ascii.toLowerCase(word);
         }
     },
-    UPPER_CAMEL(CharMatcher.inRange('A', 'Z'), "") { // from class: com.google.common.base.CaseFormat.4
-        @Override // com.google.common.base.CaseFormat
+    UPPER_CAMEL(CharMatcher.inRange('A', 'Z'), "") {
+        @Override
         String normalizeWord(String word) {
             return CaseFormat.firstCharOnlyToUpper(word);
         }
     },
-    UPPER_UNDERSCORE(CharMatcher.is('_'), "_") { // from class: com.google.common.base.CaseFormat.5
-        @Override // com.google.common.base.CaseFormat
+    UPPER_UNDERSCORE(CharMatcher.is('_'), "_") {
+        @Override
         String normalizeWord(String word) {
             return Ascii.toUpperCase(word);
         }
 
-        @Override // com.google.common.base.CaseFormat
+        @Override
         String convert(CaseFormat format, String s) {
             if (format == LOWER_HYPHEN) {
                 return Ascii.toLowerCase(s.replace('_', '-'));
@@ -73,7 +72,7 @@ public enum CaseFormat {
             return super.convert(format, s);
         }
     };
-    
+
     private final CharMatcher wordBoundary;
     private final String wordSeparator;
 
@@ -118,7 +117,6 @@ public enum CaseFormat {
         return new StringConverter(this, targetFormat);
     }
 
-    /* loaded from: classes4.dex */
     private static final class StringConverter extends Converter<String, String> implements Serializable {
         private static final long serialVersionUID = 0;
         private final CaseFormat sourceFormat;
@@ -129,19 +127,17 @@ public enum CaseFormat {
             this.targetFormat = (CaseFormat) Preconditions.checkNotNull(targetFormat);
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // com.google.common.base.Converter
+        @Override
         public String doForward(String s) {
             return this.sourceFormat.to(this.targetFormat, s);
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // com.google.common.base.Converter
+        @Override
         public String doBackward(String s) {
             return this.targetFormat.to(this.sourceFormat, s);
         }
 
-        @Override // com.google.common.base.Converter, com.google.common.base.Function
+        @Override
         public boolean equals(@CheckForNull Object object) {
             if (object instanceof StringConverter) {
                 StringConverter stringConverter = (StringConverter) object;
@@ -165,7 +161,6 @@ public enum CaseFormat {
         return normalizeWord(word);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static String firstCharOnlyToUpper(String word) {
         return word.isEmpty() ? word : Ascii.toUpperCase(word.charAt(0)) + Ascii.toLowerCase(word.substring(1));
     }

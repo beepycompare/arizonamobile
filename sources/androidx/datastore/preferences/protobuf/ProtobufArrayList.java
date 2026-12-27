@@ -2,9 +2,7 @@ package androidx.datastore.preferences.protobuf;
 
 import java.util.Arrays;
 import java.util.RandomAccess;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes2.dex */
-public final class ProtobufArrayList<E> extends AbstractProtobufList<E> implements RandomAccess {
+final class ProtobufArrayList<E> extends AbstractProtobufList<E> implements RandomAccess {
     private static final ProtobufArrayList<Object> EMPTY_LIST = new ProtobufArrayList<>(new Object[0], 0, false);
     private E[] array;
     private int size;
@@ -23,7 +21,7 @@ public final class ProtobufArrayList<E> extends AbstractProtobufList<E> implemen
         this.size = size;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Internal.ProtobufList, androidx.datastore.preferences.protobuf.Internal.BooleanList
+    @Override
     public ProtobufArrayList<E> mutableCopyWithCapacity(int capacity) {
         if (capacity < this.size) {
             throw new IllegalArgumentException();
@@ -31,7 +29,7 @@ public final class ProtobufArrayList<E> extends AbstractProtobufList<E> implemen
         return new ProtobufArrayList<>(Arrays.copyOf(this.array, capacity), this.size, true);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override
     public boolean add(E element) {
         ensureIsMutable();
         int i = this.size;
@@ -47,7 +45,7 @@ public final class ProtobufArrayList<E> extends AbstractProtobufList<E> implemen
         return true;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.List
+    @Override
     public void add(int index, E element) {
         int i;
         ensureIsMutable();
@@ -68,13 +66,13 @@ public final class ProtobufArrayList<E> extends AbstractProtobufList<E> implemen
         this.modCount++;
     }
 
-    @Override // java.util.AbstractList, java.util.List
+    @Override
     public E get(int index) {
         ensureIndexInRange(index);
         return this.array[index];
     }
 
-    @Override // androidx.datastore.preferences.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.List
+    @Override
     public E remove(int index) {
         int i;
         ensureIsMutable();
@@ -89,7 +87,7 @@ public final class ProtobufArrayList<E> extends AbstractProtobufList<E> implemen
         return e;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.List
+    @Override
     public E set(int index, E element) {
         ensureIsMutable();
         ensureIndexInRange(index);
@@ -100,7 +98,7 @@ public final class ProtobufArrayList<E> extends AbstractProtobufList<E> implemen
         return e;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override
     public int size() {
         return this.size;
     }

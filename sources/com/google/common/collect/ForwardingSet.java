@@ -5,25 +5,25 @@ import java.util.Collection;
 import java.util.Set;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public abstract class ForwardingSet<E> extends ForwardingCollection<E> implements Set<E> {
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.common.collect.ForwardingCollection, com.google.common.collect.ForwardingObject
+    @Override
     public abstract Set<E> delegate();
 
-    @Override // java.util.Collection, java.util.Set
+    protected ForwardingSet() {
+    }
+
+    @Override
     public boolean equals(@CheckForNull Object object) {
         return object == this || delegate().equals(object);
     }
 
-    @Override // java.util.Collection, java.util.Set
+    @Override
     public int hashCode() {
         return delegate().hashCode();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.common.collect.ForwardingCollection
-    public boolean standardRemoveAll(Collection<?> collection) {
+    @Override
+    protected boolean standardRemoveAll(Collection<?> collection) {
         return Sets.removeAllImpl(this, (Collection) Preconditions.checkNotNull(collection));
     }
 

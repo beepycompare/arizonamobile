@@ -9,9 +9,7 @@ import androidx.coordinatorlayout.widget.CoordinatorLayout;
 import androidx.core.math.MathUtils;
 import androidx.core.view.WindowInsetsCompat;
 import java.util.List;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public abstract class HeaderScrollingViewBehavior extends ViewOffsetBehavior<View> {
+abstract class HeaderScrollingViewBehavior extends ViewOffsetBehavior<View> {
     private int overlayTop;
     final Rect tempRect1;
     final Rect tempRect2;
@@ -47,7 +45,7 @@ public abstract class HeaderScrollingViewBehavior extends ViewOffsetBehavior<Vie
         this.verticalLayoutGap = 0;
     }
 
-    @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
+    @Override
     public boolean onMeasureChild(CoordinatorLayout coordinatorLayout, View view, int i, int i2, int i3, int i4) {
         View findFirstDependency;
         WindowInsetsCompat lastWindowInsets;
@@ -75,9 +73,8 @@ public abstract class HeaderScrollingViewBehavior extends ViewOffsetBehavior<Vie
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.android.material.appbar.ViewOffsetBehavior
-    public void layoutChild(CoordinatorLayout coordinatorLayout, View view, int i) {
+    @Override
+    protected void layoutChild(CoordinatorLayout coordinatorLayout, View view, int i) {
         View findFirstDependency = findFirstDependency(coordinatorLayout.getDependencies(view));
         if (findFirstDependency != null) {
             CoordinatorLayout.LayoutParams layoutParams = (CoordinatorLayout.LayoutParams) view.getLayoutParams();
@@ -99,8 +96,7 @@ public abstract class HeaderScrollingViewBehavior extends ViewOffsetBehavior<Vie
         this.verticalLayoutGap = 0;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final int getOverlapPixelsForOffset(View view) {
+    final int getOverlapPixelsForOffset(View view) {
         if (this.overlayTop == 0) {
             return 0;
         }
@@ -109,13 +105,11 @@ public abstract class HeaderScrollingViewBehavior extends ViewOffsetBehavior<Vie
         return MathUtils.clamp((int) (overlapRatioForOffset * i), 0, i);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getScrollRange(View view) {
+    int getScrollRange(View view) {
         return view.getMeasuredHeight();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final int getVerticalLayoutGap() {
+    final int getVerticalLayoutGap() {
         return this.verticalLayoutGap;
     }
 

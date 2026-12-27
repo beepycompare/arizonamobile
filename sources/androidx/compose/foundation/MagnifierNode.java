@@ -5,7 +5,6 @@ import androidx.compose.runtime.MutableState;
 import androidx.compose.runtime.SnapshotStateKt;
 import androidx.compose.runtime.State;
 import androidx.compose.ui.Modifier;
-import androidx.compose.ui.geometry.InlineClassHelperKt;
 import androidx.compose.ui.geometry.Offset;
 import androidx.compose.ui.graphics.drawscope.ContentDrawScope;
 import androidx.compose.ui.layout.LayoutCoordinates;
@@ -34,9 +33,7 @@ import kotlinx.coroutines.CoroutineStart;
 import kotlinx.coroutines.channels.Channel;
 import kotlinx.coroutines.channels.ChannelKt;
 import kotlinx.coroutines.channels.ChannelResult;
-/* compiled from: Magnifier.android.kt */
 @Metadata(d1 = {"\u0000\u0090\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u0007\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b#\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\b\u0001\u0018\u00002\u00020\u00012\u00020\u00022\u00020\u00032\u00020\u00042\u00020\u0005B\u009b\u0001\u0012\u0017\u0010\u0006\u001a\u0013\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020\t0\u0007¢\u0006\u0002\b\n\u0012\u001b\b\u0002\u0010\u000b\u001a\u0015\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020\t\u0018\u00010\u0007¢\u0006\u0002\b\n\u0012\u0016\b\u0002\u0010\f\u001a\u0010\u0012\u0004\u0012\u00020\r\u0012\u0004\u0012\u00020\u000e\u0018\u00010\u0007\u0012\b\b\u0002\u0010\u000f\u001a\u00020\u0010\u0012\b\b\u0002\u0010\u0011\u001a\u00020\u0012\u0012\b\b\u0002\u0010\u0013\u001a\u00020\r\u0012\b\b\u0002\u0010\u0014\u001a\u00020\u0015\u0012\b\b\u0002\u0010\u0016\u001a\u00020\u0015\u0012\b\b\u0002\u0010\u0017\u001a\u00020\u0012\u0012\b\b\u0002\u0010\u0018\u001a\u00020\u0019¢\u0006\u0004\b\u001a\u0010\u001bJ\u008f\u0001\u0010S\u001a\u00020\u000e2\u0017\u0010\u0006\u001a\u0013\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020\t0\u0007¢\u0006\u0002\b\n2\u0019\u0010\u000b\u001a\u0015\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020\t\u0018\u00010\u0007¢\u0006\u0002\b\n2\u0006\u0010\u000f\u001a\u00020\u00102\u0006\u0010\u0011\u001a\u00020\u00122\u0006\u0010\u0013\u001a\u00020\r2\u0006\u0010\u0014\u001a\u00020\u00152\u0006\u0010\u0016\u001a\u00020\u00152\u0006\u0010\u0017\u001a\u00020\u00122\u0014\u0010\f\u001a\u0010\u0012\u0004\u0012\u00020\r\u0012\u0004\u0012\u00020\u000e\u0018\u00010\u00072\u0006\u0010\u0018\u001a\u00020\u0019¢\u0006\u0004\bT\u0010UJ\b\u0010V\u001a\u00020\u000eH\u0016J\b\u0010W\u001a\u00020\u000eH\u0016J\b\u0010X\u001a\u00020\u000eH\u0016J\b\u0010Y\u001a\u00020\u000eH\u0002J\b\u0010Z\u001a\u00020\u000eH\u0002J\b\u0010[\u001a\u00020\u000eH\u0002J\f\u0010\\\u001a\u00020\u000e*\u00020]H\u0016J\u0010\u0010^\u001a\u00020\u000e2\u0006\u0010_\u001a\u00020BH\u0016J\f\u0010`\u001a\u00020\u000e*\u00020aH\u0016R+\u0010\u0006\u001a\u0013\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020\t0\u0007¢\u0006\u0002\b\nX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u001c\u0010\u001d\"\u0004\b\u001e\u0010\u001fR-\u0010\u000b\u001a\u0015\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020\t\u0018\u00010\u0007¢\u0006\u0002\b\nX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b \u0010\u001d\"\u0004\b!\u0010\u001fR(\u0010\f\u001a\u0010\u0012\u0004\u0012\u00020\r\u0012\u0004\u0012\u00020\u000e\u0018\u00010\u0007X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\"\u0010\u001d\"\u0004\b#\u0010\u001fR\u001a\u0010\u000f\u001a\u00020\u0010X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b$\u0010%\"\u0004\b&\u0010'R\u001a\u0010\u0011\u001a\u00020\u0012X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b(\u0010)\"\u0004\b*\u0010+R\u001c\u0010\u0013\u001a\u00020\rX\u0086\u000e¢\u0006\u0010\n\u0002\u00100\u001a\u0004\b,\u0010-\"\u0004\b.\u0010/R\u001c\u0010\u0014\u001a\u00020\u0015X\u0086\u000e¢\u0006\u0010\n\u0002\u00103\u001a\u0004\b1\u0010%\"\u0004\b2\u0010'R\u001c\u0010\u0016\u001a\u00020\u0015X\u0086\u000e¢\u0006\u0010\n\u0002\u00103\u001a\u0004\b4\u0010%\"\u0004\b5\u0010'R\u001a\u0010\u0017\u001a\u00020\u0012X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b6\u0010)\"\u0004\b7\u0010+R\u001a\u0010\u0018\u001a\u00020\u0019X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b8\u00109\"\u0004\b:\u0010;R\u0010\u0010<\u001a\u0004\u0018\u00010=X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010>\u001a\u0004\u0018\u00010\bX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010?\u001a\u0004\u0018\u00010@X\u0082\u000e¢\u0006\u0002\n\u0000R/\u0010C\u001a\u0004\u0018\u00010B2\b\u0010A\u001a\u0004\u0018\u00010B8B@BX\u0082\u008e\u0002¢\u0006\u0012\n\u0004\bH\u0010I\u001a\u0004\bD\u0010E\"\u0004\bF\u0010GR\u0016\u0010J\u001a\n\u0012\u0004\u0012\u00020\t\u0018\u00010KX\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010L\u001a\u00020\t8BX\u0082\u0004¢\u0006\u0006\u001a\u0004\bM\u0010-R\u0010\u0010N\u001a\u00020\tX\u0082\u000e¢\u0006\u0004\n\u0002\u00100R\u0010\u0010O\u001a\u0004\u0018\u00010PX\u0082\u000e¢\u0006\u0002\n\u0000R\u0016\u0010Q\u001a\n\u0012\u0004\u0012\u00020\u000e\u0018\u00010RX\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006b"}, d2 = {"Landroidx/compose/foundation/MagnifierNode;", "Landroidx/compose/ui/Modifier$Node;", "Landroidx/compose/ui/node/GlobalPositionAwareModifierNode;", "Landroidx/compose/ui/node/DrawModifierNode;", "Landroidx/compose/ui/node/SemanticsModifierNode;", "Landroidx/compose/ui/node/ObserverModifierNode;", "sourceCenter", "Lkotlin/Function1;", "Landroidx/compose/ui/unit/Density;", "Landroidx/compose/ui/geometry/Offset;", "Lkotlin/ExtensionFunctionType;", "magnifierCenter", "onSizeChanged", "Landroidx/compose/ui/unit/DpSize;", "", "zoom", "", "useTextDefault", "", "size", "cornerRadius", "Landroidx/compose/ui/unit/Dp;", "elevation", "clippingEnabled", "platformMagnifierFactory", "Landroidx/compose/foundation/PlatformMagnifierFactory;", "<init>", "(Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;FZJFFZLandroidx/compose/foundation/PlatformMagnifierFactory;Lkotlin/jvm/internal/DefaultConstructorMarker;)V", "getSourceCenter", "()Lkotlin/jvm/functions/Function1;", "setSourceCenter", "(Lkotlin/jvm/functions/Function1;)V", "getMagnifierCenter", "setMagnifierCenter", "getOnSizeChanged", "setOnSizeChanged", "getZoom", "()F", "setZoom", "(F)V", "getUseTextDefault", "()Z", "setUseTextDefault", "(Z)V", "getSize-MYxV2XQ", "()J", "setSize-EaSLcWc", "(J)V", "J", "getCornerRadius-D9Ej5fM", "setCornerRadius-0680j_4", "F", "getElevation-D9Ej5fM", "setElevation-0680j_4", "getClippingEnabled", "setClippingEnabled", "getPlatformMagnifierFactory", "()Landroidx/compose/foundation/PlatformMagnifierFactory;", "setPlatformMagnifierFactory", "(Landroidx/compose/foundation/PlatformMagnifierFactory;)V", "view", "Landroid/view/View;", "density", "magnifier", "Landroidx/compose/foundation/PlatformMagnifier;", "<set-?>", "Landroidx/compose/ui/layout/LayoutCoordinates;", "layoutCoordinates", "getLayoutCoordinates", "()Landroidx/compose/ui/layout/LayoutCoordinates;", "setLayoutCoordinates", "(Landroidx/compose/ui/layout/LayoutCoordinates;)V", "layoutCoordinates$delegate", "Landroidx/compose/runtime/MutableState;", "anchorPositionInRootState", "Landroidx/compose/runtime/State;", "anchorPositionInRoot", "getAnchorPositionInRoot-F1C5BW0", "sourceCenterInRoot", "previousSize", "Landroidx/compose/ui/unit/IntSize;", "drawSignalChannel", "Lkotlinx/coroutines/channels/Channel;", "update", "update-5F03MCQ", "(Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;FZJFFZLkotlin/jvm/functions/Function1;Landroidx/compose/foundation/PlatformMagnifierFactory;)V", "onAttach", "onDetach", "onObservedReadsChanged", "recreateMagnifier", "updateMagnifier", "updateSizeIfNecessary", "draw", "Landroidx/compose/ui/graphics/drawscope/ContentDrawScope;", "onGloballyPositioned", "coordinates", "applySemantics", "Landroidx/compose/ui/semantics/SemanticsPropertyReceiver;", "foundation"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class MagnifierNode extends Modifier.Node implements GlobalPositionAwareModifierNode, DrawModifierNode, SemanticsModifierNode, ObserverModifierNode {
     public static final int $stable = 8;
     private State<Offset> anchorPositionInRootState;
@@ -58,7 +55,7 @@ public final class MagnifierNode extends Modifier.Node implements GlobalPosition
     private View view;
     private float zoom;
 
-    public /* synthetic */ MagnifierNode(Function1 function1, Function1 function12, Function1 function13, float f, boolean z, long j, float f2, float f3, boolean z2, PlatformMagnifierFactory platformMagnifierFactory, DefaultConstructorMarker defaultConstructorMarker) {
+    public MagnifierNode(Function1 function1, Function1 function12, Function1 function13, float f, boolean z, long j, float f2, float f3, boolean z2, PlatformMagnifierFactory platformMagnifierFactory, DefaultConstructorMarker defaultConstructorMarker) {
         this(function1, function12, function13, f, z, j, f2, f3, z2, platformMagnifierFactory);
     }
 
@@ -117,36 +114,30 @@ public final class MagnifierNode extends Modifier.Node implements GlobalPosition
         this.useTextDefault = z;
     }
 
-    public /* synthetic */ MagnifierNode(Function1 function1, Function1 function12, Function1 function13, float f, boolean z, long j, float f2, float f3, boolean z2, PlatformMagnifierFactory platformMagnifierFactory, int i, DefaultConstructorMarker defaultConstructorMarker) {
+    public MagnifierNode(Function1 function1, Function1 function12, Function1 function13, float f, boolean z, long j, float f2, float f3, boolean z2, PlatformMagnifierFactory platformMagnifierFactory, int i, DefaultConstructorMarker defaultConstructorMarker) {
         this(function1, (i & 2) != 0 ? null : function12, (i & 4) != 0 ? null : function13, (i & 8) != 0 ? Float.NaN : f, (i & 16) != 0 ? false : z, (i & 32) != 0 ? DpSize.Companion.m8267getUnspecifiedMYxV2XQ() : j, (i & 64) != 0 ? Dp.Companion.m8180getUnspecifiedD9Ej5fM() : f2, (i & 128) != 0 ? Dp.Companion.m8180getUnspecifiedD9Ej5fM() : f3, (i & 256) != 0 ? true : z2, (i & 512) != 0 ? PlatformMagnifierFactory.Companion.getForCurrentPlatform() : platformMagnifierFactory, null);
     }
 
-    /* renamed from: getSize-MYxV2XQ  reason: not valid java name */
     public final long m349getSizeMYxV2XQ() {
         return this.size;
     }
 
-    /* renamed from: setSize-EaSLcWc  reason: not valid java name */
     public final void m352setSizeEaSLcWc(long j) {
         this.size = j;
     }
 
-    /* renamed from: getCornerRadius-D9Ej5fM  reason: not valid java name */
     public final float m347getCornerRadiusD9Ej5fM() {
         return this.cornerRadius;
     }
 
-    /* renamed from: setCornerRadius-0680j_4  reason: not valid java name */
     public final void m350setCornerRadius0680j_4(float f) {
         this.cornerRadius = f;
     }
 
-    /* renamed from: getElevation-D9Ej5fM  reason: not valid java name */
     public final float m348getElevationD9Ej5fM() {
         return this.elevation;
     }
 
-    /* renamed from: setElevation-0680j_4  reason: not valid java name */
     public final void m351setElevation0680j_4(float f) {
         this.elevation = f;
     }
@@ -175,11 +166,10 @@ public final class MagnifierNode extends Modifier.Node implements GlobalPosition
         this.layoutCoordinates$delegate.setValue(layoutCoordinates);
     }
 
-    /* renamed from: getAnchorPositionInRoot-F1C5BW0  reason: not valid java name */
     private final long m346getAnchorPositionInRootF1C5BW0() {
         if (this.anchorPositionInRootState == null) {
-            this.anchorPositionInRootState = SnapshotStateKt.derivedStateOf(new Function0() { // from class: androidx.compose.foundation.MagnifierNode$$ExternalSyntheticLambda2
-                @Override // kotlin.jvm.functions.Function0
+            this.anchorPositionInRootState = SnapshotStateKt.derivedStateOf(new Function0() {
+                @Override
                 public final Object invoke() {
                     return MagnifierNode.getAnchorPositionInRoot_F1C5BW0$lambda$0(MagnifierNode.this);
                 }
@@ -189,13 +179,11 @@ public final class MagnifierNode extends Modifier.Node implements GlobalPosition
         return state != null ? state.getValue().m5113unboximpl() : Offset.Companion.m5118getUnspecifiedF1C5BW0();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Offset getAnchorPositionInRoot_F1C5BW0$lambda$0(MagnifierNode magnifierNode) {
+    static final Offset getAnchorPositionInRoot_F1C5BW0$lambda$0(MagnifierNode magnifierNode) {
         LayoutCoordinates layoutCoordinates = magnifierNode.getLayoutCoordinates();
         return Offset.m5092boximpl(layoutCoordinates != null ? LayoutCoordinatesKt.positionInRoot(layoutCoordinates) : Offset.Companion.m5118getUnspecifiedF1C5BW0());
     }
 
-    /* renamed from: update-5F03MCQ  reason: not valid java name */
     public final void m353update5F03MCQ(Function1<? super Density, Offset> function1, Function1<? super Density, Offset> function12, float f, boolean z, long j, float f2, float f3, boolean z2, Function1<? super DpSize, Unit> function13, PlatformMagnifierFactory platformMagnifierFactory) {
         float f4 = this.zoom;
         long j2 = this.size;
@@ -225,14 +213,14 @@ public final class MagnifierNode extends Modifier.Node implements GlobalPosition
         updateMagnifier();
     }
 
-    @Override // androidx.compose.ui.Modifier.Node
+    @Override
     public void onAttach() {
         onObservedReadsChanged();
         this.drawSignalChannel = ChannelKt.Channel$default(0, null, null, 7, null);
         BuildersKt__Builders_commonKt.launch$default(getCoroutineScope(), null, CoroutineStart.UNDISPATCHED, new MagnifierNode$onAttach$1(this, null), 1, null);
     }
 
-    @Override // androidx.compose.ui.Modifier.Node
+    @Override
     public void onDetach() {
         PlatformMagnifier platformMagnifier = this.magnifier;
         if (platformMagnifier != null) {
@@ -241,16 +229,15 @@ public final class MagnifierNode extends Modifier.Node implements GlobalPosition
         this.magnifier = null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit onObservedReadsChanged$lambda$0(MagnifierNode magnifierNode) {
+    static final Unit onObservedReadsChanged$lambda$0(MagnifierNode magnifierNode) {
         magnifierNode.updateMagnifier();
         return Unit.INSTANCE;
     }
 
-    @Override // androidx.compose.ui.node.ObserverModifierNode
+    @Override
     public void onObservedReadsChanged() {
-        ObserverModifierNodeKt.observeReads(this, new Function0() { // from class: androidx.compose.foundation.MagnifierNode$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function0
+        ObserverModifierNodeKt.observeReads(this, new Function0() {
+            @Override
             public final Object invoke() {
                 return MagnifierNode.onObservedReadsChanged$lambda$0(MagnifierNode.this);
             }
@@ -278,57 +265,83 @@ public final class MagnifierNode extends Modifier.Node implements GlobalPosition
         updateSizeIfNecessary();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:20:0x0073  */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x007a  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
     private final void updateMagnifier() {
-        long m5118getUnspecifiedF1C5BW0;
-        PlatformMagnifier platformMagnifier;
-        Density density = this.density;
-        if (density == null) {
-            density = DelegatableNodeKt.requireDensity(this);
-            this.density = density;
-        }
-        long m5113unboximpl = this.sourceCenter.invoke(density).m5113unboximpl();
-        if ((m5113unboximpl & 9223372034707292159L) != InlineClassHelperKt.UnspecifiedPackedFloats && (m346getAnchorPositionInRootF1C5BW0() & 9223372034707292159L) != InlineClassHelperKt.UnspecifiedPackedFloats) {
-            this.sourceCenterInRoot = Offset.m5108plusMKHz9U(m346getAnchorPositionInRootF1C5BW0(), m5113unboximpl);
-            Function1<? super Density, Offset> function1 = this.magnifierCenter;
-            if (function1 != null) {
-                Offset m5092boximpl = Offset.m5092boximpl(function1.invoke(density).m5113unboximpl());
-                if ((m5092boximpl.m5113unboximpl() & 9223372034707292159L) == InlineClassHelperKt.UnspecifiedPackedFloats) {
-                    m5092boximpl = null;
-                }
-                if (m5092boximpl != null) {
-                    m5118getUnspecifiedF1C5BW0 = Offset.m5108plusMKHz9U(m346getAnchorPositionInRootF1C5BW0(), m5092boximpl.m5113unboximpl());
-                    long j = m5118getUnspecifiedF1C5BW0;
-                    if (this.magnifier == null) {
-                        recreateMagnifier();
-                    }
-                    platformMagnifier = this.magnifier;
-                    if (platformMagnifier != null) {
-                        platformMagnifier.mo377updateWko1d7g(this.sourceCenterInRoot, j, this.zoom);
-                    }
-                    updateSizeIfNecessary();
-                    return;
-                }
-            }
-            m5118getUnspecifiedF1C5BW0 = Offset.Companion.m5118getUnspecifiedF1C5BW0();
-            long j2 = m5118getUnspecifiedF1C5BW0;
-            if (this.magnifier == null) {
-            }
-            platformMagnifier = this.magnifier;
-            if (platformMagnifier != null) {
-            }
-            updateSizeIfNecessary();
-            return;
-        }
-        this.sourceCenterInRoot = Offset.Companion.m5118getUnspecifiedF1C5BW0();
-        PlatformMagnifier platformMagnifier2 = this.magnifier;
-        if (platformMagnifier2 != null) {
-            platformMagnifier2.dismiss();
-        }
+        /*
+            r9 = this;
+            androidx.compose.ui.unit.Density r0 = r9.density
+            if (r0 != 0) goto Ld
+            r0 = r9
+            androidx.compose.ui.node.DelegatableNode r0 = (androidx.compose.ui.node.DelegatableNode) r0
+            androidx.compose.ui.unit.Density r0 = androidx.compose.ui.node.DelegatableNodeKt.requireDensity(r0)
+            r9.density = r0
+        Ld:
+            kotlin.jvm.functions.Function1<? super androidx.compose.ui.unit.Density, androidx.compose.ui.geometry.Offset> r1 = r9.sourceCenter
+            java.lang.Object r1 = r1.invoke(r0)
+            androidx.compose.ui.geometry.Offset r1 = (androidx.compose.ui.geometry.Offset) r1
+            long r1 = r1.m5113unboximpl()
+            r3 = 9223372034707292159(0x7fffffff7fffffff, double:NaN)
+            long r5 = r1 & r3
+            r7 = 9205357640488583168(0x7fc000007fc00000, double:2.247117487993712E307)
+            int r5 = (r5 > r7 ? 1 : (r5 == r7 ? 0 : -1))
+            if (r5 == 0) goto L85
+            long r5 = r9.m346getAnchorPositionInRootF1C5BW0()
+            long r5 = r5 & r3
+            int r5 = (r5 > r7 ? 1 : (r5 == r7 ? 0 : -1))
+            if (r5 == 0) goto L85
+            long r5 = r9.m346getAnchorPositionInRootF1C5BW0()
+            long r1 = androidx.compose.ui.geometry.Offset.m5108plusMKHz9U(r5, r1)
+            r9.sourceCenterInRoot = r1
+            kotlin.jvm.functions.Function1<? super androidx.compose.ui.unit.Density, androidx.compose.ui.geometry.Offset> r1 = r9.magnifierCenter
+            if (r1 == 0) goto L68
+            java.lang.Object r0 = r1.invoke(r0)
+            androidx.compose.ui.geometry.Offset r0 = (androidx.compose.ui.geometry.Offset) r0
+            long r0 = r0.m5113unboximpl()
+            androidx.compose.ui.geometry.Offset r0 = androidx.compose.ui.geometry.Offset.m5092boximpl(r0)
+            long r1 = r0.m5113unboximpl()
+            long r1 = r1 & r3
+            int r1 = (r1 > r7 ? 1 : (r1 == r7 ? 0 : -1))
+            if (r1 == 0) goto L58
+            goto L59
+        L58:
+            r0 = 0
+        L59:
+            if (r0 == 0) goto L68
+            long r0 = r0.m5113unboximpl()
+            long r2 = r9.m346getAnchorPositionInRootF1C5BW0()
+            long r0 = androidx.compose.ui.geometry.Offset.m5108plusMKHz9U(r2, r0)
+            goto L6e
+        L68:
+            androidx.compose.ui.geometry.Offset$Companion r0 = androidx.compose.ui.geometry.Offset.Companion
+            long r0 = r0.m5118getUnspecifiedF1C5BW0()
+        L6e:
+            r5 = r0
+            androidx.compose.foundation.PlatformMagnifier r0 = r9.magnifier
+            if (r0 != 0) goto L76
+            r9.recreateMagnifier()
+        L76:
+            androidx.compose.foundation.PlatformMagnifier r2 = r9.magnifier
+            if (r2 == 0) goto L81
+            long r3 = r9.sourceCenterInRoot
+            float r7 = r9.zoom
+            r2.mo377updateWko1d7g(r3, r5, r7)
+        L81:
+            r9.updateSizeIfNecessary()
+            return
+        L85:
+            androidx.compose.ui.geometry.Offset$Companion r0 = androidx.compose.ui.geometry.Offset.Companion
+            long r0 = r0.m5118getUnspecifiedF1C5BW0()
+            r9.sourceCenterInRoot = r0
+            androidx.compose.foundation.PlatformMagnifier r9 = r9.magnifier
+            if (r9 == 0) goto L94
+            r9.dismiss()
+        L94:
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.foundation.MagnifierNode.updateMagnifier():void");
     }
 
     private final void updateSizeIfNecessary() {
@@ -344,24 +357,24 @@ public final class MagnifierNode extends Modifier.Node implements GlobalPosition
         this.previousSize = IntSize.m8323boximpl(platformMagnifier.mo376getSizeYbymL2g());
     }
 
-    @Override // androidx.compose.ui.node.DrawModifierNode
+    @Override
     public void draw(ContentDrawScope contentDrawScope) {
         contentDrawScope.drawContent();
         Channel<Unit> channel = this.drawSignalChannel;
         if (channel != null) {
-            ChannelResult.m11522boximpl(channel.mo9057trySendJP2dKIU(Unit.INSTANCE));
+            ChannelResult.m11523boximpl(channel.mo9057trySendJP2dKIU(Unit.INSTANCE));
         }
     }
 
-    @Override // androidx.compose.ui.node.GlobalPositionAwareModifierNode
+    @Override
     public void onGloballyPositioned(LayoutCoordinates layoutCoordinates) {
         setLayoutCoordinates(layoutCoordinates);
     }
 
-    @Override // androidx.compose.ui.node.SemanticsModifierNode
+    @Override
     public void applySemantics(SemanticsPropertyReceiver semanticsPropertyReceiver) {
-        semanticsPropertyReceiver.set(Magnifier_androidKt.getMagnifierPositionInRoot(), new Function0() { // from class: androidx.compose.foundation.MagnifierNode$$ExternalSyntheticLambda1
-            @Override // kotlin.jvm.functions.Function0
+        semanticsPropertyReceiver.set(Magnifier_androidKt.getMagnifierPositionInRoot(), new Function0() {
+            @Override
             public final Object invoke() {
                 Offset m5092boximpl;
                 m5092boximpl = Offset.m5092boximpl(MagnifierNode.this.sourceCenterInRoot);

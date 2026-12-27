@@ -5,8 +5,6 @@ import com.google.android.play.core.common.LocalTestingException;
 import com.google.android.play.core.splitcompat.SplitCompat;
 import com.google.android.play.core.splitinstall.internal.zzby;
 import java.io.File;
-/* compiled from: com.google.android.play:feature-delivery@@2.1.0 */
-/* loaded from: classes4.dex */
 public final class FakeSplitInstallManagerFactory {
     private static FakeSplitInstallManager zza;
 
@@ -30,8 +28,8 @@ public final class FakeSplitInstallManagerFactory {
 
     public static FakeSplitInstallManager createNewInstance(Context context, final File file) {
         SplitCompat.install(context);
-        return new FakeSplitInstallManager(context, file, new com.google.android.play.core.splitinstall.zzs(context, context.getPackageName()), new zzby() { // from class: com.google.android.play.core.splitinstall.testing.zzs
-            @Override // com.google.android.play.core.splitinstall.internal.zzby
+        return new FakeSplitInstallManager(context, file, new com.google.android.play.core.splitinstall.zzs(context, context.getPackageName()), new zzby() {
+            @Override
             public final Object zza() {
                 return zzaa.zza(file);
             }

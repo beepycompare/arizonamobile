@@ -29,7 +29,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
-/* loaded from: classes4.dex */
 public final class GlideBuilder {
     private GlideExecutor animationExecutor;
     private ArrayPool arrayPool;
@@ -47,22 +46,19 @@ public final class GlideBuilder {
     private final Map<Class<?>, TransitionOptions<?, ?>> defaultTransitionOptions = new ArrayMap();
     private final GlideExperiments.Builder glideExperimentsBuilder = new GlideExperiments.Builder();
     private int logLevel = 4;
-    private Glide.RequestOptionsFactory defaultRequestOptionsFactory = new Glide.RequestOptionsFactory() { // from class: com.bumptech.glide.GlideBuilder.1
-        @Override // com.bumptech.glide.Glide.RequestOptionsFactory
+    private Glide.RequestOptionsFactory defaultRequestOptionsFactory = new Glide.RequestOptionsFactory() {
+        @Override
         public RequestOptions build() {
             return new RequestOptions();
         }
     };
 
-    /* loaded from: classes4.dex */
     public static final class LogRequestOrigins implements GlideExperiments.Experiment {
     }
 
-    /* loaded from: classes4.dex */
     public static final class OverrideGlideThreadPriority implements GlideExperiments.Experiment {
     }
 
-    /* loaded from: classes4.dex */
     public static final class UseMediaStoreOpenFileApisIfPossible implements GlideExperiments.Experiment {
     }
 
@@ -122,8 +118,8 @@ public final class GlideBuilder {
     }
 
     public GlideBuilder setDefaultRequestOptions(final RequestOptions requestOptions) {
-        return setDefaultRequestOptions(new Glide.RequestOptionsFactory() { // from class: com.bumptech.glide.GlideBuilder.2
-            @Override // com.bumptech.glide.Glide.RequestOptionsFactory
+        return setDefaultRequestOptions(new Glide.RequestOptionsFactory() {
+            @Override
             public RequestOptions build() {
                 RequestOptions requestOptions2 = requestOptions;
                 return requestOptions2 != null ? requestOptions2 : new RequestOptions();
@@ -201,8 +197,7 @@ public final class GlideBuilder {
         return this;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setRequestManagerFactory(RequestManagerRetriever.RequestManagerFactory requestManagerFactory) {
+    void setRequestManagerFactory(RequestManagerRetriever.RequestManagerFactory requestManagerFactory) {
         this.requestManagerFactory = requestManagerFactory;
     }
 
@@ -211,8 +206,7 @@ public final class GlideBuilder {
         return this;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Glide build(Context context, List<GlideModule> list, AppGlideModule appGlideModule) {
+    Glide build(Context context, List<GlideModule> list, AppGlideModule appGlideModule) {
         if (this.sourceExecutor == null) {
             this.sourceExecutor = GlideExecutor.newSourceExecutor();
         }
@@ -258,7 +252,6 @@ public final class GlideBuilder {
         return new Glide(context, this.engine, this.memoryCache, this.bitmapPool, this.arrayPool, new RequestManagerRetriever(this.requestManagerFactory), this.connectivityMonitorFactory, this.logLevel, this.defaultRequestOptionsFactory, this.defaultTransitionOptions, this.defaultRequestListeners, list, appGlideModule, build);
     }
 
-    /* loaded from: classes4.dex */
     static final class ManualOverrideHardwareBitmapMaxFdCount implements GlideExperiments.Experiment {
         final int fdCount;
 
@@ -267,13 +260,11 @@ public final class GlideBuilder {
         }
     }
 
-    /* loaded from: classes4.dex */
     static final class EnableImageDecoderForBitmaps implements GlideExperiments.Experiment {
         EnableImageDecoderForBitmaps() {
         }
     }
 
-    /* loaded from: classes4.dex */
     public static final class MemoryCategoryInBackground implements GlideExperiments.Experiment {
         private final MemoryCategory memoryCategory;
 

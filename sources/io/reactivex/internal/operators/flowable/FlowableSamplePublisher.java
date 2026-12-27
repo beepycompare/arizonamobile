@@ -12,7 +12,6 @@ import java.util.concurrent.atomic.AtomicReference;
 import org.reactivestreams.Publisher;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableSamplePublisher<T> extends Flowable<T> {
     final boolean emitLast;
     final Publisher<?> other;
@@ -24,7 +23,7 @@ public final class FlowableSamplePublisher<T> extends Flowable<T> {
         this.emitLast = z;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super T> subscriber) {
         SerializedSubscriber serializedSubscriber = new SerializedSubscriber(subscriber);
         boolean z = this.emitLast;
@@ -36,7 +35,6 @@ public final class FlowableSamplePublisher<T> extends Flowable<T> {
         }
     }
 
-    /* loaded from: classes5.dex */
     static abstract class SamplePublisherSubscriber<T> extends AtomicReference<T> implements FlowableSubscriber<T>, Subscription {
         private static final long serialVersionUID = -3517602651313910099L;
         final Subscriber<? super T> downstream;
@@ -54,7 +52,7 @@ public final class FlowableSamplePublisher<T> extends Flowable<T> {
             this.sampler = publisher;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
@@ -66,18 +64,18 @@ public final class FlowableSamplePublisher<T> extends Flowable<T> {
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             lazySet(t);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             SubscriptionHelper.cancel(this.other);
             this.downstream.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             SubscriptionHelper.cancel(this.other);
             completion();
@@ -87,14 +85,14 @@ public final class FlowableSamplePublisher<T> extends Flowable<T> {
             SubscriptionHelper.setOnce(this.other, subscription, Long.MAX_VALUE);
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             if (SubscriptionHelper.validate(j)) {
                 BackpressureHelper.add(this.requested, j);
             }
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             SubscriptionHelper.cancel(this.other);
             this.upstream.cancel();
@@ -124,7 +122,6 @@ public final class FlowableSamplePublisher<T> extends Flowable<T> {
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class SamplerSubscriber<T> implements FlowableSubscriber<Object> {
         final SamplePublisherSubscriber<T> parent;
 
@@ -132,28 +129,27 @@ public final class FlowableSamplePublisher<T> extends Flowable<T> {
             this.parent = samplePublisherSubscriber;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             this.parent.setOther(subscription);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(Object obj) {
             this.parent.run();
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             this.parent.error(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             this.parent.complete();
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class SampleMainNoLast<T> extends SamplePublisherSubscriber<T> {
         private static final long serialVersionUID = -3029755663834015785L;
 
@@ -161,18 +157,17 @@ public final class FlowableSamplePublisher<T> extends Flowable<T> {
             super(subscriber, publisher);
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableSamplePublisher.SamplePublisherSubscriber
+        @Override
         void completion() {
             this.downstream.onComplete();
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableSamplePublisher.SamplePublisherSubscriber
+        @Override
         void run() {
             emit();
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class SampleMainEmitLast<T> extends SamplePublisherSubscriber<T> {
         private static final long serialVersionUID = -3029755663834015785L;
         volatile boolean done;
@@ -183,7 +178,7 @@ public final class FlowableSamplePublisher<T> extends Flowable<T> {
             this.wip = new AtomicInteger();
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableSamplePublisher.SamplePublisherSubscriber
+        @Override
         void completion() {
             this.done = true;
             if (this.wip.getAndIncrement() == 0) {
@@ -192,7 +187,7 @@ public final class FlowableSamplePublisher<T> extends Flowable<T> {
             }
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableSamplePublisher.SamplePublisherSubscriber
+        @Override
         void run() {
             if (this.wip.getAndIncrement() == 0) {
                 do {

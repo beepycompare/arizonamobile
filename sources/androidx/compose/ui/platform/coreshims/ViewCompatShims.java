@@ -5,7 +5,6 @@ import android.view.View;
 import android.view.autofill.AutofillId;
 import android.view.contentcapture.ContentCaptureSession;
 import androidx.compose.ui.contentcapture.ContentCaptureSessionWrapper;
-/* loaded from: classes2.dex */
 public class ViewCompatShims {
     public static final int IMPORTANT_FOR_CONTENT_CAPTURE_AUTO = 0;
     public static final int IMPORTANT_FOR_CONTENT_CAPTURE_NO = 2;
@@ -37,9 +36,7 @@ public class ViewCompatShims {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class Api26Impl {
+    static class Api26Impl {
         private Api26Impl() {
         }
 
@@ -48,7 +45,6 @@ public class ViewCompatShims {
         }
     }
 
-    /* loaded from: classes2.dex */
     private static class Api29Impl {
         private Api29Impl() {
         }
@@ -58,7 +54,6 @@ public class ViewCompatShims {
         }
     }
 
-    /* loaded from: classes2.dex */
     private static class Api30Impl {
         private Api30Impl() {
         }

@@ -20,7 +20,6 @@ import com.google.common.base.Preconditions;
 import com.google.common.collect.ImmutableList;
 import java.util.Objects;
 import java.util.concurrent.Executor;
-/* loaded from: classes3.dex */
 final class DefaultSuitableOutputChecker implements SuitableOutputChecker {
     private final SuitableOutputChecker impl;
 
@@ -32,24 +31,22 @@ final class DefaultSuitableOutputChecker implements SuitableOutputChecker {
         }
     }
 
-    @Override // androidx.media3.exoplayer.SuitableOutputChecker
+    @Override
     public void enable(SuitableOutputChecker.Callback callback, Context context, Looper looper, Looper looper2, Clock clock) {
         this.impl.enable(callback, context, looper, looper2, clock);
     }
 
-    @Override // androidx.media3.exoplayer.SuitableOutputChecker
+    @Override
     public void disable() {
         this.impl.disable();
     }
 
-    @Override // androidx.media3.exoplayer.SuitableOutputChecker
+    @Override
     public boolean isSelectedOutputSuitableForPlayback() {
         return this.impl.isSelectedOutputSuitableForPlayback();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class ImplApi35 implements SuitableOutputChecker {
+    private static final class ImplApi35 implements SuitableOutputChecker {
         private static final RouteDiscoveryPreference EMPTY_DISCOVERY_PREFERENCE = new RouteDiscoveryPreference.Builder(ImmutableList.of(), false).build();
         private MediaRouter2.ControllerCallback controllerCallback;
         private BackgroundThreadStateHandler<Boolean> isSuitableForPlaybackState;
@@ -59,42 +56,40 @@ final class DefaultSuitableOutputChecker implements SuitableOutputChecker {
         private ImplApi35() {
         }
 
-        @Override // androidx.media3.exoplayer.SuitableOutputChecker
+        @Override
         public void enable(final SuitableOutputChecker.Callback callback, final Context context, Looper looper, Looper looper2, Clock clock) {
-            BackgroundThreadStateHandler<Boolean> backgroundThreadStateHandler = new BackgroundThreadStateHandler<>(true, looper2, looper, clock, new BackgroundThreadStateHandler.StateChangeListener() { // from class: androidx.media3.exoplayer.DefaultSuitableOutputChecker$ImplApi35$$ExternalSyntheticLambda2
-                @Override // androidx.media3.common.util.BackgroundThreadStateHandler.StateChangeListener
+            BackgroundThreadStateHandler<Boolean> backgroundThreadStateHandler = new BackgroundThreadStateHandler<>(true, looper2, looper, clock, new BackgroundThreadStateHandler.StateChangeListener() {
+                @Override
                 public final void onStateChanged(Object obj, Object obj2) {
                     Boolean bool = (Boolean) obj;
                     SuitableOutputChecker.Callback.this.onSelectedOutputSuitabilityChanged(((Boolean) obj2).booleanValue());
                 }
             });
             this.isSuitableForPlaybackState = backgroundThreadStateHandler;
-            backgroundThreadStateHandler.runInBackground(new Runnable() { // from class: androidx.media3.exoplayer.DefaultSuitableOutputChecker$ImplApi35$$ExternalSyntheticLambda3
-                @Override // java.lang.Runnable
+            backgroundThreadStateHandler.runInBackground(new Runnable() {
+                @Override
                 public final void run() {
                     DefaultSuitableOutputChecker.ImplApi35.this.m8842x2808a185(context);
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$enable$1$androidx-media3-exoplayer-DefaultSuitableOutputChecker$ImplApi35  reason: not valid java name */
-        public /* synthetic */ void m8842x2808a185(Context context) {
+        void m8842x2808a185(Context context) {
             Preconditions.checkNotNull(this.isSuitableForPlaybackState);
             this.router = MediaRouter2.getInstance(context);
-            this.routeCallback = new MediaRouter2.RouteCallback() { // from class: androidx.media3.exoplayer.DefaultSuitableOutputChecker.ImplApi35.1
+            this.routeCallback = new MediaRouter2.RouteCallback() {
             };
             final BackgroundThreadStateHandler<Boolean> backgroundThreadStateHandler = this.isSuitableForPlaybackState;
             Objects.requireNonNull(backgroundThreadStateHandler);
-            Executor executor = new Executor() { // from class: androidx.media3.exoplayer.DefaultSuitableOutputChecker$ImplApi35$$ExternalSyntheticLambda0
-                @Override // java.util.concurrent.Executor
+            Executor executor = new Executor() {
+                @Override
                 public final void execute(Runnable runnable) {
                     BackgroundThreadStateHandler.this.runInBackground(runnable);
                 }
             };
             this.router.registerRouteCallback(executor, this.routeCallback, EMPTY_DISCOVERY_PREFERENCE);
-            MediaRouter2.ControllerCallback controllerCallback = new MediaRouter2.ControllerCallback() { // from class: androidx.media3.exoplayer.DefaultSuitableOutputChecker.ImplApi35.2
-                @Override // android.media.MediaRouter2.ControllerCallback
+            MediaRouter2.ControllerCallback controllerCallback = new MediaRouter2.ControllerCallback() {
+                @Override
                 public void onControllerUpdated(MediaRouter2.RoutingController routingController) {
                     ImplApi35.this.isSuitableForPlaybackState.setStateInBackground(Boolean.valueOf(ImplApi35.isSelectedOutputSuitableForPlayback(ImplApi35.this.router)));
                 }
@@ -104,25 +99,23 @@ final class DefaultSuitableOutputChecker implements SuitableOutputChecker {
             this.isSuitableForPlaybackState.setStateInBackground(Boolean.valueOf(isSelectedOutputSuitableForPlayback(this.router)));
         }
 
-        @Override // androidx.media3.exoplayer.SuitableOutputChecker
+        @Override
         public void disable() {
-            ((BackgroundThreadStateHandler) Preconditions.checkNotNull(this.isSuitableForPlaybackState)).runInBackground(new Runnable() { // from class: androidx.media3.exoplayer.DefaultSuitableOutputChecker$ImplApi35$$ExternalSyntheticLambda1
-                @Override // java.lang.Runnable
+            ((BackgroundThreadStateHandler) Preconditions.checkNotNull(this.isSuitableForPlaybackState)).runInBackground(new Runnable() {
+                @Override
                 public final void run() {
                     DefaultSuitableOutputChecker.ImplApi35.this.m8841x2d89dbb9();
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$disable$2$androidx-media3-exoplayer-DefaultSuitableOutputChecker$ImplApi35  reason: not valid java name */
-        public /* synthetic */ void m8841x2d89dbb9() {
+        void m8841x2d89dbb9() {
             ((MediaRouter2) Preconditions.checkNotNull(this.router)).unregisterControllerCallback((MediaRouter2.ControllerCallback) Preconditions.checkNotNull(this.controllerCallback));
             this.controllerCallback = null;
             this.router.unregisterRouteCallback((MediaRouter2.RouteCallback) Preconditions.checkNotNull(this.routeCallback));
         }
 
-        @Override // androidx.media3.exoplayer.SuitableOutputChecker
+        @Override
         public boolean isSelectedOutputSuitableForPlayback() {
             BackgroundThreadStateHandler<Boolean> backgroundThreadStateHandler = this.isSuitableForPlaybackState;
             if (backgroundThreadStateHandler == null) {
@@ -131,7 +124,6 @@ final class DefaultSuitableOutputChecker implements SuitableOutputChecker {
             return backgroundThreadStateHandler.get().booleanValue();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public static boolean isSelectedOutputSuitableForPlayback(MediaRouter2 mediaRouter2) {
             int transferReason = ((MediaRouter2) Preconditions.checkNotNull(mediaRouter2)).getSystemController().getRoutingSessionInfo().getTransferReason();
             boolean wasTransferInitiatedBySelf = mediaRouter2.getSystemController().wasTransferInitiatedBySelf();
@@ -149,9 +141,7 @@ final class DefaultSuitableOutputChecker implements SuitableOutputChecker {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class ImplApi23 implements SuitableOutputChecker {
+    private static final class ImplApi23 implements SuitableOutputChecker {
         private AudioDeviceCallback audioDeviceCallback;
         private AudioManager audioManager;
         private BackgroundThreadStateHandler<Boolean> isSuitableForPlaybackState;
@@ -159,38 +149,36 @@ final class DefaultSuitableOutputChecker implements SuitableOutputChecker {
         private ImplApi23() {
         }
 
-        @Override // androidx.media3.exoplayer.SuitableOutputChecker
+        @Override
         public void enable(final SuitableOutputChecker.Callback callback, final Context context, Looper looper, Looper looper2, Clock clock) {
-            BackgroundThreadStateHandler<Boolean> backgroundThreadStateHandler = new BackgroundThreadStateHandler<>(true, looper2, looper, clock, new BackgroundThreadStateHandler.StateChangeListener() { // from class: androidx.media3.exoplayer.DefaultSuitableOutputChecker$ImplApi23$$ExternalSyntheticLambda1
-                @Override // androidx.media3.common.util.BackgroundThreadStateHandler.StateChangeListener
+            BackgroundThreadStateHandler<Boolean> backgroundThreadStateHandler = new BackgroundThreadStateHandler<>(true, looper2, looper, clock, new BackgroundThreadStateHandler.StateChangeListener() {
+                @Override
                 public final void onStateChanged(Object obj, Object obj2) {
                     Boolean bool = (Boolean) obj;
                     SuitableOutputChecker.Callback.this.onSelectedOutputSuitabilityChanged(((Boolean) obj2).booleanValue());
                 }
             });
             this.isSuitableForPlaybackState = backgroundThreadStateHandler;
-            backgroundThreadStateHandler.runInBackground(new Runnable() { // from class: androidx.media3.exoplayer.DefaultSuitableOutputChecker$ImplApi23$$ExternalSyntheticLambda2
-                @Override // java.lang.Runnable
+            backgroundThreadStateHandler.runInBackground(new Runnable() {
+                @Override
                 public final void run() {
                     DefaultSuitableOutputChecker.ImplApi23.this.m8839x2808a164(context);
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$enable$1$androidx-media3-exoplayer-DefaultSuitableOutputChecker$ImplApi23  reason: not valid java name */
-        public /* synthetic */ void m8839x2808a164(Context context) {
+        void m8839x2808a164(Context context) {
             AudioManager audioManager;
             Preconditions.checkNotNull(this.isSuitableForPlaybackState);
             if (Util.isWear(context) && (audioManager = (AudioManager) context.getSystemService(MimeTypes.BASE_TYPE_AUDIO)) != null) {
                 this.audioManager = audioManager;
-                AudioDeviceCallback audioDeviceCallback = new AudioDeviceCallback() { // from class: androidx.media3.exoplayer.DefaultSuitableOutputChecker.ImplApi23.1
-                    @Override // android.media.AudioDeviceCallback
+                AudioDeviceCallback audioDeviceCallback = new AudioDeviceCallback() {
+                    @Override
                     public void onAudioDevicesAdded(AudioDeviceInfo[] audioDeviceInfoArr) {
                         ImplApi23.this.isSuitableForPlaybackState.setStateInBackground(Boolean.valueOf(ImplApi23.this.hasSupportedAudioOutput()));
                     }
 
-                    @Override // android.media.AudioDeviceCallback
+                    @Override
                     public void onAudioDevicesRemoved(AudioDeviceInfo[] audioDeviceInfoArr) {
                         ImplApi23.this.isSuitableForPlaybackState.setStateInBackground(Boolean.valueOf(ImplApi23.this.hasSupportedAudioOutput()));
                     }
@@ -201,26 +189,24 @@ final class DefaultSuitableOutputChecker implements SuitableOutputChecker {
             }
         }
 
-        @Override // androidx.media3.exoplayer.SuitableOutputChecker
+        @Override
         public void disable() {
-            ((BackgroundThreadStateHandler) Preconditions.checkNotNull(this.isSuitableForPlaybackState)).runInBackground(new Runnable() { // from class: androidx.media3.exoplayer.DefaultSuitableOutputChecker$ImplApi23$$ExternalSyntheticLambda0
-                @Override // java.lang.Runnable
+            ((BackgroundThreadStateHandler) Preconditions.checkNotNull(this.isSuitableForPlaybackState)).runInBackground(new Runnable() {
+                @Override
                 public final void run() {
                     DefaultSuitableOutputChecker.ImplApi23.this.m8838x2d89db98();
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$disable$2$androidx-media3-exoplayer-DefaultSuitableOutputChecker$ImplApi23  reason: not valid java name */
-        public /* synthetic */ void m8838x2d89db98() {
+        void m8838x2d89db98() {
             AudioManager audioManager = this.audioManager;
             if (audioManager != null) {
                 audioManager.unregisterAudioDeviceCallback((AudioDeviceCallback) Preconditions.checkNotNull(this.audioDeviceCallback));
             }
         }
 
-        @Override // androidx.media3.exoplayer.SuitableOutputChecker
+        @Override
         public boolean isSelectedOutputSuitableForPlayback() {
             BackgroundThreadStateHandler<Boolean> backgroundThreadStateHandler = this.isSuitableForPlaybackState;
             if (backgroundThreadStateHandler == null) {
@@ -229,7 +215,6 @@ final class DefaultSuitableOutputChecker implements SuitableOutputChecker {
             return backgroundThreadStateHandler.get().booleanValue();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public boolean hasSupportedAudioOutput() {
             AudioDeviceInfo[] devices;
             for (AudioDeviceInfo audioDeviceInfo : ((AudioManager) Preconditions.checkNotNull(this.audioManager)).getDevices(2)) {

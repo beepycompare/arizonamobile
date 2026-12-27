@@ -27,9 +27,7 @@ import okio.HashingSink;
 import okio.Okio;
 import okio.Path;
 import okio.Source;
-/* compiled from: RequestBody.kt */
 @Metadata(d1 = {"\u00004\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\b&\u0018\u0000 \u00112\u00020\u0001:\u0001\u0011B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\n\u0010\u0004\u001a\u0004\u0018\u00010\u0005H&J\b\u0010\u0006\u001a\u00020\u0007H\u0016J\u0010\u0010\b\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000bH&J\b\u0010\f\u001a\u00020\rH\u0016J\b\u0010\u000e\u001a\u00020\rH\u0016J\u0006\u0010\u000f\u001a\u00020\u0010¨\u0006\u0012"}, d2 = {"Lokhttp3/RequestBody;", "", "<init>", "()V", "contentType", "Lokhttp3/MediaType;", "contentLength", "", "writeTo", "", "sink", "Lokio/BufferedSink;", "isDuplex", "", "isOneShot", "sha256", "Lokio/ByteString;", "Companion", "okhttp"}, k = 1, mv = {2, 2, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public abstract class RequestBody {
     public static final Companion Companion;
     public static final RequestBody EMPTY;
@@ -143,11 +141,9 @@ public abstract class RequestBody {
         }
     }
 
-    /* compiled from: RequestBody.kt */
     @Metadata(d1 = {"\u0000F\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0012\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u001d\u0010\u0006\u001a\u00020\u0005*\u00020\u00072\n\b\u0002\u0010\b\u001a\u0004\u0018\u00010\tH\u0007¢\u0006\u0002\b\nJ\u001d\u0010\u0006\u001a\u00020\u0005*\u00020\u000b2\n\b\u0002\u0010\b\u001a\u0004\u0018\u00010\tH\u0007¢\u0006\u0002\b\nJ\u001d\u0010\u0006\u001a\u00020\u0005*\u00020\f2\n\b\u0002\u0010\b\u001a\u0004\u0018\u00010\tH\u0007¢\u0006\u0002\b\nJ1\u0010\u0006\u001a\u00020\u0005*\u00020\r2\n\b\u0002\u0010\b\u001a\u0004\u0018\u00010\t2\b\b\u0002\u0010\u000e\u001a\u00020\u000f2\b\b\u0002\u0010\u0010\u001a\u00020\u000fH\u0007¢\u0006\u0002\b\nJ\u001d\u0010\u0011\u001a\u00020\u0005*\u00020\u00122\n\b\u0002\u0010\b\u001a\u0004\u0018\u00010\tH\u0007¢\u0006\u0002\b\nJ%\u0010\u0011\u001a\u00020\u0005*\u00020\u00132\u0006\u0010\u0014\u001a\u00020\u00152\n\b\u0002\u0010\b\u001a\u0004\u0018\u00010\tH\u0007¢\u0006\u0002\b\nJ\u001a\u0010\n\u001a\u00020\u00052\b\u0010\b\u001a\u0004\u0018\u00010\t2\u0006\u0010\u0016\u001a\u00020\u0007H\u0007J\u001a\u0010\n\u001a\u00020\u00052\b\u0010\b\u001a\u0004\u0018\u00010\t2\u0006\u0010\u0016\u001a\u00020\u000bH\u0007J.\u0010\n\u001a\u00020\u00052\b\u0010\b\u001a\u0004\u0018\u00010\t2\u0006\u0010\u0016\u001a\u00020\r2\b\b\u0002\u0010\u000e\u001a\u00020\u000f2\b\b\u0002\u0010\u0010\u001a\u00020\u000fH\u0007J\u001a\u0010\n\u001a\u00020\u00052\b\u0010\b\u001a\u0004\u0018\u00010\t2\u0006\u0010\u0017\u001a\u00020\u0012H\u0007R\u0010\u0010\u0004\u001a\u00020\u00058\u0006X\u0087\u0004¢\u0006\u0002\n\u0000¨\u0006\u0018"}, d2 = {"Lokhttp3/RequestBody$Companion;", "", "<init>", "()V", "EMPTY", "Lokhttp3/RequestBody;", "toRequestBody", "", "contentType", "Lokhttp3/MediaType;", "create", "Lokio/ByteString;", "Ljava/io/FileDescriptor;", "", TypedValues.CycleType.S_WAVE_OFFSET, "", "byteCount", "asRequestBody", "Ljava/io/File;", "Lokio/Path;", "fileSystem", "Lokio/FileSystem;", FirebaseAnalytics.Param.CONTENT, UtilsKt.SCHEME_FILE, "okhttp"}, k = 1, mv = {2, 2, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
@@ -186,7 +182,7 @@ public abstract class RequestBody {
         private Companion() {
         }
 
-        public static /* synthetic */ RequestBody create$default(Companion companion, String str, MediaType mediaType, int i, Object obj) {
+        public static RequestBody create$default(Companion companion, String str, MediaType mediaType, int i, Object obj) {
             if ((i & 1) != 0) {
                 mediaType = null;
             }
@@ -202,7 +198,7 @@ public abstract class RequestBody {
             return create(bytes, chooseCharset.component2(), 0, bytes.length);
         }
 
-        public static /* synthetic */ RequestBody create$default(Companion companion, ByteString byteString, MediaType mediaType, int i, Object obj) {
+        public static RequestBody create$default(Companion companion, ByteString byteString, MediaType mediaType, int i, Object obj) {
             if ((i & 1) != 0) {
                 mediaType = null;
             }
@@ -212,18 +208,18 @@ public abstract class RequestBody {
         @JvmStatic
         public final RequestBody create(final ByteString byteString, final MediaType mediaType) {
             Intrinsics.checkNotNullParameter(byteString, "<this>");
-            return new RequestBody() { // from class: okhttp3.RequestBody$Companion$toRequestBody$1
-                @Override // okhttp3.RequestBody
+            return new RequestBody() {
+                @Override
                 public MediaType contentType() {
                     return MediaType.this;
                 }
 
-                @Override // okhttp3.RequestBody
+                @Override
                 public long contentLength() {
                     return byteString.size();
                 }
 
-                @Override // okhttp3.RequestBody
+                @Override
                 public void writeTo(BufferedSink sink) {
                     Intrinsics.checkNotNullParameter(sink, "sink");
                     sink.write(byteString);
@@ -231,7 +227,7 @@ public abstract class RequestBody {
             };
         }
 
-        public static /* synthetic */ RequestBody create$default(Companion companion, FileDescriptor fileDescriptor, MediaType mediaType, int i, Object obj) {
+        public static RequestBody create$default(Companion companion, FileDescriptor fileDescriptor, MediaType mediaType, int i, Object obj) {
             if ((i & 1) != 0) {
                 mediaType = null;
             }
@@ -241,18 +237,18 @@ public abstract class RequestBody {
         @JvmStatic
         public final RequestBody create(final FileDescriptor fileDescriptor, final MediaType mediaType) {
             Intrinsics.checkNotNullParameter(fileDescriptor, "<this>");
-            return new RequestBody() { // from class: okhttp3.RequestBody$Companion$toRequestBody$2
-                @Override // okhttp3.RequestBody
+            return new RequestBody() {
+                @Override
                 public boolean isOneShot() {
                     return true;
                 }
 
-                @Override // okhttp3.RequestBody
+                @Override
                 public MediaType contentType() {
                     return MediaType.this;
                 }
 
-                @Override // okhttp3.RequestBody
+                @Override
                 public void writeTo(BufferedSink sink) {
                     Intrinsics.checkNotNullParameter(sink, "sink");
                     FileInputStream fileInputStream = new FileInputStream(fileDescriptor);
@@ -265,7 +261,7 @@ public abstract class RequestBody {
             };
         }
 
-        public static /* synthetic */ RequestBody create$default(Companion companion, byte[] bArr, MediaType mediaType, int i, int i2, int i3, Object obj) {
+        public static RequestBody create$default(Companion companion, byte[] bArr, MediaType mediaType, int i, int i2, int i3, Object obj) {
             if ((i3 & 1) != 0) {
                 mediaType = null;
             }
@@ -282,18 +278,18 @@ public abstract class RequestBody {
         public final RequestBody create(final byte[] bArr, final MediaType mediaType, final int i, final int i2) {
             Intrinsics.checkNotNullParameter(bArr, "<this>");
             _UtilCommonKt.checkOffsetAndCount(bArr.length, i, i2);
-            return new RequestBody() { // from class: okhttp3.RequestBody$Companion$toRequestBody$3
-                @Override // okhttp3.RequestBody
+            return new RequestBody() {
+                @Override
                 public MediaType contentType() {
                     return MediaType.this;
                 }
 
-                @Override // okhttp3.RequestBody
+                @Override
                 public long contentLength() {
                     return i2;
                 }
 
-                @Override // okhttp3.RequestBody
+                @Override
                 public void writeTo(BufferedSink sink) {
                     Intrinsics.checkNotNullParameter(sink, "sink");
                     sink.write(bArr, i, i2);
@@ -301,7 +297,7 @@ public abstract class RequestBody {
             };
         }
 
-        public static /* synthetic */ RequestBody create$default(Companion companion, File file, MediaType mediaType, int i, Object obj) {
+        public static RequestBody create$default(Companion companion, File file, MediaType mediaType, int i, Object obj) {
             if ((i & 1) != 0) {
                 mediaType = null;
             }
@@ -311,18 +307,18 @@ public abstract class RequestBody {
         @JvmStatic
         public final RequestBody create(final File file, final MediaType mediaType) {
             Intrinsics.checkNotNullParameter(file, "<this>");
-            return new RequestBody() { // from class: okhttp3.RequestBody$Companion$asRequestBody$1
-                @Override // okhttp3.RequestBody
+            return new RequestBody() {
+                @Override
                 public MediaType contentType() {
                     return MediaType.this;
                 }
 
-                @Override // okhttp3.RequestBody
+                @Override
                 public long contentLength() {
                     return file.length();
                 }
 
-                @Override // okhttp3.RequestBody
+                @Override
                 public void writeTo(BufferedSink sink) {
                     Intrinsics.checkNotNullParameter(sink, "sink");
                     Source source = Okio.source(file);
@@ -335,7 +331,7 @@ public abstract class RequestBody {
             };
         }
 
-        public static /* synthetic */ RequestBody create$default(Companion companion, Path path, FileSystem fileSystem, MediaType mediaType, int i, Object obj) {
+        public static RequestBody create$default(Companion companion, Path path, FileSystem fileSystem, MediaType mediaType, int i, Object obj) {
             if ((i & 2) != 0) {
                 mediaType = null;
             }
@@ -346,13 +342,13 @@ public abstract class RequestBody {
         public final RequestBody create(final Path path, final FileSystem fileSystem, final MediaType mediaType) {
             Intrinsics.checkNotNullParameter(path, "<this>");
             Intrinsics.checkNotNullParameter(fileSystem, "fileSystem");
-            return new RequestBody() { // from class: okhttp3.RequestBody$Companion$asRequestBody$2
-                @Override // okhttp3.RequestBody
+            return new RequestBody() {
+                @Override
                 public MediaType contentType() {
                     return MediaType.this;
                 }
 
-                @Override // okhttp3.RequestBody
+                @Override
                 public long contentLength() {
                     Long size = fileSystem.metadata(path).getSize();
                     if (size != null) {
@@ -361,7 +357,7 @@ public abstract class RequestBody {
                     return -1L;
                 }
 
-                @Override // okhttp3.RequestBody
+                @Override
                 public void writeTo(BufferedSink sink) {
                     Intrinsics.checkNotNullParameter(sink, "sink");
                     Source source = fileSystem.source(path);
@@ -388,7 +384,7 @@ public abstract class RequestBody {
             return create(content, mediaType);
         }
 
-        public static /* synthetic */ RequestBody create$default(Companion companion, MediaType mediaType, byte[] bArr, int i, int i2, int i3, Object obj) {
+        public static RequestBody create$default(Companion companion, MediaType mediaType, byte[] bArr, int i, int i2, int i3, Object obj) {
             if ((i3 & 4) != 0) {
                 i = 0;
             }

@@ -9,7 +9,6 @@ import android.graphics.PorterDuff;
 import android.graphics.PorterDuffXfermode;
 import android.graphics.RectF;
 import android.os.Build;
-import androidx.core.graphics.PaintCompat;
 import com.airbnb.lottie.L;
 import com.airbnb.lottie.LottieComposition;
 import com.airbnb.lottie.LottieDrawable;
@@ -35,7 +34,6 @@ import com.airbnb.lottie.value.LottieValueCallback;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-/* loaded from: classes3.dex */
 public abstract class BaseLayer implements DrawingContent, BaseKeyframeAnimation.AnimationListener, KeyPathElement {
     private static final int CLIP_SAVE_FLAG = 2;
     private static final int CLIP_TO_LAYER_SAVE_FLAG = 16;
@@ -77,12 +75,11 @@ public abstract class BaseLayer implements DrawingContent, BaseKeyframeAnimation
     void resolveChildKeyPath(KeyPath keyPath, int i, List<KeyPath> list, KeyPath keyPath2) {
     }
 
-    @Override // com.airbnb.lottie.animation.content.Content
+    @Override
     public void setContents(List<Content> list, List<Content> list2) {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static BaseLayer forModel(CompositionLayer compositionLayer, Layer layer, LottieDrawable lottieDrawable, LottieComposition lottieComposition) {
+    static BaseLayer forModel(CompositionLayer compositionLayer, Layer layer, LottieDrawable lottieDrawable, LottieComposition lottieComposition) {
         switch (AnonymousClass1.$SwitchMap$com$airbnb$lottie$model$layer$Layer$LayerType[layer.getLayerType().ordinal()]) {
             case 1:
                 return new ShapeLayer(lottieDrawable, layer, compositionLayer, lottieComposition);
@@ -102,8 +99,7 @@ public abstract class BaseLayer implements DrawingContent, BaseKeyframeAnimation
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public BaseLayer(LottieDrawable lottieDrawable, Layer layer) {
+    BaseLayer(LottieDrawable lottieDrawable, Layer layer) {
         LPaint lPaint = new LPaint(1);
         this.mattePaint = lPaint;
         this.clearPaint = new LPaint(PorterDuff.Mode.CLEAR);
@@ -141,36 +137,31 @@ public abstract class BaseLayer implements DrawingContent, BaseKeyframeAnimation
         setupInOutAnimations();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setOutlineMasksAndMattes(boolean z) {
+    void setOutlineMasksAndMattes(boolean z) {
         if (z && this.outlineMasksAndMattesPaint == null) {
             this.outlineMasksAndMattesPaint = new LPaint();
         }
         this.outlineMasksAndMattes = z;
     }
 
-    @Override // com.airbnb.lottie.animation.keyframe.BaseKeyframeAnimation.AnimationListener
+    @Override
     public void onValueChanged() {
         invalidateSelf();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Layer getLayerModel() {
+    Layer getLayerModel() {
         return this.layerModel;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setMatteLayer(BaseLayer baseLayer) {
+    void setMatteLayer(BaseLayer baseLayer) {
         this.matteLayer = baseLayer;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean hasMatteOnThisLayer() {
+    boolean hasMatteOnThisLayer() {
         return this.matteLayer != null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setParentLayer(BaseLayer baseLayer) {
+    void setParentLayer(BaseLayer baseLayer) {
         this.parentLayer = baseLayer;
     }
 
@@ -179,8 +170,8 @@ public abstract class BaseLayer implements DrawingContent, BaseKeyframeAnimation
             FloatKeyframeAnimation floatKeyframeAnimation = new FloatKeyframeAnimation(this.layerModel.getInOutKeyframes());
             this.inOutAnimation = floatKeyframeAnimation;
             floatKeyframeAnimation.setIsDiscrete();
-            this.inOutAnimation.addUpdateListener(new BaseKeyframeAnimation.AnimationListener() { // from class: com.airbnb.lottie.model.layer.BaseLayer$$ExternalSyntheticLambda0
-                @Override // com.airbnb.lottie.animation.keyframe.BaseKeyframeAnimation.AnimationListener
+            this.inOutAnimation.addUpdateListener(new BaseKeyframeAnimation.AnimationListener() {
+                @Override
                 public final void onValueChanged() {
                     BaseLayer.this.m9362xf49bd987();
                 }
@@ -192,9 +183,7 @@ public abstract class BaseLayer implements DrawingContent, BaseKeyframeAnimation
         setVisible(true);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$setupInOutAnimations$0$com-airbnb-lottie-model-layer-BaseLayer  reason: not valid java name */
-    public /* synthetic */ void m9362xf49bd987() {
+    void m9362xf49bd987() {
         setVisible(this.inOutAnimation.getFloatValue() == 1.0f);
     }
 
@@ -213,7 +202,7 @@ public abstract class BaseLayer implements DrawingContent, BaseKeyframeAnimation
         this.animations.remove(baseKeyframeAnimation);
     }
 
-    @Override // com.airbnb.lottie.animation.content.DrawingContent
+    @Override
     public void getBounds(RectF rectF, Matrix matrix, boolean z) {
         this.rect.set(0.0f, 0.0f, 0.0f, 0.0f);
         buildParentLayerListIfNeeded();
@@ -234,157 +223,17 @@ public abstract class BaseLayer implements DrawingContent, BaseKeyframeAnimation
         this.boundsMatrix.preConcat(this.transform.getMatrix());
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:70:0x01af  */
-    /* JADX WARN: Removed duplicated region for block: B:73:0x01bd  */
-    /* JADX WARN: Removed duplicated region for block: B:76:0x01c6  */
-    /* JADX WARN: Removed duplicated region for block: B:79:0x01d3  */
-    /* JADX WARN: Removed duplicated region for block: B:93:0x021a  */
-    /* JADX WARN: Removed duplicated region for block: B:96:0x0226  */
-    @Override // com.airbnb.lottie.animation.content.DrawingContent
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public void draw(Canvas canvas, Matrix matrix, int i, DropShadow dropShadow) {
-        Canvas canvas2;
-        Paint paint;
-        Integer value;
-        L.beginSection(this.drawTraceName);
-        if (!this.visible || this.layerModel.isHidden()) {
-            L.endSection(this.drawTraceName);
-            return;
-        }
-        buildParentLayerListIfNeeded();
-        if (L.isTraceEnabled()) {
-            L.beginSection("Layer#parentMatrix");
-        }
-        this.matrix.reset();
-        this.matrix.set(matrix);
-        for (int size = this.parentLayers.size() - 1; size >= 0; size--) {
-            this.matrix.preConcat(this.parentLayers.get(size).transform.getMatrix());
-        }
-        if (L.isTraceEnabled()) {
-            L.endSection("Layer#parentMatrix");
-        }
-        BaseKeyframeAnimation<?, Integer> opacity = this.transform.getOpacity();
-        int intValue = (int) ((((i / 255.0f) * ((opacity == null || (value = opacity.getValue()) == null) ? 100 : value.intValue())) / 100.0f) * 255.0f);
-        if (!hasMatteOnThisLayer() && !hasMasksOnThisLayer() && getBlendMode() == LBlendMode.NORMAL) {
-            this.matrix.preConcat(this.transform.getMatrix());
-            if (L.isTraceEnabled()) {
-                L.beginSection("Layer#drawLayer");
-            }
-            drawLayer(canvas, this.matrix, intValue, dropShadow);
-            if (L.isTraceEnabled()) {
-                L.endSection("Layer#drawLayer");
-            }
-            recordRenderTime(L.endSection(this.drawTraceName));
-            return;
-        }
-        if (L.isTraceEnabled()) {
-            L.beginSection("Layer#computeBounds");
-        }
-        getBounds(this.rect, this.matrix, false);
-        intersectBoundsWithMatte(this.rect, matrix);
-        this.matrix.preConcat(this.transform.getMatrix());
-        intersectBoundsWithMask(this.rect, this.matrix);
-        this.canvasBounds.set(0.0f, 0.0f, canvas.getWidth(), canvas.getHeight());
-        canvas.getMatrix(this.canvasMatrix);
-        if (!this.canvasMatrix.isIdentity()) {
-            Matrix matrix2 = this.canvasMatrix;
-            matrix2.invert(matrix2);
-            this.canvasMatrix.mapRect(this.canvasBounds);
-        }
-        if (!this.rect.intersect(this.canvasBounds)) {
-            this.rect.set(0.0f, 0.0f, 0.0f, 0.0f);
-        }
-        if (L.isTraceEnabled()) {
-            L.endSection("Layer#computeBounds");
-        }
-        if (this.rect.width() < 1.0f || this.rect.height() < 1.0f) {
-            canvas2 = canvas;
-        } else {
-            if (L.isTraceEnabled()) {
-                L.beginSection("Layer#saveLayer");
-            }
-            this.contentPaint.setAlpha(255);
-            PaintCompat.setBlendMode(this.contentPaint, getBlendMode().toNativeBlendMode());
-            Utils.saveLayerCompat(canvas, this.rect, this.contentPaint);
-            if (L.isTraceEnabled()) {
-                L.endSection("Layer#saveLayer");
-            }
-            if (getBlendMode() != LBlendMode.MULTIPLY) {
-                clearCanvas(canvas);
-            } else if (Build.VERSION.SDK_INT < 29) {
-                if (this.solidWhitePaint == null) {
-                    LPaint lPaint = new LPaint();
-                    this.solidWhitePaint = lPaint;
-                    lPaint.setColor(-1);
-                }
-                canvas2 = canvas;
-                canvas2.drawRect(this.rect.left - 1.0f, this.rect.top - 1.0f, this.rect.right + 1.0f, this.rect.bottom + 1.0f, this.solidWhitePaint);
-                if (L.isTraceEnabled()) {
-                    L.beginSection("Layer#drawLayer");
-                }
-                drawLayer(canvas2, this.matrix, intValue, dropShadow);
-                if (L.isTraceEnabled()) {
-                    L.endSection("Layer#drawLayer");
-                }
-                if (hasMasksOnThisLayer()) {
-                    applyMasks(canvas2, this.matrix);
-                }
-                if (hasMatteOnThisLayer()) {
-                    if (L.isTraceEnabled()) {
-                        L.beginSection("Layer#drawMatte");
-                        L.beginSection("Layer#saveLayer");
-                    }
-                    Utils.saveLayerCompat(canvas2, this.rect, this.mattePaint, 19);
-                    if (L.isTraceEnabled()) {
-                        L.endSection("Layer#saveLayer");
-                    }
-                    clearCanvas(canvas2);
-                    this.matteLayer.draw(canvas2, matrix, i, null);
-                    if (L.isTraceEnabled()) {
-                        L.beginSection("Layer#restoreLayer");
-                    }
-                    canvas2.restore();
-                    if (L.isTraceEnabled()) {
-                        L.endSection("Layer#restoreLayer");
-                        L.endSection("Layer#drawMatte");
-                    }
-                }
-                if (L.isTraceEnabled()) {
-                    L.beginSection("Layer#restoreLayer");
-                }
-                canvas2.restore();
-                if (L.isTraceEnabled()) {
-                    L.endSection("Layer#restoreLayer");
-                }
-            }
-            canvas2 = canvas;
-            if (L.isTraceEnabled()) {
-            }
-            drawLayer(canvas2, this.matrix, intValue, dropShadow);
-            if (L.isTraceEnabled()) {
-            }
-            if (hasMasksOnThisLayer()) {
-            }
-            if (hasMatteOnThisLayer()) {
-            }
-            if (L.isTraceEnabled()) {
-            }
-            canvas2.restore();
-            if (L.isTraceEnabled()) {
-            }
-        }
-        if (this.outlineMasksAndMattes && (paint = this.outlineMasksAndMattesPaint) != null) {
-            paint.setStyle(Paint.Style.STROKE);
-            this.outlineMasksAndMattesPaint.setColor(-251901);
-            this.outlineMasksAndMattesPaint.setStrokeWidth(4.0f);
-            canvas2.drawRect(this.rect, this.outlineMasksAndMattesPaint);
-            this.outlineMasksAndMattesPaint.setStyle(Paint.Style.FILL);
-            this.outlineMasksAndMattesPaint.setColor(1357638635);
-            canvas2.drawRect(this.rect, this.outlineMasksAndMattesPaint);
-        }
-        recordRenderTime(L.endSection(this.drawTraceName));
+    public void draw(android.graphics.Canvas r12, android.graphics.Matrix r13, int r14, com.airbnb.lottie.utils.DropShadow r15) {
+        /*
+            Method dump skipped, instructions count: 628
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.airbnb.lottie.model.layer.BaseLayer.draw(android.graphics.Canvas, android.graphics.Matrix, int, com.airbnb.lottie.utils.DropShadow):void");
     }
 
     private void recordRenderTime(float f) {
@@ -434,12 +283,9 @@ public abstract class BaseLayer implements DrawingContent, BaseKeyframeAnimation
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: com.airbnb.lottie.model.layer.BaseLayer$1  reason: invalid class name */
-    /* loaded from: classes3.dex */
-    public static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$airbnb$lottie$model$content$Mask$MaskMode;
-        static final /* synthetic */ int[] $SwitchMap$com$airbnb$lottie$model$layer$Layer$LayerType;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$airbnb$lottie$model$content$Mask$MaskMode;
+        static final int[] $SwitchMap$com$airbnb$lottie$model$layer$Layer$LayerType;
 
         static {
             int[] iArr = new int[Mask.MaskMode.values().length];
@@ -623,8 +469,7 @@ public abstract class BaseLayer implements DrawingContent, BaseKeyframeAnimation
         canvas.restore();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean hasMasksOnThisLayer() {
+    boolean hasMasksOnThisLayer() {
         MaskKeyframeAnimation maskKeyframeAnimation = this.mask;
         return (maskKeyframeAnimation == null || maskKeyframeAnimation.getMaskAnimations().isEmpty()) ? false : true;
     }
@@ -636,8 +481,7 @@ public abstract class BaseLayer implements DrawingContent, BaseKeyframeAnimation
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setProgress(float f) {
+    void setProgress(float f) {
         if (L.isTraceEnabled()) {
             L.beginSection("BaseLayer#setProgress");
             L.beginSection("BaseLayer#setProgress.transform");
@@ -701,7 +545,7 @@ public abstract class BaseLayer implements DrawingContent, BaseKeyframeAnimation
         }
     }
 
-    @Override // com.airbnb.lottie.animation.content.Content
+    @Override
     public String getName() {
         return this.layerModel.getName();
     }
@@ -728,7 +572,7 @@ public abstract class BaseLayer implements DrawingContent, BaseKeyframeAnimation
         return this.layerModel.getDropShadowEffect();
     }
 
-    @Override // com.airbnb.lottie.model.KeyPathElement
+    @Override
     public void resolveKeyPath(KeyPath keyPath, int i, List<KeyPath> list, KeyPath keyPath2) {
         BaseLayer baseLayer = this.matteLayer;
         if (baseLayer != null) {
@@ -753,7 +597,7 @@ public abstract class BaseLayer implements DrawingContent, BaseKeyframeAnimation
         }
     }
 
-    @Override // com.airbnb.lottie.model.KeyPathElement
+    @Override
     public <T> void addValueCallback(T t, LottieValueCallback<T> lottieValueCallback) {
         this.transform.applyValueCallback(t, lottieValueCallback);
     }

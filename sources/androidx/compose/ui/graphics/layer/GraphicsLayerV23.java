@@ -35,9 +35,7 @@ import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: GraphicsLayerV23.android.kt */
 @Metadata(d1 = {"\u0000¾\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u0007\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0013\n\u0002\u0018\u0002\n\u0002\b\u001b\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\b\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\t\b\u0001\u0018\u0000 \u0092\u00012\u00020\u0001:\u0002\u0092\u0001B+\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\b\b\u0002\u0010\u0006\u001a\u00020\u0007\u0012\b\b\u0002\u0010\b\u001a\u00020\t¢\u0006\u0004\b\n\u0010\u000bJ\b\u0010\u001a\u001a\u00020\u0014H\u0002J\u0017\u0010#\u001a\u00020$2\u0006\u0010\u001d\u001a\u00020\u001cH\u0002¢\u0006\u0004\b%\u0010!J\b\u0010*\u001a\u00020\u0018H\u0002J\b\u0010+\u001a\u00020$H\u0002J\b\u0010g\u001a\u00020$H\u0002J'\u0010n\u001a\u00020$2\u0006\u0010o\u001a\u00020p2\u0006\u0010q\u001a\u00020p2\u0006\u0010\u0010\u001a\u00020\u0011H\u0016¢\u0006\u0004\br\u0010sJ!\u0010t\u001a\u00020$2\b\u0010u\u001a\u0004\u0018\u00010v2\u0006\u0010\u0019\u001a\u00020\u0011H\u0016¢\u0006\u0004\bw\u0010xJA\u0010}\u001a\u00020$2\u0006\u0010~\u001a\u00020\u007f2\b\u0010\u0080\u0001\u001a\u00030\u0081\u00012\b\u0010\u0082\u0001\u001a\u00030\u0083\u00012\u001b\u0010\u0084\u0001\u001a\u0016\u0012\u0005\u0012\u00030\u0086\u0001\u0012\u0004\u0012\u00020$0\u0085\u0001¢\u0006\u0003\b\u0087\u0001H\u0016J\u0013\u0010\u0088\u0001\u001a\u00020$2\b\u0010\u0089\u0001\u001a\u00030\u008a\u0001H\u0016J\t\u0010\u008b\u0001\u001a\u00020\u0016H\u0016J\t\u0010\u008c\u0001\u001a\u00020$H\u0016J\u0011\u0010\u008f\u0001\u001a\u00020$2\u0006\u0010\u000e\u001a\u00020\u000fH\u0002J\u000f\u0010\u0090\u0001\u001a\u00020$H\u0000¢\u0006\u0003\b\u0091\u0001R\u0014\u0010\u0004\u001a\u00020\u0005X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u000fX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u0010\u001a\u00020\u0011X\u0082\u000e¢\u0006\u0004\n\u0002\u0010\u0012R\u0010\u0010\u0013\u001a\u0004\u0018\u00010\u0014X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0015\u001a\u0004\u0018\u00010\u0016X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0017\u001a\u00020\u0018X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0019\u001a\u00020\u0011X\u0082\u000e¢\u0006\u0004\n\u0002\u0010\u0012R&\u0010\u001d\u001a\u00020\u001c2\u0006\u0010\u001b\u001a\u00020\u001c@VX\u0096\u000e¢\u0006\u0010\n\u0002\u0010\"\u001a\u0004\b\u001e\u0010\u001f\"\u0004\b \u0010!R&\u0010'\u001a\u00020&2\u0006\u0010\u001b\u001a\u00020&@VX\u0096\u000e¢\u0006\u0010\n\u0002\u0010\"\u001a\u0004\b(\u0010\u001f\"\u0004\b)\u0010!R(\u0010-\u001a\u0004\u0018\u00010,2\b\u0010\u001b\u001a\u0004\u0018\u00010,@VX\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b.\u0010/\"\u0004\b0\u00101R$\u00103\u001a\u0002022\u0006\u0010\u001b\u001a\u000202@VX\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b4\u00105\"\u0004\b6\u00107R\u000e\u00108\u001a\u00020\u0018X\u0082\u000e¢\u0006\u0002\n\u0000R&\u0010:\u001a\u0002092\u0006\u0010\u001b\u001a\u000209@VX\u0096\u000e¢\u0006\u0010\n\u0002\u0010\u0012\u001a\u0004\b;\u0010\r\"\u0004\b<\u0010=R$\u0010>\u001a\u0002022\u0006\u0010\u001b\u001a\u000202@VX\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b?\u00105\"\u0004\b@\u00107R$\u0010A\u001a\u0002022\u0006\u0010\u001b\u001a\u000202@VX\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bB\u00105\"\u0004\bC\u00107R$\u0010D\u001a\u0002022\u0006\u0010\u001b\u001a\u000202@VX\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bE\u00105\"\u0004\bF\u00107R$\u0010G\u001a\u0002022\u0006\u0010\u001b\u001a\u000202@VX\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bH\u00105\"\u0004\bI\u00107R$\u0010J\u001a\u0002022\u0006\u0010\u001b\u001a\u000202@VX\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bK\u00105\"\u0004\bL\u00107R&\u0010N\u001a\u00020M2\u0006\u0010\u001b\u001a\u00020M@VX\u0096\u000e¢\u0006\u0010\n\u0002\u0010\u0012\u001a\u0004\bO\u0010\r\"\u0004\bP\u0010=R&\u0010Q\u001a\u00020M2\u0006\u0010\u001b\u001a\u00020M@VX\u0096\u000e¢\u0006\u0010\n\u0002\u0010\u0012\u001a\u0004\bR\u0010\r\"\u0004\bS\u0010=R$\u0010T\u001a\u0002022\u0006\u0010\u001b\u001a\u000202@VX\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bU\u00105\"\u0004\bV\u00107R$\u0010W\u001a\u0002022\u0006\u0010\u001b\u001a\u000202@VX\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bX\u00105\"\u0004\bY\u00107R$\u0010Z\u001a\u0002022\u0006\u0010\u001b\u001a\u000202@VX\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b[\u00105\"\u0004\b\\\u00107R$\u0010]\u001a\u0002022\u0006\u0010\u001b\u001a\u000202@VX\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b^\u00105\"\u0004\b_\u00107R$\u0010`\u001a\u00020\u00182\u0006\u0010\u001b\u001a\u00020\u0018@VX\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\ba\u0010b\"\u0004\bc\u0010dR\u000e\u0010e\u001a\u00020\u0018X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010f\u001a\u00020\u0018X\u0082\u000e¢\u0006\u0002\n\u0000R\u001c\u0010h\u001a\u0004\u0018\u00010iX\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bj\u0010k\"\u0004\bl\u0010mR\u001a\u0010y\u001a\u00020\u0018X\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\by\u0010b\"\u0004\bz\u0010dR\u0014\u0010{\u001a\u00020\u00188VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b|\u0010bR\u0016\u0010\u008d\u0001\u001a\u00020\u0005X\u0096D¢\u0006\t\n\u0000\u001a\u0005\b\u008e\u0001\u0010\r¨\u0006\u0093\u0001"}, d2 = {"Landroidx/compose/ui/graphics/layer/GraphicsLayerV23;", "Landroidx/compose/ui/graphics/layer/GraphicsLayerImpl;", "ownerView", "Landroid/view/View;", "ownerId", "", "canvasHolder", "Landroidx/compose/ui/graphics/CanvasHolder;", "canvasDrawScope", "Landroidx/compose/ui/graphics/drawscope/CanvasDrawScope;", "<init>", "(Landroid/view/View;JLandroidx/compose/ui/graphics/CanvasHolder;Landroidx/compose/ui/graphics/drawscope/CanvasDrawScope;)V", "getOwnerId", "()J", "renderNode", "Landroid/view/RenderNode;", "size", "Landroidx/compose/ui/unit/IntSize;", "J", "layerPaint", "Landroid/graphics/Paint;", "matrix", "Landroid/graphics/Matrix;", "outlineIsProvided", "", "outlineSize", "obtainLayerPaint", "value", "Landroidx/compose/ui/graphics/layer/CompositingStrategy;", "compositingStrategy", "getCompositingStrategy-ke2Ky5w", "()I", "setCompositingStrategy-Wpw9cng", "(I)V", "I", "applyCompositingStrategy", "", "applyCompositingStrategy-Wpw9cng", "Landroidx/compose/ui/graphics/BlendMode;", "blendMode", "getBlendMode-0nO6VwU", "setBlendMode-s9anfk8", "requiresCompositingLayer", "updateLayerProperties", "Landroidx/compose/ui/graphics/ColorFilter;", "colorFilter", "getColorFilter", "()Landroidx/compose/ui/graphics/ColorFilter;", "setColorFilter", "(Landroidx/compose/ui/graphics/ColorFilter;)V", "", "alpha", "getAlpha", "()F", "setAlpha", "(F)V", "shouldManuallySetCenterPivot", "Landroidx/compose/ui/geometry/Offset;", "pivotOffset", "getPivotOffset-F1C5BW0", "setPivotOffset-k-4lQ0M", "(J)V", "scaleX", "getScaleX", "setScaleX", "scaleY", "getScaleY", "setScaleY", "translationX", "getTranslationX", "setTranslationX", "translationY", "getTranslationY", "setTranslationY", "shadowElevation", "getShadowElevation", "setShadowElevation", "Landroidx/compose/ui/graphics/Color;", "ambientShadowColor", "getAmbientShadowColor-0d7_KjU", "setAmbientShadowColor-8_81llA", "spotShadowColor", "getSpotShadowColor-0d7_KjU", "setSpotShadowColor-8_81llA", "rotationX", "getRotationX", "setRotationX", "rotationY", "getRotationY", "setRotationY", "rotationZ", "getRotationZ", "setRotationZ", "cameraDistance", "getCameraDistance", "setCameraDistance", "clip", "getClip", "()Z", "setClip", "(Z)V", "clipToBounds", "clipToOutline", "applyClip", "renderEffect", "Landroidx/compose/ui/graphics/RenderEffect;", "getRenderEffect", "()Landroidx/compose/ui/graphics/RenderEffect;", "setRenderEffect", "(Landroidx/compose/ui/graphics/RenderEffect;)V", "setPosition", "x", "", "y", "setPosition-H0pRuoY", "(IIJ)V", "setOutline", "outline", "Landroid/graphics/Outline;", "setOutline-O0kMr_c", "(Landroid/graphics/Outline;J)V", "isInvalidated", "setInvalidated", "hasDisplayList", "getHasDisplayList", "record", "density", "Landroidx/compose/ui/unit/Density;", "layoutDirection", "Landroidx/compose/ui/unit/LayoutDirection;", AdRevenueConstants.LAYER_KEY, "Landroidx/compose/ui/graphics/layer/GraphicsLayer;", "block", "Lkotlin/Function1;", "Landroidx/compose/ui/graphics/drawscope/DrawScope;", "Lkotlin/ExtensionFunctionType;", "draw", "canvas", "Landroidx/compose/ui/graphics/Canvas;", "calculateMatrix", "discardDisplayList", "layerId", "getLayerId", "verifyShadowColorProperties", "discardDisplayListInternal", "discardDisplayListInternal$ui_graphics", "Companion", "ui-graphics"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class GraphicsLayerV23 implements GraphicsLayerImpl {
     private static boolean testFailCreateRenderNode;
     private float alpha;
@@ -125,12 +123,12 @@ public final class GraphicsLayerV23 implements GraphicsLayerImpl {
         this.isInvalidated = true;
     }
 
-    @Override // androidx.compose.ui.graphics.layer.GraphicsLayerImpl
+    @Override
     public long getOwnerId() {
         return this.ownerId;
     }
 
-    public /* synthetic */ GraphicsLayerV23(View view, long j, CanvasHolder canvasHolder, CanvasDrawScope canvasDrawScope, int i, DefaultConstructorMarker defaultConstructorMarker) {
+    public GraphicsLayerV23(View view, long j, CanvasHolder canvasHolder, CanvasDrawScope canvasDrawScope, int i, DefaultConstructorMarker defaultConstructorMarker) {
         this(view, j, (i & 4) != 0 ? new CanvasHolder() : canvasHolder, (i & 8) != 0 ? new CanvasDrawScope() : canvasDrawScope);
     }
 
@@ -144,20 +142,17 @@ public final class GraphicsLayerV23 implements GraphicsLayerImpl {
         return paint;
     }
 
-    @Override // androidx.compose.ui.graphics.layer.GraphicsLayerImpl
-    /* renamed from: getCompositingStrategy-ke2Ky5w */
+    @Override
     public int mo6027getCompositingStrategyke2Ky5w() {
         return this.compositingStrategy;
     }
 
-    @Override // androidx.compose.ui.graphics.layer.GraphicsLayerImpl
-    /* renamed from: setCompositingStrategy-Wpw9cng */
+    @Override
     public void mo6032setCompositingStrategyWpw9cng(int i) {
         this.compositingStrategy = i;
         updateLayerProperties();
     }
 
-    /* renamed from: applyCompositingStrategy-Wpw9cng  reason: not valid java name */
     private final void m6037applyCompositingStrategyWpw9cng(int i) {
         RenderNode renderNode = this.renderNode;
         if (CompositingStrategy.m5998equalsimpl0(i, CompositingStrategy.Companion.m6004getOffscreenke2Ky5w())) {
@@ -175,14 +170,12 @@ public final class GraphicsLayerV23 implements GraphicsLayerImpl {
         }
     }
 
-    @Override // androidx.compose.ui.graphics.layer.GraphicsLayerImpl
-    /* renamed from: getBlendMode-0nO6VwU */
+    @Override
     public int mo6026getBlendMode0nO6VwU() {
         return this.blendMode;
     }
 
-    @Override // androidx.compose.ui.graphics.layer.GraphicsLayerImpl
-    /* renamed from: setBlendMode-s9anfk8 */
+    @Override
     public void mo6031setBlendModes9anfk8(int i) {
         if (BlendMode.m5257equalsimpl0(this.blendMode, i)) {
             return;
@@ -204,12 +197,12 @@ public final class GraphicsLayerV23 implements GraphicsLayerImpl {
         }
     }
 
-    @Override // androidx.compose.ui.graphics.layer.GraphicsLayerImpl
+    @Override
     public ColorFilter getColorFilter() {
         return this.colorFilter;
     }
 
-    @Override // androidx.compose.ui.graphics.layer.GraphicsLayerImpl
+    @Override
     public void setColorFilter(ColorFilter colorFilter) {
         this.colorFilter = colorFilter;
         if (colorFilter != null) {
@@ -223,25 +216,23 @@ public final class GraphicsLayerV23 implements GraphicsLayerImpl {
         updateLayerProperties();
     }
 
-    @Override // androidx.compose.ui.graphics.layer.GraphicsLayerImpl
+    @Override
     public float getAlpha() {
         return this.alpha;
     }
 
-    @Override // androidx.compose.ui.graphics.layer.GraphicsLayerImpl
+    @Override
     public void setAlpha(float f) {
         this.alpha = f;
         this.renderNode.setAlpha(f);
     }
 
-    @Override // androidx.compose.ui.graphics.layer.GraphicsLayerImpl
-    /* renamed from: getPivotOffset-F1C5BW0 */
+    @Override
     public long mo6028getPivotOffsetF1C5BW0() {
         return this.pivotOffset;
     }
 
-    @Override // androidx.compose.ui.graphics.layer.GraphicsLayerImpl
-    /* renamed from: setPivotOffset-k-4lQ0M */
+    @Override
     public void mo6034setPivotOffsetk4lQ0M(long j) {
         this.pivotOffset = j;
         if ((9223372034707292159L & j) == InlineClassHelperKt.UnspecifiedPackedFloats) {
@@ -255,69 +246,67 @@ public final class GraphicsLayerV23 implements GraphicsLayerImpl {
         this.renderNode.setPivotY(Float.intBitsToFloat((int) (j & 4294967295L)));
     }
 
-    @Override // androidx.compose.ui.graphics.layer.GraphicsLayerImpl
+    @Override
     public float getScaleX() {
         return this.scaleX;
     }
 
-    @Override // androidx.compose.ui.graphics.layer.GraphicsLayerImpl
+    @Override
     public void setScaleX(float f) {
         this.scaleX = f;
         this.renderNode.setScaleX(f);
     }
 
-    @Override // androidx.compose.ui.graphics.layer.GraphicsLayerImpl
+    @Override
     public float getScaleY() {
         return this.scaleY;
     }
 
-    @Override // androidx.compose.ui.graphics.layer.GraphicsLayerImpl
+    @Override
     public void setScaleY(float f) {
         this.scaleY = f;
         this.renderNode.setScaleY(f);
     }
 
-    @Override // androidx.compose.ui.graphics.layer.GraphicsLayerImpl
+    @Override
     public float getTranslationX() {
         return this.translationX;
     }
 
-    @Override // androidx.compose.ui.graphics.layer.GraphicsLayerImpl
+    @Override
     public void setTranslationX(float f) {
         this.translationX = f;
         this.renderNode.setTranslationX(f);
     }
 
-    @Override // androidx.compose.ui.graphics.layer.GraphicsLayerImpl
+    @Override
     public float getTranslationY() {
         return this.translationY;
     }
 
-    @Override // androidx.compose.ui.graphics.layer.GraphicsLayerImpl
+    @Override
     public void setTranslationY(float f) {
         this.translationY = f;
         this.renderNode.setTranslationY(f);
     }
 
-    @Override // androidx.compose.ui.graphics.layer.GraphicsLayerImpl
+    @Override
     public float getShadowElevation() {
         return this.shadowElevation;
     }
 
-    @Override // androidx.compose.ui.graphics.layer.GraphicsLayerImpl
+    @Override
     public void setShadowElevation(float f) {
         this.shadowElevation = f;
         this.renderNode.setElevation(f);
     }
 
-    @Override // androidx.compose.ui.graphics.layer.GraphicsLayerImpl
-    /* renamed from: getAmbientShadowColor-0d7_KjU */
+    @Override
     public long mo6025getAmbientShadowColor0d7_KjU() {
         return this.ambientShadowColor;
     }
 
-    @Override // androidx.compose.ui.graphics.layer.GraphicsLayerImpl
-    /* renamed from: setAmbientShadowColor-8_81llA */
+    @Override
     public void mo6030setAmbientShadowColor8_81llA(long j) {
         if (Build.VERSION.SDK_INT >= 28) {
             this.ambientShadowColor = j;
@@ -325,14 +314,12 @@ public final class GraphicsLayerV23 implements GraphicsLayerImpl {
         }
     }
 
-    @Override // androidx.compose.ui.graphics.layer.GraphicsLayerImpl
-    /* renamed from: getSpotShadowColor-0d7_KjU */
+    @Override
     public long mo6029getSpotShadowColor0d7_KjU() {
         return this.spotShadowColor;
     }
 
-    @Override // androidx.compose.ui.graphics.layer.GraphicsLayerImpl
-    /* renamed from: setSpotShadowColor-8_81llA */
+    @Override
     public void mo6036setSpotShadowColor8_81llA(long j) {
         if (Build.VERSION.SDK_INT >= 28) {
             this.spotShadowColor = j;
@@ -340,56 +327,56 @@ public final class GraphicsLayerV23 implements GraphicsLayerImpl {
         }
     }
 
-    @Override // androidx.compose.ui.graphics.layer.GraphicsLayerImpl
+    @Override
     public float getRotationX() {
         return this.rotationX;
     }
 
-    @Override // androidx.compose.ui.graphics.layer.GraphicsLayerImpl
+    @Override
     public void setRotationX(float f) {
         this.rotationX = f;
         this.renderNode.setRotationX(f);
     }
 
-    @Override // androidx.compose.ui.graphics.layer.GraphicsLayerImpl
+    @Override
     public float getRotationY() {
         return this.rotationY;
     }
 
-    @Override // androidx.compose.ui.graphics.layer.GraphicsLayerImpl
+    @Override
     public void setRotationY(float f) {
         this.rotationY = f;
         this.renderNode.setRotationY(f);
     }
 
-    @Override // androidx.compose.ui.graphics.layer.GraphicsLayerImpl
+    @Override
     public float getRotationZ() {
         return this.rotationZ;
     }
 
-    @Override // androidx.compose.ui.graphics.layer.GraphicsLayerImpl
+    @Override
     public void setRotationZ(float f) {
         this.rotationZ = f;
         this.renderNode.setRotation(f);
     }
 
-    @Override // androidx.compose.ui.graphics.layer.GraphicsLayerImpl
+    @Override
     public float getCameraDistance() {
         return this.cameraDistance;
     }
 
-    @Override // androidx.compose.ui.graphics.layer.GraphicsLayerImpl
+    @Override
     public void setCameraDistance(float f) {
         this.cameraDistance = f;
         this.renderNode.setCameraDistance(-f);
     }
 
-    @Override // androidx.compose.ui.graphics.layer.GraphicsLayerImpl
+    @Override
     public boolean getClip() {
         return this.clip;
     }
 
-    @Override // androidx.compose.ui.graphics.layer.GraphicsLayerImpl
+    @Override
     public void setClip(boolean z) {
         this.clip = z;
         applyClip();
@@ -411,18 +398,17 @@ public final class GraphicsLayerV23 implements GraphicsLayerImpl {
         }
     }
 
-    @Override // androidx.compose.ui.graphics.layer.GraphicsLayerImpl
+    @Override
     public RenderEffect getRenderEffect() {
         return this.renderEffect;
     }
 
-    @Override // androidx.compose.ui.graphics.layer.GraphicsLayerImpl
+    @Override
     public void setRenderEffect(RenderEffect renderEffect) {
         this.renderEffect = renderEffect;
     }
 
-    @Override // androidx.compose.ui.graphics.layer.GraphicsLayerImpl
-    /* renamed from: setPosition-H0pRuoY */
+    @Override
     public void mo6035setPositionH0pRuoY(int i, int i2, long j) {
         int i3 = (int) (j >> 32);
         int i4 = (int) (4294967295L & j);
@@ -437,8 +423,7 @@ public final class GraphicsLayerV23 implements GraphicsLayerImpl {
         this.size = j;
     }
 
-    @Override // androidx.compose.ui.graphics.layer.GraphicsLayerImpl
-    /* renamed from: setOutline-O0kMr_c */
+    @Override
     public void mo6033setOutlineO0kMr_c(Outline outline, long j) {
         this.outlineSize = j;
         this.renderNode.setOutline(outline);
@@ -446,22 +431,22 @@ public final class GraphicsLayerV23 implements GraphicsLayerImpl {
         applyClip();
     }
 
-    @Override // androidx.compose.ui.graphics.layer.GraphicsLayerImpl
+    @Override
     public boolean isInvalidated() {
         return this.isInvalidated;
     }
 
-    @Override // androidx.compose.ui.graphics.layer.GraphicsLayerImpl
+    @Override
     public void setInvalidated(boolean z) {
         this.isInvalidated = z;
     }
 
-    @Override // androidx.compose.ui.graphics.layer.GraphicsLayerImpl
+    @Override
     public boolean getHasDisplayList() {
         return this.renderNode.isValid();
     }
 
-    @Override // androidx.compose.ui.graphics.layer.GraphicsLayerImpl
+    @Override
     public void record(Density density, LayoutDirection layoutDirection, GraphicsLayer graphicsLayer, Function1<? super DrawScope, Unit> function1) {
         Canvas start = this.renderNode.start(Math.max((int) (this.size >> 32), (int) (this.outlineSize >> 32)), Math.max((int) (this.size & 4294967295L), (int) (this.outlineSize & 4294967295L)));
         try {
@@ -500,14 +485,14 @@ public final class GraphicsLayerV23 implements GraphicsLayerImpl {
         }
     }
 
-    @Override // androidx.compose.ui.graphics.layer.GraphicsLayerImpl
+    @Override
     public void draw(androidx.compose.ui.graphics.Canvas canvas) {
         DisplayListCanvas nativeCanvas = AndroidCanvas_androidKt.getNativeCanvas(canvas);
         Intrinsics.checkNotNull(nativeCanvas, "null cannot be cast to non-null type android.view.DisplayListCanvas");
         nativeCanvas.drawRenderNode(this.renderNode);
     }
 
-    @Override // androidx.compose.ui.graphics.layer.GraphicsLayerImpl
+    @Override
     public Matrix calculateMatrix() {
         Matrix matrix = this.matrix;
         if (matrix == null) {
@@ -518,12 +503,12 @@ public final class GraphicsLayerV23 implements GraphicsLayerImpl {
         return matrix;
     }
 
-    @Override // androidx.compose.ui.graphics.layer.GraphicsLayerImpl
+    @Override
     public void discardDisplayList() {
         discardDisplayListInternal$ui_graphics();
     }
 
-    @Override // androidx.compose.ui.graphics.layer.GraphicsLayerImpl
+    @Override
     public long getLayerId() {
         return this.layerId;
     }
@@ -539,11 +524,9 @@ public final class GraphicsLayerV23 implements GraphicsLayerImpl {
         RenderNodeVerificationHelper24.INSTANCE.discardDisplayList(this.renderNode);
     }
 
-    /* compiled from: GraphicsLayerV23.android.kt */
     @Metadata(d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u001a\u0010\u0004\u001a\u00020\u0005X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0006\u0010\u0007\"\u0004\b\b\u0010\tR\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\f"}, d2 = {"Landroidx/compose/ui/graphics/layer/GraphicsLayerV23$Companion;", "", "<init>", "()V", "testFailCreateRenderNode", "", "getTestFailCreateRenderNode$ui_graphics", "()Z", "setTestFailCreateRenderNode$ui_graphics", "(Z)V", "needToValidateAccess", "Ljava/util/concurrent/atomic/AtomicBoolean;", "ui-graphics"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes2.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

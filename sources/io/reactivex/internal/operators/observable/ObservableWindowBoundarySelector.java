@@ -22,7 +22,6 @@ import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class ObservableWindowBoundarySelector<T, B, V> extends AbstractObservableWithUpstream<T, Observable<T>> {
     final int bufferSize;
     final Function<? super B, ? extends ObservableSource<V>> close;
@@ -35,14 +34,12 @@ public final class ObservableWindowBoundarySelector<T, B, V> extends AbstractObs
         this.bufferSize = i;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     public void subscribeActual(Observer<? super Observable<T>> observer) {
         this.source.subscribe(new WindowBoundaryMainObserver(new SerializedObserver(observer), this.open, this.close, this.bufferSize));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class WindowBoundaryMainObserver<T, B, V> extends QueueDrainObserver<T, Object, Observable<T>> implements Disposable {
+    static final class WindowBoundaryMainObserver<T, B, V> extends QueueDrainObserver<T, Object, Observable<T>> implements Disposable {
         final AtomicReference<Disposable> boundary;
         final int bufferSize;
         final Function<? super B, ? extends ObservableSource<V>> close;
@@ -53,7 +50,7 @@ public final class ObservableWindowBoundarySelector<T, B, V> extends AbstractObs
         final AtomicLong windows;
         final List<UnicastSubject<T>> ws;
 
-        @Override // io.reactivex.internal.observers.QueueDrainObserver, io.reactivex.internal.util.ObservableQueueDrain
+        @Override
         public void accept(Observer<? super Observable<T>> observer, Object obj) {
         }
 
@@ -71,7 +68,7 @@ public final class ObservableWindowBoundarySelector<T, B, V> extends AbstractObs
             atomicLong.lazySet(1L);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -86,7 +83,7 @@ public final class ObservableWindowBoundarySelector<T, B, V> extends AbstractObs
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             if (fastEnter()) {
                 for (UnicastSubject<T> unicastSubject : this.ws) {
@@ -104,7 +101,7 @@ public final class ObservableWindowBoundarySelector<T, B, V> extends AbstractObs
             drainLoop();
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             if (this.done) {
                 RxJavaPlugins.onError(th);
@@ -121,7 +118,7 @@ public final class ObservableWindowBoundarySelector<T, B, V> extends AbstractObs
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;
@@ -142,7 +139,7 @@ public final class ObservableWindowBoundarySelector<T, B, V> extends AbstractObs
             onError(th);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             if (this.stopWindows.compareAndSet(false, true)) {
                 DisposableHelper.dispose(this.boundary);
@@ -152,7 +149,7 @@ public final class ObservableWindowBoundarySelector<T, B, V> extends AbstractObs
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.stopWindows.get();
         }
@@ -245,9 +242,7 @@ public final class ObservableWindowBoundarySelector<T, B, V> extends AbstractObs
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class WindowOperation<T, B> {
+    static final class WindowOperation<T, B> {
         final B open;
         final UnicastSubject<T> w;
 
@@ -257,7 +252,6 @@ public final class ObservableWindowBoundarySelector<T, B, V> extends AbstractObs
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class OperatorWindowBoundaryOpenObserver<T, B> extends DisposableObserver<B> {
         final WindowBoundaryMainObserver<T, B, ?> parent;
 
@@ -265,25 +259,23 @@ public final class ObservableWindowBoundarySelector<T, B, V> extends AbstractObs
             this.parent = windowBoundaryMainObserver;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(B b) {
             this.parent.open(b);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             this.parent.error(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             this.parent.onComplete();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class OperatorWindowBoundaryCloseObserver<T, V> extends DisposableObserver<V> {
+    static final class OperatorWindowBoundaryCloseObserver<T, V> extends DisposableObserver<V> {
         boolean done;
         final WindowBoundaryMainObserver<T, ?, V> parent;
         final UnicastSubject<T> w;
@@ -293,13 +285,13 @@ public final class ObservableWindowBoundarySelector<T, B, V> extends AbstractObs
             this.w = unicastSubject;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(V v) {
             dispose();
             onComplete();
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             if (this.done) {
                 RxJavaPlugins.onError(th);
@@ -309,7 +301,7 @@ public final class ObservableWindowBoundarySelector<T, B, V> extends AbstractObs
             this.parent.error(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;

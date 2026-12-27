@@ -44,7 +44,6 @@ import java.util.ArrayDeque;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.checkerframework.checker.nullness.qual.RequiresNonNull;
-/* loaded from: classes3.dex */
 public final class DefaultAudioSink implements AudioSink {
     private static final int AUDIO_OUTPUT_RETRY_BUFFER_SIZE_THRESHOLD = 1000000;
     private static final int AUDIO_OUTPUT_VOLUME_RAMP_TIME_MS = 20;
@@ -119,17 +118,14 @@ public final class DefaultAudioSink implements AudioSink {
     private long writtenEncodedFrames;
     private long writtenPcmBytes;
 
-    /* loaded from: classes3.dex */
     public interface AudioOffloadSupportProvider {
         AudioOffloadSupport getAudioOffloadSupport(Format format, AudioAttributes audioAttributes);
     }
 
     @Deprecated
-    /* loaded from: classes3.dex */
     public interface AudioProcessorChain extends androidx.media3.common.audio.AudioProcessorChain {
     }
 
-    /* loaded from: classes3.dex */
     public interface AudioTrackBufferSizeProvider {
         public static final AudioTrackBufferSizeProvider DEFAULT = new DefaultAudioTrackBufferSizeProvider.Builder().build();
 
@@ -139,7 +135,6 @@ public final class DefaultAudioSink implements AudioSink {
     @Target({ElementType.TYPE_USE})
     @Documented
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes3.dex */
     public @interface OutputMode {
     }
 
@@ -150,12 +145,11 @@ public final class DefaultAudioSink implements AudioSink {
         return i;
     }
 
-    static /* synthetic */ boolean access$3000() {
+    static boolean access$3000() {
         return hasPendingAudioOutputReleases();
     }
 
     @Deprecated
-    /* loaded from: classes3.dex */
     public interface AudioTrackProvider {
         public static final AudioTrackProvider DEFAULT = new DefaultAudioTrackProvider();
 
@@ -166,7 +160,6 @@ public final class DefaultAudioSink implements AudioSink {
         }
     }
 
-    /* loaded from: classes3.dex */
     public static class DefaultAudioProcessorChain implements AudioProcessorChain {
         private final AudioProcessor[] audioProcessors;
         private final SilenceSkippingAudioProcessor silenceSkippingAudioProcessor;
@@ -186,36 +179,35 @@ public final class DefaultAudioSink implements AudioSink {
             audioProcessorArr2[audioProcessorArr.length + 1] = sonicAudioProcessor;
         }
 
-        @Override // androidx.media3.common.audio.AudioProcessorChain
+        @Override
         public AudioProcessor[] getAudioProcessors() {
             return this.audioProcessors;
         }
 
-        @Override // androidx.media3.common.audio.AudioProcessorChain
+        @Override
         public PlaybackParameters applyPlaybackParameters(PlaybackParameters playbackParameters) {
             this.sonicAudioProcessor.setSpeed(playbackParameters.speed);
             this.sonicAudioProcessor.setPitch(playbackParameters.pitch);
             return playbackParameters;
         }
 
-        @Override // androidx.media3.common.audio.AudioProcessorChain
+        @Override
         public boolean applySkipSilenceEnabled(boolean z) {
             this.silenceSkippingAudioProcessor.setEnabled(z);
             return z;
         }
 
-        @Override // androidx.media3.common.audio.AudioProcessorChain
+        @Override
         public long getMediaDuration(long j) {
             return this.sonicAudioProcessor.isActive() ? this.sonicAudioProcessor.getMediaDuration(j) : j;
         }
 
-        @Override // androidx.media3.common.audio.AudioProcessorChain
+        @Override
         public long getSkippedOutputFrameCount() {
             return this.silenceSkippingAudioProcessor.getSkippedFrames();
         }
     }
 
-    /* loaded from: classes3.dex */
     public static final class Builder {
         private AudioCapabilities audioCapabilities;
         private ExoPlayer.AudioOffloadListener audioOffloadListener;
@@ -356,27 +348,27 @@ public final class DefaultAudioSink implements AudioSink {
         this.virtualDeviceId = (Build.VERSION.SDK_INT < 34 || builder.context == null) ? -1 : getDeviceIdFromContext(builder.context);
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public void setListener(AudioSink.Listener listener) {
         this.listener = listener;
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public void setPlayerId(PlayerId playerId) {
         this.playerId = playerId;
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public void setClock(Clock clock) {
         this.audioOutputProvider.setClock(clock);
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public boolean supportsFormat(Format format) {
         return getFormatSupport(format) != 0;
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public int getFormatSupport(Format format) {
         boolean z;
         if (Util.isEncodingLinearPcm(format.pcmEncoding)) {
@@ -404,7 +396,7 @@ public final class DefaultAudioSink implements AudioSink {
         return 1;
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public AudioOffloadSupport getFormatOffloadSupport(Format format) {
         if (this.offloadDisabledUntilNextConfiguration) {
             return AudioOffloadSupport.DEFAULT_UNSUPPORTED;
@@ -413,7 +405,7 @@ public final class DefaultAudioSink implements AudioSink {
         return new AudioOffloadSupport.Builder().setIsFormatSupported(formatSupport.isFormatSupportedForOffload).setIsGaplessSupported(formatSupport.isGaplessSupportedForOffload).setIsSpeedChangeSupported(formatSupport.isSpeedChangeSupportedForOffload).build();
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public long getCurrentPositionUs(boolean z) {
         if (!isAudioOutputInitialized() || this.startMediaTimeUsNeedsInit) {
             return Long.MIN_VALUE;
@@ -421,7 +413,7 @@ public final class DefaultAudioSink implements AudioSink {
         return applySkipping(applyMediaPositionParameters(Math.min(this.audioOutput.getPositionUs(), this.configuration.framesToDurationUs(getWrittenFrames()))));
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public void configure(Format format, int i, int[] iArr) throws AudioSink.ConfigurationException {
         AudioProcessingPipeline audioProcessingPipeline;
         Format format2;
@@ -540,7 +532,7 @@ public final class DefaultAudioSink implements AudioSink {
         return true;
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public void play() {
         this.playing = true;
         if (isAudioOutputInitialized()) {
@@ -548,12 +540,12 @@ public final class DefaultAudioSink implements AudioSink {
         }
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public void handleDiscontinuity() {
         this.startMediaTimeUsNeedsSync = true;
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public boolean handleBuffer(ByteBuffer byteBuffer, long j, int i) throws AudioSink.InitializationException, AudioSink.WriteException {
         ByteBuffer byteBuffer2 = this.inputBuffer;
         Preconditions.checkArgument(byteBuffer2 == null || byteBuffer == byteBuffer2);
@@ -707,54 +699,55 @@ public final class DefaultAudioSink implements AudioSink {
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:18:0x003a, code lost:
-        r0 = r2.inputBuffer;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:19:0x003c, code lost:
-        if (r0 == null) goto L27;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:21:0x0042, code lost:
-        if (r0.hasRemaining() != false) goto L24;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:23:0x0045, code lost:
-        r2.audioProcessingPipeline.queueInput(r2.inputBuffer);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:32:?, code lost:
-        return;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:34:?, code lost:
-        return;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private void processBuffers(long j) throws AudioSink.WriteException {
-        drainOutputBuffer(j);
-        if (this.outputBuffer != null) {
-            return;
-        }
-        if (!this.audioProcessingPipeline.isOperational()) {
-            ByteBuffer byteBuffer = this.inputBuffer;
-            if (byteBuffer != null) {
-                setOutputBuffer(byteBuffer);
-                drainOutputBuffer(j);
-                return;
-            }
-            return;
-        }
-        while (!this.audioProcessingPipeline.isEnded()) {
-            while (true) {
-                ByteBuffer output = this.audioProcessingPipeline.getOutput();
-                if (!output.hasRemaining()) {
-                    break;
-                }
-                setOutputBuffer(output);
-                drainOutputBuffer(j);
-                if (this.outputBuffer != null) {
-                    return;
-                }
-            }
-        }
+    private void processBuffers(long r3) throws androidx.media3.exoplayer.audio.AudioSink.WriteException {
+        /*
+            r2 = this;
+            r2.drainOutputBuffer(r3)
+            java.nio.ByteBuffer r0 = r2.outputBuffer
+            if (r0 == 0) goto L8
+            goto L4d
+        L8:
+            androidx.media3.common.audio.AudioProcessingPipeline r0 = r2.audioProcessingPipeline
+            boolean r0 = r0.isOperational()
+            if (r0 != 0) goto L1b
+            java.nio.ByteBuffer r0 = r2.inputBuffer
+            if (r0 == 0) goto L4d
+            r2.setOutputBuffer(r0)
+            r2.drainOutputBuffer(r3)
+            return
+        L1b:
+            androidx.media3.common.audio.AudioProcessingPipeline r0 = r2.audioProcessingPipeline
+            boolean r0 = r0.isEnded()
+            if (r0 != 0) goto L4d
+        L23:
+            androidx.media3.common.audio.AudioProcessingPipeline r0 = r2.audioProcessingPipeline
+            java.nio.ByteBuffer r0 = r0.getOutput()
+            boolean r1 = r0.hasRemaining()
+            if (r1 == 0) goto L3a
+            r2.setOutputBuffer(r0)
+            r2.drainOutputBuffer(r3)
+            java.nio.ByteBuffer r0 = r2.outputBuffer
+            if (r0 == 0) goto L23
+            goto L4d
+        L3a:
+            java.nio.ByteBuffer r0 = r2.inputBuffer
+            if (r0 == 0) goto L4d
+            boolean r0 = r0.hasRemaining()
+            if (r0 != 0) goto L45
+            goto L4d
+        L45:
+            androidx.media3.common.audio.AudioProcessingPipeline r0 = r2.audioProcessingPipeline
+            java.nio.ByteBuffer r1 = r2.inputBuffer
+            r0.queueInput(r1)
+            goto L1b
+        L4d:
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.exoplayer.audio.DefaultAudioSink.processBuffers(long):void");
     }
 
     private boolean drainToEndOfStream() throws AudioSink.WriteException {
@@ -775,70 +768,126 @@ public final class DefaultAudioSink implements AudioSink {
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:48:0x00b6  */
-    /* JADX WARN: Removed duplicated region for block: B:51:0x00bd  */
-    /* JADX WARN: Removed duplicated region for block: B:53:0x00c3  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private void drainOutputBuffer(long j) throws AudioSink.WriteException {
-        AudioSink.Listener listener;
-        AudioSink.Listener listener2;
-        if (this.outputBuffer == null || this.writeExceptionPendingExceptionHolder.shouldWaitBeforeRetry()) {
-            return;
-        }
-        int remaining = this.outputBuffer.remaining();
-        try {
-            boolean write = this.audioOutput.write(this.outputBuffer, this.inputBufferAccessUnitCount, j);
-            this.lastFeedElapsedRealtimeMs = SystemClock.elapsedRealtime();
-            this.writeExceptionPendingExceptionHolder.clear();
-            if (this.audioOutput.isOffloadedPlayback()) {
-                if (this.writtenEncodedFrames > 0) {
-                    this.isWaitingForOffloadEndOfStreamHandled = false;
-                }
-                if (this.playing && (listener2 = this.listener) != null && !write && !this.isWaitingForOffloadEndOfStreamHandled) {
-                    listener2.onOffloadBufferFull();
-                }
-            }
-            if (this.configuration.isPcm()) {
-                this.writtenPcmBytes += remaining - this.outputBuffer.remaining();
-            }
-            if (write) {
-                if (!this.configuration.isPcm()) {
-                    Preconditions.checkState(this.outputBuffer == this.inputBuffer);
-                    this.writtenEncodedFrames += this.framesPerEncodedSample * this.inputBufferAccessUnitCount;
-                }
-                this.outputBuffer = null;
-            }
-        } catch (AudioOutput.WriteException e) {
-            if (e.isRecoverable) {
-                if (getWrittenFrames() <= 0) {
-                    if (this.audioOutput.isOffloadedPlayback()) {
-                        maybeDisableOffload();
-                    }
-                }
-                AudioSink.WriteException writeException = new AudioSink.WriteException(e.errorCode, this.configuration.inputFormat, r3);
-                listener = this.listener;
-                if (listener != null) {
-                    listener.onAudioSinkError(writeException);
-                }
-                if (!e.isRecoverable) {
-                    throw writeException;
-                }
-                this.writeExceptionPendingExceptionHolder.throwExceptionIfDeadlineIsReached(writeException);
-                return;
-            }
-            r3 = false;
-            AudioSink.WriteException writeException2 = new AudioSink.WriteException(e.errorCode, this.configuration.inputFormat, r3);
-            listener = this.listener;
-            if (listener != null) {
-            }
-            if (!e.isRecoverable) {
-            }
-        }
+    private void drainOutputBuffer(long r9) throws androidx.media3.exoplayer.audio.AudioSink.WriteException {
+        /*
+            r8 = this;
+            java.nio.ByteBuffer r0 = r8.outputBuffer
+            if (r0 != 0) goto L6
+            goto L89
+        L6:
+            androidx.media3.exoplayer.audio.DefaultAudioSink$PendingExceptionHolder<androidx.media3.exoplayer.audio.AudioSink$WriteException> r0 = r8.writeExceptionPendingExceptionHolder
+            boolean r0 = r0.shouldWaitBeforeRetry()
+            if (r0 == 0) goto L10
+            goto L89
+        L10:
+            java.nio.ByteBuffer r0 = r8.outputBuffer
+            int r0 = r0.remaining()
+            r1 = 0
+            r3 = 1
+            r4 = 0
+            androidx.media3.exoplayer.audio.AudioOutput r5 = r8.audioOutput     // Catch: androidx.media3.exoplayer.audio.AudioOutput.WriteException -> L8a
+            java.nio.ByteBuffer r6 = r8.outputBuffer     // Catch: androidx.media3.exoplayer.audio.AudioOutput.WriteException -> L8a
+            int r7 = r8.inputBufferAccessUnitCount     // Catch: androidx.media3.exoplayer.audio.AudioOutput.WriteException -> L8a
+            boolean r9 = r5.write(r6, r7, r9)     // Catch: androidx.media3.exoplayer.audio.AudioOutput.WriteException -> L8a
+            long r5 = android.os.SystemClock.elapsedRealtime()
+            r8.lastFeedElapsedRealtimeMs = r5
+            androidx.media3.exoplayer.audio.DefaultAudioSink$PendingExceptionHolder<androidx.media3.exoplayer.audio.AudioSink$WriteException> r10 = r8.writeExceptionPendingExceptionHolder
+            r10.clear()
+            androidx.media3.exoplayer.audio.AudioOutput r10 = r8.audioOutput
+            boolean r10 = r10.isOffloadedPlayback()
+            if (r10 == 0) goto L50
+            long r5 = r8.writtenEncodedFrames
+            int r10 = (r5 > r1 ? 1 : (r5 == r1 ? 0 : -1))
+            if (r10 <= 0) goto L3f
+            r8.isWaitingForOffloadEndOfStreamHandled = r4
+        L3f:
+            boolean r10 = r8.playing
+            if (r10 == 0) goto L50
+            androidx.media3.exoplayer.audio.AudioSink$Listener r10 = r8.listener
+            if (r10 == 0) goto L50
+            if (r9 != 0) goto L50
+            boolean r1 = r8.isWaitingForOffloadEndOfStreamHandled
+            if (r1 != 0) goto L50
+            r10.onOffloadBufferFull()
+        L50:
+            androidx.media3.exoplayer.audio.DefaultAudioSink$Configuration r10 = r8.configuration
+            boolean r10 = androidx.media3.exoplayer.audio.DefaultAudioSink.Configuration.access$1700(r10)
+            if (r10 == 0) goto L65
+            long r1 = r8.writtenPcmBytes
+            java.nio.ByteBuffer r10 = r8.outputBuffer
+            int r10 = r10.remaining()
+            int r0 = r0 - r10
+            long r5 = (long) r0
+            long r1 = r1 + r5
+            r8.writtenPcmBytes = r1
+        L65:
+            if (r9 == 0) goto L89
+            androidx.media3.exoplayer.audio.DefaultAudioSink$Configuration r9 = r8.configuration
+            boolean r9 = androidx.media3.exoplayer.audio.DefaultAudioSink.Configuration.access$1700(r9)
+            if (r9 != 0) goto L86
+            java.nio.ByteBuffer r9 = r8.outputBuffer
+            java.nio.ByteBuffer r10 = r8.inputBuffer
+            if (r9 != r10) goto L76
+            goto L77
+        L76:
+            r3 = r4
+        L77:
+            com.google.common.base.Preconditions.checkState(r3)
+            long r9 = r8.writtenEncodedFrames
+            int r0 = r8.framesPerEncodedSample
+            long r0 = (long) r0
+            int r2 = r8.inputBufferAccessUnitCount
+            long r2 = (long) r2
+            long r0 = r0 * r2
+            long r9 = r9 + r0
+            r8.writtenEncodedFrames = r9
+        L86:
+            r9 = 0
+            r8.outputBuffer = r9
+        L89:
+            return
+        L8a:
+            r9 = move-exception
+            boolean r10 = r9.isRecoverable
+            if (r10 == 0) goto La4
+            long r5 = r8.getWrittenFrames()
+            int r10 = (r5 > r1 ? 1 : (r5 == r1 ? 0 : -1))
+            if (r10 <= 0) goto L98
+            goto La5
+        L98:
+            androidx.media3.exoplayer.audio.AudioOutput r10 = r8.audioOutput
+            boolean r10 = r10.isOffloadedPlayback()
+            if (r10 == 0) goto La4
+            r8.maybeDisableOffload()
+            goto La5
+        La4:
+            r3 = r4
+        La5:
+            androidx.media3.exoplayer.audio.AudioSink$WriteException r10 = new androidx.media3.exoplayer.audio.AudioSink$WriteException
+            int r0 = r9.errorCode
+            androidx.media3.exoplayer.audio.DefaultAudioSink$Configuration r1 = r8.configuration
+            androidx.media3.common.Format r1 = androidx.media3.exoplayer.audio.DefaultAudioSink.Configuration.access$1300(r1)
+            r10.<init>(r0, r1, r3)
+            androidx.media3.exoplayer.audio.AudioSink$Listener r0 = r8.listener
+            if (r0 == 0) goto Lb9
+            r0.onAudioSinkError(r10)
+        Lb9:
+            boolean r9 = r9.isRecoverable
+            if (r9 != 0) goto Lc3
+            androidx.media3.exoplayer.audio.DefaultAudioSink$PendingExceptionHolder<androidx.media3.exoplayer.audio.AudioSink$WriteException> r8 = r8.writeExceptionPendingExceptionHolder
+            r8.throwExceptionIfDeadlineIsReached(r10)
+            return
+        Lc3:
+            throw r10
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.exoplayer.audio.DefaultAudioSink.drainOutputBuffer(long):void");
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public void playToEndOfStream() throws AudioSink.WriteException {
         if (!this.handledEndOfStream && isAudioOutputInitialized() && drainToEndOfStream()) {
             playPendingData();
@@ -852,7 +901,7 @@ public final class DefaultAudioSink implements AudioSink {
         }
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public boolean isEnded() {
         if (isAudioOutputInitialized()) {
             return this.handledEndOfStream && !hasPendingData();
@@ -860,7 +909,7 @@ public final class DefaultAudioSink implements AudioSink {
         return true;
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public boolean hasPendingData() {
         if (isAudioOutputInitialized()) {
             return !(Build.VERSION.SDK_INT >= 29 && this.audioOutput.isOffloadedPlayback() && this.handledOffloadOnPresentationEnded) && hasAudioOutputPendingData(getWrittenFrames());
@@ -868,7 +917,7 @@ public final class DefaultAudioSink implements AudioSink {
         return false;
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public void setPlaybackParameters(PlaybackParameters playbackParameters) {
         if (useAudioOutputPlaybackParams()) {
             this.playbackParameters = playbackParameters;
@@ -880,23 +929,23 @@ public final class DefaultAudioSink implements AudioSink {
         setAudioProcessorPlaybackParameters(playbackParameters2);
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public PlaybackParameters getPlaybackParameters() {
         return this.playbackParameters;
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public void setSkipSilenceEnabled(boolean z) {
         this.skipSilenceEnabled = z;
         setAudioProcessorPlaybackParameters(useAudioOutputPlaybackParams() ? PlaybackParameters.DEFAULT : this.playbackParameters);
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public boolean getSkipSilenceEnabled() {
         return this.skipSilenceEnabled;
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public void setAudioAttributes(AudioAttributes audioAttributes) {
         if (this.audioAttributes.equals(audioAttributes)) {
             return;
@@ -908,12 +957,12 @@ public final class DefaultAudioSink implements AudioSink {
         reconfigureAndFlush();
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public AudioAttributes getAudioAttributes() {
         return this.audioAttributes;
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public AudioCapabilities getAudioCapabilities() {
         AudioOutputProvider audioOutputProvider = this.audioOutputProvider;
         if (audioOutputProvider instanceof AudioTrackAudioOutputProvider) {
@@ -922,7 +971,7 @@ public final class DefaultAudioSink implements AudioSink {
         return null;
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public void setAudioSessionId(int i) {
         if (this.pendingAudioSessionIdChangeConfirmation) {
             if (this.audioSessionId != i) {
@@ -937,7 +986,7 @@ public final class DefaultAudioSink implements AudioSink {
         }
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public void setAuxEffectInfo(AuxEffectInfo auxEffectInfo) {
         if (this.auxEffectInfo.equals(auxEffectInfo)) {
             return;
@@ -955,7 +1004,7 @@ public final class DefaultAudioSink implements AudioSink {
         this.auxEffectInfo = auxEffectInfo;
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public void setPreferredDevice(AudioDeviceInfo audioDeviceInfo) {
         this.preferredDevice = audioDeviceInfo;
         AudioOutput audioOutput = this.audioOutput;
@@ -964,7 +1013,7 @@ public final class DefaultAudioSink implements AudioSink {
         }
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public void setVirtualDeviceId(int i) {
         int resolveDefaultVirtualDeviceIds = resolveDefaultVirtualDeviceIds(i);
         if (this.virtualDeviceId == resolveDefaultVirtualDeviceIds) {
@@ -974,7 +1023,7 @@ public final class DefaultAudioSink implements AudioSink {
         reconfigureAndFlush();
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public long getAudioTrackBufferSizeUs() {
         if (isAudioOutputInitialized()) {
             if (!this.configuration.isPcm()) {
@@ -985,7 +1034,7 @@ public final class DefaultAudioSink implements AudioSink {
         return C.TIME_UNSET;
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public void enableTunnelingV21() {
         Preconditions.checkState(this.externalAudioSessionIdProvided);
         if (this.tunneling) {
@@ -995,7 +1044,7 @@ public final class DefaultAudioSink implements AudioSink {
         reconfigureAndFlush();
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public void disableTunneling() {
         if (this.tunneling) {
             this.tunneling = false;
@@ -1003,13 +1052,13 @@ public final class DefaultAudioSink implements AudioSink {
         }
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public void setOffloadMode(int i) {
         Preconditions.checkState(Build.VERSION.SDK_INT >= 29);
         this.offloadMode = i;
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public void setOffloadDelayPadding(int i, int i2) {
         Configuration configuration;
         AudioOutput audioOutput = this.audioOutput;
@@ -1019,7 +1068,7 @@ public final class DefaultAudioSink implements AudioSink {
         this.audioOutput.setOffloadDelayPadding(i, i2);
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public void setAudioOutputProvider(AudioOutputProvider audioOutputProvider) {
         if (audioOutputProvider.equals(this.audioOutputProvider)) {
             return;
@@ -1033,7 +1082,7 @@ public final class DefaultAudioSink implements AudioSink {
         reconfigureAndFlush();
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public void setVolume(float f) {
         if (this.volume != f) {
             this.volume = f;
@@ -1047,7 +1096,7 @@ public final class DefaultAudioSink implements AudioSink {
         }
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public void pause() {
         this.playing = false;
         if (isAudioOutputInitialized()) {
@@ -1055,7 +1104,7 @@ public final class DefaultAudioSink implements AudioSink {
         }
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public void flush() {
         if (isAudioOutputInitialized()) {
             resetSinkStateForFlush();
@@ -1079,7 +1128,7 @@ public final class DefaultAudioSink implements AudioSink {
         }
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public void reset() {
         flush();
         UnmodifiableIterator<AudioProcessor> it = this.availableAudioProcessors.iterator();
@@ -1096,7 +1145,7 @@ public final class DefaultAudioSink implements AudioSink {
         this.offloadDisabledUntilNextConfiguration = false;
     }
 
-    @Override // androidx.media3.exoplayer.audio.AudioSink
+    @Override
     public void release() {
         this.audioOutputProvider.release();
     }
@@ -1222,8 +1271,8 @@ public final class DefaultAudioSink implements AudioSink {
             this.reportSkippedSilenceHandler = new Handler(Looper.myLooper());
         }
         this.reportSkippedSilenceHandler.removeCallbacksAndMessages(null);
-        this.reportSkippedSilenceHandler.postDelayed(new Runnable() { // from class: androidx.media3.exoplayer.audio.DefaultAudioSink$$ExternalSyntheticLambda1
-            @Override // java.lang.Runnable
+        this.reportSkippedSilenceHandler.postDelayed(new Runnable() {
+            @Override
             public final void run() {
                 DefaultAudioSink.this.maybeReportSkippedSilence();
             }
@@ -1252,8 +1301,8 @@ public final class DefaultAudioSink implements AudioSink {
         if (this.audioOutputProviderListener != null || this.context == null) {
             return;
         }
-        AudioOutputProvider.Listener listener = new AudioOutputProvider.Listener() { // from class: androidx.media3.exoplayer.audio.DefaultAudioSink$$ExternalSyntheticLambda0
-            @Override // androidx.media3.exoplayer.audio.AudioOutputProvider.Listener
+        AudioOutputProvider.Listener listener = new AudioOutputProvider.Listener() {
+            @Override
             public final void onFormatSupportChanged() {
                 DefaultAudioSink.this.m8908x5f4a2db();
             }
@@ -1262,9 +1311,7 @@ public final class DefaultAudioSink implements AudioSink {
         this.audioOutputProvider.addListener(listener);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$maybeAddAudioOutputProviderListener$0$androidx-media3-exoplayer-audio-DefaultAudioSink  reason: not valid java name */
-    public /* synthetic */ void m8908x5f4a2db() {
+    void m8908x5f4a2db() {
         AudioSink.Listener listener = this.listener;
         if (listener != null) {
             listener.onAudioCapabilitiesChanged();
@@ -1279,22 +1326,6 @@ public final class DefaultAudioSink implements AudioSink {
         return new AudioOutputProvider.FormatConfig.Builder(format).setAudioAttributes(this.audioAttributes).setEnableHighResolutionPcmOutput(this.enableFloatOutput).setEnablePlaybackParameters(this.preferAudioOutputPlaybackParameters).setEnableOffload(this.offloadMode != 0).setPreferredDevice(this.preferredDevice).setAudioSessionId(this.audioSessionId).setEnableTunneling(this.tunneling).setPreferredBufferSize(i).setVirtualDeviceId(this.virtualDeviceId).build();
     }
 
-    /*  JADX ERROR: JadxRuntimeException in pass: RegionMakerVisitor
-        jadx.core.utils.exceptions.JadxRuntimeException: Failed to find switch 'out' block
-        	at jadx.core.dex.visitors.regions.RegionMaker.processSwitch(RegionMaker.java:817)
-        	at jadx.core.dex.visitors.regions.RegionMaker.traverse(RegionMaker.java:160)
-        	at jadx.core.dex.visitors.regions.RegionMaker.makeRegion(RegionMaker.java:94)
-        	at jadx.core.dex.visitors.regions.RegionMaker.processSwitch(RegionMaker.java:856)
-        	at jadx.core.dex.visitors.regions.RegionMaker.traverse(RegionMaker.java:160)
-        	at jadx.core.dex.visitors.regions.RegionMaker.makeRegion(RegionMaker.java:94)
-        	at jadx.core.dex.visitors.regions.RegionMaker.processIf(RegionMaker.java:730)
-        	at jadx.core.dex.visitors.regions.RegionMaker.traverse(RegionMaker.java:155)
-        	at jadx.core.dex.visitors.regions.RegionMaker.makeRegion(RegionMaker.java:94)
-        	at jadx.core.dex.visitors.regions.RegionMaker.processIf(RegionMaker.java:730)
-        	at jadx.core.dex.visitors.regions.RegionMaker.traverse(RegionMaker.java:155)
-        	at jadx.core.dex.visitors.regions.RegionMaker.makeRegion(RegionMaker.java:94)
-        	at jadx.core.dex.visitors.regions.RegionMakerVisitor.visit(RegionMakerVisitor.java:52)
-        */
     static int getFramesPerEncodedSample(int r2, java.nio.ByteBuffer r3) {
         /*
             r0 = 20
@@ -1338,7 +1369,7 @@ public final class DefaultAudioSink implements AudioSink {
         L2b:
             return r0
         L2c:
-            r2 = 512(0x200, float:7.175E-43)
+            r2 = 512(0x200, float:7.17E-43)
             return r2
         L2f:
             int r2 = androidx.media3.extractor.Ac3Util.findTrueHdSyncframeOffset(r3)
@@ -1411,44 +1442,42 @@ public final class DefaultAudioSink implements AudioSink {
         return resolveDefaultVirtualDeviceIds(context.getDeviceId());
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public final class AudioOutputListener implements AudioOutput.Listener {
+    private final class AudioOutputListener implements AudioOutput.Listener {
         private final AudioOutputProvider.OutputConfig outputConfig;
 
         private AudioOutputListener(AudioOutputProvider.OutputConfig outputConfig) {
             this.outputConfig = outputConfig;
         }
 
-        @Override // androidx.media3.exoplayer.audio.AudioOutput.Listener
+        @Override
         public void onPositionAdvancing(long j) {
             if (equals(DefaultAudioSink.this.audioOutputListener) && DefaultAudioSink.this.listener != null) {
                 DefaultAudioSink.this.listener.onPositionAdvancing(j);
             }
         }
 
-        @Override // androidx.media3.exoplayer.audio.AudioOutput.Listener
+        @Override
         public void onOffloadDataRequest() {
             if (equals(DefaultAudioSink.this.audioOutputListener) && DefaultAudioSink.this.listener != null && DefaultAudioSink.this.playing) {
                 DefaultAudioSink.this.listener.onOffloadBufferEmptying();
             }
         }
 
-        @Override // androidx.media3.exoplayer.audio.AudioOutput.Listener
+        @Override
         public void onOffloadPresentationEnded() {
             if (equals(DefaultAudioSink.this.audioOutputListener) && DefaultAudioSink.this.stoppedAudioOutput) {
                 DefaultAudioSink.this.handledOffloadOnPresentationEnded = true;
             }
         }
 
-        @Override // androidx.media3.exoplayer.audio.AudioOutput.Listener
+        @Override
         public void onUnderrun() {
             if (equals(DefaultAudioSink.this.audioOutputListener) && DefaultAudioSink.this.listener != null) {
                 DefaultAudioSink.this.listener.onUnderrun(DefaultAudioSink.this.configuration.outputConfig.bufferSize, Util.usToMs(DefaultAudioSink.this.configuration.outputPcmFrameSize != -1 ? Util.sampleCountToDurationUs(DefaultAudioSink.this.configuration.outputConfig.bufferSize / DefaultAudioSink.this.configuration.outputPcmFrameSize, ((AudioOutput) Preconditions.checkNotNull(DefaultAudioSink.this.audioOutput)).getSampleRate()) : C.TIME_UNSET), SystemClock.elapsedRealtime() - DefaultAudioSink.this.lastFeedElapsedRealtimeMs);
             }
         }
 
-        @Override // androidx.media3.exoplayer.audio.AudioOutput.Listener
+        @Override
         public void onReleased() {
             DefaultAudioSink.pendingReleaseCount.getAndDecrement();
             if (DefaultAudioSink.this.listener != null) {
@@ -1457,9 +1486,7 @@ public final class DefaultAudioSink implements AudioSink {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class MediaPositionParameters {
+    private static final class MediaPositionParameters {
         public final long audioOutputPositionUs;
         public long mediaPositionDriftUs;
         public final long mediaTimeUs;
@@ -1472,9 +1499,7 @@ public final class DefaultAudioSink implements AudioSink {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class Configuration {
+    private static final class Configuration {
         private final Format afterProcessingInputFormat;
         private final AudioProcessingPipeline audioProcessingPipeline;
         private final Format inputFormat;
@@ -1491,35 +1516,28 @@ public final class DefaultAudioSink implements AudioSink {
             this.audioProcessingPipeline = audioProcessingPipeline;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public Configuration copyWithOutputConfig(AudioOutputProvider.OutputConfig outputConfig) {
             return new Configuration(this.inputFormat, this.afterProcessingInputFormat, this.inputPcmFrameSize, this.outputPcmFrameSize, outputConfig, this.audioProcessingPipeline);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public long inputFramesToDurationUs(long j) {
             return Util.sampleCountToDurationUs(j, this.inputFormat.sampleRate);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public long framesToDurationUs(long j) {
             return Util.sampleCountToDurationUs(j, this.outputConfig.sampleRate);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public AudioSink.AudioTrackConfig buildAudioTrackConfig() {
             return new AudioSink.AudioTrackConfig(this.outputConfig.encoding, this.outputConfig.sampleRate, this.outputConfig.channelMask, this.outputConfig.isTunneling, this.outputConfig.isOffload, this.outputConfig.bufferSize);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public boolean isPcm() {
             return Objects.equals(this.inputFormat.sampleMimeType, MimeTypes.AUDIO_RAW);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class PendingExceptionHolder<T extends Exception> {
+    private static final class PendingExceptionHolder<T extends Exception> {
         private static final int RETRY_DELAY_MS = 50;
         private static final int RETRY_DURATION_MS = 200;
         private T pendingException;
@@ -1561,7 +1579,6 @@ public final class DefaultAudioSink implements AudioSink {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void maybeReportSkippedSilence() {
         if (this.accumulatedSkippedSilenceDurationUs >= 300000) {
             this.listener.onSilenceSkipped();

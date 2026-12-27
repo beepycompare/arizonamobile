@@ -12,7 +12,6 @@ import io.reactivex.observers.LambdaConsumerIntrospection;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.atomic.AtomicReference;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class BoundedSubscriber<T> extends AtomicReference<Subscription> implements FlowableSubscriber<T>, Subscription, Disposable, LambdaConsumerIntrospection {
     private static final long serialVersionUID = -7251123623727029452L;
     final int bufferSize;
@@ -32,7 +31,7 @@ public final class BoundedSubscriber<T> extends AtomicReference<Subscription> im
         this.limit = i - (i >> 2);
     }
 
-    @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+    @Override
     public void onSubscribe(Subscription subscription) {
         if (SubscriptionHelper.setOnce(this, subscription)) {
             try {
@@ -45,7 +44,7 @@ public final class BoundedSubscriber<T> extends AtomicReference<Subscription> im
         }
     }
 
-    @Override // org.reactivestreams.Subscriber
+    @Override
     public void onNext(T t) {
         if (isDisposed()) {
             return;
@@ -66,7 +65,7 @@ public final class BoundedSubscriber<T> extends AtomicReference<Subscription> im
         }
     }
 
-    @Override // org.reactivestreams.Subscriber
+    @Override
     public void onError(Throwable th) {
         if (get() != SubscriptionHelper.CANCELLED) {
             lazySet(SubscriptionHelper.CANCELLED);
@@ -82,7 +81,7 @@ public final class BoundedSubscriber<T> extends AtomicReference<Subscription> im
         RxJavaPlugins.onError(th);
     }
 
-    @Override // org.reactivestreams.Subscriber
+    @Override
     public void onComplete() {
         if (get() != SubscriptionHelper.CANCELLED) {
             lazySet(SubscriptionHelper.CANCELLED);
@@ -95,27 +94,27 @@ public final class BoundedSubscriber<T> extends AtomicReference<Subscription> im
         }
     }
 
-    @Override // io.reactivex.disposables.Disposable
+    @Override
     public void dispose() {
         cancel();
     }
 
-    @Override // io.reactivex.disposables.Disposable
+    @Override
     public boolean isDisposed() {
         return get() == SubscriptionHelper.CANCELLED;
     }
 
-    @Override // org.reactivestreams.Subscription
+    @Override
     public void request(long j) {
         get().request(j);
     }
 
-    @Override // org.reactivestreams.Subscription
+    @Override
     public void cancel() {
         SubscriptionHelper.cancel(this);
     }
 
-    @Override // io.reactivex.observers.LambdaConsumerIntrospection
+    @Override
     public boolean hasCustomOnError() {
         return this.onError != Functions.ON_ERROR_MISSING;
     }

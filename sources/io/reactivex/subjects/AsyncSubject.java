@@ -9,7 +9,6 @@ import io.reactivex.internal.observers.DeferredScalarDisposable;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.Arrays;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class AsyncSubject<T> extends Subject<T> {
     static final AsyncDisposable[] EMPTY = new AsyncDisposable[0];
     static final AsyncDisposable[] TERMINATED = new AsyncDisposable[0];
@@ -25,14 +24,14 @@ public final class AsyncSubject<T> extends Subject<T> {
     AsyncSubject() {
     }
 
-    @Override // io.reactivex.Observer
+    @Override
     public void onSubscribe(Disposable disposable) {
         if (this.subscribers.get() == TERMINATED) {
             disposable.dispose();
         }
     }
 
-    @Override // io.reactivex.Observer
+    @Override
     public void onNext(T t) {
         ObjectHelper.requireNonNull(t, "onNext called with null. Null values are generally not allowed in 2.x operators and sources.");
         if (this.subscribers.get() == TERMINATED) {
@@ -41,7 +40,7 @@ public final class AsyncSubject<T> extends Subject<T> {
         this.value = t;
     }
 
-    @Override // io.reactivex.Observer
+    @Override
     public void onError(Throwable th) {
         ObjectHelper.requireNonNull(th, "onError called with null. Null values are generally not allowed in 2.x operators and sources.");
         AsyncDisposable<T>[] asyncDisposableArr = this.subscribers.get();
@@ -58,7 +57,7 @@ public final class AsyncSubject<T> extends Subject<T> {
         }
     }
 
-    @Override // io.reactivex.Observer
+    @Override
     public void onComplete() {
         AsyncDisposable<T>[] asyncDisposableArr = this.subscribers.get();
         AsyncDisposable<T>[] asyncDisposableArr2 = TERMINATED;
@@ -83,22 +82,22 @@ public final class AsyncSubject<T> extends Subject<T> {
         }
     }
 
-    @Override // io.reactivex.subjects.Subject
+    @Override
     public boolean hasObservers() {
         return this.subscribers.get().length != 0;
     }
 
-    @Override // io.reactivex.subjects.Subject
+    @Override
     public boolean hasThrowable() {
         return this.subscribers.get() == TERMINATED && this.error != null;
     }
 
-    @Override // io.reactivex.subjects.Subject
+    @Override
     public boolean hasComplete() {
         return this.subscribers.get() == TERMINATED && this.error == null;
     }
 
-    @Override // io.reactivex.subjects.Subject
+    @Override
     public Throwable getThrowable() {
         if (this.subscribers.get() == TERMINATED) {
             return this.error;
@@ -106,7 +105,7 @@ public final class AsyncSubject<T> extends Subject<T> {
         return null;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     protected void subscribeActual(Observer<? super T> observer) {
         AsyncDisposable<T> asyncDisposable = new AsyncDisposable<>(observer, this);
         observer.onSubscribe(asyncDisposable);
@@ -216,9 +215,7 @@ public final class AsyncSubject<T> extends Subject<T> {
         return tArr;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class AsyncDisposable<T> extends DeferredScalarDisposable<T> {
+    static final class AsyncDisposable<T> extends DeferredScalarDisposable<T> {
         private static final long serialVersionUID = 5629876084736248016L;
         final AsyncSubject<T> parent;
 
@@ -227,7 +224,7 @@ public final class AsyncSubject<T> extends Subject<T> {
             this.parent = asyncSubject;
         }
 
-        @Override // io.reactivex.internal.observers.DeferredScalarDisposable, io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             if (super.tryDispose()) {
                 this.parent.remove(this);

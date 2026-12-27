@@ -1,21 +1,18 @@
 package io.appmetrica.analytics.impl;
-/* loaded from: classes5.dex */
-public final class S3 implements InterfaceC0610tj {
+public final class S3 implements InterfaceC0611tj {
+    public final C0763zf f761a;
 
-    /* renamed from: a  reason: collision with root package name */
-    public final C0762zf f762a;
-
-    public S3(C0762zf c0762zf) {
-        this.f762a = c0762zf;
+    public S3(C0763zf c0763zf) {
+        this.f761a = c0763zf;
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0610tj
+    @Override
     public final boolean a() {
-        return this.f762a.j();
+        return this.f761a.j();
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0610tj
+    @Override
     public final void b() {
-        this.f762a.g();
+        this.f761a.g();
     }
 }

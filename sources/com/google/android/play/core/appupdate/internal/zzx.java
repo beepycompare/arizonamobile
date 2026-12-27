@@ -19,8 +19,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicInteger;
-/* compiled from: com.google.android.play:app-update@@2.1.0 */
-/* loaded from: classes4.dex */
 public final class zzx {
     private static final Map zza = new HashMap();
     private final Context zzb;
@@ -33,8 +31,8 @@ public final class zzx {
     private final List zze = new ArrayList();
     private final Set zzf = new HashSet();
     private final Object zzg = new Object();
-    private final IBinder.DeathRecipient zzk = new IBinder.DeathRecipient() { // from class: com.google.android.play.core.appupdate.internal.zzp
-        @Override // android.os.IBinder.DeathRecipient
+    private final IBinder.DeathRecipient zzk = new IBinder.DeathRecipient() {
+        @Override
         public final void binderDied() {
             zzx.zzj(zzx.this);
         }
@@ -50,7 +48,7 @@ public final class zzx {
         this.zzo = zzlVar;
     }
 
-    public static /* synthetic */ void zzj(zzx zzxVar) {
+    public static void zzj(zzx zzxVar) {
         zzxVar.zzc.zzd("reportBinderDeath", new Object[0]);
         zzs zzsVar = (zzs) zzxVar.zzj.get();
         if (zzsVar == null) {
@@ -68,17 +66,17 @@ public final class zzx {
         }
     }
 
-    public static /* bridge */ /* synthetic */ void zzn(zzx zzxVar, final TaskCompletionSource taskCompletionSource) {
+    static void zzn(zzx zzxVar, final TaskCompletionSource taskCompletionSource) {
         zzxVar.zzf.add(taskCompletionSource);
-        taskCompletionSource.getTask().addOnCompleteListener(new OnCompleteListener() { // from class: com.google.android.play.core.appupdate.internal.zzo
-            @Override // com.google.android.gms.tasks.OnCompleteListener
+        taskCompletionSource.getTask().addOnCompleteListener(new OnCompleteListener() {
+            @Override
             public final void onComplete(Task task) {
                 zzx.this.zzt(taskCompletionSource, task);
             }
         });
     }
 
-    public static /* bridge */ /* synthetic */ void zzq(zzx zzxVar) {
+    static void zzq(zzx zzxVar) {
         zzxVar.zzc.zzd("linkToDeath", new Object[0]);
         try {
             zzxVar.zzn.asBinder().linkToDeath(zzxVar.zzk, 0);
@@ -87,7 +85,7 @@ public final class zzx {
         }
     }
 
-    public static /* bridge */ /* synthetic */ void zzr(zzx zzxVar) {
+    static void zzr(zzx zzxVar) {
         zzxVar.zzc.zzd("unlinkToDeath", new Object[0]);
         zzxVar.zzn.asBinder().unlinkToDeath(zzxVar.zzk, 0);
     }
@@ -121,7 +119,7 @@ public final class zzx {
         zzc().post(new zzq(this, zznVar.zzb(), taskCompletionSource, zznVar));
     }
 
-    public final /* synthetic */ void zzt(TaskCompletionSource taskCompletionSource, Task task) {
+    final void zzt(TaskCompletionSource taskCompletionSource, Task task) {
         synchronized (this.zzg) {
             this.zzf.remove(taskCompletionSource);
         }
@@ -138,7 +136,7 @@ public final class zzx {
         return new RemoteException(String.valueOf(this.zzd).concat(" : Binder has died."));
     }
 
-    public static /* bridge */ /* synthetic */ void zzp(zzx zzxVar, zzn zznVar) {
+    static void zzp(zzx zzxVar, zzn zznVar) {
         if (zzxVar.zzn != null || zzxVar.zzh) {
             if (zzxVar.zzh) {
                 zzxVar.zzc.zzd("Waiting to bind to the service.", new Object[0]);

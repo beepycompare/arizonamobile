@@ -1,25 +1,24 @@
 package androidx.transition;
 
 import androidx.transition.Transition;
-/* loaded from: classes3.dex */
 public class TransitionListenerAdapter implements Transition.TransitionListener {
-    @Override // androidx.transition.Transition.TransitionListener
+    @Override
     public void onTransitionCancel(Transition transition) {
     }
 
-    @Override // androidx.transition.Transition.TransitionListener
+    @Override
     public void onTransitionEnd(Transition transition) {
     }
 
-    @Override // androidx.transition.Transition.TransitionListener
+    @Override
     public void onTransitionPause(Transition transition) {
     }
 
-    @Override // androidx.transition.Transition.TransitionListener
+    @Override
     public void onTransitionResume(Transition transition) {
     }
 
-    @Override // androidx.transition.Transition.TransitionListener
+    @Override
     public void onTransitionStart(Transition transition) {
     }
 }

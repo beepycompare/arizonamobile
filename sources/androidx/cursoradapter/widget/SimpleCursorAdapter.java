@@ -6,7 +6,6 @@ import android.net.Uri;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
-/* loaded from: classes2.dex */
 public class SimpleCursorAdapter extends ResourceCursorAdapter {
     private CursorToStringConverter mCursorToStringConverter;
     protected int[] mFrom;
@@ -15,12 +14,10 @@ public class SimpleCursorAdapter extends ResourceCursorAdapter {
     protected int[] mTo;
     private ViewBinder mViewBinder;
 
-    /* loaded from: classes2.dex */
     public interface CursorToStringConverter {
         CharSequence convertToString(Cursor cursor);
     }
 
-    /* loaded from: classes2.dex */
     public interface ViewBinder {
         boolean setViewValue(View view, Cursor cursor, int i);
     }
@@ -42,7 +39,7 @@ public class SimpleCursorAdapter extends ResourceCursorAdapter {
         findColumns(cursor, strArr);
     }
 
-    @Override // androidx.cursoradapter.widget.CursorAdapter
+    @Override
     public void bindView(View view, Context context, Cursor cursor) {
         ViewBinder viewBinder = this.mViewBinder;
         int[] iArr = this.mTo;
@@ -106,7 +103,7 @@ public class SimpleCursorAdapter extends ResourceCursorAdapter {
         this.mCursorToStringConverter = cursorToStringConverter;
     }
 
-    @Override // androidx.cursoradapter.widget.CursorAdapter, androidx.cursoradapter.widget.CursorFilter.CursorFilterClient
+    @Override
     public CharSequence convertToString(Cursor cursor) {
         CursorToStringConverter cursorToStringConverter = this.mCursorToStringConverter;
         if (cursorToStringConverter != null) {
@@ -134,7 +131,7 @@ public class SimpleCursorAdapter extends ResourceCursorAdapter {
         this.mFrom = null;
     }
 
-    @Override // androidx.cursoradapter.widget.CursorAdapter
+    @Override
     public Cursor swapCursor(Cursor cursor) {
         findColumns(cursor, this.mOriginalFrom);
         return super.swapCursor(cursor);

@@ -1,7 +1,6 @@
 package com.google.android.datatransport.cct.internal;
 
 import com.google.android.datatransport.cct.internal.ComplianceData;
-/* loaded from: classes4.dex */
 final class AutoValue_ComplianceData extends ComplianceData {
     private final ExternalPrivacyContext privacyContext;
     private final ComplianceData.ProductIdOrigin productIdOrigin;
@@ -11,12 +10,12 @@ final class AutoValue_ComplianceData extends ComplianceData {
         this.productIdOrigin = productIdOrigin;
     }
 
-    @Override // com.google.android.datatransport.cct.internal.ComplianceData
+    @Override
     public ExternalPrivacyContext getPrivacyContext() {
         return this.privacyContext;
     }
 
-    @Override // com.google.android.datatransport.cct.internal.ComplianceData
+    @Override
     public ComplianceData.ProductIdOrigin getProductIdOrigin() {
         return this.productIdOrigin;
     }
@@ -49,24 +48,26 @@ final class AutoValue_ComplianceData extends ComplianceData {
         return hashCode ^ (productIdOrigin != null ? productIdOrigin.hashCode() : 0);
     }
 
-    /* loaded from: classes4.dex */
     static final class Builder extends ComplianceData.Builder {
         private ExternalPrivacyContext privacyContext;
         private ComplianceData.ProductIdOrigin productIdOrigin;
 
-        @Override // com.google.android.datatransport.cct.internal.ComplianceData.Builder
+        Builder() {
+        }
+
+        @Override
         public ComplianceData.Builder setPrivacyContext(ExternalPrivacyContext externalPrivacyContext) {
             this.privacyContext = externalPrivacyContext;
             return this;
         }
 
-        @Override // com.google.android.datatransport.cct.internal.ComplianceData.Builder
+        @Override
         public ComplianceData.Builder setProductIdOrigin(ComplianceData.ProductIdOrigin productIdOrigin) {
             this.productIdOrigin = productIdOrigin;
             return this;
         }
 
-        @Override // com.google.android.datatransport.cct.internal.ComplianceData.Builder
+        @Override
         public ComplianceData build() {
             return new AutoValue_ComplianceData(this.privacyContext, this.productIdOrigin);
         }

@@ -8,15 +8,14 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.atomic.AtomicInteger;
-/* loaded from: classes.dex */
 public class DefaultTaskExecutor extends TaskExecutor {
     private volatile Handler mMainHandler;
     private final Object mLock = new Object();
-    private final ExecutorService mDiskIO = Executors.newFixedThreadPool(4, new ThreadFactory() { // from class: androidx.arch.core.executor.DefaultTaskExecutor.1
+    private final ExecutorService mDiskIO = Executors.newFixedThreadPool(4, new ThreadFactory() {
         private static final String THREAD_NAME_STEM = "arch_disk_io_";
         private final AtomicInteger mThreadId = new AtomicInteger(0);
 
-        @Override // java.util.concurrent.ThreadFactory
+        @Override
         public Thread newThread(Runnable runnable) {
             Thread thread = new Thread(runnable);
             thread.setName(THREAD_NAME_STEM + this.mThreadId.getAndIncrement());
@@ -24,12 +23,12 @@ public class DefaultTaskExecutor extends TaskExecutor {
         }
     });
 
-    @Override // androidx.arch.core.executor.TaskExecutor
+    @Override
     public void executeOnDiskIO(Runnable runnable) {
         this.mDiskIO.execute(runnable);
     }
 
-    @Override // androidx.arch.core.executor.TaskExecutor
+    @Override
     public void postToMainThread(Runnable runnable) {
         if (this.mMainHandler == null) {
             synchronized (this.mLock) {
@@ -41,7 +40,7 @@ public class DefaultTaskExecutor extends TaskExecutor {
         this.mMainHandler.post(runnable);
     }
 
-    @Override // androidx.arch.core.executor.TaskExecutor
+    @Override
     public boolean isMainThread() {
         return Looper.getMainLooper().getThread() == Thread.currentThread();
     }
@@ -59,9 +58,7 @@ public class DefaultTaskExecutor extends TaskExecutor {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes.dex */
-    public static class Api28Impl {
+    private static class Api28Impl {
         private Api28Impl() {
         }
 

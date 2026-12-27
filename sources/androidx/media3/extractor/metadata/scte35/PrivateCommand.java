@@ -1,7 +1,6 @@
 package androidx.media3.extractor.metadata.scte35;
 
 import androidx.media3.common.util.ParsableByteArray;
-/* loaded from: classes3.dex */
 public final class PrivateCommand extends SpliceCommand {
     public final byte[] commandBytes;
     public final long identifier;
@@ -13,8 +12,7 @@ public final class PrivateCommand extends SpliceCommand {
         this.commandBytes = bArr;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static PrivateCommand parseFromSection(ParsableByteArray parsableByteArray, int i, long j) {
+    static PrivateCommand parseFromSection(ParsableByteArray parsableByteArray, int i, long j) {
         long readUnsignedInt = parsableByteArray.readUnsignedInt();
         int i2 = i - 4;
         byte[] bArr = new byte[i2];
@@ -22,7 +20,7 @@ public final class PrivateCommand extends SpliceCommand {
         return new PrivateCommand(readUnsignedInt, bArr, j);
     }
 
-    @Override // androidx.media3.extractor.metadata.scte35.SpliceCommand
+    @Override
     public String toString() {
         return "SCTE-35 PrivateCommand { ptsAdjustment=" + this.ptsAdjustment + ", identifier= " + this.identifier + " }";
     }

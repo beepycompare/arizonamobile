@@ -6,12 +6,9 @@ import kotlin.Metadata;
 import kotlin.coroutines.Continuation;
 import kotlin.coroutines.jvm.internal.ContinuationImpl;
 import kotlin.coroutines.jvm.internal.DebugMetadata;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: RealImageLoader.kt */
 @Metadata(k = 3, mv = {2, 2, 0}, xi = 48)
 @DebugMetadata(c = "coil3.RealImageLoader", f = "RealImageLoader.kt", i = {0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2}, l = {117, TsExtractor.TS_STREAM_TYPE_AC3, 133}, m = "execute", n = {"initialRequest", "requestDelegate", "request", "eventListener", ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "initialRequest", "requestDelegate", "request", "eventListener", "cachedPlaceholder", "sizeResolver", ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "initialRequest", "requestDelegate", "request", "eventListener", "cachedPlaceholder", "sizeResolver", "size", ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY}, s = {"L$0", "L$1", "L$2", "L$3", "I$0", "L$0", "L$1", "L$2", "L$3", "L$4", "L$5", "I$0", "L$0", "L$1", "L$2", "L$3", "L$4", "L$5", "L$6", "I$0"})
-/* loaded from: classes3.dex */
-public final class RealImageLoader$execute$3 extends ContinuationImpl {
+final class RealImageLoader$execute$3 extends ContinuationImpl {
     int I$0;
     Object L$0;
     Object L$1;
@@ -21,17 +18,15 @@ public final class RealImageLoader$execute$3 extends ContinuationImpl {
     Object L$5;
     Object L$6;
     int label;
-    /* synthetic */ Object result;
-    final /* synthetic */ RealImageLoader this$0;
+    Object result;
+    final RealImageLoader this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public RealImageLoader$execute$3(RealImageLoader realImageLoader, Continuation<? super RealImageLoader$execute$3> continuation) {
+    RealImageLoader$execute$3(RealImageLoader realImageLoader, Continuation<? super RealImageLoader$execute$3> continuation) {
         super(continuation);
         this.this$0 = realImageLoader;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         Object execute;
         this.result = obj;

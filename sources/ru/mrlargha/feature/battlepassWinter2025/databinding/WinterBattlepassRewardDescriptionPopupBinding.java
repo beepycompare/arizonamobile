@@ -8,7 +8,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
 import ru.mrlargha.feature.battlepassWinter2025.R;
-/* loaded from: classes6.dex */
 public final class WinterBattlepassRewardDescriptionPopupBinding implements ViewBinding {
     public final TextView rewardDescriptionText;
     private final CustomCardView rootView;
@@ -18,7 +17,7 @@ public final class WinterBattlepassRewardDescriptionPopupBinding implements View
         this.rewardDescriptionText = textView;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public CustomCardView getRoot() {
         return this.rootView;
     }

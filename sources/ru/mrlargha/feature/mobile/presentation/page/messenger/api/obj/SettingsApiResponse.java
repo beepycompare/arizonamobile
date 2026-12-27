@@ -7,9 +7,7 @@ import kotlin.jvm.internal.Intrinsics;
 import ru.mrlargha.commonui.utils.NumberKt;
 import ru.mrlargha.feature.mobile.domain.obj.AvatarBackground;
 import ru.mrlargha.feature.mobile.domain.obj.SettingsInfo;
-/* compiled from: ContactApiResponse.kt */
 @Metadata(d1 = {"\u0000.\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000b\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0010\n\u0002\u0018\u0002\n\u0002\b\f\b\u0086\b\u0018\u00002\u00020\u0001B?\u0012\b\b\u0002\u0010\u0002\u001a\u00020\u0003\u0012\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005\u0012\b\b\u0002\u0010\u0006\u001a\u00020\u0007\u0012\n\b\u0002\u0010\b\u001a\u0004\u0018\u00010\u0005\u0012\n\b\u0002\u0010\t\u001a\u0004\u0018\u00010\u0003¢\u0006\u0004\b\n\u0010\u000bJ\u0006\u0010 \u001a\u00020!J\t\u0010\"\u001a\u00020\u0003HÆ\u0003J\u0010\u0010#\u001a\u0004\u0018\u00010\u0005HÆ\u0003¢\u0006\u0002\u0010\u0014J\t\u0010$\u001a\u00020\u0007HÆ\u0003J\u0010\u0010%\u001a\u0004\u0018\u00010\u0005HÆ\u0003¢\u0006\u0002\u0010\u0014J\u000b\u0010&\u001a\u0004\u0018\u00010\u0003HÆ\u0003JF\u0010'\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u00072\n\b\u0002\u0010\b\u001a\u0004\u0018\u00010\u00052\n\b\u0002\u0010\t\u001a\u0004\u0018\u00010\u0003HÆ\u0001¢\u0006\u0002\u0010(J\u0014\u0010)\u001a\u00020\u00072\b\u0010*\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010+\u001a\u00020\u0005HÖ\u0081\u0004J\n\u0010,\u001a\u00020\u0003HÖ\u0081\u0004R-\u0010\u0002\u001a\u00020\u00038\u0006@\u0006X\u0087\u000e\u0092\u0002\f\b\u0010\u0012\b\b\u0011\u0012\u0004\b\b(\u0012¢\u0006\u000e\n\u0000\u001a\u0004\b\f\u0010\r\"\u0004\b\u000e\u0010\u000fR1\u0010\u0004\u001a\u0004\u0018\u00010\u00058\u0006@\u0006X\u0087\u000e\u0092\u0002\f\b\u0010\u0012\b\b\u0011\u0012\u0004\b\b(\u0004¢\u0006\u0010\n\u0002\u0010\u0017\u001a\u0004\b\u0013\u0010\u0014\"\u0004\b\u0015\u0010\u0016R-\u0010\u0006\u001a\u00020\u00078\u0006@\u0006X\u0087\u000e\u0092\u0002\f\b\u0010\u0012\b\b\u0011\u0012\u0004\b\b(\u001b¢\u0006\u000e\n\u0000\u001a\u0004\b\u0006\u0010\u0018\"\u0004\b\u0019\u0010\u001aR1\u0010\b\u001a\u0004\u0018\u00010\u00058\u0006@\u0006X\u0087\u000e\u0092\u0002\f\b\u0010\u0012\b\b\u0011\u0012\u0004\b\b(\b¢\u0006\u0010\n\u0002\u0010\u0017\u001a\u0004\b\u001c\u0010\u0014\"\u0004\b\u001d\u0010\u0016R/\u0010\t\u001a\u0004\u0018\u00010\u00038\u0006@\u0006X\u0087\u000e\u0092\u0002\f\b\u0010\u0012\b\b\u0011\u0012\u0004\b\b(\t¢\u0006\u000e\n\u0000\u001a\u0004\b\u001e\u0010\r\"\u0004\b\u001f\u0010\u000f¨\u0006-"}, d2 = {"Lru/mrlargha/feature/mobile/presentation/page/messenger/api/obj/SettingsApiResponse;", "", "name", "", "phone", "", "isNotificationsEnabled", "", "avatarColor", "userImage", "<init>", "(Ljava/lang/String;Ljava/lang/Integer;ZLjava/lang/Integer;Ljava/lang/String;)V", "getName", "()Ljava/lang/String;", "setName", "(Ljava/lang/String;)V", "Lcom/google/gson/annotations/SerializedName;", "value", "title", "getPhone", "()Ljava/lang/Integer;", "setPhone", "(Ljava/lang/Integer;)V", "Ljava/lang/Integer;", "()Z", "setNotificationsEnabled", "(Z)V", "notifications", "getAvatarColor", "setAvatarColor", "getUserImage", "setUserImage", "toModel", "Lru/mrlargha/feature/mobile/domain/obj/SettingsInfo;", "component1", "component2", "component3", "component4", "component5", "copy", "(Ljava/lang/String;Ljava/lang/Integer;ZLjava/lang/Integer;Ljava/lang/String;)Lru/mrlargha/feature/mobile/presentation/page/messenger/api/obj/SettingsApiResponse;", "equals", "other", "hashCode", "toString", "mobile"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class SettingsApiResponse {
     @SerializedName("avatarColor")
     private Integer avatarColor;
@@ -26,7 +24,7 @@ public final class SettingsApiResponse {
         this(null, null, false, null, null, 31, null);
     }
 
-    public static /* synthetic */ SettingsApiResponse copy$default(SettingsApiResponse settingsApiResponse, String str, Integer num, boolean z, Integer num2, String str2, int i, Object obj) {
+    public static SettingsApiResponse copy$default(SettingsApiResponse settingsApiResponse, String str, Integer num, boolean z, Integer num2, String str2, int i, Object obj) {
         if ((i & 1) != 0) {
             str = settingsApiResponse.name;
         }
@@ -110,7 +108,7 @@ public final class SettingsApiResponse {
         this.userImage = str;
     }
 
-    public /* synthetic */ SettingsApiResponse(String str, Integer num, boolean z, Integer num2, String str2, int i, DefaultConstructorMarker defaultConstructorMarker) {
+    public SettingsApiResponse(String str, Integer num, boolean z, Integer num2, String str2, int i, DefaultConstructorMarker defaultConstructorMarker) {
         String str3;
         Integer num3;
         Integer num4;

@@ -4,7 +4,6 @@ import io.reactivex.internal.fuseable.SimplePlainQueue;
 import io.reactivex.internal.util.Pow2;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReferenceArray;
-/* loaded from: classes5.dex */
 public final class SpscLinkedArrayQueue<T> implements SimplePlainQueue<T> {
     AtomicReferenceArray<Object> consumerBuffer;
     final int consumerMask;
@@ -34,7 +33,7 @@ public final class SpscLinkedArrayQueue<T> implements SimplePlainQueue<T> {
         soProducerIndex(0L);
     }
 
-    @Override // io.reactivex.internal.fuseable.SimpleQueue
+    @Override
     public boolean offer(T t) {
         if (t == null) {
             throw new NullPointerException("Null is not a valid element");
@@ -85,7 +84,7 @@ public final class SpscLinkedArrayQueue<T> implements SimplePlainQueue<T> {
         return atomicReferenceArray2;
     }
 
-    @Override // io.reactivex.internal.fuseable.SimplePlainQueue, io.reactivex.internal.fuseable.SimpleQueue
+    @Override
     public T poll() {
         AtomicReferenceArray<Object> atomicReferenceArray = this.consumerBuffer;
         long lpConsumerIndex = lpConsumerIndex();
@@ -128,7 +127,7 @@ public final class SpscLinkedArrayQueue<T> implements SimplePlainQueue<T> {
         return (T) lvElement(atomicReferenceArray, calcWrappedOffset(j, i));
     }
 
-    @Override // io.reactivex.internal.fuseable.SimpleQueue
+    @Override
     public void clear() {
         while (true) {
             if (poll() == null && isEmpty()) {
@@ -149,7 +148,7 @@ public final class SpscLinkedArrayQueue<T> implements SimplePlainQueue<T> {
         }
     }
 
-    @Override // io.reactivex.internal.fuseable.SimpleQueue
+    @Override
     public boolean isEmpty() {
         return lvProducerIndex() == lvConsumerIndex();
     }
@@ -194,7 +193,7 @@ public final class SpscLinkedArrayQueue<T> implements SimplePlainQueue<T> {
         return atomicReferenceArray.get(i);
     }
 
-    @Override // io.reactivex.internal.fuseable.SimpleQueue
+    @Override
     public boolean offer(T t, T t2) {
         AtomicReferenceArray<Object> atomicReferenceArray = this.producerBuffer;
         long lvProducerIndex = lvProducerIndex();

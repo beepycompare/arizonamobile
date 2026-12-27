@@ -7,209 +7,211 @@ import android.view.ContextMenu;
 import android.view.MenuItem;
 import android.view.SubMenu;
 import android.view.View;
-/* loaded from: classes2.dex */
 class DividerMenuItem implements MenuItem {
-    @Override // android.view.MenuItem
+    @Override
     public boolean collapseActionView() {
         return false;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public boolean expandActionView() {
         return false;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public ActionProvider getActionProvider() {
         return null;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public View getActionView() {
         return null;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public char getAlphabeticShortcut() {
         return (char) 0;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public int getGroupId() {
         return 0;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public Drawable getIcon() {
         return null;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public Intent getIntent() {
         return null;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public int getItemId() {
         return 0;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public ContextMenu.ContextMenuInfo getMenuInfo() {
         return null;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public char getNumericShortcut() {
         return (char) 0;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public int getOrder() {
         return 0;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public SubMenu getSubMenu() {
         return null;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public CharSequence getTitle() {
         return null;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public CharSequence getTitleCondensed() {
         return null;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public boolean hasSubMenu() {
         return false;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public boolean isActionViewExpanded() {
         return false;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public boolean isCheckable() {
         return false;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public boolean isChecked() {
         return false;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public boolean isEnabled() {
         return false;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public boolean isVisible() {
         return false;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public MenuItem setActionProvider(ActionProvider actionProvider) {
         return null;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public MenuItem setActionView(int i) {
         return null;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public MenuItem setActionView(View view) {
         return null;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public MenuItem setAlphabeticShortcut(char c) {
         return null;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public MenuItem setCheckable(boolean z) {
         return null;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public MenuItem setChecked(boolean z) {
         return null;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public MenuItem setEnabled(boolean z) {
         return null;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public MenuItem setIcon(int i) {
         return null;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public MenuItem setIcon(Drawable drawable) {
         return null;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public MenuItem setIntent(Intent intent) {
         return null;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public MenuItem setNumericShortcut(char c) {
         return null;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public MenuItem setOnActionExpandListener(MenuItem.OnActionExpandListener onActionExpandListener) {
         return null;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public MenuItem setOnMenuItemClickListener(MenuItem.OnMenuItemClickListener onMenuItemClickListener) {
         return null;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public MenuItem setShortcut(char c, char c2) {
         return null;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public void setShowAsAction(int i) {
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public MenuItem setShowAsActionFlags(int i) {
         return null;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public MenuItem setTitle(int i) {
         return null;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public MenuItem setTitle(CharSequence charSequence) {
         return null;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public MenuItem setTitleCondensed(CharSequence charSequence) {
         return null;
     }
 
-    @Override // android.view.MenuItem
+    @Override
     public MenuItem setVisible(boolean z) {
         return null;
+    }
+
+    DividerMenuItem() {
     }
 }

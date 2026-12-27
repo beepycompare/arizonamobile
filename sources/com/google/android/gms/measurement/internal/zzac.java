@@ -3,42 +3,33 @@ package com.google.android.gms.measurement.internal;
 import com.google.android.gms.internal.measurement.zzahn;
 import java.util.Objects;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement@@23.2.0 */
-/* loaded from: classes4.dex */
-public final class zzac extends zzab {
-    final /* synthetic */ zzad zza;
+final class zzac extends zzab {
+    final zzad zza;
     private final com.google.android.gms.internal.measurement.zzfn zzh;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzac(zzad zzadVar, String str, int i, com.google.android.gms.internal.measurement.zzfn zzfnVar) {
+    zzac(zzad zzadVar, String str, int i, com.google.android.gms.internal.measurement.zzfn zzfnVar) {
         super(str, i);
         Objects.requireNonNull(zzadVar);
         this.zza = zzadVar;
         this.zzh = zzfnVar;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.gms.measurement.internal.zzab
-    public final int zza() {
+    @Override
+    final int zza() {
         return this.zzh.zzb();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.gms.measurement.internal.zzab
-    public final boolean zzb() {
+    @Override
+    final boolean zzb() {
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.gms.measurement.internal.zzab
-    public final boolean zzc() {
+    @Override
+    final boolean zzc() {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final boolean zzd(Long l, Long l2, com.google.android.gms.internal.measurement.zziu zziuVar, boolean z) {
+    final boolean zzd(Long l, Long l2, com.google.android.gms.internal.measurement.zziu zziuVar, boolean z) {
         zzahn.zza();
         zzic zzicVar = this.zza.zzu;
         boolean zzp = zzicVar.zzc().zzp(this.zzb, zzfy.zzaD);

@@ -3,11 +3,8 @@ package io.appmetrica.analytics.impl;
 import io.appmetrica.analytics.coreapi.internal.data.Converter;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.Charsets;
-/* renamed from: io.appmetrica.analytics.impl.if  reason: invalid class name */
-/* loaded from: classes5.dex */
 public final class Cif implements Converter {
-    @Override // io.appmetrica.analytics.coreapi.internal.data.Converter
-    /* renamed from: a */
+    @Override
     public final byte[] fromModel(String str) {
         if (Intrinsics.areEqual("native", str)) {
             str = "JVM";
@@ -15,7 +12,7 @@ public final class Cif implements Converter {
         return str.getBytes(Charsets.UTF_8);
     }
 
-    @Override // io.appmetrica.analytics.coreapi.internal.data.Converter
+    @Override
     public final Object toModel(Object obj) {
         byte[] bArr = (byte[]) obj;
         throw new UnsupportedOperationException();

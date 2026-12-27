@@ -13,9 +13,7 @@ import com.google.common.base.Preconditions;
 import com.google.common.collect.ImmutableList;
 import java.util.ArrayList;
 import java.util.List;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes3.dex */
-public final class MediaPeriodQueue {
+final class MediaPeriodQueue {
     public static final long INITIAL_RENDERER_POSITION_OFFSET_US = 1000000000000L;
     private static final int MAXIMUM_BUFFER_AHEAD_PERIODS = 100;
     private static final long MAX_EFFECTIVE_START_POSITION_DIFF_WITH_PROJECTION_US = 5000000;
@@ -40,8 +38,7 @@ public final class MediaPeriodQueue {
     private final Timeline.Window window = new Timeline.Window();
     private List<MediaPeriodHolder> preloadPriorityList = new ArrayList();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean areDurationsCompatible(long j, long j2) {
+    static boolean areDurationsCompatible(long j, long j2) {
         return j == C.TIME_UNSET || j == j2;
     }
 
@@ -366,38 +363,98 @@ public final class MediaPeriodQueue {
         return removeAfter(mediaPeriodHolder2);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:22:0x0065  */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x006f  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public MediaPeriodInfo getUpdatedMediaPeriodInfo(Timeline timeline, MediaPeriodInfo mediaPeriodInfo) {
-        long durationUs;
-        long j;
-        boolean z;
-        MediaSource.MediaPeriodId mediaPeriodId = mediaPeriodInfo.id;
-        boolean isLastInPeriod = isLastInPeriod(mediaPeriodId);
-        boolean isLastInWindow = isLastInWindow(timeline, mediaPeriodId);
-        boolean isLastInTimeline = isLastInTimeline(timeline, mediaPeriodId, isLastInPeriod);
-        timeline.getPeriodByUid(mediaPeriodInfo.id.periodUid, this.period);
-        long adGroupTimeUs = (mediaPeriodId.isAd() || mediaPeriodId.nextAdGroupIndex == -1) ? -9223372036854775807L : this.period.getAdGroupTimeUs(mediaPeriodId.nextAdGroupIndex);
-        if (mediaPeriodId.isAd()) {
-            durationUs = this.period.getAdDurationUs(mediaPeriodId.adGroupIndex, mediaPeriodId.adIndexInAdGroup);
-        } else if (adGroupTimeUs == C.TIME_UNSET || adGroupTimeUs == Long.MIN_VALUE) {
-            durationUs = this.period.getDurationUs();
-        } else {
-            j = adGroupTimeUs;
-            if (!mediaPeriodId.isAd()) {
-                z = this.period.isServerSideInsertedAdGroup(mediaPeriodId.adGroupIndex);
-            } else {
-                z = mediaPeriodId.nextAdGroupIndex != -1 && this.period.isServerSideInsertedAdGroup(mediaPeriodId.nextAdGroupIndex);
-            }
-            return new MediaPeriodInfo(mediaPeriodId, mediaPeriodInfo.startPositionUs, mediaPeriodInfo.liveStreamStartPositionProjectionUs, mediaPeriodInfo.requestedContentPositionUs, adGroupTimeUs, j, mediaPeriodInfo.isPrecededByTransitionFromSameStream, z, isLastInPeriod, isLastInWindow, isLastInTimeline);
-        }
-        j = durationUs;
-        if (!mediaPeriodId.isAd()) {
-        }
-        return new MediaPeriodInfo(mediaPeriodId, mediaPeriodInfo.startPositionUs, mediaPeriodInfo.liveStreamStartPositionProjectionUs, mediaPeriodInfo.requestedContentPositionUs, adGroupTimeUs, j, mediaPeriodInfo.isPrecededByTransitionFromSameStream, z, isLastInPeriod, isLastInWindow, isLastInTimeline);
+    public androidx.media3.exoplayer.MediaPeriodInfo getUpdatedMediaPeriodInfo(androidx.media3.common.Timeline r20, androidx.media3.exoplayer.MediaPeriodInfo r21) {
+        /*
+            r19 = this;
+            r0 = r19
+            r1 = r20
+            r2 = r21
+            androidx.media3.exoplayer.source.MediaSource$MediaPeriodId r3 = r2.id
+            boolean r14 = r0.isLastInPeriod(r3)
+            boolean r15 = r0.isLastInWindow(r1, r3)
+            boolean r16 = r0.isLastInTimeline(r1, r3, r14)
+            androidx.media3.exoplayer.source.MediaSource$MediaPeriodId r4 = r2.id
+            java.lang.Object r4 = r4.periodUid
+            androidx.media3.common.Timeline$Period r5 = r0.period
+            r1.getPeriodByUid(r4, r5)
+            boolean r1 = r3.isAd()
+            r4 = -1
+            r5 = -9223372036854775807(0x8000000000000001, double:-4.9E-324)
+            if (r1 != 0) goto L38
+            int r1 = r3.nextAdGroupIndex
+            if (r1 != r4) goto L2e
+            goto L38
+        L2e:
+            androidx.media3.common.Timeline$Period r1 = r0.period
+            int r7 = r3.nextAdGroupIndex
+            long r7 = r1.getAdGroupTimeUs(r7)
+            r8 = r7
+            goto L39
+        L38:
+            r8 = r5
+        L39:
+            boolean r1 = r3.isAd()
+            if (r1 == 0) goto L4b
+            androidx.media3.common.Timeline$Period r1 = r0.period
+            int r5 = r3.adGroupIndex
+            int r6 = r3.adIndexInAdGroup
+            long r5 = r1.getAdDurationUs(r5, r6)
+        L49:
+            r10 = r5
+            goto L5f
+        L4b:
+            int r1 = (r8 > r5 ? 1 : (r8 == r5 ? 0 : -1))
+            if (r1 == 0) goto L58
+            r5 = -9223372036854775808
+            int r1 = (r8 > r5 ? 1 : (r8 == r5 ? 0 : -1))
+            if (r1 != 0) goto L56
+            goto L58
+        L56:
+            r10 = r8
+            goto L5f
+        L58:
+            androidx.media3.common.Timeline$Period r1 = r0.period
+            long r5 = r1.getDurationUs()
+            goto L49
+        L5f:
+            boolean r1 = r3.isAd()
+            if (r1 == 0) goto L6f
+            androidx.media3.common.Timeline$Period r0 = r0.period
+            int r1 = r3.adGroupIndex
+            boolean r0 = r0.isServerSideInsertedAdGroup(r1)
+        L6d:
+            r13 = r0
+            goto L81
+        L6f:
+            int r1 = r3.nextAdGroupIndex
+            if (r1 == r4) goto L7f
+            androidx.media3.common.Timeline$Period r0 = r0.period
+            int r1 = r3.nextAdGroupIndex
+            boolean r0 = r0.isServerSideInsertedAdGroup(r1)
+            if (r0 == 0) goto L7f
+            r0 = 1
+            goto L6d
+        L7f:
+            r0 = 0
+            goto L6d
+        L81:
+            androidx.media3.exoplayer.MediaPeriodInfo r0 = new androidx.media3.exoplayer.MediaPeriodInfo
+            long r4 = r2.startPositionUs
+            r6 = r4
+            long r4 = r2.liveStreamStartPositionProjectionUs
+            r17 = r6
+            long r6 = r2.requestedContentPositionUs
+            boolean r12 = r2.isPrecededByTransitionFromSameStream
+            r1 = r3
+            r2 = r17
+            r0.<init>(r1, r2, r4, r6, r8, r10, r12, r13, r14, r15, r16)
+            return r0
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.exoplayer.MediaPeriodQueue.getUpdatedMediaPeriodInfo(androidx.media3.common.Timeline, androidx.media3.exoplayer.MediaPeriodInfo):androidx.media3.exoplayer.MediaPeriodInfo");
     }
 
     public MediaSource.MediaPeriodId resolveMediaPeriodIdForAds(Timeline timeline, Object obj, long j) {
@@ -466,17 +523,15 @@ public final class MediaPeriodQueue {
         }
         MediaPeriodHolder mediaPeriodHolder2 = this.reading;
         final MediaSource.MediaPeriodId mediaPeriodId = mediaPeriodHolder2 == null ? null : mediaPeriodHolder2.info.id;
-        this.analyticsCollectorHandler.post(new Runnable() { // from class: androidx.media3.exoplayer.MediaPeriodQueue$$ExternalSyntheticLambda0
-            @Override // java.lang.Runnable
+        this.analyticsCollectorHandler.post(new Runnable() {
+            @Override
             public final void run() {
                 MediaPeriodQueue.this.m8857x6b40a91a(builder, mediaPeriodId);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$notifyQueueUpdate$0$androidx-media3-exoplayer-MediaPeriodQueue  reason: not valid java name */
-    public /* synthetic */ void m8857x6b40a91a(ImmutableList.Builder builder, MediaSource.MediaPeriodId mediaPeriodId) {
+    void m8857x6b40a91a(ImmutableList.Builder builder, MediaSource.MediaPeriodId mediaPeriodId) {
         this.analyticsCollector.updateMediaPeriodQueueInfo(builder.build(), mediaPeriodId);
     }
 

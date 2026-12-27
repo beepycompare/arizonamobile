@@ -25,7 +25,6 @@ import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicInteger;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class Futures extends GwtFuturesCatchingSpecialization {
     private Futures() {
     }
@@ -72,8 +71,8 @@ public final class Futures extends GwtFuturesCatchingSpecialization {
     public static <O> ListenableFuture<O> scheduleAsync(AsyncCallable<O> callable, long delay, TimeUnit timeUnit, ScheduledExecutorService executorService) {
         TrustedListenableFutureTask create = TrustedListenableFutureTask.create(callable);
         final ScheduledFuture<?> schedule = executorService.schedule(create, delay, timeUnit);
-        create.addListener(new Runnable() { // from class: com.google.common.util.concurrent.Futures$$ExternalSyntheticLambda1
-            @Override // java.lang.Runnable
+        create.addListener(new Runnable() {
+            @Override
             public final void run() {
                 schedule.cancel(false);
             }
@@ -104,28 +103,28 @@ public final class Futures extends GwtFuturesCatchingSpecialization {
     public static <I, O> Future<O> lazyTransform(final Future<I> input, final Function<? super I, ? extends O> function) {
         Preconditions.checkNotNull(input);
         Preconditions.checkNotNull(function);
-        return new Future<O>() { // from class: com.google.common.util.concurrent.Futures.1
-            @Override // java.util.concurrent.Future
+        return new Future<O>() {
+            @Override
             public boolean cancel(boolean mayInterruptIfRunning) {
                 return input.cancel(mayInterruptIfRunning);
             }
 
-            @Override // java.util.concurrent.Future
+            @Override
             public boolean isCancelled() {
                 return input.isCancelled();
             }
 
-            @Override // java.util.concurrent.Future
+            @Override
             public boolean isDone() {
                 return input.isDone();
             }
 
-            @Override // java.util.concurrent.Future
+            @Override
             public O get() throws InterruptedException, ExecutionException {
                 return applyTransformation(input.get());
             }
 
-            @Override // java.util.concurrent.Future
+            @Override
             public O get(long timeout, TimeUnit unit) throws InterruptedException, ExecutionException, TimeoutException {
                 return applyTransformation(input.get(timeout, unit));
             }
@@ -167,7 +166,6 @@ public final class Futures extends GwtFuturesCatchingSpecialization {
         return new FutureCombiner<>(true, ImmutableList.copyOf(futures));
     }
 
-    /* loaded from: classes4.dex */
     public static final class FutureCombiner<V> {
         private final boolean allMustSucceed;
         private final ImmutableList<ListenableFuture<? extends V>> futures;
@@ -186,14 +184,14 @@ public final class Futures extends GwtFuturesCatchingSpecialization {
         }
 
         public ListenableFuture<?> run(final Runnable combiner, Executor executor) {
-            return call(new Callable<Void>(this) { // from class: com.google.common.util.concurrent.Futures.FutureCombiner.1
-                final /* synthetic */ FutureCombiner this$0;
+            return call(new Callable<Void>(this) {
+                final FutureCombiner this$0;
 
                 {
                     this.this$0 = this;
                 }
 
-                @Override // java.util.concurrent.Callable
+                @Override
                 @CheckForNull
                 public Void call() throws Exception {
                     combiner.run();
@@ -212,7 +210,6 @@ public final class Futures extends GwtFuturesCatchingSpecialization {
         return nonCancellationPropagatingFuture;
     }
 
-    /* loaded from: classes4.dex */
     private static final class NonCancellationPropagatingFuture<V> extends AbstractFuture.TrustedFuture<V> implements Runnable {
         @CheckForNull
         @LazyInit
@@ -222,7 +219,7 @@ public final class Futures extends GwtFuturesCatchingSpecialization {
             this.delegate = delegate;
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             ListenableFuture<V> listenableFuture = this.delegate;
             if (listenableFuture != null) {
@@ -230,10 +227,9 @@ public final class Futures extends GwtFuturesCatchingSpecialization {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // com.google.common.util.concurrent.AbstractFuture
+        @Override
         @CheckForNull
-        public String pendingToString() {
+        protected String pendingToString() {
             ListenableFuture<V> listenableFuture = this.delegate;
             if (listenableFuture != null) {
                 return "delegate=[" + listenableFuture + "]";
@@ -241,9 +237,8 @@ public final class Futures extends GwtFuturesCatchingSpecialization {
             return null;
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // com.google.common.util.concurrent.AbstractFuture
-        public void afterDone() {
+        @Override
+        protected void afterDone() {
             this.delegate = null;
         }
     }
@@ -266,8 +261,8 @@ public final class Futures extends GwtFuturesCatchingSpecialization {
         }
         final ImmutableList<ListenableFuture<T>> build = builderWithExpectedSize.build();
         for (final int i2 = 0; i2 < gwtCompatibleToArray.length; i2++) {
-            gwtCompatibleToArray[i2].addListener(new Runnable() { // from class: com.google.common.util.concurrent.Futures$$ExternalSyntheticLambda0
-                @Override // java.lang.Runnable
+            gwtCompatibleToArray[i2].addListener(new Runnable() {
+                @Override
                 public final void run() {
                     Futures.InCompletionOrderState.this.recordInputCompletion(build, i2);
                 }
@@ -286,7 +281,6 @@ public final class Futures extends GwtFuturesCatchingSpecialization {
         return (ListenableFuture[]) copyOf.toArray(new ListenableFuture[0]);
     }
 
-    /* loaded from: classes4.dex */
     private static final class InCompletionOrderFuture<T> extends AbstractFuture<T> {
         @CheckForNull
         private InCompletionOrderState<T> state;
@@ -295,7 +289,7 @@ public final class Futures extends GwtFuturesCatchingSpecialization {
             this.state = state;
         }
 
-        @Override // com.google.common.util.concurrent.AbstractFuture, java.util.concurrent.Future
+        @Override
         public boolean cancel(boolean interruptIfRunning) {
             InCompletionOrderState<T> inCompletionOrderState = this.state;
             if (super.cancel(interruptIfRunning)) {
@@ -305,16 +299,14 @@ public final class Futures extends GwtFuturesCatchingSpecialization {
             return false;
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // com.google.common.util.concurrent.AbstractFuture
-        public void afterDone() {
+        @Override
+        protected void afterDone() {
             this.state = null;
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // com.google.common.util.concurrent.AbstractFuture
+        @Override
         @CheckForNull
-        public String pendingToString() {
+        protected String pendingToString() {
             InCompletionOrderState<T> inCompletionOrderState = this.state;
             if (inCompletionOrderState != null) {
                 return "inputCount=[" + ((InCompletionOrderState) inCompletionOrderState).inputFutures.length + "], remaining=[" + ((InCompletionOrderState) inCompletionOrderState).incompleteOutputCount.get() + "]";
@@ -323,9 +315,7 @@ public final class Futures extends GwtFuturesCatchingSpecialization {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class InCompletionOrderState<T> {
+    private static final class InCompletionOrderState<T> {
         private volatile int delegateIndex;
         private final AtomicInteger incompleteOutputCount;
         private final ListenableFuture<? extends T>[] inputFutures;
@@ -340,7 +330,6 @@ public final class Futures extends GwtFuturesCatchingSpecialization {
             this.incompleteOutputCount = new AtomicInteger(inputFutures.length);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void recordOutputCancellation(boolean interruptIfRunning) {
             this.wasCancelled = true;
             if (!interruptIfRunning) {
@@ -349,7 +338,6 @@ public final class Futures extends GwtFuturesCatchingSpecialization {
             recordCompletion();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void recordInputCompletion(ImmutableList<AbstractFuture<T>> delegates, int inputFutureIndex) {
             ListenableFuture<? extends T> listenableFuture = (ListenableFuture) Objects.requireNonNull(this.inputFutures[inputFutureIndex]);
             this.inputFutures[inputFutureIndex] = null;
@@ -380,7 +368,6 @@ public final class Futures extends GwtFuturesCatchingSpecialization {
         future.addListener(new CallbackListener(future, callback), executor);
     }
 
-    /* loaded from: classes4.dex */
     private static final class CallbackListener<V> implements Runnable {
         final FutureCallback<? super V> callback;
         final Future<V> future;
@@ -390,7 +377,7 @@ public final class Futures extends GwtFuturesCatchingSpecialization {
             this.callback = callback;
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             Throwable tryInternalFastPathGetFailure;
             Future<V> future = this.future;

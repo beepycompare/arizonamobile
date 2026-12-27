@@ -11,46 +11,37 @@ import io.appmetrica.analytics.coreutils.internal.WrapUtils;
 import io.appmetrica.analytics.coreutils.internal.collection.CollectionUtils;
 import io.appmetrica.analytics.coreutils.internal.system.ConstantDeviceInfo;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* loaded from: classes5.dex */
 public class BaseRequestConfig {
-
-    /* renamed from: a  reason: collision with root package name */
-    private String f1394a;
+    private String f1393a;
     private SdkEnvironment b;
     private SdkIdentifiers c;
     private AppSetId d;
     private RetryPolicyConfig e;
 
-    /* loaded from: classes5.dex */
     public static abstract class BaseRequestArguments<I, O> implements ArgumentsMerger<I, O> {
     }
 
-    /* loaded from: classes5.dex */
     public static abstract class ComponentLoader<T extends BaseRequestConfig, A extends BaseRequestArguments, D extends DataSource<A>> implements RequestConfigLoader<T, D> {
-
-        /* renamed from: a  reason: collision with root package name */
-        final Context f1395a;
+        final Context f1394a;
         final String b;
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        public ComponentLoader(Context context, String str) {
-            this.f1395a = context;
+        protected ComponentLoader(Context context, String str) {
+            this.f1394a = context;
             this.b = str;
         }
 
         protected abstract T createBlankConfig();
 
         public Context getContext() {
-            return this.f1395a;
+            return this.f1394a;
         }
 
         public String getPackageName() {
             return this.b;
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // io.appmetrica.analytics.networktasks.internal.BaseRequestConfig.RequestConfigLoader
-        public /* bridge */ /* synthetic */ BaseRequestConfig load(Object obj) {
+        @Override
+        public BaseRequestConfig load(Object obj) {
             return load((ComponentLoader<T, A, D>) ((DataSource) obj));
         }
 
@@ -64,7 +55,6 @@ public class BaseRequestConfig {
         }
     }
 
-    /* loaded from: classes5.dex */
     public static class DataSource<A> {
         public final A componentArguments;
         public final PlatformIdentifiers platformIdentifiers;
@@ -79,9 +69,11 @@ public class BaseRequestConfig {
         }
     }
 
-    /* loaded from: classes5.dex */
     public interface RequestConfigLoader<T extends BaseRequestConfig, D> {
         T load(D d);
+    }
+
+    protected BaseRequestConfig() {
     }
 
     public String getAnalyticsSdkBuildNumber() {
@@ -176,7 +168,7 @@ public class BaseRequestConfig {
     }
 
     public String getPackageName() {
-        return this.f1394a;
+        return this.f1393a;
     }
 
     public String getProtocolVersion() {
@@ -246,10 +238,9 @@ public class BaseRequestConfig {
     }
 
     protected void setPackageName(String str) {
-        this.f1394a = str;
+        this.f1393a = str;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
     public void setRetryPolicyConfig(RetryPolicyConfig retryPolicyConfig) {
         this.e = retryPolicyConfig;
     }
@@ -263,7 +254,7 @@ public class BaseRequestConfig {
     }
 
     public String toString() {
-        return "BaseRequestConfig{mPackageName='" + this.f1394a + "', sdkEnvironment=" + this.b + ", mProtocolVersion='2', sdkIdentifiers=" + this.c + ", retryPolicyConfig=" + this.e + AbstractJsonLexerKt.END_OBJ;
+        return "BaseRequestConfig{mPackageName='" + this.f1393a + "', sdkEnvironment=" + this.b + ", mProtocolVersion='2', sdkIdentifiers=" + this.c + ", retryPolicyConfig=" + this.e + AbstractJsonLexerKt.END_OBJ;
     }
 
     public String getLocale() {

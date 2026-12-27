@@ -5,8 +5,6 @@ import android.app.job.JobService;
 import android.content.Intent;
 import com.google.android.gms.measurement.internal.zznp;
 import com.google.android.gms.measurement.internal.zznt;
-/* compiled from: com.google.android.gms:play-services-measurement@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class AppMeasurementJobService extends JobService implements zznp {
     private zznt zza;
 
@@ -17,53 +15,53 @@ public final class AppMeasurementJobService extends JobService implements zznp {
         return this.zza;
     }
 
-    @Override // android.app.Service
+    @Override
     public void onCreate() {
         super.onCreate();
         zzd().zza();
     }
 
-    @Override // android.app.Service
+    @Override
     public void onDestroy() {
         zzd().zzb();
         super.onDestroy();
     }
 
-    @Override // android.app.Service
+    @Override
     public void onRebind(Intent intent) {
         zzd();
         zznt.zzi(intent);
     }
 
-    @Override // android.app.job.JobService
+    @Override
     public boolean onStartJob(JobParameters jobParameters) {
         zzd().zze(jobParameters);
         return true;
     }
 
-    @Override // android.app.job.JobService
+    @Override
     public boolean onStopJob(JobParameters jobParameters) {
         return false;
     }
 
-    @Override // android.app.Service
+    @Override
     public boolean onUnbind(Intent intent) {
         zzd();
         zznt.zzj(intent);
         return true;
     }
 
-    @Override // com.google.android.gms.measurement.internal.zznp
+    @Override
     public final boolean zza(int i) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // com.google.android.gms.measurement.internal.zznp
+    @Override
     public final void zzb(JobParameters jobParameters, boolean z) {
         jobFinished(jobParameters, false);
     }
 
-    @Override // com.google.android.gms.measurement.internal.zznp
+    @Override
     public final void zzc(Intent intent) {
     }
 }

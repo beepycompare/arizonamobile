@@ -21,7 +21,6 @@ import androidx.viewbinding.ViewBindings;
 import com.google.android.material.card.MaterialCardView;
 import ru.mrlargha.commonui.R;
 import ru.mrlargha.commonui.elements.keyboard.customKeyboard.KeyboardEditText;
-/* loaded from: classes6.dex */
 public final class CraftScreenBinding implements ViewBinding {
     public final View bgRVCraft;
     public final AppCompatImageView btnBack;
@@ -115,7 +114,7 @@ public final class CraftScreenBinding implements ViewBinding {
         this.viewTopRight = viewTopRight;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

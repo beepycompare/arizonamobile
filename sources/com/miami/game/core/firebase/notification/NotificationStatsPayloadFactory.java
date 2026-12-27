@@ -13,9 +13,7 @@ import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.StringsKt;
 import org.json.JSONObject;
-/* compiled from: NotificationStatsPayloadFactory.kt */
 @Metadata(d1 = {"\u0000>\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0010\t\n\u0002\b\u0003\b\u0000\u0018\u0000 \u00162\u00020\u0001:\u0001\u0016B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u000e\u0010\b\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000bJ\f\u0010\f\u001a\u00020\r*\u00020\u000eH\u0002J\u001c\u0010\u000f\u001a\u00020\u0010*\u00020\t2\u0006\u0010\u0011\u001a\u00020\r2\u0006\u0010\u0012\u001a\u00020\rH\u0002J\u000e\u0010\u0013\u001a\u0004\u0018\u00010\r*\u00020\u0014H\u0002J\u001e\u0010\u0015\u001a\u00020\t*\u00020\t2\u0006\u0010\u0011\u001a\u00020\r2\b\u0010\u0012\u001a\u0004\u0018\u00010\rH\u0002R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0017"}, d2 = {"Lcom/miami/game/core/firebase/notification/NotificationStatsPayloadFactory;", "", "context", "Landroid/content/Context;", "<init>", "(Landroid/content/Context;)V", "deviceInfo", "Lcom/miami/game/core/firebase/notification/NotificationStatsDeviceInfo;", "create", "Lorg/json/JSONObject;", "event", "Lcom/miami/game/core/firebase/notification/NotificationInteractionEvent;", "toApiEventName", "", "Lcom/miami/game/core/firebase/notification/NotificationInteractionType;", "putMetadataValue", "", "key", "value", "toIso8601Utc", "", "putIfNotBlank", "Companion", "firebase-notification"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class NotificationStatsPayloadFactory {
     @Deprecated
     public static final String API_EVENT_ENTERED = "entered";
@@ -63,11 +61,9 @@ public final class NotificationStatsPayloadFactory {
     public static final String KEY_TS = "ts";
     private final NotificationStatsDeviceInfo deviceInfo;
 
-    /* compiled from: NotificationStatsPayloadFactory.kt */
     @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes5.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
 
         static {
             int[] iArr = new int[NotificationInteractionType.values().length];
@@ -142,72 +138,86 @@ public final class NotificationStatsPayloadFactory {
         return API_EVENT_OPENED;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:12:0x001c, code lost:
-        if (r2.equals(com.miami.game.core.firebase.notification.NotificationStatsPayloadFactory.KEY_SERVER_NUMBER) == false) goto L32;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:33:0x004f, code lost:
-        if (r2.equals(com.miami.game.core.firebase.notification.NotificationStatsPayloadFactory.KEY_SERVER_CODE) == false) goto L32;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:35:0x0052, code lost:
-        r0 = kotlin.text.StringsKt.toIntOrNull(r3);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:36:0x0056, code lost:
-        if (r0 != 0) goto L13;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:38:0x0059, code lost:
-        r3 = r0;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:39:0x005a, code lost:
-        r1.put(r2, r3);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:40:0x005d, code lost:
-        return;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r0v12, types: [java.lang.Boolean] */
-    /* JADX WARN: Type inference failed for: r0v13, types: [java.lang.Integer] */
-    /* JADX WARN: Type inference failed for: r0v9, types: [java.lang.Boolean] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private final void putMetadataValue(JSONObject jSONObject, String str, String str2) {
-        if (StringsKt.isBlank(str2)) {
-            str2 = null;
-        }
-        if (str2 == null) {
-            return;
-        }
-        switch (str.hashCode()) {
-            case -759084695:
-                break;
-            case 251166091:
-                if (str.equals(KEY_SERVER_IS_TEST)) {
-                    ?? booleanStrictOrNull = StringsKt.toBooleanStrictOrNull(str2);
-                    if (booleanStrictOrNull != 0) {
-                        str2 = booleanStrictOrNull;
-                    }
-                    jSONObject.put(str, str2);
-                    return;
-                }
-                jSONObject.put(str, str2);
-                return;
-            case 660762459:
-                if (str.equals(KEY_SERVER_IS_MOBILE)) {
-                    ?? booleanStrictOrNull2 = StringsKt.toBooleanStrictOrNull(str2);
-                    if (booleanStrictOrNull2 != 0) {
-                        str2 = booleanStrictOrNull2;
-                    }
-                    jSONObject.put(str, str2);
-                    return;
-                }
-                jSONObject.put(str, str2);
-                return;
-            case 984778693:
-                break;
-            default:
-                jSONObject.put(str, str2);
-                return;
-        }
+    private final void putMetadataValue(org.json.JSONObject r1, java.lang.String r2, java.lang.String r3) {
+        /*
+            r0 = this;
+            r0 = r3
+            java.lang.CharSequence r0 = (java.lang.CharSequence) r0
+            boolean r0 = kotlin.text.StringsKt.isBlank(r0)
+            if (r0 != 0) goto La
+            goto Lb
+        La:
+            r3 = 0
+        Lb:
+            if (r3 != 0) goto Le
+            return
+        Le:
+            int r0 = r2.hashCode()
+            switch(r0) {
+                case -759084695: goto L49;
+                case 251166091: goto L34;
+                case 660762459: goto L1f;
+                case 984778693: goto L16;
+                default: goto L15;
+            }
+        L15:
+            goto L5e
+        L16:
+            java.lang.String r0 = "server_number"
+            boolean r0 = r2.equals(r0)
+            if (r0 != 0) goto L52
+            goto L5e
+        L1f:
+            java.lang.String r0 = "server_is_mobile"
+            boolean r0 = r2.equals(r0)
+            if (r0 != 0) goto L28
+            goto L5e
+        L28:
+            java.lang.Boolean r0 = kotlin.text.StringsKt.toBooleanStrictOrNull(r3)
+            if (r0 != 0) goto L2f
+            goto L30
+        L2f:
+            r3 = r0
+        L30:
+            r1.put(r2, r3)
+            return
+        L34:
+            java.lang.String r0 = "server_is_test"
+            boolean r0 = r2.equals(r0)
+            if (r0 != 0) goto L3d
+            goto L5e
+        L3d:
+            java.lang.Boolean r0 = kotlin.text.StringsKt.toBooleanStrictOrNull(r3)
+            if (r0 != 0) goto L44
+            goto L45
+        L44:
+            r3 = r0
+        L45:
+            r1.put(r2, r3)
+            return
+        L49:
+            java.lang.String r0 = "server_code"
+            boolean r0 = r2.equals(r0)
+            if (r0 != 0) goto L52
+            goto L5e
+        L52:
+            java.lang.Integer r0 = kotlin.text.StringsKt.toIntOrNull(r3)
+            if (r0 != 0) goto L59
+            goto L5a
+        L59:
+            r3 = r0
+        L5a:
+            r1.put(r2, r3)
+            return
+        L5e:
+            r1.put(r2, r3)
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.miami.game.core.firebase.notification.NotificationStatsPayloadFactory.putMetadataValue(org.json.JSONObject, java.lang.String, java.lang.String):void");
     }
 
     private final String toIso8601Utc(long j) {
@@ -227,11 +237,9 @@ public final class NotificationStatsPayloadFactory {
         return jSONObject;
     }
 
-    /* compiled from: NotificationStatsPayloadFactory.kt */
     @Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0015\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\b\u0082\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0014\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0015\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0017\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0018\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0019\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R5\u0010\u001a\u001a&\u0012\f\u0012\n \u001d*\u0004\u0018\u00010\u001c0\u001c \u001d*\u0012\u0012\f\u0012\n \u001d*\u0004\u0018\u00010\u001c0\u001c\u0018\u00010\u001b0\u001b¢\u0006\b\n\u0000\u001a\u0004\b\u001e\u0010\u001f¨\u0006 "}, d2 = {"Lcom/miami/game/core/firebase/notification/NotificationStatsPayloadFactory$Companion;", "", "<init>", "()V", "KEY_NOTIF_REF", "", "KEY_DEVICE_ID", "KEY_EVENT", "KEY_TS", "KEY_RECEIVED_AT", "KEY_PLATFORM", "KEY_APP_VERSION", "KEY_APP_BUILD", "KEY_LOCALE", "KEY_ANDROID_VERSION", "KEY_ANDROID_SDK", "KEY_DEVICE_MANUFACTURER", "KEY_DEVICE_MODEL", "KEY_PACKAGE_NAME", "KEY_SERVER_CODE", "KEY_SERVER_NUMBER", "KEY_SERVER_IS_MOBILE", "KEY_SERVER_IS_TEST", "API_EVENT_RECEIVED", "API_EVENT_OPENED", "API_EVENT_ENTERED", "ISO_8601_UTC_FORMAT", "Ljava/lang/ThreadLocal;", "Ljava/text/SimpleDateFormat;", "kotlin.jvm.PlatformType", "getISO_8601_UTC_FORMAT", "()Ljava/lang/ThreadLocal;", "firebase-notification"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     private static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
@@ -244,22 +252,21 @@ public final class NotificationStatsPayloadFactory {
     }
 
     static {
-        final Supplier supplier = new Supplier() { // from class: com.miami.game.core.firebase.notification.NotificationStatsPayloadFactory$$ExternalSyntheticLambda0
-            @Override // java.util.function.Supplier
+        final Supplier supplier = new Supplier() {
+            @Override
             public final Object get() {
                 return NotificationStatsPayloadFactory.ISO_8601_UTC_FORMAT$lambda$0();
             }
         };
-        ISO_8601_UTC_FORMAT = new ThreadLocal() { // from class: com.miami.game.core.firebase.notification.NotificationStatsPayloadFactory$$ExternalSyntheticThreadLocal1
-            @Override // java.lang.ThreadLocal
-            protected /* synthetic */ Object initialValue() {
+        ISO_8601_UTC_FORMAT = new ThreadLocal() {
+            @Override
+            protected Object initialValue() {
                 return supplier.get();
             }
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final SimpleDateFormat ISO_8601_UTC_FORMAT$lambda$0() {
+    static final SimpleDateFormat ISO_8601_UTC_FORMAT$lambda$0() {
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", Locale.US);
         simpleDateFormat.setTimeZone(TimeZone.getTimeZone("UTC"));
         return simpleDateFormat;

@@ -10,7 +10,6 @@ import android.graphics.PorterDuffColorFilter;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-/* loaded from: classes.dex */
 class RoundRectDrawable extends Drawable {
     private ColorStateList mBackground;
     private final RectF mBoundsF;
@@ -24,13 +23,12 @@ class RoundRectDrawable extends Drawable {
     private PorterDuff.Mode mTintMode = PorterDuff.Mode.SRC_IN;
     private final Paint mPaint = new Paint(5);
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getOpacity() {
         return -3;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public RoundRectDrawable(ColorStateList colorStateList, float f) {
+    RoundRectDrawable(ColorStateList colorStateList, float f) {
         this.mRadius = f;
         setBackground(colorStateList);
         this.mBoundsF = new RectF();
@@ -45,8 +43,7 @@ class RoundRectDrawable extends Drawable {
         this.mPaint.setColor(colorStateList.getColorForState(getState(), this.mBackground.getDefaultColor()));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setPadding(float f, boolean z, boolean z2) {
+    void setPadding(float f, boolean z, boolean z2) {
         if (f == this.mPadding && this.mInsetForPadding == z && this.mInsetForRadius == z2) {
             return;
         }
@@ -57,12 +54,11 @@ class RoundRectDrawable extends Drawable {
         invalidateSelf();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public float getPadding() {
+    float getPadding() {
         return this.mPadding;
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void draw(Canvas canvas) {
         boolean z;
         Paint paint = this.mPaint;
@@ -93,19 +89,18 @@ class RoundRectDrawable extends Drawable {
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     protected void onBoundsChange(Rect rect) {
         super.onBoundsChange(rect);
         updateBounds(rect);
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void getOutline(Outline outline) {
         outline.setRoundRect(this.mBoundsI, this.mRadius);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setRadius(float f) {
+    void setRadius(float f) {
         if (f == this.mRadius) {
             return;
         }
@@ -114,12 +109,12 @@ class RoundRectDrawable extends Drawable {
         invalidateSelf();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void setAlpha(int i) {
         this.mPaint.setAlpha(i);
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void setColorFilter(ColorFilter colorFilter) {
         this.mPaint.setColorFilter(colorFilter);
     }
@@ -137,21 +132,21 @@ class RoundRectDrawable extends Drawable {
         return this.mBackground;
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void setTintList(ColorStateList colorStateList) {
         this.mTint = colorStateList;
         this.mTintFilter = createTintFilter(colorStateList, this.mTintMode);
         invalidateSelf();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void setTintMode(PorterDuff.Mode mode) {
         this.mTintMode = mode;
         this.mTintFilter = createTintFilter(this.mTint, mode);
         invalidateSelf();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     protected boolean onStateChange(int[] iArr) {
         PorterDuff.Mode mode;
         ColorStateList colorStateList = this.mBackground;
@@ -168,7 +163,7 @@ class RoundRectDrawable extends Drawable {
         return true;
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public boolean isStateful() {
         ColorStateList colorStateList = this.mTint;
         if (colorStateList == null || !colorStateList.isStateful()) {

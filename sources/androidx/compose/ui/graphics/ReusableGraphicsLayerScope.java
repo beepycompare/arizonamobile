@@ -6,9 +6,7 @@ import androidx.compose.ui.unit.DensityKt;
 import androidx.compose.ui.unit.LayoutDirection;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: GraphicsLayerScope.kt */
 @Metadata(d1 = {"\u0000\u0084\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0005\n\u0002\u0010\u0007\n\u0002\b\u0014\n\u0002\u0018\u0002\n\u0002\b\u0015\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u000b\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u0002\n\u0002\b\u0003\b\u0001\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0006\u0010u\u001a\u00020vJ\r\u0010w\u001a\u00020vH\u0000¢\u0006\u0002\bxR\u001a\u0010\u0004\u001a\u00020\u0005X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0006\u0010\u0007\"\u0004\b\b\u0010\tR$\u0010\f\u001a\u00020\u000b2\u0006\u0010\n\u001a\u00020\u000b@VX\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\r\u0010\u000e\"\u0004\b\u000f\u0010\u0010R$\u0010\u0011\u001a\u00020\u000b2\u0006\u0010\n\u001a\u00020\u000b@VX\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0012\u0010\u000e\"\u0004\b\u0013\u0010\u0010R$\u0010\u0014\u001a\u00020\u000b2\u0006\u0010\n\u001a\u00020\u000b@VX\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0015\u0010\u000e\"\u0004\b\u0016\u0010\u0010R$\u0010\u0017\u001a\u00020\u000b2\u0006\u0010\n\u001a\u00020\u000b@VX\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0018\u0010\u000e\"\u0004\b\u0019\u0010\u0010R$\u0010\u001a\u001a\u00020\u000b2\u0006\u0010\n\u001a\u00020\u000b@VX\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u001b\u0010\u000e\"\u0004\b\u001c\u0010\u0010R$\u0010\u001d\u001a\u00020\u000b2\u0006\u0010\n\u001a\u00020\u000b@VX\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u001e\u0010\u000e\"\u0004\b\u001f\u0010\u0010R&\u0010!\u001a\u00020 2\u0006\u0010\n\u001a\u00020 @VX\u0096\u000e¢\u0006\u0010\n\u0002\u0010&\u001a\u0004\b\"\u0010#\"\u0004\b$\u0010%R&\u0010'\u001a\u00020 2\u0006\u0010\n\u001a\u00020 @VX\u0096\u000e¢\u0006\u0010\n\u0002\u0010&\u001a\u0004\b(\u0010#\"\u0004\b)\u0010%R$\u0010*\u001a\u00020\u000b2\u0006\u0010\n\u001a\u00020\u000b@VX\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b+\u0010\u000e\"\u0004\b,\u0010\u0010R$\u0010-\u001a\u00020\u000b2\u0006\u0010\n\u001a\u00020\u000b@VX\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b.\u0010\u000e\"\u0004\b/\u0010\u0010R$\u00100\u001a\u00020\u000b2\u0006\u0010\n\u001a\u00020\u000b@VX\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b1\u0010\u000e\"\u0004\b2\u0010\u0010R$\u00103\u001a\u00020\u000b2\u0006\u0010\n\u001a\u00020\u000b@VX\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b4\u0010\u000e\"\u0004\b5\u0010\u0010R&\u00107\u001a\u0002062\u0006\u0010\n\u001a\u000206@VX\u0096\u000e¢\u0006\u0010\n\u0002\u0010&\u001a\u0004\b8\u0010#\"\u0004\b9\u0010%R$\u0010;\u001a\u00020:2\u0006\u0010\n\u001a\u00020:@VX\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b<\u0010=\"\u0004\b>\u0010?R$\u0010A\u001a\u00020@2\u0006\u0010\n\u001a\u00020@@VX\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bB\u0010C\"\u0004\bD\u0010ER&\u0010G\u001a\u00020F2\u0006\u0010\n\u001a\u00020F@VX\u0096\u000e¢\u0006\u0010\n\u0002\u0010J\u001a\u0004\bH\u0010\u0007\"\u0004\bI\u0010\tR\u001c\u0010K\u001a\u00020LX\u0096\u000e¢\u0006\u0010\n\u0002\u0010&\u001a\u0004\bM\u0010#\"\u0004\bN\u0010%R\u001a\u0010O\u001a\u00020PX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bQ\u0010R\"\u0004\bS\u0010TR\u001a\u0010U\u001a\u00020VX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bW\u0010X\"\u0004\bY\u0010ZR\u0014\u0010[\u001a\u00020\u000b8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\\\u0010\u000eR\u0014\u0010]\u001a\u00020\u000b8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b^\u0010\u000eR(\u0010`\u001a\u0004\u0018\u00010_2\b\u0010\n\u001a\u0004\u0018\u00010_@VX\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\ba\u0010b\"\u0004\bc\u0010dR(\u0010f\u001a\u0004\u0018\u00010e2\b\u0010\n\u001a\u0004\u0018\u00010e@VX\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bg\u0010h\"\u0004\bi\u0010jR&\u0010l\u001a\u00020k2\u0006\u0010\n\u001a\u00020k@VX\u0096\u000e¢\u0006\u0010\n\u0002\u0010J\u001a\u0004\bm\u0010\u0007\"\u0004\bn\u0010\tR\u001e\u0010o\u001a\u0004\u0018\u00010p@\u0001X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bq\u0010r\"\u0004\bs\u0010t¨\u0006y"}, d2 = {"Landroidx/compose/ui/graphics/ReusableGraphicsLayerScope;", "Landroidx/compose/ui/graphics/GraphicsLayerScope;", "<init>", "()V", "mutatedFields", "", "getMutatedFields$ui", "()I", "setMutatedFields$ui", "(I)V", "value", "", "scaleX", "getScaleX", "()F", "setScaleX", "(F)V", "scaleY", "getScaleY", "setScaleY", "alpha", "getAlpha", "setAlpha", "translationX", "getTranslationX", "setTranslationX", "translationY", "getTranslationY", "setTranslationY", "shadowElevation", "getShadowElevation", "setShadowElevation", "Landroidx/compose/ui/graphics/Color;", "ambientShadowColor", "getAmbientShadowColor-0d7_KjU", "()J", "setAmbientShadowColor-8_81llA", "(J)V", "J", "spotShadowColor", "getSpotShadowColor-0d7_KjU", "setSpotShadowColor-8_81llA", "rotationX", "getRotationX", "setRotationX", "rotationY", "getRotationY", "setRotationY", "rotationZ", "getRotationZ", "setRotationZ", "cameraDistance", "getCameraDistance", "setCameraDistance", "Landroidx/compose/ui/graphics/TransformOrigin;", "transformOrigin", "getTransformOrigin-SzJe1aQ", "setTransformOrigin-__ExYCQ", "Landroidx/compose/ui/graphics/Shape;", "shape", "getShape", "()Landroidx/compose/ui/graphics/Shape;", "setShape", "(Landroidx/compose/ui/graphics/Shape;)V", "", "clip", "getClip", "()Z", "setClip", "(Z)V", "Landroidx/compose/ui/graphics/CompositingStrategy;", "compositingStrategy", "getCompositingStrategy--NrFUSI", "setCompositingStrategy-aDBOjCE", "I", "size", "Landroidx/compose/ui/geometry/Size;", "getSize-NH-jbRc", "setSize-uvyYCjk", "graphicsDensity", "Landroidx/compose/ui/unit/Density;", "getGraphicsDensity$ui", "()Landroidx/compose/ui/unit/Density;", "setGraphicsDensity$ui", "(Landroidx/compose/ui/unit/Density;)V", "layoutDirection", "Landroidx/compose/ui/unit/LayoutDirection;", "getLayoutDirection$ui", "()Landroidx/compose/ui/unit/LayoutDirection;", "setLayoutDirection$ui", "(Landroidx/compose/ui/unit/LayoutDirection;)V", "density", "getDensity", "fontScale", "getFontScale", "Landroidx/compose/ui/graphics/RenderEffect;", "renderEffect", "getRenderEffect", "()Landroidx/compose/ui/graphics/RenderEffect;", "setRenderEffect", "(Landroidx/compose/ui/graphics/RenderEffect;)V", "Landroidx/compose/ui/graphics/ColorFilter;", "colorFilter", "getColorFilter", "()Landroidx/compose/ui/graphics/ColorFilter;", "setColorFilter", "(Landroidx/compose/ui/graphics/ColorFilter;)V", "Landroidx/compose/ui/graphics/BlendMode;", "blendMode", "getBlendMode-0nO6VwU", "setBlendMode-s9anfk8", "outline", "Landroidx/compose/ui/graphics/Outline;", "getOutline$ui", "()Landroidx/compose/ui/graphics/Outline;", "setOutline$ui", "(Landroidx/compose/ui/graphics/Outline;)V", "reset", "", "updateOutline", "updateOutline$ui", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class ReusableGraphicsLayerScope implements GraphicsLayerScope {
     public static final int $stable = 0;
     private boolean clip;
@@ -44,12 +42,12 @@ public final class ReusableGraphicsLayerScope implements GraphicsLayerScope {
         this.mutatedFields = i;
     }
 
-    @Override // androidx.compose.ui.graphics.GraphicsLayerScope
+    @Override
     public float getScaleX() {
         return this.scaleX;
     }
 
-    @Override // androidx.compose.ui.graphics.GraphicsLayerScope
+    @Override
     public void setScaleX(float f) {
         if (this.scaleX == f) {
             return;
@@ -58,12 +56,12 @@ public final class ReusableGraphicsLayerScope implements GraphicsLayerScope {
         this.scaleX = f;
     }
 
-    @Override // androidx.compose.ui.graphics.GraphicsLayerScope
+    @Override
     public float getScaleY() {
         return this.scaleY;
     }
 
-    @Override // androidx.compose.ui.graphics.GraphicsLayerScope
+    @Override
     public void setScaleY(float f) {
         if (this.scaleY == f) {
             return;
@@ -72,12 +70,12 @@ public final class ReusableGraphicsLayerScope implements GraphicsLayerScope {
         this.scaleY = f;
     }
 
-    @Override // androidx.compose.ui.graphics.GraphicsLayerScope
+    @Override
     public float getAlpha() {
         return this.alpha;
     }
 
-    @Override // androidx.compose.ui.graphics.GraphicsLayerScope
+    @Override
     public void setAlpha(float f) {
         if (this.alpha == f) {
             return;
@@ -86,12 +84,12 @@ public final class ReusableGraphicsLayerScope implements GraphicsLayerScope {
         this.alpha = f;
     }
 
-    @Override // androidx.compose.ui.graphics.GraphicsLayerScope
+    @Override
     public float getTranslationX() {
         return this.translationX;
     }
 
-    @Override // androidx.compose.ui.graphics.GraphicsLayerScope
+    @Override
     public void setTranslationX(float f) {
         if (this.translationX == f) {
             return;
@@ -100,12 +98,12 @@ public final class ReusableGraphicsLayerScope implements GraphicsLayerScope {
         this.translationX = f;
     }
 
-    @Override // androidx.compose.ui.graphics.GraphicsLayerScope
+    @Override
     public float getTranslationY() {
         return this.translationY;
     }
 
-    @Override // androidx.compose.ui.graphics.GraphicsLayerScope
+    @Override
     public void setTranslationY(float f) {
         if (this.translationY == f) {
             return;
@@ -114,12 +112,12 @@ public final class ReusableGraphicsLayerScope implements GraphicsLayerScope {
         this.translationY = f;
     }
 
-    @Override // androidx.compose.ui.graphics.GraphicsLayerScope
+    @Override
     public float getShadowElevation() {
         return this.shadowElevation;
     }
 
-    @Override // androidx.compose.ui.graphics.GraphicsLayerScope
+    @Override
     public void setShadowElevation(float f) {
         if (this.shadowElevation == f) {
             return;
@@ -128,14 +126,12 @@ public final class ReusableGraphicsLayerScope implements GraphicsLayerScope {
         this.shadowElevation = f;
     }
 
-    @Override // androidx.compose.ui.graphics.GraphicsLayerScope
-    /* renamed from: getAmbientShadowColor-0d7_KjU */
+    @Override
     public long mo5539getAmbientShadowColor0d7_KjU() {
         return this.ambientShadowColor;
     }
 
-    @Override // androidx.compose.ui.graphics.GraphicsLayerScope
-    /* renamed from: setAmbientShadowColor-8_81llA */
+    @Override
     public void mo5545setAmbientShadowColor8_81llA(long j) {
         if (Color.m5349equalsimpl0(this.ambientShadowColor, j)) {
             return;
@@ -144,14 +140,12 @@ public final class ReusableGraphicsLayerScope implements GraphicsLayerScope {
         this.ambientShadowColor = j;
     }
 
-    @Override // androidx.compose.ui.graphics.GraphicsLayerScope
-    /* renamed from: getSpotShadowColor-0d7_KjU */
+    @Override
     public long mo5543getSpotShadowColor0d7_KjU() {
         return this.spotShadowColor;
     }
 
-    @Override // androidx.compose.ui.graphics.GraphicsLayerScope
-    /* renamed from: setSpotShadowColor-8_81llA */
+    @Override
     public void mo5548setSpotShadowColor8_81llA(long j) {
         if (Color.m5349equalsimpl0(this.spotShadowColor, j)) {
             return;
@@ -160,12 +154,12 @@ public final class ReusableGraphicsLayerScope implements GraphicsLayerScope {
         this.spotShadowColor = j;
     }
 
-    @Override // androidx.compose.ui.graphics.GraphicsLayerScope
+    @Override
     public float getRotationX() {
         return this.rotationX;
     }
 
-    @Override // androidx.compose.ui.graphics.GraphicsLayerScope
+    @Override
     public void setRotationX(float f) {
         if (this.rotationX == f) {
             return;
@@ -174,12 +168,12 @@ public final class ReusableGraphicsLayerScope implements GraphicsLayerScope {
         this.rotationX = f;
     }
 
-    @Override // androidx.compose.ui.graphics.GraphicsLayerScope
+    @Override
     public float getRotationY() {
         return this.rotationY;
     }
 
-    @Override // androidx.compose.ui.graphics.GraphicsLayerScope
+    @Override
     public void setRotationY(float f) {
         if (this.rotationY == f) {
             return;
@@ -188,12 +182,12 @@ public final class ReusableGraphicsLayerScope implements GraphicsLayerScope {
         this.rotationY = f;
     }
 
-    @Override // androidx.compose.ui.graphics.GraphicsLayerScope
+    @Override
     public float getRotationZ() {
         return this.rotationZ;
     }
 
-    @Override // androidx.compose.ui.graphics.GraphicsLayerScope
+    @Override
     public void setRotationZ(float f) {
         if (this.rotationZ == f) {
             return;
@@ -202,12 +196,12 @@ public final class ReusableGraphicsLayerScope implements GraphicsLayerScope {
         this.rotationZ = f;
     }
 
-    @Override // androidx.compose.ui.graphics.GraphicsLayerScope
+    @Override
     public float getCameraDistance() {
         return this.cameraDistance;
     }
 
-    @Override // androidx.compose.ui.graphics.GraphicsLayerScope
+    @Override
     public void setCameraDistance(float f) {
         if (this.cameraDistance == f) {
             return;
@@ -216,14 +210,12 @@ public final class ReusableGraphicsLayerScope implements GraphicsLayerScope {
         this.cameraDistance = f;
     }
 
-    @Override // androidx.compose.ui.graphics.GraphicsLayerScope
-    /* renamed from: getTransformOrigin-SzJe1aQ */
+    @Override
     public long mo5544getTransformOriginSzJe1aQ() {
         return this.transformOrigin;
     }
 
-    @Override // androidx.compose.ui.graphics.GraphicsLayerScope
-    /* renamed from: setTransformOrigin-__ExYCQ */
+    @Override
     public void mo5549setTransformOrigin__ExYCQ(long j) {
         if (TransformOrigin.m5755equalsimpl0(this.transformOrigin, j)) {
             return;
@@ -232,12 +224,12 @@ public final class ReusableGraphicsLayerScope implements GraphicsLayerScope {
         this.transformOrigin = j;
     }
 
-    @Override // androidx.compose.ui.graphics.GraphicsLayerScope
+    @Override
     public Shape getShape() {
         return this.shape;
     }
 
-    @Override // androidx.compose.ui.graphics.GraphicsLayerScope
+    @Override
     public void setShape(Shape shape) {
         if (Intrinsics.areEqual(this.shape, shape)) {
             return;
@@ -246,12 +238,12 @@ public final class ReusableGraphicsLayerScope implements GraphicsLayerScope {
         this.shape = shape;
     }
 
-    @Override // androidx.compose.ui.graphics.GraphicsLayerScope
+    @Override
     public boolean getClip() {
         return this.clip;
     }
 
-    @Override // androidx.compose.ui.graphics.GraphicsLayerScope
+    @Override
     public void setClip(boolean z) {
         if (this.clip != z) {
             this.mutatedFields |= 16384;
@@ -259,14 +251,12 @@ public final class ReusableGraphicsLayerScope implements GraphicsLayerScope {
         }
     }
 
-    @Override // androidx.compose.ui.graphics.GraphicsLayerScope
-    /* renamed from: getCompositingStrategy--NrFUSI */
+    @Override
     public int mo5541getCompositingStrategyNrFUSI() {
         return this.compositingStrategy;
     }
 
-    @Override // androidx.compose.ui.graphics.GraphicsLayerScope
-    /* renamed from: setCompositingStrategy-aDBOjCE */
+    @Override
     public void mo5547setCompositingStrategyaDBOjCE(int i) {
         if (CompositingStrategy.m5433equalsimpl0(this.compositingStrategy, i)) {
             return;
@@ -275,13 +265,11 @@ public final class ReusableGraphicsLayerScope implements GraphicsLayerScope {
         this.compositingStrategy = i;
     }
 
-    @Override // androidx.compose.ui.graphics.GraphicsLayerScope
-    /* renamed from: getSize-NH-jbRc */
+    @Override
     public long mo5542getSizeNHjbRc() {
         return this.size;
     }
 
-    /* renamed from: setSize-uvyYCjk  reason: not valid java name */
     public void m5676setSizeuvyYCjk(long j) {
         this.size = j;
     }
@@ -302,22 +290,22 @@ public final class ReusableGraphicsLayerScope implements GraphicsLayerScope {
         this.layoutDirection = layoutDirection;
     }
 
-    @Override // androidx.compose.ui.unit.Density
+    @Override
     public float getDensity() {
         return this.graphicsDensity.getDensity();
     }
 
-    @Override // androidx.compose.ui.unit.FontScaling
+    @Override
     public float getFontScale() {
         return this.graphicsDensity.getFontScale();
     }
 
-    @Override // androidx.compose.ui.graphics.GraphicsLayerScope
+    @Override
     public RenderEffect getRenderEffect() {
         return this.renderEffect;
     }
 
-    @Override // androidx.compose.ui.graphics.GraphicsLayerScope
+    @Override
     public void setRenderEffect(RenderEffect renderEffect) {
         if (Intrinsics.areEqual(this.renderEffect, renderEffect)) {
             return;
@@ -326,12 +314,12 @@ public final class ReusableGraphicsLayerScope implements GraphicsLayerScope {
         this.renderEffect = renderEffect;
     }
 
-    @Override // androidx.compose.ui.graphics.GraphicsLayerScope
+    @Override
     public ColorFilter getColorFilter() {
         return this.colorFilter;
     }
 
-    @Override // androidx.compose.ui.graphics.GraphicsLayerScope
+    @Override
     public void setColorFilter(ColorFilter colorFilter) {
         if (Intrinsics.areEqual(this.colorFilter, colorFilter)) {
             return;
@@ -340,14 +328,12 @@ public final class ReusableGraphicsLayerScope implements GraphicsLayerScope {
         this.colorFilter = colorFilter;
     }
 
-    @Override // androidx.compose.ui.graphics.GraphicsLayerScope
-    /* renamed from: getBlendMode-0nO6VwU */
+    @Override
     public int mo5540getBlendMode0nO6VwU() {
         return this.blendMode;
     }
 
-    @Override // androidx.compose.ui.graphics.GraphicsLayerScope
-    /* renamed from: setBlendMode-s9anfk8 */
+    @Override
     public void mo5546setBlendModes9anfk8(int i) {
         if (BlendMode.m5257equalsimpl0(this.blendMode, i)) {
             return;

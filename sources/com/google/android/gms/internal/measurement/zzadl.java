@@ -1,6 +1,4 @@
 package com.google.android.gms.internal.measurement;
-/* compiled from: com.google.android.gms:play-services-measurement-base@@23.2.0 */
-/* loaded from: classes4.dex */
 public enum zzadl {
     DOUBLE(0, 1, zzaei.DOUBLE),
     FLOAT(1, 1, zzaei.FLOAT),
@@ -53,7 +51,7 @@ public enum zzadl {
     SINT64_LIST_PACKED(48, 3, zzaei.LONG),
     GROUP_LIST(49, 2, zzaei.MESSAGE),
     MAP(50, 4, zzaei.VOID);
-    
+
     private static final zzadl[] zzaa;
     private final int zzZ;
 

@@ -19,9 +19,7 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public class DisplayNotification {
+class DisplayNotification {
     private static final int IMAGE_DOWNLOAD_TIMEOUT_SECONDS = 5;
     private final Context context;
     private final ExecutorService networkIoExecutor;
@@ -59,8 +57,7 @@ public class DisplayNotification {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean handleNotification() {
+    boolean handleNotification() {
         if (this.params.getBoolean(Constants.MessageNotificationKeys.NO_UI)) {
             return true;
         }

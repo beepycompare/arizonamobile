@@ -8,7 +8,6 @@ import com.google.firebase.remoteconfig.ConfigUpdateListenerRegistration;
 import java.util.LinkedHashSet;
 import java.util.Set;
 import java.util.concurrent.ScheduledExecutorService;
-/* loaded from: classes5.dex */
 public class ConfigRealtimeHandler {
     private final ConfigCacheClient activatedCacheClient;
     private final ConfigFetchHandler configFetchHandler;
@@ -54,12 +53,10 @@ public class ConfigRealtimeHandler {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public synchronized void removeRealtimeConfigUpdateListener(ConfigUpdateListener configUpdateListener) {
         this.listeners.remove(configUpdateListener);
     }
 
-    /* loaded from: classes5.dex */
     public class ConfigUpdateListenerRegistrationInternal implements ConfigUpdateListenerRegistration {
         private final ConfigUpdateListener listener;
 
@@ -67,7 +64,7 @@ public class ConfigRealtimeHandler {
             this.listener = configUpdateListener;
         }
 
-        @Override // com.google.firebase.remoteconfig.ConfigUpdateListenerRegistration
+        @Override
         public void remove() {
             ConfigRealtimeHandler.this.removeRealtimeConfigUpdateListener(this.listener);
         }

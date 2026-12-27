@@ -19,7 +19,6 @@ import java.util.List;
 import java.util.Set;
 import java.util.concurrent.locks.ReadWriteLock;
 import java.util.concurrent.locks.ReentrantReadWriteLock;
-/* loaded from: classes2.dex */
 public class EmojiCompat {
     public static final String EDITOR_INFO_METAVERSION_KEY = "android.support.text.emoji.emojiCompat_metadataVersion";
     public static final String EDITOR_INFO_REPLACE_ALL_KEY = "android.support.text.emoji.emojiCompat_replaceAll";
@@ -49,12 +48,10 @@ public class EmojiCompat {
     final boolean mReplaceAll;
     final boolean mUseEmojiAsDefaultStyle;
 
-    /* loaded from: classes2.dex */
     public interface GlyphChecker {
         boolean hasGlyph(CharSequence charSequence, int i, int i2, int i3);
     }
 
-    /* loaded from: classes2.dex */
     public static abstract class InitCallback {
         public void onFailed(Throwable th) {
         }
@@ -64,21 +61,17 @@ public class EmojiCompat {
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes2.dex */
     public @interface LoadState {
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes2.dex */
     public @interface LoadStrategy {
     }
 
-    /* loaded from: classes2.dex */
     public interface MetadataRepoLoader {
         void load(MetadataRepoLoaderCallback metadataRepoLoaderCallback);
     }
 
-    /* loaded from: classes2.dex */
     public static abstract class MetadataRepoLoaderCallback {
         public abstract void onFailed(Throwable th);
 
@@ -86,7 +79,6 @@ public class EmojiCompat {
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes2.dex */
     public @interface ReplaceStrategy {
     }
 
@@ -243,13 +235,11 @@ public class EmojiCompat {
         return getLoadState() == 1;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean isEmojiSpanIndicatorEnabled() {
+    boolean isEmojiSpanIndicatorEnabled() {
         return this.mEmojiSpanIndicatorEnabled;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getEmojiSpanIndicatorColor() {
+    int getEmojiSpanIndicatorColor() {
         return this.mEmojiSpanIndicatorColor;
     }
 
@@ -322,19 +312,15 @@ public class EmojiCompat {
         this.mHelper.updateEditorInfoAttrs(editorInfo);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class SpanFactory {
+    static class SpanFactory {
         SpanFactory() {
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public EmojiSpan createSpan(EmojiMetadata emojiMetadata) {
+        EmojiSpan createSpan(EmojiMetadata emojiMetadata) {
             return new TypefaceEmojiSpan(emojiMetadata);
         }
     }
 
-    /* loaded from: classes2.dex */
     public static abstract class Config {
         int[] mEmojiAsDefaultStyleExceptions;
         boolean mEmojiSpanIndicatorEnabled;
@@ -346,8 +332,7 @@ public class EmojiCompat {
         int mMetadataLoadStrategy = 0;
         GlyphChecker mGlyphChecker = new EmojiProcessor.DefaultGlyphChecker();
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        public Config(MetadataRepoLoader metadataRepoLoader) {
+        protected Config(MetadataRepoLoader metadataRepoLoader) {
             Preconditions.checkNotNull(metadataRepoLoader, "metadataLoader cannot be null.");
             this.mMetadataLoader = metadataRepoLoader;
         }
@@ -416,15 +401,12 @@ public class EmojiCompat {
             return this;
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        public final MetadataRepoLoader getMetadataRepoLoader() {
+        protected final MetadataRepoLoader getMetadataRepoLoader() {
             return this.mMetadataLoader;
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class ListenerDispatcher implements Runnable {
+    private static class ListenerDispatcher implements Runnable {
         private final List<InitCallback> mInitCallbacks;
         private final int mLoadState;
         private final Throwable mThrowable;
@@ -444,7 +426,7 @@ public class EmojiCompat {
             this.mThrowable = th;
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             int size = this.mInitCallbacks.size();
             int i = 0;
@@ -462,9 +444,7 @@ public class EmojiCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static final class CompatInternal {
+    private static final class CompatInternal {
         final EmojiCompat mEmojiCompat;
         private volatile MetadataRepo mMetadataRepo;
         private volatile EmojiProcessor mProcessor;
@@ -475,13 +455,13 @@ public class EmojiCompat {
 
         void loadMetadata() {
             try {
-                this.mEmojiCompat.mMetadataLoader.load(new MetadataRepoLoaderCallback() { // from class: androidx.emoji.text.EmojiCompat.CompatInternal.1
-                    @Override // androidx.emoji.text.EmojiCompat.MetadataRepoLoaderCallback
+                this.mEmojiCompat.mMetadataLoader.load(new MetadataRepoLoaderCallback() {
+                    @Override
                     public void onLoaded(MetadataRepo metadataRepo) {
                         CompatInternal.this.onMetadataLoadSuccess(metadataRepo);
                     }
 
-                    @Override // androidx.emoji.text.EmojiCompat.MetadataRepoLoaderCallback
+                    @Override
                     public void onFailed(Throwable th) {
                         CompatInternal.this.mEmojiCompat.onMetadataLoadFailed(th);
                     }

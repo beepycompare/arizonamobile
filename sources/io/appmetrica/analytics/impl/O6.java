@@ -11,10 +11,8 @@ import kotlin.collections.ArraysKt;
 import kotlin.collections.CollectionsKt;
 import kotlin.collections.MapsKt;
 import kotlin.ranges.RangesKt;
-/* loaded from: classes5.dex */
 public final class O6 implements Converter {
-    @Override // io.appmetrica.analytics.coreapi.internal.data.Converter
-    /* renamed from: a */
+    @Override
     public final Rm[] fromModel(Map<String, ? extends List<String>> map) {
         Rm[] rmArr = new Rm[map.size()];
         int i = 0;
@@ -25,7 +23,7 @@ public final class O6 implements Converter {
             }
             Map.Entry entry = (Map.Entry) obj;
             Rm rm = new Rm();
-            rm.f757a = (String) entry.getKey();
+            rm.f756a = (String) entry.getKey();
             rm.b = (String[]) ((Collection) entry.getValue()).toArray(new String[0]);
             rmArr[i] = rm;
             i = i2;
@@ -33,12 +31,11 @@ public final class O6 implements Converter {
         return rmArr;
     }
 
-    @Override // io.appmetrica.analytics.coreapi.internal.data.Converter
-    /* renamed from: a */
+    @Override
     public final Map<String, List<String>> toModel(Rm[] rmArr) {
         LinkedHashMap linkedHashMap = new LinkedHashMap(RangesKt.coerceAtLeast(MapsKt.mapCapacity(rmArr.length), 16));
         for (Rm rm : rmArr) {
-            Pair pair = TuplesKt.to(rm.f757a, ArraysKt.toList(rm.b));
+            Pair pair = TuplesKt.to(rm.f756a, ArraysKt.toList(rm.b));
             linkedHashMap.put(pair.getFirst(), pair.getSecond());
         }
         return linkedHashMap;

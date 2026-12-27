@@ -7,32 +7,29 @@ import io.appmetrica.analytics.modulesapi.internal.client.ClientContext;
 import io.appmetrica.analytics.modulesapi.internal.client.ModuleClientEntryPoint;
 import io.appmetrica.analytics.modulesapi.internal.client.adrevenue.AdRevenueCollector;
 import java.util.concurrent.atomic.AtomicBoolean;
-/* loaded from: classes5.dex */
 public class IronSourceV9ClientModuleEntryPoint extends ModuleClientEntryPoint<Object> {
-
-    /* renamed from: a  reason: collision with root package name */
-    private ClientContext f239a = null;
+    private ClientContext f238a = null;
     private final AtomicBoolean b = new AtomicBoolean(false);
 
-    @Override // io.appmetrica.analytics.modulesapi.internal.client.ModuleClientEntryPoint
+    @Override
     public AdRevenueCollector getAdRevenueCollector() {
         return new a(this);
     }
 
-    @Override // io.appmetrica.analytics.modulesapi.internal.client.ModuleClientEntryPoint
+    @Override
     public String getIdentifier() {
         return "ad-revenue-ironsource-v9";
     }
 
-    @Override // io.appmetrica.analytics.modulesapi.internal.client.ModuleClientEntryPoint
+    @Override
     public void initClientSide(ClientContext clientContext) {
-        this.f239a = clientContext;
+        this.f238a = clientContext;
     }
 
-    @Override // io.appmetrica.analytics.modulesapi.internal.client.ModuleClientEntryPoint
+    @Override
     public void onActivated() {
         ClientContext clientContext;
-        if (!ReflectionUtils.detectClassExists("com.unity3d.mediation.LevelPlay") || (clientContext = this.f239a) == null) {
+        if (!ReflectionUtils.detectClassExists("com.unity3d.mediation.LevelPlay") || (clientContext = this.f238a) == null) {
             return;
         }
         LevelPlay.addImpressionDataListener(new c(clientContext));

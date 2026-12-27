@@ -2,19 +2,16 @@ package io.appmetrica.analytics.protobuf.nano;
 
 import java.io.IOException;
 import java.util.Arrays;
-/* loaded from: classes5.dex */
 final class UnknownFieldData {
     final byte[] bytes;
     final int tag;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public UnknownFieldData(int i, byte[] bArr) {
+    UnknownFieldData(int i, byte[] bArr) {
         this.tag = i;
         this.bytes = bArr;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int computeSerializedSize() {
+    int computeSerializedSize() {
         return CodedOutputByteBufferNano.computeRawVarint32Size(this.tag) + this.bytes.length;
     }
 
@@ -33,8 +30,7 @@ final class UnknownFieldData {
         return Arrays.hashCode(this.bytes) + ((this.tag + 527) * 31);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
+    void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
         codedOutputByteBufferNano.writeRawVarint32(this.tag);
         codedOutputByteBufferNano.writeRawBytes(this.bytes);
     }

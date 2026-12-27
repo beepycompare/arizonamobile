@@ -2,18 +2,15 @@ package io.appmetrica.analytics.coreutils.internal.services;
 
 import io.appmetrica.analytics.coreutils.internal.reflection.ReflectionUtils;
 import io.appmetrica.analytics.plugins.PluginErrorDetails;
-/* loaded from: classes5.dex */
 public class FrameworkDetector {
-
-    /* renamed from: a  reason: collision with root package name */
-    private static final String f373a = new FrameworkDetector().detectFramework();
+    private static final String f372a = new FrameworkDetector().detectFramework();
 
     public static String framework() {
-        return f373a;
+        return f372a;
     }
 
     public static boolean isNative() {
-        return "native".equals(f373a);
+        return "native".equals(f372a);
     }
 
     public String detectFramework() {

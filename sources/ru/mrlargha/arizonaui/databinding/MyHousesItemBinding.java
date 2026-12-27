@@ -11,7 +11,6 @@ import androidx.constraintlayout.widget.Guideline;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.arizonaui.R;
-/* loaded from: classes6.dex */
 public final class MyHousesItemBinding implements ViewBinding {
     public final Guideline bizInfoLeftLine;
     public final Guideline centerHorizontalLine;
@@ -67,7 +66,7 @@ public final class MyHousesItemBinding implements ViewBinding {
         this.thirdValueLeftLine = guideline6;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

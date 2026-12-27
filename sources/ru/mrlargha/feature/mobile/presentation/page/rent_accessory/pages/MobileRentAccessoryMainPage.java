@@ -53,9 +53,7 @@ import ru.mrlargha.feature.mobile.presentation.page.rent_accessory.models.Mobile
 import ru.mrlargha.feature.mobile.presentation.page.rent_accessory.models.MobileRentAccessoryModel;
 import ru.mrlargha.feature.mobile.presentation.page.rent_accessory.models.MobileRentAccessoryModelItem;
 import ru.mrlargha.feature.mobile.presentation.page.rent_accessory.models.MobileRentAccessoryNavigateModel;
-/* compiled from: MobileRentAccessoryMainPage.kt */
 @Metadata(d1 = {"\u0000x\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010%\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\t\u0018\u0000 32\u00020\u0001:\u00013B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u001c\u0010\u001a\u001a\u00020\u001b2\n\b\u0002\u0010\u001c\u001a\u0004\u0018\u00010\u001d2\b\b\u0002\u0010\u001e\u001a\u00020\u001fJ\b\u0010 \u001a\u00020\u001bH\u0002J\b\u0010!\u001a\u00020\u001bH\u0002J\u0010\u0010\"\u001a\u00020\u001b2\u0006\u0010#\u001a\u00020\u0011H\u0002J\b\u0010$\u001a\u00020\u001bH\u0002J\b\u0010%\u001a\u00020\u001bH\u0002J \u0010&\u001a\u00020\u001b2\u0006\u0010\u001a\u001a\u00020'2\u0006\u0010\u001c\u001a\u00020\u001d2\u0006\u0010(\u001a\u00020)H\u0002J\u0012\u0010*\u001a\u0004\u0018\u00010+2\u0006\u0010,\u001a\u00020)H\u0002J\u0018\u0010-\u001a\u00020\u001b2\u0006\u0010\u001c\u001a\u00020\u001d2\u0006\u0010\u001e\u001a\u00020\u001fH\u0002J\b\u0010.\u001a\u00020\u001bH\u0002J\u0016\u0010/\u001a\u00020\u001b2\f\u00100\u001a\b\u0012\u0004\u0012\u00020\u00170\u0016H\u0002J\b\u00101\u001a\u00020\u001bH\u0002J\b\u00102\u001a\u00020\u001bH\u0002R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\b\u001a\u0004\u0018\u00010\tX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u000fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0011X\u0082\u000e¢\u0006\u0002\n\u0000R\u001a\u0010\u0012\u001a\u000e\u0012\u0004\u0012\u00020\u0011\u0012\u0004\u0012\u00020\u00140\u0013X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0015\u001a\b\u0012\u0004\u0012\u00020\u00170\u0016X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0018\u001a\u00020\u0019X\u0082\u000e¢\u0006\u0002\n\u0000¨\u00064"}, d2 = {"Lru/mrlargha/feature/mobile/presentation/page/rent_accessory/pages/MobileRentAccessoryMainPage;", "", "parentContainer", "Lru/mrlargha/feature/mobile/presentation/page/rent_accessory/RentAccessoryPage;", "<init>", "(Lru/mrlargha/feature/mobile/presentation/page/rent_accessory/RentAccessoryPage;)V", "bindingPage", "Lru/mrlargha/feature/mobile/databinding/MobileRentAccessoryMainBinding;", "updateJob", "Lkotlinx/coroutines/Job;", "retrofitClient", "Lru/mrlargha/feature/mobile/data/remote/MobileRetrofitClient;", "scope", "Lkotlinx/coroutines/CoroutineScope;", "adapter", "Lru/mrlargha/feature/mobile/presentation/page/rent_accessory/adapters/MobileRentAccessoryMainAdapter;", "currentBar", "Lru/mrlargha/feature/mobile/presentation/page/rent_accessory/pages/MobileRentAccessoryMainPage$Companion$TopBar;", "topBars", "", "Lru/mrlargha/feature/mobile/presentation/page/rent_accessory/pages/MobileRentAccessoryMainPage$Companion$TopBarModel;", "currentAddsList", "", "Lru/mrlargha/feature/mobile/presentation/page/rent_accessory/models/MobileRentAccessoryModel;", "currentFilter", "Lru/mrlargha/feature/mobile/presentation/page/rent_accessory/models/MobileRentAccessoryFilterModel;", "event", "", "data", "", "eventType", "Lru/mrlargha/feature/mobile/presentation/page/rent_accessory/MobileRentAccessoryEvent;", "show", "initFilter", "selectTopBar", "topBar", "getAds", "updateWareHouse", "sendEvent", "Lru/mrlargha/feature/mobile/presentation/MobilePHoneSendSubIds;", TtmlNode.ATTR_ID, "", "getCategory", "Lru/mrlargha/feature/mobile/presentation/page/rent_accessory/models/MobileRentAccessoryCategoryModel;", "categoryId", "update", "setupListeners", "setAddsApplyFilter", "list", "checkUpdate", "hide", "Companion", "mobile"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class MobileRentAccessoryMainPage {
     public static final Companion Companion = new Companion(null);
     private final MobileRentAccessoryMainAdapter adapter;
@@ -69,12 +67,10 @@ public final class MobileRentAccessoryMainPage {
     private final Map<Companion.TopBar, Companion.TopBarModel> topBars;
     private Job updateJob;
 
-    /* compiled from: MobileRentAccessoryMainPage.kt */
     @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
-        public static final /* synthetic */ int[] $EnumSwitchMapping$1;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
+        public static final int[] $EnumSwitchMapping$1;
 
         static {
             int[] iArr = new int[Companion.TopBar.values().length];
@@ -147,7 +143,7 @@ public final class MobileRentAccessoryMainPage {
         setupListeners();
     }
 
-    public static /* synthetic */ void event$default(MobileRentAccessoryMainPage mobileRentAccessoryMainPage, String str, MobileRentAccessoryEvent mobileRentAccessoryEvent, int i, Object obj) {
+    public static void event$default(MobileRentAccessoryMainPage mobileRentAccessoryMainPage, String str, MobileRentAccessoryEvent mobileRentAccessoryEvent, int i, Object obj) {
         if ((i & 1) != 0) {
             str = "";
         }
@@ -192,7 +188,6 @@ public final class MobileRentAccessoryMainPage {
         mobileRentAccessoryMainBinding.ivFilter.setImageTintList(ColorStateList.valueOf(-16777216));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void selectTopBar(Companion.TopBar topBar) {
         CustomCardView customCardView;
         TextView textView;
@@ -271,12 +266,10 @@ public final class MobileRentAccessoryMainPage {
         notification2.setVisibility(8);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void sendEvent(MobilePHoneSendSubIds mobilePHoneSendSubIds, String str, int i) {
         this.parentContainer.sendFrontendMessage(mobilePHoneSendSubIds.getSubIds(), i, str);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final MobileRentAccessoryCategoryModel getCategory(int i) {
         List<MobileRentAccessoryCategoryModel> rentCategories = this.parentContainer.getRentCategories();
         Object obj = null;
@@ -348,26 +341,26 @@ public final class MobileRentAccessoryMainPage {
 
     private final void setupListeners() {
         final MobileRentAccessoryMainBinding mobileRentAccessoryMainBinding = this.bindingPage;
-        mobileRentAccessoryMainBinding.btnAll.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.mobile.presentation.page.rent_accessory.pages.MobileRentAccessoryMainPage$$ExternalSyntheticLambda0
-            @Override // android.view.View.OnClickListener
+        mobileRentAccessoryMainBinding.btnAll.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 MobileRentAccessoryMainPage.setupListeners$lambda$0$0(MobileRentAccessoryMainPage.this, view);
             }
         });
-        mobileRentAccessoryMainBinding.btnMy.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.mobile.presentation.page.rent_accessory.pages.MobileRentAccessoryMainPage$$ExternalSyntheticLambda1
-            @Override // android.view.View.OnClickListener
+        mobileRentAccessoryMainBinding.btnMy.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 MobileRentAccessoryMainPage.setupListeners$lambda$0$1(MobileRentAccessoryMainPage.this, view);
             }
         });
-        mobileRentAccessoryMainBinding.btnWarehouse.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.mobile.presentation.page.rent_accessory.pages.MobileRentAccessoryMainPage$$ExternalSyntheticLambda2
-            @Override // android.view.View.OnClickListener
+        mobileRentAccessoryMainBinding.btnWarehouse.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 MobileRentAccessoryMainPage.setupListeners$lambda$0$2(MobileRentAccessoryMainPage.this, view);
             }
         });
-        mobileRentAccessoryMainBinding.btnFilter.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.mobile.presentation.page.rent_accessory.pages.MobileRentAccessoryMainPage$$ExternalSyntheticLambda3
-            @Override // android.view.View.OnClickListener
+        mobileRentAccessoryMainBinding.btnFilter.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 MobileRentAccessoryMainPage.setupListeners$lambda$0$3(MobileRentAccessoryMainPage.this, view);
             }
@@ -375,8 +368,8 @@ public final class MobileRentAccessoryMainPage {
         EasyAnimation easyAnimation = EasyAnimation.INSTANCE;
         CustomCardView btnUpdate = mobileRentAccessoryMainBinding.btnUpdate;
         Intrinsics.checkNotNullExpressionValue(btnUpdate, "btnUpdate");
-        EasyAnimation.animateClick$default(easyAnimation, btnUpdate, 0L, null, new Function0() { // from class: ru.mrlargha.feature.mobile.presentation.page.rent_accessory.pages.MobileRentAccessoryMainPage$$ExternalSyntheticLambda4
-            @Override // kotlin.jvm.functions.Function0
+        EasyAnimation.animateClick$default(easyAnimation, btnUpdate, 0L, null, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit unit;
                 unit = MobileRentAccessoryMainPage.setupListeners$lambda$0$4(MobileRentAccessoryMainBinding.this, this);
@@ -385,28 +378,23 @@ public final class MobileRentAccessoryMainPage {
         }, 3, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupListeners$lambda$0$0(MobileRentAccessoryMainPage mobileRentAccessoryMainPage, View view) {
         mobileRentAccessoryMainPage.selectTopBar(Companion.TopBar.ALL);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupListeners$lambda$0$1(MobileRentAccessoryMainPage mobileRentAccessoryMainPage, View view) {
         mobileRentAccessoryMainPage.selectTopBar(Companion.TopBar.MY);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupListeners$lambda$0$2(MobileRentAccessoryMainPage mobileRentAccessoryMainPage, View view) {
         mobileRentAccessoryMainPage.selectTopBar(Companion.TopBar.WAREHOUSE);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupListeners$lambda$0$3(MobileRentAccessoryMainPage mobileRentAccessoryMainPage, View view) {
         mobileRentAccessoryMainPage.parentContainer.navigatePage(RentAccessoryPage.Companion.RentAccessoryPages.FILTER);
         mobileRentAccessoryMainPage.parentContainer.getFilterPage().event(StringKt.toStringJson(mobileRentAccessoryMainPage.currentFilter), MobileRentAccessoryEvent.GET_FILTER);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit setupListeners$lambda$0$4(MobileRentAccessoryMainBinding mobileRentAccessoryMainBinding, MobileRentAccessoryMainPage mobileRentAccessoryMainPage) {
         CustomCardView btnUpdate = mobileRentAccessoryMainBinding.btnUpdate;
         Intrinsics.checkNotNullExpressionValue(btnUpdate, "btnUpdate");
@@ -415,13 +403,6 @@ public final class MobileRentAccessoryMainPage {
         return Unit.INSTANCE;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r1v16, types: [java.util.List, T] */
-    /* JADX WARN: Type inference failed for: r1v19, types: [java.util.List, T] */
-    /* JADX WARN: Type inference failed for: r1v22, types: [java.util.List, T] */
-    /* JADX WARN: Type inference failed for: r2v14, types: [java.util.List, T] */
-    /* JADX WARN: Type inference failed for: r2v17, types: [java.util.List, T] */
-    /* JADX WARN: Type inference failed for: r2v7, types: [java.util.List, T] */
     private final void setAddsApplyFilter(List<MobileRentAccessoryModel> list) {
         T t;
         Object obj;
@@ -474,16 +455,16 @@ public final class MobileRentAccessoryMainPage {
             objectRef.element = arrayList2;
         }
         if (this.currentFilter.isSortByPrice()) {
-            t = CollectionsKt.sortedWith((Iterable) objectRef.element, new Comparator() { // from class: ru.mrlargha.feature.mobile.presentation.page.rent_accessory.pages.MobileRentAccessoryMainPage$setAddsApplyFilter$$inlined$sortedBy$1
-                @Override // java.util.Comparator
+            t = CollectionsKt.sortedWith((Iterable) objectRef.element, new Comparator() {
+                @Override
                 public final int compare(T t2, T t3) {
                     return ComparisonsKt.compareValues(Integer.valueOf(((MobileRentAccessoryModel) t2).getCost()), Integer.valueOf(((MobileRentAccessoryModel) t3).getCost()));
                 }
             });
         } else {
             if (this.currentFilter.isSortByRating()) {
-                CollectionsKt.sortedWith((Iterable) objectRef.element, new Comparator() { // from class: ru.mrlargha.feature.mobile.presentation.page.rent_accessory.pages.MobileRentAccessoryMainPage$setAddsApplyFilter$$inlined$sortedBy$2
-                    @Override // java.util.Comparator
+                CollectionsKt.sortedWith((Iterable) objectRef.element, new Comparator() {
+                    @Override
                     public final int compare(T t2, T t3) {
                         return ComparisonsKt.compareValues(Integer.valueOf(((MobileRentAccessoryModel) t2).getRating()), Integer.valueOf(((MobileRentAccessoryModel) t3).getRating()));
                     }
@@ -564,30 +545,24 @@ public final class MobileRentAccessoryMainPage {
         root.setVisibility(8);
     }
 
-    /* compiled from: MobileRentAccessoryMainPage.kt */
     @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0005\b\u0086\u0003\u0018\u00002\u00020\u0001:\u0002\u0004\u0005B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003¨\u0006\u0006"}, d2 = {"Lru/mrlargha/feature/mobile/presentation/page/rent_accessory/pages/MobileRentAccessoryMainPage$Companion;", "", "<init>", "()V", "TopBar", "TopBarModel", "mobile"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
         private Companion() {
         }
 
-        /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-        /* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-        /* compiled from: MobileRentAccessoryMainPage.kt */
         @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\b\u0006\b\u0086\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003j\u0002\b\u0004j\u0002\b\u0005j\u0002\b\u0006¨\u0006\u0007"}, d2 = {"Lru/mrlargha/feature/mobile/presentation/page/rent_accessory/pages/MobileRentAccessoryMainPage$Companion$TopBar;", "", "<init>", "(Ljava/lang/String;I)V", "ALL", "MY", "WAREHOUSE", "mobile"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes6.dex */
         public static final class TopBar {
-            private static final /* synthetic */ EnumEntries $ENTRIES;
-            private static final /* synthetic */ TopBar[] $VALUES;
+            private static final EnumEntries $ENTRIES;
+            private static final TopBar[] $VALUES;
             public static final TopBar ALL = new TopBar("ALL", 0);
             public static final TopBar MY = new TopBar("MY", 1);
             public static final TopBar WAREHOUSE = new TopBar("WAREHOUSE", 2);
 
-            private static final /* synthetic */ TopBar[] $values() {
+            private static final TopBar[] $values() {
                 return new TopBar[]{ALL, MY, WAREHOUSE};
             }
 
@@ -613,15 +588,12 @@ public final class MobileRentAccessoryMainPage {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
-        /* compiled from: MobileRentAccessoryMainPage.kt */
         @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0082\b\u0018\u00002\u00020\u0001B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\t\u0010\f\u001a\u00020\u0003HÆ\u0003J\t\u0010\r\u001a\u00020\u0005HÆ\u0003J\u001d\u0010\u000e\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u0005HÆ\u0001J\u0014\u0010\u000f\u001a\u00020\u00102\b\u0010\u0011\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010\u0012\u001a\u00020\u0013HÖ\u0081\u0004J\n\u0010\u0014\u001a\u00020\u0015HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000b¨\u0006\u0016"}, d2 = {"Lru/mrlargha/feature/mobile/presentation/page/rent_accessory/pages/MobileRentAccessoryMainPage$Companion$TopBarModel;", "", "customCardView", "Lru/mrlargha/commonui/utils/ui/CustomCardView;", "textView", "Landroid/widget/TextView;", "<init>", "(Lru/mrlargha/commonui/utils/ui/CustomCardView;Landroid/widget/TextView;)V", "getCustomCardView", "()Lru/mrlargha/commonui/utils/ui/CustomCardView;", "getTextView", "()Landroid/widget/TextView;", "component1", "component2", "copy", "equals", "", "other", "hashCode", "", "toString", "", "mobile"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes6.dex */
-        public static final class TopBarModel {
+        private static final class TopBarModel {
             private final CustomCardView customCardView;
             private final TextView textView;
 
-            public static /* synthetic */ TopBarModel copy$default(TopBarModel topBarModel, CustomCardView customCardView, TextView textView, int i, Object obj) {
+            public static TopBarModel copy$default(TopBarModel topBarModel, CustomCardView customCardView, TextView textView, int i, Object obj) {
                 if ((i & 1) != 0) {
                     customCardView = topBarModel.customCardView;
                 }

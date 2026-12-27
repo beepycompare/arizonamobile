@@ -1,30 +1,29 @@
 package com.android.volley.toolbox;
 
 import com.android.volley.Cache;
-/* loaded from: classes3.dex */
 public class NoCache implements Cache {
-    @Override // com.android.volley.Cache
+    @Override
     public void clear() {
     }
 
-    @Override // com.android.volley.Cache
+    @Override
     public Cache.Entry get(String str) {
         return null;
     }
 
-    @Override // com.android.volley.Cache
+    @Override
     public void initialize() {
     }
 
-    @Override // com.android.volley.Cache
+    @Override
     public void invalidate(String str, boolean z) {
     }
 
-    @Override // com.android.volley.Cache
+    @Override
     public void put(String str, Cache.Entry entry) {
     }
 
-    @Override // com.android.volley.Cache
+    @Override
     public void remove(String str) {
     }
 }

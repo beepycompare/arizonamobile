@@ -11,9 +11,7 @@ import kotlin.ReplaceWith;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: Pipe.kt */
 @Metadata(d1 = {"\u0000V\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\t\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u000b\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u000e\u0010*\u001a\u00020+2\u0006\u0010&\u001a\u00020\u0019J&\u0010,\u001a\u00020+*\u00020\u00192\u0017\u0010-\u001a\u0013\u0012\u0004\u0012\u00020\u0019\u0012\u0004\u0012\u00020+0.¢\u0006\u0002\b/H\u0082\bJ\r\u0010&\u001a\u00020\u0019H\u0007¢\u0006\u0002\b0J\r\u0010'\u001a\u00020(H\u0007¢\u0006\u0002\b1J\u0006\u00102\u001a\u00020+R\u0014\u0010\u0002\u001a\u00020\u0003X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007R\u0014\u0010\b\u001a\u00020\tX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u001a\u0010\f\u001a\u00020\rX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u000e\u0010\u000f\"\u0004\b\u0010\u0010\u0011R\u001a\u0010\u0012\u001a\u00020\rX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0013\u0010\u000f\"\u0004\b\u0014\u0010\u0011R\u001a\u0010\u0015\u001a\u00020\rX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0016\u0010\u000f\"\u0004\b\u0017\u0010\u0011R\u001c\u0010\u0018\u001a\u0004\u0018\u00010\u0019X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u001a\u0010\u001b\"\u0004\b\u001c\u0010\u001dR\u0011\u0010\u001e\u001a\u00020\u001f¢\u0006\b\n\u0000\u001a\u0004\b \u0010!R\u0011\u0010\"\u001a\u00020#¢\u0006\b\n\u0000\u001a\u0004\b$\u0010%R\u0013\u0010&\u001a\u00020\u00198\u0007¢\u0006\b\n\u0000\u001a\u0004\b&\u0010\u001bR\u0013\u0010'\u001a\u00020(8\u0007¢\u0006\b\n\u0000\u001a\u0004\b'\u0010)¨\u00063"}, d2 = {"Lokio/Pipe;", "", "maxBufferSize", "", "<init>", "(J)V", "getMaxBufferSize$okio", "()J", "buffer", "Lokio/Buffer;", "getBuffer$okio", "()Lokio/Buffer;", "canceled", "", "getCanceled$okio", "()Z", "setCanceled$okio", "(Z)V", "sinkClosed", "getSinkClosed$okio", "setSinkClosed$okio", "sourceClosed", "getSourceClosed$okio", "setSourceClosed$okio", "foldedSink", "Lokio/Sink;", "getFoldedSink$okio", "()Lokio/Sink;", "setFoldedSink$okio", "(Lokio/Sink;)V", "lock", "Ljava/util/concurrent/locks/ReentrantLock;", "getLock", "()Ljava/util/concurrent/locks/ReentrantLock;", "condition", "Ljava/util/concurrent/locks/Condition;", "getCondition", "()Ljava/util/concurrent/locks/Condition;", "sink", "source", "Lokio/Source;", "()Lokio/Source;", "fold", "", "forward", "block", "Lkotlin/Function1;", "Lkotlin/ExtensionFunctionType;", "-deprecated_sink", "-deprecated_source", "cancel", "okio"}, k = 1, mv = {2, 2, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class Pipe {
     private final Buffer buffer = new Buffer();
     private boolean canceled;
@@ -36,142 +34,23 @@ public final class Pipe {
         if (j < 1) {
             throw new IllegalArgumentException(("maxBufferSize < 1: " + j).toString());
         }
-        this.sink = new Sink() { // from class: okio.Pipe$sink$1
+        this.sink = new Sink() {
             private final Timeout timeout = new Timeout();
 
-            /* JADX WARN: Code restructure failed: missing block: B:26:0x0077, code lost:
-                r1 = kotlin.Unit.INSTANCE;
-             */
-            /* JADX WARN: Code restructure failed: missing block: B:28:0x007c, code lost:
-                if (r2 == null) goto L71;
-             */
-            /* JADX WARN: Code restructure failed: missing block: B:29:0x007e, code lost:
-                r11 = r11.this$0;
-                r0 = r2.timeout();
-                r11 = r11.sink().timeout();
-                r3 = r0.timeoutNanos();
-                r0.timeout(okio.Timeout.Companion.minTimeout(r11.timeoutNanos(), r0.timeoutNanos()), java.util.concurrent.TimeUnit.NANOSECONDS);
-             */
-            /* JADX WARN: Code restructure failed: missing block: B:30:0x00a7, code lost:
-                if (r0.hasDeadline() == false) goto L55;
-             */
-            /* JADX WARN: Code restructure failed: missing block: B:31:0x00a9, code lost:
-                r5 = r0.deadlineNanoTime();
-             */
-            /* JADX WARN: Code restructure failed: missing block: B:32:0x00b1, code lost:
-                if (r11.hasDeadline() == false) goto L42;
-             */
-            /* JADX WARN: Code restructure failed: missing block: B:33:0x00b3, code lost:
-                r0.deadlineNanoTime(java.lang.Math.min(r0.deadlineNanoTime(), r11.deadlineNanoTime()));
-             */
-            /* JADX WARN: Code restructure failed: missing block: B:34:0x00c2, code lost:
-                r2.write(r12, r13);
-                r12 = kotlin.Unit.INSTANCE;
-             */
-            /* JADX WARN: Code restructure failed: missing block: B:38:0x00d5, code lost:
-                return;
-             */
-            /* JADX WARN: Code restructure failed: missing block: B:39:0x00d6, code lost:
-                r12 = move-exception;
-             */
-            /* JADX WARN: Code restructure failed: missing block: B:40:0x00d7, code lost:
-                r0.timeout(r3, java.util.concurrent.TimeUnit.NANOSECONDS);
-             */
-            /* JADX WARN: Code restructure failed: missing block: B:41:0x00e0, code lost:
-                if (r11.hasDeadline() != false) goto L53;
-             */
-            /* JADX WARN: Code restructure failed: missing block: B:42:0x00e2, code lost:
-                r0.deadlineNanoTime(r5);
-             */
-            /* JADX WARN: Code restructure failed: missing block: B:43:0x00e5, code lost:
-                throw r12;
-             */
-            /* JADX WARN: Code restructure failed: missing block: B:45:0x00ea, code lost:
-                if (r11.hasDeadline() == false) goto L58;
-             */
-            /* JADX WARN: Code restructure failed: missing block: B:46:0x00ec, code lost:
-                r0.deadlineNanoTime(r11.deadlineNanoTime());
-             */
-            /* JADX WARN: Code restructure failed: missing block: B:47:0x00f3, code lost:
-                r2.write(r12, r13);
-                r12 = kotlin.Unit.INSTANCE;
-             */
-            /* JADX WARN: Code restructure failed: missing block: B:51:0x0106, code lost:
-                return;
-             */
-            /* JADX WARN: Code restructure failed: missing block: B:52:0x0107, code lost:
-                r12 = move-exception;
-             */
-            /* JADX WARN: Code restructure failed: missing block: B:53:0x0108, code lost:
-                r0.timeout(r3, java.util.concurrent.TimeUnit.NANOSECONDS);
-             */
-            /* JADX WARN: Code restructure failed: missing block: B:54:0x0111, code lost:
-                if (r11.hasDeadline() != false) goto L69;
-             */
-            /* JADX WARN: Code restructure failed: missing block: B:55:0x0113, code lost:
-                r0.clearDeadline();
-             */
-            /* JADX WARN: Code restructure failed: missing block: B:56:0x0116, code lost:
-                throw r12;
-             */
-            /* JADX WARN: Code restructure failed: missing block: B:57:0x0117, code lost:
-                return;
-             */
-            /* JADX WARN: Code restructure failed: missing block: B:79:?, code lost:
-                return;
-             */
-            /* JADX WARN: Code restructure failed: missing block: B:80:?, code lost:
-                return;
-             */
-            @Override // okio.Sink
+            @Override
             /*
                 Code decompiled incorrectly, please refer to instructions dump.
+                To view partially-correct add '--show-bad-code' argument
             */
-            public void write(Buffer source, long j2) {
-                Sink sink;
-                Intrinsics.checkNotNullParameter(source, "source");
-                ReentrantLock lock = Pipe.this.getLock();
-                Pipe pipe = Pipe.this;
-                lock.lock();
-                try {
-                    if (pipe.getSinkClosed$okio()) {
-                        throw new IllegalStateException("closed".toString());
-                    }
-                    if (!pipe.getCanceled$okio()) {
-                        while (true) {
-                            if (j2 <= 0) {
-                                sink = null;
-                                break;
-                            }
-                            sink = pipe.getFoldedSink$okio();
-                            if (sink != null) {
-                                break;
-                            } else if (pipe.getSourceClosed$okio()) {
-                                throw new IOException("source is closed");
-                            } else {
-                                long maxBufferSize$okio = pipe.getMaxBufferSize$okio() - pipe.getBuffer$okio().size();
-                                if (maxBufferSize$okio == 0) {
-                                    this.timeout.awaitSignal(pipe.getCondition());
-                                    if (pipe.getCanceled$okio()) {
-                                        throw new IOException("canceled");
-                                    }
-                                } else {
-                                    long min = Math.min(maxBufferSize$okio, j2);
-                                    pipe.getBuffer$okio().write(source, min);
-                                    j2 -= min;
-                                    pipe.getCondition().signalAll();
-                                }
-                            }
-                        }
-                    } else {
-                        throw new IOException("canceled");
-                    }
-                } finally {
-                    lock.unlock();
-                }
+            public void write(okio.Buffer r12, long r13) {
+                /*
+                    Method dump skipped, instructions count: 303
+                    To view this dump add '--comments-level debug' option
+                */
+                throw new UnsupportedOperationException("Method not decompiled: okio.Pipe$sink$1.write(okio.Buffer, long):void");
             }
 
-            @Override // okio.Sink, java.io.Flushable
+            @Override
             public void flush() {
                 boolean hasDeadline;
                 ReentrantLock lock = Pipe.this.getLock();
@@ -235,7 +114,7 @@ public final class Pipe {
                 }
             }
 
-            @Override // okio.Sink, java.io.Closeable, java.lang.AutoCloseable
+            @Override
             public void close() {
                 boolean hasDeadline;
                 ReentrantLock lock = Pipe.this.getLock();
@@ -298,15 +177,15 @@ public final class Pipe {
                 }
             }
 
-            @Override // okio.Sink
+            @Override
             public Timeout timeout() {
                 return this.timeout;
             }
         };
-        this.source = new Source() { // from class: okio.Pipe$source$1
+        this.source = new Source() {
             private final Timeout timeout = new Timeout();
 
-            @Override // okio.Source
+            @Override
             public long read(Buffer sink, long j2) {
                 Intrinsics.checkNotNullParameter(sink, "sink");
                 ReentrantLock lock = Pipe.this.getLock();
@@ -337,7 +216,7 @@ public final class Pipe {
                 }
             }
 
-            @Override // okio.Source, java.io.Closeable, java.lang.AutoCloseable
+            @Override
             public void close() {
                 ReentrantLock lock = Pipe.this.getLock();
                 Pipe pipe = Pipe.this;
@@ -351,7 +230,7 @@ public final class Pipe {
                 }
             }
 
-            @Override // okio.Source
+            @Override
             public Timeout timeout() {
                 return this.timeout;
             }
@@ -515,14 +394,12 @@ public final class Pipe {
     }
 
     @Deprecated(level = DeprecationLevel.ERROR, message = "moved to val", replaceWith = @ReplaceWith(expression = "sink", imports = {}))
-    /* renamed from: -deprecated_sink  reason: not valid java name */
-    public final Sink m11872deprecated_sink() {
+    public final Sink m11873deprecated_sink() {
         return this.sink;
     }
 
     @Deprecated(level = DeprecationLevel.ERROR, message = "moved to val", replaceWith = @ReplaceWith(expression = "source", imports = {}))
-    /* renamed from: -deprecated_source  reason: not valid java name */
-    public final Source m11873deprecated_source() {
+    public final Source m11874deprecated_source() {
         return this.source;
     }
 

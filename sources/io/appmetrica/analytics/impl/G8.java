@@ -8,14 +8,11 @@ import io.appmetrica.analytics.protobuf.nano.MessageNano;
 import io.appmetrica.analytics.protobuf.nano.WireFormatNano;
 import java.io.IOException;
 import java.util.Arrays;
-/* loaded from: classes5.dex */
 public final class G8 extends MessageNano {
     public static volatile G8[] h;
-
-    /* renamed from: a  reason: collision with root package name */
-    public byte[] f566a;
+    public byte[] f565a;
     public byte[] b;
-    public C0729y8 c;
+    public C0730y8 c;
     public E8 d;
     public F8 e;
     public F8 f;
@@ -38,7 +35,7 @@ public final class G8 extends MessageNano {
 
     public final G8 a() {
         byte[] bArr = WireFormatNano.EMPTY_BYTES;
-        this.f566a = bArr;
+        this.f565a = bArr;
         this.b = bArr;
         this.c = null;
         this.d = null;
@@ -49,20 +46,20 @@ public final class G8 extends MessageNano {
         return this;
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
+    @Override
     public final int computeSerializedSize() {
         int computeSerializedSize = super.computeSerializedSize();
-        byte[] bArr = this.f566a;
+        byte[] bArr = this.f565a;
         byte[] bArr2 = WireFormatNano.EMPTY_BYTES;
         if (!Arrays.equals(bArr, bArr2)) {
-            computeSerializedSize += CodedOutputByteBufferNano.computeBytesSize(1, this.f566a);
+            computeSerializedSize += CodedOutputByteBufferNano.computeBytesSize(1, this.f565a);
         }
         if (!Arrays.equals(this.b, bArr2)) {
             computeSerializedSize += CodedOutputByteBufferNano.computeBytesSize(2, this.b);
         }
-        C0729y8 c0729y8 = this.c;
-        if (c0729y8 != null) {
-            computeSerializedSize += CodedOutputByteBufferNano.computeMessageSize(3, c0729y8);
+        C0730y8 c0730y8 = this.c;
+        if (c0730y8 != null) {
+            computeSerializedSize += CodedOutputByteBufferNano.computeMessageSize(3, c0730y8);
         }
         E8 e8 = this.d;
         if (e8 != null) {
@@ -94,19 +91,19 @@ public final class G8 extends MessageNano {
         return computeSerializedSize;
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
+    @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        byte[] bArr = this.f566a;
+        byte[] bArr = this.f565a;
         byte[] bArr2 = WireFormatNano.EMPTY_BYTES;
         if (!Arrays.equals(bArr, bArr2)) {
-            codedOutputByteBufferNano.writeBytes(1, this.f566a);
+            codedOutputByteBufferNano.writeBytes(1, this.f565a);
         }
         if (!Arrays.equals(this.b, bArr2)) {
             codedOutputByteBufferNano.writeBytes(2, this.b);
         }
-        C0729y8 c0729y8 = this.c;
-        if (c0729y8 != null) {
-            codedOutputByteBufferNano.writeMessage(3, c0729y8);
+        C0730y8 c0730y8 = this.c;
+        if (c0730y8 != null) {
+            codedOutputByteBufferNano.writeMessage(3, c0730y8);
         }
         E8 e8 = this.d;
         if (e8 != null) {
@@ -138,20 +135,19 @@ public final class G8 extends MessageNano {
         super.writeTo(codedOutputByteBufferNano);
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
-    /* renamed from: a */
+    @Override
     public final G8 mergeFrom(CodedInputByteBufferNano codedInputByteBufferNano) throws IOException {
         while (true) {
             int readTag = codedInputByteBufferNano.readTag();
             if (readTag == 0) {
                 break;
             } else if (readTag == 10) {
-                this.f566a = codedInputByteBufferNano.readBytes();
+                this.f565a = codedInputByteBufferNano.readBytes();
             } else if (readTag == 18) {
                 this.b = codedInputByteBufferNano.readBytes();
             } else if (readTag == 26) {
                 if (this.c == null) {
-                    this.c = new C0729y8();
+                    this.c = new C0730y8();
                 }
                 codedInputByteBufferNano.readMessage(this.c);
             } else if (readTag == 34) {

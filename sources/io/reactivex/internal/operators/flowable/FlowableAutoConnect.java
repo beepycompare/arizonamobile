@@ -6,7 +6,6 @@ import io.reactivex.flowables.ConnectableFlowable;
 import io.reactivex.functions.Consumer;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.reactivestreams.Subscriber;
-/* loaded from: classes5.dex */
 public final class FlowableAutoConnect<T> extends Flowable<T> {
     final AtomicInteger clients = new AtomicInteger();
     final Consumer<? super Disposable> connection;
@@ -19,7 +18,7 @@ public final class FlowableAutoConnect<T> extends Flowable<T> {
         this.connection = consumer;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     public void subscribeActual(Subscriber<? super T> subscriber) {
         this.source.subscribe((Subscriber<? super Object>) subscriber);
         if (this.clients.incrementAndGet() == this.numberOfSubscribers) {

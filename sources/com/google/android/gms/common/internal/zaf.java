@@ -13,8 +13,6 @@ import com.google.android.gms.common.GooglePlayServicesUtil;
 import com.google.android.gms.common.util.DeviceProperties;
 import com.google.android.gms.common.wrappers.Wrappers;
 import java.util.Locale;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class zaf {
     private static final SimpleArrayMap zaa = new SimpleArrayMap();
     private static Locale zab;

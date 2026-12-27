@@ -13,8 +13,6 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executor;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
-/* compiled from: com.google.android.gms:play-services-tasks@@18.4.0 */
-/* loaded from: classes4.dex */
 public final class Tasks {
     private Tasks() {
     }
@@ -87,15 +85,15 @@ public final class Tasks {
         final zzb zzbVar = new zzb();
         final TaskCompletionSource taskCompletionSource = new TaskCompletionSource(zzbVar);
         final com.google.android.gms.internal.tasks.zza zzaVar = new com.google.android.gms.internal.tasks.zza(Looper.getMainLooper());
-        zzaVar.postDelayed(new Runnable() { // from class: com.google.android.gms.tasks.zzad
-            @Override // java.lang.Runnable
-            public final /* synthetic */ void run() {
+        zzaVar.postDelayed(new Runnable() {
+            @Override
+            public final void run() {
                 TaskCompletionSource.this.trySetException(new TimeoutException());
             }
         }, timeUnit.toMillis(j));
-        task.addOnCompleteListener(new OnCompleteListener() { // from class: com.google.android.gms.tasks.zzac
-            @Override // com.google.android.gms.tasks.OnCompleteListener
-            public final /* synthetic */ void onComplete(Task task2) {
+        task.addOnCompleteListener(new OnCompleteListener() {
+            @Override
+            public final void onComplete(Task task2) {
                 com.google.android.gms.internal.tasks.zza.this.removeCallbacksAndMessages(null);
                 TaskCompletionSource taskCompletionSource2 = taskCompletionSource;
                 if (task2.isSuccessful()) {

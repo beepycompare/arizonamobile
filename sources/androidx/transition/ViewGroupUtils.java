@@ -4,14 +4,12 @@ import android.os.Build;
 import android.view.ViewGroup;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
-/* loaded from: classes3.dex */
 class ViewGroupUtils {
     private static Method sGetChildDrawingOrderMethod = null;
     private static boolean sGetChildDrawingOrderMethodFetched = false;
     private static boolean sTryHiddenSuppressLayout = true;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void suppressLayout(ViewGroup viewGroup, boolean z) {
+    static void suppressLayout(ViewGroup viewGroup, boolean z) {
         if (Build.VERSION.SDK_INT >= 29) {
             Api29Impl.suppressLayout(viewGroup, z);
         } else {
@@ -29,8 +27,7 @@ class ViewGroupUtils {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int getChildDrawingOrder(ViewGroup viewGroup, int i) {
+    static int getChildDrawingOrder(ViewGroup viewGroup, int i) {
         if (Build.VERSION.SDK_INT >= 29) {
             return Api29Impl.getChildDrawingOrder(viewGroup, i);
         }
@@ -56,9 +53,7 @@ class ViewGroupUtils {
     private ViewGroupUtils() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes3.dex */
-    public static class Api29Impl {
+    static class Api29Impl {
         private Api29Impl() {
         }
 

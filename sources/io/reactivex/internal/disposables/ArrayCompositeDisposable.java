@@ -2,7 +2,6 @@ package io.reactivex.internal.disposables;
 
 import io.reactivex.disposables.Disposable;
 import java.util.concurrent.atomic.AtomicReferenceArray;
-/* loaded from: classes5.dex */
 public final class ArrayCompositeDisposable extends AtomicReferenceArray<Disposable> implements Disposable {
     private static final long serialVersionUID = 2746389416410565408L;
 
@@ -38,7 +37,7 @@ public final class ArrayCompositeDisposable extends AtomicReferenceArray<Disposa
         return disposable2;
     }
 
-    @Override // io.reactivex.disposables.Disposable
+    @Override
     public void dispose() {
         Disposable andSet;
         if (get(0) != DisposableHelper.DISPOSED) {
@@ -51,7 +50,7 @@ public final class ArrayCompositeDisposable extends AtomicReferenceArray<Disposa
         }
     }
 
-    @Override // io.reactivex.disposables.Disposable
+    @Override
     public boolean isDisposed() {
         return get(0) == DisposableHelper.DISPOSED;
     }

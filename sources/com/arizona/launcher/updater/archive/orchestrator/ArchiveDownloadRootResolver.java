@@ -15,7 +15,6 @@ import com.arizona.launcher.updater.archive.io.ArchiveStorageFailureClassifier;
 import com.arizona.launcher.updater.archive.manifest.OriginalTzArchiveManifestParser;
 import com.arizona.launcher.updater.archive.orchestrator.ArchiveUpdaterStorageRoots;
 import java.io.File;
-import java.io.FileOutputStream;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -25,15 +24,12 @@ import kotlin.Metadata;
 import kotlin.NoWhenBranchMatchedException;
 import kotlin.Unit;
 import kotlin.collections.CollectionsKt;
-import kotlin.io.CloseableKt;
 import kotlin.io.FilesKt;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.StringsKt;
-/* compiled from: ArchiveDownloadRootResolver.kt */
 @Metadata(d1 = {"\u0000\u008a\u0001\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0002\u0010\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010 \n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0010\u0003\n\u0002\b\u000e\n\u0002\u0018\u0002\n\u0000\b\u0001\u0018\u0000 W2\u00020\u0001:\u0005STUVWB1\u0012\b\b\u0002\u0010\u0002\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0005\u0012\u0014\b\u0002\u0010\u0006\u001a\u000e\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020\t0\u0007¢\u0006\u0004\b\n\u0010\u000bJ\u0018\u0010\u0012\u001a\u0004\u0018\u00010\u00132\u0006\u0010\u0014\u001a\u00020\u00152\u0006\u0010\u0016\u001a\u00020\u0017J\u0010\u0010\u0018\u001a\u0004\u0018\u00010\u00102\u0006\u0010\u0014\u001a\u00020\u0015J#\u0010\u0018\u001a\u0004\u0018\u00010\u00102\b\u0010\u0019\u001a\u0004\u0018\u00010\u00102\b\u0010\u001a\u001a\u0004\u0018\u00010\u0010H\u0000¢\u0006\u0002\b\u001bJ3\u0010\u0012\u001a\u0004\u0018\u00010\u00132\b\u0010\u0019\u001a\u0004\u0018\u00010\u00102\b\u0010\u001a\u001a\u0004\u0018\u00010\u00102\u0006\u0010\u001c\u001a\u00020\u00102\u0006\u0010\u0016\u001a\u00020\u0017H\u0000¢\u0006\u0002\b\u001dJ\b\u0010\u001e\u001a\u0004\u0018\u00010\u0010J\u001a\u0010\u001f\u001a\u0004\u0018\u00010\u00102\u0006\u0010 \u001a\u00020!2\u0006\u0010\"\u001a\u00020!H\u0002J\u001a\u0010#\u001a\u0004\u0018\u00010\u00102\u0006\u0010\"\u001a\u00020!2\u0006\u0010$\u001a\u00020\u0010H\u0002J\u001a\u0010%\u001a\u0004\u0018\u00010\u00102\u0006\u0010 \u001a\u00020!2\u0006\u0010\"\u001a\u00020!H\u0002J\"\u0010&\u001a\u0004\u0018\u00010\u00102\u0006\u0010 \u001a\u00020!2\u0006\u0010'\u001a\u00020\u00102\u0006\u0010(\u001a\u00020\u0010H\u0002J\"\u0010)\u001a\u0004\u0018\u00010\u00102\u0006\u0010 \u001a\u00020!2\u0006\u0010'\u001a\u00020\u00102\u0006\u0010(\u001a\u00020\u0010H\u0002J\u001a\u0010*\u001a\u0004\u0018\u00010\u00102\u0006\u0010 \u001a\u00020!2\u0006\u0010+\u001a\u00020\bH\u0002J\u0010\u0010,\u001a\u00020-2\u0006\u0010 \u001a\u00020!H\u0002J\u0010\u0010.\u001a\u00020/2\u0006\u00100\u001a\u00020\u0010H\u0002J\u0018\u00101\u001a\u00020/2\u0006\u0010'\u001a\u00020\u00102\u0006\u00100\u001a\u00020\u0010H\u0002J\u0018\u00102\u001a\u00020/2\u0006\u0010'\u001a\u00020\u00102\u0006\u00103\u001a\u00020\u0010H\u0002J\u0016\u00104\u001a\b\u0012\u0004\u0012\u00020\u0010052\u0006\u00100\u001a\u00020\u0010H\u0002J\u0018\u00106\u001a\u0002072\u0006\u0010'\u001a\u00020\u00102\u0006\u00108\u001a\u00020\u0010H\u0002J\u0018\u00109\u001a\u00020:2\u0006\u0010'\u001a\u00020\u00102\u0006\u00100\u001a\u00020\u0010H\u0002J\u0018\u0010;\u001a\u00020:2\u0006\u0010'\u001a\u00020\u00102\u0006\u00103\u001a\u00020\u0010H\u0002J\u0018\u0010<\u001a\u00020:2\u0006\u0010=\u001a\u00020\u00102\u0006\u0010>\u001a\u00020\bH\u0002J\u0012\u0010?\u001a\u0004\u0018\u00010@2\u0006\u0010A\u001a\u00020\u0010H\u0002J\u0010\u0010B\u001a\u00020/2\u0006\u0010C\u001a\u00020\u0010H\u0002J\u0012\u0010D\u001a\u0004\u0018\u00010/2\u0006\u0010C\u001a\u00020\u0010H\u0002J\u0010\u0010E\u001a\u00020/2\u0006\u0010C\u001a\u00020\u0010H\u0002J\u0018\u0010F\u001a\u00020\t2\u0006\u0010C\u001a\u00020\u00102\u0006\u0010G\u001a\u000207H\u0002J\u0010\u0010H\u001a\u00020\b2\u0006\u0010I\u001a\u00020JH\u0002J\u0012\u0010K\u001a\u0004\u0018\u00010\b2\u0006\u0010\"\u001a\u00020!H\u0002J\u0010\u0010L\u001a\u00020!2\u0006\u0010\u0014\u001a\u00020\u0015H\u0002J\u0010\u0010M\u001a\u00020!2\u0006\u0010\u0014\u001a\u00020\u0015H\u0002J\u001a\u0010N\u001a\u00020!2\b\u0010C\u001a\u0004\u0018\u00010\u00102\u0006\u0010O\u001a\u00020\bH\u0002J\u0010\u0010P\u001a\u00020\t2\u0006\u0010Q\u001a\u00020\bH\u0002J\u0010\u0010R\u001a\u00020\t2\u0006\u0010Q\u001a\u00020\bH\u0002R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\u0006\u001a\u000e\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020\t0\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\u0001X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u000eX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u000f\u001a\u0004\u0018\u00010\u0010X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0011\u001a\u0004\u0018\u00010\bX\u0082\u000e¢\u0006\u0002\n\u0000Ê\u0001\f\bY\u0012\b\bZ\u0012\u0004\b\u0003\u0010\u0000¨\u0006X"}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveDownloadRootResolver;", "", "directoryCreator", "Lcom/arizona/launcher/updater/archive/io/ArchiveDirectoryCreator;", "nodeInspector", "Lcom/arizona/launcher/updater/archive/io/ArchiveNodeInspector;", "log", "Lkotlin/Function1;", "", "", "<init>", "(Lcom/arizona/launcher/updater/archive/io/ArchiveDirectoryCreator;Lcom/arizona/launcher/updater/archive/io/ArchiveNodeInspector;Lkotlin/jvm/functions/Function1;)V", "selectionLock", "probeSequence", "Ljava/util/concurrent/atomic/AtomicLong;", "selectedAnchor", "Ljava/io/File;", "lastLoggedFailure", "resolve", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveUpdaterStorageRoots;", "context", "Landroid/content/Context;", "scope", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveUpdaterStorageScope;", "resolveAnchor", "externalCache", "externalFiles", "resolveAnchor$app", "noBackupRoot", "resolve$app", "pinnedAnchor", "resolveLocated", "cache", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveDownloadRootResolver$LocatedDirectory;", OriginalTzArchiveManifestParser.FILES_ROOT, "revalidate", "pinned", "choose", "chooseExistingFallback", "gameRoot", "fallback", "choosePrimaryThenFallback", "choosePrimaryOrReject", "fallbackReason", "probePrimary", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveDownloadRootResolver$Candidate;", "probeLaneDirectories", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveDownloadRootResolver$ProbeResult;", "anchor", "probeFallback", "probeFallbackZip", "zip", "laneZipDirectories", "", "isFallbackAnchor", "", "candidate", "classifyFallback", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveDownloadRootResolver$FallbackPresence;", "classifyFallbackZip", "walkRealDirectories", "root", "relative", "inspected", "Lcom/arizona/launcher/updater/archive/io/ArchiveFsNodeType;", UtilsKt.SCHEME_FILE, "probe", "directory", "ensureDirectory", "writeProbe", "discardEmptyCreatedDirectory", "existed", "failureDetail", "error", "", "gameStorageFailure", "readExternalCache", "readExternalFiles", "locate", "unavailable", "logChoice", "message", "logFailure", "ProbeResult", "Candidate", "FallbackPresence", "LocatedDirectory", "Companion", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class ArchiveDownloadRootResolver {
     private static final String TAG = "ArchiveDownloadRoot";
     private final ArchiveDirectoryCreator directoryCreator;
@@ -47,11 +43,9 @@ public final class ArchiveDownloadRootResolver {
     public static final int $stable = 8;
     private static final ArchiveDownloadRootResolver process = new ArchiveDownloadRootResolver(null, null, null, 7, null);
 
-    /* compiled from: ArchiveDownloadRootResolver.kt */
     @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
 
         static {
             int[] iArr = new int[ArchiveFsNodeType.values().length];
@@ -83,7 +77,6 @@ public final class ArchiveDownloadRootResolver {
         this(null, null, null, 7, null);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public ArchiveDownloadRootResolver(ArchiveDirectoryCreator directoryCreator, ArchiveNodeInspector nodeInspector, Function1<? super String, Unit> log) {
         Intrinsics.checkNotNullParameter(directoryCreator, "directoryCreator");
         Intrinsics.checkNotNullParameter(nodeInspector, "nodeInspector");
@@ -95,17 +88,16 @@ public final class ArchiveDownloadRootResolver {
         this.probeSequence = new AtomicLong();
     }
 
-    public /* synthetic */ ArchiveDownloadRootResolver(AndroidArchiveDirectoryCreator androidArchiveDirectoryCreator, AndroidArchiveNodeInspector androidArchiveNodeInspector, Function1 function1, int i, DefaultConstructorMarker defaultConstructorMarker) {
-        this((i & 1) != 0 ? AndroidArchiveDirectoryCreator.INSTANCE : androidArchiveDirectoryCreator, (i & 2) != 0 ? AndroidArchiveNodeInspector.INSTANCE : androidArchiveNodeInspector, (i & 4) != 0 ? new Function1() { // from class: com.arizona.launcher.updater.archive.orchestrator.ArchiveDownloadRootResolver$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+    public ArchiveDownloadRootResolver(AndroidArchiveDirectoryCreator androidArchiveDirectoryCreator, AndroidArchiveNodeInspector androidArchiveNodeInspector, Function1 function1, int i, DefaultConstructorMarker defaultConstructorMarker) {
+        this((i & 1) != 0 ? AndroidArchiveDirectoryCreator.INSTANCE : androidArchiveDirectoryCreator, (i & 2) != 0 ? AndroidArchiveNodeInspector.INSTANCE : androidArchiveNodeInspector, (i & 4) != 0 ? new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return ArchiveDownloadRootResolver._init_$lambda$0((String) obj);
             }
         } : function1);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit _init_$lambda$0(String message) {
+    static final Unit _init_$lambda$0(String message) {
         Intrinsics.checkNotNullParameter(message, "message");
         Log.w(TAG, message);
         return Unit.INSTANCE;
@@ -537,63 +529,16 @@ public final class ArchiveDownloadRootResolver {
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:9:0x0059, code lost:
-        if (java.util.Arrays.equals(r3, r5) == false) goto L25;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private final ProbeResult writeProbe(File file) {
-        ProbeResult.Unusable unusable;
-        ProbeResult.Unusable unusable2;
-        byte[] bArr;
-        byte[] bArr2;
-        File file2 = new File(file, ".archive-root-probe-" + System.nanoTime() + "-" + this.probeSequence.incrementAndGet());
-        try {
-            try {
-                FileOutputStream fileOutputStream = new FileOutputStream(file2);
-                try {
-                    FileOutputStream fileOutputStream2 = fileOutputStream;
-                    bArr = ArchiveDownloadRootResolverKt.ARCHIVE_ROOT_PROBE_BYTES;
-                    fileOutputStream2.write(bArr);
-                    fileOutputStream2.flush();
-                    Unit unit = Unit.INSTANCE;
-                    unusable2 = null;
-                    CloseableKt.closeFinally(fileOutputStream, null);
-                    if (file2.isFile()) {
-                        byte[] readBytes = FilesKt.readBytes(file2);
-                        bArr2 = ArchiveDownloadRootResolverKt.ARCHIVE_ROOT_PROBE_BYTES;
-                    }
-                    unusable2 = new ProbeResult.Unusable("write failed (incomplete)");
-                    if (file2.exists() && !file2.delete() && file2.exists() && unusable2 == null) {
-                        unusable2 = new ProbeResult.Unusable("delete failed");
-                    }
-                } catch (Throwable th) {
-                    try {
-                        throw th;
-                    } catch (Throwable th2) {
-                        CloseableKt.closeFinally(fileOutputStream, th);
-                        throw th2;
-                    }
-                }
-            } catch (Exception e) {
-                if (file.isDirectory() && ArchiveStorageFailureClassifier.INSTANCE.isNoSpace(e)) {
-                    unusable = ProbeResult.NoSpace.INSTANCE;
-                } else {
-                    unusable = new ProbeResult.Unusable("write failed (" + failureDetail(e) + ")");
-                }
-                if (file2.exists() && !file2.delete() && file2.exists() && unusable == null) {
-                    unusable = new ProbeResult.Unusable("delete failed");
-                }
-                unusable2 = unusable;
-            }
-            return unusable2 == null ? ProbeResult.Usable.INSTANCE : unusable2;
-        } catch (Throwable th3) {
-            if (file2.exists() && !file2.delete() && file2.exists()) {
-                new ProbeResult.Unusable("delete failed");
-            }
-            throw th3;
-        }
+    private final com.arizona.launcher.updater.archive.orchestrator.ArchiveDownloadRootResolver.ProbeResult writeProbe(java.io.File r10) {
+        /*
+            Method dump skipped, instructions count: 258
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.arizona.launcher.updater.archive.orchestrator.ArchiveDownloadRootResolver.writeProbe(java.io.File):com.arizona.launcher.updater.archive.orchestrator.ArchiveDownloadRootResolver$ProbeResult");
     }
 
     private final void discardEmptyCreatedDirectory(File file, boolean z) {
@@ -685,15 +630,10 @@ public final class ArchiveDownloadRootResolver {
         this.log.invoke(str);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: ArchiveDownloadRootResolver.kt */
     @Metadata(d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\br\u0018\u00002\u00020\u0001:\u0003\u0002\u0003\u0004\u0082\u0001\u0003\u0005\u0006\u0007¨\u0006\bÀ\u0006\u0003"}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveDownloadRootResolver$ProbeResult;", "", "Usable", "NoSpace", "Unusable", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveDownloadRootResolver$ProbeResult$NoSpace;", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveDownloadRootResolver$ProbeResult$Unusable;", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveDownloadRootResolver$ProbeResult$Usable;", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public interface ProbeResult {
+    private interface ProbeResult {
 
-        /* compiled from: ArchiveDownloadRootResolver.kt */
         @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\bÇ\n\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0014\u0010\u0004\u001a\u00020\u00052\b\u0010\u0006\u001a\u0004\u0018\u00010\u0007HÖ\u0083\u0004J\n\u0010\b\u001a\u00020\tHÖ\u0081\u0004J\n\u0010\n\u001a\u00020\u000bHÖ\u0081\u0004Ê\u0001\f\b\r\u0012\b\b\u000e\u0012\u0004\b\u0003\u0010\u0002¨\u0006\f"}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveDownloadRootResolver$ProbeResult$Usable;", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveDownloadRootResolver$ProbeResult;", "<init>", "()V", "equals", "", "other", "", "hashCode", "", "toString", "", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes3.dex */
         public static final class Usable implements ProbeResult {
             public static final int $stable = 0;
             public static final Usable INSTANCE = new Usable();
@@ -721,9 +661,7 @@ public final class ArchiveDownloadRootResolver {
             }
         }
 
-        /* compiled from: ArchiveDownloadRootResolver.kt */
         @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\bÇ\n\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0014\u0010\u0004\u001a\u00020\u00052\b\u0010\u0006\u001a\u0004\u0018\u00010\u0007HÖ\u0083\u0004J\n\u0010\b\u001a\u00020\tHÖ\u0081\u0004J\n\u0010\n\u001a\u00020\u000bHÖ\u0081\u0004Ê\u0001\f\b\r\u0012\b\b\u000e\u0012\u0004\b\u0003\u0010\u0002¨\u0006\f"}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveDownloadRootResolver$ProbeResult$NoSpace;", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveDownloadRootResolver$ProbeResult;", "<init>", "()V", "equals", "", "other", "", "hashCode", "", "toString", "", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes3.dex */
         public static final class NoSpace implements ProbeResult {
             public static final int $stable = 0;
             public static final NoSpace INSTANCE = new NoSpace();
@@ -751,14 +689,12 @@ public final class ArchiveDownloadRootResolver {
             }
         }
 
-        /* compiled from: ArchiveDownloadRootResolver.kt */
         @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0007\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\b\u0087\b\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\t\u0010\b\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\t\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\u0014\u0010\n\u001a\u00020\u000b2\b\u0010\f\u001a\u0004\u0018\u00010\rHÖ\u0083\u0004J\n\u0010\u000e\u001a\u00020\u000fHÖ\u0081\u0004J\n\u0010\u0010\u001a\u00020\u0003HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007Ê\u0001\f\b\u0012\u0012\b\b\u0013\u0012\u0004\b\u0003\u0010\u0002¨\u0006\u0011"}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveDownloadRootResolver$ProbeResult$Unusable;", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveDownloadRootResolver$ProbeResult;", "reason", "", "<init>", "(Ljava/lang/String;)V", "getReason", "()Ljava/lang/String;", "component1", "copy", "equals", "", "other", "", "hashCode", "", "toString", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes3.dex */
         public static final class Unusable implements ProbeResult {
             public static final int $stable = 0;
             private final String reason;
 
-            public static /* synthetic */ Unusable copy$default(Unusable unusable, String str, int i, Object obj) {
+            public static Unusable copy$default(Unusable unusable, String str, int i, Object obj) {
                 if ((i & 1) != 0) {
                     str = unusable.reason;
                 }
@@ -800,21 +736,16 @@ public final class ArchiveDownloadRootResolver {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: ArchiveDownloadRootResolver.kt */
     @Metadata(d1 = {"\u0000\u0016\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\br\u0018\u00002\u00020\u0001:\u0002\u0002\u0003\u0082\u0001\u0002\u0004\u0005¨\u0006\u0006À\u0006\u0003"}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveDownloadRootResolver$Candidate;", "", "Ready", "Failed", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveDownloadRootResolver$Candidate$Failed;", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveDownloadRootResolver$Candidate$Ready;", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public interface Candidate {
+    private interface Candidate {
 
-        /* compiled from: ArchiveDownloadRootResolver.kt */
         @Metadata(d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u000b\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0087\b\u0018\u00002\u00020\u0001B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\t\u0010\f\u001a\u00020\u0003HÆ\u0003J\t\u0010\r\u001a\u00020\u0005HÆ\u0003J\u001d\u0010\u000e\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u0005HÆ\u0001J\u0014\u0010\u000f\u001a\u00020\u00052\b\u0010\u0010\u001a\u0004\u0018\u00010\u0011HÖ\u0083\u0004J\n\u0010\u0012\u001a\u00020\u0013HÖ\u0081\u0004J\n\u0010\u0014\u001a\u00020\u0015HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bÊ\u0001\f\b\u0017\u0012\b\b\u0018\u0012\u0004\b\u0003\u0010\u0000¨\u0006\u0016"}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveDownloadRootResolver$Candidate$Ready;", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveDownloadRootResolver$Candidate;", "directory", "Ljava/io/File;", "noSpace", "", "<init>", "(Ljava/io/File;Z)V", "getDirectory", "()Ljava/io/File;", "getNoSpace", "()Z", "component1", "component2", "copy", "equals", "other", "", "hashCode", "", "toString", "", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes3.dex */
         public static final class Ready implements Candidate {
             public static final int $stable = 8;
             private final File directory;
             private final boolean noSpace;
 
-            public static /* synthetic */ Ready copy$default(Ready ready, File file, boolean z, int i, Object obj) {
+            public static Ready copy$default(Ready ready, File file, boolean z, int i, Object obj) {
                 if ((i & 1) != 0) {
                     file = ready.directory;
                 }
@@ -872,14 +803,12 @@ public final class ArchiveDownloadRootResolver {
             }
         }
 
-        /* compiled from: ArchiveDownloadRootResolver.kt */
         @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0007\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\b\u0087\b\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\t\u0010\b\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\t\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\u0014\u0010\n\u001a\u00020\u000b2\b\u0010\f\u001a\u0004\u0018\u00010\rHÖ\u0083\u0004J\n\u0010\u000e\u001a\u00020\u000fHÖ\u0081\u0004J\n\u0010\u0010\u001a\u00020\u0003HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007Ê\u0001\f\b\u0012\u0012\b\b\u0013\u0012\u0004\b\u0003\u0010\u0002¨\u0006\u0011"}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveDownloadRootResolver$Candidate$Failed;", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveDownloadRootResolver$Candidate;", "reason", "", "<init>", "(Ljava/lang/String;)V", "getReason", "()Ljava/lang/String;", "component1", "copy", "equals", "", "other", "", "hashCode", "", "toString", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes3.dex */
         public static final class Failed implements Candidate {
             public static final int $stable = 0;
             private final String reason;
 
-            public static /* synthetic */ Failed copy$default(Failed failed, String str, int i, Object obj) {
+            public static Failed copy$default(Failed failed, String str, int i, Object obj) {
                 if ((i & 1) != 0) {
                     str = failed.reason;
                 }
@@ -921,15 +850,10 @@ public final class ArchiveDownloadRootResolver {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: ArchiveDownloadRootResolver.kt */
     @Metadata(d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\br\u0018\u00002\u00020\u0001:\u0003\u0002\u0003\u0004\u0082\u0001\u0003\u0005\u0006\u0007¨\u0006\bÀ\u0006\u0003"}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveDownloadRootResolver$FallbackPresence;", "", "Directory", "Absent", "Rejected", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveDownloadRootResolver$FallbackPresence$Absent;", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveDownloadRootResolver$FallbackPresence$Directory;", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveDownloadRootResolver$FallbackPresence$Rejected;", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public interface FallbackPresence {
+    private interface FallbackPresence {
 
-        /* compiled from: ArchiveDownloadRootResolver.kt */
         @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\bÇ\n\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0014\u0010\u0004\u001a\u00020\u00052\b\u0010\u0006\u001a\u0004\u0018\u00010\u0007HÖ\u0083\u0004J\n\u0010\b\u001a\u00020\tHÖ\u0081\u0004J\n\u0010\n\u001a\u00020\u000bHÖ\u0081\u0004Ê\u0001\f\b\r\u0012\b\b\u000e\u0012\u0004\b\u0003\u0010\u0002¨\u0006\f"}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveDownloadRootResolver$FallbackPresence$Directory;", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveDownloadRootResolver$FallbackPresence;", "<init>", "()V", "equals", "", "other", "", "hashCode", "", "toString", "", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes3.dex */
         public static final class Directory implements FallbackPresence {
             public static final int $stable = 0;
             public static final Directory INSTANCE = new Directory();
@@ -957,9 +881,7 @@ public final class ArchiveDownloadRootResolver {
             }
         }
 
-        /* compiled from: ArchiveDownloadRootResolver.kt */
         @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\bÇ\n\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0014\u0010\u0004\u001a\u00020\u00052\b\u0010\u0006\u001a\u0004\u0018\u00010\u0007HÖ\u0083\u0004J\n\u0010\b\u001a\u00020\tHÖ\u0081\u0004J\n\u0010\n\u001a\u00020\u000bHÖ\u0081\u0004Ê\u0001\f\b\r\u0012\b\b\u000e\u0012\u0004\b\u0003\u0010\u0002¨\u0006\f"}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveDownloadRootResolver$FallbackPresence$Absent;", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveDownloadRootResolver$FallbackPresence;", "<init>", "()V", "equals", "", "other", "", "hashCode", "", "toString", "", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes3.dex */
         public static final class Absent implements FallbackPresence {
             public static final int $stable = 0;
             public static final Absent INSTANCE = new Absent();
@@ -987,14 +909,12 @@ public final class ArchiveDownloadRootResolver {
             }
         }
 
-        /* compiled from: ArchiveDownloadRootResolver.kt */
         @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0007\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\b\u0087\b\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\t\u0010\b\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\t\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\u0014\u0010\n\u001a\u00020\u000b2\b\u0010\f\u001a\u0004\u0018\u00010\rHÖ\u0083\u0004J\n\u0010\u000e\u001a\u00020\u000fHÖ\u0081\u0004J\n\u0010\u0010\u001a\u00020\u0003HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007Ê\u0001\f\b\u0012\u0012\b\b\u0013\u0012\u0004\b\u0003\u0010\u0002¨\u0006\u0011"}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveDownloadRootResolver$FallbackPresence$Rejected;", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveDownloadRootResolver$FallbackPresence;", "reason", "", "<init>", "(Ljava/lang/String;)V", "getReason", "()Ljava/lang/String;", "component1", "copy", "equals", "", "other", "", "hashCode", "", "toString", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes3.dex */
         public static final class Rejected implements FallbackPresence {
             public static final int $stable = 0;
             private final String reason;
 
-            public static /* synthetic */ Rejected copy$default(Rejected rejected, String str, int i, Object obj) {
+            public static Rejected copy$default(Rejected rejected, String str, int i, Object obj) {
                 if ((i & 1) != 0) {
                     str = rejected.reason;
                 }
@@ -1036,15 +956,12 @@ public final class ArchiveDownloadRootResolver {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: ArchiveDownloadRootResolver.kt */
     @Metadata(d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\n\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\b\u0082\b\u0018\u00002\u00020\u0001B\u001b\u0012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003\u0012\b\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u000b\u0010\f\u001a\u0004\u0018\u00010\u0003HÆ\u0003J\u000b\u0010\r\u001a\u0004\u0018\u00010\u0005HÆ\u0003J!\u0010\u000e\u001a\u00020\u00002\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u00032\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005HÆ\u0001J\u0014\u0010\u000f\u001a\u00020\u00102\b\u0010\u0011\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010\u0012\u001a\u00020\u0013HÖ\u0081\u0004J\n\u0010\u0014\u001a\u00020\u0005HÖ\u0081\u0004R\u0013\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u0013\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000b¨\u0006\u0015"}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveDownloadRootResolver$LocatedDirectory;", "", "directory", "Ljava/io/File;", "failure", "", "<init>", "(Ljava/io/File;Ljava/lang/String;)V", "getDirectory", "()Ljava/io/File;", "getFailure", "()Ljava/lang/String;", "component1", "component2", "copy", "equals", "", "other", "hashCode", "", "toString", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public static final class LocatedDirectory {
+    private static final class LocatedDirectory {
         private final File directory;
         private final String failure;
 
-        public static /* synthetic */ LocatedDirectory copy$default(LocatedDirectory locatedDirectory, File file, String str, int i, Object obj) {
+        public static LocatedDirectory copy$default(LocatedDirectory locatedDirectory, File file, String str, int i, Object obj) {
             if ((i & 1) != 0) {
                 file = locatedDirectory.directory;
             }
@@ -1103,11 +1020,9 @@ public final class ArchiveDownloadRootResolver {
         }
     }
 
-    /* compiled from: ArchiveDownloadRootResolver.kt */
     @Metadata(d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u0011\u0010\u0006\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\t¨\u0006\n"}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveDownloadRootResolver$Companion;", "", "<init>", "()V", "TAG", "", "process", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveDownloadRootResolver;", "getProcess", "()Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveDownloadRootResolver;", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

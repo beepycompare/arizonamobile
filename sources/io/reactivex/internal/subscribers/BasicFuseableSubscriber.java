@@ -7,7 +7,6 @@ import io.reactivex.internal.subscriptions.SubscriptionHelper;
 import io.reactivex.plugins.RxJavaPlugins;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public abstract class BasicFuseableSubscriber<T, R> implements FlowableSubscriber<T>, QueueSubscription<R> {
     protected boolean done;
     protected final Subscriber<? super R> downstream;
@@ -26,7 +25,7 @@ public abstract class BasicFuseableSubscriber<T, R> implements FlowableSubscribe
         this.downstream = subscriber;
     }
 
-    @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+    @Override
     public final void onSubscribe(Subscription subscription) {
         if (SubscriptionHelper.validate(this.upstream, subscription)) {
             this.upstream = subscription;
@@ -40,7 +39,7 @@ public abstract class BasicFuseableSubscriber<T, R> implements FlowableSubscribe
         }
     }
 
-    @Override // org.reactivestreams.Subscriber
+    @Override
     public void onError(Throwable th) {
         if (this.done) {
             RxJavaPlugins.onError(th);
@@ -50,14 +49,13 @@ public abstract class BasicFuseableSubscriber<T, R> implements FlowableSubscribe
         this.downstream.onError(th);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void fail(Throwable th) {
+    protected final void fail(Throwable th) {
         Exceptions.throwIfFatal(th);
         this.upstream.cancel();
         onError(th);
     }
 
-    @Override // org.reactivestreams.Subscriber
+    @Override
     public void onComplete() {
         if (this.done) {
             return;
@@ -66,8 +64,7 @@ public abstract class BasicFuseableSubscriber<T, R> implements FlowableSubscribe
         this.downstream.onComplete();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final int transitiveBoundaryFusion(int i) {
+    protected final int transitiveBoundaryFusion(int i) {
         QueueSubscription<T> queueSubscription = this.qs;
         if (queueSubscription == null || (i & 4) != 0) {
             return 0;
@@ -79,17 +76,17 @@ public abstract class BasicFuseableSubscriber<T, R> implements FlowableSubscribe
         return requestFusion;
     }
 
-    @Override // org.reactivestreams.Subscription
+    @Override
     public void request(long j) {
         this.upstream.request(j);
     }
 
-    @Override // org.reactivestreams.Subscription
+    @Override
     public void cancel() {
         this.upstream.cancel();
     }
 
-    @Override // io.reactivex.internal.fuseable.SimpleQueue
+    @Override
     public boolean isEmpty() {
         return this.qs.isEmpty();
     }
@@ -98,12 +95,12 @@ public abstract class BasicFuseableSubscriber<T, R> implements FlowableSubscribe
         this.qs.clear();
     }
 
-    @Override // io.reactivex.internal.fuseable.SimpleQueue
+    @Override
     public final boolean offer(R r) {
         throw new UnsupportedOperationException("Should not be called!");
     }
 
-    @Override // io.reactivex.internal.fuseable.SimpleQueue
+    @Override
     public final boolean offer(R r, R r2) {
         throw new UnsupportedOperationException("Should not be called!");
     }

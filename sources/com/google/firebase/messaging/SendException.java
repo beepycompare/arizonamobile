@@ -1,7 +1,6 @@
 package com.google.firebase.messaging;
 
 import java.util.Locale;
-/* loaded from: classes4.dex */
 public final class SendException extends Exception {
     public static final int ERROR_INVALID_PARAMETERS = 1;
     public static final int ERROR_SIZE = 2;
@@ -10,8 +9,7 @@ public final class SendException extends Exception {
     public static final int ERROR_UNKNOWN = 0;
     private final int errorCode;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public SendException(String str) {
+    SendException(String str) {
         super(str);
         this.errorCode = parseErrorCode(str);
     }

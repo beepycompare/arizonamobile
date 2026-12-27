@@ -7,9 +7,7 @@ import androidx.media3.common.util.HandlerWrapper;
 import com.google.common.base.Preconditions;
 import java.util.ArrayList;
 import java.util.List;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes2.dex */
-public final class SystemHandlerWrapper implements HandlerWrapper {
+final class SystemHandlerWrapper implements HandlerWrapper {
     private static final int MAX_POOL_SIZE = 50;
     private static final List<SystemMessage> messagePool = new ArrayList(50);
     private final Handler handler;
@@ -18,84 +16,84 @@ public final class SystemHandlerWrapper implements HandlerWrapper {
         this.handler = handler;
     }
 
-    @Override // androidx.media3.common.util.HandlerWrapper
+    @Override
     public Looper getLooper() {
         return this.handler.getLooper();
     }
 
-    @Override // androidx.media3.common.util.HandlerWrapper
+    @Override
     public boolean hasMessages(int i) {
         Preconditions.checkArgument(i != 0);
         return this.handler.hasMessages(i);
     }
 
-    @Override // androidx.media3.common.util.HandlerWrapper
+    @Override
     public HandlerWrapper.Message obtainMessage(int i) {
         return obtainSystemMessage().setMessage(this.handler.obtainMessage(i), this);
     }
 
-    @Override // androidx.media3.common.util.HandlerWrapper
+    @Override
     public HandlerWrapper.Message obtainMessage(int i, Object obj) {
         return obtainSystemMessage().setMessage(this.handler.obtainMessage(i, obj), this);
     }
 
-    @Override // androidx.media3.common.util.HandlerWrapper
+    @Override
     public HandlerWrapper.Message obtainMessage(int i, int i2, int i3) {
         return obtainSystemMessage().setMessage(this.handler.obtainMessage(i, i2, i3), this);
     }
 
-    @Override // androidx.media3.common.util.HandlerWrapper
+    @Override
     public HandlerWrapper.Message obtainMessage(int i, int i2, int i3, Object obj) {
         return obtainSystemMessage().setMessage(this.handler.obtainMessage(i, i2, i3, obj), this);
     }
 
-    @Override // androidx.media3.common.util.HandlerWrapper
+    @Override
     public boolean sendMessageAtFrontOfQueue(HandlerWrapper.Message message) {
         return ((SystemMessage) message).sendAtFrontOfQueue(this.handler);
     }
 
-    @Override // androidx.media3.common.util.HandlerWrapper
+    @Override
     public boolean sendEmptyMessage(int i) {
         return this.handler.sendEmptyMessage(i);
     }
 
-    @Override // androidx.media3.common.util.HandlerWrapper
+    @Override
     public boolean sendEmptyMessageDelayed(int i, int i2) {
         return this.handler.sendEmptyMessageDelayed(i, i2);
     }
 
-    @Override // androidx.media3.common.util.HandlerWrapper
+    @Override
     public boolean sendEmptyMessageAtTime(int i, long j) {
         return this.handler.sendEmptyMessageAtTime(i, j);
     }
 
-    @Override // androidx.media3.common.util.HandlerWrapper
+    @Override
     public void removeMessages(int i) {
         Preconditions.checkArgument(i != 0);
         this.handler.removeMessages(i);
     }
 
-    @Override // androidx.media3.common.util.HandlerWrapper
+    @Override
     public void removeCallbacks(Runnable runnable) {
         this.handler.removeCallbacks(runnable);
     }
 
-    @Override // androidx.media3.common.util.HandlerWrapper
+    @Override
     public void removeCallbacksAndMessages(Object obj) {
         this.handler.removeCallbacksAndMessages(obj);
     }
 
-    @Override // androidx.media3.common.util.HandlerWrapper
+    @Override
     public boolean post(Runnable runnable) {
         return this.handler.post(runnable);
     }
 
-    @Override // androidx.media3.common.util.HandlerWrapper
+    @Override
     public boolean postDelayed(Runnable runnable, long j) {
         return this.handler.postDelayed(runnable, j);
     }
 
-    @Override // androidx.media3.common.util.HandlerWrapper
+    @Override
     public boolean postAtFrontOfQueue(Runnable runnable) {
         return this.handler.postAtFrontOfQueue(runnable);
     }
@@ -113,7 +111,6 @@ public final class SystemHandlerWrapper implements HandlerWrapper {
         return remove;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static void recycleMessage(SystemMessage systemMessage) {
         List<SystemMessage> list = messagePool;
         synchronized (list) {
@@ -123,9 +120,7 @@ public final class SystemHandlerWrapper implements HandlerWrapper {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static final class SystemMessage implements HandlerWrapper.Message {
+    private static final class SystemMessage implements HandlerWrapper.Message {
         private SystemHandlerWrapper handler;
         private Message message;
 
@@ -144,13 +139,13 @@ public final class SystemHandlerWrapper implements HandlerWrapper {
             return sendMessageAtFrontOfQueue;
         }
 
-        @Override // androidx.media3.common.util.HandlerWrapper.Message
+        @Override
         public void sendToTarget() {
             ((Message) Preconditions.checkNotNull(this.message)).sendToTarget();
             recycle();
         }
 
-        @Override // androidx.media3.common.util.HandlerWrapper.Message
+        @Override
         public HandlerWrapper getTarget() {
             return (HandlerWrapper) Preconditions.checkNotNull(this.handler);
         }

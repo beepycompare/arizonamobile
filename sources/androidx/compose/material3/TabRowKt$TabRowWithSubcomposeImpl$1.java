@@ -22,24 +22,20 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Ref;
-/* compiled from: TabRow.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 final class TabRowKt$TabRowWithSubcomposeImpl$1 implements Function2<Composer, Integer, Unit> {
-    final /* synthetic */ Function2<Composer, Integer, Unit> $divider;
-    final /* synthetic */ Function3<List<TabPosition>, Composer, Integer, Unit> $indicator;
-    final /* synthetic */ Function2<Composer, Integer, Unit> $tabs;
+    final Function2<Composer, Integer, Unit> $divider;
+    final Function3<List<TabPosition>, Composer, Integer, Unit> $indicator;
+    final Function2<Composer, Integer, Unit> $tabs;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Multi-variable type inference failed */
-    public TabRowKt$TabRowWithSubcomposeImpl$1(Function2<? super Composer, ? super Integer, Unit> function2, Function2<? super Composer, ? super Integer, Unit> function22, Function3<? super List<TabPosition>, ? super Composer, ? super Integer, Unit> function3) {
+    TabRowKt$TabRowWithSubcomposeImpl$1(Function2<? super Composer, ? super Integer, Unit> function2, Function2<? super Composer, ? super Integer, Unit> function22, Function3<? super List<TabPosition>, ? super Composer, ? super Integer, Unit> function3) {
         this.$tabs = function2;
         this.$divider = function22;
         this.$indicator = function3;
     }
 
-    @Override // kotlin.jvm.functions.Function2
-    public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    @Override
+    public Unit invoke(Composer composer, Integer num) {
         invoke(composer, num.intValue());
         return Unit.INSTANCE;
     }
@@ -61,8 +57,8 @@ final class TabRowKt$TabRowWithSubcomposeImpl$1 implements Function2<Composer, I
         final Function3<List<TabPosition>, Composer, Integer, Unit> function3 = this.$indicator;
         Object rememberedValue = composer.rememberedValue();
         if (changed || rememberedValue == Composer.Companion.getEmpty()) {
-            rememberedValue = new Function2() { // from class: androidx.compose.material3.TabRowKt$TabRowWithSubcomposeImpl$1$$ExternalSyntheticLambda1
-                @Override // kotlin.jvm.functions.Function2
+            rememberedValue = new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return TabRowKt$TabRowWithSubcomposeImpl$1.invoke$lambda$8$lambda$7(Function2.this, function22, function3, (SubcomposeMeasureScope) obj, (Constraints) obj2);
                 }
@@ -76,8 +72,7 @@ final class TabRowKt$TabRowWithSubcomposeImpl$1 implements Function2<Composer, I
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final MeasureResult invoke$lambda$8$lambda$7(Function2 function2, final Function2 function22, final Function3 function3, final SubcomposeMeasureScope subcomposeMeasureScope, final Constraints constraints) {
+    static final MeasureResult invoke$lambda$8$lambda$7(Function2 function2, final Function2 function22, final Function3 function3, final SubcomposeMeasureScope subcomposeMeasureScope, final Constraints constraints) {
         final int m8113getMaxWidthimpl = Constraints.m8113getMaxWidthimpl(constraints.m8119unboximpl());
         List<Measurable> subcompose = subcomposeMeasureScope.subcompose(TabSlots.Tabs, function2);
         int size = subcompose.size();
@@ -103,16 +98,15 @@ final class TabRowKt$TabRowWithSubcomposeImpl$1 implements Function2<Composer, I
             arrayList3.add(new TabPosition(Dp.m8160constructorimpl(subcomposeMeasureScope.mo431toDpu2uoSUM(intRef.element) * i4), subcomposeMeasureScope.mo431toDpu2uoSUM(intRef.element), ((Dp) ComparisonsKt.maxOf(Dp.m8158boximpl(Dp.m8160constructorimpl(subcomposeMeasureScope.mo431toDpu2uoSUM(Math.min(subcompose.get(i4).maxIntrinsicWidth(intValue), intRef.element)) - Dp.m8160constructorimpl(TabKt.getHorizontalTextPadding() * 2.0f))), Dp.m8158boximpl(Dp.m8160constructorimpl(24.0f)))).m8174unboximpl(), null));
         }
         final ArrayList arrayList4 = arrayList3;
-        return MeasureScope.layout$default(subcomposeMeasureScope, m8113getMaxWidthimpl, intValue, null, new Function1() { // from class: androidx.compose.material3.TabRowKt$TabRowWithSubcomposeImpl$1$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        return MeasureScope.layout$default(subcomposeMeasureScope, m8113getMaxWidthimpl, intValue, null, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return TabRowKt$TabRowWithSubcomposeImpl$1.invoke$lambda$8$lambda$7$lambda$6(arrayList2, subcomposeMeasureScope, function22, intRef, constraints, intValue, function3, arrayList4, m8113getMaxWidthimpl, (Placeable.PlacementScope) obj);
             }
         }, 4, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invoke$lambda$8$lambda$7$lambda$6(List list, SubcomposeMeasureScope subcomposeMeasureScope, Function2 function2, Ref.IntRef intRef, Constraints constraints, int i, final Function3 function3, final List list2, int i2, Placeable.PlacementScope placementScope) {
+    static final Unit invoke$lambda$8$lambda$7$lambda$6(List list, SubcomposeMeasureScope subcomposeMeasureScope, Function2 function2, Ref.IntRef intRef, Constraints constraints, int i, final Function3 function3, final List list2, int i2, Placeable.PlacementScope placementScope) {
         int size = list.size();
         for (int i3 = 0; i3 < size; i3++) {
             Placeable.PlacementScope.placeRelative$default(placementScope, (Placeable) list.get(i3), i3 * intRef.element, 0, 0.0f, 4, null);
@@ -123,9 +117,9 @@ final class TabRowKt$TabRowWithSubcomposeImpl$1 implements Function2<Composer, I
             Placeable mo6818measureBRTryo0 = subcompose.get(i4).mo6818measureBRTryo0(Constraints.m8103copyZbe2FdA$default(constraints.m8119unboximpl(), 0, 0, 0, 0, 11, null));
             Placeable.PlacementScope.placeRelative$default(placementScope, mo6818measureBRTryo0, 0, i - mo6818measureBRTryo0.getHeight(), 0.0f, 4, null);
         }
-        List<Measurable> subcompose2 = subcomposeMeasureScope.subcompose(TabSlots.Indicator, ComposableLambdaKt.composableLambdaInstance(1918742627, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.TabRowKt$TabRowWithSubcomposeImpl$1$1$1$1$3
-            @Override // kotlin.jvm.functions.Function2
-            public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+        List<Measurable> subcompose2 = subcomposeMeasureScope.subcompose(TabSlots.Indicator, ComposableLambdaKt.composableLambdaInstance(1918742627, true, new Function2<Composer, Integer, Unit>() {
+            @Override
+            public Unit invoke(Composer composer, Integer num) {
                 invoke(composer, num.intValue());
                 return Unit.INSTANCE;
             }

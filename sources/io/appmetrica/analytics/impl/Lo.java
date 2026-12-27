@@ -7,12 +7,9 @@ import io.appmetrica.analytics.protobuf.nano.InvalidProtocolBufferNanoException;
 import io.appmetrica.analytics.protobuf.nano.MessageNano;
 import io.appmetrica.analytics.protobuf.nano.WireFormatNano;
 import java.io.IOException;
-/* loaded from: classes5.dex */
 public final class Lo extends MessageNano {
     public static volatile Lo[] b;
-
-    /* renamed from: a  reason: collision with root package name */
-    public Io[] f658a;
+    public Io[] f657a;
 
     public Lo() {
         a();
@@ -30,19 +27,19 @@ public final class Lo extends MessageNano {
     }
 
     public final Lo a() {
-        this.f658a = Io.b();
+        this.f657a = Io.b();
         this.cachedSize = -1;
         return this;
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
+    @Override
     public final int computeSerializedSize() {
         int computeSerializedSize = super.computeSerializedSize();
-        Io[] ioArr = this.f658a;
+        Io[] ioArr = this.f657a;
         if (ioArr != null && ioArr.length > 0) {
             int i = 0;
             while (true) {
-                Io[] ioArr2 = this.f658a;
+                Io[] ioArr2 = this.f657a;
                 if (i >= ioArr2.length) {
                     break;
                 }
@@ -56,13 +53,13 @@ public final class Lo extends MessageNano {
         return computeSerializedSize;
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
+    @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        Io[] ioArr = this.f658a;
+        Io[] ioArr = this.f657a;
         if (ioArr != null && ioArr.length > 0) {
             int i = 0;
             while (true) {
-                Io[] ioArr2 = this.f658a;
+                Io[] ioArr2 = this.f657a;
                 if (i >= ioArr2.length) {
                     break;
                 }
@@ -76,8 +73,7 @@ public final class Lo extends MessageNano {
         super.writeTo(codedOutputByteBufferNano);
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
-    /* renamed from: a */
+    @Override
     public final Lo mergeFrom(CodedInputByteBufferNano codedInputByteBufferNano) throws IOException {
         while (true) {
             int readTag = codedInputByteBufferNano.readTag();
@@ -89,7 +85,7 @@ public final class Lo extends MessageNano {
                 }
             } else {
                 int repeatedFieldArrayLength = WireFormatNano.getRepeatedFieldArrayLength(codedInputByteBufferNano, 10);
-                Io[] ioArr = this.f658a;
+                Io[] ioArr = this.f657a;
                 int length = ioArr == null ? 0 : ioArr.length;
                 int i = repeatedFieldArrayLength + length;
                 Io[] ioArr2 = new Io[i];
@@ -106,7 +102,7 @@ public final class Lo extends MessageNano {
                 Io io3 = new Io();
                 ioArr2[length] = io3;
                 codedInputByteBufferNano.readMessage(io3);
-                this.f658a = ioArr2;
+                this.f657a = ioArr2;
             }
         }
         return this;

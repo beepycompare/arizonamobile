@@ -5,7 +5,6 @@ import com.google.common.primitives.Doubles;
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
 import java.util.Iterator;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class StatsAccumulator {
     private long count = 0;
     private double mean = FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE;
@@ -162,13 +161,11 @@ public final class StatsAccumulator {
         return this.max;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public double sumOfSquaresOfDeltas() {
+    double sumOfSquaresOfDeltas() {
         return this.sumOfSquaresOfDeltas;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static double calculateNewMeanNonFinite(double previousMean, double value) {
+    static double calculateNewMeanNonFinite(double previousMean, double value) {
         if (Doubles.isFinite(previousMean)) {
             return value;
         }

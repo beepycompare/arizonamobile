@@ -3,22 +3,19 @@ package io.appmetrica.analytics.internal;
 import android.os.Bundle;
 import android.os.IBinder;
 import android.os.Parcel;
-/* loaded from: classes5.dex */
 public final class b implements IAppMetricaService {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final IBinder f1332a;
+    public final IBinder f1331a;
 
     public b(IBinder iBinder) {
-        this.f1332a = iBinder;
+        this.f1331a = iBinder;
     }
 
-    @Override // android.os.IInterface
+    @Override
     public final IBinder asBinder() {
-        return this.f1332a;
+        return this.f1331a;
     }
 
-    @Override // io.appmetrica.analytics.internal.IAppMetricaService
+    @Override
     public final void pauseUserSession(Bundle bundle) {
         Parcel obtain = Parcel.obtain();
         try {
@@ -29,13 +26,13 @@ public final class b implements IAppMetricaService {
             } else {
                 obtain.writeInt(0);
             }
-            this.f1332a.transact(2, obtain, null, 1);
+            this.f1331a.transact(2, obtain, null, 1);
         } finally {
             obtain.recycle();
         }
     }
 
-    @Override // io.appmetrica.analytics.internal.IAppMetricaService
+    @Override
     public final void reportData(int i, Bundle bundle) {
         Parcel obtain = Parcel.obtain();
         try {
@@ -47,13 +44,13 @@ public final class b implements IAppMetricaService {
             } else {
                 obtain.writeInt(0);
             }
-            this.f1332a.transact(3, obtain, null, 1);
+            this.f1331a.transact(3, obtain, null, 1);
         } finally {
             obtain.recycle();
         }
     }
 
-    @Override // io.appmetrica.analytics.internal.IAppMetricaService
+    @Override
     public final void resumeUserSession(Bundle bundle) {
         Parcel obtain = Parcel.obtain();
         try {
@@ -64,7 +61,7 @@ public final class b implements IAppMetricaService {
             } else {
                 obtain.writeInt(0);
             }
-            this.f1332a.transact(1, obtain, null, 1);
+            this.f1331a.transact(1, obtain, null, 1);
         } finally {
             obtain.recycle();
         }

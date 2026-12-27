@@ -13,10 +13,8 @@ import com.google.common.util.concurrent.SettableFuture;
 import java.util.concurrent.Callable;
 import java.util.concurrent.Executor;
 import java.util.concurrent.atomic.AtomicBoolean;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzky {
-    public static final /* synthetic */ int zza = 0;
+    public static final int zza = 0;
     private static UserManager zzb;
     private static volatile boolean zzc = !zza();
 
@@ -36,9 +34,9 @@ public final class zzky {
     }
 
     public static ListenableFuture zzd(Context context, final Callable callable, Executor executor) {
-        return zze(context, new AsyncCallable() { // from class: com.google.android.gms.internal.measurement.zzkx
-            @Override // com.google.common.util.concurrent.AsyncCallable
-            public final /* synthetic */ ListenableFuture call() {
+        return zze(context, new AsyncCallable() {
+            @Override
+            public final ListenableFuture call() {
                 int i = zzky.zza;
                 return Futures.submit(callable, MoreExecutors.directExecutor());
             }
@@ -58,16 +56,15 @@ public final class zzky {
             create.setFuture(Futures.submitAsync(asyncCallable, executor));
             return create;
         }
-        create.addListener(new Runnable() { // from class: com.google.android.gms.internal.measurement.zzkw
-            @Override // java.lang.Runnable
-            public final /* synthetic */ void run() {
+        create.addListener(new Runnable() {
+            @Override
+            public final void run() {
                 zzky.zzj(SettableFuture.this, atomicBoolean, context, zzkvVar);
             }
         }, MoreExecutors.directExecutor());
         return create;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static void zzh(Context context, BroadcastReceiver broadcastReceiver) {
         try {
             context.unregisterReceiver(broadcastReceiver);
@@ -76,62 +73,78 @@ public final class zzky {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void zzj(SettableFuture settableFuture, AtomicBoolean atomicBoolean, Context context, BroadcastReceiver broadcastReceiver) {
+    public static void zzj(SettableFuture settableFuture, AtomicBoolean atomicBoolean, Context context, BroadcastReceiver broadcastReceiver) {
         if (settableFuture.isCancelled() && atomicBoolean.compareAndSet(false, true)) {
             zzh(context, broadcastReceiver);
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:23:0x0037, code lost:
-        if (r3.isUserRunning(android.os.Process.myUserHandle()) == false) goto L27;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:24:0x0039, code lost:
-        r5 = true;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private static boolean zzi(Context context) {
-        boolean z;
-        if (zzc) {
-            return true;
-        }
-        synchronized (zzky.class) {
-            if (zzc) {
-                return true;
-            }
-            int i = 1;
-            while (true) {
-                z = false;
-                if (i > 2) {
-                    break;
-                }
-                if (zzb == null) {
-                    zzb = (UserManager) context.getSystemService(UserManager.class);
-                }
-                UserManager userManager = zzb;
-                if (userManager == null) {
-                    z = true;
-                    break;
-                }
-                try {
-                    if (userManager.isUserUnlocked()) {
-                        break;
-                    }
-                } catch (NullPointerException e) {
-                    Log.w("DirectBootUtils", "Failed to check if user is unlocked.", e);
-                    zzb = null;
-                    i++;
-                }
-            }
-            if (z) {
-                zzb = null;
-            }
-            if (z) {
-                zzc = true;
-            }
-            return z;
-        }
+    private static boolean zzi(android.content.Context r7) {
+        /*
+            boolean r0 = com.google.android.gms.internal.measurement.zzky.zzc
+            r1 = 1
+            if (r0 == 0) goto L6
+            return r1
+        L6:
+            java.lang.Class<com.google.android.gms.internal.measurement.zzky> r0 = com.google.android.gms.internal.measurement.zzky.class
+            monitor-enter(r0)
+            boolean r2 = com.google.android.gms.internal.measurement.zzky.zzc     // Catch: java.lang.Throwable -> L52
+            if (r2 == 0) goto Lf
+            monitor-exit(r0)     // Catch: java.lang.Throwable -> L52
+            return r1
+        Lf:
+            r2 = r1
+        L10:
+            r3 = 2
+            r4 = 0
+            r5 = 0
+            if (r2 > r3) goto L48
+            android.os.UserManager r3 = com.google.android.gms.internal.measurement.zzky.zzb     // Catch: java.lang.Throwable -> L52
+            if (r3 != 0) goto L23
+            java.lang.Class<android.os.UserManager> r3 = android.os.UserManager.class
+            java.lang.Object r3 = r7.getSystemService(r3)     // Catch: java.lang.Throwable -> L52
+            android.os.UserManager r3 = (android.os.UserManager) r3     // Catch: java.lang.Throwable -> L52
+            com.google.android.gms.internal.measurement.zzky.zzb = r3     // Catch: java.lang.Throwable -> L52
+        L23:
+            android.os.UserManager r3 = com.google.android.gms.internal.measurement.zzky.zzb     // Catch: java.lang.Throwable -> L52
+            if (r3 != 0) goto L29
+            r5 = r1
+            goto L4c
+        L29:
+            boolean r6 = r3.isUserUnlocked()     // Catch: java.lang.NullPointerException -> L3b java.lang.Throwable -> L52
+            if (r6 != 0) goto L39
+            android.os.UserHandle r6 = android.os.Process.myUserHandle()     // Catch: java.lang.NullPointerException -> L3b java.lang.Throwable -> L52
+            boolean r7 = r3.isUserRunning(r6)     // Catch: java.lang.NullPointerException -> L3b java.lang.Throwable -> L52
+            if (r7 != 0) goto L48
+        L39:
+            r5 = r1
+            goto L48
+        L3b:
+            r3 = move-exception
+            java.lang.String r5 = "DirectBootUtils"
+            java.lang.String r6 = "Failed to check if user is unlocked."
+            android.util.Log.w(r5, r6, r3)     // Catch: java.lang.Throwable -> L52
+            com.google.android.gms.internal.measurement.zzky.zzb = r4     // Catch: java.lang.Throwable -> L52
+            int r2 = r2 + 1
+            goto L10
+        L48:
+            if (r5 == 0) goto L4c
+            com.google.android.gms.internal.measurement.zzky.zzb = r4     // Catch: java.lang.Throwable -> L52
+        L4c:
+            if (r5 == 0) goto L50
+            com.google.android.gms.internal.measurement.zzky.zzc = r1     // Catch: java.lang.Throwable -> L52
+        L50:
+            monitor-exit(r0)     // Catch: java.lang.Throwable -> L52
+            return r5
+        L52:
+            r7 = move-exception
+            monitor-exit(r0)     // Catch: java.lang.Throwable -> L52
+            throw r7
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.gms.internal.measurement.zzky.zzi(android.content.Context):boolean");
     }
 }

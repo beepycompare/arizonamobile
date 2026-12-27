@@ -5,7 +5,6 @@ import java.io.OutputStream;
 import java.lang.ref.SoftReference;
 import java.nio.ByteBuffer;
 import java.nio.channels.WritableByteChannel;
-/* loaded from: classes2.dex */
 final class ByteBufferWriter {
     private static final ThreadLocal<SoftReference<byte[]>> BUFFER = new ThreadLocal<>();
     private static final float BUFFER_REALLOCATION_THRESHOLD = 0.5f;
@@ -31,8 +30,7 @@ final class ByteBufferWriter {
         BUFFER.set(null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void write(ByteBuffer buffer, OutputStream output) throws IOException {
+    static void write(ByteBuffer buffer, OutputStream output) throws IOException {
         int position = buffer.position();
         try {
             if (buffer.hasArray()) {

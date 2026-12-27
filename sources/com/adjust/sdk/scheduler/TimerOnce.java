@@ -5,7 +5,6 @@ import com.adjust.sdk.ILogger;
 import com.adjust.sdk.Util;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
-/* loaded from: classes3.dex */
 public class TimerOnce {
     private Runnable command;
     private ILogger logger = AdjustFactory.getLogger();
@@ -39,8 +38,8 @@ public class TimerOnce {
     public void startIn(long j) {
         cancel(false);
         this.logger.verbose("%s starting. Launching in %s seconds", this.name, Util.SecondsDisplayFormat.format(j / 1000.0d));
-        this.waitingTask = this.scheduler.scheduleFuture(new Runnable() { // from class: com.adjust.sdk.scheduler.TimerOnce.1
-            @Override // java.lang.Runnable
+        this.waitingTask = this.scheduler.scheduleFuture(new Runnable() {
+            @Override
             public final void run() {
                 TimerOnce.this.logger.verbose("%s fired", TimerOnce.this.name);
                 TimerOnce.this.command.run();

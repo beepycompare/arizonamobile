@@ -12,32 +12,28 @@ import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.CoroutineScope;
 import ru.mrlargha.commonui.utils.UtilsKt;
 import ru.mrlargha.feature.battlepassWinter2025.roulette.data.OldPrise;
-/* compiled from: OldPriseAdapter.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u0004\u0018\u00010\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "Landroid/graphics/Bitmap;", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
 @DebugMetadata(c = "ru.mrlargha.feature.battlepassWinter2025.roulette.OldPriseAdapter$OldPriseViewHolder$bind$1$bitmap$1", f = "OldPriseAdapter.kt", i = {}, l = {}, m = "invokeSuspend", n = {}, nl = {}, s = {}, v = 2)
-/* loaded from: classes6.dex */
 final class OldPriseAdapter$OldPriseViewHolder$bind$1$bitmap$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Bitmap>, Object> {
-    final /* synthetic */ OldPrise $prise;
+    final OldPrise $prise;
     int label;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public OldPriseAdapter$OldPriseViewHolder$bind$1$bitmap$1(OldPrise oldPrise, Continuation<? super OldPriseAdapter$OldPriseViewHolder$bind$1$bitmap$1> continuation) {
+    OldPriseAdapter$OldPriseViewHolder$bind$1$bitmap$1(OldPrise oldPrise, Continuation<? super OldPriseAdapter$OldPriseViewHolder$bind$1$bitmap$1> continuation) {
         super(2, continuation);
         this.$prise = oldPrise;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         return new OldPriseAdapter$OldPriseViewHolder$bind$1$bitmap$1(this.$prise, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Bitmap> continuation) {
         return ((OldPriseAdapter$OldPriseViewHolder$bind$1$bitmap$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         IntrinsicsKt.getCOROUTINE_SUSPENDED();
         if (this.label != 0) {

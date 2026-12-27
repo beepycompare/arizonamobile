@@ -1,7 +1,6 @@
 package com.google.android.material.loadingindicator;
 
 import android.content.Context;
-import android.content.res.TypedArray;
 import android.graphics.Canvas;
 import android.graphics.drawable.Drawable;
 import android.os.SystemClock;
@@ -11,11 +10,8 @@ import android.view.ViewParent;
 import android.widget.ProgressBar;
 import com.google.android.material.R;
 import com.google.android.material.color.MaterialColors;
-import com.google.android.material.internal.ThemeEnforcement;
 import com.google.android.material.progressindicator.AnimatorDurationScaleProvider;
-import com.google.android.material.theme.overlay.MaterialThemeOverlay;
 import java.util.Arrays;
-/* loaded from: classes4.dex */
 public final class LoadingIndicator extends View implements Drawable.Callback {
     static final int DEF_STYLE_RES = R.style.Widget_Material3_LoadingIndicator;
     static final int MAX_HIDE_DELAY = 1000;
@@ -35,37 +31,55 @@ public final class LoadingIndicator extends View implements Drawable.Callback {
         this(context, attributeSet, R.attr.loadingIndicatorStyle);
     }
 
-    /* JADX WARN: Illegal instructions before constructor call */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public LoadingIndicator(Context context, AttributeSet attributeSet, int i) {
-        super(MaterialThemeOverlay.wrap(context, attributeSet, i, r4), attributeSet, i);
-        int i2 = DEF_STYLE_RES;
-        this.lastShowStartTime = -1L;
-        this.delayedShow = new Runnable() { // from class: com.google.android.material.loadingindicator.LoadingIndicator.1
-            @Override // java.lang.Runnable
-            public void run() {
-                LoadingIndicator.this.internalShow();
-            }
-        };
-        this.delayedHide = new Runnable() { // from class: com.google.android.material.loadingindicator.LoadingIndicator.2
-            @Override // java.lang.Runnable
-            public void run() {
-                LoadingIndicator.this.internalHide();
-                LoadingIndicator.this.lastShowStartTime = -1L;
-            }
-        };
-        Context context2 = getContext();
-        LoadingIndicatorDrawable create = LoadingIndicatorDrawable.create(context2, new LoadingIndicatorSpec(context2, attributeSet, i));
-        this.drawable = create;
-        create.setCallback(this);
-        this.specs = create.getDrawingDelegate().specs;
-        TypedArray obtainStyledAttributes = ThemeEnforcement.obtainStyledAttributes(context2, attributeSet, R.styleable.LoadingIndicator, i, i2, new int[0]);
-        this.showDelay = obtainStyledAttributes.getInt(R.styleable.LoadingIndicator_showDelay, -1);
-        this.minHideDelay = Math.min(obtainStyledAttributes.getInt(R.styleable.LoadingIndicator_minHideDelay, -1), 1000);
-        obtainStyledAttributes.recycle();
-        setAnimatorDurationScaleProvider(new AnimatorDurationScaleProvider());
+    public LoadingIndicator(android.content.Context r7, android.util.AttributeSet r8, int r9) {
+        /*
+            r6 = this;
+            int r4 = com.google.android.material.loadingindicator.LoadingIndicator.DEF_STYLE_RES
+            android.content.Context r7 = com.google.android.material.theme.overlay.MaterialThemeOverlay.wrap(r7, r8, r9, r4)
+            r6.<init>(r7, r8, r9)
+            r0 = -1
+            r6.lastShowStartTime = r0
+            com.google.android.material.loadingindicator.LoadingIndicator$1 r7 = new com.google.android.material.loadingindicator.LoadingIndicator$1
+            r7.<init>()
+            r6.delayedShow = r7
+            com.google.android.material.loadingindicator.LoadingIndicator$2 r7 = new com.google.android.material.loadingindicator.LoadingIndicator$2
+            r7.<init>()
+            r6.delayedHide = r7
+            android.content.Context r0 = r6.getContext()
+            com.google.android.material.loadingindicator.LoadingIndicatorSpec r7 = new com.google.android.material.loadingindicator.LoadingIndicatorSpec
+            r7.<init>(r0, r8, r9)
+            com.google.android.material.loadingindicator.LoadingIndicatorDrawable r7 = com.google.android.material.loadingindicator.LoadingIndicatorDrawable.create(r0, r7)
+            r6.drawable = r7
+            r7.setCallback(r6)
+            com.google.android.material.loadingindicator.LoadingIndicatorDrawingDelegate r7 = r7.getDrawingDelegate()
+            com.google.android.material.loadingindicator.LoadingIndicatorSpec r7 = r7.specs
+            r6.specs = r7
+            int[] r2 = com.google.android.material.R.styleable.LoadingIndicator
+            r7 = 0
+            int[] r5 = new int[r7]
+            r1 = r8
+            r3 = r9
+            android.content.res.TypedArray r7 = com.google.android.material.internal.ThemeEnforcement.obtainStyledAttributes(r0, r1, r2, r3, r4, r5)
+            int r8 = com.google.android.material.R.styleable.LoadingIndicator_showDelay
+            r9 = -1
+            int r8 = r7.getInt(r8, r9)
+            r6.showDelay = r8
+            int r8 = com.google.android.material.R.styleable.LoadingIndicator_minHideDelay
+            int r8 = r7.getInt(r8, r9)
+            r9 = 1000(0x3e8, float:1.401E-42)
+            int r8 = java.lang.Math.min(r8, r9)
+            r6.minHideDelay = r8
+            r7.recycle()
+            com.google.android.material.progressindicator.AnimatorDurationScaleProvider r7 = new com.google.android.material.progressindicator.AnimatorDurationScaleProvider
+            r7.<init>()
+            r6.setAnimatorDurationScaleProvider(r7)
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.material.loadingindicator.LoadingIndicator.<init>(android.content.Context, android.util.AttributeSet, int):void");
     }
 
     public void show() {
@@ -79,7 +93,6 @@ public final class LoadingIndicator extends View implements Drawable.Callback {
         runnable.run();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void internalShow() {
         if (this.minHideDelay > 0) {
             this.lastShowStartTime = SystemClock.uptimeMillis();
@@ -104,7 +117,6 @@ public final class LoadingIndicator extends View implements Drawable.Callback {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void internalHide() {
         getDrawable().setVisible(false, false, true);
         if (getDrawable().isVisible()) {
@@ -113,7 +125,7 @@ public final class LoadingIndicator extends View implements Drawable.Callback {
         setVisibility(4);
     }
 
-    @Override // android.view.View
+    @Override
     protected void onMeasure(int i, int i2) {
         int mode = View.MeasureSpec.getMode(i);
         int mode2 = View.MeasureSpec.getMode(i2);
@@ -135,7 +147,7 @@ public final class LoadingIndicator extends View implements Drawable.Callback {
         super.onMeasure(i, i2);
     }
 
-    @Override // android.view.View
+    @Override
     protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
         int save = canvas.save();
@@ -149,25 +161,25 @@ public final class LoadingIndicator extends View implements Drawable.Callback {
         canvas.restoreToCount(save);
     }
 
-    @Override // android.view.View
+    @Override
     protected void onSizeChanged(int i, int i2, int i3, int i4) {
         super.onSizeChanged(i, i2, i3, i4);
         this.drawable.setBounds(0, 0, i, i2);
     }
 
-    @Override // android.view.View
+    @Override
     protected void onVisibilityChanged(View view, int i) {
         super.onVisibilityChanged(view, i);
         this.drawable.setVisible(visibleToUser(), false, i == 0);
     }
 
-    @Override // android.view.View
+    @Override
     protected void onWindowVisibilityChanged(int i) {
         super.onWindowVisibilityChanged(i);
         this.drawable.setVisible(visibleToUser(), false, i == 0);
     }
 
-    @Override // android.view.View
+    @Override
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
         if (visibleToUser()) {
@@ -175,12 +187,12 @@ public final class LoadingIndicator extends View implements Drawable.Callback {
         }
     }
 
-    @Override // android.view.View, android.graphics.drawable.Drawable.Callback
+    @Override
     public void invalidateDrawable(Drawable drawable) {
         invalidate();
     }
 
-    @Override // android.view.View
+    @Override
     public CharSequence getAccessibilityClassName() {
         return ProgressBar.class.getName();
     }

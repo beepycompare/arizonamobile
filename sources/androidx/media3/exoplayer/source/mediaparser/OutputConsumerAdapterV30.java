@@ -33,7 +33,6 @@ import java.util.List;
 import java.util.Objects;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-/* loaded from: classes3.dex */
 public final class OutputConsumerAdapterV30 implements MediaParser.OutputConsumer {
     private static final String MEDIA_FORMAT_KEY_CHUNK_INDEX_DURATIONS = "chunk-index-long-us-durations";
     private static final String MEDIA_FORMAT_KEY_CHUNK_INDEX_OFFSETS = "chunk-index-long-offsets";
@@ -130,13 +129,13 @@ public final class OutputConsumerAdapterV30 implements MediaParser.OutputConsume
         return null;
     }
 
-    @Override // android.media.MediaParser.OutputConsumer
+    @Override
     public void onTrackCountFound(int i) {
         this.tracksFoundCalled = true;
         maybeEndTracks();
     }
 
-    @Override // android.media.MediaParser.OutputConsumer
+    @Override
     public void onSeekMapFound(MediaParser.SeekMap seekMap) {
         SeekMap seekMapAdapter;
         if (this.expectDummySeekMap && this.dummySeekMap == null) {
@@ -157,7 +156,7 @@ public final class OutputConsumerAdapterV30 implements MediaParser.OutputConsume
         extractorOutput.seekMap(seekMapAdapter);
     }
 
-    @Override // android.media.MediaParser.OutputConsumer
+    @Override
     public void onTrackDataFound(int i, MediaParser.TrackData trackData) {
         if (maybeObtainChunkIndex(trackData.mediaFormat)) {
             return;
@@ -187,7 +186,7 @@ public final class OutputConsumerAdapterV30 implements MediaParser.OutputConsume
         maybeEndTracks();
     }
 
-    @Override // android.media.MediaParser.OutputConsumer
+    @Override
     public void onSampleDataFound(int i, MediaParser.InputReader inputReader) throws IOException {
         ensureSpaceForTrackIndex(i);
         this.scratchDataReaderAdapter.input = inputReader;
@@ -199,7 +198,7 @@ public final class OutputConsumerAdapterV30 implements MediaParser.OutputConsume
         trackOutput.sampleData((DataReader) this.scratchDataReaderAdapter, (int) inputReader.getLength(), true);
     }
 
-    @Override // android.media.MediaParser.OutputConsumer
+    @Override
     public void onSampleCompleted(int i, long j, int i2, int i3, int i4, MediaCodec.CryptoInfo cryptoInfo) {
         long j2 = this.sampleTimestampUpperLimitFilterUs;
         if (j2 == C.TIME_UNSET || j < j2) {
@@ -282,7 +281,6 @@ public final class OutputConsumerAdapterV30 implements MediaParser.OutputConsume
         this.tracksEnded = true;
     }
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
     private static int toTrackTypeConstant(String str) {
         char c;
         if (str == null) {
@@ -525,7 +523,6 @@ public final class OutputConsumerAdapterV30 implements MediaParser.OutputConsume
         }
     }
 
-    /* loaded from: classes3.dex */
     private static final class SeekMapAdapter implements SeekMap {
         private final MediaParser.SeekMap adaptedSeekMap;
 
@@ -533,18 +530,18 @@ public final class OutputConsumerAdapterV30 implements MediaParser.OutputConsume
             this.adaptedSeekMap = seekMap;
         }
 
-        @Override // androidx.media3.extractor.SeekMap
+        @Override
         public boolean isSeekable() {
             return this.adaptedSeekMap.isSeekable();
         }
 
-        @Override // androidx.media3.extractor.SeekMap
+        @Override
         public long getDurationUs() {
             long durationMicros = this.adaptedSeekMap.getDurationMicros();
             return durationMicros != SieveCacheKt.NodeMetaAndPreviousMask ? durationMicros : C.TIME_UNSET;
         }
 
-        @Override // androidx.media3.extractor.SeekMap
+        @Override
         public SeekMap.SeekPoints getSeekPoints(long j) {
             Pair<MediaParser.SeekPoint, MediaParser.SeekPoint> seekPoints = this.adaptedSeekMap.getSeekPoints(j);
             if (seekPoints.first == seekPoints.second) {
@@ -558,14 +555,13 @@ public final class OutputConsumerAdapterV30 implements MediaParser.OutputConsume
         }
     }
 
-    /* loaded from: classes3.dex */
     private static final class DataReaderAdapter implements DataReader {
         public MediaParser.InputReader input;
 
         private DataReaderAdapter() {
         }
 
-        @Override // androidx.media3.common.DataReader
+        @Override
         public int read(byte[] bArr, int i, int i2) throws IOException {
             return ((MediaParser.InputReader) Util.castNonNull(this.input)).read(bArr, i, i2);
         }

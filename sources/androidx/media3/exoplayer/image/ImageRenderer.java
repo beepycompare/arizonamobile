@@ -11,10 +11,8 @@ import androidx.media3.exoplayer.ExoPlaybackException;
 import androidx.media3.exoplayer.FormatHolder;
 import androidx.media3.exoplayer.RendererCapabilities;
 import androidx.media3.exoplayer.image.ImageDecoder;
-import androidx.media3.exoplayer.source.MediaSource;
 import com.google.common.base.Preconditions;
 import java.util.ArrayDeque;
-/* loaded from: classes3.dex */
 public class ImageRenderer extends BaseRenderer {
     private static final long IMAGE_PRESENTATION_WINDOW_THRESHOLD_US = 30000;
     private static final int REINITIALIZATION_STATE_NONE = 0;
@@ -60,17 +58,17 @@ public class ImageRenderer extends BaseRenderer {
         this.firstFrameState = 1;
     }
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public String getName() {
         return TAG;
     }
 
-    @Override // androidx.media3.exoplayer.RendererCapabilities
+    @Override
     public int supportsFormat(Format format) {
         return this.decoderFactory.supportsFormat(format);
     }
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public void render(long j, long j2) throws ExoPlaybackException {
         if (this.outputStreamEnded) {
             return;
@@ -105,7 +103,7 @@ public class ImageRenderer extends BaseRenderer {
         }
     }
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public boolean isReady() {
         int i = this.firstFrameState;
         if (i != 3) {
@@ -114,42 +112,59 @@ public class ImageRenderer extends BaseRenderer {
         return true;
     }
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public boolean isEnded() {
         return this.outputStreamEnded;
     }
 
-    @Override // androidx.media3.exoplayer.BaseRenderer
+    @Override
     protected void onEnabled(boolean z, boolean z2) throws ExoPlaybackException {
         this.firstFrameState = z2 ? 1 : 0;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x0026, code lost:
-        if (r2 >= r5) goto L14;
-     */
-    @Override // androidx.media3.exoplayer.BaseRenderer
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public void onStreamChanged(Format[] formatArr, long j, long j2, MediaSource.MediaPeriodId mediaPeriodId) throws ExoPlaybackException {
-        super.onStreamChanged(formatArr, j, j2, mediaPeriodId);
-        if (this.outputStreamInfo.streamOffsetUs != C.TIME_UNSET) {
-            if (this.pendingOutputStreamChanges.isEmpty()) {
-                long j3 = this.largestQueuedPresentationTimeUs;
-                if (j3 != C.TIME_UNSET) {
-                    long j4 = this.lastProcessedOutputBufferTimeUs;
-                    if (j4 != C.TIME_UNSET) {
-                    }
-                }
-            }
-            this.pendingOutputStreamChanges.add(new OutputStreamInfo(this.largestQueuedPresentationTimeUs, j2));
-            return;
-        }
-        this.outputStreamInfo = new OutputStreamInfo(C.TIME_UNSET, j2);
+    protected void onStreamChanged(androidx.media3.common.Format[] r5, long r6, long r8, androidx.media3.exoplayer.source.MediaSource.MediaPeriodId r10) throws androidx.media3.exoplayer.ExoPlaybackException {
+        /*
+            r4 = this;
+            super.onStreamChanged(r5, r6, r8, r10)
+            androidx.media3.exoplayer.image.ImageRenderer$OutputStreamInfo r5 = r4.outputStreamInfo
+            long r5 = r5.streamOffsetUs
+            r0 = -9223372036854775807(0x8000000000000001, double:-4.9E-324)
+            int r5 = (r5 > r0 ? 1 : (r5 == r0 ? 0 : -1))
+            if (r5 == 0) goto L36
+            java.util.ArrayDeque<androidx.media3.exoplayer.image.ImageRenderer$OutputStreamInfo> r5 = r4.pendingOutputStreamChanges
+            boolean r5 = r5.isEmpty()
+            if (r5 == 0) goto L29
+            long r5 = r4.largestQueuedPresentationTimeUs
+            int r7 = (r5 > r0 ? 1 : (r5 == r0 ? 0 : -1))
+            if (r7 == 0) goto L36
+            long r2 = r4.lastProcessedOutputBufferTimeUs
+            int r7 = (r2 > r0 ? 1 : (r2 == r0 ? 0 : -1))
+            if (r7 == 0) goto L29
+            int r5 = (r2 > r5 ? 1 : (r2 == r5 ? 0 : -1))
+            if (r5 < 0) goto L29
+            goto L36
+        L29:
+            java.util.ArrayDeque<androidx.media3.exoplayer.image.ImageRenderer$OutputStreamInfo> r5 = r4.pendingOutputStreamChanges
+            androidx.media3.exoplayer.image.ImageRenderer$OutputStreamInfo r6 = new androidx.media3.exoplayer.image.ImageRenderer$OutputStreamInfo
+            long r0 = r4.largestQueuedPresentationTimeUs
+            r6.<init>(r0, r8)
+            r5.add(r6)
+            return
+        L36:
+            androidx.media3.exoplayer.image.ImageRenderer$OutputStreamInfo r5 = new androidx.media3.exoplayer.image.ImageRenderer$OutputStreamInfo
+            r5.<init>(r0, r8)
+            r4.outputStreamInfo = r5
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.exoplayer.image.ImageRenderer.onStreamChanged(androidx.media3.common.Format[], long, long, androidx.media3.exoplayer.source.MediaSource$MediaPeriodId):void");
     }
 
-    @Override // androidx.media3.exoplayer.BaseRenderer
+    @Override
     protected void onPositionReset(long j, boolean z, boolean z2) throws ExoPlaybackException {
         lowerFirstFrameState(1);
         this.outputStreamEnded = false;
@@ -166,7 +181,7 @@ public class ImageRenderer extends BaseRenderer {
         this.pendingOutputStreamChanges.clear();
     }
 
-    @Override // androidx.media3.exoplayer.BaseRenderer
+    @Override
     protected void onDisabled() {
         this.inputFormat = null;
         this.outputStreamInfo = OutputStreamInfo.UNSET;
@@ -175,19 +190,18 @@ public class ImageRenderer extends BaseRenderer {
         this.imageOutput.onDisabled();
     }
 
-    @Override // androidx.media3.exoplayer.BaseRenderer
+    @Override
     protected void onReset() {
         releaseDecoderResources();
         lowerFirstFrameState(1);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.media3.exoplayer.BaseRenderer
-    public void onRelease() {
+    @Override
+    protected void onRelease() {
         releaseDecoderResources();
     }
 
-    @Override // androidx.media3.exoplayer.BaseRenderer, androidx.media3.exoplayer.PlayerMessage.Target
+    @Override
     public void handleMessage(int i, Object obj) throws ExoPlaybackException {
         if (i == 15) {
             setImageOutput(obj instanceof ImageOutput ? (ImageOutput) obj : null);
@@ -437,9 +451,7 @@ public class ImageRenderer extends BaseRenderer {
         return imageOutput == null ? ImageOutput.NO_OP : imageOutput;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static class TileInfo {
+    private static class TileInfo {
         private final long presentationTimeUs;
         private Bitmap tileBitmap;
         private final int tileIndex;
@@ -470,9 +482,7 @@ public class ImageRenderer extends BaseRenderer {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class OutputStreamInfo {
+    private static final class OutputStreamInfo {
         public static final OutputStreamInfo UNSET = new OutputStreamInfo(C.TIME_UNSET, C.TIME_UNSET);
         public final long previousStreamLastBufferTimeUs;
         public final long streamOffsetUs;

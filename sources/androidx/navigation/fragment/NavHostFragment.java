@@ -35,9 +35,7 @@ import kotlin.jvm.JvmStatic;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: NavHostFragment.kt */
 @Metadata(d1 = {"\u0000j\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0005\b\u0016\u0018\u0000 12\u00020\u00012\u00020\u0002:\u00011B\u0007¢\u0006\u0004\b\u0003\u0010\u0004J\u0010\u0010\u0015\u001a\u00020\u00162\u0006\u0010\u0017\u001a\u00020\u0018H\u0017J\u0012\u0010\u0019\u001a\u00020\u00162\b\u0010\u001a\u001a\u0004\u0018\u00010\u001bH\u0017J\u0010\u0010\u001c\u001a\u00020\u00162\u0006\u0010\u0005\u001a\u00020\u0006H\u0015J\u0010\u0010\u001d\u001a\u00020\u00162\u0006\u0010\u0011\u001a\u00020\u0012H\u0015J\u0010\u0010\u001e\u001a\n\u0012\u0006\b\u0001\u0012\u00020 0\u001fH\u0015J&\u0010!\u001a\u0004\u0018\u00010\f2\u0006\u0010\"\u001a\u00020#2\b\u0010$\u001a\u0004\u0018\u00010%2\b\u0010\u001a\u001a\u0004\u0018\u00010\u001bH\u0016J\u001a\u0010)\u001a\u00020\u00162\u0006\u0010*\u001a\u00020\f2\b\u0010\u001a\u001a\u0004\u0018\u00010\u001bH\u0016J\"\u0010+\u001a\u00020\u00162\u0006\u0010\u0017\u001a\u00020\u00182\u0006\u0010,\u001a\u00020-2\b\u0010\u001a\u001a\u0004\u0018\u00010\u001bH\u0017J\u0010\u0010.\u001a\u00020\u00162\u0006\u0010/\u001a\u00020\u001bH\u0017J\b\u00100\u001a\u00020\u0016H\u0016R\u001b\u0010\u0005\u001a\u00020\u00068@X\u0080\u0084\u0002¢\u0006\f\n\u0004\b\t\u0010\n\u001a\u0004\b\u0007\u0010\bR\u0010\u0010\u000b\u001a\u0004\u0018\u00010\fX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u000eX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0010X\u0082\u000e¢\u0006\u0002\n\u0000R\u0011\u0010\u0011\u001a\u00020\u00128F¢\u0006\u0006\u001a\u0004\b\u0013\u0010\u0014R\u0014\u0010&\u001a\u00020\u000e8BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b'\u0010(¨\u00062"}, d2 = {"Landroidx/navigation/fragment/NavHostFragment;", "Landroidx/fragment/app/Fragment;", "Landroidx/navigation/NavHost;", "<init>", "()V", "navHostController", "Landroidx/navigation/NavHostController;", "getNavHostController$navigation_fragment_release", "()Landroidx/navigation/NavHostController;", "navHostController$delegate", "Lkotlin/Lazy;", "viewParent", "Landroid/view/View;", "graphId", "", "defaultNavHost", "", "navController", "Landroidx/navigation/NavController;", "getNavController", "()Landroidx/navigation/NavController;", "onAttach", "", "context", "Landroid/content/Context;", "onCreate", "savedInstanceState", "Landroid/os/Bundle;", "onCreateNavHostController", "onCreateNavController", "createFragmentNavigator", "Landroidx/navigation/Navigator;", "Landroidx/navigation/fragment/FragmentNavigator$Destination;", "onCreateView", "inflater", "Landroid/view/LayoutInflater;", TtmlNode.RUBY_CONTAINER, "Landroid/view/ViewGroup;", "containerId", "getContainerId", "()I", "onViewCreated", "view", "onInflate", "attrs", "Landroid/util/AttributeSet;", "onSaveInstanceState", "outState", "onDestroyView", "Companion", "navigation-fragment_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public class NavHostFragment extends Fragment implements NavHost {
     public static final Companion Companion = new Companion(null);
     private static final String KEY_DEFAULT_NAV_HOST = "android-support-nav:fragment:defaultHost";
@@ -46,8 +44,8 @@ public class NavHostFragment extends Fragment implements NavHost {
     public static final String KEY_START_DESTINATION_ARGS = "android-support-nav:fragment:startDestinationArgs";
     private boolean defaultNavHost;
     private int graphId;
-    private final Lazy navHostController$delegate = LazyKt.lazy(new Function0() { // from class: androidx.navigation.fragment.NavHostFragment$$ExternalSyntheticLambda0
-        @Override // kotlin.jvm.functions.Function0
+    private final Lazy navHostController$delegate = LazyKt.lazy(new Function0() {
+        @Override
         public final Object invoke() {
             return NavHostFragment.navHostController_delegate$lambda$6(NavHostFragment.this);
         }
@@ -73,8 +71,7 @@ public class NavHostFragment extends Fragment implements NavHost {
         return (NavHostController) this.navHostController$delegate.getValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final NavHostController navHostController_delegate$lambda$6(final NavHostFragment navHostFragment) {
+    static final NavHostController navHostController_delegate$lambda$6(final NavHostFragment navHostFragment) {
         Context context = navHostFragment.getContext();
         if (context == null) {
             throw new IllegalStateException("NavController cannot be created before the fragment is attached".toString());
@@ -89,8 +86,8 @@ public class NavHostFragment extends Fragment implements NavHost {
         if (consumeRestoredStateForKey != null) {
             navHostController.restoreState(consumeRestoredStateForKey);
         }
-        navHostFragment.getSavedStateRegistry().registerSavedStateProvider(KEY_NAV_CONTROLLER_STATE, new SavedStateRegistry.SavedStateProvider() { // from class: androidx.navigation.fragment.NavHostFragment$$ExternalSyntheticLambda1
-            @Override // androidx.savedstate.SavedStateRegistry.SavedStateProvider
+        navHostFragment.getSavedStateRegistry().registerSavedStateProvider(KEY_NAV_CONTROLLER_STATE, new SavedStateRegistry.SavedStateProvider() {
+            @Override
             public final Bundle saveState() {
                 return NavHostFragment.navHostController_delegate$lambda$6$lambda$5$lambda$2(NavHostController.this);
             }
@@ -99,8 +96,8 @@ public class NavHostFragment extends Fragment implements NavHost {
         if (consumeRestoredStateForKey2 != null) {
             navHostFragment.graphId = consumeRestoredStateForKey2.getInt(KEY_GRAPH_ID);
         }
-        navHostFragment.getSavedStateRegistry().registerSavedStateProvider(KEY_GRAPH_ID, new SavedStateRegistry.SavedStateProvider() { // from class: androidx.navigation.fragment.NavHostFragment$$ExternalSyntheticLambda2
-            @Override // androidx.savedstate.SavedStateRegistry.SavedStateProvider
+        navHostFragment.getSavedStateRegistry().registerSavedStateProvider(KEY_GRAPH_ID, new SavedStateRegistry.SavedStateProvider() {
+            @Override
             public final Bundle saveState() {
                 return NavHostFragment.navHostController_delegate$lambda$6$lambda$5$lambda$4(NavHostFragment.this);
             }
@@ -119,8 +116,7 @@ public class NavHostFragment extends Fragment implements NavHost {
         return navHostController;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Bundle navHostController_delegate$lambda$6$lambda$5$lambda$2(NavHostController navHostController) {
+    static final Bundle navHostController_delegate$lambda$6$lambda$5$lambda$2(NavHostController navHostController) {
         Bundle saveState = navHostController.saveState();
         if (saveState == null) {
             Bundle EMPTY = Bundle.EMPTY;
@@ -130,8 +126,7 @@ public class NavHostFragment extends Fragment implements NavHost {
         return saveState;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Bundle navHostController_delegate$lambda$6$lambda$5$lambda$4(NavHostFragment navHostFragment) {
+    static final Bundle navHostController_delegate$lambda$6$lambda$5$lambda$4(NavHostFragment navHostFragment) {
         int i = navHostFragment.graphId;
         if (i != 0) {
             return BundleKt.bundleOf(TuplesKt.to(KEY_GRAPH_ID, Integer.valueOf(i)));
@@ -141,12 +136,12 @@ public class NavHostFragment extends Fragment implements NavHost {
         return bundle;
     }
 
-    @Override // androidx.navigation.NavHost
+    @Override
     public final NavController getNavController() {
         return getNavHostController$navigation_fragment_release();
     }
 
-    @Override // androidx.fragment.app.Fragment
+    @Override
     public void onAttach(Context context) {
         Intrinsics.checkNotNullParameter(context, "context");
         super.onAttach(context);
@@ -155,7 +150,7 @@ public class NavHostFragment extends Fragment implements NavHost {
         }
     }
 
-    @Override // androidx.fragment.app.Fragment
+    @Override
     public void onCreate(Bundle bundle) {
         getNavHostController$navigation_fragment_release();
         if (bundle != null && bundle.getBoolean(KEY_DEFAULT_NAV_HOST, false)) {
@@ -165,8 +160,7 @@ public class NavHostFragment extends Fragment implements NavHost {
         super.onCreate(bundle);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void onCreateNavHostController(NavHostController navHostController) {
+    protected void onCreateNavHostController(NavHostController navHostController) {
         Intrinsics.checkNotNullParameter(navHostController, "navHostController");
         onCreateNavController(navHostController);
     }
@@ -192,7 +186,7 @@ public class NavHostFragment extends Fragment implements NavHost {
         return new FragmentNavigator(requireContext, childFragmentManager, getContainerId());
     }
 
-    @Override // androidx.fragment.app.Fragment
+    @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup viewGroup, Bundle bundle) {
         Intrinsics.checkNotNullParameter(inflater, "inflater");
         Context context = inflater.getContext();
@@ -207,7 +201,7 @@ public class NavHostFragment extends Fragment implements NavHost {
         return (id == 0 || id == -1) ? R.id.nav_host_fragment_container : id;
     }
 
-    @Override // androidx.fragment.app.Fragment
+    @Override
     public void onViewCreated(View view, Bundle bundle) {
         Intrinsics.checkNotNullParameter(view, "view");
         super.onViewCreated(view, bundle);
@@ -230,7 +224,7 @@ public class NavHostFragment extends Fragment implements NavHost {
         }
     }
 
-    @Override // androidx.fragment.app.Fragment
+    @Override
     public void onInflate(Context context, AttributeSet attrs, Bundle bundle) {
         Intrinsics.checkNotNullParameter(context, "context");
         Intrinsics.checkNotNullParameter(attrs, "attrs");
@@ -252,7 +246,7 @@ public class NavHostFragment extends Fragment implements NavHost {
         obtainStyledAttributes2.recycle();
     }
 
-    @Override // androidx.fragment.app.Fragment
+    @Override
     public void onSaveInstanceState(Bundle outState) {
         Intrinsics.checkNotNullParameter(outState, "outState");
         super.onSaveInstanceState(outState);
@@ -261,7 +255,7 @@ public class NavHostFragment extends Fragment implements NavHost {
         }
     }
 
-    @Override // androidx.fragment.app.Fragment
+    @Override
     public void onDestroyView() {
         super.onDestroyView();
         View view = this.viewParent;
@@ -271,11 +265,9 @@ public class NavHostFragment extends Fragment implements NavHost {
         this.viewParent = null;
     }
 
-    /* compiled from: NavHostFragment.kt */
     @Metadata(d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0010\u0010\t\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\fH\u0007J\u001e\u0010\r\u001a\u00020\u000e2\b\b\u0001\u0010\u000f\u001a\u00020\u00102\n\b\u0002\u0010\u0011\u001a\u0004\u0018\u00010\u0012H\u0007R\u0010\u0010\u0004\u001a\u00020\u00058\u0006X\u0087T¢\u0006\u0002\n\u0000R\u0010\u0010\u0006\u001a\u00020\u00058\u0006X\u0087T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u0013"}, d2 = {"Landroidx/navigation/fragment/NavHostFragment$Companion;", "", "<init>", "()V", "KEY_GRAPH_ID", "", "KEY_START_DESTINATION_ARGS", "KEY_NAV_CONTROLLER_STATE", "KEY_DEFAULT_NAV_HOST", "findNavController", "Landroidx/navigation/NavController;", "fragment", "Landroidx/fragment/app/Fragment;", "create", "Landroidx/navigation/fragment/NavHostFragment;", "graphResId", "", "startDestinationArgs", "Landroid/os/Bundle;", "navigation-fragment_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
@@ -316,7 +308,7 @@ public class NavHostFragment extends Fragment implements NavHost {
             throw new IllegalStateException("Fragment " + fragment + " does not have a NavController set");
         }
 
-        public static /* synthetic */ NavHostFragment create$default(Companion companion, int i, Bundle bundle, int i2, Object obj) {
+        public static NavHostFragment create$default(Companion companion, int i, Bundle bundle, int i2, Object obj) {
             if ((i2 & 2) != 0) {
                 bundle = null;
             }

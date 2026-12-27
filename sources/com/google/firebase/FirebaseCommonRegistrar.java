@@ -11,7 +11,6 @@ import com.google.firebase.platforminfo.KotlinDetector;
 import com.google.firebase.platforminfo.LibraryVersionComponent;
 import java.util.ArrayList;
 import java.util.List;
-/* loaded from: classes4.dex */
 public class FirebaseCommonRegistrar implements ComponentRegistrar {
     private static final String ANDROID_INSTALLER = "android-installer";
     private static final String ANDROID_PLATFORM = "android-platform";
@@ -24,7 +23,7 @@ public class FirebaseCommonRegistrar implements ComponentRegistrar {
     private static final String MIN_SDK = "android-min-sdk";
     private static final String TARGET_SDK = "android-target-sdk";
 
-    @Override // com.google.firebase.components.ComponentRegistrar
+    @Override
     public List<Component<?>> getComponents() {
         ArrayList arrayList = new ArrayList();
         arrayList.add(DefaultUserAgentPublisher.component());
@@ -34,26 +33,26 @@ public class FirebaseCommonRegistrar implements ComponentRegistrar {
         arrayList.add(LibraryVersionComponent.create(DEVICE_NAME, safeValue(Build.PRODUCT)));
         arrayList.add(LibraryVersionComponent.create(DEVICE_MODEL, safeValue(Build.DEVICE)));
         arrayList.add(LibraryVersionComponent.create(DEVICE_BRAND, safeValue(Build.BRAND)));
-        arrayList.add(LibraryVersionComponent.fromContext(TARGET_SDK, new LibraryVersionComponent.VersionExtractor() { // from class: com.google.firebase.FirebaseCommonRegistrar$$ExternalSyntheticLambda0
-            @Override // com.google.firebase.platforminfo.LibraryVersionComponent.VersionExtractor
+        arrayList.add(LibraryVersionComponent.fromContext(TARGET_SDK, new LibraryVersionComponent.VersionExtractor() {
+            @Override
             public final String extract(Object obj) {
                 return FirebaseCommonRegistrar.lambda$getComponents$0((Context) obj);
             }
         }));
-        arrayList.add(LibraryVersionComponent.fromContext(MIN_SDK, new LibraryVersionComponent.VersionExtractor() { // from class: com.google.firebase.FirebaseCommonRegistrar$$ExternalSyntheticLambda1
-            @Override // com.google.firebase.platforminfo.LibraryVersionComponent.VersionExtractor
+        arrayList.add(LibraryVersionComponent.fromContext(MIN_SDK, new LibraryVersionComponent.VersionExtractor() {
+            @Override
             public final String extract(Object obj) {
                 return FirebaseCommonRegistrar.lambda$getComponents$1((Context) obj);
             }
         }));
-        arrayList.add(LibraryVersionComponent.fromContext(ANDROID_PLATFORM, new LibraryVersionComponent.VersionExtractor() { // from class: com.google.firebase.FirebaseCommonRegistrar$$ExternalSyntheticLambda2
-            @Override // com.google.firebase.platforminfo.LibraryVersionComponent.VersionExtractor
+        arrayList.add(LibraryVersionComponent.fromContext(ANDROID_PLATFORM, new LibraryVersionComponent.VersionExtractor() {
+            @Override
             public final String extract(Object obj) {
                 return FirebaseCommonRegistrar.lambda$getComponents$2((Context) obj);
             }
         }));
-        arrayList.add(LibraryVersionComponent.fromContext(ANDROID_INSTALLER, new LibraryVersionComponent.VersionExtractor() { // from class: com.google.firebase.FirebaseCommonRegistrar$$ExternalSyntheticLambda3
-            @Override // com.google.firebase.platforminfo.LibraryVersionComponent.VersionExtractor
+        arrayList.add(LibraryVersionComponent.fromContext(ANDROID_INSTALLER, new LibraryVersionComponent.VersionExtractor() {
+            @Override
             public final String extract(Object obj) {
                 return FirebaseCommonRegistrar.lambda$getComponents$3((Context) obj);
             }
@@ -65,8 +64,7 @@ public class FirebaseCommonRegistrar implements ComponentRegistrar {
         return arrayList;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ String lambda$getComponents$0(Context context) {
+    static String lambda$getComponents$0(Context context) {
         ApplicationInfo applicationInfo = context.getApplicationInfo();
         if (applicationInfo != null) {
             return String.valueOf(applicationInfo.targetSdkVersion);
@@ -74,8 +72,7 @@ public class FirebaseCommonRegistrar implements ComponentRegistrar {
         return "";
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ String lambda$getComponents$1(Context context) {
+    static String lambda$getComponents$1(Context context) {
         ApplicationInfo applicationInfo = context.getApplicationInfo();
         if (applicationInfo != null) {
             return String.valueOf(applicationInfo.minSdkVersion);
@@ -83,8 +80,7 @@ public class FirebaseCommonRegistrar implements ComponentRegistrar {
         return "";
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ String lambda$getComponents$2(Context context) {
+    static String lambda$getComponents$2(Context context) {
         if (context.getPackageManager().hasSystemFeature("android.hardware.type.television")) {
             return "tv";
         }
@@ -100,8 +96,7 @@ public class FirebaseCommonRegistrar implements ComponentRegistrar {
         return "";
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ String lambda$getComponents$3(Context context) {
+    static String lambda$getComponents$3(Context context) {
         String installerPackageName = context.getPackageManager().getInstallerPackageName(context.getPackageName());
         return installerPackageName != null ? safeValue(installerPackageName) : "";
     }

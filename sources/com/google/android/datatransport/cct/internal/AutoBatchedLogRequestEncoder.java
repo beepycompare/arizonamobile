@@ -8,7 +8,6 @@ import com.google.firebase.encoders.config.EncoderConfig;
 import com.google.firebase.remoteconfig.RemoteConfigConstants;
 import io.appmetrica.analytics.networktasks.internal.CommonUrlParts;
 import java.io.IOException;
-/* loaded from: classes4.dex */
 public final class AutoBatchedLogRequestEncoder implements Configurator {
     public static final int CODEGEN_VERSION = 2;
     public static final Configurator CONFIG = new AutoBatchedLogRequestEncoder();
@@ -16,7 +15,7 @@ public final class AutoBatchedLogRequestEncoder implements Configurator {
     private AutoBatchedLogRequestEncoder() {
     }
 
-    @Override // com.google.firebase.encoders.config.Configurator
+    @Override
     public void configure(EncoderConfig<?> encoderConfig) {
         encoderConfig.registerEncoder(BatchedLogRequest.class, BatchedLogRequestEncoder.INSTANCE);
         encoderConfig.registerEncoder(AutoValue_BatchedLogRequest.class, BatchedLogRequestEncoder.INSTANCE);
@@ -40,7 +39,6 @@ public final class AutoBatchedLogRequestEncoder implements Configurator {
         encoderConfig.registerEncoder(AutoValue_ExperimentIds.class, ExperimentIdsEncoder.INSTANCE);
     }
 
-    /* loaded from: classes4.dex */
     private static final class BatchedLogRequestEncoder implements ObjectEncoder<BatchedLogRequest> {
         static final BatchedLogRequestEncoder INSTANCE = new BatchedLogRequestEncoder();
         private static final FieldDescriptor LOGREQUEST_DESCRIPTOR = FieldDescriptor.of("logRequest");
@@ -48,13 +46,12 @@ public final class AutoBatchedLogRequestEncoder implements Configurator {
         private BatchedLogRequestEncoder() {
         }
 
-        @Override // com.google.firebase.encoders.Encoder
+        @Override
         public void encode(BatchedLogRequest batchedLogRequest, ObjectEncoderContext objectEncoderContext) throws IOException {
             objectEncoderContext.add(LOGREQUEST_DESCRIPTOR, batchedLogRequest.getLogRequests());
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class LogRequestEncoder implements ObjectEncoder<LogRequest> {
         static final LogRequestEncoder INSTANCE = new LogRequestEncoder();
         private static final FieldDescriptor REQUESTTIMEMS_DESCRIPTOR = FieldDescriptor.of("requestTimeMs");
@@ -68,7 +65,7 @@ public final class AutoBatchedLogRequestEncoder implements Configurator {
         private LogRequestEncoder() {
         }
 
-        @Override // com.google.firebase.encoders.Encoder
+        @Override
         public void encode(LogRequest logRequest, ObjectEncoderContext objectEncoderContext) throws IOException {
             objectEncoderContext.add(REQUESTTIMEMS_DESCRIPTOR, logRequest.getRequestTimeMs());
             objectEncoderContext.add(REQUESTUPTIMEMS_DESCRIPTOR, logRequest.getRequestUptimeMs());
@@ -80,7 +77,6 @@ public final class AutoBatchedLogRequestEncoder implements Configurator {
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class ClientInfoEncoder implements ObjectEncoder<ClientInfo> {
         static final ClientInfoEncoder INSTANCE = new ClientInfoEncoder();
         private static final FieldDescriptor CLIENTTYPE_DESCRIPTOR = FieldDescriptor.of("clientType");
@@ -89,14 +85,13 @@ public final class AutoBatchedLogRequestEncoder implements Configurator {
         private ClientInfoEncoder() {
         }
 
-        @Override // com.google.firebase.encoders.Encoder
+        @Override
         public void encode(ClientInfo clientInfo, ObjectEncoderContext objectEncoderContext) throws IOException {
             objectEncoderContext.add(CLIENTTYPE_DESCRIPTOR, clientInfo.getClientType());
             objectEncoderContext.add(ANDROIDCLIENTINFO_DESCRIPTOR, clientInfo.getAndroidClientInfo());
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class AndroidClientInfoEncoder implements ObjectEncoder<AndroidClientInfo> {
         static final AndroidClientInfoEncoder INSTANCE = new AndroidClientInfoEncoder();
         private static final FieldDescriptor SDKVERSION_DESCRIPTOR = FieldDescriptor.of(RemoteConfigConstants.RequestFieldKey.SDK_VERSION);
@@ -115,7 +110,7 @@ public final class AutoBatchedLogRequestEncoder implements Configurator {
         private AndroidClientInfoEncoder() {
         }
 
-        @Override // com.google.firebase.encoders.Encoder
+        @Override
         public void encode(AndroidClientInfo androidClientInfo, ObjectEncoderContext objectEncoderContext) throws IOException {
             objectEncoderContext.add(SDKVERSION_DESCRIPTOR, androidClientInfo.getSdkVersion());
             objectEncoderContext.add(MODEL_DESCRIPTOR, androidClientInfo.getModel());
@@ -132,7 +127,6 @@ public final class AutoBatchedLogRequestEncoder implements Configurator {
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class LogEventEncoder implements ObjectEncoder<LogEvent> {
         static final LogEventEncoder INSTANCE = new LogEventEncoder();
         private static final FieldDescriptor EVENTTIMEMS_DESCRIPTOR = FieldDescriptor.of("eventTimeMs");
@@ -148,7 +142,7 @@ public final class AutoBatchedLogRequestEncoder implements Configurator {
         private LogEventEncoder() {
         }
 
-        @Override // com.google.firebase.encoders.Encoder
+        @Override
         public void encode(LogEvent logEvent, ObjectEncoderContext objectEncoderContext) throws IOException {
             objectEncoderContext.add(EVENTTIMEMS_DESCRIPTOR, logEvent.getEventTimeMs());
             objectEncoderContext.add(EVENTCODE_DESCRIPTOR, logEvent.getEventCode());
@@ -162,7 +156,6 @@ public final class AutoBatchedLogRequestEncoder implements Configurator {
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class ComplianceDataEncoder implements ObjectEncoder<ComplianceData> {
         static final ComplianceDataEncoder INSTANCE = new ComplianceDataEncoder();
         private static final FieldDescriptor PRIVACYCONTEXT_DESCRIPTOR = FieldDescriptor.of("privacyContext");
@@ -171,14 +164,13 @@ public final class AutoBatchedLogRequestEncoder implements Configurator {
         private ComplianceDataEncoder() {
         }
 
-        @Override // com.google.firebase.encoders.Encoder
+        @Override
         public void encode(ComplianceData complianceData, ObjectEncoderContext objectEncoderContext) throws IOException {
             objectEncoderContext.add(PRIVACYCONTEXT_DESCRIPTOR, complianceData.getPrivacyContext());
             objectEncoderContext.add(PRODUCTIDORIGIN_DESCRIPTOR, complianceData.getProductIdOrigin());
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class ExternalPrivacyContextEncoder implements ObjectEncoder<ExternalPrivacyContext> {
         static final ExternalPrivacyContextEncoder INSTANCE = new ExternalPrivacyContextEncoder();
         private static final FieldDescriptor PREQUEST_DESCRIPTOR = FieldDescriptor.of("prequest");
@@ -186,13 +178,12 @@ public final class AutoBatchedLogRequestEncoder implements Configurator {
         private ExternalPrivacyContextEncoder() {
         }
 
-        @Override // com.google.firebase.encoders.Encoder
+        @Override
         public void encode(ExternalPrivacyContext externalPrivacyContext, ObjectEncoderContext objectEncoderContext) throws IOException {
             objectEncoderContext.add(PREQUEST_DESCRIPTOR, externalPrivacyContext.getPrequest());
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class ExternalPRequestContextEncoder implements ObjectEncoder<ExternalPRequestContext> {
         static final ExternalPRequestContextEncoder INSTANCE = new ExternalPRequestContextEncoder();
         private static final FieldDescriptor ORIGINASSOCIATEDPRODUCTID_DESCRIPTOR = FieldDescriptor.of("originAssociatedProductId");
@@ -200,13 +191,12 @@ public final class AutoBatchedLogRequestEncoder implements Configurator {
         private ExternalPRequestContextEncoder() {
         }
 
-        @Override // com.google.firebase.encoders.Encoder
+        @Override
         public void encode(ExternalPRequestContext externalPRequestContext, ObjectEncoderContext objectEncoderContext) throws IOException {
             objectEncoderContext.add(ORIGINASSOCIATEDPRODUCTID_DESCRIPTOR, externalPRequestContext.getOriginAssociatedProductId());
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class NetworkConnectionInfoEncoder implements ObjectEncoder<NetworkConnectionInfo> {
         static final NetworkConnectionInfoEncoder INSTANCE = new NetworkConnectionInfoEncoder();
         private static final FieldDescriptor NETWORKTYPE_DESCRIPTOR = FieldDescriptor.of("networkType");
@@ -215,14 +205,13 @@ public final class AutoBatchedLogRequestEncoder implements Configurator {
         private NetworkConnectionInfoEncoder() {
         }
 
-        @Override // com.google.firebase.encoders.Encoder
+        @Override
         public void encode(NetworkConnectionInfo networkConnectionInfo, ObjectEncoderContext objectEncoderContext) throws IOException {
             objectEncoderContext.add(NETWORKTYPE_DESCRIPTOR, networkConnectionInfo.getNetworkType());
             objectEncoderContext.add(MOBILESUBTYPE_DESCRIPTOR, networkConnectionInfo.getMobileSubtype());
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class ExperimentIdsEncoder implements ObjectEncoder<ExperimentIds> {
         static final ExperimentIdsEncoder INSTANCE = new ExperimentIdsEncoder();
         private static final FieldDescriptor CLEARBLOB_DESCRIPTOR = FieldDescriptor.of("clearBlob");
@@ -231,7 +220,7 @@ public final class AutoBatchedLogRequestEncoder implements Configurator {
         private ExperimentIdsEncoder() {
         }
 
-        @Override // com.google.firebase.encoders.Encoder
+        @Override
         public void encode(ExperimentIds experimentIds, ObjectEncoderContext objectEncoderContext) throws IOException {
             objectEncoderContext.add(CLEARBLOB_DESCRIPTOR, experimentIds.getClearBlob());
             objectEncoderContext.add(ENCRYPTEDBLOB_DESCRIPTOR, experimentIds.getEncryptedBlob());

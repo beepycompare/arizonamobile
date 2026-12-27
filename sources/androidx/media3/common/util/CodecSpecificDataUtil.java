@@ -21,7 +21,6 @@ import java.util.List;
 import java.util.Objects;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-/* loaded from: classes3.dex */
 public final class CodecSpecificDataUtil {
     private static final String CODEC_ID_AC4 = "ac-4";
     private static final String CODEC_ID_APV1 = "apv1";
@@ -201,9 +200,9 @@ public final class CodecSpecificDataUtil {
                                         switch (i) {
                                             case 50:
                                                 return 16384;
-                                            case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_TAG /* 51 */:
+                                            case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_TAG:
                                                 return 32768;
-                                            case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_BASELINE_TO_TOP_OF /* 52 */:
+                                            case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_BASELINE_TO_TOP_OF:
                                                 return 65536;
                                             default:
                                                 return -1;
@@ -290,7 +289,7 @@ public final class CodecSpecificDataUtil {
                                                         return 2048;
                                                     case 61:
                                                         return 4096;
-                                                    case RectListKt.BitOffsetForGesturable /* 62 */:
+                                                    case RectListKt.BitOffsetForGesturable:
                                                         return 8192;
                                                     default:
                                                         return -1;
@@ -570,142 +569,16 @@ public final class CodecSpecificDataUtil {
         return Util.formatInvariant("dvhe.%02d.%02d", Integer.valueOf(i), Integer.valueOf(i2));
     }
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    /* JADX WARN: Code restructure failed: missing block: B:61:0x00ca, code lost:
-        if (r3.equals(androidx.media3.common.util.CodecSpecificDataUtil.CODEC_ID_AC4) == false) goto L11;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static Pair<Integer, Integer> getCodecProfileAndLevel(Format format) {
-        if (format.codecs == null) {
-            return null;
-        }
-        String[] split = format.codecs.split("\\.");
-        if (MimeTypes.VIDEO_DOLBY_VISION.equals(format.sampleMimeType)) {
-            return getDolbyVisionProfileAndLevel(format.codecs, split);
-        }
-        char c = 0;
-        String str = split[0];
-        str.hashCode();
-        switch (str.hashCode()) {
-            case 2986313:
-                break;
-            case 3001066:
-                if (str.equals(CODEC_ID_APV1)) {
-                    c = 1;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 3004662:
-                if (str.equals(CODEC_ID_AV01)) {
-                    c = 2;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 3006243:
-                if (str.equals(CODEC_ID_AVC1)) {
-                    c = 3;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 3006244:
-                if (str.equals(CODEC_ID_AVC2)) {
-                    c = 4;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 3199032:
-                if (str.equals(CODEC_ID_HEV1)) {
-                    c = 5;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 3214780:
-                if (str.equals(CODEC_ID_HVC1)) {
-                    c = 6;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 3224753:
-                if (str.equals(CODEC_ID_IAMF)) {
-                    c = 7;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 3356560:
-                if (str.equals(CODEC_ID_MP4A)) {
-                    c = '\b';
-                    break;
-                }
-                c = 65535;
-                break;
-            case 3475740:
-                if (str.equals(CODEC_ID_H263)) {
-                    c = '\t';
-                    break;
-                }
-                c = 65535;
-                break;
-            case 3624515:
-                if (str.equals(CODEC_ID_VP09)) {
-                    c = '\n';
-                    break;
-                }
-                c = 65535;
-                break;
-            case 3631854:
-                if (str.equals(CODEC_ID_VVC1)) {
-                    c = 11;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 3632040:
-                if (str.equals(CODEC_ID_VVI1)) {
-                    c = '\f';
-                    break;
-                }
-                c = 65535;
-                break;
-            default:
-                c = 65535;
-                break;
-        }
-        switch (c) {
-            case 0:
-                return getAc4CodecProfileAndLevel(format.codecs, split);
-            case 1:
-                return getApvProfileAndLevel(format.codecs, split);
-            case 2:
-                return getAv1ProfileAndLevel(format.codecs, split, format.colorInfo);
-            case 3:
-            case 4:
-                return getAvcProfileAndLevel(format.codecs, split);
-            case 5:
-            case 6:
-                return getHevcProfileAndLevel(format.codecs, split, format.colorInfo);
-            case 7:
-                return getIamfCodecProfileAndLevel(format.codecs, split);
-            case '\b':
-                return getAacCodecProfileAndLevel(format.codecs, split);
-            case '\t':
-                return getH263ProfileAndLevel(format.codecs, split);
-            case '\n':
-                return getVp9ProfileAndLevel(format.codecs, split);
-            case 11:
-            case '\f':
-                return getVvcProfileAndLevel(format.codecs, split, format.colorInfo);
-            default:
-                return null;
-        }
+    public static android.util.Pair<java.lang.Integer, java.lang.Integer> getCodecProfileAndLevel(androidx.media3.common.Format r6) {
+        /*
+            Method dump skipped, instructions count: 370
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.common.util.CodecSpecificDataUtil.getCodecProfileAndLevel(androidx.media3.common.Format):android.util.Pair");
     }
 
     private static Pair<Integer, Integer> getVvcProfileAndLevel(String str, String[] strArr, ColorInfo colorInfo) {

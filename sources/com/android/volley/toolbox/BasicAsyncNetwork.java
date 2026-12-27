@@ -14,7 +14,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
-/* loaded from: classes3.dex */
 public class BasicAsyncNetwork extends AsyncNetwork {
     private final AsyncHttpStack mAsyncStack;
     private final ByteArrayPool mPool;
@@ -24,19 +23,18 @@ public class BasicAsyncNetwork extends AsyncNetwork {
         this.mPool = byteArrayPool;
     }
 
-    @Override // com.android.volley.AsyncNetwork
+    @Override
     public void setBlockingExecutor(ExecutorService executorService) {
         super.setBlockingExecutor(executorService);
         this.mAsyncStack.setBlockingExecutor(executorService);
     }
 
-    @Override // com.android.volley.AsyncNetwork
+    @Override
     public void setNonBlockingExecutor(ExecutorService executorService) {
         super.setNonBlockingExecutor(executorService);
         this.mAsyncStack.setNonBlockingExecutor(executorService);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void onRequestSucceeded(Request<?> request, long j, HttpResponse httpResponse, AsyncNetwork.OnRequestComplete onRequestComplete) {
         int statusCode = httpResponse.getStatusCode();
         List<Header> headers = httpResponse.getHeaders();
@@ -56,7 +54,6 @@ public class BasicAsyncNetwork extends AsyncNetwork {
         getBlockingExecutor().execute(new ResponseParsingTask(httpResponse.getContent(), httpResponse, request, onRequestComplete, j, headers, statusCode));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void onRequestFailed(Request<?> request, AsyncNetwork.OnRequestComplete onRequestComplete, IOException iOException, long j, HttpResponse httpResponse, byte[] bArr) {
         try {
             getBlockingExecutor().execute(new InvokeRetryPolicyTask(request, NetworkUtility.shouldRetryException(request, iOException, j, httpResponse, bArr), onRequestComplete));
@@ -65,9 +62,7 @@ public class BasicAsyncNetwork extends AsyncNetwork {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public class InvokeRetryPolicyTask<T> extends RequestTask<T> {
+    private class InvokeRetryPolicyTask<T> extends RequestTask<T> {
         final AsyncNetwork.OnRequestComplete callback;
         final Request<T> request;
         final NetworkUtility.RetryInfo retryInfo;
@@ -79,7 +74,7 @@ public class BasicAsyncNetwork extends AsyncNetwork {
             this.callback = onRequestComplete;
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             try {
                 NetworkUtility.attemptRetryOnException(this.request, this.retryInfo);
@@ -90,31 +85,30 @@ public class BasicAsyncNetwork extends AsyncNetwork {
         }
     }
 
-    @Override // com.android.volley.AsyncNetwork
+    @Override
     public void performRequest(final Request<?> request, final AsyncNetwork.OnRequestComplete onRequestComplete) {
         if (getBlockingExecutor() == null) {
             throw new IllegalStateException("mBlockingExecuter must be set before making a request");
         }
         final long elapsedRealtime = SystemClock.elapsedRealtime();
-        this.mAsyncStack.executeRequest(request, HttpHeaderParser.getCacheHeaders(request.getCacheEntry()), new AsyncHttpStack.OnRequestComplete() { // from class: com.android.volley.toolbox.BasicAsyncNetwork.1
-            @Override // com.android.volley.toolbox.AsyncHttpStack.OnRequestComplete
+        this.mAsyncStack.executeRequest(request, HttpHeaderParser.getCacheHeaders(request.getCacheEntry()), new AsyncHttpStack.OnRequestComplete() {
+            @Override
             public void onSuccess(HttpResponse httpResponse) {
                 BasicAsyncNetwork.this.onRequestSucceeded(request, elapsedRealtime, httpResponse, onRequestComplete);
             }
 
-            @Override // com.android.volley.toolbox.AsyncHttpStack.OnRequestComplete
+            @Override
             public void onAuthError(AuthFailureError authFailureError) {
                 onRequestComplete.onError(authFailureError);
             }
 
-            @Override // com.android.volley.toolbox.AsyncHttpStack.OnRequestComplete
+            @Override
             public void onError(IOException iOException) {
                 BasicAsyncNetwork.this.onRequestFailed(request, onRequestComplete, iOException, elapsedRealtime, null, null);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void onResponseRead(long j, int i, HttpResponse httpResponse, Request<?> request, AsyncNetwork.OnRequestComplete onRequestComplete, List<Header> list, byte[] bArr) {
         NetworkUtility.logSlowRequests(SystemClock.elapsedRealtime() - j, request, bArr, i);
         if (i < 200 || i > 299) {
@@ -124,9 +118,7 @@ public class BasicAsyncNetwork extends AsyncNetwork {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public class ResponseParsingTask<T> extends RequestTask<T> {
+    private class ResponseParsingTask<T> extends RequestTask<T> {
         AsyncNetwork.OnRequestComplete callback;
         HttpResponse httpResponse;
         InputStream inputStream;
@@ -146,7 +138,7 @@ public class BasicAsyncNetwork extends AsyncNetwork {
             this.statusCode = i;
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             try {
                 BasicAsyncNetwork.this.onResponseRead(this.requestStartMs, this.statusCode, this.httpResponse, this.request, this.callback, this.responseHeaders, NetworkUtility.inputStreamToBytes(this.inputStream, this.httpResponse.getContentLength(), BasicAsyncNetwork.this.mPool));
@@ -156,7 +148,6 @@ public class BasicAsyncNetwork extends AsyncNetwork {
         }
     }
 
-    /* loaded from: classes3.dex */
     public static class Builder {
         private static final int DEFAULT_POOL_SIZE = 4096;
         private AsyncHttpStack mAsyncStack;

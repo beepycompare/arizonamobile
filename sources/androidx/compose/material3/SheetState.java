@@ -21,9 +21,7 @@ import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.DefaultConstructorMarker;
-/* compiled from: SheetDefaults.kt */
 @Metadata(d1 = {"\u0000R\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0007\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0013\n\u0002\u0010\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0011\b\u0007\u0018\u0000 L2\u00020\u0001:\u0001LBU\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\f\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005\u0012\f\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005\u0012\b\b\u0002\u0010\b\u001a\u00020\t\u0012\u0014\b\u0002\u0010\n\u001a\u000e\u0012\u0004\u0012\u00020\t\u0012\u0004\u0012\u00020\u00030\u000b\u0012\b\b\u0002\u0010\f\u001a\u00020\u0003¢\u0006\u0004\b\r\u0010\u000eBC\b\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u000f\u001a\u00020\u0010\u0012\b\b\u0002\u0010\b\u001a\u00020\t\u0012\u0014\b\u0002\u0010\n\u001a\u000e\u0012\u0004\u0012\u00020\t\u0012\u0004\u0012\u00020\u00030\u000b\u0012\b\b\u0002\u0010\f\u001a\u00020\u0003¢\u0006\u0004\b\r\u0010\u0011J\u0006\u0010\u001e\u001a\u00020\u0006J\u000e\u0010#\u001a\u00020$H\u0086@¢\u0006\u0002\u0010%J\u000e\u0010&\u001a\u00020$H\u0086@¢\u0006\u0002\u0010%J\u000e\u0010'\u001a\u00020$H\u0086@¢\u0006\u0002\u0010%J\u000e\u0010(\u001a\u00020$H\u0086@¢\u0006\u0002\u0010%J0\u0010)\u001a\u00020$2\u0006\u0010\u001a\u001a\u00020\t2\f\u0010*\u001a\b\u0012\u0004\u0012\u00020\u00060+2\b\b\u0002\u0010,\u001a\u00020\u0006H\u0080@¢\u0006\u0004\b-\u0010.J\u0018\u0010/\u001a\u00020$2\u0006\u0010\u001a\u001a\u00020\tH\u0080@¢\u0006\u0004\b0\u00101J\u0018\u00102\u001a\u00020$2\u0006\u0010,\u001a\u00020\u0006H\u0080@¢\u0006\u0004\b3\u00104R\u0014\u0010\u0002\u001a\u00020\u0003X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0012\u0010\u0013R \u0010\n\u001a\u000e\u0012\u0004\u0012\u00020\t\u0012\u0004\u0012\u00020\u00030\u000bX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0014\u0010\u0015R\u0014\u0010\f\u001a\u00020\u0003X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0016\u0010\u0013R\u0011\u0010\u0017\u001a\u00020\t8F¢\u0006\u0006\u001a\u0004\b\u0018\u0010\u0019R\u0011\u0010\u001a\u001a\u00020\t8F¢\u0006\u0006\u001a\u0004\b\u001b\u0010\u0019R\u0011\u0010\u001c\u001a\u00020\u00038F¢\u0006\u0006\u001a\u0004\b\u001c\u0010\u0013R\u0011\u0010\u001d\u001a\u00020\u00038F¢\u0006\u0006\u001a\u0004\b\u001d\u0010\u0013R\u0011\u0010\u001f\u001a\u00020\u00038F¢\u0006\u0006\u001a\u0004\b \u0010\u0013R\u0011\u0010!\u001a\u00020\u00038F¢\u0006\u0006\u001a\u0004\b\"\u0010\u0013R \u00105\u001a\b\u0012\u0004\u0012\u00020\u000606X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b7\u00108\"\u0004\b9\u0010:R \u0010;\u001a\b\u0012\u0004\u0012\u00020\t0<X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b=\u0010>\"\u0004\b?\u0010@R\u0014\u0010A\u001a\u00020\u00068@X\u0080\u0004¢\u0006\u0006\u001a\u0004\bB\u0010CR \u0010D\u001a\b\u0012\u0004\u0012\u00020\u00060+X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bE\u0010F\"\u0004\bG\u0010HR \u0010I\u001a\b\u0012\u0004\u0012\u00020\u00060+X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bJ\u0010F\"\u0004\bK\u0010H¨\u0006M"}, d2 = {"Landroidx/compose/material3/SheetState;", "", "skipPartiallyExpanded", "", "positionalThreshold", "Lkotlin/Function0;", "", "velocityThreshold", "initialValue", "Landroidx/compose/material3/SheetValue;", "confirmValueChange", "Lkotlin/Function1;", "skipHiddenState", "<init>", "(ZLkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroidx/compose/material3/SheetValue;Lkotlin/jvm/functions/Function1;Z)V", "density", "Landroidx/compose/ui/unit/Density;", "(ZLandroidx/compose/ui/unit/Density;Landroidx/compose/material3/SheetValue;Lkotlin/jvm/functions/Function1;Z)V", "getSkipPartiallyExpanded$material3", "()Z", "getConfirmValueChange$material3", "()Lkotlin/jvm/functions/Function1;", "getSkipHiddenState$material3", "currentValue", "getCurrentValue", "()Landroidx/compose/material3/SheetValue;", "targetValue", "getTargetValue", "isVisible", "isAnimationRunning", "requireOffset", "hasExpandedState", "getHasExpandedState", "hasPartiallyExpandedState", "getHasPartiallyExpandedState", "expand", "", "(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "partialExpand", "show", "hide", "animateTo", "animationSpec", "Landroidx/compose/animation/core/FiniteAnimationSpec;", "velocity", "animateTo$material3", "(Landroidx/compose/material3/SheetValue;Landroidx/compose/animation/core/FiniteAnimationSpec;FLkotlin/coroutines/Continuation;)Ljava/lang/Object;", "snapTo", "snapTo$material3", "(Landroidx/compose/material3/SheetValue;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "settle", "settle$material3", "(FLkotlin/coroutines/Continuation;)Ljava/lang/Object;", "anchoredDraggableMotionSpec", "Landroidx/compose/animation/core/AnimationSpec;", "getAnchoredDraggableMotionSpec$material3", "()Landroidx/compose/animation/core/AnimationSpec;", "setAnchoredDraggableMotionSpec$material3", "(Landroidx/compose/animation/core/AnimationSpec;)V", "anchoredDraggableState", "Landroidx/compose/material3/internal/AnchoredDraggableState;", "getAnchoredDraggableState$material3", "()Landroidx/compose/material3/internal/AnchoredDraggableState;", "setAnchoredDraggableState$material3", "(Landroidx/compose/material3/internal/AnchoredDraggableState;)V", TypedValues.CycleType.S_WAVE_OFFSET, "getOffset$material3", "()F", "showMotionSpec", "getShowMotionSpec$material3", "()Landroidx/compose/animation/core/FiniteAnimationSpec;", "setShowMotionSpec$material3", "(Landroidx/compose/animation/core/FiniteAnimationSpec;)V", "hideMotionSpec", "getHideMotionSpec$material3", "setHideMotionSpec$material3", "Companion", "material3"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class SheetState {
     public static final int $stable = 0;
     public static final Companion Companion = new Companion(null);
@@ -35,17 +33,14 @@ public final class SheetState {
     private final boolean skipHiddenState;
     private final boolean skipPartiallyExpanded;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean _init_$lambda$0(SheetValue sheetValue) {
+    static final boolean _init_$lambda$0(SheetValue sheetValue) {
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean _init_$lambda$7(SheetValue sheetValue) {
+    static final boolean _init_$lambda$7(SheetValue sheetValue) {
         return true;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public SheetState(boolean z, final Function0<Float> function0, Function0<Float> function02, SheetValue sheetValue, Function1<? super SheetValue, Boolean> function1, boolean z2) {
         AnimationSpec<Float> animationSpec;
         this.skipPartiallyExpanded = z;
@@ -59,8 +54,8 @@ public final class SheetState {
         }
         animationSpec = SheetDefaultsKt.BottomSheetAnimationSpec;
         this.anchoredDraggableMotionSpec = animationSpec;
-        this.anchoredDraggableState = new AnchoredDraggableState<>(sheetValue, new Function1() { // from class: androidx.compose.material3.SheetState$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        this.anchoredDraggableState = new AnchoredDraggableState<>(sheetValue, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 float floatValue;
                 Function0 function03 = Function0.this;
@@ -68,8 +63,8 @@ public final class SheetState {
                 floatValue = ((Number) function03.invoke()).floatValue();
                 return Float.valueOf(floatValue);
             }
-        }, function02, new Function0() { // from class: androidx.compose.material3.SheetState$$ExternalSyntheticLambda1
-            @Override // kotlin.jvm.functions.Function0
+        }, function02, new Function0() {
+            @Override
             public final Object invoke() {
                 AnimationSpec animationSpec2;
                 animationSpec2 = SheetState.this.anchoredDraggableMotionSpec;
@@ -84,9 +79,9 @@ public final class SheetState {
         return this.skipPartiallyExpanded;
     }
 
-    public /* synthetic */ SheetState(boolean z, Function0 function0, Function0 function02, SheetValue sheetValue, Function1 function1, boolean z2, int i, DefaultConstructorMarker defaultConstructorMarker) {
-        this(z, function0, function02, (i & 8) != 0 ? SheetValue.Hidden : sheetValue, (i & 16) != 0 ? new Function1() { // from class: androidx.compose.material3.SheetState$$ExternalSyntheticLambda2
-            @Override // kotlin.jvm.functions.Function1
+    public SheetState(boolean z, Function0 function0, Function0 function02, SheetValue sheetValue, Function1 function1, boolean z2, int i, DefaultConstructorMarker defaultConstructorMarker) {
+        this(z, function0, function02, (i & 8) != 0 ? SheetValue.Hidden : sheetValue, (i & 16) != 0 ? new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return Boolean.valueOf(SheetState._init_$lambda$0((SheetValue) obj));
             }
@@ -168,7 +163,7 @@ public final class SheetState {
         return Unit.INSTANCE;
     }
 
-    public static /* synthetic */ Object animateTo$material3$default(SheetState sheetState, SheetValue sheetValue, FiniteAnimationSpec finiteAnimationSpec, float f, Continuation continuation, int i, Object obj) {
+    public static Object animateTo$material3$default(SheetState sheetState, SheetValue sheetValue, FiniteAnimationSpec finiteAnimationSpec, float f, Continuation continuation, int i, Object obj) {
         if ((i & 4) != 0) {
             f = sheetState.anchoredDraggableState.getLastVelocity();
         }
@@ -226,11 +221,9 @@ public final class SheetState {
         this.hideMotionSpec = finiteAnimationSpec;
     }
 
-    /* compiled from: SheetDefaults.kt */
     @Metadata(d1 = {"\u0000:\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0007\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003JR\u0010\u0004\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u00070\u00052\u0006\u0010\b\u001a\u00020\t2\f\u0010\n\u001a\b\u0012\u0004\u0012\u00020\f0\u000b2\f\u0010\r\u001a\b\u0012\u0004\u0012\u00020\f0\u000b2\u0012\u0010\u000e\u001a\u000e\u0012\u0004\u0012\u00020\u0007\u0012\u0004\u0012\u00020\t0\u000f2\u0006\u0010\u0010\u001a\u00020\tJ@\u0010\u0004\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u00070\u00052\u0006\u0010\b\u001a\u00020\t2\u0012\u0010\u000e\u001a\u000e\u0012\u0004\u0012\u00020\u0007\u0012\u0004\u0012\u00020\t0\u000f2\u0006\u0010\u0011\u001a\u00020\u00122\u0006\u0010\u0010\u001a\u00020\tH\u0007¨\u0006\u0013"}, d2 = {"Landroidx/compose/material3/SheetState$Companion;", "", "<init>", "()V", "Saver", "Landroidx/compose/runtime/saveable/Saver;", "Landroidx/compose/material3/SheetState;", "Landroidx/compose/material3/SheetValue;", "skipPartiallyExpanded", "", "positionalThreshold", "Lkotlin/Function0;", "", "velocityThreshold", "confirmValueChange", "Lkotlin/Function1;", "skipHiddenState", "density", "Landroidx/compose/ui/unit/Density;", "material3"}, k = 1, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
@@ -238,38 +231,37 @@ public final class SheetState {
         }
 
         public final Saver<SheetState, SheetValue> Saver(final boolean z, final Function0<Float> function0, final Function0<Float> function02, final Function1<? super SheetValue, Boolean> function1, final boolean z2) {
-            return SaverKt.Saver(new Function2() { // from class: androidx.compose.material3.SheetState$Companion$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function2
+            return SaverKt.Saver(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     SheetValue currentValue;
                     SaverScope saverScope = (SaverScope) obj;
                     currentValue = ((SheetState) obj2).getCurrentValue();
                     return currentValue;
                 }
-            }, new Function1() { // from class: androidx.compose.material3.SheetState$Companion$$ExternalSyntheticLambda1
-                @Override // kotlin.jvm.functions.Function1
+            }, new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return SheetState.Companion.Saver$lambda$1(z, function0, function02, function1, z2, (SheetValue) obj);
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static final SheetState Saver$lambda$1(boolean z, Function0 function0, Function0 function02, Function1 function1, boolean z2, SheetValue sheetValue) {
+        static final SheetState Saver$lambda$1(boolean z, Function0 function0, Function0 function02, Function1 function1, boolean z2, SheetValue sheetValue) {
             return new SheetState(z, function0, function02, sheetValue, function1, z2);
         }
 
         @Deprecated(level = DeprecationLevel.HIDDEN, message = "Maintained for binary compatibility.")
-        public final /* synthetic */ Saver Saver(boolean z, Function1 function1, final Density density, boolean z2) {
-            return Saver(z, new Function0() { // from class: androidx.compose.material3.SheetState$Companion$$ExternalSyntheticLambda2
-                @Override // kotlin.jvm.functions.Function0
+        public final Saver Saver(boolean z, Function1 function1, final Density density, boolean z2) {
+            return Saver(z, new Function0() {
+                @Override
                 public final Object invoke() {
                     float mo434toPx0680j_4;
                     mo434toPx0680j_4 = Density.this.mo434toPx0680j_4(BottomSheetDefaults.INSTANCE.m2193getPositionalThresholdD9Ej5fM$material3());
                     return Float.valueOf(mo434toPx0680j_4);
                 }
-            }, new Function0() { // from class: androidx.compose.material3.SheetState$Companion$$ExternalSyntheticLambda3
-                @Override // kotlin.jvm.functions.Function0
+            }, new Function0() {
+                @Override
                 public final Object invoke() {
                     float mo434toPx0680j_4;
                     mo434toPx0680j_4 = Density.this.mo434toPx0680j_4(BottomSheetDefaults.INSTANCE.m2196getVelocityThresholdD9Ej5fM$material3());
@@ -279,9 +271,9 @@ public final class SheetState {
         }
     }
 
-    public /* synthetic */ SheetState(boolean z, Density density, SheetValue sheetValue, Function1 function1, boolean z2, int i, DefaultConstructorMarker defaultConstructorMarker) {
-        this(z, density, (i & 4) != 0 ? SheetValue.Hidden : sheetValue, (i & 8) != 0 ? new Function1() { // from class: androidx.compose.material3.SheetState$$ExternalSyntheticLambda3
-            @Override // kotlin.jvm.functions.Function1
+    public SheetState(boolean z, Density density, SheetValue sheetValue, Function1 function1, boolean z2, int i, DefaultConstructorMarker defaultConstructorMarker) {
+        this(z, density, (i & 4) != 0 ? SheetValue.Hidden : sheetValue, (i & 8) != 0 ? new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return Boolean.valueOf(SheetState._init_$lambda$7((SheetValue) obj));
             }
@@ -289,16 +281,16 @@ public final class SheetState {
     }
 
     @Deprecated(level = DeprecationLevel.HIDDEN, message = "Maintained for binary compatibility.")
-    public /* synthetic */ SheetState(boolean z, final Density density, SheetValue sheetValue, Function1 function1, boolean z2) {
-        this(z, new Function0() { // from class: androidx.compose.material3.SheetState$$ExternalSyntheticLambda4
-            @Override // kotlin.jvm.functions.Function0
+    public SheetState(boolean z, final Density density, SheetValue sheetValue, Function1 function1, boolean z2) {
+        this(z, new Function0() {
+            @Override
             public final Object invoke() {
                 float mo434toPx0680j_4;
                 mo434toPx0680j_4 = Density.this.mo434toPx0680j_4(BottomSheetDefaults.INSTANCE.m2193getPositionalThresholdD9Ej5fM$material3());
                 return Float.valueOf(mo434toPx0680j_4);
             }
-        }, new Function0() { // from class: androidx.compose.material3.SheetState$$ExternalSyntheticLambda5
-            @Override // kotlin.jvm.functions.Function0
+        }, new Function0() {
+            @Override
             public final Object invoke() {
                 float mo434toPx0680j_4;
                 mo434toPx0680j_4 = Density.this.mo434toPx0680j_4(BottomSheetDefaults.INSTANCE.m2196getVelocityThresholdD9Ej5fM$material3());

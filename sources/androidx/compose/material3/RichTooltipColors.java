@@ -3,9 +3,7 @@ package androidx.compose.material3;
 import androidx.compose.ui.graphics.Color;
 import kotlin.Metadata;
 import kotlin.jvm.internal.DefaultConstructorMarker;
-/* compiled from: Tooltip.kt */
 @Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u000f\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\b\u0007\u0018\u00002\u00020\u0001B'\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0003\u0012\u0006\u0010\u0006\u001a\u00020\u0003¢\u0006\u0004\b\u0007\u0010\bJ5\u0010\u000f\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u00032\b\b\u0002\u0010\u0006\u001a\u00020\u0003¢\u0006\u0004\b\u0010\u0010\u0011J\u0013\u0010\u0012\u001a\u00020\u00132\b\u0010\u0014\u001a\u0004\u0018\u00010\u0001H\u0096\u0002J\b\u0010\u0015\u001a\u00020\u0016H\u0016R\u0013\u0010\u0002\u001a\u00020\u0003¢\u0006\n\n\u0002\u0010\u000b\u001a\u0004\b\t\u0010\nR\u0013\u0010\u0004\u001a\u00020\u0003¢\u0006\n\n\u0002\u0010\u000b\u001a\u0004\b\f\u0010\nR\u0013\u0010\u0005\u001a\u00020\u0003¢\u0006\n\n\u0002\u0010\u000b\u001a\u0004\b\r\u0010\nR\u0013\u0010\u0006\u001a\u00020\u0003¢\u0006\n\n\u0002\u0010\u000b\u001a\u0004\b\u000e\u0010\n¨\u0006\u0017"}, d2 = {"Landroidx/compose/material3/RichTooltipColors;", "", "containerColor", "Landroidx/compose/ui/graphics/Color;", "contentColor", "titleContentColor", "actionContentColor", "<init>", "(JJJJLkotlin/jvm/internal/DefaultConstructorMarker;)V", "getContainerColor-0d7_KjU", "()J", "J", "getContentColor-0d7_KjU", "getTitleContentColor-0d7_KjU", "getActionContentColor-0d7_KjU", "copy", "copy-jRlVdoo", "(JJJJ)Landroidx/compose/material3/RichTooltipColors;", "equals", "", "other", "hashCode", "", "material3"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class RichTooltipColors {
     public static final int $stable = 0;
     private final long actionContentColor;
@@ -13,7 +11,7 @@ public final class RichTooltipColors {
     private final long contentColor;
     private final long titleContentColor;
 
-    public /* synthetic */ RichTooltipColors(long j, long j2, long j3, long j4, DefaultConstructorMarker defaultConstructorMarker) {
+    public RichTooltipColors(long j, long j2, long j3, long j4, DefaultConstructorMarker defaultConstructorMarker) {
         this(j, j2, j3, j4);
     }
 
@@ -24,28 +22,23 @@ public final class RichTooltipColors {
         this.actionContentColor = j4;
     }
 
-    /* renamed from: getContainerColor-0d7_KjU  reason: not valid java name */
     public final long m2842getContainerColor0d7_KjU() {
         return this.containerColor;
     }
 
-    /* renamed from: getContentColor-0d7_KjU  reason: not valid java name */
     public final long m2843getContentColor0d7_KjU() {
         return this.contentColor;
     }
 
-    /* renamed from: getTitleContentColor-0d7_KjU  reason: not valid java name */
     public final long m2844getTitleContentColor0d7_KjU() {
         return this.titleContentColor;
     }
 
-    /* renamed from: getActionContentColor-0d7_KjU  reason: not valid java name */
     public final long m2841getActionContentColor0d7_KjU() {
         return this.actionContentColor;
     }
 
-    /* renamed from: copy-jRlVdoo$default  reason: not valid java name */
-    public static /* synthetic */ RichTooltipColors m2839copyjRlVdoo$default(RichTooltipColors richTooltipColors, long j, long j2, long j3, long j4, int i, Object obj) {
+    public static RichTooltipColors m2839copyjRlVdoo$default(RichTooltipColors richTooltipColors, long j, long j2, long j3, long j4, int i, Object obj) {
         if ((i & 1) != 0) {
             j = richTooltipColors.containerColor;
         }
@@ -60,7 +53,6 @@ public final class RichTooltipColors {
         return richTooltipColors.m2840copyjRlVdoo(j5, j6, j3, (i & 8) != 0 ? richTooltipColors.actionContentColor : j4);
     }
 
-    /* renamed from: copy-jRlVdoo  reason: not valid java name */
     public final RichTooltipColors m2840copyjRlVdoo(long j, long j2, long j3, long j4) {
         return new RichTooltipColors(j != 16 ? j : this.containerColor, j2 != 16 ? j2 : this.contentColor, j3 != 16 ? j3 : this.titleContentColor, j4 != 16 ? j4 : this.actionContentColor, null);
     }

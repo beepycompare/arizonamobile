@@ -11,32 +11,29 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes2.dex */
-public class FragmentStore {
+class FragmentStore {
     private static final String TAG = "FragmentManager";
     private FragmentManagerViewModel mNonConfig;
     private final ArrayList<Fragment> mAdded = new ArrayList<>();
     private final HashMap<String, FragmentStateManager> mActive = new HashMap<>();
     private final HashMap<String, Bundle> mSavedState = new HashMap<>();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setNonConfig(FragmentManagerViewModel fragmentManagerViewModel) {
+    FragmentStore() {
+    }
+
+    void setNonConfig(FragmentManagerViewModel fragmentManagerViewModel) {
         this.mNonConfig = fragmentManagerViewModel;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public FragmentManagerViewModel getNonConfig() {
+    FragmentManagerViewModel getNonConfig() {
         return this.mNonConfig;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void resetActiveFragments() {
+    void resetActiveFragments() {
         this.mActive.clear();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void restoreAddedFragments(List<String> list) {
+    void restoreAddedFragments(List<String> list) {
         this.mAdded.clear();
         if (list != null) {
             for (String str : list) {
@@ -52,8 +49,7 @@ public class FragmentStore {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void makeActive(FragmentStateManager fragmentStateManager) {
+    void makeActive(FragmentStateManager fragmentStateManager) {
         Fragment fragment = fragmentStateManager.getFragment();
         if (containsActiveFragment(fragment.mWho)) {
             return;
@@ -74,8 +70,7 @@ public class FragmentStore {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void addFragment(Fragment fragment) {
+    void addFragment(Fragment fragment) {
         if (this.mAdded.contains(fragment)) {
             throw new IllegalStateException("Fragment already added: " + fragment);
         }
@@ -85,8 +80,7 @@ public class FragmentStore {
         fragment.mAdded = true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void dispatchStateChange(int i) {
+    void dispatchStateChange(int i) {
         for (FragmentStateManager fragmentStateManager : this.mActive.values()) {
             if (fragmentStateManager != null) {
                 fragmentStateManager.setFragmentManagerState(i);
@@ -94,8 +88,7 @@ public class FragmentStore {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void moveToExpectedState() {
+    void moveToExpectedState() {
         Iterator<Fragment> it = this.mAdded.iterator();
         while (it.hasNext()) {
             FragmentStateManager fragmentStateManager = this.mActive.get(it.next().mWho);
@@ -117,16 +110,14 @@ public class FragmentStore {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void removeFragment(Fragment fragment) {
+    void removeFragment(Fragment fragment) {
         synchronized (this.mAdded) {
             this.mAdded.remove(fragment);
         }
         fragment.mAdded = false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void makeInactive(FragmentStateManager fragmentStateManager) {
+    void makeInactive(FragmentStateManager fragmentStateManager) {
         Fragment fragment = fragmentStateManager.getFragment();
         if (fragment.mRetainInstance) {
             this.mNonConfig.removeRetainedFragment(fragment);
@@ -136,18 +127,15 @@ public class FragmentStore {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void burpActive() {
+    void burpActive() {
         this.mActive.values().removeAll(Collections.singleton(null));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Bundle getSavedState(String str) {
+    Bundle getSavedState(String str) {
         return this.mSavedState.get(str);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Bundle setSavedState(String str, Bundle bundle) {
+    Bundle setSavedState(String str, Bundle bundle) {
         HashMap<String, Bundle> hashMap = this.mSavedState;
         if (bundle != null) {
             return hashMap.put(str, bundle);
@@ -155,19 +143,16 @@ public class FragmentStore {
         return hashMap.remove(str);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void restoreSaveState(HashMap<String, Bundle> hashMap) {
+    void restoreSaveState(HashMap<String, Bundle> hashMap) {
         this.mSavedState.clear();
         this.mSavedState.putAll(hashMap);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public HashMap<String, Bundle> getAllSavedState() {
+    HashMap<String, Bundle> getAllSavedState() {
         return this.mSavedState;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ArrayList<String> saveActiveFragments() {
+    ArrayList<String> saveActiveFragments() {
         ArrayList<String> arrayList = new ArrayList<>(this.mActive.size());
         for (FragmentStateManager fragmentStateManager : this.mActive.values()) {
             if (fragmentStateManager != null) {
@@ -182,8 +167,7 @@ public class FragmentStore {
         return arrayList;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ArrayList<String> saveAddedFragments() {
+    ArrayList<String> saveAddedFragments() {
         synchronized (this.mAdded) {
             if (this.mAdded.isEmpty()) {
                 return null;
@@ -201,8 +185,7 @@ public class FragmentStore {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public List<FragmentStateManager> getActiveFragmentStateManagers() {
+    List<FragmentStateManager> getActiveFragmentStateManagers() {
         ArrayList arrayList = new ArrayList();
         for (FragmentStateManager fragmentStateManager : this.mActive.values()) {
             if (fragmentStateManager != null) {
@@ -212,8 +195,7 @@ public class FragmentStore {
         return arrayList;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public List<Fragment> getFragments() {
+    List<Fragment> getFragments() {
         ArrayList arrayList;
         if (this.mAdded.isEmpty()) {
             return Collections.emptyList();
@@ -224,8 +206,7 @@ public class FragmentStore {
         return arrayList;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public List<Fragment> getActiveFragments() {
+    List<Fragment> getActiveFragments() {
         ArrayList arrayList = new ArrayList();
         for (FragmentStateManager fragmentStateManager : this.mActive.values()) {
             if (fragmentStateManager != null) {
@@ -237,13 +218,11 @@ public class FragmentStore {
         return arrayList;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getActiveFragmentCount() {
+    int getActiveFragmentCount() {
         return this.mActive.size();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Fragment findFragmentById(int i) {
+    Fragment findFragmentById(int i) {
         for (int size = this.mAdded.size() - 1; size >= 0; size--) {
             Fragment fragment = this.mAdded.get(size);
             if (fragment != null && fragment.mFragmentId == i) {
@@ -261,8 +240,7 @@ public class FragmentStore {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Fragment findFragmentByTag(String str) {
+    Fragment findFragmentByTag(String str) {
         if (str != null) {
             for (int size = this.mAdded.size() - 1; size >= 0; size--) {
                 Fragment fragment = this.mAdded.get(size);
@@ -285,18 +263,15 @@ public class FragmentStore {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean containsActiveFragment(String str) {
+    boolean containsActiveFragment(String str) {
         return this.mActive.get(str) != null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public FragmentStateManager getFragmentStateManager(String str) {
+    FragmentStateManager getFragmentStateManager(String str) {
         return this.mActive.get(str);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Fragment findFragmentByWho(String str) {
+    Fragment findFragmentByWho(String str) {
         Fragment findFragmentByWho;
         for (FragmentStateManager fragmentStateManager : this.mActive.values()) {
             if (fragmentStateManager != null && (findFragmentByWho = fragmentStateManager.getFragment().findFragmentByWho(str)) != null) {
@@ -306,8 +281,7 @@ public class FragmentStore {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Fragment findActiveFragment(String str) {
+    Fragment findActiveFragment(String str) {
         FragmentStateManager fragmentStateManager = this.mActive.get(str);
         if (fragmentStateManager != null) {
             return fragmentStateManager.getFragment();
@@ -315,8 +289,7 @@ public class FragmentStore {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int findFragmentIndexInContainer(Fragment fragment) {
+    int findFragmentIndexInContainer(Fragment fragment) {
         ViewGroup viewGroup = fragment.mContainer;
         if (viewGroup == null) {
             return -1;
@@ -340,8 +313,7 @@ public class FragmentStore {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void dump(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
+    void dump(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
         String str2 = str + "    ";
         if (!this.mActive.isEmpty()) {
             printWriter.print(str);

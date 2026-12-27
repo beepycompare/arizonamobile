@@ -10,10 +10,9 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public abstract class AbstractService implements Service {
-    private static final ListenerCallQueue.Event<Service.Listener> STARTING_EVENT = new ListenerCallQueue.Event<Service.Listener>() { // from class: com.google.common.util.concurrent.AbstractService.1
-        @Override // com.google.common.util.concurrent.ListenerCallQueue.Event
+    private static final ListenerCallQueue.Event<Service.Listener> STARTING_EVENT = new ListenerCallQueue.Event<Service.Listener>() {
+        @Override
         public void call(Service.Listener listener) {
             listener.starting();
         }
@@ -22,8 +21,8 @@ public abstract class AbstractService implements Service {
             return "starting()";
         }
     };
-    private static final ListenerCallQueue.Event<Service.Listener> RUNNING_EVENT = new ListenerCallQueue.Event<Service.Listener>() { // from class: com.google.common.util.concurrent.AbstractService.2
-        @Override // com.google.common.util.concurrent.ListenerCallQueue.Event
+    private static final ListenerCallQueue.Event<Service.Listener> RUNNING_EVENT = new ListenerCallQueue.Event<Service.Listener>() {
+        @Override
         public void call(Service.Listener listener) {
             listener.running();
         }
@@ -54,8 +53,8 @@ public abstract class AbstractService implements Service {
     protected abstract void doStop();
 
     private static ListenerCallQueue.Event<Service.Listener> terminatedEvent(final Service.State from) {
-        return new ListenerCallQueue.Event<Service.Listener>() { // from class: com.google.common.util.concurrent.AbstractService.3
-            @Override // com.google.common.util.concurrent.ListenerCallQueue.Event
+        return new ListenerCallQueue.Event<Service.Listener>() {
+            @Override
             public void call(Service.Listener listener) {
                 listener.terminated(Service.State.this);
             }
@@ -67,8 +66,8 @@ public abstract class AbstractService implements Service {
     }
 
     private static ListenerCallQueue.Event<Service.Listener> stoppingEvent(final Service.State from) {
-        return new ListenerCallQueue.Event<Service.Listener>() { // from class: com.google.common.util.concurrent.AbstractService.4
-            @Override // com.google.common.util.concurrent.ListenerCallQueue.Event
+        return new ListenerCallQueue.Event<Service.Listener>() {
+            @Override
             public void call(Service.Listener listener) {
                 listener.stopping(Service.State.this);
             }
@@ -79,55 +78,54 @@ public abstract class AbstractService implements Service {
         };
     }
 
-    /* loaded from: classes4.dex */
     private final class IsStartableGuard extends Monitor.Guard {
         IsStartableGuard() {
             super(AbstractService.this.monitor);
         }
 
-        @Override // com.google.common.util.concurrent.Monitor.Guard
+        @Override
         public boolean isSatisfied() {
             return AbstractService.this.state() == Service.State.NEW;
         }
     }
 
-    /* loaded from: classes4.dex */
     private final class IsStoppableGuard extends Monitor.Guard {
         IsStoppableGuard() {
             super(AbstractService.this.monitor);
         }
 
-        @Override // com.google.common.util.concurrent.Monitor.Guard
+        @Override
         public boolean isSatisfied() {
             return AbstractService.this.state().compareTo(Service.State.RUNNING) <= 0;
         }
     }
 
-    /* loaded from: classes4.dex */
     private final class HasReachedRunningGuard extends Monitor.Guard {
         HasReachedRunningGuard() {
             super(AbstractService.this.monitor);
         }
 
-        @Override // com.google.common.util.concurrent.Monitor.Guard
+        @Override
         public boolean isSatisfied() {
             return AbstractService.this.state().compareTo(Service.State.RUNNING) >= 0;
         }
     }
 
-    /* loaded from: classes4.dex */
     private final class IsStoppedGuard extends Monitor.Guard {
         IsStoppedGuard() {
             super(AbstractService.this.monitor);
         }
 
-        @Override // com.google.common.util.concurrent.Monitor.Guard
+        @Override
         public boolean isSatisfied() {
             return AbstractService.this.state().compareTo(Service.State.TERMINATED) >= 0;
         }
     }
 
-    @Override // com.google.common.util.concurrent.Service
+    protected AbstractService() {
+    }
+
+    @Override
     public final Service startAsync() {
         if (this.monitor.enterIf(this.isStartable)) {
             try {
@@ -145,7 +143,7 @@ public abstract class AbstractService implements Service {
         throw new IllegalStateException("Service " + this + " has already been started");
     }
 
-    @Override // com.google.common.util.concurrent.Service
+    @Override
     public final Service stopAsync() {
         if (this.monitor.enterIf(this.isStoppable)) {
             try {
@@ -181,11 +179,8 @@ public abstract class AbstractService implements Service {
         return this;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: com.google.common.util.concurrent.AbstractService$6  reason: invalid class name */
-    /* loaded from: classes4.dex */
-    public static /* synthetic */ class AnonymousClass6 {
-        static final /* synthetic */ int[] $SwitchMap$com$google$common$util$concurrent$Service$State;
+    static class AnonymousClass6 {
+        static final int[] $SwitchMap$com$google$common$util$concurrent$Service$State;
 
         static {
             int[] iArr = new int[Service.State.values().length];
@@ -217,7 +212,7 @@ public abstract class AbstractService implements Service {
         }
     }
 
-    @Override // com.google.common.util.concurrent.Service
+    @Override
     public final void awaitRunning() {
         this.monitor.enterWhenUninterruptibly(this.hasReachedRunning);
         try {
@@ -227,7 +222,7 @@ public abstract class AbstractService implements Service {
         }
     }
 
-    @Override // com.google.common.util.concurrent.Service
+    @Override
     public final void awaitRunning(long timeout, TimeUnit unit) throws TimeoutException {
         if (this.monitor.enterWhenUninterruptibly(this.hasReachedRunning, timeout, unit)) {
             try {
@@ -240,7 +235,7 @@ public abstract class AbstractService implements Service {
         throw new TimeoutException("Timed out waiting for " + this + " to reach the RUNNING state.");
     }
 
-    @Override // com.google.common.util.concurrent.Service
+    @Override
     public final void awaitTerminated() {
         this.monitor.enterWhenUninterruptibly(this.isStopped);
         try {
@@ -250,7 +245,7 @@ public abstract class AbstractService implements Service {
         }
     }
 
-    @Override // com.google.common.util.concurrent.Service
+    @Override
     public final void awaitTerminated(long timeout, TimeUnit unit) throws TimeoutException {
         if (this.monitor.enterWhenUninterruptibly(this.isStopped, timeout, unit)) {
             try {
@@ -273,8 +268,7 @@ public abstract class AbstractService implements Service {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void notifyStarted() {
+    protected final void notifyStarted() {
         this.monitor.enter();
         try {
             if (this.snapshot.state != Service.State.STARTING) {
@@ -295,8 +289,7 @@ public abstract class AbstractService implements Service {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void notifyStopped() {
+    protected final void notifyStopped() {
         this.monitor.enter();
         try {
             Service.State state = state();
@@ -318,8 +311,7 @@ public abstract class AbstractService implements Service {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void notifyFailed(Throwable cause) {
+    protected final void notifyFailed(Throwable cause) {
         Preconditions.checkNotNull(cause);
         this.monitor.enter();
         try {
@@ -340,22 +332,22 @@ public abstract class AbstractService implements Service {
         }
     }
 
-    @Override // com.google.common.util.concurrent.Service
+    @Override
     public final boolean isRunning() {
         return state() == Service.State.RUNNING;
     }
 
-    @Override // com.google.common.util.concurrent.Service
+    @Override
     public final Service.State state() {
         return this.snapshot.externalState();
     }
 
-    @Override // com.google.common.util.concurrent.Service
+    @Override
     public final Throwable failureCause() {
         return this.snapshot.failureCause();
     }
 
-    @Override // com.google.common.util.concurrent.Service
+    @Override
     public final void addListener(Service.Listener listener, Executor executor) {
         this.listeners.addListener(listener, executor);
     }
@@ -412,14 +404,14 @@ public abstract class AbstractService implements Service {
     }
 
     private void enqueueFailedEvent(final Service.State from, final Throwable cause) {
-        this.listeners.enqueue(new ListenerCallQueue.Event<Service.Listener>(this) { // from class: com.google.common.util.concurrent.AbstractService.5
-            final /* synthetic */ AbstractService this$0;
+        this.listeners.enqueue(new ListenerCallQueue.Event<Service.Listener>(this) {
+            final AbstractService this$0;
 
             {
                 this.this$0 = this;
             }
 
-            @Override // com.google.common.util.concurrent.ListenerCallQueue.Event
+            @Override
             public void call(Service.Listener listener) {
                 listener.failed(from, cause);
             }
@@ -430,9 +422,7 @@ public abstract class AbstractService implements Service {
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class StateSnapshot {
+    private static final class StateSnapshot {
         @CheckForNull
         final Throwable failure;
         final boolean shutdownWhenStartupFinishes;

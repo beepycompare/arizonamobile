@@ -18,7 +18,6 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableWindowTimed<T> extends AbstractFlowableWithUpstream<T, Flowable<T>> {
     final int bufferSize;
     final long maxSize;
@@ -39,7 +38,7 @@ public final class FlowableWindowTimed<T> extends AbstractFlowableWithUpstream<T
         this.restartTimerOnMaxSize = z;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super Flowable<T>> subscriber) {
         SerializedSubscriber serializedSubscriber = new SerializedSubscriber(subscriber);
         if (this.timespan == this.timeskip) {
@@ -54,7 +53,6 @@ public final class FlowableWindowTimed<T> extends AbstractFlowableWithUpstream<T
         this.source.subscribe((FlowableSubscriber) new WindowSkipSubscriber(serializedSubscriber, this.timespan, this.timeskip, this.unit, this.scheduler.createWorker(), this.bufferSize));
     }
 
-    /* loaded from: classes5.dex */
     static final class WindowExactUnboundedSubscriber<T> extends QueueDrainSubscriber<T, Object, Flowable<T>> implements FlowableSubscriber<T>, Subscription, Runnable {
         static final Object NEXT = new Object();
         final int bufferSize;
@@ -75,7 +73,7 @@ public final class FlowableWindowTimed<T> extends AbstractFlowableWithUpstream<T
             this.bufferSize = i;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
@@ -106,7 +104,7 @@ public final class FlowableWindowTimed<T> extends AbstractFlowableWithUpstream<T
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             if (this.terminated) {
                 return;
@@ -125,7 +123,7 @@ public final class FlowableWindowTimed<T> extends AbstractFlowableWithUpstream<T
             drainLoop();
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             this.error = th;
             this.done = true;
@@ -135,7 +133,7 @@ public final class FlowableWindowTimed<T> extends AbstractFlowableWithUpstream<T
             this.downstream.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             this.done = true;
             if (enter()) {
@@ -144,17 +142,17 @@ public final class FlowableWindowTimed<T> extends AbstractFlowableWithUpstream<T
             this.downstream.onComplete();
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             requested(j);
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             this.cancelled = true;
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             if (this.cancelled) {
                 this.terminated = true;
@@ -165,78 +163,90 @@ public final class FlowableWindowTimed<T> extends AbstractFlowableWithUpstream<T
             }
         }
 
-        /* JADX WARN: Code restructure failed: missing block: B:10:0x0021, code lost:
-            r2.onError(r0);
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:11:0x0025, code lost:
-            r2.onComplete();
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:12:0x0028, code lost:
-            r10.timer.dispose();
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:13:0x002d, code lost:
-            return;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:8:0x0018, code lost:
-            r10.window = null;
-            r0.clear();
-            r0 = r10.error;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:9:0x001f, code lost:
-            if (r0 == null) goto L14;
-         */
-        /* JADX WARN: Multi-variable type inference failed */
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
         void drainLoop() {
-            SimpleQueue simpleQueue = this.queue;
-            Subscriber<? super V> subscriber = this.downstream;
-            UnicastProcessor<T> unicastProcessor = this.window;
-            int i = 1;
-            while (true) {
-                boolean z = this.terminated;
-                boolean z2 = this.done;
-                Object poll = simpleQueue.poll();
-                if (!z2 || (poll != null && poll != NEXT)) {
-                    if (poll != null) {
-                        if (poll == NEXT) {
-                            unicastProcessor.onComplete();
-                            if (!z) {
-                                unicastProcessor = (UnicastProcessor<T>) UnicastProcessor.create(this.bufferSize);
-                                this.window = unicastProcessor;
-                                long requested = requested();
-                                if (requested != 0) {
-                                    subscriber.onNext(unicastProcessor);
-                                    if (requested != Long.MAX_VALUE) {
-                                        produced(1L);
-                                    }
-                                } else {
-                                    this.window = null;
-                                    this.queue.clear();
-                                    this.upstream.cancel();
-                                    subscriber.onError(new MissingBackpressureException("Could not deliver first window due to lack of requests."));
-                                    this.timer.dispose();
-                                    return;
-                                }
-                            } else {
-                                this.upstream.cancel();
-                            }
-                        } else {
-                            unicastProcessor.onNext(NotificationLite.getValue(poll));
-                        }
-                    } else {
-                        i = leave(-i);
-                        if (i == 0) {
-                            return;
-                        }
-                    }
-                }
-            }
+            /*
+                r10 = this;
+                io.reactivex.internal.fuseable.SimplePlainQueue<U> r0 = r10.queue
+                org.reactivestreams.Subscriber<? super V> r1 = r10.downstream
+                io.reactivex.processors.UnicastProcessor<T> r2 = r10.window
+                r3 = 1
+            L7:
+                boolean r4 = r10.terminated
+                boolean r5 = r10.done
+                java.lang.Object r6 = r0.poll()
+                r7 = 0
+                if (r5 == 0) goto L2e
+                if (r6 == 0) goto L18
+                java.lang.Object r5 = io.reactivex.internal.operators.flowable.FlowableWindowTimed.WindowExactUnboundedSubscriber.NEXT
+                if (r6 != r5) goto L2e
+            L18:
+                r10.window = r7
+                r0.clear()
+                java.lang.Throwable r0 = r10.error
+                if (r0 == 0) goto L25
+                r2.onError(r0)
+                goto L28
+            L25:
+                r2.onComplete()
+            L28:
+                io.reactivex.internal.disposables.SequentialDisposable r10 = r10.timer
+                r10.dispose()
+                return
+            L2e:
+                if (r6 != 0) goto L38
+                int r3 = -r3
+                int r3 = r10.leave(r3)
+                if (r3 != 0) goto L7
+                return
+            L38:
+                java.lang.Object r5 = io.reactivex.internal.operators.flowable.FlowableWindowTimed.WindowExactUnboundedSubscriber.NEXT
+                if (r6 != r5) goto L87
+                r2.onComplete()
+                if (r4 != 0) goto L81
+                int r2 = r10.bufferSize
+                io.reactivex.processors.UnicastProcessor r2 = io.reactivex.processors.UnicastProcessor.create(r2)
+                r10.window = r2
+                long r4 = r10.requested()
+                r8 = 0
+                int r6 = (r4 > r8 ? 1 : (r4 == r8 ? 0 : -1))
+                if (r6 == 0) goto L65
+                r1.onNext(r2)
+                r6 = 9223372036854775807(0x7fffffffffffffff, double:NaN)
+                int r4 = (r4 > r6 ? 1 : (r4 == r6 ? 0 : -1))
+                if (r4 == 0) goto L7
+                r4 = 1
+                r10.produced(r4)
+                goto L7
+            L65:
+                r10.window = r7
+                io.reactivex.internal.fuseable.SimplePlainQueue<U> r0 = r10.queue
+                r0.clear()
+                org.reactivestreams.Subscription r0 = r10.upstream
+                r0.cancel()
+                io.reactivex.exceptions.MissingBackpressureException r0 = new io.reactivex.exceptions.MissingBackpressureException
+                java.lang.String r2 = "Could not deliver first window due to lack of requests."
+                r0.<init>(r2)
+                r1.onError(r0)
+                io.reactivex.internal.disposables.SequentialDisposable r10 = r10.timer
+                r10.dispose()
+                return
+            L81:
+                org.reactivestreams.Subscription r4 = r10.upstream
+                r4.cancel()
+                goto L7
+            L87:
+                java.lang.Object r4 = io.reactivex.internal.util.NotificationLite.getValue(r6)
+                r2.onNext(r4)
+                goto L7
+            */
+            throw new UnsupportedOperationException("Method not decompiled: io.reactivex.internal.operators.flowable.FlowableWindowTimed.WindowExactUnboundedSubscriber.drainLoop():void");
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class WindowExactBoundedSubscriber<T> extends QueueDrainSubscriber<T, Object, Flowable<T>> implements Subscription {
         final int bufferSize;
         long count;
@@ -268,7 +278,7 @@ public final class FlowableWindowTimed<T> extends AbstractFlowableWithUpstream<T
             }
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             Disposable schedulePeriodicallyDirect;
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
@@ -308,7 +318,7 @@ public final class FlowableWindowTimed<T> extends AbstractFlowableWithUpstream<T
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             if (this.terminated) {
                 return;
@@ -358,7 +368,7 @@ public final class FlowableWindowTimed<T> extends AbstractFlowableWithUpstream<T
             drainLoop();
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             this.error = th;
             this.done = true;
@@ -368,7 +378,7 @@ public final class FlowableWindowTimed<T> extends AbstractFlowableWithUpstream<T
             this.downstream.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             this.done = true;
             if (enter()) {
@@ -377,12 +387,12 @@ public final class FlowableWindowTimed<T> extends AbstractFlowableWithUpstream<T
             this.downstream.onComplete();
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             requested(j);
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             this.cancelled = true;
         }
@@ -395,7 +405,6 @@ public final class FlowableWindowTimed<T> extends AbstractFlowableWithUpstream<T
             }
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
         void drainLoop() {
             SimpleQueue simpleQueue = this.queue;
             Subscriber<? super V> subscriber = this.downstream;
@@ -487,9 +496,7 @@ public final class FlowableWindowTimed<T> extends AbstractFlowableWithUpstream<T
             disposeTimer();
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* loaded from: classes5.dex */
-        public static final class ConsumerIndexHolder implements Runnable {
+        static final class ConsumerIndexHolder implements Runnable {
             final long index;
             final WindowExactBoundedSubscriber<?> parent;
 
@@ -498,7 +505,7 @@ public final class FlowableWindowTimed<T> extends AbstractFlowableWithUpstream<T
                 this.parent = windowExactBoundedSubscriber;
             }
 
-            @Override // java.lang.Runnable
+            @Override
             public void run() {
                 WindowExactBoundedSubscriber<?> windowExactBoundedSubscriber = this.parent;
                 if (!((WindowExactBoundedSubscriber) windowExactBoundedSubscriber).cancelled) {
@@ -513,7 +520,6 @@ public final class FlowableWindowTimed<T> extends AbstractFlowableWithUpstream<T
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class WindowSkipSubscriber<T> extends QueueDrainSubscriber<T, Object, Flowable<T>> implements Subscription, Runnable {
         final int bufferSize;
         volatile boolean terminated;
@@ -534,7 +540,7 @@ public final class FlowableWindowTimed<T> extends AbstractFlowableWithUpstream<T
             this.windows = new LinkedList();
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
@@ -562,7 +568,7 @@ public final class FlowableWindowTimed<T> extends AbstractFlowableWithUpstream<T
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             if (fastEnter()) {
                 for (UnicastProcessor<T> unicastProcessor : this.windows) {
@@ -580,7 +586,7 @@ public final class FlowableWindowTimed<T> extends AbstractFlowableWithUpstream<T
             drainLoop();
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             this.error = th;
             this.done = true;
@@ -590,7 +596,7 @@ public final class FlowableWindowTimed<T> extends AbstractFlowableWithUpstream<T
             this.downstream.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             this.done = true;
             if (enter()) {
@@ -599,12 +605,12 @@ public final class FlowableWindowTimed<T> extends AbstractFlowableWithUpstream<T
             this.downstream.onComplete();
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             requested(j);
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             this.cancelled = true;
         }
@@ -682,7 +688,7 @@ public final class FlowableWindowTimed<T> extends AbstractFlowableWithUpstream<T
             this.worker.dispose();
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             SubjectWork subjectWork = new SubjectWork(UnicastProcessor.create(this.bufferSize), true);
             if (!this.cancelled) {
@@ -693,9 +699,7 @@ public final class FlowableWindowTimed<T> extends AbstractFlowableWithUpstream<T
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* loaded from: classes5.dex */
-        public static final class SubjectWork<T> {
+        static final class SubjectWork<T> {
             final boolean open;
             final UnicastProcessor<T> w;
 
@@ -705,16 +709,14 @@ public final class FlowableWindowTimed<T> extends AbstractFlowableWithUpstream<T
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* loaded from: classes5.dex */
-        public final class Completion implements Runnable {
+        final class Completion implements Runnable {
             private final UnicastProcessor<T> processor;
 
             Completion(UnicastProcessor<T> unicastProcessor) {
                 this.processor = unicastProcessor;
             }
 
-            @Override // java.lang.Runnable
+            @Override
             public void run() {
                 WindowSkipSubscriber.this.complete(this.processor);
             }

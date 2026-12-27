@@ -13,7 +13,6 @@ import java.util.Map;
 import java.util.Set;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 final class UndirectedGraphConnections<N, V> implements GraphConnections<N, V> {
     private final Map<N, V> adjacentNodeValues;
 
@@ -21,10 +20,8 @@ final class UndirectedGraphConnections<N, V> implements GraphConnections<N, V> {
         this.adjacentNodeValues = (Map) Preconditions.checkNotNull(adjacentNodeValues);
     }
 
-    /* renamed from: com.google.common.graph.UndirectedGraphConnections$1  reason: invalid class name */
-    /* loaded from: classes4.dex */
-    static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$google$common$graph$ElementOrder$Type;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$google$common$graph$ElementOrder$Type;
 
         static {
             int[] iArr = new int[ElementOrder.Type.values().length];
@@ -40,8 +37,7 @@ final class UndirectedGraphConnections<N, V> implements GraphConnections<N, V> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <N, V> UndirectedGraphConnections<N, V> of(ElementOrder<N> incidentEdgeOrder) {
+    static <N, V> UndirectedGraphConnections<N, V> of(ElementOrder<N> incidentEdgeOrder) {
         int i = AnonymousClass1.$SwitchMap$com$google$common$graph$ElementOrder$Type[incidentEdgeOrder.type().ordinal()];
         if (i != 1) {
             if (i == 2) {
@@ -52,30 +48,29 @@ final class UndirectedGraphConnections<N, V> implements GraphConnections<N, V> {
         return new UndirectedGraphConnections<>(new HashMap(2, 1.0f));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <N, V> UndirectedGraphConnections<N, V> ofImmutable(Map<N, V> adjacentNodeValues) {
+    static <N, V> UndirectedGraphConnections<N, V> ofImmutable(Map<N, V> adjacentNodeValues) {
         return new UndirectedGraphConnections<>(ImmutableMap.copyOf((Map) adjacentNodeValues));
     }
 
-    @Override // com.google.common.graph.GraphConnections
+    @Override
     public Set<N> adjacentNodes() {
         return Collections.unmodifiableSet(this.adjacentNodeValues.keySet());
     }
 
-    @Override // com.google.common.graph.GraphConnections
+    @Override
     public Set<N> predecessors() {
         return adjacentNodes();
     }
 
-    @Override // com.google.common.graph.GraphConnections
+    @Override
     public Set<N> successors() {
         return adjacentNodes();
     }
 
-    @Override // com.google.common.graph.GraphConnections
+    @Override
     public Iterator<EndpointPair<N>> incidentEdgeIterator(final N thisNode) {
-        return Iterators.transform(this.adjacentNodeValues.keySet().iterator(), new Function() { // from class: com.google.common.graph.UndirectedGraphConnections$$ExternalSyntheticLambda0
-            @Override // com.google.common.base.Function
+        return Iterators.transform(this.adjacentNodeValues.keySet().iterator(), new Function() {
+            @Override
             public final Object apply(Object obj) {
                 EndpointPair unordered;
                 unordered = EndpointPair.unordered(thisNode, obj);
@@ -84,29 +79,29 @@ final class UndirectedGraphConnections<N, V> implements GraphConnections<N, V> {
         });
     }
 
-    @Override // com.google.common.graph.GraphConnections
+    @Override
     @CheckForNull
     public V value(N node) {
         return this.adjacentNodeValues.get(node);
     }
 
-    @Override // com.google.common.graph.GraphConnections
+    @Override
     public void removePredecessor(N node) {
         removeSuccessor(node);
     }
 
-    @Override // com.google.common.graph.GraphConnections
+    @Override
     @CheckForNull
     public V removeSuccessor(N node) {
         return this.adjacentNodeValues.remove(node);
     }
 
-    @Override // com.google.common.graph.GraphConnections
+    @Override
     public void addPredecessor(N node, V value) {
         addSuccessor(node, value);
     }
 
-    @Override // com.google.common.graph.GraphConnections
+    @Override
     @CheckForNull
     public V addSuccessor(N node, V value) {
         return this.adjacentNodeValues.put(node, value);

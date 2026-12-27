@@ -18,7 +18,6 @@ import io.reactivex.annotations.SchedulerSupport;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Set;
-/* loaded from: classes2.dex */
 public class WidgetFrame {
     public static float phone_orientation = Float.NaN;
     public float alpha;
@@ -672,22 +671,22 @@ public class WidgetFrame {
                         sb.append(customVariable.getIntegerValue());
                         sb.append(",\n");
                         break;
-                    case TypedValues.Custom.TYPE_FLOAT /* 901 */:
-                    case TypedValues.Custom.TYPE_DIMENSION /* 905 */:
+                    case TypedValues.Custom.TYPE_FLOAT:
+                    case TypedValues.Custom.TYPE_DIMENSION:
                         sb.append(customVariable.getFloatValue());
                         sb.append(",\n");
                         break;
-                    case TypedValues.Custom.TYPE_COLOR /* 902 */:
+                    case TypedValues.Custom.TYPE_COLOR:
                         sb.append("'");
                         sb.append(CustomVariable.colorString(customVariable.getIntegerValue()));
                         sb.append("',\n");
                         break;
-                    case TypedValues.Custom.TYPE_STRING /* 903 */:
+                    case TypedValues.Custom.TYPE_STRING:
                         sb.append("'");
                         sb.append(customVariable.getStringValue());
                         sb.append("',\n");
                         break;
-                    case TypedValues.Custom.TYPE_BOOLEAN /* 904 */:
+                    case TypedValues.Custom.TYPE_BOOLEAN:
                         sb.append("'");
                         sb.append(customVariable.getBooleanValue());
                         sb.append("',\n");
@@ -767,8 +766,7 @@ public class WidgetFrame {
         System.out.println(str2 + " " + str);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setMotionAttributes(TypedBundle typedBundle) {
+    void setMotionAttributes(TypedBundle typedBundle) {
         this.mMotionProperties = typedBundle;
     }
 

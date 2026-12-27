@@ -13,7 +13,6 @@ import java.util.concurrent.TimeUnit;
 import javax.annotation.CheckForNull;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class CacheBuilderSpec {
     private static final Splitter KEYS_SPLITTER = Splitter.on((char) AbstractJsonLexerKt.COMMA).trimResults();
     private static final Splitter KEY_VALUE_SPLITTER = Splitter.on('=').trimResults();
@@ -43,9 +42,7 @@ public final class CacheBuilderSpec {
     @CheckForNull
     TimeUnit writeExpirationTimeUnit;
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public interface ValueParser {
+    private interface ValueParser {
         void parse(CacheBuilderSpec spec, String key, @CheckForNull String value);
     }
 
@@ -73,8 +70,7 @@ public final class CacheBuilderSpec {
         return parse("maximumSize=0");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public CacheBuilder<Object, Object> toCacheBuilder() {
+    CacheBuilder<Object, Object> toCacheBuilder() {
         CacheBuilder<Object, Object> newBuilder = CacheBuilder.newBuilder();
         Integer num = this.initialCapacity;
         if (num != null) {
@@ -128,11 +124,8 @@ public final class CacheBuilderSpec {
         return newBuilder;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: com.google.common.cache.CacheBuilderSpec$1  reason: invalid class name */
-    /* loaded from: classes4.dex */
-    public static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$google$common$cache$LocalCache$Strength;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$google$common$cache$LocalCache$Strength;
 
         static {
             int[] iArr = new int[LocalCache.Strength.values().length];
@@ -179,14 +172,13 @@ public final class CacheBuilderSpec {
         return Long.valueOf(unit.toNanos(duration));
     }
 
-    /* loaded from: classes4.dex */
     static abstract class IntegerParser implements ValueParser {
         protected abstract void parseInteger(CacheBuilderSpec spec, int value);
 
         IntegerParser() {
         }
 
-        @Override // com.google.common.cache.CacheBuilderSpec.ValueParser
+        @Override
         public void parse(CacheBuilderSpec spec, String key, String value) {
             if (Strings.isNullOrEmpty(value)) {
                 throw new IllegalArgumentException("value of key " + key + " omitted");
@@ -199,14 +191,13 @@ public final class CacheBuilderSpec {
         }
     }
 
-    /* loaded from: classes4.dex */
     static abstract class LongParser implements ValueParser {
         protected abstract void parseLong(CacheBuilderSpec spec, long value);
 
         LongParser() {
         }
 
-        @Override // com.google.common.cache.CacheBuilderSpec.ValueParser
+        @Override
         public void parse(CacheBuilderSpec spec, String key, String value) {
             if (Strings.isNullOrEmpty(value)) {
                 throw new IllegalArgumentException("value of key " + key + " omitted");
@@ -219,24 +210,22 @@ public final class CacheBuilderSpec {
         }
     }
 
-    /* loaded from: classes4.dex */
     static class InitialCapacityParser extends IntegerParser {
         InitialCapacityParser() {
         }
 
-        @Override // com.google.common.cache.CacheBuilderSpec.IntegerParser
+        @Override
         protected void parseInteger(CacheBuilderSpec spec, int value) {
             Preconditions.checkArgument(spec.initialCapacity == null, "initial capacity was already set to %s", spec.initialCapacity);
             spec.initialCapacity = Integer.valueOf(value);
         }
     }
 
-    /* loaded from: classes4.dex */
     static class MaximumSizeParser extends LongParser {
         MaximumSizeParser() {
         }
 
-        @Override // com.google.common.cache.CacheBuilderSpec.LongParser
+        @Override
         protected void parseLong(CacheBuilderSpec spec, long value) {
             Preconditions.checkArgument(spec.maximumSize == null, "maximum size was already set to %s", spec.maximumSize);
             Preconditions.checkArgument(spec.maximumWeight == null, "maximum weight was already set to %s", spec.maximumWeight);
@@ -244,12 +233,11 @@ public final class CacheBuilderSpec {
         }
     }
 
-    /* loaded from: classes4.dex */
     static class MaximumWeightParser extends LongParser {
         MaximumWeightParser() {
         }
 
-        @Override // com.google.common.cache.CacheBuilderSpec.LongParser
+        @Override
         protected void parseLong(CacheBuilderSpec spec, long value) {
             Preconditions.checkArgument(spec.maximumWeight == null, "maximum weight was already set to %s", spec.maximumWeight);
             Preconditions.checkArgument(spec.maximumSize == null, "maximum size was already set to %s", spec.maximumSize);
@@ -257,19 +245,17 @@ public final class CacheBuilderSpec {
         }
     }
 
-    /* loaded from: classes4.dex */
     static class ConcurrencyLevelParser extends IntegerParser {
         ConcurrencyLevelParser() {
         }
 
-        @Override // com.google.common.cache.CacheBuilderSpec.IntegerParser
+        @Override
         protected void parseInteger(CacheBuilderSpec spec, int value) {
             Preconditions.checkArgument(spec.concurrencyLevel == null, "concurrency level was already set to %s", spec.concurrencyLevel);
             spec.concurrencyLevel = Integer.valueOf(value);
         }
     }
 
-    /* loaded from: classes4.dex */
     static class KeyStrengthParser implements ValueParser {
         private final LocalCache.Strength strength;
 
@@ -277,7 +263,7 @@ public final class CacheBuilderSpec {
             this.strength = strength;
         }
 
-        @Override // com.google.common.cache.CacheBuilderSpec.ValueParser
+        @Override
         public void parse(CacheBuilderSpec spec, String key, @CheckForNull String value) {
             Preconditions.checkArgument(value == null, "key %s does not take values", key);
             Preconditions.checkArgument(spec.keyStrength == null, "%s was already set to %s", key, spec.keyStrength);
@@ -285,7 +271,6 @@ public final class CacheBuilderSpec {
         }
     }
 
-    /* loaded from: classes4.dex */
     static class ValueStrengthParser implements ValueParser {
         private final LocalCache.Strength strength;
 
@@ -293,7 +278,7 @@ public final class CacheBuilderSpec {
             this.strength = strength;
         }
 
-        @Override // com.google.common.cache.CacheBuilderSpec.ValueParser
+        @Override
         public void parse(CacheBuilderSpec spec, String key, @CheckForNull String value) {
             Preconditions.checkArgument(value == null, "key %s does not take values", key);
             Preconditions.checkArgument(spec.valueStrength == null, "%s was already set to %s", key, spec.valueStrength);
@@ -301,12 +286,11 @@ public final class CacheBuilderSpec {
         }
     }
 
-    /* loaded from: classes4.dex */
     static class RecordStatsParser implements ValueParser {
         RecordStatsParser() {
         }
 
-        @Override // com.google.common.cache.CacheBuilderSpec.ValueParser
+        @Override
         public void parse(CacheBuilderSpec spec, String key, @CheckForNull String value) {
             Preconditions.checkArgument(value == null, "recordStats does not take values");
             Preconditions.checkArgument(spec.recordStats == null, "recordStats already set");
@@ -314,14 +298,13 @@ public final class CacheBuilderSpec {
         }
     }
 
-    /* loaded from: classes4.dex */
     static abstract class DurationParser implements ValueParser {
         protected abstract void parseDuration(CacheBuilderSpec spec, long duration, TimeUnit unit);
 
         DurationParser() {
         }
 
-        @Override // com.google.common.cache.CacheBuilderSpec.ValueParser
+        @Override
         public void parse(CacheBuilderSpec spec, String key, @CheckForNull String value) {
             TimeUnit timeUnit;
             if (Strings.isNullOrEmpty(value)) {
@@ -347,12 +330,11 @@ public final class CacheBuilderSpec {
         }
     }
 
-    /* loaded from: classes4.dex */
     static class AccessDurationParser extends DurationParser {
         AccessDurationParser() {
         }
 
-        @Override // com.google.common.cache.CacheBuilderSpec.DurationParser
+        @Override
         protected void parseDuration(CacheBuilderSpec spec, long duration, TimeUnit unit) {
             Preconditions.checkArgument(spec.accessExpirationTimeUnit == null, "expireAfterAccess already set");
             spec.accessExpirationDuration = duration;
@@ -360,12 +342,11 @@ public final class CacheBuilderSpec {
         }
     }
 
-    /* loaded from: classes4.dex */
     static class WriteDurationParser extends DurationParser {
         WriteDurationParser() {
         }
 
-        @Override // com.google.common.cache.CacheBuilderSpec.DurationParser
+        @Override
         protected void parseDuration(CacheBuilderSpec spec, long duration, TimeUnit unit) {
             Preconditions.checkArgument(spec.writeExpirationTimeUnit == null, "expireAfterWrite already set");
             spec.writeExpirationDuration = duration;
@@ -373,12 +354,11 @@ public final class CacheBuilderSpec {
         }
     }
 
-    /* loaded from: classes4.dex */
     static class RefreshDurationParser extends DurationParser {
         RefreshDurationParser() {
         }
 
-        @Override // com.google.common.cache.CacheBuilderSpec.DurationParser
+        @Override
         protected void parseDuration(CacheBuilderSpec spec, long duration, TimeUnit unit) {
             Preconditions.checkArgument(spec.refreshTimeUnit == null, "refreshAfterWrite already set");
             spec.refreshDuration = duration;
@@ -386,7 +366,6 @@ public final class CacheBuilderSpec {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static String format(String format, Object... args) {
         return String.format(Locale.ROOT, format, args);
     }

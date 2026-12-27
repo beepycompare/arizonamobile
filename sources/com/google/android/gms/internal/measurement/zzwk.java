@@ -2,10 +2,7 @@ package com.google.android.gms.internal.measurement;
 
 import androidx.collection.SimpleArrayMap;
 import com.google.common.base.Preconditions;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
-public final class zzwk extends zzwl {
+final class zzwk extends zzwl {
     static final zzwl zza;
     static final zzwl zzb;
 
@@ -26,8 +23,7 @@ public final class zzwk extends zzwl {
         super(null, simpleArrayMap, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public /* synthetic */ zzwk(zzwl zzwlVar, SimpleArrayMap simpleArrayMap, byte[] bArr) {
+    zzwk(zzwl zzwlVar, SimpleArrayMap simpleArrayMap, byte[] bArr) {
         super(zzwlVar, simpleArrayMap, null);
     }
 }

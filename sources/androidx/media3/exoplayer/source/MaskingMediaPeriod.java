@@ -12,7 +12,6 @@ import androidx.media3.exoplayer.upstream.Allocator;
 import com.google.common.base.Preconditions;
 import java.io.IOException;
 import java.util.List;
-/* loaded from: classes3.dex */
 public final class MaskingMediaPeriod implements MediaPeriod, MediaPeriod.Callback {
     private final Allocator allocator;
     private MediaPeriod.Callback callback;
@@ -24,7 +23,6 @@ public final class MaskingMediaPeriod implements MediaPeriod, MediaPeriod.Callba
     private long preparePositionOverrideUs = C.TIME_UNSET;
     private final long preparePositionUs;
 
-    /* loaded from: classes3.dex */
     public interface PrepareListener {
         void onPrepareComplete(MediaSource.MediaPeriodId mediaPeriodId);
 
@@ -73,7 +71,7 @@ public final class MaskingMediaPeriod implements MediaPeriod, MediaPeriod.Callba
         }
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod
+    @Override
     public void prepare(MediaPeriod.Callback callback, long j) {
         this.callback = callback;
         MediaPeriod mediaPeriod = this.mediaPeriod;
@@ -82,7 +80,7 @@ public final class MaskingMediaPeriod implements MediaPeriod, MediaPeriod.Callba
         }
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod
+    @Override
     public void maybeThrowPrepareError() throws IOException {
         try {
             MediaPeriod mediaPeriod = this.mediaPeriod;
@@ -107,17 +105,17 @@ public final class MaskingMediaPeriod implements MediaPeriod, MediaPeriod.Callba
         }
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod
+    @Override
     public List<StreamKey> getStreamKeys(List<ExoTrackSelection> list) {
         return ((MediaPeriod) Util.castNonNull(this.mediaPeriod)).getStreamKeys(list);
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod
+    @Override
     public TrackGroupArray getTrackGroups() {
         return ((MediaPeriod) Util.castNonNull(this.mediaPeriod)).getTrackGroups();
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod
+    @Override
     public long selectTracks(ExoTrackSelection[] exoTrackSelectionArr, boolean[] zArr, SampleStream[] sampleStreamArr, boolean[] zArr2, long j) {
         long j2 = this.preparePositionOverrideUs;
         if (j2 != C.TIME_UNSET && j == this.preparePositionUs) {
@@ -127,59 +125,59 @@ public final class MaskingMediaPeriod implements MediaPeriod, MediaPeriod.Callba
         return ((MediaPeriod) Util.castNonNull(this.mediaPeriod)).selectTracks(exoTrackSelectionArr, zArr, sampleStreamArr, zArr2, j);
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod
+    @Override
     public void discardBuffer(long j, boolean z) {
         ((MediaPeriod) Util.castNonNull(this.mediaPeriod)).discardBuffer(j, z);
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod
+    @Override
     public long readDiscontinuity() {
         return ((MediaPeriod) Util.castNonNull(this.mediaPeriod)).readDiscontinuity();
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod, androidx.media3.exoplayer.source.SequenceableLoader
+    @Override
     public long getBufferedPositionUs() {
         return ((MediaPeriod) Util.castNonNull(this.mediaPeriod)).getBufferedPositionUs();
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod
+    @Override
     public long seekToUs(long j) {
         return ((MediaPeriod) Util.castNonNull(this.mediaPeriod)).seekToUs(j);
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod
+    @Override
     public long getAdjustedSeekPositionUs(long j, SeekParameters seekParameters) {
         return ((MediaPeriod) Util.castNonNull(this.mediaPeriod)).getAdjustedSeekPositionUs(j, seekParameters);
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod, androidx.media3.exoplayer.source.SequenceableLoader
+    @Override
     public long getNextLoadPositionUs() {
         return ((MediaPeriod) Util.castNonNull(this.mediaPeriod)).getNextLoadPositionUs();
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod, androidx.media3.exoplayer.source.SequenceableLoader
+    @Override
     public void reevaluateBuffer(long j) {
         ((MediaPeriod) Util.castNonNull(this.mediaPeriod)).reevaluateBuffer(j);
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod, androidx.media3.exoplayer.source.SequenceableLoader
+    @Override
     public boolean continueLoading(LoadingInfo loadingInfo) {
         MediaPeriod mediaPeriod = this.mediaPeriod;
         return mediaPeriod != null && mediaPeriod.continueLoading(loadingInfo);
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod, androidx.media3.exoplayer.source.SequenceableLoader
+    @Override
     public boolean isLoading() {
         MediaPeriod mediaPeriod = this.mediaPeriod;
         return mediaPeriod != null && mediaPeriod.isLoading();
     }
 
-    @Override // androidx.media3.exoplayer.source.SequenceableLoader.Callback
+    @Override
     public void onContinueLoadingRequested(MediaPeriod mediaPeriod) {
         ((MediaPeriod.Callback) Util.castNonNull(this.callback)).onContinueLoadingRequested(this);
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod
+    @Override
     public long setEndPositionUs(long j) {
         MediaPeriod mediaPeriod = this.mediaPeriod;
         if (mediaPeriod != null) {
@@ -188,7 +186,7 @@ public final class MaskingMediaPeriod implements MediaPeriod, MediaPeriod.Callba
         return Long.MIN_VALUE;
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod.Callback
+    @Override
     public void onPrepared(MediaPeriod mediaPeriod) {
         ((MediaPeriod.Callback) Util.castNonNull(this.callback)).onPrepared(this);
         PrepareListener prepareListener = this.listener;

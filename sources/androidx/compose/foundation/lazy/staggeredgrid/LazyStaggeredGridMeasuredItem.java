@@ -17,9 +17,7 @@ import kotlin.collections.CollectionsKt;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.ranges.RangesKt;
-/* compiled from: LazyStaggeredGridMeasure.kt */
 @Metadata(d1 = {"\u0000h\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b \n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\b\u000e\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0000\b\u0001\u0018\u00002\u00020\u00012\u00020\u0002Bu\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\u0006\u0010\u0005\u001a\u00020\u0006\u0012\f\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\t0\b\u0012\u0006\u0010\n\u001a\u00020\u000b\u0012\u0006\u0010\f\u001a\u00020\u0004\u0012\u0006\u0010\r\u001a\u00020\u0004\u0012\u0006\u0010\u000e\u001a\u00020\u0004\u0012\u0006\u0010\u000f\u001a\u00020\u0004\u0012\u0006\u0010\u0010\u001a\u00020\u0004\u0012\b\u0010\u0011\u001a\u0004\u0018\u00010\u0006\u0012\f\u0010\u0012\u001a\b\u0012\u0004\u0012\u00020\u00000\u0013\u0012\u0006\u0010\u0014\u001a\u00020\u0015¢\u0006\u0004\b\u0016\u0010\u0017J\u0012\u0010(\u001a\u0004\u0018\u00010\u00062\u0006\u0010\u0003\u001a\u00020\u0004H\u0016J\u0017\u0010<\u001a\u0002092\u0006\u0010\u0003\u001a\u00020\u0004H\u0016¢\u0006\u0004\b=\u0010>J\u001e\u0010?\u001a\u00020@2\u0006\u0010A\u001a\u00020\u00042\u0006\u0010B\u001a\u00020\u00042\u0006\u0010/\u001a\u00020\u0004J(\u0010?\u001a\u00020@2\u0006\u0010C\u001a\u00020\u00042\u0006\u0010D\u001a\u00020\u00042\u0006\u0010E\u001a\u00020\u00042\u0006\u0010F\u001a\u00020\u0004H\u0016J-\u0010H\u001a\u00020@2\u0006\u0010I\u001a\u00020J2\u0006\u0010K\u001a\u00020\u000b2\u0006\u0010L\u001a\u0002092\u0006\u0010M\u001a\u00020\u000b¢\u0006\u0004\bN\u0010OJ\u000e\u0010P\u001a\u00020@2\u0006\u0010/\u001a\u00020\u0004J\u0016\u0010Q\u001a\u00020@2\u0006\u0010R\u001a\u00020\u00042\u0006\u0010S\u001a\u00020\u000bJ(\u0010W\u001a\u000209*\u0002092\u0012\u0010X\u001a\u000e\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00040YH\u0082\b¢\u0006\u0004\bZ\u0010[J\b\u0010\\\u001a\u00020]H\u0016R\u0014\u0010\u0003\u001a\u00020\u0004X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0018\u0010\u0019R\u0014\u0010\u0005\u001a\u00020\u0006X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u001a\u0010\u001bR\u0014\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\t0\bX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\n\u001a\u00020\u000bX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u001cR\u0014\u0010\r\u001a\u00020\u0004X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u001d\u0010\u0019R\u0014\u0010\u000e\u001a\u00020\u0004X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u001e\u0010\u0019R\u000e\u0010\u000f\u001a\u00020\u0004X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0004X\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010\u0011\u001a\u0004\u0018\u00010\u0006X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u001f\u0010\u001bR\u0014\u0010\u0012\u001a\b\u0012\u0004\u0012\u00020\u00000\u0013X\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010\u0014\u001a\u00020\u0015X\u0096\u0004¢\u0006\n\n\u0002\u0010\"\u001a\u0004\b \u0010!R\u001a\u0010#\u001a\u00020\u000bX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b#\u0010\u001c\"\u0004\b$\u0010%R\u0014\u0010&\u001a\u00020\u00048VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b'\u0010\u0019R\u0011\u0010)\u001a\u00020\u0004¢\u0006\b\n\u0000\u001a\u0004\b*\u0010\u0019R\u0014\u0010+\u001a\u00020\u0004X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b,\u0010\u0019R\u0011\u0010-\u001a\u00020\u0004¢\u0006\b\n\u0000\u001a\u0004\b.\u0010\u0019R\u000e\u0010/\u001a\u00020\u0004X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u00100\u001a\u00020\u0004X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u00101\u001a\u00020\u0004X\u0082\u000e¢\u0006\u0002\n\u0000R\u001a\u00102\u001a\u00020\u000bX\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b3\u0010\u001c\"\u0004\b4\u0010%R\u0016\u00105\u001a\u000206X\u0096\u0004¢\u0006\n\n\u0002\u0010\"\u001a\u0004\b7\u0010!R \u0010:\u001a\u0002092\u0006\u00108\u001a\u000209@RX\u0096\u000e¢\u0006\n\n\u0002\u0010\"\u001a\u0004\b;\u0010!R\u0011\u0010C\u001a\u00020\u00048F¢\u0006\u0006\u001a\u0004\bG\u0010\u0019R\u0018\u0010A\u001a\u00020\u0004*\u0002098BX\u0082\u0004¢\u0006\u0006\u001a\u0004\bT\u0010UR\u0019\u0010)\u001a\u00020\u0004*\u00020\t8Â\u0002X\u0082\u0004¢\u0006\u0006\u001a\u0004\b*\u0010V¨\u0006^"}, d2 = {"Landroidx/compose/foundation/lazy/staggeredgrid/LazyStaggeredGridMeasuredItem;", "Landroidx/compose/foundation/lazy/staggeredgrid/LazyStaggeredGridItemInfo;", "Landroidx/compose/foundation/lazy/layout/LazyLayoutMeasuredItem;", FirebaseAnalytics.Param.INDEX, "", "key", "", "placeables", "", "Landroidx/compose/ui/layout/Placeable;", "isVertical", "", "spacing", "lane", TtmlNode.TAG_SPAN, "beforeContentPadding", "afterContentPadding", "contentType", "animator", "Landroidx/compose/foundation/lazy/layout/LazyLayoutItemAnimator;", "constraints", "Landroidx/compose/ui/unit/Constraints;", "<init>", "(ILjava/lang/Object;Ljava/util/List;ZIIIIILjava/lang/Object;Landroidx/compose/foundation/lazy/layout/LazyLayoutItemAnimator;JLkotlin/jvm/internal/DefaultConstructorMarker;)V", "getIndex", "()I", "getKey", "()Ljava/lang/Object;", "()Z", "getLane", "getSpan", "getContentType", "getConstraints-msEJaDk", "()J", "J", "isVisible", "setVisible", "(Z)V", "placeablesCount", "getPlaceablesCount", "getParentData", "mainAxisSize", "getMainAxisSize", "mainAxisSizeWithSpacings", "getMainAxisSizeWithSpacings", "crossAxisSize", "getCrossAxisSize", "mainAxisLayoutSize", "minMainAxisOffset", "maxMainAxisOffset", "nonScrollableItem", "getNonScrollableItem", "setNonScrollableItem", "size", "Landroidx/compose/ui/unit/IntSize;", "getSize-YbymL2g", "value", "Landroidx/compose/ui/unit/IntOffset;", TypedValues.CycleType.S_WAVE_OFFSET, "getOffset-nOcc-ac", "getOffset", "getOffset-Bjo55l4", "(I)J", "position", "", "mainAxis", "crossAxis", "mainAxisOffset", "crossAxisOffset", "layoutWidth", "layoutHeight", "getMainAxisOffset", "place", "scope", "Landroidx/compose/ui/layout/Placeable$PlacementScope;", "reverseLayout", "contentOffset", "isLookingAhead", "place-GMOY1bU", "(Landroidx/compose/ui/layout/Placeable$PlacementScope;ZJZ)V", "updateMainAxisLayoutSize", "applyScrollDelta", "delta", "updateAnimations", "getMainAxis--gyyYBs", "(J)I", "(Landroidx/compose/ui/layout/Placeable;)I", "copy", "mainAxisMap", "Lkotlin/Function1;", "copy-4Tuh3kE", "(JLkotlin/jvm/functions/Function1;)J", "toString", "", "foundation"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class LazyStaggeredGridMeasuredItem implements LazyStaggeredGridItemInfo, LazyLayoutMeasuredItem {
     public static final int $stable = 8;
     private final int afterContentPadding;
@@ -44,11 +42,10 @@ public final class LazyStaggeredGridMeasuredItem implements LazyStaggeredGridIte
     private final long size;
     private final int span;
 
-    public /* synthetic */ LazyStaggeredGridMeasuredItem(int i, Object obj, List list, boolean z, int i2, int i3, int i4, int i5, int i6, Object obj2, LazyLayoutItemAnimator lazyLayoutItemAnimator, long j, DefaultConstructorMarker defaultConstructorMarker) {
+    public LazyStaggeredGridMeasuredItem(int i, Object obj, List list, boolean z, int i2, int i3, int i4, int i5, int i6, Object obj2, LazyLayoutItemAnimator lazyLayoutItemAnimator, long j, DefaultConstructorMarker defaultConstructorMarker) {
         this(i, obj, list, z, i2, i3, i4, i5, i6, obj2, lazyLayoutItemAnimator, j);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     private LazyStaggeredGridMeasuredItem(int i, Object obj, List<? extends Placeable> list, boolean z, int i2, int i3, int i4, int i5, int i6, Object obj2, LazyLayoutItemAnimator<LazyStaggeredGridMeasuredItem> lazyLayoutItemAnimator, long j) {
         int height;
         long m8326constructorimpl;
@@ -118,38 +115,37 @@ public final class LazyStaggeredGridMeasuredItem implements LazyStaggeredGridIte
         this.offset = IntOffset.Companion.m8299getZeronOccac();
     }
 
-    @Override // androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridItemInfo, androidx.compose.foundation.lazy.layout.LazyLayoutMeasuredItem
+    @Override
     public int getIndex() {
         return this.index;
     }
 
-    @Override // androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridItemInfo, androidx.compose.foundation.lazy.layout.LazyLayoutMeasuredItem
+    @Override
     public Object getKey() {
         return this.key;
     }
 
-    @Override // androidx.compose.foundation.lazy.layout.LazyLayoutMeasuredItem
+    @Override
     public boolean isVertical() {
         return this.isVertical;
     }
 
-    @Override // androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridItemInfo, androidx.compose.foundation.lazy.layout.LazyLayoutMeasuredItem
+    @Override
     public int getLane() {
         return this.lane;
     }
 
-    @Override // androidx.compose.foundation.lazy.layout.LazyLayoutMeasuredItem
+    @Override
     public int getSpan() {
         return this.span;
     }
 
-    @Override // androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridItemInfo
+    @Override
     public Object getContentType() {
         return this.contentType;
     }
 
-    @Override // androidx.compose.foundation.lazy.layout.LazyLayoutMeasuredItem
-    /* renamed from: getConstraints-msEJaDk */
+    @Override
     public long mo1183getConstraintsmsEJaDk() {
         return this.constraints;
     }
@@ -162,12 +158,12 @@ public final class LazyStaggeredGridMeasuredItem implements LazyStaggeredGridIte
         this.isVisible = z;
     }
 
-    @Override // androidx.compose.foundation.lazy.layout.LazyLayoutMeasuredItem
+    @Override
     public int getPlaceablesCount() {
         return this.placeables.size();
     }
 
-    @Override // androidx.compose.foundation.lazy.layout.LazyLayoutMeasuredItem
+    @Override
     public Object getParentData(int i) {
         return this.placeables.get(i).getParentData();
     }
@@ -176,7 +172,7 @@ public final class LazyStaggeredGridMeasuredItem implements LazyStaggeredGridIte
         return this.mainAxisSize;
     }
 
-    @Override // androidx.compose.foundation.lazy.layout.LazyLayoutMeasuredItem
+    @Override
     public int getMainAxisSizeWithSpacings() {
         return this.mainAxisSizeWithSpacings;
     }
@@ -185,30 +181,27 @@ public final class LazyStaggeredGridMeasuredItem implements LazyStaggeredGridIte
         return this.crossAxisSize;
     }
 
-    @Override // androidx.compose.foundation.lazy.layout.LazyLayoutMeasuredItem
+    @Override
     public boolean getNonScrollableItem() {
         return this.nonScrollableItem;
     }
 
-    @Override // androidx.compose.foundation.lazy.layout.LazyLayoutMeasuredItem
+    @Override
     public void setNonScrollableItem(boolean z) {
         this.nonScrollableItem = z;
     }
 
-    @Override // androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridItemInfo
-    /* renamed from: getSize-YbymL2g */
+    @Override
     public long mo1284getSizeYbymL2g() {
         return this.size;
     }
 
-    @Override // androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridItemInfo
-    /* renamed from: getOffset-nOcc-ac */
+    @Override
     public long mo1283getOffsetnOccac() {
         return this.offset;
     }
 
-    @Override // androidx.compose.foundation.lazy.layout.LazyLayoutMeasuredItem
-    /* renamed from: getOffset-Bjo55l4 */
+    @Override
     public long mo1184getOffsetBjo55l4(int i) {
         return mo1283getOffsetnOccac();
     }
@@ -226,7 +219,7 @@ public final class LazyStaggeredGridMeasuredItem implements LazyStaggeredGridIte
         this.offset = m8282constructorimpl;
     }
 
-    @Override // androidx.compose.foundation.lazy.layout.LazyLayoutMeasuredItem
+    @Override
     public void position(int i, int i2, int i3, int i4) {
         if (isVertical()) {
             i3 = i4;
@@ -238,7 +231,6 @@ public final class LazyStaggeredGridMeasuredItem implements LazyStaggeredGridIte
         return !isVertical() ? IntOffset.m8288getXimpl(mo1283getOffsetnOccac()) : IntOffset.m8289getYimpl(mo1283getOffsetnOccac());
     }
 
-    /* renamed from: place-GMOY1bU  reason: not valid java name */
     public final void m1303placeGMOY1bU(Placeable.PlacementScope placementScope, boolean z, long j, boolean z2) {
         GraphicsLayer graphicsLayer;
         int m8288getXimpl;
@@ -328,7 +320,6 @@ public final class LazyStaggeredGridMeasuredItem implements LazyStaggeredGridIte
         }
     }
 
-    /* renamed from: getMainAxis--gyyYBs  reason: not valid java name */
     private final int m1302getMainAxisgyyYBs(long j) {
         return isVertical() ? IntOffset.m8289getYimpl(j) : IntOffset.m8288getXimpl(j);
     }
@@ -337,7 +328,6 @@ public final class LazyStaggeredGridMeasuredItem implements LazyStaggeredGridIte
         return isVertical() ? placeable.getHeight() : placeable.getWidth();
     }
 
-    /* renamed from: copy-4Tuh3kE  reason: not valid java name */
     private final long m1301copy4Tuh3kE(long j, Function1<? super Integer, Integer> function1) {
         return IntOffset.m8282constructorimpl(((isVertical() ? IntOffset.m8288getXimpl(j) : function1.invoke(Integer.valueOf(IntOffset.m8288getXimpl(j))).intValue()) << 32) | ((isVertical() ? function1.invoke(Integer.valueOf(IntOffset.m8289getYimpl(j))).intValue() : IntOffset.m8289getYimpl(j)) & 4294967295L));
     }

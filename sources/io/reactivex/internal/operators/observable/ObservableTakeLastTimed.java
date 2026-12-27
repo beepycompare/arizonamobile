@@ -8,7 +8,6 @@ import io.reactivex.internal.disposables.DisposableHelper;
 import io.reactivex.internal.queue.SpscLinkedArrayQueue;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
-/* loaded from: classes5.dex */
 public final class ObservableTakeLastTimed<T> extends AbstractObservableWithUpstream<T, T> {
     final int bufferSize;
     final long count;
@@ -27,12 +26,11 @@ public final class ObservableTakeLastTimed<T> extends AbstractObservableWithUpst
         this.delayError = z;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     public void subscribeActual(Observer<? super T> observer) {
         this.source.subscribe(new TakeLastTimedObserver(observer, this.count, this.time, this.unit, this.scheduler, this.bufferSize, this.delayError));
     }
 
-    /* loaded from: classes5.dex */
     static final class TakeLastTimedObserver<T> extends AtomicBoolean implements Observer<T>, Disposable {
         private static final long serialVersionUID = -5677354903406201275L;
         volatile boolean cancelled;
@@ -56,7 +54,7 @@ public final class ObservableTakeLastTimed<T> extends AbstractObservableWithUpst
             this.delayError = z;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -64,7 +62,7 @@ public final class ObservableTakeLastTimed<T> extends AbstractObservableWithUpst
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             SpscLinkedArrayQueue<Object> spscLinkedArrayQueue = this.queue;
             long now = this.scheduler.now(this.unit);
@@ -81,18 +79,18 @@ public final class ObservableTakeLastTimed<T> extends AbstractObservableWithUpst
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             this.error = th;
             drain();
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             drain();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             if (this.cancelled) {
                 return;
@@ -104,7 +102,7 @@ public final class ObservableTakeLastTimed<T> extends AbstractObservableWithUpst
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.cancelled;
         }

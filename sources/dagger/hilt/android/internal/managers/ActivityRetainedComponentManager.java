@@ -15,26 +15,21 @@ import dagger.hilt.android.components.ActivityRetainedComponent;
 import dagger.hilt.android.internal.builders.ActivityRetainedComponentBuilder;
 import dagger.hilt.android.internal.lifecycle.RetainedLifecycleImpl;
 import dagger.hilt.internal.GeneratedComponentManager;
-/* loaded from: classes5.dex */
 final class ActivityRetainedComponentManager implements GeneratedComponentManager<ActivityRetainedComponent> {
     private volatile ActivityRetainedComponent component;
     private final Object componentLock = new Object();
     private final Context context;
     private final ViewModelStoreOwner viewModelStoreOwner;
 
-    /* loaded from: classes5.dex */
     public interface ActivityRetainedComponentBuilderEntryPoint {
         ActivityRetainedComponentBuilder retainedComponentBuilder();
     }
 
-    /* loaded from: classes5.dex */
     public interface ActivityRetainedLifecycleEntryPoint {
         ActivityRetainedLifecycle getActivityRetainedLifecycle();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class ActivityRetainedComponentViewModel extends ViewModel {
+    static final class ActivityRetainedComponentViewModel extends ViewModel {
         private final ActivityRetainedComponent component;
         private final SavedStateHandleHolder savedStateHandleHolder;
 
@@ -51,23 +46,21 @@ final class ActivityRetainedComponentManager implements GeneratedComponentManage
             return this.savedStateHandleHolder;
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // androidx.lifecycle.ViewModel
-        public void onCleared() {
+        @Override
+        protected void onCleared() {
             super.onCleared();
             ((RetainedLifecycleImpl) ((ActivityRetainedLifecycleEntryPoint) EntryPoints.get(this.component, ActivityRetainedLifecycleEntryPoint.class)).getActivityRetainedLifecycle()).dispatchOnCleared();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ActivityRetainedComponentManager(ComponentActivity activity) {
+    ActivityRetainedComponentManager(ComponentActivity activity) {
         this.viewModelStoreOwner = activity;
         this.context = activity;
     }
 
     private ViewModelProvider getViewModelProvider(ViewModelStoreOwner owner, final Context context) {
-        return new ViewModelProvider(owner, new ViewModelProvider.Factory() { // from class: dagger.hilt.android.internal.managers.ActivityRetainedComponentManager.1
-            @Override // androidx.lifecycle.ViewModelProvider.Factory
+        return new ViewModelProvider(owner, new ViewModelProvider.Factory() {
+            @Override
             public <T extends ViewModel> T create(Class<T> aClass, CreationExtras creationExtras) {
                 SavedStateHandleHolder savedStateHandleHolder = new SavedStateHandleHolder(creationExtras);
                 return new ActivityRetainedComponentViewModel(((ActivityRetainedComponentBuilderEntryPoint) EntryPointAccessors.fromApplication(context, ActivityRetainedComponentBuilderEntryPoint.class)).retainedComponentBuilder().savedStateHandleHolder(savedStateHandleHolder).build(), savedStateHandleHolder);
@@ -75,8 +68,7 @@ final class ActivityRetainedComponentManager implements GeneratedComponentManage
         });
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // dagger.hilt.internal.GeneratedComponentManager
+    @Override
     public ActivityRetainedComponent generatedComponent() {
         if (this.component == null) {
             synchronized (this.componentLock) {
@@ -97,14 +89,12 @@ final class ActivityRetainedComponentManager implements GeneratedComponentManage
     }
 
     @Module
-    /* loaded from: classes5.dex */
     static abstract class LifecycleModule {
         LifecycleModule() {
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
         @Provides
-        public static ActivityRetainedLifecycle provideActivityRetainedLifecycle() {
+        static ActivityRetainedLifecycle provideActivityRetainedLifecycle() {
             return new RetainedLifecycleImpl();
         }
     }

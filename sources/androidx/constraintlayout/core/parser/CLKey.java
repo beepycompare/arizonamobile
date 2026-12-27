@@ -3,7 +3,6 @@ package androidx.constraintlayout.core.parser;
 import androidx.constraintlayout.core.motion.utils.TypedValues;
 import java.util.ArrayList;
 import java.util.Objects;
-/* loaded from: classes2.dex */
 public class CLKey extends CLContainer {
     private static ArrayList<String> sSections;
 
@@ -40,18 +39,16 @@ public class CLKey extends CLContainer {
         return content();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.constraintlayout.core.parser.CLElement
-    public String toJSON() {
+    @Override
+    protected String toJSON() {
         if (this.mElements.size() > 0) {
             return getDebugName() + content() + ": " + this.mElements.get(0).toJSON();
         }
         return getDebugName() + content() + ": <> ";
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.constraintlayout.core.parser.CLElement
-    public String toFormattedJSON(int i, int i2) {
+    @Override
+    protected String toFormattedJSON(int i, int i2) {
         StringBuilder sb = new StringBuilder(getDebugName());
         addIndent(sb, i);
         String content = content();
@@ -91,7 +88,7 @@ public class CLKey extends CLContainer {
         return null;
     }
 
-    @Override // androidx.constraintlayout.core.parser.CLContainer, androidx.constraintlayout.core.parser.CLElement
+    @Override
     public boolean equals(Object obj) {
         if (this == obj) {
             return true;
@@ -102,7 +99,7 @@ public class CLKey extends CLContainer {
         return false;
     }
 
-    @Override // androidx.constraintlayout.core.parser.CLContainer, androidx.constraintlayout.core.parser.CLElement
+    @Override
     public int hashCode() {
         return super.hashCode();
     }

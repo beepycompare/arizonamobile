@@ -7,32 +7,29 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Intrinsics;
 import kotlinx.metadata.internal.metadata.jvm.deserialization.JvmProtoBufUtil;
-/* compiled from: PanelsNavigatorExt.kt */
 @Metadata(d1 = {"\u00004\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u000e\n\u0002\u0018\u0002\n\u0000\u001at\u0010\u0000\u001a\u00020\u0001\"\b\b\u0000\u0010\u0002*\u00020\u0003\"\b\b\u0001\u0010\u0004*\u00020\u0003\"\b\b\u0002\u0010\u0005*\u00020\u0003*\u0014\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u0002H\u0004\u0012\u0004\u0012\u0002H\u00050\u000626\u0010\u0007\u001a2\u0012\u0016\u0012\u0014\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u0002H\u0004\u0012\u0004\u0012\u0002H\u00050\t\u0012\u0016\u0012\u0014\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u0002H\u0004\u0012\u0004\u0012\u0002H\u00050\t0\bH\u0007\u001a»\u0001\u0010\u0000\u001a\u00020\u0001\"\b\b\u0000\u0010\u0002*\u00020\u0003\"\b\b\u0001\u0010\u0004*\u00020\u0003\"\b\b\u0002\u0010\u0005*\u00020\u0003*\u0014\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u0002H\u0004\u0012\u0004\u0012\u0002H\u00050\u00062\u0006\u0010\n\u001a\u0002H\u00022\b\u0010\u000b\u001a\u0004\u0018\u0001H\u00042\b\u0010\f\u001a\u0004\u0018\u0001H\u00052\\\b\u0002\u0010\r\u001aV\u0012%\u0012#\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u0002H\u0004\u0012\u0004\u0012\u0002H\u00050\t¢\u0006\f\b\u000f\u0012\b\b\u0010\u0012\u0004\b\b(\u0011\u0012%\u0012#\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u0002H\u0004\u0012\u0004\u0012\u0002H\u00050\t¢\u0006\f\b\u000f\u0012\b\b\u0010\u0012\u0004\b\b(\u0012\u0012\u0004\u0012\u00020\u00010\u000eH\u0007¢\u0006\u0002\u0010\u0013\u001a³\u0001\u0010\u0000\u001a\u00020\u0001\"\b\b\u0000\u0010\u0002*\u00020\u0003\"\b\b\u0001\u0010\u0004*\u00020\u0003\"\b\b\u0002\u0010\u0005*\u00020\u0003*\u0014\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u0002H\u0004\u0012\u0004\u0012\u0002H\u00050\u00062\b\u0010\u000b\u001a\u0004\u0018\u0001H\u00042\b\u0010\f\u001a\u0004\u0018\u0001H\u00052\\\b\u0002\u0010\r\u001aV\u0012%\u0012#\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u0002H\u0004\u0012\u0004\u0012\u0002H\u00050\t¢\u0006\f\b\u000f\u0012\b\b\u0010\u0012\u0004\b\b(\u0011\u0012%\u0012#\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u0002H\u0004\u0012\u0004\u0012\u0002H\u00050\t¢\u0006\f\b\u000f\u0012\b\b\u0010\u0012\u0004\b\b(\u0012\u0012\u0004\u0012\u00020\u00010\u000eH\u0007¢\u0006\u0002\u0010\u0014\u001a©\u0001\u0010\u0000\u001a\u00020\u0001\"\b\b\u0000\u0010\u0002*\u00020\u0003\"\b\b\u0001\u0010\u0004*\u00020\u0003\"\b\b\u0002\u0010\u0005*\u00020\u0003*\u0014\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u0002H\u0004\u0012\u0004\u0012\u0002H\u00050\u00062\b\u0010\f\u001a\u0004\u0018\u0001H\u00052\\\b\u0002\u0010\r\u001aV\u0012%\u0012#\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u0002H\u0004\u0012\u0004\u0012\u0002H\u00050\t¢\u0006\f\b\u000f\u0012\b\b\u0010\u0012\u0004\b\b(\u0011\u0012%\u0012#\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u0002H\u0004\u0012\u0004\u0012\u0002H\u00050\t¢\u0006\f\b\u000f\u0012\b\b\u0010\u0012\u0004\b\b(\u0012\u0012\u0004\u0012\u00020\u00010\u000eH\u0007¢\u0006\u0002\u0010\u0015\u001a§\u0001\u0010\u0016\u001a\u00020\u0001\"\b\b\u0000\u0010\u0002*\u00020\u0003\"\b\b\u0001\u0010\u0004*\u00020\u0003\"\b\b\u0002\u0010\u0005*\u00020\u0003*\u0014\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u0002H\u0004\u0012\u0004\u0012\u0002H\u00050\u00062\u0006\u0010\n\u001a\u0002H\u00022\\\b\u0002\u0010\r\u001aV\u0012%\u0012#\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u0002H\u0004\u0012\u0004\u0012\u0002H\u00050\t¢\u0006\f\b\u000f\u0012\b\b\u0010\u0012\u0004\b\b(\u0011\u0012%\u0012#\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u0002H\u0004\u0012\u0004\u0012\u0002H\u00050\t¢\u0006\f\b\u000f\u0012\b\b\u0010\u0012\u0004\b\b(\u0012\u0012\u0004\u0012\u00020\u00010\u000eH\u0007¢\u0006\u0002\u0010\u0015\u001a§\u0001\u0010\u0017\u001a\u00020\u0001\"\b\b\u0000\u0010\u0002*\u00020\u0003\"\b\b\u0001\u0010\u0004*\u00020\u0003\"\b\b\u0002\u0010\u0005*\u00020\u0003*\u0014\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u0002H\u0004\u0012\u0004\u0012\u0002H\u00050\u00062\u0006\u0010\u000b\u001a\u0002H\u00042\\\b\u0002\u0010\r\u001aV\u0012%\u0012#\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u0002H\u0004\u0012\u0004\u0012\u0002H\u00050\t¢\u0006\f\b\u000f\u0012\b\b\u0010\u0012\u0004\b\b(\u0011\u0012%\u0012#\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u0002H\u0004\u0012\u0004\u0012\u0002H\u00050\t¢\u0006\f\b\u000f\u0012\b\b\u0010\u0012\u0004\b\b(\u0012\u0012\u0004\u0012\u00020\u00010\u000eH\u0007¢\u0006\u0002\u0010\u0015\u001a\u009a\u0001\u0010\u0018\u001a\u00020\u0001\"\b\b\u0000\u0010\u0002*\u00020\u0003\"\b\b\u0001\u0010\u0004*\u00020\u0003\"\b\b\u0002\u0010\u0005*\u00020\u0003*\u0014\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u0002H\u0004\u0012\u0004\u0012\u0002H\u00050\u00062\\\b\u0002\u0010\r\u001aV\u0012%\u0012#\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u0002H\u0004\u0012\u0004\u0012\u0002H\u00050\t¢\u0006\f\b\u000f\u0012\b\b\u0010\u0012\u0004\b\b(\u0011\u0012%\u0012#\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u0002H\u0004\u0012\u0004\u0012\u0002H\u00050\t¢\u0006\f\b\u000f\u0012\b\b\u0010\u0012\u0004\b\b(\u0012\u0012\u0004\u0012\u00020\u00010\u000eH\u0007\u001a§\u0001\u0010\u0019\u001a\u00020\u0001\"\b\b\u0000\u0010\u0002*\u00020\u0003\"\b\b\u0001\u0010\u0004*\u00020\u0003\"\b\b\u0002\u0010\u0005*\u00020\u0003*\u0014\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u0002H\u0004\u0012\u0004\u0012\u0002H\u00050\u00062\u0006\u0010\f\u001a\u0002H\u00052\\\b\u0002\u0010\r\u001aV\u0012%\u0012#\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u0002H\u0004\u0012\u0004\u0012\u0002H\u00050\t¢\u0006\f\b\u000f\u0012\b\b\u0010\u0012\u0004\b\b(\u0011\u0012%\u0012#\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u0002H\u0004\u0012\u0004\u0012\u0002H\u00050\t¢\u0006\f\b\u000f\u0012\b\b\u0010\u0012\u0004\b\b(\u0012\u0012\u0004\u0012\u00020\u00010\u000eH\u0007¢\u0006\u0002\u0010\u0015\u001a\u009a\u0001\u0010\u001a\u001a\u00020\u0001\"\b\b\u0000\u0010\u0002*\u00020\u0003\"\b\b\u0001\u0010\u0004*\u00020\u0003\"\b\b\u0002\u0010\u0005*\u00020\u0003*\u0014\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u0002H\u0004\u0012\u0004\u0012\u0002H\u00050\u00062\\\b\u0002\u0010\r\u001aV\u0012%\u0012#\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u0002H\u0004\u0012\u0004\u0012\u0002H\u00050\t¢\u0006\f\b\u000f\u0012\b\b\u0010\u0012\u0004\b\b(\u0011\u0012%\u0012#\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u0002H\u0004\u0012\u0004\u0012\u0002H\u00050\t¢\u0006\f\b\u000f\u0012\b\b\u0010\u0012\u0004\b\b(\u0012\u0012\u0004\u0012\u00020\u00010\u000eH\u0007\u001a\u009a\u0001\u0010\u001b\u001a\u00020\u0001\"\b\b\u0000\u0010\u0002*\u00020\u0003\"\b\b\u0001\u0010\u0004*\u00020\u0003\"\b\b\u0002\u0010\u0005*\u00020\u0003*\u0014\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u0002H\u0004\u0012\u0004\u0012\u0002H\u00050\u00062\\\b\u0002\u0010\r\u001aV\u0012%\u0012#\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u0002H\u0004\u0012\u0004\u0012\u0002H\u00050\t¢\u0006\f\b\u000f\u0012\b\b\u0010\u0012\u0004\b\b(\u0011\u0012%\u0012#\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u0002H\u0004\u0012\u0004\u0012\u0002H\u00050\t¢\u0006\f\b\u000f\u0012\b\b\u0010\u0012\u0004\b\b(\u0012\u0012\u0004\u0012\u00020\u00010\u000eH\u0007\u001a¢\u0001\u0010\u001c\u001a\u00020\u0001\"\b\b\u0000\u0010\u0002*\u00020\u0003\"\b\b\u0001\u0010\u0004*\u00020\u0003\"\b\b\u0002\u0010\u0005*\u00020\u0003*\u0014\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u0002H\u0004\u0012\u0004\u0012\u0002H\u00050\u00062\u0006\u0010\u001d\u001a\u00020\u001e2\\\b\u0002\u0010\r\u001aV\u0012%\u0012#\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u0002H\u0004\u0012\u0004\u0012\u0002H\u00050\t¢\u0006\f\b\u000f\u0012\b\b\u0010\u0012\u0004\b\b(\u0011\u0012%\u0012#\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u0002H\u0004\u0012\u0004\u0012\u0002H\u00050\t¢\u0006\f\b\u000f\u0012\b\b\u0010\u0012\u0004\b\b(\u0012\u0012\u0004\u0012\u00020\u00010\u000eH\u0007¨\u0006\u001f"}, d2 = {"navigate", "", "MC", "", "DC", "EC", "Lcom/arkivanov/decompose/router/panels/PanelsNavigator;", "transformer", "Lkotlin/Function1;", "Lcom/arkivanov/decompose/router/panels/Panels;", JvmProtoBufUtil.DEFAULT_MODULE_NAME, "details", "extra", "onComplete", "Lkotlin/Function2;", "Lkotlin/ParameterName;", "name", "newState", "oldState", "(Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;)V", "(Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Ljava/lang/Object;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;)V", "(Lcom/arkivanov/decompose/router/panels/PanelsNavigator;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;)V", "activateMain", "activateDetails", "dismissDetails", "activateExtra", "dismissExtra", "pop", "setMode", UpdateActivity.UPDATE_MODE, "Lcom/arkivanov/decompose/router/panels/ChildPanelsMode;", "decompose_release"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes4.dex */
 public final class PanelsNavigatorExtKt {
     public static final <MC, DC, EC> void navigate(PanelsNavigator<MC, DC, EC> panelsNavigator, Function1<? super Panels<? extends MC, ? extends DC, ? extends EC>, ? extends Panels<? extends MC, ? extends DC, ? extends EC>> transformer) {
         Intrinsics.checkNotNullParameter(panelsNavigator, "<this>");
         Intrinsics.checkNotNullParameter(transformer, "transformer");
-        panelsNavigator.navigate(transformer, new Function2() { // from class: com.arkivanov.decompose.router.panels.PanelsNavigatorExtKt$$ExternalSyntheticLambda2
-            @Override // kotlin.jvm.functions.Function2
+        panelsNavigator.navigate(transformer, new Function2() {
+            @Override
             public final Object invoke(Object obj, Object obj2) {
                 return PanelsNavigatorExtKt.navigate$lambda$0((Panels) obj, (Panels) obj2);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit navigate$lambda$0(Panels panels, Panels panels2) {
+    static final Unit navigate$lambda$0(Panels panels, Panels panels2) {
         Intrinsics.checkNotNullParameter(panels, "<unused var>");
         Intrinsics.checkNotNullParameter(panels2, "<unused var>");
         return Unit.INSTANCE;
     }
 
-    public static /* synthetic */ void navigate$default(PanelsNavigator panelsNavigator, Object obj, Object obj2, Object obj3, Function2 function2, int i, Object obj4) {
+    public static void navigate$default(PanelsNavigator panelsNavigator, Object obj, Object obj2, Object obj3, Function2 function2, int i, Object obj4) {
         if ((i & 8) != 0) {
-            function2 = new Function2() { // from class: com.arkivanov.decompose.router.panels.PanelsNavigatorExtKt$$ExternalSyntheticLambda7
-                @Override // kotlin.jvm.functions.Function2
+            function2 = new Function2() {
+                @Override
                 public final Object invoke(Object obj5, Object obj6) {
                     return PanelsNavigatorExtKt.navigate$lambda$1((Panels) obj5, (Panels) obj6);
                 }
@@ -41,8 +38,7 @@ public final class PanelsNavigatorExtKt {
         navigate(panelsNavigator, obj, obj2, obj3, function2);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit navigate$lambda$1(Panels panels, Panels panels2) {
+    static final Unit navigate$lambda$1(Panels panels, Panels panels2) {
         Intrinsics.checkNotNullParameter(panels, "<unused var>");
         Intrinsics.checkNotNullParameter(panels2, "<unused var>");
         return Unit.INSTANCE;
@@ -52,24 +48,23 @@ public final class PanelsNavigatorExtKt {
         Intrinsics.checkNotNullParameter(panelsNavigator, "<this>");
         Intrinsics.checkNotNullParameter(main, "main");
         Intrinsics.checkNotNullParameter(onComplete, "onComplete");
-        panelsNavigator.navigate(new Function1() { // from class: com.arkivanov.decompose.router.panels.PanelsNavigatorExtKt$$ExternalSyntheticLambda12
-            @Override // kotlin.jvm.functions.Function1
+        panelsNavigator.navigate(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return PanelsNavigatorExtKt.navigate$lambda$2(main, dc, ec, (Panels) obj);
             }
         }, onComplete);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Panels navigate$lambda$2(Object obj, Object obj2, Object obj3, Panels it) {
+    static final Panels navigate$lambda$2(Object obj, Object obj2, Object obj3, Panels it) {
         Intrinsics.checkNotNullParameter(it, "it");
         return Panels.copy$default(it, obj, obj2, obj3, null, 8, null);
     }
 
-    public static /* synthetic */ void navigate$default(PanelsNavigator panelsNavigator, Object obj, Object obj2, Function2 function2, int i, Object obj3) {
+    public static void navigate$default(PanelsNavigator panelsNavigator, Object obj, Object obj2, Function2 function2, int i, Object obj3) {
         if ((i & 4) != 0) {
-            function2 = new Function2() { // from class: com.arkivanov.decompose.router.panels.PanelsNavigatorExtKt$$ExternalSyntheticLambda16
-                @Override // kotlin.jvm.functions.Function2
+            function2 = new Function2() {
+                @Override
                 public final Object invoke(Object obj4, Object obj5) {
                     return PanelsNavigatorExtKt.navigate$lambda$3((Panels) obj4, (Panels) obj5);
                 }
@@ -78,8 +73,7 @@ public final class PanelsNavigatorExtKt {
         navigate(panelsNavigator, obj, obj2, function2);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit navigate$lambda$3(Panels panels, Panels panels2) {
+    static final Unit navigate$lambda$3(Panels panels, Panels panels2) {
         Intrinsics.checkNotNullParameter(panels, "<unused var>");
         Intrinsics.checkNotNullParameter(panels2, "<unused var>");
         return Unit.INSTANCE;
@@ -88,24 +82,23 @@ public final class PanelsNavigatorExtKt {
     public static final <MC, DC, EC> void navigate(PanelsNavigator<MC, DC, EC> panelsNavigator, final DC dc, final EC ec, Function2<? super Panels<? extends MC, ? extends DC, ? extends EC>, ? super Panels<? extends MC, ? extends DC, ? extends EC>, Unit> onComplete) {
         Intrinsics.checkNotNullParameter(panelsNavigator, "<this>");
         Intrinsics.checkNotNullParameter(onComplete, "onComplete");
-        panelsNavigator.navigate(new Function1() { // from class: com.arkivanov.decompose.router.panels.PanelsNavigatorExtKt$$ExternalSyntheticLambda5
-            @Override // kotlin.jvm.functions.Function1
+        panelsNavigator.navigate(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return PanelsNavigatorExtKt.navigate$lambda$4(dc, ec, (Panels) obj);
             }
         }, onComplete);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Panels navigate$lambda$4(Object obj, Object obj2, Panels it) {
+    static final Panels navigate$lambda$4(Object obj, Object obj2, Panels it) {
         Intrinsics.checkNotNullParameter(it, "it");
         return Panels.copy$default(it, null, obj, obj2, null, 9, null);
     }
 
-    public static /* synthetic */ void navigate$default(PanelsNavigator panelsNavigator, Object obj, Function2 function2, int i, Object obj2) {
+    public static void navigate$default(PanelsNavigator panelsNavigator, Object obj, Function2 function2, int i, Object obj2) {
         if ((i & 2) != 0) {
-            function2 = new Function2() { // from class: com.arkivanov.decompose.router.panels.PanelsNavigatorExtKt$$ExternalSyntheticLambda9
-                @Override // kotlin.jvm.functions.Function2
+            function2 = new Function2() {
+                @Override
                 public final Object invoke(Object obj3, Object obj4) {
                     return PanelsNavigatorExtKt.navigate$lambda$5((Panels) obj3, (Panels) obj4);
                 }
@@ -114,8 +107,7 @@ public final class PanelsNavigatorExtKt {
         navigate(panelsNavigator, obj, function2);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit navigate$lambda$5(Panels panels, Panels panels2) {
+    static final Unit navigate$lambda$5(Panels panels, Panels panels2) {
         Intrinsics.checkNotNullParameter(panels, "<unused var>");
         Intrinsics.checkNotNullParameter(panels2, "<unused var>");
         return Unit.INSTANCE;
@@ -124,24 +116,23 @@ public final class PanelsNavigatorExtKt {
     public static final <MC, DC, EC> void navigate(PanelsNavigator<MC, DC, EC> panelsNavigator, final EC ec, Function2<? super Panels<? extends MC, ? extends DC, ? extends EC>, ? super Panels<? extends MC, ? extends DC, ? extends EC>, Unit> onComplete) {
         Intrinsics.checkNotNullParameter(panelsNavigator, "<this>");
         Intrinsics.checkNotNullParameter(onComplete, "onComplete");
-        panelsNavigator.navigate(new Function1() { // from class: com.arkivanov.decompose.router.panels.PanelsNavigatorExtKt$$ExternalSyntheticLambda19
-            @Override // kotlin.jvm.functions.Function1
+        panelsNavigator.navigate(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return PanelsNavigatorExtKt.navigate$lambda$6(ec, (Panels) obj);
             }
         }, onComplete);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Panels navigate$lambda$6(Object obj, Panels it) {
+    static final Panels navigate$lambda$6(Object obj, Panels it) {
         Intrinsics.checkNotNullParameter(it, "it");
         return Panels.copy$default(it, null, null, obj, null, 11, null);
     }
 
-    public static /* synthetic */ void activateMain$default(PanelsNavigator panelsNavigator, Object obj, Function2 function2, int i, Object obj2) {
+    public static void activateMain$default(PanelsNavigator panelsNavigator, Object obj, Function2 function2, int i, Object obj2) {
         if ((i & 2) != 0) {
-            function2 = new Function2() { // from class: com.arkivanov.decompose.router.panels.PanelsNavigatorExtKt$$ExternalSyntheticLambda10
-                @Override // kotlin.jvm.functions.Function2
+            function2 = new Function2() {
+                @Override
                 public final Object invoke(Object obj3, Object obj4) {
                     return PanelsNavigatorExtKt.activateMain$lambda$7((Panels) obj3, (Panels) obj4);
                 }
@@ -150,8 +141,7 @@ public final class PanelsNavigatorExtKt {
         activateMain(panelsNavigator, obj, function2);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit activateMain$lambda$7(Panels panels, Panels panels2) {
+    static final Unit activateMain$lambda$7(Panels panels, Panels panels2) {
         Intrinsics.checkNotNullParameter(panels, "<unused var>");
         Intrinsics.checkNotNullParameter(panels2, "<unused var>");
         return Unit.INSTANCE;
@@ -161,24 +151,23 @@ public final class PanelsNavigatorExtKt {
         Intrinsics.checkNotNullParameter(panelsNavigator, "<this>");
         Intrinsics.checkNotNullParameter(main, "main");
         Intrinsics.checkNotNullParameter(onComplete, "onComplete");
-        panelsNavigator.navigate(new Function1() { // from class: com.arkivanov.decompose.router.panels.PanelsNavigatorExtKt$$ExternalSyntheticLambda13
-            @Override // kotlin.jvm.functions.Function1
+        panelsNavigator.navigate(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return PanelsNavigatorExtKt.activateMain$lambda$8(main, (Panels) obj);
             }
         }, onComplete);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Panels activateMain$lambda$8(Object obj, Panels it) {
+    static final Panels activateMain$lambda$8(Object obj, Panels it) {
         Intrinsics.checkNotNullParameter(it, "it");
         return Panels.copy$default(it, obj, null, null, null, 14, null);
     }
 
-    public static /* synthetic */ void activateDetails$default(PanelsNavigator panelsNavigator, Object obj, Function2 function2, int i, Object obj2) {
+    public static void activateDetails$default(PanelsNavigator panelsNavigator, Object obj, Function2 function2, int i, Object obj2) {
         if ((i & 2) != 0) {
-            function2 = new Function2() { // from class: com.arkivanov.decompose.router.panels.PanelsNavigatorExtKt$$ExternalSyntheticLambda3
-                @Override // kotlin.jvm.functions.Function2
+            function2 = new Function2() {
+                @Override
                 public final Object invoke(Object obj3, Object obj4) {
                     return PanelsNavigatorExtKt.activateDetails$lambda$9((Panels) obj3, (Panels) obj4);
                 }
@@ -187,8 +176,7 @@ public final class PanelsNavigatorExtKt {
         activateDetails(panelsNavigator, obj, function2);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit activateDetails$lambda$9(Panels panels, Panels panels2) {
+    static final Unit activateDetails$lambda$9(Panels panels, Panels panels2) {
         Intrinsics.checkNotNullParameter(panels, "<unused var>");
         Intrinsics.checkNotNullParameter(panels2, "<unused var>");
         return Unit.INSTANCE;
@@ -198,24 +186,23 @@ public final class PanelsNavigatorExtKt {
         Intrinsics.checkNotNullParameter(panelsNavigator, "<this>");
         Intrinsics.checkNotNullParameter(details, "details");
         Intrinsics.checkNotNullParameter(onComplete, "onComplete");
-        panelsNavigator.navigate(new Function1() { // from class: com.arkivanov.decompose.router.panels.PanelsNavigatorExtKt$$ExternalSyntheticLambda17
-            @Override // kotlin.jvm.functions.Function1
+        panelsNavigator.navigate(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return PanelsNavigatorExtKt.activateDetails$lambda$10(details, (Panels) obj);
             }
         }, onComplete);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Panels activateDetails$lambda$10(Object obj, Panels it) {
+    static final Panels activateDetails$lambda$10(Object obj, Panels it) {
         Intrinsics.checkNotNullParameter(it, "it");
         return Panels.copy$default(it, null, obj, null, null, 13, null);
     }
 
-    public static /* synthetic */ void dismissDetails$default(PanelsNavigator panelsNavigator, Function2 function2, int i, Object obj) {
+    public static void dismissDetails$default(PanelsNavigator panelsNavigator, Function2 function2, int i, Object obj) {
         if ((i & 1) != 0) {
-            function2 = new Function2() { // from class: com.arkivanov.decompose.router.panels.PanelsNavigatorExtKt$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function2
+            function2 = new Function2() {
+                @Override
                 public final Object invoke(Object obj2, Object obj3) {
                     return PanelsNavigatorExtKt.dismissDetails$lambda$11((Panels) obj2, (Panels) obj3);
                 }
@@ -224,8 +211,7 @@ public final class PanelsNavigatorExtKt {
         dismissDetails(panelsNavigator, function2);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit dismissDetails$lambda$11(Panels panels, Panels panels2) {
+    static final Unit dismissDetails$lambda$11(Panels panels, Panels panels2) {
         Intrinsics.checkNotNullParameter(panels, "<unused var>");
         Intrinsics.checkNotNullParameter(panels2, "<unused var>");
         return Unit.INSTANCE;
@@ -234,24 +220,23 @@ public final class PanelsNavigatorExtKt {
     public static final <MC, DC, EC> void dismissDetails(PanelsNavigator<MC, DC, EC> panelsNavigator, Function2<? super Panels<? extends MC, ? extends DC, ? extends EC>, ? super Panels<? extends MC, ? extends DC, ? extends EC>, Unit> onComplete) {
         Intrinsics.checkNotNullParameter(panelsNavigator, "<this>");
         Intrinsics.checkNotNullParameter(onComplete, "onComplete");
-        panelsNavigator.navigate(new Function1() { // from class: com.arkivanov.decompose.router.panels.PanelsNavigatorExtKt$$ExternalSyntheticLambda6
-            @Override // kotlin.jvm.functions.Function1
+        panelsNavigator.navigate(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return PanelsNavigatorExtKt.dismissDetails$lambda$12((Panels) obj);
             }
         }, onComplete);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Panels dismissDetails$lambda$12(Panels it) {
+    static final Panels dismissDetails$lambda$12(Panels it) {
         Intrinsics.checkNotNullParameter(it, "it");
         return Panels.copy$default(it, null, null, null, null, 13, null);
     }
 
-    public static /* synthetic */ void activateExtra$default(PanelsNavigator panelsNavigator, Object obj, Function2 function2, int i, Object obj2) {
+    public static void activateExtra$default(PanelsNavigator panelsNavigator, Object obj, Function2 function2, int i, Object obj2) {
         if ((i & 2) != 0) {
-            function2 = new Function2() { // from class: com.arkivanov.decompose.router.panels.PanelsNavigatorExtKt$$ExternalSyntheticLambda8
-                @Override // kotlin.jvm.functions.Function2
+            function2 = new Function2() {
+                @Override
                 public final Object invoke(Object obj3, Object obj4) {
                     return PanelsNavigatorExtKt.activateExtra$lambda$13((Panels) obj3, (Panels) obj4);
                 }
@@ -260,8 +245,7 @@ public final class PanelsNavigatorExtKt {
         activateExtra(panelsNavigator, obj, function2);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit activateExtra$lambda$13(Panels panels, Panels panels2) {
+    static final Unit activateExtra$lambda$13(Panels panels, Panels panels2) {
         Intrinsics.checkNotNullParameter(panels, "<unused var>");
         Intrinsics.checkNotNullParameter(panels2, "<unused var>");
         return Unit.INSTANCE;
@@ -271,24 +255,23 @@ public final class PanelsNavigatorExtKt {
         Intrinsics.checkNotNullParameter(panelsNavigator, "<this>");
         Intrinsics.checkNotNullParameter(extra, "extra");
         Intrinsics.checkNotNullParameter(onComplete, "onComplete");
-        panelsNavigator.navigate(new Function1() { // from class: com.arkivanov.decompose.router.panels.PanelsNavigatorExtKt$$ExternalSyntheticLambda4
-            @Override // kotlin.jvm.functions.Function1
+        panelsNavigator.navigate(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return PanelsNavigatorExtKt.activateExtra$lambda$14(extra, (Panels) obj);
             }
         }, onComplete);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Panels activateExtra$lambda$14(Object obj, Panels it) {
+    static final Panels activateExtra$lambda$14(Object obj, Panels it) {
         Intrinsics.checkNotNullParameter(it, "it");
         return Panels.copy$default(it, null, null, obj, null, 11, null);
     }
 
-    public static /* synthetic */ void dismissExtra$default(PanelsNavigator panelsNavigator, Function2 function2, int i, Object obj) {
+    public static void dismissExtra$default(PanelsNavigator panelsNavigator, Function2 function2, int i, Object obj) {
         if ((i & 1) != 0) {
-            function2 = new Function2() { // from class: com.arkivanov.decompose.router.panels.PanelsNavigatorExtKt$$ExternalSyntheticLambda11
-                @Override // kotlin.jvm.functions.Function2
+            function2 = new Function2() {
+                @Override
                 public final Object invoke(Object obj2, Object obj3) {
                     return PanelsNavigatorExtKt.dismissExtra$lambda$15((Panels) obj2, (Panels) obj3);
                 }
@@ -297,8 +280,7 @@ public final class PanelsNavigatorExtKt {
         dismissExtra(panelsNavigator, function2);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit dismissExtra$lambda$15(Panels panels, Panels panels2) {
+    static final Unit dismissExtra$lambda$15(Panels panels, Panels panels2) {
         Intrinsics.checkNotNullParameter(panels, "<unused var>");
         Intrinsics.checkNotNullParameter(panels2, "<unused var>");
         return Unit.INSTANCE;
@@ -307,24 +289,23 @@ public final class PanelsNavigatorExtKt {
     public static final <MC, DC, EC> void dismissExtra(PanelsNavigator<MC, DC, EC> panelsNavigator, Function2<? super Panels<? extends MC, ? extends DC, ? extends EC>, ? super Panels<? extends MC, ? extends DC, ? extends EC>, Unit> onComplete) {
         Intrinsics.checkNotNullParameter(panelsNavigator, "<this>");
         Intrinsics.checkNotNullParameter(onComplete, "onComplete");
-        panelsNavigator.navigate(new Function1() { // from class: com.arkivanov.decompose.router.panels.PanelsNavigatorExtKt$$ExternalSyntheticLambda15
-            @Override // kotlin.jvm.functions.Function1
+        panelsNavigator.navigate(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return PanelsNavigatorExtKt.dismissExtra$lambda$16((Panels) obj);
             }
         }, onComplete);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Panels dismissExtra$lambda$16(Panels it) {
+    static final Panels dismissExtra$lambda$16(Panels it) {
         Intrinsics.checkNotNullParameter(it, "it");
         return Panels.copy$default(it, null, null, null, null, 11, null);
     }
 
-    public static /* synthetic */ void pop$default(PanelsNavigator panelsNavigator, Function2 function2, int i, Object obj) {
+    public static void pop$default(PanelsNavigator panelsNavigator, Function2 function2, int i, Object obj) {
         if ((i & 1) != 0) {
-            function2 = new Function2() { // from class: com.arkivanov.decompose.router.panels.PanelsNavigatorExtKt$$ExternalSyntheticLambda20
-                @Override // kotlin.jvm.functions.Function2
+            function2 = new Function2() {
+                @Override
                 public final Object invoke(Object obj2, Object obj3) {
                     return PanelsNavigatorExtKt.pop$lambda$17((Panels) obj2, (Panels) obj3);
                 }
@@ -333,8 +314,7 @@ public final class PanelsNavigatorExtKt {
         pop(panelsNavigator, function2);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit pop$lambda$17(Panels panels, Panels panels2) {
+    static final Unit pop$lambda$17(Panels panels, Panels panels2) {
         Intrinsics.checkNotNullParameter(panels, "<unused var>");
         Intrinsics.checkNotNullParameter(panels2, "<unused var>");
         return Unit.INSTANCE;
@@ -343,24 +323,23 @@ public final class PanelsNavigatorExtKt {
     public static final <MC, DC, EC> void pop(PanelsNavigator<MC, DC, EC> panelsNavigator, Function2<? super Panels<? extends MC, ? extends DC, ? extends EC>, ? super Panels<? extends MC, ? extends DC, ? extends EC>, Unit> onComplete) {
         Intrinsics.checkNotNullParameter(panelsNavigator, "<this>");
         Intrinsics.checkNotNullParameter(onComplete, "onComplete");
-        panelsNavigator.navigate(new Function1() { // from class: com.arkivanov.decompose.router.panels.PanelsNavigatorExtKt$$ExternalSyntheticLambda1
-            @Override // kotlin.jvm.functions.Function1
+        panelsNavigator.navigate(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return PanelsNavigatorExtKt.pop$lambda$18((Panels) obj);
             }
         }, onComplete);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Panels pop$lambda$18(Panels state) {
+    static final Panels pop$lambda$18(Panels state) {
         Intrinsics.checkNotNullParameter(state, "state");
         return state.getExtra() != null ? Panels.copy$default(state, null, null, null, null, 11, null) : state.getDetails() != null ? Panels.copy$default(state, null, null, null, null, 13, null) : state;
     }
 
-    public static /* synthetic */ void setMode$default(PanelsNavigator panelsNavigator, ChildPanelsMode childPanelsMode, Function2 function2, int i, Object obj) {
+    public static void setMode$default(PanelsNavigator panelsNavigator, ChildPanelsMode childPanelsMode, Function2 function2, int i, Object obj) {
         if ((i & 2) != 0) {
-            function2 = new Function2() { // from class: com.arkivanov.decompose.router.panels.PanelsNavigatorExtKt$$ExternalSyntheticLambda18
-                @Override // kotlin.jvm.functions.Function2
+            function2 = new Function2() {
+                @Override
                 public final Object invoke(Object obj2, Object obj3) {
                     return PanelsNavigatorExtKt.setMode$lambda$19((Panels) obj2, (Panels) obj3);
                 }
@@ -369,8 +348,7 @@ public final class PanelsNavigatorExtKt {
         setMode(panelsNavigator, childPanelsMode, function2);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit setMode$lambda$19(Panels panels, Panels panels2) {
+    static final Unit setMode$lambda$19(Panels panels, Panels panels2) {
         Intrinsics.checkNotNullParameter(panels, "<unused var>");
         Intrinsics.checkNotNullParameter(panels2, "<unused var>");
         return Unit.INSTANCE;
@@ -380,16 +358,15 @@ public final class PanelsNavigatorExtKt {
         Intrinsics.checkNotNullParameter(panelsNavigator, "<this>");
         Intrinsics.checkNotNullParameter(mode, "mode");
         Intrinsics.checkNotNullParameter(onComplete, "onComplete");
-        panelsNavigator.navigate(new Function1() { // from class: com.arkivanov.decompose.router.panels.PanelsNavigatorExtKt$$ExternalSyntheticLambda14
-            @Override // kotlin.jvm.functions.Function1
+        panelsNavigator.navigate(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return PanelsNavigatorExtKt.setMode$lambda$20(ChildPanelsMode.this, (Panels) obj);
             }
         }, onComplete);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Panels setMode$lambda$20(ChildPanelsMode childPanelsMode, Panels it) {
+    static final Panels setMode$lambda$20(ChildPanelsMode childPanelsMode, Panels it) {
         Intrinsics.checkNotNullParameter(it, "it");
         return Panels.copy$default(it, null, null, null, childPanelsMode, 7, null);
     }

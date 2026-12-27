@@ -18,7 +18,6 @@ import androidx.appcompat.widget.ActionMenuView;
 import androidx.appcompat.widget.AppCompatTextView;
 import androidx.appcompat.widget.ForwardingListener;
 import androidx.appcompat.widget.TooltipCompat;
-/* loaded from: classes.dex */
 public class ActionMenuItemView extends AppCompatTextView implements MenuView.ItemView, View.OnClickListener, ActionMenuView.ActionMenuChildView {
     private static final int MAX_ICON_SIZE = 32;
     private static final String TAG = "ActionMenuItemView";
@@ -34,29 +33,28 @@ public class ActionMenuItemView extends AppCompatTextView implements MenuView.It
     private int mSavedPaddingLeft;
     private CharSequence mTitle;
 
-    /* loaded from: classes.dex */
     public static abstract class PopupCallback {
         public abstract ShowableListMenu getPopup();
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
+    @Override
     public boolean prefersCondensedTitle() {
         return true;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
+    @Override
     public void setCheckable(boolean z) {
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
+    @Override
     public void setChecked(boolean z) {
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
+    @Override
     public void setShortcut(boolean z, char c) {
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
+    @Override
     public boolean showsIcon() {
         return true;
     }
@@ -82,14 +80,14 @@ public class ActionMenuItemView extends AppCompatTextView implements MenuView.It
         setSaveEnabled(false);
     }
 
-    @Override // android.widget.TextView, android.view.View
+    @Override
     public void onConfigurationChanged(Configuration configuration) {
         super.onConfigurationChanged(configuration);
         this.mAllowTextWithIcon = shouldAllowTextWithIcon();
         updateTextButtonVisibility();
     }
 
-    @Override // android.widget.TextView, android.view.View
+    @Override
     public CharSequence getAccessibilityClassName() {
         return Button.class.getName();
     }
@@ -104,18 +102,18 @@ public class ActionMenuItemView extends AppCompatTextView implements MenuView.It
         return true;
     }
 
-    @Override // android.widget.TextView, android.view.View
+    @Override
     public void setPadding(int i, int i2, int i3, int i4) {
         this.mSavedPaddingLeft = i;
         super.setPadding(i, i2, i3, i4);
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
+    @Override
     public MenuItemImpl getItemData() {
         return this.mItemData;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
+    @Override
     public void initialize(MenuItemImpl menuItemImpl, int i) {
         this.mItemData = menuItemImpl;
         setIcon(menuItemImpl.getIcon());
@@ -128,7 +126,7 @@ public class ActionMenuItemView extends AppCompatTextView implements MenuView.It
         }
     }
 
-    @Override // android.widget.TextView, android.view.View
+    @Override
     public boolean onTouchEvent(MotionEvent motionEvent) {
         ForwardingListener forwardingListener;
         if (this.mItemData.hasSubMenu() && (forwardingListener = this.mForwardingListener) != null && forwardingListener.onTouch(this, motionEvent)) {
@@ -137,7 +135,7 @@ public class ActionMenuItemView extends AppCompatTextView implements MenuView.It
         return super.onTouchEvent(motionEvent);
     }
 
-    @Override // android.view.View.OnClickListener
+    @Override
     public void onClick(View view) {
         MenuBuilder.ItemInvoker itemInvoker = this.mItemInvoker;
         if (itemInvoker != null) {
@@ -185,7 +183,7 @@ public class ActionMenuItemView extends AppCompatTextView implements MenuView.It
         }
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
+    @Override
     public void setIcon(Drawable drawable) {
         this.mIcon = drawable;
         if (drawable != null) {
@@ -211,25 +209,24 @@ public class ActionMenuItemView extends AppCompatTextView implements MenuView.It
         return !TextUtils.isEmpty(getText());
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
+    @Override
     public void setTitle(CharSequence charSequence) {
         this.mTitle = charSequence;
         updateTextButtonVisibility();
     }
 
-    @Override // androidx.appcompat.widget.ActionMenuView.ActionMenuChildView
+    @Override
     public boolean needsDividerBefore() {
         return hasText() && this.mItemData.getIcon() == null;
     }
 
-    @Override // androidx.appcompat.widget.ActionMenuView.ActionMenuChildView
+    @Override
     public boolean needsDividerAfter() {
         return hasText();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.appcompat.widget.AppCompatTextView, android.widget.TextView, android.view.View
-    public void onMeasure(int i, int i2) {
+    @Override
+    protected void onMeasure(int i, int i2) {
         int i3;
         boolean hasText = hasText();
         if (hasText && (i3 = this.mSavedPaddingLeft) >= 0) {
@@ -252,13 +249,12 @@ public class ActionMenuItemView extends AppCompatTextView implements MenuView.It
         super.setPadding((getMeasuredWidth() - this.mIcon.getBounds().width()) / 2, getPaddingTop(), getPaddingRight(), getPaddingBottom());
     }
 
-    /* loaded from: classes.dex */
     private class ActionMenuItemForwardingListener extends ForwardingListener {
         public ActionMenuItemForwardingListener() {
             super(ActionMenuItemView.this);
         }
 
-        @Override // androidx.appcompat.widget.ForwardingListener
+        @Override
         public ShowableListMenu getPopup() {
             if (ActionMenuItemView.this.mPopupCallback != null) {
                 return ActionMenuItemView.this.mPopupCallback.getPopup();
@@ -266,14 +262,14 @@ public class ActionMenuItemView extends AppCompatTextView implements MenuView.It
             return null;
         }
 
-        @Override // androidx.appcompat.widget.ForwardingListener
+        @Override
         protected boolean onForwardingStarted() {
             ShowableListMenu popup;
             return ActionMenuItemView.this.mItemInvoker != null && ActionMenuItemView.this.mItemInvoker.invokeItem(ActionMenuItemView.this.mItemData) && (popup = getPopup()) != null && popup.isShowing();
         }
     }
 
-    @Override // android.widget.TextView, android.view.View
+    @Override
     public void onRestoreInstanceState(Parcelable parcelable) {
         super.onRestoreInstanceState(null);
     }

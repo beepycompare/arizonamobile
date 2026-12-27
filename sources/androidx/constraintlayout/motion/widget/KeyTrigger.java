@@ -7,7 +7,6 @@ import android.util.AttributeSet;
 import android.util.Log;
 import android.util.SparseIntArray;
 import android.view.View;
-import android.view.ViewGroup;
 import androidx.constraintlayout.core.motion.utils.TypedValues;
 import androidx.constraintlayout.motion.utils.ViewSpline;
 import androidx.constraintlayout.widget.ConstraintAttribute;
@@ -16,7 +15,6 @@ import java.lang.reflect.Method;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Locale;
-/* loaded from: classes2.dex */
 public class KeyTrigger extends Key {
     public static final String CROSS = "CROSS";
     public static final int KEY_TYPE = 5;
@@ -55,11 +53,11 @@ public class KeyTrigger extends Key {
     private float mFireThreshold = Float.NaN;
     private boolean mPostLayout = false;
 
-    @Override // androidx.constraintlayout.motion.widget.Key
+    @Override
     public void addValues(HashMap<String, ViewSpline> hashMap) {
     }
 
-    @Override // androidx.constraintlayout.motion.widget.Key
+    @Override
     public void getAttributeNames(HashSet<String> hashSet) {
     }
 
@@ -68,7 +66,7 @@ public class KeyTrigger extends Key {
         this.mCustomConstraints = new HashMap<>();
     }
 
-    @Override // androidx.constraintlayout.motion.widget.Key
+    @Override
     public void load(Context context, AttributeSet attributeSet) {
         Loader.read(this, context.obtainStyledAttributes(attributeSet, R.styleable.KeyTrigger), context);
     }
@@ -77,7 +75,7 @@ public class KeyTrigger extends Key {
         return this.mCurveFit;
     }
 
-    @Override // androidx.constraintlayout.motion.widget.Key
+    @Override
     public void setValue(String str, Object obj) {
         str.hashCode();
         char c = 65535;
@@ -207,144 +205,16 @@ public class KeyTrigger extends Key {
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:36:0x008a  */
-    /* JADX WARN: Removed duplicated region for block: B:41:0x009c  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x00b1  */
-    /* JADX WARN: Removed duplicated region for block: B:52:0x00c3  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public void conditionallyFire(float f, View view) {
-        boolean z;
-        boolean z2;
-        boolean z3;
-        boolean z4;
-        boolean z5;
-        boolean z6;
-        if (this.mTriggerCollisionId != UNSET) {
-            if (this.mTriggerCollisionView == null) {
-                this.mTriggerCollisionView = ((ViewGroup) view.getParent()).findViewById(this.mTriggerCollisionId);
-            }
-            setUpRect(this.mCollisionRect, this.mTriggerCollisionView, this.mPostLayout);
-            setUpRect(this.mTargetRect, view, this.mPostLayout);
-            boolean intersect = this.mCollisionRect.intersect(this.mTargetRect);
-            boolean z7 = this.mFireCrossReset;
-            if (intersect) {
-                if (z7) {
-                    this.mFireCrossReset = false;
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (this.mFirePositiveReset) {
-                    this.mFirePositiveReset = false;
-                    z6 = true;
-                } else {
-                    z6 = false;
-                }
-                this.mFireNegativeReset = true;
-                z5 = z6;
-                z3 = false;
-            } else {
-                if (z7) {
-                    z = false;
-                } else {
-                    this.mFireCrossReset = true;
-                    z = true;
-                }
-                if (this.mFireNegativeReset) {
-                    this.mFireNegativeReset = false;
-                    z3 = true;
-                } else {
-                    z3 = false;
-                }
-                this.mFirePositiveReset = true;
-                z5 = false;
-            }
-        } else {
-            boolean z8 = this.mFireCrossReset;
-            float f2 = this.mFireThreshold;
-            if (z8) {
-                if ((f - f2) * (this.mFireLastPos - f2) < 0.0f) {
-                    this.mFireCrossReset = false;
-                    z = true;
-                    z2 = this.mFireNegativeReset;
-                    float f3 = this.mFireThreshold;
-                    if (!z2) {
-                        float f4 = f - f3;
-                        if ((this.mFireLastPos - f3) * f4 < 0.0f && f4 < 0.0f) {
-                            this.mFireNegativeReset = false;
-                            z3 = true;
-                            z4 = this.mFirePositiveReset;
-                            float f5 = this.mFireThreshold;
-                            if (z4) {
-                                float f6 = f - f5;
-                                if ((this.mFireLastPos - f5) * f6 < 0.0f && f6 > 0.0f) {
-                                    this.mFirePositiveReset = false;
-                                    z5 = true;
-                                }
-                            } else if (Math.abs(f - f5) > this.mTriggerSlack) {
-                                this.mFirePositiveReset = true;
-                            }
-                            z5 = false;
-                        }
-                    } else if (Math.abs(f - f3) > this.mTriggerSlack) {
-                        this.mFireNegativeReset = true;
-                    }
-                    z3 = false;
-                    z4 = this.mFirePositiveReset;
-                    float f52 = this.mFireThreshold;
-                    if (z4) {
-                    }
-                    z5 = false;
-                }
-            } else if (Math.abs(f - f2) > this.mTriggerSlack) {
-                this.mFireCrossReset = true;
-            }
-            z = false;
-            z2 = this.mFireNegativeReset;
-            float f32 = this.mFireThreshold;
-            if (!z2) {
-            }
-            z3 = false;
-            z4 = this.mFirePositiveReset;
-            float f522 = this.mFireThreshold;
-            if (z4) {
-            }
-            z5 = false;
-        }
-        this.mFireLastPos = f;
-        if (z3 || z || z5) {
-            ((MotionLayout) view.getParent()).fireTrigger(this.mTriggerID, z5, f);
-        }
-        View findViewById = this.mTriggerReceiver == UNSET ? view : ((MotionLayout) view.getParent()).findViewById(this.mTriggerReceiver);
-        if (z3) {
-            String str = this.mNegativeCross;
-            if (str != null) {
-                fire(str, findViewById);
-            }
-            if (this.mViewTransitionOnNegativeCross != UNSET) {
-                ((MotionLayout) view.getParent()).viewTransition(this.mViewTransitionOnNegativeCross, findViewById);
-            }
-        }
-        if (z5) {
-            String str2 = this.mPositiveCross;
-            if (str2 != null) {
-                fire(str2, findViewById);
-            }
-            if (this.mViewTransitionOnPositiveCross != UNSET) {
-                ((MotionLayout) view.getParent()).viewTransition(this.mViewTransitionOnPositiveCross, findViewById);
-            }
-        }
-        if (z) {
-            String str3 = this.mCross;
-            if (str3 != null) {
-                fire(str3, findViewById);
-            }
-            if (this.mViewTransitionOnCross != UNSET) {
-                ((MotionLayout) view.getParent()).viewTransition(this.mViewTransitionOnCross, findViewById);
-            }
-        }
+    public void conditionallyFire(float r9, android.view.View r10) {
+        /*
+            Method dump skipped, instructions count: 340
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.constraintlayout.motion.widget.KeyTrigger.conditionallyFire(float, android.view.View):void");
     }
 
     private void fire(String str, View view) {
@@ -397,7 +267,7 @@ public class KeyTrigger extends Key {
         }
     }
 
-    @Override // androidx.constraintlayout.motion.widget.Key
+    @Override
     public Key copy(Key key) {
         super.copy(key);
         KeyTrigger keyTrigger = (KeyTrigger) key;
@@ -422,13 +292,11 @@ public class KeyTrigger extends Key {
         return this;
     }
 
-    @Override // androidx.constraintlayout.motion.widget.Key
-    /* renamed from: clone */
+    @Override
     public Key mo8643clone() {
         return new KeyTrigger().copy(this);
     }
 
-    /* loaded from: classes2.dex */
     private static class Loader {
         private static final int COLLISION = 9;
         private static final int CROSS = 4;

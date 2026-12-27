@@ -1,15 +1,12 @@
 package io.appmetrica.analytics.impl;
 
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* loaded from: classes5.dex */
 public final class K2 {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final J2 f628a;
+    public final J2 f627a;
     public final Boolean b;
 
     public K2(J2 j2, Boolean bool) {
-        this.f628a = j2;
+        this.f627a = j2;
         this.b = bool;
     }
 
@@ -19,7 +16,7 @@ public final class K2 {
         }
         if (obj != null && K2.class == obj.getClass()) {
             K2 k2 = (K2) obj;
-            if (this.f628a != k2.f628a) {
+            if (this.f627a != k2.f627a) {
                 return false;
             }
             Boolean bool = this.b;
@@ -34,13 +31,13 @@ public final class K2 {
     }
 
     public final int hashCode() {
-        J2 j2 = this.f628a;
+        J2 j2 = this.f627a;
         int hashCode = (j2 != null ? j2.hashCode() : 0) * 31;
         Boolean bool = this.b;
         return hashCode + (bool != null ? bool.hashCode() : 0);
     }
 
     public final String toString() {
-        return "BackgroundRestrictionsState{mAppStandByBucket=" + this.f628a + ", mBackgroundRestricted=" + this.b + AbstractJsonLexerKt.END_OBJ;
+        return "BackgroundRestrictionsState{mAppStandByBucket=" + this.f627a + ", mBackgroundRestricted=" + this.b + AbstractJsonLexerKt.END_OBJ;
     }
 }

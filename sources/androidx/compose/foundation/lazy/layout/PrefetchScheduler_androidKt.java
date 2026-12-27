@@ -9,13 +9,11 @@ import androidx.compose.ui.platform.AndroidCompositionLocals_androidKt;
 import java.util.Locale;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: PrefetchScheduler.android.kt */
 @Metadata(d1 = {"\u0000\u0011\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\b\u0005*\u0001\u0004\u001a\r\u0010\u0000\u001a\u00020\u0001H\u0001¢\u0006\u0002\u0010\u0002\"\u001a\u0010\u0003\u001a\u0004\u0018\u00010\u00048\u0002X\u0083\u0004¢\u0006\n\n\u0002\u0010\u0007\u0012\u0004\b\u0005\u0010\u0006¨\u0006\b"}, d2 = {"rememberDefaultPrefetchScheduler", "Landroidx/compose/foundation/lazy/layout/PrefetchScheduler;", "(Landroidx/compose/runtime/Composer;I)Landroidx/compose/foundation/lazy/layout/PrefetchScheduler;", "RobolectricImpl", "androidx/compose/foundation/lazy/layout/PrefetchScheduler_androidKt$RobolectricImpl$1", "getRobolectricImpl$annotations", "()V", "Landroidx/compose/foundation/lazy/layout/PrefetchScheduler_androidKt$RobolectricImpl$1;", "foundation"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class PrefetchScheduler_androidKt {
     private static final PrefetchScheduler_androidKt$RobolectricImpl$1 RobolectricImpl;
 
-    private static /* synthetic */ void getRobolectricImpl$annotations() {
+    private static void getRobolectricImpl$annotations() {
     }
 
     public static final PrefetchScheduler rememberDefaultPrefetchScheduler(Composer composer, int i) {
@@ -61,16 +59,14 @@ public final class PrefetchScheduler_androidKt {
         return prefetchScheduler_androidKt$RobolectricImpl$1;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r0v6, types: [androidx.compose.foundation.lazy.layout.PrefetchScheduler_androidKt$RobolectricImpl$1] */
     static {
         PrefetchScheduler_androidKt$RobolectricImpl$1 prefetchScheduler_androidKt$RobolectricImpl$1;
         if (Build.FINGERPRINT != null) {
             String lowerCase = Build.FINGERPRINT.toLowerCase(Locale.ROOT);
             Intrinsics.checkNotNullExpressionValue(lowerCase, "toLowerCase(...)");
             if (Intrinsics.areEqual(lowerCase, "robolectric")) {
-                prefetchScheduler_androidKt$RobolectricImpl$1 = new PrefetchScheduler() { // from class: androidx.compose.foundation.lazy.layout.PrefetchScheduler_androidKt$RobolectricImpl$1
-                    @Override // androidx.compose.foundation.lazy.layout.PrefetchScheduler
+                prefetchScheduler_androidKt$RobolectricImpl$1 = new PrefetchScheduler() {
+                    @Override
                     public void schedulePrefetch(PrefetchRequest prefetchRequest) {
                     }
                 };

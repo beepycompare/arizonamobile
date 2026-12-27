@@ -1,7 +1,6 @@
 package com.google.firebase.crashlytics.internal.model;
 
 import com.google.firebase.crashlytics.internal.model.CrashlyticsReport;
-/* loaded from: classes4.dex */
 final class AutoValue_CrashlyticsReport_Session_Event_Log extends CrashlyticsReport.Session.Event.Log {
     private final String content;
 
@@ -9,7 +8,7 @@ final class AutoValue_CrashlyticsReport_Session_Event_Log extends CrashlyticsRep
         this.content = str;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Log
+    @Override
     public String getContent() {
         return this.content;
     }
@@ -32,12 +31,13 @@ final class AutoValue_CrashlyticsReport_Session_Event_Log extends CrashlyticsRep
         return this.content.hashCode() ^ 1000003;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class Builder extends CrashlyticsReport.Session.Event.Log.Builder {
+    static final class Builder extends CrashlyticsReport.Session.Event.Log.Builder {
         private String content;
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Log.Builder
+        Builder() {
+        }
+
+        @Override
         public CrashlyticsReport.Session.Event.Log.Builder setContent(String str) {
             if (str == null) {
                 throw new NullPointerException("Null content");
@@ -46,7 +46,7 @@ final class AutoValue_CrashlyticsReport_Session_Event_Log extends CrashlyticsRep
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Log.Builder
+        @Override
         public CrashlyticsReport.Session.Event.Log build() {
             if (this.content == null) {
                 throw new IllegalStateException("Missing required properties: content");

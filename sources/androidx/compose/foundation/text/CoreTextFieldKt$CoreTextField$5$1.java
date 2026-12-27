@@ -17,22 +17,17 @@ import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.flow.Flow;
 import kotlinx.coroutines.flow.FlowCollector;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: CoreTextField.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 1, 0}, xi = 48)
 @DebugMetadata(c = "androidx.compose.foundation.text.CoreTextFieldKt$CoreTextField$5$1", f = "CoreTextField.kt", i = {}, l = {363}, m = "invokeSuspend", n = {}, s = {}, v = 1)
-/* loaded from: classes.dex */
-public final class CoreTextFieldKt$CoreTextField$5$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-    final /* synthetic */ ImeOptions $imeOptions;
-    final /* synthetic */ TextFieldSelectionManager $manager;
-    final /* synthetic */ LegacyTextFieldState $state;
-    final /* synthetic */ TextInputService $textInputService;
-    final /* synthetic */ State<Boolean> $writeable$delegate;
+final class CoreTextFieldKt$CoreTextField$5$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+    final ImeOptions $imeOptions;
+    final TextFieldSelectionManager $manager;
+    final LegacyTextFieldState $state;
+    final TextInputService $textInputService;
+    final State<Boolean> $writeable$delegate;
     int label;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public CoreTextFieldKt$CoreTextField$5$1(LegacyTextFieldState legacyTextFieldState, State<Boolean> state, TextInputService textInputService, TextFieldSelectionManager textFieldSelectionManager, ImeOptions imeOptions, Continuation<? super CoreTextFieldKt$CoreTextField$5$1> continuation) {
+    CoreTextFieldKt$CoreTextField$5$1(LegacyTextFieldState legacyTextFieldState, State<Boolean> state, TextInputService textInputService, TextFieldSelectionManager textFieldSelectionManager, ImeOptions imeOptions, Continuation<? super CoreTextFieldKt$CoreTextField$5$1> continuation) {
         super(2, continuation);
         this.$state = legacyTextFieldState;
         this.$writeable$delegate = state;
@@ -41,19 +36,17 @@ public final class CoreTextFieldKt$CoreTextField$5$1 extends SuspendLambda imple
         this.$imeOptions = imeOptions;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         return new CoreTextFieldKt$CoreTextField$5$1(this.$state, this.$writeable$delegate, this.$textInputService, this.$manager, this.$imeOptions, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
         return ((CoreTextFieldKt$CoreTextField$5$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r7v4, types: [kotlin.Unit, java.lang.Object] */
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;
@@ -61,8 +54,8 @@ public final class CoreTextFieldKt$CoreTextField$5$1 extends SuspendLambda imple
             if (i == 0) {
                 ResultKt.throwOnFailure(obj);
                 final State<Boolean> state = this.$writeable$delegate;
-                Flow snapshotFlow = SnapshotStateKt.snapshotFlow(new Function0() { // from class: androidx.compose.foundation.text.CoreTextFieldKt$CoreTextField$5$1$$ExternalSyntheticLambda0
-                    @Override // kotlin.jvm.functions.Function0
+                Flow snapshotFlow = SnapshotStateKt.snapshotFlow(new Function0() {
+                    @Override
                     public final Object invoke() {
                         boolean CoreTextField$lambda$14;
                         CoreTextField$lambda$14 = CoreTextFieldKt.CoreTextField$lambda$14(State.this);
@@ -74,9 +67,9 @@ public final class CoreTextFieldKt$CoreTextField$5$1 extends SuspendLambda imple
                 final TextFieldSelectionManager textFieldSelectionManager = this.$manager;
                 final ImeOptions imeOptions = this.$imeOptions;
                 this.label = 1;
-                if (snapshotFlow.collect(new FlowCollector() { // from class: androidx.compose.foundation.text.CoreTextFieldKt$CoreTextField$5$1.2
-                    @Override // kotlinx.coroutines.flow.FlowCollector
-                    public /* bridge */ /* synthetic */ Object emit(Object obj2, Continuation continuation) {
+                if (snapshotFlow.collect(new FlowCollector() {
+                    @Override
+                    public Object emit(Object obj2, Continuation continuation) {
                         return emit(((Boolean) obj2).booleanValue(), continuation);
                     }
 

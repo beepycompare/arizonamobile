@@ -21,46 +21,44 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 import timber.log.Timber;
-/* compiled from: ErrorHandlerApiCall.kt */
 @Metadata(d1 = {"\u0000X\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0003\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0000\u0018\u0000*\u0004\b\u0000\u0010\u00012\b\u0012\u0004\u0012\u0002H\u00010\u0002B\u001d\u0012\f\u0010\u0003\u001a\b\u0012\u0004\u0012\u00028\u00000\u0002\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u0016\u0010\b\u001a\u00020\t2\f\u0010\n\u001a\b\u0012\u0004\u0012\u00028\u00000\u000bH\u0016J\u0016\u0010\f\u001a\u00020\r2\f\u0010\u000e\u001a\b\u0012\u0004\u0012\u00028\u00000\u000fH\u0002J\u0012\u0010\u0010\u001a\u00020\u00112\b\u0010\u0012\u001a\u0004\u0018\u00010\u0013H\u0002J\t\u0010\u0014\u001a\u00020\tH\u0096\u0001J\u001c\u0010\u0015\u001a\u0015\u0012\f\u0012\n \u0016*\u0004\u0018\u00018\u00008\u00000\u0002¢\u0006\u0002\b\u0017H\u0096\u0001J-\u0010\u0018\u001a&\u0012\f\u0012\n \u0016*\u0004\u0018\u00018\u00008\u0000 \u0016*\u0012\u0012\f\u0012\n \u0016*\u0004\u0018\u00018\u00008\u0000\u0018\u00010\u000f0\u000fH\u0096\u0001J\t\u0010\u0019\u001a\u00020\u001aH\u0096\u0001J\t\u0010\u001b\u001a\u00020\u001aH\u0096\u0001J\u0011\u0010\u001c\u001a\n \u0016*\u0004\u0018\u00010\u001d0\u001dH\u0096\u0001J\u0011\u0010\u001e\u001a\n \u0016*\u0004\u0018\u00010\u001f0\u001fH\u0096\u0001R\u0014\u0010\u0003\u001a\b\u0012\u0004\u0012\u00028\u00000\u0002X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006 "}, d2 = {"Lcom/miami/game/core/network/error_handler/call_adapter/ErrorHandlerApiCall;", ExifInterface.GPS_DIRECTION_TRUE, "Lretrofit2/Call;", "sourceCall", "responseApiErrorParser", "Lcom/miami/game/core/network/error_handler/parser/ResponseApiErrorParser;", "<init>", "(Lretrofit2/Call;Lcom/miami/game/core/network/error_handler/parser/ResponseApiErrorParser;)V", "enqueue", "", "callback", "Lretrofit2/Callback;", "appErrorFromErrorResponse", "Lcom/miami/game/core/error/model/AppError;", "response", "Lretrofit2/Response;", "appExceptionFromCallException", "Lcom/miami/game/core/error/model/AppException;", "throwable", "", "cancel", "clone", "kotlin.jvm.PlatformType", "Lkotlin/jvm/internal/EnhancedNullability;", "execute", "isCanceled", "", "isExecuted", "request", "Lokhttp3/Request;", "timeout", "Lokio/Timeout;", "network"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class ErrorHandlerApiCall<T> implements Call<T> {
     private final ResponseApiErrorParser responseApiErrorParser;
     private final Call<T> sourceCall;
 
-    @Override // retrofit2.Call
+    @Override
     public void cancel() {
         this.sourceCall.cancel();
     }
 
-    @Override // retrofit2.Call
+    @Override
     public Call<T> clone() {
-        Call<T> mo9840clone = this.sourceCall.mo9840clone();
-        Intrinsics.checkNotNullExpressionValue(mo9840clone, "clone(...)");
-        return mo9840clone;
+        Call<T> mo9841clone = this.sourceCall.mo9841clone();
+        Intrinsics.checkNotNullExpressionValue(mo9841clone, "clone(...)");
+        return mo9841clone;
     }
 
-    @Override // retrofit2.Call
+    @Override
     public Response<T> execute() {
         return this.sourceCall.execute();
     }
 
-    @Override // retrofit2.Call
+    @Override
     public boolean isCanceled() {
         return this.sourceCall.isCanceled();
     }
 
-    @Override // retrofit2.Call
+    @Override
     public boolean isExecuted() {
         return this.sourceCall.isExecuted();
     }
 
-    @Override // retrofit2.Call
+    @Override
     public Request request() {
         return this.sourceCall.request();
     }
 
-    @Override // retrofit2.Call
+    @Override
     public Timeout timeout() {
         return this.sourceCall.timeout();
     }
@@ -72,11 +70,11 @@ public final class ErrorHandlerApiCall<T> implements Call<T> {
         this.responseApiErrorParser = responseApiErrorParser;
     }
 
-    @Override // retrofit2.Call
+    @Override
     public void enqueue(final Callback<T> callback) {
         Intrinsics.checkNotNullParameter(callback, "callback");
-        this.sourceCall.enqueue(new Callback<T>() { // from class: com.miami.game.core.network.error_handler.call_adapter.ErrorHandlerApiCall$enqueue$1
-            @Override // retrofit2.Callback
+        this.sourceCall.enqueue(new Callback<T>() {
+            @Override
             public void onResponse(Call<T> call, Response<T> response) {
                 AppError appErrorFromErrorResponse;
                 Intrinsics.checkNotNullParameter(call, "call");
@@ -93,7 +91,7 @@ public final class ErrorHandlerApiCall<T> implements Call<T> {
                 callback.onResponse(call, response);
             }
 
-            @Override // retrofit2.Callback
+            @Override
             public void onFailure(Call<T> call, Throwable t) {
                 AppException appExceptionFromCallException;
                 Intrinsics.checkNotNullParameter(call, "call");
@@ -108,7 +106,6 @@ public final class ErrorHandlerApiCall<T> implements Call<T> {
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final AppError appErrorFromErrorResponse(Response<T> response) {
         int code = response.code();
         if (code == 401) {
@@ -118,7 +115,6 @@ public final class ErrorHandlerApiCall<T> implements Call<T> {
         return parseApiErrorFromErrorResponse == null ? new AppError.HttpError(code) : parseApiErrorFromErrorResponse;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final AppException appExceptionFromCallException(Throwable th) {
         if (th instanceof AppException) {
             return (AppException) th;

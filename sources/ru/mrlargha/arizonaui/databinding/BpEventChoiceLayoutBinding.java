@@ -6,7 +6,6 @@ import android.view.ViewGroup;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.viewbinding.ViewBinding;
 import ru.mrlargha.arizonaui.R;
-/* loaded from: classes6.dex */
 public final class BpEventChoiceLayoutBinding implements ViewBinding {
     public final ConstraintLayout documents;
     private final ConstraintLayout rootView;
@@ -16,7 +15,7 @@ public final class BpEventChoiceLayoutBinding implements ViewBinding {
         this.documents = constraintLayout2;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

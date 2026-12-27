@@ -1,7 +1,6 @@
 package com.google.common.util.concurrent;
 
 import androidx.concurrent.futures.AbstractResolvableFuture$SafeAtomicHelper$$ExternalSyntheticBackportWithForwarding0;
-import com.google.android.gms.internal.play_billing.zzcp$$ExternalSyntheticBackportWithForwarding0;
 import com.google.common.base.Preconditions;
 import com.google.common.base.Strings;
 import com.google.common.util.concurrent.internal.InternalFutureFailureAccess;
@@ -27,7 +26,6 @@ import javax.annotation.CheckForNull;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 import sun.misc.Unsafe;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public abstract class AbstractFuture<V> extends InternalFutureFailureAccess implements ListenableFuture<V> {
     private static final AtomicHelper ATOMIC_HELPER;
     static final boolean GENERATE_CANCELLATION_CAUSES;
@@ -41,13 +39,10 @@ public abstract class AbstractFuture<V> extends InternalFutureFailureAccess impl
     @CheckForNull
     private volatile Waiter waiters;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public interface Trusted<V> extends ListenableFuture<V> {
+    interface Trusted<V> extends ListenableFuture<V> {
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void afterDone() {
+    protected void afterDone() {
     }
 
     protected void interruptTask() {
@@ -86,45 +81,44 @@ public abstract class AbstractFuture<V> extends InternalFutureFailureAccess impl
         NULL = new Object();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static abstract class TrustedFuture<V> extends AbstractFuture<V> implements Trusted<V> {
-        @Override // com.google.common.util.concurrent.AbstractFuture, java.util.concurrent.Future
+    static abstract class TrustedFuture<V> extends AbstractFuture<V> implements Trusted<V> {
+        TrustedFuture() {
+        }
+
+        @Override
         @ParametricNullness
         public final V get() throws InterruptedException, ExecutionException {
             return (V) super.get();
         }
 
-        @Override // com.google.common.util.concurrent.AbstractFuture, java.util.concurrent.Future
+        @Override
         @ParametricNullness
         public final V get(long timeout, TimeUnit unit) throws InterruptedException, ExecutionException, TimeoutException {
             return (V) super.get(timeout, unit);
         }
 
-        @Override // com.google.common.util.concurrent.AbstractFuture, java.util.concurrent.Future
+        @Override
         public final boolean isDone() {
             return super.isDone();
         }
 
-        @Override // com.google.common.util.concurrent.AbstractFuture, java.util.concurrent.Future
+        @Override
         public final boolean isCancelled() {
             return super.isCancelled();
         }
 
-        @Override // com.google.common.util.concurrent.AbstractFuture, com.google.common.util.concurrent.ListenableFuture
+        @Override
         public final void addListener(Runnable listener, Executor executor) {
             super.addListener(listener, executor);
         }
 
-        @Override // com.google.common.util.concurrent.AbstractFuture, java.util.concurrent.Future
+        @Override
         public final boolean cancel(boolean mayInterruptIfRunning) {
             return super.cancel(mayInterruptIfRunning);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class Waiter {
+    private static final class Waiter {
         static final Waiter TOMBSTONE = new Waiter(false);
         @CheckForNull
         volatile Waiter next;
@@ -177,9 +171,7 @@ public abstract class AbstractFuture<V> extends InternalFutureFailureAccess impl
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class Listener {
+    private static final class Listener {
         static final Listener TOMBSTONE = new Listener();
         @CheckForNull
         final Executor executor;
@@ -199,11 +191,9 @@ public abstract class AbstractFuture<V> extends InternalFutureFailureAccess impl
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class Failure {
-        static final Failure FALLBACK_INSTANCE = new Failure(new Throwable("Failure occurred while trying to finish a future.") { // from class: com.google.common.util.concurrent.AbstractFuture.Failure.1
-            @Override // java.lang.Throwable
+    private static final class Failure {
+        static final Failure FALLBACK_INSTANCE = new Failure(new Throwable("Failure occurred while trying to finish a future.") {
+            @Override
             public synchronized Throwable fillInStackTrace() {
                 return this;
             }
@@ -215,9 +205,7 @@ public abstract class AbstractFuture<V> extends InternalFutureFailureAccess impl
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class Cancellation {
+    private static final class Cancellation {
         @CheckForNull
         static final Cancellation CAUSELESS_CANCELLED;
         @CheckForNull
@@ -242,9 +230,7 @@ public abstract class AbstractFuture<V> extends InternalFutureFailureAccess impl
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class SetFuture<V> implements Runnable {
+    private static final class SetFuture<V> implements Runnable {
         final ListenableFuture<? extends V> future;
         final AbstractFuture<V> owner;
 
@@ -253,7 +239,7 @@ public abstract class AbstractFuture<V> extends InternalFutureFailureAccess impl
             this.future = future;
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             if (((AbstractFuture) this.owner).value != this) {
                 return;
@@ -264,7 +250,10 @@ public abstract class AbstractFuture<V> extends InternalFutureFailureAccess impl
         }
     }
 
-    @Override // java.util.concurrent.Future
+    protected AbstractFuture() {
+    }
+
+    @Override
     @ParametricNullness
     public V get(long timeout, TimeUnit unit) throws InterruptedException, TimeoutException, ExecutionException {
         long nanos = unit.toNanos(timeout);
@@ -342,7 +331,7 @@ public abstract class AbstractFuture<V> extends InternalFutureFailureAccess impl
         throw new TimeoutException(str + " for " + abstractFuture);
     }
 
-    @Override // java.util.concurrent.Future
+    @Override
     @ParametricNullness
     public V get() throws InterruptedException, ExecutionException {
         Object obj;
@@ -376,7 +365,6 @@ public abstract class AbstractFuture<V> extends InternalFutureFailureAccess impl
         return getDoneValue(Objects.requireNonNull(this.value));
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     @ParametricNullness
     private V getDoneValue(Object obj) throws ExecutionException {
         if (obj instanceof Cancellation) {
@@ -388,76 +376,100 @@ public abstract class AbstractFuture<V> extends InternalFutureFailureAccess impl
         return obj == NULL ? (V) NullnessCasts.uncheckedNull() : obj;
     }
 
-    @Override // java.util.concurrent.Future
+    @Override
     public boolean isDone() {
         Object obj = this.value;
         return (!(obj instanceof SetFuture)) & (obj != null);
     }
 
-    @Override // java.util.concurrent.Future
+    @Override
     public boolean isCancelled() {
         return this.value instanceof Cancellation;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:30:0x0055, code lost:
-        return true;
-     */
-    @Override // java.util.concurrent.Future
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public boolean cancel(boolean mayInterruptIfRunning) {
-        Cancellation cancellation;
-        Object requireNonNull;
-        Object obj = this.value;
-        if (!(obj == null) && !(obj instanceof SetFuture)) {
-            return false;
-        }
-        if (GENERATE_CANCELLATION_CAUSES) {
-            requireNonNull = new Cancellation(mayInterruptIfRunning, new CancellationException("Future.cancel() was called."));
-        } else {
-            if (mayInterruptIfRunning) {
-                cancellation = Cancellation.CAUSELESS_INTERRUPTED;
-            } else {
-                cancellation = Cancellation.CAUSELESS_CANCELLED;
-            }
-            requireNonNull = Objects.requireNonNull(cancellation);
-        }
-        boolean z = false;
-        while (true) {
-            if (ATOMIC_HELPER.casValue(this, obj, requireNonNull)) {
-                complete(this, mayInterruptIfRunning);
-                if (!(obj instanceof SetFuture)) {
-                    break;
-                }
-                ListenableFuture<? extends V> listenableFuture = ((SetFuture) obj).future;
-                if (listenableFuture instanceof Trusted) {
-                    this = (AbstractFuture) listenableFuture;
-                    obj = this.value;
-                    if (!(obj == null) && !(obj instanceof SetFuture)) {
-                        break;
-                    }
-                    z = true;
-                } else {
-                    listenableFuture.cancel(mayInterruptIfRunning);
-                    break;
-                }
-            } else {
-                obj = this.value;
-                if (!(obj instanceof SetFuture)) {
-                    return z;
-                }
-            }
-        }
+    public boolean cancel(boolean r7) {
+        /*
+            r6 = this;
+            java.lang.Object r0 = r6.value
+            r1 = 1
+            r2 = 0
+            if (r0 != 0) goto L8
+            r3 = r1
+            goto L9
+        L8:
+            r3 = r2
+        L9:
+            boolean r4 = r0 instanceof com.google.common.util.concurrent.AbstractFuture.SetFuture
+            r3 = r3 | r4
+            if (r3 == 0) goto L5d
+            boolean r3 = com.google.common.util.concurrent.AbstractFuture.GENERATE_CANCELLATION_CAUSES
+            if (r3 == 0) goto L1f
+            com.google.common.util.concurrent.AbstractFuture$Cancellation r3 = new com.google.common.util.concurrent.AbstractFuture$Cancellation
+            java.util.concurrent.CancellationException r4 = new java.util.concurrent.CancellationException
+            java.lang.String r5 = "Future.cancel() was called."
+            r4.<init>(r5)
+            r3.<init>(r7, r4)
+            goto L2a
+        L1f:
+            if (r7 == 0) goto L24
+            com.google.common.util.concurrent.AbstractFuture$Cancellation r3 = com.google.common.util.concurrent.AbstractFuture.Cancellation.CAUSELESS_INTERRUPTED
+            goto L26
+        L24:
+            com.google.common.util.concurrent.AbstractFuture$Cancellation r3 = com.google.common.util.concurrent.AbstractFuture.Cancellation.CAUSELESS_CANCELLED
+        L26:
+            java.lang.Object r3 = java.util.Objects.requireNonNull(r3)
+        L2a:
+            r4 = r2
+        L2b:
+            com.google.common.util.concurrent.AbstractFuture$AtomicHelper r5 = com.google.common.util.concurrent.AbstractFuture.ATOMIC_HELPER
+            boolean r5 = r5.casValue(r6, r0, r3)
+            if (r5 == 0) goto L56
+            complete(r6, r7)
+            boolean r6 = r0 instanceof com.google.common.util.concurrent.AbstractFuture.SetFuture
+            if (r6 == 0) goto L55
+            com.google.common.util.concurrent.AbstractFuture$SetFuture r0 = (com.google.common.util.concurrent.AbstractFuture.SetFuture) r0
+            com.google.common.util.concurrent.ListenableFuture<? extends V> r6 = r0.future
+            boolean r0 = r6 instanceof com.google.common.util.concurrent.AbstractFuture.Trusted
+            if (r0 == 0) goto L52
+            com.google.common.util.concurrent.AbstractFuture r6 = (com.google.common.util.concurrent.AbstractFuture) r6
+            java.lang.Object r0 = r6.value
+            if (r0 != 0) goto L4a
+            r4 = r1
+            goto L4b
+        L4a:
+            r4 = r2
+        L4b:
+            boolean r5 = r0 instanceof com.google.common.util.concurrent.AbstractFuture.SetFuture
+            r4 = r4 | r5
+            if (r4 == 0) goto L55
+            r4 = r1
+            goto L2b
+        L52:
+            r6.cancel(r7)
+        L55:
+            return r1
+        L56:
+            java.lang.Object r0 = r6.value
+            boolean r5 = r0 instanceof com.google.common.util.concurrent.AbstractFuture.SetFuture
+            if (r5 != 0) goto L2b
+            return r4
+        L5d:
+            return r2
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.common.util.concurrent.AbstractFuture.cancel(boolean):boolean");
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final boolean wasInterrupted() {
+    protected final boolean wasInterrupted() {
         Object obj = this.value;
         return (obj instanceof Cancellation) && ((Cancellation) obj).wasInterrupted;
     }
 
-    @Override // com.google.common.util.concurrent.ListenableFuture
+    @Override
     public void addListener(Runnable listener, Executor executor) {
         Listener listener2;
         Preconditions.checkNotNull(listener, "Runnable was null.");
@@ -476,8 +488,7 @@ public abstract class AbstractFuture<V> extends InternalFutureFailureAccess impl
         executeListener(listener, executor);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public boolean set(@ParametricNullness V value) {
+    protected boolean set(@ParametricNullness V value) {
         if (value == null) {
             value = (V) NULL;
         }
@@ -488,8 +499,7 @@ public abstract class AbstractFuture<V> extends InternalFutureFailureAccess impl
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public boolean setException(Throwable throwable) {
+    protected boolean setException(Throwable throwable) {
         if (ATOMIC_HELPER.casValue(this, null, new Failure((Throwable) Preconditions.checkNotNull(throwable)))) {
             complete(this, false);
             return true;
@@ -497,8 +507,7 @@ public abstract class AbstractFuture<V> extends InternalFutureFailureAccess impl
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public boolean setFuture(ListenableFuture<? extends V> future) {
+    protected boolean setFuture(ListenableFuture<? extends V> future) {
         Failure failure;
         Preconditions.checkNotNull(future);
         Object obj = this.value;
@@ -532,7 +541,6 @@ public abstract class AbstractFuture<V> extends InternalFutureFailureAccess impl
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static Object getFutureValue(ListenableFuture<?> future) {
         Throwable tryInternalFastPathGetFailure;
         if (future instanceof Trusted) {
@@ -596,12 +604,6 @@ public abstract class AbstractFuture<V> extends InternalFutureFailureAccess impl
         return v;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r3v0, types: [com.google.common.util.concurrent.AbstractFuture$AtomicHelper] */
-    /* JADX WARN: Type inference failed for: r4v0, types: [com.google.common.util.concurrent.AbstractFuture<?>] */
-    /* JADX WARN: Type inference failed for: r4v1, types: [com.google.common.util.concurrent.AbstractFuture] */
-    /* JADX WARN: Type inference failed for: r4v8, types: [com.google.common.util.concurrent.AbstractFuture<V>, com.google.common.util.concurrent.AbstractFuture] */
     public static void complete(AbstractFuture<?> param, boolean callInterruptTask) {
         Listener listener = null;
         while (true) {
@@ -634,10 +636,9 @@ public abstract class AbstractFuture<V> extends InternalFutureFailureAccess impl
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.common.util.concurrent.internal.InternalFutureFailureAccess
+    @Override
     @CheckForNull
-    public final Throwable tryInternalFastPathGetFailure() {
+    protected final Throwable tryInternalFastPathGetFailure() {
         if (this instanceof Trusted) {
             Object obj = this.value;
             if (obj instanceof Failure) {
@@ -648,8 +649,7 @@ public abstract class AbstractFuture<V> extends InternalFutureFailureAccess impl
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void maybePropagateCancellationTo(@CheckForNull Future<?> related) {
+    final void maybePropagateCancellationTo(@CheckForNull Future<?> related) {
         if ((related != null) && isCancelled()) {
             related.cancel(wasInterrupted());
         }
@@ -692,9 +692,8 @@ public abstract class AbstractFuture<V> extends InternalFutureFailureAccess impl
         return sb.append("]").toString();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
     @CheckForNull
-    public String pendingToString() {
+    protected String pendingToString() {
         if (this instanceof ScheduledFuture) {
             return "remaining delay=[" + ((ScheduledFuture) this).getDelay(TimeUnit.MILLISECONDS) + " ms]";
         }
@@ -771,9 +770,7 @@ public abstract class AbstractFuture<V> extends InternalFutureFailureAccess impl
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static abstract class AtomicHelper {
+    private static abstract class AtomicHelper {
         abstract boolean casListeners(AbstractFuture<?> future, @CheckForNull Listener expect, Listener update);
 
         abstract boolean casValue(AbstractFuture<?> future, @CheckForNull Object expect, Object update);
@@ -792,7 +789,6 @@ public abstract class AbstractFuture<V> extends InternalFutureFailureAccess impl
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class UnsafeAtomicHelper extends AtomicHelper {
         static final long LISTENERS_OFFSET;
         static final Unsafe UNSAFE;
@@ -814,8 +810,8 @@ public abstract class AbstractFuture<V> extends InternalFutureFailureAccess impl
                     throw new RuntimeException("Could not initialize intrinsics", e.getCause());
                 }
             } catch (SecurityException unused) {
-                unsafe = (Unsafe) AccessController.doPrivileged(new PrivilegedExceptionAction<Unsafe>() { // from class: com.google.common.util.concurrent.AbstractFuture.UnsafeAtomicHelper.1
-                    @Override // java.security.PrivilegedExceptionAction
+                unsafe = (Unsafe) AccessController.doPrivileged(new PrivilegedExceptionAction<Unsafe>() {
+                    @Override
                     public Unsafe run() throws Exception {
                         Field[] declaredFields;
                         for (Field field : Unsafe.class.getDeclaredFields()) {
@@ -841,27 +837,27 @@ public abstract class AbstractFuture<V> extends InternalFutureFailureAccess impl
             }
         }
 
-        @Override // com.google.common.util.concurrent.AbstractFuture.AtomicHelper
+        @Override
         void putThread(Waiter waiter, Thread newValue) {
             UNSAFE.putObject(waiter, WAITER_THREAD_OFFSET, newValue);
         }
 
-        @Override // com.google.common.util.concurrent.AbstractFuture.AtomicHelper
+        @Override
         void putNext(Waiter waiter, @CheckForNull Waiter newValue) {
             UNSAFE.putObject(waiter, WAITER_NEXT_OFFSET, newValue);
         }
 
-        @Override // com.google.common.util.concurrent.AbstractFuture.AtomicHelper
+        @Override
         boolean casWaiters(AbstractFuture<?> future, @CheckForNull Waiter expect, @CheckForNull Waiter update) {
-            return zzcp$$ExternalSyntheticBackportWithForwarding0.m(UNSAFE, future, WAITERS_OFFSET, expect, update);
+            return AbstractFuture$UnsafeAtomicHelper$$ExternalSyntheticBackportWithForwarding0.m(UNSAFE, future, WAITERS_OFFSET, expect, update);
         }
 
-        @Override // com.google.common.util.concurrent.AbstractFuture.AtomicHelper
+        @Override
         boolean casListeners(AbstractFuture<?> future, @CheckForNull Listener expect, Listener update) {
-            return zzcp$$ExternalSyntheticBackportWithForwarding0.m(UNSAFE, future, LISTENERS_OFFSET, expect, update);
+            return AbstractFuture$UnsafeAtomicHelper$$ExternalSyntheticBackportWithForwarding0.m(UNSAFE, future, LISTENERS_OFFSET, expect, update);
         }
 
-        @Override // com.google.common.util.concurrent.AbstractFuture.AtomicHelper
+        @Override
         Listener gasListeners(AbstractFuture<?> future, Listener update) {
             Listener listener;
             do {
@@ -873,7 +869,7 @@ public abstract class AbstractFuture<V> extends InternalFutureFailureAccess impl
             return listener;
         }
 
-        @Override // com.google.common.util.concurrent.AbstractFuture.AtomicHelper
+        @Override
         Waiter gasWaiters(AbstractFuture<?> future, Waiter update) {
             Waiter waiter;
             do {
@@ -885,13 +881,12 @@ public abstract class AbstractFuture<V> extends InternalFutureFailureAccess impl
             return waiter;
         }
 
-        @Override // com.google.common.util.concurrent.AbstractFuture.AtomicHelper
+        @Override
         boolean casValue(AbstractFuture<?> future, @CheckForNull Object expect, Object update) {
-            return zzcp$$ExternalSyntheticBackportWithForwarding0.m(UNSAFE, future, VALUE_OFFSET, expect, update);
+            return AbstractFuture$UnsafeAtomicHelper$$ExternalSyntheticBackportWithForwarding0.m(UNSAFE, future, VALUE_OFFSET, expect, update);
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class SafeAtomicHelper extends AtomicHelper {
         final AtomicReferenceFieldUpdater<? super AbstractFuture<?>, Listener> listenersUpdater;
         final AtomicReferenceFieldUpdater<? super AbstractFuture<?>, Object> valueUpdater;
@@ -908,59 +903,58 @@ public abstract class AbstractFuture<V> extends InternalFutureFailureAccess impl
             this.valueUpdater = valueUpdater;
         }
 
-        @Override // com.google.common.util.concurrent.AbstractFuture.AtomicHelper
+        @Override
         void putThread(Waiter waiter, Thread newValue) {
             this.waiterThreadUpdater.lazySet(waiter, newValue);
         }
 
-        @Override // com.google.common.util.concurrent.AbstractFuture.AtomicHelper
+        @Override
         void putNext(Waiter waiter, @CheckForNull Waiter newValue) {
             this.waiterNextUpdater.lazySet(waiter, newValue);
         }
 
-        @Override // com.google.common.util.concurrent.AbstractFuture.AtomicHelper
+        @Override
         boolean casWaiters(AbstractFuture<?> future, @CheckForNull Waiter expect, @CheckForNull Waiter update) {
             return AbstractResolvableFuture$SafeAtomicHelper$$ExternalSyntheticBackportWithForwarding0.m(this.waitersUpdater, future, expect, update);
         }
 
-        @Override // com.google.common.util.concurrent.AbstractFuture.AtomicHelper
+        @Override
         boolean casListeners(AbstractFuture<?> future, @CheckForNull Listener expect, Listener update) {
             return AbstractResolvableFuture$SafeAtomicHelper$$ExternalSyntheticBackportWithForwarding0.m(this.listenersUpdater, future, expect, update);
         }
 
-        @Override // com.google.common.util.concurrent.AbstractFuture.AtomicHelper
+        @Override
         Listener gasListeners(AbstractFuture<?> future, Listener update) {
             return this.listenersUpdater.getAndSet(future, update);
         }
 
-        @Override // com.google.common.util.concurrent.AbstractFuture.AtomicHelper
+        @Override
         Waiter gasWaiters(AbstractFuture<?> future, Waiter update) {
             return this.waitersUpdater.getAndSet(future, update);
         }
 
-        @Override // com.google.common.util.concurrent.AbstractFuture.AtomicHelper
+        @Override
         boolean casValue(AbstractFuture<?> future, @CheckForNull Object expect, Object update) {
             return AbstractResolvableFuture$SafeAtomicHelper$$ExternalSyntheticBackportWithForwarding0.m(this.valueUpdater, future, expect, update);
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class SynchronizedHelper extends AtomicHelper {
         private SynchronizedHelper() {
             super();
         }
 
-        @Override // com.google.common.util.concurrent.AbstractFuture.AtomicHelper
+        @Override
         void putThread(Waiter waiter, Thread newValue) {
             waiter.thread = newValue;
         }
 
-        @Override // com.google.common.util.concurrent.AbstractFuture.AtomicHelper
+        @Override
         void putNext(Waiter waiter, @CheckForNull Waiter newValue) {
             waiter.next = newValue;
         }
 
-        @Override // com.google.common.util.concurrent.AbstractFuture.AtomicHelper
+        @Override
         boolean casWaiters(AbstractFuture<?> future, @CheckForNull Waiter expect, @CheckForNull Waiter update) {
             synchronized (future) {
                 if (((AbstractFuture) future).waiters == expect) {
@@ -971,7 +965,7 @@ public abstract class AbstractFuture<V> extends InternalFutureFailureAccess impl
             }
         }
 
-        @Override // com.google.common.util.concurrent.AbstractFuture.AtomicHelper
+        @Override
         boolean casListeners(AbstractFuture<?> future, @CheckForNull Listener expect, Listener update) {
             synchronized (future) {
                 if (((AbstractFuture) future).listeners == expect) {
@@ -982,7 +976,7 @@ public abstract class AbstractFuture<V> extends InternalFutureFailureAccess impl
             }
         }
 
-        @Override // com.google.common.util.concurrent.AbstractFuture.AtomicHelper
+        @Override
         Listener gasListeners(AbstractFuture<?> future, Listener update) {
             Listener listener;
             synchronized (future) {
@@ -994,7 +988,7 @@ public abstract class AbstractFuture<V> extends InternalFutureFailureAccess impl
             return listener;
         }
 
-        @Override // com.google.common.util.concurrent.AbstractFuture.AtomicHelper
+        @Override
         Waiter gasWaiters(AbstractFuture<?> future, Waiter update) {
             Waiter waiter;
             synchronized (future) {
@@ -1006,7 +1000,7 @@ public abstract class AbstractFuture<V> extends InternalFutureFailureAccess impl
             return waiter;
         }
 
-        @Override // com.google.common.util.concurrent.AbstractFuture.AtomicHelper
+        @Override
         boolean casValue(AbstractFuture<?> future, @CheckForNull Object expect, Object update) {
             synchronized (future) {
                 if (((AbstractFuture) future).value == expect) {

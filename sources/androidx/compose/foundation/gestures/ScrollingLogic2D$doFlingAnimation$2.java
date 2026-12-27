@@ -12,41 +12,36 @@ import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Ref;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: Scrollable2D.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Landroidx/compose/foundation/gestures/NestedScrollScope;"}, k = 3, mv = {2, 1, 0}, xi = 48)
 @DebugMetadata(c = "androidx.compose.foundation.gestures.ScrollingLogic2D$doFlingAnimation$2", f = "Scrollable2D.kt", i = {}, l = {461}, m = "invokeSuspend", n = {}, s = {}, v = 1)
-/* loaded from: classes.dex */
-public final class ScrollingLogic2D$doFlingAnimation$2 extends SuspendLambda implements Function2<NestedScrollScope, Continuation<? super Unit>, Object> {
-    final /* synthetic */ long $available;
-    final /* synthetic */ Ref.LongRef $result;
+final class ScrollingLogic2D$doFlingAnimation$2 extends SuspendLambda implements Function2<NestedScrollScope, Continuation<? super Unit>, Object> {
+    final long $available;
+    final Ref.LongRef $result;
     long J$0;
-    private /* synthetic */ Object L$0;
+    private Object L$0;
     int label;
-    final /* synthetic */ ScrollingLogic2D this$0;
+    final ScrollingLogic2D this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ScrollingLogic2D$doFlingAnimation$2(ScrollingLogic2D scrollingLogic2D, long j, Ref.LongRef longRef, Continuation<? super ScrollingLogic2D$doFlingAnimation$2> continuation) {
+    ScrollingLogic2D$doFlingAnimation$2(ScrollingLogic2D scrollingLogic2D, long j, Ref.LongRef longRef, Continuation<? super ScrollingLogic2D$doFlingAnimation$2> continuation) {
         super(2, continuation);
         this.this$0 = scrollingLogic2D;
         this.$available = j;
         this.$result = longRef;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         ScrollingLogic2D$doFlingAnimation$2 scrollingLogic2D$doFlingAnimation$2 = new ScrollingLogic2D$doFlingAnimation$2(this.this$0, this.$available, this.$result, continuation);
         scrollingLogic2D$doFlingAnimation$2.L$0 = obj;
         return scrollingLogic2D$doFlingAnimation$2;
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(NestedScrollScope nestedScrollScope, Continuation<? super Unit> continuation) {
         return ((ScrollingLogic2D$doFlingAnimation$2) create(nestedScrollScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         FlingBehavior flingBehavior;
         float m597getMagnitudeTH1AsA0;
@@ -60,8 +55,8 @@ public final class ScrollingLogic2D$doFlingAnimation$2 extends SuspendLambda imp
             final NestedScrollScope nestedScrollScope = (NestedScrollScope) this.L$0;
             final ScrollingLogic2D scrollingLogic2D = this.this$0;
             final long j2 = this.$available;
-            ScrollScope scrollScope = new ScrollScope() { // from class: androidx.compose.foundation.gestures.ScrollingLogic2D$doFlingAnimation$2$flingScope$1
-                @Override // androidx.compose.foundation.gestures.ScrollScope
+            ScrollScope scrollScope = new ScrollScope() {
+                @Override
                 public float scrollBy(float f) {
                     long doFlingAnimation_QWom1Mo$toDecomposedOffset;
                     float doFlingAnimation_QWom1Mo$toMagnitudeFloat;

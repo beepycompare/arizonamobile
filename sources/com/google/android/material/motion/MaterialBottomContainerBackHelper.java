@@ -11,7 +11,6 @@ import androidx.activity.BackEventCompat;
 import androidx.interpolator.view.animation.FastOutSlowInInterpolator;
 import com.google.android.material.R;
 import com.google.android.material.animation.AnimationUtils;
-/* loaded from: classes4.dex */
 public class MaterialBottomContainerBackHelper extends MaterialBackAnimationHelper<View> {
     private final float maxScaleXDistance;
     private final float maxScaleYDistance;
@@ -72,8 +71,8 @@ public class MaterialBottomContainerBackHelper extends MaterialBackAnimationHelp
         ObjectAnimator ofFloat = ObjectAnimator.ofFloat(this.view, View.TRANSLATION_Y, this.view.getHeight() * this.view.getScaleY());
         ofFloat.setInterpolator(new FastOutSlowInInterpolator());
         ofFloat.setDuration(AnimationUtils.lerp(this.hideDurationMax, this.hideDurationMin, backEventCompat.getProgress()));
-        ofFloat.addListener(new AnimatorListenerAdapter() { // from class: com.google.android.material.motion.MaterialBottomContainerBackHelper.1
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        ofFloat.addListener(new AnimatorListenerAdapter() {
+            @Override
             public void onAnimationEnd(Animator animator) {
                 MaterialBottomContainerBackHelper.this.view.setTranslationY(0.0f);
                 MaterialBottomContainerBackHelper.this.updateBackProgress(0.0f);

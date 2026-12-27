@@ -4,16 +4,12 @@ import android.graphics.PorterDuff;
 import android.os.Build;
 import kotlin.Metadata;
 import kotlin.NoWhenBranchMatchedException;
-/* compiled from: AndroidBlendMode.android.kt */
 @Metadata(d1 = {"\u0000\u001e\n\u0000\n\u0002\u0010\u000b\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\u001a\u0011\u0010\u0000\u001a\u00020\u0001*\u00020\u0002¢\u0006\u0004\b\u0003\u0010\u0004\u001a\u0013\u0010\u0005\u001a\u00020\u0006*\u00020\u0002H\u0000¢\u0006\u0004\b\u0007\u0010\b\u001a\u0013\u0010\t\u001a\u00020\n*\u00020\u0002H\u0001¢\u0006\u0004\b\u000b\u0010\f\u001a\u0011\u0010\r\u001a\u00020\u0002*\u00020\nH\u0001¢\u0006\u0002\u0010\u000e¨\u0006\u000f"}, d2 = {"isSupported", "", "Landroidx/compose/ui/graphics/BlendMode;", "isSupported-s9anfk8", "(I)Z", "toPorterDuffMode", "Landroid/graphics/PorterDuff$Mode;", "toPorterDuffMode-s9anfk8", "(I)Landroid/graphics/PorterDuff$Mode;", "toAndroidBlendMode", "Landroid/graphics/BlendMode;", "toAndroidBlendMode-s9anfk8", "(I)Landroid/graphics/BlendMode;", "toComposeBlendMode", "(Landroid/graphics/BlendMode;)I", "ui-graphics"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class AndroidBlendMode_androidKt {
 
-    /* compiled from: AndroidBlendMode.android.kt */
     @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes2.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
 
         static {
             int[] iArr = new int[android.graphics.BlendMode.values().length];
@@ -137,12 +133,10 @@ public final class AndroidBlendMode_androidKt {
         }
     }
 
-    /* renamed from: isSupported-s9anfk8  reason: not valid java name */
     public static final boolean m5194isSupporteds9anfk8(int i) {
         return Build.VERSION.SDK_INT >= 29 || BlendMode.m5257equalsimpl0(i, BlendMode.Companion.m5288getSrcOver0nO6VwU()) || m5196toPorterDuffModes9anfk8(i) != PorterDuff.Mode.SRC_OVER;
     }
 
-    /* renamed from: toPorterDuffMode-s9anfk8  reason: not valid java name */
     public static final PorterDuff.Mode m5196toPorterDuffModes9anfk8(int i) {
         if (BlendMode.m5257equalsimpl0(i, BlendMode.Companion.m5261getClear0nO6VwU())) {
             return PorterDuff.Mode.CLEAR;
@@ -201,7 +195,6 @@ public final class AndroidBlendMode_androidKt {
         return PorterDuff.Mode.SRC_OVER;
     }
 
-    /* renamed from: toAndroidBlendMode-s9anfk8  reason: not valid java name */
     public static final android.graphics.BlendMode m5195toAndroidBlendModes9anfk8(int i) {
         return BlendMode.m5257equalsimpl0(i, BlendMode.Companion.m5261getClear0nO6VwU()) ? android.graphics.BlendMode.CLEAR : BlendMode.m5257equalsimpl0(i, BlendMode.Companion.m5284getSrc0nO6VwU()) ? android.graphics.BlendMode.SRC : BlendMode.m5257equalsimpl0(i, BlendMode.Companion.m5267getDst0nO6VwU()) ? android.graphics.BlendMode.DST : BlendMode.m5257equalsimpl0(i, BlendMode.Companion.m5288getSrcOver0nO6VwU()) ? android.graphics.BlendMode.SRC_OVER : BlendMode.m5257equalsimpl0(i, BlendMode.Companion.m5271getDstOver0nO6VwU()) ? android.graphics.BlendMode.DST_OVER : BlendMode.m5257equalsimpl0(i, BlendMode.Companion.m5286getSrcIn0nO6VwU()) ? android.graphics.BlendMode.SRC_IN : BlendMode.m5257equalsimpl0(i, BlendMode.Companion.m5269getDstIn0nO6VwU()) ? android.graphics.BlendMode.DST_IN : BlendMode.m5257equalsimpl0(i, BlendMode.Companion.m5287getSrcOut0nO6VwU()) ? android.graphics.BlendMode.SRC_OUT : BlendMode.m5257equalsimpl0(i, BlendMode.Companion.m5270getDstOut0nO6VwU()) ? android.graphics.BlendMode.DST_OUT : BlendMode.m5257equalsimpl0(i, BlendMode.Companion.m5285getSrcAtop0nO6VwU()) ? android.graphics.BlendMode.SRC_ATOP : BlendMode.m5257equalsimpl0(i, BlendMode.Companion.m5268getDstAtop0nO6VwU()) ? android.graphics.BlendMode.DST_ATOP : BlendMode.m5257equalsimpl0(i, BlendMode.Companion.m5289getXor0nO6VwU()) ? android.graphics.BlendMode.XOR : BlendMode.m5257equalsimpl0(i, BlendMode.Companion.m5280getPlus0nO6VwU()) ? android.graphics.BlendMode.PLUS : BlendMode.m5257equalsimpl0(i, BlendMode.Companion.m5277getModulate0nO6VwU()) ? android.graphics.BlendMode.MODULATE : BlendMode.m5257equalsimpl0(i, BlendMode.Companion.m5282getScreen0nO6VwU()) ? android.graphics.BlendMode.SCREEN : BlendMode.m5257equalsimpl0(i, BlendMode.Companion.m5279getOverlay0nO6VwU()) ? android.graphics.BlendMode.OVERLAY : BlendMode.m5257equalsimpl0(i, BlendMode.Companion.m5265getDarken0nO6VwU()) ? android.graphics.BlendMode.DARKEN : BlendMode.m5257equalsimpl0(i, BlendMode.Companion.m5275getLighten0nO6VwU()) ? android.graphics.BlendMode.LIGHTEN : BlendMode.m5257equalsimpl0(i, BlendMode.Companion.m5264getColorDodge0nO6VwU()) ? android.graphics.BlendMode.COLOR_DODGE : BlendMode.m5257equalsimpl0(i, BlendMode.Companion.m5263getColorBurn0nO6VwU()) ? android.graphics.BlendMode.COLOR_BURN : BlendMode.m5257equalsimpl0(i, BlendMode.Companion.m5273getHardlight0nO6VwU()) ? android.graphics.BlendMode.HARD_LIGHT : BlendMode.m5257equalsimpl0(i, BlendMode.Companion.m5283getSoftlight0nO6VwU()) ? android.graphics.BlendMode.SOFT_LIGHT : BlendMode.m5257equalsimpl0(i, BlendMode.Companion.m5266getDifference0nO6VwU()) ? android.graphics.BlendMode.DIFFERENCE : BlendMode.m5257equalsimpl0(i, BlendMode.Companion.m5272getExclusion0nO6VwU()) ? android.graphics.BlendMode.EXCLUSION : BlendMode.m5257equalsimpl0(i, BlendMode.Companion.m5278getMultiply0nO6VwU()) ? android.graphics.BlendMode.MULTIPLY : BlendMode.m5257equalsimpl0(i, BlendMode.Companion.m5274getHue0nO6VwU()) ? android.graphics.BlendMode.HUE : BlendMode.m5257equalsimpl0(i, BlendMode.Companion.m5281getSaturation0nO6VwU()) ? android.graphics.BlendMode.SATURATION : BlendMode.m5257equalsimpl0(i, BlendMode.Companion.m5262getColor0nO6VwU()) ? android.graphics.BlendMode.COLOR : BlendMode.m5257equalsimpl0(i, BlendMode.Companion.m5276getLuminosity0nO6VwU()) ? android.graphics.BlendMode.LUMINOSITY : android.graphics.BlendMode.SRC_OVER;
     }

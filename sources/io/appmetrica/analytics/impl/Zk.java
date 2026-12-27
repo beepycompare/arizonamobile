@@ -28,23 +28,20 @@ import kotlin.Unit;
 import kotlin.collections.CollectionsKt;
 import kotlin.collections.MapsKt;
 import kotlin.jvm.internal.Intrinsics;
-/* loaded from: classes5.dex */
-public final class Zk implements InterfaceC0527qd, Mm, AskForPermissionStrategyModuleProvider {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final String f879a = "rp";
+public final class Zk implements InterfaceC0528qd, Mm, AskForPermissionStrategyModuleProvider {
+    public final String f878a = "rp";
     public final CopyOnWriteArrayList b = new CopyOnWriteArrayList();
     public volatile AskForPermissionStrategyModuleProvider c = new S7();
 
     public static void a(String str, String str2, Throwable th) {
-        C0534qk c0534qk = Oj.f711a;
+        C0535qk c0535qk = Oj.f710a;
         Map mapOf = MapsKt.mapOf(TuplesKt.to(str, MapsKt.mapOf(TuplesKt.to(str2, ExceptionsKt.stackTraceToString(th)))));
-        c0534qk.getClass();
-        c0534qk.a(new C0508pk("service_module_errors", mapOf));
+        c0535qk.getClass();
+        c0535qk.a(new C0509pk("service_module_errors", mapOf));
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0527qd
-    public final Map<String, C0734yd> b() {
+    @Override
+    public final Map<String, C0735yd> b() {
         HashSet hashSet = new HashSet();
         CopyOnWriteArrayList copyOnWriteArrayList = this.b;
         ArrayList arrayList = new ArrayList();
@@ -55,7 +52,7 @@ public final class Zk implements InterfaceC0527qd, Mm, AskForPermissionStrategyM
             try {
                 RemoteConfigExtensionConfiguration remoteConfigExtensionConfiguration = moduleServiceEntryPoint.getRemoteConfigExtensionConfiguration();
                 if (remoteConfigExtensionConfiguration != null) {
-                    pair = TuplesKt.to(moduleServiceEntryPoint.getIdentifier(), new C0734yd(remoteConfigExtensionConfiguration));
+                    pair = TuplesKt.to(moduleServiceEntryPoint.getIdentifier(), new C0735yd(remoteConfigExtensionConfiguration));
                 }
             } catch (Throwable th) {
                 a(moduleServiceEntryPoint.getIdentifier(), "remote_config_controller", th);
@@ -65,12 +62,12 @@ public final class Zk implements InterfaceC0527qd, Mm, AskForPermissionStrategyM
                 arrayList.add(pair);
             }
         }
-        Map<String, C0734yd> map = MapsKt.toMap(arrayList);
+        Map<String, C0735yd> map = MapsKt.toMap(arrayList);
         a(hashSet);
         return map;
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0527qd
+    @Override
     public final Map<String, Integer> c() {
         List emptyList;
         Map<String, Integer> blocks;
@@ -97,7 +94,7 @@ public final class Zk implements InterfaceC0527qd, Mm, AskForPermissionStrategyM
         return map;
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0527qd
+    @Override
     public final List<Consumer<Location>> d() {
         HashSet hashSet = new HashSet();
         CopyOnWriteArrayList copyOnWriteArrayList = this.b;
@@ -123,7 +120,7 @@ public final class Zk implements InterfaceC0527qd, Mm, AskForPermissionStrategyM
         return arrayList;
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0527qd
+    @Override
     public final ModuleLocationSourcesServiceController e() {
         ModuleLocationSourcesServiceController moduleLocationSourcesServiceController;
         HashSet hashSet = new HashSet();
@@ -152,7 +149,7 @@ public final class Zk implements InterfaceC0527qd, Mm, AskForPermissionStrategyM
         return moduleLocationSourcesServiceController;
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0527qd
+    @Override
     public final Toggle f() {
         Toggle toggle;
         HashSet hashSet = new HashSet();
@@ -181,7 +178,7 @@ public final class Zk implements InterfaceC0527qd, Mm, AskForPermissionStrategyM
         return toggle;
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0527qd
+    @Override
     public final List<String> g() {
         List<String> emptyList;
         HashSet hashSet = new HashSet();
@@ -206,7 +203,7 @@ public final class Zk implements InterfaceC0527qd, Mm, AskForPermissionStrategyM
         return arrayList;
     }
 
-    @Override // io.appmetrica.analytics.modulesapi.internal.common.AskForPermissionStrategyModuleProvider
+    @Override
     public final PermissionStrategy getAskForPermissionStrategy() {
         return this.c.getAskForPermissionStrategy();
     }
@@ -235,7 +232,7 @@ public final class Zk implements InterfaceC0527qd, Mm, AskForPermissionStrategyM
         return bundle;
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0527qd
+    @Override
     public final List<ModuleServicesDatabase> a() {
         Object obj;
         HashSet hashSet = new HashSet();
@@ -263,23 +260,23 @@ public final class Zk implements InterfaceC0527qd, Mm, AskForPermissionStrategyM
 
     public final void a(ModuleServiceEntryPoint<Object> moduleServiceEntryPoint) {
         this.b.add(moduleServiceEntryPoint);
-        if (Intrinsics.areEqual(this.f879a, moduleServiceEntryPoint.getIdentifier()) && (moduleServiceEntryPoint instanceof AskForPermissionStrategyModuleProvider)) {
+        if (Intrinsics.areEqual(this.f878a, moduleServiceEntryPoint.getIdentifier()) && (moduleServiceEntryPoint instanceof AskForPermissionStrategyModuleProvider)) {
             this.c = (AskForPermissionStrategyModuleProvider) moduleServiceEntryPoint;
         }
     }
 
-    @Override // io.appmetrica.analytics.impl.Mm
+    @Override
     public final void a(Hm hm) {
         HashSet hashSet = new HashSet();
-        SdkIdentifiers sdkIdentifiers = new SdkIdentifiers(hm.d, hm.f587a, hm.b);
-        C0117ah c0117ah = new C0117ah(hm.v, hm.u);
+        SdkIdentifiers sdkIdentifiers = new SdkIdentifiers(hm.d, hm.f586a, hm.b);
+        C0118ah c0118ah = new C0118ah(hm.v, hm.u);
         Iterator it = this.b.iterator();
         while (it.hasNext()) {
             ModuleServiceEntryPoint moduleServiceEntryPoint = (ModuleServiceEntryPoint) it.next();
             try {
                 RemoteConfigExtensionConfiguration remoteConfigExtensionConfiguration = moduleServiceEntryPoint.getRemoteConfigExtensionConfiguration();
                 if (remoteConfigExtensionConfiguration != null) {
-                    remoteConfigExtensionConfiguration.getRemoteConfigUpdateListener().onRemoteConfigUpdated(new Wk(sdkIdentifiers, c0117ah, hm.A.get(moduleServiceEntryPoint.getIdentifier())));
+                    remoteConfigExtensionConfiguration.getRemoteConfigUpdateListener().onRemoteConfigUpdated(new Wk(sdkIdentifiers, c0118ah, hm.A.get(moduleServiceEntryPoint.getIdentifier())));
                 }
             } catch (Throwable th) {
                 hashSet.add(moduleServiceEntryPoint);
@@ -295,13 +292,13 @@ public final class Zk implements InterfaceC0527qd, Mm, AskForPermissionStrategyM
         while (it.hasNext()) {
             ModuleServiceEntryPoint moduleServiceEntryPoint = (ModuleServiceEntryPoint) it.next();
             try {
-                moduleServiceEntryPoint.initServiceSide(serviceContext, new Wk(new SdkIdentifiers(hm.d, hm.f587a, hm.b), new C0117ah(hm.v, hm.u), hm.A.get(moduleServiceEntryPoint.getIdentifier())));
+                moduleServiceEntryPoint.initServiceSide(serviceContext, new Wk(new SdkIdentifiers(hm.d, hm.f586a, hm.b), new C0118ah(hm.v, hm.u), hm.A.get(moduleServiceEntryPoint.getIdentifier())));
                 ModuleEventServiceHandlerFactory moduleEventServiceHandlerFactory = moduleServiceEntryPoint.getModuleEventServiceHandlerFactory();
                 if (moduleEventServiceHandlerFactory != null) {
-                    C0630ud c0630ud = Na.I.t;
+                    C0631ud c0631ud = Na.I.t;
                     String identifier = moduleServiceEntryPoint.getIdentifier();
-                    synchronized (c0630ud) {
-                        c0630ud.f1236a.put(identifier, moduleEventServiceHandlerFactory);
+                    synchronized (c0631ud) {
+                        c0631ud.f1235a.put(identifier, moduleEventServiceHandlerFactory);
                     }
                 }
             } catch (Throwable th) {

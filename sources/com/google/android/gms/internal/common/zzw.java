@@ -4,8 +4,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class zzw {
     private final zzp zza;
     private final boolean zzb;
@@ -29,18 +27,15 @@ public final class zzw {
         return new zzt(this, charSequence);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ Iterator zze(CharSequence charSequence) {
+    final Iterator zze(CharSequence charSequence) {
         return this.zzc.zza(this, charSequence);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ zzp zzf() {
+    final zzp zzf() {
         return this.zza;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ boolean zzg() {
+    final boolean zzg() {
         return this.zzb;
     }
 

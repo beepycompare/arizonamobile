@@ -12,7 +12,6 @@ import androidx.core.content.res.TypedArrayUtils;
 import androidx.core.graphics.PathParser;
 import io.appmetrica.analytics.coreutils.internal.StringUtils;
 import org.xmlpull.v1.XmlPullParser;
-/* loaded from: classes3.dex */
 public class PathInterpolatorCompat implements Interpolator {
     public static final double EPSILON = 1.0E-5d;
     public static final int MAX_NUM_POINTS = 3000;
@@ -115,7 +114,7 @@ public class PathInterpolatorCompat implements Interpolator {
         throw new IllegalArgumentException("The Path must start at (0,0) and end at (1,1) start: " + this.mX[0] + StringUtils.COMMA + this.mY[0] + " end:" + this.mX[i6] + StringUtils.COMMA + this.mY[i6]);
     }
 
-    @Override // android.animation.TimeInterpolator
+    @Override
     public float getInterpolation(float f) {
         if (f <= 0.0f) {
             return 0.0f;

@@ -1,7 +1,6 @@
 package com.androidplot.pie;
 
 import com.androidplot.Series;
-/* loaded from: classes3.dex */
 public class Segment implements Series {
     private String title;
     private Number value;
@@ -11,7 +10,7 @@ public class Segment implements Series {
         setValue(number);
     }
 
-    @Override // com.androidplot.Series
+    @Override
     public String getTitle() {
         return this.title;
     }

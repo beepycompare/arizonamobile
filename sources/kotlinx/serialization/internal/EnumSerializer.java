@@ -15,9 +15,7 @@ import kotlinx.serialization.SerializationException;
 import kotlinx.serialization.descriptors.SerialDescriptor;
 import kotlinx.serialization.encoding.Decoder;
 import kotlinx.serialization.encoding.Encoder;
-/* compiled from: Enums.kt */
 @Metadata(d1 = {"\u0000<\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0010\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u0011\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0001\u0018\u0000*\u000e\b\u0000\u0010\u0001*\b\u0012\u0004\u0012\u0002H\u00010\u00022\b\u0012\u0004\u0012\u0002H\u00010\u0003B\u001f\bF\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\f\u0010\u0006\u001a\b\u0012\u0004\u0012\u00028\u00000\u0007¢\u0006\u0004\b\b\u0010\tB'\bP\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\f\u0010\u0006\u001a\b\u0012\u0004\u0012\u00028\u00000\u0007\u0012\u0006\u0010\n\u001a\u00020\u000b¢\u0006\u0004\b\b\u0010\fJ\u0012\u0010\u0013\u001a\u00020\u000b2\u0006\u0010\u0004\u001a\u00020\u0005H\u0082\u0080\u0004J\u001f\u0010\u0014\u001a\u00020\u00152\u0006\u0010\u0016\u001a\u00020\u00172\u0006\u0010\u0018\u001a\u00028\u0000H\u0096\u0080\u0004¢\u0006\u0002\u0010\u0019J\u0017\u0010\u001a\u001a\u00028\u00002\u0006\u0010\u001b\u001a\u00020\u001cH\u0096\u0080\u0004¢\u0006\u0002\u0010\u001dJ\n\u0010\u001e\u001a\u00020\u0005H\u0096\u0080\u0004R\u0017\u0010\u0006\u001a\b\u0012\u0004\u0012\u00028\u00000\u0007X\u0082\u0084\b¢\u0006\u0004\n\u0002\u0010\rR\u0011\u0010\u000e\u001a\u0004\u0018\u00010\u000bX\u0082\u008e\b¢\u0006\u0002\n\u0000R\u001b\u0010\n\u001a\u00020\u000b8VX\u0096\u0084\n¢\u0006\f\n\u0004\b\u0011\u0010\u0012\u001a\u0004\b\u000f\u0010\u0010¨\u0006\u001f"}, d2 = {"Lkotlinx/serialization/internal/EnumSerializer;", ExifInterface.GPS_DIRECTION_TRUE, "", "Lkotlinx/serialization/KSerializer;", "serialName", "", "values", "", "<init>", "(Ljava/lang/String;[Ljava/lang/Enum;)V", "descriptor", "Lkotlinx/serialization/descriptors/SerialDescriptor;", "(Ljava/lang/String;[Ljava/lang/Enum;Lkotlinx/serialization/descriptors/SerialDescriptor;)V", "[Ljava/lang/Enum;", "overriddenDescriptor", "getDescriptor", "()Lkotlinx/serialization/descriptors/SerialDescriptor;", "descriptor$delegate", "Lkotlin/Lazy;", "createUnmarkedDescriptor", "serialize", "", "encoder", "Lkotlinx/serialization/encoding/Encoder;", "value", "(Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Enum;)V", "deserialize", "decoder", "Lkotlinx/serialization/encoding/Decoder;", "(Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Enum;", "toString", "kotlinx-serialization-core"}, k = 1, mv = {2, 3, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class EnumSerializer<T extends Enum<T>> implements KSerializer<T> {
     private final Lazy descriptor$delegate;
     private SerialDescriptor overriddenDescriptor;
@@ -27,21 +25,19 @@ public final class EnumSerializer<T extends Enum<T>> implements KSerializer<T> {
         Intrinsics.checkNotNullParameter(serialName, "serialName");
         Intrinsics.checkNotNullParameter(values, "values");
         this.values = values;
-        this.descriptor$delegate = LazyKt.lazy(new Function0() { // from class: kotlinx.serialization.internal.EnumSerializer$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function0
+        this.descriptor$delegate = LazyKt.lazy(new Function0() {
+            @Override
             public final Object invoke() {
                 return EnumSerializer.descriptor_delegate$lambda$0(EnumSerializer.this, serialName);
             }
         });
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // kotlinx.serialization.SerializationStrategy
-    public /* bridge */ /* synthetic */ void serialize(Encoder encoder, Object obj) {
+    @Override
+    public void serialize(Encoder encoder, Object obj) {
         serialize(encoder, (Encoder) ((Enum) obj));
     }
 
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
     public EnumSerializer(String serialName, T[] values, SerialDescriptor descriptor) {
         this(serialName, values);
         Intrinsics.checkNotNullParameter(serialName, "serialName");
@@ -50,13 +46,12 @@ public final class EnumSerializer<T extends Enum<T>> implements KSerializer<T> {
         this.overriddenDescriptor = descriptor;
     }
 
-    @Override // kotlinx.serialization.KSerializer, kotlinx.serialization.SerializationStrategy, kotlinx.serialization.DeserializationStrategy
+    @Override
     public SerialDescriptor getDescriptor() {
         return (SerialDescriptor) this.descriptor$delegate.getValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final SerialDescriptor descriptor_delegate$lambda$0(EnumSerializer enumSerializer, String str) {
+    static final SerialDescriptor descriptor_delegate$lambda$0(EnumSerializer enumSerializer, String str) {
         SerialDescriptor serialDescriptor = enumSerializer.overriddenDescriptor;
         return serialDescriptor == null ? enumSerializer.createUnmarkedDescriptor(str) : serialDescriptor;
     }
@@ -82,7 +77,7 @@ public final class EnumSerializer<T extends Enum<T>> implements KSerializer<T> {
         encoder.encodeEnum(getDescriptor(), indexOf);
     }
 
-    @Override // kotlinx.serialization.DeserializationStrategy
+    @Override
     public T deserialize(Decoder decoder) {
         Intrinsics.checkNotNullParameter(decoder, "decoder");
         int decodeEnum = decoder.decodeEnum(getDescriptor());

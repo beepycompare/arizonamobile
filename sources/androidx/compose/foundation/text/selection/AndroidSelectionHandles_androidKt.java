@@ -17,7 +17,6 @@ import androidx.compose.runtime.RecomposeScopeImplKt;
 import androidx.compose.runtime.ScopeUpdateScope;
 import androidx.compose.runtime.Updater;
 import androidx.compose.runtime.internal.ComposableLambdaKt;
-import androidx.compose.ui.AbsoluteAlignment;
 import androidx.compose.ui.Alignment;
 import androidx.compose.ui.ComposedModifierKt;
 import androidx.compose.ui.Modifier;
@@ -44,7 +43,6 @@ import androidx.compose.ui.layout.MeasurePolicy;
 import androidx.compose.ui.node.ComposeUiNode;
 import androidx.compose.ui.platform.CompositionLocalsKt;
 import androidx.compose.ui.platform.ViewConfiguration;
-import androidx.compose.ui.semantics.SemanticsModifierKt;
 import androidx.compose.ui.semantics.SemanticsPropertyReceiver;
 import androidx.compose.ui.text.style.ResolvedTextDirection;
 import androidx.compose.ui.unit.Density;
@@ -62,136 +60,42 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.DefaultConstructorMarker;
-/* compiled from: AndroidSelectionHandles.android.kt */
 @Metadata(d1 = {"\u0000R\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0007\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u001aI\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\u00052\b\b\u0002\u0010\t\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\u000eH\u0001¢\u0006\u0004\b\u000f\u0010\u0010\u001a+\u0010\u0011\u001a\u00020\u00012\u0006\u0010\r\u001a\u00020\u000e2\f\u0010\u0012\u001a\b\u0012\u0004\u0012\u00020\u00050\u00132\u0006\u0010\u0014\u001a\u00020\u0005H\u0001¢\u0006\u0002\u0010\u0015\u001a\"\u0010\u0016\u001a\u00020\u000e*\u00020\u000e2\f\u0010\u0012\u001a\b\u0012\u0004\u0012\u00020\u00050\u00132\u0006\u0010\u0014\u001a\u00020\u0005H\u0000\u001a\u0014\u0010\u0017\u001a\u00020\u0018*\u00020\u00192\u0006\u0010\u001a\u001a\u00020\fH\u0000\u001a0\u0010\u001b\u001a\u00020\u00012\u0006\u0010\u001c\u001a\u00020\u00032\u0006\u0010\u001d\u001a\u00020\u001e2\u0011\u0010\u001f\u001a\r\u0012\u0004\u0012\u00020\u00010\u0013¢\u0006\u0002\b H\u0001¢\u0006\u0002\u0010!¨\u0006\""}, d2 = {"SelectionHandle", "", "offsetProvider", "Landroidx/compose/foundation/text/selection/OffsetProvider;", "isStartHandle", "", "direction", "Landroidx/compose/ui/text/style/ResolvedTextDirection;", "handlesCrossed", "minTouchTargetSize", "Landroidx/compose/ui/unit/DpSize;", "lineHeight", "", "modifier", "Landroidx/compose/ui/Modifier;", "SelectionHandle-wLIcFTc", "(Landroidx/compose/foundation/text/selection/OffsetProvider;ZLandroidx/compose/ui/text/style/ResolvedTextDirection;ZJFLandroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V", "SelectionHandleIcon", "iconVisible", "Lkotlin/Function0;", "isLeft", "(Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function0;ZLandroidx/compose/runtime/Composer;I)V", "drawSelectionHandle", "createHandleImage", "Landroidx/compose/ui/graphics/ImageBitmap;", "Landroidx/compose/ui/draw/CacheDrawScope;", "radius", "HandlePopup", "positionProvider", "handleReferencePoint", "Landroidx/compose/ui/Alignment;", FirebaseAnalytics.Param.CONTENT, "Landroidx/compose/runtime/Composable;", "(Landroidx/compose/foundation/text/selection/OffsetProvider;Landroidx/compose/ui/Alignment;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;I)V", "foundation"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class AndroidSelectionHandles_androidKt {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit HandlePopup$lambda$1(OffsetProvider offsetProvider, Alignment alignment, Function2 function2, int i, Composer composer, int i2) {
+    static final Unit HandlePopup$lambda$1(OffsetProvider offsetProvider, Alignment alignment, Function2 function2, int i, Composer composer, int i2) {
         HandlePopup(offsetProvider, alignment, function2, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit SelectionHandleIcon$lambda$0(Modifier modifier, Function0 function0, boolean z, int i, Composer composer, int i2) {
+    static final Unit SelectionHandleIcon$lambda$0(Modifier modifier, Function0 function0, boolean z, int i, Composer composer, int i2) {
         SelectionHandleIcon(modifier, function0, z, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit SelectionHandle_wLIcFTc$lambda$2(OffsetProvider offsetProvider, boolean z, ResolvedTextDirection resolvedTextDirection, boolean z2, long j, float f, Modifier modifier, int i, int i2, Composer composer, int i3) {
+    static final Unit SelectionHandle_wLIcFTc$lambda$2(OffsetProvider offsetProvider, boolean z, ResolvedTextDirection resolvedTextDirection, boolean z2, long j, float f, Modifier modifier, int i, int i2, Composer composer, int i3) {
         m2024SelectionHandlewLIcFTc(offsetProvider, z, resolvedTextDirection, z2, j, f, modifier, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), i2);
         return Unit.INSTANCE;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:63:0x00c0, code lost:
-        if ((r28 & 16) != 0) goto L90;
-     */
-    /* renamed from: SelectionHandle-wLIcFTc  reason: not valid java name */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final void m2024SelectionHandlewLIcFTc(final OffsetProvider offsetProvider, final boolean z, final ResolvedTextDirection resolvedTextDirection, final boolean z2, long j, final float f, final Modifier modifier, Composer composer, final int i, final int i2) {
-        int i3;
-        long j2;
-        Composer startRestartGroup = composer.startRestartGroup(-466280168);
-        ComposerKt.sourceInformation(startRestartGroup, "C(SelectionHandle)N(offsetProvider,isStartHandle,direction,handlesCrossed,minTouchTargetSize:c#ui.unit.DpSize,lineHeight,modifier)71@3073L394,83@3574L7,84@3678L1346,84@3586L1438:AndroidSelectionHandles.android.kt#eksfi3");
-        if ((i & 6) == 0) {
-            i3 = ((i & 8) == 0 ? startRestartGroup.changed(offsetProvider) : startRestartGroup.changedInstance(offsetProvider) ? 4 : 2) | i;
-        } else {
-            i3 = i;
-        }
-        if ((i & 48) == 0) {
-            i3 |= startRestartGroup.changed(z) ? 32 : 16;
-        }
-        if ((i & RendererCapabilities.DECODER_SUPPORT_MASK) == 0) {
-            i3 |= startRestartGroup.changed(resolvedTextDirection.ordinal()) ? 256 : 128;
-        }
-        if ((i & 3072) == 0) {
-            i3 |= startRestartGroup.changed(z2) ? 2048 : 1024;
-        }
-        if ((i & 24576) == 0) {
-            j2 = j;
-            i3 |= ((i2 & 16) == 0 && startRestartGroup.changed(j2)) ? 16384 : 8192;
-        } else {
-            j2 = j;
-        }
-        if ((1572864 & i) == 0) {
-            i3 |= startRestartGroup.changed(modifier) ? 1048576 : 524288;
-        }
-        if (startRestartGroup.shouldExecute((533651 & i3) != 533650, i3 & 1)) {
-            startRestartGroup.startDefaults();
-            if ((i & 1) == 0 || startRestartGroup.getDefaultsInvalid()) {
-                if ((i2 & 16) != 0) {
-                    j2 = DpSize.Companion.m8267getUnspecifiedMYxV2XQ();
-                    i3 &= -57345;
-                }
-                startRestartGroup.endDefaults();
-                if (ComposerKt.isTraceInProgress()) {
-                    ComposerKt.traceEventStart(-466280168, i3, -1, "androidx.compose.foundation.text.selection.SelectionHandle (AndroidSelectionHandles.android.kt:65)");
-                }
-                final boolean isLeftSelectionHandle = SelectionHandlesKt.isLeftSelectionHandle(z, resolvedTextDirection, z2);
-                AbsoluteAlignment absoluteAlignment = AbsoluteAlignment.INSTANCE;
-                Alignment topRight = isLeftSelectionHandle ? absoluteAlignment.getTopRight() : absoluteAlignment.getTopLeft();
-                ComposerKt.sourceInformationMarkerStart(startRestartGroup, -1418624126, "CC(remember):AndroidSelectionHandles.android.kt#9igjgp");
-                int i4 = i3 & 14;
-                boolean changed = ((i3 & 112) == 32) | (i4 == 4 || ((i3 & 8) != 0 && startRestartGroup.changedInstance(offsetProvider))) | startRestartGroup.changed(isLeftSelectionHandle);
-                Object rememberedValue = startRestartGroup.rememberedValue();
-                if (changed || rememberedValue == Composer.Companion.getEmpty()) {
-                    rememberedValue = new Function1() { // from class: androidx.compose.foundation.text.selection.AndroidSelectionHandles_androidKt$$ExternalSyntheticLambda2
-                        @Override // kotlin.jvm.functions.Function1
-                        public final Object invoke(Object obj) {
-                            Unit SelectionHandle_wLIcFTc$lambda$0$0;
-                            SelectionHandle_wLIcFTc$lambda$0$0 = AndroidSelectionHandles_androidKt.SelectionHandle_wLIcFTc$lambda$0$0(OffsetProvider.this, z, isLeftSelectionHandle, (SemanticsPropertyReceiver) obj);
-                            return SelectionHandle_wLIcFTc$lambda$0$0;
-                        }
-                    };
-                    startRestartGroup.updateRememberedValue(rememberedValue);
-                }
-                ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-                final Modifier semantics$default = SemanticsModifierKt.semantics$default(modifier, false, (Function1) rememberedValue, 1, null);
-                ComposerKt.sourceInformationMarkerStart(startRestartGroup, 2023513938, "CC(<get-current>):CompositionLocal.kt#9igjgp");
-                Object consume = startRestartGroup.consume(CompositionLocalsKt.getLocalViewConfiguration());
-                ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-                final ViewConfiguration viewConfiguration = (ViewConfiguration) consume;
-                final long j3 = j2;
-                HandlePopup(offsetProvider, topRight, ComposableLambdaKt.rememberComposableLambda(1365123137, true, new Function2() { // from class: androidx.compose.foundation.text.selection.AndroidSelectionHandles_androidKt$$ExternalSyntheticLambda3
-                    @Override // kotlin.jvm.functions.Function2
-                    public final Object invoke(Object obj, Object obj2) {
-                        return AndroidSelectionHandles_androidKt.SelectionHandle_wLIcFTc$lambda$1(ViewConfiguration.this, j3, isLeftSelectionHandle, semantics$default, offsetProvider, (Composer) obj, ((Integer) obj2).intValue());
-                    }
-                }, startRestartGroup, 54), startRestartGroup, i4 | RendererCapabilities.DECODER_SUPPORT_MASK);
-                if (ComposerKt.isTraceInProgress()) {
-                    ComposerKt.traceEventEnd();
-                }
-                j2 = j3;
-            } else {
-                startRestartGroup.skipToGroupEnd();
-            }
-        } else {
-            startRestartGroup.skipToGroupEnd();
-        }
-        ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
-        if (endRestartGroup != null) {
-            final long j4 = j2;
-            endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.foundation.text.selection.AndroidSelectionHandles_androidKt$$ExternalSyntheticLambda4
-                @Override // kotlin.jvm.functions.Function2
-                public final Object invoke(Object obj, Object obj2) {
-                    return AndroidSelectionHandles_androidKt.SelectionHandle_wLIcFTc$lambda$2(OffsetProvider.this, z, resolvedTextDirection, z2, j4, f, modifier, i, i2, (Composer) obj, ((Integer) obj2).intValue());
-                }
-            });
-        }
+    public static final void m2024SelectionHandlewLIcFTc(final androidx.compose.foundation.text.selection.OffsetProvider r18, final boolean r19, final androidx.compose.ui.text.style.ResolvedTextDirection r20, final boolean r21, long r22, final float r24, final androidx.compose.ui.Modifier r25, androidx.compose.runtime.Composer r26, final int r27, final int r28) {
+        /*
+            Method dump skipped, instructions count: 399
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.foundation.text.selection.AndroidSelectionHandles_androidKt.m2024SelectionHandlewLIcFTc(androidx.compose.foundation.text.selection.OffsetProvider, boolean, androidx.compose.ui.text.style.ResolvedTextDirection, boolean, long, float, androidx.compose.ui.Modifier, androidx.compose.runtime.Composer, int, int):void");
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit SelectionHandle_wLIcFTc$lambda$0$0(OffsetProvider offsetProvider, boolean z, boolean z2, SemanticsPropertyReceiver semanticsPropertyReceiver) {
         long mo1489provideF1C5BW0 = offsetProvider.mo1489provideF1C5BW0();
         semanticsPropertyReceiver.set(SelectionHandlesKt.getSelectionHandleInfoKey(), new SelectionHandleInfo(z ? Handle.SelectionStart : Handle.SelectionEnd, mo1489provideF1C5BW0, z2 ? SelectionHandleAnchor.Left : SelectionHandleAnchor.Right, (9223372034707292159L & mo1489provideF1C5BW0) != InlineClassHelperKt.UnspecifiedPackedFloats, null));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit SelectionHandle_wLIcFTc$lambda$1(ViewConfiguration viewConfiguration, final long j, final boolean z, final Modifier modifier, final OffsetProvider offsetProvider, Composer composer, int i) {
+    static final Unit SelectionHandle_wLIcFTc$lambda$1(ViewConfiguration viewConfiguration, final long j, final boolean z, final Modifier modifier, final OffsetProvider offsetProvider, Composer composer, int i) {
         ComposerKt.sourceInformation(composer, "C85@3764L1254,85@3688L1330:AndroidSelectionHandles.android.kt#eksfi3");
         if (!composer.shouldExecute((i & 3) != 2, i & 1)) {
             composer.skipToGroupEnd();
@@ -199,8 +103,8 @@ public final class AndroidSelectionHandles_androidKt {
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventStart(1365123137, i, -1, "androidx.compose.foundation.text.selection.SelectionHandle.<anonymous> (AndroidSelectionHandles.android.kt:85)");
             }
-            CompositionLocalKt.CompositionLocalProvider(CompositionLocalsKt.getLocalViewConfiguration().provides(viewConfiguration), ComposableLambdaKt.rememberComposableLambda(1260045569, true, new Function2() { // from class: androidx.compose.foundation.text.selection.AndroidSelectionHandles_androidKt$$ExternalSyntheticLambda5
-                @Override // kotlin.jvm.functions.Function2
+            CompositionLocalKt.CompositionLocalProvider(CompositionLocalsKt.getLocalViewConfiguration().provides(viewConfiguration), ComposableLambdaKt.rememberComposableLambda(1260045569, true, new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     Unit SelectionHandle_wLIcFTc$lambda$1$0;
                     SelectionHandle_wLIcFTc$lambda$1$0 = AndroidSelectionHandles_androidKt.SelectionHandle_wLIcFTc$lambda$1$0(j, z, modifier, offsetProvider, (Composer) obj, ((Integer) obj2).intValue());
@@ -214,12 +118,10 @@ public final class AndroidSelectionHandles_androidKt {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final boolean SelectionHandle_wLIcFTc$lambda$1$0$0$0$0(OffsetProvider offsetProvider) {
         return (offsetProvider.mo1489provideF1C5BW0() & 9223372034707292159L) != InlineClassHelperKt.UnspecifiedPackedFloats;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final boolean SelectionHandle_wLIcFTc$lambda$1$0$1$0(OffsetProvider offsetProvider) {
         return (offsetProvider.mo1489provideF1C5BW0() & 9223372034707292159L) != InlineClassHelperKt.UnspecifiedPackedFloats;
     }
@@ -252,8 +154,8 @@ public final class AndroidSelectionHandles_androidKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.foundation.text.selection.AndroidSelectionHandles_androidKt$$ExternalSyntheticLambda6
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return AndroidSelectionHandles_androidKt.SelectionHandleIcon$lambda$0(Modifier.this, function0, z, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -262,16 +164,15 @@ public final class AndroidSelectionHandles_androidKt {
     }
 
     public static final Modifier drawSelectionHandle(Modifier modifier, final Function0<Boolean> function0, final boolean z) {
-        return ComposedModifierKt.composed$default(modifier, null, new Function3() { // from class: androidx.compose.foundation.text.selection.AndroidSelectionHandles_androidKt$$ExternalSyntheticLambda7
-            @Override // kotlin.jvm.functions.Function3
+        return ComposedModifierKt.composed$default(modifier, null, new Function3() {
+            @Override
             public final Object invoke(Object obj, Object obj2, Object obj3) {
                 return AndroidSelectionHandles_androidKt.drawSelectionHandle$lambda$0(Function0.this, z, (Modifier) obj, (Composer) obj2, ((Integer) obj3).intValue());
             }
         }, 1, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Modifier drawSelectionHandle$lambda$0(final Function0 function0, final boolean z, Modifier modifier, Composer composer, int i) {
+    static final Modifier drawSelectionHandle$lambda$0(final Function0 function0, final boolean z, Modifier modifier, Composer composer, int i) {
         composer.startReplaceGroup(-196777734);
         ComposerKt.sourceInformation(composer, "C129@5425L7,130@5472L678:AndroidSelectionHandles.android.kt#eksfi3");
         if (ComposerKt.isTraceInProgress()) {
@@ -285,8 +186,8 @@ public final class AndroidSelectionHandles_androidKt {
         boolean changed = composer.changed(m2121getHandleColor0d7_KjU) | composer.changed(function0) | composer.changed(z);
         Object rememberedValue = composer.rememberedValue();
         if (changed || rememberedValue == Composer.Companion.getEmpty()) {
-            rememberedValue = new Function1() { // from class: androidx.compose.foundation.text.selection.AndroidSelectionHandles_androidKt$$ExternalSyntheticLambda8
-                @Override // kotlin.jvm.functions.Function1
+            rememberedValue = new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     DrawResult drawSelectionHandle$lambda$0$0$0;
                     drawSelectionHandle$lambda$0$0$0 = AndroidSelectionHandles_androidKt.drawSelectionHandle$lambda$0$0$0(m2121getHandleColor0d7_KjU, function0, z, (CacheDrawScope) obj);
@@ -304,12 +205,11 @@ public final class AndroidSelectionHandles_androidKt {
         return drawWithCache;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final DrawResult drawSelectionHandle$lambda$0$0$0(long j, final Function0 function0, final boolean z, CacheDrawScope cacheDrawScope) {
         final ImageBitmap createHandleImage = createHandleImage(cacheDrawScope, Float.intBitsToFloat((int) (cacheDrawScope.m4883getSizeNHjbRc() >> 32)) / 2.0f);
         final ColorFilter m5389tintxETnrds$default = ColorFilter.Companion.m5389tintxETnrds$default(ColorFilter.Companion, j, 0, 2, null);
-        return cacheDrawScope.onDrawWithContent(new Function1() { // from class: androidx.compose.foundation.text.selection.AndroidSelectionHandles_androidKt$$ExternalSyntheticLambda9
-            @Override // kotlin.jvm.functions.Function1
+        return cacheDrawScope.onDrawWithContent(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 Unit drawSelectionHandle$lambda$0$0$0$0;
                 drawSelectionHandle$lambda$0$0$0$0 = AndroidSelectionHandles_androidKt.drawSelectionHandle$lambda$0$0$0$0(Function0.this, z, createHandleImage, m5389tintxETnrds$default, (ContentDrawScope) obj);
@@ -318,7 +218,6 @@ public final class AndroidSelectionHandles_androidKt {
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit drawSelectionHandle$lambda$0$0$0$0(Function0 function0, boolean z, ImageBitmap imageBitmap, ColorFilter colorFilter, ContentDrawScope contentDrawScope) {
         contentDrawScope.drawContent();
         if (((Boolean) function0.invoke()).booleanValue()) {
@@ -428,8 +327,8 @@ public final class AndroidSelectionHandles_androidKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.foundation.text.selection.AndroidSelectionHandles_androidKt$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return AndroidSelectionHandles_androidKt.HandlePopup$lambda$1(OffsetProvider.this, alignment, function2, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -437,7 +336,6 @@ public final class AndroidSelectionHandles_androidKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit SelectionHandle_wLIcFTc$lambda$1$0(long j, boolean z, Modifier modifier, final OffsetProvider offsetProvider, Composer composer, int i) {
         Arrangement.Horizontal left;
         ComposerKt.sourceInformation(composer, "C:AndroidSelectionHandles.android.kt#eksfi3");
@@ -485,8 +383,8 @@ public final class AndroidSelectionHandles_androidKt {
                 boolean changedInstance = composer.changedInstance(offsetProvider);
                 Object rememberedValue = composer.rememberedValue();
                 if (changedInstance || rememberedValue == Composer.Companion.getEmpty()) {
-                    rememberedValue = new Function0() { // from class: androidx.compose.foundation.text.selection.AndroidSelectionHandles_androidKt$$ExternalSyntheticLambda10
-                        @Override // kotlin.jvm.functions.Function0
+                    rememberedValue = new Function0() {
+                        @Override
                         public final Object invoke() {
                             boolean SelectionHandle_wLIcFTc$lambda$1$0$0$0$0;
                             SelectionHandle_wLIcFTc$lambda$1$0$0$0$0 = AndroidSelectionHandles_androidKt.SelectionHandle_wLIcFTc$lambda$1$0$0$0$0(OffsetProvider.this);
@@ -511,8 +409,8 @@ public final class AndroidSelectionHandles_androidKt {
                 boolean changedInstance2 = composer.changedInstance(offsetProvider);
                 Object rememberedValue2 = composer.rememberedValue();
                 if (changedInstance2 || rememberedValue2 == Composer.Companion.getEmpty()) {
-                    rememberedValue2 = new Function0() { // from class: androidx.compose.foundation.text.selection.AndroidSelectionHandles_androidKt$$ExternalSyntheticLambda1
-                        @Override // kotlin.jvm.functions.Function0
+                    rememberedValue2 = new Function0() {
+                        @Override
                         public final Object invoke() {
                             boolean SelectionHandle_wLIcFTc$lambda$1$0$1$0;
                             SelectionHandle_wLIcFTc$lambda$1$0$1$0 = AndroidSelectionHandles_androidKt.SelectionHandle_wLIcFTc$lambda$1$0$1$0(OffsetProvider.this);

@@ -21,8 +21,6 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public class SafeParcelResponse extends FastSafeParcelableJsonResponse {
     public static final Parcelable.Creator<SafeParcelResponse> CREATOR = new zaq();
     private final int zaa;
@@ -33,8 +31,7 @@ public class SafeParcelResponse extends FastSafeParcelableJsonResponse {
     private int zaf;
     private int zag;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public SafeParcelResponse(int i, Parcel parcel, zan zanVar) {
+    SafeParcelResponse(int i, Parcel parcel, zan zanVar) {
         this.zaa = i;
         this.zab = (Parcel) Preconditions.checkNotNull(parcel);
         this.zac = 2;
@@ -271,7 +268,7 @@ public class SafeParcelResponse extends FastSafeParcelableJsonResponse {
         sb.append(AbstractJsonLexerKt.END_OBJ);
     }
 
-    @Override // com.google.android.gms.common.server.response.FastJsonResponse
+    @Override
     public final <T extends FastJsonResponse> void addConcreteTypeArrayInternal(FastJsonResponse.Field field, String str, ArrayList<T> arrayList) {
         zaG(field);
         ArrayList arrayList2 = new ArrayList();
@@ -283,13 +280,13 @@ public class SafeParcelResponse extends FastSafeParcelableJsonResponse {
         SafeParcelWriter.writeParcelList(this.zab, field.getSafeParcelableFieldId(), arrayList2, true);
     }
 
-    @Override // com.google.android.gms.common.server.response.FastJsonResponse
+    @Override
     public final <T extends FastJsonResponse> void addConcreteTypeInternal(FastJsonResponse.Field field, String str, T t) {
         zaG(field);
         SafeParcelWriter.writeParcel(this.zab, field.getSafeParcelableFieldId(), ((SafeParcelResponse) t).zaE(), true);
     }
 
-    @Override // com.google.android.gms.common.server.response.FastJsonResponse
+    @Override
     public final Map<String, FastJsonResponse.Field<?, ?>> getFieldMappings() {
         zan zanVar = this.zad;
         if (zanVar == null) {
@@ -298,47 +295,47 @@ public class SafeParcelResponse extends FastSafeParcelableJsonResponse {
         return zanVar.zad((String) Preconditions.checkNotNull(this.zae));
     }
 
-    @Override // com.google.android.gms.common.server.response.FastSafeParcelableJsonResponse, com.google.android.gms.common.server.response.FastJsonResponse
+    @Override
     public final Object getValueObject(String str) {
         throw new UnsupportedOperationException("Converting to JSON does not require this method.");
     }
 
-    @Override // com.google.android.gms.common.server.response.FastSafeParcelableJsonResponse, com.google.android.gms.common.server.response.FastJsonResponse
+    @Override
     public final boolean isPrimitiveFieldSet(String str) {
         throw new UnsupportedOperationException("Converting to JSON does not require this method.");
     }
 
-    @Override // com.google.android.gms.common.server.response.FastJsonResponse
+    @Override
     protected final void setBooleanInternal(FastJsonResponse.Field<?, ?> field, String str, boolean z) {
         zaG(field);
         SafeParcelWriter.writeBoolean(this.zab, field.getSafeParcelableFieldId(), z);
     }
 
-    @Override // com.google.android.gms.common.server.response.FastJsonResponse
+    @Override
     protected final void setDecodedBytesInternal(FastJsonResponse.Field<?, ?> field, String str, byte[] bArr) {
         zaG(field);
         SafeParcelWriter.writeByteArray(this.zab, field.getSafeParcelableFieldId(), bArr, true);
     }
 
-    @Override // com.google.android.gms.common.server.response.FastJsonResponse
+    @Override
     protected final void setIntegerInternal(FastJsonResponse.Field<?, ?> field, String str, int i) {
         zaG(field);
         SafeParcelWriter.writeInt(this.zab, field.getSafeParcelableFieldId(), i);
     }
 
-    @Override // com.google.android.gms.common.server.response.FastJsonResponse
+    @Override
     protected final void setLongInternal(FastJsonResponse.Field<?, ?> field, String str, long j) {
         zaG(field);
         SafeParcelWriter.writeLong(this.zab, field.getSafeParcelableFieldId(), j);
     }
 
-    @Override // com.google.android.gms.common.server.response.FastJsonResponse
+    @Override
     protected final void setStringInternal(FastJsonResponse.Field<?, ?> field, String str, String str2) {
         zaG(field);
         SafeParcelWriter.writeString(this.zab, field.getSafeParcelableFieldId(), str2, true);
     }
 
-    @Override // com.google.android.gms.common.server.response.FastJsonResponse
+    @Override
     protected final void setStringMapInternal(FastJsonResponse.Field<?, ?> field, String str, Map<String, String> map) {
         zaG(field);
         Bundle bundle = new Bundle();
@@ -348,7 +345,7 @@ public class SafeParcelResponse extends FastSafeParcelableJsonResponse {
         SafeParcelWriter.writeBundle(this.zab, field.getSafeParcelableFieldId(), bundle, true);
     }
 
-    @Override // com.google.android.gms.common.server.response.FastJsonResponse
+    @Override
     protected final void setStringsInternal(FastJsonResponse.Field<?, ?> field, String str, ArrayList<String> arrayList) {
         zaG(field);
         int size = ((ArrayList) Preconditions.checkNotNull(arrayList)).size();
@@ -359,7 +356,7 @@ public class SafeParcelResponse extends FastSafeParcelableJsonResponse {
         SafeParcelWriter.writeStringArray(this.zab, field.getSafeParcelableFieldId(), strArr, true);
     }
 
-    @Override // com.google.android.gms.common.server.response.FastJsonResponse
+    @Override
     public final String toString() {
         zan zanVar = this.zad;
         Preconditions.checkNotNull(zanVar, "Cannot convert to JSON on client side.");
@@ -370,7 +367,7 @@ public class SafeParcelResponse extends FastSafeParcelableJsonResponse {
         return sb.toString();
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public final void writeToParcel(Parcel parcel, int i) {
         int i2 = this.zaa;
         int beginObjectHeader = SafeParcelWriter.beginObjectHeader(parcel);
@@ -380,13 +377,13 @@ public class SafeParcelResponse extends FastSafeParcelableJsonResponse {
         SafeParcelWriter.finishObjectHeader(parcel, beginObjectHeader);
     }
 
-    @Override // com.google.android.gms.common.server.response.FastJsonResponse
+    @Override
     protected final void zaA(FastJsonResponse.Field field, String str, BigDecimal bigDecimal) {
         zaG(field);
         SafeParcelWriter.writeBigDecimal(this.zab, field.getSafeParcelableFieldId(), bigDecimal, true);
     }
 
-    @Override // com.google.android.gms.common.server.response.FastJsonResponse
+    @Override
     protected final void zaB(FastJsonResponse.Field field, String str, ArrayList arrayList) {
         zaG(field);
         int size = ((ArrayList) Preconditions.checkNotNull(arrayList)).size();
@@ -397,7 +394,7 @@ public class SafeParcelResponse extends FastSafeParcelableJsonResponse {
         SafeParcelWriter.writeBigDecimalArray(this.zab, field.getSafeParcelableFieldId(), bigDecimalArr, true);
     }
 
-    @Override // com.google.android.gms.common.server.response.FastJsonResponse
+    @Override
     protected final void zaC(FastJsonResponse.Field field, String str, ArrayList arrayList) {
         zaG(field);
         int size = ((ArrayList) Preconditions.checkNotNull(arrayList)).size();
@@ -408,7 +405,7 @@ public class SafeParcelResponse extends FastSafeParcelableJsonResponse {
         SafeParcelWriter.writeBooleanArray(this.zab, field.getSafeParcelableFieldId(), zArr, true);
     }
 
-    @Override // com.google.android.gms.common.server.response.FastJsonResponse
+    @Override
     protected final void zas(FastJsonResponse.Field field, String str, ArrayList arrayList) {
         zaG(field);
         int size = ((ArrayList) Preconditions.checkNotNull(arrayList)).size();
@@ -419,13 +416,13 @@ public class SafeParcelResponse extends FastSafeParcelableJsonResponse {
         SafeParcelWriter.writeIntArray(this.zab, field.getSafeParcelableFieldId(), iArr, true);
     }
 
-    @Override // com.google.android.gms.common.server.response.FastJsonResponse
+    @Override
     protected final void zat(FastJsonResponse.Field field, String str, BigInteger bigInteger) {
         zaG(field);
         SafeParcelWriter.writeBigInteger(this.zab, field.getSafeParcelableFieldId(), bigInteger, true);
     }
 
-    @Override // com.google.android.gms.common.server.response.FastJsonResponse
+    @Override
     protected final void zau(FastJsonResponse.Field field, String str, ArrayList arrayList) {
         zaG(field);
         int size = ((ArrayList) Preconditions.checkNotNull(arrayList)).size();
@@ -436,7 +433,7 @@ public class SafeParcelResponse extends FastSafeParcelableJsonResponse {
         SafeParcelWriter.writeBigIntegerArray(this.zab, field.getSafeParcelableFieldId(), bigIntegerArr, true);
     }
 
-    @Override // com.google.android.gms.common.server.response.FastJsonResponse
+    @Override
     protected final void zav(FastJsonResponse.Field field, String str, ArrayList arrayList) {
         zaG(field);
         int size = ((ArrayList) Preconditions.checkNotNull(arrayList)).size();
@@ -447,13 +444,13 @@ public class SafeParcelResponse extends FastSafeParcelableJsonResponse {
         SafeParcelWriter.writeLongArray(this.zab, field.getSafeParcelableFieldId(), jArr, true);
     }
 
-    @Override // com.google.android.gms.common.server.response.FastJsonResponse
+    @Override
     protected final void zaw(FastJsonResponse.Field field, String str, float f) {
         zaG(field);
         SafeParcelWriter.writeFloat(this.zab, field.getSafeParcelableFieldId(), f);
     }
 
-    @Override // com.google.android.gms.common.server.response.FastJsonResponse
+    @Override
     protected final void zax(FastJsonResponse.Field field, String str, ArrayList arrayList) {
         zaG(field);
         int size = ((ArrayList) Preconditions.checkNotNull(arrayList)).size();
@@ -464,13 +461,13 @@ public class SafeParcelResponse extends FastSafeParcelableJsonResponse {
         SafeParcelWriter.writeFloatArray(this.zab, field.getSafeParcelableFieldId(), fArr, true);
     }
 
-    @Override // com.google.android.gms.common.server.response.FastJsonResponse
+    @Override
     protected final void zay(FastJsonResponse.Field field, String str, double d) {
         zaG(field);
         SafeParcelWriter.writeDouble(this.zab, field.getSafeParcelableFieldId(), d);
     }
 
-    @Override // com.google.android.gms.common.server.response.FastJsonResponse
+    @Override
     protected final void zaz(FastJsonResponse.Field field, String str, ArrayList arrayList) {
         zaG(field);
         int size = ((ArrayList) Preconditions.checkNotNull(arrayList)).size();

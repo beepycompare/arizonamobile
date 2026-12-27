@@ -12,7 +12,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.arizonagames.feature.arizona.family.R;
 import ru.mrlargha.commonui.elements.keyboard.customKeyboard.KeyboardEditText;
-/* loaded from: classes3.dex */
 public final class FamilyTopbarBinding implements ViewBinding {
     public final CardView backButton;
     public final CardView buttonCoins;
@@ -86,7 +85,7 @@ public final class FamilyTopbarBinding implements ViewBinding {
         this.titleCreate = textView12;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

@@ -10,33 +10,29 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executor;
 import java.util.concurrent.RejectedExecutionException;
 import javax.annotation.CheckForNull;
-/* JADX INFO: Access modifiers changed from: package-private */
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
-public final class CombinedFuture<V> extends AggregateFuture<Object, V> {
+final class CombinedFuture<V> extends AggregateFuture<Object, V> {
     @CheckForNull
     @LazyInit
     private CombinedFuture<V>.CombinedFutureInterruptibleTask<?> task;
 
-    @Override // com.google.common.util.concurrent.AggregateFuture
+    @Override
     void collectOneValue(int index, @CheckForNull Object returnValue) {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public CombinedFuture(ImmutableCollection<? extends ListenableFuture<?>> futures, boolean allMustSucceed, Executor listenerExecutor, AsyncCallable<V> callable) {
+    CombinedFuture(ImmutableCollection<? extends ListenableFuture<?>> futures, boolean allMustSucceed, Executor listenerExecutor, AsyncCallable<V> callable) {
         super(futures, allMustSucceed, false);
         this.task = new AsyncCallableInterruptibleTask(callable, listenerExecutor);
         init();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public CombinedFuture(ImmutableCollection<? extends ListenableFuture<?>> futures, boolean allMustSucceed, Executor listenerExecutor, Callable<V> callable) {
+    CombinedFuture(ImmutableCollection<? extends ListenableFuture<?>> futures, boolean allMustSucceed, Executor listenerExecutor, Callable<V> callable) {
         super(futures, allMustSucceed, false);
         this.task = new CallableInterruptibleTask(callable, listenerExecutor);
         init();
     }
 
-    @Override // com.google.common.util.concurrent.AggregateFuture
+    @Override
     void handleAllCompleted() {
         CombinedFuture<V>.CombinedFutureInterruptibleTask<?> combinedFutureInterruptibleTask = this.task;
         if (combinedFutureInterruptibleTask != null) {
@@ -44,7 +40,7 @@ public final class CombinedFuture<V> extends AggregateFuture<Object, V> {
         }
     }
 
-    @Override // com.google.common.util.concurrent.AggregateFuture
+    @Override
     void releaseResources(AggregateFuture.ReleaseResourcesReason reason) {
         super.releaseResources(reason);
         if (reason == AggregateFuture.ReleaseResourcesReason.OUTPUT_FUTURE_DONE) {
@@ -52,7 +48,7 @@ public final class CombinedFuture<V> extends AggregateFuture<Object, V> {
         }
     }
 
-    @Override // com.google.common.util.concurrent.AbstractFuture
+    @Override
     protected void interruptTask() {
         CombinedFuture<V>.CombinedFutureInterruptibleTask<?> combinedFutureInterruptibleTask = this.task;
         if (combinedFutureInterruptibleTask != null) {
@@ -60,7 +56,6 @@ public final class CombinedFuture<V> extends AggregateFuture<Object, V> {
         }
     }
 
-    /* loaded from: classes4.dex */
     private abstract class CombinedFutureInterruptibleTask<T> extends InterruptibleTask<T> {
         private final Executor listenerExecutor;
 
@@ -70,7 +65,7 @@ public final class CombinedFuture<V> extends AggregateFuture<Object, V> {
             this.listenerExecutor = (Executor) Preconditions.checkNotNull(listenerExecutor);
         }
 
-        @Override // com.google.common.util.concurrent.InterruptibleTask
+        @Override
         final boolean isDone() {
             return CombinedFuture.this.isDone();
         }
@@ -83,13 +78,13 @@ public final class CombinedFuture<V> extends AggregateFuture<Object, V> {
             }
         }
 
-        @Override // com.google.common.util.concurrent.InterruptibleTask
+        @Override
         final void afterRanInterruptiblySuccess(@ParametricNullness T result) {
             CombinedFuture.this.task = null;
             setValue(result);
         }
 
-        @Override // com.google.common.util.concurrent.InterruptibleTask
+        @Override
         final void afterRanInterruptiblyFailure(Throwable error) {
             CombinedFuture.this.task = null;
             if (error instanceof ExecutionException) {
@@ -106,12 +101,11 @@ public final class CombinedFuture<V> extends AggregateFuture<Object, V> {
         }
     }
 
-    /* loaded from: classes4.dex */
     private final class AsyncCallableInterruptibleTask extends CombinedFuture<V>.CombinedFutureInterruptibleTask<ListenableFuture<V>> {
         private final AsyncCallable<V> callable;
 
-        @Override // com.google.common.util.concurrent.CombinedFuture.CombinedFutureInterruptibleTask
-        /* bridge */ /* synthetic */ void setValue(Object value) {
+        @Override
+        void setValue(Object value) {
             setValue((ListenableFuture) ((ListenableFuture) value));
         }
 
@@ -120,8 +114,7 @@ public final class CombinedFuture<V> extends AggregateFuture<Object, V> {
             this.callable = (AsyncCallable) Preconditions.checkNotNull(callable);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.util.concurrent.InterruptibleTask
+        @Override
         public ListenableFuture<V> runInterruptibly() throws Exception {
             return (ListenableFuture) Preconditions.checkNotNull(this.callable.call(), "AsyncCallable.call returned null instead of a Future. Did you mean to return immediateFuture(null)? %s", this.callable);
         }
@@ -130,13 +123,12 @@ public final class CombinedFuture<V> extends AggregateFuture<Object, V> {
             CombinedFuture.this.setFuture(value);
         }
 
-        @Override // com.google.common.util.concurrent.InterruptibleTask
+        @Override
         String toPendingString() {
             return this.callable.toString();
         }
     }
 
-    /* loaded from: classes4.dex */
     private final class CallableInterruptibleTask extends CombinedFuture<V>.CombinedFutureInterruptibleTask<V> {
         private final Callable<V> callable;
 
@@ -145,18 +137,18 @@ public final class CombinedFuture<V> extends AggregateFuture<Object, V> {
             this.callable = (Callable) Preconditions.checkNotNull(callable);
         }
 
-        @Override // com.google.common.util.concurrent.InterruptibleTask
+        @Override
         @ParametricNullness
         V runInterruptibly() throws Exception {
             return this.callable.call();
         }
 
-        @Override // com.google.common.util.concurrent.CombinedFuture.CombinedFutureInterruptibleTask
+        @Override
         void setValue(@ParametricNullness V value) {
             CombinedFuture.this.set(value);
         }
 
-        @Override // com.google.common.util.concurrent.InterruptibleTask
+        @Override
         String toPendingString() {
             return this.callable.toString();
         }

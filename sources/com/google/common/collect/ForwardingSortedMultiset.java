@@ -7,49 +7,45 @@ import java.util.Iterator;
 import java.util.NavigableSet;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public abstract class ForwardingSortedMultiset<E> extends ForwardingMultiset<E> implements SortedMultiset<E> {
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.common.collect.ForwardingMultiset, com.google.common.collect.ForwardingCollection, com.google.common.collect.ForwardingObject
+    @Override
     public abstract SortedMultiset<E> delegate();
 
     protected ForwardingSortedMultiset() {
     }
 
-    @Override // com.google.common.collect.ForwardingMultiset, com.google.common.collect.Multiset
+    @Override
     public NavigableSet<E> elementSet() {
         return delegate().elementSet();
     }
 
-    /* loaded from: classes4.dex */
     protected class StandardElementSet extends SortedMultisets.NavigableElementSet<E> {
         public StandardElementSet() {
             super(ForwardingSortedMultiset.this);
         }
     }
 
-    @Override // com.google.common.collect.SortedMultiset, com.google.common.collect.SortedIterable
+    @Override
     public Comparator<? super E> comparator() {
         return delegate().comparator();
     }
 
-    @Override // com.google.common.collect.SortedMultiset
+    @Override
     public SortedMultiset<E> descendingMultiset() {
         return delegate().descendingMultiset();
     }
 
-    /* loaded from: classes4.dex */
     protected abstract class StandardDescendingMultiset extends DescendingMultiset<E> {
         public StandardDescendingMultiset() {
         }
 
-        @Override // com.google.common.collect.DescendingMultiset
+        @Override
         SortedMultiset<E> forwardMultiset() {
             return ForwardingSortedMultiset.this;
         }
     }
 
-    @Override // com.google.common.collect.SortedMultiset
+    @Override
     @CheckForNull
     public Multiset.Entry<E> firstEntry() {
         return delegate().firstEntry();
@@ -65,7 +61,7 @@ public abstract class ForwardingSortedMultiset<E> extends ForwardingMultiset<E> 
         return null;
     }
 
-    @Override // com.google.common.collect.SortedMultiset
+    @Override
     @CheckForNull
     public Multiset.Entry<E> lastEntry() {
         return delegate().lastEntry();
@@ -81,7 +77,7 @@ public abstract class ForwardingSortedMultiset<E> extends ForwardingMultiset<E> 
         return null;
     }
 
-    @Override // com.google.common.collect.SortedMultiset
+    @Override
     @CheckForNull
     public Multiset.Entry<E> pollFirstEntry() {
         return delegate().pollFirstEntry();
@@ -99,7 +95,7 @@ public abstract class ForwardingSortedMultiset<E> extends ForwardingMultiset<E> 
         return null;
     }
 
-    @Override // com.google.common.collect.SortedMultiset
+    @Override
     @CheckForNull
     public Multiset.Entry<E> pollLastEntry() {
         return delegate().pollLastEntry();
@@ -117,12 +113,12 @@ public abstract class ForwardingSortedMultiset<E> extends ForwardingMultiset<E> 
         return null;
     }
 
-    @Override // com.google.common.collect.SortedMultiset
+    @Override
     public SortedMultiset<E> headMultiset(@ParametricNullness E upperBound, BoundType boundType) {
         return delegate().headMultiset(upperBound, boundType);
     }
 
-    @Override // com.google.common.collect.SortedMultiset
+    @Override
     public SortedMultiset<E> subMultiset(@ParametricNullness E lowerBound, BoundType lowerBoundType, @ParametricNullness E upperBound, BoundType upperBoundType) {
         return delegate().subMultiset(lowerBound, lowerBoundType, upperBound, upperBoundType);
     }
@@ -131,7 +127,7 @@ public abstract class ForwardingSortedMultiset<E> extends ForwardingMultiset<E> 
         return tailMultiset(lowerBound, lowerBoundType).headMultiset(upperBound, upperBoundType);
     }
 
-    @Override // com.google.common.collect.SortedMultiset
+    @Override
     public SortedMultiset<E> tailMultiset(@ParametricNullness E lowerBound, BoundType boundType) {
         return delegate().tailMultiset(lowerBound, boundType);
     }

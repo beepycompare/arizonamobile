@@ -7,13 +7,11 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
-/* loaded from: classes2.dex */
 public abstract class Chain extends Helper {
     protected static final Map<Style, String> styleMap;
     private Style mStyle;
     protected ArrayList<Ref> references;
 
-    /* loaded from: classes2.dex */
     public enum Style {
         PACKED,
         SPREAD,
@@ -66,15 +64,13 @@ public abstract class Chain extends Helper {
         return addReference(Ref.parseStringToRef(str));
     }
 
-    /* loaded from: classes2.dex */
     public class Anchor {
         Constraint.Anchor mConnection = null;
         int mGoneMargin = Integer.MIN_VALUE;
         int mMargin;
         final Constraint.Side mSide;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public Anchor(Constraint.Side side) {
+        Anchor(Constraint.Side side) {
             this.mSide = side;
         }
 

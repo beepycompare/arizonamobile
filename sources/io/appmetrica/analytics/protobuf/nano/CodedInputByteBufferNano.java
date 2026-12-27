@@ -2,7 +2,6 @@ package io.appmetrica.analytics.protobuf.nano;
 
 import com.google.common.base.Ascii;
 import java.io.IOException;
-/* loaded from: classes5.dex */
 public final class CodedInputByteBufferNano {
     private static final int DEFAULT_RECURSION_LIMIT = 64;
     private static final int DEFAULT_SIZE_LIMIT = 67108864;
@@ -173,8 +172,7 @@ public final class CodedInputByteBufferNano {
         throw InvalidProtocolBufferNanoException.recursionLimitExceeded();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Object readPrimitiveField(int i) throws IOException {
+    Object readPrimitiveField(int i) throws IOException {
         switch (i) {
             case 1:
                 return Double.valueOf(readDouble());

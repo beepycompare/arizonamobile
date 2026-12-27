@@ -13,9 +13,7 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.sequences.SequencesKt;
 import kotlin.text.Regex;
 import kotlin.text.StringsKt;
-/* compiled from: DeviceCountryResolver.kt */
 @Metadata(d1 = {"\u0000$\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bÁ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0010\u0010\u0006\u001a\u0004\u0018\u00010\u00072\u0006\u0010\b\u001a\u00020\tR\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000Ê\u0001\f\b\u000b\u0012\b\b\f\u0012\u0004\b\u0003\u0010\u0002¨\u0006\n"}, d2 = {"Lcom/miami/game/feature/home/ui/DeviceCountryResolver;", "", "<init>", "()V", "isoCountryRegex", "Lkotlin/text/Regex;", "detectCountryIso", "", "context", "Landroid/content/Context;", "home", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class DeviceCountryResolver {
     public static final int $stable = 0;
     public static final DeviceCountryResolver INSTANCE = new DeviceCountryResolver();
@@ -25,8 +23,8 @@ public final class DeviceCountryResolver {
     }
 
     public final String detectCountryIso(Context context) {
-        Object m9974constructorimpl;
-        Object m9974constructorimpl2;
+        Object m9975constructorimpl;
+        Object m9975constructorimpl2;
         Intrinsics.checkNotNullParameter(context, "context");
         Context applicationContext = context.getApplicationContext();
         Object systemService = applicationContext.getSystemService("phone");
@@ -35,30 +33,30 @@ public final class DeviceCountryResolver {
         try {
             Result.Companion companion = Result.Companion;
             DeviceCountryResolver deviceCountryResolver = this;
-            m9974constructorimpl = Result.m9974constructorimpl(telephonyManager != null ? telephonyManager.getNetworkCountryIso() : null);
+            m9975constructorimpl = Result.m9975constructorimpl(telephonyManager != null ? telephonyManager.getNetworkCountryIso() : null);
         } catch (Throwable th) {
             Result.Companion companion2 = Result.Companion;
-            m9974constructorimpl = Result.m9974constructorimpl(ResultKt.createFailure(th));
+            m9975constructorimpl = Result.m9975constructorimpl(ResultKt.createFailure(th));
         }
-        if (Result.m9980isFailureimpl(m9974constructorimpl)) {
-            m9974constructorimpl = null;
+        if (Result.m9981isFailureimpl(m9975constructorimpl)) {
+            m9975constructorimpl = null;
         }
-        String str = (String) m9974constructorimpl;
+        String str = (String) m9975constructorimpl;
         try {
             Result.Companion companion3 = Result.Companion;
             DeviceCountryResolver deviceCountryResolver2 = this;
-            m9974constructorimpl2 = Result.m9974constructorimpl(telephonyManager != null ? telephonyManager.getSimCountryIso() : null);
+            m9975constructorimpl2 = Result.m9975constructorimpl(telephonyManager != null ? telephonyManager.getSimCountryIso() : null);
         } catch (Throwable th2) {
             Result.Companion companion4 = Result.Companion;
-            m9974constructorimpl2 = Result.m9974constructorimpl(ResultKt.createFailure(th2));
+            m9975constructorimpl2 = Result.m9975constructorimpl(ResultKt.createFailure(th2));
         }
-        if (Result.m9980isFailureimpl(m9974constructorimpl2)) {
-            m9974constructorimpl2 = null;
+        if (Result.m9981isFailureimpl(m9975constructorimpl2)) {
+            m9975constructorimpl2 = null;
         }
-        String str2 = (String) m9974constructorimpl2;
+        String str2 = (String) m9975constructorimpl2;
         Locale locale = ConfigurationCompat.getLocales(applicationContext.getResources().getConfiguration()).get(0);
-        Iterator it = SequencesKt.mapNotNull(SequencesKt.sequenceOf((Object[]) new String[]{str, str2, locale != null ? locale.getCountry() : null}), new Function1() { // from class: com.miami.game.feature.home.ui.DeviceCountryResolver$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        Iterator it = SequencesKt.mapNotNull(SequencesKt.sequenceOf((Object[]) new String[]{str, str2, locale != null ? locale.getCountry() : null}), new Function1() {
+            @Override
             public final Object invoke(Object obj2) {
                 return DeviceCountryResolver.detectCountryIso$lambda$2((String) obj2);
             }
@@ -76,8 +74,7 @@ public final class DeviceCountryResolver {
         return (String) obj;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final String detectCountryIso$lambda$2(String str) {
+    static final String detectCountryIso$lambda$2(String str) {
         String obj;
         if (str == null || (obj = StringsKt.trim((CharSequence) str).toString()) == null) {
             return null;

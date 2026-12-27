@@ -13,7 +13,6 @@ import io.reactivex.internal.util.ExceptionHelper;
 import io.reactivex.observables.ConnectableObservable;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class ObservablePublishAlt<T> extends ConnectableObservable<T> implements HasUpstreamObservableSource<T>, ResettableConnectable {
     final AtomicReference<PublishConnection<T>> current = new AtomicReference<>();
     final ObservableSource<T> source;
@@ -22,7 +21,7 @@ public final class ObservablePublishAlt<T> extends ConnectableObservable<T> impl
         this.source = observableSource;
     }
 
-    @Override // io.reactivex.observables.ConnectableObservable
+    @Override
     public void connect(Consumer<? super Disposable> consumer) {
         PublishConnection<T> publishConnection;
         while (true) {
@@ -51,7 +50,7 @@ public final class ObservablePublishAlt<T> extends ConnectableObservable<T> impl
         }
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     protected void subscribeActual(Observer<? super T> observer) {
         PublishConnection<T> publishConnection;
         while (true) {
@@ -82,17 +81,16 @@ public final class ObservablePublishAlt<T> extends ConnectableObservable<T> impl
         }
     }
 
-    @Override // io.reactivex.internal.disposables.ResettableConnectable
+    @Override
     public void resetIf(Disposable disposable) {
         MutatorMutex$$ExternalSyntheticBackportWithForwarding0.m(this.current, (PublishConnection) disposable, null);
     }
 
-    @Override // io.reactivex.internal.fuseable.HasUpstreamObservableSource
+    @Override
     public ObservableSource<T> source() {
         return this.source;
     }
 
-    /* loaded from: classes5.dex */
     static final class PublishConnection<T> extends AtomicReference<InnerDisposable<T>[]> implements Observer<T>, Disposable {
         static final InnerDisposable[] EMPTY = new InnerDisposable[0];
         static final InnerDisposable[] TERMINATED = new InnerDisposable[0];
@@ -107,31 +105,31 @@ public final class ObservablePublishAlt<T> extends ConnectableObservable<T> impl
             lazySet(EMPTY);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             getAndSet(TERMINATED);
             MutatorMutex$$ExternalSyntheticBackportWithForwarding0.m(this.current, this, null);
             DisposableHelper.dispose(this.upstream);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return get() == TERMINATED;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             DisposableHelper.setOnce(this.upstream, disposable);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             for (InnerDisposable<T> innerDisposable : get()) {
                 innerDisposable.downstream.onNext(t);
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             this.error = th;
             this.upstream.lazySet(DisposableHelper.DISPOSED);
@@ -140,7 +138,7 @@ public final class ObservablePublishAlt<T> extends ConnectableObservable<T> impl
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             this.upstream.lazySet(DisposableHelper.DISPOSED);
             for (InnerDisposable<T> innerDisposable : getAndSet(TERMINATED)) {
@@ -197,9 +195,7 @@ public final class ObservablePublishAlt<T> extends ConnectableObservable<T> impl
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class InnerDisposable<T> extends AtomicReference<PublishConnection<T>> implements Disposable {
+    static final class InnerDisposable<T> extends AtomicReference<PublishConnection<T>> implements Disposable {
         private static final long serialVersionUID = 7463222674719692880L;
         final Observer<? super T> downstream;
 
@@ -208,7 +204,7 @@ public final class ObservablePublishAlt<T> extends ConnectableObservable<T> impl
             lazySet(publishConnection);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             PublishConnection<T> andSet = getAndSet(null);
             if (andSet != null) {
@@ -216,7 +212,7 @@ public final class ObservablePublishAlt<T> extends ConnectableObservable<T> impl
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return get() == null;
         }

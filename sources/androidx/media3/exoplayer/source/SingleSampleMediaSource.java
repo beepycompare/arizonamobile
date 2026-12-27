@@ -21,7 +21,6 @@ import com.google.common.base.Supplier;
 import com.google.common.collect.ImmutableList;
 import java.util.concurrent.Executor;
 @Deprecated
-/* loaded from: classes3.dex */
 public final class SingleSampleMediaSource extends BaseMediaSource {
     private final DataSource.Factory dataSourceFactory;
     private final DataSpec dataSpec;
@@ -34,15 +33,14 @@ public final class SingleSampleMediaSource extends BaseMediaSource {
     private TransferListener transferListener;
     private final boolean treatLoadErrorsAsEndOfStream;
 
-    @Override // androidx.media3.exoplayer.source.MediaSource
+    @Override
     public void maybeThrowSourceInfoRefreshError() {
     }
 
-    @Override // androidx.media3.exoplayer.source.BaseMediaSource
+    @Override
     protected void releaseSourceInternal() {
     }
 
-    /* loaded from: classes3.dex */
     public static final class Factory {
         private final DataSource.Factory dataSourceFactory;
         private Supplier<ReleasableExecutor> downloadExecutorSupplier;
@@ -80,8 +78,8 @@ public final class SingleSampleMediaSource extends BaseMediaSource {
         }
 
         public <T extends Executor> Factory setDownloadExecutor(final Supplier<T> supplier, final Consumer<T> consumer) {
-            this.downloadExecutorSupplier = new Supplier() { // from class: androidx.media3.exoplayer.source.SingleSampleMediaSource$Factory$$ExternalSyntheticLambda0
-                @Override // com.google.common.base.Supplier
+            this.downloadExecutorSupplier = new Supplier() {
+                @Override
                 public final Object get() {
                     ReleasableExecutor from;
                     from = ReleasableExecutor.from((Executor) Supplier.this.get(), consumer);
@@ -109,18 +107,18 @@ public final class SingleSampleMediaSource extends BaseMediaSource {
         this.downloadExecutorSupplier = supplier;
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource
+    @Override
     public MediaItem getMediaItem() {
         return this.mediaItem;
     }
 
-    @Override // androidx.media3.exoplayer.source.BaseMediaSource
+    @Override
     protected void prepareSourceInternal(TransferListener transferListener) {
         this.transferListener = transferListener;
         refreshSourceInfo(this.timeline);
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource
+    @Override
     public MediaPeriod createPeriod(MediaSource.MediaPeriodId mediaPeriodId, Allocator allocator, long j) {
         DataSpec dataSpec = this.dataSpec;
         DataSource.Factory factory = this.dataSourceFactory;
@@ -134,7 +132,7 @@ public final class SingleSampleMediaSource extends BaseMediaSource {
         return new SingleSampleMediaPeriod(dataSpec, factory, transferListener, format, j2, loadErrorHandlingPolicy, createEventDispatcher, z, supplier != null ? supplier.get() : null);
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource
+    @Override
     public void releasePeriod(MediaPeriod mediaPeriod) {
         ((SingleSampleMediaPeriod) mediaPeriod).release();
     }

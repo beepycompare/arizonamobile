@@ -15,7 +15,6 @@ import io.reactivex.internal.util.AtomicThrowable;
 import io.reactivex.internal.util.ExceptionHelper;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class ObservableSwitchMapCompletable<T> extends Completable {
     final boolean delayErrors;
     final Function<? super T, ? extends CompletableSource> mapper;
@@ -27,7 +26,7 @@ public final class ObservableSwitchMapCompletable<T> extends Completable {
         this.delayErrors = z;
     }
 
-    @Override // io.reactivex.Completable
+    @Override
     protected void subscribeActual(CompletableObserver completableObserver) {
         if (ScalarXMapZHelper.tryAsCompletable(this.source, this.mapper, completableObserver)) {
             return;
@@ -35,7 +34,6 @@ public final class ObservableSwitchMapCompletable<T> extends Completable {
         this.source.subscribe(new SwitchMapCompletableObserver(completableObserver, this.mapper, this.delayErrors));
     }
 
-    /* loaded from: classes5.dex */
     static final class SwitchMapCompletableObserver<T> implements Observer<T>, Disposable {
         static final SwitchMapInnerObserver INNER_DISPOSED = new SwitchMapInnerObserver(null);
         final boolean delayErrors;
@@ -52,7 +50,7 @@ public final class ObservableSwitchMapCompletable<T> extends Completable {
             this.delayErrors = z;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -60,7 +58,7 @@ public final class ObservableSwitchMapCompletable<T> extends Completable {
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             SwitchMapInnerObserver switchMapInnerObserver;
             try {
@@ -83,7 +81,7 @@ public final class ObservableSwitchMapCompletable<T> extends Completable {
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             if (this.errors.addThrowable(th)) {
                 if (this.delayErrors) {
@@ -101,7 +99,7 @@ public final class ObservableSwitchMapCompletable<T> extends Completable {
             RxJavaPlugins.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             this.done = true;
             if (this.inner.get() == null) {
@@ -125,13 +123,13 @@ public final class ObservableSwitchMapCompletable<T> extends Completable {
             andSet.dispose();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.upstream.dispose();
             disposeInner();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.inner.get() == INNER_DISPOSED;
         }
@@ -168,9 +166,7 @@ public final class ObservableSwitchMapCompletable<T> extends Completable {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* loaded from: classes5.dex */
-        public static final class SwitchMapInnerObserver extends AtomicReference<Disposable> implements CompletableObserver {
+        static final class SwitchMapInnerObserver extends AtomicReference<Disposable> implements CompletableObserver {
             private static final long serialVersionUID = -8003404460084760287L;
             final SwitchMapCompletableObserver<?> parent;
 
@@ -178,17 +174,17 @@ public final class ObservableSwitchMapCompletable<T> extends Completable {
                 this.parent = switchMapCompletableObserver;
             }
 
-            @Override // io.reactivex.CompletableObserver
+            @Override
             public void onSubscribe(Disposable disposable) {
                 DisposableHelper.setOnce(this, disposable);
             }
 
-            @Override // io.reactivex.CompletableObserver
+            @Override
             public void onError(Throwable th) {
                 this.parent.innerError(this, th);
             }
 
-            @Override // io.reactivex.CompletableObserver, io.reactivex.MaybeObserver
+            @Override
             public void onComplete() {
                 this.parent.innerComplete(this);
             }

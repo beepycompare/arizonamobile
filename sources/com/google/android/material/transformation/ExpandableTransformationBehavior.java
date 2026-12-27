@@ -7,7 +7,6 @@ import android.content.Context;
 import android.util.AttributeSet;
 import android.view.View;
 @Deprecated
-/* loaded from: classes4.dex */
 public abstract class ExpandableTransformationBehavior extends ExpandableBehavior {
     private AnimatorSet currentAnimation;
 
@@ -20,9 +19,8 @@ public abstract class ExpandableTransformationBehavior extends ExpandableBehavio
         super(context, attributeSet);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.android.material.transformation.ExpandableBehavior
-    public boolean onExpandedStateChange(View view, View view2, boolean z, boolean z2) {
+    @Override
+    protected boolean onExpandedStateChange(View view, View view2, boolean z, boolean z2) {
         AnimatorSet animatorSet = this.currentAnimation;
         boolean z3 = animatorSet != null;
         if (z3) {
@@ -30,8 +28,8 @@ public abstract class ExpandableTransformationBehavior extends ExpandableBehavio
         }
         AnimatorSet onCreateExpandedStateChangeAnimation = onCreateExpandedStateChangeAnimation(view, view2, z, z3);
         this.currentAnimation = onCreateExpandedStateChangeAnimation;
-        onCreateExpandedStateChangeAnimation.addListener(new AnimatorListenerAdapter() { // from class: com.google.android.material.transformation.ExpandableTransformationBehavior.1
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        onCreateExpandedStateChangeAnimation.addListener(new AnimatorListenerAdapter() {
+            @Override
             public void onAnimationEnd(Animator animator) {
                 ExpandableTransformationBehavior.this.currentAnimation = null;
             }

@@ -1,8 +1,6 @@
 package androidx.media3.exoplayer;
 
-import androidx.media3.common.util.Util;
 import com.google.common.base.Preconditions;
-/* loaded from: classes3.dex */
 public final class SeekParameters {
     public static final SeekParameters CLOSEST_SYNC;
     public static final SeekParameters DEFAULT;
@@ -28,30 +26,68 @@ public final class SeekParameters {
         this.toleranceAfterUs = j2;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:27:0x0052 A[RETURN] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public long resolveSeekPositionUs(long j, long j2, long j3) {
-        long j4 = this.toleranceBeforeUs;
-        if (j4 == 0 && this.toleranceAfterUs == 0) {
-            return j;
-        }
-        long subtractWithOverflowDefault = Util.subtractWithOverflowDefault(j, j4, Long.MIN_VALUE);
-        long addWithOverflowDefault = Util.addWithOverflowDefault(j, this.toleranceAfterUs, Long.MAX_VALUE);
-        boolean z = true;
-        boolean z2 = subtractWithOverflowDefault <= j2 && j2 <= addWithOverflowDefault;
-        if (subtractWithOverflowDefault > j3 || j3 > addWithOverflowDefault) {
-            z = false;
-        }
-        if (!z2 || !z) {
-            if (!z2) {
-                return z ? j3 : subtractWithOverflowDefault;
-            }
-            return j2;
-        } else if (Math.abs(j2 - j) <= Math.abs(j3 - j)) {
-            return j2;
-        }
+    public long resolveSeekPositionUs(long r8, long r10, long r12) {
+        /*
+            r7 = this;
+            long r2 = r7.toleranceBeforeUs
+            r0 = 0
+            int r4 = (r2 > r0 ? 1 : (r2 == r0 ? 0 : -1))
+            if (r4 != 0) goto Lf
+            long r4 = r7.toleranceAfterUs
+            int r0 = (r4 > r0 ? 1 : (r4 == r0 ? 0 : -1))
+            if (r0 != 0) goto Lf
+            return r8
+        Lf:
+            r4 = -9223372036854775808
+            r0 = r8
+            long r8 = androidx.media3.common.util.Util.subtractWithOverflowDefault(r0, r2, r4)
+            long r2 = r7.toleranceAfterUs
+            r4 = 9223372036854775807(0x7fffffffffffffff, double:NaN)
+            long r2 = androidx.media3.common.util.Util.addWithOverflowDefault(r0, r2, r4)
+            int r7 = (r8 > r10 ? 1 : (r8 == r10 ? 0 : -1))
+            r4 = 1
+            r5 = 0
+            if (r7 > 0) goto L2d
+            int r7 = (r10 > r2 ? 1 : (r10 == r2 ? 0 : -1))
+            if (r7 > 0) goto L2d
+            r7 = r4
+            goto L2e
+        L2d:
+            r7 = r5
+        L2e:
+            int r6 = (r8 > r12 ? 1 : (r8 == r12 ? 0 : -1))
+            if (r6 > 0) goto L37
+            int r2 = (r12 > r2 ? 1 : (r12 == r2 ? 0 : -1))
+            if (r2 > 0) goto L37
+            goto L38
+        L37:
+            r4 = r5
+        L38:
+            if (r7 == 0) goto L4d
+            if (r4 == 0) goto L4d
+            long r7 = r10 - r0
+            long r7 = java.lang.Math.abs(r7)
+            long r0 = r12 - r0
+            long r0 = java.lang.Math.abs(r0)
+            int r7 = (r7 > r0 ? 1 : (r7 == r0 ? 0 : -1))
+            if (r7 > 0) goto L52
+            goto L4f
+        L4d:
+            if (r7 == 0) goto L50
+        L4f:
+            return r10
+        L50:
+            if (r4 == 0) goto L53
+        L52:
+            return r12
+        L53:
+            return r8
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.exoplayer.SeekParameters.resolveSeekPositionUs(long, long, long):long");
     }
 
     public boolean equals(Object obj) {

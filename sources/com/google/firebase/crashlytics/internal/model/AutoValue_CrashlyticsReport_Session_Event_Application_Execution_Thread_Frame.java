@@ -1,7 +1,6 @@
 package com.google.firebase.crashlytics.internal.model;
 
 import com.google.firebase.crashlytics.internal.model.CrashlyticsReport;
-/* loaded from: classes4.dex */
 final class AutoValue_CrashlyticsReport_Session_Event_Application_Execution_Thread_Frame extends CrashlyticsReport.Session.Event.Application.Execution.Thread.Frame {
     private final String file;
     private final int importance;
@@ -17,27 +16,27 @@ final class AutoValue_CrashlyticsReport_Session_Event_Application_Execution_Thre
         this.importance = i;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.Execution.Thread.Frame
+    @Override
     public long getPc() {
         return this.pc;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.Execution.Thread.Frame
+    @Override
     public String getSymbol() {
         return this.symbol;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.Execution.Thread.Frame
+    @Override
     public String getFile() {
         return this.file;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.Execution.Thread.Frame
+    @Override
     public long getOffset() {
         return this.offset;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.Execution.Thread.Frame
+    @Override
     public int getImportance() {
         return this.importance;
     }
@@ -69,9 +68,7 @@ final class AutoValue_CrashlyticsReport_Session_Event_Application_Execution_Thre
         return this.importance ^ ((((hashCode ^ hashCode2) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class Builder extends CrashlyticsReport.Session.Event.Application.Execution.Thread.Frame.Builder {
+    static final class Builder extends CrashlyticsReport.Session.Event.Application.Execution.Thread.Frame.Builder {
         private String file;
         private int importance;
         private long offset;
@@ -79,14 +76,17 @@ final class AutoValue_CrashlyticsReport_Session_Event_Application_Execution_Thre
         private byte set$0;
         private String symbol;
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.Execution.Thread.Frame.Builder
+        Builder() {
+        }
+
+        @Override
         public CrashlyticsReport.Session.Event.Application.Execution.Thread.Frame.Builder setPc(long j) {
             this.pc = j;
             this.set$0 = (byte) (this.set$0 | 1);
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.Execution.Thread.Frame.Builder
+        @Override
         public CrashlyticsReport.Session.Event.Application.Execution.Thread.Frame.Builder setSymbol(String str) {
             if (str == null) {
                 throw new NullPointerException("Null symbol");
@@ -95,27 +95,27 @@ final class AutoValue_CrashlyticsReport_Session_Event_Application_Execution_Thre
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.Execution.Thread.Frame.Builder
+        @Override
         public CrashlyticsReport.Session.Event.Application.Execution.Thread.Frame.Builder setFile(String str) {
             this.file = str;
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.Execution.Thread.Frame.Builder
+        @Override
         public CrashlyticsReport.Session.Event.Application.Execution.Thread.Frame.Builder setOffset(long j) {
             this.offset = j;
             this.set$0 = (byte) (this.set$0 | 2);
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.Execution.Thread.Frame.Builder
+        @Override
         public CrashlyticsReport.Session.Event.Application.Execution.Thread.Frame.Builder setImportance(int i) {
             this.importance = i;
             this.set$0 = (byte) (this.set$0 | 4);
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.Execution.Thread.Frame.Builder
+        @Override
         public CrashlyticsReport.Session.Event.Application.Execution.Thread.Frame build() {
             if (this.set$0 != 7 || this.symbol == null) {
                 StringBuilder sb = new StringBuilder();

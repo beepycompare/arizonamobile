@@ -13,9 +13,7 @@ import java.util.HashMap;
 import kotlin.Metadata;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: MotionRenderDebug.kt */
 @Metadata(d1 = {"\u0000v\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0007\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0010\u0014\n\u0002\b\u0010\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u0015\n\u0002\b\b\n\u0002\u0010\u000b\n\u0002\b\u0010\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0002\u0018\u0002\n\u0002\b\u0019\b\u0000\u0018\u0000 z2\u00020\u0001:\u0001zB\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J>\u0010R\u001a\u00020S2\u0006\u0010T\u001a\u00020U2\u0006\u0010V\u001a\u00020W2\u0006\u0010X\u001a\u00020\u00122\u0006\u0010Y\u001a\u00020\u00122\u0006\u0010Z\u001a\u00020\u00122\u0006\u0010[\u001a\u00020B2\u0006\u0010\\\u001a\u00020BJ6\u0010]\u001a\u00020S2\u0006\u0010T\u001a\u00020U2\u0006\u0010V\u001a\u00020W2\u0006\u0010X\u001a\u00020\u00122\u0006\u0010^\u001a\u00020\u00122\u0006\u0010Y\u001a\u00020\u00122\u0006\u0010Z\u001a\u00020\u0012JZ\u0010]\u001a\u00020S2\u0006\u0010T\u001a\u00020U2*\u0010_\u001a&\u0012\u0006\u0012\u0004\u0018\u00010a\u0012\u0004\u0012\u00020W\u0018\u00010`j\u0012\u0012\u0006\u0012\u0004\u0018\u00010a\u0012\u0004\u0012\u00020W\u0018\u0001`b2\u0006\u0010X\u001a\u00020\u00122\u0006\u0010^\u001a\u00020\u00122\u0006\u0010Y\u001a\u00020\u00122\u0006\u0010Z\u001a\u00020\u0012J6\u0010c\u001a\u00020S2\u0006\u0010T\u001a\u00020U2\u0006\u0010d\u001a\u00020\u00122\u0006\u0010e\u001a\u00020\u00122\u0006\u0010V\u001a\u00020W2\u0006\u0010Y\u001a\u00020\u00122\u0006\u0010Z\u001a\u00020\u0012J\u0010\u0010f\u001a\u00020S2\u0006\u0010T\u001a\u00020UH\u0002J\u0010\u0010g\u001a\u00020S2\u0006\u0010T\u001a\u00020UH\u0002J\u0010\u0010h\u001a\u00020S2\u0006\u0010T\u001a\u00020UH\u0002J \u0010i\u001a\u00020S2\u0006\u0010T\u001a\u00020U2\u0006\u0010j\u001a\u00020\u00032\u0006\u0010k\u001a\u00020\u0003H\u0002J\u0010\u0010l\u001a\u00020S2\u0006\u0010T\u001a\u00020UH\u0002J \u0010m\u001a\u00020S2\u0006\u0010T\u001a\u00020U2\u0006\u0010j\u001a\u00020\u00032\u0006\u0010k\u001a\u00020\u0003H\u0002J@\u0010n\u001a\u00020S2\u0006\u0010T\u001a\u00020U2\u0006\u0010j\u001a\u00020\u00032\u0006\u0010k\u001a\u00020\u00032\u0006\u0010o\u001a\u00020\u00122\u0006\u0010p\u001a\u00020\u00122\u0006\u0010Y\u001a\u00020\u00122\u0006\u0010Z\u001a\u00020\u0012H\u0002J\u0018\u0010q\u001a\u00020S2\u0006\u0010T\u001a\u00020U2\u0006\u0010V\u001a\u00020WH\u0002J8\u0010\\\u001a\u00020S2\u0006\u0010T\u001a\u00020U2\u0006\u0010d\u001a\u00020\u00122\u0006\u0010e\u001a\u00020\u00122\u0006\u0010V\u001a\u00020W2\u0006\u0010Y\u001a\u00020\u00122\u0006\u0010Z\u001a\u00020\u0012H\u0002J0\u0010r\u001a\u00020S2\u0006\u0010T\u001a\u00020U2\u0006\u0010s\u001a\u00020\u00032\u0006\u0010t\u001a\u00020\u00032\u0006\u0010u\u001a\u00020\u00032\u0006\u0010v\u001a\u00020\u0003H\u0002J\u0016\u0010w\u001a\u00020S2\u0006\u0010x\u001a\u00020a2\u0006\u0010y\u001a\u00020\u0016R\u001a\u0010\u0005\u001a\u00020\u0006X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0007\u0010\b\"\u0004\b\t\u0010\nR\u001a\u0010\u000b\u001a\u00020\fX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\r\u0010\u000e\"\u0004\b\u000f\u0010\u0010R\u0014\u0010\u0011\u001a\u00020\u0012X\u0086D¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0014R\u001a\u0010\u0015\u001a\u00020\u0016X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0017\u0010\u0018\"\u0004\b\u0019\u0010\u001aR\u0014\u0010\u001b\u001a\u00020\u0012X\u0086D¢\u0006\b\n\u0000\u001a\u0004\b\u001c\u0010\u0014R\u001a\u0010\u001d\u001a\u00020\u0012X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u001e\u0010\u0014\"\u0004\b\u001f\u0010 R\u001a\u0010!\u001a\u00020\"X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b#\u0010$\"\u0004\b%\u0010&R\u0014\u0010'\u001a\u00020\u0012X\u0086D¢\u0006\b\n\u0000\u001a\u0004\b(\u0010\u0014R\u001a\u0010)\u001a\u00020\u0016X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b*\u0010\u0018\"\u0004\b+\u0010\u001aR\u001a\u0010,\u001a\u00020\u0016X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b-\u0010\u0018\"\u0004\b.\u0010\u001aR\u001a\u0010/\u001a\u00020\u0016X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b0\u0010\u0018\"\u0004\b1\u0010\u001aR\u001c\u00102\u001a\u0004\u0018\u000103X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b4\u00105\"\u0004\b6\u00107R\u001a\u00108\u001a\u000209X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b:\u0010;\"\u0004\b<\u0010=R\u001c\u0010>\u001a\u0004\u0018\u00010\"X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b?\u0010$\"\u0004\b@\u0010&R\u001a\u0010A\u001a\u00020BX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bC\u0010D\"\u0004\bE\u0010FR\u000e\u0010G\u001a\u00020\"X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010H\u001a\u00020\u0012X\u0086D¢\u0006\b\n\u0000\u001a\u0004\bI\u0010\u0014R\u0014\u0010J\u001a\u00020\u0012X\u0086D¢\u0006\b\n\u0000\u001a\u0004\bK\u0010\u0014R\u001a\u0010L\u001a\u00020\u0012X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bM\u0010\u0014\"\u0004\bN\u0010 R\u001a\u0010O\u001a\u00020\u0016X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bP\u0010\u0018\"\u0004\bQ\u0010\u001a¨\u0006{"}, d2 = {"Landroidx/constraintlayout/compose/MotionRenderDebug;", "", "textSize", "", "(F)V", "mBounds", "Landroid/graphics/Rect;", "getMBounds", "()Landroid/graphics/Rect;", "setMBounds", "(Landroid/graphics/Rect;)V", "mDashPathEffect", "Landroid/graphics/DashPathEffect;", "getMDashPathEffect", "()Landroid/graphics/DashPathEffect;", "setMDashPathEffect", "(Landroid/graphics/DashPathEffect;)V", "mDiamondSize", "", "getMDiamondSize", "()I", "mFillPaint", "Landroid/graphics/Paint;", "getMFillPaint", "()Landroid/graphics/Paint;", "setMFillPaint", "(Landroid/graphics/Paint;)V", "mGraphColor", "getMGraphColor", "mKeyFrameCount", "getMKeyFrameCount", "setMKeyFrameCount", "(I)V", "mKeyFramePoints", "", "getMKeyFramePoints", "()[F", "setMKeyFramePoints", "([F)V", "mKeyframeColor", "getMKeyframeColor", "mPaint", "getMPaint", "setMPaint", "mPaintGraph", "getMPaintGraph", "setMPaintGraph", "mPaintKeyframes", "getMPaintKeyframes", "setMPaintKeyframes", "mPath", "Landroid/graphics/Path;", "getMPath", "()Landroid/graphics/Path;", "setMPath", "(Landroid/graphics/Path;)V", "mPathMode", "", "getMPathMode", "()[I", "setMPathMode", "([I)V", "mPoints", "getMPoints", "setMPoints", "mPresentationMode", "", "getMPresentationMode", "()Z", "setMPresentationMode", "(Z)V", "mRectangle", "mRedColor", "getMRedColor", "mShadowColor", "getMShadowColor", "mShadowTranslate", "getMShadowTranslate", "setMShadowTranslate", "mTextPaint", "getMTextPaint", "setMTextPaint", "basicDraw", "", "canvas", "Landroid/graphics/Canvas;", "motionController", "Landroidx/constraintlayout/core/motion/Motion;", TypedValues.TransitionType.S_DURATION, "layoutWidth", "layoutHeight", "drawPath", "drawTicks", "draw", "debugPath", "frameArrayList", "Ljava/util/HashMap;", "", "Lkotlin/collections/HashMap;", "drawAll", UpdateActivity.UPDATE_MODE, "keyFrames", "drawBasicPath", "drawPathAsConfigured", "drawPathCartesian", "drawPathCartesianTicks", "x", "y", "drawPathRelative", "drawPathRelativeTicks", "drawPathScreenTicks", "viewWidth", "viewHeight", "drawRectangle", "drawTranslation", "x1", "y1", "x2", "y2", "getTextBounds", "text", "paint", "Companion", "constraintlayout-compose_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class MotionRenderDebug {
     private static final int DEBUG_PATH_TICKS_PER_MS = 16;
     public static final int DEBUG_SHOW_NONE = 0;
@@ -230,49 +228,92 @@ public final class MotionRenderDebug {
         canvas.restore();
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:13:0x0027, code lost:
-        if (r8.length != (r7 * 2)) goto L18;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final void draw(Canvas canvas, Motion motion, int i, int i2, int i3, int i4) {
-        int drawPath = motion.getDrawPath();
-        if (i2 > 0 && drawPath == 0) {
-            drawPath = 1;
-        }
-        if (drawPath == 0) {
-            return;
-        }
-        this.mKeyFrameCount = motion.buildKeyFrames(this.mKeyFramePoints, this.mPathMode, null);
-        if (drawPath >= 1) {
-            int i5 = i / 16;
-            float[] fArr = this.mPoints;
-            if (fArr != null) {
-                Intrinsics.checkNotNull(fArr);
-            }
-            this.mPoints = new float[i5 * 2];
-            this.mPath = new Path();
-            int i6 = this.mShadowTranslate;
-            canvas.translate(i6, i6);
-            this.mPaint.setColor(this.mShadowColor);
-            this.mFillPaint.setColor(this.mShadowColor);
-            this.mPaintKeyframes.setColor(this.mShadowColor);
-            this.mPaintGraph.setColor(this.mShadowColor);
-            motion.buildPath(this.mPoints, i5);
-            int i7 = drawPath;
-            drawAll(canvas, i7, this.mKeyFrameCount, motion, i3, i4);
-            this.mPaint.setColor(this.mRedColor);
-            this.mPaintKeyframes.setColor(this.mKeyframeColor);
-            this.mFillPaint.setColor(this.mKeyframeColor);
-            this.mPaintGraph.setColor(this.mGraphColor);
-            int i8 = this.mShadowTranslate;
-            canvas.translate(-i8, -i8);
-            drawAll(canvas, i7, this.mKeyFrameCount, motion, i3, i4);
-            if (i7 == 5) {
-                drawRectangle(canvas, motion);
-            }
-        }
+    public final void draw(android.graphics.Canvas r5, androidx.constraintlayout.core.motion.Motion r6, int r7, int r8, int r9, int r10) {
+        /*
+            r4 = this;
+            int r0 = r6.getDrawPath()
+            r1 = 1
+            if (r8 <= 0) goto La
+            if (r0 != 0) goto La
+            r0 = r1
+        La:
+            if (r0 != 0) goto Le
+            goto L95
+        Le:
+            float[] r8 = r4.mKeyFramePoints
+            int[] r2 = r4.mPathMode
+            r3 = 0
+            int r8 = r6.buildKeyFrames(r8, r2, r3)
+            r4.mKeyFrameCount = r8
+            if (r0 < r1) goto L95
+            int r7 = r7 / 16
+            float[] r8 = r4.mPoints
+            if (r8 == 0) goto L29
+            kotlin.jvm.internal.Intrinsics.checkNotNull(r8)
+            int r8 = r8.length
+            int r1 = r7 * 2
+            if (r8 == r1) goto L36
+        L29:
+            int r8 = r7 * 2
+            float[] r8 = new float[r8]
+            r4.mPoints = r8
+            android.graphics.Path r8 = new android.graphics.Path
+            r8.<init>()
+            r4.mPath = r8
+        L36:
+            int r8 = r4.mShadowTranslate
+            float r1 = (float) r8
+            float r8 = (float) r8
+            r5.translate(r1, r8)
+            android.graphics.Paint r8 = r4.mPaint
+            int r1 = r4.mShadowColor
+            r8.setColor(r1)
+            android.graphics.Paint r8 = r4.mFillPaint
+            int r1 = r4.mShadowColor
+            r8.setColor(r1)
+            android.graphics.Paint r8 = r4.mPaintKeyframes
+            int r1 = r4.mShadowColor
+            r8.setColor(r1)
+            android.graphics.Paint r8 = r4.mPaintGraph
+            int r1 = r4.mShadowColor
+            r8.setColor(r1)
+            float[] r8 = r4.mPoints
+            r6.buildPath(r8, r7)
+            int r7 = r4.mKeyFrameCount
+            r8 = r6
+            r6 = r0
+            r4.drawAll(r5, r6, r7, r8, r9, r10)
+            android.graphics.Paint r7 = r4.mPaint
+            int r0 = r4.mRedColor
+            r7.setColor(r0)
+            android.graphics.Paint r7 = r4.mPaintKeyframes
+            int r0 = r4.mKeyframeColor
+            r7.setColor(r0)
+            android.graphics.Paint r7 = r4.mFillPaint
+            int r0 = r4.mKeyframeColor
+            r7.setColor(r0)
+            android.graphics.Paint r7 = r4.mPaintGraph
+            int r0 = r4.mGraphColor
+            r7.setColor(r0)
+            int r7 = r4.mShadowTranslate
+            float r0 = (float) r7
+            float r0 = -r0
+            float r7 = (float) r7
+            float r7 = -r7
+            r5.translate(r0, r7)
+            int r7 = r4.mKeyFrameCount
+            r4.drawAll(r5, r6, r7, r8, r9, r10)
+            r7 = 5
+            if (r6 != r7) goto L95
+            r4.drawRectangle(r5, r8)
+        L95:
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.constraintlayout.compose.MotionRenderDebug.draw(android.graphics.Canvas, androidx.constraintlayout.core.motion.Motion, int, int, int, int):void");
     }
 
     public final void drawAll(Canvas canvas, int i, int i2, Motion motion, int i3, int i4) {
@@ -289,62 +330,99 @@ public final class MotionRenderDebug {
         drawTicks(canvas, i, i2, motion, i3, i4);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:5:0x0017, code lost:
-        if (r0.length != (r11 * 2)) goto L20;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final void basicDraw(Canvas canvas, Motion motion, int i, int i2, int i3, boolean z, boolean z2) {
-        MotionRenderDebug motionRenderDebug;
-        Canvas canvas2;
-        Motion motion2;
-        int i4;
-        int i5;
-        this.mKeyFrameCount = motion.buildKeyFrames(this.mKeyFramePoints, this.mPathMode, null);
-        int i6 = i / 16;
-        float[] fArr = this.mPoints;
-        if (fArr != null) {
-            Intrinsics.checkNotNull(fArr);
-        }
-        this.mPoints = new float[i6 * 2];
-        this.mPath = new Path();
-        int i7 = this.mShadowTranslate;
-        canvas.translate(i7, i7);
-        this.mPaint.setColor(this.mShadowColor);
-        this.mFillPaint.setColor(this.mShadowColor);
-        this.mPaintKeyframes.setColor(this.mShadowColor);
-        this.mPaintGraph.setColor(this.mShadowColor);
-        motion.buildPath(this.mPoints, i6);
-        if (z) {
-            drawBasicPath(canvas);
-        }
-        if (z2) {
-            motionRenderDebug = this;
-            canvas2 = canvas;
-            motion2 = motion;
-            i4 = i2;
-            i5 = i3;
-            motionRenderDebug.drawTicks(canvas2, 1, this.mKeyFrameCount, motion2, i4, i5);
-        } else {
-            motionRenderDebug = this;
-            canvas2 = canvas;
-            motion2 = motion;
-            i4 = i2;
-            i5 = i3;
-        }
-        motionRenderDebug.mPaint.setColor(motionRenderDebug.mRedColor);
-        motionRenderDebug.mPaintKeyframes.setColor(motionRenderDebug.mKeyframeColor);
-        motionRenderDebug.mFillPaint.setColor(motionRenderDebug.mKeyframeColor);
-        motionRenderDebug.mPaintGraph.setColor(motionRenderDebug.mGraphColor);
-        int i8 = motionRenderDebug.mShadowTranslate;
-        canvas2.translate(-i8, -i8);
-        if (z) {
-            motionRenderDebug.drawBasicPath(canvas2);
-        }
-        if (z2) {
-            motionRenderDebug.drawTicks(canvas2, 1, motionRenderDebug.mKeyFrameCount, motion2, i4, i5);
-        }
+    public final void basicDraw(android.graphics.Canvas r9, androidx.constraintlayout.core.motion.Motion r10, int r11, int r12, int r13, boolean r14, boolean r15) {
+        /*
+            r8 = this;
+            float[] r0 = r8.mKeyFramePoints
+            int[] r1 = r8.mPathMode
+            r2 = 0
+            int r0 = r10.buildKeyFrames(r0, r1, r2)
+            r8.mKeyFrameCount = r0
+            int r11 = r11 / 16
+            float[] r0 = r8.mPoints
+            if (r0 == 0) goto L19
+            kotlin.jvm.internal.Intrinsics.checkNotNull(r0)
+            int r0 = r0.length
+            int r1 = r11 * 2
+            if (r0 == r1) goto L26
+        L19:
+            int r0 = r11 * 2
+            float[] r0 = new float[r0]
+            r8.mPoints = r0
+            android.graphics.Path r0 = new android.graphics.Path
+            r0.<init>()
+            r8.mPath = r0
+        L26:
+            int r0 = r8.mShadowTranslate
+            float r1 = (float) r0
+            float r0 = (float) r0
+            r9.translate(r1, r0)
+            android.graphics.Paint r0 = r8.mPaint
+            int r1 = r8.mShadowColor
+            r0.setColor(r1)
+            android.graphics.Paint r0 = r8.mFillPaint
+            int r1 = r8.mShadowColor
+            r0.setColor(r1)
+            android.graphics.Paint r0 = r8.mPaintKeyframes
+            int r1 = r8.mShadowColor
+            r0.setColor(r1)
+            android.graphics.Paint r0 = r8.mPaintGraph
+            int r1 = r8.mShadowColor
+            r0.setColor(r1)
+            float[] r0 = r8.mPoints
+            r10.buildPath(r0, r11)
+            if (r14 == 0) goto L53
+            r8.drawBasicPath(r9)
+        L53:
+            r3 = 1
+            if (r15 == 0) goto L61
+            int r4 = r8.mKeyFrameCount
+            r1 = r8
+            r2 = r9
+            r5 = r10
+            r6 = r12
+            r7 = r13
+            r1.drawTicks(r2, r3, r4, r5, r6, r7)
+            goto L66
+        L61:
+            r1 = r8
+            r2 = r9
+            r5 = r10
+            r6 = r12
+            r7 = r13
+        L66:
+            android.graphics.Paint r8 = r1.mPaint
+            int r9 = r1.mRedColor
+            r8.setColor(r9)
+            android.graphics.Paint r8 = r1.mPaintKeyframes
+            int r9 = r1.mKeyframeColor
+            r8.setColor(r9)
+            android.graphics.Paint r8 = r1.mFillPaint
+            int r9 = r1.mKeyframeColor
+            r8.setColor(r9)
+            android.graphics.Paint r8 = r1.mPaintGraph
+            int r9 = r1.mGraphColor
+            r8.setColor(r9)
+            int r8 = r1.mShadowTranslate
+            float r9 = (float) r8
+            float r9 = -r9
+            float r8 = (float) r8
+            float r8 = -r8
+            r2.translate(r9, r8)
+            if (r14 == 0) goto L90
+            r1.drawBasicPath(r2)
+        L90:
+            if (r15 == 0) goto L97
+            int r4 = r1.mKeyFrameCount
+            r1.drawTicks(r2, r3, r4, r5, r6, r7)
+        L97:
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.constraintlayout.compose.MotionRenderDebug.basicDraw(android.graphics.Canvas, androidx.constraintlayout.core.motion.Motion, int, int, int, boolean, boolean):void");
     }
 
     private final void drawBasicPath(Canvas canvas) {
@@ -625,11 +703,9 @@ public final class MotionRenderDebug {
         }
     }
 
-    /* compiled from: MotionRenderDebug.kt */
     @Metadata(d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0005\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0004X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0004X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0004X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0004X\u0086T¢\u0006\u0002\n\u0000¨\u0006\t"}, d2 = {"Landroidx/constraintlayout/compose/MotionRenderDebug$Companion;", "", "()V", "DEBUG_PATH_TICKS_PER_MS", "", "DEBUG_SHOW_NONE", "DEBUG_SHOW_PATH", "DEBUG_SHOW_PROGRESS", "MAX_KEY_FRAMES", "constraintlayout-compose_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
-    /* loaded from: classes2.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

@@ -1,16 +1,13 @@
 package androidx.constraintlayout.core.parser;
 
 import androidx.constraintlayout.widget.ConstraintLayout;
-/* loaded from: classes2.dex */
 public class CLParser {
     static boolean sDebug = false;
     private String mContent;
     private boolean mHasComment = false;
     private int mLineNumber;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public enum TYPE {
+    enum TYPE {
         UNKNOWN,
         OBJECT,
         ARRAY,
@@ -173,11 +170,11 @@ public class CLParser {
                             case '0':
                             case '1':
                             case '2':
-                            case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_TAG /* 51 */:
-                            case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_BASELINE_TO_TOP_OF /* 52 */:
-                            case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_BASELINE_TO_BOTTOM_OF /* 53 */:
-                            case ConstraintLayout.LayoutParams.Table.LAYOUT_MARGIN_BASELINE /* 54 */:
-                            case ConstraintLayout.LayoutParams.Table.LAYOUT_GONE_MARGIN_BASELINE /* 55 */:
+                            case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_TAG:
+                            case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_BASELINE_TO_TOP_OF:
+                            case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_BASELINE_TO_BOTTOM_OF:
+                            case ConstraintLayout.LayoutParams.Table.LAYOUT_MARGIN_BASELINE:
+                            case ConstraintLayout.LayoutParams.Table.LAYOUT_GONE_MARGIN_BASELINE:
                             case '8':
                             case '9':
                                 return createElement(cLElement, i, TYPE.NUMBER, true, cArr);

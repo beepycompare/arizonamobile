@@ -19,7 +19,6 @@ import io.appmetrica.analytics.coreutils.internal.StringUtils;
 import java.util.ArrayList;
 import java.util.List;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* loaded from: classes3.dex */
 public final class DefaultDownloadIndex implements WritableDownloadIndex {
     private static final String COLUMN_DATA = "data";
     private static final String COLUMN_ID = "id";
@@ -76,41 +75,62 @@ public final class DefaultDownloadIndex implements WritableDownloadIndex {
         this.initializationLock = new Object();
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x0021, code lost:
-        if (r3 != null) goto L9;
-     */
-    @Override // androidx.media3.exoplayer.offline.DownloadIndex
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public Download getDownload(String str) throws DatabaseIOException {
-        Download downloadForCurrentRow;
-        ensureInitialized();
-        try {
-            Cursor cursor = getCursor(WHERE_ID_EQUALS, new String[]{str});
-            if (cursor.getCount() == 0) {
-                downloadForCurrentRow = null;
-                if (cursor == null) {
-                    return null;
-                }
-            } else {
-                cursor.moveToNext();
-                downloadForCurrentRow = getDownloadForCurrentRow(cursor);
-            }
-            cursor.close();
-            return downloadForCurrentRow;
-        } catch (SQLiteException e) {
-            throw new DatabaseIOException(e);
-        }
+    public androidx.media3.exoplayer.offline.Download getDownload(java.lang.String r4) throws androidx.media3.database.DatabaseIOException {
+        /*
+            r3 = this;
+            r3.ensureInitialized()
+            java.lang.String r0 = "id = ?"
+            r1 = 1
+            java.lang.String[] r1 = new java.lang.String[r1]     // Catch: android.database.sqlite.SQLiteException -> L33
+            r2 = 0
+            r1[r2] = r4     // Catch: android.database.sqlite.SQLiteException -> L33
+            android.database.Cursor r3 = r3.getCursor(r0, r1)     // Catch: android.database.sqlite.SQLiteException -> L33
+            int r4 = r3.getCount()     // Catch: java.lang.Throwable -> L27
+            if (r4 != 0) goto L1a
+            r4 = 0
+            if (r3 == 0) goto L19
+            goto L23
+        L19:
+            return r4
+        L1a:
+            r3.moveToNext()     // Catch: java.lang.Throwable -> L27
+            androidx.media3.exoplayer.offline.Download r4 = getDownloadForCurrentRow(r3)     // Catch: java.lang.Throwable -> L27
+            if (r3 == 0) goto L26
+        L23:
+            r3.close()     // Catch: android.database.sqlite.SQLiteException -> L33
+        L26:
+            return r4
+        L27:
+            r4 = move-exception
+            if (r3 == 0) goto L32
+            r3.close()     // Catch: java.lang.Throwable -> L2e
+            goto L32
+        L2e:
+            r3 = move-exception
+            r4.addSuppressed(r3)     // Catch: android.database.sqlite.SQLiteException -> L33
+        L32:
+            throw r4     // Catch: android.database.sqlite.SQLiteException -> L33
+        L33:
+            r3 = move-exception
+            androidx.media3.database.DatabaseIOException r4 = new androidx.media3.database.DatabaseIOException
+            r4.<init>(r3)
+            throw r4
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.exoplayer.offline.DefaultDownloadIndex.getDownload(java.lang.String):androidx.media3.exoplayer.offline.Download");
     }
 
-    @Override // androidx.media3.exoplayer.offline.DownloadIndex
+    @Override
     public DownloadCursor getDownloads(int... iArr) throws DatabaseIOException {
         ensureInitialized();
         return new DownloadCursorImpl(getCursor(getStateQuery(iArr), null));
     }
 
-    @Override // androidx.media3.exoplayer.offline.WritableDownloadIndex
+    @Override
     public void putDownload(Download download) throws DatabaseIOException {
         ensureInitialized();
         try {
@@ -120,7 +140,7 @@ public final class DefaultDownloadIndex implements WritableDownloadIndex {
         }
     }
 
-    @Override // androidx.media3.exoplayer.offline.WritableDownloadIndex
+    @Override
     public void removeDownload(String str) throws DatabaseIOException {
         ensureInitialized();
         try {
@@ -130,7 +150,7 @@ public final class DefaultDownloadIndex implements WritableDownloadIndex {
         }
     }
 
-    @Override // androidx.media3.exoplayer.offline.WritableDownloadIndex
+    @Override
     public void setDownloadingStatesToQueued() throws DatabaseIOException {
         ensureInitialized();
         try {
@@ -142,7 +162,7 @@ public final class DefaultDownloadIndex implements WritableDownloadIndex {
         }
     }
 
-    @Override // androidx.media3.exoplayer.offline.WritableDownloadIndex
+    @Override
     public void setStatesToRemoving() throws DatabaseIOException {
         ensureInitialized();
         try {
@@ -155,7 +175,7 @@ public final class DefaultDownloadIndex implements WritableDownloadIndex {
         }
     }
 
-    @Override // androidx.media3.exoplayer.offline.WritableDownloadIndex
+    @Override
     public void setStopReason(int i) throws DatabaseIOException {
         ensureInitialized();
         try {
@@ -167,7 +187,7 @@ public final class DefaultDownloadIndex implements WritableDownloadIndex {
         }
     }
 
-    @Override // androidx.media3.exoplayer.offline.WritableDownloadIndex
+    @Override
     public void setStopReason(String str, int i) throws DatabaseIOException {
         ensureInitialized();
         try {
@@ -305,7 +325,6 @@ public final class DefaultDownloadIndex implements WritableDownloadIndex {
         return sb.toString();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static Download getDownloadForCurrentRow(Cursor cursor) {
         byte[] blob = cursor.getBlob(14);
         DownloadRequest.Builder streamKeys = new DownloadRequest.Builder((String) Preconditions.checkNotNull(cursor.getString(0)), Uri.parse((String) Preconditions.checkNotNull(cursor.getString(2)))).setMimeType(cursor.getString(1)).setStreamKeys(decodeStreamKeys(cursor.getString(3)));
@@ -341,7 +360,6 @@ public final class DefaultDownloadIndex implements WritableDownloadIndex {
         return arrayList;
     }
 
-    /* loaded from: classes3.dex */
     private static final class DownloadCursorImpl implements DownloadCursor {
         private final Cursor cursor;
 
@@ -349,32 +367,32 @@ public final class DefaultDownloadIndex implements WritableDownloadIndex {
             this.cursor = cursor;
         }
 
-        @Override // androidx.media3.exoplayer.offline.DownloadCursor
+        @Override
         public Download getDownload() {
             return DefaultDownloadIndex.getDownloadForCurrentRow(this.cursor);
         }
 
-        @Override // androidx.media3.exoplayer.offline.DownloadCursor
+        @Override
         public int getCount() {
             return this.cursor.getCount();
         }
 
-        @Override // androidx.media3.exoplayer.offline.DownloadCursor
+        @Override
         public int getPosition() {
             return this.cursor.getPosition();
         }
 
-        @Override // androidx.media3.exoplayer.offline.DownloadCursor
+        @Override
         public boolean moveToPosition(int i) {
             return this.cursor.moveToPosition(i);
         }
 
-        @Override // androidx.media3.exoplayer.offline.DownloadCursor, java.io.Closeable, java.lang.AutoCloseable
+        @Override
         public void close() {
             this.cursor.close();
         }
 
-        @Override // androidx.media3.exoplayer.offline.DownloadCursor
+        @Override
         public boolean isClosed() {
             return this.cursor.isClosed();
         }

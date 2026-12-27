@@ -1,7 +1,8 @@
 package com.google.android.gms.internal.measurement;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 final class zzabv implements zzabu {
+    zzabv() {
+    }
+
     private static final int zzc(StackTraceElement[] stackTraceElementArr, Class cls, int i) {
         String name = cls.getName();
         boolean z = false;
@@ -15,7 +16,7 @@ final class zzabv implements zzabu {
         return -1;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzabu
+    @Override
     public final StackTraceElement zza(Class cls, int i) {
         StackTraceElement[] stackTrace = new Throwable().getStackTrace();
         int zzc = zzc(stackTrace, cls, 3);
@@ -25,7 +26,7 @@ final class zzabv implements zzabu {
         return null;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzabu
+    @Override
     public final StackTraceElement[] zzb(Class cls, int i, int i2) {
         boolean z = true;
         if (i != -1 && i <= 0) {

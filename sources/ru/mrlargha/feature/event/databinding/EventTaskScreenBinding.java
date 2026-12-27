@@ -8,7 +8,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.event.R;
-/* loaded from: classes6.dex */
 public final class EventTaskScreenBinding implements ViewBinding {
     private final FrameLayout rootView;
     public final RecyclerView rvTask;
@@ -18,7 +17,7 @@ public final class EventTaskScreenBinding implements ViewBinding {
         this.rvTask = recyclerView;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

@@ -19,7 +19,6 @@ import com.google.common.collect.ImmutableList;
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
-/* loaded from: classes3.dex */
 public final class Tx3gParser implements SubtitleParser {
     public static final int CUE_REPLACEMENT_BEHAVIOR = 2;
     private static final int DEFAULT_COLOR = -1;
@@ -46,7 +45,7 @@ public final class Tx3gParser implements SubtitleParser {
     private final float defaultVerticalPlacement;
     private final ParsableByteArray parsableByteArray = new ParsableByteArray();
 
-    @Override // androidx.media3.extractor.text.SubtitleParser
+    @Override
     public int getCueReplacementBehavior() {
         return 2;
     }
@@ -77,7 +76,7 @@ public final class Tx3gParser implements SubtitleParser {
         this.calculatedVideoTrackHeight = -1;
     }
 
-    @Override // androidx.media3.extractor.text.SubtitleParser
+    @Override
     public void parse(byte[] bArr, int i, int i2, SubtitleParser.OutputOptions outputOptions, Consumer<CuesWithTiming> consumer) {
         this.parsableByteArray.reset(bArr, i2 + i);
         this.parsableByteArray.setPosition(i);

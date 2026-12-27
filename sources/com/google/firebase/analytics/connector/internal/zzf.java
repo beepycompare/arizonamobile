@@ -3,18 +3,15 @@ package com.google.firebase.analytics.connector.internal;
 import android.os.Bundle;
 import com.google.android.gms.measurement.api.AppMeasurementSdk;
 import java.util.Objects;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement-api@@23.2.0 */
-/* loaded from: classes3.dex */
-public final class zzf implements AppMeasurementSdk.OnEventListener {
-    final /* synthetic */ zzg zza;
+final class zzf implements AppMeasurementSdk.OnEventListener {
+    final zzg zza;
 
     public zzf(zzg zzgVar) {
         Objects.requireNonNull(zzgVar);
         this.zza = zzgVar;
     }
 
-    @Override // com.google.android.gms.measurement.api.AppMeasurementSdk.OnEventListener, com.google.android.gms.measurement.internal.zzjq
+    @Override
     public final void onEvent(String str, String str2, Bundle bundle, long j) {
         if (str == null || !zzc.zzc(str2)) {
             return;

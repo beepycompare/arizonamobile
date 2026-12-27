@@ -2,11 +2,8 @@ package io.appmetrica.analytics.networktasks.internal;
 
 import java.util.List;
 import java.util.Map;
-/* loaded from: classes5.dex */
 public class ResponseDataHolder {
-
-    /* renamed from: a  reason: collision with root package name */
-    private int f1408a;
+    private int f1407a;
     private byte[] b;
     private Map c;
     private final ResponseValidityChecker d;
@@ -16,7 +13,7 @@ public class ResponseDataHolder {
     }
 
     public int getResponseCode() {
-        return this.f1408a;
+        return this.f1407a;
     }
 
     public byte[] getResponseData() {
@@ -28,11 +25,11 @@ public class ResponseDataHolder {
     }
 
     public boolean isValidResponse() {
-        return this.d.isResponseValid(this.f1408a);
+        return this.d.isResponseValid(this.f1407a);
     }
 
     public void setResponseCode(int i) {
-        this.f1408a = i;
+        this.f1407a = i;
     }
 
     public void setResponseData(byte[] bArr) {

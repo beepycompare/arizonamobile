@@ -4,54 +4,52 @@ import android.animation.Animator;
 import android.view.View;
 import android.view.ViewGroup;
 import androidx.transition.TransitionValues;
-/* loaded from: classes4.dex */
 public final class MaterialElevationScale extends MaterialVisibility<ScaleProvider> {
     private static final float DEFAULT_SCALE = 0.85f;
     private final boolean growing;
 
-    @Override // com.google.android.material.transition.MaterialVisibility
-    public /* bridge */ /* synthetic */ void addAdditionalAnimatorProvider(VisibilityAnimatorProvider visibilityAnimatorProvider) {
+    @Override
+    public void addAdditionalAnimatorProvider(VisibilityAnimatorProvider visibilityAnimatorProvider) {
         super.addAdditionalAnimatorProvider(visibilityAnimatorProvider);
     }
 
-    @Override // com.google.android.material.transition.MaterialVisibility
-    public /* bridge */ /* synthetic */ void clearAdditionalAnimatorProvider() {
+    @Override
+    public void clearAdditionalAnimatorProvider() {
         super.clearAdditionalAnimatorProvider();
     }
 
-    /* JADX WARN: Type inference failed for: r0v1, types: [com.google.android.material.transition.ScaleProvider, com.google.android.material.transition.VisibilityAnimatorProvider] */
-    @Override // com.google.android.material.transition.MaterialVisibility
-    public /* bridge */ /* synthetic */ ScaleProvider getPrimaryAnimatorProvider() {
+    @Override
+    public ScaleProvider getPrimaryAnimatorProvider() {
         return super.getPrimaryAnimatorProvider();
     }
 
-    @Override // com.google.android.material.transition.MaterialVisibility
-    public /* bridge */ /* synthetic */ VisibilityAnimatorProvider getSecondaryAnimatorProvider() {
+    @Override
+    public VisibilityAnimatorProvider getSecondaryAnimatorProvider() {
         return super.getSecondaryAnimatorProvider();
     }
 
-    @Override // com.google.android.material.transition.MaterialVisibility, androidx.transition.Transition
-    public /* bridge */ /* synthetic */ boolean isSeekingSupported() {
+    @Override
+    public boolean isSeekingSupported() {
         return super.isSeekingSupported();
     }
 
-    @Override // com.google.android.material.transition.MaterialVisibility, androidx.transition.Visibility
-    public /* bridge */ /* synthetic */ Animator onAppear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
+    @Override
+    public Animator onAppear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
         return super.onAppear(viewGroup, view, transitionValues, transitionValues2);
     }
 
-    @Override // com.google.android.material.transition.MaterialVisibility, androidx.transition.Visibility
-    public /* bridge */ /* synthetic */ Animator onDisappear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
+    @Override
+    public Animator onDisappear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
         return super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
     }
 
-    @Override // com.google.android.material.transition.MaterialVisibility
-    public /* bridge */ /* synthetic */ boolean removeAdditionalAnimatorProvider(VisibilityAnimatorProvider visibilityAnimatorProvider) {
+    @Override
+    public boolean removeAdditionalAnimatorProvider(VisibilityAnimatorProvider visibilityAnimatorProvider) {
         return super.removeAdditionalAnimatorProvider(visibilityAnimatorProvider);
     }
 
-    @Override // com.google.android.material.transition.MaterialVisibility
-    public /* bridge */ /* synthetic */ void setSecondaryAnimatorProvider(VisibilityAnimatorProvider visibilityAnimatorProvider) {
+    @Override
+    public void setSecondaryAnimatorProvider(VisibilityAnimatorProvider visibilityAnimatorProvider) {
         super.setSecondaryAnimatorProvider(visibilityAnimatorProvider);
     }
 

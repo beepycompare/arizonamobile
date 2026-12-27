@@ -2,8 +2,6 @@ package com.google.android.play.core.splitinstall;
 
 import com.google.android.play.core.splitinstall.internal.zzcb;
 import java.io.File;
-/* compiled from: com.google.android.play:feature-delivery@@2.1.0 */
-/* loaded from: classes4.dex */
 public final class zzae implements zzcb {
     private final zzcb zza;
 
@@ -11,8 +9,8 @@ public final class zzae implements zzcb {
         this.zza = zzcbVar;
     }
 
-    @Override // com.google.android.play.core.splitinstall.internal.zzcb, com.google.android.play.core.splitinstall.internal.zzby
-    public final /* bridge */ /* synthetic */ Object zza() {
+    @Override
+    public final Object zza() {
         File file = (File) this.zza.zza();
         if (file == null) {
             return null;

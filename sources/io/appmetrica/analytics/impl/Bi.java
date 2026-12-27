@@ -7,110 +7,107 @@ import io.appmetrica.analytics.ecommerce.ECommerceEvent;
 import io.appmetrica.analytics.plugins.IPluginReporter;
 import io.appmetrica.analytics.profile.UserProfile;
 import java.util.Map;
-/* loaded from: classes5.dex */
-public class Bi implements InterfaceC0499pb {
+public class Bi implements InterfaceC0500pb {
+    public final C0530qf f483a = new C0530qf();
 
-    /* renamed from: a  reason: collision with root package name */
-    public final C0529qf f484a = new C0529qf();
-
-    @Override // io.appmetrica.analytics.impl.InterfaceC0499pb, io.appmetrica.analytics.impl.InterfaceC0307i0
+    @Override
     public final void a(X x) {
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0499pb, io.appmetrica.analytics.impl.InterfaceC0602tb
-    public final void a(C0615to c0615to) {
+    @Override
+    public final void a(C0616to c0616to) {
     }
 
-    @Override // io.appmetrica.analytics.IReporter
+    @Override
     public final void clearAppEnvironment() {
     }
 
-    @Override // io.appmetrica.analytics.IReporter
+    @Override
     public final IPluginReporter getPluginExtension() {
-        return this.f484a;
+        return this.f483a;
     }
 
-    @Override // io.appmetrica.analytics.IReporter
+    @Override
     public final void pauseSession() {
     }
 
-    @Override // io.appmetrica.analytics.IReporter
+    @Override
     public final void putAppEnvironmentValue(String str, String str2) {
     }
 
-    @Override // io.appmetrica.analytics.IReporter
+    @Override
     public final void reportAdRevenue(AdRevenue adRevenue) {
     }
 
-    @Override // io.appmetrica.analytics.IModuleReporter
+    @Override
     public void reportAdRevenue(AdRevenue adRevenue, boolean z) {
     }
 
-    @Override // io.appmetrica.analytics.IReporter
+    @Override
     public final void reportAnr(Map<Thread, StackTraceElement[]> map) {
     }
 
-    @Override // io.appmetrica.analytics.IReporter
+    @Override
     public final void reportECommerce(ECommerceEvent eCommerceEvent) {
     }
 
-    @Override // io.appmetrica.analytics.IReporter
+    @Override
     public final void reportError(String str, String str2) {
     }
 
-    @Override // io.appmetrica.analytics.IReporter
+    @Override
     public final void reportError(String str, String str2, Throwable th) {
     }
 
-    @Override // io.appmetrica.analytics.IReporter
+    @Override
     public final void reportError(String str, Throwable th) {
     }
 
-    @Override // io.appmetrica.analytics.IModuleReporter
+    @Override
     public void reportEvent(ModuleEvent moduleEvent) {
     }
 
-    @Override // io.appmetrica.analytics.IReporter
+    @Override
     public final void reportEvent(String str) {
     }
 
-    @Override // io.appmetrica.analytics.IReporter
+    @Override
     public final void reportEvent(String str, String str2) {
     }
 
-    @Override // io.appmetrica.analytics.IReporter
+    @Override
     public final void reportEvent(String str, Map<String, Object> map) {
     }
 
-    @Override // io.appmetrica.analytics.IReporter
+    @Override
     public final void reportRevenue(Revenue revenue) {
     }
 
-    @Override // io.appmetrica.analytics.IReporter
+    @Override
     public final void reportUnhandledException(Throwable th) {
     }
 
-    @Override // io.appmetrica.analytics.IReporter
+    @Override
     public final void reportUserProfile(UserProfile userProfile) {
     }
 
-    @Override // io.appmetrica.analytics.IReporter
+    @Override
     public final void resumeSession() {
     }
 
-    @Override // io.appmetrica.analytics.IReporter, io.appmetrica.analytics.IModuleReporter
+    @Override
     public final void sendEventsBuffer() {
     }
 
-    @Override // io.appmetrica.analytics.IReporter
+    @Override
     public final void setDataSendingEnabled(boolean z) {
     }
 
-    @Override // io.appmetrica.analytics.IModuleReporter
+    @Override
     public final void setSessionExtra(String str, byte[] bArr) {
     }
 
-    @Override // io.appmetrica.analytics.IReporter
+    @Override
     public final void setUserProfileID(String str) {
     }
 }

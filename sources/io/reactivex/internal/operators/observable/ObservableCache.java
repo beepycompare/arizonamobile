@@ -7,7 +7,6 @@ import io.reactivex.disposables.Disposable;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class ObservableCache<T> extends AbstractObservableWithUpstream<T, T> implements Observer<T> {
     static final CacheDisposable[] EMPTY = new CacheDisposable[0];
     static final CacheDisposable[] TERMINATED = new CacheDisposable[0];
@@ -21,7 +20,7 @@ public final class ObservableCache<T> extends AbstractObservableWithUpstream<T, 
     Node<T> tail;
     int tailOffset;
 
-    @Override // io.reactivex.Observer
+    @Override
     public void onSubscribe(Disposable disposable) {
     }
 
@@ -35,7 +34,7 @@ public final class ObservableCache<T> extends AbstractObservableWithUpstream<T, 
         this.observers = new AtomicReference<>(EMPTY);
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     protected void subscribeActual(Observer<? super T> observer) {
         CacheDisposable<T> cacheDisposable = new CacheDisposable<>(observer, this);
         observer.onSubscribe(cacheDisposable);
@@ -152,7 +151,7 @@ public final class ObservableCache<T> extends AbstractObservableWithUpstream<T, 
         cacheDisposable.node = null;
     }
 
-    @Override // io.reactivex.Observer
+    @Override
     public void onNext(T t) {
         int i = this.tailOffset;
         if (i == this.capacityHint) {
@@ -171,7 +170,7 @@ public final class ObservableCache<T> extends AbstractObservableWithUpstream<T, 
         }
     }
 
-    @Override // io.reactivex.Observer
+    @Override
     public void onError(Throwable th) {
         this.error = th;
         this.done = true;
@@ -180,7 +179,7 @@ public final class ObservableCache<T> extends AbstractObservableWithUpstream<T, 
         }
     }
 
-    @Override // io.reactivex.Observer
+    @Override
     public void onComplete() {
         this.done = true;
         for (CacheDisposable<T> cacheDisposable : this.observers.getAndSet(TERMINATED)) {
@@ -188,9 +187,7 @@ public final class ObservableCache<T> extends AbstractObservableWithUpstream<T, 
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class CacheDisposable<T> extends AtomicInteger implements Disposable {
+    static final class CacheDisposable<T> extends AtomicInteger implements Disposable {
         private static final long serialVersionUID = 6770240836423125754L;
         volatile boolean disposed;
         final Observer<? super T> downstream;
@@ -205,7 +202,7 @@ public final class ObservableCache<T> extends AbstractObservableWithUpstream<T, 
             this.node = observableCache.head;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             if (this.disposed) {
                 return;
@@ -214,15 +211,13 @@ public final class ObservableCache<T> extends AbstractObservableWithUpstream<T, 
             this.parent.remove(this);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.disposed;
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class Node<T> {
+    static final class Node<T> {
         volatile Node<T> next;
         final T[] values;
 

@@ -18,7 +18,6 @@ import com.google.android.material.R;
 import com.google.android.material.animation.AnimationUtils;
 import com.google.android.material.internal.ClippableRoundedCornerLayout;
 import com.google.android.material.internal.ViewUtils;
-/* loaded from: classes4.dex */
 public class MaterialMainContainerBackHelper extends MaterialBackAnimationHelper<View> {
     private static final float MIN_SCALE = 0.9f;
     private float[] expandedCornerRadii;
@@ -73,8 +72,8 @@ public class MaterialMainContainerBackHelper extends MaterialBackAnimationHelper
         if (width <= 0.0f || height <= 0.0f) {
             return;
         }
-        float lerp = AnimationUtils.lerp(1.0f, (float) MIN_SCALE, interpolateProgress);
-        float lerp2 = AnimationUtils.lerp(0.0f, Math.max(0.0f, ((width - (MIN_SCALE * width)) / 2.0f) - this.minEdgeGap), interpolateProgress) * (z ? 1 : -1);
+        float lerp = AnimationUtils.lerp(1.0f, 0.9f, interpolateProgress);
+        float lerp2 = AnimationUtils.lerp(0.0f, Math.max(0.0f, ((width - (0.9f * width)) / 2.0f) - this.minEdgeGap), interpolateProgress) * (z ? 1 : -1);
         float min = Math.min(Math.max(0.0f, ((height - (lerp * height)) / 2.0f) - this.minEdgeGap), this.maxTranslationY);
         float f4 = f2 - this.initialTouchY;
         float lerp3 = AnimationUtils.lerp(0.0f, min, Math.abs(f4) / height) * Math.signum(f4);
@@ -119,8 +118,8 @@ public class MaterialMainContainerBackHelper extends MaterialBackAnimationHelper
     private AnimatorSet createResetScaleAndTranslationAnimator(final View view) {
         AnimatorSet animatorSet = new AnimatorSet();
         animatorSet.playTogether(ObjectAnimator.ofFloat(this.view, View.SCALE_X, 1.0f), ObjectAnimator.ofFloat(this.view, View.SCALE_Y, 1.0f), ObjectAnimator.ofFloat(this.view, View.TRANSLATION_X, 0.0f), ObjectAnimator.ofFloat(this.view, View.TRANSLATION_Y, 0.0f));
-        animatorSet.addListener(new AnimatorListenerAdapter() { // from class: com.google.android.material.motion.MaterialMainContainerBackHelper.1
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        animatorSet.addListener(new AnimatorListenerAdapter() {
+            @Override
             public void onAnimationEnd(Animator animator) {
                 View view2 = view;
                 if (view2 != null) {
@@ -132,16 +131,16 @@ public class MaterialMainContainerBackHelper extends MaterialBackAnimationHelper
     }
 
     private ValueAnimator createCornerAnimator(final ClippableRoundedCornerLayout clippableRoundedCornerLayout) {
-        ValueAnimator ofObject = ValueAnimator.ofObject(new TypeEvaluator() { // from class: com.google.android.material.motion.MaterialMainContainerBackHelper$$ExternalSyntheticLambda0
-            @Override // android.animation.TypeEvaluator
+        ValueAnimator ofObject = ValueAnimator.ofObject(new TypeEvaluator() {
+            @Override
             public final Object evaluate(float f, Object obj, Object obj2) {
                 Object lerpCornerRadii;
                 lerpCornerRadii = MaterialMainContainerBackHelper.lerpCornerRadii((float[]) obj, (float[]) obj2, f);
                 return lerpCornerRadii;
             }
         }, clippableRoundedCornerLayout.getCornerRadii(), getExpandedCornerRadii());
-        ofObject.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.google.android.material.motion.MaterialMainContainerBackHelper$$ExternalSyntheticLambda1
-            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+        ofObject.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+            @Override
             public final void onAnimationUpdate(ValueAnimator valueAnimator) {
                 ClippableRoundedCornerLayout.this.updateCornerRadii((float[]) valueAnimator.getAnimatedValue());
             }
@@ -149,7 +148,6 @@ public class MaterialMainContainerBackHelper extends MaterialBackAnimationHelper
         return ofObject;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static float[] lerpCornerRadii(float[] fArr, float[] fArr2, float f) {
         return new float[]{AnimationUtils.lerp(fArr[0], fArr2[0], f), AnimationUtils.lerp(fArr[1], fArr2[1], f), AnimationUtils.lerp(fArr[2], fArr2[2], f), AnimationUtils.lerp(fArr[3], fArr2[3], f), AnimationUtils.lerp(fArr[4], fArr2[4], f), AnimationUtils.lerp(fArr[5], fArr2[5], f), AnimationUtils.lerp(fArr[6], fArr2[6], f), AnimationUtils.lerp(fArr[7], fArr2[7], f)};
     }

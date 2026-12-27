@@ -1,8 +1,6 @@
 package com.google.android.gms.measurement.internal;
 
 import java.util.Map;
-/* compiled from: com.google.android.gms:play-services-measurement@@23.2.0 */
-/* loaded from: classes4.dex */
 final class zzpi {
     private long zza;
     private com.google.android.gms.internal.measurement.zzib zzb;
@@ -13,6 +11,9 @@ final class zzpi {
     private long zzg;
     private long zzh;
     private int zzi;
+
+    zzpi() {
+    }
 
     public final zzpj zza() {
         return new zzpj(this.zza, this.zzb, this.zzc, this.zzd, this.zze, this.zzf, this.zzg, this.zzh, this.zzi, null);

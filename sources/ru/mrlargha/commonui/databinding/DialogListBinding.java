@@ -9,7 +9,6 @@ import android.widget.TextView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class DialogListBinding implements ViewBinding {
     public final DialogButtonsBinding buttons;
     public final TextView caption;
@@ -23,7 +22,7 @@ public final class DialogListBinding implements ViewBinding {
         this.captionContainer = captionContainer;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

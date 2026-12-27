@@ -7,7 +7,6 @@ import com.google.common.base.Preconditions;
 import java.io.IOException;
 import java.util.ArrayDeque;
 import org.checkerframework.checker.nullness.qual.RequiresNonNull;
-/* loaded from: classes3.dex */
 final class DefaultEbmlReader implements EbmlReader {
     private static final int ELEMENT_STATE_READ_CONTENT = 2;
     private static final int ELEMENT_STATE_READ_CONTENT_SIZE = 1;
@@ -25,19 +24,19 @@ final class DefaultEbmlReader implements EbmlReader {
     private final ArrayDeque<MasterElement> masterElementsStack = new ArrayDeque<>();
     private final VarintReader varintReader = new VarintReader();
 
-    @Override // androidx.media3.extractor.mkv.EbmlReader
+    @Override
     public void init(EbmlProcessor ebmlProcessor) {
         this.processor = ebmlProcessor;
     }
 
-    @Override // androidx.media3.extractor.mkv.EbmlReader
+    @Override
     public void reset() {
         this.elementState = 0;
         this.masterElementsStack.clear();
         this.varintReader.reset();
     }
 
-    @Override // androidx.media3.extractor.mkv.EbmlReader
+    @Override
     public boolean read(ExtractorInput extractorInput) throws IOException {
         Preconditions.checkNotNull(this.processor);
         while (true) {
@@ -153,7 +152,6 @@ final class DefaultEbmlReader implements EbmlReader {
         return new String(bArr, 0, i);
     }
 
-    /* loaded from: classes3.dex */
     private static final class MasterElement {
         private final long elementEndPosition;
         private final int elementId;

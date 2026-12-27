@@ -1,19 +1,10 @@
 package com.google.android.gms.internal.measurement;
 
-import java.lang.reflect.Method;
-import java.lang.reflect.Modifier;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
-import java.util.TreeMap;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement-base@@23.2.0 */
-/* loaded from: classes4.dex */
-public final class zzafe {
+final class zzafe {
     private static final char[] zza;
 
     static {
@@ -22,8 +13,7 @@ public final class zzafe {
         Arrays.fill(cArr, ' ');
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static String zza(zzafc zzafcVar, String str) {
+    static String zza(zzafc zzafcVar, String str) {
         StringBuilder sb = new StringBuilder();
         sb.append("# ");
         sb.append(str);
@@ -31,8 +21,7 @@ public final class zzafe {
         return sb.toString();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void zzb(StringBuilder sb, int i, String str, Object obj) {
+    static void zzb(StringBuilder sb, int i, String str, Object obj) {
         String replace;
         if (obj instanceof List) {
             for (Object obj2 : (List) obj) {
@@ -113,116 +102,16 @@ public final class zzafe {
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:64:0x018f, code lost:
-        if (((java.lang.Boolean) r7).booleanValue() == false) goto L76;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:65:0x0191, code lost:
-        r13 = false;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:69:0x019f, code lost:
-        if (((java.lang.Integer) r7).intValue() == 0) goto L76;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:74:0x01b1, code lost:
-        if (java.lang.Float.floatToRawIntBits(((java.lang.Float) r7).floatValue()) == 0) goto L76;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:79:0x01c7, code lost:
-        if (java.lang.Double.doubleToRawLongBits(((java.lang.Double) r7).doubleValue()) == 0) goto L76;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:87:0x01df, code lost:
-        if (r13 != false) goto L76;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private static void zzc(zzafc zzafcVar, StringBuilder sb, int i) {
-        int i2;
-        boolean booleanValue;
-        boolean equals;
-        Method method;
-        Method method2;
-        HashSet hashSet = new HashSet();
-        HashMap hashMap = new HashMap();
-        TreeMap treeMap = new TreeMap();
-        Method[] declaredMethods = zzafcVar.getClass().getDeclaredMethods();
-        int length = declaredMethods.length;
-        int i3 = 0;
-        while (true) {
-            i2 = 3;
-            if (i3 >= length) {
-                break;
-            }
-            Method method3 = declaredMethods[i3];
-            if (!Modifier.isStatic(method3.getModifiers()) && method3.getName().length() >= 3) {
-                if (method3.getName().startsWith("set")) {
-                    hashSet.add(method3.getName());
-                } else if (Modifier.isPublic(method3.getModifiers()) && method3.getParameterTypes().length == 0) {
-                    if (method3.getName().startsWith("has")) {
-                        hashMap.put(method3.getName(), method3);
-                    } else if (method3.getName().startsWith("get")) {
-                        treeMap.put(method3.getName(), method3);
-                    }
-                }
-            }
-            i3++;
-        }
-        for (Map.Entry entry : treeMap.entrySet()) {
-            String substring = ((String) entry.getKey()).substring(i2);
-            if (substring.endsWith("List") && !substring.endsWith("OrBuilderList") && !substring.equals("List") && (method2 = (Method) entry.getValue()) != null && method2.getReturnType().equals(List.class)) {
-                zzb(sb, i, substring.substring(0, substring.length() - 4), zzadu.zzcu(method2, zzafcVar, new Object[0]));
-            } else if (substring.endsWith("Map") && !substring.equals("Map") && (method = (Method) entry.getValue()) != null && method.getReturnType().equals(Map.class) && !method.isAnnotationPresent(Deprecated.class) && Modifier.isPublic(method.getModifiers())) {
-                zzb(sb, i, substring.substring(0, substring.length() - 3), zzadu.zzcu(method, zzafcVar, new Object[0]));
-            } else {
-                String.valueOf(substring);
-                if (hashSet.contains("set".concat(String.valueOf(substring)))) {
-                    if (substring.endsWith("Bytes")) {
-                        String substring2 = substring.substring(0, substring.length() - 5);
-                        String.valueOf(substring2);
-                        if (treeMap.containsKey("get".concat(String.valueOf(substring2)))) {
-                        }
-                    }
-                    Method method4 = (Method) entry.getValue();
-                    String.valueOf(substring);
-                    Method method5 = (Method) hashMap.get("has".concat(String.valueOf(substring)));
-                    if (method4 != null) {
-                        Object zzcu = zzadu.zzcu(method4, zzafcVar, new Object[0]);
-                        if (method5 == null) {
-                            if (!(zzcu instanceof Boolean)) {
-                                if (!(zzcu instanceof Integer)) {
-                                    if (!(zzcu instanceof Float)) {
-                                        if (!(zzcu instanceof Double)) {
-                                            if (zzcu instanceof String) {
-                                                equals = zzcu.equals("");
-                                            } else if (zzcu instanceof zzacr) {
-                                                equals = zzcu.equals(zzacr.zza);
-                                            } else {
-                                                booleanValue = !(zzcu instanceof zzafc) ? true : true;
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        } else {
-                            booleanValue = ((Boolean) zzadu.zzcu(method5, zzafcVar, new Object[0])).booleanValue();
-                        }
-                        if (booleanValue) {
-                            zzb(sb, i, substring, zzcu);
-                        }
-                    }
-                }
-            }
-            i2 = 3;
-        }
-        if (zzafcVar instanceof zzadr) {
-            Iterator zzc = ((zzadr) zzafcVar).zzb.zzc();
-            if (zzc.hasNext()) {
-                zzads zzadsVar = (zzads) ((Map.Entry) zzc.next()).getKey();
-                throw null;
-            }
-        }
-        zzaga zzagaVar = ((zzadu) zzafcVar).zzc;
-        if (zzagaVar != null) {
-            zzagaVar.zzj(sb, i);
-        }
+    private static void zzc(com.google.android.gms.internal.measurement.zzafc r18, java.lang.StringBuilder r19, int r20) {
+        /*
+            Method dump skipped, instructions count: 576
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.gms.internal.measurement.zzafe.zzc(com.google.android.gms.internal.measurement.zzafc, java.lang.StringBuilder, int):void");
     }
 
     private static void zzd(int i, StringBuilder sb) {

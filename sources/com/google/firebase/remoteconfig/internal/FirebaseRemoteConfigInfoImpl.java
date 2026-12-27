@@ -2,7 +2,6 @@ package com.google.firebase.remoteconfig.internal;
 
 import com.google.firebase.remoteconfig.FirebaseRemoteConfigInfo;
 import com.google.firebase.remoteconfig.FirebaseRemoteConfigSettings;
-/* loaded from: classes5.dex */
 public class FirebaseRemoteConfigInfoImpl implements FirebaseRemoteConfigInfo {
     private final FirebaseRemoteConfigSettings configSettings;
     private final int lastFetchStatus;
@@ -14,22 +13,21 @@ public class FirebaseRemoteConfigInfoImpl implements FirebaseRemoteConfigInfo {
         this.configSettings = firebaseRemoteConfigSettings;
     }
 
-    @Override // com.google.firebase.remoteconfig.FirebaseRemoteConfigInfo
+    @Override
     public long getFetchTimeMillis() {
         return this.lastSuccessfulFetchTimeInMillis;
     }
 
-    @Override // com.google.firebase.remoteconfig.FirebaseRemoteConfigInfo
+    @Override
     public int getLastFetchStatus() {
         return this.lastFetchStatus;
     }
 
-    @Override // com.google.firebase.remoteconfig.FirebaseRemoteConfigInfo
+    @Override
     public FirebaseRemoteConfigSettings getConfigSettings() {
         return this.configSettings;
     }
 
-    /* loaded from: classes5.dex */
     public static class Builder {
         private FirebaseRemoteConfigSettings builderConfigSettings;
         private int builderLastFetchStatus;
@@ -43,14 +41,12 @@ public class FirebaseRemoteConfigInfoImpl implements FirebaseRemoteConfigInfo {
             return this;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public Builder withLastFetchStatus(int i) {
+        Builder withLastFetchStatus(int i) {
             this.builderLastFetchStatus = i;
             return this;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public Builder withConfigSettings(FirebaseRemoteConfigSettings firebaseRemoteConfigSettings) {
+        Builder withConfigSettings(FirebaseRemoteConfigSettings firebaseRemoteConfigSettings) {
             this.builderConfigSettings = firebaseRemoteConfigSettings;
             return this;
         }
@@ -60,8 +56,7 @@ public class FirebaseRemoteConfigInfoImpl implements FirebaseRemoteConfigInfo {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static Builder newBuilder() {
+    static Builder newBuilder() {
         return new Builder();
     }
 }

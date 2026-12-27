@@ -8,12 +8,10 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.concurrent.TimeUnit;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes3.dex */
-public final class GapWorker implements Runnable {
+final class GapWorker implements Runnable {
     static final ThreadLocal<GapWorker> sGapWorker = new ThreadLocal<>();
-    static Comparator<Task> sTaskComparator = new Comparator<Task>() { // from class: androidx.recyclerview.widget.GapWorker.1
-        @Override // java.util.Comparator
+    static Comparator<Task> sTaskComparator = new Comparator<Task>() {
+        @Override
         public int compare(Task task, Task task2) {
             if ((task.view == null) != (task2.view == null)) {
                 return task.view == null ? 1 : -1;
@@ -37,9 +35,10 @@ public final class GapWorker implements Runnable {
     ArrayList<RecyclerView> mRecyclerViews = new ArrayList<>();
     private final ArrayList<Task> mTasks = new ArrayList<>();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes3.dex */
-    public static class Task {
+    GapWorker() {
+    }
+
+    static class Task {
         public int distanceToItem;
         public boolean neededNextFrame;
         public int position;
@@ -58,13 +57,14 @@ public final class GapWorker implements Runnable {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes3.dex */
-    public static class LayoutPrefetchRegistryImpl implements RecyclerView.LayoutManager.LayoutPrefetchRegistry {
+    static class LayoutPrefetchRegistryImpl implements RecyclerView.LayoutManager.LayoutPrefetchRegistry {
         int mCount;
         int[] mPrefetchArray;
         int mPrefetchDx;
         int mPrefetchDy;
+
+        LayoutPrefetchRegistryImpl() {
+        }
 
         void setPrefetchVector(int i, int i2) {
             this.mPrefetchDx = i;
@@ -95,7 +95,7 @@ public final class GapWorker implements Runnable {
             }
         }
 
-        @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager.LayoutPrefetchRegistry
+        @Override
         public void addPosition(int i, int i2) {
             if (i < 0) {
                 throw new IllegalArgumentException("Layout positions must be non-negative");
@@ -121,8 +121,7 @@ public final class GapWorker implements Runnable {
             this.mCount++;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public boolean lastPrefetchIncludedPosition(int i) {
+        boolean lastPrefetchIncludedPosition(int i) {
             if (this.mPrefetchArray != null) {
                 int i2 = this.mCount * 2;
                 for (int i3 = 0; i3 < i2; i3 += 2) {
@@ -134,8 +133,7 @@ public final class GapWorker implements Runnable {
             return false;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public void clearPrefetchPositions() {
+        void clearPrefetchPositions() {
             int[] iArr = this.mPrefetchArray;
             if (iArr != null) {
                 Arrays.fill(iArr, -1);
@@ -158,8 +156,7 @@ public final class GapWorker implements Runnable {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void postFromTraversal(RecyclerView recyclerView, int i, int i2) {
+    void postFromTraversal(RecyclerView recyclerView, int i, int i2) {
         if (recyclerView.isAttachedToWindow()) {
             if (RecyclerView.sDebugAssertionsEnabled && !this.mRecyclerViews.contains(recyclerView)) {
                 throw new IllegalStateException("attempting to post unregistered view!");
@@ -300,7 +297,7 @@ public final class GapWorker implements Runnable {
         flushTasksWithDeadline(j);
     }
 
-    @Override // java.lang.Runnable
+    @Override
     public void run() {
         try {
             Trace.beginSection("RV Prefetch");

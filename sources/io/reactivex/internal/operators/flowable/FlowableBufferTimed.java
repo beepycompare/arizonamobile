@@ -23,7 +23,6 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableBufferTimed<T, U extends Collection<? super T>> extends AbstractFlowableWithUpstream<T, U> {
     final Callable<U> bufferSupplier;
     final int maxSize;
@@ -44,7 +43,7 @@ public final class FlowableBufferTimed<T, U extends Collection<? super T>> exten
         this.restartTimerOnMaxSize = z;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super U> subscriber) {
         if (this.timespan == this.timeskip && this.maxSize == Integer.MAX_VALUE) {
             this.source.subscribe((FlowableSubscriber) new BufferExactUnboundedSubscriber(new SerializedSubscriber(subscriber), this.bufferSupplier, this.timespan, this.unit, this.scheduler));
@@ -58,7 +57,6 @@ public final class FlowableBufferTimed<T, U extends Collection<? super T>> exten
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class BufferExactUnboundedSubscriber<T, U extends Collection<? super T>> extends QueueDrainSubscriber<T, U, U> implements Subscription, Runnable, Disposable {
         U buffer;
         final Callable<U> bufferSupplier;
@@ -68,9 +66,8 @@ public final class FlowableBufferTimed<T, U extends Collection<? super T>> exten
         final TimeUnit unit;
         Subscription upstream;
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // io.reactivex.internal.subscribers.QueueDrainSubscriber, io.reactivex.internal.util.QueueDrain
-        public /* bridge */ /* synthetic */ boolean accept(Subscriber subscriber, Object obj) {
+        @Override
+        public boolean accept(Subscriber subscriber, Object obj) {
             return accept((Subscriber<? super Subscriber>) subscriber, (Subscriber) ((Collection) obj));
         }
 
@@ -83,7 +80,7 @@ public final class FlowableBufferTimed<T, U extends Collection<? super T>> exten
             this.scheduler = scheduler;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
@@ -109,7 +106,7 @@ public final class FlowableBufferTimed<T, U extends Collection<? super T>> exten
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             synchronized (this) {
                 U u = this.buffer;
@@ -119,7 +116,7 @@ public final class FlowableBufferTimed<T, U extends Collection<? super T>> exten
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             DisposableHelper.dispose(this.timer);
             synchronized (this) {
@@ -128,7 +125,7 @@ public final class FlowableBufferTimed<T, U extends Collection<? super T>> exten
             this.downstream.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             DisposableHelper.dispose(this.timer);
             synchronized (this) {
@@ -145,19 +142,19 @@ public final class FlowableBufferTimed<T, U extends Collection<? super T>> exten
             }
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             requested(j);
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             this.cancelled = true;
             this.upstream.cancel();
             DisposableHelper.dispose(this.timer);
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             try {
                 U u = (U) ObjectHelper.requireNonNull(this.bufferSupplier.call(), "The supplied buffer is null");
@@ -181,18 +178,17 @@ public final class FlowableBufferTimed<T, U extends Collection<? super T>> exten
             return true;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             cancel();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.timer.get() == DisposableHelper.DISPOSED;
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class BufferSkipBoundedSubscriber<T, U extends Collection<? super T>> extends QueueDrainSubscriber<T, U, U> implements Subscription, Runnable {
         final Callable<U> bufferSupplier;
         final List<U> buffers;
@@ -202,9 +198,8 @@ public final class FlowableBufferTimed<T, U extends Collection<? super T>> exten
         Subscription upstream;
         final Scheduler.Worker w;
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // io.reactivex.internal.subscribers.QueueDrainSubscriber, io.reactivex.internal.util.QueueDrain
-        public /* bridge */ /* synthetic */ boolean accept(Subscriber subscriber, Object obj) {
+        @Override
+        public boolean accept(Subscriber subscriber, Object obj) {
             return accept((Subscriber<? super Subscriber>) subscriber, (Subscriber) ((Collection) obj));
         }
 
@@ -218,8 +213,7 @@ public final class FlowableBufferTimed<T, U extends Collection<? super T>> exten
             this.buffers = new LinkedList();
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
@@ -241,7 +235,7 @@ public final class FlowableBufferTimed<T, U extends Collection<? super T>> exten
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             synchronized (this) {
                 for (U u : this.buffers) {
@@ -250,7 +244,7 @@ public final class FlowableBufferTimed<T, U extends Collection<? super T>> exten
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             this.done = true;
             this.w.dispose();
@@ -258,7 +252,7 @@ public final class FlowableBufferTimed<T, U extends Collection<? super T>> exten
             this.downstream.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             ArrayList<Collection> arrayList;
             synchronized (this) {
@@ -274,12 +268,12 @@ public final class FlowableBufferTimed<T, U extends Collection<? super T>> exten
             }
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             requested(j);
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             this.cancelled = true;
             this.upstream.cancel();
@@ -293,8 +287,7 @@ public final class FlowableBufferTimed<T, U extends Collection<? super T>> exten
             }
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             if (this.cancelled) {
                 return;
@@ -320,7 +313,6 @@ public final class FlowableBufferTimed<T, U extends Collection<? super T>> exten
             return true;
         }
 
-        /* loaded from: classes5.dex */
         final class RemoveFromBuffer implements Runnable {
             private final U buffer;
 
@@ -328,7 +320,7 @@ public final class FlowableBufferTimed<T, U extends Collection<? super T>> exten
                 this.buffer = u;
             }
 
-            @Override // java.lang.Runnable
+            @Override
             public void run() {
                 synchronized (BufferSkipBoundedSubscriber.this) {
                     BufferSkipBoundedSubscriber.this.buffers.remove(this.buffer);
@@ -339,7 +331,6 @@ public final class FlowableBufferTimed<T, U extends Collection<? super T>> exten
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class BufferExactBoundedSubscriber<T, U extends Collection<? super T>> extends QueueDrainSubscriber<T, U, U> implements Subscription, Runnable, Disposable {
         U buffer;
         final Callable<U> bufferSupplier;
@@ -353,9 +344,8 @@ public final class FlowableBufferTimed<T, U extends Collection<? super T>> exten
         Subscription upstream;
         final Scheduler.Worker w;
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // io.reactivex.internal.subscribers.QueueDrainSubscriber, io.reactivex.internal.util.QueueDrain
-        public /* bridge */ /* synthetic */ boolean accept(Subscriber subscriber, Object obj) {
+        @Override
+        public boolean accept(Subscriber subscriber, Object obj) {
             return accept((Subscriber<? super Subscriber>) subscriber, (Subscriber) ((Collection) obj));
         }
 
@@ -369,7 +359,7 @@ public final class FlowableBufferTimed<T, U extends Collection<? super T>> exten
             this.w = worker;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
@@ -389,8 +379,7 @@ public final class FlowableBufferTimed<T, U extends Collection<? super T>> exten
             }
         }
 
-        /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:43:0x0076 -> B:40:0x0073). Please submit an issue!!! */
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             BufferExactBoundedSubscriber<T, U> bufferExactBoundedSubscriber;
             Throwable th;
@@ -458,7 +447,7 @@ public final class FlowableBufferTimed<T, U extends Collection<? super T>> exten
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             synchronized (this) {
                 this.buffer = null;
@@ -467,7 +456,7 @@ public final class FlowableBufferTimed<T, U extends Collection<? super T>> exten
             this.w.dispose();
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             U u;
             synchronized (this) {
@@ -489,12 +478,12 @@ public final class FlowableBufferTimed<T, U extends Collection<? super T>> exten
             return true;
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             requested(j);
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             if (this.cancelled) {
                 return;
@@ -503,7 +492,7 @@ public final class FlowableBufferTimed<T, U extends Collection<? super T>> exten
             dispose();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             synchronized (this) {
                 this.buffer = null;
@@ -512,12 +501,12 @@ public final class FlowableBufferTimed<T, U extends Collection<? super T>> exten
             this.w.dispose();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.w.isDisposed();
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             try {
                 U u = (U) ObjectHelper.requireNonNull(this.bufferSupplier.call(), "The supplied buffer is null");

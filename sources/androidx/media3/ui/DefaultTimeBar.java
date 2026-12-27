@@ -11,7 +11,6 @@ import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.AttributeSet;
-import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewParent;
@@ -26,7 +25,6 @@ import java.util.Formatter;
 import java.util.Iterator;
 import java.util.Locale;
 import java.util.concurrent.CopyOnWriteArraySet;
-/* loaded from: classes3.dex */
 public class DefaultTimeBar extends View implements TimeBar {
     private static final String ACCESSIBILITY_CLASS_NAME = "android.widget.SeekBar";
     public static final int BAR_GRAVITY_BOTTOM = 1;
@@ -195,8 +193,8 @@ public class DefaultTimeBar extends View implements TimeBar {
         StringBuilder sb = new StringBuilder();
         this.formatBuilder = sb;
         this.formatter = new Formatter(sb, Locale.getDefault());
-        this.stopScrubbingRunnable = new Runnable() { // from class: androidx.media3.ui.DefaultTimeBar$$ExternalSyntheticLambda0
-            @Override // java.lang.Runnable
+        this.stopScrubbingRunnable = new Runnable() {
+            @Override
             public final void run() {
                 DefaultTimeBar.this.m9023lambda$new$0$androidxmedia3uiDefaultTimeBar();
             }
@@ -210,8 +208,8 @@ public class DefaultTimeBar extends View implements TimeBar {
         this.scrubberScale = 1.0f;
         ValueAnimator valueAnimator = new ValueAnimator();
         this.scrubberScalingAnimator = valueAnimator;
-        valueAnimator.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: androidx.media3.ui.DefaultTimeBar$$ExternalSyntheticLambda1
-            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+        valueAnimator.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+            @Override
             public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
                 DefaultTimeBar.this.m9024lambda$new$1$androidxmedia3uiDefaultTimeBar(valueAnimator2);
             }
@@ -225,15 +223,11 @@ public class DefaultTimeBar extends View implements TimeBar {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$new$0$androidx-media3-ui-DefaultTimeBar  reason: not valid java name */
-    public /* synthetic */ void m9023lambda$new$0$androidxmedia3uiDefaultTimeBar() {
+    void m9023lambda$new$0$androidxmedia3uiDefaultTimeBar() {
         stopScrubbing(false);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$new$1$androidx-media3-ui-DefaultTimeBar  reason: not valid java name */
-    public /* synthetic */ void m9024lambda$new$1$androidxmedia3uiDefaultTimeBar(ValueAnimator valueAnimator) {
+    void m9024lambda$new$1$androidxmedia3uiDefaultTimeBar(ValueAnimator valueAnimator) {
         this.scrubberScale = ((Float) valueAnimator.getAnimatedValue()).floatValue();
         invalidate(this.seekBounds);
     }
@@ -305,32 +299,32 @@ public class DefaultTimeBar extends View implements TimeBar {
         invalidate(this.seekBounds);
     }
 
-    @Override // androidx.media3.ui.TimeBar
+    @Override
     public void addListener(TimeBar.OnScrubListener onScrubListener) {
         Preconditions.checkNotNull(onScrubListener);
         this.listeners.add(onScrubListener);
     }
 
-    @Override // androidx.media3.ui.TimeBar
+    @Override
     public void removeListener(TimeBar.OnScrubListener onScrubListener) {
         this.listeners.remove(onScrubListener);
     }
 
-    @Override // androidx.media3.ui.TimeBar
+    @Override
     public void setKeyTimeIncrement(long j) {
         Preconditions.checkArgument(j > 0);
         this.keyCountIncrement = -1;
         this.keyTimeIncrement = j;
     }
 
-    @Override // androidx.media3.ui.TimeBar
+    @Override
     public void setKeyCountIncrement(int i) {
         Preconditions.checkArgument(i > 0);
         this.keyCountIncrement = i;
         this.keyTimeIncrement = C.TIME_UNSET;
     }
 
-    @Override // androidx.media3.ui.TimeBar
+    @Override
     public void setPosition(long j) {
         if (this.position == j) {
             return;
@@ -340,7 +334,7 @@ public class DefaultTimeBar extends View implements TimeBar {
         update();
     }
 
-    @Override // androidx.media3.ui.TimeBar
+    @Override
     public void setBufferedPosition(long j) {
         if (this.bufferedPosition == j) {
             return;
@@ -349,7 +343,7 @@ public class DefaultTimeBar extends View implements TimeBar {
         update();
     }
 
-    @Override // androidx.media3.ui.TimeBar
+    @Override
     public void setDuration(long j) {
         if (this.duration == j) {
             return;
@@ -361,7 +355,7 @@ public class DefaultTimeBar extends View implements TimeBar {
         update();
     }
 
-    @Override // androidx.media3.ui.TimeBar
+    @Override
     public long getPreferredUpdateDelay() {
         int pxToDp = pxToDp(this.density, this.progressBar.width());
         if (pxToDp != 0) {
@@ -374,7 +368,7 @@ public class DefaultTimeBar extends View implements TimeBar {
         return Long.MAX_VALUE;
     }
 
-    @Override // androidx.media3.ui.TimeBar
+    @Override
     public void setAdGroupTimesMs(long[] jArr, boolean[] zArr, int i) {
         Preconditions.checkArgument(i == 0 || !(jArr == null || zArr == null));
         this.adGroupCount = i;
@@ -383,7 +377,7 @@ public class DefaultTimeBar extends View implements TimeBar {
         update();
     }
 
-    @Override // android.view.View, androidx.media3.ui.TimeBar
+    @Override
     public void setEnabled(boolean z) {
         super.setEnabled(z);
         if (!this.scrubbing || z) {
@@ -392,7 +386,7 @@ public class DefaultTimeBar extends View implements TimeBar {
         stopScrubbing(true);
     }
 
-    @Override // android.view.View
+    @Override
     public void onDraw(Canvas canvas) {
         canvas.save();
         drawTimeBar(canvas);
@@ -400,88 +394,130 @@ public class DefaultTimeBar extends View implements TimeBar {
         canvas.restore();
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:13:0x0025, code lost:
-        if (r3 != 3) goto L32;
-     */
-    @Override // android.view.View
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public boolean onTouchEvent(MotionEvent motionEvent) {
-        if (isEnabled() && this.duration > 0) {
-            Point resolveRelativeTouchPosition = resolveRelativeTouchPosition(motionEvent);
-            int i = resolveRelativeTouchPosition.x;
-            int i2 = resolveRelativeTouchPosition.y;
-            int action = motionEvent.getAction();
-            if (action == 0) {
-                float f = i;
-                if (isInSeekBar(f, i2)) {
-                    positionScrubber(f);
-                    startScrubbing(getScrubberPosition());
-                    update();
-                    invalidate();
-                    return true;
-                }
-            } else {
-                if (action != 1) {
-                    if (action == 2) {
-                        if (this.scrubbing) {
-                            if (i2 < this.fineScrubYThreshold) {
-                                int i3 = this.lastCoarseScrubXPosition;
-                                positionScrubber(i3 + ((i - i3) / 3));
-                            } else {
-                                this.lastCoarseScrubXPosition = i;
-                                positionScrubber(i);
-                            }
-                            updateScrubbing(getScrubberPosition());
-                            update();
-                            invalidate();
-                            return true;
-                        }
-                    }
-                }
-                if (this.scrubbing) {
-                    stopScrubbing(motionEvent.getAction() == 3);
-                    return true;
-                }
-            }
-        }
-        return false;
+    public boolean onTouchEvent(android.view.MotionEvent r8) {
+        /*
+            r7 = this;
+            boolean r0 = r7.isEnabled()
+            r1 = 0
+            if (r0 == 0) goto L76
+            long r2 = r7.duration
+            r4 = 0
+            int r0 = (r2 > r4 ? 1 : (r2 == r4 ? 0 : -1))
+            if (r0 > 0) goto L10
+            goto L76
+        L10:
+            android.graphics.Point r0 = r7.resolveRelativeTouchPosition(r8)
+            int r2 = r0.x
+            int r0 = r0.y
+            int r3 = r8.getAction()
+            r4 = 1
+            if (r3 == 0) goto L5d
+            r5 = 3
+            if (r3 == r4) goto L4e
+            r6 = 2
+            if (r3 == r6) goto L28
+            if (r3 == r5) goto L4e
+            goto L76
+        L28:
+            boolean r8 = r7.scrubbing
+            if (r8 == 0) goto L76
+            int r8 = r7.fineScrubYThreshold
+            if (r0 >= r8) goto L3a
+            int r8 = r7.lastCoarseScrubXPosition
+            int r2 = r2 - r8
+            int r2 = r2 / r5
+            int r8 = r8 + r2
+            float r8 = (float) r8
+            r7.positionScrubber(r8)
+            goto L40
+        L3a:
+            r7.lastCoarseScrubXPosition = r2
+            float r8 = (float) r2
+            r7.positionScrubber(r8)
+        L40:
+            long r0 = r7.getScrubberPosition()
+            r7.updateScrubbing(r0)
+            r7.update()
+            r7.invalidate()
+            return r4
+        L4e:
+            boolean r0 = r7.scrubbing
+            if (r0 == 0) goto L76
+            int r8 = r8.getAction()
+            if (r8 != r5) goto L59
+            r1 = r4
+        L59:
+            r7.stopScrubbing(r1)
+            return r4
+        L5d:
+            float r8 = (float) r2
+            float r0 = (float) r0
+            boolean r0 = r7.isInSeekBar(r8, r0)
+            if (r0 == 0) goto L76
+            r7.positionScrubber(r8)
+            long r0 = r7.getScrubberPosition()
+            r7.startScrubbing(r0)
+            r7.update()
+            r7.invalidate()
+            return r4
+        L76:
+            return r1
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.ui.DefaultTimeBar.onTouchEvent(android.view.MotionEvent):boolean");
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:11:0x001a  */
-    @Override // android.view.View, android.view.KeyEvent.Callback
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public boolean onKeyDown(int i, KeyEvent keyEvent) {
-        if (isEnabled()) {
-            long positionIncrement = getPositionIncrement();
-            if (i != 66) {
-                switch (i) {
-                    case 21:
-                        positionIncrement = -positionIncrement;
-                        if (scrubIncrementally(positionIncrement)) {
-                            removeCallbacks(this.stopScrubbingRunnable);
-                            postDelayed(this.stopScrubbingRunnable, 1000L);
-                            return true;
-                        }
-                        break;
-                    case 22:
-                        if (scrubIncrementally(positionIncrement)) {
-                        }
-                        break;
-                }
+    public boolean onKeyDown(int r5, android.view.KeyEvent r6) {
+        /*
+            r4 = this;
+            boolean r0 = r4.isEnabled()
+            if (r0 == 0) goto L30
+            long r0 = r4.getPositionIncrement()
+            r2 = 66
+            r3 = 1
+            if (r5 == r2) goto L27
+            switch(r5) {
+                case 21: goto L13;
+                case 22: goto L14;
+                case 23: goto L27;
+                default: goto L12;
             }
-            if (this.scrubbing) {
-                stopScrubbing(false);
-                return true;
-            }
-        }
-        return super.onKeyDown(i, keyEvent);
+        L12:
+            goto L30
+        L13:
+            long r0 = -r0
+        L14:
+            boolean r0 = r4.scrubIncrementally(r0)
+            if (r0 == 0) goto L30
+            java.lang.Runnable r5 = r4.stopScrubbingRunnable
+            r4.removeCallbacks(r5)
+            java.lang.Runnable r5 = r4.stopScrubbingRunnable
+            r0 = 1000(0x3e8, double:4.94E-321)
+            r4.postDelayed(r5, r0)
+            return r3
+        L27:
+            boolean r0 = r4.scrubbing
+            if (r0 == 0) goto L30
+            r5 = 0
+            r4.stopScrubbing(r5)
+            return r3
+        L30:
+            boolean r4 = super.onKeyDown(r5, r6)
+            return r4
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.ui.DefaultTimeBar.onKeyDown(int, android.view.KeyEvent):boolean");
     }
 
-    @Override // android.view.View
+    @Override
     protected void onFocusChanged(boolean z, int i, Rect rect) {
         super.onFocusChanged(z, i, rect);
         if (!this.scrubbing || z) {
@@ -490,13 +526,13 @@ public class DefaultTimeBar extends View implements TimeBar {
         stopScrubbing(false);
     }
 
-    @Override // android.view.View
+    @Override
     protected void drawableStateChanged() {
         super.drawableStateChanged();
         updateDrawableState();
     }
 
-    @Override // android.view.View
+    @Override
     public void jumpDrawablesToCurrentState() {
         super.jumpDrawablesToCurrentState();
         Drawable drawable = this.scrubberDrawable;
@@ -505,7 +541,7 @@ public class DefaultTimeBar extends View implements TimeBar {
         }
     }
 
-    @Override // android.view.View
+    @Override
     protected void onMeasure(int i, int i2) {
         int mode = View.MeasureSpec.getMode(i2);
         int size = View.MeasureSpec.getSize(i2);
@@ -518,7 +554,7 @@ public class DefaultTimeBar extends View implements TimeBar {
         updateDrawableState();
     }
 
-    @Override // android.view.View
+    @Override
     protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
         int i5;
         int i6;
@@ -543,7 +579,7 @@ public class DefaultTimeBar extends View implements TimeBar {
         update();
     }
 
-    @Override // android.view.View
+    @Override
     public void onRtlPropertiesChanged(int i) {
         Drawable drawable = this.scrubberDrawable;
         if (drawable == null || !drawable.setLayoutDirection(i)) {
@@ -552,7 +588,7 @@ public class DefaultTimeBar extends View implements TimeBar {
         invalidate();
     }
 
-    @Override // android.view.View
+    @Override
     public void onInitializeAccessibilityEvent(AccessibilityEvent accessibilityEvent) {
         super.onInitializeAccessibilityEvent(accessibilityEvent);
         if (accessibilityEvent.getEventType() == 4) {
@@ -561,7 +597,7 @@ public class DefaultTimeBar extends View implements TimeBar {
         accessibilityEvent.setClassName(ACCESSIBILITY_CLASS_NAME);
     }
 
-    @Override // android.view.View
+    @Override
     public void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setClassName(ACCESSIBILITY_CLASS_NAME);
@@ -573,7 +609,7 @@ public class DefaultTimeBar extends View implements TimeBar {
         accessibilityNodeInfo.addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_BACKWARD);
     }
 
-    @Override // android.view.View
+    @Override
     public boolean performAccessibilityAction(int i, Bundle bundle) {
         if (super.performAccessibilityAction(i, bundle)) {
             return true;

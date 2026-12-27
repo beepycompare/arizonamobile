@@ -6,20 +6,17 @@ import com.google.android.gms.common.GoogleApiAvailabilityLight;
 import com.google.android.gms.common.GooglePlayServicesNotAvailableException;
 import com.google.android.gms.common.GooglePlayServicesRepairableException;
 import com.google.android.gms.security.ProviderInstaller;
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
 final class zza extends AsyncTask {
-    final /* synthetic */ Context zza;
-    final /* synthetic */ ProviderInstaller.ProviderInstallListener zzb;
+    final Context zza;
+    final ProviderInstaller.ProviderInstallListener zzb;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zza(Context context, ProviderInstaller.ProviderInstallListener providerInstallListener) {
+    zza(Context context, ProviderInstaller.ProviderInstallListener providerInstallListener) {
         this.zza = context;
         this.zzb = providerInstallListener;
     }
 
-    @Override // android.os.AsyncTask
-    protected final /* bridge */ /* synthetic */ Object doInBackground(Object[] objArr) {
+    @Override
+    protected final Object doInBackground(Object[] objArr) {
         Void[] voidArr = (Void[]) objArr;
         try {
             ProviderInstaller.installIfNeeded(this.zza);
@@ -31,8 +28,8 @@ final class zza extends AsyncTask {
         }
     }
 
-    @Override // android.os.AsyncTask
-    protected final /* bridge */ /* synthetic */ void onPostExecute(Object obj) {
+    @Override
+    protected final void onPostExecute(Object obj) {
         GoogleApiAvailabilityLight googleApiAvailabilityLight;
         Integer num = (Integer) obj;
         if (num.intValue() == 0) {

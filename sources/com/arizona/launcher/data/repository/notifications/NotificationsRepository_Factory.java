@@ -3,7 +3,6 @@ package com.arizona.launcher.data.repository.notifications;
 import com.arizona.launcher.data.database.NotificationHistoryDAO;
 import dagger.internal.Factory;
 import dagger.internal.Provider;
-/* loaded from: classes3.dex */
 public final class NotificationsRepository_Factory implements Factory<NotificationsRepository> {
     private final Provider<NotificationHistoryDAO> notificationHistoryDAOProvider;
     private final Provider<NotificationsAPI> notificationsAPIProvider;
@@ -13,7 +12,7 @@ public final class NotificationsRepository_Factory implements Factory<Notificati
         this.notificationHistoryDAOProvider = notificationHistoryDAOProvider;
     }
 
-    @Override // javax.inject.Provider, jakarta.inject.Provider
+    @Override
     public NotificationsRepository get() {
         return newInstance(this.notificationsAPIProvider.get(), this.notificationHistoryDAOProvider.get());
     }

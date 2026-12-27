@@ -5,7 +5,6 @@ import androidx.media3.common.util.Util;
 import androidx.media3.extractor.SeekMap;
 import com.google.common.base.Preconditions;
 import java.io.IOException;
-/* loaded from: classes3.dex */
 public abstract class BinarySearchSeeker {
     private static final long MAX_SKIP_BYTES = 262144;
     private final int minimumSearchRange;
@@ -13,23 +12,18 @@ public abstract class BinarySearchSeeker {
     protected SeekOperationParams seekOperationParams;
     protected final TimestampSeeker timestampSeeker;
 
-    /* loaded from: classes3.dex */
     public static final class DefaultSeekTimestampConverter implements SeekTimestampConverter {
-        @Override // androidx.media3.extractor.BinarySearchSeeker.SeekTimestampConverter
+        @Override
         public long timeUsToTargetTime(long j) {
             return j;
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    /* loaded from: classes3.dex */
-    public interface SeekTimestampConverter {
+    protected interface SeekTimestampConverter {
         long timeUsToTargetTime(long j);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    /* loaded from: classes3.dex */
-    public interface TimestampSeeker {
+    protected interface TimestampSeeker {
         default void onSeekFinished() {
         }
 
@@ -39,8 +33,7 @@ public abstract class BinarySearchSeeker {
     protected void onSeekOperationFinished(boolean z, long j) {
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public BinarySearchSeeker(SeekTimestampConverter seekTimestampConverter, TimestampSeeker timestampSeeker, long j, long j2, long j3, long j4, long j5, long j6, int i) {
+    protected BinarySearchSeeker(SeekTimestampConverter seekTimestampConverter, TimestampSeeker timestampSeeker, long j, long j2, long j3, long j4, long j5, long j6, int i) {
         this.timestampSeeker = timestampSeeker;
         this.minimumSearchRange = i;
         this.seekMap = new BinarySearchSeekMap(seekTimestampConverter, j, j2, j3, j4, j5, j6);
@@ -122,9 +115,7 @@ public abstract class BinarySearchSeeker {
         return 1;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    /* loaded from: classes3.dex */
-    public static class SeekOperationParams {
+    protected static class SeekOperationParams {
         private final long approxBytesPerFrame;
         private long ceilingBytePosition;
         private long ceilingTimePosition;
@@ -153,41 +144,34 @@ public abstract class BinarySearchSeeker {
             this.nextSearchBytePosition = calculateNextSearchBytePosition(j2, j3, j4, j5, j6, j7);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public long getFloorBytePosition() {
             return this.floorBytePosition;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public long getCeilingBytePosition() {
             return this.ceilingBytePosition;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public long getTargetTimePosition() {
             return this.targetTimePosition;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public long getSeekTimeUs() {
             return this.seekTimeUs;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void updateSeekFloor(long j, long j2) {
             this.floorTimePosition = j;
             this.floorBytePosition = j2;
             updateNextSearchBytePosition();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void updateSeekCeiling(long j, long j2) {
             this.ceilingTimePosition = j;
             this.ceilingBytePosition = j2;
             updateNextSearchBytePosition();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public long getNextSearchBytePosition() {
             return this.nextSearchBytePosition;
         }
@@ -197,7 +181,6 @@ public abstract class BinarySearchSeeker {
         }
     }
 
-    /* loaded from: classes3.dex */
     public static final class TimestampSearchResult {
         public static final TimestampSearchResult NO_TIMESTAMP_IN_RANGE_RESULT = new TimestampSearchResult(-3, C.TIME_UNSET, -1);
         public static final int TYPE_NO_TIMESTAMP = -3;
@@ -227,7 +210,6 @@ public abstract class BinarySearchSeeker {
         }
     }
 
-    /* loaded from: classes3.dex */
     public static class BinarySearchSeekMap implements SeekMap {
         private final long approxBytesPerFrame;
         private final long ceilingBytePosition;
@@ -237,7 +219,7 @@ public abstract class BinarySearchSeeker {
         private final long floorTimePosition;
         private final SeekTimestampConverter seekTimestampConverter;
 
-        @Override // androidx.media3.extractor.SeekMap
+        @Override
         public boolean isSeekable() {
             return true;
         }
@@ -252,12 +234,12 @@ public abstract class BinarySearchSeeker {
             this.approxBytesPerFrame = j6;
         }
 
-        @Override // androidx.media3.extractor.SeekMap
+        @Override
         public SeekMap.SeekPoints getSeekPoints(long j) {
             return new SeekMap.SeekPoints(new SeekPoint(j, SeekOperationParams.calculateNextSearchBytePosition(this.seekTimestampConverter.timeUsToTargetTime(j), this.floorTimePosition, this.ceilingTimePosition, this.floorBytePosition, this.ceilingBytePosition, this.approxBytesPerFrame)));
         }
 
-        @Override // androidx.media3.extractor.SeekMap
+        @Override
         public long getDurationUs() {
             return this.durationUs;
         }

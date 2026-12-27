@@ -12,12 +12,10 @@ import java.lang.annotation.RetentionPolicy;
 import java.util.Arrays;
 import java.util.Calendar;
 import java.util.Locale;
-/* loaded from: classes2.dex */
 public final class LocalePreferences {
     private static final String TAG = "LocalePreferences";
     private static final String[] WEATHER_FAHRENHEIT_COUNTRIES = {"BS", "BZ", "KY", "PR", "PW", "US"};
 
-    /* loaded from: classes2.dex */
     public static class HourCycle {
         public static final String DEFAULT = "";
         public static final String H11 = "h11";
@@ -27,7 +25,6 @@ public final class LocalePreferences {
         private static final String U_EXTENSION_TAG = "hc";
 
         @Retention(RetentionPolicy.SOURCE)
-        /* loaded from: classes2.dex */
         public @interface HourCycleTypes {
         }
 
@@ -58,7 +55,6 @@ public final class LocalePreferences {
         return getBaseHourCycle(locale);
     }
 
-    /* loaded from: classes2.dex */
     public static class CalendarType {
         public static final String CHINESE = "chinese";
         public static final String DANGI = "dangi";
@@ -75,7 +71,6 @@ public final class LocalePreferences {
         private static final String U_EXTENSION_TAG = "ca";
 
         @Retention(RetentionPolicy.SOURCE)
-        /* loaded from: classes2.dex */
         public @interface CalendarTypes {
         }
 
@@ -100,7 +95,6 @@ public final class LocalePreferences {
         return unicodeLocaleType != null ? unicodeLocaleType : Api24Impl.getCalendarType(locale);
     }
 
-    /* loaded from: classes2.dex */
     public static class TemperatureUnit {
         public static final String CELSIUS = "celsius";
         public static final String DEFAULT = "";
@@ -109,7 +103,6 @@ public final class LocalePreferences {
         private static final String U_EXTENSION_TAG = "mu";
 
         @Retention(RetentionPolicy.SOURCE)
-        /* loaded from: classes2.dex */
         public @interface TemperatureUnits {
         }
 
@@ -140,7 +133,6 @@ public final class LocalePreferences {
         return getTemperatureHardCoded(locale);
     }
 
-    /* loaded from: classes2.dex */
     public static class FirstDayOfWeek {
         public static final String DEFAULT = "";
         public static final String FRIDAY = "fri";
@@ -153,7 +145,6 @@ public final class LocalePreferences {
         public static final String WEDNESDAY = "wed";
 
         @Retention(RetentionPolicy.SOURCE)
-        /* loaded from: classes2.dex */
         public @interface Days {
         }
 
@@ -212,9 +203,7 @@ public final class LocalePreferences {
         return Locale.getDefault();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class Api24Impl {
+    private static class Api24Impl {
         static String getCalendarType(Locale locale) {
             return android.icu.util.Calendar.getInstance(locale).getType();
         }
@@ -227,9 +216,7 @@ public final class LocalePreferences {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class Api33Impl {
+    private static class Api33Impl {
         static String getResolvedTemperatureUnit(Locale locale) {
             String identifier = ((UnlocalizedNumberFormatter) ((UnlocalizedNumberFormatter) NumberFormatter.with().usage("weather")).unit(MeasureUnit.CELSIUS)).locale(locale).format(1L).getOutputUnit().getIdentifier();
             return identifier.startsWith(TemperatureUnit.FAHRENHEIT) ? TemperatureUnit.FAHRENHEIT : identifier;
@@ -260,11 +247,8 @@ public final class LocalePreferences {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: androidx.core.text.util.LocalePreferences$1  reason: invalid class name */
-    /* loaded from: classes2.dex */
-    public static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$android$icu$text$DateFormat$HourCycle;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$android$icu$text$DateFormat$HourCycle;
 
         static {
             int[] iArr = new int[DateFormat.HourCycle.values().length];

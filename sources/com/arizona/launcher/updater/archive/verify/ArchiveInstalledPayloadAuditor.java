@@ -22,9 +22,7 @@ import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.StringsKt;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* compiled from: ArchiveInstalledPayloadAuditor.kt */
 @Metadata(d1 = {"\u0000f\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\b\u0001\u0018\u0000 \"2\u00020\u0001:\u0001\"B#\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0005\u0012\b\b\u0002\u0010\u0006\u001a\u00020\u0005¢\u0006\u0004\b\u0007\u0010\bJ \u0010\t\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\u000e2\b\b\u0002\u0010\u000f\u001a\u00020\u0010J\"\u0010\u0011\u001a\u0004\u0018\u00010\u00122\u0006\u0010\u0013\u001a\u00020\f2\u0006\u0010\u0014\u001a\u00020\u00152\u0006\u0010\u000f\u001a\u00020\u0010H\u0002J\u0010\u0010\u0016\u001a\u00020\u00172\u0006\u0010\u000b\u001a\u00020\fH\u0002J\u0018\u0010\u0018\u001a\u00020\u00192\u0006\u0010\u0013\u001a\u00020\f2\u0006\u0010\u001a\u001a\u00020\u001bH\u0002J\u0012\u0010\u001c\u001a\u0004\u0018\u00010\u001d2\u0006\u0010\u001a\u001a\u00020\u001bH\u0002J\u001e\u0010\u001e\u001a\u00020\n2\f\u0010\u001f\u001a\b\u0012\u0004\u0012\u00020\u00150 2\u0006\u0010!\u001a\u00020\u001dH\u0002R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000Ê\u0001\f\b$\u0012\b\b%\u0012\u0004\b\u0003\u0010\u0000¨\u0006#"}, d2 = {"Lcom/arizona/launcher/updater/archive/verify/ArchiveInstalledPayloadAuditor;", "", "pathSafety", "Lcom/arizona/launcher/updater/archive/io/ArchiveLivePathSafety;", "verifier", "Lcom/arizona/launcher/updater/archive/verify/ArchiveInstalledPayloadFileVerifier;", "metadataVerifier", "<init>", "(Lcom/arizona/launcher/updater/archive/io/ArchiveLivePathSafety;Lcom/arizona/launcher/updater/archive/verify/ArchiveInstalledPayloadFileVerifier;Lcom/arizona/launcher/updater/archive/verify/ArchiveInstalledPayloadFileVerifier;)V", "audit", "Lcom/arizona/launcher/updater/archive/verify/ArchiveInstalledPayloadAuditResult;", "gameRoot", "Ljava/io/File;", RemoteConfigConstants.ResponseFieldKey.STATE, "Lcom/arizona/launcher/updater/archive/state/ArchiveUpdaterState;", UpdateActivity.UPDATE_MODE, "Lcom/arizona/launcher/updater/archive/verify/ArchiveInstalledPayloadAuditMode;", "auditPackage", "Lcom/arizona/launcher/updater/archive/verify/ArchiveInstalledPayloadMismatch;", "canonicalRoot", "archivePackage", "Lcom/arizona/launcher/updater/archive/state/ArchivePackageJournalEntry;", "resolveGameRoot", "Lcom/arizona/launcher/updater/archive/verify/GameRootResolution;", "resolveTarget", "Lcom/arizona/launcher/updater/archive/verify/TargetResolution;", "relativePath", "", "unsafePathReason", "Lcom/arizona/launcher/updater/archive/verify/ArchiveInstalledPayloadMismatchReason;", "allPackagesMismatch", "packages", "", "reason", "Companion", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class ArchiveInstalledPayloadAuditor {
     private static final String WORK_ROOT = ".archive-installing";
     private final ArchiveInstalledPayloadFileVerifier metadataVerifier;
@@ -33,11 +31,9 @@ public final class ArchiveInstalledPayloadAuditor {
     public static final Companion Companion = new Companion(null);
     public static final int $stable = ArchiveLivePathSafety.$stable;
 
-    /* compiled from: ArchiveInstalledPayloadAuditor.kt */
     @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
 
         static {
             int[] iArr = new int[ArchiveInstalledPayloadAuditMode.values().length];
@@ -62,11 +58,11 @@ public final class ArchiveInstalledPayloadAuditor {
         this.metadataVerifier = metadataVerifier;
     }
 
-    public /* synthetic */ ArchiveInstalledPayloadAuditor(ArchiveLivePathSafety archiveLivePathSafety, JvmArchiveInstalledPayloadFileVerifier jvmArchiveInstalledPayloadFileVerifier, JvmArchiveInstalledPayloadMetadataVerifier jvmArchiveInstalledPayloadMetadataVerifier, int i, DefaultConstructorMarker defaultConstructorMarker) {
+    public ArchiveInstalledPayloadAuditor(ArchiveLivePathSafety archiveLivePathSafety, JvmArchiveInstalledPayloadFileVerifier jvmArchiveInstalledPayloadFileVerifier, JvmArchiveInstalledPayloadMetadataVerifier jvmArchiveInstalledPayloadMetadataVerifier, int i, DefaultConstructorMarker defaultConstructorMarker) {
         this(archiveLivePathSafety, (i & 2) != 0 ? JvmArchiveInstalledPayloadFileVerifier.INSTANCE : jvmArchiveInstalledPayloadFileVerifier, (i & 4) != 0 ? JvmArchiveInstalledPayloadMetadataVerifier.INSTANCE : jvmArchiveInstalledPayloadMetadataVerifier);
     }
 
-    public static /* synthetic */ ArchiveInstalledPayloadAuditResult audit$default(ArchiveInstalledPayloadAuditor archiveInstalledPayloadAuditor, File file, ArchiveUpdaterState archiveUpdaterState, ArchiveInstalledPayloadAuditMode archiveInstalledPayloadAuditMode, int i, Object obj) {
+    public static ArchiveInstalledPayloadAuditResult audit$default(ArchiveInstalledPayloadAuditor archiveInstalledPayloadAuditor, File file, ArchiveUpdaterState archiveUpdaterState, ArchiveInstalledPayloadAuditMode archiveInstalledPayloadAuditMode, int i, Object obj) {
         if ((i & 4) != 0) {
             archiveInstalledPayloadAuditMode = ArchiveInstalledPayloadAuditMode.FULL_INTEGRITY;
         }
@@ -276,11 +272,9 @@ public final class ArchiveInstalledPayloadAuditor {
         return new ArchiveInstalledPayloadAuditResult(arrayList, new ArchiveInstalledPayloadMismatch(((ArchivePackageJournalEntry) CollectionsKt.first((List<? extends Object>) list)).getPackageId(), null, archiveInstalledPayloadMismatchReason));
     }
 
-    /* compiled from: ArchiveInstalledPayloadAuditor.kt */
     @Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0006\u0010\u0006\u001a\u00020\u0007R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000¨\u0006\b"}, d2 = {"Lcom/arizona/launcher/updater/archive/verify/ArchiveInstalledPayloadAuditor$Companion;", "", "<init>", "()V", "WORK_ROOT", "", "forAndroid", "Lcom/arizona/launcher/updater/archive/verify/ArchiveInstalledPayloadAuditor;", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

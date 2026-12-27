@@ -4,13 +4,11 @@ import android.content.Context;
 import androidx.core.util.Preconditions;
 import androidx.emoji.text.EmojiCompat;
 import androidx.emoji.text.MetadataRepo;
-/* loaded from: classes2.dex */
 public class BundledEmojiCompatConfig extends EmojiCompat.Config {
     public BundledEmojiCompatConfig(Context context) {
         super(new BundledMetadataLoader(context));
     }
 
-    /* loaded from: classes2.dex */
     private static class BundledMetadataLoader implements EmojiCompat.MetadataRepoLoader {
         private final Context mContext;
 
@@ -18,7 +16,7 @@ public class BundledEmojiCompatConfig extends EmojiCompat.Config {
             this.mContext = context.getApplicationContext();
         }
 
-        @Override // androidx.emoji.text.EmojiCompat.MetadataRepoLoader
+        @Override
         public void load(EmojiCompat.MetadataRepoLoaderCallback metadataRepoLoaderCallback) {
             Preconditions.checkNotNull(metadataRepoLoaderCallback, "loaderCallback cannot be null");
             Thread thread = new Thread(new InitRunnable(this.mContext, metadataRepoLoaderCallback));
@@ -27,7 +25,6 @@ public class BundledEmojiCompatConfig extends EmojiCompat.Config {
         }
     }
 
-    /* loaded from: classes2.dex */
     private static class InitRunnable implements Runnable {
         private static final String FONT_NAME = "NotoColorEmojiCompat.ttf";
         private final Context mContext;
@@ -38,7 +35,7 @@ public class BundledEmojiCompatConfig extends EmojiCompat.Config {
             this.mLoaderCallback = metadataRepoLoaderCallback;
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             try {
                 this.mLoaderCallback.onLoaded(MetadataRepo.create(this.mContext.getAssets(), FONT_NAME));

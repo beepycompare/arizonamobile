@@ -16,9 +16,7 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.Regex;
 import kotlin.text.StringsKt;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* compiled from: ArchiveOwnershipDiff.kt */
 @Metadata(d1 = {"\u0000@\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u001c\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010$\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\bÁ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\"\u0010\u0004\u001a\u00020\u00052\f\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\b0\u00072\f\u0010\t\u001a\b\u0012\u0004\u0012\u00020\b0\u0007J*\u0010\n\u001a\u000e\u0012\u0004\u0012\u00020\f\u0012\u0004\u0012\u00020\b0\u000b2\f\u0010\r\u001a\b\u0012\u0004\u0012\u00020\b0\u00072\b\b\u0002\u0010\u000e\u001a\u00020\fJ\u0018\u0010\u000f\u001a\u00020\u00102\u0006\u0010\u0011\u001a\u00020\f2\b\b\u0002\u0010\u000e\u001a\u00020\fJ\u0018\u0010\u0012\u001a\u00020\u00102\u0006\u0010\u0013\u001a\u00020\f2\u0006\u0010\u000e\u001a\u00020\fH\u0002J\u0010\u0010\u0014\u001a\u00020\f2\u0006\u0010\u0015\u001a\u00020\fH\u0002R\u000e\u0010\u0016\u001a\u00020\fX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0017\u001a\u00020\u0018X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0019\u001a\u00020\u0018X\u0082\u0004¢\u0006\u0002\n\u0000Ê\u0001\f\b\u001b\u0012\b\b\u001c\u0012\u0004\b\u0003\u0010\u0002¨\u0006\u001a"}, d2 = {"Lcom/arizona/launcher/updater/archive/transaction/ArchiveOwnershipDiffPlanner;", "", "<init>", "()V", "diff", "Lcom/arizona/launcher/updater/archive/transaction/ArchiveOwnershipDiff;", "oldOwnership", "", "Lcom/arizona/launcher/updater/archive/transaction/ArchiveOwnedPath;", "desiredOwnership", "validatedOwnership", "", "", "ownership", Constants.ScionAnalytics.PARAM_LABEL, "validateRelativePath", "", "relativePath", "validatePackageId", "packageId", "normalize", "path", "RESERVED_WORK_ROOT", "PACKAGE_ID", "Lkotlin/text/Regex;", "WINDOWS_ABSOLUTE_PATH", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class ArchiveOwnershipDiffPlanner {
     public static final int $stable = 0;
     private static final String RESERVED_WORK_ROOT = ".archive-installing";
@@ -54,7 +52,7 @@ public final class ArchiveOwnershipDiffPlanner {
         return new ArchiveOwnershipDiff(arrayList2, arrayList4, arrayList5);
     }
 
-    public static /* synthetic */ Map validatedOwnership$default(ArchiveOwnershipDiffPlanner archiveOwnershipDiffPlanner, Iterable iterable, String str, int i, Object obj) {
+    public static Map validatedOwnership$default(ArchiveOwnershipDiffPlanner archiveOwnershipDiffPlanner, Iterable iterable, String str, int i, Object obj) {
         if ((i & 2) != 0) {
             str = "ownership";
         }
@@ -100,7 +98,7 @@ public final class ArchiveOwnershipDiffPlanner {
         return MapsKt.toSortedMap(linkedHashMap2);
     }
 
-    public static /* synthetic */ void validateRelativePath$default(ArchiveOwnershipDiffPlanner archiveOwnershipDiffPlanner, String str, String str2, int i, Object obj) {
+    public static void validateRelativePath$default(ArchiveOwnershipDiffPlanner archiveOwnershipDiffPlanner, String str, String str2, int i, Object obj) {
         if ((i & 2) != 0) {
             str2 = "ownership";
         }

@@ -1,36 +1,35 @@
 package com.bumptech.glide.load.engine.bitmap_recycle;
 
 import android.graphics.Bitmap;
-/* loaded from: classes4.dex */
 public class BitmapPoolAdapter implements BitmapPool {
-    @Override // com.bumptech.glide.load.engine.bitmap_recycle.BitmapPool
+    @Override
     public void clearMemory() {
     }
 
-    @Override // com.bumptech.glide.load.engine.bitmap_recycle.BitmapPool
+    @Override
     public long getMaxSize() {
         return 0L;
     }
 
-    @Override // com.bumptech.glide.load.engine.bitmap_recycle.BitmapPool
+    @Override
     public void setSizeMultiplier(float f) {
     }
 
-    @Override // com.bumptech.glide.load.engine.bitmap_recycle.BitmapPool
+    @Override
     public void trimMemory(int i) {
     }
 
-    @Override // com.bumptech.glide.load.engine.bitmap_recycle.BitmapPool
+    @Override
     public void put(Bitmap bitmap) {
         bitmap.recycle();
     }
 
-    @Override // com.bumptech.glide.load.engine.bitmap_recycle.BitmapPool
+    @Override
     public Bitmap get(int i, int i2, Bitmap.Config config) {
         return Bitmap.createBitmap(i, i2, config);
     }
 
-    @Override // com.bumptech.glide.load.engine.bitmap_recycle.BitmapPool
+    @Override
     public Bitmap getDirty(int i, int i2, Bitmap.Config config) {
         return get(i, i2, config);
     }

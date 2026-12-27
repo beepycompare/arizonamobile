@@ -11,7 +11,6 @@ import io.reactivex.functions.Predicate;
 import io.reactivex.internal.disposables.DisposableHelper;
 import io.reactivex.internal.fuseable.FuseToObservable;
 import io.reactivex.plugins.RxJavaPlugins;
-/* loaded from: classes5.dex */
 public final class ObservableAnySingle<T> extends Single<Boolean> implements FuseToObservable<Boolean> {
     final Predicate<? super T> predicate;
     final ObservableSource<T> source;
@@ -21,17 +20,16 @@ public final class ObservableAnySingle<T> extends Single<Boolean> implements Fus
         this.predicate = predicate;
     }
 
-    @Override // io.reactivex.Single
+    @Override
     protected void subscribeActual(SingleObserver<? super Boolean> singleObserver) {
         this.source.subscribe(new AnyObserver(singleObserver, this.predicate));
     }
 
-    @Override // io.reactivex.internal.fuseable.FuseToObservable
+    @Override
     public Observable<Boolean> fuseToObservable() {
         return RxJavaPlugins.onAssembly(new ObservableAny(this.source, this.predicate));
     }
 
-    /* loaded from: classes5.dex */
     static final class AnyObserver<T> implements Observer<T>, Disposable {
         boolean done;
         final SingleObserver<? super Boolean> downstream;
@@ -43,7 +41,7 @@ public final class ObservableAnySingle<T> extends Single<Boolean> implements Fus
             this.predicate = predicate;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -51,7 +49,7 @@ public final class ObservableAnySingle<T> extends Single<Boolean> implements Fus
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             if (this.done) {
                 return;
@@ -69,7 +67,7 @@ public final class ObservableAnySingle<T> extends Single<Boolean> implements Fus
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             if (this.done) {
                 RxJavaPlugins.onError(th);
@@ -79,7 +77,7 @@ public final class ObservableAnySingle<T> extends Single<Boolean> implements Fus
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;
@@ -88,12 +86,12 @@ public final class ObservableAnySingle<T> extends Single<Boolean> implements Fus
             this.downstream.onSuccess(false);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.upstream.dispose();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.upstream.isDisposed();
         }

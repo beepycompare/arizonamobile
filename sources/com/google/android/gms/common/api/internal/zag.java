@@ -5,8 +5,6 @@ import android.os.RemoteException;
 import com.google.android.gms.common.Feature;
 import com.google.android.gms.common.api.Status;
 import com.google.android.gms.tasks.TaskCompletionSource;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class zag extends zac {
     private final TaskApiCall zaa;
     private final TaskCompletionSource zab;
@@ -22,37 +20,37 @@ public final class zag extends zac {
         }
     }
 
-    @Override // com.google.android.gms.common.api.internal.zac
+    @Override
     public final Feature[] zaa(zabk zabkVar) {
         return this.zaa.zaa();
     }
 
-    @Override // com.google.android.gms.common.api.internal.zac
+    @Override
     public final boolean zab(zabk zabkVar) {
         return this.zaa.shouldAutoResolveMissingFeatures();
     }
 
-    @Override // com.google.android.gms.common.api.internal.zac
+    @Override
     public final int zac(zabk zabkVar) {
         return this.zaa.zab();
     }
 
-    @Override // com.google.android.gms.common.api.internal.zai
+    @Override
     public final void zad(Status status) {
         this.zab.trySetException(this.zad.getException(status));
     }
 
-    @Override // com.google.android.gms.common.api.internal.zai
+    @Override
     public final void zae(Exception exc) {
         this.zab.trySetException(exc);
     }
 
-    @Override // com.google.android.gms.common.api.internal.zai
+    @Override
     public final void zaf(zaaa zaaaVar, boolean z) {
         zaaaVar.zab(this.zab, z);
     }
 
-    @Override // com.google.android.gms.common.api.internal.zai
+    @Override
     public final void zag(zabk zabkVar) throws DeadObjectException {
         try {
             this.zaa.doExecute(zabkVar.zaf(), this.zab);

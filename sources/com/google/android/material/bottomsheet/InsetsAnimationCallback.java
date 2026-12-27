@@ -6,7 +6,6 @@ import androidx.core.view.WindowInsetsCompat;
 import com.google.android.material.animation.AnimationUtils;
 import java.util.Iterator;
 import java.util.List;
-/* loaded from: classes2.dex */
 class InsetsAnimationCallback extends WindowInsetsAnimationCompat.Callback {
     private int startTranslationY;
     private int startY;
@@ -19,13 +18,13 @@ class InsetsAnimationCallback extends WindowInsetsAnimationCompat.Callback {
         this.view = view;
     }
 
-    @Override // androidx.core.view.WindowInsetsAnimationCompat.Callback
+    @Override
     public void onPrepare(WindowInsetsAnimationCompat windowInsetsAnimationCompat) {
         this.view.getLocationOnScreen(this.tmpLocation);
         this.startY = this.tmpLocation[1];
     }
 
-    @Override // androidx.core.view.WindowInsetsAnimationCompat.Callback
+    @Override
     public WindowInsetsAnimationCompat.BoundsCompat onStart(WindowInsetsAnimationCompat windowInsetsAnimationCompat, WindowInsetsAnimationCompat.BoundsCompat boundsCompat) {
         this.view.getLocationOnScreen(this.tmpLocation);
         int i = this.startY - this.tmpLocation[1];
@@ -34,7 +33,7 @@ class InsetsAnimationCallback extends WindowInsetsAnimationCompat.Callback {
         return boundsCompat;
     }
 
-    @Override // androidx.core.view.WindowInsetsAnimationCompat.Callback
+    @Override
     public WindowInsetsCompat onProgress(WindowInsetsCompat windowInsetsCompat, List<WindowInsetsAnimationCompat> list) {
         Iterator<WindowInsetsAnimationCompat> it = list.iterator();
         while (true) {
@@ -50,7 +49,7 @@ class InsetsAnimationCallback extends WindowInsetsAnimationCompat.Callback {
         return windowInsetsCompat;
     }
 
-    @Override // androidx.core.view.WindowInsetsAnimationCompat.Callback
+    @Override
     public void onEnd(WindowInsetsAnimationCompat windowInsetsAnimationCompat) {
         this.view.setTranslationY(0.0f);
     }

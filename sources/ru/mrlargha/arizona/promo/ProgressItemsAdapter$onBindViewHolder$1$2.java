@@ -17,34 +17,30 @@ import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.Dispatchers;
 import ru.mrlargha.commonui.utils.UtilsKt;
 import ru.mrlargha.feature.arizona.promo.databinding.ProgressItemBinding;
-/* compiled from: ProgressItemsAdapter.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
 @DebugMetadata(c = "ru.mrlargha.arizona.promo.ProgressItemsAdapter$onBindViewHolder$1$2", f = "ProgressItemsAdapter.kt", i = {}, l = {MdtaMetadataEntry.TYPE_INDICATOR_UNSIGNED_INT64}, m = "invokeSuspend", n = {}, nl = {81}, s = {}, v = 2)
-/* loaded from: classes6.dex */
 final class ProgressItemsAdapter$onBindViewHolder$1$2 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-    final /* synthetic */ PromoReward $item;
-    final /* synthetic */ ProgressItemBinding $this_apply;
+    final PromoReward $item;
+    final ProgressItemBinding $this_apply;
     int label;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ProgressItemsAdapter$onBindViewHolder$1$2(PromoReward promoReward, ProgressItemBinding progressItemBinding, Continuation<? super ProgressItemsAdapter$onBindViewHolder$1$2> continuation) {
+    ProgressItemsAdapter$onBindViewHolder$1$2(PromoReward promoReward, ProgressItemBinding progressItemBinding, Continuation<? super ProgressItemsAdapter$onBindViewHolder$1$2> continuation) {
         super(2, continuation);
         this.$item = promoReward;
         this.$this_apply = progressItemBinding;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         return new ProgressItemsAdapter$onBindViewHolder$1$2(this.$item, this.$this_apply, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
         return ((ProgressItemsAdapter$onBindViewHolder$1$2) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;

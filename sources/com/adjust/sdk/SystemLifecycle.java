@@ -5,7 +5,6 @@ import android.app.Application;
 import android.content.Context;
 import android.os.Bundle;
 import java.util.concurrent.CopyOnWriteArrayList;
-/* loaded from: classes3.dex */
 public class SystemLifecycle implements Application.ActivityLifecycleCallbacks {
     private static volatile SystemLifecycle instance;
     private Application application = null;
@@ -13,17 +12,15 @@ public class SystemLifecycle implements Application.ActivityLifecycleCallbacks {
     private final SystemLifecycleCache callbackCache;
     public final CopyOnWriteArrayList<String> logMessageList;
 
-    /* loaded from: classes3.dex */
     public static class SystemLifecycleCache implements SystemLifecycleCallback {
         public volatile Boolean foregroundOrElseBackgroundCache = null;
 
-        @Override // com.adjust.sdk.SystemLifecycle.SystemLifecycleCallback
+        @Override
         public void onActivityLifecycle(boolean z) {
             this.foregroundOrElseBackgroundCache = Boolean.valueOf(z);
         }
     }
 
-    /* loaded from: classes3.dex */
     public interface SystemLifecycleCallback {
         void onActivityLifecycle(boolean z);
     }
@@ -55,33 +52,33 @@ public class SystemLifecycle implements Application.ActivityLifecycleCallbacks {
         return this.callbackCache.foregroundOrElseBackgroundCache;
     }
 
-    @Override // android.app.Application.ActivityLifecycleCallbacks
+    @Override
     public void onActivityCreated(Activity activity, Bundle bundle) {
     }
 
-    @Override // android.app.Application.ActivityLifecycleCallbacks
+    @Override
     public void onActivityDestroyed(Activity activity) {
     }
 
-    @Override // android.app.Application.ActivityLifecycleCallbacks
+    @Override
     public void onActivityPaused(Activity activity) {
         this.callback.onActivityLifecycle(false);
     }
 
-    @Override // android.app.Application.ActivityLifecycleCallbacks
+    @Override
     public void onActivityResumed(Activity activity) {
         this.callback.onActivityLifecycle(true);
     }
 
-    @Override // android.app.Application.ActivityLifecycleCallbacks
+    @Override
     public void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
     }
 
-    @Override // android.app.Application.ActivityLifecycleCallbacks
+    @Override
     public void onActivityStarted(Activity activity) {
     }
 
-    @Override // android.app.Application.ActivityLifecycleCallbacks
+    @Override
     public void onActivityStopped(Activity activity) {
     }
 

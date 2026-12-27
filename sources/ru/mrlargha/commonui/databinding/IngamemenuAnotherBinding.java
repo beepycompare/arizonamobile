@@ -13,7 +13,6 @@ import androidx.constraintlayout.widget.Guideline;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class IngamemenuAnotherBinding implements ViewBinding {
     public final AppCompatImageView closeImage;
     public final RelativeLayout elementAnimations;
@@ -79,7 +78,7 @@ public final class IngamemenuAnotherBinding implements ViewBinding {
         this.personStatisticLoader = personStatisticLoader;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

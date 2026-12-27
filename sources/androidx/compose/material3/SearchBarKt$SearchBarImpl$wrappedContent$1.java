@@ -26,30 +26,25 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: SearchBar.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 final class SearchBarKt$SearchBarImpl$wrappedContent$1 implements Function2<Composer, Integer, Unit> {
-    final /* synthetic */ Animatable<Float, AnimationVector1D> $animationProgress;
-    final /* synthetic */ SearchBarColors $colors;
-    final /* synthetic */ Function3<ColumnScope, Composer, Integer, Unit> $content;
+    final Animatable<Float, AnimationVector1D> $animationProgress;
+    final SearchBarColors $colors;
+    final Function3<ColumnScope, Composer, Integer, Unit> $content;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Multi-variable type inference failed */
-    public SearchBarKt$SearchBarImpl$wrappedContent$1(Animatable<Float, AnimationVector1D> animatable, SearchBarColors searchBarColors, Function3<? super ColumnScope, ? super Composer, ? super Integer, Unit> function3) {
+    SearchBarKt$SearchBarImpl$wrappedContent$1(Animatable<Float, AnimationVector1D> animatable, SearchBarColors searchBarColors, Function3<? super ColumnScope, ? super Composer, ? super Integer, Unit> function3) {
         this.$animationProgress = animatable;
         this.$colors = searchBarColors;
         this.$content = function3;
     }
 
-    @Override // kotlin.jvm.functions.Function2
-    public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    @Override
+    public Unit invoke(Composer composer, Integer num) {
         invoke(composer, num.intValue());
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invoke$lambda$1$lambda$0(Animatable animatable, GraphicsLayerScope graphicsLayerScope) {
+    static final Unit invoke$lambda$1$lambda$0(Animatable animatable, GraphicsLayerScope graphicsLayerScope) {
         graphicsLayerScope.setAlpha(((Number) animatable.getValue()).floatValue());
         return Unit.INSTANCE;
     }
@@ -69,8 +64,8 @@ final class SearchBarKt$SearchBarImpl$wrappedContent$1 implements Function2<Comp
         final Animatable<Float, AnimationVector1D> animatable = this.$animationProgress;
         Object rememberedValue = composer.rememberedValue();
         if (changedInstance || rememberedValue == Composer.Companion.getEmpty()) {
-            rememberedValue = new Function1() { // from class: androidx.compose.material3.SearchBarKt$SearchBarImpl$wrappedContent$1$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function1
+            rememberedValue = new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return SearchBarKt$SearchBarImpl$wrappedContent$1.invoke$lambda$1$lambda$0(Animatable.this, (GraphicsLayerScope) obj);
                 }

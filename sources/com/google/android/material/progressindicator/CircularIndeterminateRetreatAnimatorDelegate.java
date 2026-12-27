@@ -13,9 +13,7 @@ import com.google.android.material.animation.ArgbEvaluatorCompat;
 import com.google.android.material.math.MathUtils;
 import com.google.android.material.motion.MotionUtils;
 import com.google.android.material.progressindicator.DrawingDelegate;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public final class CircularIndeterminateRetreatAnimatorDelegate extends IndeterminateAnimatorDelegate<ObjectAnimator> {
+final class CircularIndeterminateRetreatAnimatorDelegate extends IndeterminateAnimatorDelegate<ObjectAnimator> {
     private static final int CONSTANT_ROTATION_DEGREES = 1080;
     private static final int DELAY_GROW_ACTIVE_IN_MS = 0;
     private static final int DELAY_SHRINK_ACTIVE_IN_MS = 3000;
@@ -38,24 +36,24 @@ public final class CircularIndeterminateRetreatAnimatorDelegate extends Indeterm
     private static final TimeInterpolator DEFAULT_INTERPOLATOR = AnimationUtils.FAST_OUT_SLOW_IN_INTERPOLATOR;
     private static final int[] DELAY_SPINS_IN_MS = {0, 1500, 3000, 4500};
     private static final float[] END_FRACTION_RANGE = {0.1f, 0.87f};
-    private static final Property<CircularIndeterminateRetreatAnimatorDelegate, Float> ANIMATION_FRACTION = new Property<CircularIndeterminateRetreatAnimatorDelegate, Float>(Float.class, "animationFraction") { // from class: com.google.android.material.progressindicator.CircularIndeterminateRetreatAnimatorDelegate.3
-        @Override // android.util.Property
+    private static final Property<CircularIndeterminateRetreatAnimatorDelegate, Float> ANIMATION_FRACTION = new Property<CircularIndeterminateRetreatAnimatorDelegate, Float>(Float.class, "animationFraction") {
+        @Override
         public Float get(CircularIndeterminateRetreatAnimatorDelegate circularIndeterminateRetreatAnimatorDelegate) {
             return Float.valueOf(circularIndeterminateRetreatAnimatorDelegate.getAnimationFraction());
         }
 
-        @Override // android.util.Property
+        @Override
         public void set(CircularIndeterminateRetreatAnimatorDelegate circularIndeterminateRetreatAnimatorDelegate, Float f) {
             circularIndeterminateRetreatAnimatorDelegate.setAnimationFraction(f.floatValue());
         }
     };
-    private static final Property<CircularIndeterminateRetreatAnimatorDelegate, Float> COMPLETE_END_FRACTION = new Property<CircularIndeterminateRetreatAnimatorDelegate, Float>(Float.class, "completeEndFraction") { // from class: com.google.android.material.progressindicator.CircularIndeterminateRetreatAnimatorDelegate.4
-        @Override // android.util.Property
+    private static final Property<CircularIndeterminateRetreatAnimatorDelegate, Float> COMPLETE_END_FRACTION = new Property<CircularIndeterminateRetreatAnimatorDelegate, Float>(Float.class, "completeEndFraction") {
+        @Override
         public Float get(CircularIndeterminateRetreatAnimatorDelegate circularIndeterminateRetreatAnimatorDelegate) {
             return Float.valueOf(circularIndeterminateRetreatAnimatorDelegate.getCompleteEndFraction());
         }
 
-        @Override // android.util.Property
+        @Override
         public void set(CircularIndeterminateRetreatAnimatorDelegate circularIndeterminateRetreatAnimatorDelegate, Float f) {
             circularIndeterminateRetreatAnimatorDelegate.setCompleteEndFraction(f.floatValue());
         }
@@ -69,7 +67,7 @@ public final class CircularIndeterminateRetreatAnimatorDelegate extends Indeterm
         this.standardInterpolator = MotionUtils.resolveThemeInterpolator(context, R.attr.motionEasingStandardInterpolator, DEFAULT_INTERPOLATOR);
     }
 
-    @Override // com.google.android.material.progressindicator.IndeterminateAnimatorDelegate
+    @Override
     void startAnimator() {
         maybeInitializeAnimators();
         resetPropertiesForNewStart();
@@ -83,8 +81,8 @@ public final class CircularIndeterminateRetreatAnimatorDelegate extends Indeterm
             ofFloat.setDuration(this.baseSpec.indeterminateAnimatorDurationScale * 6000.0f);
             this.animator.setInterpolator(null);
             this.animator.setRepeatCount(-1);
-            this.animator.addListener(new AnimatorListenerAdapter() { // from class: com.google.android.material.progressindicator.CircularIndeterminateRetreatAnimatorDelegate.1
-                @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+            this.animator.addListener(new AnimatorListenerAdapter() {
+                @Override
                 public void onAnimationRepeat(Animator animator) {
                     super.onAnimationRepeat(animator);
                     CircularIndeterminateRetreatAnimatorDelegate circularIndeterminateRetreatAnimatorDelegate = CircularIndeterminateRetreatAnimatorDelegate.this;
@@ -96,8 +94,8 @@ public final class CircularIndeterminateRetreatAnimatorDelegate extends Indeterm
             ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(this, COMPLETE_END_FRACTION, 0.0f, 1.0f);
             this.completeEndAnimator = ofFloat2;
             ofFloat2.setDuration(this.baseSpec.indeterminateAnimatorDurationScale * 500.0f);
-            this.completeEndAnimator.addListener(new AnimatorListenerAdapter() { // from class: com.google.android.material.progressindicator.CircularIndeterminateRetreatAnimatorDelegate.2
-                @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+            this.completeEndAnimator.addListener(new AnimatorListenerAdapter() {
+                @Override
                 public void onAnimationEnd(Animator animator) {
                     super.onAnimationEnd(animator);
                     CircularIndeterminateRetreatAnimatorDelegate.this.cancelAnimatorImmediately();
@@ -115,7 +113,7 @@ public final class CircularIndeterminateRetreatAnimatorDelegate extends Indeterm
         this.completeEndAnimator.setDuration(this.baseSpec.indeterminateAnimatorDurationScale * 500.0f);
     }
 
-    @Override // com.google.android.material.progressindicator.IndeterminateAnimatorDelegate
+    @Override
     void cancelAnimatorImmediately() {
         ObjectAnimator objectAnimator = this.animator;
         if (objectAnimator != null) {
@@ -123,7 +121,7 @@ public final class CircularIndeterminateRetreatAnimatorDelegate extends Indeterm
         }
     }
 
-    @Override // com.google.android.material.progressindicator.IndeterminateAnimatorDelegate
+    @Override
     void requestCancelAnimatorAfterCurrentCycle() {
         ObjectAnimator objectAnimator = this.completeEndAnimator;
         if (objectAnimator == null || objectAnimator.isRunning()) {
@@ -136,18 +134,18 @@ public final class CircularIndeterminateRetreatAnimatorDelegate extends Indeterm
         }
     }
 
-    @Override // com.google.android.material.progressindicator.IndeterminateAnimatorDelegate
+    @Override
     public void invalidateSpecValues() {
         updateAnimatorsDuration();
         resetPropertiesForNewStart();
     }
 
-    @Override // com.google.android.material.progressindicator.IndeterminateAnimatorDelegate
+    @Override
     public void registerAnimatorsCompleteCallback(Animatable2Compat.AnimationCallback animationCallback) {
         this.animatorCompleteCallback = animationCallback;
     }
 
-    @Override // com.google.android.material.progressindicator.IndeterminateAnimatorDelegate
+    @Override
     public void unregisterAnimatorsCompleteCallback() {
         this.animatorCompleteCallback = null;
     }
@@ -187,19 +185,18 @@ public final class CircularIndeterminateRetreatAnimatorDelegate extends Indeterm
         }
     }
 
-    @Override // com.google.android.material.progressindicator.IndeterminateAnimatorDelegate
+    @Override
     void resetPropertiesForNewStart() {
         this.indicatorColorIndexOffset = 0;
         this.activeIndicators.get(0).color = this.baseSpec.indicatorColors[0];
         this.completeEndFraction = 0.0f;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public float getAnimationFraction() {
         return this.animationFraction;
     }
 
-    @Override // com.google.android.material.progressindicator.IndeterminateAnimatorDelegate
+    @Override
     void setAnimationFraction(float f) {
         this.animationFraction = f;
         int i = (int) (f * 6000.0f);
@@ -208,12 +205,10 @@ public final class CircularIndeterminateRetreatAnimatorDelegate extends Indeterm
         this.drawable.invalidateSelf();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public float getCompleteEndFraction() {
         return this.completeEndFraction;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setCompleteEndFraction(float f) {
         this.completeEndFraction = f;
     }

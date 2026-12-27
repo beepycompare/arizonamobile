@@ -15,10 +15,7 @@ import androidx.media3.extractor.text.ttml.TtmlNode;
 import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
-import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
 import io.appmetrica.analytics.networktasks.internal.CommonUrlParts;
-import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
@@ -30,7 +27,6 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-import kotlin.text.Regex;
 import kotlin.text.StringsKt;
 import kotlinx.coroutines.BuildersKt__Builders_commonKt;
 import kotlinx.coroutines.CoroutineScope;
@@ -55,20 +51,18 @@ import ru.mrlargha.feature.mobile.presentation.page.rent_accessory.models.Mobile
 import ru.mrlargha.feature.mobile.presentation.page.rent_accessory.models.MobileRentAccessorySendItemModel;
 import ru.mrlargha.feature.mobile.presentation.page.rent_accessory.models.MobileRentAccessorySendModel;
 import ru.mrlargha.feature.mobile.presentation.page.rent_accessory.pages.MobileRentAccessoryMainPage;
-/* compiled from: MobileRentAccessoryMainAdapter.kt */
 @Metadata(d1 = {"\u0000X\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\b\u0018\u0000 #2\u0012\u0012\u0004\u0012\u00020\u0002\u0012\b\u0012\u00060\u0003R\u00020\u00000\u0001:\u0002\"#B\u0081\u0001\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012K\u0010\u0006\u001aG\u0012\u0013\u0012\u00110\b¢\u0006\f\b\t\u0012\b\b\n\u0012\u0004\b\b(\u000b\u0012\u0013\u0012\u00110\f¢\u0006\f\b\t\u0012\b\b\n\u0012\u0004\b\b(\r\u0012\u0013\u0012\u00110\u000e¢\u0006\f\b\t\u0012\b\b\n\u0012\u0004\b\b(\u000f\u0012\u0004\u0012\u00020\u00100\u0007\u0012#\u0010\u0011\u001a\u001f\u0012\u0013\u0012\u00110\u000e¢\u0006\f\b\t\u0012\b\b\n\u0012\u0004\b\b(\u0013\u0012\u0006\u0012\u0004\u0018\u00010\u00140\u0012¢\u0006\u0004\b\u0015\u0010\u0016J\u000e\u0010\u0019\u001a\u00020\u00102\u0006\u0010\u001a\u001a\u00020\u0018J\u001c\u0010\u001b\u001a\u00060\u0003R\u00020\u00002\u0006\u0010\u0004\u001a\u00020\u001c2\u0006\u0010\u001d\u001a\u00020\u000eH\u0016J\u001c\u0010\u001e\u001a\u00020\u00102\n\u0010\u001f\u001a\u00060\u0003R\u00020\u00002\u0006\u0010 \u001a\u00020\u000eH\u0016J\u0014\u0010!\u001a\u00020\u00102\n\u0010\u001f\u001a\u00060\u0003R\u00020\u0000H\u0016R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000RS\u0010\u0006\u001aG\u0012\u0013\u0012\u00110\b¢\u0006\f\b\t\u0012\b\b\n\u0012\u0004\b\b(\u000b\u0012\u0013\u0012\u00110\f¢\u0006\f\b\t\u0012\b\b\n\u0012\u0004\b\b(\r\u0012\u0013\u0012\u00110\u000e¢\u0006\f\b\t\u0012\b\b\n\u0012\u0004\b\b(\u000f\u0012\u0004\u0012\u00020\u00100\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R+\u0010\u0011\u001a\u001f\u0012\u0013\u0012\u00110\u000e¢\u0006\f\b\t\u0012\b\b\n\u0012\u0004\b\b(\u0013\u0012\u0006\u0012\u0004\u0018\u00010\u00140\u0012X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0017\u001a\u00020\u0018X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006$"}, d2 = {"Lru/mrlargha/feature/mobile/presentation/page/rent_accessory/adapters/MobileRentAccessoryMainAdapter;", "Landroidx/recyclerview/widget/ListAdapter;", "Lru/mrlargha/feature/mobile/presentation/page/rent_accessory/models/MobileRentAccessoryModel;", "Lru/mrlargha/feature/mobile/presentation/page/rent_accessory/adapters/MobileRentAccessoryMainAdapter$MainViewHolder;", "parent", "Lru/mrlargha/feature/mobile/presentation/page/rent_accessory/RentAccessoryPage;", "sendEvent", "Lkotlin/Function3;", "Lru/mrlargha/feature/mobile/presentation/MobilePHoneSendSubIds;", "Lkotlin/ParameterName;", "name", "event", "", "data", "", TtmlNode.ATTR_ID, "", "getCategory", "Lkotlin/Function1;", "categoryId", "Lru/mrlargha/feature/mobile/presentation/page/rent_accessory/models/MobileRentAccessoryCategoryModel;", "<init>", "(Lru/mrlargha/feature/mobile/presentation/page/rent_accessory/RentAccessoryPage;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function1;)V", "currentTopBar", "Lru/mrlargha/feature/mobile/presentation/page/rent_accessory/pages/MobileRentAccessoryMainPage$Companion$TopBar;", "setCurrentTopBar", "topBar", "onCreateViewHolder", "Landroid/view/ViewGroup;", "viewType", "onBindViewHolder", "holder", "position", "onViewRecycled", "MainViewHolder", "Companion", "mobile"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class MobileRentAccessoryMainAdapter extends ListAdapter<MobileRentAccessoryModel, MainViewHolder> {
     public static final Companion Companion = new Companion(null);
-    private static final MobileRentAccessoryMainAdapter$Companion$diffUtilCallback$1 diffUtilCallback = new DiffUtil.ItemCallback<MobileRentAccessoryModel>() { // from class: ru.mrlargha.feature.mobile.presentation.page.rent_accessory.adapters.MobileRentAccessoryMainAdapter$Companion$diffUtilCallback$1
-        @Override // androidx.recyclerview.widget.DiffUtil.ItemCallback
+    private static final MobileRentAccessoryMainAdapter$Companion$diffUtilCallback$1 diffUtilCallback = new DiffUtil.ItemCallback<MobileRentAccessoryModel>() {
+        @Override
         public boolean areContentsTheSame(MobileRentAccessoryModel oldItem, MobileRentAccessoryModel newItem) {
             Intrinsics.checkNotNullParameter(oldItem, "oldItem");
             Intrinsics.checkNotNullParameter(newItem, "newItem");
             return false;
         }
 
-        @Override // androidx.recyclerview.widget.DiffUtil.ItemCallback
+        @Override
         public boolean areItemsTheSame(MobileRentAccessoryModel oldItem, MobileRentAccessoryModel newItem) {
             Intrinsics.checkNotNullParameter(oldItem, "oldItem");
             Intrinsics.checkNotNullParameter(newItem, "newItem");
@@ -80,8 +74,6 @@ public final class MobileRentAccessoryMainAdapter extends ListAdapter<MobileRent
     private final RentAccessoryPage parent;
     private final Function3<MobilePHoneSendSubIds, String, Integer, Unit> sendEvent;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
     public MobileRentAccessoryMainAdapter(RentAccessoryPage parent, Function3<? super MobilePHoneSendSubIds, ? super String, ? super Integer, Unit> sendEvent, Function1<? super Integer, MobileRentAccessoryCategoryModel> getCategory) {
         super(diffUtilCallback);
         Intrinsics.checkNotNullParameter(parent, "parent");
@@ -98,18 +90,15 @@ public final class MobileRentAccessoryMainAdapter extends ListAdapter<MobileRent
         this.currentTopBar = topBar;
     }
 
-    /* compiled from: MobileRentAccessoryMainAdapter.kt */
     @Metadata(d1 = {"\u0000Z\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\t\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0005\b\u0086\u0004\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u000e\u0010\u0013\u001a\u00020\u00142\u0006\u0010\u0015\u001a\u00020\u0016J\u0006\u0010\u0017\u001a\u00020\u0014J\u0010\u0010\u0018\u001a\u00020\u00142\u0006\u0010\u0015\u001a\u00020\u0016H\u0002J\u0010\u0010\u0019\u001a\u00020\u00142\u0006\u0010\u001a\u001a\u00020\u001bH\u0002J\u0016\u0010\u001c\u001a\u00020\u00142\f\u0010\u001d\u001a\b\u0012\u0004\u0012\u00020\u001e0\u0010H\u0002J\u0017\u0010\u001f\u001a\u0004\u0018\u00010\u00142\u0006\u0010 \u001a\u00020!H\u0002¢\u0006\u0002\u0010\"J\u0010\u0010#\u001a\u00020\u00142\u0006\u0010\u0015\u001a\u00020\u0016H\u0002J\u0010\u0010$\u001a\u00020\u00142\u0006\u0010\u0015\u001a\u00020\u0016H\u0002J\u0010\u0010%\u001a\u00020\u00142\u0006\u0010\u0015\u001a\u00020\u0016H\u0002R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007R\u0016\u0010\b\u001a\n \n*\u0004\u0018\u00010\t0\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\fX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\r\u001a\u0004\u0018\u00010\u000eX\u0082\u000e¢\u0006\u0002\n\u0000R\u0019\u0010\u000f\u001a\r\u0012\t\u0012\u00070\u0011¢\u0006\u0002\b\u00120\u0010X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006&"}, d2 = {"Lru/mrlargha/feature/mobile/presentation/page/rent_accessory/adapters/MobileRentAccessoryMainAdapter$MainViewHolder;", "Landroidx/recyclerview/widget/RecyclerView$ViewHolder;", "binding", "Lru/mrlargha/feature/mobile/databinding/MobileRentAccessoryItemBinding;", "<init>", "(Lru/mrlargha/feature/mobile/presentation/page/rent_accessory/adapters/MobileRentAccessoryMainAdapter;Lru/mrlargha/feature/mobile/databinding/MobileRentAccessoryItemBinding;)V", "getBinding", "()Lru/mrlargha/feature/mobile/databinding/MobileRentAccessoryItemBinding;", "context", "Landroid/content/Context;", "kotlin.jvm.PlatformType", "scope", "Lkotlinx/coroutines/CoroutineScope;", "rentTimerJob", "Lkotlinx/coroutines/Job;", "items", "", "Lru/mrlargha/feature/mobile/databinding/MobileRentAccessoryElementItemBinding;", "Lkotlin/jvm/internal/EnhancedNullability;", "onBind", "", CommonUrlParts.MODEL, "Lru/mrlargha/feature/mobile/presentation/page/rent_accessory/models/MobileRentAccessoryModel;", "recycle", "initTopBar", "startRentTimer", "time", "", "initItems", "itemList", "Lru/mrlargha/feature/mobile/presentation/page/rent_accessory/models/MobileRentAccessoryModelItem;", "initCategory", "categoryId", "", "(I)Lkotlin/Unit;", "initDesc", "initButtons", "setupListeners", "mobile"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public final class MainViewHolder extends RecyclerView.ViewHolder {
         private final MobileRentAccessoryItemBinding binding;
         private final Context context;
         private final List<MobileRentAccessoryElementItemBinding> items;
         private Job rentTimerJob;
         private final CoroutineScope scope;
-        final /* synthetic */ MobileRentAccessoryMainAdapter this$0;
+        final MobileRentAccessoryMainAdapter this$0;
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         public MainViewHolder(MobileRentAccessoryMainAdapter mobileRentAccessoryMainAdapter, MobileRentAccessoryItemBinding binding) {
             super(binding.getRoot());
             Intrinsics.checkNotNullParameter(binding, "binding");
@@ -151,79 +140,18 @@ public final class MobileRentAccessoryMainAdapter extends ListAdapter<MobileRent
             }
         }
 
-        /* JADX WARN: Removed duplicated region for block: B:39:0x0132  */
-        /* JADX WARN: Removed duplicated region for block: B:40:0x0134  */
-        /* JADX WARN: Removed duplicated region for block: B:44:0x0170  */
-        /* JADX WARN: Removed duplicated region for block: B:46:0x0173  */
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        private final void initTopBar(MobileRentAccessoryModel mobileRentAccessoryModel) {
-            boolean z;
-            MobileRentAccessoryItemBinding mobileRentAccessoryItemBinding = this.binding;
-            MobileRentAccessoryMainAdapter mobileRentAccessoryMainAdapter = this.this$0;
-            mobileRentAccessoryItemBinding.tvNumber.setText("#" + mobileRentAccessoryModel.getListID());
-            Companion.UserPosition userPosition = mobileRentAccessoryMainAdapter.parent.getUserPosition();
-            if (userPosition != null) {
-                CustomCardView locationContainer = mobileRentAccessoryItemBinding.locationContainer;
-                Intrinsics.checkNotNullExpressionValue(locationContainer, "locationContainer");
-                locationContainer.setVisibility((mobileRentAccessoryModel.getEnterX() > FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE ? 1 : (mobileRentAccessoryModel.getEnterX() == FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE ? 0 : -1)) > 0 || (mobileRentAccessoryModel.getEnterY() > FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE ? 1 : (mobileRentAccessoryModel.getEnterY() == FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE ? 0 : -1)) > 0 || (mobileRentAccessoryModel.getEnterZ() > FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE ? 1 : (mobileRentAccessoryModel.getEnterZ() == FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE ? 0 : -1)) > 0 || mobileRentAccessoryMainAdapter.parent.getUserPosition() != null ? 0 : 8);
-                Regex regex = new Regex("\\s+");
-                ArrayList arrayList = new ArrayList();
-                for (Object obj : regex.split(StringsKt.trim((CharSequence) mobileRentAccessoryModel.getPosName()).toString(), 0)) {
-                    if (!StringsKt.isBlank((String) obj)) {
-                        arrayList.add(obj);
-                    }
-                }
-                ArrayList arrayList2 = arrayList;
-                String str = "";
-                if (arrayList2.size() >= 2) {
-                    str = CollectionsKt.joinToString$default(CollectionsKt.take(arrayList2, 2), "", null, null, 0, null, new Function1() { // from class: ru.mrlargha.feature.mobile.presentation.page.rent_accessory.adapters.MobileRentAccessoryMainAdapter$MainViewHolder$$ExternalSyntheticLambda6
-                        @Override // kotlin.jvm.functions.Function1
-                        public final Object invoke(Object obj2) {
-                            CharSequence initTopBar$lambda$0$0$1$0;
-                            initTopBar$lambda$0$0$1$0 = MobileRentAccessoryMainAdapter.MainViewHolder.initTopBar$lambda$0$0$1$0((String) obj2);
-                            return initTopBar$lambda$0$0$1$0;
-                        }
-                    }, 30, null);
-                } else {
-                    String str2 = (String) CollectionsKt.firstOrNull((List<? extends Object>) arrayList2);
-                    if (str2 != null) {
-                        str = str2;
-                    }
-                }
-                String format = String.format("%.1f", Arrays.copyOf(new Object[]{Double.valueOf(mobileRentAccessoryModel.calculateDistanceToEnter(userPosition) / 1000.0d)}, 1));
-                Intrinsics.checkNotNullExpressionValue(format, "format(...)");
-                mobileRentAccessoryItemBinding.tvLocation.setText(this.context.getString(R.string.i_km, str, format));
-            }
-            CustomCardView bizPercentContainer = mobileRentAccessoryItemBinding.bizPercentContainer;
-            Intrinsics.checkNotNullExpressionValue(bizPercentContainer, "bizPercentContainer");
-            CustomCardView customCardView = bizPercentContainer;
-            if (mobileRentAccessoryModel.getBizPercent() > 0) {
-                Context context = this.context;
-                Intrinsics.checkNotNullExpressionValue(context, "context");
-                if (mobileRentAccessoryModel.getIsMy(context)) {
-                    z = true;
-                    customCardView.setVisibility(!z ? 0 : 8);
-                    mobileRentAccessoryItemBinding.tvBizPercent.setText(this.context.getString(ru.mrlargha.commonui.R.string.i_percent, String.valueOf(mobileRentAccessoryModel.getBizPercent())));
-                    mobileRentAccessoryItemBinding.bizPercentContainer.setBackground(mobileRentAccessoryModel.getBizPercentColorBg());
-                    CustomCardView timeContainer = mobileRentAccessoryItemBinding.timeContainer;
-                    Intrinsics.checkNotNullExpressionValue(timeContainer, "timeContainer");
-                    timeContainer.setVisibility(mobileRentAccessoryModel.getRentEndUnix() > 0 ? 0 : 8);
-                    startRentTimer(mobileRentAccessoryModel.getRentEndUnix());
-                }
-            }
-            z = false;
-            customCardView.setVisibility(!z ? 0 : 8);
-            mobileRentAccessoryItemBinding.tvBizPercent.setText(this.context.getString(ru.mrlargha.commonui.R.string.i_percent, String.valueOf(mobileRentAccessoryModel.getBizPercent())));
-            mobileRentAccessoryItemBinding.bizPercentContainer.setBackground(mobileRentAccessoryModel.getBizPercentColorBg());
-            CustomCardView timeContainer2 = mobileRentAccessoryItemBinding.timeContainer;
-            Intrinsics.checkNotNullExpressionValue(timeContainer2, "timeContainer");
-            timeContainer2.setVisibility(mobileRentAccessoryModel.getRentEndUnix() > 0 ? 0 : 8);
-            startRentTimer(mobileRentAccessoryModel.getRentEndUnix());
+        private final void initTopBar(ru.mrlargha.feature.mobile.presentation.page.rent_accessory.models.MobileRentAccessoryModel r20) {
+            /*
+                Method dump skipped, instructions count: 383
+                To view this dump add '--comments-level debug' option
+            */
+            throw new UnsupportedOperationException("Method not decompiled: ru.mrlargha.feature.mobile.presentation.page.rent_accessory.adapters.MobileRentAccessoryMainAdapter.MainViewHolder.initTopBar(ru.mrlargha.feature.mobile.presentation.page.rent_accessory.models.MobileRentAccessoryModel):void");
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public static final CharSequence initTopBar$lambda$0$0$1$0(String word) {
             Intrinsics.checkNotNullParameter(word, "word");
             String valueOf = String.valueOf(StringsKt.first(word));
@@ -424,26 +352,26 @@ public final class MobileRentAccessoryMainAdapter extends ListAdapter<MobileRent
         private final void setupListeners(final MobileRentAccessoryModel mobileRentAccessoryModel) {
             MobileRentAccessoryItemBinding mobileRentAccessoryItemBinding = this.binding;
             final MobileRentAccessoryMainAdapter mobileRentAccessoryMainAdapter = this.this$0;
-            mobileRentAccessoryItemBinding.btnDeleteThree.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.mobile.presentation.page.rent_accessory.adapters.MobileRentAccessoryMainAdapter$MainViewHolder$$ExternalSyntheticLambda0
-                @Override // android.view.View.OnClickListener
+            mobileRentAccessoryItemBinding.btnDeleteThree.setOnClickListener(new View.OnClickListener() {
+                @Override
                 public final void onClick(View view) {
                     MobileRentAccessoryMainAdapter.MainViewHolder.setupListeners$lambda$0$0(MobileRentAccessoryModel.this, mobileRentAccessoryMainAdapter, view);
                 }
             });
-            mobileRentAccessoryItemBinding.btnRent.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.mobile.presentation.page.rent_accessory.adapters.MobileRentAccessoryMainAdapter$MainViewHolder$$ExternalSyntheticLambda1
-                @Override // android.view.View.OnClickListener
+            mobileRentAccessoryItemBinding.btnRent.setOnClickListener(new View.OnClickListener() {
+                @Override
                 public final void onClick(View view) {
                     MobileRentAccessoryMainAdapter.MainViewHolder.setupListeners$lambda$0$1(MobileRentAccessoryModel.this, this, mobileRentAccessoryMainAdapter, view);
                 }
             });
-            mobileRentAccessoryItemBinding.btnPass.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.mobile.presentation.page.rent_accessory.adapters.MobileRentAccessoryMainAdapter$MainViewHolder$$ExternalSyntheticLambda2
-                @Override // android.view.View.OnClickListener
+            mobileRentAccessoryItemBinding.btnPass.setOnClickListener(new View.OnClickListener() {
+                @Override
                 public final void onClick(View view) {
                     MobileRentAccessoryMainAdapter.MainViewHolder.setupListeners$lambda$0$2(MobileRentAccessoryModel.this, this, mobileRentAccessoryMainAdapter, view);
                 }
             });
-            mobileRentAccessoryItemBinding.btnDeleteTwo.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.mobile.presentation.page.rent_accessory.adapters.MobileRentAccessoryMainAdapter$MainViewHolder$$ExternalSyntheticLambda3
-                @Override // android.view.View.OnClickListener
+            mobileRentAccessoryItemBinding.btnDeleteTwo.setOnClickListener(new View.OnClickListener() {
+                @Override
                 public final void onClick(View view) {
                     MobileRentAccessoryMainAdapter.MainViewHolder.setupListeners$lambda$0$3(MobileRentAccessoryModel.this, mobileRentAccessoryMainAdapter, view);
                 }
@@ -458,8 +386,8 @@ public final class MobileRentAccessoryMainAdapter extends ListAdapter<MobileRent
                 MobileRentAccessoryModelItem mobileRentAccessoryModelItem = (MobileRentAccessoryModelItem) CollectionsKt.getOrNull(mobileRentAccessoryModel.getItems(), i);
                 if (mobileRentAccessoryModelItem != null) {
                     final MobileRentAccessorySendItemModel mobileRentAccessorySendItemModel = new MobileRentAccessorySendItemModel(mobileRentAccessoryModel.getListUID(), mobileRentAccessoryModel.getListID(), mobileRentAccessoryModel.getBizID(), mobileRentAccessoryModelItem.getSlotId());
-                    mobileRentAccessoryElementItemBinding.getRoot().setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.mobile.presentation.page.rent_accessory.adapters.MobileRentAccessoryMainAdapter$MainViewHolder$$ExternalSyntheticLambda4
-                        @Override // android.view.View.OnClickListener
+                    mobileRentAccessoryElementItemBinding.getRoot().setOnClickListener(new View.OnClickListener() {
+                        @Override
                         public final void onClick(View view) {
                             MobileRentAccessoryMainAdapter.MainViewHolder.setupListeners$lambda$0$4$0$0(MobileRentAccessoryMainAdapter.this, mobileRentAccessorySendItemModel, view);
                         }
@@ -467,51 +395,65 @@ public final class MobileRentAccessoryMainAdapter extends ListAdapter<MobileRent
                 }
                 i = i2;
             }
-            mobileRentAccessoryItemBinding.locationContainer.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.mobile.presentation.page.rent_accessory.adapters.MobileRentAccessoryMainAdapter$MainViewHolder$$ExternalSyntheticLambda5
-                @Override // android.view.View.OnClickListener
+            mobileRentAccessoryItemBinding.locationContainer.setOnClickListener(new View.OnClickListener() {
+                @Override
                 public final void onClick(View view) {
                     MobileRentAccessoryMainAdapter.MainViewHolder.setupListeners$lambda$0$5(MobileRentAccessoryModel.this, mobileRentAccessoryMainAdapter, view);
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public static final void setupListeners$lambda$0$0(MobileRentAccessoryModel mobileRentAccessoryModel, MobileRentAccessoryMainAdapter mobileRentAccessoryMainAdapter, View view) {
             MobileRentAccessorySendModel mobileRentAccessorySendModel = new MobileRentAccessorySendModel(mobileRentAccessoryModel.getListUID(), mobileRentAccessoryModel.getListID(), mobileRentAccessoryModel.getBizID());
             Log.d("TAG", "setupListeners: ");
             mobileRentAccessoryMainAdapter.sendEvent.invoke(MobilePHoneSendSubIds.RENT_ACCESSORY_DELETE, StringKt.toStringJson(mobileRentAccessorySendModel), 0);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
-        /* JADX WARN: Code restructure failed: missing block: B:10:0x003c, code lost:
-            r6.sendEvent.invoke(ru.mrlargha.feature.mobile.presentation.MobilePHoneSendSubIds.RENT_ACCESSORY_TAKE_ITEMS, ru.mrlargha.commonui.utils.StringKt.toStringJson(r7), 0);
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:11:0x0049, code lost:
-            return;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:5:0x0028, code lost:
-            if (r4.getIsMy(r0) == false) goto L8;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:9:0x003a, code lost:
-            if (r4.getIsRent(r5) != false) goto L5;
-         */
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        public static final void setupListeners$lambda$0$1(MobileRentAccessoryModel mobileRentAccessoryModel, MainViewHolder mainViewHolder, MobileRentAccessoryMainAdapter mobileRentAccessoryMainAdapter, View view) {
-            MobileRentAccessorySendModel mobileRentAccessorySendModel = new MobileRentAccessorySendModel(mobileRentAccessoryModel.getListUID(), mobileRentAccessoryModel.getListID(), mobileRentAccessoryModel.getBizID());
-            if (mobileRentAccessoryModel.getStatus() == 2) {
-                Context context = mainViewHolder.context;
-                Intrinsics.checkNotNullExpressionValue(context, "context");
-            }
-            if (mobileRentAccessoryModel.getStatus() == 3) {
-                Context context2 = mainViewHolder.context;
-                Intrinsics.checkNotNullExpressionValue(context2, "context");
-            }
-            mobileRentAccessoryMainAdapter.sendEvent.invoke(MobilePHoneSendSubIds.RENT_ACCESSORY_RENT, StringKt.toStringJson(mobileRentAccessorySendModel), 0);
+        public static final void setupListeners$lambda$0$1(ru.mrlargha.feature.mobile.presentation.page.rent_accessory.models.MobileRentAccessoryModel r4, ru.mrlargha.feature.mobile.presentation.page.rent_accessory.adapters.MobileRentAccessoryMainAdapter.MainViewHolder r5, ru.mrlargha.feature.mobile.presentation.page.rent_accessory.adapters.MobileRentAccessoryMainAdapter r6, android.view.View r7) {
+            /*
+                ru.mrlargha.feature.mobile.presentation.page.rent_accessory.models.MobileRentAccessorySendModel r7 = new ru.mrlargha.feature.mobile.presentation.page.rent_accessory.models.MobileRentAccessorySendModel
+                int r0 = r4.getListUID()
+                int r1 = r4.getListID()
+                int r2 = r4.getBizID()
+                r7.<init>(r0, r1, r2)
+                int r0 = r4.getStatus()
+                r1 = 2
+                r2 = 0
+                java.lang.Integer r2 = java.lang.Integer.valueOf(r2)
+                java.lang.String r3 = "context"
+                if (r0 != r1) goto L2a
+                android.content.Context r0 = r5.context
+                kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r0, r3)
+                boolean r0 = r4.getIsMy(r0)
+                if (r0 != 0) goto L3c
+            L2a:
+                int r0 = r4.getStatus()
+                r1 = 3
+                if (r0 != r1) goto L4a
+                android.content.Context r5 = r5.context
+                kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r5, r3)
+                boolean r4 = r4.getIsRent(r5)
+                if (r4 == 0) goto L4a
+            L3c:
+                kotlin.jvm.functions.Function3 r4 = ru.mrlargha.feature.mobile.presentation.page.rent_accessory.adapters.MobileRentAccessoryMainAdapter.access$getSendEvent$p(r6)
+                ru.mrlargha.feature.mobile.presentation.MobilePHoneSendSubIds r5 = ru.mrlargha.feature.mobile.presentation.MobilePHoneSendSubIds.RENT_ACCESSORY_TAKE_ITEMS
+                java.lang.String r6 = ru.mrlargha.commonui.utils.StringKt.toStringJson(r7)
+                r4.invoke(r5, r6, r2)
+                return
+            L4a:
+                kotlin.jvm.functions.Function3 r4 = ru.mrlargha.feature.mobile.presentation.page.rent_accessory.adapters.MobileRentAccessoryMainAdapter.access$getSendEvent$p(r6)
+                ru.mrlargha.feature.mobile.presentation.MobilePHoneSendSubIds r5 = ru.mrlargha.feature.mobile.presentation.MobilePHoneSendSubIds.RENT_ACCESSORY_RENT
+                java.lang.String r6 = ru.mrlargha.commonui.utils.StringKt.toStringJson(r7)
+                r4.invoke(r5, r6, r2)
+                return
+            */
+            throw new UnsupportedOperationException("Method not decompiled: ru.mrlargha.feature.mobile.presentation.page.rent_accessory.adapters.MobileRentAccessoryMainAdapter.MainViewHolder.setupListeners$lambda$0$1(ru.mrlargha.feature.mobile.presentation.page.rent_accessory.models.MobileRentAccessoryModel, ru.mrlargha.feature.mobile.presentation.page.rent_accessory.adapters.MobileRentAccessoryMainAdapter$MainViewHolder, ru.mrlargha.feature.mobile.presentation.page.rent_accessory.adapters.MobileRentAccessoryMainAdapter, android.view.View):void");
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public static final void setupListeners$lambda$0$2(MobileRentAccessoryModel mobileRentAccessoryModel, MainViewHolder mainViewHolder, MobileRentAccessoryMainAdapter mobileRentAccessoryMainAdapter, View view) {
             MobileRentAccessorySendModel mobileRentAccessorySendModel = new MobileRentAccessorySendModel(mobileRentAccessoryModel.getListUID(), mobileRentAccessoryModel.getListID(), mobileRentAccessoryModel.getBizID());
             if (mobileRentAccessoryModel.getStatus() == 1) {
@@ -525,23 +467,20 @@ public final class MobileRentAccessoryMainAdapter extends ListAdapter<MobileRent
             mobileRentAccessoryMainAdapter.sendEvent.invoke(MobilePHoneSendSubIds.RENT_ACCESSORY_PUBLIC, StringKt.toStringJson(mobileRentAccessorySendModel), 0);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public static final void setupListeners$lambda$0$3(MobileRentAccessoryModel mobileRentAccessoryModel, MobileRentAccessoryMainAdapter mobileRentAccessoryMainAdapter, View view) {
             mobileRentAccessoryMainAdapter.sendEvent.invoke(MobilePHoneSendSubIds.RENT_ACCESSORY_DELETE, StringKt.toStringJson(new MobileRentAccessorySendModel(mobileRentAccessoryModel.getListUID(), mobileRentAccessoryModel.getListID(), mobileRentAccessoryModel.getBizID())), 0);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public static final void setupListeners$lambda$0$4$0$0(MobileRentAccessoryMainAdapter mobileRentAccessoryMainAdapter, MobileRentAccessorySendItemModel mobileRentAccessorySendItemModel, View view) {
             mobileRentAccessoryMainAdapter.sendEvent.invoke(MobilePHoneSendSubIds.RENT_ACCESSORY_INFO, StringKt.toStringJson(mobileRentAccessorySendItemModel), 0);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public static final void setupListeners$lambda$0$5(MobileRentAccessoryModel mobileRentAccessoryModel, MobileRentAccessoryMainAdapter mobileRentAccessoryMainAdapter, View view) {
             mobileRentAccessoryMainAdapter.sendEvent.invoke(MobilePHoneSendSubIds.RENT_ACCESSORY_CLICK_LOCATION, StringKt.toStringJson(new MobileRentAccessorySendModel(mobileRentAccessoryModel.getListUID(), mobileRentAccessoryModel.getListID(), mobileRentAccessoryModel.getBizID())), 0);
         }
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public MainViewHolder onCreateViewHolder(ViewGroup parent, int i) {
         Intrinsics.checkNotNullParameter(parent, "parent");
         MobileRentAccessoryItemBinding inflate = MobileRentAccessoryItemBinding.inflate(LayoutInflater.from(parent.getContext()), parent, false);
@@ -549,7 +488,7 @@ public final class MobileRentAccessoryMainAdapter extends ListAdapter<MobileRent
         return new MainViewHolder(this, inflate);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public void onBindViewHolder(MainViewHolder holder, int i) {
         Intrinsics.checkNotNullParameter(holder, "holder");
         MobileRentAccessoryModel mobileRentAccessoryModel = getCurrentList().get(i);
@@ -557,33 +496,29 @@ public final class MobileRentAccessoryMainAdapter extends ListAdapter<MobileRent
         holder.onBind(mobileRentAccessoryModel);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public void onViewRecycled(MainViewHolder holder) {
         Intrinsics.checkNotNullParameter(holder, "holder");
         holder.recycle();
         super.onViewRecycled((MobileRentAccessoryMainAdapter) holder);
     }
 
-    /* compiled from: MobileRentAccessoryMainAdapter.kt */
     @Metadata(d1 = {"\u0000\u0013\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\b\u0004*\u0001\u0005\b\u0086\u0003\u0018\u00002\u00020\u0001:\u0001\u0007B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u0010\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0004\n\u0002\u0010\u0006¨\u0006\b"}, d2 = {"Lru/mrlargha/feature/mobile/presentation/page/rent_accessory/adapters/MobileRentAccessoryMainAdapter$Companion;", "", "<init>", "()V", "diffUtilCallback", "ru/mrlargha/feature/mobile/presentation/page/rent_accessory/adapters/MobileRentAccessoryMainAdapter$Companion$diffUtilCallback$1", "Lru/mrlargha/feature/mobile/presentation/page/rent_accessory/adapters/MobileRentAccessoryMainAdapter$Companion$diffUtilCallback$1;", "UserPosition", "mobile"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
         private Companion() {
         }
 
-        /* compiled from: MobileRentAccessoryMainAdapter.kt */
         @Metadata(d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0006\n\u0002\b\r\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u00002\u00020\u0001B\u001f\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0003¢\u0006\u0004\b\u0006\u0010\u0007J\t\u0010\f\u001a\u00020\u0003HÆ\u0003J\t\u0010\r\u001a\u00020\u0003HÆ\u0003J\t\u0010\u000e\u001a\u00020\u0003HÆ\u0003J'\u0010\u000f\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u0003HÆ\u0001J\u0014\u0010\u0010\u001a\u00020\u00112\b\u0010\u0012\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010\u0013\u001a\u00020\u0014HÖ\u0081\u0004J\n\u0010\u0015\u001a\u00020\u0016HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\tR\u0011\u0010\u0005\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\t¨\u0006\u0017"}, d2 = {"Lru/mrlargha/feature/mobile/presentation/page/rent_accessory/adapters/MobileRentAccessoryMainAdapter$Companion$UserPosition;", "", "x", "", "y", "z", "<init>", "(DDD)V", "getX", "()D", "getY", "getZ", "component1", "component2", "component3", "copy", "equals", "", "other", "hashCode", "", "toString", "", "mobile"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes6.dex */
         public static final class UserPosition {
             private final double x;
             private final double y;
             private final double z;
 
-            public static /* synthetic */ UserPosition copy$default(UserPosition userPosition, double d, double d2, double d3, int i, Object obj) {
+            public static UserPosition copy$default(UserPosition userPosition, double d, double d2, double d3, int i, Object obj) {
                 if ((i & 1) != 0) {
                     d = userPosition.x;
                 }

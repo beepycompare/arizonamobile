@@ -61,9 +61,7 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlinx.coroutines.BuildersKt__Builders_commonKt;
 import kotlinx.coroutines.CoroutineScope;
 import okhttp3.internal.ws.WebSocketProtocol;
-/* compiled from: LookaheadAnimationVisualDebugHelper.kt */
 @Metadata(d1 = {"\u0000\u0082\u0001\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0010\u0007\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\b\u000e\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\b\n\u0002\b\u000e\n\u0002\u0018\u0002\n\u0002\b\u0005\b\u0001\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0015\u0010%\u001a\u00020&2\u0006\u0010'\u001a\u00020(H\u0000¢\u0006\u0002\b)J\u0015\u0010*\u001a\u00020&2\u0006\u0010'\u001a\u00020(H\u0000¢\u0006\u0002\b+J\u001f\u0010,\u001a\u00020&2\u0006\u0010-\u001a\u00020\f2\u0006\u0010.\u001a\u00020\u0013H\u0000¢\u0006\u0004\b/\u00100J\u0011\u00101\u001a\u00020&*\u000202H\u0000¢\u0006\u0002\b3J\u001b\u00104\u001a\u00020&*\u0002022\u0006\u00105\u001a\u00020!H\u0000¢\u0006\u0004\b6\u00107J\u0017\u00108\u001a\u00020!2\u0006\u00109\u001a\u00020\u0001H\u0000¢\u0006\u0004\b:\u0010;J?\u0010<\u001a\u00020&*\u0002022\u0006\u0010=\u001a\u00020!2\u0006\u0010>\u001a\u00020\n2\u0006\u0010?\u001a\u00020\u00062\u0006\u00109\u001a\u00020\u00012\n\b\u0002\u0010@\u001a\u0004\u0018\u00010AH\u0000¢\u0006\u0004\bB\u0010CJ_\u0010D\u001a\u00020&*\u0002022\u0006\u0010=\u001a\u00020!2\u0006\u0010E\u001a\u00020\f2\u0006\u0010F\u001a\u00020G2\u0006\u0010H\u001a\u00020I2\u0006\u0010J\u001a\u00020\f2\u0006\u0010>\u001a\u00020\n2\u0006\u0010?\u001a\u00020\u00062\u0006\u00109\u001a\u00020\u00012\n\b\u0002\u0010@\u001a\u0004\u0018\u00010AH\u0000¢\u0006\u0004\bK\u0010LJC\u0010M\u001a\u00020&*\u0002022\u0006\u0010N\u001a\u00020!2\u0006\u0010>\u001a\u00020\n2\u0006\u00109\u001a\u00020\u00012\u0006\u0010O\u001a\u00020P2\u0006\u0010@\u001a\u00020A2\u0006\u0010?\u001a\u00020\u0006H\u0000¢\u0006\u0004\bQ\u0010RJ;\u0010S\u001a\u00020&*\u0002022\u0006\u0010T\u001a\u00020!2\u0006\u0010>\u001a\u00020\n2\u0006\u00109\u001a\u00020\u00012\u0006\u0010@\u001a\u00020A2\u0006\u0010?\u001a\u00020\u0006H\u0000¢\u0006\u0004\bU\u0010VJ\u0017\u0010W\u001a\u00020\f2\u0006\u0010X\u001a\u00020\u0006H\u0002¢\u0006\u0004\bY\u0010ZJ\u0010\u0010[\u001a\u00020&2\u0006\u0010\\\u001a\u00020\u0006H\u0002J5\u0010]\u001a\u00020&2\f\u0010^\u001a\b\u0012\u0004\u0012\u00020I0_2\u0006\u0010`\u001a\u00020I2\u0006\u0010a\u001a\u00020I2\b\b\u0002\u0010b\u001a\u00020IH\u0000¢\u0006\u0002\bcR\u001a\u0010\u0004\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u00070\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\b\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u00070\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\nX\u0082\u000e¢\u0006\u0002\n\u0000R\u001c\u0010\u000b\u001a\u00020\fX\u0086\u000e¢\u0006\u0010\n\u0002\u0010\u0011\u001a\u0004\b\r\u0010\u000e\"\u0004\b\u000f\u0010\u0010R\u001c\u0010\u0012\u001a\u00020\u0013X\u0086\u000e¢\u0006\u0010\n\u0002\u0010\u0011\u001a\u0004\b\u0014\u0010\u000e\"\u0004\b\u0015\u0010\u0010R\u001c\u0010\u0016\u001a\u00020\fX\u0086\u000e¢\u0006\u0010\n\u0002\u0010\u0011\u001a\u0004\b\u0017\u0010\u000e\"\u0004\b\u0018\u0010\u0010R\u0011\u0010\u0019\u001a\u00020\u001a¢\u0006\b\n\u0000\u001a\u0004\b\u001b\u0010\u001cR\u0011\u0010\u001d\u001a\u00020\u001a¢\u0006\b\n\u0000\u001a\u0004\b\u001e\u0010\u001cR\u001d\u0010\u001f\u001a\b\u0012\u0004\u0012\u00020!0 ¢\u0006\u000e\n\u0000\u0012\u0004\b\"\u0010\u0003\u001a\u0004\b#\u0010$¨\u0006d"}, d2 = {"Landroidx/compose/animation/LookaheadAnimationVisualDebugHelper;", "", "<init>", "()V", "reverseProgress", "Landroidx/compose/animation/core/Animatable;", "", "Landroidx/compose/animation/core/AnimationVector1D;", "restartProgress", "isProgressAnimationRunning", "", "sharedTransitionScopeOffset", "Landroidx/compose/ui/geometry/Offset;", "getSharedTransitionScopeOffset-F1C5BW0", "()J", "setSharedTransitionScopeOffset-k-4lQ0M", "(J)V", "J", "sharedTransitionScopeSize", "Landroidx/compose/ui/unit/IntSize;", "getSharedTransitionScopeSize-YbymL2g", "setSharedTransitionScopeSize-ozmzZPI", "debugOffset", "getDebugOffset-F1C5BW0", "setDebugOffset-k-4lQ0M", "debugPath", "Landroidx/compose/ui/graphics/Path;", "getDebugPath", "()Landroidx/compose/ui/graphics/Path;", "centerPath", "getCenterPath", "colors", "", "Landroidx/compose/ui/graphics/Color;", "getColors$annotations", "getColors", "()Ljava/util/List;", "onAttach", "", "coroutineScope", "Lkotlinx/coroutines/CoroutineScope;", "onAttach$animation", "onDetach", "onDetach$animation", "updateDrawingCoordinates", "offsetInSharedTransitionScope", "sizeOfSharedTransitionScope", "updateDrawingCoordinates-CowoxoA$animation", "(JJ)V", "drawGlobalVisualizations", "Landroidx/compose/ui/graphics/drawscope/ContentDrawScope;", "drawGlobalVisualizations$animation", "drawOverlay", "overlayColor", "drawOverlay-4WTKRHQ$animation", "(Landroidx/compose/ui/graphics/drawscope/ContentDrawScope;J)V", "chooseColor", "key", "chooseColor-vNxB06k$animation", "(Ljava/lang/Object;)J", "drawInactiveVisualizations", "animationColor", "isShowKeyLabelEnabled", "strokeWidth", "textMeasurer", "Landroidx/compose/ui/text/TextMeasurer;", "drawInactiveVisualizations-3IgeMak$animation", "(Landroidx/compose/ui/graphics/drawscope/ContentDrawScope;JZFLjava/lang/Object;Landroidx/compose/ui/text/TextMeasurer;)V", "drawLocalVisualizations", "targetOffset", "targetSize", "Landroidx/compose/ui/geometry/Size;", "currentRect", "Landroidx/compose/ui/geometry/Rect;", TtmlNode.CENTER, "drawLocalVisualizations-0XenJco$animation", "(Landroidx/compose/ui/graphics/drawscope/ContentDrawScope;JJJLandroidx/compose/ui/geometry/Rect;JZFLjava/lang/Object;Landroidx/compose/ui/text/TextMeasurer;)V", "drawMultipleMatchesElement", "multipleMatchesColor", "numMatches", "", "drawMultipleMatchesElement-sW7UJKQ$animation", "(Landroidx/compose/ui/graphics/drawscope/ContentDrawScope;JZLjava/lang/Object;ILandroidx/compose/ui/text/TextMeasurer;F)V", "drawUnmatchedElement", "unmatchedColor", "drawUnmatchedElement-3IgeMak$animation", "(Landroidx/compose/ui/graphics/drawscope/ContentDrawScope;JZLjava/lang/Object;Landroidx/compose/ui/text/TextMeasurer;F)V", "findPositionAlongPerimeter", "distanceTraveled", "findPositionAlongPerimeter-tuRUvjQ", "(F)J", "calculatePathCenter", "diamondWidth", "calculatePath", "spec", "Landroidx/compose/animation/core/FiniteAnimationSpec;", UpdateServiceContract.BundleKey.CURRENT, TypedValues.AttributesType.S_TARGET, "initialVelocity", "calculatePath$animation", "animation"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class LookaheadAnimationVisualDebugHelper {
     public static final int $stable = 8;
     private boolean isProgressAnimationRunning;
@@ -76,35 +74,29 @@ public final class LookaheadAnimationVisualDebugHelper {
     private final Path centerPath = AndroidPath_androidKt.Path();
     private final List<Color> colors = CollectionsKt.listOf((Object[]) new Color[]{Color.m5338boximpl(ColorKt.Color(4293542709L)), Color.m5338boximpl(ColorKt.Color(4294086695L)), Color.m5338boximpl(ColorKt.Color(4291905755L)), Color.m5338boximpl(ColorKt.Color(4282549748L)), Color.m5338boximpl(ColorKt.Color(4282038458L))});
 
-    public static /* synthetic */ void getColors$annotations() {
+    public static void getColors$annotations() {
     }
 
-    /* renamed from: getSharedTransitionScopeOffset-F1C5BW0  reason: not valid java name */
     public final long m129getSharedTransitionScopeOffsetF1C5BW0() {
         return this.sharedTransitionScopeOffset;
     }
 
-    /* renamed from: setSharedTransitionScopeOffset-k-4lQ0M  reason: not valid java name */
     public final void m132setSharedTransitionScopeOffsetk4lQ0M(long j) {
         this.sharedTransitionScopeOffset = j;
     }
 
-    /* renamed from: getSharedTransitionScopeSize-YbymL2g  reason: not valid java name */
     public final long m130getSharedTransitionScopeSizeYbymL2g() {
         return this.sharedTransitionScopeSize;
     }
 
-    /* renamed from: setSharedTransitionScopeSize-ozmzZPI  reason: not valid java name */
     public final void m133setSharedTransitionScopeSizeozmzZPI(long j) {
         this.sharedTransitionScopeSize = j;
     }
 
-    /* renamed from: getDebugOffset-F1C5BW0  reason: not valid java name */
     public final long m128getDebugOffsetF1C5BW0() {
         return this.debugOffset;
     }
 
-    /* renamed from: setDebugOffset-k-4lQ0M  reason: not valid java name */
     public final void m131setDebugOffsetk4lQ0M(long j) {
         this.debugOffset = j;
     }
@@ -137,7 +129,6 @@ public final class LookaheadAnimationVisualDebugHelper {
         }
     }
 
-    /* renamed from: updateDrawingCoordinates-CowoxoA$animation  reason: not valid java name */
     public final void m134updateDrawingCoordinatesCowoxoA$animation(long j, long j2) {
         this.sharedTransitionScopeOffset = j;
         this.sharedTransitionScopeSize = j2;
@@ -158,12 +149,10 @@ public final class LookaheadAnimationVisualDebugHelper {
         canvas.restore();
     }
 
-    /* renamed from: drawOverlay-4WTKRHQ$animation  reason: not valid java name */
     public final void m126drawOverlay4WTKRHQ$animation(ContentDrawScope contentDrawScope, long j) {
         DrawScope.m5916drawRectnJ9OG0$default(contentDrawScope, j, 0L, 0L, 0.0f, null, null, 0, WebSocketProtocol.PAYLOAD_SHORT, null);
     }
 
-    /* renamed from: chooseColor-vNxB06k$animation  reason: not valid java name */
     public final long m122chooseColorvNxB06k$animation(Object obj) {
         if (LookaheadAnimationVisualDebugHelperKt.access$getKeyToColor$p().contains(obj)) {
             V v = LookaheadAnimationVisualDebugHelperKt.access$getKeyToColor$p().get(obj);
@@ -179,7 +168,6 @@ public final class LookaheadAnimationVisualDebugHelper {
         return m5358unboximpl;
     }
 
-    /* renamed from: drawInactiveVisualizations-3IgeMak$animation  reason: not valid java name */
     public final void m123drawInactiveVisualizations3IgeMak$animation(ContentDrawScope contentDrawScope, long j, boolean z, float f, Object obj, TextMeasurer textMeasurer) {
         float f2 = f * 2.0f;
         long j2 = j;
@@ -195,7 +183,6 @@ public final class LookaheadAnimationVisualDebugHelper {
         TextPainterKt.m7594drawTextd8rzKo$default(contentDrawScope2, TextMeasurer.m7581measurewNUYSr0$default(textMeasurer, obj.toString(), new TextStyle(j2, TextUnitKt.getSp(18), (FontWeight) null, (FontStyle) null, (FontSynthesis) null, (FontFamily) null, (String) null, 0L, (BaselineShift) null, (TextGeometricTransform) null, (LocaleList) null, Color.m5347copywmQWz5c$default(Color.Companion.m5385getWhite0d7_KjU(), 0.6f, 0.0f, 0.0f, 0.0f, 14, null), (TextDecoration) null, (Shadow) null, (DrawStyle) null, 0, 0, 0L, (TextIndent) null, (PlatformTextStyle) null, (LineHeightStyle) null, 0, 0, (TextMotion) null, 16775164, (DefaultConstructorMarker) null), 0, false, 0, 0L, null, null, null, false, 1020, null), 0L, Offset.m5095constructorimpl((Float.floatToRawIntBits(10.0f) << 32) | (Float.floatToRawIntBits(10.0f) & 4294967295L)), 0.0f, null, null, null, 0, 250, null);
     }
 
-    /* renamed from: drawLocalVisualizations-0XenJco$animation  reason: not valid java name */
     public final void m124drawLocalVisualizations0XenJco$animation(ContentDrawScope contentDrawScope, long j, long j2, long j3, Rect rect, long j4, boolean z, float f, Object obj, TextMeasurer textMeasurer) {
         ContentDrawScope contentDrawScope2;
         float f2;
@@ -325,7 +312,6 @@ public final class LookaheadAnimationVisualDebugHelper {
         }
     }
 
-    /* renamed from: drawMultipleMatchesElement-sW7UJKQ$animation  reason: not valid java name */
     public final void m125drawMultipleMatchesElementsW7UJKQ$animation(ContentDrawScope contentDrawScope, long j, boolean z, Object obj, int i, TextMeasurer textMeasurer, float f) {
         String str;
         ContentDrawScope contentDrawScope2 = contentDrawScope;
@@ -365,7 +351,6 @@ public final class LookaheadAnimationVisualDebugHelper {
         }
     }
 
-    /* renamed from: drawUnmatchedElement-3IgeMak$animation  reason: not valid java name */
     public final void m127drawUnmatchedElement3IgeMak$animation(ContentDrawScope contentDrawScope, long j, boolean z, Object obj, TextMeasurer textMeasurer, float f) {
         long j2;
         long j3;
@@ -416,7 +401,6 @@ public final class LookaheadAnimationVisualDebugHelper {
         }
     }
 
-    /* renamed from: findPositionAlongPerimeter-tuRUvjQ  reason: not valid java name */
     private final long m121findPositionAlongPerimetertuRUvjQ(float f) {
         float f2;
         long j = this.sharedTransitionScopeSize;
@@ -480,7 +464,7 @@ public final class LookaheadAnimationVisualDebugHelper {
         }
     }
 
-    public static /* synthetic */ void calculatePath$animation$default(LookaheadAnimationVisualDebugHelper lookaheadAnimationVisualDebugHelper, FiniteAnimationSpec finiteAnimationSpec, Rect rect, Rect rect2, Rect rect3, int i, Object obj) {
+    public static void calculatePath$animation$default(LookaheadAnimationVisualDebugHelper lookaheadAnimationVisualDebugHelper, FiniteAnimationSpec finiteAnimationSpec, Rect rect, Rect rect2, Rect rect3, int i, Object obj) {
         if ((i & 8) != 0) {
             rect3 = RectKt.m5142Rect3MmeM6k(Offset.m5095constructorimpl((Float.floatToRawIntBits(0.0f) << 32) | (Float.floatToRawIntBits(0.0f) & 4294967295L)), 0.0f);
         }

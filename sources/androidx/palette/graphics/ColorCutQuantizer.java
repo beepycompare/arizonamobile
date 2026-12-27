@@ -10,9 +10,7 @@ import java.util.Collection;
 import java.util.Comparator;
 import java.util.List;
 import java.util.PriorityQueue;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes3.dex */
-public final class ColorCutQuantizer {
+final class ColorCutQuantizer {
     static final int COMPONENT_BLUE = -1;
     static final int COMPONENT_GREEN = -2;
     static final int COMPONENT_RED = -3;
@@ -20,8 +18,8 @@ public final class ColorCutQuantizer {
     private static final boolean LOG_TIMINGS = false;
     private static final int QUANTIZE_WORD_MASK = 31;
     private static final int QUANTIZE_WORD_WIDTH = 5;
-    private static final Comparator<Vbox> VBOX_COMPARATOR_VOLUME = new Comparator<Vbox>() { // from class: androidx.palette.graphics.ColorCutQuantizer.1
-        @Override // java.util.Comparator
+    private static final Comparator<Vbox> VBOX_COMPARATOR_VOLUME = new Comparator<Vbox>() {
+        @Override
         public int compare(Vbox vbox, Vbox vbox2) {
             return vbox2.getVolume() - vbox.getVolume();
         }
@@ -49,8 +47,7 @@ public final class ColorCutQuantizer {
         return (i >> 10) & 31;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ColorCutQuantizer(int[] iArr, int i, Palette.Filter[] filterArr) {
+    ColorCutQuantizer(int[] iArr, int i, Palette.Filter[] filterArr) {
         this.mFilters = filterArr;
         int[] iArr2 = new int[32768];
         this.mHistogram = iArr2;
@@ -88,8 +85,7 @@ public final class ColorCutQuantizer {
         this.mQuantizedColors = quantizePixels(i);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public List<Palette.Swatch> getQuantizedColors() {
+    List<Palette.Swatch> getQuantizedColors() {
         return this.mQuantizedColors;
     }
 
@@ -119,9 +115,7 @@ public final class ColorCutQuantizer {
         return arrayList;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public class Vbox {
+    private class Vbox {
         private int mLowerIndex;
         private int mMaxBlue;
         private int mMaxGreen;

@@ -21,9 +21,7 @@ import androidx.compose.ui.unit.Dp;
 import androidx.compose.ui.unit.TextUnitKt;
 import kotlin.Metadata;
 import kotlin.jvm.internal.DefaultConstructorMarker;
-/* compiled from: ContextMenuUi.kt */
 @Metadata(d1 = {"\u0000B\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\f\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u000e\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\bÁ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0015\u00101\u001a\u0002022\u0006\u00103\u001a\u000204¢\u0006\u0004\b5\u00106R\u0013\u0010\u0004\u001a\u00020\u0005¢\u0006\n\n\u0002\u0010\b\u001a\u0004\b\u0006\u0010\u0007R\u0013\u0010\t\u001a\u00020\u0005¢\u0006\n\n\u0002\u0010\b\u001a\u0004\b\n\u0010\u0007R\u0013\u0010\u000b\u001a\u00020\u0005¢\u0006\n\n\u0002\u0010\b\u001a\u0004\b\f\u0010\u0007R\u0013\u0010\r\u001a\u00020\u0005¢\u0006\n\n\u0002\u0010\b\u001a\u0004\b\u000e\u0010\u0007R\u0013\u0010\u000f\u001a\u00020\u0005¢\u0006\n\n\u0002\u0010\b\u001a\u0004\b\u0010\u0010\u0007R\u0011\u0010\u0011\u001a\u00020\u0012¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0014R\u0013\u0010\u0015\u001a\u00020\u0016¢\u0006\n\n\u0002\u0010\u0019\u001a\u0004\b\u0017\u0010\u0018R\u0013\u0010\u001a\u001a\u00020\u0005¢\u0006\n\n\u0002\u0010\b\u001a\u0004\b\u001b\u0010\u0007R\u0013\u0010\u001c\u001a\u00020\u0005¢\u0006\n\n\u0002\u0010\b\u001a\u0004\b\u001d\u0010\u0007R\u0013\u0010\u001e\u001a\u00020\u0005¢\u0006\n\n\u0002\u0010\b\u001a\u0004\b\u001f\u0010\u0007R\u0013\u0010 \u001a\u00020\u0005¢\u0006\n\n\u0002\u0010\b\u001a\u0004\b!\u0010\u0007R\u0013\u0010\"\u001a\u00020\u0005¢\u0006\n\n\u0002\u0010\b\u001a\u0004\b#\u0010\u0007R\u0013\u0010$\u001a\u00020%¢\u0006\n\n\u0002\u0010(\u001a\u0004\b&\u0010'R\u0011\u0010)\u001a\u00020*¢\u0006\b\n\u0000\u001a\u0004\b+\u0010,R\u0013\u0010-\u001a\u00020%¢\u0006\n\n\u0002\u0010(\u001a\u0004\b.\u0010'R\u0013\u0010/\u001a\u00020%¢\u0006\n\n\u0002\u0010(\u001a\u0004\b0\u0010'¨\u00067"}, d2 = {"Landroidx/compose/foundation/contextmenu/ContextMenuSpec;", "", "<init>", "()V", "ContainerWidthMin", "Landroidx/compose/ui/unit/Dp;", "getContainerWidthMin-D9Ej5fM", "()F", "F", "ContainerWidthMax", "getContainerWidthMax-D9Ej5fM", "ListItemHeight", "getListItemHeight-D9Ej5fM", "MenuContainerElevation", "getMenuContainerElevation-D9Ej5fM", "CornerRadius", "getCornerRadius-D9Ej5fM", "LabelVerticalTextAlignment", "Landroidx/compose/ui/Alignment$Vertical;", "getLabelVerticalTextAlignment", "()Landroidx/compose/ui/Alignment$Vertical;", "LabelHorizontalTextAlignment", "Landroidx/compose/ui/text/style/TextAlign;", "getLabelHorizontalTextAlignment-e0LSkKk", "()I", "I", "HorizontalPadding", "getHorizontalPadding-D9Ej5fM", "VerticalPadding", "getVerticalPadding-D9Ej5fM", "IconSize", "getIconSize-D9Ej5fM", "DividerHeight", "getDividerHeight-D9Ej5fM", "DividerVerticalPadding", "getDividerVerticalPadding-D9Ej5fM", "FontSize", "Landroidx/compose/ui/unit/TextUnit;", "getFontSize-XSAIIZE", "()J", "J", "FontWeight", "Landroidx/compose/ui/text/font/FontWeight;", "getFontWeight", "()Landroidx/compose/ui/text/font/FontWeight;", "LineHeight", "getLineHeight-XSAIIZE", "LetterSpacing", "getLetterSpacing-XSAIIZE", "textStyle", "Landroidx/compose/ui/text/TextStyle;", "color", "Landroidx/compose/ui/graphics/Color;", "textStyle-8_81llA", "(J)Landroidx/compose/ui/text/TextStyle;", "foundation"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class ContextMenuSpec {
     public static final int $stable = 0;
     public static final ContextMenuSpec INSTANCE = new ContextMenuSpec();
@@ -47,27 +45,22 @@ public final class ContextMenuSpec {
     private ContextMenuSpec() {
     }
 
-    /* renamed from: getContainerWidthMin-D9Ej5fM  reason: not valid java name */
     public final float m403getContainerWidthMinD9Ej5fM() {
         return ContainerWidthMin;
     }
 
-    /* renamed from: getContainerWidthMax-D9Ej5fM  reason: not valid java name */
     public final float m402getContainerWidthMaxD9Ej5fM() {
         return ContainerWidthMax;
     }
 
-    /* renamed from: getListItemHeight-D9Ej5fM  reason: not valid java name */
     public final float m413getListItemHeightD9Ej5fM() {
         return ListItemHeight;
     }
 
-    /* renamed from: getMenuContainerElevation-D9Ej5fM  reason: not valid java name */
     public final float m414getMenuContainerElevationD9Ej5fM() {
         return MenuContainerElevation;
     }
 
-    /* renamed from: getCornerRadius-D9Ej5fM  reason: not valid java name */
     public final float m404getCornerRadiusD9Ej5fM() {
         return CornerRadius;
     }
@@ -76,37 +69,30 @@ public final class ContextMenuSpec {
         return LabelVerticalTextAlignment;
     }
 
-    /* renamed from: getLabelHorizontalTextAlignment-e0LSkKk  reason: not valid java name */
     public final int m410getLabelHorizontalTextAlignmente0LSkKk() {
         return LabelHorizontalTextAlignment;
     }
 
-    /* renamed from: getHorizontalPadding-D9Ej5fM  reason: not valid java name */
     public final float m408getHorizontalPaddingD9Ej5fM() {
         return HorizontalPadding;
     }
 
-    /* renamed from: getVerticalPadding-D9Ej5fM  reason: not valid java name */
     public final float m415getVerticalPaddingD9Ej5fM() {
         return VerticalPadding;
     }
 
-    /* renamed from: getIconSize-D9Ej5fM  reason: not valid java name */
     public final float m409getIconSizeD9Ej5fM() {
         return IconSize;
     }
 
-    /* renamed from: getDividerHeight-D9Ej5fM  reason: not valid java name */
     public final float m405getDividerHeightD9Ej5fM() {
         return DividerHeight;
     }
 
-    /* renamed from: getDividerVerticalPadding-D9Ej5fM  reason: not valid java name */
     public final float m406getDividerVerticalPaddingD9Ej5fM() {
         return DividerVerticalPadding;
     }
 
-    /* renamed from: getFontSize-XSAIIZE  reason: not valid java name */
     public final long m407getFontSizeXSAIIZE() {
         return FontSize;
     }
@@ -115,17 +101,14 @@ public final class ContextMenuSpec {
         return FontWeight;
     }
 
-    /* renamed from: getLineHeight-XSAIIZE  reason: not valid java name */
     public final long m412getLineHeightXSAIIZE() {
         return LineHeight;
     }
 
-    /* renamed from: getLetterSpacing-XSAIIZE  reason: not valid java name */
     public final long m411getLetterSpacingXSAIIZE() {
         return LetterSpacing;
     }
 
-    /* renamed from: textStyle-8_81llA  reason: not valid java name */
     public final TextStyle m416textStyle8_81llA(long j) {
         int i = LabelHorizontalTextAlignment;
         return new TextStyle(j, FontSize, FontWeight, (FontStyle) null, (FontSynthesis) null, (FontFamily) null, (String) null, LetterSpacing, (BaselineShift) null, (TextGeometricTransform) null, (LocaleList) null, 0L, (TextDecoration) null, (Shadow) null, (DrawStyle) null, i, 0, LineHeight, (TextIndent) null, (PlatformTextStyle) null, (LineHeightStyle) null, 0, 0, (TextMotion) null, 16613240, (DefaultConstructorMarker) null);

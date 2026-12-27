@@ -10,7 +10,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.arizonagames.feature.arizona.bank.R;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-/* loaded from: classes3.dex */
 public final class BankPaymentConfirmationModalBinding implements ViewBinding {
     public final TextView bankPaymentConfirmationAmount1;
     public final TextView bankPaymentConfirmationAmount2;
@@ -42,7 +41,7 @@ public final class BankPaymentConfirmationModalBinding implements ViewBinding {
         this.bankPaymentConfirmationTitle = textView6;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

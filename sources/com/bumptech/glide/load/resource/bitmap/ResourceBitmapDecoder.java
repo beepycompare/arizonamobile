@@ -8,7 +8,6 @@ import com.bumptech.glide.load.ResourceDecoder;
 import com.bumptech.glide.load.engine.Resource;
 import com.bumptech.glide.load.engine.bitmap_recycle.BitmapPool;
 import com.bumptech.glide.load.resource.drawable.ResourceDrawableDecoder;
-/* loaded from: classes4.dex */
 public class ResourceBitmapDecoder implements ResourceDecoder<Uri, Bitmap> {
     private final BitmapPool bitmapPool;
     private final ResourceDrawableDecoder drawableDecoder;
@@ -18,12 +17,12 @@ public class ResourceBitmapDecoder implements ResourceDecoder<Uri, Bitmap> {
         this.bitmapPool = bitmapPool;
     }
 
-    @Override // com.bumptech.glide.load.ResourceDecoder
+    @Override
     public boolean handles(Uri uri, Options options) {
         return "android.resource".equals(uri.getScheme());
     }
 
-    @Override // com.bumptech.glide.load.ResourceDecoder
+    @Override
     public Resource<Bitmap> decode(Uri uri, int i, int i2, Options options) {
         Resource<Drawable> decode = this.drawableDecoder.decode(uri, i, i2, options);
         if (decode == null) {

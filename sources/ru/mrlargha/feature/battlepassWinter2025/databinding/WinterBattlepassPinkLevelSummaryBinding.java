@@ -10,7 +10,6 @@ import androidx.viewbinding.ViewBindings;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
 import ru.mrlargha.feature.battlepassWinter2025.R;
-/* loaded from: classes6.dex */
 public final class WinterBattlepassPinkLevelSummaryBinding implements ViewBinding {
     public final CustomCardView buyLevelsButton;
     public final LinearProgressIndicator experienceProgress;
@@ -28,7 +27,7 @@ public final class WinterBattlepassPinkLevelSummaryBinding implements ViewBindin
         this.levelText = textView2;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

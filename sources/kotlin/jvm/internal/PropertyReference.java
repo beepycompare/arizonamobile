@@ -2,7 +2,6 @@ package kotlin.jvm.internal;
 
 import kotlin.reflect.KCallable;
 import kotlin.reflect.KProperty;
-/* loaded from: classes5.dex */
 public abstract class PropertyReference extends CallableReference implements KProperty {
     private final boolean syntheticJavaProperty;
 
@@ -20,8 +19,7 @@ public abstract class PropertyReference extends CallableReference implements KPr
         this.syntheticJavaProperty = (i & 2) == 2;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // kotlin.jvm.internal.CallableReference
+    @Override
     public KProperty getReflected() {
         if (this.syntheticJavaProperty) {
             throw new UnsupportedOperationException("Kotlin reflection is not yet supported for synthetic Java properties. Please follow/upvote https://youtrack.jetbrains.com/issue/KT-55980");
@@ -29,17 +27,17 @@ public abstract class PropertyReference extends CallableReference implements KPr
         return (KProperty) super.getReflected();
     }
 
-    @Override // kotlin.jvm.internal.CallableReference
+    @Override
     public KCallable compute() {
         return this.syntheticJavaProperty ? this : super.compute();
     }
 
-    @Override // kotlin.reflect.KProperty
+    @Override
     public boolean isLateinit() {
         return getReflected().isLateinit();
     }
 
-    @Override // kotlin.reflect.KProperty
+    @Override
     public boolean isConst() {
         return getReflected().isConst();
     }

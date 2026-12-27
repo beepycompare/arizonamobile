@@ -2,18 +2,14 @@ package com.google.android.gms.measurement.internal;
 
 import com.google.android.gms.common.wrappers.PackageManagerWrapper;
 import com.google.android.gms.common.wrappers.Wrappers;
-/* compiled from: com.google.android.gms:play-services-measurement@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzhk {
     final zzic zza;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzhk(zzpg zzpgVar) {
+    zzhk(zzpg zzpgVar) {
         this.zza = zzpgVar.zzah();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final boolean zza() {
+    final boolean zza() {
         try {
             zzic zzicVar = this.zza;
             PackageManagerWrapper packageManager = Wrappers.packageManager(zzicVar.zzaZ());

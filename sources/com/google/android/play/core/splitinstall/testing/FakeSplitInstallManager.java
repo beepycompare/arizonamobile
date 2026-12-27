@@ -9,17 +9,14 @@ import android.net.Uri;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
-import android.util.Log;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.IntentSenderRequest;
 import androidx.compose.animation.core.MutatorMutex$$ExternalSyntheticBackportWithForwarding0;
-import androidx.media3.extractor.text.ttml.TtmlNode;
 import com.google.android.gms.tasks.Task;
 import com.google.android.gms.tasks.Tasks;
 import com.google.android.play.core.common.IntentSenderForResultStarter;
 import com.google.android.play.core.splitinstall.SplitInstallException;
 import com.google.android.play.core.splitinstall.SplitInstallManager;
-import com.google.android.play.core.splitinstall.SplitInstallRequest;
 import com.google.android.play.core.splitinstall.SplitInstallSessionState;
 import com.google.android.play.core.splitinstall.SplitInstallStateUpdatedListener;
 import com.google.android.play.core.splitinstall.internal.zzbs;
@@ -27,26 +24,20 @@ import com.google.android.play.core.splitinstall.internal.zzbw;
 import com.google.android.play.core.splitinstall.internal.zzbx;
 import com.google.android.play.core.splitinstall.internal.zzby;
 import java.io.File;
-import java.io.FileFilter;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collection;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
-import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.Callable;
 import java.util.concurrent.Executor;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
-/* compiled from: com.google.android.play:feature-delivery@@2.1.0 */
-/* loaded from: classes4.dex */
 public class FakeSplitInstallManager implements SplitInstallManager {
-    public static final /* synthetic */ int zza = 0;
+    public static final int zza = 0;
     private static final long zzb = TimeUnit.SECONDS.toMillis(1);
     private final Handler zzc;
     private final Context zzd;
@@ -66,8 +57,8 @@ public class FakeSplitInstallManager implements SplitInstallManager {
 
     @Deprecated
     public FakeSplitInstallManager(Context context, File file) {
-        this(context, file, new com.google.android.play.core.splitinstall.zzs(context, context.getPackageName()), new zzby() { // from class: com.google.android.play.core.splitinstall.testing.zze
-            @Override // com.google.android.play.core.splitinstall.internal.zzby
+        this(context, file, new com.google.android.play.core.splitinstall.zzs(context, context.getPackageName()), new zzby() {
+            @Override
             public final Object zza() {
                 int i = FakeSplitInstallManager.zza;
                 return zzv.zza;
@@ -76,8 +67,8 @@ public class FakeSplitInstallManager implements SplitInstallManager {
     }
 
     private final Task zzk(final int i) {
-        zzn(new zzr() { // from class: com.google.android.play.core.splitinstall.testing.zzp
-            @Override // com.google.android.play.core.splitinstall.testing.zzr
+        zzn(new zzr() {
+            @Override
             public final SplitInstallSessionState zza(SplitInstallSessionState splitInstallSessionState) {
                 int i2 = i;
                 int i3 = FakeSplitInstallManager.zza;
@@ -122,21 +113,19 @@ public class FakeSplitInstallManager implements SplitInstallManager {
         return str.split("\\.config\\.", 2)[0];
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void zzp(List list, List list2, List list3, long j, boolean z) {
         this.zzk.zza().zzd(list, new zzq(this, list2, list3, j, z, list));
     }
 
     private final void zzq(final SplitInstallSessionState splitInstallSessionState) {
-        this.zzc.post(new Runnable() { // from class: com.google.android.play.core.splitinstall.testing.zzf
-            @Override // java.lang.Runnable
+        this.zzc.post(new Runnable() {
+            @Override
             public final void run() {
                 FakeSplitInstallManager.this.zzg(splitInstallSessionState);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void zzr(List list, List list2, long j) {
         this.zzn.addAll(list);
         this.zzo.addAll(list2);
@@ -144,10 +133,9 @@ public class FakeSplitInstallManager implements SplitInstallManager {
         zzs(5, 0, valueOf, valueOf, null, null, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final boolean zzs(final int i, final int i2, final Long l, final Long l2, final List list, final Integer num, final List list2) {
-        SplitInstallSessionState zzn = zzn(new zzr() { // from class: com.google.android.play.core.splitinstall.testing.zzg
-            @Override // com.google.android.play.core.splitinstall.testing.zzr
+        SplitInstallSessionState zzn = zzn(new zzr() {
+            @Override
             public final SplitInstallSessionState zza(SplitInstallSessionState splitInstallSessionState) {
                 long longValue;
                 Integer num2 = num;
@@ -182,15 +170,15 @@ public class FakeSplitInstallManager implements SplitInstallManager {
         return false;
     }
 
-    @Override // com.google.android.play.core.splitinstall.SplitInstallManager
+    @Override
     public final Task<Void> cancelInstall(final int i) {
         try {
-            SplitInstallSessionState zzn = zzn(new zzr() { // from class: com.google.android.play.core.splitinstall.testing.zzh
-                @Override // com.google.android.play.core.splitinstall.testing.zzr
+            SplitInstallSessionState zzn = zzn(new zzr() {
+                @Override
                 public final SplitInstallSessionState zza(final SplitInstallSessionState splitInstallSessionState) {
                     final int i2 = i;
-                    return (SplitInstallSessionState) zzbx.zzc(new Callable() { // from class: com.google.android.play.core.splitinstall.testing.zzo
-                        @Override // java.util.concurrent.Callable
+                    return (SplitInstallSessionState) zzbx.zzc(new Callable() {
+                        @Override
                         public final Object call() {
                             int status;
                             SplitInstallSessionState splitInstallSessionState2 = SplitInstallSessionState.this;
@@ -213,27 +201,27 @@ public class FakeSplitInstallManager implements SplitInstallManager {
         }
     }
 
-    @Override // com.google.android.play.core.splitinstall.SplitInstallManager
+    @Override
     public final Task<Void> deferredInstall(List<String> list) {
         return Tasks.forException(new SplitInstallException(-5));
     }
 
-    @Override // com.google.android.play.core.splitinstall.SplitInstallManager
+    @Override
     public final Task<Void> deferredLanguageInstall(List<Locale> list) {
         return Tasks.forException(new SplitInstallException(-5));
     }
 
-    @Override // com.google.android.play.core.splitinstall.SplitInstallManager
+    @Override
     public final Task<Void> deferredLanguageUninstall(List<Locale> list) {
         return Tasks.forException(new SplitInstallException(-5));
     }
 
-    @Override // com.google.android.play.core.splitinstall.SplitInstallManager
+    @Override
     public final Task<Void> deferredUninstall(List<String> list) {
         return Tasks.forException(new SplitInstallException(-5));
     }
 
-    @Override // com.google.android.play.core.splitinstall.SplitInstallManager
+    @Override
     public final Set<String> getInstalledLanguages() {
         HashSet hashSet = new HashSet();
         if (this.zze.zzd() != null) {
@@ -243,7 +231,7 @@ public class FakeSplitInstallManager implements SplitInstallManager {
         return hashSet;
     }
 
-    @Override // com.google.android.play.core.splitinstall.SplitInstallManager
+    @Override
     public final Set<String> getInstalledModules() {
         HashSet hashSet = new HashSet();
         hashSet.addAll(this.zze.zzc());
@@ -251,7 +239,7 @@ public class FakeSplitInstallManager implements SplitInstallManager {
         return hashSet;
     }
 
-    @Override // com.google.android.play.core.splitinstall.SplitInstallManager
+    @Override
     public final Task<SplitInstallSessionState> getSessionState(int i) {
         SplitInstallSessionState zzm = zzm();
         if (zzm == null || zzm.sessionId() != i) {
@@ -260,13 +248,13 @@ public class FakeSplitInstallManager implements SplitInstallManager {
         return Tasks.forResult(zzm);
     }
 
-    @Override // com.google.android.play.core.splitinstall.SplitInstallManager
+    @Override
     public final Task<List<SplitInstallSessionState>> getSessionStates() {
         SplitInstallSessionState zzm = zzm();
         return Tasks.forResult(zzm != null ? Collections.singletonList(zzm) : Collections.emptyList());
     }
 
-    @Override // com.google.android.play.core.splitinstall.SplitInstallManager
+    @Override
     public final void registerListener(SplitInstallStateUpdatedListener splitInstallStateUpdatedListener) {
         this.zzi.zza(splitInstallStateUpdatedListener);
     }
@@ -275,193 +263,54 @@ public class FakeSplitInstallManager implements SplitInstallManager {
         this.zzp.set(z);
     }
 
-    @Override // com.google.android.play.core.splitinstall.SplitInstallManager
+    @Override
     public final boolean startConfirmationDialogForResult(SplitInstallSessionState splitInstallSessionState, Activity activity, int i) throws IntentSender.SendIntentException {
         return false;
     }
 
-    @Override // com.google.android.play.core.splitinstall.SplitInstallManager
+    @Override
     public final boolean startConfirmationDialogForResult(SplitInstallSessionState splitInstallSessionState, ActivityResultLauncher<IntentSenderRequest> activityResultLauncher) {
         return false;
     }
 
-    @Override // com.google.android.play.core.splitinstall.SplitInstallManager
+    @Override
     public final boolean startConfirmationDialogForResult(SplitInstallSessionState splitInstallSessionState, IntentSenderForResultStarter intentSenderForResultStarter, int i) throws IntentSender.SendIntentException {
         return false;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:38:0x0120, code lost:
-        if (r0.contains(r6) == false) goto L49;
-     */
-    @Override // com.google.android.play.core.splitinstall.SplitInstallManager
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final Task<Integer> startInstall(SplitInstallRequest splitInstallRequest) {
-        Integer zza2;
-        int i;
-        File[] fileArr;
-        File[] fileArr2;
-        try {
-            final SplitInstallRequest splitInstallRequest2 = splitInstallRequest;
-            SplitInstallSessionState zzn = zzn(new zzr() { // from class: com.google.android.play.core.splitinstall.testing.zzk
-                @Override // com.google.android.play.core.splitinstall.testing.zzr
-                public final SplitInstallSessionState zza(final SplitInstallSessionState splitInstallSessionState) {
-                    final SplitInstallRequest splitInstallRequest3 = SplitInstallRequest.this;
-                    return (SplitInstallSessionState) zzbx.zzc(new Callable() { // from class: com.google.android.play.core.splitinstall.testing.zzn
-                        @Override // java.util.concurrent.Callable
-                        public final Object call() {
-                            SplitInstallSessionState splitInstallSessionState2 = SplitInstallSessionState.this;
-                            SplitInstallRequest splitInstallRequest4 = splitInstallRequest3;
-                            int i2 = FakeSplitInstallManager.zza;
-                            if (splitInstallSessionState2 == null || splitInstallSessionState2.hasTerminalStatus()) {
-                                return SplitInstallSessionState.create(splitInstallSessionState2 != null ? 1 + splitInstallSessionState2.sessionId() : 1, 1, 0, 0L, 0L, splitInstallRequest4.getModuleNames(), new ArrayList());
-                            }
-                            throw new SplitInstallException(-1);
-                        }
-                    });
-                }
-            });
-            if (zzn != null) {
-                int sessionId = zzn.sessionId();
-                final ArrayList arrayList = new ArrayList();
-                for (Locale locale : splitInstallRequest2.getLanguages()) {
-                    arrayList.add(locale.getLanguage());
-                }
-                HashSet hashSet = new HashSet();
-                final ArrayList arrayList2 = new ArrayList();
-                File[] listFiles = this.zzl.listFiles(new FileFilter() { // from class: com.google.android.play.core.splitinstall.testing.zzl
-                    @Override // java.io.FileFilter
-                    public final boolean accept(File file) {
-                        int i2 = FakeSplitInstallManager.zza;
-                        return file.getName().endsWith(".apk");
-                    }
-                });
-                if (listFiles != null) {
-                    int i2 = 0;
-                    long j = 0;
-                    while (i2 < listFiles.length) {
-                        File file = listFiles[i2];
-                        String zza3 = zzbw.zza(file);
-                        String zzo = zzo(zza3);
-                        hashSet.add(zza3);
-                        if (splitInstallRequest2.getModuleNames().contains(zzo)) {
-                            String zzo2 = zzo(zza3);
-                            HashSet<String> hashSet2 = new HashSet(this.zzg.zza());
-                            i = sessionId;
-                            Map zza4 = zzl().zza(Arrays.asList(zzo2));
-                            HashSet hashSet3 = new HashSet();
-                            for (Set set : zza4.values()) {
-                                hashSet3.addAll(set);
-                            }
-                            HashSet hashSet4 = new HashSet();
-                            for (String str : hashSet2) {
-                                Map map = zza4;
-                                if (str.contains("_")) {
-                                    fileArr2 = listFiles;
-                                    str = str.split("_", -1)[0];
-                                } else {
-                                    fileArr2 = listFiles;
-                                }
-                                hashSet4.add(str);
-                                zza4 = map;
-                                listFiles = fileArr2;
-                            }
-                            Map map2 = zza4;
-                            fileArr = listFiles;
-                            hashSet4.addAll(this.zzo);
-                            hashSet4.addAll(arrayList);
-                            HashSet hashSet5 = new HashSet();
-                            for (Map.Entry entry : map2.entrySet()) {
-                                if (hashSet4.contains(entry.getKey())) {
-                                    hashSet5.addAll((Collection) entry.getValue());
-                                }
-                            }
-                            if (hashSet3.contains(zza3)) {
-                            }
-                            j += file.length();
-                            arrayList2.add(file);
-                            break;
-                            i2++;
-                            splitInstallRequest2 = splitInstallRequest;
-                            sessionId = i;
-                            listFiles = fileArr;
-                        } else {
-                            i = sessionId;
-                            fileArr = listFiles;
-                        }
-                        List<Locale> languages = splitInstallRequest.getLanguages();
-                        ArrayList arrayList3 = new ArrayList(this.zzn);
-                        arrayList3.addAll(Arrays.asList("", TtmlNode.RUBY_BASE));
-                        Map zza5 = zzl().zza(arrayList3);
-                        for (Locale locale2 : languages) {
-                            if (zza5.containsKey(locale2.getLanguage()) && ((Set) zza5.get(locale2.getLanguage())).contains(zza3)) {
-                                j += file.length();
-                                arrayList2.add(file);
-                                break;
-                            }
-                        }
-                        i2++;
-                        splitInstallRequest2 = splitInstallRequest;
-                        sessionId = i;
-                        listFiles = fileArr;
-                    }
-                    int i3 = sessionId;
-                    String obj = hashSet.toString();
-                    String valueOf = String.valueOf(splitInstallRequest.getModuleNames());
-                    Log.i("FakeSplitInstallManager", "availableSplits " + obj + " want " + valueOf);
-                    if (splitInstallRequest.getModuleNames().size() != 1 || (zza2 = (Integer) ((zzv) this.zzf.zza()).zzb().get(splitInstallRequest.getModuleNames().get(0))) == null) {
-                        zza2 = ((zzv) this.zzf.zza()).zza();
-                    }
-                    if (zza2 != null) {
-                        return zzk(zza2.intValue());
-                    }
-                    if (!hashSet.containsAll(new HashSet(splitInstallRequest.getModuleNames()))) {
-                        return zzk(-2);
-                    }
-                    Long valueOf2 = Long.valueOf(j);
-                    List<String> moduleNames = splitInstallRequest.getModuleNames();
-                    Integer valueOf3 = Integer.valueOf(i3);
-                    zzs(1, 0, 0L, valueOf2, moduleNames, valueOf3, arrayList);
-                    this.zzj.execute(new Runnable() { // from class: com.google.android.play.core.splitinstall.testing.zzm
-                        @Override // java.lang.Runnable
-                        public final void run() {
-                            FakeSplitInstallManager.this.zzi(arrayList2, arrayList);
-                        }
-                    });
-                    return Tasks.forResult(valueOf3);
-                }
-                Log.w("FakeSplitInstallManager", "Specified splits directory does not exist.");
-                return zzk(-5);
-            }
-            return zzk(-100);
-        } catch (zzbx e) {
-            return zzk(((SplitInstallException) e.zzb(SplitInstallException.class)).getErrorCode());
-        }
+    public final com.google.android.gms.tasks.Task<java.lang.Integer> startInstall(com.google.android.play.core.splitinstall.SplitInstallRequest r24) {
+        /*
+            Method dump skipped, instructions count: 594
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.play.core.splitinstall.testing.FakeSplitInstallManager.startInstall(com.google.android.play.core.splitinstall.SplitInstallRequest):com.google.android.gms.tasks.Task");
     }
 
-    @Override // com.google.android.play.core.splitinstall.SplitInstallManager
+    @Override
     public final void unregisterListener(SplitInstallStateUpdatedListener splitInstallStateUpdatedListener) {
         this.zzi.zzb(splitInstallStateUpdatedListener);
     }
 
-    @Override // com.google.android.play.core.splitinstall.SplitInstallManager
+    @Override
     public final void zza(SplitInstallStateUpdatedListener splitInstallStateUpdatedListener) {
         this.zzh.zza(splitInstallStateUpdatedListener);
     }
 
-    @Override // com.google.android.play.core.splitinstall.SplitInstallManager
+    @Override
     public final void zzb(SplitInstallStateUpdatedListener splitInstallStateUpdatedListener) {
         this.zzh.zzb(splitInstallStateUpdatedListener);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final File zzc() {
+    final File zzc() {
         return this.zzl;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzf(final long j, final List list, final List list2, final List list3) {
+    final void zzf(final long j, final List list, final List list2, final List list3) {
         long j2 = 0;
         for (int i = 0; i < 3; i++) {
             j2 = Math.min(j, j2 + (j / 3));
@@ -472,22 +321,20 @@ public class FakeSplitInstallManager implements SplitInstallManager {
                 return;
             }
         }
-        this.zzj.execute(new Runnable() { // from class: com.google.android.play.core.splitinstall.testing.zzd
-            @Override // java.lang.Runnable
+        this.zzj.execute(new Runnable() {
+            @Override
             public final void run() {
                 FakeSplitInstallManager.this.zzh(list, list2, list3, j);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzg(SplitInstallSessionState splitInstallSessionState) {
+    final void zzg(SplitInstallSessionState splitInstallSessionState) {
         this.zzh.zzc(splitInstallSessionState);
         this.zzi.zzc(splitInstallSessionState);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzh(List list, List list2, List list3, long j) {
+    final void zzh(List list, List list2, List list3, long j) {
         if (this.zzp.get()) {
             zzs(6, -6, null, null, null, null, null);
         } else if (this.zzk.zza() != null) {
@@ -497,8 +344,7 @@ public class FakeSplitInstallManager implements SplitInstallManager {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzi(List list, final List list2) {
+    final void zzi(List list, final List list2) {
         final ArrayList arrayList = new ArrayList();
         final ArrayList arrayList2 = new ArrayList();
         Iterator it = list.iterator();
@@ -519,19 +365,18 @@ public class FakeSplitInstallManager implements SplitInstallManager {
             return;
         }
         final long j = zzm.totalBytesToDownload();
-        this.zzj.execute(new Runnable() { // from class: com.google.android.play.core.splitinstall.testing.zzi
-            @Override // java.lang.Runnable
+        this.zzj.execute(new Runnable() {
+            @Override
             public final void run() {
                 FakeSplitInstallManager.this.zzf(j, arrayList, arrayList2, list2);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public FakeSplitInstallManager(Context context, File file, com.google.android.play.core.splitinstall.zzs zzsVar, zzby zzbyVar) {
+    FakeSplitInstallManager(Context context, File file, com.google.android.play.core.splitinstall.zzs zzsVar, zzby zzbyVar) {
         Executor zza2 = com.google.android.play.core.splitcompat.zzd.zza();
         zzbs zzbsVar = new zzbs(context);
-        zzj zzjVar = new Object() { // from class: com.google.android.play.core.splitinstall.testing.zzj
+        zzj zzjVar = new Object() {
         };
         this.zzc = new Handler(Looper.getMainLooper());
         this.zzm = new AtomicReference();

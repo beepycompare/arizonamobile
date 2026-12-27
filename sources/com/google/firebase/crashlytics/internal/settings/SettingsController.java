@@ -21,7 +21,6 @@ import java.util.Locale;
 import java.util.concurrent.Callable;
 import java.util.concurrent.atomic.AtomicReference;
 import org.json.JSONObject;
-/* loaded from: classes4.dex */
 public class SettingsController implements SettingsProvider {
     private static final String PREFS_BUILD_INSTANCE_IDENTIFIER = "existing_instance_identifier";
     private static final String SETTINGS_URL_FORMAT = "https://firebase-settings.crashlytics.com/spi/v2/platforms/android/gmp/%s/settings";
@@ -55,12 +54,12 @@ public class SettingsController implements SettingsProvider {
         return new SettingsController(context, new SettingsRequest(str, idManager.getModelName(), idManager.getOsBuildVersionString(), idManager.getOsDisplayVersionString(), idManager, CommonUtils.createInstanceIdFrom(CommonUtils.getMappingFileId(context), str, str3, str2), str3, str2, DeliveryMechanism.determineFrom(installerPackageName).getId()), systemCurrentTimeProvider, new SettingsJsonParser(systemCurrentTimeProvider), new CachedSettingsIo(fileStore), new DefaultSettingsSpiCall(String.format(Locale.US, SETTINGS_URL_FORMAT, str), httpRequestFactory), dataCollectionArbiter);
     }
 
-    @Override // com.google.firebase.crashlytics.internal.settings.SettingsProvider
+    @Override
     public Task<Settings> getSettingsAsync() {
         return this.settingsTask.get().getTask();
     }
 
-    @Override // com.google.firebase.crashlytics.internal.settings.SettingsProvider
+    @Override
     public Settings getSettingsSync() {
         return this.settings.get();
     }
@@ -84,22 +83,19 @@ public class SettingsController implements SettingsProvider {
         return this.dataCollectionArbiter.waitForDataCollectionPermission().onSuccessTask(crashlyticsWorkers.common, new AnonymousClass1(crashlyticsWorkers));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: com.google.firebase.crashlytics.internal.settings.SettingsController$1  reason: invalid class name */
-    /* loaded from: classes4.dex */
-    public class AnonymousClass1 implements SuccessContinuation<Void, Void> {
-        final /* synthetic */ CrashlyticsWorkers val$crashlyticsWorkers;
+    class AnonymousClass1 implements SuccessContinuation<Void, Void> {
+        final CrashlyticsWorkers val$crashlyticsWorkers;
 
         AnonymousClass1(CrashlyticsWorkers crashlyticsWorkers) {
             this.val$crashlyticsWorkers = crashlyticsWorkers;
         }
 
-        @Override // com.google.android.gms.tasks.SuccessContinuation
+        @Override
         public Task<Void> then(Void r5) throws Exception {
-            JSONObject jSONObject = (JSONObject) this.val$crashlyticsWorkers.network.getExecutor().submit(new Callable() { // from class: com.google.firebase.crashlytics.internal.settings.SettingsController$1$$ExternalSyntheticLambda0
-                @Override // java.util.concurrent.Callable
+            JSONObject jSONObject = (JSONObject) this.val$crashlyticsWorkers.network.getExecutor().submit(new Callable() {
+                @Override
                 public final Object call() {
-                    return SettingsController.AnonymousClass1.this.m9775xd7ba6dd6();
+                    return SettingsController.AnonymousClass1.this.m9776xd7ba6dd6();
                 }
             }).get();
             if (jSONObject != null) {
@@ -114,9 +110,7 @@ public class SettingsController implements SettingsProvider {
             return Tasks.forResult(null);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$then$0$com-google-firebase-crashlytics-internal-settings-SettingsController$1  reason: not valid java name */
-        public /* synthetic */ JSONObject m9775xd7ba6dd6() throws Exception {
+        JSONObject m9776xd7ba6dd6() throws Exception {
             return SettingsController.this.settingsSpiCall.invoke(SettingsController.this.settingsRequest, true);
         }
     }
@@ -156,7 +150,6 @@ public class SettingsController implements SettingsProvider {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void logSettings(JSONObject jSONObject, String str) {
         Logger.getLogger().d(str + jSONObject.toString());
     }
@@ -165,7 +158,6 @@ public class SettingsController implements SettingsProvider {
         return CommonUtils.getSharedPrefs(this.context).getString(PREFS_BUILD_INSTANCE_IDENTIFIER, "");
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public boolean setStoredBuildInstanceIdentifier(String str) {
         SharedPreferences.Editor edit = CommonUtils.getSharedPrefs(this.context).edit();
         edit.putString(PREFS_BUILD_INSTANCE_IDENTIFIER, str);

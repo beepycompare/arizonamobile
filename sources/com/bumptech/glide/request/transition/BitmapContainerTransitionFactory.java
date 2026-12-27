@@ -5,7 +5,6 @@ import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import com.bumptech.glide.load.DataSource;
 import com.bumptech.glide.request.transition.Transition;
-/* loaded from: classes4.dex */
 public abstract class BitmapContainerTransitionFactory<R> implements TransitionFactory<R> {
     private final TransitionFactory<Drawable> realFactory;
 
@@ -15,12 +14,11 @@ public abstract class BitmapContainerTransitionFactory<R> implements TransitionF
         this.realFactory = transitionFactory;
     }
 
-    @Override // com.bumptech.glide.request.transition.TransitionFactory
+    @Override
     public Transition<R> build(DataSource dataSource, boolean z) {
         return new BitmapGlideAnimation(this.realFactory.build(dataSource, z));
     }
 
-    /* loaded from: classes4.dex */
     private final class BitmapGlideAnimation implements Transition<R> {
         private final Transition<Drawable> transition;
 
@@ -28,7 +26,7 @@ public abstract class BitmapContainerTransitionFactory<R> implements TransitionF
             this.transition = transition;
         }
 
-        @Override // com.bumptech.glide.request.transition.Transition
+        @Override
         public boolean transition(R r, Transition.ViewAdapter viewAdapter) {
             return this.transition.transition(new BitmapDrawable(viewAdapter.getView().getResources(), BitmapContainerTransitionFactory.this.getBitmap(r)), viewAdapter);
         }

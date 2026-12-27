@@ -16,7 +16,6 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class ObservableGroupBy<T, K, V> extends AbstractObservableWithUpstream<T, GroupedObservable<K, V>> {
     final int bufferSize;
     final boolean delayError;
@@ -31,12 +30,11 @@ public final class ObservableGroupBy<T, K, V> extends AbstractObservableWithUpst
         this.delayError = z;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     public void subscribeActual(Observer<? super GroupedObservable<K, V>> observer) {
         this.source.subscribe(new GroupByObserver(observer, this.keySelector, this.valueSelector, this.bufferSize, this.delayError));
     }
 
-    /* loaded from: classes5.dex */
     public static final class GroupByObserver<T, K, V> extends AtomicInteger implements Observer<T>, Disposable {
         static final Object NULL_KEY = new Object();
         private static final long serialVersionUID = -3688291656102519502L;
@@ -58,7 +56,7 @@ public final class ObservableGroupBy<T, K, V> extends AbstractObservableWithUpst
             lazySet(1);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -66,8 +64,7 @@ public final class ObservableGroupBy<T, K, V> extends AbstractObservableWithUpst
             }
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             try {
                 K apply = this.keySelector.apply(t);
@@ -96,7 +93,7 @@ public final class ObservableGroupBy<T, K, V> extends AbstractObservableWithUpst
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             ArrayList<GroupedUnicast> arrayList = new ArrayList(this.groups.values());
             this.groups.clear();
@@ -106,7 +103,7 @@ public final class ObservableGroupBy<T, K, V> extends AbstractObservableWithUpst
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             ArrayList<GroupedUnicast> arrayList = new ArrayList(this.groups.values());
             this.groups.clear();
@@ -116,14 +113,14 @@ public final class ObservableGroupBy<T, K, V> extends AbstractObservableWithUpst
             this.downstream.onComplete();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             if (this.cancelled.compareAndSet(false, true) && decrementAndGet() == 0) {
                 this.upstream.dispose();
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.cancelled.get();
         }
@@ -139,9 +136,7 @@ public final class ObservableGroupBy<T, K, V> extends AbstractObservableWithUpst
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class GroupedUnicast<K, T> extends GroupedObservable<K, T> {
+    static final class GroupedUnicast<K, T> extends GroupedObservable<K, T> {
         final State<T, K> state;
 
         public static <T, K> GroupedUnicast<K, T> createWith(K k, int i, GroupByObserver<?, K, T> groupByObserver, boolean z) {
@@ -153,7 +148,7 @@ public final class ObservableGroupBy<T, K, V> extends AbstractObservableWithUpst
             this.state = state;
         }
 
-        @Override // io.reactivex.Observable
+        @Override
         protected void subscribeActual(Observer<? super T> observer) {
             this.state.subscribe(observer);
         }
@@ -171,9 +166,7 @@ public final class ObservableGroupBy<T, K, V> extends AbstractObservableWithUpst
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class State<T, K> extends AtomicInteger implements Disposable, ObservableSource<T> {
+    static final class State<T, K> extends AtomicInteger implements Disposable, ObservableSource<T> {
         private static final long serialVersionUID = -3852313036005250360L;
         final boolean delayError;
         volatile boolean done;
@@ -192,7 +185,7 @@ public final class ObservableGroupBy<T, K, V> extends AbstractObservableWithUpst
             this.delayError = z;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             if (this.cancelled.compareAndSet(false, true) && getAndIncrement() == 0) {
                 this.actual.lazySet(null);
@@ -200,12 +193,12 @@ public final class ObservableGroupBy<T, K, V> extends AbstractObservableWithUpst
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.cancelled.get();
         }
 
-        @Override // io.reactivex.ObservableSource
+        @Override
         public void subscribe(Observer<? super T> observer) {
             if (this.once.compareAndSet(false, true)) {
                 observer.onSubscribe(this);

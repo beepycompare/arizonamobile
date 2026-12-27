@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:focusable="false" android:clickable="false" android:clipChildren="false" android:clipToPadding="false" android:layout_width="@dimen/_132sdp" android:layout_height="@dimen/_66sdp">
+    <ru.mrlargha.commonui.utils.ui.GradientText.ArizonaGradientTextView android:textSize="@dimen/_13sdp" android:textColor="@color/white" android:ellipsize="end" android:gravity="center" android:id="@+id/tv_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/hud_plague_phase_outbreak" android:maxLines="1" android:includeFontPadding="false" android:textAllCaps="true" android:fontFamily="@font/heading_now_66_bold" android:autoSizeTextType="uniform" android:autoSizeStepGranularity="@dimen/_1sdp" android:autoSizeMinTextSize="@dimen/_8sdp" android:autoSizeMaxTextSize="@dimen/_13sdp" app:endColor="#3e7a1f" app:startColor="#8fd14f" app:textGradientDirection="vertical"/>
+    <ImageView android:layout_width="match_parent" android:layout_height="@dimen/_50sdp" android:layout_marginTop="@dimen/_10sdp" android:src="@drawable/hud_counter_plague_ship_bg" android:scaleType="fitXY" android:adjustViewBounds="true" android:contentDescription="@null" android:importantForAccessibility="no"/>
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/stats_row" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_19sdp" android:layout_marginStart="@dimen/_9sdp">
+        <ImageView android:layout_width="@dimen/_5sdp" android:layout_height="@dimen/_5sdp" android:src="@drawable/hud_counter_plague_ship_biohazard_ic" android:contentDescription="@null" android:importantForAccessibility="no"/>
+        <TextView android:text="@string/hud_plague_npc" style="@style/HudPlagueShipStatLabel"/>
+        <TextView android:id="@+id/tv_npc" android:text="0" style="@style/HudPlagueShipStatValue"/>
+        <ImageView android:layout_width="@dimen/_5sdp" android:layout_height="@dimen/_5sdp" android:src="@drawable/hud_counter_plague_ship_people_ic" android:contentDescription="@null" android:importantForAccessibility="no" android:layout_marginStart="@dimen/_6sdp"/>
+        <TextView android:text="@string/hud_plague_players" style="@style/HudPlagueShipStatLabel"/>
+        <TextView android:id="@+id/tv_players" android:text="0" style="@style/HudPlagueShipStatValue"/>
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/containers_group" android:layout_width="wrap_content" android:layout_height="match_parent">
+            <ImageView android:layout_width="@dimen/_5sdp" android:layout_height="@dimen/_5sdp" android:src="@drawable/hud_counter_plague_ship_box_ic" android:contentDescription="@null" android:importantForAccessibility="no" android:layout_marginStart="@dimen/_6sdp"/>
+            <TextView android:text="@string/hud_plague_ship_containers" style="@style/HudPlagueShipStatLabel"/>
+            <TextView android:id="@+id/tv_containers" android:text="0/0" style="@style/HudPlagueShipStatValue"/>
+        </LinearLayout>
+    </LinearLayout>
+    <ru.mrlargha.commonui.utils.ui.CustomCardView android:focusable="false" android:clickable="false" android:layout_width="@dimen/_69sdp" android:layout_height="@dimen/_17sdp" android:layout_marginTop="@dimen/_28sdp" android:importantForAccessibility="no" android:layout_marginStart="@dimen/_9sdp" app:backgroundMainColor="#b3141614" app:corners="@dimen/_2sdp">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingStart="@dimen/_2sdp" android:paddingEnd="@dimen/_2sdp">
+            <ru.mrlargha.commonui.utils.ui.GradientText.ArizonaGradientTextView android:textSize="@dimen/_12sdp" android:textColor="@color/white" android:id="@+id/tv_infection" android:layout_width="@dimen/_27sdp" android:layout_height="wrap_content" android:text="0%" android:maxLines="1" android:includeFontPadding="false" android:fontFamily="@font/heading_now_66_bold" android:autoSizeTextType="uniform" android:autoSizeStepGranularity="@dimen/_1sdp" android:autoSizeMinTextSize="@dimen/_8sdp" android:autoSizeMaxTextSize="@dimen/_12sdp" app:endColor="#d1a94c" app:startColor="#f5e4a0" app:textGradientDirection="vertical"/>
+            <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                <TextView android:textSize="@dimen/_5sdp" android:textColor="#d9d9d9" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/hud_plague_ship_infection" android:maxLines="1" android:includeFontPadding="false" android:fontFamily="@font/heading_now_64_regular"/>
+                <ru.mrlargha.commonui.utils.ui.CustomCardView android:layout_width="@dimen/_37sdp" android:layout_height="@dimen/_2sdp" android:layout_marginTop="@dimen/_1sdp" app:backgroundMainColor="#3a3d3a" app:corners="@dimen/_1sdp">
+                    <ru.mrlargha.commonui.utils.ui.CustomCardView android:id="@+id/infection_fill" android:layout_width="match_parent" android:layout_height="match_parent" app:backgroundMainColor="#7cc23c" app:backgroundSecondColor="#f39c33" app:corners="@dimen/_1sdp" app:gradientAngle="0"/>
+                </ru.mrlargha.commonui.utils.ui.CustomCardView>
+            </LinearLayout>
+        </LinearLayout>
+    </ru.mrlargha.commonui.utils.ui.CustomCardView>
+    <LinearLayout android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_48sdp" android:layout_marginStart="@dimen/_9sdp">
+        <include android:id="@+id/crew_fisherman" layout="@layout/hud_counter_plague_ship_crew_item"/>
+        <include android:id="@+id/crew_cook" android:layout_width="@dimen/_19sdp" android:layout_height="@dimen/_15sdp" android:layout_marginStart="@dimen/_2sdp" layout="@layout/hud_counter_plague_ship_crew_item"/>
+        <include android:id="@+id/crew_sailor" android:layout_width="@dimen/_19sdp" android:layout_height="@dimen/_15sdp" android:layout_marginStart="@dimen/_2sdp" layout="@layout/hud_counter_plague_ship_crew_item"/>
+        <include android:id="@+id/crew_captain" android:layout_width="@dimen/_19sdp" android:layout_height="@dimen/_15sdp" android:layout_marginStart="@dimen/_2sdp" layout="@layout/hud_counter_plague_ship_crew_item"/>
+    </LinearLayout>
+</FrameLayout>

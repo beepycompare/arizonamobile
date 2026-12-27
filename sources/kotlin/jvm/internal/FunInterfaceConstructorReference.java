@@ -2,7 +2,6 @@ package kotlin.jvm.internal;
 
 import java.io.Serializable;
 import kotlin.reflect.KFunction;
-/* loaded from: classes5.dex */
 public class FunInterfaceConstructorReference extends FunctionReference implements Serializable {
     private final Class funInterface;
 
@@ -11,7 +10,7 @@ public class FunInterfaceConstructorReference extends FunctionReference implemen
         this.funInterface = cls;
     }
 
-    @Override // kotlin.jvm.internal.FunctionReference
+    @Override
     public boolean equals(Object obj) {
         if (this == obj) {
             return true;
@@ -22,18 +21,17 @@ public class FunInterfaceConstructorReference extends FunctionReference implemen
         return false;
     }
 
-    @Override // kotlin.jvm.internal.FunctionReference
+    @Override
     public int hashCode() {
         return this.funInterface.hashCode();
     }
 
-    @Override // kotlin.jvm.internal.FunctionReference
+    @Override
     public String toString() {
         return "fun interface " + this.funInterface.getName();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // kotlin.jvm.internal.FunctionReference, kotlin.jvm.internal.CallableReference
+    @Override
     public KFunction getReflected() {
         throw new UnsupportedOperationException("Functional interface constructor does not support reflection");
     }

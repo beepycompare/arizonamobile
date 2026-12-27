@@ -6,56 +6,49 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
-import java.util.Set;
 import javax.annotation.CheckForNull;
-/* JADX INFO: Access modifiers changed from: package-private */
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
-public final class RegularImmutableSortedSet<E> extends ImmutableSortedSet<E> {
+final class RegularImmutableSortedSet<E> extends ImmutableSortedSet<E> {
     static final RegularImmutableSortedSet<Comparable> NATURAL_EMPTY_SET = new RegularImmutableSortedSet<>(ImmutableList.of(), Ordering.natural());
     final transient ImmutableList<E> elements;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public RegularImmutableSortedSet(ImmutableList<E> elements, Comparator<? super E> comparator) {
+    RegularImmutableSortedSet(ImmutableList<E> elements, Comparator<? super E> comparator) {
         super(comparator);
         this.elements = elements;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.ImmutableCollection
+    @Override
     @CheckForNull
-    public Object[] internalArray() {
+    Object[] internalArray() {
         return this.elements.internalArray();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.ImmutableCollection
-    public int internalArrayStart() {
+    @Override
+    int internalArrayStart() {
         return this.elements.internalArrayStart();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.ImmutableCollection
-    public int internalArrayEnd() {
+    @Override
+    int internalArrayEnd() {
         return this.elements.internalArrayEnd();
     }
 
-    @Override // com.google.common.collect.ImmutableSortedSet, com.google.common.collect.ImmutableSet, com.google.common.collect.ImmutableCollection, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set, java.util.NavigableSet, com.google.common.collect.SortedIterable
+    @Override
     public UnmodifiableIterator<E> iterator() {
         return this.elements.iterator();
     }
 
-    @Override // com.google.common.collect.ImmutableSortedSet, java.util.NavigableSet
+    @Override
     public UnmodifiableIterator<E> descendingIterator() {
         return this.elements.reverse().iterator();
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override
     public int size() {
         return this.elements.size();
     }
 
-    @Override // com.google.common.collect.ImmutableCollection, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override
     public boolean contains(@CheckForNull Object o) {
         if (o != null) {
             try {
@@ -68,7 +61,7 @@ public final class RegularImmutableSortedSet<E> extends ImmutableSortedSet<E> {
         return false;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override
     public boolean containsAll(Collection<?> targets) {
         if (targets instanceof Multiset) {
             targets = ((Multiset) targets).elementSet();
@@ -109,59 +102,70 @@ public final class RegularImmutableSortedSet<E> extends ImmutableSortedSet<E> {
         return Collections.binarySearch(this.elements, key, unsafeComparator());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.ImmutableCollection
-    public boolean isPartialView() {
+    @Override
+    boolean isPartialView() {
         return this.elements.isPartialView();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.ImmutableCollection
-    public int copyIntoArray(Object[] dst, int offset) {
+    @Override
+    int copyIntoArray(Object[] dst, int offset) {
         return this.elements.copyIntoArray(dst, offset);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:20:0x0034 A[Catch: ClassCastException | NoSuchElementException -> 0x0046, TryCatch #0 {ClassCastException | NoSuchElementException -> 0x0046, blocks: (B:17:0x002a, B:18:0x002e, B:20:0x0034, B:22:0x003e), top: B:29:0x002a }] */
-    @Override // com.google.common.collect.ImmutableSet, java.util.Collection, java.util.Set
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public boolean equals(@CheckForNull Object object) {
-        if (object == this) {
-            return true;
-        }
-        if (object instanceof Set) {
-            Set set = (Set) object;
-            if (size() != set.size()) {
-                return false;
-            }
-            if (isEmpty()) {
-                return true;
-            }
-            if (SortedIterables.hasSameComparator(this.comparator, set)) {
-                Iterator<E> it = set.iterator();
-                try {
-                    UnmodifiableIterator<E> it2 = iterator();
-                    while (it2.hasNext()) {
-                        E next = it2.next();
-                        E next2 = it.next();
-                        if (next2 == null || unsafeCompare(next, next2) != 0) {
-                            return false;
-                        }
-                        while (it2.hasNext()) {
-                        }
-                    }
-                    return true;
-                } catch (ClassCastException | NoSuchElementException unused) {
-                    return false;
-                }
-            }
-            return containsAll(set);
-        }
-        return false;
+    public boolean equals(@javax.annotation.CheckForNull java.lang.Object r6) {
+        /*
+            r5 = this;
+            r0 = 1
+            if (r6 != r5) goto L4
+            return r0
+        L4:
+            boolean r1 = r6 instanceof java.util.Set
+            r2 = 0
+            if (r1 != 0) goto La
+            return r2
+        La:
+            java.util.Set r6 = (java.util.Set) r6
+            int r1 = r5.size()
+            int r3 = r6.size()
+            if (r1 == r3) goto L17
+            return r2
+        L17:
+            boolean r1 = r5.isEmpty()
+            if (r1 == 0) goto L1e
+            return r0
+        L1e:
+            java.util.Comparator<? super E> r1 = r5.comparator
+            boolean r1 = com.google.common.collect.SortedIterables.hasSameComparator(r1, r6)
+            if (r1 == 0) goto L47
+            java.util.Iterator r6 = r6.iterator()
+            com.google.common.collect.UnmodifiableIterator r1 = r5.iterator()     // Catch: java.lang.Throwable -> L46
+        L2e:
+            boolean r3 = r1.hasNext()     // Catch: java.lang.Throwable -> L46
+            if (r3 == 0) goto L45
+            java.lang.Object r3 = r1.next()     // Catch: java.lang.Throwable -> L46
+            java.lang.Object r4 = r6.next()     // Catch: java.lang.Throwable -> L46
+            if (r4 == 0) goto L44
+            int r3 = r5.unsafeCompare(r3, r4)     // Catch: java.lang.Throwable -> L46
+            if (r3 == 0) goto L2e
+        L44:
+            return r2
+        L45:
+            return r0
+        L46:
+            return r2
+        L47:
+            boolean r5 = r5.containsAll(r6)
+            return r5
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.common.collect.RegularImmutableSortedSet.equals(java.lang.Object):boolean");
     }
 
-    @Override // com.google.common.collect.ImmutableSortedSet, java.util.SortedSet
+    @Override
     public E first() {
         if (isEmpty()) {
             throw new NoSuchElementException();
@@ -169,7 +173,7 @@ public final class RegularImmutableSortedSet<E> extends ImmutableSortedSet<E> {
         return this.elements.get(0);
     }
 
-    @Override // com.google.common.collect.ImmutableSortedSet, java.util.SortedSet
+    @Override
     public E last() {
         if (isEmpty()) {
             throw new NoSuchElementException();
@@ -177,7 +181,7 @@ public final class RegularImmutableSortedSet<E> extends ImmutableSortedSet<E> {
         return this.elements.get(size() - 1);
     }
 
-    @Override // com.google.common.collect.ImmutableSortedSet, java.util.NavigableSet
+    @Override
     @CheckForNull
     public E lower(E element) {
         int headIndex = headIndex(element, false) - 1;
@@ -187,7 +191,7 @@ public final class RegularImmutableSortedSet<E> extends ImmutableSortedSet<E> {
         return this.elements.get(headIndex);
     }
 
-    @Override // com.google.common.collect.ImmutableSortedSet, java.util.NavigableSet
+    @Override
     @CheckForNull
     public E floor(E element) {
         int headIndex = headIndex(element, true) - 1;
@@ -197,7 +201,7 @@ public final class RegularImmutableSortedSet<E> extends ImmutableSortedSet<E> {
         return this.elements.get(headIndex);
     }
 
-    @Override // com.google.common.collect.ImmutableSortedSet, java.util.NavigableSet
+    @Override
     @CheckForNull
     public E ceiling(E element) {
         int tailIndex = tailIndex(element, true);
@@ -207,7 +211,7 @@ public final class RegularImmutableSortedSet<E> extends ImmutableSortedSet<E> {
         return this.elements.get(tailIndex);
     }
 
-    @Override // com.google.common.collect.ImmutableSortedSet, java.util.NavigableSet
+    @Override
     @CheckForNull
     public E higher(E element) {
         int tailIndex = tailIndex(element, false);
@@ -217,30 +221,27 @@ public final class RegularImmutableSortedSet<E> extends ImmutableSortedSet<E> {
         return this.elements.get(tailIndex);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.ImmutableSortedSet
-    public ImmutableSortedSet<E> headSetImpl(E toElement, boolean inclusive) {
+    @Override
+    ImmutableSortedSet<E> headSetImpl(E toElement, boolean inclusive) {
         return getSubSet(0, headIndex(toElement, inclusive));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int headIndex(E toElement, boolean inclusive) {
+    int headIndex(E toElement, boolean inclusive) {
         int binarySearch = Collections.binarySearch(this.elements, Preconditions.checkNotNull(toElement), comparator());
         return binarySearch >= 0 ? inclusive ? binarySearch + 1 : binarySearch : ~binarySearch;
     }
 
-    @Override // com.google.common.collect.ImmutableSortedSet
+    @Override
     ImmutableSortedSet<E> subSetImpl(E fromElement, boolean fromInclusive, E toElement, boolean toInclusive) {
         return tailSetImpl(fromElement, fromInclusive).headSetImpl(toElement, toInclusive);
     }
 
-    @Override // com.google.common.collect.ImmutableSortedSet
+    @Override
     ImmutableSortedSet<E> tailSetImpl(E fromElement, boolean inclusive) {
         return getSubSet(tailIndex(fromElement, inclusive), size());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int tailIndex(E fromElement, boolean inclusive) {
+    int tailIndex(E fromElement, boolean inclusive) {
         int binarySearch = Collections.binarySearch(this.elements, Preconditions.checkNotNull(fromElement), comparator());
         return binarySearch >= 0 ? inclusive ? binarySearch : binarySearch + 1 : ~binarySearch;
     }
@@ -249,8 +250,7 @@ public final class RegularImmutableSortedSet<E> extends ImmutableSortedSet<E> {
         return this.comparator;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public RegularImmutableSortedSet<E> getSubSet(int newFromIndex, int newToIndex) {
+    RegularImmutableSortedSet<E> getSubSet(int newFromIndex, int newToIndex) {
         if (newFromIndex == 0 && newToIndex == size()) {
             return this;
         }
@@ -260,9 +260,8 @@ public final class RegularImmutableSortedSet<E> extends ImmutableSortedSet<E> {
         return emptySet(this.comparator);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.ImmutableSortedSet
-    public int indexOf(@CheckForNull Object target) {
+    @Override
+    int indexOf(@CheckForNull Object target) {
         int binarySearch;
         if (target == null) {
             return -1;
@@ -277,12 +276,12 @@ public final class RegularImmutableSortedSet<E> extends ImmutableSortedSet<E> {
         return -1;
     }
 
-    @Override // com.google.common.collect.ImmutableSet, com.google.common.collect.ImmutableCollection
+    @Override
     public ImmutableList<E> asList() {
         return this.elements;
     }
 
-    @Override // com.google.common.collect.ImmutableSortedSet
+    @Override
     ImmutableSortedSet<E> createDescendingSet() {
         Comparator reverseOrder = Collections.reverseOrder(this.comparator);
         if (isEmpty()) {
@@ -291,9 +290,8 @@ public final class RegularImmutableSortedSet<E> extends ImmutableSortedSet<E> {
         return new RegularImmutableSortedSet(this.elements.reverse(), reverseOrder);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.ImmutableSortedSet, com.google.common.collect.ImmutableSet, com.google.common.collect.ImmutableCollection
-    public Object writeReplace() {
+    @Override
+    Object writeReplace() {
         return super.writeReplace();
     }
 }

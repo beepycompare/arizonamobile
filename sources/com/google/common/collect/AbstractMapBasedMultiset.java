@@ -12,27 +12,24 @@ import java.util.ConcurrentModificationException;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 import javax.annotation.CheckForNull;
-/* JADX INFO: Access modifiers changed from: package-private */
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
-public abstract class AbstractMapBasedMultiset<E> extends AbstractMultiset<E> implements Serializable {
+abstract class AbstractMapBasedMultiset<E> extends AbstractMultiset<E> implements Serializable {
     private static final long serialVersionUID = 0;
     transient ObjectCountHashMap<E> backingMap;
     transient long size;
 
     abstract ObjectCountHashMap<E> newBackingMap(int distinctElements);
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public AbstractMapBasedMultiset(int distinctElements) {
+    AbstractMapBasedMultiset(int distinctElements) {
         this.backingMap = newBackingMap(distinctElements);
     }
 
-    @Override // com.google.common.collect.Multiset
+    @Override
     public final int count(@CheckForNull Object element) {
         return this.backingMap.get(element);
     }
 
-    @Override // com.google.common.collect.AbstractMultiset, com.google.common.collect.Multiset
+    @Override
     public final int add(@ParametricNullness E element, int occurrences) {
         if (occurrences == 0) {
             return count(element);
@@ -54,7 +51,7 @@ public abstract class AbstractMapBasedMultiset<E> extends AbstractMultiset<E> im
         return value;
     }
 
-    @Override // com.google.common.collect.AbstractMultiset, com.google.common.collect.Multiset
+    @Override
     public final int remove(@CheckForNull Object element, int occurrences) {
         if (occurrences == 0) {
             return count(element);
@@ -76,7 +73,7 @@ public abstract class AbstractMapBasedMultiset<E> extends AbstractMultiset<E> im
         return value;
     }
 
-    @Override // com.google.common.collect.AbstractMultiset, com.google.common.collect.Multiset
+    @Override
     public final int setCount(@ParametricNullness E element, int count) {
         CollectPreconditions.checkNonnegative(count, "count");
         ObjectCountHashMap<E> objectCountHashMap = this.backingMap;
@@ -85,7 +82,7 @@ public abstract class AbstractMapBasedMultiset<E> extends AbstractMultiset<E> im
         return remove;
     }
 
-    @Override // com.google.common.collect.AbstractMultiset, com.google.common.collect.Multiset
+    @Override
     public final boolean setCount(@ParametricNullness E element, int oldCount, int newCount) {
         CollectPreconditions.checkNonnegative(oldCount, "oldCount");
         CollectPreconditions.checkNonnegative(newCount, "newCount");
@@ -114,13 +111,12 @@ public abstract class AbstractMapBasedMultiset<E> extends AbstractMultiset<E> im
         }
     }
 
-    @Override // com.google.common.collect.AbstractMultiset, java.util.AbstractCollection, java.util.Collection
+    @Override
     public final void clear() {
         this.backingMap.clear();
         this.size = 0L;
     }
 
-    /* loaded from: classes4.dex */
     abstract class Itr<T> implements Iterator<T> {
         int entryIndex;
         int expectedModCount;
@@ -140,13 +136,13 @@ public abstract class AbstractMapBasedMultiset<E> extends AbstractMultiset<E> im
             }
         }
 
-        @Override // java.util.Iterator
+        @Override
         public boolean hasNext() {
             checkForConcurrentModification();
             return this.entryIndex >= 0;
         }
 
-        @Override // java.util.Iterator
+        @Override
         @ParametricNullness
         public T next() {
             if (!hasNext()) {
@@ -158,7 +154,7 @@ public abstract class AbstractMapBasedMultiset<E> extends AbstractMultiset<E> im
             return result;
         }
 
-        @Override // java.util.Iterator
+        @Override
         public void remove() {
             checkForConcurrentModification();
             CollectPreconditions.checkRemove(this.toRemove != -1);
@@ -169,10 +165,10 @@ public abstract class AbstractMapBasedMultiset<E> extends AbstractMultiset<E> im
         }
     }
 
-    @Override // com.google.common.collect.AbstractMultiset
+    @Override
     final Iterator<E> elementIterator() {
-        return new AbstractMapBasedMultiset<E>.Itr<E>() { // from class: com.google.common.collect.AbstractMapBasedMultiset.1
-            @Override // com.google.common.collect.AbstractMapBasedMultiset.Itr
+        return new AbstractMapBasedMultiset<E>.Itr<E>() {
+            @Override
             @ParametricNullness
             E result(int entryIndex) {
                 return AbstractMapBasedMultiset.this.backingMap.getKey(entryIndex);
@@ -180,19 +176,17 @@ public abstract class AbstractMapBasedMultiset<E> extends AbstractMultiset<E> im
         };
     }
 
-    @Override // com.google.common.collect.AbstractMultiset
+    @Override
     final Iterator<Multiset.Entry<E>> entryIterator() {
-        return new AbstractMapBasedMultiset<E>.Itr<Multiset.Entry<E>>() { // from class: com.google.common.collect.AbstractMapBasedMultiset.2
-            /* JADX INFO: Access modifiers changed from: package-private */
-            @Override // com.google.common.collect.AbstractMapBasedMultiset.Itr
+        return new AbstractMapBasedMultiset<E>.Itr<Multiset.Entry<E>>() {
+            @Override
             public Multiset.Entry<E> result(int entryIndex) {
                 return AbstractMapBasedMultiset.this.backingMap.getEntry(entryIndex);
             }
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void addTo(Multiset<? super E> target) {
+    void addTo(Multiset<? super E> target) {
         Preconditions.checkNotNull(target);
         int firstIndex = this.backingMap.firstIndex();
         while (firstIndex >= 0) {
@@ -201,17 +195,17 @@ public abstract class AbstractMapBasedMultiset<E> extends AbstractMultiset<E> im
         }
     }
 
-    @Override // com.google.common.collect.AbstractMultiset
+    @Override
     final int distinctElements() {
         return this.backingMap.size();
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, com.google.common.collect.Multiset
+    @Override
     public final Iterator<E> iterator() {
         return Multisets.iteratorImpl(this);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, com.google.common.collect.Multiset
+    @Override
     public final int size() {
         return Ints.saturatedCast(this.size);
     }

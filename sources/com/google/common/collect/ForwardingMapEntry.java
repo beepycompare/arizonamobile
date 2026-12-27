@@ -4,19 +4,20 @@ import com.google.common.base.Objects;
 import java.util.Map;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public abstract class ForwardingMapEntry<K, V> extends ForwardingObject implements Map.Entry<K, V> {
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.common.collect.ForwardingObject
+    @Override
     public abstract Map.Entry<K, V> delegate();
 
-    @Override // java.util.Map.Entry
+    protected ForwardingMapEntry() {
+    }
+
+    @Override
     @ParametricNullness
     public K getKey() {
         return delegate().getKey();
     }
 
-    @Override // java.util.Map.Entry
+    @Override
     @ParametricNullness
     public V getValue() {
         return delegate().getValue();
@@ -27,18 +28,17 @@ public abstract class ForwardingMapEntry<K, V> extends ForwardingObject implemen
         return delegate().setValue(value);
     }
 
-    @Override // java.util.Map.Entry
+    @Override
     public boolean equals(@CheckForNull Object object) {
         return delegate().equals(object);
     }
 
-    @Override // java.util.Map.Entry
+    @Override
     public int hashCode() {
         return delegate().hashCode();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public boolean standardEquals(@CheckForNull Object object) {
+    protected boolean standardEquals(@CheckForNull Object object) {
         if (object instanceof Map.Entry) {
             Map.Entry entry = (Map.Entry) object;
             if (Objects.equal(getKey(), entry.getKey()) && Objects.equal(getValue(), entry.getValue())) {

@@ -15,17 +15,13 @@ import kotlin.collections.CollectionsKt;
 import kotlin.jvm.internal.Intrinsics;
 import ru.mrlargha.commonui.R;
 import ru.mrlargha.commonui.elements.animation.domain.obj.AnimationCategory;
-/* compiled from: AnimationCategoryAdapter.kt */
 @Metadata(d1 = {"\u0000H\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0005\n\u0002\u0010 \n\u0002\b\u0004\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001:\u0001\u001cB\u000f\u0012\u0006\u0010\u0003\u001a\u00020\u0004¢\u0006\u0004\b\u0005\u0010\u0006J\u000e\u0010\r\u001a\u00020\u000e2\u0006\u0010\u000b\u001a\u00020\fJ\u0018\u0010\u000f\u001a\u00020\u00022\u0006\u0010\u0010\u001a\u00020\u00112\u0006\u0010\u0012\u001a\u00020\u0013H\u0016J\u0018\u0010\u0014\u001a\u00020\u000e2\u0006\u0010\u0015\u001a\u00020\u00022\u0006\u0010\u0016\u001a\u00020\u0013H\u0016J\b\u0010\u0017\u001a\u00020\u0013H\u0016J\f\u0010\u0018\u001a\b\u0012\u0004\u0012\u00020\t0\u0019J\u0014\u0010\u001a\u001a\u00020\u000e2\f\u0010\u001b\u001a\b\u0012\u0004\u0012\u00020\t0\u0019R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082\u0004¢\u0006\u0002\n\u0000R\u001e\u0010\u0007\u001a\u0012\u0012\u0004\u0012\u00020\t0\bj\b\u0012\u0004\u0012\u00020\t`\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\fX\u0082.¢\u0006\u0002\n\u0000¨\u0006\u001d"}, d2 = {"Lru/mrlargha/commonui/elements/animation/presentation/adapter/AnimationCategoryAdapter;", "Landroidx/recyclerview/widget/RecyclerView$Adapter;", "Lru/mrlargha/commonui/elements/animation/presentation/adapter/AnimationCategoryHolder;", "context", "Landroid/content/Context;", "<init>", "(Landroid/content/Context;)V", "animationCategoryList", "Ljava/util/ArrayList;", "Lru/mrlargha/commonui/elements/animation/domain/obj/AnimationCategory;", "Lkotlin/collections/ArrayList;", "onCategoryClickListener", "Lru/mrlargha/commonui/elements/animation/presentation/adapter/AnimationCategoryAdapter$OnCategoryClickListener;", "setOnCategoryClickListener", "", "onCreateViewHolder", "parent", "Landroid/view/ViewGroup;", "viewType", "", "onBindViewHolder", "holder", "position", "getItemCount", "getAnimationCategoryList", "", "addCategories", "data", "OnCategoryClickListener", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class AnimationCategoryAdapter extends RecyclerView.Adapter<AnimationCategoryHolder> {
     private final ArrayList<AnimationCategory> animationCategoryList;
     private final Context context;
     private OnCategoryClickListener onCategoryClickListener;
 
-    /* compiled from: AnimationCategoryAdapter.kt */
     @Metadata(d1 = {"\u0000\u0016\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\b\n\u0000\bf\u0018\u00002\u00020\u0001J\u0010\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u0005H&¨\u0006\u0006À\u0006\u0003"}, d2 = {"Lru/mrlargha/commonui/elements/animation/presentation/adapter/AnimationCategoryAdapter$OnCategoryClickListener;", "", "callback", "", "position", "", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public interface OnCategoryClickListener {
         void callback(int i);
     }
@@ -41,7 +37,7 @@ public final class AnimationCategoryAdapter extends RecyclerView.Adapter<Animati
         this.onCategoryClickListener = onCategoryClickListener;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public AnimationCategoryHolder onCreateViewHolder(ViewGroup parent, int i) {
         Intrinsics.checkNotNullParameter(parent, "parent");
         View inflate = LayoutInflater.from(this.context).inflate(R.layout.animation_category_item, parent, false);
@@ -49,23 +45,22 @@ public final class AnimationCategoryAdapter extends RecyclerView.Adapter<Animati
         return new AnimationCategoryHolder(inflate);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public void onBindViewHolder(final AnimationCategoryHolder holder, final int i) {
         Intrinsics.checkNotNullParameter(holder, "holder");
         holder.getAnimationCategoryItemBinding().aciTittle.setText(this.animationCategoryList.get(i).getName());
         if (!this.animationCategoryList.get(i).isEnabled()) {
             holder.getAnimationCategoryItemBinding().aciBackground.setBackground(ContextCompat.getDrawable(this.context, R.drawable.ic_category_button_disabled));
         }
-        holder.getAnimationCategoryItemBinding().aciBackground.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.animation.presentation.adapter.AnimationCategoryAdapter$$ExternalSyntheticLambda0
-            @Override // android.view.View.OnClickListener
+        holder.getAnimationCategoryItemBinding().aciBackground.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 AnimationCategoryAdapter.onBindViewHolder$lambda$0(AnimationCategoryAdapter.this, i, holder, view);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void onBindViewHolder$lambda$0(AnimationCategoryAdapter animationCategoryAdapter, int i, AnimationCategoryHolder animationCategoryHolder, View view) {
+    static final void onBindViewHolder$lambda$0(AnimationCategoryAdapter animationCategoryAdapter, int i, AnimationCategoryHolder animationCategoryHolder, View view) {
         OnCategoryClickListener onCategoryClickListener;
         Object obj;
         Iterator<T> it = animationCategoryAdapter.animationCategoryList.iterator();
@@ -96,7 +91,7 @@ public final class AnimationCategoryAdapter extends RecyclerView.Adapter<Animati
         onCategoryClickListener.callback(i);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public int getItemCount() {
         return this.animationCategoryList.size();
     }

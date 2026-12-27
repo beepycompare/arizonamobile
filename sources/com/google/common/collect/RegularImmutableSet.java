@@ -1,10 +1,8 @@
 package com.google.common.collect;
 
 import javax.annotation.CheckForNull;
-/* JADX INFO: Access modifiers changed from: package-private */
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
-public final class RegularImmutableSet<E> extends ImmutableSet<E> {
+final class RegularImmutableSet<E> extends ImmutableSet<E> {
     static final RegularImmutableSet<Object> EMPTY;
     private static final Object[] EMPTY_ARRAY;
     final transient Object[] elements;
@@ -13,20 +11,18 @@ public final class RegularImmutableSet<E> extends ImmutableSet<E> {
     private final transient int size;
     final transient Object[] table;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.ImmutableCollection
-    public int internalArrayStart() {
+    @Override
+    int internalArrayStart() {
         return 0;
     }
 
-    @Override // com.google.common.collect.ImmutableSet
+    @Override
     boolean isHashCodeFast() {
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.ImmutableCollection
-    public boolean isPartialView() {
+    @Override
+    boolean isPartialView() {
         return false;
     }
 
@@ -36,8 +32,7 @@ public final class RegularImmutableSet<E> extends ImmutableSet<E> {
         EMPTY = new RegularImmutableSet<>(objArr, 0, objArr, 0, 0);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public RegularImmutableSet(Object[] elements, int hashCode, Object[] table, int mask, int size) {
+    RegularImmutableSet(Object[] elements, int hashCode, Object[] table, int mask, int size) {
         this.elements = elements;
         this.hashCode = hashCode;
         this.table = table;
@@ -45,7 +40,7 @@ public final class RegularImmutableSet<E> extends ImmutableSet<E> {
         this.size = size;
     }
 
-    @Override // com.google.common.collect.ImmutableCollection, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override
     public boolean contains(@CheckForNull Object target) {
         Object[] objArr = this.table;
         if (target == null || objArr.length == 0) {
@@ -65,49 +60,44 @@ public final class RegularImmutableSet<E> extends ImmutableSet<E> {
         }
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override
     public int size() {
         return this.size;
     }
 
-    @Override // com.google.common.collect.ImmutableSet, com.google.common.collect.ImmutableCollection, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set, java.util.NavigableSet, com.google.common.collect.SortedIterable
+    @Override
     public UnmodifiableIterator<E> iterator() {
         return asList().iterator();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.ImmutableCollection
-    public Object[] internalArray() {
+    @Override
+    Object[] internalArray() {
         return this.elements;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.ImmutableCollection
-    public int internalArrayEnd() {
+    @Override
+    int internalArrayEnd() {
         return this.size;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.ImmutableCollection
-    public int copyIntoArray(Object[] dst, int offset) {
+    @Override
+    int copyIntoArray(Object[] dst, int offset) {
         System.arraycopy(this.elements, 0, dst, offset, this.size);
         return offset + this.size;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.ImmutableSet
-    public ImmutableList<E> createAsList() {
+    @Override
+    ImmutableList<E> createAsList() {
         return ImmutableList.asImmutableList(this.elements, this.size);
     }
 
-    @Override // com.google.common.collect.ImmutableSet, java.util.Collection, java.util.Set
+    @Override
     public int hashCode() {
         return this.hashCode;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.ImmutableSet, com.google.common.collect.ImmutableCollection
-    public Object writeReplace() {
+    @Override
+    Object writeReplace() {
         return super.writeReplace();
     }
 }

@@ -13,11 +13,8 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Locale;
 import java.util.Map;
-/* loaded from: classes3.dex */
 public class Signer {
-
-    /* renamed from: a  reason: collision with root package name */
-    public boolean f205a = false;
+    public boolean f204a = false;
     public d b;
     public a c;
     public c d;
@@ -27,13 +24,13 @@ public class Signer {
     }
 
     public final synchronized void a() {
-        if (this.f205a) {
+        if (this.f204a) {
             return;
         }
         this.b = new d();
         this.d = new c(Build.VERSION.SDK_INT);
         this.c = new NativeLibHelper();
-        this.f205a = true;
+        this.f204a = true;
     }
 
     public synchronized void onResume() {
@@ -41,7 +38,7 @@ public class Signer {
         d dVar = this.b;
         a aVar = this.c;
         dVar.getClass();
-        if (!d.f207a) {
+        if (!d.f206a) {
             ((NativeLibHelper) aVar).a();
         }
     }

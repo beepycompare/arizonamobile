@@ -13,7 +13,6 @@ import android.graphics.RectF;
 import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
 import androidx.cardview.R;
-/* loaded from: classes.dex */
 class RoundRectDrawableWithShadow extends Drawable {
     private static final double COS_45 = Math.cos(Math.toRadians(45.0d));
     private static final float SHADOW_MULTIPLIER = 1.5f;
@@ -35,18 +34,16 @@ class RoundRectDrawableWithShadow extends Drawable {
     private boolean mPrintedShadowClipWarning = false;
     private Paint mPaint = new Paint(5);
 
-    /* loaded from: classes.dex */
     interface RoundRectHelper {
         void drawRoundRect(Canvas canvas, RectF rectF, float f, Paint paint);
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getOpacity() {
         return -3;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public RoundRectDrawableWithShadow(Resources resources, ColorStateList colorStateList, float f, float f2, float f3) {
+    RoundRectDrawableWithShadow(Resources resources, ColorStateList colorStateList, float f, float f2, float f3) {
         this.mShadowStartColor = resources.getColor(R.color.cardview_shadow_start_color);
         this.mShadowEndColor = resources.getColor(R.color.cardview_shadow_end_color);
         this.mInsetShadow = resources.getDimensionPixelSize(R.dimen.cardview_compat_inset_shadow);
@@ -75,20 +72,19 @@ class RoundRectDrawableWithShadow extends Drawable {
         return i % 2 == 1 ? i - 1 : i;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setAddPaddingForCorners(boolean z) {
+    void setAddPaddingForCorners(boolean z) {
         this.mAddPaddingForCorners = z;
         invalidateSelf();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void setAlpha(int i) {
         this.mPaint.setAlpha(i);
         this.mCornerShadowPaint.setAlpha(i);
         this.mEdgeShadowPaint.setAlpha(i);
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     protected void onBoundsChange(Rect rect) {
         super.onBoundsChange(rect);
         this.mDirty = true;
@@ -114,12 +110,12 @@ class RoundRectDrawableWithShadow extends Drawable {
         }
         this.mRawShadowSize = even;
         this.mRawMaxShadowSize = even2;
-        this.mShadowSize = (int) ((even * SHADOW_MULTIPLIER) + this.mInsetShadow + 0.5f);
+        this.mShadowSize = (int) ((even * 1.5f) + this.mInsetShadow + 0.5f);
         this.mDirty = true;
         invalidateSelf();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public boolean getPadding(Rect rect) {
         int ceil = (int) Math.ceil(calculateVerticalPadding(this.mRawMaxShadowSize, this.mCornerRadius, this.mAddPaddingForCorners));
         int ceil2 = (int) Math.ceil(calculateHorizontalPadding(this.mRawMaxShadowSize, this.mCornerRadius, this.mAddPaddingForCorners));
@@ -127,17 +123,15 @@ class RoundRectDrawableWithShadow extends Drawable {
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static float calculateVerticalPadding(float f, float f2, boolean z) {
-        return z ? (float) ((f * SHADOW_MULTIPLIER) + ((1.0d - COS_45) * f2)) : f * SHADOW_MULTIPLIER;
+    static float calculateVerticalPadding(float f, float f2, boolean z) {
+        return z ? (float) ((f * 1.5f) + ((1.0d - COS_45) * f2)) : f * 1.5f;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static float calculateHorizontalPadding(float f, float f2, boolean z) {
+    static float calculateHorizontalPadding(float f, float f2, boolean z) {
         return z ? (float) (f + ((1.0d - COS_45) * f2)) : f;
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     protected boolean onStateChange(int[] iArr) {
         ColorStateList colorStateList = this.mBackground;
         int colorForState = colorStateList.getColorForState(iArr, colorStateList.getDefaultColor());
@@ -150,19 +144,18 @@ class RoundRectDrawableWithShadow extends Drawable {
         return true;
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public boolean isStateful() {
         ColorStateList colorStateList = this.mBackground;
         return (colorStateList != null && colorStateList.isStateful()) || super.isStateful();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void setColorFilter(ColorFilter colorFilter) {
         this.mPaint.setColorFilter(colorFilter);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setCornerRadius(float f) {
+    void setCornerRadius(float f) {
         if (f < 0.0f) {
             throw new IllegalArgumentException("Invalid radius " + f + ". Must be >= 0");
         }
@@ -175,7 +168,7 @@ class RoundRectDrawableWithShadow extends Drawable {
         invalidateSelf();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void draw(Canvas canvas) {
         if (this.mDirty) {
             buildComponents(getBounds());
@@ -265,61 +258,51 @@ class RoundRectDrawableWithShadow extends Drawable {
     }
 
     private void buildComponents(Rect rect) {
-        float f = this.mRawMaxShadowSize * SHADOW_MULTIPLIER;
+        float f = this.mRawMaxShadowSize * 1.5f;
         this.mCardBounds.set(rect.left + this.mRawMaxShadowSize, rect.top + f, rect.right - this.mRawMaxShadowSize, rect.bottom - f);
         buildShadowCorners();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public float getCornerRadius() {
+    float getCornerRadius() {
         return this.mCornerRadius;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void getMaxShadowAndCornerPadding(Rect rect) {
+    void getMaxShadowAndCornerPadding(Rect rect) {
         getPadding(rect);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setShadowSize(float f) {
+    void setShadowSize(float f) {
         setShadowSize(f, this.mRawMaxShadowSize);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setMaxShadowSize(float f) {
+    void setMaxShadowSize(float f) {
         setShadowSize(this.mRawShadowSize, f);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public float getShadowSize() {
+    float getShadowSize() {
         return this.mRawShadowSize;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public float getMaxShadowSize() {
+    float getMaxShadowSize() {
         return this.mRawMaxShadowSize;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public float getMinWidth() {
+    float getMinWidth() {
         float f = this.mRawMaxShadowSize;
         return (Math.max(f, this.mCornerRadius + this.mInsetShadow + (f / 2.0f)) * 2.0f) + ((this.mRawMaxShadowSize + this.mInsetShadow) * 2.0f);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public float getMinHeight() {
+    float getMinHeight() {
         float f = this.mRawMaxShadowSize;
-        return (Math.max(f, this.mCornerRadius + this.mInsetShadow + ((f * SHADOW_MULTIPLIER) / 2.0f)) * 2.0f) + (((this.mRawMaxShadowSize * SHADOW_MULTIPLIER) + this.mInsetShadow) * 2.0f);
+        return (Math.max(f, this.mCornerRadius + this.mInsetShadow + ((f * 1.5f) / 2.0f)) * 2.0f) + (((this.mRawMaxShadowSize * 1.5f) + this.mInsetShadow) * 2.0f);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setColor(ColorStateList colorStateList) {
+    void setColor(ColorStateList colorStateList) {
         setBackground(colorStateList);
         invalidateSelf();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ColorStateList getColor() {
+    ColorStateList getColor() {
         return this.mBackground;
     }
 }

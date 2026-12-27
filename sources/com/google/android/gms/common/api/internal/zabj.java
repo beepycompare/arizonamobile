@@ -2,19 +2,15 @@ package com.google.android.gms.common.api.internal;
 
 import com.google.android.gms.common.internal.BaseGmsClient;
 import java.util.Objects;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
-public final class zabj implements BaseGmsClient.SignOutCallbacks {
-    final /* synthetic */ zabk zaa;
+final class zabj implements BaseGmsClient.SignOutCallbacks {
+    final zabk zaa;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zabj(zabk zabkVar) {
+    zabj(zabk zabkVar) {
         Objects.requireNonNull(zabkVar);
         this.zaa = zabkVar;
     }
 
-    @Override // com.google.android.gms.common.internal.BaseGmsClient.SignOutCallbacks
+    @Override
     public final void onSignOutComplete() {
         this.zaa.zaa.zaF().post(new zabi(this));
     }

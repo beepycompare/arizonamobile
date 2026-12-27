@@ -10,9 +10,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.view.InputDevice;
 import com.arizona.game.natives;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes3.dex */
-public final class GyroInput implements SensorEventListener {
+final class GyroInput implements SensorEventListener {
     private static final long POLL_INTERVAL_MS = 500;
     private boolean gamepadHavePrevious;
     private long gamepadLastGyroNs;
@@ -30,8 +28,8 @@ public final class GyroInput implements SensorEventListener {
     private final SensorManager sensorManager;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final float[] rotationMatrix = new float[9];
-    private final Runnable poll = new Runnable() { // from class: com.arizona.game.core.GyroInput.1
-        @Override // java.lang.Runnable
+    private final Runnable poll = new Runnable() {
+        @Override
         public void run() {
             boolean IsGyroInputNeeded = natives.IsGyroInputNeeded();
             GyroInput.this.findGamepadSensor();
@@ -52,8 +50,7 @@ public final class GyroInput implements SensorEventListener {
         return d > 3.141592653589793d ? f - 6.2831855f : d < -3.141592653589793d ? f + 6.2831855f : f;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public GyroInput(Context context) {
+    GyroInput(Context context) {
         Sensor sensor;
         SensorManager sensorManager = (SensorManager) context.getSystemService("sensor");
         this.sensorManager = sensorManager;
@@ -68,20 +65,17 @@ public final class GyroInput implements SensorEventListener {
         this.phoneSensor = sensor;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void register() {
+    void register() {
         this.handler.removeCallbacks(this.poll);
         this.handler.post(this.poll);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void unregister() {
+    void unregister() {
         this.handler.removeCallbacks(this.poll);
         setPhoneRegistered(false);
         setGamepadRegistered(false);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setPhoneRegistered(boolean z) {
         if (this.phoneRegistered == z) {
             return;
@@ -100,7 +94,6 @@ public final class GyroInput implements SensorEventListener {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setGamepadRegistered(boolean z) {
         SensorManager sensorManager;
         if (this.gamepadRegistered == z) {
@@ -120,7 +113,6 @@ public final class GyroInput implements SensorEventListener {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void findGamepadSensor() {
         Sensor sensor;
         SensorManager sensorManager;
@@ -187,7 +179,7 @@ public final class GyroInput implements SensorEventListener {
         return defaultSensor != null ? defaultSensor : sensorManager.getDefaultSensor(11);
     }
 
-    @Override // android.hardware.SensorEventListener
+    @Override
     public void onSensorChanged(SensorEvent sensorEvent) {
         if (sensorEvent.sensor == this.gamepadSensor) {
             if (this.gamepadRotationVector) {
@@ -241,7 +233,7 @@ public final class GyroInput implements SensorEventListener {
         this.gamepadLastGyroNs = sensorEvent.timestamp;
     }
 
-    @Override // android.hardware.SensorEventListener
+    @Override
     public void onAccuracyChanged(Sensor sensor, int i) {
         this.phoneHavePrevious = false;
         this.gamepadHavePrevious = false;

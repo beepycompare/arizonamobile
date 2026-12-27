@@ -12,7 +12,6 @@ import java.util.Arrays;
 import java.util.MissingFormatArgumentException;
 import org.json.JSONArray;
 import org.json.JSONException;
-/* loaded from: classes4.dex */
 public class NotificationParams {
     private static final int COLOR_TRANSPARENT_IN_HEX = -16777216;
     private static final int EMPTY_JSON_ARRAY_LENGTH = 1;
@@ -28,8 +27,7 @@ public class NotificationParams {
         this.data = new Bundle(bundle);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Integer getNotificationCount() {
+    Integer getNotificationCount() {
         Integer integer = getInteger(Constants.MessageNotificationKeys.NOTIFICATION_COUNT);
         if (integer == null) {
             return null;
@@ -41,8 +39,7 @@ public class NotificationParams {
         return integer;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Integer getNotificationPriority() {
+    Integer getNotificationPriority() {
         Integer integer = getInteger(Constants.MessageNotificationKeys.NOTIFICATION_PRIORITY);
         if (integer == null) {
             return null;
@@ -54,8 +51,7 @@ public class NotificationParams {
         return integer;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Integer getVisibility() {
+    Integer getVisibility() {
         Integer integer = getInteger(Constants.MessageNotificationKeys.VISIBILITY);
         if (integer == null) {
             return null;
@@ -183,8 +179,7 @@ public class NotificationParams {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int[] getLightSettings() {
+    int[] getLightSettings() {
         JSONArray jSONArray = getJSONArray(Constants.MessageNotificationKeys.LIGHT_SETTINGS);
         if (jSONArray == null) {
             return null;

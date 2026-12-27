@@ -23,7 +23,6 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
-/* loaded from: classes2.dex */
 public final class WindowInsetsAnimationCompat {
     private static final boolean DEBUG = false;
     private static final String TAG = "WindowInsetsAnimCompat";
@@ -74,7 +73,6 @@ public final class WindowInsetsAnimationCompat {
         this.mImpl.setAlpha(f);
     }
 
-    /* loaded from: classes2.dex */
     public static final class BoundsCompat {
         private final Insets mLowerBound;
         private final Insets mUpperBound;
@@ -118,7 +116,6 @@ public final class WindowInsetsAnimationCompat {
         return new WindowInsetsAnimationCompat(windowInsetsAnimation);
     }
 
-    /* loaded from: classes2.dex */
     public static abstract class Callback {
         public static final int DISPATCH_MODE_CONTINUE_ON_SUBTREE = 1;
         public static final int DISPATCH_MODE_STOP = 0;
@@ -126,7 +123,6 @@ public final class WindowInsetsAnimationCompat {
         private final int mDispatchMode;
 
         @Retention(RetentionPolicy.SOURCE)
-        /* loaded from: classes2.dex */
         public @interface DispatchMode {
         }
 
@@ -151,8 +147,7 @@ public final class WindowInsetsAnimationCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void setCallback(View view, Callback callback) {
+    static void setCallback(View view, Callback callback) {
         if (Build.VERSION.SDK_INT >= 30) {
             Impl30.setCallback(view, callback);
         } else {
@@ -160,9 +155,7 @@ public final class WindowInsetsAnimationCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class Impl {
+    private static class Impl {
         private float mAlpha = 1.0f;
         private final long mDurationMillis;
         private float mFraction;
@@ -210,9 +203,7 @@ public final class WindowInsetsAnimationCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class Impl21 extends Impl {
+    private static class Impl21 extends Impl {
         private static final Interpolator SHOW_IME_INTERPOLATOR = new PathInterpolator(0.0f, 1.1f, 0.0f, 1.0f);
         private static final Interpolator HIDE_IME_INTERPOLATOR = new FastOutLinearInInterpolator();
         private static final Interpolator SHOW_SYSTEM_BAR_INTERPOLATOR = new DecelerateInterpolator(1.5f);
@@ -286,9 +277,7 @@ public final class WindowInsetsAnimationCompat {
             return builder.build();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
-        /* loaded from: classes2.dex */
-        public static class Impl21OnApplyWindowInsetsListener implements View.OnApplyWindowInsetsListener {
+        private static class Impl21OnApplyWindowInsetsListener implements View.OnApplyWindowInsetsListener {
             private static final int COMPAT_ANIMATION_DURATION_IME = 160;
             private static final int COMPAT_ANIMATION_DURATION_SYSTEM_BAR = 250;
             final Callback mCallback;
@@ -300,7 +289,7 @@ public final class WindowInsetsAnimationCompat {
                 this.mLastInsets = rootWindowInsets != null ? new WindowInsetsCompat.Builder(rootWindowInsets).build() : null;
             }
 
-            @Override // android.view.View.OnApplyWindowInsetsListener
+            @Override
             public WindowInsets onApplyWindowInsets(final View view, WindowInsets windowInsets) {
                 if (!view.isLaidOut()) {
                     this.mLastInsets = WindowInsetsCompat.toWindowInsetsCompat(windowInsets, view);
@@ -334,22 +323,22 @@ public final class WindowInsetsAnimationCompat {
                 final ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(windowInsetsAnimationCompat.getDurationMillis());
                 final BoundsCompat computeAnimationBounds = Impl21.computeAnimationBounds(windowInsetsCompat, windowInsetsCompat2, i3);
                 Impl21.dispatchOnPrepare(view, windowInsetsAnimationCompat, windowInsetsCompat, false);
-                duration.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: androidx.core.view.WindowInsetsAnimationCompat.Impl21.Impl21OnApplyWindowInsetsListener.1
-                    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+                duration.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+                    @Override
                     public void onAnimationUpdate(ValueAnimator valueAnimator) {
                         windowInsetsAnimationCompat.setFraction(valueAnimator.getAnimatedFraction());
                         Impl21.dispatchOnProgress(view, Impl21.interpolateInsets(windowInsetsCompat, windowInsetsCompat2, windowInsetsAnimationCompat.getInterpolatedFraction(), i3), Collections.singletonList(windowInsetsAnimationCompat));
                     }
                 });
-                duration.addListener(new AnimatorListenerAdapter() { // from class: androidx.core.view.WindowInsetsAnimationCompat.Impl21.Impl21OnApplyWindowInsetsListener.2
-                    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+                duration.addListener(new AnimatorListenerAdapter() {
+                    @Override
                     public void onAnimationEnd(Animator animator) {
                         windowInsetsAnimationCompat.setFraction(1.0f);
                         Impl21.dispatchOnEnd(view, windowInsetsAnimationCompat);
                     }
                 });
-                OneShotPreDrawListener.add(view, new Runnable() { // from class: androidx.core.view.WindowInsetsAnimationCompat.Impl21.Impl21OnApplyWindowInsetsListener.3
-                    @Override // java.lang.Runnable
+                OneShotPreDrawListener.add(view, new Runnable() {
+                    @Override
                     public void run() {
                         Impl21.dispatchOnStart(view, windowInsetsAnimationCompat, computeAnimationBounds);
                         duration.start();
@@ -438,9 +427,7 @@ public final class WindowInsetsAnimationCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class Impl30 extends Impl {
+    private static class Impl30 extends Impl {
         private final WindowInsetsAnimation mWrapped;
 
         Impl30(WindowInsetsAnimation windowInsetsAnimation) {
@@ -452,49 +439,47 @@ public final class WindowInsetsAnimationCompat {
             this(new WindowInsetsAnimation(i, interpolator, j));
         }
 
-        @Override // androidx.core.view.WindowInsetsAnimationCompat.Impl
+        @Override
         public int getTypeMask() {
             return this.mWrapped.getTypeMask();
         }
 
-        @Override // androidx.core.view.WindowInsetsAnimationCompat.Impl
+        @Override
         public Interpolator getInterpolator() {
             return this.mWrapped.getInterpolator();
         }
 
-        @Override // androidx.core.view.WindowInsetsAnimationCompat.Impl
+        @Override
         public long getDurationMillis() {
             return this.mWrapped.getDurationMillis();
         }
 
-        @Override // androidx.core.view.WindowInsetsAnimationCompat.Impl
+        @Override
         public float getFraction() {
             return this.mWrapped.getFraction();
         }
 
-        @Override // androidx.core.view.WindowInsetsAnimationCompat.Impl
+        @Override
         public void setFraction(float f) {
             this.mWrapped.setFraction(f);
         }
 
-        @Override // androidx.core.view.WindowInsetsAnimationCompat.Impl
+        @Override
         public float getInterpolatedFraction() {
             return this.mWrapped.getInterpolatedFraction();
         }
 
-        @Override // androidx.core.view.WindowInsetsAnimationCompat.Impl
+        @Override
         public float getAlpha() {
             return this.mWrapped.getAlpha();
         }
 
-        @Override // androidx.core.view.WindowInsetsAnimationCompat.Impl
+        @Override
         public void setAlpha(float f) {
             this.mWrapped.setAlpha(f);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
-        /* loaded from: classes2.dex */
-        public static class ProxyCallback extends WindowInsetsAnimation.Callback {
+        private static class ProxyCallback extends WindowInsetsAnimation.Callback {
             private final HashMap<WindowInsetsAnimation, WindowInsetsAnimationCompat> mAnimations;
             private final Callback mCompat;
             private List<WindowInsetsAnimationCompat> mRORunningAnimations;
@@ -516,17 +501,17 @@ public final class WindowInsetsAnimationCompat {
                 return windowInsetsAnimationCompat;
             }
 
-            @Override // android.view.WindowInsetsAnimation.Callback
+            @Override
             public void onPrepare(WindowInsetsAnimation windowInsetsAnimation) {
                 this.mCompat.onPrepare(getWindowInsetsAnimationCompat(windowInsetsAnimation));
             }
 
-            @Override // android.view.WindowInsetsAnimation.Callback
+            @Override
             public WindowInsetsAnimation.Bounds onStart(WindowInsetsAnimation windowInsetsAnimation, WindowInsetsAnimation.Bounds bounds) {
                 return this.mCompat.onStart(getWindowInsetsAnimationCompat(windowInsetsAnimation), BoundsCompat.toBoundsCompat(bounds)).toBounds();
             }
 
-            @Override // android.view.WindowInsetsAnimation.Callback
+            @Override
             public WindowInsets onProgress(WindowInsets windowInsets, List<WindowInsetsAnimation> list) {
                 ArrayList<WindowInsetsAnimationCompat> arrayList = this.mTmpRunningAnimations;
                 if (arrayList == null) {
@@ -545,7 +530,7 @@ public final class WindowInsetsAnimationCompat {
                 return this.mCompat.onProgress(WindowInsetsCompat.toWindowInsetsCompat(windowInsets), this.mRORunningAnimations).toWindowInsets();
             }
 
-            @Override // android.view.WindowInsetsAnimation.Callback
+            @Override
             public void onEnd(WindowInsetsAnimation windowInsetsAnimation) {
                 this.mCompat.onEnd(getWindowInsetsAnimationCompat(windowInsetsAnimation));
                 this.mAnimations.remove(windowInsetsAnimation);

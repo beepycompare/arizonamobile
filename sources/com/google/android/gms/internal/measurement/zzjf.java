@@ -9,8 +9,6 @@ import java.util.Map;
 import java.util.TreeMap;
 import javax.annotation.Nullable;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzjf extends AbstractSafeParcelable implements Comparable<zzjf> {
     public static final Parcelable.Creator<zzjf> CREATOR = new zzjg();
     public final int zza;
@@ -30,8 +28,8 @@ public final class zzjf extends AbstractSafeParcelable implements Comparable<zzj
         }
     }
 
-    @Override // java.lang.Comparable
-    public final /* synthetic */ int compareTo(zzjf zzjfVar) {
+    @Override
+    public final int compareTo(zzjf zzjfVar) {
         return this.zza - zzjfVar.zza;
     }
 
@@ -67,7 +65,7 @@ public final class zzjf extends AbstractSafeParcelable implements Comparable<zzj
         return sb.toString();
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public final void writeToParcel(Parcel parcel, int i) {
         int i2 = this.zza;
         int beginObjectHeader = SafeParcelWriter.beginObjectHeader(parcel);

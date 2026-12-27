@@ -20,9 +20,7 @@ import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.Reflection;
 import kotlinx.coroutines.flow.Flow;
-/* compiled from: WindowInfoTracker.kt */
 @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0007\bf\u0018\u0000 \u00112\u00020\u0001:\u0001\u0011J\u0016\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00040\u00032\u0006\u0010\u0005\u001a\u00020\u0006H\u0016J\u0016\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00040\u00032\u0006\u0010\u0007\u001a\u00020\bH&J\u0010\u0010\u0010\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006H\u0017R \u0010\t\u001a\b\u0012\u0004\u0012\u00020\u000b0\n8WX\u0097\u0004¢\u0006\f\u0012\u0004\b\f\u0010\r\u001a\u0004\b\u000e\u0010\u000fø\u0001\u0000\u0082\u0002\u0006\n\u0004\b!0\u0001¨\u0006\u0012À\u0006\u0001"}, d2 = {"Landroidx/window/layout/WindowInfoTracker;", "", "windowLayoutInfo", "Lkotlinx/coroutines/flow/Flow;", "Landroidx/window/layout/WindowLayoutInfo;", "context", "Landroid/content/Context;", "activity", "Landroid/app/Activity;", "supportedPostures", "", "Landroidx/window/layout/SupportedPosture;", "getSupportedPostures$annotations", "()V", "getSupportedPostures", "()Ljava/util/List;", "getCurrentWindowLayoutInfo", "Companion", "window_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public interface WindowInfoTracker {
     public static final Companion Companion = Companion.$$INSTANCE;
 
@@ -31,7 +29,7 @@ public interface WindowInfoTracker {
         return Companion.getOrCreate(context);
     }
 
-    static /* synthetic */ void getSupportedPostures$annotations() {
+    static void getSupportedPostures$annotations() {
     }
 
     @JvmStatic
@@ -65,22 +63,20 @@ public interface WindowInfoTracker {
         throw new NotImplementedError("Method was not implemented.");
     }
 
-    /* compiled from: WindowInfoTracker.kt */
     @Metadata(d1 = {"\u0000:\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0003\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0010\u0010\u0011\u001a\u00020\u00122\u0006\u0010\u0013\u001a\u00020\u0014H\u0007J\u0010\u0010\u0015\u001a\u00020\u00162\u0006\u0010\u0017\u001a\u00020\u0010H\u0007J\b\u0010\u0018\u001a\u00020\u0016H\u0007R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082D¢\u0006\u0002\n\u0000R\u0010\u0010\u0006\u001a\u0004\u0018\u00010\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R#\u0010\b\u001a\u0004\u0018\u00010\t8@X\u0080\u0084\u0002¢\u0006\u0012\n\u0004\b\r\u0010\u000e\u0012\u0004\b\n\u0010\u0003\u001a\u0004\b\u000b\u0010\fR\u000e\u0010\u000f\u001a\u00020\u0010X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\u0019"}, d2 = {"Landroidx/window/layout/WindowInfoTracker$Companion;", "", "<init>", "()V", "DEBUG", "", "TAG", "", "extensionBackend", "Landroidx/window/layout/adapter/WindowBackend;", "getExtensionBackend$window_release$annotations", "getExtensionBackend$window_release", "()Landroidx/window/layout/adapter/WindowBackend;", "extensionBackend$delegate", "Lkotlin/Lazy;", "decorator", "Landroidx/window/layout/WindowInfoTrackerDecorator;", "getOrCreate", "Landroidx/window/layout/WindowInfoTracker;", "context", "Landroid/content/Context;", "overrideDecorator", "", "overridingDecorator", "reset", "window_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class Companion {
         private static final boolean DEBUG = false;
-        static final /* synthetic */ Companion $$INSTANCE = new Companion();
+        static final Companion $$INSTANCE = new Companion();
         private static final String TAG = Reflection.getOrCreateKotlinClass(WindowInfoTracker.class).getSimpleName();
-        private static final Lazy<WindowBackend> extensionBackend$delegate = LazyKt.lazy(new Function0() { // from class: androidx.window.layout.WindowInfoTracker$Companion$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function0
+        private static final Lazy<WindowBackend> extensionBackend$delegate = LazyKt.lazy(new Function0() {
+            @Override
             public final Object invoke() {
                 return WindowInfoTracker.Companion.extensionBackend_delegate$lambda$2();
             }
         });
         private static WindowInfoTrackerDecorator decorator = EmptyDecorator.INSTANCE;
 
-        public static /* synthetic */ void getExtensionBackend$window_release$annotations() {
+        public static void getExtensionBackend$window_release$annotations() {
         }
 
         private Companion() {
@@ -90,8 +86,7 @@ public interface WindowInfoTracker {
             return extensionBackend$delegate.getValue();
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static final WindowBackend extensionBackend_delegate$lambda$2() {
+        static final WindowBackend extensionBackend_delegate$lambda$2() {
             WindowLayoutComponent windowLayoutComponent;
             try {
                 ClassLoader classLoader = WindowInfoTracker.class.getClassLoader();

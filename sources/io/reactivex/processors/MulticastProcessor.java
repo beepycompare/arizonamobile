@@ -23,7 +23,6 @@ import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
 @SchedulerSupport("none")
 @BackpressureSupport(BackpressureKind.FULL)
-/* loaded from: classes5.dex */
 public final class MulticastProcessor<T> extends FlowableProcessor<T> {
     static final MulticastSubscription[] EMPTY = new MulticastSubscription[0];
     static final MulticastSubscription[] TERMINATED = new MulticastSubscription[0];
@@ -83,7 +82,7 @@ public final class MulticastProcessor<T> extends FlowableProcessor<T> {
         }
     }
 
-    @Override // org.reactivestreams.Subscriber
+    @Override
     public void onSubscribe(Subscription subscription) {
         if (SubscriptionHelper.setOnce(this.upstream, subscription)) {
             if (subscription instanceof QueueSubscription) {
@@ -107,7 +106,7 @@ public final class MulticastProcessor<T> extends FlowableProcessor<T> {
         }
     }
 
-    @Override // org.reactivestreams.Subscriber
+    @Override
     public void onNext(T t) {
         if (this.once.get()) {
             return;
@@ -135,7 +134,7 @@ public final class MulticastProcessor<T> extends FlowableProcessor<T> {
         return false;
     }
 
-    @Override // org.reactivestreams.Subscriber
+    @Override
     public void onError(Throwable th) {
         ObjectHelper.requireNonNull(th, "onError called with null. Null values are generally not allowed in 2.x operators and sources.");
         if (this.once.compareAndSet(false, true)) {
@@ -147,7 +146,7 @@ public final class MulticastProcessor<T> extends FlowableProcessor<T> {
         RxJavaPlugins.onError(th);
     }
 
-    @Override // org.reactivestreams.Subscriber
+    @Override
     public void onComplete() {
         if (this.once.compareAndSet(false, true)) {
             this.done = true;
@@ -155,22 +154,22 @@ public final class MulticastProcessor<T> extends FlowableProcessor<T> {
         }
     }
 
-    @Override // io.reactivex.processors.FlowableProcessor
+    @Override
     public boolean hasSubscribers() {
         return this.subscribers.get().length != 0;
     }
 
-    @Override // io.reactivex.processors.FlowableProcessor
+    @Override
     public boolean hasThrowable() {
         return this.once.get() && this.error != null;
     }
 
-    @Override // io.reactivex.processors.FlowableProcessor
+    @Override
     public boolean hasComplete() {
         return this.once.get() && this.error == null;
     }
 
-    @Override // io.reactivex.processors.FlowableProcessor
+    @Override
     public Throwable getThrowable() {
         if (this.once.get()) {
             return this.error;
@@ -178,7 +177,7 @@ public final class MulticastProcessor<T> extends FlowableProcessor<T> {
         return null;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super T> subscriber) {
         Throwable th;
         MulticastSubscription<T> multicastSubscription = new MulticastSubscription<>(subscriber, this);
@@ -380,9 +379,7 @@ public final class MulticastProcessor<T> extends FlowableProcessor<T> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class MulticastSubscription<T> extends AtomicLong implements Subscription {
+    static final class MulticastSubscription<T> extends AtomicLong implements Subscription {
         private static final long serialVersionUID = -363282618957264509L;
         final Subscriber<? super T> downstream;
         long emitted;
@@ -393,7 +390,7 @@ public final class MulticastProcessor<T> extends FlowableProcessor<T> {
             this.parent = multicastProcessor;
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             long j2;
             long j3;
@@ -412,7 +409,7 @@ public final class MulticastProcessor<T> extends FlowableProcessor<T> {
             }
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             if (getAndSet(Long.MIN_VALUE) != Long.MIN_VALUE) {
                 this.parent.remove(this);

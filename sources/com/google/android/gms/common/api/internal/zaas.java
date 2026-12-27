@@ -5,8 +5,6 @@ import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.api.Api;
 import com.google.android.gms.common.api.internal.BaseImplementation;
 import java.util.Collections;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class zaas implements zaba {
     private final zabd zaa;
 
@@ -14,7 +12,7 @@ public final class zaas implements zaba {
         this.zaa = zabdVar;
     }
 
-    @Override // com.google.android.gms.common.api.internal.zaba
+    @Override
     public final void zaa() {
         zabd zabdVar = this.zaa;
         for (Api.Client client : zabdVar.zaa.values()) {
@@ -23,36 +21,36 @@ public final class zaas implements zaba {
         zabdVar.zag.zad = Collections.emptySet();
     }
 
-    @Override // com.google.android.gms.common.api.internal.zaba
+    @Override
     public final BaseImplementation.ApiMethodImpl zab(BaseImplementation.ApiMethodImpl apiMethodImpl) {
         this.zaa.zag.zaa.add(apiMethodImpl);
         return apiMethodImpl;
     }
 
-    @Override // com.google.android.gms.common.api.internal.zaba
+    @Override
     public final BaseImplementation.ApiMethodImpl zac(BaseImplementation.ApiMethodImpl apiMethodImpl) {
         throw new IllegalStateException("GoogleApiClient is not connected yet.");
     }
 
-    @Override // com.google.android.gms.common.api.internal.zaba
+    @Override
     public final boolean zad() {
         return true;
     }
 
-    @Override // com.google.android.gms.common.api.internal.zaba
+    @Override
     public final void zae() {
         this.zaa.zao();
     }
 
-    @Override // com.google.android.gms.common.api.internal.zaba
+    @Override
     public final void zaf(Bundle bundle) {
     }
 
-    @Override // com.google.android.gms.common.api.internal.zaba
+    @Override
     public final void zag(ConnectionResult connectionResult, Api api, boolean z) {
     }
 
-    @Override // com.google.android.gms.common.api.internal.zaba
+    @Override
     public final void zah(int i) {
     }
 }

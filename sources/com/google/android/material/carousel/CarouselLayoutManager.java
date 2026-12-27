@@ -24,7 +24,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
-/* loaded from: classes4.dex */
 public class CarouselLayoutManager extends RecyclerView.LayoutManager implements Carousel, RecyclerView.SmoothScroller.ScrollVectorProvider {
     public static final int ALIGNMENT_CENTER = 1;
     public static final int ALIGNMENT_START = 0;
@@ -52,28 +51,24 @@ public class CarouselLayoutManager extends RecyclerView.LayoutManager implements
         return i5 < i3 ? i3 - i2 : i5 > i4 ? i4 - i2 : i;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public boolean isAutoMeasureEnabled() {
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$new$0$com-google-android-material-carousel-CarouselLayoutManager  reason: not valid java name */
-    public /* synthetic */ void m9585x2ff337cb(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+    void m9586x2ff337cb(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
         if (i3 - i == i7 - i5 && i4 - i2 == i8 - i6) {
             return;
         }
-        view.post(new Runnable() { // from class: com.google.android.material.carousel.CarouselLayoutManager$$ExternalSyntheticLambda0
-            @Override // java.lang.Runnable
+        view.post(new Runnable() {
+            @Override
             public final void run() {
                 CarouselLayoutManager.this.refreshKeylineState();
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class ChildCalculations {
+    private static final class ChildCalculations {
         final float center;
         final View child;
         final float offsetCenter;
@@ -99,10 +94,10 @@ public class CarouselLayoutManager extends RecyclerView.LayoutManager implements
         this.isDebuggingEnabled = false;
         this.debugItemDecoration = new DebugItemDecoration();
         this.currentFillStartPosition = 0;
-        this.recyclerViewSizeChangeListener = new View.OnLayoutChangeListener() { // from class: com.google.android.material.carousel.CarouselLayoutManager$$ExternalSyntheticLambda1
-            @Override // android.view.View.OnLayoutChangeListener
+        this.recyclerViewSizeChangeListener = new View.OnLayoutChangeListener() {
+            @Override
             public final void onLayoutChange(View view, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9) {
-                CarouselLayoutManager.this.m9585x2ff337cb(view, i2, i3, i4, i5, i6, i7, i8, i9);
+                CarouselLayoutManager.this.m9586x2ff337cb(view, i2, i3, i4, i5, i6, i7, i8, i9);
             }
         };
         this.currentEstimatedPosition = -1;
@@ -115,10 +110,10 @@ public class CarouselLayoutManager extends RecyclerView.LayoutManager implements
         this.isDebuggingEnabled = false;
         this.debugItemDecoration = new DebugItemDecoration();
         this.currentFillStartPosition = 0;
-        this.recyclerViewSizeChangeListener = new View.OnLayoutChangeListener() { // from class: com.google.android.material.carousel.CarouselLayoutManager$$ExternalSyntheticLambda1
-            @Override // android.view.View.OnLayoutChangeListener
+        this.recyclerViewSizeChangeListener = new View.OnLayoutChangeListener() {
+            @Override
             public final void onLayoutChange(View view, int i22, int i3, int i4, int i5, int i6, int i7, int i8, int i9) {
-                CarouselLayoutManager.this.m9585x2ff337cb(view, i22, i3, i4, i5, i6, i7, i8, i9);
+                CarouselLayoutManager.this.m9586x2ff337cb(view, i22, i3, i4, i5, i6, i7, i8, i9);
             }
         };
         this.currentEstimatedPosition = -1;
@@ -145,7 +140,7 @@ public class CarouselLayoutManager extends RecyclerView.LayoutManager implements
         refreshKeylineState();
     }
 
-    @Override // com.google.android.material.carousel.Carousel
+    @Override
     public int getCarouselAlignment() {
         return this.carouselAlignment;
     }
@@ -170,7 +165,7 @@ public class CarouselLayoutManager extends RecyclerView.LayoutManager implements
         return getPaddingRight();
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public RecyclerView.LayoutParams generateDefaultLayoutParams() {
         return new RecyclerView.LayoutParams(-2, -2);
     }
@@ -180,7 +175,7 @@ public class CarouselLayoutManager extends RecyclerView.LayoutManager implements
         refreshKeylineState();
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void onAttachedToWindow(RecyclerView recyclerView) {
         super.onAttachedToWindow(recyclerView);
         this.carouselStrategy.initialize(recyclerView.getContext());
@@ -188,13 +183,13 @@ public class CarouselLayoutManager extends RecyclerView.LayoutManager implements
         recyclerView.addOnLayoutChangeListener(this.recyclerViewSizeChangeListener);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void onDetachedFromWindow(RecyclerView recyclerView, RecyclerView.Recycler recycler) {
         super.onDetachedFromWindow(recyclerView, recycler);
         recyclerView.removeOnLayoutChangeListener(this.recyclerViewSizeChangeListener);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void onLayoutChildren(RecyclerView.Recycler recycler, RecyclerView.State state) {
         if (state.getItemCount() <= 0 || getContainerSize() <= 0.0f) {
             removeAndRecycleAllViews(recycler);
@@ -258,7 +253,6 @@ public class CarouselLayoutManager extends RecyclerView.LayoutManager implements
         return 0;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void refreshKeylineState() {
         this.keylineStateList = null;
         requestLayout();
@@ -278,7 +272,7 @@ public class CarouselLayoutManager extends RecyclerView.LayoutManager implements
         validateChildOrderIfDebugging();
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void onLayoutCompleted(RecyclerView.State state) {
         super.onLayoutCompleted(state);
         if (getChildCount() == 0) {
@@ -383,7 +377,7 @@ public class CarouselLayoutManager extends RecyclerView.LayoutManager implements
         return isLayoutRtl() ? addEnd > ((float) getContainerSize()) : addEnd < 0.0f;
     }
 
-    @Override // com.google.android.material.carousel.Carousel
+    @Override
     public boolean isHorizontal() {
         return this.orientationHelper.orientation == 0;
     }
@@ -393,7 +387,7 @@ public class CarouselLayoutManager extends RecyclerView.LayoutManager implements
         return isLayoutRtl() ? addStart < 0.0f : addStart > ((float) getContainerSize());
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void getDecoratedBoundsWithMargins(View view, Rect rect) {
         super.getDecoratedBoundsWithMargins(view, rect);
         float centerY = rect.centerY();
@@ -535,7 +529,7 @@ public class CarouselLayoutManager extends RecyclerView.LayoutManager implements
         }
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void measureChildWithMargins(View view, int i, int i2) {
         float f;
         float f2;
@@ -560,7 +554,6 @@ public class CarouselLayoutManager extends RecyclerView.LayoutManager implements
         view.measure(getChildMeasureSpec(getWidth(), getWidthMode(), getPaddingLeft() + getPaddingRight() + layoutParams.leftMargin + layoutParams.rightMargin + i3, (int) f, canScrollHorizontally()), getChildMeasureSpec(getHeight(), getHeightMode(), getPaddingTop() + getPaddingBottom() + layoutParams.topMargin + layoutParams.bottomMargin + i4, (int) f2, canScrollVertically()));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public int getParentLeft() {
         return this.orientationHelper.getParentLeft();
     }
@@ -569,27 +562,24 @@ public class CarouselLayoutManager extends RecyclerView.LayoutManager implements
         return this.orientationHelper.getParentStart();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public int getParentRight() {
         return this.orientationHelper.getParentRight();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public int getParentTop() {
         return this.orientationHelper.getParentTop();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public int getParentBottom() {
         return this.orientationHelper.getParentBottom();
     }
 
-    @Override // com.google.android.material.carousel.Carousel
+    @Override
     public int getContainerWidth() {
         return getWidth();
     }
 
-    @Override // com.google.android.material.carousel.Carousel
+    @Override
     public int getContainerHeight() {
         return getHeight();
     }
@@ -601,8 +591,7 @@ public class CarouselLayoutManager extends RecyclerView.LayoutManager implements
         return getContainerHeight();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean isLayoutRtl() {
+    boolean isLayoutRtl() {
         return isHorizontal() && getLayoutDirection() == 1;
     }
 
@@ -614,7 +603,7 @@ public class CarouselLayoutManager extends RecyclerView.LayoutManager implements
         return isLayoutRtl() ? f - f2 : f + f2;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void onInitializeAccessibilityEvent(AccessibilityEvent accessibilityEvent) {
         super.onInitializeAccessibilityEvent(accessibilityEvent);
         if (getChildCount() > 0) {
@@ -651,7 +640,7 @@ public class CarouselLayoutManager extends RecyclerView.LayoutManager implements
         return i3;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.SmoothScroller.ScrollVectorProvider
+    @Override
     public PointF computeScrollVectorForPosition(int i) {
         if (this.keylineStateList == null) {
             return null;
@@ -667,8 +656,7 @@ public class CarouselLayoutManager extends RecyclerView.LayoutManager implements
         return getScrollOffsetForPosition(i, keylineState) - this.scrollOffset;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getOffsetToScrollToPositionForSnap(int i, boolean z) {
+    int getOffsetToScrollToPositionForSnap(int i, boolean z) {
         int offsetToScrollToPosition = getOffsetToScrollToPosition(i, this.keylineStateList.getShiftedState(this.scrollOffset, this.minScroll, this.maxScroll, true));
         int offsetToScrollToPosition2 = this.keylineStatePositionMap != null ? getOffsetToScrollToPosition(i, getKeylineStateForPosition(i)) : offsetToScrollToPosition;
         return (!z || Math.abs(offsetToScrollToPosition2) >= Math.abs(offsetToScrollToPosition)) ? offsetToScrollToPosition : offsetToScrollToPosition2;
@@ -680,7 +668,7 @@ public class CarouselLayoutManager extends RecyclerView.LayoutManager implements
         return (map == null || (keylineState = map.get(Integer.valueOf(MathUtils.clamp(i, 0, Math.max(0, getItemCount() + (-1)))))) == null) ? this.keylineStateList.getDefaultState() : keylineState;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void scrollToPosition(int i) {
         this.currentEstimatedPosition = i;
         if (this.keylineStateList == null) {
@@ -692,15 +680,15 @@ public class CarouselLayoutManager extends RecyclerView.LayoutManager implements
         requestLayout();
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void smoothScrollToPosition(RecyclerView recyclerView, RecyclerView.State state, int i) {
-        LinearSmoothScroller linearSmoothScroller = new LinearSmoothScroller(recyclerView.getContext()) { // from class: com.google.android.material.carousel.CarouselLayoutManager.1
-            @Override // androidx.recyclerview.widget.RecyclerView.SmoothScroller
+        LinearSmoothScroller linearSmoothScroller = new LinearSmoothScroller(recyclerView.getContext()) {
+            @Override
             public PointF computeScrollVectorForPosition(int i2) {
                 return CarouselLayoutManager.this.computeScrollVectorForPosition(i2);
             }
 
-            @Override // androidx.recyclerview.widget.LinearSmoothScroller
+            @Override
             public int calculateDxToMakeVisible(View view, int i2) {
                 if (CarouselLayoutManager.this.keylineStateList == null || !CarouselLayoutManager.this.isHorizontal()) {
                     return 0;
@@ -709,7 +697,7 @@ public class CarouselLayoutManager extends RecyclerView.LayoutManager implements
                 return carouselLayoutManager.calculateScrollDeltaToMakePositionVisible(carouselLayoutManager.getPosition(view));
             }
 
-            @Override // androidx.recyclerview.widget.LinearSmoothScroller
+            @Override
             public int calculateDyToMakeVisible(View view, int i2) {
                 if (CarouselLayoutManager.this.keylineStateList == null || CarouselLayoutManager.this.isHorizontal()) {
                     return 0;
@@ -726,12 +714,12 @@ public class CarouselLayoutManager extends RecyclerView.LayoutManager implements
         return (int) (this.scrollOffset - getScrollOffsetForPosition(i, getKeylineStateForPosition(i)));
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public boolean canScrollHorizontally() {
         return isHorizontal();
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public int scrollHorizontallyBy(int i, RecyclerView.Recycler recycler, RecyclerView.State state) {
         if (canScrollHorizontally()) {
             return scrollBy(i, recycler, state);
@@ -739,12 +727,12 @@ public class CarouselLayoutManager extends RecyclerView.LayoutManager implements
         return 0;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public boolean canScrollVertically() {
         return !isHorizontal();
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public int scrollVerticallyBy(int i, RecyclerView.Recycler recycler, RecyclerView.State state) {
         if (canScrollVertically()) {
             return scrollBy(i, recycler, state);
@@ -752,7 +740,6 @@ public class CarouselLayoutManager extends RecyclerView.LayoutManager implements
         return 0;
     }
 
-    /* loaded from: classes4.dex */
     private static class LayoutDirection {
         private static final int INVALID_LAYOUT = Integer.MIN_VALUE;
         private static final int LAYOUT_END = 1;
@@ -790,7 +777,7 @@ public class CarouselLayoutManager extends RecyclerView.LayoutManager implements
         return -1;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public View onFocusSearchFailed(View view, int i, RecyclerView.Recycler recycler, RecyclerView.State state) {
         int convertFocusDirectionToLayoutDirection;
         if (getChildCount() == 0 || (convertFocusDirectionToLayoutDirection = convertFocusDirectionToLayoutDirection(i)) == Integer.MIN_VALUE) {
@@ -818,7 +805,7 @@ public class CarouselLayoutManager extends RecyclerView.LayoutManager implements
         return getChildAt(isLayoutRtl() ? 0 : getChildCount() - 1);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public boolean requestChildRectangleOnScreen(RecyclerView recyclerView, View view, Rect rect, boolean z, boolean z2) {
         int smallestScrollOffsetToFocalKeyline;
         if (this.keylineStateList == null || (smallestScrollOffsetToFocalKeyline = getSmallestScrollOffsetToFocalKeyline(getPosition(view), getKeylineStateForPosition(getPosition(view)))) == 0) {
@@ -884,12 +871,12 @@ public class CarouselLayoutManager extends RecyclerView.LayoutManager implements
         return calculateChildOffsetCenterForLocation;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public int computeHorizontalScrollOffset(RecyclerView.State state) {
         return this.scrollOffset;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public int computeHorizontalScrollExtent(RecyclerView.State state) {
         if (getChildCount() == 0 || this.keylineStateList == null || getItemCount() <= 1) {
             return 0;
@@ -897,17 +884,17 @@ public class CarouselLayoutManager extends RecyclerView.LayoutManager implements
         return (int) (getWidth() * (this.keylineStateList.getDefaultState().getItemSize() / computeHorizontalScrollRange(state)));
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public int computeHorizontalScrollRange(RecyclerView.State state) {
         return this.maxScroll - this.minScroll;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public int computeVerticalScrollOffset(RecyclerView.State state) {
         return this.scrollOffset;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public int computeVerticalScrollExtent(RecyclerView.State state) {
         if (getChildCount() == 0 || this.keylineStateList == null || getItemCount() <= 1) {
             return 0;
@@ -915,7 +902,7 @@ public class CarouselLayoutManager extends RecyclerView.LayoutManager implements
         return (int) (getHeight() * (this.keylineStateList.getDefaultState().getItemSize() / computeVerticalScrollRange(state)));
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public int computeVerticalScrollRange(RecyclerView.State state) {
         return this.maxScroll - this.minScroll;
     }
@@ -936,19 +923,19 @@ public class CarouselLayoutManager extends RecyclerView.LayoutManager implements
         }
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void onItemsAdded(RecyclerView recyclerView, int i, int i2) {
         super.onItemsAdded(recyclerView, i, i2);
         updateItemCount();
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void onItemsRemoved(RecyclerView recyclerView, int i, int i2) {
         super.onItemsRemoved(recyclerView, i, i2);
         updateItemCount();
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
+    @Override
     public void onItemsChanged(RecyclerView recyclerView) {
         super.onItemsChanged(recyclerView);
         updateItemCount();
@@ -975,9 +962,7 @@ public class CarouselLayoutManager extends RecyclerView.LayoutManager implements
         recyclerView.invalidateItemDecorations();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class KeylineRange {
+    private static class KeylineRange {
         final KeylineState.Keyline leftOrTop;
         final KeylineState.Keyline rightOrBottom;
 
@@ -988,9 +973,7 @@ public class CarouselLayoutManager extends RecyclerView.LayoutManager implements
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class DebugItemDecoration extends RecyclerView.ItemDecoration {
+    private static class DebugItemDecoration extends RecyclerView.ItemDecoration {
         private List<KeylineState.Keyline> keylines;
         private final Paint linePaint;
 
@@ -1006,7 +989,7 @@ public class CarouselLayoutManager extends RecyclerView.LayoutManager implements
             this.keylines = Collections.unmodifiableList(list);
         }
 
-        @Override // androidx.recyclerview.widget.RecyclerView.ItemDecoration
+        @Override
         public void onDrawOver(Canvas canvas, RecyclerView recyclerView, RecyclerView.State state) {
             super.onDrawOver(canvas, recyclerView, state);
             this.linePaint.setStrokeWidth(recyclerView.getResources().getDimension(R.dimen.m3_carousel_debug_keyline_width));

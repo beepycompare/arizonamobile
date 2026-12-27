@@ -3,17 +3,13 @@ package com.squareup.picasso;
 import android.graphics.Bitmap;
 import android.graphics.drawable.Drawable;
 import com.squareup.picasso.Picasso;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes5.dex */
-public final class TargetAction extends Action<Target> {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public TargetAction(Picasso picasso, Target target, Request request, int i, int i2, Drawable drawable, String str, Object obj, int i3) {
+final class TargetAction extends Action<Target> {
+    TargetAction(Picasso picasso, Target target, Request request, int i, int i2, Drawable drawable, String str, Object obj, int i3) {
         super(picasso, target, request, i, i2, i3, drawable, str, obj, false);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.squareup.picasso.Action
-    public void complete(Bitmap bitmap, Picasso.LoadedFrom loadedFrom) {
+    @Override
+    void complete(Bitmap bitmap, Picasso.LoadedFrom loadedFrom) {
         if (bitmap == null) {
             throw new AssertionError(String.format("Attempted to complete action with no result!\n%s", this));
         }
@@ -26,9 +22,8 @@ public final class TargetAction extends Action<Target> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.squareup.picasso.Action
-    public void error(Exception exc) {
+    @Override
+    void error(Exception exc) {
         Target target = getTarget();
         if (target != null) {
             if (this.errorResId != 0) {

@@ -1,14 +1,12 @@
 package com.squareup.picasso;
-/* loaded from: classes5.dex */
 public interface Callback {
 
-    /* loaded from: classes5.dex */
     public static class EmptyCallback implements Callback {
-        @Override // com.squareup.picasso.Callback
+        @Override
         public void onError(Exception exc) {
         }
 
-        @Override // com.squareup.picasso.Callback
+        @Override
         public void onSuccess() {
         }
     }

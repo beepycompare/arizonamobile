@@ -34,7 +34,6 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.Executor;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public class RemoteConfigComponent implements FirebaseRemoteConfigInterop {
     public static final String ACTIVATE_FILE_NAME = "activate";
     public static final long CONNECTION_TIMEOUT_IN_SECONDS = 60;
@@ -56,13 +55,11 @@ public class RemoteConfigComponent implements FirebaseRemoteConfigInterop {
     private static final Random DEFAULT_RANDOM = new Random();
     private static final Map<String, FirebaseRemoteConfig> frcNamespaceInstancesStatic = new HashMap();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ AnalyticsConnector lambda$getFetchHandler$0() {
+    static AnalyticsConnector lambda$getFetchHandler$0() {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public RemoteConfigComponent(Context context, ScheduledExecutorService scheduledExecutorService, FirebaseApp firebaseApp, FirebaseInstallationsApi firebaseInstallationsApi, FirebaseABTesting firebaseABTesting, Provider<AnalyticsConnector> provider) {
+    RemoteConfigComponent(Context context, ScheduledExecutorService scheduledExecutorService, FirebaseApp firebaseApp, FirebaseInstallationsApi firebaseInstallationsApi, FirebaseABTesting firebaseABTesting, Provider<AnalyticsConnector> provider) {
         this(context, scheduledExecutorService, firebaseApp, firebaseInstallationsApi, firebaseABTesting, provider, true);
     }
 
@@ -78,8 +75,8 @@ public class RemoteConfigComponent implements FirebaseRemoteConfigInterop {
         this.appId = firebaseApp.getOptions().getApplicationId();
         GlobalBackgroundListener.ensureBackgroundListenerIsRegistered(context);
         if (z) {
-            Tasks.call(scheduledExecutorService, new Callable() { // from class: com.google.firebase.remoteconfig.RemoteConfigComponent$$ExternalSyntheticLambda1
-                @Override // java.util.concurrent.Callable
+            Tasks.call(scheduledExecutorService, new Callable() {
+                @Override
                 public final Object call() {
                     return RemoteConfigComponent.this.getDefault();
                 }
@@ -87,8 +84,7 @@ public class RemoteConfigComponent implements FirebaseRemoteConfigInterop {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public FirebaseRemoteConfig getDefault() {
+    FirebaseRemoteConfig getDefault() {
         return get(DEFAULT_NAMESPACE);
     }
 
@@ -111,8 +107,8 @@ public class RemoteConfigComponent implements FirebaseRemoteConfigInterop {
                 if (personalization != null) {
                     try {
                         Objects.requireNonNull(personalization);
-                        getHandler.addListener(new BiConsumer() { // from class: com.google.firebase.remoteconfig.RemoteConfigComponent$$ExternalSyntheticLambda0
-                            @Override // com.google.android.gms.common.util.BiConsumer
+                        getHandler.addListener(new BiConsumer() {
+                            @Override
                             public final void accept(Object obj, Object obj2) {
                                 Personalization.this.logArmActive((String) obj, (ConfigContainer) obj2);
                             }
@@ -174,8 +170,8 @@ public class RemoteConfigComponent implements FirebaseRemoteConfigInterop {
     }
 
     synchronized ConfigFetchHandler getFetchHandler(String str, ConfigCacheClient configCacheClient, ConfigSharedPrefsClient configSharedPrefsClient) {
-        return new ConfigFetchHandler(this.firebaseInstallations, isPrimaryApp(this.firebaseApp) ? this.analyticsConnector : new Provider() { // from class: com.google.firebase.remoteconfig.RemoteConfigComponent$$ExternalSyntheticLambda2
-            @Override // com.google.firebase.inject.Provider
+        return new ConfigFetchHandler(this.firebaseInstallations, isPrimaryApp(this.firebaseApp) ? this.analyticsConnector : new Provider() {
+            @Override
             public final Object get() {
                 return RemoteConfigComponent.lambda$getFetchHandler$0();
             }
@@ -213,7 +209,6 @@ public class RemoteConfigComponent implements FirebaseRemoteConfigInterop {
         return firebaseApp.getName().equals(FirebaseApp.DEFAULT_APP_NAME);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static synchronized void notifyRCInstances(boolean z) {
         synchronized (RemoteConfigComponent.class) {
             for (FirebaseRemoteConfig firebaseRemoteConfig : frcNamespaceInstancesStatic.values()) {
@@ -222,19 +217,17 @@ public class RemoteConfigComponent implements FirebaseRemoteConfigInterop {
         }
     }
 
-    @Override // com.google.firebase.remoteconfig.interop.FirebaseRemoteConfigInterop
+    @Override
     public void registerRolloutsStateSubscriber(String str, RolloutsStateSubscriber rolloutsStateSubscriber) {
         get(str).getRolloutsStateSubscriptionsHandler().registerRolloutsStateSubscriber(rolloutsStateSubscriber);
     }
 
-    /* loaded from: classes4.dex */
     private static class GlobalBackgroundListener implements BackgroundDetector.BackgroundStateChangeListener {
         private static final AtomicReference<GlobalBackgroundListener> INSTANCE = new AtomicReference<>();
 
         private GlobalBackgroundListener() {
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public static void ensureBackgroundListenerIsRegistered(Context context) {
             Application application = (Application) context.getApplicationContext();
             AtomicReference<GlobalBackgroundListener> atomicReference = INSTANCE;
@@ -247,7 +240,7 @@ public class RemoteConfigComponent implements FirebaseRemoteConfigInterop {
             }
         }
 
-        @Override // com.google.android.gms.common.api.internal.BackgroundDetector.BackgroundStateChangeListener
+        @Override
         public void onBackgroundStateChanged(boolean z) {
             RemoteConfigComponent.notifyRCInstances(z);
         }

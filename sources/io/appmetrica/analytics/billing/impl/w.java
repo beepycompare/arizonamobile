@@ -7,7 +7,6 @@ import io.appmetrica.analytics.protobuf.nano.InvalidProtocolBufferNanoException;
 import io.appmetrica.analytics.protobuf.nano.MessageNano;
 import io.appmetrica.analytics.protobuf.nano.WireFormatNano;
 import java.io.IOException;
-/* loaded from: classes5.dex */
 public final class w extends MessageNano {
     public static final int c = 0;
     public static final int d = 1;
@@ -15,9 +14,7 @@ public final class w extends MessageNano {
     public static final int f = 3;
     public static final int g = 4;
     public static volatile w[] h;
-
-    /* renamed from: a  reason: collision with root package name */
-    public int f281a;
+    public int f280a;
     public int b;
 
     public w() {
@@ -36,16 +33,16 @@ public final class w extends MessageNano {
     }
 
     public final w a() {
-        this.f281a = 0;
+        this.f280a = 0;
         this.b = 0;
         this.cachedSize = -1;
         return this;
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
+    @Override
     public final int computeSerializedSize() {
         int computeSerializedSize = super.computeSerializedSize();
-        int i = this.f281a;
+        int i = this.f280a;
         if (i != 0) {
             computeSerializedSize += CodedOutputByteBufferNano.computeUInt32Size(1, i);
         }
@@ -53,9 +50,9 @@ public final class w extends MessageNano {
         return i2 != 0 ? CodedOutputByteBufferNano.computeInt32Size(2, i2) + computeSerializedSize : computeSerializedSize;
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
+    @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        int i = this.f281a;
+        int i = this.f280a;
         if (i != 0) {
             codedOutputByteBufferNano.writeUInt32(1, i);
         }
@@ -66,15 +63,14 @@ public final class w extends MessageNano {
         super.writeTo(codedOutputByteBufferNano);
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
-    /* renamed from: a */
+    @Override
     public final w mergeFrom(CodedInputByteBufferNano codedInputByteBufferNano) throws IOException {
         while (true) {
             int readTag = codedInputByteBufferNano.readTag();
             if (readTag == 0) {
                 break;
             } else if (readTag == 8) {
-                this.f281a = codedInputByteBufferNano.readUInt32();
+                this.f280a = codedInputByteBufferNano.readUInt32();
             } else if (readTag != 16) {
                 if (!WireFormatNano.parseUnknownField(codedInputByteBufferNano, readTag)) {
                     break;

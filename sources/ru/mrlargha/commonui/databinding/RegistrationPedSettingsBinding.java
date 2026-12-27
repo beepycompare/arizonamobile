@@ -9,7 +9,6 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class RegistrationPedSettingsBinding implements ViewBinding {
     public final ConstraintLayout registrationPedClothesContainer;
     public final AppCompatImageView registrationPedClothesLeftButton;
@@ -59,7 +58,7 @@ public final class RegistrationPedSettingsBinding implements ViewBinding {
         this.registrationPedWomenText = registrationPedWomenText;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

@@ -9,7 +9,6 @@ import androidx.media3.ui.SubtitleView;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-/* loaded from: classes3.dex */
 final class CanvasSubtitleOutput extends View implements SubtitleView.Output {
     private float bottomPaddingFraction;
     private List<Cue> cues;
@@ -32,7 +31,7 @@ final class CanvasSubtitleOutput extends View implements SubtitleView.Output {
         this.bottomPaddingFraction = 0.08f;
     }
 
-    @Override // androidx.media3.ui.SubtitleView.Output
+    @Override
     public void update(List<Cue> list, CaptionStyleCompat captionStyleCompat, float f, int i, float f2) {
         this.cues = list;
         this.style = captionStyleCompat;
@@ -45,7 +44,7 @@ final class CanvasSubtitleOutput extends View implements SubtitleView.Output {
         invalidate();
     }
 
-    @Override // android.view.View
+    @Override
     public void dispatchDraw(Canvas canvas) {
         List<Cue> list = this.cues;
         if (list.isEmpty()) {

@@ -20,7 +20,6 @@ import java.util.concurrent.atomic.AtomicReference;
 import org.reactivestreams.Publisher;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableBufferBoundarySupplier<T, U extends Collection<? super T>, B> extends AbstractFlowableWithUpstream<T, U> {
     final Callable<? extends Publisher<B>> boundarySupplier;
     final Callable<U> bufferSupplier;
@@ -31,12 +30,11 @@ public final class FlowableBufferBoundarySupplier<T, U extends Collection<? supe
         this.bufferSupplier = callable2;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super U> subscriber) {
         this.source.subscribe((FlowableSubscriber) new BufferBoundarySupplierSubscriber(new SerializedSubscriber(subscriber), this.bufferSupplier, this.boundarySupplier));
     }
 
-    /* loaded from: classes5.dex */
     static final class BufferBoundarySupplierSubscriber<T, U extends Collection<? super T>, B> extends QueueDrainSubscriber<T, U, U> implements FlowableSubscriber<T>, Subscription, Disposable {
         final Callable<? extends Publisher<B>> boundarySupplier;
         U buffer;
@@ -44,9 +42,8 @@ public final class FlowableBufferBoundarySupplier<T, U extends Collection<? supe
         final AtomicReference<Disposable> other;
         Subscription upstream;
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // io.reactivex.internal.subscribers.QueueDrainSubscriber, io.reactivex.internal.util.QueueDrain
-        public /* bridge */ /* synthetic */ boolean accept(Subscriber subscriber, Object obj) {
+        @Override
+        public boolean accept(Subscriber subscriber, Object obj) {
             return accept((Subscriber<? super Subscriber>) subscriber, (Subscriber) ((Collection) obj));
         }
 
@@ -57,7 +54,7 @@ public final class FlowableBufferBoundarySupplier<T, U extends Collection<? supe
             this.boundarySupplier = callable2;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
@@ -89,7 +86,7 @@ public final class FlowableBufferBoundarySupplier<T, U extends Collection<? supe
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             synchronized (this) {
                 U u = this.buffer;
@@ -100,13 +97,13 @@ public final class FlowableBufferBoundarySupplier<T, U extends Collection<? supe
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             cancel();
             this.downstream.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             synchronized (this) {
                 U u = this.buffer;
@@ -122,12 +119,12 @@ public final class FlowableBufferBoundarySupplier<T, U extends Collection<? supe
             }
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             requested(j);
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             if (this.cancelled) {
                 return;
@@ -174,13 +171,13 @@ public final class FlowableBufferBoundarySupplier<T, U extends Collection<? supe
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.upstream.cancel();
             disposeOther();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.other.get() == DisposableHelper.DISPOSED;
         }
@@ -191,9 +188,7 @@ public final class FlowableBufferBoundarySupplier<T, U extends Collection<? supe
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class BufferBoundarySubscriber<T, U extends Collection<? super T>, B> extends DisposableSubscriber<B> {
+    static final class BufferBoundarySubscriber<T, U extends Collection<? super T>, B> extends DisposableSubscriber<B> {
         boolean once;
         final BufferBoundarySupplierSubscriber<T, U, B> parent;
 
@@ -201,7 +196,7 @@ public final class FlowableBufferBoundarySupplier<T, U extends Collection<? supe
             this.parent = bufferBoundarySupplierSubscriber;
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(B b) {
             if (this.once) {
                 return;
@@ -211,7 +206,7 @@ public final class FlowableBufferBoundarySupplier<T, U extends Collection<? supe
             this.parent.next();
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             if (this.once) {
                 RxJavaPlugins.onError(th);
@@ -221,7 +216,7 @@ public final class FlowableBufferBoundarySupplier<T, U extends Collection<? supe
             this.parent.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             if (this.once) {
                 return;

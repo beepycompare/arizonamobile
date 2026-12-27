@@ -10,7 +10,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.arizonaui.R;
-/* loaded from: classes6.dex */
 public final class ApShopScreenBinding implements ViewBinding {
     public final ConstraintLayout apShopRoot;
     public final AppCompatImageView closeShopButton;
@@ -34,7 +33,7 @@ public final class ApShopScreenBinding implements ViewBinding {
         this.textView9 = textView3;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

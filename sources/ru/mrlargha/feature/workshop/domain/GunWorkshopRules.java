@@ -1,15 +1,14 @@
 package ru.mrlargha.feature.workshop.domain;
 
 import androidx.window.core.layout.WindowSizeClass;
+import com.arizona.game.BuildConfig;
 import com.arizona.launcher.UpdateActivity;
 import kotlin.Metadata;
 import kotlin.NoWhenBranchMatchedException;
 import kotlin.collections.ArraysKt;
 import kotlin.jvm.internal.Intrinsics;
 import ru.mrlargha.commonui.utils.ItemTypes;
-/* compiled from: GunWorkshopRules.kt */
 @Metadata(d1 = {"\u0000@\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u000b\n\u0002\u0010\u0015\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0006\bÆ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J%\u0010\u0012\u001a\u00020\u00132\b\u0010\u0014\u001a\u0004\u0018\u00010\u00052\u0006\u0010\u0015\u001a\u00020\u00132\u0006\u0010\u0016\u001a\u00020\u0005¢\u0006\u0002\u0010\u0017J'\u0010\u0018\u001a\u0004\u0018\u00010\u00052\b\u0010\u0014\u001a\u0004\u0018\u00010\u00052\u0006\u0010\u0015\u001a\u00020\u00132\u0006\u0010\u0016\u001a\u00020\u0005¢\u0006\u0002\u0010\u0019J'\u0010\u001a\u001a\u0004\u0018\u00010\u001b2\u0006\u0010\u001c\u001a\u00020\u001d2\u0006\u0010\u001e\u001a\u00020\u00052\b\u0010\u001f\u001a\u0004\u0018\u00010\u0005¢\u0006\u0002\u0010 J\u0018\u0010!\u001a\u0004\u0018\u00010\"2\u0006\u0010\u001c\u001a\u00020\u001d2\u0006\u0010#\u001a\u00020\u0005J0\u0010$\u001a\u00020\u00132\b\u0010\u001c\u001a\u0004\u0018\u00010\u001d2\u0006\u0010#\u001a\u00020\u00052\u0006\u0010%\u001a\u00020\u00052\u0006\u0010&\u001a\u00020\u00052\u0006\u0010'\u001a\u00020\u0005J\u001e\u0010(\u001a\u00020)2\u0006\u0010*\u001a\u00020\u00132\u0006\u0010+\u001a\u00020\u00132\u0006\u0010$\u001a\u00020\u0013J&\u0010,\u001a\u00020\u00132\u0006\u0010-\u001a\u00020\u00132\u0006\u0010+\u001a\u00020\u00132\u0006\u0010*\u001a\u00020\u00132\u0006\u0010.\u001a\u00020\u0013R\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u0011\u0010\b\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u0011\u0010\u000b\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\nR\u0011\u0010\r\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\nR\u000e\u0010\u000f\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0011X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006/"}, d2 = {"Lru/mrlargha/feature/workshop/domain/GunWorkshopRules;", "", "<init>", "()V", "INVENTORY_UPDATE_TYPE", "", "STANDARD_WORKSHOP_CONTEXT_TYPE", "INVENTORY_CONTEXT_TYPE", "LEGACY_GUN_ITEM_TYPE", "getLEGACY_GUN_ITEM_TYPE", "()I", "WEAPON_SKIN_ITEM_TYPE", "getWEAPON_SKIN_ITEM_TYPE", "ATTACHMENT_ITEM_TYPE", "getATTACHMENT_ITEM_TYPE", "MAX_GUN_ENCHANT", "weaponResourceAmounts", "", "acceptsInventoryResponse", "", "currentContextType", "isGunContext", "incomingType", "(Ljava/lang/Integer;ZI)Z", "fallbackContextType", "(Ljava/lang/Integer;ZI)Ljava/lang/Integer;", "slotRole", "Lru/mrlargha/feature/workshop/domain/GunWorkshopSlotRole;", UpdateActivity.UPDATE_MODE, "Lru/mrlargha/feature/workshop/domain/GunWorkshopMode;", "itemId", "itemType", "(Lru/mrlargha/feature/workshop/domain/GunWorkshopMode;ILjava/lang/Integer;)Lru/mrlargha/feature/workshop/domain/GunWorkshopSlotRole;", "requirement", "Lru/mrlargha/feature/workshop/domain/GunWorkshopRequirement;", "currentEnchant", "canRequestAvailability", "mainSlot", "resourceSlot", "sharpeningSlot", "availabilityRefreshDecision", "Lru/mrlargha/feature/workshop/domain/GunWorkshopAvailabilityRefreshDecision;", "pendingRefresh", "isInteractionDisabled", "canApplyAvailabilityResponse", "isGunWorkshopContext", "hasValidSelection", "workshop"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class GunWorkshopRules {
     public static final int INVENTORY_CONTEXT_TYPE = 28;
     public static final int INVENTORY_UPDATE_TYPE = 1;
@@ -19,13 +18,11 @@ public final class GunWorkshopRules {
     private static final int LEGACY_GUN_ITEM_TYPE = ItemTypes.ITEM_TYPE_IMPROV_GUN.getId();
     private static final int WEAPON_SKIN_ITEM_TYPE = ItemTypes.ITEM_TYPE_GUN_SKIN.getId();
     private static final int ATTACHMENT_ITEM_TYPE = ItemTypes.ITEM_TYPE_STRIPE_WEAPON.getId();
-    private static final int[] weaponResourceAmounts = {500, 900, 1000, WindowSizeClass.WIDTH_DP_LARGE_LOWER_BOUND, 1500, 1800, 2000, 2500, 2800, 3000, 3200, 3500};
+    private static final int[] weaponResourceAmounts = {500, 900, 1000, WindowSizeClass.WIDTH_DP_LARGE_LOWER_BOUND, 1500, BuildConfig.VERSION_CODE, 2000, 2500, 2800, 3000, 3200, 3500};
 
-    /* compiled from: GunWorkshopRules.kt */
     @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
 
         static {
             int[] iArr = new int[GunWorkshopMode.values().length];

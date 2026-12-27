@@ -10,7 +10,6 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewConfiguration;
 import androidx.core.content.ContextCompat;
-/* loaded from: classes3.dex */
 public class PagerTabStrip extends PagerTitleStrip {
     private static final int FULL_UNDERLINE_HEIGHT = 1;
     private static final int INDICATOR_HEIGHT = 3;
@@ -64,15 +63,15 @@ public class PagerTabStrip extends PagerTitleStrip {
         setTextSpacing(getTextSpacing());
         setWillNotDraw(false);
         this.mPrevText.setFocusable(true);
-        this.mPrevText.setOnClickListener(new View.OnClickListener() { // from class: androidx.viewpager.widget.PagerTabStrip.1
-            @Override // android.view.View.OnClickListener
+        this.mPrevText.setOnClickListener(new View.OnClickListener() {
+            @Override
             public void onClick(View view) {
                 PagerTabStrip.this.mPager.setCurrentItem(PagerTabStrip.this.mPager.getCurrentItem() - 1);
             }
         });
         this.mNextText.setFocusable(true);
-        this.mNextText.setOnClickListener(new View.OnClickListener() { // from class: androidx.viewpager.widget.PagerTabStrip.2
-            @Override // android.view.View.OnClickListener
+        this.mNextText.setOnClickListener(new View.OnClickListener() {
+            @Override
             public void onClick(View view) {
                 PagerTabStrip.this.mPager.setCurrentItem(PagerTabStrip.this.mPager.getCurrentItem() + 1);
             }
@@ -96,7 +95,7 @@ public class PagerTabStrip extends PagerTitleStrip {
         return this.mIndicatorColor;
     }
 
-    @Override // android.view.View
+    @Override
     public void setPadding(int i, int i2, int i3, int i4) {
         int i5 = this.mMinPaddingBottom;
         if (i4 < i5) {
@@ -105,7 +104,7 @@ public class PagerTabStrip extends PagerTitleStrip {
         super.setPadding(i, i2, i3, i4);
     }
 
-    @Override // androidx.viewpager.widget.PagerTitleStrip
+    @Override
     public void setTextSpacing(int i) {
         int i2 = this.mMinTextSpacing;
         if (i < i2) {
@@ -114,7 +113,7 @@ public class PagerTabStrip extends PagerTitleStrip {
         super.setTextSpacing(i);
     }
 
-    @Override // android.view.View
+    @Override
     public void setBackgroundDrawable(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
         if (this.mDrawFullUnderlineSet) {
@@ -123,7 +122,7 @@ public class PagerTabStrip extends PagerTitleStrip {
         this.mDrawFullUnderline = drawable == null;
     }
 
-    @Override // android.view.View
+    @Override
     public void setBackgroundColor(int i) {
         super.setBackgroundColor(i);
         if (this.mDrawFullUnderlineSet) {
@@ -132,7 +131,7 @@ public class PagerTabStrip extends PagerTitleStrip {
         this.mDrawFullUnderline = (i & (-16777216)) == 0;
     }
 
-    @Override // android.view.View
+    @Override
     public void setBackgroundResource(int i) {
         super.setBackgroundResource(i);
         if (this.mDrawFullUnderlineSet) {
@@ -151,13 +150,12 @@ public class PagerTabStrip extends PagerTitleStrip {
         return this.mDrawFullUnderline;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // androidx.viewpager.widget.PagerTitleStrip
-    public int getMinHeight() {
+    @Override
+    int getMinHeight() {
         return Math.max(super.getMinHeight(), this.mMinStripHeight);
     }
 
-    @Override // android.view.View
+    @Override
     public boolean onTouchEvent(MotionEvent motionEvent) {
         int action = motionEvent.getAction();
         if (action == 0 || !this.mIgnoreTap) {
@@ -181,7 +179,7 @@ public class PagerTabStrip extends PagerTitleStrip {
         return false;
     }
 
-    @Override // android.view.View
+    @Override
     protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
         int height = getHeight();
@@ -196,9 +194,8 @@ public class PagerTabStrip extends PagerTitleStrip {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // androidx.viewpager.widget.PagerTitleStrip
-    public void updateTextPositions(int i, float f, boolean z) {
+    @Override
+    void updateTextPositions(int i, float f, boolean z) {
         Rect rect = this.mTempRect;
         int height = getHeight();
         int left = this.mCurrText.getLeft() - this.mTabPadding;

@@ -14,9 +14,7 @@ import com.google.common.base.Preconditions;
 import java.util.ArrayDeque;
 import java.util.Arrays;
 import java.util.concurrent.atomic.AtomicReference;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes3.dex */
-public class AsynchronousMediaCodecBufferEnqueuer implements MediaCodecBufferEnqueuer {
+class AsynchronousMediaCodecBufferEnqueuer implements MediaCodecBufferEnqueuer {
     private static final int MSG_OPEN_CV = 3;
     private static final int MSG_QUEUE_INPUT_BUFFER = 1;
     private static final int MSG_QUEUE_SECURE_INPUT_BUFFER = 2;
@@ -43,14 +41,14 @@ public class AsynchronousMediaCodecBufferEnqueuer implements MediaCodecBufferEnq
         this.pendingRuntimeException = new AtomicReference<>();
     }
 
-    @Override // androidx.media3.exoplayer.mediacodec.MediaCodecBufferEnqueuer
+    @Override
     public void start() {
         if (this.started) {
             return;
         }
         this.handlerThread.start();
-        this.handler = new Handler(this.handlerThread.getLooper()) { // from class: androidx.media3.exoplayer.mediacodec.AsynchronousMediaCodecBufferEnqueuer.1
-            @Override // android.os.Handler
+        this.handler = new Handler(this.handlerThread.getLooper()) {
+            @Override
             public void handleMessage(Message message) {
                 AsynchronousMediaCodecBufferEnqueuer.this.doHandleMessage(message);
             }
@@ -58,7 +56,7 @@ public class AsynchronousMediaCodecBufferEnqueuer implements MediaCodecBufferEnq
         this.started = true;
     }
 
-    @Override // androidx.media3.exoplayer.mediacodec.MediaCodecBufferEnqueuer
+    @Override
     public void queueInputBuffer(int i, int i2, int i3, long j, int i4) {
         maybeThrowException();
         MessageParams messageParams = getMessageParams();
@@ -66,7 +64,7 @@ public class AsynchronousMediaCodecBufferEnqueuer implements MediaCodecBufferEnq
         ((Handler) Util.castNonNull(this.handler)).obtainMessage(1, messageParams).sendToTarget();
     }
 
-    @Override // androidx.media3.exoplayer.mediacodec.MediaCodecBufferEnqueuer
+    @Override
     public void queueSecureInputBuffer(int i, int i2, CryptoInfo cryptoInfo, long j, int i3) {
         maybeThrowException();
         MessageParams messageParams = getMessageParams();
@@ -75,13 +73,13 @@ public class AsynchronousMediaCodecBufferEnqueuer implements MediaCodecBufferEnq
         ((Handler) Util.castNonNull(this.handler)).obtainMessage(2, messageParams).sendToTarget();
     }
 
-    @Override // androidx.media3.exoplayer.mediacodec.MediaCodecBufferEnqueuer
+    @Override
     public void setParameters(Bundle bundle) {
         maybeThrowException();
         ((Handler) Util.castNonNull(this.handler)).obtainMessage(4, bundle).sendToTarget();
     }
 
-    @Override // androidx.media3.exoplayer.mediacodec.MediaCodecBufferEnqueuer
+    @Override
     public void flush() {
         if (this.started) {
             try {
@@ -93,7 +91,7 @@ public class AsynchronousMediaCodecBufferEnqueuer implements MediaCodecBufferEnq
         }
     }
 
-    @Override // androidx.media3.exoplayer.mediacodec.MediaCodecBufferEnqueuer
+    @Override
     public void shutdown() {
         if (this.started) {
             flush();
@@ -102,12 +100,12 @@ public class AsynchronousMediaCodecBufferEnqueuer implements MediaCodecBufferEnq
         this.started = false;
     }
 
-    @Override // androidx.media3.exoplayer.mediacodec.MediaCodecBufferEnqueuer
+    @Override
     public void waitUntilQueueingComplete() throws InterruptedException {
         blockUntilHandlerThreadIsIdle();
     }
 
-    @Override // androidx.media3.exoplayer.mediacodec.MediaCodecBufferEnqueuer
+    @Override
     public void maybeThrowException() {
         RuntimeException andSet = this.pendingRuntimeException.getAndSet(null);
         if (andSet != null) {
@@ -130,40 +128,71 @@ public class AsynchronousMediaCodecBufferEnqueuer implements MediaCodecBufferEnq
         this.pendingRuntimeException.set(runtimeException);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* JADX WARN: Removed duplicated region for block: B:17:0x0058  */
-    /* JADX WARN: Removed duplicated region for block: B:19:? A[RETURN, SYNTHETIC] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public void doHandleMessage(Message message) {
-        MessageParams messageParams;
-        MessageParams messageParams2;
-        int i = message.what;
-        if (i == 1) {
-            messageParams = (MessageParams) message.obj;
-            doQueueInputBuffer(messageParams.index, messageParams.offset, messageParams.size, messageParams.presentationTimeUs, messageParams.flags);
-        } else if (i != 2) {
-            messageParams2 = null;
-            if (i == 3) {
-                this.conditionVariable.open();
-            } else if (i == 4) {
-                doSetParameters((Bundle) message.obj);
-            } else {
-                MutatorMutex$$ExternalSyntheticBackportWithForwarding0.m(this.pendingRuntimeException, null, new IllegalStateException(String.valueOf(message.what)));
-            }
-            if (messageParams2 == null) {
-                recycleMessageParams(messageParams2);
-                return;
-            }
-            return;
-        } else {
-            messageParams = (MessageParams) message.obj;
-            doQueueSecureInputBuffer(messageParams.index, messageParams.offset, messageParams.cryptoInfo, messageParams.presentationTimeUs, messageParams.flags);
-        }
-        messageParams2 = messageParams;
-        if (messageParams2 == null) {
-        }
+    public void doHandleMessage(android.os.Message r9) {
+        /*
+            r8 = this;
+            int r2 = r9.what
+            r3 = 1
+            if (r2 == r3) goto L42
+            r3 = 2
+            if (r2 == r3) goto L2e
+            r3 = 3
+            r4 = 0
+            if (r2 == r3) goto L28
+            r3 = 4
+            if (r2 == r3) goto L20
+            java.util.concurrent.atomic.AtomicReference<java.lang.RuntimeException> r0 = r8.pendingRuntimeException
+            java.lang.IllegalStateException r2 = new java.lang.IllegalStateException
+            int r1 = r9.what
+            java.lang.String r1 = java.lang.String.valueOf(r1)
+            r2.<init>(r1)
+            androidx.compose.animation.core.MutatorMutex$$ExternalSyntheticBackportWithForwarding0.m(r0, r4, r2)
+            goto L56
+        L20:
+            java.lang.Object r1 = r9.obj
+            android.os.Bundle r1 = (android.os.Bundle) r1
+            r8.doSetParameters(r1)
+            goto L56
+        L28:
+            androidx.media3.common.util.ConditionVariable r0 = r8.conditionVariable
+            r0.open()
+            goto L56
+        L2e:
+            java.lang.Object r1 = r9.obj
+            r7 = r1
+            androidx.media3.exoplayer.mediacodec.AsynchronousMediaCodecBufferEnqueuer$MessageParams r7 = (androidx.media3.exoplayer.mediacodec.AsynchronousMediaCodecBufferEnqueuer.MessageParams) r7
+            int r1 = r7.index
+            int r2 = r7.offset
+            android.media.MediaCodec$CryptoInfo r3 = r7.cryptoInfo
+            long r4 = r7.presentationTimeUs
+            int r6 = r7.flags
+            r0 = r8
+            r0.doQueueSecureInputBuffer(r1, r2, r3, r4, r6)
+            goto L55
+        L42:
+            java.lang.Object r0 = r9.obj
+            r7 = r0
+            androidx.media3.exoplayer.mediacodec.AsynchronousMediaCodecBufferEnqueuer$MessageParams r7 = (androidx.media3.exoplayer.mediacodec.AsynchronousMediaCodecBufferEnqueuer.MessageParams) r7
+            int r1 = r7.index
+            int r2 = r7.offset
+            int r3 = r7.size
+            long r4 = r7.presentationTimeUs
+            int r6 = r7.flags
+            r0 = r8
+            r0.doQueueInputBuffer(r1, r2, r3, r4, r6)
+        L55:
+            r4 = r7
+        L56:
+            if (r4 == 0) goto L5b
+            recycleMessageParams(r4)
+        L5b:
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.exoplayer.mediacodec.AsynchronousMediaCodecBufferEnqueuer.doHandleMessage(android.os.Message):void");
     }
 
     private void doQueueInputBuffer(int i, int i2, int i3, long j, int i4) {
@@ -213,9 +242,7 @@ public class AsynchronousMediaCodecBufferEnqueuer implements MediaCodecBufferEnq
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static class MessageParams {
+    private static class MessageParams {
         public final MediaCodec.CryptoInfo cryptoInfo = new MediaCodec.CryptoInfo();
         public int flags;
         public int index;

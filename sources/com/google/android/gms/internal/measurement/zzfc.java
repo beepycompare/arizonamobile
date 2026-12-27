@@ -1,20 +1,21 @@
 package com.google.android.gms.internal.measurement;
-/* compiled from: com.google.android.gms:play-services-measurement@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzfc extends zzadp implements zzafd {
     private zzfc() {
         throw null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Illegal instructions before constructor call */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public /* synthetic */ zzfc(byte[] bArr) {
-        super(r1);
-        zzfd zzfdVar;
-        zzfdVar = zzfd.zzj;
+    zzfc(byte[] r1) {
+        /*
+            r0 = this;
+            com.google.android.gms.internal.measurement.zzfd r1 = com.google.android.gms.internal.measurement.zzfd.zzl()
+            r0.<init>(r1)
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.gms.internal.measurement.zzfc.<init>(byte[]):void");
     }
 
     public final int zza() {

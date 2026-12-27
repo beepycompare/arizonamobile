@@ -57,7 +57,6 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import org.checkerframework.checker.nullness.qual.EnsuresNonNullIf;
-/* loaded from: classes3.dex */
 public class PlayerView extends FrameLayout implements AdViewProvider {
     public static final int ARTWORK_DISPLAY_MODE_FILL = 2;
     public static final int ARTWORK_DISPLAY_MODE_FIT = 1;
@@ -111,16 +110,13 @@ public class PlayerView extends FrameLayout implements AdViewProvider {
     @Target({ElementType.TYPE_USE})
     @Documented
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes3.dex */
     public @interface ArtworkDisplayMode {
     }
 
-    /* loaded from: classes3.dex */
     public interface ControllerVisibilityListener {
         void onVisibilityChanged(int i);
     }
 
-    /* loaded from: classes3.dex */
     public interface FullscreenButtonClickListener {
         void onFullscreenButtonClick(boolean z);
     }
@@ -128,14 +124,12 @@ public class PlayerView extends FrameLayout implements AdViewProvider {
     @Target({ElementType.TYPE_USE})
     @Documented
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes3.dex */
     public @interface ImageDisplayMode {
     }
 
     @Target({ElementType.TYPE_USE})
     @Documented
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes3.dex */
     public @interface ShowBuffering {
     }
 
@@ -151,7 +145,6 @@ public class PlayerView extends FrameLayout implements AdViewProvider {
         this(context, attributeSet, 0);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public PlayerView(Context context, AttributeSet attributeSet, int i) {
         super(context, attributeSet, i);
         int i2;
@@ -318,8 +311,8 @@ public class PlayerView extends FrameLayout implements AdViewProvider {
             cls = Class.forName("androidx.media3.exoplayer.ExoPlayer");
             Class<?> cls2 = Class.forName("androidx.media3.exoplayer.image.ImageOutput");
             method = cls.getMethod("setImageOutput", cls2);
-            obj = Proxy.newProxyInstance(cls2.getClassLoader(), new Class[]{cls2}, new InvocationHandler() { // from class: androidx.media3.ui.PlayerView$$ExternalSyntheticLambda0
-                @Override // java.lang.reflect.InvocationHandler
+            obj = Proxy.newProxyInstance(cls2.getClassLoader(), new Class[]{cls2}, new InvocationHandler() {
+                @Override
                 public final Object invoke(Object obj2, Method method2, Object[] objArr) {
                     return PlayerView.this.m9038lambda$new$0$androidxmedia3uiPlayerView(obj2, method2, objArr);
                 }
@@ -390,9 +383,7 @@ public class PlayerView extends FrameLayout implements AdViewProvider {
         updateContentDescription();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$new$0$androidx-media3-ui-PlayerView  reason: not valid java name */
-    public /* synthetic */ Object m9038lambda$new$0$androidxmedia3uiPlayerView(Object obj, Method method, Object[] objArr) throws Throwable {
+    Object m9038lambda$new$0$androidxmedia3uiPlayerView(Object obj, Method method, Object[] objArr) throws Throwable {
         if (method.getName().equals("onImageAvailable")) {
             onImageAvailable((Bitmap) objArr[1]);
             return null;
@@ -493,7 +484,7 @@ public class PlayerView extends FrameLayout implements AdViewProvider {
         }
     }
 
-    @Override // android.view.View
+    @Override
     public void setVisibility(int i) {
         super.setVisibility(i);
         View view = this.surfaceView;
@@ -617,7 +608,7 @@ public class PlayerView extends FrameLayout implements AdViewProvider {
         updateErrorMessage();
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     public boolean dispatchKeyEvent(KeyEvent keyEvent) {
         Player player = this.player;
         if (player != null && player.isCommandAvailable(16) && this.player.isPlayingAd()) {
@@ -826,13 +817,13 @@ public class PlayerView extends FrameLayout implements AdViewProvider {
         return this.subtitleView;
     }
 
-    @Override // android.view.View
+    @Override
     public boolean performClick() {
         toggleControllerVisibility();
         return super.performClick();
     }
 
-    @Override // android.view.View
+    @Override
     public boolean onTrackballEvent(MotionEvent motionEvent) {
         if (!useController() || this.player == null) {
             return false;
@@ -861,12 +852,12 @@ public class PlayerView extends FrameLayout implements AdViewProvider {
         }
     }
 
-    @Override // androidx.media3.common.AdViewProvider
+    @Override
     public ViewGroup getAdViewGroup() {
         return (ViewGroup) Preconditions.checkNotNull(this.adOverlayFrameLayout, "exo_ad_overlay must be present for ad playback");
     }
 
-    @Override // androidx.media3.common.AdViewProvider
+    @Override
     public List<AdOverlayInfo> getAdOverlayInfos() {
         ArrayList arrayList = new ArrayList();
         if (this.overlayFrameLayout != null) {
@@ -895,7 +886,6 @@ public class PlayerView extends FrameLayout implements AdViewProvider {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void toggleControllerVisibility() {
         if (!useController() || this.player == null) {
             return;
@@ -939,13 +929,11 @@ public class PlayerView extends FrameLayout implements AdViewProvider {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public boolean isPlayingAd() {
         Player player = this.player;
         return player != null && player.isCommandAvailable(16) && this.player.isPlayingAd() && this.player.getPlayWhenReady();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void updateForCurrentTrackSelections(boolean z) {
         Player player = this.player;
         boolean z2 = true;
@@ -1018,7 +1006,6 @@ public class PlayerView extends FrameLayout implements AdViewProvider {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public boolean hasSelectedImageTrack() {
         Player player = this.player;
         return player != null && this.imageOutput != null && player.isCommandAvailable(30) && player.getCurrentTracks().isTypeSelected(4);
@@ -1067,7 +1054,6 @@ public class PlayerView extends FrameLayout implements AdViewProvider {
         this.imageView.setScaleType(scaleType);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void hideAndClearImage() {
         hideImage();
         ImageView imageView = this.imageView;
@@ -1084,7 +1070,6 @@ public class PlayerView extends FrameLayout implements AdViewProvider {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void hideImage() {
         ImageView imageView = this.imageView;
         if (imageView != null) {
@@ -1093,17 +1078,15 @@ public class PlayerView extends FrameLayout implements AdViewProvider {
     }
 
     private void onImageAvailable(final Bitmap bitmap) {
-        this.mainLooperHandler.post(new Runnable() { // from class: androidx.media3.ui.PlayerView$$ExternalSyntheticLambda1
-            @Override // java.lang.Runnable
+        this.mainLooperHandler.post(new Runnable() {
+            @Override
             public final void run() {
                 PlayerView.this.m9039lambda$onImageAvailable$1$androidxmedia3uiPlayerView(bitmap);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$onImageAvailable$1$androidx-media3-ui-PlayerView  reason: not valid java name */
-    public /* synthetic */ void m9039lambda$onImageAvailable$1$androidxmedia3uiPlayerView(Bitmap bitmap) {
+    void m9039lambda$onImageAvailable$1$androidxmedia3uiPlayerView(Bitmap bitmap) {
         setImage(new BitmapDrawable(getResources(), bitmap));
         if (hasSelectedVideoTrack()) {
             return;
@@ -1119,33 +1102,45 @@ public class PlayerView extends FrameLayout implements AdViewProvider {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* JADX WARN: Code restructure failed: missing block: B:12:0x001d, code lost:
-        if (r4.player.getPlayWhenReady() == false) goto L18;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x0026  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
     public void updateBuffering() {
-        boolean z;
-        if (this.bufferingView != null) {
-            Player player = this.player;
-            if (player != null && player.getPlaybackState() == 2) {
-                int i = this.showBuffering;
-                z = true;
-                if (i != 2) {
-                    if (i == 1) {
-                    }
-                }
-                this.bufferingView.setVisibility(z ? 0 : 8);
-            }
-            z = false;
-            this.bufferingView.setVisibility(z ? 0 : 8);
-        }
+        /*
+            r4 = this;
+            android.view.View r0 = r4.bufferingView
+            if (r0 == 0) goto L2b
+            androidx.media3.common.Player r0 = r4.player
+            r1 = 0
+            if (r0 == 0) goto L20
+            int r0 = r0.getPlaybackState()
+            r2 = 2
+            if (r0 != r2) goto L20
+            int r0 = r4.showBuffering
+            r3 = 1
+            if (r0 == r2) goto L21
+            if (r0 != r3) goto L20
+            androidx.media3.common.Player r0 = r4.player
+            boolean r0 = r0.getPlayWhenReady()
+            if (r0 == 0) goto L20
+            goto L21
+        L20:
+            r3 = r1
+        L21:
+            android.view.View r4 = r4.bufferingView
+            if (r3 == 0) goto L26
+            goto L28
+        L26:
+            r1 = 8
+        L28:
+            r4.setVisibility(r1)
+        L2b:
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.ui.PlayerView.updateBuffering():void");
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void updateErrorMessage() {
         ErrorMessageProvider<? super PlaybackException> errorMessageProvider;
         TextView textView = this.errorMessageView;
@@ -1167,7 +1162,6 @@ public class PlayerView extends FrameLayout implements AdViewProvider {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void updateContentDescription() {
         PlayerControlView playerControlView = this.controller;
         if (playerControlView == null || !this.useController) {
@@ -1179,7 +1173,6 @@ public class PlayerView extends FrameLayout implements AdViewProvider {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void updateControllerVisibility() {
         if (isPlayingAd() && this.controllerHideDuringAds) {
             hideController();
@@ -1188,7 +1181,6 @@ public class PlayerView extends FrameLayout implements AdViewProvider {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void updateAspectRatio() {
         Player player = this.player;
         VideoSize videoSize = player != null ? player.getVideoSize() : VideoSize.UNKNOWN;
@@ -1197,7 +1189,7 @@ public class PlayerView extends FrameLayout implements AdViewProvider {
         onContentAspectRatioChanged(this.contentFrame, this.surfaceViewIgnoresVideoAspectRatio ? 0.0f : (i2 == 0 || i == 0) ? 0.0f : (i * videoSize.pixelWidthHeightRatio) / i2);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void dispatchDraw(Canvas canvas) {
         SurfaceSyncGroupCompatV34 surfaceSyncGroupCompatV34;
         super.dispatchDraw(canvas);
@@ -1215,23 +1207,21 @@ public class PlayerView extends FrameLayout implements AdViewProvider {
         aspectRatioFrameLayout.setResizeMode(i);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public final class ComponentListener implements Player.Listener, View.OnClickListener, PlayerControlView.VisibilityListener, PlayerControlView.OnFullScreenModeChangedListener {
+    private final class ComponentListener implements Player.Listener, View.OnClickListener, PlayerControlView.VisibilityListener, PlayerControlView.OnFullScreenModeChangedListener {
         private Object lastPeriodUidWithTracks;
         private final Timeline.Period period = new Timeline.Period();
 
         public ComponentListener() {
         }
 
-        @Override // androidx.media3.common.Player.Listener
+        @Override
         public void onCues(CueGroup cueGroup) {
             if (PlayerView.this.subtitleView != null) {
                 PlayerView.this.subtitleView.setCues(cueGroup.cues);
             }
         }
 
-        @Override // androidx.media3.common.Player.Listener
+        @Override
         public void onVideoSizeChanged(VideoSize videoSize) {
             if (videoSize.equals(VideoSize.UNKNOWN) || PlayerView.this.player == null || PlayerView.this.player.getPlaybackState() == 1) {
                 return;
@@ -1239,12 +1229,12 @@ public class PlayerView extends FrameLayout implements AdViewProvider {
             PlayerView.this.updateAspectRatio();
         }
 
-        @Override // androidx.media3.common.Player.Listener
+        @Override
         public void onSurfaceSizeChanged(int i, int i2) {
             if (Build.VERSION.SDK_INT == 34 && (PlayerView.this.surfaceView instanceof SurfaceView) && PlayerView.this.enableComposeSurfaceSyncWorkaround) {
                 final PlayerView playerView = PlayerView.this;
-                ((SurfaceSyncGroupCompatV34) Preconditions.checkNotNull(PlayerView.this.surfaceSyncGroupV34)).postRegister(PlayerView.this.mainLooperHandler, (SurfaceView) PlayerView.this.surfaceView, new Runnable() { // from class: androidx.media3.ui.PlayerView$ComponentListener$$ExternalSyntheticLambda0
-                    @Override // java.lang.Runnable
+                ((SurfaceSyncGroupCompatV34) Preconditions.checkNotNull(PlayerView.this.surfaceSyncGroupV34)).postRegister(PlayerView.this.mainLooperHandler, (SurfaceView) PlayerView.this.surfaceView, new Runnable() {
+                    @Override
                     public final void run() {
                         PlayerView.this.invalidate();
                     }
@@ -1252,7 +1242,7 @@ public class PlayerView extends FrameLayout implements AdViewProvider {
             }
         }
 
-        @Override // androidx.media3.common.Player.Listener
+        @Override
         public void onRenderedFirstFrame() {
             if (PlayerView.this.shutterView != null) {
                 PlayerView.this.shutterView.setVisibility(4);
@@ -1266,7 +1256,7 @@ public class PlayerView extends FrameLayout implements AdViewProvider {
             }
         }
 
-        @Override // androidx.media3.common.Player.Listener
+        @Override
         public void onTracksChanged(Tracks tracks) {
             Timeline timeline;
             Player player = (Player) Preconditions.checkNotNull(PlayerView.this.player);
@@ -1294,32 +1284,32 @@ public class PlayerView extends FrameLayout implements AdViewProvider {
             PlayerView.this.updateForCurrentTrackSelections(false);
         }
 
-        @Override // androidx.media3.common.Player.Listener
+        @Override
         public void onPlaybackStateChanged(int i) {
             PlayerView.this.updateBuffering();
             PlayerView.this.updateErrorMessage();
             PlayerView.this.updateControllerVisibility();
         }
 
-        @Override // androidx.media3.common.Player.Listener
+        @Override
         public void onPlayWhenReadyChanged(boolean z, int i) {
             PlayerView.this.updateBuffering();
             PlayerView.this.updateControllerVisibility();
         }
 
-        @Override // androidx.media3.common.Player.Listener
+        @Override
         public void onPositionDiscontinuity(Player.PositionInfo positionInfo, Player.PositionInfo positionInfo2, int i) {
             if (PlayerView.this.isPlayingAd() && PlayerView.this.controllerHideDuringAds) {
                 PlayerView.this.hideController();
             }
         }
 
-        @Override // android.view.View.OnClickListener
+        @Override
         public void onClick(View view) {
             PlayerView.this.toggleControllerVisibility();
         }
 
-        @Override // androidx.media3.ui.PlayerControlView.VisibilityListener
+        @Override
         public void onVisibilityChange(int i) {
             PlayerView.this.updateContentDescription();
             if (PlayerView.this.controllerVisibilityListener != null) {
@@ -1327,7 +1317,7 @@ public class PlayerView extends FrameLayout implements AdViewProvider {
             }
         }
 
-        @Override // androidx.media3.ui.PlayerControlView.OnFullScreenModeChangedListener
+        @Override
         public void onFullScreenModeChanged(boolean z) {
             if (PlayerView.this.fullscreenButtonClickListener != null) {
                 PlayerView.this.fullscreenButtonClickListener.onFullscreenButtonClick(z);
@@ -1335,7 +1325,6 @@ public class PlayerView extends FrameLayout implements AdViewProvider {
         }
     }
 
-    /* loaded from: classes3.dex */
     private static class Api34 {
         private Api34() {
         }
@@ -1345,38 +1334,33 @@ public class PlayerView extends FrameLayout implements AdViewProvider {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class SurfaceSyncGroupCompatV34 {
+    private static final class SurfaceSyncGroupCompatV34 {
         SurfaceSyncGroup surfaceSyncGroup;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static /* synthetic */ void lambda$postRegister$0() {
+        static void lambda$postRegister$0() {
         }
 
         private SurfaceSyncGroupCompatV34() {
         }
 
         public void postRegister(Handler handler, final SurfaceView surfaceView, final Runnable runnable) {
-            handler.post(new Runnable() { // from class: androidx.media3.ui.PlayerView$SurfaceSyncGroupCompatV34$$ExternalSyntheticLambda0
-                @Override // java.lang.Runnable
+            handler.post(new Runnable() {
+                @Override
                 public final void run() {
                     PlayerView.SurfaceSyncGroupCompatV34.this.m9041xd2b35cc8(surfaceView, runnable);
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$postRegister$1$androidx-media3-ui-PlayerView$SurfaceSyncGroupCompatV34  reason: not valid java name */
-        public /* synthetic */ void m9041xd2b35cc8(SurfaceView surfaceView, Runnable runnable) {
+        void m9041xd2b35cc8(SurfaceView surfaceView, Runnable runnable) {
             AttachedSurfaceControl rootSurfaceControl = surfaceView.getRootSurfaceControl();
             if (rootSurfaceControl == null) {
                 return;
             }
             SurfaceSyncGroup surfaceSyncGroup = new SurfaceSyncGroup("exo-sync-b-334901521");
             this.surfaceSyncGroup = surfaceSyncGroup;
-            Preconditions.checkState(surfaceSyncGroup.add(rootSurfaceControl, new Runnable() { // from class: androidx.media3.ui.PlayerView$SurfaceSyncGroupCompatV34$$ExternalSyntheticLambda1
-                @Override // java.lang.Runnable
+            Preconditions.checkState(surfaceSyncGroup.add(rootSurfaceControl, new Runnable() {
+                @Override
                 public final void run() {
                     PlayerView.SurfaceSyncGroupCompatV34.lambda$postRegister$0();
                 }

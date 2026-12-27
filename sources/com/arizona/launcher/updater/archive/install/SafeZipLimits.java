@@ -3,9 +3,7 @@ package com.arizona.launcher.updater.archive.install;
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
 import kotlin.Metadata;
 import kotlin.jvm.internal.DefaultConstructorMarker;
-/* compiled from: SafeZipExtractor.kt */
 @Metadata(d1 = {"\u00004\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\t\n\u0002\b\u0002\n\u0002\u0010\u0006\n\u0002\b\u000f\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0081\b\u0018\u00002\u00020\u0001B/\u0012\b\b\u0002\u0010\u0002\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0005\u0012\b\b\u0002\u0010\u0006\u001a\u00020\u0005\u0012\b\b\u0002\u0010\u0007\u001a\u00020\b¢\u0006\u0004\b\t\u0010\nJ\t\u0010\u0012\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0013\u001a\u00020\u0005HÆ\u0003J\t\u0010\u0014\u001a\u00020\u0005HÆ\u0003J\t\u0010\u0015\u001a\u00020\bHÆ\u0003J1\u0010\u0016\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u00052\b\b\u0002\u0010\u0007\u001a\u00020\bHÆ\u0001J\u0014\u0010\u0017\u001a\u00020\u00182\b\u0010\u0019\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010\u001a\u001a\u00020\u0003HÖ\u0081\u0004J\n\u0010\u001b\u001a\u00020\u001cHÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0011\u0010\u0006\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u000eR\u0011\u0010\u0007\u001a\u00020\b¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u0011Ê\u0001\f\b\u001e\u0012\b\b\u001f\u0012\u0004\b\u0003\u0010\u0002¨\u0006\u001d"}, d2 = {"Lcom/arizona/launcher/updater/archive/install/SafeZipLimits;", "", "maxEntryCount", "", "maxEntryUncompressedBytes", "", "maxTotalUncompressedBytes", "maxCompressionRatio", "", "<init>", "(IJJD)V", "getMaxEntryCount", "()I", "getMaxEntryUncompressedBytes", "()J", "getMaxTotalUncompressedBytes", "getMaxCompressionRatio", "()D", "component1", "component2", "component3", "component4", "copy", "equals", "", "other", "hashCode", "toString", "", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class SafeZipLimits {
     public static final int $stable = 0;
     private final double maxCompressionRatio;
@@ -17,7 +15,7 @@ public final class SafeZipLimits {
         this(0, 0L, 0L, FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE, 15, null);
     }
 
-    public static /* synthetic */ SafeZipLimits copy$default(SafeZipLimits safeZipLimits, int i, long j, long j2, double d, int i2, Object obj) {
+    public static SafeZipLimits copy$default(SafeZipLimits safeZipLimits, int i, long j, long j2, double d, int i2, Object obj) {
         if ((i2 & 1) != 0) {
             i = safeZipLimits.maxEntryCount;
         }
@@ -95,7 +93,7 @@ public final class SafeZipLimits {
         }
     }
 
-    public /* synthetic */ SafeZipLimits(int i, long j, long j2, double d, int i2, DefaultConstructorMarker defaultConstructorMarker) {
+    public SafeZipLimits(int i, long j, long j2, double d, int i2, DefaultConstructorMarker defaultConstructorMarker) {
         this((i2 & 1) != 0 ? 250000 : i, (i2 & 2) != 0 ? 8589934592L : j, (i2 & 4) != 0 ? 34359738368L : j2, (i2 & 8) != 0 ? 500.0d : d);
     }
 

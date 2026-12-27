@@ -10,7 +10,6 @@ import io.reactivex.internal.functions.ObjectHelper;
 import io.reactivex.internal.operators.maybe.MaybeMap;
 import io.reactivex.internal.operators.maybe.MaybeZipArray;
 import java.util.Arrays;
-/* loaded from: classes5.dex */
 public final class MaybeZipIterable<T, R> extends Maybe<R> {
     final Iterable<? extends MaybeSource<? extends T>> sources;
     final Function<? super Object[], ? extends R> zipper;
@@ -20,7 +19,7 @@ public final class MaybeZipIterable<T, R> extends Maybe<R> {
         this.zipper = function;
     }
 
-    @Override // io.reactivex.Maybe
+    @Override
     protected void subscribeActual(MaybeObserver<? super R> maybeObserver) {
         MaybeSource[] maybeSourceArr = new MaybeSource[8];
         try {
@@ -54,12 +53,11 @@ public final class MaybeZipIterable<T, R> extends Maybe<R> {
         }
     }
 
-    /* loaded from: classes5.dex */
     final class SingletonArrayFunc implements Function<T, R> {
         SingletonArrayFunc() {
         }
 
-        @Override // io.reactivex.functions.Function
+        @Override
         public R apply(T t) throws Exception {
             return (R) ObjectHelper.requireNonNull(MaybeZipIterable.this.zipper.apply(new Object[]{t}), "The zipper returned a null value");
         }

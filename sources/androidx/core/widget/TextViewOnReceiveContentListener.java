@@ -10,11 +10,10 @@ import android.view.View;
 import android.widget.TextView;
 import androidx.core.view.ContentInfoCompat;
 import androidx.core.view.OnReceiveContentListener;
-/* loaded from: classes2.dex */
 public final class TextViewOnReceiveContentListener implements OnReceiveContentListener {
     private static final String LOG_TAG = "ReceiveContent";
 
-    @Override // androidx.core.view.OnReceiveContentListener
+    @Override
     public ContentInfoCompat onReceiveContent(View view, ContentInfoCompat contentInfoCompat) {
         if (Log.isLoggable(LOG_TAG, 3)) {
             Log.d(LOG_TAG, "onReceive: " + contentInfoCompat);

@@ -2,19 +2,14 @@ package com.google.android.gms.internal.measurement;
 
 import java.util.Set;
 import java.util.logging.Level;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
-public final class zzaar extends zzaag {
+final class zzaar extends zzaag {
     private final String zza;
     private final Level zzb;
     private final Set zzc;
     private final zzzq zzd;
     private final int zze;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzaar(String str, String str2, boolean z, int i, boolean z2, boolean z3) {
+    zzaar(String str, String str2, boolean z, int i, boolean z2, boolean z3) {
         super(str2);
         Set set;
         zzzq zzzqVar;
@@ -29,12 +24,12 @@ public final class zzaar extends zzaag {
         this.zzd = zzzqVar;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzzf
+    @Override
     public final boolean zzb(Level level) {
         return true;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzzf
+    @Override
     public final void zzc(zzzd zzzdVar) {
         String str = (String) zzzdVar.zzl().zzd(zzyw.zza);
         if (str == null) {

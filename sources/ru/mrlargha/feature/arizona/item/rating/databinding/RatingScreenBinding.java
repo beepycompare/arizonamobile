@@ -12,7 +12,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
 import ru.mrlargha.feature.arizona.item.rating.R;
-/* loaded from: classes6.dex */
 public final class RatingScreenBinding implements ViewBinding {
     public final View bg;
     public final CustomCardView close;
@@ -50,7 +49,7 @@ public final class RatingScreenBinding implements ViewBinding {
         this.transportScreen = constraintLayout2;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

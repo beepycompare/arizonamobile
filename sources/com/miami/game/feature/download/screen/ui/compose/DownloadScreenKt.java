@@ -27,18 +27,14 @@ import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.reflect.KFunction;
 import okhttp3.internal.ws.WebSocketProtocol;
-/* compiled from: DownloadScreen.kt */
 @Metadata(d1 = {"\u0000(\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u001a'\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\u0007b\u0002\b\u0005b\f\b\u0006\u0012\b\b\u0007\u0012\u0004\b\b(\b¢\u0006\u0002\u0010\u0004\u001a5\u0010\t\u001a\u00020\u00012\u0006\u0010\n\u001a\u00020\u000b2\f\u0010\f\u001a\b\u0012\u0004\u0012\u00020\u00010\rH\u0007b\u0002\b\u0005b\f\b\u0006\u0012\b\b\u0007\u0012\u0004\b\b(\b¢\u0006\u0002\u0010\u000e¨\u0006\u000f²\u0006\n\u0010\n\u001a\u00020\u000bX\u008a\u0084\u0002"}, d2 = {"DownloadScreenRoute", "", "component", "Lcom/miami/game/feature/download/screen/ui/DownloadScreenComponent;", "(Lcom/miami/game/feature/download/screen/ui/DownloadScreenComponent;Landroidx/compose/runtime/Composer;I)V", "Landroidx/compose/runtime/Composable;", "Landroidx/compose/runtime/ComposableTarget;", "applier", "androidx.compose.ui.UiComposable", "DownloadScreen", "uiState", "Lcom/miami/game/feature/download/screen/ui/model/DownloadScreenUiState;", "onSoundClick", "Lkotlin/Function0;", "(Lcom/miami/game/feature/download/screen/ui/model/DownloadScreenUiState;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;I)V", "download-screen"}, k = 2, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class DownloadScreenKt {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit DownloadScreen$lambda$0(DownloadScreenUiState downloadScreenUiState, Function0 function0, int i, Composer composer, int i2) {
+    static final Unit DownloadScreen$lambda$0(DownloadScreenUiState downloadScreenUiState, Function0 function0, int i, Composer composer, int i2) {
         DownloadScreen(downloadScreenUiState, function0, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit DownloadScreenRoute$lambda$6(DownloadScreenComponent downloadScreenComponent, int i, Composer composer, int i2) {
+    static final Unit DownloadScreenRoute$lambda$6(DownloadScreenComponent downloadScreenComponent, int i, Composer composer, int i2) {
         DownloadScreenRoute(downloadScreenComponent, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
@@ -65,8 +61,8 @@ public final class DownloadScreenKt {
             ComposerKt.sourceInformationMarkerStart(startRestartGroup, 1750155072, "CC(remember):DownloadScreen.kt#9igjgp");
             Object rememberedValue = startRestartGroup.rememberedValue();
             if (rememberedValue == Composer.Companion.getEmpty()) {
-                rememberedValue = new Function0() { // from class: com.miami.game.feature.download.screen.ui.compose.DownloadScreenKt$$ExternalSyntheticLambda1
-                    @Override // kotlin.jvm.functions.Function0
+                rememberedValue = new Function0() {
+                    @Override
                     public final Object invoke() {
                         Unit unit;
                         unit = Unit.INSTANCE;
@@ -120,8 +116,8 @@ public final class DownloadScreenKt {
                 ComposerKt.sourceInformationMarkerStart(composer2, 1750184544, "CC(remember):DownloadScreen.kt#9igjgp");
                 Object rememberedValue5 = composer2.rememberedValue();
                 if (rememberedValue5 == Composer.Companion.getEmpty()) {
-                    rememberedValue5 = new Function0() { // from class: com.miami.game.feature.download.screen.ui.compose.DownloadScreenKt$$ExternalSyntheticLambda2
-                        @Override // kotlin.jvm.functions.Function0
+                    rememberedValue5 = new Function0() {
+                        @Override
                         public final Object invoke() {
                             Unit unit2;
                             unit2 = Unit.INSTANCE;
@@ -144,8 +140,8 @@ public final class DownloadScreenKt {
         }
         ScopeUpdateScope endRestartGroup = composer2.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: com.miami.game.feature.download.screen.ui.compose.DownloadScreenKt$$ExternalSyntheticLambda3
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return DownloadScreenKt.DownloadScreenRoute$lambda$6(DownloadScreenComponent.this, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -180,8 +176,8 @@ public final class DownloadScreenKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: com.miami.game.feature.download.screen.ui.compose.DownloadScreenKt$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return DownloadScreenKt.DownloadScreen$lambda$0(DownloadScreenUiState.this, onSoundClick, i, (Composer) obj, ((Integer) obj2).intValue());
                 }

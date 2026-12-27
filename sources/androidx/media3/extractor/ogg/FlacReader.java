@@ -13,20 +13,21 @@ import androidx.media3.extractor.ogg.StreamReader;
 import com.google.common.base.Preconditions;
 import java.util.Arrays;
 import org.checkerframework.checker.nullness.qual.EnsuresNonNullIf;
-/* loaded from: classes3.dex */
 final class FlacReader extends StreamReader {
     private static final byte AUDIO_PACKET_TYPE = -1;
     private static final int FRAME_HEADER_SAMPLE_NUMBER_OFFSET = 4;
     private FlacOggSeeker flacOggSeeker;
     private FlacStreamMetadata streamMetadata;
 
+    FlacReader() {
+    }
+
     public static boolean verifyBitstreamType(ParsableByteArray parsableByteArray) {
         return parsableByteArray.bytesLeft() >= 5 && parsableByteArray.readUnsignedByte() == 127 && parsableByteArray.readUnsignedInt() == 1179402563;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.media3.extractor.ogg.StreamReader
-    public void reset(boolean z) {
+    @Override
+    protected void reset(boolean z) {
         super.reset(z);
         if (z) {
             this.streamMetadata = null;
@@ -38,7 +39,7 @@ final class FlacReader extends StreamReader {
         return bArr[0] == -1;
     }
 
-    @Override // androidx.media3.extractor.ogg.StreamReader
+    @Override
     protected long preparePayload(ParsableByteArray parsableByteArray) {
         if (isAudioPacket(parsableByteArray.getData())) {
             return getFlacFrameBlockSize(parsableByteArray);
@@ -46,7 +47,7 @@ final class FlacReader extends StreamReader {
         return -1L;
     }
 
-    @Override // androidx.media3.extractor.ogg.StreamReader
+    @Override
     @EnsuresNonNullIf(expression = {"#3.format"}, result = false)
     protected boolean readHeaders(ParsableByteArray parsableByteArray, long j, StreamReader.SetupData setupData) {
         byte[] data = parsableByteArray.getData();
@@ -86,7 +87,6 @@ final class FlacReader extends StreamReader {
         return readFrameBlockSizeSamplesFromKey;
     }
 
-    /* loaded from: classes3.dex */
     private static final class FlacOggSeeker implements OggSeeker {
         private long firstFrameOffset = -1;
         private long pendingSeekGranule = -1;
@@ -102,7 +102,7 @@ final class FlacReader extends StreamReader {
             this.firstFrameOffset = j;
         }
 
-        @Override // androidx.media3.extractor.ogg.OggSeeker
+        @Override
         public long read(ExtractorInput extractorInput) {
             long j = this.pendingSeekGranule;
             if (j >= 0) {
@@ -113,13 +113,13 @@ final class FlacReader extends StreamReader {
             return -1L;
         }
 
-        @Override // androidx.media3.extractor.ogg.OggSeeker
+        @Override
         public void startSeek(long j) {
             long[] jArr = this.seekTable.pointSampleNumbers;
             this.pendingSeekGranule = jArr[Util.binarySearchFloor(jArr, j, true, true)];
         }
 
-        @Override // androidx.media3.extractor.ogg.OggSeeker
+        @Override
         public SeekMap createSeekMap() {
             Preconditions.checkState(this.firstFrameOffset != -1);
             return new FlacSeekTableSeekMap(this.streamMetadata, this.firstFrameOffset);

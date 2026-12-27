@@ -15,33 +15,28 @@ import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.flow.FlowCollector;
 import kotlinx.coroutines.flow.MutableStateFlow;
 import ru.mrlargha.feature.arizona.cases.databinding.ArizonaCasesOpenPageBinding;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: CasesOpenPage.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
 @DebugMetadata(c = "ru.mrlargha.feature.arizona.cases.pages.CasesOpenPage$setupCollectors$1$1", f = "CasesOpenPage.kt", i = {}, l = {100}, m = "invokeSuspend", n = {}, nl = {-1}, s = {}, v = 2)
-/* loaded from: classes6.dex */
-public final class CasesOpenPage$setupCollectors$1$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-    final /* synthetic */ ArizonaCasesOpenPageBinding $this_with;
+final class CasesOpenPage$setupCollectors$1$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+    final ArizonaCasesOpenPageBinding $this_with;
     int label;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public CasesOpenPage$setupCollectors$1$1(ArizonaCasesOpenPageBinding arizonaCasesOpenPageBinding, Continuation<? super CasesOpenPage$setupCollectors$1$1> continuation) {
+    CasesOpenPage$setupCollectors$1$1(ArizonaCasesOpenPageBinding arizonaCasesOpenPageBinding, Continuation<? super CasesOpenPage$setupCollectors$1$1> continuation) {
         super(2, continuation);
         this.$this_with = arizonaCasesOpenPageBinding;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         return new CasesOpenPage$setupCollectors$1$1(this.$this_with, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
         return ((CasesOpenPage$setupCollectors$1$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;
@@ -50,9 +45,9 @@ public final class CasesOpenPage$setupCollectors$1$1 extends SuspendLambda imple
             MutableStateFlow mutableStateFlow = CasesOpenPage.isOpenState;
             final ArizonaCasesOpenPageBinding arizonaCasesOpenPageBinding = this.$this_with;
             this.label = 1;
-            if (mutableStateFlow.collect(new FlowCollector() { // from class: ru.mrlargha.feature.arizona.cases.pages.CasesOpenPage$setupCollectors$1$1.1
-                @Override // kotlinx.coroutines.flow.FlowCollector
-                public /* bridge */ /* synthetic */ Object emit(Object obj2, Continuation continuation) {
+            if (mutableStateFlow.collect(new FlowCollector() {
+                @Override
+                public Object emit(Object obj2, Continuation continuation) {
                     return emit(((Boolean) obj2).booleanValue(), continuation);
                 }
 

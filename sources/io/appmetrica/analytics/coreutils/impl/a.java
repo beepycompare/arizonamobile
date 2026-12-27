@@ -4,24 +4,20 @@ import android.content.ComponentName;
 import android.content.Context;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.Lambda;
-/* loaded from: classes5.dex */
 public final class a extends Lambda implements Function0 {
+    public final Context f339a;
+    public final ComponentName b;
+    public final int c;
 
-    /* renamed from: a  reason: collision with root package name */
-    public final /* synthetic */ Context f340a;
-    public final /* synthetic */ ComponentName b;
-    public final /* synthetic */ int c;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public a(Context context, ComponentName componentName, int i) {
         super(0);
-        this.f340a = context;
+        this.f339a = context;
         this.b = componentName;
         this.c = i;
     }
 
-    @Override // kotlin.jvm.functions.Function0
+    @Override
     public final Object invoke() {
-        return this.f340a.getPackageManager().getActivityInfo(this.b, this.c);
+        return this.f339a.getPackageManager().getActivityInfo(this.b, this.c);
     }
 }

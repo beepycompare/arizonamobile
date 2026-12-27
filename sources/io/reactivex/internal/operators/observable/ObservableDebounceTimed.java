@@ -10,7 +10,6 @@ import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class ObservableDebounceTimed<T> extends AbstractObservableWithUpstream<T, T> {
     final Scheduler scheduler;
     final long timeout;
@@ -23,14 +22,12 @@ public final class ObservableDebounceTimed<T> extends AbstractObservableWithUpst
         this.scheduler = scheduler;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     public void subscribeActual(Observer<? super T> observer) {
         this.source.subscribe(new DebounceTimedObserver(new SerializedObserver(observer), this.timeout, this.unit, this.scheduler.createWorker()));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class DebounceTimedObserver<T> implements Observer<T>, Disposable {
+    static final class DebounceTimedObserver<T> implements Observer<T>, Disposable {
         boolean done;
         final Observer<? super T> downstream;
         volatile long index;
@@ -47,7 +44,7 @@ public final class ObservableDebounceTimed<T> extends AbstractObservableWithUpst
             this.worker = worker;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -55,7 +52,7 @@ public final class ObservableDebounceTimed<T> extends AbstractObservableWithUpst
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             if (this.done) {
                 return;
@@ -71,7 +68,7 @@ public final class ObservableDebounceTimed<T> extends AbstractObservableWithUpst
             debounceEmitter.setResource(this.worker.schedule(debounceEmitter, this.timeout, this.unit));
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             if (this.done) {
                 RxJavaPlugins.onError(th);
@@ -86,7 +83,7 @@ public final class ObservableDebounceTimed<T> extends AbstractObservableWithUpst
             this.worker.dispose();
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;
@@ -104,13 +101,13 @@ public final class ObservableDebounceTimed<T> extends AbstractObservableWithUpst
             this.worker.dispose();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.upstream.dispose();
             this.worker.dispose();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.worker.isDisposed();
         }
@@ -123,9 +120,7 @@ public final class ObservableDebounceTimed<T> extends AbstractObservableWithUpst
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class DebounceEmitter<T> extends AtomicReference<Disposable> implements Runnable, Disposable {
+    static final class DebounceEmitter<T> extends AtomicReference<Disposable> implements Runnable, Disposable {
         private static final long serialVersionUID = 6812032969491025141L;
         final long idx;
         final AtomicBoolean once = new AtomicBoolean();
@@ -138,19 +133,19 @@ public final class ObservableDebounceTimed<T> extends AbstractObservableWithUpst
             this.parent = debounceTimedObserver;
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             if (this.once.compareAndSet(false, true)) {
                 this.parent.emit(this.idx, this.value, this);
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             DisposableHelper.dispose(this);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return get() == DisposableHelper.DISPOSED;
         }

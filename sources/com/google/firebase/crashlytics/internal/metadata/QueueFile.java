@@ -11,9 +11,7 @@ import java.nio.channels.FileChannel;
 import java.util.NoSuchElementException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public class QueueFile implements Closeable {
+class QueueFile implements Closeable {
     static final int HEADER_LENGTH = 16;
     private static final int INITIAL_LENGTH = 4096;
     private static final Logger LOGGER = Logger.getLogger(QueueFile.class.getName());
@@ -24,7 +22,6 @@ public class QueueFile implements Closeable {
     private Element last;
     private final RandomAccessFile raf;
 
-    /* loaded from: classes4.dex */
     public interface ElementReader {
         void read(InputStream inputStream, int i) throws IOException;
     }
@@ -115,7 +112,6 @@ public class QueueFile implements Closeable {
         return new RandomAccessFile(file, "rwd");
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public int wrapPosition(int i) {
         int i2 = this.fileLength;
         return i < i2 ? i : (i + 16) - i2;
@@ -138,7 +134,6 @@ public class QueueFile implements Closeable {
         this.raf.write(bArr, i2 + i6, i3 - i6);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void ringRead(int i, byte[] bArr, int i2, int i3) throws IOException {
         int wrapPosition = wrapPosition(i);
         int i4 = wrapPosition + i3;
@@ -261,7 +256,6 @@ public class QueueFile implements Closeable {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static <T> T nonNull(T t, String str) {
         if (t != null) {
             return t;
@@ -269,9 +263,7 @@ public class QueueFile implements Closeable {
         throw new NullPointerException(str);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public final class ElementInputStream extends InputStream {
+    private final class ElementInputStream extends InputStream {
         private int position;
         private int remaining;
 
@@ -280,7 +272,7 @@ public class QueueFile implements Closeable {
             this.remaining = element.length;
         }
 
-        @Override // java.io.InputStream
+        @Override
         public int read(byte[] bArr, int i, int i2) throws IOException {
             QueueFile.nonNull(bArr, "buffer");
             if ((i | i2) < 0 || i2 > bArr.length - i) {
@@ -299,7 +291,7 @@ public class QueueFile implements Closeable {
             return -1;
         }
 
-        @Override // java.io.InputStream
+        @Override
         public int read() throws IOException {
             if (this.remaining == 0) {
                 return -1;
@@ -343,7 +335,7 @@ public class QueueFile implements Closeable {
         this.fileLength = 4096;
     }
 
-    @Override // java.io.Closeable, java.lang.AutoCloseable
+    @Override
     public synchronized void close() throws IOException {
         this.raf.close();
     }
@@ -361,10 +353,10 @@ public class QueueFile implements Closeable {
         sb.append(", last=").append(this.last);
         sb.append(", element lengths=[");
         try {
-            forEach(new ElementReader() { // from class: com.google.firebase.crashlytics.internal.metadata.QueueFile.1
+            forEach(new ElementReader() {
                 boolean first = true;
 
-                @Override // com.google.firebase.crashlytics.internal.metadata.QueueFile.ElementReader
+                @Override
                 public void read(InputStream inputStream, int i) throws IOException {
                     if (this.first) {
                         this.first = false;
@@ -381,9 +373,7 @@ public class QueueFile implements Closeable {
         return sb.toString();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class Element {
+    static class Element {
         static final int HEADER_LENGTH = 4;
         static final Element NULL = new Element(0, 0);
         final int length;

@@ -5,22 +5,18 @@ import android.os.Build;
 import android.view.accessibility.AccessibilityManager;
 import androidx.annotation.ReplaceWith;
 import java.util.List;
-/* loaded from: classes2.dex */
 public final class AccessibilityManagerCompat {
 
     @Deprecated
-    /* loaded from: classes2.dex */
     public interface AccessibilityStateChangeListener {
         @Deprecated
         void onAccessibilityStateChanged(boolean z);
     }
 
     @Deprecated
-    /* loaded from: classes2.dex */
     public static abstract class AccessibilityStateChangeListenerCompat implements AccessibilityStateChangeListener {
     }
 
-    /* loaded from: classes2.dex */
     public interface TouchExplorationStateChangeListener {
         void onTouchExplorationStateChanged(boolean z);
     }
@@ -41,7 +37,6 @@ public final class AccessibilityManagerCompat {
         return accessibilityManager.removeAccessibilityStateChangeListener(new AccessibilityStateChangeListenerWrapper(accessibilityStateChangeListener));
     }
 
-    /* loaded from: classes2.dex */
     private static class AccessibilityStateChangeListenerWrapper implements AccessibilityManager.AccessibilityStateChangeListener {
         AccessibilityStateChangeListener mListener;
 
@@ -63,7 +58,7 @@ public final class AccessibilityManagerCompat {
             return false;
         }
 
-        @Override // android.view.accessibility.AccessibilityManager.AccessibilityStateChangeListener
+        @Override
         public void onAccessibilityStateChanged(boolean z) {
             this.mListener.onAccessibilityStateChanged(z);
         }
@@ -106,7 +101,6 @@ public final class AccessibilityManagerCompat {
         return true;
     }
 
-    /* loaded from: classes2.dex */
     private static final class TouchExplorationStateChangeListenerWrapper implements AccessibilityManager.TouchExplorationStateChangeListener {
         final TouchExplorationStateChangeListener mListener;
 
@@ -128,7 +122,7 @@ public final class AccessibilityManagerCompat {
             return false;
         }
 
-        @Override // android.view.accessibility.AccessibilityManager.TouchExplorationStateChangeListener
+        @Override
         public void onTouchExplorationStateChanged(boolean z) {
             this.mListener.onTouchExplorationStateChanged(z);
         }
@@ -137,7 +131,6 @@ public final class AccessibilityManagerCompat {
     private AccessibilityManagerCompat() {
     }
 
-    /* loaded from: classes2.dex */
     static class Api34Impl {
         private Api34Impl() {
         }

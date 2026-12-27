@@ -2,12 +2,9 @@ package io.appmetrica.analytics.billing.impl;
 
 import io.appmetrica.analytics.billinginterface.internal.Period;
 import io.appmetrica.analytics.billinginterface.internal.ProductType;
-/* loaded from: classes5.dex */
-public abstract /* synthetic */ class n {
-
-    /* renamed from: a  reason: collision with root package name */
-    public static final /* synthetic */ int[] f273a;
-    public static final /* synthetic */ int[] b;
+public abstract class n {
+    public static final int[] f272a;
+    public static final int[] b;
 
     static {
         int[] iArr = new int[ProductType.values().length];
@@ -19,7 +16,7 @@ public abstract /* synthetic */ class n {
             iArr[ProductType.SUBS.ordinal()] = 2;
         } catch (NoSuchFieldError unused2) {
         }
-        f273a = iArr;
+        f272a = iArr;
         int[] iArr2 = new int[Period.TimeUnit.values().length];
         try {
             iArr2[Period.TimeUnit.DAY.ordinal()] = 1;

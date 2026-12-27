@@ -9,7 +9,6 @@ import com.google.common.base.Preconditions;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
-/* loaded from: classes3.dex */
 public abstract class BaseTrackSelection implements ExoTrackSelection {
     private final long[] excludeUntilTimes;
     private final Format[] formats;
@@ -20,15 +19,15 @@ public abstract class BaseTrackSelection implements ExoTrackSelection {
     protected final int[] tracks;
     private final int type;
 
-    @Override // androidx.media3.exoplayer.trackselection.ExoTrackSelection
+    @Override
     public void disable() {
     }
 
-    @Override // androidx.media3.exoplayer.trackselection.ExoTrackSelection
+    @Override
     public void enable() {
     }
 
-    @Override // androidx.media3.exoplayer.trackselection.ExoTrackSelection
+    @Override
     public void onPlaybackSpeed(float f) {
     }
 
@@ -54,8 +53,8 @@ public abstract class BaseTrackSelection implements ExoTrackSelection {
             formatArr[i2] = trackGroup.getFormat(iArr[i2]);
             i2++;
         }
-        Arrays.sort(formatArr, new Comparator() { // from class: androidx.media3.exoplayer.trackselection.BaseTrackSelection$$ExternalSyntheticLambda0
-            @Override // java.util.Comparator
+        Arrays.sort(formatArr, new Comparator() {
+            @Override
             public final int compare(Object obj, Object obj2) {
                 return BaseTrackSelection.lambda$new$0((Format) obj, (Format) obj2);
             }
@@ -75,37 +74,36 @@ public abstract class BaseTrackSelection implements ExoTrackSelection {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ int lambda$new$0(Format format, Format format2) {
+    static int lambda$new$0(Format format, Format format2) {
         return format2.bitrate - format.bitrate;
     }
 
-    @Override // androidx.media3.exoplayer.trackselection.TrackSelection
+    @Override
     public final int getType() {
         return this.type;
     }
 
-    @Override // androidx.media3.exoplayer.trackselection.TrackSelection
+    @Override
     public final TrackGroup getTrackGroup() {
         return this.group;
     }
 
-    @Override // androidx.media3.exoplayer.trackselection.TrackSelection
+    @Override
     public final int length() {
         return this.tracks.length;
     }
 
-    @Override // androidx.media3.exoplayer.trackselection.TrackSelection
+    @Override
     public final Format getFormat(int i) {
         return this.formats[i];
     }
 
-    @Override // androidx.media3.exoplayer.trackselection.TrackSelection
+    @Override
     public final int getIndexInTrackGroup(int i) {
         return this.tracks[i];
     }
 
-    @Override // androidx.media3.exoplayer.trackselection.TrackSelection
+    @Override
     public final int indexOf(Format format) {
         for (int i = 0; i < this.length; i++) {
             if (this.formats[i] == format) {
@@ -115,7 +113,7 @@ public abstract class BaseTrackSelection implements ExoTrackSelection {
         return -1;
     }
 
-    @Override // androidx.media3.exoplayer.trackselection.TrackSelection
+    @Override
     public final int indexOf(int i) {
         for (int i2 = 0; i2 < this.length; i2++) {
             if (this.tracks[i2] == i) {
@@ -125,22 +123,22 @@ public abstract class BaseTrackSelection implements ExoTrackSelection {
         return -1;
     }
 
-    @Override // androidx.media3.exoplayer.trackselection.ExoTrackSelection
+    @Override
     public final Format getSelectedFormat() {
         return this.formats[getSelectedIndex()];
     }
 
-    @Override // androidx.media3.exoplayer.trackselection.ExoTrackSelection
+    @Override
     public final int getSelectedIndexInTrackGroup() {
         return this.tracks[getSelectedIndex()];
     }
 
-    @Override // androidx.media3.exoplayer.trackselection.ExoTrackSelection
+    @Override
     public int evaluateQueueSize(long j, List<? extends MediaChunk> list) {
         return list.size();
     }
 
-    @Override // androidx.media3.exoplayer.trackselection.ExoTrackSelection
+    @Override
     public boolean excludeTrack(int i, long j) {
         long elapsedRealtime = SystemClock.elapsedRealtime();
         boolean isTrackExcluded = isTrackExcluded(i, elapsedRealtime);
@@ -157,12 +155,12 @@ public abstract class BaseTrackSelection implements ExoTrackSelection {
         return false;
     }
 
-    @Override // androidx.media3.exoplayer.trackselection.ExoTrackSelection
+    @Override
     public boolean isTrackExcluded(int i, long j) {
         return this.excludeUntilTimes[i] > j;
     }
 
-    @Override // androidx.media3.exoplayer.trackselection.ExoTrackSelection
+    @Override
     public void onPlayWhenReadyChanged(boolean z) {
         this.playWhenReady = z;
     }

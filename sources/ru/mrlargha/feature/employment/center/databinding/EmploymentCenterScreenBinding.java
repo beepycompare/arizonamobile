@@ -8,7 +8,6 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.employment.center.R;
-/* loaded from: classes6.dex */
 public final class EmploymentCenterScreenBinding implements ViewBinding {
     public final LinearLayout bg;
     public final EmploymentCenterBonusDescBinding bonusDesc;
@@ -32,7 +31,7 @@ public final class EmploymentCenterScreenBinding implements ViewBinding {
         this.topbar = employmentCenterTopbarBinding;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

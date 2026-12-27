@@ -28,7 +28,6 @@ import androidx.vectordrawable.graphics.drawable.VectorDrawableCompat;
 import java.io.IOException;
 import org.xmlpull.v1.XmlPullParser;
 import org.xmlpull.v1.XmlPullParserException;
-/* loaded from: classes.dex */
 public class AnimatedStateListDrawableCompat extends StateListDrawableCompat implements TintAwareDrawable {
     private static final String ELEMENT_ITEM = "item";
     private static final String ELEMENT_TRANSITION = "transition";
@@ -42,7 +41,7 @@ public class AnimatedStateListDrawableCompat extends StateListDrawableCompat imp
     private int mTransitionFromIndex;
     private int mTransitionToIndex;
 
-    @Override // androidx.appcompat.graphics.drawable.StateListDrawableCompat, androidx.appcompat.graphics.drawable.DrawableContainerCompat, android.graphics.drawable.Drawable
+    @Override
     public boolean isStateful() {
         return true;
     }
@@ -95,7 +94,7 @@ public class AnimatedStateListDrawableCompat extends StateListDrawableCompat imp
         return animatedStateListDrawableCompat;
     }
 
-    @Override // androidx.appcompat.graphics.drawable.StateListDrawableCompat
+    @Override
     public void inflate(Context context, Resources resources, XmlPullParser xmlPullParser, AttributeSet attributeSet, Resources.Theme theme) throws XmlPullParserException, IOException {
         TypedArray obtainAttributes = TypedArrayUtils.obtainAttributes(resources, theme, attributeSet, R.styleable.AnimatedStateListDrawableCompat);
         setVisible(obtainAttributes.getBoolean(R.styleable.AnimatedStateListDrawableCompat_android_visible, true), true);
@@ -106,7 +105,7 @@ public class AnimatedStateListDrawableCompat extends StateListDrawableCompat imp
         init();
     }
 
-    @Override // androidx.appcompat.graphics.drawable.DrawableContainerCompat, android.graphics.drawable.Drawable
+    @Override
     public boolean setVisible(boolean z, boolean z2) {
         boolean visible = super.setVisible(z, z2);
         Transition transition = this.mTransition;
@@ -131,7 +130,7 @@ public class AnimatedStateListDrawableCompat extends StateListDrawableCompat imp
         this.mState.addTransition(i, i2, t, z);
     }
 
-    @Override // androidx.appcompat.graphics.drawable.DrawableContainerCompat, android.graphics.drawable.Drawable
+    @Override
     public void jumpToCurrentState() {
         super.jumpToCurrentState();
         Transition transition = this.mTransition;
@@ -144,7 +143,7 @@ public class AnimatedStateListDrawableCompat extends StateListDrawableCompat imp
         }
     }
 
-    @Override // androidx.appcompat.graphics.drawable.StateListDrawableCompat, androidx.appcompat.graphics.drawable.DrawableContainerCompat, android.graphics.drawable.Drawable
+    @Override
     protected boolean onStateChange(int[] iArr) {
         int indexOfKeyframe = this.mState.indexOfKeyframe(iArr);
         boolean z = indexOfKeyframe != getCurrentIndex() && (selectTransition(indexOfKeyframe) || selectDrawable(indexOfKeyframe));
@@ -201,9 +200,7 @@ public class AnimatedStateListDrawableCompat extends StateListDrawableCompat imp
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes.dex */
-    public static abstract class Transition {
+    private static abstract class Transition {
         public boolean canReverse() {
             return false;
         }
@@ -219,9 +216,7 @@ public class AnimatedStateListDrawableCompat extends StateListDrawableCompat imp
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes.dex */
-    public static class AnimatableTransition extends Transition {
+    private static class AnimatableTransition extends Transition {
         private final Animatable mA;
 
         AnimatableTransition(Animatable animatable) {
@@ -229,20 +224,18 @@ public class AnimatedStateListDrawableCompat extends StateListDrawableCompat imp
             this.mA = animatable;
         }
 
-        @Override // androidx.appcompat.graphics.drawable.AnimatedStateListDrawableCompat.Transition
+        @Override
         public void start() {
             this.mA.start();
         }
 
-        @Override // androidx.appcompat.graphics.drawable.AnimatedStateListDrawableCompat.Transition
+        @Override
         public void stop() {
             this.mA.stop();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes.dex */
-    public static class AnimationDrawableTransition extends Transition {
+    private static class AnimationDrawableTransition extends Transition {
         private final ObjectAnimator mAnim;
         private final boolean mHasReversibleFlag;
 
@@ -260,30 +253,28 @@ public class AnimatedStateListDrawableCompat extends StateListDrawableCompat imp
             this.mAnim = ofInt;
         }
 
-        @Override // androidx.appcompat.graphics.drawable.AnimatedStateListDrawableCompat.Transition
+        @Override
         public boolean canReverse() {
             return this.mHasReversibleFlag;
         }
 
-        @Override // androidx.appcompat.graphics.drawable.AnimatedStateListDrawableCompat.Transition
+        @Override
         public void start() {
             this.mAnim.start();
         }
 
-        @Override // androidx.appcompat.graphics.drawable.AnimatedStateListDrawableCompat.Transition
+        @Override
         public void reverse() {
             this.mAnim.reverse();
         }
 
-        @Override // androidx.appcompat.graphics.drawable.AnimatedStateListDrawableCompat.Transition
+        @Override
         public void stop() {
             this.mAnim.cancel();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes.dex */
-    public static class AnimatedVectorDrawableTransition extends Transition {
+    private static class AnimatedVectorDrawableTransition extends Transition {
         private final AnimatedVectorDrawableCompat mAvd;
 
         AnimatedVectorDrawableTransition(AnimatedVectorDrawableCompat animatedVectorDrawableCompat) {
@@ -291,12 +282,12 @@ public class AnimatedStateListDrawableCompat extends StateListDrawableCompat imp
             this.mAvd = animatedVectorDrawableCompat;
         }
 
-        @Override // androidx.appcompat.graphics.drawable.AnimatedStateListDrawableCompat.Transition
+        @Override
         public void start() {
             this.mAvd.start();
         }
 
-        @Override // androidx.appcompat.graphics.drawable.AnimatedStateListDrawableCompat.Transition
+        @Override
         public void stop() {
             this.mAvd.stop();
         }
@@ -395,7 +386,7 @@ public class AnimatedStateListDrawableCompat extends StateListDrawableCompat imp
         return this.mState.addStateSet(extractStateSet, drawable, resourceId);
     }
 
-    @Override // androidx.appcompat.graphics.drawable.StateListDrawableCompat, androidx.appcompat.graphics.drawable.DrawableContainerCompat, android.graphics.drawable.Drawable
+    @Override
     public Drawable mutate() {
         if (!this.mMutated && super.mutate() == this) {
             this.mState.mutate();
@@ -404,21 +395,18 @@ public class AnimatedStateListDrawableCompat extends StateListDrawableCompat imp
         return this;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // androidx.appcompat.graphics.drawable.StateListDrawableCompat, androidx.appcompat.graphics.drawable.DrawableContainerCompat
+    @Override
     public AnimatedStateListState cloneConstantState() {
         return new AnimatedStateListState(this.mState, this, null);
     }
 
-    @Override // androidx.appcompat.graphics.drawable.StateListDrawableCompat, androidx.appcompat.graphics.drawable.DrawableContainerCompat
+    @Override
     void clearMutated() {
         super.clearMutated();
         this.mMutated = false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes.dex */
-    public static class AnimatedStateListState extends StateListDrawableCompat.StateListState {
+    static class AnimatedStateListState extends StateListDrawableCompat.StateListState {
         private static final long REVERSED_BIT = 4294967296L;
         private static final long REVERSIBLE_FLAG_BIT = 8589934592L;
         SparseArrayCompat<Integer> mStateIds;
@@ -439,7 +427,7 @@ public class AnimatedStateListDrawableCompat extends StateListDrawableCompat imp
             this.mStateIds = new SparseArrayCompat<>();
         }
 
-        @Override // androidx.appcompat.graphics.drawable.StateListDrawableCompat.StateListState, androidx.appcompat.graphics.drawable.DrawableContainerCompat.DrawableContainerState
+        @Override
         void mutate() {
             this.mTransitions = this.mTransitions.m33clone();
             this.mStateIds = this.mStateIds.m34clone();
@@ -487,18 +475,18 @@ public class AnimatedStateListDrawableCompat extends StateListDrawableCompat imp
             return (this.mTransitions.get(generateTransitionKey(i, i2), -1L).longValue() & REVERSIBLE_FLAG_BIT) != 0;
         }
 
-        @Override // androidx.appcompat.graphics.drawable.StateListDrawableCompat.StateListState, android.graphics.drawable.Drawable.ConstantState
+        @Override
         public Drawable newDrawable() {
             return new AnimatedStateListDrawableCompat(this, null);
         }
 
-        @Override // androidx.appcompat.graphics.drawable.StateListDrawableCompat.StateListState, android.graphics.drawable.Drawable.ConstantState
+        @Override
         public Drawable newDrawable(Resources resources) {
             return new AnimatedStateListDrawableCompat(this, resources);
         }
     }
 
-    @Override // androidx.appcompat.graphics.drawable.StateListDrawableCompat, androidx.appcompat.graphics.drawable.DrawableContainerCompat
+    @Override
     void setConstantState(DrawableContainerCompat.DrawableContainerState drawableContainerState) {
         super.setConstantState(drawableContainerState);
         if (drawableContainerState instanceof AnimatedStateListState) {
@@ -506,7 +494,6 @@ public class AnimatedStateListDrawableCompat extends StateListDrawableCompat imp
         }
     }
 
-    /* loaded from: classes.dex */
     private static class FrameInterpolator implements TimeInterpolator {
         private int[] mFrameTimes;
         private int mFrames;
@@ -538,7 +525,7 @@ public class AnimatedStateListDrawableCompat extends StateListDrawableCompat imp
             return this.mTotalDuration;
         }
 
-        @Override // android.animation.TimeInterpolator
+        @Override
         public float getInterpolation(float f) {
             int i = (int) ((f * this.mTotalDuration) + 0.5f);
             int i2 = this.mFrames;

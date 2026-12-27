@@ -1,7 +1,6 @@
 package io.appmetrica.analytics.impl;
-/* loaded from: classes5.dex */
-public final class On implements InterfaceC0697x2 {
-    @Override // io.appmetrica.analytics.impl.InterfaceC0697x2
+public final class On implements InterfaceC0698x2 {
+    @Override
     public final String a(String str) {
         return str;
     }

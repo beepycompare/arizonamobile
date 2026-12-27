@@ -15,11 +15,8 @@ import android.os.ResultReceiver;
 import android.view.KeyEvent;
 import java.util.ArrayList;
 import java.util.List;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes.dex */
-public class MediaControllerCompatApi21 {
+class MediaControllerCompatApi21 {
 
-    /* loaded from: classes.dex */
     public interface Callback {
         void onAudioInfoChanged(int i, int i2, int i3, int i4, int i5);
 
@@ -130,7 +127,6 @@ public class MediaControllerCompatApi21 {
         return ((MediaController) obj).getPackageName();
     }
 
-    /* loaded from: classes.dex */
     public static class TransportControls {
         public static void play(Object obj) {
             ((MediaController.TransportControls) obj).play();
@@ -188,7 +184,6 @@ public class MediaControllerCompatApi21 {
         }
     }
 
-    /* loaded from: classes.dex */
     public static class PlaybackInfo {
         private static final int FLAG_SCO = 4;
         private static final int STREAM_BLUETOOTH_SCO = 6;
@@ -253,53 +248,51 @@ public class MediaControllerCompatApi21 {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes.dex */
-    public static class CallbackProxy<T extends Callback> extends MediaController.Callback {
+    static class CallbackProxy<T extends Callback> extends MediaController.Callback {
         protected final T mCallback;
 
         public CallbackProxy(T t) {
             this.mCallback = t;
         }
 
-        @Override // android.media.session.MediaController.Callback
+        @Override
         public void onSessionDestroyed() {
             this.mCallback.onSessionDestroyed();
         }
 
-        @Override // android.media.session.MediaController.Callback
+        @Override
         public void onSessionEvent(String str, Bundle bundle) {
             MediaSessionCompat.ensureClassLoader(bundle);
             this.mCallback.onSessionEvent(str, bundle);
         }
 
-        @Override // android.media.session.MediaController.Callback
+        @Override
         public void onPlaybackStateChanged(PlaybackState playbackState) {
             this.mCallback.onPlaybackStateChanged(playbackState);
         }
 
-        @Override // android.media.session.MediaController.Callback
+        @Override
         public void onMetadataChanged(MediaMetadata mediaMetadata) {
             this.mCallback.onMetadataChanged(mediaMetadata);
         }
 
-        @Override // android.media.session.MediaController.Callback
+        @Override
         public void onQueueChanged(List<MediaSession.QueueItem> list) {
             this.mCallback.onQueueChanged(list);
         }
 
-        @Override // android.media.session.MediaController.Callback
+        @Override
         public void onQueueTitleChanged(CharSequence charSequence) {
             this.mCallback.onQueueTitleChanged(charSequence);
         }
 
-        @Override // android.media.session.MediaController.Callback
+        @Override
         public void onExtrasChanged(Bundle bundle) {
             MediaSessionCompat.ensureClassLoader(bundle);
             this.mCallback.onExtrasChanged(bundle);
         }
 
-        @Override // android.media.session.MediaController.Callback
+        @Override
         public void onAudioInfoChanged(MediaController.PlaybackInfo playbackInfo) {
             this.mCallback.onAudioInfoChanged(playbackInfo.getPlaybackType(), PlaybackInfo.getLegacyAudioStream(playbackInfo), playbackInfo.getVolumeControl(), playbackInfo.getMaxVolume(), playbackInfo.getCurrentVolume());
         }

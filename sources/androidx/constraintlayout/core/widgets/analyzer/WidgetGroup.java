@@ -9,7 +9,6 @@ import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Iterator;
-/* loaded from: classes2.dex */
 public class WidgetGroup {
     private static final boolean DEBUG = false;
     static int sCount;
@@ -190,9 +189,7 @@ public class WidgetGroup {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class MeasureResult {
+    static class MeasureResult {
         int mBaseline;
         int mBottom;
         int mLeft;

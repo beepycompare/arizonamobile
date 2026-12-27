@@ -3,21 +3,17 @@ package androidx.activity;
 import androidx.lifecycle.viewmodel.CreationExtras;
 import kotlin.Metadata;
 import kotlin.jvm.functions.Function0;
-/* compiled from: ActivityViewModelLazy.kt */
 @Metadata(k = 3, mv = {2, 1, 0}, xi = 176)
-/* loaded from: classes.dex */
 public final class ActivityViewModelLazyKt$viewModels$4 implements Function0<CreationExtras> {
-    final /* synthetic */ Function0<CreationExtras> $extrasProducer;
-    final /* synthetic */ ComponentActivity $this_viewModels;
+    final Function0<CreationExtras> $extrasProducer;
+    final ComponentActivity $this_viewModels;
 
-    /* JADX WARN: Multi-variable type inference failed */
     public ActivityViewModelLazyKt$viewModels$4(Function0<? extends CreationExtras> function0, ComponentActivity componentActivity) {
         this.$extrasProducer = function0;
         this.$this_viewModels = componentActivity;
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // kotlin.jvm.functions.Function0
+    @Override
     public final CreationExtras invoke() {
         CreationExtras invoke;
         Function0<CreationExtras> function0 = this.$extrasProducer;

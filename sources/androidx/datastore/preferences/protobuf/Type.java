@@ -10,7 +10,6 @@ import java.io.InputStream;
 import java.nio.ByteBuffer;
 import java.util.Collections;
 import java.util.List;
-/* loaded from: classes2.dex */
 public final class Type extends GeneratedMessageLite<Type, Builder> implements TypeOrBuilder {
     private static final Type DEFAULT_INSTANCE;
     public static final int EDITION_FIELD_NUMBER = 7;
@@ -33,34 +32,31 @@ public final class Type extends GeneratedMessageLite<Type, Builder> implements T
     private Type() {
     }
 
-    @Override // androidx.datastore.preferences.protobuf.TypeOrBuilder
+    @Override
     public String getName() {
         return this.name_;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.TypeOrBuilder
+    @Override
     public ByteString getNameBytes() {
         return ByteString.copyFromUtf8(this.name_);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setName(String value) {
         value.getClass();
         this.name_ = value;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void clearName() {
         this.name_ = getDefaultInstance().getName();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setNameBytes(ByteString value) {
         checkByteStringIsUtf8(value);
         this.name_ = value.toStringUtf8();
     }
 
-    @Override // androidx.datastore.preferences.protobuf.TypeOrBuilder
+    @Override
     public List<Field> getFieldsList() {
         return this.fields_;
     }
@@ -69,12 +65,12 @@ public final class Type extends GeneratedMessageLite<Type, Builder> implements T
         return this.fields_;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.TypeOrBuilder
+    @Override
     public int getFieldsCount() {
         return this.fields_.size();
     }
 
-    @Override // androidx.datastore.preferences.protobuf.TypeOrBuilder
+    @Override
     public Field getFields(int index) {
         return this.fields_.get(index);
     }
@@ -91,60 +87,54 @@ public final class Type extends GeneratedMessageLite<Type, Builder> implements T
         this.fields_ = GeneratedMessageLite.mutableCopy(protobufList);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setFields(int index, Field value) {
         value.getClass();
         ensureFieldsIsMutable();
         this.fields_.set(index, value);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void addFields(Field value) {
         value.getClass();
         ensureFieldsIsMutable();
         this.fields_.add(value);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void addFields(int index, Field value) {
         value.getClass();
         ensureFieldsIsMutable();
         this.fields_.add(index, value);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void addAllFields(Iterable<? extends Field> values) {
         ensureFieldsIsMutable();
         AbstractMessageLite.addAll(values, this.fields_);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void clearFields() {
         this.fields_ = emptyProtobufList();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void removeFields(int index) {
         ensureFieldsIsMutable();
         this.fields_.remove(index);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.TypeOrBuilder
+    @Override
     public List<String> getOneofsList() {
         return this.oneofs_;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.TypeOrBuilder
+    @Override
     public int getOneofsCount() {
         return this.oneofs_.size();
     }
 
-    @Override // androidx.datastore.preferences.protobuf.TypeOrBuilder
+    @Override
     public String getOneofs(int index) {
         return this.oneofs_.get(index);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.TypeOrBuilder
+    @Override
     public ByteString getOneofsBytes(int index) {
         return ByteString.copyFromUtf8(this.oneofs_.get(index));
     }
@@ -157,39 +147,34 @@ public final class Type extends GeneratedMessageLite<Type, Builder> implements T
         this.oneofs_ = GeneratedMessageLite.mutableCopy(protobufList);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setOneofs(int index, String value) {
         value.getClass();
         ensureOneofsIsMutable();
         this.oneofs_.set(index, value);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void addOneofs(String value) {
         value.getClass();
         ensureOneofsIsMutable();
         this.oneofs_.add(value);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void addAllOneofs(Iterable<String> values) {
         ensureOneofsIsMutable();
         AbstractMessageLite.addAll(values, this.oneofs_);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void clearOneofs() {
         this.oneofs_ = GeneratedMessageLite.emptyProtobufList();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void addOneofsBytes(ByteString value) {
         checkByteStringIsUtf8(value);
         ensureOneofsIsMutable();
         this.oneofs_.add(value.toStringUtf8());
     }
 
-    @Override // androidx.datastore.preferences.protobuf.TypeOrBuilder
+    @Override
     public List<Option> getOptionsList() {
         return this.options_;
     }
@@ -198,12 +183,12 @@ public final class Type extends GeneratedMessageLite<Type, Builder> implements T
         return this.options_;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.TypeOrBuilder
+    @Override
     public int getOptionsCount() {
         return this.options_.size();
     }
 
-    @Override // androidx.datastore.preferences.protobuf.TypeOrBuilder
+    @Override
     public Option getOptions(int index) {
         return this.options_.get(index);
     }
@@ -220,63 +205,55 @@ public final class Type extends GeneratedMessageLite<Type, Builder> implements T
         this.options_ = GeneratedMessageLite.mutableCopy(protobufList);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setOptions(int index, Option value) {
         value.getClass();
         ensureOptionsIsMutable();
         this.options_.set(index, value);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void addOptions(Option value) {
         value.getClass();
         ensureOptionsIsMutable();
         this.options_.add(value);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void addOptions(int index, Option value) {
         value.getClass();
         ensureOptionsIsMutable();
         this.options_.add(index, value);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void addAllOptions(Iterable<? extends Option> values) {
         ensureOptionsIsMutable();
         AbstractMessageLite.addAll(values, this.options_);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void clearOptions() {
         this.options_ = emptyProtobufList();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void removeOptions(int index) {
         ensureOptionsIsMutable();
         this.options_.remove(index);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.TypeOrBuilder
+    @Override
     public boolean hasSourceContext() {
         return (this.bitField0_ & 1) != 0;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.TypeOrBuilder
+    @Override
     public SourceContext getSourceContext() {
         SourceContext sourceContext = this.sourceContext_;
         return sourceContext == null ? SourceContext.getDefaultInstance() : sourceContext;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setSourceContext(SourceContext value) {
         value.getClass();
         this.sourceContext_ = value;
         this.bitField0_ |= 1;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void mergeSourceContext(SourceContext value) {
         value.getClass();
         SourceContext sourceContext = this.sourceContext_;
@@ -288,60 +265,53 @@ public final class Type extends GeneratedMessageLite<Type, Builder> implements T
         this.bitField0_ |= 1;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void clearSourceContext() {
         this.sourceContext_ = null;
         this.bitField0_ &= -2;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.TypeOrBuilder
+    @Override
     public int getSyntaxValue() {
         return this.syntax_;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.TypeOrBuilder
+    @Override
     public Syntax getSyntax() {
         Syntax forNumber = Syntax.forNumber(this.syntax_);
         return forNumber == null ? Syntax.UNRECOGNIZED : forNumber;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setSyntaxValue(int value) {
         this.syntax_ = value;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setSyntax(Syntax value) {
         this.syntax_ = value.getNumber();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void clearSyntax() {
         this.syntax_ = 0;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.TypeOrBuilder
+    @Override
     public String getEdition() {
         return this.edition_;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.TypeOrBuilder
+    @Override
     public ByteString getEditionBytes() {
         return ByteString.copyFromUtf8(this.edition_);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setEdition(String value) {
         value.getClass();
         this.edition_ = value;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void clearEdition() {
         this.edition_ = getDefaultInstance().getEdition();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setEditionBytes(ByteString value) {
         checkByteStringIsUtf8(value);
         this.edition_ = value.toStringUtf8();
@@ -403,9 +373,8 @@ public final class Type extends GeneratedMessageLite<Type, Builder> implements T
         return DEFAULT_INSTANCE.createBuilder(prototype);
     }
 
-    /* loaded from: classes2.dex */
     public static final class Builder extends GeneratedMessageLite.Builder<Type, Builder> implements TypeOrBuilder {
-        /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
+        Builder(AnonymousClass1 anonymousClass1) {
             this();
         }
 
@@ -413,12 +382,12 @@ public final class Type extends GeneratedMessageLite<Type, Builder> implements T
             super(Type.DEFAULT_INSTANCE);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.TypeOrBuilder
+        @Override
         public String getName() {
             return ((Type) this.instance).getName();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.TypeOrBuilder
+        @Override
         public ByteString getNameBytes() {
             return ((Type) this.instance).getNameBytes();
         }
@@ -441,17 +410,17 @@ public final class Type extends GeneratedMessageLite<Type, Builder> implements T
             return this;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.TypeOrBuilder
+        @Override
         public List<Field> getFieldsList() {
             return Collections.unmodifiableList(((Type) this.instance).getFieldsList());
         }
 
-        @Override // androidx.datastore.preferences.protobuf.TypeOrBuilder
+        @Override
         public int getFieldsCount() {
             return ((Type) this.instance).getFieldsCount();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.TypeOrBuilder
+        @Override
         public Field getFields(int index) {
             return ((Type) this.instance).getFields(index);
         }
@@ -510,22 +479,22 @@ public final class Type extends GeneratedMessageLite<Type, Builder> implements T
             return this;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.TypeOrBuilder
+        @Override
         public List<String> getOneofsList() {
             return Collections.unmodifiableList(((Type) this.instance).getOneofsList());
         }
 
-        @Override // androidx.datastore.preferences.protobuf.TypeOrBuilder
+        @Override
         public int getOneofsCount() {
             return ((Type) this.instance).getOneofsCount();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.TypeOrBuilder
+        @Override
         public String getOneofs(int index) {
             return ((Type) this.instance).getOneofs(index);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.TypeOrBuilder
+        @Override
         public ByteString getOneofsBytes(int index) {
             return ((Type) this.instance).getOneofsBytes(index);
         }
@@ -560,17 +529,17 @@ public final class Type extends GeneratedMessageLite<Type, Builder> implements T
             return this;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.TypeOrBuilder
+        @Override
         public List<Option> getOptionsList() {
             return Collections.unmodifiableList(((Type) this.instance).getOptionsList());
         }
 
-        @Override // androidx.datastore.preferences.protobuf.TypeOrBuilder
+        @Override
         public int getOptionsCount() {
             return ((Type) this.instance).getOptionsCount();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.TypeOrBuilder
+        @Override
         public Option getOptions(int index) {
             return ((Type) this.instance).getOptions(index);
         }
@@ -629,12 +598,12 @@ public final class Type extends GeneratedMessageLite<Type, Builder> implements T
             return this;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.TypeOrBuilder
+        @Override
         public boolean hasSourceContext() {
             return ((Type) this.instance).hasSourceContext();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.TypeOrBuilder
+        @Override
         public SourceContext getSourceContext() {
             return ((Type) this.instance).getSourceContext();
         }
@@ -663,7 +632,7 @@ public final class Type extends GeneratedMessageLite<Type, Builder> implements T
             return this;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.TypeOrBuilder
+        @Override
         public int getSyntaxValue() {
             return ((Type) this.instance).getSyntaxValue();
         }
@@ -674,7 +643,7 @@ public final class Type extends GeneratedMessageLite<Type, Builder> implements T
             return this;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.TypeOrBuilder
+        @Override
         public Syntax getSyntax() {
             return ((Type) this.instance).getSyntax();
         }
@@ -691,12 +660,12 @@ public final class Type extends GeneratedMessageLite<Type, Builder> implements T
             return this;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.TypeOrBuilder
+        @Override
         public String getEdition() {
             return ((Type) this.instance).getEdition();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.TypeOrBuilder
+        @Override
         public ByteString getEditionBytes() {
             return ((Type) this.instance).getEditionBytes();
         }
@@ -720,10 +689,8 @@ public final class Type extends GeneratedMessageLite<Type, Builder> implements T
         }
     }
 
-    /* renamed from: androidx.datastore.preferences.protobuf.Type$1  reason: invalid class name */
-    /* loaded from: classes2.dex */
-    static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke;
 
         static {
             int[] iArr = new int[GeneratedMessageLite.MethodToInvoke.values().length];
@@ -759,7 +726,7 @@ public final class Type extends GeneratedMessageLite<Type, Builder> implements T
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite
+    @Override
     protected final Object dynamicMethod(GeneratedMessageLite.MethodToInvoke method, Object arg0, Object arg1) {
         Parser parser;
         switch (AnonymousClass1.$SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[method.ordinal()]) {

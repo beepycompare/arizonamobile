@@ -11,19 +11,15 @@ import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.CoroutineScope;
-/* JADX INFO: Add missing generic type declarations: [R] */
-/* compiled from: DBUtil.android.kt */
 @Metadata(d1 = {"\u0000\n\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u0002H\u0001\"\u0004\b\u0000\u0010\u0001*\u00020\u0002H\n¨\u0006\u0003"}, d2 = {"<anonymous>", "R", "Lkotlinx/coroutines/CoroutineScope;", "androidx/room/util/DBUtil__DBUtil_androidKt$compatCoroutineExecute$2"}, k = 3, mv = {2, 1, 0}, xi = 48)
 @DebugMetadata(c = "androidx.room.util.DBUtil__DBUtil_androidKt$performSuspending$$inlined$compatCoroutineExecute$DBUtil__DBUtil_androidKt$1", f = "DBUtil.android.kt", i = {}, l = {261}, m = "invokeSuspend", n = {}, s = {})
-/* loaded from: classes3.dex */
 public final class DBUtil__DBUtil_androidKt$performSuspending$$inlined$compatCoroutineExecute$DBUtil__DBUtil_androidKt$1<R> extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super R>, Object> {
-    final /* synthetic */ Function1 $block$inlined;
-    final /* synthetic */ RoomDatabase $db$inlined;
-    final /* synthetic */ boolean $inTransaction$inlined;
-    final /* synthetic */ boolean $isReadOnly$inlined;
+    final Function1 $block$inlined;
+    final RoomDatabase $db$inlined;
+    final boolean $inTransaction$inlined;
+    final boolean $isReadOnly$inlined;
     int label;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public DBUtil__DBUtil_androidKt$performSuspending$$inlined$compatCoroutineExecute$DBUtil__DBUtil_androidKt$1(Continuation continuation, RoomDatabase roomDatabase, boolean z, boolean z2, Function1 function1) {
         super(2, continuation);
         this.$db$inlined = roomDatabase;
@@ -32,13 +28,13 @@ public final class DBUtil__DBUtil_androidKt$performSuspending$$inlined$compatCor
         this.$block$inlined = function1;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         return new DBUtil__DBUtil_androidKt$performSuspending$$inlined$compatCoroutineExecute$DBUtil__DBUtil_androidKt$1(continuation, this.$db$inlined, this.$isReadOnly$inlined, this.$inTransaction$inlined, this.$block$inlined);
     }
 
-    @Override // kotlin.jvm.functions.Function2
-    public /* bridge */ /* synthetic */ Object invoke(CoroutineScope coroutineScope, Object obj) {
+    @Override
+    public Object invoke(CoroutineScope coroutineScope, Object obj) {
         return invoke(coroutineScope, (Continuation) ((Continuation) obj));
     }
 
@@ -46,7 +42,7 @@ public final class DBUtil__DBUtil_androidKt$performSuspending$$inlined$compatCor
         return ((DBUtil__DBUtil_androidKt$performSuspending$$inlined$compatCoroutineExecute$DBUtil__DBUtil_androidKt$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;

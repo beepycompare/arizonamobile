@@ -5,7 +5,6 @@ import androidx.media3.common.C;
 import androidx.media3.common.MediaItem;
 import androidx.media3.common.Timeline;
 import com.google.common.base.Preconditions;
-/* loaded from: classes3.dex */
 public final class SinglePeriodTimeline extends Timeline {
     private final long elapsedRealtimeEpochOffsetMs;
     private final boolean isDynamic;
@@ -23,12 +22,12 @@ public final class SinglePeriodTimeline extends Timeline {
     private static final Object UID = new Object();
     private static final MediaItem MEDIA_ITEM = new MediaItem.Builder().setMediaId("SinglePeriodTimeline").setUri(Uri.EMPTY).build();
 
-    @Override // androidx.media3.common.Timeline
+    @Override
     public int getPeriodCount() {
         return 1;
     }
 
-    @Override // androidx.media3.common.Timeline
+    @Override
     public int getWindowCount() {
         return 1;
     }
@@ -51,14 +50,42 @@ public final class SinglePeriodTimeline extends Timeline {
         this(C.TIME_UNSET, C.TIME_UNSET, C.TIME_UNSET, j, j2, j3, j4, z, z2, false, obj, mediaItem, z3 ? mediaItem.liveConfiguration : null);
     }
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    @Deprecated
+    @java.lang.Deprecated
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public SinglePeriodTimeline(long j, long j2, long j3, long j4, long j5, long j6, long j7, boolean z, boolean z2, boolean z3, Object obj, Object obj2) {
-        this(j, j2, j3, j4, j5, j6, j7, z, z2, false, obj, r0.buildUpon().setTag(obj2).build(), z3 ? r0.liveConfiguration : null);
-        MediaItem mediaItem = MEDIA_ITEM;
+    public SinglePeriodTimeline(long r24, long r26, long r28, long r30, long r32, long r34, long r36, boolean r38, boolean r39, boolean r40, java.lang.Object r41, java.lang.Object r42) {
+        /*
+            r23 = this;
+            androidx.media3.common.MediaItem r0 = androidx.media3.exoplayer.source.SinglePeriodTimeline.MEDIA_ITEM
+            androidx.media3.common.MediaItem$Builder r1 = r0.buildUpon()
+            r2 = r42
+            androidx.media3.common.MediaItem$Builder r1 = r1.setTag(r2)
+            androidx.media3.common.MediaItem r21 = r1.build()
+            if (r40 == 0) goto L15
+            androidx.media3.common.MediaItem$LiveConfiguration r0 = r0.liveConfiguration
+            goto L16
+        L15:
+            r0 = 0
+        L16:
+            r22 = r0
+            r19 = 0
+            r2 = r23
+            r3 = r24
+            r5 = r26
+            r7 = r28
+            r9 = r30
+            r11 = r32
+            r13 = r34
+            r15 = r36
+            r17 = r38
+            r18 = r39
+            r20 = r41
+            r2.<init>(r3, r5, r7, r9, r11, r13, r15, r17, r18, r19, r20, r21, r22)
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.exoplayer.source.SinglePeriodTimeline.<init>(long, long, long, long, long, long, long, boolean, boolean, boolean, java.lang.Object, java.lang.Object):void");
     }
 
     @Deprecated
@@ -82,41 +109,79 @@ public final class SinglePeriodTimeline extends Timeline {
         this.liveConfiguration = liveConfiguration;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:12:0x002a, code lost:
-        if (r1 > r3) goto L9;
-     */
-    @Override // androidx.media3.common.Timeline
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public Timeline.Window getWindow(int i, Timeline.Window window, long j) {
-        long j2;
-        Preconditions.checkElementIndex(i, 1);
-        long j3 = this.windowDefaultStartPositionUs;
-        if (this.isDynamic && !this.suppressPositionProjection && j != 0) {
-            long j4 = this.windowDurationUs;
-            if (j4 != C.TIME_UNSET) {
-                j3 += j;
-            }
-            j2 = -9223372036854775807L;
-            return window.set(Timeline.Window.SINGLE_WINDOW_UID, this.mediaItem, this.manifest, this.presentationStartTimeMs, this.windowStartTimeMs, this.elapsedRealtimeEpochOffsetMs, this.isSeekable, this.isDynamic, this.liveConfiguration, j2, this.windowDurationUs, 0, 0, this.windowPositionInPeriodUs);
-        }
-        j2 = j3;
-        return window.set(Timeline.Window.SINGLE_WINDOW_UID, this.mediaItem, this.manifest, this.presentationStartTimeMs, this.windowStartTimeMs, this.elapsedRealtimeEpochOffsetMs, this.isSeekable, this.isDynamic, this.liveConfiguration, j2, this.windowDurationUs, 0, 0, this.windowPositionInPeriodUs);
+    public androidx.media3.common.Timeline.Window getWindow(int r29, androidx.media3.common.Timeline.Window r30, long r31) {
+        /*
+            r28 = this;
+            r0 = r28
+            r1 = 1
+            r2 = r29
+            com.google.common.base.Preconditions.checkElementIndex(r2, r1)
+            long r1 = r0.windowDefaultStartPositionUs
+            boolean r3 = r0.isDynamic
+            if (r3 == 0) goto L2d
+            boolean r3 = r0.suppressPositionProjection
+            if (r3 != 0) goto L2d
+            r3 = 0
+            int r3 = (r31 > r3 ? 1 : (r31 == r3 ? 0 : -1))
+            if (r3 == 0) goto L2d
+            long r3 = r0.windowDurationUs
+            r5 = -9223372036854775807(0x8000000000000001, double:-4.9E-324)
+            int r7 = (r3 > r5 ? 1 : (r3 == r5 ? 0 : -1))
+            if (r7 != 0) goto L26
+        L23:
+            r20 = r5
+            goto L2f
+        L26:
+            long r1 = r1 + r31
+            int r3 = (r1 > r3 ? 1 : (r1 == r3 ? 0 : -1))
+            if (r3 <= 0) goto L2d
+            goto L23
+        L2d:
+            r20 = r1
+        L2f:
+            java.lang.Object r8 = androidx.media3.common.Timeline.Window.SINGLE_WINDOW_UID
+            androidx.media3.common.MediaItem r9 = r0.mediaItem
+            java.lang.Object r10 = r0.manifest
+            long r11 = r0.presentationStartTimeMs
+            long r13 = r0.windowStartTimeMs
+            long r1 = r0.elapsedRealtimeEpochOffsetMs
+            boolean r3 = r0.isSeekable
+            boolean r4 = r0.isDynamic
+            androidx.media3.common.MediaItem$LiveConfiguration r5 = r0.liveConfiguration
+            long r6 = r0.windowDurationUs
+            r25 = 0
+            r15 = r1
+            long r0 = r0.windowPositionInPeriodUs
+            r24 = 0
+            r26 = r0
+            r17 = r3
+            r18 = r4
+            r19 = r5
+            r22 = r6
+            r7 = r30
+            androidx.media3.common.Timeline$Window r0 = r7.set(r8, r9, r10, r11, r13, r15, r17, r18, r19, r20, r22, r24, r25, r26)
+            return r0
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.exoplayer.source.SinglePeriodTimeline.getWindow(int, androidx.media3.common.Timeline$Window, long):androidx.media3.common.Timeline$Window");
     }
 
-    @Override // androidx.media3.common.Timeline
+    @Override
     public Timeline.Period getPeriod(int i, Timeline.Period period, boolean z) {
         Preconditions.checkElementIndex(i, 1);
         return period.set(null, z ? UID : null, 0, this.periodDurationUs, -this.windowPositionInPeriodUs);
     }
 
-    @Override // androidx.media3.common.Timeline
+    @Override
     public int getIndexOfPeriod(Object obj) {
         return UID.equals(obj) ? 0 : -1;
     }
 
-    @Override // androidx.media3.common.Timeline
+    @Override
     public Object getUidOfPeriod(int i) {
         Preconditions.checkElementIndex(i, 1);
         return UID;

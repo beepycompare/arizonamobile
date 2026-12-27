@@ -11,10 +11,8 @@ import java.util.concurrent.Executor;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.logging.Level;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzlk {
-    public static final /* synthetic */ int zza = 0;
+    public static final int zza = 0;
     private static final Object zzb = new Object();
     private static final AtomicReference zzc = new AtomicReference();
     private static volatile zzlk zzd = null;
@@ -30,14 +28,11 @@ public final class zzlk {
     private final Supplier zzn;
     private final zzqe zzo;
 
-    /* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-    /* loaded from: classes4.dex */
     public interface zza {
         Optional zza();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public /* synthetic */ zzlk(Context context, Supplier supplier, Supplier supplier2, final Supplier supplier3, Supplier supplier4, Supplier supplier5, byte[] bArr) {
+    zzlk(Context context, Supplier supplier, Supplier supplier2, final Supplier supplier3, Supplier supplier4, Supplier supplier5, byte[] bArr) {
         Context applicationContext = context.getApplicationContext();
         Preconditions.checkNotNull(applicationContext);
         Preconditions.checkNotNull(supplier);
@@ -47,9 +42,9 @@ public final class zzlk {
         Preconditions.checkNotNull(supplier5);
         Supplier memoize = Suppliers.memoize(supplier);
         Supplier memoize2 = Suppliers.memoize(supplier2);
-        Supplier memoize3 = Suppliers.memoize(new Supplier() { // from class: com.google.android.gms.internal.measurement.zzlq
-            @Override // com.google.common.base.Supplier
-            public final /* synthetic */ Object get() {
+        Supplier memoize3 = Suppliers.memoize(new Supplier() {
+            @Override
+            public final Object get() {
                 int i = zzlk.zza;
                 return (zzqm) ((Optional) Supplier.this.get()).orNull();
             }
@@ -134,9 +129,9 @@ public final class zzlk {
                     if (z2) {
                         absent = ((zza) context2).zza();
                     }
-                    zzlkVar = (zzlk) absent.or((Supplier<? extends Object>) new Supplier() { // from class: com.google.android.gms.internal.measurement.zzll
-                        @Override // com.google.common.base.Supplier
-                        public final /* synthetic */ Object get() {
+                    zzlkVar = (zzlk) absent.or((Supplier<? extends Object>) new Supplier() {
+                        @Override
+                        public final Object get() {
                             int i = zzlk.zza;
                             zzlj zzljVar = new zzlj(null);
                             zzljVar.zza(context2);

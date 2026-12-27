@@ -1,9 +1,7 @@
 package androidx.constraintlayout.core;
-/* loaded from: classes2.dex */
 final class Pools {
     private static final boolean DEBUG = false;
 
-    /* loaded from: classes2.dex */
     interface Pool<T> {
         T acquire();
 
@@ -15,20 +13,18 @@ final class Pools {
     private Pools() {
     }
 
-    /* loaded from: classes2.dex */
     static class SimplePool<T> implements Pool<T> {
         private final Object[] mPool;
         private int mPoolSize;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public SimplePool(int i) {
+        SimplePool(int i) {
             if (i <= 0) {
                 throw new IllegalArgumentException("The max pool size must be > 0");
             }
             this.mPool = new Object[i];
         }
 
-        @Override // androidx.constraintlayout.core.Pools.Pool
+        @Override
         public T acquire() {
             int i = this.mPoolSize;
             if (i > 0) {
@@ -42,7 +38,7 @@ final class Pools {
             return null;
         }
 
-        @Override // androidx.constraintlayout.core.Pools.Pool
+        @Override
         public boolean release(T t) {
             int i = this.mPoolSize;
             Object[] objArr = this.mPool;
@@ -54,7 +50,7 @@ final class Pools {
             return false;
         }
 
-        @Override // androidx.constraintlayout.core.Pools.Pool
+        @Override
         public void releaseAll(T[] tArr, int i) {
             if (i > tArr.length) {
                 i = tArr.length;

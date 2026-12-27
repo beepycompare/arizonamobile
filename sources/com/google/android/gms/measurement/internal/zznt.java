@@ -7,8 +7,6 @@ import android.os.IBinder;
 import android.util.Log;
 import com.google.android.gms.common.internal.Preconditions;
 import java.util.Objects;
-/* compiled from: com.google.android.gms:play-services-measurement@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zznt {
     private final Context zza;
 
@@ -66,9 +64,9 @@ public final class zznt {
         zzy.zzaV();
         zzaW.zzk().zzc("Local AppMeasurementService called. startId, action", Integer.valueOf(i2), action);
         if ("com.google.android.gms.measurement.UPLOAD".equals(action)) {
-            zzk(zzpg.zza(context), new Runnable() { // from class: com.google.android.gms.measurement.internal.zzns
-                @Override // java.lang.Runnable
-                public final /* synthetic */ void run() {
+            zzk(zzpg.zza(context), new Runnable() {
+                @Override
+                public final void run() {
                     zznt.this.zzf(i2, zzaW, intent);
                 }
             });
@@ -99,18 +97,18 @@ public final class zznt {
             final zzgu zzaW = zza.zzaW();
             zza.zzaV();
             zzaW.zzk().zzb("Local AppMeasurementJobService called. action", (String) Preconditions.checkNotNull(string));
-            zzk(zza, new Runnable() { // from class: com.google.android.gms.measurement.internal.zznq
-                @Override // java.lang.Runnable
-                public final /* synthetic */ void run() {
+            zzk(zza, new Runnable() {
+                @Override
+                public final void run() {
                     zznt.this.zzg(zzaW, jobParameters);
                 }
             });
         }
         if (Objects.equals(string, "com.google.android.gms.measurement.SCION_UPLOAD")) {
             String str = (String) Preconditions.checkNotNull(string);
-            com.google.android.gms.internal.measurement.zzez.zza(this.zza, null).zzw(new Runnable() { // from class: com.google.android.gms.measurement.internal.zznr
-                @Override // java.lang.Runnable
-                public final /* synthetic */ void run() {
+            com.google.android.gms.internal.measurement.zzez.zza(this.zza, null).zzw(new Runnable() {
+                @Override
+                public final void run() {
                     zznt.this.zzh(jobParameters);
                 }
             });
@@ -119,8 +117,7 @@ public final class zznt {
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzf(int i, zzgu zzguVar, Intent intent) {
+    final void zzf(int i, zzgu zzguVar, Intent intent) {
         Context context = this.zza;
         zznp zznpVar = (zznp) context;
         if (zznpVar.zza(i)) {
@@ -130,14 +127,12 @@ public final class zznt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzg(zzgu zzguVar, JobParameters jobParameters) {
+    final void zzg(zzgu zzguVar, JobParameters jobParameters) {
         zzguVar.zzk().zza("AppMeasurementJobService processed last upload request.");
         ((zznp) this.zza).zzb(jobParameters, false);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzh(JobParameters jobParameters) {
+    final void zzh(JobParameters jobParameters) {
         Log.v("FA", "[sgtm] AppMeasurementJobService processed last Scion upload request.");
         ((zznp) this.zza).zzb(jobParameters, false);
     }

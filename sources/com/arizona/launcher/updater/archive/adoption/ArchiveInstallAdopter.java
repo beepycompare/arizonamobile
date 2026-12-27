@@ -21,9 +21,7 @@ import kotlin.TuplesKt;
 import kotlin.collections.CollectionsKt;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: ArchiveInstallAdopter.kt */
 @Metadata(d1 = {"\u0000h\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\b\u0001\u0018\u0000 \"2\u00020\u0001:\u0001\"B\u0019\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u0016\u0010\b\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\rJ\u001e\u0010\u000e\u001a\u00020\t2\f\u0010\u000f\u001a\b\u0012\u0004\u0012\u00020\u00110\u00102\u0006\u0010\u0012\u001a\u00020\u0013H\u0002J\u0010\u0010\u0014\u001a\u00020\u00152\u0006\u0010\n\u001a\u00020\u000bH\u0002J\u0018\u0010\u0016\u001a\u00020\u00172\u0006\u0010\u0018\u001a\u00020\u000b2\u0006\u0010\u0019\u001a\u00020\u001aH\u0002J\f\u0010\u001b\u001a\u00020\u001c*\u00020\u001dH\u0002J\u0018\u0010\u001e\u001a\u00020\u001f2\u0006\u0010 \u001a\u00020\u001f2\u0006\u0010!\u001a\u00020\u001fH\u0002R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000Ê\u0001\f\b$\u0012\b\b%\u0012\u0004\b\u0003\u0010\u0000¨\u0006#"}, d2 = {"Lcom/arizona/launcher/updater/archive/adoption/ArchiveInstallAdopter;", "", "pathSafety", "Lcom/arizona/launcher/updater/archive/io/ArchiveLivePathSafety;", "verifier", "Lcom/arizona/launcher/updater/archive/adoption/ArchiveAdoptionFileVerifier;", "<init>", "(Lcom/arizona/launcher/updater/archive/io/ArchiveLivePathSafety;Lcom/arizona/launcher/updater/archive/adoption/ArchiveAdoptionFileVerifier;)V", "scan", "Lcom/arizona/launcher/updater/archive/adoption/ArchiveAdoptionScanResult;", "gameRoot", "Ljava/io/File;", "manifest", "Lcom/arizona/launcher/updater/archive/model/ArchiveManifest;", "allPackagesNeedArchive", "packages", "", "Lcom/arizona/launcher/updater/archive/model/ArchivePackage;", "reason", "Lcom/arizona/launcher/updater/archive/adoption/ArchiveAdoptionMismatchReason;", "resolveGameRoot", "Lcom/arizona/launcher/updater/archive/adoption/GameRootResolution;", "resolveTarget", "Lcom/arizona/launcher/updater/archive/adoption/TargetResolution;", "canonicalRoot", "relativePath", "", "toFileRecord", "Lcom/arizona/launcher/updater/archive/state/ArchivePackageFileRecord;", "Lcom/arizona/launcher/updater/archive/model/ArchiveEntryMetadata;", "saturatedAdd", "", TtmlNode.LEFT, TtmlNode.RIGHT, "Companion", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class ArchiveInstallAdopter {
     private final ArchiveLivePathSafety pathSafety;
     private final ArchiveAdoptionFileVerifier verifier;
@@ -44,7 +42,7 @@ public final class ArchiveInstallAdopter {
         this.verifier = verifier;
     }
 
-    public /* synthetic */ ArchiveInstallAdopter(ArchiveLivePathSafety archiveLivePathSafety, JvmArchiveAdoptionFileVerifier jvmArchiveAdoptionFileVerifier, int i, DefaultConstructorMarker defaultConstructorMarker) {
+    public ArchiveInstallAdopter(ArchiveLivePathSafety archiveLivePathSafety, JvmArchiveAdoptionFileVerifier jvmArchiveAdoptionFileVerifier, int i, DefaultConstructorMarker defaultConstructorMarker) {
         this(archiveLivePathSafety, (i & 2) != 0 ? JvmArchiveAdoptionFileVerifier.INSTANCE : jvmArchiveAdoptionFileVerifier);
     }
 
@@ -216,11 +214,9 @@ public final class ArchiveInstallAdopter {
         return new ArchivePackageFileRecord(archiveEntryMetadata.getTargetRelativePath(), archiveEntryMetadata.getSize(), archiveEntryMetadata.getCrc32(), (String) null, 8, (DefaultConstructorMarker) null);
     }
 
-    /* compiled from: ArchiveInstallAdopter.kt */
     @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0006\u0010\u0004\u001a\u00020\u0005¨\u0006\u0006"}, d2 = {"Lcom/arizona/launcher/updater/archive/adoption/ArchiveInstallAdopter$Companion;", "", "<init>", "()V", "forAndroid", "Lcom/arizona/launcher/updater/archive/adoption/ArchiveInstallAdopter;", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

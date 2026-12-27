@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/wild_night_premium_offer_price_box" android:background="@drawable/wild_night_price_box_light" android:layout_width="match_parent" android:layout_height="@dimen/_22sdp" android:layout_marginTop="@dimen/_5sdp">
+    <LinearLayout android:gravity="center_horizontal" android:layout_gravity="center" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <TextView android:textSize="@dimen/_4sdp" android:textColor="@color/wild_night_text" android:id="@+id/wild_night_premium_offer_base_price" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:alpha="0.5" android:fontFamily="@font/heading_now_64_regular"/>
+        <TextView android:textSize="@dimen/_8sdp" android:textColor="@color/wild_night_text" android:id="@+id/wild_night_premium_offer_price" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_1sdp" android:includeFontPadding="false" android:textAllCaps="true" android:fontFamily="@font/heading_now_65"/>
+    </LinearLayout>
+</FrameLayout>

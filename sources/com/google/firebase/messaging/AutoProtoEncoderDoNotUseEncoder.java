@@ -10,7 +10,6 @@ import com.google.firebase.messaging.reporting.MessagingClientEvent;
 import com.google.firebase.messaging.reporting.MessagingClientEventExtension;
 import com.google.firebase.remoteconfig.RemoteConfigConstants;
 import java.io.IOException;
-/* loaded from: classes4.dex */
 public final class AutoProtoEncoderDoNotUseEncoder implements Configurator {
     public static final int CODEGEN_VERSION = 2;
     public static final Configurator CONFIG = new AutoProtoEncoderDoNotUseEncoder();
@@ -18,14 +17,13 @@ public final class AutoProtoEncoderDoNotUseEncoder implements Configurator {
     private AutoProtoEncoderDoNotUseEncoder() {
     }
 
-    @Override // com.google.firebase.encoders.config.Configurator
+    @Override
     public void configure(EncoderConfig<?> encoderConfig) {
         encoderConfig.registerEncoder(ProtoEncoderDoNotUse.class, ProtoEncoderDoNotUseEncoder.INSTANCE);
         encoderConfig.registerEncoder(MessagingClientEventExtension.class, MessagingClientEventExtensionEncoder.INSTANCE);
         encoderConfig.registerEncoder(MessagingClientEvent.class, MessagingClientEventEncoder.INSTANCE);
     }
 
-    /* loaded from: classes4.dex */
     private static final class ProtoEncoderDoNotUseEncoder implements ObjectEncoder<ProtoEncoderDoNotUse> {
         static final ProtoEncoderDoNotUseEncoder INSTANCE = new ProtoEncoderDoNotUseEncoder();
         private static final FieldDescriptor MESSAGINGCLIENTEVENTEXTENSION_DESCRIPTOR = FieldDescriptor.of("messagingClientEventExtension");
@@ -33,13 +31,12 @@ public final class AutoProtoEncoderDoNotUseEncoder implements Configurator {
         private ProtoEncoderDoNotUseEncoder() {
         }
 
-        @Override // com.google.firebase.encoders.Encoder
+        @Override
         public void encode(ProtoEncoderDoNotUse protoEncoderDoNotUse, ObjectEncoderContext objectEncoderContext) throws IOException {
             objectEncoderContext.add(MESSAGINGCLIENTEVENTEXTENSION_DESCRIPTOR, protoEncoderDoNotUse.getMessagingClientEventExtension());
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class MessagingClientEventExtensionEncoder implements ObjectEncoder<MessagingClientEventExtension> {
         static final MessagingClientEventExtensionEncoder INSTANCE = new MessagingClientEventExtensionEncoder();
         private static final FieldDescriptor MESSAGINGCLIENTEVENT_DESCRIPTOR = FieldDescriptor.builder("messagingClientEvent").withProperty(AtProtobuf.builder().tag(1).build()).build();
@@ -47,13 +44,12 @@ public final class AutoProtoEncoderDoNotUseEncoder implements Configurator {
         private MessagingClientEventExtensionEncoder() {
         }
 
-        @Override // com.google.firebase.encoders.Encoder
+        @Override
         public void encode(MessagingClientEventExtension messagingClientEventExtension, ObjectEncoderContext objectEncoderContext) throws IOException {
             objectEncoderContext.add(MESSAGINGCLIENTEVENT_DESCRIPTOR, messagingClientEventExtension.getMessagingClientEventInternal());
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class MessagingClientEventEncoder implements ObjectEncoder<MessagingClientEvent> {
         static final MessagingClientEventEncoder INSTANCE = new MessagingClientEventEncoder();
         private static final FieldDescriptor PROJECTNUMBER_DESCRIPTOR = FieldDescriptor.builder("projectNumber").withProperty(AtProtobuf.builder().tag(1).build()).build();
@@ -75,7 +71,7 @@ public final class AutoProtoEncoderDoNotUseEncoder implements Configurator {
         private MessagingClientEventEncoder() {
         }
 
-        @Override // com.google.firebase.encoders.Encoder
+        @Override
         public void encode(MessagingClientEvent messagingClientEvent, ObjectEncoderContext objectEncoderContext) throws IOException {
             objectEncoderContext.add(PROJECTNUMBER_DESCRIPTOR, messagingClientEvent.getProjectNumber());
             objectEncoderContext.add(MESSAGEID_DESCRIPTOR, messagingClientEvent.getMessageId());

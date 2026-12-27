@@ -3,16 +3,13 @@ package io.appmetrica.analytics.ecommerce;
 import java.util.List;
 import java.util.Map;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* loaded from: classes5.dex */
 public class ECommerceOrder {
-
-    /* renamed from: a  reason: collision with root package name */
-    private final String f394a;
+    private final String f393a;
     private final List b;
     private Map c;
 
     public ECommerceOrder(String str, List<ECommerceCartItem> list) {
-        this.f394a = str;
+        this.f393a = str;
         this.b = list;
     }
 
@@ -21,7 +18,7 @@ public class ECommerceOrder {
     }
 
     public String getIdentifier() {
-        return this.f394a;
+        return this.f393a;
     }
 
     public Map<String, String> getPayload() {
@@ -34,6 +31,6 @@ public class ECommerceOrder {
     }
 
     public String toString() {
-        return "ECommerceOrder{identifier='" + this.f394a + "', cartItems=" + this.b + ", payload=" + this.c + AbstractJsonLexerKt.END_OBJ;
+        return "ECommerceOrder{identifier='" + this.f393a + "', cartItems=" + this.b + ", payload=" + this.c + AbstractJsonLexerKt.END_OBJ;
     }
 }

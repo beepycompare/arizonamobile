@@ -1,18 +1,13 @@
 package com.google.android.gms.internal.measurement;
 
-import androidx.window.core.layout.WindowSizeClass;
 import com.google.common.base.Ascii;
 import java.nio.charset.StandardCharsets;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement-base@@23.2.0 */
-/* loaded from: classes4.dex */
-public final class zzagl {
+final class zzagl {
     static {
         int i = zzacf.zza;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean zza(byte[] bArr, int i, int i2) {
+    static boolean zza(byte[] bArr, int i, int i2) {
         while (i < i2 && bArr[i] >= 0) {
             i++;
         }
@@ -66,8 +61,7 @@ public final class zzagl {
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int zzb(String str) {
+    static int zzb(String str) {
         int length = str.length();
         int i = 0;
         int i2 = 0;
@@ -117,72 +111,19 @@ public final class zzagl {
         throw new IllegalArgumentException(sb.toString());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Code restructure failed: missing block: B:12:0x001e, code lost:
-        return r12 + r0;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static int zzc(String str, byte[] bArr, int i, int i2) {
-        int i3;
-        int i4;
-        int i5;
-        char charAt;
-        int length = str.length();
-        int i6 = 0;
-        while (true) {
-            i3 = i + i2;
-            if (i6 >= length || (i5 = i6 + i) >= i3 || (charAt = str.charAt(i6)) >= 128) {
-                break;
-            }
-            bArr[i5] = (byte) charAt;
-            i6++;
-        }
-        int i7 = i + i6;
-        while (i6 < length) {
-            char charAt2 = str.charAt(i6);
-            if (charAt2 < 128 && i7 < i3) {
-                bArr[i7] = (byte) charAt2;
-                i7++;
-            } else if (charAt2 < 2048 && i7 <= i3 - 2) {
-                bArr[i7] = (byte) ((charAt2 >>> 6) | 960);
-                bArr[i7 + 1] = (byte) ((charAt2 & '?') | 128);
-                i7 += 2;
-            } else if ((charAt2 >= 55296 && charAt2 <= 57343) || i7 > i3 - 3) {
-                if (i7 <= i3 - 4) {
-                    i6++;
-                    if (i6 != str.length()) {
-                        char charAt3 = str.charAt(i6);
-                        if (Character.isSurrogatePair(charAt2, charAt3)) {
-                            int i8 = i7 + 3;
-                            int codePoint = Character.toCodePoint(charAt2, charAt3);
-                            bArr[i7] = (byte) ((codePoint >>> 18) | 240);
-                            bArr[i7 + 1] = (byte) (((codePoint >>> 12) & 63) | 128);
-                            bArr[i7 + 2] = (byte) (((codePoint >>> 6) & 63) | 128);
-                            i7 += 4;
-                            bArr[i8] = (byte) ((codePoint & 63) | 128);
-                        }
-                    }
-                    return zzagj.zza(str, bArr, i, i2);
-                } else if (charAt2 >= 55296 && charAt2 <= 57343 && ((i4 = i6 + 1) == str.length() || !Character.isSurrogatePair(charAt2, str.charAt(i4)))) {
-                    return zzagj.zza(str, bArr, i, i2);
-                } else {
-                    throw new ArrayIndexOutOfBoundsException("Not enough space in output buffer to encode UTF-8 string");
-                }
-            } else {
-                bArr[i7] = (byte) ((charAt2 >>> '\f') | WindowSizeClass.HEIGHT_DP_MEDIUM_LOWER_BOUND);
-                bArr[i7 + 1] = (byte) (((charAt2 >>> 6) & 63) | 128);
-                bArr[i7 + 2] = (byte) ((charAt2 & '?') | 128);
-                i7 += 3;
-            }
-            i6++;
-        }
-        return i7;
+    static int zzc(java.lang.String r10, byte[] r11, int r12, int r13) {
+        /*
+            Method dump skipped, instructions count: 230
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.gms.internal.measurement.zzagl.zzc(java.lang.String, byte[], int, int):int");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static String zzd(byte[] bArr, int i, int i2) throws zzaeh {
+    static String zzd(byte[] bArr, int i, int i2) throws zzaeh {
         int i3;
         if (i2 != 0) {
             int length = bArr.length;

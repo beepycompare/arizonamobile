@@ -9,7 +9,6 @@ import com.bumptech.glide.request.transition.Transition;
 import com.bumptech.glide.util.Util;
 import java.util.List;
 import java.util.Queue;
-/* loaded from: classes4.dex */
 public class ListPreloader<T> implements AbsListView.OnScrollListener {
     private int lastEnd;
     private int lastStart;
@@ -22,19 +21,17 @@ public class ListPreloader<T> implements AbsListView.OnScrollListener {
     private int lastFirstVisible = -1;
     private boolean isIncreasing = true;
 
-    /* loaded from: classes4.dex */
     public interface PreloadModelProvider<U> {
         List<U> getPreloadItems(int i);
 
         RequestBuilder<?> getPreloadRequestBuilder(U u);
     }
 
-    /* loaded from: classes4.dex */
     public interface PreloadSizeProvider<T> {
         int[] getPreloadSize(T t, int i, int i2);
     }
 
-    @Override // android.widget.AbsListView.OnScrollListener
+    @Override
     public void onScrollStateChanged(AbsListView absListView, int i) {
     }
 
@@ -46,7 +43,7 @@ public class ListPreloader<T> implements AbsListView.OnScrollListener {
         this.preloadTargetQueue = new PreloadTargetQueue(i + 1);
     }
 
-    @Override // android.widget.AbsListView.OnScrollListener
+    @Override
     public void onScroll(AbsListView absListView, int i, int i2, int i3) {
         if (this.totalItemCount == 0 && i3 == 0) {
             return;
@@ -126,9 +123,7 @@ public class ListPreloader<T> implements AbsListView.OnScrollListener {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class PreloadTargetQueue {
+    private static final class PreloadTargetQueue {
         final Queue<PreloadTarget> queue;
 
         PreloadTargetQueue(int i) {
@@ -147,59 +142,57 @@ public class ListPreloader<T> implements AbsListView.OnScrollListener {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class PreloadTarget implements Target<Object> {
+    private static final class PreloadTarget implements Target<Object> {
         int photoHeight;
         int photoWidth;
         private Request request;
 
-        @Override // com.bumptech.glide.manager.LifecycleListener
+        @Override
         public void onDestroy() {
         }
 
-        @Override // com.bumptech.glide.request.target.Target
+        @Override
         public void onLoadCleared(Drawable drawable) {
         }
 
-        @Override // com.bumptech.glide.request.target.Target
+        @Override
         public void onLoadFailed(Drawable drawable) {
         }
 
-        @Override // com.bumptech.glide.request.target.Target
+        @Override
         public void onLoadStarted(Drawable drawable) {
         }
 
-        @Override // com.bumptech.glide.request.target.Target
+        @Override
         public void onResourceReady(Object obj, Transition<? super Object> transition) {
         }
 
-        @Override // com.bumptech.glide.manager.LifecycleListener
+        @Override
         public void onStart() {
         }
 
-        @Override // com.bumptech.glide.manager.LifecycleListener
+        @Override
         public void onStop() {
         }
 
-        @Override // com.bumptech.glide.request.target.Target
+        @Override
         public void removeCallback(SizeReadyCallback sizeReadyCallback) {
         }
 
         PreloadTarget() {
         }
 
-        @Override // com.bumptech.glide.request.target.Target
+        @Override
         public void getSize(SizeReadyCallback sizeReadyCallback) {
             sizeReadyCallback.onSizeReady(this.photoWidth, this.photoHeight);
         }
 
-        @Override // com.bumptech.glide.request.target.Target
+        @Override
         public void setRequest(Request request) {
             this.request = request;
         }
 
-        @Override // com.bumptech.glide.request.target.Target
+        @Override
         public Request getRequest() {
             return this.request;
         }

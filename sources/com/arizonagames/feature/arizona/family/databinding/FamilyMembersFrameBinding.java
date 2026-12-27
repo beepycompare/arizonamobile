@@ -9,7 +9,6 @@ import androidx.cardview.widget.CardView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.arizonagames.feature.arizona.family.R;
-/* loaded from: classes3.dex */
 public final class FamilyMembersFrameBinding implements ViewBinding {
     public final CardView buttonClose;
     public final CardView buttonKick;
@@ -37,7 +36,7 @@ public final class FamilyMembersFrameBinding implements ViewBinding {
         this.card1 = cardView6;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

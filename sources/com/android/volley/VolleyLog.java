@@ -5,7 +5,6 @@ import android.util.Log;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
-/* loaded from: classes3.dex */
 public class VolleyLog {
     public static String TAG = "Volley";
     public static boolean DEBUG = Log.isLoggable("Volley", 2);
@@ -66,17 +65,16 @@ public class VolleyLog {
         return String.format(Locale.US, "[%d] %s: %s", Long.valueOf(Thread.currentThread().getId()), str2, str);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes3.dex */
-    public static class MarkerLog {
+    static class MarkerLog {
         public static final boolean ENABLED = VolleyLog.DEBUG;
         private static final long MIN_DURATION_FOR_LOGGING_MS = 0;
         private final List<Marker> mMarkers = new ArrayList();
         private boolean mFinished = false;
 
-        /* JADX INFO: Access modifiers changed from: private */
-        /* loaded from: classes3.dex */
-        public static class Marker {
+        MarkerLog() {
+        }
+
+        private static class Marker {
             public final String name;
             public final long thread;
             public final long time;

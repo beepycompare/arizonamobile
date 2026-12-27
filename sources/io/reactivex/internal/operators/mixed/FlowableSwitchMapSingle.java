@@ -19,7 +19,6 @@ import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableSwitchMapSingle<T, R> extends Flowable<R> {
     final boolean delayErrors;
     final Function<? super T, ? extends SingleSource<? extends R>> mapper;
@@ -31,12 +30,11 @@ public final class FlowableSwitchMapSingle<T, R> extends Flowable<R> {
         this.delayErrors = z;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super R> subscriber) {
         this.source.subscribe((FlowableSubscriber) new SwitchMapSingleSubscriber(subscriber, this.mapper, this.delayErrors));
     }
 
-    /* loaded from: classes5.dex */
     static final class SwitchMapSingleSubscriber<T, R> extends AtomicInteger implements FlowableSubscriber<T>, Subscription {
         static final SwitchMapSingleObserver<Object> INNER_DISPOSED = new SwitchMapSingleObserver<>(null);
         private static final long serialVersionUID = -5402190102429853762L;
@@ -57,7 +55,7 @@ public final class FlowableSwitchMapSingle<T, R> extends Flowable<R> {
             this.delayErrors = z;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
@@ -66,8 +64,7 @@ public final class FlowableSwitchMapSingle<T, R> extends Flowable<R> {
             }
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             SwitchMapSingleObserver<R> switchMapSingleObserver;
             SwitchMapSingleObserver<R> switchMapSingleObserver2 = this.inner.get();
@@ -92,7 +89,7 @@ public final class FlowableSwitchMapSingle<T, R> extends Flowable<R> {
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             if (this.errors.addThrowable(th)) {
                 if (!this.delayErrors) {
@@ -105,13 +102,12 @@ public final class FlowableSwitchMapSingle<T, R> extends Flowable<R> {
             RxJavaPlugins.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             this.done = true;
             drain();
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
         void disposeInner() {
             SwitchMapSingleObserver<Object> switchMapSingleObserver = INNER_DISPOSED;
             SwitchMapSingleObserver<Object> switchMapSingleObserver2 = (SwitchMapSingleObserver) this.inner.getAndSet(switchMapSingleObserver);
@@ -121,13 +117,13 @@ public final class FlowableSwitchMapSingle<T, R> extends Flowable<R> {
             switchMapSingleObserver2.dispose();
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             BackpressureHelper.add(this.requested, j);
             drain();
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             this.cancelled = true;
             this.upstream.cancel();
@@ -187,9 +183,7 @@ public final class FlowableSwitchMapSingle<T, R> extends Flowable<R> {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* loaded from: classes5.dex */
-        public static final class SwitchMapSingleObserver<R> extends AtomicReference<Disposable> implements SingleObserver<R> {
+        static final class SwitchMapSingleObserver<R> extends AtomicReference<Disposable> implements SingleObserver<R> {
             private static final long serialVersionUID = 8042919737683345351L;
             volatile R item;
             final SwitchMapSingleSubscriber<?, R> parent;
@@ -198,18 +192,18 @@ public final class FlowableSwitchMapSingle<T, R> extends Flowable<R> {
                 this.parent = switchMapSingleSubscriber;
             }
 
-            @Override // io.reactivex.SingleObserver
+            @Override
             public void onSubscribe(Disposable disposable) {
                 DisposableHelper.setOnce(this, disposable);
             }
 
-            @Override // io.reactivex.SingleObserver
+            @Override
             public void onSuccess(R r) {
                 this.item = r;
                 this.parent.drain();
             }
 
-            @Override // io.reactivex.SingleObserver
+            @Override
             public void onError(Throwable th) {
                 this.parent.innerError(this, th);
             }

@@ -7,32 +7,29 @@ import io.appmetrica.analytics.coreapi.internal.servicecomponents.ServiceModuleC
 import java.util.List;
 import java.util.concurrent.Executor;
 import kotlin.jvm.internal.DefaultConstructorMarker;
-/* loaded from: classes5.dex */
 public final class j implements BillingInfoSender {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final ServiceComponentModuleReporter f269a;
+    public final ServiceComponentModuleReporter f268a;
     public final Executor b;
     public final o c;
 
     public j(ServiceComponentModuleReporter serviceComponentModuleReporter, Executor executor, o oVar) {
-        this.f269a = serviceComponentModuleReporter;
+        this.f268a = serviceComponentModuleReporter;
         this.b = executor;
         this.c = oVar;
     }
 
     public static final void a(j jVar, ProductInfo productInfo) {
-        ServiceComponentModuleReporter serviceComponentModuleReporter = jVar.f269a;
+        ServiceComponentModuleReporter serviceComponentModuleReporter = jVar.f268a;
         ServiceModuleCounterReport.Builder withType = ServiceModuleCounterReport.Companion.newBuilder().withType(40976);
         jVar.c.getClass();
         serviceComponentModuleReporter.handleReport(withType.withValueBytes(o.a(productInfo)).build());
     }
 
-    @Override // io.appmetrica.analytics.billinginterface.internal.storage.BillingInfoSender
+    @Override
     public final void sendInfo(List<? extends ProductInfo> list) {
         for (final ProductInfo productInfo : list) {
-            this.b.execute(new Runnable() { // from class: io.appmetrica.analytics.billing.impl.j$$ExternalSyntheticLambda0
-                @Override // java.lang.Runnable
+            this.b.execute(new Runnable() {
+                @Override
                 public final void run() {
                     j.a(j.this, productInfo);
                 }
@@ -40,7 +37,7 @@ public final class j implements BillingInfoSender {
         }
     }
 
-    public /* synthetic */ j(ServiceComponentModuleReporter serviceComponentModuleReporter, Executor executor, o oVar, int i, DefaultConstructorMarker defaultConstructorMarker) {
+    public j(ServiceComponentModuleReporter serviceComponentModuleReporter, Executor executor, o oVar, int i, DefaultConstructorMarker defaultConstructorMarker) {
         this(serviceComponentModuleReporter, executor, (i & 4) != 0 ? new o() : oVar);
     }
 }

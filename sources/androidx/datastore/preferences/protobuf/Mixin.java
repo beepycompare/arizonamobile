@@ -4,7 +4,6 @@ import androidx.datastore.preferences.protobuf.GeneratedMessageLite;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.ByteBuffer;
-/* loaded from: classes2.dex */
 public final class Mixin extends GeneratedMessageLite<Mixin, Builder> implements MixinOrBuilder {
     private static final Mixin DEFAULT_INSTANCE;
     public static final int NAME_FIELD_NUMBER = 1;
@@ -16,55 +15,49 @@ public final class Mixin extends GeneratedMessageLite<Mixin, Builder> implements
     private Mixin() {
     }
 
-    @Override // androidx.datastore.preferences.protobuf.MixinOrBuilder
+    @Override
     public String getName() {
         return this.name_;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.MixinOrBuilder
+    @Override
     public ByteString getNameBytes() {
         return ByteString.copyFromUtf8(this.name_);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setName(String value) {
         value.getClass();
         this.name_ = value;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void clearName() {
         this.name_ = getDefaultInstance().getName();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setNameBytes(ByteString value) {
         checkByteStringIsUtf8(value);
         this.name_ = value.toStringUtf8();
     }
 
-    @Override // androidx.datastore.preferences.protobuf.MixinOrBuilder
+    @Override
     public String getRoot() {
         return this.root_;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.MixinOrBuilder
+    @Override
     public ByteString getRootBytes() {
         return ByteString.copyFromUtf8(this.root_);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setRoot(String value) {
         value.getClass();
         this.root_ = value;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void clearRoot() {
         this.root_ = getDefaultInstance().getRoot();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setRootBytes(ByteString value) {
         checkByteStringIsUtf8(value);
         this.root_ = value.toStringUtf8();
@@ -126,9 +119,8 @@ public final class Mixin extends GeneratedMessageLite<Mixin, Builder> implements
         return DEFAULT_INSTANCE.createBuilder(prototype);
     }
 
-    /* loaded from: classes2.dex */
     public static final class Builder extends GeneratedMessageLite.Builder<Mixin, Builder> implements MixinOrBuilder {
-        /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
+        Builder(AnonymousClass1 anonymousClass1) {
             this();
         }
 
@@ -136,12 +128,12 @@ public final class Mixin extends GeneratedMessageLite<Mixin, Builder> implements
             super(Mixin.DEFAULT_INSTANCE);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.MixinOrBuilder
+        @Override
         public String getName() {
             return ((Mixin) this.instance).getName();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.MixinOrBuilder
+        @Override
         public ByteString getNameBytes() {
             return ((Mixin) this.instance).getNameBytes();
         }
@@ -164,12 +156,12 @@ public final class Mixin extends GeneratedMessageLite<Mixin, Builder> implements
             return this;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.MixinOrBuilder
+        @Override
         public String getRoot() {
             return ((Mixin) this.instance).getRoot();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.MixinOrBuilder
+        @Override
         public ByteString getRootBytes() {
             return ((Mixin) this.instance).getRootBytes();
         }
@@ -193,10 +185,8 @@ public final class Mixin extends GeneratedMessageLite<Mixin, Builder> implements
         }
     }
 
-    /* renamed from: androidx.datastore.preferences.protobuf.Mixin$1  reason: invalid class name */
-    /* loaded from: classes2.dex */
-    static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke;
 
         static {
             int[] iArr = new int[GeneratedMessageLite.MethodToInvoke.values().length];
@@ -232,7 +222,7 @@ public final class Mixin extends GeneratedMessageLite<Mixin, Builder> implements
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite
+    @Override
     protected final Object dynamicMethod(GeneratedMessageLite.MethodToInvoke method, Object arg0, Object arg1) {
         Parser parser;
         switch (AnonymousClass1.$SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[method.ordinal()]) {

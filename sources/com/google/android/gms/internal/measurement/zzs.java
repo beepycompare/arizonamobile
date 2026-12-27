@@ -1,17 +1,11 @@
 package com.google.android.gms.internal.measurement;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
 import java.util.Objects;
-/* compiled from: com.google.android.gms:play-services-measurement@@23.2.0 */
-/* loaded from: classes4.dex */
 final class zzs extends zzai {
     final boolean zza;
     final boolean zzb;
-    final /* synthetic */ zzt zzc;
+    final zzt zzc;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public zzs(zzt zztVar, boolean z, boolean z2) {
         super("log");
         Objects.requireNonNull(zztVar);
@@ -20,48 +14,100 @@ final class zzs extends zzai {
         this.zzb = z2;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:21:0x006f  */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x0083  */
-    @Override // com.google.android.gms.internal.measurement.zzai
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final zzao zza(zzg zzgVar, List list) {
-        int i;
-        int i2;
-        zzh.zzb("log", 1, list);
-        if (list.size() == 1) {
-            zzt zztVar = this.zzc;
-            zztVar.zzb().zza(3, zzgVar.zza((zzao) list.get(0)).zzc(), Collections.emptyList(), this.zza, this.zzb);
-            return zzf;
-        }
-        int zzg = zzh.zzg(zzgVar.zza((zzao) list.get(0)).zzd().doubleValue());
-        if (zzg != 2) {
-            i = 3;
-            if (zzg == 3) {
-                i2 = 1;
-            } else if (zzg == 5) {
-                i2 = 5;
-            } else if (zzg == 6) {
-                i2 = 2;
-            }
-            String zzc = zzgVar.zza((zzao) list.get(1)).zzc();
-            if (list.size() != 2) {
-                zzt zztVar2 = this.zzc;
-                zztVar2.zzb().zza(i2, zzc, Collections.emptyList(), this.zza, this.zzb);
-                return zzf;
-            }
-            ArrayList arrayList = new ArrayList();
-            for (int i3 = 2; i3 < Math.min(list.size(), 5); i3++) {
-                arrayList.add(zzgVar.zza((zzao) list.get(i3)).zzc());
-            }
-            this.zzc.zzb().zza(i2, zzc, arrayList, this.zza, this.zzb);
-            return zzf;
-        }
-        i = 4;
-        i2 = i;
-        String zzc2 = zzgVar.zza((zzao) list.get(1)).zzc();
-        if (list.size() != 2) {
-        }
+    public final com.google.android.gms.internal.measurement.zzao zza(com.google.android.gms.internal.measurement.zzg r12, java.util.List r13) {
+        /*
+            r11 = this;
+            java.lang.String r0 = "log"
+            r1 = 1
+            com.google.android.gms.internal.measurement.zzh.zzb(r0, r1, r13)
+            int r0 = r13.size()
+            r2 = 0
+            if (r0 != r1) goto L30
+            com.google.android.gms.internal.measurement.zzt r0 = r11.zzc
+            java.lang.Object r13 = r13.get(r2)
+            com.google.android.gms.internal.measurement.zzao r13 = (com.google.android.gms.internal.measurement.zzao) r13
+            com.google.android.gms.internal.measurement.zzao r12 = r12.zza(r13)
+            java.lang.String r3 = r12.zzc()
+            boolean r5 = r11.zza
+            boolean r6 = r11.zzb
+            java.util.List r4 = java.util.Collections.emptyList()
+            com.google.android.gms.internal.measurement.zzr r1 = r0.zzb()
+            r2 = 3
+            r1.zza(r2, r3, r4, r5, r6)
+            com.google.android.gms.internal.measurement.zzao r11 = com.google.android.gms.internal.measurement.zzs.zzf
+            return r11
+        L30:
+            java.lang.Object r0 = r13.get(r2)
+            com.google.android.gms.internal.measurement.zzao r0 = (com.google.android.gms.internal.measurement.zzao) r0
+            com.google.android.gms.internal.measurement.zzao r0 = r12.zza(r0)
+            java.lang.Double r0 = r0.zzd()
+            double r2 = r0.doubleValue()
+            int r0 = com.google.android.gms.internal.measurement.zzh.zzg(r2)
+            r2 = 5
+            r3 = 2
+            if (r0 == r3) goto L59
+            r4 = 3
+            if (r0 == r4) goto L57
+            if (r0 == r2) goto L55
+            r5 = 6
+            if (r0 == r5) goto L53
+            goto L5a
+        L53:
+            r6 = r3
+            goto L5b
+        L55:
+            r6 = r2
+            goto L5b
+        L57:
+            r6 = r1
+            goto L5b
+        L59:
+            r4 = 4
+        L5a:
+            r6 = r4
+        L5b:
+            java.lang.Object r0 = r13.get(r1)
+            com.google.android.gms.internal.measurement.zzao r0 = (com.google.android.gms.internal.measurement.zzao) r0
+            com.google.android.gms.internal.measurement.zzao r0 = r12.zza(r0)
+            java.lang.String r7 = r0.zzc()
+            int r0 = r13.size()
+            if (r0 != r3) goto L83
+            com.google.android.gms.internal.measurement.zzt r12 = r11.zzc
+            boolean r9 = r11.zza
+            boolean r10 = r11.zzb
+            java.util.List r8 = java.util.Collections.emptyList()
+            com.google.android.gms.internal.measurement.zzr r5 = r12.zzb()
+            r5.zza(r6, r7, r8, r9, r10)
+            com.google.android.gms.internal.measurement.zzao r11 = com.google.android.gms.internal.measurement.zzs.zzf
+            return r11
+        L83:
+            java.util.ArrayList r8 = new java.util.ArrayList
+            r8.<init>()
+        L88:
+            int r0 = r13.size()
+            int r0 = java.lang.Math.min(r0, r2)
+            if (r3 >= r0) goto La6
+            java.lang.Object r0 = r13.get(r3)
+            com.google.android.gms.internal.measurement.zzao r0 = (com.google.android.gms.internal.measurement.zzao) r0
+            com.google.android.gms.internal.measurement.zzao r0 = r12.zza(r0)
+            java.lang.String r0 = r0.zzc()
+            r8.add(r0)
+            int r3 = r3 + 1
+            goto L88
+        La6:
+            com.google.android.gms.internal.measurement.zzt r12 = r11.zzc
+            boolean r9 = r11.zza
+            boolean r10 = r11.zzb
+            com.google.android.gms.internal.measurement.zzr r5 = r12.zzb()
+            r5.zza(r6, r7, r8, r9, r10)
+            com.google.android.gms.internal.measurement.zzao r11 = com.google.android.gms.internal.measurement.zzs.zzf
+            return r11
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.gms.internal.measurement.zzs.zza(com.google.android.gms.internal.measurement.zzg, java.util.List):com.google.android.gms.internal.measurement.zzao");
     }
 }

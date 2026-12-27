@@ -7,16 +7,14 @@ import android.util.Property;
 import androidx.interpolator.view.animation.FastOutSlowInInterpolator;
 import androidx.vectordrawable.graphics.drawable.Animatable2Compat;
 import com.google.android.material.progressindicator.DrawingDelegate;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public final class LinearIndeterminateContiguousAnimatorDelegate extends IndeterminateAnimatorDelegate<ObjectAnimator> {
-    private static final Property<LinearIndeterminateContiguousAnimatorDelegate, Float> ANIMATION_FRACTION = new Property<LinearIndeterminateContiguousAnimatorDelegate, Float>(Float.class, "animationFraction") { // from class: com.google.android.material.progressindicator.LinearIndeterminateContiguousAnimatorDelegate.2
-        @Override // android.util.Property
+final class LinearIndeterminateContiguousAnimatorDelegate extends IndeterminateAnimatorDelegate<ObjectAnimator> {
+    private static final Property<LinearIndeterminateContiguousAnimatorDelegate, Float> ANIMATION_FRACTION = new Property<LinearIndeterminateContiguousAnimatorDelegate, Float>(Float.class, "animationFraction") {
+        @Override
         public Float get(LinearIndeterminateContiguousAnimatorDelegate linearIndeterminateContiguousAnimatorDelegate) {
             return Float.valueOf(linearIndeterminateContiguousAnimatorDelegate.getAnimationFraction());
         }
 
-        @Override // android.util.Property
+        @Override
         public void set(LinearIndeterminateContiguousAnimatorDelegate linearIndeterminateContiguousAnimatorDelegate, Float f) {
             linearIndeterminateContiguousAnimatorDelegate.setAnimationFraction(f.floatValue());
         }
@@ -30,15 +28,15 @@ public final class LinearIndeterminateContiguousAnimatorDelegate extends Indeter
     private FastOutSlowInInterpolator interpolator;
     private int newIndicatorColorIndex;
 
-    @Override // com.google.android.material.progressindicator.IndeterminateAnimatorDelegate
+    @Override
     public void registerAnimatorsCompleteCallback(Animatable2Compat.AnimationCallback animationCallback) {
     }
 
-    @Override // com.google.android.material.progressindicator.IndeterminateAnimatorDelegate
+    @Override
     public void requestCancelAnimatorAfterCurrentCycle() {
     }
 
-    @Override // com.google.android.material.progressindicator.IndeterminateAnimatorDelegate
+    @Override
     public void unregisterAnimatorsCompleteCallback() {
     }
 
@@ -49,7 +47,7 @@ public final class LinearIndeterminateContiguousAnimatorDelegate extends Indeter
         this.interpolator = new FastOutSlowInInterpolator();
     }
 
-    @Override // com.google.android.material.progressindicator.IndeterminateAnimatorDelegate
+    @Override
     public void startAnimator() {
         maybeInitializeAnimators();
         resetPropertiesForNewStart();
@@ -63,8 +61,8 @@ public final class LinearIndeterminateContiguousAnimatorDelegate extends Indeter
             ofFloat.setDuration(this.baseSpec.indeterminateAnimatorDurationScale * 333.0f);
             this.animator.setInterpolator(null);
             this.animator.setRepeatCount(-1);
-            this.animator.addListener(new AnimatorListenerAdapter() { // from class: com.google.android.material.progressindicator.LinearIndeterminateContiguousAnimatorDelegate.1
-                @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+            this.animator.addListener(new AnimatorListenerAdapter() {
+                @Override
                 public void onAnimationRepeat(Animator animator) {
                     super.onAnimationRepeat(animator);
                     LinearIndeterminateContiguousAnimatorDelegate linearIndeterminateContiguousAnimatorDelegate = LinearIndeterminateContiguousAnimatorDelegate.this;
@@ -80,7 +78,7 @@ public final class LinearIndeterminateContiguousAnimatorDelegate extends Indeter
         this.animator.setDuration(this.baseSpec.indeterminateAnimatorDurationScale * 333.0f);
     }
 
-    @Override // com.google.android.material.progressindicator.IndeterminateAnimatorDelegate
+    @Override
     public void cancelAnimatorImmediately() {
         ObjectAnimator objectAnimator = this.animator;
         if (objectAnimator != null) {
@@ -88,7 +86,7 @@ public final class LinearIndeterminateContiguousAnimatorDelegate extends Indeter
         }
     }
 
-    @Override // com.google.android.material.progressindicator.IndeterminateAnimatorDelegate
+    @Override
     public void invalidateSpecValues() {
         updateAnimatorsDuration();
         resetPropertiesForNewStart();
@@ -116,7 +114,7 @@ public final class LinearIndeterminateContiguousAnimatorDelegate extends Indeter
         this.dirtyColors = false;
     }
 
-    @Override // com.google.android.material.progressindicator.IndeterminateAnimatorDelegate
+    @Override
     void resetPropertiesForNewStart() {
         this.dirtyColors = true;
         this.newIndicatorColorIndex = 1;
@@ -126,12 +124,11 @@ public final class LinearIndeterminateContiguousAnimatorDelegate extends Indeter
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public float getAnimationFraction() {
         return this.animationFraction;
     }
 
-    @Override // com.google.android.material.progressindicator.IndeterminateAnimatorDelegate
+    @Override
     void setAnimationFraction(float f) {
         this.animationFraction = f;
         updateSegmentPositions((int) (f * 333.0f));

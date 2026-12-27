@@ -39,14 +39,11 @@ import kotlinx.coroutines.Dispatchers;
 import kotlinx.coroutines.Job;
 import ru.mrlargha.commonui.utils.PicassoLoadSafeKt;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-import ru.mrlargha.commonui.utils.ui.money.MoneyFormatter;
 import ru.mrlargha.feature.calendar.DailyRewardsScreen;
 import ru.mrlargha.feature.calendar.RewardsAdapter;
 import ru.mrlargha.feature.calendar.databinding.DailyRewardsRewardItemBinding;
 import ru.mrlargha.feature.calendar.databinding.OctoberStreetRewardItemBinding;
-/* compiled from: RewardsAdapter.kt */
 @Metadata(d1 = {"\u0000\u009a\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0006\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\f\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\b\u000b\u0018\u0000 W2\b\u0012\u0004\u0012\u00020\u00020\u0001:\u0007STUVWXYB\u000f\u0012\u0006\u0010\u0003\u001a\u00020\u0004¢\u0006\u0004\b\u0005\u0010\u0006J\u000e\u0010\u0012\u001a\u00020\u00132\u0006\u0010\u0014\u001a\u00020\u000fJ\u000e\u0010\u0015\u001a\u00020\u00132\u0006\u0010\u0016\u001a\u00020\rJ\u000e\u0010\u0017\u001a\u00020\u00132\u0006\u0010\u0018\u001a\u00020\u0011J\u0010\u0010\u0019\u001a\u00020\u001a2\u0006\u0010\u001b\u001a\u00020\u001aH\u0016J\u0018\u0010\u001c\u001a\u00020\u00022\u0006\u0010\u001d\u001a\u00020\u001e2\u0006\u0010\u001f\u001a\u00020\u001aH\u0016J\b\u0010 \u001a\u00020\u001aH\u0016J\u0018\u0010!\u001a\u00020\u00132\u0006\u0010\"\u001a\u00020\u00022\u0006\u0010\u001b\u001a\u00020\u001aH\u0016J\u0018\u0010#\u001a\u00020\u00132\u0006\u0010\"\u001a\u00020$2\u0006\u0010\u001b\u001a\u00020\u001aH\u0002J\u0018\u0010%\u001a\u00020\u00132\u0006\u0010\"\u001a\u00020&2\u0006\u0010\u001b\u001a\u00020\u001aH\u0002J(\u0010'\u001a\u00020\u00132\u0006\u0010(\u001a\u00020)2\u0006\u0010\"\u001a\u00020&2\u0006\u0010*\u001a\u00020\t2\u0006\u0010+\u001a\u00020,H\u0002J\u0018\u0010-\u001a\u00020.2\u0006\u0010\u001b\u001a\u00020\u001a2\u0006\u0010*\u001a\u00020\tH\u0002J(\u0010/\u001a\u00020\u00132\u0006\u0010(\u001a\u00020)2\u0006\u0010\"\u001a\u00020&2\u0006\u0010*\u001a\u00020\t2\u0006\u0010+\u001a\u00020,H\u0002J\u0018\u00100\u001a\u00020\u001a2\u0006\u0010\u001b\u001a\u00020\u001a2\u0006\u0010*\u001a\u00020\tH\u0002J\u0017\u00101\u001a\u0004\u0018\u00010\u001a2\u0006\u0010*\u001a\u00020\tH\u0002¢\u0006\u0002\u00102J\u0010\u00103\u001a\u00020\u00132\u0006\u0010(\u001a\u00020)H\u0002J\u0010\u00104\u001a\u00020\u00132\u0006\u0010(\u001a\u00020)H\u0002J \u00105\u001a\u00020\u00132\u0006\u0010\"\u001a\u00020&2\u0006\u0010*\u001a\u00020\t2\u0006\u00106\u001a\u00020\u0004H\u0002J\u0018\u00107\u001a\u00020\u00132\u0006\u0010(\u001a\u00020)2\u0006\u00108\u001a\u00020\u001aH\u0002J\u0018\u00109\u001a\u00020\u00132\u0006\u0010(\u001a\u00020)2\u0006\u0010:\u001a\u00020;H\u0002J\u0012\u0010<\u001a\u0004\u0018\u00010=2\u0006\u0010*\u001a\u00020\tH\u0002J\u0012\u0010>\u001a\u0004\u0018\u00010=2\u0006\u0010*\u001a\u00020\tH\u0002J\u0018\u0010?\u001a\u00020\u00132\u0006\u0010(\u001a\u00020)2\u0006\u0010@\u001a\u00020=H\u0002J\u0018\u0010A\u001a\u00020;2\u0006\u0010+\u001a\u00020,2\u0006\u0010B\u001a\u00020\u001aH\u0002J0\u0010C\u001a\u00020\u00132\u0006\u0010D\u001a\u00020E2\u0006\u0010F\u001a\u00020E2\u0006\u0010G\u001a\u00020;2\u0006\u0010H\u001a\u00020;2\u0006\u0010I\u001a\u00020;H\u0002J \u0010J\u001a\u00020\u00132\u0006\u0010K\u001a\u00020\u000b2\u0006\u0010(\u001a\u00020L2\u0006\u0010\u001b\u001a\u00020\u001aH\u0002J\u0014\u0010M\u001a\u00020\u00132\f\u0010N\u001a\b\u0012\u0004\u0012\u00020\t0OJ\u000e\u0010P\u001a\u00020\u00132\u0006\u0010Q\u001a\u00020\u000bJ\u0010\u0010R\u001a\u00020\u00132\u0006\u0010\"\u001a\u00020\u0002H\u0016R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\t0\bX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\n\u001a\u0004\u0018\u00010\u000bX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u000fX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0010\u001a\u0004\u0018\u00010\u0011X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006Z"}, d2 = {"Lru/mrlargha/feature/calendar/RewardsAdapter;", "Landroidx/recyclerview/widget/RecyclerView$Adapter;", "Landroidx/recyclerview/widget/RecyclerView$ViewHolder;", "isArizona", "", "<init>", "(Z)V", "rewardsList", "", "Lru/mrlargha/feature/calendar/DailyRewardsScreen$RewardInfo;", "updateInfo", "Lru/mrlargha/feature/calendar/DailyRewardsScreen$UpdatePlayerInfo;", "rewardType", "Lru/mrlargha/feature/calendar/DailyRewardsScreen$BackgroundType;", "presentation", "Lru/mrlargha/feature/calendar/RewardsAdapter$Presentation;", "rewardItemClickListener", "Lru/mrlargha/feature/calendar/RewardsAdapter$OnRewardItemClickListener;", "setPresentation", "", "value", "setLegacyRewardType", ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "setOnRewardItemClickListener", ServiceSpecificExtraArgs.CastExtraArgs.LISTENER, "getItemViewType", "", "position", "onCreateViewHolder", "parent", "Landroid/view/ViewGroup;", "viewType", "getItemCount", "onBindViewHolder", "holder", "bindLegacy", "Lru/mrlargha/feature/calendar/RewardsAdapter$LegacyViewHolder;", "bindOctober", "Lru/mrlargha/feature/calendar/RewardsAdapter$OctoberViewHolder;", "bindOctoberCurrent", "binding", "Lru/mrlargha/feature/calendar/databinding/OctoberStreetRewardItemBinding;", "reward", "context", "Landroid/content/Context;", "octoberState", "Lru/mrlargha/feature/calendar/RewardsAdapter$OctoberState;", "bindOctoberClaim", "rewardDayForDisplay", "explicitRewardDay", "(Lru/mrlargha/feature/calendar/DailyRewardsScreen$RewardInfo;)Ljava/lang/Integer;", "resetOctoberRewardLayout", "setOctoberReadyLayout", "showOctoberReward", "showDetails", "showOctoberChest", "topMarginRes", "showOctoberNotice", "title", "", "restoreCurrencyFor", "Lru/mrlargha/feature/calendar/RewardsAdapter$RestoreCurrency;", "explicitRestoreCurrencyFor", "bindRestoreCurrency", FirebaseAnalytics.Param.CURRENCY, "formatRemainingTime", "totalSeconds", "setOctoberCardColors", "dayContainer", "Lru/mrlargha/commonui/utils/ui/CustomCardView;", "mainContainer", "dayColor", "mainColor", "darkMainColor", "checkLegacyRewardType", CommonUrlParts.MODEL, "Lru/mrlargha/feature/calendar/databinding/DailyRewardsRewardItemBinding;", "addRewards", "rewards", "", "updateRewards", "info", "onViewRecycled", "Presentation", "OctoberState", "RestoreCurrency", "OnRewardItemClickListener", "Companion", "LegacyViewHolder", "OctoberViewHolder", "calendar"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class RewardsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     private static final Companion Companion = new Companion(null);
     private static final Matrix OCTOBER_STREET_RADIAL_GRADIENT_TRANSFORM;
@@ -57,9 +54,7 @@ public final class RewardsAdapter extends RecyclerView.Adapter<RecyclerView.View
     private DailyRewardsScreen.BackgroundType rewardType = DailyRewardsScreen.BackgroundType.DAILY_REWARD;
     private Presentation presentation = Presentation.LEGACY;
 
-    /* compiled from: RewardsAdapter.kt */
     @Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0004\bf\u0018\u00002\u00020\u0001J\u0010\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u0005H&J\u0010\u0010\u0006\u001a\u00020\u00032\u0006\u0010\u0007\u001a\u00020\u0005H&J\u0010\u0010\b\u001a\u00020\u00032\u0006\u0010\u0007\u001a\u00020\u0005H&¨\u0006\tÀ\u0006\u0003"}, d2 = {"Lru/mrlargha/feature/calendar/RewardsAdapter$OnRewardItemClickListener;", "", "onRewardItemClickListener", "", "hasReward", "", "onClaimRewardClick", "day", "onRestoreRewardClick", "calendar"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public interface OnRewardItemClickListener {
         void onClaimRewardClick(int i);
 
@@ -68,14 +63,12 @@ public final class RewardsAdapter extends RecyclerView.Adapter<RecyclerView.View
         void onRewardItemClickListener(int i);
     }
 
-    /* compiled from: RewardsAdapter.kt */
     @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
-        public static final /* synthetic */ int[] $EnumSwitchMapping$1;
-        public static final /* synthetic */ int[] $EnumSwitchMapping$2;
-        public static final /* synthetic */ int[] $EnumSwitchMapping$3;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
+        public static final int[] $EnumSwitchMapping$1;
+        public static final int[] $EnumSwitchMapping$2;
+        public static final int[] $EnumSwitchMapping$3;
 
         static {
             int[] iArr = new int[Presentation.values().length];
@@ -153,18 +146,14 @@ public final class RewardsAdapter extends RecyclerView.Adapter<RecyclerView.View
         this.isArizona = z;
     }
 
-    /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-    /* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-    /* compiled from: RewardsAdapter.kt */
     @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\b\u0005\b\u0086\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003j\u0002\b\u0004j\u0002\b\u0005¨\u0006\u0006"}, d2 = {"Lru/mrlargha/feature/calendar/RewardsAdapter$Presentation;", "", "<init>", "(Ljava/lang/String;I)V", "LEGACY", "OCTOBER_STREET", "calendar"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Presentation {
-        private static final /* synthetic */ EnumEntries $ENTRIES;
-        private static final /* synthetic */ Presentation[] $VALUES;
+        private static final EnumEntries $ENTRIES;
+        private static final Presentation[] $VALUES;
         public static final Presentation LEGACY = new Presentation("LEGACY", 0);
         public static final Presentation OCTOBER_STREET = new Presentation("OCTOBER_STREET", 1);
 
-        private static final /* synthetic */ Presentation[] $values() {
+        private static final Presentation[] $values() {
             return new Presentation[]{LEGACY, OCTOBER_STREET};
         }
 
@@ -190,15 +179,10 @@ public final class RewardsAdapter extends RecyclerView.Adapter<RecyclerView.View
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-    /* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-    /* compiled from: RewardsAdapter.kt */
     @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\b\t\b\u0082\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003j\u0002\b\u0004j\u0002\b\u0005j\u0002\b\u0006j\u0002\b\u0007j\u0002\b\bj\u0002\b\t¨\u0006\n"}, d2 = {"Lru/mrlargha/feature/calendar/RewardsAdapter$OctoberState;", "", "<init>", "(Ljava/lang/String;I)V", "FUTURE", "CURRENT", "READY_TO_CLAIM", "CLAIMED", "MISSED", "NOTICE", "calendar"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
-    public static final class OctoberState {
-        private static final /* synthetic */ EnumEntries $ENTRIES;
-        private static final /* synthetic */ OctoberState[] $VALUES;
+    private static final class OctoberState {
+        private static final EnumEntries $ENTRIES;
+        private static final OctoberState[] $VALUES;
         public static final OctoberState FUTURE = new OctoberState("FUTURE", 0);
         public static final OctoberState CURRENT = new OctoberState("CURRENT", 1);
         public static final OctoberState READY_TO_CLAIM = new OctoberState("READY_TO_CLAIM", 2);
@@ -206,7 +190,7 @@ public final class RewardsAdapter extends RecyclerView.Adapter<RecyclerView.View
         public static final OctoberState MISSED = new OctoberState("MISSED", 4);
         public static final OctoberState NOTICE = new OctoberState("NOTICE", 5);
 
-        private static final /* synthetic */ OctoberState[] $values() {
+        private static final OctoberState[] $values() {
             return new OctoberState[]{FUTURE, CURRENT, READY_TO_CLAIM, CLAIMED, MISSED, NOTICE};
         }
 
@@ -232,19 +216,14 @@ public final class RewardsAdapter extends RecyclerView.Adapter<RecyclerView.View
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-    /* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-    /* compiled from: RewardsAdapter.kt */
     @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\b\u0005\b\u0082\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003j\u0002\b\u0004j\u0002\b\u0005¨\u0006\u0006"}, d2 = {"Lru/mrlargha/feature/calendar/RewardsAdapter$RestoreCurrency;", "", "<init>", "(Ljava/lang/String;I)V", "AZ", "RUB", "calendar"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
-    public static final class RestoreCurrency {
-        private static final /* synthetic */ EnumEntries $ENTRIES;
-        private static final /* synthetic */ RestoreCurrency[] $VALUES;
+    private static final class RestoreCurrency {
+        private static final EnumEntries $ENTRIES;
+        private static final RestoreCurrency[] $VALUES;
         public static final RestoreCurrency AZ = new RestoreCurrency("AZ", 0);
         public static final RestoreCurrency RUB = new RestoreCurrency("RUB", 1);
 
-        private static final /* synthetic */ RestoreCurrency[] $values() {
+        private static final RestoreCurrency[] $values() {
             return new RestoreCurrency[]{AZ, RUB};
         }
 
@@ -295,12 +274,12 @@ public final class RewardsAdapter extends RecyclerView.Adapter<RecyclerView.View
         this.rewardItemClickListener = listener;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public int getItemViewType(int i) {
         return this.presentation.ordinal();
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup parent, int i) {
         Intrinsics.checkNotNullParameter(parent, "parent");
         int i2 = WhenMappings.$EnumSwitchMapping$0[((Presentation) Presentation.getEntries().get(i)).ordinal()];
@@ -317,12 +296,12 @@ public final class RewardsAdapter extends RecyclerView.Adapter<RecyclerView.View
         }
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public int getItemCount() {
         return this.rewardsList.size();
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public void onBindViewHolder(RecyclerView.ViewHolder holder, int i) {
         Intrinsics.checkNotNullParameter(holder, "holder");
         if (holder instanceof LegacyViewHolder) {
@@ -421,8 +400,8 @@ public final class RewardsAdapter extends RecyclerView.Adapter<RecyclerView.View
             EasyAnimation easyAnimation = EasyAnimation.INSTANCE;
             ConstraintLayout getButton = binding.getButton;
             Intrinsics.checkNotNullExpressionValue(getButton, "getButton");
-            EasyAnimation.animateClick$default(easyAnimation, getButton, 0L, null, new Function0() { // from class: ru.mrlargha.feature.calendar.RewardsAdapter$$ExternalSyntheticLambda2
-                @Override // kotlin.jvm.functions.Function0
+            EasyAnimation.animateClick$default(easyAnimation, getButton, 0L, null, new Function0() {
+                @Override
                 public final Object invoke() {
                     Unit bindLegacy$lambda$0$0;
                     bindLegacy$lambda$0$0 = RewardsAdapter.bindLegacy$lambda$0$0(RewardsAdapter.this);
@@ -433,7 +412,6 @@ public final class RewardsAdapter extends RecyclerView.Adapter<RecyclerView.View
         checkLegacyRewardType(updatePlayerInfo, legacyViewHolder2.getBinding(), i);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit bindLegacy$lambda$0$0(RewardsAdapter rewardsAdapter) {
         OnRewardItemClickListener onRewardItemClickListener;
         DailyRewardsScreen.UpdatePlayerInfo updatePlayerInfo = rewardsAdapter.updateInfo;
@@ -443,167 +421,19 @@ public final class RewardsAdapter extends RecyclerView.Adapter<RecyclerView.View
         return Unit.INSTANCE;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:43:0x0181  */
-    /* JADX WARN: Removed duplicated region for block: B:44:0x0188  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private final void bindOctober(final OctoberViewHolder octoberViewHolder, int i) {
-        RestoreCurrency explicitRestoreCurrencyFor;
-        final int i2;
-        int intValue;
-        Integer explicitRewardDay;
-        int i3;
-        DailyRewardsScreen.RewardInfo rewardInfo = this.rewardsList.get(i);
-        OctoberState octoberState = octoberState(i, rewardInfo);
-        OctoberStreetRewardItemBinding binding = octoberViewHolder.getBinding();
-        Context context = binding.getRoot().getContext();
-        octoberViewHolder.cancelImageLoad();
-        resetOctoberRewardLayout(binding);
-        binding.dayTitle.setText(context.getString(R.string.october_street_day, Integer.valueOf(rewardDayForDisplay(i, rewardInfo))));
-        binding.completedIcon.setVisibility(octoberState == OctoberState.CLAIMED ? 0 : 8);
-        binding.clockIcon.setVisibility(octoberState == OctoberState.CURRENT ? 0 : 8);
-        binding.missedLabel.setVisibility(octoberState == OctoberState.MISSED ? 0 : 8);
-        binding.rewardIcon.setVisibility(8);
-        binding.rewardIcon.setAlpha(1.0f);
-        binding.genericChest.setVisibility(8);
-        binding.genericChest.setAlpha(1.0f);
-        binding.rewardName.setVisibility(8);
-        binding.rewardName.setText((CharSequence) null);
-        binding.rewardCountContainer.setVisibility(8);
-        binding.rewardCount.setText((CharSequence) null);
-        binding.progressContainer.setVisibility(8);
-        binding.restoreButton.setVisibility(8);
-        binding.restoreCoin.setVisibility(8);
-        binding.restoreCoin.setImageResource(R.drawable.october_street_az_coin);
-        binding.restoreCoin.clearColorFilter();
-        binding.restorePrice.setText((CharSequence) null);
-        binding.restoreButton.setContentDescription(null);
-        CustomCardView restoreButton = binding.restoreButton;
-        Intrinsics.checkNotNullExpressionValue(restoreButton, "restoreButton");
-        CustomCardView.changeValidate$default(restoreButton, true, 0.0f, 2, null);
-        binding.restoreButton.setOnClickListener(null);
-        Picasso.get().cancelRequest(binding.rewardIcon);
-        binding.rewardIcon.setImageDrawable(null);
-        switch (WhenMappings.$EnumSwitchMapping$2[octoberState.ordinal()]) {
-            case 1:
-            case 2:
-                CustomCardView dayContainer = binding.dayContainer;
-                Intrinsics.checkNotNullExpressionValue(dayContainer, "dayContainer");
-                CustomCardView mainContainer = binding.mainContainer;
-                Intrinsics.checkNotNullExpressionValue(mainContainer, "mainContainer");
-                setOctoberCardColors(dayContainer, mainContainer, "#559647", "#204018", "#081006");
-                if (octoberState == OctoberState.READY_TO_CLAIM && explicitRewardDay(rewardInfo) != null) {
-                    setOctoberReadyLayout(binding);
-                }
-                showOctoberReward(octoberViewHolder, rewardInfo, true);
-                if (octoberState == OctoberState.READY_TO_CLAIM) {
-                    Intrinsics.checkNotNull(context);
-                    bindOctoberClaim(binding, octoberViewHolder, rewardInfo, context);
-                    return;
-                }
-                return;
-            case 3:
-                Intrinsics.checkNotNull(context);
-                bindOctoberCurrent(binding, octoberViewHolder, rewardInfo, context);
-                return;
-            case 4:
-                CustomCardView dayContainer2 = binding.dayContainer;
-                Intrinsics.checkNotNullExpressionValue(dayContainer2, "dayContainer");
-                CustomCardView mainContainer2 = binding.mainContainer;
-                Intrinsics.checkNotNullExpressionValue(mainContainer2, "mainContainer");
-                setOctoberCardColors(dayContainer2, mainContainer2, "#564943", "#564943", "#161211");
-                showOctoberReward(octoberViewHolder, rewardInfo, false);
-                binding.rewardIcon.setAlpha(0.25f);
-                if (rewardInfo.getState() == null) {
-                    explicitRestoreCurrencyFor = restoreCurrencyFor(rewardInfo);
-                } else {
-                    explicitRestoreCurrencyFor = explicitRestoreCurrencyFor(rewardInfo);
-                }
-                final RestoreCurrency restoreCurrency = explicitRestoreCurrencyFor;
-                if (rewardInfo.getState() == null) {
-                    intValue = rewardInfo.getRestorePrice();
-                } else {
-                    Integer price = rewardInfo.getPrice();
-                    if (price == null) {
-                        i2 = 0;
-                        if (rewardInfo.getState() != null) {
-                            explicitRewardDay = Integer.valueOf(i + 1);
-                        } else {
-                            explicitRewardDay = explicitRewardDay(rewardInfo);
-                        }
-                        final Integer num = explicitRewardDay;
-                        if (i2 > 0 || restoreCurrency == null || num == null) {
-                            return;
-                        }
-                        binding.restoreButton.setVisibility(0);
-                        binding.restoreButton.setBackground(-1);
-                        CustomCardView restoreButton2 = binding.restoreButton;
-                        Intrinsics.checkNotNullExpressionValue(restoreButton2, "restoreButton");
-                        CustomCardView.changeValidate$default(restoreButton2, true, 0.0f, 2, null);
-                        binding.restoreCoin.setVisibility(0);
-                        binding.restorePrice.setTextColor(Color.parseColor("#21170E"));
-                        bindRestoreCurrency(binding, restoreCurrency);
-                        binding.restorePrice.setText(context.getString(R.string.october_street_restore_price, MoneyFormatter.INSTANCE.formatPlain(i2)));
-                        CustomCardView customCardView = binding.restoreButton;
-                        Resources resources = context.getResources();
-                        int i4 = WhenMappings.$EnumSwitchMapping$1[restoreCurrency.ordinal()];
-                        if (i4 == 1) {
-                            i3 = R.plurals.october_street_restore_az_description;
-                        } else if (i4 != 2) {
-                            throw new NoWhenBranchMatchedException();
-                        } else {
-                            i3 = R.plurals.october_street_restore_rub_description;
-                        }
-                        customCardView.setContentDescription(resources.getQuantityString(i3, i2, Integer.valueOf(i2)));
-                        binding.restoreButton.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.calendar.RewardsAdapter$$ExternalSyntheticLambda1
-                            @Override // android.view.View.OnClickListener
-                            public final void onClick(View view) {
-                                RewardsAdapter.bindOctober$lambda$0(RewardsAdapter.OctoberViewHolder.this, this, num, i2, restoreCurrency, view);
-                            }
-                        });
-                        return;
-                    }
-                    intValue = price.intValue();
-                }
-                i2 = intValue;
-                if (rewardInfo.getState() != null) {
-                }
-                final Integer num2 = explicitRewardDay;
-                if (i2 > 0) {
-                    return;
-                }
-                return;
-            case 5:
-                CustomCardView dayContainer3 = binding.dayContainer;
-                Intrinsics.checkNotNullExpressionValue(dayContainer3, "dayContainer");
-                CustomCardView mainContainer3 = binding.mainContainer;
-                Intrinsics.checkNotNullExpressionValue(mainContainer3, "mainContainer");
-                setOctoberCardColors(dayContainer3, mainContainer3, "#973B09", "#973B09", "#260F02");
-                showOctoberChest(binding, ru.mrlargha.commonui.R.dimen._17sdp);
-                return;
-            case 6:
-                CustomCardView dayContainer4 = binding.dayContainer;
-                Intrinsics.checkNotNullExpressionValue(dayContainer4, "dayContainer");
-                CustomCardView mainContainer4 = binding.mainContainer;
-                Intrinsics.checkNotNullExpressionValue(mainContainer4, "mainContainer");
-                setOctoberCardColors(dayContainer4, mainContainer4, "#973B09", "#973B09", "#260F02");
-                String title = rewardInfo.getTitle();
-                String str = title;
-                if (str == null || StringsKt.isBlank(str)) {
-                    showOctoberChest(binding, ru.mrlargha.commonui.R.dimen._17sdp);
-                    return;
-                } else {
-                    showOctoberNotice(binding, title);
-                    return;
-                }
-            default:
-                throw new NoWhenBranchMatchedException();
-        }
+    private final void bindOctober(final ru.mrlargha.feature.calendar.RewardsAdapter.OctoberViewHolder r18, int r19) {
+        /*
+            Method dump skipped, instructions count: 594
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: ru.mrlargha.feature.calendar.RewardsAdapter.bindOctober(ru.mrlargha.feature.calendar.RewardsAdapter$OctoberViewHolder, int):void");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void bindOctober$lambda$0(OctoberViewHolder octoberViewHolder, RewardsAdapter rewardsAdapter, Integer num, int i, RestoreCurrency restoreCurrency, View view) {
+    static final void bindOctober$lambda$0(OctoberViewHolder octoberViewHolder, RewardsAdapter rewardsAdapter, Integer num, int i, RestoreCurrency restoreCurrency, View view) {
         Integer num2;
         Integer num3;
         OnRewardItemClickListener onRewardItemClickListener;
@@ -671,8 +501,8 @@ public final class RewardsAdapter extends RecyclerView.Adapter<RecyclerView.View
             octoberStreetRewardItemBinding.restorePrice.setTextColor(-1);
             octoberStreetRewardItemBinding.restorePrice.setText(context.getString(R.string.october_street_claim));
             octoberStreetRewardItemBinding.restoreButton.setContentDescription(context.getString(R.string.october_street_claim));
-            octoberStreetRewardItemBinding.restoreButton.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.calendar.RewardsAdapter$$ExternalSyntheticLambda0
-                @Override // android.view.View.OnClickListener
+            octoberStreetRewardItemBinding.restoreButton.setOnClickListener(new View.OnClickListener() {
+                @Override
                 public final void onClick(View view) {
                     RewardsAdapter.bindOctoberCurrent$lambda$0(RewardsAdapter.OctoberViewHolder.this, this, view);
                 }
@@ -684,8 +514,7 @@ public final class RewardsAdapter extends RecyclerView.Adapter<RecyclerView.View
         octoberStreetRewardItemBinding.progressFill.setPercentWidth(coerceAtLeast != 0 ? coerceAtMost / coerceAtLeast : 0.0f);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void bindOctoberCurrent$lambda$0(OctoberViewHolder octoberViewHolder, RewardsAdapter rewardsAdapter, View view) {
+    static final void bindOctoberCurrent$lambda$0(OctoberViewHolder octoberViewHolder, RewardsAdapter rewardsAdapter, View view) {
         OnRewardItemClickListener onRewardItemClickListener;
         int bindingAdapterPosition = octoberViewHolder.getBindingAdapterPosition();
         DailyRewardsScreen.RewardInfo rewardInfo = (DailyRewardsScreen.RewardInfo) CollectionsKt.getOrNull(rewardsAdapter.rewardsList, bindingAdapterPosition);
@@ -758,8 +587,8 @@ public final class RewardsAdapter extends RecyclerView.Adapter<RecyclerView.View
             octoberStreetRewardItemBinding.restorePrice.setTextColor(Color.parseColor("#21170E"));
             octoberStreetRewardItemBinding.restorePrice.setText(context.getString(R.string.october_street_claim));
             octoberStreetRewardItemBinding.restoreButton.setContentDescription(context.getString(R.string.october_street_claim));
-            octoberStreetRewardItemBinding.restoreButton.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.calendar.RewardsAdapter$$ExternalSyntheticLambda3
-                @Override // android.view.View.OnClickListener
+            octoberStreetRewardItemBinding.restoreButton.setOnClickListener(new View.OnClickListener() {
+                @Override
                 public final void onClick(View view) {
                     RewardsAdapter.bindOctoberClaim$lambda$0(RewardsAdapter.OctoberViewHolder.this, this, intValue, view);
                 }
@@ -767,8 +596,7 @@ public final class RewardsAdapter extends RecyclerView.Adapter<RecyclerView.View
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void bindOctoberClaim$lambda$0(OctoberViewHolder octoberViewHolder, RewardsAdapter rewardsAdapter, int i, View view) {
+    static final void bindOctoberClaim$lambda$0(OctoberViewHolder octoberViewHolder, RewardsAdapter rewardsAdapter, int i, View view) {
         Integer state;
         OnRewardItemClickListener onRewardItemClickListener;
         int bindingAdapterPosition = octoberViewHolder.getBindingAdapterPosition();
@@ -977,11 +805,9 @@ public final class RewardsAdapter extends RecyclerView.Adapter<RecyclerView.View
         customCardView2.setBorder(Color.parseColor("#FF9F32"));
     }
 
-    /* compiled from: RewardsAdapter.kt */
     @Metadata(d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0082\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007¨\u0006\b"}, d2 = {"Lru/mrlargha/feature/calendar/RewardsAdapter$Companion;", "", "<init>", "()V", "OCTOBER_STREET_RADIAL_GRADIENT_TRANSFORM", "Landroid/graphics/Matrix;", "getOCTOBER_STREET_RADIAL_GRADIENT_TRANSFORM", "()Landroid/graphics/Matrix;", "calendar"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     private static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
@@ -1086,7 +912,7 @@ public final class RewardsAdapter extends RecyclerView.Adapter<RecyclerView.View
         this.updateInfo = info;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public void onViewRecycled(RecyclerView.ViewHolder holder) {
         Intrinsics.checkNotNullParameter(holder, "holder");
         if (holder instanceof LegacyViewHolder) {
@@ -1097,14 +923,11 @@ public final class RewardsAdapter extends RecyclerView.Adapter<RecyclerView.View
         super.onViewRecycled(holder);
     }
 
-    /* compiled from: RewardsAdapter.kt */
     @Metadata(d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u0002\n\u0000\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0006\u0010\u0010\u001a\u00020\u0011R\u0011\u0010\u0006\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u001c\u0010\n\u001a\u0004\u0018\u00010\u000bX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\f\u0010\r\"\u0004\b\u000e\u0010\u000f¨\u0006\u0012"}, d2 = {"Lru/mrlargha/feature/calendar/RewardsAdapter$LegacyViewHolder;", "Landroidx/recyclerview/widget/RecyclerView$ViewHolder;", "view", "Landroid/view/View;", "<init>", "(Landroid/view/View;)V", "binding", "Lru/mrlargha/feature/calendar/databinding/DailyRewardsRewardItemBinding;", "getBinding", "()Lru/mrlargha/feature/calendar/databinding/DailyRewardsRewardItemBinding;", "loadImageJob", "Lkotlinx/coroutines/Job;", "getLoadImageJob", "()Lkotlinx/coroutines/Job;", "setLoadImageJob", "(Lkotlinx/coroutines/Job;)V", "cancelImageLoad", "", "calendar"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class LegacyViewHolder extends RecyclerView.ViewHolder {
         private final DailyRewardsRewardItemBinding binding;
         private Job loadImageJob;
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         public LegacyViewHolder(View view) {
             super(view);
             Intrinsics.checkNotNullParameter(view, "view");
@@ -1134,14 +957,11 @@ public final class RewardsAdapter extends RecyclerView.Adapter<RecyclerView.View
         }
     }
 
-    /* compiled from: RewardsAdapter.kt */
     @Metadata(d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u0002\n\u0000\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0006\u0010\u0010\u001a\u00020\u0011R\u0011\u0010\u0006\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u001c\u0010\n\u001a\u0004\u0018\u00010\u000bX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\f\u0010\r\"\u0004\b\u000e\u0010\u000f¨\u0006\u0012"}, d2 = {"Lru/mrlargha/feature/calendar/RewardsAdapter$OctoberViewHolder;", "Landroidx/recyclerview/widget/RecyclerView$ViewHolder;", "view", "Landroid/view/View;", "<init>", "(Landroid/view/View;)V", "binding", "Lru/mrlargha/feature/calendar/databinding/OctoberStreetRewardItemBinding;", "getBinding", "()Lru/mrlargha/feature/calendar/databinding/OctoberStreetRewardItemBinding;", "loadImageJob", "Lkotlinx/coroutines/Job;", "getLoadImageJob", "()Lkotlinx/coroutines/Job;", "setLoadImageJob", "(Lkotlinx/coroutines/Job;)V", "cancelImageLoad", "", "calendar"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class OctoberViewHolder extends RecyclerView.ViewHolder {
         private final OctoberStreetRewardItemBinding binding;
         private Job loadImageJob;
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         public OctoberViewHolder(View view) {
             super(view);
             Intrinsics.checkNotNullParameter(view, "view");

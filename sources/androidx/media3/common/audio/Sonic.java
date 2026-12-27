@@ -6,9 +6,7 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.nio.ByteBuffer;
 import java.util.Arrays;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes2.dex */
-public final class Sonic {
+final class Sonic {
     private static final int AMDF_FREQUENCY = 4000;
     private static final int MAXIMUM_PITCH = 400;
     private static final int MINIMUM_PITCH = 65;
@@ -32,9 +30,7 @@ public final class Sonic {
     private int remainingInputToCopyFrameCount;
     private final float speed;
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public interface SonicImpl<T> {
+    private interface SonicImpl<T> {
         int bytesPerSample();
 
         void copyBufferToInputBuffer(ByteBuffer byteBuffer, int i);
@@ -92,8 +88,7 @@ public final class Sonic {
         return divide.multiply(divide2.subtract(divide2.setScale(0, RoundingMode.FLOOR))).setScale(0, RoundingMode.FLOOR).longValueExact();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static long getExpectedInputFrameCountForOutputFrameCount(int i, int i2, float f, float f2, long j) {
+    static long getExpectedInputFrameCountForOutputFrameCount(int i, int i2, float f, float f2, long j) {
         long frameCountBeforeResamplingForOutputCount = getFrameCountBeforeResamplingForOutputCount(BigDecimal.valueOf(i), new BigDecimal(String.valueOf((i / i2) * f2)), BigDecimal.valueOf(j));
         double d = f / f2;
         return (d > 1.0000100135803223d || d < 0.9999899864196777d) ? BigDecimal.valueOf(frameCountBeforeResamplingForOutputCount).multiply(BigDecimal.valueOf(d)).setScale(0, RoundingMode.FLOOR).longValueExact() : frameCountBeforeResamplingForOutputCount;
@@ -194,7 +189,7 @@ public final class Sonic {
     private int findPitchPeriod(int i) {
         int i2;
         int i3 = this.inputSampleRateHz;
-        int i4 = i3 > AMDF_FREQUENCY ? i3 / AMDF_FREQUENCY : 1;
+        int i4 = i3 > 4000 ? i3 / 4000 : 1;
         if (this.channelCount == 1 && i4 == 1) {
             i2 = this.impl.findPitchPeriodInRangeWithInputBuffer(i, this.minPeriod, this.maxPeriod);
         } else {
@@ -388,7 +383,6 @@ public final class Sonic {
         }
     }
 
-    /* loaded from: classes2.dex */
     private final class SonicFloatImpl implements SonicImpl<float[]> {
         private final float[] downSampleBuffer;
         private float[] inputBuffer;
@@ -398,7 +392,7 @@ public final class Sonic {
         private float[] pitchBuffer;
         private double prevMinDiff;
 
-        @Override // androidx.media3.common.audio.Sonic.SonicImpl
+        @Override
         public int bytesPerSample() {
             return 4;
         }
@@ -410,7 +404,7 @@ public final class Sonic {
             this.pitchBuffer = new float[Sonic.this.maxRequiredFrameCount * Sonic.this.channelCount];
         }
 
-        @Override // androidx.media3.common.audio.Sonic.SonicImpl
+        @Override
         public void interpolateFrame(int i, long j, long j2) {
             int i2 = 0;
             while (i2 < Sonic.this.channelCount) {
@@ -421,7 +415,7 @@ public final class Sonic {
             }
         }
 
-        @Override // androidx.media3.common.audio.Sonic.SonicImpl
+        @Override
         public boolean isPreviousPeriodBetter() {
             if (this.minDiff == FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE || Sonic.this.prevPeriod == 0) {
                 return false;
@@ -431,7 +425,7 @@ public final class Sonic {
             return d <= d2 * 3.0d && d2 * 2.0d > this.prevMinDiff * 3.0d;
         }
 
-        @Override // androidx.media3.common.audio.Sonic.SonicImpl
+        @Override
         public void downSampleInput(int i, int i2) {
             int i3 = Sonic.this.maxRequiredFrameCount / i2;
             int i4 = Sonic.this.channelCount * i2;
@@ -445,24 +439,24 @@ public final class Sonic {
             }
         }
 
-        @Override // androidx.media3.common.audio.Sonic.SonicImpl
+        @Override
         public int findPitchPeriodInRangeWithDownsampleBuffer(int i, int i2, int i3) {
             return findPitchPeriodInRange(this.downSampleBuffer, i, i2, i3);
         }
 
-        @Override // androidx.media3.common.audio.Sonic.SonicImpl
+        @Override
         public int findPitchPeriodInRangeWithInputBuffer(int i, int i2, int i3) {
             return findPitchPeriodInRange(this.inputBuffer, i, i2, i3);
         }
 
-        @Override // androidx.media3.common.audio.Sonic.SonicImpl
+        @Override
         public void flush() {
             this.prevMinDiff = FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE;
             this.minDiff = FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE;
             this.maxDiff = FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE;
         }
 
-        @Override // androidx.media3.common.audio.Sonic.SonicImpl
+        @Override
         public void overlapAdd(int i, int i2, int i3, int i4, int i5) {
             float[] fArr = this.outputBuffer;
             float[] fArr2 = this.inputBuffer;
@@ -483,56 +477,56 @@ public final class Sonic {
             }
         }
 
-        @Override // androidx.media3.common.audio.Sonic.SonicImpl
+        @Override
         public void updatePreviousMinDiff() {
             this.prevMinDiff = this.minDiff;
         }
 
-        @Override // androidx.media3.common.audio.Sonic.SonicImpl
+        @Override
         public void ensureAdditionalFramesInInputBuffer(int i) {
             this.inputBuffer = ensureSpaceForAdditionalFrames(this.inputBuffer, Sonic.this.inputFrameCount, i);
         }
 
-        @Override // androidx.media3.common.audio.Sonic.SonicImpl
+        @Override
         public void ensureAdditionalFramesInOutputBuffer(int i) {
             this.outputBuffer = ensureSpaceForAdditionalFrames(this.outputBuffer, Sonic.this.outputFrameCount, i);
         }
 
-        @Override // androidx.media3.common.audio.Sonic.SonicImpl
+        @Override
         public void ensureAdditionalFramesInPitchBuffer(int i) {
             this.pitchBuffer = ensureSpaceForAdditionalFrames(this.pitchBuffer, Sonic.this.pitchFrameCount, i);
         }
 
-        @Override // androidx.media3.common.audio.Sonic.SonicImpl
+        @Override
         public void zeroInputBuffer(int i, int i2) {
             for (int i3 = 0; i3 < Sonic.this.channelCount * i2; i3++) {
                 this.inputBuffer[i + i3] = 0.0f;
             }
         }
 
-        @Override // androidx.media3.common.audio.Sonic.SonicImpl
+        @Override
         public void copyBufferToInputBuffer(ByteBuffer byteBuffer, int i) {
             byteBuffer.asFloatBuffer().get(this.inputBuffer, Sonic.this.inputFrameCount * Sonic.this.channelCount, i / bytesPerSample());
             byteBuffer.position(byteBuffer.position() + i);
         }
 
-        @Override // androidx.media3.common.audio.Sonic.SonicImpl
+        @Override
         public void copyOutputToByteBuffer(ByteBuffer byteBuffer, int i) {
             byteBuffer.asFloatBuffer().put(this.outputBuffer, 0, Sonic.this.channelCount * i);
             byteBuffer.position(byteBuffer.position() + (i * bytesPerSample() * Sonic.this.channelCount));
         }
 
-        @Override // androidx.media3.common.audio.Sonic.SonicImpl
+        @Override
         public float[] getInputBuffer() {
             return this.inputBuffer;
         }
 
-        @Override // androidx.media3.common.audio.Sonic.SonicImpl
+        @Override
         public float[] getOutputBuffer() {
             return this.outputBuffer;
         }
 
-        @Override // androidx.media3.common.audio.Sonic.SonicImpl
+        @Override
         public float[] getPitchBuffer() {
             return this.pitchBuffer;
         }
@@ -582,7 +576,6 @@ public final class Sonic {
         }
     }
 
-    /* loaded from: classes2.dex */
     private final class SonicShortImpl implements SonicImpl<short[]> {
         private final short[] downSampleBuffer;
         private short[] inputBuffer;
@@ -592,7 +585,7 @@ public final class Sonic {
         private short[] pitchBuffer;
         private int prevMinDiff;
 
-        @Override // androidx.media3.common.audio.Sonic.SonicImpl
+        @Override
         public int bytesPerSample() {
             return 2;
         }
@@ -604,7 +597,7 @@ public final class Sonic {
             this.pitchBuffer = new short[Sonic.this.maxRequiredFrameCount * Sonic.this.channelCount];
         }
 
-        @Override // androidx.media3.common.audio.Sonic.SonicImpl
+        @Override
         public void interpolateFrame(int i, long j, long j2) {
             int i2 = 0;
             while (i2 < Sonic.this.channelCount) {
@@ -615,7 +608,7 @@ public final class Sonic {
             }
         }
 
-        @Override // androidx.media3.common.audio.Sonic.SonicImpl
+        @Override
         public boolean isPreviousPeriodBetter() {
             if (this.minDiff == 0 || Sonic.this.prevPeriod == 0) {
                 return false;
@@ -625,7 +618,7 @@ public final class Sonic {
             return i <= i2 * 3 && i2 * 2 > this.prevMinDiff * 3;
         }
 
-        @Override // androidx.media3.common.audio.Sonic.SonicImpl
+        @Override
         public void downSampleInput(int i, int i2) {
             short[] sArr = this.inputBuffer;
             int i3 = Sonic.this.maxRequiredFrameCount / i2;
@@ -640,24 +633,24 @@ public final class Sonic {
             }
         }
 
-        @Override // androidx.media3.common.audio.Sonic.SonicImpl
+        @Override
         public int findPitchPeriodInRangeWithDownsampleBuffer(int i, int i2, int i3) {
             return findPitchPeriodInRange(this.downSampleBuffer, i, i2, i3);
         }
 
-        @Override // androidx.media3.common.audio.Sonic.SonicImpl
+        @Override
         public int findPitchPeriodInRangeWithInputBuffer(int i, int i2, int i3) {
             return findPitchPeriodInRange(this.inputBuffer, i, i2, i3);
         }
 
-        @Override // androidx.media3.common.audio.Sonic.SonicImpl
+        @Override
         public void flush() {
             this.prevMinDiff = 0;
             this.minDiff = 0;
             this.maxDiff = 0;
         }
 
-        @Override // androidx.media3.common.audio.Sonic.SonicImpl
+        @Override
         public void overlapAdd(int i, int i2, int i3, int i4, int i5) {
             short[] sArr = this.outputBuffer;
             short[] sArr2 = this.inputBuffer;
@@ -678,56 +671,56 @@ public final class Sonic {
             }
         }
 
-        @Override // androidx.media3.common.audio.Sonic.SonicImpl
+        @Override
         public void updatePreviousMinDiff() {
             this.prevMinDiff = this.minDiff;
         }
 
-        @Override // androidx.media3.common.audio.Sonic.SonicImpl
+        @Override
         public void ensureAdditionalFramesInInputBuffer(int i) {
             this.inputBuffer = ensureSpaceForAdditionalFrames(this.inputBuffer, Sonic.this.inputFrameCount, i);
         }
 
-        @Override // androidx.media3.common.audio.Sonic.SonicImpl
+        @Override
         public void ensureAdditionalFramesInOutputBuffer(int i) {
             this.outputBuffer = ensureSpaceForAdditionalFrames(this.outputBuffer, Sonic.this.outputFrameCount, i);
         }
 
-        @Override // androidx.media3.common.audio.Sonic.SonicImpl
+        @Override
         public void ensureAdditionalFramesInPitchBuffer(int i) {
             this.pitchBuffer = ensureSpaceForAdditionalFrames(this.pitchBuffer, Sonic.this.pitchFrameCount, i);
         }
 
-        @Override // androidx.media3.common.audio.Sonic.SonicImpl
+        @Override
         public void zeroInputBuffer(int i, int i2) {
             for (int i3 = 0; i3 < Sonic.this.channelCount * i2; i3++) {
                 this.inputBuffer[i + i3] = 0;
             }
         }
 
-        @Override // androidx.media3.common.audio.Sonic.SonicImpl
+        @Override
         public void copyBufferToInputBuffer(ByteBuffer byteBuffer, int i) {
             byteBuffer.asShortBuffer().get(this.inputBuffer, Sonic.this.inputFrameCount * Sonic.this.channelCount, i / 2);
             byteBuffer.position(byteBuffer.position() + i);
         }
 
-        @Override // androidx.media3.common.audio.Sonic.SonicImpl
+        @Override
         public void copyOutputToByteBuffer(ByteBuffer byteBuffer, int i) {
             byteBuffer.asShortBuffer().put(this.outputBuffer, 0, Sonic.this.channelCount * i);
             byteBuffer.position(byteBuffer.position() + (i * bytesPerSample() * Sonic.this.channelCount));
         }
 
-        @Override // androidx.media3.common.audio.Sonic.SonicImpl
+        @Override
         public short[] getInputBuffer() {
             return this.inputBuffer;
         }
 
-        @Override // androidx.media3.common.audio.Sonic.SonicImpl
+        @Override
         public short[] getOutputBuffer() {
             return this.outputBuffer;
         }
 
-        @Override // androidx.media3.common.audio.Sonic.SonicImpl
+        @Override
         public short[] getPitchBuffer() {
             return this.pitchBuffer;
         }

@@ -9,7 +9,6 @@ import java.io.FilenameFilter;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
-/* loaded from: classes4.dex */
 public class FileStore {
     private static final String CRASHLYTICS_PATH_V1 = ".com.google.firebase.crashlytics.files.v1";
     private static final String CRASHLYTICS_PATH_V2 = ".com.google.firebase.crashlytics.files.v2";
@@ -68,8 +67,8 @@ public class FileStore {
 
     private void cleanupFileSystemDirs(final String str) {
         String[] list;
-        if (!this.filesDir.exists() || (list = this.filesDir.list(new FilenameFilter() { // from class: com.google.firebase.crashlytics.internal.persistence.FileStore$$ExternalSyntheticLambda0
-            @Override // java.io.FilenameFilter
+        if (!this.filesDir.exists() || (list = this.filesDir.list(new FilenameFilter() {
+            @Override
             public final boolean accept(File file, String str2) {
                 boolean startsWith;
                 startsWith = str2.startsWith(str);
@@ -83,8 +82,7 @@ public class FileStore {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean recursiveDelete(File file) {
+    static boolean recursiveDelete(File file) {
         File[] listFiles = file.listFiles();
         if (listFiles != null) {
             for (File file2 : listFiles) {

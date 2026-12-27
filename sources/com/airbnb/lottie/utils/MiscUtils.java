@@ -7,7 +7,6 @@ import com.airbnb.lottie.model.CubicCurveData;
 import com.airbnb.lottie.model.KeyPath;
 import com.airbnb.lottie.model.content.ShapeData;
 import java.util.List;
-/* loaded from: classes3.dex */
 public class MiscUtils {
     private static final PointF pathFromDataCurrentPoint = new PointF();
 
@@ -61,8 +60,7 @@ public class MiscUtils {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int floorMod(float f, float f2) {
+    static int floorMod(float f, float f2) {
         return floorMod((int) f, (int) f2);
     }
 

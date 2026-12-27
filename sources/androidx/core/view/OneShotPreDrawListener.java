@@ -2,7 +2,6 @@ package androidx.core.view;
 
 import android.view.View;
 import android.view.ViewTreeObserver;
-/* loaded from: classes2.dex */
 public final class OneShotPreDrawListener implements ViewTreeObserver.OnPreDrawListener, View.OnAttachStateChangeListener {
     private final Runnable mRunnable;
     private final View mView;
@@ -27,7 +26,7 @@ public final class OneShotPreDrawListener implements ViewTreeObserver.OnPreDrawL
         throw new NullPointerException("view == null");
     }
 
-    @Override // android.view.ViewTreeObserver.OnPreDrawListener
+    @Override
     public boolean onPreDraw() {
         removeListener();
         this.mRunnable.run();
@@ -43,12 +42,12 @@ public final class OneShotPreDrawListener implements ViewTreeObserver.OnPreDrawL
         this.mView.removeOnAttachStateChangeListener(this);
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
+    @Override
     public void onViewAttachedToWindow(View view) {
         this.mViewTreeObserver = view.getViewTreeObserver();
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
+    @Override
     public void onViewDetachedFromWindow(View view) {
         removeListener();
     }

@@ -11,7 +11,6 @@ import com.google.common.base.Preconditions;
 import com.google.common.collect.ImmutableList;
 import java.util.ArrayList;
 import java.util.Arrays;
-/* loaded from: classes3.dex */
 public final class TrackGroup {
     private static final String FIELD_FORMATS = Util.intToStringMaxRadix(0);
     private static final String FIELD_ID = Util.intToStringMaxRadix(1);
@@ -109,8 +108,8 @@ public final class TrackGroup {
         if (parcelableArrayList == null) {
             fromBundleList = ImmutableList.of();
         } else {
-            fromBundleList = BundleCollectionUtil.fromBundleList(new Function() { // from class: androidx.media3.common.TrackGroup$$ExternalSyntheticLambda0
-                @Override // com.google.common.base.Function
+            fromBundleList = BundleCollectionUtil.fromBundleList(new Function() {
+                @Override
                 public final Object apply(Object obj) {
                     return Format.fromBundle((Bundle) obj);
                 }

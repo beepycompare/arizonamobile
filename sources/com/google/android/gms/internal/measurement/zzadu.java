@@ -8,10 +8,8 @@ import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
-/* compiled from: com.google.android.gms:play-services-measurement-base@@23.2.0 */
-/* loaded from: classes4.dex */
 public abstract class zzadu<MessageType extends zzadu<MessageType, BuilderType>, BuilderType extends zzadp<MessageType, BuilderType>> extends zzacb<MessageType, BuilderType> {
-    public static final /* synthetic */ int zzd = 0;
+    public static final int zzd = 0;
     private static final Map zze = new ConcurrentHashMap();
     private int zzb = -1;
     protected zzaga zzc = zzaga.zza();
@@ -20,15 +18,13 @@ public abstract class zzadu<MessageType extends zzadu<MessageType, BuilderType>,
         return zzafl.zza().zzb(getClass()).zze(this);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public static zzadu zzcA(zzadu zzaduVar, byte[] bArr, zzadf zzadfVar) throws zzaeh {
+    protected static zzadu zzcA(zzadu zzaduVar, byte[] bArr, zzadf zzadfVar) throws zzaeh {
         zzadu zze2 = zze(zzaduVar, bArr, 0, bArr.length, zzadfVar);
         zzf(zze2);
         return zze2;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public static zzadu zzcB(zzadu zzaduVar, InputStream inputStream, zzadf zzadfVar) throws zzaeh {
+    protected static zzadu zzcB(zzadu zzaduVar, InputStream inputStream, zzadf zzadfVar) throws zzaeh {
         zzacv zzM = zzacv.zzM(inputStream, 4096);
         zzadu zzck = zzaduVar.zzck();
         try {
@@ -57,8 +53,7 @@ public abstract class zzadu<MessageType extends zzadu<MessageType, BuilderType>,
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public static zzadu zzcC(zzadu zzaduVar, zzacv zzacvVar, zzadf zzadfVar) throws zzaeh {
+    protected static zzadu zzcC(zzadu zzaduVar, zzacv zzacvVar, zzadf zzadfVar) throws zzaeh {
         zzadu zzck = zzaduVar.zzck();
         try {
             zzafp zzb = zzafl.zza().zzb(zzck.getClass());
@@ -86,8 +81,7 @@ public abstract class zzadu<MessageType extends zzadu<MessageType, BuilderType>,
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static zzadu zzcr(Class cls) {
+    static zzadu zzcr(Class cls) {
         Map map = zze;
         zzadu zzaduVar = (zzadu) map.get(cls);
         if (zzaduVar == null) {
@@ -109,19 +103,16 @@ public abstract class zzadu<MessageType extends zzadu<MessageType, BuilderType>,
         return zzaduVar;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public static void zzcs(Class cls, zzadu zzaduVar) {
+    protected static void zzcs(Class cls, zzadu zzaduVar) {
         zzaduVar.zzci();
         zze.put(cls, zzaduVar);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public static Object zzct(zzafc zzafcVar, String str, Object[] objArr) {
+    protected static Object zzct(zzafc zzafcVar, String str, Object[] objArr) {
         return new zzafn(zzafcVar, str, objArr);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static Object zzcu(Method method, Object obj, Object... objArr) {
+    static Object zzcu(Method method, Object obj, Object... objArr) {
         try {
             return method.invoke(obj, objArr);
         } catch (IllegalAccessException e) {
@@ -138,34 +129,28 @@ public abstract class zzadu<MessageType extends zzadu<MessageType, BuilderType>,
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public static zzaeb zzcv() {
+    protected static zzaeb zzcv() {
         return zzadv.zzd();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public static zzaee zzcw() {
+    protected static zzaee zzcw() {
         return zzaeq.zze();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public static zzaee zzcx(zzaee zzaeeVar) {
+    protected static zzaee zzcx(zzaee zzaeeVar) {
         int size = zzaeeVar.size();
         return zzaeeVar.zzg(size + size);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public static zzaef zzcy() {
+    protected static zzaef zzcy() {
         return zzafm.zzd();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public static zzaef zzcz(zzaef zzaefVar) {
+    protected static zzaef zzcz(zzaef zzaefVar) {
         int size = zzaefVar.size();
         return zzaefVar.zzg(size + size);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final boolean zzd(zzadu zzaduVar, boolean z) {
         byte byteValue = ((Byte) zzaduVar.zzg(1, null, null)).byteValue();
         if (byteValue == 1) {
@@ -242,27 +227,27 @@ public abstract class zzadu<MessageType extends zzadu<MessageType, BuilderType>,
         return zzafe.zza(this, super.toString());
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzafc
+    @Override
     public final void zzcH(zzada zzadaVar) throws IOException {
         zzafl.zza().zzb(getClass()).zzf(this, zzadb.zza(zzadaVar));
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzafc
-    public final /* synthetic */ zzafb zzcI() {
+    @Override
+    public final zzafb zzcI() {
         return (zzadp) zzg(5, null, null);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzafd
+    @Override
     public final boolean zzcJ() {
         return zzd(this, true);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzafd
-    public final /* synthetic */ zzafc zzcK() {
+    @Override
+    public final zzafc zzcK() {
         return (zzadu) zzg(6, null, null);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzacb
+    @Override
     final int zzcf(zzafp zzafpVar) {
         if (zzch()) {
             int zze2 = zzafpVar.zze(this);
@@ -289,23 +274,20 @@ public abstract class zzadu<MessageType extends zzadu<MessageType, BuilderType>,
         return i;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final boolean zzch() {
+    final boolean zzch() {
         return (this.zzb & Integer.MIN_VALUE) != 0;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zzci() {
+    final void zzci() {
         this.zzb &= Integer.MAX_VALUE;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzafc
+    @Override
     public final zzafj zzcj() {
         return (zzafj) zzg(7, null, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final zzadu zzck() {
+    final zzadu zzck() {
         return (zzadu) zzg(4, null, null);
     }
 
@@ -313,14 +295,12 @@ public abstract class zzadu<MessageType extends zzadu<MessageType, BuilderType>,
         return zzafl.zza().zzb(getClass()).zzc(this);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void zzcm() {
+    protected final void zzcm() {
         zzafl.zza().zzb(getClass()).zzk(this);
         zzci();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final zzadp zzcn() {
+    protected final zzadp zzcn() {
         return (zzadp) zzg(5, null, null);
     }
 
@@ -330,15 +310,13 @@ public abstract class zzadu<MessageType extends zzadu<MessageType, BuilderType>,
         return zzadpVar;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zzcp(int i) {
+    final void zzcp(int i) {
         this.zzb = (this.zzb & Integer.MIN_VALUE) | Integer.MAX_VALUE;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public abstract Object zzg(int i, Object obj, Object obj2);
+    protected abstract Object zzg(int i, Object obj, Object obj2);
 
-    @Override // com.google.android.gms.internal.measurement.zzafc
+    @Override
     public final int zzcq() {
         if (zzch()) {
             int zzc = zzc(null);

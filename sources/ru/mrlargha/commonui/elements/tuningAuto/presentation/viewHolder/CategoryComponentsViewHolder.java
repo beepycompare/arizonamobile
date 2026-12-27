@@ -24,9 +24,7 @@ import ru.mrlargha.commonui.elements.tuningAuto.domain.CategoryComponents;
 import ru.mrlargha.commonui.utils.UtilsKt;
 import ru.mrlargha.commonui.utils.emoji.ChatEmoji;
 import ru.mrlargha.commonui.utils.ui.money.MoneyElementKt;
-/* compiled from: CategoryComponentsViewHolder.kt */
 @Metadata(d1 = {"\u00008\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\b\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\u0018\u00002\u00020\u0001BE\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0018\u0010\u0004\u001a\u0014\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u0007\u0012\u0004\u0012\u00020\b0\u0005\u0012\u0012\u0010\t\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\b0\n\u0012\u0006\u0010\u000b\u001a\u00020\f¢\u0006\u0004\b\r\u0010\u000eJ\u001e\u0010\u0011\u001a\u00020\b2\u0006\u0010\u0012\u001a\u00020\u00062\u0006\u0010\u0013\u001a\u00020\u00072\u0006\u0010\u0014\u001a\u00020\u0007R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R \u0010\u0004\u001a\u0014\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u0007\u0012\u0004\u0012\u00020\b0\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\t\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\b0\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\fX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u000f\u001a\u0004\u0018\u00010\u0010X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\u0015"}, d2 = {"Lru/mrlargha/commonui/elements/tuningAuto/presentation/viewHolder/CategoryComponentsViewHolder;", "Landroidx/recyclerview/widget/RecyclerView$ViewHolder;", "binding", "Lru/mrlargha/commonui/databinding/ItemTuningCharacteristicBinding;", "onItemClicked", "Lkotlin/Function2;", "Lru/mrlargha/commonui/elements/tuningAuto/domain/CategoryComponents;", "", "", "onCartClicked", "Lkotlin/Function1;", "context", "Landroid/content/Context;", "<init>", "(Lru/mrlargha/commonui/databinding/ItemTuningCharacteristicBinding;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function1;Landroid/content/Context;)V", "loadImageJob", "Lkotlinx/coroutines/Job;", "bind", "item", "position", "selectedItemPosition", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class CategoryComponentsViewHolder extends RecyclerView.ViewHolder {
     private final ItemTuningCharacteristicBinding binding;
     private final Context context;
@@ -34,8 +32,6 @@ public final class CategoryComponentsViewHolder extends RecyclerView.ViewHolder 
     private final Function1<CategoryComponents, Unit> onCartClicked;
     private final Function2<CategoryComponents, Integer, Unit> onItemClicked;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
     public CategoryComponentsViewHolder(ItemTuningCharacteristicBinding binding, Function2<? super CategoryComponents, ? super Integer, Unit> onItemClicked, Function1<? super CategoryComponents, Unit> onCartClicked, Context context) {
         super(binding.getRoot());
         Intrinsics.checkNotNullParameter(binding, "binding");
@@ -111,26 +107,24 @@ public final class CategoryComponentsViewHolder extends RecyclerView.ViewHolder 
         if (color2 != null && color2.intValue() == -1) {
             itemTuningCharacteristicBinding.tvItemType.setTextColor(-16777216);
         }
-        itemTuningCharacteristicBinding.mainView.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.tuningAuto.presentation.viewHolder.CategoryComponentsViewHolder$$ExternalSyntheticLambda0
-            @Override // android.view.View.OnClickListener
+        itemTuningCharacteristicBinding.mainView.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 CategoryComponentsViewHolder.bind$lambda$0$0(CategoryComponentsViewHolder.this, item, view);
             }
         });
-        itemTuningCharacteristicBinding.btnCartTypes.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.tuningAuto.presentation.viewHolder.CategoryComponentsViewHolder$$ExternalSyntheticLambda1
-            @Override // android.view.View.OnClickListener
+        itemTuningCharacteristicBinding.btnCartTypes.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 CategoryComponentsViewHolder.bind$lambda$0$1(CategoryComponentsViewHolder.this, item, view);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void bind$lambda$0$0(CategoryComponentsViewHolder categoryComponentsViewHolder, CategoryComponents categoryComponents, View view) {
         categoryComponentsViewHolder.onItemClicked.invoke(categoryComponents, Integer.valueOf(categoryComponentsViewHolder.getAdapterPosition()));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void bind$lambda$0$1(CategoryComponentsViewHolder categoryComponentsViewHolder, CategoryComponents categoryComponents, View view) {
         categoryComponentsViewHolder.onCartClicked.invoke(categoryComponents);
     }

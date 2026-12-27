@@ -3,16 +3,11 @@ package okhttp3.internal.http;
 import com.google.android.gms.common.internal.ImagesContract;
 import java.io.EOFException;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 import kotlin.Deprecated;
 import kotlin.DeprecationLevel;
 import kotlin.Metadata;
 import kotlin.ReplaceWith;
-import kotlin.collections.MapsKt;
-import kotlin.io.encoding.Base64;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.StringsKt;
 import okhttp3.Challenge;
@@ -21,14 +16,11 @@ import okhttp3.CookieJar;
 import okhttp3.Headers;
 import okhttp3.HttpUrl;
 import okhttp3.Response;
-import okhttp3.internal._UtilCommonKt;
 import okhttp3.internal._UtilJvmKt;
 import okhttp3.internal.platform.Platform;
 import okio.Buffer;
 import okio.ByteString;
-/* compiled from: HttpHeaders.kt */
 @Metadata(d1 = {"\u0000T\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010!\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\u0005\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\u001a\u0018\u0010\u0003\u001a\b\u0012\u0004\u0012\u00020\u00050\u0004*\u00020\u00062\u0006\u0010\u0007\u001a\u00020\b\u001a\u001a\u0010\t\u001a\u00020\n*\u00020\u000b2\f\u0010\f\u001a\b\u0012\u0004\u0012\u00020\u00050\rH\u0002\u001a\f\u0010\u000e\u001a\u00020\u000f*\u00020\u000bH\u0002\u001a\u0014\u0010\u0010\u001a\u00020\u000f*\u00020\u000b2\u0006\u0010\u0011\u001a\u00020\u0012H\u0002\u001a\u000e\u0010\u0013\u001a\u0004\u0018\u00010\b*\u00020\u000bH\u0002\u001a\u000e\u0010\u0014\u001a\u0004\u0018\u00010\b*\u00020\u000bH\u0002\u001a\u001a\u0010\u0015\u001a\u00020\n*\u00020\u00162\u0006\u0010\u0017\u001a\u00020\u00182\u0006\u0010\u0019\u001a\u00020\u0006\u001a\n\u0010\u001a\u001a\u00020\u000f*\u00020\u001b\u001a\u0010\u0010\u001c\u001a\u00020\u000f2\u0006\u0010\u001d\u001a\u00020\u001bH\u0007\"\u000e\u0010\u0000\u001a\u00020\u0001X\u0082\u0004¢\u0006\u0002\n\u0000\"\u000e\u0010\u0002\u001a\u00020\u0001X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u001e"}, d2 = {"QUOTED_STRING_DELIMITERS", "Lokio/ByteString;", "TOKEN_DELIMITERS", "parseChallenges", "", "Lokhttp3/Challenge;", "Lokhttp3/Headers;", "headerName", "", "readChallengeHeader", "", "Lokio/Buffer;", "result", "", "skipCommasAndWhitespace", "", "startsWith", "prefix", "", "readQuotedString", "readToken", "receiveHeaders", "Lokhttp3/CookieJar;", ImagesContract.URL, "Lokhttp3/HttpUrl;", "headers", "promisesBody", "Lokhttp3/Response;", "hasBody", "response", "okhttp"}, k = 2, mv = {2, 2, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class HttpHeaders {
     private static final ByteString QUOTED_STRING_DELIMITERS = ByteString.Companion.encodeUtf8("\"\\");
     private static final ByteString TOKEN_DELIMITERS = ByteString.Companion.encodeUtf8("\t ,=");
@@ -50,72 +42,113 @@ public final class HttpHeaders {
         return arrayList;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:58:0x00c2, code lost:
-        continue;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:59:0x00c2, code lost:
-        continue;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private static final void readChallengeHeader(Buffer buffer, List<Challenge> list) throws EOFException {
-        String readToken;
-        int skipAll;
-        LinkedHashMap linkedHashMap;
-        while (true) {
-            String str = null;
-            while (true) {
-                if (str == null) {
-                    skipCommasAndWhitespace(buffer);
-                    str = readToken(buffer);
-                    if (str == null) {
-                        return;
-                    }
-                }
-                boolean skipCommasAndWhitespace = skipCommasAndWhitespace(buffer);
-                readToken = readToken(buffer);
-                if (readToken == null) {
-                    if (buffer.exhausted()) {
-                        list.add(new Challenge(str, MapsKt.emptyMap()));
-                        return;
-                    }
-                    return;
-                }
-                skipAll = _UtilCommonKt.skipAll(buffer, Base64.padSymbol);
-                boolean skipCommasAndWhitespace2 = skipCommasAndWhitespace(buffer);
-                if (skipCommasAndWhitespace || (!skipCommasAndWhitespace2 && !buffer.exhausted())) {
-                    linkedHashMap = new LinkedHashMap();
-                    int skipAll2 = skipAll + _UtilCommonKt.skipAll(buffer, Base64.padSymbol);
-                    while (true) {
-                        if (readToken == null) {
-                            readToken = readToken(buffer);
-                            if (!skipCommasAndWhitespace(buffer)) {
-                                skipAll2 = _UtilCommonKt.skipAll(buffer, Base64.padSymbol);
-                            }
-                        }
-                        if (skipAll2 != 0) {
-                            if (skipAll2 > 1 || skipCommasAndWhitespace(buffer)) {
-                                return;
-                            }
-                            String readQuotedString = startsWith(buffer, (byte) 34) ? readQuotedString(buffer) : readToken(buffer);
-                            if (readQuotedString == null || ((String) linkedHashMap.put(readToken, readQuotedString)) != null) {
-                                return;
-                            }
-                            if (!skipCommasAndWhitespace(buffer) && !buffer.exhausted()) {
-                                return;
-                            }
-                            readToken = null;
-                        }
-                    }
-                }
-                list.add(new Challenge(str, linkedHashMap));
-                str = readToken;
-            }
-            Map singletonMap = Collections.singletonMap(null, readToken + StringsKt.repeat("=", skipAll));
-            Intrinsics.checkNotNullExpressionValue(singletonMap, "singletonMap(...)");
-            list.add(new Challenge(str, singletonMap));
-        }
+    private static final void readChallengeHeader(okio.Buffer r7, java.util.List<okhttp3.Challenge> r8) throws java.io.EOFException {
+        /*
+            r0 = 0
+        L1:
+            r1 = r0
+        L2:
+            if (r1 != 0) goto Lf
+            skipCommasAndWhitespace(r7)
+            java.lang.String r1 = readToken(r7)
+            if (r1 != 0) goto Lf
+            goto Lbf
+        Lf:
+            boolean r2 = skipCommasAndWhitespace(r7)
+            java.lang.String r3 = readToken(r7)
+            if (r3 != 0) goto L2e
+            boolean r7 = r7.exhausted()
+            if (r7 != 0) goto L21
+            goto Lbf
+        L21:
+            okhttp3.Challenge r7 = new okhttp3.Challenge
+            java.util.Map r0 = kotlin.collections.MapsKt.emptyMap()
+            r7.<init>(r1, r0)
+            r8.add(r7)
+            return
+        L2e:
+            r4 = 61
+            int r5 = okhttp3.internal._UtilCommonKt.skipAll(r7, r4)
+            boolean r6 = skipCommasAndWhitespace(r7)
+            if (r2 != 0) goto L6d
+            if (r6 != 0) goto L42
+            boolean r2 = r7.exhausted()
+            if (r2 == 0) goto L6d
+        L42:
+            okhttp3.Challenge r2 = new okhttp3.Challenge
+            java.lang.StringBuilder r4 = new java.lang.StringBuilder
+            r4.<init>()
+            java.lang.StringBuilder r3 = r4.append(r3)
+            java.lang.String r4 = "="
+            java.lang.CharSequence r4 = (java.lang.CharSequence) r4
+            java.lang.String r4 = kotlin.text.StringsKt.repeat(r4, r5)
+            java.lang.StringBuilder r3 = r3.append(r4)
+            java.lang.String r3 = r3.toString()
+            java.util.Map r3 = java.util.Collections.singletonMap(r0, r3)
+            java.lang.String r4 = "singletonMap(...)"
+            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r3, r4)
+            r2.<init>(r1, r3)
+            r8.add(r2)
+            goto L1
+        L6d:
+            java.util.LinkedHashMap r2 = new java.util.LinkedHashMap
+            r2.<init>()
+            java.util.Map r2 = (java.util.Map) r2
+            int r6 = okhttp3.internal._UtilCommonKt.skipAll(r7, r4)
+            int r5 = r5 + r6
+        L79:
+            if (r3 != 0) goto L89
+            java.lang.String r3 = readToken(r7)
+            boolean r5 = skipCommasAndWhitespace(r7)
+            if (r5 != 0) goto Lc2
+            int r5 = okhttp3.internal._UtilCommonKt.skipAll(r7, r4)
+        L89:
+            if (r5 == 0) goto Lc2
+            r6 = 1
+            if (r5 <= r6) goto L8f
+            goto Lbf
+        L8f:
+            boolean r6 = skipCommasAndWhitespace(r7)
+            if (r6 == 0) goto L96
+            goto Lbf
+        L96:
+            r6 = 34
+            boolean r6 = startsWith(r7, r6)
+            if (r6 == 0) goto La3
+            java.lang.String r6 = readQuotedString(r7)
+            goto La7
+        La3:
+            java.lang.String r6 = readToken(r7)
+        La7:
+            if (r6 != 0) goto Laa
+            goto Lbf
+        Laa:
+            java.lang.Object r3 = r2.put(r3, r6)
+            java.lang.String r3 = (java.lang.String) r3
+            if (r3 == 0) goto Lb3
+            goto Lbf
+        Lb3:
+            boolean r3 = skipCommasAndWhitespace(r7)
+            if (r3 != 0) goto Lc0
+            boolean r3 = r7.exhausted()
+            if (r3 != 0) goto Lc0
+        Lbf:
+            return
+        Lc0:
+            r3 = r0
+            goto L79
+        Lc2:
+            okhttp3.Challenge r4 = new okhttp3.Challenge
+            r4.<init>(r1, r2)
+            r8.add(r4)
+            r1 = r3
+            goto L2
+        */
+        throw new UnsupportedOperationException("Method not decompiled: okhttp3.internal.http.HttpHeaders.readChallengeHeader(okio.Buffer, java.util.List):void");
     }
 
     private static final boolean skipCommasAndWhitespace(Buffer buffer) {

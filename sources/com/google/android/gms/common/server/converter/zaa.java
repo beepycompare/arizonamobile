@@ -5,20 +5,17 @@ import android.os.Parcelable;
 import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import com.google.android.gms.common.server.response.FastJsonResponse;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class zaa extends AbstractSafeParcelable {
     public static final Parcelable.Creator<zaa> CREATOR = new zab();
     final int zaa;
     private final StringToIntConverter zab;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zaa(int i, StringToIntConverter stringToIntConverter) {
+    zaa(int i, StringToIntConverter stringToIntConverter) {
         this.zaa = i;
         this.zab = stringToIntConverter;
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public final void writeToParcel(Parcel parcel, int i) {
         int i2 = this.zaa;
         int beginObjectHeader = SafeParcelWriter.beginObjectHeader(parcel);

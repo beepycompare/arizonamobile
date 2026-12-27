@@ -14,7 +14,6 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class ReplaySubject<T> extends Subject<T> {
     final ReplayBuffer<T> buffer;
     boolean done;
@@ -23,9 +22,7 @@ public final class ReplaySubject<T> extends Subject<T> {
     static final ReplayDisposable[] TERMINATED = new ReplayDisposable[0];
     private static final Object[] EMPTY_ARRAY = new Object[0];
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public interface ReplayBuffer<T> {
+    interface ReplayBuffer<T> {
         void add(T t);
 
         void addFinal(Object obj);
@@ -78,7 +75,7 @@ public final class ReplaySubject<T> extends Subject<T> {
         this.buffer = replayBuffer;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     protected void subscribeActual(Observer<? super T> observer) {
         ReplayDisposable<T> replayDisposable = new ReplayDisposable<>(observer, this);
         observer.onSubscribe(replayDisposable);
@@ -92,14 +89,14 @@ public final class ReplaySubject<T> extends Subject<T> {
         }
     }
 
-    @Override // io.reactivex.Observer
+    @Override
     public void onSubscribe(Disposable disposable) {
         if (this.done) {
             disposable.dispose();
         }
     }
 
-    @Override // io.reactivex.Observer
+    @Override
     public void onNext(T t) {
         ObjectHelper.requireNonNull(t, "onNext called with null. Null values are generally not allowed in 2.x operators and sources.");
         if (this.done) {
@@ -112,7 +109,7 @@ public final class ReplaySubject<T> extends Subject<T> {
         }
     }
 
-    @Override // io.reactivex.Observer
+    @Override
     public void onError(Throwable th) {
         ObjectHelper.requireNonNull(th, "onError called with null. Null values are generally not allowed in 2.x operators and sources.");
         if (this.done) {
@@ -128,7 +125,7 @@ public final class ReplaySubject<T> extends Subject<T> {
         }
     }
 
-    @Override // io.reactivex.Observer
+    @Override
     public void onComplete() {
         if (this.done) {
             return;
@@ -142,7 +139,7 @@ public final class ReplaySubject<T> extends Subject<T> {
         }
     }
 
-    @Override // io.reactivex.subjects.Subject
+    @Override
     public boolean hasObservers() {
         return this.observers.get().length != 0;
     }
@@ -151,7 +148,7 @@ public final class ReplaySubject<T> extends Subject<T> {
         return this.observers.get().length;
     }
 
-    @Override // io.reactivex.subjects.Subject
+    @Override
     public Throwable getThrowable() {
         Object obj = this.buffer.get();
         if (NotificationLite.isError(obj)) {
@@ -168,7 +165,6 @@ public final class ReplaySubject<T> extends Subject<T> {
         this.buffer.trimHead();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public Object[] getValues() {
         Object[] objArr = EMPTY_ARRAY;
         Object[] values = getValues(objArr);
@@ -179,12 +175,12 @@ public final class ReplaySubject<T> extends Subject<T> {
         return this.buffer.getValues(tArr);
     }
 
-    @Override // io.reactivex.subjects.Subject
+    @Override
     public boolean hasComplete() {
         return NotificationLite.isComplete(this.buffer.get());
     }
 
-    @Override // io.reactivex.subjects.Subject
+    @Override
     public boolean hasThrowable() {
         return NotificationLite.isError(this.buffer.get());
     }
@@ -254,9 +250,7 @@ public final class ReplaySubject<T> extends Subject<T> {
         return TERMINATED;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class ReplayDisposable<T> extends AtomicInteger implements Disposable {
+    static final class ReplayDisposable<T> extends AtomicInteger implements Disposable {
         private static final long serialVersionUID = 466549804534799122L;
         volatile boolean cancelled;
         final Observer<? super T> downstream;
@@ -268,7 +262,7 @@ public final class ReplaySubject<T> extends Subject<T> {
             this.state = replaySubject;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             if (this.cancelled) {
                 return;
@@ -277,20 +271,19 @@ public final class ReplaySubject<T> extends Subject<T> {
             this.state.remove(this);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.cancelled;
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class UnboundedReplayBuffer<T> extends AtomicReference<Object> implements ReplayBuffer<T> {
         private static final long serialVersionUID = -733876083048047795L;
         final List<Object> buffer;
         volatile boolean done;
         volatile int size;
 
-        @Override // io.reactivex.subjects.ReplaySubject.ReplayBuffer
+        @Override
         public void trimHead() {
         }
 
@@ -298,13 +291,13 @@ public final class ReplaySubject<T> extends Subject<T> {
             this.buffer = new ArrayList(ObjectHelper.verifyPositive(i, "capacityHint"));
         }
 
-        @Override // io.reactivex.subjects.ReplaySubject.ReplayBuffer
+        @Override
         public void add(T t) {
             this.buffer.add(t);
             this.size++;
         }
 
-        @Override // io.reactivex.subjects.ReplaySubject.ReplayBuffer
+        @Override
         public void addFinal(Object obj) {
             this.buffer.add(obj);
             trimHead();
@@ -312,7 +305,7 @@ public final class ReplaySubject<T> extends Subject<T> {
             this.done = true;
         }
 
-        @Override // io.reactivex.subjects.ReplaySubject.ReplayBuffer
+        @Override
         public T getValue() {
             int i = this.size;
             if (i != 0) {
@@ -329,8 +322,7 @@ public final class ReplaySubject<T> extends Subject<T> {
             return null;
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // io.reactivex.subjects.ReplaySubject.ReplayBuffer
+        @Override
         public T[] getValues(T[] tArr) {
             int i = this.size;
             if (i == 0) {
@@ -361,7 +353,7 @@ public final class ReplaySubject<T> extends Subject<T> {
             return tArr;
         }
 
-        @Override // io.reactivex.subjects.ReplaySubject.ReplayBuffer
+        @Override
         public void replay(ReplayDisposable<T> replayDisposable) {
             int i;
             int i2;
@@ -410,7 +402,7 @@ public final class ReplaySubject<T> extends Subject<T> {
             replayDisposable.index = null;
         }
 
-        @Override // io.reactivex.subjects.ReplaySubject.ReplayBuffer
+        @Override
         public int size() {
             int i = this.size;
             if (i != 0) {
@@ -422,9 +414,7 @@ public final class ReplaySubject<T> extends Subject<T> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class Node<T> extends AtomicReference<Node<T>> {
+    static final class Node<T> extends AtomicReference<Node<T>> {
         private static final long serialVersionUID = 6404226426336033100L;
         final T value;
 
@@ -433,9 +423,7 @@ public final class ReplaySubject<T> extends Subject<T> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class TimedNode<T> extends AtomicReference<TimedNode<T>> {
+    static final class TimedNode<T> extends AtomicReference<TimedNode<T>> {
         private static final long serialVersionUID = 6404226426336033100L;
         final long time;
         final T value;
@@ -446,7 +434,6 @@ public final class ReplaySubject<T> extends Subject<T> {
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class SizeBoundReplayBuffer<T> extends AtomicReference<Object> implements ReplayBuffer<T> {
         private static final long serialVersionUID = 1107649250281456395L;
         volatile boolean done;
@@ -470,7 +457,7 @@ public final class ReplaySubject<T> extends Subject<T> {
             }
         }
 
-        @Override // io.reactivex.subjects.ReplaySubject.ReplayBuffer
+        @Override
         public void add(T t) {
             Node<Object> node = new Node<>(t);
             Node<Object> node2 = this.tail;
@@ -480,7 +467,7 @@ public final class ReplaySubject<T> extends Subject<T> {
             trim();
         }
 
-        @Override // io.reactivex.subjects.ReplaySubject.ReplayBuffer
+        @Override
         public void addFinal(Object obj) {
             Node<Object> node = new Node<>(obj);
             Node<Object> node2 = this.tail;
@@ -491,7 +478,7 @@ public final class ReplaySubject<T> extends Subject<T> {
             this.done = true;
         }
 
-        @Override // io.reactivex.subjects.ReplaySubject.ReplayBuffer
+        @Override
         public void trimHead() {
             Node<Object> node = this.head;
             if (node.value != null) {
@@ -501,7 +488,7 @@ public final class ReplaySubject<T> extends Subject<T> {
             }
         }
 
-        @Override // io.reactivex.subjects.ReplaySubject.ReplayBuffer
+        @Override
         public T getValue() {
             Node<Object> node = this.head;
             Node<Object> node2 = null;
@@ -520,8 +507,7 @@ public final class ReplaySubject<T> extends Subject<T> {
             return (NotificationLite.isComplete(t) || NotificationLite.isError(t)) ? (T) node2.value : t;
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // io.reactivex.subjects.ReplaySubject.ReplayBuffer
+        @Override
         public T[] getValues(T[] tArr) {
             Node<T> node = this.head;
             int size = size();
@@ -544,7 +530,7 @@ public final class ReplaySubject<T> extends Subject<T> {
             return tArr;
         }
 
-        @Override // io.reactivex.subjects.ReplaySubject.ReplayBuffer
+        @Override
         public void replay(ReplayDisposable<T> replayDisposable) {
             if (replayDisposable.getAndIncrement() != 0) {
                 return;
@@ -584,35 +570,41 @@ public final class ReplaySubject<T> extends Subject<T> {
             replayDisposable.index = null;
         }
 
-        /* JADX WARN: Code restructure failed: missing block: B:14:0x0025, code lost:
-            return r0;
-         */
-        @Override // io.reactivex.subjects.ReplaySubject.ReplayBuffer
+        @Override
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
         public int size() {
-            Node<Object> node = this.head;
-            int i = 0;
-            while (true) {
-                if (i == Integer.MAX_VALUE) {
-                    break;
-                }
-                Node<T> node2 = node.get();
-                if (node2 == null) {
-                    Object obj = node.value;
-                    if (NotificationLite.isComplete(obj) || NotificationLite.isError(obj)) {
-                        return i - 1;
-                    }
-                } else {
-                    i++;
-                    node = node2;
-                }
-            }
+            /*
+                r2 = this;
+                io.reactivex.subjects.ReplaySubject$Node<java.lang.Object> r2 = r2.head
+                r0 = 0
+            L3:
+                r1 = 2147483647(0x7fffffff, float:NaN)
+                if (r0 == r1) goto L25
+                java.lang.Object r1 = r2.get()
+                io.reactivex.subjects.ReplaySubject$Node r1 = (io.reactivex.subjects.ReplaySubject.Node) r1
+                if (r1 != 0) goto L21
+                T r2 = r2.value
+                boolean r1 = io.reactivex.internal.util.NotificationLite.isComplete(r2)
+                if (r1 != 0) goto L1e
+                boolean r2 = io.reactivex.internal.util.NotificationLite.isError(r2)
+                if (r2 == 0) goto L25
+            L1e:
+                int r0 = r0 + (-1)
+                return r0
+            L21:
+                int r0 = r0 + 1
+                r2 = r1
+                goto L3
+            L25:
+                return r0
+            */
+            throw new UnsupportedOperationException("Method not decompiled: io.reactivex.subjects.ReplaySubject.SizeBoundReplayBuffer.size():int");
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class SizeAndTimeBoundReplayBuffer<T> extends AtomicReference<Object> implements ReplayBuffer<T> {
         private static final long serialVersionUID = -8056260896137901749L;
         volatile boolean done;
@@ -687,7 +679,7 @@ public final class ReplaySubject<T> extends Subject<T> {
             }
         }
 
-        @Override // io.reactivex.subjects.ReplaySubject.ReplayBuffer
+        @Override
         public void add(T t) {
             TimedNode<Object> timedNode = new TimedNode<>(t, this.scheduler.now(this.unit));
             TimedNode<Object> timedNode2 = this.tail;
@@ -697,7 +689,7 @@ public final class ReplaySubject<T> extends Subject<T> {
             trim();
         }
 
-        @Override // io.reactivex.subjects.ReplaySubject.ReplayBuffer
+        @Override
         public void addFinal(Object obj) {
             TimedNode<Object> timedNode = new TimedNode<>(obj, Long.MAX_VALUE);
             TimedNode<Object> timedNode2 = this.tail;
@@ -708,7 +700,7 @@ public final class ReplaySubject<T> extends Subject<T> {
             this.done = true;
         }
 
-        @Override // io.reactivex.subjects.ReplaySubject.ReplayBuffer
+        @Override
         public void trimHead() {
             TimedNode<Object> timedNode = this.head;
             if (timedNode.value != null) {
@@ -718,7 +710,7 @@ public final class ReplaySubject<T> extends Subject<T> {
             }
         }
 
-        @Override // io.reactivex.subjects.ReplaySubject.ReplayBuffer
+        @Override
         public T getValue() {
             T t;
             TimedNode<Object> timedNode = this.head;
@@ -753,8 +745,7 @@ public final class ReplaySubject<T> extends Subject<T> {
             return timedNode;
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // io.reactivex.subjects.ReplaySubject.ReplayBuffer
+        @Override
         public T[] getValues(T[] tArr) {
             TimedNode<T> head = getHead();
             int size = size(head);
@@ -777,7 +768,7 @@ public final class ReplaySubject<T> extends Subject<T> {
             return tArr;
         }
 
-        @Override // io.reactivex.subjects.ReplaySubject.ReplayBuffer
+        @Override
         public void replay(ReplayDisposable<T> replayDisposable) {
             if (replayDisposable.getAndIncrement() != 0) {
                 return;
@@ -823,34 +814,41 @@ public final class ReplaySubject<T> extends Subject<T> {
             }
         }
 
-        @Override // io.reactivex.subjects.ReplaySubject.ReplayBuffer
+        @Override
         public int size() {
             return size(getHead());
         }
 
-        /* JADX WARN: Code restructure failed: missing block: B:14:0x0023, code lost:
-            return r1;
-         */
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        int size(TimedNode<Object> timedNode) {
-            int i = 0;
-            while (true) {
-                if (i == Integer.MAX_VALUE) {
-                    break;
-                }
-                TimedNode<T> timedNode2 = timedNode.get();
-                if (timedNode2 == null) {
-                    Object obj = timedNode.value;
-                    if (NotificationLite.isComplete(obj) || NotificationLite.isError(obj)) {
-                        return i - 1;
-                    }
-                } else {
-                    i++;
-                    timedNode = timedNode2;
-                }
-            }
+        int size(io.reactivex.subjects.ReplaySubject.TimedNode<java.lang.Object> r2) {
+            /*
+                r1 = this;
+                r1 = 0
+            L1:
+                r0 = 2147483647(0x7fffffff, float:NaN)
+                if (r1 == r0) goto L23
+                java.lang.Object r0 = r2.get()
+                io.reactivex.subjects.ReplaySubject$TimedNode r0 = (io.reactivex.subjects.ReplaySubject.TimedNode) r0
+                if (r0 != 0) goto L1f
+                T r2 = r2.value
+                boolean r0 = io.reactivex.internal.util.NotificationLite.isComplete(r2)
+                if (r0 != 0) goto L1c
+                boolean r2 = io.reactivex.internal.util.NotificationLite.isError(r2)
+                if (r2 == 0) goto L23
+            L1c:
+                int r1 = r1 + (-1)
+                return r1
+            L1f:
+                int r1 = r1 + 1
+                r2 = r0
+                goto L1
+            L23:
+                return r1
+            */
+            throw new UnsupportedOperationException("Method not decompiled: io.reactivex.subjects.ReplaySubject.SizeAndTimeBoundReplayBuffer.size(io.reactivex.subjects.ReplaySubject$TimedNode):int");
         }
     }
 }

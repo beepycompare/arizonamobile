@@ -7,9 +7,8 @@ import androidx.media3.extractor.metadata.SimpleMetadataDecoder;
 import com.google.common.base.Preconditions;
 import java.nio.ByteBuffer;
 import java.util.Arrays;
-/* loaded from: classes3.dex */
 public final class EventMessageDecoder extends SimpleMetadataDecoder {
-    @Override // androidx.media3.extractor.metadata.SimpleMetadataDecoder
+    @Override
     protected Metadata decode(MetadataInputBuffer metadataInputBuffer, ByteBuffer byteBuffer) {
         return new Metadata(decode(new ParsableByteArray(byteBuffer.array(), byteBuffer.limit())));
     }

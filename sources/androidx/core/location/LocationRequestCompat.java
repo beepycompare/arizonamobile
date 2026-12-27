@@ -10,7 +10,6 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* loaded from: classes2.dex */
 public final class LocationRequestCompat {
     private static final long IMPLICIT_MIN_UPDATE_INTERVAL = -1;
     public static final long PASSIVE_INTERVAL = Long.MAX_VALUE;
@@ -26,7 +25,6 @@ public final class LocationRequestCompat {
     final int mQuality;
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes2.dex */
     public @interface Quality {
     }
 
@@ -137,7 +135,6 @@ public final class LocationRequestCompat {
         return sb.toString();
     }
 
-    /* loaded from: classes2.dex */
     public static final class Builder {
         private long mDurationMillis;
         private long mIntervalMillis;
@@ -217,9 +214,7 @@ public final class LocationRequestCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class Api31Impl {
+    private static class Api31Impl {
         private Api31Impl() {
         }
 
@@ -228,7 +223,6 @@ public final class LocationRequestCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     private static class Api19Impl {
         private static Method sCreateFromDeprecatedProviderMethod;
         private static Class<?> sLocationRequestClass;

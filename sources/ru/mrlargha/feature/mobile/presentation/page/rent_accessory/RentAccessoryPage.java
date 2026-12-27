@@ -39,9 +39,7 @@ import ru.mrlargha.feature.mobile.presentation.page.rent_accessory.models.Mobile
 import ru.mrlargha.feature.mobile.presentation.page.rent_accessory.pages.MobileRentAccessoryCreateAddPage;
 import ru.mrlargha.feature.mobile.presentation.page.rent_accessory.pages.MobileRentAccessoryFilterPage;
 import ru.mrlargha.feature.mobile.presentation.page.rent_accessory.pages.MobileRentAccessoryMainPage;
-/* compiled from: RentAccessoryPage.kt */
 @Metadata(d1 = {"\u0000\u008c\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\f\u0018\u0000 H2\u00020\u0001:\u0001HB\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0018\u00105\u001a\u0002062\u0006\u00107\u001a\u0002082\u0006\u00109\u001a\u00020:H\u0016J\u0018\u0010;\u001a\u0002062\u0006\u00109\u001a\u00020:2\u0006\u0010<\u001a\u00020=H\u0002J\b\u0010>\u001a\u000206H\u0002J\b\u0010?\u001a\u000206H\u0002J\b\u0010@\u001a\u000206H\u0002J\u0010\u0010A\u001a\u0002062\u0006\u0010B\u001a\u00020(H\u0002J\u000e\u0010C\u001a\u0002062\u0006\u0010D\u001a\u00020-J\b\u0010E\u001a\u000206H\u0016J\b\u0010F\u001a\u000206H\u0016J\b\u0010G\u001a\u000206H\u0016R\u0014\u0010\u0004\u001a\u00020\u0005X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007R\u0011\u0010\b\u001a\u00020\t¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u0011\u0010\f\u001a\u00020\r¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000fR\u0011\u0010\u0010\u001a\u00020\u0011¢\u0006\b\n\u0000\u001a\u0004\b\u0012\u0010\u0013R\u000e\u0010\u0014\u001a\u00020\u0015X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0017X\u0082\u0004¢\u0006\u0002\n\u0000R\u0011\u0010\u0018\u001a\u00020\u0019¢\u0006\b\n\u0000\u001a\u0004\b\u001a\u0010\u001bR\u000e\u0010\u001c\u001a\u00020\u001dX\u0082\u0004¢\u0006\u0002\n\u0000R\u0011\u0010\u001e\u001a\u00020\u001f¢\u0006\b\n\u0000\u001a\u0004\b \u0010!R\"\u0010$\u001a\u0004\u0018\u00010#2\b\u0010\"\u001a\u0004\u0018\u00010#@BX\u0086\u000e¢\u0006\b\n\u0000\u001a\u0004\b%\u0010&R.\u0010)\u001a\n\u0012\u0004\u0012\u00020(\u0018\u00010'2\u000e\u0010\"\u001a\n\u0012\u0004\u0012\u00020(\u0018\u00010'@BX\u0086\u000e¢\u0006\b\n\u0000\u001a\u0004\b*\u0010+R\u000e\u0010,\u001a\u00020-X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010.\u001a\u00020/X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u00100\u001a\u00020-X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b1\u00102\"\u0004\b3\u00104¨\u0006I"}, d2 = {"Lru/mrlargha/feature/mobile/presentation/page/rent_accessory/RentAccessoryPage;", "Lru/mrlargha/feature/mobile/presentation/MobilePage;", "<init>", "()V", "view", "Landroid/view/View;", "getView", "()Landroid/view/View;", "binding", "Lru/mrlargha/feature/mobile/databinding/MobileRentAccessoryPageBinding;", "getBinding", "()Lru/mrlargha/feature/mobile/databinding/MobileRentAccessoryPageBinding;", "targetActivity", "Landroid/app/Activity;", "getTargetActivity", "()Landroid/app/Activity;", "sharedPreferences", "Landroid/content/SharedPreferences;", "getSharedPreferences", "()Landroid/content/SharedPreferences;", "retrofitClient", "Lru/mrlargha/feature/mobile/data/remote/MobileRetrofitClient;", "scope", "Lkotlinx/coroutines/CoroutineScope;", "mainPage", "Lru/mrlargha/feature/mobile/presentation/page/rent_accessory/pages/MobileRentAccessoryMainPage;", "getMainPage", "()Lru/mrlargha/feature/mobile/presentation/page/rent_accessory/pages/MobileRentAccessoryMainPage;", "createAddPage", "Lru/mrlargha/feature/mobile/presentation/page/rent_accessory/pages/MobileRentAccessoryCreateAddPage;", "filterPage", "Lru/mrlargha/feature/mobile/presentation/page/rent_accessory/pages/MobileRentAccessoryFilterPage;", "getFilterPage", "()Lru/mrlargha/feature/mobile/presentation/page/rent_accessory/pages/MobileRentAccessoryFilterPage;", "value", "Lru/mrlargha/feature/mobile/presentation/page/rent_accessory/adapters/MobileRentAccessoryMainAdapter$Companion$UserPosition;", "userPosition", "getUserPosition", "()Lru/mrlargha/feature/mobile/presentation/page/rent_accessory/adapters/MobileRentAccessoryMainAdapter$Companion$UserPosition;", "", "Lru/mrlargha/feature/mobile/presentation/page/rent_accessory/models/MobileRentAccessoryCategoryModel;", "rentCategories", "getRentCategories", "()Ljava/util/List;", "currentPage", "Lru/mrlargha/feature/mobile/presentation/page/rent_accessory/RentAccessoryPage$Companion$RentAccessoryPages;", "categoryAdapter", "Lru/mrlargha/feature/mobile/presentation/page/rent_accessory/adapters/MobileRentAccessoryCategoryAdapter;", "afterCategoryPage", "getAfterCategoryPage", "()Lru/mrlargha/feature/mobile/presentation/page/rent_accessory/RentAccessoryPage$Companion$RentAccessoryPages;", "setAfterCategoryPage", "(Lru/mrlargha/feature/mobile/presentation/page/rent_accessory/RentAccessoryPage$Companion$RentAccessoryPages;)V", "sendEvent", "", "subId", "Lru/mrlargha/feature/mobile/presentation/MobilePhoneGetSubIds;", "data", "", "changeFocus", "withUpdate", "", "initialize", "getCategories", "setupListeners", "selectCategory", CommonUrlParts.MODEL, "navigatePage", "page", "hidePage", "removePage", "renderPage", "Companion", "mobile"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class RentAccessoryPage extends MobilePage {
     public static final Companion Companion = new Companion(null);
     private Companion.RentAccessoryPages afterCategoryPage;
@@ -59,11 +57,9 @@ public final class RentAccessoryPage extends MobilePage {
     private MobileRentAccessoryMainAdapter.Companion.UserPosition userPosition;
     private final View view;
 
-    /* compiled from: RentAccessoryPage.kt */
     @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
 
         static {
             int[] iArr = new int[MobilePhoneGetSubIds.values().length];
@@ -125,7 +121,7 @@ public final class RentAccessoryPage extends MobilePage {
         setupListeners();
     }
 
-    @Override // ru.mrlargha.feature.mobile.presentation.MobilePage
+    @Override
     public View getView() {
         return this.view;
     }
@@ -167,7 +163,7 @@ public final class RentAccessoryPage extends MobilePage {
         this.afterCategoryPage = rentAccessoryPages;
     }
 
-    @Override // ru.mrlargha.feature.mobile.presentation.MobilePage
+    @Override
     public void sendEvent(MobilePhoneGetSubIds subId, String data) {
         Intrinsics.checkNotNullParameter(subId, "subId");
         Intrinsics.checkNotNullParameter(data, "data");
@@ -217,21 +213,20 @@ public final class RentAccessoryPage extends MobilePage {
 
     private final void setupListeners() {
         MobileRentAccessoryPageBinding mobileRentAccessoryPageBinding = this.binding;
-        mobileRentAccessoryPageBinding.btnBack.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.mobile.presentation.page.rent_accessory.RentAccessoryPage$$ExternalSyntheticLambda0
-            @Override // android.view.View.OnClickListener
+        mobileRentAccessoryPageBinding.btnBack.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 RentAccessoryPage.setupListeners$lambda$0$0(RentAccessoryPage.this, view);
             }
         });
-        mobileRentAccessoryPageBinding.btnAdd.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.mobile.presentation.page.rent_accessory.RentAccessoryPage$$ExternalSyntheticLambda1
-            @Override // android.view.View.OnClickListener
+        mobileRentAccessoryPageBinding.btnAdd.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 RentAccessoryPage.setupListeners$lambda$0$1(RentAccessoryPage.this, view);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupListeners$lambda$0$0(RentAccessoryPage rentAccessoryPage, View view) {
         if (rentAccessoryPage.currentPage == Companion.RentAccessoryPages.MAIN || rentAccessoryPage.currentPage == Companion.RentAccessoryPages.NOT_DATA) {
             rentAccessoryPage.closeApp();
@@ -240,13 +235,11 @@ public final class RentAccessoryPage extends MobilePage {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupListeners$lambda$0$1(RentAccessoryPage rentAccessoryPage, View view) {
         rentAccessoryPage.sendFrontendMessage(MobilePHoneSendSubIds.RENT_ACCESSORY_NAVIGATE_CREATE_ADD.getSubIds(), 0, "");
         rentAccessoryPage.navigatePage(Companion.RentAccessoryPages.CREATE_ADD);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void selectCategory(MobileRentAccessoryCategoryModel mobileRentAccessoryCategoryModel) {
         if (this.afterCategoryPage == Companion.RentAccessoryPages.FILTER) {
             navigatePage(this.afterCategoryPage);
@@ -284,7 +277,7 @@ public final class RentAccessoryPage extends MobilePage {
         btnAdd.setVisibility(page == Companion.RentAccessoryPages.CREATE_ADD ? 4 : 0);
     }
 
-    @Override // ru.mrlargha.feature.mobile.presentation.MobilePage
+    @Override
     public void hidePage() {
         super.hidePage();
         FrameLayout root = this.binding.getRoot();
@@ -292,14 +285,14 @@ public final class RentAccessoryPage extends MobilePage {
         root.setVisibility(8);
     }
 
-    @Override // ru.mrlargha.feature.mobile.presentation.MobilePage, ru.mrlargha.feature.mobile.presentation.MobileController
+    @Override
     public void removePage() {
         super.removePage();
         sendFrontendMessage(MobilePHoneSendSubIds.RENT_ACCESSORY_CLOSE.getSubIds(), 0, "");
         Log.d("TAG", "removePage: ");
     }
 
-    @Override // ru.mrlargha.feature.mobile.presentation.MobilePage, ru.mrlargha.feature.mobile.presentation.MobileController
+    @Override
     public void renderPage() {
         super.renderPage();
         getMobilePhone().getBinding().phoneBackground.setBackgroundResource(R.drawable.mobile_rent_accessory_bg);
@@ -308,29 +301,23 @@ public final class RentAccessoryPage extends MobilePage {
         root.setVisibility(0);
     }
 
-    /* compiled from: RentAccessoryPage.kt */
     @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0004\b\u0086\u0003\u0018\u00002\u00020\u0001:\u0001\u0004B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003¨\u0006\u0005"}, d2 = {"Lru/mrlargha/feature/mobile/presentation/page/rent_accessory/RentAccessoryPage$Companion;", "", "<init>", "()V", "RentAccessoryPages", "mobile"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
-        /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-        /* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-        /* compiled from: RentAccessoryPage.kt */
         @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\b\b\b\u0086\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003j\u0002\b\u0004j\u0002\b\u0005j\u0002\b\u0006j\u0002\b\u0007j\u0002\b\b¨\u0006\t"}, d2 = {"Lru/mrlargha/feature/mobile/presentation/page/rent_accessory/RentAccessoryPage$Companion$RentAccessoryPages;", "", "<init>", "(Ljava/lang/String;I)V", "MAIN", "CREATE_ADD", "FILTER", "NOT_DATA", "CATEGORIES", "mobile"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes6.dex */
         public static final class RentAccessoryPages {
-            private static final /* synthetic */ EnumEntries $ENTRIES;
-            private static final /* synthetic */ RentAccessoryPages[] $VALUES;
+            private static final EnumEntries $ENTRIES;
+            private static final RentAccessoryPages[] $VALUES;
             public static final RentAccessoryPages MAIN = new RentAccessoryPages("MAIN", 0);
             public static final RentAccessoryPages CREATE_ADD = new RentAccessoryPages("CREATE_ADD", 1);
             public static final RentAccessoryPages FILTER = new RentAccessoryPages("FILTER", 2);
             public static final RentAccessoryPages NOT_DATA = new RentAccessoryPages("NOT_DATA", 3);
             public static final RentAccessoryPages CATEGORIES = new RentAccessoryPages("CATEGORIES", 4);
 
-            private static final /* synthetic */ RentAccessoryPages[] $values() {
+            private static final RentAccessoryPages[] $values() {
                 return new RentAccessoryPages[]{MAIN, CREATE_ADD, FILTER, NOT_DATA, CATEGORIES};
             }
 

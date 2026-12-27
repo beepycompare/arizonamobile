@@ -29,7 +29,6 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
-/* loaded from: classes2.dex */
 public class Motion implements TypedValues {
     static final int BOUNCE = 4;
     private static final boolean DEBUG = false;
@@ -101,12 +100,12 @@ public class Motion implements TypedValues {
     void endTrigger(boolean z) {
     }
 
-    @Override // androidx.constraintlayout.core.motion.utils.TypedValues
+    @Override
     public int getId(String str) {
         return 0;
     }
 
-    @Override // androidx.constraintlayout.core.motion.utils.TypedValues
+    @Override
     public boolean setValue(int i, boolean z) {
         return false;
     }
@@ -271,8 +270,7 @@ public class Motion implements TypedValues {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public double[] getPos(double d) {
+    double[] getPos(double d) {
         this.mSpline[0].getPos(d, this.mInterpolateData);
         CurveFit curveFit = this.mArcSpline;
         if (curveFit != null) {
@@ -574,7 +572,6 @@ public class Motion implements TypedValues {
         this.mPathMotionArc = i;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public void setup(int i, int i2, float f, long j) {
         ArrayList arrayList;
         int i3;
@@ -978,16 +975,16 @@ public class Motion implements TypedValues {
             return null;
         }
         final Easing interpolator = Easing.getInterpolator(str);
-        return new DifferentialInterpolator() { // from class: androidx.constraintlayout.core.motion.Motion.1
+        return new DifferentialInterpolator() {
             float mX;
 
-            @Override // androidx.constraintlayout.core.motion.utils.DifferentialInterpolator
+            @Override
             public float getInterpolation(float f) {
                 this.mX = f;
                 return (float) Easing.this.get(f);
             }
 
-            @Override // androidx.constraintlayout.core.motion.utils.DifferentialInterpolator
+            @Override
             public float getVelocity() {
                 return (float) Easing.this.getDiff(this.mX);
             }
@@ -1352,7 +1349,7 @@ public class Motion implements TypedValues {
         return i2;
     }
 
-    @Override // androidx.constraintlayout.core.motion.utils.TypedValues
+    @Override
     public boolean setValue(int i, int i2) {
         if (i == 509) {
             setPathMotionArc(i2);
@@ -1365,7 +1362,7 @@ public class Motion implements TypedValues {
         }
     }
 
-    @Override // androidx.constraintlayout.core.motion.utils.TypedValues
+    @Override
     public boolean setValue(int i, float f) {
         if (602 == i) {
             this.mQuantizeMotionPhase = f;
@@ -1378,7 +1375,7 @@ public class Motion implements TypedValues {
         }
     }
 
-    @Override // androidx.constraintlayout.core.motion.utils.TypedValues
+    @Override
     public boolean setValue(int i, String str) {
         if (705 == i || 611 == i) {
             this.mQuantizeMotionInterpolator = getInterpolator(-1, str, 0);

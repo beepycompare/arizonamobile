@@ -9,14 +9,13 @@ import androidx.coordinatorlayout.widget.CoordinatorLayout;
 import com.google.android.material.expandable.ExpandableWidget;
 import java.util.List;
 @Deprecated
-/* loaded from: classes4.dex */
 public abstract class ExpandableBehavior extends CoordinatorLayout.Behavior<View> {
     private static final int STATE_COLLAPSED = 2;
     private static final int STATE_EXPANDED = 1;
     private static final int STATE_UNINITIALIZED = 0;
     private int currentState;
 
-    @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
+    @Override
     public abstract boolean layoutDependsOn(CoordinatorLayout coordinatorLayout, View view, View view2);
 
     protected abstract boolean onExpandedStateChange(View view, View view2, boolean z, boolean z2);
@@ -30,7 +29,7 @@ public abstract class ExpandableBehavior extends CoordinatorLayout.Behavior<View
         this.currentState = 0;
     }
 
-    @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
+    @Override
     public boolean onLayoutChild(CoordinatorLayout coordinatorLayout, final View view, int i) {
         final ExpandableWidget findExpandableWidget;
         if (view.isLaidOut() || (findExpandableWidget = findExpandableWidget(coordinatorLayout, view)) == null || !didStateChange(findExpandableWidget.isExpanded())) {
@@ -38,8 +37,8 @@ public abstract class ExpandableBehavior extends CoordinatorLayout.Behavior<View
         }
         final int i2 = findExpandableWidget.isExpanded() ? 1 : 2;
         this.currentState = i2;
-        view.getViewTreeObserver().addOnPreDrawListener(new ViewTreeObserver.OnPreDrawListener() { // from class: com.google.android.material.transformation.ExpandableBehavior.1
-            @Override // android.view.ViewTreeObserver.OnPreDrawListener
+        view.getViewTreeObserver().addOnPreDrawListener(new ViewTreeObserver.OnPreDrawListener() {
+            @Override
             public boolean onPreDraw() {
                 view.getViewTreeObserver().removeOnPreDrawListener(this);
                 if (ExpandableBehavior.this.currentState == i2) {
@@ -53,7 +52,7 @@ public abstract class ExpandableBehavior extends CoordinatorLayout.Behavior<View
         return false;
     }
 
-    @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
+    @Override
     public boolean onDependentViewChanged(CoordinatorLayout coordinatorLayout, View view, View view2) {
         ExpandableWidget expandableWidget = (ExpandableWidget) view2;
         if (didStateChange(expandableWidget.isExpanded())) {

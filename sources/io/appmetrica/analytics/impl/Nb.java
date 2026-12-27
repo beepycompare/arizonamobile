@@ -2,33 +2,29 @@ package io.appmetrica.analytics.impl;
 
 import io.appmetrica.analytics.coreapi.internal.data.Converter;
 import io.appmetrica.analytics.protobuf.nano.MessageNano;
-/* loaded from: classes5.dex */
 public final class Nb implements Converter {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final C0449nd f687a;
+    public final C0450nd f686a;
 
     public Nb() {
-        this(new C0449nd(new C0641uo()));
+        this(new C0450nd(new C0642uo()));
     }
 
-    @Override // io.appmetrica.analytics.coreapi.internal.data.Converter
-    /* renamed from: a */
-    public final byte[] fromModel(C0615to c0615to) {
-        return MessageNano.toByteArray((MessageNano) this.f687a.f1119a.fromModel(c0615to));
+    @Override
+    public final byte[] fromModel(C0616to c0616to) {
+        return MessageNano.toByteArray((MessageNano) this.f686a.f1118a.fromModel(c0616to));
     }
 
-    @Override // io.appmetrica.analytics.coreapi.internal.data.Converter
+    @Override
     public final Object toModel(Object obj) {
         byte[] bArr = (byte[]) obj;
         throw new UnsupportedOperationException();
     }
 
-    public Nb(C0449nd c0449nd) {
-        this.f687a = c0449nd;
+    public Nb(C0450nd c0450nd) {
+        this.f686a = c0450nd;
     }
 
-    public final C0615to a(byte[] bArr) {
+    public final C0616to a(byte[] bArr) {
         throw new UnsupportedOperationException();
     }
 }

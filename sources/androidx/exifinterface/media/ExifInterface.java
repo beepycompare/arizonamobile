@@ -22,10 +22,8 @@ import com.google.common.base.Ascii;
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
 import io.appmetrica.analytics.coreutils.internal.StringUtils;
 import java.io.BufferedInputStream;
-import java.io.BufferedOutputStream;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
-import java.io.Closeable;
 import java.io.DataInput;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
@@ -33,8 +31,6 @@ import java.io.EOFException;
 import java.io.File;
 import java.io.FileDescriptor;
 import java.io.FileInputStream;
-import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
 import java.io.FilterOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -52,7 +48,6 @@ import java.util.Collections;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -63,7 +58,6 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.zip.CRC32;
 import okhttp3.internal.ws.WebSocketProtocol;
-/* loaded from: classes2.dex */
 public class ExifInterface {
     public static final short ALTITUDE_ABOVE_SEA_LEVEL = 0;
     public static final short ALTITUDE_BELOW_SEA_LEVEL = 1;
@@ -541,12 +535,10 @@ public class ExifInterface {
     private static final byte[] EXIF_ASCII_PREFIX = {65, 83, 67, 73, 73, 0, 0, 0};
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes2.dex */
     public @interface ExifStreamType {
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes2.dex */
     public @interface IfdType {
     }
 
@@ -632,9 +624,7 @@ public class ExifInterface {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class Rational {
+    static class Rational {
         public final long denominator;
         public final long numerator;
 
@@ -690,9 +680,7 @@ public class ExifInterface {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class ExifAttribute {
+    private static class ExifAttribute {
         public static final long BYTES_OFFSET_UNKNOWN = -1;
         public final byte[] bytes;
         public final long bytesOffset;
@@ -795,204 +783,16 @@ public class ExifInterface {
             return "(" + ExifInterface.IFD_FORMAT_NAMES[this.format] + ", data length:" + this.bytes.length + ")";
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        /* JADX WARN: Not initialized variable reg: 4, insn: 0x0164: MOVE  (r3 I:??[OBJECT, ARRAY]) = (r4 I:??[OBJECT, ARRAY]), block:B:99:0x0163 */
-        /* JADX WARN: Removed duplicated region for block: B:114:0x0167 A[EXC_TOP_SPLITTER, SYNTHETIC] */
-        /* JADX WARN: Type inference failed for: r13v16, types: [int[]] */
-        /* JADX WARN: Type inference failed for: r13v18, types: [long[]] */
-        /* JADX WARN: Type inference failed for: r13v20, types: [androidx.exifinterface.media.ExifInterface$Rational[]] */
-        /* JADX WARN: Type inference failed for: r13v22, types: [int[]] */
-        /* JADX WARN: Type inference failed for: r13v24, types: [int[]] */
-        /* JADX WARN: Type inference failed for: r13v26, types: [androidx.exifinterface.media.ExifInterface$Rational[]] */
-        /* JADX WARN: Type inference failed for: r13v28, types: [double[]] */
-        /* JADX WARN: Type inference failed for: r13v31, types: [double[]] */
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        Object getValue(ByteOrder byteOrder) {
-            Throwable th;
-            IOException iOException;
-            ByteOrderedDataInputStream byteOrderedDataInputStream;
-            ByteOrderedDataInputStream byteOrderedDataInputStream2;
-            byte b;
-            byte b2;
-            String str;
-            ByteOrderedDataInputStream byteOrderedDataInputStream3 = null;
-            try {
-                try {
-                    byteOrderedDataInputStream = new ByteOrderedDataInputStream(this.bytes);
-                    try {
-                        byteOrderedDataInputStream.setByteOrder(byteOrder);
-                        int i = 0;
-                        switch (this.format) {
-                            case 1:
-                            case 6:
-                                byte[] bArr = this.bytes;
-                                if (bArr.length == 1 && (b = bArr[0]) >= 0 && b <= 1) {
-                                    str = new String(new char[]{(char) (this.bytes[0] + 48)});
-                                    break;
-                                } else {
-                                    str = new String(this.bytes, ExifInterface.ASCII);
-                                    break;
-                                }
-                            case 2:
-                            case 7:
-                                if (this.numberOfComponents >= ExifInterface.EXIF_ASCII_PREFIX.length) {
-                                    int i2 = 0;
-                                    while (true) {
-                                        if (i2 >= ExifInterface.EXIF_ASCII_PREFIX.length) {
-                                            i = ExifInterface.EXIF_ASCII_PREFIX.length;
-                                        } else if (this.bytes[i2] == ExifInterface.EXIF_ASCII_PREFIX[i2]) {
-                                            i2++;
-                                        }
-                                    }
-                                }
-                                StringBuilder sb = new StringBuilder();
-                                while (i < this.numberOfComponents && (b2 = this.bytes[i]) != 0) {
-                                    if (b2 >= 32) {
-                                        sb.append((char) b2);
-                                    } else {
-                                        sb.append('?');
-                                    }
-                                    i++;
-                                }
-                                String sb2 = sb.toString();
-                                try {
-                                    byteOrderedDataInputStream.close();
-                                    return sb2;
-                                } catch (IOException e) {
-                                    Log.e(ExifInterface.TAG, "IOException occurred while closing InputStream", e);
-                                    return sb2;
-                                }
-                            case 3:
-                                ?? r13 = new int[this.numberOfComponents];
-                                while (true) {
-                                    str = r13;
-                                    if (i < this.numberOfComponents) {
-                                        r13[i] = byteOrderedDataInputStream.readUnsignedShort();
-                                        i++;
-                                    }
-                                }
-                                break;
-                            case 4:
-                                ?? r132 = new long[this.numberOfComponents];
-                                while (true) {
-                                    str = r132;
-                                    if (i < this.numberOfComponents) {
-                                        r132[i] = byteOrderedDataInputStream.readUnsignedInt();
-                                        i++;
-                                    }
-                                }
-                                break;
-                            case 5:
-                                ?? r133 = new Rational[this.numberOfComponents];
-                                while (true) {
-                                    str = r133;
-                                    if (i < this.numberOfComponents) {
-                                        r133[i] = new Rational(byteOrderedDataInputStream.readUnsignedInt(), byteOrderedDataInputStream.readUnsignedInt());
-                                        i++;
-                                    }
-                                }
-                                break;
-                            case 8:
-                                ?? r134 = new int[this.numberOfComponents];
-                                while (true) {
-                                    str = r134;
-                                    if (i < this.numberOfComponents) {
-                                        r134[i] = byteOrderedDataInputStream.readShort();
-                                        i++;
-                                    }
-                                }
-                                break;
-                            case 9:
-                                ?? r135 = new int[this.numberOfComponents];
-                                while (true) {
-                                    str = r135;
-                                    if (i < this.numberOfComponents) {
-                                        r135[i] = byteOrderedDataInputStream.readInt();
-                                        i++;
-                                    }
-                                }
-                                break;
-                            case 10:
-                                ?? r136 = new Rational[this.numberOfComponents];
-                                while (true) {
-                                    str = r136;
-                                    if (i < this.numberOfComponents) {
-                                        r136[i] = new Rational(byteOrderedDataInputStream.readInt(), byteOrderedDataInputStream.readInt());
-                                        i++;
-                                    }
-                                }
-                                break;
-                            case 11:
-                                ?? r137 = new double[this.numberOfComponents];
-                                while (true) {
-                                    str = r137;
-                                    if (i < this.numberOfComponents) {
-                                        r137[i] = byteOrderedDataInputStream.readFloat();
-                                        i++;
-                                    }
-                                }
-                                break;
-                            case 12:
-                                ?? r138 = new double[this.numberOfComponents];
-                                while (true) {
-                                    str = r138;
-                                    if (i < this.numberOfComponents) {
-                                        r138[i] = byteOrderedDataInputStream.readDouble();
-                                        i++;
-                                    }
-                                }
-                                break;
-                            default:
-                                try {
-                                    byteOrderedDataInputStream.close();
-                                    return null;
-                                } catch (IOException e2) {
-                                    Log.e(ExifInterface.TAG, "IOException occurred while closing InputStream", e2);
-                                    return null;
-                                }
-                        }
-                        try {
-                            byteOrderedDataInputStream.close();
-                            return str;
-                        } catch (IOException e3) {
-                            Log.e(ExifInterface.TAG, "IOException occurred while closing InputStream", e3);
-                            return str;
-                        }
-                    } catch (IOException e4) {
-                        iOException = e4;
-                        Log.w(ExifInterface.TAG, "IOException occurred during reading a value", iOException);
-                        if (byteOrderedDataInputStream != null) {
-                            try {
-                                byteOrderedDataInputStream.close();
-                            } catch (IOException e5) {
-                                Log.e(ExifInterface.TAG, "IOException occurred while closing InputStream", e5);
-                            }
-                        }
-                        return null;
-                    }
-                } catch (Throwable th2) {
-                    th = th2;
-                    byteOrderedDataInputStream3 = byteOrderedDataInputStream2;
-                    if (byteOrderedDataInputStream3 != null) {
-                        try {
-                            byteOrderedDataInputStream3.close();
-                        } catch (IOException e6) {
-                            Log.e(ExifInterface.TAG, "IOException occurred while closing InputStream", e6);
-                        }
-                    }
-                    throw th;
-                }
-            } catch (IOException e7) {
-                iOException = e7;
-                byteOrderedDataInputStream = null;
-            } catch (Throwable th3) {
-                th = th3;
-                if (byteOrderedDataInputStream3 != null) {
-                }
-                throw th;
-            }
+        java.lang.Object getValue(java.nio.ByteOrder r13) {
+            /*
+                Method dump skipped, instructions count: 398
+                To view this dump add '--comments-level debug' option
+            */
+            throw new UnsupportedOperationException("Method not decompiled: androidx.exifinterface.media.ExifInterface.ExifAttribute.getValue(java.nio.ByteOrder):java.lang.Object");
         }
 
         public double getDoubleValue(ByteOrder byteOrder) {
@@ -1119,9 +919,7 @@ public class ExifInterface {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class ExifTag {
+    private static class ExifTag {
         public final String name;
         public final int number;
         public final int primaryFormat;
@@ -1878,218 +1676,16 @@ public class ExifInterface {
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:66:0x00e9 A[Catch: all -> 0x0112, Exception -> 0x0116, TryCatch #19 {Exception -> 0x0116, all -> 0x0112, blocks: (B:64:0x00e5, B:66:0x00e9, B:69:0x0101, B:68:0x00f2), top: B:129:0x00e5 }] */
-    /* JADX WARN: Removed duplicated region for block: B:68:0x00f2 A[Catch: all -> 0x0112, Exception -> 0x0116, TryCatch #19 {Exception -> 0x0116, all -> 0x0112, blocks: (B:64:0x00e5, B:66:0x00e9, B:69:0x0101, B:68:0x00f2), top: B:129:0x00e5 }] */
-    /* JADX WARN: Removed duplicated region for block: B:89:0x0147  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public void saveAttributes() throws IOException {
-        FileOutputStream fileOutputStream;
-        FileInputStream fileInputStream;
-        BufferedOutputStream bufferedOutputStream;
-        BufferedInputStream bufferedInputStream;
-        Exception exc;
-        FileOutputStream fileOutputStream2;
-        FileInputStream fileInputStream2;
-        FileOutputStream fileOutputStream3;
-        FileInputStream fileInputStream3;
-        if (!isSupportedFormatForSavingAttributes(this.mMimeType)) {
-            throw new IOException("ExifInterface only supports saving attributes for JPEG, PNG, and WebP formats.");
-        }
-        if (this.mSeekableFileDescriptor == null && this.mFilename == null) {
-            throw new IOException("ExifInterface does not support saving attributes for the current input.");
-        }
-        if (this.mHasThumbnail && this.mHasThumbnailStrips && !this.mAreThumbnailStripsConsecutive) {
-            throw new IOException("ExifInterface does not support saving attributes when the image file has non-consecutive thumbnail strips");
-        }
-        boolean z = true;
-        this.mModified = true;
-        this.mThumbnailBytes = getThumbnail();
-        FileInputStream fileInputStream4 = null;
-        try {
-            File createTempFile = File.createTempFile("temp", "tmp");
-            if (this.mFilename != null) {
-                fileInputStream = new FileInputStream(this.mFilename);
-            } else {
-                Os.lseek(this.mSeekableFileDescriptor, 0L, OsConstants.SEEK_SET);
-                fileInputStream = new FileInputStream(this.mSeekableFileDescriptor);
-            }
-            try {
-                fileOutputStream = new FileOutputStream(createTempFile);
-                try {
-                    ExifInterfaceUtils.copy(fileInputStream, fileOutputStream);
-                    ExifInterfaceUtils.closeQuietly(fileInputStream);
-                    ExifInterfaceUtils.closeQuietly(fileOutputStream);
-                    boolean z2 = false;
-                    try {
-                        try {
-                            try {
-                                fileInputStream3 = new FileInputStream(createTempFile);
-                                try {
-                                    if (this.mFilename != null) {
-                                        fileOutputStream2 = new FileOutputStream(this.mFilename);
-                                    } else {
-                                        Os.lseek(this.mSeekableFileDescriptor, 0L, OsConstants.SEEK_SET);
-                                        fileOutputStream2 = new FileOutputStream(this.mSeekableFileDescriptor);
-                                    }
-                                    try {
-                                        bufferedInputStream = new BufferedInputStream(fileInputStream3);
-                                    } catch (Exception e) {
-                                        bufferedOutputStream = null;
-                                        fileInputStream4 = fileInputStream3;
-                                        exc = e;
-                                        bufferedInputStream = null;
-                                    }
-                                } catch (Exception e2) {
-                                    e = e2;
-                                    bufferedInputStream = null;
-                                    bufferedOutputStream = null;
-                                    fileInputStream4 = fileInputStream3;
-                                    exc = e;
-                                    fileOutputStream2 = bufferedOutputStream;
-                                    try {
-                                        fileInputStream2 = new FileInputStream(createTempFile);
-                                        try {
-                                            if (this.mFilename == null) {
-                                                fileOutputStream3 = new FileOutputStream(this.mFilename);
-                                            } else {
-                                                Os.lseek(this.mSeekableFileDescriptor, 0L, OsConstants.SEEK_SET);
-                                                fileOutputStream3 = new FileOutputStream(this.mSeekableFileDescriptor);
-                                            }
-                                            fileOutputStream2 = fileOutputStream3;
-                                            ExifInterfaceUtils.copy(fileInputStream2, fileOutputStream2);
-                                            ExifInterfaceUtils.closeQuietly(fileInputStream2);
-                                            ExifInterfaceUtils.closeQuietly(fileOutputStream2);
-                                            throw new IOException("Failed to save new file", exc);
-                                        } catch (Exception e3) {
-                                            e = e3;
-                                            fileInputStream4 = fileInputStream2;
-                                            try {
-                                                throw new IOException("Failed to save new file. Original file is stored in " + createTempFile.getAbsolutePath(), e);
-                                            } catch (Throwable th) {
-                                                th = th;
-                                                try {
-                                                    ExifInterfaceUtils.closeQuietly(fileInputStream4);
-                                                    ExifInterfaceUtils.closeQuietly(fileOutputStream2);
-                                                    throw th;
-                                                } catch (Throwable th2) {
-                                                    th = th2;
-                                                    z2 = z;
-                                                    fileInputStream4 = bufferedInputStream;
-                                                    ExifInterfaceUtils.closeQuietly(fileInputStream4);
-                                                    ExifInterfaceUtils.closeQuietly(bufferedOutputStream);
-                                                    if (!z2) {
-                                                    }
-                                                    throw th;
-                                                }
-                                            }
-                                        } catch (Throwable th3) {
-                                            th = th3;
-                                            z = false;
-                                            fileInputStream4 = fileInputStream2;
-                                            ExifInterfaceUtils.closeQuietly(fileInputStream4);
-                                            ExifInterfaceUtils.closeQuietly(fileOutputStream2);
-                                            throw th;
-                                        }
-                                    } catch (Exception e4) {
-                                        e = e4;
-                                    } catch (Throwable th4) {
-                                        th = th4;
-                                        z = false;
-                                    }
-                                }
-                            } catch (Exception e5) {
-                                e = e5;
-                                bufferedInputStream = null;
-                                bufferedOutputStream = null;
-                            }
-                        } catch (Throwable th5) {
-                            th = th5;
-                            bufferedOutputStream = null;
-                            ExifInterfaceUtils.closeQuietly(fileInputStream4);
-                            ExifInterfaceUtils.closeQuietly(bufferedOutputStream);
-                            if (!z2) {
-                                createTempFile.delete();
-                            }
-                            throw th;
-                        }
-                    } catch (Throwable th6) {
-                        th = th6;
-                    }
-                    try {
-                        bufferedOutputStream = new BufferedOutputStream(fileOutputStream2);
-                        try {
-                            int i = this.mMimeType;
-                            if (i == 4) {
-                                saveJpegAttributes(bufferedInputStream, bufferedOutputStream);
-                            } else if (i == 13) {
-                                savePngAttributes(bufferedInputStream, bufferedOutputStream);
-                            } else if (i == 14) {
-                                saveWebpAttributes(bufferedInputStream, bufferedOutputStream);
-                            }
-                            ExifInterfaceUtils.closeQuietly(bufferedInputStream);
-                            ExifInterfaceUtils.closeQuietly(bufferedOutputStream);
-                            createTempFile.delete();
-                            this.mThumbnailBytes = null;
-                        } catch (Exception e6) {
-                            exc = e6;
-                            fileInputStream4 = fileInputStream3;
-                            fileInputStream2 = new FileInputStream(createTempFile);
-                            if (this.mFilename == null) {
-                            }
-                            fileOutputStream2 = fileOutputStream3;
-                            ExifInterfaceUtils.copy(fileInputStream2, fileOutputStream2);
-                            ExifInterfaceUtils.closeQuietly(fileInputStream2);
-                            ExifInterfaceUtils.closeQuietly(fileOutputStream2);
-                            throw new IOException("Failed to save new file", exc);
-                        }
-                    } catch (Exception e7) {
-                        bufferedOutputStream = null;
-                        fileInputStream4 = fileInputStream3;
-                        exc = e7;
-                    } catch (Throwable th7) {
-                        th = th7;
-                        bufferedOutputStream = null;
-                        fileInputStream4 = bufferedInputStream;
-                        ExifInterfaceUtils.closeQuietly(fileInputStream4);
-                        ExifInterfaceUtils.closeQuietly(bufferedOutputStream);
-                        if (!z2) {
-                        }
-                        throw th;
-                    }
-                } catch (Exception e8) {
-                    e = e8;
-                    fileInputStream4 = fileInputStream;
-                    try {
-                        throw new IOException("Failed to copy original file to temp file", e);
-                    } catch (Throwable th8) {
-                        th = th8;
-                        ExifInterfaceUtils.closeQuietly(fileInputStream4);
-                        ExifInterfaceUtils.closeQuietly(fileOutputStream);
-                        throw th;
-                    }
-                } catch (Throwable th9) {
-                    th = th9;
-                    fileInputStream4 = fileInputStream;
-                    ExifInterfaceUtils.closeQuietly(fileInputStream4);
-                    ExifInterfaceUtils.closeQuietly(fileOutputStream);
-                    throw th;
-                }
-            } catch (Exception e9) {
-                e = e9;
-                fileOutputStream = null;
-            } catch (Throwable th10) {
-                th = th10;
-                fileOutputStream = null;
-            }
-        } catch (Exception e10) {
-            e = e10;
-            fileOutputStream = null;
-        } catch (Throwable th11) {
-            th = th11;
-            fileOutputStream = null;
-        }
+    public void saveAttributes() throws java.io.IOException {
+        /*
+            Method dump skipped, instructions count: 372
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.exifinterface.media.ExifInterface.saveAttributes():void");
     }
 
     public boolean hasThumbnail() {
@@ -2108,129 +1704,123 @@ public class ExifInterface {
         return null;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:28:0x004f A[Catch: Exception -> 0x006e, all -> 0x0091, TRY_ENTER, TRY_LEAVE, TryCatch #1 {all -> 0x0091, blocks: (B:28:0x004f, B:35:0x0070, B:36:0x0075, B:45:0x0083), top: B:56:0x000a }] */
-    /* JADX WARN: Removed duplicated region for block: B:35:0x0070 A[Catch: Exception -> 0x006e, all -> 0x0091, TRY_ENTER, TryCatch #1 {all -> 0x0091, blocks: (B:28:0x004f, B:35:0x0070, B:36:0x0075, B:45:0x0083), top: B:56:0x000a }] */
-    /* JADX WARN: Removed duplicated region for block: B:48:0x008d  */
-    /* JADX WARN: Removed duplicated region for block: B:54:0x0098  */
-    /* JADX WARN: Type inference failed for: r1v1, types: [byte[]] */
-    /* JADX WARN: Type inference failed for: r1v11 */
-    /* JADX WARN: Type inference failed for: r1v12 */
-    /* JADX WARN: Type inference failed for: r1v16 */
-    /* JADX WARN: Type inference failed for: r1v2 */
-    /* JADX WARN: Type inference failed for: r1v3 */
-    /* JADX WARN: Type inference failed for: r1v4, types: [java.io.Closeable] */
-    /* JADX WARN: Type inference failed for: r1v5, types: [android.content.res.AssetManager$AssetInputStream, java.io.Closeable, java.io.InputStream] */
-    /* JADX WARN: Type inference failed for: r1v6, types: [java.io.Closeable, java.io.InputStream] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
     public byte[] getThumbnailBytes() {
-        FileDescriptor fileDescriptor;
-        FileDescriptor fileDescriptor2;
-        FileInputStream fileInputStream;
-        Closeable closeable = null;
-        if (!this.mHasThumbnail) {
-            return null;
-        }
-        ?? r1 = this.mThumbnailBytes;
-        try {
-            if (r1 != 0) {
-                return r1;
-            }
-            try {
-                r1 = this.mAssetInputStream;
-                try {
-                    if (r1 != 0) {
-                        try {
-                            if (!r1.markSupported()) {
-                                Log.d(TAG, "Cannot read thumbnail from inputstream without mark/reset support");
-                                ExifInterfaceUtils.closeQuietly(r1);
-                                return null;
-                            }
-                            r1.reset();
-                            fileInputStream = r1;
-                        } catch (Exception e) {
-                            e = e;
-                            fileDescriptor2 = null;
-                            Log.d(TAG, "Encountered exception while getting thumbnail", e);
-                            ExifInterfaceUtils.closeQuietly(r1);
-                            if (fileDescriptor2 != null) {
-                            }
-                            return null;
-                        } catch (Throwable th) {
-                            th = th;
-                            fileDescriptor = null;
-                            closeable = r1;
-                            ExifInterfaceUtils.closeQuietly(closeable);
-                            if (fileDescriptor != null) {
-                                ExifInterfaceUtils.closeFileDescriptor(fileDescriptor);
-                            }
-                            throw th;
-                        }
-                    } else if (this.mFilename == null) {
-                        FileDescriptor dup = Os.dup(this.mSeekableFileDescriptor);
-                        try {
-                            Os.lseek(dup, 0L, OsConstants.SEEK_SET);
-                            fileDescriptor2 = dup;
-                            r1 = new FileInputStream(dup);
-                            if (r1 == 0) {
-                                ByteOrderedDataInputStream byteOrderedDataInputStream = new ByteOrderedDataInputStream((InputStream) r1);
-                                byteOrderedDataInputStream.skipFully(this.mThumbnailOffset + this.mOffsetToExifData);
-                                byte[] bArr = new byte[this.mThumbnailLength];
-                                byteOrderedDataInputStream.readFully(bArr);
-                                this.mThumbnailBytes = bArr;
-                                ExifInterfaceUtils.closeQuietly(r1);
-                                if (fileDescriptor2 != null) {
-                                    ExifInterfaceUtils.closeFileDescriptor(fileDescriptor2);
-                                }
-                                return bArr;
-                            }
-                            throw new FileNotFoundException();
-                        } catch (Exception e2) {
-                            e = e2;
-                            fileDescriptor2 = dup;
-                            r1 = 0;
-                            Log.d(TAG, "Encountered exception while getting thumbnail", e);
-                            ExifInterfaceUtils.closeQuietly(r1);
-                            if (fileDescriptor2 != null) {
-                            }
-                            return null;
-                        } catch (Throwable th2) {
-                            th = th2;
-                            fileDescriptor = dup;
-                            ExifInterfaceUtils.closeQuietly(closeable);
-                            if (fileDescriptor != null) {
-                            }
-                            throw th;
-                        }
-                    } else {
-                        fileInputStream = new FileInputStream(this.mFilename);
-                    }
-                    if (r1 == 0) {
-                    }
-                } catch (Exception e3) {
-                    e = e3;
-                    Log.d(TAG, "Encountered exception while getting thumbnail", e);
-                    ExifInterfaceUtils.closeQuietly(r1);
-                    if (fileDescriptor2 != null) {
-                        ExifInterfaceUtils.closeFileDescriptor(fileDescriptor2);
-                    }
-                    return null;
-                }
-                fileDescriptor2 = null;
-                r1 = fileInputStream;
-            } catch (Exception e4) {
-                e = e4;
-                r1 = 0;
-                fileDescriptor2 = null;
-            } catch (Throwable th3) {
-                th = th3;
-                fileDescriptor = null;
-            }
-        } catch (Throwable th4) {
-            th = th4;
-        }
+        /*
+            r8 = this;
+            java.lang.String r0 = "ExifInterface"
+            boolean r1 = r8.mHasThumbnail
+            r2 = 0
+            if (r1 != 0) goto L8
+            return r2
+        L8:
+            byte[] r1 = r8.mThumbnailBytes
+            if (r1 == 0) goto Ld
+            return r1
+        Ld:
+            android.content.res.AssetManager$AssetInputStream r1 = r8.mAssetInputStream     // Catch: java.lang.Throwable -> L7d java.lang.Exception -> L80
+            if (r1 == 0) goto L2c
+            boolean r3 = r1.markSupported()     // Catch: java.lang.Throwable -> L25 java.lang.Exception -> L29
+            if (r3 == 0) goto L1c
+            r1.reset()     // Catch: java.lang.Throwable -> L25 java.lang.Exception -> L29
+        L1a:
+            r3 = r2
+            goto L4d
+        L1c:
+            java.lang.String r8 = "Cannot read thumbnail from inputstream without mark/reset support"
+            android.util.Log.d(r0, r8)     // Catch: java.lang.Throwable -> L25 java.lang.Exception -> L29
+            androidx.exifinterface.media.ExifInterfaceUtils.closeQuietly(r1)
+            return r2
+        L25:
+            r8 = move-exception
+            r3 = r2
+            goto L92
+        L29:
+            r8 = move-exception
+            r3 = r2
+            goto L83
+        L2c:
+            java.lang.String r1 = r8.mFilename     // Catch: java.lang.Throwable -> L7d java.lang.Exception -> L80
+            if (r1 == 0) goto L38
+            java.io.FileInputStream r1 = new java.io.FileInputStream     // Catch: java.lang.Throwable -> L7d java.lang.Exception -> L80
+            java.lang.String r3 = r8.mFilename     // Catch: java.lang.Throwable -> L7d java.lang.Exception -> L80
+            r1.<init>(r3)     // Catch: java.lang.Throwable -> L7d java.lang.Exception -> L80
+            goto L1a
+        L38:
+            java.io.FileDescriptor r1 = r8.mSeekableFileDescriptor     // Catch: java.lang.Throwable -> L7d java.lang.Exception -> L80
+            java.io.FileDescriptor r1 = android.system.Os.dup(r1)     // Catch: java.lang.Throwable -> L7d java.lang.Exception -> L80
+            int r3 = android.system.OsConstants.SEEK_SET     // Catch: java.lang.Throwable -> L76 java.lang.Exception -> L79
+            r4 = 0
+            android.system.Os.lseek(r1, r4, r3)     // Catch: java.lang.Throwable -> L76 java.lang.Exception -> L79
+            java.io.FileInputStream r3 = new java.io.FileInputStream     // Catch: java.lang.Throwable -> L76 java.lang.Exception -> L79
+            r3.<init>(r1)     // Catch: java.lang.Throwable -> L76 java.lang.Exception -> L79
+            r7 = r3
+            r3 = r1
+            r1 = r7
+        L4d:
+            if (r1 == 0) goto L70
+            androidx.exifinterface.media.ExifInterface$ByteOrderedDataInputStream r4 = new androidx.exifinterface.media.ExifInterface$ByteOrderedDataInputStream     // Catch: java.lang.Exception -> L6e java.lang.Throwable -> L91
+            r4.<init>(r1)     // Catch: java.lang.Exception -> L6e java.lang.Throwable -> L91
+            int r5 = r8.mThumbnailOffset     // Catch: java.lang.Exception -> L6e java.lang.Throwable -> L91
+            int r6 = r8.mOffsetToExifData     // Catch: java.lang.Exception -> L6e java.lang.Throwable -> L91
+            int r5 = r5 + r6
+            r4.skipFully(r5)     // Catch: java.lang.Exception -> L6e java.lang.Throwable -> L91
+            int r5 = r8.mThumbnailLength     // Catch: java.lang.Exception -> L6e java.lang.Throwable -> L91
+            byte[] r5 = new byte[r5]     // Catch: java.lang.Exception -> L6e java.lang.Throwable -> L91
+            r4.readFully(r5)     // Catch: java.lang.Exception -> L6e java.lang.Throwable -> L91
+            r8.mThumbnailBytes = r5     // Catch: java.lang.Exception -> L6e java.lang.Throwable -> L91
+            androidx.exifinterface.media.ExifInterfaceUtils.closeQuietly(r1)
+            if (r3 == 0) goto L6d
+            androidx.exifinterface.media.ExifInterfaceUtils.closeFileDescriptor(r3)
+        L6d:
+            return r5
+        L6e:
+            r8 = move-exception
+            goto L83
+        L70:
+            java.io.FileNotFoundException r8 = new java.io.FileNotFoundException     // Catch: java.lang.Exception -> L6e java.lang.Throwable -> L91
+            r8.<init>()     // Catch: java.lang.Exception -> L6e java.lang.Throwable -> L91
+            throw r8     // Catch: java.lang.Exception -> L6e java.lang.Throwable -> L91
+        L76:
+            r8 = move-exception
+            r3 = r1
+            goto L93
+        L79:
+            r8 = move-exception
+            r3 = r1
+            r1 = r2
+            goto L83
+        L7d:
+            r8 = move-exception
+            r3 = r2
+            goto L93
+        L80:
+            r8 = move-exception
+            r1 = r2
+            r3 = r1
+        L83:
+            java.lang.String r4 = "Encountered exception while getting thumbnail"
+            android.util.Log.d(r0, r4, r8)     // Catch: java.lang.Throwable -> L91
+            androidx.exifinterface.media.ExifInterfaceUtils.closeQuietly(r1)
+            if (r3 == 0) goto L90
+            androidx.exifinterface.media.ExifInterfaceUtils.closeFileDescriptor(r3)
+        L90:
+            return r2
+        L91:
+            r8 = move-exception
+        L92:
+            r2 = r1
+        L93:
+            androidx.exifinterface.media.ExifInterfaceUtils.closeQuietly(r2)
+            if (r3 == 0) goto L9b
+            androidx.exifinterface.media.ExifInterfaceUtils.closeFileDescriptor(r3)
+        L9b:
+            throw r8
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.exifinterface.media.ExifInterface.getThumbnailBytes():byte[]");
     }
 
     public Bitmap getThumbnailBitmap() {
@@ -2756,116 +2346,16 @@ public class ExifInterface {
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:60:0x0168, code lost:
-        r21.setByteOrder(r20.mExifByteOrder);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:61:0x016d, code lost:
-        return;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:34:0x00b2 A[FALL_THROUGH] */
-    /* JADX WARN: Removed duplicated region for block: B:55:0x0156 A[LOOP:0: B:10:0x0035->B:55:0x0156, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:68:0x015c A[SYNTHETIC] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private void getJpegAttributes(ByteOrderedDataInputStream byteOrderedDataInputStream, int i, int i2) throws IOException {
-        byte readByte;
-        byte readByte2;
-        if (DEBUG) {
-            Log.d(TAG, "getJpegAttributes starting with: " + byteOrderedDataInputStream);
-        }
-        byteOrderedDataInputStream.setByteOrder(ByteOrder.BIG_ENDIAN);
-        if (byteOrderedDataInputStream.readByte() != -1) {
-            throw new IOException("Invalid marker: " + Integer.toHexString(readByte & 255));
-        }
-        if (byteOrderedDataInputStream.readByte() != -40) {
-            throw new IOException("Invalid marker: " + Integer.toHexString(readByte & 255));
-        }
-        int i3 = 2;
-        while (true) {
-            if (byteOrderedDataInputStream.readByte() != -1) {
-                throw new IOException("Invalid marker:" + Integer.toHexString(readByte2 & 255));
-            }
-            byte readByte3 = byteOrderedDataInputStream.readByte();
-            boolean z = DEBUG;
-            if (z) {
-                Log.d(TAG, "Found JPEG segment indicator: " + Integer.toHexString(readByte3 & 255));
-            }
-            if (readByte3 != -39 && readByte3 != -38) {
-                int readUnsignedShort = byteOrderedDataInputStream.readUnsignedShort();
-                int i4 = readUnsignedShort - 2;
-                int i5 = i3 + 4;
-                if (z) {
-                    Log.d(TAG, "JPEG segment: " + Integer.toHexString(readByte3 & 255) + " (length: " + readUnsignedShort + ")");
-                }
-                if (i4 < 0) {
-                    throw new IOException("Invalid length");
-                }
-                if (readByte3 == -31) {
-                    byte[] bArr = new byte[i4];
-                    byteOrderedDataInputStream.readFully(bArr);
-                    int i6 = i5 + i4;
-                    byte[] bArr2 = IDENTIFIER_EXIF_APP1;
-                    if (ExifInterfaceUtils.startsWith(bArr, bArr2)) {
-                        byte[] copyOfRange = Arrays.copyOfRange(bArr, bArr2.length, i4);
-                        this.mOffsetToExifData = i + i5 + bArr2.length;
-                        readExifSegment(copyOfRange, i2);
-                        setThumbnailData(new ByteOrderedDataInputStream(copyOfRange));
-                    } else {
-                        byte[] bArr3 = IDENTIFIER_XMP_APP1;
-                        if (ExifInterfaceUtils.startsWith(bArr, bArr3)) {
-                            byte[] copyOfRange2 = Arrays.copyOfRange(bArr, bArr3.length, i4);
-                            this.mXmpFromSeparateMarker = new ExifAttribute(1, copyOfRange2.length, i5 + bArr3.length, copyOfRange2);
-                            this.mFileOnDiskContainsSeparateXmpMarker = true;
-                        }
-                    }
-                    i5 = i6;
-                } else if (readByte3 == -2) {
-                    byte[] bArr4 = new byte[i4];
-                    byteOrderedDataInputStream.readFully(bArr4);
-                    if (getAttribute(TAG_USER_COMMENT) == null) {
-                        this.mAttributes[1].put(TAG_USER_COMMENT, ExifAttribute.createString(new String(bArr4, ASCII)));
-                    }
-                } else {
-                    switch (readByte3) {
-                        default:
-                            switch (readByte3) {
-                                default:
-                                    switch (readByte3) {
-                                        default:
-                                            switch (readByte3) {
-                                            }
-                                        case -55:
-                                        case -54:
-                                        case -53:
-                                            byteOrderedDataInputStream.skipFully(1);
-                                            this.mAttributes[i2].put(i2 != 4 ? TAG_IMAGE_LENGTH : TAG_THUMBNAIL_IMAGE_LENGTH, ExifAttribute.createULong(byteOrderedDataInputStream.readUnsignedShort(), this.mExifByteOrder));
-                                            this.mAttributes[i2].put(i2 != 4 ? TAG_IMAGE_WIDTH : TAG_THUMBNAIL_IMAGE_WIDTH, ExifAttribute.createULong(byteOrderedDataInputStream.readUnsignedShort(), this.mExifByteOrder));
-                                            i4 = readUnsignedShort - 7;
-                                            break;
-                                    }
-                                case -59:
-                                case -58:
-                                case -57:
-                                    break;
-                            }
-                        case -64:
-                        case -63:
-                        case -62:
-                        case -61:
-                            break;
-                    }
-                    if (i4 >= 0) {
-                        throw new IOException("Invalid length");
-                    }
-                    byteOrderedDataInputStream.skipFully(i4);
-                    i3 = i5 + i4;
-                }
-                i4 = 0;
-                if (i4 >= 0) {
-                }
-            }
-        }
+    private void getJpegAttributes(androidx.exifinterface.media.ExifInterface.ByteOrderedDataInputStream r21, int r22, int r23) throws java.io.IOException {
+        /*
+            Method dump skipped, instructions count: 486
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.exifinterface.media.ExifInterface.getJpegAttributes(androidx.exifinterface.media.ExifInterface$ByteOrderedDataInputStream, int, int):void");
     }
 
     private void getRawAttributes(SeekableByteOrderedDataInputStream seekableByteOrderedDataInputStream) throws IOException {
@@ -2945,19 +2435,19 @@ public class ExifInterface {
             MediaMetadataRetriever mediaMetadataRetriever = new MediaMetadataRetriever();
             try {
                 try {
-                    ExifInterfaceUtils.Api23Impl.setDataSource(mediaMetadataRetriever, new MediaDataSource() { // from class: androidx.exifinterface.media.ExifInterface.1
+                    ExifInterfaceUtils.Api23Impl.setDataSource(mediaMetadataRetriever, new MediaDataSource() {
                         long mPosition;
 
-                        @Override // java.io.Closeable, java.lang.AutoCloseable
+                        @Override
                         public void close() throws IOException {
                         }
 
-                        @Override // android.media.MediaDataSource
+                        @Override
                         public long getSize() throws IOException {
                             return -1L;
                         }
 
-                        @Override // android.media.MediaDataSource
+                        @Override
                         public int readAt(long j, byte[] bArr, int i2, int i3) throws IOException {
                             if (i3 == 0) {
                                 return 0;
@@ -3356,18 +2846,9 @@ public class ExifInterface {
         throw new IOException("Invalid marker");
     }
 
-    /*  JADX ERROR: JadxOverflowException in pass: RegionMakerVisitor
-        jadx.core.utils.exceptions.JadxOverflowException: Regions count limit reached
-        	at jadx.core.utils.ErrorsCounter.addError(ErrorsCounter.java:56)
-        	at jadx.core.utils.ErrorsCounter.error(ErrorsCounter.java:30)
-        	at jadx.core.dex.attributes.nodes.NotificationAttrNode.addError(NotificationAttrNode.java:18)
-        */
-    /* JADX WARN: Removed duplicated region for block: B:11:0x0047 A[ADDED_TO_REGION] */
-    /* JADX WARN: Removed duplicated region for block: B:44:0x007b A[SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x005b A[SYNTHETIC] */
-    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:25:0x0079 -> B:10:0x0045). Please submit an issue!!! */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
     private void savePngAttributes(java.io.InputStream r9, java.io.OutputStream r10) throws java.io.IOException {
         /*
@@ -3500,202 +2981,16 @@ public class ExifInterface {
         this.mFileOnDiskContainsSeparateXmpMarker = true;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:76:0x020e A[Catch: all -> 0x0221, Exception -> 0x0224, TryCatch #5 {Exception -> 0x0224, all -> 0x0221, blocks: (B:7:0x0052, B:9:0x0060, B:11:0x0074, B:12:0x0076, B:74:0x01f2, B:76:0x020e, B:77:0x0217, B:14:0x0081, B:16:0x0090, B:18:0x0098, B:20:0x009c, B:23:0x00ac, B:25:0x00b7, B:26:0x00bc, B:27:0x00be, B:31:0x00cc, B:32:0x00d1, B:33:0x00d5, B:34:0x00e1, B:36:0x00e9, B:41:0x00f9, B:43:0x0101, B:45:0x0105, B:47:0x0116, B:49:0x0126, B:64:0x0182, B:66:0x018e, B:67:0x0195, B:69:0x01cf, B:73:0x01e9, B:70:0x01db, B:72:0x01e3, B:50:0x013a, B:51:0x0141, B:52:0x0142, B:54:0x014c, B:56:0x0152, B:60:0x016b, B:61:0x0173, B:62:0x017a), top: B:96:0x0052 }] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private void saveWebpAttributes(InputStream inputStream, OutputStream outputStream) throws IOException {
-        ByteArrayOutputStream byteArrayOutputStream;
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int writeExifSegment;
-        boolean z;
-        if (DEBUG) {
-            Log.d(TAG, "saveWebpAttributes starting with (inputStream: " + inputStream + ", outputStream: " + outputStream + ")");
-        }
-        ByteOrderedDataInputStream byteOrderedDataInputStream = new ByteOrderedDataInputStream(inputStream, ByteOrder.LITTLE_ENDIAN);
-        ByteOrderedDataOutputStream byteOrderedDataOutputStream = new ByteOrderedDataOutputStream(outputStream, ByteOrder.LITTLE_ENDIAN);
-        byte[] bArr = WEBP_SIGNATURE_1;
-        ExifInterfaceUtils.copy(byteOrderedDataInputStream, byteOrderedDataOutputStream, bArr.length);
-        int readInt = byteOrderedDataInputStream.readInt();
-        byte[] bArr2 = WEBP_SIGNATURE_2;
-        byteOrderedDataInputStream.skipFully(bArr2.length);
-        ByteArrayOutputStream byteArrayOutputStream2 = null;
-        try {
-            try {
-                byteArrayOutputStream = new ByteArrayOutputStream();
-            } catch (Exception e) {
-                e = e;
-            }
-        } catch (Throwable th) {
-            th = th;
-        }
-        try {
-            ByteOrderedDataOutputStream byteOrderedDataOutputStream2 = new ByteOrderedDataOutputStream(byteArrayOutputStream, ByteOrder.LITTLE_ENDIAN);
-            int i6 = this.mOffsetToExifData;
-            if (i6 != 0) {
-                ExifInterfaceUtils.copy(byteOrderedDataInputStream, byteOrderedDataOutputStream2, (i6 - ((bArr.length + 4) + bArr2.length)) - 8);
-                byteOrderedDataInputStream.skipFully(4);
-                int readInt2 = byteOrderedDataInputStream.readInt();
-                if (readInt2 % 2 != 0) {
-                    readInt2++;
-                }
-                byteOrderedDataInputStream.skipFully(readInt2);
-                writeExifSegment = writeExifSegment(byteOrderedDataOutputStream2);
-            } else {
-                byte[] bArr3 = new byte[4];
-                byteOrderedDataInputStream.readFully(bArr3);
-                byte[] bArr4 = WEBP_CHUNK_TYPE_VP8X;
-                boolean z2 = true;
-                if (Arrays.equals(bArr3, bArr4)) {
-                    int readInt3 = byteOrderedDataInputStream.readInt();
-                    byte[] bArr5 = new byte[readInt3 % 2 == 1 ? readInt3 + 1 : readInt3];
-                    byteOrderedDataInputStream.readFully(bArr5);
-                    byte b = (byte) (bArr5[0] | 8);
-                    bArr5[0] = b;
-                    boolean z3 = ((b >> 1) & 1) == 1;
-                    byteOrderedDataOutputStream2.write(bArr4);
-                    byteOrderedDataOutputStream2.writeInt(readInt3);
-                    byteOrderedDataOutputStream2.write(bArr5);
-                    if (z3) {
-                        copyChunksUpToGivenChunkType(byteOrderedDataInputStream, byteOrderedDataOutputStream2, WEBP_CHUNK_TYPE_ANIM, null);
-                        while (true) {
-                            byte[] bArr6 = new byte[4];
-                            try {
-                                byteOrderedDataInputStream.readFully(bArr6);
-                                z = !Arrays.equals(bArr6, WEBP_CHUNK_TYPE_ANMF);
-                            } catch (EOFException unused) {
-                                z = true;
-                            }
-                            if (z) {
-                                break;
-                            }
-                            copyWebPChunk(byteOrderedDataInputStream, byteOrderedDataOutputStream2, bArr6);
-                        }
-                        writeExifSegment = writeExifSegment(byteOrderedDataOutputStream2);
-                    } else {
-                        copyChunksUpToGivenChunkType(byteOrderedDataInputStream, byteOrderedDataOutputStream2, WEBP_CHUNK_TYPE_VP8, WEBP_CHUNK_TYPE_VP8L);
-                        writeExifSegment = writeExifSegment(byteOrderedDataOutputStream2);
-                    }
-                } else {
-                    byte[] bArr7 = WEBP_CHUNK_TYPE_VP8;
-                    if (!Arrays.equals(bArr3, bArr7) && !Arrays.equals(bArr3, WEBP_CHUNK_TYPE_VP8L)) {
-                        writeExifSegment = -1;
-                        i = -1;
-                        ExifInterfaceUtils.copy(byteOrderedDataInputStream, byteOrderedDataOutputStream2, (readInt + 8) - byteOrderedDataInputStream.position());
-                        int size = byteArrayOutputStream.size();
-                        byte[] bArr8 = WEBP_SIGNATURE_2;
-                        byteOrderedDataOutputStream.writeInt(size + bArr8.length);
-                        byteOrderedDataOutputStream.write(bArr8);
-                        if (writeExifSegment != i) {
-                            this.mOffsetToExifData = byteOrderedDataOutputStream.mOutputStream.size() + writeExifSegment;
-                        }
-                        byteArrayOutputStream.writeTo(byteOrderedDataOutputStream);
-                        ExifInterfaceUtils.copy(byteOrderedDataInputStream, byteOrderedDataOutputStream);
-                        ExifInterfaceUtils.closeQuietly(byteArrayOutputStream);
-                    }
-                    int readInt4 = byteOrderedDataInputStream.readInt();
-                    int i7 = readInt4 % 2 == 1 ? readInt4 + 1 : readInt4;
-                    byte[] bArr9 = new byte[3];
-                    if (Arrays.equals(bArr3, bArr7)) {
-                        byteOrderedDataInputStream.readFully(bArr9);
-                        byte[] bArr10 = new byte[3];
-                        byteOrderedDataInputStream.readFully(bArr10);
-                        if (!Arrays.equals(WEBP_VP8_SIGNATURE, bArr10)) {
-                            throw new IOException("Error checking VP8 signature");
-                        }
-                        i4 = byteOrderedDataInputStream.readInt();
-                        i = -1;
-                        i3 = (i4 >> 16) & 16383;
-                        i2 = i7 - 10;
-                        i5 = i4 & 16383;
-                        z2 = false;
-                    } else {
-                        i = -1;
-                        if (!Arrays.equals(bArr3, WEBP_CHUNK_TYPE_VP8L)) {
-                            i2 = i7;
-                            i3 = 0;
-                            i4 = 0;
-                            z2 = false;
-                            i5 = 0;
-                        } else if (byteOrderedDataInputStream.readByte() != 47) {
-                            throw new IOException("Error checking VP8L signature");
-                        } else {
-                            i4 = byteOrderedDataInputStream.readInt();
-                            int i8 = (i4 & 16383) + 1;
-                            int i9 = ((i4 & 268419072) >>> 14) + 1;
-                            if ((i4 & 268435456) == 0) {
-                                z2 = false;
-                            }
-                            i2 = i7 - 5;
-                            i5 = i8;
-                            i3 = i9;
-                        }
-                    }
-                    byteOrderedDataOutputStream2.write(bArr4);
-                    byteOrderedDataOutputStream2.writeInt(10);
-                    byte[] bArr11 = new byte[10];
-                    if (z2) {
-                        bArr11[0] = (byte) (bArr11[0] | Ascii.DLE);
-                    }
-                    bArr11[0] = (byte) (bArr11[0] | 8);
-                    int i10 = i5 - 1;
-                    int i11 = i3 - 1;
-                    bArr11[4] = (byte) i10;
-                    bArr11[5] = (byte) (i10 >> 8);
-                    bArr11[6] = (byte) (i10 >> 16);
-                    bArr11[7] = (byte) i11;
-                    bArr11[8] = (byte) (i11 >> 8);
-                    bArr11[9] = (byte) (i11 >> 16);
-                    byteOrderedDataOutputStream2.write(bArr11);
-                    byteOrderedDataOutputStream2.write(bArr3);
-                    byteOrderedDataOutputStream2.writeInt(readInt4);
-                    if (Arrays.equals(bArr3, bArr7)) {
-                        byteOrderedDataOutputStream2.write(bArr9);
-                        byteOrderedDataOutputStream2.write(WEBP_VP8_SIGNATURE);
-                        byteOrderedDataOutputStream2.writeInt(i4);
-                    } else if (Arrays.equals(bArr3, WEBP_CHUNK_TYPE_VP8L)) {
-                        byteOrderedDataOutputStream2.write(47);
-                        byteOrderedDataOutputStream2.writeInt(i4);
-                    }
-                    ExifInterfaceUtils.copy(byteOrderedDataInputStream, byteOrderedDataOutputStream2, i2);
-                    writeExifSegment = writeExifSegment(byteOrderedDataOutputStream2);
-                    ExifInterfaceUtils.copy(byteOrderedDataInputStream, byteOrderedDataOutputStream2, (readInt + 8) - byteOrderedDataInputStream.position());
-                    int size2 = byteArrayOutputStream.size();
-                    byte[] bArr82 = WEBP_SIGNATURE_2;
-                    byteOrderedDataOutputStream.writeInt(size2 + bArr82.length);
-                    byteOrderedDataOutputStream.write(bArr82);
-                    if (writeExifSegment != i) {
-                    }
-                    byteArrayOutputStream.writeTo(byteOrderedDataOutputStream);
-                    ExifInterfaceUtils.copy(byteOrderedDataInputStream, byteOrderedDataOutputStream);
-                    ExifInterfaceUtils.closeQuietly(byteArrayOutputStream);
-                }
-            }
-            i = -1;
-            ExifInterfaceUtils.copy(byteOrderedDataInputStream, byteOrderedDataOutputStream2, (readInt + 8) - byteOrderedDataInputStream.position());
-            int size22 = byteArrayOutputStream.size();
-            byte[] bArr822 = WEBP_SIGNATURE_2;
-            byteOrderedDataOutputStream.writeInt(size22 + bArr822.length);
-            byteOrderedDataOutputStream.write(bArr822);
-            if (writeExifSegment != i) {
-            }
-            byteArrayOutputStream.writeTo(byteOrderedDataOutputStream);
-            ExifInterfaceUtils.copy(byteOrderedDataInputStream, byteOrderedDataOutputStream);
-            ExifInterfaceUtils.closeQuietly(byteArrayOutputStream);
-        } catch (Exception e2) {
-            e = e2;
-            byteArrayOutputStream2 = byteArrayOutputStream;
-            throw new IOException("Failed to save WebP file", e);
-        } catch (Throwable th2) {
-            th = th2;
-            byteArrayOutputStream2 = byteArrayOutputStream;
-            ExifInterfaceUtils.closeQuietly(byteArrayOutputStream2);
-            throw th;
-        }
+    private void saveWebpAttributes(java.io.InputStream r22, java.io.OutputStream r23) throws java.io.IOException {
+        /*
+            Method dump skipped, instructions count: 566
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.exifinterface.media.ExifInterface.saveWebpAttributes(java.io.InputStream, java.io.OutputStream):void");
     }
 
     private void copyChunksUpToGivenChunkType(ByteOrderedDataInputStream byteOrderedDataInputStream, ByteOrderedDataOutputStream byteOrderedDataOutputStream, byte[] bArr, byte[] bArr2) throws IOException {
@@ -3783,231 +3078,16 @@ public class ExifInterface {
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:46:0x0129  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x012e  */
-    /* JADX WARN: Removed duplicated region for block: B:86:0x0214  */
-    /* JADX WARN: Removed duplicated region for block: B:99:0x027a  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private void readImageFileDirectory(SeekableByteOrderedDataInputStream seekableByteOrderedDataInputStream, int i) throws IOException {
-        short s;
-        short s2;
-        long j;
-        int i2;
-        ExifTag exifTag;
-        int[] iArr;
-        long j2;
-        boolean z;
-        boolean z2;
-        long j3;
-        ExifTag exifTag2;
-        int readUnsignedShort;
-        long j4;
-        int i3 = i;
-        this.mAttributesOffsets.add(Integer.valueOf(seekableByteOrderedDataInputStream.position()));
-        short readShort = seekableByteOrderedDataInputStream.readShort();
-        if (DEBUG) {
-            Log.d(TAG, "numberOfDirectoryEntry: " + ((int) readShort));
-        }
-        if (readShort <= 0) {
-            return;
-        }
-        short s3 = 0;
-        while (s3 < readShort) {
-            int readUnsignedShort2 = seekableByteOrderedDataInputStream.readUnsignedShort();
-            int readUnsignedShort3 = seekableByteOrderedDataInputStream.readUnsignedShort();
-            int readInt = seekableByteOrderedDataInputStream.readInt();
-            long position = seekableByteOrderedDataInputStream.position() + 4;
-            ExifTag exifTag3 = sExifTagMapsForReading[i3].get(Integer.valueOf(readUnsignedShort2));
-            boolean z3 = DEBUG;
-            if (z3) {
-                j = 4;
-                i2 = 4;
-                s = readShort;
-                s2 = s3;
-                Log.d(TAG, String.format("ifdType: %d, tagNumber: %d, tagName: %s, dataFormat: %d, numberOfComponents: %d", Integer.valueOf(i3), Integer.valueOf(readUnsignedShort2), exifTag3 != null ? exifTag3.name : null, Integer.valueOf(readUnsignedShort3), Integer.valueOf(readInt)));
-            } else {
-                s = readShort;
-                s2 = s3;
-                j = 4;
-                i2 = 4;
-            }
-            if (exifTag3 != null) {
-                if (readUnsignedShort3 > 0) {
-                    if (readUnsignedShort3 < IFD_FORMAT_BYTES_PER_FORMAT.length) {
-                        if (exifTag3.isFormatCompatible(readUnsignedShort3)) {
-                            if (readUnsignedShort3 == 7) {
-                                readUnsignedShort3 = exifTag3.primaryFormat;
-                            }
-                            exifTag = exifTag3;
-                            j2 = readInt * iArr[readUnsignedShort3];
-                            if (j2 < 0 || j2 > SieveCacheKt.NodeLinkMask) {
-                                if (z3) {
-                                    Log.d(TAG, "Skip the tag entry since the number of components is invalid: " + readInt);
-                                }
-                                z = false;
-                                if (z) {
-                                    seekableByteOrderedDataInputStream.seek(position);
-                                } else {
-                                    if (j2 > j) {
-                                        int readInt2 = seekableByteOrderedDataInputStream.readInt();
-                                        if (z3) {
-                                            Log.d(TAG, "seek to data offset: " + readInt2);
-                                        }
-                                        if (this.mMimeType == 7) {
-                                            z2 = z3;
-                                            exifTag2 = exifTag;
-                                            if (TAG_MAKER_NOTE.equals(exifTag2.name)) {
-                                                this.mOrfMakerNoteOffset = readInt2;
-                                            } else if (i3 == 6 && TAG_ORF_THUMBNAIL_IMAGE.equals(exifTag2.name)) {
-                                                this.mOrfThumbnailOffset = readInt2;
-                                                this.mOrfThumbnailLength = readInt;
-                                                ExifAttribute createUShort = ExifAttribute.createUShort(6, this.mExifByteOrder);
-                                                j3 = position;
-                                                ExifAttribute createULong = ExifAttribute.createULong(this.mOrfThumbnailOffset, this.mExifByteOrder);
-                                                ExifAttribute createULong2 = ExifAttribute.createULong(this.mOrfThumbnailLength, this.mExifByteOrder);
-                                                this.mAttributes[i2].put(TAG_COMPRESSION, createUShort);
-                                                this.mAttributes[i2].put(TAG_JPEG_INTERCHANGE_FORMAT, createULong);
-                                                this.mAttributes[i2].put(TAG_JPEG_INTERCHANGE_FORMAT_LENGTH, createULong2);
-                                            }
-                                            j3 = position;
-                                        } else {
-                                            z2 = z3;
-                                            j3 = position;
-                                            exifTag2 = exifTag;
-                                        }
-                                        seekableByteOrderedDataInputStream.seek(readInt2);
-                                    } else {
-                                        z2 = z3;
-                                        j3 = position;
-                                        exifTag2 = exifTag;
-                                    }
-                                    Integer num = sExifPointerTagMap.get(Integer.valueOf(readUnsignedShort2));
-                                    if (z2) {
-                                        Log.d(TAG, "nextIfdType: " + num + " byteCount: " + j2);
-                                    }
-                                    if (num != null) {
-                                        if (readUnsignedShort3 == 3) {
-                                            readUnsignedShort = seekableByteOrderedDataInputStream.readUnsignedShort();
-                                        } else {
-                                            if (readUnsignedShort3 == i2) {
-                                                j4 = seekableByteOrderedDataInputStream.readUnsignedInt();
-                                            } else if (readUnsignedShort3 == 8) {
-                                                readUnsignedShort = seekableByteOrderedDataInputStream.readShort();
-                                            } else if (readUnsignedShort3 == 9 || readUnsignedShort3 == 13) {
-                                                readUnsignedShort = seekableByteOrderedDataInputStream.readInt();
-                                            } else {
-                                                j4 = -1;
-                                            }
-                                            if (z2) {
-                                                Log.d(TAG, String.format("Offset: %d, tagName: %s", Long.valueOf(j4), exifTag2.name));
-                                            }
-                                            if (j4 > 0 || (seekableByteOrderedDataInputStream.length() != -1 && j4 >= seekableByteOrderedDataInputStream.length())) {
-                                                if (z2) {
-                                                    String str = "Skip jump into the IFD since its offset is invalid: " + j4;
-                                                    if (seekableByteOrderedDataInputStream.length() != -1) {
-                                                        str = str + " (total length: " + seekableByteOrderedDataInputStream.length() + ")";
-                                                    }
-                                                    Log.d(TAG, str);
-                                                }
-                                            } else if (!this.mAttributesOffsets.contains(Integer.valueOf((int) j4))) {
-                                                seekableByteOrderedDataInputStream.seek(j4);
-                                                readImageFileDirectory(seekableByteOrderedDataInputStream, num.intValue());
-                                            } else if (z2) {
-                                                Log.d(TAG, "Skip jump into the IFD since it has already been read: IfdType " + num + " (at " + j4 + ")");
-                                            }
-                                            seekableByteOrderedDataInputStream.seek(j3);
-                                        }
-                                        j4 = readUnsignedShort;
-                                        if (z2) {
-                                        }
-                                        if (j4 > 0) {
-                                        }
-                                        if (z2) {
-                                        }
-                                        seekableByteOrderedDataInputStream.seek(j3);
-                                    } else {
-                                        int position2 = seekableByteOrderedDataInputStream.position() + this.mOffsetToExifData;
-                                        byte[] bArr = new byte[(int) j2];
-                                        seekableByteOrderedDataInputStream.readFully(bArr);
-                                        long j5 = position2;
-                                        ExifTag exifTag4 = exifTag2;
-                                        long j6 = j3;
-                                        ExifAttribute exifAttribute = new ExifAttribute(readUnsignedShort3, readInt, j5, bArr);
-                                        this.mAttributes[i].put(exifTag4.name, exifAttribute);
-                                        if (TAG_DNG_VERSION.equals(exifTag4.name)) {
-                                            this.mMimeType = 3;
-                                        }
-                                        if (((TAG_MAKE.equals(exifTag4.name) || TAG_MODEL.equals(exifTag4.name)) && exifAttribute.getStringValue(this.mExifByteOrder).contains(PEF_SIGNATURE)) || (TAG_COMPRESSION.equals(exifTag4.name) && exifAttribute.getIntValue(this.mExifByteOrder) == 65535)) {
-                                            this.mMimeType = 8;
-                                        }
-                                        if (seekableByteOrderedDataInputStream.position() != j6) {
-                                            seekableByteOrderedDataInputStream.seek(j6);
-                                        }
-                                    }
-                                }
-                                s3 = (short) (s2 + 1);
-                                i3 = i;
-                                readShort = s;
-                            } else {
-                                z = true;
-                                if (z) {
-                                }
-                                s3 = (short) (s2 + 1);
-                                i3 = i;
-                                readShort = s;
-                            }
-                        } else if (z3) {
-                            Log.d(TAG, "Skip the tag entry since data format (" + IFD_FORMAT_NAMES[readUnsignedShort3] + ") is unexpected for tag: " + exifTag3.name);
-                        }
-                    }
-                }
-                exifTag = exifTag3;
-                if (z3) {
-                    Log.d(TAG, "Skip the tag entry since data format is invalid: " + readUnsignedShort3);
-                }
-                j2 = 0;
-                z = false;
-                if (z) {
-                }
-                s3 = (short) (s2 + 1);
-                i3 = i;
-                readShort = s;
-            } else if (z3) {
-                Log.d(TAG, "Skip the tag entry since tag number is not defined: " + readUnsignedShort2);
-            }
-            exifTag = exifTag3;
-            j2 = 0;
-            z = false;
-            if (z) {
-            }
-            s3 = (short) (s2 + 1);
-            i3 = i;
-            readShort = s;
-        }
-        int readInt3 = seekableByteOrderedDataInputStream.readInt();
-        boolean z4 = DEBUG;
-        if (z4) {
-            Log.d(TAG, String.format("nextIfdOffset: %d", Integer.valueOf(readInt3)));
-        }
-        long j7 = readInt3;
-        if (j7 <= 0) {
-            if (z4) {
-                Log.d(TAG, "Stop reading file since a wrong offset may cause an infinite loop: " + readInt3);
-            }
-        } else if (this.mAttributesOffsets.contains(Integer.valueOf(readInt3))) {
-            if (z4) {
-                Log.d(TAG, "Stop reading file since re-reading an IFD may cause an infinite loop: " + readInt3);
-            }
-        } else {
-            seekableByteOrderedDataInputStream.seek(j7);
-            if (this.mAttributes[4].isEmpty()) {
-                readImageFileDirectory(seekableByteOrderedDataInputStream, 4);
-            } else if (this.mAttributes[5].isEmpty()) {
-                readImageFileDirectory(seekableByteOrderedDataInputStream, 5);
-            }
-        }
+    private void readImageFileDirectory(androidx.exifinterface.media.ExifInterface.SeekableByteOrderedDataInputStream r26, int r27) throws java.io.IOException {
+        /*
+            Method dump skipped, instructions count: 940
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.exifinterface.media.ExifInterface.readImageFileDirectory(androidx.exifinterface.media.ExifInterface$SeekableByteOrderedDataInputStream, int):void");
     }
 
     private void retrieveJpegImageSize(SeekableByteOrderedDataInputStream seekableByteOrderedDataInputStream, int i) throws IOException {
@@ -4262,241 +3342,16 @@ public class ExifInterface {
         this.mAttributes[i].put(TAG_IMAGE_LENGTH, createUShort2);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:127:0x035b  */
-    /* JADX WARN: Removed duplicated region for block: B:41:0x0110  */
-    /* JADX WARN: Removed duplicated region for block: B:51:0x0147  */
-    /* JADX WARN: Removed duplicated region for block: B:57:0x016a  */
-    /* JADX WARN: Removed duplicated region for block: B:64:0x0191  */
-    /* JADX WARN: Removed duplicated region for block: B:67:0x0197  */
-    /* JADX WARN: Removed duplicated region for block: B:73:0x01d9  */
-    /* JADX WARN: Removed duplicated region for block: B:76:0x01f9  */
-    /* JADX WARN: Removed duplicated region for block: B:79:0x0219  */
-    /* JADX WARN: Removed duplicated region for block: B:82:0x0235  */
-    /* JADX WARN: Removed duplicated region for block: B:88:0x024f  */
-    /* JADX WARN: Removed duplicated region for block: B:93:0x0268  */
-    /* JADX WARN: Removed duplicated region for block: B:94:0x026b  */
-    /* JADX WARN: Removed duplicated region for block: B:98:0x0285  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private int writeExifSegment(ByteOrderedDataOutputStream byteOrderedDataOutputStream) throws IOException {
-        HashMap<String, ExifAttribute>[] hashMapArr;
-        char c;
-        char c2;
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        ExifTag[][] exifTagArr = EXIF_TAGS;
-        int[] iArr = new int[exifTagArr.length];
-        int[] iArr2 = new int[exifTagArr.length];
-        for (ExifTag exifTag : EXIF_POINTER_TAGS) {
-            removeAttribute(exifTag.name);
-        }
-        if (this.mHasThumbnail) {
-            if (this.mHasThumbnailStrips) {
-                removeAttribute(TAG_STRIP_OFFSETS);
-                removeAttribute(TAG_STRIP_BYTE_COUNTS);
-            } else {
-                removeAttribute(TAG_JPEG_INTERCHANGE_FORMAT);
-                removeAttribute(TAG_JPEG_INTERCHANGE_FORMAT_LENGTH);
-            }
-        }
-        int i7 = 0;
-        while (true) {
-            int length = EXIF_TAGS.length;
-            hashMapArr = this.mAttributes;
-            if (i7 >= length) {
-                break;
-            }
-            Iterator<Map.Entry<String, ExifAttribute>> it = hashMapArr[i7].entrySet().iterator();
-            while (it.hasNext()) {
-                if (it.next().getValue() == null) {
-                    it.remove();
-                }
-            }
-            i7++;
-        }
-        if (!hashMapArr[1].isEmpty()) {
-            this.mAttributes[0].put(EXIF_POINTER_TAGS[1].name, ExifAttribute.createULong(0L, this.mExifByteOrder));
-        }
-        if (!this.mAttributes[2].isEmpty()) {
-            this.mAttributes[0].put(EXIF_POINTER_TAGS[2].name, ExifAttribute.createULong(0L, this.mExifByteOrder));
-        }
-        if (this.mAttributes[3].isEmpty()) {
-            c = 2;
-        } else {
-            c = 2;
-            this.mAttributes[1].put(EXIF_POINTER_TAGS[3].name, ExifAttribute.createULong(0L, this.mExifByteOrder));
-        }
-        if (this.mHasThumbnail) {
-            boolean z = this.mHasThumbnailStrips;
-            HashMap<String, ExifAttribute>[] hashMapArr2 = this.mAttributes;
-            if (z) {
-                hashMapArr2[4].put(TAG_STRIP_OFFSETS, ExifAttribute.createUShort(0, this.mExifByteOrder));
-                this.mAttributes[4].put(TAG_STRIP_BYTE_COUNTS, ExifAttribute.createUShort(this.mThumbnailLength, this.mExifByteOrder));
-            } else {
-                hashMapArr2[4].put(TAG_JPEG_INTERCHANGE_FORMAT, ExifAttribute.createULong(0L, this.mExifByteOrder));
-                c2 = 3;
-                this.mAttributes[4].put(TAG_JPEG_INTERCHANGE_FORMAT_LENGTH, ExifAttribute.createULong(this.mThumbnailLength, this.mExifByteOrder));
-                for (i = 0; i < EXIF_TAGS.length; i++) {
-                    int i8 = 0;
-                    for (Map.Entry<String, ExifAttribute> entry : this.mAttributes[i].entrySet()) {
-                        int size = entry.getValue().size();
-                        if (size > 4) {
-                            i8 += size;
-                        }
-                    }
-                    iArr2[i] = iArr2[i] + i8;
-                }
-                int i9 = 8;
-                for (i2 = 0; i2 < EXIF_TAGS.length; i2++) {
-                    if (!this.mAttributes[i2].isEmpty()) {
-                        iArr[i2] = i9;
-                        i9 += (this.mAttributes[i2].size() * 12) + 6 + iArr2[i2];
-                    }
-                }
-                if (this.mHasThumbnail) {
-                    boolean z2 = this.mHasThumbnailStrips;
-                    HashMap<String, ExifAttribute>[] hashMapArr3 = this.mAttributes;
-                    if (z2) {
-                        hashMapArr3[4].put(TAG_STRIP_OFFSETS, ExifAttribute.createUShort(i9, this.mExifByteOrder));
-                    } else {
-                        hashMapArr3[4].put(TAG_JPEG_INTERCHANGE_FORMAT, ExifAttribute.createULong(i9, this.mExifByteOrder));
-                    }
-                    this.mThumbnailOffset = i9;
-                    i9 += this.mThumbnailLength;
-                }
-                if (this.mMimeType == 4) {
-                    i9 += 8;
-                }
-                if (DEBUG) {
-                    for (int i10 = 0; i10 < EXIF_TAGS.length; i10++) {
-                        Log.d(TAG, String.format("index: %d, offsets: %d, tag count: %d, data sizes: %d, total size: %d", Integer.valueOf(i10), Integer.valueOf(iArr[i10]), Integer.valueOf(this.mAttributes[i10].size()), Integer.valueOf(iArr2[i10]), Integer.valueOf(i9)));
-                    }
-                }
-                if (!this.mAttributes[1].isEmpty()) {
-                    this.mAttributes[0].put(EXIF_POINTER_TAGS[1].name, ExifAttribute.createULong(iArr[1], this.mExifByteOrder));
-                }
-                if (!this.mAttributes[c].isEmpty()) {
-                    this.mAttributes[0].put(EXIF_POINTER_TAGS[c].name, ExifAttribute.createULong(iArr[c], this.mExifByteOrder));
-                }
-                if (!this.mAttributes[c2].isEmpty()) {
-                    this.mAttributes[1].put(EXIF_POINTER_TAGS[c2].name, ExifAttribute.createULong(iArr[c2], this.mExifByteOrder));
-                }
-                i3 = this.mMimeType;
-                if (i3 == 4) {
-                    if (i3 == 13) {
-                        byteOrderedDataOutputStream.writeInt(i9);
-                        byteOrderedDataOutputStream.writeInt(PNG_CHUNK_TYPE_EXIF);
-                    } else if (i3 == 14) {
-                        byteOrderedDataOutputStream.write(WEBP_CHUNK_TYPE_EXIF);
-                        byteOrderedDataOutputStream.writeInt(i9);
-                    }
-                } else if (i9 > 65535) {
-                    throw new IllegalStateException("Size of exif data (" + i9 + " bytes) exceeds the max size of a JPEG APP1 segment (65536 bytes)");
-                } else {
-                    byteOrderedDataOutputStream.writeUnsignedShort(i9);
-                    byteOrderedDataOutputStream.write(IDENTIFIER_EXIF_APP1);
-                }
-                int size2 = byteOrderedDataOutputStream.mOutputStream.size();
-                byteOrderedDataOutputStream.writeShort(this.mExifByteOrder != ByteOrder.BIG_ENDIAN ? BYTE_ALIGN_MM : BYTE_ALIGN_II);
-                byteOrderedDataOutputStream.setByteOrder(this.mExifByteOrder);
-                byteOrderedDataOutputStream.writeUnsignedShort(42);
-                byteOrderedDataOutputStream.writeUnsignedInt(8L);
-                i4 = 0;
-                while (i4 < EXIF_TAGS.length) {
-                    if (this.mAttributes[i4].isEmpty()) {
-                        i5 = i4;
-                    } else {
-                        byteOrderedDataOutputStream.writeUnsignedShort(this.mAttributes[i4].size());
-                        int size3 = iArr[i4] + 2 + (this.mAttributes[i4].size() * 12) + 4;
-                        for (Map.Entry<String, ExifAttribute> entry2 : this.mAttributes[i4].entrySet()) {
-                            int i11 = sExifTagMapsForWriting[i4].get(entry2.getKey()).number;
-                            ExifAttribute value = entry2.getValue();
-                            int size4 = value.size();
-                            byteOrderedDataOutputStream.writeUnsignedShort(i11);
-                            byteOrderedDataOutputStream.writeUnsignedShort(value.format);
-                            byteOrderedDataOutputStream.writeInt(value.numberOfComponents);
-                            if (size4 > 4) {
-                                i6 = i4;
-                                byteOrderedDataOutputStream.writeUnsignedInt(size3);
-                                size3 += size4;
-                            } else {
-                                i6 = i4;
-                                byteOrderedDataOutputStream.write(value.bytes);
-                                if (size4 < 4) {
-                                    while (size4 < 4) {
-                                        byteOrderedDataOutputStream.writeByte(0);
-                                        size4++;
-                                    }
-                                }
-                            }
-                            i4 = i6;
-                        }
-                        i5 = i4;
-                        if (i5 == 0 && !this.mAttributes[4].isEmpty()) {
-                            byteOrderedDataOutputStream.writeUnsignedInt(iArr[4]);
-                        } else {
-                            byteOrderedDataOutputStream.writeUnsignedInt(0L);
-                        }
-                        for (Map.Entry<String, ExifAttribute> entry3 : this.mAttributes[i5].entrySet()) {
-                            ExifAttribute value2 = entry3.getValue();
-                            if (value2.bytes.length > 4) {
-                                byteOrderedDataOutputStream.write(value2.bytes, 0, value2.bytes.length);
-                            }
-                        }
-                    }
-                    i4 = i5 + 1;
-                }
-                if (this.mHasThumbnail) {
-                    byteOrderedDataOutputStream.write(getThumbnailBytes());
-                }
-                if (this.mMimeType == 14 && i9 % 2 == 1) {
-                    byteOrderedDataOutputStream.writeByte(0);
-                }
-                byteOrderedDataOutputStream.setByteOrder(ByteOrder.BIG_ENDIAN);
-                return size2;
-            }
-        }
-        c2 = 3;
-        while (i < EXIF_TAGS.length) {
-        }
-        int i92 = 8;
-        while (i2 < EXIF_TAGS.length) {
-        }
-        if (this.mHasThumbnail) {
-        }
-        if (this.mMimeType == 4) {
-        }
-        if (DEBUG) {
-        }
-        if (!this.mAttributes[1].isEmpty()) {
-        }
-        if (!this.mAttributes[c].isEmpty()) {
-        }
-        if (!this.mAttributes[c2].isEmpty()) {
-        }
-        i3 = this.mMimeType;
-        if (i3 == 4) {
-        }
-        int size22 = byteOrderedDataOutputStream.mOutputStream.size();
-        byteOrderedDataOutputStream.writeShort(this.mExifByteOrder != ByteOrder.BIG_ENDIAN ? BYTE_ALIGN_MM : BYTE_ALIGN_II);
-        byteOrderedDataOutputStream.setByteOrder(this.mExifByteOrder);
-        byteOrderedDataOutputStream.writeUnsignedShort(42);
-        byteOrderedDataOutputStream.writeUnsignedInt(8L);
-        i4 = 0;
-        while (i4 < EXIF_TAGS.length) {
-        }
-        if (this.mHasThumbnail) {
-        }
-        if (this.mMimeType == 14) {
-            byteOrderedDataOutputStream.writeByte(0);
-        }
-        byteOrderedDataOutputStream.setByteOrder(ByteOrder.BIG_ENDIAN);
-        return size22;
+    private int writeExifSegment(androidx.exifinterface.media.ExifInterface.ByteOrderedDataOutputStream r20) throws java.io.IOException {
+        /*
+            Method dump skipped, instructions count: 913
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.exifinterface.media.ExifInterface.writeExifSegment(androidx.exifinterface.media.ExifInterface$ByteOrderedDataOutputStream):int");
     }
 
     private static Pair<Integer, Integer> guessDataFormat(String str) {
@@ -4558,9 +3413,7 @@ public class ExifInterface {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class SeekableByteOrderedDataInputStream extends ByteOrderedDataInputStream {
+    private static class SeekableByteOrderedDataInputStream extends ByteOrderedDataInputStream {
         SeekableByteOrderedDataInputStream(byte[] bArr) throws IOException {
             super(bArr);
             this.mDataInputStream.mark(Integer.MAX_VALUE);
@@ -4585,9 +3438,7 @@ public class ExifInterface {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class ByteOrderedDataInputStream extends InputStream implements DataInput {
+    private static class ByteOrderedDataInputStream extends InputStream implements DataInput {
         public static final int LENGTH_UNSET = -1;
         private ByteOrder mByteOrder;
         protected final DataInputStream mDataInputStream;
@@ -4638,67 +3489,67 @@ public class ExifInterface {
             }
         }
 
-        @Override // java.io.InputStream
+        @Override
         public int available() throws IOException {
             return this.mDataInputStream.available();
         }
 
-        @Override // java.io.InputStream
+        @Override
         public int read() throws IOException {
             this.mPosition++;
             return this.mDataInputStream.read();
         }
 
-        @Override // java.io.InputStream
+        @Override
         public int read(byte[] bArr, int i, int i2) throws IOException {
             int read = this.mDataInputStream.read(bArr, i, i2);
             this.mPosition += read;
             return read;
         }
 
-        @Override // java.io.DataInput
+        @Override
         public int readUnsignedByte() throws IOException {
             this.mPosition++;
             return this.mDataInputStream.readUnsignedByte();
         }
 
-        @Override // java.io.DataInput
+        @Override
         public String readLine() throws IOException {
             Log.d(ExifInterface.TAG, "Currently unsupported");
             return null;
         }
 
-        @Override // java.io.DataInput
+        @Override
         public boolean readBoolean() throws IOException {
             this.mPosition++;
             return this.mDataInputStream.readBoolean();
         }
 
-        @Override // java.io.DataInput
+        @Override
         public char readChar() throws IOException {
             this.mPosition += 2;
             return this.mDataInputStream.readChar();
         }
 
-        @Override // java.io.DataInput
+        @Override
         public String readUTF() throws IOException {
             this.mPosition += 2;
             return this.mDataInputStream.readUTF();
         }
 
-        @Override // java.io.DataInput
+        @Override
         public void readFully(byte[] bArr, int i, int i2) throws IOException {
             this.mPosition += i2;
             this.mDataInputStream.readFully(bArr, i, i2);
         }
 
-        @Override // java.io.DataInput
+        @Override
         public void readFully(byte[] bArr) throws IOException {
             this.mPosition += bArr.length;
             this.mDataInputStream.readFully(bArr);
         }
 
-        @Override // java.io.DataInput
+        @Override
         public byte readByte() throws IOException {
             this.mPosition++;
             int read = this.mDataInputStream.read();
@@ -4708,7 +3559,7 @@ public class ExifInterface {
             throw new EOFException();
         }
 
-        @Override // java.io.DataInput
+        @Override
         public short readShort() throws IOException {
             int i;
             this.mPosition += 2;
@@ -4727,7 +3578,7 @@ public class ExifInterface {
             return (short) i;
         }
 
-        @Override // java.io.DataInput
+        @Override
         public int readInt() throws IOException {
             this.mPosition += 4;
             int read = this.mDataInputStream.read();
@@ -4746,7 +3597,7 @@ public class ExifInterface {
             throw new IOException("Invalid byte order: " + this.mByteOrder);
         }
 
-        @Override // java.io.DataInput
+        @Override
         public int skipBytes(int i) throws IOException {
             throw new UnsupportedOperationException("skipBytes is currently unsupported");
         }
@@ -4770,7 +3621,7 @@ public class ExifInterface {
             this.mPosition += i2;
         }
 
-        @Override // java.io.DataInput
+        @Override
         public int readUnsignedShort() throws IOException {
             this.mPosition += 2;
             int read = this.mDataInputStream.read();
@@ -4791,7 +3642,7 @@ public class ExifInterface {
             return readInt() & 4294967295L;
         }
 
-        @Override // java.io.DataInput
+        @Override
         public long readLong() throws IOException {
             this.mPosition += 8;
             int read = this.mDataInputStream.read();
@@ -4814,22 +3665,22 @@ public class ExifInterface {
             throw new IOException("Invalid byte order: " + this.mByteOrder);
         }
 
-        @Override // java.io.DataInput
+        @Override
         public float readFloat() throws IOException {
             return Float.intBitsToFloat(readInt());
         }
 
-        @Override // java.io.DataInput
+        @Override
         public double readDouble() throws IOException {
             return Double.longBitsToDouble(readLong());
         }
 
-        @Override // java.io.InputStream
+        @Override
         public void mark(int i) {
             throw new UnsupportedOperationException("Mark is currently unsupported");
         }
 
-        @Override // java.io.InputStream
+        @Override
         public void reset() {
             throw new UnsupportedOperationException("Reset is currently unsupported");
         }
@@ -4839,9 +3690,7 @@ public class ExifInterface {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class ByteOrderedDataOutputStream extends FilterOutputStream {
+    private static class ByteOrderedDataOutputStream extends FilterOutputStream {
         private ByteOrder mByteOrder;
         final DataOutputStream mOutputStream;
 
@@ -4855,12 +3704,12 @@ public class ExifInterface {
             this.mByteOrder = byteOrder;
         }
 
-        @Override // java.io.FilterOutputStream, java.io.OutputStream
+        @Override
         public void write(byte[] bArr) throws IOException {
             this.mOutputStream.write(bArr);
         }
 
-        @Override // java.io.FilterOutputStream, java.io.OutputStream
+        @Override
         public void write(byte[] bArr, int i, int i2) throws IOException {
             this.mOutputStream.write(bArr, i, i2);
         }

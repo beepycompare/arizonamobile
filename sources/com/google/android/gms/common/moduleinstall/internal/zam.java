@@ -8,16 +8,13 @@ import com.google.android.gms.common.moduleinstall.ModuleInstallResponse;
 import com.google.android.gms.tasks.TaskCompletionSource;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicReference;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 final class zam extends zaa {
-    final /* synthetic */ AtomicReference zaa;
-    final /* synthetic */ TaskCompletionSource zab;
-    final /* synthetic */ InstallStatusListener zac;
-    final /* synthetic */ zay zad;
+    final AtomicReference zaa;
+    final TaskCompletionSource zab;
+    final InstallStatusListener zac;
+    final zay zad;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zam(zay zayVar, AtomicReference atomicReference, TaskCompletionSource taskCompletionSource, InstallStatusListener installStatusListener) {
+    zam(zay zayVar, AtomicReference atomicReference, TaskCompletionSource taskCompletionSource, InstallStatusListener installStatusListener) {
         this.zaa = atomicReference;
         this.zab = taskCompletionSource;
         this.zac = installStatusListener;
@@ -25,7 +22,7 @@ final class zam extends zaa {
         this.zad = zayVar;
     }
 
-    @Override // com.google.android.gms.common.moduleinstall.internal.zaa, com.google.android.gms.common.moduleinstall.internal.zae
+    @Override
     public final void zac(Status status, ModuleInstallResponse moduleInstallResponse) {
         if (moduleInstallResponse != null) {
             this.zaa.set(moduleInstallResponse);

@@ -1,8 +1,6 @@
 package androidx.emoji2.text.flatbuffer;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes2.dex */
-public interface ReadWriteBuf extends ReadBuf {
-    @Override // androidx.emoji2.text.flatbuffer.ReadBuf
+interface ReadWriteBuf extends ReadBuf {
+    @Override
     int limit();
 
     void put(byte b);

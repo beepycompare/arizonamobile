@@ -3,19 +3,15 @@ package io.appmetrica.analytics.gpllibrary.internal;
 import android.location.Location;
 import android.location.LocationListener;
 import com.google.android.gms.tasks.OnSuccessListener;
-/* loaded from: classes5.dex */
 class GplOnSuccessListener implements OnSuccessListener<Location> {
+    private final LocationListener f402a;
 
-    /* renamed from: a  reason: collision with root package name */
-    private final LocationListener f403a;
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public GplOnSuccessListener(LocationListener locationListener) {
-        this.f403a = locationListener;
+    GplOnSuccessListener(LocationListener locationListener) {
+        this.f402a = locationListener;
     }
 
-    @Override // com.google.android.gms.tasks.OnSuccessListener
+    @Override
     public void onSuccess(Location location) {
-        this.f403a.onLocationChanged(location);
+        this.f402a.onLocationChanged(location);
     }
 }

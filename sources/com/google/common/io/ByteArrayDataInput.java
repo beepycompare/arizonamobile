@@ -3,51 +3,50 @@ package com.google.common.io;
 import java.io.DataInput;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public interface ByteArrayDataInput extends DataInput {
-    @Override // java.io.DataInput
+    @Override
     boolean readBoolean();
 
-    @Override // java.io.DataInput
+    @Override
     byte readByte();
 
-    @Override // java.io.DataInput
+    @Override
     char readChar();
 
-    @Override // java.io.DataInput
+    @Override
     double readDouble();
 
-    @Override // java.io.DataInput
+    @Override
     float readFloat();
 
-    @Override // java.io.DataInput
+    @Override
     void readFully(byte[] b);
 
-    @Override // java.io.DataInput
+    @Override
     void readFully(byte[] b, int off, int len);
 
-    @Override // java.io.DataInput
+    @Override
     int readInt();
 
-    @Override // java.io.DataInput
+    @Override
     @CheckForNull
     String readLine();
 
-    @Override // java.io.DataInput
+    @Override
     long readLong();
 
-    @Override // java.io.DataInput
+    @Override
     short readShort();
 
-    @Override // java.io.DataInput
+    @Override
     String readUTF();
 
-    @Override // java.io.DataInput
+    @Override
     int readUnsignedByte();
 
-    @Override // java.io.DataInput
+    @Override
     int readUnsignedShort();
 
-    @Override // java.io.DataInput
+    @Override
     int skipBytes(int n);
 }

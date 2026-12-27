@@ -11,7 +11,6 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicBoolean;
-/* loaded from: classes3.dex */
 public abstract class LimitOffsetDataSource<T> extends PositionalDataSource<T> {
     private static final String BUG_LINK = "https://issuetracker.google.com/issues/new?component=413107&template=1096568";
     private final String mCountQuery;
@@ -41,8 +40,8 @@ public abstract class LimitOffsetDataSource<T> extends PositionalDataSource<T> {
         this.mInTransaction = z;
         this.mCountQuery = "SELECT COUNT(*) FROM ( " + roomSQLiteQuery.getSql() + " )";
         this.mLimitOffsetQuery = "SELECT * FROM ( " + roomSQLiteQuery.getSql() + " ) LIMIT ? OFFSET ?";
-        this.mObserver = new InvalidationTracker.Observer(strArr) { // from class: androidx.room.paging.LimitOffsetDataSource.1
-            @Override // androidx.room.InvalidationTracker.Observer
+        this.mObserver = new InvalidationTracker.Observer(strArr) {
+            @Override
             public void onInvalidated(Set<String> set) {
                 LimitOffsetDataSource.this.invalidate();
             }
@@ -74,7 +73,7 @@ public abstract class LimitOffsetDataSource<T> extends PositionalDataSource<T> {
         }
     }
 
-    @Override // androidx.paging.DataSource
+    @Override
     public boolean isInvalid() {
         registerObserverIfNecessary();
         this.mDb.getInvalidationTracker().refreshVersionsSync();
@@ -89,7 +88,7 @@ public abstract class LimitOffsetDataSource<T> extends PositionalDataSource<T> {
         throw new UnsupportedOperationException("Unexpected call to a function with no implementation that Room is supposed to generate. Please file a bug at: https://issuetracker.google.com/issues/new?component=413107&template=1096568.");
     }
 
-    @Override // androidx.paging.PositionalDataSource
+    @Override
     public void loadInitial(PositionalDataSource.LoadInitialParams loadInitialParams, PositionalDataSource.LoadInitialCallback<T> loadInitialCallback) {
         RoomSQLiteQuery roomSQLiteQuery;
         int i;
@@ -139,7 +138,7 @@ public abstract class LimitOffsetDataSource<T> extends PositionalDataSource<T> {
         }
     }
 
-    @Override // androidx.paging.PositionalDataSource
+    @Override
     public void loadRange(PositionalDataSource.LoadRangeParams loadRangeParams, PositionalDataSource.LoadRangeCallback<T> loadRangeCallback) {
         loadRangeCallback.onResult(loadRange(loadRangeParams.startPosition, loadRangeParams.loadSize));
     }

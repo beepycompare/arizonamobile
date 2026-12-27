@@ -18,9 +18,7 @@ import ru.mrlargha.commonui.R;
 import ru.mrlargha.commonui.core.SAMPUIElement;
 import ru.mrlargha.commonui.databinding.DialogSignBinding;
 import ru.mrlargha.commonui.utils.MapperKt;
-/* compiled from: DialogSign.kt */
 @Metadata(d1 = {"\u0000H\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\r\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\r\u0018\u0000 %2\u00020\u0001:\u0001%B7\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\u0006\u0010\b\u001a\u00020\t\u0012\u0006\u0010\n\u001a\u00020\u0007\u0012\u0006\u0010\u000b\u001a\u00020\u0005¢\u0006\u0004\b\f\u0010\rJ\u0018\u0010\u0018\u001a\u00020\u00192\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\n\u001a\u00020\u0007H\u0002J\u0010\u0010\u001a\u001a\u00020\u00192\u0006\u0010\u001b\u001a\u00020\u0005H\u0002J\b\u0010\u001c\u001a\u00020\u0019H\u0002J\b\u0010\u001d\u001a\u00020\u0016H\u0002J\u001c\u0010\u001e\u001a\u00020\u00192\u0006\u0010\u001f\u001a\u00020\u00052\n\b\u0002\u0010 \u001a\u0004\u0018\u00010\tH\u0002J\u001a\u0010!\u001a\u00020\u00052\u0006\u0010\u001f\u001a\u00020\u00052\b\u0010 \u001a\u0004\u0018\u00010\tH\u0002J\u0017\u0010\"\u001a\u0004\u0018\u00010\u00052\u0006\u0010#\u001a\u00020\tH\u0002¢\u0006\u0002\u0010$R\u0016\u0010\u000e\u001a\n \u0010*\u0004\u0018\u00010\u000f0\u000fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\u0012X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\u0014X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0015\u001a\u00020\u0016X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0017\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006&"}, d2 = {"Lru/mrlargha/commonui/elements/dialogs/DialogSign;", "Lru/mrlargha/commonui/elements/dialogs/AbstractDialog;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "header", "", "infoData", "", "primaryButton", "sampDialogId", "<init>", "(Landroid/app/Activity;ILjava/lang/CharSequence;Ljava/lang/String;Ljava/lang/CharSequence;I)V", "dialogLayout", "Landroid/view/View;", "kotlin.jvm.PlatformType", "binding", "Lru/mrlargha/commonui/databinding/DialogSignBinding;", "dialogInfo", "Lru/mrlargha/commonui/elements/dialogs/DialogSignModel;", "hasSignature", "", "currentProgress", "setupUi", "", "dismissWithResponse", "responseButtonId", "updateConfirmState", "canConfirm", "applyProgress", "progress", "colorOverride", "resolveProgressColor", "parseColorOrNull", "color", "(Ljava/lang/String;)Ljava/lang/Integer;", "Companion", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class DialogSign extends AbstractDialog {
     private static final int ACTIVE_BUTTON_BACKGROUND_ALPHA = 100;
     private static final String ACTIVE_BUTTON_BACKGROUND_COLOR = "#FFF600";
@@ -42,15 +40,12 @@ public final class DialogSign extends AbstractDialog {
     private final View dialogLayout;
     private boolean hasSignature;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void _init_$lambda$0(View view) {
+    static final void _init_$lambda$0(View view) {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void _init_$lambda$1(View view) {
+    static final void _init_$lambda$1(View view) {
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public DialogSign(Activity targetActivity, int i, CharSequence header, String infoData, CharSequence primaryButton, int i2) {
         super(targetActivity, i, i2);
         Intrinsics.checkNotNullParameter(targetActivity, "targetActivity");
@@ -70,8 +65,8 @@ public final class DialogSign extends AbstractDialog {
         dialogSignModel = dialogSignModel == null ? new DialogSignModel(infoData, 0, null, 6, null) : dialogSignModel;
         this.dialogInfo = dialogSignModel;
         this.currentProgress = RangesKt.coerceIn(dialogSignModel.getValue(), 0, 100);
-        bind.getRoot().setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.dialogs.DialogSign$$ExternalSyntheticLambda0
-            @Override // android.view.View.OnClickListener
+        bind.getRoot().setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 DialogSign._init_$lambda$0(view);
             }
@@ -81,8 +76,8 @@ public final class DialogSign extends AbstractDialog {
         setPosition(SAMPUIElement.PositionType.CENTER, 0, 0);
         setupUi(header, primaryButton);
         setVisibility(true);
-        bind.getRoot().setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.dialogs.DialogSign$$ExternalSyntheticLambda1
-            @Override // android.view.View.OnClickListener
+        bind.getRoot().setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 DialogSign._init_$lambda$1(view);
             }
@@ -100,27 +95,27 @@ public final class DialogSign extends AbstractDialog {
         }
         textView.setText(text);
         dialogSignBinding.bankCardSignatureConfirmButtonText.setText(charSequence2);
-        dialogSignBinding.bankCardSignatureModalRoot.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.dialogs.DialogSign$$ExternalSyntheticLambda2
-            @Override // android.view.View.OnClickListener
+        dialogSignBinding.bankCardSignatureModalRoot.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 DialogSign.this.dismissWithResponse(0);
             }
         });
-        dialogSignBinding.btnCancel.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.dialogs.DialogSign$$ExternalSyntheticLambda3
-            @Override // android.view.View.OnClickListener
+        dialogSignBinding.btnCancel.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 DialogSign.this.dismissWithResponse(0);
             }
         });
-        dialogSignBinding.bankCardSignatureConfirmButton.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.dialogs.DialogSign$$ExternalSyntheticLambda4
-            @Override // android.view.View.OnClickListener
+        dialogSignBinding.bankCardSignatureConfirmButton.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 DialogSign.setupUi$lambda$0$3(DialogSign.this, view);
             }
         });
         dialogSignBinding.bankCardSignaturePad.setOnClickListener(null);
-        dialogSignBinding.bankCardSignaturePad.setOnSignatureChangedListener(new Function2() { // from class: ru.mrlargha.commonui.elements.dialogs.DialogSign$$ExternalSyntheticLambda5
-            @Override // kotlin.jvm.functions.Function2
+        dialogSignBinding.bankCardSignaturePad.setOnSignatureChangedListener(new Function2() {
+            @Override
             public final Object invoke(Object obj, Object obj2) {
                 Unit unit;
                 unit = DialogSign.setupUi$lambda$0$4(DialogSign.this, ((Boolean) obj).booleanValue(), ((Integer) obj2).intValue());
@@ -134,14 +129,12 @@ public final class DialogSign extends AbstractDialog {
         updateConfirmState();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupUi$lambda$0$3(DialogSign dialogSign, View view) {
         if (dialogSign.canConfirm()) {
             dialogSign.dismissWithResponse(1);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit setupUi$lambda$0$4(DialogSign dialogSign, boolean z, int i) {
         dialogSign.hasSignature = z;
         int coerceIn = RangesKt.coerceIn(i, 0, 100);
@@ -151,7 +144,6 @@ public final class DialogSign extends AbstractDialog {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void dismissWithResponse(int i) {
         getNotifier().onDialogResponseWrapper(getSampDialogId(), i, -1, new byte[0]);
         getNotifier().destroyDialog();
@@ -192,7 +184,7 @@ public final class DialogSign extends AbstractDialog {
         dialogSignBinding.background.setBackground(resolveProgressColor(i, str));
     }
 
-    static /* synthetic */ void applyProgress$default(DialogSign dialogSign, int i, String str, int i2, Object obj) {
+    static void applyProgress$default(DialogSign dialogSign, int i, String str, int i2, Object obj) {
         if ((i2 & 2) != 0) {
             str = null;
         }
@@ -213,7 +205,7 @@ public final class DialogSign extends AbstractDialog {
             if (i <= 50) {
                 return Color.parseColor(RED_PROGRESS_COLOR);
             }
-            if (i < HIGH_PROGRESS_THRESHOLD) {
+            if (i < 80) {
                 return Color.parseColor(ORANGE_PROGRESS_COLOR);
             }
             return Color.parseColor(GREEN_PROGRESS_COLOR);
@@ -229,11 +221,9 @@ public final class DialogSign extends AbstractDialog {
         }
     }
 
-    /* compiled from: DialogSign.kt */
     @Metadata(d1 = {"\u0000\u001c\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0004\n\u0002\u0010\u000e\n\u0002\b\t\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\nX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\nX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\nX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\nX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\nX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\nX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\nX\u0082T¢\u0006\u0002\n\u0000¨\u0006\u0013"}, d2 = {"Lru/mrlargha/commonui/elements/dialogs/DialogSign$Companion;", "", "<init>", "()V", "MAX_PROGRESS", "", "REQUIRED_PROGRESS", "LOW_PROGRESS_MAX", "HIGH_PROGRESS_THRESHOLD", "RED_PROGRESS_COLOR", "", "ORANGE_PROGRESS_COLOR", "GREEN_PROGRESS_COLOR", "ACTIVE_BUTTON_BACKGROUND_COLOR", "INACTIVE_BUTTON_BACKGROUND_COLOR", "ACTIVE_BUTTON_BACKGROUND_ALPHA", "INACTIVE_BUTTON_BACKGROUND_ALPHA", "ACTIVE_BUTTON_TEXT_COLOR", "INACTIVE_BUTTON_TEXT_COLOR", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

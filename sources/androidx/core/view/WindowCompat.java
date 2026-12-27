@@ -5,7 +5,6 @@ import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
 import java.util.Objects;
-/* loaded from: classes2.dex */
 public final class WindowCompat {
     public static final int FEATURE_ACTION_BAR = 8;
     public static final int FEATURE_ACTION_BAR_OVERLAY = 9;
@@ -59,9 +58,7 @@ public final class WindowCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class Api16Impl {
+    static class Api16Impl {
         private Api16Impl() {
         }
 
@@ -72,9 +69,7 @@ public final class WindowCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class Api30Impl {
+    static class Api30Impl {
         private Api30Impl() {
         }
 
@@ -86,9 +81,7 @@ public final class WindowCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class Api35Impl {
+    static class Api35Impl {
         private Api35Impl() {
         }
 
@@ -97,7 +90,6 @@ public final class WindowCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     static class Api28Impl {
         private Api28Impl() {
         }

@@ -15,42 +15,36 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.Set;
 import javax.annotation.CheckForNull;
-/* JADX INFO: Access modifiers changed from: package-private */
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
-public class FilteredEntryMultimap<K, V> extends AbstractMultimap<K, V> implements FilteredMultimap<K, V> {
+class FilteredEntryMultimap<K, V> extends AbstractMultimap<K, V> implements FilteredMultimap<K, V> {
     final Predicate<? super Map.Entry<K, V>> predicate;
     final Multimap<K, V> unfiltered;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public FilteredEntryMultimap(Multimap<K, V> unfiltered, Predicate<? super Map.Entry<K, V>> predicate) {
+    FilteredEntryMultimap(Multimap<K, V> unfiltered, Predicate<? super Map.Entry<K, V>> predicate) {
         this.unfiltered = (Multimap) Preconditions.checkNotNull(unfiltered);
         this.predicate = (Predicate) Preconditions.checkNotNull(predicate);
     }
 
-    @Override // com.google.common.collect.FilteredMultimap
+    @Override
     public Multimap<K, V> unfiltered() {
         return this.unfiltered;
     }
 
-    @Override // com.google.common.collect.FilteredMultimap
+    @Override
     public Predicate<? super Map.Entry<K, V>> entryPredicate() {
         return this.predicate;
     }
 
-    @Override // com.google.common.collect.Multimap
+    @Override
     public int size() {
         return entries().size();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public boolean satisfies(@ParametricNullness K key, @ParametricNullness V value) {
         return this.predicate.apply(Maps.immutableEntry(key, value));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public final class ValuePredicate implements Predicate<V> {
+    final class ValuePredicate implements Predicate<V> {
         @ParametricNullness
         private final K key;
 
@@ -58,7 +52,7 @@ public class FilteredEntryMultimap<K, V> extends AbstractMultimap<K, V> implemen
             this.key = key;
         }
 
-        @Override // com.google.common.base.Predicate
+        @Override
         public boolean apply(@ParametricNullness V value) {
             return FilteredEntryMultimap.this.satisfies(this.key, value);
         }
@@ -71,12 +65,12 @@ public class FilteredEntryMultimap<K, V> extends AbstractMultimap<K, V> implemen
         return Collections2.filter(collection, predicate);
     }
 
-    @Override // com.google.common.collect.Multimap
+    @Override
     public boolean containsKey(@CheckForNull Object key) {
         return asMap().get(key) != null;
     }
 
-    @Override // com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
+    @Override
     public Collection<V> removeAll(@CheckForNull Object key) {
         return (Collection) MoreObjects.firstNonNull(asMap().remove(key), unmodifiableEmptyCollection());
     }
@@ -88,37 +82,37 @@ public class FilteredEntryMultimap<K, V> extends AbstractMultimap<K, V> implemen
         return Collections.emptyList();
     }
 
-    @Override // com.google.common.collect.Multimap
+    @Override
     public void clear() {
         entries().clear();
     }
 
-    @Override // com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
+    @Override
     public Collection<V> get(@ParametricNullness K key) {
         return filterCollection(this.unfiltered.get(key), new ValuePredicate(key));
     }
 
-    @Override // com.google.common.collect.AbstractMultimap
+    @Override
     Collection<Map.Entry<K, V>> createEntries() {
         return filterCollection(this.unfiltered.entries(), this.predicate);
     }
 
-    @Override // com.google.common.collect.AbstractMultimap
+    @Override
     Collection<V> createValues() {
         return new FilteredMultimapValues(this);
     }
 
-    @Override // com.google.common.collect.AbstractMultimap
+    @Override
     Iterator<Map.Entry<K, V>> entryIterator() {
         throw new AssertionError("should never be called");
     }
 
-    @Override // com.google.common.collect.AbstractMultimap
+    @Override
     Map<K, Collection<V>> createAsMap() {
         return new AsMap();
     }
 
-    @Override // com.google.common.collect.AbstractMultimap
+    @Override
     Set<K> createKeySet() {
         return asMap().keySet();
     }
@@ -142,23 +136,21 @@ public class FilteredEntryMultimap<K, V> extends AbstractMultimap<K, V> implemen
         return z;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public class AsMap extends Maps.ViewCachingAbstractMap<K, Collection<V>> {
+    class AsMap extends Maps.ViewCachingAbstractMap<K, Collection<V>> {
         AsMap() {
         }
 
-        @Override // java.util.AbstractMap, java.util.Map
+        @Override
         public boolean containsKey(@CheckForNull Object key) {
             return get(key) != null;
         }
 
-        @Override // java.util.AbstractMap, java.util.Map
+        @Override
         public void clear() {
             FilteredEntryMultimap.this.clear();
         }
 
-        @Override // java.util.AbstractMap, java.util.Map
+        @Override
         @CheckForNull
         public Collection<V> get(@CheckForNull Object key) {
             Collection<V> collection = FilteredEntryMultimap.this.unfiltered.asMap().get(key);
@@ -172,7 +164,7 @@ public class FilteredEntryMultimap<K, V> extends AbstractMultimap<K, V> implemen
             return filterCollection;
         }
 
-        @Override // java.util.AbstractMap, java.util.Map
+        @Override
         @CheckForNull
         public Collection<V> remove(@CheckForNull Object key) {
             Collection<V> collection = FilteredEntryMultimap.this.unfiltered.asMap().get(key);
@@ -197,45 +189,44 @@ public class FilteredEntryMultimap<K, V> extends AbstractMultimap<K, V> implemen
             return Collections.unmodifiableList(newArrayList);
         }
 
-        @Override // com.google.common.collect.Maps.ViewCachingAbstractMap
+        @Override
         Set<K> createKeySet() {
-            return new Maps.KeySet<K, Collection<V>>() { // from class: com.google.common.collect.FilteredEntryMultimap.AsMap.1KeySetImpl
-                @Override // com.google.common.collect.Sets.ImprovedAbstractSet, java.util.AbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
+            return new Maps.KeySet<K, Collection<V>>() {
+                @Override
                 public boolean removeAll(Collection<?> c) {
                     return FilteredEntryMultimap.this.removeEntriesIf(Maps.keyPredicateOnEntries(Predicates.in(c)));
                 }
 
-                @Override // com.google.common.collect.Sets.ImprovedAbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
+                @Override
                 public boolean retainAll(Collection<?> c) {
                     return FilteredEntryMultimap.this.removeEntriesIf(Maps.keyPredicateOnEntries(Predicates.not(Predicates.in(c))));
                 }
 
-                @Override // com.google.common.collect.Maps.KeySet, java.util.AbstractCollection, java.util.Collection, java.util.Set
+                @Override
                 public boolean remove(@CheckForNull Object o) {
                     return AsMap.this.remove(o) != null;
                 }
             };
         }
 
-        @Override // com.google.common.collect.Maps.ViewCachingAbstractMap
+        @Override
         Set<Map.Entry<K, Collection<V>>> createEntrySet() {
-            return new Maps.EntrySet<K, Collection<V>>() { // from class: com.google.common.collect.FilteredEntryMultimap.AsMap.1EntrySetImpl
-                @Override // com.google.common.collect.Maps.EntrySet
+            return new Maps.EntrySet<K, Collection<V>>() {
+                @Override
                 Map<K, Collection<V>> map() {
                     return AsMap.this;
                 }
 
-                @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+                @Override
                 public Iterator<Map.Entry<K, Collection<V>>> iterator() {
-                    return new AbstractIterator<Map.Entry<K, Collection<V>>>() { // from class: com.google.common.collect.FilteredEntryMultimap.AsMap.1EntrySetImpl.1
+                    return new AbstractIterator<Map.Entry<K, Collection<V>>>() {
                         final Iterator<Map.Entry<K, Collection<V>>> backingIterator;
 
                         {
                             this.backingIterator = FilteredEntryMultimap.this.unfiltered.asMap().entrySet().iterator();
                         }
 
-                        /* JADX INFO: Access modifiers changed from: protected */
-                        @Override // com.google.common.collect.AbstractIterator
+                        @Override
                         @CheckForNull
                         public Map.Entry<K, Collection<V>> computeNext() {
                             while (this.backingIterator.hasNext()) {
@@ -251,27 +242,27 @@ public class FilteredEntryMultimap<K, V> extends AbstractMultimap<K, V> implemen
                     };
                 }
 
-                @Override // com.google.common.collect.Maps.EntrySet, com.google.common.collect.Sets.ImprovedAbstractSet, java.util.AbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
+                @Override
                 public boolean removeAll(Collection<?> c) {
                     return FilteredEntryMultimap.this.removeEntriesIf(Predicates.in(c));
                 }
 
-                @Override // com.google.common.collect.Maps.EntrySet, com.google.common.collect.Sets.ImprovedAbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
+                @Override
                 public boolean retainAll(Collection<?> c) {
                     return FilteredEntryMultimap.this.removeEntriesIf(Predicates.not(Predicates.in(c)));
                 }
 
-                @Override // com.google.common.collect.Maps.EntrySet, java.util.AbstractCollection, java.util.Collection, java.util.Set
+                @Override
                 public int size() {
                     return Iterators.size(iterator());
                 }
             };
         }
 
-        @Override // com.google.common.collect.Maps.ViewCachingAbstractMap
+        @Override
         Collection<Collection<V>> createValues() {
-            return new Maps.Values<K, Collection<V>>() { // from class: com.google.common.collect.FilteredEntryMultimap.AsMap.1ValuesImpl
-                @Override // com.google.common.collect.Maps.Values, java.util.AbstractCollection, java.util.Collection
+            return new Maps.Values<K, Collection<V>>() {
+                @Override
                 public boolean remove(@CheckForNull Object o) {
                     if (o instanceof Collection) {
                         Collection collection = (Collection) o;
@@ -293,12 +284,12 @@ public class FilteredEntryMultimap<K, V> extends AbstractMultimap<K, V> implemen
                     return false;
                 }
 
-                @Override // com.google.common.collect.Maps.Values, java.util.AbstractCollection, java.util.Collection
+                @Override
                 public boolean removeAll(Collection<?> c) {
                     return FilteredEntryMultimap.this.removeEntriesIf(Maps.valuePredicateOnEntries(Predicates.in(c)));
                 }
 
-                @Override // com.google.common.collect.Maps.Values, java.util.AbstractCollection, java.util.Collection
+                @Override
                 public boolean retainAll(Collection<?> c) {
                     return FilteredEntryMultimap.this.removeEntriesIf(Maps.valuePredicateOnEntries(Predicates.not(Predicates.in(c))));
                 }
@@ -306,19 +297,17 @@ public class FilteredEntryMultimap<K, V> extends AbstractMultimap<K, V> implemen
         }
     }
 
-    @Override // com.google.common.collect.AbstractMultimap
+    @Override
     Multiset<K> createKeys() {
         return new Keys();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public class Keys extends Multimaps.Keys<K, V> {
+    class Keys extends Multimaps.Keys<K, V> {
         Keys() {
             super(FilteredEntryMultimap.this);
         }
 
-        @Override // com.google.common.collect.Multimaps.Keys, com.google.common.collect.AbstractMultiset, com.google.common.collect.Multiset
+        @Override
         public int remove(@CheckForNull Object key, int occurrences) {
             CollectPreconditions.checkNonnegative(occurrences, "occurrences");
             if (occurrences == 0) {
@@ -338,30 +327,28 @@ public class FilteredEntryMultimap<K, V> extends AbstractMultimap<K, V> implemen
             return i;
         }
 
-        /* renamed from: com.google.common.collect.FilteredEntryMultimap$Keys$1  reason: invalid class name */
-        /* loaded from: classes4.dex */
         class AnonymousClass1 extends Multisets.EntrySet<K> {
             AnonymousClass1() {
             }
 
-            @Override // com.google.common.collect.Multisets.EntrySet
+            @Override
             Multiset<K> multiset() {
                 return Keys.this;
             }
 
-            @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+            @Override
             public Iterator<Multiset.Entry<K>> iterator() {
                 return Keys.this.entryIterator();
             }
 
-            @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+            @Override
             public int size() {
                 return FilteredEntryMultimap.this.keySet().size();
             }
 
             private boolean removeEntriesIf(final Predicate<? super Multiset.Entry<K>> predicate) {
-                return FilteredEntryMultimap.this.removeEntriesIf(new Predicate() { // from class: com.google.common.collect.FilteredEntryMultimap$Keys$1$$ExternalSyntheticLambda0
-                    @Override // com.google.common.base.Predicate
+                return FilteredEntryMultimap.this.removeEntriesIf(new Predicate() {
+                    @Override
                     public final boolean apply(Object obj) {
                         boolean apply;
                         apply = Predicate.this.apply(Multisets.immutableEntry(r1.getKey(), ((Collection) ((Map.Entry) obj).getValue()).size()));
@@ -370,18 +357,18 @@ public class FilteredEntryMultimap<K, V> extends AbstractMultimap<K, V> implemen
                 });
             }
 
-            @Override // com.google.common.collect.Sets.ImprovedAbstractSet, java.util.AbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
+            @Override
             public boolean removeAll(Collection<?> c) {
                 return removeEntriesIf(Predicates.in(c));
             }
 
-            @Override // com.google.common.collect.Sets.ImprovedAbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
+            @Override
             public boolean retainAll(Collection<?> c) {
                 return removeEntriesIf(Predicates.not(Predicates.in(c)));
             }
         }
 
-        @Override // com.google.common.collect.AbstractMultiset, com.google.common.collect.Multiset
+        @Override
         public Set<Multiset.Entry<K>> entrySet() {
             return new AnonymousClass1();
         }

@@ -17,16 +17,14 @@ import com.androidplot.xy.OrderedXYSeries;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ConcurrentHashMap;
-/* loaded from: classes3.dex */
 public class LineAndPointRenderer<FormatterType extends LineAndPointFormatter> extends XYSeriesRenderer<XYSeries, FormatterType> {
     protected static final int ONE = 1;
     protected static final int ZERO = 0;
     private final Path path;
     protected final ConcurrentHashMap<XYSeries, ArrayList<PointF>> pointsCaches;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.androidplot.ui.SeriesRenderer
-    public /* bridge */ /* synthetic */ void onRender(Canvas canvas, RectF rectF, Series series, Formatter formatter, RenderStack renderStack) {
+    @Override
+    public void onRender(Canvas canvas, RectF rectF, Series series, Formatter formatter, RenderStack renderStack) {
         onRender(canvas, rectF, (XYSeries) series, (XYSeries) ((LineAndPointFormatter) formatter), renderStack);
     }
 
@@ -34,12 +32,12 @@ public class LineAndPointRenderer<FormatterType extends LineAndPointFormatter> e
         super(xYPlot);
         this.path = new Path();
         this.pointsCaches = new ConcurrentHashMap<>(2, 0.75f, 2);
-        xYPlot.addListener(new PlotListener() { // from class: com.androidplot.xy.LineAndPointRenderer.1
-            @Override // com.androidplot.PlotListener
+        xYPlot.addListener(new PlotListener() {
+            @Override
             public void onAfterDraw(Plot plot, Canvas canvas) {
             }
 
-            @Override // com.androidplot.PlotListener
+            @Override
             public void onBeforeDraw(Plot plot, Canvas canvas) {
                 LineAndPointRenderer.this.cullPointsCache();
             }
@@ -50,7 +48,7 @@ public class LineAndPointRenderer<FormatterType extends LineAndPointFormatter> e
         drawSeries(canvas, rectF, xYSeries, formattertype);
     }
 
-    @Override // com.androidplot.ui.SeriesRenderer
+    @Override
     public void doDrawLegendIcon(Canvas canvas, RectF rectF, LineAndPointFormatter lineAndPointFormatter) {
         Canvas canvas2;
         float centerY = rectF.centerY();
@@ -267,11 +265,8 @@ public class LineAndPointRenderer<FormatterType extends LineAndPointFormatter> e
         path.rewind();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: com.androidplot.xy.LineAndPointRenderer$2  reason: invalid class name */
-    /* loaded from: classes3.dex */
-    public static /* synthetic */ class AnonymousClass2 {
-        static final /* synthetic */ int[] $SwitchMap$com$androidplot$xy$FillDirection;
+    static class AnonymousClass2 {
+        static final int[] $SwitchMap$com$androidplot$xy$FillDirection;
 
         static {
             int[] iArr = new int[FillDirection.values().length];

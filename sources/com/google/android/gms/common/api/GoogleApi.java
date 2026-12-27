@@ -36,8 +36,6 @@ import com.google.android.gms.tasks.Task;
 import com.google.android.gms.tasks.TaskCompletionSource;
 import java.util.Collections;
 import java.util.Set;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public abstract class GoogleApi<O extends Api.ApiOptions> implements HasApiKey<O> {
     protected final GoogleApiManager zaa;
     private final Context zab;
@@ -51,15 +49,11 @@ public abstract class GoogleApi<O extends Api.ApiOptions> implements HasApiKey<O
     private final GoogleApiClient zaj;
     private final StatusExceptionMapper zak;
 
-    /* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-    /* loaded from: classes4.dex */
     public static class Settings {
         public static final Settings DEFAULT_SETTINGS = new Builder().build();
         public final StatusExceptionMapper zaa;
         public final Looper zab;
 
-        /* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-        /* loaded from: classes4.dex */
         public static class Builder {
             private StatusExceptionMapper zaa;
             private Looper zab;
@@ -92,7 +86,7 @@ public abstract class GoogleApi<O extends Api.ApiOptions> implements HasApiKey<O
             this.zab = looper;
         }
 
-        /* synthetic */ Settings(StatusExceptionMapper statusExceptionMapper, Account account, Looper looper, byte[] bArr) {
+        Settings(StatusExceptionMapper statusExceptionMapper, Account account, Looper looper, byte[] bArr) {
             this(statusExceptionMapper, null, looper);
         }
     }
@@ -184,7 +178,7 @@ public abstract class GoogleApi<O extends Api.ApiOptions> implements HasApiKey<O
         return null;
     }
 
-    @Override // com.google.android.gms.common.api.HasApiKey
+    @Override
     public final ApiKey<O> getApiKey() {
         return this.zag;
     }
@@ -197,8 +191,7 @@ public abstract class GoogleApi<O extends Api.ApiOptions> implements HasApiKey<O
         return this.zab;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public String getContextAttributionTag() {
+    protected String getContextAttributionTag() {
         return this.zac;
     }
 
@@ -244,16 +237,24 @@ public abstract class GoogleApi<O extends Api.ApiOptions> implements HasApiKey<O
         return buildClient;
     }
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    @Deprecated
+    @java.lang.Deprecated
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public GoogleApi(Activity activity, Api<O> api, O o, StatusExceptionMapper statusExceptionMapper) {
-        this(activity, (Api) api, (Api.ApiOptions) o, r0.build());
-        Settings.Builder builder = new Settings.Builder();
-        builder.setMapper(statusExceptionMapper);
-        builder.setLooper(activity.getMainLooper());
+    public GoogleApi(android.app.Activity r2, com.google.android.gms.common.api.Api<O> r3, O r4, com.google.android.gms.common.api.internal.StatusExceptionMapper r5) {
+        /*
+            r1 = this;
+            com.google.android.gms.common.api.GoogleApi$Settings$Builder r0 = new com.google.android.gms.common.api.GoogleApi$Settings$Builder
+            r0.<init>()
+            r0.setMapper(r5)
+            android.os.Looper r5 = r2.getMainLooper()
+            r0.setLooper(r5)
+            com.google.android.gms.common.api.GoogleApi$Settings r5 = r0.build()
+            r1.<init>(r2, r3, r4, r5)
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.gms.common.api.GoogleApi.<init>(android.app.Activity, com.google.android.gms.common.api.Api, com.google.android.gms.common.api.Api$ApiOptions, com.google.android.gms.common.api.internal.StatusExceptionMapper):void");
     }
 
     public <TResult, A extends Api.AnyClient> Task<TResult> doBestEffortWrite(TaskApiCall<A, TResult> taskApiCall) {
@@ -344,14 +345,21 @@ public abstract class GoogleApi<O extends Api.ApiOptions> implements HasApiKey<O
         this(context, null, api, o, settings);
     }
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    @Deprecated
+    @java.lang.Deprecated
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public GoogleApi(Context context, Api<O> api, O o, StatusExceptionMapper statusExceptionMapper) {
-        this(context, api, o, r0.build());
-        Settings.Builder builder = new Settings.Builder();
-        builder.setMapper(statusExceptionMapper);
+    public GoogleApi(android.content.Context r2, com.google.android.gms.common.api.Api<O> r3, O r4, com.google.android.gms.common.api.internal.StatusExceptionMapper r5) {
+        /*
+            r1 = this;
+            com.google.android.gms.common.api.GoogleApi$Settings$Builder r0 = new com.google.android.gms.common.api.GoogleApi$Settings$Builder
+            r0.<init>()
+            r0.setMapper(r5)
+            com.google.android.gms.common.api.GoogleApi$Settings r5 = r0.build()
+            r1.<init>(r2, r3, r4, r5)
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.gms.common.api.GoogleApi.<init>(android.content.Context, com.google.android.gms.common.api.Api, com.google.android.gms.common.api.Api$ApiOptions, com.google.android.gms.common.api.internal.StatusExceptionMapper):void");
     }
 }

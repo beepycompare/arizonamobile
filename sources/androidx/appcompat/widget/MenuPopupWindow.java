@@ -17,7 +17,6 @@ import androidx.appcompat.view.menu.MenuAdapter;
 import androidx.appcompat.view.menu.MenuBuilder;
 import androidx.appcompat.view.menu.MenuItemImpl;
 import java.lang.reflect.Method;
-/* loaded from: classes.dex */
 public class MenuPopupWindow extends ListPopupWindow implements MenuItemHoverListener {
     private static final String TAG = "MenuPopupWindow";
     private static Method sSetTouchModalMethod;
@@ -37,7 +36,7 @@ public class MenuPopupWindow extends ListPopupWindow implements MenuItemHoverLis
         super(context, attributeSet, i, i2);
     }
 
-    @Override // androidx.appcompat.widget.ListPopupWindow
+    @Override
     DropDownListView createDropDownListView(Context context, boolean z) {
         MenuDropDownListView menuDropDownListView = new MenuDropDownListView(context, z);
         menuDropDownListView.setHoverListener(this);
@@ -73,7 +72,7 @@ public class MenuPopupWindow extends ListPopupWindow implements MenuItemHoverLis
         Api29Impl.setTouchModal(this.mPopup, z);
     }
 
-    @Override // androidx.appcompat.widget.MenuItemHoverListener
+    @Override
     public void onItemHoverEnter(MenuBuilder menuBuilder, MenuItem menuItem) {
         MenuItemHoverListener menuItemHoverListener = this.mHoverListener;
         if (menuItemHoverListener != null) {
@@ -81,7 +80,7 @@ public class MenuPopupWindow extends ListPopupWindow implements MenuItemHoverLis
         }
     }
 
-    @Override // androidx.appcompat.widget.MenuItemHoverListener
+    @Override
     public void onItemHoverExit(MenuBuilder menuBuilder, MenuItem menuItem) {
         MenuItemHoverListener menuItemHoverListener = this.mHoverListener;
         if (menuItemHoverListener != null) {
@@ -89,55 +88,54 @@ public class MenuPopupWindow extends ListPopupWindow implements MenuItemHoverLis
         }
     }
 
-    /* loaded from: classes.dex */
     public static class MenuDropDownListView extends DropDownListView {
         final int mAdvanceKey;
         private MenuItemHoverListener mHoverListener;
         private MenuItem mHoveredMenuItem;
         final int mRetreatKey;
 
-        @Override // androidx.appcompat.widget.DropDownListView, android.view.ViewGroup, android.view.View
-        public /* bridge */ /* synthetic */ boolean hasFocus() {
+        @Override
+        public boolean hasFocus() {
             return super.hasFocus();
         }
 
-        @Override // androidx.appcompat.widget.DropDownListView, android.view.View
-        public /* bridge */ /* synthetic */ boolean hasWindowFocus() {
+        @Override
+        public boolean hasWindowFocus() {
             return super.hasWindowFocus();
         }
 
-        @Override // androidx.appcompat.widget.DropDownListView, android.view.View
-        public /* bridge */ /* synthetic */ boolean isFocused() {
+        @Override
+        public boolean isFocused() {
             return super.isFocused();
         }
 
-        @Override // androidx.appcompat.widget.DropDownListView, android.view.View
-        public /* bridge */ /* synthetic */ boolean isInTouchMode() {
+        @Override
+        public boolean isInTouchMode() {
             return super.isInTouchMode();
         }
 
-        @Override // androidx.appcompat.widget.DropDownListView
-        public /* bridge */ /* synthetic */ int lookForSelectablePosition(int i, boolean z) {
+        @Override
+        public int lookForSelectablePosition(int i, boolean z) {
             return super.lookForSelectablePosition(i, z);
         }
 
-        @Override // androidx.appcompat.widget.DropDownListView
-        public /* bridge */ /* synthetic */ int measureHeightOfChildrenCompat(int i, int i2, int i3, int i4, int i5) {
+        @Override
+        public int measureHeightOfChildrenCompat(int i, int i2, int i3, int i4, int i5) {
             return super.measureHeightOfChildrenCompat(i, i2, i3, i4, i5);
         }
 
-        @Override // androidx.appcompat.widget.DropDownListView
-        public /* bridge */ /* synthetic */ boolean onForwardedEvent(MotionEvent motionEvent, int i) {
+        @Override
+        public boolean onForwardedEvent(MotionEvent motionEvent, int i) {
             return super.onForwardedEvent(motionEvent, i);
         }
 
-        @Override // androidx.appcompat.widget.DropDownListView, android.widget.AbsListView, android.view.View
-        public /* bridge */ /* synthetic */ boolean onTouchEvent(MotionEvent motionEvent) {
+        @Override
+        public boolean onTouchEvent(MotionEvent motionEvent) {
             return super.onTouchEvent(motionEvent);
         }
 
-        @Override // androidx.appcompat.widget.DropDownListView, android.widget.AbsListView
-        public /* bridge */ /* synthetic */ void setSelector(Drawable drawable) {
+        @Override
+        public void setSelector(Drawable drawable) {
             super.setSelector(drawable);
         }
 
@@ -160,7 +158,7 @@ public class MenuPopupWindow extends ListPopupWindow implements MenuItemHoverLis
             setSelection(-1);
         }
 
-        @Override // android.widget.ListView, android.widget.AbsListView, android.view.View, android.view.KeyEvent.Callback
+        @Override
         public boolean onKeyDown(int i, KeyEvent keyEvent) {
             MenuAdapter menuAdapter;
             ListMenuItemView listMenuItemView = (ListMenuItemView) getSelectedView();
@@ -184,7 +182,7 @@ public class MenuPopupWindow extends ListPopupWindow implements MenuItemHoverLis
             }
         }
 
-        @Override // androidx.appcompat.widget.DropDownListView, android.view.View
+        @Override
         public boolean onHoverEvent(MotionEvent motionEvent) {
             MenuAdapter menuAdapter;
             int i;
@@ -217,9 +215,7 @@ public class MenuPopupWindow extends ListPopupWindow implements MenuItemHoverLis
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes.dex */
-    public static class Api23Impl {
+    static class Api23Impl {
         private Api23Impl() {
         }
 
@@ -232,9 +228,7 @@ public class MenuPopupWindow extends ListPopupWindow implements MenuItemHoverLis
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes.dex */
-    public static class Api29Impl {
+    static class Api29Impl {
         private Api29Impl() {
         }
 

@@ -36,9 +36,7 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.Ref;
-/* compiled from: FocusTargetNode.kt */
 @Metadata(d1 = {"\u0000\u0090\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0010\b\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u000f\b\u0001\u0018\u00002\u00020\u00012\u00020\u00022\u00020\u00032\u00020\u00042\u00020\u00052\u00020\u0006:\u0001YBo\u0012\b\b\u0002\u0010\u0007\u001a\u00020\b\u0012\b\b\u0002\u0010\t\u001a\u00020\n\u0012:\b\u0002\u0010\u000b\u001a4\u0012\u0013\u0012\u00110\r¢\u0006\f\b\u000e\u0012\b\b\u000f\u0012\u0004\b\b(\u0010\u0012\u0013\u0012\u00110\r¢\u0006\f\b\u000e\u0012\b\b\u000f\u0012\u0004\b\b(\u0011\u0012\u0004\u0012\u00020\u0012\u0018\u00010\f\u0012\u0016\b\u0002\u0010\u0013\u001a\u0010\u0012\u0004\u0012\u00020\u0000\u0012\u0004\u0012\u00020\u0012\u0018\u00010\u0014¢\u0006\u0004\b\u0015\u0010\u0016J\b\u0010!\u001a\u00020\nH\u0017J\u0017\u0010!\u001a\u00020\n2\u0006\u0010\"\u001a\u00020#H\u0016¢\u0006\u0004\b$\u0010%J\u0017\u0010&\u001a\u00020\n2\u0006\u0010\"\u001a\u00020#H\u0002¢\u0006\u0004\b'\u0010%J\b\u00109\u001a\u00020\u0012H\u0016J\b\u0010:\u001a\u00020\u0012H\u0016J\b\u0010;\u001a\u00020\u0012H\u0016J\u0010\u0010<\u001a\u00020\u00122\u0006\u0010=\u001a\u00020>H\u0016J\r\u0010?\u001a\u00020@H\u0000¢\u0006\u0002\bAJ\u0019\u0010B\u001a\u00020C2\n\b\u0002\u0010D\u001a\u0004\u0018\u00010>H\u0000¢\u0006\u0002\bEJK\u0010F\u001a\u00020\u00122\u0006\u0010\"\u001a\u00020#2\u0012\u0010G\u001a\u000e\u0012\u0004\u0012\u00020H\u0012\u0004\u0012\u00020\u00120\u00142\u001d\u0010I\u001a\u0019\u0012\u0004\u0012\u00020@\u0012\u0004\u0012\u00020J\u0012\u0004\u0012\u00020\u00120\f¢\u0006\u0002\bKH\u0082\b¢\u0006\u0004\bL\u0010MJ,\u0010N\u001a\u00020\u00122\u0006\u0010\"\u001a\u00020#2\u0012\u0010G\u001a\u000e\u0012\u0004\u0012\u00020H\u0012\u0004\u0012\u00020\u00120\u0014H\u0080\b¢\u0006\u0004\bO\u0010PJ,\u0010Q\u001a\u00020\u00122\u0006\u0010\"\u001a\u00020#2\u0012\u0010G\u001a\u000e\u0012\u0004\u0012\u00020H\u0012\u0004\u0012\u00020\u00120\u0014H\u0080\b¢\u0006\u0004\bR\u0010PJ\r\u0010S\u001a\u00020\u0012H\u0000¢\u0006\u0002\bTJ\u001d\u0010U\u001a\u00020\u00122\u0006\u0010V\u001a\u00020\r2\u0006\u0010W\u001a\u00020\rH\u0000¢\u0006\u0002\bXR\u0011\u0010\t\u001a\u00020\n¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\u0017R@\u0010\u000b\u001a4\u0012\u0013\u0012\u00110\r¢\u0006\f\b\u000e\u0012\b\b\u000f\u0012\u0004\b\b(\u0010\u0012\u0013\u0012\u00110\r¢\u0006\f\b\u000e\u0012\b\b\u000f\u0012\u0004\b\b(\u0011\u0012\u0004\u0012\u00020\u0012\u0018\u00010\fX\u0082\u0004¢\u0006\u0002\n\u0000R\u001c\u0010\u0013\u001a\u0010\u0012\u0004\u0012\u00020\u0000\u0012\u0004\u0012\u00020\u0012\u0018\u00010\u0014X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0018\u001a\u00020\nX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0019\u001a\u00020\nX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u001a\u001a\u0004\u0018\u00010\u001bX\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010\u001c\u001a\u00020\nX\u0096D¢\u0006\b\n\u0000\u001a\u0004\b\u001d\u0010\u0017R\u0014\u0010\u001e\u001a\u00020\u001b8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u001f\u0010 R&\u0010\u0007\u001a\u00020\b2\u0006\u0010(\u001a\u00020\b@VX\u0096\u000e¢\u0006\u0010\n\u0002\u0010-\u001a\u0004\b)\u0010*\"\u0004\b+\u0010,R\u001e\u0010.\u001a\u0004\u0018\u00010/X\u0086\u000e¢\u0006\u0010\n\u0002\u00104\u001a\u0004\b0\u00101\"\u0004\b2\u00103R\u0013\u00105\u001a\u0004\u0018\u0001068F¢\u0006\u0006\u001a\u0004\b7\u00108¨\u0006Z"}, d2 = {"Landroidx/compose/ui/focus/FocusTargetNode;", "Landroidx/compose/ui/node/CompositionLocalConsumerModifierNode;", "Landroidx/compose/ui/node/LayoutAwareModifierNode;", "Landroidx/compose/ui/focus/FocusTargetModifierNode;", "Landroidx/compose/ui/node/ObserverModifierNode;", "Landroidx/compose/ui/modifier/ModifierLocalModifierNode;", "Landroidx/compose/ui/Modifier$Node;", "focusability", "Landroidx/compose/ui/focus/Focusability;", "isInteropViewHost", "", "onFocusChange", "Lkotlin/Function2;", "Landroidx/compose/ui/focus/FocusState;", "Lkotlin/ParameterName;", "name", "previous", UpdateServiceContract.BundleKey.CURRENT, "", "onDispatchEventsCompleted", "Lkotlin/Function1;", "<init>", "(IZLkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/internal/DefaultConstructorMarker;)V", "()Z", "isProcessingCustomExit", "isProcessingCustomEnter", "committedFocusState", "Landroidx/compose/ui/focus/FocusStateImpl;", "shouldAutoInvalidate", "getShouldAutoInvalidate", "focusState", "getFocusState", "()Landroidx/compose/ui/focus/FocusStateImpl;", "requestFocus", "focusDirection", "Landroidx/compose/ui/focus/FocusDirection;", "requestFocus-3ESFkO8", "(I)Z", "assignFocus", "assignFocus-3ESFkO8", "value", "getFocusability-LCbbffg", "()I", "setFocusability-josRg5g", "(I)V", "I", "previouslyFocusedChildHash", "", "getPreviouslyFocusedChildHash", "()Ljava/lang/Integer;", "setPreviouslyFocusedChildHash", "(Ljava/lang/Integer;)V", "Ljava/lang/Integer;", "beyondBoundsLayoutParent", "Landroidx/compose/ui/layout/BeyondBoundsLayout;", "getBeyondBoundsLayoutParent", "()Landroidx/compose/ui/layout/BeyondBoundsLayout;", "onObservedReadsChanged", "onReset", "onDetach", "onPlaced", "coordinates", "Landroidx/compose/ui/layout/LayoutCoordinates;", "fetchFocusProperties", "Landroidx/compose/ui/focus/FocusProperties;", "fetchFocusProperties$ui", "fetchFocusRect", "Landroidx/compose/ui/geometry/Rect;", "relativeCoordinates", "fetchFocusRect$ui", "fetchCustomEnterOrExit", "block", "Landroidx/compose/ui/focus/FocusRequester;", "enterOrExit", "Landroidx/compose/ui/focus/FocusEnterExitScope;", "Lkotlin/ExtensionFunctionType;", "fetchCustomEnterOrExit-ULY8qGw", "(ILkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function2;)V", "fetchCustomEnter", "fetchCustomEnter-aToIllA$ui", "(ILkotlin/jvm/functions/Function1;)V", "fetchCustomExit", "fetchCustomExit-aToIllA$ui", "invalidateFocus", "invalidateFocus$ui", "dispatchFocusCallbacks", "previousState", "newState", "dispatchFocusCallbacks$ui", "FocusTargetElement", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class FocusTargetNode extends Modifier.Node implements CompositionLocalConsumerModifierNode, LayoutAwareModifierNode, FocusTargetModifierNode, ObserverModifierNode, ModifierLocalModifierNode {
     public static final int $stable = 8;
     private FocusStateImpl committedFocusState;
@@ -51,12 +49,10 @@ public final class FocusTargetNode extends Modifier.Node implements CompositionL
     private Integer previouslyFocusedChildHash;
     private final boolean shouldAutoInvalidate;
 
-    /* compiled from: FocusTargetNode.kt */
     @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
-        public static final /* synthetic */ int[] $EnumSwitchMapping$1;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
+        public static final int[] $EnumSwitchMapping$1;
 
         static {
             int[] iArr = new int[CustomDestinationResult.values().length];
@@ -98,11 +94,10 @@ public final class FocusTargetNode extends Modifier.Node implements CompositionL
         }
     }
 
-    public /* synthetic */ FocusTargetNode(int i, boolean z, Function2 function2, Function1 function1, DefaultConstructorMarker defaultConstructorMarker) {
+    public FocusTargetNode(int i, boolean z, Function2 function2, Function1 function1, DefaultConstructorMarker defaultConstructorMarker) {
         this(i, z, function2, function1);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     private FocusTargetNode(int i, boolean z, Function2<? super FocusState, ? super FocusState, Unit> function2, Function1<? super FocusTargetNode, Unit> function1) {
         this.isInteropViewHost = z;
         this.onFocusChange = function2;
@@ -110,7 +105,7 @@ public final class FocusTargetNode extends Modifier.Node implements CompositionL
         this.focusability = i;
     }
 
-    public /* synthetic */ FocusTargetNode(int i, boolean z, Function2 function2, Function1 function1, int i2, DefaultConstructorMarker defaultConstructorMarker) {
+    public FocusTargetNode(int i, boolean z, Function2 function2, Function1 function1, int i2, DefaultConstructorMarker defaultConstructorMarker) {
         this((i2 & 1) != 0 ? Focusability.Companion.m5037getAlwaysLCbbffg() : i, (i2 & 2) != 0 ? false : z, (i2 & 4) != 0 ? null : function2, (i2 & 8) != 0 ? null : function1, null);
     }
 
@@ -118,19 +113,12 @@ public final class FocusTargetNode extends Modifier.Node implements CompositionL
         return this.isInteropViewHost;
     }
 
-    @Override // androidx.compose.ui.Modifier.Node
+    @Override
     public boolean getShouldAutoInvalidate() {
         return this.shouldAutoInvalidate;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r3v11, types: [java.lang.Object] */
-    /* JADX WARN: Type inference failed for: r3v12 */
-    /* JADX WARN: Type inference failed for: r3v13 */
-    /* JADX WARN: Type inference failed for: r3v14 */
-    /* JADX WARN: Type inference failed for: r3v17 */
-    /* JADX WARN: Type inference failed for: r3v9 */
-    @Override // androidx.compose.ui.focus.FocusTargetModifierNode
+    @Override
     public FocusStateImpl getFocusState() {
         FocusOwner focusOwner;
         FocusTargetNode activeFocusTargetNode;
@@ -204,28 +192,25 @@ public final class FocusTargetNode extends Modifier.Node implements CompositionL
         return FocusStateImpl.Inactive;
     }
 
-    @Override // androidx.compose.ui.focus.FocusTargetModifierNode
+    @Override
     @Deprecated(level = DeprecationLevel.HIDDEN, message = "Use the version accepting FocusDirection", replaceWith = @ReplaceWith(expression = "this.requestFocus()", imports = {}))
-    public /* synthetic */ boolean requestFocus() {
+    public boolean requestFocus() {
         return mo5012requestFocus3ESFkO8(FocusDirection.Companion.m4983getEnterdhqQ8s());
     }
 
-    @Override // androidx.compose.ui.focus.FocusTargetModifierNode
-    /* renamed from: requestFocus-3ESFkO8 */
+    @Override
     public boolean mo5012requestFocus3ESFkO8(final int i) {
         Trace.beginSection("FocusTransactions:requestFocus");
         try {
             if (fetchFocusProperties$ui().getCanFocus()) {
                 return m5017assignFocus3ESFkO8(i);
             }
-            return TwoDimensionalFocusSearchKt.m5049findChildCorrespondingToFocusEnterOMvw8(this, i, new Function1<FocusTargetNode, Boolean>() { // from class: androidx.compose.ui.focus.FocusTargetNode$requestFocus$1$1
-                /* JADX INFO: Access modifiers changed from: package-private */
-                /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+            return TwoDimensionalFocusSearchKt.m5049findChildCorrespondingToFocusEnterOMvw8(this, i, new Function1<FocusTargetNode, Boolean>() {
                 {
                     super(1);
                 }
 
-                @Override // kotlin.jvm.functions.Function1
+                @Override
                 public final Boolean invoke(FocusTargetNode focusTargetNode) {
                     boolean m5017assignFocus3ESFkO8;
                     m5017assignFocus3ESFkO8 = focusTargetNode.m5017assignFocus3ESFkO8(i);
@@ -237,8 +222,6 @@ public final class FocusTargetNode extends Modifier.Node implements CompositionL
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: assignFocus-3ESFkO8  reason: not valid java name */
     public final boolean m5017assignFocus3ESFkO8(int i) {
         int i2 = WhenMappings.$EnumSwitchMapping$0[FocusTransactionsKt.m5024performCustomRequestFocusMxy_nc0(this, i).ordinal()];
         if (i2 != 1) {
@@ -253,14 +236,12 @@ public final class FocusTargetNode extends Modifier.Node implements CompositionL
         return FocusTransactionsKt.performRequestFocus(this);
     }
 
-    @Override // androidx.compose.ui.focus.FocusTargetModifierNode
-    /* renamed from: getFocusability-LCbbffg */
+    @Override
     public int mo5011getFocusabilityLCbbffg() {
         return this.focusability;
     }
 
-    @Override // androidx.compose.ui.focus.FocusTargetModifierNode
-    /* renamed from: setFocusability-josRg5g */
+    @Override
     public void mo5013setFocusabilityjosRg5g(int i) {
         if (Focusability.m5033equalsimpl0(this.focusability, i)) {
             return;
@@ -299,19 +280,19 @@ public final class FocusTargetNode extends Modifier.Node implements CompositionL
         return DelegatableNodeKt.findNearestBeyondBoundsLayoutAncestor(this);
     }
 
-    @Override // androidx.compose.ui.node.ObserverModifierNode
+    @Override
     public void onObservedReadsChanged() {
         invalidateFocus$ui();
     }
 
-    @Override // androidx.compose.ui.Modifier.Node
+    @Override
     public void onReset() {
         if (getFocusState().isFocused()) {
             DelegatableNodeKt.requireOwner(this).getFocusOwner().mo4994clearFocusI7lrPNg(true, true, true, FocusDirection.Companion.m4984getExitdhqQ8s());
         }
     }
 
-    @Override // androidx.compose.ui.Modifier.Node
+    @Override
     public void onDetach() {
         int i = WhenMappings.$EnumSwitchMapping$1[getFocusState().ordinal()];
         if (i == 1 || i == 2) {
@@ -335,7 +316,7 @@ public final class FocusTargetNode extends Modifier.Node implements CompositionL
         this.previouslyFocusedChildHash = null;
     }
 
-    @Override // androidx.compose.ui.node.LayoutAwareModifierNode
+    @Override
     public void onPlaced(LayoutCoordinates layoutCoordinates) {
         if (ComposeUiFlags.isInitialFocusOnFocusableAvailable) {
             DelegatableNodeKt.requireOwner(getNode()).getFocusOwner().focusTargetAvailable();
@@ -407,7 +388,7 @@ public final class FocusTargetNode extends Modifier.Node implements CompositionL
         return focusPropertiesImpl;
     }
 
-    public static /* synthetic */ Rect fetchFocusRect$ui$default(FocusTargetNode focusTargetNode, LayoutCoordinates layoutCoordinates, int i, Object obj) {
+    public static Rect fetchFocusRect$ui$default(FocusTargetNode focusTargetNode, LayoutCoordinates layoutCoordinates, int i, Object obj) {
         if ((i & 1) != 0) {
             layoutCoordinates = null;
         }
@@ -420,7 +401,6 @@ public final class FocusTargetNode extends Modifier.Node implements CompositionL
         return focusRect != FocusProperties.Companion.getUnsetFocusRect() ? layoutCoordinates == null ? focusRect : focusRect.m5140translatek4lQ0M(LayoutCoordinates.m6825localPositionOfS_NoaFU$default(layoutCoordinates, DelegatableNodeKt.requireLayoutCoordinates(this), 0L, false, 6, null)) : (layoutCoordinates == null || (localBoundingBoxOf = layoutCoordinates.localBoundingBoxOf(DelegatableNodeKt.requireLayoutCoordinates(this), false)) == null) ? RectKt.m5143Recttz77jQw(Offset.Companion.m5119getZeroF1C5BW0(), IntSizeKt.m8343toSizeozmzZPI(DelegatableNodeKt.requireLayoutCoordinates(this).mo6826getSizeYbymL2g())) : localBoundingBoxOf;
     }
 
-    /* renamed from: fetchCustomEnterOrExit-ULY8qGw  reason: not valid java name */
     private final void m5018fetchCustomEnterOrExitULY8qGw(int i, Function1<? super FocusRequester, Unit> function1, Function2<? super FocusProperties, ? super FocusEnterExitScope, Unit> function2) {
         FocusProperties fetchFocusProperties$ui = fetchFocusProperties$ui();
         CancelIndicatingFocusBoundaryScope cancelIndicatingFocusBoundaryScope = new CancelIndicatingFocusBoundaryScope(i, null);
@@ -436,7 +416,6 @@ public final class FocusTargetNode extends Modifier.Node implements CompositionL
         }
     }
 
-    /* renamed from: fetchCustomEnter-aToIllA$ui  reason: not valid java name */
     public final void m5019fetchCustomEnteraToIllA$ui(int i, Function1<? super FocusRequester, Unit> function1) {
         if (this.isProcessingCustomEnter) {
             return;
@@ -459,7 +438,6 @@ public final class FocusTargetNode extends Modifier.Node implements CompositionL
         }
     }
 
-    /* renamed from: fetchCustomExit-aToIllA$ui  reason: not valid java name */
     public final void m5020fetchCustomExitaToIllA$ui(int i, Function1<? super FocusRequester, Unit> function1) {
         if (this.isProcessingCustomExit) {
             return;
@@ -492,21 +470,17 @@ public final class FocusTargetNode extends Modifier.Node implements CompositionL
             return;
         }
         final Ref.ObjectRef objectRef = new Ref.ObjectRef();
-        ObserverModifierNodeKt.observeReads(this, new Function0<Unit>() { // from class: androidx.compose.ui.focus.FocusTargetNode$invalidateFocus$1
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        ObserverModifierNodeKt.observeReads(this, new Function0<Unit>() {
             {
                 super(0);
             }
 
-            @Override // kotlin.jvm.functions.Function0
-            public /* bridge */ /* synthetic */ Unit invoke() {
+            @Override
+            public Unit invoke() {
                 invoke2();
                 return Unit.INSTANCE;
             }
 
-            /* JADX WARN: Type inference failed for: r1v2, types: [androidx.compose.ui.focus.FocusProperties, T] */
-            /* renamed from: invoke  reason: avoid collision after fix types in other method */
             public final void invoke2() {
                 objectRef.element = this.fetchFocusProperties$ui();
             }
@@ -600,36 +574,34 @@ public final class FocusTargetNode extends Modifier.Node implements CompositionL
         }
     }
 
-    /* compiled from: FocusTargetNode.kt */
     @Metadata(d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\bÁ\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0003\u0010\u0004J\b\u0010\u0005\u001a\u00020\u0002H\u0016J\u0010\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\u0002H\u0016J\f\u0010\t\u001a\u00020\u0007*\u00020\nH\u0016J\b\u0010\u000b\u001a\u00020\fH\u0016J\u0013\u0010\r\u001a\u00020\u000e2\b\u0010\u000f\u001a\u0004\u0018\u00010\u0010H\u0096\u0002¨\u0006\u0011"}, d2 = {"Landroidx/compose/ui/focus/FocusTargetNode$FocusTargetElement;", "Landroidx/compose/ui/node/ModifierNodeElement;", "Landroidx/compose/ui/focus/FocusTargetNode;", "<init>", "()V", "create", "update", "", "node", "inspectableProperties", "Landroidx/compose/ui/platform/InspectorInfo;", "hashCode", "", "equals", "", "other", "", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public static final class FocusTargetElement extends ModifierNodeElement<FocusTargetNode> {
         public static final int $stable = 0;
         public static final FocusTargetElement INSTANCE = new FocusTargetElement();
 
-        @Override // androidx.compose.ui.node.ModifierNodeElement
+        @Override
         public boolean equals(Object obj) {
             return obj == this;
         }
 
-        @Override // androidx.compose.ui.node.ModifierNodeElement
+        @Override
         public void update(FocusTargetNode focusTargetNode) {
         }
 
         private FocusTargetElement() {
         }
 
-        @Override // androidx.compose.ui.node.ModifierNodeElement
+        @Override
         public FocusTargetNode create() {
             return new FocusTargetNode(0, false, null, null, 15, null);
         }
 
-        @Override // androidx.compose.ui.node.ModifierNodeElement
+        @Override
         public void inspectableProperties(InspectorInfo inspectorInfo) {
             inspectorInfo.setName("focusTarget");
         }
 
-        @Override // androidx.compose.ui.node.ModifierNodeElement
+        @Override
         public int hashCode() {
             return "focusTarget".hashCode();
         }

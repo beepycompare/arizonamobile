@@ -7,7 +7,6 @@ import android.os.Build;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewConfiguration;
-/* loaded from: classes4.dex */
 public class InsetDialogOnTouchListener implements View.OnTouchListener {
     private final Dialog dialog;
     private final int leftInset;
@@ -21,7 +20,7 @@ public class InsetDialogOnTouchListener implements View.OnTouchListener {
         this.prePieSlop = ViewConfiguration.get(dialog.getContext()).getScaledWindowTouchSlop();
     }
 
-    @Override // android.view.View.OnTouchListener
+    @Override
     public boolean onTouch(View view, MotionEvent motionEvent) {
         View findViewById = view.findViewById(16908290);
         int left = this.leftInset + findViewById.getLeft();

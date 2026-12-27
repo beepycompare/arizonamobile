@@ -10,19 +10,15 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
-/* compiled from: com.google.android.play:feature-delivery@@2.1.0 */
-/* loaded from: classes4.dex */
 final class zzat implements zzan {
     zzat() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static Object zzc(ClassLoader classLoader) {
+    static Object zzc(ClassLoader classLoader) {
         return zzbk.zzb(classLoader, "pathList", Object.class).zzc();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void zzd(ClassLoader classLoader, Set set) {
+    static void zzd(ClassLoader classLoader, Set set) {
         if (set.isEmpty()) {
             return;
         }
@@ -42,8 +38,7 @@ final class zzat implements zzan {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean zze(ClassLoader classLoader, File file, File file2, boolean z, zzas zzasVar, String str, zzar zzarVar) {
+    static boolean zze(ClassLoader classLoader, File file, File file2, boolean z, zzas zzasVar, String str, zzar zzarVar) {
         ArrayList arrayList = new ArrayList();
         Object zzc = zzc(classLoader);
         zzbi zza = zzbk.zza(zzc, "dexElements", Object.class);
@@ -77,12 +72,12 @@ final class zzat implements zzan {
         return false;
     }
 
-    @Override // com.google.android.play.core.splitinstall.internal.zzan
+    @Override
     public final void zza(ClassLoader classLoader, Set set) {
         zzd(classLoader, set);
     }
 
-    @Override // com.google.android.play.core.splitinstall.internal.zzan
+    @Override
     public final boolean zzb(ClassLoader classLoader, File file, File file2, boolean z) {
         return zze(classLoader, file, file2, z, new zzap(), "zip", new zzaq());
     }

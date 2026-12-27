@@ -10,7 +10,6 @@ import androidx.constraintlayout.widget.Guideline;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class LinkingLayoutBinding implements ViewBinding {
     public final Guideline centerLine;
     public final TextView defenceAccountTitle;
@@ -54,7 +53,7 @@ public final class LinkingLayoutBinding implements ViewBinding {
         this.vkIc = vkIc;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

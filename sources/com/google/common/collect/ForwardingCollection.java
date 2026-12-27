@@ -5,17 +5,18 @@ import java.util.Collection;
 import java.util.Iterator;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public abstract class ForwardingCollection<E> extends ForwardingObject implements Collection<E> {
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.common.collect.ForwardingObject
+    @Override
     public abstract Collection<E> delegate();
+
+    protected ForwardingCollection() {
+    }
 
     public Iterator<E> iterator() {
         return delegate().iterator();
     }
 
-    @Override // java.util.Collection
+    @Override
     public int size() {
         return delegate().size();
     }
@@ -24,7 +25,7 @@ public abstract class ForwardingCollection<E> extends ForwardingObject implement
         return delegate().removeAll(collection);
     }
 
-    @Override // java.util.Collection
+    @Override
     public boolean isEmpty() {
         return delegate().isEmpty();
     }
@@ -69,13 +70,11 @@ public abstract class ForwardingCollection<E> extends ForwardingObject implement
         return Iterators.contains(iterator(), object);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public boolean standardContainsAll(Collection<?> collection) {
+    protected boolean standardContainsAll(Collection<?> collection) {
         return Collections2.containsAllImpl(this, collection);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public boolean standardAddAll(Collection<? extends E> collection) {
+    protected boolean standardAddAll(Collection<? extends E> collection) {
         return Iterators.addAll(this, collection.iterator());
     }
 
@@ -94,8 +93,7 @@ public abstract class ForwardingCollection<E> extends ForwardingObject implement
         return Iterators.removeAll(iterator(), collection);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public boolean standardRetainAll(Collection<?> collection) {
+    protected boolean standardRetainAll(Collection<?> collection) {
         return Iterators.retainAll(iterator(), collection);
     }
 
@@ -107,18 +105,15 @@ public abstract class ForwardingCollection<E> extends ForwardingObject implement
         return !iterator().hasNext();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public String standardToString() {
+    protected String standardToString() {
         return Collections2.toStringImpl(this);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public Object[] standardToArray() {
+    protected Object[] standardToArray() {
         return toArray(new Object[size()]);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public <T> T[] standardToArray(T[] array) {
+    protected <T> T[] standardToArray(T[] array) {
         return (T[]) ObjectArrays.toArrayImpl(this, array);
     }
 }

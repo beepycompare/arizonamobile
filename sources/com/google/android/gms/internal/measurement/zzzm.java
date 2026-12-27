@@ -2,8 +2,6 @@ package com.google.android.gms.internal.measurement;
 
 import java.util.HashMap;
 import java.util.Map;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzzm {
     private static final zzzp zza = new zzzk();
     private static final zzzo zzb = new zzzl();
@@ -17,8 +15,7 @@ public final class zzzm {
         return this;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zzb(zzyl zzylVar) {
+    final void zzb(zzyl zzylVar) {
         zzabr.zza(zzylVar, "key");
         if (zzylVar.zzf()) {
             zzzo zzzoVar = zzb;
@@ -38,23 +35,19 @@ public final class zzzm {
         return new zzzn(this, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ Map zzd() {
+    final Map zzd() {
         return this.zzc;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ Map zze() {
+    final Map zze() {
         return this.zzd;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ zzzp zzf() {
+    final zzzp zzf() {
         return this.zze;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ zzzo zzg() {
+    final zzzo zzg() {
         return this.zzf;
     }
 }

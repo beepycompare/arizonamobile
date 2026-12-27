@@ -12,7 +12,6 @@ import com.google.android.datatransport.runtime.synchronization.SynchronizationG
 import java.util.concurrent.Executor;
 import java.util.logging.Logger;
 import javax.inject.Inject;
-/* loaded from: classes4.dex */
 public class DefaultScheduler implements Scheduler {
     private static final Logger LOGGER = Logger.getLogger(TransportRuntime.class.getName());
     private final BackendRegistry backendRegistry;
@@ -30,19 +29,17 @@ public class DefaultScheduler implements Scheduler {
         this.guard = synchronizationGuard;
     }
 
-    @Override // com.google.android.datatransport.runtime.scheduling.Scheduler
+    @Override
     public void schedule(final TransportContext transportContext, final EventInternal eventInternal, final TransportScheduleCallback transportScheduleCallback) {
-        this.executor.execute(new Runnable() { // from class: com.google.android.datatransport.runtime.scheduling.DefaultScheduler$$ExternalSyntheticLambda0
-            @Override // java.lang.Runnable
+        this.executor.execute(new Runnable() {
+            @Override
             public final void run() {
-                DefaultScheduler.this.m9546x41d0caed(transportContext, transportScheduleCallback, eventInternal);
+                DefaultScheduler.this.m9547x41d0caed(transportContext, transportScheduleCallback, eventInternal);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$schedule$1$com-google-android-datatransport-runtime-scheduling-DefaultScheduler  reason: not valid java name */
-    public /* synthetic */ void m9546x41d0caed(final TransportContext transportContext, TransportScheduleCallback transportScheduleCallback, EventInternal eventInternal) {
+    void m9547x41d0caed(final TransportContext transportContext, TransportScheduleCallback transportScheduleCallback, EventInternal eventInternal) {
         try {
             TransportBackend transportBackend = this.backendRegistry.get(transportContext.getBackendName());
             if (transportBackend == null) {
@@ -52,10 +49,10 @@ public class DefaultScheduler implements Scheduler {
                 return;
             }
             final EventInternal decorate = transportBackend.decorate(eventInternal);
-            this.guard.runCriticalSection(new SynchronizationGuard.CriticalSection() { // from class: com.google.android.datatransport.runtime.scheduling.DefaultScheduler$$ExternalSyntheticLambda1
-                @Override // com.google.android.datatransport.runtime.synchronization.SynchronizationGuard.CriticalSection
+            this.guard.runCriticalSection(new SynchronizationGuard.CriticalSection() {
+                @Override
                 public final Object execute() {
-                    return DefaultScheduler.this.m9545x8f06a4e(transportContext, decorate);
+                    return DefaultScheduler.this.m9546x8f06a4e(transportContext, decorate);
                 }
             });
             transportScheduleCallback.onSchedule(null);
@@ -65,9 +62,7 @@ public class DefaultScheduler implements Scheduler {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$schedule$0$com-google-android-datatransport-runtime-scheduling-DefaultScheduler  reason: not valid java name */
-    public /* synthetic */ Object m9545x8f06a4e(TransportContext transportContext, EventInternal eventInternal) {
+    Object m9546x8f06a4e(TransportContext transportContext, EventInternal eventInternal) {
         this.eventStore.persist(transportContext, eventInternal);
         this.workScheduler.schedule(transportContext, 1);
         return null;

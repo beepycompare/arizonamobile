@@ -3,18 +3,14 @@ package androidx.fragment.app;
 import android.os.Parcel;
 import android.os.Parcelable;
 import androidx.lifecycle.Lifecycle;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes2.dex */
-public final class FragmentState implements Parcelable {
-    public static final Parcelable.Creator<FragmentState> CREATOR = new Parcelable.Creator<FragmentState>() { // from class: androidx.fragment.app.FragmentState.1
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // android.os.Parcelable.Creator
+final class FragmentState implements Parcelable {
+    public static final Parcelable.Creator<FragmentState> CREATOR = new Parcelable.Creator<FragmentState>() {
+        @Override
         public FragmentState createFromParcel(Parcel parcel) {
             return new FragmentState(parcel);
         }
 
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // android.os.Parcelable.Creator
+        @Override
         public FragmentState[] newArray(int i) {
             return new FragmentState[i];
         }
@@ -34,13 +30,12 @@ public final class FragmentState implements Parcelable {
     final boolean mUserVisibleHint;
     final String mWho;
 
-    @Override // android.os.Parcelable
+    @Override
     public int describeContents() {
         return 0;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public FragmentState(Fragment fragment) {
+    FragmentState(Fragment fragment) {
         this.mClassName = fragment.getClass().getName();
         this.mWho = fragment.mWho;
         this.mFromLayout = fragment.mFromLayout;
@@ -74,8 +69,7 @@ public final class FragmentState implements Parcelable {
         this.mUserVisibleHint = parcel.readInt() != 0;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Fragment instantiate(FragmentFactory fragmentFactory, ClassLoader classLoader) {
+    Fragment instantiate(FragmentFactory fragmentFactory, ClassLoader classLoader) {
         Fragment instantiate = fragmentFactory.instantiate(classLoader, this.mClassName);
         instantiate.mWho = this.mWho;
         instantiate.mFromLayout = this.mFromLayout;
@@ -137,7 +131,7 @@ public final class FragmentState implements Parcelable {
         return sb.toString();
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public void writeToParcel(Parcel parcel, int i) {
         parcel.writeString(this.mClassName);
         parcel.writeString(this.mWho);

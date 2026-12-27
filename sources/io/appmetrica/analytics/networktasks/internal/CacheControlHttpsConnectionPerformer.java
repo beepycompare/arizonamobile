@@ -5,14 +5,10 @@ import io.appmetrica.analytics.networkapi.Response;
 import io.appmetrica.analytics.networktasks.impl.a;
 import java.util.List;
 import javax.net.ssl.SSLSocketFactory;
-/* loaded from: classes5.dex */
 public class CacheControlHttpsConnectionPerformer {
-
-    /* renamed from: a  reason: collision with root package name */
-    private final a f1396a;
+    private final a f1395a;
     private final SSLSocketFactory b;
 
-    /* loaded from: classes5.dex */
     public interface Client {
         String getOldETag();
 
@@ -31,7 +27,7 @@ public class CacheControlHttpsConnectionPerformer {
         Response a2;
         int code;
         try {
-            a aVar = this.f1396a;
+            a aVar = this.f1395a;
             String oldETag = client.getOldETag();
             SSLSocketFactory sSLSocketFactory = this.b;
             aVar.getClass();
@@ -50,7 +46,7 @@ public class CacheControlHttpsConnectionPerformer {
     }
 
     CacheControlHttpsConnectionPerformer(a aVar, SSLSocketFactory sSLSocketFactory) {
-        this.f1396a = aVar;
+        this.f1395a = aVar;
         this.b = sSLSocketFactory;
     }
 }

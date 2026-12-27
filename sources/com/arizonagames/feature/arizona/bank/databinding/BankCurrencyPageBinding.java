@@ -10,7 +10,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.arizonagames.feature.arizona.bank.R;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-/* loaded from: classes3.dex */
 public final class BankCurrencyPageBinding implements ViewBinding {
     public final CustomCardView bankCurrencyBalanceBar;
     public final TextView bankCurrencyBalanceDollars;
@@ -24,7 +23,7 @@ public final class BankCurrencyPageBinding implements ViewBinding {
         this.bankCurrencyList = recyclerView;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

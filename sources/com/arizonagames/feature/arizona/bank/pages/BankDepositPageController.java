@@ -39,9 +39,7 @@ import kotlinx.coroutines.SupervisorKt;
 import ru.mrlargha.commonui.R;
 import ru.mrlargha.commonui.core.IBackendNotifier;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-/* compiled from: BankDepositPageController.kt */
 @Metadata(d1 = {"\u0000\u0094\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\b\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\r\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0005\b\u0000\u0018\u00002\u00020\u0001:\u0001FB1\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0018\u0010\u0006\u001a\u0014\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020\t\u0012\u0004\u0012\u00020\n0\u0007¢\u0006\u0004\b\u000b\u0010\fJ\u0010\u0010\"\u001a\u00020\n2\u0006\u0010#\u001a\u00020$H\u0016J\b\u0010%\u001a\u00020\nH\u0016J\u0018\u0010&\u001a\u00020\n2\u0006\u0010'\u001a\u00020\u001c2\u0006\u0010(\u001a\u00020 H\u0002J\u0012\u0010)\u001a\u00020\n2\b\u0010*\u001a\u0004\u0018\u00010\u001eH\u0002J\b\u0010+\u001a\u00020\nH\u0002J\u0010\u0010,\u001a\u00020\n2\u0006\u0010-\u001a\u00020\u001aH\u0002J\b\u0010.\u001a\u00020\nH\u0002J\b\u0010/\u001a\u00020\nH\u0002J \u00100\u001a\u00020\n2\u0006\u00101\u001a\u0002022\u0006\u00103\u001a\u0002042\u0006\u00105\u001a\u000206H\u0002J\u0010\u00107\u001a\u00020\n2\u0006\u0010(\u001a\u00020 H\u0002J\b\u00108\u001a\u00020\nH\u0002J\u0012\u00109\u001a\u00020:2\b\u0010*\u001a\u0004\u0018\u00010\u001eH\u0002J\b\u0010;\u001a\u00020\nH\u0002J\u0018\u0010<\u001a\u00020\n2\u0006\u0010=\u001a\u00020>2\u0006\u0010?\u001a\u00020\bH\u0002J\b\u0010@\u001a\u00020\nH\u0002J \u0010A\u001a\u00020B2\u0006\u0010-\u001a\u00020\u001a2\u0006\u0010?\u001a\u00020\b2\u0006\u0010C\u001a\u00020\bH\u0002J\f\u0010D\u001a\u000206*\u00020 H\u0002J\f\u0010E\u001a\u00020 *\u00020 H\u0002R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R \u0010\u0006\u001a\u0014\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020\t\u0012\u0004\u0012\u00020\n0\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\r\u001a\u00020\u000eX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010R\u0014\u0010\u0011\u001a\u00020\u0012X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0014R\u000e\u0010\u0015\u001a\u00020\u0016X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u0017\u001a\u0004\u0018\u00010\u0018X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0019\u001a\u00020\u001aX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u001b\u001a\u0004\u0018\u00010\u001cX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u001d\u001a\u0004\u0018\u00010\u001eX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001f\u001a\u00020 X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010!\u001a\u00020 X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006G"}, d2 = {"Lcom/arizonagames/feature/arizona/bank/pages/BankDepositPageController;", "Lcom/arizonagames/feature/arizona/bank/pages/BankPageController;", "targetActivity", "Landroid/app/Activity;", "binding", "Lcom/arizonagames/feature/arizona/bank/databinding/BankDepositPageBinding;", "onAction", "Lkotlin/Function2;", "", "Lcom/arizonagames/feature/arizona/bank/BankSendSubId;", "", "<init>", "(Landroid/app/Activity;Lcom/arizonagames/feature/arizona/bank/databinding/BankDepositPageBinding;Lkotlin/jvm/functions/Function2;)V", "page", "Lcom/arizonagames/feature/arizona/bank/BankPage;", "getPage", "()Lcom/arizonagames/feature/arizona/bank/BankPage;", "root", "Landroid/view/View;", "getRoot", "()Landroid/view/View;", "scope", "Lkotlinx/coroutines/CoroutineScope;", "disabledTimeJob", "Lkotlinx/coroutines/Job;", "selectedRange", "Lcom/arizonagames/feature/arizona/bank/pages/BankDepositPageController$DepositIncomeRange;", "currentDeposit", "Lcom/arizonagames/feature/arizona/bank/BankDepositInfo;", "currentIncome", "Lcom/arizonagames/feature/arizona/bank/BankIncomeInfo;", "serverDisabledTime", "Lcom/arizonagames/feature/arizona/bank/BankDepositDisabledTime;", "displayedDisabledTime", "bind", "payload", "Lcom/arizonagames/feature/arizona/bank/BankScreenPayload;", "resetState", "renderDepositSummary", "deposit", "disabledTime", "renderIncome", "income", "setupRangeTabs", "selectRange", "range", "setupActionClicks", "updateRangeTabs", "updateRangeTab", "card", "Lru/mrlargha/commonui/utils/ui/CustomCardView;", "textView", "Landroid/widget/TextView;", "isSelected", "", "syncDisabledTime", "restartDisabledTimeTicker", "currentRangeIncome", "Lcom/arizonagames/feature/arizona/bank/BankIncomeRangeInfo;", "setupChartTooltip", "showChartTooltip", "selection", "Lcom/arizonagames/feature/arizona/bank/views/BankIncomeChartView$PointSelection;", "historySize", "hideChartTooltip", "buildChartPointDate", "", "pointIndex", "hasAnyActiveTimer", "tick", "DepositIncomeRange", "bank"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class BankDepositPageController implements BankPageController {
     private final BankDepositPageBinding binding;
     private BankDepositInfo currentDeposit;
@@ -56,11 +54,9 @@ public final class BankDepositPageController implements BankPageController {
     private BankDepositDisabledTime serverDisabledTime;
     private final Activity targetActivity;
 
-    /* compiled from: BankDepositPageController.kt */
     @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
 
         static {
             int[] iArr = new int[DepositIncomeRange.values().length];
@@ -80,7 +76,6 @@ public final class BankDepositPageController implements BankPageController {
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public BankDepositPageController(Activity targetActivity, BankDepositPageBinding binding, Function2<? super Integer, ? super BankSendSubId, Unit> onAction) {
         Intrinsics.checkNotNullParameter(targetActivity, "targetActivity");
         Intrinsics.checkNotNullParameter(binding, "binding");
@@ -99,13 +94,13 @@ public final class BankDepositPageController implements BankPageController {
         setupRangeTabs();
         setupActionClicks();
         setupChartTooltip();
-        binding.getRoot().addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() { // from class: com.arizonagames.feature.arizona.bank.pages.BankDepositPageController.1
-            @Override // android.view.View.OnAttachStateChangeListener
+        binding.getRoot().addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
+            @Override
             public void onViewAttachedToWindow(View v) {
                 Intrinsics.checkNotNullParameter(v, "v");
             }
 
-            @Override // android.view.View.OnAttachStateChangeListener
+            @Override
             public void onViewDetachedFromWindow(View v) {
                 Intrinsics.checkNotNullParameter(v, "v");
                 Job job = BankDepositPageController.this.disabledTimeJob;
@@ -117,27 +112,27 @@ public final class BankDepositPageController implements BankPageController {
         });
     }
 
-    @Override // com.arizonagames.feature.arizona.bank.pages.BankPageController
-    public /* bridge */ IBackendNotifier getNotifier() {
+    @Override
+    public IBackendNotifier getNotifier() {
         return super.getNotifier();
     }
 
-    @Override // com.arizonagames.feature.arizona.bank.pages.BankPageController
-    public /* bridge */ void setVisible(boolean z, boolean z2, int i) {
+    @Override
+    public void setVisible(boolean z, boolean z2, int i) {
         super.setVisible(z, z2, i);
     }
 
-    @Override // com.arizonagames.feature.arizona.bank.pages.BankPageController
+    @Override
     public BankPage getPage() {
         return this.page;
     }
 
-    @Override // com.arizonagames.feature.arizona.bank.pages.BankPageController
+    @Override
     public View getRoot() {
         return this.root;
     }
 
-    @Override // com.arizonagames.feature.arizona.bank.pages.BankPageController
+    @Override
     public void bind(BankScreenPayload payload) {
         Intrinsics.checkNotNullParameter(payload, "payload");
         BankDepositPageBinding bankDepositPageBinding = this.binding;
@@ -162,7 +157,7 @@ public final class BankDepositPageController implements BankPageController {
         renderIncome(payload.getIncome());
     }
 
-    @Override // com.arizonagames.feature.arizona.bank.pages.BankPageController
+    @Override
     public void resetState() {
         this.selectedRange = DepositIncomeRange.DAY;
         this.currentDeposit = null;
@@ -177,7 +172,6 @@ public final class BankDepositPageController implements BankPageController {
         bind(new BankScreenPayload(null, null, null, null, null, null, null, null, null, 0L, null, null, null, null, null, null, null, null, null, null, null, null, 4194303, null));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void renderDepositSummary(BankDepositInfo bankDepositInfo, BankDepositDisabledTime bankDepositDisabledTime) {
         BankDepositPageBinding bankDepositPageBinding = this.binding;
         bankDepositPageBinding.bankDepositBalance.setText(BankUiFormatterKt.toBankMoneyText(bankDepositInfo.getMoney(), this.targetActivity));
@@ -221,37 +215,34 @@ public final class BankDepositPageController implements BankPageController {
 
     private final void setupRangeTabs() {
         BankDepositPageBinding bankDepositPageBinding = this.binding;
-        bankDepositPageBinding.bankDepositRangeDayTab.setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.arizona.bank.pages.BankDepositPageController$$ExternalSyntheticLambda7
-            @Override // android.view.View.OnClickListener
+        bankDepositPageBinding.bankDepositRangeDayTab.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 BankDepositPageController.setupRangeTabs$lambda$0$0(BankDepositPageController.this, view);
             }
         });
-        bankDepositPageBinding.bankDepositRangeWeekTab.setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.arizona.bank.pages.BankDepositPageController$$ExternalSyntheticLambda8
-            @Override // android.view.View.OnClickListener
+        bankDepositPageBinding.bankDepositRangeWeekTab.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 BankDepositPageController.setupRangeTabs$lambda$0$1(BankDepositPageController.this, view);
             }
         });
-        bankDepositPageBinding.bankDepositRangeMonthTab.setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.arizona.bank.pages.BankDepositPageController$$ExternalSyntheticLambda9
-            @Override // android.view.View.OnClickListener
+        bankDepositPageBinding.bankDepositRangeMonthTab.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 BankDepositPageController.setupRangeTabs$lambda$0$2(BankDepositPageController.this, view);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupRangeTabs$lambda$0$0(BankDepositPageController bankDepositPageController, View view) {
         bankDepositPageController.selectRange(DepositIncomeRange.DAY);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupRangeTabs$lambda$0$1(BankDepositPageController bankDepositPageController, View view) {
         bankDepositPageController.selectRange(DepositIncomeRange.WEEK);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupRangeTabs$lambda$0$2(BankDepositPageController bankDepositPageController, View view) {
         bankDepositPageController.selectRange(DepositIncomeRange.MONTH);
     }
@@ -268,8 +259,8 @@ public final class BankDepositPageController implements BankPageController {
         BankDepositPageBinding bankDepositPageBinding = this.binding;
         CustomCardView bankDepositWithdrawButton = bankDepositPageBinding.bankDepositWithdrawButton;
         Intrinsics.checkNotNullExpressionValue(bankDepositWithdrawButton, "bankDepositWithdrawButton");
-        BankClickAnimationKt.setAnimatedClickListener(bankDepositWithdrawButton, new Function0() { // from class: com.arizonagames.feature.arizona.bank.pages.BankDepositPageController$$ExternalSyntheticLambda1
-            @Override // kotlin.jvm.functions.Function0
+        BankClickAnimationKt.setAnimatedClickListener(bankDepositWithdrawButton, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit unit;
                 unit = BankDepositPageController.setupActionClicks$lambda$0$0(BankDepositPageController.this);
@@ -278,8 +269,8 @@ public final class BankDepositPageController implements BankPageController {
         });
         CustomCardView bankDepositTopUpButton = bankDepositPageBinding.bankDepositTopUpButton;
         Intrinsics.checkNotNullExpressionValue(bankDepositTopUpButton, "bankDepositTopUpButton");
-        BankClickAnimationKt.setAnimatedClickListener(bankDepositTopUpButton, new Function0() { // from class: com.arizonagames.feature.arizona.bank.pages.BankDepositPageController$$ExternalSyntheticLambda2
-            @Override // kotlin.jvm.functions.Function0
+        BankClickAnimationKt.setAnimatedClickListener(bankDepositTopUpButton, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit unit;
                 unit = BankDepositPageController.setupActionClicks$lambda$0$1(BankDepositPageController.this);
@@ -288,8 +279,8 @@ public final class BankDepositPageController implements BankPageController {
         });
         CustomCardView bankDepositHistoryButton = bankDepositPageBinding.bankDepositHistoryButton;
         Intrinsics.checkNotNullExpressionValue(bankDepositHistoryButton, "bankDepositHistoryButton");
-        BankClickAnimationKt.setAnimatedClickListener(bankDepositHistoryButton, new Function0() { // from class: com.arizonagames.feature.arizona.bank.pages.BankDepositPageController$$ExternalSyntheticLambda3
-            @Override // kotlin.jvm.functions.Function0
+        BankClickAnimationKt.setAnimatedClickListener(bankDepositHistoryButton, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit unit;
                 unit = BankDepositPageController.setupActionClicks$lambda$0$2(BankDepositPageController.this);
@@ -298,8 +289,8 @@ public final class BankDepositPageController implements BankPageController {
         });
         CustomCardView bankDepositUpgradeButton = bankDepositPageBinding.bankDepositUpgradeButton;
         Intrinsics.checkNotNullExpressionValue(bankDepositUpgradeButton, "bankDepositUpgradeButton");
-        BankClickAnimationKt.setAnimatedClickListener(bankDepositUpgradeButton, new Function0() { // from class: com.arizonagames.feature.arizona.bank.pages.BankDepositPageController$$ExternalSyntheticLambda4
-            @Override // kotlin.jvm.functions.Function0
+        BankClickAnimationKt.setAnimatedClickListener(bankDepositUpgradeButton, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit unit;
                 unit = BankDepositPageController.setupActionClicks$lambda$0$3(BankDepositPageController.this);
@@ -308,8 +299,8 @@ public final class BankDepositPageController implements BankPageController {
         });
         CustomCardView bankDepositLevelButton = bankDepositPageBinding.bankDepositLevelButton;
         Intrinsics.checkNotNullExpressionValue(bankDepositLevelButton, "bankDepositLevelButton");
-        BankClickAnimationKt.setAnimatedClickListener(bankDepositLevelButton, new Function0() { // from class: com.arizonagames.feature.arizona.bank.pages.BankDepositPageController$$ExternalSyntheticLambda5
-            @Override // kotlin.jvm.functions.Function0
+        BankClickAnimationKt.setAnimatedClickListener(bankDepositLevelButton, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit unit;
                 unit = BankDepositPageController.setupActionClicks$lambda$0$4(BankDepositPageController.this);
@@ -318,31 +309,26 @@ public final class BankDepositPageController implements BankPageController {
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit setupActionClicks$lambda$0$0(BankDepositPageController bankDepositPageController) {
         bankDepositPageController.onAction.invoke(0, BankSendSubId.DEPOSIT_WITHDRAW);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit setupActionClicks$lambda$0$1(BankDepositPageController bankDepositPageController) {
         bankDepositPageController.onAction.invoke(0, BankSendSubId.DEPOSIT_DEPOSIT);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit setupActionClicks$lambda$0$2(BankDepositPageController bankDepositPageController) {
         bankDepositPageController.onAction.invoke(0, BankSendSubId.DEPOSIT_HISTORY);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit setupActionClicks$lambda$0$3(BankDepositPageController bankDepositPageController) {
         bankDepositPageController.onAction.invoke(0, BankSendSubId.DEPOSIT_UPGRADE);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit setupActionClicks$lambda$0$4(BankDepositPageController bankDepositPageController) {
         bankDepositPageController.onAction.invoke(0, BankSendSubId.DEPOSIT_UPGRADE);
         return Unit.INSTANCE;
@@ -416,16 +402,15 @@ public final class BankDepositPageController implements BankPageController {
 
     private final void setupChartTooltip() {
         hideChartTooltip();
-        this.binding.bankDepositProfitChart.setOnPointSelected(new Function1() { // from class: com.arizonagames.feature.arizona.bank.pages.BankDepositPageController$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        this.binding.bankDepositProfitChart.setOnPointSelected(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return BankDepositPageController.setupChartTooltip$lambda$0(BankDepositPageController.this, (BankIncomeChartView.PointSelection) obj);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit setupChartTooltip$lambda$0(BankDepositPageController bankDepositPageController, BankIncomeChartView.PointSelection pointSelection) {
+    static final Unit setupChartTooltip$lambda$0(BankDepositPageController bankDepositPageController, BankIncomeChartView.PointSelection pointSelection) {
         if (pointSelection == null) {
             bankDepositPageController.hideChartTooltip();
             return Unit.INSTANCE;
@@ -439,7 +424,6 @@ public final class BankDepositPageController implements BankPageController {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void showChartTooltip(final BankIncomeChartView.PointSelection pointSelection, final int i) {
         float anchorX;
         BankDepositPageBinding bankDepositPageBinding = this.binding;
@@ -448,8 +432,8 @@ public final class BankDepositPageController implements BankPageController {
         int width = bankDepositPageBinding.bankDepositChartContainer.getWidth();
         int height = bankDepositPageBinding.bankDepositChartContainer.getHeight();
         if (width <= 0 || height <= 0) {
-            bankDepositPageBinding.bankDepositChartContainer.post(new Runnable() { // from class: com.arizonagames.feature.arizona.bank.pages.BankDepositPageController$$ExternalSyntheticLambda6
-                @Override // java.lang.Runnable
+            bankDepositPageBinding.bankDepositChartContainer.post(new Runnable() {
+                @Override
                 public final void run() {
                     BankDepositPageController.this.showChartTooltip(pointSelection, i);
                 }
@@ -519,30 +503,23 @@ public final class BankDepositPageController implements BankPageController {
         return format;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final boolean hasAnyActiveTimer(BankDepositDisabledTime bankDepositDisabledTime) {
         return bankDepositDisabledTime.getWithdraw() > 0 || bankDepositDisabledTime.getDeposit() > 0 || bankDepositDisabledTime.getUpgrade() > 0;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final BankDepositDisabledTime tick(BankDepositDisabledTime bankDepositDisabledTime) {
         return bankDepositDisabledTime.copy(RangesKt.coerceAtLeast(bankDepositDisabledTime.getWithdraw() - 1, 0), RangesKt.coerceAtLeast(bankDepositDisabledTime.getDeposit() - 1, 0), RangesKt.coerceAtLeast(bankDepositDisabledTime.getUpgrade() - 1, 0));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-    /* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-    /* compiled from: BankDepositPageController.kt */
     @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\b\u0006\b\u0082\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003j\u0002\b\u0004j\u0002\b\u0005j\u0002\b\u0006¨\u0006\u0007"}, d2 = {"Lcom/arizonagames/feature/arizona/bank/pages/BankDepositPageController$DepositIncomeRange;", "", "<init>", "(Ljava/lang/String;I)V", "DAY", "WEEK", "MONTH", "bank"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public static final class DepositIncomeRange {
-        private static final /* synthetic */ EnumEntries $ENTRIES;
-        private static final /* synthetic */ DepositIncomeRange[] $VALUES;
+    private static final class DepositIncomeRange {
+        private static final EnumEntries $ENTRIES;
+        private static final DepositIncomeRange[] $VALUES;
         public static final DepositIncomeRange DAY = new DepositIncomeRange("DAY", 0);
         public static final DepositIncomeRange WEEK = new DepositIncomeRange("WEEK", 1);
         public static final DepositIncomeRange MONTH = new DepositIncomeRange("MONTH", 2);
 
-        private static final /* synthetic */ DepositIncomeRange[] $values() {
+        private static final DepositIncomeRange[] $values() {
             return new DepositIncomeRange[]{DAY, WEEK, MONTH};
         }
 

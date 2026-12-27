@@ -21,7 +21,6 @@ import com.google.android.material.listitem.ListItemLayout;
 import com.google.android.material.theme.overlay.MaterialThemeOverlay;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
-/* loaded from: classes4.dex */
 public class ListItemLayout extends FrameLayout {
     private static final int DEFAULT_SIGNIFICANT_VEL_THRESHOLD = 500;
     public static final int POSITION_FIRST = 0;
@@ -50,30 +49,25 @@ public class ListItemLayout extends FrameLayout {
     private static final TimeInterpolator CUBIC_BEZIER_INTERPOLATOR = new PathInterpolator(0.42f, 1.67f, 0.21f, 0.9f);
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes4.dex */
     public @interface Position {
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public class StateSettlingTracker {
+    private class StateSettlingTracker {
         private final Runnable continueSettlingRunnable;
         private boolean isContinueSettlingRunnablePosted;
         private int targetRevealGravity;
         private int targetSwipeState;
 
         private StateSettlingTracker() {
-            this.continueSettlingRunnable = new Runnable() { // from class: com.google.android.material.listitem.ListItemLayout$StateSettlingTracker$$ExternalSyntheticLambda0
-                @Override // java.lang.Runnable
+            this.continueSettlingRunnable = new Runnable() {
+                @Override
                 public final void run() {
-                    ListItemLayout.StateSettlingTracker.this.m9641x75cf24c1();
+                    ListItemLayout.StateSettlingTracker.this.m9642x75cf24c1();
                 }
             };
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$new$0$com-google-android-material-listitem-ListItemLayout$StateSettlingTracker  reason: not valid java name */
-        public /* synthetic */ void m9641x75cf24c1() {
+        void m9642x75cf24c1() {
             this.isContinueSettlingRunnablePosted = false;
             if (ListItemLayout.this.viewDragHelper == null || !ListItemLayout.this.viewDragHelper.continueSettling(true)) {
                 if (ListItemLayout.this.swipeState == 2) {
@@ -85,7 +79,6 @@ public class ListItemLayout extends FrameLayout {
             continueSettlingToState(this.targetSwipeState, this.targetRevealGravity);
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void continueSettlingToState(int i, int i2) {
             this.targetSwipeState = i;
             this.targetRevealGravity = i2;
@@ -117,7 +110,7 @@ public class ListItemLayout extends FrameLayout {
         getContext();
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected int[] onCreateDrawableState(int i) {
         if (this.positionState == null) {
             return super.onCreateDrawableState(i);
@@ -153,7 +146,7 @@ public class ListItemLayout extends FrameLayout {
         refreshDrawableState();
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     public void addView(View view, int i, ViewGroup.LayoutParams layoutParams) {
         super.addView(view, i, layoutParams);
         if (view instanceof RevealableListItem) {
@@ -178,7 +171,7 @@ public class ListItemLayout extends FrameLayout {
         }
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     public void onViewRemoved(View view) {
         super.onViewRemoved(view);
         if (view == this.swipeToRevealLayoutLeft) {
@@ -196,7 +189,7 @@ public class ListItemLayout extends FrameLayout {
         }
     }
 
-    @Override // android.view.View
+    @Override
     public boolean onTouchEvent(MotionEvent motionEvent) {
         if (ensureSwipeToRevealSetupIfNeeded()) {
             this.viewDragHelper.processTouchEvent(motionEvent);
@@ -208,7 +201,7 @@ public class ListItemLayout extends FrameLayout {
         return super.onTouchEvent(motionEvent);
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     public boolean onInterceptTouchEvent(MotionEvent motionEvent) {
         if (ensureSwipeToRevealSetupIfNeeded()) {
             int actionMasked = motionEvent.getActionMasked();
@@ -246,8 +239,8 @@ public class ListItemLayout extends FrameLayout {
     }
 
     private ViewDragHelper createViewDragHelper() {
-        return ViewDragHelper.create(this, new ViewDragHelper.Callback() { // from class: com.google.android.material.listitem.ListItemLayout.1
-            @Override // androidx.customview.widget.ViewDragHelper.Callback
+        return ViewDragHelper.create(this, new ViewDragHelper.Callback() {
+            @Override
             public boolean tryCaptureView(View view, int i) {
                 if ((!(ListItemLayout.this.contentView instanceof SwipeableListItem) || ((SwipeableListItem) ListItemLayout.this.contentView).isSwipeEnabled()) && ListItemLayout.this.swipeToRevealLayoutExists() && ListItemLayout.this.contentView != null) {
                     ListItemLayout.this.viewDragHelper.captureChildView(ListItemLayout.this.contentView, i);
@@ -255,7 +248,7 @@ public class ListItemLayout extends FrameLayout {
                 return false;
             }
 
-            @Override // androidx.customview.widget.ViewDragHelper.Callback
+            @Override
             public int clampViewPositionHorizontal(View view, int i, int i2) {
                 if ((ListItemLayout.this.contentView instanceof SwipeableListItem) && ListItemLayout.this.swipeToRevealLayoutExists()) {
                     SwipeableListItem swipeableListItem = (SwipeableListItem) ListItemLayout.this.contentView;
@@ -293,7 +286,7 @@ public class ListItemLayout extends FrameLayout {
                 return intrinsicWidth + marginEnd;
             }
 
-            @Override // androidx.customview.widget.ViewDragHelper.Callback
+            @Override
             public int getViewHorizontalDragRange(View view) {
                 if (ListItemLayout.this.contentView instanceof SwipeableListItem) {
                     SwipeableListItem swipeableListItem = (SwipeableListItem) ListItemLayout.this.contentView;
@@ -303,7 +296,7 @@ public class ListItemLayout extends FrameLayout {
                 return 0;
             }
 
-            @Override // androidx.customview.widget.ViewDragHelper.Callback
+            @Override
             public void onViewPositionChanged(View view, int i, int i2, int i3, int i4) {
                 if (ListItemLayout.this.viewDragHelper != null && (ListItemLayout.this.contentView instanceof SwipeableListItem) && ListItemLayout.this.swipeToRevealLayoutExists()) {
                     super.onViewPositionChanged(view, i, i2, i3, i4);
@@ -316,7 +309,7 @@ public class ListItemLayout extends FrameLayout {
                 }
             }
 
-            @Override // androidx.customview.widget.ViewDragHelper.Callback
+            @Override
             public void onViewReleased(View view, float f, float f2) {
                 int left;
                 if ((ListItemLayout.this.contentView instanceof SwipeableListItem) && ListItemLayout.this.swipeToRevealLayoutExists() && (left = view.getLeft()) != ListItemLayout.this.originalContentViewLeft) {
@@ -365,8 +358,8 @@ public class ListItemLayout extends FrameLayout {
     }
 
     private GestureDetector createGestureDetector() {
-        return new GestureDetector(getContext(), new GestureDetector.SimpleOnGestureListener() { // from class: com.google.android.material.listitem.ListItemLayout.2
-            @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+        return new GestureDetector(getContext(), new GestureDetector.SimpleOnGestureListener() {
+            @Override
             public boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
                 if (ListItemLayout.this.getParent() != null) {
                     ListItemLayout.this.getParent().requestDisallowInterceptTouchEvent(true);
@@ -378,7 +371,7 @@ public class ListItemLayout extends FrameLayout {
     }
 
     private View.AccessibilityDelegate createSwipeAccessibilityDelegate() {
-        return new View.AccessibilityDelegate() { // from class: com.google.android.material.listitem.ListItemLayout.3
+        return new View.AccessibilityDelegate() {
             private void addSwipeAccessibilityActions(View view, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
                 if (view instanceof ViewGroup) {
                     ViewGroup viewGroup = (ViewGroup) view;
@@ -408,7 +401,7 @@ public class ListItemLayout extends FrameLayout {
                 return view.isClickable() && view.getContentDescription() != null && view.isEnabled() && view.getVisibility() == 0;
             }
 
-            @Override // android.view.View.AccessibilityDelegate
+            @Override
             public void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfo accessibilityNodeInfo) {
                 super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfo);
                 AccessibilityNodeInfoCompat wrap = AccessibilityNodeInfoCompat.wrap(accessibilityNodeInfo);
@@ -416,7 +409,7 @@ public class ListItemLayout extends FrameLayout {
                 addSwipeAccessibilityActions(ListItemLayout.this.swipeToRevealLayoutRight, wrap);
             }
 
-            @Override // android.view.View.AccessibilityDelegate
+            @Override
             public boolean performAccessibilityAction(View view, int i, Bundle bundle) {
                 if (performRevealViewAction(ListItemLayout.this.swipeToRevealLayoutLeft, i) || performRevealViewAction(ListItemLayout.this.swipeToRevealLayoutRight, i)) {
                     return true;
@@ -430,7 +423,6 @@ public class ListItemLayout extends FrameLayout {
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public int getSwipeRevealViewRevealedOffset(int i) {
         View view = isRevealGravityLeft(i) ? this.swipeToRevealLayoutLeft : this.swipeToRevealLayoutRight;
         if (view == null) {
@@ -440,12 +432,10 @@ public class ListItemLayout extends FrameLayout {
         return this.originalContentViewLeft + ((isRevealGravityLeft(i) ? 1 : -1) * (((RevealableListItem) view).getIntrinsicWidth() + layoutParams.leftMargin + layoutParams.rightMargin));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public int getSwipeViewClosedOffset() {
         return this.originalContentViewLeft;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public int getSwipeToActionOffset(int i) {
         View view = this.contentView;
         if (view == null) {
@@ -467,7 +457,6 @@ public class ListItemLayout extends FrameLayout {
         return (absoluteGravity != 5 && getLayoutDirection() == 1) ? 3 : 5;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public boolean swipeToRevealLayoutExistsForGravity(int i) {
         maybeSwapRevealLayoutsForGravity();
         if (isRevealGravityLeft(i)) {
@@ -492,71 +481,16 @@ public class ListItemLayout extends FrameLayout {
         throw new IllegalArgumentException("No RevealableListItem with gravity " + i2);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x0045  */
-    /* JADX WARN: Removed duplicated region for block: B:31:0x007a  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public void updateSwipeProgress(int i) {
-        View view;
-        View view2;
-        if ((this.contentView instanceof SwipeableListItem) && swipeToRevealLayoutExists()) {
-            int i2 = i - this.originalContentViewLeft;
-            this.revealViewOffset = i2;
-            boolean z = i2 > 0;
-            boolean z2 = i2 < 0;
-            if (z) {
-                View view3 = this.swipeToRevealLayoutLeft;
-                if (view3 instanceof RevealableListItem) {
-                    this.activeSwipeToRevealLayout = (RevealableListItem) view3;
-                    FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.contentView.getLayoutParams();
-                    view = this.swipeToRevealLayoutLeft;
-                    if (view instanceof RevealableListItem) {
-                        FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) view.getLayoutParams();
-                        int max = Math.max(0, ((Math.abs(this.originalContentViewLeft - this.contentView.getLeft()) - layoutParams.leftMargin) - layoutParams2.getMarginStart()) - layoutParams2.getMarginEnd());
-                        if (!z) {
-                            max = 0;
-                        }
-                        ((RevealableListItem) this.swipeToRevealLayoutLeft).setRevealedWidth(max);
-                    }
-                    view2 = this.swipeToRevealLayoutRight;
-                    if (view2 instanceof RevealableListItem) {
-                        FrameLayout.LayoutParams layoutParams3 = (FrameLayout.LayoutParams) view2.getLayoutParams();
-                        ((RevealableListItem) this.swipeToRevealLayoutRight).setRevealedWidth(z2 ? Math.max(0, ((Math.abs(this.originalContentViewLeft - this.contentView.getLeft()) - layoutParams.rightMargin) - layoutParams3.getMarginStart()) - layoutParams3.getMarginEnd()) : 0);
-                    }
-                    ((SwipeableListItem) this.contentView).onSwipe(this.revealViewOffset);
-                    if (!z2 && (this.swipeToRevealLayoutRight instanceof RevealableListItem)) {
-                        updateAlphaFade(getSwipeToActionOffset(5), getSwipeRevealViewRevealedOffset(5));
-                        return;
-                    } else if (!z && (this.swipeToRevealLayoutLeft instanceof RevealableListItem)) {
-                        updateAlphaFade(getSwipeToActionOffset(3), getSwipeRevealViewRevealedOffset(3));
-                        return;
-                    } else {
-                        this.contentView.setAlpha(1.0f);
-                    }
-                }
-            }
-            if (z2) {
-                View view4 = this.swipeToRevealLayoutRight;
-                if (view4 instanceof RevealableListItem) {
-                    this.activeSwipeToRevealLayout = (RevealableListItem) view4;
-                }
-            }
-            FrameLayout.LayoutParams layoutParams4 = (FrameLayout.LayoutParams) this.contentView.getLayoutParams();
-            view = this.swipeToRevealLayoutLeft;
-            if (view instanceof RevealableListItem) {
-            }
-            view2 = this.swipeToRevealLayoutRight;
-            if (view2 instanceof RevealableListItem) {
-            }
-            ((SwipeableListItem) this.contentView).onSwipe(this.revealViewOffset);
-            if (!z2) {
-            }
-            if (!z) {
-            }
-            this.contentView.setAlpha(1.0f);
-        }
+    public void updateSwipeProgress(int r7) {
+        /*
+            Method dump skipped, instructions count: 227
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.material.listitem.ListItemLayout.updateSwipeProgress(int):void");
     }
 
     private void updateAlphaFade(int i, int i2) {
@@ -569,7 +503,6 @@ public class ListItemLayout extends FrameLayout {
         this.contentView.setAlpha(AnimationUtils.lerp(1.0f, 0.0f, (this.revealViewOffset - i3) / (i - i3)));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void startSettling(View view, int i, int i2) {
         boolean smoothSlideViewTo;
         if (this.viewDragHelper == null) {
@@ -590,7 +523,6 @@ public class ListItemLayout extends FrameLayout {
         setSwipeStateInternal(i, i2);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setSwipeStateInternal(int i, int i2) {
         RevealableListItem revealableListItem;
         RevealableListItem revealableListItem2;
@@ -654,10 +586,10 @@ public class ListItemLayout extends FrameLayout {
         if (i != 3 && !swipeToRevealLayoutExistsForGravity(i2)) {
             throw new IllegalArgumentException("No RevealableListItem is defined for the given gravity: " + i2);
         }
-        Runnable runnable = new Runnable() { // from class: com.google.android.material.listitem.ListItemLayout$$ExternalSyntheticLambda0
-            @Override // java.lang.Runnable
+        Runnable runnable = new Runnable() {
+            @Override
             public final void run() {
-                ListItemLayout.this.m9640x6b76121b(z, i, i2);
+                ListItemLayout.this.m9641x6b76121b(z, i, i2);
             }
         };
         if (isLaidOut()) {
@@ -667,9 +599,7 @@ public class ListItemLayout extends FrameLayout {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$setSwipeState$0$com-google-android-material-listitem-ListItemLayout  reason: not valid java name */
-    public /* synthetic */ void m9640x6b76121b(boolean z, int i, int i2) {
+    void m9641x6b76121b(boolean z, int i, int i2) {
         if (!z) {
             ViewDragHelper viewDragHelper = this.viewDragHelper;
             if (viewDragHelper != null) {
@@ -689,7 +619,6 @@ public class ListItemLayout extends FrameLayout {
         return this.swipeState;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public boolean swipeToRevealLayoutExists() {
         return (this.swipeToRevealLayoutLeft instanceof RevealableListItem) || (this.swipeToRevealLayoutRight instanceof RevealableListItem);
     }
@@ -724,7 +653,7 @@ public class ListItemLayout extends FrameLayout {
         }
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    @Override
     protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
         super.onLayout(z, i, i2, i3, i4);
         maybeSwapRevealLayoutsForGravity();
@@ -757,7 +686,6 @@ public class ListItemLayout extends FrameLayout {
         view.layout(i3, view.getTop(), measuredWidth, view.getBottom());
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public int getAbsoluteRevealGravity(View view) {
         return ListItemUtils.isRightAligned(view) ? 5 : 3;
     }

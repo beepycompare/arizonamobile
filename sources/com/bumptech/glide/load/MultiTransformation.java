@@ -5,7 +5,6 @@ import com.bumptech.glide.load.engine.Resource;
 import java.security.MessageDigest;
 import java.util.Arrays;
 import java.util.Collection;
-/* loaded from: classes4.dex */
 public class MultiTransformation<T> implements Transformation<T> {
     private final Collection<? extends Transformation<T>> transformations;
 
@@ -24,7 +23,7 @@ public class MultiTransformation<T> implements Transformation<T> {
         this.transformations = collection;
     }
 
-    @Override // com.bumptech.glide.load.Transformation
+    @Override
     public Resource<T> transform(Context context, Resource<T> resource, int i, int i2) {
         Resource<T> resource2 = resource;
         for (Transformation<T> transformation : this.transformations) {
@@ -37,7 +36,7 @@ public class MultiTransformation<T> implements Transformation<T> {
         return resource2;
     }
 
-    @Override // com.bumptech.glide.load.Key
+    @Override
     public boolean equals(Object obj) {
         if (obj instanceof MultiTransformation) {
             return this.transformations.equals(((MultiTransformation) obj).transformations);
@@ -45,12 +44,12 @@ public class MultiTransformation<T> implements Transformation<T> {
         return false;
     }
 
-    @Override // com.bumptech.glide.load.Key
+    @Override
     public int hashCode() {
         return this.transformations.hashCode();
     }
 
-    @Override // com.bumptech.glide.load.Key
+    @Override
     public void updateDiskCacheKey(MessageDigest messageDigest) {
         for (Transformation<T> transformation : this.transformations) {
             transformation.updateDiskCacheKey(messageDigest);

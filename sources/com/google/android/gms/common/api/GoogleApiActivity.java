@@ -16,8 +16,6 @@ import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.GoogleApiAvailability;
 import com.google.android.gms.common.api.internal.GoogleApiManager;
 import com.google.android.gms.common.internal.Preconditions;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public class GoogleApiActivity extends Activity implements DialogInterface.OnCancelListener {
     protected int zaa = 0;
 
@@ -85,7 +83,7 @@ public class GoogleApiActivity extends Activity implements DialogInterface.OnCan
         }
     }
 
-    @Override // android.app.Activity
+    @Override
     protected final void onActivityResult(int i, int i2, Intent intent) {
         super.onActivityResult(i, i2, intent);
         if (i == 1) {
@@ -107,14 +105,14 @@ public class GoogleApiActivity extends Activity implements DialogInterface.OnCan
         finish();
     }
 
-    @Override // android.content.DialogInterface.OnCancelListener
+    @Override
     public final void onCancel(DialogInterface dialogInterface) {
         this.zaa = 0;
         setResult(0);
         finish();
     }
 
-    @Override // android.app.Activity
+    @Override
     protected final void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         if (bundle != null) {
@@ -125,7 +123,7 @@ public class GoogleApiActivity extends Activity implements DialogInterface.OnCan
         }
     }
 
-    @Override // android.app.Activity
+    @Override
     protected final void onSaveInstanceState(Bundle bundle) {
         bundle.putInt("resolution", this.zaa);
         super.onSaveInstanceState(bundle);

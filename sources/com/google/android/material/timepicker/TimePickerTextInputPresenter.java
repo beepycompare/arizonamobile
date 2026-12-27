@@ -21,9 +21,7 @@ import com.google.android.material.internal.TextWatcherAdapter;
 import com.google.android.material.internal.ViewUtils;
 import com.google.android.material.timepicker.TimePickerView;
 import java.util.Locale;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public class TimePickerTextInputPresenter implements TimePickerView.OnSelectionChange, TimePickerPresenter {
+class TimePickerTextInputPresenter implements TimePickerView.OnSelectionChange, TimePickerPresenter {
     private static final int HOURS_MAX_LENGTH = 2;
     private static final int HOURS_MAX_VALUE_12H = 12;
     private static final int HOURS_MAX_VALUE_24H = 23;
@@ -44,8 +42,8 @@ public class TimePickerTextInputPresenter implements TimePickerView.OnSelectionC
     private final TimeModel time;
     private final LinearLayout timePickerView;
     private MaterialButtonToggleGroup toggle;
-    private final TextWatcher minuteTextWatcher = new TextWatcherAdapter() { // from class: com.google.android.material.timepicker.TimePickerTextInputPresenter.1
-        @Override // com.google.android.material.internal.TextWatcherAdapter, android.text.TextWatcher
+    private final TextWatcher minuteTextWatcher = new TextWatcherAdapter() {
+        @Override
         public void afterTextChanged(Editable editable) {
             try {
                 if (TextUtils.isEmpty(editable)) {
@@ -70,8 +68,8 @@ public class TimePickerTextInputPresenter implements TimePickerView.OnSelectionC
             }
         }
     };
-    private final TextWatcher hourTextWatcher = new TextWatcherAdapter() { // from class: com.google.android.material.timepicker.TimePickerTextInputPresenter.2
-        @Override // com.google.android.material.internal.TextWatcherAdapter, android.text.TextWatcher
+    private final TextWatcher hourTextWatcher = new TextWatcherAdapter() {
+        @Override
         public void afterTextChanged(Editable editable) {
             try {
                 if (TextUtils.isEmpty(editable)) {
@@ -122,10 +120,10 @@ public class TimePickerTextInputPresenter implements TimePickerView.OnSelectionC
         if (timeModel.format == 0) {
             setupPeriodToggle();
         }
-        View.OnClickListener onClickListener = new View.OnClickListener() { // from class: com.google.android.material.timepicker.TimePickerTextInputPresenter$$ExternalSyntheticLambda1
-            @Override // android.view.View.OnClickListener
+        View.OnClickListener onClickListener = new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
-                TimePickerTextInputPresenter.this.m9702x9cf2bb63(view);
+                TimePickerTextInputPresenter.this.m9703x9cf2bb63(view);
             }
         };
         chipTextInputComboView2.setOnClickListener(onClickListener);
@@ -137,15 +135,15 @@ public class TimePickerTextInputPresenter implements TimePickerView.OnSelectionC
         this.minuteEditText = editText2;
         editText2.setAccessibilityDelegate(setTimeUnitAccessibilityLabel(linearLayout.getResources(), R.string.material_timepicker_minute));
         this.controller = new TimePickerTextInputKeyController(chipTextInputComboView2, chipTextInputComboView, timeModel);
-        chipTextInputComboView2.setChipDelegate(new ClickActionDelegate(linearLayout.getContext(), R.string.material_hour_selection) { // from class: com.google.android.material.timepicker.TimePickerTextInputPresenter.3
-            @Override // com.google.android.material.timepicker.ClickActionDelegate, androidx.core.view.AccessibilityDelegateCompat
+        chipTextInputComboView2.setChipDelegate(new ClickActionDelegate(linearLayout.getContext(), R.string.material_hour_selection) {
+            @Override
             public void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
                 super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfoCompat);
                 accessibilityNodeInfoCompat.setContentDescription(resources.getString(R.string.material_timepicker_hour) + " " + view.getResources().getString(timeModel.getHourContentDescriptionResId(), String.valueOf(timeModel.getHourForDisplay())));
             }
         });
-        chipTextInputComboView.setChipDelegate(new ClickActionDelegate(linearLayout.getContext(), R.string.material_minute_selection) { // from class: com.google.android.material.timepicker.TimePickerTextInputPresenter.4
-            @Override // com.google.android.material.timepicker.ClickActionDelegate, androidx.core.view.AccessibilityDelegateCompat
+        chipTextInputComboView.setChipDelegate(new ClickActionDelegate(linearLayout.getContext(), R.string.material_minute_selection) {
+            @Override
             public void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
                 super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfoCompat);
                 accessibilityNodeInfoCompat.setContentDescription(resources.getString(R.string.material_timepicker_minute) + " " + view.getResources().getString(R.string.material_minute_suffix, String.valueOf(timeModel.minute)));
@@ -154,15 +152,13 @@ public class TimePickerTextInputPresenter implements TimePickerView.OnSelectionC
         initialize();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$new$0$com-google-android-material-timepicker-TimePickerTextInputPresenter  reason: not valid java name */
-    public /* synthetic */ void m9702x9cf2bb63(View view) {
+    void m9703x9cf2bb63(View view) {
         onSelectionChanged(((Integer) view.getTag(R.id.selection_type)).intValue());
     }
 
     private View.AccessibilityDelegate setTimeUnitAccessibilityLabel(final Resources resources, final int i) {
-        return new View.AccessibilityDelegate() { // from class: com.google.android.material.timepicker.TimePickerTextInputPresenter.5
-            @Override // android.view.View.AccessibilityDelegate
+        return new View.AccessibilityDelegate() {
+            @Override
             public void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfo accessibilityNodeInfo) {
                 super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfo);
                 accessibilityNodeInfo.setText(resources.getString(i));
@@ -170,7 +166,7 @@ public class TimePickerTextInputPresenter implements TimePickerView.OnSelectionC
         };
     }
 
-    @Override // com.google.android.material.timepicker.TimePickerPresenter
+    @Override
     public void initialize() {
         addTextWatchers();
         setTime(this.time);
@@ -187,7 +183,6 @@ public class TimePickerTextInputPresenter implements TimePickerView.OnSelectionC
         this.minuteEditText.removeTextChangedListener(this.minuteTextWatcher);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setMinuteError() {
         this.minuteTextInput.setError(true);
         this.minuteLabel.setText(this.minuteErrorText);
@@ -196,7 +191,6 @@ public class TimePickerTextInputPresenter implements TimePickerView.OnSelectionC
         vibrateAndMaybeBeep(this.minuteLabel);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setHourError() {
         this.hourTextInput.setError(true);
         this.hourLabel.setText(this.time.format == 1 ? this.hourError24hText : this.hourErrorText);
@@ -205,31 +199,26 @@ public class TimePickerTextInputPresenter implements TimePickerView.OnSelectionC
         vibrateAndMaybeBeep(this.hourLabel);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void clearMinuteError() {
         this.minuteTextInput.setError(false);
         this.minuteLabel.setText(this.minuteText);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void clearHourError() {
         this.hourTextInput.setError(false);
         this.hourLabel.setText(this.hourText);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean hasError() {
+    boolean hasError() {
         return this.minuteTextInput.hasError() || this.hourTextInput.hasError();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void clearError() {
+    void clearError() {
         clearMinuteError();
         clearHourError();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void vibrateAndMaybeBeep(View view) {
+    void vibrateAndMaybeBeep(View view) {
         vibrate(view);
         if (isTouchExplorationEnabled(view.getContext())) {
             return;
@@ -237,8 +226,7 @@ public class TimePickerTextInputPresenter implements TimePickerView.OnSelectionC
         beep(view.getContext());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void accessibilityFocusOnError() {
+    void accessibilityFocusOnError() {
         if (this.hourTextInput.hasError()) {
             requestAccessibilityFocusAndAnnounce(this.hourTextInput, this.hourLabel);
         } else if (this.minuteTextInput.hasError()) {
@@ -276,19 +264,17 @@ public class TimePickerTextInputPresenter implements TimePickerView.OnSelectionC
     private void setupPeriodToggle() {
         MaterialButtonToggleGroup materialButtonToggleGroup = (MaterialButtonToggleGroup) this.timePickerView.findViewById(R.id.material_clock_period_toggle);
         this.toggle = materialButtonToggleGroup;
-        materialButtonToggleGroup.addOnButtonCheckedListener(new MaterialButtonToggleGroup.OnButtonCheckedListener() { // from class: com.google.android.material.timepicker.TimePickerTextInputPresenter$$ExternalSyntheticLambda0
-            @Override // com.google.android.material.button.MaterialButtonToggleGroup.OnButtonCheckedListener
+        materialButtonToggleGroup.addOnButtonCheckedListener(new MaterialButtonToggleGroup.OnButtonCheckedListener() {
+            @Override
             public final void onButtonChecked(MaterialButtonToggleGroup materialButtonToggleGroup2, int i, boolean z) {
-                TimePickerTextInputPresenter.this.m9703xe359ee16(materialButtonToggleGroup2, i, z);
+                TimePickerTextInputPresenter.this.m9704xe359ee16(materialButtonToggleGroup2, i, z);
             }
         });
         this.toggle.setVisibility(0);
         updateSelection();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$setupPeriodToggle$1$com-google-android-material-timepicker-TimePickerTextInputPresenter  reason: not valid java name */
-    public /* synthetic */ void m9703xe359ee16(MaterialButtonToggleGroup materialButtonToggleGroup, int i, boolean z) {
+    void m9704xe359ee16(MaterialButtonToggleGroup materialButtonToggleGroup, int i, boolean z) {
         if (z) {
             this.time.setPeriod(i == R.id.material_clock_period_pm_button ? 1 : 0);
         }
@@ -308,7 +294,7 @@ public class TimePickerTextInputPresenter implements TimePickerView.OnSelectionC
         materialButtonToggleGroup.check(i);
     }
 
-    @Override // com.google.android.material.timepicker.TimePickerView.OnSelectionChange
+    @Override
     public void onSelectionChanged(int i) {
         this.time.selection = i;
         this.minuteTextInput.setChecked(i == 12);
@@ -316,13 +302,13 @@ public class TimePickerTextInputPresenter implements TimePickerView.OnSelectionC
         updateSelection();
     }
 
-    @Override // com.google.android.material.timepicker.TimePickerPresenter
+    @Override
     public void show() {
         this.timePickerView.setVisibility(0);
         onSelectionChanged(this.time.selection);
     }
 
-    @Override // com.google.android.material.timepicker.TimePickerPresenter
+    @Override
     public void hide() {
         View focusedChild = this.timePickerView.getFocusedChild();
         if (focusedChild != null) {
@@ -331,7 +317,7 @@ public class TimePickerTextInputPresenter implements TimePickerView.OnSelectionC
         this.timePickerView.setVisibility(8);
     }
 
-    @Override // com.google.android.material.timepicker.TimePickerPresenter
+    @Override
     public void invalidate() {
         setTime(this.time);
     }

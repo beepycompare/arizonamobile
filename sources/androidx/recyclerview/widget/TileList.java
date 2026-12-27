@@ -2,7 +2,6 @@ package androidx.recyclerview.widget;
 
 import android.util.SparseArray;
 import java.lang.reflect.Array;
-/* loaded from: classes3.dex */
 class TileList<T> {
     Tile<T> mLastAccessedTile;
     final int mTileSize;
@@ -63,15 +62,13 @@ class TileList<T> {
         return tile;
     }
 
-    /* loaded from: classes3.dex */
     public static class Tile<T> {
         public int mItemCount;
         public final T[] mItems;
         Tile<T> mNext;
         public int mStartPosition;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public Tile(Class<T> cls, int i) {
+        Tile(Class<T> cls, int i) {
             this.mItems = (T[]) ((Object[]) Array.newInstance((Class<?>) cls, i));
         }
 

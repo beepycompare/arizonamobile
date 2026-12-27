@@ -4,7 +4,6 @@ import com.miami.game.core.app.root.nav.main.MainComponent;
 import com.miami.game.feature.notifications.NotificationStateHolder;
 import dagger.MembersInjector;
 import dagger.internal.Provider;
-/* loaded from: classes3.dex */
 public final class MainEntrench_MembersInjector implements MembersInjector<MainEntrench> {
     private final Provider<NotificationStateHolder> notificationStateHolderProvider;
     private final Provider<MainComponent.Factory> rootFactoryProvider;
@@ -14,7 +13,7 @@ public final class MainEntrench_MembersInjector implements MembersInjector<MainE
         this.notificationStateHolderProvider = notificationStateHolderProvider;
     }
 
-    @Override // dagger.MembersInjector
+    @Override
     public void injectMembers(MainEntrench instance) {
         injectRootFactory(instance, this.rootFactoryProvider.get());
         injectNotificationStateHolder(instance, this.notificationStateHolderProvider.get());

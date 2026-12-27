@@ -19,9 +19,7 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlinx.coroutines.BuildersKt__Builders_commonKt;
 import kotlinx.coroutines.CoroutineDispatcher;
 import kotlinx.coroutines.CoroutineScope;
-/* compiled from: ContiguousPagedList.jvmAndAndroid.kt */
 @Metadata(d1 = {"\u0000~\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\b\r\n\u0002\u0018\u0002\n\u0002\b\u0013\b\u0017\u0018\u0000 Y*\b\b\u0000\u0010\u0001*\u00020\u0002*\b\b\u0001\u0010\u0003*\u00020\u00022\b\u0012\u0004\u0012\u0002H\u00030\u00042\u00020\u00052\b\u0012\u0004\u0012\u0002H\u00030\u0006:\u0001YBi\u0012\u0012\u0010\u0007\u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\b\u0012\u0006\u0010\t\u001a\u00020\n\u0012\u0006\u0010\u000b\u001a\u00020\f\u0012\u0006\u0010\r\u001a\u00020\f\u0012\u000e\u0010\u000e\u001a\n\u0012\u0004\u0012\u00028\u0001\u0018\u00010\u000f\u0012\u0006\u0010\u0010\u001a\u00020\u0011\u0012\u0012\u0010\u0012\u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\u0013\u0012\b\u0010\u0014\u001a\u0004\u0018\u00018\u0000¢\u0006\u0004\b\u0015\u0010\u0016J\"\u00100\u001a\u00020 2\u0006\u00101\u001a\u0002022\u0010\u00103\u001a\f\u0012\u0002\b\u0003\u0012\u0004\u0012\u00028\u00010\u0013H\u0016J\u0018\u00104\u001a\u0002052\u0006\u00101\u001a\u0002022\u0006\u00106\u001a\u000207H\u0016J\u001e\u00108\u001a\u0002052\u0006\u00101\u001a\u0002022\f\u00103\u001a\b\u0012\u0004\u0012\u00028\u000109H\u0002J%\u0010:\u001a\u0002052\u0006\u0010;\u001a\u00020 2\u0006\u0010<\u001a\u00020 2\u0006\u0010=\u001a\u00020 H\u0001¢\u0006\u0002\b>J\u0010\u0010?\u001a\u0002052\u0006\u0010@\u001a\u00020 H\u0002J\u0018\u0010A\u001a\u0002052\u0006\u0010B\u001a\u00020 2\u0006\u0010C\u001a\u00020 H\u0002J\b\u0010D\u001a\u000205H\u0016J\"\u0010E\u001a\u0002052\u0018\u0010F\u001a\u0014\u0012\u0004\u0012\u000202\u0012\u0004\u0012\u000207\u0012\u0004\u0012\u0002050GH\u0016J\u0018\u0010H\u001a\u0002052\u0006\u0010I\u001a\u0002022\u0006\u0010J\u001a\u000207H\u0016J\u0010\u0010K\u001a\u0002052\u0006\u0010L\u001a\u00020\u001dH\u0017J\b\u0010M\u001a\u000205H\u0016J\u0010\u0010N\u001a\u0002052\u0006\u0010O\u001a\u00020\u001dH\u0017J \u0010P\u001a\u0002052\u0006\u0010Q\u001a\u00020\u001d2\u0006\u0010R\u001a\u00020\u001d2\u0006\u0010S\u001a\u00020\u001dH\u0017J \u0010T\u001a\u0002052\u0006\u0010U\u001a\u00020\u001d2\u0006\u0010R\u001a\u00020\u001d2\u0006\u0010S\u001a\u00020\u001dH\u0017J\u0018\u0010V\u001a\u0002052\u0006\u0010W\u001a\u00020\u001d2\u0006\u0010O\u001a\u00020\u001dH\u0016J\u0018\u0010X\u001a\u0002052\u0006\u0010W\u001a\u00020\u001d2\u0006\u0010O\u001a\u00020\u001dH\u0016R\u001d\u0010\u0007\u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\b¢\u0006\b\n\u0000\u001a\u0004\b\u0017\u0010\u0018R\u001c\u0010\u000e\u001a\n\u0012\u0004\u0012\u00028\u0001\u0018\u00010\u000fX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0019\u0010\u001aR\u0012\u0010\u0014\u001a\u0004\u0018\u00018\u0000X\u0082\u0004¢\u0006\u0004\n\u0002\u0010\u001bR\u000e\u0010\u001c\u001a\u00020\u001dX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001e\u001a\u00020\u001dX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001f\u001a\u00020 X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010!\u001a\u00020 X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\"\u001a\u00020\u001dX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010#\u001a\u00020\u001dX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010$\u001a\u00020 X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010%\u001a\u00020 X\u0082\u0004¢\u0006\u0002\n\u0000R \u0010&\u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010'X\u0082\u0004¢\u0006\b\n\u0000\u0012\u0004\b(\u0010)R\u001c\u0010*\u001a\u0004\u0018\u00018\u00008VX\u0096\u0004¢\u0006\f\u0012\u0004\b+\u0010)\u001a\u0004\b,\u0010-R\u0014\u0010.\u001a\u00020 8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b.\u0010/¨\u0006Z"}, d2 = {"Landroidx/paging/ContiguousPagedList;", "K", "", ExifInterface.GPS_MEASUREMENT_INTERRUPTED, "Landroidx/paging/PagedList;", "Landroidx/paging/PagedStorage$Callback;", "Landroidx/paging/LegacyPageFetcher$PageConsumer;", "pagingSource", "Landroidx/paging/PagingSource;", "coroutineScope", "Lkotlinx/coroutines/CoroutineScope;", "notifyDispatcher", "Lkotlinx/coroutines/CoroutineDispatcher;", "backgroundDispatcher", "boundaryCallback", "Landroidx/paging/PagedList$BoundaryCallback;", "config", "Landroidx/paging/PagedList$Config;", "initialPage", "Landroidx/paging/PagingSource$LoadResult$Page;", "initialLastKey", "<init>", "(Landroidx/paging/PagingSource;Lkotlinx/coroutines/CoroutineScope;Lkotlinx/coroutines/CoroutineDispatcher;Lkotlinx/coroutines/CoroutineDispatcher;Landroidx/paging/PagedList$BoundaryCallback;Landroidx/paging/PagedList$Config;Landroidx/paging/PagingSource$LoadResult$Page;Ljava/lang/Object;)V", "getPagingSource", "()Landroidx/paging/PagingSource;", "getBoundaryCallback$paging_common", "()Landroidx/paging/PagedList$BoundaryCallback;", "Ljava/lang/Object;", "prependItemsRequested", "", "appendItemsRequested", "boundaryCallbackBeginDeferred", "", "boundaryCallbackEndDeferred", "lowestIndexAccessed", "highestIndexAccessed", "replacePagesWithNulls", "shouldTrim", "pager", "Landroidx/paging/LegacyPageFetcher;", "getPager$annotations", "()V", "lastKey", "getLastKey$annotations", "getLastKey", "()Ljava/lang/Object;", "isDetached", "()Z", "onPageResult", ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "Landroidx/paging/LoadType;", "page", "onStateChanged", "", RemoteConfigConstants.ResponseFieldKey.STATE, "Landroidx/paging/LoadState;", "triggerBoundaryCallback", "", "deferBoundaryCallbacks", "deferEmpty", "deferBegin", "deferEnd", "deferBoundaryCallbacks$paging_common", "tryDispatchBoundaryCallbacks", "post", "dispatchBoundaryCallbacks", "begin", TtmlNode.END, "retry", "dispatchCurrentLoadState", "callback", "Lkotlin/Function2;", "setInitialLoadState", "loadType", "loadState", "loadAroundInternal", FirebaseAnalytics.Param.INDEX, "detach", "onInitialized", "count", "onPagePrepended", "leadingNulls", "changed", "added", "onPageAppended", "endPosition", "onPagesRemoved", "startOfDrops", "onPagesSwappedToPlaceholder", "Companion", "paging-common"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public class ContiguousPagedList<K, V> extends PagedList<V> implements PagedStorage.Callback, LegacyPageFetcher.PageConsumer<V> {
     public static final Companion Companion = new Companion(null);
     private int appendItemsRequested;
@@ -37,13 +35,13 @@ public class ContiguousPagedList<K, V> extends PagedList<V> implements PagedStor
     private boolean replacePagesWithNulls;
     private final boolean shouldTrim;
 
-    public static /* synthetic */ void getLastKey$annotations() {
+    public static void getLastKey$annotations() {
     }
 
-    private static /* synthetic */ void getPager$annotations() {
+    private static void getPager$annotations() {
     }
 
-    @Override // androidx.paging.PagedList
+    @Override
     public final PagingSource<K, V> getPagingSource() {
         return this.pagingSource;
     }
@@ -52,7 +50,6 @@ public class ContiguousPagedList<K, V> extends PagedList<V> implements PagedStor
         return this.boundaryCallback;
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public ContiguousPagedList(PagingSource<K, V> pagingSource, CoroutineScope coroutineScope, CoroutineDispatcher notifyDispatcher, CoroutineDispatcher backgroundDispatcher, PagedList.BoundaryCallback<V> boundaryCallback, PagedList.Config config, PagingSource.LoadResult.Page<K, V> initialPage, K k) {
         super(pagingSource, coroutineScope, notifyDispatcher, new PagedStorage(), config);
         Intrinsics.checkNotNullParameter(pagingSource, "pagingSource");
@@ -78,11 +75,9 @@ public class ContiguousPagedList<K, V> extends PagedList<V> implements PagedStor
         triggerBoundaryCallback(LoadType.REFRESH, initialPage.getData());
     }
 
-    /* compiled from: ContiguousPagedList.jvmAndAndroid.kt */
     @Metadata(d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\b\b\u0080\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J%\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u00052\u0006\u0010\u0007\u001a\u00020\u00052\u0006\u0010\b\u001a\u00020\u0005H\u0000¢\u0006\u0002\b\tJ%\u0010\n\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u00052\u0006\u0010\u0007\u001a\u00020\u00052\u0006\u0010\u000b\u001a\u00020\u0005H\u0000¢\u0006\u0002\b\f¨\u0006\r"}, d2 = {"Landroidx/paging/ContiguousPagedList$Companion;", "", "<init>", "()V", "getPrependItemsRequested", "", "prefetchDistance", FirebaseAnalytics.Param.INDEX, "leadingNulls", "getPrependItemsRequested$paging_common", "getAppendItemsRequested", "itemsBeforeTrailingNulls", "getAppendItemsRequested$paging_common", "paging-common"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
@@ -98,80 +93,32 @@ public class ContiguousPagedList<K, V> extends PagedList<V> implements PagedStor
         }
     }
 
-    @Override // androidx.paging.PagedList
+    @Override
     public K getLastKey() {
         K refreshKey;
         PagingState<?, V> refreshKeyInfo = getStorage$paging_common().getRefreshKeyInfo(getConfig());
         return (refreshKeyInfo == null || (refreshKey = this.pagingSource.getRefreshKey(refreshKeyInfo)) == null) ? this.initialLastKey : refreshKey;
     }
 
-    @Override // androidx.paging.PagedList
+    @Override
     public boolean isDetached() {
         return this.pager.isDetached();
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:20:0x0068, code lost:
-        if (r0.isEmpty() == false) goto L15;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:30:0x0092, code lost:
-        if (r0.isEmpty() == false) goto L15;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:35:0x009a  */
-    @Override // androidx.paging.LegacyPageFetcher.PageConsumer
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public boolean onPageResult(LoadType type, PagingSource.LoadResult.Page<?, V> page) {
-        Intrinsics.checkNotNullParameter(type, "type");
-        Intrinsics.checkNotNullParameter(page, "page");
-        List<? extends V> data = page.getData();
-        boolean z = true;
-        boolean z2 = lastLoad() > getStorage$paging_common().getMiddleOfLoadedRange();
-        boolean z3 = this.shouldTrim && getStorage$paging_common().shouldPreTrimNewPage(getConfig().maxSize, getRequiredRemainder$paging_common(), data.size());
-        if (type != LoadType.APPEND) {
-            if (type != LoadType.PREPEND) {
-                throw new IllegalArgumentException("unexpected result type " + type);
-            }
-            if (z3 && z2) {
-                this.prependItemsRequested = 0;
-            } else {
-                getStorage$paging_common().prependPage$paging_common(page, this);
-                int size = this.prependItemsRequested - data.size();
-                this.prependItemsRequested = size;
-                if (size > 0) {
-                }
-            }
-            z = false;
-            if (this.shouldTrim) {
-            }
-            triggerBoundaryCallback(type, data);
-            return z;
-        }
-        if (z3 && !z2) {
-            this.appendItemsRequested = 0;
-        } else {
-            getStorage$paging_common().appendPage$paging_common(page, this);
-            int size2 = this.appendItemsRequested - data.size();
-            this.appendItemsRequested = size2;
-            if (size2 > 0) {
-            }
-        }
-        z = false;
-        if (this.shouldTrim) {
-            LegacyPageFetcher<K, V> legacyPageFetcher = this.pager;
-            if (z2) {
-                if (!(legacyPageFetcher.getLoadStateManager().getStartState() instanceof LoadState.Loading) && getStorage$paging_common().trimFromFront$paging_common(this.replacePagesWithNulls, getConfig().maxSize, getRequiredRemainder$paging_common(), this)) {
-                    this.pager.getLoadStateManager().setState(LoadType.PREPEND, LoadState.NotLoading.Companion.getIncomplete$paging_common());
-                }
-            } else if (!(legacyPageFetcher.getLoadStateManager().getEndState() instanceof LoadState.Loading) && getStorage$paging_common().trimFromEnd$paging_common(this.replacePagesWithNulls, getConfig().maxSize, getRequiredRemainder$paging_common(), this)) {
-                this.pager.getLoadStateManager().setState(LoadType.APPEND, LoadState.NotLoading.Companion.getIncomplete$paging_common());
-            }
-        }
-        triggerBoundaryCallback(type, data);
-        return z;
+    public boolean onPageResult(androidx.paging.LoadType r9, androidx.paging.PagingSource.LoadResult.Page<?, V> r10) {
+        /*
+            Method dump skipped, instructions count: 297
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.paging.ContiguousPagedList.onPageResult(androidx.paging.LoadType, androidx.paging.PagingSource$LoadResult$Page):boolean");
     }
 
-    @Override // androidx.paging.LegacyPageFetcher.PageConsumer
+    @Override
     public void onStateChanged(LoadType type, LoadState state) {
         Intrinsics.checkNotNullParameter(type, "type");
         Intrinsics.checkNotNullParameter(state, "state");
@@ -205,7 +152,6 @@ public class ContiguousPagedList<K, V> extends PagedList<V> implements PagedStor
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void tryDispatchBoundaryCallbacks(boolean z) {
         boolean z2 = true;
         boolean z3 = this.boundaryCallbackBeginDeferred && this.lowestIndexAccessed <= getConfig().prefetchDistance;
@@ -227,7 +173,6 @@ public class ContiguousPagedList<K, V> extends PagedList<V> implements PagedStor
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void dispatchBoundaryCallbacks(boolean z, boolean z2) {
         if (z) {
             PagedList.BoundaryCallback<V> boundaryCallback = this.boundaryCallback;
@@ -241,7 +186,7 @@ public class ContiguousPagedList<K, V> extends PagedList<V> implements PagedStor
         }
     }
 
-    @Override // androidx.paging.PagedList
+    @Override
     public void retry() {
         Runnable refreshRetryCallback$paging_common;
         super.retry();
@@ -252,20 +197,20 @@ public class ContiguousPagedList<K, V> extends PagedList<V> implements PagedStor
         refreshRetryCallback$paging_common.run();
     }
 
-    @Override // androidx.paging.PagedList
+    @Override
     public void dispatchCurrentLoadState(Function2<? super LoadType, ? super LoadState, Unit> callback) {
         Intrinsics.checkNotNullParameter(callback, "callback");
         this.pager.getLoadStateManager().dispatchCurrentLoadState(callback);
     }
 
-    @Override // androidx.paging.PagedList
+    @Override
     public void setInitialLoadState(LoadType loadType, LoadState loadState) {
         Intrinsics.checkNotNullParameter(loadType, "loadType");
         Intrinsics.checkNotNullParameter(loadState, "loadState");
         this.pager.getLoadStateManager().setState(loadType, loadState);
     }
 
-    @Override // androidx.paging.PagedList
+    @Override
     public void loadAroundInternal(int i) {
         Companion companion = Companion;
         int prependItemsRequested$paging_common = companion.getPrependItemsRequested$paging_common(getConfig().prefetchDistance, i, getStorage$paging_common().getPlaceholdersBefore());
@@ -285,19 +230,19 @@ public class ContiguousPagedList<K, V> extends PagedList<V> implements PagedStor
         tryDispatchBoundaryCallbacks(true);
     }
 
-    @Override // androidx.paging.PagedList
+    @Override
     public void detach() {
         this.pager.detach();
     }
 
-    @Override // androidx.paging.PagedStorage.Callback
+    @Override
     public void onInitialized(int i) {
         boolean z = false;
         notifyInserted$paging_common(0, i);
         this.replacePagesWithNulls = (getStorage$paging_common().getPlaceholdersBefore() > 0 || getStorage$paging_common().getPlaceholdersAfter() > 0) ? true : true;
     }
 
-    @Override // androidx.paging.PagedStorage.Callback
+    @Override
     public void onPagePrepended(int i, int i2, int i3) {
         notifyChanged(i, i2);
         notifyInserted$paging_common(0, i3);
@@ -305,18 +250,18 @@ public class ContiguousPagedList<K, V> extends PagedList<V> implements PagedStor
         this.highestIndexAccessed += i3;
     }
 
-    @Override // androidx.paging.PagedStorage.Callback
+    @Override
     public void onPageAppended(int i, int i2, int i3) {
         notifyChanged(i, i2);
         notifyInserted$paging_common(i + i2, i3);
     }
 
-    @Override // androidx.paging.PagedStorage.Callback
+    @Override
     public void onPagesRemoved(int i, int i2) {
         notifyRemoved(i, i2);
     }
 
-    @Override // androidx.paging.PagedStorage.Callback
+    @Override
     public void onPagesSwappedToPlaceholder(int i, int i2) {
         notifyChanged(i, i2);
     }

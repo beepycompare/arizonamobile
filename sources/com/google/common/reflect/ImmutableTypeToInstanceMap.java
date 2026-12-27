@@ -5,15 +5,13 @@ import com.google.common.collect.ImmutableMap;
 import java.util.Map;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class ImmutableTypeToInstanceMap<B> extends ForwardingMap<TypeToken<? extends B>, B> implements TypeToInstanceMap<B> {
     private final ImmutableMap<TypeToken<? extends B>, B> delegate;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.collect.ForwardingMap, java.util.Map, com.google.common.collect.BiMap
+    @Override
     @CheckForNull
     @Deprecated
-    public /* bridge */ /* synthetic */ Object put(Object key, Object value) {
+    public Object put(Object key, Object value) {
         return put((TypeToken<? extends TypeToken<? extends B>>) key, (TypeToken<? extends B>) value);
     }
 
@@ -25,7 +23,6 @@ public final class ImmutableTypeToInstanceMap<B> extends ForwardingMap<TypeToken
         return new Builder<>();
     }
 
-    /* loaded from: classes4.dex */
     public static final class Builder<B> {
         private final ImmutableMap.Builder<TypeToken<? extends B>, B> mapBuilder;
 
@@ -52,26 +49,26 @@ public final class ImmutableTypeToInstanceMap<B> extends ForwardingMap<TypeToken
         this.delegate = delegate;
     }
 
-    @Override // com.google.common.reflect.TypeToInstanceMap
+    @Override
     @CheckForNull
     public <T extends B> T getInstance(TypeToken<T> type) {
         return (T) trustedGet(type.rejectTypeVariables());
     }
 
-    @Override // com.google.common.reflect.TypeToInstanceMap
+    @Override
     @CheckForNull
     public <T extends B> T getInstance(Class<T> type) {
         return (T) trustedGet(TypeToken.of((Class) type));
     }
 
-    @Override // com.google.common.reflect.TypeToInstanceMap
+    @Override
     @CheckForNull
     @Deprecated
     public <T extends B> T putInstance(TypeToken<T> type, T value) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // com.google.common.reflect.TypeToInstanceMap
+    @Override
     @CheckForNull
     @Deprecated
     public <T extends B> T putInstance(Class<T> type, T value) {
@@ -84,19 +81,17 @@ public final class ImmutableTypeToInstanceMap<B> extends ForwardingMap<TypeToken
         throw new UnsupportedOperationException();
     }
 
-    @Override // com.google.common.collect.ForwardingMap, java.util.Map, com.google.common.collect.BiMap
+    @Override
     @Deprecated
     public void putAll(Map<? extends TypeToken<? extends B>, ? extends B> map) {
         throw new UnsupportedOperationException();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.common.collect.ForwardingMap, com.google.common.collect.ForwardingObject
+    @Override
     public Map<TypeToken<? extends B>, B> delegate() {
         return this.delegate;
     }
 
-    /* JADX WARN: Type inference failed for: r0v2, types: [T extends B, java.lang.Object] */
     @CheckForNull
     private <T extends B> T trustedGet(TypeToken<T> type) {
         return this.delegate.get(type);

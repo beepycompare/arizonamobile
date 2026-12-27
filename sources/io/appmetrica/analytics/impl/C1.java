@@ -3,23 +3,22 @@ package io.appmetrica.analytics.impl;
 import android.content.Intent;
 import android.content.res.Configuration;
 import android.os.Bundle;
-/* loaded from: classes5.dex */
 public interface C1 {
-    /* synthetic */ void a(Intent intent);
+    void a(Intent intent);
 
-    /* synthetic */ void a(Intent intent, int i);
+    void a(Intent intent, int i);
 
-    /* synthetic */ void a(Intent intent, int i, int i2);
+    void a(Intent intent, int i, int i2);
 
-    /* synthetic */ void b(Intent intent);
+    void b(Intent intent);
 
-    /* synthetic */ void c(Intent intent);
+    void c(Intent intent);
 
-    /* synthetic */ void onConfigurationChanged(Configuration configuration);
+    void onConfigurationChanged(Configuration configuration);
 
-    /* synthetic */ void onCreate();
+    void onCreate();
 
-    /* synthetic */ void onDestroy();
+    void onDestroy();
 
     void pauseUserSession(Bundle bundle);
 

@@ -1,18 +1,15 @@
 package io.appmetrica.analytics.coreapi.internal.servicecomponents.batteryinfo;
-/* loaded from: classes5.dex */
 public enum ChargeType {
     UNKNOWN(-1),
     NONE(0),
     USB(1),
     WIRELESS(2),
     AC(3);
-    
 
-    /* renamed from: a  reason: collision with root package name */
-    private final int f338a;
+    private final int f337a;
 
     ChargeType(int i) {
-        this.f338a = i;
+        this.f337a = i;
     }
 
     public static ChargeType fromId(Integer num) {
@@ -28,6 +25,6 @@ public enum ChargeType {
     }
 
     public int getId() {
-        return this.f338a;
+        return this.f337a;
     }
 }

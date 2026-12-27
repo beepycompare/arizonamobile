@@ -3,7 +3,6 @@ package androidx.core.view.insets;
 import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
 import android.view.animation.PathInterpolator;
-/* loaded from: classes2.dex */
 public class GradientProtection extends Protection {
     private static final float[] ALPHAS;
     private int mColor;
@@ -46,9 +45,8 @@ public class GradientProtection extends Protection {
         setColor(i2);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // androidx.core.view.insets.Protection
-    public void dispatchColorHint(int i) {
+    @Override
+    void dispatchColorHint(int i) {
         if (this.mHasColor) {
             return;
         }
@@ -79,7 +77,7 @@ public class GradientProtection extends Protection {
         }
     }
 
-    @Override // androidx.core.view.insets.Protection
+    @Override
     int getThickness(int i) {
         return (int) (this.mScale * i);
     }

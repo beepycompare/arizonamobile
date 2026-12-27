@@ -12,7 +12,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.arizonagames.feature.arizona.family.R;
-/* loaded from: classes3.dex */
 public final class FamilyTerritoriesBinding implements ViewBinding {
     public final ImageView arrow1;
     public final ImageView arrow2;
@@ -42,7 +41,7 @@ public final class FamilyTerritoriesBinding implements ViewBinding {
         this.text3 = textView4;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

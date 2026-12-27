@@ -4,24 +4,21 @@ import android.content.Context;
 import io.appmetrica.analytics.coreapi.internal.permission.PermissionStrategy;
 import io.appmetrica.analytics.coreapi.internal.system.PermissionExtractor;
 import io.appmetrica.analytics.coreutils.internal.services.ContextPermissionChecker;
-/* loaded from: classes5.dex */
 public final class Yl implements PermissionExtractor {
     public static final String b = "[SimplePermissionExtractor]";
-
-    /* renamed from: a  reason: collision with root package name */
-    public final PermissionStrategy f866a;
+    public final PermissionStrategy f865a;
 
     public Yl(PermissionStrategy permissionStrategy) {
-        this.f866a = permissionStrategy;
+        this.f865a = permissionStrategy;
     }
 
     public final PermissionStrategy a() {
-        return this.f866a;
+        return this.f865a;
     }
 
-    @Override // io.appmetrica.analytics.coreapi.internal.system.PermissionExtractor
+    @Override
     public final boolean hasPermission(Context context, String str) {
-        if (this.f866a.forbidUsePermission(str)) {
+        if (this.f865a.forbidUsePermission(str)) {
             return false;
         }
         return ContextPermissionChecker.hasPermission(context, str);

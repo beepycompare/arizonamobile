@@ -4,7 +4,6 @@ import android.content.Context;
 import com.google.android.datatransport.runtime.dagger.internal.Factory;
 import com.google.android.datatransport.runtime.dagger.internal.Preconditions;
 import javax.inject.Provider;
-/* loaded from: classes4.dex */
 public final class EventStoreModule_PackageNameFactory implements Factory<String> {
     private final Provider<Context> contextProvider;
 
@@ -12,7 +11,7 @@ public final class EventStoreModule_PackageNameFactory implements Factory<String
         this.contextProvider = provider;
     }
 
-    @Override // javax.inject.Provider, jakarta.inject.Provider
+    @Override
     public String get() {
         return packageName(this.contextProvider.get());
     }

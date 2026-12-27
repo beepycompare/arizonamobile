@@ -20,7 +20,6 @@ import java.util.List;
 import java.util.Set;
 import java.util.concurrent.locks.ReadWriteLock;
 import java.util.concurrent.locks.ReentrantReadWriteLock;
-/* loaded from: classes2.dex */
 public class EmojiCompat {
     public static final String EDITOR_INFO_METAVERSION_KEY = "android.support.text.emoji.emojiCompat_metadataVersion";
     public static final String EDITOR_INFO_REPLACE_ALL_KEY = "android.support.text.emoji.emojiCompat_replaceAll";
@@ -58,16 +57,13 @@ public class EmojiCompat {
     private static final Object CONFIG_LOCK = new Object();
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes2.dex */
     public @interface CodepointSequenceMatchResult {
     }
 
-    /* loaded from: classes2.dex */
     public interface GlyphChecker {
         boolean hasGlyph(CharSequence charSequence, int i, int i2, int i3);
     }
 
-    /* loaded from: classes2.dex */
     public static abstract class InitCallback {
         public void onFailed(Throwable th) {
         }
@@ -77,16 +73,13 @@ public class EmojiCompat {
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes2.dex */
     public @interface LoadStrategy {
     }
 
-    /* loaded from: classes2.dex */
     public interface MetadataRepoLoader {
         void load(MetadataRepoLoaderCallback metadataRepoLoaderCallback);
     }
 
-    /* loaded from: classes2.dex */
     public static abstract class MetadataRepoLoaderCallback {
         public abstract void onFailed(Throwable th);
 
@@ -94,11 +87,9 @@ public class EmojiCompat {
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes2.dex */
     public @interface ReplaceStrategy {
     }
 
-    /* loaded from: classes2.dex */
     public interface SpanFactory {
         EmojiSpan createSpan(TypefaceEmojiRasterizer typefaceEmojiRasterizer);
     }
@@ -399,15 +390,13 @@ public class EmojiCompat {
         this.mHelper.updateEditorInfoAttrs(editorInfo);
     }
 
-    /* loaded from: classes2.dex */
     public static class DefaultSpanFactory implements SpanFactory {
-        @Override // androidx.emoji2.text.EmojiCompat.SpanFactory
+        @Override
         public EmojiSpan createSpan(TypefaceEmojiRasterizer typefaceEmojiRasterizer) {
             return new TypefaceEmojiSpan(typefaceEmojiRasterizer);
         }
     }
 
-    /* loaded from: classes2.dex */
     public static abstract class Config {
         int[] mEmojiAsDefaultStyleExceptions;
         boolean mEmojiSpanIndicatorEnabled;
@@ -420,8 +409,7 @@ public class EmojiCompat {
         int mMetadataLoadStrategy = 0;
         GlyphChecker mGlyphChecker = new DefaultGlyphChecker();
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        public Config(MetadataRepoLoader metadataRepoLoader) {
+        protected Config(MetadataRepoLoader metadataRepoLoader) {
             Preconditions.checkNotNull(metadataRepoLoader, "metadataLoader cannot be null.");
             this.mMetadataLoader = metadataRepoLoader;
         }
@@ -495,15 +483,12 @@ public class EmojiCompat {
             return this;
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        public final MetadataRepoLoader getMetadataRepoLoader() {
+        protected final MetadataRepoLoader getMetadataRepoLoader() {
             return this.mMetadataLoader;
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class ListenerDispatcher implements Runnable {
+    private static class ListenerDispatcher implements Runnable {
         private final List<InitCallback> mInitCallbacks;
         private final int mLoadState;
         private final Throwable mThrowable;
@@ -523,7 +508,7 @@ public class EmojiCompat {
             this.mThrowable = th;
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             int size = this.mInitCallbacks.size();
             int i = 0;
@@ -541,9 +526,7 @@ public class EmojiCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class CompatInternal {
+    private static class CompatInternal {
         final EmojiCompat mEmojiCompat;
 
         int getEmojiEnd(CharSequence charSequence, int i) {
@@ -586,7 +569,6 @@ public class EmojiCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     private static final class CompatInternal19 extends CompatInternal {
         private volatile MetadataRepo mMetadataRepo;
         private volatile EmojiProcessor mProcessor;
@@ -595,16 +577,16 @@ public class EmojiCompat {
             super(emojiCompat);
         }
 
-        @Override // androidx.emoji2.text.EmojiCompat.CompatInternal
+        @Override
         void loadMetadata() {
             try {
-                this.mEmojiCompat.mMetadataLoader.load(new MetadataRepoLoaderCallback() { // from class: androidx.emoji2.text.EmojiCompat.CompatInternal19.1
-                    @Override // androidx.emoji2.text.EmojiCompat.MetadataRepoLoaderCallback
+                this.mEmojiCompat.mMetadataLoader.load(new MetadataRepoLoaderCallback() {
+                    @Override
                     public void onLoaded(MetadataRepo metadataRepo) {
                         CompatInternal19.this.onMetadataLoadSuccess(metadataRepo);
                     }
 
-                    @Override // androidx.emoji2.text.EmojiCompat.MetadataRepoLoaderCallback
+                    @Override
                     public void onFailed(Throwable th) {
                         CompatInternal19.this.mEmojiCompat.onMetadataLoadFailed(th);
                     }
@@ -624,43 +606,43 @@ public class EmojiCompat {
             this.mEmojiCompat.onMetadataLoadSuccess();
         }
 
-        @Override // androidx.emoji2.text.EmojiCompat.CompatInternal
+        @Override
         boolean hasEmojiGlyph(CharSequence charSequence) {
             return this.mProcessor.getEmojiMatch(charSequence) == 1;
         }
 
-        @Override // androidx.emoji2.text.EmojiCompat.CompatInternal
+        @Override
         boolean hasEmojiGlyph(CharSequence charSequence, int i) {
             return this.mProcessor.getEmojiMatch(charSequence, i) == 1;
         }
 
-        @Override // androidx.emoji2.text.EmojiCompat.CompatInternal
+        @Override
         public int getEmojiMatch(CharSequence charSequence, int i) {
             return this.mProcessor.getEmojiMatch(charSequence, i);
         }
 
-        @Override // androidx.emoji2.text.EmojiCompat.CompatInternal
+        @Override
         int getEmojiStart(CharSequence charSequence, int i) {
             return this.mProcessor.getEmojiStart(charSequence, i);
         }
 
-        @Override // androidx.emoji2.text.EmojiCompat.CompatInternal
+        @Override
         int getEmojiEnd(CharSequence charSequence, int i) {
             return this.mProcessor.getEmojiEnd(charSequence, i);
         }
 
-        @Override // androidx.emoji2.text.EmojiCompat.CompatInternal
+        @Override
         CharSequence process(CharSequence charSequence, int i, int i2, int i3, boolean z) {
             return this.mProcessor.process(charSequence, i, i2, i3, z);
         }
 
-        @Override // androidx.emoji2.text.EmojiCompat.CompatInternal
+        @Override
         void updateEditorInfoAttrs(EditorInfo editorInfo) {
             editorInfo.extras.putInt("android.support.text.emoji.emojiCompat_metadataVersion", this.mMetadataRepo.getMetadataVersion());
             editorInfo.extras.putBoolean("android.support.text.emoji.emojiCompat_replaceAll", this.mEmojiCompat.mReplaceAll);
         }
 
-        @Override // androidx.emoji2.text.EmojiCompat.CompatInternal
+        @Override
         String getAssetSignature() {
             String sourceSha = this.mMetadataRepo.getMetadataList().sourceSha();
             return sourceSha == null ? "" : sourceSha;

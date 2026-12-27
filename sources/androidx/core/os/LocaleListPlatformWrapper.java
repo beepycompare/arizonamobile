@@ -2,36 +2,34 @@ package androidx.core.os;
 
 import android.os.LocaleList;
 import java.util.Locale;
-/* loaded from: classes2.dex */
 final class LocaleListPlatformWrapper implements LocaleListInterface {
     private final LocaleList mLocaleList;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public LocaleListPlatformWrapper(Object obj) {
+    LocaleListPlatformWrapper(Object obj) {
         this.mLocaleList = (LocaleList) obj;
     }
 
-    @Override // androidx.core.os.LocaleListInterface
+    @Override
     public Object getLocaleList() {
         return this.mLocaleList;
     }
 
-    @Override // androidx.core.os.LocaleListInterface
+    @Override
     public Locale get(int i) {
         return this.mLocaleList.get(i);
     }
 
-    @Override // androidx.core.os.LocaleListInterface
+    @Override
     public boolean isEmpty() {
         return this.mLocaleList.isEmpty();
     }
 
-    @Override // androidx.core.os.LocaleListInterface
+    @Override
     public int size() {
         return this.mLocaleList.size();
     }
 
-    @Override // androidx.core.os.LocaleListInterface
+    @Override
     public int indexOf(Locale locale) {
         return this.mLocaleList.indexOf(locale);
     }
@@ -48,12 +46,12 @@ final class LocaleListPlatformWrapper implements LocaleListInterface {
         return this.mLocaleList.toString();
     }
 
-    @Override // androidx.core.os.LocaleListInterface
+    @Override
     public String toLanguageTags() {
         return this.mLocaleList.toLanguageTags();
     }
 
-    @Override // androidx.core.os.LocaleListInterface
+    @Override
     public Locale getFirstMatch(String[] strArr) {
         return this.mLocaleList.getFirstMatch(strArr);
     }

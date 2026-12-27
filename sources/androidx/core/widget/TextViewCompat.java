@@ -33,13 +33,11 @@ import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
-/* loaded from: classes2.dex */
 public final class TextViewCompat {
     public static final int AUTO_SIZE_TEXT_TYPE_NONE = 0;
     public static final int AUTO_SIZE_TEXT_TYPE_UNIFORM = 1;
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes2.dex */
     public @interface AutoSizeTextType {
     }
 
@@ -174,9 +172,7 @@ public final class TextViewCompat {
         return (!(callback instanceof OreoCallback) || Build.VERSION.SDK_INT < 26) ? callback : ((OreoCallback) callback).getWrappedCallback();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes.dex */
-    public static class OreoCallback implements ActionMode.Callback {
+    private static class OreoCallback implements ActionMode.Callback {
         private static final int MENU_ITEM_ORDER_PROCESS_TEXT_INTENT_ACTIONS_START = 100;
         private final ActionMode.Callback mCallback;
         private boolean mCanUseMenuBuilderReferences;
@@ -190,23 +186,23 @@ public final class TextViewCompat {
             this.mTextView = textView;
         }
 
-        @Override // android.view.ActionMode.Callback
+        @Override
         public boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
             return this.mCallback.onCreateActionMode(actionMode, menu);
         }
 
-        @Override // android.view.ActionMode.Callback
+        @Override
         public boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
             recomputeProcessTextMenuItems(menu);
             return this.mCallback.onPrepareActionMode(actionMode, menu);
         }
 
-        @Override // android.view.ActionMode.Callback
+        @Override
         public boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
             return this.mCallback.onActionItemClicked(actionMode, menuItem);
         }
 
-        @Override // android.view.ActionMode.Callback
+        @Override
         public void onDestroyActionMode(ActionMode actionMode) {
             this.mCallback.onDestroyActionMode(actionMode);
         }
@@ -447,7 +443,6 @@ public final class TextViewCompat {
         return textView.getCompoundDrawableTintMode();
     }
 
-    /* loaded from: classes2.dex */
     static class Api26Impl {
         private Api26Impl() {
         }
@@ -485,9 +480,7 @@ public final class TextViewCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class Api28Impl {
+    static class Api28Impl {
         static CharSequence castToCharSequence(PrecomputedText precomputedText) {
             return precomputedText;
         }
@@ -508,9 +501,7 @@ public final class TextViewCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class Api24Impl {
+    static class Api24Impl {
         private Api24Impl() {
         }
 
@@ -519,7 +510,6 @@ public final class TextViewCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     static class Api34Impl {
         private Api34Impl() {
         }

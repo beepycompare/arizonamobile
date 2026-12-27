@@ -1,7 +1,6 @@
 package io.appmetrica.analytics.coreutils.internal.executors;
-/* loaded from: classes5.dex */
 public abstract class SafeRunnable implements Runnable {
-    @Override // java.lang.Runnable
+    @Override
     public void run() {
         try {
             runSafety();

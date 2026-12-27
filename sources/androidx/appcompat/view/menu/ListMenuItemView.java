@@ -18,7 +18,6 @@ import android.widget.TextView;
 import androidx.appcompat.R;
 import androidx.appcompat.view.menu.MenuView;
 import androidx.appcompat.widget.TintTypedArray;
-/* loaded from: classes.dex */
 public class ListMenuItemView extends LinearLayout implements MenuView.ItemView, AbsListView.SelectionBoundsAdjuster {
     private static final String TAG = "ListMenuItemView";
     private Drawable mBackground;
@@ -39,7 +38,7 @@ public class ListMenuItemView extends LinearLayout implements MenuView.ItemView,
     private Context mTextAppearanceContext;
     private TextView mTitleView;
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
+    @Override
     public boolean prefersCondensedTitle() {
         return false;
     }
@@ -62,7 +61,7 @@ public class ListMenuItemView extends LinearLayout implements MenuView.ItemView,
         obtainStyledAttributes2.recycle();
     }
 
-    @Override // android.view.View
+    @Override
     protected void onFinishInflate() {
         super.onFinishInflate();
         setBackground(this.mBackground);
@@ -82,7 +81,7 @@ public class ListMenuItemView extends LinearLayout implements MenuView.ItemView,
         this.mContent = (LinearLayout) findViewById(R.id.content);
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
+    @Override
     public void initialize(MenuItemImpl menuItemImpl, int i) {
         this.mItemData = menuItemImpl;
         setVisibility(menuItemImpl.isVisible() ? 0 : 8);
@@ -113,7 +112,7 @@ public class ListMenuItemView extends LinearLayout implements MenuView.ItemView,
         this.mPreserveIconSpacing = z;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
+    @Override
     public void setTitle(CharSequence charSequence) {
         TextView textView = this.mTitleView;
         if (charSequence != null) {
@@ -126,12 +125,12 @@ public class ListMenuItemView extends LinearLayout implements MenuView.ItemView,
         }
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
+    @Override
     public MenuItemImpl getItemData() {
         return this.mItemData;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
+    @Override
     public void setCheckable(boolean z) {
         CompoundButton compoundButton;
         CompoundButton compoundButton2;
@@ -172,7 +171,7 @@ public class ListMenuItemView extends LinearLayout implements MenuView.ItemView,
         }
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
+    @Override
     public void setChecked(boolean z) {
         CompoundButton compoundButton;
         if (this.mItemData.isExclusiveCheckable()) {
@@ -196,7 +195,7 @@ public class ListMenuItemView extends LinearLayout implements MenuView.ItemView,
         }
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
+    @Override
     public void setShortcut(boolean z, char c) {
         int i = (z && this.mItemData.shouldShowShortcut()) ? 0 : 8;
         if (i == 0) {
@@ -207,7 +206,7 @@ public class ListMenuItemView extends LinearLayout implements MenuView.ItemView,
         }
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
+    @Override
     public void setIcon(Drawable drawable) {
         boolean z = this.mItemData.shouldShowIcon() || this.mForceShowIcon;
         if (z || this.mPreserveIconSpacing) {
@@ -234,7 +233,7 @@ public class ListMenuItemView extends LinearLayout implements MenuView.ItemView,
         }
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
+    @Override
     protected void onMeasure(int i, int i2) {
         if (this.mIconView != null && this.mPreserveIconSpacing) {
             ViewGroup.LayoutParams layoutParams = getLayoutParams();
@@ -264,7 +263,7 @@ public class ListMenuItemView extends LinearLayout implements MenuView.ItemView,
         addContentView(checkBox);
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
+    @Override
     public boolean showsIcon() {
         return this.mForceShowIcon;
     }
@@ -283,7 +282,7 @@ public class ListMenuItemView extends LinearLayout implements MenuView.ItemView,
         }
     }
 
-    @Override // android.widget.AbsListView.SelectionBoundsAdjuster
+    @Override
     public void adjustListItemSelectionBounds(Rect rect) {
         ImageView imageView = this.mGroupDivider;
         if (imageView == null || imageView.getVisibility() != 0) {

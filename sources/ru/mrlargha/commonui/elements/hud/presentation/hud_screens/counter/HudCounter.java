@@ -1,6 +1,7 @@
 package ru.mrlargha.commonui.elements.hud.presentation.hud_screens.counter;
 
 import android.content.Context;
+import android.content.res.ColorStateList;
 import android.graphics.BitmapShader;
 import android.graphics.Color;
 import android.graphics.Shader;
@@ -9,7 +10,10 @@ import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.os.CountDownTimer;
 import android.text.Editable;
+import android.text.SpannableStringBuilder;
+import android.text.SpannedString;
 import android.text.TextWatcher;
+import android.text.style.ForegroundColorSpan;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -18,10 +22,13 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.core.content.ContextCompat;
 import androidx.core.content.res.ResourcesCompat;
 import androidx.media3.extractor.text.ttml.TtmlNode;
 import androidx.savedstate.serialization.ClassDiscriminatorModeKt;
+import com.google.firebase.analytics.FirebaseAnalytics;
+import com.google.firebase.messaging.Constants;
 import java.util.ArrayList;
 import java.util.List;
 import kotlin.Metadata;
@@ -36,11 +43,19 @@ import kotlin.text.StringsKt;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 import org.json.JSONArray;
 import org.json.JSONException;
+import org.json.JSONObject;
 import ru.mrlargha.commonui.R;
 import ru.mrlargha.commonui.core.IBackendNotifier;
 import ru.mrlargha.commonui.databinding.HudCounterBinding;
+import ru.mrlargha.commonui.databinding.HudCounterEpidemicZoneBinding;
+import ru.mrlargha.commonui.databinding.HudCounterEpidemicZoneTaskBinding;
 import ru.mrlargha.commonui.databinding.HudCounterItemBinding;
+import ru.mrlargha.commonui.databinding.HudCounterPlagueShipBinding;
+import ru.mrlargha.commonui.databinding.HudCounterPlagueShipCrewItemBinding;
+import ru.mrlargha.commonui.databinding.HudCounterPlagueZoneBinding;
+import ru.mrlargha.commonui.databinding.HudCounterTeamScoreBinding;
 import ru.mrlargha.commonui.databinding.HudCounterTofuCoolingBinding;
+import ru.mrlargha.commonui.databinding.HudCounterWerewolfRoleBinding;
 import ru.mrlargha.commonui.databinding.HudTaximeterBinding;
 import ru.mrlargha.commonui.databinding.HudTaximeterContainerBinding;
 import ru.mrlargha.commonui.databinding.HudTaximeterStopwatchBinding;
@@ -51,34 +66,54 @@ import ru.mrlargha.commonui.elements.hud.presentation.view.RodinaTrainSpeedGauge
 import ru.mrlargha.commonui.utils.MapperKt;
 import ru.mrlargha.commonui.utils.UtilsKt;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-/* compiled from: HudCounter.kt */
-@Metadata(d1 = {"\u0000\u0098\u0001\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\n\n\u0002\u0018\u0002\n\u0002\b\u0014\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010 \n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0018\u0002\n\u0002\b\u0002\u0018\u0000 d2\u00020\u0001:\u0001dB\u001f\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007¢\u0006\u0004\b\b\u0010\tJ\u000e\u0010\u0018\u001a\u00020\u00192\u0006\u0010\u001a\u001a\u00020\u001bJ\u0018\u0010\u001c\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u001a\u001a\u00020\u001b2\u0006\u0010\u001d\u001a\u00020\rJ\u0018\u0010\u001e\u001a\n \u0012*\u0004\u0018\u00010\u000b0\u000b2\u0006\u0010\u001f\u001a\u00020\u0003H\u0002J\u0018\u0010 \u001a\n \u0012*\u0004\u0018\u00010\u000b0\u000b2\u0006\u0010!\u001a\u00020\u0003H\u0002J\u000e\u0010\"\u001a\u00020\u00192\u0006\u0010\u001f\u001a\u00020\u0003J\u000e\u0010#\u001a\u00020\u00012\u0006\u0010$\u001a\u00020\u001bJ\u000e\u0010%\u001a\u00020&2\u0006\u0010'\u001a\u00020\u0003J\b\u0010(\u001a\u00020\u0019H\u0002J[\u0010)\u001a\u00020\u00192\u0006\u0010*\u001a\u00020\u00032\u0006\u0010+\u001a\u00020\u00032\n\b\u0002\u0010,\u001a\u0004\u0018\u00010\u00032\u0006\u0010-\u001a\u00020\u001b2\n\b\u0002\u0010.\u001a\u0004\u0018\u00010\u001b2\b\b\u0002\u0010/\u001a\u00020\u001b2\b\b\u0002\u00100\u001a\u00020\r2\b\b\u0002\u00101\u001a\u00020\u0003H\u0002¢\u0006\u0002\u00102J<\u00103\u001a\u00020\u00192\u0006\u00104\u001a\u00020\u00032\u0006\u00105\u001a\u00020\u00032\u0006\u00106\u001a\u00020\u00032\u0006\u00107\u001a\u00020\u001b2\b\b\u0002\u00101\u001a\u00020\u00032\b\b\u0002\u00108\u001a\u00020\rH\u0002JÇ\u0001\u00109\u001a\u00020\u00192\u0006\u0010:\u001a\u00020;2\u0006\u0010<\u001a\u00020;2\f\b\u0001\u0010,\u001a\u00020\u0003:\u0002\b=2\u000e\b\u0003\u0010>\u001a\u0004\u0018\u00010\u0003:\u0002\b=2\u000e\b\u0003\u0010?\u001a\u0004\u0018\u00010\u0003:\u0002\b=2\f\b\u0001\u0010@\u001a\u00020\u0003:\u0002\bA2\f\b\u0003\u0010B\u001a\u00020\u0003:\u0002\bA2\f\b\u0001\u00101\u001a\u00020\u0003:\u0002\bC2\f\b\u0003\u0010D\u001a\u00020\u0003:\u0002\bC2\n\b\u0002\u0010E\u001a\u0004\u0018\u00010\u001b2\n\b\u0002\u0010F\u001a\u0004\u0018\u00010\u001b2\n\b\u0002\u0010G\u001a\u0004\u0018\u00010\u001b2\u000e\b\u0003\u0010H\u001a\u0004\u0018\u00010\u0003:\u0002\b=2\u000e\b\u0003\u0010I\u001a\u0004\u0018\u00010\u0003:\u0002\b=H\u0002¢\u0006\u0002\u0010JJq\u0010K\u001a\u00020\u00192\u0006\u0010L\u001a\u00020M2\u0006\u0010N\u001a\u00020;2\u000e\b\u0001\u0010O\u001a\u0004\u0018\u00010\u0003:\u0002\b=2\f\b\u0001\u00107\u001a\u00020\u0003:\u0002\bA2\f\b\u0001\u00101\u001a\u00020\u0003:\u0002\bC2\n\b\u0002\u0010E\u001a\u0004\u0018\u00010\u001b2\n\b\u0002\u0010G\u001a\u0004\u0018\u00010\u001b2\u000e\b\u0003\u0010H\u001a\u0004\u0018\u00010\u0003:\u0002\b=H\u0002¢\u0006\u0002\u0010PJ\b\u0010Q\u001a\u00020\u0019H\u0002J\u0016\u0010R\u001a\b\u0012\u0004\u0012\u00020\u00140S2\u0006\u0010L\u001a\u00020MH\u0002J\n\u0010T\u001a\u00020\u0003*\u00020\u0003J/\u0010U\u001a\u00020\u0019*\u00020V2\u000e\b\u0003\u0010W\u001a\u0004\u0018\u00010\u0003:\u0002\bX2\u000e\b\u0003\u0010Y\u001a\u0004\u0018\u00010\u0003:\u0002\bX¢\u0006\u0002\u0010ZJ\u000e\u0010[\u001a\u00020\u00192\u0006\u0010\\\u001a\u00020\u001bJ\u000e\u0010]\u001a\u00020\u00192\u0006\u0010\u001a\u001a\u00020\u001bJ\u0018\u0010^\u001a\n\u0012\u0004\u0012\u00020\r\u0018\u00010S2\u0006\u0010_\u001a\u00020\u001bH\u0002J\u0016\u0010`\u001a\u00020\u00192\f\u0010a\u001a\b\u0012\u0004\u0012\u00020\r0SH\u0002J\u0010\u0010b\u001a\u00020\u00192\u0006\u0010'\u001a\u00020cH\u0002R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082.¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u000fX\u0082\u000e¢\u0006\u0002\n\u0000R\u0016\u0010\u0010\u001a\n \u0012*\u0004\u0018\u00010\u00110\u0011X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u0013\u001a\u0004\u0018\u00010\u0014X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0015\u001a\u0004\u0018\u00010\u0014X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0016\u001a\u0004\u0018\u00010\u0014X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0017\u001a\u00020\rX\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006e"}, d2 = {"Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/counter/HudCounter;", "", "backendID", "", "binding", "Lru/mrlargha/commonui/databinding/HudTaximeterBinding;", "backendNotifier", "Lru/mrlargha/commonui/core/IBackendNotifier;", "<init>", "(ILru/mrlargha/commonui/databinding/HudTaximeterBinding;Lru/mrlargha/commonui/core/IBackendNotifier;)V", "taximeterTimer", "Landroid/os/CountDownTimer;", "isRunningTaxiTimer", "", "typeTaximeterValue", "Lru/mrlargha/commonui/elements/hud/presentation/TypeTaximeterValue;", "context", "Landroid/content/Context;", "kotlin.jvm.PlatformType", "firstTextView", "Landroid/widget/TextView;", "secondTextView", "titleTextView", "isTimer", "setTaximeterVisibility", "", "data", "", "setTaximeterCounterType", "isCountDown", "startTaxiTimerCountdown", "seconds", "startTaxiTimerCountUp", "initialElapsedSeconds", "stopTaxiTimer", "setTaxiPrice", "text", "setTaximeterType", "Lru/mrlargha/commonui/databinding/HudTaximeterContainerBinding;", ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "setupTofuCoolingProgressBar", "setTaximeterLayoutType", "sumBg", "timerBg", "bg", "timeTextColor", "sumTitleText", "sumTextColor", "isBigTextSize", TtmlNode.ATTR_TTS_FONT_FAMILY, "(IILjava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZI)V", "setDemorganType", "titleImage", "containerImage", "containerBg", "textColor", "isScaleBg", "setCounterType", "firstItemType", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/counter/HudCounterItemType;", "secondItemType", "Landroidx/annotation/DrawableRes;", "mainItemBg", "secondItemBg", "mainTextColor", "Landroidx/annotation/ColorInt;", "secondTextColor", "Landroidx/annotation/FontRes;", "secondFontFamily", "titleText", "secondTitleText", "iconText", "icon", "secondIcon", "(Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/counter/HudCounterItemType;Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/counter/HudCounterItemType;ILjava/lang/Integer;Ljava/lang/Integer;IIIILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;)V", "setCounterItemType", "itemBinding", "Lru/mrlargha/commonui/databinding/HudCounterItemBinding;", "itemType", "itemBg", "(Lru/mrlargha/commonui/databinding/HudCounterItemBinding;Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/counter/HudCounterItemType;Ljava/lang/Integer;IILjava/lang/String;Ljava/lang/String;Ljava/lang/Integer;)V", "setDefaultCounterType", "getCounterTextList", "", "dpToPx", "updateViewSize", "Landroid/view/View;", "widthRes", "Landroidx/annotation/DimenRes;", "heightRes", "(Landroid/view/View;Ljava/lang/Integer;Ljava/lang/Integer;)V", "setTitle", "title", "setAdditionalInfo", "parseBooleanArrayPayload", "payload", "bindTofuAdditionalIndicators", "flags", "setVisible", "Lru/mrlargha/commonui/elements/hud/presentation/TypeTaximeter;", "Companion", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
+import ru.mrlargha.feature.arizona.cases.pages.adapters.CasesSameCasesAdapter;
+@Metadata(d1 = {"\u0000º\u0001\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u000b\n\u0002\u0018\u0002\n\u0002\b\u0014\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010 \n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\f\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0012\u0018\u0000 \u008e\u00012\u00020\u0001:\u0002\u008e\u0001B\u001f\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007¢\u0006\u0004\b\b\u0010\tJ\u000e\u0010 \u001a\u00020!2\u0006\u0010\"\u001a\u00020#J\u0018\u0010$\u001a\u0004\u0018\u00010\u00012\u0006\u0010\"\u001a\u00020#2\u0006\u0010%\u001a\u00020\rJ\u0018\u0010&\u001a\n \u0012*\u0004\u0018\u00010\u000b0\u000b2\u0006\u0010'\u001a\u00020\u0003H\u0002J\u0018\u0010(\u001a\n \u0012*\u0004\u0018\u00010\u000b0\u000b2\u0006\u0010)\u001a\u00020\u0003H\u0002J\u000e\u0010*\u001a\u00020!2\u0006\u0010'\u001a\u00020\u0003J\u0010\u0010+\u001a\u00020!2\u0006\u0010,\u001a\u00020#H\u0002J\u000e\u0010-\u001a\u00020\u00012\u0006\u0010,\u001a\u00020#J\u000e\u0010.\u001a\u00020/2\u0006\u00100\u001a\u00020\u0003J\b\u00101\u001a\u00020!H\u0002J[\u00102\u001a\u00020!2\u0006\u00103\u001a\u00020\u00032\u0006\u00104\u001a\u00020\u00032\n\b\u0002\u00105\u001a\u0004\u0018\u00010\u00032\u0006\u00106\u001a\u00020#2\n\b\u0002\u00107\u001a\u0004\u0018\u00010#2\b\b\u0002\u00108\u001a\u00020#2\b\b\u0002\u00109\u001a\u00020\r2\b\b\u0002\u0010:\u001a\u00020\u0003H\u0002¢\u0006\u0002\u0010;J<\u0010<\u001a\u00020!2\u0006\u0010=\u001a\u00020\u00032\u0006\u0010>\u001a\u00020\u00032\u0006\u0010?\u001a\u00020\u00032\u0006\u0010@\u001a\u00020#2\b\b\u0002\u0010:\u001a\u00020\u00032\b\b\u0002\u0010A\u001a\u00020\rH\u0002JÇ\u0001\u0010B\u001a\u00020!2\u0006\u0010C\u001a\u00020D2\u0006\u0010E\u001a\u00020D2\f\b\u0001\u00105\u001a\u00020\u0003:\u0002\bF2\u000e\b\u0003\u0010G\u001a\u0004\u0018\u00010\u0003:\u0002\bF2\u000e\b\u0003\u0010H\u001a\u0004\u0018\u00010\u0003:\u0002\bF2\f\b\u0001\u0010I\u001a\u00020\u0003:\u0002\bJ2\f\b\u0003\u0010K\u001a\u00020\u0003:\u0002\bJ2\f\b\u0001\u0010:\u001a\u00020\u0003:\u0002\bL2\f\b\u0003\u0010M\u001a\u00020\u0003:\u0002\bL2\n\b\u0002\u0010N\u001a\u0004\u0018\u00010#2\n\b\u0002\u0010O\u001a\u0004\u0018\u00010#2\n\b\u0002\u0010P\u001a\u0004\u0018\u00010#2\u000e\b\u0003\u0010Q\u001a\u0004\u0018\u00010\u0003:\u0002\bF2\u000e\b\u0003\u0010R\u001a\u0004\u0018\u00010\u0003:\u0002\bFH\u0002¢\u0006\u0002\u0010SJq\u0010T\u001a\u00020!2\u0006\u0010U\u001a\u00020V2\u0006\u0010W\u001a\u00020D2\u000e\b\u0001\u0010X\u001a\u0004\u0018\u00010\u0003:\u0002\bF2\f\b\u0001\u0010@\u001a\u00020\u0003:\u0002\bJ2\f\b\u0001\u0010:\u001a\u00020\u0003:\u0002\bL2\n\b\u0002\u0010N\u001a\u0004\u0018\u00010#2\n\b\u0002\u0010P\u001a\u0004\u0018\u00010#2\u000e\b\u0003\u0010Q\u001a\u0004\u0018\u00010\u0003:\u0002\bFH\u0002¢\u0006\u0002\u0010YJ\b\u0010Z\u001a\u00020!H\u0002J\u0016\u0010[\u001a\b\u0012\u0004\u0012\u00020\u00140\\2\u0006\u0010U\u001a\u00020VH\u0002J\n\u0010]\u001a\u00020\u0003*\u00020\u0003J/\u0010^\u001a\u00020!*\u00020_2\u000e\b\u0003\u0010`\u001a\u0004\u0018\u00010\u0003:\u0002\ba2\u000e\b\u0003\u0010b\u001a\u0004\u0018\u00010\u0003:\u0002\ba¢\u0006\u0002\u0010cJ\u000e\u0010d\u001a\u00020!2\u0006\u0010e\u001a\u00020#J\u000e\u0010f\u001a\u00020!2\u0006\u0010\"\u001a\u00020#J\b\u0010g\u001a\u00020!H\u0002J,\u0010h\u001a\u00020!2\u0006\u0010i\u001a\u00020j2\f\b\u0001\u0010Q\u001a\u00020\u0003:\u0002\bF2\f\b\u0001\u0010k\u001a\u00020\u0003:\u0002\blH\u0002J\u0010\u0010m\u001a\u00020!2\u0006\u0010n\u001a\u00020oH\u0002J\u0018\u0010p\u001a\u00020!2\u0006\u0010i\u001a\u00020j2\u0006\u0010q\u001a\u00020\u0003H\u0002J\u0010\u0010r\u001a\u00020!2\u0006\u0010s\u001a\u00020\rH\u0002J \u0010t\u001a\u00020!2\u0006\u0010i\u001a\u00020j2\u0006\u0010u\u001a\u00020\u00032\u0006\u0010v\u001a\u00020\rH\u0002J\u0017\u0010w\u001a\u0004\u0018\u00010!2\u0006\u0010n\u001a\u00020oH\u0002¢\u0006\u0002\u0010xJ\u0010\u0010y\u001a\u00020!2\u0006\u0010z\u001a\u00020\u0003H\u0002J\u0013\u0010{\u001a\r\u0012\t\u0012\u00070|¢\u0006\u0002\b}0\\H\u0002J\b\u0010~\u001a\u00020!H\u0002J\u0010\u0010\u007f\u001a\u00020!2\u0006\u0010z\u001a\u00020\u0003H\u0002J\t\u0010\u0080\u0001\u001a\u00020!H\u0002J\u0011\u0010\u0081\u0001\u001a\u00020!2\u0006\u0010n\u001a\u00020oH\u0002J\u0011\u0010\u0082\u0001\u001a\u00020\r2\u0006\u0010n\u001a\u00020oH\u0002J\u0012\u0010\u0083\u0001\u001a\u00020!2\u0007\u0010\u0084\u0001\u001a\u00020\u001aH\u0002J\t\u0010\u0085\u0001\u001a\u00020!H\u0002J\u0011\u0010\u0086\u0001\u001a\u00020!2\u0006\u0010n\u001a\u00020oH\u0002J\u001a\u0010\u0087\u0001\u001a\n\u0012\u0004\u0012\u00020\r\u0018\u00010\\2\u0007\u0010\u0088\u0001\u001a\u00020#H\u0002J\u0018\u0010\u0089\u0001\u001a\u00020!2\r\u0010\u008a\u0001\u001a\b\u0012\u0004\u0012\u00020\r0\\H\u0002J\u0011\u0010\u008b\u0001\u001a\u00020!2\u0006\u00100\u001a\u00020\u001aH\u0002J\u0012\u0010\u008c\u0001\u001a\u00020!2\u0007\u0010\u008d\u0001\u001a\u00020\u0003H\u0002R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082.¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u000fX\u0082\u000e¢\u0006\u0002\n\u0000R\u0016\u0010\u0010\u001a\n \u0012*\u0004\u0018\u00010\u00110\u0011X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u0013\u001a\u0004\u0018\u00010\u0014X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0015\u001a\u0004\u0018\u00010\u0014X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0016\u001a\u0004\u0018\u00010\u0014X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0017\u001a\u00020\rX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0018\u001a\u00020\rX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0019\u001a\u00020\u001aX\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010\u001b\u001a\u00020\r8BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b\u001b\u0010\u001cR\u0012\u0010\u001d\u001a\u0004\u0018\u00010\u0003X\u0082\u000e¢\u0006\u0004\n\u0002\u0010\u001eR\u0012\u0010\u001f\u001a\u0004\u0018\u00010\u0003X\u0082\u000e¢\u0006\u0004\n\u0002\u0010\u001e¨\u0006\u008f\u0001"}, d2 = {"Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/counter/HudCounter;", "", "backendID", "", "binding", "Lru/mrlargha/commonui/databinding/HudTaximeterBinding;", "backendNotifier", "Lru/mrlargha/commonui/core/IBackendNotifier;", "<init>", "(ILru/mrlargha/commonui/databinding/HudTaximeterBinding;Lru/mrlargha/commonui/core/IBackendNotifier;)V", "taximeterTimer", "Landroid/os/CountDownTimer;", "isRunningTaxiTimer", "", "typeTaximeterValue", "Lru/mrlargha/commonui/elements/hud/presentation/TypeTaximeterValue;", "context", "Landroid/content/Context;", "kotlin.jvm.PlatformType", "firstTextView", "Landroid/widget/TextView;", "secondTextView", "titleTextView", "isTimer", "isPlagueShipCleanup", "currentType", "Lru/mrlargha/commonui/elements/hud/presentation/TypeTaximeter;", "isDriftCounter", "()Z", "werewolfPoints", "Ljava/lang/Integer;", "werewolfMaxPoints", "setTaximeterVisibility", "", "data", "", "setTaximeterCounterType", "isCountDown", "startTaxiTimerCountdown", "seconds", "startTaxiTimerCountUp", "initialElapsedSeconds", "stopTaxiTimer", "setTimerText", "text", "setTaxiPrice", "setTaximeterType", "Lru/mrlargha/commonui/databinding/HudTaximeterContainerBinding;", ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "setupTofuCoolingProgressBar", "setTaximeterLayoutType", "sumBg", "timerBg", "bg", "timeTextColor", "sumTitleText", "sumTextColor", "isBigTextSize", TtmlNode.ATTR_TTS_FONT_FAMILY, "(IILjava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZI)V", "setDemorganType", "titleImage", "containerImage", "containerBg", "textColor", "isScaleBg", "setCounterType", "firstItemType", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/counter/HudCounterItemType;", "secondItemType", "Landroidx/annotation/DrawableRes;", "mainItemBg", "secondItemBg", "mainTextColor", "Landroidx/annotation/ColorInt;", "secondTextColor", "Landroidx/annotation/FontRes;", "secondFontFamily", "titleText", "secondTitleText", "iconText", "icon", "secondIcon", "(Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/counter/HudCounterItemType;Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/counter/HudCounterItemType;ILjava/lang/Integer;Ljava/lang/Integer;IIIILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;)V", "setCounterItemType", "itemBinding", "Lru/mrlargha/commonui/databinding/HudCounterItemBinding;", "itemType", "itemBg", "(Lru/mrlargha/commonui/databinding/HudCounterItemBinding;Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/counter/HudCounterItemType;Ljava/lang/Integer;IILjava/lang/String;Ljava/lang/String;Ljava/lang/Integer;)V", "setDefaultCounterType", "getCounterTextList", "", "dpToPx", "updateViewSize", "Landroid/view/View;", "widthRes", "Landroidx/annotation/DimenRes;", "heightRes", "(Landroid/view/View;Ljava/lang/Integer;Ljava/lang/Integer;)V", "setTitle", "title", "setAdditionalInfo", "setupEpidemicZone", "bindEpidemicTask", "task", "Lru/mrlargha/commonui/databinding/HudCounterEpidemicZoneTaskBinding;", Constants.ScionAnalytics.PARAM_LABEL, "Landroidx/annotation/StringRes;", "bindEpidemicZoneInfo", "json", "Lorg/json/JSONObject;", "setEpidemicPercent", "value", "setEpidemicPatientZero", "isFound", "setEpidemicTaskState", "percent", "isDone", "bindPlagueShipInfo", "(Lorg/json/JSONObject;)Lkotlin/Unit;", "setPlagueShipStage", "stage", "plagueShipCrew", "Lru/mrlargha/commonui/databinding/HudCounterPlagueShipCrewItemBinding;", "Lkotlin/jvm/internal/EnhancedNullability;", "setupPlagueShip", "setPlagueStage", "setupTeamScore", "bindTeamScoreInfo", "bindWerewolfInfo", "applyWerewolfRole", "role", "bindWerewolfScore", "bindGhostRiftInfo", "parseBooleanArrayPayload", "payload", "bindTofuAdditionalIndicators", "flags", "setVisible", "placeFirefighterTimer", FirebaseAnalytics.Param.INDEX, "Companion", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
 public final class HudCounter {
-    private static final Companion Companion = new Companion(null);
+    @Deprecated
+    public static final int EPIDEMIC_DONE_COLOR = -7544678;
+    @Deprecated
+    public static final int EPIDEMIC_ICON_COLOR = -2565419;
+    @Deprecated
+    public static final String GHOST_RIFT_TOTAL_COLOR = "#8C929C";
+    @Deprecated
+    public static final float PLAGUE_SHIP_DEAD_ALPHA = 0.45f;
+    @Deprecated
+    public static final int PLAGUE_STAGE_CLEANUP = 2;
+    @Deprecated
+    public static final int PLAGUE_STAGE_OUTBREAK = 1;
+    @Deprecated
+    public static final String TAG = "HudCounter";
     @Deprecated
     public static final String TOFU_INDICATOR_FALSE_COLOR = "#FF5A6A";
     @Deprecated
     public static final String TOFU_INDICATOR_TRUE_COLOR = "#7CFF4A";
+    @Deprecated
+    public static final String WEREWOLF_ROLE_HUMAN = "human";
+    @Deprecated
+    public static final String WEREWOLF_ROLE_WEREWOLF = "werewolf";
     private final int backendID;
     private final IBackendNotifier backendNotifier;
     private final HudTaximeterBinding binding;
     private final Context context;
+    private TypeTaximeter currentType;
     private TextView firstTextView;
+    private boolean isPlagueShipCleanup;
     private boolean isRunningTaxiTimer;
     private boolean isTimer;
     private TextView secondTextView;
     private CountDownTimer taximeterTimer;
     private TextView titleTextView;
     private TypeTaximeterValue typeTaximeterValue;
+    private Integer werewolfMaxPoints;
+    private Integer werewolfPoints;
+    private static final Companion Companion = new Companion(null);
+    private static final List<String> TEAM_SCORE_BLUE_COLORS = CollectionsKt.listOf((Object[]) new String[]{"#4193F1", "#2A7CDA"});
 
-    /* compiled from: HudCounter.kt */
     @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
-        public static final /* synthetic */ int[] $EnumSwitchMapping$1;
-        public static final /* synthetic */ int[] $EnumSwitchMapping$2;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
+        public static final int[] $EnumSwitchMapping$1;
+        public static final int[] $EnumSwitchMapping$2;
 
         static {
             int[] iArr = new int[TypeTaximeterValue.values().length];
@@ -268,19 +303,59 @@ public final class HudCounter {
                 iArr2[TypeTaximeter.DRIFT.ordinal()] = 44;
             } catch (NoSuchFieldError unused46) {
             }
+            try {
+                iArr2[TypeTaximeter.FIRE_FIGHTER_GATHERING.ordinal()] = 45;
+            } catch (NoSuchFieldError unused47) {
+            }
+            try {
+                iArr2[TypeTaximeter.FIRE_FIGHTER_CHECK.ordinal()] = 46;
+            } catch (NoSuchFieldError unused48) {
+            }
+            try {
+                iArr2[TypeTaximeter.FIRE_FIGHTER_CHECKING.ordinal()] = 47;
+            } catch (NoSuchFieldError unused49) {
+            }
+            try {
+                iArr2[TypeTaximeter.WEREWOLF_HUMAN.ordinal()] = 48;
+            } catch (NoSuchFieldError unused50) {
+            }
+            try {
+                iArr2[TypeTaximeter.WEREWOLF.ordinal()] = 49;
+            } catch (NoSuchFieldError unused51) {
+            }
+            try {
+                iArr2[TypeTaximeter.PLAGUE_ZONE.ordinal()] = 50;
+            } catch (NoSuchFieldError unused52) {
+            }
+            try {
+                iArr2[TypeTaximeter.PLAGUE_SHIP.ordinal()] = 51;
+            } catch (NoSuchFieldError unused53) {
+            }
+            try {
+                iArr2[TypeTaximeter.EPIDEMIC_ZONE.ordinal()] = 52;
+            } catch (NoSuchFieldError unused54) {
+            }
+            try {
+                iArr2[TypeTaximeter.GHOST_RIFT.ordinal()] = 53;
+            } catch (NoSuchFieldError unused55) {
+            }
+            try {
+                iArr2[TypeTaximeter.TEAM_SCORE.ordinal()] = 54;
+            } catch (NoSuchFieldError unused56) {
+            }
             $EnumSwitchMapping$1 = iArr2;
             int[] iArr3 = new int[HudCounterItemType.values().length];
             try {
                 iArr3[HudCounterItemType.SIMPLE_TEXT.ordinal()] = 1;
-            } catch (NoSuchFieldError unused47) {
+            } catch (NoSuchFieldError unused57) {
             }
             try {
                 iArr3[HudCounterItemType.ICON_WITH_TEXT.ordinal()] = 2;
-            } catch (NoSuchFieldError unused48) {
+            } catch (NoSuchFieldError unused58) {
             }
             try {
                 iArr3[HudCounterItemType.TITLE_WITH_TEXT.ordinal()] = 3;
-            } catch (NoSuchFieldError unused49) {
+            } catch (NoSuchFieldError unused59) {
             }
             $EnumSwitchMapping$2 = iArr3;
         }
@@ -295,6 +370,11 @@ public final class HudCounter {
         this.typeTaximeterValue = TypeTaximeterValue.PRISE;
         this.context = binding.getRoot().getContext();
         this.isTimer = true;
+        this.currentType = TypeTaximeter.TAXI;
+    }
+
+    private final boolean isDriftCounter() {
+        return this.currentType == TypeTaximeter.DRIFT_POINT || this.currentType == TypeTaximeter.DRIFT;
     }
 
     public final void setTaximeterVisibility(String data) {
@@ -309,7 +389,7 @@ public final class HudCounter {
         } else {
             TaximeterModel taximeterModel = (TaximeterModel) MapperKt.toModel(data, TaximeterModel.class);
             int show = taximeterModel.getShow();
-            if (taximeterModel.getButtonText().length() > 0) {
+            if (!isDriftCounter() && taximeterModel.getButtonText().length() > 0) {
                 LinearLayout btnNext2 = hudTaximeterBinding.hudTaximeterLayoutContainer.btnNext;
                 Intrinsics.checkNotNullExpressionValue(btnNext2, "btnNext");
                 btnNext2.setVisibility(0);
@@ -397,8 +477,8 @@ public final class HudCounter {
             countDownTimer2.cancel();
         }
         final long j = i * 1000;
-        this.taximeterTimer = new CountDownTimer(j) { // from class: ru.mrlargha.commonui.elements.hud.presentation.hud_screens.counter.HudCounter$startTaxiTimerCountdown$1$1
-            @Override // android.os.CountDownTimer
+        this.taximeterTimer = new CountDownTimer(j) {
+            @Override
             public void onTick(long j2) {
                 TextView textView;
                 Log.d("taximeter", "onTickDownTick: " + UtilsKt.formatTime(j2));
@@ -413,9 +493,10 @@ public final class HudCounter {
                 hudTaximeterBinding2.counter.firstItem.tvSimpleTime.setText(UtilsKt.formatTime(j2));
             }
 
-            @Override // android.os.CountDownTimer
+            @Override
             public void onFinish() {
                 HudCounter.this.isRunningTaxiTimer = false;
+                HudCounter.this.setTimerText(UtilsKt.formatTime(0L));
             }
         };
         TextView textView = this.firstTextView;
@@ -451,8 +532,8 @@ public final class HudCounter {
         final Ref.IntRef intRef = new Ref.IntRef();
         intRef.element = RangesKt.coerceAtMost(i, 3599);
         final long j = (3600 - intRef.element) * 1000;
-        this.taximeterTimer = new CountDownTimer(j) { // from class: ru.mrlargha.commonui.elements.hud.presentation.hud_screens.counter.HudCounter$startTaxiTimerCountUp$1$1
-            @Override // android.os.CountDownTimer
+        this.taximeterTimer = new CountDownTimer(j) {
+            @Override
             public void onTick(long j2) {
                 TextView textView;
                 if (Ref.IntRef.this.element >= r2) {
@@ -473,7 +554,7 @@ public final class HudCounter {
                 Ref.IntRef.this.element++;
             }
 
-            @Override // android.os.CountDownTimer
+            @Override
             public void onFinish() {
                 TextView textView;
                 this.isRunningTaxiTimer = false;
@@ -490,9 +571,7 @@ public final class HudCounter {
                 hudTaximeterBinding2.counter.firstItem.tvSimpleTime.setText(str);
             }
         };
-        String formatTime = UtilsKt.formatTime(intRef.element * 1000);
-        hudTaximeterBinding.hudTaximeterLayoutContainer.tvTaximeterTime.setText(formatTime);
-        hudTaximeterBinding.hudTaximeterArmySecond.tvArmySecondTimer.setText(formatTime);
+        setTimerText(UtilsKt.formatTime(intRef.element * 1000));
         this.isRunningTaxiTimer = true;
         CountDownTimer countDownTimer3 = this.taximeterTimer;
         if (countDownTimer3 == null) {
@@ -504,17 +583,29 @@ public final class HudCounter {
     }
 
     public final void stopTaxiTimer(int i) {
-        HudTaximeterBinding hudTaximeterBinding = this.binding;
         this.isRunningTaxiTimer = false;
         CountDownTimer countDownTimer = this.taximeterTimer;
-        if (countDownTimer == null) {
-            Intrinsics.throwUninitializedPropertyAccessException("taximeterTimer");
-            countDownTimer = null;
+        if (countDownTimer != null) {
+            if (countDownTimer == null) {
+                Intrinsics.throwUninitializedPropertyAccessException("taximeterTimer");
+                countDownTimer = null;
+            }
+            countDownTimer.cancel();
         }
-        countDownTimer.cancel();
-        long j = i * 1000;
-        hudTaximeterBinding.hudTaximeterLayoutContainer.tvTaximeterTime.setText(UtilsKt.formatTime(j));
-        hudTaximeterBinding.hudTaximeterArmySecond.tvArmySecondTimer.setText(UtilsKt.formatTime(j));
+        setTimerText(UtilsKt.formatTime(i * 1000));
+    }
+
+    public final void setTimerText(String str) {
+        HudTaximeterBinding hudTaximeterBinding = this.binding;
+        TextView textView = this.firstTextView;
+        if (textView != null) {
+            textView.setText(str);
+            return;
+        }
+        String str2 = str;
+        hudTaximeterBinding.hudTaximeterLayoutContainer.tvTaximeterTime.setText(str2);
+        hudTaximeterBinding.hudTaximeterArmySecond.tvArmySecondTimer.setText(str2);
+        hudTaximeterBinding.counter.firstItem.tvSimpleTime.setText(str2);
     }
 
     public final Object setTaxiPrice(String text) {
@@ -555,8 +646,16 @@ public final class HudCounter {
         Intrinsics.checkNotNullExpressionValue(ivDopIcon, "ivDopIcon");
         ivDopIcon.setVisibility(8);
         TypeTaximeter valueOf = TypeTaximeter.Companion.valueOf(i);
-        hudTaximeterContainerBinding3.btnNext.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.hud.presentation.hud_screens.counter.HudCounter$$ExternalSyntheticLambda0
-            @Override // android.view.View.OnClickListener
+        this.currentType = valueOf;
+        if (isDriftCounter()) {
+            LinearLayout btnNext = hudTaximeterContainerBinding3.btnNext;
+            Intrinsics.checkNotNullExpressionValue(btnNext, "btnNext");
+            btnNext.setVisibility(8);
+        }
+        this.werewolfPoints = null;
+        this.werewolfMaxPoints = null;
+        hudTaximeterContainerBinding3.btnNext.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 HudCounter.setTaximeterType$lambda$0$0$0(HudCounter.this, view);
             }
@@ -934,16 +1033,95 @@ public final class HudCounter {
                 Unit unit44 = Unit.INSTANCE;
                 hudTaximeterContainerBinding = hudTaximeterContainerBinding3;
                 break;
-            default:
-                hudTaximeterContainerBinding = hudTaximeterContainerBinding3;
+            case 45:
+                setVisible(valueOf);
+                this.isTimer = true;
+                this.firstTextView = hudTaximeterBinding.firefighter.tvFirst;
+                this.secondTextView = hudTaximeterBinding.firefighter.tvSecond;
+                hudTaximeterBinding.firefighter.tvTitle.setText(R.string.hud_firefighter_participants_title);
+                hudTaximeterBinding.firefighter.tvLabel.setText(R.string.hud_firefighter_participants_label);
+                placeFirefighterTimer(1);
                 Unit unit45 = Unit.INSTANCE;
+                hudTaximeterContainerBinding = hudTaximeterContainerBinding3;
                 break;
+            case 46:
+                setVisible(valueOf);
+                this.isTimer = true;
+                this.firstTextView = hudTaximeterBinding.firefighter.tvFirst;
+                this.secondTextView = hudTaximeterBinding.firefighter.tvSecond;
+                hudTaximeterBinding.firefighter.tvTitle.setText(R.string.hud_firefighter_check_title);
+                hudTaximeterBinding.firefighter.tvLabel.setText(R.string.hud_firefighter_check_label);
+                placeFirefighterTimer(1);
+                Unit unit46 = Unit.INSTANCE;
+                hudTaximeterContainerBinding = hudTaximeterContainerBinding3;
+                break;
+            case 47:
+                setVisible(valueOf);
+                this.isTimer = true;
+                this.firstTextView = hudTaximeterBinding.firefighter.tvFirst;
+                this.secondTextView = hudTaximeterBinding.firefighter.tvSecond;
+                hudTaximeterBinding.firefighter.tvTitle.setText(R.string.hud_firefighter_checking_title);
+                hudTaximeterBinding.firefighter.tvLabel.setText(R.string.hud_firefighter_checking_label);
+                placeFirefighterTimer(0);
+                Unit unit47 = Unit.INSTANCE;
+                hudTaximeterContainerBinding = hudTaximeterContainerBinding3;
+                break;
+            case 48:
+            case 49:
+                setVisible(valueOf);
+                this.isTimer = true;
+                this.firstTextView = hudTaximeterBinding.werewolfRole.tvTime;
+                this.secondTextView = hudTaximeterBinding.werewolfRole.tvScore;
+                applyWerewolfRole(valueOf);
+                Unit unit48 = Unit.INSTANCE;
+                hudTaximeterContainerBinding = hudTaximeterContainerBinding3;
+                break;
+            case 50:
+                setVisible(valueOf);
+                this.isTimer = true;
+                this.firstTextView = hudTaximeterBinding.plagueZone.tvTime;
+                setPlagueStage(1);
+                Unit unit49 = Unit.INSTANCE;
+                hudTaximeterContainerBinding = hudTaximeterContainerBinding3;
+                break;
+            case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_TAG:
+                setVisible(valueOf);
+                this.isTimer = true;
+                setupPlagueShip();
+                Unit unit50 = Unit.INSTANCE;
+                hudTaximeterContainerBinding = hudTaximeterContainerBinding3;
+                break;
+            case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_BASELINE_TO_TOP_OF:
+                setVisible(valueOf);
+                this.isTimer = true;
+                this.firstTextView = hudTaximeterBinding.epidemicZone.tvTime;
+                setupEpidemicZone();
+                Unit unit51 = Unit.INSTANCE;
+                hudTaximeterContainerBinding = hudTaximeterContainerBinding3;
+                break;
+            case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_BASELINE_TO_BOTTOM_OF:
+                setVisible(valueOf);
+                this.isTimer = true;
+                this.firstTextView = hudTaximeterBinding.ghostRift.tvTime;
+                this.secondTextView = hudTaximeterBinding.ghostRift.tvGhosts;
+                Unit unit52 = Unit.INSTANCE;
+                hudTaximeterContainerBinding = hudTaximeterContainerBinding3;
+                break;
+            case ConstraintLayout.LayoutParams.Table.LAYOUT_MARGIN_BASELINE:
+                setVisible(valueOf);
+                this.isTimer = true;
+                this.firstTextView = hudTaximeterBinding.teamScore.tvTime;
+                setupTeamScore();
+                Unit unit53 = Unit.INSTANCE;
+                hudTaximeterContainerBinding = hudTaximeterContainerBinding3;
+                break;
+            default:
+                throw new NoWhenBranchMatchedException();
         }
         Intrinsics.checkNotNullExpressionValue(hudTaximeterContainerBinding, "with(...)");
         return hudTaximeterContainerBinding;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setTaximeterType$lambda$0$0$0(HudCounter hudCounter, View view) {
         hudCounter.backendNotifier.clickedWrapper(hudCounter.backendID, 10, 8);
     }
@@ -962,16 +1140,16 @@ public final class HudCounter {
         final Ref.LongRef longRef = new Ref.LongRef();
         TextView tvFirst = hudCounterTofuCoolingBinding.tvFirst;
         Intrinsics.checkNotNullExpressionValue(tvFirst, "tvFirst");
-        TextWatcher textWatcher2 = new TextWatcher() { // from class: ru.mrlargha.commonui.elements.hud.presentation.hud_screens.counter.HudCounter$setupTofuCoolingProgressBar$lambda$0$$inlined$doOnTextChanged$1
-            @Override // android.text.TextWatcher
+        TextWatcher textWatcher2 = new TextWatcher() {
+            @Override
             public void afterTextChanged(Editable editable) {
             }
 
-            @Override // android.text.TextWatcher
+            @Override
             public void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
             }
 
-            @Override // android.text.TextWatcher
+            @Override
             public void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
                 HudCounter.setupTofuCoolingProgressBar$lambda$0$updateProgress(Ref.LongRef.this, hudCounterTofuCoolingBinding, charSequence);
             }
@@ -981,7 +1159,6 @@ public final class HudCounter {
         setupTofuCoolingProgressBar$lambda$0$updateProgress(longRef, hudCounterTofuCoolingBinding, hudCounterTofuCoolingBinding.tvFirst.getText());
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setupTofuCoolingProgressBar$lambda$0$updateProgress(Ref.LongRef longRef, HudCounterTofuCoolingBinding hudCounterTofuCoolingBinding, CharSequence charSequence) {
         Long longOrNull;
         List split$default = StringsKt.split$default((CharSequence) String.valueOf(charSequence), new char[]{AbstractJsonLexerKt.COLON}, false, 0, 6, (Object) null);
@@ -1000,7 +1177,7 @@ public final class HudCounter {
         }
     }
 
-    static /* synthetic */ void setTaximeterLayoutType$default(HudCounter hudCounter, int i, int i2, Integer num, String str, String str2, String str3, boolean z, int i3, int i4, Object obj) {
+    static void setTaximeterLayoutType$default(HudCounter hudCounter, int i, int i2, Integer num, String str, String str2, String str3, boolean z, int i3, int i4, Object obj) {
         if ((i4 & 4) != 0) {
             num = null;
         }
@@ -1044,7 +1221,7 @@ public final class HudCounter {
         hudTaximeterContainerBinding.tvTaximeterSumTitle.setText(str2);
     }
 
-    static /* synthetic */ void setDemorganType$default(HudCounter hudCounter, int i, int i2, int i3, String str, int i4, boolean z, int i5, Object obj) {
+    static void setDemorganType$default(HudCounter hudCounter, int i, int i2, int i3, String str, int i4, boolean z, int i5, Object obj) {
         if ((i5 & 16) != 0) {
             i4 = R.font.ds_digital;
         }
@@ -1087,7 +1264,7 @@ public final class HudCounter {
         root2.setVisibility(0);
     }
 
-    static /* synthetic */ void setCounterType$default(HudCounter hudCounter, HudCounterItemType hudCounterItemType, HudCounterItemType hudCounterItemType2, int i, Integer num, Integer num2, int i2, int i3, int i4, int i5, String str, String str2, String str3, Integer num3, Integer num4, int i6, Object obj) {
+    static void setCounterType$default(HudCounter hudCounter, HudCounterItemType hudCounterItemType, HudCounterItemType hudCounterItemType2, int i, Integer num, Integer num2, int i2, int i3, int i4, int i5, String str, String str2, String str3, Integer num3, Integer num4, int i6, Object obj) {
         Integer num5 = (i6 & 8) != 0 ? null : num;
         Integer num6 = (i6 & 16) != 0 ? num5 : num2;
         int i7 = (i6 & 64) != 0 ? i2 : i3;
@@ -1113,7 +1290,7 @@ public final class HudCounter {
         setCounterItemType(secondItem, hudCounterItemType2, num2, i3, i5, str2, str3, num4);
     }
 
-    static /* synthetic */ void setCounterItemType$default(HudCounter hudCounter, HudCounterItemBinding hudCounterItemBinding, HudCounterItemType hudCounterItemType, Integer num, int i, int i2, String str, String str2, Integer num2, int i3, Object obj) {
+    static void setCounterItemType$default(HudCounter hudCounter, HudCounterItemBinding hudCounterItemBinding, HudCounterItemType hudCounterItemType, Integer num, int i, int i2, String str, String str2, Integer num2, int i3, Object obj) {
         if ((i3 & 32) != 0) {
             str = null;
         }
@@ -1210,7 +1387,7 @@ public final class HudCounter {
         return (int) (i * this.context.getResources().getDisplayMetrics().density);
     }
 
-    public static /* synthetic */ void updateViewSize$default(HudCounter hudCounter, View view, Integer num, Integer num2, int i, Object obj) {
+    public static void updateViewSize$default(HudCounter hudCounter, View view, Integer num, Integer num2, int i, Object obj) {
         if ((i & 1) != 0) {
             num = null;
         }
@@ -1243,10 +1420,497 @@ public final class HudCounter {
     public final void setAdditionalInfo(String data) {
         Intrinsics.checkNotNullParameter(data, "data");
         List<Boolean> parseBooleanArrayPayload = parseBooleanArrayPayload(data);
-        if (parseBooleanArrayPayload == null) {
+        if (parseBooleanArrayPayload != null) {
+            bindTofuAdditionalIndicators(parseBooleanArrayPayload);
             return;
         }
-        bindTofuAdditionalIndicators(parseBooleanArrayPayload);
+        try {
+            JSONObject jSONObject = new JSONObject(data);
+            if (bindWerewolfInfo(jSONObject)) {
+                return;
+            }
+            FrameLayout root = this.binding.ghostRift.getRoot();
+            Intrinsics.checkNotNullExpressionValue(root, "getRoot(...)");
+            boolean z = root.getVisibility() == 0;
+            FrameLayout root2 = this.binding.plagueShip.getRoot();
+            Intrinsics.checkNotNullExpressionValue(root2, "getRoot(...)");
+            boolean z2 = root2.getVisibility() == 0;
+            FrameLayout root3 = this.binding.epidemicZone.getRoot();
+            Intrinsics.checkNotNullExpressionValue(root3, "getRoot(...)");
+            boolean z3 = root3.getVisibility() == 0;
+            FrameLayout root4 = this.binding.teamScore.getRoot();
+            Intrinsics.checkNotNullExpressionValue(root4, "getRoot(...)");
+            boolean z4 = root4.getVisibility() == 0;
+            FrameLayout root5 = this.binding.plagueZone.getRoot();
+            Intrinsics.checkNotNullExpressionValue(root5, "getRoot(...)");
+            if (root5.getVisibility() == 0 || z || z2 || z3 || z4) {
+                if (z4) {
+                    bindTeamScoreInfo(jSONObject);
+                } else if (z3) {
+                    bindEpidemicZoneInfo(jSONObject);
+                } else if (z) {
+                    bindGhostRiftInfo(jSONObject);
+                } else if (z2) {
+                    bindPlagueShipInfo(jSONObject);
+                } else {
+                    if (jSONObject.has("stage") && !jSONObject.isNull("stage")) {
+                        setPlagueStage(jSONObject.optInt("stage", 1));
+                    }
+                    HudCounterPlagueZoneBinding hudCounterPlagueZoneBinding = this.binding.plagueZone;
+                    if (jSONObject.has("npc") && !jSONObject.isNull("npc")) {
+                        hudCounterPlagueZoneBinding.tvNpc.setText(jSONObject.optString("npc"));
+                    }
+                    if (jSONObject.has("players") && !jSONObject.isNull("players")) {
+                        hudCounterPlagueZoneBinding.tvPlayers.setText(jSONObject.optString("players"));
+                    }
+                    if (jSONObject.has("graves") && !jSONObject.isNull("graves")) {
+                        hudCounterPlagueZoneBinding.tvGraves.setText(jSONObject.optString("graves"));
+                    }
+                    if (!jSONObject.has("zoneSize") || jSONObject.isNull("zoneSize")) {
+                        return;
+                    }
+                    hudCounterPlagueZoneBinding.tvZoneValue.setText(this.context.getString(R.string.hud_plague_zone_percent, Integer.valueOf(jSONObject.optInt("zoneSize"))));
+                }
+            }
+        } catch (JSONException unused) {
+        }
+    }
+
+    private final void setupEpidemicZone() {
+        HudCounterEpidemicZoneBinding hudCounterEpidemicZoneBinding = this.binding.epidemicZone;
+        HudCounterEpidemicZoneTaskBinding taskDisinfection = hudCounterEpidemicZoneBinding.taskDisinfection;
+        Intrinsics.checkNotNullExpressionValue(taskDisinfection, "taskDisinfection");
+        bindEpidemicTask(taskDisinfection, R.drawable.hud_counter_epidemic_zone_spray_ic, R.string.hud_epidemic_zone_disinfection);
+        HudCounterEpidemicZoneTaskBinding taskExpressTests = hudCounterEpidemicZoneBinding.taskExpressTests;
+        Intrinsics.checkNotNullExpressionValue(taskExpressTests, "taskExpressTests");
+        bindEpidemicTask(taskExpressTests, R.drawable.hud_counter_epidemic_zone_tube_ic, R.string.hud_epidemic_zone_express_tests);
+        HudCounterEpidemicZoneTaskBinding taskPatientZero = hudCounterEpidemicZoneBinding.taskPatientZero;
+        Intrinsics.checkNotNullExpressionValue(taskPatientZero, "taskPatientZero");
+        bindEpidemicTask(taskPatientZero, R.drawable.hud_counter_epidemic_zone_patient_ic, R.string.hud_epidemic_zone_patient_zero);
+        HudCounterEpidemicZoneTaskBinding taskDisposal = hudCounterEpidemicZoneBinding.taskDisposal;
+        Intrinsics.checkNotNullExpressionValue(taskDisposal, "taskDisposal");
+        bindEpidemicTask(taskDisposal, R.drawable.hud_counter_epidemic_zone_trash_ic, R.string.hud_epidemic_zone_disposal);
+        HudCounterEpidemicZoneTaskBinding taskDisinfection2 = hudCounterEpidemicZoneBinding.taskDisinfection;
+        Intrinsics.checkNotNullExpressionValue(taskDisinfection2, "taskDisinfection");
+        setEpidemicPercent(taskDisinfection2, 0);
+        HudCounterEpidemicZoneTaskBinding taskExpressTests2 = hudCounterEpidemicZoneBinding.taskExpressTests;
+        Intrinsics.checkNotNullExpressionValue(taskExpressTests2, "taskExpressTests");
+        setEpidemicPercent(taskExpressTests2, 0);
+        HudCounterEpidemicZoneTaskBinding taskDisposal2 = hudCounterEpidemicZoneBinding.taskDisposal;
+        Intrinsics.checkNotNullExpressionValue(taskDisposal2, "taskDisposal");
+        setEpidemicPercent(taskDisposal2, 0);
+        setEpidemicPatientZero(false);
+    }
+
+    private final void bindEpidemicTask(HudCounterEpidemicZoneTaskBinding hudCounterEpidemicZoneTaskBinding, int i, int i2) {
+        hudCounterEpidemicZoneTaskBinding.ivIcon.setImageResource(i);
+        hudCounterEpidemicZoneTaskBinding.tvLabel.setText(i2);
+        hudCounterEpidemicZoneTaskBinding.progress.setIndicatorInset(0);
+    }
+
+    private final void bindEpidemicZoneInfo(JSONObject jSONObject) {
+        HudCounterEpidemicZoneBinding hudCounterEpidemicZoneBinding = this.binding.epidemicZone;
+        if (jSONObject.has("disinfection") && !jSONObject.isNull("disinfection")) {
+            HudCounterEpidemicZoneTaskBinding taskDisinfection = hudCounterEpidemicZoneBinding.taskDisinfection;
+            Intrinsics.checkNotNullExpressionValue(taskDisinfection, "taskDisinfection");
+            setEpidemicPercent(taskDisinfection, jSONObject.optInt("disinfection"));
+        }
+        if (jSONObject.has("expressTests") && !jSONObject.isNull("expressTests")) {
+            HudCounterEpidemicZoneTaskBinding taskExpressTests = hudCounterEpidemicZoneBinding.taskExpressTests;
+            Intrinsics.checkNotNullExpressionValue(taskExpressTests, "taskExpressTests");
+            setEpidemicPercent(taskExpressTests, jSONObject.optInt("expressTests"));
+        }
+        if (jSONObject.has("disposal") && !jSONObject.isNull("disposal")) {
+            HudCounterEpidemicZoneTaskBinding taskDisposal = hudCounterEpidemicZoneBinding.taskDisposal;
+            Intrinsics.checkNotNullExpressionValue(taskDisposal, "taskDisposal");
+            setEpidemicPercent(taskDisposal, jSONObject.optInt("disposal"));
+        }
+        if (!jSONObject.has("patientZero") || jSONObject.isNull("patientZero")) {
+            return;
+        }
+        setEpidemicPatientZero(jSONObject.optBoolean("patientZero"));
+    }
+
+    private final void setEpidemicPercent(HudCounterEpidemicZoneTaskBinding hudCounterEpidemicZoneTaskBinding, int i) {
+        String string;
+        int coerceIn = RangesKt.coerceIn(i, 0, 100);
+        boolean z = coerceIn >= 100;
+        TextView textView = hudCounterEpidemicZoneTaskBinding.tvValue;
+        Context context = this.context;
+        if (z) {
+            string = context.getString(R.string.hud_epidemic_zone_done);
+        } else {
+            string = context.getString(R.string.hud_plague_zone_percent, Integer.valueOf(coerceIn));
+        }
+        textView.setText(string);
+        setEpidemicTaskState(hudCounterEpidemicZoneTaskBinding, coerceIn, z);
+    }
+
+    private final void setEpidemicPatientZero(boolean z) {
+        HudCounterEpidemicZoneTaskBinding hudCounterEpidemicZoneTaskBinding = this.binding.epidemicZone.taskPatientZero;
+        hudCounterEpidemicZoneTaskBinding.tvValue.setText(z ? R.string.hud_epidemic_zone_done : R.string.hud_epidemic_zone_not_found);
+        Intrinsics.checkNotNull(hudCounterEpidemicZoneTaskBinding);
+        setEpidemicTaskState(hudCounterEpidemicZoneTaskBinding, z ? 100 : 0, z);
+    }
+
+    private final void setEpidemicTaskState(HudCounterEpidemicZoneTaskBinding hudCounterEpidemicZoneTaskBinding, int i, boolean z) {
+        hudCounterEpidemicZoneTaskBinding.progress.setProgressCompat(i, false);
+        TextView textView = hudCounterEpidemicZoneTaskBinding.tvValue;
+        int i2 = EPIDEMIC_DONE_COLOR;
+        textView.setTextColor(z ? -7544678 : -1);
+        ImageView imageView = hudCounterEpidemicZoneTaskBinding.ivIcon;
+        if (!z) {
+            i2 = EPIDEMIC_ICON_COLOR;
+        }
+        imageView.setImageTintList(ColorStateList.valueOf(i2));
+    }
+
+    private final Unit bindPlagueShipInfo(JSONObject jSONObject) {
+        HudCounterPlagueShipBinding hudCounterPlagueShipBinding = this.binding.plagueShip;
+        if (jSONObject.has("stage") && !jSONObject.isNull("stage")) {
+            setPlagueShipStage(jSONObject.optInt("stage", 1));
+        }
+        if (jSONObject.has("npc") && !jSONObject.isNull("npc")) {
+            hudCounterPlagueShipBinding.tvNpc.setText(jSONObject.optString("npc"));
+        }
+        if (jSONObject.has("players") && !jSONObject.isNull("players")) {
+            hudCounterPlagueShipBinding.tvPlayers.setText(jSONObject.optString("players"));
+        }
+        if (jSONObject.has("containers") && !jSONObject.isNull("containers")) {
+            hudCounterPlagueShipBinding.tvContainers.setText(jSONObject.optString("containers"));
+        }
+        if (jSONObject.has("infection") && !jSONObject.isNull("infection")) {
+            int coerceIn = RangesKt.coerceIn(jSONObject.optInt("infection"), 0, 100);
+            hudCounterPlagueShipBinding.tvInfection.setText(this.context.getString(R.string.hud_plague_zone_percent, Integer.valueOf(coerceIn)));
+            hudCounterPlagueShipBinding.infectionFill.setPercentWidth(coerceIn / 100.0f);
+        }
+        JSONArray optJSONArray = jSONObject.optJSONArray("crew");
+        if (optJSONArray != null) {
+            int i = 0;
+            for (Object obj : plagueShipCrew()) {
+                int i2 = i + 1;
+                if (i < 0) {
+                    CollectionsKt.throwIndexOverflow();
+                }
+                HudCounterPlagueShipCrewItemBinding hudCounterPlagueShipCrewItemBinding = (HudCounterPlagueShipCrewItemBinding) obj;
+                if (i < optJSONArray.length()) {
+                    int coerceIn2 = RangesKt.coerceIn(optJSONArray.optInt(i), 0, 100);
+                    hudCounterPlagueShipCrewItemBinding.tvHp.setText(coerceIn2 > 0 ? this.context.getString(R.string.hud_plague_zone_percent, Integer.valueOf(coerceIn2)) : "");
+                    TextView tvHp = hudCounterPlagueShipCrewItemBinding.tvHp;
+                    Intrinsics.checkNotNullExpressionValue(tvHp, "tvHp");
+                    tvHp.setVisibility(coerceIn2 > 0 && !this.isPlagueShipCleanup ? 0 : 8);
+                    hudCounterPlagueShipCrewItemBinding.ivPortrait.setAlpha(coerceIn2 == 0 ? 0.45f : 1.0f);
+                }
+                i = i2;
+            }
+            return Unit.INSTANCE;
+        }
+        return null;
+    }
+
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
+    */
+    private final void setPlagueShipStage(int r14) {
+        /*
+            r13 = this;
+            ru.mrlargha.commonui.databinding.HudTaximeterBinding r0 = r13.binding
+            ru.mrlargha.commonui.databinding.HudCounterPlagueShipBinding r0 = r0.plagueShip
+            r1 = 1
+            r2 = 0
+            r3 = 2
+            if (r14 != r3) goto Lb
+            r14 = r1
+            goto Lc
+        Lb:
+            r14 = r2
+        Lc:
+            r13.isPlagueShipCleanup = r14
+            ru.mrlargha.commonui.utils.ui.GradientText.ArizonaGradientTextView r4 = r0.tvTitle
+            if (r14 == 0) goto L15
+            int r5 = ru.mrlargha.commonui.R.string.hud_plague_phase_cleanup
+            goto L17
+        L15:
+            int r5 = ru.mrlargha.commonui.R.string.hud_plague_phase_outbreak
+        L17:
+            r4.setText(r5)
+            android.widget.LinearLayout r4 = r0.containersGroup
+            java.lang.String r5 = "containersGroup"
+            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r4, r5)
+            android.view.View r4 = (android.view.View) r4
+            r5 = 8
+            if (r14 != 0) goto L29
+            r6 = r2
+            goto L2a
+        L29:
+            r6 = r5
+        L2a:
+            r4.setVisibility(r6)
+            ru.mrlargha.commonui.utils.ui.GradientText.ArizonaGradientTextView r0 = r0.tvInfection
+            java.lang.String[] r3 = new java.lang.String[r3]
+            if (r14 == 0) goto L40
+            java.lang.String r4 = "#D9F59A"
+            r3[r2] = r4
+            java.lang.String r4 = "#8CC63F"
+            r3[r1] = r4
+            java.util.List r3 = kotlin.collections.CollectionsKt.listOf(r3)
+            goto L4c
+        L40:
+            java.lang.String r4 = "#F5E4A0"
+            r3[r2] = r4
+            java.lang.String r4 = "#D1A94C"
+            r3[r1] = r4
+            java.util.List r3 = kotlin.collections.CollectionsKt.listOf(r3)
+        L4c:
+            r0.setColorList(r3)
+            java.util.List r13 = r13.plagueShipCrew()
+            java.lang.Iterable r13 = (java.lang.Iterable) r13
+            java.util.Iterator r13 = r13.iterator()
+        L59:
+            boolean r0 = r13.hasNext()
+            if (r0 == 0) goto Ld7
+            java.lang.Object r0 = r13.next()
+            ru.mrlargha.commonui.databinding.HudCounterPlagueShipCrewItemBinding r0 = (ru.mrlargha.commonui.databinding.HudCounterPlagueShipCrewItemBinding) r0
+            android.widget.TextView r3 = r0.tvHp
+            java.lang.String r4 = "tvHp"
+            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r3, r4)
+            android.view.View r3 = (android.view.View) r3
+            if (r14 != 0) goto L83
+            android.widget.TextView r4 = r0.tvHp
+            java.lang.CharSequence r4 = r4.getText()
+            java.lang.String r6 = "getText(...)"
+            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r4, r6)
+            int r4 = r4.length()
+            if (r4 <= 0) goto L83
+            r4 = r1
+            goto L84
+        L83:
+            r4 = r2
+        L84:
+            if (r4 == 0) goto L88
+            r4 = r2
+            goto L89
+        L88:
+            r4 = r5
+        L89:
+            r3.setVisibility(r4)
+            r3 = 90
+            java.lang.String r4 = "crewCard"
+            if (r14 == 0) goto Lb8
+            ru.mrlargha.commonui.utils.ui.CustomCardView r6 = r0.crewCard
+            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r6, r4)
+            java.lang.Integer r9 = java.lang.Integer.valueOf(r3)
+            r11 = 8
+            r12 = 0
+            r7 = -7726566(0xffffffffff8a1a1a, float:NaN)
+            r8 = -14022134(0xffffffffff2a0a0a, float:-2.2602089E38)
+            r10 = 0
+            ru.mrlargha.commonui.utils.ui.CustomCardView.setBackground$default(r6, r7, r8, r9, r10, r11, r12)
+            ru.mrlargha.commonui.utils.ui.CustomCardView r3 = r0.crewCard
+            r4 = -2999750(0xffffffffffd23a3a, float:NaN)
+            r3.setBorder(r4)
+            android.widget.ImageView r0 = r0.ivPortrait
+            r3 = 1065353216(0x3f800000, float:1.0)
+            r0.setAlpha(r3)
+            goto L59
+        Lb8:
+            ru.mrlargha.commonui.utils.ui.CustomCardView r6 = r0.crewCard
+            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r6, r4)
+            java.lang.Integer r9 = java.lang.Integer.valueOf(r3)
+            r11 = 8
+            r12 = 0
+            r7 = -13749973(0xffffffffff2e312b, float:-2.3154097E38)
+            r8 = -15460845(0xffffffffff141613, float:-1.9684036E38)
+            r10 = 0
+            ru.mrlargha.commonui.utils.ui.CustomCardView.setBackground$default(r6, r7, r8, r9, r10, r11, r12)
+            ru.mrlargha.commonui.utils.ui.CustomCardView r0 = r0.crewCard
+            r3 = -7432592(0xffffffffff8e9670, float:NaN)
+            r0.setBorder(r3)
+            goto L59
+        Ld7:
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: ru.mrlargha.commonui.elements.hud.presentation.hud_screens.counter.HudCounter.setPlagueShipStage(int):void");
+    }
+
+    private final List<HudCounterPlagueShipCrewItemBinding> plagueShipCrew() {
+        HudCounterPlagueShipBinding hudCounterPlagueShipBinding = this.binding.plagueShip;
+        return CollectionsKt.listOf((Object[]) new HudCounterPlagueShipCrewItemBinding[]{hudCounterPlagueShipBinding.crewFisherman, hudCounterPlagueShipBinding.crewCook, hudCounterPlagueShipBinding.crewSailor, hudCounterPlagueShipBinding.crewCaptain});
+    }
+
+    private final void setupPlagueShip() {
+        HudCounterPlagueShipBinding hudCounterPlagueShipBinding = this.binding.plagueShip;
+        int i = 0;
+        List listOf = CollectionsKt.listOf((Object[]) new Integer[]{Integer.valueOf(R.drawable.hud_counter_plague_ship_fisherman), Integer.valueOf(R.drawable.hud_counter_plague_ship_cook), Integer.valueOf(R.drawable.hud_counter_plague_ship_sailor), Integer.valueOf(R.drawable.hud_counter_plague_ship_captain)});
+        for (Object obj : plagueShipCrew()) {
+            int i2 = i + 1;
+            if (i < 0) {
+                CollectionsKt.throwIndexOverflow();
+            }
+            HudCounterPlagueShipCrewItemBinding hudCounterPlagueShipCrewItemBinding = (HudCounterPlagueShipCrewItemBinding) obj;
+            hudCounterPlagueShipCrewItemBinding.ivPortrait.setImageResource(((Number) listOf.get(i)).intValue());
+            hudCounterPlagueShipCrewItemBinding.ivPortrait.setAlpha(1.0f);
+            hudCounterPlagueShipCrewItemBinding.tvHp.setText(this.context.getString(R.string.hud_plague_zone_percent, 100));
+            i = i2;
+        }
+        hudCounterPlagueShipBinding.infectionFill.setPercentWidth(0.0f);
+        setPlagueShipStage(1);
+    }
+
+    private final void setPlagueStage(int i) {
+        HudCounterPlagueZoneBinding hudCounterPlagueZoneBinding = this.binding.plagueZone;
+        boolean z = i == 2;
+        hudCounterPlagueZoneBinding.tvTitle.setText(z ? R.string.hud_plague_phase_cleanup : R.string.hud_plague_phase_outbreak);
+        LinearLayout gravesRow = hudCounterPlagueZoneBinding.gravesRow;
+        Intrinsics.checkNotNullExpressionValue(gravesRow, "gravesRow");
+        gravesRow.setVisibility(!z ? 0 : 8);
+        hudCounterPlagueZoneBinding.tvZoneValue.setTextColor(z ? -45737 : -8585398);
+        LinearLayout contentColumn = hudCounterPlagueZoneBinding.contentColumn;
+        Intrinsics.checkNotNullExpressionValue(contentColumn, "contentColumn");
+        LinearLayout linearLayout = contentColumn;
+        ViewGroup.LayoutParams layoutParams = linearLayout.getLayoutParams();
+        if (layoutParams != null) {
+            FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) layoutParams;
+            layoutParams2.topMargin = this.context.getResources().getDimensionPixelSize(z ? R.dimen._23sdp : R.dimen._20sdp);
+            linearLayout.setLayoutParams(layoutParams2);
+            LinearLayout statsRow = hudCounterPlagueZoneBinding.statsRow;
+            Intrinsics.checkNotNullExpressionValue(statsRow, "statsRow");
+            LinearLayout linearLayout2 = statsRow;
+            ViewGroup.LayoutParams layoutParams3 = linearLayout2.getLayoutParams();
+            if (layoutParams3 != null) {
+                LinearLayout.LayoutParams layoutParams4 = (LinearLayout.LayoutParams) layoutParams3;
+                layoutParams4.topMargin = z ? 0 : this.context.getResources().getDimensionPixelSize(R.dimen._2sdp);
+                linearLayout2.setLayoutParams(layoutParams4);
+                CustomCardView infoPill = hudCounterPlagueZoneBinding.infoPill;
+                Intrinsics.checkNotNullExpressionValue(infoPill, "infoPill");
+                CustomCardView customCardView = infoPill;
+                ViewGroup.LayoutParams layoutParams5 = customCardView.getLayoutParams();
+                if (layoutParams5 != null) {
+                    LinearLayout.LayoutParams layoutParams6 = (LinearLayout.LayoutParams) layoutParams5;
+                    layoutParams6.topMargin = this.context.getResources().getDimensionPixelSize(z ? R.dimen._4sdp : R.dimen._2sdp);
+                    customCardView.setLayoutParams(layoutParams6);
+                    return;
+                }
+                throw new NullPointerException("null cannot be cast to non-null type android.widget.LinearLayout.LayoutParams");
+            }
+            throw new NullPointerException("null cannot be cast to non-null type android.widget.LinearLayout.LayoutParams");
+        }
+        throw new NullPointerException("null cannot be cast to non-null type android.widget.FrameLayout.LayoutParams");
+    }
+
+    private final void setupTeamScore() {
+        HudCounterTeamScoreBinding hudCounterTeamScoreBinding = this.binding.teamScore;
+        hudCounterTeamScoreBinding.redTeam.tvTeam.setText(R.string.hud_team_score_red);
+        hudCounterTeamScoreBinding.blueTeam.tvTeam.setText(R.string.hud_team_score_blue);
+        hudCounterTeamScoreBinding.blueTeam.tvScore.setColorList(TEAM_SCORE_BLUE_COLORS);
+    }
+
+    private final void bindTeamScoreInfo(JSONObject jSONObject) {
+        HudCounterTeamScoreBinding hudCounterTeamScoreBinding = this.binding.teamScore;
+        if (jSONObject.has(CasesSameCasesAdapter.NEW) && !jSONObject.isNull(CasesSameCasesAdapter.NEW)) {
+            hudCounterTeamScoreBinding.redTeam.tvScore.setText(jSONObject.optString(CasesSameCasesAdapter.NEW));
+        }
+        if (jSONObject.has("blue") && !jSONObject.isNull("blue")) {
+            hudCounterTeamScoreBinding.blueTeam.tvScore.setText(jSONObject.optString("blue"));
+        }
+        if (!jSONObject.has("round") || jSONObject.isNull("round")) {
+            return;
+        }
+        hudCounterTeamScoreBinding.tvRound.setText(this.context.getString(R.string.hud_team_score_round, Integer.valueOf(jSONObject.optInt("round"))));
+    }
+
+    private final boolean bindWerewolfInfo(JSONObject jSONObject) {
+        boolean z = this.currentType == TypeTaximeter.WEREWOLF_HUMAN || this.currentType == TypeTaximeter.WEREWOLF;
+        TypeTaximeter typeTaximeter = null;
+        if (jSONObject.has(ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY) && !jSONObject.isNull(ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY)) {
+            String optString = jSONObject.optString(ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY);
+            if (Intrinsics.areEqual(optString, WEREWOLF_ROLE_HUMAN)) {
+                typeTaximeter = TypeTaximeter.WEREWOLF_HUMAN;
+            } else if (Intrinsics.areEqual(optString, WEREWOLF_ROLE_WEREWOLF)) {
+                typeTaximeter = TypeTaximeter.WEREWOLF;
+            } else if (z) {
+                Log.w(TAG, "Unknown werewolf role type: " + optString);
+            }
+        }
+        boolean z2 = jSONObject.has("points") || jSONObject.has("maxPoints");
+        if (typeTaximeter != null || (z && z2)) {
+            if (typeTaximeter != null && typeTaximeter != this.currentType) {
+                if (z) {
+                    applyWerewolfRole(typeTaximeter);
+                } else {
+                    setTaximeterType(typeTaximeter.getId());
+                }
+            }
+            if (jSONObject.has("points") && !jSONObject.isNull("points")) {
+                this.werewolfPoints = Integer.valueOf(jSONObject.optInt("points"));
+            }
+            if (jSONObject.has("maxPoints") && !jSONObject.isNull("maxPoints")) {
+                this.werewolfMaxPoints = Integer.valueOf(jSONObject.optInt("maxPoints"));
+            }
+            bindWerewolfScore();
+            return true;
+        }
+        return false;
+    }
+
+    private final void applyWerewolfRole(TypeTaximeter typeTaximeter) {
+        HudCounterWerewolfRoleBinding hudCounterWerewolfRoleBinding = this.binding.werewolfRole;
+        this.currentType = typeTaximeter;
+        if (typeTaximeter == TypeTaximeter.WEREWOLF) {
+            hudCounterWerewolfRoleBinding.tvTitle.setText(R.string.hud_werewolf_role_werewolf);
+            hudCounterWerewolfRoleBinding.ivBackground.setImageResource(R.drawable.hud_counter_werewolf_role_werewolf_bg);
+            hudCounterWerewolfRoleBinding.timerCard.setBackground(-6776680);
+        } else {
+            hudCounterWerewolfRoleBinding.tvTitle.setText(R.string.hud_werewolf_role_human);
+            hudCounterWerewolfRoleBinding.ivBackground.setImageResource(R.drawable.hud_counter_werewolf_role_human_bg);
+            hudCounterWerewolfRoleBinding.timerCard.setBackground(-14645074);
+        }
+        hudCounterWerewolfRoleBinding.timerCard.setBackgroundAlpha(30);
+    }
+
+    private final void bindWerewolfScore() {
+        HudCounterWerewolfRoleBinding hudCounterWerewolfRoleBinding = this.binding.werewolfRole;
+        Integer num = this.werewolfPoints;
+        if (num != null) {
+            int intValue = num.intValue();
+            Integer num2 = this.werewolfMaxPoints;
+            if (num2 == null) {
+                hudCounterWerewolfRoleBinding.tvScore.setText(String.valueOf(intValue));
+                hudCounterWerewolfRoleBinding.tvScore.setContentDescription(null);
+                return;
+            }
+            hudCounterWerewolfRoleBinding.tvScore.setText(intValue + "/" + num2);
+            hudCounterWerewolfRoleBinding.tvScore.setContentDescription(this.context.getString(R.string.hud_werewolf_role_score_description, Integer.valueOf(intValue), num2));
+        }
+    }
+
+    private final void bindGhostRiftInfo(JSONObject jSONObject) {
+        SpannedString spannedString;
+        if (!jSONObject.has("rifts") || jSONObject.isNull("rifts")) {
+            return;
+        }
+        String optString = jSONObject.optString("rifts");
+        String optString2 = jSONObject.optString("riftsTotal");
+        if (jSONObject.isNull("riftsTotal")) {
+            optString2 = null;
+        }
+        if (optString2 == null) {
+            optString2 = "";
+        }
+        TextView textView = this.binding.ghostRift.tvRifts;
+        if (optString2.length() == 0) {
+            spannedString = optString;
+        } else {
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+            spannableStringBuilder.append((CharSequence) optString);
+            ForegroundColorSpan foregroundColorSpan = new ForegroundColorSpan(Color.parseColor(GHOST_RIFT_TOTAL_COLOR));
+            int length = spannableStringBuilder.length();
+            spannableStringBuilder.append((CharSequence) ("/" + optString2));
+            spannableStringBuilder.setSpan(foregroundColorSpan, length, spannableStringBuilder.length(), 17);
+            spannedString = new SpannedString(spannableStringBuilder);
+        }
+        textView.setText(spannedString);
     }
 
     private final List<Boolean> parseBooleanArrayPayload(String str) {
@@ -1392,17 +2056,53 @@ public final class HudCounter {
         CustomCardView root27 = hudTaximeterBinding.racePosition.getRoot();
         Intrinsics.checkNotNullExpressionValue(root27, "getRoot(...)");
         root27.setVisibility(typeTaximeter == TypeTaximeter.RACE_POSITION ? 0 : 8);
+        FrameLayout root28 = hudTaximeterBinding.firefighter.getRoot();
+        Intrinsics.checkNotNullExpressionValue(root28, "getRoot(...)");
+        root28.setVisibility(typeTaximeter == TypeTaximeter.FIRE_FIGHTER_GATHERING || typeTaximeter == TypeTaximeter.FIRE_FIGHTER_CHECK || typeTaximeter == TypeTaximeter.FIRE_FIGHTER_CHECKING ? 0 : 8);
+        FrameLayout root29 = hudTaximeterBinding.werewolfRole.getRoot();
+        Intrinsics.checkNotNullExpressionValue(root29, "getRoot(...)");
+        root29.setVisibility(typeTaximeter == TypeTaximeter.WEREWOLF_HUMAN || typeTaximeter == TypeTaximeter.WEREWOLF ? 0 : 8);
+        FrameLayout root30 = hudTaximeterBinding.plagueZone.getRoot();
+        Intrinsics.checkNotNullExpressionValue(root30, "getRoot(...)");
+        root30.setVisibility(typeTaximeter == TypeTaximeter.PLAGUE_ZONE ? 0 : 8);
+        FrameLayout root31 = hudTaximeterBinding.ghostRift.getRoot();
+        Intrinsics.checkNotNullExpressionValue(root31, "getRoot(...)");
+        root31.setVisibility(typeTaximeter == TypeTaximeter.GHOST_RIFT ? 0 : 8);
+        FrameLayout root32 = hudTaximeterBinding.plagueShip.getRoot();
+        Intrinsics.checkNotNullExpressionValue(root32, "getRoot(...)");
+        root32.setVisibility(typeTaximeter == TypeTaximeter.PLAGUE_SHIP ? 0 : 8);
+        FrameLayout root33 = hudTaximeterBinding.epidemicZone.getRoot();
+        Intrinsics.checkNotNullExpressionValue(root33, "getRoot(...)");
+        root33.setVisibility(typeTaximeter == TypeTaximeter.EPIDEMIC_ZONE ? 0 : 8);
+        FrameLayout root34 = hudTaximeterBinding.teamScore.getRoot();
+        Intrinsics.checkNotNullExpressionValue(root34, "getRoot(...)");
+        root34.setVisibility(typeTaximeter == TypeTaximeter.TEAM_SCORE ? 0 : 8);
     }
 
-    /* compiled from: HudCounter.kt */
-    @Metadata(d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0002\b\u0082\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000¨\u0006\u0007"}, d2 = {"Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/counter/HudCounter$Companion;", "", "<init>", "()V", "TOFU_INDICATOR_TRUE_COLOR", "", "TOFU_INDICATOR_FALSE_COLOR", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
+    private final void placeFirefighterTimer(int i) {
+        LinearLayout firefighterColumn = this.binding.firefighter.firefighterColumn;
+        Intrinsics.checkNotNullExpressionValue(firefighterColumn, "firefighterColumn");
+        CustomCardView firefighterTimerPlate = this.binding.firefighter.firefighterTimerPlate;
+        Intrinsics.checkNotNullExpressionValue(firefighterTimerPlate, "firefighterTimerPlate");
+        CustomCardView customCardView = firefighterTimerPlate;
+        if (firefighterColumn.indexOfChild(customCardView) == i) {
+            return;
+        }
+        firefighterColumn.removeView(customCardView);
+        firefighterColumn.addView(customCardView, i);
+    }
+
+    @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u0007\n\u0002\b\u0003\n\u0002\u0010 \n\u0002\b\u0006\b\u0082\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\tX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\fX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\tX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\tX\u0086T¢\u0006\u0002\n\u0000R\u0017\u0010\u000f\u001a\b\u0012\u0004\u0012\u00020\u00050\u0010¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0012R\u000e\u0010\u0013\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0014\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0015\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000¨\u0006\u0016"}, d2 = {"Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/counter/HudCounter$Companion;", "", "<init>", "()V", "TOFU_INDICATOR_TRUE_COLOR", "", "TOFU_INDICATOR_FALSE_COLOR", "GHOST_RIFT_TOTAL_COLOR", "PLAGUE_STAGE_OUTBREAK", "", "PLAGUE_STAGE_CLEANUP", "PLAGUE_SHIP_DEAD_ALPHA", "", "EPIDEMIC_DONE_COLOR", "EPIDEMIC_ICON_COLOR", "TEAM_SCORE_BLUE_COLORS", "", "getTEAM_SCORE_BLUE_COLORS", "()Ljava/util/List;", "WEREWOLF_ROLE_HUMAN", "WEREWOLF_ROLE_WEREWOLF", "TAG", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
     private static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
         private Companion() {
+        }
+
+        public final List<String> getTEAM_SCORE_BLUE_COLORS() {
+            return HudCounter.TEAM_SCORE_BLUE_COLORS;
         }
     }
 }

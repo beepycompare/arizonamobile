@@ -8,7 +8,6 @@ import android.widget.LinearLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class HudElementMoneyBinding implements ViewBinding {
     public final HudElementMoneyItemBinding blockMoney;
     public final LinearLayout main;
@@ -22,7 +21,7 @@ public final class HudElementMoneyBinding implements ViewBinding {
         this.root = root;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

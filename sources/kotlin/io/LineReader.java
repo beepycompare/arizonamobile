@@ -1,6 +1,5 @@
 package kotlin.io;
 
-import java.io.InputStream;
 import java.nio.ByteBuffer;
 import java.nio.CharBuffer;
 import java.nio.charset.Charset;
@@ -8,9 +7,7 @@ import java.nio.charset.CharsetDecoder;
 import java.nio.charset.CoderResult;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: Console.kt */
 @Metadata(d1 = {"\u0000\\\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0012\n\u0000\n\u0002\u0010\u0019\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010\u0002\n\u0002\b\u0003\bÀ\u0002\u0018\u00002\u00020\u0001B\t\bB¢\u0006\u0004\b\u0002\u0010\u0003J\u001c\u0010\u0015\u001a\u0004\u0018\u00010\u00162\u0006\u0010\u0017\u001a\u00020\u00182\u0006\u0010\u0019\u001a\u00020\u001aH\u0086\u0080\u0004J\u0012\u0010\u001b\u001a\u00020\u00052\u0006\u0010\u001c\u001a\u00020\tH\u0082\u0080\u0004J\n\u0010\u001d\u001a\u00020\u0005H\u0082\u0080\u0004J\u001a\u0010\u001e\u001a\u00020\u00052\u0006\u0010\u001f\u001a\u00020\u00052\u0006\u0010 \u001a\u00020\u0005H\u0082\u0080\u0004J\u0012\u0010!\u001a\u00020\"2\u0006\u0010\u0019\u001a\u00020\u001aH\u0082\u0080\u0004J\n\u0010#\u001a\u00020\"H\u0082\u0080\u0004J\n\u0010$\u001a\u00020\"H\u0082\u0080\u0004R\u000f\u0010\u0004\u001a\u00020\u0005X\u0082Ô\b¢\u0006\u0002\n\u0000R\u000f\u0010\u0006\u001a\u00020\u0007X\u0082®\b¢\u0006\u0002\n\u0000R\u000f\u0010\b\u001a\u00020\tX\u0082\u008e\b¢\u0006\u0002\n\u0000R\u000f\u0010\n\u001a\u00020\u000bX\u0082\u0084\b¢\u0006\u0002\n\u0000R\u000f\u0010\f\u001a\u00020\rX\u0082\u0084\b¢\u0006\u0002\n\u0000R\u000f\u0010\u000e\u001a\u00020\u000fX\u0082\u0084\b¢\u0006\u0002\n\u0000R\u000f\u0010\u0010\u001a\u00020\u0011X\u0082\u0084\b¢\u0006\u0002\n\u0000R\u0013\u0010\u0012\u001a\u00060\u0013j\u0002`\u0014X\u0082\u0084\b¢\u0006\u0002\n\u0000¨\u0006%"}, d2 = {"Lkotlin/io/LineReader;", "", "<init>", "()V", "BUFFER_SIZE", "", "decoder", "Ljava/nio/charset/CharsetDecoder;", "directEOL", "", "bytes", "", "chars", "", "byteBuf", "Ljava/nio/ByteBuffer;", "charBuf", "Ljava/nio/CharBuffer;", "sb", "Ljava/lang/StringBuilder;", "Lkotlin/text/StringBuilder;", "readLine", "", "inputStream", "Ljava/io/InputStream;", "charset", "Ljava/nio/charset/Charset;", "decode", "endOfInput", "compactBytes", "decodeEndOfInput", "nBytes", "nChars", "updateCharset", "", "resetAll", "trimStringBuilder", "kotlin-stdlib"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class LineReader {
     private static final int BUFFER_SIZE = 32;
     public static final LineReader INSTANCE = new LineReader();
@@ -39,101 +36,127 @@ public final class LineReader {
         sb = new StringBuilder();
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:32:0x0076, code lost:
-        if (r10 <= 0) goto L34;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:33:0x0078, code lost:
-        r0 = kotlin.io.LineReader.chars;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:34:0x007e, code lost:
-        if (r0[r10 - 1] != '\n') goto L34;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:35:0x0080, code lost:
-        r1 = r10 - 1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:36:0x0082, code lost:
-        if (r1 <= 0) goto L33;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:38:0x008a, code lost:
-        if (r0[r10 - 2] != '\r') goto L33;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:39:0x008c, code lost:
-        r10 = r10 - 2;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:40:0x008f, code lost:
-        r10 = r1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:41:0x0090, code lost:
-        r0 = kotlin.io.LineReader.sb;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:42:0x0099, code lost:
-        if (r0.length() != 0) goto L40;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:45:0x00a3, code lost:
-        return new java.lang.String(kotlin.io.LineReader.chars, 0, r10);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:46:0x00a4, code lost:
-        r0.append(kotlin.io.LineReader.chars, 0, r10);
-        r10 = r0.toString();
-        kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r10, "toString(...)");
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:47:0x00b6, code lost:
-        if (r0.length() <= 32) goto L43;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:48:0x00b8, code lost:
-        trimStringBuilder();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:49:0x00bb, code lost:
-        r0.setLength(0);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:51:0x00bf, code lost:
-        return r10;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:8:0x0020, code lost:
-        if (kotlin.jvm.internal.Intrinsics.areEqual(r0.charset(), r11) == false) goto L62;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final synchronized String readLine(InputStream inputStream, Charset charset) {
-        int decodeEndOfInput;
-        Intrinsics.checkNotNullParameter(inputStream, "inputStream");
-        Intrinsics.checkNotNullParameter(charset, "charset");
-        CharsetDecoder charsetDecoder = decoder;
-        if (charsetDecoder != null) {
-            if (charsetDecoder == null) {
-                Intrinsics.throwUninitializedPropertyAccessException("decoder");
-                charsetDecoder = null;
-            }
-        }
-        updateCharset(charset);
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            int read = inputStream.read();
-            if (read == -1) {
-                if (sb.length() == 0 && i == 0 && i2 == 0) {
-                    return null;
-                }
-                decodeEndOfInput = decodeEndOfInput(i, i2);
-            } else {
-                int i3 = i + 1;
-                bytes[i] = (byte) read;
-                if (read != 10 && i3 != 32 && directEOL) {
-                    i = i3;
-                }
-                ByteBuffer byteBuffer = byteBuf;
-                byteBuffer.limit(i3);
-                charBuf.position(i2);
-                i2 = decode(false);
-                if (i2 > 0 && chars[i2 - 1] == '\n') {
-                    byteBuffer.position(0);
-                    decodeEndOfInput = i2;
-                    break;
-                }
-                i = compactBytes();
-            }
-        }
+    public final synchronized java.lang.String readLine(java.io.InputStream r10, java.nio.charset.Charset r11) {
+        /*
+            r9 = this;
+            monitor-enter(r9)
+            java.lang.String r0 = "inputStream"
+            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r10, r0)     // Catch: java.lang.Throwable -> Lc6
+            java.lang.String r0 = "charset"
+            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r11, r0)     // Catch: java.lang.Throwable -> Lc6
+            java.nio.charset.CharsetDecoder r0 = kotlin.io.LineReader.decoder     // Catch: java.lang.Throwable -> Lc6
+            r1 = 0
+            if (r0 == 0) goto L22
+            if (r0 != 0) goto L18
+            java.lang.String r0 = "decoder"
+            kotlin.jvm.internal.Intrinsics.throwUninitializedPropertyAccessException(r0)     // Catch: java.lang.Throwable -> Lc6
+            r0 = r1
+        L18:
+            java.nio.charset.Charset r0 = r0.charset()     // Catch: java.lang.Throwable -> Lc6
+            boolean r0 = kotlin.jvm.internal.Intrinsics.areEqual(r0, r11)     // Catch: java.lang.Throwable -> Lc6
+            if (r0 != 0) goto L25
+        L22:
+            r9.updateCharset(r11)     // Catch: java.lang.Throwable -> Lc6
+        L25:
+            r11 = 0
+            r0 = r11
+            r2 = r0
+        L28:
+            int r3 = r10.read()     // Catch: java.lang.Throwable -> Lc6
+            r4 = 32
+            r5 = -1
+            r6 = 10
+            if (r3 != r5) goto L48
+            java.lang.StringBuilder r10 = kotlin.io.LineReader.sb     // Catch: java.lang.Throwable -> Lc6
+            java.lang.CharSequence r10 = (java.lang.CharSequence) r10     // Catch: java.lang.Throwable -> Lc6
+            int r10 = r10.length()     // Catch: java.lang.Throwable -> Lc6
+            if (r10 != 0) goto L43
+            if (r0 != 0) goto L43
+            if (r2 != 0) goto L43
+            monitor-exit(r9)
+            return r1
+        L43:
+            int r10 = r9.decodeEndOfInput(r0, r2)     // Catch: java.lang.Throwable -> Lc6
+            goto L76
+        L48:
+            byte[] r5 = kotlin.io.LineReader.bytes     // Catch: java.lang.Throwable -> Lc6
+            int r7 = r0 + 1
+            byte r8 = (byte) r3     // Catch: java.lang.Throwable -> Lc6
+            r5[r0] = r8     // Catch: java.lang.Throwable -> Lc6
+            if (r3 == r6) goto L5a
+            if (r7 == r4) goto L5a
+            boolean r0 = kotlin.io.LineReader.directEOL     // Catch: java.lang.Throwable -> Lc6
+            if (r0 != 0) goto L58
+            goto L5a
+        L58:
+            r0 = r7
+            goto L28
+        L5a:
+            java.nio.ByteBuffer r0 = kotlin.io.LineReader.byteBuf     // Catch: java.lang.Throwable -> Lc6
+            r0.limit(r7)     // Catch: java.lang.Throwable -> Lc6
+            java.nio.CharBuffer r3 = kotlin.io.LineReader.charBuf     // Catch: java.lang.Throwable -> Lc6
+            r3.position(r2)     // Catch: java.lang.Throwable -> Lc6
+            int r2 = r9.decode(r11)     // Catch: java.lang.Throwable -> Lc6
+            if (r2 <= 0) goto Lc0
+            char[] r3 = kotlin.io.LineReader.chars     // Catch: java.lang.Throwable -> Lc6
+            int r5 = r2 + (-1)
+            char r3 = r3[r5]     // Catch: java.lang.Throwable -> Lc6
+            if (r3 != r6) goto Lc0
+            r0.position(r11)     // Catch: java.lang.Throwable -> Lc6
+            r10 = r2
+        L76:
+            if (r10 <= 0) goto L90
+            char[] r0 = kotlin.io.LineReader.chars     // Catch: java.lang.Throwable -> Lc6
+            int r1 = r10 + (-1)
+            char r1 = r0[r1]     // Catch: java.lang.Throwable -> Lc6
+            if (r1 != r6) goto L90
+            int r1 = r10 + (-1)
+            if (r1 <= 0) goto L8f
+            int r2 = r10 + (-2)
+            char r0 = r0[r2]     // Catch: java.lang.Throwable -> Lc6
+            r2 = 13
+            if (r0 != r2) goto L8f
+            int r10 = r10 + (-2)
+            goto L90
+        L8f:
+            r10 = r1
+        L90:
+            java.lang.StringBuilder r0 = kotlin.io.LineReader.sb     // Catch: java.lang.Throwable -> Lc6
+            r1 = r0
+            java.lang.CharSequence r1 = (java.lang.CharSequence) r1     // Catch: java.lang.Throwable -> Lc6
+            int r1 = r1.length()     // Catch: java.lang.Throwable -> Lc6
+            if (r1 != 0) goto La4
+            java.lang.String r0 = new java.lang.String     // Catch: java.lang.Throwable -> Lc6
+            char[] r1 = kotlin.io.LineReader.chars     // Catch: java.lang.Throwable -> Lc6
+            r0.<init>(r1, r11, r10)     // Catch: java.lang.Throwable -> Lc6
+            monitor-exit(r9)
+            return r0
+        La4:
+            char[] r1 = kotlin.io.LineReader.chars     // Catch: java.lang.Throwable -> Lc6
+            r0.append(r1, r11, r10)     // Catch: java.lang.Throwable -> Lc6
+            java.lang.String r10 = r0.toString()     // Catch: java.lang.Throwable -> Lc6
+            java.lang.String r1 = "toString(...)"
+            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r10, r1)     // Catch: java.lang.Throwable -> Lc6
+            int r1 = r0.length()     // Catch: java.lang.Throwable -> Lc6
+            if (r1 <= r4) goto Lbb
+            r9.trimStringBuilder()     // Catch: java.lang.Throwable -> Lc6
+        Lbb:
+            r0.setLength(r11)     // Catch: java.lang.Throwable -> Lc6
+            monitor-exit(r9)
+            return r10
+        Lc0:
+            int r0 = r9.compactBytes()     // Catch: java.lang.Throwable -> Lc6
+            goto L28
+        Lc6:
+            r10 = move-exception
+            monitor-exit(r9)     // Catch: java.lang.Throwable -> Lc6
+            throw r10
+        */
+        throw new UnsupportedOperationException("Method not decompiled: kotlin.io.LineReader.readLine(java.io.InputStream, java.nio.charset.Charset):java.lang.String");
     }
 
     private final int decode(boolean z) {

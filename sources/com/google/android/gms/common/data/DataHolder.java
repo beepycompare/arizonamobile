@@ -2,7 +2,6 @@ package com.google.android.gms.common.data;
 
 import android.content.ContentValues;
 import android.database.CharArrayBuffer;
-import android.database.Cursor;
 import android.database.CursorIndexOutOfBoundsException;
 import android.database.CursorWindow;
 import android.os.Bundle;
@@ -13,13 +12,10 @@ import com.google.android.gms.common.internal.Asserts;
 import com.google.android.gms.common.internal.Preconditions;
 import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
-import com.google.android.gms.common.sqlite.CursorWrapper;
 import java.io.Closeable;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class DataHolder extends AbstractSafeParcelable implements Closeable {
     public static final Parcelable.Creator<DataHolder> CREATOR = new zad();
     private static final Builder zak = new zab(new String[0], null);
@@ -34,15 +30,12 @@ public final class DataHolder extends AbstractSafeParcelable implements Closeabl
     private final Bundle zai;
     private boolean zaj;
 
-    /* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-    /* loaded from: classes4.dex */
     public static class Builder {
         private final String[] zaa;
         private final ArrayList zab = new ArrayList();
         private final HashMap zac = new HashMap();
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public /* synthetic */ Builder(String[] strArr, String str, byte[] bArr) {
+        Builder(String[] strArr, String str, byte[] bArr) {
             this.zaa = (String[]) Preconditions.checkNotNull(strArr);
         }
 
@@ -65,11 +58,11 @@ public final class DataHolder extends AbstractSafeParcelable implements Closeabl
             return this;
         }
 
-        final /* synthetic */ String[] zab() {
+        final String[] zab() {
             return this.zaa;
         }
 
-        final /* synthetic */ ArrayList zac() {
+        final ArrayList zac() {
             return this.zab;
         }
 
@@ -78,8 +71,7 @@ public final class DataHolder extends AbstractSafeParcelable implements Closeabl
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public DataHolder(int i, String[] strArr, CursorWindow[] cursorWindowArr, int i2, Bundle bundle) {
+    DataHolder(int i, String[] strArr, CursorWindow[] cursorWindowArr, int i2, Bundle bundle) {
         this.zae = false;
         this.zaj = true;
         this.zaa = i;
@@ -89,7 +81,7 @@ public final class DataHolder extends AbstractSafeParcelable implements Closeabl
         this.zai = bundle;
     }
 
-    /* synthetic */ DataHolder(Builder builder, int i, Bundle bundle, byte[] bArr) {
+    DataHolder(Builder builder, int i, Bundle bundle, byte[] bArr) {
         this(builder, i, (Bundle) null);
     }
 
@@ -112,197 +104,16 @@ public final class DataHolder extends AbstractSafeParcelable implements Closeabl
         return new DataHolder(zak, i, (Bundle) null);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:51:0x0137, code lost:
-        r0 = r0.toString();
-        r5 = new java.lang.StringBuilder((java.lang.String.valueOf(r15).length() + 32) + r0.length());
-        r5.append("Unsupported object for column ");
-        r5.append(r15);
-        r5.append(": ");
-        r5.append(r0);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:52:0x0164, code lost:
-        throw new java.lang.IllegalArgumentException(r5.toString());
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:58:0x0179, code lost:
-        if (r12 != false) goto L76;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:59:0x017b, code lost:
-        r5 = new java.lang.StringBuilder(java.lang.String.valueOf(r11).length() + 63);
-        r5.append("Couldn't populate window data for row ");
-        r5.append(r11);
-        r5.append(" - allocating new window.");
-        android.util.Log.d("DataHolder", r5.toString());
-        r9.freeLastRow();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:60:0x019f, code lost:
-        r5 = 0;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:61:0x01a0, code lost:
-        r0 = new android.database.CursorWindow(false);
-        r0.setStartPosition(r11);
-        r0.setNumColumns(r21.zab().length);
-        r10.add(r0);
-        r11 = r11 - 1;
-        r9 = r0;
-        r12 = true;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:62:0x01b6, code lost:
-        r11 = r11 + 1;
-        r7 = r5;
-        r0 = r18;
-        r5 = r19;
-        r6 = r20;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:63:0x01c1, code lost:
-        r5 = 0;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:64:0x01c9, code lost:
-        throw new com.google.android.gms.common.data.zac("Could not add the value to a new CursorWindow. The size of value may be larger than what a CursorWindow can handle.");
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:65:0x01ca, code lost:
-        r0 = e;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:71:0x01d1, code lost:
-        r1 = r10.size();
-        r7 = r5;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:72:0x01d6, code lost:
-        if (r7 < r1) goto L73;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:73:0x01d8, code lost:
-        ((android.database.CursorWindow) r10.get(r7)).close();
-        r7 = r7 + 1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:74:0x01e4, code lost:
-        throw r0;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r5v10 */
-    /* JADX WARN: Type inference failed for: r5v12 */
-    /* JADX WARN: Type inference failed for: r5v2 */
-    /* JADX WARN: Type inference failed for: r5v3 */
-    /* JADX WARN: Type inference failed for: r5v5 */
-    /* JADX WARN: Type inference failed for: r5v6 */
-    /* JADX WARN: Type inference failed for: r5v7 */
-    /* JADX WARN: Type inference failed for: r5v9 */
-    /* JADX WARN: Type inference failed for: r7v5, types: [int] */
-    /* JADX WARN: Type inference failed for: r7v8 */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private static CursorWindow[] zae(Builder builder, int i) {
-        ?? r5;
-        ArrayList arrayList;
-        String str;
-        String str2;
-        String str3;
-        String str4;
-        boolean putDouble;
-        String str5 = ")";
-        String str6 = "Allocating additional cursor window for large data set (row ";
-        boolean z = false;
-        if (builder.zab().length == 0) {
-            return new CursorWindow[0];
-        }
-        ArrayList zac = builder.zac();
-        int size = zac.size();
-        CursorWindow cursorWindow = new CursorWindow(false);
-        ArrayList arrayList2 = new ArrayList();
-        arrayList2.add(cursorWindow);
-        cursorWindow.setNumColumns(builder.zab().length);
-        int i2 = 0;
-        boolean z2 = false;
-        loop0: while (i2 < size) {
-            try {
-                if (!cursorWindow.allocRow()) {
-                    StringBuilder sb = new StringBuilder(String.valueOf(i2).length() + 61);
-                    sb.append(str6);
-                    sb.append(i2);
-                    sb.append(str5);
-                    Log.d("DataHolder", sb.toString());
-                    cursorWindow = new CursorWindow(z);
-                    cursorWindow.setStartPosition(i2);
-                    cursorWindow.setNumColumns(builder.zab().length);
-                    arrayList2.add(cursorWindow);
-                    if (!cursorWindow.allocRow()) {
-                        Log.e("DataHolder", "Unable to allocate row to hold data.");
-                        arrayList2.remove(cursorWindow);
-                        return (CursorWindow[]) arrayList2.toArray(new CursorWindow[arrayList2.size()]);
-                    }
-                }
-                Map map = (Map) zac.get(i2);
-                boolean z3 = true;
-                int i3 = z;
-                while (true) {
-                    try {
-                        if (i3 >= builder.zab().length) {
-                            arrayList = zac;
-                            str = str5;
-                            str2 = str6;
-                            if (z3) {
-                                r5 = 0;
-                                z2 = false;
-                            }
-                        } else if (!z3) {
-                            arrayList = zac;
-                            str = str5;
-                            str2 = str6;
-                            break;
-                        } else {
-                            String str7 = builder.zab()[i3];
-                            ArrayList arrayList3 = zac;
-                            Object obj = map.get(str7);
-                            if (obj == null) {
-                                z3 = cursorWindow.putNull(i2, i3);
-                                str3 = str5;
-                            } else {
-                                str3 = str5;
-                                if (obj instanceof String) {
-                                    z3 = cursorWindow.putString((String) obj, i2, i3);
-                                } else {
-                                    if (obj instanceof Long) {
-                                        str4 = str6;
-                                        putDouble = cursorWindow.putLong(((Long) obj).longValue(), i2, i3);
-                                    } else {
-                                        str4 = str6;
-                                        if (obj instanceof Integer) {
-                                            putDouble = cursorWindow.putLong(((Integer) obj).intValue(), i2, i3);
-                                        } else if (obj instanceof Boolean) {
-                                            putDouble = cursorWindow.putLong(true != ((Boolean) obj).booleanValue() ? 0L : 1L, i2, i3);
-                                        } else if (obj instanceof byte[]) {
-                                            putDouble = cursorWindow.putBlob((byte[]) obj, i2, i3);
-                                        } else if (obj instanceof Double) {
-                                            putDouble = cursorWindow.putDouble(((Double) obj).doubleValue(), i2, i3);
-                                        } else if (!(obj instanceof Float)) {
-                                            break loop0;
-                                        } else {
-                                            putDouble = cursorWindow.putDouble(((Float) obj).floatValue(), i2, i3);
-                                        }
-                                    }
-                                    z3 = putDouble;
-                                    zac = arrayList3;
-                                    str5 = str3;
-                                    str6 = str4;
-                                    i3++;
-                                }
-                            }
-                            str4 = str6;
-                            zac = arrayList3;
-                            str5 = str3;
-                            str6 = str4;
-                            i3++;
-                        }
-                    } catch (RuntimeException e) {
-                        e = e;
-                        r5 = 0;
-                    }
-                }
-            } catch (RuntimeException e2) {
-                e = e2;
-                r5 = z;
-            }
-        }
-        return (CursorWindow[]) arrayList2.toArray(new CursorWindow[arrayList2.size()]);
+    private static android.database.CursorWindow[] zae(com.google.android.gms.common.data.DataHolder.Builder r21, int r22) {
+        /*
+            Method dump skipped, instructions count: 498
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.gms.common.data.DataHolder.zae(com.google.android.gms.common.data.DataHolder$Builder, int):android.database.CursorWindow[]");
     }
 
     private final void zaf(String str, int i) {
@@ -319,7 +130,7 @@ public final class DataHolder extends AbstractSafeParcelable implements Closeabl
         }
     }
 
-    @Override // java.io.Closeable, java.lang.AutoCloseable
+    @Override
     public void close() {
         synchronized (this) {
             if (!this.zae) {
@@ -426,7 +237,7 @@ public final class DataHolder extends AbstractSafeParcelable implements Closeabl
         return z;
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public final void writeToParcel(Parcel parcel, int i) {
         String[] strArr = this.zaf;
         int beginObjectHeader = SafeParcelWriter.beginObjectHeader(parcel);
@@ -477,58 +288,77 @@ public final class DataHolder extends AbstractSafeParcelable implements Closeabl
         this.zag[i2].copyStringToBuffer(i, this.zab.getInt(str), charArrayBuffer);
     }
 
-    /* JADX WARN: Illegal instructions before constructor call */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public DataHolder(Cursor cursor, int i, Bundle bundle) {
-        this(r8, (CursorWindow[]) r1.toArray(new CursorWindow[r1.size()]), i, bundle);
-        int i2;
-        CursorWrapper cursorWrapper = new CursorWrapper(cursor);
-        String[] columnNames = cursorWrapper.getColumnNames();
-        ArrayList arrayList = new ArrayList();
-        try {
-            int count = cursorWrapper.getCount();
-            CursorWindow window = cursorWrapper.getWindow();
-            if (window == null || window.getStartPosition() != 0) {
-                i2 = 0;
-            } else {
-                window.acquireReference();
-                cursorWrapper.setWindow(null);
-                arrayList.add(window);
-                i2 = window.getNumRows();
-            }
-            while (i2 < count) {
-                if (!cursorWrapper.moveToPosition(i2)) {
-                    break;
-                }
-                CursorWindow window2 = cursorWrapper.getWindow();
-                if (window2 != null) {
-                    window2.acquireReference();
-                    cursorWrapper.setWindow(null);
-                } else {
-                    window2 = new CursorWindow(false);
-                    window2.setStartPosition(i2);
-                    cursorWrapper.fillWindow(i2, window2);
-                }
-                if (window2.getNumRows() == 0) {
-                    break;
-                }
-                arrayList.add(window2);
-                i2 = window2.getStartPosition() + window2.getNumRows();
-            }
-            cursorWrapper.close();
-        } catch (Throwable th) {
-            cursorWrapper.close();
-            throw th;
-        }
+    public DataHolder(android.database.Cursor r8, int r9, android.os.Bundle r10) {
+        /*
+            r7 = this;
+            com.google.android.gms.common.sqlite.CursorWrapper r0 = new com.google.android.gms.common.sqlite.CursorWrapper
+            r0.<init>(r8)
+            java.lang.String[] r8 = r0.getColumnNames()
+            java.util.ArrayList r1 = new java.util.ArrayList
+            r1.<init>()
+            int r2 = r0.getCount()     // Catch: java.lang.Throwable -> L76
+            android.database.CursorWindow r3 = r0.getWindow()     // Catch: java.lang.Throwable -> L76
+            r4 = 0
+            r5 = 0
+            if (r3 == 0) goto L2e
+            int r6 = r3.getStartPosition()     // Catch: java.lang.Throwable -> L76
+            if (r6 != 0) goto L2e
+            r3.acquireReference()     // Catch: java.lang.Throwable -> L76
+            r0.setWindow(r4)     // Catch: java.lang.Throwable -> L76
+            r1.add(r3)     // Catch: java.lang.Throwable -> L76
+            int r3 = r3.getNumRows()     // Catch: java.lang.Throwable -> L76
+            goto L2f
+        L2e:
+            r3 = r5
+        L2f:
+            if (r3 >= r2) goto L63
+            boolean r6 = r0.moveToPosition(r3)     // Catch: java.lang.Throwable -> L76
+            if (r6 == 0) goto L63
+            android.database.CursorWindow r6 = r0.getWindow()     // Catch: java.lang.Throwable -> L76
+            if (r6 == 0) goto L44
+            r6.acquireReference()     // Catch: java.lang.Throwable -> L76
+            r0.setWindow(r4)     // Catch: java.lang.Throwable -> L76
+            goto L4f
+        L44:
+            android.database.CursorWindow r6 = new android.database.CursorWindow     // Catch: java.lang.Throwable -> L76
+            r6.<init>(r5)     // Catch: java.lang.Throwable -> L76
+            r6.setStartPosition(r3)     // Catch: java.lang.Throwable -> L76
+            r0.fillWindow(r3, r6)     // Catch: java.lang.Throwable -> L76
+        L4f:
+            int r3 = r6.getNumRows()     // Catch: java.lang.Throwable -> L76
+            if (r3 != 0) goto L56
+            goto L63
+        L56:
+            r1.add(r6)     // Catch: java.lang.Throwable -> L76
+            int r3 = r6.getStartPosition()     // Catch: java.lang.Throwable -> L76
+            int r6 = r6.getNumRows()     // Catch: java.lang.Throwable -> L76
+            int r3 = r3 + r6
+            goto L2f
+        L63:
+            r0.close()
+            int r0 = r1.size()
+            android.database.CursorWindow[] r0 = new android.database.CursorWindow[r0]
+            java.lang.Object[] r0 = r1.toArray(r0)
+            android.database.CursorWindow[] r0 = (android.database.CursorWindow[]) r0
+            r7.<init>(r8, r0, r9, r10)
+            return
+        L76:
+            r7 = move-exception
+            r0.close()
+            throw r7
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.gms.common.data.DataHolder.<init>(android.database.Cursor, int, android.os.Bundle):void");
     }
 
     private DataHolder(Builder builder, int i, Bundle bundle) {
         this(builder.zab(), zae(builder, -1), i, (Bundle) null);
     }
 
-    /* synthetic */ DataHolder(Builder builder, int i, Bundle bundle, int i2, byte[] bArr) {
+    DataHolder(Builder builder, int i, Bundle bundle, int i2, byte[] bArr) {
         this(builder.zab(), zae(builder, -1), i, bundle);
     }
 }

@@ -3,14 +3,13 @@ package androidx.dynamicanimation.animation;
 import android.util.AndroidRuntimeException;
 import androidx.dynamicanimation.animation.DynamicAnimation;
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
-/* loaded from: classes2.dex */
 public final class SpringAnimation extends DynamicAnimation<SpringAnimation> {
     private static final float UNSET = Float.MAX_VALUE;
     private boolean mEndRequested;
     private float mPendingPosition;
     private SpringForce mSpring;
 
-    @Override // androidx.dynamicanimation.animation.DynamicAnimation
+    @Override
     void setValueThreshold(float f) {
     }
 
@@ -53,7 +52,7 @@ public final class SpringAnimation extends DynamicAnimation<SpringAnimation> {
         return this;
     }
 
-    @Override // androidx.dynamicanimation.animation.DynamicAnimation
+    @Override
     public void start() {
         sanityCheck();
         this.mSpring.setValueThreshold(getValueThreshold());
@@ -72,7 +71,7 @@ public final class SpringAnimation extends DynamicAnimation<SpringAnimation> {
         start();
     }
 
-    @Override // androidx.dynamicanimation.animation.DynamicAnimation
+    @Override
     public void cancel() {
         super.cancel();
         float f = this.mPendingPosition;
@@ -117,7 +116,7 @@ public final class SpringAnimation extends DynamicAnimation<SpringAnimation> {
         }
     }
 
-    @Override // androidx.dynamicanimation.animation.DynamicAnimation
+    @Override
     boolean updateValueAndVelocity(long j) {
         boolean z = this.mEndRequested;
         float f = this.mPendingPosition;
@@ -156,12 +155,12 @@ public final class SpringAnimation extends DynamicAnimation<SpringAnimation> {
         return false;
     }
 
-    @Override // androidx.dynamicanimation.animation.DynamicAnimation
+    @Override
     float getAcceleration(float f, float f2) {
         return this.mSpring.getAcceleration(f, f2);
     }
 
-    @Override // androidx.dynamicanimation.animation.DynamicAnimation
+    @Override
     boolean isAtEquilibrium(float f, float f2) {
         return this.mSpring.isAtEquilibrium(f, f2);
     }

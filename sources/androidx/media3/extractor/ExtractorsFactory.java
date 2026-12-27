@@ -4,10 +4,9 @@ import android.net.Uri;
 import androidx.media3.extractor.text.SubtitleParser;
 import java.util.List;
 import java.util.Map;
-/* loaded from: classes3.dex */
 public interface ExtractorsFactory {
-    public static final ExtractorsFactory EMPTY = new ExtractorsFactory() { // from class: androidx.media3.extractor.ExtractorsFactory$$ExternalSyntheticLambda0
-        @Override // androidx.media3.extractor.ExtractorsFactory
+    public static final ExtractorsFactory EMPTY = new ExtractorsFactory() {
+        @Override
         public final Extractor[] createExtractors() {
             return ExtractorsFactory.lambda$static$0();
         }
@@ -28,7 +27,7 @@ public interface ExtractorsFactory {
         return this;
     }
 
-    static /* synthetic */ Extractor[] lambda$static$0() {
+    static Extractor[] lambda$static$0() {
         return new Extractor[0];
     }
 

@@ -14,9 +14,7 @@ import kotlin.collections.ArraysKt;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.StringCompanionObject;
-/* compiled from: MotionSceneScope.kt */
 @Metadata(d1 = {"\u0000\u009a\u0001\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0007\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0011\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\b\b\u0007\u0018\u00002\u00020\u0001:\u0001LB\u0007\b\u0000¢\u0006\u0002\u0010\u0002J\u001a\u0010\u001b\u001a\u00020\u001c2\u0006\u0010\u001d\u001a\u00020\u00062\n\b\u0002\u0010\u001e\u001a\u0004\u0018\u00010\u0005J\u001a\u0010\u001f\u001a\u00020 2\u0006\u0010!\u001a\u00020\u00102\n\b\u0002\u0010\u001e\u001a\u0004\u0018\u00010\u0005J7\u0010\u001d\u001a\u00020\u001c2\n\b\u0002\u0010\u001e\u001a\u0004\u0018\u00010\u00052\n\b\u0002\u0010\"\u001a\u0004\u0018\u00010\u001c2\u0017\u0010#\u001a\u0013\u0012\u0004\u0012\u00020%\u0012\u0004\u0012\u00020 0$¢\u0006\u0002\b&J\u000e\u0010'\u001a\u00020(2\u0006\u0010)\u001a\u00020\u0001J#\u0010*\u001a\u00060+R\u00020\u00002\u0012\u0010,\u001a\n\u0012\u0006\b\u0001\u0012\u00020\u00010-\"\u00020\u0001¢\u0006\u0002\u0010.J1\u0010/\u001a\u00020 2\u0006\u00100\u001a\u00020\u001c2\u0006\u00101\u001a\u00020\u001c2\u0019\b\u0002\u00102\u001a\u0013\u0012\u0004\u0012\u000203\u0012\u0004\u0012\u00020 0$¢\u0006\u0002\b&J\b\u00104\u001a\u00020\u0005H\u0002J\b\u00105\u001a\u00020\u0005H\u0002J\r\u00106\u001a\u00020 H\u0000¢\u0006\u0002\b7J;\u0010!\u001a\u00020 2\u0006\u00100\u001a\u00020\u001c2\u0006\u00101\u001a\u00020\u001c2\n\b\u0002\u0010\u001e\u001a\u0004\u0018\u00010\u00052\u0017\u00102\u001a\u0013\u0012\u0004\u0012\u000203\u0012\u0004\u0012\u00020 0$¢\u0006\u0002\b&J$\u00108\u001a\u00020 *\u00020\u00162\u0006\u0010\u001e\u001a\u00020\u00052\u0006\u0010\u0013\u001a\u000209ø\u0001\u0000¢\u0006\u0004\b:\u0010;J$\u00108\u001a\u00020 *\u00020<2\u0006\u0010\u001e\u001a\u00020\u00052\u0006\u0010\u0013\u001a\u000209ø\u0001\u0000¢\u0006\u0004\b:\u0010=J$\u0010>\u001a\u00020 *\u00020\u00162\u0006\u0010\u001e\u001a\u00020\u00052\u0006\u0010\u0013\u001a\u00020?ø\u0001\u0000¢\u0006\u0004\b@\u0010AJ$\u0010>\u001a\u00020 *\u00020<2\u0006\u0010\u001e\u001a\u00020\u00052\u0006\u0010\u0013\u001a\u00020?ø\u0001\u0000¢\u0006\u0004\b@\u0010BJ\u001a\u0010C\u001a\u00020 *\u00020\u00162\u0006\u0010\u001e\u001a\u00020\u00052\u0006\u0010\u0013\u001a\u00020\u0014J\u001a\u0010C\u001a\u00020 *\u00020<2\u0006\u0010\u001e\u001a\u00020\u00052\u0006\u0010\u0013\u001a\u00020\u0014J$\u0010D\u001a\u00020 *\u00020\u00162\u0006\u0010\u001e\u001a\u00020\u00052\u0006\u0010\u0013\u001a\u00020Eø\u0001\u0000¢\u0006\u0004\bF\u0010;J$\u0010D\u001a\u00020 *\u00020<2\u0006\u0010\u001e\u001a\u00020\u00052\u0006\u0010\u0013\u001a\u00020Eø\u0001\u0000¢\u0006\u0004\bF\u0010=J\u001a\u0010G\u001a\u00020 *\u00020\u00162\u0006\u0010\u001e\u001a\u00020\u00052\u0006\u0010\u0013\u001a\u00020\rJ\u001a\u0010G\u001a\u00020 *\u00020<2\u0006\u0010\u001e\u001a\u00020\u00052\u0006\u0010\u0013\u001a\u00020\rJ\u001c\u0010H\u001a\u00020 *\u00020\u00162\u0006\u0010\u001e\u001a\u00020\u00052\u0006\u0010\u0013\u001a\u00020\u0014H\u0002J\u0016\u0010I\u001a\u00020\u0005*\u000209H\u0002ø\u0001\u0000¢\u0006\u0004\bJ\u0010KR6\u0010\u0003\u001a\u001e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u00060\u0004j\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u0006`\u0007X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\b\u0010\t\"\u0004\b\n\u0010\u000bR\u000e\u0010\f\u001a\u00020\rX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\rX\u0082\u000e¢\u0006\u0002\n\u0000R6\u0010\u000f\u001a\u001e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u00100\u0004j\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u0010`\u0007X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0011\u0010\t\"\u0004\b\u0012\u0010\u000bR(\u0010\u0015\u001a\u00020\u0014*\u00020\u00162\u0006\u0010\u0013\u001a\u00020\u00148F@FX\u0086\u000e¢\u0006\f\u001a\u0004\b\u0017\u0010\u0018\"\u0004\b\u0019\u0010\u001a\u0082\u0002\u0007\n\u0005\b¡\u001e0\u0001¨\u0006M"}, d2 = {"Landroidx/constraintlayout/compose/MotionSceneScope;", "", "()V", "constraintSetsByName", "Ljava/util/HashMap;", "", "Landroidx/constraintlayout/compose/ConstraintSet;", "Lkotlin/collections/HashMap;", "getConstraintSetsByName$constraintlayout_compose_release", "()Ljava/util/HashMap;", "setConstraintSetsByName$constraintlayout_compose_release", "(Ljava/util/HashMap;)V", "generatedCount", "", "generatedIdCount", "transitionsByName", "Landroidx/constraintlayout/compose/Transition;", "getTransitionsByName$constraintlayout_compose_release", "setTransitionsByName$constraintlayout_compose_release", "value", "", "staggeredWeight", "Landroidx/constraintlayout/compose/ConstrainScope;", "getStaggeredWeight", "(Landroidx/constraintlayout/compose/ConstrainScope;)F", "setStaggeredWeight", "(Landroidx/constraintlayout/compose/ConstrainScope;F)V", "addConstraintSet", "Landroidx/constraintlayout/compose/ConstraintSetRef;", "constraintSet", "name", "addTransition", "", "transition", "extendConstraintSet", "constraintSetContent", "Lkotlin/Function1;", "Landroidx/constraintlayout/compose/ConstraintSetScope;", "Lkotlin/ExtensionFunctionType;", "createRefFor", "Landroidx/constraintlayout/compose/ConstrainedLayoutReference;", TtmlNode.ATTR_ID, "createRefsFor", "Landroidx/constraintlayout/compose/MotionSceneScope$ConstrainedLayoutReferences;", "ids", "", "([Ljava/lang/Object;)Landroidx/constraintlayout/compose/MotionSceneScope$ConstrainedLayoutReferences;", "defaultTransition", "from", TypedValues.TransitionType.S_TO, "transitionContent", "Landroidx/constraintlayout/compose/TransitionScope;", "nextId", "nextName", "reset", "reset$constraintlayout_compose_release", "customColor", "Landroidx/compose/ui/graphics/Color;", "customColor-mxwnekA", "(Landroidx/constraintlayout/compose/ConstrainScope;Ljava/lang/String;J)V", "Landroidx/constraintlayout/compose/KeyAttributeScope;", "(Landroidx/constraintlayout/compose/KeyAttributeScope;Ljava/lang/String;J)V", "customDistance", "Landroidx/compose/ui/unit/Dp;", "customDistance-wH6b6FI", "(Landroidx/constraintlayout/compose/ConstrainScope;Ljava/lang/String;F)V", "(Landroidx/constraintlayout/compose/KeyAttributeScope;Ljava/lang/String;F)V", "customFloat", "customFontSize", "Landroidx/compose/ui/unit/TextUnit;", "customFontSize-kncR6DU", "customInt", "setMotionProperty", "toJsonHexString", "toJsonHexString-8_81llA", "(J)Ljava/lang/String;", "ConstrainedLayoutReferences", "constraintlayout-compose_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class MotionSceneScope {
     public static final int $stable = 8;
     private int generatedCount;
@@ -31,7 +29,6 @@ public final class MotionSceneScope {
         return sb.append(i).toString();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final String nextId() {
         StringBuilder sb = new StringBuilder("androidx.constraintlayoutid");
         int i = this.generatedIdCount;
@@ -61,16 +58,14 @@ public final class MotionSceneScope {
         this.transitionsByName.clear();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public static /* synthetic */ void defaultTransition$default(MotionSceneScope motionSceneScope, ConstraintSetRef constraintSetRef, ConstraintSetRef constraintSetRef2, Function1 function1, int i, Object obj) {
+    public static void defaultTransition$default(MotionSceneScope motionSceneScope, ConstraintSetRef constraintSetRef, ConstraintSetRef constraintSetRef2, Function1 function1, int i, Object obj) {
         if ((i & 4) != 0) {
-            function1 = new Function1<TransitionScope, Unit>() { // from class: androidx.constraintlayout.compose.MotionSceneScope$defaultTransition$1
-                /* renamed from: invoke  reason: avoid collision after fix types in other method */
+            function1 = new Function1<TransitionScope, Unit>() {
                 public final void invoke2(TransitionScope transitionScope) {
                 }
 
-                @Override // kotlin.jvm.functions.Function1
-                public /* bridge */ /* synthetic */ Unit invoke(TransitionScope transitionScope) {
+                @Override
+                public Unit invoke(TransitionScope transitionScope) {
                     invoke2(transitionScope);
                     return Unit.INSTANCE;
                 }
@@ -83,7 +78,7 @@ public final class MotionSceneScope {
         transition(constraintSetRef, constraintSetRef2, "default", function1);
     }
 
-    public static /* synthetic */ ConstraintSetRef constraintSet$default(MotionSceneScope motionSceneScope, String str, ConstraintSetRef constraintSetRef, Function1 function1, int i, Object obj) {
+    public static ConstraintSetRef constraintSet$default(MotionSceneScope motionSceneScope, String str, ConstraintSetRef constraintSetRef, Function1 function1, int i, Object obj) {
         if ((i & 1) != 0) {
             str = null;
         }
@@ -97,7 +92,7 @@ public final class MotionSceneScope {
         return addConstraintSet(new DslConstraintSet(function1, constraintSetRef != null ? this.constraintSetsByName.get(constraintSetRef.getName$constraintlayout_compose_release()) : null), str);
     }
 
-    public static /* synthetic */ void transition$default(MotionSceneScope motionSceneScope, ConstraintSetRef constraintSetRef, ConstraintSetRef constraintSetRef2, String str, Function1 function1, int i, Object obj) {
+    public static void transition$default(MotionSceneScope motionSceneScope, ConstraintSetRef constraintSetRef, ConstraintSetRef constraintSetRef2, String str, Function1 function1, int i, Object obj) {
         if ((i & 4) != 0) {
             str = null;
         }
@@ -113,7 +108,7 @@ public final class MotionSceneScope {
         this.transitionsByName.put(str, new TransitionImpl(transitionScope.getObject$constraintlayout_compose_release()));
     }
 
-    public static /* synthetic */ ConstraintSetRef addConstraintSet$default(MotionSceneScope motionSceneScope, ConstraintSet constraintSet, String str, int i, Object obj) {
+    public static ConstraintSetRef addConstraintSet$default(MotionSceneScope motionSceneScope, ConstraintSet constraintSet, String str, int i, Object obj) {
         if ((i & 2) != 0) {
             str = null;
         }
@@ -128,7 +123,7 @@ public final class MotionSceneScope {
         return new ConstraintSetRef(str);
     }
 
-    public static /* synthetic */ void addTransition$default(MotionSceneScope motionSceneScope, Transition transition, String str, int i, Object obj) {
+    public static void addTransition$default(MotionSceneScope motionSceneScope, Transition transition, String str, int i, Object obj) {
         if ((i & 2) != 0) {
             str = null;
         }
@@ -150,9 +145,7 @@ public final class MotionSceneScope {
         return new ConstrainedLayoutReferences(Arrays.copyOf(objArr, objArr.length));
     }
 
-    /* compiled from: MotionSceneScope.kt */
     @Metadata(d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0011\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0010\b\u0086\u0004\u0018\u00002\u00020\u0001B\u0015\b\u0000\u0012\f\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00010\u0003¢\u0006\u0002\u0010\u0004J\t\u0010\u0006\u001a\u00020\u0007H\u0086\u0002J\t\u0010\b\u001a\u00020\u0007H\u0086\u0002J\t\u0010\t\u001a\u00020\u0007H\u0086\u0002J\t\u0010\n\u001a\u00020\u0007H\u0086\u0002J\t\u0010\u000b\u001a\u00020\u0007H\u0086\u0002J\t\u0010\f\u001a\u00020\u0007H\u0086\u0002J\t\u0010\r\u001a\u00020\u0007H\u0086\u0002J\t\u0010\u000e\u001a\u00020\u0007H\u0086\u0002J\t\u0010\u000f\u001a\u00020\u0007H\u0086\u0002J\t\u0010\u0010\u001a\u00020\u0007H\u0086\u0002J\t\u0010\u0011\u001a\u00020\u0007H\u0086\u0002J\t\u0010\u0012\u001a\u00020\u0007H\u0086\u0002J\t\u0010\u0013\u001a\u00020\u0007H\u0086\u0002J\t\u0010\u0014\u001a\u00020\u0007H\u0086\u0002J\t\u0010\u0015\u001a\u00020\u0007H\u0086\u0002J\t\u0010\u0016\u001a\u00020\u0007H\u0086\u0002R\u0016\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00010\u0003X\u0082\u0004¢\u0006\u0004\n\u0002\u0010\u0005¨\u0006\u0017"}, d2 = {"Landroidx/constraintlayout/compose/MotionSceneScope$ConstrainedLayoutReferences;", "", "ids", "", "(Landroidx/constraintlayout/compose/MotionSceneScope;[Ljava/lang/Object;)V", "[Ljava/lang/Object;", "component1", "Landroidx/constraintlayout/compose/ConstrainedLayoutReference;", "component10", "component11", "component12", "component13", "component14", "component15", "component16", "component2", "component3", "component4", "component5", "component6", "component7", "component8", "component9", "constraintlayout-compose_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
-    /* loaded from: classes2.dex */
     public final class ConstrainedLayoutReferences {
         private final Object[] ids;
 
@@ -267,7 +260,6 @@ public final class MotionSceneScope {
         objectOrNull.putNumber(str, f);
     }
 
-    /* renamed from: customColor-mxwnekA  reason: not valid java name */
     public final void m8603customColormxwnekA(ConstrainScope constrainScope, String str, long j) {
         if (!constrainScope.getContainerObject$constraintlayout_compose_release().has(SchedulerSupport.CUSTOM)) {
             constrainScope.getContainerObject$constraintlayout_compose_release().put(SchedulerSupport.CUSTOM, new CLObject(new char[0]));
@@ -283,12 +275,10 @@ public final class MotionSceneScope {
         customFloat(constrainScope, str, i);
     }
 
-    /* renamed from: customDistance-wH6b6FI  reason: not valid java name */
     public final void m8605customDistancewH6b6FI(ConstrainScope constrainScope, String str, float f) {
         customFloat(constrainScope, str, f);
     }
 
-    /* renamed from: customFontSize-kncR6DU  reason: not valid java name */
     public final void m8607customFontSizekncR6DU(ConstrainScope constrainScope, String str, long j) {
         customFloat(constrainScope, str, TextUnit.m8354getValueimpl(j));
     }
@@ -319,7 +309,6 @@ public final class MotionSceneScope {
         keyAttributeScope.getCustomPropertiesValue$constraintlayout_compose_release().put(str, Float.valueOf(f));
     }
 
-    /* renamed from: customColor-mxwnekA  reason: not valid java name */
     public final void m8604customColormxwnekA(KeyAttributeScope keyAttributeScope, String str, long j) {
         keyAttributeScope.getCustomPropertiesValue$constraintlayout_compose_release().put(str, m8602toJsonHexString8_81llA(j));
     }
@@ -328,17 +317,14 @@ public final class MotionSceneScope {
         keyAttributeScope.getCustomPropertiesValue$constraintlayout_compose_release().put(str, Integer.valueOf(i));
     }
 
-    /* renamed from: customDistance-wH6b6FI  reason: not valid java name */
     public final void m8606customDistancewH6b6FI(KeyAttributeScope keyAttributeScope, String str, float f) {
         keyAttributeScope.getCustomPropertiesValue$constraintlayout_compose_release().put(str, Float.valueOf(f));
     }
 
-    /* renamed from: customFontSize-kncR6DU  reason: not valid java name */
     public final void m8608customFontSizekncR6DU(KeyAttributeScope keyAttributeScope, String str, long j) {
         keyAttributeScope.getCustomPropertiesValue$constraintlayout_compose_release().put(str, Float.valueOf(TextUnit.m8354getValueimpl(j)));
     }
 
-    /* renamed from: toJsonHexString-8_81llA  reason: not valid java name */
     private final String m8602toJsonHexString8_81llA(long j) {
         StringCompanionObject stringCompanionObject = StringCompanionObject.INSTANCE;
         String format = String.format("#%08X", Arrays.copyOf(new Object[]{Integer.valueOf(ColorKt.m5402toArgb8_81llA(j))}, 1));

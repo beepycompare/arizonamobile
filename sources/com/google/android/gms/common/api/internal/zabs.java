@@ -4,8 +4,6 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class zabs extends BroadcastReceiver {
     Context zaa;
     private final zabr zab;
@@ -14,7 +12,7 @@ public final class zabs extends BroadcastReceiver {
         this.zab = zabrVar;
     }
 
-    @Override // android.content.BroadcastReceiver
+    @Override
     public final void onReceive(Context context, Intent intent) {
         Uri data = intent.getData();
         if ("com.google.android.gms".equals(data != null ? data.getSchemeSpecificPart() : null)) {

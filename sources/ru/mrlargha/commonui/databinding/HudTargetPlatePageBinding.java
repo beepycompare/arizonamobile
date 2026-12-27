@@ -7,7 +7,6 @@ import android.widget.FrameLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class HudTargetPlatePageBinding implements ViewBinding {
     public final HudTargetPlateBinding accessory;
     private final FrameLayout rootView;
@@ -19,7 +18,7 @@ public final class HudTargetPlatePageBinding implements ViewBinding {
         this.transport = transport;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

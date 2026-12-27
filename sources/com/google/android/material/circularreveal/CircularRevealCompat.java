@@ -9,7 +9,6 @@ import android.util.Property;
 import android.view.View;
 import android.view.ViewAnimationUtils;
 import com.google.android.material.circularreveal.CircularRevealWidget;
-/* loaded from: classes4.dex */
 public final class CircularRevealCompat {
     private CircularRevealCompat() {
     }
@@ -35,13 +34,13 @@ public final class CircularRevealCompat {
     }
 
     public static Animator.AnimatorListener createCircularRevealListener(final CircularRevealWidget circularRevealWidget) {
-        return new AnimatorListenerAdapter() { // from class: com.google.android.material.circularreveal.CircularRevealCompat.1
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        return new AnimatorListenerAdapter() {
+            @Override
             public void onAnimationStart(Animator animator) {
                 CircularRevealWidget.this.buildCircularRevealCache();
             }
 
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+            @Override
             public void onAnimationEnd(Animator animator) {
                 CircularRevealWidget.this.destroyCircularRevealCache();
             }

@@ -7,7 +7,6 @@ import java.util.concurrent.RejectedExecutionHandler;
 import java.util.concurrent.SynchronousQueue;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
-/* loaded from: classes3.dex */
 public class SingleThreadCachedScheduler implements ThreadScheduler {
     private ThreadPoolExecutor threadPoolExecutor;
     private final List<Runnable> queue = new ArrayList();
@@ -15,8 +14,8 @@ public class SingleThreadCachedScheduler implements ThreadScheduler {
     private boolean isTeardown = false;
 
     public SingleThreadCachedScheduler(final String str) {
-        this.threadPoolExecutor = new ThreadPoolExecutor(0, Integer.MAX_VALUE, 60L, TimeUnit.SECONDS, new SynchronousQueue(), new ThreadFactoryWrapper(str), new RejectedExecutionHandler() { // from class: com.adjust.sdk.scheduler.SingleThreadCachedScheduler.1
-            @Override // java.util.concurrent.RejectedExecutionHandler
+        this.threadPoolExecutor = new ThreadPoolExecutor(0, Integer.MAX_VALUE, 60L, TimeUnit.SECONDS, new SynchronousQueue(), new ThreadFactoryWrapper(str), new RejectedExecutionHandler() {
+            @Override
             public final void rejectedExecution(Runnable runnable, ThreadPoolExecutor threadPoolExecutor) {
                 AdjustFactory.getLogger().warn("Runnable [%s] rejected from [%s] ", runnable.toString(), str);
             }
@@ -24,8 +23,8 @@ public class SingleThreadCachedScheduler implements ThreadScheduler {
     }
 
     private void processQueue(final Runnable runnable) {
-        this.threadPoolExecutor.submit(new Runnable() { // from class: com.adjust.sdk.scheduler.SingleThreadCachedScheduler.3
-            @Override // java.lang.Runnable
+        this.threadPoolExecutor.submit(new Runnable() {
+            @Override
             public final void run() {
                 Runnable runnable2;
                 SingleThreadCachedScheduler.this.tryExecuteRunnable(runnable);
@@ -50,7 +49,6 @@ public class SingleThreadCachedScheduler implements ThreadScheduler {
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void tryExecuteRunnable(Runnable runnable) {
         try {
             if (this.isTeardown) {
@@ -62,14 +60,14 @@ public class SingleThreadCachedScheduler implements ThreadScheduler {
         }
     }
 
-    @Override // com.adjust.sdk.scheduler.ThreadScheduler
+    @Override
     public void schedule(final Runnable runnable, final long j) {
         synchronized (this.queue) {
             if (this.isTeardown) {
                 return;
             }
-            this.threadPoolExecutor.submit(new Runnable() { // from class: com.adjust.sdk.scheduler.SingleThreadCachedScheduler.2
-                @Override // java.lang.Runnable
+            this.threadPoolExecutor.submit(new Runnable() {
+                @Override
                 public final void run() {
                     try {
                         Thread.sleep(j);
@@ -82,7 +80,7 @@ public class SingleThreadCachedScheduler implements ThreadScheduler {
         }
     }
 
-    @Override // com.adjust.sdk.scheduler.ThreadExecutor
+    @Override
     public void submit(Runnable runnable) {
         synchronized (this.queue) {
             if (this.isTeardown) {
@@ -97,7 +95,7 @@ public class SingleThreadCachedScheduler implements ThreadScheduler {
         }
     }
 
-    @Override // com.adjust.sdk.scheduler.ThreadExecutor
+    @Override
     public void teardown() {
         synchronized (this.queue) {
             this.isTeardown = true;

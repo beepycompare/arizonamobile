@@ -9,7 +9,6 @@ import androidx.media3.common.text.Cue;
 import androidx.media3.common.text.LanguageFeatureSpan;
 import com.google.common.base.Preconditions;
 import com.google.common.base.Predicate;
-/* loaded from: classes3.dex */
 final class SubtitleViewUtils {
     public static float resolveTextSize(int i, float f, int i2, int i3) {
         float f2;
@@ -35,8 +34,8 @@ final class SubtitleViewUtils {
             if (!(builder.getText() instanceof Spannable)) {
                 builder.setText(SpannableString.valueOf(builder.getText()));
             }
-            removeSpansIf((Spannable) Preconditions.checkNotNull(builder.getText()), new Predicate() { // from class: androidx.media3.ui.SubtitleViewUtils$$ExternalSyntheticLambda0
-                @Override // com.google.common.base.Predicate
+            removeSpansIf((Spannable) Preconditions.checkNotNull(builder.getText()), new Predicate() {
+                @Override
                 public final boolean apply(Object obj) {
                     return SubtitleViewUtils.lambda$removeAllEmbeddedStyling$0(obj);
                 }
@@ -45,8 +44,7 @@ final class SubtitleViewUtils {
         removeEmbeddedFontSizes(builder);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ boolean lambda$removeAllEmbeddedStyling$0(Object obj) {
+    static boolean lambda$removeAllEmbeddedStyling$0(Object obj) {
         return !(obj instanceof LanguageFeatureSpan);
     }
 
@@ -56,8 +54,8 @@ final class SubtitleViewUtils {
             if (!(builder.getText() instanceof Spannable)) {
                 builder.setText(SpannableString.valueOf(builder.getText()));
             }
-            removeSpansIf((Spannable) Preconditions.checkNotNull(builder.getText()), new Predicate() { // from class: androidx.media3.ui.SubtitleViewUtils$$ExternalSyntheticLambda1
-                @Override // com.google.common.base.Predicate
+            removeSpansIf((Spannable) Preconditions.checkNotNull(builder.getText()), new Predicate() {
+                @Override
                 public final boolean apply(Object obj) {
                     return SubtitleViewUtils.lambda$removeEmbeddedFontSizes$1(obj);
                 }
@@ -65,8 +63,7 @@ final class SubtitleViewUtils {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ boolean lambda$removeEmbeddedFontSizes$1(Object obj) {
+    static boolean lambda$removeEmbeddedFontSizes$1(Object obj) {
         return (obj instanceof AbsoluteSizeSpan) || (obj instanceof RelativeSizeSpan);
     }
 

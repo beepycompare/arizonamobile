@@ -17,7 +17,6 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 @Deprecated
-/* loaded from: classes4.dex */
 public abstract class ViewTarget<T extends View, Z> extends BaseTarget<Z> {
     private static final String TAG = "ViewTarget";
     private static boolean isTagUsedAtLeastOnce;
@@ -45,13 +44,13 @@ public abstract class ViewTarget<T extends View, Z> extends BaseTarget<Z> {
         if (this.attachStateListener != null) {
             return this;
         }
-        this.attachStateListener = new View.OnAttachStateChangeListener() { // from class: com.bumptech.glide.request.target.ViewTarget.1
-            @Override // android.view.View.OnAttachStateChangeListener
+        this.attachStateListener = new View.OnAttachStateChangeListener() {
+            @Override
             public void onViewAttachedToWindow(View view) {
                 ViewTarget.this.resumeMyRequest();
             }
 
-            @Override // android.view.View.OnAttachStateChangeListener
+            @Override
             public void onViewDetachedFromWindow(View view) {
                 ViewTarget.this.pauseMyRequest();
             }
@@ -82,7 +81,7 @@ public abstract class ViewTarget<T extends View, Z> extends BaseTarget<Z> {
         return this;
     }
 
-    @Override // com.bumptech.glide.request.target.BaseTarget, com.bumptech.glide.request.target.Target
+    @Override
     public void onLoadStarted(Drawable drawable) {
         super.onLoadStarted(drawable);
         maybeAddAttachStateListener();
@@ -110,17 +109,17 @@ public abstract class ViewTarget<T extends View, Z> extends BaseTarget<Z> {
         return this.view;
     }
 
-    @Override // com.bumptech.glide.request.target.Target
+    @Override
     public void getSize(SizeReadyCallback sizeReadyCallback) {
         this.sizeDeterminer.getSize(sizeReadyCallback);
     }
 
-    @Override // com.bumptech.glide.request.target.Target
+    @Override
     public void removeCallback(SizeReadyCallback sizeReadyCallback) {
         this.sizeDeterminer.removeCallback(sizeReadyCallback);
     }
 
-    @Override // com.bumptech.glide.request.target.BaseTarget, com.bumptech.glide.request.target.Target
+    @Override
     public void onLoadCleared(Drawable drawable) {
         super.onLoadCleared(drawable);
         this.sizeDeterminer.clearCallbacksAndListener();
@@ -130,12 +129,12 @@ public abstract class ViewTarget<T extends View, Z> extends BaseTarget<Z> {
         maybeRemoveAttachStateListener();
     }
 
-    @Override // com.bumptech.glide.request.target.BaseTarget, com.bumptech.glide.request.target.Target
+    @Override
     public void setRequest(Request request) {
         setTag(request);
     }
 
-    @Override // com.bumptech.glide.request.target.BaseTarget, com.bumptech.glide.request.target.Target
+    @Override
     public Request getRequest() {
         Object tag = getTag();
         if (tag != null) {
@@ -168,9 +167,7 @@ public abstract class ViewTarget<T extends View, Z> extends BaseTarget<Z> {
         tagId = i;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class SizeDeterminer {
+    static final class SizeDeterminer {
         private static final int PENDING_SIZE = 0;
         static Integer maxDisplayLength;
         private final List<SizeReadyCallback> cbs = new ArrayList();
@@ -283,16 +280,14 @@ public abstract class ViewTarget<T extends View, Z> extends BaseTarget<Z> {
             return getMaxDisplayLength(this.view.getContext());
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
-        /* loaded from: classes4.dex */
-        public static final class SizeDeterminerLayoutListener implements ViewTreeObserver.OnPreDrawListener {
+        private static final class SizeDeterminerLayoutListener implements ViewTreeObserver.OnPreDrawListener {
             private final WeakReference<SizeDeterminer> sizeDeterminerRef;
 
             SizeDeterminerLayoutListener(SizeDeterminer sizeDeterminer) {
                 this.sizeDeterminerRef = new WeakReference<>(sizeDeterminer);
             }
 
-            @Override // android.view.ViewTreeObserver.OnPreDrawListener
+            @Override
             public boolean onPreDraw() {
                 if (Log.isLoggable(ViewTarget.TAG, 2)) {
                     Log.v(ViewTarget.TAG, "OnGlobalLayoutListener called attachStateListener=" + this);

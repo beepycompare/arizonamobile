@@ -6,7 +6,6 @@ import androidx.constraintlayout.core.motion.utils.TypedValues;
 import androidx.exifinterface.media.ExifInterface;
 import androidx.media3.exoplayer.upstream.CmcdData;
 import androidx.media3.extractor.text.ttml.TtmlNode;
-import androidx.media3.extractor.ts.PsExtractor;
 import com.google.common.base.Ascii;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import java.io.Closeable;
@@ -29,19 +28,17 @@ import kotlin.collections.ArraysKt;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.Charsets;
 import kotlin.text.Typography;
-/* compiled from: Buffer.kt */
 @Metadata(d1 = {"\u0000°\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u001a\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0010\u0005\n\u0002\b\u0004\n\u0002\u0010\n\n\u0000\n\u0002\u0010\b\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u0012\n\u0000\n\u0002\u0018\u0002\n\u0002\b\r\n\u0002\u0018\u0002\n\u0002\b\u001c\n\u0002\u0018\u0002\n\u0002\b\u0013\n\u0002\u0018\u0002\n\u0002\b\u0007\u0018\u00002\u00020\u00012\u00020\u00022\u00020\u00032\u00020\u0004:\u0002\u0094\u0001B\u0007¢\u0006\u0004\b\u0005\u0010\u0006J\b\u0010\u000f\u001a\u00020\u0000H\u0016J\b\u0010\u0012\u001a\u00020\u0013H\u0016J\b\u0010\u0014\u001a\u00020\u0000H\u0016J\b\u0010\u0015\u001a\u00020\u0000H\u0016J\b\u0010\u0016\u001a\u00020\u0017H\u0016J\u0010\u0010\u0018\u001a\u00020\u00192\u0006\u0010\u001a\u001a\u00020\nH\u0016J\u0010\u0010\u001b\u001a\u00020\u00172\u0006\u0010\u001a\u001a\u00020\nH\u0016J\b\u0010\u001c\u001a\u00020\u0001H\u0016J\b\u0010\u001d\u001a\u00020\u001eH\u0016J$\u0010\u001f\u001a\u00020\u00002\u0006\u0010 \u001a\u00020\u00132\b\b\u0002\u0010!\u001a\u00020\n2\b\b\u0002\u0010\u001a\u001a\u00020\nH\u0007J \u0010\u001f\u001a\u00020\u00002\u0006\u0010 \u001a\u00020\u00002\b\b\u0002\u0010!\u001a\u00020\n2\u0006\u0010\u001a\u001a\u00020\nJ\u0018\u0010\u001f\u001a\u00020\u00002\u0006\u0010 \u001a\u00020\u00002\b\b\u0002\u0010!\u001a\u00020\nJ\u001a\u0010\"\u001a\u00020\u00002\u0006\u0010 \u001a\u00020\u00132\b\b\u0002\u0010\u001a\u001a\u00020\nH\u0007J\u000e\u0010#\u001a\u00020\u00002\u0006\u0010$\u001a\u00020\u001eJ\u0016\u0010#\u001a\u00020\u00002\u0006\u0010$\u001a\u00020\u001e2\u0006\u0010\u001a\u001a\u00020\nJ \u0010#\u001a\u00020\u00192\u0006\u0010$\u001a\u00020\u001e2\u0006\u0010\u001a\u001a\u00020\n2\u0006\u0010%\u001a\u00020\u0017H\u0002J\u0006\u0010&\u001a\u00020\nJ\b\u0010'\u001a\u00020(H\u0016J\u0016\u0010)\u001a\u00020(2\u0006\u0010*\u001a\u00020\nH\u0087\u0002¢\u0006\u0002\b+J\b\u0010,\u001a\u00020-H\u0016J\b\u0010.\u001a\u00020/H\u0016J\b\u00100\u001a\u00020\nH\u0016J\b\u00101\u001a\u00020-H\u0016J\b\u00102\u001a\u00020/H\u0016J\b\u00103\u001a\u00020\nH\u0016J\b\u00104\u001a\u00020\nH\u0016J\b\u00105\u001a\u00020\nH\u0016J\b\u00106\u001a\u000207H\u0016J\u0010\u00106\u001a\u0002072\u0006\u0010\u001a\u001a\u00020\nH\u0016J\u0010\u00108\u001a\u00020/2\u0006\u00109\u001a\u00020:H\u0016J'\u00108\u001a\u0004\u0018\u0001H;\"\b\b\u0000\u0010;*\u00020<2\f\u00109\u001a\b\u0012\u0004\u0012\u0002H;0=H\u0016¢\u0006\u0002\u0010>J\u0018\u0010?\u001a\u00020\u00192\u0006\u0010@\u001a\u00020\u00002\u0006\u0010\u001a\u001a\u00020\nH\u0016J\u0010\u0010A\u001a\u00020\n2\u0006\u0010@\u001a\u00020BH\u0016J\b\u0010C\u001a\u00020DH\u0016J\u0010\u0010C\u001a\u00020D2\u0006\u0010\u001a\u001a\u00020\nH\u0016J\u0010\u0010E\u001a\u00020D2\u0006\u0010F\u001a\u00020GH\u0016J\u0018\u0010E\u001a\u00020D2\u0006\u0010\u001a\u001a\u00020\n2\u0006\u0010F\u001a\u00020GH\u0016J\n\u0010H\u001a\u0004\u0018\u00010DH\u0016J\b\u0010I\u001a\u00020DH\u0016J\u0010\u0010I\u001a\u00020D2\u0006\u0010J\u001a\u00020\nH\u0016J\b\u0010K\u001a\u00020/H\u0016J\b\u0010L\u001a\u00020MH\u0016J\u0010\u0010L\u001a\u00020M2\u0006\u0010\u001a\u001a\u00020\nH\u0016J\u0010\u0010N\u001a\u00020/2\u0006\u0010@\u001a\u00020MH\u0016J\u0010\u0010?\u001a\u00020\u00192\u0006\u0010@\u001a\u00020MH\u0016J \u0010N\u001a\u00020/2\u0006\u0010@\u001a\u00020M2\u0006\u0010!\u001a\u00020/2\u0006\u0010\u001a\u001a\u00020/H\u0016J\u0010\u0010N\u001a\u00020/2\u0006\u0010@\u001a\u00020OH\u0016J\u0006\u0010P\u001a\u00020\u0019J\u0010\u0010Q\u001a\u00020\u00192\u0006\u0010\u001a\u001a\u00020\nH\u0016J\u0010\u0010R\u001a\u00020\u00002\u0006\u0010S\u001a\u000207H\u0016J \u0010R\u001a\u00020\u00002\u0006\u0010S\u001a\u0002072\u0006\u0010!\u001a\u00020/2\u0006\u0010\u001a\u001a\u00020/H\u0016J\u0010\u0010T\u001a\u00020\u00002\u0006\u0010U\u001a\u00020DH\u0016J \u0010T\u001a\u00020\u00002\u0006\u0010U\u001a\u00020D2\u0006\u0010V\u001a\u00020/2\u0006\u0010W\u001a\u00020/H\u0016J\u0010\u0010X\u001a\u00020\u00002\u0006\u0010Y\u001a\u00020/H\u0016J\u0018\u0010Z\u001a\u00020\u00002\u0006\u0010U\u001a\u00020D2\u0006\u0010F\u001a\u00020GH\u0016J(\u0010Z\u001a\u00020\u00002\u0006\u0010U\u001a\u00020D2\u0006\u0010V\u001a\u00020/2\u0006\u0010W\u001a\u00020/2\u0006\u0010F\u001a\u00020GH\u0016J\u0010\u0010R\u001a\u00020\u00002\u0006\u0010[\u001a\u00020MH\u0016J \u0010R\u001a\u00020\u00002\u0006\u0010[\u001a\u00020M2\u0006\u0010!\u001a\u00020/2\u0006\u0010\u001a\u001a\u00020/H\u0016J\u0010\u0010R\u001a\u00020/2\u0006\u0010[\u001a\u00020OH\u0016J\u0010\u0010\\\u001a\u00020\n2\u0006\u0010[\u001a\u00020]H\u0016J\u0018\u0010R\u001a\u00020\u00002\u0006\u0010[\u001a\u00020]2\u0006\u0010\u001a\u001a\u00020\nH\u0016J\u0010\u0010^\u001a\u00020\u00002\u0006\u0010_\u001a\u00020/H\u0016J\u0010\u0010`\u001a\u00020\u00002\u0006\u0010a\u001a\u00020/H\u0016J\u0010\u0010b\u001a\u00020\u00002\u0006\u0010a\u001a\u00020/H\u0016J\u0010\u0010c\u001a\u00020\u00002\u0006\u0010d\u001a\u00020/H\u0016J\u0010\u0010e\u001a\u00020\u00002\u0006\u0010d\u001a\u00020/H\u0016J\u0010\u0010f\u001a\u00020\u00002\u0006\u0010g\u001a\u00020\nH\u0016J\u0010\u0010h\u001a\u00020\u00002\u0006\u0010g\u001a\u00020\nH\u0016J\u0010\u0010i\u001a\u00020\u00002\u0006\u0010g\u001a\u00020\nH\u0016J\u0010\u0010j\u001a\u00020\u00002\u0006\u0010g\u001a\u00020\nH\u0016J\u0015\u0010k\u001a\u00020\b2\u0006\u0010l\u001a\u00020/H\u0000¢\u0006\u0002\bmJ\u0018\u0010R\u001a\u00020\u00192\u0006\u0010[\u001a\u00020\u00002\u0006\u0010\u001a\u001a\u00020\nH\u0016J\u0018\u0010N\u001a\u00020\n2\u0006\u0010@\u001a\u00020\u00002\u0006\u0010\u001a\u001a\u00020\nH\u0016J\u0010\u0010n\u001a\u00020\n2\u0006\u0010_\u001a\u00020(H\u0016J\u0018\u0010n\u001a\u00020\n2\u0006\u0010_\u001a\u00020(2\u0006\u0010o\u001a\u00020\nH\u0016J \u0010n\u001a\u00020\n2\u0006\u0010_\u001a\u00020(2\u0006\u0010o\u001a\u00020\n2\u0006\u0010p\u001a\u00020\nH\u0016J\u0010\u0010n\u001a\u00020\n2\u0006\u0010q\u001a\u000207H\u0016J\u0018\u0010n\u001a\u00020\n2\u0006\u0010q\u001a\u0002072\u0006\u0010o\u001a\u00020\nH\u0016J \u0010n\u001a\u00020\n2\u0006\u0010q\u001a\u0002072\u0006\u0010o\u001a\u00020\n2\u0006\u0010p\u001a\u00020\nH\u0016J\u0010\u0010r\u001a\u00020\n2\u0006\u0010s\u001a\u000207H\u0016J\u0018\u0010r\u001a\u00020\n2\u0006\u0010s\u001a\u0002072\u0006\u0010o\u001a\u00020\nH\u0016J\u0018\u0010t\u001a\u00020\u00172\u0006\u0010!\u001a\u00020\n2\u0006\u0010q\u001a\u000207H\u0016J(\u0010t\u001a\u00020\u00172\u0006\u0010!\u001a\u00020\n2\u0006\u0010q\u001a\u0002072\u0006\u0010u\u001a\u00020/2\u0006\u0010\u001a\u001a\u00020/H\u0016J\b\u0010v\u001a\u00020\u0019H\u0016J\b\u0010w\u001a\u00020\u0017H\u0016J\b\u0010x\u001a\u00020\u0019H\u0016J\b\u0010y\u001a\u00020zH\u0016J\u0006\u0010{\u001a\u000207J\u0006\u0010|\u001a\u000207J\u0006\u0010}\u001a\u000207J\u0006\u0010~\u001a\u000207J\u0011\u0010\u007f\u001a\u0002072\u0007\u0010\u0080\u0001\u001a\u00020DH\u0002J\u0010\u0010\u0081\u0001\u001a\u0002072\u0007\u0010\u0082\u0001\u001a\u000207J\u0010\u0010\u0083\u0001\u001a\u0002072\u0007\u0010\u0082\u0001\u001a\u000207J\u0010\u0010\u0084\u0001\u001a\u0002072\u0007\u0010\u0082\u0001\u001a\u000207J\u001b\u0010\u0085\u0001\u001a\u0002072\u0007\u0010\u0080\u0001\u001a\u00020D2\u0007\u0010\u0082\u0001\u001a\u000207H\u0002J\u0015\u0010\u0086\u0001\u001a\u00020\u00172\t\u0010\u0087\u0001\u001a\u0004\u0018\u00010<H\u0096\u0002J\t\u0010\u0088\u0001\u001a\u00020/H\u0016J\t\u0010\u0089\u0001\u001a\u00020DH\u0016J\u0007\u0010\u008a\u0001\u001a\u00020\u0000J\t\u0010\u008b\u0001\u001a\u00020\u0000H\u0016J\u0007\u0010\u008c\u0001\u001a\u000207J\u000f\u0010\u008c\u0001\u001a\u0002072\u0006\u0010\u001a\u001a\u00020/J\u0016\u0010\u008d\u0001\u001a\u00030\u008e\u00012\n\b\u0002\u0010\u008f\u0001\u001a\u00030\u008e\u0001H\u0007J\u0016\u0010\u0090\u0001\u001a\u00030\u008e\u00012\n\b\u0002\u0010\u008f\u0001\u001a\u00030\u008e\u0001H\u0007J\u0017\u0010+\u001a\u00020(2\u0007\u0010\u0091\u0001\u001a\u00020\nH\u0007¢\u0006\u0003\b\u0092\u0001J\u000e\u0010\u000b\u001a\u00020\nH\u0007¢\u0006\u0003\b\u0093\u0001R\u0014\u0010\u0007\u001a\u0004\u0018\u00010\b8\u0000@\u0000X\u0081\u000e¢\u0006\u0002\n\u0000R&\u0010\u000b\u001a\u00020\n2\u0006\u0010\t\u001a\u00020\n8\u0007@@X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u000b\u0010\f\"\u0004\b\r\u0010\u000eR\u0014\u0010\u000f\u001a\u00020\u00008VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u0010\u0010\u0011¨\u0006\u0095\u0001"}, d2 = {"Lokio/Buffer;", "Lokio/BufferedSource;", "Lokio/BufferedSink;", "", "Ljava/nio/channels/ByteChannel;", "<init>", "()V", TtmlNode.TAG_HEAD, "Lokio/Segment;", "value", "", "size", "()J", "setSize$okio", "(J)V", "buffer", "getBuffer", "()Lokio/Buffer;", "outputStream", "Ljava/io/OutputStream;", "emitCompleteSegments", "emit", "exhausted", "", "require", "", "byteCount", "request", "peek", "inputStream", "Ljava/io/InputStream;", "copyTo", "out", TypedValues.CycleType.S_WAVE_OFFSET, "writeTo", "readFrom", "input", "forever", "completeSegmentByteCount", "readByte", "", "get", "pos", "getByte", "readShort", "", "readInt", "", "readLong", "readShortLe", "readIntLe", "readLongLe", "readDecimalLong", "readHexadecimalUnsignedLong", "readByteString", "Lokio/ByteString;", "select", "options", "Lokio/Options;", ExifInterface.GPS_DIRECTION_TRUE, "", "Lokio/TypedOptions;", "(Lokio/TypedOptions;)Ljava/lang/Object;", "readFully", "sink", "readAll", "Lokio/Sink;", "readUtf8", "", "readString", "charset", "Ljava/nio/charset/Charset;", "readUtf8Line", "readUtf8LineStrict", "limit", "readUtf8CodePoint", "readByteArray", "", "read", "Ljava/nio/ByteBuffer;", "clear", "skip", "write", "byteString", "writeUtf8", TypedValues.Custom.S_STRING, "beginIndex", "endIndex", "writeUtf8CodePoint", "codePoint", "writeString", "source", "writeAll", "Lokio/Source;", "writeByte", "b", "writeShort", CmcdData.STREAMING_FORMAT_SS, "writeShortLe", "writeInt", CmcdData.OBJECT_TYPE_INIT_SEGMENT, "writeIntLe", "writeLong", "v", "writeLongLe", "writeDecimalLong", "writeHexadecimalUnsignedLong", "writableSegment", "minimumCapacity", "writableSegment$okio", "indexOf", "fromIndex", "toIndex", "bytes", "indexOfElement", "targetBytes", "rangeEquals", "bytesOffset", "flush", "isOpen", "close", "timeout", "Lokio/Timeout;", "md5", "sha1", "sha256", "sha512", "digest", "algorithm", "hmacSha1", "key", "hmacSha256", "hmacSha512", "hmac", "equals", "other", "hashCode", "toString", "copy", "clone", "snapshot", "readUnsafe", "Lokio/Buffer$UnsafeCursor;", "unsafeCursor", "readAndWriteUnsafe", FirebaseAnalytics.Param.INDEX, "-deprecated_getByte", "-deprecated_size", "UnsafeCursor", "okio"}, k = 1, mv = {2, 2, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class Buffer implements BufferedSource, BufferedSink, Cloneable, ByteChannel {
     public Segment head;
     private long size;
 
-    @Override // okio.BufferedSource, okio.BufferedSink
+    @Override
     public Buffer buffer() {
         return this;
     }
 
-    @Override // okio.Source, java.io.Closeable, java.lang.AutoCloseable
+    @Override
     public void close() {
     }
 
@@ -55,26 +52,26 @@ public final class Buffer implements BufferedSource, BufferedSink, Cloneable, By
         return copyTo$default(this, out, j, 0L, 4, (Object) null);
     }
 
-    @Override // okio.BufferedSink
+    @Override
     public Buffer emit() {
         return this;
     }
 
-    @Override // okio.BufferedSink
+    @Override
     public Buffer emitCompleteSegments() {
         return this;
     }
 
-    @Override // okio.BufferedSink, okio.Sink, java.io.Flushable
+    @Override
     public void flush() {
     }
 
-    @Override // okio.BufferedSource, okio.BufferedSink
+    @Override
     public Buffer getBuffer() {
         return this;
     }
 
-    @Override // java.nio.channels.Channel
+    @Override
     public boolean isOpen() {
         return true;
     }
@@ -100,23 +97,23 @@ public final class Buffer implements BufferedSource, BufferedSink, Cloneable, By
         this.size = j;
     }
 
-    @Override // okio.BufferedSink
+    @Override
     public OutputStream outputStream() {
-        return new OutputStream() { // from class: okio.Buffer$outputStream$1
-            @Override // java.io.OutputStream, java.io.Closeable, java.lang.AutoCloseable
+        return new OutputStream() {
+            @Override
             public void close() {
             }
 
-            @Override // java.io.OutputStream, java.io.Flushable
+            @Override
             public void flush() {
             }
 
-            @Override // java.io.OutputStream
+            @Override
             public void write(int i) {
                 Buffer.this.writeByte(i);
             }
 
-            @Override // java.io.OutputStream
+            @Override
             public void write(byte[] data, int i, int i2) {
                 Intrinsics.checkNotNullParameter(data, "data");
                 Buffer.this.write(data, i, i2);
@@ -128,50 +125,50 @@ public final class Buffer implements BufferedSource, BufferedSink, Cloneable, By
         };
     }
 
-    public static /* synthetic */ UnsafeCursor readUnsafe$default(Buffer buffer, UnsafeCursor unsafeCursor, int i, Object obj) {
+    public static UnsafeCursor readUnsafe$default(Buffer buffer, UnsafeCursor unsafeCursor, int i, Object obj) {
         if ((i & 1) != 0) {
             unsafeCursor = SegmentedByteString.getDEFAULT__new_UnsafeCursor();
         }
         return buffer.readUnsafe(unsafeCursor);
     }
 
-    public static /* synthetic */ UnsafeCursor readAndWriteUnsafe$default(Buffer buffer, UnsafeCursor unsafeCursor, int i, Object obj) {
+    public static UnsafeCursor readAndWriteUnsafe$default(Buffer buffer, UnsafeCursor unsafeCursor, int i, Object obj) {
         if ((i & 1) != 0) {
             unsafeCursor = SegmentedByteString.getDEFAULT__new_UnsafeCursor();
         }
         return buffer.readAndWriteUnsafe(unsafeCursor);
     }
 
-    @Override // okio.BufferedSource
+    @Override
     public boolean exhausted() {
         return this.size == 0;
     }
 
-    @Override // okio.BufferedSource
+    @Override
     public void require(long j) throws EOFException {
         if (this.size < j) {
             throw new EOFException();
         }
     }
 
-    @Override // okio.BufferedSource
+    @Override
     public boolean request(long j) {
         return this.size >= j;
     }
 
-    @Override // okio.BufferedSource
+    @Override
     public BufferedSource peek() {
         return Okio.buffer(new PeekSource(this));
     }
 
-    @Override // okio.BufferedSource
+    @Override
     public InputStream inputStream() {
-        return new InputStream() { // from class: okio.Buffer$inputStream$1
-            @Override // java.io.InputStream, java.io.Closeable, java.lang.AutoCloseable
+        return new InputStream() {
+            @Override
             public void close() {
             }
 
-            @Override // java.io.InputStream
+            @Override
             public int read() {
                 if (Buffer.this.size() > 0) {
                     return Buffer.this.readByte() & 255;
@@ -179,13 +176,13 @@ public final class Buffer implements BufferedSource, BufferedSink, Cloneable, By
                 return -1;
             }
 
-            @Override // java.io.InputStream
+            @Override
             public int read(byte[] sink, int i, int i2) {
                 Intrinsics.checkNotNullParameter(sink, "sink");
                 return Buffer.this.read(sink, i, i2);
             }
 
-            @Override // java.io.InputStream
+            @Override
             public int available() {
                 return (int) Math.min(Buffer.this.size(), (long) SieveCacheKt.NodeLinkMask);
             }
@@ -196,7 +193,7 @@ public final class Buffer implements BufferedSource, BufferedSink, Cloneable, By
         };
     }
 
-    public static /* synthetic */ Buffer copyTo$default(Buffer buffer, OutputStream outputStream, long j, long j2, int i, Object obj) throws IOException {
+    public static Buffer copyTo$default(Buffer buffer, OutputStream outputStream, long j, long j2, int i, Object obj) throws IOException {
         if ((i & 2) != 0) {
             j = 0;
         }
@@ -236,14 +233,14 @@ public final class Buffer implements BufferedSource, BufferedSink, Cloneable, By
         return this;
     }
 
-    public static /* synthetic */ Buffer copyTo$default(Buffer buffer, Buffer buffer2, long j, long j2, int i, Object obj) {
+    public static Buffer copyTo$default(Buffer buffer, Buffer buffer2, long j, long j2, int i, Object obj) {
         if ((i & 2) != 0) {
             j = 0;
         }
         return buffer.copyTo(buffer2, j, j2);
     }
 
-    public static /* synthetic */ Buffer copyTo$default(Buffer buffer, Buffer buffer2, long j, int i, Object obj) {
+    public static Buffer copyTo$default(Buffer buffer, Buffer buffer2, long j, int i, Object obj) {
         if ((i & 2) != 0) {
             j = 0;
         }
@@ -255,7 +252,7 @@ public final class Buffer implements BufferedSource, BufferedSink, Cloneable, By
         return copyTo(out, j, this.size - j);
     }
 
-    public static /* synthetic */ Buffer writeTo$default(Buffer buffer, OutputStream outputStream, long j, int i, Object obj) throws IOException {
+    public static Buffer writeTo$default(Buffer buffer, OutputStream outputStream, long j, int i, Object obj) throws IOException {
         if ((i & 2) != 0) {
             j = buffer.size;
         }
@@ -324,22 +321,22 @@ public final class Buffer implements BufferedSource, BufferedSink, Cloneable, By
         }
     }
 
-    @Override // okio.BufferedSource
+    @Override
     public short readShortLe() throws EOFException {
         return SegmentedByteString.reverseBytes(readShort());
     }
 
-    @Override // okio.BufferedSource
+    @Override
     public int readIntLe() throws EOFException {
         return SegmentedByteString.reverseBytes(readInt());
     }
 
-    @Override // okio.BufferedSource
+    @Override
     public long readLongLe() throws EOFException {
         return SegmentedByteString.reverseBytes(readLong());
     }
 
-    @Override // okio.BufferedSource
+    @Override
     public <T> T select(TypedOptions<T> options) {
         Intrinsics.checkNotNullParameter(options, "options");
         int select = select(options.getOptions$okio());
@@ -349,23 +346,23 @@ public final class Buffer implements BufferedSource, BufferedSink, Cloneable, By
         return options.get(select);
     }
 
-    @Override // okio.BufferedSource
+    @Override
     public String readUtf8() {
         return readString(this.size, Charsets.UTF_8);
     }
 
-    @Override // okio.BufferedSource
+    @Override
     public String readUtf8(long j) throws EOFException {
         return readString(j, Charsets.UTF_8);
     }
 
-    @Override // okio.BufferedSource
+    @Override
     public String readString(Charset charset) {
         Intrinsics.checkNotNullParameter(charset, "charset");
         return readString(this.size, charset);
     }
 
-    @Override // okio.BufferedSource
+    @Override
     public String readString(long j, Charset charset) throws EOFException {
         Intrinsics.checkNotNullParameter(charset, "charset");
         int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
@@ -394,12 +391,12 @@ public final class Buffer implements BufferedSource, BufferedSink, Cloneable, By
         throw new EOFException();
     }
 
-    @Override // okio.BufferedSource
+    @Override
     public String readUtf8LineStrict() throws EOFException {
         return readUtf8LineStrict(Long.MAX_VALUE);
     }
 
-    @Override // java.nio.channels.ReadableByteChannel
+    @Override
     public int read(ByteBuffer sink) throws IOException {
         Intrinsics.checkNotNullParameter(sink, "sink");
         Segment segment = this.head;
@@ -417,20 +414,20 @@ public final class Buffer implements BufferedSource, BufferedSink, Cloneable, By
         return min;
     }
 
-    @Override // okio.BufferedSink
+    @Override
     public Buffer writeUtf8(String string) {
         Intrinsics.checkNotNullParameter(string, "string");
         return writeUtf8(string, 0, string.length());
     }
 
-    @Override // okio.BufferedSink
+    @Override
     public Buffer writeString(String string, Charset charset) {
         Intrinsics.checkNotNullParameter(string, "string");
         Intrinsics.checkNotNullParameter(charset, "charset");
         return writeString(string, 0, string.length(), charset);
     }
 
-    @Override // okio.BufferedSink
+    @Override
     public Buffer writeString(String string, int i, int i2, Charset charset) {
         Intrinsics.checkNotNullParameter(string, "string");
         Intrinsics.checkNotNullParameter(charset, "charset");
@@ -453,7 +450,7 @@ public final class Buffer implements BufferedSource, BufferedSink, Cloneable, By
         throw new IllegalArgumentException(("beginIndex < 0: " + i).toString());
     }
 
-    @Override // java.nio.channels.WritableByteChannel
+    @Override
     public int write(ByteBuffer source) throws IOException {
         Intrinsics.checkNotNullParameter(source, "source");
         int remaining = source.remaining();
@@ -469,62 +466,62 @@ public final class Buffer implements BufferedSource, BufferedSink, Cloneable, By
         return remaining;
     }
 
-    @Override // okio.BufferedSink
+    @Override
     public Buffer writeShortLe(int i) {
         return writeShort((int) SegmentedByteString.reverseBytes((short) i));
     }
 
-    @Override // okio.BufferedSink
+    @Override
     public Buffer writeIntLe(int i) {
         return writeInt(SegmentedByteString.reverseBytes(i));
     }
 
-    @Override // okio.BufferedSink
+    @Override
     public Buffer writeLongLe(long j) {
         return writeLong(SegmentedByteString.reverseBytes(j));
     }
 
-    @Override // okio.BufferedSource
+    @Override
     public long indexOf(byte b) {
         return indexOf(b, 0L, Long.MAX_VALUE);
     }
 
-    @Override // okio.BufferedSource
+    @Override
     public long indexOf(byte b, long j) {
         return indexOf(b, j, Long.MAX_VALUE);
     }
 
-    @Override // okio.BufferedSource
+    @Override
     public long indexOf(ByteString bytes) throws IOException {
         Intrinsics.checkNotNullParameter(bytes, "bytes");
         return indexOf(bytes, 0L);
     }
 
-    @Override // okio.BufferedSource
+    @Override
     public long indexOf(ByteString bytes, long j) throws IOException {
         Intrinsics.checkNotNullParameter(bytes, "bytes");
         return indexOf(bytes, j, Long.MAX_VALUE);
     }
 
-    @Override // okio.BufferedSource
+    @Override
     public long indexOf(ByteString bytes, long j, long j2) throws IOException {
         Intrinsics.checkNotNullParameter(bytes, "bytes");
         return okio.internal.Buffer.commonIndexOf$default(this, bytes, j, j2, 0, 0, 24, null);
     }
 
-    @Override // okio.BufferedSource
+    @Override
     public long indexOfElement(ByteString targetBytes) {
         Intrinsics.checkNotNullParameter(targetBytes, "targetBytes");
         return indexOfElement(targetBytes, 0L);
     }
 
-    @Override // okio.BufferedSource
+    @Override
     public boolean rangeEquals(long j, ByteString bytes) {
         Intrinsics.checkNotNullParameter(bytes, "bytes");
         return rangeEquals(j, bytes, 0, bytes.size());
     }
 
-    @Override // okio.Source
+    @Override
     public Timeout timeout() {
         return Timeout.NONE;
     }
@@ -620,20 +617,16 @@ public final class Buffer implements BufferedSource, BufferedSink, Cloneable, By
     }
 
     @Deprecated(level = DeprecationLevel.ERROR, message = "moved to operator function", replaceWith = @ReplaceWith(expression = "this[index]", imports = {}))
-    /* renamed from: -deprecated_getByte  reason: not valid java name */
-    public final byte m11851deprecated_getByte(long j) {
+    public final byte m11852deprecated_getByte(long j) {
         return getByte(j);
     }
 
     @Deprecated(level = DeprecationLevel.ERROR, message = "moved to val", replaceWith = @ReplaceWith(expression = "size", imports = {}))
-    /* renamed from: -deprecated_size  reason: not valid java name */
-    public final long m11852deprecated_size() {
+    public final long m11853deprecated_size() {
         return this.size;
     }
 
-    /* compiled from: Buffer.kt */
     @Metadata(d1 = {"\u0000:\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\t\n\u0000\n\u0002\u0010\u0012\n\u0000\n\u0002\u0010\b\n\u0002\b\b\n\u0002\u0010\u0002\n\u0000\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0006\u0010\u0015\u001a\u00020\u0013J\u000e\u0010\u0016\u001a\u00020\u00132\u0006\u0010\u000e\u001a\u00020\u000fJ\u000e\u0010\u0017\u001a\u00020\u000f2\u0006\u0010\u0018\u001a\u00020\u000fJ\u000e\u0010\u0019\u001a\u00020\u000f2\u0006\u0010\u001a\u001a\u00020\u0013J\b\u0010\u001b\u001a\u00020\u001cH\u0016R\u0014\u0010\u0004\u001a\u0004\u0018\u00010\u00058\u0006@\u0006X\u0087\u000e¢\u0006\u0002\n\u0000R\u0012\u0010\u0006\u001a\u00020\u00078\u0006@\u0006X\u0087\u000e¢\u0006\u0002\n\u0000R\u001c\u0010\b\u001a\u0004\u0018\u00010\tX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\n\u0010\u000b\"\u0004\b\f\u0010\rR\u0012\u0010\u000e\u001a\u00020\u000f8\u0006@\u0006X\u0087\u000e¢\u0006\u0002\n\u0000R\u0014\u0010\u0010\u001a\u0004\u0018\u00010\u00118\u0006@\u0006X\u0087\u000e¢\u0006\u0002\n\u0000R\u0012\u0010\u0012\u001a\u00020\u00138\u0006@\u0006X\u0087\u000e¢\u0006\u0002\n\u0000R\u0012\u0010\u0014\u001a\u00020\u00138\u0006@\u0006X\u0087\u000e¢\u0006\u0002\n\u0000¨\u0006\u001d"}, d2 = {"Lokio/Buffer$UnsafeCursor;", "Ljava/io/Closeable;", "<init>", "()V", "buffer", "Lokio/Buffer;", "readWrite", "", "segment", "Lokio/Segment;", "getSegment$okio", "()Lokio/Segment;", "setSegment$okio", "(Lokio/Segment;)V", TypedValues.CycleType.S_WAVE_OFFSET, "", "data", "", TtmlNode.START, "", TtmlNode.END, "next", "seek", "resizeBuffer", "newSize", "expandBuffer", "minByteCount", "close", "", "okio"}, k = 1, mv = {2, 2, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class UnsafeCursor implements Closeable {
         public Buffer buffer;
         public byte[] data;
@@ -827,7 +820,7 @@ public final class Buffer implements BufferedSource, BufferedSink, Cloneable, By
             throw new IllegalArgumentException(("minByteCount <= 0: " + i).toString());
         }
 
-        @Override // java.io.Closeable, java.lang.AutoCloseable
+        @Override
         public void close() {
             if (this.buffer == null) {
                 throw new IllegalStateException("not attached to a buffer".toString());
@@ -894,7 +887,7 @@ public final class Buffer implements BufferedSource, BufferedSink, Cloneable, By
         return (segment2.limit >= 8192 || !segment2.owner) ? size : size - (segment2.limit - segment2.pos);
     }
 
-    @Override // okio.BufferedSource
+    @Override
     public byte readByte() throws EOFException {
         if (size() == 0) {
             throw new EOFException();
@@ -947,7 +940,7 @@ public final class Buffer implements BufferedSource, BufferedSink, Cloneable, By
         }
     }
 
-    @Override // okio.BufferedSource
+    @Override
     public short readShort() throws EOFException {
         if (size() < 2) {
             throw new EOFException();
@@ -973,7 +966,7 @@ public final class Buffer implements BufferedSource, BufferedSink, Cloneable, By
         return (short) i5;
     }
 
-    @Override // okio.BufferedSource
+    @Override
     public int readInt() throws EOFException {
         if (size() < 4) {
             throw new EOFException();
@@ -1000,7 +993,7 @@ public final class Buffer implements BufferedSource, BufferedSink, Cloneable, By
         return i6;
     }
 
-    @Override // okio.BufferedSource
+    @Override
     public long readLong() throws EOFException {
         if (size() < 8) {
             throw new EOFException();
@@ -1027,181 +1020,134 @@ public final class Buffer implements BufferedSource, BufferedSink, Cloneable, By
         return j2;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:39:0x00a0, code lost:
-        setSize$okio(size() - r1);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:40:0x00a9, code lost:
-        if (r2 == false) goto L58;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:41:0x00ab, code lost:
-        r14 = 2;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:42:0x00ad, code lost:
-        r14 = 1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:43:0x00ae, code lost:
-        if (r1 >= r14) goto L54;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:45:0x00b6, code lost:
-        if (size() == r17) goto L52;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:46:0x00b8, code lost:
-        if (r2 == false) goto L51;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:47:0x00ba, code lost:
-        r1 = "Expected a digit";
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:48:0x00bd, code lost:
-        r1 = "Expected a digit or '-'";
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:50:0x00e5, code lost:
-        throw new java.lang.NumberFormatException(r1 + " but was 0x" + okio.SegmentedByteString.toHexString(getByte(r17)));
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:52:0x00eb, code lost:
-        throw new java.io.EOFException();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:53:0x00ec, code lost:
-        if (r2 == false) goto L56;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:54:0x00ee, code lost:
-        return r8;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:56:0x00f0, code lost:
-        return -r8;
-     */
-    @Override // okio.BufferedSource
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public long readDecimalLong() throws EOFException {
-        long j;
-        byte b;
-        long j2 = 0;
-        if (size() == 0) {
-            throw new EOFException();
-        }
-        int i = 0;
-        boolean z = false;
-        long j3 = 0;
-        long j4 = -7;
-        boolean z2 = false;
-        loop0: while (true) {
-            Segment segment = this.head;
-            Intrinsics.checkNotNull(segment);
-            byte[] bArr = segment.data;
-            int i2 = segment.pos;
-            int i3 = segment.limit;
-            while (i2 < i3) {
-                b = bArr[i2];
-                if (b >= 48 && b <= 57) {
-                    int i4 = 48 - b;
-                    int i5 = (j3 > okio.internal.Buffer.OVERFLOW_ZONE ? 1 : (j3 == okio.internal.Buffer.OVERFLOW_ZONE ? 0 : -1));
-                    if (i5 < 0) {
-                        break loop0;
-                    }
-                    j = j2;
-                    if (i5 == 0 && i4 < j4) {
-                        break loop0;
-                    }
-                    j3 = (j3 * 10) + i4;
-                } else {
-                    j = j2;
-                    if (b != 45 || i != 0) {
-                        z2 = true;
-                        break;
-                    }
-                    j4--;
-                    z = true;
-                }
-                i2++;
-                i++;
-                j2 = j;
-            }
-            j = j2;
-            if (i2 == i3) {
-                this.head = segment.pop();
-                SegmentPool.recycle(segment);
-            } else {
-                segment.pos = i2;
-            }
-            if (z2 || this.head == null) {
-                break;
-            }
-            j2 = j;
-        }
-        Buffer writeByte = new Buffer().writeDecimalLong(j3).writeByte((int) b);
-        if (!z) {
-            writeByte.readByte();
-        }
-        throw new NumberFormatException("Number too large: " + writeByte.readUtf8());
+    public long readDecimalLong() throws java.io.EOFException {
+        /*
+            Method dump skipped, instructions count: 247
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: okio.Buffer.readDecimalLong():long");
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:32:0x0091  */
-    /* JADX WARN: Removed duplicated region for block: B:33:0x009b  */
-    /* JADX WARN: Removed duplicated region for block: B:35:0x009f  */
-    /* JADX WARN: Removed duplicated region for block: B:42:0x00a3 A[EDGE_INSN: B:42:0x00a3->B:37:0x00a3 ?: BREAK  , SYNTHETIC] */
-    @Override // okio.BufferedSource
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public long readHexadecimalUnsignedLong() throws EOFException {
-        int i;
-        if (size() == 0) {
-            throw new EOFException();
-        }
-        int i2 = 0;
-        boolean z = false;
-        long j = 0;
-        do {
-            Segment segment = this.head;
-            Intrinsics.checkNotNull(segment);
-            byte[] bArr = segment.data;
-            int i3 = segment.pos;
-            int i4 = segment.limit;
-            while (i3 < i4) {
-                byte b = bArr[i3];
-                if (b >= 48 && b <= 57) {
-                    i = b - 48;
-                } else if (b >= 97 && b <= 102) {
-                    i = b - 87;
-                } else if (b >= 65 && b <= 70) {
-                    i = b - 55;
-                } else if (i2 == 0) {
-                    throw new NumberFormatException("Expected leading [0-9a-fA-F] character but was 0x" + SegmentedByteString.toHexString(b));
-                } else {
-                    z = true;
-                    if (i3 != i4) {
-                        this.head = segment.pop();
-                        SegmentPool.recycle(segment);
-                    } else {
-                        segment.pos = i3;
-                    }
-                    if (!z) {
-                        break;
-                    }
-                }
-                if (((-1152921504606846976L) & j) != 0) {
-                    throw new NumberFormatException("Number too large: " + new Buffer().writeHexadecimalUnsignedLong(j).writeByte((int) b).readUtf8());
-                }
-                j = (j << 4) | i;
-                i3++;
-                i2++;
-            }
-            if (i3 != i4) {
-            }
-            if (!z) {
-            }
-        } while (this.head != null);
-        setSize$okio(size() - i2);
-        return j;
+    public long readHexadecimalUnsignedLong() throws java.io.EOFException {
+        /*
+            r14 = this;
+            long r0 = r14.size()
+            r2 = 0
+            int r0 = (r0 > r2 ? 1 : (r0 == r2 ? 0 : -1))
+            if (r0 == 0) goto Lad
+            r0 = 0
+            r1 = r0
+            r4 = r2
+        Ld:
+            okio.Segment r6 = r14.head
+            kotlin.jvm.internal.Intrinsics.checkNotNull(r6)
+            byte[] r7 = r6.data
+            int r8 = r6.pos
+            int r9 = r6.limit
+        L18:
+            if (r8 >= r9) goto L8f
+            r10 = r7[r8]
+            r11 = 48
+            if (r10 < r11) goto L27
+            r11 = 57
+            if (r10 > r11) goto L27
+            int r11 = r10 + (-48)
+            goto L3c
+        L27:
+            r11 = 97
+            if (r10 < r11) goto L32
+            r11 = 102(0x66, float:1.43E-43)
+            if (r10 > r11) goto L32
+            int r11 = r10 + (-87)
+            goto L3c
+        L32:
+            r11 = 65
+            if (r10 < r11) goto L72
+            r11 = 70
+            if (r10 > r11) goto L72
+            int r11 = r10 + (-55)
+        L3c:
+            r12 = -1152921504606846976(0xf000000000000000, double:-3.105036184601418E231)
+            long r12 = r12 & r4
+            int r12 = (r12 > r2 ? 1 : (r12 == r2 ? 0 : -1))
+            if (r12 != 0) goto L4c
+            r10 = 4
+            long r4 = r4 << r10
+            long r10 = (long) r11
+            long r4 = r4 | r10
+            int r8 = r8 + 1
+            int r0 = r0 + 1
+            goto L18
+        L4c:
+            okio.Buffer r14 = new okio.Buffer
+            r14.<init>()
+            okio.Buffer r14 = r14.writeHexadecimalUnsignedLong(r4)
+            okio.Buffer r14 = r14.writeByte(r10)
+            java.lang.NumberFormatException r0 = new java.lang.NumberFormatException
+            java.lang.StringBuilder r1 = new java.lang.StringBuilder
+            java.lang.String r2 = "Number too large: "
+            r1.<init>(r2)
+            java.lang.String r14 = r14.readUtf8()
+            java.lang.StringBuilder r14 = r1.append(r14)
+            java.lang.String r14 = r14.toString()
+            r0.<init>(r14)
+            throw r0
+        L72:
+            if (r0 == 0) goto L76
+            r1 = 1
+            goto L8f
+        L76:
+            java.lang.NumberFormatException r14 = new java.lang.NumberFormatException
+            java.lang.StringBuilder r0 = new java.lang.StringBuilder
+            java.lang.String r1 = "Expected leading [0-9a-fA-F] character but was 0x"
+            r0.<init>(r1)
+            java.lang.String r1 = okio.SegmentedByteString.toHexString(r10)
+            java.lang.StringBuilder r0 = r0.append(r1)
+            java.lang.String r0 = r0.toString()
+            r14.<init>(r0)
+            throw r14
+        L8f:
+            if (r8 != r9) goto L9b
+            okio.Segment r7 = r6.pop()
+            r14.head = r7
+            okio.SegmentPool.recycle(r6)
+            goto L9d
+        L9b:
+            r6.pos = r8
+        L9d:
+            if (r1 != 0) goto La3
+            okio.Segment r6 = r14.head
+            if (r6 != 0) goto Ld
+        La3:
+            long r1 = r14.size()
+            long r6 = (long) r0
+            long r1 = r1 - r6
+            r14.setSize$okio(r1)
+            return r4
+        Lad:
+            java.io.EOFException r14 = new java.io.EOFException
+            r14.<init>()
+            throw r14
+        */
+        throw new UnsupportedOperationException("Method not decompiled: okio.Buffer.readHexadecimalUnsignedLong():long");
     }
 
-    @Override // okio.BufferedSource
+    @Override
     public ByteString readByteString() {
         return readByteString(size());
     }
 
-    @Override // okio.BufferedSource
+    @Override
     public ByteString readByteString(long j) throws EOFException {
         if (j < 0 || j > SieveCacheKt.NodeLinkMask) {
             throw new IllegalArgumentException(("byteCount: " + j).toString());
@@ -1217,7 +1163,7 @@ public final class Buffer implements BufferedSource, BufferedSink, Cloneable, By
         throw new EOFException();
     }
 
-    @Override // okio.BufferedSource
+    @Override
     public int select(Options options) {
         Intrinsics.checkNotNullParameter(options, "options");
         int selectPrefix$default = okio.internal.Buffer.selectPrefix$default(this, options, false, 2, null);
@@ -1228,7 +1174,7 @@ public final class Buffer implements BufferedSource, BufferedSink, Cloneable, By
         return selectPrefix$default;
     }
 
-    @Override // okio.BufferedSource
+    @Override
     public void readFully(Buffer sink, long j) throws EOFException {
         Intrinsics.checkNotNullParameter(sink, "sink");
         if (size() < j) {
@@ -1239,7 +1185,7 @@ public final class Buffer implements BufferedSource, BufferedSink, Cloneable, By
         }
     }
 
-    @Override // okio.BufferedSource
+    @Override
     public long readAll(Sink sink) throws IOException {
         Intrinsics.checkNotNullParameter(sink, "sink");
         long size = size();
@@ -1249,7 +1195,7 @@ public final class Buffer implements BufferedSource, BufferedSink, Cloneable, By
         return size;
     }
 
-    @Override // okio.BufferedSource
+    @Override
     public String readUtf8Line() throws EOFException {
         long indexOf = indexOf((byte) 10);
         if (indexOf != -1) {
@@ -1261,7 +1207,7 @@ public final class Buffer implements BufferedSource, BufferedSink, Cloneable, By
         return null;
     }
 
-    @Override // okio.BufferedSource
+    @Override
     public String readUtf8LineStrict(long j) throws EOFException {
         if (j >= 0) {
             long j2 = j != Long.MAX_VALUE ? j + 1 : Long.MAX_VALUE;
@@ -1279,7 +1225,7 @@ public final class Buffer implements BufferedSource, BufferedSink, Cloneable, By
         throw new IllegalArgumentException(("limit < 0: " + j).toString());
     }
 
-    @Override // okio.BufferedSource
+    @Override
     public int readUtf8CodePoint() throws EOFException {
         int i;
         int i2;
@@ -1325,12 +1271,12 @@ public final class Buffer implements BufferedSource, BufferedSink, Cloneable, By
         return i > 1114111 ? Utf8.REPLACEMENT_CODE_POINT : ((55296 > i || i >= 57344) && i >= i3) ? i : Utf8.REPLACEMENT_CODE_POINT;
     }
 
-    @Override // okio.BufferedSource
+    @Override
     public byte[] readByteArray() {
         return readByteArray(size());
     }
 
-    @Override // okio.BufferedSource
+    @Override
     public byte[] readByteArray(long j) throws EOFException {
         if (j < 0 || j > SieveCacheKt.NodeLinkMask) {
             throw new IllegalArgumentException(("byteCount: " + j).toString());
@@ -1343,13 +1289,13 @@ public final class Buffer implements BufferedSource, BufferedSink, Cloneable, By
         return bArr;
     }
 
-    @Override // okio.BufferedSource
+    @Override
     public int read(byte[] sink) {
         Intrinsics.checkNotNullParameter(sink, "sink");
         return read(sink, 0, sink.length);
     }
 
-    @Override // okio.BufferedSource
+    @Override
     public void readFully(byte[] sink) throws EOFException {
         Intrinsics.checkNotNullParameter(sink, "sink");
         int i = 0;
@@ -1362,7 +1308,7 @@ public final class Buffer implements BufferedSource, BufferedSink, Cloneable, By
         }
     }
 
-    @Override // okio.BufferedSource
+    @Override
     public int read(byte[] sink, int i, int i2) {
         Intrinsics.checkNotNullParameter(sink, "sink");
         SegmentedByteString.checkOffsetAndCount(sink.length, i, i2);
@@ -1385,7 +1331,7 @@ public final class Buffer implements BufferedSource, BufferedSink, Cloneable, By
         skip(size());
     }
 
-    @Override // okio.BufferedSource
+    @Override
     public void skip(long j) throws EOFException {
         while (j > 0) {
             Segment segment = this.head;
@@ -1404,21 +1350,21 @@ public final class Buffer implements BufferedSource, BufferedSink, Cloneable, By
         }
     }
 
-    @Override // okio.BufferedSink
+    @Override
     public Buffer write(ByteString byteString) {
         Intrinsics.checkNotNullParameter(byteString, "byteString");
         byteString.write$okio(this, 0, byteString.size());
         return this;
     }
 
-    @Override // okio.BufferedSink
+    @Override
     public Buffer write(ByteString byteString, int i, int i2) {
         Intrinsics.checkNotNullParameter(byteString, "byteString");
         byteString.write$okio(this, i, i2);
         return this;
     }
 
-    @Override // okio.BufferedSink
+    @Override
     public Buffer writeUtf8(String string, int i, int i2) {
         char charAt;
         Intrinsics.checkNotNullParameter(string, "string");
@@ -1450,7 +1396,7 @@ public final class Buffer implements BufferedSource, BufferedSink, Cloneable, By
                     } else {
                         if (charAt2 < 2048) {
                             Segment writableSegment$okio2 = writableSegment$okio(2);
-                            writableSegment$okio2.data[writableSegment$okio2.limit] = (byte) ((charAt2 >> 6) | PsExtractor.AUDIO_STREAM);
+                            writableSegment$okio2.data[writableSegment$okio2.limit] = (byte) ((charAt2 >> 6) | 192);
                             writableSegment$okio2.data[writableSegment$okio2.limit + 1] = (byte) ((charAt2 & '?') | 128);
                             writableSegment$okio2.limit += 2;
                             setSize$okio(size() + 2);
@@ -1489,14 +1435,14 @@ public final class Buffer implements BufferedSource, BufferedSink, Cloneable, By
         throw new IllegalArgumentException(("beginIndex < 0: " + i).toString());
     }
 
-    @Override // okio.BufferedSink
+    @Override
     public Buffer writeUtf8CodePoint(int i) {
         if (i < 128) {
             writeByte(i);
             return this;
         } else if (i < 2048) {
             Segment writableSegment$okio = writableSegment$okio(2);
-            writableSegment$okio.data[writableSegment$okio.limit] = (byte) ((i >> 6) | PsExtractor.AUDIO_STREAM);
+            writableSegment$okio.data[writableSegment$okio.limit] = (byte) ((i >> 6) | 192);
             writableSegment$okio.data[writableSegment$okio.limit + 1] = (byte) ((i & 63) | 128);
             writableSegment$okio.limit += 2;
             setSize$okio(size() + 2);
@@ -1526,13 +1472,13 @@ public final class Buffer implements BufferedSource, BufferedSink, Cloneable, By
         }
     }
 
-    @Override // okio.BufferedSink
+    @Override
     public Buffer write(byte[] source) {
         Intrinsics.checkNotNullParameter(source, "source");
         return write(source, 0, source.length);
     }
 
-    @Override // okio.BufferedSink
+    @Override
     public Buffer write(byte[] source, int i, int i2) {
         Intrinsics.checkNotNullParameter(source, "source");
         long j = i2;
@@ -1550,7 +1496,7 @@ public final class Buffer implements BufferedSource, BufferedSink, Cloneable, By
         return this;
     }
 
-    @Override // okio.BufferedSink
+    @Override
     public long writeAll(Source source) throws IOException {
         Intrinsics.checkNotNullParameter(source, "source");
         long j = 0;
@@ -1563,7 +1509,7 @@ public final class Buffer implements BufferedSource, BufferedSink, Cloneable, By
         }
     }
 
-    @Override // okio.BufferedSink
+    @Override
     public Buffer write(Source source, long j) throws IOException {
         Intrinsics.checkNotNullParameter(source, "source");
         while (j > 0) {
@@ -1576,7 +1522,7 @@ public final class Buffer implements BufferedSource, BufferedSink, Cloneable, By
         return this;
     }
 
-    @Override // okio.BufferedSink
+    @Override
     public Buffer writeByte(int i) {
         Segment writableSegment$okio = writableSegment$okio(1);
         byte[] bArr = writableSegment$okio.data;
@@ -1587,7 +1533,7 @@ public final class Buffer implements BufferedSource, BufferedSink, Cloneable, By
         return this;
     }
 
-    @Override // okio.BufferedSink
+    @Override
     public Buffer writeShort(int i) {
         Segment writableSegment$okio = writableSegment$okio(2);
         byte[] bArr = writableSegment$okio.data;
@@ -1599,7 +1545,7 @@ public final class Buffer implements BufferedSource, BufferedSink, Cloneable, By
         return this;
     }
 
-    @Override // okio.BufferedSink
+    @Override
     public Buffer writeInt(int i) {
         Segment writableSegment$okio = writableSegment$okio(4);
         byte[] bArr = writableSegment$okio.data;
@@ -1613,7 +1559,7 @@ public final class Buffer implements BufferedSource, BufferedSink, Cloneable, By
         return this;
     }
 
-    @Override // okio.BufferedSink
+    @Override
     public Buffer writeLong(long j) {
         Segment writableSegment$okio = writableSegment$okio(8);
         byte[] bArr = writableSegment$okio.data;
@@ -1631,7 +1577,7 @@ public final class Buffer implements BufferedSource, BufferedSink, Cloneable, By
         return this;
     }
 
-    @Override // okio.BufferedSink
+    @Override
     public Buffer writeDecimalLong(long j) {
         boolean z;
         int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
@@ -1667,7 +1613,7 @@ public final class Buffer implements BufferedSource, BufferedSink, Cloneable, By
         return this;
     }
 
-    @Override // okio.BufferedSink
+    @Override
     public Buffer writeHexadecimalUnsignedLong(long j) {
         if (j == 0) {
             return writeByte(48);
@@ -1714,7 +1660,7 @@ public final class Buffer implements BufferedSource, BufferedSink, Cloneable, By
         return (segment2.limit + i > 8192 || !segment2.owner) ? segment2.push(SegmentPool.take()) : segment2;
     }
 
-    @Override // okio.Sink
+    @Override
     public void write(Buffer source, long j) {
         Segment segment;
         Segment segment2;
@@ -1771,7 +1717,7 @@ public final class Buffer implements BufferedSource, BufferedSink, Cloneable, By
         }
     }
 
-    @Override // okio.Source
+    @Override
     public long read(Buffer sink, long j) {
         Intrinsics.checkNotNullParameter(sink, "sink");
         if (j < 0) {
@@ -1787,7 +1733,7 @@ public final class Buffer implements BufferedSource, BufferedSink, Cloneable, By
         return j;
     }
 
-    @Override // okio.BufferedSource
+    @Override
     public long indexOf(byte b, long j, long j2) {
         Segment segment;
         int i;
@@ -1857,7 +1803,7 @@ public final class Buffer implements BufferedSource, BufferedSink, Cloneable, By
         return (i - segment.pos) + j3;
     }
 
-    @Override // okio.BufferedSource
+    @Override
     public long indexOfElement(ByteString targetBytes, long j) {
         int i;
         int i2;
@@ -1978,7 +1924,7 @@ public final class Buffer implements BufferedSource, BufferedSink, Cloneable, By
         return (i - i2) + j2;
     }
 
-    @Override // okio.BufferedSource
+    @Override
     public boolean rangeEquals(long j, ByteString bytes, int i, int i2) {
         Intrinsics.checkNotNullParameter(bytes, "bytes");
         return i2 >= 0 && j >= 0 && ((long) i2) + j <= size() && i >= 0 && i + i2 <= bytes.size() && (i2 == 0 || okio.internal.Buffer.commonIndexOf(this, bytes, j, j + 1, i, i2) != -1);
@@ -2110,6 +2056,6 @@ public final class Buffer implements BufferedSource, BufferedSink, Cloneable, By
             i5++;
             segment2 = segment2.next;
         }
-        return new C0772SegmentedByteString(bArr, iArr);
+        return new C0773SegmentedByteString(bArr, iArr);
     }
 }

@@ -4,15 +4,12 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-/* loaded from: classes5.dex */
 class FieldData implements Cloneable {
     private Extension<?, ?> cachedExtension;
     private List<UnknownFieldData> unknownFieldData;
     private Object value;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Multi-variable type inference failed */
-    public <T> FieldData(Extension<?, T> extension, T t) {
+    <T> FieldData(Extension<?, T> extension, T t) {
         this.cachedExtension = extension;
         this.value = t;
     }
@@ -23,13 +20,11 @@ class FieldData implements Cloneable {
         return bArr;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void addUnknownField(UnknownFieldData unknownFieldData) {
+    void addUnknownField(UnknownFieldData unknownFieldData) {
         this.unknownFieldData.add(unknownFieldData);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int computeSerializedSize() {
+    int computeSerializedSize() {
         Object obj = this.value;
         if (obj != null) {
             return this.cachedExtension.computeSerializedSize(obj);
@@ -107,9 +102,7 @@ class FieldData implements Cloneable {
         return list.size();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Multi-variable type inference failed */
-    public <T> T getValue(Extension<?, T> extension) {
+    <T> T getValue(Extension<?, T> extension) {
         if (this.value != null) {
             if (this.cachedExtension != extension) {
                 throw new IllegalStateException("Tried to getExtension with a differernt Extension.");
@@ -130,16 +123,13 @@ class FieldData implements Cloneable {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Multi-variable type inference failed */
-    public <T> void setValue(Extension<?, T> extension, T t) {
+    <T> void setValue(Extension<?, T> extension, T t) {
         this.cachedExtension = extension;
         this.value = t;
         this.unknownFieldData = null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
+    void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
         Object obj = this.value;
         if (obj != null) {
             this.cachedExtension.writeTo(obj, codedOutputByteBufferNano);
@@ -150,8 +140,7 @@ class FieldData implements Cloneable {
         }
     }
 
-    /* renamed from: clone */
-    public final FieldData m9967clone() {
+    public final FieldData m9968clone() {
         FieldData fieldData = new FieldData();
         try {
             fieldData.cachedExtension = this.cachedExtension;
@@ -164,7 +153,7 @@ class FieldData implements Cloneable {
             Object obj = this.value;
             if (obj != null) {
                 if (obj instanceof MessageNano) {
-                    fieldData.value = ((MessageNano) obj).mo9965clone();
+                    fieldData.value = ((MessageNano) obj).mo9966clone();
                     return fieldData;
                 } else if (obj instanceof byte[]) {
                     fieldData.value = ((byte[]) obj).clone();
@@ -199,7 +188,7 @@ class FieldData implements Cloneable {
                         MessageNano[] messageNanoArr2 = new MessageNano[messageNanoArr.length];
                         fieldData.value = messageNanoArr2;
                         while (i < messageNanoArr.length) {
-                            messageNanoArr2[i] = messageNanoArr[i].mo9965clone();
+                            messageNanoArr2[i] = messageNanoArr[i].mo9966clone();
                             i++;
                         }
                     }
@@ -211,8 +200,7 @@ class FieldData implements Cloneable {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public FieldData() {
+    FieldData() {
         this.unknownFieldData = new ArrayList();
     }
 }

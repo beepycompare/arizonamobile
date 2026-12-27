@@ -17,7 +17,6 @@ import java.util.concurrent.Callable;
 import org.reactivestreams.Publisher;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableBufferExactBoundary<T, U extends Collection<? super T>, B> extends AbstractFlowableWithUpstream<T, U> {
     final Publisher<B> boundary;
     final Callable<U> bufferSupplier;
@@ -28,12 +27,11 @@ public final class FlowableBufferExactBoundary<T, U extends Collection<? super T
         this.bufferSupplier = callable;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super U> subscriber) {
         this.source.subscribe((FlowableSubscriber) new BufferExactBoundarySubscriber(new SerializedSubscriber(subscriber), this.bufferSupplier, this.boundary));
     }
 
-    /* loaded from: classes5.dex */
     static final class BufferExactBoundarySubscriber<T, U extends Collection<? super T>, B> extends QueueDrainSubscriber<T, U, U> implements FlowableSubscriber<T>, Subscription, Disposable {
         final Publisher<B> boundary;
         U buffer;
@@ -41,9 +39,8 @@ public final class FlowableBufferExactBoundary<T, U extends Collection<? super T
         Disposable other;
         Subscription upstream;
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // io.reactivex.internal.subscribers.QueueDrainSubscriber, io.reactivex.internal.util.QueueDrain
-        public /* bridge */ /* synthetic */ boolean accept(Subscriber subscriber, Object obj) {
+        @Override
+        public boolean accept(Subscriber subscriber, Object obj) {
             return accept((Subscriber<? super Subscriber>) subscriber, (Subscriber) ((Collection) obj));
         }
 
@@ -53,7 +50,7 @@ public final class FlowableBufferExactBoundary<T, U extends Collection<? super T
             this.boundary = publisher;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
@@ -76,7 +73,7 @@ public final class FlowableBufferExactBoundary<T, U extends Collection<? super T
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             synchronized (this) {
                 U u = this.buffer;
@@ -87,13 +84,13 @@ public final class FlowableBufferExactBoundary<T, U extends Collection<? super T
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             cancel();
             this.downstream.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             synchronized (this) {
                 U u = this.buffer;
@@ -109,12 +106,12 @@ public final class FlowableBufferExactBoundary<T, U extends Collection<? super T
             }
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             requested(j);
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             if (this.cancelled) {
                 return;
@@ -145,12 +142,12 @@ public final class FlowableBufferExactBoundary<T, U extends Collection<? super T
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             cancel();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.cancelled;
         }
@@ -161,7 +158,6 @@ public final class FlowableBufferExactBoundary<T, U extends Collection<? super T
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class BufferBoundarySubscriber<T, U extends Collection<? super T>, B> extends DisposableSubscriber<B> {
         final BufferExactBoundarySubscriber<T, U, B> parent;
 
@@ -169,17 +165,17 @@ public final class FlowableBufferExactBoundary<T, U extends Collection<? super T
             this.parent = bufferExactBoundarySubscriber;
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(B b) {
             this.parent.next();
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             this.parent.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             this.parent.onComplete();
         }

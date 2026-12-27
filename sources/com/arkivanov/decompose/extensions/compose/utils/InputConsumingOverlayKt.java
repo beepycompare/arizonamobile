@@ -18,12 +18,9 @@ import kotlin.coroutines.jvm.internal.DebugMetadata;
 import kotlin.coroutines.jvm.internal.RestrictedSuspendLambda;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: InputConsumingOverlay.kt */
 @Metadata(d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u001a\u0015\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\u0001¢\u0006\u0002\u0010\u0004¨\u0006\u0005"}, d2 = {"InputConsumingOverlay", "", "modifier", "Landroidx/compose/ui/Modifier;", "(Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;I)V", "extensions-compose_release"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class InputConsumingOverlayKt {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit InputConsumingOverlay$lambda$1(Modifier modifier, int i, Composer composer, int i2) {
+    static final Unit InputConsumingOverlay$lambda$1(Modifier modifier, int i, Composer composer, int i2) {
         InputConsumingOverlay(modifier, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
@@ -45,45 +42,34 @@ public final class InputConsumingOverlayKt {
             startRestartGroup.startReplaceGroup(-1757309367);
             InputConsumingOverlayKt$InputConsumingOverlay$1$1 rememberedValue = startRestartGroup.rememberedValue();
             if (rememberedValue == Composer.Companion.getEmpty()) {
-                rememberedValue = new PointerInputEventHandler() { // from class: com.arkivanov.decompose.extensions.compose.utils.InputConsumingOverlayKt$InputConsumingOverlay$1$1
+                rememberedValue = new PointerInputEventHandler() {
 
-                    /* compiled from: InputConsumingOverlay.kt */
                     @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Landroidx/compose/ui/input/pointer/AwaitPointerEventScope;"}, k = 3, mv = {2, 1, 0}, xi = 48)
                     @DebugMetadata(c = "com.arkivanov.decompose.extensions.compose.utils.InputConsumingOverlayKt$InputConsumingOverlay$1$1$1", f = "InputConsumingOverlay.kt", i = {0}, l = {14}, m = "invokeSuspend", n = {"$this$awaitPointerEventScope"}, s = {"L$0"})
-                    /* renamed from: com.arkivanov.decompose.extensions.compose.utils.InputConsumingOverlayKt$InputConsumingOverlay$1$1$1  reason: invalid class name */
-                    /* loaded from: classes2.dex */
                     static final class AnonymousClass1 extends RestrictedSuspendLambda implements Function2<AwaitPointerEventScope, Continuation<? super Unit>, Object> {
-                        private /* synthetic */ Object L$0;
+                        private Object L$0;
                         int label;
 
                         AnonymousClass1(Continuation<? super AnonymousClass1> continuation) {
                             super(2, continuation);
                         }
 
-                        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+                        @Override
                         public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
                             AnonymousClass1 anonymousClass1 = new AnonymousClass1(continuation);
                             anonymousClass1.L$0 = obj;
                             return anonymousClass1;
                         }
 
-                        @Override // kotlin.jvm.functions.Function2
+                        @Override
                         public final Object invoke(AwaitPointerEventScope awaitPointerEventScope, Continuation<? super Unit> continuation) {
                             return ((AnonymousClass1) create(awaitPointerEventScope, continuation)).invokeSuspend(Unit.INSTANCE);
                         }
 
-                        /*  JADX ERROR: JadxOverflowException in pass: RegionMakerVisitor
-                            jadx.core.utils.exceptions.JadxOverflowException: Regions count limit reached
-                            	at jadx.core.utils.ErrorsCounter.addError(ErrorsCounter.java:56)
-                            	at jadx.core.utils.ErrorsCounter.error(ErrorsCounter.java:30)
-                            	at jadx.core.dex.attributes.nodes.NotificationAttrNode.addError(NotificationAttrNode.java:18)
-                            */
-                        /* JADX WARN: Removed duplicated region for block: B:11:0x0031 A[RETURN] */
-                        /* JADX WARN: Removed duplicated region for block: B:15:0x0044 A[LOOP:0: B:13:0x003e->B:15:0x0044, LOOP_END] */
-                        /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:10:0x002f -> B:12:0x0032). Please submit an issue!!! */
-                        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+                        @Override
                         /*
                             Code decompiled incorrectly, please refer to instructions dump.
+                            To view partially-correct add '--show-bad-code' argument
                         */
                         public final java.lang.Object invokeSuspend(java.lang.Object r5) {
                             /*
@@ -133,7 +119,7 @@ public final class InputConsumingOverlayKt {
                         }
                     }
 
-                    @Override // androidx.compose.ui.input.pointer.PointerInputEventHandler
+                    @Override
                     public final Object invoke(PointerInputScope pointerInputScope, Continuation<? super Unit> continuation) {
                         Object awaitPointerEventScope = pointerInputScope.awaitPointerEventScope(new AnonymousClass1(null), continuation);
                         return awaitPointerEventScope == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? awaitPointerEventScope : Unit.INSTANCE;
@@ -151,8 +137,8 @@ public final class InputConsumingOverlayKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: com.arkivanov.decompose.extensions.compose.utils.InputConsumingOverlayKt$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return InputConsumingOverlayKt.InputConsumingOverlay$lambda$1(Modifier.this, i, (Composer) obj, ((Integer) obj2).intValue());
                 }

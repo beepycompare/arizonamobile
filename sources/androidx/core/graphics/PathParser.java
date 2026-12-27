@@ -6,7 +6,6 @@ import androidx.appcompat.app.AppCompatDelegate;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
 import java.util.ArrayList;
-/* loaded from: classes2.dex */
 public final class PathParser {
     private static final String LOGTAG = "PathParser";
 
@@ -98,9 +97,7 @@ public final class PathParser {
         arrayList.add(new PathDataNode(c, fArr));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class ExtractFloatResult {
+    private static class ExtractFloatResult {
         int mEndPosition;
         boolean mEndWithNegOrDot;
 
@@ -133,57 +130,70 @@ public final class PathParser {
         }
     }
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x003a A[LOOP:0: B:3:0x0007->B:24:0x003a, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:28:0x003d A[SYNTHETIC] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private static void extract(String str, int i, ExtractFloatResult extractFloatResult) {
-        extractFloatResult.mEndWithNegOrDot = false;
-        boolean z = false;
-        boolean z2 = false;
-        boolean z3 = false;
-        for (int i2 = i; i2 < str.length(); i2++) {
-            char charAt = str.charAt(i2);
-            if (charAt != ' ') {
-                if (charAt != 'E' && charAt != 'e') {
-                    switch (charAt) {
-                        case ',':
-                            break;
-                        case '-':
-                            if (i2 != i && !z) {
-                                extractFloatResult.mEndWithNegOrDot = true;
-                                break;
-                            }
-                            z = false;
-                            break;
-                        case '.':
-                            if (z2) {
-                                extractFloatResult.mEndWithNegOrDot = true;
-                                break;
-                            } else {
-                                z = false;
-                                z2 = true;
-                                break;
-                            }
-                        default:
-                            z = false;
-                            break;
-                    }
-                } else {
-                    z = true;
-                }
-                if (!z3) {
-                    extractFloatResult.mEndPosition = i2;
-                }
+    private static void extract(java.lang.String r8, int r9, androidx.core.graphics.PathParser.ExtractFloatResult r10) {
+        /*
+            r0 = 0
+            r10.mEndWithNegOrDot = r0
+            r1 = r9
+            r2 = r0
+            r3 = r2
+            r4 = r3
+        L7:
+            int r5 = r8.length()
+            if (r1 >= r5) goto L3d
+            char r5 = r8.charAt(r1)
+            r6 = 32
+            r7 = 1
+            if (r5 == r6) goto L35
+            r6 = 69
+            if (r5 == r6) goto L33
+            r6 = 101(0x65, float:1.42E-43)
+            if (r5 == r6) goto L33
+            switch(r5) {
+                case 44: goto L35;
+                case 45: goto L2a;
+                case 46: goto L22;
+                default: goto L21;
             }
-            z = false;
-            z3 = true;
-            if (!z3) {
-            }
-        }
-        extractFloatResult.mEndPosition = i2;
+        L21:
+            goto L31
+        L22:
+            if (r3 != 0) goto L27
+            r2 = r0
+            r3 = r7
+            goto L37
+        L27:
+            r10.mEndWithNegOrDot = r7
+            goto L35
+        L2a:
+            if (r1 == r9) goto L31
+            if (r2 != 0) goto L31
+            r10.mEndWithNegOrDot = r7
+            goto L35
+        L31:
+            r2 = r0
+            goto L37
+        L33:
+            r2 = r7
+            goto L37
+        L35:
+            r2 = r0
+            r4 = r7
+        L37:
+            if (r4 == 0) goto L3a
+            goto L3d
+        L3a:
+            int r1 = r1 + 1
+            goto L7
+        L3d:
+            r10.mEndPosition = r1
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.core.graphics.PathParser.extract(java.lang.String, int, androidx.core.graphics.PathParser$ExtractFloatResult):void");
     }
 
     public static void interpolatePathDataNodes(PathDataNode[] pathDataNodeArr, float f, PathDataNode[] pathDataNodeArr2, PathDataNode[] pathDataNodeArr3) {
@@ -215,7 +225,6 @@ public final class PathParser {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static class PathDataNode {
         private final float[] mParams;
         private char mType;
@@ -257,8 +266,6 @@ public final class PathParser {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
-        /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
         public static void addCommand(Path path, float[] fArr, char c, char c2, float[] fArr2) {
             int i;
             int i2;
@@ -297,7 +304,7 @@ public final class PathParser {
             float f21 = fArr[4];
             float f22 = fArr[5];
             switch (c2) {
-                case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_HEIGHT /* 65 */:
+                case ConstraintLayout.LayoutParams.Table.LAYOUT_CONSTRAINT_HEIGHT:
                 case 'a':
                     i = 7;
                     i2 = i;
@@ -316,8 +323,8 @@ public final class PathParser {
                 case 'L':
                 case 'M':
                 case 'T':
-                case AppCompatDelegate.FEATURE_SUPPORT_ACTION_BAR /* 108 */:
-                case AppCompatDelegate.FEATURE_SUPPORT_ACTION_BAR_OVERLAY /* 109 */:
+                case AppCompatDelegate.FEATURE_SUPPORT_ACTION_BAR:
+                case AppCompatDelegate.FEATURE_SUPPORT_ACTION_BAR_OVERLAY:
                 case 't':
                 default:
                     i2 = 2;

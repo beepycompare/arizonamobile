@@ -21,7 +21,6 @@ import com.google.firebase.remoteconfig.ConfigUpdateListener;
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
 import com.google.firebase.remoteconfig.FirebaseRemoteConfigClientException;
 import com.google.firebase.remoteconfig.FirebaseRemoteConfigException;
-import com.google.firebase.remoteconfig.FirebaseRemoteConfigServerException;
 import com.google.firebase.remoteconfig.RemoteConfigConstants;
 import java.io.BufferedOutputStream;
 import java.io.BufferedReader;
@@ -40,7 +39,6 @@ import java.util.concurrent.TimeUnit;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.json.JSONObject;
-/* loaded from: classes5.dex */
 public class ConfigRealtimeHttpClient {
     private static final String API_KEY_HEADER = "X-Goog-Api-Key";
     static final int[] BACKOFF_TIME_DURATIONS_IN_MINUTES = {2, 4, 8, 16, 32, 64, 128, 256};
@@ -142,7 +140,6 @@ public class ConfigRealtimeHttpClient {
         bufferedOutputStream.close();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public synchronized void propagateErrors(FirebaseRemoteConfigException firebaseRemoteConfigException) {
         for (ConfigUpdateListener configUpdateListener : this.listeners) {
             configUpdateListener.onError(firebaseRemoteConfigException);
@@ -172,7 +169,6 @@ public class ConfigRealtimeHttpClient {
         return (millis / 2) + this.random.nextInt((int) millis);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public synchronized void enableBackoff() {
         this.isRealtimeDisabled = true;
     }
@@ -201,17 +197,15 @@ public class ConfigRealtimeHttpClient {
     public Task<HttpURLConnection> createRealtimeConnection() {
         final Task<InstallationTokenResult> token = this.firebaseInstallations.getToken(false);
         final Task<String> id = this.firebaseInstallations.getId();
-        return Tasks.whenAllComplete(token, id).continueWithTask(this.scheduledExecutorService, new Continuation() { // from class: com.google.firebase.remoteconfig.internal.ConfigRealtimeHttpClient$$ExternalSyntheticLambda0
-            @Override // com.google.android.gms.tasks.Continuation
+        return Tasks.whenAllComplete(token, id).continueWithTask(this.scheduledExecutorService, new Continuation() {
+            @Override
             public final Object then(Task task) {
-                return ConfigRealtimeHttpClient.this.m9817xad28ecdf(token, id, task);
+                return ConfigRealtimeHttpClient.this.m9818xad28ecdf(token, id, task);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$createRealtimeConnection$0$com-google-firebase-remoteconfig-internal-ConfigRealtimeHttpClient  reason: not valid java name */
-    public /* synthetic */ Task m9817xad28ecdf(Task task, Task task2, Task task3) throws Exception {
+    Task m9818xad28ecdf(Task task, Task task2, Task task3) throws Exception {
         if (!task.isSuccessful()) {
             return Tasks.forException(new FirebaseRemoteConfigClientException("Firebase Installations failed to get installation auth token for config update listener connection.", task.getException()));
         }
@@ -240,8 +234,8 @@ public class ConfigRealtimeHttpClient {
             int i = this.httpRetriesRemaining;
             if (i > 0) {
                 this.httpRetriesRemaining = i - 1;
-                this.scheduledExecutorService.schedule(new Runnable() { // from class: com.google.firebase.remoteconfig.internal.ConfigRealtimeHttpClient.1
-                    @Override // java.lang.Runnable
+                this.scheduledExecutorService.schedule(new Runnable() {
+                    @Override
                     public void run() {
                         ConfigRealtimeHttpClient.this.beginRealtimeHttpStream();
                     }
@@ -284,12 +278,12 @@ public class ConfigRealtimeHttpClient {
     }
 
     public synchronized ConfigAutoFetch startAutoFetch(HttpURLConnection httpURLConnection) {
-        return new ConfigAutoFetch(httpURLConnection, this.configFetchHandler, this.activatedCache, this.listeners, new ConfigUpdateListener() { // from class: com.google.firebase.remoteconfig.internal.ConfigRealtimeHttpClient.2
-            @Override // com.google.firebase.remoteconfig.ConfigUpdateListener
+        return new ConfigAutoFetch(httpURLConnection, this.configFetchHandler, this.activatedCache, this.listeners, new ConfigUpdateListener() {
+            @Override
             public void onUpdate(ConfigUpdate configUpdate) {
             }
 
-            @Override // com.google.firebase.remoteconfig.ConfigUpdateListener
+            @Override
             public void onError(FirebaseRemoteConfigException firebaseRemoteConfigException) {
                 ConfigRealtimeHttpClient.this.enableBackoff();
                 ConfigRealtimeHttpClient.this.propagateErrors(firebaseRemoteConfigException);
@@ -323,190 +317,25 @@ public class ConfigRealtimeHttpClient {
                 return;
             }
             final Task<HttpURLConnection> createRealtimeConnection = createRealtimeConnection();
-            Tasks.whenAllComplete(createRealtimeConnection).continueWith(this.scheduledExecutorService, new Continuation() { // from class: com.google.firebase.remoteconfig.internal.ConfigRealtimeHttpClient$$ExternalSyntheticLambda1
-                @Override // com.google.android.gms.tasks.Continuation
+            Tasks.whenAllComplete(createRealtimeConnection).continueWith(this.scheduledExecutorService, new Continuation() {
+                @Override
                 public final Object then(Task task) {
-                    return ConfigRealtimeHttpClient.this.m9816x5fb1dc1(createRealtimeConnection, task);
+                    return ConfigRealtimeHttpClient.this.m9817x5fb1dc1(createRealtimeConnection, task);
                 }
             });
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:49:0x00cf A[Catch: all -> 0x0139, TryCatch #5 {all -> 0x0139, blocks: (B:8:0x002b, B:10:0x0031, B:47:0x00cb, B:49:0x00cf, B:50:0x00d3), top: B:89:0x0009 }] */
-    /* JADX WARN: Removed duplicated region for block: B:50:0x00d3 A[Catch: all -> 0x0139, TRY_LEAVE, TryCatch #5 {all -> 0x0139, blocks: (B:8:0x002b, B:10:0x0031, B:47:0x00cb, B:49:0x00cf, B:50:0x00d3), top: B:89:0x0009 }] */
-    /* JADX WARN: Removed duplicated region for block: B:59:0x00f4  */
-    /* JADX WARN: Removed duplicated region for block: B:66:0x0119  */
-    /* JADX WARN: Type inference failed for: r11v0, types: [com.google.firebase.remoteconfig.internal.ConfigRealtimeHttpClient] */
-    /* JADX WARN: Type inference failed for: r12v0, types: [com.google.android.gms.tasks.Task] */
-    /* JADX WARN: Type inference failed for: r12v17, types: [java.io.InputStream] */
-    /* JADX WARN: Type inference failed for: r12v2 */
-    /* JADX WARN: Type inference failed for: r12v3 */
-    /* JADX WARN: Type inference failed for: r12v32, types: [java.io.InputStream] */
-    /* JADX WARN: Type inference failed for: r12v4 */
-    /* JADX WARN: Type inference failed for: r12v44 */
-    /* JADX WARN: Type inference failed for: r12v5, types: [java.io.InputStream] */
-    /* JADX WARN: Type inference failed for: r6v1 */
-    /* JADX WARN: Type inference failed for: r6v10, types: [java.lang.Object, java.lang.Integer] */
-    /* JADX WARN: Type inference failed for: r6v3, types: [java.lang.Object, java.lang.Integer] */
-    /* JADX WARN: Type inference failed for: r6v7 */
-    /* renamed from: lambda$beginRealtimeHttpStream$1$com-google-firebase-remoteconfig-internal-ConfigRealtimeHttpClient  reason: not valid java name */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public /* synthetic */ Task m9816x5fb1dc1(Task task, Task task2) throws Exception {
-        InputStream inputStream;
-        Integer num;
-        Throwable th;
-        ?? r6;
-        FirebaseRemoteConfigServerException firebaseRemoteConfigServerException;
-        boolean z = true;
-        try {
-            try {
-            } catch (Throwable th2) {
-                th = th2;
-            }
-        } catch (IOException e) {
-            e = e;
-            task = 0;
-            inputStream = null;
-        } catch (Throwable th3) {
-            inputStream = null;
-            num = null;
-            th = th3;
-            task = 0;
-        }
-        if (task.isSuccessful()) {
-            HttpURLConnection httpURLConnection = (HttpURLConnection) task.getResult();
-            this.httpURLConnection = httpURLConnection;
-            task = httpURLConnection.getInputStream();
-            try {
-                inputStream = this.httpURLConnection.getErrorStream();
-                try {
-                    r6 = Integer.valueOf(this.httpURLConnection.getResponseCode());
-                    try {
-                        if (r6.intValue() == 200) {
-                            resetRetryCount();
-                            this.sharedPrefsClient.resetRealtimeBackoff();
-                            ConfigAutoFetch startAutoFetch = startAutoFetch(this.httpURLConnection);
-                            this.configAutoFetch = startAutoFetch;
-                            startAutoFetch.listenForNotifications();
-                        }
-                        closeRealtimeHttpConnection(task, inputStream);
-                        setIsHttpConnectionRunning(false);
-                        if (this.isInBackground || (r6 != 0 && !isStatusCodeRetryable(r6.intValue()))) {
-                            z = false;
-                        }
-                        if (z) {
-                            updateBackoffMetadataWithLastFailedStreamConnectionTime(new Date(this.clock.currentTimeMillis()));
-                        }
-                    } catch (IOException e2) {
-                        e = e2;
-                        if (this.isInBackground) {
-                            Log.d(FirebaseRemoteConfig.TAG, "Exception connecting to real-time RC backend. Retrying the connection...", e);
-                        } else {
-                            resetRetryCount();
-                        }
-                        closeRealtimeHttpConnection(task, inputStream);
-                        setIsHttpConnectionRunning(false);
-                        if (!this.isInBackground || (r6 != 0 && !isStatusCodeRetryable(r6.intValue()))) {
-                            z = false;
-                        }
-                        if (z) {
-                            updateBackoffMetadataWithLastFailedStreamConnectionTime(new Date(this.clock.currentTimeMillis()));
-                        }
-                        if (!z && r6.intValue() != 200) {
-                            String format = String.format("Unable to connect to the server. Try again in a few minutes. HTTP status code: %d", r6);
-                            if (r6.intValue() == 403) {
-                                format = parseForbiddenErrorResponseMessage(this.httpURLConnection.getErrorStream());
-                            }
-                            firebaseRemoteConfigServerException = new FirebaseRemoteConfigServerException(r6.intValue(), format, FirebaseRemoteConfigException.Code.CONFIG_UPDATE_STREAM_ERROR);
-                            propagateErrors(firebaseRemoteConfigServerException);
-                            this.httpURLConnection = null;
-                            this.configAutoFetch = null;
-                            return Tasks.forResult(null);
-                        }
-                        retryHttpConnectionWhenBackoffEnds();
-                        this.httpURLConnection = null;
-                        this.configAutoFetch = null;
-                        return Tasks.forResult(null);
-                    }
-                } catch (IOException e3) {
-                    e = e3;
-                    r6 = 0;
-                } catch (Throwable th4) {
-                    num = null;
-                    th = th4;
-                    closeRealtimeHttpConnection(task, inputStream);
-                    setIsHttpConnectionRunning(false);
-                    if (this.isInBackground || (num != null && !isStatusCodeRetryable(num.intValue()))) {
-                        z = false;
-                    }
-                    if (z) {
-                        updateBackoffMetadataWithLastFailedStreamConnectionTime(new Date(this.clock.currentTimeMillis()));
-                    }
-                    if (z || num.intValue() == 200) {
-                        retryHttpConnectionWhenBackoffEnds();
-                    } else {
-                        String format2 = String.format("Unable to connect to the server. Try again in a few minutes. HTTP status code: %d", num);
-                        if (num.intValue() == 403) {
-                            format2 = parseForbiddenErrorResponseMessage(this.httpURLConnection.getErrorStream());
-                        }
-                        propagateErrors(new FirebaseRemoteConfigServerException(num.intValue(), format2, FirebaseRemoteConfigException.Code.CONFIG_UPDATE_STREAM_ERROR));
-                    }
-                    throw th;
-                }
-            } catch (IOException e4) {
-                e = e4;
-                inputStream = null;
-                task = task;
-                r6 = inputStream;
-                if (this.isInBackground) {
-                }
-                closeRealtimeHttpConnection(task, inputStream);
-                setIsHttpConnectionRunning(false);
-                if (!this.isInBackground) {
-                }
-                z = false;
-                if (z) {
-                }
-                if (!z) {
-                    String format3 = String.format("Unable to connect to the server. Try again in a few minutes. HTTP status code: %d", r6);
-                    if (r6.intValue() == 403) {
-                    }
-                    firebaseRemoteConfigServerException = new FirebaseRemoteConfigServerException(r6.intValue(), format3, FirebaseRemoteConfigException.Code.CONFIG_UPDATE_STREAM_ERROR);
-                    propagateErrors(firebaseRemoteConfigServerException);
-                    this.httpURLConnection = null;
-                    this.configAutoFetch = null;
-                    return Tasks.forResult(null);
-                }
-                retryHttpConnectionWhenBackoffEnds();
-                this.httpURLConnection = null;
-                this.configAutoFetch = null;
-                return Tasks.forResult(null);
-            } catch (Throwable th5) {
-                num = null;
-                th = th5;
-                inputStream = null;
-            }
-            if (!z && r6.intValue() != 200) {
-                String format4 = String.format("Unable to connect to the server. Try again in a few minutes. HTTP status code: %d", r6);
-                if (r6.intValue() == 403) {
-                    format4 = parseForbiddenErrorResponseMessage(this.httpURLConnection.getErrorStream());
-                }
-                firebaseRemoteConfigServerException = new FirebaseRemoteConfigServerException(r6.intValue(), format4, FirebaseRemoteConfigException.Code.CONFIG_UPDATE_STREAM_ERROR);
-                propagateErrors(firebaseRemoteConfigServerException);
-                this.httpURLConnection = null;
-                this.configAutoFetch = null;
-                return Tasks.forResult(null);
-            }
-            retryHttpConnectionWhenBackoffEnds();
-            this.httpURLConnection = null;
-            this.configAutoFetch = null;
-            return Tasks.forResult(null);
-        }
-        throw new IOException(task.getException());
+    com.google.android.gms.tasks.Task m9817x5fb1dc1(com.google.android.gms.tasks.Task r12, com.google.android.gms.tasks.Task r13) throws java.lang.Exception {
+        /*
+            Method dump skipped, instructions count: 405
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.firebase.remoteconfig.internal.ConfigRealtimeHttpClient.m9817x5fb1dc1(com.google.android.gms.tasks.Task, com.google.android.gms.tasks.Task):com.google.android.gms.tasks.Task");
     }
 
     private void closeHttpConnectionInputStream(InputStream inputStream) {

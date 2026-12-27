@@ -8,7 +8,6 @@ import io.reactivex.disposables.Disposable;
 import io.reactivex.internal.disposables.DisposableHelper;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.NoSuchElementException;
-/* loaded from: classes5.dex */
 public final class ObservableSingleSingle<T> extends Single<T> {
     final T defaultValue;
     final ObservableSource<? extends T> source;
@@ -18,12 +17,11 @@ public final class ObservableSingleSingle<T> extends Single<T> {
         this.defaultValue = t;
     }
 
-    @Override // io.reactivex.Single
+    @Override
     public void subscribeActual(SingleObserver<? super T> singleObserver) {
         this.source.subscribe(new SingleElementObserver(singleObserver, this.defaultValue));
     }
 
-    /* loaded from: classes5.dex */
     static final class SingleElementObserver<T> implements Observer<T>, Disposable {
         final T defaultValue;
         boolean done;
@@ -36,7 +34,7 @@ public final class ObservableSingleSingle<T> extends Single<T> {
             this.defaultValue = t;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -44,17 +42,17 @@ public final class ObservableSingleSingle<T> extends Single<T> {
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.upstream.dispose();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.upstream.isDisposed();
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             if (this.done) {
                 return;
@@ -68,7 +66,7 @@ public final class ObservableSingleSingle<T> extends Single<T> {
             this.value = t;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             if (this.done) {
                 RxJavaPlugins.onError(th);
@@ -78,7 +76,7 @@ public final class ObservableSingleSingle<T> extends Single<T> {
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;

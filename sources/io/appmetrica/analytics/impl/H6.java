@@ -3,14 +3,11 @@ package io.appmetrica.analytics.impl;
 import io.appmetrica.analytics.coreapi.internal.crypto.CryptoProvider;
 import io.appmetrica.analytics.coreapi.internal.crypto.Encrypter;
 import io.appmetrica.analytics.coreutils.internal.encryption.AESRSAEncrypter;
-/* loaded from: classes5.dex */
 public final class H6 implements CryptoProvider {
+    public final AESRSAEncrypter f577a = new AESRSAEncrypter();
 
-    /* renamed from: a  reason: collision with root package name */
-    public final AESRSAEncrypter f578a = new AESRSAEncrypter();
-
-    @Override // io.appmetrica.analytics.coreapi.internal.crypto.CryptoProvider
+    @Override
     public final Encrypter getAesRsaEncrypter() {
-        return this.f578a;
+        return this.f577a;
     }
 }

@@ -4,10 +4,8 @@ import android.util.SparseArray;
 import android.util.SparseIntArray;
 import java.util.ArrayList;
 import java.util.List;
-/* loaded from: classes3.dex */
 interface ViewTypeStorage {
 
-    /* loaded from: classes3.dex */
     public interface ViewTypeLookup {
         void dispose();
 
@@ -20,11 +18,10 @@ interface ViewTypeStorage {
 
     NestedAdapterWrapper getWrapperForGlobalType(int i);
 
-    /* loaded from: classes3.dex */
     public static class SharedIdRangeViewTypeStorage implements ViewTypeStorage {
         SparseArray<List<NestedAdapterWrapper>> mGlobalTypeToWrapper = new SparseArray<>();
 
-        @Override // androidx.recyclerview.widget.ViewTypeStorage
+        @Override
         public NestedAdapterWrapper getWrapperForGlobalType(int i) {
             List<NestedAdapterWrapper> list = this.mGlobalTypeToWrapper.get(i);
             if (list == null || list.isEmpty()) {
@@ -33,7 +30,7 @@ interface ViewTypeStorage {
             return list.get(0);
         }
 
-        @Override // androidx.recyclerview.widget.ViewTypeStorage
+        @Override
         public ViewTypeLookup createViewTypeWrapper(NestedAdapterWrapper nestedAdapterWrapper) {
             return new WrapperViewTypeLookup(nestedAdapterWrapper);
         }
@@ -47,11 +44,10 @@ interface ViewTypeStorage {
             }
         }
 
-        /* loaded from: classes3.dex */
         class WrapperViewTypeLookup implements ViewTypeLookup {
             final NestedAdapterWrapper mWrapper;
 
-            @Override // androidx.recyclerview.widget.ViewTypeStorage.ViewTypeLookup
+            @Override
             public int globalToLocal(int i) {
                 return i;
             }
@@ -60,7 +56,7 @@ interface ViewTypeStorage {
                 this.mWrapper = nestedAdapterWrapper;
             }
 
-            @Override // androidx.recyclerview.widget.ViewTypeStorage.ViewTypeLookup
+            @Override
             public int localToGlobal(int i) {
                 List<NestedAdapterWrapper> list = SharedIdRangeViewTypeStorage.this.mGlobalTypeToWrapper.get(i);
                 if (list == null) {
@@ -73,14 +69,13 @@ interface ViewTypeStorage {
                 return i;
             }
 
-            @Override // androidx.recyclerview.widget.ViewTypeStorage.ViewTypeLookup
+            @Override
             public void dispose() {
                 SharedIdRangeViewTypeStorage.this.removeWrapper(this.mWrapper);
             }
         }
     }
 
-    /* loaded from: classes3.dex */
     public static class IsolatedViewTypeStorage implements ViewTypeStorage {
         SparseArray<NestedAdapterWrapper> mGlobalTypeToWrapper = new SparseArray<>();
         int mNextViewType = 0;
@@ -92,7 +87,7 @@ interface ViewTypeStorage {
             return i;
         }
 
-        @Override // androidx.recyclerview.widget.ViewTypeStorage
+        @Override
         public NestedAdapterWrapper getWrapperForGlobalType(int i) {
             NestedAdapterWrapper nestedAdapterWrapper = this.mGlobalTypeToWrapper.get(i);
             if (nestedAdapterWrapper != null) {
@@ -101,7 +96,7 @@ interface ViewTypeStorage {
             throw new IllegalArgumentException("Cannot find the wrapper for global view type " + i);
         }
 
-        @Override // androidx.recyclerview.widget.ViewTypeStorage
+        @Override
         public ViewTypeLookup createViewTypeWrapper(NestedAdapterWrapper nestedAdapterWrapper) {
             return new WrapperViewTypeLookup(nestedAdapterWrapper);
         }
@@ -114,7 +109,6 @@ interface ViewTypeStorage {
             }
         }
 
-        /* loaded from: classes3.dex */
         class WrapperViewTypeLookup implements ViewTypeLookup {
             final NestedAdapterWrapper mWrapper;
             private SparseIntArray mLocalToGlobalMapping = new SparseIntArray(1);
@@ -124,7 +118,7 @@ interface ViewTypeStorage {
                 this.mWrapper = nestedAdapterWrapper;
             }
 
-            @Override // androidx.recyclerview.widget.ViewTypeStorage.ViewTypeLookup
+            @Override
             public int localToGlobal(int i) {
                 int indexOfKey = this.mLocalToGlobalMapping.indexOfKey(i);
                 if (indexOfKey > -1) {
@@ -136,7 +130,7 @@ interface ViewTypeStorage {
                 return obtainViewType;
             }
 
-            @Override // androidx.recyclerview.widget.ViewTypeStorage.ViewTypeLookup
+            @Override
             public int globalToLocal(int i) {
                 int indexOfKey = this.mGlobalToLocalMapping.indexOfKey(i);
                 if (indexOfKey < 0) {
@@ -145,7 +139,7 @@ interface ViewTypeStorage {
                 return this.mGlobalToLocalMapping.valueAt(indexOfKey);
             }
 
-            @Override // androidx.recyclerview.widget.ViewTypeStorage.ViewTypeLookup
+            @Override
             public void dispose() {
                 IsolatedViewTypeStorage.this.removeWrapper(this.mWrapper);
             }

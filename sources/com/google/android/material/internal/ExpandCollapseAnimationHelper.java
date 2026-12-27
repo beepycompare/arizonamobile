@@ -11,7 +11,6 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
-/* loaded from: classes4.dex */
 public class ExpandCollapseAnimationHelper {
     private ValueAnimator.AnimatorUpdateListener additionalUpdateListener;
     private final View collapsedView;
@@ -29,8 +28,8 @@ public class ExpandCollapseAnimationHelper {
 
     public Animator getExpandAnimator() {
         AnimatorSet animatorSet = getAnimatorSet(true);
-        animatorSet.addListener(new AnimatorListenerAdapter() { // from class: com.google.android.material.internal.ExpandCollapseAnimationHelper.1
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        animatorSet.addListener(new AnimatorListenerAdapter() {
+            @Override
             public void onAnimationStart(Animator animator) {
                 ExpandCollapseAnimationHelper.this.expandedView.setVisibility(0);
             }
@@ -41,8 +40,8 @@ public class ExpandCollapseAnimationHelper {
 
     public Animator getCollapseAnimator() {
         AnimatorSet animatorSet = getAnimatorSet(false);
-        animatorSet.addListener(new AnimatorListenerAdapter() { // from class: com.google.android.material.internal.ExpandCollapseAnimationHelper.2
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        animatorSet.addListener(new AnimatorListenerAdapter() {
+            @Override
             public void onAnimationEnd(Animator animator) {
                 ExpandCollapseAnimationHelper.this.expandedView.setVisibility(8);
             }
@@ -97,10 +96,10 @@ public class ExpandCollapseAnimationHelper {
         Rect calculateRectFromBounds2 = ViewUtils.calculateRectFromBounds(this.expandedView, this.expandedViewOffsetY);
         final Rect rect = new Rect(calculateRectFromBounds);
         ValueAnimator ofObject = ValueAnimator.ofObject(new RectEvaluator(rect), calculateRectFromBounds, calculateRectFromBounds2);
-        ofObject.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.google.android.material.internal.ExpandCollapseAnimationHelper$$ExternalSyntheticLambda0
-            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+        ofObject.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+            @Override
             public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                ExpandCollapseAnimationHelper.this.m9639xeb41e2ac(rect, valueAnimator);
+                ExpandCollapseAnimationHelper.this.m9640xeb41e2ac(rect, valueAnimator);
             }
         });
         ValueAnimator.AnimatorUpdateListener animatorUpdateListener = this.additionalUpdateListener;
@@ -112,9 +111,7 @@ public class ExpandCollapseAnimationHelper {
         return ofObject;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$getExpandCollapseAnimator$0$com-google-android-material-internal-ExpandCollapseAnimationHelper  reason: not valid java name */
-    public /* synthetic */ void m9639xeb41e2ac(Rect rect, ValueAnimator valueAnimator) {
+    void m9640xeb41e2ac(Rect rect, ValueAnimator valueAnimator) {
         ViewUtils.setBoundsFromRect(this.expandedView, rect);
     }
 

@@ -2,8 +2,6 @@ package com.google.android.gms.internal.measurement;
 
 import java.io.IOException;
 import java.io.OutputStream;
-/* compiled from: com.google.android.gms:play-services-measurement-base@@23.2.0 */
-/* loaded from: classes4.dex */
 final class zzacz extends zzada {
     private final byte[] zzc;
     private final int zzd;
@@ -11,8 +9,7 @@ final class zzacz extends zzada {
     private int zzf;
     private final OutputStream zzg;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzacz(OutputStream outputStream, int i) {
+    zzacz(OutputStream outputStream, int i) {
         super(null);
         if (outputStream == null) {
             throw new NullPointerException("out");
@@ -89,17 +86,17 @@ final class zzacz extends zzada {
         this.zzf += i7;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzacj
+    @Override
     public final void zza(byte[] bArr, int i, int i2) throws IOException {
         zzD(bArr, i, i2);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzada
+    @Override
     public final void zzb(int i, int i2) throws IOException {
         zzr((i << 3) | i2);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzada
+    @Override
     public final void zzc(int i, int i2) throws IOException {
         zzJ(20);
         zzz(i << 3);
@@ -110,66 +107,66 @@ final class zzacz extends zzada {
         }
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzada
+    @Override
     public final void zzd(int i, int i2) throws IOException {
         zzJ(20);
         zzz(i << 3);
         zzz(i2);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzada
+    @Override
     public final void zze(int i, int i2) throws IOException {
         zzJ(14);
         zzz((i << 3) | 5);
         zzB(i2);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzada
+    @Override
     public final void zzf(int i, long j) throws IOException {
         zzJ(20);
         zzz(i << 3);
         zzA(j);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzada
+    @Override
     public final void zzg(int i, long j) throws IOException {
         zzJ(18);
         zzz((i << 3) | 1);
         zzC(j);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzada
+    @Override
     public final void zzh(int i, boolean z) throws IOException {
         zzJ(11);
         zzz(i << 3);
         zzv(z ? (byte) 1 : (byte) 0);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzada
+    @Override
     public final void zzi(int i, String str) throws IOException {
         zzr((i << 3) | 2);
         zzw(str);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzada
+    @Override
     public final void zzj(int i, zzacr zzacrVar) throws IOException {
         zzr((i << 3) | 2);
         zzk(zzacrVar);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzada
+    @Override
     public final void zzk(zzacr zzacrVar) throws IOException {
         zzr(zzacrVar.zzb());
         zzacrVar.zze(this);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzada
+    @Override
     public final void zzl(byte[] bArr, int i, int i2) throws IOException {
         zzr(i2);
         zzD(bArr, 0, i2);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzada
+    @Override
     public final void zzm(int i, zzafc zzafcVar) throws IOException {
         zzr(11);
         zzd(2, i);
@@ -178,7 +175,7 @@ final class zzacz extends zzada {
         zzr(12);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzada
+    @Override
     public final void zzn(int i, zzacr zzacrVar) throws IOException {
         zzr(11);
         zzd(2, i);
@@ -186,13 +183,13 @@ final class zzacz extends zzada {
         zzr(12);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzada
+    @Override
     public final void zzo(zzafc zzafcVar) throws IOException {
         zzr(zzafcVar.zzcq());
         zzafcVar.zzcH(this);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzada
+    @Override
     public final void zzp(byte b) throws IOException {
         if (this.zze == this.zzd) {
             zzK();
@@ -200,7 +197,7 @@ final class zzacz extends zzada {
         zzv(b);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzada
+    @Override
     public final void zzq(int i) throws IOException {
         if (i >= 0) {
             zzr(i);
@@ -209,25 +206,25 @@ final class zzacz extends zzada {
         }
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzada
+    @Override
     public final void zzr(int i) throws IOException {
         zzJ(5);
         zzz(i);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzada
+    @Override
     public final void zzs(int i) throws IOException {
         zzJ(4);
         zzB(i);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzada
+    @Override
     public final void zzt(long j) throws IOException {
         zzJ(10);
         zzA(j);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzada
+    @Override
     public final void zzu(long j) throws IOException {
         zzJ(8);
         zzC(j);
@@ -241,7 +238,7 @@ final class zzacz extends zzada {
         this.zzf++;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzada
+    @Override
     public final void zzw(String str) throws IOException {
         int zzb;
         int length = str.length() * 3;
@@ -280,14 +277,14 @@ final class zzacz extends zzada {
         }
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzada
+    @Override
     public final void zzx() throws IOException {
         if (this.zze > 0) {
             zzK();
         }
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzada
+    @Override
     public final int zzy() {
         throw new UnsupportedOperationException("spaceLeft() can only be called on CodedOutputStreams that are writing to a flat array or ByteBuffer.");
     }

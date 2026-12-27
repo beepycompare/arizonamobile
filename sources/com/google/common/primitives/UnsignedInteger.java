@@ -4,7 +4,6 @@ import com.google.common.base.Preconditions;
 import java.math.BigInteger;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class UnsignedInteger extends Number implements Comparable<UnsignedInteger> {
     private final int value;
     public static final UnsignedInteger ZERO = fromIntBits(0);
@@ -58,22 +57,22 @@ public final class UnsignedInteger extends Number implements Comparable<Unsigned
         return fromIntBits(UnsignedInts.remainder(this.value, ((UnsignedInteger) Preconditions.checkNotNull(val)).value));
     }
 
-    @Override // java.lang.Number
+    @Override
     public int intValue() {
         return this.value;
     }
 
-    @Override // java.lang.Number
+    @Override
     public long longValue() {
         return UnsignedInts.toLong(this.value);
     }
 
-    @Override // java.lang.Number
+    @Override
     public float floatValue() {
         return (float) longValue();
     }
 
-    @Override // java.lang.Number
+    @Override
     public double doubleValue() {
         return longValue();
     }
@@ -82,7 +81,7 @@ public final class UnsignedInteger extends Number implements Comparable<Unsigned
         return BigInteger.valueOf(longValue());
     }
 
-    @Override // java.lang.Comparable
+    @Override
     public int compareTo(UnsignedInteger other) {
         Preconditions.checkNotNull(other);
         return UnsignedInts.compare(this.value, other.value);

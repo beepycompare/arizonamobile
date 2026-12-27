@@ -22,7 +22,6 @@ import io.appmetrica.analytics.coreutils.internal.StringUtils;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
-/* loaded from: classes2.dex */
 public class ConstraintLayout extends ViewGroup {
     private static final boolean DEBUG = false;
     private static final boolean DEBUG_DRAW_CONSTRAINTS = false;
@@ -58,12 +57,11 @@ public class ConstraintLayout extends ViewGroup {
     private int mOptimizationLevel;
     private SparseArray<ConstraintWidget> mTempMapIdToWidget;
 
-    /* loaded from: classes2.dex */
     public interface ValueModifier {
         boolean update(int i, int i2, int i3, View view, LayoutParams layoutParams);
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     public boolean shouldDelayChildPressedState() {
         return false;
     }
@@ -213,16 +211,14 @@ public class ConstraintLayout extends ViewGroup {
         init(attributeSet, i, i2);
     }
 
-    @Override // android.view.View
+    @Override
     public void setId(int i) {
         this.mChildrenByIds.remove(getId());
         super.setId(i);
         this.mChildrenByIds.put(getId(), this);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public class Measurer implements BasicMeasure.Measurer {
+    class Measurer implements BasicMeasure.Measurer {
         ConstraintLayout mLayout;
         int mLayoutHeightSpec;
         int mLayoutWidthSpec;
@@ -244,7 +240,7 @@ public class ConstraintLayout extends ViewGroup {
             this.mLayout = constraintLayout;
         }
 
-        @Override // androidx.constraintlayout.core.widgets.analyzer.BasicMeasure.Measurer
+        @Override
         public final void measure(ConstraintWidget constraintWidget, BasicMeasure.Measure measure) {
             long j;
             int makeMeasureSpec;
@@ -414,7 +410,7 @@ public class ConstraintLayout extends ViewGroup {
             return false;
         }
 
-        @Override // androidx.constraintlayout.core.widgets.analyzer.BasicMeasure.Measurer
+        @Override
         public final void didMeasures() {
             ConstraintLayout constraintLayout;
             int childCount = this.mLayout.getChildCount();
@@ -439,10 +435,8 @@ public class ConstraintLayout extends ViewGroup {
         }
     }
 
-    /* renamed from: androidx.constraintlayout.widget.ConstraintLayout$1  reason: invalid class name */
-    /* loaded from: classes2.dex */
-    static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$androidx$constraintlayout$core$widgets$ConstraintWidget$DimensionBehaviour;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$androidx$constraintlayout$core$widgets$ConstraintWidget$DimensionBehaviour;
 
         static {
             int[] iArr = new int[ConstraintWidget.DimensionBehaviour.values().length];
@@ -516,7 +510,7 @@ public class ConstraintLayout extends ViewGroup {
         this.mConstraintLayoutSpec = new ConstraintLayoutStates(getContext(), this, i);
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     public void onViewAdded(View view) {
         super.onViewAdded(view);
         ConstraintWidget viewWidget = getViewWidget(view);
@@ -538,7 +532,7 @@ public class ConstraintLayout extends ViewGroup {
         this.mDirtyHierarchy = true;
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     public void onViewRemoved(View view) {
         super.onViewRemoved(view);
         this.mChildrenByIds.remove(view.getId());
@@ -689,170 +683,16 @@ public class ConstraintLayout extends ViewGroup {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    /* JADX WARN: Removed duplicated region for block: B:75:0x0188  */
-    /* JADX WARN: Removed duplicated region for block: B:78:0x0191  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public void applyConstraintsFromLayoutParams(boolean z, View view, ConstraintWidget constraintWidget, LayoutParams layoutParams, SparseArray<ConstraintWidget> sparseArray) {
-        ConstraintWidget constraintWidget2;
-        ConstraintWidget constraintWidget3;
-        ConstraintWidget constraintWidget4;
-        ConstraintWidget constraintWidget5;
-        LayoutParams layoutParams2;
-        ConstraintWidget constraintWidget6;
-        layoutParams.validate();
-        layoutParams.helped = false;
-        constraintWidget.setVisibility(view.getVisibility());
-        if (layoutParams.mIsInPlaceholder) {
-            constraintWidget.setInPlaceholder(true);
-            constraintWidget.setVisibility(8);
-        }
-        constraintWidget.setCompanionWidget(view);
-        if (view instanceof ConstraintHelper) {
-            ((ConstraintHelper) view).resolveRtl(constraintWidget, this.mLayoutWidget.isRtl());
-        }
-        if (layoutParams.mIsGuideline) {
-            androidx.constraintlayout.core.widgets.Guideline guideline = (androidx.constraintlayout.core.widgets.Guideline) constraintWidget;
-            int i = layoutParams.mResolvedGuideBegin;
-            int i2 = layoutParams.mResolvedGuideEnd;
-            float f = layoutParams.mResolvedGuidePercent;
-            if (f != -1.0f) {
-                guideline.setGuidePercent(f);
-                return;
-            } else if (i != -1) {
-                guideline.setGuideBegin(i);
-                return;
-            } else if (i2 != -1) {
-                guideline.setGuideEnd(i2);
-                return;
-            } else {
-                return;
-            }
-        }
-        int i3 = layoutParams.mResolvedLeftToLeft;
-        int i4 = layoutParams.mResolvedLeftToRight;
-        int i5 = layoutParams.mResolvedRightToLeft;
-        int i6 = layoutParams.mResolvedRightToRight;
-        int i7 = layoutParams.mResolveGoneLeftMargin;
-        int i8 = layoutParams.mResolveGoneRightMargin;
-        float f2 = layoutParams.mResolvedHorizontalBias;
-        if (layoutParams.circleConstraint != -1) {
-            ConstraintWidget constraintWidget7 = sparseArray.get(layoutParams.circleConstraint);
-            if (constraintWidget7 != null) {
-                constraintWidget.connectCircularConstraint(constraintWidget7, layoutParams.circleAngle, layoutParams.circleRadius);
-            }
-            constraintWidget6 = constraintWidget;
-            layoutParams2 = layoutParams;
-        } else {
-            if (i3 != -1) {
-                ConstraintWidget constraintWidget8 = sparseArray.get(i3);
-                if (constraintWidget8 != null) {
-                    constraintWidget.immediateConnect(ConstraintAnchor.Type.LEFT, constraintWidget8, ConstraintAnchor.Type.LEFT, layoutParams.leftMargin, i7);
-                }
-            } else if (i4 != -1 && (constraintWidget2 = sparseArray.get(i4)) != null) {
-                constraintWidget.immediateConnect(ConstraintAnchor.Type.LEFT, constraintWidget2, ConstraintAnchor.Type.RIGHT, layoutParams.leftMargin, i7);
-            }
-            if (i5 != -1) {
-                ConstraintWidget constraintWidget9 = sparseArray.get(i5);
-                if (constraintWidget9 != null) {
-                    constraintWidget.immediateConnect(ConstraintAnchor.Type.RIGHT, constraintWidget9, ConstraintAnchor.Type.LEFT, layoutParams.rightMargin, i8);
-                }
-            } else if (i6 != -1 && (constraintWidget3 = sparseArray.get(i6)) != null) {
-                constraintWidget.immediateConnect(ConstraintAnchor.Type.RIGHT, constraintWidget3, ConstraintAnchor.Type.RIGHT, layoutParams.rightMargin, i8);
-            }
-            if (layoutParams.topToTop != -1) {
-                ConstraintWidget constraintWidget10 = sparseArray.get(layoutParams.topToTop);
-                if (constraintWidget10 != null) {
-                    constraintWidget.immediateConnect(ConstraintAnchor.Type.TOP, constraintWidget10, ConstraintAnchor.Type.TOP, layoutParams.topMargin, layoutParams.goneTopMargin);
-                }
-            } else if (layoutParams.topToBottom != -1 && (constraintWidget4 = sparseArray.get(layoutParams.topToBottom)) != null) {
-                constraintWidget.immediateConnect(ConstraintAnchor.Type.TOP, constraintWidget4, ConstraintAnchor.Type.BOTTOM, layoutParams.topMargin, layoutParams.goneTopMargin);
-            }
-            if (layoutParams.bottomToTop != -1) {
-                ConstraintWidget constraintWidget11 = sparseArray.get(layoutParams.bottomToTop);
-                if (constraintWidget11 != null) {
-                    constraintWidget.immediateConnect(ConstraintAnchor.Type.BOTTOM, constraintWidget11, ConstraintAnchor.Type.TOP, layoutParams.bottomMargin, layoutParams.goneBottomMargin);
-                }
-            } else if (layoutParams.bottomToBottom != -1 && (constraintWidget5 = sparseArray.get(layoutParams.bottomToBottom)) != null) {
-                constraintWidget.immediateConnect(ConstraintAnchor.Type.BOTTOM, constraintWidget5, ConstraintAnchor.Type.BOTTOM, layoutParams.bottomMargin, layoutParams.goneBottomMargin);
-            }
-            if (layoutParams.baselineToBaseline != -1) {
-                layoutParams2 = layoutParams;
-                setWidgetBaseline(constraintWidget, layoutParams2, sparseArray, layoutParams.baselineToBaseline, ConstraintAnchor.Type.BASELINE);
-            } else {
-                layoutParams2 = layoutParams;
-                if (layoutParams2.baselineToTop != -1) {
-                    setWidgetBaseline(constraintWidget, layoutParams2, sparseArray, layoutParams2.baselineToTop, ConstraintAnchor.Type.TOP);
-                } else if (layoutParams2.baselineToBottom != -1) {
-                    setWidgetBaseline(constraintWidget, layoutParams2, sparseArray, layoutParams2.baselineToBottom, ConstraintAnchor.Type.BOTTOM);
-                    constraintWidget6 = constraintWidget;
-                    if (f2 >= 0.0f) {
-                        constraintWidget6.setHorizontalBiasPercent(f2);
-                    }
-                    if (layoutParams2.verticalBias >= 0.0f) {
-                        constraintWidget6.setVerticalBiasPercent(layoutParams2.verticalBias);
-                    }
-                }
-            }
-            constraintWidget6 = constraintWidget;
-            if (f2 >= 0.0f) {
-            }
-            if (layoutParams2.verticalBias >= 0.0f) {
-            }
-        }
-        if (z && (layoutParams2.editorAbsoluteX != -1 || layoutParams2.editorAbsoluteY != -1)) {
-            constraintWidget6.setOrigin(layoutParams2.editorAbsoluteX, layoutParams2.editorAbsoluteY);
-        }
-        if (!layoutParams2.mHorizontalDimensionFixed) {
-            if (layoutParams2.width == -1) {
-                if (layoutParams2.constrainedWidth) {
-                    constraintWidget6.setHorizontalDimensionBehaviour(ConstraintWidget.DimensionBehaviour.MATCH_CONSTRAINT);
-                } else {
-                    constraintWidget6.setHorizontalDimensionBehaviour(ConstraintWidget.DimensionBehaviour.MATCH_PARENT);
-                }
-                constraintWidget6.getAnchor(ConstraintAnchor.Type.LEFT).mMargin = layoutParams2.leftMargin;
-                constraintWidget6.getAnchor(ConstraintAnchor.Type.RIGHT).mMargin = layoutParams2.rightMargin;
-            } else {
-                constraintWidget6.setHorizontalDimensionBehaviour(ConstraintWidget.DimensionBehaviour.MATCH_CONSTRAINT);
-                constraintWidget6.setWidth(0);
-            }
-        } else {
-            constraintWidget6.setHorizontalDimensionBehaviour(ConstraintWidget.DimensionBehaviour.FIXED);
-            constraintWidget6.setWidth(layoutParams2.width);
-            if (layoutParams2.width == -2) {
-                constraintWidget6.setHorizontalDimensionBehaviour(ConstraintWidget.DimensionBehaviour.WRAP_CONTENT);
-            }
-        }
-        if (!layoutParams2.mVerticalDimensionFixed) {
-            if (layoutParams2.height == -1) {
-                if (layoutParams2.constrainedHeight) {
-                    constraintWidget6.setVerticalDimensionBehaviour(ConstraintWidget.DimensionBehaviour.MATCH_CONSTRAINT);
-                } else {
-                    constraintWidget6.setVerticalDimensionBehaviour(ConstraintWidget.DimensionBehaviour.MATCH_PARENT);
-                }
-                constraintWidget6.getAnchor(ConstraintAnchor.Type.TOP).mMargin = layoutParams2.topMargin;
-                constraintWidget6.getAnchor(ConstraintAnchor.Type.BOTTOM).mMargin = layoutParams2.bottomMargin;
-            } else {
-                constraintWidget6.setVerticalDimensionBehaviour(ConstraintWidget.DimensionBehaviour.MATCH_CONSTRAINT);
-                constraintWidget6.setHeight(0);
-            }
-        } else {
-            constraintWidget6.setVerticalDimensionBehaviour(ConstraintWidget.DimensionBehaviour.FIXED);
-            constraintWidget6.setHeight(layoutParams2.height);
-            if (layoutParams2.height == -2) {
-                constraintWidget6.setVerticalDimensionBehaviour(ConstraintWidget.DimensionBehaviour.WRAP_CONTENT);
-            }
-        }
-        constraintWidget6.setDimensionRatio(layoutParams2.dimensionRatio);
-        constraintWidget6.setHorizontalWeight(layoutParams2.horizontalWeight);
-        constraintWidget6.setVerticalWeight(layoutParams2.verticalWeight);
-        constraintWidget6.setHorizontalChainStyle(layoutParams2.horizontalChainStyle);
-        constraintWidget6.setVerticalChainStyle(layoutParams2.verticalChainStyle);
-        constraintWidget6.setWrapBehaviorInParent(layoutParams2.wrapBehaviorInParent);
-        constraintWidget6.setHorizontalMatchStyle(layoutParams2.matchConstraintDefaultWidth, layoutParams2.matchConstraintMinWidth, layoutParams2.matchConstraintMaxWidth, layoutParams2.matchConstraintPercentWidth);
-        constraintWidget6.setVerticalMatchStyle(layoutParams2.matchConstraintDefaultHeight, layoutParams2.matchConstraintMinHeight, layoutParams2.matchConstraintMaxHeight, layoutParams2.matchConstraintPercentHeight);
+    public void applyConstraintsFromLayoutParams(boolean r15, android.view.View r16, androidx.constraintlayout.core.widgets.ConstraintWidget r17, androidx.constraintlayout.widget.ConstraintLayout.LayoutParams r18, android.util.SparseArray<androidx.constraintlayout.core.widgets.ConstraintWidget> r19) {
+        /*
+            Method dump skipped, instructions count: 621
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.constraintlayout.widget.ConstraintLayout.applyConstraintsFromLayoutParams(boolean, android.view.View, androidx.constraintlayout.core.widgets.ConstraintWidget, androidx.constraintlayout.widget.ConstraintLayout$LayoutParams, android.util.SparseArray):void");
     }
 
     private void setWidgetBaseline(ConstraintWidget constraintWidget, LayoutParams layoutParams, SparseArray<ConstraintWidget> sparseArray, int i, ConstraintAnchor.Type type) {
@@ -912,7 +752,6 @@ public class ConstraintLayout extends ViewGroup {
         this.mLayoutWidget.fillMetrics(metrics);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
     public void resolveSystem(ConstraintWidgetContainer constraintWidgetContainer, int i, int i2, int i3) {
         int i4;
         int mode = View.MeasureSpec.getMode(i2);
@@ -944,7 +783,6 @@ public class ConstraintLayout extends ViewGroup {
         constraintWidgetContainer.measure(i, mode, i62, mode2, i72, this.mLastMeasureWidth, this.mLastMeasureHeight, i4, max);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
     public void resolveMeasuredDimension(int i, int i2, int i3, int i4, boolean z, boolean z2) {
         int i5 = this.mMeasurer.mPaddingHeight;
         int resolveSizeAndState = resolveSizeAndState(i3 + this.mMeasurer.mPaddingWidth, i, 0);
@@ -961,9 +799,8 @@ public class ConstraintLayout extends ViewGroup {
         this.mLastMeasureHeight = min2;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // android.view.View
-    public void onMeasure(int i, int i2) {
+    @Override
+    protected void onMeasure(int i, int i2) {
         long j;
         if (this.mMetrics != null) {
             j = System.nanoTime();
@@ -1006,7 +843,6 @@ public class ConstraintLayout extends ViewGroup {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
     public boolean isRtl() {
         return (getContext().getApplicationInfo().flags & 4194304) != 0 && 1 == getLayoutDirection();
     }
@@ -1081,9 +917,8 @@ public class ConstraintLayout extends ViewGroup {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // android.view.ViewGroup, android.view.View
-    public void onLayout(boolean z, int i, int i2, int i3, int i4) {
+    @Override
+    protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
         View content;
         Metrics metrics = this.mMetrics;
         if (metrics != null) {
@@ -1124,23 +959,22 @@ public class ConstraintLayout extends ViewGroup {
         return this.mLayoutWidget.getOptimizationLevel();
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     public LayoutParams generateLayoutParams(AttributeSet attributeSet) {
         return new LayoutParams(getContext(), attributeSet);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // android.view.ViewGroup
+    @Override
     public LayoutParams generateDefaultLayoutParams() {
         return new LayoutParams(-2, -2);
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     protected ViewGroup.LayoutParams generateLayoutParams(ViewGroup.LayoutParams layoutParams) {
         return new LayoutParams(layoutParams);
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     protected boolean checkLayoutParams(ViewGroup.LayoutParams layoutParams) {
         return layoutParams instanceof LayoutParams;
     }
@@ -1153,9 +987,8 @@ public class ConstraintLayout extends ViewGroup {
         return this.mChildrenByIds.get(i);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // android.view.ViewGroup, android.view.View
-    public void dispatchDraw(Canvas canvas) {
+    @Override
+    protected void dispatchDraw(Canvas canvas) {
         Object tag;
         int size;
         ArrayList<ConstraintHelper> arrayList = this.mConstraintHelpers;
@@ -1218,7 +1051,6 @@ public class ConstraintLayout extends ViewGroup {
         this.mConstraintLayoutSpec = null;
     }
 
-    /* loaded from: classes2.dex */
     public static class LayoutParams extends ViewGroup.MarginLayoutParams {
         public static final int BASELINE = 5;
         public static final int BOTTOM = 4;
@@ -1491,7 +1323,6 @@ public class ConstraintLayout extends ViewGroup {
             }
         }
 
-        /* loaded from: classes2.dex */
         private static class Table {
             public static final int ANDROID_ORIENTATION = 1;
             public static final int GUIDELINE_USE_RTL = 67;
@@ -1980,10 +1811,10 @@ public class ConstraintLayout extends ViewGroup {
                             case 50:
                                 this.editorAbsoluteY = obtainStyledAttributes.getDimensionPixelOffset(index, this.editorAbsoluteY);
                                 continue;
-                            case Table.LAYOUT_CONSTRAINT_TAG /* 51 */:
+                            case Table.LAYOUT_CONSTRAINT_TAG:
                                 this.constraintTag = obtainStyledAttributes.getString(index);
                                 continue;
-                            case Table.LAYOUT_CONSTRAINT_BASELINE_TO_TOP_OF /* 52 */:
+                            case Table.LAYOUT_CONSTRAINT_BASELINE_TO_TOP_OF:
                                 int resourceId15 = obtainStyledAttributes.getResourceId(index, this.baselineToTop);
                                 this.baselineToTop = resourceId15;
                                 if (resourceId15 == -1) {
@@ -1992,7 +1823,7 @@ public class ConstraintLayout extends ViewGroup {
                                 } else {
                                     continue;
                                 }
-                            case Table.LAYOUT_CONSTRAINT_BASELINE_TO_BOTTOM_OF /* 53 */:
+                            case Table.LAYOUT_CONSTRAINT_BASELINE_TO_BOTTOM_OF:
                                 int resourceId16 = obtainStyledAttributes.getResourceId(index, this.baselineToBottom);
                                 this.baselineToBottom = resourceId16;
                                 if (resourceId16 == -1) {
@@ -2001,10 +1832,10 @@ public class ConstraintLayout extends ViewGroup {
                                 } else {
                                     continue;
                                 }
-                            case Table.LAYOUT_MARGIN_BASELINE /* 54 */:
+                            case Table.LAYOUT_MARGIN_BASELINE:
                                 this.baselineMargin = obtainStyledAttributes.getDimensionPixelSize(index, this.baselineMargin);
                                 continue;
-                            case Table.LAYOUT_GONE_MARGIN_BASELINE /* 55 */:
+                            case Table.LAYOUT_GONE_MARGIN_BASELINE:
                                 this.goneBaselineMargin = obtainStyledAttributes.getDimensionPixelSize(index, this.goneBaselineMargin);
                                 continue;
                             default:
@@ -2013,11 +1844,11 @@ public class ConstraintLayout extends ViewGroup {
                                         ConstraintSet.parseDimensionConstraints(this, obtainStyledAttributes, index, 0);
                                         this.mWidthSet = true;
                                         continue;
-                                    case Table.LAYOUT_CONSTRAINT_HEIGHT /* 65 */:
+                                    case Table.LAYOUT_CONSTRAINT_HEIGHT:
                                         ConstraintSet.parseDimensionConstraints(this, obtainStyledAttributes, index, 1);
                                         this.mHeightSet = true;
                                         continue;
-                                    case Table.LAYOUT_WRAP_BEHAVIOR_IN_PARENT /* 66 */:
+                                    case Table.LAYOUT_WRAP_BEHAVIOR_IN_PARENT:
                                         this.wrapBehaviorInParent = obtainStyledAttributes.getInt(index, this.wrapBehaviorInParent);
                                         continue;
                                     case 67:
@@ -2150,165 +1981,17 @@ public class ConstraintLayout extends ViewGroup {
             this.helped = false;
         }
 
-        /* JADX WARN: Removed duplicated region for block: B:16:0x004a  */
-        /* JADX WARN: Removed duplicated region for block: B:19:0x0051  */
-        /* JADX WARN: Removed duplicated region for block: B:22:0x0058  */
-        /* JADX WARN: Removed duplicated region for block: B:25:0x005e  */
-        /* JADX WARN: Removed duplicated region for block: B:28:0x0064  */
-        /* JADX WARN: Removed duplicated region for block: B:37:0x007a  */
-        /* JADX WARN: Removed duplicated region for block: B:38:0x0082  */
-        @Override // android.view.ViewGroup.MarginLayoutParams, android.view.ViewGroup.LayoutParams
+        @Override
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        public void resolveLayoutDirection(int i) {
-            int i2;
-            int i3;
-            int i4;
-            int i5;
-            int i6 = this.leftMargin;
-            int i7 = this.rightMargin;
-            super.resolveLayoutDirection(i);
-            boolean z = false;
-            boolean z2 = 1 == getLayoutDirection();
-            this.mResolvedRightToLeft = -1;
-            this.mResolvedRightToRight = -1;
-            this.mResolvedLeftToLeft = -1;
-            this.mResolvedLeftToRight = -1;
-            this.mResolveGoneLeftMargin = this.goneLeftMargin;
-            this.mResolveGoneRightMargin = this.goneRightMargin;
-            float f = this.horizontalBias;
-            this.mResolvedHorizontalBias = f;
-            int i8 = this.guideBegin;
-            this.mResolvedGuideBegin = i8;
-            int i9 = this.guideEnd;
-            this.mResolvedGuideEnd = i9;
-            float f2 = this.guidePercent;
-            this.mResolvedGuidePercent = f2;
-            int i10 = this.startToEnd;
-            if (z2) {
-                if (i10 != -1) {
-                    this.mResolvedRightToLeft = i10;
-                } else {
-                    int i11 = this.startToStart;
-                    if (i11 != -1) {
-                        this.mResolvedRightToRight = i11;
-                    }
-                    i2 = this.endToStart;
-                    if (i2 != -1) {
-                        this.mResolvedLeftToRight = i2;
-                        z = true;
-                    }
-                    i3 = this.endToEnd;
-                    if (i3 != -1) {
-                        this.mResolvedLeftToLeft = i3;
-                        z = true;
-                    }
-                    i4 = this.goneStartMargin;
-                    if (i4 != Integer.MIN_VALUE) {
-                        this.mResolveGoneRightMargin = i4;
-                    }
-                    i5 = this.goneEndMargin;
-                    if (i5 != Integer.MIN_VALUE) {
-                        this.mResolveGoneLeftMargin = i5;
-                    }
-                    if (z) {
-                        this.mResolvedHorizontalBias = 1.0f - f;
-                    }
-                    if (this.mIsGuideline && this.orientation == 1 && this.guidelineUseRtl) {
-                        if (f2 == -1.0f) {
-                            this.mResolvedGuidePercent = 1.0f - f2;
-                            this.mResolvedGuideBegin = -1;
-                            this.mResolvedGuideEnd = -1;
-                        } else if (i8 != -1) {
-                            this.mResolvedGuideEnd = i8;
-                            this.mResolvedGuideBegin = -1;
-                            this.mResolvedGuidePercent = -1.0f;
-                        } else if (i9 != -1) {
-                            this.mResolvedGuideBegin = i9;
-                            this.mResolvedGuideEnd = -1;
-                            this.mResolvedGuidePercent = -1.0f;
-                        }
-                    }
-                }
-                z = true;
-                i2 = this.endToStart;
-                if (i2 != -1) {
-                }
-                i3 = this.endToEnd;
-                if (i3 != -1) {
-                }
-                i4 = this.goneStartMargin;
-                if (i4 != Integer.MIN_VALUE) {
-                }
-                i5 = this.goneEndMargin;
-                if (i5 != Integer.MIN_VALUE) {
-                }
-                if (z) {
-                }
-                if (this.mIsGuideline) {
-                    if (f2 == -1.0f) {
-                    }
-                }
-            } else {
-                if (i10 != -1) {
-                    this.mResolvedLeftToRight = i10;
-                }
-                int i12 = this.startToStart;
-                if (i12 != -1) {
-                    this.mResolvedLeftToLeft = i12;
-                }
-                int i13 = this.endToStart;
-                if (i13 != -1) {
-                    this.mResolvedRightToLeft = i13;
-                }
-                int i14 = this.endToEnd;
-                if (i14 != -1) {
-                    this.mResolvedRightToRight = i14;
-                }
-                int i15 = this.goneStartMargin;
-                if (i15 != Integer.MIN_VALUE) {
-                    this.mResolveGoneLeftMargin = i15;
-                }
-                int i16 = this.goneEndMargin;
-                if (i16 != Integer.MIN_VALUE) {
-                    this.mResolveGoneRightMargin = i16;
-                }
-            }
-            if (this.endToStart == -1 && this.endToEnd == -1 && this.startToStart == -1 && this.startToEnd == -1) {
-                int i17 = this.rightToLeft;
-                if (i17 != -1) {
-                    this.mResolvedRightToLeft = i17;
-                    if (this.rightMargin <= 0 && i7 > 0) {
-                        this.rightMargin = i7;
-                    }
-                } else {
-                    int i18 = this.rightToRight;
-                    if (i18 != -1) {
-                        this.mResolvedRightToRight = i18;
-                        if (this.rightMargin <= 0 && i7 > 0) {
-                            this.rightMargin = i7;
-                        }
-                    }
-                }
-                int i19 = this.leftToLeft;
-                if (i19 != -1) {
-                    this.mResolvedLeftToLeft = i19;
-                    if (this.leftMargin > 0 || i6 <= 0) {
-                        return;
-                    }
-                    this.leftMargin = i6;
-                    return;
-                }
-                int i20 = this.leftToRight;
-                if (i20 != -1) {
-                    this.mResolvedLeftToRight = i20;
-                    if (this.leftMargin > 0 || i6 <= 0) {
-                        return;
-                    }
-                    this.leftMargin = i6;
-                }
-            }
+        public void resolveLayoutDirection(int r12) {
+            /*
+                Method dump skipped, instructions count: 257
+                To view this dump add '--comments-level debug' option
+            */
+            throw new UnsupportedOperationException("Method not decompiled: androidx.constraintlayout.widget.ConstraintLayout.LayoutParams.resolveLayoutDirection(int):void");
         }
 
         public String getConstraintTag() {
@@ -2316,13 +1999,13 @@ public class ConstraintLayout extends ViewGroup {
         }
     }
 
-    @Override // android.view.View, android.view.ViewParent
+    @Override
     public void requestLayout() {
         markHierarchyDirty();
         super.requestLayout();
     }
 
-    @Override // android.view.View
+    @Override
     public void forceLayout() {
         markHierarchyDirty();
         super.forceLayout();

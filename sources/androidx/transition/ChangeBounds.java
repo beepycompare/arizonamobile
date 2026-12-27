@@ -16,7 +16,6 @@ import android.view.ViewGroup;
 import androidx.core.content.res.TypedArrayUtils;
 import androidx.transition.Transition;
 import java.util.Map;
-/* loaded from: classes3.dex */
 public class ChangeBounds extends Transition {
     private boolean mResizeClip;
     private static final String PROPNAME_BOUNDS = "android:changeBounds:bounds";
@@ -25,57 +24,57 @@ public class ChangeBounds extends Transition {
     private static final String PROPNAME_WINDOW_X = "android:changeBounds:windowX";
     private static final String PROPNAME_WINDOW_Y = "android:changeBounds:windowY";
     private static final String[] sTransitionProperties = {PROPNAME_BOUNDS, PROPNAME_CLIP, PROPNAME_PARENT, PROPNAME_WINDOW_X, PROPNAME_WINDOW_Y};
-    private static final Property<ViewBounds, PointF> TOP_LEFT_PROPERTY = new Property<ViewBounds, PointF>(PointF.class, "topLeft") { // from class: androidx.transition.ChangeBounds.1
-        @Override // android.util.Property
+    private static final Property<ViewBounds, PointF> TOP_LEFT_PROPERTY = new Property<ViewBounds, PointF>(PointF.class, "topLeft") {
+        @Override
         public PointF get(ViewBounds viewBounds) {
             return null;
         }
 
-        @Override // android.util.Property
+        @Override
         public void set(ViewBounds viewBounds, PointF pointF) {
             viewBounds.setTopLeft(pointF);
         }
     };
-    private static final Property<ViewBounds, PointF> BOTTOM_RIGHT_PROPERTY = new Property<ViewBounds, PointF>(PointF.class, "bottomRight") { // from class: androidx.transition.ChangeBounds.2
-        @Override // android.util.Property
+    private static final Property<ViewBounds, PointF> BOTTOM_RIGHT_PROPERTY = new Property<ViewBounds, PointF>(PointF.class, "bottomRight") {
+        @Override
         public PointF get(ViewBounds viewBounds) {
             return null;
         }
 
-        @Override // android.util.Property
+        @Override
         public void set(ViewBounds viewBounds, PointF pointF) {
             viewBounds.setBottomRight(pointF);
         }
     };
-    private static final Property<View, PointF> BOTTOM_RIGHT_ONLY_PROPERTY = new Property<View, PointF>(PointF.class, "bottomRight") { // from class: androidx.transition.ChangeBounds.3
-        @Override // android.util.Property
+    private static final Property<View, PointF> BOTTOM_RIGHT_ONLY_PROPERTY = new Property<View, PointF>(PointF.class, "bottomRight") {
+        @Override
         public PointF get(View view) {
             return null;
         }
 
-        @Override // android.util.Property
+        @Override
         public void set(View view, PointF pointF) {
             ViewUtils.setLeftTopRightBottom(view, view.getLeft(), view.getTop(), Math.round(pointF.x), Math.round(pointF.y));
         }
     };
-    private static final Property<View, PointF> TOP_LEFT_ONLY_PROPERTY = new Property<View, PointF>(PointF.class, "topLeft") { // from class: androidx.transition.ChangeBounds.4
-        @Override // android.util.Property
+    private static final Property<View, PointF> TOP_LEFT_ONLY_PROPERTY = new Property<View, PointF>(PointF.class, "topLeft") {
+        @Override
         public PointF get(View view) {
             return null;
         }
 
-        @Override // android.util.Property
+        @Override
         public void set(View view, PointF pointF) {
             ViewUtils.setLeftTopRightBottom(view, Math.round(pointF.x), Math.round(pointF.y), view.getRight(), view.getBottom());
         }
     };
-    private static final Property<View, PointF> POSITION_PROPERTY = new Property<View, PointF>(PointF.class, "position") { // from class: androidx.transition.ChangeBounds.5
-        @Override // android.util.Property
+    private static final Property<View, PointF> POSITION_PROPERTY = new Property<View, PointF>(PointF.class, "position") {
+        @Override
         public PointF get(View view) {
             return null;
         }
 
-        @Override // android.util.Property
+        @Override
         public void set(View view, PointF pointF) {
             int round = Math.round(pointF.x);
             int round2 = Math.round(pointF.y);
@@ -84,7 +83,7 @@ public class ChangeBounds extends Transition {
     };
     private static final RectEvaluator sRectEvaluator = new RectEvaluator();
 
-    @Override // androidx.transition.Transition
+    @Override
     public boolean isSeekingSupported() {
         return true;
     }
@@ -102,7 +101,7 @@ public class ChangeBounds extends Transition {
         setResizeClip(namedBoolean);
     }
 
-    @Override // androidx.transition.Transition
+    @Override
     public String[] getTransitionProperties() {
         return sTransitionProperties;
     }
@@ -127,7 +126,7 @@ public class ChangeBounds extends Transition {
         }
     }
 
-    @Override // androidx.transition.Transition
+    @Override
     public void captureStartValues(TransitionValues transitionValues) {
         Rect rect;
         captureValues(transitionValues);
@@ -137,13 +136,12 @@ public class ChangeBounds extends Transition {
         transitionValues.values.put(PROPNAME_CLIP, rect);
     }
 
-    @Override // androidx.transition.Transition
+    @Override
     public void captureEndValues(TransitionValues transitionValues) {
         captureValues(transitionValues);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // androidx.transition.Transition
+    @Override
     public Animator createAnimator(ViewGroup viewGroup, TransitionValues transitionValues, TransitionValues transitionValues2) {
         int i;
         int i2;
@@ -205,9 +203,9 @@ public class ChangeBounds extends Transition {
                         ObjectAnimator ofPointF3 = ObjectAnimatorUtils.ofPointF(viewBounds, BOTTOM_RIGHT_PROPERTY, getPathMotion().getPath(i10, i12, i11, i13));
                         AnimatorSet animatorSet = new AnimatorSet();
                         animatorSet.playTogether(ofPointF2, ofPointF3);
-                        animatorSet.addListener(new AnimatorListenerAdapter(viewBounds) { // from class: androidx.transition.ChangeBounds.6
+                        animatorSet.addListener(new AnimatorListenerAdapter(viewBounds) {
                             private final ViewBounds mViewBounds;
-                            final /* synthetic */ ViewBounds val$viewBounds;
+                            final ViewBounds val$viewBounds;
 
                             {
                                 this.val$viewBounds = viewBounds;
@@ -265,9 +263,7 @@ public class ChangeBounds extends Transition {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static class ViewBounds {
+    private static class ViewBounds {
         private int mBottom;
         private int mBottomRightCalls;
         private int mLeft;
@@ -307,7 +303,6 @@ public class ChangeBounds extends Transition {
         }
     }
 
-    /* loaded from: classes3.dex */
     private static class ClipListener extends AnimatorListenerAdapter implements Transition.TransitionListener {
         private final int mEndBottom;
         private final Rect mEndClip;
@@ -324,11 +319,11 @@ public class ChangeBounds extends Transition {
         private final int mStartTop;
         private final View mView;
 
-        @Override // androidx.transition.Transition.TransitionListener
+        @Override
         public void onTransitionEnd(Transition transition) {
         }
 
-        @Override // androidx.transition.Transition.TransitionListener
+        @Override
         public void onTransitionStart(Transition transition) {
         }
 
@@ -348,17 +343,17 @@ public class ChangeBounds extends Transition {
             this.mEndBottom = i8;
         }
 
-        @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        @Override
         public void onAnimationStart(Animator animator) {
             onAnimationStart(animator, false);
         }
 
-        @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        @Override
         public void onAnimationEnd(Animator animator) {
             onAnimationEnd(animator, false);
         }
 
-        @Override // android.animation.Animator.AnimatorListener
+        @Override
         public void onAnimationStart(Animator animator, boolean z) {
             int max = Math.max(this.mStartRight - this.mStartLeft, this.mEndRight - this.mEndLeft);
             int max2 = Math.max(this.mStartBottom - this.mStartTop, this.mEndBottom - this.mEndTop);
@@ -368,7 +363,7 @@ public class ChangeBounds extends Transition {
             this.mView.setClipBounds(z ? this.mEndClip : this.mStartClip);
         }
 
-        @Override // android.animation.Animator.AnimatorListener
+        @Override
         public void onAnimationEnd(Animator animator, boolean z) {
             if (this.mIsCanceled) {
                 return;
@@ -390,25 +385,24 @@ public class ChangeBounds extends Transition {
             }
         }
 
-        @Override // androidx.transition.Transition.TransitionListener
+        @Override
         public void onTransitionCancel(Transition transition) {
             this.mIsCanceled = true;
         }
 
-        @Override // androidx.transition.Transition.TransitionListener
+        @Override
         public void onTransitionPause(Transition transition) {
             this.mView.setTag(R.id.transition_clip, this.mView.getClipBounds());
             this.mView.setClipBounds(this.mEndClipIsNull ? null : this.mEndClip);
         }
 
-        @Override // androidx.transition.Transition.TransitionListener
+        @Override
         public void onTransitionResume(Transition transition) {
             this.mView.setTag(R.id.transition_clip, null);
             this.mView.setClipBounds((Rect) this.mView.getTag(R.id.transition_clip));
         }
     }
 
-    /* loaded from: classes3.dex */
     private static class SuppressLayoutListener extends TransitionListenerAdapter {
         boolean mCanceled = false;
         final ViewGroup mParent;
@@ -417,13 +411,13 @@ public class ChangeBounds extends Transition {
             this.mParent = viewGroup;
         }
 
-        @Override // androidx.transition.TransitionListenerAdapter, androidx.transition.Transition.TransitionListener
+        @Override
         public void onTransitionCancel(Transition transition) {
             ViewGroupUtils.suppressLayout(this.mParent, false);
             this.mCanceled = true;
         }
 
-        @Override // androidx.transition.TransitionListenerAdapter, androidx.transition.Transition.TransitionListener
+        @Override
         public void onTransitionEnd(Transition transition) {
             if (!this.mCanceled) {
                 ViewGroupUtils.suppressLayout(this.mParent, false);
@@ -431,12 +425,12 @@ public class ChangeBounds extends Transition {
             transition.removeListener(this);
         }
 
-        @Override // androidx.transition.TransitionListenerAdapter, androidx.transition.Transition.TransitionListener
+        @Override
         public void onTransitionPause(Transition transition) {
             ViewGroupUtils.suppressLayout(this.mParent, false);
         }
 
-        @Override // androidx.transition.TransitionListenerAdapter, androidx.transition.Transition.TransitionListener
+        @Override
         public void onTransitionResume(Transition transition) {
             ViewGroupUtils.suppressLayout(this.mParent, true);
         }

@@ -13,11 +13,8 @@ import kotlin.Metadata;
 import kotlin.collections.CollectionsKt;
 import kotlin.jvm.JvmStatic;
 @Metadata(d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0004\bÁ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0007\u0010\bJ\u0016\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\u00050\u00042\u0006\u0010\u0003\u001a\u00020\u0002H\u0007¨\u0006\t"}, d2 = {"Lio/appmetrica/analytics/impl/Tl;", "", "Landroid/content/Context;", "context", "", "Lio/appmetrica/analytics/impl/Nl;", CmcdData.OBJECT_TYPE_AUDIO_ONLY, "<init>", "()V", "analytics_binaryProdRelease"}, k = 1, mv = {1, 9, 0})
-/* loaded from: classes5.dex */
 public final class Tl {
-
-    /* renamed from: a  reason: collision with root package name */
-    public static final Tl f785a = new Tl();
+    public static final Tl f784a = new Tl();
 
     private Tl() {
     }
@@ -26,8 +23,8 @@ public final class Tl {
     public static final List<Nl> a(Context context) {
         Integer valueOf;
         Integer valueOf2;
-        List<SubscriptionInfo> list = (List) SystemServiceUtils.accessSystemServiceByNameSafely(context, "telephony_subscription_service", "getting active subcription info list", "SubscriptionManager", new FunctionWithThrowable() { // from class: io.appmetrica.analytics.impl.Tl$$ExternalSyntheticLambda0
-            @Override // io.appmetrica.analytics.coreapi.internal.backport.FunctionWithThrowable
+        List<SubscriptionInfo> list = (List) SystemServiceUtils.accessSystemServiceByNameSafely(context, "telephony_subscription_service", "getting active subcription info list", "SubscriptionManager", new FunctionWithThrowable() {
+            @Override
             public final Object apply(Object obj) {
                 List a2;
                 a2 = Tl.a((SubscriptionManager) obj);
@@ -56,7 +53,6 @@ public final class Tl {
         return CollectionsKt.emptyList();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final List a(SubscriptionManager subscriptionManager) {
         return subscriptionManager.getActiveSubscriptionInfoList();
     }

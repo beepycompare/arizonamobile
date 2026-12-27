@@ -16,17 +16,15 @@ import kotlinx.serialization.encoding.Decoder;
 import kotlinx.serialization.encoding.Encoder;
 import kotlinx.serialization.internal.GeneratedSerializer;
 import kotlinx.serialization.internal.PluginGeneratedSerialDescriptor;
-/* compiled from: PanelsWebNavigation.kt */
 @Metadata(d1 = {"\u0000<\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u0011\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0007\u0018\u0000*\u0004\b\t\u0010\u0001*\u0004\b\n\u0010\u0002*\u0004\b\u000b\u0010\u00032\u001a\u0012\u0016\u0012\u0014\u0012\u0004\u0012\u0002H\u0001\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u0002H\u00030\u00050\u0004B\t\b\u0002¢\u0006\u0004\b\u0006\u0010\u0007B3\b\u0016\u0012\f\u0010\b\u001a\b\u0012\u0004\u0012\u00028\t0\t\u0012\f\u0010\n\u001a\b\u0012\u0004\u0012\u00028\n0\t\u0012\f\u0010\u000b\u001a\b\u0012\u0004\u0012\u00028\u000b0\t¢\u0006\u0004\b\u0006\u0010\fJ\u0015\u0010\r\u001a\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030\t0\u000e¢\u0006\u0002\u0010\u000fJ \u0010\u0010\u001a\u0014\u0012\u0004\u0012\u00028\t\u0012\u0004\u0012\u00028\n\u0012\u0004\u0012\u00028\u000b0\u00052\u0006\u0010\u0011\u001a\u00020\u0012J(\u0010\u0013\u001a\u00020\u00142\u0006\u0010\u0015\u001a\u00020\u00162\u0018\u0010\u0017\u001a\u0014\u0012\u0004\u0012\u00028\t\u0012\u0004\u0012\u00028\n\u0012\u0004\u0012\u00028\u000b0\u0005J\u0015\u0010\u0018\u001a\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030\t0\u000e¢\u0006\u0002\u0010\u000fR\u0011\u0010\u0019\u001a\u00020\u001a¢\u0006\b\n\u0000\u001a\u0004\b\u001b\u0010\u001c¨\u0006\u001d"}, d2 = {"com/arkivanov/decompose/router/panels/PanelsWebNavigation.HistoryItemKey.$serializer", "MC", "DC", "EC", "Lkotlinx/serialization/internal/GeneratedSerializer;", "Lcom/arkivanov/decompose/router/panels/PanelsWebNavigation$HistoryItemKey;", "<init>", "()V", "typeSerial0", "Lkotlinx/serialization/KSerializer;", "typeSerial1", "typeSerial2", "(Lkotlinx/serialization/KSerializer;Lkotlinx/serialization/KSerializer;Lkotlinx/serialization/KSerializer;)V", "childSerializers", "", "()[Lkotlinx/serialization/KSerializer;", "deserialize", "decoder", "Lkotlinx/serialization/encoding/Decoder;", "serialize", "", "encoder", "Lkotlinx/serialization/encoding/Encoder;", "value", "typeParametersSerializers", "descriptor", "Lkotlinx/serialization/descriptors/SerialDescriptor;", "getDescriptor", "()Lkotlinx/serialization/descriptors/SerialDescriptor;", "decompose_release"}, k = 1, mv = {2, 1, 0}, xi = 48)
 @Deprecated(level = DeprecationLevel.HIDDEN, message = "This synthesized declaration should not be used directly")
-/* loaded from: classes4.dex */
-public /* synthetic */ class PanelsWebNavigation$HistoryItemKey$$serializer<MC, DC, EC> implements GeneratedSerializer<PanelsWebNavigation.HistoryItemKey<? extends MC, ? extends DC, ? extends EC>> {
+public class PanelsWebNavigation$HistoryItemKey$$serializer<MC, DC, EC> implements GeneratedSerializer<PanelsWebNavigation.HistoryItemKey<? extends MC, ? extends DC, ? extends EC>> {
     private final SerialDescriptor descriptor;
-    private final /* synthetic */ KSerializer<?> typeSerial0;
-    private final /* synthetic */ KSerializer<?> typeSerial1;
-    private final /* synthetic */ KSerializer<?> typeSerial2;
+    private final KSerializer<?> typeSerial0;
+    private final KSerializer<?> typeSerial1;
+    private final KSerializer<?> typeSerial2;
 
-    @Override // kotlinx.serialization.KSerializer, kotlinx.serialization.SerializationStrategy, kotlinx.serialization.DeserializationStrategy
+    @Override
     public final SerialDescriptor getDescriptor() {
         return this.descriptor;
     }
@@ -39,8 +37,6 @@ public /* synthetic */ class PanelsWebNavigation$HistoryItemKey$$serializer<MC, 
         this.descriptor = pluginGeneratedSerialDescriptor;
     }
 
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
     public PanelsWebNavigation$HistoryItemKey$$serializer(KSerializer<MC> typeSerial0, KSerializer<DC> typeSerial1, KSerializer<EC> typeSerial2) {
         this();
         Intrinsics.checkNotNullParameter(typeSerial0, "typeSerial0");
@@ -51,24 +47,24 @@ public /* synthetic */ class PanelsWebNavigation$HistoryItemKey$$serializer<MC, 
         this.typeSerial2 = typeSerial2;
     }
 
-    private final /* synthetic */ KSerializer getTypeSerial0() {
+    private final KSerializer getTypeSerial0() {
         return this.typeSerial0;
     }
 
-    private final /* synthetic */ KSerializer getTypeSerial1() {
+    private final KSerializer getTypeSerial1() {
         return this.typeSerial1;
     }
 
-    private final /* synthetic */ KSerializer getTypeSerial2() {
+    private final KSerializer getTypeSerial2() {
         return this.typeSerial2;
     }
 
-    @Override // kotlinx.serialization.internal.GeneratedSerializer
+    @Override
     public final KSerializer<?>[] childSerializers() {
         return new KSerializer[]{this.typeSerial0, BuiltinSerializersKt.getNullable(this.typeSerial1), BuiltinSerializersKt.getNullable(this.typeSerial2)};
     }
 
-    @Override // kotlinx.serialization.DeserializationStrategy
+    @Override
     public final PanelsWebNavigation.HistoryItemKey<MC, DC, EC> deserialize(Decoder decoder) {
         int i;
         Object obj;
@@ -125,12 +121,12 @@ public /* synthetic */ class PanelsWebNavigation$HistoryItemKey$$serializer<MC, 
         beginStructure.endStructure(serialDescriptor);
     }
 
-    @Override // kotlinx.serialization.SerializationStrategy
-    public /* bridge */ /* synthetic */ void serialize(Encoder encoder, Object obj) {
+    @Override
+    public void serialize(Encoder encoder, Object obj) {
         serialize(encoder, (PanelsWebNavigation.HistoryItemKey) ((PanelsWebNavigation.HistoryItemKey) obj));
     }
 
-    @Override // kotlinx.serialization.internal.GeneratedSerializer
+    @Override
     public final KSerializer<?>[] typeParametersSerializers() {
         return new KSerializer[]{this.typeSerial0, this.typeSerial1, this.typeSerial2};
     }

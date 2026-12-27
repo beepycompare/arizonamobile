@@ -25,22 +25,18 @@ import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: MovableStackAnimation.kt */
 @Metadata(d1 = {"\u0000T\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0001\u0018\u0000*\b\b\u0000\u0010\u0001*\u00020\u0002*\b\b\u0001\u0010\u0003*\u00020\u00022\u000e\u0012\u0004\u0012\u0002H\u0001\u0012\u0004\u0012\u0002H\u00030\u0004Bv\u0012\u0006\u0010\u0005\u001a\u00020\u0006\u0012e\u0010\u0007\u001aa\u0012\u001f\u0012\u001d\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\t¢\u0006\f\b\n\u0012\b\b\u000b\u0012\u0004\b\b(\f\u0012\u001f\u0012\u001d\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\t¢\u0006\f\b\n\u0012\b\b\u000b\u0012\u0004\b\b(\r\u0012\u0013\u0012\u00110\u000e¢\u0006\f\b\n\u0012\b\b\u000b\u0012\u0004\b\b(\u000f\u0012\u0006\u0012\u0004\u0018\u00010\u00100\b¢\u0006\u0004\b\u0011\u0010\u0012Jc\u0010\u0013\u001a\u00020\u00142\u0012\u0010\u0015\u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\u00162\f\u0010\u0017\u001a\b\u0012\u0004\u0012\u00020\u00140\u001822\u0010\u0019\u001a.\u0012\u001f\u0012\u001d\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\t¢\u0006\f\b\n\u0012\b\b\u000b\u0012\u0004\b\b(\f\u0012\u0004\u0012\u00020\u00140\u001a¢\u0006\u0002\b\u001bH\u0015¢\u0006\u0002\u0010\u001cRm\u0010\u0007\u001aa\u0012\u001f\u0012\u001d\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\t¢\u0006\f\b\n\u0012\b\b\u000b\u0012\u0004\b\b(\f\u0012\u001f\u0012\u001d\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\t¢\u0006\f\b\n\u0012\b\b\u000b\u0012\u0004\b\b(\r\u0012\u0013\u0012\u00110\u000e¢\u0006\f\b\n\u0012\b\b\u000b\u0012\u0004\b\b(\u000f\u0012\u0006\u0012\u0004\u0018\u00010\u00100\bX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u001d"}, d2 = {"Lcom/arkivanov/decompose/extensions/compose/stack/animation/MovableStackAnimation;", "C", "", ExifInterface.GPS_DIRECTION_TRUE, "Lcom/arkivanov/decompose/extensions/compose/stack/animation/AbstractStackAnimation;", "disableInputDuringAnimation", "", "selector", "Lkotlin/Function3;", "Lcom/arkivanov/decompose/Child$Created;", "Lkotlin/ParameterName;", "name", "child", "otherChild", "Lcom/arkivanov/decompose/extensions/compose/stack/animation/Direction;", "direction", "Lcom/arkivanov/decompose/extensions/compose/stack/animation/StackAnimator;", "<init>", "(ZLkotlin/jvm/functions/Function3;)V", "Child", "", "item", "Lcom/arkivanov/decompose/extensions/compose/stack/animation/AbstractStackAnimation$AnimationItem;", "onFinished", "Lkotlin/Function0;", FirebaseAnalytics.Param.CONTENT, "Lkotlin/Function1;", "Landroidx/compose/runtime/Composable;", "(Lcom/arkivanov/decompose/extensions/compose/stack/animation/AbstractStackAnimation$AnimationItem;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;I)V", "extensions-compose_release"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class MovableStackAnimation<C, T> extends AbstractStackAnimation<C, T> {
     public static final int $stable = 0;
     private final Function3<Child.Created<? extends C, ? extends T>, Child.Created<? extends C, ? extends T>, Direction, StackAnimator> selector;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
     public MovableStackAnimation(boolean z, Function3<? super Child.Created<? extends C, ? extends T>, ? super Child.Created<? extends C, ? extends T>, ? super Direction, ? extends StackAnimator> selector) {
         super(z);
         Intrinsics.checkNotNullParameter(selector, "selector");
         this.selector = selector;
     }
 
-    @Override // com.arkivanov.decompose.extensions.compose.stack.animation.AbstractStackAnimation
+    @Override
     protected void Child(final AbstractStackAnimation.AnimationItem<? extends C, ? extends T> item, Function0<Unit> onFinished, Function3<? super Child.Created<? extends C, ? extends T>, ? super Composer, ? super Integer, Unit> content, Composer composer, int i) {
         EmptyStackAnimator invoke;
         Intrinsics.checkNotNullParameter(item, "item");
@@ -79,9 +75,9 @@ public final class MovableStackAnimation<C, T> extends AbstractStackAnimation<C,
         }
         final Function3 function3 = (Function3) rememberedValue2;
         composer.endReplaceGroup();
-        stackAnimator.invoke(item.getDirection(), item.isInitial(), onFinished, ComposableLambdaKt.rememberComposableLambda(1059170347, true, new Function3<Modifier, Composer, Integer, Unit>() { // from class: com.arkivanov.decompose.extensions.compose.stack.animation.MovableStackAnimation$Child$1
-            @Override // kotlin.jvm.functions.Function3
-            public /* bridge */ /* synthetic */ Unit invoke(Modifier modifier, Composer composer2, Integer num) {
+        stackAnimator.invoke(item.getDirection(), item.isInitial(), onFinished, ComposableLambdaKt.rememberComposableLambda(1059170347, true, new Function3<Modifier, Composer, Integer, Unit>() {
+            @Override
+            public Unit invoke(Modifier modifier, Composer composer2, Integer num) {
                 invoke(modifier, composer2, num.intValue());
                 return Unit.INSTANCE;
             }

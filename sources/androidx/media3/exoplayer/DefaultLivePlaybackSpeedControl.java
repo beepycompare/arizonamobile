@@ -6,7 +6,6 @@ import androidx.media3.common.MediaItem;
 import androidx.media3.common.util.Util;
 import com.google.common.base.Preconditions;
 import com.google.common.primitives.Longs;
-/* loaded from: classes3.dex */
 public final class DefaultLivePlaybackSpeedControl implements LivePlaybackSpeedControl {
     public static final float DEFAULT_FALLBACK_MAX_PLAYBACK_SPEED = 1.03f;
     public static final float DEFAULT_FALLBACK_MIN_PLAYBACK_SPEED = 0.97f;
@@ -39,7 +38,6 @@ public final class DefaultLivePlaybackSpeedControl implements LivePlaybackSpeedC
         return (((float) j) * f) + ((1.0f - f) * ((float) j2));
     }
 
-    /* loaded from: classes3.dex */
     public static final class Builder {
         private float fallbackMinPlaybackSpeed = 0.97f;
         private float fallbackMaxPlaybackSpeed = 1.03f;
@@ -118,7 +116,7 @@ public final class DefaultLivePlaybackSpeedControl implements LivePlaybackSpeedC
         this.smoothedMinPossibleLiveOffsetDeviationUs = C.TIME_UNSET;
     }
 
-    @Override // androidx.media3.exoplayer.LivePlaybackSpeedControl
+    @Override
     public void setLiveConfiguration(MediaItem.LiveConfiguration liveConfiguration) {
         float f;
         float f2;
@@ -143,13 +141,13 @@ public final class DefaultLivePlaybackSpeedControl implements LivePlaybackSpeedC
         maybeResetTargetLiveOffsetUs();
     }
 
-    @Override // androidx.media3.exoplayer.LivePlaybackSpeedControl
+    @Override
     public void setTargetLiveOffsetOverrideUs(long j) {
         this.targetLiveOffsetOverrideUs = j;
         maybeResetTargetLiveOffsetUs();
     }
 
-    @Override // androidx.media3.exoplayer.LivePlaybackSpeedControl
+    @Override
     public void notifyRebuffer() {
         long j = this.currentTargetLiveOffsetUs;
         if (j == C.TIME_UNSET) {
@@ -164,7 +162,7 @@ public final class DefaultLivePlaybackSpeedControl implements LivePlaybackSpeedC
         this.lastPlaybackSpeedUpdateMs = C.TIME_UNSET;
     }
 
-    @Override // androidx.media3.exoplayer.LivePlaybackSpeedControl
+    @Override
     public float getAdjustedPlaybackSpeed(long j, long j2) {
         if (this.mediaConfigurationTargetLiveOffsetUs == C.TIME_UNSET) {
             return 1.0f;
@@ -184,7 +182,7 @@ public final class DefaultLivePlaybackSpeedControl implements LivePlaybackSpeedC
         return this.adjustedPlaybackSpeed;
     }
 
-    @Override // androidx.media3.exoplayer.LivePlaybackSpeedControl
+    @Override
     public long getTargetLiveOffsetUs() {
         return this.currentTargetLiveOffsetUs;
     }

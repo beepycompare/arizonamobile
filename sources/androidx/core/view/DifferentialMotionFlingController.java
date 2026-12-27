@@ -4,7 +4,6 @@ import android.content.Context;
 import android.view.MotionEvent;
 import android.view.VelocityTracker;
 import android.view.ViewConfiguration;
-/* loaded from: classes2.dex */
 public class DifferentialMotionFlingController {
     private final Context mContext;
     private final int[] mFlingVelocityThresholds;
@@ -17,26 +16,22 @@ public class DifferentialMotionFlingController {
     private final FlingVelocityThresholdCalculator mVelocityThresholdCalculator;
     private VelocityTracker mVelocityTracker;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public interface DifferentialVelocityProvider {
+    interface DifferentialVelocityProvider {
         float getCurrentVelocity(VelocityTracker velocityTracker, MotionEvent motionEvent, int i);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public interface FlingVelocityThresholdCalculator {
+    interface FlingVelocityThresholdCalculator {
         void calculateFlingVelocityThresholds(Context context, int[] iArr, MotionEvent motionEvent, int i);
     }
 
     public DifferentialMotionFlingController(Context context, DifferentialMotionFlingTarget differentialMotionFlingTarget) {
-        this(context, differentialMotionFlingTarget, new FlingVelocityThresholdCalculator() { // from class: androidx.core.view.DifferentialMotionFlingController$$ExternalSyntheticLambda0
-            @Override // androidx.core.view.DifferentialMotionFlingController.FlingVelocityThresholdCalculator
+        this(context, differentialMotionFlingTarget, new FlingVelocityThresholdCalculator() {
+            @Override
             public final void calculateFlingVelocityThresholds(Context context2, int[] iArr, MotionEvent motionEvent, int i) {
                 DifferentialMotionFlingController.calculateFlingVelocityThresholds(context2, iArr, motionEvent, i);
             }
-        }, new DifferentialVelocityProvider() { // from class: androidx.core.view.DifferentialMotionFlingController$$ExternalSyntheticLambda1
-            @Override // androidx.core.view.DifferentialMotionFlingController.DifferentialVelocityProvider
+        }, new DifferentialVelocityProvider() {
+            @Override
             public final float getCurrentVelocity(VelocityTracker velocityTracker, MotionEvent motionEvent, int i) {
                 float currentVelocity;
                 currentVelocity = DifferentialMotionFlingController.getCurrentVelocity(velocityTracker, motionEvent, i);
@@ -95,7 +90,6 @@ public class DifferentialMotionFlingController {
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static void calculateFlingVelocityThresholds(Context context, int[] iArr, MotionEvent motionEvent, int i) {
         ViewConfiguration viewConfiguration = ViewConfiguration.get(context);
         iArr[0] = ViewConfigurationCompat.getScaledMinimumFlingVelocity(context, viewConfiguration, motionEvent.getDeviceId(), i, motionEvent.getSource());
@@ -109,7 +103,6 @@ public class DifferentialMotionFlingController {
         return this.mVelocityProvider.getCurrentVelocity(this.mVelocityTracker, motionEvent, i);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static float getCurrentVelocity(VelocityTracker velocityTracker, MotionEvent motionEvent, int i) {
         VelocityTrackerCompat.addMovement(velocityTracker, motionEvent);
         VelocityTrackerCompat.computeCurrentVelocity(velocityTracker, 1000);

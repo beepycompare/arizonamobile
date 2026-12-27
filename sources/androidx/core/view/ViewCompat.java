@@ -61,7 +61,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.WeakHashMap;
-/* loaded from: classes2.dex */
 public class ViewCompat {
     public static final int ACCESSIBILITY_LIVE_REGION_ASSERTIVE = 2;
     public static final int ACCESSIBILITY_LIVE_REGION_NONE = 0;
@@ -128,8 +127,8 @@ public class ViewCompat {
     private static boolean sTryHiddenViewTransformMatrixToGlobal = true;
     private static WeakHashMap<View, ViewPropertyAnimatorCompat> sViewPropertyAnimatorMap;
     private static final int[] ACCESSIBILITY_ACTIONS_RESOURCE_IDS = {R.id.accessibility_custom_action_0, R.id.accessibility_custom_action_1, R.id.accessibility_custom_action_2, R.id.accessibility_custom_action_3, R.id.accessibility_custom_action_4, R.id.accessibility_custom_action_5, R.id.accessibility_custom_action_6, R.id.accessibility_custom_action_7, R.id.accessibility_custom_action_8, R.id.accessibility_custom_action_9, R.id.accessibility_custom_action_10, R.id.accessibility_custom_action_11, R.id.accessibility_custom_action_12, R.id.accessibility_custom_action_13, R.id.accessibility_custom_action_14, R.id.accessibility_custom_action_15, R.id.accessibility_custom_action_16, R.id.accessibility_custom_action_17, R.id.accessibility_custom_action_18, R.id.accessibility_custom_action_19, R.id.accessibility_custom_action_20, R.id.accessibility_custom_action_21, R.id.accessibility_custom_action_22, R.id.accessibility_custom_action_23, R.id.accessibility_custom_action_24, R.id.accessibility_custom_action_25, R.id.accessibility_custom_action_26, R.id.accessibility_custom_action_27, R.id.accessibility_custom_action_28, R.id.accessibility_custom_action_29, R.id.accessibility_custom_action_30, R.id.accessibility_custom_action_31};
-    private static final OnReceiveContentViewBehavior NO_OP_ON_RECEIVE_CONTENT_VIEW_BEHAVIOR = new OnReceiveContentViewBehavior() { // from class: androidx.core.view.ViewCompat$$ExternalSyntheticLambda0
-        @Override // androidx.core.view.OnReceiveContentViewBehavior
+    private static final OnReceiveContentViewBehavior NO_OP_ON_RECEIVE_CONTENT_VIEW_BEHAVIOR = new OnReceiveContentViewBehavior() {
+        @Override
         public final ContentInfoCompat onReceiveContent(ContentInfoCompat contentInfoCompat) {
             return ViewCompat.lambda$static$0(contentInfoCompat);
         }
@@ -137,42 +136,34 @@ public class ViewCompat {
     private static final AccessibilityPaneVisibilityManager sAccessibilityPaneVisibilityManager = new AccessibilityPaneVisibilityManager();
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes2.dex */
     public @interface FocusDirection {
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes2.dex */
     public @interface FocusRealDirection {
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes2.dex */
     public @interface FocusRelativeDirection {
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes2.dex */
     public @interface NestedScrollType {
     }
 
-    /* loaded from: classes2.dex */
     public interface OnUnhandledKeyEventListenerCompat {
         boolean onUnhandledKeyEvent(View view, KeyEvent keyEvent);
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes2.dex */
     public @interface ScrollAxis {
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes2.dex */
     public @interface ScrollIndicators {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ ContentInfoCompat lambda$static$0(ContentInfoCompat contentInfoCompat) {
+    static ContentInfoCompat lambda$static$0(ContentInfoCompat contentInfoCompat) {
         return contentInfoCompat;
     }
 
@@ -1059,7 +1050,6 @@ public class ViewCompat {
         return NO_OP_ON_RECEIVE_CONTENT_VIEW_BEHAVIOR;
     }
 
-    /* loaded from: classes2.dex */
     private static final class Api31Impl {
         private Api31Impl() {
         }
@@ -1086,16 +1076,14 @@ public class ViewCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static final class OnReceiveContentListenerAdapter implements android.view.OnReceiveContentListener {
+    private static final class OnReceiveContentListenerAdapter implements android.view.OnReceiveContentListener {
         private final OnReceiveContentListener mJetpackListener;
 
         OnReceiveContentListenerAdapter(OnReceiveContentListener onReceiveContentListener) {
             this.mJetpackListener = onReceiveContentListener;
         }
 
-        @Override // android.view.OnReceiveContentListener
+        @Override
         public ContentInfo onReceiveContent(View view, ContentInfo contentInfo) {
             ContentInfoCompat contentInfoCompat = ContentInfoCompat.toContentInfoCompat(contentInfo);
             ContentInfoCompat onReceiveContent = this.mJetpackListener.onReceiveContent(view, contentInfoCompat);
@@ -1448,16 +1436,14 @@ public class ViewCompat {
     protected ViewCompat() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean dispatchUnhandledKeyEventBeforeHierarchy(View view, KeyEvent keyEvent) {
+    static boolean dispatchUnhandledKeyEventBeforeHierarchy(View view, KeyEvent keyEvent) {
         if (Build.VERSION.SDK_INT >= 28) {
             return false;
         }
         return UnhandledKeyEventManager.at(view).preDispatch(keyEvent);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean dispatchUnhandledKeyEventBeforeCallback(View view, KeyEvent keyEvent) {
+    static boolean dispatchUnhandledKeyEventBeforeCallback(View view, KeyEvent keyEvent) {
         if (Build.VERSION.SDK_INT >= 28) {
             return false;
         }
@@ -1501,22 +1487,18 @@ public class ViewCompat {
     }
 
     private static AccessibilityViewProperty<Boolean> screenReaderFocusableProperty() {
-        return new AccessibilityViewProperty<Boolean>(R.id.tag_screen_reader_focusable, Boolean.class, 28) { // from class: androidx.core.view.ViewCompat.1
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // androidx.core.view.ViewCompat.AccessibilityViewProperty
+        return new AccessibilityViewProperty<Boolean>(R.id.tag_screen_reader_focusable, Boolean.class, 28) {
+            @Override
             public Boolean frameworkGet(View view) {
                 return Boolean.valueOf(Api28Impl.isScreenReaderFocusable(view));
             }
 
-            /* JADX INFO: Access modifiers changed from: package-private */
-            @Override // androidx.core.view.ViewCompat.AccessibilityViewProperty
+            @Override
             public void frameworkSet(View view, Boolean bool) {
                 Api28Impl.setScreenReaderFocusable(view, bool.booleanValue());
             }
 
-            /* JADX INFO: Access modifiers changed from: package-private */
-            @Override // androidx.core.view.ViewCompat.AccessibilityViewProperty
+            @Override
             public boolean shouldUpdate(Boolean bool, Boolean bool2) {
                 return !booleanNullToFalseEquals(bool, bool2);
             }
@@ -1537,22 +1519,18 @@ public class ViewCompat {
     }
 
     private static AccessibilityViewProperty<CharSequence> paneTitleProperty() {
-        return new AccessibilityViewProperty<CharSequence>(R.id.tag_accessibility_pane_title, CharSequence.class, 8, 28) { // from class: androidx.core.view.ViewCompat.2
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // androidx.core.view.ViewCompat.AccessibilityViewProperty
+        return new AccessibilityViewProperty<CharSequence>(R.id.tag_accessibility_pane_title, CharSequence.class, 8, 28) {
+            @Override
             public CharSequence frameworkGet(View view) {
                 return Api28Impl.getAccessibilityPaneTitle(view);
             }
 
-            /* JADX INFO: Access modifiers changed from: package-private */
-            @Override // androidx.core.view.ViewCompat.AccessibilityViewProperty
+            @Override
             public void frameworkSet(View view, CharSequence charSequence) {
                 Api28Impl.setAccessibilityPaneTitle(view, charSequence);
             }
 
-            /* JADX INFO: Access modifiers changed from: package-private */
-            @Override // androidx.core.view.ViewCompat.AccessibilityViewProperty
+            @Override
             public boolean shouldUpdate(CharSequence charSequence, CharSequence charSequence2) {
                 return !TextUtils.equals(charSequence, charSequence2);
             }
@@ -1560,22 +1538,18 @@ public class ViewCompat {
     }
 
     private static AccessibilityViewProperty<CharSequence> stateDescriptionProperty() {
-        return new AccessibilityViewProperty<CharSequence>(R.id.tag_state_description, CharSequence.class, 64, 30) { // from class: androidx.core.view.ViewCompat.3
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // androidx.core.view.ViewCompat.AccessibilityViewProperty
+        return new AccessibilityViewProperty<CharSequence>(R.id.tag_state_description, CharSequence.class, 64, 30) {
+            @Override
             public CharSequence frameworkGet(View view) {
                 return Api30Impl.getStateDescription(view);
             }
 
-            /* JADX INFO: Access modifiers changed from: package-private */
-            @Override // androidx.core.view.ViewCompat.AccessibilityViewProperty
+            @Override
             public void frameworkSet(View view, CharSequence charSequence) {
                 Api30Impl.setStateDescription(view, charSequence);
             }
 
-            /* JADX INFO: Access modifiers changed from: package-private */
-            @Override // androidx.core.view.ViewCompat.AccessibilityViewProperty
+            @Override
             public boolean shouldUpdate(CharSequence charSequence, CharSequence charSequence2) {
                 return !TextUtils.equals(charSequence, charSequence2);
             }
@@ -1592,31 +1566,25 @@ public class ViewCompat {
     }
 
     private static AccessibilityViewProperty<Boolean> accessibilityHeadingProperty() {
-        return new AccessibilityViewProperty<Boolean>(R.id.tag_accessibility_heading, Boolean.class, 28) { // from class: androidx.core.view.ViewCompat.4
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // androidx.core.view.ViewCompat.AccessibilityViewProperty
+        return new AccessibilityViewProperty<Boolean>(R.id.tag_accessibility_heading, Boolean.class, 28) {
+            @Override
             public Boolean frameworkGet(View view) {
                 return Boolean.valueOf(Api28Impl.isAccessibilityHeading(view));
             }
 
-            /* JADX INFO: Access modifiers changed from: package-private */
-            @Override // androidx.core.view.ViewCompat.AccessibilityViewProperty
+            @Override
             public void frameworkSet(View view, Boolean bool) {
                 Api28Impl.setAccessibilityHeading(view, bool.booleanValue());
             }
 
-            /* JADX INFO: Access modifiers changed from: package-private */
-            @Override // androidx.core.view.ViewCompat.AccessibilityViewProperty
+            @Override
             public boolean shouldUpdate(Boolean bool, Boolean bool2) {
                 return !booleanNullToFalseEquals(bool, bool2);
             }
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static abstract class AccessibilityViewProperty<T> {
+    static abstract class AccessibilityViewProperty<T> {
         private final int mContentChangeType;
         private final int mFrameworkMinimumSdk;
         private final int mTagKey;
@@ -1709,18 +1677,17 @@ public class ViewCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     static class AccessibilityPaneVisibilityManager implements ViewTreeObserver.OnGlobalLayoutListener, View.OnAttachStateChangeListener {
         private final WeakHashMap<View, Boolean> mPanesToVisible = new WeakHashMap<>();
 
-        @Override // android.view.View.OnAttachStateChangeListener
+        @Override
         public void onViewDetachedFromWindow(View view) {
         }
 
         AccessibilityPaneVisibilityManager() {
         }
 
-        @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
+        @Override
         public void onGlobalLayout() {
             if (Build.VERSION.SDK_INT < 28) {
                 for (Map.Entry<View, Boolean> entry : this.mPanesToVisible.entrySet()) {
@@ -1729,7 +1696,7 @@ public class ViewCompat {
             }
         }
 
-        @Override // android.view.View.OnAttachStateChangeListener
+        @Override
         public void onViewAttachedToWindow(View view) {
             registerForLayoutCallback(view);
         }
@@ -1767,7 +1734,6 @@ public class ViewCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     static class UnhandledKeyEventManager {
         private static final ArrayList<WeakReference<View>> sViewsWithListeners = new ArrayList<>();
         private WeakHashMap<View, Boolean> mViewsContainingListeners = null;
@@ -1927,9 +1893,7 @@ public class ViewCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class Api21Impl {
+    private static class Api21Impl {
         private Api21Impl() {
         }
 
@@ -1943,10 +1907,10 @@ public class ViewCompat {
         }
 
         static void setOnApplyWindowInsetsListener(final View view, final OnApplyWindowInsetsListener onApplyWindowInsetsListener) {
-            View.OnApplyWindowInsetsListener onApplyWindowInsetsListener2 = onApplyWindowInsetsListener != null ? new View.OnApplyWindowInsetsListener() { // from class: androidx.core.view.ViewCompat.Api21Impl.1
+            View.OnApplyWindowInsetsListener onApplyWindowInsetsListener2 = onApplyWindowInsetsListener != null ? new View.OnApplyWindowInsetsListener() {
                 WindowInsetsCompat mLastInsets = null;
 
-                @Override // android.view.View.OnApplyWindowInsetsListener
+                @Override
                 public WindowInsets onApplyWindowInsets(View view2, WindowInsets windowInsets) {
                     WindowInsetsCompat windowInsetsCompat = WindowInsetsCompat.toWindowInsetsCompat(windowInsets, view2);
                     if (Build.VERSION.SDK_INT < 30) {
@@ -1985,9 +1949,7 @@ public class ViewCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class Api23Impl {
+    private static class Api23Impl {
         private Api23Impl() {
         }
 
@@ -2003,9 +1965,7 @@ public class ViewCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class Api29Impl {
+    private static class Api29Impl {
         private Api29Impl() {
         }
 
@@ -2038,9 +1998,7 @@ public class ViewCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class Api30Impl {
+    private static class Api30Impl {
         private Api30Impl() {
         }
 
@@ -2077,7 +2035,6 @@ public class ViewCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     static class Api26Impl {
         private Api26Impl() {
         }
@@ -2147,7 +2104,6 @@ public class ViewCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     static class Api24Impl {
         private Api24Impl() {
         }
@@ -2177,9 +2133,7 @@ public class ViewCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class Api28Impl {
+    static class Api28Impl {
         private Api28Impl() {
         }
 
@@ -2218,8 +2172,8 @@ public class ViewCompat {
                 view.setTag(R.id.tag_unhandled_key_listeners, simpleArrayMap);
             }
             Objects.requireNonNull(onUnhandledKeyEventListenerCompat);
-            View.OnUnhandledKeyEventListener onUnhandledKeyEventListener = new View.OnUnhandledKeyEventListener() { // from class: androidx.core.view.ViewCompat$Api28Impl$$ExternalSyntheticLambda0
-                @Override // android.view.View.OnUnhandledKeyEventListener
+            View.OnUnhandledKeyEventListener onUnhandledKeyEventListener = new View.OnUnhandledKeyEventListener() {
+                @Override
                 public final boolean onUnhandledKeyEvent(View view2, KeyEvent keyEvent) {
                     return ViewCompat.OnUnhandledKeyEventListenerCompat.this.onUnhandledKeyEvent(view2, keyEvent);
                 }
@@ -2242,7 +2196,6 @@ public class ViewCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     static class Api20Impl {
         private Api20Impl() {
         }

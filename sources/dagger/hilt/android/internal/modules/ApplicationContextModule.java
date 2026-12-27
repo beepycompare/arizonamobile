@@ -6,7 +6,6 @@ import dagger.Module;
 import dagger.Provides;
 import dagger.hilt.android.internal.Contexts;
 @Module
-/* loaded from: classes5.dex */
 public final class ApplicationContextModule {
     private final Context applicationContext;
 
@@ -14,15 +13,13 @@ public final class ApplicationContextModule {
         this.applicationContext = applicationContext;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
     @Provides
-    public Context provideContext() {
+    Context provideContext() {
         return this.applicationContext;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
     @Provides
-    public Application provideApplication() {
+    Application provideApplication() {
         return Contexts.getApplication(this.applicationContext);
     }
 }

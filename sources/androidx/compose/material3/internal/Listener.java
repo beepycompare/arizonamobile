@@ -11,11 +11,8 @@ import java.util.List;
 import kotlin.Metadata;
 import kotlin.jvm.JvmStatic;
 import kotlin.text.StringsKt;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: AccessibilityServiceStateProvider.android.kt */
 @Metadata(d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0002\b\u0010\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0010\u0002\n\u0002\b\u0006*\u0002\u0014\u0017\b\u0003\u0018\u00002\u00020\u00012\b\u0012\u0004\u0012\u00020\u00030\u0002:\u0001(B\u001f\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0003\u0012\u0006\u0010\u0006\u001a\u00020\u0003¢\u0006\u0004\b\u0007\u0010\bJ\u0010\u0010\"\u001a\u00020#2\u0006\u0010$\u001a\u00020\u0003H\u0016J\u000e\u0010%\u001a\u00020#2\u0006\u0010&\u001a\u00020\u001aJ\u000e\u0010'\u001a\u00020#2\u0006\u0010&\u001a\u00020\u001aR\u0011\u0010\u0005\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u0011\u0010\u0006\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\nR+\u0010\r\u001a\u00020\u00032\u0006\u0010\f\u001a\u00020\u00038B@BX\u0082\u008e\u0002¢\u0006\u0012\n\u0004\b\u0011\u0010\u0012\u001a\u0004\b\u000e\u0010\n\"\u0004\b\u000f\u0010\u0010R\u0012\u0010\u0013\u001a\u0004\u0018\u00010\u0014X\u0082\u0004¢\u0006\u0004\n\u0002\u0010\u0015R\u0012\u0010\u0016\u001a\u0004\u0018\u00010\u0017X\u0082\u0004¢\u0006\u0004\n\u0002\u0010\u0018R\u0018\u0010\u0019\u001a\u00020\u0003*\u00020\u001a8BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b\u001b\u0010\u001cR\u0018\u0010\u001d\u001a\u00020\u0003*\u00020\u001a8BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b\u001e\u0010\u001cR\u0014\u0010\u001f\u001a\u00020\u00038VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b \u0010!¨\u0006)"}, d2 = {"Landroidx/compose/material3/internal/Listener;", "Landroid/view/accessibility/AccessibilityManager$AccessibilityStateChangeListener;", "Landroidx/compose/runtime/State;", "", "listenToTouchExplorationState", "listenToSwitchAccessState", "listenToVoiceAccessState", "<init>", "(ZZZ)V", "getListenToSwitchAccessState", "()Z", "getListenToVoiceAccessState", "<set-?>", "accessibilityEnabled", "getAccessibilityEnabled", "setAccessibilityEnabled", "(Z)V", "accessibilityEnabled$delegate", "Landroidx/compose/runtime/MutableState;", "touchExplorationListener", "androidx/compose/material3/internal/Listener$touchExplorationListener$1", "Landroidx/compose/material3/internal/Listener$touchExplorationListener$1;", "otherA11yServicesListener", "androidx/compose/material3/internal/Listener$otherA11yServicesListener$1", "Landroidx/compose/material3/internal/Listener$otherA11yServicesListener$1;", "switchAccessEnabled", "Landroid/view/accessibility/AccessibilityManager;", "getSwitchAccessEnabled", "(Landroid/view/accessibility/AccessibilityManager;)Z", "voiceAccessEnabled", "getVoiceAccessEnabled", "value", "getValue", "()Ljava/lang/Boolean;", "onAccessibilityStateChanged", "", "enabled", "register", "am", "unregister", "Api33Impl", "material3"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class Listener implements AccessibilityManager.AccessibilityStateChangeListener, State<Boolean> {
+final class Listener implements AccessibilityManager.AccessibilityStateChangeListener, State<Boolean> {
     private final MutableState accessibilityEnabled$delegate;
     private final boolean listenToSwitchAccessState;
     private final boolean listenToVoiceAccessState;
@@ -52,7 +49,6 @@ public final class Listener implements AccessibilityManager.AccessibilityStateCh
         this.accessibilityEnabled$delegate.setValue(Boolean.valueOf(z));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final boolean getSwitchAccessEnabled(AccessibilityManager accessibilityManager) {
         List<AccessibilityServiceInfo> enabledAccessibilityServiceList = accessibilityManager.getEnabledAccessibilityServiceList(16);
         int size = enabledAccessibilityServiceList.size();
@@ -65,7 +61,6 @@ public final class Listener implements AccessibilityManager.AccessibilityStateCh
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final boolean getVoiceAccessEnabled(AccessibilityManager accessibilityManager) {
         List<AccessibilityServiceInfo> enabledAccessibilityServiceList = accessibilityManager.getEnabledAccessibilityServiceList(16);
         int size = enabledAccessibilityServiceList.size();
@@ -78,43 +73,48 @@ public final class Listener implements AccessibilityManager.AccessibilityStateCh
         return false;
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    /* JADX WARN: Code restructure failed: missing block: B:14:0x001e, code lost:
-        if (r0.getSwitchAccessEnabled() == true) goto L7;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:21:0x002d, code lost:
-        if (r2.getVoiceAccessEnabled() == true) goto L7;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:7:0x000f, code lost:
-        if (r0.getEnabled() == true) goto L7;
-     */
-    @Override // androidx.compose.runtime.State
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public Boolean getValue() {
-        boolean z;
-        if (getAccessibilityEnabled()) {
-            Listener$touchExplorationListener$1 listener$touchExplorationListener$1 = this.touchExplorationListener;
-            z = true;
-            if (listener$touchExplorationListener$1 != null) {
-            }
-            if (this.listenToSwitchAccessState) {
-                Listener$otherA11yServicesListener$1 listener$otherA11yServicesListener$1 = this.otherA11yServicesListener;
-                if (listener$otherA11yServicesListener$1 != null) {
-                }
-            }
-            if (this.listenToVoiceAccessState) {
-                Listener$otherA11yServicesListener$1 listener$otherA11yServicesListener$12 = this.otherA11yServicesListener;
-                if (listener$otherA11yServicesListener$12 != null) {
-                }
-            }
-        }
-        z = false;
-        return Boolean.valueOf(z);
+    public java.lang.Boolean getValue() {
+        /*
+            r2 = this;
+            boolean r0 = r2.getAccessibilityEnabled()
+            if (r0 == 0) goto L30
+            androidx.compose.material3.internal.Listener$touchExplorationListener$1 r0 = r2.touchExplorationListener
+            r1 = 1
+            if (r0 == 0) goto L12
+            boolean r0 = r0.getEnabled()
+            if (r0 != r1) goto L12
+            goto L31
+        L12:
+            boolean r0 = r2.listenToSwitchAccessState
+            if (r0 == 0) goto L21
+            androidx.compose.material3.internal.Listener$otherA11yServicesListener$1 r0 = r2.otherA11yServicesListener
+            if (r0 == 0) goto L21
+            boolean r0 = r0.getSwitchAccessEnabled()
+            if (r0 != r1) goto L21
+            goto L31
+        L21:
+            boolean r0 = r2.listenToVoiceAccessState
+            if (r0 == 0) goto L30
+            androidx.compose.material3.internal.Listener$otherA11yServicesListener$1 r2 = r2.otherA11yServicesListener
+            if (r2 == 0) goto L30
+            boolean r2 = r2.getVoiceAccessEnabled()
+            if (r2 != r1) goto L30
+            goto L31
+        L30:
+            r1 = 0
+        L31:
+            java.lang.Boolean r2 = java.lang.Boolean.valueOf(r1)
+            return r2
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.material3.internal.Listener.getValue():java.lang.Boolean");
     }
 
-    @Override // android.view.accessibility.AccessibilityManager.AccessibilityStateChangeListener
+    @Override
     public void onAccessibilityStateChanged(boolean z) {
         setAccessibilityEnabled(z);
     }
@@ -149,11 +149,8 @@ public final class Listener implements AccessibilityManager.AccessibilityStateCh
         Api33Impl.removeAccessibilityServicesStateChangeListener(accessibilityManager, listener$otherA11yServicesListener$1);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: AccessibilityServiceStateProvider.android.kt */
     @Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\bÃ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0018\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\tH\u0007J\u0018\u0010\n\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\tH\u0007¨\u0006\u000b"}, d2 = {"Landroidx/compose/material3/internal/Listener$Api33Impl;", "", "<init>", "()V", "addAccessibilityServicesStateChangeListener", "", "am", "Landroid/view/accessibility/AccessibilityManager;", ServiceSpecificExtraArgs.CastExtraArgs.LISTENER, "Landroid/view/accessibility/AccessibilityManager$AccessibilityServicesStateChangeListener;", "removeAccessibilityServicesStateChangeListener", "material3"}, k = 1, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes.dex */
-    public static final class Api33Impl {
+    private static final class Api33Impl {
         public static final Api33Impl INSTANCE = new Api33Impl();
 
         private Api33Impl() {

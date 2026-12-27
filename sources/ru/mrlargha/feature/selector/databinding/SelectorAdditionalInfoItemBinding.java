@@ -9,7 +9,6 @@ import android.widget.TextView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.selector.R;
-/* loaded from: classes6.dex */
 public final class SelectorAdditionalInfoItemBinding implements ViewBinding {
     public final ImageView line;
     private final FrameLayout rootView;
@@ -23,7 +22,7 @@ public final class SelectorAdditionalInfoItemBinding implements ViewBinding {
         this.tvValue = textView2;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

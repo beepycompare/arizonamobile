@@ -8,7 +8,6 @@ import io.reactivex.disposables.Disposable;
 import io.reactivex.internal.functions.ObjectHelper;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.atomic.AtomicInteger;
-/* loaded from: classes5.dex */
 public final class SingleEquals<T> extends Single<Boolean> {
     final SingleSource<? extends T> first;
     final SingleSource<? extends T> second;
@@ -18,7 +17,7 @@ public final class SingleEquals<T> extends Single<Boolean> {
         this.second = singleSource2;
     }
 
-    @Override // io.reactivex.Single
+    @Override
     protected void subscribeActual(SingleObserver<? super Boolean> singleObserver) {
         AtomicInteger atomicInteger = new AtomicInteger();
         Object[] objArr = {null, null};
@@ -28,7 +27,6 @@ public final class SingleEquals<T> extends Single<Boolean> {
         this.second.subscribe(new InnerObserver(1, compositeDisposable, objArr, singleObserver, atomicInteger));
     }
 
-    /* loaded from: classes5.dex */
     static class InnerObserver<T> implements SingleObserver<T> {
         final AtomicInteger count;
         final SingleObserver<? super Boolean> downstream;
@@ -44,12 +42,12 @@ public final class SingleEquals<T> extends Single<Boolean> {
             this.count = atomicInteger;
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onSubscribe(Disposable disposable) {
             this.set.add(disposable);
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onSuccess(T t) {
             this.values[this.index] = t;
             if (this.count.incrementAndGet() == 2) {
@@ -59,7 +57,7 @@ public final class SingleEquals<T> extends Single<Boolean> {
             }
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onError(Throwable th) {
             int i;
             do {

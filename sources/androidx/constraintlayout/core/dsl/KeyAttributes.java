@@ -2,7 +2,6 @@ package androidx.constraintlayout.core.dsl;
 
 import androidx.constraintlayout.core.motion.utils.TypedValues;
 import java.util.Arrays;
-/* loaded from: classes2.dex */
 public class KeyAttributes extends Keys {
     private int[] mFrames;
     private String[] mTarget;
@@ -23,21 +22,18 @@ public class KeyAttributes extends Keys {
     private float[] mTranslationY = null;
     private float[] mTranslationZ = null;
 
-    /* loaded from: classes2.dex */
     public enum Fit {
         SPLINE,
         LINEAR
     }
 
-    /* loaded from: classes2.dex */
     public enum Visibility {
         VISIBLE,
         INVISIBLE,
         GONE
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public KeyAttributes(int i, String... strArr) {
+    KeyAttributes(int i, String... strArr) {
         this.mFrames = null;
         this.mTarget = strArr;
         int[] iArr = new int[i];
@@ -191,8 +187,7 @@ public class KeyAttributes extends Keys {
         return sb.toString();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void attributesToString(StringBuilder sb) {
+    protected void attributesToString(StringBuilder sb) {
         append(sb, TypedValues.AttributesType.S_TARGET, this.mTarget);
         sb.append("frame:").append(Arrays.toString(this.mFrames)).append(",\n");
         append(sb, "easing", this.mTransitionEasing);

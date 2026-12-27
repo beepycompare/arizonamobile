@@ -5,10 +5,8 @@ import com.google.android.gms.common.internal.Objects;
 import com.google.android.gms.common.internal.Preconditions;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
 import com.google.android.gms.common.server.response.FastJsonResponse;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public abstract class FastSafeParcelableJsonResponse extends FastJsonResponse implements SafeParcelable {
-    @Override // android.os.Parcelable
+    @Override
     public final int describeContents() {
         return 0;
     }
@@ -36,7 +34,7 @@ public abstract class FastSafeParcelableJsonResponse extends FastJsonResponse im
         return false;
     }
 
-    @Override // com.google.android.gms.common.server.response.FastJsonResponse
+    @Override
     public Object getValueObject(String str) {
         return null;
     }
@@ -51,7 +49,7 @@ public abstract class FastSafeParcelableJsonResponse extends FastJsonResponse im
         return i;
     }
 
-    @Override // com.google.android.gms.common.server.response.FastJsonResponse
+    @Override
     public boolean isPrimitiveFieldSet(String str) {
         return false;
     }

@@ -12,7 +12,6 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
-/* loaded from: classes4.dex */
 public abstract class BaseGlideUrlLoader<Model> implements ModelLoader<Model, InputStream> {
     private final ModelLoader<GlideUrl, InputStream> concreteLoader;
     private final ModelCache<Model, GlideUrl> modelCache;
@@ -28,7 +27,7 @@ public abstract class BaseGlideUrlLoader<Model> implements ModelLoader<Model, In
         this.modelCache = modelCache;
     }
 
-    @Override // com.bumptech.glide.load.model.ModelLoader
+    @Override
     public ModelLoader.LoadData<InputStream> buildLoadData(Model model, int i, int i2, Options options) {
         ModelCache<Model, GlideUrl> modelCache = this.modelCache;
         GlideUrl glideUrl = modelCache != null ? modelCache.get(model, i, i2) : null;

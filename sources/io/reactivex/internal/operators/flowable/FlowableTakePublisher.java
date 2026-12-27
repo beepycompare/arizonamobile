@@ -4,7 +4,6 @@ import io.reactivex.Flowable;
 import io.reactivex.internal.operators.flowable.FlowableTake;
 import org.reactivestreams.Publisher;
 import org.reactivestreams.Subscriber;
-/* loaded from: classes5.dex */
 public final class FlowableTakePublisher<T> extends Flowable<T> {
     final long limit;
     final Publisher<T> source;
@@ -14,7 +13,7 @@ public final class FlowableTakePublisher<T> extends Flowable<T> {
         this.limit = j;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super T> subscriber) {
         this.source.subscribe(new FlowableTake.TakeSubscriber(subscriber, this.limit));
     }

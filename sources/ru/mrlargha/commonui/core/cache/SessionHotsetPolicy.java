@@ -19,9 +19,7 @@ import kotlin.ranges.RangesKt;
 import kotlin.sequences.Sequence;
 import kotlin.sequences.SequencesKt;
 import ru.mrlargha.commonui.core.cache.SessionHotsetPolicy;
-/* compiled from: SessionHotsetPolicy.kt */
 @Metadata(d1 = {"\u0000h\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\t\n\u0002\b\u0003\n\u0002\u0010%\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0010\u0018\u0000 =*\u0004\b\u0000\u0010\u00012\u00020\u0002:\u0002<=B\u001b\u0012\b\b\u0002\u0010\u0003\u001a\u00020\u0004\u0012\b\b\u0002\u0010\u0005\u001a\u00020\u0006¢\u0006\u0004\b\u0007\u0010\bJ=\u0010\u0010\u001a\b\u0012\u0004\u0012\u00028\u00000\u00112\u0006\u0010\u0012\u001a\u00028\u00002\u0006\u0010\u0013\u001a\u00020\u00062\u0006\u0010\u0014\u001a\u00020\u00062\b\b\u0002\u0010\u0015\u001a\u00020\u00062\b\b\u0002\u0010\u0016\u001a\u00020\u0017¢\u0006\u0002\u0010\u0018J)\u0010\u0019\u001a\b\u0012\u0004\u0012\u00028\u00000\u001a2\u0006\u0010\u0012\u001a\u00028\u00002\u0006\u0010\u0013\u001a\u00020\u00062\u0006\u0010\u0014\u001a\u00020\u0006¢\u0006\u0002\u0010\u001bJ1\u0010\u001c\u001a\b\u0012\u0004\u0012\u00028\u00000\u001d2\u0006\u0010\u0012\u001a\u00028\u00002\u0006\u0010\u0013\u001a\u00020\u00062\u0006\u0010\u001e\u001a\u00020\u00062\u0006\u0010\u0014\u001a\u00020\u0006¢\u0006\u0002\u0010\u001fJ\u001a\u0010 \u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00028\u00000\"0!2\u0006\u0010\u0014\u001a\u00020\u0006J7\u0010#\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00028\u00000\"0!2\u0006\u0010\u0012\u001a\u00028\u00002\u0006\u0010\u0013\u001a\u00020\u00062\u0006\u0010$\u001a\u00020%2\u0006\u0010\u0014\u001a\u00020\u0006¢\u0006\u0002\u0010&J\u001b\u0010'\u001a\u00020\u00172\u0006\u0010\u0012\u001a\u00028\u00002\u0006\u0010\u0013\u001a\u00020\u0006¢\u0006\u0002\u0010(J\r\u0010)\u001a\u0004\u0018\u00010\u0006¢\u0006\u0002\u0010*J\u0006\u0010+\u001a\u00020,J\u0006\u0010-\u001a\u00020.J\u001c\u0010/\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00028\u00000\"0!2\u0006\u0010\u0014\u001a\u00020\u0006H\u0002J\u001e\u00100\u001a\b\u0012\u0004\u0012\u00028\u00000\u000b2\u000e\u00101\u001a\n\u0012\u0004\u0012\u00028\u0000\u0018\u00010\u000bH\u0002J,\u00102\u001a\b\u0012\u0004\u0012\u00028\u00000\"2\f\u00103\u001a\b\u0012\u0004\u0012\u00028\u00000\u000b2\u0006\u0010$\u001a\u00020%2\u0006\u0010\u0014\u001a\u00020\u0006H\u0002J\u0015\u00104\u001a\u00020\u00062\u0006\u0010\u0012\u001a\u00028\u0000H\u0002¢\u0006\u0002\u00105J\b\u00106\u001a\u00020.H\u0002J\b\u00107\u001a\u00020\u0006H\u0002J\u0010\u00108\u001a\u00020.2\u0006\u0010\u0014\u001a\u00020\u0006H\u0002J\u0018\u00109\u001a\u00020\u00062\u0006\u0010:\u001a\u00020\u00062\u0006\u0010;\u001a\u00020\u0006H\u0002R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0006X\u0082\u0004¢\u0006\u0002\n\u0000R \u0010\t\u001a\u0014\u0012\u0004\u0012\u00028\u0000\u0012\n\u0012\b\u0012\u0004\u0012\u00028\u00000\u000b0\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\f\u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00020\u00060\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u0006X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u0006X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0004X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006>"}, d2 = {"Lru/mrlargha/commonui/core/cache/SessionHotsetPolicy;", "K", "", "maxHiddenEntries", "", "hiddenTtlMs", "", "<init>", "(IJ)V", "hiddenByKey", "", "Lru/mrlargha/commonui/core/cache/SessionHotsetPolicy$HiddenRecord;", "hideGenerationByKey", "lastEventAtMs", "insertionSequence", "peakHiddenEntries", "onHidden", "Lru/mrlargha/commonui/core/cache/SessionHotsetHideDecision;", "key", "entryToken", "nowMs", "hiddenAtMs", "mustAdmit", "", "(Ljava/lang/Object;JJJZ)Lru/mrlargha/commonui/core/cache/SessionHotsetHideDecision;", "onVisible", "Lru/mrlargha/commonui/core/cache/SessionHotsetShowDecision;", "(Ljava/lang/Object;JJ)Lru/mrlargha/commonui/core/cache/SessionHotsetShowDecision;", "onExpiry", "Lru/mrlargha/commonui/core/cache/SessionHotsetExpiryDecision;", "hideGeneration", "(Ljava/lang/Object;JJJ)Lru/mrlargha/commonui/core/cache/SessionHotsetExpiryDecision;", "sweepExpired", "", "Lru/mrlargha/commonui/core/cache/SessionHotsetEviction;", "onExternalEviction", "reason", "Lru/mrlargha/commonui/core/cache/SessionHotsetEvictionReason;", "(Ljava/lang/Object;JLru/mrlargha/commonui/core/cache/SessionHotsetEvictionReason;J)Ljava/util/List;", "dropHidden", "(Ljava/lang/Object;J)Z", "nextExpiryAtMs", "()Ljava/lang/Long;", "snapshot", "Lru/mrlargha/commonui/core/cache/SessionHotsetSnapshot;", "clearSession", "", "pruneExpired", "selectCapacityVictim", "protectedRecord", "evictionOf", "record", "nextHideGeneration", "(Ljava/lang/Object;)J", "updatePeak", "nextSequence", "checkTime", "saturatedAdd", TtmlNode.LEFT, TtmlNode.RIGHT, "HiddenRecord", "Companion", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class SessionHotsetPolicy<K> {
     public static final Companion Companion = new Companion(null);
     public static final long DEFAULT_HIDDEN_TTL_MS = 900000;
@@ -45,8 +43,7 @@ public final class SessionHotsetPolicy<K> {
         return j + j2;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean selectCapacityVictim$lambda$0(HiddenRecord hiddenRecord, HiddenRecord it) {
+    static final boolean selectCapacityVictim$lambda$0(HiddenRecord hiddenRecord, HiddenRecord it) {
         Intrinsics.checkNotNullParameter(it, "it");
         return it != hiddenRecord;
     }
@@ -65,15 +62,12 @@ public final class SessionHotsetPolicy<K> {
         }
     }
 
-    public /* synthetic */ SessionHotsetPolicy(int i, long j, int i2, DefaultConstructorMarker defaultConstructorMarker) {
+    public SessionHotsetPolicy(int i, long j, int i2, DefaultConstructorMarker defaultConstructorMarker) {
         this((i2 & 1) != 0 ? 10 : i, (i2 & 2) != 0 ? DEFAULT_HIDDEN_TTL_MS : j);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: SessionHotsetPolicy.kt */
     @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\t\n\u0002\b\u0018\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0082\b\u0018\u0000*\u0004\b\u0001\u0010\u00012\u00020\u0002B7\u0012\u0006\u0010\u0003\u001a\u00028\u0001\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0005\u0012\u0006\u0010\u0007\u001a\u00020\u0005\u0012\u0006\u0010\b\u001a\u00020\u0005\u0012\u0006\u0010\t\u001a\u00020\u0005¢\u0006\u0004\b\n\u0010\u000bJ\u000e\u0010\u0015\u001a\u00028\u0001HÆ\u0003¢\u0006\u0002\u0010\rJ\t\u0010\u0016\u001a\u00020\u0005HÆ\u0003J\t\u0010\u0017\u001a\u00020\u0005HÆ\u0003J\t\u0010\u0018\u001a\u00020\u0005HÆ\u0003J\t\u0010\u0019\u001a\u00020\u0005HÆ\u0003J\t\u0010\u001a\u001a\u00020\u0005HÆ\u0003JP\u0010\u001b\u001a\b\u0012\u0004\u0012\u00028\u00010\u00002\b\b\u0002\u0010\u0003\u001a\u00028\u00012\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u00052\b\b\u0002\u0010\u0007\u001a\u00020\u00052\b\b\u0002\u0010\b\u001a\u00020\u00052\b\b\u0002\u0010\t\u001a\u00020\u0005HÆ\u0001¢\u0006\u0002\u0010\u001cJ\u0014\u0010\u001d\u001a\u00020\u001e2\b\u0010\u001f\u001a\u0004\u0018\u00010\u0002HÖ\u0083\u0004J\n\u0010 \u001a\u00020!HÖ\u0081\u0004J\n\u0010\"\u001a\u00020#HÖ\u0081\u0004R\u0013\u0010\u0003\u001a\u00028\u0001¢\u0006\n\n\u0002\u0010\u000e\u001a\u0004\b\f\u0010\rR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010R\u0011\u0010\u0006\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0010R\u0011\u0010\u0007\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0012\u0010\u0010R\u0011\u0010\b\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0010R\u0011\u0010\t\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0014\u0010\u0010¨\u0006$"}, d2 = {"Lru/mrlargha/commonui/core/cache/SessionHotsetPolicy$HiddenRecord;", "K", "", "key", "entryToken", "", "hideGeneration", "hiddenAtMs", "expiresAtMs", "insertionSequence", "<init>", "(Ljava/lang/Object;JJJJJ)V", "getKey", "()Ljava/lang/Object;", "Ljava/lang/Object;", "getEntryToken", "()J", "getHideGeneration", "getHiddenAtMs", "getExpiresAtMs", "getInsertionSequence", "component1", "component2", "component3", "component4", "component5", "component6", "copy", "(Ljava/lang/Object;JJJJJ)Lru/mrlargha/commonui/core/cache/SessionHotsetPolicy$HiddenRecord;", "equals", "", "other", "hashCode", "", "toString", "", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
-    public static final class HiddenRecord<K> {
+    private static final class HiddenRecord<K> {
         private final long entryToken;
         private final long expiresAtMs;
         private final long hiddenAtMs;
@@ -81,8 +75,7 @@ public final class SessionHotsetPolicy<K> {
         private final long insertionSequence;
         private final K key;
 
-        /* JADX WARN: Multi-variable type inference failed */
-        public static /* synthetic */ HiddenRecord copy$default(HiddenRecord hiddenRecord, Object obj, long j, long j2, long j3, long j4, long j5, int i, Object obj2) {
+        public static HiddenRecord copy$default(HiddenRecord hiddenRecord, Object obj, long j, long j2, long j3, long j4, long j5, int i, Object obj2) {
             K k = obj;
             if ((i & 1) != 0) {
                 k = hiddenRecord.key;
@@ -195,7 +188,7 @@ public final class SessionHotsetPolicy<K> {
         }
     }
 
-    public static /* synthetic */ SessionHotsetHideDecision onHidden$default(SessionHotsetPolicy sessionHotsetPolicy, Object obj, long j, long j2, long j3, boolean z, int i, Object obj2) {
+    public static SessionHotsetHideDecision onHidden$default(SessionHotsetPolicy sessionHotsetPolicy, Object obj, long j, long j2, long j3, boolean z, int i, Object obj2) {
         if ((i & 8) != 0) {
             j3 = j2;
         }
@@ -332,8 +325,8 @@ public final class SessionHotsetPolicy<K> {
             }
             return mutableList;
         }
-        List<HiddenRecord<K>> sortedWith = CollectionsKt.sortedWith(map.values(), new Comparator() { // from class: ru.mrlargha.commonui.core.cache.SessionHotsetPolicy$onExternalEviction$$inlined$sortedBy$1
-            @Override // java.util.Comparator
+        List<HiddenRecord<K>> sortedWith = CollectionsKt.sortedWith(map.values(), new Comparator() {
+            @Override
             public final int compare(T t, T t2) {
                 return ComparisonsKt.compareValues(Long.valueOf(((SessionHotsetPolicy.HiddenRecord) t).getInsertionSequence()), Long.valueOf(((SessionHotsetPolicy.HiddenRecord) t2).getInsertionSequence()));
             }
@@ -393,14 +386,14 @@ public final class SessionHotsetPolicy<K> {
                 arrayList.add(obj);
             }
         }
-        final Comparator comparator = new Comparator() { // from class: ru.mrlargha.commonui.core.cache.SessionHotsetPolicy$pruneExpired$$inlined$compareBy$1
-            @Override // java.util.Comparator
+        final Comparator comparator = new Comparator() {
+            @Override
             public final int compare(T t, T t2) {
                 return ComparisonsKt.compareValues(Long.valueOf(((SessionHotsetPolicy.HiddenRecord) t).getExpiresAtMs()), Long.valueOf(((SessionHotsetPolicy.HiddenRecord) t2).getExpiresAtMs()));
             }
         };
-        List sortedWith = CollectionsKt.sortedWith(arrayList, new Comparator() { // from class: ru.mrlargha.commonui.core.cache.SessionHotsetPolicy$pruneExpired$$inlined$thenBy$1
-            @Override // java.util.Comparator
+        List sortedWith = CollectionsKt.sortedWith(arrayList, new Comparator() {
+            @Override
             public final int compare(T t, T t2) {
                 int compare = comparator.compare(t, t2);
                 return compare != 0 ? compare : ComparisonsKt.compareValues(Long.valueOf(((SessionHotsetPolicy.HiddenRecord) t).getInsertionSequence()), Long.valueOf(((SessionHotsetPolicy.HiddenRecord) t2).getInsertionSequence()));
@@ -419,20 +412,20 @@ public final class SessionHotsetPolicy<K> {
     }
 
     private final HiddenRecord<K> selectCapacityVictim(final HiddenRecord<K> hiddenRecord) {
-        Sequence filter = SequencesKt.filter(CollectionsKt.asSequence(this.hiddenByKey.values()), new Function1() { // from class: ru.mrlargha.commonui.core.cache.SessionHotsetPolicy$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        Sequence filter = SequencesKt.filter(CollectionsKt.asSequence(this.hiddenByKey.values()), new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return Boolean.valueOf(SessionHotsetPolicy.selectCapacityVictim$lambda$0(SessionHotsetPolicy.HiddenRecord.this, (SessionHotsetPolicy.HiddenRecord) obj));
             }
         });
-        final Comparator comparator = new Comparator() { // from class: ru.mrlargha.commonui.core.cache.SessionHotsetPolicy$selectCapacityVictim$$inlined$compareBy$1
-            @Override // java.util.Comparator
+        final Comparator comparator = new Comparator() {
+            @Override
             public final int compare(T t, T t2) {
                 return ComparisonsKt.compareValues(Long.valueOf(((SessionHotsetPolicy.HiddenRecord) t).getHiddenAtMs()), Long.valueOf(((SessionHotsetPolicy.HiddenRecord) t2).getHiddenAtMs()));
             }
         };
-        HiddenRecord<K> hiddenRecord2 = (HiddenRecord) SequencesKt.minWithOrNull(filter, new Comparator() { // from class: ru.mrlargha.commonui.core.cache.SessionHotsetPolicy$selectCapacityVictim$$inlined$thenBy$1
-            @Override // java.util.Comparator
+        HiddenRecord<K> hiddenRecord2 = (HiddenRecord) SequencesKt.minWithOrNull(filter, new Comparator() {
+            @Override
             public final int compare(T t, T t2) {
                 int compare = comparator.compare(t, t2);
                 return compare != 0 ? compare : ComparisonsKt.compareValues(Long.valueOf(((SessionHotsetPolicy.HiddenRecord) t).getInsertionSequence()), Long.valueOf(((SessionHotsetPolicy.HiddenRecord) t2).getInsertionSequence()));
@@ -482,11 +475,9 @@ public final class SessionHotsetPolicy<K> {
         this.lastEventAtMs = j;
     }
 
-    /* compiled from: SessionHotsetPolicy.kt */
     @Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\b\n\u0000\n\u0002\u0010\t\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0086T¢\u0006\u0002\n\u0000¨\u0006\b"}, d2 = {"Lru/mrlargha/commonui/core/cache/SessionHotsetPolicy$Companion;", "", "<init>", "()V", "DEFAULT_MAX_HIDDEN_ENTRIES", "", "DEFAULT_HIDDEN_TTL_MS", "", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

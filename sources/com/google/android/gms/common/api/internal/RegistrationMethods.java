@@ -6,15 +6,11 @@ import com.google.android.gms.common.api.Api.AnyClient;
 import com.google.android.gms.common.api.internal.ListenerHolder;
 import com.google.android.gms.common.internal.Preconditions;
 import com.google.android.gms.tasks.TaskCompletionSource;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public class RegistrationMethods<A extends Api.AnyClient, L> {
     public final RegisterListenerMethod<A, L> register;
     public final UnregisterListenerMethod zaa;
     public final Runnable zab;
 
-    /* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-    /* loaded from: classes4.dex */
     public static class Builder<A extends Api.AnyClient, L> {
         private RemoteCall zaa;
         private RemoteCall zab;
@@ -27,7 +23,7 @@ public class RegistrationMethods<A extends Api.AnyClient, L> {
         private Builder() {
         }
 
-        /* synthetic */ Builder(byte[] bArr) {
+        Builder(byte[] bArr) {
         }
 
         public RegistrationMethods<A, L> build() {
@@ -72,18 +68,16 @@ public class RegistrationMethods<A extends Api.AnyClient, L> {
             return this;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public final /* synthetic */ RemoteCall zaa() {
+        final RemoteCall zaa() {
             return this.zaa;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public final /* synthetic */ RemoteCall zab() {
+        final RemoteCall zab() {
             return this.zab;
         }
     }
 
-    /* synthetic */ RegistrationMethods(RegisterListenerMethod registerListenerMethod, UnregisterListenerMethod unregisterListenerMethod, Runnable runnable, byte[] bArr) {
+    RegistrationMethods(RegisterListenerMethod registerListenerMethod, UnregisterListenerMethod unregisterListenerMethod, Runnable runnable, byte[] bArr) {
         this.register = registerListenerMethod;
         this.zaa = unregisterListenerMethod;
         this.zab = runnable;

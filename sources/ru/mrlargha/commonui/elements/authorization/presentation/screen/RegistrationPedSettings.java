@@ -30,9 +30,7 @@ import ru.mrlargha.commonui.elements.authorization.presentation.InterfaceControl
 import ru.mrlargha.commonui.elements.authorization.presentation.InterfaceManager;
 import ru.mrlargha.commonui.utils.StringKt;
 import ru.mrlargha.commonui.utils.UtilsKt;
-/* compiled from: RegistrationPedSettings.kt */
 @Metadata(d1 = {"\u0000d\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010$\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010 \n\u0002\b\f\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0010\u0012\n\u0002\b\u0007\n\u0002\u0010\u000b\n\u0000\u0018\u00002\u00020\u0001B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u0010\u0010&\u001a\u00020\u00052\u0006\u0010'\u001a\u00020\u0015H\u0002J\u0010\u0010(\u001a\u00020)2\u0006\u0010*\u001a\u00020\u0015H\u0002J\u0010\u0010+\u001a\u00020)2\u0006\u0010,\u001a\u00020-H\u0002J\b\u0010.\u001a\u00020)H\u0002J\u0010\u0010/\u001a\u00020\u00152\u0006\u00100\u001a\u00020\u0005H\u0002J\u000e\u00101\u001a\u00020)2\u0006\u00102\u001a\u00020\u0015J\u0010\u00103\u001a\u00020)2\u0006\u00104\u001a\u000205H\u0016R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u000fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0011X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0013X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0014\u001a\u00020\u0015X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0015X\u0082\u0004¢\u0006\u0002\n\u0000R\u001f\u0010\u0017\u001a\u0013\u0012\u0004\u0012\u00020\u0015\u0012\t\u0012\u00070\r¢\u0006\u0002\b\u00190\u0018X\u0082\u0004¢\u0006\u0002\n\u0000RJ\u0010\u001a\u001a>\u0012\u0004\u0012\u00020\u0015\u00124\u00122\u0012\u0016\u0012\u0014\u0012\u0004\u0012\u00020\u0015\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00050\u001c0\u001b\u0012\u0016\u0012\u0014\u0012\u0004\u0012\u00020\u0015\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00050\u001c0\u001b0\u001b0\u0018X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u001d\u001a\b\u0012\u0004\u0012\u00020\u00150\u001cX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u001e\u001a\b\u0012\u0004\u0012\u00020\u00150\u001cX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001f\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u001f\u0010 \u001a\u0013\u0012\u0004\u0012\u00020\u0015\u0012\t\u0012\u00070\r¢\u0006\u0002\b\u00190\u0018X\u0082\u0004¢\u0006\u0002\n\u0000R \u0010!\u001a\u0014\u0012\u0004\u0012\u00020\u0015\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00050\u001c0\u0018X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\"\u001a\b\u0012\u0004\u0012\u00020\u00150\u001cX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010#\u001a\b\u0012\u0004\u0012\u00020\u00150\u001cX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010$\u001a\u00020\u0015X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010%\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000¨\u00066"}, d2 = {"Lru/mrlargha/commonui/elements/authorization/presentation/screen/RegistrationPedSettings;", "Lru/mrlargha/commonui/elements/authorization/presentation/InterfaceController;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "<init>", "(Landroid/app/Activity;I)V", "getTargetActivity", "()Landroid/app/Activity;", "getBackendID", "()I", "registrationPedSettings", "Landroidx/constraintlayout/widget/ConstraintLayout;", "registrationPedSettingsBinding", "Lru/mrlargha/commonui/databinding/RegistrationPedSettingsBinding;", "videoBinding", "Lru/mrlargha/commonui/databinding/BackgroundVideoBinding;", "notifier", "Lru/mrlargha/commonui/core/IBackendNotifier;", "maleGender", "", "femaleGender", "arizonaSkins", "", "Lkotlin/jvm/internal/EnhancedNullability;", "arizonaClothes", "Lkotlin/Pair;", "", "arizonaMenClothes", "arizonaWomenClothes", "choseSkin", "genders", "rodinaClothes", "rodinaMenClothes", "rodinaWomenClothes", "choseGender", "clotheListPosition", "getGender", "chooseGender", "setTextClothesName", "", "name", "sendDataToChangeSkin", "byteArray", "", "sendData", "skinSelector", TtmlNode.ATTR_ID, "onServerPedSettingsResponse", "data", "setVisible", "visible", "", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class RegistrationPedSettings implements InterfaceController {
     private final Map<String, Pair<Pair<String, List<Integer>>, Pair<String, List<Integer>>>> arizonaClothes;
     private final List<String> arizonaMenClothes;
@@ -54,8 +52,7 @@ public final class RegistrationPedSettings implements InterfaceController {
     private final Activity targetActivity;
     private final BackgroundVideoBinding videoBinding;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void _init_$lambda$5(View view) {
+    static final void _init_$lambda$5(View view) {
     }
 
     public RegistrationPedSettings(Activity targetActivity, int i) {
@@ -115,8 +112,8 @@ public final class RegistrationPedSettings implements InterfaceController {
             final String key = entry.getKey();
             ConstraintLayout value = entry.getValue();
             Intrinsics.checkNotNullExpressionValue(value, "component2(...)");
-            value.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.authorization.presentation.screen.RegistrationPedSettings$$ExternalSyntheticLambda0
-                @Override // android.view.View.OnClickListener
+            value.setOnClickListener(new View.OnClickListener() {
+                @Override
                 public final void onClick(View view) {
                     RegistrationPedSettings.lambda$0$0(RegistrationPedSettings.this, key, view);
                 }
@@ -126,33 +123,33 @@ public final class RegistrationPedSettings implements InterfaceController {
             final String key2 = entry2.getKey();
             ConstraintLayout value2 = entry2.getValue();
             Intrinsics.checkNotNullExpressionValue(value2, "component2(...)");
-            value2.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.authorization.presentation.screen.RegistrationPedSettings$$ExternalSyntheticLambda1
-                @Override // android.view.View.OnClickListener
+            value2.setOnClickListener(new View.OnClickListener() {
+                @Override
                 public final void onClick(View view) {
                     RegistrationPedSettings.lambda$1$0(RegistrationPedSettings.this, key2, view);
                 }
             });
         }
-        this.registrationPedSettingsBinding.registrationPedClothesLeftButton.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.authorization.presentation.screen.RegistrationPedSettings$$ExternalSyntheticLambda2
-            @Override // android.view.View.OnClickListener
+        this.registrationPedSettingsBinding.registrationPedClothesLeftButton.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 RegistrationPedSettings._init_$lambda$2(RegistrationPedSettings.this, view);
             }
         });
-        this.registrationPedSettingsBinding.registrationPedClothesRightButton.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.authorization.presentation.screen.RegistrationPedSettings$$ExternalSyntheticLambda3
-            @Override // android.view.View.OnClickListener
+        this.registrationPedSettingsBinding.registrationPedClothesRightButton.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 RegistrationPedSettings._init_$lambda$3(RegistrationPedSettings.this, view);
             }
         });
-        this.registrationPedSettingsBinding.registrationPedStartGameButton.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.authorization.presentation.screen.RegistrationPedSettings$$ExternalSyntheticLambda4
-            @Override // android.view.View.OnClickListener
+        this.registrationPedSettingsBinding.registrationPedStartGameButton.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 RegistrationPedSettings.this.sendData();
             }
         });
-        this.registrationPedSettingsBinding.registrationPedSettings.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.authorization.presentation.screen.RegistrationPedSettings$$ExternalSyntheticLambda5
-            @Override // android.view.View.OnClickListener
+        this.registrationPedSettingsBinding.registrationPedSettings.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 RegistrationPedSettings._init_$lambda$5(view);
             }
@@ -167,13 +164,12 @@ public final class RegistrationPedSettings implements InterfaceController {
         return this.targetActivity;
     }
 
-    @Override // ru.mrlargha.commonui.elements.authorization.presentation.InterfaceController
-    public /* bridge */ void onRemovedFromAuthorizationFlow() {
+    @Override
+    public void onRemovedFromAuthorizationFlow() {
         super.onRemovedFromAuthorizationFlow();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void lambda$0$0(RegistrationPedSettings registrationPedSettings, String str, View view) {
+    static final void lambda$0$0(RegistrationPedSettings registrationPedSettings, String str, View view) {
         registrationPedSettings.clotheListPosition = 0;
         registrationPedSettings.choseSkin = !Intrinsics.areEqual(str, "white") ? 1 : 0;
         byte[] bytes = StringKt.toStringJson(new RegistrationArizonaPedSettingsData(registrationPedSettings.getGender(registrationPedSettings.choseGender), registrationPedSettings.choseSkin, registrationPedSettings.clotheListPosition)).getBytes(Charsets.UTF_8);
@@ -199,8 +195,7 @@ public final class RegistrationPedSettings implements InterfaceController {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void lambda$1$0(RegistrationPedSettings registrationPedSettings, String str, View view) {
+    static final void lambda$1$0(RegistrationPedSettings registrationPedSettings, String str, View view) {
         registrationPedSettings.clotheListPosition = 0;
         registrationPedSettings.choseGender = str;
         if (Intrinsics.areEqual(str, registrationPedSettings.maleGender)) {
@@ -232,8 +227,7 @@ public final class RegistrationPedSettings implements InterfaceController {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void _init_$lambda$2(RegistrationPedSettings registrationPedSettings, View view) {
+    static final void _init_$lambda$2(RegistrationPedSettings registrationPedSettings, View view) {
         view.startAnimation(AnimationUtils.loadAnimation(registrationPedSettings.targetActivity, R.anim.bounce));
         String str = registrationPedSettings.choseGender;
         if (Intrinsics.areEqual(str, registrationPedSettings.maleGender)) {
@@ -258,8 +252,7 @@ public final class RegistrationPedSettings implements InterfaceController {
         registrationPedSettings.sendDataToChangeSkin(bytes);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void _init_$lambda$3(RegistrationPedSettings registrationPedSettings, View view) {
+    static final void _init_$lambda$3(RegistrationPedSettings registrationPedSettings, View view) {
         view.startAnimation(AnimationUtils.loadAnimation(registrationPedSettings.targetActivity, R.anim.bounce));
         String str = registrationPedSettings.choseGender;
         if (Intrinsics.areEqual(str, registrationPedSettings.maleGender)) {
@@ -300,7 +293,6 @@ public final class RegistrationPedSettings implements InterfaceController {
         this.notifier.clickedWrapper(this.backendID, 3, 1, bArr);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void sendData() {
         this.notifier.clickedWrapper(this.backendID, 3, 0);
     }
@@ -333,7 +325,7 @@ public final class RegistrationPedSettings implements InterfaceController {
         }
     }
 
-    @Override // ru.mrlargha.commonui.elements.authorization.presentation.InterfaceController
+    @Override
     public void setVisible(boolean z) {
         this.registrationPedSettingsBinding.registrationPedSettings.setVisibility(z ? 0 : 8);
     }

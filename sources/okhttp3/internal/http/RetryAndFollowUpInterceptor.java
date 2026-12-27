@@ -10,12 +10,9 @@ import java.net.ProtocolException;
 import java.net.Proxy;
 import java.net.SocketTimeoutException;
 import java.security.cert.CertificateException;
-import java.util.Collection;
-import java.util.List;
 import javax.net.ssl.SSLHandshakeException;
 import javax.net.ssl.SSLPeerUnverifiedException;
 import kotlin.Metadata;
-import kotlin.collections.CollectionsKt;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.Regex;
@@ -26,15 +23,12 @@ import okhttp3.Request;
 import okhttp3.RequestBody;
 import okhttp3.Response;
 import okhttp3.Route;
-import okhttp3.internal._UtilCommonKt;
 import okhttp3.internal._UtilJvmKt;
 import okhttp3.internal.connection.Exchange;
 import okhttp3.internal.connection.RealCall;
 import okhttp3.internal.connection.RealConnection;
 import okhttp3.internal.http2.ConnectionShutdownException;
-/* compiled from: RetryAndFollowUpInterceptor.kt */
 @Metadata(d1 = {"\u0000N\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\u0018\u0000 \u001f2\u00020\u0001:\u0001\u001fB\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0010\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\tH\u0016J \u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\u0011H\u0002J\u0018\u0010\u0012\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\r2\u0006\u0010\u0010\u001a\u00020\u0011H\u0002J\u0018\u0010\u0013\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\r2\u0006\u0010\u0014\u001a\u00020\u000bH\u0002J\u001c\u0010\u0015\u001a\u0004\u0018\u00010\u00112\u0006\u0010\u0016\u001a\u00020\u00072\b\u0010\u0017\u001a\u0004\u0018\u00010\u0018H\u0002J\u001a\u0010\u0019\u001a\u0004\u0018\u00010\u00112\u0006\u0010\u0016\u001a\u00020\u00072\u0006\u0010\u001a\u001a\u00020\u001bH\u0002J\u0018\u0010\u001c\u001a\u00020\u001d2\u0006\u0010\u0016\u001a\u00020\u00072\u0006\u0010\u001e\u001a\u00020\u001dH\u0002R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006 "}, d2 = {"Lokhttp3/internal/http/RetryAndFollowUpInterceptor;", "Lokhttp3/Interceptor;", "client", "Lokhttp3/OkHttpClient;", "<init>", "(Lokhttp3/OkHttpClient;)V", "intercept", "Lokhttp3/Response;", "chain", "Lokhttp3/Interceptor$Chain;", "recover", "", "e", "Ljava/io/IOException;", NotificationCompat.CATEGORY_CALL, "Lokhttp3/internal/connection/RealCall;", "userRequest", "Lokhttp3/Request;", "requestIsOneShot", "isRecoverable", "requestSendStarted", "followUpRequest", "userResponse", "exchange", "Lokhttp3/internal/connection/Exchange;", "buildRedirectRequest", FirebaseAnalytics.Param.METHOD, "", "retryAfter", "", "defaultDelay", "Companion", "okhttp"}, k = 1, mv = {2, 2, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class RetryAndFollowUpInterceptor implements Interceptor {
     public static final Companion Companion = new Companion(null);
     private static final int MAX_FOLLOW_UPS = 20;
@@ -45,129 +39,128 @@ public final class RetryAndFollowUpInterceptor implements Interceptor {
         this.client = client;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x0030, code lost:
-        r6 = okhttp3.internal.UnreadableResponseBodyKt.stripBody(r7);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x0035, code lost:
-        r6 = null;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:12:0x0036, code lost:
-        r7 = r0.priorResponse(r6).build();
-        r0 = r1.getInterceptorScopedExchange$okhttp();
-        r6 = followUpRequest(r7, r0);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:13:0x0046, code lost:
-        if (r6 != null) goto L17;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:14:0x0048, code lost:
-        if (r0 == null) goto L38;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:16:0x004e, code lost:
-        if (r0.isDuplex$okhttp() == false) goto L38;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:17:0x0050, code lost:
-        r1.timeoutEarlyExit();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:18:0x0053, code lost:
-        r1.getEventListener$okhttp().followUpDecision(r1, r7, null);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:19:0x005d, code lost:
-        r1.exitNetworkInterceptorExchange$okhttp(false);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:20:0x0060, code lost:
-        return r7;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:21:0x0061, code lost:
-        r12 = th;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:23:0x0064, code lost:
-        r0 = r6.body();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:24:0x0068, code lost:
-        if (r0 == null) goto L26;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:26:0x006e, code lost:
-        if (r0.isOneShot() == false) goto L26;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:27:0x0070, code lost:
-        r1.getEventListener$okhttp().followUpDecision(r1, r7, null);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:28:0x007a, code lost:
-        r1.exitNetworkInterceptorExchange$okhttp(false);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:29:0x007d, code lost:
-        return r7;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:30:0x007e, code lost:
-        okhttp3.internal._UtilCommonKt.closeQuietly(r7.body());
-        r8 = r8 + 1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:31:0x008b, code lost:
-        if (r8 > 20) goto L30;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:32:0x008d, code lost:
-        r1.getEventListener$okhttp().followUpDecision(r1, r7, r6);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:34:0x009d, code lost:
-        r1.getEventListener$okhttp().followUpDecision(r1, r7, null);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:35:0x00bf, code lost:
-        throw new java.net.ProtocolException("Too many follow-up requests: " + r8);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:47:0x00ee, code lost:
-        r1.exitNetworkInterceptorExchange$okhttp(r3);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:48:0x00f1, code lost:
-        throw r12;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:8:0x0026, code lost:
-        r0 = r13.proceed(r0).newBuilder().request(r0);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:9:0x002e, code lost:
-        if (r7 == null) goto L44;
-     */
-    @Override // okhttp3.Interceptor
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public Response intercept(Interceptor.Chain chain) throws IOException {
-        Request followUpRequest;
-        Intrinsics.checkNotNullParameter(chain, "chain");
-        RealInterceptorChain realInterceptorChain = (RealInterceptorChain) chain;
-        Request request$okhttp = realInterceptorChain.getRequest$okhttp();
-        RealCall call$okhttp = realInterceptorChain.getCall$okhttp();
-        List emptyList = CollectionsKt.emptyList();
-        boolean z = false;
-        int i = 0;
-        Response response = null;
-        while (true) {
-            boolean z2 = true;
-            while (true) {
-                call$okhttp.enterNetworkInterceptorExchange(request$okhttp, z2, realInterceptorChain);
-                try {
-                    if (call$okhttp.isCanceled()) {
-                        throw new IOException("Canceled");
-                    }
-                    try {
-                        break;
-                    } catch (IOException e) {
-                        boolean recover = recover(e, call$okhttp, request$okhttp);
-                        call$okhttp.getEventListener$okhttp().retryDecision(call$okhttp, e, recover);
-                        if (!recover) {
-                            throw _UtilCommonKt.withSuppressed(e, emptyList);
-                        }
-                        emptyList = CollectionsKt.plus((Collection<? extends IOException>) emptyList, e);
-                        call$okhttp.exitNetworkInterceptorExchange$okhttp(true);
-                        z2 = false;
-                    }
-                } catch (Throwable th) {
-                    th = th;
-                    z = true;
-                }
-            }
-            call$okhttp.exitNetworkInterceptorExchange$okhttp(true);
-            request$okhttp = followUpRequest;
-        }
+    public okhttp3.Response intercept(okhttp3.Interceptor.Chain r13) throws java.io.IOException {
+        /*
+            r12 = this;
+            java.lang.String r0 = "chain"
+            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r13, r0)
+            okhttp3.internal.http.RealInterceptorChain r13 = (okhttp3.internal.http.RealInterceptorChain) r13
+            okhttp3.Request r0 = r13.getRequest$okhttp()
+            okhttp3.internal.connection.RealCall r1 = r13.getCall$okhttp()
+            java.util.List r2 = kotlin.collections.CollectionsKt.emptyList()
+            r3 = 0
+            r4 = 0
+            r5 = 1
+            r8 = r3
+            r7 = r4
+        L18:
+            r6 = r5
+        L19:
+            r1.enterNetworkInterceptorExchange(r0, r6, r13)
+            boolean r6 = r1.isCanceled()     // Catch: java.lang.Throwable -> Lec
+            if (r6 != 0) goto Le4
+            okhttp3.Response r6 = r13.proceed(r0)     // Catch: java.io.IOException -> Lc0 java.lang.Throwable -> Lec
+            okhttp3.Response$Builder r6 = r6.newBuilder()     // Catch: java.lang.Throwable -> Lec
+            okhttp3.Response$Builder r0 = r6.request(r0)     // Catch: java.lang.Throwable -> Lec
+            if (r7 == 0) goto L35
+            okhttp3.Response r6 = okhttp3.internal.UnreadableResponseBodyKt.stripBody(r7)     // Catch: java.lang.Throwable -> Lec
+            goto L36
+        L35:
+            r6 = r4
+        L36:
+            okhttp3.Response$Builder r0 = r0.priorResponse(r6)     // Catch: java.lang.Throwable -> Lec
+            okhttp3.Response r7 = r0.build()     // Catch: java.lang.Throwable -> Lec
+            okhttp3.internal.connection.Exchange r0 = r1.getInterceptorScopedExchange$okhttp()     // Catch: java.lang.Throwable -> Lec
+            okhttp3.Request r6 = r12.followUpRequest(r7, r0)     // Catch: java.lang.Throwable -> Lec
+            if (r6 != 0) goto L64
+            if (r0 == 0) goto L53
+            boolean r12 = r0.isDuplex$okhttp()     // Catch: java.lang.Throwable -> Lec
+            if (r12 == 0) goto L53
+            r1.timeoutEarlyExit()     // Catch: java.lang.Throwable -> Lec
+        L53:
+            okhttp3.EventListener r12 = r1.getEventListener$okhttp()     // Catch: java.lang.Throwable -> L61
+            r13 = r1
+            okhttp3.Call r13 = (okhttp3.Call) r13     // Catch: java.lang.Throwable -> L61
+            r12.followUpDecision(r13, r7, r4)     // Catch: java.lang.Throwable -> L61
+            r1.exitNetworkInterceptorExchange$okhttp(r3)
+            return r7
+        L61:
+            r12 = move-exception
+            goto Lee
+        L64:
+            okhttp3.RequestBody r0 = r6.body()     // Catch: java.lang.Throwable -> Lec
+            if (r0 == 0) goto L7e
+            boolean r0 = r0.isOneShot()     // Catch: java.lang.Throwable -> Lec
+            if (r0 == 0) goto L7e
+            okhttp3.EventListener r12 = r1.getEventListener$okhttp()     // Catch: java.lang.Throwable -> L61
+            r13 = r1
+            okhttp3.Call r13 = (okhttp3.Call) r13     // Catch: java.lang.Throwable -> L61
+            r12.followUpDecision(r13, r7, r4)     // Catch: java.lang.Throwable -> L61
+            r1.exitNetworkInterceptorExchange$okhttp(r3)
+            return r7
+        L7e:
+            okhttp3.ResponseBody r0 = r7.body()     // Catch: java.lang.Throwable -> Lec
+            java.io.Closeable r0 = (java.io.Closeable) r0     // Catch: java.lang.Throwable -> Lec
+            okhttp3.internal._UtilCommonKt.closeQuietly(r0)     // Catch: java.lang.Throwable -> Lec
+            int r8 = r8 + 1
+            r0 = 20
+            if (r8 > r0) goto L9d
+            okhttp3.EventListener r0 = r1.getEventListener$okhttp()     // Catch: java.lang.Throwable -> Lec
+            r9 = r1
+            okhttp3.Call r9 = (okhttp3.Call) r9     // Catch: java.lang.Throwable -> Lec
+            r0.followUpDecision(r9, r7, r6)     // Catch: java.lang.Throwable -> Lec
+            r1.exitNetworkInterceptorExchange$okhttp(r5)
+            r0 = r6
+            goto L18
+        L9d:
+            okhttp3.EventListener r12 = r1.getEventListener$okhttp()     // Catch: java.lang.Throwable -> Lec
+            r13 = r1
+            okhttp3.Call r13 = (okhttp3.Call) r13     // Catch: java.lang.Throwable -> Lec
+            r12.followUpDecision(r13, r7, r4)     // Catch: java.lang.Throwable -> Lec
+            java.net.ProtocolException r12 = new java.net.ProtocolException     // Catch: java.lang.Throwable -> Lec
+            java.lang.StringBuilder r13 = new java.lang.StringBuilder     // Catch: java.lang.Throwable -> Lec
+            r13.<init>()     // Catch: java.lang.Throwable -> Lec
+            java.lang.String r0 = "Too many follow-up requests: "
+            java.lang.StringBuilder r13 = r13.append(r0)     // Catch: java.lang.Throwable -> Lec
+            java.lang.StringBuilder r13 = r13.append(r8)     // Catch: java.lang.Throwable -> Lec
+            java.lang.String r13 = r13.toString()     // Catch: java.lang.Throwable -> Lec
+            r12.<init>(r13)     // Catch: java.lang.Throwable -> Lec
+            throw r12     // Catch: java.lang.Throwable -> Lec
+        Lc0:
+            r6 = move-exception
+            boolean r9 = r12.recover(r6, r1, r0)     // Catch: java.lang.Throwable -> Lec
+            okhttp3.EventListener r10 = r1.getEventListener$okhttp()     // Catch: java.lang.Throwable -> Lec
+            r11 = r1
+            okhttp3.Call r11 = (okhttp3.Call) r11     // Catch: java.lang.Throwable -> Lec
+            r10.retryDecision(r11, r6, r9)     // Catch: java.lang.Throwable -> Lec
+            if (r9 == 0) goto Ldd
+            java.util.Collection r2 = (java.util.Collection) r2     // Catch: java.lang.Throwable -> Lec
+            java.util.List r2 = kotlin.collections.CollectionsKt.plus(r2, r6)     // Catch: java.lang.Throwable -> Lec
+            r1.exitNetworkInterceptorExchange$okhttp(r5)
+            r6 = r3
+            goto L19
+        Ldd:
+            java.lang.Exception r6 = (java.lang.Exception) r6     // Catch: java.lang.Throwable -> Lec
+            java.lang.Throwable r12 = okhttp3.internal._UtilCommonKt.withSuppressed(r6, r2)     // Catch: java.lang.Throwable -> Lec
+            throw r12     // Catch: java.lang.Throwable -> Lec
+        Le4:
+            java.io.IOException r12 = new java.io.IOException     // Catch: java.lang.Throwable -> Lec
+            java.lang.String r13 = "Canceled"
+            r12.<init>(r13)     // Catch: java.lang.Throwable -> Lec
+            throw r12     // Catch: java.lang.Throwable -> Lec
+        Lec:
+            r12 = move-exception
+            r3 = r5
+        Lee:
+            r1.exitNetworkInterceptorExchange$okhttp(r3)
+            throw r12
+        */
+        throw new UnsupportedOperationException("Method not decompiled: okhttp3.internal.http.RetryAndFollowUpInterceptor.intercept(okhttp3.Interceptor$Chain):okhttp3.Response");
     }
 
     private final boolean recover(IOException iOException, RealCall realCall, Request request) {
@@ -291,11 +284,9 @@ public final class RetryAndFollowUpInterceptor implements Interceptor {
         return Integer.MAX_VALUE;
     }
 
-    /* compiled from: RetryAndFollowUpInterceptor.kt */
     @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\b\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u0006"}, d2 = {"Lokhttp3/internal/http/RetryAndFollowUpInterceptor$Companion;", "", "<init>", "()V", "MAX_FOLLOW_UPS", "", "okhttp"}, k = 1, mv = {2, 2, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

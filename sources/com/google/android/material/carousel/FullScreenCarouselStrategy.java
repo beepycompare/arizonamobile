@@ -2,9 +2,8 @@ package com.google.android.material.carousel;
 
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
-/* loaded from: classes4.dex */
 public class FullScreenCarouselStrategy extends CarouselStrategy {
-    @Override // com.google.android.material.carousel.CarouselStrategy
+    @Override
     public KeylineState onFirstChildMeasuredWithMargins(Carousel carousel, View view) {
         int containerHeight;
         int i;

@@ -10,7 +10,6 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.documents.R;
-/* loaded from: classes6.dex */
 public final class DocumentsArmyBinding implements ViewBinding {
     public final ImageView alertNot;
     public final TextView armyOnline;
@@ -44,7 +43,7 @@ public final class DocumentsArmyBinding implements ViewBinding {
         this.table2 = linearLayout4;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

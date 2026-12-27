@@ -4,7 +4,6 @@ import android.graphics.Bitmap;
 import com.bumptech.glide.gifdecoder.GifDecoder;
 import com.bumptech.glide.load.engine.bitmap_recycle.ArrayPool;
 import com.bumptech.glide.load.engine.bitmap_recycle.BitmapPool;
-/* loaded from: classes4.dex */
 public final class GifBitmapProvider implements GifDecoder.BitmapProvider {
     private final ArrayPool arrayPool;
     private final BitmapPool bitmapPool;
@@ -18,17 +17,17 @@ public final class GifBitmapProvider implements GifDecoder.BitmapProvider {
         this.arrayPool = arrayPool;
     }
 
-    @Override // com.bumptech.glide.gifdecoder.GifDecoder.BitmapProvider
+    @Override
     public Bitmap obtain(int i, int i2, Bitmap.Config config) {
         return this.bitmapPool.getDirty(i, i2, config);
     }
 
-    @Override // com.bumptech.glide.gifdecoder.GifDecoder.BitmapProvider
+    @Override
     public void release(Bitmap bitmap) {
         this.bitmapPool.put(bitmap);
     }
 
-    @Override // com.bumptech.glide.gifdecoder.GifDecoder.BitmapProvider
+    @Override
     public byte[] obtainByteArray(int i) {
         ArrayPool arrayPool = this.arrayPool;
         if (arrayPool == null) {
@@ -37,7 +36,7 @@ public final class GifBitmapProvider implements GifDecoder.BitmapProvider {
         return (byte[]) arrayPool.get(i, byte[].class);
     }
 
-    @Override // com.bumptech.glide.gifdecoder.GifDecoder.BitmapProvider
+    @Override
     public void release(byte[] bArr) {
         ArrayPool arrayPool = this.arrayPool;
         if (arrayPool == null) {
@@ -46,7 +45,7 @@ public final class GifBitmapProvider implements GifDecoder.BitmapProvider {
         arrayPool.put(bArr);
     }
 
-    @Override // com.bumptech.glide.gifdecoder.GifDecoder.BitmapProvider
+    @Override
     public int[] obtainIntArray(int i) {
         ArrayPool arrayPool = this.arrayPool;
         if (arrayPool == null) {
@@ -55,7 +54,7 @@ public final class GifBitmapProvider implements GifDecoder.BitmapProvider {
         return (int[]) arrayPool.get(i, int[].class);
     }
 
-    @Override // com.bumptech.glide.gifdecoder.GifDecoder.BitmapProvider
+    @Override
     public void release(int[] iArr) {
         ArrayPool arrayPool = this.arrayPool;
         if (arrayPool == null) {

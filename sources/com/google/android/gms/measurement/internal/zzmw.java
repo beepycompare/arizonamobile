@@ -4,18 +4,14 @@ import android.os.RemoteException;
 import com.google.android.gms.common.internal.Preconditions;
 import java.util.ArrayList;
 import java.util.Objects;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
-public final class zzmw implements Runnable {
-    final /* synthetic */ String zza;
-    final /* synthetic */ String zzb;
-    final /* synthetic */ zzr zzc;
-    final /* synthetic */ com.google.android.gms.internal.measurement.zzcs zzd;
-    final /* synthetic */ zznl zze;
+final class zzmw implements Runnable {
+    final String zza;
+    final String zzb;
+    final zzr zzc;
+    final com.google.android.gms.internal.measurement.zzcs zzd;
+    final zznl zze;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzmw(zznl zznlVar, String str, String str2, zzr zzrVar, com.google.android.gms.internal.measurement.zzcs zzcsVar) {
+    zzmw(zznl zznlVar, String str, String str2, zzr zzrVar, com.google.android.gms.internal.measurement.zzcs zzcsVar) {
         this.zza = str;
         this.zzb = str2;
         this.zzc = zzrVar;
@@ -24,7 +20,7 @@ public final class zzmw implements Runnable {
         this.zze = zznlVar;
     }
 
-    @Override // java.lang.Runnable
+    @Override
     public final void run() {
         com.google.android.gms.internal.measurement.zzcs zzcsVar;
         zzpp zzk;

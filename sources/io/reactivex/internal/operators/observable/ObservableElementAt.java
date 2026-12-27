@@ -6,7 +6,6 @@ import io.reactivex.disposables.Disposable;
 import io.reactivex.internal.disposables.DisposableHelper;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.NoSuchElementException;
-/* loaded from: classes5.dex */
 public final class ObservableElementAt<T> extends AbstractObservableWithUpstream<T, T> {
     final T defaultValue;
     final boolean errorOnFewer;
@@ -19,12 +18,11 @@ public final class ObservableElementAt<T> extends AbstractObservableWithUpstream
         this.errorOnFewer = z;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     public void subscribeActual(Observer<? super T> observer) {
         this.source.subscribe(new ElementAtObserver(observer, this.index, this.defaultValue, this.errorOnFewer));
     }
 
-    /* loaded from: classes5.dex */
     static final class ElementAtObserver<T> implements Observer<T>, Disposable {
         long count;
         final T defaultValue;
@@ -41,7 +39,7 @@ public final class ObservableElementAt<T> extends AbstractObservableWithUpstream
             this.errorOnFewer = z;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -49,17 +47,17 @@ public final class ObservableElementAt<T> extends AbstractObservableWithUpstream
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.upstream.dispose();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.upstream.isDisposed();
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             if (this.done) {
                 return;
@@ -75,7 +73,7 @@ public final class ObservableElementAt<T> extends AbstractObservableWithUpstream
             this.count = j + 1;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             if (this.done) {
                 RxJavaPlugins.onError(th);
@@ -85,7 +83,7 @@ public final class ObservableElementAt<T> extends AbstractObservableWithUpstream
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;

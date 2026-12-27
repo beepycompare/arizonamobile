@@ -5,7 +5,6 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
-/* loaded from: classes5.dex */
 public final class DaggerCollections {
     private static final int MAX_POWER_OF_TWO = 1073741824;
 
@@ -36,8 +35,7 @@ public final class DaggerCollections {
         return list.size() != new HashSet(list).size();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <T> HashSet<T> newHashSetWithExpectedSize(int expectedSize) {
+    static <T> HashSet<T> newHashSetWithExpectedSize(int expectedSize) {
         return new HashSet<>(calculateInitialCapacity(expectedSize));
     }
 

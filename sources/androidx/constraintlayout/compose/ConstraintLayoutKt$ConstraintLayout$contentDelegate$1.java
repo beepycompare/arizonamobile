@@ -12,20 +12,16 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Lambda;
 import kotlinx.coroutines.channels.Channel;
-/* compiled from: ConstraintLayout.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u0001H\u000b¢\u0006\u0004\b\u0002\u0010\u0003"}, d2 = {"<anonymous>", "", "invoke", "(Landroidx/compose/runtime/Composer;I)V"}, k = 3, mv = {1, 8, 0}, xi = 176)
-/* loaded from: classes2.dex */
 public final class ConstraintLayoutKt$ConstraintLayout$contentDelegate$1 extends Lambda implements Function2<Composer, Integer, Unit> {
-    final /* synthetic */ Channel<ConstraintSet> $channel;
-    final /* synthetic */ Ref<CompositionSource> $compositionSource;
-    final /* synthetic */ Function3<ConstraintLayoutScope, Composer, Integer, Unit> $content;
-    final /* synthetic */ MutableState<Unit> $contentTracker;
-    final /* synthetic */ MutableState<ConstraintSet> $end;
-    final /* synthetic */ ConstraintLayoutScope $scope;
-    final /* synthetic */ MutableState<ConstraintSet> $start;
+    final Channel<ConstraintSet> $channel;
+    final Ref<CompositionSource> $compositionSource;
+    final Function3<ConstraintLayoutScope, Composer, Integer, Unit> $content;
+    final MutableState<Unit> $contentTracker;
+    final MutableState<ConstraintSet> $end;
+    final ConstraintLayoutScope $scope;
+    final MutableState<ConstraintSet> $start;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
     public ConstraintLayoutKt$ConstraintLayout$contentDelegate$1(MutableState<Unit> mutableState, Ref<CompositionSource> ref, ConstraintLayoutScope constraintLayoutScope, Function3<? super ConstraintLayoutScope, ? super Composer, ? super Integer, Unit> function3, Channel<ConstraintSet> channel, MutableState<ConstraintSet> mutableState2, MutableState<ConstraintSet> mutableState3) {
         super(2);
         this.$contentTracker = mutableState;
@@ -37,8 +33,8 @@ public final class ConstraintLayoutKt$ConstraintLayout$contentDelegate$1 extends
         this.$end = mutableState3;
     }
 
-    @Override // kotlin.jvm.functions.Function2
-    public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    @Override
+    public Unit invoke(Composer composer, Integer num) {
         invoke(composer, num.intValue());
         return Unit.INSTANCE;
     }
@@ -63,19 +59,17 @@ public final class ConstraintLayoutKt$ConstraintLayout$contentDelegate$1 extends
             final Channel<ConstraintSet> channel = this.$channel;
             Object rememberedValue = composer.rememberedValue();
             if (changedInstance || rememberedValue == Composer.Companion.getEmpty()) {
-                rememberedValue = (Function0) new Function0<Unit>() { // from class: androidx.constraintlayout.compose.ConstraintLayoutKt$ConstraintLayout$contentDelegate$1$1$1
-                    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+                rememberedValue = (Function0) new Function0<Unit>() {
                     {
                         super(0);
                     }
 
-                    @Override // kotlin.jvm.functions.Function0
-                    public /* bridge */ /* synthetic */ Unit invoke() {
+                    @Override
+                    public Unit invoke() {
                         invoke2();
                         return Unit.INSTANCE;
                     }
 
-                    /* renamed from: invoke  reason: avoid collision after fix types in other method */
                     public final void invoke2() {
                         RawConstraintSet rawConstraintSet = new RawConstraintSet(ConstraintLayoutScope.this.getContainerObject().mo8641clone());
                         if (mutableState.getValue() == null || mutableState2.getValue() == null) {

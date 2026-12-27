@@ -9,7 +9,6 @@ import androidx.core.util.ObjectsCompat;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-/* loaded from: classes2.dex */
 public final class DisplayCutoutCompat {
     private final DisplayCutout mDisplayCutout;
 
@@ -130,22 +129,18 @@ public final class DisplayCutoutCompat {
         return "DisplayCutoutCompat{" + this.mDisplayCutout + "}";
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static DisplayCutoutCompat wrap(DisplayCutout displayCutout) {
+    static DisplayCutoutCompat wrap(DisplayCutout displayCutout) {
         if (displayCutout == null) {
             return null;
         }
         return new DisplayCutoutCompat(displayCutout);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public DisplayCutout unwrap() {
+    DisplayCutout unwrap() {
         return this.mDisplayCutout;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class Api28Impl {
+    static class Api28Impl {
         private Api28Impl() {
         }
 
@@ -174,9 +169,7 @@ public final class DisplayCutoutCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class Api29Impl {
+    static class Api29Impl {
         private Api29Impl() {
         }
 
@@ -185,9 +178,7 @@ public final class DisplayCutoutCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class Api30Impl {
+    static class Api30Impl {
         private Api30Impl() {
         }
 
@@ -200,7 +191,6 @@ public final class DisplayCutoutCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     static class Api31Impl {
         private Api31Impl() {
         }
@@ -210,9 +200,7 @@ public final class DisplayCutoutCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class Api33Impl {
+    static class Api33Impl {
         private Api33Impl() {
         }
 

@@ -19,13 +19,11 @@ import java.util.concurrent.atomic.AtomicInteger;
 import org.reactivestreams.Publisher;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableConcatMap<T, R> extends AbstractFlowableWithUpstream<T, R> {
     final ErrorMode errorMode;
     final Function<? super T, ? extends Publisher<? extends R>> mapper;
     final int prefetch;
 
-    /* loaded from: classes5.dex */
     interface ConcatMapSupport<T> {
         void innerComplete();
 
@@ -41,11 +39,8 @@ public final class FlowableConcatMap<T, R> extends AbstractFlowableWithUpstream<
         this.errorMode = errorMode;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: io.reactivex.internal.operators.flowable.FlowableConcatMap$1  reason: invalid class name */
-    /* loaded from: classes5.dex */
-    public static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$io$reactivex$internal$util$ErrorMode;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$io$reactivex$internal$util$ErrorMode;
 
         static {
             int[] iArr = new int[ErrorMode.values().length];
@@ -72,7 +67,7 @@ public final class FlowableConcatMap<T, R> extends AbstractFlowableWithUpstream<
         return new ConcatMapDelayed(subscriber, function, i, false);
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super R> subscriber) {
         if (FlowableScalarXMap.tryScalarXMapSubscribe(this.source, subscriber, this.mapper)) {
             return;
@@ -80,9 +75,7 @@ public final class FlowableConcatMap<T, R> extends AbstractFlowableWithUpstream<
         this.source.subscribe(subscribe(subscriber, this.mapper, this.prefetch, this.errorMode));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static abstract class BaseConcatMapSubscriber<T, R> extends AtomicInteger implements FlowableSubscriber<T>, ConcatMapSupport<R>, Subscription {
+    static abstract class BaseConcatMapSubscriber<T, R> extends AtomicInteger implements FlowableSubscriber<T>, ConcatMapSupport<R>, Subscription {
         private static final long serialVersionUID = -3511336836796789179L;
         volatile boolean active;
         volatile boolean cancelled;
@@ -107,7 +100,7 @@ public final class FlowableConcatMap<T, R> extends AbstractFlowableWithUpstream<
             this.limit = i - (i >> 2);
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public final void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
@@ -135,7 +128,7 @@ public final class FlowableConcatMap<T, R> extends AbstractFlowableWithUpstream<
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public final void onNext(T t) {
             if (this.sourceMode != 2 && !this.queue.offer(t)) {
                 this.upstream.cancel();
@@ -145,22 +138,20 @@ public final class FlowableConcatMap<T, R> extends AbstractFlowableWithUpstream<
             drain();
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public final void onComplete() {
             this.done = true;
             drain();
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableConcatMap.ConcatMapSupport
+        @Override
         public final void innerComplete() {
             this.active = false;
             drain();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class ConcatMapImmediate<T, R> extends BaseConcatMapSubscriber<T, R> {
+    static final class ConcatMapImmediate<T, R> extends BaseConcatMapSubscriber<T, R> {
         private static final long serialVersionUID = 7898995095634264146L;
         final Subscriber<? super R> downstream;
         final AtomicInteger wip;
@@ -171,12 +162,12 @@ public final class FlowableConcatMap<T, R> extends AbstractFlowableWithUpstream<
             this.wip = new AtomicInteger();
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableConcatMap.BaseConcatMapSubscriber
+        @Override
         void subscribeActual() {
             this.downstream.onSubscribe(this);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             if (this.errors.addThrowable(th)) {
                 this.inner.cancel();
@@ -189,7 +180,7 @@ public final class FlowableConcatMap<T, R> extends AbstractFlowableWithUpstream<
             RxJavaPlugins.onError(th);
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableConcatMap.ConcatMapSupport
+        @Override
         public void innerNext(R r) {
             if (get() == 0 && compareAndSet(0, 1)) {
                 this.downstream.onNext(r);
@@ -200,7 +191,7 @@ public final class FlowableConcatMap<T, R> extends AbstractFlowableWithUpstream<
             }
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableConcatMap.ConcatMapSupport
+        @Override
         public void innerError(Throwable th) {
             if (this.errors.addThrowable(th)) {
                 this.upstream.cancel();
@@ -213,12 +204,12 @@ public final class FlowableConcatMap<T, R> extends AbstractFlowableWithUpstream<
             RxJavaPlugins.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             this.inner.request(j);
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             if (this.cancelled) {
                 return;
@@ -228,7 +219,7 @@ public final class FlowableConcatMap<T, R> extends AbstractFlowableWithUpstream<
             this.upstream.cancel();
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableConcatMap.BaseConcatMapSubscriber
+        @Override
         void drain() {
             if (this.wip.getAndIncrement() == 0) {
                 while (!this.cancelled) {
@@ -304,13 +295,11 @@ public final class FlowableConcatMap<T, R> extends AbstractFlowableWithUpstream<
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class SimpleScalarSubscription<T> extends AtomicBoolean implements Subscription {
+    static final class SimpleScalarSubscription<T> extends AtomicBoolean implements Subscription {
         final Subscriber<? super T> downstream;
         final T value;
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
         }
 
@@ -319,7 +308,7 @@ public final class FlowableConcatMap<T, R> extends AbstractFlowableWithUpstream<
             this.downstream = subscriber;
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             if (j <= 0 || !compareAndSet(false, true)) {
                 return;
@@ -330,9 +319,7 @@ public final class FlowableConcatMap<T, R> extends AbstractFlowableWithUpstream<
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class ConcatMapDelayed<T, R> extends BaseConcatMapSubscriber<T, R> {
+    static final class ConcatMapDelayed<T, R> extends BaseConcatMapSubscriber<T, R> {
         private static final long serialVersionUID = -2945777694260521066L;
         final Subscriber<? super R> downstream;
         final boolean veryEnd;
@@ -343,12 +330,12 @@ public final class FlowableConcatMap<T, R> extends AbstractFlowableWithUpstream<
             this.veryEnd = z;
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableConcatMap.BaseConcatMapSubscriber
+        @Override
         void subscribeActual() {
             this.downstream.onSubscribe(this);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             if (this.errors.addThrowable(th)) {
                 this.done = true;
@@ -358,12 +345,12 @@ public final class FlowableConcatMap<T, R> extends AbstractFlowableWithUpstream<
             RxJavaPlugins.onError(th);
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableConcatMap.ConcatMapSupport
+        @Override
         public void innerNext(R r) {
             this.downstream.onNext(r);
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableConcatMap.ConcatMapSupport
+        @Override
         public void innerError(Throwable th) {
             if (this.errors.addThrowable(th)) {
                 if (!this.veryEnd) {
@@ -377,12 +364,12 @@ public final class FlowableConcatMap<T, R> extends AbstractFlowableWithUpstream<
             RxJavaPlugins.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             this.inner.request(j);
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             if (this.cancelled) {
                 return;
@@ -392,7 +379,7 @@ public final class FlowableConcatMap<T, R> extends AbstractFlowableWithUpstream<
             this.upstream.cancel();
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableConcatMap.BaseConcatMapSubscriber
+        @Override
         void drain() {
             Object obj;
             if (getAndIncrement() == 0) {
@@ -477,9 +464,7 @@ public final class FlowableConcatMap<T, R> extends AbstractFlowableWithUpstream<
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class ConcatMapInner<R> extends SubscriptionArbiter implements FlowableSubscriber<R> {
+    static final class ConcatMapInner<R> extends SubscriptionArbiter implements FlowableSubscriber<R> {
         private static final long serialVersionUID = 897683679971470653L;
         final ConcatMapSupport<R> parent;
         long produced;
@@ -489,18 +474,18 @@ public final class FlowableConcatMap<T, R> extends AbstractFlowableWithUpstream<
             this.parent = concatMapSupport;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             setSubscription(subscription);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(R r) {
             this.produced++;
             this.parent.innerNext(r);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             long j = this.produced;
             if (j != 0) {
@@ -510,7 +495,7 @@ public final class FlowableConcatMap<T, R> extends AbstractFlowableWithUpstream<
             this.parent.innerError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             long j = this.produced;
             if (j != 0) {

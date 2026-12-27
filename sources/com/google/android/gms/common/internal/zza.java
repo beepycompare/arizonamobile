@@ -3,17 +3,12 @@ package com.google.android.gms.common.internal;
 import android.app.PendingIntent;
 import android.os.Bundle;
 import com.google.android.gms.common.ConnectionResult;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
-public abstract class zza extends zzc {
+abstract class zza extends zzc {
     public final int zza;
     public final Bundle zzb;
-    final /* synthetic */ BaseGmsClient zzc;
+    final BaseGmsClient zzc;
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zza(BaseGmsClient baseGmsClient, int i, Bundle bundle) {
+    protected zza(BaseGmsClient baseGmsClient, int i, Bundle bundle) {
         super(baseGmsClient, true);
         java.util.Objects.requireNonNull(baseGmsClient);
         this.zzc = baseGmsClient;
@@ -25,8 +20,8 @@ public abstract class zza extends zzc {
 
     protected abstract void zzb(ConnectionResult connectionResult);
 
-    @Override // com.google.android.gms.common.internal.zzc
-    protected final /* bridge */ /* synthetic */ void zzc(Object obj) {
+    @Override
+    protected final void zzc(Object obj) {
         Boolean bool = (Boolean) obj;
         int i = this.zza;
         if (i == 0) {

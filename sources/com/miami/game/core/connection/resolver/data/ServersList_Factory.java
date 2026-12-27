@@ -3,7 +3,6 @@ package com.miami.game.core.connection.resolver.data;
 import com.miami.game.core.build.config.BuildConfigRepository;
 import dagger.internal.Factory;
 import dagger.internal.Provider;
-/* loaded from: classes5.dex */
 public final class ServersList_Factory implements Factory<ServersList> {
     private final Provider<BuildConfigRepository> buildConfigProvider;
 
@@ -11,7 +10,7 @@ public final class ServersList_Factory implements Factory<ServersList> {
         this.buildConfigProvider = provider;
     }
 
-    @Override // javax.inject.Provider, jakarta.inject.Provider
+    @Override
     public ServersList get() {
         return newInstance(this.buildConfigProvider.get());
     }

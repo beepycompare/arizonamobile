@@ -35,9 +35,7 @@ import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: GraphicsLayerOwnerLayer.android.kt */
 @Metadata(d1 = {"\u0000º\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u0007\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0010\t\n\u0002\b\r\b\u0001\u0018\u00002\u00020\u00012\u00020\u0002Bi\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\b\u0010\u0005\u001a\u0004\u0018\u00010\u0006\u0012\u0006\u0010\u0007\u001a\u00020\b\u00128\u0010\t\u001a4\u0012\u0013\u0012\u00110\u000b¢\u0006\f\b\f\u0012\b\b\r\u0012\u0004\b\b(\u000e\u0012\u0015\u0012\u0013\u0018\u00010\u0004¢\u0006\f\b\f\u0012\b\b\r\u0012\u0004\b\b(\u000f\u0012\u0004\u0012\u00020\u00100\n\u0012\f\u0010\u0011\u001a\b\u0012\u0004\u0012\u00020\u00100\u0012¢\u0006\u0004\b\u0013\u0010\u0014J\u0010\u0010:\u001a\u00020\u00102\u0006\u0010&\u001a\u00020;H\u0016J\b\u0010<\u001a\u00020\u0010H\u0002J\b\u0010=\u001a\u00020\u0010H\u0002J\u0017\u0010>\u001a\u00020\u00192\u0006\u0010?\u001a\u00020@H\u0016¢\u0006\u0004\bA\u0010BJ\u0017\u0010C\u001a\u00020\u00102\u0006\u0010?\u001a\u00020DH\u0016¢\u0006\u0004\bE\u0010FJ\u0017\u0010G\u001a\u00020\u00102\u0006\u0010\u0015\u001a\u00020\u0016H\u0016¢\u0006\u0004\bH\u0010FJ\u001a\u0010J\u001a\u00020\u00102\u0006\u0010\u000e\u001a\u00020\u000b2\b\u0010\u000f\u001a\u0004\u0018\u00010\u0004H\u0016J\b\u0010K\u001a\u00020\u0010H\u0016J\b\u0010P\u001a\u00020\u0010H\u0016J\b\u0010Q\u001a\u00020\u0010H\u0016J\u001f\u0010R\u001a\u00020@2\u0006\u0010S\u001a\u00020@2\u0006\u0010T\u001a\u00020\u0019H\u0016¢\u0006\u0004\bU\u0010VJ\u0018\u0010W\u001a\u00020\u00102\u0006\u0010X\u001a\u00020Y2\u0006\u0010T\u001a\u00020\u0019H\u0016JP\u0010Z\u001a\u00020\u001028\u0010\t\u001a4\u0012\u0013\u0012\u00110\u000b¢\u0006\f\b\f\u0012\b\b\r\u0012\u0004\b\b(\u000e\u0012\u0015\u0012\u0013\u0018\u00010\u0004¢\u0006\f\b\f\u0012\b\b\r\u0012\u0004\b\b(\u000f\u0012\u0004\u0012\u00020\u00100\n2\f\u0010\u0011\u001a\b\u0012\u0004\u0012\u00020\u00100\u0012H\u0016J\u0017\u0010[\u001a\u00020\u00102\u0006\u0010\\\u001a\u00020\u001bH\u0016¢\u0006\u0004\b]\u0010^J\u0017\u0010_\u001a\u00020\u00102\u0006\u0010\\\u001a\u00020\u001bH\u0016¢\u0006\u0004\b`\u0010^J\u000f\u0010g\u001a\u00020\u001bH\u0002¢\u0006\u0004\bh\u0010iJ\u0011\u0010l\u001a\u0004\u0018\u00010\u001bH\u0002¢\u0006\u0004\bm\u0010iJ\b\u0010n\u001a\u00020\u0010H\u0002R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0005\u001a\u0004\u0018\u00010\u0006X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\bX\u0082\u0004¢\u0006\u0002\n\u0000RB\u0010\t\u001a6\u0012\u0013\u0012\u00110\u000b¢\u0006\f\b\f\u0012\b\b\r\u0012\u0004\b\b(\u000e\u0012\u0015\u0012\u0013\u0018\u00010\u0004¢\u0006\f\b\f\u0012\b\b\r\u0012\u0004\b\b(\u000f\u0012\u0004\u0012\u00020\u0010\u0018\u00010\nX\u0082\u000e¢\u0006\u0002\n\u0000R\u0016\u0010\u0011\u001a\n\u0012\u0004\u0012\u00020\u0010\u0018\u00010\u0012X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0015\u001a\u00020\u0016X\u0082\u000e¢\u0006\u0004\n\u0002\u0010\u0017R\u000e\u0010\u0018\u001a\u00020\u0019X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u001a\u001a\u00020\u001bX\u0082\u0004¢\u0006\u0004\n\u0002\u0010\u001cR\u0012\u0010\u001d\u001a\u0004\u0018\u00010\u001bX\u0082\u000e¢\u0006\u0004\n\u0002\u0010\u001cR\u001e\u0010\u001f\u001a\u00020\u00192\u0006\u0010\u001e\u001a\u00020\u0019@BX\u0082\u000e¢\u0006\b\n\u0000\"\u0004\b \u0010!R\u000e\u0010\"\u001a\u00020#X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010$\u001a\u00020%X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010&\u001a\u00020'X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010(\u001a\u00020)X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010*\u001a\u00020+X\u0082\u000e¢\u0006\u0004\n\u0002\u0010\u0017R\u0010\u0010,\u001a\u0004\u0018\u00010-X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010.\u001a\u00020\u0019X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010/\u001a\u00020\u0019X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u00100\u001a\u00020\u0019X\u0082\u000e¢\u0006\u0002\n\u0000R\u001a\u00101\u001a\u000202X\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b3\u00104\"\u0004\b5\u00106R\u001a\u00107\u001a\u00020\u0019X\u0096\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b7\u00108\"\u0004\b9\u0010!R\u000e\u0010I\u001a\u00020\u0019X\u0082\u000e¢\u0006\u0002\n\u0000R\u001f\u0010L\u001a\u0013\u0012\u0004\u0012\u00020N\u0012\u0004\u0012\u00020\u00100M¢\u0006\u0002\bOX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010a\u001a\u00020b8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\bc\u0010dR\u0014\u0010e\u001a\u00020b8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\bf\u0010dR\u0014\u0010j\u001a\u00020\u001b8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\bk\u0010i¨\u0006o"}, d2 = {"Landroidx/compose/ui/platform/GraphicsLayerOwnerLayer;", "Landroidx/compose/ui/node/OwnedLayer;", "Landroidx/compose/ui/layout/GraphicLayerInfo;", "graphicsLayer", "Landroidx/compose/ui/graphics/layer/GraphicsLayer;", "context", "Landroidx/compose/ui/graphics/GraphicsContext;", "ownerView", "Landroidx/compose/ui/platform/AndroidComposeView;", "drawBlock", "Lkotlin/Function2;", "Landroidx/compose/ui/graphics/Canvas;", "Lkotlin/ParameterName;", "name", "canvas", "parentLayer", "", "invalidateParentLayer", "Lkotlin/Function0;", "<init>", "(Landroidx/compose/ui/graphics/layer/GraphicsLayer;Landroidx/compose/ui/graphics/GraphicsContext;Landroidx/compose/ui/platform/AndroidComposeView;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function0;)V", "size", "Landroidx/compose/ui/unit/IntSize;", "J", "isDestroyed", "", "matrixCache", "Landroidx/compose/ui/graphics/Matrix;", "[F", "inverseMatrixCache", "value", "isDirty", "setDirty", "(Z)V", "density", "Landroidx/compose/ui/unit/Density;", "layoutDirection", "Landroidx/compose/ui/unit/LayoutDirection;", "scope", "Landroidx/compose/ui/graphics/drawscope/CanvasDrawScope;", "mutatedFields", "", "transformOrigin", "Landroidx/compose/ui/graphics/TransformOrigin;", "outline", "Landroidx/compose/ui/graphics/Outline;", "isMatrixDirty", "isInverseMatrixDirty", "isIdentity", "frameRate", "", "getFrameRate", "()F", "setFrameRate", "(F)V", "isFrameRateFromParent", "()Z", "setFrameRateFromParent", "updateLayerProperties", "Landroidx/compose/ui/graphics/ReusableGraphicsLayerScope;", "triggerRepaint", "updateOutline", "isInLayer", "position", "Landroidx/compose/ui/geometry/Offset;", "isInLayer-k-4lQ0M", "(J)Z", "move", "Landroidx/compose/ui/unit/IntOffset;", "move--gyyYBs", "(J)V", "resize", "resize-ozmzZPI", "drawnWithEnabledZ", "drawLayer", "updateDisplayList", "recordLambda", "Lkotlin/Function1;", "Landroidx/compose/ui/graphics/drawscope/DrawScope;", "Lkotlin/ExtensionFunctionType;", "invalidate", "destroy", "mapOffset", "point", "inverse", "mapOffset-8S9VItk", "(JZ)J", "mapBounds", "rect", "Landroidx/compose/ui/geometry/MutableRect;", "reuseLayer", "transform", "matrix", "transform-58bKbWc", "([F)V", "inverseTransform", "inverseTransform-58bKbWc", "layerId", "", "getLayerId", "()J", "ownerViewId", "getOwnerViewId", "getMatrix", "getMatrix-sQKQjiQ", "()[F", "underlyingMatrix", "getUnderlyingMatrix-sQKQjiQ", "getInverseMatrix", "getInverseMatrix-3i98HWw", "updateMatrix", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class GraphicsLayerOwnerLayer implements OwnedLayer, GraphicLayerInfo {
     public static final int $stable = 8;
     private final GraphicsContext context;
@@ -62,19 +60,17 @@ public final class GraphicsLayerOwnerLayer implements OwnedLayer, GraphicLayerIn
     private final CanvasDrawScope scope = new CanvasDrawScope();
     private long transformOrigin = TransformOrigin.Companion.m5761getCenterSzJe1aQ();
     private boolean isIdentity = true;
-    private final Function1<DrawScope, Unit> recordLambda = new Function1<DrawScope, Unit>() { // from class: androidx.compose.ui.platform.GraphicsLayerOwnerLayer$recordLambda$1
-        /* JADX INFO: Access modifiers changed from: package-private */
+    private final Function1<DrawScope, Unit> recordLambda = new Function1<DrawScope, Unit>() {
         {
             super(1);
         }
 
-        @Override // kotlin.jvm.functions.Function1
-        public /* bridge */ /* synthetic */ Unit invoke(DrawScope drawScope) {
+        @Override
+        public Unit invoke(DrawScope drawScope) {
             invoke2(drawScope);
             return Unit.INSTANCE;
         }
 
-        /* renamed from: invoke  reason: avoid collision after fix types in other method */
         public final void invoke2(DrawScope drawScope) {
             Function2 function2;
             GraphicsLayerOwnerLayer graphicsLayerOwnerLayer = GraphicsLayerOwnerLayer.this;
@@ -101,27 +97,27 @@ public final class GraphicsLayerOwnerLayer implements OwnedLayer, GraphicLayerIn
         }
     }
 
-    @Override // androidx.compose.ui.node.OwnedLayer
+    @Override
     public float getFrameRate() {
         return this.frameRate;
     }
 
-    @Override // androidx.compose.ui.node.OwnedLayer
+    @Override
     public void setFrameRate(float f) {
         this.frameRate = f;
     }
 
-    @Override // androidx.compose.ui.node.OwnedLayer
+    @Override
     public boolean isFrameRateFromParent() {
         return this.isFrameRateFromParent;
     }
 
-    @Override // androidx.compose.ui.node.OwnedLayer
+    @Override
     public void setFrameRateFromParent(boolean z) {
         this.isFrameRateFromParent = z;
     }
 
-    @Override // androidx.compose.ui.node.OwnedLayer
+    @Override
     public void updateLayerProperties(ReusableGraphicsLayerScope reusableGraphicsLayerScope) {
         int m6003getModulateAlphake2Ky5w;
         Function0<Unit> function0;
@@ -248,8 +244,7 @@ public final class GraphicsLayerOwnerLayer implements OwnedLayer, GraphicLayerIn
         }
     }
 
-    @Override // androidx.compose.ui.node.OwnedLayer
-    /* renamed from: move--gyyYBs */
+    @Override
     public void mo7196movegyyYBs(long j) {
         if (this.ownerView.isArrEnabled$ui()) {
             this.ownerView.voteFrameRate(FrameRateCategory.Companion.m4780getHighNSsRyOo());
@@ -258,8 +253,7 @@ public final class GraphicsLayerOwnerLayer implements OwnedLayer, GraphicLayerIn
         triggerRepaint();
     }
 
-    @Override // androidx.compose.ui.node.OwnedLayer
-    /* renamed from: resize-ozmzZPI */
+    @Override
     public void mo7197resizeozmzZPI(long j) {
         if (IntSize.m8329equalsimpl0(j, this.size)) {
             return;
@@ -271,7 +265,7 @@ public final class GraphicsLayerOwnerLayer implements OwnedLayer, GraphicLayerIn
         invalidate();
     }
 
-    @Override // androidx.compose.ui.node.OwnedLayer
+    @Override
     public void drawLayer(Canvas canvas, GraphicsLayer graphicsLayer) {
         updateDisplayList();
         this.drawnWithEnabledZ = this.graphicsLayer.getShadowElevation() > 0.0f;
@@ -281,7 +275,7 @@ public final class GraphicsLayerOwnerLayer implements OwnedLayer, GraphicLayerIn
         GraphicsLayerKt.drawLayer(this.scope, this.graphicsLayer);
     }
 
-    @Override // androidx.compose.ui.node.OwnedLayer
+    @Override
     public void updateDisplayList() {
         if (this.ownerView.isArrEnabled$ui() && getFrameRate() != 0.0f) {
             this.ownerView.voteFrameRate(getFrameRate());
@@ -295,7 +289,7 @@ public final class GraphicsLayerOwnerLayer implements OwnedLayer, GraphicLayerIn
         }
     }
 
-    @Override // androidx.compose.ui.node.OwnedLayer
+    @Override
     public void invalidate() {
         if (this.isDirty || this.isDestroyed) {
             return;
@@ -304,7 +298,7 @@ public final class GraphicsLayerOwnerLayer implements OwnedLayer, GraphicLayerIn
         setDirty(true);
     }
 
-    @Override // androidx.compose.ui.node.OwnedLayer
+    @Override
     public void destroy() {
         setFrameRate(0.0f);
         setFrameRateFromParent(false);
@@ -319,8 +313,7 @@ public final class GraphicsLayerOwnerLayer implements OwnedLayer, GraphicLayerIn
         }
     }
 
-    @Override // androidx.compose.ui.node.OwnedLayer
-    /* renamed from: mapOffset-8S9VItk */
+    @Override
     public long mo7195mapOffset8S9VItk(long j, boolean z) {
         float[] m7315getMatrixsQKQjiQ;
         if (z) {
@@ -334,7 +327,7 @@ public final class GraphicsLayerOwnerLayer implements OwnedLayer, GraphicLayerIn
         return this.isIdentity ? j : Matrix.m5598mapMKHz9U(m7315getMatrixsQKQjiQ, j);
     }
 
-    @Override // androidx.compose.ui.node.OwnedLayer
+    @Override
     public void mapBounds(MutableRect mutableRect, boolean z) {
         float[] m7314getInverseMatrix3i98HWw = z ? m7314getInverseMatrix3i98HWw() : m7315getMatrixsQKQjiQ();
         if (this.isIdentity) {
@@ -347,7 +340,7 @@ public final class GraphicsLayerOwnerLayer implements OwnedLayer, GraphicLayerIn
         }
     }
 
-    @Override // androidx.compose.ui.node.OwnedLayer
+    @Override
     public void reuseLayer(Function2<? super Canvas, ? super GraphicsLayer, Unit> function2, Function0<Unit> function0) {
         GraphicsContext graphicsContext = this.context;
         if (graphicsContext != null) {
@@ -377,14 +370,12 @@ public final class GraphicsLayerOwnerLayer implements OwnedLayer, GraphicLayerIn
         throw new KotlinNothingValueException();
     }
 
-    @Override // androidx.compose.ui.node.OwnedLayer
-    /* renamed from: transform-58bKbWc */
+    @Override
     public void mo7198transform58bKbWc(float[] fArr) {
         Matrix.m5611timesAssign58bKbWc(fArr, m7315getMatrixsQKQjiQ());
     }
 
-    @Override // androidx.compose.ui.node.OwnedLayer
-    /* renamed from: inverseTransform-58bKbWc */
+    @Override
     public void mo7193inverseTransform58bKbWc(float[] fArr) {
         float[] m7314getInverseMatrix3i98HWw = m7314getInverseMatrix3i98HWw();
         if (m7314getInverseMatrix3i98HWw != null) {
@@ -392,29 +383,26 @@ public final class GraphicsLayerOwnerLayer implements OwnedLayer, GraphicLayerIn
         }
     }
 
-    @Override // androidx.compose.ui.layout.GraphicLayerInfo
+    @Override
     public long getLayerId() {
         return this.graphicsLayer.getLayerId();
     }
 
-    @Override // androidx.compose.ui.layout.GraphicLayerInfo
+    @Override
     public long getOwnerViewId() {
         return this.graphicsLayer.getOwnerViewId();
     }
 
-    /* renamed from: getMatrix-sQKQjiQ  reason: not valid java name */
     private final float[] m7315getMatrixsQKQjiQ() {
         updateMatrix();
         return this.matrixCache;
     }
 
-    @Override // androidx.compose.ui.node.OwnedLayer
-    /* renamed from: getUnderlyingMatrix-sQKQjiQ */
+    @Override
     public float[] mo7192getUnderlyingMatrixsQKQjiQ() {
         return m7315getMatrixsQKQjiQ();
     }
 
-    /* renamed from: getInverseMatrix-3i98HWw  reason: not valid java name */
     private final float[] m7314getInverseMatrix3i98HWw() {
         float[] fArr = this.inverseMatrixCache;
         if (fArr == null) {
@@ -454,8 +442,7 @@ public final class GraphicsLayerOwnerLayer implements OwnedLayer, GraphicLayerIn
         }
     }
 
-    @Override // androidx.compose.ui.node.OwnedLayer
-    /* renamed from: isInLayer-k-4lQ0M */
+    @Override
     public boolean mo7194isInLayerk4lQ0M(long j) {
         float intBitsToFloat = Float.intBitsToFloat((int) (j >> 32));
         float intBitsToFloat2 = Float.intBitsToFloat((int) (j & 4294967295L));

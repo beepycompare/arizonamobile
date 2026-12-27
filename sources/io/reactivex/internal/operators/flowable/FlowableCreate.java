@@ -21,7 +21,6 @@ import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableCreate<T> extends Flowable<T> {
     final BackpressureStrategy backpressure;
     final FlowableOnSubscribe<T> source;
@@ -31,10 +30,8 @@ public final class FlowableCreate<T> extends Flowable<T> {
         this.backpressure = backpressureStrategy;
     }
 
-    /* renamed from: io.reactivex.internal.operators.flowable.FlowableCreate$1  reason: invalid class name */
-    /* loaded from: classes5.dex */
-    static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$io$reactivex$BackpressureStrategy;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$io$reactivex$BackpressureStrategy;
 
         static {
             int[] iArr = new int[BackpressureStrategy.values().length];
@@ -58,7 +55,7 @@ public final class FlowableCreate<T> extends Flowable<T> {
         }
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     public void subscribeActual(Subscriber<? super T> subscriber) {
         BaseEmitter missingEmitter;
         int i = AnonymousClass1.$SwitchMap$io$reactivex$BackpressureStrategy[this.backpressure.ordinal()];
@@ -82,7 +79,6 @@ public final class FlowableCreate<T> extends Flowable<T> {
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class SerializedEmitter<T> extends AtomicInteger implements FlowableEmitter<T> {
         private static final long serialVersionUID = 4883307006032401862L;
         volatile boolean done;
@@ -90,7 +86,7 @@ public final class FlowableCreate<T> extends Flowable<T> {
         final AtomicThrowable error = new AtomicThrowable();
         final SimplePlainQueue<T> queue = new SpscLinkedArrayQueue(16);
 
-        @Override // io.reactivex.FlowableEmitter
+        @Override
         public FlowableEmitter<T> serialize() {
             return this;
         }
@@ -99,7 +95,7 @@ public final class FlowableCreate<T> extends Flowable<T> {
             this.emitter = baseEmitter;
         }
 
-        @Override // io.reactivex.Emitter
+        @Override
         public void onNext(T t) {
             if (this.emitter.isCancelled() || this.done) {
                 return;
@@ -125,7 +121,7 @@ public final class FlowableCreate<T> extends Flowable<T> {
             drainLoop();
         }
 
-        @Override // io.reactivex.Emitter
+        @Override
         public void onError(Throwable th) {
             if (tryOnError(th)) {
                 return;
@@ -133,7 +129,7 @@ public final class FlowableCreate<T> extends Flowable<T> {
             RxJavaPlugins.onError(th);
         }
 
-        @Override // io.reactivex.FlowableEmitter
+        @Override
         public boolean tryOnError(Throwable th) {
             if (!this.emitter.isCancelled() && !this.done) {
                 if (th == null) {
@@ -148,7 +144,7 @@ public final class FlowableCreate<T> extends Flowable<T> {
             return false;
         }
 
-        @Override // io.reactivex.Emitter
+        @Override
         public void onComplete() {
             if (this.emitter.isCancelled() || this.done) {
                 return;
@@ -192,35 +188,33 @@ public final class FlowableCreate<T> extends Flowable<T> {
             simplePlainQueue.clear();
         }
 
-        @Override // io.reactivex.FlowableEmitter
+        @Override
         public void setDisposable(Disposable disposable) {
             this.emitter.setDisposable(disposable);
         }
 
-        @Override // io.reactivex.FlowableEmitter
+        @Override
         public void setCancellable(Cancellable cancellable) {
             this.emitter.setCancellable(cancellable);
         }
 
-        @Override // io.reactivex.FlowableEmitter
+        @Override
         public long requested() {
             return this.emitter.requested();
         }
 
-        @Override // io.reactivex.FlowableEmitter
+        @Override
         public boolean isCancelled() {
             return this.emitter.isCancelled();
         }
 
-        @Override // java.util.concurrent.atomic.AtomicInteger
+        @Override
         public String toString() {
             return this.emitter.toString();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static abstract class BaseEmitter<T> extends AtomicLong implements FlowableEmitter<T>, Subscription {
+    static abstract class BaseEmitter<T> extends AtomicLong implements FlowableEmitter<T>, Subscription {
         private static final long serialVersionUID = 7326289992464377023L;
         final Subscriber<? super T> downstream;
         final SequentialDisposable serial = new SequentialDisposable();
@@ -235,7 +229,7 @@ public final class FlowableCreate<T> extends Flowable<T> {
             this.downstream = subscriber;
         }
 
-        @Override // io.reactivex.Emitter
+        @Override
         public void onComplete() {
             complete();
         }
@@ -251,7 +245,7 @@ public final class FlowableCreate<T> extends Flowable<T> {
             }
         }
 
-        @Override // io.reactivex.Emitter
+        @Override
         public final void onError(Throwable th) {
             if (tryOnError(th)) {
                 return;
@@ -259,7 +253,7 @@ public final class FlowableCreate<T> extends Flowable<T> {
             RxJavaPlugins.onError(th);
         }
 
-        @Override // io.reactivex.FlowableEmitter
+        @Override
         public boolean tryOnError(Throwable th) {
             return error(th);
         }
@@ -281,18 +275,18 @@ public final class FlowableCreate<T> extends Flowable<T> {
             }
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public final void cancel() {
             this.serial.dispose();
             onUnsubscribed();
         }
 
-        @Override // io.reactivex.FlowableEmitter
+        @Override
         public final boolean isCancelled() {
             return this.serial.isDisposed();
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public final void request(long j) {
             if (SubscriptionHelper.validate(j)) {
                 BackpressureHelper.add(this, j);
@@ -300,33 +294,32 @@ public final class FlowableCreate<T> extends Flowable<T> {
             }
         }
 
-        @Override // io.reactivex.FlowableEmitter
+        @Override
         public final void setDisposable(Disposable disposable) {
             this.serial.update(disposable);
         }
 
-        @Override // io.reactivex.FlowableEmitter
+        @Override
         public final void setCancellable(Cancellable cancellable) {
             setDisposable(new CancellableDisposable(cancellable));
         }
 
-        @Override // io.reactivex.FlowableEmitter
+        @Override
         public final long requested() {
             return get();
         }
 
-        @Override // io.reactivex.FlowableEmitter
+        @Override
         public final FlowableEmitter<T> serialize() {
             return new SerializedEmitter(this);
         }
 
-        @Override // java.util.concurrent.atomic.AtomicLong
+        @Override
         public String toString() {
             return String.format("%s{%s}", getClass().getSimpleName(), super.toString());
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class MissingEmitter<T> extends BaseEmitter<T> {
         private static final long serialVersionUID = 3776720187248809713L;
 
@@ -334,7 +327,7 @@ public final class FlowableCreate<T> extends Flowable<T> {
             super(subscriber);
         }
 
-        @Override // io.reactivex.Emitter
+        @Override
         public void onNext(T t) {
             long j;
             if (isCancelled()) {
@@ -354,7 +347,6 @@ public final class FlowableCreate<T> extends Flowable<T> {
         }
     }
 
-    /* loaded from: classes5.dex */
     static abstract class NoOverflowBaseAsyncEmitter<T> extends BaseEmitter<T> {
         private static final long serialVersionUID = 4127754106204442833L;
 
@@ -364,7 +356,7 @@ public final class FlowableCreate<T> extends Flowable<T> {
             super(subscriber);
         }
 
-        @Override // io.reactivex.Emitter
+        @Override
         public final void onNext(T t) {
             if (isCancelled()) {
                 return;
@@ -380,11 +372,10 @@ public final class FlowableCreate<T> extends Flowable<T> {
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class DropAsyncEmitter<T> extends NoOverflowBaseAsyncEmitter<T> {
         private static final long serialVersionUID = 8360058422307496563L;
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableCreate.NoOverflowBaseAsyncEmitter
+        @Override
         void onOverflow() {
         }
 
@@ -393,7 +384,6 @@ public final class FlowableCreate<T> extends Flowable<T> {
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class ErrorAsyncEmitter<T> extends NoOverflowBaseAsyncEmitter<T> {
         private static final long serialVersionUID = 338953216916120960L;
 
@@ -401,13 +391,12 @@ public final class FlowableCreate<T> extends Flowable<T> {
             super(subscriber);
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableCreate.NoOverflowBaseAsyncEmitter
+        @Override
         void onOverflow() {
             onError(new MissingBackpressureException("create: could not emit value due to lack of requests"));
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class BufferAsyncEmitter<T> extends BaseEmitter<T> {
         private static final long serialVersionUID = 2427151001689639875L;
         volatile boolean done;
@@ -421,7 +410,7 @@ public final class FlowableCreate<T> extends Flowable<T> {
             this.wip = new AtomicInteger();
         }
 
-        @Override // io.reactivex.Emitter
+        @Override
         public void onNext(T t) {
             if (this.done || isCancelled()) {
                 return;
@@ -434,7 +423,7 @@ public final class FlowableCreate<T> extends Flowable<T> {
             drain();
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableCreate.BaseEmitter, io.reactivex.FlowableEmitter
+        @Override
         public boolean tryOnError(Throwable th) {
             if (this.done || isCancelled()) {
                 return false;
@@ -448,119 +437,111 @@ public final class FlowableCreate<T> extends Flowable<T> {
             return true;
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableCreate.BaseEmitter, io.reactivex.Emitter
+        @Override
         public void onComplete() {
             this.done = true;
             drain();
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableCreate.BaseEmitter
+        @Override
         void onRequested() {
             drain();
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableCreate.BaseEmitter
+        @Override
         void onUnsubscribed() {
             if (this.wip.getAndIncrement() == 0) {
                 this.queue.clear();
             }
         }
 
-        /* JADX WARN: Code restructure failed: missing block: B:28:0x004a, code lost:
-            if (r10 != 0) goto L41;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:30:0x0050, code lost:
-            if (isCancelled() == false) goto L28;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:31:0x0052, code lost:
-            r1.clear();
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:32:0x0055, code lost:
-            return;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:33:0x0056, code lost:
-            r4 = r14.done;
-            r5 = r1.isEmpty();
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:34:0x005c, code lost:
-            if (r4 == false) goto L41;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:35:0x005e, code lost:
-            if (r5 == false) goto L41;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:36:0x0060, code lost:
-            r0 = r14.error;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:37:0x0062, code lost:
-            if (r0 == null) goto L36;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:38:0x0064, code lost:
-            error(r0);
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:39:0x0067, code lost:
-            return;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:40:0x0068, code lost:
-            complete();
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:41:0x006b, code lost:
-            return;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:43:0x006e, code lost:
-            if (r8 == 0) goto L44;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:44:0x0070, code lost:
-            io.reactivex.internal.util.BackpressureHelper.produced(r14, r8);
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:45:0x0073, code lost:
-            r3 = r14.wip.addAndGet(-r3);
-         */
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
         void drain() {
-            if (this.wip.getAndIncrement() != 0) {
-                return;
-            }
-            Subscriber<? super T> subscriber = this.downstream;
-            SpscLinkedArrayQueue<T> spscLinkedArrayQueue = this.queue;
-            int i = 1;
-            do {
-                long j = get();
-                long j2 = 0;
-                while (true) {
-                    int i2 = (j2 > j ? 1 : (j2 == j ? 0 : -1));
-                    if (i2 == 0) {
-                        break;
-                    } else if (isCancelled()) {
-                        spscLinkedArrayQueue.clear();
-                        return;
-                    } else {
-                        boolean z = this.done;
-                        Object obj = (T) spscLinkedArrayQueue.poll();
-                        boolean z2 = obj == null;
-                        if (z && z2) {
-                            Throwable th = this.error;
-                            if (th != null) {
-                                error(th);
-                                return;
-                            } else {
-                                complete();
-                                return;
-                            }
-                        } else if (z2) {
-                            break;
-                        } else {
-                            subscriber.onNext(obj);
-                            j2++;
-                        }
-                    }
-                }
-            } while (i != 0);
+            /*
+                r14 = this;
+                java.util.concurrent.atomic.AtomicInteger r0 = r14.wip
+                int r0 = r0.getAndIncrement()
+                if (r0 == 0) goto La
+                goto L7c
+            La:
+                org.reactivestreams.Subscriber<? super T> r0 = r14.downstream
+                io.reactivex.internal.queue.SpscLinkedArrayQueue<T> r1 = r14.queue
+                r2 = 1
+                r3 = r2
+            L10:
+                long r4 = r14.get()
+                r6 = 0
+                r8 = r6
+            L17:
+                int r10 = (r8 > r4 ? 1 : (r8 == r4 ? 0 : -1))
+                if (r10 == 0) goto L4a
+                boolean r11 = r14.isCancelled()
+                if (r11 == 0) goto L25
+                r1.clear()
+                return
+            L25:
+                boolean r11 = r14.done
+                java.lang.Object r12 = r1.poll()
+                if (r12 != 0) goto L2f
+                r13 = r2
+                goto L30
+            L2f:
+                r13 = 0
+            L30:
+                if (r11 == 0) goto L40
+                if (r13 == 0) goto L40
+                java.lang.Throwable r0 = r14.error
+                if (r0 == 0) goto L3c
+                r14.error(r0)
+                return
+            L3c:
+                r14.complete()
+                return
+            L40:
+                if (r13 == 0) goto L43
+                goto L4a
+            L43:
+                r0.onNext(r12)
+                r10 = 1
+                long r8 = r8 + r10
+                goto L17
+            L4a:
+                if (r10 != 0) goto L6c
+                boolean r4 = r14.isCancelled()
+                if (r4 == 0) goto L56
+                r1.clear()
+                return
+            L56:
+                boolean r4 = r14.done
+                boolean r5 = r1.isEmpty()
+                if (r4 == 0) goto L6c
+                if (r5 == 0) goto L6c
+                java.lang.Throwable r0 = r14.error
+                if (r0 == 0) goto L68
+                r14.error(r0)
+                return
+            L68:
+                r14.complete()
+                return
+            L6c:
+                int r4 = (r8 > r6 ? 1 : (r8 == r6 ? 0 : -1))
+                if (r4 == 0) goto L73
+                io.reactivex.internal.util.BackpressureHelper.produced(r14, r8)
+            L73:
+                java.util.concurrent.atomic.AtomicInteger r4 = r14.wip
+                int r3 = -r3
+                int r3 = r4.addAndGet(r3)
+                if (r3 != 0) goto L10
+            L7c:
+                return
+            */
+            throw new UnsupportedOperationException("Method not decompiled: io.reactivex.internal.operators.flowable.FlowableCreate.BufferAsyncEmitter.drain():void");
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class LatestAsyncEmitter<T> extends BaseEmitter<T> {
         private static final long serialVersionUID = 4023437720691792495L;
         volatile boolean done;
@@ -574,7 +555,7 @@ public final class FlowableCreate<T> extends Flowable<T> {
             this.wip = new AtomicInteger();
         }
 
-        @Override // io.reactivex.Emitter
+        @Override
         public void onNext(T t) {
             if (this.done || isCancelled()) {
                 return;
@@ -587,7 +568,7 @@ public final class FlowableCreate<T> extends Flowable<T> {
             drain();
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableCreate.BaseEmitter, io.reactivex.FlowableEmitter
+        @Override
         public boolean tryOnError(Throwable th) {
             if (this.done || isCancelled()) {
                 return false;
@@ -601,18 +582,18 @@ public final class FlowableCreate<T> extends Flowable<T> {
             return true;
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableCreate.BaseEmitter, io.reactivex.Emitter
+        @Override
         public void onComplete() {
             this.done = true;
             drain();
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableCreate.BaseEmitter
+        @Override
         void onRequested() {
             drain();
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableCreate.BaseEmitter
+        @Override
         void onUnsubscribed() {
             if (this.wip.getAndIncrement() == 0) {
                 this.queue.lazySet(null);

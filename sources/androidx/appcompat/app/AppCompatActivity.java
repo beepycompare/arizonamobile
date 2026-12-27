@@ -24,28 +24,25 @@ import androidx.core.app.TaskStackBuilder;
 import androidx.core.os.LocaleListCompat;
 import androidx.fragment.app.FragmentActivity;
 import androidx.savedstate.SavedStateRegistry;
-/* loaded from: classes.dex */
 public class AppCompatActivity extends FragmentActivity implements AppCompatCallback, TaskStackBuilder.SupportParentable, ActionBarDrawerToggle.DelegateProvider {
     private static final String DELEGATE_TAG = "androidx:appcompat";
     private AppCompatDelegate mDelegate;
     private Resources mResources;
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void onLocalesChanged(LocaleListCompat localeListCompat) {
+    protected void onLocalesChanged(LocaleListCompat localeListCompat) {
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void onNightModeChanged(int i) {
+    protected void onNightModeChanged(int i) {
     }
 
     public void onPrepareSupportNavigateUpTaskStack(TaskStackBuilder taskStackBuilder) {
     }
 
-    @Override // androidx.appcompat.app.AppCompatCallback
+    @Override
     public void onSupportActionModeFinished(ActionMode actionMode) {
     }
 
-    @Override // androidx.appcompat.app.AppCompatCallback
+    @Override
     public void onSupportActionModeStarted(ActionMode actionMode) {
     }
 
@@ -53,7 +50,7 @@ public class AppCompatActivity extends FragmentActivity implements AppCompatCall
     public void onSupportContentChanged() {
     }
 
-    @Override // androidx.appcompat.app.AppCompatCallback
+    @Override
     public ActionMode onWindowStartingSupportActionMode(ActionMode.Callback callback) {
         return null;
     }
@@ -84,16 +81,16 @@ public class AppCompatActivity extends FragmentActivity implements AppCompatCall
     }
 
     private void initDelegate() {
-        getSavedStateRegistry().registerSavedStateProvider(DELEGATE_TAG, new SavedStateRegistry.SavedStateProvider() { // from class: androidx.appcompat.app.AppCompatActivity.1
-            @Override // androidx.savedstate.SavedStateRegistry.SavedStateProvider
+        getSavedStateRegistry().registerSavedStateProvider(DELEGATE_TAG, new SavedStateRegistry.SavedStateProvider() {
+            @Override
             public Bundle saveState() {
                 Bundle bundle = new Bundle();
                 AppCompatActivity.this.getDelegate().onSaveInstanceState(bundle);
                 return bundle;
             }
         });
-        addOnContextAvailableListener(new OnContextAvailableListener() { // from class: androidx.appcompat.app.AppCompatActivity.2
-            @Override // androidx.activity.contextaware.OnContextAvailableListener
+        addOnContextAvailableListener(new OnContextAvailableListener() {
+            @Override
             public void onContextAvailable(Context context) {
                 AppCompatDelegate delegate = AppCompatActivity.this.getDelegate();
                 delegate.installViewFactory();
@@ -102,19 +99,18 @@ public class AppCompatActivity extends FragmentActivity implements AppCompatCall
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // android.app.Activity, android.view.ContextThemeWrapper, android.content.ContextWrapper
-    public void attachBaseContext(Context context) {
+    @Override
+    protected void attachBaseContext(Context context) {
         super.attachBaseContext(getDelegate().attachBaseContext2(context));
     }
 
-    @Override // android.app.Activity, android.view.ContextThemeWrapper, android.content.ContextWrapper, android.content.Context
+    @Override
     public void setTheme(int i) {
         super.setTheme(i);
         getDelegate().setTheme(i);
     }
 
-    @Override // android.app.Activity
+    @Override
     protected void onPostCreate(Bundle bundle) {
         super.onPostCreate(bundle);
         getDelegate().onPostCreate(bundle);
@@ -128,36 +124,36 @@ public class AppCompatActivity extends FragmentActivity implements AppCompatCall
         getDelegate().setSupportActionBar(toolbar);
     }
 
-    @Override // android.app.Activity
+    @Override
     public MenuInflater getMenuInflater() {
         return getDelegate().getMenuInflater();
     }
 
-    @Override // androidx.activity.ComponentActivity, android.app.Activity
+    @Override
     public void setContentView(int i) {
         initializeViewTreeOwners();
         getDelegate().setContentView(i);
     }
 
-    @Override // androidx.activity.ComponentActivity, android.app.Activity
+    @Override
     public void setContentView(View view) {
         initializeViewTreeOwners();
         getDelegate().setContentView(view);
     }
 
-    @Override // androidx.activity.ComponentActivity, android.app.Activity
+    @Override
     public void setContentView(View view, ViewGroup.LayoutParams layoutParams) {
         initializeViewTreeOwners();
         getDelegate().setContentView(view, layoutParams);
     }
 
-    @Override // androidx.activity.ComponentActivity, android.app.Activity
+    @Override
     public void addContentView(View view, ViewGroup.LayoutParams layoutParams) {
         initializeViewTreeOwners();
         getDelegate().addContentView(view, layoutParams);
     }
 
-    @Override // androidx.activity.ComponentActivity, android.app.Activity, android.content.ComponentCallbacks
+    @Override
     public void onConfigurationChanged(Configuration configuration) {
         super.onConfigurationChanged(configuration);
         getDelegate().onConfigurationChanged(configuration);
@@ -166,33 +162,30 @@ public class AppCompatActivity extends FragmentActivity implements AppCompatCall
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.fragment.app.FragmentActivity, android.app.Activity
-    public void onPostResume() {
+    @Override
+    protected void onPostResume() {
         super.onPostResume();
         getDelegate().onPostResume();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.fragment.app.FragmentActivity, android.app.Activity
-    public void onStart() {
+    @Override
+    protected void onStart() {
         super.onStart();
         getDelegate().onStart();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.fragment.app.FragmentActivity, android.app.Activity
-    public void onStop() {
+    @Override
+    protected void onStop() {
         super.onStop();
         getDelegate().onStop();
     }
 
-    @Override // android.app.Activity
+    @Override
     public <T extends View> T findViewById(int i) {
         return (T) getDelegate().findViewById(i);
     }
 
-    @Override // androidx.fragment.app.FragmentActivity, androidx.activity.ComponentActivity, android.app.Activity, android.view.Window.Callback
+    @Override
     public final boolean onMenuItemSelected(int i, MenuItem menuItem) {
         if (super.onMenuItemSelected(i, menuItem)) {
             return true;
@@ -204,14 +197,13 @@ public class AppCompatActivity extends FragmentActivity implements AppCompatCall
         return onSupportNavigateUp();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.fragment.app.FragmentActivity, android.app.Activity
-    public void onDestroy() {
+    @Override
+    protected void onDestroy() {
         super.onDestroy();
         getDelegate().onDestroy();
     }
 
-    @Override // android.app.Activity
+    @Override
     protected void onTitleChanged(CharSequence charSequence, int i) {
         super.onTitleChanged(charSequence, i);
         getDelegate().setTitle(charSequence);
@@ -221,12 +213,12 @@ public class AppCompatActivity extends FragmentActivity implements AppCompatCall
         return getDelegate().requestWindowFeature(i);
     }
 
-    @Override // androidx.fragment.app.FragmentActivity
+    @Override
     public void supportInvalidateOptionsMenu() {
         getDelegate().invalidateOptionsMenu();
     }
 
-    @Override // android.app.Activity
+    @Override
     public void invalidateOptionsMenu() {
         getDelegate().invalidateOptionsMenu();
     }
@@ -261,7 +253,7 @@ public class AppCompatActivity extends FragmentActivity implements AppCompatCall
         return false;
     }
 
-    @Override // androidx.core.app.TaskStackBuilder.SupportParentable
+    @Override
     public Intent getSupportParentActivityIntent() {
         return NavUtils.getParentActivityIntent(this);
     }
@@ -274,22 +266,22 @@ public class AppCompatActivity extends FragmentActivity implements AppCompatCall
         NavUtils.navigateUpTo(this, intent);
     }
 
-    @Override // android.app.Activity, android.view.Window.Callback
+    @Override
     public void onContentChanged() {
         onSupportContentChanged();
     }
 
-    @Override // androidx.appcompat.app.ActionBarDrawerToggle.DelegateProvider
+    @Override
     public ActionBarDrawerToggle.Delegate getDrawerToggleDelegate() {
         return getDelegate().getDrawerToggleDelegate();
     }
 
-    @Override // android.app.Activity, android.view.Window.Callback
+    @Override
     public boolean onMenuOpened(int i, Menu menu) {
         return super.onMenuOpened(i, menu);
     }
 
-    @Override // androidx.activity.ComponentActivity, android.app.Activity, android.view.Window.Callback
+    @Override
     public void onPanelClosed(int i, Menu menu) {
         super.onPanelClosed(i, menu);
     }
@@ -301,7 +293,7 @@ public class AppCompatActivity extends FragmentActivity implements AppCompatCall
         return this.mDelegate;
     }
 
-    @Override // androidx.core.app.ComponentActivity, android.app.Activity, android.view.Window.Callback
+    @Override
     public boolean dispatchKeyEvent(KeyEvent keyEvent) {
         int keyCode = keyEvent.getKeyCode();
         ActionBar supportActionBar = getSupportActionBar();
@@ -311,7 +303,7 @@ public class AppCompatActivity extends FragmentActivity implements AppCompatCall
         return super.dispatchKeyEvent(keyEvent);
     }
 
-    @Override // android.view.ContextThemeWrapper, android.content.ContextWrapper, android.content.Context
+    @Override
     public Resources getResources() {
         if (this.mResources == null && VectorEnabledTintResources.shouldBeUsed()) {
             this.mResources = new VectorEnabledTintResources(this, super.getResources());
@@ -325,7 +317,7 @@ public class AppCompatActivity extends FragmentActivity implements AppCompatCall
         return (Build.VERSION.SDK_INT >= 26 || keyEvent.isCtrlPressed() || KeyEvent.metaStateHasNoModifiers(keyEvent.getMetaState()) || keyEvent.getRepeatCount() != 0 || KeyEvent.isModifierKey(keyEvent.getKeyCode()) || (window = getWindow()) == null || window.getDecorView() == null || !window.getDecorView().dispatchKeyShortcutEvent(keyEvent)) ? false : true;
     }
 
-    @Override // android.app.Activity, android.view.KeyEvent.Callback
+    @Override
     public boolean onKeyDown(int i, KeyEvent keyEvent) {
         if (performMenuItemShortcut(keyEvent)) {
             return true;
@@ -333,7 +325,7 @@ public class AppCompatActivity extends FragmentActivity implements AppCompatCall
         return super.onKeyDown(i, keyEvent);
     }
 
-    @Override // android.app.Activity
+    @Override
     public void openOptionsMenu() {
         ActionBar supportActionBar = getSupportActionBar();
         if (getWindow().hasFeature(0)) {
@@ -343,7 +335,7 @@ public class AppCompatActivity extends FragmentActivity implements AppCompatCall
         }
     }
 
-    @Override // android.app.Activity
+    @Override
     public void closeOptionsMenu() {
         ActionBar supportActionBar = getSupportActionBar();
         if (getWindow().hasFeature(0)) {

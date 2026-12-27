@@ -7,61 +7,58 @@ import io.appmetrica.analytics.coreutils.internal.logger.LoggerStorage;
 import io.appmetrica.analytics.internal.CounterConfiguration;
 import io.appmetrica.analytics.internal.CounterConfigurationReporterType;
 import io.appmetrica.analytics.logger.appmetrica.internal.PublicLogger;
-/* loaded from: classes5.dex */
 public final class Tc {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final Context f780a;
+    public final Context f779a;
     public final Qi b;
-    public final C0140be c;
-    public final C0291ha d;
+    public final C0141be c;
+    public final C0292ha d;
     public final W8 e;
     public final Zh f;
-    public final C0541r2 g;
+    public final C0542r2 g;
     public final J6 h;
-    public final C0513q i;
-    public final C0373kf j;
-    public final C0641uo k;
+    public final C0514q i;
+    public final C0374kf j;
+    public final C0642uo k;
     public final Ug l;
     public final N6 m;
-    public final C0229f0 n;
+    public final C0230f0 n;
 
-    public Tc(Context context, C0168cg c0168cg, Qi qi, C0536qm c0536qm) {
-        this.f780a = context;
+    public Tc(Context context, C0169cg c0169cg, Qi qi, C0537qm c0537qm) {
+        this.f779a = context;
         this.b = qi;
-        this.c = new C0140be(c0168cg);
-        C0291ha c0291ha = new C0291ha(context);
-        this.d = c0291ha;
+        this.c = new C0141be(c0169cg);
+        C0292ha c0292ha = new C0292ha(context);
+        this.d = c0292ha;
         W8 w8 = new W8(new Wl(LoggerStorage.getMainPublicOrAnonymousLogger(), "Crash Environment"));
         this.e = w8;
-        this.f = new Zh(c0168cg, new CounterConfiguration(CounterConfigurationReporterType.MAIN), w8);
-        this.g = new C0541r2();
-        this.h = C0569s4.l().n();
-        this.i = new C0513q();
-        this.j = new C0373kf(c0291ha);
-        this.k = new C0641uo();
+        this.f = new Zh(c0169cg, new CounterConfiguration(CounterConfigurationReporterType.MAIN), w8);
+        this.g = new C0542r2();
+        this.h = C0570s4.l().n();
+        this.i = new C0514q();
+        this.j = new C0374kf(c0292ha);
+        this.k = new C0642uo();
         this.l = new Ug();
         this.m = new N6();
-        this.n = new C0229f0();
+        this.n = new C0230f0();
     }
 
-    public final C0229f0 a() {
+    public final C0230f0 a() {
         return this.n;
     }
 
     public final Context b() {
-        return this.f780a;
+        return this.f779a;
     }
 
     public final N6 c() {
         return this.m;
     }
 
-    public final C0291ha d() {
+    public final C0292ha d() {
         return this.d;
     }
 
-    public final C0373kf e() {
+    public final C0374kf e() {
         return this.j;
     }
 
@@ -81,7 +78,7 @@ public final class Tc {
         return this.b;
     }
 
-    public final C0641uo j() {
+    public final C0642uo j() {
         return this.k;
     }
 

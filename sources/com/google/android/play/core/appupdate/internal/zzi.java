@@ -6,8 +6,6 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
-/* compiled from: com.google.android.play:app-update@@2.1.0 */
-/* loaded from: classes4.dex */
 public final class zzi {
     private static final Set zza = new HashSet(Arrays.asList("app_update", "review"));
     private static final Set zzb = new HashSet(Arrays.asList("native", PluginErrorDetails.Platform.UNITY));

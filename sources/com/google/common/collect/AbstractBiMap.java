@@ -12,10 +12,8 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.Set;
 import javax.annotation.CheckForNull;
-/* JADX INFO: Access modifiers changed from: package-private */
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
-public abstract class AbstractBiMap<K, V> extends ForwardingMap<K, V> implements BiMap<K, V>, Serializable {
+abstract class AbstractBiMap<K, V> extends ForwardingMap<K, V> implements BiMap<K, V>, Serializable {
     private static final long serialVersionUID = 0;
     private transient Map<K, V> delegate;
     @CheckForNull
@@ -39,8 +37,7 @@ public abstract class AbstractBiMap<K, V> extends ForwardingMap<K, V> implements
         return value;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public AbstractBiMap(Map<K, V> forward, Map<V, K> backward) {
+    AbstractBiMap(Map<K, V> forward, Map<V, K> backward) {
         setDelegates(forward, backward);
     }
 
@@ -49,14 +46,12 @@ public abstract class AbstractBiMap<K, V> extends ForwardingMap<K, V> implements
         this.inverse = forward;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.common.collect.ForwardingMap, com.google.common.collect.ForwardingObject
+    @Override
     public Map<K, V> delegate() {
         return this.delegate;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setDelegates(Map<K, V> forward, Map<V, K> backward) {
+    void setDelegates(Map<K, V> forward, Map<V, K> backward) {
         Preconditions.checkState(this.delegate == null);
         Preconditions.checkState(this.inverse == null);
         Preconditions.checkArgument(forward.isEmpty());
@@ -74,18 +69,18 @@ public abstract class AbstractBiMap<K, V> extends ForwardingMap<K, V> implements
         this.inverse = inverse;
     }
 
-    @Override // com.google.common.collect.ForwardingMap, java.util.Map
+    @Override
     public boolean containsValue(@CheckForNull Object value) {
         return this.inverse.containsKey(value);
     }
 
-    @Override // com.google.common.collect.ForwardingMap, java.util.Map, com.google.common.collect.BiMap
+    @Override
     @CheckForNull
     public V put(@ParametricNullness K key, @ParametricNullness V value) {
         return putInBothMaps(key, value, false);
     }
 
-    @Override // com.google.common.collect.BiMap
+    @Override
     @CheckForNull
     public V forcePut(@ParametricNullness K key, @ParametricNullness V value) {
         return putInBothMaps(key, value, true);
@@ -109,8 +104,6 @@ public abstract class AbstractBiMap<K, V> extends ForwardingMap<K, V> implements
         return put;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* JADX WARN: Multi-variable type inference failed */
     public void updateInverseMap(@ParametricNullness K key, boolean containedKey, @CheckForNull V oldValue, @ParametricNullness V newValue) {
         if (containedKey) {
             removeFromInverseMap(NullnessCasts.uncheckedCastNullableTToT(oldValue));
@@ -118,7 +111,7 @@ public abstract class AbstractBiMap<K, V> extends ForwardingMap<K, V> implements
         this.inverse.delegate.put(newValue, key);
     }
 
-    @Override // com.google.common.collect.ForwardingMap, java.util.Map
+    @Override
     @CheckForNull
     public V remove(@CheckForNull Object key) {
         if (containsKey(key)) {
@@ -127,7 +120,6 @@ public abstract class AbstractBiMap<K, V> extends ForwardingMap<K, V> implements
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     @ParametricNullness
     public V removeFromBothMaps(@CheckForNull Object key) {
         V v = (V) NullnessCasts.uncheckedCastNullableTToT(this.delegate.remove(key));
@@ -135,30 +127,29 @@ public abstract class AbstractBiMap<K, V> extends ForwardingMap<K, V> implements
         return v;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void removeFromInverseMap(@ParametricNullness V oldValue) {
         this.inverse.delegate.remove(oldValue);
     }
 
-    @Override // com.google.common.collect.ForwardingMap, java.util.Map, com.google.common.collect.BiMap
+    @Override
     public void putAll(Map<? extends K, ? extends V> map) {
         for (Map.Entry<? extends K, ? extends V> entry : map.entrySet()) {
             put(entry.getKey(), entry.getValue());
         }
     }
 
-    @Override // com.google.common.collect.ForwardingMap, java.util.Map
+    @Override
     public void clear() {
         this.delegate.clear();
         this.inverse.delegate.clear();
     }
 
-    @Override // com.google.common.collect.BiMap
+    @Override
     public BiMap<V, K> inverse() {
         return this.inverse;
     }
 
-    @Override // com.google.common.collect.ForwardingMap, java.util.Map
+    @Override
     public Set<K> keySet() {
         Set<K> set = this.keySet;
         if (set == null) {
@@ -169,24 +160,21 @@ public abstract class AbstractBiMap<K, V> extends ForwardingMap<K, V> implements
         return set;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public class KeySet extends ForwardingSet<K> {
+    private class KeySet extends ForwardingSet<K> {
         private KeySet() {
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // com.google.common.collect.ForwardingSet, com.google.common.collect.ForwardingCollection, com.google.common.collect.ForwardingObject
+        @Override
         public Set<K> delegate() {
             return AbstractBiMap.this.delegate.keySet();
         }
 
-        @Override // com.google.common.collect.ForwardingCollection, java.util.Collection, java.util.Set
+        @Override
         public void clear() {
             AbstractBiMap.this.clear();
         }
 
-        @Override // com.google.common.collect.ForwardingCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean remove(@CheckForNull Object key) {
             if (contains(key)) {
                 AbstractBiMap.this.removeFromBothMaps(key);
@@ -195,23 +183,23 @@ public abstract class AbstractBiMap<K, V> extends ForwardingMap<K, V> implements
             return false;
         }
 
-        @Override // com.google.common.collect.ForwardingCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean removeAll(Collection<?> keysToRemove) {
             return standardRemoveAll(keysToRemove);
         }
 
-        @Override // com.google.common.collect.ForwardingCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean retainAll(Collection<?> keysToRetain) {
             return standardRetainAll(keysToRetain);
         }
 
-        @Override // com.google.common.collect.ForwardingCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+        @Override
         public Iterator<K> iterator() {
             return Maps.keyIterator(AbstractBiMap.this.entrySet().iterator());
         }
     }
 
-    @Override // com.google.common.collect.ForwardingMap, java.util.Map, com.google.common.collect.BiMap
+    @Override
     public Set<V> values() {
         Set<V> set = this.valueSet;
         if (set == null) {
@@ -222,43 +210,40 @@ public abstract class AbstractBiMap<K, V> extends ForwardingMap<K, V> implements
         return set;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public class ValueSet extends ForwardingSet<V> {
+    private class ValueSet extends ForwardingSet<V> {
         final Set<V> valuesDelegate;
 
         private ValueSet() {
             this.valuesDelegate = AbstractBiMap.this.inverse.keySet();
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // com.google.common.collect.ForwardingSet, com.google.common.collect.ForwardingCollection, com.google.common.collect.ForwardingObject
+        @Override
         public Set<V> delegate() {
             return this.valuesDelegate;
         }
 
-        @Override // com.google.common.collect.ForwardingCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+        @Override
         public Iterator<V> iterator() {
             return Maps.valueIterator(AbstractBiMap.this.entrySet().iterator());
         }
 
-        @Override // com.google.common.collect.ForwardingCollection, java.util.Collection, java.util.Set
+        @Override
         public Object[] toArray() {
             return standardToArray();
         }
 
-        @Override // com.google.common.collect.ForwardingCollection, java.util.Collection, java.util.Set
+        @Override
         public <T> T[] toArray(T[] array) {
             return (T[]) standardToArray(array);
         }
 
-        @Override // com.google.common.collect.ForwardingObject
+        @Override
         public String toString() {
             return standardToString();
         }
     }
 
-    @Override // com.google.common.collect.ForwardingMap, java.util.Map
+    @Override
     public Set<Map.Entry<K, V>> entrySet() {
         Set<Map.Entry<K, V>> set = this.entrySet;
         if (set == null) {
@@ -269,22 +254,19 @@ public abstract class AbstractBiMap<K, V> extends ForwardingMap<K, V> implements
         return set;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public class BiMapEntry extends ForwardingMapEntry<K, V> {
+    class BiMapEntry extends ForwardingMapEntry<K, V> {
         private final Map.Entry<K, V> delegate;
 
         BiMapEntry(Map.Entry<K, V> delegate) {
             this.delegate = delegate;
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // com.google.common.collect.ForwardingMapEntry, com.google.common.collect.ForwardingObject
+        @Override
         public Map.Entry<K, V> delegate() {
             return this.delegate;
         }
 
-        @Override // com.google.common.collect.ForwardingMapEntry, java.util.Map.Entry
+        @Override
         public V setValue(V value) {
             AbstractBiMap.this.checkValue(value);
             Preconditions.checkState(AbstractBiMap.this.entrySet().contains(this), "entry no longer in map");
@@ -301,27 +283,27 @@ public abstract class AbstractBiMap<K, V> extends ForwardingMap<K, V> implements
 
     Iterator<Map.Entry<K, V>> entrySetIterator() {
         final Iterator<Map.Entry<K, V>> it = this.delegate.entrySet().iterator();
-        return new Iterator<Map.Entry<K, V>>(this) { // from class: com.google.common.collect.AbstractBiMap.1
+        return new Iterator<Map.Entry<K, V>>(this) {
             @CheckForNull
             Map.Entry<K, V> entry;
-            final /* synthetic */ AbstractBiMap this$0;
+            final AbstractBiMap this$0;
 
             {
                 this.this$0 = this;
             }
 
-            @Override // java.util.Iterator
+            @Override
             public boolean hasNext() {
                 return it.hasNext();
             }
 
-            @Override // java.util.Iterator
+            @Override
             public Map.Entry<K, V> next() {
                 this.entry = (Map.Entry) it.next();
                 return new BiMapEntry(this.entry);
             }
 
-            @Override // java.util.Iterator
+            @Override
             public void remove() {
                 Map.Entry<K, V> entry = this.entry;
                 if (entry == null) {
@@ -335,27 +317,24 @@ public abstract class AbstractBiMap<K, V> extends ForwardingMap<K, V> implements
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public class EntrySet extends ForwardingSet<Map.Entry<K, V>> {
+    private class EntrySet extends ForwardingSet<Map.Entry<K, V>> {
         final Set<Map.Entry<K, V>> esDelegate;
 
         private EntrySet() {
             this.esDelegate = AbstractBiMap.this.delegate.entrySet();
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // com.google.common.collect.ForwardingSet, com.google.common.collect.ForwardingCollection, com.google.common.collect.ForwardingObject
+        @Override
         public Set<Map.Entry<K, V>> delegate() {
             return this.esDelegate;
         }
 
-        @Override // com.google.common.collect.ForwardingCollection, java.util.Collection, java.util.Set
+        @Override
         public void clear() {
             AbstractBiMap.this.clear();
         }
 
-        @Override // com.google.common.collect.ForwardingCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean remove(@CheckForNull Object object) {
             if (this.esDelegate.contains(object) && (object instanceof Map.Entry)) {
                 Map.Entry entry = (Map.Entry) object;
@@ -366,54 +345,52 @@ public abstract class AbstractBiMap<K, V> extends ForwardingMap<K, V> implements
             return false;
         }
 
-        @Override // com.google.common.collect.ForwardingCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+        @Override
         public Iterator<Map.Entry<K, V>> iterator() {
             return AbstractBiMap.this.entrySetIterator();
         }
 
-        @Override // com.google.common.collect.ForwardingCollection, java.util.Collection, java.util.Set
+        @Override
         public Object[] toArray() {
             return standardToArray();
         }
 
-        @Override // com.google.common.collect.ForwardingCollection, java.util.Collection, java.util.Set
+        @Override
         public <T> T[] toArray(T[] array) {
             return (T[]) standardToArray(array);
         }
 
-        @Override // com.google.common.collect.ForwardingCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean contains(@CheckForNull Object o) {
             return Maps.containsEntryImpl(delegate(), o);
         }
 
-        @Override // com.google.common.collect.ForwardingCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean containsAll(Collection<?> c) {
             return standardContainsAll(c);
         }
 
-        @Override // com.google.common.collect.ForwardingCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean removeAll(Collection<?> c) {
             return standardRemoveAll(c);
         }
 
-        @Override // com.google.common.collect.ForwardingCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean retainAll(Collection<?> c) {
             return standardRetainAll(c);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class Inverse<K, V> extends AbstractBiMap<K, V> {
+    static class Inverse<K, V> extends AbstractBiMap<K, V> {
         private static final long serialVersionUID = 0;
 
-        @Override // com.google.common.collect.AbstractBiMap, com.google.common.collect.ForwardingMap, com.google.common.collect.ForwardingObject
-        protected /* bridge */ /* synthetic */ Object delegate() {
+        @Override
+        protected Object delegate() {
             return super.delegate();
         }
 
-        @Override // com.google.common.collect.AbstractBiMap, com.google.common.collect.ForwardingMap, java.util.Map, com.google.common.collect.BiMap
-        public /* bridge */ /* synthetic */ Collection values() {
+        @Override
+        public Collection values() {
             return super.values();
         }
 
@@ -421,13 +398,13 @@ public abstract class AbstractBiMap<K, V> extends ForwardingMap<K, V> implements
             super(backward, forward);
         }
 
-        @Override // com.google.common.collect.AbstractBiMap
+        @Override
         @ParametricNullness
         K checkKey(@ParametricNullness K key) {
             return this.inverse.checkValue(key);
         }
 
-        @Override // com.google.common.collect.AbstractBiMap
+        @Override
         @ParametricNullness
         V checkValue(@ParametricNullness V value) {
             return this.inverse.checkKey(value);

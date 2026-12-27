@@ -16,9 +16,8 @@ import java.util.Objects;
 import java.util.Properties;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 import okhttp3.internal.url._UrlKt;
-/* loaded from: classes5.dex */
 public final class GsonTypes {
-    static final /* synthetic */ boolean $assertionsDisabled = false;
+    static final boolean $assertionsDisabled = false;
     static final Type[] EMPTY_TYPE_ARRAY = new Type[0];
 
     private GsonTypes() {
@@ -190,115 +189,132 @@ public final class GsonTypes {
         return resolve(type, cls, type2, new HashMap());
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:57:0x00e0, code lost:
-        if (r0 == null) goto L14;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:58:0x00e2, code lost:
-        r13.put(r0, r12);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:59:0x00e5, code lost:
-        return r12;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r12v1, types: [java.lang.reflect.Type] */
-    /* JADX WARN: Type inference failed for: r12v10, types: [java.lang.reflect.Type, java.lang.Object] */
-    /* JADX WARN: Type inference failed for: r12v12, types: [java.lang.reflect.Type] */
-    /* JADX WARN: Type inference failed for: r12v13 */
-    /* JADX WARN: Type inference failed for: r12v14 */
-    /* JADX WARN: Type inference failed for: r12v2, types: [java.lang.reflect.WildcardType] */
-    /* JADX WARN: Type inference failed for: r12v3, types: [java.lang.reflect.WildcardType] */
-    /* JADX WARN: Type inference failed for: r12v4, types: [java.lang.reflect.WildcardType] */
-    /* JADX WARN: Type inference failed for: r12v5, types: [java.lang.reflect.ParameterizedType] */
-    /* JADX WARN: Type inference failed for: r12v6, types: [java.lang.reflect.GenericArrayType] */
-    /* JADX WARN: Type inference failed for: r12v7 */
-    /* JADX WARN: Type inference failed for: r12v9 */
-    /* JADX WARN: Type inference failed for: r13v0, types: [java.util.Map<java.lang.reflect.TypeVariable<?>, java.lang.reflect.Type>, java.util.Map] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private static Type resolve(Type type, Class<?> cls, Type type2, Map<TypeVariable<?>, Type> map) {
-        Type resolve;
-        Type newParameterizedTypeWithOwner;
-        TypeVariable typeVariable = null;
-        ?? r12 = type2;
-        while (true) {
-            if (r12 instanceof TypeVariable) {
-                TypeVariable typeVariable2 = r12;
-                Type type3 = (Type) map.get(typeVariable2);
-                if (type3 != null) {
-                    return type3 == Void.TYPE ? r12 : type3;
-                }
-                map.put(typeVariable2, Void.TYPE);
-                if (typeVariable == null) {
-                    typeVariable = typeVariable2;
-                }
-                r12 = resolveTypeVariable(type, cls, typeVariable2);
-                r12 = r12;
-                if (r12 == typeVariable2) {
-                    break;
-                }
-            } else {
-                if (r12 instanceof Class) {
-                    Class cls2 = r12;
-                    if (cls2.isArray()) {
-                        Class<?> componentType = cls2.getComponentType();
-                        Type resolve2 = resolve(type, cls, componentType, map);
-                        if (equal(componentType, resolve2)) {
-                            r12 = cls2;
-                        } else {
-                            newParameterizedTypeWithOwner = arrayOf(resolve2);
-                            r12 = newParameterizedTypeWithOwner;
-                        }
-                    }
-                }
-                if (r12 instanceof GenericArrayType) {
-                    r12 = (GenericArrayType) r12;
-                    Type genericComponentType = r12.getGenericComponentType();
-                    Type resolve3 = resolve(type, cls, genericComponentType, map);
-                    if (!equal(genericComponentType, resolve3)) {
-                        newParameterizedTypeWithOwner = arrayOf(resolve3);
-                        r12 = newParameterizedTypeWithOwner;
-                    }
-                } else {
-                    if (r12 instanceof ParameterizedType) {
-                        r12 = (ParameterizedType) r12;
-                        Type ownerType = r12.getOwnerType();
-                        Type resolve4 = resolve(type, cls, ownerType, map);
-                        boolean equal = equal(resolve4, ownerType);
-                        Type[] actualTypeArguments = r12.getActualTypeArguments();
-                        int length = actualTypeArguments.length;
-                        Type[] typeArr = actualTypeArguments;
-                        boolean z = false;
-                        for (int i = 0; i < length; i++) {
-                            Type resolve5 = resolve(type, cls, typeArr[i], map);
-                            if (!equal(resolve5, typeArr[i])) {
-                                if (!z) {
-                                    typeArr = (Type[]) typeArr.clone();
-                                    z = true;
-                                }
-                                typeArr[i] = resolve5;
-                            }
-                        }
-                        if (!equal || z) {
-                            newParameterizedTypeWithOwner = newParameterizedTypeWithOwner(resolve4, (Class) r12.getRawType(), typeArr);
-                            r12 = newParameterizedTypeWithOwner;
-                        }
-                    } else if (r12 instanceof WildcardType) {
-                        r12 = (WildcardType) r12;
-                        Type[] lowerBounds = r12.getLowerBounds();
-                        Type[] upperBounds = r12.getUpperBounds();
-                        if (lowerBounds.length == 1) {
-                            Type resolve6 = resolve(type, cls, lowerBounds[0], map);
-                            if (resolve6 != lowerBounds[0]) {
-                                r12 = supertypeOf(resolve6);
-                            }
-                        } else if (upperBounds.length == 1 && (resolve = resolve(type, cls, upperBounds[0], map)) != upperBounds[0]) {
-                            r12 = subtypeOf(resolve);
-                        }
-                    }
-                }
-            }
-        }
+    private static java.lang.reflect.Type resolve(java.lang.reflect.Type r10, java.lang.Class<?> r11, java.lang.reflect.Type r12, java.util.Map<java.lang.reflect.TypeVariable<?>, java.lang.reflect.Type> r13) {
+        /*
+            r0 = 0
+        L1:
+            boolean r1 = r12 instanceof java.lang.reflect.TypeVariable
+            if (r1 == 0) goto L26
+            r1 = r12
+            java.lang.reflect.TypeVariable r1 = (java.lang.reflect.TypeVariable) r1
+            java.lang.Object r2 = r13.get(r1)
+            java.lang.reflect.Type r2 = (java.lang.reflect.Type) r2
+            if (r2 == 0) goto L16
+            java.lang.Class r10 = java.lang.Void.TYPE
+            if (r2 != r10) goto L15
+            return r12
+        L15:
+            return r2
+        L16:
+            java.lang.Class r12 = java.lang.Void.TYPE
+            r13.put(r1, r12)
+            if (r0 != 0) goto L1e
+            r0 = r1
+        L1e:
+            java.lang.reflect.Type r12 = resolveTypeVariable(r10, r11, r1)
+            if (r12 != r1) goto L1
+            goto Le0
+        L26:
+            boolean r1 = r12 instanceof java.lang.Class
+            if (r1 == 0) goto L4b
+            r1 = r12
+            java.lang.Class r1 = (java.lang.Class) r1
+            boolean r2 = r1.isArray()
+            if (r2 == 0) goto L4b
+            java.lang.Class r12 = r1.getComponentType()
+            java.lang.reflect.Type r10 = resolve(r10, r11, r12, r13)
+            boolean r11 = equal(r12, r10)
+            if (r11 == 0) goto L44
+            r12 = r1
+            goto Le0
+        L44:
+            java.lang.reflect.GenericArrayType r10 = arrayOf(r10)
+        L48:
+            r12 = r10
+            goto Le0
+        L4b:
+            boolean r1 = r12 instanceof java.lang.reflect.GenericArrayType
+            if (r1 == 0) goto L66
+            java.lang.reflect.GenericArrayType r12 = (java.lang.reflect.GenericArrayType) r12
+            java.lang.reflect.Type r1 = r12.getGenericComponentType()
+            java.lang.reflect.Type r10 = resolve(r10, r11, r1, r13)
+            boolean r11 = equal(r1, r10)
+            if (r11 == 0) goto L61
+            goto Le0
+        L61:
+            java.lang.reflect.GenericArrayType r10 = arrayOf(r10)
+            goto L48
+        L66:
+            boolean r1 = r12 instanceof java.lang.reflect.ParameterizedType
+            r2 = 1
+            r3 = 0
+            if (r1 == 0) goto Laf
+            java.lang.reflect.ParameterizedType r12 = (java.lang.reflect.ParameterizedType) r12
+            java.lang.reflect.Type r1 = r12.getOwnerType()
+            java.lang.reflect.Type r4 = resolve(r10, r11, r1, r13)
+            boolean r1 = equal(r4, r1)
+            java.lang.reflect.Type[] r5 = r12.getActualTypeArguments()
+            int r6 = r5.length
+            r7 = r5
+            r5 = r3
+        L81:
+            if (r3 >= r6) goto La0
+            r8 = r7[r3]
+            java.lang.reflect.Type r8 = resolve(r10, r11, r8, r13)
+            r9 = r7[r3]
+            boolean r9 = equal(r8, r9)
+            if (r9 != 0) goto L9d
+            if (r5 != 0) goto L9b
+            java.lang.Object r5 = r7.clone()
+            r7 = r5
+            java.lang.reflect.Type[] r7 = (java.lang.reflect.Type[]) r7
+            r5 = r2
+        L9b:
+            r7[r3] = r8
+        L9d:
+            int r3 = r3 + 1
+            goto L81
+        La0:
+            if (r1 == 0) goto La4
+            if (r5 == 0) goto Le0
+        La4:
+            java.lang.reflect.Type r10 = r12.getRawType()
+            java.lang.Class r10 = (java.lang.Class) r10
+            java.lang.reflect.ParameterizedType r10 = newParameterizedTypeWithOwner(r4, r10, r7)
+            goto L48
+        Laf:
+            boolean r1 = r12 instanceof java.lang.reflect.WildcardType
+            if (r1 == 0) goto Le0
+            java.lang.reflect.WildcardType r12 = (java.lang.reflect.WildcardType) r12
+            java.lang.reflect.Type[] r1 = r12.getLowerBounds()
+            java.lang.reflect.Type[] r4 = r12.getUpperBounds()
+            int r5 = r1.length
+            if (r5 != r2) goto Lcf
+            r2 = r1[r3]
+            java.lang.reflect.Type r10 = resolve(r10, r11, r2, r13)
+            r11 = r1[r3]
+            if (r10 == r11) goto Le0
+            java.lang.reflect.WildcardType r12 = supertypeOf(r10)
+            goto Le0
+        Lcf:
+            int r1 = r4.length
+            if (r1 != r2) goto Le0
+            r1 = r4[r3]
+            java.lang.reflect.Type r10 = resolve(r10, r11, r1, r13)
+            r11 = r4[r3]
+            if (r10 == r11) goto Le0
+            java.lang.reflect.WildcardType r12 = subtypeOf(r10)
+        Le0:
+            if (r0 == 0) goto Le5
+            r13.put(r0, r12)
+        Le5:
+            return r12
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.gson.internal.GsonTypes.resolve(java.lang.reflect.Type, java.lang.Class, java.lang.reflect.Type, java.util.Map):java.lang.reflect.Type");
     }
 
     private static Type resolveTypeVariable(Type type, Class<?> cls, TypeVariable<?> typeVariable) {
@@ -346,9 +362,7 @@ public final class GsonTypes {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes5.dex */
-    public static final class ParameterizedTypeImpl implements ParameterizedType {
+    private static final class ParameterizedTypeImpl implements ParameterizedType {
         private final Type ownerType;
         private final Type rawType;
         private final Type[] typeArguments;
@@ -371,17 +385,17 @@ public final class GsonTypes {
             }
         }
 
-        @Override // java.lang.reflect.ParameterizedType
+        @Override
         public Type[] getActualTypeArguments() {
             return (Type[]) this.typeArguments.clone();
         }
 
-        @Override // java.lang.reflect.ParameterizedType
+        @Override
         public Type getRawType() {
             return this.rawType;
         }
 
-        @Override // java.lang.reflect.ParameterizedType
+        @Override
         public Type getOwnerType() {
             return this.ownerType;
         }
@@ -415,9 +429,7 @@ public final class GsonTypes {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes5.dex */
-    public static final class GenericArrayTypeImpl implements GenericArrayType {
+    private static final class GenericArrayTypeImpl implements GenericArrayType {
         private final Type componentType;
 
         GenericArrayTypeImpl(Type type) {
@@ -425,7 +437,7 @@ public final class GsonTypes {
             this.componentType = GsonTypes.canonicalize(type);
         }
 
-        @Override // java.lang.reflect.GenericArrayType
+        @Override
         public Type getGenericComponentType() {
             return this.componentType;
         }
@@ -443,9 +455,7 @@ public final class GsonTypes {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes5.dex */
-    public static final class WildcardTypeImpl implements WildcardType {
+    private static final class WildcardTypeImpl implements WildcardType {
         private final Type lowerBound;
         private final Type upperBound;
 
@@ -472,12 +482,12 @@ public final class GsonTypes {
             this.upperBound = GsonTypes.canonicalize(typeArr[0]);
         }
 
-        @Override // java.lang.reflect.WildcardType
+        @Override
         public Type[] getUpperBounds() {
             return new Type[]{this.upperBound};
         }
 
-        @Override // java.lang.reflect.WildcardType
+        @Override
         public Type[] getLowerBounds() {
             Type type = this.lowerBound;
             return type != null ? new Type[]{type} : GsonTypes.EMPTY_TYPE_ARRAY;

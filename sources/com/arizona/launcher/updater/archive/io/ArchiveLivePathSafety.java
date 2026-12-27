@@ -9,9 +9,7 @@ import kotlin.io.FilesKt;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.StringsKt;
-/* compiled from: ArchiveLivePathSafety.kt */
 @Metadata(d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0010\n\u0002\u0018\u0002\n\u0000\b\u0001\u0018\u0000 \u00182\u00020\u0001:\u0001\u0018B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u001e\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\t2\u0006\u0010\u000b\u001a\u00020\tJ\u0016\u0010\f\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\t2\u0006\u0010\r\u001a\u00020\tJ\u0016\u0010\u000e\u001a\u00020\u00072\u0006\u0010\n\u001a\u00020\t2\u0006\u0010\u000b\u001a\u00020\tJ\u000e\u0010\u000f\u001a\u00020\u00072\u0006\u0010\u0010\u001a\u00020\tJ\u0010\u0010\u0011\u001a\u0004\u0018\u00010\t2\u0006\u0010\u0010\u001a\u00020\tJ\u0016\u0010\u0012\u001a\u00020\u00072\u0006\u0010\u0013\u001a\u00020\t2\u0006\u0010\u0014\u001a\u00020\tJ\u0018\u0010\u0015\u001a\u00020\u00072\u0006\u0010\u0016\u001a\u00020\t2\u0006\u0010\u0017\u001a\u00020\tH\u0002R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000Ê\u0001\f\b\u001a\u0012\b\b\u001b\u0012\u0004\b\u0003\u0010\u0000¨\u0006\u0019"}, d2 = {"Lcom/arizona/launcher/updater/archive/io/ArchiveLivePathSafety;", "", "nodeInspector", "Lcom/arizona/launcher/updater/archive/io/ArchiveNodeInspector;", "<init>", "(Lcom/arizona/launcher/updater/archive/io/ArchiveNodeInspector;)V", "hasUnsafeCanonicalAlias", "", "canonicalRoot", "Ljava/io/File;", "lexicalPath", "canonicalPath", "hasSymbolicLinkComponent", "lexicalTarget", "isSamePathIgnoringCase", "isSymbolicLink", UtilsKt.SCHEME_FILE, "normalizedAbsoluteFile", "isStrictChild", "candidate", "root", "pathsEqualIgnoringCase", "first", "second", "Companion", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class ArchiveLivePathSafety {
     private final ArchiveNodeInspector nodeInspector;
     public static final Companion Companion = new Companion(null);
@@ -40,26 +38,48 @@ public final class ArchiveLivePathSafety {
         return true;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:15:0x002c  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final boolean hasSymbolicLinkComponent(File canonicalRoot, File lexicalTarget) {
-        File normalizedAbsoluteFile;
-        Intrinsics.checkNotNullParameter(canonicalRoot, "canonicalRoot");
-        Intrinsics.checkNotNullParameter(lexicalTarget, "lexicalTarget");
-        File normalizedAbsoluteFile2 = normalizedAbsoluteFile(canonicalRoot);
-        if (normalizedAbsoluteFile2 == null || (normalizedAbsoluteFile = normalizedAbsoluteFile(lexicalTarget)) == null || Intrinsics.areEqual(normalizedAbsoluteFile, normalizedAbsoluteFile2) || !isStrictChild(normalizedAbsoluteFile, normalizedAbsoluteFile2)) {
-            return true;
-        }
-        while (!Intrinsics.areEqual(normalizedAbsoluteFile, normalizedAbsoluteFile2)) {
-            if (isSymbolicLink(normalizedAbsoluteFile) || (normalizedAbsoluteFile = normalizedAbsoluteFile.getParentFile()) == null) {
-                return true;
-            }
-            while (!Intrinsics.areEqual(normalizedAbsoluteFile, normalizedAbsoluteFile2)) {
-            }
-        }
-        return false;
+    public final boolean hasSymbolicLinkComponent(java.io.File r3, java.io.File r4) {
+        /*
+            r2 = this;
+            java.lang.String r0 = "canonicalRoot"
+            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r3, r0)
+            java.lang.String r0 = "lexicalTarget"
+            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r4, r0)
+            java.io.File r3 = r2.normalizedAbsoluteFile(r3)
+            r0 = 1
+            if (r3 != 0) goto L12
+            return r0
+        L12:
+            java.io.File r4 = r2.normalizedAbsoluteFile(r4)
+            if (r4 != 0) goto L19
+            return r0
+        L19:
+            boolean r1 = kotlin.jvm.internal.Intrinsics.areEqual(r4, r3)
+            if (r1 != 0) goto L3c
+            boolean r1 = r2.isStrictChild(r4, r3)
+            if (r1 != 0) goto L26
+            goto L3c
+        L26:
+            boolean r1 = kotlin.jvm.internal.Intrinsics.areEqual(r4, r3)
+            if (r1 != 0) goto L3a
+            boolean r1 = r2.isSymbolicLink(r4)
+            if (r1 == 0) goto L33
+            return r0
+        L33:
+            java.io.File r4 = r4.getParentFile()
+            if (r4 != 0) goto L26
+            return r0
+        L3a:
+            r2 = 0
+            return r2
+        L3c:
+            return r0
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.arizona.launcher.updater.archive.io.ArchiveLivePathSafety.hasSymbolicLinkComponent(java.io.File, java.io.File):boolean");
     }
 
     public final boolean isSamePathIgnoringCase(File lexicalPath, File canonicalPath) {
@@ -125,11 +145,9 @@ public final class ArchiveLivePathSafety {
         return Intrinsics.areEqual(lowerCase, lowerCase2);
     }
 
-    /* compiled from: ArchiveLivePathSafety.kt */
     @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0006\u0010\u0004\u001a\u00020\u0005¨\u0006\u0006"}, d2 = {"Lcom/arizona/launcher/updater/archive/io/ArchiveLivePathSafety$Companion;", "", "<init>", "()V", "forAndroid", "Lcom/arizona/launcher/updater/archive/io/ArchiveLivePathSafety;", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

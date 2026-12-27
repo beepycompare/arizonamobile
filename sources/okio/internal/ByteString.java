@@ -5,7 +5,6 @@ import androidx.media3.exoplayer.upstream.CmcdData;
 import com.google.common.base.Ascii;
 import java.util.Arrays;
 import kotlin.Metadata;
-import kotlin.Unit;
 import kotlin.collections.ArraysKt;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.StringsKt;
@@ -14,10 +13,7 @@ import okio.Base64;
 import okio.Buffer;
 import okio.SegmentedByteString;
 import okio._JvmPlatformKt;
-/* compiled from: ByteString.kt */
 @Metadata(d1 = {"\u0000N\n\u0000\n\u0002\u0010\u000e\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0019\n\u0002\b\u0007\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u0005\n\u0002\b\u0003\n\u0002\u0010\u0012\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0005\n\u0002\u0010\u0002\n\u0002\b\n\n\u0002\u0010\u0000\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\b\u0005\u001a\r\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\u0080\b\u001a\r\u0010\u0003\u001a\u00020\u0001*\u00020\u0002H\u0080\b\u001a\r\u0010\u0004\u001a\u00020\u0001*\u00020\u0002H\u0080\b\u001a\r\u0010\t\u001a\u00020\u0001*\u00020\u0002H\u0080\b\u001a\r\u0010\n\u001a\u00020\u0002*\u00020\u0002H\u0080\b\u001a\r\u0010\u000b\u001a\u00020\u0002*\u00020\u0002H\u0080\b\u001a\u001d\u0010\f\u001a\u00020\u0002*\u00020\u00022\u0006\u0010\r\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u000eH\u0080\b\u001a\u0015\u0010\u0010\u001a\u00020\u0011*\u00020\u00022\u0006\u0010\u0012\u001a\u00020\u000eH\u0080\b\u001a\r\u0010\u0013\u001a\u00020\u000e*\u00020\u0002H\u0080\b\u001a\r\u0010\u0014\u001a\u00020\u0015*\u00020\u0002H\u0080\b\u001a\r\u0010\u0016\u001a\u00020\u0015*\u00020\u0002H\u0080\b\u001a-\u0010\u0017\u001a\u00020\u0018*\u00020\u00022\u0006\u0010\u0019\u001a\u00020\u000e2\u0006\u0010\u001a\u001a\u00020\u00022\u0006\u0010\u001b\u001a\u00020\u000e2\u0006\u0010\u001c\u001a\u00020\u000eH\u0080\b\u001a-\u0010\u0017\u001a\u00020\u0018*\u00020\u00022\u0006\u0010\u0019\u001a\u00020\u000e2\u0006\u0010\u001a\u001a\u00020\u00152\u0006\u0010\u001b\u001a\u00020\u000e2\u0006\u0010\u001c\u001a\u00020\u000eH\u0080\b\u001a-\u0010\u001d\u001a\u00020\u001e*\u00020\u00022\u0006\u0010\u0019\u001a\u00020\u000e2\u0006\u0010\u001f\u001a\u00020\u00152\u0006\u0010 \u001a\u00020\u000e2\u0006\u0010\u001c\u001a\u00020\u000eH\u0080\b\u001a\u0015\u0010!\u001a\u00020\u0018*\u00020\u00022\u0006\u0010\"\u001a\u00020\u0002H\u0080\b\u001a\u0015\u0010!\u001a\u00020\u0018*\u00020\u00022\u0006\u0010\"\u001a\u00020\u0015H\u0080\b\u001a\u0015\u0010#\u001a\u00020\u0018*\u00020\u00022\u0006\u0010$\u001a\u00020\u0002H\u0080\b\u001a\u0015\u0010#\u001a\u00020\u0018*\u00020\u00022\u0006\u0010$\u001a\u00020\u0015H\u0080\b\u001a\u001d\u0010%\u001a\u00020\u000e*\u00020\u00022\u0006\u0010\u001a\u001a\u00020\u00152\u0006\u0010&\u001a\u00020\u000eH\u0080\b\u001a\u001d\u0010'\u001a\u00020\u000e*\u00020\u00022\u0006\u0010\u001a\u001a\u00020\u00022\u0006\u0010&\u001a\u00020\u000eH\u0080\b\u001a\u001d\u0010'\u001a\u00020\u000e*\u00020\u00022\u0006\u0010\u001a\u001a\u00020\u00152\u0006\u0010&\u001a\u00020\u000eH\u0080\b\u001a\u0017\u0010(\u001a\u00020\u0018*\u00020\u00022\b\u0010\u001a\u001a\u0004\u0018\u00010)H\u0080\b\u001a\r\u0010*\u001a\u00020\u000e*\u00020\u0002H\u0080\b\u001a\u0015\u0010+\u001a\u00020\u000e*\u00020\u00022\u0006\u0010\u001a\u001a\u00020\u0002H\u0080\b\u001a\u0011\u0010,\u001a\u00020\u00022\u0006\u0010-\u001a\u00020\u0015H\u0080\b\u001a\u001d\u0010.\u001a\u00020\u0002*\u00020\u00152\u0006\u0010\u0019\u001a\u00020\u000e2\u0006\u0010\u001c\u001a\u00020\u000eH\u0080\b\u001a\r\u0010/\u001a\u00020\u0002*\u00020\u0001H\u0080\b\u001a\u000f\u00100\u001a\u0004\u0018\u00010\u0002*\u00020\u0001H\u0080\b\u001a$\u00101\u001a\u00020\u001e*\u00020\u00022\u0006\u00102\u001a\u0002032\u0006\u0010\u0019\u001a\u00020\u000e2\u0006\u0010\u001c\u001a\u00020\u000eH\u0000\u001a\r\u00104\u001a\u00020\u0001*\u00020\u0002H\u0080\b\u001a\u0018\u00105\u001a\u00020\u000e2\u0006\u00106\u001a\u00020\u00152\u0006\u00107\u001a\u00020\u000eH\u0002\"\u0014\u0010\u0005\u001a\u00020\u0006X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\b¨\u00068"}, d2 = {"commonUtf8", "", "Lokio/ByteString;", "commonBase64", "commonBase64Url", "HEX_DIGIT_CHARS", "", "getHEX_DIGIT_CHARS", "()[C", "commonHex", "commonToAsciiLowercase", "commonToAsciiUppercase", "commonSubstring", "beginIndex", "", "endIndex", "commonGetByte", "", "pos", "commonGetSize", "commonToByteArray", "", "commonInternalArray", "commonRangeEquals", "", TypedValues.CycleType.S_WAVE_OFFSET, "other", "otherOffset", "byteCount", "commonCopyInto", "", TypedValues.AttributesType.S_TARGET, "targetOffset", "commonStartsWith", "prefix", "commonEndsWith", "suffix", "commonIndexOf", "fromIndex", "commonLastIndexOf", "commonEquals", "", "commonHashCode", "commonCompareTo", "commonOf", "data", "commonToByteString", "commonEncodeUtf8", "commonDecodeBase64", "commonWrite", "buffer", "Lokio/Buffer;", "commonToString", "codePointIndexToCharIndex", CmcdData.STREAMING_FORMAT_SS, "codePointCount", "okio"}, k = 2, mv = {2, 2, 0}, xi = 48)
-/* renamed from: okio.internal.-ByteString */
-/* loaded from: classes6.dex */
 public final class ByteString {
     private static final char[] HEX_DIGIT_CHARS = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'};
 
@@ -330,187 +326,15 @@ public final class ByteString {
         return "[text=" + replace$default + AbstractJsonLexerKt.END_LIST;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:285:0x0065, code lost:
-        r6 = kotlin.Unit.INSTANCE;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final int codePointIndexToCharIndex(byte[] bArr, int i) {
-        byte b;
-        int i2;
-        int length = bArr.length;
-        int i3 = 0;
-        int i4 = 0;
-        int i5 = 0;
-        loop0: while (true) {
-            if (i3 >= length) {
-                break;
-            }
-            byte b2 = bArr[i3];
-            if (b2 >= 0) {
-                int i6 = i5 + 1;
-                if (i5 == i) {
-                    break;
-                } else if ((b2 == 10 || b2 == 13 || ((b2 < 0 || b2 >= 32) && (Byte.MAX_VALUE > b2 || b2 >= 160))) && b2 != 65533) {
-                    i4 += b2 < 65536 ? 1 : 2;
-                    i3++;
-                    while (true) {
-                        i5 = i6;
-                        if (i3 >= length || (b = bArr[i3]) < 0) {
-                            break;
-                        }
-                        i3++;
-                        i6 = i5 + 1;
-                        if (i5 == i) {
-                            return i4;
-                        }
-                        if ((b == 10 || b == 13 || ((b < 0 || b >= 32) && (Byte.MAX_VALUE > b || b >= 160))) && b != 65533) {
-                            i4 += b < 65536 ? 1 : 2;
-                        }
-                    }
-                }
-            } else if ((b2 >> 5) == -2) {
-                int i7 = i3 + 1;
-                if (length <= i7) {
-                    if (i5 == i) {
-                        break;
-                    }
-                    return -1;
-                }
-                byte b3 = bArr[i7];
-                if ((b3 & 192) != 128) {
-                    if (i5 == i) {
-                        break;
-                    }
-                    return -1;
-                }
-                int i8 = (b2 << 6) ^ (b3 ^ 3968);
-                if (i8 < 128) {
-                    if (i5 == i) {
-                        break;
-                    }
-                    return -1;
-                }
-                int i9 = i5 + 1;
-                if (i5 == i) {
-                    break;
-                } else if ((i8 == 10 || i8 == 13 || ((i8 < 0 || i8 >= 32) && (127 > i8 || i8 >= 160))) && i8 != 65533) {
-                    i4 += i8 < 65536 ? 1 : 2;
-                    Unit unit = Unit.INSTANCE;
-                    i3 += 2;
-                    Unit unit2 = Unit.INSTANCE;
-                    i5 = i9;
-                }
-            } else if ((b2 >> 4) == -2) {
-                int i10 = i3 + 2;
-                if (length <= i10) {
-                    if (i5 == i) {
-                        break;
-                    }
-                    return -1;
-                }
-                byte b4 = bArr[i3 + 1];
-                if ((b4 & 192) != 128) {
-                    if (i5 == i) {
-                        break;
-                    }
-                    return -1;
-                }
-                byte b5 = bArr[i10];
-                if ((b5 & 192) != 128) {
-                    if (i5 == i) {
-                        break;
-                    }
-                    return -1;
-                }
-                int i11 = (b2 << Ascii.FF) ^ ((b5 ^ (-123008)) ^ (b4 << 6));
-                if (i11 < 2048) {
-                    if (i5 == i) {
-                        break;
-                    }
-                    return -1;
-                } else if (55296 <= i11 && i11 < 57344) {
-                    if (i5 == i) {
-                        break;
-                    }
-                    return -1;
-                } else {
-                    i2 = i5 + 1;
-                    if (i5 == i) {
-                        break;
-                    } else if ((i11 == 10 || i11 == 13 || ((i11 < 0 || i11 >= 32) && (127 > i11 || i11 >= 160))) && i11 != 65533) {
-                        i4 += i11 < 65536 ? 1 : 2;
-                        Unit unit3 = Unit.INSTANCE;
-                        i3 += 3;
-                        Unit unit4 = Unit.INSTANCE;
-                        i5 = i2;
-                    }
-                }
-            } else if ((b2 >> 3) != -2) {
-                if (i5 == i) {
-                    break;
-                }
-                return -1;
-            } else {
-                int i12 = i3 + 3;
-                if (length <= i12) {
-                    if (i5 == i) {
-                        break;
-                    }
-                    return -1;
-                }
-                byte b6 = bArr[i3 + 1];
-                if ((b6 & 192) != 128) {
-                    if (i5 == i) {
-                        break;
-                    }
-                    return -1;
-                }
-                byte b7 = bArr[i3 + 2];
-                if ((b7 & 192) != 128) {
-                    if (i5 == i) {
-                        break;
-                    }
-                    return -1;
-                }
-                byte b8 = bArr[i12];
-                if ((b8 & 192) != 128) {
-                    if (i5 == i) {
-                        break;
-                    }
-                    return -1;
-                }
-                int i13 = (b2 << Ascii.DC2) ^ (((b8 ^ 3678080) ^ (b7 << 6)) ^ (b6 << Ascii.FF));
-                if (i13 > 1114111) {
-                    if (i5 == i) {
-                        break;
-                    }
-                    return -1;
-                } else if (55296 <= i13 && i13 < 57344) {
-                    if (i5 == i) {
-                        break;
-                    }
-                    return -1;
-                } else if (i13 < 65536) {
-                    if (i5 == i) {
-                        break;
-                    }
-                    return -1;
-                } else {
-                    i2 = i5 + 1;
-                    if (i5 == i) {
-                        break;
-                    } else if ((i13 == 10 || i13 == 13 || ((i13 < 0 || i13 >= 32) && (127 > i13 || i13 >= 160))) && i13 != 65533) {
-                        i4 += i13 < 65536 ? 1 : 2;
-                        Unit unit5 = Unit.INSTANCE;
-                        i3 += 4;
-                        Unit unit6 = Unit.INSTANCE;
-                        i5 = i2;
-                    }
-                }
-            }
-        }
-        return i4;
+    public static final int codePointIndexToCharIndex(byte[] r18, int r19) {
+        /*
+            Method dump skipped, instructions count: 438
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: okio.internal.ByteString.codePointIndexToCharIndex(byte[], int):int");
     }
 }

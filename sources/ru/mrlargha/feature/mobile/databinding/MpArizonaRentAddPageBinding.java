@@ -12,7 +12,6 @@ import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
 import ru.mrlargha.commonui.utils.ui.CustomEditText;
 import ru.mrlargha.feature.mobile.R;
-/* loaded from: classes6.dex */
 public final class MpArizonaRentAddPageBinding implements ViewBinding {
     public final LinearLayout arizonaRentAddPage;
     public final CustomCardView btnCreateAd;
@@ -72,7 +71,7 @@ public final class MpArizonaRentAddPageBinding implements ViewBinding {
         this.tvRoom = textView11;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

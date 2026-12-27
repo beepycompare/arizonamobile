@@ -2,9 +2,11 @@ package androidx.datastore.preferences.protobuf;
 
 import androidx.datastore.preferences.protobuf.Internal;
 import java.util.List;
-/* loaded from: classes2.dex */
 final class ListFieldSchemaLite implements ListFieldSchema {
-    @Override // androidx.datastore.preferences.protobuf.ListFieldSchema
+    ListFieldSchemaLite() {
+    }
+
+    @Override
     public <L> List<L> mutableListAt(Object message, long offset) {
         Internal.ProtobufList protobufList = getProtobufList(message, offset);
         if (protobufList.isModifiable()) {
@@ -16,14 +18,12 @@ final class ListFieldSchemaLite implements ListFieldSchema {
         return mutableCopyWithCapacity;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.ListFieldSchema
+    @Override
     public void makeImmutableListAt(Object message, long offset) {
         getProtobufList(message, offset).makeImmutable();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r3v3, types: [androidx.datastore.preferences.protobuf.Internal$ProtobufList] */
-    @Override // androidx.datastore.preferences.protobuf.ListFieldSchema
+    @Override
     public <E> void mergeListsAt(Object msg, Object otherMsg, long offset) {
         Internal.ProtobufList<E> protobufList = getProtobufList(msg, offset);
         Internal.ProtobufList<E> protobufList2 = getProtobufList(otherMsg, offset);

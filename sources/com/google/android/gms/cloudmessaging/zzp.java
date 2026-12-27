@@ -18,15 +18,12 @@ import com.google.android.gms.common.stats.ConnectionTracker;
 import java.util.ArrayDeque;
 import java.util.Queue;
 import java.util.concurrent.TimeUnit;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-cloud-messaging@@17.2.0 */
-/* loaded from: classes4.dex */
-public final class zzp implements ServiceConnection {
+final class zzp implements ServiceConnection {
     zzq zzc;
-    final /* synthetic */ zzv zzf;
+    final zzv zzf;
     int zza = 0;
-    final Messenger zzb = new Messenger(new com.google.android.gms.internal.cloudmessaging.zzf(Looper.getMainLooper(), new Handler.Callback() { // from class: com.google.android.gms.cloudmessaging.zzm
-        @Override // android.os.Handler.Callback
+    final Messenger zzb = new Messenger(new com.google.android.gms.internal.cloudmessaging.zzf(Looper.getMainLooper(), new Handler.Callback() {
+        @Override
         public final boolean handleMessage(Message message) {
             int i = message.arg1;
             if (Log.isLoggable("MessengerIpcClient", 3)) {
@@ -54,18 +51,17 @@ public final class zzp implements ServiceConnection {
     final Queue zzd = new ArrayDeque();
     final SparseArray zze = new SparseArray();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public /* synthetic */ zzp(zzv zzvVar, zzo zzoVar) {
+    zzp(zzv zzvVar, zzo zzoVar) {
         this.zzf = zzvVar;
     }
 
-    @Override // android.content.ServiceConnection
+    @Override
     public final void onServiceConnected(ComponentName componentName, final IBinder iBinder) {
         if (Log.isLoggable("MessengerIpcClient", 2)) {
             Log.v("MessengerIpcClient", "Service connected");
         }
-        zzv.zze(this.zzf).execute(new Runnable() { // from class: com.google.android.gms.cloudmessaging.zzi
-            @Override // java.lang.Runnable
+        zzv.zze(this.zzf).execute(new Runnable() {
+            @Override
             public final void run() {
                 zzp zzpVar = zzp.this;
                 IBinder iBinder2 = iBinder;
@@ -90,21 +86,20 @@ public final class zzp implements ServiceConnection {
         });
     }
 
-    @Override // android.content.ServiceConnection
+    @Override
     public final void onServiceDisconnected(ComponentName componentName) {
         if (Log.isLoggable("MessengerIpcClient", 2)) {
             Log.v("MessengerIpcClient", "Service disconnected");
         }
-        zzv.zze(this.zzf).execute(new Runnable() { // from class: com.google.android.gms.cloudmessaging.zzl
-            @Override // java.lang.Runnable
+        zzv.zze(this.zzf).execute(new Runnable() {
+            @Override
             public final void run() {
                 zzp.this.zza(2, "Service disconnected");
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final synchronized void zza(int i, String str) {
+    final synchronized void zza(int i, String str) {
         zzb(i, str, null);
     }
 
@@ -147,10 +142,9 @@ public final class zzp implements ServiceConnection {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zzc() {
-        zzv.zze(this.zzf).execute(new Runnable() { // from class: com.google.android.gms.cloudmessaging.zzj
-            @Override // java.lang.Runnable
+    final void zzc() {
+        zzv.zze(this.zzf).execute(new Runnable() {
+            @Override
             public final void run() {
                 final zzs zzsVar;
                 while (true) {
@@ -162,8 +156,8 @@ public final class zzp implements ServiceConnection {
                         if (!zzpVar.zzd.isEmpty()) {
                             zzsVar = (zzs) zzpVar.zzd.poll();
                             zzpVar.zze.put(zzsVar.zza, zzsVar);
-                            zzv.zze(zzpVar.zzf).schedule(new Runnable() { // from class: com.google.android.gms.cloudmessaging.zzn
-                                @Override // java.lang.Runnable
+                            zzv.zze(zzpVar.zzf).schedule(new Runnable() {
+                                @Override
                                 public final void run() {
                                     zzp.this.zze(zzsVar.zza);
                                 }
@@ -199,15 +193,13 @@ public final class zzp implements ServiceConnection {
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final synchronized void zzd() {
+    final synchronized void zzd() {
         if (this.zza == 1) {
             zza(1, "Timed out while binding");
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final synchronized void zze(int i) {
+    final synchronized void zze(int i) {
         zzs zzsVar = (zzs) this.zze.get(i);
         if (zzsVar != null) {
             Log.w("MessengerIpcClient", "Timing out request: " + i);
@@ -217,8 +209,7 @@ public final class zzp implements ServiceConnection {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final synchronized void zzf() {
+    final synchronized void zzf() {
         if (this.zza == 2 && this.zzd.isEmpty() && this.zze.size() == 0) {
             if (Log.isLoggable("MessengerIpcClient", 2)) {
                 Log.v("MessengerIpcClient", "Finished handling requests, unbinding");
@@ -228,8 +219,7 @@ public final class zzp implements ServiceConnection {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final synchronized boolean zzg(zzs zzsVar) {
+    final synchronized boolean zzg(zzs zzsVar) {
         int i = this.zza;
         if (i != 0) {
             if (i == 1) {
@@ -253,8 +243,8 @@ public final class zzp implements ServiceConnection {
         intent.setPackage("com.google.android.gms");
         try {
             if (ConnectionTracker.getInstance().bindService(zzv.zza(this.zzf), intent, this, 1)) {
-                zzv.zze(this.zzf).schedule(new Runnable() { // from class: com.google.android.gms.cloudmessaging.zzk
-                    @Override // java.lang.Runnable
+                zzv.zze(this.zzf).schedule(new Runnable() {
+                    @Override
                     public final void run() {
                         zzp.this.zzd();
                     }

@@ -11,7 +11,6 @@ import com.android.volley.VolleyError;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
-/* loaded from: classes3.dex */
 public class ImageLoader {
     private final ImageCache mCache;
     private final RequestQueue mRequestQueue;
@@ -21,14 +20,12 @@ public class ImageLoader {
     private final HashMap<String, BatchedImageRequest> mBatchedResponses = new HashMap<>();
     private final Handler mHandler = new Handler(Looper.getMainLooper());
 
-    /* loaded from: classes3.dex */
     public interface ImageCache {
         Bitmap getBitmap(String str);
 
         void putBitmap(String str, Bitmap bitmap);
     }
 
-    /* loaded from: classes3.dex */
     public interface ImageListener extends Response.ErrorListener {
         void onResponse(ImageContainer imageContainer, boolean z);
     }
@@ -39,8 +36,8 @@ public class ImageLoader {
     }
 
     public static ImageListener getImageListener(final ImageView imageView, final int i, final int i2) {
-        return new ImageListener() { // from class: com.android.volley.toolbox.ImageLoader.1
-            @Override // com.android.volley.Response.ErrorListener
+        return new ImageListener() {
+            @Override
             public void onErrorResponse(VolleyError volleyError) {
                 int i3 = i2;
                 if (i3 != 0) {
@@ -48,7 +45,7 @@ public class ImageLoader {
                 }
             }
 
-            @Override // com.android.volley.toolbox.ImageLoader.ImageListener
+            @Override
             public void onResponse(ImageContainer imageContainer, boolean z) {
                 if (imageContainer.getBitmap() != null) {
                     imageView.setImageBitmap(imageContainer.getBitmap());
@@ -105,13 +102,13 @@ public class ImageLoader {
     }
 
     protected Request<Bitmap> makeImageRequest(String str, int i, int i2, ImageView.ScaleType scaleType, final String str2) {
-        return new ImageRequest(str, new Response.Listener<Bitmap>() { // from class: com.android.volley.toolbox.ImageLoader.2
-            @Override // com.android.volley.Response.Listener
+        return new ImageRequest(str, new Response.Listener<Bitmap>() {
+            @Override
             public void onResponse(Bitmap bitmap) {
                 ImageLoader.this.onGetImageSuccess(str2, bitmap);
             }
-        }, i, i2, scaleType, Bitmap.Config.RGB_565, new Response.ErrorListener() { // from class: com.android.volley.toolbox.ImageLoader.3
-            @Override // com.android.volley.Response.ErrorListener
+        }, i, i2, scaleType, Bitmap.Config.RGB_565, new Response.ErrorListener() {
+            @Override
             public void onErrorResponse(VolleyError volleyError) {
                 ImageLoader.this.onGetImageError(str2, volleyError);
             }
@@ -139,7 +136,6 @@ public class ImageLoader {
         }
     }
 
-    /* loaded from: classes3.dex */
     public class ImageContainer {
         private Bitmap mBitmap;
         private final String mCacheKey;
@@ -181,9 +177,7 @@ public class ImageLoader {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static class BatchedImageRequest {
+    private static class BatchedImageRequest {
         private final List<ImageContainer> mContainers;
         private VolleyError mError;
         private final Request<?> mRequest;
@@ -221,8 +215,8 @@ public class ImageLoader {
     private void batchResponse(String str, BatchedImageRequest batchedImageRequest) {
         this.mBatchedResponses.put(str, batchedImageRequest);
         if (this.mRunnable == null) {
-            Runnable runnable = new Runnable() { // from class: com.android.volley.toolbox.ImageLoader.4
-                @Override // java.lang.Runnable
+            Runnable runnable = new Runnable() {
+                @Override
                 public void run() {
                     for (BatchedImageRequest batchedImageRequest2 : ImageLoader.this.mBatchedResponses.values()) {
                         for (ImageContainer imageContainer : batchedImageRequest2.mContainers) {

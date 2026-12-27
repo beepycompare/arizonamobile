@@ -9,7 +9,6 @@ import android.widget.TextView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.arizona.cases.R;
-/* loaded from: classes6.dex */
 public final class ArizonaCasesSameCasesItemBinding implements ViewBinding {
     public final ImageView ivPrize;
     public final ImageView ivRub;
@@ -31,7 +30,7 @@ public final class ArizonaCasesSameCasesItemBinding implements ViewBinding {
         this.tvTop = textView5;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

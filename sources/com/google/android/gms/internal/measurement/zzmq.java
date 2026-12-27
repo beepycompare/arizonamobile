@@ -3,8 +3,6 @@ package com.google.android.gms.internal.measurement;
 import java.io.IOException;
 import java.util.Collections;
 import java.util.Map;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzmq extends zzadu implements zzafd {
     private static final zzmq zzj;
     private static volatile zzafj zzk;
@@ -56,9 +54,8 @@ public final class zzmq extends zzadu implements zzafd {
         return Collections.unmodifiableMap(this.zzi);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.android.gms.internal.measurement.zzadu
-    public final Object zzg(int i, Object obj, Object obj2) {
+    @Override
+    protected final Object zzg(int i, Object obj, Object obj2) {
         zzafj zzafjVar;
         int i2 = i - 1;
         if (i2 != 0) {

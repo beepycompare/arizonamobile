@@ -18,14 +18,12 @@ import androidx.core.view.TintableBackgroundView;
 import androidx.core.widget.TextViewCompat;
 import androidx.core.widget.TintableCheckedTextView;
 import androidx.core.widget.TintableCompoundDrawablesView;
-/* loaded from: classes.dex */
 public class AppCompatCheckedTextView extends CheckedTextView implements TintableCheckedTextView, TintableBackgroundView, EmojiCompatConfigurationView, TintableCompoundDrawablesView {
     private AppCompatEmojiTextHelper mAppCompatEmojiTextHelper;
     private final AppCompatBackgroundHelper mBackgroundTintHelper;
     private final AppCompatCheckedTextViewHelper mCheckedHelper;
     private final AppCompatTextHelper mTextHelper;
 
-    /* loaded from: classes.dex */
     public final class InspectionCompanion implements android.view.inspector.InspectionCompanion<AppCompatCheckedTextView> {
         private int mBackgroundTintId;
         private int mBackgroundTintModeId;
@@ -35,7 +33,7 @@ public class AppCompatCheckedTextView extends CheckedTextView implements Tintabl
         private int mDrawableTintModeId;
         private boolean mPropertiesMapped = false;
 
-        @Override // android.view.inspector.InspectionCompanion
+        @Override
         public void mapProperties(PropertyMapper propertyMapper) {
             this.mBackgroundTintId = propertyMapper.mapObject("backgroundTint", R.attr.backgroundTint);
             this.mBackgroundTintModeId = propertyMapper.mapObject("backgroundTintMode", R.attr.backgroundTintMode);
@@ -46,7 +44,7 @@ public class AppCompatCheckedTextView extends CheckedTextView implements Tintabl
             this.mPropertiesMapped = true;
         }
 
-        @Override // android.view.inspector.InspectionCompanion
+        @Override
         public void readProperties(AppCompatCheckedTextView appCompatCheckedTextView, PropertyReader propertyReader) {
             if (!this.mPropertiesMapped) {
                 throw new InspectionCompanion.UninitializedPropertyMapException();
@@ -84,7 +82,7 @@ public class AppCompatCheckedTextView extends CheckedTextView implements Tintabl
         getEmojiTextViewHelper().loadFromAttributes(attributeSet, i);
     }
 
-    @Override // android.widget.CheckedTextView
+    @Override
     public void setCheckMarkDrawable(Drawable drawable) {
         super.setCheckMarkDrawable(drawable);
         AppCompatCheckedTextViewHelper appCompatCheckedTextViewHelper = this.mCheckedHelper;
@@ -93,12 +91,12 @@ public class AppCompatCheckedTextView extends CheckedTextView implements Tintabl
         }
     }
 
-    @Override // android.widget.CheckedTextView
+    @Override
     public void setCheckMarkDrawable(int i) {
         setCheckMarkDrawable(AppCompatResources.getDrawable(getContext(), i));
     }
 
-    @Override // androidx.core.widget.TintableCheckedTextView
+    @Override
     public void setSupportCheckMarkTintList(ColorStateList colorStateList) {
         AppCompatCheckedTextViewHelper appCompatCheckedTextViewHelper = this.mCheckedHelper;
         if (appCompatCheckedTextViewHelper != null) {
@@ -106,7 +104,7 @@ public class AppCompatCheckedTextView extends CheckedTextView implements Tintabl
         }
     }
 
-    @Override // androidx.core.widget.TintableCheckedTextView
+    @Override
     public ColorStateList getSupportCheckMarkTintList() {
         AppCompatCheckedTextViewHelper appCompatCheckedTextViewHelper = this.mCheckedHelper;
         if (appCompatCheckedTextViewHelper != null) {
@@ -115,7 +113,7 @@ public class AppCompatCheckedTextView extends CheckedTextView implements Tintabl
         return null;
     }
 
-    @Override // androidx.core.widget.TintableCheckedTextView
+    @Override
     public void setSupportCheckMarkTintMode(PorterDuff.Mode mode) {
         AppCompatCheckedTextViewHelper appCompatCheckedTextViewHelper = this.mCheckedHelper;
         if (appCompatCheckedTextViewHelper != null) {
@@ -123,7 +121,7 @@ public class AppCompatCheckedTextView extends CheckedTextView implements Tintabl
         }
     }
 
-    @Override // androidx.core.widget.TintableCheckedTextView
+    @Override
     public PorterDuff.Mode getSupportCheckMarkTintMode() {
         AppCompatCheckedTextViewHelper appCompatCheckedTextViewHelper = this.mCheckedHelper;
         if (appCompatCheckedTextViewHelper != null) {
@@ -132,7 +130,7 @@ public class AppCompatCheckedTextView extends CheckedTextView implements Tintabl
         return null;
     }
 
-    @Override // androidx.core.view.TintableBackgroundView
+    @Override
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
         AppCompatBackgroundHelper appCompatBackgroundHelper = this.mBackgroundTintHelper;
         if (appCompatBackgroundHelper != null) {
@@ -140,7 +138,7 @@ public class AppCompatCheckedTextView extends CheckedTextView implements Tintabl
         }
     }
 
-    @Override // androidx.core.view.TintableBackgroundView
+    @Override
     public ColorStateList getSupportBackgroundTintList() {
         AppCompatBackgroundHelper appCompatBackgroundHelper = this.mBackgroundTintHelper;
         if (appCompatBackgroundHelper != null) {
@@ -149,7 +147,7 @@ public class AppCompatCheckedTextView extends CheckedTextView implements Tintabl
         return null;
     }
 
-    @Override // androidx.core.view.TintableBackgroundView
+    @Override
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
         AppCompatBackgroundHelper appCompatBackgroundHelper = this.mBackgroundTintHelper;
         if (appCompatBackgroundHelper != null) {
@@ -157,7 +155,7 @@ public class AppCompatCheckedTextView extends CheckedTextView implements Tintabl
         }
     }
 
-    @Override // androidx.core.view.TintableBackgroundView
+    @Override
     public PorterDuff.Mode getSupportBackgroundTintMode() {
         AppCompatBackgroundHelper appCompatBackgroundHelper = this.mBackgroundTintHelper;
         if (appCompatBackgroundHelper != null) {
@@ -166,7 +164,7 @@ public class AppCompatCheckedTextView extends CheckedTextView implements Tintabl
         return null;
     }
 
-    @Override // android.view.View
+    @Override
     public void setBackgroundDrawable(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
         AppCompatBackgroundHelper appCompatBackgroundHelper = this.mBackgroundTintHelper;
@@ -175,7 +173,7 @@ public class AppCompatCheckedTextView extends CheckedTextView implements Tintabl
         }
     }
 
-    @Override // android.view.View
+    @Override
     public void setBackgroundResource(int i) {
         super.setBackgroundResource(i);
         AppCompatBackgroundHelper appCompatBackgroundHelper = this.mBackgroundTintHelper;
@@ -184,7 +182,7 @@ public class AppCompatCheckedTextView extends CheckedTextView implements Tintabl
         }
     }
 
-    @Override // android.widget.TextView
+    @Override
     public void setTextAppearance(Context context, int i) {
         super.setTextAppearance(context, i);
         AppCompatTextHelper appCompatTextHelper = this.mTextHelper;
@@ -193,7 +191,7 @@ public class AppCompatCheckedTextView extends CheckedTextView implements Tintabl
         }
     }
 
-    @Override // android.widget.CheckedTextView, android.widget.TextView, android.view.View
+    @Override
     protected void drawableStateChanged() {
         super.drawableStateChanged();
         AppCompatTextHelper appCompatTextHelper = this.mTextHelper;
@@ -210,17 +208,17 @@ public class AppCompatCheckedTextView extends CheckedTextView implements Tintabl
         }
     }
 
-    @Override // android.widget.TextView, android.view.View
+    @Override
     public InputConnection onCreateInputConnection(EditorInfo editorInfo) {
         return AppCompatHintHelper.onCreateInputConnection(super.onCreateInputConnection(editorInfo), editorInfo, this);
     }
 
-    @Override // android.widget.TextView
+    @Override
     public void setCustomSelectionActionModeCallback(ActionMode.Callback callback) {
         super.setCustomSelectionActionModeCallback(TextViewCompat.wrapCustomSelectionActionModeCallback(this, callback));
     }
 
-    @Override // android.widget.TextView
+    @Override
     public ActionMode.Callback getCustomSelectionActionModeCallback() {
         return TextViewCompat.unwrapCustomSelectionActionModeCallback(super.getCustomSelectionActionModeCallback());
     }
@@ -232,23 +230,23 @@ public class AppCompatCheckedTextView extends CheckedTextView implements Tintabl
         return this.mAppCompatEmojiTextHelper;
     }
 
-    @Override // android.widget.TextView
+    @Override
     public void setAllCaps(boolean z) {
         super.setAllCaps(z);
         getEmojiTextViewHelper().setAllCaps(z);
     }
 
-    @Override // androidx.appcompat.widget.EmojiCompatConfigurationView
+    @Override
     public void setEmojiCompatEnabled(boolean z) {
         getEmojiTextViewHelper().setEnabled(z);
     }
 
-    @Override // androidx.appcompat.widget.EmojiCompatConfigurationView
+    @Override
     public boolean isEmojiCompatEnabled() {
         return getEmojiTextViewHelper().isEnabled();
     }
 
-    @Override // android.widget.TextView
+    @Override
     public void setCompoundDrawables(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
         super.setCompoundDrawables(drawable, drawable2, drawable3, drawable4);
         AppCompatTextHelper appCompatTextHelper = this.mTextHelper;
@@ -257,7 +255,7 @@ public class AppCompatCheckedTextView extends CheckedTextView implements Tintabl
         }
     }
 
-    @Override // android.widget.TextView
+    @Override
     public void setCompoundDrawablesRelative(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
         super.setCompoundDrawablesRelative(drawable, drawable2, drawable3, drawable4);
         AppCompatTextHelper appCompatTextHelper = this.mTextHelper;
@@ -266,23 +264,23 @@ public class AppCompatCheckedTextView extends CheckedTextView implements Tintabl
         }
     }
 
-    @Override // androidx.core.widget.TintableCompoundDrawablesView
+    @Override
     public ColorStateList getSupportCompoundDrawablesTintList() {
         return this.mTextHelper.getCompoundDrawableTintList();
     }
 
-    @Override // androidx.core.widget.TintableCompoundDrawablesView
+    @Override
     public void setSupportCompoundDrawablesTintList(ColorStateList colorStateList) {
         this.mTextHelper.setCompoundDrawableTintList(colorStateList);
         this.mTextHelper.applyCompoundDrawablesTints();
     }
 
-    @Override // androidx.core.widget.TintableCompoundDrawablesView
+    @Override
     public PorterDuff.Mode getSupportCompoundDrawablesTintMode() {
         return this.mTextHelper.getCompoundDrawableTintMode();
     }
 
-    @Override // androidx.core.widget.TintableCompoundDrawablesView
+    @Override
     public void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode) {
         this.mTextHelper.setCompoundDrawableTintMode(mode);
         this.mTextHelper.applyCompoundDrawablesTints();

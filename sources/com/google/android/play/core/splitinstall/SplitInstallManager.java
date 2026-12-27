@@ -9,8 +9,6 @@ import com.google.android.play.core.common.IntentSenderForResultStarter;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
-/* compiled from: com.google.android.play:feature-delivery@@2.1.0 */
-/* loaded from: classes4.dex */
 public interface SplitInstallManager {
     Task<Void> cancelInstall(int i);
 

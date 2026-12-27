@@ -6,7 +6,6 @@ import java.io.Serializable;
 import java.util.Iterator;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public abstract class Converter<A, B> implements Function<A, B> {
     private final boolean handleNullAutomatically;
     @CheckForNull
@@ -17,8 +16,7 @@ public abstract class Converter<A, B> implements Function<A, B> {
 
     protected abstract B doForward(A a2);
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public Converter() {
+    protected Converter() {
         this(true);
     }
 
@@ -53,13 +51,11 @@ public abstract class Converter<A, B> implements Function<A, B> {
         return unsafeDoBackward(b);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     @CheckForNull
     private B unsafeDoForward(@CheckForNull A a2) {
         return (B) doForward(NullnessCasts.uncheckedCastNullableTToT(a2));
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     @CheckForNull
     private A unsafeDoBackward(@CheckForNull B b) {
         return (A) doBackward(NullnessCasts.uncheckedCastNullableTToT(b));
@@ -67,33 +63,33 @@ public abstract class Converter<A, B> implements Function<A, B> {
 
     public Iterable<B> convertAll(final Iterable<? extends A> fromIterable) {
         Preconditions.checkNotNull(fromIterable, "fromIterable");
-        return new Iterable<B>(this) { // from class: com.google.common.base.Converter.1
-            final /* synthetic */ Converter this$0;
+        return new Iterable<B>(this) {
+            final Converter this$0;
 
             {
                 this.this$0 = this;
             }
 
-            @Override // java.lang.Iterable
+            @Override
             public Iterator<B> iterator() {
-                return new Iterator<B>() { // from class: com.google.common.base.Converter.1.1
+                return new Iterator<B>() {
                     private final Iterator<? extends A> fromIterator;
 
                     {
                         this.fromIterator = fromIterable.iterator();
                     }
 
-                    @Override // java.util.Iterator
+                    @Override
                     public boolean hasNext() {
                         return this.fromIterator.hasNext();
                     }
 
-                    @Override // java.util.Iterator
+                    @Override
                     public B next() {
                         return (B) AnonymousClass1.this.this$0.convert(this.fromIterator.next());
                     }
 
-                    @Override // java.util.Iterator
+                    @Override
                     public void remove() {
                         this.fromIterator.remove();
                     }
@@ -113,7 +109,6 @@ public abstract class Converter<A, B> implements Function<A, B> {
         return converter;
     }
 
-    /* loaded from: classes4.dex */
     private static final class ReverseConverter<A, B> extends Converter<B, A> implements Serializable {
         private static final long serialVersionUID = 0;
         final Converter<A, B> original;
@@ -122,34 +117,34 @@ public abstract class Converter<A, B> implements Function<A, B> {
             this.original = original;
         }
 
-        @Override // com.google.common.base.Converter
+        @Override
         protected A doForward(B b) {
             throw new AssertionError();
         }
 
-        @Override // com.google.common.base.Converter
+        @Override
         protected B doBackward(A a2) {
             throw new AssertionError();
         }
 
-        @Override // com.google.common.base.Converter
+        @Override
         @CheckForNull
         A correctedDoForward(@CheckForNull B b) {
             return this.original.correctedDoBackward(b);
         }
 
-        @Override // com.google.common.base.Converter
+        @Override
         @CheckForNull
         B correctedDoBackward(@CheckForNull A a2) {
             return this.original.correctedDoForward(a2);
         }
 
-        @Override // com.google.common.base.Converter
+        @Override
         public Converter<A, B> reverse() {
             return this.original;
         }
 
-        @Override // com.google.common.base.Converter, com.google.common.base.Function
+        @Override
         public boolean equals(@CheckForNull Object object) {
             if (object instanceof ReverseConverter) {
                 return this.original.equals(((ReverseConverter) object).original);
@@ -174,9 +169,7 @@ public abstract class Converter<A, B> implements Function<A, B> {
         return new ConverterComposition(this, (Converter) Preconditions.checkNotNull(secondConverter));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class ConverterComposition<A, B, C> extends Converter<A, C> implements Serializable {
+    private static final class ConverterComposition<A, B, C> extends Converter<A, C> implements Serializable {
         private static final long serialVersionUID = 0;
         final Converter<A, B> first;
         final Converter<B, C> second;
@@ -186,29 +179,29 @@ public abstract class Converter<A, B> implements Function<A, B> {
             this.second = second;
         }
 
-        @Override // com.google.common.base.Converter
+        @Override
         protected C doForward(A a2) {
             throw new AssertionError();
         }
 
-        @Override // com.google.common.base.Converter
+        @Override
         protected A doBackward(C c) {
             throw new AssertionError();
         }
 
-        @Override // com.google.common.base.Converter
+        @Override
         @CheckForNull
         C correctedDoForward(@CheckForNull A a2) {
             return this.second.correctedDoForward(this.first.correctedDoForward(a2));
         }
 
-        @Override // com.google.common.base.Converter
+        @Override
         @CheckForNull
         A correctedDoBackward(@CheckForNull C c) {
             return this.first.correctedDoBackward(this.second.correctedDoBackward(c));
         }
 
-        @Override // com.google.common.base.Converter, com.google.common.base.Function
+        @Override
         public boolean equals(@CheckForNull Object object) {
             if (object instanceof ConverterComposition) {
                 ConverterComposition converterComposition = (ConverterComposition) object;
@@ -228,13 +221,13 @@ public abstract class Converter<A, B> implements Function<A, B> {
         }
     }
 
-    @Override // com.google.common.base.Function
+    @Override
     @Deprecated
     public final B apply(A a2) {
         return convert(a2);
     }
 
-    @Override // com.google.common.base.Function
+    @Override
     public boolean equals(@CheckForNull Object object) {
         return super.equals(object);
     }
@@ -243,7 +236,6 @@ public abstract class Converter<A, B> implements Function<A, B> {
         return new FunctionBasedConverter(forwardFunction, backwardFunction);
     }
 
-    /* loaded from: classes4.dex */
     private static final class FunctionBasedConverter<A, B> extends Converter<A, B> implements Serializable {
         private final Function<? super B, ? extends A> backwardFunction;
         private final Function<? super A, ? extends B> forwardFunction;
@@ -253,17 +245,17 @@ public abstract class Converter<A, B> implements Function<A, B> {
             this.backwardFunction = (Function) Preconditions.checkNotNull(backwardFunction);
         }
 
-        @Override // com.google.common.base.Converter
+        @Override
         protected B doForward(A a2) {
             return this.forwardFunction.apply(a2);
         }
 
-        @Override // com.google.common.base.Converter
+        @Override
         protected A doBackward(B b) {
             return this.backwardFunction.apply(b);
         }
 
-        @Override // com.google.common.base.Converter, com.google.common.base.Function
+        @Override
         public boolean equals(@CheckForNull Object object) {
             if (object instanceof FunctionBasedConverter) {
                 FunctionBasedConverter functionBasedConverter = (FunctionBasedConverter) object;
@@ -287,22 +279,21 @@ public abstract class Converter<A, B> implements Function<A, B> {
         return (IdentityConverter) IdentityConverter.INSTANCE;
     }
 
-    /* loaded from: classes4.dex */
     private static final class IdentityConverter<T> extends Converter<T, T> implements Serializable {
         static final Converter<?, ?> INSTANCE = new IdentityConverter();
         private static final long serialVersionUID = 0;
 
-        @Override // com.google.common.base.Converter
+        @Override
         protected T doBackward(T t) {
             return t;
         }
 
-        @Override // com.google.common.base.Converter
+        @Override
         protected T doForward(T t) {
             return t;
         }
 
-        @Override // com.google.common.base.Converter
+        @Override
         public IdentityConverter<T> reverse() {
             return this;
         }
@@ -310,7 +301,7 @@ public abstract class Converter<A, B> implements Function<A, B> {
         private IdentityConverter() {
         }
 
-        @Override // com.google.common.base.Converter
+        @Override
         <S> Converter<T, S> doAndThen(Converter<T, S> otherConverter) {
             return (Converter) Preconditions.checkNotNull(otherConverter, "otherConverter");
         }

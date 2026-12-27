@@ -1,7 +1,6 @@
 package com.miami.game.feature.download.screen.ui.compose;
 
 import androidx.compose.foundation.BackgroundKt;
-import androidx.compose.foundation.CanvasKt;
 import androidx.compose.foundation.layout.BoxKt;
 import androidx.compose.foundation.layout.BoxScopeInstance;
 import androidx.compose.foundation.layout.SizeKt;
@@ -33,32 +32,25 @@ import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.collections.CollectionsKt;
 import kotlin.jvm.functions.Function0;
-import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: ProgressBar.kt */
 @Metadata(d1 = {"\u0000H\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0006\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0010\u0007\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\u001a/\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u0005H\u0007b\u0002\b\u0007b\f\b\b\u0012\b\b\t\u0012\u0004\b\b(\n¢\u0006\u0002\u0010\u0006\u001a7\u0010\u000b\u001a\u00020\u00012\f\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\r0\f2\b\b\u0002\u0010\u0002\u001a\u00020\u0003H\u0007b\u0002\b\u0007b\f\b\b\u0012\b\b\t\u0012\u0004\b\b(\n¢\u0006\u0002\u0010\u000e\u001a\u001c\u0010\u000f\u001a\u00020\u0001*\u00020\u00102\u0006\u0010\u0011\u001a\u00020\u00122\u0006\u0010\u0013\u001a\u00020\rH\u0000\u001a$\u0010\u000f\u001a\u00020\u0001*\u00020\u00102\u0006\u0010\u0011\u001a\u00020\u00122\u0006\u0010\u0013\u001a\u00020\r2\u0006\u0010\u0014\u001a\u00020\u0015H\u0000\u001a#\u0010\u0016\u001a\u00020\u0001H\u0007b\u0002\b\u0007b\u0002\b\u0018b\f\b\b\u0012\b\b\t\u0012\u0004\b\b(\n¢\u0006\u0002\u0010\u0017¨\u0006\u0019"}, d2 = {"ProgressBar", "", "modifier", "Landroidx/compose/ui/Modifier;", "progress", "", "(Landroidx/compose/ui/Modifier;DLandroidx/compose/runtime/Composer;I)V", "Landroidx/compose/runtime/Composable;", "Landroidx/compose/runtime/ComposableTarget;", "applier", "androidx.compose.ui.UiComposable", "CustomLinerProgressBar", "Lkotlin/Function0;", "", "(Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V", "drawCustomLine", "Landroidx/compose/ui/graphics/drawscope/DrawScope;", "brush", "Landroidx/compose/ui/graphics/Brush;", "weight", "border", "Lcom/miami/game/feature/download/screen/ui/compose/Border;", "PreviewCustomProgressBar", "(Landroidx/compose/runtime/Composer;I)V", "Landroidx/compose/ui/tooling/preview/Preview;", "download-screen"}, k = 2, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class ProgressBarKt {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit CustomLinerProgressBar$lambda$1(Function0 function0, Modifier modifier, int i, int i2, Composer composer, int i3) {
+    static final Unit CustomLinerProgressBar$lambda$1(Function0 function0, Modifier modifier, int i, int i2, Composer composer, int i3) {
         CustomLinerProgressBar(function0, modifier, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), i2);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final float PreviewCustomProgressBar$lambda$0$0$0() {
         return 0.12f;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit PreviewCustomProgressBar$lambda$1(int i, Composer composer, int i2) {
+    static final Unit PreviewCustomProgressBar$lambda$1(int i, Composer composer, int i2) {
         PreviewCustomProgressBar(composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit ProgressBar$lambda$1(Modifier modifier, double d, int i, Composer composer, int i2) {
+    static final Unit ProgressBar$lambda$1(Modifier modifier, double d, int i, Composer composer, int i2) {
         ProgressBar(modifier, d, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
@@ -123,8 +115,8 @@ public final class ProgressBarKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: com.miami.game.feature.download.screen.ui.compose.ProgressBarKt$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return ProgressBarKt.ProgressBar$lambda$1(Modifier.this, d, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -132,85 +124,18 @@ public final class ProgressBarKt {
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:23:0x004e  */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x0050  */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x0059  */
-    /* JADX WARN: Removed duplicated region for block: B:45:0x00d3  */
-    /* JADX WARN: Removed duplicated region for block: B:48:0x00dd  */
-    /* JADX WARN: Removed duplicated region for block: B:50:? A[RETURN, SYNTHETIC] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final void CustomLinerProgressBar(final Function0<Float> progress, Modifier modifier, Composer composer, final int i, final int i2) {
-        int i3;
-        Object obj;
-        final Modifier.Companion companion;
-        ScopeUpdateScope endRestartGroup;
-        Intrinsics.checkNotNullParameter(progress, "progress");
-        Composer startRestartGroup = composer.startRestartGroup(1973590290);
-        ComposerKt.sourceInformation(startRestartGroup, "C(CustomLinerProgressBar)N(progress,modifier)114@3962L11,119@4091L856,115@4005L942:ProgressBar.kt#k3v2wi");
-        if ((i & 6) == 0) {
-            i3 = (startRestartGroup.changedInstance(progress) ? 4 : 2) | i;
-        } else {
-            i3 = i;
-        }
-        int i4 = i2 & 2;
-        if (i4 != 0) {
-            i3 |= 48;
-        } else if ((i & 48) == 0) {
-            obj = modifier;
-            i3 |= startRestartGroup.changed(obj) ? 32 : 16;
-            if (startRestartGroup.shouldExecute((i3 & 19) == 18, i3 & 1)) {
-                startRestartGroup.skipToGroupEnd();
-                companion = obj;
-            } else {
-                companion = i4 != 0 ? Modifier.Companion : obj;
-                if (ComposerKt.isTraceInProgress()) {
-                    ComposerKt.traceEventStart(1973590290, i3, -1, "com.miami.game.feature.download.screen.ui.compose.CustomLinerProgressBar (ProgressBar.kt:113)");
-                }
-                final long m5347copywmQWz5c$default = Color.m5347copywmQWz5c$default(MaterialTheme.INSTANCE.getColorScheme(startRestartGroup, 6).m2322getPrimary0d7_KjU(), 0.5f, 0.0f, 0.0f, 0.0f, 14, null);
-                Modifier m1103height3ABfNKs = SizeKt.m1103height3ABfNKs(SizeKt.fillMaxWidth$default(companion, 0.0f, 1, null), Dp.m8160constructorimpl(10.0f));
-                ComposerKt.sourceInformationMarkerStart(startRestartGroup, -1755266998, "CC(remember):ProgressBar.kt#9igjgp");
-                boolean changed = startRestartGroup.changed(m5347copywmQWz5c$default) | ((i3 & 14) == 4);
-                Object rememberedValue = startRestartGroup.rememberedValue();
-                if (changed || rememberedValue == Composer.Companion.getEmpty()) {
-                    rememberedValue = new Function1() { // from class: com.miami.game.feature.download.screen.ui.compose.ProgressBarKt$$ExternalSyntheticLambda1
-                        @Override // kotlin.jvm.functions.Function1
-                        public final Object invoke(Object obj2) {
-                            Unit CustomLinerProgressBar$lambda$0$0;
-                            CustomLinerProgressBar$lambda$0$0 = ProgressBarKt.CustomLinerProgressBar$lambda$0$0(Function0.this, m5347copywmQWz5c$default, (DrawScope) obj2);
-                            return CustomLinerProgressBar$lambda$0$0;
-                        }
-                    };
-                    startRestartGroup.updateRememberedValue(rememberedValue);
-                }
-                ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-                CanvasKt.Canvas(m1103height3ABfNKs, (Function1) rememberedValue, startRestartGroup, 0);
-                if (ComposerKt.isTraceInProgress()) {
-                    ComposerKt.traceEventEnd();
-                }
-            }
-            endRestartGroup = startRestartGroup.endRestartGroup();
-            if (endRestartGroup == null) {
-                endRestartGroup.updateScope(new Function2() { // from class: com.miami.game.feature.download.screen.ui.compose.ProgressBarKt$$ExternalSyntheticLambda2
-                    @Override // kotlin.jvm.functions.Function2
-                    public final Object invoke(Object obj2, Object obj3) {
-                        return ProgressBarKt.CustomLinerProgressBar$lambda$1(Function0.this, companion, i, i2, (Composer) obj2, ((Integer) obj3).intValue());
-                    }
-                });
-                return;
-            }
-            return;
-        }
-        obj = modifier;
-        if (startRestartGroup.shouldExecute((i3 & 19) == 18, i3 & 1)) {
-        }
-        endRestartGroup = startRestartGroup.endRestartGroup();
-        if (endRestartGroup == null) {
-        }
+    public static final void CustomLinerProgressBar(final kotlin.jvm.functions.Function0<java.lang.Float> r21, androidx.compose.ui.Modifier r22, androidx.compose.runtime.Composer r23, final int r24, final int r25) {
+        /*
+            Method dump skipped, instructions count: 230
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.miami.game.feature.download.screen.ui.compose.ProgressBarKt.CustomLinerProgressBar(kotlin.jvm.functions.Function0, androidx.compose.ui.Modifier, androidx.compose.runtime.Composer, int, int):void");
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit CustomLinerProgressBar$lambda$0$0(Function0 function0, long j, DrawScope Canvas) {
         Intrinsics.checkNotNullParameter(Canvas, "$this$Canvas");
         drawCustomLine(Canvas, Brush.Companion.m5297linearGradientmHitzGk$default(Brush.Companion, CollectionsKt.listOf((Object[]) new Color[]{Color.m5338boximpl(Color.m5347copywmQWz5c$default(Color.Companion.m5374getBlack0d7_KjU(), 0.65f, 0.0f, 0.0f, 0.0f, 14, null)), Color.m5338boximpl(Color.m5347copywmQWz5c$default(Color.Companion.m5374getBlack0d7_KjU(), 0.65f, 0.0f, 0.0f, 0.0f, 14, null))}), 0L, 0L, 0, 14, (Object) null), 1.0f);
@@ -248,7 +173,7 @@ public final class ProgressBarKt {
         Path.lineTo(intBitsToFloat2 - intBitsToFloat, Float.intBitsToFloat((int) (drawScope.mo5922getSizeNHjbRc() & 4294967295L)));
         Path.lineTo(0.0f, Float.intBitsToFloat((int) (4294967295L & drawScope.mo5922getSizeNHjbRc())));
         Path.close();
-        DrawScope.m5912drawPathLG529CI$default(drawScope, Path, border.m9864getColor0d7_KjU(), 0.0f, new Stroke(border.getWight(), 0.0f, 0, 0, null, 30, null), null, 0, 52, null);
+        DrawScope.m5912drawPathLG529CI$default(drawScope, Path, border.m9865getColor0d7_KjU(), 0.0f, new Stroke(border.getWight(), 0.0f, 0, 0, null, 30, null), null, 0, 52, null);
         DrawScope.m5911drawPathGBMwjPU$default(drawScope, Path, brush, 0.0f, Fill.INSTANCE, null, 0, 52, null);
     }
 
@@ -292,8 +217,8 @@ public final class ProgressBarKt {
             ComposerKt.sourceInformationMarkerStart(startRestartGroup, -1225022764, "CC(remember):ProgressBar.kt#9igjgp");
             Object rememberedValue = startRestartGroup.rememberedValue();
             if (rememberedValue == Composer.Companion.getEmpty()) {
-                rememberedValue = new Function0() { // from class: com.miami.game.feature.download.screen.ui.compose.ProgressBarKt$$ExternalSyntheticLambda3
-                    @Override // kotlin.jvm.functions.Function0
+                rememberedValue = new Function0() {
+                    @Override
                     public final Object invoke() {
                         float PreviewCustomProgressBar$lambda$0$0$0;
                         PreviewCustomProgressBar$lambda$0$0$0 = ProgressBarKt.PreviewCustomProgressBar$lambda$0$0$0();
@@ -316,8 +241,8 @@ public final class ProgressBarKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: com.miami.game.feature.download.screen.ui.compose.ProgressBarKt$$ExternalSyntheticLambda4
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return ProgressBarKt.PreviewCustomProgressBar$lambda$1(i, (Composer) obj, ((Integer) obj2).intValue());
                 }

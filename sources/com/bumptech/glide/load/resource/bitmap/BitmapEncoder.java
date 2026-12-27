@@ -1,21 +1,11 @@
 package com.bumptech.glide.load.resource.bitmap;
 
 import android.graphics.Bitmap;
-import android.util.Log;
 import com.bumptech.glide.load.EncodeStrategy;
 import com.bumptech.glide.load.Option;
 import com.bumptech.glide.load.Options;
 import com.bumptech.glide.load.ResourceEncoder;
-import com.bumptech.glide.load.data.BufferedOutputStream;
-import com.bumptech.glide.load.engine.Resource;
 import com.bumptech.glide.load.engine.bitmap_recycle.ArrayPool;
-import com.bumptech.glide.util.LogTime;
-import com.bumptech.glide.util.Util;
-import com.bumptech.glide.util.pool.GlideTrace;
-import java.io.File;
-import java.io.FileOutputStream;
-import java.io.IOException;
-/* loaded from: classes4.dex */
 public class BitmapEncoder implements ResourceEncoder<Bitmap> {
     private static final String TAG = "BitmapEncoder";
     private final ArrayPool arrayPool;
@@ -31,73 +21,113 @@ public class BitmapEncoder implements ResourceEncoder<Bitmap> {
         this.arrayPool = null;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:31:0x0074 A[Catch: all -> 0x00c8, TRY_LEAVE, TryCatch #5 {all -> 0x00c8, blocks: (B:3:0x0023, B:12:0x004d, B:29:0x006e, B:31:0x0074, B:35:0x00c4, B:36:0x00c7, B:26:0x0069), top: B:48:0x0023 }] */
-    @Override // com.bumptech.glide.load.Encoder
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public boolean encode(Resource<Bitmap> resource, File file, Options options) {
-        boolean z;
-        FileOutputStream fileOutputStream;
-        Bitmap bitmap = resource.get();
-        Bitmap.CompressFormat format = getFormat(bitmap, options);
-        GlideTrace.beginSectionFormat("encode: [%dx%d] %s", Integer.valueOf(bitmap.getWidth()), Integer.valueOf(bitmap.getHeight()), format);
-        try {
-            long logTime = LogTime.getLogTime();
-            int intValue = ((Integer) options.get(COMPRESSION_QUALITY)).intValue();
-            BufferedOutputStream bufferedOutputStream = null;
-            try {
-                try {
-                    fileOutputStream = new FileOutputStream(file);
-                } catch (IOException e) {
-                    e = e;
-                }
-            } catch (Throwable th) {
-                th = th;
-            }
-            try {
-                bufferedOutputStream = this.arrayPool != null ? new BufferedOutputStream(fileOutputStream, this.arrayPool) : fileOutputStream;
-                bitmap.compress(format, intValue, bufferedOutputStream);
-                bufferedOutputStream.close();
-                try {
-                    bufferedOutputStream.close();
-                } catch (IOException unused) {
-                }
-                z = true;
-            } catch (IOException e2) {
-                e = e2;
-                bufferedOutputStream = fileOutputStream;
-                if (Log.isLoggable(TAG, 3)) {
-                    Log.d(TAG, "Failed to encode Bitmap", e);
-                }
-                if (bufferedOutputStream != null) {
-                    try {
-                        bufferedOutputStream.close();
-                    } catch (IOException unused2) {
-                    }
-                }
-                z = false;
-                if (Log.isLoggable(TAG, 2)) {
-                }
-                return z;
-            } catch (Throwable th2) {
-                th = th2;
-                bufferedOutputStream = fileOutputStream;
-                if (bufferedOutputStream != null) {
-                    try {
-                        bufferedOutputStream.close();
-                    } catch (IOException unused3) {
-                    }
-                }
-                throw th;
-            }
-            if (Log.isLoggable(TAG, 2)) {
-                Log.v(TAG, "Compressed with type: " + format + " of size " + Util.getBitmapByteSize(bitmap) + " in " + LogTime.getElapsedMillis(logTime) + ", options format: " + options.get(COMPRESSION_FORMAT) + ", hasAlpha: " + bitmap.hasAlpha());
-            }
-            return z;
-        } finally {
-            GlideTrace.endSection();
-        }
+    public boolean encode(com.bumptech.glide.load.engine.Resource<android.graphics.Bitmap> r9, java.io.File r10, com.bumptech.glide.load.Options r11) {
+        /*
+            r8 = this;
+            java.lang.String r0 = "BitmapEncoder"
+            java.lang.String r1 = "Compressed with type: "
+            java.lang.Object r9 = r9.get()
+            android.graphics.Bitmap r9 = (android.graphics.Bitmap) r9
+            android.graphics.Bitmap$CompressFormat r2 = r8.getFormat(r9, r11)
+            int r3 = r9.getWidth()
+            java.lang.Integer r3 = java.lang.Integer.valueOf(r3)
+            int r4 = r9.getHeight()
+            java.lang.Integer r4 = java.lang.Integer.valueOf(r4)
+            java.lang.String r5 = "encode: [%dx%d] %s"
+            com.bumptech.glide.util.pool.GlideTrace.beginSectionFormat(r5, r3, r4, r2)
+            long r3 = com.bumptech.glide.util.LogTime.getLogTime()     // Catch: java.lang.Throwable -> Lc8
+            com.bumptech.glide.load.Option<java.lang.Integer> r5 = com.bumptech.glide.load.resource.bitmap.BitmapEncoder.COMPRESSION_QUALITY     // Catch: java.lang.Throwable -> Lc8
+            java.lang.Object r5 = r11.get(r5)     // Catch: java.lang.Throwable -> Lc8
+            java.lang.Integer r5 = (java.lang.Integer) r5     // Catch: java.lang.Throwable -> Lc8
+            int r5 = r5.intValue()     // Catch: java.lang.Throwable -> Lc8
+            r6 = 0
+            java.io.FileOutputStream r7 = new java.io.FileOutputStream     // Catch: java.lang.Throwable -> L58 java.io.IOException -> L5a
+            r7.<init>(r10)     // Catch: java.lang.Throwable -> L58 java.io.IOException -> L5a
+            com.bumptech.glide.load.engine.bitmap_recycle.ArrayPool r10 = r8.arrayPool     // Catch: java.lang.Throwable -> L52 java.io.IOException -> L55
+            if (r10 == 0) goto L46
+            com.bumptech.glide.load.data.BufferedOutputStream r10 = new com.bumptech.glide.load.data.BufferedOutputStream     // Catch: java.lang.Throwable -> L52 java.io.IOException -> L55
+            com.bumptech.glide.load.engine.bitmap_recycle.ArrayPool r8 = r8.arrayPool     // Catch: java.lang.Throwable -> L52 java.io.IOException -> L55
+            r10.<init>(r7, r8)     // Catch: java.lang.Throwable -> L52 java.io.IOException -> L55
+            r6 = r10
+            goto L47
+        L46:
+            r6 = r7
+        L47:
+            r9.compress(r2, r5, r6)     // Catch: java.lang.Throwable -> L58 java.io.IOException -> L5a
+            r6.close()     // Catch: java.lang.Throwable -> L58 java.io.IOException -> L5a
+            r6.close()     // Catch: java.io.IOException -> L50 java.lang.Throwable -> Lc8
+        L50:
+            r8 = 1
+            goto L6d
+        L52:
+            r8 = move-exception
+            r6 = r7
+            goto Lc2
+        L55:
+            r8 = move-exception
+            r6 = r7
+            goto L5b
+        L58:
+            r8 = move-exception
+            goto Lc2
+        L5a:
+            r8 = move-exception
+        L5b:
+            r10 = 3
+            boolean r10 = android.util.Log.isLoggable(r0, r10)     // Catch: java.lang.Throwable -> L58
+            if (r10 == 0) goto L67
+            java.lang.String r10 = "Failed to encode Bitmap"
+            android.util.Log.d(r0, r10, r8)     // Catch: java.lang.Throwable -> L58
+        L67:
+            if (r6 == 0) goto L6c
+            r6.close()     // Catch: java.io.IOException -> L6c java.lang.Throwable -> Lc8
+        L6c:
+            r8 = 0
+        L6d:
+            r10 = 2
+            boolean r10 = android.util.Log.isLoggable(r0, r10)     // Catch: java.lang.Throwable -> Lc8
+            if (r10 == 0) goto Lbe
+            java.lang.StringBuilder r10 = new java.lang.StringBuilder     // Catch: java.lang.Throwable -> Lc8
+            r10.<init>(r1)     // Catch: java.lang.Throwable -> Lc8
+            java.lang.StringBuilder r10 = r10.append(r2)     // Catch: java.lang.Throwable -> Lc8
+            java.lang.String r1 = " of size "
+            java.lang.StringBuilder r10 = r10.append(r1)     // Catch: java.lang.Throwable -> Lc8
+            int r1 = com.bumptech.glide.util.Util.getBitmapByteSize(r9)     // Catch: java.lang.Throwable -> Lc8
+            java.lang.StringBuilder r10 = r10.append(r1)     // Catch: java.lang.Throwable -> Lc8
+            java.lang.String r1 = " in "
+            java.lang.StringBuilder r10 = r10.append(r1)     // Catch: java.lang.Throwable -> Lc8
+            double r1 = com.bumptech.glide.util.LogTime.getElapsedMillis(r3)     // Catch: java.lang.Throwable -> Lc8
+            java.lang.StringBuilder r10 = r10.append(r1)     // Catch: java.lang.Throwable -> Lc8
+            java.lang.String r1 = ", options format: "
+            java.lang.StringBuilder r10 = r10.append(r1)     // Catch: java.lang.Throwable -> Lc8
+            com.bumptech.glide.load.Option<android.graphics.Bitmap$CompressFormat> r1 = com.bumptech.glide.load.resource.bitmap.BitmapEncoder.COMPRESSION_FORMAT     // Catch: java.lang.Throwable -> Lc8
+            java.lang.Object r11 = r11.get(r1)     // Catch: java.lang.Throwable -> Lc8
+            java.lang.StringBuilder r10 = r10.append(r11)     // Catch: java.lang.Throwable -> Lc8
+            java.lang.String r11 = ", hasAlpha: "
+            java.lang.StringBuilder r10 = r10.append(r11)     // Catch: java.lang.Throwable -> Lc8
+            boolean r9 = r9.hasAlpha()     // Catch: java.lang.Throwable -> Lc8
+            java.lang.StringBuilder r9 = r10.append(r9)     // Catch: java.lang.Throwable -> Lc8
+            java.lang.String r9 = r9.toString()     // Catch: java.lang.Throwable -> Lc8
+            android.util.Log.v(r0, r9)     // Catch: java.lang.Throwable -> Lc8
+        Lbe:
+            com.bumptech.glide.util.pool.GlideTrace.endSection()
+            return r8
+        Lc2:
+            if (r6 == 0) goto Lc7
+            r6.close()     // Catch: java.io.IOException -> Lc7 java.lang.Throwable -> Lc8
+        Lc7:
+            throw r8     // Catch: java.lang.Throwable -> Lc8
+        Lc8:
+            r8 = move-exception
+            com.bumptech.glide.util.pool.GlideTrace.endSection()
+            throw r8
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.bumptech.glide.load.resource.bitmap.BitmapEncoder.encode(com.bumptech.glide.load.engine.Resource, java.io.File, com.bumptech.glide.load.Options):boolean");
     }
 
     private Bitmap.CompressFormat getFormat(Bitmap bitmap, Options options) {
@@ -111,7 +141,7 @@ public class BitmapEncoder implements ResourceEncoder<Bitmap> {
         return Bitmap.CompressFormat.JPEG;
     }
 
-    @Override // com.bumptech.glide.load.ResourceEncoder
+    @Override
     public EncodeStrategy getEncodeStrategy(Options options) {
         return EncodeStrategy.TRANSFORMED;
     }

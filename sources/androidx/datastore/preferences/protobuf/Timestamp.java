@@ -4,7 +4,6 @@ import androidx.datastore.preferences.protobuf.GeneratedMessageLite;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.ByteBuffer;
-/* loaded from: classes2.dex */
 public final class Timestamp extends GeneratedMessageLite<Timestamp, Builder> implements TimestampOrBuilder {
     private static final Timestamp DEFAULT_INSTANCE;
     public static final int NANOS_FIELD_NUMBER = 2;
@@ -16,32 +15,28 @@ public final class Timestamp extends GeneratedMessageLite<Timestamp, Builder> im
     private Timestamp() {
     }
 
-    @Override // androidx.datastore.preferences.protobuf.TimestampOrBuilder
+    @Override
     public long getSeconds() {
         return this.seconds_;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setSeconds(long value) {
         this.seconds_ = value;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void clearSeconds() {
         this.seconds_ = 0L;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.TimestampOrBuilder
+    @Override
     public int getNanos() {
         return this.nanos_;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setNanos(int value) {
         this.nanos_ = value;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void clearNanos() {
         this.nanos_ = 0;
     }
@@ -102,9 +97,8 @@ public final class Timestamp extends GeneratedMessageLite<Timestamp, Builder> im
         return DEFAULT_INSTANCE.createBuilder(prototype);
     }
 
-    /* loaded from: classes2.dex */
     public static final class Builder extends GeneratedMessageLite.Builder<Timestamp, Builder> implements TimestampOrBuilder {
-        /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
+        Builder(AnonymousClass1 anonymousClass1) {
             this();
         }
 
@@ -112,7 +106,7 @@ public final class Timestamp extends GeneratedMessageLite<Timestamp, Builder> im
             super(Timestamp.DEFAULT_INSTANCE);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.TimestampOrBuilder
+        @Override
         public long getSeconds() {
             return ((Timestamp) this.instance).getSeconds();
         }
@@ -129,7 +123,7 @@ public final class Timestamp extends GeneratedMessageLite<Timestamp, Builder> im
             return this;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.TimestampOrBuilder
+        @Override
         public int getNanos() {
             return ((Timestamp) this.instance).getNanos();
         }
@@ -147,10 +141,8 @@ public final class Timestamp extends GeneratedMessageLite<Timestamp, Builder> im
         }
     }
 
-    /* renamed from: androidx.datastore.preferences.protobuf.Timestamp$1  reason: invalid class name */
-    /* loaded from: classes2.dex */
-    static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke;
 
         static {
             int[] iArr = new int[GeneratedMessageLite.MethodToInvoke.values().length];
@@ -186,7 +178,7 @@ public final class Timestamp extends GeneratedMessageLite<Timestamp, Builder> im
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite
+    @Override
     protected final Object dynamicMethod(GeneratedMessageLite.MethodToInvoke method, Object arg0, Object arg1) {
         Parser parser;
         switch (AnonymousClass1.$SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[method.ordinal()]) {

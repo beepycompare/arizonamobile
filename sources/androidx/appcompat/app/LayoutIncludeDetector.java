@@ -6,12 +6,13 @@ import java.util.ArrayDeque;
 import java.util.Deque;
 import org.xmlpull.v1.XmlPullParser;
 import org.xmlpull.v1.XmlPullParserException;
-/* loaded from: classes3.dex */
 class LayoutIncludeDetector {
     private final Deque<WeakReference<XmlPullParser>> mXmlParserStack = new ArrayDeque();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean detect(AttributeSet attributeSet) {
+    LayoutIncludeDetector() {
+    }
+
+    boolean detect(AttributeSet attributeSet) {
         if (attributeSet instanceof XmlPullParser) {
             XmlPullParser xmlPullParser = (XmlPullParser) attributeSet;
             if (xmlPullParser.getDepth() == 1) {

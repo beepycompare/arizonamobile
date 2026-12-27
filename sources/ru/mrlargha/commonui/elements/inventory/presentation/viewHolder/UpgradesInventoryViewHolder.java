@@ -45,9 +45,7 @@ import ru.mrlargha.commonui.utils.ItemsInfo;
 import ru.mrlargha.commonui.utils.RodinaBlockType;
 import ru.mrlargha.commonui.utils.UtilsKt;
 import ru.mrlargha.commonui.utils.emoji.ChatEmoji;
-/* compiled from: UpgradesInventoryViewHolder.kt */
 @Metadata(d1 = {"\u0000P\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u000b\u0018\u0000 )2\u00020\u0001:\u0001)BU\u0012\b\b\u0002\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0012\u0010\u0006\u001a\u000e\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020\t0\u0007\u0012\u0012\u0010\n\u001a\u000e\u0012\u0004\u0012\u00020\u000b\u0012\u0004\u0012\u00020\t0\u0007\u0012\u0012\u0010\f\u001a\u000e\u0012\u0004\u0012\u00020\u000b\u0012\u0004\u0012\u00020\t0\u0007¢\u0006\u0004\b\r\u0010\u000eJ\u000e\u0010\u0016\u001a\u00020\t2\u0006\u0010\u0017\u001a\u00020\u000bJ\u0006\u0010\u0018\u001a\u00020\tJ\u0010\u0010\u0019\u001a\u00020\t2\u0006\u0010\u001a\u001a\u00020\u001bH\u0002J\u0018\u0010\u001c\u001a\u00020\t2\u0006\u0010\u001d\u001a\u00020\u000b2\u0006\u0010\u001e\u001a\u00020\u001fH\u0002J\u0010\u0010 \u001a\u00020\t2\u0006\u0010!\u001a\u00020\u001fH\u0002J\u0010\u0010\"\u001a\u00020\t2\u0006\u0010\u001e\u001a\u00020\u001fH\u0002J\u0010\u0010#\u001a\u00020\t2\u0006\u0010$\u001a\u00020\u001fH\u0002J%\u0010%\u001a\u00020\t2\n\b\u0002\u0010&\u001a\u0004\u0018\u00010\u001f2\n\b\u0002\u0010'\u001a\u0004\u0018\u00010\u001fH\u0002¢\u0006\u0002\u0010(R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\u0006\u001a\u000e\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020\t0\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\n\u001a\u000e\u0012\u0004\u0012\u00020\u000b\u0012\u0004\u0012\u00020\t0\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\f\u001a\u000e\u0012\u0004\u0012\u00020\u000b\u0012\u0004\u0012\u00020\t0\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u000f\u001a\u0004\u0018\u00010\u0010X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0011\u001a\u0004\u0018\u00010\u0012X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\u0014X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0015\u001a\u0004\u0018\u00010\u0012X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006*"}, d2 = {"Lru/mrlargha/commonui/elements/inventory/presentation/viewHolder/UpgradesInventoryViewHolder;", "Landroidx/recyclerview/widget/RecyclerView$ViewHolder;", ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "Lru/mrlargha/commonui/elements/inventory/presentation/adapter/UpgradesInventoryAdapter$Companion$Type;", "binding", "Lru/mrlargha/commonui/databinding/ItemSubInventoryBinding;", "onItemDropped", "Lkotlin/Function1;", "Lru/mrlargha/commonui/elements/inventory/presentation/adapter/DraggedItem;", "", "onLongClicked", "Lru/mrlargha/commonui/elements/inventory/domain/models/InventoryItem;", "onItemClicked", "<init>", "(Lru/mrlargha/commonui/elements/inventory/presentation/adapter/UpgradesInventoryAdapter$Companion$Type;Lru/mrlargha/commonui/databinding/ItemSubInventoryBinding;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)V", "countDownTimer", "Landroid/os/CountDownTimer;", "loadImageJob", "Lkotlinx/coroutines/Job;", "imageRequestGeneration", "", "effectLoadJob", "bind", "itemVal", "recycle", "clearAsyncResources", "clearEffects", "", "checkEmptySlotHint", CommonUrlParts.MODEL, "position", "", "itemIsArizonaVehicle", "inventoryType", "itemIsAccess", "itemIsGun", "slot", "setEmptySlotHint", "imageRes", "titleRes", "(Ljava/lang/Integer;Ljava/lang/Integer;)V", "Companion", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class UpgradesInventoryViewHolder extends RecyclerView.ViewHolder {
     private static final int ACCESS_KNIFE_ITEM_ID = 8;
     private static final int ACCESS_LEFT_ITEM_ID = 6;
@@ -69,11 +67,9 @@ public final class UpgradesInventoryViewHolder extends RecyclerView.ViewHolder {
     private final Function1<InventoryItem, Unit> onLongClicked;
     private final UpgradesInventoryAdapter.Companion.Type type;
 
-    /* compiled from: UpgradesInventoryViewHolder.kt */
     @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
 
         static {
             int[] iArr = new int[UpgradesInventoryAdapter.Companion.Type.values().length];
@@ -93,12 +89,10 @@ public final class UpgradesInventoryViewHolder extends RecyclerView.ViewHolder {
         }
     }
 
-    public /* synthetic */ UpgradesInventoryViewHolder(UpgradesInventoryAdapter.Companion.Type type, ItemSubInventoryBinding itemSubInventoryBinding, Function1 function1, Function1 function12, Function1 function13, int i, DefaultConstructorMarker defaultConstructorMarker) {
+    public UpgradesInventoryViewHolder(UpgradesInventoryAdapter.Companion.Type type, ItemSubInventoryBinding itemSubInventoryBinding, Function1 function1, Function1 function12, Function1 function13, int i, DefaultConstructorMarker defaultConstructorMarker) {
         this((i & 1) != 0 ? UpgradesInventoryAdapter.Companion.Type.NONE : type, itemSubInventoryBinding, function1, function12, function13);
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
     public UpgradesInventoryViewHolder(UpgradesInventoryAdapter.Companion.Type type, ItemSubInventoryBinding binding, Function1<? super DraggedItem, Unit> onItemDropped, Function1<? super InventoryItem, Unit> onLongClicked, Function1<? super InventoryItem, Unit> onItemClicked) {
         super(binding.getRoot());
         Intrinsics.checkNotNullParameter(type, "type");
@@ -113,7 +107,6 @@ public final class UpgradesInventoryViewHolder extends RecyclerView.ViewHolder {
         this.onItemClicked = onItemClicked;
     }
 
-    /* JADX WARN: Type inference failed for: r2v17, types: [ru.mrlargha.commonui.elements.inventory.presentation.viewHolder.UpgradesInventoryViewHolder$bind$1$5] */
     public final void bind(final InventoryItem itemVal) {
         String valueOf;
         Job launch$default;
@@ -134,8 +127,8 @@ public final class UpgradesInventoryViewHolder extends RecyclerView.ViewHolder {
             ivItemImage.setVisibility(0);
             if (itemVal.getInventoryType() != RodinaBlockType.BLOCK_TYPE_WALLET.getId() || itemVal.getInventoryType() != RodinaBlockType.BLOCK_TYPE_ACTOR_WEAPON.getId() || itemVal.getInventoryType() != ArizonaBlockType.BLOCK_TYPE_WALLET.getId() || itemVal.getInventoryType() != ArizonaBlockType.BLOCK_TYPE_ACTOR_WEAPON.getId() || itemVal.getInventoryType() != ArizonaBlockType.BLOCK_TYPE_FISHBAG.getId() || itemVal.getInventoryType() != ArizonaBlockType.BLOCK_TYPE_CRYPTO_BAG.getId()) {
                 try {
-                    itemSubInventoryBinding.getRoot().setOnLongClickListener(new View.OnLongClickListener() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.viewHolder.UpgradesInventoryViewHolder$$ExternalSyntheticLambda0
-                        @Override // android.view.View.OnLongClickListener
+                    itemSubInventoryBinding.getRoot().setOnLongClickListener(new View.OnLongClickListener() {
+                        @Override
                         public final boolean onLongClick(View view) {
                             boolean bind$lambda$0$0;
                             bind$lambda$0$0 = UpgradesInventoryViewHolder.bind$lambda$0$0(UpgradesInventoryViewHolder.this, itemVal, view);
@@ -227,14 +220,14 @@ public final class UpgradesInventoryViewHolder extends RecyclerView.ViewHolder {
             Intrinsics.checkNotNullExpressionValue(viewCenter2, "viewCenter");
             viewCenter2.setVisibility(0);
         }
-        itemSubInventoryBinding.getRoot().setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.viewHolder.UpgradesInventoryViewHolder$$ExternalSyntheticLambda1
-            @Override // android.view.View.OnClickListener
+        itemSubInventoryBinding.getRoot().setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 UpgradesInventoryViewHolder.bind$lambda$0$1(UpgradesInventoryViewHolder.this, itemVal, view);
             }
         });
-        itemSubInventoryBinding.getRoot().setOnDragListener(new View.OnDragListener() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.viewHolder.UpgradesInventoryViewHolder$$ExternalSyntheticLambda2
-            @Override // android.view.View.OnDragListener
+        itemSubInventoryBinding.getRoot().setOnDragListener(new View.OnDragListener() {
+            @Override
             public final boolean onDrag(View view, DragEvent dragEvent) {
                 boolean bind$lambda$0$2;
                 bind$lambda$0$2 = UpgradesInventoryViewHolder.bind$lambda$0$2(UpgradesInventoryViewHolder.this, view, dragEvent);
@@ -250,8 +243,8 @@ public final class UpgradesInventoryViewHolder extends RecyclerView.ViewHolder {
             if (countDownTimer != null) {
                 countDownTimer.cancel();
             }
-            this.countDownTimer = new CountDownTimer(longValue) { // from class: ru.mrlargha.commonui.elements.inventory.presentation.viewHolder.UpgradesInventoryViewHolder$bind$1$5
-                @Override // android.os.CountDownTimer
+            this.countDownTimer = new CountDownTimer(longValue) {
+                @Override
                 public void onTick(long j) {
                     TextView textView2 = itemSubInventoryBinding.tvTitleText;
                     StringCompanionObject stringCompanionObject = StringCompanionObject.INSTANCE;
@@ -260,7 +253,7 @@ public final class UpgradesInventoryViewHolder extends RecyclerView.ViewHolder {
                     textView2.setText(format);
                 }
 
-                @Override // android.os.CountDownTimer
+                @Override
                 public void onFinish() {
                     TextView tvTitleText3 = itemSubInventoryBinding.tvTitleText;
                     Intrinsics.checkNotNullExpressionValue(tvTitleText3, "tvTitleText");
@@ -304,19 +297,16 @@ public final class UpgradesInventoryViewHolder extends RecyclerView.ViewHolder {
         checkEmptySlotHint(itemVal, getPosition());
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final boolean bind$lambda$0$0(UpgradesInventoryViewHolder upgradesInventoryViewHolder, InventoryItem inventoryItem, View view) {
         upgradesInventoryViewHolder.onLongClicked.invoke(inventoryItem);
         Intrinsics.checkNotNull(view);
         return UtilsKt.setDragClick(inventoryItem, view);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void bind$lambda$0$1(UpgradesInventoryViewHolder upgradesInventoryViewHolder, InventoryItem inventoryItem, View view) {
         upgradesInventoryViewHolder.onItemClicked.invoke(inventoryItem);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final boolean bind$lambda$0$2(UpgradesInventoryViewHolder upgradesInventoryViewHolder, View view, DragEvent dragEvent) {
         switch (dragEvent.getAction()) {
             case 1:
@@ -475,7 +465,7 @@ public final class UpgradesInventoryViewHolder extends RecyclerView.ViewHolder {
         tvTitleText2.setVisibility(8);
     }
 
-    static /* synthetic */ void setEmptySlotHint$default(UpgradesInventoryViewHolder upgradesInventoryViewHolder, Integer num, Integer num2, int i, Object obj) {
+    static void setEmptySlotHint$default(UpgradesInventoryViewHolder upgradesInventoryViewHolder, Integer num, Integer num2, int i, Object obj) {
         if ((i & 1) != 0) {
             num = null;
         }
@@ -485,11 +475,9 @@ public final class UpgradesInventoryViewHolder extends RecyclerView.ViewHolder {
         upgradesInventoryViewHolder.setEmptySlotHint(num, num2);
     }
 
-    /* compiled from: UpgradesInventoryViewHolder.kt */
     @Metadata(d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\t\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u000e"}, d2 = {"Lru/mrlargha/commonui/elements/inventory/presentation/viewHolder/UpgradesInventoryViewHolder$Companion;", "", "<init>", "()V", "ACCESS_LEFT_ITEM_ID", "", "ACCESS_RIGHT_ITEM_ID", "ACCESS_KNIFE_ITEM_ID", "GUN_DESERT_EAGLE_SLOT", "GUN_UZI_SLOT", "GUN_AK47_SLOT", "GUN_M4_SLOT", "GUN_SAWED_OFF_SLOT", "GUN_TEC9_SLOT", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

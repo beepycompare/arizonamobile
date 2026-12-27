@@ -5,7 +5,6 @@ import androidx.media3.common.Format;
 import androidx.media3.exoplayer.analytics.AnalyticsListener;
 import java.util.Collections;
 import java.util.List;
-/* loaded from: classes3.dex */
 public final class PlaybackStats {
     public static final PlaybackStats EMPTY = merge(new PlaybackStats[0]);
     public static final int PLAYBACK_STATE_ABANDONED = 15;
@@ -65,7 +64,6 @@ public final class PlaybackStats {
     public final int validJoinTimeCount;
     public final List<EventTimeAndFormat> videoFormatHistory;
 
-    /* loaded from: classes3.dex */
     public static final class EventTimeAndPlaybackState {
         public final AnalyticsListener.EventTime eventTime;
         public final int playbackState;
@@ -94,7 +92,6 @@ public final class PlaybackStats {
         }
     }
 
-    /* loaded from: classes3.dex */
     public static final class EventTimeAndFormat {
         public final AnalyticsListener.EventTime eventTime;
         public final Format format;
@@ -131,7 +128,6 @@ public final class PlaybackStats {
         }
     }
 
-    /* loaded from: classes3.dex */
     public static final class EventTimeAndException {
         public final AnalyticsListener.EventTime eventTime;
         public final Exception exception;
@@ -290,8 +286,7 @@ public final class PlaybackStats {
         return new PlaybackStats(i2, jArr, Collections.emptyList(), Collections.emptyList(), j14, i18, i19, i20, i3, j15, i4, i5, i6, i7, i8, j13, i9, Collections.emptyList(), Collections.emptyList(), j, j2, j3, j4, j5, j6, i10, i11, i16, j11, i12, j12, j7, j8, j9, j10, i13, i14, i15, Collections.emptyList(), Collections.emptyList());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public PlaybackStats(int i, long[] jArr, List<EventTimeAndPlaybackState> list, List<long[]> list2, long j, int i2, int i3, int i4, int i5, long j2, int i6, int i7, int i8, int i9, int i10, long j3, int i11, List<EventTimeAndFormat> list3, List<EventTimeAndFormat> list4, long j4, long j5, long j6, long j7, long j8, long j9, int i12, int i13, int i14, long j10, int i15, long j11, long j12, long j13, long j14, long j15, int i16, int i17, int i18, List<EventTimeAndException> list5, List<EventTimeAndException> list6) {
+    PlaybackStats(int i, long[] jArr, List<EventTimeAndPlaybackState> list, List<long[]> list2, long j, int i2, int i3, int i4, int i5, long j2, int i6, int i7, int i8, int i9, int i10, long j3, int i11, List<EventTimeAndFormat> list3, List<EventTimeAndFormat> list4, long j4, long j5, long j6, long j7, long j8, long j9, int i12, int i13, int i14, long j10, int i15, long j11, long j12, long j13, long j14, long j15, int i16, int i17, int i18, List<EventTimeAndException> list5, List<EventTimeAndException> list6) {
         this.playbackCount = i;
         this.playbackStateDurationsMs = jArr;
         this.playbackStateHistory = Collections.unmodifiableList(list);

@@ -30,7 +30,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.regex.Pattern;
-/* loaded from: classes3.dex */
 public final class CmcdData {
     private static final Joiner COMMA_JOINER = Joiner.on(StringUtils.COMMA);
     public static final String OBJECT_TYPE_AUDIO_ONLY = "a";
@@ -52,25 +51,21 @@ public final class CmcdData {
     @Target({ElementType.TYPE_USE})
     @Documented
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes3.dex */
     public @interface ObjectType {
     }
 
     @Target({ElementType.TYPE_USE})
     @Documented
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes3.dex */
     public @interface StreamType {
     }
 
     @Target({ElementType.TYPE_USE})
     @Documented
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes3.dex */
     public @interface StreamingFormat {
     }
 
-    /* loaded from: classes3.dex */
     public static final class Factory {
         private static final Pattern CUSTOM_KEY_NAME_PATTERN = Pattern.compile(".*-.*");
         private final CmcdConfiguration cmcdConfiguration;
@@ -343,16 +338,13 @@ public final class CmcdData {
         return (!uri.isHierarchical() || uri.getQueryParameter(CmcdConfiguration.CMCD_QUERY_PARAMETER_KEY) == null) ? uri : UriUtil.removeQueryParameter(uri, CmcdConfiguration.CMCD_QUERY_PARAMETER_KEY);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class CmcdObject {
+    private static final class CmcdObject {
         public final int bitrateKbps;
         public final ImmutableList<String> customDataList;
         public final long objectDurationMs;
         public final String objectType;
         public final int topBitrateKbps;
 
-        /* loaded from: classes3.dex */
         public static final class Builder {
             private String objectType;
             private int bitrateKbps = C.RATE_UNSET_INT;
@@ -423,9 +415,7 @@ public final class CmcdData {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class CmcdRequest {
+    private static final class CmcdRequest {
         public final long bufferLengthMs;
         public final ImmutableList<String> customDataList;
         public final long deadlineMs;
@@ -434,7 +424,6 @@ public final class CmcdData {
         public final String nextRangeRequest;
         public final boolean startup;
 
-        /* loaded from: classes3.dex */
         public static final class Builder {
             private String nextObjectRequest;
             private String nextRangeRequest;
@@ -543,9 +532,7 @@ public final class CmcdData {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class CmcdSession {
+    private static final class CmcdSession {
         public static final int VERSION = 1;
         public final String contentId;
         public final ImmutableList<String> customDataList;
@@ -554,7 +541,6 @@ public final class CmcdData {
         public final String streamType;
         public final String streamingFormat;
 
-        /* loaded from: classes3.dex */
         public static final class Builder {
             private String contentId;
             private String sessionId;
@@ -636,14 +622,11 @@ public final class CmcdData {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class CmcdStatus {
+    private static final class CmcdStatus {
         public final boolean bufferStarvation;
         public final ImmutableList<String> customDataList;
         public final int maximumRequestedThroughputKbps;
 
-        /* loaded from: classes3.dex */
         public static final class Builder {
             private boolean bufferStarvation;
             private int maximumRequestedThroughputKbps = C.RATE_UNSET_INT;

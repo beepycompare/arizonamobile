@@ -15,7 +15,6 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.regex.Pattern;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* loaded from: classes5.dex */
 public class JsonWriter implements Closeable, Flushable {
     private static final String[] HTML_SAFE_REPLACEMENT_CHARS;
     private String deferredName;
@@ -313,7 +312,7 @@ public class JsonWriter implements Closeable, Flushable {
         this.out.flush();
     }
 
-    @Override // java.io.Closeable, java.lang.AutoCloseable
+    @Override
     public void close() throws IOException {
         this.out.close();
         int i = this.stackSize;
@@ -327,43 +326,66 @@ public class JsonWriter implements Closeable, Flushable {
         return cls == Integer.class || cls == Long.class || cls == Byte.class || cls == Short.class || cls == BigDecimal.class || cls == BigInteger.class || cls == AtomicInteger.class || cls == AtomicLong.class;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:20:0x0034  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private void string(String str) throws IOException {
-        int i;
-        String str2;
-        String[] strArr = this.htmlSafe ? HTML_SAFE_REPLACEMENT_CHARS : REPLACEMENT_CHARS;
-        this.out.write(34);
-        int length = str.length();
-        int i2 = 0;
-        while (i < length) {
-            char charAt = str.charAt(i);
-            if (charAt < 128) {
-                str2 = strArr[charAt];
-                i = str2 == null ? i + 1 : 0;
-                if (i2 < i) {
-                    this.out.write(str, i2, i - i2);
-                }
-                this.out.write(str2);
-                i2 = i + 1;
-            } else {
-                if (charAt == 8232) {
-                    str2 = "\\u2028";
-                } else if (charAt == 8233) {
-                    str2 = "\\u2029";
-                }
-                if (i2 < i) {
-                }
-                this.out.write(str2);
-                i2 = i + 1;
-            }
-        }
-        if (i2 < length) {
-            this.out.write(str, i2, length - i2);
-        }
-        this.out.write(34);
+    private void string(java.lang.String r9) throws java.io.IOException {
+        /*
+            r8 = this;
+            boolean r0 = r8.htmlSafe
+            if (r0 == 0) goto L7
+            java.lang.String[] r0 = com.google.gson.stream.JsonWriter.HTML_SAFE_REPLACEMENT_CHARS
+            goto L9
+        L7:
+            java.lang.String[] r0 = com.google.gson.stream.JsonWriter.REPLACEMENT_CHARS
+        L9:
+            java.io.Writer r1 = r8.out
+            r2 = 34
+            r1.write(r2)
+            int r1 = r9.length()
+            r3 = 0
+            r4 = r3
+        L16:
+            if (r3 >= r1) goto L45
+            char r5 = r9.charAt(r3)
+            r6 = 128(0x80, float:1.8E-43)
+            if (r5 >= r6) goto L25
+            r5 = r0[r5]
+            if (r5 != 0) goto L32
+            goto L42
+        L25:
+            r6 = 8232(0x2028, float:1.1535E-41)
+            if (r5 != r6) goto L2c
+            java.lang.String r5 = "\\u2028"
+            goto L32
+        L2c:
+            r6 = 8233(0x2029, float:1.1537E-41)
+            if (r5 != r6) goto L42
+            java.lang.String r5 = "\\u2029"
+        L32:
+            if (r4 >= r3) goto L3b
+            java.io.Writer r6 = r8.out
+            int r7 = r3 - r4
+            r6.write(r9, r4, r7)
+        L3b:
+            java.io.Writer r4 = r8.out
+            r4.write(r5)
+            int r4 = r3 + 1
+        L42:
+            int r3 = r3 + 1
+            goto L16
+        L45:
+            if (r4 >= r1) goto L4d
+            java.io.Writer r0 = r8.out
+            int r1 = r1 - r4
+            r0.write(r9, r4, r1)
+        L4d:
+            java.io.Writer r8 = r8.out
+            r8.write(r2)
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.gson.stream.JsonWriter.string(java.lang.String):void");
     }
 
     private void newline() throws IOException {

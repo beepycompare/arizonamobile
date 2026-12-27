@@ -1,44 +1,40 @@
 package io.appmetrica.analytics.impl;
 
 import io.appmetrica.analytics.coreapi.internal.data.ProtobufConverter;
-/* loaded from: classes5.dex */
 public final class Y implements ProtobufConverter {
+    public final C0125ao f850a;
 
-    /* renamed from: a  reason: collision with root package name */
-    public final C0124ao f851a;
-
-    public Y(C0124ao c0124ao) {
-        this.f851a = c0124ao;
+    public Y(C0125ao c0125ao) {
+        this.f850a = c0125ao;
     }
 
-    @Override // io.appmetrica.analytics.coreapi.internal.data.Converter
-    /* renamed from: a */
-    public final C0287h6 fromModel(X x) {
-        C0287h6 c0287h6 = new C0287h6();
-        Zn zn = x.f838a;
+    @Override
+    public final C0288h6 fromModel(X x) {
+        C0288h6 c0288h6 = new C0288h6();
+        Zn zn = x.f837a;
         if (zn != null) {
-            c0287h6.f1013a = this.f851a.fromModel(zn);
+            c0288h6.f1012a = this.f850a.fromModel(zn);
         }
-        c0287h6.b = new C0520q6[x.b.size()];
+        c0288h6.b = new C0521q6[x.b.size()];
         int i = 0;
         for (Zn zn2 : x.b) {
-            c0287h6.b[i] = this.f851a.fromModel(zn2);
+            c0288h6.b[i] = this.f850a.fromModel(zn2);
             i++;
         }
         String str = x.c;
         if (str != null) {
-            c0287h6.c = str;
+            c0288h6.c = str;
         }
-        return c0287h6;
+        return c0288h6;
     }
 
-    @Override // io.appmetrica.analytics.coreapi.internal.data.Converter
+    @Override
     public final Object toModel(Object obj) {
-        C0287h6 c0287h6 = (C0287h6) obj;
+        C0288h6 c0288h6 = (C0288h6) obj;
         throw new UnsupportedOperationException();
     }
 
-    public final X a(C0287h6 c0287h6) {
+    public final X a(C0288h6 c0288h6) {
         throw new UnsupportedOperationException();
     }
 }

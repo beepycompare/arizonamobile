@@ -11,7 +11,6 @@ import java.util.Comparator;
 import java.util.Objects;
 import sun.misc.Unsafe;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class UnsignedBytes {
     public static final byte MAX_POWER_OF_TWO = Byte.MIN_VALUE;
     public static final byte MAX_VALUE = -1;
@@ -113,7 +112,6 @@ public final class UnsignedBytes {
         return LexicographicalComparatorHolder.PureJavaComparator.INSTANCE;
     }
 
-    /* loaded from: classes4.dex */
     static class LexicographicalComparatorHolder {
         static final String UNSAFE_COMPARATOR_NAME = LexicographicalComparatorHolder.class.getName() + "$UnsafeComparator";
         static final Comparator<byte[]> BEST_COMPARATOR = getBestComparator();
@@ -121,10 +119,9 @@ public final class UnsignedBytes {
         LexicographicalComparatorHolder() {
         }
 
-        /* loaded from: classes4.dex */
         enum UnsafeComparator implements Comparator<byte[]> {
             INSTANCE;
-            
+
             static final boolean BIG_ENDIAN = ByteOrder.nativeOrder().equals(ByteOrder.BIG_ENDIAN);
             static final int BYTE_ARRAY_BASE_OFFSET;
             static final Unsafe theUnsafe;
@@ -147,8 +144,8 @@ public final class UnsignedBytes {
                         throw new RuntimeException("Could not initialize intrinsics", e.getCause());
                     }
                 } catch (SecurityException unused) {
-                    return (Unsafe) AccessController.doPrivileged(new PrivilegedExceptionAction<Unsafe>() { // from class: com.google.common.primitives.UnsignedBytes.LexicographicalComparatorHolder.UnsafeComparator.1
-                        @Override // java.security.PrivilegedExceptionAction
+                    return (Unsafe) AccessController.doPrivileged(new PrivilegedExceptionAction<Unsafe>() {
+                        @Override
                         public Unsafe run() throws Exception {
                             Field[] declaredFields;
                             for (Field field : Unsafe.class.getDeclaredFields()) {
@@ -164,7 +161,7 @@ public final class UnsignedBytes {
                 }
             }
 
-            @Override // java.util.Comparator
+            @Override
             public int compare(byte[] left, byte[] right) {
                 int compare;
                 int min = Math.min(left.length, right.length);
@@ -196,18 +193,16 @@ public final class UnsignedBytes {
                 return left.length - right.length;
             }
 
-            @Override // java.lang.Enum
+            @Override
             public String toString() {
                 return "UnsignedBytes.lexicographicalComparator() (sun.misc.Unsafe version)";
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* loaded from: classes4.dex */
-        public enum PureJavaComparator implements Comparator<byte[]> {
+        enum PureJavaComparator implements Comparator<byte[]> {
             INSTANCE;
 
-            @Override // java.util.Comparator
+            @Override
             public int compare(byte[] left, byte[] right) {
                 int min = Math.min(left.length, right.length);
                 for (int i = 0; i < min; i++) {
@@ -219,7 +214,7 @@ public final class UnsignedBytes {
                 return left.length - right.length;
             }
 
-            @Override // java.lang.Enum
+            @Override
             public String toString() {
                 return "UnsignedBytes.lexicographicalComparator() (pure Java version)";
             }

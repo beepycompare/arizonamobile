@@ -27,9 +27,7 @@ import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.DefaultConstructorMarker;
-/* compiled from: NavigationDrawer.kt */
 @Metadata(d1 = {"\u0000P\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0010\u0007\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\f\n\u0002\u0010\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0015\b\u0007\u0018\u0000 H2\u00020\u0001:\u0001HB%\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0014\b\u0002\u0010\u0004\u001a\u000e\u0012\u0004\u0012\u00020\u0003\u0012\u0004\u0012\u00020\u00060\u0005¢\u0006\u0004\b\u0007\u0010\bJ\u000e\u0010\u001f\u001a\u00020 H\u0086@¢\u0006\u0002\u0010!J\u000e\u0010\"\u001a\u00020 H\u0086@¢\u0006\u0002\u0010!J$\u0010#\u001a\u00020 2\u0006\u0010$\u001a\u00020\u00032\f\u0010%\u001a\b\u0012\u0004\u0012\u00020\r0&H\u0087@¢\u0006\u0002\u0010'J\u0016\u0010(\u001a\u00020 2\u0006\u0010$\u001a\u00020\u0003H\u0086@¢\u0006\u0002\u0010)J\b\u0010B\u001a\u000204H\u0002J\r\u0010C\u001a\u00020\rH\u0000¢\u0006\u0002\bDJ.\u0010#\u001a\u00020 2\u0006\u0010$\u001a\u00020\u00032\f\u0010E\u001a\b\u0012\u0004\u0012\u00020\r0&2\b\b\u0002\u0010F\u001a\u00020\rH\u0082@¢\u0006\u0002\u0010GR \u0010\u0004\u001a\u000e\u0012\u0004\u0012\u00020\u0003\u0012\u0004\u0012\u00020\u00060\u0005X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR \u0010\u000b\u001a\b\u0012\u0004\u0012\u00020\r0\fX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u000e\u0010\u000f\"\u0004\b\u0010\u0010\u0011R \u0010\u0012\u001a\b\u0012\u0004\u0012\u00020\u00030\u0013X\u0080\u0004¢\u0006\u000e\n\u0000\u0012\u0004\b\u0014\u0010\u0015\u001a\u0004\b\u0016\u0010\u0017R\u0011\u0010\u0018\u001a\u00020\u00068F¢\u0006\u0006\u001a\u0004\b\u0018\u0010\u0019R\u0011\u0010\u001a\u001a\u00020\u00068F¢\u0006\u0006\u001a\u0004\b\u001a\u0010\u0019R\u0011\u0010\u001b\u001a\u00020\u00038F¢\u0006\u0006\u001a\u0004\b\u001c\u0010\u001dR\u0011\u0010\u001e\u001a\u00020\u00068F¢\u0006\u0006\u001a\u0004\b\u001e\u0010\u0019R\u0011\u0010$\u001a\u00020\u00038F¢\u0006\u0006\u001a\u0004\b*\u0010\u001dR\"\u0010+\u001a\b\u0012\u0004\u0012\u00020\r0,8\u0006X\u0087\u0004¢\u0006\u000e\n\u0000\u0012\u0004\b-\u0010\u0015\u001a\u0004\b.\u0010/R\u0011\u00100\u001a\u00020\r8F¢\u0006\u0006\u001a\u0004\b1\u00102R/\u00105\u001a\u0004\u0018\u0001042\b\u00103\u001a\u0004\u0018\u0001048@@@X\u0080\u008e\u0002¢\u0006\u0012\n\u0004\b:\u0010;\u001a\u0004\b6\u00107\"\u0004\b8\u00109R \u0010<\u001a\b\u0012\u0004\u0012\u00020\r0\fX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b=\u0010\u000f\"\u0004\b>\u0010\u0011R \u0010?\u001a\b\u0012\u0004\u0012\u00020\r0\fX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b@\u0010\u000f\"\u0004\bA\u0010\u0011¨\u0006I"}, d2 = {"Landroidx/compose/material3/DrawerState;", "", "initialValue", "Landroidx/compose/material3/DrawerValue;", "confirmStateChange", "Lkotlin/Function1;", "", "<init>", "(Landroidx/compose/material3/DrawerValue;Lkotlin/jvm/functions/Function1;)V", "getConfirmStateChange$material3", "()Lkotlin/jvm/functions/Function1;", "anchoredDraggableMotionSpec", "Landroidx/compose/animation/core/FiniteAnimationSpec;", "", "getAnchoredDraggableMotionSpec$material3", "()Landroidx/compose/animation/core/FiniteAnimationSpec;", "setAnchoredDraggableMotionSpec$material3", "(Landroidx/compose/animation/core/FiniteAnimationSpec;)V", "anchoredDraggableState", "Landroidx/compose/foundation/gestures/AnchoredDraggableState;", "getAnchoredDraggableState$material3$annotations", "()V", "getAnchoredDraggableState$material3", "()Landroidx/compose/foundation/gestures/AnchoredDraggableState;", "isOpen", "()Z", "isClosed", "currentValue", "getCurrentValue", "()Landroidx/compose/material3/DrawerValue;", "isAnimationRunning", TtmlNode.TEXT_EMPHASIS_MARK_OPEN, "", "(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "close", "animateTo", "targetValue", "anim", "Landroidx/compose/animation/core/AnimationSpec;", "(Landroidx/compose/material3/DrawerValue;Landroidx/compose/animation/core/AnimationSpec;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "snapTo", "(Landroidx/compose/material3/DrawerValue;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "getTargetValue", TypedValues.CycleType.S_WAVE_OFFSET, "Landroidx/compose/runtime/State;", "getOffset$annotations", "getOffset", "()Landroidx/compose/runtime/State;", "currentOffset", "getCurrentOffset", "()F", "<set-?>", "Landroidx/compose/ui/unit/Density;", "density", "getDensity$material3", "()Landroidx/compose/ui/unit/Density;", "setDensity$material3", "(Landroidx/compose/ui/unit/Density;)V", "density$delegate", "Landroidx/compose/runtime/MutableState;", "openDrawerMotionSpec", "getOpenDrawerMotionSpec$material3", "setOpenDrawerMotionSpec$material3", "closeDrawerMotionSpec", "getCloseDrawerMotionSpec$material3", "setCloseDrawerMotionSpec$material3", "requireDensity", "requireOffset", "requireOffset$material3", "animationSpec", "velocity", "(Landroidx/compose/material3/DrawerValue;Landroidx/compose/animation/core/AnimationSpec;FLkotlin/coroutines/Continuation;)Ljava/lang/Object;", "Companion", "material3"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class DrawerState {
     public static final int $stable = 0;
     public static final Companion Companion = new Companion(null);
@@ -41,40 +39,37 @@ public final class DrawerState {
     private final State<Float> offset;
     private FiniteAnimationSpec<Float> openDrawerMotionSpec;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean _init_$lambda$0(DrawerValue drawerValue) {
+    static final boolean _init_$lambda$0(DrawerValue drawerValue) {
         return true;
     }
 
-    public static /* synthetic */ void getAnchoredDraggableState$material3$annotations() {
+    public static void getAnchoredDraggableState$material3$annotations() {
     }
 
     @Deprecated(message = "Please access the offset through currentOffset, which returns the value directly instead of wrapping it in a state object.", replaceWith = @ReplaceWith(expression = "currentOffset", imports = {}))
-    public static /* synthetic */ void getOffset$annotations() {
+    public static void getOffset$annotations() {
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public DrawerState(DrawerValue drawerValue, Function1<? super DrawerValue, Boolean> function1) {
         MutableState mutableStateOf$default;
         this.confirmStateChange = function1;
-        TweenSpec access$getAnchoredDraggableDefaultAnimationSpec$p = NavigationDrawerKt.access$getAnchoredDraggableDefaultAnimationSpec$p();
-        this.anchoredDraggableMotionSpec = access$getAnchoredDraggableDefaultAnimationSpec$p;
-        this.anchoredDraggableState = AnchoredDraggableKt.AnchoredDraggableState(drawerValue, new Function1() { // from class: androidx.compose.material3.DrawerState$$ExternalSyntheticLambda1
-            @Override // kotlin.jvm.functions.Function1
+        TweenSpec tweenSpec = NavigationDrawerKt.AnchoredDraggableDefaultAnimationSpec;
+        this.anchoredDraggableMotionSpec = tweenSpec;
+        this.anchoredDraggableState = AnchoredDraggableKt.AnchoredDraggableState(drawerValue, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return Float.valueOf(DrawerState.anchoredDraggableState$lambda$1(((Float) obj).floatValue()));
             }
-        }, new Function0() { // from class: androidx.compose.material3.DrawerState$$ExternalSyntheticLambda2
-            @Override // kotlin.jvm.functions.Function0
+        }, new Function0() {
+            @Override
             public final Object invoke() {
                 float mo434toPx0680j_4;
-                mo434toPx0680j_4 = DrawerState.this.requireDensity().mo434toPx0680j_4(NavigationDrawerKt.access$getDrawerVelocityThreshold$p());
+                mo434toPx0680j_4 = DrawerState.this.requireDensity().mo434toPx0680j_4(NavigationDrawerKt.DrawerVelocityThreshold);
                 return Float.valueOf(mo434toPx0680j_4);
             }
-        }, access$getAnchoredDraggableDefaultAnimationSpec$p, AnchoredDraggableDefaults.INSTANCE.getDecayAnimationSpec(), function1);
-        this.offset = new State<Float>() { // from class: androidx.compose.material3.DrawerState$offset$1
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // androidx.compose.runtime.State
+        }, tweenSpec, AnchoredDraggableDefaults.INSTANCE.getDecayAnimationSpec(), function1);
+        this.offset = new State<Float>() {
+            @Override
             public Float getValue() {
                 return Float.valueOf(DrawerState.this.getAnchoredDraggableState$material3().getOffset());
             }
@@ -85,9 +80,9 @@ public final class DrawerState {
         this.closeDrawerMotionSpec = AnimationSpecKt.snap$default(0, 1, null);
     }
 
-    public /* synthetic */ DrawerState(DrawerValue drawerValue, Function1 function1, int i, DefaultConstructorMarker defaultConstructorMarker) {
-        this(drawerValue, (i & 2) != 0 ? new Function1() { // from class: androidx.compose.material3.DrawerState$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+    public DrawerState(DrawerValue drawerValue, Function1 function1, int i, DefaultConstructorMarker defaultConstructorMarker) {
+        this(drawerValue, (i & 2) != 0 ? new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return Boolean.valueOf(DrawerState._init_$lambda$0((DrawerValue) obj));
             }
@@ -110,9 +105,8 @@ public final class DrawerState {
         return this.anchoredDraggableState;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final float anchoredDraggableState$lambda$1(float f) {
-        return f * NavigationDrawerKt.access$getDrawerPositionalThreshold$p();
+    static final float anchoredDraggableState$lambda$1(float f) {
+        return f * NavigationDrawerKt.DrawerPositionalThreshold;
     }
 
     public final boolean isOpen() {
@@ -200,24 +194,21 @@ public final class DrawerState {
         return this.anchoredDraggableState.requireOffset();
     }
 
-    static /* synthetic */ Object animateTo$default(DrawerState drawerState, DrawerValue drawerValue, AnimationSpec animationSpec, float f, Continuation continuation, int i, Object obj) {
+    static Object animateTo$default(DrawerState drawerState, DrawerValue drawerValue, AnimationSpec animationSpec, float f, Continuation continuation, int i, Object obj) {
         if ((i & 4) != 0) {
             f = drawerState.anchoredDraggableState.getLastVelocity();
         }
         return drawerState.animateTo(drawerValue, animationSpec, f, continuation);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final Object animateTo(DrawerValue drawerValue, AnimationSpec<Float> animationSpec, float f, Continuation<? super Unit> continuation) {
         Object anchoredDrag$default = AnchoredDraggableState.anchoredDrag$default(this.anchoredDraggableState, drawerValue, null, new DrawerState$animateTo$3(this, f, animationSpec, null), continuation, 2, null);
         return anchoredDrag$default == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? anchoredDrag$default : Unit.INSTANCE;
     }
 
-    /* compiled from: NavigationDrawer.kt */
     @Metadata(d1 = {"\u0000$\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J&\u0010\u0004\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u00070\u00052\u0012\u0010\b\u001a\u000e\u0012\u0004\u0012\u00020\u0007\u0012\u0004\u0012\u00020\n0\t¨\u0006\u000b"}, d2 = {"Landroidx/compose/material3/DrawerState$Companion;", "", "<init>", "()V", "Saver", "Landroidx/compose/runtime/saveable/Saver;", "Landroidx/compose/material3/DrawerState;", "Landroidx/compose/material3/DrawerValue;", "confirmStateChange", "Lkotlin/Function1;", "", "material3"}, k = 1, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
@@ -225,24 +216,23 @@ public final class DrawerState {
         }
 
         public final Saver<DrawerState, DrawerValue> Saver(final Function1<? super DrawerValue, Boolean> function1) {
-            return SaverKt.Saver(new Function2() { // from class: androidx.compose.material3.DrawerState$Companion$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function2
+            return SaverKt.Saver(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     DrawerValue currentValue;
                     SaverScope saverScope = (SaverScope) obj;
                     currentValue = ((DrawerState) obj2).getCurrentValue();
                     return currentValue;
                 }
-            }, new Function1() { // from class: androidx.compose.material3.DrawerState$Companion$$ExternalSyntheticLambda1
-                @Override // kotlin.jvm.functions.Function1
+            }, new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return DrawerState.Companion.Saver$lambda$1(Function1.this, (DrawerValue) obj);
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static final DrawerState Saver$lambda$1(Function1 function1, DrawerValue drawerValue) {
+        static final DrawerState Saver$lambda$1(Function1 function1, DrawerValue drawerValue) {
             return new DrawerState(drawerValue, function1);
         }
     }

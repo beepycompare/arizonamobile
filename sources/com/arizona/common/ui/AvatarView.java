@@ -24,9 +24,7 @@ import kotlin.enums.EnumEntriesKt;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.StringsKt;
-/* compiled from: AvatarView.kt */
 @Metadata(d1 = {"\u0000F\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\u0018\u0000 \u001a2\u00020\u0001:\u0002\u001a\u001bB\u0013\b\u0016\u0012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\u0004\b\u0004\u0010\u0005B\u001d\b\u0016\u0012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003\u0012\b\u0010\u0006\u001a\u0004\u0018\u00010\u0007¢\u0006\u0004\b\u0004\u0010\bB%\b\u0016\u0012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003\u0012\b\u0010\u0006\u001a\u0004\u0018\u00010\u0007\u0012\u0006\u0010\t\u001a\u00020\n¢\u0006\u0004\b\u0004\u0010\u000bJ\u000e\u0010\u0013\u001a\u00020\u00142\u0006\u0010\u0015\u001a\u00020\nJ\u000e\u0010\u0016\u001a\u00020\u00142\u0006\u0010\u0017\u001a\u00020\u0018J\b\u0010\u0019\u001a\u00020\u0014H\u0002R\u0010\u0010\f\u001a\u0004\u0018\u00010\rX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u000e\u001a\u0004\u0018\u00010\u000fX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0010\u001a\u0004\u0018\u00010\u000fX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0011\u001a\u0004\u0018\u00010\u0012X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\u001c"}, d2 = {"Lcom/arizona/common/ui/AvatarView;", "Landroidx/constraintlayout/widget/ConstraintLayout;", "context", "Landroid/content/Context;", "<init>", "(Landroid/content/Context;)V", "attrs", "Landroid/util/AttributeSet;", "(Landroid/content/Context;Landroid/util/AttributeSet;)V", "defStyleAttr", "", "(Landroid/content/Context;Landroid/util/AttributeSet;I)V", "avatarImage", "Lcom/arizona/common/ui/TopScaleImageView;", "avatarStatus", "Landroidx/cardview/widget/CardView;", "avatarBackground", "avatarProgress", "Landroid/widget/ProgressBar;", "updateBackgroundColor", "", "color", "updateData", "data", "Lcom/arizona/common/model/AvatarData;", "init", "Companion", "ScaleType", "CommonLibs"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class AvatarView extends ConstraintLayout {
     private static final String BOT_AVATAR = "bot";
     public static final Companion Companion = new Companion(null);
@@ -35,21 +33,18 @@ public final class AvatarView extends ConstraintLayout {
     private ProgressBar avatarProgress;
     private CardView avatarStatus;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public AvatarView(Context context) {
         super(context);
         Intrinsics.checkNotNull(context);
         init();
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public AvatarView(Context context, AttributeSet attributeSet) {
         super(context, attributeSet);
         Intrinsics.checkNotNull(context);
         init();
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public AvatarView(Context context, AttributeSet attributeSet, int i) {
         super(context, attributeSet, i);
         Intrinsics.checkNotNull(context);
@@ -83,14 +78,14 @@ public final class AvatarView extends ConstraintLayout {
                     topScaleImageView2.setScale(data.getScaleType().getScaleFactor());
                 }
                 topScaleImageView2.setVisibility(0);
-                Intrinsics.checkNotNull(Glide.with(getContext()).load(data.getImageUrl()).error(R.drawable.avatar_error_placeholder).apply((BaseRequestOptions<?>) new RequestOptions().override(Integer.MIN_VALUE).format(DecodeFormat.PREFER_ARGB_8888)).diskCacheStrategy(DiskCacheStrategy.ALL).listener(new RequestListener<Drawable>() { // from class: com.arizona.common.ui.AvatarView$updateData$1$1
-                    @Override // com.bumptech.glide.request.RequestListener
+                Intrinsics.checkNotNull(Glide.with(getContext()).load(data.getImageUrl()).error(R.drawable.avatar_error_placeholder).apply((BaseRequestOptions<?>) new RequestOptions().override(Integer.MIN_VALUE).format(DecodeFormat.PREFER_ARGB_8888)).diskCacheStrategy(DiskCacheStrategy.ALL).listener(new RequestListener<Drawable>() {
+                    @Override
                     public boolean onLoadFailed(GlideException glideException, Object obj, Target<Drawable> target, boolean z) {
                         Intrinsics.checkNotNullParameter(target, "target");
                         return false;
                     }
 
-                    @Override // com.bumptech.glide.request.RequestListener
+                    @Override
                     public boolean onResourceReady(Drawable resource, Object model, Target<Drawable> target, DataSource dataSource, boolean z) {
                         ProgressBar progressBar;
                         Intrinsics.checkNotNullParameter(resource, "resource");
@@ -130,11 +125,9 @@ public final class AvatarView extends ConstraintLayout {
         this.avatarStatus = (CardView) findViewById(R.id.avatar_status);
     }
 
-    /* compiled from: AvatarView.kt */
     @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u0006"}, d2 = {"Lcom/arizona/common/ui/AvatarView$Companion;", "", "<init>", "()V", "BOT_AVATAR", "", "CommonLibs"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
@@ -142,20 +135,16 @@ public final class AvatarView extends ConstraintLayout {
         }
     }
 
-    /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-    /* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-    /* compiled from: AvatarView.kt */
     @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0000\n\u0002\u0010\u0007\n\u0002\b\b\b\u0086\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\u0011\b\u0002\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007j\u0002\b\bj\u0002\b\tj\u0002\b\n¨\u0006\u000b"}, d2 = {"Lcom/arizona/common/ui/AvatarView$ScaleType;", "", "scaleFactor", "", "<init>", "(Ljava/lang/String;IF)V", "getScaleFactor", "()F", "MICRO", "MINIMAL", "BIG", "CommonLibs"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class ScaleType {
-        private static final /* synthetic */ EnumEntries $ENTRIES;
-        private static final /* synthetic */ ScaleType[] $VALUES;
+        private static final EnumEntries $ENTRIES;
+        private static final ScaleType[] $VALUES;
         private final float scaleFactor;
         public static final ScaleType MICRO = new ScaleType("MICRO", 0, 0.3f);
         public static final ScaleType MINIMAL = new ScaleType("MINIMAL", 1, 0.7f);
         public static final ScaleType BIG = new ScaleType("BIG", 2, 1.0f);
 
-        private static final /* synthetic */ ScaleType[] $values() {
+        private static final ScaleType[] $values() {
             return new ScaleType[]{MICRO, MINIMAL, BIG};
         }
 

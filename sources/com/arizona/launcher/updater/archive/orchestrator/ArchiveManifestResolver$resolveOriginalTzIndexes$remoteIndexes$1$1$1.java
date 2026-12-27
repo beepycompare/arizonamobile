@@ -1,43 +1,31 @@
 package com.arizona.launcher.updater.archive.orchestrator;
 
 import com.arizona.launcher.updater.archive.manifest.OriginalTzArchiveManifestDescriptor;
-import com.arizona.launcher.updater.archive.manifest.OriginalTzArchivePackageDescriptor;
-import com.arizona.launcher.updater.archive.orchestrator.OriginalTzArchivePackageIndexResult;
 import kotlin.Metadata;
-import kotlin.NoWhenBranchMatchedException;
 import kotlin.Pair;
-import kotlin.ResultKt;
-import kotlin.TuplesKt;
 import kotlin.Unit;
 import kotlin.coroutines.Continuation;
-import kotlin.coroutines.intrinsics.IntrinsicsKt;
-import kotlin.coroutines.jvm.internal.Boxing;
 import kotlin.coroutines.jvm.internal.DebugMetadata;
 import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.CoroutineScope;
-import kotlinx.coroutines.JobKt;
 import kotlinx.coroutines.sync.Semaphore;
-/* compiled from: ArchiveManifestResolver.kt */
 @Metadata(d1 = {"\u0000\u0012\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\b\n\u0002\u0018\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u000e\u0012\u0004\u0012\u00020\u0002\u0012\u0004\u0012\u00020\u00030\u0001*\u00020\u0004H\n"}, d2 = {"<anonymous>", "Lkotlin/Pair;", "", "Lcom/arizona/launcher/updater/archive/orchestrator/OriginalTzArchivePackageIndex;", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
 @DebugMetadata(c = "com.arizona.launcher.updater.archive.orchestrator.ArchiveManifestResolver$resolveOriginalTzIndexes$remoteIndexes$1$1$1", f = "ArchiveManifestResolver.kt", i = {0, 1, 1}, l = {1003, 210}, m = "invokeSuspend", n = {"$this$withPermit$iv", "$this$withPermit$iv", "packageDescriptor"}, nl = {1004, 209}, s = {"L$0", "L$0", "L$1"}, v = 2)
-/* loaded from: classes3.dex */
 final class ArchiveManifestResolver$resolveOriginalTzIndexes$remoteIndexes$1$1$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Pair<? extends Integer, ? extends OriginalTzArchivePackageIndex>>, Object> {
-    final /* synthetic */ OriginalTzArchiveManifestDescriptor $descriptor;
-    final /* synthetic */ Semaphore $limiter;
-    final /* synthetic */ String $serverBaseUrl;
-    final /* synthetic */ int $slot;
+    final OriginalTzArchiveManifestDescriptor $descriptor;
+    final Semaphore $limiter;
+    final String $serverBaseUrl;
+    final int $slot;
     int I$0;
     Object L$0;
     Object L$1;
     Object L$2;
     Object L$3;
     int label;
-    final /* synthetic */ ArchiveManifestResolver this$0;
+    final ArchiveManifestResolver this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ArchiveManifestResolver$resolveOriginalTzIndexes$remoteIndexes$1$1$1(Semaphore semaphore, OriginalTzArchiveManifestDescriptor originalTzArchiveManifestDescriptor, int i, ArchiveManifestResolver archiveManifestResolver, String str, Continuation<? super ArchiveManifestResolver$resolveOriginalTzIndexes$remoteIndexes$1$1$1> continuation) {
+    ArchiveManifestResolver$resolveOriginalTzIndexes$remoteIndexes$1$1$1(Semaphore semaphore, OriginalTzArchiveManifestDescriptor originalTzArchiveManifestDescriptor, int i, ArchiveManifestResolver archiveManifestResolver, String str, Continuation<? super ArchiveManifestResolver$resolveOriginalTzIndexes$remoteIndexes$1$1$1> continuation) {
         super(2, continuation);
         this.$limiter = semaphore;
         this.$descriptor = originalTzArchiveManifestDescriptor;
@@ -46,117 +34,141 @@ final class ArchiveManifestResolver$resolveOriginalTzIndexes$remoteIndexes$1$1$1
         this.$serverBaseUrl = str;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         return new ArchiveManifestResolver$resolveOriginalTzIndexes$remoteIndexes$1$1$1(this.$limiter, this.$descriptor, this.$slot, this.this$0, this.$serverBaseUrl, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
-    public /* bridge */ /* synthetic */ Object invoke(CoroutineScope coroutineScope, Continuation<? super Pair<? extends Integer, ? extends OriginalTzArchivePackageIndex>> continuation) {
+    @Override
+    public Object invoke(CoroutineScope coroutineScope, Continuation<? super Pair<? extends Integer, ? extends OriginalTzArchivePackageIndex>> continuation) {
         return invoke2(coroutineScope, (Continuation<? super Pair<Integer, OriginalTzArchivePackageIndex>>) continuation);
     }
 
-    /* renamed from: invoke  reason: avoid collision after fix types in other method */
     public final Object invoke2(CoroutineScope coroutineScope, Continuation<? super Pair<Integer, OriginalTzArchivePackageIndex>> continuation) {
         return ((ArchiveManifestResolver$resolveOriginalTzIndexes$remoteIndexes$1$1$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:24:0x0093 A[Catch: all -> 0x001d, TRY_LEAVE, TryCatch #1 {all -> 0x001d, blocks: (B:7:0x0018, B:22:0x008d, B:24:0x0093, B:27:0x00a5, B:29:0x00a9, B:30:0x00bf, B:31:0x00c0, B:32:0x00c5), top: B:39:0x0018 }] */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x00a5 A[Catch: all -> 0x001d, TRY_ENTER, TryCatch #1 {all -> 0x001d, blocks: (B:7:0x0018, B:22:0x008d, B:24:0x0093, B:27:0x00a5, B:29:0x00a9, B:30:0x00bf, B:31:0x00c0, B:32:0x00c5), top: B:39:0x0018 }] */
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final Object invokeSuspend(Object obj) {
-        Semaphore semaphore;
-        OriginalTzArchiveManifestDescriptor originalTzArchiveManifestDescriptor;
-        int i;
-        ArchiveManifestResolver archiveManifestResolver;
-        String str;
-        Throwable th;
-        Semaphore semaphore2;
-        Object readRemoteIndex;
-        int i2;
-        OriginalTzArchivePackageDescriptor originalTzArchivePackageDescriptor;
-        OriginalTzArchivePackageIndexResult originalTzArchivePackageIndexResult;
-        Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        int i3 = this.label;
-        try {
-            if (i3 == 0) {
-                ResultKt.throwOnFailure(obj);
-                semaphore = this.$limiter;
-                originalTzArchiveManifestDescriptor = this.$descriptor;
-                i = this.$slot;
-                archiveManifestResolver = this.this$0;
-                String str2 = this.$serverBaseUrl;
-                this.L$0 = semaphore;
-                this.L$1 = originalTzArchiveManifestDescriptor;
-                this.L$2 = archiveManifestResolver;
-                this.L$3 = str2;
-                this.I$0 = i;
-                this.label = 1;
-                if (semaphore.acquire(this) != coroutine_suspended) {
-                    str = str2;
-                }
-                return coroutine_suspended;
-            } else if (i3 != 1) {
-                if (i3 == 2) {
-                    i2 = this.I$0;
-                    originalTzArchivePackageDescriptor = (OriginalTzArchivePackageDescriptor) this.L$1;
-                    semaphore2 = (Semaphore) this.L$0;
-                    try {
-                        ResultKt.throwOnFailure(obj);
-                        originalTzArchivePackageIndexResult = (OriginalTzArchivePackageIndexResult) obj;
-                        if (!(originalTzArchivePackageIndexResult instanceof OriginalTzArchivePackageIndexResult.Success)) {
-                            Pair pair = TuplesKt.to(Boxing.boxInt(i2), ((OriginalTzArchivePackageIndexResult.Success) originalTzArchivePackageIndexResult).getIndex());
-                            semaphore2.release();
-                            return pair;
-                        } else if (!(originalTzArchivePackageIndexResult instanceof OriginalTzArchivePackageIndexResult.Failure)) {
-                            throw new NoWhenBranchMatchedException();
-                        } else {
-                            throw new OriginalTzRemoteIndexException(originalTzArchivePackageDescriptor.getId(), ((OriginalTzArchivePackageIndexResult.Failure) originalTzArchivePackageIndexResult).getCode(), ((OriginalTzArchivePackageIndexResult.Failure) originalTzArchivePackageIndexResult).getDetail());
-                        }
-                    } catch (Throwable th2) {
-                        th = th2;
-                        semaphore2.release();
-                        throw th;
-                    }
-                }
-                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-            } else {
-                i = this.I$0;
-                str = (String) this.L$3;
-                archiveManifestResolver = (ArchiveManifestResolver) this.L$2;
-                originalTzArchiveManifestDescriptor = (OriginalTzArchiveManifestDescriptor) this.L$1;
-                ResultKt.throwOnFailure(obj);
-                semaphore = (Semaphore) this.L$0;
-            }
-            JobKt.ensureActive(getContext());
-            OriginalTzArchivePackageDescriptor originalTzArchivePackageDescriptor2 = originalTzArchiveManifestDescriptor.getPackages().get(i);
-            this.L$0 = semaphore;
-            this.L$1 = originalTzArchivePackageDescriptor2;
-            this.L$2 = null;
-            this.L$3 = null;
-            this.I$0 = i;
-            this.label = 2;
-            readRemoteIndex = archiveManifestResolver.readRemoteIndex(originalTzArchivePackageDescriptor2, str, this);
-            if (readRemoteIndex != coroutine_suspended) {
-                Semaphore semaphore3 = semaphore;
-                obj = readRemoteIndex;
-                semaphore2 = semaphore3;
-                i2 = i;
-                originalTzArchivePackageDescriptor = originalTzArchivePackageDescriptor2;
-                originalTzArchivePackageIndexResult = (OriginalTzArchivePackageIndexResult) obj;
-                if (!(originalTzArchivePackageIndexResult instanceof OriginalTzArchivePackageIndexResult.Success)) {
-                }
-            }
-            return coroutine_suspended;
-        } catch (Throwable th3) {
-            Semaphore semaphore4 = semaphore;
-            th = th3;
-            semaphore2 = semaphore4;
-            semaphore2.release();
-            throw th;
-        }
+    public final java.lang.Object invokeSuspend(java.lang.Object r10) {
+        /*
+            r9 = this;
+            java.lang.Object r0 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            int r1 = r9.label
+            r2 = 2
+            r3 = 1
+            if (r1 == 0) goto L3f
+            if (r1 == r3) goto L28
+            if (r1 != r2) goto L20
+            int r0 = r9.I$0
+            java.lang.Object r1 = r9.L$1
+            com.arizona.launcher.updater.archive.manifest.OriginalTzArchivePackageDescriptor r1 = (com.arizona.launcher.updater.archive.manifest.OriginalTzArchivePackageDescriptor) r1
+            java.lang.Object r9 = r9.L$0
+            kotlinx.coroutines.sync.Semaphore r9 = (kotlinx.coroutines.sync.Semaphore) r9
+            kotlin.ResultKt.throwOnFailure(r10)     // Catch: java.lang.Throwable -> L1d
+            goto L8d
+        L1d:
+            r10 = move-exception
+            goto Lca
+        L20:
+            java.lang.IllegalStateException r9 = new java.lang.IllegalStateException
+            java.lang.String r10 = "call to 'resume' before 'invoke' with coroutine"
+            r9.<init>(r10)
+            throw r9
+        L28:
+            int r1 = r9.I$0
+            java.lang.Object r3 = r9.L$3
+            java.lang.String r3 = (java.lang.String) r3
+            java.lang.Object r4 = r9.L$2
+            com.arizona.launcher.updater.archive.orchestrator.ArchiveManifestResolver r4 = (com.arizona.launcher.updater.archive.orchestrator.ArchiveManifestResolver) r4
+            java.lang.Object r5 = r9.L$1
+            com.arizona.launcher.updater.archive.manifest.OriginalTzArchiveManifestDescriptor r5 = (com.arizona.launcher.updater.archive.manifest.OriginalTzArchiveManifestDescriptor) r5
+            java.lang.Object r6 = r9.L$0
+            kotlinx.coroutines.sync.Semaphore r6 = (kotlinx.coroutines.sync.Semaphore) r6
+            kotlin.ResultKt.throwOnFailure(r10)
+            r10 = r6
+            goto L63
+        L3f:
+            kotlin.ResultKt.throwOnFailure(r10)
+            kotlinx.coroutines.sync.Semaphore r10 = r9.$limiter
+            com.arizona.launcher.updater.archive.manifest.OriginalTzArchiveManifestDescriptor r5 = r9.$descriptor
+            int r1 = r9.$slot
+            com.arizona.launcher.updater.archive.orchestrator.ArchiveManifestResolver r4 = r9.this$0
+            java.lang.String r6 = r9.$serverBaseUrl
+            r7 = r9
+            kotlin.coroutines.Continuation r7 = (kotlin.coroutines.Continuation) r7
+            r9.L$0 = r10
+            r9.L$1 = r5
+            r9.L$2 = r4
+            r9.L$3 = r6
+            r9.I$0 = r1
+            r9.label = r3
+            java.lang.Object r3 = r10.acquire(r7)
+            if (r3 != r0) goto L62
+            goto L87
+        L62:
+            r3 = r6
+        L63:
+            kotlin.coroutines.CoroutineContext r6 = r9.getContext()     // Catch: java.lang.Throwable -> Lc6
+            kotlinx.coroutines.JobKt.ensureActive(r6)     // Catch: java.lang.Throwable -> Lc6
+            java.util.List r5 = r5.getPackages()     // Catch: java.lang.Throwable -> Lc6
+            java.lang.Object r5 = r5.get(r1)     // Catch: java.lang.Throwable -> Lc6
+            com.arizona.launcher.updater.archive.manifest.OriginalTzArchivePackageDescriptor r5 = (com.arizona.launcher.updater.archive.manifest.OriginalTzArchivePackageDescriptor) r5     // Catch: java.lang.Throwable -> Lc6
+            r9.L$0 = r10     // Catch: java.lang.Throwable -> Lc6
+            r9.L$1 = r5     // Catch: java.lang.Throwable -> Lc6
+            r6 = 0
+            r9.L$2 = r6     // Catch: java.lang.Throwable -> Lc6
+            r9.L$3 = r6     // Catch: java.lang.Throwable -> Lc6
+            r9.I$0 = r1     // Catch: java.lang.Throwable -> Lc6
+            r9.label = r2     // Catch: java.lang.Throwable -> Lc6
+            java.lang.Object r9 = com.arizona.launcher.updater.archive.orchestrator.ArchiveManifestResolver.access$readRemoteIndex(r4, r5, r3, r9)     // Catch: java.lang.Throwable -> Lc6
+            if (r9 != r0) goto L88
+        L87:
+            return r0
+        L88:
+            r0 = r10
+            r10 = r9
+            r9 = r0
+            r0 = r1
+            r1 = r5
+        L8d:
+            com.arizona.launcher.updater.archive.orchestrator.OriginalTzArchivePackageIndexResult r10 = (com.arizona.launcher.updater.archive.orchestrator.OriginalTzArchivePackageIndexResult) r10     // Catch: java.lang.Throwable -> L1d
+            boolean r2 = r10 instanceof com.arizona.launcher.updater.archive.orchestrator.OriginalTzArchivePackageIndexResult.Success     // Catch: java.lang.Throwable -> L1d
+            if (r2 == 0) goto La5
+            java.lang.Integer r0 = kotlin.coroutines.jvm.internal.Boxing.boxInt(r0)     // Catch: java.lang.Throwable -> L1d
+            com.arizona.launcher.updater.archive.orchestrator.OriginalTzArchivePackageIndexResult$Success r10 = (com.arizona.launcher.updater.archive.orchestrator.OriginalTzArchivePackageIndexResult.Success) r10     // Catch: java.lang.Throwable -> L1d
+            com.arizona.launcher.updater.archive.orchestrator.OriginalTzArchivePackageIndex r10 = r10.getIndex()     // Catch: java.lang.Throwable -> L1d
+            kotlin.Pair r10 = kotlin.TuplesKt.to(r0, r10)     // Catch: java.lang.Throwable -> L1d
+            r9.release()
+            return r10
+        La5:
+            boolean r0 = r10 instanceof com.arizona.launcher.updater.archive.orchestrator.OriginalTzArchivePackageIndexResult.Failure     // Catch: java.lang.Throwable -> L1d
+            if (r0 == 0) goto Lc0
+            com.arizona.launcher.updater.archive.orchestrator.OriginalTzRemoteIndexException r0 = new com.arizona.launcher.updater.archive.orchestrator.OriginalTzRemoteIndexException     // Catch: java.lang.Throwable -> L1d
+            java.lang.String r1 = r1.getId()     // Catch: java.lang.Throwable -> L1d
+            r2 = r10
+            com.arizona.launcher.updater.archive.orchestrator.OriginalTzArchivePackageIndexResult$Failure r2 = (com.arizona.launcher.updater.archive.orchestrator.OriginalTzArchivePackageIndexResult.Failure) r2     // Catch: java.lang.Throwable -> L1d
+            com.arizona.launcher.updater.archive.orchestrator.ArchiveManifestResolutionErrorCode r2 = r2.getCode()     // Catch: java.lang.Throwable -> L1d
+            com.arizona.launcher.updater.archive.orchestrator.OriginalTzArchivePackageIndexResult$Failure r10 = (com.arizona.launcher.updater.archive.orchestrator.OriginalTzArchivePackageIndexResult.Failure) r10     // Catch: java.lang.Throwable -> L1d
+            java.lang.String r10 = r10.getDetail()     // Catch: java.lang.Throwable -> L1d
+            r0.<init>(r1, r2, r10)     // Catch: java.lang.Throwable -> L1d
+            throw r0     // Catch: java.lang.Throwable -> L1d
+        Lc0:
+            kotlin.NoWhenBranchMatchedException r10 = new kotlin.NoWhenBranchMatchedException     // Catch: java.lang.Throwable -> L1d
+            r10.<init>()     // Catch: java.lang.Throwable -> L1d
+            throw r10     // Catch: java.lang.Throwable -> L1d
+        Lc6:
+            r9 = move-exception
+            r8 = r10
+            r10 = r9
+            r9 = r8
+        Lca:
+            r9.release()
+            throw r10
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.arizona.launcher.updater.archive.orchestrator.ArchiveManifestResolver$resolveOriginalTzIndexes$remoteIndexes$1$1$1.invokeSuspend(java.lang.Object):java.lang.Object");
     }
 }

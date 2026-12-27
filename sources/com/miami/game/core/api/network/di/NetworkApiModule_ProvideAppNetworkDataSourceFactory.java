@@ -7,7 +7,6 @@ import dagger.internal.Factory;
 import dagger.internal.Preconditions;
 import dagger.internal.Provider;
 import okhttp3.OkHttpClient;
-/* loaded from: classes5.dex */
 public final class NetworkApiModule_ProvideAppNetworkDataSourceFactory implements Factory<NetworkDataSource> {
     private final Provider<ConnectionResolver> connectionResolverProvider;
     private final Provider<Gson> gsonProvider;
@@ -19,7 +18,7 @@ public final class NetworkApiModule_ProvideAppNetworkDataSourceFactory implement
         this.gsonProvider = provider3;
     }
 
-    @Override // javax.inject.Provider, jakarta.inject.Provider
+    @Override
     public NetworkDataSource get() {
         return provideAppNetworkDataSource(this.connectionResolverProvider.get(), this.okHttpClientProvider.get(), this.gsonProvider.get());
     }

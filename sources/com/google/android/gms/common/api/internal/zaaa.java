@@ -7,8 +7,6 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.WeakHashMap;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class zaaa {
     private final Map zaa = Collections.synchronizedMap(new WeakHashMap());
     private final Map zab = Collections.synchronizedMap(new WeakHashMap());
@@ -36,20 +34,17 @@ public final class zaaa {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zaa(BasePendingResult basePendingResult, boolean z) {
+    final void zaa(BasePendingResult basePendingResult, boolean z) {
         this.zaa.put(basePendingResult, Boolean.valueOf(z));
         basePendingResult.addStatusListener(new zay(this, basePendingResult));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zab(TaskCompletionSource taskCompletionSource, boolean z) {
+    final void zab(TaskCompletionSource taskCompletionSource, boolean z) {
         this.zab.put(taskCompletionSource, Boolean.valueOf(z));
         taskCompletionSource.getTask().addOnCompleteListener(new zaz(this, taskCompletionSource));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final boolean zac() {
+    final boolean zac() {
         return (this.zaa.isEmpty() && this.zab.isEmpty()) ? false : true;
     }
 
@@ -57,8 +52,7 @@ public final class zaaa {
         zah(false, GoogleApiManager.zaa);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zae(int i, String str) {
+    final void zae(int i, String str) {
         StringBuilder sb = new StringBuilder("The connection to Google Play services was lost");
         if (i == 1) {
             sb.append(" due to service disconnection.");
@@ -72,13 +66,11 @@ public final class zaaa {
         zah(true, new Status(20, sb.toString()));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ Map zaf() {
+    final Map zaf() {
         return this.zaa;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ Map zag() {
+    final Map zag() {
         return this.zab;
     }
 }

@@ -23,9 +23,7 @@ import ru.mrlargha.commonui.elements.authorization.presentation.InterfaceControl
 import ru.mrlargha.commonui.elements.authorization.presentation.InterfaceManager;
 import ru.mrlargha.commonui.elements.authorization.presentation.adapter.SpawnMenuAdapter;
 import ru.mrlargha.commonui.utils.MapperKt;
-/* compiled from: SpawnMenu.kt */
 @Metadata(d1 = {"\u0000L\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\u0018\u00002\u00020\u0001B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u000e\u0010\u0014\u001a\u00020\u00152\u0006\u0010\u0016\u001a\u00020\u0017J\u0010\u0010\u0018\u001a\u00020\u00152\u0006\u0010\u0019\u001a\u00020\u001aH\u0016R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u0012\u0010\u000e\u001a\u0004\u0018\u00010\u0005X\u0082\u000e¢\u0006\u0004\n\u0002\u0010\u000fR\u000e\u0010\u0010\u001a\u00020\u0011X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0013X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u001b"}, d2 = {"Lru/mrlargha/commonui/elements/authorization/presentation/screen/SpawnMenu;", "Lru/mrlargha/commonui/elements/authorization/presentation/InterfaceController;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "<init>", "(Landroid/app/Activity;I)V", "spawnMenu", "Landroidx/constraintlayout/widget/ConstraintLayout;", "spawnMenuBinding", "Lru/mrlargha/commonui/databinding/SpawnSelectorBinding;", "spawnMenuAdapter", "Lru/mrlargha/commonui/elements/authorization/presentation/adapter/SpawnMenuAdapter;", "selectedLocation", "Ljava/lang/Integer;", "videoBinding", "Lru/mrlargha/commonui/databinding/BackgroundVideoBinding;", "notifier", "Lru/mrlargha/commonui/core/IBackendNotifier;", "addSpawns", "", "data", "", "setVisible", "visible", "", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class SpawnMenu implements InterfaceController {
     private final IBackendNotifier notifier;
     private Integer selectedLocation;
@@ -60,28 +58,27 @@ public final class SpawnMenu implements InterfaceController {
         RecyclerView recyclerView = bind.spawnSelectorRc;
         recyclerView.setAdapter(spawnMenuAdapter);
         recyclerView.setLayoutManager(new LinearLayoutManager(targetActivity, 1, false));
-        spawnMenuAdapter.selectedSpawnListener(new SpawnMenuAdapter.SelectedSpawnListener() { // from class: ru.mrlargha.commonui.elements.authorization.presentation.screen.SpawnMenu.2
-            @Override // ru.mrlargha.commonui.elements.authorization.presentation.adapter.SpawnMenuAdapter.SelectedSpawnListener
+        spawnMenuAdapter.selectedSpawnListener(new SpawnMenuAdapter.SelectedSpawnListener() {
+            @Override
             public void selectedSpawnListener(int i2) {
                 SpawnMenu.this.selectedLocation = Integer.valueOf(i2);
                 SpawnMenu.this.spawnMenuBinding.spawnSelectorStartGameButton.setBackgroundResource(R.drawable.authorization_border_red);
             }
         });
-        bind.spawnSelectorStartGameButton.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.authorization.presentation.screen.SpawnMenu$$ExternalSyntheticLambda0
-            @Override // android.view.View.OnClickListener
+        bind.spawnSelectorStartGameButton.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 SpawnMenu.lambda$1$0(SpawnMenu.this, targetActivity, i, view);
             }
         });
     }
 
-    @Override // ru.mrlargha.commonui.elements.authorization.presentation.InterfaceController
-    public /* bridge */ void onRemovedFromAuthorizationFlow() {
+    @Override
+    public void onRemovedFromAuthorizationFlow() {
         super.onRemovedFromAuthorizationFlow();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void lambda$1$0(SpawnMenu spawnMenu, Activity activity, int i, View view) {
+    static final void lambda$1$0(SpawnMenu spawnMenu, Activity activity, int i, View view) {
         Integer num = spawnMenu.selectedLocation;
         if (num != null) {
             num.intValue();
@@ -109,7 +106,7 @@ public final class SpawnMenu implements InterfaceController {
         }
     }
 
-    @Override // ru.mrlargha.commonui.elements.authorization.presentation.InterfaceController
+    @Override
     public void setVisible(boolean z) {
         this.spawnMenuBinding.spawnSelector.setVisibility(z ? 0 : 8);
     }

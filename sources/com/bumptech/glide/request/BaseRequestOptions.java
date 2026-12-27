@@ -32,7 +32,6 @@ import com.bumptech.glide.util.CachedHashCodeArrayMap;
 import com.bumptech.glide.util.Preconditions;
 import com.bumptech.glide.util.Util;
 import java.util.Map;
-/* loaded from: classes4.dex */
 public abstract class BaseRequestOptions<T extends BaseRequestOptions<T>> implements Cloneable {
     private static final int DISK_CACHE_STRATEGY = 4;
     private static final int ERROR_ID = 32;
@@ -92,7 +91,7 @@ public abstract class BaseRequestOptions<T extends BaseRequestOptions<T>> implem
 
     public T sizeMultiplier(float f) {
         if (this.isAutoCloneEnabled) {
-            return (T) mo9540clone().sizeMultiplier(f);
+            return (T) mo9541clone().sizeMultiplier(f);
         }
         if (f < 0.0f || f > 1.0f) {
             throw new IllegalArgumentException("sizeMultiplier must be between 0 and 1");
@@ -104,7 +103,7 @@ public abstract class BaseRequestOptions<T extends BaseRequestOptions<T>> implem
 
     public T useUnlimitedSourceGeneratorsPool(boolean z) {
         if (this.isAutoCloneEnabled) {
-            return (T) mo9540clone().useUnlimitedSourceGeneratorsPool(z);
+            return (T) mo9541clone().useUnlimitedSourceGeneratorsPool(z);
         }
         this.useUnlimitedSourceGeneratorsPool = z;
         this.fields |= 262144;
@@ -113,7 +112,7 @@ public abstract class BaseRequestOptions<T extends BaseRequestOptions<T>> implem
 
     public T useAnimationPool(boolean z) {
         if (this.isAutoCloneEnabled) {
-            return (T) mo9540clone().useAnimationPool(z);
+            return (T) mo9541clone().useAnimationPool(z);
         }
         this.useAnimationPool = z;
         this.fields |= 1048576;
@@ -122,7 +121,7 @@ public abstract class BaseRequestOptions<T extends BaseRequestOptions<T>> implem
 
     public T onlyRetrieveFromCache(boolean z) {
         if (this.isAutoCloneEnabled) {
-            return (T) mo9540clone().onlyRetrieveFromCache(z);
+            return (T) mo9541clone().onlyRetrieveFromCache(z);
         }
         this.onlyRetrieveFromCache = z;
         this.fields |= 524288;
@@ -131,7 +130,7 @@ public abstract class BaseRequestOptions<T extends BaseRequestOptions<T>> implem
 
     public T diskCacheStrategy(DiskCacheStrategy diskCacheStrategy) {
         if (this.isAutoCloneEnabled) {
-            return (T) mo9540clone().diskCacheStrategy(diskCacheStrategy);
+            return (T) mo9541clone().diskCacheStrategy(diskCacheStrategy);
         }
         this.diskCacheStrategy = (DiskCacheStrategy) Preconditions.checkNotNull(diskCacheStrategy);
         this.fields |= 4;
@@ -140,7 +139,7 @@ public abstract class BaseRequestOptions<T extends BaseRequestOptions<T>> implem
 
     public T priority(Priority priority) {
         if (this.isAutoCloneEnabled) {
-            return (T) mo9540clone().priority(priority);
+            return (T) mo9541clone().priority(priority);
         }
         this.priority = (Priority) Preconditions.checkNotNull(priority);
         this.fields |= 8;
@@ -149,7 +148,7 @@ public abstract class BaseRequestOptions<T extends BaseRequestOptions<T>> implem
 
     public T placeholder(Drawable drawable) {
         if (this.isAutoCloneEnabled) {
-            return (T) mo9540clone().placeholder(drawable);
+            return (T) mo9541clone().placeholder(drawable);
         }
         this.placeholderDrawable = drawable;
         this.placeholderId = 0;
@@ -159,7 +158,7 @@ public abstract class BaseRequestOptions<T extends BaseRequestOptions<T>> implem
 
     public T placeholder(int i) {
         if (this.isAutoCloneEnabled) {
-            return (T) mo9540clone().placeholder(i);
+            return (T) mo9541clone().placeholder(i);
         }
         this.placeholderId = i;
         this.placeholderDrawable = null;
@@ -169,7 +168,7 @@ public abstract class BaseRequestOptions<T extends BaseRequestOptions<T>> implem
 
     public T fallback(Drawable drawable) {
         if (this.isAutoCloneEnabled) {
-            return (T) mo9540clone().fallback(drawable);
+            return (T) mo9541clone().fallback(drawable);
         }
         this.fallbackDrawable = drawable;
         this.fallbackId = 0;
@@ -179,7 +178,7 @@ public abstract class BaseRequestOptions<T extends BaseRequestOptions<T>> implem
 
     public T fallback(int i) {
         if (this.isAutoCloneEnabled) {
-            return (T) mo9540clone().fallback(i);
+            return (T) mo9541clone().fallback(i);
         }
         this.fallbackId = i;
         this.fallbackDrawable = null;
@@ -189,7 +188,7 @@ public abstract class BaseRequestOptions<T extends BaseRequestOptions<T>> implem
 
     public T error(Drawable drawable) {
         if (this.isAutoCloneEnabled) {
-            return (T) mo9540clone().error(drawable);
+            return (T) mo9541clone().error(drawable);
         }
         this.errorPlaceholder = drawable;
         this.errorId = 0;
@@ -199,7 +198,7 @@ public abstract class BaseRequestOptions<T extends BaseRequestOptions<T>> implem
 
     public T error(int i) {
         if (this.isAutoCloneEnabled) {
-            return (T) mo9540clone().error(i);
+            return (T) mo9541clone().error(i);
         }
         this.errorId = i;
         this.errorPlaceholder = null;
@@ -209,7 +208,7 @@ public abstract class BaseRequestOptions<T extends BaseRequestOptions<T>> implem
 
     public T theme(Resources.Theme theme) {
         if (this.isAutoCloneEnabled) {
-            return (T) mo9540clone().theme(theme);
+            return (T) mo9541clone().theme(theme);
         }
         this.theme = theme;
         int i = this.fields;
@@ -223,7 +222,7 @@ public abstract class BaseRequestOptions<T extends BaseRequestOptions<T>> implem
 
     public T skipMemoryCache(boolean z) {
         if (this.isAutoCloneEnabled) {
-            return (T) mo9540clone().skipMemoryCache(true);
+            return (T) mo9541clone().skipMemoryCache(true);
         }
         this.isCacheable = !z;
         this.fields |= 256;
@@ -232,7 +231,7 @@ public abstract class BaseRequestOptions<T extends BaseRequestOptions<T>> implem
 
     public T override(int i, int i2) {
         if (this.isAutoCloneEnabled) {
-            return (T) mo9540clone().override(i, i2);
+            return (T) mo9541clone().override(i, i2);
         }
         this.overrideWidth = i;
         this.overrideHeight = i2;
@@ -246,16 +245,15 @@ public abstract class BaseRequestOptions<T extends BaseRequestOptions<T>> implem
 
     public T signature(Key key) {
         if (this.isAutoCloneEnabled) {
-            return (T) mo9540clone().signature(key);
+            return (T) mo9541clone().signature(key);
         }
         this.signature = (Key) Preconditions.checkNotNull(key);
         this.fields |= 1024;
         return selfOrThrowIfLocked();
     }
 
-    @Override // 
-    /* renamed from: clone */
-    public T mo9540clone() {
+    @Override
+    public T mo9541clone() {
         try {
             T t = (T) super.clone();
             Options options = new Options();
@@ -274,7 +272,7 @@ public abstract class BaseRequestOptions<T extends BaseRequestOptions<T>> implem
 
     public <Y> T set(Option<Y> option, Y y) {
         if (this.isAutoCloneEnabled) {
-            return (T) mo9540clone().set(option, y);
+            return (T) mo9541clone().set(option, y);
         }
         Preconditions.checkNotNull(option);
         Preconditions.checkNotNull(y);
@@ -284,7 +282,7 @@ public abstract class BaseRequestOptions<T extends BaseRequestOptions<T>> implem
 
     T removeOption(Option<?> option) {
         if (this.isAutoCloneEnabled) {
-            return (T) mo9540clone().removeOption(option);
+            return (T) mo9541clone().removeOption(option);
         }
         this.options.remove(option);
         return selfOrThrowIfLocked();
@@ -292,7 +290,7 @@ public abstract class BaseRequestOptions<T extends BaseRequestOptions<T>> implem
 
     public T decode(Class<?> cls) {
         if (this.isAutoCloneEnabled) {
-            return (T) mo9540clone().decode(cls);
+            return (T) mo9541clone().decode(cls);
         }
         this.resourceClass = (Class) Preconditions.checkNotNull(cls);
         this.fields |= 4096;
@@ -374,7 +372,7 @@ public abstract class BaseRequestOptions<T extends BaseRequestOptions<T>> implem
 
     final T optionalTransform(DownsampleStrategy downsampleStrategy, Transformation<Bitmap> transformation) {
         if (this.isAutoCloneEnabled) {
-            return (T) mo9540clone().optionalTransform(downsampleStrategy, transformation);
+            return (T) mo9541clone().optionalTransform(downsampleStrategy, transformation);
         }
         downsample(downsampleStrategy);
         return transform(transformation, false);
@@ -382,7 +380,7 @@ public abstract class BaseRequestOptions<T extends BaseRequestOptions<T>> implem
 
     final T transform(DownsampleStrategy downsampleStrategy, Transformation<Bitmap> transformation) {
         if (this.isAutoCloneEnabled) {
-            return (T) mo9540clone().transform(downsampleStrategy, transformation);
+            return (T) mo9541clone().transform(downsampleStrategy, transformation);
         }
         downsample(downsampleStrategy);
         return transform(transformation);
@@ -430,10 +428,9 @@ public abstract class BaseRequestOptions<T extends BaseRequestOptions<T>> implem
         return transform(transformation, false);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     T transform(Transformation<Bitmap> transformation, boolean z) {
         if (this.isAutoCloneEnabled) {
-            return (T) mo9540clone().transform(transformation, z);
+            return (T) mo9541clone().transform(transformation, z);
         }
         DrawableTransformation drawableTransformation = new DrawableTransformation(transformation, z);
         transform(Bitmap.class, transformation, z);
@@ -449,7 +446,7 @@ public abstract class BaseRequestOptions<T extends BaseRequestOptions<T>> implem
 
     <Y> T transform(Class<Y> cls, Transformation<Y> transformation, boolean z) {
         if (this.isAutoCloneEnabled) {
-            return (T) mo9540clone().transform(cls, transformation, z);
+            return (T) mo9541clone().transform(cls, transformation, z);
         }
         Preconditions.checkNotNull(cls);
         Preconditions.checkNotNull(transformation);
@@ -471,7 +468,7 @@ public abstract class BaseRequestOptions<T extends BaseRequestOptions<T>> implem
 
     public T dontTransform() {
         if (this.isAutoCloneEnabled) {
-            return (T) mo9540clone().dontTransform();
+            return (T) mo9541clone().dontTransform();
         }
         this.transformations.clear();
         int i = this.fields;
@@ -488,7 +485,7 @@ public abstract class BaseRequestOptions<T extends BaseRequestOptions<T>> implem
 
     public T apply(BaseRequestOptions<?> baseRequestOptions) {
         if (this.isAutoCloneEnabled) {
-            return (T) mo9540clone().apply(baseRequestOptions);
+            return (T) mo9541clone().apply(baseRequestOptions);
         }
         if (isSet(baseRequestOptions.fields, 2)) {
             this.sizeMultiplier = baseRequestOptions.sizeMultiplier;
@@ -604,16 +601,14 @@ public abstract class BaseRequestOptions<T extends BaseRequestOptions<T>> implem
         return lock();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final T selfOrThrowIfLocked() {
+    protected final T selfOrThrowIfLocked() {
         if (this.isLocked) {
             throw new IllegalStateException("You cannot modify locked T, consider clone()");
         }
         return self();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final boolean isAutoCloneEnabled() {
+    protected final boolean isAutoCloneEnabled() {
         return this.isAutoCloneEnabled;
     }
 
@@ -705,8 +700,7 @@ public abstract class BaseRequestOptions<T extends BaseRequestOptions<T>> implem
         return this.sizeMultiplier;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean isScaleOnlyOrNoTransform() {
+    boolean isScaleOnlyOrNoTransform() {
         return this.isScaleOnlyOrNoTransform;
     }
 

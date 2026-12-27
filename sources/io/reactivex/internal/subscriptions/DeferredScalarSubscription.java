@@ -1,7 +1,6 @@
 package io.reactivex.internal.subscriptions;
 
 import org.reactivestreams.Subscriber;
-/* loaded from: classes5.dex */
 public class DeferredScalarSubscription<T> extends BasicIntQueueSubscription<T> {
     static final int CANCELLED = 4;
     static final int FUSED_CONSUMED = 32;
@@ -19,7 +18,7 @@ public class DeferredScalarSubscription<T> extends BasicIntQueueSubscription<T> 
         this.downstream = subscriber;
     }
 
-    @Override // org.reactivestreams.Subscription
+    @Override
     public final void request(long j) {
         T t;
         if (SubscriptionHelper.validate(j)) {
@@ -80,7 +79,7 @@ public class DeferredScalarSubscription<T> extends BasicIntQueueSubscription<T> 
         }
     }
 
-    @Override // io.reactivex.internal.fuseable.QueueFuseable
+    @Override
     public final int requestFusion(int i) {
         if ((i & 2) != 0) {
             lazySet(8);
@@ -89,7 +88,7 @@ public class DeferredScalarSubscription<T> extends BasicIntQueueSubscription<T> 
         return 0;
     }
 
-    @Override // io.reactivex.internal.fuseable.SimpleQueue
+    @Override
     public final T poll() {
         if (get() == 16) {
             lazySet(32);
@@ -100,12 +99,12 @@ public class DeferredScalarSubscription<T> extends BasicIntQueueSubscription<T> 
         return null;
     }
 
-    @Override // io.reactivex.internal.fuseable.SimpleQueue
+    @Override
     public final boolean isEmpty() {
         return get() != 16;
     }
 
-    @Override // io.reactivex.internal.fuseable.SimpleQueue
+    @Override
     public final void clear() {
         lazySet(32);
         this.value = null;

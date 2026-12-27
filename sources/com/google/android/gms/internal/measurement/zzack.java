@@ -2,27 +2,24 @@ package com.google.android.gms.internal.measurement;
 
 import java.util.NoSuchElementException;
 import java.util.Objects;
-/* compiled from: com.google.android.gms:play-services-measurement-base@@23.2.0 */
-/* loaded from: classes4.dex */
 final class zzack extends zzacl {
-    final /* synthetic */ zzacr zza;
+    final zzacr zza;
     private int zzb;
     private final int zzc;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzack(zzacr zzacrVar) {
+    zzack(zzacr zzacrVar) {
         Objects.requireNonNull(zzacrVar);
         this.zza = zzacrVar;
         this.zzb = 0;
         this.zzc = zzacrVar.zzb();
     }
 
-    @Override // java.util.Iterator
+    @Override
     public final boolean hasNext() {
         return this.zzb < this.zzc;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzacn
+    @Override
     public final byte zza() {
         int i = this.zzb;
         if (i >= this.zzc) {

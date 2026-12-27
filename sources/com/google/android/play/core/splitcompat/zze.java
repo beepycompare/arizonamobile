@@ -9,8 +9,6 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-/* compiled from: com.google.android.play:feature-delivery@@2.1.0 */
-/* loaded from: classes4.dex */
 public final class zze {
     private final long zza;
     private final Context zzb;
@@ -139,8 +137,7 @@ public final class zze {
         return zzq(zzt(), zzx(str));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final List zzh() throws IOException {
+    final List zzh() throws IOException {
         ArrayList arrayList = new ArrayList();
         File[] listFiles = zzr().listFiles();
         if (listFiles != null) {
@@ -153,8 +150,7 @@ public final class zze {
         return arrayList;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final Set zzi(String str) throws IOException {
+    final Set zzi(String str) throws IOException {
         HashSet hashSet = new HashSet();
         File[] listFiles = zzs(str).listFiles();
         if (listFiles != null) {
@@ -167,8 +163,7 @@ public final class zze {
         return hashSet;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final Set zzj() throws IOException {
+    final Set zzj() throws IOException {
         String name;
         File zzt = zzt();
         HashSet hashSet = new HashSet();
@@ -197,13 +192,11 @@ public final class zze {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zzn(String str) throws IOException {
+    final void zzn(String str) throws IOException {
         zzl(zzs(str));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zzo(File file) throws IOException {
+    final void zzo(File file) throws IOException {
         if (file.getParentFile().getParentFile().equals(zzr())) {
             zzl(file);
             return;

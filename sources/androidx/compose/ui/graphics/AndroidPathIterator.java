@@ -6,23 +6,18 @@ import androidx.constraintlayout.core.motion.utils.TypedValues;
 import androidx.graphics.path.PathIterator;
 import kotlin.Metadata;
 import kotlin.NoWhenBranchMatchedException;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: AndroidPathIterator.android.kt */
 @Metadata(d1 = {"\u0000F\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0007\n\u0002\b\t\n\u0002\u0010\u0014\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\b\u0002\u0018\u00002\u00020\u0001B\u001f\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007¢\u0006\u0004\b\b\u0010\tJ\u0010\u0010\u0014\u001a\u00020\u00152\u0006\u0010\u0016\u001a\u00020\u0017H\u0016J\t\u0010\u0018\u001a\u00020\u0017H\u0096\u0002J\u0018\u0010\u0019\u001a\u00020\u001a2\u0006\u0010\u001b\u001a\u00020\u00112\u0006\u0010\u001c\u001a\u00020\u0015H\u0016J\t\u0010\u0019\u001a\u00020\u001dH\u0096\u0002R\u0014\u0010\u0002\u001a\u00020\u0003X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u0014\u0010\u0004\u001a\u00020\u0005X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u0014\u0010\u0006\u001a\u00020\u0007X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000fR\u000e\u0010\u0010\u001a\u00020\u0011X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0013X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u001e"}, d2 = {"Landroidx/compose/ui/graphics/AndroidPathIterator;", "Landroidx/compose/ui/graphics/PathIterator;", "path", "Landroidx/compose/ui/graphics/Path;", "conicEvaluation", "Landroidx/compose/ui/graphics/PathIterator$ConicEvaluation;", "tolerance", "", "<init>", "(Landroidx/compose/ui/graphics/Path;Landroidx/compose/ui/graphics/PathIterator$ConicEvaluation;F)V", "getPath", "()Landroidx/compose/ui/graphics/Path;", "getConicEvaluation", "()Landroidx/compose/ui/graphics/PathIterator$ConicEvaluation;", "getTolerance", "()F", "segmentPoints", "", "implementation", "Landroidx/graphics/path/PathIterator;", "calculateSize", "", "includeConvertedConics", "", "hasNext", "next", "Landroidx/compose/ui/graphics/PathSegment$Type;", "outPoints", TypedValues.CycleType.S_WAVE_OFFSET, "Landroidx/compose/ui/graphics/PathSegment;", "ui-graphics"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
-public final class AndroidPathIterator implements PathIterator {
+final class AndroidPathIterator implements PathIterator {
     private final PathIterator.ConicEvaluation conicEvaluation;
     private final androidx.graphics.path.PathIterator implementation;
     private final Path path;
     private final float[] segmentPoints = new float[8];
     private final float tolerance;
 
-    /* compiled from: AndroidPathIterator.android.kt */
     @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes2.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
-        public static final /* synthetic */ int[] $EnumSwitchMapping$1;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
+        public static final int[] $EnumSwitchMapping$1;
 
         static {
             int[] iArr = new int[PathIterator.ConicEvaluation.values().length];
@@ -60,7 +55,7 @@ public final class AndroidPathIterator implements PathIterator {
         }
     }
 
-    @Override // java.util.Iterator
+    @Override
     public void remove() {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
@@ -87,75 +82,48 @@ public final class AndroidPathIterator implements PathIterator {
         throw new UnsupportedOperationException("Unable to obtain android.graphics.Path");
     }
 
-    @Override // androidx.compose.ui.graphics.PathIterator
+    @Override
     public Path getPath() {
         return this.path;
     }
 
-    @Override // androidx.compose.ui.graphics.PathIterator
+    @Override
     public PathIterator.ConicEvaluation getConicEvaluation() {
         return this.conicEvaluation;
     }
 
-    @Override // androidx.compose.ui.graphics.PathIterator
+    @Override
     public float getTolerance() {
         return this.tolerance;
     }
 
-    @Override // androidx.compose.ui.graphics.PathIterator
+    @Override
     public int calculateSize(boolean z) {
         return this.implementation.calculateSize(z);
     }
 
-    @Override // androidx.compose.ui.graphics.PathIterator, java.util.Iterator
+    @Override
     public boolean hasNext() {
         return this.implementation.hasNext();
     }
 
-    @Override // androidx.compose.ui.graphics.PathIterator
+    @Override
     public PathSegment.Type next(float[] fArr, int i) {
         PathSegment.Type pathSegmentType;
         pathSegmentType = AndroidPathIterator_androidKt.toPathSegmentType(this.implementation.next(fArr, i));
         return pathSegmentType;
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    /* JADX WARN: Code restructure failed: missing block: B:6:0x000c, code lost:
-        r10 = androidx.compose.ui.graphics.AndroidPathIterator_androidKt.toPathSegmentType(r10.implementation.next(r0, 0));
-     */
-    /* JADX WARN: Removed duplicated region for block: B:31:0x00c3  */
-    /* JADX WARN: Removed duplicated region for block: B:32:0x00c6  */
-    @Override // java.util.Iterator
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public PathSegment next() {
-        PathSegment.Type pathSegmentType;
-        float[] fArr;
-        float[] fArr2;
-        float[] fArr3 = this.segmentPoints;
-        if (fArr3.length >= 8 && pathSegmentType != PathSegment.Type.Done) {
-            if (pathSegmentType == PathSegment.Type.Close) {
-                return PathSegmentKt.getCloseSegment();
-            }
-            int i = WhenMappings.$EnumSwitchMapping$1[pathSegmentType.ordinal()];
-            if (i == 1) {
-                fArr = new float[]{fArr3[0], fArr3[1]};
-            } else if (i == 2) {
-                fArr = new float[]{fArr3[0], fArr3[1], fArr3[2], fArr3[3]};
-            } else if (i == 3) {
-                fArr = new float[]{fArr3[0], fArr3[1], fArr3[2], fArr3[3], fArr3[4], fArr3[5]};
-            } else if (i == 4) {
-                fArr = new float[]{fArr3[0], fArr3[1], fArr3[2], fArr3[3], fArr3[4], fArr3[5]};
-            } else if (i != 5) {
-                fArr2 = new float[0];
-                return new PathSegment(pathSegmentType, fArr2, pathSegmentType != PathSegment.Type.Conic ? fArr3[6] : 0.0f);
-            } else {
-                fArr = new float[]{fArr3[0], fArr3[1], fArr3[2], fArr3[3], fArr3[4], fArr3[5], fArr3[6], fArr3[7]};
-            }
-            fArr2 = fArr;
-            return new PathSegment(pathSegmentType, fArr2, pathSegmentType != PathSegment.Type.Conic ? fArr3[6] : 0.0f);
-        }
-        return PathSegmentKt.getDoneSegment();
+    public androidx.compose.ui.graphics.PathSegment next() {
+        /*
+            Method dump skipped, instructions count: 203
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.ui.graphics.AndroidPathIterator.next():androidx.compose.ui.graphics.PathSegment");
     }
 }

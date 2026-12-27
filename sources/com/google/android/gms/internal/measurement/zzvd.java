@@ -1,12 +1,9 @@
 package com.google.android.gms.internal.measurement;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 final class zzvd extends zzve {
     private final zzafc zza;
     private final zzadf zzb;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzvd(zzafc zzafcVar, zzadf zzadfVar) {
+    zzvd(zzafc zzafcVar, zzadf zzadfVar) {
         this.zza = zzafcVar;
         if (zzadfVar == null) {
             throw new NullPointerException("Null extensionRegistryLite");
@@ -44,17 +41,17 @@ final class zzvd extends zzve {
         return sb.toString();
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzve, com.google.android.gms.internal.measurement.zztv
-    public final /* synthetic */ Object zza() {
+    @Override
+    public final Object zza() {
         return this.zza;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzve
+    @Override
     public final zzafc zzb() {
         return this.zza;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzve
+    @Override
     public final zzadf zzc() {
         return this.zzb;
     }

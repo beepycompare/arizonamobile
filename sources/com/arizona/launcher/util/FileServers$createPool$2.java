@@ -5,16 +5,13 @@ import kotlin.Metadata;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.FunctionReferenceImpl;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: FileServers.kt */
 @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes3.dex */
-final /* synthetic */ class FileServers$createPool$2 extends FunctionReferenceImpl implements Function1<String, Boolean> {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public FileServers$createPool$2(Object obj) {
+final class FileServers$createPool$2 extends FunctionReferenceImpl implements Function1<String, Boolean> {
+    FileServers$createPool$2(Object obj) {
         super(1, obj, FirebaseConfigHelper.class, "isServiceAvailable", "isServiceAvailable(Ljava/lang/String;)Z", 0);
     }
 
-    @Override // kotlin.jvm.functions.Function1
+    @Override
     public final Boolean invoke(String p0) {
         Intrinsics.checkNotNullParameter(p0, "p0");
         return Boolean.valueOf(((FirebaseConfigHelper) this.receiver).isServiceAvailable(p0));

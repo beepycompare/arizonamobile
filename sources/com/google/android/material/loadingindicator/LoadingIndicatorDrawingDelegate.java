@@ -12,39 +12,26 @@ import androidx.graphics.shapes.Shapes_androidKt;
 import com.google.android.material.color.MaterialColors;
 import com.google.android.material.math.MathUtils;
 import com.google.android.material.shape.MaterialShapes;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public class LoadingIndicatorDrawingDelegate {
+class LoadingIndicatorDrawingDelegate {
     private static final Morph[] INDETERMINATE_MORPH_SEQUENCE;
     private static final RoundedPolygon[] INDETERMINATE_SHAPES;
     final Path indicatorPath = new Path();
     final Matrix indicatorPathTransform = new Matrix();
     LoadingIndicatorSpec specs;
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    /* loaded from: classes4.dex */
-    public static class IndicatorState {
-        int color;
-        float morphFraction;
-        float rotationDegree;
-    }
-
     public LoadingIndicatorDrawingDelegate(LoadingIndicatorSpec loadingIndicatorSpec) {
         this.specs = loadingIndicatorSpec;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getPreferredWidth() {
+    int getPreferredWidth() {
         return Math.max(this.specs.containerHeight, this.specs.indicatorSize);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getPreferredHeight() {
+    int getPreferredHeight() {
         return Math.max(this.specs.containerWidth, this.specs.indicatorSize);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void adjustCanvas(Canvas canvas, Rect rect) {
+    void adjustCanvas(Canvas canvas, Rect rect) {
         canvas.translate(rect.centerX(), rect.centerY());
         if (this.specs.scaleToFit) {
             float min = Math.min(rect.width() / getPreferredWidth(), rect.height() / getPreferredHeight());
@@ -54,16 +41,14 @@ public class LoadingIndicatorDrawingDelegate {
         canvas.rotate(-90.0f);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void drawContainer(Canvas canvas, Paint paint, int i, int i2) {
+    void drawContainer(Canvas canvas, Paint paint, int i, int i2) {
         float min = Math.min(this.specs.containerWidth, this.specs.containerHeight) / 2.0f;
         paint.setColor(MaterialColors.compositeARGBWithAlpha(i, i2));
         paint.setStyle(Paint.Style.FILL);
         canvas.drawRoundRect(new RectF((-this.specs.containerWidth) / 2.0f, (-this.specs.containerHeight) / 2.0f, this.specs.containerWidth / 2.0f, this.specs.containerHeight / 2.0f), min, min, paint);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void drawIndicator(Canvas canvas, Paint paint, IndicatorState indicatorState, int i) {
+    void drawIndicator(Canvas canvas, Paint paint, IndicatorState indicatorState, int i) {
         paint.setColor(MaterialColors.compositeARGBWithAlpha(indicatorState.color, i));
         paint.setStyle(Paint.Style.FILL);
         canvas.save();
@@ -92,6 +77,15 @@ public class LoadingIndicatorDrawingDelegate {
             int i2 = i + 1;
             INDETERMINATE_MORPH_SEQUENCE[i] = new Morph(roundedPolygonArr2[i], roundedPolygonArr2[i2 % roundedPolygonArr2.length]);
             i = i2;
+        }
+    }
+
+    protected static class IndicatorState {
+        int color;
+        float morphFraction;
+        float rotationDegree;
+
+        protected IndicatorState() {
         }
     }
 }

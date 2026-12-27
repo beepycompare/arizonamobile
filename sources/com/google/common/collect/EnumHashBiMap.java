@@ -12,69 +12,65 @@ import java.util.Objects;
 import java.util.Set;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class EnumHashBiMap<K extends Enum<K>, V> extends AbstractBiMap<K, V> {
     private static final long serialVersionUID = 0;
     transient Class<K> keyTypeOrObjectUnderJ2cl;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.collect.AbstractBiMap
-    /* bridge */ /* synthetic */ Object checkKey(Object key) {
+    @Override
+    Object checkKey(Object key) {
         return checkKey((EnumHashBiMap<K, V>) ((Enum) key));
     }
 
-    @Override // com.google.common.collect.AbstractBiMap, com.google.common.collect.ForwardingMap, java.util.Map
-    public /* bridge */ /* synthetic */ void clear() {
+    @Override
+    public void clear() {
         super.clear();
     }
 
-    @Override // com.google.common.collect.AbstractBiMap, com.google.common.collect.ForwardingMap, java.util.Map
-    public /* bridge */ /* synthetic */ boolean containsValue(@CheckForNull Object value) {
+    @Override
+    public boolean containsValue(@CheckForNull Object value) {
         return super.containsValue(value);
     }
 
-    @Override // com.google.common.collect.AbstractBiMap, com.google.common.collect.ForwardingMap, java.util.Map
-    public /* bridge */ /* synthetic */ Set entrySet() {
+    @Override
+    public Set entrySet() {
         return super.entrySet();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.collect.AbstractBiMap, com.google.common.collect.BiMap
+    @Override
     @CheckForNull
-    public /* bridge */ /* synthetic */ Object forcePut(Object key, @ParametricNullness Object value) {
+    public Object forcePut(Object key, @ParametricNullness Object value) {
         return forcePut((EnumHashBiMap<K, V>) ((Enum) key), (Enum) value);
     }
 
-    @Override // com.google.common.collect.AbstractBiMap, com.google.common.collect.BiMap
-    public /* bridge */ /* synthetic */ BiMap inverse() {
+    @Override
+    public BiMap inverse() {
         return super.inverse();
     }
 
-    @Override // com.google.common.collect.AbstractBiMap, com.google.common.collect.ForwardingMap, java.util.Map
-    public /* bridge */ /* synthetic */ Set keySet() {
+    @Override
+    public Set keySet() {
         return super.keySet();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.collect.AbstractBiMap, com.google.common.collect.ForwardingMap, java.util.Map, com.google.common.collect.BiMap
+    @Override
     @CheckForNull
-    public /* bridge */ /* synthetic */ Object put(Object key, @ParametricNullness Object value) {
+    public Object put(Object key, @ParametricNullness Object value) {
         return put((EnumHashBiMap<K, V>) ((Enum) key), (Enum) value);
     }
 
-    @Override // com.google.common.collect.AbstractBiMap, com.google.common.collect.ForwardingMap, java.util.Map, com.google.common.collect.BiMap
-    public /* bridge */ /* synthetic */ void putAll(Map map) {
+    @Override
+    public void putAll(Map map) {
         super.putAll(map);
     }
 
-    @Override // com.google.common.collect.AbstractBiMap, com.google.common.collect.ForwardingMap, java.util.Map
+    @Override
     @CheckForNull
-    public /* bridge */ /* synthetic */ Object remove(@CheckForNull Object key) {
+    public Object remove(@CheckForNull Object key) {
         return super.remove(key);
     }
 
-    @Override // com.google.common.collect.AbstractBiMap, com.google.common.collect.ForwardingMap, java.util.Map, com.google.common.collect.BiMap
-    public /* bridge */ /* synthetic */ Set values() {
+    @Override
+    public Set values() {
         return super.values();
     }
 

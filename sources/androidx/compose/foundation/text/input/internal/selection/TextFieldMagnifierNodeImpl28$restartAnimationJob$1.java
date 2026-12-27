@@ -22,36 +22,31 @@ import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.flow.Flow;
 import kotlinx.coroutines.flow.FlowCollector;
 import ru.mrlargha.commonui.elements.hud.presentation.view.RodinaTrainSpeedGaugeView;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: AndroidTextFieldMagnifier.android.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 1, 0}, xi = 48)
 @DebugMetadata(c = "androidx.compose.foundation.text.input.internal.selection.TextFieldMagnifierNodeImpl28$restartAnimationJob$1", f = "AndroidTextFieldMagnifier.android.kt", i = {}, l = {144}, m = "invokeSuspend", n = {}, s = {}, v = 1)
-/* loaded from: classes.dex */
-public final class TextFieldMagnifierNodeImpl28$restartAnimationJob$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-    private /* synthetic */ Object L$0;
+final class TextFieldMagnifierNodeImpl28$restartAnimationJob$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+    private Object L$0;
     int label;
-    final /* synthetic */ TextFieldMagnifierNodeImpl28 this$0;
+    final TextFieldMagnifierNodeImpl28 this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public TextFieldMagnifierNodeImpl28$restartAnimationJob$1(TextFieldMagnifierNodeImpl28 textFieldMagnifierNodeImpl28, Continuation<? super TextFieldMagnifierNodeImpl28$restartAnimationJob$1> continuation) {
+    TextFieldMagnifierNodeImpl28$restartAnimationJob$1(TextFieldMagnifierNodeImpl28 textFieldMagnifierNodeImpl28, Continuation<? super TextFieldMagnifierNodeImpl28$restartAnimationJob$1> continuation) {
         super(2, continuation);
         this.this$0 = textFieldMagnifierNodeImpl28;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         TextFieldMagnifierNodeImpl28$restartAnimationJob$1 textFieldMagnifierNodeImpl28$restartAnimationJob$1 = new TextFieldMagnifierNodeImpl28$restartAnimationJob$1(this.this$0, continuation);
         textFieldMagnifierNodeImpl28$restartAnimationJob$1.L$0 = obj;
         return textFieldMagnifierNodeImpl28$restartAnimationJob$1;
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
         return ((TextFieldMagnifierNodeImpl28$restartAnimationJob$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;
@@ -59,21 +54,20 @@ public final class TextFieldMagnifierNodeImpl28$restartAnimationJob$1 extends Su
             ResultKt.throwOnFailure(obj);
             final CoroutineScope coroutineScope = (CoroutineScope) this.L$0;
             final TextFieldMagnifierNodeImpl28 textFieldMagnifierNodeImpl28 = this.this$0;
-            Flow snapshotFlow = SnapshotStateKt.snapshotFlow(new Function0() { // from class: androidx.compose.foundation.text.input.internal.selection.TextFieldMagnifierNodeImpl28$restartAnimationJob$1$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function0
+            Flow snapshotFlow = SnapshotStateKt.snapshotFlow(new Function0() {
+                @Override
                 public final Object invoke() {
                     return TextFieldMagnifierNodeImpl28$restartAnimationJob$1.invokeSuspend$lambda$0(TextFieldMagnifierNodeImpl28.this);
                 }
             });
             final TextFieldMagnifierNodeImpl28 textFieldMagnifierNodeImpl282 = this.this$0;
             this.label = 1;
-            if (snapshotFlow.collect(new FlowCollector() { // from class: androidx.compose.foundation.text.input.internal.selection.TextFieldMagnifierNodeImpl28$restartAnimationJob$1.2
-                @Override // kotlinx.coroutines.flow.FlowCollector
-                public /* bridge */ /* synthetic */ Object emit(Object obj2, Continuation continuation) {
+            if (snapshotFlow.collect(new FlowCollector() {
+                @Override
+                public Object emit(Object obj2, Continuation continuation) {
                     return m1930emit3MmeM6k(((Offset) obj2).m5113unboximpl(), continuation);
                 }
 
-                /* renamed from: emit-3MmeM6k  reason: not valid java name */
                 public final Object m1930emit3MmeM6k(long j, Continuation<? super Unit> continuation) {
                     Animatable animatable;
                     Animatable animatable2;
@@ -91,35 +85,30 @@ public final class TextFieldMagnifierNodeImpl28$restartAnimationJob$1 extends Su
                     return snapTo == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? snapTo : Unit.INSTANCE;
                 }
 
-                /* JADX INFO: Access modifiers changed from: package-private */
-                /* compiled from: AndroidTextFieldMagnifier.android.kt */
                 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 1, 0}, xi = 48)
                 @DebugMetadata(c = "androidx.compose.foundation.text.input.internal.selection.TextFieldMagnifierNodeImpl28$restartAnimationJob$1$2$1", f = "AndroidTextFieldMagnifier.android.kt", i = {}, l = {RodinaTrainSpeedGaugeView.MAX_SPEED_KMH}, m = "invokeSuspend", n = {}, s = {}, v = 1)
-                /* renamed from: androidx.compose.foundation.text.input.internal.selection.TextFieldMagnifierNodeImpl28$restartAnimationJob$1$2$1  reason: invalid class name */
-                /* loaded from: classes.dex */
-                public static final class AnonymousClass1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-                    final /* synthetic */ long $targetValue;
+                static final class AnonymousClass1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+                    final long $targetValue;
                     int label;
-                    final /* synthetic */ TextFieldMagnifierNodeImpl28 this$0;
+                    final TextFieldMagnifierNodeImpl28 this$0;
 
-                    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
                     AnonymousClass1(TextFieldMagnifierNodeImpl28 textFieldMagnifierNodeImpl28, long j, Continuation<? super AnonymousClass1> continuation) {
                         super(2, continuation);
                         this.this$0 = textFieldMagnifierNodeImpl28;
                         this.$targetValue = j;
                     }
 
-                    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+                    @Override
                     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
                         return new AnonymousClass1(this.this$0, this.$targetValue, continuation);
                     }
 
-                    @Override // kotlin.jvm.functions.Function2
+                    @Override
                     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
                         return ((AnonymousClass1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
                     }
 
-                    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+                    @Override
                     public final Object invokeSuspend(Object obj) {
                         Animatable animatable;
                         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
@@ -150,8 +139,7 @@ public final class TextFieldMagnifierNodeImpl28$restartAnimationJob$1 extends Su
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Offset invokeSuspend$lambda$0(TextFieldMagnifierNodeImpl28 textFieldMagnifierNodeImpl28) {
+    static final Offset invokeSuspend$lambda$0(TextFieldMagnifierNodeImpl28 textFieldMagnifierNodeImpl28) {
         boolean z;
         TransformedTextFieldState transformedTextFieldState;
         TextFieldSelectionState textFieldSelectionState;

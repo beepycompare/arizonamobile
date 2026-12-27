@@ -1,9 +1,8 @@
 package io.appmetrica.analytics;
 
-import io.appmetrica.analytics.impl.C0305ho;
+import io.appmetrica.analytics.impl.C0306ho;
 import io.appmetrica.analytics.impl.Ce;
 import java.util.Currency;
-/* loaded from: classes5.dex */
 public class Revenue {
     public final Currency currency;
     public final String payload;
@@ -12,19 +11,16 @@ public class Revenue {
     public final Integer quantity;
     public final Receipt receipt;
 
-    /* loaded from: classes5.dex */
     public static class Builder {
-        private static final C0305ho g = new C0305ho(new Ce("revenue currency"));
-
-        /* renamed from: a  reason: collision with root package name */
-        final long f225a;
+        private static final C0306ho g = new C0306ho(new Ce("revenue currency"));
+        final long f224a;
         final Currency b;
         Integer c;
         String d;
         String e;
         Receipt f;
 
-        /* synthetic */ Builder(long j, Currency currency, int i) {
+        Builder(long j, Currency currency, int i) {
             this(j, currency);
         }
 
@@ -54,24 +50,20 @@ public class Revenue {
 
         private Builder(long j, Currency currency) {
             g.a(currency);
-            this.f225a = j;
+            this.f224a = j;
             this.b = currency;
         }
     }
 
-    /* loaded from: classes5.dex */
     public static class Receipt {
         public final String data;
         public final String signature;
 
-        /* loaded from: classes5.dex */
         public static class Builder {
-
-            /* renamed from: a  reason: collision with root package name */
-            private String f226a;
+            private String f225a;
             private String b;
 
-            /* synthetic */ Builder(int i) {
+            Builder(int i) {
                 this();
             }
 
@@ -80,7 +72,7 @@ public class Revenue {
             }
 
             public Builder withData(String str) {
-                this.f226a = str;
+                this.f225a = str;
                 return this;
             }
 
@@ -93,7 +85,7 @@ public class Revenue {
             }
         }
 
-        /* synthetic */ Receipt(Builder builder, int i) {
+        Receipt(Builder builder, int i) {
             this(builder);
         }
 
@@ -102,12 +94,12 @@ public class Revenue {
         }
 
         private Receipt(Builder builder) {
-            this.data = builder.f226a;
+            this.data = builder.f225a;
             this.signature = builder.b;
         }
     }
 
-    /* synthetic */ Revenue(Builder builder, int i) {
+    Revenue(Builder builder, int i) {
         this(builder);
     }
 
@@ -116,7 +108,7 @@ public class Revenue {
     }
 
     private Revenue(Builder builder) {
-        this.priceMicros = builder.f225a;
+        this.priceMicros = builder.f224a;
         this.currency = builder.b;
         this.quantity = builder.c;
         this.productID = builder.d;

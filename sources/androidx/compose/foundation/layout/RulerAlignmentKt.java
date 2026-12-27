@@ -13,26 +13,23 @@ import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function3;
 import kotlin.math.MathKt;
-/* compiled from: RulerAlignment.kt */
 @Metadata(d1 = {"\u0000\u0010\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u001a\u0012\u0010\u0000\u001a\u00020\u0001*\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003\u001a\u0012\u0010\u0004\u001a\u00020\u0001*\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003¨\u0006\u0005"}, d2 = {"fitInside", "Landroidx/compose/ui/Modifier;", "rulers", "Landroidx/compose/ui/layout/RectRulers;", "fitOutside", "foundation-layout"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class RulerAlignmentKt {
     public static final Modifier fitInside(Modifier modifier, final RectRulers rectRulers) {
-        return LayoutModifierKt.layout(modifier, new Function3() { // from class: androidx.compose.foundation.layout.RulerAlignmentKt$$ExternalSyntheticLambda4
-            @Override // kotlin.jvm.functions.Function3
+        return LayoutModifierKt.layout(modifier, new Function3() {
+            @Override
             public final Object invoke(Object obj, Object obj2, Object obj3) {
                 return RulerAlignmentKt.fitInside$lambda$0(RectRulers.this, (MeasureScope) obj, (Measurable) obj2, (Constraints) obj3);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final MeasureResult fitInside$lambda$0(final RectRulers rectRulers, MeasureScope measureScope, final Measurable measurable, Constraints constraints) {
+    static final MeasureResult fitInside$lambda$0(final RectRulers rectRulers, MeasureScope measureScope, final Measurable measurable, Constraints constraints) {
         if (Constraints.m8109getHasBoundedWidthimpl(constraints.m8119unboximpl()) && Constraints.m8108getHasBoundedHeightimpl(constraints.m8119unboximpl())) {
             final int m8113getMaxWidthimpl = Constraints.m8113getMaxWidthimpl(constraints.m8119unboximpl());
             final int m8112getMaxHeightimpl = Constraints.m8112getMaxHeightimpl(constraints.m8119unboximpl());
-            return MeasureScope.layout$default(measureScope, m8113getMaxWidthimpl, m8112getMaxHeightimpl, null, new Function1() { // from class: androidx.compose.foundation.layout.RulerAlignmentKt$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function1
+            return MeasureScope.layout$default(measureScope, m8113getMaxWidthimpl, m8112getMaxHeightimpl, null, new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     Unit fitInside$lambda$0$0;
                     fitInside$lambda$0$0 = RulerAlignmentKt.fitInside$lambda$0$0(RectRulers.this, m8113getMaxWidthimpl, m8112getMaxHeightimpl, measurable, (Placeable.PlacementScope) obj);
@@ -43,8 +40,8 @@ public final class RulerAlignmentKt {
         final Placeable mo6818measureBRTryo0 = measurable.mo6818measureBRTryo0(constraints.m8119unboximpl());
         final int width = mo6818measureBRTryo0.getWidth();
         final int height = mo6818measureBRTryo0.getHeight();
-        return MeasureScope.layout$default(measureScope, width, height, null, new Function1() { // from class: androidx.compose.foundation.layout.RulerAlignmentKt$$ExternalSyntheticLambda1
-            @Override // kotlin.jvm.functions.Function1
+        return MeasureScope.layout$default(measureScope, width, height, null, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 Unit fitInside$lambda$0$1;
                 fitInside$lambda$0$1 = RulerAlignmentKt.fitInside$lambda$0$1(RectRulers.this, width, height, mo6818measureBRTryo0, (Placeable.PlacementScope) obj);
@@ -53,7 +50,6 @@ public final class RulerAlignmentKt {
         }, 4, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit fitInside$lambda$0$0(RectRulers rectRulers, int i, int i2, Measurable measurable, Placeable.PlacementScope placementScope) {
         int roundToInt = MathKt.roundToInt(placementScope.current(rectRulers.getLeft(), 0.0f));
         if (roundToInt < 0) {
@@ -81,7 +77,6 @@ public final class RulerAlignmentKt {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit fitInside$lambda$0$1(RectRulers rectRulers, int i, int i2, Placeable placeable, Placeable.PlacementScope placementScope) {
         int roundToInt = MathKt.roundToInt(placementScope.current(rectRulers.getLeft(), 0.0f));
         if (roundToInt < 0) {
@@ -114,21 +109,20 @@ public final class RulerAlignmentKt {
     }
 
     public static final Modifier fitOutside(Modifier modifier, final RectRulers rectRulers) {
-        return LayoutModifierKt.layout(modifier, new Function3() { // from class: androidx.compose.foundation.layout.RulerAlignmentKt$$ExternalSyntheticLambda5
-            @Override // kotlin.jvm.functions.Function3
+        return LayoutModifierKt.layout(modifier, new Function3() {
+            @Override
             public final Object invoke(Object obj, Object obj2, Object obj3) {
                 return RulerAlignmentKt.fitOutside$lambda$0(RectRulers.this, (MeasureScope) obj, (Measurable) obj2, (Constraints) obj3);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final MeasureResult fitOutside$lambda$0(final RectRulers rectRulers, MeasureScope measureScope, final Measurable measurable, Constraints constraints) {
+    static final MeasureResult fitOutside$lambda$0(final RectRulers rectRulers, MeasureScope measureScope, final Measurable measurable, Constraints constraints) {
         if (Constraints.m8109getHasBoundedWidthimpl(constraints.m8119unboximpl()) && Constraints.m8108getHasBoundedHeightimpl(constraints.m8119unboximpl())) {
             final int m8113getMaxWidthimpl = Constraints.m8113getMaxWidthimpl(constraints.m8119unboximpl());
             final int m8112getMaxHeightimpl = Constraints.m8112getMaxHeightimpl(constraints.m8119unboximpl());
-            return MeasureScope.layout$default(measureScope, m8113getMaxWidthimpl, m8112getMaxHeightimpl, null, new Function1() { // from class: androidx.compose.foundation.layout.RulerAlignmentKt$$ExternalSyntheticLambda2
-                @Override // kotlin.jvm.functions.Function1
+            return MeasureScope.layout$default(measureScope, m8113getMaxWidthimpl, m8112getMaxHeightimpl, null, new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     Unit fitOutside$lambda$0$0;
                     fitOutside$lambda$0$0 = RulerAlignmentKt.fitOutside$lambda$0$0(RectRulers.this, m8113getMaxWidthimpl, m8112getMaxHeightimpl, measurable, (Placeable.PlacementScope) obj);
@@ -136,8 +130,8 @@ public final class RulerAlignmentKt {
                 }
             }, 4, null);
         }
-        return MeasureScope.layout$default(measureScope, 0, 0, null, new Function1() { // from class: androidx.compose.foundation.layout.RulerAlignmentKt$$ExternalSyntheticLambda3
-            @Override // kotlin.jvm.functions.Function1
+        return MeasureScope.layout$default(measureScope, 0, 0, null, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 Unit fitOutside$lambda$0$1;
                 fitOutside$lambda$0$1 = RulerAlignmentKt.fitOutside$lambda$0$1(Measurable.this, (Placeable.PlacementScope) obj);
@@ -146,7 +140,6 @@ public final class RulerAlignmentKt {
         }, 4, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit fitOutside$lambda$0$0(RectRulers rectRulers, int i, int i2, Measurable measurable, Placeable.PlacementScope placementScope) {
         int i3;
         int i4;
@@ -182,7 +175,6 @@ public final class RulerAlignmentKt {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit fitOutside$lambda$0$1(Measurable measurable, Placeable.PlacementScope placementScope) {
         Placeable.PlacementScope.place$default(placementScope, measurable.mo6818measureBRTryo0(Constraints.Companion.m8123fixedJhjzzOo(0, 0)), 0, 0, 0.0f, 4, null);
         return Unit.INSTANCE;

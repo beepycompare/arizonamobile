@@ -14,7 +14,6 @@ import com.bumptech.glide.util.Preconditions;
 import java.io.FileDescriptor;
 import java.io.IOException;
 import java.io.InputStream;
-/* loaded from: classes4.dex */
 final class GlideBitmapFactory {
     private static final String TAG = "GlideBitmapFactory";
 
@@ -58,136 +57,156 @@ final class GlideBitmapFactory {
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x0019, code lost:
-        r3.recycle();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x001c, code lost:
-        r4.inPreferredConfig = android.graphics.Bitmap.Config.HARDWARE;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:12:0x0020, code lost:
-        return r0;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:14:0x0025, code lost:
-        if (r3 != null) goto L9;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:9:0x0017, code lost:
-        if (r3 != null) goto L9;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private static Bitmap safeAndExpensiveDecodeHardwareBitmapWithGainmap(InputStream inputStream, BitmapFactory.Options options) {
-        Throwable th;
-        Bitmap bitmap;
-        Preconditions.checkArgument(options.inPreferredConfig == Bitmap.Config.HARDWARE);
-        options.inPreferredConfig = Bitmap.Config.ARGB_8888;
-        Bitmap bitmap2 = null;
-        try {
-            bitmap = BitmapFactory.decodeStream(inputStream, null, options);
-            if (bitmap != null) {
-                try {
-                    bitmap2 = safeDecodeBitmapWithGainmap(bitmap);
-                } catch (Throwable th2) {
-                    th = th2;
-                    if (bitmap != null) {
-                        bitmap.recycle();
-                    }
-                    options.inPreferredConfig = Bitmap.Config.HARDWARE;
-                    throw th;
-                }
-            }
-        } catch (Throwable th3) {
-            th = th3;
-            bitmap = null;
-        }
+    private static android.graphics.Bitmap safeAndExpensiveDecodeHardwareBitmapWithGainmap(java.io.InputStream r3, android.graphics.BitmapFactory.Options r4) {
+        /*
+            android.graphics.Bitmap$Config r0 = r4.inPreferredConfig
+            android.graphics.Bitmap$Config r1 = android.graphics.Bitmap.Config.HARDWARE
+            if (r0 != r1) goto L8
+            r0 = 1
+            goto L9
+        L8:
+            r0 = 0
+        L9:
+            com.bumptech.glide.util.Preconditions.checkArgument(r0)
+            android.graphics.Bitmap$Config r0 = android.graphics.Bitmap.Config.ARGB_8888
+            r4.inPreferredConfig = r0
+            r0 = 0
+            android.graphics.Bitmap r3 = android.graphics.BitmapFactory.decodeStream(r3, r0, r4)     // Catch: java.lang.Throwable -> L2a
+            if (r3 != 0) goto L21
+            if (r3 == 0) goto L1c
+        L19:
+            r3.recycle()
+        L1c:
+            android.graphics.Bitmap$Config r3 = android.graphics.Bitmap.Config.HARDWARE
+            r4.inPreferredConfig = r3
+            return r0
+        L21:
+            android.graphics.Bitmap r0 = safeDecodeBitmapWithGainmap(r3)     // Catch: java.lang.Throwable -> L28
+            if (r3 == 0) goto L1c
+            goto L19
+        L28:
+            r0 = move-exception
+            goto L2e
+        L2a:
+            r3 = move-exception
+            r2 = r0
+            r0 = r3
+            r3 = r2
+        L2e:
+            if (r3 == 0) goto L33
+            r3.recycle()
+        L33:
+            android.graphics.Bitmap$Config r3 = android.graphics.Bitmap.Config.HARDWARE
+            r4.inPreferredConfig = r3
+            throw r0
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.bumptech.glide.load.resource.bitmap.GlideBitmapFactory.safeAndExpensiveDecodeHardwareBitmapWithGainmap(java.io.InputStream, android.graphics.BitmapFactory$Options):android.graphics.Bitmap");
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x001b, code lost:
-        r4.recycle();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x001e, code lost:
-        r5.inPreferredConfig = android.graphics.Bitmap.Config.HARDWARE;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:12:0x0022, code lost:
-        return r0;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:14:0x0027, code lost:
-        if (r4 != null) goto L9;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:9:0x0019, code lost:
-        if (r4 != null) goto L9;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private static Bitmap safeAndExpensiveDecodeHardwareBitmapWithGainmap(byte[] bArr, BitmapFactory.Options options) {
-        Throwable th;
-        Bitmap bitmap;
-        Preconditions.checkArgument(options.inPreferredConfig == Bitmap.Config.HARDWARE);
-        options.inPreferredConfig = Bitmap.Config.ARGB_8888;
-        Bitmap bitmap2 = null;
-        try {
-            bitmap = BitmapFactory.decodeByteArray(bArr, 0, bArr.length, options);
-            if (bitmap != null) {
-                try {
-                    bitmap2 = safeDecodeBitmapWithGainmap(bitmap);
-                } catch (Throwable th2) {
-                    th = th2;
-                    if (bitmap != null) {
-                        bitmap.recycle();
-                    }
-                    options.inPreferredConfig = Bitmap.Config.HARDWARE;
-                    throw th;
-                }
-            }
-        } catch (Throwable th3) {
-            th = th3;
-            bitmap = null;
-        }
+    private static android.graphics.Bitmap safeAndExpensiveDecodeHardwareBitmapWithGainmap(byte[] r4, android.graphics.BitmapFactory.Options r5) {
+        /*
+            android.graphics.Bitmap$Config r0 = r5.inPreferredConfig
+            android.graphics.Bitmap$Config r1 = android.graphics.Bitmap.Config.HARDWARE
+            r2 = 0
+            if (r0 != r1) goto L9
+            r0 = 1
+            goto La
+        L9:
+            r0 = r2
+        La:
+            com.bumptech.glide.util.Preconditions.checkArgument(r0)
+            android.graphics.Bitmap$Config r0 = android.graphics.Bitmap.Config.ARGB_8888
+            r5.inPreferredConfig = r0
+            r0 = 0
+            int r1 = r4.length     // Catch: java.lang.Throwable -> L2c
+            android.graphics.Bitmap r4 = android.graphics.BitmapFactory.decodeByteArray(r4, r2, r1, r5)     // Catch: java.lang.Throwable -> L2c
+            if (r4 != 0) goto L23
+            if (r4 == 0) goto L1e
+        L1b:
+            r4.recycle()
+        L1e:
+            android.graphics.Bitmap$Config r4 = android.graphics.Bitmap.Config.HARDWARE
+            r5.inPreferredConfig = r4
+            return r0
+        L23:
+            android.graphics.Bitmap r0 = safeDecodeBitmapWithGainmap(r4)     // Catch: java.lang.Throwable -> L2a
+            if (r4 == 0) goto L1e
+            goto L1b
+        L2a:
+            r0 = move-exception
+            goto L30
+        L2c:
+            r4 = move-exception
+            r3 = r0
+            r0 = r4
+            r4 = r3
+        L30:
+            if (r4 == 0) goto L35
+            r4.recycle()
+        L35:
+            android.graphics.Bitmap$Config r4 = android.graphics.Bitmap.Config.HARDWARE
+            r5.inPreferredConfig = r4
+            throw r0
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.bumptech.glide.load.resource.bitmap.GlideBitmapFactory.safeAndExpensiveDecodeHardwareBitmapWithGainmap(byte[], android.graphics.BitmapFactory$Options):android.graphics.Bitmap");
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x0019, code lost:
-        r3.recycle();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x001c, code lost:
-        r4.inPreferredConfig = android.graphics.Bitmap.Config.HARDWARE;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:12:0x0020, code lost:
-        return r0;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:14:0x0025, code lost:
-        if (r3 != null) goto L9;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:9:0x0017, code lost:
-        if (r3 != null) goto L9;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private static Bitmap safeAndExpensiveDecodeHardwareBitmapWithGainmap(FileDescriptor fileDescriptor, BitmapFactory.Options options) {
-        Throwable th;
-        Bitmap bitmap;
-        Preconditions.checkArgument(options.inPreferredConfig == Bitmap.Config.HARDWARE);
-        options.inPreferredConfig = Bitmap.Config.ARGB_8888;
-        Bitmap bitmap2 = null;
-        try {
-            bitmap = BitmapFactory.decodeFileDescriptor(fileDescriptor, null, options);
-            if (bitmap != null) {
-                try {
-                    bitmap2 = safeDecodeBitmapWithGainmap(bitmap);
-                } catch (Throwable th2) {
-                    th = th2;
-                    if (bitmap != null) {
-                        bitmap.recycle();
-                    }
-                    options.inPreferredConfig = Bitmap.Config.HARDWARE;
-                    throw th;
-                }
-            }
-        } catch (Throwable th3) {
-            th = th3;
-            bitmap = null;
-        }
+    private static android.graphics.Bitmap safeAndExpensiveDecodeHardwareBitmapWithGainmap(java.io.FileDescriptor r3, android.graphics.BitmapFactory.Options r4) {
+        /*
+            android.graphics.Bitmap$Config r0 = r4.inPreferredConfig
+            android.graphics.Bitmap$Config r1 = android.graphics.Bitmap.Config.HARDWARE
+            if (r0 != r1) goto L8
+            r0 = 1
+            goto L9
+        L8:
+            r0 = 0
+        L9:
+            com.bumptech.glide.util.Preconditions.checkArgument(r0)
+            android.graphics.Bitmap$Config r0 = android.graphics.Bitmap.Config.ARGB_8888
+            r4.inPreferredConfig = r0
+            r0 = 0
+            android.graphics.Bitmap r3 = android.graphics.BitmapFactory.decodeFileDescriptor(r3, r0, r4)     // Catch: java.lang.Throwable -> L2a
+            if (r3 != 0) goto L21
+            if (r3 == 0) goto L1c
+        L19:
+            r3.recycle()
+        L1c:
+            android.graphics.Bitmap$Config r3 = android.graphics.Bitmap.Config.HARDWARE
+            r4.inPreferredConfig = r3
+            return r0
+        L21:
+            android.graphics.Bitmap r0 = safeDecodeBitmapWithGainmap(r3)     // Catch: java.lang.Throwable -> L28
+            if (r3 == 0) goto L1c
+            goto L19
+        L28:
+            r0 = move-exception
+            goto L2e
+        L2a:
+            r3 = move-exception
+            r2 = r0
+            r0 = r3
+            r3 = r2
+        L2e:
+            if (r3 == 0) goto L33
+            r3.recycle()
+        L33:
+            android.graphics.Bitmap$Config r3 = android.graphics.Bitmap.Config.HARDWARE
+            r4.inPreferredConfig = r3
+            throw r0
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.bumptech.glide.load.resource.bitmap.GlideBitmapFactory.safeAndExpensiveDecodeHardwareBitmapWithGainmap(java.io.FileDescriptor, android.graphics.BitmapFactory$Options):android.graphics.Bitmap");
     }
 
     private static Bitmap safeDecodeBitmapWithGainmap(Bitmap bitmap) {
@@ -198,9 +217,7 @@ final class GlideBitmapFactory {
         return bitmap.copy(Bitmap.Config.HARDWARE, false);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class GainmapCopier {
+    private static final class GainmapCopier {
         private static final ColorMatrixColorFilter OPAQUE_FILTER = new ColorMatrixColorFilter(new float[]{0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 255.0f});
 
         private GainmapCopier() {
@@ -239,10 +256,9 @@ final class GlideBitmapFactory {
         }
     }
 
-    /* loaded from: classes4.dex */
     public static final class GainmapDecoderWorkaroundStateCalculator {
-        private static final GlideSuppliers.GlideSupplier<Boolean> REQUIRES_GAIN_MAP_FIX = GlideSuppliers.memorize(new GlideSuppliers.GlideSupplier() { // from class: com.bumptech.glide.load.resource.bitmap.GlideBitmapFactory$GainmapDecoderWorkaroundStateCalculator$$ExternalSyntheticLambda0
-            @Override // com.bumptech.glide.util.GlideSuppliers.GlideSupplier
+        private static final GlideSuppliers.GlideSupplier<Boolean> REQUIRES_GAIN_MAP_FIX = GlideSuppliers.memorize(new GlideSuppliers.GlideSupplier() {
+            @Override
             public final Object get() {
                 Boolean valueOf;
                 valueOf = Boolean.valueOf(GlideBitmapFactory.GainmapDecoderWorkaroundStateCalculator.calculateNeedsGainmapDecodeWorkaround());
@@ -254,7 +270,6 @@ final class GlideBitmapFactory {
         private GainmapDecoderWorkaroundStateCalculator() {
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public static boolean needsGainmapDecodeWorkaround(BitmapFactory.Options options) {
             if (Build.VERSION.SDK_INT == 34 && options.inPreferredConfig == Bitmap.Config.HARDWARE) {
                 return REQUIRES_GAIN_MAP_FIX.get().booleanValue();

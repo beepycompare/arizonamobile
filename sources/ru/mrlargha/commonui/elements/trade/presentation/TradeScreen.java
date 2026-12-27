@@ -65,9 +65,7 @@ import ru.mrlargha.commonui.utils.emoji.ChatEmoji;
 import ru.mrlargha.commonui.utils.ui.money.MoneyFormatter;
 import ru.mrlargha.commonui.utils.ui.textWithIcons.IconAndSize;
 import ru.mrlargha.commonui.utils.ui.textWithIcons.TextWithIconsKt;
-/* compiled from: TradeScreen.kt */
 @Metadata(d1 = {"\u0000\u0092\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\r\n\u0002\b\u000b\n\u0002\u0010\u000e\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\u0018\u00002\u00020\u00012\u00020\u0002:\u0002GHB\u0017\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\u0006\u0010\u0005\u001a\u00020\u0006¢\u0006\u0004\b\u0007\u0010\bJ\u0010\u0010$\u001a\u00020%2\u0006\u0010&\u001a\u00020\u001fH\u0016J\b\u0010'\u001a\u00020%H\u0002J\u001a\u0010(\u001a\u00020%*\u00020)2\f\b\u0001\u0010*\u001a\u00020\u0006:\u0002\b+H\u0002J\u0010\u0010,\u001a\u00020-2\u0006\u0010.\u001a\u00020\u0006H\u0002J\b\u0010/\u001a\u00020-H\u0002J\b\u00100\u001a\u00020-H\u0002J\b\u00101\u001a\u00020%H\u0002J\b\u00102\u001a\u00020%H\u0002J\b\u00103\u001a\u00020%H\u0002J\u0018\u00104\u001a\u00020%2\u0006\u00105\u001a\u00020\u00062\u0006\u00106\u001a\u00020\u0006H\u0002J\u0018\u00107\u001a\u00020%2\u0006\u00108\u001a\u0002092\u0006\u0010:\u001a\u00020\u0006H\u0016J\u0018\u0010;\u001a\u00020%2\u0006\u0010<\u001a\u00020\u00192\u0006\u0010=\u001a\u00020\u0019H\u0002J\u0010\u0010>\u001a\u00020%2\u0006\u0010?\u001a\u00020@H\u0002J\u0010\u0010A\u001a\u00020%2\u0006\u0010B\u001a\u00020CH\u0002J\u0018\u0010D\u001a\u00020%2\u0006\u0010:\u001a\u00020\u00062\u0006\u00108\u001a\u000209H\u0002J\b\u0010E\u001a\u00020%H\u0002J\b\u0010F\u001a\u00020%H\u0002R\u000e\u0010\t\u001a\u00020\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u000eX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0010X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\u0010X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0013X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0014\u001a\u00020\u0015X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0015X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\u0017\u001a\b\u0012\u0004\u0012\u00020\u00190\u00188BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b\u001a\u0010\u001bR\u0014\u0010\u001c\u001a\b\u0012\u0004\u0012\u00020\u00190\u0018X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010\u001d\u001a\b\u0012\u0004\u0012\u00020\u00190\u0018X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001e\u001a\u00020\u001fX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010 \u001a\u00020!X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\"\u001a\b\u0012\u0004\u0012\u00020\u00190\u0018X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010#\u001a\u0004\u0018\u00010\u0019X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006I"}, d2 = {"Lru/mrlargha/commonui/elements/trade/presentation/TradeScreen;", "Lru/mrlargha/commonui/core/SAMPUIElement;", "Lru/mrlargha/commonui/elements/authorization/presentation/InterfaceController;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "<init>", "(Landroid/app/Activity;I)V", "tradeScreen", "Landroidx/constraintlayout/widget/ConstraintLayout;", "binding", "Lru/mrlargha/commonui/databinding/TradeScreenBinding;", "frontendNotifier", "Lru/mrlargha/commonui/core/IBackendNotifier;", "topMoneyController", "Lru/mrlargha/commonui/elements/trade/presentation/TradeEditText;", "bottomMoneyController", "tradeInventoryAdapter", "Lru/mrlargha/commonui/elements/trade/presentation/adapter/TradeInventoryAdapter;", "sendItemsAdapter", "Lru/mrlargha/commonui/elements/trade/presentation/adapter/SendItemsAdapter;", "getItemsAdapter", "inventoryList", "", "Lru/mrlargha/commonui/elements/inventory/domain/models/InventoryItem;", "getInventoryList", "()Ljava/util/List;", "sendItemsList", "getItemsList", "isConfirmedClicked", "", "db", "Lru/mrlargha/commonui/domain/db/AppDatabase;", "inventoryItemList", "selectedInventoryItem", "setVisible", "", "visible", "initCurrencyOptionIcons", "setCurrencyIcon", "Landroid/widget/TextView;", "iconResId", "Landroidx/annotation/DrawableRes;", "setButtonText", "", ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "cashTradeLabel", "cashCurrencyIcon", "defaultScreenState", "initAdapters", "initObservers", "createEmptyLists", "trade", "forTrade", "onBackendMessageHandled", "data", "", "subId", "sendDataFromDrop", "curItem", "toItem", "editValueCostUi", "response", "Lru/mrlargha/commonui/elements/trade/domain/TradeValueResponse;", "editUi", "tradeResp", "Lru/mrlargha/commonui/elements/trade/domain/TradeResponse;", "sendData", "addLockedItems", "closeScreen", "Spawner", "ShowDialogInfo", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class TradeScreen extends SAMPUIElement implements InterfaceController {
     private final TradeScreenBinding binding;
     private final TradeEditText bottomMoneyController;
@@ -84,7 +82,6 @@ public final class TradeScreen extends SAMPUIElement implements InterfaceControl
     private final TradeInventoryAdapter tradeInventoryAdapter;
     private final ConstraintLayout tradeScreen;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public TradeScreen(Activity targetActivity, int i) {
         super(targetActivity, i);
         Intrinsics.checkNotNullParameter(targetActivity, "targetActivity");
@@ -107,39 +104,39 @@ public final class TradeScreen extends SAMPUIElement implements InterfaceControl
         RecyclerView rvInventory = bind.rvInventory;
         Intrinsics.checkNotNullExpressionValue(rvInventory, "rvInventory");
         Activity activity = targetActivity;
-        this.tradeInventoryAdapter = new TradeInventoryAdapter(new Function1() { // from class: ru.mrlargha.commonui.elements.trade.presentation.TradeScreen$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        this.tradeInventoryAdapter = new TradeInventoryAdapter(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return TradeScreen.tradeInventoryAdapter$lambda$0(TradeScreen.this, (DraggedItem) obj);
             }
-        }, rvInventory, activity, new Function1() { // from class: ru.mrlargha.commonui.elements.trade.presentation.TradeScreen$$ExternalSyntheticLambda2
-            @Override // kotlin.jvm.functions.Function1
+        }, rvInventory, activity, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return TradeScreen.tradeInventoryAdapter$lambda$1(TradeScreen.this, (InventoryItem) obj);
             }
         });
         RecyclerView rvSendItems = bind.rvSendItems;
         Intrinsics.checkNotNullExpressionValue(rvSendItems, "rvSendItems");
-        this.sendItemsAdapter = new SendItemsAdapter(new Function1() { // from class: ru.mrlargha.commonui.elements.trade.presentation.TradeScreen$$ExternalSyntheticLambda3
-            @Override // kotlin.jvm.functions.Function1
+        this.sendItemsAdapter = new SendItemsAdapter(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return TradeScreen.sendItemsAdapter$lambda$0(TradeScreen.this, (DraggedItem) obj);
             }
-        }, rvSendItems, activity, new Function1() { // from class: ru.mrlargha.commonui.elements.trade.presentation.TradeScreen$$ExternalSyntheticLambda4
-            @Override // kotlin.jvm.functions.Function1
+        }, rvSendItems, activity, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return TradeScreen.sendItemsAdapter$lambda$1(TradeScreen.this, (InventoryItem) obj);
             }
         });
         RecyclerView rvReceiveItems = bind.rvReceiveItems;
         Intrinsics.checkNotNullExpressionValue(rvReceiveItems, "rvReceiveItems");
-        this.getItemsAdapter = new SendItemsAdapter(new Function1() { // from class: ru.mrlargha.commonui.elements.trade.presentation.TradeScreen$$ExternalSyntheticLambda5
-            @Override // kotlin.jvm.functions.Function1
+        this.getItemsAdapter = new SendItemsAdapter(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return TradeScreen.getItemsAdapter$lambda$0((DraggedItem) obj);
             }
-        }, rvReceiveItems, activity, new Function1() { // from class: ru.mrlargha.commonui.elements.trade.presentation.TradeScreen$$ExternalSyntheticLambda6
-            @Override // kotlin.jvm.functions.Function1
+        }, rvReceiveItems, activity, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return TradeScreen.getItemsAdapter$lambda$1(TradeScreen.this, (InventoryItem) obj);
             }
@@ -152,20 +149,20 @@ public final class TradeScreen extends SAMPUIElement implements InterfaceControl
         SAMPUIElement.addViewToConstraintLayout$default(this, constraintLayout, -1, -1, false, 8, null);
         UtilsKt.checkItemsName$default(activity, UtilsKt.isArizonaType(), null, 4, null);
         initAdapters();
-        bind.btnAccept.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.trade.presentation.TradeScreen$$ExternalSyntheticLambda7
-            @Override // android.view.View.OnClickListener
+        bind.btnAccept.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 TradeScreen._init_$lambda$0(TradeScreen.this, view);
             }
         });
-        bind.btnCancel.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.trade.presentation.TradeScreen$$ExternalSyntheticLambda8
-            @Override // android.view.View.OnClickListener
+        bind.btnCancel.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 TradeScreen.this.closeScreen();
             }
         });
-        bind.btnBack.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.trade.presentation.TradeScreen$$ExternalSyntheticLambda9
-            @Override // android.view.View.OnClickListener
+        bind.btnBack.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 TradeScreen.this.closeScreen();
             }
@@ -177,85 +174,84 @@ public final class TradeScreen extends SAMPUIElement implements InterfaceControl
             initCurrencyOptionIcons();
             bind.btnReceiveItemText.setText(targetActivity.getString(R.string.trade_currencies));
             tradeEditText2.setEnabled(false);
-            bind.btnSendItem.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.trade.presentation.TradeScreen$$ExternalSyntheticLambda10
-                @Override // android.view.View.OnClickListener
+            bind.btnSendItem.setOnClickListener(new View.OnClickListener() {
+                @Override
                 public final void onClick(View view) {
                     TradeScreen.this.binding.currencyChoice.setVisibility(0);
                 }
             });
-            bind.currencyChoice.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.trade.presentation.TradeScreen$$ExternalSyntheticLambda11
-                @Override // android.view.View.OnClickListener
+            bind.currencyChoice.setOnClickListener(new View.OnClickListener() {
+                @Override
                 public final void onClick(View view) {
                     TradeScreen.this.binding.currencyChoice.setVisibility(8);
                 }
             });
-            bind.buttonCurrency1.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.trade.presentation.TradeScreen$$ExternalSyntheticLambda12
-                @Override // android.view.View.OnClickListener
+            bind.buttonCurrency1.setOnClickListener(new View.OnClickListener() {
+                @Override
                 public final void onClick(View view) {
                     TradeScreen._init_$lambda$5(TradeScreen.this, view);
                 }
             });
-            bind.buttonCurrency2.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.trade.presentation.TradeScreen$$ExternalSyntheticLambda13
-                @Override // android.view.View.OnClickListener
+            bind.buttonCurrency2.setOnClickListener(new View.OnClickListener() {
+                @Override
                 public final void onClick(View view) {
                     TradeScreen._init_$lambda$6(TradeScreen.this, view);
                 }
             });
-            bind.buttonCurrency3.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.trade.presentation.TradeScreen$$ExternalSyntheticLambda14
-                @Override // android.view.View.OnClickListener
+            bind.buttonCurrency3.setOnClickListener(new View.OnClickListener() {
+                @Override
                 public final void onClick(View view) {
                     TradeScreen._init_$lambda$7(TradeScreen.this, view);
                 }
             });
-            bind.buttonCurrency4.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.trade.presentation.TradeScreen$$ExternalSyntheticLambda15
-                @Override // android.view.View.OnClickListener
+            bind.buttonCurrency4.setOnClickListener(new View.OnClickListener() {
+                @Override
                 public final void onClick(View view) {
                     TradeScreen._init_$lambda$8(TradeScreen.this, view);
                 }
             });
-            bind.buttonCurrency5.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.trade.presentation.TradeScreen$$ExternalSyntheticLambda16
-                @Override // android.view.View.OnClickListener
+            bind.buttonCurrency5.setOnClickListener(new View.OnClickListener() {
+                @Override
                 public final void onClick(View view) {
                     TradeScreen._init_$lambda$9(TradeScreen.this, view);
                 }
             });
         } else {
-            bind.btnSendItem.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.trade.presentation.TradeScreen$$ExternalSyntheticLambda17
-                @Override // android.view.View.OnClickListener
+            bind.btnSendItem.setOnClickListener(new View.OnClickListener() {
+                @Override
                 public final void onClick(View view) {
                     SAMPUIElement.notifyClick$default(TradeScreen.this, 0, 4, null, 4, null);
                 }
             });
             bind.btnReceiveItem.setVisibility(8);
-            bind.sendItemContainer.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.trade.presentation.TradeScreen$$ExternalSyntheticLambda18
-                @Override // android.view.View.OnClickListener
+            bind.sendItemContainer.setOnClickListener(new View.OnClickListener() {
+                @Override
                 public final void onClick(View view) {
                     SAMPUIElement.notifyClick$default(TradeScreen.this, 0, 4, null, 4, null);
                 }
             });
         }
-        bind.btnArizonaReceiveItem.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.trade.presentation.TradeScreen$$ExternalSyntheticLambda19
-            @Override // android.view.View.OnClickListener
+        bind.btnArizonaReceiveItem.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 SAMPUIElement.notifyClick$default(TradeScreen.this, 0, 9, null, 4, null);
             }
         });
         initObservers();
-        tradeEditText.setOnValueChanged(new Function1() { // from class: ru.mrlargha.commonui.elements.trade.presentation.TradeScreen$$ExternalSyntheticLambda1
-            @Override // kotlin.jvm.functions.Function1
+        tradeEditText.setOnValueChanged(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return TradeScreen._init_$lambda$13(TradeScreen.this, (Long) obj);
             }
         });
     }
 
-    @Override // ru.mrlargha.commonui.elements.authorization.presentation.InterfaceController
-    public /* bridge */ void onRemovedFromAuthorizationFlow() {
+    @Override
+    public void onRemovedFromAuthorizationFlow() {
         super.onRemovedFromAuthorizationFlow();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit tradeInventoryAdapter$lambda$1(TradeScreen tradeScreen, InventoryItem it) {
+    static final Unit tradeInventoryAdapter$lambda$1(TradeScreen tradeScreen, InventoryItem it) {
         Intrinsics.checkNotNullParameter(it, "it");
         if (!tradeScreen.isConfirmedClicked) {
             tradeScreen.sendData(2, StringKt.toStringJson(new ChangeToSlot(it.getSlot(), it.getInventoryType())));
@@ -264,15 +260,13 @@ public final class TradeScreen extends SAMPUIElement implements InterfaceControl
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit tradeInventoryAdapter$lambda$0(TradeScreen tradeScreen, DraggedItem currentItem) {
+    static final Unit tradeInventoryAdapter$lambda$0(TradeScreen tradeScreen, DraggedItem currentItem) {
         Intrinsics.checkNotNullParameter(currentItem, "currentItem");
         tradeScreen.sendDataFromDrop(currentItem.getItemInfo(), tradeScreen.inventoryItemList.get(currentItem.getPosition()));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit sendItemsAdapter$lambda$1(TradeScreen tradeScreen, InventoryItem it) {
+    static final Unit sendItemsAdapter$lambda$1(TradeScreen tradeScreen, InventoryItem it) {
         Intrinsics.checkNotNullParameter(it, "it");
         if (!tradeScreen.isConfirmedClicked) {
             tradeScreen.selectedInventoryItem = it;
@@ -281,23 +275,20 @@ public final class TradeScreen extends SAMPUIElement implements InterfaceControl
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit sendItemsAdapter$lambda$0(TradeScreen tradeScreen, DraggedItem currentItem) {
+    static final Unit sendItemsAdapter$lambda$0(TradeScreen tradeScreen, DraggedItem currentItem) {
         Intrinsics.checkNotNullParameter(currentItem, "currentItem");
         tradeScreen.sendDataFromDrop(currentItem.getItemInfo(), tradeScreen.sendItemsList.get(currentItem.getPosition()));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit getItemsAdapter$lambda$1(TradeScreen tradeScreen, InventoryItem it) {
+    static final Unit getItemsAdapter$lambda$1(TradeScreen tradeScreen, InventoryItem it) {
         Intrinsics.checkNotNullParameter(it, "it");
         tradeScreen.selectedInventoryItem = it;
         tradeScreen.sendData(2, StringKt.toStringJson(new ChangeToSlot(it.getSlot(), it.getInventoryType())));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit getItemsAdapter$lambda$0(DraggedItem draggedItem) {
+    static final Unit getItemsAdapter$lambda$0(DraggedItem draggedItem) {
         Intrinsics.checkNotNullParameter(draggedItem, "<unused var>");
         return Unit.INSTANCE;
     }
@@ -308,7 +299,7 @@ public final class TradeScreen extends SAMPUIElement implements InterfaceControl
         return (List) runBlocking$default;
     }
 
-    @Override // ru.mrlargha.commonui.elements.authorization.presentation.InterfaceController
+    @Override
     public void setVisible(boolean z) {
         int i;
         ConstraintLayout constraintLayout = this.binding.parentLayout;
@@ -323,8 +314,7 @@ public final class TradeScreen extends SAMPUIElement implements InterfaceControl
         this.topMoneyController.setEnabled(true);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void _init_$lambda$0(TradeScreen tradeScreen, View view) {
+    static final void _init_$lambda$0(TradeScreen tradeScreen, View view) {
         tradeScreen.isConfirmedClicked = true;
         IBackendNotifier iBackendNotifier = tradeScreen.frontendNotifier;
         int id = UIElementID.TRADE.getId();
@@ -334,43 +324,37 @@ public final class TradeScreen extends SAMPUIElement implements InterfaceControl
         tradeScreen.topMoneyController.setEnabled(false);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void _init_$lambda$5(TradeScreen tradeScreen, View view) {
+    static final void _init_$lambda$5(TradeScreen tradeScreen, View view) {
         tradeScreen.binding.currencyChoice.setVisibility(8);
         tradeScreen.topMoneyController.setType(0);
         tradeScreen.binding.btnSendItemText.setText(tradeScreen.setButtonText(0));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void _init_$lambda$6(TradeScreen tradeScreen, View view) {
+    static final void _init_$lambda$6(TradeScreen tradeScreen, View view) {
         tradeScreen.binding.currencyChoice.setVisibility(8);
         tradeScreen.topMoneyController.setType(2);
         tradeScreen.binding.btnSendItemText.setText(tradeScreen.setButtonText(2));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void _init_$lambda$7(TradeScreen tradeScreen, View view) {
+    static final void _init_$lambda$7(TradeScreen tradeScreen, View view) {
         tradeScreen.binding.currencyChoice.setVisibility(8);
         tradeScreen.topMoneyController.setType(3);
         tradeScreen.binding.btnSendItemText.setText(tradeScreen.setButtonText(3));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void _init_$lambda$8(TradeScreen tradeScreen, View view) {
+    static final void _init_$lambda$8(TradeScreen tradeScreen, View view) {
         tradeScreen.binding.currencyChoice.setVisibility(8);
         tradeScreen.topMoneyController.setType(1);
         tradeScreen.binding.btnSendItemText.setText(tradeScreen.setButtonText(1));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void _init_$lambda$9(TradeScreen tradeScreen, View view) {
+    static final void _init_$lambda$9(TradeScreen tradeScreen, View view) {
         tradeScreen.binding.currencyChoice.setVisibility(8);
         tradeScreen.topMoneyController.setType(4);
         tradeScreen.binding.btnSendItemText.setText(tradeScreen.setButtonText(4));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit _init_$lambda$13(TradeScreen tradeScreen, Long l) {
+    static final Unit _init_$lambda$13(TradeScreen tradeScreen, Long l) {
         Long value = tradeScreen.topMoneyController.getValue();
         if (value == null) {
             tradeScreen.topMoneyController.setValidation(false);
@@ -512,7 +496,7 @@ public final class TradeScreen extends SAMPUIElement implements InterfaceControl
         }
     }
 
-    @Override // ru.mrlargha.commonui.core.SAMPUIElement
+    @Override
     public void onBackendMessageHandled(String data, int i) {
         Intrinsics.checkNotNullParameter(data, "data");
         if (i == 0) {
@@ -715,39 +699,34 @@ public final class TradeScreen extends SAMPUIElement implements InterfaceControl
         this.tradeInventoryAdapter.notifyDataSetChanged();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void closeScreen() {
         this.frontendNotifier.setUIElementVisible(UIElementID.TRADE.getId(), false);
         getNotifier().requestRemoveUIElement(this);
     }
 
-    /* compiled from: TradeScreen.kt */
     @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\"\n\u0002\u0018\u0002\n\u0002\b\u0003\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0018\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\tH\u0016R\u001a\u0010\n\u001a\b\u0012\u0004\u0012\u00020\f0\u000bX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000e¨\u0006\u000f"}, d2 = {"Lru/mrlargha/commonui/elements/trade/presentation/TradeScreen$Spawner;", "Lru/mrlargha/commonui/core/UIElementAbstractSpawner;", "<init>", "()V", "create", "Lru/mrlargha/commonui/core/SAMPUIElement;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "correctIds", "", "Lru/mrlargha/commonui/core/UIElementID;", "getCorrectIds", "()Ljava/util/Set;", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Spawner extends UIElementAbstractSpawner {
         private final Set<UIElementID> correctIds = SetsKt.setOf(UIElementID.TRADE);
 
-        @Override // ru.mrlargha.commonui.core.UIElementAbstractSpawner
+        @Override
         public SAMPUIElement create(Activity targetActivity, int i) {
             Intrinsics.checkNotNullParameter(targetActivity, "targetActivity");
             return new TradeScreen(targetActivity, i);
         }
 
-        @Override // ru.mrlargha.commonui.core.UIElementAbstractSpawner
+        @Override
         public Set<UIElementID> getCorrectIds() {
             return this.correctIds;
         }
     }
 
-    /* compiled from: TradeScreen.kt */
     @Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\r\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u00002\u00020\u0001B\u001f\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0003¢\u0006\u0004\b\u0006\u0010\u0007J\t\u0010\f\u001a\u00020\u0003HÆ\u0003J\t\u0010\r\u001a\u00020\u0003HÆ\u0003J\t\u0010\u000e\u001a\u00020\u0003HÆ\u0003J'\u0010\u000f\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u0003HÆ\u0001J\u0014\u0010\u0010\u001a\u00020\u00112\b\u0010\u0012\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010\u0013\u001a\u00020\u0003HÖ\u0081\u0004J\n\u0010\u0014\u001a\u00020\u0015HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\tR\u0011\u0010\u0005\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\t¨\u0006\u0016"}, d2 = {"Lru/mrlargha/commonui/elements/trade/presentation/TradeScreen$ShowDialogInfo;", "", ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "", "slot", "bits", "<init>", "(III)V", "getType", "()I", "getSlot", "getBits", "component1", "component2", "component3", "copy", "equals", "", "other", "hashCode", "toString", "", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class ShowDialogInfo {
         private final int bits;
         private final int slot;
         private final int type;
 
-        public static /* synthetic */ ShowDialogInfo copy$default(ShowDialogInfo showDialogInfo, int i, int i2, int i3, int i4, Object obj) {
+        public static ShowDialogInfo copy$default(ShowDialogInfo showDialogInfo, int i, int i2, int i3, int i4, Object obj) {
             if ((i4 & 1) != 0) {
                 i = showDialogInfo.type;
             }

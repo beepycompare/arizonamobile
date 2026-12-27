@@ -6,41 +6,33 @@ import androidx.compose.runtime.internal.ComposableLambdaKt;
 import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function2;
-/* compiled from: MainScaffold.kt */
 @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class ComposableSingletons$MainScaffoldKt {
     public static final ComposableSingletons$MainScaffoldKt INSTANCE = new ComposableSingletons$MainScaffoldKt();
-    private static Function2<Composer, Integer, Unit> lambda$1170228028 = ComposableLambdaKt.composableLambdaInstance(1170228028, false, new Function2() { // from class: com.miami.game.core.app.root.ComposableSingletons$MainScaffoldKt$$ExternalSyntheticLambda0
-        @Override // kotlin.jvm.functions.Function2
+    private static Function2<Composer, Integer, Unit> lambda$1170228028 = ComposableLambdaKt.composableLambdaInstance(1170228028, false, new Function2() {
+        @Override
         public final Object invoke(Object obj, Object obj2) {
             return ComposableSingletons$MainScaffoldKt.lambda_1170228028$lambda$0((Composer) obj, ((Integer) obj2).intValue());
         }
     });
-
-    /* renamed from: lambda$-863503316  reason: not valid java name */
-    private static Function2<Composer, Integer, Unit> f49lambda$863503316 = ComposableLambdaKt.composableLambdaInstance(-863503316, false, new Function2() { // from class: com.miami.game.core.app.root.ComposableSingletons$MainScaffoldKt$$ExternalSyntheticLambda1
-        @Override // kotlin.jvm.functions.Function2
+    private static Function2<Composer, Integer, Unit> f49lambda$863503316 = ComposableLambdaKt.composableLambdaInstance(-863503316, false, new Function2() {
+        @Override
         public final Object invoke(Object obj, Object obj2) {
             return ComposableSingletons$MainScaffoldKt.lambda__863503316$lambda$0((Composer) obj, ((Integer) obj2).intValue());
         }
     });
-
-    /* renamed from: lambda$-1632204659  reason: not valid java name */
-    private static Function2<Composer, Integer, Unit> f48lambda$1632204659 = ComposableLambdaKt.composableLambdaInstance(-1632204659, false, new Function2() { // from class: com.miami.game.core.app.root.ComposableSingletons$MainScaffoldKt$$ExternalSyntheticLambda2
-        @Override // kotlin.jvm.functions.Function2
+    private static Function2<Composer, Integer, Unit> f48lambda$1632204659 = ComposableLambdaKt.composableLambdaInstance(-1632204659, false, new Function2() {
+        @Override
         public final Object invoke(Object obj, Object obj2) {
             return ComposableSingletons$MainScaffoldKt.lambda__1632204659$lambda$0((Composer) obj, ((Integer) obj2).intValue());
         }
     });
 
-    /* renamed from: getLambda$-1632204659$app_root  reason: not valid java name */
-    public final Function2<Composer, Integer, Unit> m9827getLambda$1632204659$app_root() {
+    public final Function2<Composer, Integer, Unit> m9828getLambda$1632204659$app_root() {
         return f48lambda$1632204659;
     }
 
-    /* renamed from: getLambda$-863503316$app_root  reason: not valid java name */
-    public final Function2<Composer, Integer, Unit> m9828getLambda$863503316$app_root() {
+    public final Function2<Composer, Integer, Unit> m9829getLambda$863503316$app_root() {
         return f49lambda$863503316;
     }
 
@@ -48,8 +40,7 @@ public final class ComposableSingletons$MainScaffoldKt {
         return lambda$1170228028;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit lambda_1170228028$lambda$0(Composer composer, int i) {
+    static final Unit lambda_1170228028$lambda$0(Composer composer, int i) {
         ComposerKt.sourceInformation(composer, "C:MainScaffold.kt#v5ppa4");
         if (composer.shouldExecute((i & 3) != 2, i & 1)) {
             if (ComposerKt.isTraceInProgress()) {
@@ -64,8 +55,7 @@ public final class ComposableSingletons$MainScaffoldKt {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit lambda__863503316$lambda$0(Composer composer, int i) {
+    static final Unit lambda__863503316$lambda$0(Composer composer, int i) {
         ComposerKt.sourceInformation(composer, "C:MainScaffold.kt#v5ppa4");
         if (composer.shouldExecute((i & 3) != 2, i & 1)) {
             if (ComposerKt.isTraceInProgress()) {
@@ -80,8 +70,7 @@ public final class ComposableSingletons$MainScaffoldKt {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit lambda__1632204659$lambda$0(Composer composer, int i) {
+    static final Unit lambda__1632204659$lambda$0(Composer composer, int i) {
         ComposerKt.sourceInformation(composer, "C:MainScaffold.kt#v5ppa4");
         if (composer.shouldExecute((i & 3) != 2, i & 1)) {
             if (ComposerKt.isTraceInProgress()) {

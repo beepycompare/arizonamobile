@@ -22,9 +22,7 @@ import kotlin.Deprecated;
 import kotlin.DeprecationLevel;
 import kotlin.Metadata;
 import kotlin.jvm.functions.Function1;
-/* compiled from: imageRequests.android.kt */
 @Metadata(d1 = {"\u0000z\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0011\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u000e\u001a\u0012\u0010\u0000\u001a\u00020\u0001*\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003\u001a\u0014\u0010\u0004\u001a\u00020\u0001*\u00020\u00012\b\b\u0001\u0010\u0005\u001a\u00020\u0006\u001a\u0014\u0010\u0004\u001a\u00020\u0001*\u00020\u00012\b\u0010\u0007\u001a\u0004\u0018\u00010\b\u001a\u0014\u0010\t\u001a\u00020\u0001*\u00020\u00012\b\b\u0001\u0010\u0005\u001a\u00020\u0006\u001a\u0014\u0010\t\u001a\u00020\u0001*\u00020\u00012\b\u0010\u0007\u001a\u0004\u0018\u00010\b\u001a\u0014\u0010\n\u001a\u00020\u0001*\u00020\u00012\b\b\u0001\u0010\u0005\u001a\u00020\u0006\u001a\u0014\u0010\n\u001a\u00020\u0001*\u00020\u00012\b\u0010\u0007\u001a\u0004\u0018\u00010\b\u001a%\u0010\u000b\u001a\u00020\u0001*\u00020\u00012\u0012\u0010\u000b\u001a\n\u0012\u0006\b\u0001\u0012\u00020\r0\f\"\u00020\rH\u0007¢\u0006\u0002\u0010\u000e\u001a\u001a\u0010\u000b\u001a\u00020\u0001*\u00020\u00012\f\u0010\u000b\u001a\b\u0012\u0004\u0012\u00020\r0\u000fH\u0007\u001a\u0012\u0010\u001c\u001a\u00020\u0001*\u00020\u00012\u0006\u0010\u001d\u001a\u00020\u0006\u001a\u0012\u0010\u001c\u001a\u00020\u001e*\u00020\u001e2\u0006\u0010\u001d\u001a\u00020\u0006\u001a\u0010\u0010\u001f\u001a\u00020 2\u0006\u0010\u001d\u001a\u00020\u0006H\u0002\u001a\u0012\u0010$\u001a\u00020\u0001*\u00020\u00012\u0006\u0010%\u001a\u00020 \u001a\u0012\u0010$\u001a\u00020\u001e*\u00020\u001e2\u0006\u0010%\u001a\u00020 \u001a\u0012\u0010)\u001a\u00020\u0001*\u00020\u00012\u0006\u0010*\u001a\u00020+\u001a\u0012\u0010)\u001a\u00020\u001e*\u00020\u001e2\u0006\u0010*\u001a\u00020+\u001a\u0014\u00100\u001a\u00020\u0001*\u00020\u00012\u0006\u00100\u001a\u000201H\u0007\u001a\u0014\u00100\u001a\u00020\u001e*\u00020\u001e2\u0006\u00100\u001a\u000201H\u0007\u001a\u0012\u00106\u001a\u00020\u0001*\u00020\u00012\u0006\u00107\u001a\u000208\u001a\u0012\u00106\u001a\u00020\u001e*\u00020\u001e2\u0006\u00107\u001a\u000208\u001a\u0014\u0010=\u001a\u00020\u0001*\u00020\u00012\b\u0010>\u001a\u0004\u0018\u00010?\u001a\u0014\u0010=\u001a\u00020\u0001*\u00020\u00012\b\u0010=\u001a\u0004\u0018\u00010@\u001a\u0014\u0010E\u001a\u00020\u0001*\u00020\u00012\u0006\u00107\u001a\u000208H\u0007\u001a\u0014\u0010E\u001a\u00020\u001e*\u00020\u001e2\u0006\u00107\u001a\u000208H\u0007\u001a\u0012\u0010H\u001a\u00020\u0001*\u00020\u00012\u0006\u00107\u001a\u000208\u001a\u0012\u0010H\u001a\u00020\u001e*\u00020\u001e2\u0006\u00107\u001a\u000208\u001a\u0012\u0010K\u001a\u00020\u0001*\u00020\u00012\u0006\u00107\u001a\u000208\u001a\u0012\u0010K\u001a\u00020\u001e*\u00020\u001e2\u0006\u00107\u001a\u000208\"$\u0010\u000b\u001a\b\u0012\u0004\u0012\u00020\r0\u000f*\u00020\u00108FX\u0087\u0004¢\u0006\f\u0012\u0004\b\u0011\u0010\u0012\u001a\u0004\b\u0013\u0010\u0014\"$\u0010\u000b\u001a\b\u0012\u0004\u0012\u00020\r0\u000f*\u00020\u00158FX\u0087\u0004¢\u0006\f\u0012\u0004\b\u0011\u0010\u0016\u001a\u0004\b\u0013\u0010\u0017\"*\u0010\u000b\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\r0\u000f0\u0018*\u00020\u00198FX\u0087\u0004¢\u0006\f\u0012\u0004\b\u0011\u0010\u001a\u001a\u0004\b\u0013\u0010\u001b\"\u0015\u0010!\u001a\u00020\u0006*\u00020\u00108F¢\u0006\u0006\u001a\u0004\b\"\u0010#\"\u0015\u0010$\u001a\u00020 *\u00020\u00108F¢\u0006\u0006\u001a\u0004\b&\u0010'\"\u001b\u0010$\u001a\b\u0012\u0004\u0012\u00020 0\u0018*\u00020\u00198F¢\u0006\u0006\u001a\u0004\b&\u0010\u001b\"\u0014\u0010(\u001a\b\u0012\u0004\u0012\u00020 0\u0018X\u0082\u0004¢\u0006\u0002\n\u0000\"\u0015\u0010)\u001a\u00020+*\u00020\u00108F¢\u0006\u0006\u001a\u0004\b,\u0010-\"\u0015\u0010)\u001a\u00020+*\u00020\u00158F¢\u0006\u0006\u001a\u0004\b,\u0010.\"\u001b\u0010)\u001a\b\u0012\u0004\u0012\u00020+0\u0018*\u00020\u00198F¢\u0006\u0006\u001a\u0004\b,\u0010\u001b\"\u0014\u0010/\u001a\b\u0012\u0004\u0012\u00020+0\u0018X\u0082\u0004¢\u0006\u0002\n\u0000\"\u0017\u00100\u001a\u0004\u0018\u000101*\u00020\u00108G¢\u0006\u0006\u001a\u0004\b2\u00103\"\u0017\u00100\u001a\u0004\u0018\u000101*\u00020\u00158G¢\u0006\u0006\u001a\u0004\b2\u00104\"\u001d\u00100\u001a\n\u0012\u0006\u0012\u0004\u0018\u0001010\u0018*\u00020\u00198G¢\u0006\u0006\u001a\u0004\b2\u0010\u001b\"\u0016\u00105\u001a\n\u0012\u0006\u0012\u0004\u0018\u0001010\u0018X\u0082\u0004¢\u0006\u0002\n\u0000\"\u0015\u00106\u001a\u000208*\u00020\u00108F¢\u0006\u0006\u001a\u0004\b9\u0010:\"\u0015\u00106\u001a\u000208*\u00020\u00158F¢\u0006\u0006\u001a\u0004\b9\u0010;\"\u001b\u00106\u001a\b\u0012\u0004\u0012\u0002080\u0018*\u00020\u00198F¢\u0006\u0006\u001a\u0004\b9\u0010\u001b\"\u0014\u0010<\u001a\b\u0012\u0004\u0012\u0002080\u0018X\u0082\u0004¢\u0006\u0002\n\u0000\"\u0017\u0010=\u001a\u0004\u0018\u00010@*\u00020\u00108F¢\u0006\u0006\u001a\u0004\bA\u0010B\"\u0017\u0010=\u001a\u0004\u0018\u00010@*\u00020\u00158F¢\u0006\u0006\u001a\u0004\bA\u0010C\"\u001d\u0010=\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010@0\u0018*\u00020\u00198F¢\u0006\u0006\u001a\u0004\bA\u0010\u001b\"\u0016\u0010D\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010@0\u0018X\u0082\u0004¢\u0006\u0002\n\u0000\"\u001e\u0010E\u001a\u000208*\u00020\u00108FX\u0087\u0004¢\u0006\f\u0012\u0004\bF\u0010\u0012\u001a\u0004\bG\u0010:\"\u001e\u0010E\u001a\u000208*\u00020\u00158FX\u0087\u0004¢\u0006\f\u0012\u0004\bF\u0010\u0016\u001a\u0004\bG\u0010;\"$\u0010E\u001a\b\u0012\u0004\u0012\u0002080\u0018*\u00020\u00198FX\u0087\u0004¢\u0006\f\u0012\u0004\bF\u0010\u001a\u001a\u0004\bG\u0010\u001b\"\u0015\u0010H\u001a\u000208*\u00020\u00108F¢\u0006\u0006\u001a\u0004\bI\u0010:\"\u0015\u0010H\u001a\u000208*\u00020\u00158F¢\u0006\u0006\u001a\u0004\bI\u0010;\"\u001b\u0010H\u001a\b\u0012\u0004\u0012\u0002080\u0018*\u00020\u00198F¢\u0006\u0006\u001a\u0004\bI\u0010\u001b\"\u0014\u0010J\u001a\b\u0012\u0004\u0012\u0002080\u0018X\u0082\u0004¢\u0006\u0002\n\u0000\"\u0015\u0010K\u001a\u000208*\u00020\u00108F¢\u0006\u0006\u001a\u0004\bL\u0010:\"\u0015\u0010K\u001a\u000208*\u00020\u00158F¢\u0006\u0006\u001a\u0004\bL\u0010;\"\u001b\u0010K\u001a\b\u0012\u0004\u0012\u0002080\u0018*\u00020\u00198F¢\u0006\u0006\u001a\u0004\bL\u0010\u001b\"\u0014\u0010M\u001a\b\u0012\u0004\u0012\u0002080\u0018X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006N"}, d2 = {TypedValues.AttributesType.S_TARGET, "Lcoil3/request/ImageRequest$Builder;", "imageView", "Landroid/widget/ImageView;", "placeholder", "drawableResId", "", "drawable", "Landroid/graphics/drawable/Drawable;", "error", "fallback", "transformations", "", "Lcoil3/transform/Transformation;", "(Lcoil3/request/ImageRequest$Builder;[Lcoil3/transform/Transformation;)Lcoil3/request/ImageRequest$Builder;", "", "Lcoil3/request/ImageRequest;", "getTransformations$annotations", "(Lcoil3/request/ImageRequest;)V", "getTransformations", "(Lcoil3/request/ImageRequest;)Ljava/util/List;", "Lcoil3/request/Options;", "(Lcoil3/request/Options;)V", "(Lcoil3/request/Options;)Ljava/util/List;", "Lcoil3/Extras$Key;", "Lcoil3/Extras$Key$Companion;", "(Lcoil3/Extras$Key$Companion;)V", "(Lcoil3/Extras$Key$Companion;)Lcoil3/Extras$Key;", "crossfade", "durationMillis", "Lcoil3/ImageLoader$Builder;", "newCrossfadeTransitionFactory", "Lcoil3/transition/Transition$Factory;", "crossfadeMillis", "getCrossfadeMillis", "(Lcoil3/request/ImageRequest;)I", "transitionFactory", "factory", "getTransitionFactory", "(Lcoil3/request/ImageRequest;)Lcoil3/transition/Transition$Factory;", "transitionFactoryKey", "bitmapConfig", "config", "Landroid/graphics/Bitmap$Config;", "getBitmapConfig", "(Lcoil3/request/ImageRequest;)Landroid/graphics/Bitmap$Config;", "(Lcoil3/request/Options;)Landroid/graphics/Bitmap$Config;", "bitmapConfigKey", "colorSpace", "Landroid/graphics/ColorSpace;", "getColorSpace", "(Lcoil3/request/ImageRequest;)Landroid/graphics/ColorSpace;", "(Lcoil3/request/Options;)Landroid/graphics/ColorSpace;", "colorSpaceKey", "premultipliedAlpha", "enable", "", "getPremultipliedAlpha", "(Lcoil3/request/ImageRequest;)Z", "(Lcoil3/request/Options;)Z", "premultipliedAlphaKey", "lifecycle", "owner", "Landroidx/lifecycle/LifecycleOwner;", "Landroidx/lifecycle/Lifecycle;", "getLifecycle", "(Lcoil3/request/ImageRequest;)Landroidx/lifecycle/Lifecycle;", "(Lcoil3/request/Options;)Landroidx/lifecycle/Lifecycle;", "lifecycleKey", "allowConversionToBitmap", "getAllowConversionToBitmap$annotations", "getAllowConversionToBitmap", "allowHardware", "getAllowHardware", "allowHardwareKey", "allowRgb565", "getAllowRgb565", "allowRgb565Key", "coil-core_release"}, k = 2, mv = {2, 2, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class ImageRequests_androidKt {
     private static final Extras.Key<Transition.Factory> transitionFactoryKey = new Extras.Key<>(Transition.Factory.NONE);
     private static final Extras.Key<Bitmap.Config> bitmapConfigKey = new Extras.Key<>(Utils_androidKt.getDEFAULT_BITMAP_CONFIG());
@@ -35,27 +33,27 @@ public final class ImageRequests_androidKt {
     private static final Extras.Key<Boolean> allowRgb565Key = new Extras.Key<>(false);
 
     @Deprecated(level = DeprecationLevel.HIDDEN, message = "Kept for binary compatibility.")
-    public static /* synthetic */ void getAllowConversionToBitmap$annotations(Extras.Key.Companion companion) {
+    public static void getAllowConversionToBitmap$annotations(Extras.Key.Companion companion) {
     }
 
     @Deprecated(level = DeprecationLevel.HIDDEN, message = "Kept for binary compatibility.")
-    public static /* synthetic */ void getAllowConversionToBitmap$annotations(ImageRequest imageRequest) {
+    public static void getAllowConversionToBitmap$annotations(ImageRequest imageRequest) {
     }
 
     @Deprecated(level = DeprecationLevel.HIDDEN, message = "Kept for binary compatibility.")
-    public static /* synthetic */ void getAllowConversionToBitmap$annotations(Options options) {
+    public static void getAllowConversionToBitmap$annotations(Options options) {
     }
 
     @Deprecated(level = DeprecationLevel.HIDDEN, message = "Kept for binary compatibility.")
-    public static /* synthetic */ void getTransformations$annotations(Extras.Key.Companion companion) {
+    public static void getTransformations$annotations(Extras.Key.Companion companion) {
     }
 
     @Deprecated(level = DeprecationLevel.HIDDEN, message = "Kept for binary compatibility.")
-    public static /* synthetic */ void getTransformations$annotations(ImageRequest imageRequest) {
+    public static void getTransformations$annotations(ImageRequest imageRequest) {
     }
 
     @Deprecated(level = DeprecationLevel.HIDDEN, message = "Kept for binary compatibility.")
-    public static /* synthetic */ void getTransformations$annotations(Options options) {
+    public static void getTransformations$annotations(Options options) {
     }
 
     public static final ImageRequest.Builder target(ImageRequest.Builder builder, ImageView imageView) {
@@ -63,8 +61,8 @@ public final class ImageRequests_androidKt {
     }
 
     public static final ImageRequest.Builder placeholder(ImageRequest.Builder builder, final int i) {
-        return builder.placeholder(new Function1() { // from class: coil3.request.ImageRequests_androidKt$$ExternalSyntheticLambda2
-            @Override // kotlin.jvm.functions.Function1
+        return builder.placeholder(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 Image asImage;
                 asImage = Image_androidKt.asImage(ContextsKt.getDrawableCompat(((ImageRequest) obj).getContext(), i));
@@ -78,8 +76,8 @@ public final class ImageRequests_androidKt {
     }
 
     public static final ImageRequest.Builder error(ImageRequest.Builder builder, final int i) {
-        return builder.error(new Function1() { // from class: coil3.request.ImageRequests_androidKt$$ExternalSyntheticLambda1
-            @Override // kotlin.jvm.functions.Function1
+        return builder.error(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 Image asImage;
                 asImage = Image_androidKt.asImage(ContextsKt.getDrawableCompat(((ImageRequest) obj).getContext(), i));
@@ -93,8 +91,8 @@ public final class ImageRequests_androidKt {
     }
 
     public static final ImageRequest.Builder fallback(ImageRequest.Builder builder, final int i) {
-        return builder.fallback(new Function1() { // from class: coil3.request.ImageRequests_androidKt$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        return builder.fallback(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 Image asImage;
                 asImage = Image_androidKt.asImage(ContextsKt.getDrawableCompat(((ImageRequest) obj).getContext(), i));

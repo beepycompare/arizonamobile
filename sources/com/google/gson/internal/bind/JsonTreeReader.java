@@ -14,19 +14,18 @@ import java.util.Arrays;
 import java.util.Iterator;
 import java.util.Map;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* loaded from: classes5.dex */
 public final class JsonTreeReader extends JsonReader {
     private int[] pathIndices;
     private String[] pathNames;
     private Object[] stack;
     private int stackSize;
-    private static final Reader UNREADABLE_READER = new Reader() { // from class: com.google.gson.internal.bind.JsonTreeReader.1
-        @Override // java.io.Reader
+    private static final Reader UNREADABLE_READER = new Reader() {
+        @Override
         public int read(char[] cArr, int i, int i2) {
             throw new AssertionError();
         }
 
-        @Override // java.io.Reader, java.io.Closeable, java.lang.AutoCloseable
+        @Override
         public void close() {
             throw new AssertionError();
         }
@@ -42,14 +41,14 @@ public final class JsonTreeReader extends JsonReader {
         push(jsonElement);
     }
 
-    @Override // com.google.gson.stream.JsonReader
+    @Override
     public void beginArray() throws IOException {
         expect(JsonToken.BEGIN_ARRAY);
         push(((JsonArray) peekStack()).iterator());
         this.pathIndices[this.stackSize - 1] = 0;
     }
 
-    @Override // com.google.gson.stream.JsonReader
+    @Override
     public void endArray() throws IOException {
         expect(JsonToken.END_ARRAY);
         popStack();
@@ -62,13 +61,13 @@ public final class JsonTreeReader extends JsonReader {
         }
     }
 
-    @Override // com.google.gson.stream.JsonReader
+    @Override
     public void beginObject() throws IOException {
         expect(JsonToken.BEGIN_OBJECT);
         push(((JsonObject) peekStack()).entrySet().iterator());
     }
 
-    @Override // com.google.gson.stream.JsonReader
+    @Override
     public void endObject() throws IOException {
         expect(JsonToken.END_OBJECT);
         this.pathNames[this.stackSize - 1] = null;
@@ -82,13 +81,13 @@ public final class JsonTreeReader extends JsonReader {
         }
     }
 
-    @Override // com.google.gson.stream.JsonReader
+    @Override
     public boolean hasNext() throws IOException {
         JsonToken peek = peek();
         return (peek == JsonToken.END_OBJECT || peek == JsonToken.END_ARRAY || peek == JsonToken.END_DOCUMENT) ? false : true;
     }
 
-    @Override // com.google.gson.stream.JsonReader
+    @Override
     public JsonToken peek() throws IOException {
         if (this.stackSize == 0) {
             return JsonToken.END_DOCUMENT;
@@ -162,12 +161,12 @@ public final class JsonTreeReader extends JsonReader {
         return str;
     }
 
-    @Override // com.google.gson.stream.JsonReader
+    @Override
     public String nextName() throws IOException {
         return nextName(false);
     }
 
-    @Override // com.google.gson.stream.JsonReader
+    @Override
     public String nextString() throws IOException {
         JsonToken peek = peek();
         if (peek != JsonToken.STRING && peek != JsonToken.NUMBER) {
@@ -183,7 +182,7 @@ public final class JsonTreeReader extends JsonReader {
         return asString;
     }
 
-    @Override // com.google.gson.stream.JsonReader
+    @Override
     public boolean nextBoolean() throws IOException {
         expect(JsonToken.BOOLEAN);
         boolean asBoolean = ((JsonPrimitive) popStack()).getAsBoolean();
@@ -196,7 +195,7 @@ public final class JsonTreeReader extends JsonReader {
         return asBoolean;
     }
 
-    @Override // com.google.gson.stream.JsonReader
+    @Override
     public void nextNull() throws IOException {
         expect(JsonToken.NULL);
         popStack();
@@ -208,7 +207,7 @@ public final class JsonTreeReader extends JsonReader {
         }
     }
 
-    @Override // com.google.gson.stream.JsonReader
+    @Override
     public double nextDouble() throws IOException {
         JsonToken peek = peek();
         if (peek != JsonToken.NUMBER && peek != JsonToken.STRING) {
@@ -228,7 +227,7 @@ public final class JsonTreeReader extends JsonReader {
         return asDouble;
     }
 
-    @Override // com.google.gson.stream.JsonReader
+    @Override
     public long nextLong() throws IOException {
         JsonToken peek = peek();
         if (peek != JsonToken.NUMBER && peek != JsonToken.STRING) {
@@ -245,7 +244,7 @@ public final class JsonTreeReader extends JsonReader {
         return asLong;
     }
 
-    @Override // com.google.gson.stream.JsonReader
+    @Override
     public int nextInt() throws IOException {
         JsonToken peek = peek();
         if (peek != JsonToken.NUMBER && peek != JsonToken.STRING) {
@@ -262,8 +261,7 @@ public final class JsonTreeReader extends JsonReader {
         return asInt;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public JsonElement nextJsonElement() throws IOException {
+    JsonElement nextJsonElement() throws IOException {
         JsonToken peek = peek();
         if (peek == JsonToken.NAME || peek == JsonToken.END_ARRAY || peek == JsonToken.END_OBJECT || peek == JsonToken.END_DOCUMENT) {
             throw new IllegalStateException("Unexpected " + peek + " when reading a JsonElement.");
@@ -273,17 +271,14 @@ public final class JsonTreeReader extends JsonReader {
         return jsonElement;
     }
 
-    @Override // com.google.gson.stream.JsonReader, java.io.Closeable, java.lang.AutoCloseable
+    @Override
     public void close() throws IOException {
         this.stack = new Object[]{SENTINEL_CLOSED};
         this.stackSize = 1;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: com.google.gson.internal.bind.JsonTreeReader$2  reason: invalid class name */
-    /* loaded from: classes5.dex */
-    public static /* synthetic */ class AnonymousClass2 {
-        static final /* synthetic */ int[] $SwitchMap$com$google$gson$stream$JsonToken;
+    static class AnonymousClass2 {
+        static final int[] $SwitchMap$com$google$gson$stream$JsonToken;
 
         static {
             int[] iArr = new int[JsonToken.values().length];
@@ -307,7 +302,7 @@ public final class JsonTreeReader extends JsonReader {
         }
     }
 
-    @Override // com.google.gson.stream.JsonReader
+    @Override
     public void skipValue() throws IOException {
         int i = AnonymousClass2.$SwitchMap$com$google$gson$stream$JsonToken[peek().ordinal()];
         if (i == 1) {
@@ -327,7 +322,7 @@ public final class JsonTreeReader extends JsonReader {
         }
     }
 
-    @Override // com.google.gson.stream.JsonReader
+    @Override
     public String toString() {
         return getClass().getSimpleName() + locationString();
     }
@@ -385,12 +380,12 @@ public final class JsonTreeReader extends JsonReader {
         }
     }
 
-    @Override // com.google.gson.stream.JsonReader
+    @Override
     public String getPath() {
         return getPath(false);
     }
 
-    @Override // com.google.gson.stream.JsonReader
+    @Override
     public String getPreviousPath() {
         return getPath(true);
     }

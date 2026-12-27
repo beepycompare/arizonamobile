@@ -1,10 +1,7 @@
 package com.google.android.gms.measurement.internal;
 
 import com.google.android.gms.common.internal.Preconditions;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement@@23.2.0 */
-/* loaded from: classes4.dex */
-public final class zzpe {
+final class zzpe {
     private final zzpg zza;
     private int zzb = 1;
     private long zzc = zzd();
@@ -36,8 +33,7 @@ public final class zzpe {
         return this.zza.zzba().currentTimeMillis() >= this.zzc;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ long zzc() {
+    final long zzc() {
         return this.zzc;
     }
 }

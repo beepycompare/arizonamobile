@@ -16,7 +16,6 @@ import androidx.viewpager.widget.ViewPager;
 import java.lang.ref.WeakReference;
 import java.util.Locale;
 @ViewPager.DecorView
-/* loaded from: classes3.dex */
 public class PagerTitleStrip extends ViewGroup {
     private static final float SIDE_ALPHA = 0.6f;
     private static final int TEXT_SPACING = 16;
@@ -37,16 +36,14 @@ public class PagerTitleStrip extends ViewGroup {
     private static final int[] ATTRS = {16842804, 16842901, 16842904, 16842927};
     private static final int[] TEXT_ATTRS = {16843660};
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static class SingleLineAllCapsTransform extends SingleLineTransformationMethod {
+    private static class SingleLineAllCapsTransform extends SingleLineTransformationMethod {
         private Locale mLocale;
 
         SingleLineAllCapsTransform(Context context) {
             this.mLocale = context.getResources().getConfiguration().locale;
         }
 
-        @Override // android.text.method.ReplacementTransformationMethod, android.text.method.TransformationMethod
+        @Override
         public CharSequence getTransformation(CharSequence charSequence, View view) {
             CharSequence transformation = super.getTransformation(charSequence, view);
             if (transformation != null) {
@@ -157,7 +154,7 @@ public class PagerTitleStrip extends ViewGroup {
         requestLayout();
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
         ViewParent parent = getParent();
@@ -173,7 +170,7 @@ public class PagerTitleStrip extends ViewGroup {
         updateAdapter(weakReference != null ? weakReference.get() : null, adapter);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         ViewPager viewPager = this.mPager;
@@ -208,7 +205,7 @@ public class PagerTitleStrip extends ViewGroup {
         this.mUpdatingText = false;
     }
 
-    @Override // android.view.View, android.view.ViewParent
+    @Override
     public void requestLayout() {
         if (this.mUpdatingText) {
             return;
@@ -234,8 +231,7 @@ public class PagerTitleStrip extends ViewGroup {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void updateTextPositions(int i, float f, boolean z) {
+    void updateTextPositions(int i, float f, boolean z) {
         int i2;
         int i3;
         int i4;
@@ -307,7 +303,7 @@ public class PagerTitleStrip extends ViewGroup {
         this.mUpdatingPositions = false;
     }
 
-    @Override // android.view.View
+    @Override
     protected void onMeasure(int i, int i2) {
         int max;
         if (View.MeasureSpec.getMode(i) != 1073741824) {
@@ -328,7 +324,7 @@ public class PagerTitleStrip extends ViewGroup {
         setMeasuredDimension(size, View.resolveSizeAndState(max, i2, this.mCurrText.getMeasuredState() << 16));
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
         if (this.mPager != null) {
             float f = this.mLastKnownPositionOffset;
@@ -339,8 +335,7 @@ public class PagerTitleStrip extends ViewGroup {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getMinHeight() {
+    int getMinHeight() {
         Drawable background = getBackground();
         if (background != null) {
             return background.getIntrinsicHeight();
@@ -348,15 +343,13 @@ public class PagerTitleStrip extends ViewGroup {
         return 0;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public class PageListener extends DataSetObserver implements ViewPager.OnPageChangeListener, ViewPager.OnAdapterChangeListener {
+    private class PageListener extends DataSetObserver implements ViewPager.OnPageChangeListener, ViewPager.OnAdapterChangeListener {
         private int mScrollState;
 
         PageListener() {
         }
 
-        @Override // androidx.viewpager.widget.ViewPager.OnPageChangeListener
+        @Override
         public void onPageScrolled(int i, float f, int i2) {
             if (f > 0.5f) {
                 i++;
@@ -364,7 +357,7 @@ public class PagerTitleStrip extends ViewGroup {
             PagerTitleStrip.this.updateTextPositions(i, f, false);
         }
 
-        @Override // androidx.viewpager.widget.ViewPager.OnPageChangeListener
+        @Override
         public void onPageSelected(int i) {
             if (this.mScrollState == 0) {
                 PagerTitleStrip pagerTitleStrip = PagerTitleStrip.this;
@@ -375,17 +368,17 @@ public class PagerTitleStrip extends ViewGroup {
             }
         }
 
-        @Override // androidx.viewpager.widget.ViewPager.OnPageChangeListener
+        @Override
         public void onPageScrollStateChanged(int i) {
             this.mScrollState = i;
         }
 
-        @Override // androidx.viewpager.widget.ViewPager.OnAdapterChangeListener
+        @Override
         public void onAdapterChanged(ViewPager viewPager, PagerAdapter pagerAdapter, PagerAdapter pagerAdapter2) {
             PagerTitleStrip.this.updateAdapter(pagerAdapter, pagerAdapter2);
         }
 
-        @Override // android.database.DataSetObserver
+        @Override
         public void onChanged() {
             PagerTitleStrip pagerTitleStrip = PagerTitleStrip.this;
             pagerTitleStrip.updateText(pagerTitleStrip.mPager.getCurrentItem(), PagerTitleStrip.this.mPager.getAdapter());

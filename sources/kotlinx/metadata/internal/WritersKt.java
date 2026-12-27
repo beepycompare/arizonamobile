@@ -37,19 +37,15 @@ import kotlinx.metadata.internal.extensions.MetadataExtensions;
 import kotlinx.metadata.internal.metadata.ProtoBuf;
 import kotlinx.metadata.internal.metadata.deserialization.VersionRequirement;
 import kotlinx.metadata.internal.metadata.serialization.MutableVersionRequirementTable;
-/* compiled from: Writers.kt */
 @Metadata(d1 = {"\u0000\u0098\u0001\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u001a\u0014\u0010\u0000\u001a\u00020\u0001*\u00020\u00022\u0006\u0010\u0003\u001a\u00020\u0004H\u0002\u001a\u0014\u0010\u0005\u001a\u00020\u0006*\u00020\u00022\u0006\u0010\u0007\u001a\u00020\bH\u0003\u001a\u0014\u0010\t\u001a\u00020\n*\u00020\u00022\u0006\u0010\u000b\u001a\u00020\fH\u0003\u001a\u0014\u0010\r\u001a\u00020\u000e*\u00020\u00022\u0006\u0010\u000f\u001a\u00020\u0010H\u0003\u001a\u0014\u0010\u0011\u001a\u00020\u0012*\u00020\u00022\u0006\u0010\u0013\u001a\u00020\u0014H\u0002\u001a\u0012\u0010\u0015\u001a\u00020\u0016*\u00020\u00022\u0006\u0010\u0017\u001a\u00020\u0018\u001a\u0014\u0010\u0019\u001a\u00020\u001a*\u00020\u00022\u0006\u0010\u001b\u001a\u00020\u001cH\u0002\u001a\u0014\u0010\u001d\u001a\u00020\u001e*\u00020\u00022\u0006\u0010\u001f\u001a\u00020 H\u0002\u001a\u0014\u0010!\u001a\u00020\"*\u00020\u00022\u0006\u0010#\u001a\u00020$H\u0002\u001a\u0014\u0010%\u001a\u00020&*\u00020\u00022\u0006\u0010'\u001a\u00020(H\u0002\u001a\u0014\u0010)\u001a\u00020**\u00020\u00022\u0006\u0010+\u001a\u00020,H\u0002\u001a\u001b\u0010-\u001a\u0004\u0018\u00010.*\u00020\u00022\u0006\u0010/\u001a\u000200H\u0002¢\u0006\u0002\u00101¨\u00062"}, d2 = {"writeConstructor", "Lkotlinx/metadata/internal/metadata/ProtoBuf$Constructor$Builder;", "Lkotlinx/metadata/internal/WriteContext;", "kmConstructor", "Lkotlinx/metadata/KmConstructor;", "writeContract", "Lkotlinx/metadata/internal/metadata/ProtoBuf$Contract;", "contract", "Lkotlinx/metadata/KmContract;", "writeEffect", "Lkotlinx/metadata/internal/metadata/ProtoBuf$Effect;", "effect", "Lkotlinx/metadata/KmEffect;", "writeEffectExpression", "Lkotlinx/metadata/internal/metadata/ProtoBuf$Expression;", "effectExpression", "Lkotlinx/metadata/KmEffectExpression;", "writeFunction", "Lkotlinx/metadata/internal/metadata/ProtoBuf$Function$Builder;", "kmFunction", "Lkotlinx/metadata/KmFunction;", "writeProperty", "Lkotlinx/metadata/internal/metadata/ProtoBuf$Property$Builder;", "kmProperty", "Lkotlinx/metadata/KmProperty;", "writeType", "Lkotlinx/metadata/internal/metadata/ProtoBuf$Type$Builder;", "kmType", "Lkotlinx/metadata/KmType;", "writeTypeAlias", "Lkotlinx/metadata/internal/metadata/ProtoBuf$TypeAlias$Builder;", "typeAlias", "Lkotlinx/metadata/KmTypeAlias;", "writeTypeParameter", "Lkotlinx/metadata/internal/metadata/ProtoBuf$TypeParameter$Builder;", "kmTypeParameter", "Lkotlinx/metadata/KmTypeParameter;", "writeTypeProjection", "Lkotlinx/metadata/internal/metadata/ProtoBuf$Type$Argument$Builder;", "argument", "Lkotlinx/metadata/KmTypeProjection;", "writeValueParameter", "Lkotlinx/metadata/internal/metadata/ProtoBuf$ValueParameter$Builder;", "kmValueParameter", "Lkotlinx/metadata/KmValueParameter;", "writeVersionRequirement", "", "kmVersionRequirement", "Lkotlinx/metadata/KmVersionRequirement;", "(Lkotlinx/metadata/internal/WriteContext;Lkotlinx/metadata/KmVersionRequirement;)Ljava/lang/Integer;", "kotlinx-metadata"}, k = 2, mv = {1, 9, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class WritersKt {
 
-    /* compiled from: Writers.kt */
     @Metadata(k = 3, mv = {1, 9, 0}, xi = 48)
-    /* loaded from: classes5.dex */
-    public /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
-        public static final /* synthetic */ int[] $EnumSwitchMapping$1;
-        public static final /* synthetic */ int[] $EnumSwitchMapping$2;
-        public static final /* synthetic */ int[] $EnumSwitchMapping$3;
+    public class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
+        public static final int[] $EnumSwitchMapping$1;
+        public static final int[] $EnumSwitchMapping$2;
+        public static final int[] $EnumSwitchMapping$3;
 
         static {
             int[] iArr = new int[KmVersionRequirementVersionKind.values().length];
@@ -115,7 +111,6 @@ public final class WritersKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final ProtoBuf.TypeParameter.Builder writeTypeParameter(WriteContext writeContext, KmTypeParameter kmTypeParameter) {
         ProtoBuf.TypeParameter.Builder newBuilder = ProtoBuf.TypeParameter.newBuilder();
         for (KmType kmType : kmTypeParameter.getUpperBounds()) {
@@ -161,7 +156,6 @@ public final class WritersKt {
         return newBuilder;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final ProtoBuf.Type.Builder writeType(WriteContext writeContext, KmType kmType) {
         ProtoBuf.Type.Builder newBuilder = ProtoBuf.Type.newBuilder();
         KmClassifier classifier = kmType.getClassifier();
@@ -207,7 +201,6 @@ public final class WritersKt {
         return newBuilder;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final ProtoBuf.Constructor.Builder writeConstructor(WriteContext writeContext, KmConstructor kmConstructor) {
         ProtoBuf.Constructor.Builder newBuilder = ProtoBuf.Constructor.newBuilder();
         for (KmValueParameter kmValueParameter : kmConstructor.getValueParameters()) {
@@ -232,7 +225,6 @@ public final class WritersKt {
         return newBuilder;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final ProtoBuf.Function.Builder writeFunction(WriteContext writeContext, KmFunction kmFunction) {
         ProtoBuf.Function.Builder newBuilder = ProtoBuf.Function.newBuilder();
         List<KmTypeParameter> typeParameters = kmFunction.getTypeParameters();
@@ -349,7 +341,6 @@ public final class WritersKt {
         return newBuilder;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final ProtoBuf.TypeAlias.Builder writeTypeAlias(WriteContext writeContext, KmTypeAlias kmTypeAlias) {
         ProtoBuf.TypeAlias.Builder newBuilder = ProtoBuf.TypeAlias.newBuilder();
         List<KmTypeParameter> typeParameters = kmTypeAlias.getTypeParameters();
@@ -386,7 +377,6 @@ public final class WritersKt {
         return newBuilder;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Integer writeVersionRequirement(WriteContext writeContext, KmVersionRequirement kmVersionRequirement) {
         ProtoBuf.VersionRequirement.VersionKind versionKind;
         ProtoBuf.VersionRequirement.Level level;
@@ -431,14 +421,13 @@ public final class WritersKt {
             newBuilder.setMessage(writeContext.get(message));
         }
         KmVersion version = kmVersionRequirement.getVersion();
-        new VersionRequirement.Version(version.component1(), version.component2(), version.component3()).encode(new Function1<Integer, Unit>() { // from class: kotlinx.metadata.internal.WritersKt$writeVersionRequirement$1
-            /* JADX INFO: Access modifiers changed from: package-private */
+        new VersionRequirement.Version(version.component1(), version.component2(), version.component3()).encode(new Function1<Integer, Unit>() {
             {
                 super(1);
             }
 
-            @Override // kotlin.jvm.functions.Function1
-            public /* bridge */ /* synthetic */ Unit invoke(Integer num) {
+            @Override
+            public Unit invoke(Integer num) {
                 invoke(num.intValue());
                 return Unit.INSTANCE;
             }
@@ -448,14 +437,13 @@ public final class WritersKt {
                 Intrinsics.checkNotNull(builder);
                 builder.setVersion(i3);
             }
-        }, new Function1<Integer, Unit>() { // from class: kotlinx.metadata.internal.WritersKt$writeVersionRequirement$2
-            /* JADX INFO: Access modifiers changed from: package-private */
+        }, new Function1<Integer, Unit>() {
             {
                 super(1);
             }
 
-            @Override // kotlin.jvm.functions.Function1
-            public /* bridge */ /* synthetic */ Unit invoke(Integer num) {
+            @Override
+            public Unit invoke(Integer num) {
                 invoke(num.intValue());
                 return Unit.INSTANCE;
             }

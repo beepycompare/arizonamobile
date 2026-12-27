@@ -6,9 +6,7 @@ import kotlin.jvm.internal.Intrinsics;
 import okio.BufferedSink;
 import okio.BufferedSource;
 import okio.Okio;
-/* compiled from: BufferedSocket.kt */
 @Metadata(d1 = {"\u0000\u0010\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\u001a\n\u0010\u0000\u001a\u00020\u0001*\u00020\u0002\u001a\n\u0010\u0000\u001a\u00020\u0001*\u00020\u0003¨\u0006\u0004"}, d2 = {"asBufferedSocket", "Lokhttp3/internal/connection/BufferedSocket;", "Ljava/net/Socket;", "Lokio/Socket;", "okhttp"}, k = 2, mv = {2, 2, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class BufferedSocketKt {
     public static final BufferedSocket asBufferedSocket(Socket socket) {
         Intrinsics.checkNotNullParameter(socket, "<this>");
@@ -17,29 +15,28 @@ public final class BufferedSocketKt {
 
     public static final BufferedSocket asBufferedSocket(final okio.Socket socket) {
         Intrinsics.checkNotNullParameter(socket, "<this>");
-        return new BufferedSocket(socket) { // from class: okhttp3.internal.connection.BufferedSocketKt$asBufferedSocket$1
+        return new BufferedSocket(socket) {
             private final okio.Socket delegate;
             private final BufferedSink sink;
             private final BufferedSource source;
 
-            /* JADX INFO: Access modifiers changed from: package-private */
             {
                 this.delegate = socket;
                 this.source = Okio.buffer(socket.getSource());
                 this.sink = Okio.buffer(socket.getSink());
             }
 
-            @Override // okio.Socket
+            @Override
             public BufferedSource getSource() {
                 return this.source;
             }
 
-            @Override // okio.Socket
+            @Override
             public BufferedSink getSink() {
                 return this.sink;
             }
 
-            @Override // okio.Socket
+            @Override
             public void cancel() {
                 this.delegate.cancel();
             }

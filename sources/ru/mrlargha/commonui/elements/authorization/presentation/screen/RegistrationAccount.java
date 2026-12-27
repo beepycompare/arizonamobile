@@ -45,9 +45,7 @@ import ru.mrlargha.commonui.elements.authorization.presentation.InterfaceManager
 import ru.mrlargha.commonui.elements.keyboard.customKeyboard.KeyboardEditText;
 import ru.mrlargha.commonui.utils.StringKt;
 import ru.mrlargha.commonui.utils.UtilsKt;
-/* compiled from: RegistrationAccount.kt */
 @Metadata(d1 = {"\u0000`\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u001b\u0018\u0000 ;2\u00020\u0001:\u0002:;B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\b\u0010\u001e\u001a\u00020\u001fH\u0002J\f\u0010 \u001a\u00020\u001f*\u00020!H\u0002J \u0010\"\u001a\u00020\u001f2\u0006\u0010#\u001a\u00020\u001a2\u0006\u0010$\u001a\u00020\u001a2\u0006\u0010%\u001a\u00020\u0018H\u0002J\u000e\u0010&\u001a\u00020\u00182\u0006\u0010'\u001a\u00020\u001aJ\u000e\u0010(\u001a\u00020\u001f2\u0006\u0010)\u001a\u00020\u001aJ\b\u0010*\u001a\u00020\u001fH\u0002J\b\u0010+\u001a\u00020\u001fH\u0002J\b\u0010,\u001a\u00020\u001fH\u0002J\b\u0010-\u001a\u00020\u001fH\u0002J\b\u0010.\u001a\u00020\u001fH\u0002J\b\u0010/\u001a\u00020\u001fH\u0002J\b\u00100\u001a\u00020\u001fH\u0002J\b\u00101\u001a\u00020\u001fH\u0002J\b\u00102\u001a\u00020\u001fH\u0002J\b\u00103\u001a\u00020\u001fH\u0002J\u0018\u0010\"\u001a\u00020\u001f2\u0006\u0010#\u001a\u00020\u001a2\u0006\u0010$\u001a\u00020\u001aH\u0002J\n\u00104\u001a\u0004\u0018\u00010\u001aH\u0002J\u0010\u00105\u001a\u00020\u001f2\u0006\u00106\u001a\u00020\u0018H\u0002J\u0010\u00107\u001a\u00020\u001f2\u0006\u00108\u001a\u00020\u0018H\u0016J\b\u00109\u001a\u00020\u001fH\u0016R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u000fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0011X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0013X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0014\u001a\u00020\u0015X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0015X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0017\u001a\u00020\u0018X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0019\u001a\u00020\u001aX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001b\u001a\u00020\u001aX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001c\u001a\u00020\u001aX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001d\u001a\u00020\u001aX\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006<"}, d2 = {"Lru/mrlargha/commonui/elements/authorization/presentation/screen/RegistrationAccount;", "Lru/mrlargha/commonui/elements/authorization/presentation/InterfaceController;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "<init>", "(Landroid/app/Activity;I)V", "registrationAccount", "Landroidx/constraintlayout/widget/ConstraintLayout;", "videoBinding", "Lru/mrlargha/commonui/databinding/BackgroundVideoBinding;", "notifier", "Lru/mrlargha/commonui/core/IBackendNotifier;", "registrationAccountBinding", "Lru/mrlargha/commonui/databinding/RegistrationAccountBinding;", "registrationButtonCooldown", "Lru/mrlargha/commonui/elements/authorization/presentation/screen/AuthorizationButtonCooldown;", "requestState", "Lru/mrlargha/commonui/elements/authorization/domain/RequestState;", "sharedPreferences", "Landroid/content/SharedPreferences;", "storage", "isInGameKeyboard", "", "localUsername", "", "localSurname", "localPassword", "localInvite", "setFilter", "", "checkRaisingContent", "Landroid/widget/EditText;", "addRegData", HintConstants.AUTOFILL_HINT_USERNAME, HintConstants.AUTOFILL_HINT_PASSWORD, "rememberMe", "isCyrillic", CmcdData.STREAMING_FORMAT_SS, "onServerAccountResponse", "data", "enableUsernameError", "disableUsernameError", "enableSurnameError", "disableSurnameError", "enablePasswordError", "disablePasswordError", "enableInviteError", "disableInviteError", "enableRegistrationButton", "disableRegistrationButton", "getServerId", "setRegisteredState", RemoteConfigConstants.ResponseFieldKey.STATE, "setVisible", "visible", "onRemovedFromAuthorizationFlow", "ContainerData", "Companion", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class RegistrationAccount implements InterfaceController {
     public static final Companion Companion = new Companion(null);
     private static final String REGDATA = "REGDATA";
@@ -102,8 +100,8 @@ public final class RegistrationAccount implements InterfaceController {
         this.localPassword = "";
         this.localInvite = "";
         mainBinding.video.addView(bind.registrationAccount, -1, -1);
-        bind.registrationAccountNextButton.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.authorization.presentation.screen.RegistrationAccount$$ExternalSyntheticLambda0
-            @Override // android.view.View.OnClickListener
+        bind.registrationAccountNextButton.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 RegistrationAccount._init_$lambda$0(RegistrationAccount.this, view);
             }
@@ -119,16 +117,16 @@ public final class RegistrationAccount implements InterfaceController {
         checkRaisingContent(registrationAccountUsernamePlaceholder);
         KeyboardEditText registrationAccountUsernamePlaceholder2 = bind.registrationAccountUsernamePlaceholder;
         Intrinsics.checkNotNullExpressionValue(registrationAccountUsernamePlaceholder2, "registrationAccountUsernamePlaceholder");
-        registrationAccountUsernamePlaceholder2.addTextChangedListener(new TextWatcher() { // from class: ru.mrlargha.commonui.elements.authorization.presentation.screen.RegistrationAccount$special$$inlined$addTextChangedListener$default$1
-            @Override // android.text.TextWatcher
+        registrationAccountUsernamePlaceholder2.addTextChangedListener(new TextWatcher() {
+            @Override
             public void beforeTextChanged(CharSequence charSequence, int i2, int i3, int i4) {
             }
 
-            @Override // android.text.TextWatcher
+            @Override
             public void onTextChanged(CharSequence charSequence, int i2, int i3, int i4) {
             }
 
-            @Override // android.text.TextWatcher
+            @Override
             public void afterTextChanged(Editable editable) {
                 RegistrationAccountBinding registrationAccountBinding;
                 RegistrationAccountBinding registrationAccountBinding2;
@@ -151,16 +149,16 @@ public final class RegistrationAccount implements InterfaceController {
         });
         KeyboardEditText registrationAccountSurnamePlaceholder2 = bind.registrationAccountSurnamePlaceholder;
         Intrinsics.checkNotNullExpressionValue(registrationAccountSurnamePlaceholder2, "registrationAccountSurnamePlaceholder");
-        registrationAccountSurnamePlaceholder2.addTextChangedListener(new TextWatcher() { // from class: ru.mrlargha.commonui.elements.authorization.presentation.screen.RegistrationAccount$special$$inlined$addTextChangedListener$default$2
-            @Override // android.text.TextWatcher
+        registrationAccountSurnamePlaceholder2.addTextChangedListener(new TextWatcher() {
+            @Override
             public void beforeTextChanged(CharSequence charSequence, int i2, int i3, int i4) {
             }
 
-            @Override // android.text.TextWatcher
+            @Override
             public void onTextChanged(CharSequence charSequence, int i2, int i3, int i4) {
             }
 
-            @Override // android.text.TextWatcher
+            @Override
             public void afterTextChanged(Editable editable) {
                 RegistrationAccountBinding registrationAccountBinding;
                 RegistrationAccountBinding registrationAccountBinding2;
@@ -183,16 +181,16 @@ public final class RegistrationAccount implements InterfaceController {
         });
         KeyboardEditText registrationAccountPasswordPlaceholder2 = bind.registrationAccountPasswordPlaceholder;
         Intrinsics.checkNotNullExpressionValue(registrationAccountPasswordPlaceholder2, "registrationAccountPasswordPlaceholder");
-        registrationAccountPasswordPlaceholder2.addTextChangedListener(new TextWatcher() { // from class: ru.mrlargha.commonui.elements.authorization.presentation.screen.RegistrationAccount$special$$inlined$addTextChangedListener$default$3
-            @Override // android.text.TextWatcher
+        registrationAccountPasswordPlaceholder2.addTextChangedListener(new TextWatcher() {
+            @Override
             public void beforeTextChanged(CharSequence charSequence, int i2, int i3, int i4) {
             }
 
-            @Override // android.text.TextWatcher
+            @Override
             public void onTextChanged(CharSequence charSequence, int i2, int i3, int i4) {
             }
 
-            @Override // android.text.TextWatcher
+            @Override
             public void afterTextChanged(Editable editable) {
                 RegistrationAccountBinding registrationAccountBinding;
                 RegistrationAccountBinding registrationAccountBinding2;
@@ -215,16 +213,16 @@ public final class RegistrationAccount implements InterfaceController {
         });
         KeyboardEditText registrationAccountInvitePlaceholder = bind.registrationAccountInvitePlaceholder;
         Intrinsics.checkNotNullExpressionValue(registrationAccountInvitePlaceholder, "registrationAccountInvitePlaceholder");
-        registrationAccountInvitePlaceholder.addTextChangedListener(new TextWatcher() { // from class: ru.mrlargha.commonui.elements.authorization.presentation.screen.RegistrationAccount$special$$inlined$addTextChangedListener$default$4
-            @Override // android.text.TextWatcher
+        registrationAccountInvitePlaceholder.addTextChangedListener(new TextWatcher() {
+            @Override
             public void beforeTextChanged(CharSequence charSequence, int i2, int i3, int i4) {
             }
 
-            @Override // android.text.TextWatcher
+            @Override
             public void onTextChanged(CharSequence charSequence, int i2, int i3, int i4) {
             }
 
-            @Override // android.text.TextWatcher
+            @Override
             public void afterTextChanged(Editable editable) {
                 RegistrationAccountBinding registrationAccountBinding;
                 RegistrationAccountBinding registrationAccountBinding2;
@@ -241,8 +239,8 @@ public final class RegistrationAccount implements InterfaceController {
                 RegistrationAccount.this.enableRegistrationButton();
             }
         });
-        bind.registrationAccountIsExistButton.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.authorization.presentation.screen.RegistrationAccount$$ExternalSyntheticLambda1
-            @Override // android.view.View.OnClickListener
+        bind.registrationAccountIsExistButton.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 RegistrationAccount._init_$lambda$6(RegistrationAccount.this, view);
             }
@@ -250,8 +248,7 @@ public final class RegistrationAccount implements InterfaceController {
         setFilter();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void _init_$lambda$0(RegistrationAccount registrationAccount, View view) {
+    static final void _init_$lambda$0(RegistrationAccount registrationAccount, View view) {
         if (registrationAccount.requestState == RequestState.SEND_TO_SERVER) {
             Toast.makeText(registrationAccount.targetActivity.getApplicationContext(), "Подождите...", 0).show();
         } else if (registrationAccount.requestState == RequestState.DISABLE) {
@@ -311,8 +308,7 @@ public final class RegistrationAccount implements InterfaceController {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void _init_$lambda$6(RegistrationAccount registrationAccount, View view) {
+    static final void _init_$lambda$6(RegistrationAccount registrationAccount, View view) {
         InterfaceController orCreateInterface = InterfaceManager.Companion.getOrCreateInterface(RegistrationInterfaceType.VIDEO_BACKGROUND.getId(), registrationAccount.targetActivity, registrationAccount.backendID);
         Intrinsics.checkNotNull(orCreateInterface, "null cannot be cast to non-null type ru.mrlargha.commonui.elements.authorization.presentation.screen.RegistrationVideoBackground");
         InterfaceController orCreateInterface2 = InterfaceManager.Companion.getOrCreateInterface(RegistrationInterfaceType.AUTH_INIT.getId(), registrationAccount.targetActivity, registrationAccount.backendID);
@@ -328,8 +324,8 @@ public final class RegistrationAccount implements InterfaceController {
         KeyboardEditText keyboardEditText = registrationAccountBinding.registrationAccountUsernamePlaceholder;
         InputFilter[] filters = keyboardEditText.getFilters();
         Intrinsics.checkNotNullExpressionValue(filters, "getFilters(...)");
-        keyboardEditText.setFilters((InputFilter[]) ArraysKt.plus(filters, AuthorizationUtilsKt.getRuLettersFilter(new Function0() { // from class: ru.mrlargha.commonui.elements.authorization.presentation.screen.RegistrationAccount$$ExternalSyntheticLambda4
-            @Override // kotlin.jvm.functions.Function0
+        keyboardEditText.setFilters((InputFilter[]) ArraysKt.plus(filters, AuthorizationUtilsKt.getRuLettersFilter(new Function0() {
+            @Override
             public final Object invoke() {
                 Unit filter$lambda$0$0;
                 filter$lambda$0$0 = RegistrationAccount.setFilter$lambda$0$0(RegistrationAccount.this);
@@ -339,8 +335,8 @@ public final class RegistrationAccount implements InterfaceController {
         KeyboardEditText keyboardEditText2 = registrationAccountBinding.registrationAccountSurnamePlaceholder;
         InputFilter[] filters2 = keyboardEditText2.getFilters();
         Intrinsics.checkNotNullExpressionValue(filters2, "getFilters(...)");
-        keyboardEditText2.setFilters((InputFilter[]) ArraysKt.plus(filters2, AuthorizationUtilsKt.getRuLettersFilter(new Function0() { // from class: ru.mrlargha.commonui.elements.authorization.presentation.screen.RegistrationAccount$$ExternalSyntheticLambda5
-            @Override // kotlin.jvm.functions.Function0
+        keyboardEditText2.setFilters((InputFilter[]) ArraysKt.plus(filters2, AuthorizationUtilsKt.getRuLettersFilter(new Function0() {
+            @Override
             public final Object invoke() {
                 Unit filter$lambda$0$1;
                 filter$lambda$0$1 = RegistrationAccount.setFilter$lambda$0$1(RegistrationAccount.this);
@@ -350,8 +346,8 @@ public final class RegistrationAccount implements InterfaceController {
         KeyboardEditText keyboardEditText3 = registrationAccountBinding.registrationAccountPasswordPlaceholder;
         InputFilter[] filters3 = keyboardEditText3.getFilters();
         Intrinsics.checkNotNullExpressionValue(filters3, "getFilters(...)");
-        keyboardEditText3.setFilters((InputFilter[]) ArraysKt.plus(filters3, AuthorizationUtilsKt.getRegistrationPasswordFilter(new Function0() { // from class: ru.mrlargha.commonui.elements.authorization.presentation.screen.RegistrationAccount$$ExternalSyntheticLambda6
-            @Override // kotlin.jvm.functions.Function0
+        keyboardEditText3.setFilters((InputFilter[]) ArraysKt.plus(filters3, AuthorizationUtilsKt.getRegistrationPasswordFilter(new Function0() {
+            @Override
             public final Object invoke() {
                 Unit filter$lambda$0$2;
                 filter$lambda$0$2 = RegistrationAccount.setFilter$lambda$0$2(RegistrationAccount.this);
@@ -360,19 +356,16 @@ public final class RegistrationAccount implements InterfaceController {
         })));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit setFilter$lambda$0$0(RegistrationAccount registrationAccount) {
         AuthorizationUtilsKt.showErrorToast(registrationAccount.targetActivity, "Имя пользователя должно состоять только из латинских букв");
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit setFilter$lambda$0$1(RegistrationAccount registrationAccount) {
         AuthorizationUtilsKt.showErrorToast(registrationAccount.targetActivity, "Фамилия пользователя должно состоять только из латинских букв");
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit setFilter$lambda$0$2(RegistrationAccount registrationAccount) {
         Activity activity = registrationAccount.targetActivity;
         Activity activity2 = activity;
@@ -385,22 +378,21 @@ public final class RegistrationAccount implements InterfaceController {
     private final void checkRaisingContent(final EditText editText) {
         final Ref.IntRef intRef = new Ref.IntRef();
         final RegistrationAccountBinding registrationAccountBinding = this.registrationAccountBinding;
-        editText.post(new Runnable() { // from class: ru.mrlargha.commonui.elements.authorization.presentation.screen.RegistrationAccount$$ExternalSyntheticLambda3
-            @Override // java.lang.Runnable
+        editText.post(new Runnable() {
+            @Override
             public final void run() {
                 RegistrationAccount.checkRaisingContent$lambda$0$0(RegistrationAccountBinding.this, editText, this, intRef);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void checkRaisingContent$lambda$0$0(final RegistrationAccountBinding registrationAccountBinding, EditText editText, final RegistrationAccount registrationAccount, final Ref.IntRef intRef) {
         int[] iArr = new int[2];
         registrationAccountBinding.registrationAccountPasswordPlaceholder.getLocationOnScreen(iArr);
         final int height = iArr[1] + registrationAccountBinding.registrationAccountPasswordPlaceholder.getHeight();
         final int height2 = registrationAccountBinding.registrationAccountBackground.getRootView().getHeight();
-        editText.getViewTreeObserver().addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() { // from class: ru.mrlargha.commonui.elements.authorization.presentation.screen.RegistrationAccount$checkRaisingContent$1$1$1
-            @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
+        editText.getViewTreeObserver().addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() {
+            @Override
             public void onGlobalLayout() {
                 Activity activity;
                 activity = RegistrationAccount.this.targetActivity;
@@ -429,7 +421,7 @@ public final class RegistrationAccount implements InterfaceController {
         LinkedHashMap linkedHashMap = new LinkedHashMap();
         String str3 = string;
         if (str3 != null && str3.length() != 0) {
-            Map map = (Map) new Gson().fromJson(string, new TypeToken<Map<String, ? extends ContainerData>>() { // from class: ru.mrlargha.commonui.elements.authorization.presentation.screen.RegistrationAccount$addRegData$type$1
+            Map map = (Map) new Gson().fromJson(string, new TypeToken<Map<String, ? extends ContainerData>>() {
             }.getType());
             Intrinsics.checkNotNull(map);
             linkedHashMap.putAll(map);
@@ -507,7 +499,6 @@ public final class RegistrationAccount implements InterfaceController {
         this.requestState = RequestState.DISABLE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void disableUsernameError() {
         this.registrationAccountBinding.registrationAccountUsernameCheck.setVisibility(8);
         this.requestState = RequestState.INIT;
@@ -520,7 +511,6 @@ public final class RegistrationAccount implements InterfaceController {
         this.requestState = RequestState.DISABLE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void disableSurnameError() {
         this.registrationAccountBinding.registrationAccountSurnameCheck.setVisibility(8);
         this.requestState = RequestState.INIT;
@@ -533,7 +523,6 @@ public final class RegistrationAccount implements InterfaceController {
         this.requestState = RequestState.DISABLE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void disablePasswordError() {
         this.registrationAccountBinding.registrationAccountPasswordCheck.setVisibility(8);
         this.requestState = RequestState.INIT;
@@ -546,28 +535,25 @@ public final class RegistrationAccount implements InterfaceController {
         this.requestState = RequestState.DISABLE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void disableInviteError() {
         this.registrationAccountBinding.registrationAccountInviteCheck.setVisibility(8);
         this.requestState = RequestState.INIT;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void enableRegistrationButton() {
         this.registrationButtonCooldown.showEnabled();
     }
 
     private final void disableRegistrationButton() {
-        this.registrationButtonCooldown.start(5000L, new Function0() { // from class: ru.mrlargha.commonui.elements.authorization.presentation.screen.RegistrationAccount$$ExternalSyntheticLambda2
-            @Override // kotlin.jvm.functions.Function0
+        this.registrationButtonCooldown.start(5000L, new Function0() {
+            @Override
             public final Object invoke() {
                 return RegistrationAccount.disableRegistrationButton$lambda$0(RegistrationAccount.this);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit disableRegistrationButton$lambda$0(RegistrationAccount registrationAccount) {
+    static final Unit disableRegistrationButton$lambda$0(RegistrationAccount registrationAccount) {
         registrationAccount.disableInviteError();
         registrationAccount.disablePasswordError();
         registrationAccount.disableSurnameError();
@@ -580,7 +566,7 @@ public final class RegistrationAccount implements InterfaceController {
         LinkedHashMap linkedHashMap = new LinkedHashMap();
         String str3 = string;
         if (str3 != null && str3.length() != 0) {
-            Map map = (Map) new Gson().fromJson(string, new TypeToken<Map<String, ? extends ContainerData>>() { // from class: ru.mrlargha.commonui.elements.authorization.presentation.screen.RegistrationAccount$addRegData$type$2
+            Map map = (Map) new Gson().fromJson(string, new TypeToken<Map<String, ? extends ContainerData>>() {
             }.getType());
             Intrinsics.checkNotNull(map);
             linkedHashMap.putAll(map);
@@ -599,25 +585,23 @@ public final class RegistrationAccount implements InterfaceController {
         this.sharedPreferences.edit().putBoolean(Authorization.NEW_ACCOUNT, z).apply();
     }
 
-    @Override // ru.mrlargha.commonui.elements.authorization.presentation.InterfaceController
+    @Override
     public void setVisible(boolean z) {
         this.registrationAccountBinding.registrationAccount.setVisibility(z ? 0 : 8);
     }
 
-    @Override // ru.mrlargha.commonui.elements.authorization.presentation.InterfaceController
+    @Override
     public void onRemovedFromAuthorizationFlow() {
         this.registrationButtonCooldown.showDisabled();
     }
 
-    /* compiled from: RegistrationAccount.kt */
     @Metadata(d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0013\n\u0002\u0010\b\n\u0002\b\u0002\b\u0086\b\u0018\u00002\u00020\u0001B\u001f\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0006¢\u0006\u0004\b\u0007\u0010\bJ\t\u0010\u0013\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0014\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0015\u001a\u00020\u0006HÆ\u0003J'\u0010\u0016\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u0006HÆ\u0001J\u0014\u0010\u0017\u001a\u00020\u00062\b\u0010\u0018\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010\u0019\u001a\u00020\u001aHÖ\u0081\u0004J\n\u0010\u001b\u001a\u00020\u0003HÖ\u0081\u0004R\u001a\u0010\u0002\u001a\u00020\u0003X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\t\u0010\n\"\u0004\b\u000b\u0010\fR\u001a\u0010\u0004\u001a\u00020\u0003X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\r\u0010\n\"\u0004\b\u000e\u0010\fR\u001a\u0010\u0005\u001a\u00020\u0006X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u000f\u0010\u0010\"\u0004\b\u0011\u0010\u0012¨\u0006\u001c"}, d2 = {"Lru/mrlargha/commonui/elements/authorization/presentation/screen/RegistrationAccount$ContainerData;", "", HintConstants.AUTOFILL_HINT_USERNAME, "", HintConstants.AUTOFILL_HINT_PASSWORD, "rememberMe", "", "<init>", "(Ljava/lang/String;Ljava/lang/String;Z)V", "getUsername", "()Ljava/lang/String;", "setUsername", "(Ljava/lang/String;)V", "getPassword", "setPassword", "getRememberMe", "()Z", "setRememberMe", "(Z)V", "component1", "component2", "component3", "copy", "equals", "other", "hashCode", "", "toString", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class ContainerData {
         private String password;
         private boolean rememberMe;
         private String username;
 
-        public static /* synthetic */ ContainerData copy$default(ContainerData containerData, String str, String str2, boolean z, int i, Object obj) {
+        public static ContainerData copy$default(ContainerData containerData, String str, String str2, boolean z, int i, Object obj) {
             if ((i & 1) != 0) {
                 str = containerData.username;
             }
@@ -704,11 +688,9 @@ public final class RegistrationAccount implements InterfaceController {
         }
     }
 
-    /* compiled from: RegistrationAccount.kt */
     @Metadata(d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0010\t\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082T¢\u0006\u0002\n\u0000¨\u0006\n"}, d2 = {"Lru/mrlargha/commonui/elements/authorization/presentation/screen/RegistrationAccount$Companion;", "", "<init>", "()V", "SP_NAME", "", "REGDATA", RegistrationAccount.SERVER_ID, "REGISTRATION_BUTTON_COOLDOWN_MILLIS", "", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

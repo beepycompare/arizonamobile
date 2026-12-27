@@ -1,18 +1,15 @@
 package io.appmetrica.analytics.coreutils.impl;
 
 import io.appmetrica.analytics.coreapi.internal.servicecomponents.ActivationBarrierCallback;
-/* loaded from: classes5.dex */
 public final class m implements Runnable {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final /* synthetic */ ActivationBarrierCallback f352a;
+    public final ActivationBarrierCallback f351a;
 
     public m(ActivationBarrierCallback activationBarrierCallback) {
-        this.f352a = activationBarrierCallback;
+        this.f351a = activationBarrierCallback;
     }
 
-    @Override // java.lang.Runnable
+    @Override
     public final void run() {
-        this.f352a.onWaitFinished();
+        this.f351a.onWaitFinished();
     }
 }

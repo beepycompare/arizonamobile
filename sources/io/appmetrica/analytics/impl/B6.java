@@ -3,32 +3,29 @@ package io.appmetrica.analytics.impl;
 import io.appmetrica.analytics.AppMetricaConfig;
 import io.appmetrica.analytics.coreutils.internal.logger.LoggerStorage;
 import java.util.Map;
-/* loaded from: classes5.dex */
-public final class B6 implements InterfaceC0602tb {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final C6 f474a;
+public final class B6 implements InterfaceC0603tb {
+    public final C6 f473a;
     public final Zh b;
 
     public B6(C6 c6) {
-        this.f474a = c6;
+        this.f473a = c6;
         this.b = c6.a();
-        C0569s4.l().getClass();
+        C0570s4.l().getClass();
     }
 
-    @Override // io.appmetrica.analytics.impl.InterfaceC0602tb
-    public final void a(C0615to c0615to) {
-        Qi qi = this.f474a.f494a;
-        Ph a2 = qi.a(c0615to, this.b);
+    @Override
+    public final void a(C0616to c0616to) {
+        Qi qi = this.f473a.f493a;
+        Ph a2 = qi.a(c0616to, this.b);
         Zh zh = a2.e;
-        InterfaceC0561rm interfaceC0561rm = qi.e;
-        if (interfaceC0561rm != null) {
-            zh.b.setUuid(((C0536qm) interfaceC0561rm).g());
+        InterfaceC0562rm interfaceC0562rm = qi.e;
+        if (interfaceC0562rm != null) {
+            zh.b.setUuid(((C0537qm) interfaceC0562rm).g());
         } else {
             zh.getClass();
         }
         qi.c.b(a2);
-        LoggerStorage.getMainPublicOrAnonymousLogger().info("Unhandled exception received: " + c0615to, new Object[0]);
+        LoggerStorage.getMainPublicOrAnonymousLogger().info("Unhandled exception received: " + c0616to, new Object[0]);
     }
 
     public final void a(AppMetricaConfig appMetricaConfig) {
@@ -40,7 +37,7 @@ public final class B6 implements InterfaceC0602tb {
                 String value = entry.getValue();
                 synchronized (zh) {
                     W8 w8 = zh.c;
-                    w8.b.b(w8.f827a, key, value);
+                    w8.b.b(w8.f826a, key, value);
                 }
             }
         }

@@ -7,7 +7,6 @@ import android.view.View;
 import android.view.animation.DecelerateInterpolator;
 import android.view.animation.LinearInterpolator;
 import androidx.recyclerview.widget.RecyclerView;
-/* loaded from: classes3.dex */
 public class LinearSmoothScroller extends RecyclerView.SmoothScroller {
     private static final boolean DEBUG = false;
     private static final float MILLISECONDS_PER_INCH = 25.0f;
@@ -33,7 +32,7 @@ public class LinearSmoothScroller extends RecyclerView.SmoothScroller {
         return i3;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.SmoothScroller
+    @Override
     protected void onStart() {
     }
 
@@ -41,7 +40,7 @@ public class LinearSmoothScroller extends RecyclerView.SmoothScroller {
         this.mDisplayMetrics = context.getResources().getDisplayMetrics();
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.SmoothScroller
+    @Override
     protected void onTargetFound(View view, RecyclerView.State state, RecyclerView.SmoothScroller.Action action) {
         int calculateDxToMakeVisible = calculateDxToMakeVisible(view, getHorizontalSnapPreference());
         int calculateDyToMakeVisible = calculateDyToMakeVisible(view, getVerticalSnapPreference());
@@ -51,7 +50,7 @@ public class LinearSmoothScroller extends RecyclerView.SmoothScroller {
         }
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.SmoothScroller
+    @Override
     protected void onSeekTargetStep(int i, int i2, RecyclerView.State state, RecyclerView.SmoothScroller.Action action) {
         if (getChildCount() == 0) {
             stop();
@@ -65,7 +64,7 @@ public class LinearSmoothScroller extends RecyclerView.SmoothScroller {
         }
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.SmoothScroller
+    @Override
     protected void onStop() {
         this.mInterimTargetDy = 0;
         this.mInterimTargetDx = 0;
@@ -84,13 +83,11 @@ public class LinearSmoothScroller extends RecyclerView.SmoothScroller {
         return this.mMillisPerPixel;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public int calculateTimeForDeceleration(int i) {
+    protected int calculateTimeForDeceleration(int i) {
         return (int) Math.ceil(calculateTimeForScrolling(i) / 0.3356d);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public int calculateTimeForScrolling(int i) {
+    protected int calculateTimeForScrolling(int i) {
         return (int) Math.ceil(Math.abs(i) * getSpeedPerPixel());
     }
 

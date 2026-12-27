@@ -14,9 +14,7 @@ import androidx.media3.common.util.Log;
 import androidx.media3.exoplayer.StreamVolumeManager;
 import com.google.common.base.Function;
 import com.google.common.base.Preconditions;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes3.dex */
-public final class StreamVolumeManager {
+final class StreamVolumeManager {
     private static final String TAG = "StreamVolumeManager";
     private static final String VOLUME_CHANGED_ACTION = "android.media.VOLUME_CHANGED_ACTION";
     private final Context applicationContext;
@@ -26,39 +24,35 @@ public final class StreamVolumeManager {
     private final BackgroundThreadStateHandler<StreamVolumeState> stateHandler;
     private int volumeBeforeMute;
 
-    /* loaded from: classes3.dex */
     public interface Listener {
         void onStreamTypeChanged(int i);
 
         void onStreamVolumeChanged(int i, boolean z);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ StreamVolumeState lambda$release$11(StreamVolumeState streamVolumeState) {
+    static StreamVolumeState lambda$release$11(StreamVolumeState streamVolumeState) {
         return streamVolumeState;
     }
 
     public StreamVolumeManager(Context context, Listener listener, final int i, Looper looper, Looper looper2, Clock clock) {
         this.applicationContext = context.getApplicationContext();
         this.listener = listener;
-        BackgroundThreadStateHandler<StreamVolumeState> backgroundThreadStateHandler = new BackgroundThreadStateHandler<>(new StreamVolumeState(i, 0, false, 0, 0), looper, looper2, clock, new BackgroundThreadStateHandler.StateChangeListener() { // from class: androidx.media3.exoplayer.StreamVolumeManager$$ExternalSyntheticLambda0
-            @Override // androidx.media3.common.util.BackgroundThreadStateHandler.StateChangeListener
+        BackgroundThreadStateHandler<StreamVolumeState> backgroundThreadStateHandler = new BackgroundThreadStateHandler<>(new StreamVolumeState(i, 0, false, 0, 0), looper, looper2, clock, new BackgroundThreadStateHandler.StateChangeListener() {
+            @Override
             public final void onStateChanged(Object obj, Object obj2) {
                 StreamVolumeManager.this.onStreamVolumeStateChanged((StreamVolumeManager.StreamVolumeState) obj, (StreamVolumeManager.StreamVolumeState) obj2);
             }
         });
         this.stateHandler = backgroundThreadStateHandler;
-        backgroundThreadStateHandler.runInBackground(new Runnable() { // from class: androidx.media3.exoplayer.StreamVolumeManager$$ExternalSyntheticLambda5
-            @Override // java.lang.Runnable
+        backgroundThreadStateHandler.runInBackground(new Runnable() {
+            @Override
             public final void run() {
                 StreamVolumeManager.this.m8877lambda$new$0$androidxmedia3exoplayerStreamVolumeManager(i);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$new$0$androidx-media3-exoplayer-StreamVolumeManager  reason: not valid java name */
-    public /* synthetic */ void m8877lambda$new$0$androidxmedia3exoplayerStreamVolumeManager(int i) {
+    void m8877lambda$new$0$androidxmedia3exoplayerStreamVolumeManager(int i) {
         this.audioManager = (AudioManager) Preconditions.checkNotNull((AudioManager) this.applicationContext.getSystemService(MimeTypes.BASE_TYPE_AUDIO));
         VolumeChangeReceiver volumeChangeReceiver = new VolumeChangeReceiver();
         try {
@@ -71,27 +65,24 @@ public final class StreamVolumeManager {
     }
 
     public void setStreamType(final int i) {
-        this.stateHandler.updateStateAsync(new Function() { // from class: androidx.media3.exoplayer.StreamVolumeManager$$ExternalSyntheticLambda10
-            @Override // com.google.common.base.Function
+        this.stateHandler.updateStateAsync(new Function() {
+            @Override
             public final Object apply(Object obj) {
                 return StreamVolumeManager.lambda$setStreamType$1(i, (StreamVolumeManager.StreamVolumeState) obj);
             }
-        }, new Function() { // from class: androidx.media3.exoplayer.StreamVolumeManager$$ExternalSyntheticLambda11
-            @Override // com.google.common.base.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 return StreamVolumeManager.this.m8881xb3c607b2(i, (StreamVolumeManager.StreamVolumeState) obj);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ StreamVolumeState lambda$setStreamType$1(int i, StreamVolumeState streamVolumeState) {
+    static StreamVolumeState lambda$setStreamType$1(int i, StreamVolumeState streamVolumeState) {
         return new StreamVolumeState(i, streamVolumeState.volume, streamVolumeState.muted, streamVolumeState.minVolume, streamVolumeState.maxVolume);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$setStreamType$2$androidx-media3-exoplayer-StreamVolumeManager  reason: not valid java name */
-    public /* synthetic */ StreamVolumeState m8881xb3c607b2(int i, StreamVolumeState streamVolumeState) {
+    StreamVolumeState m8881xb3c607b2(int i, StreamVolumeState streamVolumeState) {
         return streamVolumeState.streamType == i ? streamVolumeState : generateState(i);
     }
 
@@ -112,27 +103,24 @@ public final class StreamVolumeManager {
     }
 
     public void setVolume(final int i, final int i2) {
-        this.stateHandler.updateStateAsync(new Function() { // from class: androidx.media3.exoplayer.StreamVolumeManager$$ExternalSyntheticLambda8
-            @Override // com.google.common.base.Function
+        this.stateHandler.updateStateAsync(new Function() {
+            @Override
             public final Object apply(Object obj) {
                 return StreamVolumeManager.lambda$setVolume$3(i, (StreamVolumeManager.StreamVolumeState) obj);
             }
-        }, new Function() { // from class: androidx.media3.exoplayer.StreamVolumeManager$$ExternalSyntheticLambda9
-            @Override // com.google.common.base.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 return StreamVolumeManager.this.m8882lambda$setVolume$4$androidxmedia3exoplayerStreamVolumeManager(i, i2, (StreamVolumeManager.StreamVolumeState) obj);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ StreamVolumeState lambda$setVolume$3(int i, StreamVolumeState streamVolumeState) {
+    static StreamVolumeState lambda$setVolume$3(int i, StreamVolumeState streamVolumeState) {
         return new StreamVolumeState(streamVolumeState.streamType, (i < streamVolumeState.minVolume || i > streamVolumeState.maxVolume) ? streamVolumeState.volume : i, i == 0, streamVolumeState.minVolume, streamVolumeState.maxVolume);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$setVolume$4$androidx-media3-exoplayer-StreamVolumeManager  reason: not valid java name */
-    public /* synthetic */ StreamVolumeState m8882lambda$setVolume$4$androidxmedia3exoplayerStreamVolumeManager(int i, int i2, StreamVolumeState streamVolumeState) {
+    StreamVolumeState m8882lambda$setVolume$4$androidxmedia3exoplayerStreamVolumeManager(int i, int i2, StreamVolumeState streamVolumeState) {
         if (i == streamVolumeState.volume || i < streamVolumeState.minVolume || i > streamVolumeState.maxVolume) {
             return streamVolumeState;
         }
@@ -141,27 +129,24 @@ public final class StreamVolumeManager {
     }
 
     public void increaseVolume(final int i) {
-        this.stateHandler.updateStateAsync(new Function() { // from class: androidx.media3.exoplayer.StreamVolumeManager$$ExternalSyntheticLambda3
-            @Override // com.google.common.base.Function
+        this.stateHandler.updateStateAsync(new Function() {
+            @Override
             public final Object apply(Object obj) {
                 return StreamVolumeManager.lambda$increaseVolume$5((StreamVolumeManager.StreamVolumeState) obj);
             }
-        }, new Function() { // from class: androidx.media3.exoplayer.StreamVolumeManager$$ExternalSyntheticLambda4
-            @Override // com.google.common.base.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 return StreamVolumeManager.this.m8876x1af3b470(i, (StreamVolumeManager.StreamVolumeState) obj);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ StreamVolumeState lambda$increaseVolume$5(StreamVolumeState streamVolumeState) {
+    static StreamVolumeState lambda$increaseVolume$5(StreamVolumeState streamVolumeState) {
         return new StreamVolumeState(streamVolumeState.streamType, streamVolumeState.volume < streamVolumeState.maxVolume ? streamVolumeState.volume + 1 : streamVolumeState.maxVolume, false, streamVolumeState.minVolume, streamVolumeState.maxVolume);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$increaseVolume$6$androidx-media3-exoplayer-StreamVolumeManager  reason: not valid java name */
-    public /* synthetic */ StreamVolumeState m8876x1af3b470(int i, StreamVolumeState streamVolumeState) {
+    StreamVolumeState m8876x1af3b470(int i, StreamVolumeState streamVolumeState) {
         if (streamVolumeState.volume >= streamVolumeState.maxVolume) {
             return streamVolumeState;
         }
@@ -170,27 +155,24 @@ public final class StreamVolumeManager {
     }
 
     public void decreaseVolume(final int i) {
-        this.stateHandler.updateStateAsync(new Function() { // from class: androidx.media3.exoplayer.StreamVolumeManager$$ExternalSyntheticLambda6
-            @Override // com.google.common.base.Function
+        this.stateHandler.updateStateAsync(new Function() {
+            @Override
             public final Object apply(Object obj) {
                 return StreamVolumeManager.lambda$decreaseVolume$7((StreamVolumeManager.StreamVolumeState) obj);
             }
-        }, new Function() { // from class: androidx.media3.exoplayer.StreamVolumeManager$$ExternalSyntheticLambda7
-            @Override // com.google.common.base.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 return StreamVolumeManager.this.m8875x928d2e4e(i, (StreamVolumeManager.StreamVolumeState) obj);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ StreamVolumeState lambda$decreaseVolume$7(StreamVolumeState streamVolumeState) {
+    static StreamVolumeState lambda$decreaseVolume$7(StreamVolumeState streamVolumeState) {
         return new StreamVolumeState(streamVolumeState.streamType, streamVolumeState.volume > streamVolumeState.minVolume ? streamVolumeState.volume - 1 : streamVolumeState.minVolume, streamVolumeState.volume <= 1, streamVolumeState.minVolume, streamVolumeState.maxVolume);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$decreaseVolume$8$androidx-media3-exoplayer-StreamVolumeManager  reason: not valid java name */
-    public /* synthetic */ StreamVolumeState m8875x928d2e4e(int i, StreamVolumeState streamVolumeState) {
+    StreamVolumeState m8875x928d2e4e(int i, StreamVolumeState streamVolumeState) {
         if (streamVolumeState.volume <= streamVolumeState.minVolume) {
             return streamVolumeState;
         }
@@ -199,28 +181,24 @@ public final class StreamVolumeManager {
     }
 
     public void setMuted(final boolean z, final int i) {
-        this.stateHandler.updateStateAsync(new Function() { // from class: androidx.media3.exoplayer.StreamVolumeManager$$ExternalSyntheticLambda12
-            @Override // com.google.common.base.Function
+        this.stateHandler.updateStateAsync(new Function() {
+            @Override
             public final Object apply(Object obj) {
                 return StreamVolumeManager.this.m8880lambda$setMuted$9$androidxmedia3exoplayerStreamVolumeManager(z, (StreamVolumeManager.StreamVolumeState) obj);
             }
-        }, new Function() { // from class: androidx.media3.exoplayer.StreamVolumeManager$$ExternalSyntheticLambda13
-            @Override // com.google.common.base.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 return StreamVolumeManager.this.m8879lambda$setMuted$10$androidxmedia3exoplayerStreamVolumeManager(z, i, (StreamVolumeManager.StreamVolumeState) obj);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$setMuted$9$androidx-media3-exoplayer-StreamVolumeManager  reason: not valid java name */
-    public /* synthetic */ StreamVolumeState m8880lambda$setMuted$9$androidxmedia3exoplayerStreamVolumeManager(boolean z, StreamVolumeState streamVolumeState) {
+    StreamVolumeState m8880lambda$setMuted$9$androidxmedia3exoplayerStreamVolumeManager(boolean z, StreamVolumeState streamVolumeState) {
         return new StreamVolumeState(streamVolumeState.streamType, streamVolumeState.muted == z ? streamVolumeState.volume : z ? 0 : this.volumeBeforeMute, z, streamVolumeState.minVolume, streamVolumeState.maxVolume);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$setMuted$10$androidx-media3-exoplayer-StreamVolumeManager  reason: not valid java name */
-    public /* synthetic */ StreamVolumeState m8879lambda$setMuted$10$androidxmedia3exoplayerStreamVolumeManager(boolean z, int i, StreamVolumeState streamVolumeState) {
+    StreamVolumeState m8879lambda$setMuted$10$androidxmedia3exoplayerStreamVolumeManager(boolean z, int i, StreamVolumeState streamVolumeState) {
         if (streamVolumeState.muted == z) {
             return streamVolumeState;
         }
@@ -230,22 +208,20 @@ public final class StreamVolumeManager {
     }
 
     public void release() {
-        this.stateHandler.updateStateAsync(new Function() { // from class: androidx.media3.exoplayer.StreamVolumeManager$$ExternalSyntheticLambda1
-            @Override // com.google.common.base.Function
+        this.stateHandler.updateStateAsync(new Function() {
+            @Override
             public final Object apply(Object obj) {
                 return StreamVolumeManager.lambda$release$11((StreamVolumeManager.StreamVolumeState) obj);
             }
-        }, new Function() { // from class: androidx.media3.exoplayer.StreamVolumeManager$$ExternalSyntheticLambda2
-            @Override // com.google.common.base.Function
+        }, new Function() {
+            @Override
             public final Object apply(Object obj) {
                 return StreamVolumeManager.this.m8878lambda$release$12$androidxmedia3exoplayerStreamVolumeManager((StreamVolumeManager.StreamVolumeState) obj);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$release$12$androidx-media3-exoplayer-StreamVolumeManager  reason: not valid java name */
-    public /* synthetic */ StreamVolumeState m8878lambda$release$12$androidxmedia3exoplayerStreamVolumeManager(StreamVolumeState streamVolumeState) {
+    StreamVolumeState m8878lambda$release$12$androidxmedia3exoplayerStreamVolumeManager(StreamVolumeState streamVolumeState) {
         VolumeChangeReceiver volumeChangeReceiver = this.receiver;
         if (volumeChangeReceiver != null) {
             try {
@@ -258,7 +234,6 @@ public final class StreamVolumeManager {
         return streamVolumeState;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void onStreamVolumeStateChanged(StreamVolumeState streamVolumeState, StreamVolumeState streamVolumeState2) {
         if (!streamVolumeState.muted && streamVolumeState2.muted) {
             this.volumeBeforeMute = streamVolumeState.volume;
@@ -272,15 +247,12 @@ public final class StreamVolumeManager {
         this.listener.onStreamTypeChanged(streamVolumeState2.streamType);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public StreamVolumeState generateState(int i) {
         Preconditions.checkNotNull(this.audioManager);
         return new StreamVolumeState(i, AudioManagerCompat.getStreamVolume(this.audioManager, i), AudioManagerCompat.isStreamMute(this.audioManager, i), AudioManagerCompat.getStreamMinVolume(this.audioManager, i), AudioManagerCompat.getStreamMaxVolume(this.audioManager, i));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class StreamVolumeState {
+    private static final class StreamVolumeState {
         public final int maxVolume;
         public final int minVolume;
         public final boolean muted;
@@ -296,25 +268,21 @@ public final class StreamVolumeManager {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public final class VolumeChangeReceiver extends BroadcastReceiver {
+    private final class VolumeChangeReceiver extends BroadcastReceiver {
         private VolumeChangeReceiver() {
         }
 
-        @Override // android.content.BroadcastReceiver
+        @Override
         public void onReceive(Context context, Intent intent) {
-            StreamVolumeManager.this.stateHandler.runInBackground(new Runnable() { // from class: androidx.media3.exoplayer.StreamVolumeManager$VolumeChangeReceiver$$ExternalSyntheticLambda0
-                @Override // java.lang.Runnable
+            StreamVolumeManager.this.stateHandler.runInBackground(new Runnable() {
+                @Override
                 public final void run() {
                     StreamVolumeManager.VolumeChangeReceiver.this.m8883x433070e5();
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$onReceive$0$androidx-media3-exoplayer-StreamVolumeManager$VolumeChangeReceiver  reason: not valid java name */
-        public /* synthetic */ void m8883x433070e5() {
+        void m8883x433070e5() {
             if (StreamVolumeManager.this.receiver == null) {
                 return;
             }

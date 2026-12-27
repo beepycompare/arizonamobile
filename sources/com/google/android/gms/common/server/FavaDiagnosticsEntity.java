@@ -5,8 +5,6 @@ import android.os.Parcelable;
 import com.google.android.gms.common.internal.ReflectedParcelable;
 import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public class FavaDiagnosticsEntity extends AbstractSafeParcelable implements ReflectedParcelable {
     public static final Parcelable.Creator<FavaDiagnosticsEntity> CREATOR = new zaa();
     final int zaa;
@@ -19,7 +17,7 @@ public class FavaDiagnosticsEntity extends AbstractSafeParcelable implements Ref
         this.zac = i2;
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public final void writeToParcel(Parcel parcel, int i) {
         int i2 = this.zaa;
         int beginObjectHeader = SafeParcelWriter.beginObjectHeader(parcel);

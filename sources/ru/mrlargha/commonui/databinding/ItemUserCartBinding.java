@@ -10,7 +10,6 @@ import androidx.constraintlayout.widget.Guideline;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class ItemUserCartBinding implements ViewBinding {
     public final Guideline guidelineVer;
     public final ImageView ivRemoveCart;
@@ -26,7 +25,7 @@ public final class ItemUserCartBinding implements ViewBinding {
         this.tvItemPrice = tvItemPrice;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

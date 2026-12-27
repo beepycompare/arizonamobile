@@ -6,23 +6,18 @@ import com.google.firebase.crashlytics.internal.Logger;
 import com.google.firebase.crashlytics.internal.NativeSessionFileProvider;
 import com.google.firebase.crashlytics.internal.model.StaticSessionData;
 import com.google.firebase.crashlytics.internal.persistence.FileStore;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public class FirebaseCrashlyticsNdk implements CrashlyticsNativeComponent {
+class FirebaseCrashlyticsNdk implements CrashlyticsNativeComponent {
     private static FirebaseCrashlyticsNdk instance;
     private final CrashpadController controller;
     private String currentSessionId;
     private boolean installHandlerDuringPrepareSession;
     private SignalHandlerInstaller signalHandlerInstaller;
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public interface SignalHandlerInstaller {
+    private interface SignalHandlerInstaller {
         void installHandler();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static FirebaseCrashlyticsNdk create(Context context, boolean z) {
+    static FirebaseCrashlyticsNdk create(Context context, boolean z) {
         FirebaseCrashlyticsNdk firebaseCrashlyticsNdk = new FirebaseCrashlyticsNdk(new CrashpadController(context, new JniNativeApi(context), new FileStore(context)), z);
         instance = firebaseCrashlyticsNdk;
         return firebaseCrashlyticsNdk;
@@ -33,26 +28,26 @@ public class FirebaseCrashlyticsNdk implements CrashlyticsNativeComponent {
         this.installHandlerDuringPrepareSession = z;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.CrashlyticsNativeComponent
+    @Override
     public boolean hasCrashDataForCurrentSession() {
         String str = this.currentSessionId;
         return str != null && hasCrashDataForSession(str);
     }
 
-    @Override // com.google.firebase.crashlytics.internal.CrashlyticsNativeComponent
+    @Override
     public boolean hasCrashDataForSession(String str) {
         return this.controller.hasCrashDataForSession(str);
     }
 
-    @Override // com.google.firebase.crashlytics.internal.CrashlyticsNativeComponent
+    @Override
     public synchronized void prepareNativeSession(final String str, final String str2, final long j, final StaticSessionData staticSessionData) {
         try {
             try {
                 this.currentSessionId = str;
-                SignalHandlerInstaller signalHandlerInstaller = new SignalHandlerInstaller() { // from class: com.google.firebase.crashlytics.ndk.FirebaseCrashlyticsNdk$$ExternalSyntheticLambda0
-                    @Override // com.google.firebase.crashlytics.ndk.FirebaseCrashlyticsNdk.SignalHandlerInstaller
+                SignalHandlerInstaller signalHandlerInstaller = new SignalHandlerInstaller() {
+                    @Override
                     public final void installHandler() {
-                        FirebaseCrashlyticsNdk.this.m9776x251e82b0(str, str2, j, staticSessionData);
+                        FirebaseCrashlyticsNdk.this.m9777x251e82b0(str, str2, j, staticSessionData);
                     }
                 };
                 this.signalHandlerInstaller = signalHandlerInstaller;
@@ -68,9 +63,7 @@ public class FirebaseCrashlyticsNdk implements CrashlyticsNativeComponent {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$prepareNativeSession$0$com-google-firebase-crashlytics-ndk-FirebaseCrashlyticsNdk  reason: not valid java name */
-    public /* synthetic */ void m9776x251e82b0(String str, String str2, long j, StaticSessionData staticSessionData) {
+    void m9777x251e82b0(String str, String str2, long j, StaticSessionData staticSessionData) {
         Logger.getLogger().d("Initializing native session: " + str);
         if (this.controller.initialize(str, str2, j, staticSessionData)) {
             return;
@@ -78,7 +71,7 @@ public class FirebaseCrashlyticsNdk implements CrashlyticsNativeComponent {
         Logger.getLogger().w("Failed to initialize Crashlytics NDK for session " + str);
     }
 
-    @Override // com.google.firebase.crashlytics.internal.CrashlyticsNativeComponent
+    @Override
     public NativeSessionFileProvider getSessionFileProvider(String str) {
         return new SessionFilesProvider(this.controller.getFilesForSession(str));
     }

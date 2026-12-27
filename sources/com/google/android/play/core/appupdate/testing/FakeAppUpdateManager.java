@@ -19,8 +19,6 @@ import com.google.android.play.core.install.InstallStateUpdatedListener;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
-/* compiled from: com.google.android.play:app-update@@2.1.0 */
-/* loaded from: classes4.dex */
 public class FakeAppUpdateManager implements AppUpdateManager {
     private final zzc zza;
     private final Context zzb;
@@ -73,7 +71,7 @@ public class FakeAppUpdateManager implements AppUpdateManager {
         return false;
     }
 
-    @Override // com.google.android.play.core.appupdate.AppUpdateManager
+    @Override
     public Task<Void> completeUpdate() {
         if (this.zze != 0) {
             return Tasks.forException(new InstallException(this.zze));
@@ -136,7 +134,7 @@ public class FakeAppUpdateManager implements AppUpdateManager {
         }
     }
 
-    @Override // com.google.android.play.core.appupdate.AppUpdateManager
+    @Override
     public Task<AppUpdateInfo> getAppUpdateInfo() {
         PendingIntent pendingIntent;
         PendingIntent pendingIntent2;
@@ -225,7 +223,7 @@ public class FakeAppUpdateManager implements AppUpdateManager {
         return this.zzn;
     }
 
-    @Override // com.google.android.play.core.appupdate.AppUpdateManager
+    @Override
     public void registerListener(InstallStateUpdatedListener installStateUpdatedListener) {
         this.zza.zzb(installStateUpdatedListener);
     }
@@ -280,7 +278,7 @@ public class FakeAppUpdateManager implements AppUpdateManager {
         }
     }
 
-    @Override // com.google.android.play.core.appupdate.AppUpdateManager
+    @Override
     public final Task<Integer> startUpdateFlow(AppUpdateInfo appUpdateInfo, Activity activity, AppUpdateOptions appUpdateOptions) {
         if (zzd(appUpdateInfo, appUpdateOptions)) {
             return Tasks.forResult(-1);
@@ -288,12 +286,12 @@ public class FakeAppUpdateManager implements AppUpdateManager {
         return Tasks.forException(new InstallException(-6));
     }
 
-    @Override // com.google.android.play.core.appupdate.AppUpdateManager
+    @Override
     public boolean startUpdateFlowForResult(AppUpdateInfo appUpdateInfo, int i, Activity activity, int i2) {
         return zzd(appUpdateInfo, AppUpdateOptions.newBuilder(i).build());
     }
 
-    @Override // com.google.android.play.core.appupdate.AppUpdateManager
+    @Override
     public void unregisterListener(InstallStateUpdatedListener installStateUpdatedListener) {
         this.zza.zzc(installStateUpdatedListener);
     }
@@ -332,7 +330,7 @@ public class FakeAppUpdateManager implements AppUpdateManager {
         }
     }
 
-    @Override // com.google.android.play.core.appupdate.AppUpdateManager
+    @Override
     public boolean startUpdateFlowForResult(AppUpdateInfo appUpdateInfo, int i, IntentSenderForResultStarter intentSenderForResultStarter, int i2) {
         return zzd(appUpdateInfo, AppUpdateOptions.newBuilder(i).build());
     }
@@ -344,17 +342,17 @@ public class FakeAppUpdateManager implements AppUpdateManager {
         this.zzg = i;
     }
 
-    @Override // com.google.android.play.core.appupdate.AppUpdateManager
+    @Override
     public final boolean startUpdateFlowForResult(AppUpdateInfo appUpdateInfo, Activity activity, AppUpdateOptions appUpdateOptions, int i) {
         return zzd(appUpdateInfo, appUpdateOptions);
     }
 
-    @Override // com.google.android.play.core.appupdate.AppUpdateManager
+    @Override
     public boolean startUpdateFlowForResult(AppUpdateInfo appUpdateInfo, ActivityResultLauncher<IntentSenderRequest> activityResultLauncher, AppUpdateOptions appUpdateOptions) {
         return zzd(appUpdateInfo, appUpdateOptions);
     }
 
-    @Override // com.google.android.play.core.appupdate.AppUpdateManager
+    @Override
     public final boolean startUpdateFlowForResult(AppUpdateInfo appUpdateInfo, IntentSenderForResultStarter intentSenderForResultStarter, AppUpdateOptions appUpdateOptions, int i) {
         return zzd(appUpdateInfo, appUpdateOptions);
     }

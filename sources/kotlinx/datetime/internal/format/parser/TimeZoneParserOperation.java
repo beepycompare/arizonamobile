@@ -18,51 +18,42 @@ import kotlin.ranges.IntRange;
 import kotlin.ranges.RangesKt;
 import kotlin.text.StringsKt;
 import kotlinx.datetime.internal.UtilKt;
-/* compiled from: ParserOperation.kt */
 @Metadata(d1 = {"\u0000.\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\r\n\u0000\n\u0002\u0010\b\n\u0002\b\u0004\b\u0000\u0018\u0000 \u0011*\u0004\b\u0000\u0010\u00012\b\u0012\u0004\u0012\u0002H\u00010\u0002:\u0001\u0011B\u001b\u0012\u0012\u0010\u0003\u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00020\u00050\u0004¢\u0006\u0004\b\u0006\u0010\u0007J'\u0010\b\u001a\u00020\t2\u0006\u0010\n\u001a\u00028\u00002\u0006\u0010\u000b\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\u000eH\u0016¢\u0006\u0004\b\u000f\u0010\u0010R\u001a\u0010\u0003\u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00020\u00050\u0004X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0012"}, d2 = {"Lkotlinx/datetime/internal/format/parser/TimeZoneParserOperation;", "Output", "Lkotlinx/datetime/internal/format/parser/ParserOperation;", "setter", "Lkotlinx/datetime/internal/format/parser/AssignableField;", "", "<init>", "(Lkotlinx/datetime/internal/format/parser/AssignableField;)V", "consume", "Lkotlinx/datetime/internal/format/parser/ParseResult;", "storage", "input", "", "startIndex", "", "consume-FANa98k", "(Ljava/lang/Object;Ljava/lang/CharSequence;I)Ljava/lang/Object;", "Companion", "kotlinx-datetime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class TimeZoneParserOperation<Output> implements ParserOperation<Output> {
     public static final Companion Companion = new Companion(null);
     private final AssignableField<Output, String> setter;
 
-    /* JADX WARN: Multi-variable type inference failed */
     public TimeZoneParserOperation(AssignableField<? super Output, String> setter) {
         Intrinsics.checkNotNullParameter(setter, "setter");
         this.setter = setter;
     }
 
-    @Override // kotlinx.datetime.internal.format.parser.ParserOperation
-    /* renamed from: consume-FANa98k */
-    public Object mo11609consumeFANa98k(Output output, CharSequence input, int i) {
+    @Override
+    public Object mo11610consumeFANa98k(Output output, CharSequence input, int i) {
         Intrinsics.checkNotNullParameter(input, "input");
         int validateTimeZone = Companion.validateTimeZone(input, i);
         if (validateTimeZone > i) {
             ParserOperationKt.setWithoutReassigning(this.setter, output, input.subSequence(i, validateTimeZone).toString(), i, validateTimeZone);
-            return ParseResult.Companion.m11620OkQi1bsqg(validateTimeZone);
+            return ParseResult.Companion.m11621OkQi1bsqg(validateTimeZone);
         }
-        return ParseResult.Companion.m11619ErrorRg3Co2E(i, new Function0() { // from class: kotlinx.datetime.internal.format.parser.TimeZoneParserOperation$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function0
+        return ParseResult.Companion.m11620ErrorRg3Co2E(i, new Function0() {
+            @Override
             public final Object invoke() {
                 return TimeZoneParserOperation.consume_FANa98k$lambda$0();
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final String consume_FANa98k$lambda$0() {
+    static final String consume_FANa98k$lambda$0() {
         return "Invalid timezone format";
     }
 
-    /* compiled from: ParserOperation.kt */
     @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0010\r\n\u0002\b\u0003\b\u0086\u0003\u0018\u00002\u00020\u0001:\u0001\u000fB\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u001b\u0010\u0004\u001a\u00020\u0005*\u00020\u00052\f\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\b0\u0007H\u0082\bJ\u001b\u0010\t\u001a\u00020\u0005*\u00020\u00052\f\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\b0\u0007H\u0082\bJ\u0018\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u000bH\u0002¨\u0006\u0010"}, d2 = {"Lkotlinx/datetime/internal/format/parser/TimeZoneParserOperation$Companion;", "", "<init>", "()V", "onTrue", "", "action", "Lkotlin/Function0;", "", "onFalse", "validateTimeZone", "", "input", "", "startIndex", "State", "kotlinx-datetime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class Companion {
 
-        /* compiled from: ParserOperation.kt */
         @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
-        /* loaded from: classes5.dex */
-        public /* synthetic */ class WhenMappings {
-            public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+        public class WhenMappings {
+            public static final int[] $EnumSwitchMapping$0;
 
             static {
                 int[] iArr = new int[State.values().length];
@@ -114,19 +105,14 @@ public final class TimeZoneParserOperation<Output> implements ParserOperation<Ou
             }
         }
 
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
-        /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-        /* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-        /* compiled from: ParserOperation.kt */
         @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\b\u000e\b\u0082\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003j\u0002\b\u0004j\u0002\b\u0005j\u0002\b\u0006j\u0002\b\u0007j\u0002\b\bj\u0002\b\tj\u0002\b\nj\u0002\b\u000bj\u0002\b\fj\u0002\b\rj\u0002\b\u000e¨\u0006\u000f"}, d2 = {"Lkotlinx/datetime/internal/format/parser/TimeZoneParserOperation$Companion$State;", "", "<init>", "(Ljava/lang/String;I)V", "START", "AFTER_PREFIX", "AFTER_SIGN", "AFTER_INIT_SIGN", "AFTER_HOUR", "AFTER_INIT_HOUR", "AFTER_MINUTE", "AFTER_COLON_MINUTE", "IN_PART", "AFTER_SLASH", "END", "kotlinx-datetime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-        /* loaded from: classes5.dex */
-        public static final class State {
-            private static final /* synthetic */ EnumEntries $ENTRIES;
-            private static final /* synthetic */ State[] $VALUES;
+        private static final class State {
+            private static final EnumEntries $ENTRIES;
+            private static final State[] $VALUES;
             public static final State START = new State("START", 0);
             public static final State AFTER_PREFIX = new State("AFTER_PREFIX", 1);
             public static final State AFTER_SIGN = new State("AFTER_SIGN", 2);
@@ -139,7 +125,7 @@ public final class TimeZoneParserOperation<Output> implements ParserOperation<Ou
             public static final State AFTER_SLASH = new State("AFTER_SLASH", 9);
             public static final State END = new State("END", 10);
 
-            private static final /* synthetic */ State[] $values() {
+            private static final State[] $values() {
                 return new State[]{START, AFTER_PREFIX, AFTER_SIGN, AFTER_INIT_SIGN, AFTER_HOUR, AFTER_INIT_HOUR, AFTER_MINUTE, AFTER_COLON_MINUTE, IN_PART, AFTER_SLASH, END};
             }
 
@@ -184,7 +170,6 @@ public final class TimeZoneParserOperation<Output> implements ParserOperation<Ou
             return false;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public final int validateTimeZone(CharSequence charSequence, int i) {
             int i2;
             Ref.IntRef intRef = new Ref.IntRef();

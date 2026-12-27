@@ -7,7 +7,6 @@ import io.reactivex.SingleObserver;
 import io.reactivex.disposables.Disposable;
 import io.reactivex.exceptions.Exceptions;
 import java.util.concurrent.Callable;
-/* loaded from: classes5.dex */
 public final class CompletableToSingle<T> extends Single<T> {
     final T completionValue;
     final Callable<? extends T> completionValueSupplier;
@@ -19,12 +18,11 @@ public final class CompletableToSingle<T> extends Single<T> {
         this.completionValueSupplier = callable;
     }
 
-    @Override // io.reactivex.Single
+    @Override
     protected void subscribeActual(SingleObserver<? super T> singleObserver) {
         this.source.subscribe(new ToSingle(singleObserver));
     }
 
-    /* loaded from: classes5.dex */
     final class ToSingle implements CompletableObserver {
         private final SingleObserver<? super T> observer;
 
@@ -32,7 +30,7 @@ public final class CompletableToSingle<T> extends Single<T> {
             this.observer = singleObserver;
         }
 
-        @Override // io.reactivex.CompletableObserver, io.reactivex.MaybeObserver
+        @Override
         public void onComplete() {
             T call;
             Callable<? extends T> callable = CompletableToSingle.this.completionValueSupplier;
@@ -56,12 +54,12 @@ public final class CompletableToSingle<T> extends Single<T> {
             }
         }
 
-        @Override // io.reactivex.CompletableObserver
+        @Override
         public void onError(Throwable th) {
             this.observer.onError(th);
         }
 
-        @Override // io.reactivex.CompletableObserver
+        @Override
         public void onSubscribe(Disposable disposable) {
             this.observer.onSubscribe(disposable);
         }

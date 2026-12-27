@@ -13,10 +13,9 @@ import java.io.FilenameFilter;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-/* loaded from: classes4.dex */
 class JniNativeApi implements NativeApi {
-    private static final FilenameFilter APK_FILTER = new FilenameFilter() { // from class: com.google.firebase.crashlytics.ndk.JniNativeApi$$ExternalSyntheticLambda0
-        @Override // java.io.FilenameFilter
+    private static final FilenameFilter APK_FILTER = new FilenameFilter() {
+        @Override
         public final boolean accept(File file, String str) {
             boolean endsWith;
             endsWith = str.toLowerCase().endsWith(".apk");
@@ -115,7 +114,7 @@ class JniNativeApi implements NativeApi {
         }
     }
 
-    @Override // com.google.firebase.crashlytics.ndk.NativeApi
+    @Override
     public boolean initialize(String str, AssetManager assetManager) {
         String[] makePackagePaths = makePackagePaths(Build.CPU_ABI);
         if (makePackagePaths.length < 2) {

@@ -30,16 +30,13 @@ import ru.mrlargha.commonui.core.UIElementAbstractSpawner;
 import ru.mrlargha.commonui.core.UIElementID;
 import ru.mrlargha.commonui.core.cache.UIElementEvictionReason;
 import ru.mrlargha.commonui.databinding.VideoAdviceBinding;
-/* compiled from: VideoAdvice.kt */
 @Metadata(d1 = {"\u0000F\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u000b\n\u0002\u0018\u0002\n\u0002\b\u0006\u0018\u00002\u00020\u0001:\u0001$B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u0018\u0010\u0010\u001a\u00020\u00112\u0006\u0010\u0012\u001a\u00020\u00132\u0006\u0010\u0014\u001a\u00020\u0005H\u0016J\u0010\u0010\u0015\u001a\u00020\u00112\u0006\u0010\u0016\u001a\u00020\u000fH\u0016J\b\u0010\u0017\u001a\u00020\u0011H\u0002J\u0010\u0010\u0018\u001a\u00020\u00112\u0006\u0010\u0019\u001a\u00020\u0013H\u0002J\b\u0010\u001a\u001a\u00020\u0011H\u0002J\b\u0010\u001b\u001a\u00020\u0011H\u0002J\b\u0010\u001c\u001a\u00020\u0011H\u0016J\u0010\u0010\u001d\u001a\u00020\u00112\u0006\u0010\u001e\u001a\u00020\u001fH\u0016J\u0010\u0010 \u001a\u00020\u00112\u0006\u0010!\u001a\u00020\u0005H\u0002J\n\u0010\"\u001a\u0004\u0018\u00010\u0013H\u0002J\u0006\u0010#\u001a\u00020\u000bR\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\f\u001a\u0004\u0018\u00010\rX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u000fX\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006%"}, d2 = {"Lru/mrlargha/commonui/elements/video_advice/VideoAdvice;", "Lru/mrlargha/commonui/core/SAMPUIElement;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "<init>", "(Landroid/app/Activity;I)V", "videoBackground", "Landroid/widget/FrameLayout;", "videoBackgroundBinding", "Lru/mrlargha/commonui/databinding/VideoAdviceBinding;", "playerItem", "Landroidx/media3/exoplayer/ExoPlayer;", "holdLastFrame", "", "onBackendMessageHandled", "", "data", "", "subId", "setVisibility", "visible", "setupListeners", "playVideo", "path", "closeVideo", "releasePlayer", "onEnterHiddenCache", "onRemovedFromStore", "reason", "Lru/mrlargha/commonui/core/cache/UIElementEvictionReason;", "showSkipQuest", "isShow", "getSAMPPath", "getMainBinding", "Spawner", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class VideoAdvice extends SAMPUIElement {
     private boolean holdLastFrame;
     private ExoPlayer playerItem;
     private final FrameLayout videoBackground;
     private final VideoAdviceBinding videoBackgroundBinding;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public VideoAdvice(Activity targetActivity, int i) {
         super(targetActivity, i);
         Intrinsics.checkNotNullParameter(targetActivity, "targetActivity");
@@ -54,7 +51,7 @@ public final class VideoAdvice extends SAMPUIElement {
         setupListeners();
     }
 
-    @Override // ru.mrlargha.commonui.core.SAMPUIElement
+    @Override
     public void onBackendMessageHandled(String data, int i) {
         Intrinsics.checkNotNullParameter(data, "data");
         if (i == VideoAdviceIds.PLAY_VIDEO.getSubId()) {
@@ -68,15 +65,15 @@ public final class VideoAdvice extends SAMPUIElement {
         }
     }
 
-    @Override // ru.mrlargha.commonui.core.SAMPUIElement
+    @Override
     public void setVisibility(boolean z) {
         this.holdLastFrame = false;
         super.setVisibility(z);
     }
 
     private final void setupListeners() {
-        this.videoBackgroundBinding.btnSkip.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.video_advice.VideoAdvice$$ExternalSyntheticLambda0
-            @Override // android.view.View.OnClickListener
+        this.videoBackgroundBinding.btnSkip.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 SAMPUIElement.notifyClick$default(VideoAdvice.this, 0, VideoAdviceIds.SKIP_QUEST.getSubId(), null, 4, null);
             }
@@ -102,8 +99,8 @@ public final class VideoAdvice extends SAMPUIElement {
                 MediaItem fromUri = MediaItem.fromUri(parse);
                 Intrinsics.checkNotNullExpressionValue(fromUri, "fromUri(...)");
                 build.setMediaItem(fromUri);
-                build.addListener(new Player.Listener() { // from class: ru.mrlargha.commonui.elements.video_advice.VideoAdvice$playVideo$1$1
-                    @Override // androidx.media3.common.Player.Listener
+                build.addListener(new Player.Listener() {
+                    @Override
                     public void onPlaybackStateChanged(int i) {
                         boolean z;
                         if (i == 4) {
@@ -135,7 +132,6 @@ public final class VideoAdvice extends SAMPUIElement {
         this.videoBackgroundBinding.videoAdviceBg.setVisibility(8);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void releasePlayer() {
         ExoPlayer exoPlayer = this.playerItem;
         this.playerItem = null;
@@ -151,12 +147,12 @@ public final class VideoAdvice extends SAMPUIElement {
         }
     }
 
-    @Override // ru.mrlargha.commonui.core.SAMPUIElement
+    @Override
     public void onEnterHiddenCache() {
         closeVideo();
     }
 
-    @Override // ru.mrlargha.commonui.core.SAMPUIElement
+    @Override
     public void onRemovedFromStore(UIElementEvictionReason reason) {
         Intrinsics.checkNotNullParameter(reason, "reason");
         closeVideo();
@@ -190,19 +186,17 @@ public final class VideoAdvice extends SAMPUIElement {
         return this.videoBackgroundBinding;
     }
 
-    /* compiled from: VideoAdvice.kt */
     @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\"\n\u0002\u0018\u0002\n\u0002\b\u0003\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0018\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\tH\u0016R\u001a\u0010\n\u001a\b\u0012\u0004\u0012\u00020\f0\u000bX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000e¨\u0006\u000f"}, d2 = {"Lru/mrlargha/commonui/elements/video_advice/VideoAdvice$Spawner;", "Lru/mrlargha/commonui/core/UIElementAbstractSpawner;", "<init>", "()V", "create", "Lru/mrlargha/commonui/core/SAMPUIElement;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "correctIds", "", "Lru/mrlargha/commonui/core/UIElementID;", "getCorrectIds", "()Ljava/util/Set;", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Spawner extends UIElementAbstractSpawner {
         private final Set<UIElementID> correctIds = SetsKt.setOf(UIElementID.VIDEO_ADVICE);
 
-        @Override // ru.mrlargha.commonui.core.UIElementAbstractSpawner
+        @Override
         public SAMPUIElement create(Activity targetActivity, int i) {
             Intrinsics.checkNotNullParameter(targetActivity, "targetActivity");
             return new VideoAdvice(targetActivity, i);
         }
 
-        @Override // ru.mrlargha.commonui.core.UIElementAbstractSpawner
+        @Override
         public Set<UIElementID> getCorrectIds() {
             return this.correctIds;
         }

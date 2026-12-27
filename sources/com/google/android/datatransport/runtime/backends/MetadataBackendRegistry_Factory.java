@@ -3,7 +3,6 @@ package com.google.android.datatransport.runtime.backends;
 import android.content.Context;
 import com.google.android.datatransport.runtime.dagger.internal.Factory;
 import javax.inject.Provider;
-/* loaded from: classes4.dex */
 public final class MetadataBackendRegistry_Factory implements Factory<MetadataBackendRegistry> {
     private final Provider<Context> applicationContextProvider;
     private final Provider<CreationContextFactory> creationContextFactoryProvider;
@@ -13,7 +12,7 @@ public final class MetadataBackendRegistry_Factory implements Factory<MetadataBa
         this.creationContextFactoryProvider = provider2;
     }
 
-    @Override // javax.inject.Provider, jakarta.inject.Provider
+    @Override
     public MetadataBackendRegistry get() {
         return newInstance(this.applicationContextProvider.get(), this.creationContextFactoryProvider.get());
     }

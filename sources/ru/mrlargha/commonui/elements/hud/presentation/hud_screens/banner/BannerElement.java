@@ -23,9 +23,7 @@ import ru.mrlargha.commonui.core.SAMPUIElement;
 import ru.mrlargha.commonui.databinding.BannerElementBinding;
 import ru.mrlargha.commonui.utils.MapperKt;
 import ru.mrlargha.commonui.utils.PicassoLoadSafeKt;
-/* compiled from: Banner.kt */
 @Metadata(d1 = {"\u0000:\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0004\u0018\u0000 \u001c2\u00020\u0001:\u0001\u001cB\u001f\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007¢\u0006\u0004\b\b\u0010\tJ\u000e\u0010\u0011\u001a\u00020\u00122\u0006\u0010\u0013\u001a\u00020\u0014J\u000e\u0010\u0015\u001a\u00020\u00122\u0006\u0010\u0013\u001a\u00020\u0014J\u000e\u0010\u0016\u001a\u00020\u00122\u0006\u0010\u0013\u001a\u00020\u0014J\u0010\u0010\u0017\u001a\u00020\u00122\u0006\u0010\u0018\u001a\u00020\u0019H\u0002J\u0010\u0010\u001a\u001a\u00020\u00122\u0006\u0010\u0013\u001a\u00020\u0014H\u0002J\b\u0010\u001b\u001a\u00020\u0012H\u0002R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0004\u0010\fR\u0011\u0010\u0006\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u000e\u0010\u000f\u001a\u00020\u0010X\u0082.¢\u0006\u0002\n\u0000¨\u0006\u001d"}, d2 = {"Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/banner/BannerElement;", "", "binding", "Lru/mrlargha/commonui/databinding/BannerElementBinding;", "isArizonaType", "", "notifier", "Lru/mrlargha/commonui/core/SAMPUIElement;", "<init>", "(Lru/mrlargha/commonui/databinding/BannerElementBinding;ZLru/mrlargha/commonui/core/SAMPUIElement;)V", "getBinding", "()Lru/mrlargha/commonui/databinding/BannerElementBinding;", "()Z", "getNotifier", "()Lru/mrlargha/commonui/core/SAMPUIElement;", "timerr", "Landroid/os/CountDownTimer;", "setVisible", "", "data", "", "initializeBanner", "setTypeBanner", "setBannerInfo", "info", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/banner/BannerElement$Companion$BannerInfo;", "checkBannersType", "setDefaultType", "Companion", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class BannerElement {
     public static final Companion Companion = new Companion(null);
     private final BannerElementBinding binding;
@@ -33,11 +31,9 @@ public final class BannerElement {
     private final SAMPUIElement notifier;
     private CountDownTimer timerr;
 
-    /* compiled from: Banner.kt */
     @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
 
         static {
             int[] iArr = new int[Companion.BannersType.values().length];
@@ -101,7 +97,6 @@ public final class BannerElement {
         checkBannersType(data);
     }
 
-    /* JADX WARN: Type inference failed for: r8v2, types: [ru.mrlargha.commonui.elements.hud.presentation.hud_screens.banner.BannerElement$setBannerInfo$1$2] */
     private final void setBannerInfo(Companion.BannerInfo bannerInfo) {
         CountDownTimer countDownTimer;
         if (bannerInfo.getTimer() != 0 && (countDownTimer = this.timerr) != null) {
@@ -112,8 +107,8 @@ public final class BannerElement {
             countDownTimer.cancel();
         }
         final BannerElementBinding bannerElementBinding = this.binding;
-        bannerElementBinding.getRoot().setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.hud.presentation.hud_screens.banner.BannerElement$$ExternalSyntheticLambda0
-            @Override // android.view.View.OnClickListener
+        bannerElementBinding.getRoot().setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 BannerElement.setBannerInfo$lambda$0$0(BannerElement.this, view);
             }
@@ -148,14 +143,14 @@ public final class BannerElement {
         }
         bannerElementBinding.timerCard.setVisibility(0);
         final long timer = bannerInfo.getTimer() * 1000;
-        CountDownTimer start = new CountDownTimer(timer) { // from class: ru.mrlargha.commonui.elements.hud.presentation.hud_screens.banner.BannerElement$setBannerInfo$1$2
-            @Override // android.os.CountDownTimer
+        CountDownTimer start = new CountDownTimer(timer) {
+            @Override
             public void onTick(long j) {
                 long j2 = j / 1000;
                 bannerElementBinding.time.setText((j2 / 60) + StringUtils.PROCESS_POSTFIX_DELIMITER + (j2 % 60));
             }
 
-            @Override // android.os.CountDownTimer
+            @Override
             public void onFinish() {
                 bannerElementBinding.time.setText("00:00");
                 cancel();
@@ -165,7 +160,6 @@ public final class BannerElement {
         this.timerr = start;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void setBannerInfo$lambda$0$0(BannerElement bannerElement, View view) {
         SAMPUIElement.notifyClick$default(bannerElement.notifier, 63, 63, null, 4, null);
     }
@@ -191,17 +185,13 @@ public final class BannerElement {
         title.setVisibility(0);
     }
 
-    /* compiled from: Banner.kt */
     @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0005\b\u0086\u0003\u0018\u00002\u00020\u0001:\u0002\u0004\u0005B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003¨\u0006\u0006"}, d2 = {"Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/banner/BannerElement$Companion;", "", "<init>", "()V", "BannerInfo", "BannersType", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
-        /* compiled from: Banner.kt */
         @Metadata(d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0005\n\u0002\u0010\b\n\u0002\b\u0018\n\u0002\u0010\u000b\n\u0002\b\u0004\b\u0086\b\u0018\u00002\u00020\u0001BG\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0003\u0012\u0006\u0010\u0006\u001a\u00020\u0003\u0012\u0006\u0010\u0007\u001a\u00020\u0003\u0012\u0006\u0010\b\u001a\u00020\t\u0012\u0006\u0010\n\u001a\u00020\t\u0012\u0006\u0010\u000b\u001a\u00020\u0003¢\u0006\u0004\b\f\u0010\rJ\t\u0010\u0018\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0019\u001a\u00020\u0003HÆ\u0003J\t\u0010\u001a\u001a\u00020\u0003HÆ\u0003J\t\u0010\u001b\u001a\u00020\u0003HÆ\u0003J\t\u0010\u001c\u001a\u00020\u0003HÆ\u0003J\t\u0010\u001d\u001a\u00020\tHÆ\u0003J\t\u0010\u001e\u001a\u00020\tHÆ\u0003J\t\u0010\u001f\u001a\u00020\u0003HÆ\u0003JY\u0010 \u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u00032\b\b\u0002\u0010\u0006\u001a\u00020\u00032\b\b\u0002\u0010\u0007\u001a\u00020\u00032\b\b\u0002\u0010\b\u001a\u00020\t2\b\b\u0002\u0010\n\u001a\u00020\t2\b\b\u0002\u0010\u000b\u001a\u00020\u0003HÆ\u0001J\u0014\u0010!\u001a\u00020\"2\b\u0010#\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010$\u001a\u00020\tHÖ\u0081\u0004J\n\u0010%\u001a\u00020\u0003HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000fR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u000fR\u0011\u0010\u0005\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u000fR\u0011\u0010\u0006\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0012\u0010\u000fR\u0011\u0010\u0007\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u000fR\u0011\u0010\b\u001a\u00020\t¢\u0006\b\n\u0000\u001a\u0004\b\u0014\u0010\u0015R\u0011\u0010\n\u001a\u00020\t¢\u0006\b\n\u0000\u001a\u0004\b\u0016\u0010\u0015R\u0011\u0010\u000b\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0017\u0010\u000f¨\u0006&"}, d2 = {"Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/banner/BannerElement$Companion$BannerInfo;", "", "image", "", "timerColor", "buttonColor", "title", "actionText", "typeButton", "", "timer", "info", "<init>", "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IILjava/lang/String;)V", "getImage", "()Ljava/lang/String;", "getTimerColor", "getButtonColor", "getTitle", "getActionText", "getTypeButton", "()I", "getTimer", "getInfo", "component1", "component2", "component3", "component4", "component5", "component6", "component7", "component8", "copy", "equals", "", "other", "hashCode", "toString", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes6.dex */
         public static final class BannerInfo {
             private final String actionText;
             private final String buttonColor;
@@ -212,7 +202,7 @@ public final class BannerElement {
             private final String title;
             private final int typeButton;
 
-            public static /* synthetic */ BannerInfo copy$default(BannerInfo bannerInfo, String str, String str2, String str3, String str4, String str5, int i, int i2, String str6, int i3, Object obj) {
+            public static BannerInfo copy$default(BannerInfo bannerInfo, String str, String str2, String str3, String str4, String str5, int i, int i2, String str6, int i3, Object obj) {
                 if ((i3 & 1) != 0) {
                     str = bannerInfo.image;
                 }
@@ -365,21 +355,16 @@ public final class BannerElement {
         private Companion() {
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
-        /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-        /* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-        /* compiled from: Banner.kt */
         @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0000\n\u0002\u0010\b\n\u0002\b\b\b\u0082\u0081\u0002\u0018\u0000 \n2\b\u0012\u0004\u0012\u00020\u00000\u0001:\u0001\nB\u0011\b\u0002\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007j\u0002\b\bj\u0002\b\t¨\u0006\u000b"}, d2 = {"Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/banner/BannerElement$Companion$BannersType;", "", "subId", "", "<init>", "(Ljava/lang/String;II)V", "getSubId", "()I", "DEFAULT", "EASTER", "Companion", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes6.dex */
-        public static final class BannersType {
-            private static final /* synthetic */ EnumEntries $ENTRIES;
-            private static final /* synthetic */ BannersType[] $VALUES;
+        private static final class BannersType {
+            private static final EnumEntries $ENTRIES;
+            private static final BannersType[] $VALUES;
             public static final C0080Companion Companion;
             public static final BannersType DEFAULT = new BannersType("DEFAULT", 0, 0);
             public static final BannersType EASTER = new BannersType("EASTER", 1, 1);
             private final int subId;
 
-            private static final /* synthetic */ BannersType[] $values() {
+            private static final BannersType[] $values() {
                 return new BannersType[]{DEFAULT, EASTER};
             }
 
@@ -410,12 +395,9 @@ public final class BannerElement {
                 Companion = new C0080Companion(null);
             }
 
-            /* compiled from: Banner.kt */
             @Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u000e\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u0007¨\u0006\b"}, d2 = {"Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/banner/BannerElement$Companion$BannersType$Companion;", "", "<init>", "()V", "getBannersType", "Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/banner/BannerElement$Companion$BannersType;", "number", "", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-            /* renamed from: ru.mrlargha.commonui.elements.hud.presentation.hud_screens.banner.BannerElement$Companion$BannersType$Companion  reason: collision with other inner class name */
-            /* loaded from: classes6.dex */
             public static final class C0080Companion {
-                public /* synthetic */ C0080Companion(DefaultConstructorMarker defaultConstructorMarker) {
+                public C0080Companion(DefaultConstructorMarker defaultConstructorMarker) {
                     this();
                 }
 

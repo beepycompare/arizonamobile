@@ -32,10 +32,8 @@ import kotlinx.coroutines.Dispatchers;
 import kotlinx.coroutines.ExecutorsKt;
 import kotlinx.coroutines.GlobalScope;
 import kotlinx.coroutines.MainCoroutineDispatcher;
-/* compiled from: PagedList.kt */
 @Metadata(d1 = {"\u0000\u0080\u0001\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\r\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\b\n\u0002\b\u0004\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0010\u000b\n\u0002\b\u0018\n\u0002\u0010 \n\u0002\b\u0013\b'\u0018\u0000 b*\b\b\u0000\u0010\u0001*\u00020\u00022\b\u0012\u0004\u0012\u0002H\u00010\u0003:\u0006bcdefgBA\b\u0000\u0012\u0010\u0010\u0004\u001a\f\u0012\u0002\b\u0003\u0012\u0004\u0012\u00028\u00000\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\u0006\u0010\b\u001a\u00020\t\u0012\f\u0010\n\u001a\b\u0012\u0004\u0012\u00028\u00000\u000b\u0012\u0006\u0010\f\u001a\u00020\r¢\u0006\u0004\b\u000e\u0010\u000fJ\u000e\u0010\u001a\u001a\b\u0012\u0004\u0012\u00028\u00000\u001bH\u0007J\b\u0010\"\u001a\u00020#H\u0007J\"\u0010>\u001a\u00020/2\u0018\u0010?\u001a\u0014\u0012\u0004\u0012\u00020-\u0012\u0004\u0012\u00020.\u0012\u0004\u0012\u00020/0,H'J\u0010\u0010@\u001a\u00020/2\u0006\u0010A\u001a\u00020#H'J\b\u0010B\u001a\u00020/H&J\u0018\u0010H\u001a\u00020/2\u0006\u0010I\u001a\u00020-2\u0006\u0010J\u001a\u00020.H\u0017J\b\u0010K\u001a\u00020/H\u0016J\u0012\u0010L\u001a\u00020/2\b\u0010\u001c\u001a\u0004\u0018\u00010\u001dH\u0007J\u001d\u0010M\u001a\u00020/2\u0006\u0010N\u001a\u00020-2\u0006\u0010O\u001a\u00020.H\u0000¢\u0006\u0002\bPJ\u0018\u0010Q\u001a\u0004\u0018\u00018\u00002\u0006\u0010A\u001a\u00020#H\u0096\u0002¢\u0006\u0002\u0010RJ\u000e\u0010S\u001a\u00020/2\u0006\u0010A\u001a\u00020#J\f\u0010T\u001a\b\u0012\u0004\u0012\u00028\u00000UJ \u0010V\u001a\u00020/2\u0018\u0010W\u001a\u0014\u0012\u0004\u0012\u00020-\u0012\u0004\u0012\u00020.\u0012\u0004\u0012\u00020/0,J \u0010X\u001a\u00020/2\u0018\u0010W\u001a\u0014\u0012\u0004\u0012\u00020-\u0012\u0004\u0012\u00020.\u0012\u0004\u0012\u00020/0,J \u0010Y\u001a\u00020/2\u000e\u0010Z\u001a\n\u0012\u0004\u0012\u00028\u0000\u0018\u00010U2\u0006\u0010?\u001a\u00020*H\u0007J\u000e\u0010Y\u001a\u00020/2\u0006\u0010?\u001a\u00020*J\u000e\u0010[\u001a\u00020/2\u0006\u0010?\u001a\u00020*J\u001d\u0010\\\u001a\u00020/2\u0006\u0010]\u001a\u00020#2\u0006\u0010^\u001a\u00020#H\u0000¢\u0006\u0002\b_J\u0018\u0010`\u001a\u00020/2\u0006\u0010]\u001a\u00020#2\u0006\u0010^\u001a\u00020#H\u0007J\u0018\u0010a\u001a\u00020/2\u0006\u0010]\u001a\u00020#2\u0006\u0010^\u001a\u00020#H\u0007R \u0010\u0004\u001a\f\u0012\u0002\b\u0003\u0012\u0004\u0012\u00028\u00000\u00058\u0017X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u0011R\u0014\u0010\u0006\u001a\u00020\u0007X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0012\u0010\u0013R\u0014\u0010\b\u001a\u00020\tX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0014\u0010\u0015R\u001a\u0010\n\u001a\b\u0012\u0004\u0012\u00028\u00000\u000bX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0016\u0010\u0017R\u0011\u0010\f\u001a\u00020\r¢\u0006\b\n\u0000\u001a\u0004\b\u0018\u0010\u0019R\u001c\u0010\u001c\u001a\u0004\u0018\u00010\u001dX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u001e\u0010\u001f\"\u0004\b \u0010!R\u0014\u0010$\u001a\u00020#X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b%\u0010&R\u001a\u0010'\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020*0)0(X\u0082\u0004¢\u0006\u0002\n\u0000R,\u0010+\u001a \u0012\u001c\u0012\u001a\u0012\u0016\u0012\u0014\u0012\u0004\u0012\u00020-\u0012\u0004\u0012\u00020.\u0012\u0004\u0012\u00020/0,0)0(X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u00100\u001a\u00020#8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b1\u0010&R$\u00102\u001a\f\u0012\u0002\b\u0003\u0012\u0004\u0012\u00028\u0000038FX\u0087\u0004¢\u0006\f\u0012\u0004\b4\u00105\u001a\u0004\b6\u00107R\u0014\u00108\u001a\u0004\u0018\u00010\u0002X¦\u0004¢\u0006\u0006\u001a\u0004\b9\u0010:R\u0012\u0010;\u001a\u00020<X¦\u0004¢\u0006\u0006\u001a\u0004\b;\u0010=R\u0011\u0010C\u001a\u00020#8F¢\u0006\u0006\u001a\u0004\bD\u0010&R\u0014\u0010E\u001a\u00020<8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\bE\u0010=R\u0011\u0010F\u001a\u00020#8F¢\u0006\u0006\u001a\u0004\bG\u0010&¨\u0006h"}, d2 = {"Landroidx/paging/PagedList;", ExifInterface.GPS_DIRECTION_TRUE, "", "Ljava/util/AbstractList;", "pagingSource", "Landroidx/paging/PagingSource;", "coroutineScope", "Lkotlinx/coroutines/CoroutineScope;", "notifyDispatcher", "Lkotlinx/coroutines/CoroutineDispatcher;", "storage", "Landroidx/paging/PagedStorage;", "config", "Landroidx/paging/PagedList$Config;", "<init>", "(Landroidx/paging/PagingSource;Lkotlinx/coroutines/CoroutineScope;Lkotlinx/coroutines/CoroutineDispatcher;Landroidx/paging/PagedStorage;Landroidx/paging/PagedList$Config;)V", "getPagingSource", "()Landroidx/paging/PagingSource;", "getCoroutineScope$paging_common", "()Lkotlinx/coroutines/CoroutineScope;", "getNotifyDispatcher$paging_common", "()Lkotlinx/coroutines/CoroutineDispatcher;", "getStorage$paging_common", "()Landroidx/paging/PagedStorage;", "getConfig", "()Landroidx/paging/PagedList$Config;", "getPlaceholderPaddedList", "Landroidx/paging/PlaceholderPaddedList;", "refreshRetryCallback", "Ljava/lang/Runnable;", "getRefreshRetryCallback$paging_common", "()Ljava/lang/Runnable;", "setRefreshRetryCallback$paging_common", "(Ljava/lang/Runnable;)V", "lastLoad", "", "requiredRemainder", "getRequiredRemainder$paging_common", "()I", "callbacks", "", "Ljava/lang/ref/WeakReference;", "Landroidx/paging/PagedList$Callback;", "loadStateListeners", "Lkotlin/Function2;", "Landroidx/paging/LoadType;", "Landroidx/paging/LoadState;", "", "size", "getSize", "dataSource", "Landroidx/paging/DataSource;", "getDataSource$annotations", "()V", "getDataSource", "()Landroidx/paging/DataSource;", "lastKey", "getLastKey", "()Ljava/lang/Object;", "isDetached", "", "()Z", "dispatchCurrentLoadState", "callback", "loadAroundInternal", FirebaseAnalytics.Param.INDEX, "detach", "loadedCount", "getLoadedCount", "isImmutable", "positionOffset", "getPositionOffset", "setInitialLoadState", "loadType", "loadState", "retry", "setRetryCallback", "dispatchStateChangeAsync", ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, RemoteConfigConstants.ResponseFieldKey.STATE, "dispatchStateChangeAsync$paging_common", "get", "(I)Ljava/lang/Object;", "loadAround", "snapshot", "", "addWeakLoadStateListener", ServiceSpecificExtraArgs.CastExtraArgs.LISTENER, "removeWeakLoadStateListener", "addWeakCallback", "previousSnapshot", "removeWeakCallback", "notifyInserted", "position", "count", "notifyInserted$paging_common", "notifyChanged", "notifyRemoved", "Companion", "Builder", "Callback", "Config", "BoundaryCallback", "LoadStateManager", "paging-common"}, k = 1, mv = {2, 1, 0}, xi = 48)
 @Deprecated(message = "PagedList is deprecated and has been replaced by PagingData")
-/* loaded from: classes3.dex */
 public abstract class PagedList<T> extends AbstractList<T> {
     public static final Companion Companion = new Companion(null);
     private final List<WeakReference<Callback>> callbacks;
@@ -48,9 +46,7 @@ public abstract class PagedList<T> extends AbstractList<T> {
     private final int requiredRemainder;
     private final PagedStorage<T> storage;
 
-    /* compiled from: PagedList.kt */
     @Metadata(d1 = {"\u0000\u0016\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\u0006\b'\u0018\u0000*\b\b\u0001\u0010\u0001*\u00020\u00022\u00020\u0002B\u0007¢\u0006\u0004\b\u0003\u0010\u0004J\b\u0010\u0005\u001a\u00020\u0006H\u0016J\u0015\u0010\u0007\u001a\u00020\u00062\u0006\u0010\b\u001a\u00028\u0001H\u0016¢\u0006\u0002\u0010\tJ\u0015\u0010\n\u001a\u00020\u00062\u0006\u0010\u000b\u001a\u00028\u0001H\u0016¢\u0006\u0002\u0010\t¨\u0006\f"}, d2 = {"Landroidx/paging/PagedList$BoundaryCallback;", ExifInterface.GPS_DIRECTION_TRUE, "", "<init>", "()V", "onZeroItemsLoaded", "", "onItemAtFrontLoaded", "itemAtFront", "(Ljava/lang/Object;)V", "onItemAtEndLoaded", "itemAtEnd", "paging-common"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static abstract class BoundaryCallback<T> {
         public void onItemAtEndLoaded(T itemAtEnd) {
             Intrinsics.checkNotNullParameter(itemAtEnd, "itemAtEnd");
@@ -64,9 +60,7 @@ public abstract class PagedList<T> extends AbstractList<T> {
         }
     }
 
-    /* compiled from: PagedList.kt */
     @Metadata(d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0004\b&\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0018\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\u0007H&J\u0018\u0010\t\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\u0007H&J\u0018\u0010\n\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\u0007H&¨\u0006\u000b"}, d2 = {"Landroidx/paging/PagedList$Callback;", "", "<init>", "()V", "onChanged", "", "position", "", "count", "onInserted", "onRemoved", "paging-common"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static abstract class Callback {
         public abstract void onChanged(int i, int i2);
 
@@ -81,7 +75,7 @@ public abstract class PagedList<T> extends AbstractList<T> {
     }
 
     @Deprecated(message = "DataSource is deprecated and has been replaced by PagingSource. PagedList offers indirect ways of controlling fetch ('loadAround()', 'retry()') so that you should not need to access the DataSource/PagingSource.")
-    public static /* synthetic */ void getDataSource$annotations() {
+    public static void getDataSource$annotations() {
     }
 
     public abstract void detach();
@@ -118,17 +112,17 @@ public abstract class PagedList<T> extends AbstractList<T> {
         this.loadStateListeners = new ArrayList();
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public final /* bridge */ T remove(int i) {
+    @Override
+    public final T remove(int i) {
         return (T) removeAt(i);
     }
 
-    public /* bridge */ Object removeAt(int i) {
+    public Object removeAt(int i) {
         return super.remove(i);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final /* bridge */ int size() {
+    @Override
+    public final int size() {
         return getSize();
     }
 
@@ -152,11 +146,9 @@ public abstract class PagedList<T> extends AbstractList<T> {
         return this.config;
     }
 
-    /* compiled from: PagedList.kt */
     @Metadata(d1 = {"\u0000R\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u008b\u0001\u0010\u0004\u001a\b\u0012\u0004\u0012\u0002H\u00060\u0005\"\b\b\u0001\u0010\u0007*\u00020\u0001\"\b\b\u0002\u0010\u0006*\u00020\u00012\u0012\u0010\b\u001a\u000e\u0012\u0004\u0012\u0002H\u0007\u0012\u0004\u0012\u0002H\u00060\t2\u0014\u0010\n\u001a\u0010\u0012\u0004\u0012\u0002H\u0007\u0012\u0004\u0012\u0002H\u0006\u0018\u00010\u000b2\u0006\u0010\f\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\u000f2\u000e\u0010\u0011\u001a\n\u0012\u0004\u0012\u0002H\u0006\u0018\u00010\u00122\u0006\u0010\u0013\u001a\u00020\u00142\b\u0010\u0015\u001a\u0004\u0018\u0001H\u0007H\u0007¢\u0006\u0002\u0010\u0016J%\u0010\u0017\u001a\u00020\u00182\u0006\u0010\u0019\u001a\u00020\u001a2\u0006\u0010\u001b\u001a\u00020\u001a2\u0006\u0010\u001c\u001a\u00020\u001dH\u0000¢\u0006\u0002\b\u001e¨\u0006\u001f"}, d2 = {"Landroidx/paging/PagedList$Companion;", "", "<init>", "()V", "create", "Landroidx/paging/PagedList;", ExifInterface.GPS_DIRECTION_TRUE, "K", "pagingSource", "Landroidx/paging/PagingSource;", "initialPage", "Landroidx/paging/PagingSource$LoadResult$Page;", "coroutineScope", "Lkotlinx/coroutines/CoroutineScope;", "notifyDispatcher", "Lkotlinx/coroutines/CoroutineDispatcher;", "fetchDispatcher", "boundaryCallback", "Landroidx/paging/PagedList$BoundaryCallback;", "config", "Landroidx/paging/PagedList$Config;", "key", "(Landroidx/paging/PagingSource;Landroidx/paging/PagingSource$LoadResult$Page;Lkotlinx/coroutines/CoroutineScope;Lkotlinx/coroutines/CoroutineDispatcher;Lkotlinx/coroutines/CoroutineDispatcher;Landroidx/paging/PagedList$BoundaryCallback;Landroidx/paging/PagedList$Config;Ljava/lang/Object;)Landroidx/paging/PagedList;", "dispatchNaiveUpdatesSinceSnapshot", "", "currentSize", "", "snapshotSize", "callback", "Landroidx/paging/PagedList$Callback;", "dispatchNaiveUpdatesSinceSnapshot$paging_common", "paging-common"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
@@ -205,10 +197,8 @@ public abstract class PagedList<T> extends AbstractList<T> {
         }
     }
 
-    /* compiled from: PagedList.kt */
     @Metadata(d1 = {"\u0000X\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0000\b\u0007\u0018\u0000*\b\b\u0001\u0010\u0001*\u00020\u0002*\b\b\u0002\u0010\u0003*\u00020\u00022\u00020\u0002B%\b\u0016\u0012\u0012\u0010\u0004\u001a\u000e\u0012\u0004\u0012\u00028\u0001\u0012\u0004\u0012\u00028\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007¢\u0006\u0004\b\b\u0010\tB%\b\u0016\u0012\u0012\u0010\u0004\u001a\u000e\u0012\u0004\u0012\u00028\u0001\u0012\u0004\u0012\u00028\u00020\u0005\u0012\u0006\u0010\n\u001a\u00020\u000b¢\u0006\u0004\b\b\u0010\fB9\b\u0016\u0012\u0012\u0010\r\u001a\u000e\u0012\u0004\u0012\u00028\u0001\u0012\u0004\u0012\u00028\u00020\u000e\u0012\u0012\u0010\u000f\u001a\u000e\u0012\u0004\u0012\u00028\u0001\u0012\u0004\u0012\u00028\u00020\u0010\u0012\u0006\u0010\u0006\u001a\u00020\u0007¢\u0006\u0004\b\b\u0010\u0011B9\b\u0016\u0012\u0012\u0010\r\u001a\u000e\u0012\u0004\u0012\u00028\u0001\u0012\u0004\u0012\u00028\u00020\u000e\u0012\u0012\u0010\u000f\u001a\u000e\u0012\u0004\u0012\u00028\u0001\u0012\u0004\u0012\u00028\u00020\u0010\u0012\u0006\u0010\n\u001a\u00020\u000b¢\u0006\u0004\b\b\u0010\u0012J\u001a\u0010\u001e\u001a\u000e\u0012\u0004\u0012\u00028\u0001\u0012\u0004\u0012\u00028\u00020\u00002\u0006\u0010\u0013\u001a\u00020\u0014J\u001c\u0010\u001f\u001a\u000e\u0012\u0004\u0012\u00028\u0001\u0012\u0004\u0012\u00028\u00020\u00002\u0006\u0010 \u001a\u00020!H\u0007J\u001a\u0010\"\u001a\u000e\u0012\u0004\u0012\u00028\u0001\u0012\u0004\u0012\u00028\u00020\u00002\u0006\u0010\u0017\u001a\u00020\u0018J\u001c\u0010#\u001a\u000e\u0012\u0004\u0012\u00028\u0001\u0012\u0004\u0012\u00028\u00020\u00002\u0006\u0010$\u001a\u00020!H\u0007J\u001a\u0010%\u001a\u000e\u0012\u0004\u0012\u00028\u0001\u0012\u0004\u0012\u00028\u00020\u00002\u0006\u0010\u0019\u001a\u00020\u0018J\"\u0010&\u001a\u000e\u0012\u0004\u0012\u00028\u0001\u0012\u0004\u0012\u00028\u00020\u00002\u000e\u0010\u001a\u001a\n\u0012\u0004\u0012\u00028\u0002\u0018\u00010\u001bJ!\u0010'\u001a\u000e\u0012\u0004\u0012\u00028\u0001\u0012\u0004\u0012\u00028\u00020\u00002\b\u0010\u001c\u001a\u0004\u0018\u00018\u0001¢\u0006\u0002\u0010(J\f\u0010)\u001a\b\u0012\u0004\u0012\u00028\u00020*R\u001c\u0010\r\u001a\u0010\u0012\u0004\u0012\u00028\u0001\u0012\u0004\u0012\u00028\u0002\u0018\u00010\u000eX\u0082\u0004¢\u0006\u0002\n\u0000R\u001c\u0010\u0004\u001a\u0010\u0012\u0004\u0012\u00028\u0001\u0012\u0004\u0012\u00028\u0002\u0018\u00010\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u001c\u0010\u000f\u001a\u0010\u0012\u0004\u0012\u00028\u0001\u0012\u0004\u0012\u00028\u0002\u0018\u00010\u0010X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0013\u001a\u00020\u0014X\u0082\u000e¢\u0006\b\n\u0000\u0012\u0004\b\u0015\u0010\u0016R\u0010\u0010\u0017\u001a\u0004\u0018\u00010\u0018X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0019\u001a\u0004\u0018\u00010\u0018X\u0082\u000e¢\u0006\u0002\n\u0000R\u0016\u0010\u001a\u001a\n\u0012\u0004\u0012\u00028\u0002\u0018\u00010\u001bX\u0082\u000e¢\u0006\u0002\n\u0000R\u0012\u0010\u001c\u001a\u0004\u0018\u00018\u0001X\u0082\u000e¢\u0006\u0004\n\u0002\u0010\u001d¨\u0006+"}, d2 = {"Landroidx/paging/PagedList$Builder;", "Key", "", "Value", "dataSource", "Landroidx/paging/DataSource;", "config", "Landroidx/paging/PagedList$Config;", "<init>", "(Landroidx/paging/DataSource;Landroidx/paging/PagedList$Config;)V", "pageSize", "", "(Landroidx/paging/DataSource;I)V", "pagingSource", "Landroidx/paging/PagingSource;", "initialPage", "Landroidx/paging/PagingSource$LoadResult$Page;", "(Landroidx/paging/PagingSource;Landroidx/paging/PagingSource$LoadResult$Page;Landroidx/paging/PagedList$Config;)V", "(Landroidx/paging/PagingSource;Landroidx/paging/PagingSource$LoadResult$Page;I)V", "coroutineScope", "Lkotlinx/coroutines/CoroutineScope;", "getCoroutineScope$annotations", "()V", "notifyDispatcher", "Lkotlinx/coroutines/CoroutineDispatcher;", "fetchDispatcher", "boundaryCallback", "Landroidx/paging/PagedList$BoundaryCallback;", "initialKey", "Ljava/lang/Object;", "setCoroutineScope", "setNotifyExecutor", "notifyExecutor", "Ljava/util/concurrent/Executor;", "setNotifyDispatcher", "setFetchExecutor", "fetchExecutor", "setFetchDispatcher", "setBoundaryCallback", "setInitialKey", "(Ljava/lang/Object;)Landroidx/paging/PagedList$Builder;", "build", "Landroidx/paging/PagedList;", "paging-common"}, k = 1, mv = {2, 1, 0}, xi = 48)
     @Deprecated(message = "PagedList is deprecated and has been replaced by PagingData, which no longer supports constructing snapshots of loaded data manually.", replaceWith = @ReplaceWith(expression = "Pager.flow", imports = {"androidx.paging.Pager"}))
-    /* loaded from: classes3.dex */
     public static final class Builder<Key, Value> {
         private BoundaryCallback<Value> boundaryCallback;
         private final Config config;
@@ -220,7 +210,7 @@ public abstract class PagedList<T> extends AbstractList<T> {
         private CoroutineDispatcher notifyDispatcher;
         private final PagingSource<Key, Value> pagingSource;
 
-        private static /* synthetic */ void getCoroutineScope$annotations() {
+        private static void getCoroutineScope$annotations() {
         }
 
         public Builder(DataSource<Key, Value> dataSource, Config config) {
@@ -233,7 +223,6 @@ public abstract class PagedList<T> extends AbstractList<T> {
             this.config = config;
         }
 
-        /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
         public Builder(DataSource<Key, Value> dataSource, int i) {
             this(dataSource, PagedListConfigKt.Config$default(i, 0, false, 0, 0, 30, null));
             Intrinsics.checkNotNullParameter(dataSource, "dataSource");
@@ -250,7 +239,6 @@ public abstract class PagedList<T> extends AbstractList<T> {
             this.config = config;
         }
 
-        /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
         public Builder(PagingSource<Key, Value> pagingSource, PagingSource.LoadResult.Page<Key, Value> initialPage, int i) {
             this(pagingSource, initialPage, PagedListConfigKt.Config$default(i, 0, false, 0, 0, 30, null));
             Intrinsics.checkNotNullParameter(pagingSource, "pagingSource");
@@ -328,9 +316,7 @@ public abstract class PagedList<T> extends AbstractList<T> {
         }
     }
 
-    /* compiled from: PagedList.kt */
     @Metadata(d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0007\u0018\u0000 \f2\u00020\u0001:\u0002\u000b\fB1\b\u0000\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0006\u0012\u0006\u0010\u0007\u001a\u00020\u0003\u0012\u0006\u0010\b\u001a\u00020\u0003¢\u0006\u0004\b\t\u0010\nR\u0010\u0010\u0002\u001a\u00020\u00038\u0006X\u0087\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u0004\u001a\u00020\u00038\u0006X\u0087\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u0005\u001a\u00020\u00068\u0006X\u0087\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u0007\u001a\u00020\u00038\u0006X\u0087\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\b\u001a\u00020\u00038\u0006X\u0087\u0004¢\u0006\u0002\n\u0000¨\u0006\r"}, d2 = {"Landroidx/paging/PagedList$Config;", "", "pageSize", "", "prefetchDistance", "enablePlaceholders", "", "initialLoadSizeHint", "maxSize", "<init>", "(IIZII)V", "Builder", "Companion", "paging-common"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class Config {
         public static final Companion Companion = new Companion(null);
         public static final int MAX_SIZE_UNBOUNDED = Integer.MAX_VALUE;
@@ -348,9 +334,7 @@ public abstract class PagedList<T> extends AbstractList<T> {
             this.maxSize = i4;
         }
 
-        /* compiled from: PagedList.kt */
         @Metadata(d1 = {"\u0000$\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0002\u0018\u0000 \u00122\u00020\u0001:\u0001\u0012B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0010\u0010\u000b\u001a\u00020\u00002\b\b\u0001\u0010\u0004\u001a\u00020\u0005J\u0010\u0010\f\u001a\u00020\u00002\b\b\u0001\u0010\u0006\u001a\u00020\u0005J\u000e\u0010\r\u001a\u00020\u00002\u0006\u0010\b\u001a\u00020\tJ\u0010\u0010\u000e\u001a\u00020\u00002\b\b\u0001\u0010\u0007\u001a\u00020\u0005J\u0010\u0010\u000f\u001a\u00020\u00002\b\b\u0001\u0010\n\u001a\u00020\u0005J\u0006\u0010\u0010\u001a\u00020\u0011R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\u0013"}, d2 = {"Landroidx/paging/PagedList$Config$Builder;", "", "<init>", "()V", "pageSize", "", "prefetchDistance", "initialLoadSizeHint", "enablePlaceholders", "", "maxSize", "setPageSize", "setPrefetchDistance", "setEnablePlaceholders", "setInitialLoadSizeHint", "setMaxSize", "build", "Landroidx/paging/PagedList$Config;", "Companion", "paging-common"}, k = 1, mv = {2, 1, 0}, xi = 48)
-        /* loaded from: classes3.dex */
         public static final class Builder {
             public static final Companion Companion = new Companion(null);
             public static final int DEFAULT_INITIAL_PAGE_MULTIPLIER = 3;
@@ -405,11 +389,9 @@ public abstract class PagedList<T> extends AbstractList<T> {
                 throw new IllegalArgumentException("Placeholders and prefetch are the only ways to trigger loading of more data in the PagedList, so either placeholders must be enabled, or prefetch distance must be > 0.");
             }
 
-            /* compiled from: PagedList.kt */
             @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\b\n\u0000\b\u0080\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0080T¢\u0006\u0002\n\u0000¨\u0006\u0006"}, d2 = {"Landroidx/paging/PagedList$Config$Builder$Companion;", "", "<init>", "()V", "DEFAULT_INITIAL_PAGE_MULTIPLIER", "", "paging-common"}, k = 1, mv = {2, 1, 0}, xi = 48)
-            /* loaded from: classes3.dex */
             public static final class Companion {
-                public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+                public Companion(DefaultConstructorMarker defaultConstructorMarker) {
                     this();
                 }
 
@@ -418,15 +400,13 @@ public abstract class PagedList<T> extends AbstractList<T> {
             }
         }
 
-        /* compiled from: PagedList.kt */
         @Metadata(d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0002\b\u0080\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u0014\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\b\n\u0000\u0012\u0004\b\u0006\u0010\u0003¨\u0006\u0007"}, d2 = {"Landroidx/paging/PagedList$Config$Companion;", "", "<init>", "()V", "MAX_SIZE_UNBOUNDED", "", "getMAX_SIZE_UNBOUNDED$annotations", "paging-common"}, k = 1, mv = {2, 1, 0}, xi = 48)
-        /* loaded from: classes3.dex */
         public static final class Companion {
-            public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+            public Companion(DefaultConstructorMarker defaultConstructorMarker) {
                 this();
             }
 
-            public static /* synthetic */ void getMAX_SIZE_UNBOUNDED$annotations() {
+            public static void getMAX_SIZE_UNBOUNDED$annotations() {
             }
 
             private Companion() {
@@ -434,19 +414,15 @@ public abstract class PagedList<T> extends AbstractList<T> {
         }
     }
 
-    /* compiled from: PagedList.kt */
     @Metadata(d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\b'\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0016\u0010\u0010\u001a\u00020\u00112\u0006\u0010\u0012\u001a\u00020\u00132\u0006\u0010\u0014\u001a\u00020\u0005J\u0018\u0010\u0015\u001a\u00020\u00112\u0006\u0010\u0012\u001a\u00020\u00132\u0006\u0010\u0014\u001a\u00020\u0005H'J \u0010\u0016\u001a\u00020\u00112\u0018\u0010\u0017\u001a\u0014\u0012\u0004\u0012\u00020\u0013\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u00110\u0018R\u001a\u0010\u0004\u001a\u00020\u0005X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0006\u0010\u0007\"\u0004\b\b\u0010\tR\u001a\u0010\n\u001a\u00020\u0005X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u000b\u0010\u0007\"\u0004\b\f\u0010\tR\u001a\u0010\r\u001a\u00020\u0005X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u000e\u0010\u0007\"\u0004\b\u000f\u0010\t¨\u0006\u0019"}, d2 = {"Landroidx/paging/PagedList$LoadStateManager;", "", "<init>", "()V", "refreshState", "Landroidx/paging/LoadState;", "getRefreshState", "()Landroidx/paging/LoadState;", "setRefreshState", "(Landroidx/paging/LoadState;)V", "startState", "getStartState", "setStartState", "endState", "getEndState", "setEndState", "setState", "", ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "Landroidx/paging/LoadType;", RemoteConfigConstants.ResponseFieldKey.STATE, "onStateChanged", "dispatchCurrentLoadState", "callback", "Lkotlin/Function2;", "paging-common"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static abstract class LoadStateManager {
         private LoadState refreshState = LoadState.NotLoading.Companion.getIncomplete$paging_common();
         private LoadState startState = LoadState.NotLoading.Companion.getIncomplete$paging_common();
         private LoadState endState = LoadState.NotLoading.Companion.getIncomplete$paging_common();
 
-        /* compiled from: PagedList.kt */
         @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
-        /* loaded from: classes3.dex */
-        public static final /* synthetic */ class WhenMappings {
-            public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+        public static final class WhenMappings {
+            public static final int[] $EnumSwitchMapping$0;
 
             static {
                 int[] iArr = new int[LoadType.values().length];
@@ -585,7 +561,7 @@ public abstract class PagedList<T> extends AbstractList<T> {
         BuildersKt__Builders_commonKt.launch$default(this.coroutineScope, this.notifyDispatcher, null, new PagedList$dispatchStateChangeAsync$1(this, type, state, null), 2, null);
     }
 
-    @Override // java.util.AbstractList, java.util.List
+    @Override
     public T get(int i) {
         return this.storage.get(i);
     }
@@ -602,16 +578,15 @@ public abstract class PagedList<T> extends AbstractList<T> {
         return isImmutable() ? this : new SnapshotPagedList(this);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean addWeakLoadStateListener$lambda$0(WeakReference it) {
+    static final boolean addWeakLoadStateListener$lambda$0(WeakReference it) {
         Intrinsics.checkNotNullParameter(it, "it");
         return it.get() == null;
     }
 
     public final void addWeakLoadStateListener(Function2<? super LoadType, ? super LoadState, Unit> listener) {
         Intrinsics.checkNotNullParameter(listener, "listener");
-        CollectionsKt.removeAll((List) this.loadStateListeners, new Function1() { // from class: androidx.paging.PagedList$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        CollectionsKt.removeAll((List) this.loadStateListeners, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return Boolean.valueOf(PagedList.addWeakLoadStateListener$lambda$0((WeakReference) obj));
             }
@@ -620,16 +595,15 @@ public abstract class PagedList<T> extends AbstractList<T> {
         dispatchCurrentLoadState(listener);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean removeWeakLoadStateListener$lambda$0(Function2 function2, WeakReference it) {
+    static final boolean removeWeakLoadStateListener$lambda$0(Function2 function2, WeakReference it) {
         Intrinsics.checkNotNullParameter(it, "it");
         return it.get() == null || it.get() == function2;
     }
 
     public final void removeWeakLoadStateListener(final Function2<? super LoadType, ? super LoadState, Unit> listener) {
         Intrinsics.checkNotNullParameter(listener, "listener");
-        CollectionsKt.removeAll((List) this.loadStateListeners, new Function1() { // from class: androidx.paging.PagedList$$ExternalSyntheticLambda1
-            @Override // kotlin.jvm.functions.Function1
+        CollectionsKt.removeAll((List) this.loadStateListeners, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return Boolean.valueOf(PagedList.removeWeakLoadStateListener$lambda$0(Function2.this, (WeakReference) obj));
             }
@@ -645,16 +619,15 @@ public abstract class PagedList<T> extends AbstractList<T> {
         addWeakCallback(callback);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean addWeakCallback$lambda$0(WeakReference it) {
+    static final boolean addWeakCallback$lambda$0(WeakReference it) {
         Intrinsics.checkNotNullParameter(it, "it");
         return it.get() == null;
     }
 
     public final void addWeakCallback(Callback callback) {
         Intrinsics.checkNotNullParameter(callback, "callback");
-        CollectionsKt.removeAll((List) this.callbacks, new Function1() { // from class: androidx.paging.PagedList$$ExternalSyntheticLambda3
-            @Override // kotlin.jvm.functions.Function1
+        CollectionsKt.removeAll((List) this.callbacks, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return Boolean.valueOf(PagedList.addWeakCallback$lambda$0((WeakReference) obj));
             }
@@ -662,16 +635,15 @@ public abstract class PagedList<T> extends AbstractList<T> {
         this.callbacks.add(new WeakReference<>(callback));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean removeWeakCallback$lambda$0(Callback callback, WeakReference it) {
+    static final boolean removeWeakCallback$lambda$0(Callback callback, WeakReference it) {
         Intrinsics.checkNotNullParameter(it, "it");
         return it.get() == null || it.get() == callback;
     }
 
     public final void removeWeakCallback(final Callback callback) {
         Intrinsics.checkNotNullParameter(callback, "callback");
-        CollectionsKt.removeAll((List) this.callbacks, new Function1() { // from class: androidx.paging.PagedList$$ExternalSyntheticLambda2
-            @Override // kotlin.jvm.functions.Function1
+        CollectionsKt.removeAll((List) this.callbacks, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return Boolean.valueOf(PagedList.removeWeakCallback$lambda$0(PagedList.Callback.this, (WeakReference) obj));
             }

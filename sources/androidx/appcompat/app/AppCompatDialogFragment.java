@@ -3,7 +3,6 @@ package androidx.appcompat.app;
 import android.app.Dialog;
 import android.os.Bundle;
 import androidx.fragment.app.DialogFragment;
-/* loaded from: classes3.dex */
 public class AppCompatDialogFragment extends DialogFragment {
     public AppCompatDialogFragment() {
     }
@@ -12,12 +11,12 @@ public class AppCompatDialogFragment extends DialogFragment {
         super(i);
     }
 
-    @Override // androidx.fragment.app.DialogFragment
+    @Override
     public Dialog onCreateDialog(Bundle bundle) {
         return new AppCompatDialog(getContext(), getTheme());
     }
 
-    @Override // androidx.fragment.app.DialogFragment
+    @Override
     public void setupDialog(Dialog dialog, int i) {
         if (dialog instanceof AppCompatDialog) {
             AppCompatDialog appCompatDialog = (AppCompatDialog) dialog;

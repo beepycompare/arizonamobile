@@ -1,7 +1,6 @@
 package androidx.media3.extractor.avi;
 
 import androidx.media3.common.util.ParsableByteArray;
-/* loaded from: classes3.dex */
 final class AviMainHeaderChunk implements AviChunk {
     private static final int AVIF_HAS_INDEX = 16;
     public final int flags;
@@ -9,7 +8,7 @@ final class AviMainHeaderChunk implements AviChunk {
     public final int streams;
     public final int totalFrames;
 
-    @Override // androidx.media3.extractor.avi.AviChunk
+    @Override
     public int getType() {
         return AviExtractor.FOURCC_avih;
     }

@@ -14,7 +14,6 @@ import io.reactivex.internal.functions.ObjectHelper;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.Callable;
 import java.util.concurrent.atomic.AtomicBoolean;
-/* loaded from: classes5.dex */
 public final class ObservableUsing<T, D> extends Observable<T> {
     final Consumer<? super D> disposer;
     final boolean eager;
@@ -28,7 +27,7 @@ public final class ObservableUsing<T, D> extends Observable<T> {
         this.eager = z;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     public void subscribeActual(Observer<? super T> observer) {
         try {
             D call = this.resourceSupplier.call();
@@ -50,7 +49,6 @@ public final class ObservableUsing<T, D> extends Observable<T> {
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class UsingObserver<T, D> extends AtomicBoolean implements Observer<T>, Disposable {
         private static final long serialVersionUID = 5904473792286235046L;
         final Consumer<? super D> disposer;
@@ -66,7 +64,7 @@ public final class ObservableUsing<T, D> extends Observable<T> {
             this.eager = z;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -74,12 +72,12 @@ public final class ObservableUsing<T, D> extends Observable<T> {
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             this.downstream.onNext(t);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             if (this.eager) {
                 if (compareAndSet(false, true)) {
@@ -99,7 +97,7 @@ public final class ObservableUsing<T, D> extends Observable<T> {
             disposeAfter();
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             if (this.eager) {
                 if (compareAndSet(false, true)) {
@@ -120,13 +118,13 @@ public final class ObservableUsing<T, D> extends Observable<T> {
             disposeAfter();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             disposeAfter();
             this.upstream.dispose();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return get();
         }

@@ -21,7 +21,6 @@ import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
-/* loaded from: classes2.dex */
 public class Transition implements TypedValues {
     static final int ANTICIPATE = 6;
     static final int BOUNCE = 4;
@@ -55,17 +54,17 @@ public class Transition implements TypedValues {
     private float mStagger = 0.0f;
     private OnSwipe mOnSwipe = null;
 
-    @Override // androidx.constraintlayout.core.motion.utils.TypedValues
+    @Override
     public int getId(String str) {
         return 0;
     }
 
-    @Override // androidx.constraintlayout.core.motion.utils.TypedValues
+    @Override
     public boolean setValue(int i, int i2) {
         return false;
     }
 
-    @Override // androidx.constraintlayout.core.motion.utils.TypedValues
+    @Override
     public boolean setValue(int i, boolean z) {
         return false;
     }
@@ -74,8 +73,7 @@ public class Transition implements TypedValues {
         this.mToPixel = corePixelDp;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public OnSwipe createOnSwipe() {
+    OnSwipe createOnSwipe() {
         OnSwipe onSwipe = new OnSwipe();
         this.mOnSwipe = onSwipe;
         return onSwipe;
@@ -85,7 +83,6 @@ public class Transition implements TypedValues {
         return this.mOnSwipe != null;
     }
 
-    /* loaded from: classes2.dex */
     static class OnSwipe {
         public static final int ANCHOR_SIDE_BOTTOM = 3;
         public static final int ANCHOR_SIDE_END = 6;
@@ -159,108 +156,92 @@ public class Transition implements TypedValues {
             return TOUCH_SIDES[this.mAnchorSide];
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public void setAnchorId(String str) {
+        void setAnchorId(String str) {
             this.mAnchorId = str;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public void setAnchorSide(int i) {
+        void setAnchorSide(int i) {
             this.mAnchorSide = i;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public void setRotationCenterId(String str) {
+        void setRotationCenterId(String str) {
             this.mRotationCenterId = str;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public void setLimitBoundsTo(String str) {
+        void setLimitBoundsTo(String str) {
             this.mLimitBoundsTo = str;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public void setDragDirection(int i) {
+        void setDragDirection(int i) {
             this.mDragDirection = i;
             this.mDragVertical = i < 2;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public void setDragScale(float f) {
+        void setDragScale(float f) {
             if (Float.isNaN(f)) {
                 return;
             }
             this.mDragScale = f;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public void setDragThreshold(float f) {
+        void setDragThreshold(float f) {
             if (Float.isNaN(f)) {
                 return;
             }
             this.mDragThreshold = f;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public void setAutoCompleteMode(int i) {
+        void setAutoCompleteMode(int i) {
             this.mAutoCompleteMode = i;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public void setMaxVelocity(float f) {
+        void setMaxVelocity(float f) {
             if (Float.isNaN(f)) {
                 return;
             }
             this.mMaxVelocity = f;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public void setMaxAcceleration(float f) {
+        void setMaxAcceleration(float f) {
             if (Float.isNaN(f)) {
                 return;
             }
             this.mMaxAcceleration = f;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public void setOnTouchUp(int i) {
+        void setOnTouchUp(int i) {
             this.mOnTouchUp = i;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public void setSpringMass(float f) {
+        void setSpringMass(float f) {
             if (Float.isNaN(f)) {
                 return;
             }
             this.mSpringMass = f;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public void setSpringStiffness(float f) {
+        void setSpringStiffness(float f) {
             if (Float.isNaN(f)) {
                 return;
             }
             this.mSpringStiffness = f;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public void setSpringDamping(float f) {
+        void setSpringDamping(float f) {
             if (Float.isNaN(f)) {
                 return;
             }
             this.mSpringDamping = f;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public void setSpringStopThreshold(float f) {
+        void setSpringStopThreshold(float f) {
             if (Float.isNaN(f)) {
                 return;
             }
             this.mSpringStopThreshold = f;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public void setSpringBoundary(int i) {
+        void setSpringBoundary(int i) {
             this.mSpringBoundary = i;
         }
 
@@ -441,85 +422,80 @@ public class Transition implements TypedValues {
         return this.mOnSwipe.isNotDone(f);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ float lambda$getInterpolator$0(String str, float f) {
+    static float lambda$getInterpolator$0(String str, float f) {
         return (float) Easing.getInterpolator(str).get(f);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ float lambda$getInterpolator$1(float f) {
+    static float lambda$getInterpolator$1(float f) {
         return (float) Easing.getInterpolator("standard").get(f);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ float lambda$getInterpolator$2(float f) {
+    static float lambda$getInterpolator$2(float f) {
         return (float) Easing.getInterpolator("accelerate").get(f);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ float lambda$getInterpolator$3(float f) {
+    static float lambda$getInterpolator$3(float f) {
         return (float) Easing.getInterpolator("decelerate").get(f);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ float lambda$getInterpolator$4(float f) {
+    static float lambda$getInterpolator$4(float f) {
         return (float) Easing.getInterpolator("linear").get(f);
     }
 
     public static Interpolator getInterpolator(int i, final String str) {
         switch (i) {
             case -1:
-                return new Interpolator() { // from class: androidx.constraintlayout.core.state.Transition$$ExternalSyntheticLambda0
-                    @Override // androidx.constraintlayout.core.state.Interpolator
+                return new Interpolator() {
+                    @Override
                     public final float getInterpolation(float f) {
                         return Transition.lambda$getInterpolator$0(str, f);
                     }
                 };
             case 0:
-                return new Interpolator() { // from class: androidx.constraintlayout.core.state.Transition$$ExternalSyntheticLambda1
-                    @Override // androidx.constraintlayout.core.state.Interpolator
+                return new Interpolator() {
+                    @Override
                     public final float getInterpolation(float f) {
                         return Transition.lambda$getInterpolator$1(f);
                     }
                 };
             case 1:
-                return new Interpolator() { // from class: androidx.constraintlayout.core.state.Transition$$ExternalSyntheticLambda2
-                    @Override // androidx.constraintlayout.core.state.Interpolator
+                return new Interpolator() {
+                    @Override
                     public final float getInterpolation(float f) {
                         return Transition.lambda$getInterpolator$2(f);
                     }
                 };
             case 2:
-                return new Interpolator() { // from class: androidx.constraintlayout.core.state.Transition$$ExternalSyntheticLambda3
-                    @Override // androidx.constraintlayout.core.state.Interpolator
+                return new Interpolator() {
+                    @Override
                     public final float getInterpolation(float f) {
                         return Transition.lambda$getInterpolator$3(f);
                     }
                 };
             case 3:
-                return new Interpolator() { // from class: androidx.constraintlayout.core.state.Transition$$ExternalSyntheticLambda4
-                    @Override // androidx.constraintlayout.core.state.Interpolator
+                return new Interpolator() {
+                    @Override
                     public final float getInterpolation(float f) {
                         return Transition.lambda$getInterpolator$4(f);
                     }
                 };
             case 4:
-                return new Interpolator() { // from class: androidx.constraintlayout.core.state.Transition$$ExternalSyntheticLambda7
-                    @Override // androidx.constraintlayout.core.state.Interpolator
+                return new Interpolator() {
+                    @Override
                     public final float getInterpolation(float f) {
                         return Transition.lambda$getInterpolator$7(f);
                     }
                 };
             case 5:
-                return new Interpolator() { // from class: androidx.constraintlayout.core.state.Transition$$ExternalSyntheticLambda6
-                    @Override // androidx.constraintlayout.core.state.Interpolator
+                return new Interpolator() {
+                    @Override
                     public final float getInterpolation(float f) {
                         return Transition.lambda$getInterpolator$6(f);
                     }
                 };
             case 6:
-                return new Interpolator() { // from class: androidx.constraintlayout.core.state.Transition$$ExternalSyntheticLambda5
-                    @Override // androidx.constraintlayout.core.state.Interpolator
+                return new Interpolator() {
+                    @Override
                     public final float getInterpolation(float f) {
                         return Transition.lambda$getInterpolator$5(f);
                     }
@@ -529,18 +505,15 @@ public class Transition implements TypedValues {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ float lambda$getInterpolator$5(float f) {
+    static float lambda$getInterpolator$5(float f) {
         return (float) Easing.getInterpolator("anticipate").get(f);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ float lambda$getInterpolator$6(float f) {
+    static float lambda$getInterpolator$6(float f) {
         return (float) Easing.getInterpolator("overshoot").get(f);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ float lambda$getInterpolator$7(float f) {
+    static float lambda$getInterpolator$7(float f) {
         return (float) Easing.getInterpolator("spline(0.0, 0.2, 0.4, 0.6, 0.8 ,1.0, 0.8, 1.0, 0.9, 1.0)").get(f);
     }
 
@@ -606,7 +579,7 @@ public class Transition implements TypedValues {
         typedBundle.applyDelta(this);
     }
 
-    @Override // androidx.constraintlayout.core.motion.utils.TypedValues
+    @Override
     public boolean setValue(int i, float f) {
         if (i == 706) {
             this.mStagger = f;
@@ -615,7 +588,7 @@ public class Transition implements TypedValues {
         return false;
     }
 
-    @Override // androidx.constraintlayout.core.motion.utils.TypedValues
+    @Override
     public boolean setValue(int i, String str) {
         if (i == 705) {
             this.mDefaultInterpolatorString = str;
@@ -633,8 +606,7 @@ public class Transition implements TypedValues {
         this.mState.clear();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void resetProperties() {
+    void resetProperties() {
         this.mOnSwipe = null;
         this.mBundle.clear();
     }
@@ -814,7 +786,6 @@ public class Transition implements TypedValues {
         return this.mAutoTransition;
     }
 
-    /* loaded from: classes2.dex */
     public static class WidgetState {
         Motion mMotionControl;
         boolean mNeedSetup = true;
@@ -910,9 +881,7 @@ public class Transition implements TypedValues {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class KeyPosition {
+    static class KeyPosition {
         int mFrame;
         String mTarget;
         int mType;

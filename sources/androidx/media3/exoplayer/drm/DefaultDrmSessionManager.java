@@ -43,7 +43,6 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 import org.checkerframework.checker.nullness.qual.EnsuresNonNull;
-/* loaded from: classes3.dex */
 public class DefaultDrmSessionManager implements DrmSessionManager {
     public static final long DEFAULT_SESSION_KEEPALIVE_MS = 300000;
     public static final int INITIAL_DRM_REQUEST_RETRY_COUNT = 3;
@@ -81,11 +80,9 @@ public class DefaultDrmSessionManager implements DrmSessionManager {
     @Target({ElementType.TYPE_USE})
     @Documented
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes3.dex */
     public @interface Mode {
     }
 
-    /* loaded from: classes3.dex */
     public static final class Builder {
         private boolean multiSession;
         private final HashMap<String, String> keyRequestParameters = new HashMap<>();
@@ -148,7 +145,6 @@ public class DefaultDrmSessionManager implements DrmSessionManager {
         }
     }
 
-    /* loaded from: classes3.dex */
     public static final class MissingSchemeDataException extends Exception {
         private MissingSchemeDataException(UUID uuid) {
             super("Media does not support uuid: " + uuid);
@@ -184,7 +180,7 @@ public class DefaultDrmSessionManager implements DrmSessionManager {
         this.offlineLicenseKeySetId = bArr;
     }
 
-    @Override // androidx.media3.exoplayer.drm.DrmSessionManager
+    @Override
     public final void prepare() {
         verifyPlaybackThread(true);
         int i = this.prepareCallsCount;
@@ -203,7 +199,7 @@ public class DefaultDrmSessionManager implements DrmSessionManager {
         }
     }
 
-    @Override // androidx.media3.exoplayer.drm.DrmSessionManager
+    @Override
     public final void release() {
         verifyPlaybackThread(true);
         int i = this.prepareCallsCount - 1;
@@ -221,13 +217,13 @@ public class DefaultDrmSessionManager implements DrmSessionManager {
         maybeReleaseMediaDrm();
     }
 
-    @Override // androidx.media3.exoplayer.drm.DrmSessionManager
+    @Override
     public void setPlayer(Looper looper, PlayerId playerId) {
         initPlaybackLooper(looper);
         this.playerId = playerId;
     }
 
-    @Override // androidx.media3.exoplayer.drm.DrmSessionManager
+    @Override
     public DrmSessionManager.DrmSessionReference preacquireSession(DrmSessionEventListener.EventDispatcher eventDispatcher, Format format) {
         Preconditions.checkState(this.prepareCallsCount > 0);
         Preconditions.checkNotNull(this.playbackLooper);
@@ -236,7 +232,7 @@ public class DefaultDrmSessionManager implements DrmSessionManager {
         return preacquiredSessionReference;
     }
 
-    @Override // androidx.media3.exoplayer.drm.DrmSessionManager
+    @Override
     public DrmSession acquireSession(DrmSessionEventListener.EventDispatcher eventDispatcher, Format format) {
         verifyPlaybackThread(false);
         Preconditions.checkState(this.prepareCallsCount > 0);
@@ -244,7 +240,6 @@ public class DefaultDrmSessionManager implements DrmSessionManager {
         return acquireSession(this.playbackLooper, eventDispatcher, format, true);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public DrmSession acquireSession(Looper looper, DrmSessionEventListener.EventDispatcher eventDispatcher, Format format, boolean z) {
         List<DrmInitData.SchemeData> list;
         maybeCreateMediaDrmHandler(looper);
@@ -292,7 +287,7 @@ public class DefaultDrmSessionManager implements DrmSessionManager {
         return defaultDrmSession;
     }
 
-    @Override // androidx.media3.exoplayer.drm.DrmSessionManager
+    @Override
     public int getCryptoType(Format format) {
         verifyPlaybackThread(false);
         int cryptoType = ((ExoMediaDrm) Preconditions.checkNotNull(this.exoMediaDrm)).getCryptoType();
@@ -414,7 +409,6 @@ public class DefaultDrmSessionManager implements DrmSessionManager {
         return defaultDrmSession;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void maybeReleaseMediaDrm() {
         if (this.exoMediaDrm != null && this.prepareCallsCount == 0 && this.sessions.isEmpty() && this.preacquiredSessionReferences.isEmpty()) {
             ((ExoMediaDrm) Preconditions.checkNotNull(this.exoMediaDrm)).release();
@@ -441,14 +435,12 @@ public class DefaultDrmSessionManager implements DrmSessionManager {
         return arrayList;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public class MediaDrmHandler extends Handler {
+    private class MediaDrmHandler extends Handler {
         public MediaDrmHandler(Looper looper) {
             super(looper);
         }
 
-        @Override // android.os.Handler
+        @Override
         public void handleMessage(Message message) {
             byte[] bArr = (byte[]) message.obj;
             if (bArr == null) {
@@ -463,16 +455,14 @@ public class DefaultDrmSessionManager implements DrmSessionManager {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public class ProvisioningManagerImpl implements DefaultDrmSession.ProvisioningManager {
+    private class ProvisioningManagerImpl implements DefaultDrmSession.ProvisioningManager {
         private DefaultDrmSession provisioningSession;
         private final Set<DefaultDrmSession> sessionsAwaitingProvisioning = new HashSet();
 
         public ProvisioningManagerImpl() {
         }
 
-        @Override // androidx.media3.exoplayer.drm.DefaultDrmSession.ProvisioningManager
+        @Override
         public void provisionRequired(DefaultDrmSession defaultDrmSession) {
             this.sessionsAwaitingProvisioning.add(defaultDrmSession);
             if (this.provisioningSession != null) {
@@ -482,7 +472,7 @@ public class DefaultDrmSessionManager implements DrmSessionManager {
             defaultDrmSession.provision();
         }
 
-        @Override // androidx.media3.exoplayer.drm.DefaultDrmSession.ProvisioningManager
+        @Override
         public void onProvisionCompleted() {
             this.provisioningSession = null;
             ImmutableList copyOf = ImmutableList.copyOf((Collection) this.sessionsAwaitingProvisioning);
@@ -493,7 +483,7 @@ public class DefaultDrmSessionManager implements DrmSessionManager {
             }
         }
 
-        @Override // androidx.media3.exoplayer.drm.DefaultDrmSession.ProvisioningManager
+        @Override
         public void onProvisionError(Exception exc, boolean z) {
             this.provisioningSession = null;
             ImmutableList copyOf = ImmutableList.copyOf((Collection) this.sessionsAwaitingProvisioning);
@@ -518,13 +508,11 @@ public class DefaultDrmSessionManager implements DrmSessionManager {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public class ReferenceCountListenerImpl implements DefaultDrmSession.ReferenceCountListener {
+    private class ReferenceCountListenerImpl implements DefaultDrmSession.ReferenceCountListener {
         private ReferenceCountListenerImpl() {
         }
 
-        @Override // androidx.media3.exoplayer.drm.DefaultDrmSession.ReferenceCountListener
+        @Override
         public void onReferenceCountIncremented(DefaultDrmSession defaultDrmSession, int i) {
             if (DefaultDrmSessionManager.this.sessionKeepaliveMs != C.TIME_UNSET) {
                 DefaultDrmSessionManager.this.keepaliveSessions.remove(defaultDrmSession);
@@ -532,12 +520,12 @@ public class DefaultDrmSessionManager implements DrmSessionManager {
             }
         }
 
-        @Override // androidx.media3.exoplayer.drm.DefaultDrmSession.ReferenceCountListener
+        @Override
         public void onReferenceCountDecremented(final DefaultDrmSession defaultDrmSession, int i) {
             if (i == 1 && DefaultDrmSessionManager.this.prepareCallsCount > 0 && DefaultDrmSessionManager.this.sessionKeepaliveMs != C.TIME_UNSET) {
                 DefaultDrmSessionManager.this.keepaliveSessions.add(defaultDrmSession);
-                ((Handler) Preconditions.checkNotNull(DefaultDrmSessionManager.this.playbackHandler)).postAtTime(new Runnable() { // from class: androidx.media3.exoplayer.drm.DefaultDrmSessionManager$ReferenceCountListenerImpl$$ExternalSyntheticLambda0
-                    @Override // java.lang.Runnable
+                ((Handler) Preconditions.checkNotNull(DefaultDrmSessionManager.this.playbackHandler)).postAtTime(new Runnable() {
+                    @Override
                     public final void run() {
                         DefaultDrmSession.this.release(null);
                     }
@@ -560,20 +548,17 @@ public class DefaultDrmSessionManager implements DrmSessionManager {
         }
     }
 
-    /* loaded from: classes3.dex */
     private class MediaDrmEventListener implements ExoMediaDrm.OnEventListener {
         private MediaDrmEventListener() {
         }
 
-        @Override // androidx.media3.exoplayer.drm.ExoMediaDrm.OnEventListener
+        @Override
         public void onEvent(ExoMediaDrm exoMediaDrm, byte[] bArr, int i, int i2, byte[] bArr2) {
             ((MediaDrmHandler) Preconditions.checkNotNull(DefaultDrmSessionManager.this.mediaDrmHandler)).obtainMessage(i, bArr).sendToTarget();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public class PreacquiredSessionReference implements DrmSessionManager.DrmSessionReference {
+    private class PreacquiredSessionReference implements DrmSessionManager.DrmSessionReference {
         private final DrmSessionEventListener.EventDispatcher eventDispatcher;
         private boolean isReleased;
         private DrmSession session;
@@ -583,17 +568,15 @@ public class DefaultDrmSessionManager implements DrmSessionManager {
         }
 
         public void acquire(final Format format) {
-            ((Handler) Preconditions.checkNotNull(DefaultDrmSessionManager.this.playbackHandler)).post(new Runnable() { // from class: androidx.media3.exoplayer.drm.DefaultDrmSessionManager$PreacquiredSessionReference$$ExternalSyntheticLambda0
-                @Override // java.lang.Runnable
+            ((Handler) Preconditions.checkNotNull(DefaultDrmSessionManager.this.playbackHandler)).post(new Runnable() {
+                @Override
                 public final void run() {
                     DefaultDrmSessionManager.PreacquiredSessionReference.this.m8910x937f548e(format);
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$acquire$0$androidx-media3-exoplayer-drm-DefaultDrmSessionManager$PreacquiredSessionReference  reason: not valid java name */
-        public /* synthetic */ void m8910x937f548e(Format format) {
+        void m8910x937f548e(Format format) {
             if (DefaultDrmSessionManager.this.prepareCallsCount == 0 || this.isReleased) {
                 return;
             }
@@ -602,19 +585,17 @@ public class DefaultDrmSessionManager implements DrmSessionManager {
             DefaultDrmSessionManager.this.preacquiredSessionReferences.add(this);
         }
 
-        @Override // androidx.media3.exoplayer.drm.DrmSessionManager.DrmSessionReference
+        @Override
         public void release() {
-            Util.postOrRun((Handler) Preconditions.checkNotNull(DefaultDrmSessionManager.this.playbackHandler), new Runnable() { // from class: androidx.media3.exoplayer.drm.DefaultDrmSessionManager$PreacquiredSessionReference$$ExternalSyntheticLambda1
-                @Override // java.lang.Runnable
+            Util.postOrRun((Handler) Preconditions.checkNotNull(DefaultDrmSessionManager.this.playbackHandler), new Runnable() {
+                @Override
                 public final void run() {
                     DefaultDrmSessionManager.PreacquiredSessionReference.this.m8911xce10c5c();
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$release$1$androidx-media3-exoplayer-drm-DefaultDrmSessionManager$PreacquiredSessionReference  reason: not valid java name */
-        public /* synthetic */ void m8911xce10c5c() {
+        void m8911xce10c5c() {
             if (this.isReleased) {
                 return;
             }

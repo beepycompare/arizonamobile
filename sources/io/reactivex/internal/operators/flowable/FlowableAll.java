@@ -9,7 +9,6 @@ import io.reactivex.internal.subscriptions.SubscriptionHelper;
 import io.reactivex.plugins.RxJavaPlugins;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableAll<T> extends AbstractFlowableWithUpstream<T, Boolean> {
     final Predicate<? super T> predicate;
 
@@ -18,12 +17,11 @@ public final class FlowableAll<T> extends AbstractFlowableWithUpstream<T, Boolea
         this.predicate = predicate;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super Boolean> subscriber) {
         this.source.subscribe((FlowableSubscriber) new AllSubscriber(subscriber, this.predicate));
     }
 
-    /* loaded from: classes5.dex */
     static final class AllSubscriber<T> extends DeferredScalarSubscription<Boolean> implements FlowableSubscriber<T> {
         private static final long serialVersionUID = -3521127104134758517L;
         boolean done;
@@ -35,7 +33,7 @@ public final class FlowableAll<T> extends AbstractFlowableWithUpstream<T, Boolea
             this.predicate = predicate;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
@@ -44,7 +42,7 @@ public final class FlowableAll<T> extends AbstractFlowableWithUpstream<T, Boolea
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             if (this.done) {
                 return;
@@ -63,7 +61,7 @@ public final class FlowableAll<T> extends AbstractFlowableWithUpstream<T, Boolea
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             if (this.done) {
                 RxJavaPlugins.onError(th);
@@ -73,7 +71,7 @@ public final class FlowableAll<T> extends AbstractFlowableWithUpstream<T, Boolea
             this.downstream.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;
@@ -82,7 +80,7 @@ public final class FlowableAll<T> extends AbstractFlowableWithUpstream<T, Boolea
             complete(true);
         }
 
-        @Override // io.reactivex.internal.subscriptions.DeferredScalarSubscription, org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             super.cancel();
             this.upstream.cancel();

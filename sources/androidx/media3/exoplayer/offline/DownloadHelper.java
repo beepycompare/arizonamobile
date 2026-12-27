@@ -59,7 +59,6 @@ import java.util.Collections;
 import java.util.List;
 import org.checkerframework.checker.nullness.qual.EnsuresNonNull;
 import org.checkerframework.checker.nullness.qual.RequiresNonNull;
-/* loaded from: classes3.dex */
 public final class DownloadHelper {
     public static final DefaultTrackSelector.Parameters DEFAULT_TRACK_SELECTOR_PARAMETERS;
     @Deprecated
@@ -86,27 +85,22 @@ public final class DownloadHelper {
     private final DefaultTrackSelector trackSelector;
     private final Timeline.Window window;
 
-    /* loaded from: classes3.dex */
     public interface Callback {
         void onPrepareError(DownloadHelper downloadHelper, IOException iOException);
 
         void onPrepared(DownloadHelper downloadHelper, boolean z);
     }
 
-    /* loaded from: classes3.dex */
     public static class LiveContentUnsupportedException extends IOException {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ DrmSessionManager lambda$createMediaSourceInternal$4(DrmSessionManager drmSessionManager, MediaItem mediaItem) {
+    static DrmSessionManager lambda$createMediaSourceInternal$4(DrmSessionManager drmSessionManager, MediaItem mediaItem) {
         return drmSessionManager;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ void lambda$new$0() {
+    static void lambda$new$0() {
     }
 
-    /* loaded from: classes3.dex */
     public static final class Factory {
         private DataSource.Factory dataSourceFactory;
         private boolean debugLoggingEnabled;
@@ -256,8 +250,8 @@ public final class DownloadHelper {
         this.rendererCapabilities = rendererCapabilitiesList;
         this.debugLoggingEnabled = z;
         this.scratchSet = new SparseIntArray();
-        defaultTrackSelector.init(new TrackSelector.InvalidationListener() { // from class: androidx.media3.exoplayer.offline.DownloadHelper$$ExternalSyntheticLambda4
-            @Override // androidx.media3.exoplayer.trackselection.TrackSelector.InvalidationListener
+        defaultTrackSelector.init(new TrackSelector.InvalidationListener() {
+            @Override
             public final void onTrackSelectionsInvalidated() {
                 DownloadHelper.lambda$new$0();
             }
@@ -272,8 +266,8 @@ public final class DownloadHelper {
         if (this.mode != 0) {
             this.mediaPreparer = new MediaPreparer((MediaSource) Preconditions.checkNotNull(this.mediaSource), this);
         } else {
-            this.callbackHandler.post(new Runnable() { // from class: androidx.media3.exoplayer.offline.DownloadHelper$$ExternalSyntheticLambda3
-                @Override // java.lang.Runnable
+            this.callbackHandler.post(new Runnable() {
+                @Override
                 public final void run() {
                     DownloadHelper.this.m8933xe2e8f097(callback);
                 }
@@ -281,9 +275,7 @@ public final class DownloadHelper {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$prepare$1$androidx-media3-exoplayer-offline-DownloadHelper  reason: not valid java name */
-    public /* synthetic */ void m8933xe2e8f097(Callback callback) {
+    void m8933xe2e8f097(Callback callback) {
         callback.onPrepared(this, false);
     }
 
@@ -536,7 +528,6 @@ public final class DownloadHelper {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void onMediaPrepared() throws ExoPlaybackException {
         Preconditions.checkNotNull(this.mediaPreparer);
         Preconditions.checkNotNull(this.mediaPreparer.mediaPeriods);
@@ -568,33 +559,28 @@ public final class DownloadHelper {
             Preconditions.checkNotNull(this.mediaPreparer.seekMap);
             setPreparedWithProgressiveSource();
         }
-        ((Handler) Preconditions.checkNotNull(this.callbackHandler)).post(new Runnable() { // from class: androidx.media3.exoplayer.offline.DownloadHelper$$ExternalSyntheticLambda1
-            @Override // java.lang.Runnable
+        ((Handler) Preconditions.checkNotNull(this.callbackHandler)).post(new Runnable() {
+            @Override
             public final void run() {
                 DownloadHelper.this.m8932x26f1c63b(z);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$onMediaPrepared$2$androidx-media3-exoplayer-offline-DownloadHelper  reason: not valid java name */
-    public /* synthetic */ void m8932x26f1c63b(boolean z) {
+    void m8932x26f1c63b(boolean z) {
         ((Callback) Preconditions.checkNotNull(this.callback)).onPrepared(this, z);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void onMediaPreparationFailed(final IOException iOException) {
-        ((Handler) Preconditions.checkNotNull(this.callbackHandler)).post(new Runnable() { // from class: androidx.media3.exoplayer.offline.DownloadHelper$$ExternalSyntheticLambda2
-            @Override // java.lang.Runnable
+        ((Handler) Preconditions.checkNotNull(this.callbackHandler)).post(new Runnable() {
+            @Override
             public final void run() {
                 DownloadHelper.this.m8931x83f2c593(iOException);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$onMediaPreparationFailed$3$androidx-media3-exoplayer-offline-DownloadHelper  reason: not valid java name */
-    public /* synthetic */ void m8931x83f2c593(IOException iOException) {
+    void m8931x83f2c593(IOException iOException) {
         ((Callback) Preconditions.checkNotNull(this.callback)).onPrepareError(this, iOException);
     }
 
@@ -676,7 +662,6 @@ public final class DownloadHelper {
         return selectTracks;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static MediaSource createMediaSourceInternal(MediaItem mediaItem, DataSource.Factory factory, final DrmSessionManager drmSessionManager, Supplier<ReleasableExecutor> supplier) {
         MediaSource.Factory defaultMediaSourceFactory;
         if (isProgressive((MediaItem.LocalConfiguration) Preconditions.checkNotNull(mediaItem.localConfiguration))) {
@@ -688,8 +673,8 @@ public final class DownloadHelper {
             defaultMediaSourceFactory.setDownloadExecutor(supplier);
         }
         if (drmSessionManager != null) {
-            defaultMediaSourceFactory.setDrmSessionManagerProvider(new DrmSessionManagerProvider() { // from class: androidx.media3.exoplayer.offline.DownloadHelper$$ExternalSyntheticLambda0
-                @Override // androidx.media3.exoplayer.drm.DrmSessionManagerProvider
+            defaultMediaSourceFactory.setDrmSessionManagerProvider(new DrmSessionManagerProvider() {
+                @Override
                 public final DrmSessionManager get(MediaItem mediaItem2) {
                     return DownloadHelper.lambda$createMediaSourceInternal$4(DrmSessionManager.this, mediaItem2);
                 }
@@ -698,7 +683,6 @@ public final class DownloadHelper {
         return defaultMediaSourceFactory.createMediaSource(mediaItem);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static boolean isProgressive(MediaItem.LocalConfiguration localConfiguration) {
         return Util.inferContentTypeForUriAndMimeType(localConfiguration.uri, localConfiguration.mimeType) == 4;
     }
@@ -717,9 +701,7 @@ public final class DownloadHelper {
         Log.d(TAG, "]");
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class MediaPreparer implements MediaSource.MediaSourceCaller, ProgressiveMediaSource.Listener, MediaPeriod.Callback, Handler.Callback {
+    private static final class MediaPreparer implements MediaSource.MediaSourceCaller, ProgressiveMediaSource.Listener, MediaPeriod.Callback, Handler.Callback {
         private static final int DOWNLOAD_HELPER_CALLBACK_MESSAGE_FAILED = 2;
         private static final int DOWNLOAD_HELPER_CALLBACK_MESSAGE_PREPARED = 1;
         private static final int MESSAGE_CHECK_FOR_FAILURE = 2;
@@ -736,8 +718,8 @@ public final class DownloadHelper {
         public Timeline timeline;
         private final Allocator allocator = new DefaultAllocator(true, 65536);
         private final ArrayList<MediaPeriod> pendingMediaPeriods = new ArrayList<>();
-        private final Handler downloadHelperHandler = Util.createHandlerForCurrentOrMainLooper(new Handler.Callback() { // from class: androidx.media3.exoplayer.offline.DownloadHelper$MediaPreparer$$ExternalSyntheticLambda0
-            @Override // android.os.Handler.Callback
+        private final Handler downloadHelperHandler = Util.createHandlerForCurrentOrMainLooper(new Handler.Callback() {
+            @Override
             public final boolean handleMessage(Message message) {
                 boolean handleDownloadHelperCallbackMessage;
                 handleDownloadHelperCallbackMessage = DownloadHelper.MediaPreparer.this.handleDownloadHelperCallbackMessage(message);
@@ -764,7 +746,7 @@ public final class DownloadHelper {
             this.mediaSourceHandler.sendEmptyMessage(4);
         }
 
-        @Override // android.os.Handler.Callback
+        @Override
         public boolean handleMessage(Message message) {
             int i = message.what;
             if (i == 1) {
@@ -820,7 +802,7 @@ public final class DownloadHelper {
             }
         }
 
-        @Override // androidx.media3.exoplayer.source.MediaSource.MediaSourceCaller
+        @Override
         public void onSourceInfoRefreshed(MediaSource mediaSource, Timeline timeline) {
             MediaPeriod[] mediaPeriodArr;
             if (this.timeline != null) {
@@ -848,12 +830,12 @@ public final class DownloadHelper {
             }
         }
 
-        @Override // androidx.media3.exoplayer.source.ProgressiveMediaSource.Listener
+        @Override
         public void onSeekMap(MediaSource mediaSource, SeekMap seekMap) {
             this.seekMap = seekMap;
         }
 
-        @Override // androidx.media3.exoplayer.source.MediaPeriod.Callback
+        @Override
         public void onPrepared(MediaPeriod mediaPeriod) {
             this.pendingMediaPeriods.remove(mediaPeriod);
             if (this.pendingMediaPeriods.isEmpty()) {
@@ -862,14 +844,13 @@ public final class DownloadHelper {
             }
         }
 
-        @Override // androidx.media3.exoplayer.source.SequenceableLoader.Callback
+        @Override
         public void onContinueLoadingRequested(MediaPeriod mediaPeriod) {
             if (this.pendingMediaPeriods.contains(mediaPeriod)) {
                 this.mediaSourceHandler.obtainMessage(3, mediaPeriod).sendToTarget();
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public boolean handleDownloadHelperCallbackMessage(Message message) {
             if (this.released) {
                 return false;
@@ -892,34 +873,31 @@ public final class DownloadHelper {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class DownloadTrackSelection extends BaseTrackSelection {
-        @Override // androidx.media3.exoplayer.trackselection.ExoTrackSelection
+    private static final class DownloadTrackSelection extends BaseTrackSelection {
+        @Override
         public int getSelectedIndex() {
             return 0;
         }
 
-        @Override // androidx.media3.exoplayer.trackselection.ExoTrackSelection
+        @Override
         public Object getSelectionData() {
             return null;
         }
 
-        @Override // androidx.media3.exoplayer.trackselection.ExoTrackSelection
+        @Override
         public int getSelectionReason() {
             return 0;
         }
 
-        @Override // androidx.media3.exoplayer.trackselection.ExoTrackSelection
+        @Override
         public void updateSelectedTrack(long j, long j2, long j3, List<? extends MediaChunk> list, MediaChunkIterator[] mediaChunkIteratorArr) {
         }
 
-        /* loaded from: classes3.dex */
         private static final class Factory implements ExoTrackSelection.Factory {
             private Factory() {
             }
 
-            @Override // androidx.media3.exoplayer.trackselection.ExoTrackSelection.Factory
+            @Override
             public ExoTrackSelection[] createTrackSelections(ExoTrackSelection.Definition[] definitionArr, BandwidthMeter bandwidthMeter, MediaSource.MediaPeriodId mediaPeriodId, Timeline timeline) {
                 ExoTrackSelection[] exoTrackSelectionArr = new ExoTrackSelection[definitionArr.length];
                 for (int i = 0; i < definitionArr.length; i++) {
@@ -934,23 +912,22 @@ public final class DownloadHelper {
         }
     }
 
-    /* loaded from: classes3.dex */
     private static final class FakeBandwidthMeter implements BandwidthMeter {
-        @Override // androidx.media3.exoplayer.upstream.BandwidthMeter
+        @Override
         public void addEventListener(Handler handler, BandwidthMeter.EventListener eventListener) {
         }
 
-        @Override // androidx.media3.exoplayer.upstream.BandwidthMeter
+        @Override
         public long getBitrateEstimate() {
             return 0L;
         }
 
-        @Override // androidx.media3.exoplayer.upstream.BandwidthMeter
+        @Override
         public TransferListener getTransferListener() {
             return null;
         }
 
-        @Override // androidx.media3.exoplayer.upstream.BandwidthMeter
+        @Override
         public void removeEventListener(BandwidthMeter.EventListener eventListener) {
         }
 
@@ -958,12 +935,10 @@ public final class DownloadHelper {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class UnreleaseableRendererCapabilitiesList implements RendererCapabilitiesList {
+    private static final class UnreleaseableRendererCapabilitiesList implements RendererCapabilitiesList {
         private final RendererCapabilities[] rendererCapabilities;
 
-        @Override // androidx.media3.exoplayer.RendererCapabilitiesList
+        @Override
         public void release() {
         }
 
@@ -971,12 +946,12 @@ public final class DownloadHelper {
             this.rendererCapabilities = rendererCapabilitiesArr;
         }
 
-        @Override // androidx.media3.exoplayer.RendererCapabilitiesList
+        @Override
         public RendererCapabilities[] getRendererCapabilities() {
             return this.rendererCapabilities;
         }
 
-        @Override // androidx.media3.exoplayer.RendererCapabilitiesList
+        @Override
         public int size() {
             return this.rendererCapabilities.length;
         }

@@ -10,7 +10,6 @@ import androidx.media3.exoplayer.ExoPlaybackException;
 import androidx.media3.exoplayer.RendererCapabilities;
 import androidx.media3.exoplayer.audio.SilenceSkippingAudioProcessor;
 import java.nio.ByteBuffer;
-/* loaded from: classes3.dex */
 public final class CameraMotionRenderer extends BaseRenderer {
     private static final int SAMPLE_WINDOW_DURATION_US = 100000;
     private static final String TAG = "CameraMotionRenderer";
@@ -19,7 +18,7 @@ public final class CameraMotionRenderer extends BaseRenderer {
     private CameraMotionListener listener;
     private final ParsableByteArray scratch;
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public boolean isReady() {
         return true;
     }
@@ -30,12 +29,12 @@ public final class CameraMotionRenderer extends BaseRenderer {
         this.scratch = new ParsableByteArray();
     }
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public String getName() {
         return TAG;
     }
 
-    @Override // androidx.media3.exoplayer.RendererCapabilities
+    @Override
     public int supportsFormat(Format format) {
         if (MimeTypes.APPLICATION_CAMERA_MOTION.equals(format.sampleMimeType)) {
             return RendererCapabilities.create(4);
@@ -43,7 +42,7 @@ public final class CameraMotionRenderer extends BaseRenderer {
         return RendererCapabilities.create(0);
     }
 
-    @Override // androidx.media3.exoplayer.BaseRenderer, androidx.media3.exoplayer.PlayerMessage.Target
+    @Override
     public void handleMessage(int i, Object obj) throws ExoPlaybackException {
         if (i == 8) {
             this.listener = (CameraMotionListener) obj;
@@ -52,18 +51,18 @@ public final class CameraMotionRenderer extends BaseRenderer {
         }
     }
 
-    @Override // androidx.media3.exoplayer.BaseRenderer
+    @Override
     protected void onPositionReset(long j, boolean z, boolean z2) {
         this.lastTimestampUs = Long.MIN_VALUE;
         resetListener();
     }
 
-    @Override // androidx.media3.exoplayer.BaseRenderer
+    @Override
     protected void onDisabled() {
         resetListener();
     }
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public void render(long j, long j2) {
         while (!hasReadStreamToEnd() && this.lastTimestampUs < SilenceSkippingAudioProcessor.DEFAULT_MINIMUM_SILENCE_DURATION_US + j) {
             this.buffer.clear();
@@ -83,7 +82,7 @@ public final class CameraMotionRenderer extends BaseRenderer {
         }
     }
 
-    @Override // androidx.media3.exoplayer.Renderer
+    @Override
     public boolean isEnded() {
         return hasReadStreamToEnd();
     }

@@ -11,37 +11,20 @@ import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Intrinsics;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.channels.Channel;
-import kotlinx.coroutines.channels.ChannelIterator;
-import kotlinx.coroutines.channels.ChannelResult;
-/*  JADX ERROR: JadxRuntimeException in pass: ClassModifier
-    jadx.core.utils.exceptions.JadxRuntimeException: Not class type: T
-    	at jadx.core.dex.info.ClassInfo.checkClassType(ClassInfo.java:53)
-    	at jadx.core.dex.info.ClassInfo.fromType(ClassInfo.java:31)
-    	at jadx.core.dex.visitors.ClassModifier.removeSyntheticFields(ClassModifier.java:83)
-    	at jadx.core.dex.visitors.ClassModifier.visit(ClassModifier.java:61)
-    	at jadx.core.dex.visitors.ClassModifier.visit(ClassModifier.java:55)
-    */
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: AnimateAsState.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 1, 0}, xi = 48)
 @DebugMetadata(c = "androidx.compose.animation.core.AnimateAsStateKt$animateValueAsState$3$1", f = "AnimateAsState.kt", i = {0}, l = {430}, m = "invokeSuspend", n = {"$this$LaunchedEffect"}, s = {"L$0"}, v = 1)
-/* loaded from: classes.dex */
-public final class AnimateAsStateKt$animateValueAsState$3$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-    final /* synthetic */ State<AnimationSpec<T>> $animSpec$delegate;
-    final /* synthetic */ Animatable<T, V> $animatable;
-    final /* synthetic */ Channel<T> $channel;
-    final /* synthetic */ State<Function1<T, Unit>> $listener$delegate;
-    private /* synthetic */ Object L$0;
+final class AnimateAsStateKt$animateValueAsState$3$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+    final State<AnimationSpec<T>> $animSpec$delegate;
+    final Animatable<T, V> $animatable;
+    final Channel<T> $channel;
+    final State<Function1<T, Unit>> $listener$delegate;
+    private Object L$0;
     Object L$1;
     int label;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public AnimateAsStateKt$animateValueAsState$3$1(Channel<T> channel, Animatable<T, V> animatable, State<? extends AnimationSpec<T>> state, State<? extends Function1<? super T, Unit>> state2, Continuation<? super AnimateAsStateKt$animateValueAsState$3$1> continuation) {
+    AnimateAsStateKt$animateValueAsState$3$1(Channel<T> channel, Animatable<T, V> animatable, State<? extends AnimationSpec<T>> state, State<? extends Function1<? super T, Unit>> state2, Continuation<? super AnimateAsStateKt$animateValueAsState$3$1> continuation) {
         super(2, continuation);
         this.$channel = channel;
         this.$animatable = animatable;
@@ -49,87 +32,106 @@ public final class AnimateAsStateKt$animateValueAsState$3$1 extends SuspendLambd
         this.$listener$delegate = state2;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         AnimateAsStateKt$animateValueAsState$3$1 animateAsStateKt$animateValueAsState$3$1 = new AnimateAsStateKt$animateValueAsState$3$1(this.$channel, this.$animatable, this.$animSpec$delegate, this.$listener$delegate, continuation);
         animateAsStateKt$animateValueAsState$3$1.L$0 = obj;
         return animateAsStateKt$animateValueAsState$3$1;
     }
 
-    @Override // kotlin.jvm.functions.Function2
-    public /* bridge */ /* synthetic */ Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
+    @Override
+    public Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
         return invoke2(coroutineScope, continuation);
     }
 
-    /* renamed from: invoke  reason: avoid collision after fix types in other method */
     public final Object invoke2(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
         return ((AnimateAsStateKt$animateValueAsState$3$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:11:0x003c A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0045  */
-    /* JADX WARN: Removed duplicated region for block: B:19:0x006f  */
-    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:10:0x003a -> B:12:0x003d). Please submit an issue!!! */
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final Object invokeSuspend(Object obj) {
-        ChannelIterator it;
-        CoroutineScope coroutineScope;
-        Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        int i = this.label;
-        if (i == 0) {
-            ResultKt.throwOnFailure(obj);
-            it = this.$channel.iterator();
-            coroutineScope = (CoroutineScope) this.L$0;
-            this.L$0 = coroutineScope;
-            this.L$1 = it;
-            this.label = 1;
-            obj = it.hasNext(this);
-            if (obj == coroutine_suspended) {
-            }
-            if (((Boolean) obj).booleanValue()) {
-            }
-        } else if (i != 1) {
-            throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-        } else {
-            it = (ChannelIterator) this.L$1;
-            coroutineScope = (CoroutineScope) this.L$0;
-            ResultKt.throwOnFailure(obj);
-            if (((Boolean) obj).booleanValue()) {
-                Object next = it.next();
-                Object m11527getOrNullimpl = ChannelResult.m11527getOrNullimpl(this.$channel.mo11516tryReceivePtdJZtk());
-                BuildersKt__Builders_commonKt.launch$default(coroutineScope, null, null, new AnonymousClass1(m11527getOrNullimpl == null ? next : m11527getOrNullimpl, this.$animatable, this.$animSpec$delegate, this.$listener$delegate, null), 3, null);
-                this.L$0 = coroutineScope;
-                this.L$1 = it;
-                this.label = 1;
-                obj = it.hasNext(this);
-                if (obj == coroutine_suspended) {
-                    return coroutine_suspended;
-                }
-                if (((Boolean) obj).booleanValue()) {
-                    return Unit.INSTANCE;
-                }
-            }
-        }
+    public final java.lang.Object invokeSuspend(java.lang.Object r12) {
+        /*
+            r11 = this;
+            java.lang.Object r0 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            int r1 = r11.label
+            r2 = 1
+            if (r1 == 0) goto L1f
+            if (r1 != r2) goto L17
+            java.lang.Object r1 = r11.L$1
+            kotlinx.coroutines.channels.ChannelIterator r1 = (kotlinx.coroutines.channels.ChannelIterator) r1
+            java.lang.Object r3 = r11.L$0
+            kotlinx.coroutines.CoroutineScope r3 = (kotlinx.coroutines.CoroutineScope) r3
+            kotlin.ResultKt.throwOnFailure(r12)
+            goto L3d
+        L17:
+            java.lang.IllegalStateException r11 = new java.lang.IllegalStateException
+            java.lang.String r12 = "call to 'resume' before 'invoke' with coroutine"
+            r11.<init>(r12)
+            throw r11
+        L1f:
+            kotlin.ResultKt.throwOnFailure(r12)
+            java.lang.Object r12 = r11.L$0
+            kotlinx.coroutines.CoroutineScope r12 = (kotlinx.coroutines.CoroutineScope) r12
+            kotlinx.coroutines.channels.Channel<T> r1 = r11.$channel
+            kotlinx.coroutines.channels.ChannelIterator r1 = r1.iterator()
+            r3 = r12
+        L2d:
+            r12 = r11
+            kotlin.coroutines.Continuation r12 = (kotlin.coroutines.Continuation) r12
+            r11.L$0 = r3
+            r11.L$1 = r1
+            r11.label = r2
+            java.lang.Object r12 = r1.hasNext(r12)
+            if (r12 != r0) goto L3d
+            return r0
+        L3d:
+            java.lang.Boolean r12 = (java.lang.Boolean) r12
+            boolean r12 = r12.booleanValue()
+            if (r12 == 0) goto L6f
+            java.lang.Object r12 = r1.next()
+            kotlinx.coroutines.channels.Channel<T> r4 = r11.$channel
+            java.lang.Object r4 = r4.mo11517tryReceivePtdJZtk()
+            java.lang.Object r4 = kotlinx.coroutines.channels.ChannelResult.m11528getOrNullimpl(r4)
+            if (r4 != 0) goto L57
+            r6 = r12
+            goto L58
+        L57:
+            r6 = r4
+        L58:
+            androidx.compose.animation.core.AnimateAsStateKt$animateValueAsState$3$1$1 r5 = new androidx.compose.animation.core.AnimateAsStateKt$animateValueAsState$3$1$1
+            androidx.compose.animation.core.Animatable<T, V> r7 = r11.$animatable
+            androidx.compose.runtime.State<androidx.compose.animation.core.AnimationSpec<T>> r8 = r11.$animSpec$delegate
+            androidx.compose.runtime.State<kotlin.jvm.functions.Function1<T, kotlin.Unit>> r9 = r11.$listener$delegate
+            r10 = 0
+            r5.<init>(r6, r7, r8, r9, r10)
+            r6 = r5
+            kotlin.jvm.functions.Function2 r6 = (kotlin.jvm.functions.Function2) r6
+            r7 = 3
+            r8 = 0
+            r4 = 0
+            r5 = 0
+            kotlinx.coroutines.BuildersKt.launch$default(r3, r4, r5, r6, r7, r8)
+            goto L2d
+        L6f:
+            kotlin.Unit r11 = kotlin.Unit.INSTANCE
+            return r11
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.animation.core.AnimateAsStateKt$animateValueAsState$3$1.invokeSuspend(java.lang.Object):java.lang.Object");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* compiled from: AnimateAsState.kt */
     @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 1, 0}, xi = 48)
     @DebugMetadata(c = "androidx.compose.animation.core.AnimateAsStateKt$animateValueAsState$3$1$1", f = "AnimateAsState.kt", i = {}, l = {439}, m = "invokeSuspend", n = {}, s = {}, v = 1)
-    /* renamed from: androidx.compose.animation.core.AnimateAsStateKt$animateValueAsState$3$1$1  reason: invalid class name */
-    /* loaded from: classes.dex */
-    public static final class AnonymousClass1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-        final /* synthetic */ State<AnimationSpec<T>> $animSpec$delegate;
-        final /* synthetic */ Animatable<T, V> $animatable;
-        final /* synthetic */ State<Function1<T, Unit>> $listener$delegate;
-        final /* synthetic */ T $newTarget;
+    static final class AnonymousClass1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+        final State<AnimationSpec<T>> $animSpec$delegate;
+        final Animatable<T, V> $animatable;
+        final State<Function1<T, Unit>> $listener$delegate;
+        final T $newTarget;
         int label;
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        /* JADX WARN: Multi-variable type inference failed */
         AnonymousClass1(T t, Animatable<T, V> animatable, State<? extends AnimationSpec<T>> state, State<? extends Function1<? super T, Unit>> state2, Continuation<? super AnonymousClass1> continuation) {
             super(2, continuation);
             this.$newTarget = t;
@@ -138,22 +140,21 @@ public final class AnimateAsStateKt$animateValueAsState$3$1 extends SuspendLambd
             this.$listener$delegate = state2;
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
             return new AnonymousClass1(this.$newTarget, this.$animatable, this.$animSpec$delegate, this.$listener$delegate, continuation);
         }
 
-        @Override // kotlin.jvm.functions.Function2
-        public /* bridge */ /* synthetic */ Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
+        @Override
+        public Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
             return invoke2(coroutineScope, continuation);
         }
 
-        /* renamed from: invoke  reason: avoid collision after fix types in other method */
         public final Object invoke2(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
             return ((AnonymousClass1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         public final Object invokeSuspend(Object obj) {
             AnimationSpec animateValueAsState$lambda$5;
             Function1 animateValueAsState$lambda$3;

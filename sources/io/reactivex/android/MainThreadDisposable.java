@@ -4,7 +4,6 @@ import android.os.Looper;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.disposables.Disposable;
 import java.util.concurrent.atomic.AtomicBoolean;
-/* loaded from: classes5.dex */
 public abstract class MainThreadDisposable implements Disposable {
     private final AtomicBoolean unsubscribed = new AtomicBoolean();
 
@@ -16,19 +15,19 @@ public abstract class MainThreadDisposable implements Disposable {
         }
     }
 
-    @Override // io.reactivex.disposables.Disposable
+    @Override
     public final boolean isDisposed() {
         return this.unsubscribed.get();
     }
 
-    @Override // io.reactivex.disposables.Disposable
+    @Override
     public final void dispose() {
         if (this.unsubscribed.compareAndSet(false, true)) {
             if (Looper.myLooper() == Looper.getMainLooper()) {
                 onDispose();
             } else {
-                AndroidSchedulers.mainThread().scheduleDirect(new Runnable() { // from class: io.reactivex.android.MainThreadDisposable.1
-                    @Override // java.lang.Runnable
+                AndroidSchedulers.mainThread().scheduleDirect(new Runnable() {
+                    @Override
                     public void run() {
                         MainThreadDisposable.this.onDispose();
                     }

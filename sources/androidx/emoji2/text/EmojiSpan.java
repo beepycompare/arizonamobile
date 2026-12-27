@@ -3,7 +3,6 @@ package androidx.emoji2.text;
 import android.graphics.Paint;
 import android.text.style.ReplacementSpan;
 import androidx.core.util.Preconditions;
-/* loaded from: classes2.dex */
 public abstract class EmojiSpan extends ReplacementSpan {
     private final TypefaceEmojiRasterizer mRasterizer;
     private final Paint.FontMetricsInt mTmpFontMetrics = new Paint.FontMetricsInt();
@@ -11,13 +10,12 @@ public abstract class EmojiSpan extends ReplacementSpan {
     private short mHeight = -1;
     private float mRatio = 1.0f;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public EmojiSpan(TypefaceEmojiRasterizer typefaceEmojiRasterizer) {
+    EmojiSpan(TypefaceEmojiRasterizer typefaceEmojiRasterizer) {
         Preconditions.checkNotNull(typefaceEmojiRasterizer, "rasterizer cannot be null");
         this.mRasterizer = typefaceEmojiRasterizer;
     }
 
-    @Override // android.text.style.ReplacementSpan
+    @Override
     public int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
         paint.getFontMetricsInt(this.mTmpFontMetrics);
         this.mRatio = (Math.abs(this.mTmpFontMetrics.descent - this.mTmpFontMetrics.ascent) * 1.0f) / this.mRasterizer.getHeight();
@@ -36,8 +34,7 @@ public abstract class EmojiSpan extends ReplacementSpan {
         return this.mRasterizer;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final int getWidth() {
+    final int getWidth() {
         return this.mWidth;
     }
 

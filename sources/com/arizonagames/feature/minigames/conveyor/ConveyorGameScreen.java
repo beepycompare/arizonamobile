@@ -47,9 +47,7 @@ import ru.mrlargha.commonui.core.UIElementID;
 import ru.mrlargha.commonui.core.cache.UIElementEvictionReason;
 import ru.mrlargha.commonui.utils.UtilsKt;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-/* compiled from: ConveyorGameScreen.kt */
 @Metadata(d1 = {"\u0000\u009c\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010%\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0007\n\u0000\n\u0002\u0010 \n\u0002\b\f\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\f\n\u0002\u0018\u0002\n\u0002\b\u0011\n\u0002\u0018\u0002\n\u0002\b\u0003\u0018\u0000 ^2\u00020\u0001:\u0002^_B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u0010\u00103\u001a\u0002042\u0006\u00105\u001a\u000206H\u0016J\u0018\u00107\u001a\u0002042\u0006\u00108\u001a\u0002092\u0006\u0010:\u001a\u00020\u0005H\u0016J\u0010\u0010;\u001a\u0002042\u0006\u00108\u001a\u000209H\u0002J\u0010\u0010<\u001a\u0002042\u0006\u0010=\u001a\u00020>H\u0002J\b\u0010?\u001a\u000204H\u0002J\b\u0010@\u001a\u000204H\u0002J\b\u0010A\u001a\u000204H\u0002J\b\u0010B\u001a\u000204H\u0002J\b\u0010C\u001a\u000204H\u0002J\u001c\u0010D\u001a\u0002042\b\b\u0002\u0010E\u001a\u00020\u00052\b\b\u0002\u0010F\u001a\u00020\u0005H\u0002J\b\u0010G\u001a\u000204H\u0002J\b\u0010H\u001a\u000204H\u0002J\u0010\u0010I\u001a\u0002042\u0006\u0010J\u001a\u00020KH\u0002J\u0010\u0010L\u001a\u0002042\u0006\u0010J\u001a\u00020KH\u0002J\u0010\u0010M\u001a\u0002042\u0006\u0010J\u001a\u00020KH\u0002J\u0010\u0010N\u001a\u0002042\u0006\u0010O\u001a\u00020\u001bH\u0002J\u0010\u0010P\u001a\u0002042\u0006\u0010O\u001a\u00020\u001bH\u0002J\b\u0010Q\u001a\u000204H\u0002J\b\u0010R\u001a\u000204H\u0002J\u000e\u0010S\u001a\b\u0012\u0004\u0012\u00020\u001b0'H\u0002J\u0018\u0010T\u001a\b\u0012\u0004\u0012\u00020\u001b0'*\b\u0012\u0004\u0012\u00020\u00050'H\u0002J\u0010\u0010U\u001a\u0002042\u0006\u0010V\u001a\u00020\u0005H\u0002J\u0010\u0010W\u001a\u0002042\u0006\u0010X\u001a\u00020\u0005H\u0002J\b\u0010Y\u001a\u000204H\u0002J\b\u0010Z\u001a\u000204H\u0016J\u0010\u0010[\u001a\u0002042\u0006\u0010\\\u001a\u00020]H\u0016R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\u000f\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u00050\u0010X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0013X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0014\u001a\u00020\u0015X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0016\u001a\b\u0012\u0004\u0012\u00020\u00050\u0017X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0018\u001a\u00020\u0019X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u001a\u001a\u0004\u0018\u00010\u001bX\u0082\u000e¢\u0006\u0002\n\u0000R\u0016\u0010\u001c\u001a\n \u001e*\u0004\u0018\u00010\u001d0\u001dX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001f\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010 \u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010!\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\"\u001a\u0004\u0018\u00010#X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010$\u001a\u00020%X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010&\u001a\b\u0012\u0004\u0012\u00020\u00050'X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010(\u001a\b\u0012\u0004\u0012\u00020\u00050'X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010)\u001a\b\u0012\u0004\u0012\u00020\u00050'X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010*\u001a\b\u0012\u0004\u0012\u00020\u00050'X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010+\u001a\b\u0012\u0004\u0012\u00020\u00050'X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010,\u001a\b\u0012\u0004\u0012\u00020\u00050'X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010-\u001a\b\u0012\u0004\u0012\u00020\u00050'X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010.\u001a\b\u0012\u0004\u0012\u00020\u00050'X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010/\u001a\b\u0012\u0004\u0012\u00020\u00050'X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u00100\u001a\b\u0012\u0004\u0012\u00020\u00050'X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u00101\u001a\b\u0012\u0004\u0012\u00020\u00050'X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u00102\u001a\b\u0012\u0004\u0012\u00020\u00050'X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006`"}, d2 = {"Lcom/arizonagames/feature/minigames/conveyor/ConveyorGameScreen;", "Lru/mrlargha/commonui/core/SAMPUIElement;", "targetActivity", "Landroid/app/Activity;", "backendId", "", "<init>", "(Landroid/app/Activity;I)V", "screen", "Landroid/widget/FrameLayout;", "binding", "Lcom/arizonagames/feature/minigames/conveyor/databinding/ConveyorGameScreenBinding;", "boxAdapter", "Lcom/arizonagames/feature/minigames/conveyor/ConveyorGameItemAdapter;", "itemAdapter", "correctEggToBoxMap", "", "currentNeedItem", "scopeJob", "Lkotlinx/coroutines/CompletableJob;", "scope", "Lkotlinx/coroutines/CoroutineScope;", "collectedEggsState", "Lkotlinx/coroutines/flow/MutableStateFlow;", "collectedEggsCollector", "Lkotlinx/coroutines/Job;", "selectItemImage", "Lcom/arizonagames/feature/minigames/conveyor/ConveyorGameItemModel;", "soundPool", "Landroid/media/SoundPool;", "kotlin.jvm.PlatformType", "successSoundId", "failureSoundId", "clickEggSoundId", "mediaPlayer", "Landroid/media/MediaPlayer;", "animationScale", "", "itemEggList", "", "boxEggList", "itemDocumentList", "boxDocumentList", "itemCrystalList", "boxCrystalList", "itemHalloweenList", "boxHalloweenList", "itemNewYearList", "boxNewYearList", "itemImageList", "boxImageList", "setVisibility", "", "visible", "", "onBackendMessageHandled", "data", "", "subId", "setCurrentNeedItem", "setGameType", ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "Lcom/arizonagames/feature/minigames/conveyor/ConveyorGameScreen$Companion$ConveyorType;", "initEggType", "initDocumentType", "initCrystalType", "initHalloweenType", "initNewYearType", "updateLeftItem", "leftItem", "needItem", "openAgeLabel", "openScreen", "checkIsHasAnimation", "view", "Landroid/view/View;", "showItems", "startInfiniteAnimation", "onBoxClick", "itemModel", "onItemClick", "refreshItems", "getCorrectEggToBoxMap", "getRandomItemImageList", "toConveyorItemModel", "playSound", "soundId", "startBackgroundMelody", "melodyId", "closeScreen", "onEnterHiddenCache", "onRemovedFromStore", "reason", "Lru/mrlargha/commonui/core/cache/UIElementEvictionReason;", "Companion", "Spawner", "conveyor"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class ConveyorGameScreen extends SAMPUIElement {
     private static final float CONVEYOR_SPEED = 120.0f;
     private static final int CORRECT_ITEM = 0;
@@ -86,11 +84,9 @@ public final class ConveyorGameScreen extends SAMPUIElement {
     private final SoundPool soundPool;
     private int successSoundId;
 
-    /* compiled from: ConveyorGameScreen.kt */
     @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
 
         static {
             int[] iArr = new int[Companion.ConveyorType.values().length];
@@ -118,15 +114,12 @@ public final class ConveyorGameScreen extends SAMPUIElement {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void _init_$lambda$0(View view) {
+    static final void _init_$lambda$0(View view) {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void openAgeLabel$lambda$0(View view) {
+    static final void openAgeLabel$lambda$0(View view) {
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public ConveyorGameScreen(Activity targetActivity, int i) {
         super(targetActivity, i);
         Job launch$default;
@@ -168,21 +161,21 @@ public final class ConveyorGameScreen extends SAMPUIElement {
         this.itemImageList = CollectionsKt.emptyList();
         this.boxImageList = CollectionsKt.emptyList();
         SAMPUIElement.addViewToConstraintLayout$default(this, frameLayout, -1, -1, false, 8, null);
-        bind.getRoot().setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.minigames.conveyor.ConveyorGameScreen$$ExternalSyntheticLambda3
-            @Override // android.view.View.OnClickListener
+        bind.getRoot().setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 ConveyorGameScreen._init_$lambda$0(view);
             }
         });
-        bind.btnCloseScreen.setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.minigames.conveyor.ConveyorGameScreen$$ExternalSyntheticLambda4
-            @Override // android.view.View.OnClickListener
+        bind.btnCloseScreen.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 r0.getNotifier().clickedWrapper(ConveyorGameScreen.this.getBackendID(), 0, ConveyorGameScreen.Companion.ConveyorGameIds.CLOSE_SCREEN.getSubId());
             }
         });
     }
 
-    @Override // ru.mrlargha.commonui.core.SAMPUIElement
+    @Override
     public void setVisibility(boolean z) {
         super.setVisibility(z);
         if (z) {
@@ -191,7 +184,7 @@ public final class ConveyorGameScreen extends SAMPUIElement {
         closeScreen();
     }
 
-    @Override // ru.mrlargha.commonui.core.SAMPUIElement
+    @Override
     public void onBackendMessageHandled(String data, int i) {
         Object obj;
         Intrinsics.checkNotNullParameter(data, "data");
@@ -315,8 +308,7 @@ public final class ConveyorGameScreen extends SAMPUIElement {
         startBackgroundMelody(R.raw.conveyor_game_new_year_background_melody);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ void updateLeftItem$default(ConveyorGameScreen conveyorGameScreen, int i, int i2, int i3, Object obj) {
+    static void updateLeftItem$default(ConveyorGameScreen conveyorGameScreen, int i, int i2, int i3, Object obj) {
         if ((i3 & 1) != 0) {
             i = 0;
         }
@@ -333,35 +325,33 @@ public final class ConveyorGameScreen extends SAMPUIElement {
     private final void openAgeLabel() {
         this.binding.counterContainer.setVisibility(8);
         this.binding.ageLocker.setVisibility(0);
-        this.binding.ageLocker.setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.minigames.conveyor.ConveyorGameScreen$$ExternalSyntheticLambda0
-            @Override // android.view.View.OnClickListener
+        this.binding.ageLocker.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 ConveyorGameScreen.openAgeLabel$lambda$0(view);
             }
         });
-        this.binding.buttonPlay.setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.minigames.conveyor.ConveyorGameScreen$$ExternalSyntheticLambda1
-            @Override // android.view.View.OnClickListener
+        this.binding.buttonPlay.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 ConveyorGameScreen.openAgeLabel$lambda$1(ConveyorGameScreen.this, view);
             }
         });
-        this.binding.buttonClose.setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.minigames.conveyor.ConveyorGameScreen$$ExternalSyntheticLambda2
-            @Override // android.view.View.OnClickListener
+        this.binding.buttonClose.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 ConveyorGameScreen.openAgeLabel$lambda$2(ConveyorGameScreen.this, view);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void openAgeLabel$lambda$1(ConveyorGameScreen conveyorGameScreen, View view) {
+    static final void openAgeLabel$lambda$1(ConveyorGameScreen conveyorGameScreen, View view) {
         conveyorGameScreen.binding.counterContainer.setVisibility(0);
         conveyorGameScreen.binding.ageLocker.setVisibility(8);
         conveyorGameScreen.openScreen();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void openAgeLabel$lambda$2(ConveyorGameScreen conveyorGameScreen, View view) {
+    static final void openAgeLabel$lambda$2(ConveyorGameScreen conveyorGameScreen, View view) {
         conveyorGameScreen.binding.counterContainer.setVisibility(0);
         conveyorGameScreen.binding.ageLocker.setVisibility(8);
         conveyorGameScreen.closeScreen();
@@ -393,8 +383,8 @@ public final class ConveyorGameScreen extends SAMPUIElement {
     }
 
     private final void startInfiniteAnimation(final View view) {
-        view.getViewTreeObserver().addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() { // from class: com.arizonagames.feature.minigames.conveyor.ConveyorGameScreen$startInfiniteAnimation$1
-            @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
+        view.getViewTreeObserver().addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() {
+            @Override
             public void onGlobalLayout() {
                 Activity targetActivity;
                 Activity targetActivity2;
@@ -435,7 +425,6 @@ public final class ConveyorGameScreen extends SAMPUIElement {
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void onBoxClick(ConveyorGameItemModel conveyorGameItemModel) {
         ConveyorGameItemModel conveyorGameItemModel2 = this.selectItemImage;
         if (conveyorGameItemModel2 == null) {
@@ -455,13 +444,11 @@ public final class ConveyorGameScreen extends SAMPUIElement {
         playSound(this.failureSoundId);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void onItemClick(ConveyorGameItemModel conveyorGameItemModel) {
         this.selectItemImage = conveyorGameItemModel;
         this.soundPool.play(this.clickEggSoundId, 1.0f, 1.0f, 0, 0, 1.0f);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void refreshItems() {
         this.itemAdapter.submitList(getRandomItemImageList());
     }
@@ -470,7 +457,6 @@ public final class ConveyorGameScreen extends SAMPUIElement {
         this.correctEggToBoxMap = MapsKt.toMutableMap(MapsKt.toMap(CollectionsKt.zip(this.itemImageList, this.boxImageList)));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final List<ConveyorGameItemModel> getRandomItemImageList() {
         ArrayList arrayList = new ArrayList(10);
         for (int i = 0; i < 10; i++) {
@@ -524,12 +510,12 @@ public final class ConveyorGameScreen extends SAMPUIElement {
         this.mediaPlayer = null;
     }
 
-    @Override // ru.mrlargha.commonui.core.SAMPUIElement
+    @Override
     public void onEnterHiddenCache() {
         closeScreen();
     }
 
-    @Override // ru.mrlargha.commonui.core.SAMPUIElement
+    @Override
     public void onRemovedFromStore(UIElementEvictionReason reason) {
         Intrinsics.checkNotNullParameter(reason, "reason");
         closeScreen();
@@ -539,33 +525,26 @@ public final class ConveyorGameScreen extends SAMPUIElement {
         super.onRemovedFromStore(reason);
     }
 
-    /* compiled from: ConveyorGameScreen.kt */
     @Metadata(d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u0007\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0003\b\u0086\u0003\u0018\u00002\u00020\u0001:\u0002\r\u000eB\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0006\u0010\u000b\u001a\u00020\fR\u000e\u0010\u0004\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0007X\u0082T¢\u0006\u0002\n\u0000R\u0010\u0010\t\u001a\u0004\u0018\u00010\nX\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\u000f"}, d2 = {"Lcom/arizonagames/feature/minigames/conveyor/ConveyorGameScreen$Companion;", "", "<init>", "()V", "CONVEYOR_SPEED", "", "ITEM_COUNT_SIZE", "", "CORRECT_ITEM", "itemAnimator", "Landroid/animation/ObjectAnimator;", "startAnimation", "", "ConveyorGameIds", "ConveyorType", "conveyor"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
         private Companion() {
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
-        /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-        /* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-        /* compiled from: ConveyorGameScreen.kt */
         @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0000\n\u0002\u0010\b\n\u0002\b\t\b\u0082\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\u0011\b\u0002\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007j\u0002\b\bj\u0002\b\tj\u0002\b\nj\u0002\b\u000b¨\u0006\f"}, d2 = {"Lcom/arizonagames/feature/minigames/conveyor/ConveyorGameScreen$Companion$ConveyorGameIds;", "", "subId", "", "<init>", "(Ljava/lang/String;II)V", "getSubId", "()I", "GET_NEED_ITEMS", "SET_GAME_TYPE", "CLOSE_SCREEN", "SEND_CURRENT_ITEMS", "conveyor"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes.dex */
-        public static final class ConveyorGameIds {
-            private static final /* synthetic */ EnumEntries $ENTRIES;
-            private static final /* synthetic */ ConveyorGameIds[] $VALUES;
+        private static final class ConveyorGameIds {
+            private static final EnumEntries $ENTRIES;
+            private static final ConveyorGameIds[] $VALUES;
             private final int subId;
             public static final ConveyorGameIds GET_NEED_ITEMS = new ConveyorGameIds("GET_NEED_ITEMS", 0, 1);
             public static final ConveyorGameIds SET_GAME_TYPE = new ConveyorGameIds("SET_GAME_TYPE", 1, 2);
             public static final ConveyorGameIds CLOSE_SCREEN = new ConveyorGameIds("CLOSE_SCREEN", 2, 0);
             public static final ConveyorGameIds SEND_CURRENT_ITEMS = new ConveyorGameIds("SEND_CURRENT_ITEMS", 3, 1);
 
-            private static final /* synthetic */ ConveyorGameIds[] $values() {
+            private static final ConveyorGameIds[] $values() {
                 return new ConveyorGameIds[]{GET_NEED_ITEMS, SET_GAME_TYPE, CLOSE_SCREEN, SEND_CURRENT_ITEMS};
             }
 
@@ -596,14 +575,10 @@ public final class ConveyorGameScreen extends SAMPUIElement {
             }
         }
 
-        /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-        /* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-        /* compiled from: ConveyorGameScreen.kt */
         @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0000\n\u0002\u0010\b\n\u0002\b\n\b\u0082\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\u0011\b\u0002\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007j\u0002\b\bj\u0002\b\tj\u0002\b\nj\u0002\b\u000bj\u0002\b\f¨\u0006\r"}, d2 = {"Lcom/arizonagames/feature/minigames/conveyor/ConveyorGameScreen$Companion$ConveyorType;", "", ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "", "<init>", "(Ljava/lang/String;II)V", "getType", "()I", "EGGS", "DOCUMENTS", "CRYSTAL", "Halloween", "NEW_YEAR", "conveyor"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes.dex */
         private static final class ConveyorType {
-            private static final /* synthetic */ EnumEntries $ENTRIES;
-            private static final /* synthetic */ ConveyorType[] $VALUES;
+            private static final EnumEntries $ENTRIES;
+            private static final ConveyorType[] $VALUES;
             private final int type;
             public static final ConveyorType EGGS = new ConveyorType("EGGS", 0, 0);
             public static final ConveyorType DOCUMENTS = new ConveyorType("DOCUMENTS", 1, 1);
@@ -611,7 +586,7 @@ public final class ConveyorGameScreen extends SAMPUIElement {
             public static final ConveyorType Halloween = new ConveyorType("Halloween", 3, 3);
             public static final ConveyorType NEW_YEAR = new ConveyorType("NEW_YEAR", 4, 4);
 
-            private static final /* synthetic */ ConveyorType[] $values() {
+            private static final ConveyorType[] $values() {
                 return new ConveyorType[]{EGGS, DOCUMENTS, CRYSTAL, Halloween, NEW_YEAR};
             }
 
@@ -650,19 +625,17 @@ public final class ConveyorGameScreen extends SAMPUIElement {
         }
     }
 
-    /* compiled from: ConveyorGameScreen.kt */
     @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\"\n\u0002\u0018\u0002\n\u0002\b\u0003\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0018\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\tH\u0016R\u001a\u0010\n\u001a\b\u0012\u0004\u0012\u00020\f0\u000bX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000e¨\u0006\u000f"}, d2 = {"Lcom/arizonagames/feature/minigames/conveyor/ConveyorGameScreen$Spawner;", "Lru/mrlargha/commonui/core/UIElementAbstractSpawner;", "<init>", "()V", "create", "Lru/mrlargha/commonui/core/SAMPUIElement;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "correctIds", "", "Lru/mrlargha/commonui/core/UIElementID;", "getCorrectIds", "()Ljava/util/Set;", "conveyor"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public static final class Spawner extends UIElementAbstractSpawner {
         private final Set<UIElementID> correctIds = SetsKt.setOf(UIElementID.CONVEYOR_GAME);
 
-        @Override // ru.mrlargha.commonui.core.UIElementAbstractSpawner
+        @Override
         public SAMPUIElement create(Activity targetActivity, int i) {
             Intrinsics.checkNotNullParameter(targetActivity, "targetActivity");
             return new ConveyorGameScreen(targetActivity, i);
         }
 
-        @Override // ru.mrlargha.commonui.core.UIElementAbstractSpawner
+        @Override
         public Set<UIElementID> getCorrectIds() {
             return this.correctIds;
         }

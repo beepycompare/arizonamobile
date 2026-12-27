@@ -18,9 +18,7 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import com.google.android.material.R;
 import com.google.android.material.animation.AnimationUtils;
 import com.google.android.material.motion.MotionUtils;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public class DropdownMenuEndIconDelegate extends EndIconDelegate {
+class DropdownMenuEndIconDelegate extends EndIconDelegate {
     private static final int DEFAULT_ANIMATION_FADE_IN_DURATION = 67;
     private static final int DEFAULT_ANIMATION_FADE_OUT_DURATION = 50;
     private AccessibilityManager accessibilityManager;
@@ -38,39 +36,31 @@ public class DropdownMenuEndIconDelegate extends EndIconDelegate {
     private final View.OnClickListener onIconClickListener;
     private final AccessibilityManager.TouchExplorationStateChangeListener touchExplorationStateChangeListener;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.material.textfield.EndIconDelegate
-    public boolean isBoxBackgroundModeSupported(int i) {
+    @Override
+    boolean isBoxBackgroundModeSupported(int i) {
         return i != 0;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.material.textfield.EndIconDelegate
-    public boolean isIconActivable() {
+    @Override
+    boolean isIconActivable() {
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.material.textfield.EndIconDelegate
-    public boolean isIconCheckable() {
+    @Override
+    boolean isIconCheckable() {
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.material.textfield.EndIconDelegate
-    public boolean shouldTintIconOnError() {
+    @Override
+    boolean shouldTintIconOnError() {
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$new$0$com-google-android-material-textfield-DropdownMenuEndIconDelegate  reason: not valid java name */
-    public /* synthetic */ void m9686xd03fedd4(View view) {
+    void m9687xd03fedd4(View view) {
         showHideDropdown();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$new$1$com-google-android-material-textfield-DropdownMenuEndIconDelegate  reason: not valid java name */
-    public /* synthetic */ void m9687xac016995(View view, boolean z) {
+    void m9688xac016995(View view, boolean z) {
         this.editTextHasFocus = z;
         refreshIconState();
         if (z) {
@@ -80,9 +70,7 @@ public class DropdownMenuEndIconDelegate extends EndIconDelegate {
         this.dropdownPopupDirty = false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$new$2$com-google-android-material-textfield-DropdownMenuEndIconDelegate  reason: not valid java name */
-    public /* synthetic */ void m9688x87c2e556(boolean z) {
+    void m9689x87c2e556(boolean z) {
         AutoCompleteTextView autoCompleteTextView = this.autoCompleteTextView;
         if (autoCompleteTextView == null || EditTextUtils.isEditable(autoCompleteTextView)) {
             return;
@@ -90,25 +78,24 @@ public class DropdownMenuEndIconDelegate extends EndIconDelegate {
         this.endIconView.setImportantForAccessibility(z ? 2 : 1);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public DropdownMenuEndIconDelegate(EndCompoundLayout endCompoundLayout) {
+    DropdownMenuEndIconDelegate(EndCompoundLayout endCompoundLayout) {
         super(endCompoundLayout);
-        this.onIconClickListener = new View.OnClickListener() { // from class: com.google.android.material.textfield.DropdownMenuEndIconDelegate$$ExternalSyntheticLambda3
-            @Override // android.view.View.OnClickListener
+        this.onIconClickListener = new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
-                DropdownMenuEndIconDelegate.this.m9686xd03fedd4(view);
+                DropdownMenuEndIconDelegate.this.m9687xd03fedd4(view);
             }
         };
-        this.onEditTextFocusChangeListener = new View.OnFocusChangeListener() { // from class: com.google.android.material.textfield.DropdownMenuEndIconDelegate$$ExternalSyntheticLambda4
-            @Override // android.view.View.OnFocusChangeListener
+        this.onEditTextFocusChangeListener = new View.OnFocusChangeListener() {
+            @Override
             public final void onFocusChange(View view, boolean z) {
-                DropdownMenuEndIconDelegate.this.m9687xac016995(view, z);
+                DropdownMenuEndIconDelegate.this.m9688xac016995(view, z);
             }
         };
-        this.touchExplorationStateChangeListener = new AccessibilityManager.TouchExplorationStateChangeListener() { // from class: com.google.android.material.textfield.DropdownMenuEndIconDelegate$$ExternalSyntheticLambda5
-            @Override // android.view.accessibility.AccessibilityManager.TouchExplorationStateChangeListener
+        this.touchExplorationStateChangeListener = new AccessibilityManager.TouchExplorationStateChangeListener() {
+            @Override
             public final void onTouchExplorationStateChanged(boolean z) {
-                DropdownMenuEndIconDelegate.this.m9688x87c2e556(z);
+                DropdownMenuEndIconDelegate.this.m9689x87c2e556(z);
             }
         };
         this.dropdownPopupActivatedAt = Long.MAX_VALUE;
@@ -117,16 +104,14 @@ public class DropdownMenuEndIconDelegate extends EndIconDelegate {
         this.animationFadeInterpolator = MotionUtils.resolveThemeInterpolator(endCompoundLayout.getContext(), R.attr.motionEasingLinearInterpolator, AnimationUtils.LINEAR_INTERPOLATOR);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.material.textfield.EndIconDelegate
-    public void setUp() {
+    @Override
+    void setUp() {
         initAnimators();
         this.accessibilityManager = (AccessibilityManager) this.context.getSystemService("accessibility");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.material.textfield.EndIconDelegate
-    public void tearDown() {
+    @Override
+    void tearDown() {
         AutoCompleteTextView autoCompleteTextView = this.autoCompleteTextView;
         if (autoCompleteTextView != null) {
             autoCompleteTextView.setOnTouchListener(null);
@@ -134,42 +119,37 @@ public class DropdownMenuEndIconDelegate extends EndIconDelegate {
         }
     }
 
-    @Override // com.google.android.material.textfield.EndIconDelegate
+    @Override
     public AccessibilityManager.TouchExplorationStateChangeListener getTouchExplorationStateChangeListener() {
         return this.touchExplorationStateChangeListener;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.material.textfield.EndIconDelegate
-    public int getIconDrawableResId() {
+    @Override
+    int getIconDrawableResId() {
         return R.drawable.mtrl_dropdown_arrow;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.material.textfield.EndIconDelegate
-    public int getIconContentDescriptionResId() {
+    @Override
+    int getIconContentDescriptionResId() {
         return R.string.exposed_dropdown_menu_content_description;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.material.textfield.EndIconDelegate
-    public boolean isIconChecked() {
+    @Override
+    boolean isIconChecked() {
         return this.isEndIconChecked;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.material.textfield.EndIconDelegate
-    public boolean isIconActivated() {
+    @Override
+    boolean isIconActivated() {
         return this.editTextHasFocus;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.material.textfield.EndIconDelegate
-    public View.OnClickListener getOnIconClickListener() {
+    @Override
+    View.OnClickListener getOnIconClickListener() {
         return this.onIconClickListener;
     }
 
-    @Override // com.google.android.material.textfield.EndIconDelegate
+    @Override
     public void onEditTextAttached(EditText editText) {
         this.autoCompleteTextView = castAutoCompleteTextViewOrThrow(editText);
         setUpDropdownShowHideBehavior();
@@ -180,34 +160,31 @@ public class DropdownMenuEndIconDelegate extends EndIconDelegate {
         this.textInputLayout.setEndIconVisible(true);
     }
 
-    @Override // com.google.android.material.textfield.EndIconDelegate
+    @Override
     public void afterEditTextChanged(Editable editable) {
         if (this.accessibilityManager.isTouchExplorationEnabled() && EditTextUtils.isEditable(this.autoCompleteTextView) && !this.endIconView.hasFocus()) {
             this.autoCompleteTextView.dismissDropDown();
         }
-        this.autoCompleteTextView.post(new Runnable() { // from class: com.google.android.material.textfield.DropdownMenuEndIconDelegate$$ExternalSyntheticLambda6
-            @Override // java.lang.Runnable
+        this.autoCompleteTextView.post(new Runnable() {
+            @Override
             public final void run() {
-                DropdownMenuEndIconDelegate.this.m9684xae660ff2();
+                DropdownMenuEndIconDelegate.this.m9685xae660ff2();
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$afterEditTextChanged$3$com-google-android-material-textfield-DropdownMenuEndIconDelegate  reason: not valid java name */
-    public /* synthetic */ void m9684xae660ff2() {
+    void m9685xae660ff2() {
         boolean isPopupShowing = this.autoCompleteTextView.isPopupShowing();
         setEndIconChecked(isPopupShowing);
         this.dropdownPopupDirty = isPopupShowing;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.material.textfield.EndIconDelegate
-    public View.OnFocusChangeListener getOnEditTextFocusChangeListener() {
+    @Override
+    View.OnFocusChangeListener getOnEditTextFocusChangeListener() {
         return this.onEditTextFocusChangeListener;
     }
 
-    @Override // com.google.android.material.textfield.EndIconDelegate
+    @Override
     public void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
         if (!EditTextUtils.isEditable(this.autoCompleteTextView)) {
             accessibilityNodeInfoCompat.setClassName(Spinner.class.getName());
@@ -217,7 +194,7 @@ public class DropdownMenuEndIconDelegate extends EndIconDelegate {
         }
     }
 
-    @Override // com.google.android.material.textfield.EndIconDelegate
+    @Override
     public void onPopulateAccessibilityEvent(View view, AccessibilityEvent accessibilityEvent) {
         if (!this.accessibilityManager.isEnabled() || EditTextUtils.isEditable(this.autoCompleteTextView)) {
             return;
@@ -252,24 +229,22 @@ public class DropdownMenuEndIconDelegate extends EndIconDelegate {
     }
 
     private void setUpDropdownShowHideBehavior() {
-        this.autoCompleteTextView.setOnTouchListener(new View.OnTouchListener() { // from class: com.google.android.material.textfield.DropdownMenuEndIconDelegate$$ExternalSyntheticLambda1
-            @Override // android.view.View.OnTouchListener
+        this.autoCompleteTextView.setOnTouchListener(new View.OnTouchListener() {
+            @Override
             public final boolean onTouch(View view, MotionEvent motionEvent) {
-                return DropdownMenuEndIconDelegate.this.m9689x5f2e2537(view, motionEvent);
+                return DropdownMenuEndIconDelegate.this.m9690x5f2e2537(view, motionEvent);
             }
         });
-        this.autoCompleteTextView.setOnDismissListener(new AutoCompleteTextView.OnDismissListener() { // from class: com.google.android.material.textfield.DropdownMenuEndIconDelegate$$ExternalSyntheticLambda2
-            @Override // android.widget.AutoCompleteTextView.OnDismissListener
+        this.autoCompleteTextView.setOnDismissListener(new AutoCompleteTextView.OnDismissListener() {
+            @Override
             public final void onDismiss() {
-                DropdownMenuEndIconDelegate.this.m9690x3aefa0f8();
+                DropdownMenuEndIconDelegate.this.m9691x3aefa0f8();
             }
         });
         this.autoCompleteTextView.setThreshold(0);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$setUpDropdownShowHideBehavior$4$com-google-android-material-textfield-DropdownMenuEndIconDelegate  reason: not valid java name */
-    public /* synthetic */ boolean m9689x5f2e2537(View view, MotionEvent motionEvent) {
+    boolean m9690x5f2e2537(View view, MotionEvent motionEvent) {
         if (motionEvent.getAction() == 1) {
             if (isDropdownPopupActive()) {
                 this.dropdownPopupDirty = false;
@@ -280,9 +255,7 @@ public class DropdownMenuEndIconDelegate extends EndIconDelegate {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$setUpDropdownShowHideBehavior$5$com-google-android-material-textfield-DropdownMenuEndIconDelegate  reason: not valid java name */
-    public /* synthetic */ void m9690x3aefa0f8() {
+    void m9691x3aefa0f8() {
         updateDropdownPopupDirty();
         setEndIconChecked(false);
     }
@@ -316,8 +289,8 @@ public class DropdownMenuEndIconDelegate extends EndIconDelegate {
         this.fadeInAnim = getAlphaAnimator(this.animationFadeInDuration, 0.0f, 1.0f);
         ValueAnimator alphaAnimator = getAlphaAnimator(this.animationFadeOutDuration, 1.0f, 0.0f);
         this.fadeOutAnim = alphaAnimator;
-        alphaAnimator.addListener(new AnimatorListenerAdapter() { // from class: com.google.android.material.textfield.DropdownMenuEndIconDelegate.1
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        alphaAnimator.addListener(new AnimatorListenerAdapter() {
+            @Override
             public void onAnimationEnd(Animator animator) {
                 DropdownMenuEndIconDelegate.this.refreshIconState();
                 DropdownMenuEndIconDelegate.this.fadeInAnim.start();
@@ -329,18 +302,16 @@ public class DropdownMenuEndIconDelegate extends EndIconDelegate {
         ValueAnimator ofFloat = ValueAnimator.ofFloat(fArr);
         ofFloat.setInterpolator(this.animationFadeInterpolator);
         ofFloat.setDuration(i);
-        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.google.android.material.textfield.DropdownMenuEndIconDelegate$$ExternalSyntheticLambda0
-            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+            @Override
             public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                DropdownMenuEndIconDelegate.this.m9685x6b943a83(valueAnimator);
+                DropdownMenuEndIconDelegate.this.m9686x6b943a83(valueAnimator);
             }
         });
         return ofFloat;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$getAlphaAnimator$6$com-google-android-material-textfield-DropdownMenuEndIconDelegate  reason: not valid java name */
-    public /* synthetic */ void m9685x6b943a83(ValueAnimator valueAnimator) {
+    void m9686x6b943a83(ValueAnimator valueAnimator) {
         this.endIconView.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
     }
 }

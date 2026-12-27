@@ -8,10 +8,8 @@ import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import javax.annotation.CheckForNull;
-/* JADX INFO: Access modifiers changed from: package-private */
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
-public final class TimeoutFuture<V> extends FluentFuture.TrustedFuture<V> {
+final class TimeoutFuture<V> extends FluentFuture.TrustedFuture<V> {
     @CheckForNull
     @LazyInit
     private ListenableFuture<V> delegateRef;
@@ -19,8 +17,7 @@ public final class TimeoutFuture<V> extends FluentFuture.TrustedFuture<V> {
     @LazyInit
     private ScheduledFuture<?> timer;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <V> ListenableFuture<V> create(ListenableFuture<V> delegate, long time, TimeUnit unit, ScheduledExecutorService scheduledExecutor) {
+    static <V> ListenableFuture<V> create(ListenableFuture<V> delegate, long time, TimeUnit unit, ScheduledExecutorService scheduledExecutor) {
         TimeoutFuture timeoutFuture = new TimeoutFuture(delegate);
         Fire fire = new Fire(timeoutFuture);
         timeoutFuture.timer = scheduledExecutor.schedule(fire, time, unit);
@@ -32,9 +29,7 @@ public final class TimeoutFuture<V> extends FluentFuture.TrustedFuture<V> {
         this.delegateRef = (ListenableFuture) Preconditions.checkNotNull(delegate);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class Fire<V> implements Runnable {
+    private static final class Fire<V> implements Runnable {
         @CheckForNull
         @LazyInit
         TimeoutFuture<V> timeoutFutureRef;
@@ -43,7 +38,7 @@ public final class TimeoutFuture<V> extends FluentFuture.TrustedFuture<V> {
             this.timeoutFutureRef = timeoutFuture;
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             ListenableFuture<? extends V> listenableFuture;
             TimeoutFuture<V> timeoutFuture = this.timeoutFutureRef;
@@ -72,23 +67,21 @@ public final class TimeoutFuture<V> extends FluentFuture.TrustedFuture<V> {
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class TimeoutFutureException extends TimeoutException {
         private TimeoutFutureException(String message) {
             super(message);
         }
 
-        @Override // java.lang.Throwable
+        @Override
         public synchronized Throwable fillInStackTrace() {
             setStackTrace(new StackTraceElement[0]);
             return this;
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.common.util.concurrent.AbstractFuture
+    @Override
     @CheckForNull
-    public String pendingToString() {
+    protected String pendingToString() {
         ListenableFuture<V> listenableFuture = this.delegateRef;
         ScheduledFuture<?> scheduledFuture = this.timer;
         if (listenableFuture != null) {
@@ -104,9 +97,8 @@ public final class TimeoutFuture<V> extends FluentFuture.TrustedFuture<V> {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.common.util.concurrent.AbstractFuture
-    public void afterDone() {
+    @Override
+    protected void afterDone() {
         maybePropagateCancellationTo(this.delegateRef);
         ScheduledFuture<?> scheduledFuture = this.timer;
         if (scheduledFuture != null) {

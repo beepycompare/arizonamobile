@@ -12,7 +12,6 @@ import kotlin.reflect.KClassifier;
 import kotlin.reflect.KType;
 import kotlinx.serialization.modules.SerializersModule;
 @Metadata(d1 = {"kotlinx/serialization/SerializersKt__SerializersJvmKt", "kotlinx/serialization/SerializersKt__SerializersKt"}, k = 4, mv = {2, 3, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class SerializersKt {
     public static final KSerializer<?> moduleThenPolymorphic(SerializersModule serializersModule, KClass<?> kClass) {
         return SerializersKt__SerializersKt.moduleThenPolymorphic(serializersModule, kClass);
@@ -38,7 +37,7 @@ public final class SerializersKt {
         return SerializersKt__SerializersKt.parametrizedSerializerOrNull(kClass, list, function0);
     }
 
-    public static final /* synthetic */ <T> KSerializer<T> serializer() {
+    public static final <T> KSerializer<T> serializer() {
         Intrinsics.reifiedOperationMarker(6, ExifInterface.GPS_DIRECTION_TRUE);
         MagicApiIntrinsics.voidMagicApiCall("kotlinx.serialization.serializer.simple");
         return (KSerializer<T>) serializer((KType) null);
@@ -62,7 +61,7 @@ public final class SerializersKt {
         return SerializersKt__SerializersKt.serializer(kType);
     }
 
-    public static final /* synthetic */ <T> KSerializer<T> serializer(SerializersModule serializersModule) {
+    public static final <T> KSerializer<T> serializer(SerializersModule serializersModule) {
         Intrinsics.reifiedOperationMarker(6, ExifInterface.GPS_DIRECTION_TRUE);
         MagicApiIntrinsics.voidMagicApiCall("kotlinx.serialization.serializer.withModule");
         return (KSerializer<T>) serializer(serializersModule, (KType) null);

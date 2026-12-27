@@ -10,7 +10,6 @@ import io.reactivex.internal.disposables.SequentialDisposable;
 import io.reactivex.internal.functions.ObjectHelper;
 import java.util.Iterator;
 import java.util.concurrent.atomic.AtomicInteger;
-/* loaded from: classes5.dex */
 public final class CompletableConcatIterable extends Completable {
     final Iterable<? extends CompletableSource> sources;
 
@@ -18,7 +17,7 @@ public final class CompletableConcatIterable extends Completable {
         this.sources = iterable;
     }
 
-    @Override // io.reactivex.Completable
+    @Override
     public void subscribeActual(CompletableObserver completableObserver) {
         try {
             ConcatInnerObserver concatInnerObserver = new ConcatInnerObserver(completableObserver, (Iterator) ObjectHelper.requireNonNull(this.sources.iterator(), "The iterator returned is null"));
@@ -30,7 +29,6 @@ public final class CompletableConcatIterable extends Completable {
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class ConcatInnerObserver extends AtomicInteger implements CompletableObserver {
         private static final long serialVersionUID = -7965400327305809232L;
         final CompletableObserver downstream;
@@ -42,17 +40,17 @@ public final class CompletableConcatIterable extends Completable {
             this.sources = it;
         }
 
-        @Override // io.reactivex.CompletableObserver
+        @Override
         public void onSubscribe(Disposable disposable) {
             this.sd.replace(disposable);
         }
 
-        @Override // io.reactivex.CompletableObserver
+        @Override
         public void onError(Throwable th) {
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.CompletableObserver, io.reactivex.MaybeObserver
+        @Override
         public void onComplete() {
             next();
         }

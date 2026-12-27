@@ -22,7 +22,6 @@ import java.util.RandomAccess;
 import java.util.concurrent.CopyOnWriteArrayList;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class Lists {
     private Lists() {
     }
@@ -99,9 +98,7 @@ public final class Lists {
         return new TwoPlusArrayList(first, second, rest);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class OnePlusArrayList<E> extends AbstractList<E> implements Serializable, RandomAccess {
+    private static class OnePlusArrayList<E> extends AbstractList<E> implements Serializable, RandomAccess {
         private static final long serialVersionUID = 0;
         @ParametricNullness
         final E first;
@@ -112,12 +109,12 @@ public final class Lists {
             this.rest = (E[]) ((Object[]) Preconditions.checkNotNull(rest));
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+        @Override
         public int size() {
             return IntMath.saturatedAdd(this.rest.length, 1);
         }
 
-        @Override // java.util.AbstractList, java.util.List
+        @Override
         @ParametricNullness
         public E get(int index) {
             Preconditions.checkElementIndex(index, size());
@@ -125,7 +122,6 @@ public final class Lists {
         }
     }
 
-    /* loaded from: classes4.dex */
     private static class TwoPlusArrayList<E> extends AbstractList<E> implements Serializable, RandomAccess {
         private static final long serialVersionUID = 0;
         @ParametricNullness
@@ -140,12 +136,12 @@ public final class Lists {
             this.rest = (E[]) ((Object[]) Preconditions.checkNotNull(rest));
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+        @Override
         public int size() {
             return IntMath.saturatedAdd(this.rest.length, 2);
         }
 
-        @Override // java.util.AbstractList, java.util.List
+        @Override
         @ParametricNullness
         public E get(int index) {
             if (index != 0) {
@@ -175,9 +171,7 @@ public final class Lists {
         return new TransformingSequentialList(fromList, function);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class TransformingSequentialList<F, T> extends AbstractSequentialList<T> implements Serializable {
+    private static class TransformingSequentialList<F, T> extends AbstractSequentialList<T> implements Serializable {
         private static final long serialVersionUID = 0;
         final List<F> fromList;
         final Function<? super F, ? extends T> function;
@@ -187,37 +181,34 @@ public final class Lists {
             this.function = (Function) Preconditions.checkNotNull(function);
         }
 
-        @Override // java.util.AbstractList
+        @Override
         protected void removeRange(int fromIndex, int toIndex) {
             this.fromList.subList(fromIndex, toIndex).clear();
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+        @Override
         public int size() {
             return this.fromList.size();
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+        @Override
         public boolean isEmpty() {
             return this.fromList.isEmpty();
         }
 
-        @Override // java.util.AbstractSequentialList, java.util.AbstractList, java.util.List
+        @Override
         public ListIterator<T> listIterator(final int index) {
-            return new TransformedListIterator<F, T>(this.fromList.listIterator(index)) { // from class: com.google.common.collect.Lists.TransformingSequentialList.1
-                /* JADX INFO: Access modifiers changed from: package-private */
-                @Override // com.google.common.collect.TransformedIterator
+            return new TransformedListIterator<F, T>(this.fromList.listIterator(index)) {
+                @Override
                 @ParametricNullness
-                public T transform(@ParametricNullness F from) {
+                T transform(@ParametricNullness F from) {
                     return TransformingSequentialList.this.function.apply(from);
                 }
             };
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class TransformingRandomAccessList<F, T> extends AbstractList<T> implements RandomAccess, Serializable {
+    private static class TransformingRandomAccessList<F, T> extends AbstractList<T> implements RandomAccess, Serializable {
         private static final long serialVersionUID = 0;
         final List<F> fromList;
         final Function<? super F, ? extends T> function;
@@ -227,44 +218,43 @@ public final class Lists {
             this.function = (Function) Preconditions.checkNotNull(function);
         }
 
-        @Override // java.util.AbstractList
+        @Override
         protected void removeRange(int fromIndex, int toIndex) {
             this.fromList.subList(fromIndex, toIndex).clear();
         }
 
-        @Override // java.util.AbstractList, java.util.List
+        @Override
         @ParametricNullness
         public T get(int index) {
             return this.function.apply((F) this.fromList.get(index));
         }
 
-        @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
+        @Override
         public Iterator<T> iterator() {
             return listIterator();
         }
 
-        @Override // java.util.AbstractList, java.util.List
+        @Override
         public ListIterator<T> listIterator(int index) {
-            return new TransformedListIterator<F, T>(this.fromList.listIterator(index)) { // from class: com.google.common.collect.Lists.TransformingRandomAccessList.1
-                /* JADX INFO: Access modifiers changed from: package-private */
-                @Override // com.google.common.collect.TransformedIterator
-                public T transform(F from) {
+            return new TransformedListIterator<F, T>(this.fromList.listIterator(index)) {
+                @Override
+                T transform(F from) {
                     return TransformingRandomAccessList.this.function.apply(from);
                 }
             };
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+        @Override
         public boolean isEmpty() {
             return this.fromList.isEmpty();
         }
 
-        @Override // java.util.AbstractList, java.util.List
+        @Override
         public T remove(int index) {
             return this.function.apply((F) this.fromList.remove(index));
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+        @Override
         public int size() {
             return this.fromList.size();
         }
@@ -279,7 +269,6 @@ public final class Lists {
         return new Partition(list, size);
     }
 
-    /* loaded from: classes4.dex */
     private static class Partition<T> extends AbstractList<List<T>> {
         final List<T> list;
         final int size;
@@ -289,7 +278,7 @@ public final class Lists {
             this.size = size;
         }
 
-        @Override // java.util.AbstractList, java.util.List
+        @Override
         public List<T> get(int index) {
             Preconditions.checkElementIndex(index, size());
             int i = this.size;
@@ -297,18 +286,17 @@ public final class Lists {
             return this.list.subList(i2, Math.min(i + i2, this.list.size()));
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+        @Override
         public int size() {
             return IntMath.divide(this.list.size(), this.size, RoundingMode.CEILING);
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+        @Override
         public boolean isEmpty() {
             return this.list.isEmpty();
         }
     }
 
-    /* loaded from: classes4.dex */
     private static class RandomAccessPartition<T> extends Partition<T> implements RandomAccess {
         RandomAccessPartition(List<T> list, int size) {
             super(list, size);
@@ -323,14 +311,11 @@ public final class Lists {
         return new CharSequenceAsList((CharSequence) Preconditions.checkNotNull(sequence));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class StringAsImmutableList extends ImmutableList<Character> {
+    private static final class StringAsImmutableList extends ImmutableList<Character> {
         private final String string;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.ImmutableCollection
-        public boolean isPartialView() {
+        @Override
+        boolean isPartialView() {
             return false;
         }
 
@@ -338,7 +323,7 @@ public final class Lists {
             this.string = string;
         }
 
-        @Override // com.google.common.collect.ImmutableList, java.util.List
+        @Override
         public int indexOf(@CheckForNull Object object) {
             if (object instanceof Character) {
                 return this.string.indexOf(((Character) object).charValue());
@@ -346,7 +331,7 @@ public final class Lists {
             return -1;
         }
 
-        @Override // com.google.common.collect.ImmutableList, java.util.List
+        @Override
         public int lastIndexOf(@CheckForNull Object object) {
             if (object instanceof Character) {
                 return this.string.lastIndexOf(((Character) object).charValue());
@@ -354,31 +339,29 @@ public final class Lists {
             return -1;
         }
 
-        @Override // com.google.common.collect.ImmutableList, java.util.List
+        @Override
         public ImmutableList<Character> subList(int fromIndex, int toIndex) {
             Preconditions.checkPositionIndexes(fromIndex, toIndex, size());
             return Lists.charactersOf(this.string.substring(fromIndex, toIndex));
         }
 
-        @Override // java.util.List
+        @Override
         public Character get(int index) {
             Preconditions.checkElementIndex(index, size());
             return Character.valueOf(this.string.charAt(index));
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+        @Override
         public int size() {
             return this.string.length();
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.ImmutableList, com.google.common.collect.ImmutableCollection
-        public Object writeReplace() {
+        @Override
+        Object writeReplace() {
             return super.writeReplace();
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class CharSequenceAsList extends AbstractList<Character> {
         private final CharSequence sequence;
 
@@ -386,13 +369,13 @@ public final class Lists {
             this.sequence = sequence;
         }
 
-        @Override // java.util.AbstractList, java.util.List
+        @Override
         public Character get(int index) {
             Preconditions.checkElementIndex(index, size());
             return Character.valueOf(this.sequence.charAt(index));
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+        @Override
         public int size() {
             return this.sequence.length();
         }
@@ -411,9 +394,7 @@ public final class Lists {
         return new ReverseList(list);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class ReverseList<T> extends AbstractList<T> {
+    private static class ReverseList<T> extends AbstractList<T> {
         private final List<T> forwardList;
 
         ReverseList(List<T> forwardList) {
@@ -430,91 +411,90 @@ public final class Lists {
             return (size - 1) - index;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public int reversePosition(int index) {
             int size = size();
             Preconditions.checkPositionIndex(index, size);
             return size - index;
         }
 
-        @Override // java.util.AbstractList, java.util.List
+        @Override
         public void add(int index, @ParametricNullness T element) {
             this.forwardList.add(reversePosition(index), element);
         }
 
-        @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+        @Override
         public void clear() {
             this.forwardList.clear();
         }
 
-        @Override // java.util.AbstractList, java.util.List
+        @Override
         @ParametricNullness
         public T remove(int index) {
             return this.forwardList.remove(reverseIndex(index));
         }
 
-        @Override // java.util.AbstractList
+        @Override
         protected void removeRange(int fromIndex, int toIndex) {
             subList(fromIndex, toIndex).clear();
         }
 
-        @Override // java.util.AbstractList, java.util.List
+        @Override
         @ParametricNullness
         public T set(int index, @ParametricNullness T element) {
             return this.forwardList.set(reverseIndex(index), element);
         }
 
-        @Override // java.util.AbstractList, java.util.List
+        @Override
         @ParametricNullness
         public T get(int index) {
             return this.forwardList.get(reverseIndex(index));
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+        @Override
         public int size() {
             return this.forwardList.size();
         }
 
-        @Override // java.util.AbstractList, java.util.List
+        @Override
         public List<T> subList(int fromIndex, int toIndex) {
             Preconditions.checkPositionIndexes(fromIndex, toIndex, size());
             return Lists.reverse(this.forwardList.subList(reversePosition(toIndex), reversePosition(fromIndex)));
         }
 
-        @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
+        @Override
         public Iterator<T> iterator() {
             return listIterator();
         }
 
-        @Override // java.util.AbstractList, java.util.List
+        @Override
         public ListIterator<T> listIterator(int index) {
             final ListIterator<T> listIterator = this.forwardList.listIterator(reversePosition(index));
-            return new ListIterator<T>(this) { // from class: com.google.common.collect.Lists.ReverseList.1
+            return new ListIterator<T>(this) {
                 boolean canRemoveOrSet;
-                final /* synthetic */ ReverseList this$0;
+                final ReverseList this$0;
 
                 {
                     this.this$0 = this;
                 }
 
-                @Override // java.util.ListIterator
+                @Override
                 public void add(@ParametricNullness T e) {
                     listIterator.add(e);
                     listIterator.previous();
                     this.canRemoveOrSet = false;
                 }
 
-                @Override // java.util.ListIterator, java.util.Iterator
+                @Override
                 public boolean hasNext() {
                     return listIterator.hasPrevious();
                 }
 
-                @Override // java.util.ListIterator
+                @Override
                 public boolean hasPrevious() {
                     return listIterator.hasNext();
                 }
 
-                @Override // java.util.ListIterator, java.util.Iterator
+                @Override
                 @ParametricNullness
                 public T next() {
                     if (!hasNext()) {
@@ -524,12 +504,12 @@ public final class Lists {
                     return (T) listIterator.previous();
                 }
 
-                @Override // java.util.ListIterator
+                @Override
                 public int nextIndex() {
                     return this.this$0.reversePosition(listIterator.nextIndex());
                 }
 
-                @Override // java.util.ListIterator
+                @Override
                 @ParametricNullness
                 public T previous() {
                     if (!hasPrevious()) {
@@ -539,19 +519,19 @@ public final class Lists {
                     return (T) listIterator.next();
                 }
 
-                @Override // java.util.ListIterator
+                @Override
                 public int previousIndex() {
                     return nextIndex() - 1;
                 }
 
-                @Override // java.util.ListIterator, java.util.Iterator
+                @Override
                 public void remove() {
                     CollectPreconditions.checkRemove(this.canRemoveOrSet);
                     listIterator.remove();
                     this.canRemoveOrSet = false;
                 }
 
-                @Override // java.util.ListIterator
+                @Override
                 public void set(@ParametricNullness T e) {
                     Preconditions.checkState(this.canRemoveOrSet);
                     listIterator.set(e);
@@ -560,16 +540,13 @@ public final class Lists {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class RandomAccessReverseList<T> extends ReverseList<T> implements RandomAccess {
+    private static class RandomAccessReverseList<T> extends ReverseList<T> implements RandomAccess {
         RandomAccessReverseList(List<T> forwardList) {
             super(forwardList);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int hashCodeImpl(List<?> list) {
+    static int hashCodeImpl(List<?> list) {
         Iterator<?> it = list.iterator();
         int i = 1;
         while (it.hasNext()) {
@@ -579,8 +556,7 @@ public final class Lists {
         return i;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean equalsImpl(List<?> thisList, @CheckForNull Object other) {
+    static boolean equalsImpl(List<?> thisList, @CheckForNull Object other) {
         if (other == Preconditions.checkNotNull(thisList)) {
             return true;
         }
@@ -603,8 +579,7 @@ public final class Lists {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <E> boolean addAllImpl(List<E> list, int index, Iterable<? extends E> elements) {
+    static <E> boolean addAllImpl(List<E> list, int index, Iterable<? extends E> elements) {
         ListIterator<E> listIterator = list.listIterator(index);
         boolean z = false;
         for (E e : elements) {
@@ -614,8 +589,7 @@ public final class Lists {
         return z;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int indexOfImpl(List<?> list, @CheckForNull Object element) {
+    static int indexOfImpl(List<?> list, @CheckForNull Object element) {
         if (list instanceof RandomAccess) {
             return indexOfRandomAccess(list, element);
         }
@@ -649,8 +623,7 @@ public final class Lists {
         return -1;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int lastIndexOfImpl(List<?> list, @CheckForNull Object element) {
+    static int lastIndexOfImpl(List<?> list, @CheckForNull Object element) {
         if (list instanceof RandomAccess) {
             return lastIndexOfRandomAccess(list, element);
         }
@@ -680,28 +653,26 @@ public final class Lists {
         return -1;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <E> ListIterator<E> listIteratorImpl(List<E> list, int index) {
+    static <E> ListIterator<E> listIteratorImpl(List<E> list, int index) {
         return new AbstractListWrapper(list).listIterator(index);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <E> List<E> subListImpl(final List<E> list, int fromIndex, int toIndex) {
+    static <E> List<E> subListImpl(final List<E> list, int fromIndex, int toIndex) {
         List list2;
         if (list instanceof RandomAccess) {
-            list2 = new RandomAccessListWrapper<E>(list) { // from class: com.google.common.collect.Lists.1
+            list2 = new RandomAccessListWrapper<E>(list) {
                 private static final long serialVersionUID = 0;
 
-                @Override // java.util.AbstractList, java.util.List
+                @Override
                 public ListIterator<E> listIterator(int index) {
                     return this.backingList.listIterator(index);
                 }
             };
         } else {
-            list2 = new AbstractListWrapper<E>(list) { // from class: com.google.common.collect.Lists.2
+            list2 = new AbstractListWrapper<E>(list) {
                 private static final long serialVersionUID = 0;
 
-                @Override // java.util.AbstractList, java.util.List
+                @Override
                 public ListIterator<E> listIterator(int index) {
                     return this.backingList.listIterator(index);
                 }
@@ -710,7 +681,6 @@ public final class Lists {
         return list2.subList(fromIndex, toIndex);
     }
 
-    /* loaded from: classes4.dex */
     private static class AbstractListWrapper<E> extends AbstractList<E> {
         final List<E> backingList;
 
@@ -718,54 +688,52 @@ public final class Lists {
             this.backingList = (List) Preconditions.checkNotNull(backingList);
         }
 
-        @Override // java.util.AbstractList, java.util.List
+        @Override
         public void add(int index, @ParametricNullness E element) {
             this.backingList.add(index, element);
         }
 
-        @Override // java.util.AbstractList, java.util.List
+        @Override
         public boolean addAll(int index, Collection<? extends E> c) {
             return this.backingList.addAll(index, c);
         }
 
-        @Override // java.util.AbstractList, java.util.List
+        @Override
         @ParametricNullness
         public E get(int index) {
             return this.backingList.get(index);
         }
 
-        @Override // java.util.AbstractList, java.util.List
+        @Override
         @ParametricNullness
         public E remove(int index) {
             return this.backingList.remove(index);
         }
 
-        @Override // java.util.AbstractList, java.util.List
+        @Override
         @ParametricNullness
         public E set(int index, @ParametricNullness E element) {
             return this.backingList.set(index, element);
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+        @Override
         public boolean contains(@CheckForNull Object o) {
             return this.backingList.contains(o);
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+        @Override
         public int size() {
             return this.backingList.size();
         }
     }
 
-    /* loaded from: classes4.dex */
     private static class RandomAccessListWrapper<E> extends AbstractListWrapper<E> implements RandomAccess {
         RandomAccessListWrapper(List<E> backingList) {
             super(backingList);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <T> List<T> cast(Iterable<T> iterable) {
+    static <T> List<T> cast(Iterable<T> iterable) {
         return (List) iterable;
     }
 }

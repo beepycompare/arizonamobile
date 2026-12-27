@@ -7,13 +7,10 @@ import io.appmetrica.analytics.protobuf.nano.InvalidProtocolBufferNanoException;
 import io.appmetrica.analytics.protobuf.nano.MessageNano;
 import io.appmetrica.analytics.protobuf.nano.WireFormatNano;
 import java.io.IOException;
-/* loaded from: classes5.dex */
 public final class F8 extends MessageNano {
     public static volatile F8[] c;
-
-    /* renamed from: a  reason: collision with root package name */
-    public C0651v8 f546a;
-    public C0651v8[] b;
+    public C0652v8 f545a;
+    public C0652v8[] b;
 
     public F8() {
         a();
@@ -31,30 +28,30 @@ public final class F8 extends MessageNano {
     }
 
     public final F8 a() {
-        this.f546a = null;
-        this.b = C0651v8.b();
+        this.f545a = null;
+        this.b = C0652v8.b();
         this.cachedSize = -1;
         return this;
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
+    @Override
     public final int computeSerializedSize() {
         int computeSerializedSize = super.computeSerializedSize();
-        C0651v8 c0651v8 = this.f546a;
-        if (c0651v8 != null) {
-            computeSerializedSize += CodedOutputByteBufferNano.computeMessageSize(1, c0651v8);
+        C0652v8 c0652v8 = this.f545a;
+        if (c0652v8 != null) {
+            computeSerializedSize += CodedOutputByteBufferNano.computeMessageSize(1, c0652v8);
         }
-        C0651v8[] c0651v8Arr = this.b;
-        if (c0651v8Arr != null && c0651v8Arr.length > 0) {
+        C0652v8[] c0652v8Arr = this.b;
+        if (c0652v8Arr != null && c0652v8Arr.length > 0) {
             int i = 0;
             while (true) {
-                C0651v8[] c0651v8Arr2 = this.b;
-                if (i >= c0651v8Arr2.length) {
+                C0652v8[] c0652v8Arr2 = this.b;
+                if (i >= c0652v8Arr2.length) {
                     break;
                 }
-                C0651v8 c0651v82 = c0651v8Arr2[i];
-                if (c0651v82 != null) {
-                    computeSerializedSize = CodedOutputByteBufferNano.computeMessageSize(2, c0651v82) + computeSerializedSize;
+                C0652v8 c0652v82 = c0652v8Arr2[i];
+                if (c0652v82 != null) {
+                    computeSerializedSize = CodedOutputByteBufferNano.computeMessageSize(2, c0652v82) + computeSerializedSize;
                 }
                 i++;
             }
@@ -62,23 +59,23 @@ public final class F8 extends MessageNano {
         return computeSerializedSize;
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
+    @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        C0651v8 c0651v8 = this.f546a;
-        if (c0651v8 != null) {
-            codedOutputByteBufferNano.writeMessage(1, c0651v8);
+        C0652v8 c0652v8 = this.f545a;
+        if (c0652v8 != null) {
+            codedOutputByteBufferNano.writeMessage(1, c0652v8);
         }
-        C0651v8[] c0651v8Arr = this.b;
-        if (c0651v8Arr != null && c0651v8Arr.length > 0) {
+        C0652v8[] c0652v8Arr = this.b;
+        if (c0652v8Arr != null && c0652v8Arr.length > 0) {
             int i = 0;
             while (true) {
-                C0651v8[] c0651v8Arr2 = this.b;
-                if (i >= c0651v8Arr2.length) {
+                C0652v8[] c0652v8Arr2 = this.b;
+                if (i >= c0652v8Arr2.length) {
                     break;
                 }
-                C0651v8 c0651v82 = c0651v8Arr2[i];
-                if (c0651v82 != null) {
-                    codedOutputByteBufferNano.writeMessage(2, c0651v82);
+                C0652v8 c0652v82 = c0652v8Arr2[i];
+                if (c0652v82 != null) {
+                    codedOutputByteBufferNano.writeMessage(2, c0652v82);
                 }
                 i++;
             }
@@ -86,42 +83,41 @@ public final class F8 extends MessageNano {
         super.writeTo(codedOutputByteBufferNano);
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
-    /* renamed from: a */
+    @Override
     public final F8 mergeFrom(CodedInputByteBufferNano codedInputByteBufferNano) throws IOException {
         while (true) {
             int readTag = codedInputByteBufferNano.readTag();
             if (readTag == 0) {
                 break;
             } else if (readTag == 10) {
-                if (this.f546a == null) {
-                    this.f546a = new C0651v8();
+                if (this.f545a == null) {
+                    this.f545a = new C0652v8();
                 }
-                codedInputByteBufferNano.readMessage(this.f546a);
+                codedInputByteBufferNano.readMessage(this.f545a);
             } else if (readTag != 18) {
                 if (!WireFormatNano.parseUnknownField(codedInputByteBufferNano, readTag)) {
                     break;
                 }
             } else {
                 int repeatedFieldArrayLength = WireFormatNano.getRepeatedFieldArrayLength(codedInputByteBufferNano, 18);
-                C0651v8[] c0651v8Arr = this.b;
-                int length = c0651v8Arr == null ? 0 : c0651v8Arr.length;
+                C0652v8[] c0652v8Arr = this.b;
+                int length = c0652v8Arr == null ? 0 : c0652v8Arr.length;
                 int i = repeatedFieldArrayLength + length;
-                C0651v8[] c0651v8Arr2 = new C0651v8[i];
+                C0652v8[] c0652v8Arr2 = new C0652v8[i];
                 if (length != 0) {
-                    System.arraycopy(c0651v8Arr, 0, c0651v8Arr2, 0, length);
+                    System.arraycopy(c0652v8Arr, 0, c0652v8Arr2, 0, length);
                 }
                 while (length < i - 1) {
-                    C0651v8 c0651v8 = new C0651v8();
-                    c0651v8Arr2[length] = c0651v8;
-                    codedInputByteBufferNano.readMessage(c0651v8);
+                    C0652v8 c0652v8 = new C0652v8();
+                    c0652v8Arr2[length] = c0652v8;
+                    codedInputByteBufferNano.readMessage(c0652v8);
                     codedInputByteBufferNano.readTag();
                     length++;
                 }
-                C0651v8 c0651v82 = new C0651v8();
-                c0651v8Arr2[length] = c0651v82;
-                codedInputByteBufferNano.readMessage(c0651v82);
-                this.b = c0651v8Arr2;
+                C0652v8 c0652v82 = new C0652v8();
+                c0652v8Arr2[length] = c0652v82;
+                codedInputByteBufferNano.readMessage(c0652v82);
+                this.b = c0652v8Arr2;
             }
         }
         return this;

@@ -5,20 +5,16 @@ import kotlin.Metadata;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.FunctionAdapter;
 import kotlin.jvm.internal.Intrinsics;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: FocusProperties.kt */
 @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class FocusPropertiesKt$sam$androidx_compose_ui_focus_FocusPropertiesScope$0 implements FocusPropertiesScope, FunctionAdapter {
-    private final /* synthetic */ Function1 function;
+final class FocusPropertiesKt$sam$androidx_compose_ui_focus_FocusPropertiesScope$0 implements FocusPropertiesScope, FunctionAdapter {
+    private final Function1 function;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public FocusPropertiesKt$sam$androidx_compose_ui_focus_FocusPropertiesScope$0(Function1 function1) {
+    FocusPropertiesKt$sam$androidx_compose_ui_focus_FocusPropertiesScope$0(Function1 function1) {
         this.function = function1;
     }
 
-    @Override // androidx.compose.ui.focus.FocusPropertiesScope
-    public final /* synthetic */ void apply(FocusProperties focusProperties) {
+    @Override
+    public final void apply(FocusProperties focusProperties) {
         this.function.invoke(focusProperties);
     }
 
@@ -29,7 +25,7 @@ public final class FocusPropertiesKt$sam$androidx_compose_ui_focus_FocusProperti
         return false;
     }
 
-    @Override // kotlin.jvm.internal.FunctionAdapter
+    @Override
     public final Function<?> getFunctionDelegate() {
         return this.function;
     }

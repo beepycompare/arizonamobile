@@ -10,7 +10,6 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.cars.R;
-/* loaded from: classes6.dex */
 public final class CarsCircleItemBinding implements ViewBinding {
     public final ConstraintLayout carsCircleItem;
     public final ImageView icon;
@@ -30,7 +29,7 @@ public final class CarsCircleItemBinding implements ViewBinding {
         this.progress = progressBar;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

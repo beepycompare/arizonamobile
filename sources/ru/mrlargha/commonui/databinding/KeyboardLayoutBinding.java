@@ -12,7 +12,6 @@ import androidx.viewbinding.ViewBindings;
 import com.arizona.common.ui.KeyboardButton;
 import com.google.android.material.textfield.TextInputEditText;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class KeyboardLayoutBinding implements ViewBinding {
     public final LinearLayout bindersBtnContainer;
     public final LinearLayout bindersBtnsContainer;
@@ -78,7 +77,7 @@ public final class KeyboardLayoutBinding implements ViewBinding {
         this.workBinderButtonKey = workBinderButtonKey;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

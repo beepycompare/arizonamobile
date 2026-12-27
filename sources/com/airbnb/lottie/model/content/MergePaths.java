@@ -8,13 +8,11 @@ import com.airbnb.lottie.animation.content.MergePathsContent;
 import com.airbnb.lottie.model.layer.BaseLayer;
 import com.airbnb.lottie.utils.Logger;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* loaded from: classes3.dex */
 public class MergePaths implements ContentModel {
     private final boolean hidden;
     private final MergePathsMode mode;
     private final String name;
 
-    /* loaded from: classes3.dex */
     public enum MergePathsMode {
         MERGE,
         ADD,
@@ -60,7 +58,7 @@ public class MergePaths implements ContentModel {
         return this.hidden;
     }
 
-    @Override // com.airbnb.lottie.model.content.ContentModel
+    @Override
     public Content toContent(LottieDrawable lottieDrawable, LottieComposition lottieComposition, BaseLayer baseLayer) {
         if (!lottieDrawable.isFeatureFlagEnabled(LottieFeatureFlag.MergePathsApi19)) {
             Logger.warning("Animation contains merge paths but they are disabled.");

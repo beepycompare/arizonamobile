@@ -12,11 +12,9 @@ import kotlin.coroutines.Continuation;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function4;
-/* compiled from: TransformGestureDetector.kt */
 @Metadata(d1 = {"\u0000>\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0007\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\u001a~\u0010\u0000\u001a\u00020\u0001*\u00020\u00022\b\b\u0002\u0010\u0003\u001a\u00020\u00042`\u0010\u0005\u001a\\\u0012\u0013\u0012\u00110\u0007¢\u0006\f\b\b\u0012\b\b\t\u0012\u0004\b\b(\n\u0012\u0013\u0012\u00110\u0007¢\u0006\f\b\b\u0012\b\b\t\u0012\u0004\b\b(\u000b\u0012\u0013\u0012\u00110\f¢\u0006\f\b\b\u0012\b\b\t\u0012\u0004\b\b(\r\u0012\u0013\u0012\u00110\f¢\u0006\f\b\b\u0012\b\b\t\u0012\u0004\b\b(\u000e\u0012\u0004\u0012\u00020\u00010\u0006H\u0086@¢\u0006\u0002\u0010\u000f\u001a\n\u0010\u0010\u001a\u00020\f*\u00020\u0011\u001a\u0013\u0010\u0012\u001a\u00020\f*\u00020\u0007H\u0002¢\u0006\u0004\b\u0013\u0010\u0014\u001a\n\u0010\u0015\u001a\u00020\f*\u00020\u0011\u001a\u000f\u0010\u0016\u001a\u00020\u0007*\u00020\u0011¢\u0006\u0002\u0010\u0017\u001a\u0014\u0010\u0018\u001a\u00020\f*\u00020\u00112\b\b\u0002\u0010\u0019\u001a\u00020\u0004\u001a\u0019\u0010\u001a\u001a\u00020\u0007*\u00020\u00112\b\b\u0002\u0010\u0019\u001a\u00020\u0004¢\u0006\u0002\u0010\u001b\u001a/\u0010\u001a\u001a\u00020\u0007*\u00020\u00112\b\b\u0002\u0010\u0019\u001a\u00020\u00042\u0012\u0010\u001c\u001a\u000e\u0012\u0004\u0012\u00020\u001e\u0012\u0004\u0012\u00020\u00040\u001dH\u0000¢\u0006\u0002\u0010\u001f¨\u0006 "}, d2 = {"detectTransformGestures", "", "Landroidx/compose/ui/input/pointer/PointerInputScope;", "panZoomLock", "", "onGesture", "Lkotlin/Function4;", "Landroidx/compose/ui/geometry/Offset;", "Lkotlin/ParameterName;", "name", "centroid", "pan", "", "zoom", Key.ROTATION, "(Landroidx/compose/ui/input/pointer/PointerInputScope;ZLkotlin/jvm/functions/Function4;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "calculateRotation", "Landroidx/compose/ui/input/pointer/PointerEvent;", "angle", "angle-k-4lQ0M", "(J)F", "calculateZoom", "calculatePan", "(Landroidx/compose/ui/input/pointer/PointerEvent;)J", "calculateCentroidSize", "useCurrent", "calculateCentroid", "(Landroidx/compose/ui/input/pointer/PointerEvent;Z)J", "pointerInputChangeMatcher", "Lkotlin/Function1;", "Landroidx/compose/ui/input/pointer/PointerInputChange;", "(Landroidx/compose/ui/input/pointer/PointerEvent;ZLkotlin/jvm/functions/Function1;)J", "foundation"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class TransformGestureDetectorKt {
-    public static /* synthetic */ Object detectTransformGestures$default(PointerInputScope pointerInputScope, boolean z, Function4 function4, Continuation continuation, int i, Object obj) {
+    public static Object detectTransformGestures$default(PointerInputScope pointerInputScope, boolean z, Function4 function4, Continuation continuation, int i, Object obj) {
         if ((i & 1) != 0) {
             z = false;
         }
@@ -94,7 +92,7 @@ public final class TransformGestureDetectorKt {
         return Offset.m5107minusMKHz9U(calculateCentroid, calculateCentroid(pointerEvent, false));
     }
 
-    public static /* synthetic */ float calculateCentroidSize$default(PointerEvent pointerEvent, boolean z, int i, Object obj) {
+    public static float calculateCentroidSize$default(PointerEvent pointerEvent, boolean z, int i, Object obj) {
         if ((i & 1) != 0) {
             z = true;
         }
@@ -120,7 +118,7 @@ public final class TransformGestureDetectorKt {
         return f / i;
     }
 
-    public static /* synthetic */ long calculateCentroid$default(PointerEvent pointerEvent, boolean z, int i, Object obj) {
+    public static long calculateCentroid$default(PointerEvent pointerEvent, boolean z, int i, Object obj) {
         if ((i & 1) != 0) {
             z = true;
         }
@@ -128,20 +126,19 @@ public final class TransformGestureDetectorKt {
     }
 
     public static final long calculateCentroid(PointerEvent pointerEvent, boolean z) {
-        return calculateCentroid(pointerEvent, z, new Function1() { // from class: androidx.compose.foundation.gestures.TransformGestureDetectorKt$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        return calculateCentroid(pointerEvent, z, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return Boolean.valueOf(TransformGestureDetectorKt.calculateCentroid$lambda$0((PointerInputChange) obj));
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean calculateCentroid$lambda$0(PointerInputChange pointerInputChange) {
+    static final boolean calculateCentroid$lambda$0(PointerInputChange pointerInputChange) {
         return pointerInputChange.getPressed() && pointerInputChange.getPreviousPressed();
     }
 
-    public static /* synthetic */ long calculateCentroid$default(PointerEvent pointerEvent, boolean z, Function1 function1, int i, Object obj) {
+    public static long calculateCentroid$default(PointerEvent pointerEvent, boolean z, Function1 function1, int i, Object obj) {
         if ((i & 1) != 0) {
             z = true;
         }
@@ -166,7 +163,6 @@ public final class TransformGestureDetectorKt {
         return Offset.m5098divtuRUvjQ(m5119getZeroF1C5BW0, i);
     }
 
-    /* renamed from: angle-k-4lQ0M  reason: not valid java name */
     private static final float m646anglek4lQ0M(long j) {
         int i = (int) (j >> 32);
         if (Float.intBitsToFloat(i) == 0.0f && Float.intBitsToFloat((int) (j & 4294967295L)) == 0.0f) {

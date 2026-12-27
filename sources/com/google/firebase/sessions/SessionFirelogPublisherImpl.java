@@ -4,27 +4,17 @@ import android.util.Log;
 import com.google.firebase.FirebaseApp;
 import com.google.firebase.annotations.concurrent.Background;
 import com.google.firebase.installations.FirebaseInstallationsApi;
-import com.google.firebase.sessions.api.FirebaseSessionsDependencies;
-import com.google.firebase.sessions.api.SessionSubscriber;
 import com.google.firebase.sessions.settings.SessionsSettings;
-import java.util.Collection;
-import java.util.Map;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 import kotlin.Metadata;
-import kotlin.ResultKt;
-import kotlin.coroutines.Continuation;
 import kotlin.coroutines.CoroutineContext;
-import kotlin.coroutines.intrinsics.IntrinsicsKt;
-import kotlin.coroutines.jvm.internal.Boxing;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlinx.coroutines.BuildersKt__Builders_commonKt;
 import kotlinx.coroutines.CoroutineScopeKt;
-/* compiled from: SessionFirelogPublisher.kt */
 @Singleton
 @Metadata(d1 = {"\u0000F\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0004\b\u0001\u0018\u0000 \u00192\u00020\u0001:\u0001\u0019B3\b\u0007\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\u0006\u0010\b\u001a\u00020\t\u0012\b\b\u0001\u0010\n\u001a\u00020\u000b¢\u0006\u0004\b\f\u0010\rJ\u0010\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\u0011H\u0016J\u0010\u0010\u0012\u001a\u00020\u000f2\u0006\u0010\u0013\u001a\u00020\u0014H\u0002J\u000e\u0010\u0015\u001a\u00020\u0016H\u0082@¢\u0006\u0002\u0010\u0017J\b\u0010\u0018\u001a\u00020\u0016H\u0002R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u001a"}, d2 = {"Lcom/google/firebase/sessions/SessionFirelogPublisherImpl;", "Lcom/google/firebase/sessions/SessionFirelogPublisher;", "firebaseApp", "Lcom/google/firebase/FirebaseApp;", "firebaseInstallations", "Lcom/google/firebase/installations/FirebaseInstallationsApi;", "sessionSettings", "Lcom/google/firebase/sessions/settings/SessionsSettings;", "eventGDTLogger", "Lcom/google/firebase/sessions/EventGDTLoggerInterface;", "backgroundDispatcher", "Lkotlin/coroutines/CoroutineContext;", "<init>", "(Lcom/google/firebase/FirebaseApp;Lcom/google/firebase/installations/FirebaseInstallationsApi;Lcom/google/firebase/sessions/settings/SessionsSettings;Lcom/google/firebase/sessions/EventGDTLoggerInterface;Lkotlin/coroutines/CoroutineContext;)V", "mayLogSession", "", "sessionDetails", "Lcom/google/firebase/sessions/SessionDetails;", "attemptLoggingSessionEvent", "sessionEvent", "Lcom/google/firebase/sessions/SessionEvent;", "shouldLogSession", "", "(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "shouldCollectEvents", "Companion", "com.google.firebase-firebase-sessions"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class SessionFirelogPublisherImpl implements SessionFirelogPublisher {
     public static final Companion Companion = new Companion(null);
     private static final double randomValueForSampling = Math.random();
@@ -48,13 +38,12 @@ public final class SessionFirelogPublisherImpl implements SessionFirelogPublishe
         this.backgroundDispatcher = backgroundDispatcher;
     }
 
-    @Override // com.google.firebase.sessions.SessionFirelogPublisher
+    @Override
     public void mayLogSession(SessionDetails sessionDetails) {
         Intrinsics.checkNotNullParameter(sessionDetails, "sessionDetails");
         BuildersKt__Builders_commonKt.launch$default(CoroutineScopeKt.CoroutineScope(this.backgroundDispatcher), null, null, new SessionFirelogPublisherImpl$mayLogSession$1(this, sessionDetails, null), 3, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void attemptLoggingSessionEvent(SessionEvent sessionEvent) {
         try {
             this.eventGDTLogger.log(sessionEvent);
@@ -64,92 +53,116 @@ public final class SessionFirelogPublisherImpl implements SessionFirelogPublishe
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* JADX WARN: Code restructure failed: missing block: B:17:0x0047, code lost:
-        if (r8 == r1) goto L39;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:30:0x007e, code lost:
-        if (r8.updateSettings(r0) == r1) goto L39;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:31:0x0080, code lost:
-        return r1;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0028  */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x003c  */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x006a  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final Object shouldLogSession(Continuation<? super Boolean> continuation) {
-        SessionFirelogPublisherImpl$shouldLogSession$1 sessionFirelogPublisherImpl$shouldLogSession$1;
-        int i;
-        Collection<SessionSubscriber> values;
-        if (continuation instanceof SessionFirelogPublisherImpl$shouldLogSession$1) {
-            sessionFirelogPublisherImpl$shouldLogSession$1 = (SessionFirelogPublisherImpl$shouldLogSession$1) continuation;
-            if ((sessionFirelogPublisherImpl$shouldLogSession$1.label & Integer.MIN_VALUE) != 0) {
-                sessionFirelogPublisherImpl$shouldLogSession$1.label -= Integer.MIN_VALUE;
-                Object obj = sessionFirelogPublisherImpl$shouldLogSession$1.result;
-                Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                i = sessionFirelogPublisherImpl$shouldLogSession$1.label;
-                if (i != 0) {
-                    ResultKt.throwOnFailure(obj);
-                    FirebaseSessionsDependencies firebaseSessionsDependencies = FirebaseSessionsDependencies.INSTANCE;
-                    sessionFirelogPublisherImpl$shouldLogSession$1.label = 1;
-                    obj = firebaseSessionsDependencies.getRegisteredSubscribers$com_google_firebase_firebase_sessions(sessionFirelogPublisherImpl$shouldLogSession$1);
-                } else if (i != 1) {
-                    if (i == 2) {
-                        ResultKt.throwOnFailure(obj);
-                        if (!this.sessionSettings.getSessionsEnabled()) {
-                            Log.d(FirebaseSessions.TAG, "Sessions SDK disabled through settings API. Events will not be sent.");
-                            return Boxing.boxBoolean(false);
-                        } else if (!shouldCollectEvents()) {
-                            Log.d(FirebaseSessions.TAG, "Sessions SDK has dropped this session due to sampling.");
-                            return Boxing.boxBoolean(false);
-                        } else {
-                            return Boxing.boxBoolean(true);
-                        }
-                    }
-                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                } else {
-                    ResultKt.throwOnFailure(obj);
-                }
-                values = ((Map) obj).values();
-                if ((values instanceof Collection) || !values.isEmpty()) {
-                    for (SessionSubscriber sessionSubscriber : values) {
-                        if (sessionSubscriber.isDataCollectionEnabled()) {
-                            SessionsSettings sessionsSettings = this.sessionSettings;
-                            sessionFirelogPublisherImpl$shouldLogSession$1.label = 2;
-                        }
-                    }
-                }
-                Log.d(FirebaseSessions.TAG, "Sessions SDK disabled through data collection. Events will not be sent.");
-                return Boxing.boxBoolean(false);
-            }
-        }
-        sessionFirelogPublisherImpl$shouldLogSession$1 = new SessionFirelogPublisherImpl$shouldLogSession$1(this, continuation);
-        Object obj2 = sessionFirelogPublisherImpl$shouldLogSession$1.result;
-        Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i = sessionFirelogPublisherImpl$shouldLogSession$1.label;
-        if (i != 0) {
-        }
-        values = ((Map) obj2).values();
-        if (values instanceof Collection) {
-        }
-        while (r8.hasNext()) {
-        }
-        Log.d(FirebaseSessions.TAG, "Sessions SDK disabled through data collection. Events will not be sent.");
-        return Boxing.boxBoolean(false);
+    public final java.lang.Object shouldLogSession(kotlin.coroutines.Continuation<? super java.lang.Boolean> r8) {
+        /*
+            r7 = this;
+            boolean r0 = r8 instanceof com.google.firebase.sessions.SessionFirelogPublisherImpl$shouldLogSession$1
+            if (r0 == 0) goto L14
+            r0 = r8
+            com.google.firebase.sessions.SessionFirelogPublisherImpl$shouldLogSession$1 r0 = (com.google.firebase.sessions.SessionFirelogPublisherImpl$shouldLogSession$1) r0
+            int r1 = r0.label
+            r2 = -2147483648(0xffffffff80000000, float:-0.0)
+            r1 = r1 & r2
+            if (r1 == 0) goto L14
+            int r8 = r0.label
+            int r8 = r8 - r2
+            r0.label = r8
+            goto L19
+        L14:
+            com.google.firebase.sessions.SessionFirelogPublisherImpl$shouldLogSession$1 r0 = new com.google.firebase.sessions.SessionFirelogPublisherImpl$shouldLogSession$1
+            r0.<init>(r7, r8)
+        L19:
+            java.lang.Object r8 = r0.result
+            java.lang.Object r1 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            int r2 = r0.label
+            r3 = 2
+            r4 = 0
+            java.lang.String r5 = "FirebaseSessions"
+            r6 = 1
+            if (r2 == 0) goto L3c
+            if (r2 == r6) goto L38
+            if (r2 != r3) goto L30
+            kotlin.ResultKt.throwOnFailure(r8)
+            goto L81
+        L30:
+            java.lang.IllegalStateException r7 = new java.lang.IllegalStateException
+            java.lang.String r8 = "call to 'resume' before 'invoke' with coroutine"
+            r7.<init>(r8)
+            throw r7
+        L38:
+            kotlin.ResultKt.throwOnFailure(r8)
+            goto L4a
+        L3c:
+            kotlin.ResultKt.throwOnFailure(r8)
+            com.google.firebase.sessions.api.FirebaseSessionsDependencies r8 = com.google.firebase.sessions.api.FirebaseSessionsDependencies.INSTANCE
+            r0.label = r6
+            java.lang.Object r8 = r8.getRegisteredSubscribers$com_google_firebase_firebase_sessions(r0)
+            if (r8 != r1) goto L4a
+            goto L80
+        L4a:
+            java.util.Map r8 = (java.util.Map) r8
+            java.util.Collection r8 = r8.values()
+            java.lang.Iterable r8 = (java.lang.Iterable) r8
+            boolean r2 = r8 instanceof java.util.Collection
+            if (r2 == 0) goto L60
+            r2 = r8
+            java.util.Collection r2 = (java.util.Collection) r2
+            boolean r2 = r2.isEmpty()
+            if (r2 == 0) goto L60
+            goto La8
+        L60:
+            java.util.Iterator r8 = r8.iterator()
+        L64:
+            boolean r2 = r8.hasNext()
+            if (r2 == 0) goto La8
+            java.lang.Object r2 = r8.next()
+            com.google.firebase.sessions.api.SessionSubscriber r2 = (com.google.firebase.sessions.api.SessionSubscriber) r2
+            boolean r2 = r2.isDataCollectionEnabled()
+            if (r2 == 0) goto L64
+            com.google.firebase.sessions.settings.SessionsSettings r8 = r7.sessionSettings
+            r0.label = r3
+            java.lang.Object r8 = r8.updateSettings(r0)
+            if (r8 != r1) goto L81
+        L80:
+            return r1
+        L81:
+            com.google.firebase.sessions.settings.SessionsSettings r8 = r7.sessionSettings
+            boolean r8 = r8.getSessionsEnabled()
+            if (r8 != 0) goto L93
+            java.lang.String r7 = "Sessions SDK disabled through settings API. Events will not be sent."
+            android.util.Log.d(r5, r7)
+            java.lang.Boolean r7 = kotlin.coroutines.jvm.internal.Boxing.boxBoolean(r4)
+            return r7
+        L93:
+            boolean r7 = r7.shouldCollectEvents()
+            if (r7 != 0) goto La3
+            java.lang.String r7 = "Sessions SDK has dropped this session due to sampling."
+            android.util.Log.d(r5, r7)
+            java.lang.Boolean r7 = kotlin.coroutines.jvm.internal.Boxing.boxBoolean(r4)
+            return r7
+        La3:
+            java.lang.Boolean r7 = kotlin.coroutines.jvm.internal.Boxing.boxBoolean(r6)
+            return r7
+        La8:
+            java.lang.String r7 = "Sessions SDK disabled through data collection. Events will not be sent."
+            android.util.Log.d(r5, r7)
+            java.lang.Boolean r7 = kotlin.coroutines.jvm.internal.Boxing.boxBoolean(r4)
+            return r7
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.firebase.sessions.SessionFirelogPublisherImpl.shouldLogSession(kotlin.coroutines.Continuation):java.lang.Object");
     }
 
     private final boolean shouldCollectEvents() {
         return randomValueForSampling <= this.sessionSettings.getSamplingRate();
     }
 
-    /* compiled from: SessionFirelogPublisher.kt */
     @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u0006\n\u0000\b\u0080\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0006"}, d2 = {"Lcom/google/firebase/sessions/SessionFirelogPublisherImpl$Companion;", "", "<init>", "()V", "randomValueForSampling", "", "com.google.firebase-firebase-sessions"}, k = 1, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

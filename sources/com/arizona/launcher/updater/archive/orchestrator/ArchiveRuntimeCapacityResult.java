@@ -4,20 +4,16 @@ import com.arizona.launcher.UpdateServiceContract;
 import kotlin.Metadata;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: ArchiveDownloadAheadPolicy.kt */
 @Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\t\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\bp\u0018\u00002\u00020\u0001:\u0003\u0006\u0007\bR\u0014\u0010\u0002\u001a\u0004\u0018\u00010\u0003X¦\u0004¢\u0006\u0006\u001a\u0004\b\u0004\u0010\u0005\u0082\u0001\u0003\t\n\u000b¨\u0006\fÀ\u0006\u0003"}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveRuntimeCapacityResult;", "", "requiredFreeSpaceBytes", "", "getRequiredFreeSpaceBytes", "()Ljava/lang/Long;", "Sufficient", "Insufficient", "Unavailable", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveRuntimeCapacityResult$Insufficient;", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveRuntimeCapacityResult$Sufficient;", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveRuntimeCapacityResult$Unavailable;", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public interface ArchiveRuntimeCapacityResult {
     Long getRequiredFreeSpaceBytes();
 
-    /* compiled from: ArchiveDownloadAheadPolicy.kt */
     @Metadata(d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\u0007\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0087\b\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\t\u0010\b\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\t\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\u0014\u0010\n\u001a\u00020\u000b2\b\u0010\f\u001a\u0004\u0018\u00010\rHÖ\u0083\u0004J\n\u0010\u000e\u001a\u00020\u000fHÖ\u0081\u0004J\n\u0010\u0010\u001a\u00020\u0011HÖ\u0081\u0004R\u0014\u0010\u0002\u001a\u00020\u0003X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007Ê\u0001\f\b\u0013\u0012\b\b\u0014\u0012\u0004\b\u0003\u0010\u0002¨\u0006\u0012"}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveRuntimeCapacityResult$Sufficient;", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveRuntimeCapacityResult;", "requiredFreeSpaceBytes", "", "<init>", "(J)V", "getRequiredFreeSpaceBytes", "()Ljava/lang/Long;", "component1", "copy", "equals", "", "other", "", "hashCode", "", "toString", "", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class Sufficient implements ArchiveRuntimeCapacityResult {
         public static final int $stable = 0;
         private final long requiredFreeSpaceBytes;
 
-        public static /* synthetic */ Sufficient copy$default(Sufficient sufficient, long j, int i, Object obj) {
+        public static Sufficient copy$default(Sufficient sufficient, long j, int i, Object obj) {
             if ((i & 1) != 0) {
                 j = sufficient.requiredFreeSpaceBytes;
             }
@@ -51,21 +47,19 @@ public interface ArchiveRuntimeCapacityResult {
             this.requiredFreeSpaceBytes = j;
         }
 
-        @Override // com.arizona.launcher.updater.archive.orchestrator.ArchiveRuntimeCapacityResult
+        @Override
         public Long getRequiredFreeSpaceBytes() {
             return Long.valueOf(this.requiredFreeSpaceBytes);
         }
     }
 
-    /* compiled from: ArchiveDownloadAheadPolicy.kt */
     @Metadata(d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\u000b\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0087\b\u0018\u00002\u00020\u0001B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003¢\u0006\u0004\b\u0005\u0010\u0006J\t\u0010\u000b\u001a\u00020\u0003HÆ\u0003J\t\u0010\f\u001a\u00020\u0003HÆ\u0003J\u001d\u0010\r\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u0003HÆ\u0001J\u0014\u0010\u000e\u001a\u00020\u000f2\b\u0010\u0010\u001a\u0004\u0018\u00010\u0011HÖ\u0083\u0004J\n\u0010\u0012\u001a\u00020\u0013HÖ\u0081\u0004J\n\u0010\u0014\u001a\u00020\u0015HÖ\u0081\u0004R\u0014\u0010\u0002\u001a\u00020\u0003X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nÊ\u0001\f\b\u0017\u0012\b\b\u0018\u0012\u0004\b\u0003\u0010\u0002¨\u0006\u0016"}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveRuntimeCapacityResult$Insufficient;", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveRuntimeCapacityResult;", "requiredFreeSpaceBytes", "", "availableBytes", "<init>", "(JJ)V", "getRequiredFreeSpaceBytes", "()Ljava/lang/Long;", "getAvailableBytes", "()J", "component1", "component2", "copy", "equals", "", "other", "", "hashCode", "", "toString", "", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class Insufficient implements ArchiveRuntimeCapacityResult {
         public static final int $stable = 0;
         private final long availableBytes;
         private final long requiredFreeSpaceBytes;
 
-        public static /* synthetic */ Insufficient copy$default(Insufficient insufficient, long j, long j2, int i, Object obj) {
+        public static Insufficient copy$default(Insufficient insufficient, long j, long j2, int i, Object obj) {
             if ((i & 1) != 0) {
                 j = insufficient.requiredFreeSpaceBytes;
             }
@@ -112,7 +106,7 @@ public interface ArchiveRuntimeCapacityResult {
             this.availableBytes = j2;
         }
 
-        @Override // com.arizona.launcher.updater.archive.orchestrator.ArchiveRuntimeCapacityResult
+        @Override
         public Long getRequiredFreeSpaceBytes() {
             return Long.valueOf(this.requiredFreeSpaceBytes);
         }
@@ -122,9 +116,7 @@ public interface ArchiveRuntimeCapacityResult {
         }
     }
 
-    /* compiled from: ArchiveDownloadAheadPolicy.kt */
     @Metadata(d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\t\n\u0002\b\f\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\b\u0087\b\u0018\u00002\u00020\u0001B\u001f\u0012\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u0003\u0012\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u000b\u0010\r\u001a\u0004\u0018\u00010\u0003HÆ\u0003J\u0010\u0010\u000e\u001a\u0004\u0018\u00010\u0005HÆ\u0003¢\u0006\u0002\u0010\u000bJ&\u0010\u000f\u001a\u00020\u00002\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u00032\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005HÆ\u0001¢\u0006\u0002\u0010\u0010J\u0014\u0010\u0011\u001a\u00020\u00122\b\u0010\u0013\u001a\u0004\u0018\u00010\u0014HÖ\u0083\u0004J\n\u0010\u0015\u001a\u00020\u0016HÖ\u0081\u0004J\n\u0010\u0017\u001a\u00020\u0003HÖ\u0081\u0004R\u0013\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u0018\u0010\u0004\u001a\u0004\u0018\u00010\u0005X\u0096\u0004¢\u0006\n\n\u0002\u0010\f\u001a\u0004\b\n\u0010\u000bÊ\u0001\f\b\u0019\u0012\b\b\u001a\u0012\u0004\b\u0003\u0010\u0002¨\u0006\u0018"}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveRuntimeCapacityResult$Unavailable;", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveRuntimeCapacityResult;", UpdateServiceContract.BundleKey.DETAIL, "", "requiredFreeSpaceBytes", "", "<init>", "(Ljava/lang/String;Ljava/lang/Long;)V", "getDetail", "()Ljava/lang/String;", "getRequiredFreeSpaceBytes", "()Ljava/lang/Long;", "Ljava/lang/Long;", "component1", "component2", "copy", "(Ljava/lang/String;Ljava/lang/Long;)Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveRuntimeCapacityResult$Unavailable;", "equals", "", "other", "", "hashCode", "", "toString", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class Unavailable implements ArchiveRuntimeCapacityResult {
         public static final int $stable = 0;
         private final String detail;
@@ -134,7 +126,7 @@ public interface ArchiveRuntimeCapacityResult {
             this(null, null, 3, null);
         }
 
-        public static /* synthetic */ Unavailable copy$default(Unavailable unavailable, String str, Long l, int i, Object obj) {
+        public static Unavailable copy$default(Unavailable unavailable, String str, Long l, int i, Object obj) {
             if ((i & 1) != 0) {
                 str = unavailable.detail;
             }
@@ -184,7 +176,7 @@ public interface ArchiveRuntimeCapacityResult {
             this.requiredFreeSpaceBytes = l;
         }
 
-        public /* synthetic */ Unavailable(String str, Long l, int i, DefaultConstructorMarker defaultConstructorMarker) {
+        public Unavailable(String str, Long l, int i, DefaultConstructorMarker defaultConstructorMarker) {
             this((i & 1) != 0 ? null : str, (i & 2) != 0 ? null : l);
         }
 
@@ -192,7 +184,7 @@ public interface ArchiveRuntimeCapacityResult {
             return this.detail;
         }
 
-        @Override // com.arizona.launcher.updater.archive.orchestrator.ArchiveRuntimeCapacityResult
+        @Override
         public Long getRequiredFreeSpaceBytes() {
             return this.requiredFreeSpaceBytes;
         }

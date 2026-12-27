@@ -14,12 +14,10 @@ import java.util.List;
 import java.util.SortedSet;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public abstract class FluentIterable<E> implements Iterable<E> {
     private final Optional<Iterable<E>> iterableDelegate;
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public FluentIterable() {
+    protected FluentIterable() {
         this.iterableDelegate = Optional.absent();
     }
 
@@ -35,8 +33,8 @@ public abstract class FluentIterable<E> implements Iterable<E> {
         if (iterable instanceof FluentIterable) {
             return (FluentIterable) iterable;
         }
-        return new FluentIterable<E>(iterable) { // from class: com.google.common.collect.FluentIterable.1
-            @Override // java.lang.Iterable
+        return new FluentIterable<E>(iterable) {
+            @Override
             public Iterator<E> iterator() {
                 return iterable.iterator();
             }
@@ -71,8 +69,8 @@ public abstract class FluentIterable<E> implements Iterable<E> {
 
     public static <T> FluentIterable<T> concat(final Iterable<? extends Iterable<? extends T>> inputs) {
         Preconditions.checkNotNull(inputs);
-        return new FluentIterable<T>() { // from class: com.google.common.collect.FluentIterable.2
-            @Override // java.lang.Iterable
+        return new FluentIterable<T>() {
+            @Override
             public Iterator<T> iterator() {
                 return Iterators.concat(Iterators.transform(inputs.iterator(), new FluentIterable$2$$ExternalSyntheticLambda0()));
             }
@@ -83,11 +81,11 @@ public abstract class FluentIterable<E> implements Iterable<E> {
         for (Iterable<? extends T> iterable : inputs) {
             Preconditions.checkNotNull(iterable);
         }
-        return new FluentIterable<T>() { // from class: com.google.common.collect.FluentIterable.3
-            @Override // java.lang.Iterable
+        return new FluentIterable<T>() {
+            @Override
             public Iterator<T> iterator() {
-                return Iterators.concat(new AbstractIndexedListIterator<Iterator<? extends T>>(inputs.length) { // from class: com.google.common.collect.FluentIterable.3.1
-                    @Override // com.google.common.collect.AbstractIndexedListIterator
+                return Iterators.concat(new AbstractIndexedListIterator<Iterator<? extends T>>(inputs.length) {
+                    @Override
                     public Iterator<? extends T> get(int i) {
                         return inputs[i].iterator();
                     }
@@ -152,7 +150,6 @@ public abstract class FluentIterable<E> implements Iterable<E> {
         return from(Iterables.transform(getDelegate(), function));
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public <T> FluentIterable<T> transformAndConcat(Function<? super E, ? extends Iterable<? extends T>> function) {
         return concat(transform(function));
     }
@@ -255,13 +252,12 @@ public abstract class FluentIterable<E> implements Iterable<E> {
         return (E) Iterables.get(getDelegate(), position);
     }
 
-    /* loaded from: classes4.dex */
     private static class FromIterableFunction<E> implements Function<Iterable<E>, FluentIterable<E>> {
         private FromIterableFunction() {
         }
 
-        @Override // com.google.common.base.Function
-        public /* bridge */ /* synthetic */ Object apply(Object fromObject) {
+        @Override
+        public Object apply(Object fromObject) {
             return apply((Iterable) ((Iterable) fromObject));
         }
 

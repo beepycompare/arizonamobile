@@ -9,7 +9,6 @@ import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.PriorityBlockingQueue;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
-/* loaded from: classes5.dex */
 public final class TrampolineScheduler extends Scheduler {
     private static final TrampolineScheduler INSTANCE = new TrampolineScheduler();
 
@@ -17,7 +16,7 @@ public final class TrampolineScheduler extends Scheduler {
         return INSTANCE;
     }
 
-    @Override // io.reactivex.Scheduler
+    @Override
     public Scheduler.Worker createWorker() {
         return new TrampolineWorker();
     }
@@ -25,13 +24,13 @@ public final class TrampolineScheduler extends Scheduler {
     TrampolineScheduler() {
     }
 
-    @Override // io.reactivex.Scheduler
+    @Override
     public Disposable scheduleDirect(Runnable runnable) {
         RxJavaPlugins.onSchedule(runnable).run();
         return EmptyDisposable.INSTANCE;
     }
 
-    @Override // io.reactivex.Scheduler
+    @Override
     public Disposable scheduleDirect(Runnable runnable, long j, TimeUnit timeUnit) {
         try {
             timeUnit.sleep(j);
@@ -43,7 +42,6 @@ public final class TrampolineScheduler extends Scheduler {
         return EmptyDisposable.INSTANCE;
     }
 
-    /* loaded from: classes5.dex */
     static final class TrampolineWorker extends Scheduler.Worker implements Disposable {
         volatile boolean disposed;
         final PriorityBlockingQueue<TimedRunnable> queue = new PriorityBlockingQueue<>();
@@ -53,12 +51,12 @@ public final class TrampolineScheduler extends Scheduler {
         TrampolineWorker() {
         }
 
-        @Override // io.reactivex.Scheduler.Worker
+        @Override
         public Disposable schedule(Runnable runnable) {
             return enqueue(runnable, now(TimeUnit.MILLISECONDS));
         }
 
-        @Override // io.reactivex.Scheduler.Worker
+        @Override
         public Disposable schedule(Runnable runnable, long j, TimeUnit timeUnit) {
             long now = now(TimeUnit.MILLISECONDS) + timeUnit.toMillis(j);
             return enqueue(new SleepingRunnable(runnable, this, now), now);
@@ -95,26 +93,24 @@ public final class TrampolineScheduler extends Scheduler {
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.disposed = true;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.disposed;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* loaded from: classes5.dex */
-        public final class AppendToQueueTask implements Runnable {
+        final class AppendToQueueTask implements Runnable {
             final TimedRunnable timedRunnable;
 
             AppendToQueueTask(TimedRunnable timedRunnable) {
                 this.timedRunnable = timedRunnable;
             }
 
-            @Override // java.lang.Runnable
+            @Override
             public void run() {
                 this.timedRunnable.disposed = true;
                 TrampolineWorker.this.queue.remove(this.timedRunnable);
@@ -122,9 +118,7 @@ public final class TrampolineScheduler extends Scheduler {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class TimedRunnable implements Comparable<TimedRunnable> {
+    static final class TimedRunnable implements Comparable<TimedRunnable> {
         final int count;
         volatile boolean disposed;
         final long execTime;
@@ -136,14 +130,13 @@ public final class TrampolineScheduler extends Scheduler {
             this.count = i;
         }
 
-        @Override // java.lang.Comparable
+        @Override
         public int compareTo(TimedRunnable timedRunnable) {
             int compare = ObjectHelper.compare(this.execTime, timedRunnable.execTime);
             return compare == 0 ? ObjectHelper.compare(this.count, timedRunnable.count) : compare;
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class SleepingRunnable implements Runnable {
         private final long execTime;
         private final Runnable run;
@@ -155,7 +148,7 @@ public final class TrampolineScheduler extends Scheduler {
             this.execTime = j;
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             if (this.worker.disposed) {
                 return;

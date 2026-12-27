@@ -4,14 +4,12 @@ import androidx.lifecycle.SavedStateHandle;
 import dagger.Module;
 import dagger.Provides;
 @Module
-/* loaded from: classes5.dex */
 abstract class ActivitySavedStateHandleModule {
     ActivitySavedStateHandleModule() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
     @Provides
-    public static SavedStateHandle provideSavedStateHandle(SavedStateHandleHolder savedStateHandleHolder) {
+    static SavedStateHandle provideSavedStateHandle(SavedStateHandleHolder savedStateHandleHolder) {
         return savedStateHandleHolder.getSavedStateHandle();
     }
 }

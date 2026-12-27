@@ -40,9 +40,7 @@ import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.StringsKt;
-/* compiled from: CoreTextFieldSemanticsModifier.kt */
 @Metadata(d1 = {"\u0000T\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b(\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0000\b\u0001\u0018\u00002\u00020\u00012\u00020\u0002BW\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\u0006\u0010\u0005\u001a\u00020\u0006\u0012\u0006\u0010\u0007\u001a\u00020\b\u0012\u0006\u0010\t\u001a\u00020\n\u0012\u0006\u0010\u000b\u001a\u00020\n\u0012\u0006\u0010\f\u001a\u00020\n\u0012\u0006\u0010\r\u001a\u00020\u000e\u0012\u0006\u0010\u000f\u001a\u00020\u0010\u0012\u0006\u0010\u0011\u001a\u00020\u0012\u0012\u0006\u0010\u0013\u001a\u00020\u0014¢\u0006\u0004\b\u0015\u0010\u0016J\f\u0010<\u001a\u00020=*\u00020>H\u0016JV\u0010?\u001a\u00020=2\u0006\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u00062\u0006\u0010\u0007\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\n2\u0006\u0010\f\u001a\u00020\n2\u0006\u0010\r\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u00102\u0006\u0010\u0011\u001a\u00020\u00122\u0006\u0010\u0013\u001a\u00020\u0014J(\u0010@\u001a\u00020=2\u0006\u0010\u0007\u001a\u00020\b2\u0006\u0010A\u001a\u00020B2\u0006\u0010\t\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\nH\u0002R\u001a\u0010\u0003\u001a\u00020\u0004X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0017\u0010\u0018\"\u0004\b\u0019\u0010\u001aR\u001a\u0010\u0005\u001a\u00020\u0006X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u001b\u0010\u001c\"\u0004\b\u001d\u0010\u001eR\u001a\u0010\u0007\u001a\u00020\bX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u001f\u0010 \"\u0004\b!\u0010\"R\u001a\u0010\t\u001a\u00020\nX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b#\u0010$\"\u0004\b%\u0010&R\u001a\u0010\u000b\u001a\u00020\nX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b'\u0010$\"\u0004\b(\u0010&R\u001a\u0010\f\u001a\u00020\nX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\f\u0010$\"\u0004\b)\u0010&R\u001a\u0010\r\u001a\u00020\u000eX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b*\u0010+\"\u0004\b,\u0010-R\u001a\u0010\u000f\u001a\u00020\u0010X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b.\u0010/\"\u0004\b0\u00101R\u001a\u0010\u0011\u001a\u00020\u0012X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b2\u00103\"\u0004\b4\u00105R\u001a\u0010\u0013\u001a\u00020\u0014X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b6\u00107\"\u0004\b8\u00109R\u0014\u0010:\u001a\u00020\n8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b;\u0010$¨\u0006C"}, d2 = {"Landroidx/compose/foundation/text/input/internal/CoreTextFieldSemanticsModifierNode;", "Landroidx/compose/ui/node/DelegatingNode;", "Landroidx/compose/ui/node/SemanticsModifierNode;", "transformedText", "Landroidx/compose/ui/text/input/TransformedText;", "value", "Landroidx/compose/ui/text/input/TextFieldValue;", RemoteConfigConstants.ResponseFieldKey.STATE, "Landroidx/compose/foundation/text/LegacyTextFieldState;", "readOnly", "", "enabled", "isPassword", "offsetMapping", "Landroidx/compose/ui/text/input/OffsetMapping;", "manager", "Landroidx/compose/foundation/text/selection/TextFieldSelectionManager;", "imeOptions", "Landroidx/compose/ui/text/input/ImeOptions;", "focusRequester", "Landroidx/compose/ui/focus/FocusRequester;", "<init>", "(Landroidx/compose/ui/text/input/TransformedText;Landroidx/compose/ui/text/input/TextFieldValue;Landroidx/compose/foundation/text/LegacyTextFieldState;ZZZLandroidx/compose/ui/text/input/OffsetMapping;Landroidx/compose/foundation/text/selection/TextFieldSelectionManager;Landroidx/compose/ui/text/input/ImeOptions;Landroidx/compose/ui/focus/FocusRequester;)V", "getTransformedText", "()Landroidx/compose/ui/text/input/TransformedText;", "setTransformedText", "(Landroidx/compose/ui/text/input/TransformedText;)V", "getValue", "()Landroidx/compose/ui/text/input/TextFieldValue;", "setValue", "(Landroidx/compose/ui/text/input/TextFieldValue;)V", "getState", "()Landroidx/compose/foundation/text/LegacyTextFieldState;", "setState", "(Landroidx/compose/foundation/text/LegacyTextFieldState;)V", "getReadOnly", "()Z", "setReadOnly", "(Z)V", "getEnabled", "setEnabled", "setPassword", "getOffsetMapping", "()Landroidx/compose/ui/text/input/OffsetMapping;", "setOffsetMapping", "(Landroidx/compose/ui/text/input/OffsetMapping;)V", "getManager", "()Landroidx/compose/foundation/text/selection/TextFieldSelectionManager;", "setManager", "(Landroidx/compose/foundation/text/selection/TextFieldSelectionManager;)V", "getImeOptions", "()Landroidx/compose/ui/text/input/ImeOptions;", "setImeOptions", "(Landroidx/compose/ui/text/input/ImeOptions;)V", "getFocusRequester", "()Landroidx/compose/ui/focus/FocusRequester;", "setFocusRequester", "(Landroidx/compose/ui/focus/FocusRequester;)V", "shouldMergeDescendantSemantics", "getShouldMergeDescendantSemantics", "applySemantics", "", "Landroidx/compose/ui/semantics/SemanticsPropertyReceiver;", "updateNodeSemantics", "handleTextUpdateFromSemantics", "text", "", "foundation"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class CoreTextFieldSemanticsModifierNode extends DelegatingNode implements SemanticsModifierNode {
     public static final int $stable = 8;
     private boolean enabled;
@@ -56,7 +54,7 @@ public final class CoreTextFieldSemanticsModifierNode extends DelegatingNode imp
     private TransformedText transformedText;
     private TextFieldValue value;
 
-    @Override // androidx.compose.ui.node.SemanticsModifierNode
+    @Override
     public boolean getShouldMergeDescendantSemantics() {
         return true;
     }
@@ -72,8 +70,8 @@ public final class CoreTextFieldSemanticsModifierNode extends DelegatingNode imp
         this.manager = textFieldSelectionManager;
         this.imeOptions = imeOptions;
         this.focusRequester = focusRequester;
-        textFieldSelectionManager.setRequestAutofillAction$foundation(new Function0() { // from class: androidx.compose.foundation.text.input.internal.CoreTextFieldSemanticsModifierNode$$ExternalSyntheticLambda4
-            @Override // kotlin.jvm.functions.Function0
+        textFieldSelectionManager.setRequestAutofillAction$foundation(new Function0() {
+            @Override
             public final Object invoke() {
                 return CoreTextFieldSemanticsModifierNode._init_$lambda$0(CoreTextFieldSemanticsModifierNode.this);
             }
@@ -160,13 +158,12 @@ public final class CoreTextFieldSemanticsModifierNode extends DelegatingNode imp
         this.focusRequester = focusRequester;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit _init_$lambda$0(CoreTextFieldSemanticsModifierNode coreTextFieldSemanticsModifierNode) {
+    static final Unit _init_$lambda$0(CoreTextFieldSemanticsModifierNode coreTextFieldSemanticsModifierNode) {
         DelegatableNodeKt.requestAutofill(coreTextFieldSemanticsModifierNode);
         return Unit.INSTANCE;
     }
 
-    @Override // androidx.compose.ui.node.SemanticsModifierNode
+    @Override
     public void applySemantics(final SemanticsPropertyReceiver semanticsPropertyReceiver) {
         SemanticsPropertiesKt.setInputText(semanticsPropertyReceiver, this.value.getAnnotatedString());
         SemanticsPropertiesKt.setEditableText(semanticsPropertyReceiver, this.transformedText.getText());
@@ -176,8 +173,8 @@ public final class CoreTextFieldSemanticsModifierNode extends DelegatingNode imp
         if (createFromText != null) {
             SemanticsPropertiesKt.setFillableData(semanticsPropertyReceiver, createFromText);
         }
-        SemanticsPropertiesKt.onFillData$default(semanticsPropertyReceiver, null, new Function1() { // from class: androidx.compose.foundation.text.input.internal.CoreTextFieldSemanticsModifierNode$$ExternalSyntheticLambda5
-            @Override // kotlin.jvm.functions.Function1
+        SemanticsPropertiesKt.onFillData$default(semanticsPropertyReceiver, null, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return Boolean.valueOf(CoreTextFieldSemanticsModifierNode.applySemantics$lambda$1(CoreTextFieldSemanticsModifierNode.this, (FillableData) obj));
             }
@@ -198,60 +195,60 @@ public final class CoreTextFieldSemanticsModifierNode extends DelegatingNode imp
         }
         boolean z = this.enabled && !this.readOnly;
         SemanticsPropertiesKt.setEditable(semanticsPropertyReceiver, z);
-        SemanticsPropertiesKt.getTextLayoutResult$default(semanticsPropertyReceiver, null, new Function1() { // from class: androidx.compose.foundation.text.input.internal.CoreTextFieldSemanticsModifierNode$$ExternalSyntheticLambda7
-            @Override // kotlin.jvm.functions.Function1
+        SemanticsPropertiesKt.getTextLayoutResult$default(semanticsPropertyReceiver, null, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return Boolean.valueOf(CoreTextFieldSemanticsModifierNode.applySemantics$lambda$2(CoreTextFieldSemanticsModifierNode.this, (List) obj));
             }
         }, 1, null);
         if (z) {
-            SemanticsPropertiesKt.setText$default(semanticsPropertyReceiver, null, new Function1() { // from class: androidx.compose.foundation.text.input.internal.CoreTextFieldSemanticsModifierNode$$ExternalSyntheticLambda8
-                @Override // kotlin.jvm.functions.Function1
+            SemanticsPropertiesKt.setText$default(semanticsPropertyReceiver, null, new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return Boolean.valueOf(CoreTextFieldSemanticsModifierNode.applySemantics$lambda$3(CoreTextFieldSemanticsModifierNode.this, (AnnotatedString) obj));
                 }
             }, 1, null);
-            SemanticsPropertiesKt.insertTextAtCursor$default(semanticsPropertyReceiver, null, new Function1() { // from class: androidx.compose.foundation.text.input.internal.CoreTextFieldSemanticsModifierNode$$ExternalSyntheticLambda9
-                @Override // kotlin.jvm.functions.Function1
+            SemanticsPropertiesKt.insertTextAtCursor$default(semanticsPropertyReceiver, null, new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return Boolean.valueOf(CoreTextFieldSemanticsModifierNode.applySemantics$lambda$4(CoreTextFieldSemanticsModifierNode.this, semanticsPropertyReceiver, (AnnotatedString) obj));
                 }
             }, 1, null);
         }
-        SemanticsPropertiesKt.setSelection$default(semanticsPropertyReceiver, null, new Function3() { // from class: androidx.compose.foundation.text.input.internal.CoreTextFieldSemanticsModifierNode$$ExternalSyntheticLambda10
-            @Override // kotlin.jvm.functions.Function3
+        SemanticsPropertiesKt.setSelection$default(semanticsPropertyReceiver, null, new Function3() {
+            @Override
             public final Object invoke(Object obj, Object obj2, Object obj3) {
                 return Boolean.valueOf(CoreTextFieldSemanticsModifierNode.applySemantics$lambda$5(CoreTextFieldSemanticsModifierNode.this, ((Integer) obj).intValue(), ((Integer) obj2).intValue(), ((Boolean) obj3).booleanValue()));
             }
         }, 1, null);
-        SemanticsPropertiesKt.m7394onImeAction9UiTYpY$default(semanticsPropertyReceiver, this.imeOptions.m7805getImeActioneUduSuo(), null, new Function0() { // from class: androidx.compose.foundation.text.input.internal.CoreTextFieldSemanticsModifierNode$$ExternalSyntheticLambda11
-            @Override // kotlin.jvm.functions.Function0
+        SemanticsPropertiesKt.m7394onImeAction9UiTYpY$default(semanticsPropertyReceiver, this.imeOptions.m7805getImeActioneUduSuo(), null, new Function0() {
+            @Override
             public final Object invoke() {
                 return Boolean.valueOf(CoreTextFieldSemanticsModifierNode.applySemantics$lambda$6(CoreTextFieldSemanticsModifierNode.this));
             }
         }, 2, null);
-        SemanticsPropertiesKt.onClick$default(semanticsPropertyReceiver, null, new Function0() { // from class: androidx.compose.foundation.text.input.internal.CoreTextFieldSemanticsModifierNode$$ExternalSyntheticLambda12
-            @Override // kotlin.jvm.functions.Function0
+        SemanticsPropertiesKt.onClick$default(semanticsPropertyReceiver, null, new Function0() {
+            @Override
             public final Object invoke() {
                 return Boolean.valueOf(CoreTextFieldSemanticsModifierNode.applySemantics$lambda$7(CoreTextFieldSemanticsModifierNode.this));
             }
         }, 1, null);
-        SemanticsPropertiesKt.onLongClick$default(semanticsPropertyReceiver, null, new Function0() { // from class: androidx.compose.foundation.text.input.internal.CoreTextFieldSemanticsModifierNode$$ExternalSyntheticLambda1
-            @Override // kotlin.jvm.functions.Function0
+        SemanticsPropertiesKt.onLongClick$default(semanticsPropertyReceiver, null, new Function0() {
+            @Override
             public final Object invoke() {
                 return Boolean.valueOf(CoreTextFieldSemanticsModifierNode.applySemantics$lambda$8(CoreTextFieldSemanticsModifierNode.this));
             }
         }, 1, null);
         if (!TextRange.m7602getCollapsedimpl(this.value.m7858getSelectiond9O1mEE()) && !this.isPassword) {
-            SemanticsPropertiesKt.copyText$default(semanticsPropertyReceiver, null, new Function0() { // from class: androidx.compose.foundation.text.input.internal.CoreTextFieldSemanticsModifierNode$$ExternalSyntheticLambda2
-                @Override // kotlin.jvm.functions.Function0
+            SemanticsPropertiesKt.copyText$default(semanticsPropertyReceiver, null, new Function0() {
+                @Override
                 public final Object invoke() {
                     return Boolean.valueOf(CoreTextFieldSemanticsModifierNode.applySemantics$lambda$9(CoreTextFieldSemanticsModifierNode.this));
                 }
             }, 1, null);
             if (this.enabled && !this.readOnly) {
-                SemanticsPropertiesKt.cutText$default(semanticsPropertyReceiver, null, new Function0() { // from class: androidx.compose.foundation.text.input.internal.CoreTextFieldSemanticsModifierNode$$ExternalSyntheticLambda3
-                    @Override // kotlin.jvm.functions.Function0
+                SemanticsPropertiesKt.cutText$default(semanticsPropertyReceiver, null, new Function0() {
+                    @Override
                     public final Object invoke() {
                         return Boolean.valueOf(CoreTextFieldSemanticsModifierNode.applySemantics$lambda$10(CoreTextFieldSemanticsModifierNode.this));
                     }
@@ -261,16 +258,15 @@ public final class CoreTextFieldSemanticsModifierNode extends DelegatingNode imp
         if (!this.enabled || this.readOnly) {
             return;
         }
-        SemanticsPropertiesKt.pasteText$default(semanticsPropertyReceiver, null, new Function0() { // from class: androidx.compose.foundation.text.input.internal.CoreTextFieldSemanticsModifierNode$$ExternalSyntheticLambda6
-            @Override // kotlin.jvm.functions.Function0
+        SemanticsPropertiesKt.pasteText$default(semanticsPropertyReceiver, null, new Function0() {
+            @Override
             public final Object invoke() {
                 return Boolean.valueOf(CoreTextFieldSemanticsModifierNode.applySemantics$lambda$11(CoreTextFieldSemanticsModifierNode.this));
             }
         }, 1, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean applySemantics$lambda$1(CoreTextFieldSemanticsModifierNode coreTextFieldSemanticsModifierNode, FillableData fillableData) {
+    static final boolean applySemantics$lambda$1(CoreTextFieldSemanticsModifierNode coreTextFieldSemanticsModifierNode, FillableData fillableData) {
         coreTextFieldSemanticsModifierNode.state.setJustAutofilled(true);
         coreTextFieldSemanticsModifierNode.state.setAutofillHighlightOn(true);
         LegacyTextFieldState legacyTextFieldState = coreTextFieldSemanticsModifierNode.state;
@@ -280,8 +276,7 @@ public final class CoreTextFieldSemanticsModifierNode extends DelegatingNode imp
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean applySemantics$lambda$2(CoreTextFieldSemanticsModifierNode coreTextFieldSemanticsModifierNode, List list) {
+    static final boolean applySemantics$lambda$2(CoreTextFieldSemanticsModifierNode coreTextFieldSemanticsModifierNode, List list) {
         if (coreTextFieldSemanticsModifierNode.state.getLayoutResult() != null) {
             TextLayoutResultProxy layoutResult = coreTextFieldSemanticsModifierNode.state.getLayoutResult();
             Intrinsics.checkNotNull(layoutResult);
@@ -291,14 +286,12 @@ public final class CoreTextFieldSemanticsModifierNode extends DelegatingNode imp
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean applySemantics$lambda$3(CoreTextFieldSemanticsModifierNode coreTextFieldSemanticsModifierNode, AnnotatedString annotatedString) {
+    static final boolean applySemantics$lambda$3(CoreTextFieldSemanticsModifierNode coreTextFieldSemanticsModifierNode, AnnotatedString annotatedString) {
         coreTextFieldSemanticsModifierNode.handleTextUpdateFromSemantics(coreTextFieldSemanticsModifierNode.state, annotatedString.getText(), coreTextFieldSemanticsModifierNode.readOnly, coreTextFieldSemanticsModifierNode.enabled);
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean applySemantics$lambda$4(CoreTextFieldSemanticsModifierNode coreTextFieldSemanticsModifierNode, SemanticsPropertyReceiver semanticsPropertyReceiver, AnnotatedString annotatedString) {
+    static final boolean applySemantics$lambda$4(CoreTextFieldSemanticsModifierNode coreTextFieldSemanticsModifierNode, SemanticsPropertyReceiver semanticsPropertyReceiver, AnnotatedString annotatedString) {
         if (coreTextFieldSemanticsModifierNode.readOnly || !coreTextFieldSemanticsModifierNode.enabled) {
             return false;
         }
@@ -311,8 +304,7 @@ public final class CoreTextFieldSemanticsModifierNode extends DelegatingNode imp
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean applySemantics$lambda$5(CoreTextFieldSemanticsModifierNode coreTextFieldSemanticsModifierNode, int i, int i2, boolean z) {
+    static final boolean applySemantics$lambda$5(CoreTextFieldSemanticsModifierNode coreTextFieldSemanticsModifierNode, int i, int i2, boolean z) {
         if (!z) {
             i = coreTextFieldSemanticsModifierNode.offsetMapping.transformedToOriginal(i);
         }
@@ -338,38 +330,32 @@ public final class CoreTextFieldSemanticsModifierNode extends DelegatingNode imp
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean applySemantics$lambda$6(CoreTextFieldSemanticsModifierNode coreTextFieldSemanticsModifierNode) {
+    static final boolean applySemantics$lambda$6(CoreTextFieldSemanticsModifierNode coreTextFieldSemanticsModifierNode) {
         coreTextFieldSemanticsModifierNode.state.getOnImeActionPerformed().invoke(ImeAction.m7773boximpl(coreTextFieldSemanticsModifierNode.imeOptions.m7805getImeActioneUduSuo()));
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean applySemantics$lambda$7(CoreTextFieldSemanticsModifierNode coreTextFieldSemanticsModifierNode) {
+    static final boolean applySemantics$lambda$7(CoreTextFieldSemanticsModifierNode coreTextFieldSemanticsModifierNode) {
         CoreTextFieldKt.requestFocusAndShowKeyboardIfNeeded(coreTextFieldSemanticsModifierNode.state, coreTextFieldSemanticsModifierNode.focusRequester, !coreTextFieldSemanticsModifierNode.readOnly);
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean applySemantics$lambda$8(CoreTextFieldSemanticsModifierNode coreTextFieldSemanticsModifierNode) {
+    static final boolean applySemantics$lambda$8(CoreTextFieldSemanticsModifierNode coreTextFieldSemanticsModifierNode) {
         TextFieldSelectionManager.enterSelectionMode$foundation$default(coreTextFieldSemanticsModifierNode.manager, false, 1, null);
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean applySemantics$lambda$9(CoreTextFieldSemanticsModifierNode coreTextFieldSemanticsModifierNode) {
+    static final boolean applySemantics$lambda$9(CoreTextFieldSemanticsModifierNode coreTextFieldSemanticsModifierNode) {
         TextFieldSelectionManager.copy$foundation$default(coreTextFieldSemanticsModifierNode.manager, false, 1, null);
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean applySemantics$lambda$10(CoreTextFieldSemanticsModifierNode coreTextFieldSemanticsModifierNode) {
+    static final boolean applySemantics$lambda$10(CoreTextFieldSemanticsModifierNode coreTextFieldSemanticsModifierNode) {
         coreTextFieldSemanticsModifierNode.manager.cut$foundation();
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean applySemantics$lambda$11(CoreTextFieldSemanticsModifierNode coreTextFieldSemanticsModifierNode) {
+    static final boolean applySemantics$lambda$11(CoreTextFieldSemanticsModifierNode coreTextFieldSemanticsModifierNode) {
         coreTextFieldSemanticsModifierNode.manager.paste$foundation();
         return true;
     }
@@ -399,16 +385,15 @@ public final class CoreTextFieldSemanticsModifierNode extends DelegatingNode imp
         if (Intrinsics.areEqual(textFieldSelectionManager, textFieldSelectionManager2)) {
             return;
         }
-        textFieldSelectionManager.setRequestAutofillAction$foundation(new Function0() { // from class: androidx.compose.foundation.text.input.internal.CoreTextFieldSemanticsModifierNode$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function0
+        textFieldSelectionManager.setRequestAutofillAction$foundation(new Function0() {
+            @Override
             public final Object invoke() {
                 return CoreTextFieldSemanticsModifierNode.updateNodeSemantics$lambda$0(CoreTextFieldSemanticsModifierNode.this);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit updateNodeSemantics$lambda$0(CoreTextFieldSemanticsModifierNode coreTextFieldSemanticsModifierNode) {
+    static final Unit updateNodeSemantics$lambda$0(CoreTextFieldSemanticsModifierNode coreTextFieldSemanticsModifierNode) {
         DelegatableNodeKt.requestAutofill(coreTextFieldSemanticsModifierNode);
         return Unit.INSTANCE;
     }

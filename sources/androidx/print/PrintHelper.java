@@ -26,7 +26,6 @@ import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
-/* loaded from: classes3.dex */
 public final class PrintHelper {
     public static final int COLOR_MODE_COLOR = 2;
     public static final int COLOR_MODE_MONOCHROME = 1;
@@ -45,7 +44,6 @@ public final class PrintHelper {
     int mColorMode = 2;
     int mOrientation = 1;
 
-    /* loaded from: classes3.dex */
     public interface OnPrintFinishCallback {
         void onFinish();
     }
@@ -104,9 +102,7 @@ public final class PrintHelper {
         printManager.print(str, new PrintBitmapAdapter(str, this.mScaleMode, bitmap, onPrintFinishCallback), new PrintAttributes.Builder().setMediaSize(mediaSize).setColorMode(this.mColorMode).build());
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public class PrintBitmapAdapter extends PrintDocumentAdapter {
+    private class PrintBitmapAdapter extends PrintDocumentAdapter {
         private PrintAttributes mAttributes;
         private final Bitmap mBitmap;
         private final OnPrintFinishCallback mCallback;
@@ -120,18 +116,18 @@ public final class PrintHelper {
             this.mCallback = onPrintFinishCallback;
         }
 
-        @Override // android.print.PrintDocumentAdapter
+        @Override
         public void onLayout(PrintAttributes printAttributes, PrintAttributes printAttributes2, CancellationSignal cancellationSignal, PrintDocumentAdapter.LayoutResultCallback layoutResultCallback, Bundle bundle) {
             this.mAttributes = printAttributes2;
             layoutResultCallback.onLayoutFinished(new PrintDocumentInfo.Builder(this.mJobName).setContentType(1).setPageCount(1).build(), true ^ printAttributes2.equals(printAttributes));
         }
 
-        @Override // android.print.PrintDocumentAdapter
+        @Override
         public void onWrite(PageRange[] pageRangeArr, ParcelFileDescriptor parcelFileDescriptor, CancellationSignal cancellationSignal, PrintDocumentAdapter.WriteResultCallback writeResultCallback) {
             PrintHelper.this.writeBitmap(this.mAttributes, this.mFittingMode, this.mBitmap, parcelFileDescriptor, cancellationSignal, writeResultCallback);
         }
 
-        @Override // android.print.PrintDocumentAdapter
+        @Override
         public void onFinish() {
             OnPrintFinishCallback onPrintFinishCallback = this.mCallback;
             if (onPrintFinishCallback != null) {
@@ -158,9 +154,7 @@ public final class PrintHelper {
         printManager.print(str, printUriAdapter, builder.build());
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public class PrintUriAdapter extends PrintDocumentAdapter {
+    private class PrintUriAdapter extends PrintDocumentAdapter {
         PrintAttributes mAttributes;
         Bitmap mBitmap = null;
         final OnPrintFinishCallback mCallback;
@@ -176,8 +170,7 @@ public final class PrintHelper {
             this.mFittingMode = i;
         }
 
-        /* JADX WARN: Type inference failed for: r0v3, types: [androidx.print.PrintHelper$PrintUriAdapter$1] */
-        @Override // android.print.PrintDocumentAdapter
+        @Override
         public void onLayout(final PrintAttributes printAttributes, final PrintAttributes printAttributes2, final CancellationSignal cancellationSignal, final PrintDocumentAdapter.LayoutResultCallback layoutResultCallback, Bundle bundle) {
             synchronized (this) {
                 try {
@@ -199,11 +192,11 @@ public final class PrintHelper {
             } else if (this.mBitmap != null) {
                 layoutResultCallback.onLayoutFinished(new PrintDocumentInfo.Builder(this.mJobName).setContentType(1).setPageCount(1).build(), true ^ printAttributes2.equals(printAttributes));
             } else {
-                this.mLoadBitmap = new AsyncTask<Uri, Boolean, Bitmap>() { // from class: androidx.print.PrintHelper.PrintUriAdapter.1
-                    @Override // android.os.AsyncTask
+                this.mLoadBitmap = new AsyncTask<Uri, Boolean, Bitmap>() {
+                    @Override
                     protected void onPreExecute() {
-                        cancellationSignal.setOnCancelListener(new CancellationSignal.OnCancelListener() { // from class: androidx.print.PrintHelper.PrintUriAdapter.1.1
-                            @Override // android.os.CancellationSignal.OnCancelListener
+                        cancellationSignal.setOnCancelListener(new CancellationSignal.OnCancelListener() {
+                            @Override
                             public void onCancel() {
                                 PrintUriAdapter.this.cancelLoad();
                                 cancel(false);
@@ -211,8 +204,7 @@ public final class PrintHelper {
                         });
                     }
 
-                    /* JADX INFO: Access modifiers changed from: protected */
-                    @Override // android.os.AsyncTask
+                    @Override
                     public Bitmap doInBackground(Uri... uriArr) {
                         try {
                             return PrintHelper.this.loadConstrainedBitmap(PrintUriAdapter.this.mImageFile);
@@ -221,43 +213,84 @@ public final class PrintHelper {
                         }
                     }
 
-                    /* JADX INFO: Access modifiers changed from: protected */
-                    /* JADX WARN: Removed duplicated region for block: B:22:0x004f  */
-                    /* JADX WARN: Removed duplicated region for block: B:23:0x0074  */
-                    @Override // android.os.AsyncTask
+                    @Override
                     /*
                         Code decompiled incorrectly, please refer to instructions dump.
+                        To view partially-correct add '--show-bad-code' argument
                     */
-                    public void onPostExecute(Bitmap bitmap) {
-                        Bitmap bitmap2;
-                        PrintAttributes.MediaSize mediaSize;
-                        super.onPostExecute((AnonymousClass1) bitmap);
-                        if (bitmap != null && (!PrintHelper.PRINT_ACTIVITY_RESPECTS_ORIENTATION || PrintHelper.this.mOrientation == 0)) {
-                            synchronized (this) {
-                                mediaSize = PrintUriAdapter.this.mAttributes.getMediaSize();
-                            }
-                            if (mediaSize != null && mediaSize.isPortrait() != PrintHelper.isPortrait(bitmap)) {
-                                Matrix matrix = new Matrix();
-                                matrix.postRotate(90.0f);
-                                bitmap2 = Bitmap.createBitmap(bitmap, 0, 0, bitmap.getWidth(), bitmap.getHeight(), matrix, true);
-                                PrintUriAdapter.this.mBitmap = bitmap2;
-                                if (bitmap2 == null) {
-                                    layoutResultCallback.onLayoutFinished(new PrintDocumentInfo.Builder(PrintUriAdapter.this.mJobName).setContentType(1).setPageCount(1).build(), true ^ printAttributes2.equals(printAttributes));
-                                } else {
-                                    layoutResultCallback.onLayoutFailed(null);
-                                }
-                                PrintUriAdapter.this.mLoadBitmap = null;
-                            }
-                        }
-                        bitmap2 = bitmap;
-                        PrintUriAdapter.this.mBitmap = bitmap2;
-                        if (bitmap2 == null) {
-                        }
-                        PrintUriAdapter.this.mLoadBitmap = null;
+                    public void onPostExecute(android.graphics.Bitmap r10) {
+                        /*
+                            r9 = this;
+                            super.onPostExecute(r10)
+                            if (r10 == 0) goto L46
+                            boolean r0 = androidx.print.PrintHelper.PRINT_ACTIVITY_RESPECTS_ORIENTATION
+                            if (r0 == 0) goto L11
+                            androidx.print.PrintHelper$PrintUriAdapter r0 = androidx.print.PrintHelper.PrintUriAdapter.this
+                            androidx.print.PrintHelper r0 = androidx.print.PrintHelper.this
+                            int r0 = r0.mOrientation
+                            if (r0 != 0) goto L46
+                        L11:
+                            monitor-enter(r9)
+                            androidx.print.PrintHelper$PrintUriAdapter r0 = androidx.print.PrintHelper.PrintUriAdapter.this     // Catch: java.lang.Throwable -> L42
+                            android.print.PrintAttributes r0 = r0.mAttributes     // Catch: java.lang.Throwable -> L42
+                            android.print.PrintAttributes$MediaSize r0 = r0.getMediaSize()     // Catch: java.lang.Throwable -> L42
+                            monitor-exit(r9)     // Catch: java.lang.Throwable -> L42
+                            if (r0 == 0) goto L46
+                            boolean r0 = r0.isPortrait()
+                            boolean r1 = androidx.print.PrintHelper.isPortrait(r10)
+                            if (r0 == r1) goto L46
+                            android.graphics.Matrix r7 = new android.graphics.Matrix
+                            r7.<init>()
+                            r0 = 1119092736(0x42b40000, float:90.0)
+                            r7.postRotate(r0)
+                            int r5 = r10.getWidth()
+                            int r6 = r10.getHeight()
+                            r8 = 1
+                            r3 = 0
+                            r4 = 0
+                            r2 = r10
+                            android.graphics.Bitmap r10 = android.graphics.Bitmap.createBitmap(r2, r3, r4, r5, r6, r7, r8)
+                            goto L48
+                        L42:
+                            r0 = move-exception
+                            r10 = r0
+                            monitor-exit(r9)     // Catch: java.lang.Throwable -> L42
+                            throw r10
+                        L46:
+                            r2 = r10
+                            r10 = r2
+                        L48:
+                            androidx.print.PrintHelper$PrintUriAdapter r0 = androidx.print.PrintHelper.PrintUriAdapter.this
+                            r0.mBitmap = r10
+                            r0 = 0
+                            if (r10 == 0) goto L74
+                            android.print.PrintDocumentInfo$Builder r10 = new android.print.PrintDocumentInfo$Builder
+                            androidx.print.PrintHelper$PrintUriAdapter r1 = androidx.print.PrintHelper.PrintUriAdapter.this
+                            java.lang.String r1 = r1.mJobName
+                            r10.<init>(r1)
+                            r1 = 1
+                            android.print.PrintDocumentInfo$Builder r10 = r10.setContentType(r1)
+                            android.print.PrintDocumentInfo$Builder r10 = r10.setPageCount(r1)
+                            android.print.PrintDocumentInfo r10 = r10.build()
+                            android.print.PrintAttributes r2 = r3
+                            android.print.PrintAttributes r3 = r4
+                            boolean r2 = r2.equals(r3)
+                            r1 = r1 ^ r2
+                            android.print.PrintDocumentAdapter$LayoutResultCallback r2 = r5
+                            r2.onLayoutFinished(r10, r1)
+                            goto L79
+                        L74:
+                            android.print.PrintDocumentAdapter$LayoutResultCallback r10 = r5
+                            r10.onLayoutFailed(r0)
+                        L79:
+                            androidx.print.PrintHelper$PrintUriAdapter r9 = androidx.print.PrintHelper.PrintUriAdapter.this
+                            r9.mLoadBitmap = r0
+                            return
+                        */
+                        throw new UnsupportedOperationException("Method not decompiled: androidx.print.PrintHelper.PrintUriAdapter.AnonymousClass1.onPostExecute(android.graphics.Bitmap):void");
                     }
 
-                    /* JADX INFO: Access modifiers changed from: protected */
-                    @Override // android.os.AsyncTask
+                    @Override
                     public void onCancelled(Bitmap bitmap) {
                         layoutResultCallback.onLayoutCancelled();
                         PrintUriAdapter.this.mLoadBitmap = null;
@@ -274,7 +307,7 @@ public final class PrintHelper {
             }
         }
 
-        @Override // android.print.PrintDocumentAdapter
+        @Override
         public void onFinish() {
             super.onFinish();
             cancelLoad();
@@ -293,7 +326,7 @@ public final class PrintHelper {
             }
         }
 
-        @Override // android.print.PrintDocumentAdapter
+        @Override
         public void onWrite(PageRange[] pageRangeArr, ParcelFileDescriptor parcelFileDescriptor, CancellationSignal cancellationSignal, PrintDocumentAdapter.WriteResultCallback writeResultCallback) {
             PrintHelper.this.writeBitmap(this.mAttributes, this.mFittingMode, this.mBitmap, parcelFileDescriptor, cancellationSignal, writeResultCallback);
         }
@@ -329,12 +362,10 @@ public final class PrintHelper {
         return matrix;
     }
 
-    /* JADX WARN: Type inference failed for: r2v1, types: [androidx.print.PrintHelper$1] */
     void writeBitmap(final PrintAttributes printAttributes, final int i, final Bitmap bitmap, final ParcelFileDescriptor parcelFileDescriptor, final CancellationSignal cancellationSignal, final PrintDocumentAdapter.WriteResultCallback writeResultCallback) {
         final PrintAttributes build = IS_MIN_MARGINS_HANDLING_CORRECT ? printAttributes : copyAttributes(printAttributes).setMinMargins(new PrintAttributes.Margins(0, 0, 0, 0)).build();
-        new AsyncTask<Void, Void, Throwable>() { // from class: androidx.print.PrintHelper.1
-            /* JADX INFO: Access modifiers changed from: protected */
-            @Override // android.os.AsyncTask
+        new AsyncTask<Void, Void, Throwable>() {
+            @Override
             public Throwable doInBackground(Void... voidArr) {
                 RectF rectF;
                 try {
@@ -396,8 +427,7 @@ public final class PrintHelper {
                 }
             }
 
-            /* JADX INFO: Access modifiers changed from: protected */
-            @Override // android.os.AsyncTask
+            @Override
             public void onPostExecute(Throwable th) {
                 if (cancellationSignal.isCanceled()) {
                     writeResultCallback.onWriteCancelled();

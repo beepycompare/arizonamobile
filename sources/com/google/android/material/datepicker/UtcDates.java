@@ -12,7 +12,6 @@ import java.util.Calendar;
 import java.util.Locale;
 import java.util.TimeZone;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes4.dex */
 class UtcDates {
     static final String UTC = "UTC";
     static AtomicReference<TimeSource> timeSourceRef = new AtomicReference<>();
@@ -37,8 +36,7 @@ class UtcDates {
         return android.icu.util.TimeZone.getTimeZone(UTC);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static Calendar getTodayCalendar() {
+    static Calendar getTodayCalendar() {
         Calendar now = getTimeSource().now();
         now.set(11, 0);
         now.set(12, 0);
@@ -48,8 +46,7 @@ class UtcDates {
         return now;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static Calendar getUtcCalendar() {
+    static Calendar getUtcCalendar() {
         return getUtcCalendarOf(null);
     }
 
@@ -63,16 +60,14 @@ class UtcDates {
         return calendar2;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static Calendar getDayCopy(Calendar calendar) {
+    static Calendar getDayCopy(Calendar calendar) {
         Calendar utcCalendarOf = getUtcCalendarOf(calendar);
         Calendar utcCalendar = getUtcCalendar();
         utcCalendar.set(utcCalendarOf.get(1), utcCalendarOf.get(2), utcCalendarOf.get(5));
         return utcCalendar;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static long canonicalYearMonthDay(long j) {
+    static long canonicalYearMonthDay(long j) {
         Calendar utcCalendar = getUtcCalendar();
         utcCalendar.setTimeInMillis(j);
         return getDayCopy(utcCalendar).getTimeInMillis();
@@ -91,23 +86,20 @@ class UtcDates {
         return dateInstance;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static java.text.DateFormat getNormalizedFormat(java.text.DateFormat dateFormat) {
+    static java.text.DateFormat getNormalizedFormat(java.text.DateFormat dateFormat) {
         java.text.DateFormat dateFormat2 = (java.text.DateFormat) dateFormat.clone();
         dateFormat2.setTimeZone(getTimeZone());
         return dateFormat2;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static SimpleDateFormat getDefaultTextInputFormat() {
+    static SimpleDateFormat getDefaultTextInputFormat() {
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat(getDatePatternAsInputFormat(((SimpleDateFormat) java.text.DateFormat.getDateInstance(3, Locale.getDefault())).toPattern()), Locale.getDefault());
         simpleDateFormat.setTimeZone(getTimeZone());
         simpleDateFormat.setLenient(false);
         return simpleDateFormat;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static String getDefaultTextInputHint(Resources resources, SimpleDateFormat simpleDateFormat) {
+    static String getDefaultTextInputHint(Resources resources, SimpleDateFormat simpleDateFormat) {
         String pattern = simpleDateFormat.toPattern();
         String string = resources.getString(R.string.mtrl_picker_text_input_year_abbr);
         String string2 = resources.getString(R.string.mtrl_picker_text_input_month_abbr);
@@ -118,8 +110,7 @@ class UtcDates {
         return pattern.replace("d", string3).replace("M", string2).replace("y", string);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static SpannableString getVerbatimTextInputHint(String str) {
+    static SpannableString getVerbatimTextInputHint(String str) {
         SpannableString spannableString = new SpannableString(str);
         spannableString.setSpan(new TtsSpan.Builder("android.type.verbatim").build(), 0, spannableString.length(), 33);
         return spannableString;
@@ -139,28 +130,23 @@ class UtcDates {
         return simpleDateFormat;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static DateFormat getYearMonthFormat(Locale locale) {
+    static DateFormat getYearMonthFormat(Locale locale) {
         return getAndroidFormat(DatePickerDefaults.YearMonthSkeleton, locale);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static DateFormat getYearAbbrMonthDayFormat(Locale locale) {
+    static DateFormat getYearAbbrMonthDayFormat(Locale locale) {
         return getAndroidFormat(DatePickerDefaults.YearAbbrMonthDaySkeleton, locale);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static DateFormat getAbbrMonthDayFormat(Locale locale) {
+    static DateFormat getAbbrMonthDayFormat(Locale locale) {
         return getAndroidFormat("MMMd", locale);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static DateFormat getMonthWeekdayDayFormat(Locale locale) {
+    static DateFormat getMonthWeekdayDayFormat(Locale locale) {
         return getAndroidFormat("MMMMEEEEd", locale);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static DateFormat getYearMonthWeekdayDayFormat(Locale locale) {
+    static DateFormat getYearMonthWeekdayDayFormat(Locale locale) {
         return getAndroidFormat(DatePickerDefaults.YearMonthWeekdayDaySkeleton, locale);
     }
 

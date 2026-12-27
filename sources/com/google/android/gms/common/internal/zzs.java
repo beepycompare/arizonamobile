@@ -1,6 +1,4 @@
 package com.google.android.gms.common.internal;
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class zzs {
     private final String zza;
     private final String zzb;
@@ -12,18 +10,15 @@ public final class zzs {
         this.zzc = z2;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final String zza() {
+    final String zza() {
         return this.zza;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final String zzb() {
+    final String zzb() {
         return this.zzb;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final boolean zzc() {
+    final boolean zzc() {
         return this.zzc;
     }
 }

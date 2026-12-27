@@ -8,22 +8,20 @@ import com.google.common.base.Preconditions;
 import com.google.common.util.concurrent.MoreExecutors;
 import java.util.HashSet;
 import java.util.Iterator;
-/* loaded from: classes3.dex */
 public final class LoudnessCodecController {
     private android.media.LoudnessCodecController loudnessCodecController;
     private final HashSet<MediaCodec> mediaCodecs;
     private final LoudnessParameterUpdateListener updateListener;
 
-    /* loaded from: classes3.dex */
     public interface LoudnessParameterUpdateListener {
-        public static final LoudnessParameterUpdateListener DEFAULT = new LoudnessParameterUpdateListener() { // from class: androidx.media3.exoplayer.mediacodec.LoudnessCodecController$LoudnessParameterUpdateListener$$ExternalSyntheticLambda0
-            @Override // androidx.media3.exoplayer.mediacodec.LoudnessCodecController.LoudnessParameterUpdateListener
+        public static final LoudnessParameterUpdateListener DEFAULT = new LoudnessParameterUpdateListener() {
+            @Override
             public final Bundle onLoudnessParameterUpdate(Bundle bundle) {
                 return LoudnessCodecController.LoudnessParameterUpdateListener.lambda$static$0(bundle);
             }
         };
 
-        static /* synthetic */ Bundle lambda$static$0(Bundle bundle) {
+        static Bundle lambda$static$0(Bundle bundle) {
             return bundle;
         }
 
@@ -45,7 +43,7 @@ public final class LoudnessCodecController {
             loudnessCodecController.close();
             this.loudnessCodecController = null;
         }
-        android.media.LoudnessCodecController create = android.media.LoudnessCodecController.create(i, MoreExecutors.directExecutor(), new LoudnessCodecController.OnLoudnessCodecUpdateListener() { // from class: androidx.media3.exoplayer.mediacodec.LoudnessCodecController.1
+        android.media.LoudnessCodecController create = android.media.LoudnessCodecController.create(i, MoreExecutors.directExecutor(), new LoudnessCodecController.OnLoudnessCodecUpdateListener() {
             public Bundle onLoudnessCodecUpdate(MediaCodec mediaCodec, Bundle bundle) {
                 return LoudnessCodecController.this.updateListener.onLoudnessParameterUpdate(bundle);
             }

@@ -8,13 +8,15 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 import okhttp3.ResponseBody;
 import retrofit2.Converter;
-/* loaded from: classes6.dex */
 public final class OptionalConverterFactory extends Converter.Factory {
     public static OptionalConverterFactory create() {
         return new OptionalConverterFactory();
     }
 
-    @Override // retrofit2.Converter.Factory
+    OptionalConverterFactory() {
+    }
+
+    @Override
     @Nullable
     public Converter<ResponseBody, ?> responseBodyConverter(Type type, Annotation[] annotationArr, Retrofit retrofit) {
         if (getRawType(type) != Optional.class) {
@@ -23,7 +25,6 @@ public final class OptionalConverterFactory extends Converter.Factory {
         return new OptionalConverter(retrofit.responseBodyConverter(getParameterUpperBound(0, (ParameterizedType) type), annotationArr));
     }
 
-    /* loaded from: classes6.dex */
     static final class OptionalConverter<T> implements Converter<ResponseBody, Optional<T>> {
         private final Converter<ResponseBody, T> delegate;
 
@@ -31,7 +32,7 @@ public final class OptionalConverterFactory extends Converter.Factory {
             this.delegate = converter;
         }
 
-        @Override // retrofit2.Converter
+        @Override
         public Optional<T> convert(ResponseBody responseBody) throws IOException {
             return Optional.ofNullable(this.delegate.convert(responseBody));
         }

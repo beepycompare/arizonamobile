@@ -8,7 +8,6 @@ import androidx.core.view.GravityCompat;
 import com.google.android.material.R;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
-/* loaded from: classes4.dex */
 public final class MaterialSharedAxis extends MaterialVisibility<VisibilityAnimatorProvider> {
     private static final int DEFAULT_THEMED_DURATION_ATTR = R.attr.motionDurationLong1;
     private static final int DEFAULT_THEMED_EASING_ATTR = R.attr.motionEasingEmphasizedInterpolator;
@@ -19,47 +18,46 @@ public final class MaterialSharedAxis extends MaterialVisibility<VisibilityAnima
     private final boolean forward;
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes4.dex */
     public @interface Axis {
     }
 
-    @Override // com.google.android.material.transition.platform.MaterialVisibility
-    public /* bridge */ /* synthetic */ void addAdditionalAnimatorProvider(VisibilityAnimatorProvider visibilityAnimatorProvider) {
+    @Override
+    public void addAdditionalAnimatorProvider(VisibilityAnimatorProvider visibilityAnimatorProvider) {
         super.addAdditionalAnimatorProvider(visibilityAnimatorProvider);
     }
 
-    @Override // com.google.android.material.transition.platform.MaterialVisibility
-    public /* bridge */ /* synthetic */ void clearAdditionalAnimatorProvider() {
+    @Override
+    public void clearAdditionalAnimatorProvider() {
         super.clearAdditionalAnimatorProvider();
     }
 
-    @Override // com.google.android.material.transition.platform.MaterialVisibility
-    public /* bridge */ /* synthetic */ VisibilityAnimatorProvider getPrimaryAnimatorProvider() {
+    @Override
+    public VisibilityAnimatorProvider getPrimaryAnimatorProvider() {
         return super.getPrimaryAnimatorProvider();
     }
 
-    @Override // com.google.android.material.transition.platform.MaterialVisibility
-    public /* bridge */ /* synthetic */ VisibilityAnimatorProvider getSecondaryAnimatorProvider() {
+    @Override
+    public VisibilityAnimatorProvider getSecondaryAnimatorProvider() {
         return super.getSecondaryAnimatorProvider();
     }
 
-    @Override // com.google.android.material.transition.platform.MaterialVisibility, android.transition.Visibility
-    public /* bridge */ /* synthetic */ Animator onAppear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
+    @Override
+    public Animator onAppear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
         return super.onAppear(viewGroup, view, transitionValues, transitionValues2);
     }
 
-    @Override // com.google.android.material.transition.platform.MaterialVisibility, android.transition.Visibility
-    public /* bridge */ /* synthetic */ Animator onDisappear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
+    @Override
+    public Animator onDisappear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
         return super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
     }
 
-    @Override // com.google.android.material.transition.platform.MaterialVisibility
-    public /* bridge */ /* synthetic */ boolean removeAdditionalAnimatorProvider(VisibilityAnimatorProvider visibilityAnimatorProvider) {
+    @Override
+    public boolean removeAdditionalAnimatorProvider(VisibilityAnimatorProvider visibilityAnimatorProvider) {
         return super.removeAdditionalAnimatorProvider(visibilityAnimatorProvider);
     }
 
-    @Override // com.google.android.material.transition.platform.MaterialVisibility
-    public /* bridge */ /* synthetic */ void setSecondaryAnimatorProvider(VisibilityAnimatorProvider visibilityAnimatorProvider) {
+    @Override
+    public void setSecondaryAnimatorProvider(VisibilityAnimatorProvider visibilityAnimatorProvider) {
         super.setSecondaryAnimatorProvider(visibilityAnimatorProvider);
     }
 
@@ -93,12 +91,12 @@ public final class MaterialSharedAxis extends MaterialVisibility<VisibilityAnima
         return new FadeThroughProvider();
     }
 
-    @Override // com.google.android.material.transition.platform.MaterialVisibility
+    @Override
     int getDurationThemeAttrResId(boolean z) {
         return DEFAULT_THEMED_DURATION_ATTR;
     }
 
-    @Override // com.google.android.material.transition.platform.MaterialVisibility
+    @Override
     int getEasingThemeAttrResId(boolean z) {
         return DEFAULT_THEMED_EASING_ATTR;
     }

@@ -16,33 +16,28 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Ref;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.flow.FlowKt;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: TextFieldCoreModifier.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 1, 0}, xi = 48)
 @DebugMetadata(c = "androidx.compose.foundation.text.input.internal.TextFieldCoreModifierNode$startCursorJob$1", f = "TextFieldCoreModifier.kt", i = {}, l = {592}, m = "invokeSuspend", n = {}, s = {}, v = 1)
-/* loaded from: classes.dex */
-public final class TextFieldCoreModifierNode$startCursorJob$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+final class TextFieldCoreModifierNode$startCursorJob$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
     int label;
-    final /* synthetic */ TextFieldCoreModifierNode this$0;
+    final TextFieldCoreModifierNode this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public TextFieldCoreModifierNode$startCursorJob$1(TextFieldCoreModifierNode textFieldCoreModifierNode, Continuation<? super TextFieldCoreModifierNode$startCursorJob$1> continuation) {
+    TextFieldCoreModifierNode$startCursorJob$1(TextFieldCoreModifierNode textFieldCoreModifierNode, Continuation<? super TextFieldCoreModifierNode$startCursorJob$1> continuation) {
         super(2, continuation);
         this.this$0 = textFieldCoreModifierNode;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         return new TextFieldCoreModifierNode$startCursorJob$1(this.this$0, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
         return ((TextFieldCoreModifierNode$startCursorJob$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;
@@ -52,8 +47,8 @@ public final class TextFieldCoreModifierNode$startCursorJob$1 extends SuspendLam
             intRef.element = 1;
             final TextFieldCoreModifierNode textFieldCoreModifierNode = this.this$0;
             this.label = 1;
-            if (FlowKt.collectLatest(SnapshotStateKt.snapshotFlow(new Function0() { // from class: androidx.compose.foundation.text.input.internal.TextFieldCoreModifierNode$startCursorJob$1$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function0
+            if (FlowKt.collectLatest(SnapshotStateKt.snapshotFlow(new Function0() {
+                @Override
                 public final Object invoke() {
                     return Integer.valueOf(TextFieldCoreModifierNode$startCursorJob$1.invokeSuspend$lambda$0(TextFieldCoreModifierNode.this, intRef));
                 }
@@ -68,8 +63,7 @@ public final class TextFieldCoreModifierNode$startCursorJob$1 extends SuspendLam
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final int invokeSuspend$lambda$0(TextFieldCoreModifierNode textFieldCoreModifierNode, Ref.IntRef intRef) {
+    static final int invokeSuspend$lambda$0(TextFieldCoreModifierNode textFieldCoreModifierNode, Ref.IntRef intRef) {
         TransformedTextFieldState transformedTextFieldState;
         transformedTextFieldState = textFieldCoreModifierNode.textFieldState;
         transformedTextFieldState.getVisualText();
@@ -78,24 +72,19 @@ public final class TextFieldCoreModifierNode$startCursorJob$1 extends SuspendLam
         return i;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* compiled from: TextFieldCoreModifier.kt */
     @Metadata(d1 = {"\u0000\f\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\b\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n"}, d2 = {"<anonymous>", "", "isWindowFocused", ""}, k = 3, mv = {2, 1, 0}, xi = 48)
     @DebugMetadata(c = "androidx.compose.foundation.text.input.internal.TextFieldCoreModifierNode$startCursorJob$1$2", f = "TextFieldCoreModifier.kt", i = {}, l = {594}, m = "invokeSuspend", n = {}, s = {}, v = 1)
-    /* renamed from: androidx.compose.foundation.text.input.internal.TextFieldCoreModifierNode$startCursorJob$1$2  reason: invalid class name */
-    /* loaded from: classes.dex */
-    public static final class AnonymousClass2 extends SuspendLambda implements Function2<Integer, Continuation<? super Unit>, Object> {
-        /* synthetic */ int I$0;
+    static final class AnonymousClass2 extends SuspendLambda implements Function2<Integer, Continuation<? super Unit>, Object> {
+        int I$0;
         int label;
-        final /* synthetic */ TextFieldCoreModifierNode this$0;
+        final TextFieldCoreModifierNode this$0;
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         AnonymousClass2(TextFieldCoreModifierNode textFieldCoreModifierNode, Continuation<? super AnonymousClass2> continuation) {
             super(2, continuation);
             this.this$0 = textFieldCoreModifierNode;
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
             AnonymousClass2 anonymousClass2 = new AnonymousClass2(this.this$0, continuation);
             anonymousClass2.I$0 = ((Number) obj).intValue();
@@ -106,36 +95,50 @@ public final class TextFieldCoreModifierNode$startCursorJob$1 extends SuspendLam
             return ((AnonymousClass2) create(Integer.valueOf(i), continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
-        @Override // kotlin.jvm.functions.Function2
-        public /* bridge */ /* synthetic */ Object invoke(Integer num, Continuation<? super Unit> continuation) {
+        @Override
+        public Object invoke(Integer num, Continuation<? super Unit> continuation) {
             return invoke(num.intValue(), continuation);
         }
 
-        /* JADX WARN: Code restructure failed: missing block: B:10:0x0022, code lost:
-            r4 = r3.this$0.cursorAnimation;
-         */
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        public final Object invokeSuspend(Object obj) {
-            CursorAnimationState cursorAnimationState;
-            Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-            int i = this.label;
-            if (i == 0) {
-                ResultKt.throwOnFailure(obj);
-                if (Math.abs(this.I$0) == 1 && cursorAnimationState != null) {
-                    this.label = 1;
-                    if (cursorAnimationState.snapToVisibleAndAnimate(this) == coroutine_suspended) {
-                        return coroutine_suspended;
-                    }
-                }
-            } else if (i != 1) {
-                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-            } else {
-                ResultKt.throwOnFailure(obj);
-            }
-            return Unit.INSTANCE;
+        public final java.lang.Object invokeSuspend(java.lang.Object r4) {
+            /*
+                r3 = this;
+                java.lang.Object r0 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+                int r1 = r3.label
+                r2 = 1
+                if (r1 == 0) goto L17
+                if (r1 != r2) goto Lf
+                kotlin.ResultKt.throwOnFailure(r4)
+                goto L36
+            Lf:
+                java.lang.IllegalStateException r3 = new java.lang.IllegalStateException
+                java.lang.String r4 = "call to 'resume' before 'invoke' with coroutine"
+                r3.<init>(r4)
+                throw r3
+            L17:
+                kotlin.ResultKt.throwOnFailure(r4)
+                int r4 = r3.I$0
+                int r4 = java.lang.Math.abs(r4)
+                if (r4 != r2) goto L36
+                androidx.compose.foundation.text.input.internal.TextFieldCoreModifierNode r4 = r3.this$0
+                androidx.compose.foundation.text.input.internal.CursorAnimationState r4 = androidx.compose.foundation.text.input.internal.TextFieldCoreModifierNode.access$getCursorAnimation$p(r4)
+                if (r4 == 0) goto L36
+                r1 = r3
+                kotlin.coroutines.Continuation r1 = (kotlin.coroutines.Continuation) r1
+                r3.label = r2
+                java.lang.Object r3 = r4.snapToVisibleAndAnimate(r1)
+                if (r3 != r0) goto L36
+                return r0
+            L36:
+                kotlin.Unit r3 = kotlin.Unit.INSTANCE
+                return r3
+            */
+            throw new UnsupportedOperationException("Method not decompiled: androidx.compose.foundation.text.input.internal.TextFieldCoreModifierNode$startCursorJob$1.AnonymousClass2.invokeSuspend(java.lang.Object):java.lang.Object");
         }
     }
 }

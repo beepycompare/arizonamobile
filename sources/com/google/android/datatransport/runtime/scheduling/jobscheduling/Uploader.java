@@ -26,7 +26,6 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.Executor;
 import javax.inject.Inject;
-/* loaded from: classes4.dex */
 public class Uploader {
     private static final String CLIENT_HEALTH_METRICS_LOG_SOURCE = "GDT_CLIENT_METRICS";
     private static final String LOG_TAG = "Uploader";
@@ -59,32 +58,30 @@ public class Uploader {
     }
 
     public void upload(final TransportContext transportContext, final int i, final Runnable runnable) {
-        this.executor.execute(new Runnable() { // from class: com.google.android.datatransport.runtime.scheduling.jobscheduling.Uploader$$ExternalSyntheticLambda3
-            @Override // java.lang.Runnable
+        this.executor.execute(new Runnable() {
+            @Override
             public final void run() {
-                Uploader.this.m9556x80c37673(transportContext, i, runnable);
+                Uploader.this.m9557x80c37673(transportContext, i, runnable);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$upload$1$com-google-android-datatransport-runtime-scheduling-jobscheduling-Uploader  reason: not valid java name */
-    public /* synthetic */ void m9556x80c37673(final TransportContext transportContext, final int i, Runnable runnable) {
+    void m9557x80c37673(final TransportContext transportContext, final int i, Runnable runnable) {
         try {
             SynchronizationGuard synchronizationGuard = this.guard;
             final EventStore eventStore = this.eventStore;
             Objects.requireNonNull(eventStore);
-            synchronizationGuard.runCriticalSection(new SynchronizationGuard.CriticalSection() { // from class: com.google.android.datatransport.runtime.scheduling.jobscheduling.Uploader$$ExternalSyntheticLambda0
-                @Override // com.google.android.datatransport.runtime.synchronization.SynchronizationGuard.CriticalSection
+            synchronizationGuard.runCriticalSection(new SynchronizationGuard.CriticalSection() {
+                @Override
                 public final Object execute() {
                     return Integer.valueOf(EventStore.this.cleanUp());
                 }
             });
             if (!isNetworkAvailable()) {
-                this.guard.runCriticalSection(new SynchronizationGuard.CriticalSection() { // from class: com.google.android.datatransport.runtime.scheduling.jobscheduling.Uploader$$ExternalSyntheticLambda2
-                    @Override // com.google.android.datatransport.runtime.synchronization.SynchronizationGuard.CriticalSection
+                this.guard.runCriticalSection(new SynchronizationGuard.CriticalSection() {
+                    @Override
                     public final Object execute() {
-                        return Uploader.this.m9555x3eac4914(transportContext, i);
+                        return Uploader.this.m9556x3eac4914(transportContext, i);
                     }
                 });
             } else {
@@ -97,9 +94,7 @@ public class Uploader {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$upload$0$com-google-android-datatransport-runtime-scheduling-jobscheduling-Uploader  reason: not valid java name */
-    public /* synthetic */ Object m9555x3eac4914(TransportContext transportContext, int i) {
+    Object m9556x3eac4914(TransportContext transportContext, int i) {
         this.workScheduler.schedule(transportContext, i + 1);
         return null;
     }
@@ -110,18 +105,18 @@ public class Uploader {
         BackendResponse ok = BackendResponse.ok(0L);
         final long j = 0;
         while (true) {
-            boolean booleanValue = ((Boolean) this.guard.runCriticalSection(new SynchronizationGuard.CriticalSection() { // from class: com.google.android.datatransport.runtime.scheduling.jobscheduling.Uploader$$ExternalSyntheticLambda5
-                @Override // com.google.android.datatransport.runtime.synchronization.SynchronizationGuard.CriticalSection
+            boolean booleanValue = ((Boolean) this.guard.runCriticalSection(new SynchronizationGuard.CriticalSection() {
+                @Override
                 public final Object execute() {
-                    return Uploader.this.m9548x65f78bd8(transportContext);
+                    return Uploader.this.m9549x65f78bd8(transportContext);
                 }
             })).booleanValue();
             SynchronizationGuard synchronizationGuard = this.guard;
             if (booleanValue) {
-                final Iterable<PersistedEvent> iterable = (Iterable) synchronizationGuard.runCriticalSection(new SynchronizationGuard.CriticalSection() { // from class: com.google.android.datatransport.runtime.scheduling.jobscheduling.Uploader$$ExternalSyntheticLambda6
-                    @Override // com.google.android.datatransport.runtime.synchronization.SynchronizationGuard.CriticalSection
+                final Iterable<PersistedEvent> iterable = (Iterable) synchronizationGuard.runCriticalSection(new SynchronizationGuard.CriticalSection() {
+                    @Override
                     public final Object execute() {
-                        return Uploader.this.m9549xa80eb937(transportContext);
+                        return Uploader.this.m9550xa80eb937(transportContext);
                     }
                 });
                 if (!iterable.iterator().hasNext()) {
@@ -147,10 +142,10 @@ public class Uploader {
                 if (status == status2) {
                     final Uploader uploader = this;
                     final TransportContext transportContext2 = transportContext;
-                    synchronizationGuard2.runCriticalSection(new SynchronizationGuard.CriticalSection() { // from class: com.google.android.datatransport.runtime.scheduling.jobscheduling.Uploader$$ExternalSyntheticLambda7
-                        @Override // com.google.android.datatransport.runtime.synchronization.SynchronizationGuard.CriticalSection
+                    synchronizationGuard2.runCriticalSection(new SynchronizationGuard.CriticalSection() {
+                        @Override
                         public final Object execute() {
-                            return Uploader.this.m9550xea25e696(iterable, transportContext2, j);
+                            return Uploader.this.m9551xea25e696(iterable, transportContext2, j);
                         }
                     });
                     uploader.workScheduler.schedule(transportContext2, i + 1, true);
@@ -158,19 +153,19 @@ public class Uploader {
                 }
                 final Uploader uploader2 = this;
                 TransportContext transportContext3 = transportContext;
-                synchronizationGuard2.runCriticalSection(new SynchronizationGuard.CriticalSection() { // from class: com.google.android.datatransport.runtime.scheduling.jobscheduling.Uploader$$ExternalSyntheticLambda8
-                    @Override // com.google.android.datatransport.runtime.synchronization.SynchronizationGuard.CriticalSection
+                synchronizationGuard2.runCriticalSection(new SynchronizationGuard.CriticalSection() {
+                    @Override
                     public final Object execute() {
-                        return Uploader.this.m9551x2c3d13f5(iterable);
+                        return Uploader.this.m9552x2c3d13f5(iterable);
                     }
                 });
                 if (ok.getStatus() == BackendResponse.Status.OK) {
                     long max = Math.max(j, ok.getNextRequestWaitMillis());
                     if (transportContext3.shouldUploadClientHealthMetrics()) {
-                        uploader2.guard.runCriticalSection(new SynchronizationGuard.CriticalSection() { // from class: com.google.android.datatransport.runtime.scheduling.jobscheduling.Uploader$$ExternalSyntheticLambda9
-                            @Override // com.google.android.datatransport.runtime.synchronization.SynchronizationGuard.CriticalSection
+                        uploader2.guard.runCriticalSection(new SynchronizationGuard.CriticalSection() {
+                            @Override
                             public final Object execute() {
-                                return Uploader.this.m9552x6e544154();
+                                return Uploader.this.m9553x6e544154();
                             }
                         });
                     }
@@ -185,10 +180,10 @@ public class Uploader {
                             hashMap.put(transportName, Integer.valueOf(((Integer) hashMap.get(transportName)).intValue() + 1));
                         }
                     }
-                    uploader2.guard.runCriticalSection(new SynchronizationGuard.CriticalSection() { // from class: com.google.android.datatransport.runtime.scheduling.jobscheduling.Uploader$$ExternalSyntheticLambda10
-                        @Override // com.google.android.datatransport.runtime.synchronization.SynchronizationGuard.CriticalSection
+                    uploader2.guard.runCriticalSection(new SynchronizationGuard.CriticalSection() {
+                        @Override
                         public final Object execute() {
-                            return Uploader.this.m9553xb06b6eb3(hashMap);
+                            return Uploader.this.m9554xb06b6eb3(hashMap);
                         }
                     });
                 }
@@ -197,10 +192,10 @@ public class Uploader {
             } else {
                 final Uploader uploader3 = this;
                 final TransportContext transportContext4 = transportContext;
-                synchronizationGuard.runCriticalSection(new SynchronizationGuard.CriticalSection() { // from class: com.google.android.datatransport.runtime.scheduling.jobscheduling.Uploader$$ExternalSyntheticLambda1
-                    @Override // com.google.android.datatransport.runtime.synchronization.SynchronizationGuard.CriticalSection
+                synchronizationGuard.runCriticalSection(new SynchronizationGuard.CriticalSection() {
+                    @Override
                     public final Object execute() {
-                        return Uploader.this.m9554xf2829c12(transportContext4, j);
+                        return Uploader.this.m9555xf2829c12(transportContext4, j);
                     }
                 });
                 return ok;
@@ -208,52 +203,38 @@ public class Uploader {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$logAndUpdateState$2$com-google-android-datatransport-runtime-scheduling-jobscheduling-Uploader  reason: not valid java name */
-    public /* synthetic */ Boolean m9548x65f78bd8(TransportContext transportContext) {
+    Boolean m9549x65f78bd8(TransportContext transportContext) {
         return Boolean.valueOf(this.eventStore.hasPendingEventsFor(transportContext));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$logAndUpdateState$3$com-google-android-datatransport-runtime-scheduling-jobscheduling-Uploader  reason: not valid java name */
-    public /* synthetic */ Iterable m9549xa80eb937(TransportContext transportContext) {
+    Iterable m9550xa80eb937(TransportContext transportContext) {
         return this.eventStore.loadBatch(transportContext);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$logAndUpdateState$4$com-google-android-datatransport-runtime-scheduling-jobscheduling-Uploader  reason: not valid java name */
-    public /* synthetic */ Object m9550xea25e696(Iterable iterable, TransportContext transportContext, long j) {
+    Object m9551xea25e696(Iterable iterable, TransportContext transportContext, long j) {
         this.eventStore.recordFailure(iterable);
         this.eventStore.recordNextCallTime(transportContext, this.clock.getTime() + j);
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$logAndUpdateState$5$com-google-android-datatransport-runtime-scheduling-jobscheduling-Uploader  reason: not valid java name */
-    public /* synthetic */ Object m9551x2c3d13f5(Iterable iterable) {
+    Object m9552x2c3d13f5(Iterable iterable) {
         this.eventStore.recordSuccess(iterable);
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$logAndUpdateState$6$com-google-android-datatransport-runtime-scheduling-jobscheduling-Uploader  reason: not valid java name */
-    public /* synthetic */ Object m9552x6e544154() {
+    Object m9553x6e544154() {
         this.clientHealthMetricsStore.resetClientMetrics();
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$logAndUpdateState$7$com-google-android-datatransport-runtime-scheduling-jobscheduling-Uploader  reason: not valid java name */
-    public /* synthetic */ Object m9553xb06b6eb3(Map map) {
+    Object m9554xb06b6eb3(Map map) {
         for (Map.Entry entry : map.entrySet()) {
             this.clientHealthMetricsStore.recordLogEventDropped(((Integer) entry.getValue()).intValue(), LogEventDropped.Reason.INVALID_PAYLOD, (String) entry.getKey());
         }
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$logAndUpdateState$8$com-google-android-datatransport-runtime-scheduling-jobscheduling-Uploader  reason: not valid java name */
-    public /* synthetic */ Object m9554xf2829c12(TransportContext transportContext, long j) {
+    Object m9555xf2829c12(TransportContext transportContext, long j) {
         this.eventStore.recordNextCallTime(transportContext, this.clock.getTime() + j);
         return null;
     }
@@ -262,8 +243,8 @@ public class Uploader {
         SynchronizationGuard synchronizationGuard = this.guard;
         final ClientHealthMetricsStore clientHealthMetricsStore = this.clientHealthMetricsStore;
         Objects.requireNonNull(clientHealthMetricsStore);
-        return transportBackend.decorate(EventInternal.builder().setEventMillis(this.clock.getTime()).setUptimeMillis(this.uptimeClock.getTime()).setTransportName(CLIENT_HEALTH_METRICS_LOG_SOURCE).setEncodedPayload(new EncodedPayload(Encoding.of("proto"), ((ClientMetrics) synchronizationGuard.runCriticalSection(new SynchronizationGuard.CriticalSection() { // from class: com.google.android.datatransport.runtime.scheduling.jobscheduling.Uploader$$ExternalSyntheticLambda4
-            @Override // com.google.android.datatransport.runtime.synchronization.SynchronizationGuard.CriticalSection
+        return transportBackend.decorate(EventInternal.builder().setEventMillis(this.clock.getTime()).setUptimeMillis(this.uptimeClock.getTime()).setTransportName(CLIENT_HEALTH_METRICS_LOG_SOURCE).setEncodedPayload(new EncodedPayload(Encoding.of("proto"), ((ClientMetrics) synchronizationGuard.runCriticalSection(new SynchronizationGuard.CriticalSection() {
+            @Override
             public final Object execute() {
                 return ClientHealthMetricsStore.this.loadClientMetrics();
             }

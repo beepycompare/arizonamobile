@@ -8,7 +8,6 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class HudArizonaTrainSettingsBinding implements ViewBinding {
     public final ImageView ivDoors;
     public final ImageView ivDoorsState;
@@ -26,7 +25,7 @@ public final class HudArizonaTrainSettingsBinding implements ViewBinding {
         this.trainSettings = trainSettings;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

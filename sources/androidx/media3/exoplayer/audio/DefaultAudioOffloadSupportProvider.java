@@ -12,7 +12,6 @@ import androidx.media3.common.util.Util;
 import androidx.media3.exoplayer.audio.AudioOffloadSupport;
 import androidx.media3.exoplayer.audio.DefaultAudioSink;
 import com.google.common.base.Preconditions;
-/* loaded from: classes3.dex */
 public final class DefaultAudioOffloadSupportProvider implements DefaultAudioSink.AudioOffloadSupportProvider {
     private static final String OFFLOAD_VARIABLE_RATE_SUPPORTED_KEY = "offloadVariableRateSupported";
     private final Context context;
@@ -26,7 +25,7 @@ public final class DefaultAudioOffloadSupportProvider implements DefaultAudioSin
         this.context = context == null ? null : context.getApplicationContext();
     }
 
-    @Override // androidx.media3.exoplayer.audio.DefaultAudioSink.AudioOffloadSupportProvider
+    @Override
     public AudioOffloadSupport getAudioOffloadSupport(Format format, AudioAttributes audioAttributes) {
         Preconditions.checkNotNull(format);
         Preconditions.checkNotNull(audioAttributes);

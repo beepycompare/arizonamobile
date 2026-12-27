@@ -11,7 +11,6 @@ import androidx.viewpager2.widget.ViewPager2;
 import com.arizonagames.feature.arizona.imageviewer.ImageViewerPageIndicator;
 import com.arizonagames.feature.arizona.imageviewer.R;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-/* loaded from: classes3.dex */
 public final class ArizonaImageViewerBinding implements ViewBinding {
     public final CustomCardView closeButton;
     public final ProgressBar contentLoader;
@@ -31,7 +30,7 @@ public final class ArizonaImageViewerBinding implements ViewBinding {
         this.previousButton = customCardView3;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

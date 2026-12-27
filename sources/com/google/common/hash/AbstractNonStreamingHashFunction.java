@@ -9,33 +9,35 @@ import java.nio.charset.Charset;
 import java.util.Arrays;
 @Immutable
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 abstract class AbstractNonStreamingHashFunction extends AbstractHashFunction {
-    @Override // com.google.common.hash.AbstractHashFunction, com.google.common.hash.HashFunction
+    @Override
     public abstract HashCode hashBytes(byte[] input, int off, int len);
 
-    @Override // com.google.common.hash.HashFunction
+    AbstractNonStreamingHashFunction() {
+    }
+
+    @Override
     public Hasher newHasher() {
         return newHasher(32);
     }
 
-    @Override // com.google.common.hash.AbstractHashFunction, com.google.common.hash.HashFunction
+    @Override
     public Hasher newHasher(int expectedInputSize) {
         Preconditions.checkArgument(expectedInputSize >= 0);
         return new BufferingHasher(expectedInputSize);
     }
 
-    @Override // com.google.common.hash.AbstractHashFunction, com.google.common.hash.HashFunction
+    @Override
     public HashCode hashInt(int input) {
         return hashBytes(ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putInt(input).array());
     }
 
-    @Override // com.google.common.hash.AbstractHashFunction, com.google.common.hash.HashFunction
+    @Override
     public HashCode hashLong(long input) {
         return hashBytes(ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putLong(input).array());
     }
 
-    @Override // com.google.common.hash.AbstractHashFunction, com.google.common.hash.HashFunction
+    @Override
     public HashCode hashUnencodedChars(CharSequence input) {
         int length = input.length();
         ByteBuffer order = ByteBuffer.allocate(length * 2).order(ByteOrder.LITTLE_ENDIAN);
@@ -45,52 +47,48 @@ abstract class AbstractNonStreamingHashFunction extends AbstractHashFunction {
         return hashBytes(order.array());
     }
 
-    @Override // com.google.common.hash.AbstractHashFunction, com.google.common.hash.HashFunction
+    @Override
     public HashCode hashString(CharSequence input, Charset charset) {
         return hashBytes(input.toString().getBytes(charset));
     }
 
-    @Override // com.google.common.hash.AbstractHashFunction, com.google.common.hash.HashFunction
+    @Override
     public HashCode hashBytes(ByteBuffer input) {
         return newHasher(input.remaining()).putBytes(input).hash();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public final class BufferingHasher extends AbstractHasher {
+    private final class BufferingHasher extends AbstractHasher {
         final ExposedByteArrayOutputStream stream;
 
         BufferingHasher(int expectedInputSize) {
             this.stream = new ExposedByteArrayOutputStream(expectedInputSize);
         }
 
-        @Override // com.google.common.hash.Hasher, com.google.common.hash.PrimitiveSink
+        @Override
         public Hasher putByte(byte b) {
             this.stream.write(b);
             return this;
         }
 
-        @Override // com.google.common.hash.AbstractHasher, com.google.common.hash.Hasher, com.google.common.hash.PrimitiveSink
+        @Override
         public Hasher putBytes(byte[] bytes, int off, int len) {
             this.stream.write(bytes, off, len);
             return this;
         }
 
-        @Override // com.google.common.hash.AbstractHasher, com.google.common.hash.Hasher, com.google.common.hash.PrimitiveSink
+        @Override
         public Hasher putBytes(ByteBuffer bytes) {
             this.stream.write(bytes);
             return this;
         }
 
-        @Override // com.google.common.hash.Hasher
+        @Override
         public HashCode hash() {
             return AbstractNonStreamingHashFunction.this.hashBytes(this.stream.byteArray(), 0, this.stream.length());
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class ExposedByteArrayOutputStream extends ByteArrayOutputStream {
+    private static final class ExposedByteArrayOutputStream extends ByteArrayOutputStream {
         ExposedByteArrayOutputStream(int expectedInputSize) {
             super(expectedInputSize);
         }

@@ -4,7 +4,6 @@ import io.reactivex.Observable;
 import io.reactivex.Observer;
 import io.reactivex.internal.functions.ObjectHelper;
 import io.reactivex.internal.observers.BasicQueueDisposable;
-/* loaded from: classes5.dex */
 public final class ObservableFromArray<T> extends Observable<T> {
     final T[] array;
 
@@ -12,7 +11,7 @@ public final class ObservableFromArray<T> extends Observable<T> {
         this.array = tArr;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     public void subscribeActual(Observer<? super T> observer) {
         FromArrayDisposable fromArrayDisposable = new FromArrayDisposable(observer, this.array);
         observer.onSubscribe(fromArrayDisposable);
@@ -22,7 +21,6 @@ public final class ObservableFromArray<T> extends Observable<T> {
         fromArrayDisposable.run();
     }
 
-    /* loaded from: classes5.dex */
     static final class FromArrayDisposable<T> extends BasicQueueDisposable<T> {
         final T[] array;
         volatile boolean disposed;
@@ -35,7 +33,7 @@ public final class ObservableFromArray<T> extends Observable<T> {
             this.array = tArr;
         }
 
-        @Override // io.reactivex.internal.fuseable.QueueFuseable
+        @Override
         public int requestFusion(int i) {
             if ((i & 1) != 0) {
                 this.fusionMode = true;
@@ -44,7 +42,7 @@ public final class ObservableFromArray<T> extends Observable<T> {
             return 0;
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public T poll() {
             int i = this.index;
             T[] tArr = this.array;
@@ -55,22 +53,22 @@ public final class ObservableFromArray<T> extends Observable<T> {
             return null;
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public boolean isEmpty() {
             return this.index == this.array.length;
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public void clear() {
             this.index = this.array.length;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.disposed = true;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.disposed;
         }

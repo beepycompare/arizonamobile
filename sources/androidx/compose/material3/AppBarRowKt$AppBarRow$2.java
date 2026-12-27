@@ -23,26 +23,22 @@ import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: AppBarRow.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 final class AppBarRowKt$AppBarRow$2 implements Function2<Composer, Integer, Unit> {
-    final /* synthetic */ AppBarMenuState $menuState;
-    final /* synthetic */ Function3<AppBarMenuState, Composer, Integer, Unit> $overflowIndicator;
-    final /* synthetic */ AppBarOverflowState $overflowState;
-    final /* synthetic */ State<AppBarRowScopeImpl> $scope$delegate;
+    final AppBarMenuState $menuState;
+    final Function3<AppBarMenuState, Composer, Integer, Unit> $overflowIndicator;
+    final AppBarOverflowState $overflowState;
+    final State<AppBarRowScopeImpl> $scope$delegate;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Multi-variable type inference failed */
-    public AppBarRowKt$AppBarRow$2(Function3<? super AppBarMenuState, ? super Composer, ? super Integer, Unit> function3, AppBarMenuState appBarMenuState, AppBarOverflowState appBarOverflowState, State<AppBarRowScopeImpl> state) {
+    AppBarRowKt$AppBarRow$2(Function3<? super AppBarMenuState, ? super Composer, ? super Integer, Unit> function3, AppBarMenuState appBarMenuState, AppBarOverflowState appBarOverflowState, State<AppBarRowScopeImpl> state) {
         this.$overflowIndicator = function3;
         this.$menuState = appBarMenuState;
         this.$overflowState = appBarOverflowState;
         this.$scope$delegate = state;
     }
 
-    @Override // kotlin.jvm.functions.Function2
-    public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    @Override
+    public Unit invoke(Composer composer, Integer num) {
         invoke(composer, num.intValue());
         return Unit.INSTANCE;
     }
@@ -94,8 +90,8 @@ final class AppBarRowKt$AppBarRow$2 implements Function2<Composer, Integer, Unit
         ComposerKt.sourceInformationMarkerStart(composer, 1790247043, "CC(remember):AppBarRow.kt#9igjgp");
         Object rememberedValue = composer.rememberedValue();
         if (rememberedValue == Composer.Companion.getEmpty()) {
-            rememberedValue = new Function0() { // from class: androidx.compose.material3.AppBarRowKt$AppBarRow$2$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function0
+            rememberedValue = new Function0() {
+                @Override
                 public final Object invoke() {
                     return AppBarRowKt$AppBarRow$2.invoke$lambda$2$lambda$1$lambda$0(AppBarMenuState.this);
                 }
@@ -103,9 +99,9 @@ final class AppBarRowKt$AppBarRow$2 implements Function2<Composer, Integer, Unit
             composer.updateRememberedValue(rememberedValue);
         }
         ComposerKt.sourceInformationMarkerEnd(composer);
-        AndroidMenu_androidKt.m2153DropdownMenuIlH_yew(isExpanded, (Function0) rememberedValue, null, 0L, null, null, null, 0L, 0.0f, 0.0f, null, ComposableLambdaKt.rememberComposableLambda(1786124721, true, new Function3<ColumnScope, Composer, Integer, Unit>() { // from class: androidx.compose.material3.AppBarRowKt$AppBarRow$2$1$2
-            @Override // kotlin.jvm.functions.Function3
-            public /* bridge */ /* synthetic */ Unit invoke(ColumnScope columnScope, Composer composer2, Integer num) {
+        AndroidMenu_androidKt.m2153DropdownMenuIlH_yew(isExpanded, (Function0) rememberedValue, null, 0L, null, null, null, 0L, 0.0f, 0.0f, null, ComposableLambdaKt.rememberComposableLambda(1786124721, true, new Function3<ColumnScope, Composer, Integer, Unit>() {
+            @Override
+            public Unit invoke(ColumnScope columnScope, Composer composer2, Integer num) {
                 invoke(columnScope, composer2, num.intValue());
                 return Unit.INSTANCE;
             }
@@ -141,8 +137,7 @@ final class AppBarRowKt$AppBarRow$2 implements Function2<Composer, Integer, Unit
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invoke$lambda$2$lambda$1$lambda$0(AppBarMenuState appBarMenuState) {
+    static final Unit invoke$lambda$2$lambda$1$lambda$0(AppBarMenuState appBarMenuState) {
         appBarMenuState.dismiss();
         return Unit.INSTANCE;
     }

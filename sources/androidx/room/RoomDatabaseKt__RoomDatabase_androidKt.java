@@ -25,10 +25,8 @@ import kotlinx.coroutines.CancellableContinuationImpl;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.ThreadContextElementKt;
 import kotlinx.coroutines.flow.Flow;
-/* compiled from: RoomDatabase.android.kt */
 @Metadata(d1 = {"\u0000T\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0010\"\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u0011\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\u001a6\u0010\u0000\u001a\u0002H\u0001\"\u0004\b\u0000\u0010\u0001*\u00020\u00022\u001c\u0010\u0003\u001a\u0018\b\u0001\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\u00010\u0005\u0012\u0006\u0012\u0004\u0018\u00010\u00060\u0004H\u0086@¢\u0006\u0002\u0010\u0007\u001a6\u0010\b\u001a\u0002H\u0001\"\u0004\b\u0000\u0010\u0001*\u00020\u00022\u001c\u0010\u0003\u001a\u0018\b\u0001\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\u00010\u0005\u0012\u0006\u0012\u0004\u0018\u00010\u00060\u0004H\u0080@¢\u0006\u0002\u0010\u0007\u001aC\u0010\t\u001a\u0002H\u0001\"\u0004\b\u0000\u0010\u0001*\u00020\u00022'\u0010\n\u001a#\b\u0001\u0012\u0004\u0012\u00020\f\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\u00010\u0005\u0012\u0006\u0012\u0004\u0018\u00010\u00060\u000b¢\u0006\u0002\b\rH\u0082@¢\u0006\u0004\b\u000e\u0010\u000f\u001a\u0019\u0010\u0010\u001a\u00020\u0011*\u00020\u00022\u0006\u0010\u0012\u001a\u00020\u0013H\u0002¢\u0006\u0002\b\u0014\u001a;\u0010\u0015\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00180\u00170\u0016*\u00020\u00022\u0012\u0010\u0019\u001a\n\u0012\u0006\b\u0001\u0012\u00020\u00180\u001a\"\u00020\u00182\b\b\u0002\u0010\u001b\u001a\u00020\u001cH\u0007¢\u0006\u0002\u0010\u001d\u001a6\u0010\u001e\u001a\u0002H\u0001\"\u0004\b\u0000\u0010\u0001*\u00020\u00022\u001c\u0010\u0003\u001a\u0018\b\u0001\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\u00010\u0005\u0012\u0006\u0012\u0004\u0018\u00010\u00060\u0004H\u0080@¢\u0006\u0002\u0010\u0007¨\u0006\u001f"}, d2 = {"withTransaction", "R", "Landroidx/room/RoomDatabase;", "block", "Lkotlin/Function1;", "Lkotlin/coroutines/Continuation;", "", "(Landroidx/room/RoomDatabase;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "withTransactionContext", "startTransactionCoroutine", "transactionBlock", "Lkotlin/Function2;", "Lkotlinx/coroutines/CoroutineScope;", "Lkotlin/ExtensionFunctionType;", "startTransactionCoroutine$RoomDatabaseKt__RoomDatabase_androidKt", "(Landroidx/room/RoomDatabase;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "createTransactionContext", "Lkotlin/coroutines/CoroutineContext;", "dispatcher", "Lkotlin/coroutines/ContinuationInterceptor;", "createTransactionContext$RoomDatabaseKt__RoomDatabase_androidKt", "invalidationTrackerFlow", "Lkotlinx/coroutines/flow/Flow;", "", "", "tables", "", "emitInitialState", "", "(Landroidx/room/RoomDatabase;[Ljava/lang/String;Z)Lkotlinx/coroutines/flow/Flow;", "compatTransactionCoroutineExecute", "room-runtime"}, k = 5, mv = {2, 1, 0}, xi = 48, xs = "androidx/room/RoomDatabaseKt")
-/* loaded from: classes3.dex */
-public final /* synthetic */ class RoomDatabaseKt__RoomDatabase_androidKt {
+final class RoomDatabaseKt__RoomDatabase_androidKt {
     public static final <R> Object withTransaction(RoomDatabase roomDatabase, Function1<? super Continuation<? super R>, ? extends Object> function1, Continuation<? super R> continuation) {
         return RoomDatabaseKt.withTransactionContext(roomDatabase, new RoomDatabaseKt__RoomDatabase_androidKt$withTransaction$2(roomDatabase, function1, null), continuation);
     }
@@ -48,7 +46,7 @@ public final /* synthetic */ class RoomDatabaseKt__RoomDatabase_androidKt {
         return plus.plus(ThreadContextElementKt.asContextElement(roomDatabase.getSuspendingTransactionContext(), plus));
     }
 
-    public static /* synthetic */ Flow invalidationTrackerFlow$default(RoomDatabase roomDatabase, String[] strArr, boolean z, int i, Object obj) {
+    public static Flow invalidationTrackerFlow$default(RoomDatabase roomDatabase, String[] strArr, boolean z, int i, Object obj) {
         if ((i & 2) != 0) {
             z = true;
         }
@@ -77,22 +75,17 @@ public final /* synthetic */ class RoomDatabaseKt__RoomDatabase_androidKt {
         cancellableContinuationImpl.initCancellability();
         final CancellableContinuationImpl cancellableContinuationImpl2 = cancellableContinuationImpl;
         try {
-            roomDatabase.getTransactionExecutor().execute(new Runnable() { // from class: androidx.room.RoomDatabaseKt__RoomDatabase_androidKt$startTransactionCoroutine$2$1
+            roomDatabase.getTransactionExecutor().execute(new Runnable() {
 
-                /* compiled from: RoomDatabase.android.kt */
                 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 1, 0}, xi = 48)
                 @DebugMetadata(c = "androidx.room.RoomDatabaseKt__RoomDatabase_androidKt$startTransactionCoroutine$2$1$1", f = "RoomDatabase.android.kt", i = {}, l = {2087}, m = "invokeSuspend", n = {}, s = {})
-                /* renamed from: androidx.room.RoomDatabaseKt__RoomDatabase_androidKt$startTransactionCoroutine$2$1$1  reason: invalid class name */
-                /* loaded from: classes3.dex */
                 static final class AnonymousClass1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-                    final /* synthetic */ CancellableContinuation<R> $continuation;
-                    final /* synthetic */ RoomDatabase $this_startTransactionCoroutine;
-                    final /* synthetic */ Function2<CoroutineScope, Continuation<? super R>, Object> $transactionBlock;
-                    private /* synthetic */ Object L$0;
+                    final CancellableContinuation<R> $continuation;
+                    final RoomDatabase $this_startTransactionCoroutine;
+                    final Function2<CoroutineScope, Continuation<? super R>, Object> $transactionBlock;
+                    private Object L$0;
                     int label;
 
-                    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-                    /* JADX WARN: Multi-variable type inference failed */
                     AnonymousClass1(RoomDatabase roomDatabase, CancellableContinuation<? super R> cancellableContinuation, Function2<? super CoroutineScope, ? super Continuation<? super R>, ? extends Object> function2, Continuation<? super AnonymousClass1> continuation) {
                         super(2, continuation);
                         this.$this_startTransactionCoroutine = roomDatabase;
@@ -100,19 +93,19 @@ public final /* synthetic */ class RoomDatabaseKt__RoomDatabase_androidKt {
                         this.$transactionBlock = function2;
                     }
 
-                    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+                    @Override
                     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
                         AnonymousClass1 anonymousClass1 = new AnonymousClass1(this.$this_startTransactionCoroutine, this.$continuation, this.$transactionBlock, continuation);
                         anonymousClass1.L$0 = obj;
                         return anonymousClass1;
                     }
 
-                    @Override // kotlin.jvm.functions.Function2
+                    @Override
                     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
                         return ((AnonymousClass1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
                     }
 
-                    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+                    @Override
                     public final Object invokeSuspend(Object obj) {
                         CoroutineContext createTransactionContext$RoomDatabaseKt__RoomDatabase_androidKt;
                         Continuation continuation;
@@ -138,12 +131,12 @@ public final /* synthetic */ class RoomDatabaseKt__RoomDatabase_androidKt {
                             continuation = (Continuation) this.L$0;
                             ResultKt.throwOnFailure(obj);
                         }
-                        continuation.resumeWith(Result.m9974constructorimpl(obj));
+                        continuation.resumeWith(Result.m9975constructorimpl(obj));
                         return Unit.INSTANCE;
                     }
                 }
 
-                @Override // java.lang.Runnable
+                @Override
                 public final void run() {
                     try {
                         BuildersKt.runBlocking(cancellableContinuationImpl2.getContext().minusKey(ContinuationInterceptor.Key), new AnonymousClass1(roomDatabase, cancellableContinuationImpl2, function2, null));

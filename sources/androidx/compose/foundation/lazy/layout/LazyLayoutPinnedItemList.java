@@ -11,29 +11,24 @@ import java.util.function.UnaryOperator;
 import kotlin.Metadata;
 import kotlin.jvm.internal.CollectionToArray;
 import kotlin.jvm.internal.markers.KMappedMarker;
-/* compiled from: LazyLayoutPinnableItem.kt */
 @Metadata(d1 = {"\u0000F\n\u0002\u0018\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0010!\n\u0002\b\u0004\n\u0002\u0010\u0002\n\u0002\b\u0005\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0010\u001e\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0010(\n\u0002\b\u0002\n\u0002\u0010*\n\u0002\b\b\b\u0007\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001:\u0001$B\u0017\b\u0002\u0012\f\u0010\u0003\u001a\b\u0012\u0004\u0012\u00020\u00020\u0004¢\u0006\u0004\b\u0005\u0010\u0006B\t\b\u0016¢\u0006\u0004\b\u0005\u0010\u0007J\u0015\u0010\b\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u0002H\u0000¢\u0006\u0002\b\u000bJ\u0015\u0010\f\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u0002H\u0000¢\u0006\u0002\b\rJ\u0011\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\u0002H\u0096\u0003J\u0017\u0010\u0011\u001a\u00020\u000f2\f\u0010\u0012\u001a\b\u0012\u0004\u0012\u00020\u00020\u0013H\u0096\u0001J\u0011\u0010\u0014\u001a\u00020\u00022\u0006\u0010\u0015\u001a\u00020\u0016H\u0096\u0003J\u0011\u0010\u0017\u001a\u00020\u00162\u0006\u0010\u0010\u001a\u00020\u0002H\u0096\u0001J\t\u0010\u0018\u001a\u00020\u000fH\u0096\u0001J\u000f\u0010\u0019\u001a\b\u0012\u0004\u0012\u00020\u00020\u001aH\u0096\u0003J\u0011\u0010\u001b\u001a\u00020\u00162\u0006\u0010\u0010\u001a\u00020\u0002H\u0096\u0001J\u000f\u0010\u001c\u001a\b\u0012\u0004\u0012\u00020\u00020\u001dH\u0096\u0001J\u0017\u0010\u001c\u001a\b\u0012\u0004\u0012\u00020\u00020\u001d2\u0006\u0010\u0015\u001a\u00020\u0016H\u0096\u0001J\u001f\u0010\u001e\u001a\b\u0012\u0004\u0012\u00020\u00020\u00012\u0006\u0010\u001f\u001a\u00020\u00162\u0006\u0010 \u001a\u00020\u0016H\u0096\u0001R\u0014\u0010\u0003\u001a\b\u0012\u0004\u0012\u00020\u00020\u0004X\u0082\u0004¢\u0006\u0002\n\u0000R\u0012\u0010!\u001a\u00020\u0016X\u0096\u0005¢\u0006\u0006\u001a\u0004\b\"\u0010#¨\u0006%"}, d2 = {"Landroidx/compose/foundation/lazy/layout/LazyLayoutPinnedItemList;", "", "Landroidx/compose/foundation/lazy/layout/LazyLayoutPinnedItemList$PinnedItem;", "items", "", "<init>", "(Ljava/util/List;)V", "()V", "pin", "", "item", "pin$foundation", "release", "release$foundation", "contains", "", "element", "containsAll", "elements", "", "get", FirebaseAnalytics.Param.INDEX, "", "indexOf", "isEmpty", "iterator", "", "lastIndexOf", "listIterator", "", "subList", "fromIndex", "toIndex", "size", "getSize", "()I", "PinnedItem", "foundation"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class LazyLayoutPinnedItemList implements List<PinnedItem>, KMappedMarker {
     public static final int $stable = 8;
     private final List<PinnedItem> items;
 
-    /* compiled from: LazyLayoutPinnableItem.kt */
     @Metadata(d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0004\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\bv\u0018\u00002\u00020\u0001R\u0014\u0010\u0002\u001a\u0004\u0018\u00010\u0001X¦\u0004¢\u0006\u0006\u001a\u0004\b\u0003\u0010\u0004R\u0012\u0010\u0005\u001a\u00020\u0006X¦\u0004¢\u0006\u0006\u001a\u0004\b\u0007\u0010\b\u0082\u0001\u0001\tø\u0001\u0000\u0082\u0002\u0006\n\u0004\b!0\u0001¨\u0006\nÀ\u0006\u0001"}, d2 = {"Landroidx/compose/foundation/lazy/layout/LazyLayoutPinnedItemList$PinnedItem;", "", "key", "getKey", "()Ljava/lang/Object;", FirebaseAnalytics.Param.INDEX, "", "getIndex", "()I", "Landroidx/compose/foundation/lazy/layout/LazyLayoutPinnableItem;", "foundation"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public interface PinnedItem {
         int getIndex();
 
         Object getKey();
     }
 
-    /* renamed from: add  reason: avoid collision after fix types in other method */
     public void add2(int i, PinnedItem pinnedItem) {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    @Override // java.util.List
-    public /* bridge */ /* synthetic */ void add(int i, PinnedItem pinnedItem) {
+    @Override
+    public void add(int i, PinnedItem pinnedItem) {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
@@ -41,17 +36,17 @@ public final class LazyLayoutPinnedItemList implements List<PinnedItem>, KMapped
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    @Override // java.util.List, java.util.Collection
-    public /* bridge */ /* synthetic */ boolean add(Object obj) {
+    @Override
+    public boolean add(Object obj) {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    @Override // java.util.List
+    @Override
     public boolean addAll(int i, Collection<? extends PinnedItem> collection) {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    @Override // java.util.List, java.util.Collection
+    @Override
     public boolean addAll(Collection<? extends PinnedItem> collection) {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
@@ -60,7 +55,7 @@ public final class LazyLayoutPinnedItemList implements List<PinnedItem>, KMapped
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    public /* bridge */ /* synthetic */ void addFirst(Object obj) {
+    public void addFirst(Object obj) {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
@@ -68,11 +63,11 @@ public final class LazyLayoutPinnedItemList implements List<PinnedItem>, KMapped
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    public /* bridge */ /* synthetic */ void addLast(Object obj) {
+    public void addLast(Object obj) {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    @Override // java.util.List, java.util.Collection
+    @Override
     public void clear() {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
@@ -81,13 +76,12 @@ public final class LazyLayoutPinnedItemList implements List<PinnedItem>, KMapped
         return this.items.contains(pinnedItem);
     }
 
-    @Override // java.util.List, java.util.Collection
+    @Override
     public boolean containsAll(Collection<?> collection) {
         return this.items.containsAll(collection);
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // java.util.List
+    @Override
     public PinnedItem get(int i) {
         return this.items.get(i);
     }
@@ -100,12 +94,12 @@ public final class LazyLayoutPinnedItemList implements List<PinnedItem>, KMapped
         return this.items.indexOf(pinnedItem);
     }
 
-    @Override // java.util.List, java.util.Collection
+    @Override
     public boolean isEmpty() {
         return this.items.isEmpty();
     }
 
-    @Override // java.util.List, java.util.Collection, java.lang.Iterable
+    @Override
     public Iterator<PinnedItem> iterator() {
         return this.items.iterator();
     }
@@ -114,33 +108,32 @@ public final class LazyLayoutPinnedItemList implements List<PinnedItem>, KMapped
         return this.items.lastIndexOf(pinnedItem);
     }
 
-    @Override // java.util.List
+    @Override
     public ListIterator<PinnedItem> listIterator() {
         return this.items.listIterator();
     }
 
-    @Override // java.util.List
+    @Override
     public ListIterator<PinnedItem> listIterator(int i) {
         return this.items.listIterator(i);
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // java.util.List
+    @Override
     public PinnedItem remove(int i) {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    @Override // java.util.List
-    public /* bridge */ /* synthetic */ PinnedItem remove(int i) {
+    @Override
+    public PinnedItem remove(int i) {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    @Override // java.util.List, java.util.Collection
+    @Override
     public boolean remove(Object obj) {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    @Override // java.util.List, java.util.Collection
+    @Override
     public boolean removeAll(Collection<?> collection) {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
@@ -149,8 +142,7 @@ public final class LazyLayoutPinnedItemList implements List<PinnedItem>, KMapped
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    /* renamed from: removeFirst  reason: collision with other method in class */
-    public /* bridge */ /* synthetic */ Object m1249removeFirst() {
+    public Object m1249removeFirst() {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
@@ -158,47 +150,45 @@ public final class LazyLayoutPinnedItemList implements List<PinnedItem>, KMapped
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    /* renamed from: removeLast  reason: collision with other method in class */
-    public /* bridge */ /* synthetic */ Object m1250removeLast() {
+    public Object m1250removeLast() {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    @Override // java.util.List
+    @Override
     public void replaceAll(UnaryOperator<PinnedItem> unaryOperator) {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    @Override // java.util.List, java.util.Collection
+    @Override
     public boolean retainAll(Collection<?> collection) {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    /* renamed from: set  reason: avoid collision after fix types in other method */
     public PinnedItem set2(int i, PinnedItem pinnedItem) {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    @Override // java.util.List
-    public /* bridge */ /* synthetic */ PinnedItem set(int i, PinnedItem pinnedItem) {
+    @Override
+    public PinnedItem set(int i, PinnedItem pinnedItem) {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    @Override // java.util.List
+    @Override
     public void sort(Comparator<? super PinnedItem> comparator) {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    @Override // java.util.List
+    @Override
     public List<PinnedItem> subList(int i, int i2) {
         return this.items.subList(i, i2);
     }
 
-    @Override // java.util.List, java.util.Collection
+    @Override
     public Object[] toArray() {
         return CollectionToArray.toArray(this);
     }
 
-    @Override // java.util.List, java.util.Collection
+    @Override
     public <T> T[] toArray(T[] tArr) {
         return (T[]) CollectionToArray.toArray(this, tArr);
     }
@@ -207,32 +197,32 @@ public final class LazyLayoutPinnedItemList implements List<PinnedItem>, KMapped
         this.items = list;
     }
 
-    @Override // java.util.List, java.util.Collection
-    public final /* bridge */ boolean contains(Object obj) {
+    @Override
+    public final boolean contains(Object obj) {
         if (obj instanceof PinnedItem) {
             return contains((PinnedItem) obj);
         }
         return false;
     }
 
-    @Override // java.util.List
-    public final /* bridge */ int indexOf(Object obj) {
+    @Override
+    public final int indexOf(Object obj) {
         if (obj instanceof PinnedItem) {
             return indexOf((PinnedItem) obj);
         }
         return -1;
     }
 
-    @Override // java.util.List
-    public final /* bridge */ int lastIndexOf(Object obj) {
+    @Override
+    public final int lastIndexOf(Object obj) {
         if (obj instanceof PinnedItem) {
             return lastIndexOf((PinnedItem) obj);
         }
         return -1;
     }
 
-    @Override // java.util.List, java.util.Collection
-    public final /* bridge */ int size() {
+    @Override
+    public final int size() {
         return getSize();
     }
 

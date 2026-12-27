@@ -13,24 +13,21 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Intrinsics;
 import kotlinx.coroutines.channels.ChannelResult;
 import kotlinx.coroutines.channels.SendChannel;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: SnapshotFlow.kt */
 @Metadata(d1 = {"\u0000<\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0010\n\u0002\u0018\u0002\n\u0000\b\u0002\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J#\u0010\u0015\u001a\u00020\f2\f\u0010\u0016\u001a\b\u0012\u0004\u0012\u00020\f0\u000b2\u0006\u0010\u0017\u001a\u00020\u0005H\u0010¢\u0006\u0002\b\u0018J'\u0010\u0019\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\f0\u00122\f\u0010\u0016\u001a\b\u0012\u0004\u0012\u00020\f0\u000bH\u0010¢\u0006\u0002\b\u001aJ\b\u0010\u001b\u001a\u00020\fH\u0002J\u001b\u0010\u001c\u001a\u00020\f2\f\u0010\u0016\u001a\b\u0012\u0004\u0012\u00020\f0\u000bH\u0010¢\u0006\u0002\b\u001dJ\r\u0010\u001e\u001a\u00020\fH\u0010¢\u0006\u0002\b\u001fJ\u001b\u0010 \u001a\u00020\f2\f\u0010\u0016\u001a\b\u0012\u0004\u0012\u00020\f0\u000bH\u0010¢\u0006\u0002\b!J\r\u0010\"\u001a\u00020\fH\u0010¢\u0006\u0002\b#J\u0006\u0010$\u001a\u00020%R\u0010\u0010\u0004\u001a\u0004\u0018\u00010\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0006\u001a\u0004\u0018\u00010\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u0016\u0010\u0007\u001a\n\u0012\u0004\u0012\u00020\u0005\u0018\u00010\bX\u0082\u000e¢\u0006\u0002\n\u0000R\u0016\u0010\t\u001a\n\u0012\u0004\u0012\u00020\u0005\u0018\u00010\bX\u0082\u000e¢\u0006\u0002\n\u0000R\"\u0010\n\u001a\n\u0012\u0004\u0012\u00020\f\u0018\u00010\u000bX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\r\u0010\u000e\"\u0004\b\u000f\u0010\u0010R\u001a\u0010\u0011\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\f0\u0012X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\u0014X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006&"}, d2 = {"Landroidx/compose/runtime/SingleSubscriptionSnapshotFlowManager;", "Landroidx/compose/runtime/SnapshotFlowManagerImpl;", "<init>", "()V", "soleWatchedObject", "", "workingSoleWatchedObject", "watchSet", "Landroidx/collection/MutableScatterSet;", "workingWatchSet", "subscribedChannel", "Lkotlinx/coroutines/channels/SendChannel;", "", "getSubscribedChannel", "()Lkotlinx/coroutines/channels/SendChannel;", "setSubscribedChannel", "(Lkotlinx/coroutines/channels/SendChannel;)V", "readObserverCache", "Lkotlin/Function1;", "unregisterApplyObserver", "Landroidx/compose/runtime/snapshots/ObserverHandle;", "watch", "channel", "obj", "watch$runtime", "readObserverFor", "readObserverFor$runtime", "clearWatchSetImpl", "clearWatchSet", "clearWatchSet$runtime", "commitSubscriptionChanges", "commitSubscriptionChanges$runtime", "reportSnapshotFlowCancellation", "reportSnapshotFlowCancellation$runtime", "dispose", "dispose$runtime", "promote", "Landroidx/compose/runtime/MultiSubscriptionSnapshotFlowManager;", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class SingleSubscriptionSnapshotFlowManager extends SnapshotFlowManagerImpl {
+final class SingleSubscriptionSnapshotFlowManager extends SnapshotFlowManagerImpl {
     private Object soleWatchedObject;
     private SendChannel<? super Unit> subscribedChannel;
     private MutableScatterSet<Object> watchSet;
     private Object workingSoleWatchedObject;
     private MutableScatterSet<Object> workingWatchSet;
-    private final Function1<Object, Unit> readObserverCache = new Function1() { // from class: androidx.compose.runtime.SingleSubscriptionSnapshotFlowManager$$ExternalSyntheticLambda0
-        @Override // kotlin.jvm.functions.Function1
+    private final Function1<Object, Unit> readObserverCache = new Function1() {
+        @Override
         public final Object invoke(Object obj) {
             return SingleSubscriptionSnapshotFlowManager.readObserverCache$lambda$0(SingleSubscriptionSnapshotFlowManager.this, obj);
         }
     };
-    private final ObserverHandle unregisterApplyObserver = Snapshot.Companion.registerApplyObserver(new Function2() { // from class: androidx.compose.runtime.SingleSubscriptionSnapshotFlowManager$$ExternalSyntheticLambda1
-        @Override // kotlin.jvm.functions.Function2
+    private final ObserverHandle unregisterApplyObserver = Snapshot.Companion.registerApplyObserver(new Function2() {
+        @Override
         public final Object invoke(Object obj, Object obj2) {
             return SingleSubscriptionSnapshotFlowManager.unregisterApplyObserver$lambda$0(SingleSubscriptionSnapshotFlowManager.this, (Set) obj, (Snapshot) obj2);
         }
@@ -44,16 +41,14 @@ public final class SingleSubscriptionSnapshotFlowManager extends SnapshotFlowMan
         this.subscribedChannel = sendChannel;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit readObserverCache$lambda$0(SingleSubscriptionSnapshotFlowManager singleSubscriptionSnapshotFlowManager, Object obj) {
+    static final Unit readObserverCache$lambda$0(SingleSubscriptionSnapshotFlowManager singleSubscriptionSnapshotFlowManager, Object obj) {
         SendChannel<? super Unit> sendChannel = singleSubscriptionSnapshotFlowManager.subscribedChannel;
         Intrinsics.checkNotNull(sendChannel);
         singleSubscriptionSnapshotFlowManager.watch$runtime(sendChannel, obj);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit unregisterApplyObserver$lambda$0(SingleSubscriptionSnapshotFlowManager singleSubscriptionSnapshotFlowManager, Set set, Snapshot snapshot) {
+    static final Unit unregisterApplyObserver$lambda$0(SingleSubscriptionSnapshotFlowManager singleSubscriptionSnapshotFlowManager, Set set, Snapshot snapshot) {
         SendChannel<? super Unit> sendChannel;
         synchronized (singleSubscriptionSnapshotFlowManager.getLock()) {
             MutableScatterSet<Object> mutableScatterSet = singleSubscriptionSnapshotFlowManager.watchSet;
@@ -97,12 +92,12 @@ public final class SingleSubscriptionSnapshotFlowManager extends SnapshotFlowMan
             }
         }
         if (sendChannel != null) {
-            ChannelResult.m11522boximpl(sendChannel.mo9057trySendJP2dKIU(Unit.INSTANCE));
+            ChannelResult.m11523boximpl(sendChannel.mo9057trySendJP2dKIU(Unit.INSTANCE));
         }
         return Unit.INSTANCE;
     }
 
-    @Override // androidx.compose.runtime.SnapshotFlowManagerImpl
+    @Override
     public void watch$runtime(SendChannel<? super Unit> sendChannel, Object obj) {
         if (!Intrinsics.areEqual(this.subscribedChannel, sendChannel)) {
             PreconditionsKt.throwIllegalStateException("Requested a SingleSubscriptionSnapshotFlowManager to manage multiple subscriptions");
@@ -125,7 +120,7 @@ public final class SingleSubscriptionSnapshotFlowManager extends SnapshotFlowMan
         }
     }
 
-    @Override // androidx.compose.runtime.SnapshotFlowManagerImpl
+    @Override
     public Function1<Object, Unit> readObserverFor$runtime(SendChannel<? super Unit> sendChannel) {
         SendChannel<? super Unit> sendChannel2 = this.subscribedChannel;
         if (!(sendChannel2 == null || Intrinsics.areEqual(sendChannel2, sendChannel))) {
@@ -140,12 +135,12 @@ public final class SingleSubscriptionSnapshotFlowManager extends SnapshotFlowMan
         this.workingWatchSet = null;
     }
 
-    @Override // androidx.compose.runtime.SnapshotFlowManagerImpl
+    @Override
     public void clearWatchSet$runtime(SendChannel<? super Unit> sendChannel) {
         clearWatchSetImpl();
     }
 
-    @Override // androidx.compose.runtime.SnapshotFlowManagerImpl
+    @Override
     public void commitSubscriptionChanges$runtime() {
         synchronized (getLock()) {
             this.soleWatchedObject = this.workingSoleWatchedObject;
@@ -163,14 +158,14 @@ public final class SingleSubscriptionSnapshotFlowManager extends SnapshotFlowMan
         }
     }
 
-    @Override // androidx.compose.runtime.SnapshotFlowManagerImpl
+    @Override
     public void reportSnapshotFlowCancellation$runtime(SendChannel<? super Unit> sendChannel) {
         this.subscribedChannel = null;
         clearWatchSet$runtime(sendChannel);
         commitSubscriptionChanges$runtime();
     }
 
-    @Override // androidx.compose.runtime.SnapshotFlowManagerImpl
+    @Override
     public void dispose$runtime() {
         this.unregisterApplyObserver.dispose();
         clearWatchSetImpl();

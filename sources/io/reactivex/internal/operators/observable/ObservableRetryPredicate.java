@@ -9,7 +9,6 @@ import io.reactivex.exceptions.Exceptions;
 import io.reactivex.functions.Predicate;
 import io.reactivex.internal.disposables.SequentialDisposable;
 import java.util.concurrent.atomic.AtomicInteger;
-/* loaded from: classes5.dex */
 public final class ObservableRetryPredicate<T> extends AbstractObservableWithUpstream<T, T> {
     final long count;
     final Predicate<? super Throwable> predicate;
@@ -20,14 +19,13 @@ public final class ObservableRetryPredicate<T> extends AbstractObservableWithUps
         this.count = j;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     public void subscribeActual(Observer<? super T> observer) {
         SequentialDisposable sequentialDisposable = new SequentialDisposable();
         observer.onSubscribe(sequentialDisposable);
         new RepeatObserver(observer, this.count, this.predicate, sequentialDisposable, this.source).subscribeNext();
     }
 
-    /* loaded from: classes5.dex */
     static final class RepeatObserver<T> extends AtomicInteger implements Observer<T> {
         private static final long serialVersionUID = -7098360935104053232L;
         final Observer<? super T> downstream;
@@ -44,17 +42,17 @@ public final class ObservableRetryPredicate<T> extends AbstractObservableWithUps
             this.remaining = j;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             this.upstream.replace(disposable);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             this.downstream.onNext(t);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             long j = this.remaining;
             if (j != Long.MAX_VALUE) {
@@ -76,7 +74,7 @@ public final class ObservableRetryPredicate<T> extends AbstractObservableWithUps
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             this.downstream.onComplete();
         }

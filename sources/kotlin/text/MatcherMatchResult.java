@@ -7,11 +7,8 @@ import kotlin.collections.AbstractList;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.ranges.IntRange;
 import kotlin.text.MatchResult;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: Regex.kt */
 @Metadata(d1 = {"\u0000@\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\r\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010 \n\u0002\b\u0005\b\u0002\u0018\u00002\u00020\u0001B\u0019\bF\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\f\u0010\u001d\u001a\u0004\u0018\u00010\u0001H\u0096\u0080\u0004R\u000f\u0010\u0002\u001a\u00020\u0003X\u0082\u0084\b¢\u0006\u0002\n\u0000R\u000f\u0010\u0004\u001a\u00020\u0005X\u0082\u0084\b¢\u0006\u0002\n\u0000R\u0015\u0010\b\u001a\u00020\t8BX\u0082\u0084\b¢\u0006\u0006\u001a\u0004\b\n\u0010\u000bR\u0015\u0010\f\u001a\u00020\r8VX\u0096\u0084\b¢\u0006\u0006\u001a\u0004\b\u000e\u0010\u000fR\u0015\u0010\u0010\u001a\u00020\u00118VX\u0096\u0084\b¢\u0006\u0006\u001a\u0004\b\u0012\u0010\u0013R\u0015\u0010\u0014\u001a\u00020\u0015X\u0096\u0084\b¢\u0006\b\n\u0000\u001a\u0004\b\u0016\u0010\u0017R\u0017\u0010\u0018\u001a\n\u0012\u0004\u0012\u00020\u0011\u0018\u00010\u0019X\u0082\u008e\b¢\u0006\u0002\n\u0000R\u001b\u0010\u001a\u001a\b\u0012\u0004\u0012\u00020\u00110\u00198VX\u0096\u0084\b¢\u0006\u0006\u001a\u0004\b\u001b\u0010\u001c¨\u0006\u001e"}, d2 = {"Lkotlin/text/MatcherMatchResult;", "Lkotlin/text/MatchResult;", "matcher", "Ljava/util/regex/Matcher;", "input", "", "<init>", "(Ljava/util/regex/Matcher;Ljava/lang/CharSequence;)V", "matchResult", "Ljava/util/regex/MatchResult;", "getMatchResult", "()Ljava/util/regex/MatchResult;", "range", "Lkotlin/ranges/IntRange;", "getRange", "()Lkotlin/ranges/IntRange;", "value", "", "getValue", "()Ljava/lang/String;", "groups", "Lkotlin/text/MatchGroupCollection;", "getGroups", "()Lkotlin/text/MatchGroupCollection;", "groupValues_", "", "groupValues", "getGroupValues", "()Ljava/util/List;", "next", "kotlin-stdlib"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes5.dex */
-public final class MatcherMatchResult implements MatchResult {
+final class MatcherMatchResult implements MatchResult {
     private List<String> groupValues_;
     private final MatchGroupCollection groups;
     private final CharSequence input;
@@ -25,83 +22,82 @@ public final class MatcherMatchResult implements MatchResult {
         this.groups = new MatcherMatchResult$groups$1(this);
     }
 
-    @Override // kotlin.text.MatchResult
-    public /* bridge */ MatchResult.Destructured getDestructured() {
+    @Override
+    public MatchResult.Destructured getDestructured() {
         return MatchResult.DefaultImpls.getDestructured(this);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final java.util.regex.MatchResult getMatchResult() {
         return this.matcher;
     }
 
-    @Override // kotlin.text.MatchResult
+    @Override
     public IntRange getRange() {
         IntRange range;
         range = RegexKt.range(getMatchResult());
         return range;
     }
 
-    @Override // kotlin.text.MatchResult
+    @Override
     public String getValue() {
         String group = getMatchResult().group();
         Intrinsics.checkNotNullExpressionValue(group, "group(...)");
         return group;
     }
 
-    @Override // kotlin.text.MatchResult
+    @Override
     public MatchGroupCollection getGroups() {
         return this.groups;
     }
 
-    @Override // kotlin.text.MatchResult
+    @Override
     public List<String> getGroupValues() {
         if (this.groupValues_ == null) {
-            this.groupValues_ = new AbstractList<String>() { // from class: kotlin.text.MatcherMatchResult$groupValues$1
-                @Override // kotlin.collections.AbstractCollection, java.util.Collection, java.util.List
-                public final /* bridge */ boolean contains(Object obj) {
+            this.groupValues_ = new AbstractList<String>() {
+                @Override
+                public final boolean contains(Object obj) {
                     if (obj instanceof String) {
                         return contains((String) obj);
                     }
                     return false;
                 }
 
-                public /* bridge */ boolean contains(String str) {
+                public boolean contains(String str) {
                     return super.contains((Object) str);
                 }
 
-                @Override // kotlin.collections.AbstractList, java.util.List
-                public final /* bridge */ int indexOf(Object obj) {
+                @Override
+                public final int indexOf(Object obj) {
                     if (obj instanceof String) {
                         return indexOf((String) obj);
                     }
                     return -1;
                 }
 
-                public /* bridge */ int indexOf(String str) {
+                public int indexOf(String str) {
                     return super.indexOf((Object) str);
                 }
 
-                @Override // kotlin.collections.AbstractList, java.util.List
-                public final /* bridge */ int lastIndexOf(Object obj) {
+                @Override
+                public final int lastIndexOf(Object obj) {
                     if (obj instanceof String) {
                         return lastIndexOf((String) obj);
                     }
                     return -1;
                 }
 
-                public /* bridge */ int lastIndexOf(String str) {
+                public int lastIndexOf(String str) {
                     return super.lastIndexOf((Object) str);
                 }
 
-                @Override // kotlin.collections.AbstractList, kotlin.collections.AbstractCollection
+                @Override
                 public int getSize() {
                     java.util.regex.MatchResult matchResult;
                     matchResult = MatcherMatchResult.this.getMatchResult();
                     return matchResult.groupCount() + 1;
                 }
 
-                @Override // kotlin.collections.AbstractList, java.util.List
+                @Override
                 public String get(int i) {
                     java.util.regex.MatchResult matchResult;
                     matchResult = MatcherMatchResult.this.getMatchResult();
@@ -115,7 +111,7 @@ public final class MatcherMatchResult implements MatchResult {
         return list;
     }
 
-    @Override // kotlin.text.MatchResult
+    @Override
     public MatchResult next() {
         MatchResult findNext;
         int end = getMatchResult().end() + (getMatchResult().end() == getMatchResult().start() ? 1 : 0);

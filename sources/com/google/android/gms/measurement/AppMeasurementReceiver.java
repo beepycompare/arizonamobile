@@ -5,8 +5,6 @@ import android.content.Context;
 import android.content.Intent;
 import androidx.legacy.content.WakefulBroadcastReceiver;
 import com.google.android.gms.measurement.internal.zzhl;
-/* compiled from: com.google.android.gms:play-services-measurement@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class AppMeasurementReceiver extends WakefulBroadcastReceiver implements zzhl.zza {
     private zzhl zza;
 
@@ -14,12 +12,12 @@ public final class AppMeasurementReceiver extends WakefulBroadcastReceiver imple
         return goAsync();
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzhl.zza
+    @Override
     public void doStartService(Context context, Intent intent) {
         startWakefulService(context, intent);
     }
 
-    @Override // android.content.BroadcastReceiver
+    @Override
     public void onReceive(Context context, Intent intent) {
         if (this.zza == null) {
             this.zza = new zzhl(this);

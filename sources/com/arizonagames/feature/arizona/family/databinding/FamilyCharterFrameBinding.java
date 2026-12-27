@@ -10,7 +10,6 @@ import androidx.cardview.widget.CardView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.arizonagames.feature.arizona.family.R;
-/* loaded from: classes3.dex */
 public final class FamilyCharterFrameBinding implements ViewBinding {
     public final TextView activeDay;
     public final TextView activeMonth;
@@ -44,7 +43,7 @@ public final class FamilyCharterFrameBinding implements ViewBinding {
         this.times = textView8;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

@@ -1,7 +1,6 @@
 package dagger.hilt.android.internal.managers;
 
 import dagger.hilt.internal.GeneratedComponentManager;
-/* loaded from: classes3.dex */
 public final class ApplicationComponentManager implements GeneratedComponentManager<Object> {
     private volatile Object component;
     private final ComponentSupplier componentCreator;
@@ -11,7 +10,7 @@ public final class ApplicationComponentManager implements GeneratedComponentMana
         this.componentCreator = componentCreator;
     }
 
-    @Override // dagger.hilt.internal.GeneratedComponentManager
+    @Override
     public Object generatedComponent() {
         if (this.component == null) {
             synchronized (this.componentLock) {

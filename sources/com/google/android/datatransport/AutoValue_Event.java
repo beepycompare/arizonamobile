@@ -1,15 +1,12 @@
 package com.google.android.datatransport;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public final class AutoValue_Event<T> extends Event<T> {
+final class AutoValue_Event<T> extends Event<T> {
     private final Integer code;
     private final EventContext eventContext;
     private final T payload;
     private final Priority priority;
     private final ProductData productData;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public AutoValue_Event(Integer num, T t, Priority priority, ProductData productData, EventContext eventContext) {
+    AutoValue_Event(Integer num, T t, Priority priority, ProductData productData, EventContext eventContext) {
         this.code = num;
         if (t == null) {
             throw new NullPointerException("Null payload");
@@ -23,27 +20,27 @@ public final class AutoValue_Event<T> extends Event<T> {
         this.eventContext = eventContext;
     }
 
-    @Override // com.google.android.datatransport.Event
+    @Override
     public Integer getCode() {
         return this.code;
     }
 
-    @Override // com.google.android.datatransport.Event
+    @Override
     public T getPayload() {
         return this.payload;
     }
 
-    @Override // com.google.android.datatransport.Event
+    @Override
     public Priority getPriority() {
         return this.priority;
     }
 
-    @Override // com.google.android.datatransport.Event
+    @Override
     public ProductData getProductData() {
         return this.productData;
     }
 
-    @Override // com.google.android.datatransport.Event
+    @Override
     public EventContext getEventContext() {
         return this.eventContext;
     }

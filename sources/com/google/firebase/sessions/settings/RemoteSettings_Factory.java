@@ -5,7 +5,6 @@ import com.google.firebase.sessions.ApplicationInfo;
 import com.google.firebase.sessions.TimeProvider;
 import com.google.firebase.sessions.dagger.internal.Factory;
 import com.google.firebase.sessions.dagger.internal.Provider;
-/* loaded from: classes5.dex */
 public final class RemoteSettings_Factory implements Factory<RemoteSettings> {
     private final Provider<ApplicationInfo> appInfoProvider;
     private final Provider<CrashlyticsSettingsFetcher> configsFetcherProvider;
@@ -21,7 +20,7 @@ public final class RemoteSettings_Factory implements Factory<RemoteSettings> {
         this.settingsCacheProvider = provider5;
     }
 
-    @Override // javax.inject.Provider, jakarta.inject.Provider
+    @Override
     public RemoteSettings get() {
         return newInstance(this.timeProvider.get(), this.firebaseInstallationsApiProvider.get(), this.appInfoProvider.get(), this.configsFetcherProvider.get(), this.settingsCacheProvider.get());
     }

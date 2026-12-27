@@ -13,10 +13,9 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
-/* loaded from: classes4.dex */
 public class ToolbarUtils {
-    private static final Comparator<View> VIEW_TOP_COMPARATOR = new Comparator<View>() { // from class: com.google.android.material.internal.ToolbarUtils.1
-        @Override // java.util.Comparator
+    private static final Comparator<View> VIEW_TOP_COMPARATOR = new Comparator<View>() {
+        @Override
         public int compare(View view, View view2) {
             return view.getTop() - view2.getTop();
         }

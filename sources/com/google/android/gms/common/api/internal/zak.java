@@ -9,8 +9,6 @@ import com.google.android.gms.common.internal.Preconditions;
 import io.appmetrica.analytics.coreutils.internal.StringUtils;
 import java.io.FileDescriptor;
 import java.io.PrintWriter;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class zak extends zap {
     private final SparseArray zad;
 
@@ -34,7 +32,7 @@ public final class zak extends zap {
         return (zaj) sparseArray.get(sparseArray.keyAt(i));
     }
 
-    @Override // com.google.android.gms.common.api.internal.LifecycleCallback
+    @Override
     public final void dump(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
         for (int i = 0; i < this.zad.size(); i++) {
             zaj zai = zai(i);
@@ -47,7 +45,7 @@ public final class zak extends zap {
         }
     }
 
-    @Override // com.google.android.gms.common.api.internal.zap, com.google.android.gms.common.api.internal.LifecycleCallback
+    @Override
     public final void onStart() {
         super.onStart();
         SparseArray sparseArray = this.zad;
@@ -69,7 +67,7 @@ public final class zak extends zap {
         }
     }
 
-    @Override // com.google.android.gms.common.api.internal.zap, com.google.android.gms.common.api.internal.LifecycleCallback
+    @Override
     public final void onStop() {
         super.onStop();
         for (int i = 0; i < this.zad.size(); i++) {
@@ -119,7 +117,7 @@ public final class zak extends zap {
         }
     }
 
-    @Override // com.google.android.gms.common.api.internal.zap
+    @Override
     protected final void zad(ConnectionResult connectionResult, int i) {
         Log.w("AutoManageHelper", "Unresolved error while connecting client. Stopping auto-manage.");
         if (i < 0) {
@@ -136,7 +134,7 @@ public final class zak extends zap {
         }
     }
 
-    @Override // com.google.android.gms.common.api.internal.zap
+    @Override
     protected final void zae() {
         for (int i = 0; i < this.zad.size(); i++) {
             zaj zai = zai(i);

@@ -9,47 +9,46 @@ import androidx.media3.exoplayer.drm.ExoMediaDrm;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-/* loaded from: classes3.dex */
 public final class DummyExoMediaDrm implements ExoMediaDrm {
-    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
+    @Override
     public void acquire() {
     }
 
-    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
+    @Override
     public void closeSession(byte[] bArr) {
     }
 
-    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
+    @Override
     public int getCryptoType() {
         return 1;
     }
 
-    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
+    @Override
     public PersistableBundle getMetrics() {
         return null;
     }
 
-    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
+    @Override
     public void release() {
     }
 
-    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
+    @Override
     public void setOnEventListener(ExoMediaDrm.OnEventListener onEventListener) {
     }
 
-    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
+    @Override
     public void setOnExpirationUpdateListener(ExoMediaDrm.OnExpirationUpdateListener onExpirationUpdateListener) {
     }
 
-    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
+    @Override
     public void setOnKeyStatusChangeListener(ExoMediaDrm.OnKeyStatusChangeListener onKeyStatusChangeListener) {
     }
 
-    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
+    @Override
     public void setPropertyByteArray(String str, byte[] bArr) {
     }
 
-    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
+    @Override
     public void setPropertyString(String str, String str2) {
     }
 
@@ -57,57 +56,57 @@ public final class DummyExoMediaDrm implements ExoMediaDrm {
         return new DummyExoMediaDrm();
     }
 
-    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
+    @Override
     public byte[] openSession() throws MediaDrmException {
         throw new MediaDrmException("Attempting to open a session using a dummy ExoMediaDrm.");
     }
 
-    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
+    @Override
     public ExoMediaDrm.KeyRequest getKeyRequest(byte[] bArr, List<DrmInitData.SchemeData> list, int i, HashMap<String, String> hashMap) {
         throw new IllegalStateException();
     }
 
-    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
+    @Override
     public byte[] provideKeyResponse(byte[] bArr, byte[] bArr2) {
         throw new IllegalStateException();
     }
 
-    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
+    @Override
     public ExoMediaDrm.ProvisionRequest getProvisionRequest() {
         throw new IllegalStateException();
     }
 
-    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
+    @Override
     public void provideProvisionResponse(byte[] bArr) {
         throw new IllegalStateException();
     }
 
-    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
+    @Override
     public Map<String, String> queryKeyStatus(byte[] bArr) {
         throw new IllegalStateException();
     }
 
-    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
+    @Override
     public boolean requiresSecureDecoder(byte[] bArr, String str) {
         throw new IllegalStateException();
     }
 
-    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
+    @Override
     public void restoreKeys(byte[] bArr, byte[] bArr2) {
         throw new IllegalStateException();
     }
 
-    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
+    @Override
     public String getPropertyString(String str) {
         return "";
     }
 
-    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
+    @Override
     public byte[] getPropertyByteArray(String str) {
         return Util.EMPTY_BYTE_ARRAY;
     }
 
-    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
+    @Override
     public CryptoConfig createCryptoConfig(byte[] bArr) {
         throw new IllegalStateException();
     }

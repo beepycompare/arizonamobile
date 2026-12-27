@@ -3,7 +3,6 @@ package com.androidplot.ui;
 import android.graphics.RectF;
 import com.androidplot.ui.TableModel;
 import java.util.Iterator;
-/* loaded from: classes3.dex */
 public class DynamicTableModel extends TableModel {
     private int numColumns;
     private int numRows;
@@ -18,7 +17,7 @@ public class DynamicTableModel extends TableModel {
         this.numRows = i2;
     }
 
-    @Override // com.androidplot.ui.TableModel
+    @Override
     public TableModelIterator getIterator(RectF rectF, int i) {
         return new TableModelIterator(this, rectF, i);
     }
@@ -65,9 +64,7 @@ public class DynamicTableModel extends TableModel {
         this.numColumns = i;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public class TableModelIterator implements Iterator<RectF> {
+    private class TableModelIterator implements Iterator<RectF> {
         private int calculatedColumns;
         private int calculatedNumElements;
         private int calculatedRows;
@@ -105,13 +102,12 @@ public class DynamicTableModel extends TableModel {
             this.lastElementRect = dynamicTableModel.getCellRect(rectF, i);
         }
 
-        @Override // java.util.Iterator
+        @Override
         public boolean hasNext() {
             return this.isOk && this.lastElement < this.calculatedNumElements;
         }
 
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // java.util.Iterator
+        @Override
         public RectF next() {
             if (!hasNext()) {
                 this.isOk = false;
@@ -151,18 +147,15 @@ public class DynamicTableModel extends TableModel {
             return rectF;
         }
 
-        @Override // java.util.Iterator
+        @Override
         public void remove() {
             throw new UnsupportedOperationException();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: com.androidplot.ui.DynamicTableModel$1  reason: invalid class name */
-    /* loaded from: classes3.dex */
-    public static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$androidplot$ui$TableModel$Axis;
-        static final /* synthetic */ int[] $SwitchMap$com$androidplot$ui$TableOrder;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$androidplot$ui$TableModel$Axis;
+        static final int[] $SwitchMap$com$androidplot$ui$TableOrder;
 
         static {
             int[] iArr = new int[TableOrder.values().length];

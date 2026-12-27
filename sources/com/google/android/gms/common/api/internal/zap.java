@@ -10,31 +10,24 @@ import androidx.compose.animation.core.MutatorMutex$$ExternalSyntheticBackportWi
 import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.GoogleApiAvailability;
 import java.util.concurrent.atomic.AtomicReference;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public abstract class zap extends LifecycleCallback implements DialogInterface.OnCancelListener {
     protected volatile boolean zaa;
     protected final AtomicReference zab;
     protected final GoogleApiAvailability zac;
     private final Handler zad;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zap(LifecycleFragment lifecycleFragment, GoogleApiAvailability googleApiAvailability) {
+    zap(LifecycleFragment lifecycleFragment, GoogleApiAvailability googleApiAvailability) {
         super(lifecycleFragment);
         this.zab = new AtomicReference(null);
         this.zad = new com.google.android.gms.internal.base.zao(Looper.getMainLooper());
         this.zac = googleApiAvailability;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: zaa */
     public final void zag() {
         this.zab.set(null);
         zae();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: zab */
     public final void zah(ConnectionResult connectionResult, int i) {
         this.zab.set(null);
         zad(connectionResult, i);
@@ -47,7 +40,7 @@ public abstract class zap extends LifecycleCallback implements DialogInterface.O
         return zamVar.zaa();
     }
 
-    @Override // com.google.android.gms.common.api.internal.LifecycleCallback
+    @Override
     public final void onActivityResult(int i, int i2, Intent intent) {
         zam zamVar = (zam) this.zab.get();
         if (i != 1) {
@@ -79,12 +72,12 @@ public abstract class zap extends LifecycleCallback implements DialogInterface.O
         }
     }
 
-    @Override // android.content.DialogInterface.OnCancelListener
+    @Override
     public final void onCancel(DialogInterface dialogInterface) {
         zah(new ConnectionResult(13, null), zac((zam) this.zab.get()));
     }
 
-    @Override // com.google.android.gms.common.api.internal.LifecycleCallback
+    @Override
     public final void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         if (bundle != null) {
@@ -92,7 +85,7 @@ public abstract class zap extends LifecycleCallback implements DialogInterface.O
         }
     }
 
-    @Override // com.google.android.gms.common.api.internal.LifecycleCallback
+    @Override
     public final void onSaveInstanceState(Bundle bundle) {
         super.onSaveInstanceState(bundle);
         zam zamVar = (zam) this.zab.get();
@@ -105,13 +98,13 @@ public abstract class zap extends LifecycleCallback implements DialogInterface.O
         bundle.putParcelable("failed_resolution", zamVar.zab().getResolution());
     }
 
-    @Override // com.google.android.gms.common.api.internal.LifecycleCallback
+    @Override
     public void onStart() {
         super.onStart();
         this.zaa = true;
     }
 
-    @Override // com.google.android.gms.common.api.internal.LifecycleCallback
+    @Override
     public void onStop() {
         super.onStop();
         this.zaa = false;

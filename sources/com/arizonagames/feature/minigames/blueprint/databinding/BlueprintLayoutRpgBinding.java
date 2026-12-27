@@ -10,7 +10,6 @@ import androidx.constraintlayout.widget.Guideline;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.arizonagames.feature.minigames.blueprint.R;
-/* loaded from: classes.dex */
 public final class BlueprintLayoutRpgBinding implements ViewBinding {
     public final Guideline guidelineRpgStage1;
     public final Guideline guidelineRpgStage2;
@@ -38,7 +37,7 @@ public final class BlueprintLayoutRpgBinding implements ViewBinding {
         this.rpgTouchAreaStage4 = relativeLayout4;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

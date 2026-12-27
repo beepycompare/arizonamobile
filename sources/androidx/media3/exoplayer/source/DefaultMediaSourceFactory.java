@@ -43,7 +43,6 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
-/* loaded from: classes3.dex */
 public final class DefaultMediaSourceFactory implements MediaSourceFactory {
     private static final String TAG = "DMediaSourceFactory";
     private AdViewProvider adViewProvider;
@@ -64,7 +63,6 @@ public final class DefaultMediaSourceFactory implements MediaSourceFactory {
     private SubtitleParser.Factory subtitleParserFactory;
 
     @Deprecated
-    /* loaded from: classes3.dex */
     public interface AdsLoaderProvider extends AdsLoader.Provider {
     }
 
@@ -98,7 +96,7 @@ public final class DefaultMediaSourceFactory implements MediaSourceFactory {
         this.parseSubtitlesDuringExtraction = true;
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource.Factory
+    @Override
     @Deprecated
     public DefaultMediaSourceFactory experimentalParseSubtitlesDuringExtraction(boolean z) {
         this.parseSubtitlesDuringExtraction = z;
@@ -106,14 +104,14 @@ public final class DefaultMediaSourceFactory implements MediaSourceFactory {
         return this;
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource.Factory
+    @Override
     public DefaultMediaSourceFactory setSubtitleParserFactory(SubtitleParser.Factory factory) {
         this.subtitleParserFactory = (SubtitleParser.Factory) Preconditions.checkNotNull(factory);
         this.delegateFactoryLoader.setSubtitleParserFactory(factory);
         return this;
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource.Factory
+    @Override
     public DefaultMediaSourceFactory experimentalSetCodecsToParseWithinGopSampleDependencies(int i) {
         this.delegateFactoryLoader.setCodecsToParseWithinGopSampleDependencies(i);
         return this;
@@ -184,19 +182,19 @@ public final class DefaultMediaSourceFactory implements MediaSourceFactory {
         return this;
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource.Factory
+    @Override
     public DefaultMediaSourceFactory setCmcdConfigurationFactory(CmcdConfiguration.Factory factory) {
         this.delegateFactoryLoader.setCmcdConfigurationFactory((CmcdConfiguration.Factory) Preconditions.checkNotNull(factory));
         return this;
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource.Factory
+    @Override
     public DefaultMediaSourceFactory setDrmSessionManagerProvider(DrmSessionManagerProvider drmSessionManagerProvider) {
         this.delegateFactoryLoader.setDrmSessionManagerProvider((DrmSessionManagerProvider) Preconditions.checkNotNull(drmSessionManagerProvider, "MediaSource.Factory#setDrmSessionManagerProvider no longer handles null by instantiating a new DefaultDrmSessionManagerProvider. Explicitly construct and pass an instance in order to retain the old behavior."));
         return this;
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource.Factory
+    @Override
     public DefaultMediaSourceFactory setLoadErrorHandlingPolicy(LoadErrorHandlingPolicy loadErrorHandlingPolicy) {
         this.loadErrorHandlingPolicy = (LoadErrorHandlingPolicy) Preconditions.checkNotNull(loadErrorHandlingPolicy, "MediaSource.Factory#setLoadErrorHandlingPolicy no longer handles null by instantiating a new DefaultLoadErrorHandlingPolicy. Explicitly construct and pass an instance in order to retain the old behavior.");
         this.delegateFactoryLoader.setLoadErrorHandlingPolicy(loadErrorHandlingPolicy);
@@ -214,18 +212,18 @@ public final class DefaultMediaSourceFactory implements MediaSourceFactory {
         return this;
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource.Factory
+    @Override
     public MediaSource.Factory setDownloadExecutor(Supplier<ReleasableExecutor> supplier) {
         this.delegateFactoryLoader.setDownloadExecutor(supplier);
         return this;
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource.Factory
+    @Override
     public int[] getSupportedTypes() {
         return this.delegateFactoryLoader.getSupportedTypes();
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource.Factory
+    @Override
     public MediaSource createMediaSource(MediaItem mediaItem) {
         Preconditions.checkNotNull(mediaItem.localConfiguration);
         String scheme = mediaItem.localConfiguration.uri.getScheme();
@@ -270,8 +268,8 @@ public final class DefaultMediaSourceFactory implements MediaSourceFactory {
                 for (int i = 0; i < immutableList.size(); i++) {
                     if (this.parseSubtitlesDuringExtraction) {
                         final Format build2 = new Format.Builder().setSampleMimeType(immutableList.get(i).mimeType).setLanguage(immutableList.get(i).language).setSelectionFlags(immutableList.get(i).selectionFlags).setRoleFlags(immutableList.get(i).roleFlags).setLabel(immutableList.get(i).label).setId(immutableList.get(i).id).build();
-                        ProgressiveMediaSource.Factory factory = new ProgressiveMediaSource.Factory(this.dataSourceFactory, new ExtractorsFactory() { // from class: androidx.media3.exoplayer.source.DefaultMediaSourceFactory$$ExternalSyntheticLambda0
-                            @Override // androidx.media3.extractor.ExtractorsFactory
+                        ProgressiveMediaSource.Factory factory = new ProgressiveMediaSource.Factory(this.dataSourceFactory, new ExtractorsFactory() {
+                            @Override
                             public final Extractor[] createExtractors() {
                                 return DefaultMediaSourceFactory.this.m8943xeef04c56(build2);
                             }
@@ -302,9 +300,7 @@ public final class DefaultMediaSourceFactory implements MediaSourceFactory {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$createMediaSource$0$androidx-media3-exoplayer-source-DefaultMediaSourceFactory  reason: not valid java name */
-    public /* synthetic */ Extractor[] m8943xeef04c56(Format format) {
+    Extractor[] m8943xeef04c56(Format format) {
         Extractor unknownSubtitlesExtractor;
         Extractor[] extractorArr = new Extractor[1];
         if (this.subtitleParserFactory.supportsFormat(format)) {
@@ -347,9 +343,7 @@ public final class DefaultMediaSourceFactory implements MediaSourceFactory {
         return new AdsMediaSource(mediaSource, dataSpec, of, this, adsLoader, adViewProvider, true, false);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class DelegateFactoryLoader {
+    private static final class DelegateFactoryLoader {
         private CmcdConfiguration.Factory cmcdConfigurationFactory;
         private DataSource.Factory dataSourceFactory;
         private Supplier<ReleasableExecutor> downloadExecutorSupplier;
@@ -459,12 +453,10 @@ public final class DefaultMediaSourceFactory implements MediaSourceFactory {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setLoadOnlySelectedTracks(boolean z) {
             this.loadOnlySelectedTracks = z;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setHeifExtractorFlags(int i) {
             ExtractorsFactory extractorsFactory = this.extractorsFactory;
             if (extractorsFactory instanceof DefaultExtractorsFactory) {
@@ -505,8 +497,8 @@ public final class DefaultMediaSourceFactory implements MediaSourceFactory {
             final DataSource.Factory factory = (DataSource.Factory) Preconditions.checkNotNull(this.dataSourceFactory);
             if (i == 0) {
                 final Class<? extends U> asSubclass = Class.forName("androidx.media3.exoplayer.dash.DashMediaSource$Factory").asSubclass(MediaSource.Factory.class);
-                supplier = new Supplier() { // from class: androidx.media3.exoplayer.source.DefaultMediaSourceFactory$DelegateFactoryLoader$$ExternalSyntheticLambda0
-                    @Override // com.google.common.base.Supplier
+                supplier = new Supplier() {
+                    @Override
                     public final Object get() {
                         MediaSource.Factory newInstance;
                         newInstance = DefaultMediaSourceFactory.newInstance(asSubclass, factory);
@@ -515,8 +507,8 @@ public final class DefaultMediaSourceFactory implements MediaSourceFactory {
                 };
             } else if (i == 1) {
                 final Class<? extends U> asSubclass2 = Class.forName("androidx.media3.exoplayer.smoothstreaming.SsMediaSource$Factory").asSubclass(MediaSource.Factory.class);
-                supplier = new Supplier() { // from class: androidx.media3.exoplayer.source.DefaultMediaSourceFactory$DelegateFactoryLoader$$ExternalSyntheticLambda1
-                    @Override // com.google.common.base.Supplier
+                supplier = new Supplier() {
+                    @Override
                     public final Object get() {
                         MediaSource.Factory newInstance;
                         newInstance = DefaultMediaSourceFactory.newInstance(asSubclass2, factory);
@@ -525,8 +517,8 @@ public final class DefaultMediaSourceFactory implements MediaSourceFactory {
                 };
             } else if (i == 2) {
                 final Class<? extends U> asSubclass3 = Class.forName("androidx.media3.exoplayer.hls.HlsMediaSource$Factory").asSubclass(MediaSource.Factory.class);
-                supplier = new Supplier() { // from class: androidx.media3.exoplayer.source.DefaultMediaSourceFactory$DelegateFactoryLoader$$ExternalSyntheticLambda2
-                    @Override // com.google.common.base.Supplier
+                supplier = new Supplier() {
+                    @Override
                     public final Object get() {
                         MediaSource.Factory newInstance;
                         newInstance = DefaultMediaSourceFactory.newInstance(asSubclass3, factory);
@@ -536,8 +528,8 @@ public final class DefaultMediaSourceFactory implements MediaSourceFactory {
             } else {
                 if (i == 3) {
                     final Class<? extends U> asSubclass4 = Class.forName("androidx.media3.exoplayer.rtsp.RtspMediaSource$Factory").asSubclass(MediaSource.Factory.class);
-                    supplier2 = new Supplier() { // from class: androidx.media3.exoplayer.source.DefaultMediaSourceFactory$DelegateFactoryLoader$$ExternalSyntheticLambda3
-                        @Override // com.google.common.base.Supplier
+                    supplier2 = new Supplier() {
+                        @Override
                         public final Object get() {
                             MediaSource.Factory newInstance;
                             newInstance = DefaultMediaSourceFactory.newInstance(asSubclass4);
@@ -545,8 +537,8 @@ public final class DefaultMediaSourceFactory implements MediaSourceFactory {
                         }
                     };
                 } else if (i == 4) {
-                    supplier2 = new Supplier() { // from class: androidx.media3.exoplayer.source.DefaultMediaSourceFactory$DelegateFactoryLoader$$ExternalSyntheticLambda4
-                        @Override // com.google.common.base.Supplier
+                    supplier2 = new Supplier() {
+                        @Override
                         public final Object get() {
                             return DefaultMediaSourceFactory.DelegateFactoryLoader.this.m8944xa479647d(factory);
                         }
@@ -562,26 +554,23 @@ public final class DefaultMediaSourceFactory implements MediaSourceFactory {
             return supplier2;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$loadSupplier$4$androidx-media3-exoplayer-source-DefaultMediaSourceFactory$DelegateFactoryLoader  reason: not valid java name */
-        public /* synthetic */ MediaSource.Factory m8944xa479647d(DataSource.Factory factory) {
+        MediaSource.Factory m8944xa479647d(DataSource.Factory factory) {
             return new ProgressiveMediaSource.Factory(factory, this.extractorsFactory).setLoadOnlySelectedTracks(this.loadOnlySelectedTracks);
         }
     }
 
-    /* loaded from: classes3.dex */
     private static final class UnknownSubtitlesExtractor implements Extractor {
         private final Format format;
 
-        @Override // androidx.media3.extractor.Extractor
+        @Override
         public void release() {
         }
 
-        @Override // androidx.media3.extractor.Extractor
+        @Override
         public void seek(long j, long j2) {
         }
 
-        @Override // androidx.media3.extractor.Extractor
+        @Override
         public boolean sniff(ExtractorInput extractorInput) {
             return true;
         }
@@ -590,7 +579,7 @@ public final class DefaultMediaSourceFactory implements MediaSourceFactory {
             this.format = format;
         }
 
-        @Override // androidx.media3.extractor.Extractor
+        @Override
         public void init(ExtractorOutput extractorOutput) {
             TrackOutput track = extractorOutput.track(0, 3);
             extractorOutput.seekMap(new SeekMap.Unseekable(C.TIME_UNSET));
@@ -598,13 +587,12 @@ public final class DefaultMediaSourceFactory implements MediaSourceFactory {
             track.format(this.format.buildUpon().setSampleMimeType(MimeTypes.TEXT_UNKNOWN).setCodecs(this.format.sampleMimeType).build());
         }
 
-        @Override // androidx.media3.extractor.Extractor
+        @Override
         public int read(ExtractorInput extractorInput, PositionHolder positionHolder) throws IOException {
             return extractorInput.skip(Integer.MAX_VALUE) == -1 ? -1 : 0;
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static MediaSource.Factory newInstance(Class<? extends MediaSource.Factory> cls, DataSource.Factory factory) {
         try {
             return cls.getConstructor(DataSource.Factory.class).newInstance(factory);
@@ -613,7 +601,6 @@ public final class DefaultMediaSourceFactory implements MediaSourceFactory {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static MediaSource.Factory newInstance(Class<? extends MediaSource.Factory> cls) {
         try {
             return cls.getConstructor(new Class[0]).newInstance(new Object[0]);

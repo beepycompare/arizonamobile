@@ -43,13 +43,11 @@ import androidx.media3.exoplayer.video.spherical.CameraMotionListener;
 import androidx.media3.extractor.ExtractorsFactory;
 import java.util.List;
 @Deprecated
-/* loaded from: classes3.dex */
 public class SimpleExoPlayer extends BasePlayer implements ExoPlayer {
     private final ConditionVariable constructorFinished;
     private final ExoPlayerImpl player;
 
     @Deprecated
-    /* loaded from: classes3.dex */
     public static final class Builder {
         private final ExoPlayer.Builder wrappedBuilder;
 
@@ -231,8 +229,7 @@ public class SimpleExoPlayer extends BasePlayer implements ExoPlayer {
         this(builder.wrappedBuilder);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public SimpleExoPlayer(ExoPlayer.Builder builder) {
+    SimpleExoPlayer(ExoPlayer.Builder builder) {
         ConditionVariable conditionVariable = new ConditionVariable();
         this.constructorFinished = conditionVariable;
         try {
@@ -244,932 +241,932 @@ public class SimpleExoPlayer extends BasePlayer implements ExoPlayer {
         }
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public boolean isSleepingForOffload() {
         blockUntilConstructorFinished();
         return this.player.isSleepingForOffload();
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setVideoScalingMode(int i) {
         blockUntilConstructorFinished();
         this.player.setVideoScalingMode(i);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public int getVideoScalingMode() {
         blockUntilConstructorFinished();
         return this.player.getVideoScalingMode();
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setVideoChangeFrameRateStrategy(int i) {
         blockUntilConstructorFinished();
         this.player.setVideoChangeFrameRateStrategy(i);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public int getVideoChangeFrameRateStrategy() {
         blockUntilConstructorFinished();
         return this.player.getVideoChangeFrameRateStrategy();
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public VideoSize getVideoSize() {
         blockUntilConstructorFinished();
         return this.player.getVideoSize();
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public Size getSurfaceSize() {
         blockUntilConstructorFinished();
         return this.player.getSurfaceSize();
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void clearVideoSurface() {
         blockUntilConstructorFinished();
         this.player.clearVideoSurface();
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void clearVideoSurface(Surface surface) {
         blockUntilConstructorFinished();
         this.player.clearVideoSurface(surface);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void setVideoSurface(Surface surface) {
         blockUntilConstructorFinished();
         this.player.setVideoSurface(surface);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void setVideoSurfaceHolder(SurfaceHolder surfaceHolder) {
         blockUntilConstructorFinished();
         this.player.setVideoSurfaceHolder(surfaceHolder);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void clearVideoSurfaceHolder(SurfaceHolder surfaceHolder) {
         blockUntilConstructorFinished();
         this.player.clearVideoSurfaceHolder(surfaceHolder);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void setVideoSurfaceView(SurfaceView surfaceView) {
         blockUntilConstructorFinished();
         this.player.setVideoSurfaceView(surfaceView);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void clearVideoSurfaceView(SurfaceView surfaceView) {
         blockUntilConstructorFinished();
         this.player.clearVideoSurfaceView(surfaceView);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void setVideoTextureView(TextureView textureView) {
         blockUntilConstructorFinished();
         this.player.setVideoTextureView(textureView);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void clearVideoTextureView(TextureView textureView) {
         blockUntilConstructorFinished();
         this.player.clearVideoTextureView(textureView);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void addAudioOffloadListener(ExoPlayer.AudioOffloadListener audioOffloadListener) {
         blockUntilConstructorFinished();
         this.player.addAudioOffloadListener(audioOffloadListener);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void removeAudioOffloadListener(ExoPlayer.AudioOffloadListener audioOffloadListener) {
         blockUntilConstructorFinished();
         this.player.removeAudioOffloadListener(audioOffloadListener);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void setAudioAttributes(AudioAttributes audioAttributes, boolean z) {
         blockUntilConstructorFinished();
         this.player.setAudioAttributes(audioAttributes, z);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public AudioAttributes getAudioAttributes() {
         blockUntilConstructorFinished();
         return this.player.getAudioAttributes();
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setAudioSessionId(int i) {
         blockUntilConstructorFinished();
         this.player.setAudioSessionId(i);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public int getAudioSessionId() {
         blockUntilConstructorFinished();
         return this.player.getAudioSessionId();
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setAuxEffectInfo(AuxEffectInfo auxEffectInfo) {
         blockUntilConstructorFinished();
         this.player.setAuxEffectInfo(auxEffectInfo);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void clearAuxEffectInfo() {
         blockUntilConstructorFinished();
         this.player.clearAuxEffectInfo();
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setPreferredAudioDevice(AudioDeviceInfo audioDeviceInfo) {
         blockUntilConstructorFinished();
         this.player.setPreferredAudioDevice(audioDeviceInfo);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setVirtualDeviceId(int i) {
         blockUntilConstructorFinished();
         this.player.setVirtualDeviceId(i);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void setVolume(float f) {
         blockUntilConstructorFinished();
         this.player.setVolume(f);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public float getVolume() {
         blockUntilConstructorFinished();
         return this.player.getVolume();
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void mute() {
         blockUntilConstructorFinished();
         this.player.mute();
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void unmute() {
         blockUntilConstructorFinished();
         this.player.unmute();
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public boolean getSkipSilenceEnabled() {
         blockUntilConstructorFinished();
         return this.player.getSkipSilenceEnabled();
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setVideoEffects(List<Effect> list) {
         blockUntilConstructorFinished();
         this.player.setVideoEffects(list);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setSkipSilenceEnabled(boolean z) {
         blockUntilConstructorFinished();
         this.player.setSkipSilenceEnabled(z);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setScrubbingModeEnabled(boolean z) {
         blockUntilConstructorFinished();
         this.player.setScrubbingModeEnabled(z);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public boolean isScrubbingModeEnabled() {
         blockUntilConstructorFinished();
         return this.player.isScrubbingModeEnabled();
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setScrubbingModeParameters(ScrubbingModeParameters scrubbingModeParameters) {
         blockUntilConstructorFinished();
         this.player.setScrubbingModeParameters(scrubbingModeParameters);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public ScrubbingModeParameters getScrubbingModeParameters() {
         blockUntilConstructorFinished();
         return this.player.getScrubbingModeParameters();
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public AnalyticsCollector getAnalyticsCollector() {
         blockUntilConstructorFinished();
         return this.player.getAnalyticsCollector();
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void addAnalyticsListener(AnalyticsListener analyticsListener) {
         blockUntilConstructorFinished();
         this.player.addAnalyticsListener(analyticsListener);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void removeAnalyticsListener(AnalyticsListener analyticsListener) {
         blockUntilConstructorFinished();
         this.player.removeAnalyticsListener(analyticsListener);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setHandleAudioBecomingNoisy(boolean z) {
         blockUntilConstructorFinished();
         this.player.setHandleAudioBecomingNoisy(z);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setPriority(int i) {
         blockUntilConstructorFinished();
         this.player.setPriority(i);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setPriorityTaskManager(PriorityTaskManager priorityTaskManager) {
         blockUntilConstructorFinished();
         this.player.setPriorityTaskManager(priorityTaskManager);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public Format getVideoFormat() {
         blockUntilConstructorFinished();
         return this.player.getVideoFormat();
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public Format getAudioFormat() {
         blockUntilConstructorFinished();
         return this.player.getAudioFormat();
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public DecoderCounters getVideoDecoderCounters() {
         blockUntilConstructorFinished();
         return this.player.getVideoDecoderCounters();
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public DecoderCounters getAudioDecoderCounters() {
         blockUntilConstructorFinished();
         return this.player.getAudioDecoderCounters();
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setVideoFrameMetadataListener(VideoFrameMetadataListener videoFrameMetadataListener) {
         blockUntilConstructorFinished();
         this.player.setVideoFrameMetadataListener(videoFrameMetadataListener);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void clearVideoFrameMetadataListener(VideoFrameMetadataListener videoFrameMetadataListener) {
         blockUntilConstructorFinished();
         this.player.clearVideoFrameMetadataListener(videoFrameMetadataListener);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setCameraMotionListener(CameraMotionListener cameraMotionListener) {
         blockUntilConstructorFinished();
         this.player.setCameraMotionListener(cameraMotionListener);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void clearCameraMotionListener(CameraMotionListener cameraMotionListener) {
         blockUntilConstructorFinished();
         this.player.clearCameraMotionListener(cameraMotionListener);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public CueGroup getCurrentCues() {
         blockUntilConstructorFinished();
         return this.player.getCurrentCues();
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public Looper getPlaybackLooper() {
         blockUntilConstructorFinished();
         return this.player.getPlaybackLooper();
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public Looper getApplicationLooper() {
         blockUntilConstructorFinished();
         return this.player.getApplicationLooper();
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public Clock getClock() {
         blockUntilConstructorFinished();
         return this.player.getClock();
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void addListener(Player.Listener listener) {
         blockUntilConstructorFinished();
         this.player.addListener(listener);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void removeListener(Player.Listener listener) {
         blockUntilConstructorFinished();
         this.player.removeListener(listener);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public int getPlaybackState() {
         blockUntilConstructorFinished();
         return this.player.getPlaybackState();
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public int getPlaybackSuppressionReason() {
         blockUntilConstructorFinished();
         return this.player.getPlaybackSuppressionReason();
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public ExoPlaybackException getPlayerError() {
         blockUntilConstructorFinished();
         return this.player.getPlayerError();
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public Player.Commands getAvailableCommands() {
         blockUntilConstructorFinished();
         return this.player.getAvailableCommands();
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void prepare() {
         blockUntilConstructorFinished();
         this.player.prepare();
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     @Deprecated
     public void prepare(MediaSource mediaSource) {
         blockUntilConstructorFinished();
         this.player.prepare(mediaSource);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     @Deprecated
     public void prepare(MediaSource mediaSource, boolean z, boolean z2) {
         blockUntilConstructorFinished();
         this.player.prepare(mediaSource, z, z2);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void setMediaItems(List<MediaItem> list, boolean z) {
         blockUntilConstructorFinished();
         this.player.setMediaItems(list, z);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void setMediaItems(List<MediaItem> list, int i, long j) {
         blockUntilConstructorFinished();
         this.player.setMediaItems(list, i, j);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setMediaSources(List<MediaSource> list) {
         blockUntilConstructorFinished();
         this.player.setMediaSources(list);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setMediaSources(List<MediaSource> list, boolean z) {
         blockUntilConstructorFinished();
         this.player.setMediaSources(list, z);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setMediaSources(List<MediaSource> list, int i, long j) {
         blockUntilConstructorFinished();
         this.player.setMediaSources(list, i, j);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setMediaSource(MediaSource mediaSource) {
         blockUntilConstructorFinished();
         this.player.setMediaSource(mediaSource);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setMediaSource(MediaSource mediaSource, boolean z) {
         blockUntilConstructorFinished();
         this.player.setMediaSource(mediaSource, z);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setMediaSource(MediaSource mediaSource, long j) {
         blockUntilConstructorFinished();
         this.player.setMediaSource(mediaSource, j);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void addMediaItems(int i, List<MediaItem> list) {
         blockUntilConstructorFinished();
         this.player.addMediaItems(i, list);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void addMediaSource(MediaSource mediaSource) {
         blockUntilConstructorFinished();
         this.player.addMediaSource(mediaSource);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void addMediaSource(int i, MediaSource mediaSource) {
         blockUntilConstructorFinished();
         this.player.addMediaSource(i, mediaSource);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void addMediaSources(List<MediaSource> list) {
         blockUntilConstructorFinished();
         this.player.addMediaSources(list);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void addMediaSources(int i, List<MediaSource> list) {
         blockUntilConstructorFinished();
         this.player.addMediaSources(i, list);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void moveMediaItems(int i, int i2, int i3) {
         blockUntilConstructorFinished();
         this.player.moveMediaItems(i, i2, i3);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void replaceMediaItems(int i, int i2, List<MediaItem> list) {
         blockUntilConstructorFinished();
         this.player.replaceMediaItems(i, i2, list);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void removeMediaItems(int i, int i2) {
         blockUntilConstructorFinished();
         this.player.removeMediaItems(i, i2);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setShuffleOrder(ShuffleOrder shuffleOrder) {
         blockUntilConstructorFinished();
         this.player.setShuffleOrder(shuffleOrder);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public ShuffleOrder getShuffleOrder() {
         blockUntilConstructorFinished();
         return this.player.getShuffleOrder();
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void setPlayWhenReady(boolean z) {
         blockUntilConstructorFinished();
         this.player.setPlayWhenReady(z);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public boolean getPlayWhenReady() {
         blockUntilConstructorFinished();
         return this.player.getPlayWhenReady();
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setPauseAtEndOfMediaItems(boolean z) {
         blockUntilConstructorFinished();
         this.player.setPauseAtEndOfMediaItems(z);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public boolean getPauseAtEndOfMediaItems() {
         blockUntilConstructorFinished();
         return this.player.getPauseAtEndOfMediaItems();
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public int getRepeatMode() {
         blockUntilConstructorFinished();
         return this.player.getRepeatMode();
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void setRepeatMode(int i) {
         blockUntilConstructorFinished();
         this.player.setRepeatMode(i);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setPreloadConfiguration(ExoPlayer.PreloadConfiguration preloadConfiguration) {
         blockUntilConstructorFinished();
         this.player.setPreloadConfiguration(preloadConfiguration);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public ExoPlayer.PreloadConfiguration getPreloadConfiguration() {
         blockUntilConstructorFinished();
         return this.player.getPreloadConfiguration();
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void setShuffleModeEnabled(boolean z) {
         blockUntilConstructorFinished();
         this.player.setShuffleModeEnabled(z);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public boolean getShuffleModeEnabled() {
         blockUntilConstructorFinished();
         return this.player.getShuffleModeEnabled();
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public boolean isLoading() {
         blockUntilConstructorFinished();
         return this.player.isLoading();
     }
 
-    @Override // androidx.media3.common.BasePlayer
+    @Override
     protected void seekTo(int i, long j, int i2, boolean z) {
         blockUntilConstructorFinished();
         this.player.seekTo(i, j, i2, z);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public long getSeekBackIncrement() {
         blockUntilConstructorFinished();
         return this.player.getSeekBackIncrement();
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public long getSeekForwardIncrement() {
         blockUntilConstructorFinished();
         return this.player.getSeekForwardIncrement();
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public long getMaxSeekToPreviousPosition() {
         blockUntilConstructorFinished();
         return this.player.getMaxSeekToPreviousPosition();
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void setPlaybackParameters(PlaybackParameters playbackParameters) {
         blockUntilConstructorFinished();
         this.player.setPlaybackParameters(playbackParameters);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public PlaybackParameters getPlaybackParameters() {
         blockUntilConstructorFinished();
         return this.player.getPlaybackParameters();
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setSeekParameters(SeekParameters seekParameters) {
         blockUntilConstructorFinished();
         this.player.setSeekParameters(seekParameters);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public SeekParameters getSeekParameters() {
         blockUntilConstructorFinished();
         return this.player.getSeekParameters();
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setMaxSeekToPreviousPositionMs(long j) {
         blockUntilConstructorFinished();
         this.player.setMaxSeekToPreviousPositionMs(j);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setSeekBackIncrementMs(long j) {
         blockUntilConstructorFinished();
         this.player.setSeekBackIncrementMs(j);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setSeekForwardIncrementMs(long j) {
         blockUntilConstructorFinished();
         this.player.setSeekForwardIncrementMs(j);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setForegroundMode(boolean z) {
         blockUntilConstructorFinished();
         this.player.setForegroundMode(z);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void stop() {
         blockUntilConstructorFinished();
         this.player.stop();
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void release() {
         blockUntilConstructorFinished();
         this.player.release();
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public PlayerMessage createMessage(PlayerMessage.Target target) {
         blockUntilConstructorFinished();
         return this.player.createMessage(target);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public int getRendererCount() {
         blockUntilConstructorFinished();
         return this.player.getRendererCount();
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public int getRendererType(int i) {
         blockUntilConstructorFinished();
         return this.player.getRendererType(i);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public Renderer getRenderer(int i) {
         blockUntilConstructorFinished();
         return this.player.getRenderer(i);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public Renderer getSecondaryRenderer(int i) {
         blockUntilConstructorFinished();
         return this.player.getSecondaryRenderer(i);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public TrackSelector getTrackSelector() {
         blockUntilConstructorFinished();
         return this.player.getTrackSelector();
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     @Deprecated
     public TrackGroupArray getCurrentTrackGroups() {
         blockUntilConstructorFinished();
         return this.player.getCurrentTrackGroups();
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     @Deprecated
     public TrackSelectionArray getCurrentTrackSelections() {
         blockUntilConstructorFinished();
         return this.player.getCurrentTrackSelections();
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public Tracks getCurrentTracks() {
         blockUntilConstructorFinished();
         return this.player.getCurrentTracks();
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public TrackSelectionParameters getTrackSelectionParameters() {
         blockUntilConstructorFinished();
         return this.player.getTrackSelectionParameters();
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void setTrackSelectionParameters(TrackSelectionParameters trackSelectionParameters) {
         blockUntilConstructorFinished();
         this.player.setTrackSelectionParameters(trackSelectionParameters);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public MediaMetadata getMediaMetadata() {
         blockUntilConstructorFinished();
         return this.player.getMediaMetadata();
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public MediaMetadata getPlaylistMetadata() {
         blockUntilConstructorFinished();
         return this.player.getPlaylistMetadata();
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void setPlaylistMetadata(MediaMetadata mediaMetadata) {
         blockUntilConstructorFinished();
         this.player.setPlaylistMetadata(mediaMetadata);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public Timeline getCurrentTimeline() {
         blockUntilConstructorFinished();
         return this.player.getCurrentTimeline();
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public int getCurrentPeriodIndex() {
         blockUntilConstructorFinished();
         return this.player.getCurrentPeriodIndex();
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public int getCurrentMediaItemIndex() {
         blockUntilConstructorFinished();
         return this.player.getCurrentMediaItemIndex();
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public long getDuration() {
         blockUntilConstructorFinished();
         return this.player.getDuration();
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public long getCurrentPosition() {
         blockUntilConstructorFinished();
         return this.player.getCurrentPosition();
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public long getBufferedPosition() {
         blockUntilConstructorFinished();
         return this.player.getBufferedPosition();
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public long getTotalBufferedDuration() {
         blockUntilConstructorFinished();
         return this.player.getTotalBufferedDuration();
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public boolean isPlayingAd() {
         blockUntilConstructorFinished();
         return this.player.isPlayingAd();
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public int getCurrentAdGroupIndex() {
         blockUntilConstructorFinished();
         return this.player.getCurrentAdGroupIndex();
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public int getCurrentAdIndexInAdGroup() {
         blockUntilConstructorFinished();
         return this.player.getCurrentAdIndexInAdGroup();
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public long getContentPosition() {
         blockUntilConstructorFinished();
         return this.player.getContentPosition();
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public long getContentBufferedPosition() {
         blockUntilConstructorFinished();
         return this.player.getContentBufferedPosition();
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setWakeMode(int i) {
         blockUntilConstructorFinished();
         this.player.setWakeMode(i);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public DeviceInfo getDeviceInfo() {
         blockUntilConstructorFinished();
         return this.player.getDeviceInfo();
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public int getDeviceVolume() {
         blockUntilConstructorFinished();
         return this.player.getDeviceVolume();
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public boolean isDeviceMuted() {
         blockUntilConstructorFinished();
         return this.player.isDeviceMuted();
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     @Deprecated
     public void setDeviceVolume(int i) {
         blockUntilConstructorFinished();
         this.player.setDeviceVolume(i);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void setDeviceVolume(int i, int i2) {
         blockUntilConstructorFinished();
         this.player.setDeviceVolume(i, i2);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     @Deprecated
     public void increaseDeviceVolume() {
         blockUntilConstructorFinished();
         this.player.increaseDeviceVolume();
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void increaseDeviceVolume(int i) {
         blockUntilConstructorFinished();
         this.player.increaseDeviceVolume(i);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     @Deprecated
     public void decreaseDeviceVolume() {
         blockUntilConstructorFinished();
         this.player.decreaseDeviceVolume();
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void decreaseDeviceVolume(int i) {
         blockUntilConstructorFinished();
         this.player.decreaseDeviceVolume(i);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     @Deprecated
     public void setDeviceMuted(boolean z) {
         blockUntilConstructorFinished();
         this.player.setDeviceMuted(z);
     }
 
-    @Override // androidx.media3.common.Player
+    @Override
     public void setDeviceMuted(boolean z, int i) {
         blockUntilConstructorFinished();
         this.player.setDeviceMuted(z, i);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public boolean isTunnelingEnabled() {
         blockUntilConstructorFinished();
         return this.player.isTunnelingEnabled();
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public boolean isReleased() {
         return this.player.isReleased();
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setImageOutput(ImageOutput imageOutput) {
         blockUntilConstructorFinished();
         this.player.setImageOutput(imageOutput);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setAudioCodecParameters(CodecParameters codecParameters) {
         blockUntilConstructorFinished();
         this.player.setAudioCodecParameters(codecParameters);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void addAudioCodecParametersChangeListener(CodecParametersChangeListener codecParametersChangeListener, List<String> list) {
         blockUntilConstructorFinished();
         this.player.addAudioCodecParametersChangeListener(codecParametersChangeListener, list);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void removeAudioCodecParametersChangeListener(CodecParametersChangeListener codecParametersChangeListener) {
         blockUntilConstructorFinished();
         this.player.removeAudioCodecParametersChangeListener(codecParametersChangeListener);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void setVideoCodecParameters(CodecParameters codecParameters) {
         blockUntilConstructorFinished();
         this.player.setVideoCodecParameters(codecParameters);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void addVideoCodecParametersChangeListener(CodecParametersChangeListener codecParametersChangeListener, List<String> list) {
         blockUntilConstructorFinished();
         this.player.addVideoCodecParametersChangeListener(codecParametersChangeListener, list);
     }
 
-    @Override // androidx.media3.exoplayer.ExoPlayer
+    @Override
     public void removeVideoCodecParametersChangeListener(CodecParametersChangeListener codecParametersChangeListener) {
         blockUntilConstructorFinished();
         this.player.removeVideoCodecParametersChangeListener(codecParametersChangeListener);

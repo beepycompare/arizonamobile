@@ -8,10 +8,8 @@ import java.io.Serializable;
 import java.util.Comparator;
 import javax.annotation.CheckForNull;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* JADX INFO: Access modifiers changed from: package-private */
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
-public final class GeneralRange<T> implements Serializable {
+final class GeneralRange<T> implements Serializable {
     private final Comparator<? super T> comparator;
     private final boolean hasLowerBound;
     private final boolean hasUpperBound;
@@ -29,18 +27,15 @@ public final class GeneralRange<T> implements Serializable {
         return new GeneralRange<>(Ordering.natural(), range.hasLowerBound(), range.hasLowerBound() ? range.lowerEndpoint() : null, range.hasLowerBound() ? range.lowerBoundType() : BoundType.OPEN, range.hasUpperBound(), range.hasUpperBound() ? range.upperEndpoint() : null, range.hasUpperBound() ? range.upperBoundType() : BoundType.OPEN);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <T> GeneralRange<T> all(Comparator<? super T> comparator) {
+    static <T> GeneralRange<T> all(Comparator<? super T> comparator) {
         return new GeneralRange<>(comparator, false, null, BoundType.OPEN, false, null, BoundType.OPEN);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <T> GeneralRange<T> downTo(Comparator<? super T> comparator, @ParametricNullness T endpoint, BoundType boundType) {
+    static <T> GeneralRange<T> downTo(Comparator<? super T> comparator, @ParametricNullness T endpoint, BoundType boundType) {
         return new GeneralRange<>(comparator, true, endpoint, boundType, false, null, BoundType.OPEN);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <T> GeneralRange<T> upTo(Comparator<? super T> comparator, @ParametricNullness T endpoint, BoundType boundType) {
+    static <T> GeneralRange<T> upTo(Comparator<? super T> comparator, @ParametricNullness T endpoint, BoundType boundType) {
         return new GeneralRange<>(comparator, false, null, BoundType.OPEN, true, endpoint, boundType);
     }
 
@@ -75,22 +70,18 @@ public final class GeneralRange<T> implements Serializable {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Comparator<? super T> comparator() {
+    Comparator<? super T> comparator() {
         return this.comparator;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean hasLowerBound() {
+    boolean hasLowerBound() {
         return this.hasLowerBound;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean hasUpperBound() {
+    boolean hasUpperBound() {
         return this.hasUpperBound;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     boolean isEmpty() {
         if (hasUpperBound() && tooLow(NullnessCasts.uncheckedCastNullableTToT(getUpperEndpoint()))) {
             return true;
@@ -98,8 +89,7 @@ public final class GeneralRange<T> implements Serializable {
         return hasLowerBound() && tooHigh(NullnessCasts.uncheckedCastNullableTToT(getLowerEndpoint()));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean tooLow(@ParametricNullness T t) {
+    boolean tooLow(@ParametricNullness T t) {
         if (hasLowerBound()) {
             int compare = this.comparator.compare(t, NullnessCasts.uncheckedCastNullableTToT(getLowerEndpoint()));
             return ((compare == 0) & (getLowerBoundType() == BoundType.OPEN)) | (compare < 0);
@@ -107,8 +97,7 @@ public final class GeneralRange<T> implements Serializable {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean tooHigh(@ParametricNullness T t) {
+    boolean tooHigh(@ParametricNullness T t) {
         if (hasUpperBound()) {
             int compare = this.comparator.compare(t, NullnessCasts.uncheckedCastNullableTToT(getUpperEndpoint()));
             return ((compare == 0) & (getUpperBoundType() == BoundType.OPEN)) | (compare > 0);
@@ -116,13 +105,11 @@ public final class GeneralRange<T> implements Serializable {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean contains(@ParametricNullness T t) {
+    boolean contains(@ParametricNullness T t) {
         return (tooLow(t) || tooHigh(t)) ? false : true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public GeneralRange<T> intersect(GeneralRange<T> other) {
+    GeneralRange<T> intersect(GeneralRange<T> other) {
         int compare;
         int compare2;
         T t;
@@ -193,25 +180,21 @@ public final class GeneralRange<T> implements Serializable {
         return this.comparator + StringUtils.PROCESS_POSTFIX_DELIMITER + (this.lowerBoundType == BoundType.CLOSED ? AbstractJsonLexerKt.BEGIN_LIST : '(') + (this.hasLowerBound ? this.lowerEndpoint : "-∞") + AbstractJsonLexerKt.COMMA + (this.hasUpperBound ? this.upperEndpoint : "∞") + (this.upperBoundType == BoundType.CLOSED ? AbstractJsonLexerKt.END_LIST : ')');
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
     @CheckForNull
-    public T getLowerEndpoint() {
+    T getLowerEndpoint() {
         return this.lowerEndpoint;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public BoundType getLowerBoundType() {
+    BoundType getLowerBoundType() {
         return this.lowerBoundType;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
     @CheckForNull
-    public T getUpperEndpoint() {
+    T getUpperEndpoint() {
         return this.upperEndpoint;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public BoundType getUpperBoundType() {
+    BoundType getUpperBoundType() {
         return this.upperBoundType;
     }
 }

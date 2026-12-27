@@ -25,7 +25,6 @@ import com.androidplot.xy.SimpleXYSeries;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-/* loaded from: classes3.dex */
 public class XYPlot extends Plot<XYSeries, XYSeriesFormatter, XYSeriesRenderer, XYSeriesBundle, XYSeriesRegistry> {
     private static final int DEFAULT_DOMAIN_LABEL_WIDGET_H_DP = 10;
     private static final int DEFAULT_DOMAIN_LABEL_WIDGET_W_DP = 80;
@@ -72,7 +71,6 @@ public class XYPlot extends Plot<XYSeries, XYSeriesFormatter, XYSeriesRenderer, 
     private ArrayList<XValueMarker> xValueMarkers;
     private ArrayList<YValueMarker> yValueMarkers;
 
-    /* loaded from: classes3.dex */
     public enum PreviewMode {
         LineAndPoint,
         Candlestick,
@@ -127,7 +125,7 @@ public class XYPlot extends Plot<XYSeries, XYSeriesFormatter, XYSeriesRenderer, 
         this.rangeOriginExtent = null;
     }
 
-    @Override // com.androidplot.Plot
+    @Override
     protected void onPreInit() {
         this.legend = new XYLegendWidget(getLayoutManager(), this, new Size(PixelUtils.dpToPix(10.0f), SizeMode.ABSOLUTE, 0.5f, SizeMode.RELATIVE), new DynamicTableModel(0, 1), new Size(PixelUtils.dpToPix(7.0f), SizeMode.ABSOLUTE, PixelUtils.dpToPix(7.0f), SizeMode.ABSOLUTE));
         this.graph = new XYGraphWidget(getLayoutManager(), this, new Size(PixelUtils.dpToPix(18.0f), SizeMode.FILL, PixelUtils.dpToPix(10.0f), SizeMode.FILL));
@@ -155,7 +153,7 @@ public class XYPlot extends Plot<XYSeries, XYSeriesFormatter, XYSeriesRenderer, 
         this.rangeStepModel = new StepModel(StepMode.SUBDIVIDE, 10.0d);
     }
 
-    @Override // com.androidplot.Plot
+    @Override
     protected void onAfterConfig() {
         if (isInEditMode()) {
             int i = AnonymousClass1.$SwitchMap$com$androidplot$xy$XYPlot$PreviewMode[this.previewMode.ordinal()];
@@ -173,7 +171,7 @@ public class XYPlot extends Plot<XYSeries, XYSeriesFormatter, XYSeriesRenderer, 
         }
     }
 
-    @Override // com.androidplot.Plot
+    @Override
     protected void processAttrs(TypedArray typedArray) {
         this.previewMode = PreviewMode.values()[typedArray.getInt(R.styleable.xy_XYPlot_previewMode, PreviewMode.LineAndPoint.ordinal())];
         String string = typedArray.getString(R.styleable.xy_XYPlot_domainTitle);
@@ -194,9 +192,8 @@ public class XYPlot extends Plot<XYSeries, XYSeriesFormatter, XYSeriesRenderer, 
         getGraph().processAttrs(typedArray);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.androidplot.Plot
-    public void notifyListenersBeforeDraw(Canvas canvas) {
+    @Override
+    protected void notifyListenersBeforeDraw(Canvas canvas) {
         super.notifyListenersBeforeDraw(canvas);
         calculateMinMaxVals();
         getRegistry().estimate(this);
@@ -319,13 +316,10 @@ public class XYPlot extends Plot<XYSeries, XYSeriesFormatter, XYSeriesRenderer, 
         xYCoords2.y = number2;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: com.androidplot.xy.XYPlot$1  reason: invalid class name */
-    /* loaded from: classes3.dex */
-    public static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$androidplot$xy$BoundaryMode;
-        static final /* synthetic */ int[] $SwitchMap$com$androidplot$xy$XYFramingModel;
-        static final /* synthetic */ int[] $SwitchMap$com$androidplot$xy$XYPlot$PreviewMode;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$androidplot$xy$BoundaryMode;
+        static final int[] $SwitchMap$com$androidplot$xy$XYFramingModel;
+        static final int[] $SwitchMap$com$androidplot$xy$XYPlot$PreviewMode;
 
         static {
             int[] iArr = new int[BoundaryMode.values().length];
@@ -373,46 +367,98 @@ public class XYPlot extends Plot<XYSeries, XYSeriesFormatter, XYSeriesRenderer, 
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:19:0x0046 A[RETURN] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    protected Number getCalculatedUpperBoundary(BoundaryMode boundaryMode, Number number, Number number2) {
-        int i = AnonymousClass1.$SwitchMap$com$androidplot$xy$BoundaryMode[boundaryMode.ordinal()];
-        if (i != 1 && i != 2) {
-            if (i != 3) {
-                if (i == 4) {
-                    if (number != null && number2.doubleValue() >= number.doubleValue()) {
-                        return number;
-                    }
-                } else {
-                    throw new UnsupportedOperationException("BoundaryMode not supported: " + boundaryMode);
-                }
-            } else if (number == null || number2.doubleValue() > number.doubleValue()) {
-            }
-        }
-        return number2;
+    protected java.lang.Number getCalculatedUpperBoundary(com.androidplot.xy.BoundaryMode r3, java.lang.Number r4, java.lang.Number r5) {
+        /*
+            r2 = this;
+            int[] r2 = com.androidplot.xy.XYPlot.AnonymousClass1.$SwitchMap$com$androidplot$xy$BoundaryMode
+            int r0 = r3.ordinal()
+            r2 = r2[r0]
+            r0 = 1
+            if (r2 == r0) goto L47
+            r0 = 2
+            if (r2 == r0) goto L47
+            r0 = 3
+            if (r2 == r0) goto L38
+            r0 = 4
+            if (r2 != r0) goto L23
+            if (r4 == 0) goto L47
+            double r2 = r5.doubleValue()
+            double r0 = r4.doubleValue()
+            int r2 = (r2 > r0 ? 1 : (r2 == r0 ? 0 : -1))
+            if (r2 < 0) goto L47
+            goto L46
+        L23:
+            java.lang.UnsupportedOperationException r2 = new java.lang.UnsupportedOperationException
+            java.lang.StringBuilder r4 = new java.lang.StringBuilder
+            java.lang.String r5 = "BoundaryMode not supported: "
+            r4.<init>(r5)
+            java.lang.StringBuilder r3 = r4.append(r3)
+            java.lang.String r3 = r3.toString()
+            r2.<init>(r3)
+            throw r2
+        L38:
+            if (r4 == 0) goto L47
+            double r2 = r5.doubleValue()
+            double r0 = r4.doubleValue()
+            int r2 = (r2 > r0 ? 1 : (r2 == r0 ? 0 : -1))
+            if (r2 > 0) goto L47
+        L46:
+            return r4
+        L47:
+            return r5
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.androidplot.xy.XYPlot.getCalculatedUpperBoundary(com.androidplot.xy.BoundaryMode, java.lang.Number, java.lang.Number):java.lang.Number");
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:19:0x0046 A[RETURN] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    protected Number getCalculatedLowerBoundary(BoundaryMode boundaryMode, Number number, Number number2) {
-        int i = AnonymousClass1.$SwitchMap$com$androidplot$xy$BoundaryMode[boundaryMode.ordinal()];
-        if (i != 1 && i != 2) {
-            if (i != 3) {
-                if (i == 4) {
-                    if (number != null && number2.doubleValue() <= number.doubleValue()) {
-                        return number;
-                    }
-                } else {
-                    throw new UnsupportedOperationException("BoundaryMode not supported: " + boundaryMode);
-                }
-            } else if (number == null || number2.doubleValue() < number.doubleValue()) {
-            }
-        }
-        return number2;
+    protected java.lang.Number getCalculatedLowerBoundary(com.androidplot.xy.BoundaryMode r3, java.lang.Number r4, java.lang.Number r5) {
+        /*
+            r2 = this;
+            int[] r2 = com.androidplot.xy.XYPlot.AnonymousClass1.$SwitchMap$com$androidplot$xy$BoundaryMode
+            int r0 = r3.ordinal()
+            r2 = r2[r0]
+            r0 = 1
+            if (r2 == r0) goto L47
+            r0 = 2
+            if (r2 == r0) goto L47
+            r0 = 3
+            if (r2 == r0) goto L38
+            r0 = 4
+            if (r2 != r0) goto L23
+            if (r4 == 0) goto L47
+            double r2 = r5.doubleValue()
+            double r0 = r4.doubleValue()
+            int r2 = (r2 > r0 ? 1 : (r2 == r0 ? 0 : -1))
+            if (r2 > 0) goto L47
+            goto L46
+        L23:
+            java.lang.UnsupportedOperationException r2 = new java.lang.UnsupportedOperationException
+            java.lang.StringBuilder r4 = new java.lang.StringBuilder
+            java.lang.String r5 = "BoundaryMode not supported: "
+            r4.<init>(r5)
+            java.lang.StringBuilder r3 = r4.append(r3)
+            java.lang.String r3 = r3.toString()
+            r2.<init>(r3)
+            throw r2
+        L38:
+            if (r4 == 0) goto L47
+            double r2 = r5.doubleValue()
+            double r0 = r4.doubleValue()
+            int r2 = (r2 > r0 ? 1 : (r2 == r0 ? 0 : -1))
+            if (r2 < 0) goto L47
+        L46:
+            return r4
+        L47:
+            return r5
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.androidplot.xy.XYPlot.getCalculatedLowerBoundary(com.androidplot.xy.BoundaryMode, java.lang.Number, java.lang.Number):java.lang.Number");
     }
 
     private static Number applyUserMinMax(Number number, Number number2, Number number3) {
@@ -795,13 +841,11 @@ public class XYPlot extends Plot<XYSeries, XYSeriesFormatter, XYSeriesRenderer, 
         return size;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public List<YValueMarker> getYValueMarkers() {
+    protected List<YValueMarker> getYValueMarkers() {
         return this.yValueMarkers;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public List<XValueMarker> getXValueMarkers() {
+    protected List<XValueMarker> getXValueMarkers() {
         return this.xValueMarkers;
     }
 
@@ -829,8 +873,7 @@ public class XYPlot extends Plot<XYSeries, XYSeriesFormatter, XYSeriesRenderer, 
         this.rangeStepModel = stepModel;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.androidplot.Plot
+    @Override
     public XYSeriesRegistry getRegistryInstance() {
         return new XYSeriesRegistry();
     }

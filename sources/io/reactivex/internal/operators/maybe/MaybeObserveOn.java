@@ -6,7 +6,6 @@ import io.reactivex.Scheduler;
 import io.reactivex.disposables.Disposable;
 import io.reactivex.internal.disposables.DisposableHelper;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class MaybeObserveOn<T> extends AbstractMaybeWithUpstream<T, T> {
     final Scheduler scheduler;
 
@@ -15,12 +14,11 @@ public final class MaybeObserveOn<T> extends AbstractMaybeWithUpstream<T, T> {
         this.scheduler = scheduler;
     }
 
-    @Override // io.reactivex.Maybe
+    @Override
     protected void subscribeActual(MaybeObserver<? super T> maybeObserver) {
         this.source.subscribe(new ObserveOnMaybeObserver(maybeObserver, this.scheduler));
     }
 
-    /* loaded from: classes5.dex */
     static final class ObserveOnMaybeObserver<T> extends AtomicReference<Disposable> implements MaybeObserver<T>, Disposable, Runnable {
         private static final long serialVersionUID = 8571289934935992137L;
         final MaybeObserver<? super T> downstream;
@@ -33,41 +31,41 @@ public final class MaybeObserveOn<T> extends AbstractMaybeWithUpstream<T, T> {
             this.scheduler = scheduler;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             DisposableHelper.dispose(this);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return DisposableHelper.isDisposed(get());
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.setOnce(this, disposable)) {
                 this.downstream.onSubscribe(this);
             }
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onSuccess(T t) {
             this.value = t;
             DisposableHelper.replace(this, this.scheduler.scheduleDirect(this));
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onError(Throwable th) {
             this.error = th;
             DisposableHelper.replace(this, this.scheduler.scheduleDirect(this));
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onComplete() {
             DisposableHelper.replace(this, this.scheduler.scheduleDirect(this));
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             Throwable th = this.error;
             if (th != null) {

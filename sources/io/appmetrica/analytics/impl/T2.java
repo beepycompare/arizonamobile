@@ -1,9 +1,8 @@
 package io.appmetrica.analytics.impl;
-/* loaded from: classes5.dex */
 public final class T2 implements Vo {
-    @Override // io.appmetrica.analytics.impl.Vo
+    @Override
     public final To a(Object obj) {
-        Io[] ioArr = ((Lo) obj).f658a;
+        Io[] ioArr = ((Lo) obj).f657a;
         if (ioArr != null && ioArr.length != 0) {
             return new To(this, true, "");
         }

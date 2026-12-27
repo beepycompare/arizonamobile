@@ -9,24 +9,21 @@ import io.appmetrica.analytics.coreapi.internal.backport.FunctionWithThrowable;
 import io.appmetrica.analytics.coreapi.internal.permission.PermissionResolutionStrategy;
 import io.appmetrica.analytics.coreutils.internal.system.SystemServiceUtils;
 import io.appmetrica.analytics.locationapi.internal.LastKnownLocationExtractor;
-/* loaded from: classes5.dex */
 public class u implements LastKnownLocationExtractor {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final Context f1349a;
+    public final Context f1348a;
     public final PermissionResolutionStrategy b;
     public final LocationListener c;
     public final String d;
 
     public u(Context context, PermissionResolutionStrategy permissionResolutionStrategy, LocationListener locationListener, String str) {
-        this.f1349a = context;
+        this.f1348a = context;
         this.b = permissionResolutionStrategy;
         this.c = locationListener;
         this.d = str;
     }
 
     public final Context a() {
-        return this.f1349a;
+        return this.f1348a;
     }
 
     public final LocationListener b() {
@@ -41,11 +38,11 @@ public class u implements LastKnownLocationExtractor {
         return this.d;
     }
 
-    @Override // io.appmetrica.analytics.locationapi.internal.LastKnownLocationExtractor
+    @Override
     public final void updateLastKnownLocation() {
         Location location;
-        if (!this.b.hasNecessaryPermissions(this.f1349a) || (location = (Location) SystemServiceUtils.accessSystemServiceByNameSafely(this.f1349a, FirebaseAnalytics.Param.LOCATION, "getting last known location for provider " + this.d, "location manager", new FunctionWithThrowable() { // from class: io.appmetrica.analytics.location.impl.u$$ExternalSyntheticLambda0
-            @Override // io.appmetrica.analytics.coreapi.internal.backport.FunctionWithThrowable
+        if (!this.b.hasNecessaryPermissions(this.f1348a) || (location = (Location) SystemServiceUtils.accessSystemServiceByNameSafely(this.f1348a, FirebaseAnalytics.Param.LOCATION, "getting last known location for provider " + this.d, "location manager", new FunctionWithThrowable() {
+            @Override
             public final Object apply(Object obj) {
                 return u.a(u.this, (LocationManager) obj);
             }

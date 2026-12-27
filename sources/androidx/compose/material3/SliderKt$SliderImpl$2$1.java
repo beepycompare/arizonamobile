@@ -19,27 +19,21 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.Ref;
 import kotlin.math.MathKt;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: Slider.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class SliderKt$SliderImpl$2$1 implements MeasurePolicy {
-    final /* synthetic */ SliderState $state;
+final class SliderKt$SliderImpl$2$1 implements MeasurePolicy {
+    final SliderState $state;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public SliderKt$SliderImpl$2$1(SliderState sliderState) {
+    SliderKt$SliderImpl$2$1(SliderState sliderState) {
         this.$state = sliderState;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit measure_3p2s80s$lambda$3(Placeable placeable, int i, int i2, Placeable placeable2, int i3, Ref.IntRef intRef, Placeable.PlacementScope placementScope) {
+    static final Unit measure_3p2s80s$lambda$3(Placeable placeable, int i, int i2, Placeable placeable2, int i3, Ref.IntRef intRef, Placeable.PlacementScope placementScope) {
         Placeable.PlacementScope.placeRelative$default(placementScope, placeable, i, i2, 0.0f, 4, null);
         Placeable.PlacementScope.placeRelative$default(placementScope, placeable2, i3, intRef.element, 0.0f, 4, null);
         return Unit.INSTANCE;
     }
 
-    @Override // androidx.compose.ui.layout.MeasurePolicy
-    /* renamed from: measure-3p2s80s */
+    @Override
     public final MeasureResult mo41measure3p2s80s(MeasureScope measureScope, List<? extends Measurable> list, long j) {
         Placeable mo6818measureBRTryo0;
         int width;
@@ -104,8 +98,8 @@ public final class SliderKt$SliderImpl$2$1 implements MeasurePolicy {
                         final int i7 = i;
                         final int i8 = width2;
                         this.$state.updateDimensions$material3(width, max);
-                        return MeasureScope.layout$default(measureScope, width, max, null, new Function1() { // from class: androidx.compose.material3.SliderKt$SliderImpl$2$1$$ExternalSyntheticLambda0
-                            @Override // kotlin.jvm.functions.Function1
+                        return MeasureScope.layout$default(measureScope, width, max, null, new Function1() {
+                            @Override
                             public final Object invoke(Object obj) {
                                 return SliderKt$SliderImpl$2$1.measure_3p2s80s$lambda$3(Placeable.this, i8, i6, mo6818measureBRTryo02, i7, intRef, (Placeable.PlacementScope) obj);
                             }

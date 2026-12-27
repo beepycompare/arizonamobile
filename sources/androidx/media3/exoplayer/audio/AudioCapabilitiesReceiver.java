@@ -18,7 +18,6 @@ import com.google.common.base.Preconditions;
 import com.google.common.collect.ImmutableList;
 import java.util.List;
 import java.util.Objects;
-/* loaded from: classes3.dex */
 public final class AudioCapabilitiesReceiver {
     private AudioAttributes audioAttributes;
     private AudioCapabilities audioCapabilities;
@@ -32,7 +31,6 @@ public final class AudioCapabilitiesReceiver {
     private AudioDeviceInfo routedDevice;
     private SpatializerWrapper spatializer;
 
-    /* loaded from: classes3.dex */
     public interface Listener {
         void onAudioCapabilitiesChanged(AudioCapabilities audioCapabilities);
     }
@@ -87,8 +85,8 @@ public final class AudioCapabilitiesReceiver {
         }
         AudioManagerCompat.getAudioManager(this.context).registerAudioDeviceCallback(this.audioDeviceCallback, this.handler);
         if (Build.VERSION.SDK_INT >= 32 && this.spatializer == null) {
-            this.spatializer = new SpatializerWrapper(this.context, new Runnable() { // from class: androidx.media3.exoplayer.audio.AudioCapabilitiesReceiver$$ExternalSyntheticLambda0
-                @Override // java.lang.Runnable
+            this.spatializer = new SpatializerWrapper(this.context, new Runnable() {
+                @Override
                 public final void run() {
                     AudioCapabilitiesReceiver.this.updateCurrentAudioCapabilities();
                 }
@@ -117,7 +115,6 @@ public final class AudioCapabilitiesReceiver {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public List<Integer> getSpatializerChannelMasks() {
         SpatializerWrapper spatializerWrapper;
         if (Build.VERSION.SDK_INT >= 32 && (spatializerWrapper = this.spatializer) != null) {
@@ -126,7 +123,6 @@ public final class AudioCapabilitiesReceiver {
         return ImmutableList.of();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void onNewAudioCapabilities(AudioCapabilities audioCapabilities) {
         if (!this.registered || audioCapabilities.equals(this.audioCapabilities)) {
             return;
@@ -135,17 +131,15 @@ public final class AudioCapabilitiesReceiver {
         this.listener.onAudioCapabilitiesChanged(audioCapabilities);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void updateCurrentAudioCapabilities() {
         onNewAudioCapabilities(AudioCapabilities.getCapabilitiesInternal(this.context, this.audioAttributes, this.routedDevice, getSpatializerChannelMasks()));
     }
 
-    /* loaded from: classes3.dex */
     private final class HdmiAudioPlugBroadcastReceiver extends BroadcastReceiver {
         private HdmiAudioPlugBroadcastReceiver() {
         }
 
-        @Override // android.content.BroadcastReceiver
+        @Override
         public void onReceive(Context context, Intent intent) {
             if (isInitialStickyBroadcast()) {
                 return;
@@ -156,7 +150,6 @@ public final class AudioCapabilitiesReceiver {
         }
     }
 
-    /* loaded from: classes3.dex */
     private final class ExternalSurroundSoundSettingObserver extends ContentObserver {
         private final ContentResolver resolver;
         private final Uri settingUri;
@@ -175,23 +168,22 @@ public final class AudioCapabilitiesReceiver {
             this.resolver.unregisterContentObserver(this);
         }
 
-        @Override // android.database.ContentObserver
+        @Override
         public void onChange(boolean z) {
             AudioCapabilitiesReceiver.this.updateCurrentAudioCapabilities();
         }
     }
 
-    /* loaded from: classes3.dex */
     private final class AudioDeviceCallback extends android.media.AudioDeviceCallback {
         private AudioDeviceCallback() {
         }
 
-        @Override // android.media.AudioDeviceCallback
+        @Override
         public void onAudioDevicesAdded(AudioDeviceInfo[] audioDeviceInfoArr) {
             AudioCapabilitiesReceiver.this.updateCurrentAudioCapabilities();
         }
 
-        @Override // android.media.AudioDeviceCallback
+        @Override
         public void onAudioDevicesRemoved(AudioDeviceInfo[] audioDeviceInfoArr) {
             if (Util.contains(audioDeviceInfoArr, AudioCapabilitiesReceiver.this.routedDevice)) {
                 AudioCapabilitiesReceiver.this.routedDevice = null;

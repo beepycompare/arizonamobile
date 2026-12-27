@@ -9,33 +9,28 @@ import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.coroutines.jvm.internal.DebugMetadata;
 import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function1;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: TextFieldCoreModifier.kt */
 @Metadata(d1 = {"\u0000\u0006\n\u0000\n\u0002\u0010\u0002\u0010\u0000\u001a\u00020\u0001H\n"}, d2 = {"<anonymous>", ""}, k = 3, mv = {2, 1, 0}, xi = 48)
 @DebugMetadata(c = "androidx.compose.foundation.text.input.internal.TextFieldCoreModifierNode$textContextMenuToolbarHandlerNode$2", f = "TextFieldCoreModifier.kt", i = {}, l = {}, m = "invokeSuspend", n = {}, s = {}, v = 1)
-/* loaded from: classes.dex */
-public final class TextFieldCoreModifierNode$textContextMenuToolbarHandlerNode$2 extends SuspendLambda implements Function1<Continuation<? super Unit>, Object> {
+final class TextFieldCoreModifierNode$textContextMenuToolbarHandlerNode$2 extends SuspendLambda implements Function1<Continuation<? super Unit>, Object> {
     int label;
-    final /* synthetic */ TextFieldCoreModifierNode this$0;
+    final TextFieldCoreModifierNode this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public TextFieldCoreModifierNode$textContextMenuToolbarHandlerNode$2(TextFieldCoreModifierNode textFieldCoreModifierNode, Continuation<? super TextFieldCoreModifierNode$textContextMenuToolbarHandlerNode$2> continuation) {
+    TextFieldCoreModifierNode$textContextMenuToolbarHandlerNode$2(TextFieldCoreModifierNode textFieldCoreModifierNode, Continuation<? super TextFieldCoreModifierNode$textContextMenuToolbarHandlerNode$2> continuation) {
         super(1, continuation);
         this.this$0 = textFieldCoreModifierNode;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Continuation<?> continuation) {
         return new TextFieldCoreModifierNode$textContextMenuToolbarHandlerNode$2(this.this$0, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function1
+    @Override
     public final Object invoke(Continuation<? super Unit> continuation) {
         return ((TextFieldCoreModifierNode$textContextMenuToolbarHandlerNode$2) create(continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         TextFieldSelectionState textFieldSelectionState;
         IntrinsicsKt.getCOROUTINE_SUSPENDED();

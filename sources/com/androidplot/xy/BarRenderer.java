@@ -12,19 +12,16 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.Iterator;
 import java.util.List;
-/* loaded from: classes3.dex */
 public class BarRenderer<FormatterType extends BarFormatter> extends GroupRenderer<FormatterType> {
     private BarGroupWidthMode barGroupWidthMode;
     private BarOrientation barOrientation;
     private float width;
 
-    /* loaded from: classes3.dex */
     public enum BarGroupWidthMode {
         FIXED_WIDTH,
         FIXED_GAP
     }
 
-    /* loaded from: classes3.dex */
     public enum BarOrientation {
         IN_ORDER,
         OVERLAID,
@@ -68,7 +65,7 @@ public class BarRenderer<FormatterType extends BarFormatter> extends GroupRender
         return new BarComparator(getBarOrientation(), f);
     }
 
-    @Override // com.androidplot.ui.SeriesRenderer
+    @Override
     public void doDrawLegendIcon(Canvas canvas, RectF rectF, BarFormatter barFormatter) {
         if (barFormatter.hasFillPaint()) {
             canvas.drawRect(rectF, barFormatter.getFillPaint());
@@ -76,7 +73,7 @@ public class BarRenderer<FormatterType extends BarFormatter> extends GroupRender
         canvas.drawRect(rectF, barFormatter.getBorderPaint());
     }
 
-    @Override // com.androidplot.xy.GroupRenderer
+    @Override
     public void onRender(Canvas canvas, RectF rectF, List<SeriesBundle<XYSeries, ? extends FormatterType>> list, int i, RenderStack renderStack) {
         ArrayList<BarGroup> arrayList = new ArrayList();
         for (int i2 = 0; i2 < i; i2++) {
@@ -149,12 +146,9 @@ public class BarRenderer<FormatterType extends BarFormatter> extends GroupRender
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: com.androidplot.xy.BarRenderer$1  reason: invalid class name */
-    /* loaded from: classes3.dex */
-    public static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$androidplot$xy$BarRenderer$BarGroupWidthMode;
-        static final /* synthetic */ int[] $SwitchMap$com$androidplot$xy$BarRenderer$BarOrientation;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$androidplot$xy$BarRenderer$BarGroupWidthMode;
+        static final int[] $SwitchMap$com$androidplot$xy$BarRenderer$BarOrientation;
 
         static {
             int[] iArr = new int[BarOrientation.values().length];
@@ -221,7 +215,6 @@ public class BarRenderer<FormatterType extends BarFormatter> extends GroupRender
         canvas.drawText(pointLabeler.getLabel(bar.series, bar.i), rectF.centerX() + pointLabelFormatter.hOffset, bar.yPix + pointLabelFormatter.vOffset, pointLabelFormatter.getTextPaint());
     }
 
-    /* loaded from: classes3.dex */
     public static class Bar<FormatterType extends BarFormatter> {
         protected BarGroup barGroup;
         public final FormatterType formatter;
@@ -249,7 +242,6 @@ public class BarRenderer<FormatterType extends BarFormatter> extends GroupRender
         }
     }
 
-    /* loaded from: classes3.dex */
     private static class BarGroup {
         public ArrayList<Bar> bars = new ArrayList<>();
         public float centerPix;
@@ -274,7 +266,6 @@ public class BarRenderer<FormatterType extends BarFormatter> extends GroupRender
         }
     }
 
-    /* loaded from: classes3.dex */
     public static class BarComparator implements Comparator<Bar> {
         private final BarOrientation barOrientation;
         private final float rangeOriginPx;
@@ -284,7 +275,7 @@ public class BarRenderer<FormatterType extends BarFormatter> extends GroupRender
             this.barOrientation = barOrientation;
         }
 
-        @Override // java.util.Comparator
+        @Override
         public int compare(Bar bar, Bar bar2) {
             if (AnonymousClass1.$SwitchMap$com$androidplot$xy$BarRenderer$BarOrientation[this.barOrientation.ordinal()] == 2) {
                 if (bar.yPix > this.rangeOriginPx && bar2.yPix > this.rangeOriginPx) {

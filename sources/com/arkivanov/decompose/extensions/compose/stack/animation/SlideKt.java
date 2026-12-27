@@ -21,11 +21,9 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.functions.Function5;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: Slide.kt */
 @Metadata(d1 = {"\u0000 \n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0007\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\u001a \u0010\u0000\u001a\u00020\u00012\u000e\b\u0002\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00040\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u0006\u001a\u0014\u0010\u0007\u001a\u00020\b*\u00020\b2\u0006\u0010\t\u001a\u00020\u0004H\u0002\u001a\u0014\u0010\n\u001a\u00020\b*\u00020\b2\u0006\u0010\t\u001a\u00020\u0004H\u0002¨\u0006\u000b"}, d2 = {"slide", "Lcom/arkivanov/decompose/extensions/compose/stack/animation/StackAnimator;", "animationSpec", "Landroidx/compose/animation/core/FiniteAnimationSpec;", "", "orientation", "Landroidx/compose/foundation/gestures/Orientation;", "offsetXFactor", "Landroidx/compose/ui/Modifier;", "factor", "offsetYFactor", "extensions-compose_release"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class SlideKt {
-    public static /* synthetic */ StackAnimator slide$default(FiniteAnimationSpec finiteAnimationSpec, Orientation orientation, int i, Object obj) {
+    public static StackAnimator slide$default(FiniteAnimationSpec finiteAnimationSpec, Orientation orientation, int i, Object obj) {
         if ((i & 1) != 0) {
             finiteAnimationSpec = AnimationSpecKt.tween$default(0, 0, null, 7, null);
         }
@@ -38,13 +36,11 @@ public final class SlideKt {
     public static final StackAnimator slide(FiniteAnimationSpec<Float> animationSpec, final Orientation orientation) {
         Intrinsics.checkNotNullParameter(animationSpec, "animationSpec");
         Intrinsics.checkNotNullParameter(orientation, "orientation");
-        return StackAnimatorKt.stackAnimator(animationSpec, ComposableLambdaKt.composableLambdaInstance(352394828, true, new Function5<Float, Direction, Function3<? super Modifier, ? super Composer, ? super Integer, ? extends Unit>, Composer, Integer, Unit>() { // from class: com.arkivanov.decompose.extensions.compose.stack.animation.SlideKt$slide$1
+        return StackAnimatorKt.stackAnimator(animationSpec, ComposableLambdaKt.composableLambdaInstance(352394828, true, new Function5<Float, Direction, Function3<? super Modifier, ? super Composer, ? super Integer, ? extends Unit>, Composer, Integer, Unit>() {
 
-            /* compiled from: Slide.kt */
             @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
-            /* loaded from: classes2.dex */
-            public /* synthetic */ class WhenMappings {
-                public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+            public class WhenMappings {
+                public static final int[] $EnumSwitchMapping$0;
 
                 static {
                     int[] iArr = new int[Orientation.values().length];
@@ -60,8 +56,8 @@ public final class SlideKt {
                 }
             }
 
-            @Override // kotlin.jvm.functions.Function5
-            public /* bridge */ /* synthetic */ Unit invoke(Float f, Direction direction, Function3<? super Modifier, ? super Composer, ? super Integer, ? extends Unit> function3, Composer composer, Integer num) {
+            @Override
+            public Unit invoke(Float f, Direction direction, Function3<? super Modifier, ? super Composer, ? super Integer, ? extends Unit> function3, Composer composer, Integer num) {
                 invoke(f.floatValue(), direction, (Function3<? super Modifier, ? super Composer, ? super Integer, Unit>) function3, composer, num.intValue());
                 return Unit.INSTANCE;
             }
@@ -103,61 +99,55 @@ public final class SlideKt {
         }));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Modifier offsetXFactor(Modifier modifier, final float f) {
-        return LayoutModifierKt.layout(modifier, new Function3() { // from class: com.arkivanov.decompose.extensions.compose.stack.animation.SlideKt$$ExternalSyntheticLambda2
-            @Override // kotlin.jvm.functions.Function3
+        return LayoutModifierKt.layout(modifier, new Function3() {
+            @Override
             public final Object invoke(Object obj, Object obj2, Object obj3) {
                 return SlideKt.offsetXFactor$lambda$1(f, (MeasureScope) obj, (Measurable) obj2, (Constraints) obj3);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final MeasureResult offsetXFactor$lambda$1(final float f, MeasureScope layout, Measurable measurable, Constraints constraints) {
+    static final MeasureResult offsetXFactor$lambda$1(final float f, MeasureScope layout, Measurable measurable, Constraints constraints) {
         Intrinsics.checkNotNullParameter(layout, "$this$layout");
         Intrinsics.checkNotNullParameter(measurable, "measurable");
         final Placeable mo6818measureBRTryo0 = measurable.mo6818measureBRTryo0(constraints.m8119unboximpl());
-        return MeasureScope.layout$default(layout, mo6818measureBRTryo0.getWidth(), mo6818measureBRTryo0.getHeight(), null, new Function1() { // from class: com.arkivanov.decompose.extensions.compose.stack.animation.SlideKt$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        return MeasureScope.layout$default(layout, mo6818measureBRTryo0.getWidth(), mo6818measureBRTryo0.getHeight(), null, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return SlideKt.offsetXFactor$lambda$1$lambda$0(Placeable.this, f, (Placeable.PlacementScope) obj);
             }
         }, 4, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit offsetXFactor$lambda$1$lambda$0(Placeable placeable, float f, Placeable.PlacementScope layout) {
+    static final Unit offsetXFactor$lambda$1$lambda$0(Placeable placeable, float f, Placeable.PlacementScope layout) {
         Intrinsics.checkNotNullParameter(layout, "$this$layout");
         Placeable.PlacementScope.placeRelative$default(layout, placeable, (int) (placeable.getWidth() * f), 0, 0.0f, 4, null);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Modifier offsetYFactor(Modifier modifier, final float f) {
-        return LayoutModifierKt.layout(modifier, new Function3() { // from class: com.arkivanov.decompose.extensions.compose.stack.animation.SlideKt$$ExternalSyntheticLambda1
-            @Override // kotlin.jvm.functions.Function3
+        return LayoutModifierKt.layout(modifier, new Function3() {
+            @Override
             public final Object invoke(Object obj, Object obj2, Object obj3) {
                 return SlideKt.offsetYFactor$lambda$3(f, (MeasureScope) obj, (Measurable) obj2, (Constraints) obj3);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final MeasureResult offsetYFactor$lambda$3(final float f, MeasureScope layout, Measurable measurable, Constraints constraints) {
+    static final MeasureResult offsetYFactor$lambda$3(final float f, MeasureScope layout, Measurable measurable, Constraints constraints) {
         Intrinsics.checkNotNullParameter(layout, "$this$layout");
         Intrinsics.checkNotNullParameter(measurable, "measurable");
         final Placeable mo6818measureBRTryo0 = measurable.mo6818measureBRTryo0(constraints.m8119unboximpl());
-        return MeasureScope.layout$default(layout, mo6818measureBRTryo0.getWidth(), mo6818measureBRTryo0.getHeight(), null, new Function1() { // from class: com.arkivanov.decompose.extensions.compose.stack.animation.SlideKt$$ExternalSyntheticLambda3
-            @Override // kotlin.jvm.functions.Function1
+        return MeasureScope.layout$default(layout, mo6818measureBRTryo0.getWidth(), mo6818measureBRTryo0.getHeight(), null, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return SlideKt.offsetYFactor$lambda$3$lambda$2(Placeable.this, f, (Placeable.PlacementScope) obj);
             }
         }, 4, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit offsetYFactor$lambda$3$lambda$2(Placeable placeable, float f, Placeable.PlacementScope layout) {
+    static final Unit offsetYFactor$lambda$3$lambda$2(Placeable placeable, float f, Placeable.PlacementScope layout) {
         Intrinsics.checkNotNullParameter(layout, "$this$layout");
         Placeable.PlacementScope.placeRelative$default(layout, placeable, 0, (int) (placeable.getHeight() * f), 0.0f, 4, null);
         return Unit.INSTANCE;

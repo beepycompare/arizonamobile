@@ -9,17 +9,16 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.Ordering;
 import java.util.ArrayList;
 import java.util.List;
-/* loaded from: classes3.dex */
 final class MergingCuesResolver implements CuesResolver {
-    private static final Ordering<CuesWithTiming> CUES_DISPLAY_PRIORITY_COMPARATOR = Ordering.natural().onResultOf(new Function() { // from class: androidx.media3.exoplayer.text.MergingCuesResolver$$ExternalSyntheticLambda0
-        @Override // com.google.common.base.Function
+    private static final Ordering<CuesWithTiming> CUES_DISPLAY_PRIORITY_COMPARATOR = Ordering.natural().onResultOf(new Function() {
+        @Override
         public final Object apply(Object obj) {
             Long valueOf;
             valueOf = Long.valueOf(((CuesWithTiming) obj).startTimeUs);
             return valueOf;
         }
-    }).compound(Ordering.natural().reverse().onResultOf(new Function() { // from class: androidx.media3.exoplayer.text.MergingCuesResolver$$ExternalSyntheticLambda1
-        @Override // com.google.common.base.Function
+    }).compound(Ordering.natural().reverse().onResultOf(new Function() {
+        @Override
         public final Object apply(Object obj) {
             Long valueOf;
             valueOf = Long.valueOf(((CuesWithTiming) obj).durationUs);
@@ -28,7 +27,7 @@ final class MergingCuesResolver implements CuesResolver {
     }));
     private final List<CuesWithTiming> cuesWithTimingList = new ArrayList();
 
-    @Override // androidx.media3.exoplayer.text.CuesResolver
+    @Override
     public boolean addCues(CuesWithTiming cuesWithTiming, long j) {
         Preconditions.checkArgument(cuesWithTiming.startTimeUs != C.TIME_UNSET);
         Preconditions.checkArgument(cuesWithTiming.durationUs != C.TIME_UNSET);
@@ -43,7 +42,7 @@ final class MergingCuesResolver implements CuesResolver {
         return z;
     }
 
-    @Override // androidx.media3.exoplayer.text.CuesResolver
+    @Override
     public ImmutableList<Cue> getCuesAtTimeUs(long j) {
         if (!this.cuesWithTimingList.isEmpty()) {
             if (j >= this.cuesWithTimingList.get(0).startTimeUs) {
@@ -68,7 +67,7 @@ final class MergingCuesResolver implements CuesResolver {
         return ImmutableList.of();
     }
 
-    @Override // androidx.media3.exoplayer.text.CuesResolver
+    @Override
     public void discardCuesBeforeTimeUs(long j) {
         int i = 0;
         while (i < this.cuesWithTimingList.size()) {
@@ -83,7 +82,7 @@ final class MergingCuesResolver implements CuesResolver {
         }
     }
 
-    @Override // androidx.media3.exoplayer.text.CuesResolver
+    @Override
     public long getPreviousCueChangeTimeUs(long j) {
         if (this.cuesWithTimingList.isEmpty()) {
             return C.TIME_UNSET;
@@ -107,7 +106,7 @@ final class MergingCuesResolver implements CuesResolver {
         return j2;
     }
 
-    @Override // androidx.media3.exoplayer.text.CuesResolver
+    @Override
     public long getNextCueChangeTimeUs(long j) {
         int i = 0;
         long j2 = -9223372036854775807L;
@@ -132,7 +131,7 @@ final class MergingCuesResolver implements CuesResolver {
         return Long.MIN_VALUE;
     }
 
-    @Override // androidx.media3.exoplayer.text.CuesResolver
+    @Override
     public void clear() {
         this.cuesWithTimingList.clear();
     }

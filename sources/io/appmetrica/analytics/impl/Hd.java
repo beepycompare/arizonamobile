@@ -2,22 +2,19 @@ package io.appmetrica.analytics.impl;
 
 import io.appmetrica.analytics.AdRevenue;
 import io.appmetrica.analytics.coreutils.internal.executors.SafeRunnable;
-/* loaded from: classes5.dex */
 public final class Hd extends SafeRunnable {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final /* synthetic */ Nd f582a;
-    public final /* synthetic */ AdRevenue b;
-    public final /* synthetic */ boolean c;
+    public final Nd f581a;
+    public final AdRevenue b;
+    public final boolean c;
 
     public Hd(Nd nd, AdRevenue adRevenue, boolean z) {
-        this.f582a = nd;
+        this.f581a = nd;
         this.b = adRevenue;
         this.c = z;
     }
 
-    @Override // io.appmetrica.analytics.coreutils.internal.executors.SafeRunnable
+    @Override
     public final void runSafety() {
-        Nd.a(this.f582a).reportAdRevenue(this.b, this.c);
+        Nd.a(this.f581a).reportAdRevenue(this.b, this.c);
     }
 }

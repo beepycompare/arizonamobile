@@ -1,11 +1,13 @@
 package androidx.transition;
 
 import android.view.View;
-/* loaded from: classes3.dex */
 class ViewUtilsApi22 extends ViewUtilsApi21 {
     private static boolean sTryHiddenSetLeftTopRightBottom = true;
 
-    @Override // androidx.transition.ViewUtilsApi19
+    ViewUtilsApi22() {
+    }
+
+    @Override
     public void setLeftTopRightBottom(View view, int i, int i2, int i3, int i4) {
         if (sTryHiddenSetLeftTopRightBottom) {
             try {
@@ -16,7 +18,6 @@ class ViewUtilsApi22 extends ViewUtilsApi21 {
         }
     }
 
-    /* loaded from: classes3.dex */
     static class Api29Impl {
         private Api29Impl() {
         }

@@ -1,7 +1,6 @@
 package com.bumptech.glide.request;
 
 import com.bumptech.glide.request.RequestCoordinator;
-/* loaded from: classes4.dex */
 public class ThumbnailRequestCoordinator implements RequestCoordinator, Request {
     private volatile Request full;
     private boolean isRunningDuringBegin;
@@ -21,7 +20,7 @@ public class ThumbnailRequestCoordinator implements RequestCoordinator, Request 
         this.thumb = request2;
     }
 
-    @Override // com.bumptech.glide.request.RequestCoordinator
+    @Override
     public boolean canSetImage(Request request) {
         boolean z;
         synchronized (this.requestLock) {
@@ -35,7 +34,7 @@ public class ThumbnailRequestCoordinator implements RequestCoordinator, Request 
         return requestCoordinator == null || requestCoordinator.canSetImage(this);
     }
 
-    @Override // com.bumptech.glide.request.RequestCoordinator
+    @Override
     public boolean canNotifyStatusChanged(Request request) {
         boolean z;
         synchronized (this.requestLock) {
@@ -44,7 +43,7 @@ public class ThumbnailRequestCoordinator implements RequestCoordinator, Request 
         return z;
     }
 
-    @Override // com.bumptech.glide.request.RequestCoordinator
+    @Override
     public boolean canNotifyCleared(Request request) {
         boolean z;
         synchronized (this.requestLock) {
@@ -63,7 +62,7 @@ public class ThumbnailRequestCoordinator implements RequestCoordinator, Request 
         return requestCoordinator == null || requestCoordinator.canNotifyStatusChanged(this);
     }
 
-    @Override // com.bumptech.glide.request.RequestCoordinator, com.bumptech.glide.request.Request
+    @Override
     public boolean isAnyResourceSet() {
         boolean z;
         synchronized (this.requestLock) {
@@ -72,7 +71,7 @@ public class ThumbnailRequestCoordinator implements RequestCoordinator, Request 
         return z;
     }
 
-    @Override // com.bumptech.glide.request.RequestCoordinator
+    @Override
     public void onRequestSuccess(Request request) {
         synchronized (this.requestLock) {
             if (request.equals(this.thumb)) {
@@ -90,7 +89,7 @@ public class ThumbnailRequestCoordinator implements RequestCoordinator, Request 
         }
     }
 
-    @Override // com.bumptech.glide.request.RequestCoordinator
+    @Override
     public void onRequestFailed(Request request) {
         synchronized (this.requestLock) {
             if (!request.equals(this.full)) {
@@ -105,10 +104,7 @@ public class ThumbnailRequestCoordinator implements RequestCoordinator, Request 
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r2v2, types: [com.bumptech.glide.request.RequestCoordinator] */
-    /* JADX WARN: Type inference failed for: r2v4 */
-    @Override // com.bumptech.glide.request.RequestCoordinator
+    @Override
     public RequestCoordinator getRoot() {
         ?? r2;
         synchronized (this.requestLock) {
@@ -121,7 +117,7 @@ public class ThumbnailRequestCoordinator implements RequestCoordinator, Request 
         return r2;
     }
 
-    @Override // com.bumptech.glide.request.Request
+    @Override
     public void begin() {
         synchronized (this.requestLock) {
             this.isRunningDuringBegin = true;
@@ -137,7 +133,7 @@ public class ThumbnailRequestCoordinator implements RequestCoordinator, Request 
         }
     }
 
-    @Override // com.bumptech.glide.request.Request
+    @Override
     public void clear() {
         synchronized (this.requestLock) {
             this.isRunningDuringBegin = false;
@@ -148,7 +144,7 @@ public class ThumbnailRequestCoordinator implements RequestCoordinator, Request 
         }
     }
 
-    @Override // com.bumptech.glide.request.Request
+    @Override
     public void pause() {
         synchronized (this.requestLock) {
             if (!this.thumbState.isComplete()) {
@@ -162,7 +158,7 @@ public class ThumbnailRequestCoordinator implements RequestCoordinator, Request 
         }
     }
 
-    @Override // com.bumptech.glide.request.Request
+    @Override
     public boolean isRunning() {
         boolean z;
         synchronized (this.requestLock) {
@@ -171,7 +167,7 @@ public class ThumbnailRequestCoordinator implements RequestCoordinator, Request 
         return z;
     }
 
-    @Override // com.bumptech.glide.request.Request
+    @Override
     public boolean isComplete() {
         boolean z;
         synchronized (this.requestLock) {
@@ -180,7 +176,7 @@ public class ThumbnailRequestCoordinator implements RequestCoordinator, Request 
         return z;
     }
 
-    @Override // com.bumptech.glide.request.Request
+    @Override
     public boolean isCleared() {
         boolean z;
         synchronized (this.requestLock) {
@@ -189,7 +185,7 @@ public class ThumbnailRequestCoordinator implements RequestCoordinator, Request 
         return z;
     }
 
-    @Override // com.bumptech.glide.request.Request
+    @Override
     public boolean isEquivalentTo(Request request) {
         if (request instanceof ThumbnailRequestCoordinator) {
             ThumbnailRequestCoordinator thumbnailRequestCoordinator = (ThumbnailRequestCoordinator) request;

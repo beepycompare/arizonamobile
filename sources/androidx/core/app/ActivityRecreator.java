@@ -12,9 +12,7 @@ import android.util.Log;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.List;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes2.dex */
-public final class ActivityRecreator {
+final class ActivityRecreator {
     private static final String LOG_TAG = "ActivityRecreator";
     protected static final Class<?> activityThreadClass;
     private static final Handler mainHandler = new Handler(Looper.getMainLooper());
@@ -37,8 +35,7 @@ public final class ActivityRecreator {
         requestRelaunchActivityMethod = getRequestRelaunchActivityMethod(activityThreadClass2);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean recreate(Activity activity) {
+    static boolean recreate(Activity activity) {
         Object obj;
         if (Build.VERSION.SDK_INT >= 28) {
             activity.recreate();
@@ -58,8 +55,8 @@ public final class ActivityRecreator {
                 final LifecycleCheckCallbacks lifecycleCheckCallbacks = new LifecycleCheckCallbacks(activity);
                 application.registerActivityLifecycleCallbacks(lifecycleCheckCallbacks);
                 Handler handler = mainHandler;
-                handler.post(new Runnable() { // from class: androidx.core.app.ActivityRecreator.1
-                    @Override // java.lang.Runnable
+                handler.post(new Runnable() {
+                    @Override
                     public void run() {
                         LifecycleCheckCallbacks.this.currentlyRecreatingToken = obj2;
                     }
@@ -69,8 +66,8 @@ public final class ActivityRecreator {
                 } else {
                     activity.recreate();
                 }
-                handler.post(new Runnable() { // from class: androidx.core.app.ActivityRecreator.2
-                    @Override // java.lang.Runnable
+                handler.post(new Runnable() {
+                    @Override
                     public void run() {
                         application.unregisterActivityLifecycleCallbacks(lifecycleCheckCallbacks);
                     }
@@ -82,7 +79,6 @@ public final class ActivityRecreator {
         }
     }
 
-    /* loaded from: classes2.dex */
     private static final class LifecycleCheckCallbacks implements Application.ActivityLifecycleCallbacks {
         Object currentlyRecreatingToken;
         private Activity mActivity;
@@ -91,19 +87,19 @@ public final class ActivityRecreator {
         private boolean mDestroyed = false;
         private boolean mStopQueued = false;
 
-        @Override // android.app.Application.ActivityLifecycleCallbacks
+        @Override
         public void onActivityCreated(Activity activity, Bundle bundle) {
         }
 
-        @Override // android.app.Application.ActivityLifecycleCallbacks
+        @Override
         public void onActivityResumed(Activity activity) {
         }
 
-        @Override // android.app.Application.ActivityLifecycleCallbacks
+        @Override
         public void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
         }
 
-        @Override // android.app.Application.ActivityLifecycleCallbacks
+        @Override
         public void onActivityStopped(Activity activity) {
         }
 
@@ -112,14 +108,14 @@ public final class ActivityRecreator {
             this.mRecreatingHashCode = activity.hashCode();
         }
 
-        @Override // android.app.Application.ActivityLifecycleCallbacks
+        @Override
         public void onActivityStarted(Activity activity) {
             if (this.mActivity == activity) {
                 this.mStarted = true;
             }
         }
 
-        @Override // android.app.Application.ActivityLifecycleCallbacks
+        @Override
         public void onActivityPaused(Activity activity) {
             if (!this.mDestroyed || this.mStopQueued || this.mStarted || !ActivityRecreator.queueOnStopIfNecessary(this.currentlyRecreatingToken, this.mRecreatingHashCode, activity)) {
                 return;
@@ -128,7 +124,7 @@ public final class ActivityRecreator {
             this.currentlyRecreatingToken = null;
         }
 
-        @Override // android.app.Application.ActivityLifecycleCallbacks
+        @Override
         public void onActivityDestroyed(Activity activity) {
             if (this.mActivity == activity) {
                 this.mActivity = null;
@@ -142,8 +138,8 @@ public final class ActivityRecreator {
             final Object obj2 = tokenField.get(activity);
             if (obj2 == obj && activity.hashCode() == i) {
                 final Object obj3 = mainThreadField.get(activity);
-                mainHandler.postAtFrontOfQueue(new Runnable() { // from class: androidx.core.app.ActivityRecreator.3
-                    @Override // java.lang.Runnable
+                mainHandler.postAtFrontOfQueue(new Runnable() {
+                    @Override
                     public void run() {
                         try {
                             if (ActivityRecreator.performStopActivity3ParamsMethod != null) {

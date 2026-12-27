@@ -11,38 +11,33 @@ import kotlin.coroutines.jvm.internal.DebugMetadata;
 import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
-/* compiled from: Draggable2D.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Landroidx/compose/foundation/gestures/Drag2DScope;"}, k = 3, mv = {2, 1, 0}, xi = 48)
 @DebugMetadata(c = "androidx.compose.foundation.gestures.Draggable2DNode$drag$2", f = "Draggable2D.kt", i = {}, l = {257}, m = "invokeSuspend", n = {}, s = {}, v = 1)
-/* loaded from: classes.dex */
 final class Draggable2DNode$drag$2 extends SuspendLambda implements Function2<Drag2DScope, Continuation<? super Unit>, Object> {
-    final /* synthetic */ Function2<Function1<? super DragEvent.DragDelta, Unit>, Continuation<? super Unit>, Object> $forEachDelta;
-    private /* synthetic */ Object L$0;
+    final Function2<Function1<? super DragEvent.DragDelta, Unit>, Continuation<? super Unit>, Object> $forEachDelta;
+    private Object L$0;
     int label;
-    final /* synthetic */ Draggable2DNode this$0;
+    final Draggable2DNode this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public Draggable2DNode$drag$2(Function2<? super Function1<? super DragEvent.DragDelta, Unit>, ? super Continuation<? super Unit>, ? extends Object> function2, Draggable2DNode draggable2DNode, Continuation<? super Draggable2DNode$drag$2> continuation) {
+    Draggable2DNode$drag$2(Function2<? super Function1<? super DragEvent.DragDelta, Unit>, ? super Continuation<? super Unit>, ? extends Object> function2, Draggable2DNode draggable2DNode, Continuation<? super Draggable2DNode$drag$2> continuation) {
         super(2, continuation);
         this.$forEachDelta = function2;
         this.this$0 = draggable2DNode;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         Draggable2DNode$drag$2 draggable2DNode$drag$2 = new Draggable2DNode$drag$2(this.$forEachDelta, this.this$0, continuation);
         draggable2DNode$drag$2.L$0 = obj;
         return draggable2DNode$drag$2;
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(Drag2DScope drag2DScope, Continuation<? super Unit> continuation) {
         return ((Draggable2DNode$drag$2) create(drag2DScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;
@@ -51,8 +46,8 @@ final class Draggable2DNode$drag$2 extends SuspendLambda implements Function2<Dr
             final Drag2DScope drag2DScope = (Drag2DScope) this.L$0;
             Function2<Function1<? super DragEvent.DragDelta, Unit>, Continuation<? super Unit>, Object> function2 = this.$forEachDelta;
             final Draggable2DNode draggable2DNode = this.this$0;
-            Function1<? super DragEvent.DragDelta, Unit> function1 = new Function1() { // from class: androidx.compose.foundation.gestures.Draggable2DNode$drag$2$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function1
+            Function1<? super DragEvent.DragDelta, Unit> function1 = new Function1() {
+                @Override
                 public final Object invoke(Object obj2) {
                     return Draggable2DNode$drag$2.invokeSuspend$lambda$0(Drag2DScope.this, draggable2DNode, (DragEvent.DragDelta) obj2);
                 }
@@ -69,8 +64,7 @@ final class Draggable2DNode$drag$2 extends SuspendLambda implements Function2<Dr
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invokeSuspend$lambda$0(Drag2DScope drag2DScope, Draggable2DNode draggable2DNode, DragEvent.DragDelta dragDelta) {
+    static final Unit invokeSuspend$lambda$0(Drag2DScope drag2DScope, Draggable2DNode draggable2DNode, DragEvent.DragDelta dragDelta) {
         long m487getDeltaF1C5BW0 = dragDelta.m487getDeltaF1C5BW0();
         if (draggable2DNode.reverseDirection) {
             m487getDeltaF1C5BW0 = Offset.m5095constructorimpl((-9223372034707292160L) ^ m487getDeltaF1C5BW0);

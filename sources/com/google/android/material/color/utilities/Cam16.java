@@ -1,7 +1,6 @@
 package com.google.android.material.color.utilities;
 
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
-/* loaded from: classes4.dex */
 public final class Cam16 {
     private final double astar;
     private final double bstar;
@@ -82,8 +81,7 @@ public final class Cam16 {
         return fromXyzInViewingConditions((0.41233895d * linearized) + (0.35762064d * linearized2) + (0.18051042d * linearized3), (0.2126d * linearized) + (0.7152d * linearized2) + (0.0722d * linearized3), (linearized * 0.01932141d) + (linearized2 * 0.11916382d) + (linearized3 * 0.95034478d), viewingConditions);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static Cam16 fromXyzInViewingConditions(double d, double d2, double d3, ViewingConditions viewingConditions) {
+    static Cam16 fromXyzInViewingConditions(double d, double d2, double d3, ViewingConditions viewingConditions) {
         double[][] dArr = XYZ_TO_CAM16RGB;
         double[] dArr2 = dArr[0];
         double d4 = (dArr2[0] * d) + (dArr2[1] * d2) + (dArr2[2] * d3);
@@ -161,8 +159,7 @@ public final class Cam16 {
         return ColorUtils.argbFromXyz(xyzInViewingConditions[0], xyzInViewingConditions[1], xyzInViewingConditions[2]);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public double[] xyzInViewingConditions(ViewingConditions viewingConditions, double[] dArr) {
+    double[] xyzInViewingConditions(ViewingConditions viewingConditions, double[] dArr) {
         double pow = Math.pow(((getChroma() == FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE || getJ() == FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE) ? 0.0d : getChroma() / Math.sqrt(getJ() / 100.0d)) / Math.pow(1.64d - Math.pow(0.29d, viewingConditions.getN()), 0.73d), 1.1111111111111112d);
         double radians = Math.toRadians(getHue());
         double aw = viewingConditions.getAw() * Math.pow(getJ() / 100.0d, (1.0d / viewingConditions.getC()) / viewingConditions.getZ());

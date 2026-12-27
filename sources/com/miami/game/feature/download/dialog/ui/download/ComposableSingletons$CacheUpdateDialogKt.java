@@ -10,19 +10,17 @@ import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: CacheUpdateDialog.kt */
 @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class ComposableSingletons$CacheUpdateDialogKt {
     public static final ComposableSingletons$CacheUpdateDialogKt INSTANCE = new ComposableSingletons$CacheUpdateDialogKt();
-    private static Function3<BoxScope, Composer, Integer, Unit> lambda$1750908097 = ComposableLambdaKt.composableLambdaInstance(1750908097, false, new Function3() { // from class: com.miami.game.feature.download.dialog.ui.download.ComposableSingletons$CacheUpdateDialogKt$$ExternalSyntheticLambda0
-        @Override // kotlin.jvm.functions.Function3
+    private static Function3<BoxScope, Composer, Integer, Unit> lambda$1750908097 = ComposableLambdaKt.composableLambdaInstance(1750908097, false, new Function3() {
+        @Override
         public final Object invoke(Object obj, Object obj2, Object obj3) {
             return ComposableSingletons$CacheUpdateDialogKt.lambda_1750908097$lambda$0((BoxScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
         }
     });
-    private static Function3<BoxScope, Composer, Integer, Unit> lambda$899263928 = ComposableLambdaKt.composableLambdaInstance(899263928, false, new Function3() { // from class: com.miami.game.feature.download.dialog.ui.download.ComposableSingletons$CacheUpdateDialogKt$$ExternalSyntheticLambda1
-        @Override // kotlin.jvm.functions.Function3
+    private static Function3<BoxScope, Composer, Integer, Unit> lambda$899263928 = ComposableLambdaKt.composableLambdaInstance(899263928, false, new Function3() {
+        @Override
         public final Object invoke(Object obj, Object obj2, Object obj3) {
             return ComposableSingletons$CacheUpdateDialogKt.lambda_899263928$lambda$0((BoxScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
         }
@@ -36,8 +34,7 @@ public final class ComposableSingletons$CacheUpdateDialogKt {
         return lambda$899263928;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit lambda_1750908097$lambda$0(BoxScope DialogButtonNo, Composer composer, int i) {
+    static final Unit lambda_1750908097$lambda$0(BoxScope DialogButtonNo, Composer composer, int i) {
         Intrinsics.checkNotNullParameter(DialogButtonNo, "$this$DialogButtonNo");
         ComposerKt.sourceInformation(composer, "C87@3174L10,87@3147L85:CacheUpdateDialog.kt#as3uag");
         if (!composer.shouldExecute((i & 17) != 16, i & 1)) {
@@ -54,8 +51,7 @@ public final class ComposableSingletons$CacheUpdateDialogKt {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit lambda_899263928$lambda$0(BoxScope DialogButtonYes, Composer composer, int i) {
+    static final Unit lambda_899263928$lambda$0(BoxScope DialogButtonYes, Composer composer, int i) {
         Intrinsics.checkNotNullParameter(DialogButtonYes, "$this$DialogButtonYes");
         ComposerKt.sourceInformation(composer, "C93@3375L10,93@3348L88:CacheUpdateDialog.kt#as3uag");
         if (!composer.shouldExecute((i & 17) != 16, i & 1)) {

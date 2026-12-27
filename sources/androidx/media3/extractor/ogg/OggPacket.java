@@ -6,13 +6,15 @@ import androidx.media3.extractor.ExtractorUtil;
 import com.google.common.base.Preconditions;
 import java.io.IOException;
 import java.util.Arrays;
-/* loaded from: classes3.dex */
 final class OggPacket {
     private boolean populated;
     private int segmentCount;
     private final OggPageHeader pageHeader = new OggPageHeader();
     private final ParsableByteArray packetArray = new ParsableByteArray(new byte[OggPageHeader.MAX_PAGE_PAYLOAD], 0);
     private int currentSegmentIndex = -1;
+
+    OggPacket() {
+    }
 
     public void reset() {
         this.pageHeader.reset();

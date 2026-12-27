@@ -1,18 +1,14 @@
 package com.google.android.play.core.splitcompat;
 
 import java.util.Set;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.play:feature-delivery@@2.1.0 */
-/* loaded from: classes4.dex */
-public final class zzp implements com.google.android.play.core.splitinstall.zzq {
-    final /* synthetic */ SplitCompat zza;
+final class zzp implements com.google.android.play.core.splitinstall.zzq {
+    final SplitCompat zza;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzp(SplitCompat splitCompat) {
+    zzp(SplitCompat splitCompat) {
         this.zza = splitCompat;
     }
 
-    @Override // com.google.android.play.core.splitinstall.zzq
+    @Override
     public final Set zza() {
         Set zzf;
         zzf = this.zza.zzf();

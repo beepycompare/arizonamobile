@@ -1,8 +1,6 @@
 package com.google.android.gms.internal.measurement;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public abstract class zzcd {
-    public static final /* synthetic */ int zza = 0;
+    public static final int zza = 0;
 
     static {
         zzbw zzbwVar = new zzbw();

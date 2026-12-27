@@ -7,17 +7,16 @@ import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 import androidx.media3.common.util.Log;
 import androidx.savedstate.serialization.ClassDiscriminatorModeKt;
-/* loaded from: classes3.dex */
 public class StandaloneDatabaseProvider extends SQLiteOpenHelper implements DatabaseProvider {
     public static final String DATABASE_NAME = "exoplayer_internal.db";
     private static final String TAG = "SADatabaseProvider";
     private static final int VERSION = 1;
 
-    @Override // android.database.sqlite.SQLiteOpenHelper
+    @Override
     public void onCreate(SQLiteDatabase sQLiteDatabase) {
     }
 
-    @Override // android.database.sqlite.SQLiteOpenHelper
+    @Override
     public void onUpgrade(SQLiteDatabase sQLiteDatabase, int i, int i2) {
     }
 
@@ -25,7 +24,7 @@ public class StandaloneDatabaseProvider extends SQLiteOpenHelper implements Data
         super(context.getApplicationContext(), DATABASE_NAME, (SQLiteDatabase.CursorFactory) null, 1);
     }
 
-    @Override // android.database.sqlite.SQLiteOpenHelper
+    @Override
     public void onDowngrade(SQLiteDatabase sQLiteDatabase, int i, int i2) {
         wipeDatabase(sQLiteDatabase);
     }

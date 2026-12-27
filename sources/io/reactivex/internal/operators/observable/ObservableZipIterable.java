@@ -10,7 +10,6 @@ import io.reactivex.internal.disposables.EmptyDisposable;
 import io.reactivex.internal.functions.ObjectHelper;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.Iterator;
-/* loaded from: classes5.dex */
 public final class ObservableZipIterable<T, U, V> extends Observable<V> {
     final Iterable<U> other;
     final Observable<? extends T> source;
@@ -22,7 +21,7 @@ public final class ObservableZipIterable<T, U, V> extends Observable<V> {
         this.zipper = biFunction;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     public void subscribeActual(Observer<? super V> observer) {
         try {
             Iterator it = (Iterator) ObjectHelper.requireNonNull(this.other.iterator(), "The iterator returned by other is null");
@@ -42,7 +41,6 @@ public final class ObservableZipIterable<T, U, V> extends Observable<V> {
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class ZipIterableObserver<T, U, V> implements Observer<T>, Disposable {
         boolean done;
         final Observer<? super V> downstream;
@@ -56,7 +54,7 @@ public final class ObservableZipIterable<T, U, V> extends Observable<V> {
             this.zipper = biFunction;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -64,17 +62,17 @@ public final class ObservableZipIterable<T, U, V> extends Observable<V> {
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.upstream.dispose();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.upstream.isDisposed();
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             if (this.done) {
                 return;
@@ -109,7 +107,7 @@ public final class ObservableZipIterable<T, U, V> extends Observable<V> {
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             if (this.done) {
                 RxJavaPlugins.onError(th);
@@ -119,7 +117,7 @@ public final class ObservableZipIterable<T, U, V> extends Observable<V> {
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;

@@ -18,14 +18,13 @@ import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import java.util.List;
-/* loaded from: classes3.dex */
 public class PreferenceGroupAdapter extends RecyclerView.Adapter<PreferenceViewHolder> implements Preference.OnPreferenceChangeInternalListener, PreferenceGroup.PreferencePositionCallback {
     private final PreferenceGroup mPreferenceGroup;
     private final List<PreferenceResourceDescriptor> mPreferenceResourceDescriptors;
     private List<Preference> mPreferences;
     private List<Preference> mVisiblePreferences;
-    private final Runnable mSyncRunnable = new Runnable() { // from class: androidx.preference.PreferenceGroupAdapter.1
-        @Override // java.lang.Runnable
+    private final Runnable mSyncRunnable = new Runnable() {
+        @Override
         public void run() {
             PreferenceGroupAdapter.this.updatePreferences();
         }
@@ -59,23 +58,23 @@ public class PreferenceGroupAdapter extends RecyclerView.Adapter<PreferenceViewH
         PreferenceManager preferenceManager = this.mPreferenceGroup.getPreferenceManager();
         if (preferenceManager != null && preferenceManager.getPreferenceComparisonCallback() != null) {
             final PreferenceManager.PreferenceComparisonCallback preferenceComparisonCallback = preferenceManager.getPreferenceComparisonCallback();
-            DiffUtil.calculateDiff(new DiffUtil.Callback() { // from class: androidx.preference.PreferenceGroupAdapter.2
-                @Override // androidx.recyclerview.widget.DiffUtil.Callback
+            DiffUtil.calculateDiff(new DiffUtil.Callback() {
+                @Override
                 public int getOldListSize() {
                     return list.size();
                 }
 
-                @Override // androidx.recyclerview.widget.DiffUtil.Callback
+                @Override
                 public int getNewListSize() {
                     return createVisiblePreferencesList.size();
                 }
 
-                @Override // androidx.recyclerview.widget.DiffUtil.Callback
+                @Override
                 public boolean areItemsTheSame(int i, int i2) {
                     return preferenceComparisonCallback.arePreferenceItemsTheSame((Preference) list.get(i), (Preference) createVisiblePreferencesList.get(i2));
                 }
 
-                @Override // androidx.recyclerview.widget.DiffUtil.Callback
+                @Override
                 public boolean areContentsTheSame(int i, int i2) {
                     return preferenceComparisonCallback.arePreferenceContentsTheSame((Preference) list.get(i), (Preference) createVisiblePreferencesList.get(i2));
                 }
@@ -150,8 +149,8 @@ public class PreferenceGroupAdapter extends RecyclerView.Adapter<PreferenceViewH
 
     private ExpandButton createExpandButton(final PreferenceGroup preferenceGroup, List<Preference> list) {
         ExpandButton expandButton = new ExpandButton(preferenceGroup.getContext(), list, preferenceGroup.getId());
-        expandButton.setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() { // from class: androidx.preference.PreferenceGroupAdapter.3
-            @Override // androidx.preference.Preference.OnPreferenceClickListener
+        expandButton.setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {
+            @Override
             public boolean onPreferenceClick(Preference preference) {
                 preferenceGroup.setInitialExpandedChildrenCount(Integer.MAX_VALUE);
                 PreferenceGroupAdapter.this.onPreferenceHierarchyChange(preference);
@@ -177,12 +176,12 @@ public class PreferenceGroupAdapter extends RecyclerView.Adapter<PreferenceViewH
         return this.mVisiblePreferences.get(i);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public int getItemCount() {
         return this.mVisiblePreferences.size();
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public long getItemId(int i) {
         if (hasStableIds()) {
             return getItem(i).getId();
@@ -190,7 +189,7 @@ public class PreferenceGroupAdapter extends RecyclerView.Adapter<PreferenceViewH
         return -1L;
     }
 
-    @Override // androidx.preference.Preference.OnPreferenceChangeInternalListener
+    @Override
     public void onPreferenceChange(Preference preference) {
         int indexOf = this.mVisiblePreferences.indexOf(preference);
         if (indexOf != -1) {
@@ -198,18 +197,18 @@ public class PreferenceGroupAdapter extends RecyclerView.Adapter<PreferenceViewH
         }
     }
 
-    @Override // androidx.preference.Preference.OnPreferenceChangeInternalListener
+    @Override
     public void onPreferenceHierarchyChange(Preference preference) {
         this.mHandler.removeCallbacks(this.mSyncRunnable);
         this.mHandler.post(this.mSyncRunnable);
     }
 
-    @Override // androidx.preference.Preference.OnPreferenceChangeInternalListener
+    @Override
     public void onPreferenceVisibilityChange(Preference preference) {
         onPreferenceHierarchyChange(preference);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public int getItemViewType(int i) {
         PreferenceResourceDescriptor preferenceResourceDescriptor = new PreferenceResourceDescriptor(getItem(i));
         int indexOf = this.mPreferenceResourceDescriptors.indexOf(preferenceResourceDescriptor);
@@ -221,8 +220,7 @@ public class PreferenceGroupAdapter extends RecyclerView.Adapter<PreferenceViewH
         return size;
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public PreferenceViewHolder onCreateViewHolder(ViewGroup viewGroup, int i) {
         PreferenceResourceDescriptor preferenceResourceDescriptor = this.mPreferenceResourceDescriptors.get(i);
         LayoutInflater from = LayoutInflater.from(viewGroup.getContext());
@@ -247,14 +245,14 @@ public class PreferenceGroupAdapter extends RecyclerView.Adapter<PreferenceViewH
         return new PreferenceViewHolder(inflate);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public void onBindViewHolder(PreferenceViewHolder preferenceViewHolder, int i) {
         Preference item = getItem(i);
         preferenceViewHolder.resetState();
         item.onBindViewHolder(preferenceViewHolder);
     }
 
-    @Override // androidx.preference.PreferenceGroup.PreferencePositionCallback
+    @Override
     public int getPreferenceAdapterPosition(String str) {
         int size = this.mVisiblePreferences.size();
         for (int i = 0; i < size; i++) {
@@ -265,7 +263,7 @@ public class PreferenceGroupAdapter extends RecyclerView.Adapter<PreferenceViewH
         return -1;
     }
 
-    @Override // androidx.preference.PreferenceGroup.PreferencePositionCallback
+    @Override
     public int getPreferenceAdapterPosition(Preference preference) {
         int size = this.mVisiblePreferences.size();
         for (int i = 0; i < size; i++) {
@@ -277,9 +275,7 @@ public class PreferenceGroupAdapter extends RecyclerView.Adapter<PreferenceViewH
         return -1;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static class PreferenceResourceDescriptor {
+    private static class PreferenceResourceDescriptor {
         String mClassName;
         int mLayoutResId;
         int mWidgetLayoutResId;

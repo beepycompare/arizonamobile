@@ -4,38 +4,26 @@ import android.app.Application;
 import android.app.BroadcastOptions;
 import android.content.Context;
 import android.content.Intent;
-import android.content.IntentFilter;
 import android.content.SharedPreferences;
 import android.content.pm.ResolveInfo;
-import android.net.ConnectivityManager;
-import android.net.NetworkInfo;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.text.TextUtils;
-import android.util.Pair;
-import androidx.core.content.ContextCompat;
 import com.adjust.sdk.Constants;
 import com.google.android.gms.common.internal.Preconditions;
 import com.google.android.gms.common.util.Clock;
 import com.google.android.gms.common.util.DefaultClock;
 import com.google.android.gms.common.wrappers.Wrappers;
-import com.google.android.gms.internal.measurement.zzaif;
 import com.google.firebase.messaging.Constants;
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
-import java.net.URL;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
-import java.util.Random;
 import java.util.concurrent.atomic.AtomicInteger;
-import java.util.concurrent.atomic.AtomicReference;
 import org.checkerframework.dataflow.qual.Pure;
 import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.json.JSONException;
 import org.json.JSONObject;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzic implements zzjg {
     private static volatile zzic zzc;
     private long zzA;
@@ -157,8 +145,7 @@ public final class zzic implements zzjg {
         zzhzVar.zzj(new zzia(this, zzjsVar));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void zzL() {
+    static final void zzL() {
         throw new IllegalStateException("Unexpected call on client side");
     }
 
@@ -266,18 +253,15 @@ public final class zzic implements zzjg {
         return this.zzC;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zzF() {
+    final void zzF() {
         this.zzD++;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zzG() {
+    final void zzG() {
         this.zzF.incrementAndGet();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final boolean zzH() {
+    protected final boolean zzH() {
         if (this.zzy) {
             zzhz zzhzVar = this.zzj;
             zzP(zzhzVar);
@@ -309,130 +293,19 @@ public final class zzic implements zzjg {
         throw new IllegalStateException("AppMeasurement is not initialized");
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:21:0x0087, code lost:
-        if (r3.zzak() >= 234200) goto L22;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
     public final boolean zzI() {
-        NetworkInfo activeNetworkInfo;
-        zzhh zzhhVar;
-        zzhz zzhzVar = this.zzj;
-        zzP(zzhzVar);
-        zzhzVar.zzg();
-        zzlo zzloVar = this.zzr;
-        zzP(zzloVar);
-        zzP(zzloVar);
-        String zzj = zzv().zzj();
-        if (this.zzg.zzu()) {
-            zzhh zzhhVar2 = this.zzh;
-            zzN(zzhhVar2);
-            Pair zzb = zzhhVar2.zzb(zzj);
-            if (((Boolean) zzb.second).booleanValue() || TextUtils.isEmpty((CharSequence) zzb.first)) {
-                zzgu zzguVar = this.zzi;
-                zzP(zzguVar);
-                zzguVar.zzk().zza("ADID unavailable to retrieve Deferred Deep Link. Skipping");
-                return false;
-            }
-            zzP(zzloVar);
-            zzloVar.zzw();
-            ConnectivityManager connectivityManager = (ConnectivityManager) zzloVar.zzu.zzd.getSystemService("connectivity");
-            if (connectivityManager != null) {
-                try {
-                    activeNetworkInfo = connectivityManager.getActiveNetworkInfo();
-                } catch (SecurityException unused) {
-                }
-                if (activeNetworkInfo == null && activeNetworkInfo.isConnected()) {
-                    StringBuilder sb = new StringBuilder();
-                    zznl zzt = zzt();
-                    zzt.zzg();
-                    zzt.zzb();
-                    if (zzt.zzK()) {
-                        zzpp zzppVar = zzt.zzu.zzl;
-                        zzN(zzppVar);
-                    }
-                    zzlj zzljVar = this.zzp;
-                    zzO(zzljVar);
-                    zzic zzicVar = zzljVar.zzu;
-                    zzljVar.zzg();
-                    zzao zzz = zzicVar.zzt().zzz();
-                    Bundle bundle = zzz != null ? zzz.zza : null;
-                    if (bundle == null) {
-                        int i = this.zzE;
-                        this.zzE = i + 1;
-                        boolean z = i < 10;
-                        zzgu zzguVar2 = this.zzi;
-                        zzP(zzguVar2);
-                        zzgs zzj2 = zzguVar2.zzj();
-                        StringBuilder sb2 = new StringBuilder(69);
-                        sb2.append("Failed to retrieve DMA consent from the service, ");
-                        sb2.append(i < 10 ? "Retrying." : "Skipping.");
-                        sb2.append(" retryCount");
-                        zzj2.zzb(sb2.toString(), Integer.valueOf(this.zzE));
-                        return z;
-                    }
-                    zzjl zze = zzjl.zze(bundle, 100);
-                    sb.append("&gcs=");
-                    sb.append(zze.zzk());
-                    zzba zzh = zzba.zzh(bundle, 100);
-                    sb.append("&dma=");
-                    sb.append(!Objects.equals(zzh.zzj(), false) ? 1 : 0);
-                    if (!TextUtils.isEmpty(zzh.zzk())) {
-                        sb.append("&dma_cps=");
-                        sb.append(zzh.zzk());
-                    }
-                    int i2 = !Objects.equals(zzba.zzi(bundle), true) ? 1 : 0;
-                    sb.append("&npa=");
-                    sb.append(i2);
-                    zzgu zzguVar3 = this.zzi;
-                    zzP(zzguVar3);
-                    zzguVar3.zzk().zzb("Consent query parameters to Bow", sb);
-                    zzpp zzppVar2 = this.zzl;
-                    zzN(zzppVar2);
-                    zzv().zzu.zzg.zzi();
-                    String str = (String) zzb.first;
-                    zzN(this.zzh);
-                    URL zzaw = zzppVar2.zzaw(161000L, zzj, str, zzhhVar.zzp.zza() - 1, sb.toString());
-                    if (zzaw != null) {
-                        zzlo zzloVar2 = this.zzr;
-                        zzP(zzloVar2);
-                        zzll zzllVar = new zzll() { // from class: com.google.android.gms.measurement.internal.zzib
-                            @Override // com.google.android.gms.measurement.internal.zzll
-                            public final /* synthetic */ void zza(String str2, int i3, Throwable th, byte[] bArr, Map map) {
-                                zzic.this.zzJ(str2, i3, th, bArr, map);
-                            }
-                        };
-                        zzloVar2.zzw();
-                        Preconditions.checkNotNull(zzaw);
-                        Preconditions.checkNotNull(zzllVar);
-                        zzhz zzhzVar2 = zzloVar2.zzu.zzj;
-                        zzP(zzhzVar2);
-                        zzhzVar2.zzm(new zzln(zzloVar2, zzj, zzaw, null, null, zzllVar));
-                    }
-                    return false;
-                }
-                zzgu zzguVar4 = this.zzi;
-                zzP(zzguVar4);
-                zzguVar4.zze().zza("Network is not available for Deferred Deep Link request. Skipping");
-                return false;
-            }
-            activeNetworkInfo = null;
-            if (activeNetworkInfo == null) {
-            }
-            zzgu zzguVar42 = this.zzi;
-            zzP(zzguVar42);
-            zzguVar42.zze().zza("Network is not available for Deferred Deep Link request. Skipping");
-            return false;
-        }
-        zzgu zzguVar5 = this.zzi;
-        zzP(zzguVar5);
-        zzguVar5.zzk().zza("ADID collection is disabled from Manifest. Skipping");
-        return false;
+        /*
+            Method dump skipped, instructions count: 456
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.gms.measurement.internal.zzic.zzI():boolean");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzJ(String str, int i, Throwable th, byte[] bArr, Map map) {
+    final void zzJ(String str, int i, Throwable th, byte[] bArr, Map map) {
         int i2;
         if (i == 200 || i == 204) {
             i2 = i;
@@ -529,8 +402,7 @@ public final class zzic implements zzjg {
         zzguVar7.zze().zzc("Network Request for Deferred Deep Link failed. response, exception", Integer.valueOf(i2), th);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzK(zzjs zzjsVar) {
+    final void zzK(zzjs zzjsVar) {
         Bundle bundle;
         zzhz zzhzVar = this.zzj;
         zzP(zzhzVar);
@@ -592,306 +464,25 @@ public final class zzic implements zzjg {
         this.zzy = true;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    /* JADX WARN: Code restructure failed: missing block: B:8:0x0030, code lost:
-        if (r0.zzU() == false) goto L110;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:104:0x0389  */
-    /* JADX WARN: Removed duplicated region for block: B:31:0x00d9  */
-    /* JADX WARN: Removed duplicated region for block: B:34:0x00fd  */
-    /* JADX WARN: Removed duplicated region for block: B:52:0x017a  */
-    /* JADX WARN: Removed duplicated region for block: B:55:0x01a2  */
-    /* JADX WARN: Removed duplicated region for block: B:74:0x0228  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final void zza(com.google.android.gms.internal.measurement.zzdb zzdbVar) {
-        zzjl zza;
-        zzlj zzljVar;
-        zzji zzw;
-        zzji zzw2;
-        Boolean zzr;
-        zzhe zzheVar;
-        zzhz zzhzVar = this.zzj;
-        zzP(zzhzVar);
-        zzhzVar.zzg();
-        com.google.android.gms.internal.measurement.zzin zzj = zzx().zzj();
-        com.google.android.gms.internal.measurement.zzin zzinVar = com.google.android.gms.internal.measurement.zzin.CLIENT_UPLOAD_ELIGIBLE;
-        zzaif.zza();
-        zzfx zzfxVar = zzfy.zzaP;
-        zzal zzalVar = this.zzg;
-        boolean zzp = zzalVar.zzp(null, zzfxVar);
-        boolean z = zzj == zzinVar;
-        if (zzp) {
-            zzpp zzppVar = this.zzl;
-            zzN(zzppVar);
-        }
-        if (z) {
-            z = true;
-            zzpp zzppVar2 = this.zzl;
-            zzN(zzppVar2);
-            zzppVar2.zzg();
-            IntentFilter intentFilter = new IntentFilter();
-            intentFilter.addAction("com.google.android.gms.measurement.TRIGGERS_AVAILABLE");
-            intentFilter.addAction("com.google.android.gms.measurement.BATCHES_AVAILABLE");
-            zzw zzwVar = new zzw(zzppVar2.zzu);
-            zzic zzicVar = zzppVar2.zzu;
-            ContextCompat.registerReceiver(zzicVar.zzd, zzwVar, intentFilter, 2);
-            zzgu zzguVar = zzicVar.zzi;
-            zzP(zzguVar);
-            zzguVar.zzj().zza("Registered app receiver");
-            if (z) {
-                zzx().zzh(((Long) zzfy.zzB.zzb(null)).longValue());
-            }
-        }
-        zzhh zzhhVar = this.zzh;
-        zzN(zzhhVar);
-        zzjl zzl = zzhhVar.zzl();
-        int zzb = zzl.zzb();
-        zzji zzw3 = zzalVar.zzw("google_analytics_default_allow_ad_storage", false);
-        zzji zzw4 = zzalVar.zzw("google_analytics_default_allow_analytics_storage", false);
-        zzji zzjiVar = zzji.UNINITIALIZED;
-        if (zzw3 != zzjiVar || zzw4 != zzjiVar) {
-            zzN(zzhhVar);
-            if (zzhhVar.zzk(-10)) {
-                zza = zzjl.zza(zzw3, zzw4, -10);
-                if (zza != null) {
-                    zzlj zzljVar2 = this.zzp;
-                    zzO(zzljVar2);
-                    zzljVar2.zzs(zza, true);
-                    zzl = zza;
-                }
-                zzljVar = this.zzp;
-                zzO(zzljVar);
-                zzljVar.zzz(zzl);
-                zzN(zzhhVar);
-                int zzb2 = zzhhVar.zzj().zzb();
-                zzw = zzalVar.zzw("google_analytics_default_allow_ad_personalization_signals", true);
-                if (zzw != zzjiVar) {
-                    zzgu zzguVar2 = this.zzi;
-                    zzP(zzguVar2);
-                    zzguVar2.zzk().zzb("Default ad personalization consent from Manifest", zzw);
-                }
-                zzw2 = zzalVar.zzw("google_analytics_default_allow_ad_user_data", true);
-                if (zzw2 == zzjiVar && zzjl.zzu(-10, zzb2)) {
-                    zzO(zzljVar);
-                    zzljVar.zzq(zzba.zza(zzw2, -10), true);
-                } else if (!TextUtils.isEmpty(zzv().zzk()) && (zzb2 == 0 || zzb2 == 30)) {
-                    zzO(zzljVar);
-                    zzljVar.zzq(new zzba((Boolean) null, -10, (Boolean) null, (String) null), true);
-                }
-                zzic zzicVar2 = zzalVar.zzu;
-                zzr = zzalVar.zzr("google_analytics_tcf_data_enabled");
-                if (zzr != null || zzr.booleanValue()) {
-                    zzgu zzguVar3 = this.zzi;
-                    zzP(zzguVar3);
-                    zzguVar3.zzj().zza("TCF client enabled.");
-                    zzO(zzljVar);
-                    zzljVar.zzD();
-                    zzO(zzljVar);
-                    zzljVar.zzC();
-                }
-                zzN(zzhhVar);
-                zzheVar = zzhhVar.zzc;
-                if (zzheVar.zza() == 0) {
-                    zzgu zzguVar4 = this.zzi;
-                    zzP(zzguVar4);
-                    long j = this.zza;
-                    zzguVar4.zzk().zzb("Persisting first open", Long.valueOf(j));
-                    zzN(zzhhVar);
-                    zzheVar.zzb(j);
-                }
-                zzO(zzljVar);
-                zzljVar.zzb.zzc();
-                if (!zzH()) {
-                    if (!TextUtils.isEmpty(zzv().zzk())) {
-                        zzpp zzppVar3 = this.zzl;
-                        zzN(zzppVar3);
-                        String zzk = zzv().zzk();
-                        zzN(zzhhVar);
-                        zzhhVar.zzg();
-                        if (zzppVar3.zzD(zzk, zzhhVar.zzd().getString("gmp_app_id", null))) {
-                            zzgu zzguVar5 = this.zzi;
-                            zzP(zzguVar5);
-                            zzguVar5.zzi().zza("Rechecking which service to use due to a GMP App Id change");
-                            zzN(zzhhVar);
-                            zzhhVar.zzg();
-                            Boolean zzi = zzhhVar.zzi();
-                            SharedPreferences.Editor edit = zzhhVar.zzd().edit();
-                            edit.clear();
-                            edit.apply();
-                            if (zzi != null) {
-                                zzhhVar.zzh(zzi);
-                            }
-                            zzm().zzh();
-                            this.zzu.zzM();
-                            this.zzu.zzI();
-                            zzN(zzhhVar);
-                            zzheVar.zzb(this.zza);
-                            zzN(zzhhVar);
-                            zzhhVar.zze.zzb(null);
-                        }
-                        zzN(zzhhVar);
-                        String zzk2 = zzv().zzk();
-                        zzhhVar.zzg();
-                        SharedPreferences.Editor edit2 = zzhhVar.zzd().edit();
-                        edit2.putString("gmp_app_id", zzk2);
-                        edit2.apply();
-                    }
-                    zzN(zzhhVar);
-                    if (!zzhhVar.zzl().zzo(zzjk.ANALYTICS_STORAGE)) {
-                        zzN(zzhhVar);
-                        zzhhVar.zze.zzb(null);
-                    }
-                    zzO(zzljVar);
-                    zzN(zzhhVar);
-                    zzljVar.zzQ(zzhhVar.zze.zza());
-                    zzpp zzppVar4 = this.zzl;
-                    zzN(zzppVar4);
-                    try {
-                        zzppVar4.zzu.zzd.getClassLoader().loadClass("com.google.firebase.remoteconfig.FirebaseRemoteConfig");
-                    } catch (ClassNotFoundException unused) {
-                        zzhh zzhhVar2 = this.zzh;
-                        zzN(zzhhVar2);
-                        zzhg zzhgVar = zzhhVar2.zzq;
-                        if (!TextUtils.isEmpty(zzhgVar.zza())) {
-                            zzgu zzguVar6 = this.zzi;
-                            zzP(zzguVar6);
-                            zzguVar6.zze().zza("Remote config removed with active feature rollouts");
-                            zzN(zzhhVar2);
-                            zzhgVar.zzb(null);
-                        }
-                    }
-                    if (!TextUtils.isEmpty(zzv().zzk())) {
-                        boolean zzB = zzB();
-                        zzhh zzhhVar3 = this.zzh;
-                        zzN(zzhhVar3);
-                        if (!zzhhVar3.zzn() && !this.zzg.zzt()) {
-                            zzN(zzhhVar3);
-                            zzhhVar3.zzm(!zzB);
-                        }
-                        if (zzB) {
-                            zzlj zzljVar3 = this.zzp;
-                            zzO(zzljVar3);
-                            zzljVar3.zzT();
-                        }
-                        zzoc zzocVar = this.zzk;
-                        zzO(zzocVar);
-                        zzocVar.zza.zza();
-                        zzt().zzC(new AtomicReference());
-                        zznl zzt = zzt();
-                        zzN(zzhhVar3);
-                        zzt.zzH(zzhhVar3.zzt.zza());
-                    }
-                } else if (zzB()) {
-                    zzpp zzppVar5 = this.zzl;
-                    zzN(zzppVar5);
-                    if (!zzppVar5.zzab("android.permission.INTERNET")) {
-                        zzgu zzguVar7 = this.zzi;
-                        zzP(zzguVar7);
-                        zzguVar7.zzb().zza("App is missing INTERNET permission");
-                    }
-                    zzN(zzppVar5);
-                    if (!zzppVar5.zzab("android.permission.ACCESS_NETWORK_STATE")) {
-                        zzgu zzguVar8 = this.zzi;
-                        zzP(zzguVar8);
-                        zzguVar8.zzb().zza("App is missing ACCESS_NETWORK_STATE permission");
-                    }
-                    Context context = this.zzd;
-                    if (!Wrappers.packageManager(context).isCallerInstantApp() && !this.zzg.zzE()) {
-                        if (!zzpp.zzax(context)) {
-                            zzgu zzguVar9 = this.zzi;
-                            zzP(zzguVar9);
-                            zzguVar9.zzb().zza("AppMeasurementReceiver not registered/enabled");
-                        }
-                        if (!zzpp.zzS(context, false)) {
-                            zzgu zzguVar10 = this.zzi;
-                            zzP(zzguVar10);
-                            zzguVar10.zzb().zza("AppMeasurementService not registered/enabled");
-                        }
-                    }
-                    zzgu zzguVar11 = this.zzi;
-                    zzP(zzguVar11);
-                    zzguVar11.zzb().zza("Uploading is not possible. App measurement disabled");
-                }
-                zzaif.zza();
-                if (this.zzg.zzp(null, zzfy.zzaP)) {
-                    zzpp zzppVar6 = this.zzl;
-                    zzN(zzppVar6);
-                    if (zzppVar6.zzU()) {
-                        long max = Math.max(500L, ((((Integer) zzfy.zzaw.zzb(null)).intValue() * 1000) + new Random().nextInt(5000)) - this.zzn.elapsedRealtime());
-                        if (max > 500) {
-                            zzgu zzguVar12 = this.zzi;
-                            zzP(zzguVar12);
-                            zzguVar12.zzk().zzb("Waiting to fetch trigger URIs until some time after boot. Delay in millis", Long.valueOf(max));
-                        }
-                        zzlj zzljVar4 = this.zzp;
-                        zzO(zzljVar4);
-                        zzljVar4.zzu(max);
-                    }
-                }
-                zzhh zzhhVar4 = this.zzh;
-                zzN(zzhhVar4);
-                zzhhVar4.zzj.zzb(true);
-            }
-        }
-        if (!TextUtils.isEmpty(zzv().zzk()) && (zzb == 0 || zzb == 30 || zzb == 10 || zzb == 40)) {
-            zzlj zzljVar5 = this.zzp;
-            zzO(zzljVar5);
-            zzljVar5.zzs(new zzjl(null, null, -10), false);
-        }
-        zza = null;
-        if (zza != null) {
-        }
-        zzljVar = this.zzp;
-        zzO(zzljVar);
-        zzljVar.zzz(zzl);
-        zzN(zzhhVar);
-        int zzb22 = zzhhVar.zzj().zzb();
-        zzw = zzalVar.zzw("google_analytics_default_allow_ad_personalization_signals", true);
-        if (zzw != zzjiVar) {
-        }
-        zzw2 = zzalVar.zzw("google_analytics_default_allow_ad_user_data", true);
-        if (zzw2 == zzjiVar) {
-        }
-        if (!TextUtils.isEmpty(zzv().zzk())) {
-            zzO(zzljVar);
-            zzljVar.zzq(new zzba((Boolean) null, -10, (Boolean) null, (String) null), true);
-        }
-        zzic zzicVar22 = zzalVar.zzu;
-        zzr = zzalVar.zzr("google_analytics_tcf_data_enabled");
-        if (zzr != null) {
-        }
-        zzgu zzguVar32 = this.zzi;
-        zzP(zzguVar32);
-        zzguVar32.zzj().zza("TCF client enabled.");
-        zzO(zzljVar);
-        zzljVar.zzD();
-        zzO(zzljVar);
-        zzljVar.zzC();
-        zzN(zzhhVar);
-        zzheVar = zzhhVar.zzc;
-        if (zzheVar.zza() == 0) {
-        }
-        zzO(zzljVar);
-        zzljVar.zzb.zzc();
-        if (!zzH()) {
-        }
-        zzaif.zza();
-        if (this.zzg.zzp(null, zzfy.zzaP)) {
-        }
-        zzhh zzhhVar42 = this.zzh;
-        zzN(zzhhVar42);
-        zzhhVar42.zzj.zzb(true);
+    protected final void zza(com.google.android.gms.internal.measurement.zzdb r13) {
+        /*
+            Method dump skipped, instructions count: 999
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.gms.measurement.internal.zzic.zza(com.google.android.gms.internal.measurement.zzdb):void");
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzjg
+    @Override
     @Pure
     public final zzae zzaV() {
         return this.zzf;
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzjg
+    @Override
     @Pure
     public final zzgu zzaW() {
         zzgu zzguVar = this.zzi;
@@ -899,7 +490,7 @@ public final class zzic implements zzjg {
         return zzguVar;
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzjg
+    @Override
     @Pure
     public final zzhz zzaX() {
         zzhz zzhzVar = this.zzj;
@@ -907,13 +498,13 @@ public final class zzic implements zzjg {
         return zzhzVar;
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzjg
+    @Override
     @Pure
     public final Context zzaZ() {
         return this.zzd;
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzjg
+    @Override
     @Pure
     public final Clock zzba() {
         return this.zzn;
@@ -946,9 +537,8 @@ public final class zzic implements zzjg {
         return zzocVar;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
     @SideEffectFree
-    public final zzhz zzi() {
+    final zzhz zzi() {
         return this.zzj;
     }
 
@@ -1032,8 +622,7 @@ public final class zzic implements zzjg {
         return this.zzx;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zzz(boolean z) {
+    final void zzz(boolean z) {
         this.zzB = Boolean.valueOf(z);
     }
 }

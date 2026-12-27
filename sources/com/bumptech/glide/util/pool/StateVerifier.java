@@ -1,10 +1,8 @@
 package com.bumptech.glide.util.pool;
-/* loaded from: classes4.dex */
 public abstract class StateVerifier {
     private static final boolean DEBUG = false;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract void setRecycled(boolean z);
+    abstract void setRecycled(boolean z);
 
     public abstract void throwIfRecycled();
 
@@ -15,7 +13,6 @@ public abstract class StateVerifier {
     private StateVerifier() {
     }
 
-    /* loaded from: classes4.dex */
     private static class DefaultStateVerifier extends StateVerifier {
         private volatile boolean isReleased;
 
@@ -23,20 +20,19 @@ public abstract class StateVerifier {
             super();
         }
 
-        @Override // com.bumptech.glide.util.pool.StateVerifier
+        @Override
         public void throwIfRecycled() {
             if (this.isReleased) {
                 throw new IllegalStateException("Already released");
             }
         }
 
-        @Override // com.bumptech.glide.util.pool.StateVerifier
+        @Override
         public void setRecycled(boolean z) {
             this.isReleased = z;
         }
     }
 
-    /* loaded from: classes4.dex */
     private static class DebugStateVerifier extends StateVerifier {
         private volatile RuntimeException recycledAtStackTraceException;
 
@@ -44,14 +40,14 @@ public abstract class StateVerifier {
             super();
         }
 
-        @Override // com.bumptech.glide.util.pool.StateVerifier
+        @Override
         public void throwIfRecycled() {
             if (this.recycledAtStackTraceException != null) {
                 throw new IllegalStateException("Already released", this.recycledAtStackTraceException);
             }
         }
 
-        @Override // com.bumptech.glide.util.pool.StateVerifier
+        @Override
         void setRecycled(boolean z) {
             if (z) {
                 this.recycledAtStackTraceException = new RuntimeException("Released");

@@ -3,8 +3,6 @@ package com.google.android.gms.common.api.internal;
 import android.app.Activity;
 import java.util.ArrayList;
 import java.util.List;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 final class zaa extends LifecycleCallback {
     private List zaa;
 
@@ -14,8 +12,7 @@ final class zaa extends LifecycleCallback {
         this.mLifecycleFragment.addCallback("LifecycleObserverOnStop", this);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ zaa zaa(Activity activity) {
+    static zaa zaa(Activity activity) {
         zaa zaaVar;
         synchronized (activity) {
             LifecycleFragment fragment = getFragment(activity);
@@ -27,13 +24,11 @@ final class zaa extends LifecycleCallback {
         return zaaVar;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: zac */
     public final synchronized void zab(Runnable runnable) {
         this.zaa.add(runnable);
     }
 
-    @Override // com.google.android.gms.common.api.internal.LifecycleCallback
+    @Override
     public final void onStop() {
         List<Runnable> list;
         synchronized (this) {

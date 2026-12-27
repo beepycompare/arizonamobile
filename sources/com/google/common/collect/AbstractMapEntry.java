@@ -4,23 +4,25 @@ import com.google.common.base.Objects;
 import java.util.Map;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 abstract class AbstractMapEntry<K, V> implements Map.Entry<K, V> {
-    @Override // java.util.Map.Entry
+    @Override
     @ParametricNullness
     public abstract K getKey();
 
-    @Override // java.util.Map.Entry
+    @Override
     @ParametricNullness
     public abstract V getValue();
 
-    @Override // java.util.Map.Entry
+    AbstractMapEntry() {
+    }
+
+    @Override
     @ParametricNullness
     public V setValue(@ParametricNullness V value) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // java.util.Map.Entry
+    @Override
     public boolean equals(@CheckForNull Object object) {
         if (object instanceof Map.Entry) {
             Map.Entry entry = (Map.Entry) object;
@@ -31,7 +33,7 @@ abstract class AbstractMapEntry<K, V> implements Map.Entry<K, V> {
         return false;
     }
 
-    @Override // java.util.Map.Entry
+    @Override
     public int hashCode() {
         K key = getKey();
         V value = getValue();

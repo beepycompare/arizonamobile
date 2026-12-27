@@ -8,10 +8,8 @@ import java.util.Map;
 import java.util.Objects;
 import javax.annotation.CheckForNull;
 import kotlin.UShort;
-/* JADX INFO: Access modifiers changed from: package-private */
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
-public final class RegularImmutableMap<K, V> extends ImmutableMap<K, V> {
+final class RegularImmutableMap<K, V> extends ImmutableMap<K, V> {
     private static final byte ABSENT = -1;
     private static final int BYTE_MASK = 255;
     private static final int BYTE_MAX_SIZE = 128;
@@ -24,19 +22,16 @@ public final class RegularImmutableMap<K, V> extends ImmutableMap<K, V> {
     private final transient Object hashTable;
     private final transient int size;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.ImmutableMap
-    public boolean isPartialView() {
+    @Override
+    boolean isPartialView() {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <K, V> RegularImmutableMap<K, V> create(int n, Object[] alternatingKeysAndValues) {
+    static <K, V> RegularImmutableMap<K, V> create(int n, Object[] alternatingKeysAndValues) {
         return create(n, alternatingKeysAndValues, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <K, V> RegularImmutableMap<K, V> create(int n, Object[] alternatingKeysAndValues, ImmutableMap.Builder<K, V> builder) {
+    static <K, V> RegularImmutableMap<K, V> create(int n, Object[] alternatingKeysAndValues, ImmutableMap.Builder<K, V> builder) {
         if (n == 0) {
             return (RegularImmutableMap) EMPTY;
         }
@@ -186,9 +181,8 @@ public final class RegularImmutableMap<K, V> extends ImmutableMap<K, V> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
     @CheckForNull
-    public static Object createHashTableOrThrow(Object[] alternatingKeysAndValues, int n, int tableSize, int keyOffset) {
+    static Object createHashTableOrThrow(Object[] alternatingKeysAndValues, int n, int tableSize, int keyOffset) {
         Object createHashTable = createHashTable(alternatingKeysAndValues, n, tableSize, keyOffset);
         if (createHashTable instanceof Object[]) {
             throw ((ImmutableMap.Builder.DuplicateKey) ((Object[]) createHashTable)[2]).exception();
@@ -202,12 +196,12 @@ public final class RegularImmutableMap<K, V> extends ImmutableMap<K, V> {
         this.size = size;
     }
 
-    @Override // java.util.Map
+    @Override
     public int size() {
         return this.size;
     }
 
-    @Override // com.google.common.collect.ImmutableMap, java.util.Map
+    @Override
     @CheckForNull
     public V get(@CheckForNull Object key) {
         V v = (V) get(this.hashTable, this.alternatingKeysAndValues, this.size, 0, key);
@@ -217,9 +211,8 @@ public final class RegularImmutableMap<K, V> extends ImmutableMap<K, V> {
         return v;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
     @CheckForNull
-    public static Object get(@CheckForNull Object hashTableObject, Object[] alternatingKeysAndValues, int size, int keyOffset, @CheckForNull Object key) {
+    static Object get(@CheckForNull Object hashTableObject, Object[] alternatingKeysAndValues, int size, int keyOffset, @CheckForNull Object key) {
         if (key == null) {
             return null;
         }
@@ -280,74 +273,67 @@ public final class RegularImmutableMap<K, V> extends ImmutableMap<K, V> {
         }
     }
 
-    @Override // com.google.common.collect.ImmutableMap
+    @Override
     ImmutableSet<Map.Entry<K, V>> createEntrySet() {
         return new EntrySet(this, this.alternatingKeysAndValues, 0, this.size);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class EntrySet<K, V> extends ImmutableSet<Map.Entry<K, V>> {
+    static class EntrySet<K, V> extends ImmutableSet<Map.Entry<K, V>> {
         private final transient Object[] alternatingKeysAndValues;
         private final transient int keyOffset;
         private final transient ImmutableMap<K, V> map;
         private final transient int size;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.ImmutableCollection
-        public boolean isPartialView() {
+        @Override
+        boolean isPartialView() {
             return true;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public EntrySet(ImmutableMap<K, V> map, Object[] alternatingKeysAndValues, int keyOffset, int size) {
+        EntrySet(ImmutableMap<K, V> map, Object[] alternatingKeysAndValues, int keyOffset, int size) {
             this.map = map;
             this.alternatingKeysAndValues = alternatingKeysAndValues;
             this.keyOffset = keyOffset;
             this.size = size;
         }
 
-        @Override // com.google.common.collect.ImmutableSet, com.google.common.collect.ImmutableCollection, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set, java.util.NavigableSet, com.google.common.collect.SortedIterable
+        @Override
         public UnmodifiableIterator<Map.Entry<K, V>> iterator() {
             return asList().iterator();
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.ImmutableCollection
-        public int copyIntoArray(Object[] dst, int offset) {
+        @Override
+        int copyIntoArray(Object[] dst, int offset) {
             return asList().copyIntoArray(dst, offset);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.ImmutableSet
-        public ImmutableList<Map.Entry<K, V>> createAsList() {
-            return new ImmutableList<Map.Entry<K, V>>() { // from class: com.google.common.collect.RegularImmutableMap.EntrySet.1
-                @Override // com.google.common.collect.ImmutableCollection
+        @Override
+        ImmutableList<Map.Entry<K, V>> createAsList() {
+            return new ImmutableList<Map.Entry<K, V>>() {
+                @Override
                 public boolean isPartialView() {
                     return true;
                 }
 
-                @Override // java.util.List
+                @Override
                 public Map.Entry<K, V> get(int index) {
                     Preconditions.checkElementIndex(index, EntrySet.this.size);
                     int i = index * 2;
                     return new AbstractMap.SimpleImmutableEntry(Objects.requireNonNull(EntrySet.this.alternatingKeysAndValues[EntrySet.this.keyOffset + i]), Objects.requireNonNull(EntrySet.this.alternatingKeysAndValues[i + (EntrySet.this.keyOffset ^ 1)]));
                 }
 
-                @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+                @Override
                 public int size() {
                     return EntrySet.this.size;
                 }
 
-                /* JADX INFO: Access modifiers changed from: package-private */
-                @Override // com.google.common.collect.ImmutableList, com.google.common.collect.ImmutableCollection
-                public Object writeReplace() {
+                @Override
+                Object writeReplace() {
                     return super.writeReplace();
                 }
             };
         }
 
-        @Override // com.google.common.collect.ImmutableCollection, java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean contains(@CheckForNull Object object) {
             if (object instanceof Map.Entry) {
                 Map.Entry entry = (Map.Entry) object;
@@ -360,118 +346,107 @@ public final class RegularImmutableMap<K, V> extends ImmutableMap<K, V> {
             return false;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public int size() {
             return this.size;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.ImmutableSet, com.google.common.collect.ImmutableCollection
-        public Object writeReplace() {
+        @Override
+        Object writeReplace() {
             return super.writeReplace();
         }
     }
 
-    @Override // com.google.common.collect.ImmutableMap
+    @Override
     ImmutableSet<K> createKeySet() {
         return new KeySet(this, new KeysOrValuesAsList(this.alternatingKeysAndValues, 0, this.size));
     }
 
-    /* loaded from: classes4.dex */
     static final class KeysOrValuesAsList extends ImmutableList<Object> {
         private final transient Object[] alternatingKeysAndValues;
         private final transient int offset;
         private final transient int size;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.ImmutableCollection
-        public boolean isPartialView() {
+        @Override
+        boolean isPartialView() {
             return true;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public KeysOrValuesAsList(Object[] alternatingKeysAndValues, int offset, int size) {
+        KeysOrValuesAsList(Object[] alternatingKeysAndValues, int offset, int size) {
             this.alternatingKeysAndValues = alternatingKeysAndValues;
             this.offset = offset;
             this.size = size;
         }
 
-        @Override // java.util.List
+        @Override
         public Object get(int index) {
             Preconditions.checkElementIndex(index, this.size);
             return Objects.requireNonNull(this.alternatingKeysAndValues[(index * 2) + this.offset]);
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+        @Override
         public int size() {
             return this.size;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.ImmutableList, com.google.common.collect.ImmutableCollection
-        public Object writeReplace() {
+        @Override
+        Object writeReplace() {
             return super.writeReplace();
         }
     }
 
-    /* loaded from: classes4.dex */
     static final class KeySet<K> extends ImmutableSet<K> {
         private final transient ImmutableList<K> list;
         private final transient ImmutableMap<K, ?> map;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.ImmutableCollection
-        public boolean isPartialView() {
+        @Override
+        boolean isPartialView() {
             return true;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public KeySet(ImmutableMap<K, ?> map, ImmutableList<K> list) {
+        KeySet(ImmutableMap<K, ?> map, ImmutableList<K> list) {
             this.map = map;
             this.list = list;
         }
 
-        @Override // com.google.common.collect.ImmutableSet, com.google.common.collect.ImmutableCollection, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set, java.util.NavigableSet, com.google.common.collect.SortedIterable
+        @Override
         public UnmodifiableIterator<K> iterator() {
             return asList().iterator();
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.ImmutableCollection
-        public int copyIntoArray(Object[] dst, int offset) {
+        @Override
+        int copyIntoArray(Object[] dst, int offset) {
             return asList().copyIntoArray(dst, offset);
         }
 
-        @Override // com.google.common.collect.ImmutableSet, com.google.common.collect.ImmutableCollection
+        @Override
         public ImmutableList<K> asList() {
             return this.list;
         }
 
-        @Override // com.google.common.collect.ImmutableCollection, java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean contains(@CheckForNull Object object) {
             return this.map.get(object) != null;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public int size() {
             return this.map.size();
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.ImmutableSet, com.google.common.collect.ImmutableCollection
-        public Object writeReplace() {
+        @Override
+        Object writeReplace() {
             return super.writeReplace();
         }
     }
 
-    @Override // com.google.common.collect.ImmutableMap
+    @Override
     ImmutableCollection<V> createValues() {
         return new KeysOrValuesAsList(this.alternatingKeysAndValues, 1, this.size);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.ImmutableMap
-    public Object writeReplace() {
+    @Override
+    Object writeReplace() {
         return super.writeReplace();
     }
 }

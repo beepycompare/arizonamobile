@@ -6,7 +6,6 @@ import androidx.appcompat.view.menu.MenuBuilder;
 import androidx.appcompat.view.menu.MenuPresenter;
 import java.util.ArrayList;
 import java.util.List;
-/* loaded from: classes4.dex */
 public class NavigationBarMenuBuilder {
     private final MenuBuilder menuBuilder;
     private int contentItemCount = 0;
@@ -14,8 +13,7 @@ public class NavigationBarMenuBuilder {
     private int visibleMainItemCount = 0;
     private final List<MenuItem> items = new ArrayList();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public NavigationBarMenuBuilder(MenuBuilder menuBuilder) {
+    NavigationBarMenuBuilder(MenuBuilder menuBuilder) {
         this.menuBuilder = menuBuilder;
         refreshItems();
     }

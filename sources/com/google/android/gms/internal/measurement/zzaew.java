@@ -6,8 +6,6 @@ import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Set;
-/* compiled from: com.google.android.gms:play-services-measurement-base@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzaew extends LinkedHashMap {
     private static final zzaew zzb;
     private boolean zza;
@@ -49,18 +47,18 @@ public final class zzaew extends LinkedHashMap {
         }
     }
 
-    @Override // java.util.LinkedHashMap, java.util.HashMap, java.util.AbstractMap, java.util.Map
+    @Override
     public final void clear() {
         zzg();
         super.clear();
     }
 
-    @Override // java.util.LinkedHashMap, java.util.HashMap, java.util.AbstractMap, java.util.Map
+    @Override
     public final Set entrySet() {
         return isEmpty() ? Collections.emptySet() : super.entrySet();
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public final boolean equals(Object obj) {
         boolean equals;
         if (obj instanceof Map) {
@@ -95,7 +93,7 @@ public final class zzaew extends LinkedHashMap {
         return false;
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public final int hashCode() {
         Iterator it = entrySet().iterator();
         int i = 0;
@@ -106,7 +104,7 @@ public final class zzaew extends LinkedHashMap {
         return i;
     }
 
-    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
+    @Override
     public final Object put(Object obj, Object obj2) {
         zzg();
         obj.getClass();
@@ -114,7 +112,7 @@ public final class zzaew extends LinkedHashMap {
         return super.put(obj, obj2);
     }
 
-    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
+    @Override
     public final void putAll(Map map) {
         zzg();
         for (Object obj : map.keySet()) {
@@ -124,7 +122,7 @@ public final class zzaew extends LinkedHashMap {
         super.putAll(map);
     }
 
-    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
+    @Override
     public final Object remove(Object obj) {
         zzg();
         return super.remove(obj);

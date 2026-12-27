@@ -12,20 +12,17 @@ import kotlin.Metadata;
 import kotlin.jvm.internal.CollectionToArray;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.markers.KMappedMarker;
-/* compiled from: FontFamily.kt */
 @Metadata(d1 = {"\u0000F\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0010\u001e\n\u0002\b\u0005\n\u0002\u0010(\n\u0002\b\u0002\n\u0002\u0010*\n\u0002\b\u0007\b\u0007\u0018\u00002\u00020\u00012\b\u0012\u0004\u0012\u00020\u00030\u0002B\u0017\b\u0000\u0012\f\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00030\u0002¢\u0006\u0004\b\u0005\u0010\u0006J\u0013\u0010\t\u001a\u00020\n2\b\u0010\u000b\u001a\u0004\u0018\u00010\fH\u0096\u0002J\b\u0010\r\u001a\u00020\u000eH\u0016J\b\u0010\u000f\u001a\u00020\u0010H\u0016J\u0011\u0010\u0011\u001a\u00020\n2\u0006\u0010\u0012\u001a\u00020\u0003H\u0096\u0003J\u0017\u0010\u0013\u001a\u00020\n2\f\u0010\u0014\u001a\b\u0012\u0004\u0012\u00020\u00030\u0015H\u0096\u0001J\u0011\u0010\u0016\u001a\u00020\u00032\u0006\u0010\u0017\u001a\u00020\u000eH\u0096\u0003J\u0011\u0010\u0018\u001a\u00020\u000e2\u0006\u0010\u0012\u001a\u00020\u0003H\u0096\u0001J\t\u0010\u0019\u001a\u00020\nH\u0096\u0001J\u000f\u0010\u001a\u001a\b\u0012\u0004\u0012\u00020\u00030\u001bH\u0096\u0003J\u0011\u0010\u001c\u001a\u00020\u000e2\u0006\u0010\u0012\u001a\u00020\u0003H\u0096\u0001J\u000f\u0010\u001d\u001a\b\u0012\u0004\u0012\u00020\u00030\u001eH\u0096\u0001J\u0017\u0010\u001d\u001a\b\u0012\u0004\u0012\u00020\u00030\u001e2\u0006\u0010\u0017\u001a\u00020\u000eH\u0096\u0001J\u001f\u0010\u001f\u001a\b\u0012\u0004\u0012\u00020\u00030\u00022\u0006\u0010 \u001a\u00020\u000e2\u0006\u0010!\u001a\u00020\u000eH\u0096\u0001R\u0017\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00030\u0002¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0012\u0010\"\u001a\u00020\u000eX\u0096\u0005¢\u0006\u0006\u001a\u0004\b#\u0010$¨\u0006%"}, d2 = {"Landroidx/compose/ui/text/font/FontListFontFamily;", "Landroidx/compose/ui/text/font/FileBasedFontFamily;", "", "Landroidx/compose/ui/text/font/Font;", "fonts", "<init>", "(Ljava/util/List;)V", "getFonts", "()Ljava/util/List;", "equals", "", "other", "", "hashCode", "", "toString", "", "contains", "element", "containsAll", "elements", "", "get", FirebaseAnalytics.Param.INDEX, "indexOf", "isEmpty", "iterator", "", "lastIndexOf", "listIterator", "", "subList", "fromIndex", "toIndex", "size", "getSize", "()I", "ui-text"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class FontListFontFamily extends FileBasedFontFamily implements List<Font>, KMappedMarker {
     public static final int $stable = 0;
     private final List<Font> fonts;
 
-    /* renamed from: add  reason: avoid collision after fix types in other method */
     public void add2(int i, Font font) {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    @Override // java.util.List
-    public /* bridge */ /* synthetic */ void add(int i, Font font) {
+    @Override
+    public void add(int i, Font font) {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
@@ -33,17 +30,17 @@ public final class FontListFontFamily extends FileBasedFontFamily implements Lis
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    @Override // java.util.List, java.util.Collection
-    public /* bridge */ /* synthetic */ boolean add(Object obj) {
+    @Override
+    public boolean add(Object obj) {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    @Override // java.util.List
+    @Override
     public boolean addAll(int i, Collection<? extends Font> collection) {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    @Override // java.util.List, java.util.Collection
+    @Override
     public boolean addAll(Collection<? extends Font> collection) {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
@@ -52,7 +49,7 @@ public final class FontListFontFamily extends FileBasedFontFamily implements Lis
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    public /* bridge */ /* synthetic */ void addFirst(Object obj) {
+    public void addFirst(Object obj) {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
@@ -60,11 +57,11 @@ public final class FontListFontFamily extends FileBasedFontFamily implements Lis
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    public /* bridge */ /* synthetic */ void addLast(Object obj) {
+    public void addLast(Object obj) {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    @Override // java.util.List, java.util.Collection
+    @Override
     public void clear() {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
@@ -73,13 +70,12 @@ public final class FontListFontFamily extends FileBasedFontFamily implements Lis
         return this.fonts.contains(font);
     }
 
-    @Override // java.util.List, java.util.Collection
+    @Override
     public boolean containsAll(Collection<?> collection) {
         return this.fonts.containsAll(collection);
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // java.util.List
+    @Override
     public Font get(int i) {
         return this.fonts.get(i);
     }
@@ -92,12 +88,12 @@ public final class FontListFontFamily extends FileBasedFontFamily implements Lis
         return this.fonts.indexOf(font);
     }
 
-    @Override // java.util.List, java.util.Collection
+    @Override
     public boolean isEmpty() {
         return this.fonts.isEmpty();
     }
 
-    @Override // java.util.List, java.util.Collection, java.lang.Iterable
+    @Override
     public Iterator<Font> iterator() {
         return this.fonts.iterator();
     }
@@ -106,33 +102,32 @@ public final class FontListFontFamily extends FileBasedFontFamily implements Lis
         return this.fonts.lastIndexOf(font);
     }
 
-    @Override // java.util.List
+    @Override
     public ListIterator<Font> listIterator() {
         return this.fonts.listIterator();
     }
 
-    @Override // java.util.List
+    @Override
     public ListIterator<Font> listIterator(int i) {
         return this.fonts.listIterator(i);
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // java.util.List
+    @Override
     public Font remove(int i) {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    @Override // java.util.List
-    public /* bridge */ /* synthetic */ Font remove(int i) {
+    @Override
+    public Font remove(int i) {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    @Override // java.util.List, java.util.Collection
+    @Override
     public boolean remove(Object obj) {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    @Override // java.util.List, java.util.Collection
+    @Override
     public boolean removeAll(Collection<?> collection) {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
@@ -141,8 +136,7 @@ public final class FontListFontFamily extends FileBasedFontFamily implements Lis
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    /* renamed from: removeFirst  reason: collision with other method in class */
-    public /* bridge */ /* synthetic */ Object m7702removeFirst() {
+    public Object m7702removeFirst() {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
@@ -150,52 +144,49 @@ public final class FontListFontFamily extends FileBasedFontFamily implements Lis
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    /* renamed from: removeLast  reason: collision with other method in class */
-    public /* bridge */ /* synthetic */ Object m7703removeLast() {
+    public Object m7703removeLast() {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    @Override // java.util.List
+    @Override
     public void replaceAll(UnaryOperator<Font> unaryOperator) {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    @Override // java.util.List, java.util.Collection
+    @Override
     public boolean retainAll(Collection<?> collection) {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    /* renamed from: set  reason: avoid collision after fix types in other method */
     public Font set2(int i, Font font) {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    @Override // java.util.List
-    public /* bridge */ /* synthetic */ Font set(int i, Font font) {
+    @Override
+    public Font set(int i, Font font) {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    @Override // java.util.List
+    @Override
     public void sort(Comparator<? super Font> comparator) {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    @Override // java.util.List
+    @Override
     public List<Font> subList(int i, int i2) {
         return this.fonts.subList(i, i2);
     }
 
-    @Override // java.util.List, java.util.Collection
+    @Override
     public Object[] toArray() {
         return CollectionToArray.toArray(this);
     }
 
-    @Override // java.util.List, java.util.Collection
+    @Override
     public <T> T[] toArray(T[] tArr) {
         return (T[]) CollectionToArray.toArray(this, tArr);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public FontListFontFamily(List<? extends Font> list) {
         super(null);
         this.fonts = list;
@@ -204,32 +195,32 @@ public final class FontListFontFamily extends FileBasedFontFamily implements Lis
         }
     }
 
-    @Override // java.util.List, java.util.Collection
-    public final /* bridge */ boolean contains(Object obj) {
+    @Override
+    public final boolean contains(Object obj) {
         if (obj instanceof Font) {
             return contains((Font) obj);
         }
         return false;
     }
 
-    @Override // java.util.List
-    public final /* bridge */ int indexOf(Object obj) {
+    @Override
+    public final int indexOf(Object obj) {
         if (obj instanceof Font) {
             return indexOf((Font) obj);
         }
         return -1;
     }
 
-    @Override // java.util.List
-    public final /* bridge */ int lastIndexOf(Object obj) {
+    @Override
+    public final int lastIndexOf(Object obj) {
         if (obj instanceof Font) {
             return lastIndexOf((Font) obj);
         }
         return -1;
     }
 
-    @Override // java.util.List, java.util.Collection
-    public final /* bridge */ int size() {
+    @Override
+    public final int size() {
         return getSize();
     }
 
@@ -237,7 +228,7 @@ public final class FontListFontFamily extends FileBasedFontFamily implements Lis
         return this.fonts;
     }
 
-    @Override // java.util.List, java.util.Collection
+    @Override
     public boolean equals(Object obj) {
         if (this == obj) {
             return true;
@@ -245,7 +236,7 @@ public final class FontListFontFamily extends FileBasedFontFamily implements Lis
         return (obj instanceof FontListFontFamily) && Intrinsics.areEqual(this.fonts, ((FontListFontFamily) obj).fonts);
     }
 
-    @Override // java.util.List, java.util.Collection
+    @Override
     public int hashCode() {
         return this.fonts.hashCode();
     }

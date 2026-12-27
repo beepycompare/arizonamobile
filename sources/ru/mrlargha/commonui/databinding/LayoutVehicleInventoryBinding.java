@@ -13,7 +13,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class LayoutVehicleInventoryBinding implements ViewBinding {
     public final AppCompatImageButton btnVehicleTechnical;
     public final AppCompatImageButton btnVehicleVisual;
@@ -53,7 +52,7 @@ public final class LayoutVehicleInventoryBinding implements ViewBinding {
         this.vehicleInfoButtons = vehicleInfoButtons;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

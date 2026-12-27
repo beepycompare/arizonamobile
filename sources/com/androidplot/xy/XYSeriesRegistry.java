@@ -1,7 +1,6 @@
 package com.androidplot.xy;
 
 import com.androidplot.SeriesRegistry;
-/* loaded from: classes3.dex */
 public class XYSeriesRegistry extends SeriesRegistry<XYSeriesBundle, XYSeries, XYSeriesFormatter> {
     private Estimator estimator;
 
@@ -13,8 +12,7 @@ public class XYSeriesRegistry extends SeriesRegistry<XYSeriesBundle, XYSeries, X
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.androidplot.SeriesRegistry
+    @Override
     public XYSeriesBundle newSeriesBundle(XYSeries xYSeries, XYSeriesFormatter xYSeriesFormatter) {
         return new XYSeriesBundle(xYSeries, xYSeriesFormatter);
     }

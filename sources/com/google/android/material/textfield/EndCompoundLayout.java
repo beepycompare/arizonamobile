@@ -30,9 +30,7 @@ import com.google.android.material.resources.MaterialResources;
 import com.google.android.material.textfield.TextInputLayout;
 import java.util.Iterator;
 import java.util.LinkedHashSet;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public class EndCompoundLayout extends LinearLayout {
+class EndCompoundLayout extends LinearLayout {
     private final AccessibilityManager accessibilityManager;
     private EditText editText;
     private final TextWatcher editTextWatcher;
@@ -57,24 +55,23 @@ public class EndCompoundLayout extends LinearLayout {
     final TextInputLayout textInputLayout;
     private AccessibilityManager.TouchExplorationStateChangeListener touchExplorationStateChangeListener;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public EndCompoundLayout(TextInputLayout textInputLayout, TintTypedArray tintTypedArray) {
+    EndCompoundLayout(TextInputLayout textInputLayout, TintTypedArray tintTypedArray) {
         super(textInputLayout.getContext());
         this.endIconMode = 0;
         this.endIconChangedListeners = new LinkedHashSet<>();
-        this.editTextWatcher = new TextWatcherAdapter() { // from class: com.google.android.material.textfield.EndCompoundLayout.1
-            @Override // com.google.android.material.internal.TextWatcherAdapter, android.text.TextWatcher
+        this.editTextWatcher = new TextWatcherAdapter() {
+            @Override
             public void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
                 EndCompoundLayout.this.getEndIconDelegate().beforeEditTextChanged(charSequence, i, i2, i3);
             }
 
-            @Override // com.google.android.material.internal.TextWatcherAdapter, android.text.TextWatcher
+            @Override
             public void afterTextChanged(Editable editable) {
                 EndCompoundLayout.this.getEndIconDelegate().afterEditTextChanged(editable);
             }
         };
-        TextInputLayout.OnEditTextAttachedListener onEditTextAttachedListener = new TextInputLayout.OnEditTextAttachedListener() { // from class: com.google.android.material.textfield.EndCompoundLayout.2
-            @Override // com.google.android.material.textfield.TextInputLayout.OnEditTextAttachedListener
+        TextInputLayout.OnEditTextAttachedListener onEditTextAttachedListener = new TextInputLayout.OnEditTextAttachedListener() {
+            @Override
             public void onEditTextAttached(TextInputLayout textInputLayout2) {
                 if (EndCompoundLayout.this.editText == textInputLayout2.getEditText()) {
                     return;
@@ -119,42 +116,38 @@ public class EndCompoundLayout extends LinearLayout {
         addView(appCompatTextView);
         addView(frameLayout);
         addView(createIconView);
-        createIconView.setOnFocusableChangedListener(new CheckableImageButton.OnFocusableChangedListener() { // from class: com.google.android.material.textfield.EndCompoundLayout$$ExternalSyntheticLambda0
-            @Override // com.google.android.material.internal.CheckableImageButton.OnFocusableChangedListener
+        createIconView.setOnFocusableChangedListener(new CheckableImageButton.OnFocusableChangedListener() {
+            @Override
             public final void onFocusableChanged(View view, boolean z) {
-                EndCompoundLayout.this.m9691x75feeb9b(view, z);
+                EndCompoundLayout.this.m9692x75feeb9b(view, z);
             }
         });
-        createIconView2.setOnFocusableChangedListener(new CheckableImageButton.OnFocusableChangedListener() { // from class: com.google.android.material.textfield.EndCompoundLayout$$ExternalSyntheticLambda1
-            @Override // com.google.android.material.internal.CheckableImageButton.OnFocusableChangedListener
+        createIconView2.setOnFocusableChangedListener(new CheckableImageButton.OnFocusableChangedListener() {
+            @Override
             public final void onFocusableChanged(View view, boolean z) {
-                EndCompoundLayout.this.m9692x9b92f49c(view, z);
+                EndCompoundLayout.this.m9693x9b92f49c(view, z);
             }
         });
         textInputLayout.addOnEditTextAttachedListener(onEditTextAttachedListener);
-        addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() { // from class: com.google.android.material.textfield.EndCompoundLayout.3
-            @Override // android.view.View.OnAttachStateChangeListener
+        addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
+            @Override
             public void onViewAttachedToWindow(View view) {
                 EndCompoundLayout.this.addTouchExplorationStateChangeListenerIfNeeded();
             }
 
-            @Override // android.view.View.OnAttachStateChangeListener
+            @Override
             public void onViewDetachedFromWindow(View view) {
                 EndCompoundLayout.this.removeTouchExplorationStateChangeListenerIfNeeded();
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$new$0$com-google-android-material-textfield-EndCompoundLayout  reason: not valid java name */
-    public /* synthetic */ void m9691x75feeb9b(View view, boolean z) {
+    void m9692x75feeb9b(View view, boolean z) {
         CheckableImageButton checkableImageButton = this.errorIconView;
         IconHelper.updateIconTooltip(checkableImageButton, this.errorIconOnLongClickListener, checkableImageButton.getContentDescription());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$new$1$com-google-android-material-textfield-EndCompoundLayout  reason: not valid java name */
-    public /* synthetic */ void m9692x9b92f49c(View view, boolean z) {
+    void m9693x9b92f49c(View view, boolean z) {
         IconHelper.updateIconTooltip(this.endIconView, this.endIconOnLongClickListener, getEndIconContentDescription());
     }
 
@@ -229,62 +222,52 @@ public class EndCompoundLayout extends LinearLayout {
         setSuffixText(tintTypedArray.getText(R.styleable.TextInputLayout_suffixText));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setErrorIconDrawable(int i) {
+    void setErrorIconDrawable(int i) {
         setErrorIconDrawable(i != 0 ? AppCompatResources.getDrawable(getContext(), i) : null);
         refreshErrorIconDrawableState();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setErrorIconDrawable(Drawable drawable) {
+    void setErrorIconDrawable(Drawable drawable) {
         this.errorIconView.setImageDrawable(drawable);
         updateErrorIconVisibility();
         IconHelper.applyIconTint(this.textInputLayout, this.errorIconView, this.errorIconTintList, this.errorIconTintMode);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Drawable getErrorIconDrawable() {
+    Drawable getErrorIconDrawable() {
         return this.errorIconView.getDrawable();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setErrorIconTintList(ColorStateList colorStateList) {
+    void setErrorIconTintList(ColorStateList colorStateList) {
         if (this.errorIconTintList != colorStateList) {
             this.errorIconTintList = colorStateList;
             IconHelper.applyIconTint(this.textInputLayout, this.errorIconView, colorStateList, this.errorIconTintMode);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setErrorIconTintMode(PorterDuff.Mode mode) {
+    void setErrorIconTintMode(PorterDuff.Mode mode) {
         if (this.errorIconTintMode != mode) {
             this.errorIconTintMode = mode;
             IconHelper.applyIconTint(this.textInputLayout, this.errorIconView, this.errorIconTintList, mode);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setErrorIconOnClickListener(View.OnClickListener onClickListener) {
+    void setErrorIconOnClickListener(View.OnClickListener onClickListener) {
         IconHelper.setIconOnClickListener(this.errorIconView, onClickListener, this.errorIconOnLongClickListener);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public CheckableImageButton getEndIconView() {
+    CheckableImageButton getEndIconView() {
         return this.endIconView;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public EndIconDelegate getEndIconDelegate() {
+    EndIconDelegate getEndIconDelegate() {
         return this.endIconDelegates.get(this.endIconMode);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getEndIconMode() {
+    int getEndIconMode() {
         return this.endIconMode;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setEndIconMode(int i) {
+    void setEndIconMode(int i) {
         if (this.endIconMode == i) {
             return;
         }
@@ -312,8 +295,7 @@ public class EndCompoundLayout extends LinearLayout {
         throw new IllegalStateException("The current box background mode " + this.textInputLayout.getBoxBackgroundMode() + " is not supported by the end icon mode " + i);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void refreshIconState(boolean z) {
+    void refreshIconState(boolean z) {
         boolean z2;
         boolean isActivated;
         boolean isChecked;
@@ -347,7 +329,6 @@ public class EndCompoundLayout extends LinearLayout {
         endIconDelegate.tearDown();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void addTouchExplorationStateChangeListenerIfNeeded() {
         if (this.touchExplorationStateChangeListener == null || this.accessibilityManager == null || !isAttachedToWindow()) {
             return;
@@ -355,7 +336,6 @@ public class EndCompoundLayout extends LinearLayout {
         this.accessibilityManager.addTouchExplorationStateChangeListener(this.touchExplorationStateChangeListener);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void removeTouchExplorationStateChangeListenerIfNeeded() {
         AccessibilityManager accessibilityManager;
         AccessibilityManager.TouchExplorationStateChangeListener touchExplorationStateChangeListener = this.touchExplorationStateChangeListener;
@@ -370,24 +350,20 @@ public class EndCompoundLayout extends LinearLayout {
         return i == 0 ? endIconDelegate.getIconDrawableResId() : i;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setEndIconOnClickListener(View.OnClickListener onClickListener) {
+    void setEndIconOnClickListener(View.OnClickListener onClickListener) {
         IconHelper.setIconOnClickListener(this.endIconView, onClickListener, this.endIconOnLongClickListener);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setEndIconOnLongClickListener(View.OnLongClickListener onLongClickListener) {
+    void setEndIconOnLongClickListener(View.OnLongClickListener onLongClickListener) {
         this.endIconOnLongClickListener = onLongClickListener;
         IconHelper.setIconOnLongClickListener(this.endIconView, onLongClickListener);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setErrorIconOnLongClickListener(View.OnLongClickListener onLongClickListener) {
+    void setErrorIconOnLongClickListener(View.OnLongClickListener onLongClickListener) {
         this.errorIconOnLongClickListener = onLongClickListener;
         IconHelper.setIconOnLongClickListener(this.errorIconView, onLongClickListener);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setOnFocusChangeListenersIfNeeded(EndIconDelegate endIconDelegate) {
         if (this.editText == null) {
             return;
@@ -400,13 +376,11 @@ public class EndCompoundLayout extends LinearLayout {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void refreshErrorIconDrawableState() {
+    void refreshErrorIconDrawableState() {
         IconHelper.refreshIconDrawableState(this.textInputLayout, this.errorIconView, this.errorIconTintList);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setEndIconVisible(boolean z) {
+    void setEndIconVisible(boolean z) {
         EditText editText;
         if (isEndIconVisible() != z) {
             if (!z && this.endIconView.hasFocus() && (editText = this.editText) != null) {
@@ -419,49 +393,40 @@ public class EndCompoundLayout extends LinearLayout {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean isEndIconVisible() {
+    boolean isEndIconVisible() {
         return this.endIconFrame.getVisibility() == 0 && this.endIconView.getVisibility() == 0;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setEndIconActivated(boolean z) {
+    void setEndIconActivated(boolean z) {
         this.endIconView.setActivated(z);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void refreshEndIconDrawableState() {
+    void refreshEndIconDrawableState() {
         IconHelper.refreshIconDrawableState(this.textInputLayout, this.endIconView, this.endIconTintList);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setEndIconCheckable(boolean z) {
+    void setEndIconCheckable(boolean z) {
         this.endIconView.setCheckable(z);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean isEndIconCheckable() {
+    boolean isEndIconCheckable() {
         return this.endIconView.isCheckable();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean isEndIconChecked() {
+    boolean isEndIconChecked() {
         return hasEndIcon() && this.endIconView.isChecked();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void checkEndIcon() {
+    void checkEndIcon() {
         this.endIconView.performClick();
         this.endIconView.jumpDrawablesToCurrentState();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setEndIconDrawable(int i) {
+    void setEndIconDrawable(int i) {
         setEndIconDrawable(i != 0 ? AppCompatResources.getDrawable(getContext(), i) : null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setEndIconDrawable(Drawable drawable) {
+    void setEndIconDrawable(Drawable drawable) {
         this.endIconView.setImageDrawable(drawable);
         if (drawable != null) {
             IconHelper.applyIconTint(this.textInputLayout, this.endIconView, this.endIconTintList, this.endIconTintMode);
@@ -469,47 +434,40 @@ public class EndCompoundLayout extends LinearLayout {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Drawable getEndIconDrawable() {
+    Drawable getEndIconDrawable() {
         return this.endIconView.getDrawable();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setEndIconContentDescription(int i) {
+    void setEndIconContentDescription(int i) {
         setEndIconContentDescription(i != 0 ? getResources().getText(i) : null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setEndIconContentDescription(CharSequence charSequence) {
+    void setEndIconContentDescription(CharSequence charSequence) {
         if (getEndIconContentDescription() != charSequence) {
             this.endIconView.setContentDescription(charSequence);
             IconHelper.updateIconTooltip(this.endIconView, this.endIconOnLongClickListener, charSequence);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public CharSequence getEndIconContentDescription() {
+    CharSequence getEndIconContentDescription() {
         return this.endIconView.getContentDescription();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setEndIconTintList(ColorStateList colorStateList) {
+    void setEndIconTintList(ColorStateList colorStateList) {
         if (this.endIconTintList != colorStateList) {
             this.endIconTintList = colorStateList;
             IconHelper.applyIconTint(this.textInputLayout, this.endIconView, colorStateList, this.endIconTintMode);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setEndIconTintMode(PorterDuff.Mode mode) {
+    void setEndIconTintMode(PorterDuff.Mode mode) {
         if (this.endIconTintMode != mode) {
             this.endIconTintMode = mode;
             IconHelper.applyIconTint(this.textInputLayout, this.endIconView, this.endIconTintList, mode);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setEndIconMinSize(int i) {
+    void setEndIconMinSize(int i) {
         if (i < 0) {
             throw new IllegalArgumentException("endIconSize cannot be less than 0");
         }
@@ -520,112 +478,91 @@ public class EndCompoundLayout extends LinearLayout {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getEndIconMinSize() {
+    int getEndIconMinSize() {
         return this.endIconMinSize;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setEndIconScaleType(ImageView.ScaleType scaleType) {
+    void setEndIconScaleType(ImageView.ScaleType scaleType) {
         this.endIconScaleType = scaleType;
         IconHelper.setIconScaleType(this.endIconView, scaleType);
         IconHelper.setIconScaleType(this.errorIconView, scaleType);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ImageView.ScaleType getEndIconScaleType() {
+    ImageView.ScaleType getEndIconScaleType() {
         return this.endIconScaleType;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void addOnEndIconChangedListener(TextInputLayout.OnEndIconChangedListener onEndIconChangedListener) {
+    void addOnEndIconChangedListener(TextInputLayout.OnEndIconChangedListener onEndIconChangedListener) {
         this.endIconChangedListeners.add(onEndIconChangedListener);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void removeOnEndIconChangedListener(TextInputLayout.OnEndIconChangedListener onEndIconChangedListener) {
+    void removeOnEndIconChangedListener(TextInputLayout.OnEndIconChangedListener onEndIconChangedListener) {
         this.endIconChangedListeners.remove(onEndIconChangedListener);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void clearOnEndIconChangedListeners() {
+    void clearOnEndIconChangedListeners() {
         this.endIconChangedListeners.clear();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean hasEndIcon() {
+    boolean hasEndIcon() {
         return this.endIconMode != 0;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public TextView getSuffixTextView() {
+    TextView getSuffixTextView() {
         return this.suffixTextView;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setSuffixText(CharSequence charSequence) {
+    void setSuffixText(CharSequence charSequence) {
         this.suffixText = TextUtils.isEmpty(charSequence) ? null : charSequence;
         this.suffixTextView.setText(charSequence);
         updateSuffixTextVisibility();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public CharSequence getSuffixText() {
+    CharSequence getSuffixText() {
         return this.suffixText;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setSuffixTextAppearance(int i) {
+    void setSuffixTextAppearance(int i) {
         TextViewCompat.setTextAppearance(this.suffixTextView, i);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setSuffixTextColor(ColorStateList colorStateList) {
+    void setSuffixTextColor(ColorStateList colorStateList) {
         this.suffixTextView.setTextColor(colorStateList);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ColorStateList getSuffixTextColor() {
+    ColorStateList getSuffixTextColor() {
         return this.suffixTextView.getTextColors();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setPasswordVisibilityToggleDrawable(int i) {
+    void setPasswordVisibilityToggleDrawable(int i) {
         setPasswordVisibilityToggleDrawable(i != 0 ? AppCompatResources.getDrawable(getContext(), i) : null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setPasswordVisibilityToggleDrawable(Drawable drawable) {
+    void setPasswordVisibilityToggleDrawable(Drawable drawable) {
         this.endIconView.setImageDrawable(drawable);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setPasswordVisibilityToggleContentDescription(int i) {
+    void setPasswordVisibilityToggleContentDescription(int i) {
         setPasswordVisibilityToggleContentDescription(i != 0 ? getResources().getText(i) : null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setPasswordVisibilityToggleContentDescription(CharSequence charSequence) {
+    void setPasswordVisibilityToggleContentDescription(CharSequence charSequence) {
         this.endIconView.setContentDescription(charSequence);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Drawable getPasswordVisibilityToggleDrawable() {
+    Drawable getPasswordVisibilityToggleDrawable() {
         return this.endIconView.getDrawable();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public CharSequence getPasswordVisibilityToggleContentDescription() {
+    CharSequence getPasswordVisibilityToggleContentDescription() {
         return this.endIconView.getContentDescription();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean isPasswordVisibilityToggleEnabled() {
+    boolean isPasswordVisibilityToggleEnabled() {
         return this.endIconMode == 1;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setPasswordVisibilityToggleEnabled(boolean z) {
+    void setPasswordVisibilityToggleEnabled(boolean z) {
         if (z && this.endIconMode != 1) {
             setEndIconMode(1);
         } else if (z) {
@@ -634,20 +571,17 @@ public class EndCompoundLayout extends LinearLayout {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setPasswordVisibilityToggleTintList(ColorStateList colorStateList) {
+    void setPasswordVisibilityToggleTintList(ColorStateList colorStateList) {
         this.endIconTintList = colorStateList;
         IconHelper.applyIconTint(this.textInputLayout, this.endIconView, colorStateList, this.endIconTintMode);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setPasswordVisibilityToggleTintMode(PorterDuff.Mode mode) {
+    void setPasswordVisibilityToggleTintMode(PorterDuff.Mode mode) {
         this.endIconTintMode = mode;
         IconHelper.applyIconTint(this.textInputLayout, this.endIconView, this.endIconTintList, mode);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void togglePasswordVisibilityToggle(boolean z) {
+    void togglePasswordVisibilityToggle(boolean z) {
         if (this.endIconMode == 1) {
             this.endIconView.performClick();
             if (z) {
@@ -656,14 +590,12 @@ public class EndCompoundLayout extends LinearLayout {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void onHintStateChanged(boolean z) {
+    void onHintStateChanged(boolean z) {
         this.hintExpanded = z;
         updateSuffixTextVisibility();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void onTextInputBoxStateUpdated() {
+    void onTextInputBoxStateUpdated() {
         updateErrorIconVisibility();
         refreshErrorIconDrawableState();
         refreshEndIconDrawableState();
@@ -683,21 +615,18 @@ public class EndCompoundLayout extends LinearLayout {
         this.textInputLayout.updateDummyDrawables();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void updateSuffixTextViewPadding() {
+    void updateSuffixTextViewPadding() {
         if (this.textInputLayout.editText == null) {
             return;
         }
         this.suffixTextView.setPaddingRelative(getContext().getResources().getDimensionPixelSize(R.dimen.material_input_text_to_prefix_suffix_padding), this.textInputLayout.editText.getPaddingTop(), (isEndIconVisible() || isErrorIconVisible()) ? 0 : this.textInputLayout.editText.getPaddingEnd(), this.textInputLayout.editText.getPaddingBottom());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getSuffixTextEndOffset() {
+    int getSuffixTextEndOffset() {
         return getPaddingEnd() + this.suffixTextView.getPaddingEnd() + ((isEndIconVisible() || isErrorIconVisible()) ? this.endIconView.getMeasuredWidth() + ((ViewGroup.MarginLayoutParams) this.endIconView.getLayoutParams()).getMarginStart() : 0);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public CheckableImageButton getCurrentEndIconView() {
+    CheckableImageButton getCurrentEndIconView() {
         if (isErrorIconVisible()) {
             return this.errorIconView;
         }
@@ -707,8 +636,7 @@ public class EndCompoundLayout extends LinearLayout {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean isErrorIconVisible() {
+    boolean isErrorIconVisible() {
         return this.errorIconView.getVisibility() == 0;
     }
 
@@ -749,9 +677,7 @@ public class EndCompoundLayout extends LinearLayout {
         IconHelper.applyIconTint(this.textInputLayout, this.endIconView, this.endIconTintList, this.endIconTintMode);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class EndIconDelegates {
+    private static class EndIconDelegates {
         private final int customEndIconDrawableId;
         private final SparseArray<EndIconDelegate> delegates = new SparseArray<>();
         private final EndCompoundLayout endLayout;

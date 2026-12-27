@@ -8,7 +8,6 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class DiceMessageItemBinding implements ViewBinding {
     public final ConstraintLayout diceMessageItem;
     public final TextView messageNickname;
@@ -22,7 +21,7 @@ public final class DiceMessageItemBinding implements ViewBinding {
         this.messageText = messageText;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

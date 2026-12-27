@@ -4,11 +4,8 @@ import android.util.Log;
 import java.io.IOException;
 import org.xmlpull.v1.XmlPullParser;
 import org.xmlpull.v1.XmlPullParserException;
-/* compiled from: com.google.android.play:feature-delivery@@2.1.0 */
-/* loaded from: classes4.dex */
 final class zzbg {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final zzk zza(XmlPullParser xmlPullParser, zzi zziVar) {
+    static final zzk zza(XmlPullParser xmlPullParser, zzi zziVar) {
         while (xmlPullParser.next() != 1) {
             try {
                 if (xmlPullParser.getEventType() == 2) {

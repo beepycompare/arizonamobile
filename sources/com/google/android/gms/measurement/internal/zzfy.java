@@ -6,8 +6,7 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import kotlin.time.DurationKt;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
+import ru.mrlargha.feature.battlepassWinter2025.ArizonaBattlePassLeaderboardController;
 public final class zzfy {
     public static final zzfx zzA;
     public static final zzfx zzB;
@@ -148,7 +147,8 @@ public final class zzfy {
         zzr = zza("measurement.sgtm.google_signal.url", "https://app-measurement.com/s/d", "https://app-measurement.com/s/d", zzcb.zza, false);
         zzs = zza("measurement.sgtm.service_upload_apps_list", "", "", zzcc.zza, false);
         zzt = zza("measurement.sgtm.upload.backoff_http_codes", "404,429,503,504", "404,429,503,504", zzcd.zza, false);
-        zzu = zza("measurement.sgtm.upload.retry_interval", 600000L, 600000L, zzce.zza, false);
+        Long valueOf2 = Long.valueOf((long) ArizonaBattlePassLeaderboardController.POLL_DELAY_MILLIS);
+        zzu = zza("measurement.sgtm.upload.retry_interval", valueOf2, valueOf2, zzce.zza, false);
         zzv = zza("measurement.sgtm.upload.retry_max_wait", 21600000L, 21600000L, zzcg.zza, false);
         zzw = zza("measurement.sgtm.batch.retry_interval", 1800000L, 1800000L, zzch.zza, false);
         zzx = zza("measurement.sgtm.batch.retry_max_wait", 21600000L, 21600000L, zzci.zza, false);
@@ -157,7 +157,7 @@ public final class zzfy {
         zzA = zza("measurement.sgtm.upload.batches_retrieval_limit", 5, 5, zzcl.zza, false);
         zzB = zza("measurement.sgtm.upload.min_delay_after_startup", 5000L, 5000L, zzcm.zza, false);
         zzC = zza("measurement.sgtm.upload.min_delay_after_broadcast", 1000L, 1000L, zzcn.zza, false);
-        zzD = zza("measurement.sgtm.upload.min_delay_after_background", 600000L, 600000L, zzco.zza, false);
+        zzD = zza("measurement.sgtm.upload.min_delay_after_background", valueOf2, valueOf2, zzco.zza, false);
         zzE = zza("measurement.sgtm.batch.long_queuing_threshold", 14400000L, 14400000L, zzcp.zza, false);
         zzF = zza("measurement.upload.backoff_period", 43200000L, 43200000L, zzcr.zza, false);
         zzG = zza("measurement.upload.window_interval", valueOf, valueOf, zzcs.zza, false);
@@ -185,8 +185,8 @@ public final class zzfy {
         zzac = zza("measurement.test.test_long_flag", -1L, -1L, zzdn.zza, false);
         zza("measurement.test.test_cached_long_flag", -1L, -1L, zzdo.zza, true);
         zzad = zza("measurement.test.test_int_flag", -2, -2, zzdp.zza, false);
-        Double valueOf2 = Double.valueOf(-3.0d);
-        zzae = zza("measurement.test.test_double_flag", valueOf2, valueOf2, zzdq.zza, false);
+        Double valueOf3 = Double.valueOf(-3.0d);
+        zzae = zza("measurement.test.test_double_flag", valueOf3, valueOf3, zzdq.zza, false);
         zza("measurement.experiment.max_ids", 50, 50, zzdr.zza, false);
         zzaf = zza("measurement.upload.max_item_scoped_custom_parameters", 27, 27, zzds.zza, false);
         zzag = zza("measurement.upload.max_event_parameter_value_length", 500, 500, zzdt.zza, true);

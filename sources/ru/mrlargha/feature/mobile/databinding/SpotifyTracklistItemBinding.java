@@ -9,11 +9,10 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.mobile.R;
-/* loaded from: classes6.dex */
 public final class SpotifyTracklistItemBinding implements ViewBinding {
     private final ConstraintLayout rootView;
     public final ConstraintLayout spotifyActionContainer;
-    public final AppCompatImageView spotifyFavourite;
+    public final AppCompatImageView spotifyFavorite;
     public final AppCompatImageView spotifyPlay;
     public final ConstraintLayout spotifySelectTrackContainer;
     public final TextView spotifySingerName;
@@ -25,7 +24,7 @@ public final class SpotifyTracklistItemBinding implements ViewBinding {
     private SpotifyTracklistItemBinding(ConstraintLayout constraintLayout, ConstraintLayout constraintLayout2, AppCompatImageView appCompatImageView, AppCompatImageView appCompatImageView2, ConstraintLayout constraintLayout3, TextView textView, TextView textView2, TextView textView3, ConstraintLayout constraintLayout4, ConstraintLayout constraintLayout5) {
         this.rootView = constraintLayout;
         this.spotifyActionContainer = constraintLayout2;
-        this.spotifyFavourite = appCompatImageView;
+        this.spotifyFavorite = appCompatImageView;
         this.spotifyPlay = appCompatImageView2;
         this.spotifySelectTrackContainer = constraintLayout3;
         this.spotifySingerName = textView;
@@ -35,7 +34,7 @@ public final class SpotifyTracklistItemBinding implements ViewBinding {
         this.spotifyTracklistItem = constraintLayout5;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }
@@ -56,7 +55,7 @@ public final class SpotifyTracklistItemBinding implements ViewBinding {
         int i = R.id.spotify_action_container;
         ConstraintLayout constraintLayout = (ConstraintLayout) ViewBindings.findChildViewById(view, i);
         if (constraintLayout != null) {
-            i = R.id.spotify_favourite;
+            i = R.id.spotify_favorite;
             AppCompatImageView appCompatImageView = (AppCompatImageView) ViewBindings.findChildViewById(view, i);
             if (appCompatImageView != null) {
                 i = R.id.spotify_play;

@@ -10,13 +10,11 @@ import javax.annotation.meta.When;
 @TypeQualifier(applicableTo = Number.class)
 @Documented
 @Retention(RetentionPolicy.RUNTIME)
-/* loaded from: classes5.dex */
 public @interface Nonnegative {
     When when() default When.ALWAYS;
 
-    /* loaded from: classes5.dex */
     public static class Checker implements TypeQualifierValidator<Nonnegative> {
-        @Override // javax.annotation.meta.TypeQualifierValidator
+        @Override
         public When forConstantValue(Nonnegative nonnegative, Object obj) {
             if (!(obj instanceof Number)) {
                 return When.NEVER;

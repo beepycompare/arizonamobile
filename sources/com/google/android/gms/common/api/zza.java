@@ -2,8 +2,6 @@ package com.google.android.gms.common.api;
 
 import android.os.Parcel;
 import android.os.Parcelable;
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
 final class zza implements Parcelable.Creator {
     private static final zza zzb = new zza(new zzb());
     private final Parcelable.Creator zza;
@@ -16,8 +14,8 @@ final class zza implements Parcelable.Creator {
         return zzb;
     }
 
-    @Override // android.os.Parcelable.Creator
-    public final /* bridge */ /* synthetic */ Object createFromParcel(Parcel parcel) {
+    @Override
+    public final Object createFromParcel(Parcel parcel) {
         int dataPosition = parcel.dataPosition();
         if (parcel.readInt() == -204102970) {
             return zzb.zza(parcel);
@@ -26,8 +24,8 @@ final class zza implements Parcelable.Creator {
         return ApiMetadata.getEmptyInstance();
     }
 
-    @Override // android.os.Parcelable.Creator
-    public final /* bridge */ /* synthetic */ Object[] newArray(int i) {
+    @Override
+    public final Object[] newArray(int i) {
         return new ApiMetadata[i];
     }
 }

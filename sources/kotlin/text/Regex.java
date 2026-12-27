@@ -20,9 +20,7 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.ranges.RangesKt;
 import kotlin.sequences.Sequence;
 import kotlin.sequences.SequencesKt;
-/* compiled from: Regex.kt */
 @Metadata(d1 = {"\u0000\u0080\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\"\n\u0002\b\u0007\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\r\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\b\u0006\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\u0018\u0000 :2\u00060\u0001j\u0002`\u0002:\u00029:B\u0015\bA\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u001a\u0002\b\u0007¢\u0006\u0004\b\u0005\u0010\u0006B\u0011\bV\u0012\u0006\u0010\b\u001a\u00020\t¢\u0006\u0004\b\u0005\u0010\nB\u0019\bV\u0012\u0006\u0010\b\u001a\u00020\t\u0012\u0006\u0010\u000b\u001a\u00020\f¢\u0006\u0004\b\u0005\u0010\rB\u001f\bV\u0012\u0006\u0010\b\u001a\u00020\t\u0012\f\u0010\u000e\u001a\b\u0012\u0004\u0012\u00020\f0\u000f¢\u0006\u0004\b\u0005\u0010\u0010J\u0012\u0010\u0016\u001a\u00020\u00172\u0006\u0010\u0018\u001a\u00020\u0019H\u0086\u0084\u0004J\u0012\u0010\u001a\u001a\u00020\u00172\u0006\u0010\u0018\u001a\u00020\u0019H\u0086\u0080\u0004J\u001e\u0010\u001b\u001a\u0004\u0018\u00010\u001c2\u0006\u0010\u0018\u001a\u00020\u00192\b\b\u0002\u0010\u001d\u001a\u00020\u001eH\u0086\u0080\u0004J\"\u0010\u001f\u001a\b\u0012\u0004\u0012\u00020\u001c0 2\u0006\u0010\u0018\u001a\u00020\u00192\b\b\u0002\u0010\u001d\u001a\u00020\u001eH\u0086\u0080\u0004J\u0014\u0010!\u001a\u0004\u0018\u00010\u001c2\u0006\u0010\u0018\u001a\u00020\u0019H\u0086\u0080\u0004J*\u0010\"\u001a\u0004\u0018\u00010\u001c2\u0006\u0010\u0018\u001a\u00020\u00192\u0006\u0010#\u001a\u00020\u001eH\u0087\u0080\u0004b\f\b$\u0012\b\b%\u0012\u0004\b\b(&J(\u0010'\u001a\u00020\u00172\u0006\u0010\u0018\u001a\u00020\u00192\u0006\u0010#\u001a\u00020\u001eH\u0087\u0080\u0004b\f\b$\u0012\b\b%\u0012\u0004\b\b(&J\u001a\u0010(\u001a\u00020\t2\u0006\u0010\u0018\u001a\u00020\u00192\u0006\u0010)\u001a\u00020\tH\u0086\u0080\u0004J&\u0010(\u001a\u00020\t2\u0006\u0010\u0018\u001a\u00020\u00192\u0012\u0010*\u001a\u000e\u0012\u0004\u0012\u00020\u001c\u0012\u0004\u0012\u00020\u00190+H\u0086\u0080\u0004J\u001a\u0010,\u001a\u00020\t2\u0006\u0010\u0018\u001a\u00020\u00192\u0006\u0010)\u001a\u00020\tH\u0086\u0080\u0004J\"\u0010-\u001a\b\u0012\u0004\u0012\u00020\t0.2\u0006\u0010\u0018\u001a\u00020\u00192\b\b\u0002\u0010/\u001a\u00020\u001eH\u0086\u0080\u0004J0\u00100\u001a\b\u0012\u0004\u0012\u00020\t0 2\u0006\u0010\u0018\u001a\u00020\u00192\b\b\u0002\u0010/\u001a\u00020\u001eH\u0087\u0080\u0004b\f\b$\u0012\b\b%\u0012\u0004\b\b(1J\n\u00102\u001a\u00020\tH\u0096\u0080\u0004J\n\u00103\u001a\u00020\u0004H\u0086\u0080\u0004J\n\u00104\u001a\u000205H\u0082\u0080\u0004J\u0012\u00106\u001a\u0002072\u0006\u0010\u0018\u001a\u000208H\u0082\u0080\u0004R\u000f\u0010\u0003\u001a\u00020\u0004X\u0082\u0084\b¢\u0006\u0002\n\u0000R\u0015\u0010\b\u001a\u00020\t8FX\u0086\u0084\b¢\u0006\u0006\u001a\u0004\b\u0011\u0010\u0012R\u0017\u0010\u0013\u001a\n\u0012\u0004\u0012\u00020\f\u0018\u00010\u000fX\u0082\u008e\b¢\u0006\u0002\n\u0000R\u001b\u0010\u000e\u001a\b\u0012\u0004\u0012\u00020\f0\u000f8FX\u0086\u0084\b¢\u0006\u0006\u001a\u0004\b\u0014\u0010\u0015¨\u0006;"}, d2 = {"Lkotlin/text/Regex;", "Ljava/io/Serializable;", "Lkotlin/io/Serializable;", "nativePattern", "Ljava/util/regex/Pattern;", "<init>", "(Ljava/util/regex/Pattern;)V", "Lkotlin/PublishedApi;", "pattern", "", "(Ljava/lang/String;)V", "option", "Lkotlin/text/RegexOption;", "(Ljava/lang/String;Lkotlin/text/RegexOption;)V", "options", "", "(Ljava/lang/String;Ljava/util/Set;)V", "getPattern", "()Ljava/lang/String;", "_options", "getOptions", "()Ljava/util/Set;", "matches", "", "input", "", "containsMatchIn", "find", "Lkotlin/text/MatchResult;", "startIndex", "", "findAll", "Lkotlin/sequences/Sequence;", "matchEntire", "matchAt", FirebaseAnalytics.Param.INDEX, "Lkotlin/SinceKotlin;", "version", "1.7", "matchesAt", "replace", "replacement", "transform", "Lkotlin/Function1;", "replaceFirst", "split", "", "limit", "splitToSequence", "1.6", "toString", "toPattern", "writeReplace", "", "readObject", "", "Ljava/io/ObjectInputStream;", "Serialized", "Companion", "kotlin-stdlib"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class Regex implements Serializable {
     public static final Companion Companion = new Companion(null);
     private Set<? extends RegexOption> _options;
@@ -33,42 +31,69 @@ public final class Regex implements Serializable {
         this.nativePattern = nativePattern;
     }
 
-    /* JADX WARN: Illegal instructions before constructor call */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public Regex(String pattern) {
-        this(r2);
-        Intrinsics.checkNotNullParameter(pattern, "pattern");
-        Pattern compile = Pattern.compile(pattern);
-        Intrinsics.checkNotNullExpressionValue(compile, "compile(...)");
+    public Regex(java.lang.String r2) {
+        /*
+            r1 = this;
+            java.lang.String r0 = "pattern"
+            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r2, r0)
+            java.util.regex.Pattern r2 = java.util.regex.Pattern.compile(r2)
+            java.lang.String r0 = "compile(...)"
+            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r2, r0)
+            r1.<init>(r2)
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: kotlin.text.Regex.<init>(java.lang.String):void");
     }
 
-    /* JADX WARN: Illegal instructions before constructor call */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public Regex(String pattern, RegexOption option) {
-        this(r2);
-        Intrinsics.checkNotNullParameter(pattern, "pattern");
-        Intrinsics.checkNotNullParameter(option, "option");
-        Pattern compile = Pattern.compile(pattern, Companion.ensureUnicodeCase(option.getValue()));
-        Intrinsics.checkNotNullExpressionValue(compile, "compile(...)");
+    public Regex(java.lang.String r2, kotlin.text.RegexOption r3) {
+        /*
+            r1 = this;
+            java.lang.String r0 = "pattern"
+            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r2, r0)
+            java.lang.String r0 = "option"
+            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r3, r0)
+            kotlin.text.Regex$Companion r0 = kotlin.text.Regex.Companion
+            int r3 = r3.getValue()
+            int r3 = kotlin.text.Regex.Companion.access$ensureUnicodeCase(r0, r3)
+            java.util.regex.Pattern r2 = java.util.regex.Pattern.compile(r2, r3)
+            java.lang.String r3 = "compile(...)"
+            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r2, r3)
+            r1.<init>(r2)
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: kotlin.text.Regex.<init>(java.lang.String, kotlin.text.RegexOption):void");
     }
 
-    /* JADX WARN: Illegal instructions before constructor call */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public Regex(String pattern, Set<? extends RegexOption> options) {
-        this(r2);
-        int i;
-        Intrinsics.checkNotNullParameter(pattern, "pattern");
-        Intrinsics.checkNotNullParameter(options, "options");
-        Companion companion = Companion;
-        i = RegexKt.toInt(options);
-        Pattern compile = Pattern.compile(pattern, companion.ensureUnicodeCase(i));
-        Intrinsics.checkNotNullExpressionValue(compile, "compile(...)");
+    public Regex(java.lang.String r2, java.util.Set<? extends kotlin.text.RegexOption> r3) {
+        /*
+            r1 = this;
+            java.lang.String r0 = "pattern"
+            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r2, r0)
+            java.lang.String r0 = "options"
+            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r3, r0)
+            kotlin.text.Regex$Companion r0 = kotlin.text.Regex.Companion
+            java.lang.Iterable r3 = (java.lang.Iterable) r3
+            int r3 = kotlin.text.RegexKt.access$toInt(r3)
+            int r3 = kotlin.text.Regex.Companion.access$ensureUnicodeCase(r0, r3)
+            java.util.regex.Pattern r2 = java.util.regex.Pattern.compile(r2, r3)
+            java.lang.String r3 = "compile(...)"
+            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r2, r3)
+            r1.<init>(r2)
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: kotlin.text.Regex.<init>(java.lang.String, java.util.Set):void");
     }
 
     public final String getPattern() {
@@ -83,8 +108,8 @@ public final class Regex implements Serializable {
             final int flags = this.nativePattern.flags();
             EnumSet allOf = EnumSet.allOf(RegexOption.class);
             Intrinsics.checkNotNull(allOf);
-            CollectionsKt.retainAll(allOf, new Function1<RegexOption, Boolean>() { // from class: kotlin.text.Regex$special$$inlined$fromInt$1
-                @Override // kotlin.jvm.functions.Function1
+            CollectionsKt.retainAll(allOf, new Function1<RegexOption, Boolean>() {
+                @Override
                 public final Boolean invoke(RegexOption regexOption) {
                     RegexOption regexOption2 = regexOption;
                     return Boolean.valueOf((flags & regexOption2.getMask()) == regexOption2.getValue());
@@ -108,7 +133,7 @@ public final class Regex implements Serializable {
         return this.nativePattern.matcher(input).find();
     }
 
-    public static /* synthetic */ MatchResult find$default(Regex regex, CharSequence charSequence, int i, int i2, Object obj) {
+    public static MatchResult find$default(Regex regex, CharSequence charSequence, int i, int i2, Object obj) {
         if ((i2 & 2) != 0) {
             i = 0;
         }
@@ -124,7 +149,7 @@ public final class Regex implements Serializable {
         return findNext;
     }
 
-    public static /* synthetic */ Sequence findAll$default(Regex regex, CharSequence charSequence, int i, int i2, Object obj) {
+    public static Sequence findAll$default(Regex regex, CharSequence charSequence, int i, int i2, Object obj) {
         if ((i2 & 2) != 0) {
             i = 0;
         }
@@ -136,8 +161,8 @@ public final class Regex implements Serializable {
         if (i < 0 || i > input.length()) {
             throw new IndexOutOfBoundsException("Start index out of bounds: " + i + ", input length: " + input.length());
         }
-        return SequencesKt.generateSequence(new Function0() { // from class: kotlin.text.Regex$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function0
+        return SequencesKt.generateSequence(new Function0() {
+            @Override
             public final Object invoke() {
                 MatchResult find;
                 find = Regex.this.find(input, i);
@@ -216,7 +241,7 @@ public final class Regex implements Serializable {
         return replaceFirst;
     }
 
-    public static /* synthetic */ List split$default(Regex regex, CharSequence charSequence, int i, int i2, Object obj) {
+    public static List split$default(Regex regex, CharSequence charSequence, int i, int i2, Object obj) {
         if ((i2 & 2) != 0) {
             i = 0;
         }
@@ -244,7 +269,7 @@ public final class Regex implements Serializable {
         return arrayList;
     }
 
-    public static /* synthetic */ Sequence splitToSequence$default(Regex regex, CharSequence charSequence, int i, int i2, Object obj) {
+    public static Sequence splitToSequence$default(Regex regex, CharSequence charSequence, int i, int i2, Object obj) {
         if ((i2 & 2) != 0) {
             i = 0;
         }
@@ -277,20 +302,16 @@ public final class Regex implements Serializable {
         throw new InvalidObjectException("Deserialization is supported via proxy only");
     }
 
-    /* compiled from: Regex.kt */
     @Metadata(d1 = {"\u0000$\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\b\n\u0002\b\u0007\n\u0002\u0010\u0000\n\u0002\b\u0002\b\u0002\u0018\u0000 \u000f2\u00060\u0001j\u0002`\u0002:\u0001\u000fB\u0019\bF\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\u0006\u0010\u0005\u001a\u00020\u0006¢\u0006\u0004\b\u0007\u0010\bJ\n\u0010\r\u001a\u00020\u000eH\u0082\u0080\u0004R\u0015\u0010\u0003\u001a\u00020\u0004X\u0086\u0084\b¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u0015\u0010\u0005\u001a\u00020\u0006X\u0086\u0084\b¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\f¨\u0006\u0010"}, d2 = {"Lkotlin/text/Regex$Serialized;", "Ljava/io/Serializable;", "Lkotlin/io/Serializable;", "pattern", "", "flags", "", "<init>", "(Ljava/lang/String;I)V", "getPattern", "()Ljava/lang/String;", "getFlags", "()I", "readResolve", "", "Companion", "kotlin-stdlib"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     private static final class Serialized implements Serializable {
         public static final Companion Companion = new Companion(null);
         private static final long serialVersionUID = 0;
         private final int flags;
         private final String pattern;
 
-        /* compiled from: Regex.kt */
         @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\t\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\bB¢\u0006\u0004\b\u0002\u0010\u0003R\u000f\u0010\u0004\u001a\u00020\u0005X\u0082Ô\b¢\u0006\u0002\n\u0000¨\u0006\u0006"}, d2 = {"Lkotlin/text/Regex$Serialized$Companion;", "", "<init>", "()V", "serialVersionUID", "", "kotlin-stdlib"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes5.dex */
         public static final class Companion {
-            public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+            public Companion(DefaultConstructorMarker defaultConstructorMarker) {
                 this();
             }
 
@@ -319,11 +340,9 @@ public final class Regex implements Serializable {
         }
     }
 
-    /* compiled from: Regex.kt */
     @Metadata(d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0002\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\bB¢\u0006\u0004\b\u0002\u0010\u0003J\u0012\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u0007H\u0086\u0080\u0004J\u0012\u0010\b\u001a\u00020\u00072\u0006\u0010\u0006\u001a\u00020\u0007H\u0086\u0080\u0004J\u0012\u0010\t\u001a\u00020\u00072\u0006\u0010\u0006\u001a\u00020\u0007H\u0086\u0080\u0004J\u0012\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\u000bH\u0082\u0080\u0004¨\u0006\r"}, d2 = {"Lkotlin/text/Regex$Companion;", "", "<init>", "()V", "fromLiteral", "Lkotlin/text/Regex;", "literal", "", "escape", "escapeReplacement", "ensureUnicodeCase", "", "flags", "kotlin-stdlib"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

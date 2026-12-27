@@ -9,7 +9,6 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class ArizonaSnackbarBinding implements ViewBinding {
     private final ConstraintLayout rootView;
     public final TextView snackText;
@@ -25,7 +24,7 @@ public final class ArizonaSnackbarBinding implements ViewBinding {
         this.snackbarRootLayout = snackbarRootLayout;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

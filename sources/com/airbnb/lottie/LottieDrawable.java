@@ -50,7 +50,6 @@ import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.Semaphore;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
-/* loaded from: classes3.dex */
 public class LottieDrawable extends Drawable implements Drawable.Callback, Animatable {
     private static final List<String> ALLOWED_REDUCED_MOTION_MARKERS;
     public static final int INFINITE = -1;
@@ -109,22 +108,17 @@ public class LottieDrawable extends Drawable implements Drawable.Callback, Anima
     private final Runnable updateProgressRunnable;
     private boolean useSoftwareRendering;
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public interface LazyCompositionTask {
+    private interface LazyCompositionTask {
         void run(LottieComposition lottieComposition);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public enum OnVisibleAction {
+    private enum OnVisibleAction {
         NONE,
         PLAY,
         RESUME
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes3.dex */
     public @interface RepeatMode {
     }
 
@@ -132,7 +126,7 @@ public class LottieDrawable extends Drawable implements Drawable.Callback, Anima
     public void disableExtraScaleModeInFitXY() {
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getOpacity() {
         return -3;
     }
@@ -143,9 +137,7 @@ public class LottieDrawable extends Drawable implements Drawable.Callback, Anima
         setProgressExecutor = new ThreadPoolExecutor(0, 2, 35L, TimeUnit.MILLISECONDS, new LinkedBlockingQueue(), new LottieThreadFactory());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$new$0$com-airbnb-lottie-LottieDrawable  reason: not valid java name */
-    public /* synthetic */ void m9341lambda$new$0$comairbnblottieLottieDrawable(ValueAnimator valueAnimator) {
+    void m9341lambda$new$0$comairbnblottieLottieDrawable(ValueAnimator valueAnimator) {
         if (getAsyncUpdatesEnabled()) {
             invalidateSelf();
             return;
@@ -156,9 +148,7 @@ public class LottieDrawable extends Drawable implements Drawable.Callback, Anima
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$new$2$com-airbnb-lottie-LottieDrawable  reason: not valid java name */
-    public /* synthetic */ void m9343lambda$new$2$comairbnblottieLottieDrawable() {
+    void m9343lambda$new$2$comairbnblottieLottieDrawable() {
         CompositionLayer compositionLayer = this.compositionLayer;
         if (compositionLayer == null) {
             return;
@@ -169,8 +159,8 @@ public class LottieDrawable extends Drawable implements Drawable.Callback, Anima
             if (invalidateSelfOnMainThread && this.isDirty) {
                 if (this.mainThreadHandler == null) {
                     this.mainThreadHandler = new Handler(Looper.getMainLooper());
-                    this.invalidateSelfRunnable = new Runnable() { // from class: com.airbnb.lottie.LottieDrawable$$ExternalSyntheticLambda8
-                        @Override // java.lang.Runnable
+                    this.invalidateSelfRunnable = new Runnable() {
+                        @Override
                         public final void run() {
                             LottieDrawable.this.m9342lambda$new$1$comairbnblottieLottieDrawable();
                         }
@@ -186,9 +176,7 @@ public class LottieDrawable extends Drawable implements Drawable.Callback, Anima
         this.setProgressDrawLock.release();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$new$1$com-airbnb-lottie-LottieDrawable  reason: not valid java name */
-    public /* synthetic */ void m9342lambda$new$1$comairbnblottieLottieDrawable() {
+    void m9342lambda$new$1$comairbnblottieLottieDrawable() {
         Drawable.Callback callback = getCallback();
         if (callback != null) {
             callback.invalidateDrawable(this);
@@ -213,16 +201,16 @@ public class LottieDrawable extends Drawable implements Drawable.Callback, Anima
         this.renderingMatrix = new Matrix();
         this.softwareRenderingOriginalCanvasMatrixElements = new float[9];
         this.isDirty = false;
-        ValueAnimator.AnimatorUpdateListener animatorUpdateListener = new ValueAnimator.AnimatorUpdateListener() { // from class: com.airbnb.lottie.LottieDrawable$$ExternalSyntheticLambda13
-            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+        ValueAnimator.AnimatorUpdateListener animatorUpdateListener = new ValueAnimator.AnimatorUpdateListener() {
+            @Override
             public final void onAnimationUpdate(ValueAnimator valueAnimator) {
                 LottieDrawable.this.m9341lambda$new$0$comairbnblottieLottieDrawable(valueAnimator);
             }
         };
         this.progressUpdateListener = animatorUpdateListener;
         this.setProgressDrawLock = new Semaphore(1);
-        this.updateProgressRunnable = new Runnable() { // from class: com.airbnb.lottie.LottieDrawable$$ExternalSyntheticLambda14
-            @Override // java.lang.Runnable
+        this.updateProgressRunnable = new Runnable() {
+            @Override
             public final void run() {
                 LottieDrawable.this.m9343lambda$new$2$comairbnblottieLottieDrawable();
             }
@@ -449,7 +437,7 @@ public class LottieDrawable extends Drawable implements Drawable.Callback, Anima
         this.safeMode = z;
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void invalidateSelf() {
         Drawable.Callback callback;
         if (this.isDirty) {
@@ -461,18 +449,18 @@ public class LottieDrawable extends Drawable implements Drawable.Callback, Anima
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void setAlpha(int i) {
         this.alpha = i;
         invalidateSelf();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getAlpha() {
         return this.alpha;
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void setColorFilter(ColorFilter colorFilter) {
         Logger.warning("Use addColorFilter instead.");
     }
@@ -488,7 +476,7 @@ public class LottieDrawable extends Drawable implements Drawable.Callback, Anima
         return Math.abs(animatedValueAbsolute - f) * lottieComposition.getDuration() >= 50.0f;
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void draw(Canvas canvas) {
         CompositionLayer compositionLayer = this.compositionLayer;
         if (compositionLayer == null) {
@@ -617,7 +605,7 @@ public class LottieDrawable extends Drawable implements Drawable.Callback, Anima
         compositionLayer.draw(canvas, matrix, i, null);
     }
 
-    @Override // android.graphics.drawable.Animatable
+    @Override
     public void start() {
         Drawable.Callback callback = getCallback();
         if ((callback instanceof View) && ((View) callback).isInEditMode()) {
@@ -626,20 +614,20 @@ public class LottieDrawable extends Drawable implements Drawable.Callback, Anima
         playAnimation();
     }
 
-    @Override // android.graphics.drawable.Animatable
+    @Override
     public void stop() {
         endAnimation();
     }
 
-    @Override // android.graphics.drawable.Animatable
+    @Override
     public boolean isRunning() {
         return isAnimating();
     }
 
     public void playAnimation() {
         if (this.compositionLayer == null) {
-            this.lazyCompositionTasks.add(new LazyCompositionTask() { // from class: com.airbnb.lottie.LottieDrawable$$ExternalSyntheticLambda15
-                @Override // com.airbnb.lottie.LottieDrawable.LazyCompositionTask
+            this.lazyCompositionTasks.add(new LazyCompositionTask() {
+                @Override
                 public final void run(LottieComposition lottieComposition) {
                     LottieDrawable.this.m9344lambda$playAnimation$3$comairbnblottieLottieDrawable(lottieComposition);
                 }
@@ -671,9 +659,7 @@ public class LottieDrawable extends Drawable implements Drawable.Callback, Anima
         this.onVisibleAction = OnVisibleAction.NONE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$playAnimation$3$com-airbnb-lottie-LottieDrawable  reason: not valid java name */
-    public /* synthetic */ void m9344lambda$playAnimation$3$comairbnblottieLottieDrawable(LottieComposition lottieComposition) {
+    void m9344lambda$playAnimation$3$comairbnblottieLottieDrawable(LottieComposition lottieComposition) {
         playAnimation();
     }
 
@@ -699,8 +685,8 @@ public class LottieDrawable extends Drawable implements Drawable.Callback, Anima
 
     public void resumeAnimation() {
         if (this.compositionLayer == null) {
-            this.lazyCompositionTasks.add(new LazyCompositionTask() { // from class: com.airbnb.lottie.LottieDrawable$$ExternalSyntheticLambda9
-                @Override // com.airbnb.lottie.LottieDrawable.LazyCompositionTask
+            this.lazyCompositionTasks.add(new LazyCompositionTask() {
+                @Override
                 public final void run(LottieComposition lottieComposition) {
                     LottieDrawable.this.m9345lambda$resumeAnimation$4$comairbnblottieLottieDrawable(lottieComposition);
                 }
@@ -727,16 +713,14 @@ public class LottieDrawable extends Drawable implements Drawable.Callback, Anima
         this.onVisibleAction = OnVisibleAction.NONE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$resumeAnimation$4$com-airbnb-lottie-LottieDrawable  reason: not valid java name */
-    public /* synthetic */ void m9345lambda$resumeAnimation$4$comairbnblottieLottieDrawable(LottieComposition lottieComposition) {
+    void m9345lambda$resumeAnimation$4$comairbnblottieLottieDrawable(LottieComposition lottieComposition) {
         resumeAnimation();
     }
 
     public void setMinFrame(final int i) {
         if (this.composition == null) {
-            this.lazyCompositionTasks.add(new LazyCompositionTask() { // from class: com.airbnb.lottie.LottieDrawable$$ExternalSyntheticLambda5
-                @Override // com.airbnb.lottie.LottieDrawable.LazyCompositionTask
+            this.lazyCompositionTasks.add(new LazyCompositionTask() {
+                @Override
                 public final void run(LottieComposition lottieComposition) {
                     LottieDrawable.this.m9354lambda$setMinFrame$5$comairbnblottieLottieDrawable(i, lottieComposition);
                 }
@@ -746,9 +730,7 @@ public class LottieDrawable extends Drawable implements Drawable.Callback, Anima
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$setMinFrame$5$com-airbnb-lottie-LottieDrawable  reason: not valid java name */
-    public /* synthetic */ void m9354lambda$setMinFrame$5$comairbnblottieLottieDrawable(int i, LottieComposition lottieComposition) {
+    void m9354lambda$setMinFrame$5$comairbnblottieLottieDrawable(int i, LottieComposition lottieComposition) {
         setMinFrame(i);
     }
 
@@ -759,8 +741,8 @@ public class LottieDrawable extends Drawable implements Drawable.Callback, Anima
     public void setMinProgress(final float f) {
         LottieComposition lottieComposition = this.composition;
         if (lottieComposition == null) {
-            this.lazyCompositionTasks.add(new LazyCompositionTask() { // from class: com.airbnb.lottie.LottieDrawable$$ExternalSyntheticLambda16
-                @Override // com.airbnb.lottie.LottieDrawable.LazyCompositionTask
+            this.lazyCompositionTasks.add(new LazyCompositionTask() {
+                @Override
                 public final void run(LottieComposition lottieComposition2) {
                     LottieDrawable.this.m9356lambda$setMinProgress$6$comairbnblottieLottieDrawable(f, lottieComposition2);
                 }
@@ -770,16 +752,14 @@ public class LottieDrawable extends Drawable implements Drawable.Callback, Anima
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$setMinProgress$6$com-airbnb-lottie-LottieDrawable  reason: not valid java name */
-    public /* synthetic */ void m9356lambda$setMinProgress$6$comairbnblottieLottieDrawable(float f, LottieComposition lottieComposition) {
+    void m9356lambda$setMinProgress$6$comairbnblottieLottieDrawable(float f, LottieComposition lottieComposition) {
         setMinProgress(f);
     }
 
     public void setMaxFrame(final int i) {
         if (this.composition == null) {
-            this.lazyCompositionTasks.add(new LazyCompositionTask() { // from class: com.airbnb.lottie.LottieDrawable$$ExternalSyntheticLambda4
-                @Override // com.airbnb.lottie.LottieDrawable.LazyCompositionTask
+            this.lazyCompositionTasks.add(new LazyCompositionTask() {
+                @Override
                 public final void run(LottieComposition lottieComposition) {
                     LottieDrawable.this.m9348lambda$setMaxFrame$7$comairbnblottieLottieDrawable(i, lottieComposition);
                 }
@@ -789,9 +769,7 @@ public class LottieDrawable extends Drawable implements Drawable.Callback, Anima
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$setMaxFrame$7$com-airbnb-lottie-LottieDrawable  reason: not valid java name */
-    public /* synthetic */ void m9348lambda$setMaxFrame$7$comairbnblottieLottieDrawable(int i, LottieComposition lottieComposition) {
+    void m9348lambda$setMaxFrame$7$comairbnblottieLottieDrawable(int i, LottieComposition lottieComposition) {
         setMaxFrame(i);
     }
 
@@ -802,8 +780,8 @@ public class LottieDrawable extends Drawable implements Drawable.Callback, Anima
     public void setMaxProgress(final float f) {
         LottieComposition lottieComposition = this.composition;
         if (lottieComposition == null) {
-            this.lazyCompositionTasks.add(new LazyCompositionTask() { // from class: com.airbnb.lottie.LottieDrawable$$ExternalSyntheticLambda7
-                @Override // com.airbnb.lottie.LottieDrawable.LazyCompositionTask
+            this.lazyCompositionTasks.add(new LazyCompositionTask() {
+                @Override
                 public final void run(LottieComposition lottieComposition2) {
                     LottieDrawable.this.m9349lambda$setMaxProgress$8$comairbnblottieLottieDrawable(f, lottieComposition2);
                 }
@@ -813,17 +791,15 @@ public class LottieDrawable extends Drawable implements Drawable.Callback, Anima
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$setMaxProgress$8$com-airbnb-lottie-LottieDrawable  reason: not valid java name */
-    public /* synthetic */ void m9349lambda$setMaxProgress$8$comairbnblottieLottieDrawable(float f, LottieComposition lottieComposition) {
+    void m9349lambda$setMaxProgress$8$comairbnblottieLottieDrawable(float f, LottieComposition lottieComposition) {
         setMaxProgress(f);
     }
 
     public void setMinFrame(final String str) {
         LottieComposition lottieComposition = this.composition;
         if (lottieComposition == null) {
-            this.lazyCompositionTasks.add(new LazyCompositionTask() { // from class: com.airbnb.lottie.LottieDrawable$$ExternalSyntheticLambda12
-                @Override // com.airbnb.lottie.LottieDrawable.LazyCompositionTask
+            this.lazyCompositionTasks.add(new LazyCompositionTask() {
+                @Override
                 public final void run(LottieComposition lottieComposition2) {
                     LottieDrawable.this.m9355lambda$setMinFrame$9$comairbnblottieLottieDrawable(str, lottieComposition2);
                 }
@@ -837,17 +813,15 @@ public class LottieDrawable extends Drawable implements Drawable.Callback, Anima
         setMinFrame((int) marker.startFrame);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$setMinFrame$9$com-airbnb-lottie-LottieDrawable  reason: not valid java name */
-    public /* synthetic */ void m9355lambda$setMinFrame$9$comairbnblottieLottieDrawable(String str, LottieComposition lottieComposition) {
+    void m9355lambda$setMinFrame$9$comairbnblottieLottieDrawable(String str, LottieComposition lottieComposition) {
         setMinFrame(str);
     }
 
     public void setMaxFrame(final String str) {
         LottieComposition lottieComposition = this.composition;
         if (lottieComposition == null) {
-            this.lazyCompositionTasks.add(new LazyCompositionTask() { // from class: com.airbnb.lottie.LottieDrawable$$ExternalSyntheticLambda11
-                @Override // com.airbnb.lottie.LottieDrawable.LazyCompositionTask
+            this.lazyCompositionTasks.add(new LazyCompositionTask() {
+                @Override
                 public final void run(LottieComposition lottieComposition2) {
                     LottieDrawable.this.m9347lambda$setMaxFrame$10$comairbnblottieLottieDrawable(str, lottieComposition2);
                 }
@@ -861,17 +835,15 @@ public class LottieDrawable extends Drawable implements Drawable.Callback, Anima
         setMaxFrame((int) (marker.startFrame + marker.durationFrames));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$setMaxFrame$10$com-airbnb-lottie-LottieDrawable  reason: not valid java name */
-    public /* synthetic */ void m9347lambda$setMaxFrame$10$comairbnblottieLottieDrawable(String str, LottieComposition lottieComposition) {
+    void m9347lambda$setMaxFrame$10$comairbnblottieLottieDrawable(String str, LottieComposition lottieComposition) {
         setMaxFrame(str);
     }
 
     public void setMinAndMaxFrame(final String str) {
         LottieComposition lottieComposition = this.composition;
         if (lottieComposition == null) {
-            this.lazyCompositionTasks.add(new LazyCompositionTask() { // from class: com.airbnb.lottie.LottieDrawable$$ExternalSyntheticLambda0
-                @Override // com.airbnb.lottie.LottieDrawable.LazyCompositionTask
+            this.lazyCompositionTasks.add(new LazyCompositionTask() {
+                @Override
                 public final void run(LottieComposition lottieComposition2) {
                     LottieDrawable.this.m9350lambda$setMinAndMaxFrame$11$comairbnblottieLottieDrawable(str, lottieComposition2);
                 }
@@ -886,17 +858,15 @@ public class LottieDrawable extends Drawable implements Drawable.Callback, Anima
         setMinAndMaxFrame(i, ((int) marker.durationFrames) + i);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$setMinAndMaxFrame$11$com-airbnb-lottie-LottieDrawable  reason: not valid java name */
-    public /* synthetic */ void m9350lambda$setMinAndMaxFrame$11$comairbnblottieLottieDrawable(String str, LottieComposition lottieComposition) {
+    void m9350lambda$setMinAndMaxFrame$11$comairbnblottieLottieDrawable(String str, LottieComposition lottieComposition) {
         setMinAndMaxFrame(str);
     }
 
     public void setMinAndMaxFrame(final String str, final String str2, final boolean z) {
         LottieComposition lottieComposition = this.composition;
         if (lottieComposition == null) {
-            this.lazyCompositionTasks.add(new LazyCompositionTask() { // from class: com.airbnb.lottie.LottieDrawable$$ExternalSyntheticLambda10
-                @Override // com.airbnb.lottie.LottieDrawable.LazyCompositionTask
+            this.lazyCompositionTasks.add(new LazyCompositionTask() {
+                @Override
                 public final void run(LottieComposition lottieComposition2) {
                     LottieDrawable.this.m9351lambda$setMinAndMaxFrame$12$comairbnblottieLottieDrawable(str, str2, z, lottieComposition2);
                 }
@@ -915,16 +885,14 @@ public class LottieDrawable extends Drawable implements Drawable.Callback, Anima
         setMinAndMaxFrame(i, (int) (marker2.startFrame + (z ? 1.0f : 0.0f)));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$setMinAndMaxFrame$12$com-airbnb-lottie-LottieDrawable  reason: not valid java name */
-    public /* synthetic */ void m9351lambda$setMinAndMaxFrame$12$comairbnblottieLottieDrawable(String str, String str2, boolean z, LottieComposition lottieComposition) {
+    void m9351lambda$setMinAndMaxFrame$12$comairbnblottieLottieDrawable(String str, String str2, boolean z, LottieComposition lottieComposition) {
         setMinAndMaxFrame(str, str2, z);
     }
 
     public void setMinAndMaxFrame(final int i, final int i2) {
         if (this.composition == null) {
-            this.lazyCompositionTasks.add(new LazyCompositionTask() { // from class: com.airbnb.lottie.LottieDrawable$$ExternalSyntheticLambda3
-                @Override // com.airbnb.lottie.LottieDrawable.LazyCompositionTask
+            this.lazyCompositionTasks.add(new LazyCompositionTask() {
+                @Override
                 public final void run(LottieComposition lottieComposition) {
                     LottieDrawable.this.m9352lambda$setMinAndMaxFrame$13$comairbnblottieLottieDrawable(i, i2, lottieComposition);
                 }
@@ -934,17 +902,15 @@ public class LottieDrawable extends Drawable implements Drawable.Callback, Anima
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$setMinAndMaxFrame$13$com-airbnb-lottie-LottieDrawable  reason: not valid java name */
-    public /* synthetic */ void m9352lambda$setMinAndMaxFrame$13$comairbnblottieLottieDrawable(int i, int i2, LottieComposition lottieComposition) {
+    void m9352lambda$setMinAndMaxFrame$13$comairbnblottieLottieDrawable(int i, int i2, LottieComposition lottieComposition) {
         setMinAndMaxFrame(i, i2);
     }
 
     public void setMinAndMaxProgress(final float f, final float f2) {
         LottieComposition lottieComposition = this.composition;
         if (lottieComposition == null) {
-            this.lazyCompositionTasks.add(new LazyCompositionTask() { // from class: com.airbnb.lottie.LottieDrawable$$ExternalSyntheticLambda2
-                @Override // com.airbnb.lottie.LottieDrawable.LazyCompositionTask
+            this.lazyCompositionTasks.add(new LazyCompositionTask() {
+                @Override
                 public final void run(LottieComposition lottieComposition2) {
                     LottieDrawable.this.m9353lambda$setMinAndMaxProgress$14$comairbnblottieLottieDrawable(f, f2, lottieComposition2);
                 }
@@ -954,9 +920,7 @@ public class LottieDrawable extends Drawable implements Drawable.Callback, Anima
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$setMinAndMaxProgress$14$com-airbnb-lottie-LottieDrawable  reason: not valid java name */
-    public /* synthetic */ void m9353lambda$setMinAndMaxProgress$14$comairbnblottieLottieDrawable(float f, float f2, LottieComposition lottieComposition) {
+    void m9353lambda$setMinAndMaxProgress$14$comairbnblottieLottieDrawable(float f, float f2, LottieComposition lottieComposition) {
         setMinAndMaxProgress(f, f2);
     }
 
@@ -1007,8 +971,8 @@ public class LottieDrawable extends Drawable implements Drawable.Callback, Anima
 
     public void setFrame(final int i) {
         if (this.composition == null) {
-            this.lazyCompositionTasks.add(new LazyCompositionTask() { // from class: com.airbnb.lottie.LottieDrawable$$ExternalSyntheticLambda1
-                @Override // com.airbnb.lottie.LottieDrawable.LazyCompositionTask
+            this.lazyCompositionTasks.add(new LazyCompositionTask() {
+                @Override
                 public final void run(LottieComposition lottieComposition) {
                     LottieDrawable.this.m9346lambda$setFrame$15$comairbnblottieLottieDrawable(i, lottieComposition);
                 }
@@ -1018,9 +982,7 @@ public class LottieDrawable extends Drawable implements Drawable.Callback, Anima
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$setFrame$15$com-airbnb-lottie-LottieDrawable  reason: not valid java name */
-    public /* synthetic */ void m9346lambda$setFrame$15$comairbnblottieLottieDrawable(int i, LottieComposition lottieComposition) {
+    void m9346lambda$setFrame$15$comairbnblottieLottieDrawable(int i, LottieComposition lottieComposition) {
         setFrame(i);
     }
 
@@ -1030,8 +992,8 @@ public class LottieDrawable extends Drawable implements Drawable.Callback, Anima
 
     public void setProgress(final float f) {
         if (this.composition == null) {
-            this.lazyCompositionTasks.add(new LazyCompositionTask() { // from class: com.airbnb.lottie.LottieDrawable$$ExternalSyntheticLambda17
-                @Override // com.airbnb.lottie.LottieDrawable.LazyCompositionTask
+            this.lazyCompositionTasks.add(new LazyCompositionTask() {
+                @Override
                 public final void run(LottieComposition lottieComposition) {
                     LottieDrawable.this.m9357lambda$setProgress$16$comairbnblottieLottieDrawable(f, lottieComposition);
                 }
@@ -1047,9 +1009,7 @@ public class LottieDrawable extends Drawable implements Drawable.Callback, Anima
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$setProgress$16$com-airbnb-lottie-LottieDrawable  reason: not valid java name */
-    public /* synthetic */ void m9357lambda$setProgress$16$comairbnblottieLottieDrawable(float f, LottieComposition lottieComposition) {
+    void m9357lambda$setProgress$16$comairbnblottieLottieDrawable(float f, LottieComposition lottieComposition) {
         setProgress(f);
     }
 
@@ -1086,8 +1046,7 @@ public class LottieDrawable extends Drawable implements Drawable.Callback, Anima
         return lottieValueAnimator.isRunning();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean isAnimatingOrWillAnimateOnVisible() {
+    boolean isAnimatingOrWillAnimateOnVisible() {
         if (isVisible()) {
             return this.animator.isRunning();
         }
@@ -1177,7 +1136,7 @@ public class LottieDrawable extends Drawable implements Drawable.Callback, Anima
         return this.animator.getAnimatedValueAbsolute();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getIntrinsicWidth() {
         LottieComposition lottieComposition = this.composition;
         if (lottieComposition == null) {
@@ -1186,7 +1145,7 @@ public class LottieDrawable extends Drawable implements Drawable.Callback, Anima
         return lottieComposition.getBounds().width();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getIntrinsicHeight() {
         LottieComposition lottieComposition = this.composition;
         if (lottieComposition == null) {
@@ -1207,8 +1166,8 @@ public class LottieDrawable extends Drawable implements Drawable.Callback, Anima
 
     public <T> void addValueCallback(final KeyPath keyPath, final T t, final LottieValueCallback<T> lottieValueCallback) {
         if (this.compositionLayer == null) {
-            this.lazyCompositionTasks.add(new LazyCompositionTask() { // from class: com.airbnb.lottie.LottieDrawable$$ExternalSyntheticLambda6
-                @Override // com.airbnb.lottie.LottieDrawable.LazyCompositionTask
+            this.lazyCompositionTasks.add(new LazyCompositionTask() {
+                @Override
                 public final void run(LottieComposition lottieComposition) {
                     LottieDrawable.this.m9340lambda$addValueCallback$17$comairbnblottieLottieDrawable(keyPath, t, lottieValueCallback, lottieComposition);
                 }
@@ -1235,15 +1194,13 @@ public class LottieDrawable extends Drawable implements Drawable.Callback, Anima
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$addValueCallback$17$com-airbnb-lottie-LottieDrawable  reason: not valid java name */
-    public /* synthetic */ void m9340lambda$addValueCallback$17$comairbnblottieLottieDrawable(KeyPath keyPath, Object obj, LottieValueCallback lottieValueCallback, LottieComposition lottieComposition) {
+    void m9340lambda$addValueCallback$17$comairbnblottieLottieDrawable(KeyPath keyPath, Object obj, LottieValueCallback lottieValueCallback, LottieComposition lottieComposition) {
         addValueCallback(keyPath, (KeyPath) obj, (LottieValueCallback<KeyPath>) lottieValueCallback);
     }
 
     public <T> void addValueCallback(KeyPath keyPath, T t, final SimpleLottieValueCallback<T> simpleLottieValueCallback) {
-        addValueCallback(keyPath, (KeyPath) t, (LottieValueCallback<KeyPath>) new LottieValueCallback<T>() { // from class: com.airbnb.lottie.LottieDrawable.1
-            @Override // com.airbnb.lottie.value.LottieValueCallback
+        addValueCallback(keyPath, (KeyPath) t, (LottieValueCallback<KeyPath>) new LottieValueCallback<T>() {
+            @Override
             public T getValue(LottieFrameInfo<T> lottieFrameInfo) {
                 return (T) simpleLottieValueCallback.getValue(lottieFrameInfo);
             }
@@ -1356,7 +1313,7 @@ public class LottieDrawable extends Drawable implements Drawable.Callback, Anima
         return null;
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public boolean setVisible(boolean z, boolean z2) {
         boolean isVisible = isVisible();
         boolean visible = super.setVisible(z, z2);
@@ -1378,7 +1335,7 @@ public class LottieDrawable extends Drawable implements Drawable.Callback, Anima
         return visible;
     }
 
-    @Override // android.graphics.drawable.Drawable.Callback
+    @Override
     public void invalidateDrawable(Drawable drawable) {
         Drawable.Callback callback = getCallback();
         if (callback == null) {
@@ -1387,7 +1344,7 @@ public class LottieDrawable extends Drawable implements Drawable.Callback, Anima
         callback.invalidateDrawable(this);
     }
 
-    @Override // android.graphics.drawable.Drawable.Callback
+    @Override
     public void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
         Drawable.Callback callback = getCallback();
         if (callback == null) {
@@ -1396,7 +1353,7 @@ public class LottieDrawable extends Drawable implements Drawable.Callback, Anima
         callback.scheduleDrawable(this, runnable, j);
     }
 
-    @Override // android.graphics.drawable.Drawable.Callback
+    @Override
     public void unscheduleDrawable(Drawable drawable, Runnable runnable) {
         Drawable.Callback callback = getCallback();
         if (callback == null) {

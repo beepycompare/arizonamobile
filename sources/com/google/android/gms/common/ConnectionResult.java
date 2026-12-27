@@ -9,8 +9,6 @@ import com.google.android.gms.common.internal.Objects;
 import com.google.android.gms.common.internal.Preconditions;
 import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class ConnectionResult extends AbstractSafeParcelable {
     public static final int API_DISABLED = 23;
     public static final int API_DISABLED_FOR_CONNECTION = 24;
@@ -50,8 +48,7 @@ public final class ConnectionResult extends AbstractSafeParcelable {
         this(i, null, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ConnectionResult(int i, int i2, PendingIntent pendingIntent, String str, Integer num) {
+    ConnectionResult(int i, int i2, PendingIntent pendingIntent, String str, Integer num) {
         this.zza = i;
         this.zzb = i2;
         this.zzc = pendingIntent;
@@ -63,8 +60,7 @@ public final class ConnectionResult extends AbstractSafeParcelable {
         this(i, pendingIntent, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static String zza(int i) {
+    static String zza(int i) {
         if (i != 99) {
             if (i != 1500) {
                 switch (i) {
@@ -192,7 +188,7 @@ public final class ConnectionResult extends AbstractSafeParcelable {
         return stringHelper.toString();
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public void writeToParcel(Parcel parcel, int i) {
         int i2 = this.zza;
         int beginObjectHeader = SafeParcelWriter.beginObjectHeader(parcel);

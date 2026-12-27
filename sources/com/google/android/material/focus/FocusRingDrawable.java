@@ -38,21 +38,20 @@ import java.lang.ref.WeakReference;
 import java.util.Arrays;
 import org.xmlpull.v1.XmlPullParser;
 import org.xmlpull.v1.XmlPullParserException;
-/* loaded from: classes4.dex */
 public class FocusRingDrawable extends DrawableWrapper {
     private static final int ANIMATION_DURATION = 300;
     private static final boolean DEBUG_COLORS = false;
     private static final Drawable EMPTY_DRAWABLE = new ColorDrawable(0);
     private static final int[] FOCUSED_STATE_SET = {16842908, 16842909};
     private static final TimeInterpolator INTERPOLATOR = new OvershootInterpolator(4.0f);
-    private static final FloatProperty<FocusRingDrawable> PROPERTY_INTERPOLATION = new FloatProperty<FocusRingDrawable>("interpolation") { // from class: com.google.android.material.focus.FocusRingDrawable.1
-        @Override // android.util.FloatProperty
+    private static final FloatProperty<FocusRingDrawable> PROPERTY_INTERPOLATION = new FloatProperty<FocusRingDrawable>("interpolation") {
+        @Override
         public void setValue(FocusRingDrawable focusRingDrawable, float f) {
             focusRingDrawable.interpolation = f;
             focusRingDrawable.invalidateSelf();
         }
 
-        @Override // android.util.Property
+        @Override
         public Float get(FocusRingDrawable focusRingDrawable) {
             return Float.valueOf(focusRingDrawable.interpolation);
         }
@@ -73,7 +72,7 @@ public class FocusRingDrawable extends DrawableWrapper {
     private final Rect tmpRect;
     private final RectF tmpRectF;
 
-    @Override // android.graphics.drawable.DrawableWrapper, android.graphics.drawable.Drawable
+    @Override
     public boolean canApplyTheme() {
         return true;
     }
@@ -199,18 +198,18 @@ public class FocusRingDrawable extends DrawableWrapper {
         updateLocalState();
     }
 
-    @Override // android.graphics.drawable.DrawableWrapper, android.graphics.drawable.Drawable
+    @Override
     public void applyTheme(Resources.Theme theme) {
         super.applyTheme(theme);
         init(theme);
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void inflate(Resources resources, XmlPullParser xmlPullParser, AttributeSet attributeSet) throws IOException, XmlPullParserException {
         inflate(resources, xmlPullParser, attributeSet, null);
     }
 
-    @Override // android.graphics.drawable.DrawableWrapper, android.graphics.drawable.Drawable
+    @Override
     public void inflate(Resources resources, XmlPullParser xmlPullParser, AttributeSet attributeSet, Resources.Theme theme) throws IOException, XmlPullParserException {
         TypedArray obtainAttributes;
         super.inflate(resources, xmlPullParser, attributeSet, theme);
@@ -400,7 +399,7 @@ public class FocusRingDrawable extends DrawableWrapper {
         this.paint.setStrokeWidth(this.state.ringOuterStrokeWidth);
     }
 
-    @Override // android.graphics.drawable.DrawableWrapper, android.graphics.drawable.Drawable
+    @Override
     protected void onBoundsChange(Rect rect) {
         super.onBoundsChange(rect);
         if (this.state.ringEnabled) {
@@ -408,13 +407,13 @@ public class FocusRingDrawable extends DrawableWrapper {
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public boolean isProjected() {
         Drawable drawable = getDrawable();
         return drawable != null && drawable.isProjected();
     }
 
-    @Override // android.graphics.drawable.DrawableWrapper, android.graphics.drawable.Drawable
+    @Override
     protected boolean onStateChange(int[] iArr) {
         if (!this.state.ringEnabled) {
             this.focused = false;
@@ -445,7 +444,7 @@ public class FocusRingDrawable extends DrawableWrapper {
         this.interpolation = 1.0f;
     }
 
-    @Override // android.graphics.drawable.DrawableWrapper, android.graphics.drawable.Drawable
+    @Override
     public void jumpToCurrentState() {
         super.jumpToCurrentState();
         ObjectAnimator objectAnimator = this.animator;
@@ -455,12 +454,12 @@ public class FocusRingDrawable extends DrawableWrapper {
         }
     }
 
-    @Override // android.graphics.drawable.DrawableWrapper, android.graphics.drawable.Drawable
+    @Override
     public boolean isStateful() {
         return super.isStateful() || this.state.ringEnabled;
     }
 
-    @Override // android.graphics.drawable.DrawableWrapper, android.graphics.drawable.Drawable
+    @Override
     public boolean hasFocusStateSpecified() {
         try {
             if (super.hasFocusStateSpecified()) {
@@ -472,7 +471,7 @@ public class FocusRingDrawable extends DrawableWrapper {
         }
     }
 
-    @Override // android.graphics.drawable.DrawableWrapper, android.graphics.drawable.Drawable
+    @Override
     public void draw(Canvas canvas) {
         super.draw(canvas);
         if (this.state.ringEnabled && this.focused) {
@@ -776,8 +775,8 @@ public class FocusRingDrawable extends DrawableWrapper {
         ObjectAnimator ofFloat = ObjectAnimator.ofFloat(this, PROPERTY_INTERPOLATION, 0.0f, 1.0f);
         ofFloat.setDuration(300L);
         ofFloat.setInterpolator(INTERPOLATOR);
-        ofFloat.addListener(new AnimatorListenerAdapter() { // from class: com.google.android.material.focus.FocusRingDrawable.2
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        ofFloat.addListener(new AnimatorListenerAdapter() {
+            @Override
             public void onAnimationCancel(Animator animator) {
                 super.onAnimationCancel(animator);
                 FocusRingDrawable.this.interpolation = 1.0f;
@@ -787,7 +786,7 @@ public class FocusRingDrawable extends DrawableWrapper {
         return ofFloat;
     }
 
-    @Override // android.graphics.drawable.DrawableWrapper, android.graphics.drawable.Drawable
+    @Override
     public Drawable mutate() {
         if (!this.mutated && super.mutate() == this) {
             this.state = new FocusRingState(this.state);
@@ -800,7 +799,7 @@ public class FocusRingDrawable extends DrawableWrapper {
         return this;
     }
 
-    @Override // android.graphics.drawable.DrawableWrapper, android.graphics.drawable.Drawable
+    @Override
     public Drawable.ConstantState getConstantState() {
         if (this.state.canConstantState()) {
             this.state.mChangingConfigurations = getChangingConfigurations();
@@ -809,9 +808,7 @@ public class FocusRingDrawable extends DrawableWrapper {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class FocusRingState extends Drawable.ConstantState {
+    private static final class FocusRingState extends Drawable.ConstantState {
         int mChangingConfigurations;
         private Rect ringCustomBounds;
         private boolean ringEnabled;
@@ -899,17 +896,17 @@ public class FocusRingDrawable extends DrawableWrapper {
             }
         }
 
-        @Override // android.graphics.drawable.Drawable.ConstantState
+        @Override
         public Drawable newDrawable() {
             return new FocusRingDrawable(this, null);
         }
 
-        @Override // android.graphics.drawable.Drawable.ConstantState
+        @Override
         public Drawable newDrawable(Resources resources) {
             return new FocusRingDrawable(this, resources);
         }
 
-        @Override // android.graphics.drawable.Drawable.ConstantState
+        @Override
         public int getChangingConfigurations() {
             Drawable.ConstantState constantState = this.wrappedState;
             return this.mChangingConfigurations | (constantState != null ? constantState.getChangingConfigurations() : 0);

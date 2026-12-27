@@ -6,7 +6,6 @@ import android.graphics.drawable.Drawable;
 import android.util.AttributeSet;
 import android.widget.RelativeLayout;
 import com.google.android.material.circularreveal.CircularRevealWidget;
-/* loaded from: classes4.dex */
 public class CircularRevealRelativeLayout extends RelativeLayout implements CircularRevealWidget {
     private final CircularRevealHelper helper;
 
@@ -19,47 +18,47 @@ public class CircularRevealRelativeLayout extends RelativeLayout implements Circ
         this.helper = new CircularRevealHelper(this);
     }
 
-    @Override // com.google.android.material.circularreveal.CircularRevealWidget
+    @Override
     public void buildCircularRevealCache() {
         this.helper.buildCircularRevealCache();
     }
 
-    @Override // com.google.android.material.circularreveal.CircularRevealWidget
+    @Override
     public void destroyCircularRevealCache() {
         this.helper.destroyCircularRevealCache();
     }
 
-    @Override // com.google.android.material.circularreveal.CircularRevealWidget
+    @Override
     public CircularRevealWidget.RevealInfo getRevealInfo() {
         return this.helper.getRevealInfo();
     }
 
-    @Override // com.google.android.material.circularreveal.CircularRevealWidget
+    @Override
     public void setRevealInfo(CircularRevealWidget.RevealInfo revealInfo) {
         this.helper.setRevealInfo(revealInfo);
     }
 
-    @Override // com.google.android.material.circularreveal.CircularRevealWidget
+    @Override
     public int getCircularRevealScrimColor() {
         return this.helper.getCircularRevealScrimColor();
     }
 
-    @Override // com.google.android.material.circularreveal.CircularRevealWidget
+    @Override
     public void setCircularRevealScrimColor(int i) {
         this.helper.setCircularRevealScrimColor(i);
     }
 
-    @Override // com.google.android.material.circularreveal.CircularRevealWidget
+    @Override
     public Drawable getCircularRevealOverlayDrawable() {
         return this.helper.getCircularRevealOverlayDrawable();
     }
 
-    @Override // com.google.android.material.circularreveal.CircularRevealWidget
+    @Override
     public void setCircularRevealOverlayDrawable(Drawable drawable) {
         this.helper.setCircularRevealOverlayDrawable(drawable);
     }
 
-    @Override // android.view.View, com.google.android.material.circularreveal.CircularRevealWidget
+    @Override
     public void draw(Canvas canvas) {
         CircularRevealHelper circularRevealHelper = this.helper;
         if (circularRevealHelper != null) {
@@ -69,12 +68,12 @@ public class CircularRevealRelativeLayout extends RelativeLayout implements Circ
         }
     }
 
-    @Override // com.google.android.material.circularreveal.CircularRevealHelper.Delegate
+    @Override
     public void actualDraw(Canvas canvas) {
         super.draw(canvas);
     }
 
-    @Override // android.view.View, com.google.android.material.circularreveal.CircularRevealWidget
+    @Override
     public boolean isOpaque() {
         CircularRevealHelper circularRevealHelper = this.helper;
         if (circularRevealHelper != null) {
@@ -83,7 +82,7 @@ public class CircularRevealRelativeLayout extends RelativeLayout implements Circ
         return super.isOpaque();
     }
 
-    @Override // com.google.android.material.circularreveal.CircularRevealHelper.Delegate
+    @Override
     public boolean actualIsOpaque() {
         return super.isOpaque();
     }

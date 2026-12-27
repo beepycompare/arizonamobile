@@ -22,9 +22,7 @@ import ru.mrlargha.commonui.core.IBackendNotifier;
 import ru.mrlargha.commonui.core.SAMPUIElement;
 import ru.mrlargha.commonui.elements.binder.CommandBinder;
 import ru.mrlargha.commonui.elements.keyboard.customKeyboard.binder.BinderAdapter;
-/* compiled from: CommandBinder.kt */
 @Metadata(d1 = {"\u0000Z\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0002\u0018\u0000 \u001e2\u00020\u0001:\u0001\u001eB\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u0016\u0010\u0016\u001a\u00020\u00172\u0006\u0010\u0018\u001a\u00020\u00052\u0006\u0010\u0019\u001a\u00020\u001aJ\u0016\u0010\u001b\u001a\u00020\u00172\u0006\u0010\u0018\u001a\u00020\u00052\u0006\u0010\u001c\u001a\u00020\u001dR\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u000eX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u000f\u001a\b\u0012\u0004\u0012\u00020\u00110\u0010X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0013X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0014\u001a\u00020\u0015X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u001f"}, d2 = {"Lru/mrlargha/commonui/elements/keyboard/customKeyboard/binder/CommandBinder;", "Lru/mrlargha/commonui/core/SAMPUIElement;", "activity", "Landroid/app/Activity;", "backendID", "", "<init>", "(Landroid/app/Activity;I)V", "back", "Landroid/widget/TextView;", "binderText", "recycler", "Landroidx/recyclerview/widget/RecyclerView;", "binderLayout", "Landroidx/constraintlayout/widget/ConstraintLayout;", "bindsList", "", "Lru/mrlargha/commonui/elements/keyboard/customKeyboard/binder/BindData;", "mBinderView", "Landroid/widget/FrameLayout;", "adapter", "Lru/mrlargha/commonui/elements/keyboard/customKeyboard/binder/BinderAdapter;", "setBinderName", "", "index_binder", "name", "", "setBinderState", RemoteConfigConstants.ResponseFieldKey.STATE, "", "Companion", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class CommandBinder extends SAMPUIElement {
     public static final Companion Companion = new Companion(null);
     public static final String TAG = "CommandBinder";
@@ -36,7 +34,6 @@ public final class CommandBinder extends SAMPUIElement {
     private final FrameLayout mBinderView;
     private final RecyclerView recycler;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public CommandBinder(final Activity activity, final int i) {
         super(activity, i);
         Intrinsics.checkNotNullParameter(activity, "activity");
@@ -45,8 +42,8 @@ public final class CommandBinder extends SAMPUIElement {
         Intrinsics.checkNotNull(inflate, "null cannot be cast to non-null type android.widget.FrameLayout");
         FrameLayout frameLayout = (FrameLayout) inflate;
         this.mBinderView = frameLayout;
-        this.adapter = new BinderAdapter(new BinderAdapter.BindClickListener() { // from class: ru.mrlargha.commonui.elements.keyboard.customKeyboard.binder.CommandBinder$adapter$1
-            @Override // ru.mrlargha.commonui.elements.keyboard.customKeyboard.binder.BinderAdapter.BindClickListener
+        this.adapter = new BinderAdapter(new BinderAdapter.BindClickListener() {
+            @Override
             public void clicked(int i2) {
                 IBackendNotifier notifier;
                 notifier = CommandBinder.this.getNotifier();
@@ -75,14 +72,14 @@ public final class CommandBinder extends SAMPUIElement {
         this.recycler.setAdapter(this.adapter);
         this.recycler.setLayoutManager(new GridLayoutManager((Context) activity, 2, 0, false));
         this.adapter.submitList(this.bindsList);
-        appCompatImageView.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.keyboard.customKeyboard.binder.CommandBinder$$ExternalSyntheticLambda0
-            @Override // android.view.View.OnClickListener
+        appCompatImageView.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 CommandBinder.this.getNotifier().clickedWrapper(i, 30, -1);
             }
         });
-        this.back.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.keyboard.customKeyboard.binder.CommandBinder$$ExternalSyntheticLambda1
-            @Override // android.view.View.OnClickListener
+        this.back.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 CommandBinder._init_$lambda$1(CommandBinder.this, activity, view);
             }
@@ -91,8 +88,7 @@ public final class CommandBinder extends SAMPUIElement {
         setVisibility(false);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void _init_$lambda$1(CommandBinder commandBinder, Activity activity, View view) {
+    static final void _init_$lambda$1(CommandBinder commandBinder, Activity activity, View view) {
         commandBinder.setVisibility(false);
         Intrinsics.checkNotNull(activity, "null cannot be cast to non-null type ru.mrlargha.commonui.elements.binder.CommandBinder.BinderListener");
         ((CommandBinder.BinderListener) activity).b_setBinderLayout();
@@ -112,11 +108,9 @@ public final class CommandBinder extends SAMPUIElement {
         this.adapter.notifyItemChanged(i);
     }
 
-    /* compiled from: CommandBinder.kt */
     @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000¨\u0006\u0006"}, d2 = {"Lru/mrlargha/commonui/elements/keyboard/customKeyboard/binder/CommandBinder$Companion;", "", "<init>", "()V", "TAG", "", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

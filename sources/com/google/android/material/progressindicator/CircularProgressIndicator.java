@@ -6,7 +6,6 @@ import android.util.AttributeSet;
 import com.google.android.material.R;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
-/* loaded from: classes4.dex */
 public class CircularProgressIndicator extends BaseProgressIndicator<CircularProgressIndicatorSpec> {
     public static final int DEF_STYLE_RES = R.style.Widget_MaterialComponents_CircularProgressIndicator;
     public static final int INDETERMINATE_ANIMATION_TYPE_ADVANCE = 0;
@@ -15,12 +14,10 @@ public class CircularProgressIndicator extends BaseProgressIndicator<CircularPro
     public static final int INDICATOR_DIRECTION_COUNTERCLOCKWISE = 1;
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes4.dex */
     public @interface IndeterminateAnimationType {
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes4.dex */
     public @interface IndicatorDirection {
     }
 
@@ -38,8 +35,7 @@ public class CircularProgressIndicator extends BaseProgressIndicator<CircularPro
         this.initialized = true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.material.progressindicator.BaseProgressIndicator
+    @Override
     public CircularProgressIndicatorSpec createSpec(Context context, AttributeSet attributeSet) {
         return new CircularProgressIndicatorSpec(context, attributeSet);
     }
@@ -50,7 +46,7 @@ public class CircularProgressIndicator extends BaseProgressIndicator<CircularPro
         setProgressDrawable(DeterminateDrawable.createCircularDrawable(getContext(), (CircularProgressIndicatorSpec) this.spec, circularDrawingDelegate));
     }
 
-    @Override // com.google.android.material.progressindicator.BaseProgressIndicator
+    @Override
     public void setTrackThickness(int i) {
         super.setTrackThickness(i);
         ((CircularProgressIndicatorSpec) this.spec).validateSpec();

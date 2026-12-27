@@ -2,7 +2,6 @@ package com.google.common.graph;
 
 import com.google.common.base.Optional;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 abstract class AbstractGraphBuilder<N> {
     final boolean directed;
     boolean allowsSelfLoops = false;
@@ -10,8 +9,7 @@ abstract class AbstractGraphBuilder<N> {
     ElementOrder<N> incidentEdgeOrder = ElementOrder.unordered();
     Optional<Integer> expectedNodeCount = Optional.absent();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public AbstractGraphBuilder(boolean directed) {
+    AbstractGraphBuilder(boolean directed) {
         this.directed = directed;
     }
 }

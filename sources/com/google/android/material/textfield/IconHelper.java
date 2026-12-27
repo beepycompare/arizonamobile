@@ -10,24 +10,19 @@ import androidx.appcompat.widget.TooltipCompat;
 import androidx.core.graphics.drawable.DrawableCompat;
 import com.google.android.material.internal.CheckableImageButton;
 import java.util.Arrays;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public class IconHelper {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void setCompatRippleBackgroundIfNeeded(CheckableImageButton checkableImageButton) {
+class IconHelper {
+    static void setCompatRippleBackgroundIfNeeded(CheckableImageButton checkableImageButton) {
     }
 
     private IconHelper() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void setIconOnClickListener(CheckableImageButton checkableImageButton, View.OnClickListener onClickListener, View.OnLongClickListener onLongClickListener) {
+    static void setIconOnClickListener(CheckableImageButton checkableImageButton, View.OnClickListener onClickListener, View.OnLongClickListener onLongClickListener) {
         checkableImageButton.setOnClickListener(onClickListener);
         setIconClickable(checkableImageButton, onLongClickListener);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void setIconOnLongClickListener(CheckableImageButton checkableImageButton, View.OnLongClickListener onLongClickListener) {
+    static void setIconOnLongClickListener(CheckableImageButton checkableImageButton, View.OnLongClickListener onLongClickListener) {
         checkableImageButton.setOnLongClickListener(onLongClickListener);
         setIconClickable(checkableImageButton, onLongClickListener);
     }
@@ -48,8 +43,7 @@ public class IconHelper {
         checkableImageButton.setImportantForAccessibility(z ? 1 : 2);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void applyIconTint(TextInputLayout textInputLayout, CheckableImageButton checkableImageButton, ColorStateList colorStateList, PorterDuff.Mode mode) {
+    static void applyIconTint(TextInputLayout textInputLayout, CheckableImageButton checkableImageButton, ColorStateList colorStateList, PorterDuff.Mode mode) {
         Drawable drawable = checkableImageButton.getDrawable();
         if (drawable != null) {
             drawable = DrawableCompat.wrap(drawable).mutate();
@@ -67,8 +61,7 @@ public class IconHelper {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void refreshIconDrawableState(TextInputLayout textInputLayout, CheckableImageButton checkableImageButton, ColorStateList colorStateList) {
+    static void refreshIconDrawableState(TextInputLayout textInputLayout, CheckableImageButton checkableImageButton, ColorStateList colorStateList) {
         Drawable drawable = checkableImageButton.getDrawable();
         if (checkableImageButton.getDrawable() == null || colorStateList == null || !colorStateList.isStateful()) {
             return;
@@ -88,19 +81,16 @@ public class IconHelper {
         return copyOf;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void setIconMinSize(CheckableImageButton checkableImageButton, int i) {
+    static void setIconMinSize(CheckableImageButton checkableImageButton, int i) {
         checkableImageButton.setMinimumWidth(i);
         checkableImageButton.setMinimumHeight(i);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void setIconScaleType(CheckableImageButton checkableImageButton, ImageView.ScaleType scaleType) {
+    static void setIconScaleType(CheckableImageButton checkableImageButton, ImageView.ScaleType scaleType) {
         checkableImageButton.setScaleType(scaleType);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static ImageView.ScaleType convertScaleType(int i) {
+    static ImageView.ScaleType convertScaleType(int i) {
         if (i != 0) {
             if (i != 1) {
                 if (i != 2) {
@@ -122,8 +112,7 @@ public class IconHelper {
         return ImageView.ScaleType.FIT_XY;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void updateIconTooltip(CheckableImageButton checkableImageButton, View.OnLongClickListener onLongClickListener, CharSequence charSequence) {
+    static void updateIconTooltip(CheckableImageButton checkableImageButton, View.OnLongClickListener onLongClickListener, CharSequence charSequence) {
         if (!checkableImageButton.isFocusable()) {
             charSequence = null;
         }

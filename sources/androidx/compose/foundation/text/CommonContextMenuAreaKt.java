@@ -26,41 +26,31 @@ import com.google.firebase.analytics.FirebaseAnalytics;
 import com.google.firebase.messaging.Constants;
 import com.google.firebase.remoteconfig.RemoteConfigConstants;
 import kotlin.Metadata;
-import kotlin.ResultKt;
 import kotlin.Unit;
-import kotlin.coroutines.Continuation;
 import kotlin.coroutines.EmptyCoroutineContext;
-import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.BuildersKt__Builders_commonKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineStart;
-/* compiled from: CommonContextMenuArea.kt */
 @Metadata(d1 = {"\u0000J\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\u001a(\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\u0011\u0010\u0004\u001a\r\u0012\u0004\u0012\u00020\u00010\u0005¢\u0006\u0002\b\u0006H\u0001¢\u0006\u0002\u0010\u0007\u001a0\u0010\u0000\u001a\u00020\u00012\u0006\u0010\b\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000b2\u0011\u0010\u0004\u001a\r\u0012\u0004\u0012\u00020\u00010\u0005¢\u0006\u0002\b\u0006H\u0001¢\u0006\u0002\u0010\f\u001a(\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\r2\u0011\u0010\u0004\u001a\r\u0012\u0004\u0012\u00020\u00010\u0005¢\u0006\u0002\b\u0006H\u0001¢\u0006\u0002\u0010\u000e\u001a5\u0010\u000f\u001a\u00020\u0001*\u00020\u00102\u0006\u0010\u0011\u001a\u00020\u00122\u0006\u0010\u0013\u001a\u00020\u00142\u0006\u0010\n\u001a\u00020\u000b2\u000e\b\u0004\u0010\u0015\u001a\b\u0012\u0004\u0012\u00020\u00010\u0005H\u0080\b\u001a\u0012\u0010\u0016\u001a\u00020\u0017*\u00020\tH\u0080@¢\u0006\u0002\u0010\u0018\u001a\u0012\u0010\u0016\u001a\u00020\u0017*\u00020\u0003H\u0080@¢\u0006\u0002\u0010\u0019¨\u0006\u001a"}, d2 = {"CommonContextMenuArea", "", "manager", "Landroidx/compose/foundation/text/selection/TextFieldSelectionManager;", FirebaseAnalytics.Param.CONTENT, "Lkotlin/Function0;", "Landroidx/compose/runtime/Composable;", "(Landroidx/compose/foundation/text/selection/TextFieldSelectionManager;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;I)V", "selectionState", "Landroidx/compose/foundation/text/input/internal/selection/TextFieldSelectionState;", "enabled", "", "(Landroidx/compose/foundation/text/input/internal/selection/TextFieldSelectionState;ZLkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;I)V", "Landroidx/compose/foundation/text/selection/SelectionManager;", "(Landroidx/compose/foundation/text/selection/SelectionManager;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;I)V", "TextItem", "Landroidx/compose/foundation/contextmenu/ContextMenuScope;", RemoteConfigConstants.ResponseFieldKey.STATE, "Landroidx/compose/foundation/contextmenu/ContextMenuState;", Constants.ScionAnalytics.PARAM_LABEL, "Landroidx/compose/foundation/text/TextContextMenuItems;", "operation", "getContextMenuItemsAvailability", "Landroidx/compose/foundation/text/MenuItemsAvailability;", "(Landroidx/compose/foundation/text/input/internal/selection/TextFieldSelectionState;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "(Landroidx/compose/foundation/text/selection/TextFieldSelectionManager;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "foundation"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class CommonContextMenuAreaKt {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit CommonContextMenuArea$lambda$11(TextFieldSelectionState textFieldSelectionState, boolean z, Function2 function2, int i, Composer composer, int i2) {
+    static final Unit CommonContextMenuArea$lambda$11(TextFieldSelectionState textFieldSelectionState, boolean z, Function2 function2, int i, Composer composer, int i2) {
         CommonContextMenuArea(textFieldSelectionState, z, function2, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit CommonContextMenuArea$lambda$14(SelectionManager selectionManager, Function2 function2, int i, Composer composer, int i2) {
+    static final Unit CommonContextMenuArea$lambda$14(SelectionManager selectionManager, Function2 function2, int i, Composer composer, int i2) {
         CommonContextMenuArea(selectionManager, function2, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit CommonContextMenuArea$lambda$4(TextFieldSelectionManager textFieldSelectionManager, Function2 function2, int i, Composer composer, int i2) {
+    static final Unit CommonContextMenuArea$lambda$4(TextFieldSelectionManager textFieldSelectionManager, Function2 function2, int i, Composer composer, int i2) {
         CommonContextMenuArea(textFieldSelectionManager, function2, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r7v6 */
     public static final void CommonContextMenuArea(final TextFieldSelectionManager textFieldSelectionManager, Function2<? super Composer, ? super Integer, Unit> function2, Composer composer, final int i) {
         int i2;
         final Function2<? super Composer, ? super Integer, Unit> function22;
@@ -119,8 +109,8 @@ public final class CommonContextMenuAreaKt {
                 ComposerKt.sourceInformationMarkerStart(startRestartGroup, 525635019, "CC(remember):CommonContextMenuArea.kt#9igjgp");
                 Object rememberedValue4 = startRestartGroup.rememberedValue();
                 if (rememberedValue4 == Composer.Companion.getEmpty()) {
-                    rememberedValue4 = new Function0() { // from class: androidx.compose.foundation.text.CommonContextMenuAreaKt$$ExternalSyntheticLambda0
-                        @Override // kotlin.jvm.functions.Function0
+                    rememberedValue4 = new Function0() {
+                        @Override
                         public final Object invoke() {
                             Unit CommonContextMenuArea$lambda$2$0;
                             CommonContextMenuArea$lambda$2$0 = CommonContextMenuAreaKt.CommonContextMenuArea$lambda$2$0(ContextMenuState.this);
@@ -137,8 +127,8 @@ public final class CommonContextMenuAreaKt {
                 boolean changedInstance = startRestartGroup.changedInstance(coroutineScope) | startRestartGroup.changedInstance(textFieldSelectionManager);
                 Object rememberedValue5 = startRestartGroup.rememberedValue();
                 if (changedInstance || rememberedValue5 == Composer.Companion.getEmpty()) {
-                    rememberedValue5 = new Function0() { // from class: androidx.compose.foundation.text.CommonContextMenuAreaKt$$ExternalSyntheticLambda1
-                        @Override // kotlin.jvm.functions.Function0
+                    rememberedValue5 = new Function0() {
+                        @Override
                         public final Object invoke() {
                             Unit CommonContextMenuArea$lambda$3$0;
                             CommonContextMenuArea$lambda$3$0 = CommonContextMenuAreaKt.CommonContextMenuArea$lambda$3$0(CoroutineScope.this, mutableState, textFieldSelectionManager);
@@ -158,8 +148,8 @@ public final class CommonContextMenuAreaKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.foundation.text.CommonContextMenuAreaKt$$ExternalSyntheticLambda2
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return CommonContextMenuAreaKt.CommonContextMenuArea$lambda$4(TextFieldSelectionManager.this, function22, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -167,13 +157,11 @@ public final class CommonContextMenuAreaKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit CommonContextMenuArea$lambda$2$0(ContextMenuState contextMenuState) {
         ContextMenuStateKt.close(contextMenuState);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit CommonContextMenuArea$lambda$3$0(CoroutineScope coroutineScope, MutableState mutableState, TextFieldSelectionManager textFieldSelectionManager) {
         BuildersKt__Builders_commonKt.launch$default(coroutineScope, null, CoroutineStart.UNDISPATCHED, new CommonContextMenuAreaKt$CommonContextMenuArea$2$1$1(mutableState, textFieldSelectionManager, null), 1, null);
         return Unit.INSTANCE;
@@ -265,8 +253,8 @@ public final class CommonContextMenuAreaKt {
                 boolean changedInstance2 = startRestartGroup.changedInstance(coroutineScope);
                 Object rememberedValue5 = startRestartGroup.rememberedValue();
                 if (changedInstance2 || rememberedValue5 == Composer.Companion.getEmpty()) {
-                    rememberedValue5 = new Function2() { // from class: androidx.compose.foundation.text.CommonContextMenuAreaKt$$ExternalSyntheticLambda5
-                        @Override // kotlin.jvm.functions.Function2
+                    rememberedValue5 = new Function2() {
+                        @Override
                         public final Object invoke(Object obj, Object obj2) {
                             Unit CommonContextMenuArea$lambda$8$0;
                             CommonContextMenuArea$lambda$8$0 = CommonContextMenuAreaKt.CommonContextMenuArea$lambda$8$0(CoroutineScope.this, (TextFieldSelectionState) obj, (TextContextMenuItems) obj2);
@@ -280,8 +268,8 @@ public final class CommonContextMenuAreaKt {
                 ComposerKt.sourceInformationMarkerStart(startRestartGroup, 789424267, "CC(remember):CommonContextMenuArea.kt#9igjgp");
                 Object rememberedValue6 = startRestartGroup.rememberedValue();
                 if (rememberedValue6 == Composer.Companion.getEmpty()) {
-                    rememberedValue6 = new Function0() { // from class: androidx.compose.foundation.text.CommonContextMenuAreaKt$$ExternalSyntheticLambda6
-                        @Override // kotlin.jvm.functions.Function0
+                    rememberedValue6 = new Function0() {
+                        @Override
                         public final Object invoke() {
                             Unit CommonContextMenuArea$lambda$9$0;
                             CommonContextMenuArea$lambda$9$0 = CommonContextMenuAreaKt.CommonContextMenuArea$lambda$9$0(ContextMenuState.this);
@@ -296,8 +284,8 @@ public final class CommonContextMenuAreaKt {
                 boolean changedInstance3 = startRestartGroup.changedInstance(coroutineScope) | startRestartGroup.changedInstance(textFieldSelectionState);
                 Object rememberedValue7 = startRestartGroup.rememberedValue();
                 if (changedInstance3 || rememberedValue7 == Composer.Companion.getEmpty()) {
-                    rememberedValue7 = new Function0() { // from class: androidx.compose.foundation.text.CommonContextMenuAreaKt$$ExternalSyntheticLambda7
-                        @Override // kotlin.jvm.functions.Function0
+                    rememberedValue7 = new Function0() {
+                        @Override
                         public final Object invoke() {
                             Unit CommonContextMenuArea$lambda$10$0;
                             CommonContextMenuArea$lambda$10$0 = CommonContextMenuAreaKt.CommonContextMenuArea$lambda$10$0(CoroutineScope.this, mutableState, textFieldSelectionState);
@@ -318,8 +306,8 @@ public final class CommonContextMenuAreaKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.foundation.text.CommonContextMenuAreaKt$$ExternalSyntheticLambda8
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return CommonContextMenuAreaKt.CommonContextMenuArea$lambda$11(TextFieldSelectionState.this, z2, function22, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -327,19 +315,16 @@ public final class CommonContextMenuAreaKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit CommonContextMenuArea$lambda$8$0(CoroutineScope coroutineScope, TextFieldSelectionState textFieldSelectionState, TextContextMenuItems textContextMenuItems) {
         BuildersKt__Builders_commonKt.launch$default(coroutineScope, null, CoroutineStart.UNDISPATCHED, new CommonContextMenuAreaKt$CommonContextMenuArea$menuBuilder$1$1$1(textContextMenuItems, textFieldSelectionState, null), 1, null);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit CommonContextMenuArea$lambda$9$0(ContextMenuState contextMenuState) {
         ContextMenuStateKt.close(contextMenuState);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit CommonContextMenuArea$lambda$10$0(CoroutineScope coroutineScope, MutableState mutableState, TextFieldSelectionState textFieldSelectionState) {
         BuildersKt__Builders_commonKt.launch$default(coroutineScope, null, CoroutineStart.UNDISPATCHED, new CommonContextMenuAreaKt$CommonContextMenuArea$5$1$1(mutableState, textFieldSelectionState, null), 1, null);
         return Unit.INSTANCE;
@@ -385,8 +370,8 @@ public final class CommonContextMenuAreaKt {
                 ComposerKt.sourceInformationMarkerStart(startRestartGroup, -1972212470, "CC(remember):CommonContextMenuArea.kt#9igjgp");
                 Object rememberedValue2 = startRestartGroup.rememberedValue();
                 if (rememberedValue2 == Composer.Companion.getEmpty()) {
-                    rememberedValue2 = new Function0() { // from class: androidx.compose.foundation.text.CommonContextMenuAreaKt$$ExternalSyntheticLambda3
-                        @Override // kotlin.jvm.functions.Function0
+                    rememberedValue2 = new Function0() {
+                        @Override
                         public final Object invoke() {
                             Unit CommonContextMenuArea$lambda$13$0;
                             CommonContextMenuArea$lambda$13$0 = CommonContextMenuAreaKt.CommonContextMenuArea$lambda$13$0(ContextMenuState.this);
@@ -406,8 +391,8 @@ public final class CommonContextMenuAreaKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.foundation.text.CommonContextMenuAreaKt$$ExternalSyntheticLambda4
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return CommonContextMenuAreaKt.CommonContextMenuArea$lambda$14(SelectionManager.this, function22, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -415,7 +400,6 @@ public final class CommonContextMenuAreaKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit CommonContextMenuArea$lambda$13$0(ContextMenuState contextMenuState) {
         ContextMenuStateKt.close(contextMenuState);
         return Unit.INSTANCE;
@@ -427,83 +411,117 @@ public final class CommonContextMenuAreaKt {
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0024  */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0036  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final Object getContextMenuItemsAvailability(TextFieldSelectionState textFieldSelectionState, Continuation<? super MenuItemsAvailability> continuation) {
-        CommonContextMenuAreaKt$getContextMenuItemsAvailability$1 commonContextMenuAreaKt$getContextMenuItemsAvailability$1;
-        int i;
-        if (continuation instanceof CommonContextMenuAreaKt$getContextMenuItemsAvailability$1) {
-            commonContextMenuAreaKt$getContextMenuItemsAvailability$1 = (CommonContextMenuAreaKt$getContextMenuItemsAvailability$1) continuation;
-            if ((commonContextMenuAreaKt$getContextMenuItemsAvailability$1.label & Integer.MIN_VALUE) != 0) {
-                commonContextMenuAreaKt$getContextMenuItemsAvailability$1.label -= Integer.MIN_VALUE;
-                Object obj = commonContextMenuAreaKt$getContextMenuItemsAvailability$1.result;
-                Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                i = commonContextMenuAreaKt$getContextMenuItemsAvailability$1.label;
-                if (i != 0) {
-                    ResultKt.throwOnFailure(obj);
-                    commonContextMenuAreaKt$getContextMenuItemsAvailability$1.L$0 = textFieldSelectionState;
-                    commonContextMenuAreaKt$getContextMenuItemsAvailability$1.label = 1;
-                    if (textFieldSelectionState.updateClipboardEntry(commonContextMenuAreaKt$getContextMenuItemsAvailability$1) == coroutine_suspended) {
-                        return coroutine_suspended;
-                    }
-                } else if (i != 1) {
-                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                } else {
-                    textFieldSelectionState = (TextFieldSelectionState) commonContextMenuAreaKt$getContextMenuItemsAvailability$1.L$0;
-                    ResultKt.throwOnFailure(obj);
-                }
-                return MenuItemsAvailability.m1615boximpl(MenuItemsAvailability.m1617constructorimpl(textFieldSelectionState.canShowCopyMenuItem(), textFieldSelectionState.canShowPasteMenuItem(), textFieldSelectionState.canShowCutMenuItem(), textFieldSelectionState.canShowSelectAllMenuItem(), textFieldSelectionState.canShowAutofillMenuItem()));
-            }
-        }
-        commonContextMenuAreaKt$getContextMenuItemsAvailability$1 = new CommonContextMenuAreaKt$getContextMenuItemsAvailability$1(continuation);
-        Object obj2 = commonContextMenuAreaKt$getContextMenuItemsAvailability$1.result;
-        Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i = commonContextMenuAreaKt$getContextMenuItemsAvailability$1.label;
-        if (i != 0) {
-        }
-        return MenuItemsAvailability.m1615boximpl(MenuItemsAvailability.m1617constructorimpl(textFieldSelectionState.canShowCopyMenuItem(), textFieldSelectionState.canShowPasteMenuItem(), textFieldSelectionState.canShowCutMenuItem(), textFieldSelectionState.canShowSelectAllMenuItem(), textFieldSelectionState.canShowAutofillMenuItem()));
+    public static final java.lang.Object getContextMenuItemsAvailability(androidx.compose.foundation.text.input.internal.selection.TextFieldSelectionState r4, kotlin.coroutines.Continuation<? super androidx.compose.foundation.text.MenuItemsAvailability> r5) {
+        /*
+            boolean r0 = r5 instanceof androidx.compose.foundation.text.CommonContextMenuAreaKt$getContextMenuItemsAvailability$1
+            if (r0 == 0) goto L14
+            r0 = r5
+            androidx.compose.foundation.text.CommonContextMenuAreaKt$getContextMenuItemsAvailability$1 r0 = (androidx.compose.foundation.text.CommonContextMenuAreaKt$getContextMenuItemsAvailability$1) r0
+            int r1 = r0.label
+            r2 = -2147483648(0xffffffff80000000, float:-0.0)
+            r1 = r1 & r2
+            if (r1 == 0) goto L14
+            int r5 = r0.label
+            int r5 = r5 - r2
+            r0.label = r5
+            goto L19
+        L14:
+            androidx.compose.foundation.text.CommonContextMenuAreaKt$getContextMenuItemsAvailability$1 r0 = new androidx.compose.foundation.text.CommonContextMenuAreaKt$getContextMenuItemsAvailability$1
+            r0.<init>(r5)
+        L19:
+            java.lang.Object r5 = r0.result
+            java.lang.Object r1 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            int r2 = r0.label
+            r3 = 1
+            if (r2 == 0) goto L36
+            if (r2 != r3) goto L2e
+            java.lang.Object r4 = r0.L$0
+            androidx.compose.foundation.text.input.internal.selection.TextFieldSelectionState r4 = (androidx.compose.foundation.text.input.internal.selection.TextFieldSelectionState) r4
+            kotlin.ResultKt.throwOnFailure(r5)
+            goto L44
+        L2e:
+            java.lang.IllegalStateException r4 = new java.lang.IllegalStateException
+            java.lang.String r5 = "call to 'resume' before 'invoke' with coroutine"
+            r4.<init>(r5)
+            throw r4
+        L36:
+            kotlin.ResultKt.throwOnFailure(r5)
+            r0.L$0 = r4
+            r0.label = r3
+            java.lang.Object r5 = r4.updateClipboardEntry(r0)
+            if (r5 != r1) goto L44
+            return r1
+        L44:
+            boolean r5 = r4.canShowCopyMenuItem()
+            boolean r0 = r4.canShowPasteMenuItem()
+            boolean r1 = r4.canShowCutMenuItem()
+            boolean r2 = r4.canShowSelectAllMenuItem()
+            boolean r4 = r4.canShowAutofillMenuItem()
+            int r4 = androidx.compose.foundation.text.MenuItemsAvailability.m1617constructorimpl(r5, r0, r1, r2, r4)
+            androidx.compose.foundation.text.MenuItemsAvailability r4 = androidx.compose.foundation.text.MenuItemsAvailability.m1615boximpl(r4)
+            return r4
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.foundation.text.CommonContextMenuAreaKt.getContextMenuItemsAvailability(androidx.compose.foundation.text.input.internal.selection.TextFieldSelectionState, kotlin.coroutines.Continuation):java.lang.Object");
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0024  */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0036  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final Object getContextMenuItemsAvailability(TextFieldSelectionManager textFieldSelectionManager, Continuation<? super MenuItemsAvailability> continuation) {
-        CommonContextMenuAreaKt$getContextMenuItemsAvailability$2 commonContextMenuAreaKt$getContextMenuItemsAvailability$2;
-        int i;
-        if (continuation instanceof CommonContextMenuAreaKt$getContextMenuItemsAvailability$2) {
-            commonContextMenuAreaKt$getContextMenuItemsAvailability$2 = (CommonContextMenuAreaKt$getContextMenuItemsAvailability$2) continuation;
-            if ((commonContextMenuAreaKt$getContextMenuItemsAvailability$2.label & Integer.MIN_VALUE) != 0) {
-                commonContextMenuAreaKt$getContextMenuItemsAvailability$2.label -= Integer.MIN_VALUE;
-                Object obj = commonContextMenuAreaKt$getContextMenuItemsAvailability$2.result;
-                Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-                i = commonContextMenuAreaKt$getContextMenuItemsAvailability$2.label;
-                if (i != 0) {
-                    ResultKt.throwOnFailure(obj);
-                    commonContextMenuAreaKt$getContextMenuItemsAvailability$2.L$0 = textFieldSelectionManager;
-                    commonContextMenuAreaKt$getContextMenuItemsAvailability$2.label = 1;
-                    if (textFieldSelectionManager.updateClipboardEntry$foundation(commonContextMenuAreaKt$getContextMenuItemsAvailability$2) == coroutine_suspended) {
-                        return coroutine_suspended;
-                    }
-                } else if (i != 1) {
-                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-                } else {
-                    textFieldSelectionManager = (TextFieldSelectionManager) commonContextMenuAreaKt$getContextMenuItemsAvailability$2.L$0;
-                    ResultKt.throwOnFailure(obj);
-                }
-                return MenuItemsAvailability.m1615boximpl(MenuItemsAvailability.m1617constructorimpl(textFieldSelectionManager.canShowCopyMenuItem$foundation(), textFieldSelectionManager.canShowPasteMenuItem$foundation(), textFieldSelectionManager.canShowCutMenuItem$foundation(), textFieldSelectionManager.canShowSelectAllMenuItem$foundation(), textFieldSelectionManager.canShowAutofillMenuItem$foundation()));
-            }
-        }
-        commonContextMenuAreaKt$getContextMenuItemsAvailability$2 = new CommonContextMenuAreaKt$getContextMenuItemsAvailability$2(continuation);
-        Object obj2 = commonContextMenuAreaKt$getContextMenuItemsAvailability$2.result;
-        Object coroutine_suspended2 = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        i = commonContextMenuAreaKt$getContextMenuItemsAvailability$2.label;
-        if (i != 0) {
-        }
-        return MenuItemsAvailability.m1615boximpl(MenuItemsAvailability.m1617constructorimpl(textFieldSelectionManager.canShowCopyMenuItem$foundation(), textFieldSelectionManager.canShowPasteMenuItem$foundation(), textFieldSelectionManager.canShowCutMenuItem$foundation(), textFieldSelectionManager.canShowSelectAllMenuItem$foundation(), textFieldSelectionManager.canShowAutofillMenuItem$foundation()));
+    public static final java.lang.Object getContextMenuItemsAvailability(androidx.compose.foundation.text.selection.TextFieldSelectionManager r4, kotlin.coroutines.Continuation<? super androidx.compose.foundation.text.MenuItemsAvailability> r5) {
+        /*
+            boolean r0 = r5 instanceof androidx.compose.foundation.text.CommonContextMenuAreaKt$getContextMenuItemsAvailability$2
+            if (r0 == 0) goto L14
+            r0 = r5
+            androidx.compose.foundation.text.CommonContextMenuAreaKt$getContextMenuItemsAvailability$2 r0 = (androidx.compose.foundation.text.CommonContextMenuAreaKt$getContextMenuItemsAvailability$2) r0
+            int r1 = r0.label
+            r2 = -2147483648(0xffffffff80000000, float:-0.0)
+            r1 = r1 & r2
+            if (r1 == 0) goto L14
+            int r5 = r0.label
+            int r5 = r5 - r2
+            r0.label = r5
+            goto L19
+        L14:
+            androidx.compose.foundation.text.CommonContextMenuAreaKt$getContextMenuItemsAvailability$2 r0 = new androidx.compose.foundation.text.CommonContextMenuAreaKt$getContextMenuItemsAvailability$2
+            r0.<init>(r5)
+        L19:
+            java.lang.Object r5 = r0.result
+            java.lang.Object r1 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            int r2 = r0.label
+            r3 = 1
+            if (r2 == 0) goto L36
+            if (r2 != r3) goto L2e
+            java.lang.Object r4 = r0.L$0
+            androidx.compose.foundation.text.selection.TextFieldSelectionManager r4 = (androidx.compose.foundation.text.selection.TextFieldSelectionManager) r4
+            kotlin.ResultKt.throwOnFailure(r5)
+            goto L44
+        L2e:
+            java.lang.IllegalStateException r4 = new java.lang.IllegalStateException
+            java.lang.String r5 = "call to 'resume' before 'invoke' with coroutine"
+            r4.<init>(r5)
+            throw r4
+        L36:
+            kotlin.ResultKt.throwOnFailure(r5)
+            r0.L$0 = r4
+            r0.label = r3
+            java.lang.Object r5 = r4.updateClipboardEntry$foundation(r0)
+            if (r5 != r1) goto L44
+            return r1
+        L44:
+            boolean r5 = r4.canShowCopyMenuItem$foundation()
+            boolean r0 = r4.canShowPasteMenuItem$foundation()
+            boolean r1 = r4.canShowCutMenuItem$foundation()
+            boolean r2 = r4.canShowSelectAllMenuItem$foundation()
+            boolean r4 = r4.canShowAutofillMenuItem$foundation()
+            int r4 = androidx.compose.foundation.text.MenuItemsAvailability.m1617constructorimpl(r5, r0, r1, r2, r4)
+            androidx.compose.foundation.text.MenuItemsAvailability r4 = androidx.compose.foundation.text.MenuItemsAvailability.m1615boximpl(r4)
+            return r4
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.foundation.text.CommonContextMenuAreaKt.getContextMenuItemsAvailability(androidx.compose.foundation.text.selection.TextFieldSelectionManager, kotlin.coroutines.Continuation):java.lang.Object");
     }
 }

@@ -2,7 +2,6 @@ package com.google.common.hash;
 
 import com.google.common.base.Preconditions;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 final class FarmHashFingerprint64 extends AbstractNonStreamingHashFunction {
     static final HashFunction FARMHASH_FINGERPRINT_64 = new FarmHashFingerprint64();
     private static final long K0 = -4348849565147123417L;
@@ -19,7 +18,7 @@ final class FarmHashFingerprint64 extends AbstractNonStreamingHashFunction {
         return val ^ (val >>> 47);
     }
 
-    @Override // com.google.common.hash.HashFunction
+    @Override
     public int bits() {
         return 64;
     }
@@ -27,7 +26,7 @@ final class FarmHashFingerprint64 extends AbstractNonStreamingHashFunction {
     FarmHashFingerprint64() {
     }
 
-    @Override // com.google.common.hash.AbstractNonStreamingHashFunction, com.google.common.hash.AbstractHashFunction, com.google.common.hash.HashFunction
+    @Override
     public HashCode hashBytes(byte[] input, int off, int len) {
         Preconditions.checkPositionIndexes(off, off + len, input.length);
         return HashCode.fromLong(fingerprint(input, off, len));

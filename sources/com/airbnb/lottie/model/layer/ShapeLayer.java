@@ -15,14 +15,12 @@ import com.airbnb.lottie.utils.DropShadow;
 import com.airbnb.lottie.value.LottieValueCallback;
 import java.util.Collections;
 import java.util.List;
-/* loaded from: classes3.dex */
 public class ShapeLayer extends BaseLayer {
     private final CompositionLayer compositionLayer;
     private final ContentGroup contentGroup;
     private DropShadowKeyframeAnimation dropShadowAnimation;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ShapeLayer(LottieDrawable lottieDrawable, Layer layer, CompositionLayer compositionLayer, LottieComposition lottieComposition) {
+    ShapeLayer(LottieDrawable lottieDrawable, Layer layer, CompositionLayer compositionLayer, LottieComposition lottieComposition) {
         super(lottieDrawable, layer);
         this.compositionLayer = compositionLayer;
         ContentGroup contentGroup = new ContentGroup(lottieDrawable, this, new ShapeGroup("__container", layer.getShapes(), false), lottieComposition);
@@ -33,7 +31,7 @@ public class ShapeLayer extends BaseLayer {
         }
     }
 
-    @Override // com.airbnb.lottie.model.layer.BaseLayer
+    @Override
     void drawLayer(Canvas canvas, Matrix matrix, int i, DropShadow dropShadow) {
         DropShadowKeyframeAnimation dropShadowKeyframeAnimation = this.dropShadowAnimation;
         if (dropShadowKeyframeAnimation != null) {
@@ -42,24 +40,24 @@ public class ShapeLayer extends BaseLayer {
         this.contentGroup.draw(canvas, matrix, i, dropShadow);
     }
 
-    @Override // com.airbnb.lottie.model.layer.BaseLayer, com.airbnb.lottie.animation.content.DrawingContent
+    @Override
     public void getBounds(RectF rectF, Matrix matrix, boolean z) {
         super.getBounds(rectF, matrix, z);
         this.contentGroup.getBounds(rectF, this.boundsMatrix, z);
     }
 
-    @Override // com.airbnb.lottie.model.layer.BaseLayer
+    @Override
     public BlurEffect getBlurEffect() {
         BlurEffect blurEffect = super.getBlurEffect();
         return blurEffect != null ? blurEffect : this.compositionLayer.getBlurEffect();
     }
 
-    @Override // com.airbnb.lottie.model.layer.BaseLayer
+    @Override
     protected void resolveChildKeyPath(KeyPath keyPath, int i, List<KeyPath> list, KeyPath keyPath2) {
         this.contentGroup.resolveKeyPath(keyPath, i, list, keyPath2);
     }
 
-    @Override // com.airbnb.lottie.model.layer.BaseLayer, com.airbnb.lottie.model.KeyPathElement
+    @Override
     public <T> void addValueCallback(T t, LottieValueCallback<T> lottieValueCallback) {
         DropShadowKeyframeAnimation dropShadowKeyframeAnimation;
         DropShadowKeyframeAnimation dropShadowKeyframeAnimation2;

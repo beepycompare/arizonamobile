@@ -9,7 +9,6 @@ import androidx.constraintlayout.widget.ConstraintHelper;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.constraintlayout.widget.R;
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
-/* loaded from: classes2.dex */
 public class Layer extends ConstraintHelper {
     private static final String TAG = "Layer";
     private boolean mApplyElevationOnAttach;
@@ -88,9 +87,8 @@ public class Layer extends ConstraintHelper {
         this.mShiftY = 0.0f;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.constraintlayout.widget.ConstraintHelper
-    public void init(AttributeSet attributeSet) {
+    @Override
+    protected void init(AttributeSet attributeSet) {
         super.init(attributeSet);
         this.mUseViewMeasure = false;
         if (attributeSet != null) {
@@ -108,9 +106,8 @@ public class Layer extends ConstraintHelper {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.constraintlayout.widget.ConstraintHelper, android.view.View
-    public void onAttachedToWindow() {
+    @Override
+    protected void onAttachedToWindow() {
         super.onAttachedToWindow();
         this.mContainer = (ConstraintLayout) getParent();
         if (this.mApplyVisibilityOnAttach || this.mApplyElevationOnAttach) {
@@ -130,7 +127,7 @@ public class Layer extends ConstraintHelper {
         }
     }
 
-    @Override // androidx.constraintlayout.widget.ConstraintHelper
+    @Override
     public void updatePreDraw(ConstraintLayout constraintLayout) {
         this.mContainer = constraintLayout;
         float rotation = getRotation();
@@ -144,61 +141,61 @@ public class Layer extends ConstraintHelper {
         this.mGroupRotateAngle = rotation;
     }
 
-    @Override // android.view.View
+    @Override
     public void setRotation(float f) {
         this.mGroupRotateAngle = f;
         transform();
     }
 
-    @Override // android.view.View
+    @Override
     public void setScaleX(float f) {
         this.mScaleX = f;
         transform();
     }
 
-    @Override // android.view.View
+    @Override
     public void setScaleY(float f) {
         this.mScaleY = f;
         transform();
     }
 
-    @Override // android.view.View
+    @Override
     public void setPivotX(float f) {
         this.mRotationCenterX = f;
         transform();
     }
 
-    @Override // android.view.View
+    @Override
     public void setPivotY(float f) {
         this.mRotationCenterY = f;
         transform();
     }
 
-    @Override // android.view.View
+    @Override
     public void setTranslationX(float f) {
         this.mShiftX = f;
         transform();
     }
 
-    @Override // android.view.View
+    @Override
     public void setTranslationY(float f) {
         this.mShiftY = f;
         transform();
     }
 
-    @Override // android.view.View
+    @Override
     public void setVisibility(int i) {
         super.setVisibility(i);
         applyLayoutFeatures();
     }
 
-    @Override // android.view.View
+    @Override
     public void setElevation(float f) {
         super.setElevation(f);
         applyLayoutFeatures();
     }
 
-    @Override // androidx.constraintlayout.widget.ConstraintHelper
+    @Override
     public void updatePostLayout(ConstraintLayout constraintLayout) {
         reCacheViews();
         this.mComputedCenterX = Float.NaN;
@@ -295,9 +292,8 @@ public class Layer extends ConstraintHelper {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.constraintlayout.widget.ConstraintHelper
-    public void applyLayoutFeaturesInConstraintSet(ConstraintLayout constraintLayout) {
+    @Override
+    protected void applyLayoutFeaturesInConstraintSet(ConstraintLayout constraintLayout) {
         applyLayoutFeatures(constraintLayout);
     }
 }

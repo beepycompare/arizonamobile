@@ -10,7 +10,6 @@ import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public class StrictSubscriber<T> extends AtomicInteger implements FlowableSubscriber<T>, Subscription {
     private static final long serialVersionUID = -4945028590049415624L;
     volatile boolean done;
@@ -24,7 +23,7 @@ public class StrictSubscriber<T> extends AtomicInteger implements FlowableSubscr
         this.downstream = subscriber;
     }
 
-    @Override // org.reactivestreams.Subscription
+    @Override
     public void request(long j) {
         if (j <= 0) {
             cancel();
@@ -34,7 +33,7 @@ public class StrictSubscriber<T> extends AtomicInteger implements FlowableSubscr
         SubscriptionHelper.deferredRequest(this.upstream, this.requested, j);
     }
 
-    @Override // org.reactivestreams.Subscription
+    @Override
     public void cancel() {
         if (this.done) {
             return;
@@ -42,7 +41,7 @@ public class StrictSubscriber<T> extends AtomicInteger implements FlowableSubscr
         SubscriptionHelper.cancel(this.upstream);
     }
 
-    @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+    @Override
     public void onSubscribe(Subscription subscription) {
         if (this.once.compareAndSet(false, true)) {
             this.downstream.onSubscribe(this);
@@ -54,18 +53,18 @@ public class StrictSubscriber<T> extends AtomicInteger implements FlowableSubscr
         onError(new IllegalStateException("§2.12 violated: onSubscribe must be called at most once"));
     }
 
-    @Override // org.reactivestreams.Subscriber
+    @Override
     public void onNext(T t) {
         HalfSerializer.onNext(this.downstream, t, this, this.error);
     }
 
-    @Override // org.reactivestreams.Subscriber
+    @Override
     public void onError(Throwable th) {
         this.done = true;
         HalfSerializer.onError(this.downstream, th, this, this.error);
     }
 
-    @Override // org.reactivestreams.Subscriber
+    @Override
     public void onComplete() {
         this.done = true;
         HalfSerializer.onComplete(this.downstream, this, this.error);

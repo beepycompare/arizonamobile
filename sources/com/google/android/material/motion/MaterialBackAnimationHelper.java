@@ -7,7 +7,6 @@ import android.view.View;
 import android.view.animation.PathInterpolator;
 import androidx.activity.BackEventCompat;
 import com.google.android.material.R;
-/* loaded from: classes4.dex */
 public abstract class MaterialBackAnimationHelper<V extends View> {
     private static final int CANCEL_DURATION_DEFAULT = 100;
     private static final int HIDE_DURATION_MAX_DEFAULT = 300;
@@ -32,13 +31,11 @@ public abstract class MaterialBackAnimationHelper<V extends View> {
         return this.progressInterpolator.getInterpolation(f);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void onStartBackProgress(BackEventCompat backEventCompat) {
+    protected void onStartBackProgress(BackEventCompat backEventCompat) {
         this.backEvent = backEventCompat;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public BackEventCompat onUpdateBackProgress(BackEventCompat backEventCompat) {
+    protected BackEventCompat onUpdateBackProgress(BackEventCompat backEventCompat) {
         if (this.backEvent == null) {
             Log.w(TAG, "Must call startBackProgress() before updateBackProgress()");
         }
@@ -53,8 +50,7 @@ public abstract class MaterialBackAnimationHelper<V extends View> {
         return backEventCompat;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public BackEventCompat onCancelBackProgress() {
+    protected BackEventCompat onCancelBackProgress() {
         if (this.backEvent == null) {
             Log.w(TAG, "Must call startBackProgress() and updateBackProgress() before cancelBackProgress()");
         }

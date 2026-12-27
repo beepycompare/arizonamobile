@@ -2,15 +2,13 @@ package com.google.android.datatransport.runtime.backends;
 
 import android.content.Context;
 import com.google.android.datatransport.runtime.time.Clock;
-/* loaded from: classes4.dex */
 final class AutoValue_CreationContext extends CreationContext {
     private final Context applicationContext;
     private final String backendName;
     private final Clock monotonicClock;
     private final Clock wallClock;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public AutoValue_CreationContext(Context context, Clock clock, Clock clock2, String str) {
+    AutoValue_CreationContext(Context context, Clock clock, Clock clock2, String str) {
         if (context == null) {
             throw new NullPointerException("Null applicationContext");
         }
@@ -29,22 +27,22 @@ final class AutoValue_CreationContext extends CreationContext {
         this.backendName = str;
     }
 
-    @Override // com.google.android.datatransport.runtime.backends.CreationContext
+    @Override
     public Context getApplicationContext() {
         return this.applicationContext;
     }
 
-    @Override // com.google.android.datatransport.runtime.backends.CreationContext
+    @Override
     public Clock getWallClock() {
         return this.wallClock;
     }
 
-    @Override // com.google.android.datatransport.runtime.backends.CreationContext
+    @Override
     public Clock getMonotonicClock() {
         return this.monotonicClock;
     }
 
-    @Override // com.google.android.datatransport.runtime.backends.CreationContext
+    @Override
     public String getBackendName() {
         return this.backendName;
     }

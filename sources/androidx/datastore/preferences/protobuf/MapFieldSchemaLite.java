@@ -3,40 +3,42 @@ package androidx.datastore.preferences.protobuf;
 import androidx.datastore.preferences.protobuf.MapEntryLite;
 import java.util.Map;
 @CheckReturnValue
-/* loaded from: classes2.dex */
 final class MapFieldSchemaLite implements MapFieldSchema {
-    @Override // androidx.datastore.preferences.protobuf.MapFieldSchema
+    MapFieldSchemaLite() {
+    }
+
+    @Override
     public Map<?, ?> forMutableMapData(Object mapField) {
         return (MapFieldLite) mapField;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.MapFieldSchema
+    @Override
     public MapEntryLite.Metadata<?, ?> forMapMetadata(Object mapDefaultEntry) {
         return ((MapEntryLite) mapDefaultEntry).getMetadata();
     }
 
-    @Override // androidx.datastore.preferences.protobuf.MapFieldSchema
+    @Override
     public Map<?, ?> forMapData(Object mapField) {
         return (MapFieldLite) mapField;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.MapFieldSchema
+    @Override
     public boolean isImmutable(Object mapField) {
         return !((MapFieldLite) mapField).isMutable();
     }
 
-    @Override // androidx.datastore.preferences.protobuf.MapFieldSchema
+    @Override
     public Object toImmutable(Object mapField) {
         ((MapFieldLite) mapField).makeImmutable();
         return mapField;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.MapFieldSchema
+    @Override
     public Object newMapField(Object unused) {
         return MapFieldLite.emptyMapField().mutableCopy();
     }
 
-    @Override // androidx.datastore.preferences.protobuf.MapFieldSchema
+    @Override
     public Object mergeFrom(Object destMapField, Object srcMapField) {
         return mergeFromLite(destMapField, srcMapField);
     }
@@ -53,7 +55,7 @@ final class MapFieldSchemaLite implements MapFieldSchema {
         return mapFieldLite;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.MapFieldSchema
+    @Override
     public int getSerializedSize(int fieldNumber, Object mapField, Object mapDefaultEntry) {
         return getSerializedSizeLite(fieldNumber, mapField, mapDefaultEntry);
     }

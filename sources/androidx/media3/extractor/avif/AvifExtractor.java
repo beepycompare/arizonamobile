@@ -8,7 +8,6 @@ import androidx.media3.extractor.ExtractorOutput;
 import androidx.media3.extractor.PositionHolder;
 import androidx.media3.extractor.SingleSampleExtractor;
 import java.io.IOException;
-/* loaded from: classes3.dex */
 public final class AvifExtractor implements Extractor {
     private static final int AVIF_FILE_SIGNATURE_PART_1 = 1718909296;
     private static final int AVIF_FILE_SIGNATURE_PART_2 = 1635150182;
@@ -16,27 +15,27 @@ public final class AvifExtractor implements Extractor {
     private final ParsableByteArray scratch = new ParsableByteArray(4);
     private final SingleSampleExtractor imageExtractor = new SingleSampleExtractor(-1, -1, MimeTypes.IMAGE_AVIF);
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public void release() {
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public boolean sniff(ExtractorInput extractorInput) throws IOException {
         extractorInput.advancePeekPosition(4);
         return readAndCompareFourBytes(extractorInput, 1718909296) && readAndCompareFourBytes(extractorInput, AVIF_FILE_SIGNATURE_PART_2);
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public void init(ExtractorOutput extractorOutput) {
         this.imageExtractor.init(extractorOutput);
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public int read(ExtractorInput extractorInput, PositionHolder positionHolder) throws IOException {
         return this.imageExtractor.read(extractorInput, positionHolder);
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public void seek(long j, long j2) {
         this.imageExtractor.seek(j, j2);
     }

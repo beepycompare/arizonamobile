@@ -14,7 +14,6 @@ import com.airbnb.lottie.model.layer.BaseLayer;
 import com.airbnb.lottie.utils.MiscUtils;
 import com.airbnb.lottie.value.LottieValueCallback;
 import java.util.List;
-/* loaded from: classes3.dex */
 public class RectangleContent implements BaseKeyframeAnimation.AnimationListener, KeyPathElementContent, PathContent {
     private final BaseKeyframeAnimation<?, Float> cornerRadiusAnimation;
     private final boolean hidden;
@@ -46,12 +45,12 @@ public class RectangleContent implements BaseKeyframeAnimation.AnimationListener
         createAnimation3.addUpdateListener(this);
     }
 
-    @Override // com.airbnb.lottie.animation.content.Content
+    @Override
     public String getName() {
         return this.name;
     }
 
-    @Override // com.airbnb.lottie.animation.keyframe.BaseKeyframeAnimation.AnimationListener
+    @Override
     public void onValueChanged() {
         invalidate();
     }
@@ -61,7 +60,7 @@ public class RectangleContent implements BaseKeyframeAnimation.AnimationListener
         this.lottieDrawable.invalidateSelf();
     }
 
-    @Override // com.airbnb.lottie.animation.content.Content
+    @Override
     public void setContents(List<Content> list, List<Content> list2) {
         for (int i = 0; i < list.size(); i++) {
             Content content = list.get(i);
@@ -78,7 +77,7 @@ public class RectangleContent implements BaseKeyframeAnimation.AnimationListener
         }
     }
 
-    @Override // com.airbnb.lottie.animation.content.PathContent
+    @Override
     public Path getPath() {
         BaseKeyframeAnimation<Float, Float> baseKeyframeAnimation;
         boolean z = this.isPathValid;
@@ -136,12 +135,12 @@ public class RectangleContent implements BaseKeyframeAnimation.AnimationListener
         return this.path;
     }
 
-    @Override // com.airbnb.lottie.model.KeyPathElement
+    @Override
     public void resolveKeyPath(KeyPath keyPath, int i, List<KeyPath> list, KeyPath keyPath2) {
         MiscUtils.resolveKeyPath(keyPath, i, list, keyPath2, this);
     }
 
-    @Override // com.airbnb.lottie.model.KeyPathElement
+    @Override
     public <T> void addValueCallback(T t, LottieValueCallback<T> lottieValueCallback) {
         if (t == LottieProperty.RECTANGLE_SIZE) {
             this.sizeAnimation.setValueCallback(lottieValueCallback);

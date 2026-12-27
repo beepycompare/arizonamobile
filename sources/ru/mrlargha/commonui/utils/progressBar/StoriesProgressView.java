@@ -9,7 +9,6 @@ import java.util.ArrayList;
 import java.util.List;
 import ru.mrlargha.commonui.R;
 import ru.mrlargha.commonui.utils.progressBar.PausableProgressBar;
-/* loaded from: classes6.dex */
 public class StoriesProgressView extends LinearLayout {
     private static final String TAG = "StoriesProgressView";
     private final LinearLayout.LayoutParams PROGRESS_BAR_LAYOUT_PARAM;
@@ -22,7 +21,6 @@ public class StoriesProgressView extends LinearLayout {
     private int storiesCount;
     private StoriesListener storiesListener;
 
-    /* loaded from: classes6.dex */
     public interface StoriesListener {
         void onComplete();
 
@@ -144,13 +142,13 @@ public class StoriesProgressView extends LinearLayout {
     }
 
     private PausableProgressBar.Callback callback(final int index) {
-        return new PausableProgressBar.Callback() { // from class: ru.mrlargha.commonui.utils.progressBar.StoriesProgressView.1
-            @Override // ru.mrlargha.commonui.utils.progressBar.PausableProgressBar.Callback
+        return new PausableProgressBar.Callback() {
+            @Override
             public void onStartProgress() {
                 StoriesProgressView.this.current = index;
             }
 
-            @Override // ru.mrlargha.commonui.utils.progressBar.PausableProgressBar.Callback
+            @Override
             public void onFinishProgress() {
                 boolean z = StoriesProgressView.this.isReverseStart;
                 StoriesProgressView storiesProgressView = StoriesProgressView.this;

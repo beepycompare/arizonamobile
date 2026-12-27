@@ -7,7 +7,6 @@ import java.io.ObjectStreamClass;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
-/* loaded from: classes3.dex */
 public class ObjectInputFilterStream extends ObjectInputStream {
     static final Set<String> ALLOWED_CLASSES = new HashSet(Arrays.asList("java.lang.Boolean", "java.lang.Double", "java.lang.Enum", "java.lang.Float", "java.lang.Integer", "java.lang.Long", "java.lang.Number", "java.lang.String", "java.util.ArrayList", "java.util.HashMap", "java.util.LinkedHashMap", "java.util.LinkedList", "com.adjust.sdk.ActivityKind", "com.adjust.sdk.ActivityPackage", "com.adjust.sdk.ActivityState", "com.adjust.sdk.AdjustAttribution", "com.adjust.sdk.EventMetadata"));
 
@@ -15,7 +14,7 @@ public class ObjectInputFilterStream extends ObjectInputStream {
         super(inputStream);
     }
 
-    @Override // java.io.ObjectInputStream
+    @Override
     public Class<?> resolveClass(ObjectStreamClass objectStreamClass) {
         if (ALLOWED_CLASSES.contains(objectStreamClass.getName())) {
             return super.resolveClass(objectStreamClass);

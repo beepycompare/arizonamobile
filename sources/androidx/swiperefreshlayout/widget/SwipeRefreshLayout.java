@@ -21,7 +21,6 @@ import androidx.core.view.NestedScrollingParentHelper;
 import androidx.core.view.ViewCompat;
 import androidx.core.widget.ListViewCompat;
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
-/* loaded from: classes3.dex */
 public class SwipeRefreshLayout extends ViewGroup implements NestedScrollingParent, NestedScrollingChild {
     private static final int ALPHA_ANIMATION_DURATION = 300;
     private static final int ANIMATE_TO_START_DURATION = 200;
@@ -83,12 +82,10 @@ public class SwipeRefreshLayout extends ViewGroup implements NestedScrollingPare
     private int mTouchSlop;
     boolean mUsingCustomStart;
 
-    /* loaded from: classes3.dex */
     public interface OnChildScrollUpCallback {
         boolean canChildScrollUp(SwipeRefreshLayout swipeRefreshLayout, View view);
     }
 
-    /* loaded from: classes3.dex */
     public interface OnRefreshListener {
         void onRefresh();
     }
@@ -106,7 +103,7 @@ public class SwipeRefreshLayout extends ViewGroup implements NestedScrollingPare
         this.mCurrentTargetOffsetTop = this.mCircleView.getTop();
     }
 
-    @Override // android.view.View
+    @Override
     public void setEnabled(boolean z) {
         super.setEnabled(z);
         if (z) {
@@ -115,7 +112,7 @@ public class SwipeRefreshLayout extends ViewGroup implements NestedScrollingPare
         reset();
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         reset();
@@ -179,16 +176,16 @@ public class SwipeRefreshLayout extends ViewGroup implements NestedScrollingPare
         this.mParentOffsetInWindow = new int[2];
         this.mActivePointerId = -1;
         this.mCircleViewIndex = -1;
-        this.mRefreshListener = new Animation.AnimationListener() { // from class: androidx.swiperefreshlayout.widget.SwipeRefreshLayout.1
-            @Override // android.view.animation.Animation.AnimationListener
+        this.mRefreshListener = new Animation.AnimationListener() {
+            @Override
             public void onAnimationRepeat(Animation animation) {
             }
 
-            @Override // android.view.animation.Animation.AnimationListener
+            @Override
             public void onAnimationStart(Animation animation) {
             }
 
-            @Override // android.view.animation.Animation.AnimationListener
+            @Override
             public void onAnimationEnd(Animation animation) {
                 boolean z = SwipeRefreshLayout.this.mRefreshing;
                 SwipeRefreshLayout swipeRefreshLayout = SwipeRefreshLayout.this;
@@ -205,8 +202,8 @@ public class SwipeRefreshLayout extends ViewGroup implements NestedScrollingPare
                 swipeRefreshLayout.reset();
             }
         };
-        this.mAnimateToCorrectPosition = new Animation() { // from class: androidx.swiperefreshlayout.widget.SwipeRefreshLayout.6
-            @Override // android.view.animation.Animation
+        this.mAnimateToCorrectPosition = new Animation() {
+            @Override
             public void applyTransformation(float f, Transformation transformation) {
                 int i;
                 boolean z = SwipeRefreshLayout.this.mUsingCustomStart;
@@ -220,8 +217,8 @@ public class SwipeRefreshLayout extends ViewGroup implements NestedScrollingPare
                 SwipeRefreshLayout.this.mProgress.setArrowScale(1.0f - f);
             }
         };
-        this.mAnimateToStartPosition = new Animation() { // from class: androidx.swiperefreshlayout.widget.SwipeRefreshLayout.7
-            @Override // android.view.animation.Animation
+        this.mAnimateToStartPosition = new Animation() {
+            @Override
             public void applyTransformation(float f, Transformation transformation) {
                 SwipeRefreshLayout.this.moveToStart(f);
             }
@@ -249,7 +246,7 @@ public class SwipeRefreshLayout extends ViewGroup implements NestedScrollingPare
         obtainStyledAttributes.recycle();
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     protected int getChildDrawingOrder(int i, int i2) {
         int i3 = this.mCircleViewIndex;
         return i3 < 0 ? i2 : i2 == i + (-1) ? i3 : i2 >= i3 ? i2 + 1 : i2;
@@ -288,8 +285,8 @@ public class SwipeRefreshLayout extends ViewGroup implements NestedScrollingPare
     private void startScaleUpAnimation(Animation.AnimationListener animationListener) {
         this.mCircleView.setVisibility(0);
         this.mProgress.setAlpha(255);
-        Animation animation = new Animation() { // from class: androidx.swiperefreshlayout.widget.SwipeRefreshLayout.2
-            @Override // android.view.animation.Animation
+        Animation animation = new Animation() {
+            @Override
             public void applyTransformation(float f, Transformation transformation) {
                 SwipeRefreshLayout.this.setAnimationProgress(f);
             }
@@ -322,8 +319,8 @@ public class SwipeRefreshLayout extends ViewGroup implements NestedScrollingPare
     }
 
     void startScaleDownAnimation(Animation.AnimationListener animationListener) {
-        Animation animation = new Animation() { // from class: androidx.swiperefreshlayout.widget.SwipeRefreshLayout.3
-            @Override // android.view.animation.Animation
+        Animation animation = new Animation() {
+            @Override
             public void applyTransformation(float f, Transformation transformation) {
                 SwipeRefreshLayout.this.setAnimationProgress(1.0f - f);
             }
@@ -344,8 +341,8 @@ public class SwipeRefreshLayout extends ViewGroup implements NestedScrollingPare
     }
 
     private Animation startAlphaAnimation(final int i, final int i2) {
-        Animation animation = new Animation() { // from class: androidx.swiperefreshlayout.widget.SwipeRefreshLayout.4
-            @Override // android.view.animation.Animation
+        Animation animation = new Animation() {
+            @Override
             public void applyTransformation(float f, Transformation transformation) {
                 CircularProgressDrawable circularProgressDrawable = SwipeRefreshLayout.this.mProgress;
                 int i3 = i;
@@ -411,7 +408,7 @@ public class SwipeRefreshLayout extends ViewGroup implements NestedScrollingPare
         this.mTotalDragDistance = i;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
         int measuredWidth = getMeasuredWidth();
         int measuredHeight = getMeasuredHeight();
@@ -436,7 +433,7 @@ public class SwipeRefreshLayout extends ViewGroup implements NestedScrollingPare
         this.mCircleView.layout(i5 - i6, i7, i5 + i6, measuredHeight2 + i7);
     }
 
-    @Override // android.view.View
+    @Override
     public void onMeasure(int i, int i2) {
         super.onMeasure(i, i2);
         if (this.mTarget == null) {
@@ -477,7 +474,7 @@ public class SwipeRefreshLayout extends ViewGroup implements NestedScrollingPare
         this.mChildScrollUpCallback = onChildScrollUpCallback;
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     public boolean onInterceptTouchEvent(MotionEvent motionEvent) {
         ensureTarget();
         int actionMasked = motionEvent.getActionMasked();
@@ -522,7 +519,7 @@ public class SwipeRefreshLayout extends ViewGroup implements NestedScrollingPare
         return this.mIsBeingDragged;
     }
 
-    @Override // android.view.ViewGroup, android.view.ViewParent
+    @Override
     public void requestDisallowInterceptTouchEvent(boolean z) {
         View view = this.mTarget;
         if (view == null || ViewCompat.isNestedScrollingEnabled(view)) {
@@ -530,12 +527,12 @@ public class SwipeRefreshLayout extends ViewGroup implements NestedScrollingPare
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.ViewParent, androidx.core.view.NestedScrollingParent
+    @Override
     public boolean onStartNestedScroll(View view, View view2, int i) {
         return (!isEnabled() || this.mReturningToStart || this.mRefreshing || (i & 2) == 0) ? false : true;
     }
 
-    @Override // android.view.ViewGroup, android.view.ViewParent, androidx.core.view.NestedScrollingParent
+    @Override
     public void onNestedScrollAccepted(View view, View view2, int i) {
         this.mNestedScrollingParentHelper.onNestedScrollAccepted(view, view2, i);
         startNestedScroll(i & 2);
@@ -543,7 +540,7 @@ public class SwipeRefreshLayout extends ViewGroup implements NestedScrollingPare
         this.mNestedScrollInProgress = true;
     }
 
-    @Override // android.view.ViewGroup, android.view.ViewParent, androidx.core.view.NestedScrollingParent
+    @Override
     public void onNestedPreScroll(View view, int i, int i2, int[] iArr) {
         if (i2 > 0) {
             float f = this.mTotalUnconsumed;
@@ -569,12 +566,12 @@ public class SwipeRefreshLayout extends ViewGroup implements NestedScrollingPare
         }
     }
 
-    @Override // android.view.ViewGroup, androidx.core.view.NestedScrollingParent
+    @Override
     public int getNestedScrollAxes() {
         return this.mNestedScrollingParentHelper.getNestedScrollAxes();
     }
 
-    @Override // android.view.ViewGroup, android.view.ViewParent, androidx.core.view.NestedScrollingParent
+    @Override
     public void onStopNestedScroll(View view) {
         this.mNestedScrollingParentHelper.onStopNestedScroll(view);
         this.mNestedScrollInProgress = false;
@@ -586,7 +583,7 @@ public class SwipeRefreshLayout extends ViewGroup implements NestedScrollingPare
         stopNestedScroll();
     }
 
-    @Override // android.view.ViewGroup, android.view.ViewParent, androidx.core.view.NestedScrollingParent
+    @Override
     public void onNestedScroll(View view, int i, int i2, int i3, int i4) {
         dispatchNestedScroll(i, i2, i3, i4, this.mParentOffsetInWindow);
         int i5 = i4 + this.mParentOffsetInWindow[1];
@@ -598,57 +595,57 @@ public class SwipeRefreshLayout extends ViewGroup implements NestedScrollingPare
         moveSpinner(abs);
     }
 
-    @Override // android.view.View, androidx.core.view.NestedScrollingChild
+    @Override
     public void setNestedScrollingEnabled(boolean z) {
         this.mNestedScrollingChildHelper.setNestedScrollingEnabled(z);
     }
 
-    @Override // android.view.View, androidx.core.view.NestedScrollingChild
+    @Override
     public boolean isNestedScrollingEnabled() {
         return this.mNestedScrollingChildHelper.isNestedScrollingEnabled();
     }
 
-    @Override // android.view.View, androidx.core.view.NestedScrollingChild
+    @Override
     public boolean startNestedScroll(int i) {
         return this.mNestedScrollingChildHelper.startNestedScroll(i);
     }
 
-    @Override // android.view.View, androidx.core.view.NestedScrollingChild
+    @Override
     public void stopNestedScroll() {
         this.mNestedScrollingChildHelper.stopNestedScroll();
     }
 
-    @Override // android.view.View, androidx.core.view.NestedScrollingChild
+    @Override
     public boolean hasNestedScrollingParent() {
         return this.mNestedScrollingChildHelper.hasNestedScrollingParent();
     }
 
-    @Override // android.view.View, androidx.core.view.NestedScrollingChild
+    @Override
     public boolean dispatchNestedScroll(int i, int i2, int i3, int i4, int[] iArr) {
         return this.mNestedScrollingChildHelper.dispatchNestedScroll(i, i2, i3, i4, iArr);
     }
 
-    @Override // android.view.View, androidx.core.view.NestedScrollingChild
+    @Override
     public boolean dispatchNestedPreScroll(int i, int i2, int[] iArr, int[] iArr2) {
         return this.mNestedScrollingChildHelper.dispatchNestedPreScroll(i, i2, iArr, iArr2);
     }
 
-    @Override // android.view.ViewGroup, android.view.ViewParent, androidx.core.view.NestedScrollingParent
+    @Override
     public boolean onNestedPreFling(View view, float f, float f2) {
         return dispatchNestedPreFling(f, f2);
     }
 
-    @Override // android.view.ViewGroup, android.view.ViewParent, androidx.core.view.NestedScrollingParent
+    @Override
     public boolean onNestedFling(View view, float f, float f2, boolean z) {
         return dispatchNestedFling(f, f2, z);
     }
 
-    @Override // android.view.View, androidx.core.view.NestedScrollingChild
+    @Override
     public boolean dispatchNestedFling(float f, float f2, boolean z) {
         return this.mNestedScrollingChildHelper.dispatchNestedFling(f, f2, z);
     }
 
-    @Override // android.view.View, androidx.core.view.NestedScrollingChild
+    @Override
     public boolean dispatchNestedPreFling(float f, float f2) {
         return this.mNestedScrollingChildHelper.dispatchNestedPreFling(f, f2);
     }
@@ -709,16 +706,16 @@ public class SwipeRefreshLayout extends ViewGroup implements NestedScrollingPare
         }
         this.mRefreshing = false;
         this.mProgress.setStartEndTrim(0.0f, 0.0f);
-        animateOffsetToStartPosition(this.mCurrentTargetOffsetTop, !this.mScale ? new Animation.AnimationListener() { // from class: androidx.swiperefreshlayout.widget.SwipeRefreshLayout.5
-            @Override // android.view.animation.Animation.AnimationListener
+        animateOffsetToStartPosition(this.mCurrentTargetOffsetTop, !this.mScale ? new Animation.AnimationListener() {
+            @Override
             public void onAnimationRepeat(Animation animation) {
             }
 
-            @Override // android.view.animation.Animation.AnimationListener
+            @Override
             public void onAnimationStart(Animation animation) {
             }
 
-            @Override // android.view.animation.Animation.AnimationListener
+            @Override
             public void onAnimationEnd(Animation animation) {
                 if (SwipeRefreshLayout.this.mScale) {
                     return;
@@ -729,7 +726,7 @@ public class SwipeRefreshLayout extends ViewGroup implements NestedScrollingPare
         this.mProgress.setArrowEnabled(false);
     }
 
-    @Override // android.view.View
+    @Override
     public boolean onTouchEvent(MotionEvent motionEvent) {
         int actionMasked = motionEvent.getActionMasked();
         if (this.mReturningToStart && actionMasked == 0) {
@@ -832,8 +829,8 @@ public class SwipeRefreshLayout extends ViewGroup implements NestedScrollingPare
     private void startScaleDownReturnToStartAnimation(int i, Animation.AnimationListener animationListener) {
         this.mFrom = i;
         this.mStartingScale = this.mCircleView.getScaleX();
-        Animation animation = new Animation() { // from class: androidx.swiperefreshlayout.widget.SwipeRefreshLayout.8
-            @Override // android.view.animation.Animation
+        Animation animation = new Animation() {
+            @Override
             public void applyTransformation(float f, Transformation transformation) {
                 SwipeRefreshLayout.this.setAnimationProgress(SwipeRefreshLayout.this.mStartingScale + ((-SwipeRefreshLayout.this.mStartingScale) * f));
                 SwipeRefreshLayout.this.moveToStart(f);

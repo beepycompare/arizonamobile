@@ -9,7 +9,6 @@ import androidx.appcompat.widget.AppCompatImageView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class AnimationItemBinding implements ViewBinding {
     public final FrameLayout aiBackground;
     public final AppCompatImageView aiFavorite;
@@ -25,7 +24,7 @@ public final class AnimationItemBinding implements ViewBinding {
         this.aiTittle = aiTittle;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

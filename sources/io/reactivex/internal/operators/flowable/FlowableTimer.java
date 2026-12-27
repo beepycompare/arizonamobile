@@ -11,7 +11,6 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableTimer extends Flowable<Long> {
     final long delay;
     final Scheduler scheduler;
@@ -23,14 +22,13 @@ public final class FlowableTimer extends Flowable<Long> {
         this.scheduler = scheduler;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     public void subscribeActual(Subscriber<? super Long> subscriber) {
         TimerSubscriber timerSubscriber = new TimerSubscriber(subscriber);
         subscriber.onSubscribe(timerSubscriber);
         timerSubscriber.setResource(this.scheduler.scheduleDirect(timerSubscriber, this.delay, this.unit));
     }
 
-    /* loaded from: classes5.dex */
     static final class TimerSubscriber extends AtomicReference<Disposable> implements Subscription, Runnable {
         private static final long serialVersionUID = -2809475196591179431L;
         final Subscriber<? super Long> downstream;
@@ -40,19 +38,19 @@ public final class FlowableTimer extends Flowable<Long> {
             this.downstream = subscriber;
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             if (SubscriptionHelper.validate(j)) {
                 this.requested = true;
             }
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             DisposableHelper.dispose(this);
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             if (get() != DisposableHelper.DISPOSED) {
                 if (this.requested) {

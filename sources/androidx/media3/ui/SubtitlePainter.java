@@ -8,19 +8,13 @@ import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.Rect;
 import android.text.Layout;
-import android.text.SpannableStringBuilder;
 import android.text.StaticLayout;
 import android.text.TextPaint;
 import android.text.TextUtils;
-import android.text.style.AbsoluteSizeSpan;
-import android.text.style.BackgroundColorSpan;
-import android.text.style.ForegroundColorSpan;
 import androidx.media3.common.text.Cue;
-import androidx.media3.common.util.Log;
 import com.google.common.base.Preconditions;
 import java.util.Objects;
 import org.checkerframework.checker.nullness.qual.RequiresNonNull;
-/* loaded from: classes3.dex */
 final class SubtitlePainter {
     private static final float INNER_PADDING_RATIO = 0.125f;
     private static final String TAG = "SubtitlePainter";
@@ -131,217 +125,100 @@ final class SubtitlePainter {
         drawLayout(canvas, z);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:71:0x0199  */
-    /* JADX WARN: Removed duplicated region for block: B:72:0x019c  */
-    @RequiresNonNull({"cueText"})
+    @org.checkerframework.checker.nullness.qual.RequiresNonNull({"cueText"})
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
     private void setupTextLayout() {
-        SpannableStringBuilder spannableStringBuilder;
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        CharSequence charSequence = this.cueText;
-        if (charSequence instanceof SpannableStringBuilder) {
-            spannableStringBuilder = (SpannableStringBuilder) charSequence;
-        } else {
-            spannableStringBuilder = new SpannableStringBuilder(this.cueText);
-        }
-        SpannableStringBuilder spannableStringBuilder2 = spannableStringBuilder;
-        int i6 = this.parentRight - this.parentLeft;
-        int i7 = this.parentBottom - this.parentTop;
-        this.textPaint.setTextSize(this.defaultTextSizePx);
-        int i8 = (int) ((this.defaultTextSizePx * INNER_PADDING_RATIO) + 0.5f);
-        int i9 = i8 * 2;
-        int i10 = i6 - i9;
-        float f = this.cueSize;
-        float f2 = -3.4028235E38f;
-        if (f != -3.4028235E38f) {
-            i10 = (int) (i10 * f);
-        }
-        int i11 = i10;
-        String str = TAG;
-        if (i11 <= 0) {
-            Log.w(TAG, "Skipped drawing subtitle cue (insufficient space)");
-            return;
-        }
-        if (this.cueTextSizePx > 0.0f) {
-            spannableStringBuilder2.setSpan(new AbsoluteSizeSpan((int) this.cueTextSizePx), 0, spannableStringBuilder2.length(), 16711680);
-        }
-        SpannableStringBuilder spannableStringBuilder3 = new SpannableStringBuilder(spannableStringBuilder2);
-        if (this.edgeType == 1) {
-            ForegroundColorSpan[] foregroundColorSpanArr = (ForegroundColorSpan[]) spannableStringBuilder3.getSpans(0, spannableStringBuilder3.length(), ForegroundColorSpan.class);
-            int length = foregroundColorSpanArr.length;
-            int i12 = 0;
-            while (i12 < length) {
-                spannableStringBuilder3.removeSpan(foregroundColorSpanArr[i12]);
-                i12++;
-                f2 = f2;
-            }
-        }
-        float f3 = f2;
-        if (Color.alpha(this.backgroundColor) > 0) {
-            int i13 = this.edgeType;
-            if (i13 == 0 || i13 == 2) {
-                spannableStringBuilder2.setSpan(new BackgroundColorSpan(this.backgroundColor), 0, spannableStringBuilder2.length(), 16711680);
-            } else {
-                spannableStringBuilder3.setSpan(new BackgroundColorSpan(this.backgroundColor), 0, spannableStringBuilder3.length(), 16711680);
-            }
-        }
-        Layout.Alignment alignment = this.cueTextAlignment;
-        if (alignment == null) {
-            alignment = Layout.Alignment.ALIGN_CENTER;
-        }
-        Layout.Alignment alignment2 = alignment;
-        StaticLayout staticLayout = new StaticLayout(spannableStringBuilder2, this.textPaint, i11, alignment2, this.spacingMult, this.spacingAdd, true);
-        this.textLayout = staticLayout;
-        int height = staticLayout.getHeight();
-        int lineCount = this.textLayout.getLineCount();
-        int i14 = 0;
-        int i15 = 0;
-        while (i15 < lineCount) {
-            i14 = Math.max((int) Math.ceil(this.textLayout.getLineWidth(i15)), i14);
-            i15++;
-            str = str;
-        }
-        String str2 = str;
-        if (this.cueSize == f3 || i14 >= i11) {
-            i11 = i14;
-        }
-        int i16 = i11 + i9;
-        float f4 = this.cuePosition;
-        if (f4 != f3) {
-            int round = Math.round(i6 * f4);
-            int i17 = this.parentLeft;
-            int i18 = round + i17;
-            int i19 = this.cuePositionAnchor;
-            if (i19 == 1) {
-                i18 = ((i18 * 2) - i16) / 2;
-            } else if (i19 == 2) {
-                i18 -= i16;
-            }
-            i = Math.max(i18, i17);
-            i2 = Math.min(i16 + i, this.parentRight);
-        } else {
-            i = ((i6 - i16) / 2) + this.parentLeft;
-            i2 = i + i16;
-        }
-        int i20 = i2 - i;
-        if (i20 <= 0) {
-            Log.w(str2, "Skipped drawing subtitle cue (invalid horizontal positioning)");
-            return;
-        }
-        float f5 = this.cueLine;
-        if (f5 != f3) {
-            if (this.cueLineType == 0) {
-                i3 = Math.round(i7 * f5) + this.parentTop;
-                int i21 = this.cueLineAnchor;
-                if (i21 != 2) {
-                    if (i21 == 1) {
-                        i3 = ((i3 * 2) - height) / 2;
-                    }
-                    i4 = i3 + height;
-                    i5 = this.parentBottom;
-                    if (i4 <= i5) {
-                        i3 = i5 - height;
-                    } else {
-                        int i22 = this.parentTop;
-                        if (i3 < i22) {
-                            i3 = i22;
-                        }
-                    }
-                }
-                i3 -= height;
-                i4 = i3 + height;
-                i5 = this.parentBottom;
-                if (i4 <= i5) {
-                }
-            } else {
-                int lineBottom = this.textLayout.getLineBottom(0) - this.textLayout.getLineTop(0);
-                float f6 = this.cueLine;
-                if (f6 >= 0.0f) {
-                    i3 = Math.round(f6 * lineBottom) + this.parentTop;
-                    i4 = i3 + height;
-                    i5 = this.parentBottom;
-                    if (i4 <= i5) {
-                    }
-                } else {
-                    i3 = Math.round((f6 + 1.0f) * lineBottom) + this.parentBottom;
-                    i3 -= height;
-                    i4 = i3 + height;
-                    i5 = this.parentBottom;
-                    if (i4 <= i5) {
-                    }
-                }
-            }
-        } else {
-            i3 = (this.parentBottom - height) - ((int) (i7 * this.bottomPaddingFraction));
-        }
-        this.textLayout = new StaticLayout(spannableStringBuilder2, this.textPaint, i20, alignment2, this.spacingMult, this.spacingAdd, true);
-        this.edgeLayout = new StaticLayout(spannableStringBuilder3, this.textPaint, i20, alignment2, this.spacingMult, this.spacingAdd, true);
-        this.textLeft = i;
-        this.textTop = i3;
-        this.textPaddingX = i8;
+        /*
+            Method dump skipped, instructions count: 478
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.ui.SubtitlePainter.setupTextLayout():void");
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0056  */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x0059  */
-    @RequiresNonNull({"cueBitmap"})
+    @org.checkerframework.checker.nullness.qual.RequiresNonNull({"cueBitmap"})
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
     private void setupBitmapLayout() {
-        int round;
-        float f;
-        int i;
-        float f2;
-        Bitmap bitmap = this.cueBitmap;
-        int i2 = this.parentRight;
-        int i3 = this.parentLeft;
-        int i4 = this.parentBottom;
-        int i5 = this.parentTop;
-        float f3 = i2 - i3;
-        float f4 = i3 + (this.cuePosition * f3);
-        float f5 = i4 - i5;
-        float f6 = i5 + (this.cueLine * f5);
-        int round2 = Math.round(f3 * this.cueSize);
-        float f7 = this.cueBitmapHeight;
-        if (f7 != -3.4028235E38f) {
-            round = Math.round(f5 * f7);
-        } else {
-            round = Math.round(round2 * (bitmap.getHeight() / bitmap.getWidth()));
-        }
-        int i6 = this.cuePositionAnchor;
-        if (i6 != 2) {
-            if (i6 == 1) {
-                f = round2 / 2;
-            }
-            int round3 = Math.round(f4);
-            i = this.cueLineAnchor;
-            if (i == 2) {
-                if (i == 1) {
-                    f2 = round / 2;
-                }
-                int round4 = Math.round(f6);
-                this.bitmapRect = new Rect(round3, round4, round2 + round3, round + round4);
-            }
-            f2 = round;
-            f6 -= f2;
-            int round42 = Math.round(f6);
-            this.bitmapRect = new Rect(round3, round42, round2 + round3, round + round42);
-        }
-        f = round2;
-        f4 -= f;
-        int round32 = Math.round(f4);
-        i = this.cueLineAnchor;
-        if (i == 2) {
-        }
-        f6 -= f2;
-        int round422 = Math.round(f6);
-        this.bitmapRect = new Rect(round32, round422, round2 + round32, round + round422);
+        /*
+            r7 = this;
+            android.graphics.Bitmap r0 = r7.cueBitmap
+            int r1 = r7.parentRight
+            int r2 = r7.parentLeft
+            int r1 = r1 - r2
+            int r3 = r7.parentBottom
+            int r4 = r7.parentTop
+            int r3 = r3 - r4
+            float r2 = (float) r2
+            float r1 = (float) r1
+            float r5 = r7.cuePosition
+            float r5 = r5 * r1
+            float r2 = r2 + r5
+            float r4 = (float) r4
+            float r3 = (float) r3
+            float r5 = r7.cueLine
+            float r5 = r5 * r3
+            float r4 = r4 + r5
+            float r5 = r7.cueSize
+            float r1 = r1 * r5
+            int r1 = java.lang.Math.round(r1)
+            float r5 = r7.cueBitmapHeight
+            r6 = -8388609(0xffffffffff7fffff, float:-3.4028235E38)
+            int r6 = (r5 > r6 ? 1 : (r5 == r6 ? 0 : -1))
+            if (r6 == 0) goto L2e
+            float r3 = r3 * r5
+            int r0 = java.lang.Math.round(r3)
+            goto L3f
+        L2e:
+            float r3 = (float) r1
+            int r5 = r0.getHeight()
+            float r5 = (float) r5
+            int r0 = r0.getWidth()
+            float r0 = (float) r0
+            float r5 = r5 / r0
+            float r3 = r3 * r5
+            int r0 = java.lang.Math.round(r3)
+        L3f:
+            int r3 = r7.cuePositionAnchor
+            r5 = 1
+            r6 = 2
+            if (r3 != r6) goto L48
+            float r3 = (float) r1
+        L46:
+            float r2 = r2 - r3
+            goto L4e
+        L48:
+            if (r3 != r5) goto L4e
+            int r3 = r1 / 2
+            float r3 = (float) r3
+            goto L46
+        L4e:
+            int r2 = java.lang.Math.round(r2)
+            int r3 = r7.cueLineAnchor
+            if (r3 != r6) goto L59
+            float r3 = (float) r0
+        L57:
+            float r4 = r4 - r3
+            goto L5f
+        L59:
+            if (r3 != r5) goto L5f
+            int r3 = r0 / 2
+            float r3 = (float) r3
+            goto L57
+        L5f:
+            int r3 = java.lang.Math.round(r4)
+            android.graphics.Rect r4 = new android.graphics.Rect
+            int r1 = r1 + r2
+            int r0 = r0 + r3
+            r4.<init>(r2, r3, r1, r0)
+            r7.bitmapRect = r4
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.ui.SubtitlePainter.setupBitmapLayout():void");
     }
 
     private void drawLayout(Canvas canvas, boolean z) {

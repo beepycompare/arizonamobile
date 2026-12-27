@@ -3,8 +3,6 @@ package com.google.android.gms.common.util;
 import io.appmetrica.analytics.coreutils.internal.StringUtils;
 import java.util.HashMap;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
 public class MapUtils {
     public static void writeStringMapToJson(StringBuilder sb, HashMap<String, String> hashMap) {
         sb.append("{");

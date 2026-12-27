@@ -1,7 +1,6 @@
 package com.google.android.material.color;
 
 import androidx.appcompat.R;
-/* loaded from: classes4.dex */
 public class HarmonizedColorsOptions {
     private final int colorAttributeToHarmonizeWith;
     private final HarmonizedColorAttributes colorAttributes;
@@ -29,7 +28,6 @@ public class HarmonizedColorsOptions {
         return this.colorAttributeToHarmonizeWith;
     }
 
-    /* loaded from: classes4.dex */
     public static class Builder {
         private HarmonizedColorAttributes colorAttributes;
         private int[] colorResourceIds = new int[0];
@@ -55,8 +53,7 @@ public class HarmonizedColorsOptions {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getThemeOverlayResourceId(int i) {
+    int getThemeOverlayResourceId(int i) {
         HarmonizedColorAttributes harmonizedColorAttributes = this.colorAttributes;
         return (harmonizedColorAttributes == null || harmonizedColorAttributes.getThemeOverlay() == 0) ? i : this.colorAttributes.getThemeOverlay();
     }

@@ -8,7 +8,6 @@ import androidx.media3.extractor.text.CuesWithTiming;
 import androidx.media3.extractor.text.LegacySubtitleUtil;
 import androidx.media3.extractor.text.SubtitleParser;
 import java.util.ArrayList;
-/* loaded from: classes3.dex */
 public final class WebvttParser implements SubtitleParser {
     private static final String COMMENT_START = "NOTE";
     public static final int CUE_REPLACEMENT_BEHAVIOR = 1;
@@ -21,12 +20,12 @@ public final class WebvttParser implements SubtitleParser {
     private final ParsableByteArray parsableWebvttData = new ParsableByteArray();
     private final WebvttCssParser cssParser = new WebvttCssParser();
 
-    @Override // androidx.media3.extractor.text.SubtitleParser
+    @Override
     public int getCueReplacementBehavior() {
         return 1;
     }
 
-    @Override // androidx.media3.extractor.text.SubtitleParser
+    @Override
     public void parse(byte[] bArr, int i, int i2, SubtitleParser.OutputOptions outputOptions, Consumer<CuesWithTiming> consumer) {
         WebvttCueInfo parseCue;
         this.parsableWebvttData.reset(bArr, i2 + i);

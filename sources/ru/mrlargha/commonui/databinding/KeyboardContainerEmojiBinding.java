@@ -8,7 +8,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class KeyboardContainerEmojiBinding implements ViewBinding {
     public final RecyclerView emojiList;
     private final LinearLayout rootView;
@@ -18,7 +17,7 @@ public final class KeyboardContainerEmojiBinding implements ViewBinding {
         this.emojiList = emojiList;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

@@ -3,9 +3,8 @@ package io.appmetrica.analytics.impl;
 import android.telephony.TelephonyManager;
 import android.text.TextUtils;
 import io.appmetrica.analytics.coreapi.internal.backport.FunctionWithThrowable;
-/* loaded from: classes5.dex */
 public final class Pl implements FunctionWithThrowable {
-    @Override // io.appmetrica.analytics.coreapi.internal.backport.FunctionWithThrowable
+    @Override
     public final Object apply(Object obj) {
         String simOperator = ((TelephonyManager) obj).getSimOperator();
         String substring = !TextUtils.isEmpty(simOperator) ? simOperator.substring(3) : null;

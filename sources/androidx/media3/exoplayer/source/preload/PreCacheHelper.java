@@ -28,7 +28,6 @@ import java.io.IOException;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.Executor;
 import java.util.concurrent.ExecutorService;
-/* loaded from: classes3.dex */
 public final class PreCacheHelper {
     static final int DEFAULT_MIN_RETRY_COUNT = 5;
     private final Handler applicationHandler = Util.createHandlerForCurrentOrMainLooper();
@@ -40,7 +39,6 @@ public final class PreCacheHelper {
     private final Handler preCacheHandler;
     private final MediaSource.Factory testMediaSourceFactory;
 
-    /* loaded from: classes3.dex */
     public interface Listener {
         default void onDownloadError(MediaItem mediaItem, IOException iOException) {
         }
@@ -55,7 +53,6 @@ public final class PreCacheHelper {
         }
     }
 
-    /* loaded from: classes3.dex */
     public static final class Factory {
         private final Cache cache;
         private Listener listener;
@@ -124,17 +121,15 @@ public final class PreCacheHelper {
     }
 
     public void preCache(final long j, final long j2) {
-        this.preCacheHandler.post(new Runnable() { // from class: androidx.media3.exoplayer.source.preload.PreCacheHelper$$ExternalSyntheticLambda1
-            @Override // java.lang.Runnable
+        this.preCacheHandler.post(new Runnable() {
+            @Override
             public final void run() {
                 PreCacheHelper.this.m8969xada346dd(j, j2);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$preCache$0$androidx-media3-exoplayer-source-preload-PreCacheHelper  reason: not valid java name */
-    public /* synthetic */ void m8969xada346dd(long j, long j2) {
+    void m8969xada346dd(long j, long j2) {
         DownloadCallback downloadCallback = this.currentDownloadCallback;
         if (downloadCallback == null || !downloadCallback.isReusable(j, j2)) {
             DownloadCallback downloadCallback2 = this.currentDownloadCallback;
@@ -146,17 +141,15 @@ public final class PreCacheHelper {
     }
 
     public void stop() {
-        this.preCacheHandler.post(new Runnable() { // from class: androidx.media3.exoplayer.source.preload.PreCacheHelper$$ExternalSyntheticLambda0
-            @Override // java.lang.Runnable
+        this.preCacheHandler.post(new Runnable() {
+            @Override
             public final void run() {
                 PreCacheHelper.this.m8971x5a429201();
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$stop$1$androidx-media3-exoplayer-source-preload-PreCacheHelper  reason: not valid java name */
-    public /* synthetic */ void m8971x5a429201() {
+    void m8971x5a429201() {
         DownloadCallback downloadCallback = this.currentDownloadCallback;
         if (downloadCallback != null) {
             downloadCallback.cancel(false);
@@ -164,17 +157,15 @@ public final class PreCacheHelper {
     }
 
     public void release(final boolean z) {
-        this.preCacheHandler.post(new Runnable() { // from class: androidx.media3.exoplayer.source.preload.PreCacheHelper$$ExternalSyntheticLambda2
-            @Override // java.lang.Runnable
+        this.preCacheHandler.post(new Runnable() {
+            @Override
             public final void run() {
                 PreCacheHelper.this.m8970x4e6cbcad(z);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$release$2$androidx-media3-exoplayer-source-preload-PreCacheHelper  reason: not valid java name */
-    public /* synthetic */ void m8970x4e6cbcad(boolean z) {
+    void m8970x4e6cbcad(boolean z) {
         DownloadCallback downloadCallback = this.currentDownloadCallback;
         if (downloadCallback != null) {
             downloadCallback.cancel(z);
@@ -183,9 +174,7 @@ public final class PreCacheHelper {
         this.preCacheHandler.removeCallbacksAndMessages(null);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class ReleasableSingleThreadExecutor implements ReleasableExecutor {
+    private static final class ReleasableSingleThreadExecutor implements ReleasableExecutor {
         private final ExecutorService executor;
         private final Runnable releaseRunnable;
 
@@ -194,21 +183,19 @@ public final class PreCacheHelper {
             this.releaseRunnable = runnable;
         }
 
-        @Override // androidx.media3.exoplayer.util.ReleasableExecutor
+        @Override
         public void release() {
             execute(this.releaseRunnable);
             this.executor.shutdown();
         }
 
-        @Override // java.util.concurrent.Executor
+        @Override
         public void execute(Runnable runnable) {
             this.executor.execute(runnable);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class ReleasableExecutorSupplier implements Supplier<ReleasableExecutor> {
+    private static final class ReleasableExecutorSupplier implements Supplier<ReleasableExecutor> {
         private DownloadCallback downloadCallback;
         private int executorCount;
         private final Handler preCacheHandler;
@@ -221,28 +208,26 @@ public final class PreCacheHelper {
             this.downloadCallback = downloadCallback;
         }
 
-        @Override // com.google.common.base.Supplier
-        /* renamed from: get */
+        @Override
         public ReleasableExecutor get2() {
             synchronized (this) {
                 this.executorCount++;
             }
-            return new ReleasableSingleThreadExecutor(new Runnable() { // from class: androidx.media3.exoplayer.source.preload.PreCacheHelper$ReleasableExecutorSupplier$$ExternalSyntheticLambda1
-                @Override // java.lang.Runnable
+            return new ReleasableSingleThreadExecutor(new Runnable() {
+                @Override
                 public final void run() {
                     PreCacheHelper.ReleasableExecutorSupplier.this.onExecutorReleased();
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void onExecutorReleased() {
             synchronized (this) {
                 Preconditions.checkState(this.executorCount > 0);
                 this.executorCount--;
                 if (wereExecutorsReleased()) {
-                    this.preCacheHandler.post(new Runnable() { // from class: androidx.media3.exoplayer.source.preload.PreCacheHelper$ReleasableExecutorSupplier$$ExternalSyntheticLambda0
-                        @Override // java.lang.Runnable
+                    this.preCacheHandler.post(new Runnable() {
+                        @Override
                         public final void run() {
                             PreCacheHelper.ReleasableExecutorSupplier.this.m8980x3edeb64e();
                         }
@@ -251,9 +236,7 @@ public final class PreCacheHelper {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$onExecutorReleased$0$androidx-media3-exoplayer-source-preload-PreCacheHelper$ReleasableExecutorSupplier  reason: not valid java name */
-        public /* synthetic */ void m8980x3edeb64e() {
+        void m8980x3edeb64e() {
             Preconditions.checkState(wereExecutorsReleased());
             DownloadCallback downloadCallback = this.downloadCallback;
             if (downloadCallback != null) {
@@ -270,9 +253,7 @@ public final class PreCacheHelper {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public final class DownloadCallback implements DownloadHelper.Callback {
+    private final class DownloadCallback implements DownloadHelper.Callback {
         private final DownloadHelper downloadHelper;
         private Downloader downloader;
         private Task downloaderTask;
@@ -303,7 +284,7 @@ public final class PreCacheHelper {
             this.downloadHelper.prepare(this);
         }
 
-        @Override // androidx.media3.exoplayer.offline.DownloadHelper.Callback
+        @Override
         public void onPrepared(DownloadHelper downloadHelper, boolean z) {
             Preconditions.checkState(Looper.myLooper() == PreCacheHelper.this.preCacheHandler.getLooper());
             Preconditions.checkState(downloadHelper == this.downloadHelper);
@@ -311,8 +292,8 @@ public final class PreCacheHelper {
             DownloadRequest downloadRequest = downloadHelper.getDownloadRequest(null, this.startPositionMs, this.durationMs);
             this.downloadHelper.release();
             final MediaItem mediaItem = downloadRequest.toMediaItem(PreCacheHelper.this.mediaItem.buildUpon());
-            notifyListeners(new Consumer() { // from class: androidx.media3.exoplayer.source.preload.PreCacheHelper$DownloadCallback$$ExternalSyntheticLambda1
-                @Override // androidx.media3.common.util.Consumer
+            notifyListeners(new Consumer() {
+                @Override
                 public final void accept(Object obj) {
                     PreCacheHelper.DownloadCallback.this.m8978x2cdaea77(mediaItem, (PreCacheHelper.Listener) obj);
                 }
@@ -324,29 +305,25 @@ public final class PreCacheHelper {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$onPrepared$0$androidx-media3-exoplayer-source-preload-PreCacheHelper$DownloadCallback  reason: not valid java name */
-        public /* synthetic */ void m8978x2cdaea77(MediaItem mediaItem, Listener listener) {
+        void m8978x2cdaea77(MediaItem mediaItem, Listener listener) {
             listener.onPrepared(PreCacheHelper.this.mediaItem, mediaItem);
         }
 
-        @Override // androidx.media3.exoplayer.offline.DownloadHelper.Callback
+        @Override
         public void onPrepareError(DownloadHelper downloadHelper, final IOException iOException) {
             Preconditions.checkState(Looper.myLooper() == PreCacheHelper.this.preCacheHandler.getLooper());
             Preconditions.checkState(downloadHelper == this.downloadHelper);
             this.isPreparationOngoing = false;
             this.downloadHelper.release();
-            notifyListeners(new Consumer() { // from class: androidx.media3.exoplayer.source.preload.PreCacheHelper$DownloadCallback$$ExternalSyntheticLambda4
-                @Override // androidx.media3.common.util.Consumer
+            notifyListeners(new Consumer() {
+                @Override
                 public final void accept(Object obj) {
                     PreCacheHelper.DownloadCallback.this.m8977x987b4a12(iOException, (PreCacheHelper.Listener) obj);
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$onPrepareError$1$androidx-media3-exoplayer-source-preload-PreCacheHelper$DownloadCallback  reason: not valid java name */
-        public /* synthetic */ void m8977x987b4a12(IOException iOException, Listener listener) {
+        void m8977x987b4a12(IOException iOException, Listener listener) {
             listener.onPrepareError(PreCacheHelper.this.mediaItem, iOException);
         }
 
@@ -362,17 +339,15 @@ public final class PreCacheHelper {
         }
 
         public void onDownloadStopped(final Task task) {
-            PreCacheHelper.this.preCacheHandler.post(new Runnable() { // from class: androidx.media3.exoplayer.source.preload.PreCacheHelper$DownloadCallback$$ExternalSyntheticLambda6
-                @Override // java.lang.Runnable
+            PreCacheHelper.this.preCacheHandler.post(new Runnable() {
+                @Override
                 public final void run() {
                     PreCacheHelper.DownloadCallback.this.m8976xa2e2ff64(task);
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$onDownloadStopped$3$androidx-media3-exoplayer-source-preload-PreCacheHelper$DownloadCallback  reason: not valid java name */
-        public /* synthetic */ void m8976xa2e2ff64(Task task) {
+        void m8976xa2e2ff64(Task task) {
             if (task != this.downloaderTask) {
                 return;
             }
@@ -381,46 +356,40 @@ public final class PreCacheHelper {
             if (task.isRemove || iOException == null) {
                 return;
             }
-            notifyListeners(new Consumer() { // from class: androidx.media3.exoplayer.source.preload.PreCacheHelper$DownloadCallback$$ExternalSyntheticLambda0
-                @Override // androidx.media3.common.util.Consumer
+            notifyListeners(new Consumer() {
+                @Override
                 public final void accept(Object obj) {
                     PreCacheHelper.DownloadCallback.this.m8975x88720645(iOException, (PreCacheHelper.Listener) obj);
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$onDownloadStopped$2$androidx-media3-exoplayer-source-preload-PreCacheHelper$DownloadCallback  reason: not valid java name */
-        public /* synthetic */ void m8975x88720645(IOException iOException, Listener listener) {
+        void m8975x88720645(IOException iOException, Listener listener) {
             listener.onDownloadError(PreCacheHelper.this.mediaItem, iOException);
         }
 
         public void onDownloadProgress(final Task task) {
-            PreCacheHelper.this.preCacheHandler.post(new Runnable() { // from class: androidx.media3.exoplayer.source.preload.PreCacheHelper$DownloadCallback$$ExternalSyntheticLambda3
-                @Override // java.lang.Runnable
+            PreCacheHelper.this.preCacheHandler.post(new Runnable() {
+                @Override
                 public final void run() {
                     PreCacheHelper.DownloadCallback.this.m8974x5419627a(task);
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$onDownloadProgress$5$androidx-media3-exoplayer-source-preload-PreCacheHelper$DownloadCallback  reason: not valid java name */
-        public /* synthetic */ void m8974x5419627a(final Task task) {
+        void m8974x5419627a(final Task task) {
             if (task != this.downloaderTask) {
                 return;
             }
-            notifyListeners(new Consumer() { // from class: androidx.media3.exoplayer.source.preload.PreCacheHelper$DownloadCallback$$ExternalSyntheticLambda5
-                @Override // androidx.media3.common.util.Consumer
+            notifyListeners(new Consumer() {
+                @Override
                 public final void accept(Object obj) {
                     PreCacheHelper.DownloadCallback.this.m8973x39a8695b(task, (PreCacheHelper.Listener) obj);
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$onDownloadProgress$4$androidx-media3-exoplayer-source-preload-PreCacheHelper$DownloadCallback  reason: not valid java name */
-        public /* synthetic */ void m8973x39a8695b(Task task, Listener listener) {
+        void m8973x39a8695b(Task task, Listener listener) {
             listener.onPreCacheProgress(PreCacheHelper.this.mediaItem, task.contentLength, task.bytesDownloaded, task.percentDownloaded);
         }
 
@@ -459,17 +428,15 @@ public final class PreCacheHelper {
         }
 
         private void notifyListeners(final Consumer<Listener> consumer) {
-            PreCacheHelper.this.applicationHandler.post(new Runnable() { // from class: androidx.media3.exoplayer.source.preload.PreCacheHelper$DownloadCallback$$ExternalSyntheticLambda2
-                @Override // java.lang.Runnable
+            PreCacheHelper.this.applicationHandler.post(new Runnable() {
+                @Override
                 public final void run() {
                     PreCacheHelper.DownloadCallback.this.m8972x97097351(consumer);
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$notifyListeners$6$androidx-media3-exoplayer-source-preload-PreCacheHelper$DownloadCallback  reason: not valid java name */
-        public /* synthetic */ void m8972x97097351(Consumer consumer) {
+        void m8972x97097351(Consumer consumer) {
             synchronized (this.lock) {
                 if (this.isCanceled) {
                     return;
@@ -481,9 +448,7 @@ public final class PreCacheHelper {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static class Task extends Thread implements Downloader.ProgressListener {
+    private static class Task extends Thread implements Downloader.ProgressListener {
         private volatile long bytesDownloaded;
         private volatile long contentLength;
         private DownloadCallback downloadCallback;
@@ -512,7 +477,7 @@ public final class PreCacheHelper {
             interrupt();
         }
 
-        @Override // java.lang.Thread, java.lang.Runnable
+        @Override
         public void run() {
             try {
                 try {
@@ -553,7 +518,7 @@ public final class PreCacheHelper {
             }
         }
 
-        @Override // androidx.media3.exoplayer.offline.Downloader.ProgressListener
+        @Override
         public void onProgress(long j, long j2, float f) {
             this.contentLength = j;
             this.bytesDownloaded = j2;

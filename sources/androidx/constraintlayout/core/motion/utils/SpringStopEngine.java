@@ -2,7 +2,6 @@ package androidx.constraintlayout.core.motion.utils;
 
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
 import io.appmetrica.analytics.coreutils.internal.StringUtils;
-/* loaded from: classes2.dex */
 public class SpringStopEngine implements StopEngine {
     private static final double UNSET = Double.MAX_VALUE;
     private float mLastTime;
@@ -17,12 +16,12 @@ public class SpringStopEngine implements StopEngine {
     private boolean mInitialized = false;
     private int mBoundaryMode = 0;
 
-    @Override // androidx.constraintlayout.core.motion.utils.StopEngine
+    @Override
     public String debug(String str, float f) {
         return null;
     }
 
-    @Override // androidx.constraintlayout.core.motion.utils.StopEngine
+    @Override
     public float getVelocity() {
         return 0.0f;
     }
@@ -45,12 +44,12 @@ public class SpringStopEngine implements StopEngine {
         this.mLastTime = 0.0f;
     }
 
-    @Override // androidx.constraintlayout.core.motion.utils.StopEngine
+    @Override
     public float getVelocity(float f) {
         return this.mV;
     }
 
-    @Override // androidx.constraintlayout.core.motion.utils.StopEngine
+    @Override
     public float getInterpolation(float f) {
         compute(f - this.mLastTime);
         this.mLastTime = f;
@@ -65,7 +64,7 @@ public class SpringStopEngine implements StopEngine {
         return ((float) (((-d) * (this.mPos - this.mTargetPos)) - (this.mDamping * this.mV))) / this.mMass;
     }
 
-    @Override // androidx.constraintlayout.core.motion.utils.StopEngine
+    @Override
     public boolean isStopped() {
         double d = this.mPos - this.mTargetPos;
         double d2 = this.mStiffness;

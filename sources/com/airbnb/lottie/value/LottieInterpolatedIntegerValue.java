@@ -2,10 +2,9 @@ package com.airbnb.lottie.value;
 
 import android.view.animation.Interpolator;
 import com.airbnb.lottie.utils.MiscUtils;
-/* loaded from: classes3.dex */
 public class LottieInterpolatedIntegerValue extends LottieInterpolatedValue<Integer> {
-    @Override // com.airbnb.lottie.value.LottieInterpolatedValue, com.airbnb.lottie.value.LottieValueCallback
-    public /* bridge */ /* synthetic */ Object getValue(LottieFrameInfo lottieFrameInfo) {
+    @Override
+    public Object getValue(LottieFrameInfo lottieFrameInfo) {
         return super.getValue(lottieFrameInfo);
     }
 
@@ -17,8 +16,7 @@ public class LottieInterpolatedIntegerValue extends LottieInterpolatedValue<Inte
         super(num, num2, interpolator);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.airbnb.lottie.value.LottieInterpolatedValue
+    @Override
     public Integer interpolateValue(Integer num, Integer num2, float f) {
         return Integer.valueOf(MiscUtils.lerp(num.intValue(), num2.intValue(), f));
     }

@@ -8,7 +8,6 @@ import android.widget.TextView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class AnimationCategoryItemBinding implements ViewBinding {
     public final LinearLayout aciBackground;
     public final TextView aciTittle;
@@ -20,7 +19,7 @@ public final class AnimationCategoryItemBinding implements ViewBinding {
         this.aciTittle = aciTittle;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

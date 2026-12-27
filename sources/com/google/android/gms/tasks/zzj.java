@@ -2,10 +2,7 @@ package com.google.android.gms.tasks;
 
 import java.util.concurrent.Executor;
 import javax.annotation.Nullable;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-tasks@@18.4.0 */
-/* loaded from: classes4.dex */
-public final class zzj implements zzq {
+final class zzj implements zzq {
     private final Executor zza;
     private final Object zzb = new Object();
     @Nullable
@@ -16,7 +13,7 @@ public final class zzj implements zzq {
         this.zzc = onCompleteListener;
     }
 
-    @Override // com.google.android.gms.tasks.zzq
+    @Override
     public final void zza(Task task) {
         synchronized (this.zzb) {
             if (this.zzc == null) {
@@ -26,20 +23,18 @@ public final class zzj implements zzq {
         }
     }
 
-    @Override // com.google.android.gms.tasks.zzq
+    @Override
     public final void zzb() {
         synchronized (this.zzb) {
             this.zzc = null;
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ Object zzc() {
+    final Object zzc() {
         return this.zzb;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ OnCompleteListener zzd() {
+    final OnCompleteListener zzd() {
         return this.zzc;
     }
 }

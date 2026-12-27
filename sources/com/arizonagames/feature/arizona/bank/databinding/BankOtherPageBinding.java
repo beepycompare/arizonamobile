@@ -12,7 +12,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.arizonagames.feature.arizona.bank.R;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-/* loaded from: classes3.dex */
 public final class BankOtherPageBinding implements ViewBinding {
     public final TextView bankOtherBusinessBalanceK;
     public final TextView bankOtherBusinessBalanceKk;
@@ -126,7 +125,7 @@ public final class BankOtherPageBinding implements ViewBinding {
         this.bankOtherVipTitle = textView26;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

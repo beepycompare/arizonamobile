@@ -9,7 +9,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class DonatePurchasePageBinding implements ViewBinding {
     public final DonatePurchaseShortcutButtonBinding btnPurchasePackages;
     public final DonatePurchaseShortcutButtonBinding btnPurchasePaypass;
@@ -29,7 +28,7 @@ public final class DonatePurchasePageBinding implements ViewBinding {
         this.title = title;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

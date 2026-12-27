@@ -39,9 +39,7 @@ import ru.mrlargha.commonui.utils.ItemsInfo;
 import ru.mrlargha.commonui.utils.UtilsKt;
 import ru.mrlargha.commonui.utils.emoji.ChatEmoji;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-/* compiled from: MainInventoryViewHolder.kt */
 @Metadata(d1 = {"\u0000m\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0004\n\u0002\u0010\u000e\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002*\u0001\u0013\u0018\u0000 -2\u00020\u0001:\u0001-B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u0016\u0010\u001a\u001a\u00020\u001b2\u0006\u0010\u001c\u001a\u00020\u001d2\u0006\u0010\u001e\u001a\u00020\u001fJ\u0006\u0010 \u001a\u00020\u001bJ\u0010\u0010!\u001a\u00020\u001b2\u0006\u0010\"\u001a\u00020\u001fH\u0002J \u0010#\u001a\u00020$2\u0006\u0010%\u001a\u00020\t2\u0006\u0010&\u001a\u00020\t2\u0006\u0010'\u001a\u00020\tH\u0002J\u0018\u0010(\u001a\u00020\t2\u0006\u0010)\u001a\u00020*2\u0006\u0010+\u001a\u00020,H\u0002R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082D¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\tX\u0082D¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\tX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\f\u001a\u0004\u0018\u00010\rX\u0082\u000e¢\u0006\u0002\n\u0000R\u0011\u0010\u000e\u001a\u00020\u000f¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u0011R\u0010\u0010\u0012\u001a\u00020\u0013X\u0082\u0004¢\u0006\u0004\n\u0002\u0010\u0014R\u0010\u0010\u0015\u001a\u0004\u0018\u00010\u0016X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0017\u001a\u00020\u0018X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0019\u001a\u0004\u0018\u00010\u0016X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006."}, d2 = {"Lru/mrlargha/commonui/elements/inventory/presentation/viewHolder/MainInventoryViewHolder;", "Landroidx/recyclerview/widget/RecyclerView$ViewHolder;", "binding", "Lru/mrlargha/commonui/databinding/ItemInventoryBinding;", "params", "Lru/mrlargha/commonui/elements/inventory/presentation/adapter/MainInventoryAdapter$Params;", "<init>", "(Lru/mrlargha/commonui/databinding/ItemInventoryBinding;Lru/mrlargha/commonui/elements/inventory/presentation/adapter/MainInventoryAdapter$Params;)V", "scrollSpeed", "", "edgeHeight", "scrollDirection", "countDownTimer", "Landroid/os/CountDownTimer;", "scrollHandler", "Landroid/os/Handler;", "getScrollHandler", "()Landroid/os/Handler;", "scrollRunnable", "ru/mrlargha/commonui/elements/inventory/presentation/viewHolder/MainInventoryViewHolder$scrollRunnable$1", "Lru/mrlargha/commonui/elements/inventory/presentation/viewHolder/MainInventoryViewHolder$scrollRunnable$1;", "loadImageJob", "Lkotlinx/coroutines/Job;", "imageRequestGeneration", "", "effectLoadJob", "bind", "", "itemVal", "Lru/mrlargha/commonui/elements/inventory/domain/models/InventoryItem;", "isWalletVisible", "", "recycle", "clearAsyncResources", "clearEffects", "formatHMS", "", "hours", "minutes", "seconds", "getDragPageEdgeDirection", "view", "Landroid/view/View;", "dragEvent", "Landroid/view/DragEvent;", "Companion", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class MainInventoryViewHolder extends RecyclerView.ViewHolder {
     private static final Companion Companion = new Companion(null);
     @Deprecated
@@ -58,8 +56,6 @@ public final class MainInventoryViewHolder extends RecyclerView.ViewHolder {
     private final MainInventoryViewHolder$scrollRunnable$1 scrollRunnable;
     private final int scrollSpeed;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Type inference failed for: r2v5, types: [ru.mrlargha.commonui.elements.inventory.presentation.viewHolder.MainInventoryViewHolder$scrollRunnable$1] */
     public MainInventoryViewHolder(ItemInventoryBinding binding, MainInventoryAdapter.Params params) {
         super(binding.getRoot());
         Intrinsics.checkNotNullParameter(binding, "binding");
@@ -70,8 +66,8 @@ public final class MainInventoryViewHolder extends RecyclerView.ViewHolder {
         this.edgeHeight = 100;
         this.scrollDirection = 1;
         this.scrollHandler = new Handler(Looper.getMainLooper());
-        this.scrollRunnable = new Runnable() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.viewHolder.MainInventoryViewHolder$scrollRunnable$1
-            @Override // java.lang.Runnable
+        this.scrollRunnable = new Runnable() {
+            @Override
             public void run() {
                 MainInventoryAdapter.Params params2;
                 int i;
@@ -90,7 +86,6 @@ public final class MainInventoryViewHolder extends RecyclerView.ViewHolder {
         return this.scrollHandler;
     }
 
-    /* JADX WARN: Type inference failed for: r0v45, types: [ru.mrlargha.commonui.elements.inventory.presentation.viewHolder.MainInventoryViewHolder$bind$1$5] */
     public final void bind(final InventoryItem itemVal, final boolean z) {
         final InventoryItem inventoryItem;
         Job launch$default;
@@ -102,22 +97,22 @@ public final class MainInventoryViewHolder extends RecyclerView.ViewHolder {
         TextView tvTitleText = itemInventoryBinding.tvTitleText;
         Intrinsics.checkNotNullExpressionValue(tvTitleText, "tvTitleText");
         tvTitleText.setVisibility(0);
-        itemInventoryBinding.getRoot().setOnLongClickListener(new View.OnLongClickListener() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.viewHolder.MainInventoryViewHolder$$ExternalSyntheticLambda0
-            @Override // android.view.View.OnLongClickListener
+        itemInventoryBinding.getRoot().setOnLongClickListener(new View.OnLongClickListener() {
+            @Override
             public final boolean onLongClick(View view) {
                 boolean bind$lambda$0$0;
                 bind$lambda$0$0 = MainInventoryViewHolder.bind$lambda$0$0(InventoryItem.this, z, mainInventoryViewHolder, view);
                 return bind$lambda$0$0;
             }
         });
-        itemInventoryBinding.getRoot().setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.viewHolder.MainInventoryViewHolder$$ExternalSyntheticLambda1
-            @Override // android.view.View.OnClickListener
+        itemInventoryBinding.getRoot().setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 MainInventoryViewHolder.bind$lambda$0$1(MainInventoryViewHolder.this, itemVal, view);
             }
         });
-        itemInventoryBinding.getRoot().setOnDragListener(new View.OnDragListener() { // from class: ru.mrlargha.commonui.elements.inventory.presentation.viewHolder.MainInventoryViewHolder$$ExternalSyntheticLambda2
-            @Override // android.view.View.OnDragListener
+        itemInventoryBinding.getRoot().setOnDragListener(new View.OnDragListener() {
+            @Override
             public final boolean onDrag(View view, DragEvent dragEvent) {
                 boolean bind$lambda$0$2;
                 bind$lambda$0$2 = MainInventoryViewHolder.bind$lambda$0$2(MainInventoryViewHolder.this, view, dragEvent);
@@ -188,8 +183,8 @@ public final class MainInventoryViewHolder extends RecyclerView.ViewHolder {
                 countDownTimer.cancel();
             }
             inventoryItem = itemVal;
-            ?? r0 = new CountDownTimer(longValue) { // from class: ru.mrlargha.commonui.elements.inventory.presentation.viewHolder.MainInventoryViewHolder$bind$1$5
-                @Override // android.os.CountDownTimer
+            ?? r0 = new CountDownTimer(longValue) {
+                @Override
                 public void onTick(long j) {
                     String formatHMS;
                     CountDownTimer countDownTimer2;
@@ -211,7 +206,7 @@ public final class MainInventoryViewHolder extends RecyclerView.ViewHolder {
                     textView.setText(formatHMS);
                 }
 
-                @Override // android.os.CountDownTimer
+                @Override
                 public void onFinish() {
                     TextView tvTitleText2 = itemInventoryBinding.tvTitleText;
                     Intrinsics.checkNotNullExpressionValue(tvTitleText2, "tvTitleText");
@@ -255,7 +250,6 @@ public final class MainInventoryViewHolder extends RecyclerView.ViewHolder {
         holdBorder.setVisibility(booleanValue ? 0 : 8);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final boolean bind$lambda$0$0(InventoryItem inventoryItem, boolean z, MainInventoryViewHolder mainInventoryViewHolder, View view) {
         if (inventoryItem.getItem() == null || z) {
             return false;
@@ -266,12 +260,10 @@ public final class MainInventoryViewHolder extends RecyclerView.ViewHolder {
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void bind$lambda$0$1(MainInventoryViewHolder mainInventoryViewHolder, InventoryItem inventoryItem, View view) {
         mainInventoryViewHolder.params.getOnItemClicked().invoke(inventoryItem);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final boolean bind$lambda$0$2(MainInventoryViewHolder mainInventoryViewHolder, View view, DragEvent dragEvent) {
         switch (dragEvent.getAction()) {
             case 1:
@@ -385,7 +377,6 @@ public final class MainInventoryViewHolder extends RecyclerView.ViewHolder {
         return i < 10 ? "0" + i : String.valueOf(i);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final String formatHMS(int i, int i2, int i3) {
         String formatHMS$two = formatHMS$two(i);
         String formatHMS$two2 = formatHMS$two(i2);
@@ -412,11 +403,9 @@ public final class MainInventoryViewHolder extends RecyclerView.ViewHolder {
         return 0;
     }
 
-    /* compiled from: MainInventoryViewHolder.kt */
     @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u0007\n\u0000\b\u0082\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000¨\u0006\u0006"}, d2 = {"Lru/mrlargha/commonui/elements/inventory/presentation/viewHolder/MainInventoryViewHolder$Companion;", "", "<init>", "()V", "MAIN_INVENTORY_DRAG_EDGE_CELL_RATIO", "", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     private static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

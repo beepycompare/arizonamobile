@@ -1,6 +1,4 @@
 package com.google.android.gms.internal.measurement;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzhe extends zzadu implements zzafd {
     private static final zzhe zzl;
     private static volatile zzafj zzm;
@@ -58,43 +56,43 @@ public final class zzhe extends zzadu implements zzafd {
         return this.zzk;
     }
 
-    public final /* synthetic */ void zzk(boolean z) {
+    final void zzk(boolean z) {
         this.zzb |= 1;
         this.zze = z;
     }
 
-    public final /* synthetic */ void zzl(boolean z) {
+    final void zzl(boolean z) {
         this.zzb |= 2;
         this.zzf = z;
     }
 
-    public final /* synthetic */ void zzm(boolean z) {
+    final void zzm(boolean z) {
         this.zzb |= 4;
         this.zzg = z;
     }
 
-    public final /* synthetic */ void zzn(boolean z) {
+    final void zzn(boolean z) {
         this.zzb |= 8;
         this.zzh = z;
     }
 
-    public final /* synthetic */ void zzo(boolean z) {
+    final void zzo(boolean z) {
         this.zzb |= 16;
         this.zzi = z;
     }
 
-    public final /* synthetic */ void zzp(boolean z) {
+    final void zzp(boolean z) {
         this.zzb |= 32;
         this.zzj = z;
     }
 
-    public final /* synthetic */ void zzq(boolean z) {
+    final void zzq(boolean z) {
         this.zzb |= 64;
         this.zzk = z;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzadu
-    public final Object zzg(int i, Object obj, Object obj2) {
+    @Override
+    protected final Object zzg(int i, Object obj, Object obj2) {
         zzafj zzafjVar;
         int i2 = i - 1;
         if (i2 != 0) {

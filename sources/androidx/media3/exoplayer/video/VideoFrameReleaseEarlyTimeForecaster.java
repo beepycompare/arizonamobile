@@ -4,9 +4,7 @@ import android.util.Range;
 import androidx.media3.common.C;
 import com.google.common.base.Preconditions;
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes3.dex */
-public class VideoFrameReleaseEarlyTimeForecaster {
+class VideoFrameReleaseEarlyTimeForecaster {
     private static final float SMOOTHING_FACTOR = 0.2f;
     private double derivativeOfEarlyTime;
     private Range<Double> derivativeOfEarlyTimeRange;

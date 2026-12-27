@@ -16,9 +16,7 @@ import java.util.Arrays;
 import java.util.Iterator;
 import java.util.List;
 import java.util.NoSuchElementException;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes2.dex */
-public final class RopeByteString extends ByteString {
+final class RopeByteString extends ByteString {
     static final int[] minLengthByDepth = {1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, TypedValues.MotionType.TYPE_QUANTIZE_MOTIONSTEPS, 987, 1597, 2584, 4181, 6765, 10946, 17711, 28657, 46368, 75025, 121393, 196418, 317811, 514229, 832040, 1346269, 2178309, 3524578, 5702887, 9227465, 14930352, 24157817, 39088169, 63245986, 102334155, 165580141, 267914296, 433494437, 701408733, 1134903170, 1836311903, Integer.MAX_VALUE};
     private static final long serialVersionUID = 1;
     private final ByteString left;
@@ -36,8 +34,7 @@ public final class RopeByteString extends ByteString {
         this.treeDepth = Math.max(left.getTreeDepth(), right.getTreeDepth()) + 1;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static ByteString concatenate(ByteString left, ByteString right) {
+    static ByteString concatenate(ByteString left, ByteString right) {
         if (right.size() == 0) {
             return left;
         }
@@ -83,15 +80,14 @@ public final class RopeByteString extends ByteString {
         return iArr[depth];
     }
 
-    @Override // androidx.datastore.preferences.protobuf.ByteString
+    @Override
     public byte byteAt(int index) {
         checkIndex(index, this.totalLength);
         return internalByteAt(index);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // androidx.datastore.preferences.protobuf.ByteString
-    public byte internalByteAt(int index) {
+    @Override
+    byte internalByteAt(int index) {
         int i = this.leftLength;
         if (index < i) {
             return this.left.internalByteAt(index);
@@ -99,15 +95,14 @@ public final class RopeByteString extends ByteString {
         return this.right.internalByteAt(index - i);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.ByteString
+    @Override
     public int size() {
         return this.totalLength;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.ByteString, java.lang.Iterable
-    /* renamed from: iterator */
+    @Override
     public Iterator<Byte> iterator2() {
-        return new ByteString.AbstractByteIterator() { // from class: androidx.datastore.preferences.protobuf.RopeByteString.1
+        return new ByteString.AbstractByteIterator() {
             ByteString.ByteIterator current = nextPiece();
             final PieceIterator pieces;
 
@@ -115,7 +110,6 @@ public final class RopeByteString extends ByteString {
                 this.pieces = new PieceIterator(RopeByteString.this);
             }
 
-            /* JADX WARN: Type inference failed for: r1v4, types: [androidx.datastore.preferences.protobuf.ByteString$ByteIterator] */
             private ByteString.ByteIterator nextPiece() {
                 if (this.pieces.hasNext()) {
                     return this.pieces.next().iterator();
@@ -123,12 +117,12 @@ public final class RopeByteString extends ByteString {
                 return null;
             }
 
-            @Override // java.util.Iterator
+            @Override
             public boolean hasNext() {
                 return this.current != null;
             }
 
-            @Override // androidx.datastore.preferences.protobuf.ByteString.ByteIterator
+            @Override
             public byte nextByte() {
                 ByteString.ByteIterator byteIterator = this.current;
                 if (byteIterator == null) {
@@ -143,19 +137,17 @@ public final class RopeByteString extends ByteString {
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.datastore.preferences.protobuf.ByteString
-    public int getTreeDepth() {
+    @Override
+    protected int getTreeDepth() {
         return this.treeDepth;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.datastore.preferences.protobuf.ByteString
-    public boolean isBalanced() {
+    @Override
+    protected boolean isBalanced() {
         return this.totalLength >= minLength(this.treeDepth);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.ByteString
+    @Override
     public ByteString substring(int beginIndex, int endIndex) {
         int checkRange = checkRange(beginIndex, endIndex, this.totalLength);
         if (checkRange == 0) {
@@ -174,9 +166,8 @@ public final class RopeByteString extends ByteString {
         return new RopeByteString(this.left.substring(beginIndex), this.right.substring(0, endIndex - this.leftLength));
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.datastore.preferences.protobuf.ByteString
-    public void copyToInternal(byte[] target, int sourceOffset, int targetOffset, int numberToCopy) {
+    @Override
+    protected void copyToInternal(byte[] target, int sourceOffset, int targetOffset, int numberToCopy) {
         int i = sourceOffset + numberToCopy;
         int i2 = this.leftLength;
         if (i <= i2) {
@@ -190,18 +181,18 @@ public final class RopeByteString extends ByteString {
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.ByteString
+    @Override
     public void copyTo(ByteBuffer target) {
         this.left.copyTo(target);
         this.right.copyTo(target);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.ByteString
+    @Override
     public ByteBuffer asReadOnlyByteBuffer() {
         return ByteBuffer.wrap(toByteArray()).asReadOnlyBuffer();
     }
 
-    @Override // androidx.datastore.preferences.protobuf.ByteString
+    @Override
     public List<ByteBuffer> asReadOnlyByteBufferList() {
         ArrayList arrayList = new ArrayList();
         PieceIterator pieceIterator = new PieceIterator(this);
@@ -211,15 +202,14 @@ public final class RopeByteString extends ByteString {
         return arrayList;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.ByteString
+    @Override
     public void writeTo(OutputStream outputStream) throws IOException {
         this.left.writeTo(outputStream);
         this.right.writeTo(outputStream);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // androidx.datastore.preferences.protobuf.ByteString
-    public void writeToInternal(OutputStream out, int sourceOffset, int numberToWrite) throws IOException {
+    @Override
+    void writeToInternal(OutputStream out, int sourceOffset, int numberToWrite) throws IOException {
         int i = sourceOffset + numberToWrite;
         int i2 = this.leftLength;
         if (i <= i2) {
@@ -233,35 +223,32 @@ public final class RopeByteString extends ByteString {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // androidx.datastore.preferences.protobuf.ByteString
-    public void writeTo(ByteOutput output) throws IOException {
+    @Override
+    void writeTo(ByteOutput output) throws IOException {
         this.left.writeTo(output);
         this.right.writeTo(output);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // androidx.datastore.preferences.protobuf.ByteString
-    public void writeToReverse(ByteOutput output) throws IOException {
+    @Override
+    void writeToReverse(ByteOutput output) throws IOException {
         this.right.writeToReverse(output);
         this.left.writeToReverse(output);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.ByteString
+    @Override
     protected String toStringInternal(Charset charset) {
         return new String(toByteArray(), charset);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.ByteString
+    @Override
     public boolean isValidUtf8() {
         int partialIsValidUtf8 = this.left.partialIsValidUtf8(0, 0, this.leftLength);
         ByteString byteString = this.right;
         return byteString.partialIsValidUtf8(partialIsValidUtf8, 0, byteString.size()) == 0;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.datastore.preferences.protobuf.ByteString
-    public int partialIsValidUtf8(int state, int offset, int length) {
+    @Override
+    protected int partialIsValidUtf8(int state, int offset, int length) {
         int i = offset + length;
         int i2 = this.leftLength;
         if (i <= i2) {
@@ -274,7 +261,7 @@ public final class RopeByteString extends ByteString {
         return this.right.partialIsValidUtf8(this.left.partialIsValidUtf8(state, offset, i3), 0, length - i3);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.ByteString
+    @Override
     public boolean equals(Object other) {
         if (other == this) {
             return true;
@@ -342,9 +329,8 @@ public final class RopeByteString extends ByteString {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.datastore.preferences.protobuf.ByteString
-    public int partialHash(int h, int offset, int length) {
+    @Override
+    protected int partialHash(int h, int offset, int length) {
         int i = offset + length;
         int i2 = this.leftLength;
         if (i <= i2) {
@@ -357,26 +343,23 @@ public final class RopeByteString extends ByteString {
         return this.right.partialHash(this.left.partialHash(h, offset, i3), 0, length - i3);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.ByteString
+    @Override
     public CodedInputStream newCodedInput() {
         return CodedInputStream.newInstance((Iterable<ByteBuffer>) asReadOnlyByteBufferList(), true);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.ByteString
+    @Override
     public InputStream newInput() {
         return new RopeInputStream();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class Balancer {
+    private static class Balancer {
         private final ArrayDeque<ByteString> prefixesStack;
 
         private Balancer() {
             this.prefixesStack = new ArrayDeque<>();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public ByteString balance(ByteString left, ByteString right) {
             doBalance(left);
             doBalance(right);
@@ -427,9 +410,7 @@ public final class RopeByteString extends ByteString {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static final class PieceIterator implements Iterator<ByteString.LeafByteString> {
+    private static final class PieceIterator implements Iterator<ByteString.LeafByteString> {
         private final ArrayDeque<RopeByteString> breadCrumbs;
         private ByteString.LeafByteString next;
 
@@ -467,13 +448,12 @@ public final class RopeByteString extends ByteString {
             return leafByLeft;
         }
 
-        @Override // java.util.Iterator
+        @Override
         public boolean hasNext() {
             return this.next != null;
         }
 
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // java.util.Iterator
+        @Override
         public ByteString.LeafByteString next() {
             ByteString.LeafByteString leafByteString = this.next;
             if (leafByteString == null) {
@@ -483,7 +463,7 @@ public final class RopeByteString extends ByteString {
             return leafByteString;
         }
 
-        @Override // java.util.Iterator
+        @Override
         public void remove() {
             throw new UnsupportedOperationException();
         }
@@ -497,7 +477,6 @@ public final class RopeByteString extends ByteString {
         throw new InvalidObjectException("RopeByteStream instances are not to be serialized directly");
     }
 
-    /* loaded from: classes2.dex */
     private class RopeInputStream extends InputStream {
         private ByteString.LeafByteString currentPiece;
         private int currentPieceIndex;
@@ -506,7 +485,7 @@ public final class RopeByteString extends ByteString {
         private int mark;
         private PieceIterator pieceIterator;
 
-        @Override // java.io.InputStream
+        @Override
         public boolean markSupported() {
             return true;
         }
@@ -515,7 +494,7 @@ public final class RopeByteString extends ByteString {
             initialize();
         }
 
-        @Override // java.io.InputStream
+        @Override
         public int read(byte[] b, int offset, int length) {
             b.getClass();
             if (offset < 0 || length < 0 || length > b.length - offset) {
@@ -528,7 +507,7 @@ public final class RopeByteString extends ByteString {
             return -1;
         }
 
-        @Override // java.io.InputStream
+        @Override
         public long skip(long length) {
             if (length < 0) {
                 throw new IndexOutOfBoundsException();
@@ -557,7 +536,7 @@ public final class RopeByteString extends ByteString {
             return length - i;
         }
 
-        @Override // java.io.InputStream
+        @Override
         public int read() throws IOException {
             advanceIfCurrentPieceFullyRead();
             ByteString.LeafByteString leafByteString = this.currentPiece;
@@ -569,17 +548,17 @@ public final class RopeByteString extends ByteString {
             return leafByteString.byteAt(i) & 255;
         }
 
-        @Override // java.io.InputStream
+        @Override
         public int available() throws IOException {
             return availableInternal();
         }
 
-        @Override // java.io.InputStream
+        @Override
         public void mark(int readAheadLimit) {
             this.mark = this.currentPieceOffsetInRope + this.currentPieceIndex;
         }
 
-        @Override // java.io.InputStream
+        @Override
         public synchronized void reset() {
             initialize();
             readSkipInternal(null, 0, this.mark);

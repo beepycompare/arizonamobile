@@ -1,19 +1,16 @@
 package io.appmetrica.analytics.impl;
 
 import java.util.Map;
-/* loaded from: classes5.dex */
 public final class Fi implements Vo {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final Map f554a;
+    public final Map f553a;
 
     public Fi(Map<String, ?> map) {
-        this.f554a = map;
+        this.f553a = map;
     }
 
-    @Override // io.appmetrica.analytics.impl.Vo
+    @Override
     public final To a(String str) {
-        if (this.f554a.containsKey(str)) {
+        if (this.f553a.containsKey(str)) {
             return new To(this, false, String.format("Failed to activate AppMetrica with provided apiKey ApiKey %s has already been used by another reporter.", str));
         }
         return new To(this, true, "");

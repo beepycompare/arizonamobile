@@ -5,9 +5,7 @@ import com.google.common.base.Preconditions;
 import com.google.common.graph.ElementOrder;
 import com.google.common.graph.ImmutableValueGraph;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class ValueGraphBuilder<N, V> extends AbstractGraphBuilder<N> {
-    /* JADX WARN: Multi-variable type inference failed */
     private <N1 extends N, V1 extends V> ValueGraphBuilder<N1, V1> cast() {
         return this;
     }
@@ -59,8 +57,7 @@ public final class ValueGraphBuilder<N, V> extends AbstractGraphBuilder<N> {
         return new StandardMutableValueGraph(this);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ValueGraphBuilder<N, V> copy() {
+    ValueGraphBuilder<N, V> copy() {
         ValueGraphBuilder<N, V> valueGraphBuilder = new ValueGraphBuilder<>(this.directed);
         valueGraphBuilder.allowsSelfLoops = this.allowsSelfLoops;
         valueGraphBuilder.nodeOrder = this.nodeOrder;

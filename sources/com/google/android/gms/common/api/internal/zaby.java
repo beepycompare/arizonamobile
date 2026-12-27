@@ -12,10 +12,7 @@ import com.google.android.gms.common.internal.RootTelemetryConfiguration;
 import com.google.android.gms.common.util.ArrayUtils;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
-public final class zaby implements OnCompleteListener {
+final class zaby implements OnCompleteListener {
     private final GoogleApiManager zaa;
     private final int zab;
     private final ApiKey zac;
@@ -30,8 +27,7 @@ public final class zaby implements OnCompleteListener {
         this.zae = j2;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static zaby zaa(GoogleApiManager googleApiManager, int i, ApiKey apiKey) {
+    static zaby zaa(GoogleApiManager googleApiManager, int i, ApiKey apiKey) {
         boolean z;
         if (googleApiManager.zam()) {
             RootTelemetryConfiguration config = RootTelemetryConfigManager.getInstance().getConfig();
@@ -72,7 +68,7 @@ public final class zaby implements OnCompleteListener {
         return telemetryConfiguration;
     }
 
-    @Override // com.google.android.gms.tasks.OnCompleteListener
+    @Override
     public final void onComplete(Task task) {
         zabk zag;
         long j;

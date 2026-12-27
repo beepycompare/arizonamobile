@@ -12,7 +12,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class LayoutTintSettingsBinding implements ViewBinding {
     public final AppCompatButton btnMinus;
     public final AppCompatButton btnPlus;
@@ -42,7 +41,7 @@ public final class LayoutTintSettingsBinding implements ViewBinding {
         this.tvTitle = tvTitle;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

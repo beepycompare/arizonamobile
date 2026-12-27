@@ -15,7 +15,6 @@ import com.adjust.sdk.scheduler.SingleThreadCachedScheduler;
 import com.adjust.sdk.scheduler.ThreadExecutor;
 import com.adjust.sdk.scheduler.TimerCycle;
 import com.adjust.sdk.scheduler.TimerOnce;
-import com.google.android.gms.location.LocationRequest;
 import com.google.firebase.messaging.Constants;
 import java.io.InputStream;
 import java.util.ArrayList;
@@ -26,7 +25,6 @@ import java.util.Map;
 import java.util.Properties;
 import org.json.JSONArray;
 import org.json.JSONObject;
-/* loaded from: classes3.dex */
 public class ActivityHandler implements IActivityHandler, SystemLifecycle.SystemLifecycleCallback {
     private static final String ACTIVITY_STATE_NAME = "Activity state";
     private static final String ATTRIBUTION_NAME = "Attribution";
@@ -74,7 +72,6 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
     private final ArrayList<AdjustTimeoutCallback> cachedThirdPartySharingTimeoutCallbacks = new ArrayList<>();
     private EventMetadata eventMetadata = new EventMetadata();
 
-    /* loaded from: classes3.dex */
     public class InternalState {
         boolean enabled;
         boolean firstLaunch;
@@ -142,15 +139,14 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         this.cachedAdjustThirdPartySharingArray = null;
         this.cachedLastMeasurementConsentTrack = null;
         this.firstSessionDelayManager = new FirstSessionDelayManager(this);
-        this.executor.submit(new Runnable() { // from class: com.adjust.sdk.ActivityHandler$$ExternalSyntheticLambda51
-            @Override // java.lang.Runnable
+        this.executor.submit(new Runnable() {
+            @Override
             public final void run() {
                 ActivityHandler.this.m9302lambda$new$2$comadjustsdkActivityHandler(adjustConfig);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void backgroundTimerFiredI() {
         if (toSendI()) {
             this.packageHandler.sendFirstPackage();
@@ -453,7 +449,6 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void foregroundTimerFiredI() {
         if (!isEnabledI()) {
             stopForegroundTimerI();
@@ -467,8 +462,6 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: gdprForgetMeI */
     public void m9297lambda$gdprForgetMe$34$comadjustsdkActivityHandler() {
         if (checkActivityStateI(this.activityState) && isEnabledI()) {
             ActivityState activityState = this.activityState;
@@ -519,7 +512,6 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void gotOptOutResponseI() {
         this.activityState.isGdprForgotten = true;
         writeActivityStateI();
@@ -553,8 +545,8 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         }
         if (arrayList2 != null) {
             final String str = this.activityState.adid;
-            new Handler(this.adjustConfig.context.getMainLooper()).post(new Runnable() { // from class: com.adjust.sdk.ActivityHandler.33
-                @Override // java.lang.Runnable
+            new Handler(this.adjustConfig.context.getMainLooper()).post(new Runnable() {
+                @Override
                 public final void run() {
                     ArrayList arrayList3 = arrayList2;
                     int size = arrayList3.size();
@@ -578,8 +570,8 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         }
         if (arrayList != null) {
             final String str2 = this.activityState.adid;
-            new Handler(this.adjustConfig.context.getMainLooper()).post(new Runnable() { // from class: com.adjust.sdk.ActivityHandler.34
-                @Override // java.lang.Runnable
+            new Handler(this.adjustConfig.context.getMainLooper()).post(new Runnable() {
+                @Override
                 public final void run() {
                     ArrayList arrayList3 = arrayList;
                     int size = arrayList3.size();
@@ -630,8 +622,8 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         }
         if (arrayList2 != null) {
             final AdjustAttribution adjustAttribution = this.attribution;
-            new Handler(this.adjustConfig.context.getMainLooper()).post(new Runnable() { // from class: com.adjust.sdk.ActivityHandler.31
-                @Override // java.lang.Runnable
+            new Handler(this.adjustConfig.context.getMainLooper()).post(new Runnable() {
+                @Override
                 public final void run() {
                     ArrayList arrayList3 = arrayList2;
                     int size = arrayList3.size();
@@ -655,8 +647,8 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         }
         if (arrayList != null) {
             final AdjustAttribution adjustAttribution2 = this.attribution;
-            new Handler(this.adjustConfig.context.getMainLooper()).post(new Runnable() { // from class: com.adjust.sdk.ActivityHandler.32
-                @Override // java.lang.Runnable
+            new Handler(this.adjustConfig.context.getMainLooper()).post(new Runnable() {
+                @Override
                 public final void run() {
                     ArrayList arrayList3 = arrayList;
                     int size = arrayList3.size();
@@ -701,8 +693,8 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         }
         if (arrayList != null) {
             final AdjustThirdPartySharingResult adjustThirdPartySharingResult = this.thirdPartySharingResult;
-            new Handler(this.adjustConfig.context.getMainLooper()).post(new Runnable() { // from class: com.adjust.sdk.ActivityHandler.35
-                @Override // java.lang.Runnable
+            new Handler(this.adjustConfig.context.getMainLooper()).post(new Runnable() {
+                @Override
                 public final void run() {
                     ArrayList arrayList2 = arrayList;
                     int size = arrayList2.size();
@@ -745,8 +737,8 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         if (this.adjustConfig.onAttributionChangedListener == null) {
             return;
         }
-        handler.post(new Runnable() { // from class: com.adjust.sdk.ActivityHandler.48
-            @Override // java.lang.Runnable
+        handler.post(new Runnable() {
+            @Override
             public final void run() {
                 if (ActivityHandler.this.adjustConfig == null || ActivityHandler.this.adjustConfig.onAttributionChangedListener == null) {
                     return;
@@ -756,7 +748,6 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void launchAttributionResponseTasksI(AttributionResponseData attributionResponseData) {
         processRemoteTriggersI(attributionResponseData);
         updateAdidI(attributionResponseData.adid);
@@ -767,7 +758,6 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         prepareDeeplinkI(attributionResponseData.deeplink, handler);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void launchDeeplinkMain(Intent intent, Uri uri) {
         int size = this.adjustConfig.context.getPackageManager().queryIntentActivities(intent, 0).size();
         ILogger iLogger = this.logger;
@@ -779,15 +769,14 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         iLogger.error("Unable to open deferred deeplink (%s)", uri);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void launchEventResponseTasksI(final EventResponseData eventResponseData) {
         updateAdidI(eventResponseData.adid);
         Handler handler = new Handler(this.adjustConfig.context.getMainLooper());
         boolean z = eventResponseData.success;
         if (z && this.adjustConfig.onEventTrackingSucceededListener != null) {
             this.logger.debug("Launching success event tracking listener", new Object[0]);
-            handler.post(new Runnable() { // from class: com.adjust.sdk.ActivityHandler.43
-                @Override // java.lang.Runnable
+            handler.post(new Runnable() {
+                @Override
                 public final void run() {
                     if (ActivityHandler.this.adjustConfig == null || ActivityHandler.this.adjustConfig.onEventTrackingSucceededListener == null) {
                         return;
@@ -798,8 +787,8 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         } else if (z || this.adjustConfig.onEventTrackingFailedListener == null) {
         } else {
             this.logger.debug("Launching failed event tracking listener", new Object[0]);
-            handler.post(new Runnable() { // from class: com.adjust.sdk.ActivityHandler.44
-                @Override // java.lang.Runnable
+            handler.post(new Runnable() {
+                @Override
                 public final void run() {
                     if (ActivityHandler.this.adjustConfig == null || ActivityHandler.this.adjustConfig.onEventTrackingFailedListener == null) {
                         return;
@@ -810,7 +799,6 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void launchPurchaseVerificationResponseTasksI(final PurchaseVerificationResponseData purchaseVerificationResponseData) {
         final AdjustPurchaseVerificationResult adjustPurchaseVerificationResult;
         AdjustEvent adjustEvent;
@@ -821,8 +809,8 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         } else {
             adjustPurchaseVerificationResult = new AdjustPurchaseVerificationResult(UtilNetworking.extractJsonString(jSONObject, "verification_status"), UtilNetworking.extractJsonInt(jSONObject, "code"), UtilNetworking.extractJsonString(jSONObject, "message"));
         }
-        handler.post(new Runnable() { // from class: com.adjust.sdk.ActivityHandler.50
-            @Override // java.lang.Runnable
+        handler.post(new Runnable() {
+            @Override
             public final void run() {
                 PurchaseVerificationResponseData.this.activityPackage.getPurchaseVerificationCallback().onVerificationFinished(adjustPurchaseVerificationResult);
             }
@@ -834,7 +822,6 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         trackEventI(adjustEvent);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void launchSdkClickResponseTasksI(final SdkClickResponseData sdkClickResponseData) {
         updateAdidI(sdkClickResponseData.adid);
         Handler handler = new Handler(this.adjustConfig.context.getMainLooper());
@@ -847,8 +834,8 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         final OnDeeplinkResolvedListener onDeeplinkResolvedListener = this.cachedDeeplinkResolutionCallback;
         this.cachedDeeplinkResolutionCallback = null;
         if (onDeeplinkResolvedListener != null) {
-            handler.post(new Runnable() { // from class: com.adjust.sdk.ActivityHandler.45
-                @Override // java.lang.Runnable
+            handler.post(new Runnable() {
+                @Override
                 public final void run() {
                     OnDeeplinkResolvedListener.this.onDeeplinkResolved(sdkClickResponseData.resolvedDeeplink);
                 }
@@ -860,8 +847,8 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         boolean z = sessionResponseData.success;
         if (z && this.adjustConfig.onSessionTrackingSucceededListener != null) {
             this.logger.debug("Launching success session tracking listener", new Object[0]);
-            handler.post(new Runnable() { // from class: com.adjust.sdk.ActivityHandler.46
-                @Override // java.lang.Runnable
+            handler.post(new Runnable() {
+                @Override
                 public final void run() {
                     if (ActivityHandler.this.adjustConfig == null || ActivityHandler.this.adjustConfig.onSessionTrackingSucceededListener == null) {
                         return;
@@ -872,8 +859,8 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         } else if (z || this.adjustConfig.onSessionTrackingFailedListener == null) {
         } else {
             this.logger.debug("Launching failed session tracking listener", new Object[0]);
-            handler.post(new Runnable() { // from class: com.adjust.sdk.ActivityHandler.47
-                @Override // java.lang.Runnable
+            handler.post(new Runnable() {
+                @Override
                 public final void run() {
                     if (ActivityHandler.this.adjustConfig == null || ActivityHandler.this.adjustConfig.onSessionTrackingFailedListener == null) {
                         return;
@@ -884,7 +871,6 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void launchSessionResponseTasksI(SessionResponseData sessionResponseData) {
         this.logger.debug("Launching SessionResponse tasks", new Object[0]);
         updateAdidI(sessionResponseData.adid);
@@ -904,15 +890,14 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
     }
 
     private void launchThirdPartySharingResponseTasks(final ThirdPartySharingResponseData thirdPartySharingResponseData) {
-        this.executor.submit(new Runnable() { // from class: com.adjust.sdk.ActivityHandler.14
-            @Override // java.lang.Runnable
+        this.executor.submit(new Runnable() {
+            @Override
             public final void run() {
                 ActivityHandler.this.launchThirdPartySharingResponseTasksI(thirdPartySharingResponseData);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void launchThirdPartySharingResponseTasksI(ThirdPartySharingResponseData thirdPartySharingResponseData) {
         JSONObject optJSONObject;
         JSONObject jSONObject = thirdPartySharingResponseData.jsonResponse;
@@ -926,8 +911,8 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         if (this.adjustConfig.onThirdPartySharingSettingsChangedListener == null) {
             return;
         }
-        handler.post(new Runnable() { // from class: com.adjust.sdk.ActivityHandler.49
-            @Override // java.lang.Runnable
+        handler.post(new Runnable() {
+            @Override
             public final void run() {
                 if (ActivityHandler.this.adjustConfig == null || ActivityHandler.this.adjustConfig.onThirdPartySharingSettingsChangedListener == null) {
                     return;
@@ -970,8 +955,8 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         }
         this.logger.info("Deferred deeplink received (%s)", uri);
         final Intent createDeeplinkIntentI = createDeeplinkIntentI(uri);
-        handler.post(new Runnable() { // from class: com.adjust.sdk.ActivityHandler.52
-            @Override // java.lang.Runnable
+        handler.post(new Runnable() {
+            @Override
             public final void run() {
                 if (ActivityHandler.this.adjustConfig == null) {
                     return;
@@ -1009,8 +994,6 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: processDeeplinkI */
     public void m9307lambda$processDeeplink$12$comadjustsdkActivityHandler(AdjustDeeplink adjustDeeplink, long j) {
         if (isEnabledI() && adjustDeeplink != null) {
             if (Util.isUrlFilteredOut(adjustDeeplink.getUrl())) {
@@ -1026,8 +1009,8 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
                 final OnDeeplinkResolvedListener onDeeplinkResolvedListener = this.cachedDeeplinkResolutionCallback;
                 this.cachedDeeplinkResolutionCallback = null;
                 if (onDeeplinkResolvedListener != null) {
-                    handler.post(new Runnable() { // from class: com.adjust.sdk.ActivityHandler.53
-                        @Override // java.lang.Runnable
+                    handler.post(new Runnable() {
+                        @Override
                         public final void run() {
                             OnDeeplinkResolvedListener.this.onDeeplinkResolved(uri);
                         }
@@ -1055,7 +1038,6 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         this.cachedLastMeasurementConsentTrack = null;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void processRemoteTriggersI(ResponseData responseData) {
         JSONArray optJSONArray;
         JSONObject jSONObject = responseData.jsonResponse;
@@ -1076,8 +1058,8 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
                         this.logger.warn("Remote trigger missing or invalid payload, skipping", new Object[0]);
                     } else {
                         final AdjustRemoteTrigger adjustRemoteTrigger = new AdjustRemoteTrigger(optString, optJSONObject2);
-                        new Handler(this.adjustConfig.context.getMainLooper()).post(new Runnable() { // from class: com.adjust.sdk.ActivityHandler.51
-                            @Override // java.lang.Runnable
+                        new Handler(this.adjustConfig.context.getMainLooper()).post(new Runnable() {
+                            @Override
                             public final void run() {
                                 if (ActivityHandler.this.adjustConfig.onRemoteTriggerListener != null) {
                                     ActivityHandler.this.adjustConfig.onRemoteTriggerListener.onRemoteTrigger(adjustRemoteTrigger);
@@ -1130,15 +1112,15 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         synchronized (arrayList) {
             arrayList.add(adjustTimeoutCallback);
         }
-        TimerOnce timerOnce = new TimerOnce(new Runnable() { // from class: com.adjust.sdk.ActivityHandler.24
-            @Override // java.lang.Runnable
+        TimerOnce timerOnce = new TimerOnce(new Runnable() {
+            @Override
             public final void run() {
                 if (AdjustTimeoutCallback.this.getOnAdidReadListener() != null) {
                     synchronized (arrayList) {
                         arrayList.remove(AdjustTimeoutCallback.this);
                     }
-                    new Handler(context.getMainLooper()).post(new Runnable() { // from class: com.adjust.sdk.ActivityHandler.24.1
-                        @Override // java.lang.Runnable
+                    new Handler(context.getMainLooper()).post(new Runnable() {
+                        @Override
                         public final void run() {
                             OnAdidReadListener onAdidReadListener2 = AdjustTimeoutCallback.this.getOnAdidReadListener();
                             if (onAdidReadListener2 != null) {
@@ -1159,15 +1141,15 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         synchronized (arrayList) {
             arrayList.add(adjustTimeoutCallback);
         }
-        TimerOnce timerOnce = new TimerOnce(new Runnable() { // from class: com.adjust.sdk.ActivityHandler.25
-            @Override // java.lang.Runnable
+        TimerOnce timerOnce = new TimerOnce(new Runnable() {
+            @Override
             public final void run() {
                 if (AdjustTimeoutCallback.this.getOnAttributionReadListener() != null) {
                     synchronized (arrayList) {
                         arrayList.remove(AdjustTimeoutCallback.this);
                     }
-                    new Handler(context.getMainLooper()).post(new Runnable() { // from class: com.adjust.sdk.ActivityHandler.25.1
-                        @Override // java.lang.Runnable
+                    new Handler(context.getMainLooper()).post(new Runnable() {
+                        @Override
                         public final void run() {
                             OnAttributionReadListener onAttributionReadListener2 = AdjustTimeoutCallback.this.getOnAttributionReadListener();
                             if (onAttributionReadListener2 != null) {
@@ -1188,15 +1170,15 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         synchronized (arrayList) {
             arrayList.add(adjustTimeoutCallback);
         }
-        TimerOnce timerOnce = new TimerOnce(new Runnable() { // from class: com.adjust.sdk.ActivityHandler.26
-            @Override // java.lang.Runnable
+        TimerOnce timerOnce = new TimerOnce(new Runnable() {
+            @Override
             public final void run() {
                 if (AdjustTimeoutCallback.this.getOnThirdPartySharingSettingsReadListener() != null) {
                     synchronized (arrayList) {
                         arrayList.remove(AdjustTimeoutCallback.this);
                     }
-                    new Handler(context.getMainLooper()).post(new Runnable() { // from class: com.adjust.sdk.ActivityHandler.26.1
-                        @Override // java.lang.Runnable
+                    new Handler(context.getMainLooper()).post(new Runnable() {
+                        @Override
                         public final void run() {
                             OnThirdPartySharingSettingsReadListener onThirdPartySharingSettingsReadListener2 = AdjustTimeoutCallback.this.getOnThirdPartySharingSettingsReadListener();
                             if (onThirdPartySharingSettingsReadListener2 != null) {
@@ -1275,8 +1257,8 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
     }
 
     private void readInstallReferrerHuaweiAds() {
-        this.executor.submit(new Runnable() { // from class: com.adjust.sdk.ActivityHandler.38
-            @Override // java.lang.Runnable
+        this.executor.submit(new Runnable() {
+            @Override
             public final void run() {
                 ReferrerDetails huaweiAdsReferrer = Reflection.getHuaweiAdsReferrer(ActivityHandler.this.getContext(), ActivityHandler.this.logger);
                 if (huaweiAdsReferrer != null) {
@@ -1287,8 +1269,8 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
     }
 
     private void readInstallReferrerHuaweiAppGallery() {
-        this.executor.submit(new Runnable() { // from class: com.adjust.sdk.ActivityHandler.39
-            @Override // java.lang.Runnable
+        this.executor.submit(new Runnable() {
+            @Override
             public final void run() {
                 ReferrerDetails huaweiAppGalleryReferrer = Reflection.getHuaweiAppGalleryReferrer(ActivityHandler.this.getContext(), ActivityHandler.this.logger);
                 if (huaweiAppGalleryReferrer != null) {
@@ -1299,8 +1281,8 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
     }
 
     private void readInstallReferrerMeta() {
-        this.executor.submit(new Runnable() { // from class: com.adjust.sdk.ActivityHandler.36
-            @Override // java.lang.Runnable
+        this.executor.submit(new Runnable() {
+            @Override
             public final void run() {
                 ReferrerDetails metaReferrer = Reflection.getMetaReferrer(ActivityHandler.this.getContext(), ActivityHandler.this.adjustConfig.fbAppId, ActivityHandler.this.logger);
                 if (metaReferrer != null) {
@@ -1311,8 +1293,8 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
     }
 
     private void readInstallReferrerSamsung() {
-        this.executor.submit(new Runnable() { // from class: com.adjust.sdk.ActivityHandler.40
-            @Override // java.lang.Runnable
+        this.executor.submit(new Runnable() {
+            @Override
             public final void run() {
                 ReferrerDetails samsungReferrer = Reflection.getSamsungReferrer(ActivityHandler.this.getContext(), ActivityHandler.this.logger);
                 if (samsungReferrer != null) {
@@ -1323,8 +1305,8 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
     }
 
     private void readInstallReferrerVivo() {
-        this.executor.submit(new Runnable() { // from class: com.adjust.sdk.ActivityHandler.42
-            @Override // java.lang.Runnable
+        this.executor.submit(new Runnable() {
+            @Override
             public final void run() {
                 ReferrerDetails vivoReferrer = Reflection.getVivoReferrer(ActivityHandler.this.getContext(), ActivityHandler.this.logger);
                 if (vivoReferrer != null) {
@@ -1335,8 +1317,8 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
     }
 
     private void readInstallReferrerXiaomi() {
-        this.executor.submit(new Runnable() { // from class: com.adjust.sdk.ActivityHandler.41
-            @Override // java.lang.Runnable
+        this.executor.submit(new Runnable() {
+            @Override
             public final void run() {
                 ReferrerDetails xiaomiReferrer = Reflection.getXiaomiReferrer(ActivityHandler.this.getContext(), ActivityHandler.this.logger);
                 if (xiaomiReferrer != null) {
@@ -1347,8 +1329,8 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
     }
 
     private void readLicenseVerificationData() {
-        this.executor.submit(new Runnable() { // from class: com.adjust.sdk.ActivityHandler.37
-            @Override // java.lang.Runnable
+        this.executor.submit(new Runnable() {
+            @Override
             public final void run() {
                 LicenseData licenseRequiredData;
                 if (SharedPreferencesManager.getDefaultInstance(ActivityHandler.this.getContext()).getLicenseVerificationTracked() || (licenseRequiredData = Reflection.getLicenseRequiredData(ActivityHandler.this.getContext(), ActivityHandler.this.logger, ActivityHandler.this.deviceInfo.appInstallTime)) == null) {
@@ -1378,22 +1360,18 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         this.purchaseVerificationHandler.resumeSending();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void sendInstallReferrerI(ReferrerDetails referrerDetails, String str) {
         if (isEnabledI() && isValidReferrerDetails(referrerDetails) && !Util.isEqualReferrerDetails(referrerDetails, str, this.activityState)) {
             this.sdkClickHandler.sendSdkClick(PackageFactory.buildInstallReferrerSdkClickPackage(referrerDetails, str, this.activityState, this.adjustConfig, this.deviceInfo, this.globalParameters, this.firstSessionDelayManager, this.internalState));
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void sendLicenseVerificationDataI(LicenseData licenseData) {
         if (isEnabledI() && licenseData != null && licenseData.isValid()) {
             this.sdkClickHandler.sendSdkClick(PackageFactory.buildLicenseVerificationSdkClickPackage(licenseData, this.activityState, this.adjustConfig, this.deviceInfo, this.globalParameters, this.firstSessionDelayManager, this.internalState));
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: sendPreinstallReferrerI */
     public void m9313lambda$sendPreinstallReferrer$18$comadjustsdkActivityHandler() {
         String preinstallReferrer;
         if (!isEnabledI() || this.activityState == null || (preinstallReferrer = SharedPreferencesManager.getDefaultInstance(getContext()).getPreinstallReferrer()) == null || preinstallReferrer.isEmpty()) {
@@ -1402,22 +1380,17 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         this.sdkClickHandler.sendPreinstallPayload(preinstallReferrer, Constants.SYSTEM_INSTALLER_REFERRER);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: sendReftagReferrerI */
     public void m9315lambda$sendReftagReferrer$16$comadjustsdkActivityHandler() {
         if (isEnabledI() && this.activityState != null) {
             this.sdkClickHandler.sendReftagReferrers();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setAskingAttributionI(boolean z) {
         this.activityState.askingAttribution = z;
         writeActivityStateI();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: setEnabledI */
     public void m9318lambda$setEnabled$5$comadjustsdkActivityHandler(boolean z) {
         ActivityState activityState;
         if (hasChangedStateI(isEnabledI(), z, "Adjust already enabled", "Adjust already disabled")) {
@@ -1451,8 +1424,6 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: setOfflineModeI */
     public void m9321lambda$setOfflineMode$7$comadjustsdkActivityHandler(boolean z) {
         if (hasChangedStateI(this.internalState.isOffline(), z, "Adjust already in offline mode", "Adjust already in online mode")) {
             this.internalState.offline = z;
@@ -1611,8 +1582,6 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         return toSendI(false);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: trackAdRevenueI */
     public void m9326lambda$trackAdRevenue$40$comadjustsdkActivityHandler(AdjustAdRevenue adjustAdRevenue) {
         if (checkActivityStateI(this.activityState) && isEnabledI() && checkAdjustAdRevenue(adjustAdRevenue) && !this.activityState.isGdprForgotten) {
             PackageBuilder packageBuilder = new PackageBuilder(this.adjustConfig, this.deviceInfo, this.activityState, this.globalParameters, this.firstSessionDelayManager, System.currentTimeMillis());
@@ -1656,8 +1625,6 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         writeActivityStateI();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: trackPlayStoreSubscriptionI */
     public void m9331xcb9cd494(AdjustPlayStoreSubscription adjustPlayStoreSubscription) {
         if (checkActivityStateI(this.activityState) && isEnabledI() && !this.activityState.isGdprForgotten) {
             PackageBuilder packageBuilder = new PackageBuilder(this.adjustConfig, this.deviceInfo, this.activityState, this.globalParameters, this.firstSessionDelayManager, System.currentTimeMillis());
@@ -1720,8 +1687,8 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
             }
         }
         if (arrayList2 != null) {
-            new Handler(this.adjustConfig.context.getMainLooper()).post(new Runnable() { // from class: com.adjust.sdk.ActivityHandler.1
-                @Override // java.lang.Runnable
+            new Handler(this.adjustConfig.context.getMainLooper()).post(new Runnable() {
+                @Override
                 public final void run() {
                     ArrayList arrayList3 = arrayList2;
                     int size = arrayList3.size();
@@ -1744,8 +1711,8 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
             }
         }
         if (arrayList != null) {
-            new Handler(this.adjustConfig.context.getMainLooper()).post(new Runnable() { // from class: com.adjust.sdk.ActivityHandler.2
-                @Override // java.lang.Runnable
+            new Handler(this.adjustConfig.context.getMainLooper()).post(new Runnable() {
+                @Override
                 public final void run() {
                     ArrayList arrayList3 = arrayList;
                     int size = arrayList3.size();
@@ -1818,8 +1785,8 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         }
         if (arrayList != null) {
             final AdjustThirdPartySharingResult adjustThirdPartySharingResult2 = this.thirdPartySharingResult;
-            new Handler(this.adjustConfig.context.getMainLooper()).post(new Runnable() { // from class: com.adjust.sdk.ActivityHandler.5
-                @Override // java.lang.Runnable
+            new Handler(this.adjustConfig.context.getMainLooper()).post(new Runnable() {
+                @Override
                 public final void run() {
                     ArrayList arrayList2 = arrayList;
                     int size = arrayList2.size();
@@ -1846,8 +1813,6 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         return z;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: verifyAndTrackPlayStorePurchaseI */
     public void m9334x261e5b58(AdjustEvent adjustEvent, OnPurchaseVerificationFinishedListener onPurchaseVerificationFinishedListener) {
         if (onPurchaseVerificationFinishedListener == null) {
             this.logger.warn("Purchase verification aborted because verification callback is null", new Object[0]);
@@ -1878,8 +1843,6 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: verifyPlayStorePurchaseI */
     public void m9336lambda$verifyPlayStorePurchase$44$comadjustsdkActivityHandler(AdjustPlayStorePurchase adjustPlayStorePurchase, OnPurchaseVerificationFinishedListener onPurchaseVerificationFinishedListener) {
         if (onPurchaseVerificationFinishedListener == null) {
             this.logger.warn("Purchase verification aborted because verification callback is null", new Object[0]);
@@ -1897,7 +1860,7 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
             this.logger.warn("Purchase verification aborted because user is GDPR forgotten", new Object[0]);
         } else if (adjustPlayStorePurchase == null) {
             this.logger.warn("Purchase verification aborted because purchase instance is null", new Object[0]);
-            onPurchaseVerificationFinishedListener.onVerificationFinished(new AdjustPurchaseVerificationResult("not_verified", LocationRequest.PRIORITY_NO_POWER, "Purchase verification aborted because purchase instance is null"));
+            onPurchaseVerificationFinishedListener.onVerificationFinished(new AdjustPurchaseVerificationResult("not_verified", 105, "Purchase verification aborted because purchase instance is null"));
         } else {
             PackageBuilder packageBuilder = new PackageBuilder(this.adjustConfig, this.deviceInfo, this.activityState, this.globalParameters, this.firstSessionDelayManager, System.currentTimeMillis());
             packageBuilder.internalState = this.internalState;
@@ -1961,10 +1924,10 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         }
     }
 
-    @Override // com.adjust.sdk.IActivityHandler
+    @Override
     public void addGlobalCallbackParameter(final String str, final String str2) {
-        this.executor.submit(new Runnable() { // from class: com.adjust.sdk.ActivityHandler$$ExternalSyntheticLambda48
-            @Override // java.lang.Runnable
+        this.executor.submit(new Runnable() {
+            @Override
             public final void run() {
                 ActivityHandler.this.m9294x17863ad4(str, str2);
             }
@@ -1990,10 +1953,10 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         }
     }
 
-    @Override // com.adjust.sdk.IActivityHandler
+    @Override
     public void addGlobalPartnerParameter(final String str, final String str2) {
-        this.executor.submit(new Runnable() { // from class: com.adjust.sdk.ActivityHandler$$ExternalSyntheticLambda29
-            @Override // java.lang.Runnable
+        this.executor.submit(new Runnable() {
+            @Override
             public final void run() {
                 ActivityHandler.this.m9295x4b984c1d(str, str2);
             }
@@ -2020,25 +1983,25 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
     }
 
     public void backgroundTimerFired() {
-        this.executor.submit(new Runnable() { // from class: com.adjust.sdk.ActivityHandler.18
-            @Override // java.lang.Runnable
+        this.executor.submit(new Runnable() {
+            @Override
             public final void run() {
                 ActivityHandler.this.backgroundTimerFiredI();
             }
         });
     }
 
-    @Override // com.adjust.sdk.IActivityHandler
+    @Override
     public void endFirstSessionDelay() {
-        this.executor.submit(new Runnable() { // from class: com.adjust.sdk.ActivityHandler$$ExternalSyntheticLambda13
-            @Override // java.lang.Runnable
+        this.executor.submit(new Runnable() {
+            @Override
             public final void run() {
                 ActivityHandler.this.m9296lambda$endFirstSessionDelay$48$comadjustsdkActivityHandler();
             }
         });
     }
 
-    @Override // com.adjust.sdk.IActivityHandler
+    @Override
     public void finishedTrackingActivity(ResponseData responseData) {
         processRemoteTriggers(responseData);
         if (responseData instanceof SessionResponseData) {
@@ -2061,35 +2024,35 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
     }
 
     public void foregroundTimerFired() {
-        this.executor.submit(new Runnable() { // from class: com.adjust.sdk.ActivityHandler.17
-            @Override // java.lang.Runnable
+        this.executor.submit(new Runnable() {
+            @Override
             public final void run() {
                 ActivityHandler.this.foregroundTimerFiredI();
             }
         });
     }
 
-    @Override // com.adjust.sdk.IActivityHandler
+    @Override
     public void gdprForgetMe() {
-        this.executor.submit(new Runnable() { // from class: com.adjust.sdk.ActivityHandler$$ExternalSyntheticLambda37
-            @Override // java.lang.Runnable
+        this.executor.submit(new Runnable() {
+            @Override
             public final void run() {
                 ActivityHandler.this.m9298lambda$gdprForgetMe$35$comadjustsdkActivityHandler();
             }
         });
     }
 
-    @Override // com.adjust.sdk.IActivityHandler
+    @Override
     public ActivityState getActivityState() {
         return this.activityState;
     }
 
-    @Override // com.adjust.sdk.IActivityHandler
+    @Override
     public void getAdid(final OnAdidReadListener onAdidReadListener) {
         ActivityState activityState = this.activityState;
         if (activityState != null && activityState.adid != null) {
-            new Handler(this.adjustConfig.context.getMainLooper()).post(new Runnable() { // from class: com.adjust.sdk.ActivityHandler.19
-                @Override // java.lang.Runnable
+            new Handler(this.adjustConfig.context.getMainLooper()).post(new Runnable() {
+                @Override
                 public final void run() {
                     onAdidReadListener.onAdidRead(ActivityHandler.this.activityState.adid);
                 }
@@ -2104,12 +2067,12 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         }
     }
 
-    @Override // com.adjust.sdk.IActivityHandler
+    @Override
     public void getAdidWithTimeout(long j, final OnAdidReadListener onAdidReadListener) {
         ActivityState activityState = this.activityState;
         if (activityState != null && activityState.adid != null) {
-            new Handler(this.adjustConfig.context.getMainLooper()).post(new Runnable() { // from class: com.adjust.sdk.ActivityHandler.20
-                @Override // java.lang.Runnable
+            new Handler(this.adjustConfig.context.getMainLooper()).post(new Runnable() {
+                @Override
                 public final void run() {
                     onAdidReadListener.onAdidRead(ActivityHandler.this.activityState.adid);
                 }
@@ -2122,16 +2085,16 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         queueGetAdidWithTimeout(j, onAdidReadListener, this.cachedAdidReadTimeoutCallbacks, getContext());
     }
 
-    @Override // com.adjust.sdk.IActivityHandler
+    @Override
     public AdjustConfig getAdjustConfig() {
         return this.adjustConfig;
     }
 
-    @Override // com.adjust.sdk.IActivityHandler
+    @Override
     public void getAttribution(final OnAttributionReadListener onAttributionReadListener) {
         if (this.attribution != null) {
-            new Handler(this.adjustConfig.context.getMainLooper()).post(new Runnable() { // from class: com.adjust.sdk.ActivityHandler.21
-                @Override // java.lang.Runnable
+            new Handler(this.adjustConfig.context.getMainLooper()).post(new Runnable() {
+                @Override
                 public final void run() {
                     onAttributionReadListener.onAttributionRead(ActivityHandler.this.attribution);
                 }
@@ -2143,11 +2106,11 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         }
     }
 
-    @Override // com.adjust.sdk.IActivityHandler
+    @Override
     public void getAttributionWithTimeout(long j, final OnAttributionReadListener onAttributionReadListener) {
         if (this.attribution != null) {
-            new Handler(this.adjustConfig.context.getMainLooper()).post(new Runnable() { // from class: com.adjust.sdk.ActivityHandler.22
-                @Override // java.lang.Runnable
+            new Handler(this.adjustConfig.context.getMainLooper()).post(new Runnable() {
+                @Override
                 public final void run() {
                     onAttributionReadListener.onAttributionRead(ActivityHandler.this.attribution);
                 }
@@ -2157,36 +2120,36 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         }
     }
 
-    @Override // com.adjust.sdk.IActivityHandler
+    @Override
     public Context getContext() {
         return this.adjustConfig.context;
     }
 
-    @Override // com.adjust.sdk.IActivityHandler
+    @Override
     public DeviceInfo getDeviceInfo() {
         return this.deviceInfo;
     }
 
-    @Override // com.adjust.sdk.IActivityHandler
+    @Override
     public FirstSessionDelayManager getFirstSessionDelayManager() {
         return this.firstSessionDelayManager;
     }
 
-    @Override // com.adjust.sdk.IActivityHandler
+    @Override
     public GlobalParameters getGlobalParameters() {
         return this.globalParameters;
     }
 
-    @Override // com.adjust.sdk.IActivityHandler
+    @Override
     public InternalState getInternalState() {
         return this.internalState;
     }
 
-    @Override // com.adjust.sdk.IActivityHandler
+    @Override
     public void getThirdPartySharingSettingsWithTimeout(long j, final OnThirdPartySharingSettingsReadListener onThirdPartySharingSettingsReadListener) {
         if (this.thirdPartySharingResult != null) {
-            new Handler(this.adjustConfig.context.getMainLooper()).post(new Runnable() { // from class: com.adjust.sdk.ActivityHandler.23
-                @Override // java.lang.Runnable
+            new Handler(this.adjustConfig.context.getMainLooper()).post(new Runnable() {
+                @Override
                 public final void run() {
                     onThirdPartySharingSettingsReadListener.onThirdPartySharingSettingsRead(ActivityHandler.this.thirdPartySharingResult);
                 }
@@ -2196,17 +2159,17 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         }
     }
 
-    @Override // com.adjust.sdk.IActivityHandler
+    @Override
     public void gotOptOutResponse() {
-        this.executor.submit(new Runnable() { // from class: com.adjust.sdk.ActivityHandler.16
-            @Override // java.lang.Runnable
+        this.executor.submit(new Runnable() {
+            @Override
             public final void run() {
                 ActivityHandler.this.gotOptOutResponseI();
             }
         });
     }
 
-    @Override // com.adjust.sdk.IActivityHandler
+    @Override
     public void init(AdjustConfig adjustConfig) {
         this.adjustConfig = adjustConfig;
     }
@@ -2227,8 +2190,8 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         }
         AdjustConfig adjustConfig = this.adjustConfig;
         if (adjustConfig.startEnabled != null) {
-            adjustConfig.preLaunchActions.preLaunchActionsArray.add(new IRunActivityHandler() { // from class: com.adjust.sdk.ActivityHandler.27
-                @Override // com.adjust.sdk.IRunActivityHandler
+            adjustConfig.preLaunchActions.preLaunchActionsArray.add(new IRunActivityHandler() {
+                @Override
                 public final void run(ActivityHandler activityHandler) {
                     activityHandler.m9318lambda$setEnabled$5$comadjustsdkActivityHandler(ActivityHandler.this.adjustConfig.startEnabled.booleanValue());
                 }
@@ -2290,16 +2253,16 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         if (this.activityState != null && SharedPreferencesManager.getDefaultInstance(getContext()).getGdprForgetMe()) {
             gdprForgetMe();
         }
-        this.foregroundTimer = new TimerCycle(new Runnable() { // from class: com.adjust.sdk.ActivityHandler.28
-            @Override // java.lang.Runnable
+        this.foregroundTimer = new TimerCycle(new Runnable() {
+            @Override
             public final void run() {
                 ActivityHandler.this.foregroundTimerFired();
             }
         }, FOREGROUND_TIMER_START, FOREGROUND_TIMER_INTERVAL, FOREGROUND_TIMER_NAME);
         if (this.adjustConfig.isSendingInBackgroundEnabled) {
             this.logger.info("Send in background configured", new Object[0]);
-            this.backgroundTimer = new TimerOnce(new Runnable() { // from class: com.adjust.sdk.ActivityHandler.29
-                @Override // java.lang.Runnable
+            this.backgroundTimer = new TimerOnce(new Runnable() {
+                @Override
                 public final void run() {
                     ActivityHandler.this.backgroundTimerFired();
                 }
@@ -2313,13 +2276,13 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         this.sdkClickHandler = AdjustFactory.getSdkClickHandler(this, toSendI(true), new ActivityPackageSender(adjustConfig4.urlStrategyDomains, adjustConfig4.useSubdomains, adjustConfig4.basePath, adjustConfig4.gdprPath, adjustConfig4.subscriptionPath, adjustConfig4.purchaseVerificationPath, this.deviceInfo.clientSdk, 60000, adjustConfig4.context));
         AdjustConfig adjustConfig5 = this.adjustConfig;
         this.purchaseVerificationHandler = AdjustFactory.getPurchaseVerificationHandler(this, toSendI(true), new ActivityPackageSender(adjustConfig5.urlStrategyDomains, adjustConfig5.useSubdomains, adjustConfig5.basePath, adjustConfig5.gdprPath, adjustConfig5.subscriptionPath, adjustConfig5.purchaseVerificationPath, this.deviceInfo.clientSdk, Constants.CONNECTION_TIMEOUT_VERIFY, adjustConfig5.context));
-        this.installReferrer = new InstallReferrer(this.adjustConfig.context, new InstallReferrerReadListener() { // from class: com.adjust.sdk.ActivityHandler.30
-            @Override // com.adjust.sdk.InstallReferrerReadListener
+        this.installReferrer = new InstallReferrer(this.adjustConfig.context, new InstallReferrerReadListener() {
+            @Override
             public final void onFail(String str3) {
                 ActivityHandler.this.logger.debug(str3, new Object[0]);
             }
 
-            @Override // com.adjust.sdk.InstallReferrerReadListener
+            @Override
             public final void onInstallReferrerRead(ReferrerDetails referrerDetails, String str3) {
                 ActivityHandler.this.sendInstallReferrer(referrerDetails, str3);
             }
@@ -2329,42 +2292,36 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         bootstrapLifecycleI();
     }
 
-    @Override // com.adjust.sdk.IActivityHandler
+    @Override
     public boolean isEnabled() {
         return isEnabledI();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$addGlobalCallbackParameter$21$com-adjust-sdk-ActivityHandler  reason: not valid java name */
-    public /* synthetic */ void m9294x17863ad4(final String str, final String str2) {
-        this.firstSessionDelayManager.a("add global callback parameter", new IRunActivityHandler() { // from class: com.adjust.sdk.ActivityHandler$$ExternalSyntheticLambda26
-            @Override // com.adjust.sdk.IRunActivityHandler
+    void m9294x17863ad4(final String str, final String str2) {
+        this.firstSessionDelayManager.a("add global callback parameter", new IRunActivityHandler() {
+            @Override
             public final void run(ActivityHandler activityHandler) {
                 activityHandler.addGlobalCallbackParameterI(str, str2);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$addGlobalPartnerParameter$23$com-adjust-sdk-ActivityHandler  reason: not valid java name */
-    public /* synthetic */ void m9295x4b984c1d(final String str, final String str2) {
-        this.firstSessionDelayManager.a("add global partner parameter", new IRunActivityHandler() { // from class: com.adjust.sdk.ActivityHandler$$ExternalSyntheticLambda18
-            @Override // com.adjust.sdk.IRunActivityHandler
+    void m9295x4b984c1d(final String str, final String str2) {
+        this.firstSessionDelayManager.a("add global partner parameter", new IRunActivityHandler() {
+            @Override
             public final void run(ActivityHandler activityHandler) {
                 activityHandler.addGlobalPartnerParameterI(str, str2);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$endFirstSessionDelay$48$com-adjust-sdk-ActivityHandler  reason: not valid java name */
-    public void m9296lambda$endFirstSessionDelay$48$comadjustsdkActivityHandler() {
+    void m9296lambda$endFirstSessionDelay$48$comadjustsdkActivityHandler() {
         FirstSessionDelayManager firstSessionDelayManager = this.firstSessionDelayManager;
         if (firstSessionDelayManager.c != 3) {
             return;
         }
         firstSessionDelayManager.c = 4;
-        firstSessionDelayManager.f169a.initI();
+        firstSessionDelayManager.f168a.initI();
         ArrayList arrayList = firstSessionDelayManager.b;
         int size = arrayList.size();
         int i = 0;
@@ -2375,59 +2332,49 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$gdprForgetMe$35$com-adjust-sdk-ActivityHandler  reason: not valid java name */
-    public /* synthetic */ void m9298lambda$gdprForgetMe$35$comadjustsdkActivityHandler() {
-        this.firstSessionDelayManager.a(new Runnable() { // from class: com.adjust.sdk.ActivityHandler$$ExternalSyntheticLambda35
-            @Override // java.lang.Runnable
+    void m9298lambda$gdprForgetMe$35$comadjustsdkActivityHandler() {
+        this.firstSessionDelayManager.a(new Runnable() {
+            @Override
             public final void run() {
                 ActivityHandler.this.m9297lambda$gdprForgetMe$34$comadjustsdkActivityHandler();
             }
         }, "GDPR forget device");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$isEnabled$10$com-adjust-sdk-ActivityHandler  reason: not valid java name */
-    public /* synthetic */ void m9299lambda$isEnabled$10$comadjustsdkActivityHandler(final OnIsEnabledListener onIsEnabledListener) {
-        new Handler(this.adjustConfig.context.getMainLooper()).post(new Runnable() { // from class: com.adjust.sdk.ActivityHandler$$ExternalSyntheticLambda9
-            @Override // java.lang.Runnable
+    void m9299lambda$isEnabled$10$comadjustsdkActivityHandler(final OnIsEnabledListener onIsEnabledListener) {
+        new Handler(this.adjustConfig.context.getMainLooper()).post(new Runnable() {
+            @Override
             public final void run() {
                 ActivityHandler.this.m9301lambda$isEnabled$9$comadjustsdkActivityHandler(onIsEnabledListener);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$isEnabled$11$com-adjust-sdk-ActivityHandler  reason: not valid java name */
-    public /* synthetic */ void m9300lambda$isEnabled$11$comadjustsdkActivityHandler(final OnIsEnabledListener onIsEnabledListener) {
-        this.firstSessionDelayManager.a(new Runnable() { // from class: com.adjust.sdk.ActivityHandler$$ExternalSyntheticLambda42
-            @Override // java.lang.Runnable
+    void m9300lambda$isEnabled$11$comadjustsdkActivityHandler(final OnIsEnabledListener onIsEnabledListener) {
+        this.firstSessionDelayManager.a(new Runnable() {
+            @Override
             public final void run() {
                 ActivityHandler.this.m9299lambda$isEnabled$10$comadjustsdkActivityHandler(onIsEnabledListener);
             }
         }, "is SDK enabled");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$isEnabled$9$com-adjust-sdk-ActivityHandler  reason: not valid java name */
-    public /* synthetic */ void m9301lambda$isEnabled$9$comadjustsdkActivityHandler(OnIsEnabledListener onIsEnabledListener) {
+    void m9301lambda$isEnabled$9$comadjustsdkActivityHandler(OnIsEnabledListener onIsEnabledListener) {
         onIsEnabledListener.onIsEnabledRead(isEnabledI());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$new$2$com-adjust-sdk-ActivityHandler  reason: not valid java name */
-    public void m9302lambda$new$2$comadjustsdkActivityHandler(AdjustConfig adjustConfig) {
+    void m9302lambda$new$2$comadjustsdkActivityHandler(AdjustConfig adjustConfig) {
         readAttributionI(adjustConfig.context);
         readThirdPartySharingResultI(adjustConfig.context);
         readActivityStateI(adjustConfig.context);
         readEventMetadataI(adjustConfig.context);
         FirstSessionDelayManager firstSessionDelayManager = this.firstSessionDelayManager;
-        if (firstSessionDelayManager.f169a.getActivityState() == null && firstSessionDelayManager.f169a.getAdjustConfig().isFirstSessionDelayEnabled) {
+        if (firstSessionDelayManager.f168a.getActivityState() == null && firstSessionDelayManager.f168a.getAdjustConfig().isFirstSessionDelayEnabled) {
             firstSessionDelayManager.c = 3;
             return;
         }
         firstSessionDelayManager.c = 2;
-        firstSessionDelayManager.f169a.initI();
+        firstSessionDelayManager.f168a.initI();
         ArrayList arrayList = firstSessionDelayManager.b;
         int size = arrayList.size();
         int i = 0;
@@ -2438,9 +2385,7 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$onActivityLifecycle$0$com-adjust-sdk-ActivityHandler  reason: not valid java name */
-    public /* synthetic */ void m9303lambda$onActivityLifecycle$0$comadjustsdkActivityHandler(boolean z) {
+    void m9303lambda$onActivityLifecycle$0$comadjustsdkActivityHandler(boolean z) {
         Boolean bool = this.internalState.foregroundOrElseBackground;
         if (bool == null || bool.booleanValue() != z) {
             this.internalState.foregroundOrElseBackground = Boolean.valueOf(z);
@@ -2452,160 +2397,130 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$onActivityLifecycle$1$com-adjust-sdk-ActivityHandler  reason: not valid java name */
-    public /* synthetic */ void m9304lambda$onActivityLifecycle$1$comadjustsdkActivityHandler(final boolean z) {
-        this.firstSessionDelayManager.a(new Runnable() { // from class: com.adjust.sdk.ActivityHandler$$ExternalSyntheticLambda1
-            @Override // java.lang.Runnable
+    void m9304lambda$onActivityLifecycle$1$comadjustsdkActivityHandler(final boolean z) {
+        this.firstSessionDelayManager.a(new Runnable() {
+            @Override
             public final void run() {
                 ActivityHandler.this.m9303lambda$onActivityLifecycle$0$comadjustsdkActivityHandler(z);
             }
         }, "activity state");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$processAndResolveDeeplink$15$com-adjust-sdk-ActivityHandler  reason: not valid java name */
-    public /* synthetic */ void m9306xe6a7b9ff(final AdjustDeeplink adjustDeeplink, final long j) {
-        this.firstSessionDelayManager.a(new Runnable() { // from class: com.adjust.sdk.ActivityHandler$$ExternalSyntheticLambda38
-            @Override // java.lang.Runnable
+    void m9306xe6a7b9ff(final AdjustDeeplink adjustDeeplink, final long j) {
+        this.firstSessionDelayManager.a(new Runnable() {
+            @Override
             public final void run() {
                 ActivityHandler.this.m9305x5e777a20(adjustDeeplink, j);
             }
         }, "process and resolve deep link");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$processDeeplink$13$com-adjust-sdk-ActivityHandler  reason: not valid java name */
-    public /* synthetic */ void m9308lambda$processDeeplink$13$comadjustsdkActivityHandler(final AdjustDeeplink adjustDeeplink, final long j) {
-        this.firstSessionDelayManager.a(new Runnable() { // from class: com.adjust.sdk.ActivityHandler$$ExternalSyntheticLambda36
-            @Override // java.lang.Runnable
+    void m9308lambda$processDeeplink$13$comadjustsdkActivityHandler(final AdjustDeeplink adjustDeeplink, final long j) {
+        this.firstSessionDelayManager.a(new Runnable() {
+            @Override
             public final void run() {
                 ActivityHandler.this.m9307lambda$processDeeplink$12$comadjustsdkActivityHandler(adjustDeeplink, j);
             }
         }, "process deep link");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$removeGlobalCallbackParameter$25$com-adjust-sdk-ActivityHandler  reason: not valid java name */
-    public /* synthetic */ void m9309x867b5f33(final String str) {
-        this.firstSessionDelayManager.a("remove global callback parameter", new IRunActivityHandler() { // from class: com.adjust.sdk.ActivityHandler$$ExternalSyntheticLambda41
-            @Override // com.adjust.sdk.IRunActivityHandler
+    void m9309x867b5f33(final String str) {
+        this.firstSessionDelayManager.a("remove global callback parameter", new IRunActivityHandler() {
+            @Override
             public final void run(ActivityHandler activityHandler) {
                 activityHandler.removeGlobalCallbackParameterI(str);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$removeGlobalCallbackParameters$29$com-adjust-sdk-ActivityHandler  reason: not valid java name */
-    public /* synthetic */ void m9310xa96985e2() {
-        this.firstSessionDelayManager.a("remove global callback parameters", new IRunActivityHandler() { // from class: com.adjust.sdk.ActivityHandler$$ExternalSyntheticLambda2
-            @Override // com.adjust.sdk.IRunActivityHandler
+    void m9310xa96985e2() {
+        this.firstSessionDelayManager.a("remove global callback parameters", new IRunActivityHandler() {
+            @Override
             public final void run(ActivityHandler activityHandler) {
                 activityHandler.removeGlobalCallbackParametersI();
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$removeGlobalPartnerParameter$27$com-adjust-sdk-ActivityHandler  reason: not valid java name */
-    public /* synthetic */ void m9311xa06b7e56(final String str) {
-        this.firstSessionDelayManager.a("remove global partner parameter", new IRunActivityHandler() { // from class: com.adjust.sdk.ActivityHandler$$ExternalSyntheticLambda6
-            @Override // com.adjust.sdk.IRunActivityHandler
+    void m9311xa06b7e56(final String str) {
+        this.firstSessionDelayManager.a("remove global partner parameter", new IRunActivityHandler() {
+            @Override
             public final void run(ActivityHandler activityHandler) {
                 activityHandler.removeGlobalPartnerParameterI(str);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$removeGlobalPartnerParameters$31$com-adjust-sdk-ActivityHandler  reason: not valid java name */
-    public /* synthetic */ void m9312xe239026() {
-        this.firstSessionDelayManager.a("remove global partner parameters", new IRunActivityHandler() { // from class: com.adjust.sdk.ActivityHandler$$ExternalSyntheticLambda10
-            @Override // com.adjust.sdk.IRunActivityHandler
+    void m9312xe239026() {
+        this.firstSessionDelayManager.a("remove global partner parameters", new IRunActivityHandler() {
+            @Override
             public final void run(ActivityHandler activityHandler) {
                 activityHandler.removeGlobalPartnerParametersI();
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$sendPreinstallReferrer$19$com-adjust-sdk-ActivityHandler  reason: not valid java name */
-    public /* synthetic */ void m9314lambda$sendPreinstallReferrer$19$comadjustsdkActivityHandler() {
-        this.firstSessionDelayManager.a(new Runnable() { // from class: com.adjust.sdk.ActivityHandler$$ExternalSyntheticLambda20
-            @Override // java.lang.Runnable
+    void m9314lambda$sendPreinstallReferrer$19$comadjustsdkActivityHandler() {
+        this.firstSessionDelayManager.a(new Runnable() {
+            @Override
             public final void run() {
                 ActivityHandler.this.m9313lambda$sendPreinstallReferrer$18$comadjustsdkActivityHandler();
             }
         }, "send preinstall referrer");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$sendReftagReferrer$17$com-adjust-sdk-ActivityHandler  reason: not valid java name */
-    public /* synthetic */ void m9316lambda$sendReftagReferrer$17$comadjustsdkActivityHandler() {
-        this.firstSessionDelayManager.a(new Runnable() { // from class: com.adjust.sdk.ActivityHandler$$ExternalSyntheticLambda47
-            @Override // java.lang.Runnable
+    void m9316lambda$sendReftagReferrer$17$comadjustsdkActivityHandler() {
+        this.firstSessionDelayManager.a(new Runnable() {
+            @Override
             public final void run() {
                 ActivityHandler.this.m9315lambda$sendReftagReferrer$16$comadjustsdkActivityHandler();
             }
         }, "send referrer");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$setCoppaComplianceInDelay$49$com-adjust-sdk-ActivityHandler  reason: not valid java name */
-    public void m9317x46726ce4(boolean z) {
+    void m9317x46726ce4(boolean z) {
         FirstSessionDelayManager firstSessionDelayManager = this.firstSessionDelayManager;
         if (firstSessionDelayManager.c != 3) {
             return;
         }
-        firstSessionDelayManager.f169a.getAdjustConfig().coppaComplianceEnabled = z;
+        firstSessionDelayManager.f168a.getAdjustConfig().coppaComplianceEnabled = z;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$setEnabled$6$com-adjust-sdk-ActivityHandler  reason: not valid java name */
-    public /* synthetic */ void m9319lambda$setEnabled$6$comadjustsdkActivityHandler(final boolean z) {
-        this.firstSessionDelayManager.a(new Runnable() { // from class: com.adjust.sdk.ActivityHandler$$ExternalSyntheticLambda30
-            @Override // java.lang.Runnable
+    void m9319lambda$setEnabled$6$comadjustsdkActivityHandler(final boolean z) {
+        this.firstSessionDelayManager.a(new Runnable() {
+            @Override
             public final void run() {
                 ActivityHandler.this.m9318lambda$setEnabled$5$comadjustsdkActivityHandler(z);
             }
         }, z ? "enable" : "disable");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$setExternalDeviceIdInDelay$51$com-adjust-sdk-ActivityHandler  reason: not valid java name */
-    public void m9320x94e41b37(String str) {
+    void m9320x94e41b37(String str) {
         FirstSessionDelayManager firstSessionDelayManager = this.firstSessionDelayManager;
         if (firstSessionDelayManager.c != 3) {
             return;
         }
-        firstSessionDelayManager.f169a.getAdjustConfig().externalDeviceId = str;
+        firstSessionDelayManager.f168a.getAdjustConfig().externalDeviceId = str;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$setOfflineMode$8$com-adjust-sdk-ActivityHandler  reason: not valid java name */
-    public /* synthetic */ void m9322lambda$setOfflineMode$8$comadjustsdkActivityHandler(final boolean z) {
-        this.firstSessionDelayManager.a(new Runnable() { // from class: com.adjust.sdk.ActivityHandler$$ExternalSyntheticLambda15
-            @Override // java.lang.Runnable
+    void m9322lambda$setOfflineMode$8$comadjustsdkActivityHandler(final boolean z) {
+        this.firstSessionDelayManager.a(new Runnable() {
+            @Override
             public final void run() {
                 ActivityHandler.this.m9321lambda$setOfflineMode$7$comadjustsdkActivityHandler(z);
             }
         }, z ? "put SDK in offline mode" : "put SDK back to online mode");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$setPlayStoreKidsComplianceInDelay$50$com-adjust-sdk-ActivityHandler  reason: not valid java name */
-    public void m9323xcaa71549(boolean z) {
+    void m9323xcaa71549(boolean z) {
         FirstSessionDelayManager firstSessionDelayManager = this.firstSessionDelayManager;
         if (firstSessionDelayManager.c != 3) {
             return;
         }
-        firstSessionDelayManager.f169a.getAdjustConfig().playStoreKidsComplianceEnabled = z;
+        firstSessionDelayManager.f168a.getAdjustConfig().playStoreKidsComplianceEnabled = z;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$setPushToken$32$com-adjust-sdk-ActivityHandler  reason: not valid java name */
-    public /* synthetic */ void m9324lambda$setPushToken$32$comadjustsdkActivityHandler(boolean z, String str) {
+    void m9324lambda$setPushToken$32$comadjustsdkActivityHandler(boolean z, String str) {
         if (!z) {
             SharedPreferencesManager.getDefaultInstance(getContext()).savePushToken(str);
         }
@@ -2615,31 +2530,25 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         setPushTokenI(str);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$setPushToken$33$com-adjust-sdk-ActivityHandler  reason: not valid java name */
-    public /* synthetic */ void m9325lambda$setPushToken$33$comadjustsdkActivityHandler(final boolean z, final String str) {
-        this.firstSessionDelayManager.a(new Runnable() { // from class: com.adjust.sdk.ActivityHandler$$ExternalSyntheticLambda50
-            @Override // java.lang.Runnable
+    void m9325lambda$setPushToken$33$comadjustsdkActivityHandler(final boolean z, final String str) {
+        this.firstSessionDelayManager.a(new Runnable() {
+            @Override
             public final void run() {
                 ActivityHandler.this.m9324lambda$setPushToken$32$comadjustsdkActivityHandler(z, str);
             }
         }, "set push token");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$trackAdRevenue$41$com-adjust-sdk-ActivityHandler  reason: not valid java name */
-    public /* synthetic */ void m9327lambda$trackAdRevenue$41$comadjustsdkActivityHandler(final AdjustAdRevenue adjustAdRevenue) {
-        this.firstSessionDelayManager.a(new Runnable() { // from class: com.adjust.sdk.ActivityHandler$$ExternalSyntheticLambda45
-            @Override // java.lang.Runnable
+    void m9327lambda$trackAdRevenue$41$comadjustsdkActivityHandler(final AdjustAdRevenue adjustAdRevenue) {
+        this.firstSessionDelayManager.a(new Runnable() {
+            @Override
             public final void run() {
                 ActivityHandler.this.m9326lambda$trackAdRevenue$40$comadjustsdkActivityHandler(adjustAdRevenue);
             }
         }, "track ad revenue");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$trackEvent$3$com-adjust-sdk-ActivityHandler  reason: not valid java name */
-    public /* synthetic */ void m9328lambda$trackEvent$3$comadjustsdkActivityHandler(AdjustEvent adjustEvent) {
+    void m9328lambda$trackEvent$3$comadjustsdkActivityHandler(AdjustEvent adjustEvent) {
         if (this.activityState == null) {
             this.logger.warn("Event tracked before first activity resumed.\nIf it was triggered in the Application class, it might timestamp or even send an install long before the user opens the app.\nPlease check https://github.com/adjust/android_sdk#can-i-trigger-an-event-at-application-launch for more information.", new Object[0]);
             startI();
@@ -2647,127 +2556,115 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         trackEventI(adjustEvent);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$trackEvent$4$com-adjust-sdk-ActivityHandler  reason: not valid java name */
-    public /* synthetic */ void m9329lambda$trackEvent$4$comadjustsdkActivityHandler(final AdjustEvent adjustEvent) {
-        this.firstSessionDelayManager.a(new Runnable() { // from class: com.adjust.sdk.ActivityHandler$$ExternalSyntheticLambda5
-            @Override // java.lang.Runnable
+    void m9329lambda$trackEvent$4$comadjustsdkActivityHandler(final AdjustEvent adjustEvent) {
+        this.firstSessionDelayManager.a(new Runnable() {
+            @Override
             public final void run() {
                 ActivityHandler.this.m9328lambda$trackEvent$3$comadjustsdkActivityHandler(adjustEvent);
             }
         }, "track event");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$trackMeasurementConsent$39$com-adjust-sdk-ActivityHandler  reason: not valid java name */
-    public /* synthetic */ void m9330lambda$trackMeasurementConsent$39$comadjustsdkActivityHandler(final boolean z) {
-        this.firstSessionDelayManager.a("track measurement consent", new IRunActivityHandler() { // from class: com.adjust.sdk.ActivityHandler$$ExternalSyntheticLambda28
-            @Override // com.adjust.sdk.IRunActivityHandler
+    void m9330lambda$trackMeasurementConsent$39$comadjustsdkActivityHandler(final boolean z) {
+        this.firstSessionDelayManager.a("track measurement consent", new IRunActivityHandler() {
+            @Override
             public final void run(ActivityHandler activityHandler) {
                 activityHandler.tryTrackMeasurementConsentI(z);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$trackPlayStoreSubscription$43$com-adjust-sdk-ActivityHandler  reason: not valid java name */
-    public /* synthetic */ void m9332x53cd1473(final AdjustPlayStoreSubscription adjustPlayStoreSubscription) {
-        this.firstSessionDelayManager.a(new Runnable() { // from class: com.adjust.sdk.ActivityHandler$$ExternalSyntheticLambda8
-            @Override // java.lang.Runnable
+    void m9332x53cd1473(final AdjustPlayStoreSubscription adjustPlayStoreSubscription) {
+        this.firstSessionDelayManager.a(new Runnable() {
+            @Override
             public final void run() {
                 ActivityHandler.this.m9331xcb9cd494(adjustPlayStoreSubscription);
             }
         }, "track play store subscription");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$trackThirdPartySharing$37$com-adjust-sdk-ActivityHandler  reason: not valid java name */
-    public /* synthetic */ void m9333lambda$trackThirdPartySharing$37$comadjustsdkActivityHandler(final AdjustThirdPartySharing adjustThirdPartySharing) {
-        this.firstSessionDelayManager.a("track third party sharing", new IRunActivityHandler() { // from class: com.adjust.sdk.ActivityHandler$$ExternalSyntheticLambda21
-            @Override // com.adjust.sdk.IRunActivityHandler
+    void m9333lambda$trackThirdPartySharing$37$comadjustsdkActivityHandler(final AdjustThirdPartySharing adjustThirdPartySharing) {
+        this.firstSessionDelayManager.a("track third party sharing", new IRunActivityHandler() {
+            @Override
             public final void run(ActivityHandler activityHandler) {
                 activityHandler.tryTrackThirdPartySharingI(AdjustThirdPartySharing.this);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$verifyAndTrackPlayStorePurchase$47$com-adjust-sdk-ActivityHandler  reason: not valid java name */
-    public /* synthetic */ void m9335xae4e9b37(final AdjustEvent adjustEvent, final OnPurchaseVerificationFinishedListener onPurchaseVerificationFinishedListener) {
-        this.firstSessionDelayManager.a(new Runnable() { // from class: com.adjust.sdk.ActivityHandler$$ExternalSyntheticLambda33
-            @Override // java.lang.Runnable
+    void m9335xae4e9b37(final AdjustEvent adjustEvent, final OnPurchaseVerificationFinishedListener onPurchaseVerificationFinishedListener) {
+        this.firstSessionDelayManager.a(new Runnable() {
+            @Override
             public final void run() {
                 ActivityHandler.this.m9334x261e5b58(adjustEvent, onPurchaseVerificationFinishedListener);
             }
         }, "verify and track play store purchase");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$verifyPlayStorePurchase$45$com-adjust-sdk-ActivityHandler  reason: not valid java name */
-    public /* synthetic */ void m9337lambda$verifyPlayStorePurchase$45$comadjustsdkActivityHandler(final AdjustPlayStorePurchase adjustPlayStorePurchase, final OnPurchaseVerificationFinishedListener onPurchaseVerificationFinishedListener) {
-        this.firstSessionDelayManager.a(new Runnable() { // from class: com.adjust.sdk.ActivityHandler$$ExternalSyntheticLambda17
-            @Override // java.lang.Runnable
+    void m9337lambda$verifyPlayStorePurchase$45$comadjustsdkActivityHandler(final AdjustPlayStorePurchase adjustPlayStorePurchase, final OnPurchaseVerificationFinishedListener onPurchaseVerificationFinishedListener) {
+        this.firstSessionDelayManager.a(new Runnable() {
+            @Override
             public final void run() {
                 ActivityHandler.this.m9336lambda$verifyPlayStorePurchase$44$comadjustsdkActivityHandler(adjustPlayStorePurchase, onPurchaseVerificationFinishedListener);
             }
         }, "verify play store purchase");
     }
 
-    @Override // com.adjust.sdk.IActivityHandler
+    @Override
     public void launchAttributionResponseTasks(final AttributionResponseData attributionResponseData) {
-        this.executor.submit(new Runnable() { // from class: com.adjust.sdk.ActivityHandler.12
-            @Override // java.lang.Runnable
+        this.executor.submit(new Runnable() {
+            @Override
             public final void run() {
                 ActivityHandler.this.launchAttributionResponseTasksI(attributionResponseData);
             }
         });
     }
 
-    @Override // com.adjust.sdk.IActivityHandler
+    @Override
     public void launchEventResponseTasks(final EventResponseData eventResponseData) {
-        this.executor.submit(new Runnable() { // from class: com.adjust.sdk.ActivityHandler.9
-            @Override // java.lang.Runnable
+        this.executor.submit(new Runnable() {
+            @Override
             public final void run() {
                 ActivityHandler.this.launchEventResponseTasksI(eventResponseData);
             }
         });
     }
 
-    @Override // com.adjust.sdk.IActivityHandler
+    @Override
     public void launchPurchaseVerificationResponseTasks(final PurchaseVerificationResponseData purchaseVerificationResponseData) {
-        this.executor.submit(new Runnable() { // from class: com.adjust.sdk.ActivityHandler.13
-            @Override // java.lang.Runnable
+        this.executor.submit(new Runnable() {
+            @Override
             public final void run() {
                 ActivityHandler.this.launchPurchaseVerificationResponseTasksI(purchaseVerificationResponseData);
             }
         });
     }
 
-    @Override // com.adjust.sdk.IActivityHandler
+    @Override
     public void launchSdkClickResponseTasks(final SdkClickResponseData sdkClickResponseData) {
-        this.executor.submit(new Runnable() { // from class: com.adjust.sdk.ActivityHandler.10
-            @Override // java.lang.Runnable
+        this.executor.submit(new Runnable() {
+            @Override
             public final void run() {
                 ActivityHandler.this.launchSdkClickResponseTasksI(sdkClickResponseData);
             }
         });
     }
 
-    @Override // com.adjust.sdk.IActivityHandler
+    @Override
     public void launchSessionResponseTasks(final SessionResponseData sessionResponseData) {
-        this.executor.submit(new Runnable() { // from class: com.adjust.sdk.ActivityHandler.11
-            @Override // java.lang.Runnable
+        this.executor.submit(new Runnable() {
+            @Override
             public final void run() {
                 ActivityHandler.this.launchSessionResponseTasksI(sessionResponseData);
             }
         });
     }
 
-    @Override // com.adjust.sdk.SystemLifecycle.SystemLifecycleCallback
+    @Override
     public void onActivityLifecycle(final boolean z) {
         try {
-            this.executor.submit(new Runnable() { // from class: com.adjust.sdk.ActivityHandler$$ExternalSyntheticLambda39
-                @Override // java.lang.Runnable
+            this.executor.submit(new Runnable() {
+                @Override
                 public final void run() {
                     ActivityHandler.this.m9304lambda$onActivityLifecycle$1$comadjustsdkActivityHandler(z);
                 }
@@ -2780,7 +2677,7 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         }
     }
 
-    @Override // com.adjust.sdk.IActivityHandler
+    @Override
     public void onPause() {
         onActivityLifecycle(false);
     }
@@ -2792,7 +2689,7 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         endI();
     }
 
-    @Override // com.adjust.sdk.IActivityHandler
+    @Override
     public void onResume() {
         onActivityLifecycle(true);
     }
@@ -2804,41 +2701,41 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         startI();
     }
 
-    @Override // com.adjust.sdk.IActivityHandler
+    @Override
     public void processAndResolveDeeplink(final AdjustDeeplink adjustDeeplink, final long j, OnDeeplinkResolvedListener onDeeplinkResolvedListener) {
         this.cachedDeeplinkResolutionCallback = onDeeplinkResolvedListener;
-        this.executor.submit(new Runnable() { // from class: com.adjust.sdk.ActivityHandler$$ExternalSyntheticLambda49
-            @Override // java.lang.Runnable
+        this.executor.submit(new Runnable() {
+            @Override
             public final void run() {
                 ActivityHandler.this.m9306xe6a7b9ff(adjustDeeplink, j);
             }
         });
     }
 
-    @Override // com.adjust.sdk.IActivityHandler
+    @Override
     public void processDeeplink(final AdjustDeeplink adjustDeeplink, final long j) {
-        this.executor.submit(new Runnable() { // from class: com.adjust.sdk.ActivityHandler$$ExternalSyntheticLambda24
-            @Override // java.lang.Runnable
+        this.executor.submit(new Runnable() {
+            @Override
             public final void run() {
                 ActivityHandler.this.m9308lambda$processDeeplink$13$comadjustsdkActivityHandler(adjustDeeplink, j);
             }
         });
     }
 
-    @Override // com.adjust.sdk.IActivityHandler
+    @Override
     public void processRemoteTriggers(final ResponseData responseData) {
-        this.executor.submit(new Runnable() { // from class: com.adjust.sdk.ActivityHandler.15
-            @Override // java.lang.Runnable
+        this.executor.submit(new Runnable() {
+            @Override
             public final void run() {
                 ActivityHandler.this.processRemoteTriggersI(responseData);
             }
         });
     }
 
-    @Override // com.adjust.sdk.IActivityHandler
+    @Override
     public void removeGlobalCallbackParameter(final String str) {
-        this.executor.submit(new Runnable() { // from class: com.adjust.sdk.ActivityHandler$$ExternalSyntheticLambda46
-            @Override // java.lang.Runnable
+        this.executor.submit(new Runnable() {
+            @Override
             public final void run() {
                 ActivityHandler.this.m9309x867b5f33(str);
             }
@@ -2863,10 +2760,10 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         }
     }
 
-    @Override // com.adjust.sdk.IActivityHandler
+    @Override
     public void removeGlobalCallbackParameters() {
-        this.executor.submit(new Runnable() { // from class: com.adjust.sdk.ActivityHandler$$ExternalSyntheticLambda32
-            @Override // java.lang.Runnable
+        this.executor.submit(new Runnable() {
+            @Override
             public final void run() {
                 ActivityHandler.this.m9310xa96985e2();
             }
@@ -2881,10 +2778,10 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         writeGlobalCallbackParametersI();
     }
 
-    @Override // com.adjust.sdk.IActivityHandler
+    @Override
     public void removeGlobalPartnerParameter(final String str) {
-        this.executor.submit(new Runnable() { // from class: com.adjust.sdk.ActivityHandler$$ExternalSyntheticLambda43
-            @Override // java.lang.Runnable
+        this.executor.submit(new Runnable() {
+            @Override
             public final void run() {
                 ActivityHandler.this.m9311xa06b7e56(str);
             }
@@ -2909,10 +2806,10 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         }
     }
 
-    @Override // com.adjust.sdk.IActivityHandler
+    @Override
     public void removeGlobalPartnerParameters() {
-        this.executor.submit(new Runnable() { // from class: com.adjust.sdk.ActivityHandler$$ExternalSyntheticLambda11
-            @Override // java.lang.Runnable
+        this.executor.submit(new Runnable() {
+            @Override
             public final void run() {
                 ActivityHandler.this.m9312xe239026();
             }
@@ -2927,117 +2824,117 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         writeGlobalPartnerParametersI();
     }
 
-    @Override // com.adjust.sdk.IActivityHandler
+    @Override
     public void sendInstallReferrer(final ReferrerDetails referrerDetails, final String str) {
-        this.executor.submit(new Runnable() { // from class: com.adjust.sdk.ActivityHandler.7
-            @Override // java.lang.Runnable
+        this.executor.submit(new Runnable() {
+            @Override
             public final void run() {
                 ActivityHandler.this.sendInstallReferrerI(referrerDetails, str);
             }
         });
     }
 
-    @Override // com.adjust.sdk.IActivityHandler
+    @Override
     public void sendLicenseVerificationData(final LicenseData licenseData) {
-        this.executor.submit(new Runnable() { // from class: com.adjust.sdk.ActivityHandler.8
-            @Override // java.lang.Runnable
+        this.executor.submit(new Runnable() {
+            @Override
             public final void run() {
                 ActivityHandler.this.sendLicenseVerificationDataI(licenseData);
             }
         });
     }
 
-    @Override // com.adjust.sdk.IActivityHandler
+    @Override
     public void sendPreinstallReferrer() {
-        this.executor.submit(new Runnable() { // from class: com.adjust.sdk.ActivityHandler$$ExternalSyntheticLambda0
-            @Override // java.lang.Runnable
+        this.executor.submit(new Runnable() {
+            @Override
             public final void run() {
                 ActivityHandler.this.m9314lambda$sendPreinstallReferrer$19$comadjustsdkActivityHandler();
             }
         });
     }
 
-    @Override // com.adjust.sdk.IActivityHandler
+    @Override
     public void sendReftagReferrer() {
-        this.executor.submit(new Runnable() { // from class: com.adjust.sdk.ActivityHandler$$ExternalSyntheticLambda23
-            @Override // java.lang.Runnable
+        this.executor.submit(new Runnable() {
+            @Override
             public final void run() {
                 ActivityHandler.this.m9316lambda$sendReftagReferrer$17$comadjustsdkActivityHandler();
             }
         });
     }
 
-    @Override // com.adjust.sdk.IActivityHandler
+    @Override
     public void setAskingAttribution(final boolean z) {
-        this.executor.submit(new Runnable() { // from class: com.adjust.sdk.ActivityHandler.6
-            @Override // java.lang.Runnable
+        this.executor.submit(new Runnable() {
+            @Override
             public final void run() {
                 ActivityHandler.this.setAskingAttributionI(z);
             }
         });
     }
 
-    @Override // com.adjust.sdk.IActivityHandler
+    @Override
     public void setCoppaComplianceInDelay(final boolean z) {
-        this.executor.submit(new Runnable() { // from class: com.adjust.sdk.ActivityHandler$$ExternalSyntheticLambda12
-            @Override // java.lang.Runnable
+        this.executor.submit(new Runnable() {
+            @Override
             public final void run() {
                 ActivityHandler.this.m9317x46726ce4(z);
             }
         });
     }
 
-    @Override // com.adjust.sdk.IActivityHandler
+    @Override
     public void setEnabled(final boolean z) {
-        this.executor.submit(new Runnable() { // from class: com.adjust.sdk.ActivityHandler$$ExternalSyntheticLambda22
-            @Override // java.lang.Runnable
+        this.executor.submit(new Runnable() {
+            @Override
             public final void run() {
                 ActivityHandler.this.m9319lambda$setEnabled$6$comadjustsdkActivityHandler(z);
             }
         });
     }
 
-    @Override // com.adjust.sdk.IActivityHandler
+    @Override
     public void setExternalDeviceIdInDelay(final String str) {
-        this.executor.submit(new Runnable() { // from class: com.adjust.sdk.ActivityHandler$$ExternalSyntheticLambda7
-            @Override // java.lang.Runnable
+        this.executor.submit(new Runnable() {
+            @Override
             public final void run() {
                 ActivityHandler.this.m9320x94e41b37(str);
             }
         });
     }
 
-    @Override // com.adjust.sdk.IActivityHandler
+    @Override
     public void setOfflineMode(final boolean z) {
-        this.executor.submit(new Runnable() { // from class: com.adjust.sdk.ActivityHandler$$ExternalSyntheticLambda19
-            @Override // java.lang.Runnable
+        this.executor.submit(new Runnable() {
+            @Override
             public final void run() {
                 ActivityHandler.this.m9322lambda$setOfflineMode$8$comadjustsdkActivityHandler(z);
             }
         });
     }
 
-    @Override // com.adjust.sdk.IActivityHandler
+    @Override
     public void setPlayStoreKidsComplianceInDelay(final boolean z) {
-        this.executor.submit(new Runnable() { // from class: com.adjust.sdk.ActivityHandler$$ExternalSyntheticLambda27
-            @Override // java.lang.Runnable
+        this.executor.submit(new Runnable() {
+            @Override
             public final void run() {
                 ActivityHandler.this.m9323xcaa71549(z);
             }
         });
     }
 
-    @Override // com.adjust.sdk.IActivityHandler
+    @Override
     public void setPushToken(final String str, final boolean z) {
-        this.executor.submit(new Runnable() { // from class: com.adjust.sdk.ActivityHandler$$ExternalSyntheticLambda31
-            @Override // java.lang.Runnable
+        this.executor.submit(new Runnable() {
+            @Override
             public final void run() {
                 ActivityHandler.this.m9325lambda$setPushToken$33$comadjustsdkActivityHandler(z, str);
             }
         });
     }
 
-    @Override // com.adjust.sdk.IActivityHandler
+    @Override
     public void teardown() {
         TimerOnce timerOnce = this.backgroundTimer;
         if (timerOnce != null) {
@@ -3096,50 +2993,50 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         this.globalParameters = null;
     }
 
-    @Override // com.adjust.sdk.IActivityHandler
+    @Override
     public void trackAdRevenue(final AdjustAdRevenue adjustAdRevenue) {
-        this.executor.submit(new Runnable() { // from class: com.adjust.sdk.ActivityHandler$$ExternalSyntheticLambda4
-            @Override // java.lang.Runnable
+        this.executor.submit(new Runnable() {
+            @Override
             public final void run() {
                 ActivityHandler.this.m9327lambda$trackAdRevenue$41$comadjustsdkActivityHandler(adjustAdRevenue);
             }
         });
     }
 
-    @Override // com.adjust.sdk.IActivityHandler
+    @Override
     public void trackEvent(final AdjustEvent adjustEvent) {
-        this.executor.submit(new Runnable() { // from class: com.adjust.sdk.ActivityHandler$$ExternalSyntheticLambda34
-            @Override // java.lang.Runnable
+        this.executor.submit(new Runnable() {
+            @Override
             public final void run() {
                 ActivityHandler.this.m9329lambda$trackEvent$4$comadjustsdkActivityHandler(adjustEvent);
             }
         });
     }
 
-    @Override // com.adjust.sdk.IActivityHandler
+    @Override
     public void trackMeasurementConsent(final boolean z) {
-        this.executor.submit(new Runnable() { // from class: com.adjust.sdk.ActivityHandler$$ExternalSyntheticLambda3
-            @Override // java.lang.Runnable
+        this.executor.submit(new Runnable() {
+            @Override
             public final void run() {
                 ActivityHandler.this.m9330lambda$trackMeasurementConsent$39$comadjustsdkActivityHandler(z);
             }
         });
     }
 
-    @Override // com.adjust.sdk.IActivityHandler
+    @Override
     public void trackPlayStoreSubscription(final AdjustPlayStoreSubscription adjustPlayStoreSubscription) {
-        this.executor.submit(new Runnable() { // from class: com.adjust.sdk.ActivityHandler$$ExternalSyntheticLambda14
-            @Override // java.lang.Runnable
+        this.executor.submit(new Runnable() {
+            @Override
             public final void run() {
                 ActivityHandler.this.m9332x53cd1473(adjustPlayStoreSubscription);
             }
         });
     }
 
-    @Override // com.adjust.sdk.IActivityHandler
+    @Override
     public void trackThirdPartySharing(final AdjustThirdPartySharing adjustThirdPartySharing) {
-        this.executor.submit(new Runnable() { // from class: com.adjust.sdk.ActivityHandler$$ExternalSyntheticLambda25
-            @Override // java.lang.Runnable
+        this.executor.submit(new Runnable() {
+            @Override
             public final void run() {
                 ActivityHandler.this.m9333lambda$trackThirdPartySharing$37$comadjustsdkActivityHandler(adjustThirdPartySharing);
             }
@@ -3165,7 +3062,7 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         this.cachedAdjustThirdPartySharingArray.add(adjustThirdPartySharing);
     }
 
-    @Override // com.adjust.sdk.IActivityHandler
+    @Override
     public boolean updateAttributionI(final AdjustAttribution adjustAttribution) {
         final ArrayList arrayList;
         final ArrayList arrayList2;
@@ -3182,8 +3079,8 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
             }
         }
         if (arrayList2 != null) {
-            new Handler(this.adjustConfig.context.getMainLooper()).post(new Runnable() { // from class: com.adjust.sdk.ActivityHandler.3
-                @Override // java.lang.Runnable
+            new Handler(this.adjustConfig.context.getMainLooper()).post(new Runnable() {
+                @Override
                 public final void run() {
                     ArrayList arrayList3 = arrayList2;
                     int size = arrayList3.size();
@@ -3206,8 +3103,8 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
             }
         }
         if (arrayList != null) {
-            new Handler(this.adjustConfig.context.getMainLooper()).post(new Runnable() { // from class: com.adjust.sdk.ActivityHandler.4
-                @Override // java.lang.Runnable
+            new Handler(this.adjustConfig.context.getMainLooper()).post(new Runnable() {
+                @Override
                 public final void run() {
                     ArrayList arrayList3 = arrayList;
                     int size = arrayList3.size();
@@ -3239,20 +3136,20 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         return true;
     }
 
-    @Override // com.adjust.sdk.IActivityHandler
+    @Override
     public void verifyAndTrackPlayStorePurchase(final AdjustEvent adjustEvent, final OnPurchaseVerificationFinishedListener onPurchaseVerificationFinishedListener) {
-        this.executor.submit(new Runnable() { // from class: com.adjust.sdk.ActivityHandler$$ExternalSyntheticLambda40
-            @Override // java.lang.Runnable
+        this.executor.submit(new Runnable() {
+            @Override
             public final void run() {
                 ActivityHandler.this.m9335xae4e9b37(adjustEvent, onPurchaseVerificationFinishedListener);
             }
         });
     }
 
-    @Override // com.adjust.sdk.IActivityHandler
+    @Override
     public void verifyPlayStorePurchase(final AdjustPlayStorePurchase adjustPlayStorePurchase, final OnPurchaseVerificationFinishedListener onPurchaseVerificationFinishedListener) {
-        this.executor.submit(new Runnable() { // from class: com.adjust.sdk.ActivityHandler$$ExternalSyntheticLambda44
-            @Override // java.lang.Runnable
+        this.executor.submit(new Runnable() {
+            @Override
             public final void run() {
                 ActivityHandler.this.m9337lambda$verifyPlayStorePurchase$45$comadjustsdkActivityHandler(adjustPlayStorePurchase, onPurchaseVerificationFinishedListener);
             }
@@ -3288,10 +3185,10 @@ public class ActivityHandler implements IActivityHandler, SystemLifecycle.System
         return this.internalState.isInForeground();
     }
 
-    @Override // com.adjust.sdk.IActivityHandler
+    @Override
     public void isEnabled(final OnIsEnabledListener onIsEnabledListener) {
-        this.executor.submit(new Runnable() { // from class: com.adjust.sdk.ActivityHandler$$ExternalSyntheticLambda16
-            @Override // java.lang.Runnable
+        this.executor.submit(new Runnable() {
+            @Override
             public final void run() {
                 ActivityHandler.this.m9300lambda$isEnabled$11$comadjustsdkActivityHandler(onIsEnabledListener);
             }

@@ -6,8 +6,6 @@ import com.google.android.gms.common.api.Api;
 import com.google.android.gms.common.internal.BaseGmsClient;
 import com.google.android.gms.common.internal.Preconditions;
 import java.lang.ref.WeakReference;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 final class zaai implements BaseGmsClient.ConnectionProgressReportCallbacks {
     private final WeakReference zaa;
     private final Api zab;
@@ -19,7 +17,7 @@ final class zaai implements BaseGmsClient.ConnectionProgressReportCallbacks {
         this.zac = z;
     }
 
-    @Override // com.google.android.gms.common.internal.BaseGmsClient.ConnectionProgressReportCallbacks
+    @Override
     public final void onReportServiceBinding(ConnectionResult connectionResult) {
         zaar zaarVar = (zaar) this.zaa.get();
         if (zaarVar == null) {
@@ -41,8 +39,7 @@ final class zaai implements BaseGmsClient.ConnectionProgressReportCallbacks {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ boolean zaa() {
+    final boolean zaa() {
         return this.zac;
     }
 }

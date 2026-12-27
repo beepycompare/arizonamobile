@@ -10,9 +10,7 @@ import androidx.media3.extractor.TrackOutput;
 import androidx.media3.extractor.ts.TsPayloadReader;
 import com.google.common.base.Preconditions;
 import java.util.List;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes3.dex */
-public final class UserDataReader {
+final class UserDataReader {
     private static final int USER_DATA_START_CODE = 434;
     private final List<Format> closedCaptionFormats;
     private final String containerMimeType;
@@ -23,8 +21,8 @@ public final class UserDataReader {
         this.closedCaptionFormats = list;
         this.containerMimeType = str;
         this.outputs = new TrackOutput[list.size()];
-        ReorderingBufferQueue reorderingBufferQueue = new ReorderingBufferQueue(new ReorderingBufferQueue.OutputConsumer() { // from class: androidx.media3.extractor.ts.UserDataReader$$ExternalSyntheticLambda0
-            @Override // androidx.media3.container.ReorderingBufferQueue.OutputConsumer
+        ReorderingBufferQueue reorderingBufferQueue = new ReorderingBufferQueue(new ReorderingBufferQueue.OutputConsumer() {
+            @Override
             public final void consume(long j, ParsableByteArray parsableByteArray) {
                 UserDataReader.this.m9022lambda$new$0$androidxmedia3extractortsUserDataReader(j, parsableByteArray);
             }
@@ -33,9 +31,7 @@ public final class UserDataReader {
         reorderingBufferQueue.setMaxSize(3);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$new$0$androidx-media3-extractor-ts-UserDataReader  reason: not valid java name */
-    public /* synthetic */ void m9022lambda$new$0$androidxmedia3extractortsUserDataReader(long j, ParsableByteArray parsableByteArray) {
+    void m9022lambda$new$0$androidxmedia3extractortsUserDataReader(long j, ParsableByteArray parsableByteArray) {
         CeaUtil.consumeCcData(j, parsableByteArray, this.outputs);
     }
 

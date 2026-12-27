@@ -1,5 +1,4 @@
 package com.google.firebase.crashlytics.internal.stacktrace;
-/* loaded from: classes4.dex */
 public class MiddleOutStrategy implements StackTraceTrimmingStrategy {
     private final int trimmedSize;
 
@@ -7,7 +6,7 @@ public class MiddleOutStrategy implements StackTraceTrimmingStrategy {
         this.trimmedSize = i;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.stacktrace.StackTraceTrimmingStrategy
+    @Override
     public StackTraceElement[] getTrimmedStackTrace(StackTraceElement[] stackTraceElementArr) {
         int length = stackTraceElementArr.length;
         int i = this.trimmedSize;

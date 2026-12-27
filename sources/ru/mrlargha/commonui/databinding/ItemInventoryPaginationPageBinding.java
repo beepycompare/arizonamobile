@@ -8,7 +8,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-/* loaded from: classes6.dex */
 public final class ItemInventoryPaginationPageBinding implements ViewBinding {
     public final TextView pageNumber;
     private final CustomCardView rootView;
@@ -18,7 +17,7 @@ public final class ItemInventoryPaginationPageBinding implements ViewBinding {
         this.pageNumber = pageNumber;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public CustomCardView getRoot() {
         return this.rootView;
     }

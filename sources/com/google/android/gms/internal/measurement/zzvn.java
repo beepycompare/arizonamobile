@@ -8,18 +8,14 @@ import com.google.common.collect.UnmodifiableIterator;
 import java.util.Arrays;
 import java.util.Locale;
 import java.util.UUID;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
-public abstract class zzvn implements zzws {
+abstract class zzvn implements zzws {
     private final zzws zza;
     private final UUID zzb;
     private final String zzc;
     private final String zzd;
     private Thread zze;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzvn(String str, zzws zzwsVar, zzwq zzwqVar) {
+    zzvn(String str, zzws zzwsVar, zzwq zzwqVar) {
         this.zzd = (String) Preconditions.checkNotNull(str);
         this.zza = zzwsVar;
         this.zzb = zzwsVar.zzc();
@@ -34,7 +30,7 @@ public abstract class zzvn implements zzws {
         return "tk-trace-id: ".concat(String.valueOf(l));
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzwt, java.io.Closeable, java.lang.AutoCloseable
+    @Override
     public final void close() {
         int i = zzvy.zzb;
         Preconditions.checkNotNull(this);
@@ -63,10 +59,6 @@ public abstract class zzvn implements zzws {
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r11v0, types: [com.google.android.gms.internal.measurement.zzvn] */
-    /* JADX WARN: Type inference failed for: r11v1, types: [com.google.android.gms.internal.measurement.zzws] */
-    /* JADX WARN: Type inference failed for: r11v3, types: [com.google.android.gms.internal.measurement.zzws] */
     public final String toString() {
         String str;
         int i = zzvy.zzb;
@@ -147,33 +139,32 @@ public abstract class zzvn implements zzws {
         return new String(cArr);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzws
+    @Override
     public final Thread zza() {
         return this.zze;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzws
+    @Override
     public final zzws zzb() {
         return this.zza;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzws
+    @Override
     public final UUID zzc() {
         return this.zzb;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzws
+    @Override
     public final String zzd() {
         return this.zzc;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzws
+    @Override
     public final String zze() {
         return this.zzd;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzvn(String str, UUID uuid, String str2, zzwq zzwqVar) {
+    zzvn(String str, UUID uuid, String str2, zzwq zzwqVar) {
         this.zzd = (String) Preconditions.checkNotNull(str);
         this.zza = null;
         this.zzb = uuid;

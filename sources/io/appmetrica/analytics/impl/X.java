@@ -4,16 +4,13 @@ import io.appmetrica.analytics.coreutils.internal.collection.CollectionUtils;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-/* loaded from: classes5.dex */
 public final class X {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final Zn f838a;
+    public final Zn f837a;
     public final List b;
     public final String c;
 
     public X(Zn zn, ArrayList arrayList, String str) {
-        this.f838a = zn;
+        this.f837a = zn;
         this.b = arrayList == null ? Collections.emptyList() : CollectionUtils.unmodifiableListCopy(arrayList);
         this.c = str;
     }

@@ -6,8 +6,6 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.RandomAccess;
-/* compiled from: com.google.android.gms:play-services-measurement-base@@23.2.0 */
-/* loaded from: classes4.dex */
 public abstract class zzaca<MessageType extends zzacb<MessageType, BuilderType>, BuilderType extends zzaca<MessageType, BuilderType>> implements zzafb {
     private static void zza(List list, int i) {
         int size = list.size() - i;
@@ -27,8 +25,7 @@ public abstract class zzaca<MessageType extends zzacb<MessageType, BuilderType>,
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public static void zzaV(Iterable iterable, List list) {
+    protected static void zzaV(Iterable iterable, List list) {
         iterable.getClass();
         if (iterable instanceof zzaen) {
             List zza = ((zzaen) iterable).zza();
@@ -95,8 +92,7 @@ public abstract class zzaca<MessageType extends zzacb<MessageType, BuilderType>,
         }
     }
 
-    @Override // 
-    /* renamed from: zzaS */
+    @Override
     public abstract zzaca clone();
 
     public zzaca zzaT(byte[] bArr, int i, int i2) throws zzaeh {
@@ -107,13 +103,13 @@ public abstract class zzaca<MessageType extends zzacb<MessageType, BuilderType>,
         throw null;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzafb
-    public final /* synthetic */ zzafb zzaW(byte[] bArr, zzadf zzadfVar) throws zzaeh {
+    @Override
+    public final zzafb zzaW(byte[] bArr, zzadf zzadfVar) throws zzaeh {
         return zzaU(bArr, 0, bArr.length, zzadfVar);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzafb
-    public final /* synthetic */ zzafb zzaX(byte[] bArr) throws zzaeh {
+    @Override
+    public final zzafb zzaX(byte[] bArr) throws zzaeh {
         return zzaT(bArr, 0, bArr.length);
     }
 }

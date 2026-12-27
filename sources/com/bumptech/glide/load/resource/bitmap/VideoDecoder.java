@@ -21,8 +21,7 @@ import java.security.MessageDigest;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
-import kotlin.UByte$$ExternalSyntheticBackport0;
-/* loaded from: classes4.dex */
+import kotlin.UByte$$ExternalSyntheticBackportN;
 public class VideoDecoder<T> implements ResourceDecoder<T, Bitmap> {
     public static final long DEFAULT_FRAME = -1;
     static final int DEFAULT_FRAME_OPTION = 2;
@@ -31,10 +30,10 @@ public class VideoDecoder<T> implements ResourceDecoder<T, Bitmap> {
     private final BitmapPool bitmapPool;
     private final MediaMetadataRetrieverFactory factory;
     private final MediaInitializer<T> initializer;
-    public static final Option<Long> TARGET_FRAME = Option.disk("com.bumptech.glide.load.resource.bitmap.VideoBitmapDecode.TargetFrame", -1L, new Option.CacheKeyUpdater<Long>() { // from class: com.bumptech.glide.load.resource.bitmap.VideoDecoder.1
+    public static final Option<Long> TARGET_FRAME = Option.disk("com.bumptech.glide.load.resource.bitmap.VideoBitmapDecode.TargetFrame", -1L, new Option.CacheKeyUpdater<Long>() {
         private final ByteBuffer buffer = ByteBuffer.allocate(8);
 
-        @Override // com.bumptech.glide.load.Option.CacheKeyUpdater
+        @Override
         public void update(byte[] bArr, Long l, MessageDigest messageDigest) {
             messageDigest.update(bArr);
             synchronized (this.buffer) {
@@ -43,10 +42,10 @@ public class VideoDecoder<T> implements ResourceDecoder<T, Bitmap> {
             }
         }
     });
-    public static final Option<Integer> FRAME_OPTION = Option.disk("com.bumptech.glide.load.resource.bitmap.VideoBitmapDecode.FrameOption", 2, new Option.CacheKeyUpdater<Integer>() { // from class: com.bumptech.glide.load.resource.bitmap.VideoDecoder.2
+    public static final Option<Integer> FRAME_OPTION = Option.disk("com.bumptech.glide.load.resource.bitmap.VideoBitmapDecode.FrameOption", 2, new Option.CacheKeyUpdater<Integer>() {
         private final ByteBuffer buffer = ByteBuffer.allocate(4);
 
-        @Override // com.bumptech.glide.load.Option.CacheKeyUpdater
+        @Override
         public void update(byte[] bArr, Integer num, MessageDigest messageDigest) {
             if (num == null) {
                 return;
@@ -61,15 +60,13 @@ public class VideoDecoder<T> implements ResourceDecoder<T, Bitmap> {
     private static final MediaMetadataRetrieverFactory DEFAULT_FACTORY = new MediaMetadataRetrieverFactory();
     private static final List<String> PIXEL_T_BUILD_ID_PREFIXES_REQUIRING_HDR_180_ROTATION_FIX = Collections.unmodifiableList(Arrays.asList("TP1A", "TD1A.220804.031"));
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public interface MediaInitializer<T> {
+    interface MediaInitializer<T> {
         void initializeExtractor(MediaExtractor mediaExtractor, T t) throws IOException;
 
         void initializeRetriever(MediaMetadataRetriever mediaMetadataRetriever, T t);
     }
 
-    @Override // com.bumptech.glide.load.ResourceDecoder
+    @Override
     public boolean handles(T t, Options options) {
         return true;
     }
@@ -86,8 +83,7 @@ public class VideoDecoder<T> implements ResourceDecoder<T, Bitmap> {
         return new VideoDecoder(bitmapPool, new ByteBufferInitializer());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public VideoDecoder(BitmapPool bitmapPool, MediaInitializer<T> mediaInitializer) {
+    VideoDecoder(BitmapPool bitmapPool, MediaInitializer<T> mediaInitializer) {
         this(bitmapPool, mediaInitializer, DEFAULT_FACTORY);
     }
 
@@ -97,7 +93,7 @@ public class VideoDecoder<T> implements ResourceDecoder<T, Bitmap> {
         this.factory = mediaMetadataRetrieverFactory;
     }
 
-    @Override // com.bumptech.glide.load.ResourceDecoder
+    @Override
     public Resource<Bitmap> decode(T t, int i, int i2, Options options) throws IOException {
         long longValue = ((Long) options.get(TARGET_FRAME)).longValue();
         if (longValue < 0 && longValue != -1) {
@@ -118,7 +114,7 @@ public class VideoDecoder<T> implements ResourceDecoder<T, Bitmap> {
             return BitmapResource.obtain(decodeFrame(t, build, longValue, num.intValue(), i, i2, downsampleStrategy2), this.bitmapPool);
         } finally {
             if (Build.VERSION.SDK_INT >= 29) {
-                UByte$$ExternalSyntheticBackport0.m10047m((Object) build);
+                UByte$$ExternalSyntheticBackportN.mNm((Object) build);
             } else {
                 build.release();
             }
@@ -252,7 +248,6 @@ public class VideoDecoder<T> implements ResourceDecoder<T, Bitmap> {
         return false;
     }
 
-    /* loaded from: classes4.dex */
     static class MediaMetadataRetrieverFactory {
         MediaMetadataRetrieverFactory() {
         }
@@ -262,57 +257,57 @@ public class VideoDecoder<T> implements ResourceDecoder<T, Bitmap> {
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class AssetFileDescriptorInitializer implements MediaInitializer<AssetFileDescriptor> {
         private AssetFileDescriptorInitializer() {
         }
 
-        @Override // com.bumptech.glide.load.resource.bitmap.VideoDecoder.MediaInitializer
+        @Override
         public void initializeRetriever(MediaMetadataRetriever mediaMetadataRetriever, AssetFileDescriptor assetFileDescriptor) {
             mediaMetadataRetriever.setDataSource(assetFileDescriptor.getFileDescriptor(), assetFileDescriptor.getStartOffset(), assetFileDescriptor.getLength());
         }
 
-        @Override // com.bumptech.glide.load.resource.bitmap.VideoDecoder.MediaInitializer
+        @Override
         public void initializeExtractor(MediaExtractor mediaExtractor, AssetFileDescriptor assetFileDescriptor) throws IOException {
             mediaExtractor.setDataSource(assetFileDescriptor.getFileDescriptor(), assetFileDescriptor.getStartOffset(), assetFileDescriptor.getLength());
         }
     }
 
-    /* loaded from: classes4.dex */
     static final class ParcelFileDescriptorInitializer implements MediaInitializer<ParcelFileDescriptor> {
-        @Override // com.bumptech.glide.load.resource.bitmap.VideoDecoder.MediaInitializer
+        ParcelFileDescriptorInitializer() {
+        }
+
+        @Override
         public void initializeRetriever(MediaMetadataRetriever mediaMetadataRetriever, ParcelFileDescriptor parcelFileDescriptor) {
             mediaMetadataRetriever.setDataSource(parcelFileDescriptor.getFileDescriptor());
         }
 
-        @Override // com.bumptech.glide.load.resource.bitmap.VideoDecoder.MediaInitializer
+        @Override
         public void initializeExtractor(MediaExtractor mediaExtractor, ParcelFileDescriptor parcelFileDescriptor) throws IOException {
             mediaExtractor.setDataSource(parcelFileDescriptor.getFileDescriptor());
         }
     }
 
-    /* loaded from: classes4.dex */
     static final class ByteBufferInitializer implements MediaInitializer<ByteBuffer> {
         ByteBufferInitializer() {
         }
 
-        @Override // com.bumptech.glide.load.resource.bitmap.VideoDecoder.MediaInitializer
+        @Override
         public void initializeRetriever(MediaMetadataRetriever mediaMetadataRetriever, ByteBuffer byteBuffer) {
             mediaMetadataRetriever.setDataSource(getMediaDataSource(byteBuffer));
         }
 
-        @Override // com.bumptech.glide.load.resource.bitmap.VideoDecoder.MediaInitializer
+        @Override
         public void initializeExtractor(MediaExtractor mediaExtractor, ByteBuffer byteBuffer) throws IOException {
             mediaExtractor.setDataSource(getMediaDataSource(byteBuffer));
         }
 
         private MediaDataSource getMediaDataSource(final ByteBuffer byteBuffer) {
-            return new MediaDataSource() { // from class: com.bumptech.glide.load.resource.bitmap.VideoDecoder.ByteBufferInitializer.1
-                @Override // java.io.Closeable, java.lang.AutoCloseable
+            return new MediaDataSource() {
+                @Override
                 public void close() {
                 }
 
-                @Override // android.media.MediaDataSource
+                @Override
                 public int readAt(long j, byte[] bArr, int i, int i2) {
                     if (j >= byteBuffer.limit()) {
                         return -1;
@@ -323,7 +318,7 @@ public class VideoDecoder<T> implements ResourceDecoder<T, Bitmap> {
                     return min;
                 }
 
-                @Override // android.media.MediaDataSource
+                @Override
                 public long getSize() {
                     return byteBuffer.limit();
                 }
@@ -331,9 +326,7 @@ public class VideoDecoder<T> implements ResourceDecoder<T, Bitmap> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class VideoDecoderException extends RuntimeException {
+    private static final class VideoDecoderException extends RuntimeException {
         private static final long serialVersionUID = -2556382523004027815L;
 
         VideoDecoderException() {

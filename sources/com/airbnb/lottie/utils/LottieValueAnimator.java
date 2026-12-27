@@ -3,7 +3,6 @@ package com.airbnb.lottie.utils;
 import android.view.Choreographer;
 import com.airbnb.lottie.L;
 import com.airbnb.lottie.LottieComposition;
-/* loaded from: classes3.dex */
 public class LottieValueAnimator extends BaseLottieAnimator implements Choreographer.FrameCallback {
     private LottieComposition composition;
     private float speed = 1.0f;
@@ -12,12 +11,12 @@ public class LottieValueAnimator extends BaseLottieAnimator implements Choreogra
     private float frameRaw = 0.0f;
     private float frame = 0.0f;
     private int repeatCount = 0;
-    private float minFrame = -2.14748365E9f;
-    private float maxFrame = 2.14748365E9f;
+    private float minFrame = -2.1474836E9f;
+    private float maxFrame = 2.1474836E9f;
     protected boolean running = false;
     private boolean useCompositionFrameRate = false;
 
-    @Override // android.animation.ValueAnimator
+    @Override
     public Object getAnimatedValue() {
         return Float.valueOf(getAnimatedValueAbsolute());
     }
@@ -30,7 +29,7 @@ public class LottieValueAnimator extends BaseLottieAnimator implements Choreogra
         return (this.frame - lottieComposition.getStartFrame()) / (this.composition.getEndFrame() - this.composition.getStartFrame());
     }
 
-    @Override // android.animation.ValueAnimator
+    @Override
     public float getAnimatedFraction() {
         float minFrame;
         float maxFrame;
@@ -50,7 +49,7 @@ public class LottieValueAnimator extends BaseLottieAnimator implements Choreogra
         return minFrame / (maxFrame - minFrame2);
     }
 
-    @Override // android.animation.ValueAnimator, android.animation.Animator
+    @Override
     public long getDuration() {
         LottieComposition lottieComposition = this.composition;
         if (lottieComposition == null) {
@@ -63,7 +62,7 @@ public class LottieValueAnimator extends BaseLottieAnimator implements Choreogra
         return this.frame;
     }
 
-    @Override // android.animation.ValueAnimator, android.animation.Animator
+    @Override
     public boolean isRunning() {
         return this.running;
     }
@@ -72,7 +71,7 @@ public class LottieValueAnimator extends BaseLottieAnimator implements Choreogra
         this.useCompositionFrameRate = z;
     }
 
-    @Override // android.view.Choreographer.FrameCallback
+    @Override
     public void doFrame(long j) {
         postFrameCallback();
         if (this.composition == null || !isRunning()) {
@@ -145,8 +144,8 @@ public class LottieValueAnimator extends BaseLottieAnimator implements Choreogra
 
     public void clearComposition() {
         this.composition = null;
-        this.minFrame = -2.14748365E9f;
-        this.maxFrame = 2.14748365E9f;
+        this.minFrame = -2.1474836E9f;
+        this.maxFrame = 2.1474836E9f;
     }
 
     public void setComposition(LottieComposition lottieComposition) {
@@ -216,7 +215,7 @@ public class LottieValueAnimator extends BaseLottieAnimator implements Choreogra
         return this.speed;
     }
 
-    @Override // android.animation.ValueAnimator
+    @Override
     public void setRepeatMode(int i) {
         super.setRepeatMode(i);
         if (i == 2 || !this.speedReversedForRepeatMode) {
@@ -257,7 +256,7 @@ public class LottieValueAnimator extends BaseLottieAnimator implements Choreogra
         notifyResume();
     }
 
-    @Override // android.animation.ValueAnimator, android.animation.Animator
+    @Override
     public void cancel() {
         notifyCancel();
         removeFrameCallback();
@@ -273,7 +272,7 @@ public class LottieValueAnimator extends BaseLottieAnimator implements Choreogra
             return 0.0f;
         }
         float f = this.minFrame;
-        return f == -2.14748365E9f ? lottieComposition.getStartFrame() : f;
+        return f == -2.1474836E9f ? lottieComposition.getStartFrame() : f;
     }
 
     public float getMaxFrame() {
@@ -282,12 +281,11 @@ public class LottieValueAnimator extends BaseLottieAnimator implements Choreogra
             return 0.0f;
         }
         float f = this.maxFrame;
-        return f == 2.14748365E9f ? lottieComposition.getEndFrame() : f;
+        return f == 2.1474836E9f ? lottieComposition.getEndFrame() : f;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.airbnb.lottie.utils.BaseLottieAnimator
-    public void notifyCancel() {
+    @Override
+    void notifyCancel() {
         super.notifyCancel();
         notifyEnd(isReversed());
     }

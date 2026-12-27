@@ -9,7 +9,6 @@ import android.widget.EditText;
 import androidx.emoji2.text.EmojiCompat;
 import java.lang.ref.Reference;
 import java.lang.ref.WeakReference;
-/* loaded from: classes2.dex */
 final class EmojiTextWatcher implements TextWatcher {
     private final EditText mEditText;
     private final boolean mExpectInitializedEmojiCompat;
@@ -18,22 +17,20 @@ final class EmojiTextWatcher implements TextWatcher {
     private int mEmojiReplaceStrategy = 0;
     private boolean mEnabled = true;
 
-    @Override // android.text.TextWatcher
+    @Override
     public void afterTextChanged(Editable editable) {
     }
 
-    @Override // android.text.TextWatcher
+    @Override
     public void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public EmojiTextWatcher(EditText editText, boolean z) {
+    EmojiTextWatcher(EditText editText, boolean z) {
         this.mEditText = editText;
         this.mExpectInitializedEmojiCompat = z;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setMaxEmojiCount(int i) {
+    void setMaxEmojiCount(int i) {
         this.mMaxEmojiCount = i;
     }
 
@@ -45,12 +42,11 @@ final class EmojiTextWatcher implements TextWatcher {
         return this.mEmojiReplaceStrategy;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setEmojiReplaceStrategy(int i) {
+    void setEmojiReplaceStrategy(int i) {
         this.mEmojiReplaceStrategy = i;
     }
 
-    @Override // android.text.TextWatcher
+    @Override
     public void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
         if (this.mEditText.isInEditMode() || shouldSkipForDisabledOrNotConfigured() || i2 > i3 || !(charSequence instanceof Spannable)) {
             return;
@@ -97,16 +93,14 @@ final class EmojiTextWatcher implements TextWatcher {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class InitCallbackImpl extends EmojiCompat.InitCallback implements Runnable {
+    static class InitCallbackImpl extends EmojiCompat.InitCallback implements Runnable {
         private final Reference<EditText> mViewRef;
 
         InitCallbackImpl(EditText editText) {
             this.mViewRef = new WeakReference(editText);
         }
 
-        @Override // androidx.emoji2.text.EmojiCompat.InitCallback
+        @Override
         public void onInitialized() {
             Handler handler;
             super.onInitialized();
@@ -117,7 +111,7 @@ final class EmojiTextWatcher implements TextWatcher {
             handler.post(this);
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             EmojiTextWatcher.processTextOnEnablingEvent(this.mViewRef.get(), 1);
         }

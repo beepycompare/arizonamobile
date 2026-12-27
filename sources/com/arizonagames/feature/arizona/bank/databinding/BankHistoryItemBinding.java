@@ -9,7 +9,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.arizonagames.feature.arizona.bank.R;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-/* loaded from: classes3.dex */
 public final class BankHistoryItemBinding implements ViewBinding {
     public final TextView historyAmount;
     public final ImageView historyIcon;
@@ -27,7 +26,7 @@ public final class BankHistoryItemBinding implements ViewBinding {
         this.historyTitle = textView3;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public CustomCardView getRoot() {
         return this.rootView;
     }

@@ -2,7 +2,6 @@ package io.reactivex.internal.observers;
 
 import io.reactivex.Observer;
 import io.reactivex.plugins.RxJavaPlugins;
-/* loaded from: classes5.dex */
 public class DeferredScalarDisposable<T> extends BasicIntQueueDisposable<T> {
     static final int DISPOSED = 4;
     static final int FUSED_CONSUMED = 32;
@@ -17,7 +16,7 @@ public class DeferredScalarDisposable<T> extends BasicIntQueueDisposable<T> {
         this.downstream = observer;
     }
 
-    @Override // io.reactivex.internal.fuseable.QueueFuseable
+    @Override
     public final int requestFusion(int i) {
         if ((i & 2) != 0) {
             lazySet(8);
@@ -62,7 +61,7 @@ public class DeferredScalarDisposable<T> extends BasicIntQueueDisposable<T> {
         this.downstream.onComplete();
     }
 
-    @Override // io.reactivex.internal.fuseable.SimpleQueue
+    @Override
     public final T poll() throws Exception {
         if (get() == 16) {
             T t = this.value;
@@ -73,18 +72,18 @@ public class DeferredScalarDisposable<T> extends BasicIntQueueDisposable<T> {
         return null;
     }
 
-    @Override // io.reactivex.internal.fuseable.SimpleQueue
+    @Override
     public final boolean isEmpty() {
         return get() != 16;
     }
 
-    @Override // io.reactivex.internal.fuseable.SimpleQueue
+    @Override
     public final void clear() {
         lazySet(32);
         this.value = null;
     }
 
-    @Override // io.reactivex.disposables.Disposable
+    @Override
     public void dispose() {
         set(4);
         this.value = null;
@@ -94,7 +93,7 @@ public class DeferredScalarDisposable<T> extends BasicIntQueueDisposable<T> {
         return getAndSet(4) != 4;
     }
 
-    @Override // io.reactivex.disposables.Disposable
+    @Override
     public final boolean isDisposed() {
         return get() == 4;
     }

@@ -10,7 +10,6 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class LayoutWheelSettingsBinding implements ViewBinding {
     public final AppCompatButton btnFrontMinus;
     public final AppCompatButton btnFrontPlus;
@@ -54,7 +53,7 @@ public final class LayoutWheelSettingsBinding implements ViewBinding {
         this.tvTitle = tvTitle;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

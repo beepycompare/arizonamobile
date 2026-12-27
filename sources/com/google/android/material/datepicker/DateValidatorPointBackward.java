@@ -4,24 +4,21 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import com.google.android.material.datepicker.CalendarConstraints;
 import java.util.Arrays;
-/* loaded from: classes4.dex */
 public class DateValidatorPointBackward implements CalendarConstraints.DateValidator {
-    public static final Parcelable.Creator<DateValidatorPointBackward> CREATOR = new Parcelable.Creator<DateValidatorPointBackward>() { // from class: com.google.android.material.datepicker.DateValidatorPointBackward.1
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // android.os.Parcelable.Creator
+    public static final Parcelable.Creator<DateValidatorPointBackward> CREATOR = new Parcelable.Creator<DateValidatorPointBackward>() {
+        @Override
         public DateValidatorPointBackward createFromParcel(Parcel parcel) {
             return new DateValidatorPointBackward(parcel.readLong());
         }
 
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // android.os.Parcelable.Creator
+        @Override
         public DateValidatorPointBackward[] newArray(int i) {
             return new DateValidatorPointBackward[i];
         }
     };
     private final long point;
 
-    @Override // android.os.Parcelable
+    @Override
     public int describeContents() {
         return 0;
     }
@@ -38,12 +35,12 @@ public class DateValidatorPointBackward implements CalendarConstraints.DateValid
         return before(UtcDates.getTodayCalendar().getTimeInMillis());
     }
 
-    @Override // com.google.android.material.datepicker.CalendarConstraints.DateValidator
+    @Override
     public boolean isValid(long j) {
         return j <= this.point;
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public void writeToParcel(Parcel parcel, int i) {
         parcel.writeLong(this.point);
     }

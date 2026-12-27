@@ -24,7 +24,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
-/* loaded from: classes3.dex */
 public abstract class FragmentStateAdapter extends RecyclerView.Adapter<FragmentViewHolder> implements StatefulAdapter {
     private static final long GRACE_WINDOW_TIME_MS = 10000;
     private static final String KEY_PREFIX_FRAGMENT = "f#";
@@ -39,18 +38,17 @@ public abstract class FragmentStateAdapter extends RecyclerView.Adapter<Fragment
     final Lifecycle mLifecycle;
     private final LongSparseArray<Fragment.SavedState> mSavedStates;
 
-    /* loaded from: classes3.dex */
     public @interface ExperimentalFragmentStateAdapterApi {
     }
 
     public abstract Fragment createFragment(int i);
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public long getItemId(int i) {
         return i;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public final boolean onFailedToRecycleView(FragmentViewHolder fragmentViewHolder) {
         return true;
     }
@@ -75,7 +73,7 @@ public abstract class FragmentStateAdapter extends RecyclerView.Adapter<Fragment
         super.setHasStableIds(true);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public void onAttachedToRecyclerView(RecyclerView recyclerView) {
         Preconditions.checkArgument(this.mFragmentMaxLifecycleEnforcer == null);
         FragmentMaxLifecycleEnforcer fragmentMaxLifecycleEnforcer = new FragmentMaxLifecycleEnforcer();
@@ -83,18 +81,18 @@ public abstract class FragmentStateAdapter extends RecyclerView.Adapter<Fragment
         fragmentMaxLifecycleEnforcer.register(recyclerView);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public void onDetachedFromRecyclerView(RecyclerView recyclerView) {
         this.mFragmentMaxLifecycleEnforcer.unregister(recyclerView);
         this.mFragmentMaxLifecycleEnforcer = null;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public final FragmentViewHolder onCreateViewHolder(ViewGroup viewGroup, int i) {
         return FragmentViewHolder.create(viewGroup);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public final void onBindViewHolder(FragmentViewHolder fragmentViewHolder, int i) {
         long itemId = fragmentViewHolder.getItemId();
         int id = fragmentViewHolder.getContainer().getId();
@@ -169,7 +167,7 @@ public abstract class FragmentStateAdapter extends RecyclerView.Adapter<Fragment
         this.mFragments.put(itemId, createFragment);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public final void onViewAttachedToWindow(FragmentViewHolder fragmentViewHolder) {
         placeFragmentInViewHolder(fragmentViewHolder);
         gcFragments();
@@ -205,8 +203,8 @@ public abstract class FragmentStateAdapter extends RecyclerView.Adapter<Fragment
             }
         } else if (this.mFragmentManager.isDestroyed()) {
         } else {
-            this.mLifecycle.addObserver(new LifecycleEventObserver() { // from class: androidx.viewpager2.adapter.FragmentStateAdapter.1
-                @Override // androidx.lifecycle.LifecycleEventObserver
+            this.mLifecycle.addObserver(new LifecycleEventObserver() {
+                @Override
                 public void onStateChanged(LifecycleOwner lifecycleOwner, Lifecycle.Event event) {
                     if (FragmentStateAdapter.this.shouldDelayFragmentTransactions()) {
                         return;
@@ -221,8 +219,8 @@ public abstract class FragmentStateAdapter extends RecyclerView.Adapter<Fragment
     }
 
     private void scheduleViewAttach(final Fragment fragment, final FrameLayout frameLayout) {
-        this.mFragmentManager.registerFragmentLifecycleCallbacks(new FragmentManager.FragmentLifecycleCallbacks() { // from class: androidx.viewpager2.adapter.FragmentStateAdapter.2
-            @Override // androidx.fragment.app.FragmentManager.FragmentLifecycleCallbacks
+        this.mFragmentManager.registerFragmentLifecycleCallbacks(new FragmentManager.FragmentLifecycleCallbacks() {
+            @Override
             public void onFragmentViewCreated(FragmentManager fragmentManager, Fragment fragment2, View view, Bundle bundle) {
                 if (fragment2 == fragment) {
                     fragmentManager.unregisterFragmentLifecycleCallbacks(this);
@@ -248,7 +246,7 @@ public abstract class FragmentStateAdapter extends RecyclerView.Adapter<Fragment
         frameLayout.addView(view);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public final void onViewRecycled(FragmentViewHolder fragmentViewHolder) {
         Long itemForViewHolder = itemForViewHolder(fragmentViewHolder.getContainer().getId());
         if (itemForViewHolder != null) {
@@ -298,12 +296,12 @@ public abstract class FragmentStateAdapter extends RecyclerView.Adapter<Fragment
         return j >= 0 && j < ((long) getItemCount());
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public final void setHasStableIds(boolean z) {
         throw new UnsupportedOperationException("Stable Ids are required for the adapter to function properly, and the adapter takes care of setting the flag.");
     }
 
-    @Override // androidx.viewpager2.adapter.StatefulAdapter
+    @Override
     public final Parcelable saveState() {
         Bundle bundle = new Bundle(this.mFragments.size() + this.mSavedStates.size());
         for (int i = 0; i < this.mFragments.size(); i++) {
@@ -322,7 +320,7 @@ public abstract class FragmentStateAdapter extends RecyclerView.Adapter<Fragment
         return bundle;
     }
 
-    @Override // androidx.viewpager2.adapter.StatefulAdapter
+    @Override
     public final void restoreState(Parcelable parcelable) {
         if (!this.mSavedStates.isEmpty() || !this.mFragments.isEmpty()) {
             throw new IllegalStateException("Expected the adapter to be 'fresh' while restoring state.");
@@ -355,15 +353,15 @@ public abstract class FragmentStateAdapter extends RecyclerView.Adapter<Fragment
 
     private void scheduleGracePeriodEnd() {
         final Handler handler = new Handler(Looper.getMainLooper());
-        final Runnable runnable = new Runnable() { // from class: androidx.viewpager2.adapter.FragmentStateAdapter.3
-            @Override // java.lang.Runnable
+        final Runnable runnable = new Runnable() {
+            @Override
             public void run() {
                 FragmentStateAdapter.this.mIsInGracePeriod = false;
                 FragmentStateAdapter.this.gcFragments();
             }
         };
-        this.mLifecycle.addObserver(new LifecycleEventObserver() { // from class: androidx.viewpager2.adapter.FragmentStateAdapter.4
-            @Override // androidx.lifecycle.LifecycleEventObserver
+        this.mLifecycle.addObserver(new LifecycleEventObserver() {
+            @Override
             public void onStateChanged(LifecycleOwner lifecycleOwner, Lifecycle.Event event) {
                 if (event == Lifecycle.Event.ON_DESTROY) {
                     handler.removeCallbacks(runnable);
@@ -386,9 +384,7 @@ public abstract class FragmentStateAdapter extends RecyclerView.Adapter<Fragment
         return Long.parseLong(str.substring(str2.length()));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes3.dex */
-    public class FragmentMaxLifecycleEnforcer {
+    class FragmentMaxLifecycleEnforcer {
         private RecyclerView.AdapterDataObserver mDataObserver;
         private LifecycleEventObserver mLifecycleObserver;
         private ViewPager2.OnPageChangeCallback mPageChangeCallback;
@@ -400,29 +396,29 @@ public abstract class FragmentStateAdapter extends RecyclerView.Adapter<Fragment
 
         void register(RecyclerView recyclerView) {
             this.mViewPager = inferViewPager(recyclerView);
-            ViewPager2.OnPageChangeCallback onPageChangeCallback = new ViewPager2.OnPageChangeCallback() { // from class: androidx.viewpager2.adapter.FragmentStateAdapter.FragmentMaxLifecycleEnforcer.1
-                @Override // androidx.viewpager2.widget.ViewPager2.OnPageChangeCallback
+            ViewPager2.OnPageChangeCallback onPageChangeCallback = new ViewPager2.OnPageChangeCallback() {
+                @Override
                 public void onPageScrollStateChanged(int i) {
                     FragmentMaxLifecycleEnforcer.this.updateFragmentMaxLifecycle(false);
                 }
 
-                @Override // androidx.viewpager2.widget.ViewPager2.OnPageChangeCallback
+                @Override
                 public void onPageSelected(int i) {
                     FragmentMaxLifecycleEnforcer.this.updateFragmentMaxLifecycle(false);
                 }
             };
             this.mPageChangeCallback = onPageChangeCallback;
             this.mViewPager.registerOnPageChangeCallback(onPageChangeCallback);
-            DataSetChangeObserver dataSetChangeObserver = new DataSetChangeObserver() { // from class: androidx.viewpager2.adapter.FragmentStateAdapter.FragmentMaxLifecycleEnforcer.2
-                @Override // androidx.viewpager2.adapter.FragmentStateAdapter.DataSetChangeObserver, androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
+            DataSetChangeObserver dataSetChangeObserver = new DataSetChangeObserver() {
+                @Override
                 public void onChanged() {
                     FragmentMaxLifecycleEnforcer.this.updateFragmentMaxLifecycle(true);
                 }
             };
             this.mDataObserver = dataSetChangeObserver;
             FragmentStateAdapter.this.registerAdapterDataObserver(dataSetChangeObserver);
-            this.mLifecycleObserver = new LifecycleEventObserver() { // from class: androidx.viewpager2.adapter.FragmentStateAdapter.FragmentMaxLifecycleEnforcer.3
-                @Override // androidx.lifecycle.LifecycleEventObserver
+            this.mLifecycleObserver = new LifecycleEventObserver() {
+                @Override
                 public void onStateChanged(LifecycleOwner lifecycleOwner, Lifecycle.Event event) {
                     FragmentMaxLifecycleEnforcer.this.updateFragmentMaxLifecycle(false);
                 }
@@ -486,43 +482,40 @@ public abstract class FragmentStateAdapter extends RecyclerView.Adapter<Fragment
         }
     }
 
-    /* loaded from: classes3.dex */
     private static abstract class DataSetChangeObserver extends RecyclerView.AdapterDataObserver {
-        @Override // androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
+        @Override
         public abstract void onChanged();
 
         private DataSetChangeObserver() {
         }
 
-        @Override // androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
+        @Override
         public final void onItemRangeChanged(int i, int i2) {
             onChanged();
         }
 
-        @Override // androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
+        @Override
         public final void onItemRangeChanged(int i, int i2, Object obj) {
             onChanged();
         }
 
-        @Override // androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
+        @Override
         public final void onItemRangeInserted(int i, int i2) {
             onChanged();
         }
 
-        @Override // androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
+        @Override
         public final void onItemRangeRemoved(int i, int i2) {
             onChanged();
         }
 
-        @Override // androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
+        @Override
         public final void onItemRangeMoved(int i, int i2, int i3) {
             onChanged();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes3.dex */
-    public static class FragmentEventDispatcher {
+    static class FragmentEventDispatcher {
         private List<FragmentTransactionCallback> mCallbacks = new CopyOnWriteArrayList();
 
         FragmentEventDispatcher() {
@@ -575,15 +568,13 @@ public abstract class FragmentStateAdapter extends RecyclerView.Adapter<Fragment
         }
     }
 
-    /* loaded from: classes3.dex */
     public static abstract class FragmentTransactionCallback {
-        private static final OnPostEventListener NO_OP = new OnPostEventListener() { // from class: androidx.viewpager2.adapter.FragmentStateAdapter.FragmentTransactionCallback.1
-            @Override // androidx.viewpager2.adapter.FragmentStateAdapter.FragmentTransactionCallback.OnPostEventListener
+        private static final OnPostEventListener NO_OP = new OnPostEventListener() {
+            @Override
             public void onPost() {
             }
         };
 
-        /* loaded from: classes3.dex */
         public interface OnPostEventListener {
             void onPost();
         }

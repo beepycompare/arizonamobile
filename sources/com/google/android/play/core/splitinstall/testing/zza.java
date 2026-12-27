@@ -1,21 +1,21 @@
 package com.google.android.play.core.splitinstall.testing;
 
 import java.util.Map;
-/* compiled from: com.google.android.play:feature-delivery@@2.1.0 */
-/* loaded from: classes4.dex */
 final class zza extends zzu {
     private Integer zza;
     private Map zzb;
 
-    @Override // com.google.android.play.core.splitinstall.testing.zzu
+    zza() {
+    }
+
+    @Override
     final zzu zza(int i) {
         this.zza = Integer.valueOf(i);
         return this;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.play.core.splitinstall.testing.zzu
-    public final zzu zzb(Map map) {
+    @Override
+    final zzu zzb(Map map) {
         if (map != null) {
             this.zzb = map;
             return this;
@@ -23,7 +23,7 @@ final class zza extends zzu {
         throw new NullPointerException("Null splitInstallErrorCodeByModule");
     }
 
-    @Override // com.google.android.play.core.splitinstall.testing.zzu
+    @Override
     final zzv zzc() {
         if (this.zzb == null) {
             throw new IllegalStateException("Missing required properties: splitInstallErrorCodeByModule");
@@ -31,7 +31,7 @@ final class zza extends zzu {
         return new zzc(this.zza, this.zzb, null);
     }
 
-    @Override // com.google.android.play.core.splitinstall.testing.zzu
+    @Override
     final Map zzd() {
         Map map = this.zzb;
         if (map != null) {

@@ -15,9 +15,7 @@ import kotlinx.coroutines.CoroutineScopeKt;
 import kotlinx.coroutines.Dispatchers;
 import kotlinx.coroutines.Job;
 import kotlinx.coroutines.SupervisorKt;
-/* compiled from: DataStoreFactory.android.kt */
 @Metadata(d1 = {"\u0000N\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\bÆ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003Jb\u0010\u0004\u001a\b\u0012\u0004\u0012\u0002H\u00060\u0005\"\u0004\b\u0000\u0010\u00062\f\u0010\u0007\u001a\b\u0012\u0004\u0012\u0002H\u00060\b2\u0010\b\u0002\u0010\t\u001a\n\u0012\u0004\u0012\u0002H\u0006\u0018\u00010\n2\u0014\b\u0002\u0010\u000b\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\u00060\r0\f2\b\b\u0002\u0010\u000e\u001a\u00020\u000f2\f\u0010\u0010\u001a\b\u0012\u0004\u0012\u00020\u00120\u0011H\u0007JT\u0010\u0004\u001a\b\u0012\u0004\u0012\u0002H\u00060\u0005\"\u0004\b\u0000\u0010\u00062\f\u0010\u0013\u001a\b\u0012\u0004\u0012\u0002H\u00060\u00142\u0010\b\u0002\u0010\t\u001a\n\u0012\u0004\u0012\u0002H\u0006\u0018\u00010\n2\u0014\b\u0002\u0010\u000b\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\u00060\r0\f2\b\b\u0002\u0010\u000e\u001a\u00020\u000fH\u0007Jd\u0010\u0015\u001a\b\u0012\u0004\u0012\u0002H\u00060\u0005\"\u0004\b\u0000\u0010\u00062\u0006\u0010\u0016\u001a\u00020\u00172\u0006\u0010\u0018\u001a\u00020\u00192\f\u0010\u0007\u001a\b\u0012\u0004\u0012\u0002H\u00060\b2\u0010\b\u0002\u0010\t\u001a\n\u0012\u0004\u0012\u0002H\u0006\u0018\u00010\n2\u0014\b\u0002\u0010\u000b\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\u00060\r0\f2\b\b\u0002\u0010\u000e\u001a\u00020\u000fH\u0007¨\u0006\u001a"}, d2 = {"Landroidx/datastore/core/DataStoreFactory;", "", "<init>", "()V", "create", "Landroidx/datastore/core/DataStore;", ExifInterface.GPS_DIRECTION_TRUE, "serializer", "Landroidx/datastore/core/Serializer;", "corruptionHandler", "Landroidx/datastore/core/handlers/ReplaceFileCorruptionHandler;", "migrations", "", "Landroidx/datastore/core/DataMigration;", "scope", "Lkotlinx/coroutines/CoroutineScope;", "produceFile", "Lkotlin/Function0;", "Ljava/io/File;", "storage", "Landroidx/datastore/core/Storage;", "createInDeviceProtectedStorage", "context", "Landroid/content/Context;", "fileName", "", "datastore-core"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class DataStoreFactory {
     public static final DataStoreFactory INSTANCE = new DataStoreFactory();
 
@@ -78,7 +76,7 @@ public final class DataStoreFactory {
         return createInDeviceProtectedStorage$default(this, context, fileName, serializer, replaceFileCorruptionHandler, migrations, null, 32, null);
     }
 
-    public static /* synthetic */ DataStore create$default(DataStoreFactory dataStoreFactory, Storage storage, ReplaceFileCorruptionHandler replaceFileCorruptionHandler, List list, CoroutineScope coroutineScope, int i, Object obj) {
+    public static DataStore create$default(DataStoreFactory dataStoreFactory, Storage storage, ReplaceFileCorruptionHandler replaceFileCorruptionHandler, List list, CoroutineScope coroutineScope, int i, Object obj) {
         if ((i & 2) != 0) {
             replaceFileCorruptionHandler = null;
         }
@@ -94,7 +92,7 @@ public final class DataStoreFactory {
     private DataStoreFactory() {
     }
 
-    public static /* synthetic */ DataStore create$default(DataStoreFactory dataStoreFactory, Serializer serializer, ReplaceFileCorruptionHandler replaceFileCorruptionHandler, List list, CoroutineScope coroutineScope, Function0 function0, int i, Object obj) {
+    public static DataStore create$default(DataStoreFactory dataStoreFactory, Serializer serializer, ReplaceFileCorruptionHandler replaceFileCorruptionHandler, List list, CoroutineScope coroutineScope, Function0 function0, int i, Object obj) {
         if ((i & 2) != 0) {
             replaceFileCorruptionHandler = null;
         }
@@ -122,7 +120,7 @@ public final class DataStoreFactory {
         return new DataStoreImpl(storage, CollectionsKt.listOf(DataMigrationInitializer.Companion.getInitializer(migrations)), replaceFileCorruptionHandler != null ? replaceFileCorruptionHandler : new NoOpCorruptionHandler(), scope);
     }
 
-    public static /* synthetic */ DataStore createInDeviceProtectedStorage$default(DataStoreFactory dataStoreFactory, Context context, String str, Serializer serializer, ReplaceFileCorruptionHandler replaceFileCorruptionHandler, List list, CoroutineScope coroutineScope, int i, Object obj) {
+    public static DataStore createInDeviceProtectedStorage$default(DataStoreFactory dataStoreFactory, Context context, String str, Serializer serializer, ReplaceFileCorruptionHandler replaceFileCorruptionHandler, List list, CoroutineScope coroutineScope, int i, Object obj) {
         if ((i & 8) != 0) {
             replaceFileCorruptionHandler = null;
         }
@@ -141,8 +139,8 @@ public final class DataStoreFactory {
         Intrinsics.checkNotNullParameter(serializer, "serializer");
         Intrinsics.checkNotNullParameter(migrations, "migrations");
         Intrinsics.checkNotNullParameter(scope, "scope");
-        return new DataStoreImpl(new FileStorage(serializer, null, new Function0() { // from class: androidx.datastore.core.DataStoreFactory$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function0
+        return new DataStoreImpl(new FileStorage(serializer, null, new Function0() {
+            @Override
             public final Object invoke() {
                 File deviceProtectedDataStoreFile;
                 deviceProtectedDataStoreFile = DeviceProtectedDataStoreFile.deviceProtectedDataStoreFile(context, fileName);

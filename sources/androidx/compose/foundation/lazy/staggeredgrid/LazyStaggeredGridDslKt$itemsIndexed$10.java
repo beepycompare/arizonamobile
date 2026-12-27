@@ -7,21 +7,18 @@ import kotlin.Unit;
 import kotlin.jvm.functions.Function4;
 import kotlin.jvm.functions.Function5;
 import okhttp3.internal.ws.WebSocketProtocol;
-/* compiled from: LazyStaggeredGridDsl.kt */
 @Metadata(k = 3, mv = {2, 1, 0}, xi = 176)
-/* loaded from: classes.dex */
 public final class LazyStaggeredGridDslKt$itemsIndexed$10 implements Function4<LazyStaggeredGridItemScope, Integer, Composer, Integer, Unit> {
-    final /* synthetic */ Function5<LazyStaggeredGridItemScope, Integer, T, Composer, Integer, Unit> $itemContent;
-    final /* synthetic */ T[] $items;
+    final Function5<LazyStaggeredGridItemScope, Integer, T, Composer, Integer, Unit> $itemContent;
+    final T[] $items;
 
-    /* JADX WARN: Multi-variable type inference failed */
     public LazyStaggeredGridDslKt$itemsIndexed$10(Function5<? super LazyStaggeredGridItemScope, ? super Integer, ? super T, ? super Composer, ? super Integer, Unit> function5, T[] tArr) {
         this.$itemContent = function5;
         this.$items = tArr;
     }
 
-    @Override // kotlin.jvm.functions.Function4
-    public /* bridge */ /* synthetic */ Unit invoke(LazyStaggeredGridItemScope lazyStaggeredGridItemScope, Integer num, Composer composer, Integer num2) {
+    @Override
+    public Unit invoke(LazyStaggeredGridItemScope lazyStaggeredGridItemScope, Integer num, Composer composer, Integer num2) {
         invoke(lazyStaggeredGridItemScope, num.intValue(), composer, num2.intValue());
         return Unit.INSTANCE;
     }

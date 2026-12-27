@@ -11,13 +11,7 @@ import com.adjust.sdk.scheduler.SingleThreadFutureScheduler;
 import com.google.firebase.crashlytics.internal.common.IdManager;
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
 import io.appmetrica.analytics.plugins.PluginErrorDetails;
-import java.io.BufferedInputStream;
-import java.io.BufferedOutputStream;
-import java.io.FileNotFoundException;
-import java.io.InvalidClassException;
-import java.io.NotSerializableException;
 import java.io.ObjectInputStream;
-import java.io.ObjectOutputStream;
 import java.io.PrintWriter;
 import java.io.StringWriter;
 import java.math.BigInteger;
@@ -37,7 +31,6 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.regex.Pattern;
 import org.json.JSONObject;
-/* loaded from: classes3.dex */
 public class Util {
     private static final String fieldReadErrorMessage = "Unable to read '%s' field in migration device with message (%s)";
     public static final DecimalFormat SecondsDisplayFormat = newLocalDecimalFormat();
@@ -162,8 +155,8 @@ public class Util {
     }
 
     public static Object getAdvertisingInfoObject(final Context context, long j) {
-        return runSyncInPlayAdIdSchedulerWithTimeout(context, new Callable<Object>() { // from class: com.adjust.sdk.Util.1
-            @Override // java.util.concurrent.Callable
+        return runSyncInPlayAdIdSchedulerWithTimeout(context, new Callable<Object>() {
+            @Override
             public final Object call() {
                 try {
                     return Reflection.getAdvertisingInfoObject(context);
@@ -187,8 +180,8 @@ public class Util {
     }
 
     public static void getGoogleAdId(Context context, final OnGoogleAdIdReadListener onGoogleAdIdReadListener) {
-        new AsyncTaskExecutor<Context, String>() { // from class: com.adjust.sdk.Util.4
-            @Override // com.adjust.sdk.scheduler.AsyncTaskExecutor
+        new AsyncTaskExecutor<Context, String>() {
+            @Override
             public final String doInBackground(Context[] contextArr) {
                 ILogger logger = AdjustFactory.getLogger();
                 String googleAdId = Util.getGoogleAdId(contextArr[0]);
@@ -196,7 +189,7 @@ public class Util {
                 return googleAdId;
             }
 
-            @Override // com.adjust.sdk.scheduler.AsyncTaskExecutor
+            @Override
             public final void onPostExecute(String str) {
                 String str2 = str;
                 OnGoogleAdIdReadListener onGoogleAdIdReadListener2 = OnGoogleAdIdReadListener.this;
@@ -212,8 +205,8 @@ public class Util {
     }
 
     public static String getPlayAdId(final Context context, final Object obj, long j) {
-        return (String) runSyncInPlayAdIdSchedulerWithTimeout(context, new Callable<String>() { // from class: com.adjust.sdk.Util.2
-            @Override // java.util.concurrent.Callable
+        return (String) runSyncInPlayAdIdSchedulerWithTimeout(context, new Callable<String>() {
+            @Override
             public final String call() {
                 return Reflection.getPlayAdId(context, obj);
             }
@@ -384,8 +377,8 @@ public class Util {
     }
 
     public static Boolean isPlayTrackingEnabled(final Context context, final Object obj, long j) {
-        return (Boolean) runSyncInPlayAdIdSchedulerWithTimeout(context, new Callable<Boolean>() { // from class: com.adjust.sdk.Util.3
-            @Override // java.util.concurrent.Callable
+        return (Boolean) runSyncInPlayAdIdSchedulerWithTimeout(context, new Callable<Boolean>() {
+            @Override
             public final Boolean call() {
                 return Reflection.isPlayTrackingEnabled(context, obj);
             }
@@ -489,102 +482,111 @@ public class Util {
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:37:0x00a6 A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    /* JADX WARN: Type inference failed for: r3v10, types: [java.io.Closeable] */
-    /* JADX WARN: Type inference failed for: r3v19, types: [java.io.ObjectInputStream, com.adjust.sdk.ObjectInputFilterStream] */
-    /* JADX WARN: Type inference failed for: r3v8 */
-    /* JADX WARN: Type inference failed for: r4v10, types: [java.io.BufferedInputStream, java.io.InputStream] */
-    /* JADX WARN: Type inference failed for: r4v3 */
-    /* JADX WARN: Type inference failed for: r4v4 */
-    /* JADX WARN: Type inference failed for: r4v5 */
-    /* JADX WARN: Type inference failed for: r4v7 */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static <T> T readObject(Context context, String str, String str2, Class<T> cls) {
-        T t;
-        T t2;
-        Exception e;
-        ?? r4;
-        Object obj;
-        ?? r3;
-        T t3 = null;
-        try {
-        } catch (FileNotFoundException unused) {
-            t2 = null;
-        } catch (Exception e2) {
-            e = e2;
-            t = null;
-        }
-        try {
-            r4 = new BufferedInputStream(context.openFileInput(str));
-            try {
-                r3 = new ObjectInputFilterStream(r4);
-                try {
-                    t3 = cls.cast(r3.readObject());
-                    getLogger().debug("Read %s: %s", str2, t3);
-                } catch (InvalidClassException e3) {
-                    getLogger().error("Failed to validate %s class (%s)", str2, e3.getMessage());
-                } catch (ClassCastException e4) {
-                    getLogger().error("Failed to cast %s object (%s)", str2, e4.getMessage());
-                } catch (ClassNotFoundException e5) {
-                    getLogger().error("Failed to find %s class (%s)", str2, e5.getMessage());
-                } catch (Exception e6) {
-                    getLogger().error("Failed to read %s object (%s)", str2, e6.getMessage());
-                }
-            } catch (FileNotFoundException unused2) {
-                getLogger().debug("%s file not found", str2);
-                obj = r4;
-                r3 = obj;
-                if (r3 != 0) {
-                }
-                return t3;
-            } catch (Exception e7) {
-                e = e7;
-                getLogger().error("Failed to open %s file for reading (%s)", str2, e);
-                obj = r4;
-                r3 = obj;
-                if (r3 != 0) {
-                }
-                return t3;
-            }
-        } catch (FileNotFoundException unused3) {
-            T t4 = t3;
-            t3 = r3;
-            t2 = t4;
-            r4 = t3;
-            t3 = t2;
-            getLogger().debug("%s file not found", str2);
-            obj = r4;
-            r3 = obj;
-            if (r3 != 0) {
-            }
-            return t3;
-        } catch (Exception e8) {
-            e = e8;
-            T t5 = t3;
-            t3 = r3;
-            t = t5;
-            T t6 = t3;
-            t3 = t;
-            e = e;
-            r4 = t6;
-            getLogger().error("Failed to open %s file for reading (%s)", str2, e);
-            obj = r4;
-            r3 = obj;
-            if (r3 != 0) {
-            }
-            return t3;
-        }
-        if (r3 != 0) {
-            try {
-                r3.close();
-            } catch (Exception e9) {
-                getLogger().error("Failed to close %s file for reading (%s)", str2, e9);
-            }
-        }
-        return t3;
+    public static <T> T readObject(android.content.Context r3, java.lang.String r4, java.lang.String r5, java.lang.Class<T> r6) {
+        /*
+            r0 = 0
+            java.io.FileInputStream r3 = r3.openFileInput(r4)     // Catch: java.lang.Exception -> L7f java.io.FileNotFoundException -> L93
+            java.io.BufferedInputStream r4 = new java.io.BufferedInputStream     // Catch: java.lang.Exception -> L76 java.io.FileNotFoundException -> L7b
+            r4.<init>(r3)     // Catch: java.lang.Exception -> L76 java.io.FileNotFoundException -> L7b
+            com.adjust.sdk.ObjectInputFilterStream r3 = new com.adjust.sdk.ObjectInputFilterStream     // Catch: java.lang.Exception -> L74 java.io.FileNotFoundException -> L96
+            r3.<init>(r4)     // Catch: java.lang.Exception -> L74 java.io.FileNotFoundException -> L96
+            java.lang.Object r4 = r3.readObject()     // Catch: java.lang.Exception -> L26 java.lang.ClassCastException -> L3a java.io.InvalidClassException -> L4e java.lang.ClassNotFoundException -> L61
+            java.lang.Object r0 = r6.cast(r4)     // Catch: java.lang.Exception -> L26 java.lang.ClassCastException -> L3a java.io.InvalidClassException -> L4e java.lang.ClassNotFoundException -> L61
+            com.adjust.sdk.ILogger r4 = getLogger()     // Catch: java.lang.Exception -> L26 java.lang.ClassCastException -> L3a java.io.InvalidClassException -> L4e java.lang.ClassNotFoundException -> L61
+            java.lang.String r6 = "Read %s: %s"
+            java.lang.Object[] r1 = new java.lang.Object[]{r5, r0}     // Catch: java.lang.Exception -> L26 java.lang.ClassCastException -> L3a java.io.InvalidClassException -> L4e java.lang.ClassNotFoundException -> L61
+            r4.debug(r6, r1)     // Catch: java.lang.Exception -> L26 java.lang.ClassCastException -> L3a java.io.InvalidClassException -> L4e java.lang.ClassNotFoundException -> L61
+            goto La4
+        L26:
+            r4 = move-exception
+            com.adjust.sdk.ILogger r6 = getLogger()     // Catch: java.lang.Exception -> L76 java.io.FileNotFoundException -> L7b
+            java.lang.String r1 = "Failed to read %s object (%s)"
+            java.lang.String r4 = r4.getMessage()     // Catch: java.lang.Exception -> L76 java.io.FileNotFoundException -> L7b
+            java.lang.Object[] r4 = new java.lang.Object[]{r5, r4}     // Catch: java.lang.Exception -> L76 java.io.FileNotFoundException -> L7b
+            r6.error(r1, r4)     // Catch: java.lang.Exception -> L76 java.io.FileNotFoundException -> L7b
+            goto La4
+        L3a:
+            r4 = move-exception
+            com.adjust.sdk.ILogger r6 = getLogger()     // Catch: java.lang.Exception -> L76 java.io.FileNotFoundException -> L7b
+            java.lang.String r1 = "Failed to cast %s object (%s)"
+            java.lang.String r4 = r4.getMessage()     // Catch: java.lang.Exception -> L76 java.io.FileNotFoundException -> L7b
+            java.lang.Object[] r4 = new java.lang.Object[]{r5, r4}     // Catch: java.lang.Exception -> L76 java.io.FileNotFoundException -> L7b
+            r6.error(r1, r4)     // Catch: java.lang.Exception -> L76 java.io.FileNotFoundException -> L7b
+            goto La4
+        L4e:
+            r4 = move-exception
+            com.adjust.sdk.ILogger r6 = getLogger()     // Catch: java.lang.Exception -> L76 java.io.FileNotFoundException -> L7b
+            java.lang.String r1 = "Failed to validate %s class (%s)"
+            java.lang.String r4 = r4.getMessage()     // Catch: java.lang.Exception -> L76 java.io.FileNotFoundException -> L7b
+            java.lang.Object[] r4 = new java.lang.Object[]{r5, r4}     // Catch: java.lang.Exception -> L76 java.io.FileNotFoundException -> L7b
+            r6.error(r1, r4)     // Catch: java.lang.Exception -> L76 java.io.FileNotFoundException -> L7b
+            goto La4
+        L61:
+            r4 = move-exception
+            com.adjust.sdk.ILogger r6 = getLogger()     // Catch: java.lang.Exception -> L76 java.io.FileNotFoundException -> L7b
+            java.lang.String r1 = "Failed to find %s class (%s)"
+            java.lang.String r4 = r4.getMessage()     // Catch: java.lang.Exception -> L76 java.io.FileNotFoundException -> L7b
+            java.lang.Object[] r4 = new java.lang.Object[]{r5, r4}     // Catch: java.lang.Exception -> L76 java.io.FileNotFoundException -> L7b
+            r6.error(r1, r4)     // Catch: java.lang.Exception -> L76 java.io.FileNotFoundException -> L7b
+            goto La4
+        L74:
+            r3 = move-exception
+            goto L85
+        L76:
+            r4 = move-exception
+            r2 = r0
+            r0 = r3
+            r3 = r2
+            goto L81
+        L7b:
+            r2 = r0
+            r0 = r3
+            r3 = r2
+            goto L94
+        L7f:
+            r4 = move-exception
+            r3 = r0
+        L81:
+            r2 = r0
+            r0 = r3
+            r3 = r4
+            r4 = r2
+        L85:
+            com.adjust.sdk.ILogger r6 = getLogger()
+            java.lang.Object[] r3 = new java.lang.Object[]{r5, r3}
+            java.lang.String r1 = "Failed to open %s file for reading (%s)"
+            r6.error(r1, r3)
+            goto La3
+        L93:
+            r3 = r0
+        L94:
+            r4 = r0
+            r0 = r3
+        L96:
+            com.adjust.sdk.ILogger r3 = getLogger()
+            java.lang.Object[] r6 = new java.lang.Object[]{r5}
+            java.lang.String r1 = "%s file not found"
+            r3.debug(r1, r6)
+        La3:
+            r3 = r4
+        La4:
+            if (r3 == 0) goto Lb8
+            r3.close()     // Catch: java.lang.Exception -> Laa
+            goto Lb8
+        Laa:
+            r3 = move-exception
+            com.adjust.sdk.ILogger r4 = getLogger()
+            java.lang.Object[] r3 = new java.lang.Object[]{r5, r3}
+            java.lang.String r5 = "Failed to close %s file for reading (%s)"
+            r4.error(r5, r3)
+        Lb8:
+            return r0
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.adjust.sdk.Util.readObject(android.content.Context, java.lang.String, java.lang.String, java.lang.Class):java.lang.Object");
     }
 
     public static <T> T readObjectField(ObjectInputStream.GetField getField, String str, T t) {
@@ -619,55 +621,61 @@ public class Util {
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:29:0x0045 A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:35:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Type inference failed for: r3v1 */
-    /* JADX WARN: Type inference failed for: r3v2 */
-    /* JADX WARN: Type inference failed for: r3v4, types: [java.io.OutputStream, java.io.BufferedOutputStream] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static <T> void writeObject(T t, Context context, String str, String str2) {
-        ObjectOutputStream objectOutputStream;
-        ?? r3;
-        try {
-            try {
-                r3 = new BufferedOutputStream(context.openFileOutput(str, 0));
-            } catch (Exception e) {
-                e = e;
-                r3 = objectOutputStream;
-                getLogger().error("Failed to open %s for writing (%s)", str2, e);
-                objectOutputStream = r3;
-                if (objectOutputStream != null) {
-                }
-            }
-            try {
-                objectOutputStream = new ObjectOutputStream(r3);
-                try {
-                    objectOutputStream.writeObject(t);
-                    getLogger().debug("Wrote %s: %s", str2, t);
-                } catch (NotSerializableException unused) {
-                    getLogger().error("Failed to serialize %s", str2);
-                }
-            } catch (Exception e2) {
-                e = e2;
-                getLogger().error("Failed to open %s for writing (%s)", str2, e);
-                objectOutputStream = r3;
-                if (objectOutputStream != null) {
-                }
-            }
-        } catch (Exception e3) {
-            e = e3;
-            objectOutputStream = null;
-        }
-        if (objectOutputStream != null) {
-            try {
-                objectOutputStream.close();
-            } catch (Exception e4) {
-                getLogger().error("Failed to close %s file for writing (%s)", str2, e4);
-            }
-        }
+    public static <T> void writeObject(T r1, android.content.Context r2, java.lang.String r3, java.lang.String r4) {
+        /*
+            r0 = 0
+            java.io.FileOutputStream r2 = r2.openFileOutput(r3, r0)     // Catch: java.lang.Exception -> L32
+            java.io.BufferedOutputStream r3 = new java.io.BufferedOutputStream     // Catch: java.lang.Exception -> L30
+            r3.<init>(r2)     // Catch: java.lang.Exception -> L30
+            java.io.ObjectOutputStream r2 = new java.io.ObjectOutputStream     // Catch: java.lang.Exception -> L2e
+            r2.<init>(r3)     // Catch: java.lang.Exception -> L2e
+            r2.writeObject(r1)     // Catch: java.io.NotSerializableException -> L20 java.lang.Exception -> L30
+            com.adjust.sdk.ILogger r3 = getLogger()     // Catch: java.io.NotSerializableException -> L20 java.lang.Exception -> L30
+            java.lang.String r0 = "Wrote %s: %s"
+            java.lang.Object[] r1 = new java.lang.Object[]{r4, r1}     // Catch: java.io.NotSerializableException -> L20 java.lang.Exception -> L30
+            r3.debug(r0, r1)     // Catch: java.io.NotSerializableException -> L20 java.lang.Exception -> L30
+            goto L43
+        L20:
+            com.adjust.sdk.ILogger r1 = getLogger()     // Catch: java.lang.Exception -> L30
+            java.lang.String r3 = "Failed to serialize %s"
+            java.lang.Object[] r0 = new java.lang.Object[]{r4}     // Catch: java.lang.Exception -> L30
+            r1.error(r3, r0)     // Catch: java.lang.Exception -> L30
+            goto L43
+        L2e:
+            r1 = move-exception
+            goto L35
+        L30:
+            r1 = move-exception
+            goto L34
+        L32:
+            r1 = move-exception
+            r2 = 0
+        L34:
+            r3 = r2
+        L35:
+            com.adjust.sdk.ILogger r2 = getLogger()
+            java.lang.Object[] r1 = new java.lang.Object[]{r4, r1}
+            java.lang.String r0 = "Failed to open %s for writing (%s)"
+            r2.error(r0, r1)
+            r2 = r3
+        L43:
+            if (r2 == 0) goto L57
+            r2.close()     // Catch: java.lang.Exception -> L49
+            goto L57
+        L49:
+            r1 = move-exception
+            com.adjust.sdk.ILogger r2 = getLogger()
+            java.lang.Object[] r1 = new java.lang.Object[]{r4, r1}
+            java.lang.String r3 = "Failed to close %s file for writing (%s)"
+            r2.error(r3, r1)
+        L57:
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.adjust.sdk.Util.writeObject(java.lang.Object, android.content.Context, java.lang.String, java.lang.String):void");
     }
 
     public static Locale getLocale(Configuration configuration) {
@@ -682,7 +690,6 @@ public class Util {
         return Build.SUPPORTED_ABIS;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static String getGoogleAdId(Context context) {
         String str;
         Object advertisingInfoObject;

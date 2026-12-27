@@ -13,7 +13,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
 import ru.mrlargha.commonui.elements.donate.utils.GradientTextView;
-/* loaded from: classes6.dex */
 public final class DonatePurshaseItemBinding implements ViewBinding {
     public final ImageView animationThumb;
     public final LinearLayout blockContainer;
@@ -61,7 +60,7 @@ public final class DonatePurshaseItemBinding implements ViewBinding {
         this.tvSecondTitle = tvSecondTitle;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

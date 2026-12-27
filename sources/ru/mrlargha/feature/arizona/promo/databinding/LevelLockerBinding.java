@@ -9,7 +9,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.utils.ui.GradientText.ArizonaGradientTextView;
 import ru.mrlargha.feature.arizona.promo.R;
-/* loaded from: classes6.dex */
 public final class LevelLockerBinding implements ViewBinding {
     public final ImageView bgImage;
     private final FrameLayout rootView;
@@ -21,7 +20,7 @@ public final class LevelLockerBinding implements ViewBinding {
         this.text = arizonaGradientTextView;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

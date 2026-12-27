@@ -16,14 +16,12 @@ import androidx.appcompat.R;
 import androidx.appcompat.content.res.AppCompatResources;
 import androidx.core.view.TintableBackgroundView;
 import androidx.core.widget.TintableCompoundDrawablesView;
-/* loaded from: classes.dex */
 public class AppCompatMultiAutoCompleteTextView extends MultiAutoCompleteTextView implements TintableBackgroundView, EmojiCompatConfigurationView, TintableCompoundDrawablesView {
     private static final int[] TINT_ATTRS = {16843126};
     private final AppCompatEmojiEditTextHelper mAppCompatEmojiEditTextHelper;
     private final AppCompatBackgroundHelper mBackgroundTintHelper;
     private final AppCompatTextHelper mTextHelper;
 
-    /* loaded from: classes.dex */
     public final class InspectionCompanion implements android.view.inspector.InspectionCompanion<AppCompatMultiAutoCompleteTextView> {
         private int mBackgroundTintId;
         private int mBackgroundTintModeId;
@@ -31,7 +29,7 @@ public class AppCompatMultiAutoCompleteTextView extends MultiAutoCompleteTextVie
         private int mDrawableTintModeId;
         private boolean mPropertiesMapped = false;
 
-        @Override // android.view.inspector.InspectionCompanion
+        @Override
         public void mapProperties(PropertyMapper propertyMapper) {
             this.mBackgroundTintId = propertyMapper.mapObject("backgroundTint", R.attr.backgroundTint);
             this.mBackgroundTintModeId = propertyMapper.mapObject("backgroundTintMode", R.attr.backgroundTintMode);
@@ -40,7 +38,7 @@ public class AppCompatMultiAutoCompleteTextView extends MultiAutoCompleteTextVie
             this.mPropertiesMapped = true;
         }
 
-        @Override // android.view.inspector.InspectionCompanion
+        @Override
         public void readProperties(AppCompatMultiAutoCompleteTextView appCompatMultiAutoCompleteTextView, PropertyReader propertyReader) {
             if (!this.mPropertiesMapped) {
                 throw new InspectionCompanion.UninitializedPropertyMapException();
@@ -100,12 +98,12 @@ public class AppCompatMultiAutoCompleteTextView extends MultiAutoCompleteTextVie
         }
     }
 
-    @Override // android.widget.AutoCompleteTextView
+    @Override
     public void setDropDownBackgroundResource(int i) {
         setDropDownBackgroundDrawable(AppCompatResources.getDrawable(getContext(), i));
     }
 
-    @Override // android.view.View
+    @Override
     public void setBackgroundResource(int i) {
         super.setBackgroundResource(i);
         AppCompatBackgroundHelper appCompatBackgroundHelper = this.mBackgroundTintHelper;
@@ -114,7 +112,7 @@ public class AppCompatMultiAutoCompleteTextView extends MultiAutoCompleteTextVie
         }
     }
 
-    @Override // android.view.View
+    @Override
     public void setBackgroundDrawable(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
         AppCompatBackgroundHelper appCompatBackgroundHelper = this.mBackgroundTintHelper;
@@ -123,7 +121,7 @@ public class AppCompatMultiAutoCompleteTextView extends MultiAutoCompleteTextVie
         }
     }
 
-    @Override // androidx.core.view.TintableBackgroundView
+    @Override
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
         AppCompatBackgroundHelper appCompatBackgroundHelper = this.mBackgroundTintHelper;
         if (appCompatBackgroundHelper != null) {
@@ -131,7 +129,7 @@ public class AppCompatMultiAutoCompleteTextView extends MultiAutoCompleteTextVie
         }
     }
 
-    @Override // androidx.core.view.TintableBackgroundView
+    @Override
     public ColorStateList getSupportBackgroundTintList() {
         AppCompatBackgroundHelper appCompatBackgroundHelper = this.mBackgroundTintHelper;
         if (appCompatBackgroundHelper != null) {
@@ -140,7 +138,7 @@ public class AppCompatMultiAutoCompleteTextView extends MultiAutoCompleteTextVie
         return null;
     }
 
-    @Override // androidx.core.view.TintableBackgroundView
+    @Override
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
         AppCompatBackgroundHelper appCompatBackgroundHelper = this.mBackgroundTintHelper;
         if (appCompatBackgroundHelper != null) {
@@ -148,7 +146,7 @@ public class AppCompatMultiAutoCompleteTextView extends MultiAutoCompleteTextVie
         }
     }
 
-    @Override // androidx.core.view.TintableBackgroundView
+    @Override
     public PorterDuff.Mode getSupportBackgroundTintMode() {
         AppCompatBackgroundHelper appCompatBackgroundHelper = this.mBackgroundTintHelper;
         if (appCompatBackgroundHelper != null) {
@@ -157,7 +155,7 @@ public class AppCompatMultiAutoCompleteTextView extends MultiAutoCompleteTextVie
         return null;
     }
 
-    @Override // android.widget.TextView, android.view.View
+    @Override
     protected void drawableStateChanged() {
         super.drawableStateChanged();
         AppCompatBackgroundHelper appCompatBackgroundHelper = this.mBackgroundTintHelper;
@@ -170,7 +168,7 @@ public class AppCompatMultiAutoCompleteTextView extends MultiAutoCompleteTextVie
         }
     }
 
-    @Override // android.widget.TextView
+    @Override
     public void setTextAppearance(Context context, int i) {
         super.setTextAppearance(context, i);
         AppCompatTextHelper appCompatTextHelper = this.mTextHelper;
@@ -179,27 +177,27 @@ public class AppCompatMultiAutoCompleteTextView extends MultiAutoCompleteTextVie
         }
     }
 
-    @Override // android.widget.TextView, android.view.View
+    @Override
     public InputConnection onCreateInputConnection(EditorInfo editorInfo) {
         return this.mAppCompatEmojiEditTextHelper.onCreateInputConnection(AppCompatHintHelper.onCreateInputConnection(super.onCreateInputConnection(editorInfo), editorInfo, this), editorInfo);
     }
 
-    @Override // android.widget.TextView
+    @Override
     public void setKeyListener(KeyListener keyListener) {
         super.setKeyListener(this.mAppCompatEmojiEditTextHelper.getKeyListener(keyListener));
     }
 
-    @Override // androidx.appcompat.widget.EmojiCompatConfigurationView
+    @Override
     public void setEmojiCompatEnabled(boolean z) {
         this.mAppCompatEmojiEditTextHelper.setEnabled(z);
     }
 
-    @Override // androidx.appcompat.widget.EmojiCompatConfigurationView
+    @Override
     public boolean isEmojiCompatEnabled() {
         return this.mAppCompatEmojiEditTextHelper.isEnabled();
     }
 
-    @Override // android.widget.TextView
+    @Override
     public void setCompoundDrawables(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
         super.setCompoundDrawables(drawable, drawable2, drawable3, drawable4);
         AppCompatTextHelper appCompatTextHelper = this.mTextHelper;
@@ -208,7 +206,7 @@ public class AppCompatMultiAutoCompleteTextView extends MultiAutoCompleteTextVie
         }
     }
 
-    @Override // android.widget.TextView
+    @Override
     public void setCompoundDrawablesRelative(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
         super.setCompoundDrawablesRelative(drawable, drawable2, drawable3, drawable4);
         AppCompatTextHelper appCompatTextHelper = this.mTextHelper;
@@ -217,23 +215,23 @@ public class AppCompatMultiAutoCompleteTextView extends MultiAutoCompleteTextVie
         }
     }
 
-    @Override // androidx.core.widget.TintableCompoundDrawablesView
+    @Override
     public ColorStateList getSupportCompoundDrawablesTintList() {
         return this.mTextHelper.getCompoundDrawableTintList();
     }
 
-    @Override // androidx.core.widget.TintableCompoundDrawablesView
+    @Override
     public void setSupportCompoundDrawablesTintList(ColorStateList colorStateList) {
         this.mTextHelper.setCompoundDrawableTintList(colorStateList);
         this.mTextHelper.applyCompoundDrawablesTints();
     }
 
-    @Override // androidx.core.widget.TintableCompoundDrawablesView
+    @Override
     public PorterDuff.Mode getSupportCompoundDrawablesTintMode() {
         return this.mTextHelper.getCompoundDrawableTintMode();
     }
 
-    @Override // androidx.core.widget.TintableCompoundDrawablesView
+    @Override
     public void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode) {
         this.mTextHelper.setCompoundDrawableTintMode(mode);
         this.mTextHelper.applyCompoundDrawablesTints();

@@ -16,20 +16,16 @@ import io.reactivex.observables.ConnectableObservable;
 import java.util.List;
 import java.util.concurrent.Callable;
 import java.util.concurrent.TimeUnit;
-/* loaded from: classes5.dex */
 public final class ObservableInternalHelper {
     private ObservableInternalHelper() {
         throw new IllegalStateException("No instances!");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class SimpleGenerator<T, S> implements BiFunction<S, Emitter<T>, S> {
+    static final class SimpleGenerator<T, S> implements BiFunction<S, Emitter<T>, S> {
         final Consumer<Emitter<T>> consumer;
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // io.reactivex.functions.BiFunction
-        public /* bridge */ /* synthetic */ Object apply(Object obj, Object obj2) throws Exception {
+        @Override
+        public Object apply(Object obj, Object obj2) throws Exception {
             return apply((SimpleGenerator<T, S>) obj, (Emitter) ((Emitter) obj2));
         }
 
@@ -47,14 +43,11 @@ public final class ObservableInternalHelper {
         return new SimpleGenerator(consumer);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class SimpleBiGenerator<T, S> implements BiFunction<S, Emitter<T>, S> {
+    static final class SimpleBiGenerator<T, S> implements BiFunction<S, Emitter<T>, S> {
         final BiConsumer<S, Emitter<T>> consumer;
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // io.reactivex.functions.BiFunction
-        public /* bridge */ /* synthetic */ Object apply(Object obj, Object obj2) throws Exception {
+        @Override
+        public Object apply(Object obj, Object obj2) throws Exception {
             return apply((SimpleBiGenerator<T, S>) obj, (Emitter) ((Emitter) obj2));
         }
 
@@ -72,14 +65,11 @@ public final class ObservableInternalHelper {
         return new SimpleBiGenerator(biConsumer);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class ItemDelayFunction<T, U> implements Function<T, ObservableSource<T>> {
+    static final class ItemDelayFunction<T, U> implements Function<T, ObservableSource<T>> {
         final Function<? super T, ? extends ObservableSource<U>> itemDelay;
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // io.reactivex.functions.Function
-        public /* bridge */ /* synthetic */ Object apply(Object obj) throws Exception {
+        @Override
+        public Object apply(Object obj) throws Exception {
             return apply((ItemDelayFunction<T, U>) obj);
         }
 
@@ -87,7 +77,7 @@ public final class ObservableInternalHelper {
             this.itemDelay = function;
         }
 
-        @Override // io.reactivex.functions.Function
+        @Override
         public ObservableSource<T> apply(T t) throws Exception {
             return new ObservableTake((ObservableSource) ObjectHelper.requireNonNull(this.itemDelay.apply(t), "The itemDelay returned a null ObservableSource"), 1L).map(Functions.justFunction(t)).defaultIfEmpty(t);
         }
@@ -97,46 +87,40 @@ public final class ObservableInternalHelper {
         return new ItemDelayFunction(function);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class ObserverOnNext<T> implements Consumer<T> {
+    static final class ObserverOnNext<T> implements Consumer<T> {
         final Observer<T> observer;
 
         ObserverOnNext(Observer<T> observer) {
             this.observer = observer;
         }
 
-        @Override // io.reactivex.functions.Consumer
+        @Override
         public void accept(T t) throws Exception {
             this.observer.onNext(t);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class ObserverOnError<T> implements Consumer<Throwable> {
+    static final class ObserverOnError<T> implements Consumer<Throwable> {
         final Observer<T> observer;
 
         ObserverOnError(Observer<T> observer) {
             this.observer = observer;
         }
 
-        @Override // io.reactivex.functions.Consumer
+        @Override
         public void accept(Throwable th) throws Exception {
             this.observer.onError(th);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class ObserverOnComplete<T> implements Action {
+    static final class ObserverOnComplete<T> implements Action {
         final Observer<T> observer;
 
         ObserverOnComplete(Observer<T> observer) {
             this.observer = observer;
         }
 
-        @Override // io.reactivex.functions.Action
+        @Override
         public void run() throws Exception {
             this.observer.onComplete();
         }
@@ -154,9 +138,7 @@ public final class ObservableInternalHelper {
         return new ObserverOnComplete(observer);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class FlatMapWithCombinerInner<U, R, T> implements Function<U, R> {
+    static final class FlatMapWithCombinerInner<U, R, T> implements Function<U, R> {
         private final BiFunction<? super T, ? super U, ? extends R> combiner;
         private final T t;
 
@@ -165,21 +147,18 @@ public final class ObservableInternalHelper {
             this.t = t;
         }
 
-        @Override // io.reactivex.functions.Function
+        @Override
         public R apply(U u) throws Exception {
             return this.combiner.apply((T) this.t, u);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class FlatMapWithCombinerOuter<T, R, U> implements Function<T, ObservableSource<R>> {
+    static final class FlatMapWithCombinerOuter<T, R, U> implements Function<T, ObservableSource<R>> {
         private final BiFunction<? super T, ? super U, ? extends R> combiner;
         private final Function<? super T, ? extends ObservableSource<? extends U>> mapper;
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // io.reactivex.functions.Function
-        public /* bridge */ /* synthetic */ Object apply(Object obj) throws Exception {
+        @Override
+        public Object apply(Object obj) throws Exception {
             return apply((FlatMapWithCombinerOuter<T, R, U>) obj);
         }
 
@@ -188,7 +167,7 @@ public final class ObservableInternalHelper {
             this.mapper = function;
         }
 
-        @Override // io.reactivex.functions.Function
+        @Override
         public ObservableSource<R> apply(T t) throws Exception {
             return new ObservableMap((ObservableSource) ObjectHelper.requireNonNull(this.mapper.apply(t), "The mapper returned a null ObservableSource"), new FlatMapWithCombinerInner(this.combiner, t));
         }
@@ -198,14 +177,11 @@ public final class ObservableInternalHelper {
         return new FlatMapWithCombinerOuter(biFunction, function);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class FlatMapIntoIterable<T, U> implements Function<T, ObservableSource<U>> {
+    static final class FlatMapIntoIterable<T, U> implements Function<T, ObservableSource<U>> {
         private final Function<? super T, ? extends Iterable<? extends U>> mapper;
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // io.reactivex.functions.Function
-        public /* bridge */ /* synthetic */ Object apply(Object obj) throws Exception {
+        @Override
+        public Object apply(Object obj) throws Exception {
             return apply((FlatMapIntoIterable<T, U>) obj);
         }
 
@@ -213,7 +189,7 @@ public final class ObservableInternalHelper {
             this.mapper = function;
         }
 
-        @Override // io.reactivex.functions.Function
+        @Override
         public ObservableSource<U> apply(T t) throws Exception {
             return new ObservableFromIterable((Iterable) ObjectHelper.requireNonNull(this.mapper.apply(t), "The mapper returned a null Iterable"));
         }
@@ -223,11 +199,10 @@ public final class ObservableInternalHelper {
         return new FlatMapIntoIterable(function);
     }
 
-    /* loaded from: classes5.dex */
     enum MapToInt implements Function<Object, Object> {
         INSTANCE;
 
-        @Override // io.reactivex.functions.Function
+        @Override
         public Object apply(Object obj) throws Exception {
             return 0;
         }
@@ -253,13 +228,11 @@ public final class ObservableInternalHelper {
         return new ReplayFunction(function, scheduler);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class ZipIterableFunction<T, R> implements Function<List<ObservableSource<? extends T>>, ObservableSource<? extends R>> {
+    static final class ZipIterableFunction<T, R> implements Function<List<ObservableSource<? extends T>>, ObservableSource<? extends R>> {
         private final Function<? super Object[], ? extends R> zipper;
 
-        @Override // io.reactivex.functions.Function
-        public /* bridge */ /* synthetic */ Object apply(Object obj) throws Exception {
+        @Override
+        public Object apply(Object obj) throws Exception {
             return apply((List) ((List) obj));
         }
 
@@ -276,24 +249,20 @@ public final class ObservableInternalHelper {
         return new ZipIterableFunction(function);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class ReplayCallable<T> implements Callable<ConnectableObservable<T>> {
+    static final class ReplayCallable<T> implements Callable<ConnectableObservable<T>> {
         private final Observable<T> parent;
 
         ReplayCallable(Observable<T> observable) {
             this.parent = observable;
         }
 
-        @Override // java.util.concurrent.Callable
+        @Override
         public ConnectableObservable<T> call() {
             return this.parent.replay();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class BufferedReplayCallable<T> implements Callable<ConnectableObservable<T>> {
+    static final class BufferedReplayCallable<T> implements Callable<ConnectableObservable<T>> {
         private final int bufferSize;
         private final Observable<T> parent;
 
@@ -302,15 +271,13 @@ public final class ObservableInternalHelper {
             this.bufferSize = i;
         }
 
-        @Override // java.util.concurrent.Callable
+        @Override
         public ConnectableObservable<T> call() {
             return this.parent.replay(this.bufferSize);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class BufferedTimedReplayCallable<T> implements Callable<ConnectableObservable<T>> {
+    static final class BufferedTimedReplayCallable<T> implements Callable<ConnectableObservable<T>> {
         private final int bufferSize;
         private final Observable<T> parent;
         private final Scheduler scheduler;
@@ -325,15 +292,13 @@ public final class ObservableInternalHelper {
             this.scheduler = scheduler;
         }
 
-        @Override // java.util.concurrent.Callable
+        @Override
         public ConnectableObservable<T> call() {
             return this.parent.replay(this.bufferSize, this.time, this.unit, this.scheduler);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class TimedReplayCallable<T> implements Callable<ConnectableObservable<T>> {
+    static final class TimedReplayCallable<T> implements Callable<ConnectableObservable<T>> {
         private final Observable<T> parent;
         private final Scheduler scheduler;
         private final long time;
@@ -346,20 +311,18 @@ public final class ObservableInternalHelper {
             this.scheduler = scheduler;
         }
 
-        @Override // java.util.concurrent.Callable
+        @Override
         public ConnectableObservable<T> call() {
             return this.parent.replay(this.time, this.unit, this.scheduler);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class ReplayFunction<T, R> implements Function<Observable<T>, ObservableSource<R>> {
+    static final class ReplayFunction<T, R> implements Function<Observable<T>, ObservableSource<R>> {
         private final Scheduler scheduler;
         private final Function<? super Observable<T>, ? extends ObservableSource<R>> selector;
 
-        @Override // io.reactivex.functions.Function
-        public /* bridge */ /* synthetic */ Object apply(Object obj) throws Exception {
+        @Override
+        public Object apply(Object obj) throws Exception {
             return apply((Observable) ((Observable) obj));
         }
 

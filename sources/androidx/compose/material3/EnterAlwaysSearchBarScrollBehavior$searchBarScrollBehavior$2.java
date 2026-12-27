@@ -10,24 +10,20 @@ import kotlin.coroutines.jvm.internal.DebugMetadata;
 import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function3;
 import kotlinx.coroutines.CoroutineScope;
-/* compiled from: SearchBar.kt */
 @Metadata(d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0007\u0010\u0000\u001a\u00020\u0001*\u00020\u00022\u0006\u0010\u0003\u001a\u00020\u0004H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;", "velocity", ""}, k = 3, mv = {2, 0, 0}, xi = 48)
 @DebugMetadata(c = "androidx.compose.material3.EnterAlwaysSearchBarScrollBehavior$searchBarScrollBehavior$2", f = "SearchBar.kt", i = {}, l = {TypedValues.Custom.TYPE_BOOLEAN}, m = "invokeSuspend", n = {}, s = {})
-/* loaded from: classes.dex */
 final class EnterAlwaysSearchBarScrollBehavior$searchBarScrollBehavior$2 extends SuspendLambda implements Function3<CoroutineScope, Float, Continuation<? super Unit>, Object> {
-    /* synthetic */ float F$0;
+    float F$0;
     int label;
-    final /* synthetic */ EnterAlwaysSearchBarScrollBehavior this$0;
+    final EnterAlwaysSearchBarScrollBehavior this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public EnterAlwaysSearchBarScrollBehavior$searchBarScrollBehavior$2(EnterAlwaysSearchBarScrollBehavior enterAlwaysSearchBarScrollBehavior, Continuation<? super EnterAlwaysSearchBarScrollBehavior$searchBarScrollBehavior$2> continuation) {
+    EnterAlwaysSearchBarScrollBehavior$searchBarScrollBehavior$2(EnterAlwaysSearchBarScrollBehavior enterAlwaysSearchBarScrollBehavior, Continuation<? super EnterAlwaysSearchBarScrollBehavior$searchBarScrollBehavior$2> continuation) {
         super(3, continuation);
         this.this$0 = enterAlwaysSearchBarScrollBehavior;
     }
 
-    @Override // kotlin.jvm.functions.Function3
-    public /* bridge */ /* synthetic */ Object invoke(CoroutineScope coroutineScope, Float f, Continuation<? super Unit> continuation) {
+    @Override
+    public Object invoke(CoroutineScope coroutineScope, Float f, Continuation<? super Unit> continuation) {
         return invoke(coroutineScope, f.floatValue(), continuation);
     }
 
@@ -37,7 +33,7 @@ final class EnterAlwaysSearchBarScrollBehavior$searchBarScrollBehavior$2 extends
         return enterAlwaysSearchBarScrollBehavior$searchBarScrollBehavior$2.invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         Object m2498settleSearchBarOhffZ5M;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();

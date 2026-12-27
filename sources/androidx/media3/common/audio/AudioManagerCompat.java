@@ -14,7 +14,6 @@ import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
-/* loaded from: classes2.dex */
 public final class AudioManagerCompat {
     public static final int AUDIOFOCUS_GAIN = 1;
     public static final int AUDIOFOCUS_GAIN_TRANSIENT = 2;
@@ -28,7 +27,6 @@ public final class AudioManagerCompat {
     @Target({ElementType.TYPE_USE})
     @Documented
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes2.dex */
     public @interface AudioFocusGain {
     }
 
@@ -45,8 +43,8 @@ public final class AudioManagerCompat {
             Looper myLooper = Looper.myLooper();
             if (myLooper != null && myLooper != Looper.getMainLooper()) {
                 final ConditionVariable conditionVariable = new ConditionVariable();
-                BackgroundExecutor.get().execute(new Runnable() { // from class: androidx.media3.common.audio.AudioManagerCompat$$ExternalSyntheticLambda0
-                    @Override // java.lang.Runnable
+                BackgroundExecutor.get().execute(new Runnable() {
+                    @Override
                     public final void run() {
                         AudioManagerCompat.lambda$getAudioManager$0(applicationContext2, conditionVariable);
                     }
@@ -60,8 +58,7 @@ public final class AudioManagerCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ void lambda$getAudioManager$0(Context context, ConditionVariable conditionVariable) {
+    static void lambda$getAudioManager$0(Context context, ConditionVariable conditionVariable) {
         audioManager = (AudioManager) context.getSystemService(MimeTypes.BASE_TYPE_AUDIO);
         conditionVariable.open();
     }

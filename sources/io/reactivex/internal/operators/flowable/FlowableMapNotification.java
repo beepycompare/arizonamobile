@@ -9,7 +9,6 @@ import io.reactivex.internal.functions.ObjectHelper;
 import io.reactivex.internal.subscribers.SinglePostCompleteSubscriber;
 import java.util.concurrent.Callable;
 import org.reactivestreams.Subscriber;
-/* loaded from: classes5.dex */
 public final class FlowableMapNotification<T, R> extends AbstractFlowableWithUpstream<T, R> {
     final Callable<? extends R> onCompleteSupplier;
     final Function<? super Throwable, ? extends R> onErrorMapper;
@@ -22,12 +21,11 @@ public final class FlowableMapNotification<T, R> extends AbstractFlowableWithUps
         this.onCompleteSupplier = callable;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super R> subscriber) {
         this.source.subscribe((FlowableSubscriber) new MapNotificationSubscriber(subscriber, this.onNextMapper, this.onErrorMapper, this.onCompleteSupplier));
     }
 
-    /* loaded from: classes5.dex */
     static final class MapNotificationSubscriber<T, R> extends SinglePostCompleteSubscriber<T, R> {
         private static final long serialVersionUID = 2757120512858778108L;
         final Callable<? extends R> onCompleteSupplier;
@@ -41,7 +39,7 @@ public final class FlowableMapNotification<T, R> extends AbstractFlowableWithUps
             this.onCompleteSupplier = callable;
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             try {
                 Object requireNonNull = ObjectHelper.requireNonNull(this.onNextMapper.apply(t), "The onNext publisher returned is null");
@@ -53,8 +51,7 @@ public final class FlowableMapNotification<T, R> extends AbstractFlowableWithUps
             }
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             try {
                 complete(ObjectHelper.requireNonNull(this.onErrorMapper.apply(th), "The onError publisher returned is null"));
@@ -64,8 +61,7 @@ public final class FlowableMapNotification<T, R> extends AbstractFlowableWithUps
             }
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             try {
                 complete(ObjectHelper.requireNonNull(this.onCompleteSupplier.call(), "The onComplete publisher returned is null"));

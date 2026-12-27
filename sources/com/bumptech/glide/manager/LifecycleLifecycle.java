@@ -7,13 +7,11 @@ import androidx.lifecycle.OnLifecycleEvent;
 import com.bumptech.glide.util.Util;
 import java.util.HashSet;
 import java.util.Set;
-/* loaded from: classes4.dex */
 final class LifecycleLifecycle implements Lifecycle, LifecycleObserver {
     private final androidx.lifecycle.Lifecycle lifecycle;
     private final Set<LifecycleListener> lifecycleListeners = new HashSet();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public LifecycleLifecycle(androidx.lifecycle.Lifecycle lifecycle) {
+    LifecycleLifecycle(androidx.lifecycle.Lifecycle lifecycle) {
         this.lifecycle = lifecycle;
         lifecycle.addObserver(this);
     }
@@ -40,7 +38,7 @@ final class LifecycleLifecycle implements Lifecycle, LifecycleObserver {
         lifecycleOwner.getLifecycle().removeObserver(this);
     }
 
-    @Override // com.bumptech.glide.manager.Lifecycle
+    @Override
     public void addListener(LifecycleListener lifecycleListener) {
         this.lifecycleListeners.add(lifecycleListener);
         if (this.lifecycle.getCurrentState() == Lifecycle.State.DESTROYED) {
@@ -52,7 +50,7 @@ final class LifecycleLifecycle implements Lifecycle, LifecycleObserver {
         }
     }
 
-    @Override // com.bumptech.glide.manager.Lifecycle
+    @Override
     public void removeListener(LifecycleListener lifecycleListener) {
         this.lifecycleListeners.remove(lifecycleListener);
     }

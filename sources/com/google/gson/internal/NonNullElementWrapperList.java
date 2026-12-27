@@ -5,7 +5,6 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Objects;
 import java.util.RandomAccess;
-/* loaded from: classes5.dex */
 public class NonNullElementWrapperList<E> extends AbstractList<E> implements RandomAccess {
     private final ArrayList<E> delegate;
 
@@ -13,12 +12,12 @@ public class NonNullElementWrapperList<E> extends AbstractList<E> implements Ran
         this.delegate = (ArrayList) Objects.requireNonNull(arrayList);
     }
 
-    @Override // java.util.AbstractList, java.util.List
+    @Override
     public E get(int i) {
         return this.delegate.get(i);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override
     public int size() {
         return this.delegate.size();
     }
@@ -30,72 +29,72 @@ public class NonNullElementWrapperList<E> extends AbstractList<E> implements Ran
         throw new NullPointerException("Element must be non-null");
     }
 
-    @Override // java.util.AbstractList, java.util.List
+    @Override
     public E set(int i, E e) {
         return this.delegate.set(i, nonNull(e));
     }
 
-    @Override // java.util.AbstractList, java.util.List
+    @Override
     public void add(int i, E e) {
         this.delegate.add(i, nonNull(e));
     }
 
-    @Override // java.util.AbstractList, java.util.List
+    @Override
     public E remove(int i) {
         return this.delegate.remove(i);
     }
 
-    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override
     public void clear() {
         this.delegate.clear();
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override
     public boolean remove(Object obj) {
         return this.delegate.remove(obj);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override
     public boolean removeAll(Collection<?> collection) {
         return this.delegate.removeAll(collection);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override
     public boolean retainAll(Collection<?> collection) {
         return this.delegate.retainAll(collection);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override
     public boolean contains(Object obj) {
         return this.delegate.contains(obj);
     }
 
-    @Override // java.util.AbstractList, java.util.List
+    @Override
     public int indexOf(Object obj) {
         return this.delegate.indexOf(obj);
     }
 
-    @Override // java.util.AbstractList, java.util.List
+    @Override
     public int lastIndexOf(Object obj) {
         return this.delegate.lastIndexOf(obj);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override
     public Object[] toArray() {
         return this.delegate.toArray();
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override
     public <T> T[] toArray(T[] tArr) {
         return (T[]) this.delegate.toArray(tArr);
     }
 
-    @Override // java.util.AbstractList, java.util.Collection, java.util.List
+    @Override
     public boolean equals(Object obj) {
         return this.delegate.equals(obj);
     }
 
-    @Override // java.util.AbstractList, java.util.Collection, java.util.List
+    @Override
     public int hashCode() {
         return this.delegate.hashCode();
     }

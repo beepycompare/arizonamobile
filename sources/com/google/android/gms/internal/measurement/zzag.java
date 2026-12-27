@@ -2,8 +2,6 @@ package com.google.android.gms.internal.measurement;
 
 import java.util.Iterator;
 import java.util.List;
-/* compiled from: com.google.android.gms:play-services-measurement@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzag implements zzao {
     private final zzao zza;
     private final String zzb;
@@ -42,27 +40,27 @@ public final class zzag implements zzao {
         return this.zza;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzao
+    @Override
     public final String zzc() {
         throw new IllegalStateException("Control is not a String");
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzao
+    @Override
     public final zzao zzcG(String str, zzg zzgVar, List list) {
         throw new IllegalStateException("Control does not have functions");
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzao
+    @Override
     public final Double zzd() {
         throw new IllegalStateException("Control is not a double");
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzao
+    @Override
     public final Boolean zze() {
         throw new IllegalStateException("Control is not a boolean");
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzao
+    @Override
     public final Iterator zzf() {
         return null;
     }
@@ -71,7 +69,7 @@ public final class zzag implements zzao {
         return this.zzb;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzao
+    @Override
     public final zzao zzt() {
         return new zzag(this.zzb, this.zza.zzt());
     }

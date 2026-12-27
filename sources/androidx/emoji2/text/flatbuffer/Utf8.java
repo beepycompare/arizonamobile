@@ -2,7 +2,6 @@ package androidx.emoji2.text.flatbuffer;
 
 import com.google.common.base.Ascii;
 import java.nio.ByteBuffer;
-/* loaded from: classes2.dex */
 public abstract class Utf8 {
     private static Utf8 DEFAULT;
 
@@ -23,9 +22,7 @@ public abstract class Utf8 {
         DEFAULT = utf8;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class DecodeUtil {
+    static class DecodeUtil {
         private static char highSurrogate(int i) {
             return (char) ((i >>> 10) + okio.Utf8.HIGH_SURROGATE_HEADER);
         }
@@ -34,18 +31,15 @@ public abstract class Utf8 {
             return b > -65;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static boolean isOneByte(byte b) {
+        static boolean isOneByte(byte b) {
             return b >= 0;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static boolean isThreeBytes(byte b) {
+        static boolean isThreeBytes(byte b) {
             return b < -16;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static boolean isTwoBytes(byte b) {
+        static boolean isTwoBytes(byte b) {
             return b < -32;
         }
 
@@ -60,13 +54,11 @@ public abstract class Utf8 {
         DecodeUtil() {
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static void handleOneByte(byte b, char[] cArr, int i) {
+        static void handleOneByte(byte b, char[] cArr, int i) {
             cArr[i] = (char) b;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static void handleTwoBytes(byte b, byte b2, char[] cArr, int i) throws IllegalArgumentException {
+        static void handleTwoBytes(byte b, byte b2, char[] cArr, int i) throws IllegalArgumentException {
             if (b < -62) {
                 throw new IllegalArgumentException("Invalid UTF-8: Illegal leading byte in 2 bytes utf");
             }
@@ -76,16 +68,14 @@ public abstract class Utf8 {
             cArr[i] = (char) (((b & Ascii.US) << 6) | trailingByteValue(b2));
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static void handleThreeBytes(byte b, byte b2, byte b3, char[] cArr, int i) throws IllegalArgumentException {
+        static void handleThreeBytes(byte b, byte b2, byte b3, char[] cArr, int i) throws IllegalArgumentException {
             if (isNotTrailingByte(b2) || ((b == -32 && b2 < -96) || ((b == -19 && b2 >= -96) || isNotTrailingByte(b3)))) {
                 throw new IllegalArgumentException("Invalid UTF-8");
             }
             cArr[i] = (char) (((b & Ascii.SI) << 12) | (trailingByteValue(b2) << 6) | trailingByteValue(b3));
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static void handleFourBytes(byte b, byte b2, byte b3, byte b4, char[] cArr, int i) throws IllegalArgumentException {
+        static void handleFourBytes(byte b, byte b2, byte b3, byte b4, char[] cArr, int i) throws IllegalArgumentException {
             if (isNotTrailingByte(b2) || (((b << Ascii.FS) + (b2 + 112)) >> 30) != 0 || isNotTrailingByte(b3) || isNotTrailingByte(b4)) {
                 throw new IllegalArgumentException("Invalid UTF-8");
             }
@@ -95,7 +85,6 @@ public abstract class Utf8 {
         }
     }
 
-    /* loaded from: classes2.dex */
     static class UnpairedSurrogateException extends IllegalArgumentException {
         UnpairedSurrogateException(int i, int i2) {
             super("Unpaired surrogate at index " + i + " of " + i2);

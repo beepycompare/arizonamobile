@@ -16,7 +16,6 @@ import io.reactivex.internal.util.ErrorMode;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class ObservableConcatMapMaybe<T, R> extends Observable<R> {
     final ErrorMode errorMode;
     final Function<? super T, ? extends MaybeSource<? extends R>> mapper;
@@ -30,7 +29,7 @@ public final class ObservableConcatMapMaybe<T, R> extends Observable<R> {
         this.prefetch = i;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     protected void subscribeActual(Observer<? super R> observer) {
         if (ScalarXMapZHelper.tryAsMaybe(this.source, this.mapper, observer)) {
             return;
@@ -38,7 +37,6 @@ public final class ObservableConcatMapMaybe<T, R> extends Observable<R> {
         this.source.subscribe(new ConcatMapMaybeMainObserver(observer, this.mapper, this.prefetch, this.errorMode));
     }
 
-    /* loaded from: classes5.dex */
     static final class ConcatMapMaybeMainObserver<T, R> extends AtomicInteger implements Observer<T>, Disposable {
         static final int STATE_ACTIVE = 1;
         static final int STATE_INACTIVE = 0;
@@ -63,7 +61,7 @@ public final class ObservableConcatMapMaybe<T, R> extends Observable<R> {
             this.queue = new SpscLinkedArrayQueue(i);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -71,13 +69,13 @@ public final class ObservableConcatMapMaybe<T, R> extends Observable<R> {
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             this.queue.offer(t);
             drain();
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             if (this.errors.addThrowable(th)) {
                 if (this.errorMode == ErrorMode.IMMEDIATE) {
@@ -90,13 +88,13 @@ public final class ObservableConcatMapMaybe<T, R> extends Observable<R> {
             RxJavaPlugins.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             this.done = true;
             drain();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.cancelled = true;
             this.upstream.dispose();
@@ -107,7 +105,7 @@ public final class ObservableConcatMapMaybe<T, R> extends Observable<R> {
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.cancelled;
         }
@@ -195,9 +193,7 @@ public final class ObservableConcatMapMaybe<T, R> extends Observable<R> {
             observer.onError(atomicThrowable.terminate());
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* loaded from: classes5.dex */
-        public static final class ConcatMapMaybeObserver<R> extends AtomicReference<Disposable> implements MaybeObserver<R> {
+        static final class ConcatMapMaybeObserver<R> extends AtomicReference<Disposable> implements MaybeObserver<R> {
             private static final long serialVersionUID = -3051469169682093892L;
             final ConcatMapMaybeMainObserver<?, R> parent;
 
@@ -205,22 +201,22 @@ public final class ObservableConcatMapMaybe<T, R> extends Observable<R> {
                 this.parent = concatMapMaybeMainObserver;
             }
 
-            @Override // io.reactivex.MaybeObserver
+            @Override
             public void onSubscribe(Disposable disposable) {
                 DisposableHelper.replace(this, disposable);
             }
 
-            @Override // io.reactivex.MaybeObserver
+            @Override
             public void onSuccess(R r) {
                 this.parent.innerSuccess(r);
             }
 
-            @Override // io.reactivex.MaybeObserver
+            @Override
             public void onError(Throwable th) {
                 this.parent.innerError(th);
             }
 
-            @Override // io.reactivex.MaybeObserver
+            @Override
             public void onComplete() {
                 this.parent.innerComplete();
             }

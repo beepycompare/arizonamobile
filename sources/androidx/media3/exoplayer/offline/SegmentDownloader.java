@@ -28,7 +28,6 @@ import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executor;
-/* loaded from: classes3.dex */
 public abstract class SegmentDownloader<M extends FilterableManifest<M>> implements Downloader {
     private static final int BUFFER_SIZE_BYTES = 131072;
     public static final long DEFAULT_MAX_MERGED_SEGMENT_START_TIME_DIFF_MS = 20000;
@@ -48,7 +47,6 @@ public abstract class SegmentDownloader<M extends FilterableManifest<M>> impleme
 
     protected abstract List<Segment> getSegments(DataSource dataSource, M m, boolean z) throws IOException, InterruptedException;
 
-    /* loaded from: classes3.dex */
     protected static abstract class BaseFactory<M extends FilterableManifest<M>> implements SegmentDownloaderFactory {
         protected final CacheDataSource.Factory cacheDataSourceFactory;
         protected ParsingLoadable.Parser<M> manifestParser;
@@ -62,34 +60,32 @@ public abstract class SegmentDownloader<M extends FilterableManifest<M>> impleme
             this.manifestParser = parser;
         }
 
-        @Override // androidx.media3.exoplayer.offline.SegmentDownloaderFactory
+        @Override
         public BaseFactory<M> setExecutor(Executor executor) {
             this.executor = executor;
             return this;
         }
 
-        @Override // androidx.media3.exoplayer.offline.SegmentDownloaderFactory
+        @Override
         public BaseFactory<M> setMaxMergedSegmentStartTimeDiffMs(long j) {
             this.maxMergedSegmentStartTimeDiffMs = j;
             return this;
         }
 
-        @Override // androidx.media3.exoplayer.offline.SegmentDownloaderFactory
+        @Override
         public BaseFactory<M> setStartPositionUs(long j) {
             this.startPositionUs = j;
             return this;
         }
 
-        @Override // androidx.media3.exoplayer.offline.SegmentDownloaderFactory
+        @Override
         public BaseFactory<M> setDurationUs(long j) {
             this.durationUs = j;
             return this;
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    /* loaded from: classes3.dex */
-    public static class Segment implements Comparable<Segment> {
+    protected static class Segment implements Comparable<Segment> {
         public final DataSpec dataSpec;
         public final long startTimeUs;
 
@@ -98,7 +94,7 @@ public abstract class SegmentDownloader<M extends FilterableManifest<M>> impleme
             this.dataSpec = dataSpec;
         }
 
-        @Override // java.lang.Comparable
+        @Override
         public int compareTo(Segment segment) {
             return Long.compare(this.startTimeUs, segment.startTimeUs);
         }
@@ -124,8 +120,7 @@ public abstract class SegmentDownloader<M extends FilterableManifest<M>> impleme
         this.maxMergedSegmentStartTimeDiffUs = Util.msToUs(j);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // androidx.media3.exoplayer.offline.Downloader
+    @Override
     public final void download(Downloader.ProgressListener progressListener) throws IOException, InterruptedException {
         ArrayList<RunnableFutureTask<?, ?>> arrayList;
         int i;
@@ -244,7 +239,7 @@ public abstract class SegmentDownloader<M extends FilterableManifest<M>> impleme
         }
     }
 
-    @Override // androidx.media3.exoplayer.offline.Downloader
+    @Override
     public void cancel() {
         synchronized (this.activeRunnables) {
             this.isCanceled = true;
@@ -254,7 +249,7 @@ public abstract class SegmentDownloader<M extends FilterableManifest<M>> impleme
         }
     }
 
-    @Override // androidx.media3.exoplayer.offline.Downloader
+    @Override
     public final void remove() {
         CacheDataSource createDataSourceForRemovingDownload = this.cacheDataSourceFactory.createDataSourceForRemovingDownload();
         try {
@@ -282,20 +277,17 @@ public abstract class SegmentDownloader<M extends FilterableManifest<M>> impleme
     }
 
     protected final M getManifest(final DataSource dataSource, final DataSpec dataSpec, boolean z) throws InterruptedException, IOException {
-        return (M) execute(new Supplier() { // from class: androidx.media3.exoplayer.offline.SegmentDownloader$$ExternalSyntheticLambda0
-            @Override // com.google.common.base.Supplier
+        return (M) execute(new Supplier() {
+            @Override
             public final Object get() {
                 return SegmentDownloader.this.m8938xeae2e604(dataSource, dataSpec);
             }
         }, z);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$getManifest$0$androidx-media3-exoplayer-offline-SegmentDownloader  reason: not valid java name */
-    public /* synthetic */ RunnableFutureTask m8938xeae2e604(final DataSource dataSource, final DataSpec dataSpec) {
-        return new RunnableFutureTask<M, IOException>() { // from class: androidx.media3.exoplayer.offline.SegmentDownloader.1
-            /* JADX INFO: Access modifiers changed from: protected */
-            @Override // androidx.media3.common.util.RunnableFutureTask
+    RunnableFutureTask m8938xeae2e604(final DataSource dataSource, final DataSpec dataSpec) {
+        return new RunnableFutureTask<M, IOException>() {
+            @Override
             public M doWork() throws IOException {
                 return (M) ParsingLoadable.load(dataSource, SegmentDownloader.this.manifestParser, dataSpec, 4);
             }
@@ -390,7 +382,6 @@ public abstract class SegmentDownloader<M extends FilterableManifest<M>> impleme
         return dataSpec.uri.equals(dataSpec2.uri) && dataSpec.length != -1 && dataSpec.position + dataSpec.length == dataSpec2.position && Objects.equals(dataSpec.key, dataSpec2.key) && dataSpec.flags == dataSpec2.flags && dataSpec.httpMethod == dataSpec2.httpMethod && dataSpec.httpRequestHeaders.equals(dataSpec2.httpRequestHeaders);
     }
 
-    /* loaded from: classes3.dex */
     private static final class SegmentDownloadRunnable extends RunnableFutureTask<Void, IOException> {
         private final CacheWriter cacheWriter;
         public final CacheDataSource dataSource;
@@ -406,8 +397,7 @@ public abstract class SegmentDownloader<M extends FilterableManifest<M>> impleme
             this.cacheWriter = new CacheWriter(cacheDataSource, segment.dataSpec, bArr, progressNotifier);
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // androidx.media3.common.util.RunnableFutureTask
+        @Override
         public Void doWork() throws IOException {
             this.cacheWriter.cache();
             ProgressNotifier progressNotifier = this.progressNotifier;
@@ -418,15 +408,13 @@ public abstract class SegmentDownloader<M extends FilterableManifest<M>> impleme
             return null;
         }
 
-        @Override // androidx.media3.common.util.RunnableFutureTask
+        @Override
         protected void cancelWork() {
             this.cacheWriter.cancel();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class ProgressNotifier implements CacheWriter.ProgressListener {
+    private static final class ProgressNotifier implements CacheWriter.ProgressListener {
         private long bytesDownloaded;
         private final long contentLength;
         private final Downloader.ProgressListener progressListener;
@@ -441,7 +429,7 @@ public abstract class SegmentDownloader<M extends FilterableManifest<M>> impleme
             this.segmentsDownloaded = i2;
         }
 
-        @Override // androidx.media3.datasource.cache.CacheWriter.ProgressListener
+        @Override
         public void onProgress(long j, long j2, long j3) {
             long j4 = this.bytesDownloaded + j3;
             this.bytesDownloaded = j4;

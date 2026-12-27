@@ -6,8 +6,6 @@ import android.os.Parcelable;
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
 import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class zaw extends AbstractSafeParcelable {
     public static final Parcelable.Creator<zaw> CREATOR = new zax();
     final int zaa;
@@ -15,15 +13,14 @@ public final class zaw extends AbstractSafeParcelable {
     private final int zac;
     private final GoogleSignInAccount zad;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zaw(int i, Account account, int i2, GoogleSignInAccount googleSignInAccount) {
+    zaw(int i, Account account, int i2, GoogleSignInAccount googleSignInAccount) {
         this.zaa = i;
         this.zab = account;
         this.zac = i2;
         this.zad = googleSignInAccount;
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public final void writeToParcel(Parcel parcel, int i) {
         int i2 = this.zaa;
         int beginObjectHeader = SafeParcelWriter.beginObjectHeader(parcel);

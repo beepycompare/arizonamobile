@@ -1,6 +1,5 @@
 package com.arizona.launcher.updater.archive.download;
 
-import android.support.v4.media.session.PlaybackStateCompat;
 import androidx.constraintlayout.core.motion.utils.TypedValues;
 import androidx.media3.extractor.text.ttml.TtmlNode;
 import com.arizona.launcher.UpdateServiceContract;
@@ -9,13 +8,10 @@ import com.arizona.launcher.updater.archive.io.ArchiveStorageFailureClassifier;
 import com.arizona.launcher.updater.archive.io.JvmArchiveDirectoryCreator;
 import com.google.android.gms.common.internal.ImagesContract;
 import com.google.firebase.analytics.FirebaseAnalytics;
-import java.io.EOFException;
 import java.io.File;
 import java.io.IOException;
 import java.io.InterruptedIOException;
-import java.io.RandomAccessFile;
 import java.util.Set;
-import java.util.concurrent.atomic.AtomicLong;
 import kotlin.Metadata;
 import kotlin.NoWhenBranchMatchedException;
 import kotlin.Unit;
@@ -34,10 +30,7 @@ import okhttp3.Call;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.Response;
-import okio.BufferedSource;
-/* compiled from: ArchiveResumableHttpEngine.kt */
 @Metadata(d1 = {"\u0000®\u0001\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\t\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0003\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0000\b\u0001\u0018\u0000 I2\u00020\u0001:\u0005EFGHIB=\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\b\b\u0002\u0010\b\u001a\u00020\t\u0012\b\b\u0002\u0010\n\u001a\u00020\t\u0012\b\b\u0002\u0010\u000b\u001a\u00020\f¢\u0006\u0004\b\r\u0010\u000eJ@\u0010\u000f\u001a\u00020\u00102\u0006\u0010\u0011\u001a\u00020\u00122\u0006\u0010\u0013\u001a\u00020\u00142\u0006\u0010\u0015\u001a\u00020\u00072\f\u0010\u0016\u001a\b\u0012\u0004\u0012\u00020\u00180\u00172\u0012\u0010\u0019\u001a\u000e\u0012\u0004\u0012\u00020\t\u0012\u0004\u0012\u00020\u00180\u001aJ\u0010\u0010\u001b\u001a\u00020\u001c2\u0006\u0010\u0011\u001a\u00020\u0012H\u0002J(\u0010\u001d\u001a\u00020\u00102\u0006\u0010\u0011\u001a\u00020\u00122\u0006\u0010\u001e\u001a\u00020\t2\u0006\u0010\u0015\u001a\u00020\u00072\u0006\u0010\u001f\u001a\u00020\u0010H\u0002J\u0010\u0010 \u001a\u00020!2\u0006\u0010\"\u001a\u00020#H\u0002J4\u0010$\u001a\u00020\u00102\u0006\u0010\u0011\u001a\u00020\u00122\u0006\u0010%\u001a\u00020&2\u0006\u0010\u0013\u001a\u00020\u00142\u0012\u0010\u0019\u001a\u000e\u0012\u0004\u0012\u00020\t\u0012\u0004\u0012\u00020\u00180\u001aH\u0002J<\u0010'\u001a\u00020\u00102\u0006\u0010\u0011\u001a\u00020\u00122\u0006\u0010%\u001a\u00020&2\u0006\u0010(\u001a\u00020)2\u0012\u0010\u0019\u001a\u000e\u0012\u0004\u0012\u00020\t\u0012\u0004\u0012\u00020\u00180\u001a2\u0006\u0010\u0013\u001a\u00020\u0014H\u0002J4\u0010*\u001a\u00020\u00102\u0006\u0010\u0011\u001a\u00020\u00122\u0006\u0010(\u001a\u00020)2\u0012\u0010\u0019\u001a\u000e\u0012\u0004\u0012\u00020\t\u0012\u0004\u0012\u00020\u00180\u001a2\u0006\u0010\u0013\u001a\u00020\u0014H\u0002J<\u0010+\u001a\u00020\u00102\u0006\u0010\u0011\u001a\u00020\u00122\u0006\u0010%\u001a\u00020&2\u0006\u0010(\u001a\u00020)2\u0012\u0010\u0019\u001a\u000e\u0012\u0004\u0012\u00020\t\u0012\u0004\u0012\u00020\u00180\u001a2\u0006\u0010\u0013\u001a\u00020\u0014H\u0002J\u0018\u0010,\u001a\u00020\u00072\u0006\u0010%\u001a\u00020&2\u0006\u0010(\u001a\u00020)H\u0002J\u0018\u0010-\u001a\u00020.2\u0006\u0010/\u001a\u0002002\u0006\u00101\u001a\u000202H\u0002JD\u00103\u001a\u00020\u00102\u0006\u0010\u0011\u001a\u00020\u00122\u0006\u0010\u001e\u001a\u00020\t2\u0006\u00104\u001a\u00020\t2\u0006\u0010(\u001a\u00020)2\u0012\u0010\u0019\u001a\u000e\u0012\u0004\u0012\u00020\t\u0012\u0004\u0012\u00020\u00180\u001a2\u0006\u0010\u0013\u001a\u00020\u0014H\u0002J,\u00105\u001a\u00020\u00182\u0006\u0010\u0011\u001a\u00020\u00122\u0006\u00106\u001a\u00020\t2\b\u00107\u001a\u0004\u0018\u0001022\b\u00108\u001a\u0004\u0018\u000102H\u0002J,\u00109\u001a\u00020:2\u0006\u0010;\u001a\u0002022\u0006\u0010\u001e\u001a\u00020\t2\b\u00107\u001a\u0004\u0018\u0001022\b\u00108\u001a\u0004\u0018\u000102H\u0002J\u0014\u0010<\u001a\u0004\u0018\u00010=2\b\u0010>\u001a\u0004\u0018\u000102H\u0002J\u0014\u0010?\u001a\u0004\u0018\u0001022\b\u0010>\u001a\u0004\u0018\u000102H\u0002J\u0010\u0010@\u001a\u00020\u00072\u0006\u0010A\u001a\u00020BH\u0002J\u0010\u0010C\u001a\u00020\u00072\u0006\u0010A\u001a\u00020DH\u0002R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\fX\u0082\u0004¢\u0006\u0002\n\u0000Ê\u0001\f\bK\u0012\b\bL\u0012\u0004\b\u0003\u0010\u0000¨\u0006J"}, d2 = {"Lcom/arizona/launcher/updater/archive/download/ArchiveResumableHttpEngine;", "", "client", "Lokhttp3/OkHttpClient;", "resumeStore", "Lcom/arizona/launcher/updater/archive/download/ArchiveDownloadResumeStore;", "allowInsecureLoopback", "", "forceEveryBytes", "", "progressMinIntervalMs", "directoryCreator", "Lcom/arizona/launcher/updater/archive/io/ArchiveDirectoryCreator;", "<init>", "(Lokhttp3/OkHttpClient;Lcom/arizona/launcher/updater/archive/download/ArchiveDownloadResumeStore;ZJJLcom/arizona/launcher/updater/archive/io/ArchiveDirectoryCreator;)V", "executeAttempt", "Lcom/arizona/launcher/updater/archive/download/ArchiveResumableHttpEngine$AttemptResult;", "request", "Lcom/arizona/launcher/updater/archive/download/ArchiveDownloadRequest;", "session", "Lcom/arizona/launcher/updater/archive/download/ArchiveOwnedDownloadSession;", "allowInvalidResumeReset", "ensureActiveAtTaskStart", "Lkotlin/Function0;", "", "progress", "Lkotlin/Function1;", "prepareOwned", "Lcom/arizona/launcher/updater/archive/download/ArchiveResumableHttpEngine$ResumePreparation;", "normalizeOwnedResult", "startOffset", "result", "discardArtifactsOwned", "Lcom/arizona/launcher/updater/archive/download/ArchiveResumableHttpEngine$ArtifactDiscardResult;", FirebaseAnalytics.Param.DESTINATION, "Ljava/io/File;", "runDownload", "preparation", "Lcom/arizona/launcher/updater/archive/download/ArchiveResumableHttpEngine$ResumePreparation$Ready;", "consumeTerminalResponse", "response", "Lokhttp3/Response;", "consumeFreshResponse", "consumeResumeResponse", "validatorsMatch", "resumeRejected", "Lcom/arizona/launcher/updater/archive/download/ArchiveResumableHttpEngine$AttemptResult$Failed;", "httpStatus", "", UpdateServiceContract.BundleKey.DETAIL, "", "writeBody", "expectedBodyBytes", "persistCommittedOffset", "committedOffset", "strongEtag", "lastModified", "buildRequest", "Lokhttp3/Request;", ImagesContract.URL, "parseContentRange", "Lcom/arizona/launcher/updater/archive/download/ArchiveResumableHttpEngine$ParsedContentRange;", "raw", "strongEtagOrNull", "isCanceledIo", "error", "Ljava/io/IOException;", "isStorageFailure", "", "ResumePreparation", "ArtifactDiscardResult", "AttemptResult", "ParsedContentRange", "Companion", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class ArchiveResumableHttpEngine {
     @Deprecated
     public static final long DEFAULT_FORCE_EVERY_BYTES = 262144;
@@ -88,7 +81,7 @@ public final class ArchiveResumableHttpEngine {
         }
     }
 
-    public /* synthetic */ ArchiveResumableHttpEngine(OkHttpClient okHttpClient, ArchiveDownloadResumeStore archiveDownloadResumeStore, boolean z, long j, long j2, ArchiveDirectoryCreator archiveDirectoryCreator, int i, DefaultConstructorMarker defaultConstructorMarker) {
+    public ArchiveResumableHttpEngine(OkHttpClient okHttpClient, ArchiveDownloadResumeStore archiveDownloadResumeStore, boolean z, long j, long j2, ArchiveDirectoryCreator archiveDirectoryCreator, int i, DefaultConstructorMarker defaultConstructorMarker) {
         this(okHttpClient, archiveDownloadResumeStore, z, (i & 8) != 0 ? 262144L : j, (i & 16) != 0 ? 300L : j2, (i & 32) != 0 ? JvmArchiveDirectoryCreator.INSTANCE : archiveDirectoryCreator);
     }
 
@@ -230,10 +223,6 @@ public final class ArchiveResumableHttpEngine {
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r6v1, types: [java.lang.String] */
-    /* JADX WARN: Type inference failed for: r6v3 */
-    /* JADX WARN: Type inference failed for: r6v4 */
     private final AttemptResult runDownload(ArchiveDownloadRequest archiveDownloadRequest, ResumePreparation.Ready ready, ArchiveOwnedDownloadSession archiveOwnedDownloadSession, Function1<? super Long, Unit> function1) {
         Throwable th;
         String url = archiveDownloadRequest.getUrl();
@@ -402,225 +391,19 @@ public final class ArchiveResumableHttpEngine {
         return new AttemptResult.Failed(new ArchiveHttpResponseException(i, str), false, Integer.valueOf(i), true, false, false, 50, null);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:30:0x00d3, code lost:
-        r1 = r0;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:69:0x0206, code lost:
-        kotlin.io.CloseableKt.closeFinally(r6, r0);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:70:0x0209, code lost:
-        kotlin.io.CloseableKt.closeFinally(r4, r0);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:71:0x020c, code lost:
-        return r23;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:72:0x020d, code lost:
-        r0 = th;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private final AttemptResult writeBody(ArchiveDownloadRequest archiveDownloadRequest, long j, long j2, Response response, Function1<? super Long, Unit> function1, ArchiveOwnedDownloadSession archiveOwnedDownloadSession) {
-        AttemptResult.Failed failed;
-        BufferedSource bufferedSource;
-        Throwable th;
-        AttemptResult.Failed failed2;
-        Throwable th2;
-        String obj;
-        ArchiveResumableHttpEngine archiveResumableHttpEngine = this;
-        long j3 = j2;
-        String strongEtagOrNull = archiveResumableHttpEngine.strongEtagOrNull(Response.header$default(response, "ETag", null, 2, null));
-        String header$default = Response.header$default(response, "Last-Modified", null, 2, null);
-        String str = (header$default == null || (obj = StringsKt.trim((CharSequence) header$default).toString()) == null || obj.length() <= 0) ? null : obj;
-        File parentFile = archiveDownloadRequest.getDestination().getParentFile();
-        if (parentFile == null) {
-            return new AttemptResult.Failed(new IOException("destination has no parent"), false, null, false, false, false, 62, null);
-        }
-        try {
-            if ((!parentFile.exists() && !archiveResumableHttpEngine.directoryCreator.createDirectories(parentFile)) || !parentFile.isDirectory()) {
-                return new AttemptResult.Failed(new IOException("destination parent unavailable"), false, null, false, false, false, 62, null);
-            }
-            AtomicLong atomicLong = new AtomicLong(j);
-            Ref.LongRef longRef = new Ref.LongRef();
-            try {
-                RandomAccessFile randomAccessFile = new RandomAccessFile(archiveDownloadRequest.getDestination(), "rw");
-                try {
-                    RandomAccessFile randomAccessFile2 = randomAccessFile;
-                    try {
-                        if (j != 0) {
-                            if (randomAccessFile2.length() < j) {
-                                failed = new AttemptResult.Failed(new IOException("partial file shorter than durable resume offset"), false, null, true, false, false, 54, null);
-                            } else if (randomAccessFile2.length() > archiveDownloadRequest.getExpectedSize()) {
-                                failed = new AttemptResult.Failed(new IOException("partial file longer than expected package size"), false, null, true, false, false, 54, null);
-                            } else if (randomAccessFile2.length() < archiveDownloadRequest.getExpectedSize()) {
-                                randomAccessFile2.setLength(archiveDownloadRequest.getExpectedSize());
-                            }
-                            CloseableKt.closeFinally(randomAccessFile, null);
-                            return failed;
-                        }
-                        randomAccessFile2.setLength(archiveDownloadRequest.getExpectedSize());
-                        randomAccessFile2.seek(j);
-                        BufferedSource source = response.body().source();
-                        try {
-                            BufferedSource bufferedSource2 = source;
-                            byte[] bArr = new byte[65536];
-                            String str2 = strongEtagOrNull;
-                            long j4 = 0;
-                            long j5 = 0;
-                            while (true) {
-                                Ref.LongRef longRef2 = longRef;
-                                try {
-                                    try {
-                                        if (j4 >= j3) {
-                                            AtomicLong atomicLong2 = atomicLong;
-                                            RandomAccessFile randomAccessFile3 = randomAccessFile;
-                                            BufferedSource bufferedSource3 = source;
-                                            byte[] bArr2 = bArr;
-                                            String str3 = str;
-                                            RandomAccessFile randomAccessFile4 = randomAccessFile2;
-                                            if (bufferedSource2.read(bArr2, 0, 1) >= 0) {
-                                                AttemptResult.Failed failed3 = new AttemptResult.Failed(new IOException("response body longer than promised length"), true, null, false, false, false, 60, null);
-                                                CloseableKt.closeFinally(bufferedSource3, null);
-                                                CloseableKt.closeFinally(randomAccessFile3, null);
-                                                return failed3;
-                                            }
-                                            Unit unit = Unit.INSTANCE;
-                                            CloseableKt.closeFinally(bufferedSource3, null);
-                                            if (atomicLong2.get() != archiveDownloadRequest.getExpectedSize()) {
-                                                randomAccessFile4.getFD().sync();
-                                                persistCommittedOffset(archiveDownloadRequest, j + j2, str2, str3);
-                                            }
-                                            Unit unit2 = Unit.INSTANCE;
-                                            CloseableKt.closeFinally(randomAccessFile3, null);
-                                            writeBody$reportProgress(archiveDownloadRequest, longRef2, this, function1, archiveDownloadRequest.getExpectedSize(), true);
-                                            return AttemptResult.Completed.INSTANCE;
-                                        }
-                                        try {
-                                            if (archiveOwnedDownloadSession.isCancellationRequested() || Thread.currentThread().isInterrupted()) {
-                                                break;
-                                            }
-                                            int read = bufferedSource2.read(bArr, 0, (int) Math.min((long) PlaybackStateCompat.ACTION_PREPARE_FROM_SEARCH, Math.min(j3 - j4, archiveResumableHttpEngine.forceEveryBytes - j5)));
-                                            try {
-                                                if (read < 0) {
-                                                    failed2 = new AttemptResult.Failed(new EOFException("response body truncated: got=" + j4 + " expected=" + j3), false, null, false, false, false, 62, null);
-                                                    th2 = null;
-                                                    break;
-                                                }
-                                                if (read != 0) {
-                                                    AtomicLong atomicLong3 = atomicLong;
-                                                    long j6 = read;
-                                                    if (j + j4 + j6 > archiveDownloadRequest.getExpectedSize()) {
-                                                        failed2 = new AttemptResult.Failed(new IOException("response body exceeds expected package size"), true, null, false, false, false, 60, null);
-                                                        th2 = null;
-                                                        break;
-                                                    }
-                                                    randomAccessFile2.write(bArr, 0, read);
-                                                    long j7 = j4 + j6;
-                                                    j5 += j6;
-                                                    RandomAccessFile randomAccessFile5 = randomAccessFile;
-                                                    RandomAccessFile randomAccessFile6 = randomAccessFile2;
-                                                    long j8 = j + j7;
-                                                    byte[] bArr3 = bArr;
-                                                    BufferedSource bufferedSource4 = bufferedSource2;
-                                                    bufferedSource = source;
-                                                    archiveResumableHttpEngine = this;
-                                                    try {
-                                                        writeBody$reportProgress$default(archiveDownloadRequest, longRef2, archiveResumableHttpEngine, function1, j8, false, 32, null);
-                                                        if (j5 < archiveResumableHttpEngine.forceEveryBytes && j7 != j2) {
-                                                            longRef = longRef2;
-                                                            randomAccessFile = randomAccessFile5;
-                                                            atomicLong = atomicLong3;
-                                                            source = bufferedSource;
-                                                            bufferedSource2 = bufferedSource4;
-                                                            bArr = bArr3;
-                                                            randomAccessFile2 = randomAccessFile6;
-                                                            j4 = j7;
-                                                        }
-                                                        randomAccessFile6.getFD().sync();
-                                                        String str4 = str;
-                                                        String str5 = str2;
-                                                        archiveResumableHttpEngine.persistCommittedOffset(archiveDownloadRequest, j8, str5, str4);
-                                                        str2 = str5;
-                                                        atomicLong3.set(j8);
-                                                        writeBody$reportProgress(archiveDownloadRequest, longRef2, this, function1, j8, true);
-                                                        archiveResumableHttpEngine = this;
-                                                        longRef = longRef2;
-                                                        str = str4;
-                                                        randomAccessFile = randomAccessFile5;
-                                                        atomicLong = atomicLong3;
-                                                        source = bufferedSource;
-                                                        bufferedSource2 = bufferedSource4;
-                                                        bArr = bArr3;
-                                                        j5 = 0;
-                                                        randomAccessFile2 = randomAccessFile6;
-                                                        j4 = j7;
-                                                    } catch (Throwable th3) {
-                                                        th = th3;
-                                                        th = th;
-                                                        try {
-                                                            throw th;
-                                                        } catch (Throwable th4) {
-                                                            try {
-                                                                CloseableKt.closeFinally(bufferedSource, th);
-                                                                throw th4;
-                                                            } catch (Throwable th5) {
-                                                                th = th5;
-                                                                Throwable th6 = th;
-                                                                throw th6;
-                                                            }
-                                                        }
-                                                    }
-                                                } else {
-                                                    archiveResumableHttpEngine = this;
-                                                    longRef = longRef2;
-                                                    bufferedSource2 = bufferedSource2;
-                                                }
-                                                j3 = j2;
-                                            } catch (Throwable th7) {
-                                                th = th7;
-                                                bufferedSource = source;
-                                                throw th;
-                                            }
-                                        } catch (Throwable th8) {
-                                            th = th8;
-                                            bufferedSource = source;
-                                        }
-                                    } catch (Throwable th9) {
-                                        th = th9;
-                                        Throwable th62 = th;
-                                        throw th62;
-                                    }
-                                } catch (IOException e) {
-                                    e = e;
-                                    archiveResumableHttpEngine = this;
-                                    return (archiveOwnedDownloadSession.isCancellationRequested() || archiveResumableHttpEngine.isCanceledIo(e)) ? AttemptResult.Canceled.INSTANCE : new AttemptResult.Failed(e, false, null, false, false, archiveResumableHttpEngine.isStorageFailure(e), 30, null);
-                                }
-                            }
-                            RandomAccessFile randomAccessFile7 = randomAccessFile;
-                            BufferedSource bufferedSource5 = source;
-                            AttemptResult.Canceled canceled = AttemptResult.Canceled.INSTANCE;
-                            CloseableKt.closeFinally(bufferedSource5, null);
-                            CloseableKt.closeFinally(randomAccessFile7, null);
-                            return canceled;
-                        } catch (Throwable th10) {
-                            th = th10;
-                            bufferedSource = source;
-                        }
-                    } catch (Throwable th11) {
-                        th = th11;
-                    }
-                } catch (Throwable th12) {
-                    th = th12;
-                }
-            } catch (IOException e2) {
-                e = e2;
-            }
-        } catch (IOException e3) {
-            return new AttemptResult.Failed(e3, false, null, false, false, ArchiveStorageFailureClassifier.INSTANCE.isNoSpace(e3), 30, null);
-        }
+    private final com.arizona.launcher.updater.archive.download.ArchiveResumableHttpEngine.AttemptResult writeBody(com.arizona.launcher.updater.archive.download.ArchiveDownloadRequest r33, long r34, long r36, okhttp3.Response r38, kotlin.jvm.functions.Function1<? super java.lang.Long, kotlin.Unit> r39, com.arizona.launcher.updater.archive.download.ArchiveOwnedDownloadSession r40) {
+        /*
+            Method dump skipped, instructions count: 941
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.arizona.launcher.updater.archive.download.ArchiveResumableHttpEngine.writeBody(com.arizona.launcher.updater.archive.download.ArchiveDownloadRequest, long, long, okhttp3.Response, kotlin.jvm.functions.Function1, com.arizona.launcher.updater.archive.download.ArchiveOwnedDownloadSession):com.arizona.launcher.updater.archive.download.ArchiveResumableHttpEngine$AttemptResult");
     }
 
-    static /* synthetic */ void writeBody$reportProgress$default(ArchiveDownloadRequest archiveDownloadRequest, Ref.LongRef longRef, ArchiveResumableHttpEngine archiveResumableHttpEngine, Function1 function1, long j, boolean z, int i, Object obj) {
+    static void writeBody$reportProgress$default(ArchiveDownloadRequest archiveDownloadRequest, Ref.LongRef longRef, ArchiveResumableHttpEngine archiveResumableHttpEngine, Function1 function1, long j, boolean z, int i, Object obj) {
         if ((i & 32) != 0) {
             z = false;
         }
@@ -715,21 +498,17 @@ public final class ArchiveResumableHttpEngine {
         return ArchiveStorageFailureClassifier.INSTANCE.isNoSpace(th);
     }
 
-    /* compiled from: ArchiveResumableHttpEngine.kt */
     @Metadata(d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\bp\u0018\u00002\u00020\u0001:\u0003\u0002\u0003\u0004\u0082\u0001\u0003\u0005\u0006\u0007¨\u0006\bÀ\u0006\u0003"}, d2 = {"Lcom/arizona/launcher/updater/archive/download/ArchiveResumableHttpEngine$ResumePreparation;", "", "Ready", "AlreadyComplete", "Failed", "Lcom/arizona/launcher/updater/archive/download/ArchiveResumableHttpEngine$ResumePreparation$AlreadyComplete;", "Lcom/arizona/launcher/updater/archive/download/ArchiveResumableHttpEngine$ResumePreparation$Failed;", "Lcom/arizona/launcher/updater/archive/download/ArchiveResumableHttpEngine$ResumePreparation$Ready;", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public interface ResumePreparation {
 
-        /* compiled from: ArchiveResumableHttpEngine.kt */
         @Metadata(d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0000\n\u0002\u0010\u000e\n\u0002\b\r\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\b\u0087\b\u0018\u00002\u00020\u0001B'\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005\u0012\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u0005¢\u0006\u0004\b\u0007\u0010\bJ\t\u0010\u000e\u001a\u00020\u0003HÆ\u0003J\u000b\u0010\u000f\u001a\u0004\u0018\u00010\u0005HÆ\u0003J\u000b\u0010\u0010\u001a\u0004\u0018\u00010\u0005HÆ\u0003J+\u0010\u0011\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u00052\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u0005HÆ\u0001J\u0014\u0010\u0012\u001a\u00020\u00132\b\u0010\u0014\u001a\u0004\u0018\u00010\u0015HÖ\u0083\u0004J\n\u0010\u0016\u001a\u00020\u0017HÖ\u0081\u0004J\n\u0010\u0018\u001a\u00020\u0005HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u0013\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u0013\u0010\u0006\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\fÊ\u0001\f\b\u001a\u0012\b\b\u001b\u0012\u0004\b\u0003\u0010\u0002¨\u0006\u0019"}, d2 = {"Lcom/arizona/launcher/updater/archive/download/ArchiveResumableHttpEngine$ResumePreparation$Ready;", "Lcom/arizona/launcher/updater/archive/download/ArchiveResumableHttpEngine$ResumePreparation;", TypedValues.CycleType.S_WAVE_OFFSET, "", "strongEtag", "", "lastModified", "<init>", "(JLjava/lang/String;Ljava/lang/String;)V", "getOffset", "()J", "getStrongEtag", "()Ljava/lang/String;", "getLastModified", "component1", "component2", "component3", "copy", "equals", "", "other", "", "hashCode", "", "toString", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes3.dex */
         public static final class Ready implements ResumePreparation {
             public static final int $stable = 0;
             private final String lastModified;
             private final long offset;
             private final String strongEtag;
 
-            public static /* synthetic */ Ready copy$default(Ready ready, long j, String str, String str2, int i, Object obj) {
+            public static Ready copy$default(Ready ready, long j, String str, String str2, int i, Object obj) {
                 if ((i & 1) != 0) {
                     j = ready.offset;
                 }
@@ -789,7 +568,7 @@ public final class ArchiveResumableHttpEngine {
                 this.lastModified = str2;
             }
 
-            public /* synthetic */ Ready(long j, String str, String str2, int i, DefaultConstructorMarker defaultConstructorMarker) {
+            public Ready(long j, String str, String str2, int i, DefaultConstructorMarker defaultConstructorMarker) {
                 this(j, (i & 2) != 0 ? null : str, (i & 4) != 0 ? null : str2);
             }
 
@@ -806,9 +585,7 @@ public final class ArchiveResumableHttpEngine {
             }
         }
 
-        /* compiled from: ArchiveResumableHttpEngine.kt */
         @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\bÇ\n\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0014\u0010\u0004\u001a\u00020\u00052\b\u0010\u0006\u001a\u0004\u0018\u00010\u0007HÖ\u0083\u0004J\n\u0010\b\u001a\u00020\tHÖ\u0081\u0004J\n\u0010\n\u001a\u00020\u000bHÖ\u0081\u0004Ê\u0001\f\b\r\u0012\b\b\u000e\u0012\u0004\b\u0003\u0010\u0002¨\u0006\f"}, d2 = {"Lcom/arizona/launcher/updater/archive/download/ArchiveResumableHttpEngine$ResumePreparation$AlreadyComplete;", "Lcom/arizona/launcher/updater/archive/download/ArchiveResumableHttpEngine$ResumePreparation;", "<init>", "()V", "equals", "", "other", "", "hashCode", "", "toString", "", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes3.dex */
         public static final class AlreadyComplete implements ResumePreparation {
             public static final int $stable = 0;
             public static final AlreadyComplete INSTANCE = new AlreadyComplete();
@@ -836,15 +613,13 @@ public final class ArchiveResumableHttpEngine {
             }
         }
 
-        /* compiled from: ArchiveResumableHttpEngine.kt */
         @Metadata(d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u000b\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0087\b\u0018\u00002\u00020\u0001B\u0019\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\t\u0010\f\u001a\u00020\u0003HÆ\u0003J\t\u0010\r\u001a\u00020\u0005HÆ\u0003J\u001d\u0010\u000e\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u0005HÆ\u0001J\u0014\u0010\u000f\u001a\u00020\u00052\b\u0010\u0010\u001a\u0004\u0018\u00010\u0011HÖ\u0083\u0004J\n\u0010\u0012\u001a\u00020\u0013HÖ\u0081\u0004J\n\u0010\u0014\u001a\u00020\u0015HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bÊ\u0001\f\b\u0017\u0012\b\b\u0018\u0012\u0004\b\u0003\u0010\u0000¨\u0006\u0016"}, d2 = {"Lcom/arizona/launcher/updater/archive/download/ArchiveResumableHttpEngine$ResumePreparation$Failed;", "Lcom/arizona/launcher/updater/archive/download/ArchiveResumableHttpEngine$ResumePreparation;", "cause", "Ljava/io/IOException;", "storageFailure", "", "<init>", "(Ljava/io/IOException;Z)V", "getCause", "()Ljava/io/IOException;", "getStorageFailure", "()Z", "component1", "component2", "copy", "equals", "other", "", "hashCode", "", "toString", "", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes3.dex */
         public static final class Failed implements ResumePreparation {
             public static final int $stable = 8;
             private final IOException cause;
             private final boolean storageFailure;
 
-            public static /* synthetic */ Failed copy$default(Failed failed, IOException iOException, boolean z, int i, Object obj) {
+            public static Failed copy$default(Failed failed, IOException iOException, boolean z, int i, Object obj) {
                 if ((i & 1) != 0) {
                     iOException = failed.cause;
                 }
@@ -893,7 +668,7 @@ public final class ArchiveResumableHttpEngine {
                 this.storageFailure = z;
             }
 
-            public /* synthetic */ Failed(IOException iOException, boolean z, int i, DefaultConstructorMarker defaultConstructorMarker) {
+            public Failed(IOException iOException, boolean z, int i, DefaultConstructorMarker defaultConstructorMarker) {
                 this(iOException, (i & 2) != 0 ? false : z);
             }
 
@@ -907,15 +682,10 @@ public final class ArchiveResumableHttpEngine {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: ArchiveResumableHttpEngine.kt */
     @Metadata(d1 = {"\u0000\u0016\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\br\u0018\u00002\u00020\u0001:\u0002\u0002\u0003\u0082\u0001\u0002\u0004\u0005¨\u0006\u0006À\u0006\u0003"}, d2 = {"Lcom/arizona/launcher/updater/archive/download/ArchiveResumableHttpEngine$ArtifactDiscardResult;", "", "Success", "Failed", "Lcom/arizona/launcher/updater/archive/download/ArchiveResumableHttpEngine$ArtifactDiscardResult$Failed;", "Lcom/arizona/launcher/updater/archive/download/ArchiveResumableHttpEngine$ArtifactDiscardResult$Success;", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public interface ArtifactDiscardResult {
+    private interface ArtifactDiscardResult {
 
-        /* compiled from: ArchiveResumableHttpEngine.kt */
         @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\bÇ\n\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0014\u0010\u0004\u001a\u00020\u00052\b\u0010\u0006\u001a\u0004\u0018\u00010\u0007HÖ\u0083\u0004J\n\u0010\b\u001a\u00020\tHÖ\u0081\u0004J\n\u0010\n\u001a\u00020\u000bHÖ\u0081\u0004Ê\u0001\f\b\r\u0012\b\b\u000e\u0012\u0004\b\u0003\u0010\u0002¨\u0006\f"}, d2 = {"Lcom/arizona/launcher/updater/archive/download/ArchiveResumableHttpEngine$ArtifactDiscardResult$Success;", "Lcom/arizona/launcher/updater/archive/download/ArchiveResumableHttpEngine$ArtifactDiscardResult;", "<init>", "()V", "equals", "", "other", "", "hashCode", "", "toString", "", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes3.dex */
         public static final class Success implements ArtifactDiscardResult {
             public static final int $stable = 0;
             public static final Success INSTANCE = new Success();
@@ -943,15 +713,13 @@ public final class ArchiveResumableHttpEngine {
             }
         }
 
-        /* compiled from: ArchiveResumableHttpEngine.kt */
         @Metadata(d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u000b\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0087\b\u0018\u00002\u00020\u0001B\u0019\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\t\u0010\f\u001a\u00020\u0003HÆ\u0003J\t\u0010\r\u001a\u00020\u0005HÆ\u0003J\u001d\u0010\u000e\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u0005HÆ\u0001J\u0014\u0010\u000f\u001a\u00020\u00052\b\u0010\u0010\u001a\u0004\u0018\u00010\u0011HÖ\u0083\u0004J\n\u0010\u0012\u001a\u00020\u0013HÖ\u0081\u0004J\n\u0010\u0014\u001a\u00020\u0015HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bÊ\u0001\f\b\u0017\u0012\b\b\u0018\u0012\u0004\b\u0003\u0010\u0000¨\u0006\u0016"}, d2 = {"Lcom/arizona/launcher/updater/archive/download/ArchiveResumableHttpEngine$ArtifactDiscardResult$Failed;", "Lcom/arizona/launcher/updater/archive/download/ArchiveResumableHttpEngine$ArtifactDiscardResult;", "cause", "Ljava/io/IOException;", "storageFailure", "", "<init>", "(Ljava/io/IOException;Z)V", "getCause", "()Ljava/io/IOException;", "getStorageFailure", "()Z", "component1", "component2", "copy", "equals", "other", "", "hashCode", "", "toString", "", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes3.dex */
         public static final class Failed implements ArtifactDiscardResult {
             public static final int $stable = 8;
             private final IOException cause;
             private final boolean storageFailure;
 
-            public static /* synthetic */ Failed copy$default(Failed failed, IOException iOException, boolean z, int i, Object obj) {
+            public static Failed copy$default(Failed failed, IOException iOException, boolean z, int i, Object obj) {
                 if ((i & 1) != 0) {
                     iOException = failed.cause;
                 }
@@ -1000,7 +768,7 @@ public final class ArchiveResumableHttpEngine {
                 this.storageFailure = z;
             }
 
-            public /* synthetic */ Failed(IOException iOException, boolean z, int i, DefaultConstructorMarker defaultConstructorMarker) {
+            public Failed(IOException iOException, boolean z, int i, DefaultConstructorMarker defaultConstructorMarker) {
                 this(iOException, (i & 2) != 0 ? false : z);
             }
 
@@ -1014,14 +782,10 @@ public final class ArchiveResumableHttpEngine {
         }
     }
 
-    /* compiled from: ArchiveResumableHttpEngine.kt */
     @Metadata(d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\bp\u0018\u00002\u00020\u0001:\u0005\u0002\u0003\u0004\u0005\u0006\u0082\u0001\u0005\u0007\b\t\n\u000b¨\u0006\fÀ\u0006\u0003"}, d2 = {"Lcom/arizona/launcher/updater/archive/download/ArchiveResumableHttpEngine$AttemptResult;", "", "Completed", "Canceled", "SameDestinationBusy", "ResumeReset", "Failed", "Lcom/arizona/launcher/updater/archive/download/ArchiveResumableHttpEngine$AttemptResult$Canceled;", "Lcom/arizona/launcher/updater/archive/download/ArchiveResumableHttpEngine$AttemptResult$Completed;", "Lcom/arizona/launcher/updater/archive/download/ArchiveResumableHttpEngine$AttemptResult$Failed;", "Lcom/arizona/launcher/updater/archive/download/ArchiveResumableHttpEngine$AttemptResult$ResumeReset;", "Lcom/arizona/launcher/updater/archive/download/ArchiveResumableHttpEngine$AttemptResult$SameDestinationBusy;", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public interface AttemptResult {
 
-        /* compiled from: ArchiveResumableHttpEngine.kt */
         @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\bÇ\n\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0014\u0010\u0004\u001a\u00020\u00052\b\u0010\u0006\u001a\u0004\u0018\u00010\u0007HÖ\u0083\u0004J\n\u0010\b\u001a\u00020\tHÖ\u0081\u0004J\n\u0010\n\u001a\u00020\u000bHÖ\u0081\u0004Ê\u0001\f\b\r\u0012\b\b\u000e\u0012\u0004\b\u0003\u0010\u0002¨\u0006\f"}, d2 = {"Lcom/arizona/launcher/updater/archive/download/ArchiveResumableHttpEngine$AttemptResult$Completed;", "Lcom/arizona/launcher/updater/archive/download/ArchiveResumableHttpEngine$AttemptResult;", "<init>", "()V", "equals", "", "other", "", "hashCode", "", "toString", "", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes3.dex */
         public static final class Completed implements AttemptResult {
             public static final int $stable = 0;
             public static final Completed INSTANCE = new Completed();
@@ -1049,9 +813,7 @@ public final class ArchiveResumableHttpEngine {
             }
         }
 
-        /* compiled from: ArchiveResumableHttpEngine.kt */
         @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\bÇ\n\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0014\u0010\u0004\u001a\u00020\u00052\b\u0010\u0006\u001a\u0004\u0018\u00010\u0007HÖ\u0083\u0004J\n\u0010\b\u001a\u00020\tHÖ\u0081\u0004J\n\u0010\n\u001a\u00020\u000bHÖ\u0081\u0004Ê\u0001\f\b\r\u0012\b\b\u000e\u0012\u0004\b\u0003\u0010\u0002¨\u0006\f"}, d2 = {"Lcom/arizona/launcher/updater/archive/download/ArchiveResumableHttpEngine$AttemptResult$Canceled;", "Lcom/arizona/launcher/updater/archive/download/ArchiveResumableHttpEngine$AttemptResult;", "<init>", "()V", "equals", "", "other", "", "hashCode", "", "toString", "", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes3.dex */
         public static final class Canceled implements AttemptResult {
             public static final int $stable = 0;
             public static final Canceled INSTANCE = new Canceled();
@@ -1079,9 +841,7 @@ public final class ArchiveResumableHttpEngine {
             }
         }
 
-        /* compiled from: ArchiveResumableHttpEngine.kt */
         @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\bÇ\n\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0014\u0010\u0004\u001a\u00020\u00052\b\u0010\u0006\u001a\u0004\u0018\u00010\u0007HÖ\u0083\u0004J\n\u0010\b\u001a\u00020\tHÖ\u0081\u0004J\n\u0010\n\u001a\u00020\u000bHÖ\u0081\u0004Ê\u0001\f\b\r\u0012\b\b\u000e\u0012\u0004\b\u0003\u0010\u0002¨\u0006\f"}, d2 = {"Lcom/arizona/launcher/updater/archive/download/ArchiveResumableHttpEngine$AttemptResult$SameDestinationBusy;", "Lcom/arizona/launcher/updater/archive/download/ArchiveResumableHttpEngine$AttemptResult;", "<init>", "()V", "equals", "", "other", "", "hashCode", "", "toString", "", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes3.dex */
         public static final class SameDestinationBusy implements AttemptResult {
             public static final int $stable = 0;
             public static final SameDestinationBusy INSTANCE = new SameDestinationBusy();
@@ -1109,9 +869,7 @@ public final class ArchiveResumableHttpEngine {
             }
         }
 
-        /* compiled from: ArchiveResumableHttpEngine.kt */
         @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\bÇ\n\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0014\u0010\u0004\u001a\u00020\u00052\b\u0010\u0006\u001a\u0004\u0018\u00010\u0007HÖ\u0083\u0004J\n\u0010\b\u001a\u00020\tHÖ\u0081\u0004J\n\u0010\n\u001a\u00020\u000bHÖ\u0081\u0004Ê\u0001\f\b\r\u0012\b\b\u000e\u0012\u0004\b\u0003\u0010\u0002¨\u0006\f"}, d2 = {"Lcom/arizona/launcher/updater/archive/download/ArchiveResumableHttpEngine$AttemptResult$ResumeReset;", "Lcom/arizona/launcher/updater/archive/download/ArchiveResumableHttpEngine$AttemptResult;", "<init>", "()V", "equals", "", "other", "", "hashCode", "", "toString", "", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes3.dex */
         public static final class ResumeReset implements AttemptResult {
             public static final int $stable = 0;
             public static final ResumeReset INSTANCE = new ResumeReset();
@@ -1139,9 +897,7 @@ public final class ArchiveResumableHttpEngine {
             }
         }
 
-        /* compiled from: ArchiveResumableHttpEngine.kt */
         @Metadata(d1 = {"\u00006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\b\n\u0002\b\u0019\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0087\b\u0018\u00002\u00020\u0001BK\u0012\u000e\u0010\u0002\u001a\n\u0018\u00010\u0003j\u0004\u0018\u0001`\u0004\u0012\b\b\u0002\u0010\u0005\u001a\u00020\u0006\u0012\n\b\u0002\u0010\u0007\u001a\u0004\u0018\u00010\b\u0012\b\b\u0002\u0010\t\u001a\u00020\u0006\u0012\b\b\u0002\u0010\n\u001a\u00020\u0006\u0012\b\b\u0002\u0010\u000b\u001a\u00020\u0006¢\u0006\u0004\b\f\u0010\rJ\u0011\u0010\u0018\u001a\n\u0018\u00010\u0003j\u0004\u0018\u0001`\u0004HÆ\u0003J\t\u0010\u0019\u001a\u00020\u0006HÆ\u0003J\u0010\u0010\u001a\u001a\u0004\u0018\u00010\bHÆ\u0003¢\u0006\u0002\u0010\u0013J\t\u0010\u001b\u001a\u00020\u0006HÆ\u0003J\t\u0010\u001c\u001a\u00020\u0006HÆ\u0003J\t\u0010\u001d\u001a\u00020\u0006HÆ\u0003JT\u0010\u001e\u001a\u00020\u00002\u0010\b\u0002\u0010\u0002\u001a\n\u0018\u00010\u0003j\u0004\u0018\u0001`\u00042\b\b\u0002\u0010\u0005\u001a\u00020\u00062\n\b\u0002\u0010\u0007\u001a\u0004\u0018\u00010\b2\b\b\u0002\u0010\t\u001a\u00020\u00062\b\b\u0002\u0010\n\u001a\u00020\u00062\b\b\u0002\u0010\u000b\u001a\u00020\u0006HÆ\u0001¢\u0006\u0002\u0010\u001fJ\u0014\u0010 \u001a\u00020\u00062\b\u0010!\u001a\u0004\u0018\u00010\"HÖ\u0083\u0004J\n\u0010#\u001a\u00020\bHÖ\u0081\u0004J\n\u0010$\u001a\u00020%HÖ\u0081\u0004R\u0019\u0010\u0002\u001a\n\u0018\u00010\u0003j\u0004\u0018\u0001`\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000fR\u0011\u0010\u0005\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u0011R\u0015\u0010\u0007\u001a\u0004\u0018\u00010\b¢\u0006\n\n\u0002\u0010\u0014\u001a\u0004\b\u0012\u0010\u0013R\u0011\u0010\t\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\u0015\u0010\u0011R\u0011\u0010\n\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\u0016\u0010\u0011R\u0011\u0010\u000b\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\u0017\u0010\u0011Ê\u0001\f\b'\u0012\b\b(\u0012\u0004\b\u0003\u0010\u0000¨\u0006&"}, d2 = {"Lcom/arizona/launcher/updater/archive/download/ArchiveResumableHttpEngine$AttemptResult$Failed;", "Lcom/arizona/launcher/updater/archive/download/ArchiveResumableHttpEngine$AttemptResult;", "cause", "Ljava/lang/Exception;", "Lkotlin/Exception;", "contentLengthMismatch", "", "httpStatus", "", "resumeRejected", "artifactResetFailed", "storageFailure", "<init>", "(Ljava/lang/Exception;ZLjava/lang/Integer;ZZZ)V", "getCause", "()Ljava/lang/Exception;", "getContentLengthMismatch", "()Z", "getHttpStatus", "()Ljava/lang/Integer;", "Ljava/lang/Integer;", "getResumeRejected", "getArtifactResetFailed", "getStorageFailure", "component1", "component2", "component3", "component4", "component5", "component6", "copy", "(Ljava/lang/Exception;ZLjava/lang/Integer;ZZZ)Lcom/arizona/launcher/updater/archive/download/ArchiveResumableHttpEngine$AttemptResult$Failed;", "equals", "other", "", "hashCode", "toString", "", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes3.dex */
         public static final class Failed implements AttemptResult {
             public static final int $stable = 8;
             private final boolean artifactResetFailed;
@@ -1151,7 +907,7 @@ public final class ArchiveResumableHttpEngine {
             private final boolean resumeRejected;
             private final boolean storageFailure;
 
-            public static /* synthetic */ Failed copy$default(Failed failed, Exception exc, boolean z, Integer num, boolean z2, boolean z3, boolean z4, int i, Object obj) {
+            public static Failed copy$default(Failed failed, Exception exc, boolean z, Integer num, boolean z2, boolean z3, boolean z4, int i, Object obj) {
                 if ((i & 1) != 0) {
                     exc = failed.cause;
                 }
@@ -1239,7 +995,7 @@ public final class ArchiveResumableHttpEngine {
                 this.storageFailure = z4;
             }
 
-            public /* synthetic */ Failed(Exception exc, boolean z, Integer num, boolean z2, boolean z3, boolean z4, int i, DefaultConstructorMarker defaultConstructorMarker) {
+            public Failed(Exception exc, boolean z, Integer num, boolean z2, boolean z3, boolean z4, int i, DefaultConstructorMarker defaultConstructorMarker) {
                 this(exc, (i & 2) != 0 ? false : z, (i & 4) != 0 ? null : num, (i & 8) != 0 ? false : z2, (i & 16) != 0 ? false : z3, (i & 32) != 0 ? false : z4);
             }
 
@@ -1269,16 +1025,13 @@ public final class ArchiveResumableHttpEngine {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: ArchiveResumableHttpEngine.kt */
     @Metadata(d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\t\n\u0002\b\r\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0082\b\u0018\u00002\u00020\u0001B\u001f\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0003¢\u0006\u0004\b\u0006\u0010\u0007J\t\u0010\f\u001a\u00020\u0003HÆ\u0003J\t\u0010\r\u001a\u00020\u0003HÆ\u0003J\t\u0010\u000e\u001a\u00020\u0003HÆ\u0003J'\u0010\u000f\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u0003HÆ\u0001J\u0014\u0010\u0010\u001a\u00020\u00112\b\u0010\u0012\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010\u0013\u001a\u00020\u0014HÖ\u0081\u0004J\n\u0010\u0015\u001a\u00020\u0016HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\tR\u0011\u0010\u0005\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\t¨\u0006\u0017"}, d2 = {"Lcom/arizona/launcher/updater/archive/download/ArchiveResumableHttpEngine$ParsedContentRange;", "", TtmlNode.START, "", TtmlNode.END, UpdateServiceContract.BundleKey.TOTAL, "<init>", "(JJJ)V", "getStart", "()J", "getEnd", "getTotal", "component1", "component2", "component3", "copy", "equals", "", "other", "hashCode", "", "toString", "", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public static final class ParsedContentRange {
+    private static final class ParsedContentRange {
         private final long end;
         private final long start;
         private final long total;
 
-        public static /* synthetic */ ParsedContentRange copy$default(ParsedContentRange parsedContentRange, long j, long j2, long j3, int i, Object obj) {
+        public static ParsedContentRange copy$default(ParsedContentRange parsedContentRange, long j, long j2, long j3, int i, Object obj) {
             if ((i & 1) != 0) {
                 j = parsedContentRange.start;
             }
@@ -1349,11 +1102,9 @@ public final class ArchiveResumableHttpEngine {
         }
     }
 
-    /* compiled from: ArchiveResumableHttpEngine.kt */
     @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0007\n\u0002\u0010\t\n\u0002\b\u0003\n\u0002\u0010\"\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0082\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\rX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u0017\u0010\u0010\u001a\b\u0012\u0004\u0012\u00020\u00050\u0011¢\u0006\b\n\u0000\u001a\u0004\b\u0012\u0010\u0013R\u0011\u0010\u0014\u001a\u00020\u0015¢\u0006\b\n\u0000\u001a\u0004\b\u0016\u0010\u0017¨\u0006\u0018"}, d2 = {"Lcom/arizona/launcher/updater/archive/download/ArchiveResumableHttpEngine$Companion;", "", "<init>", "()V", "HTTP_OK", "", "HTTP_CREATED", "HTTP_PARTIAL_CONTENT", "HTTP_RESET_CONTENT", "HTTP_PRECONDITION_FAILED", "HTTP_RANGE_NOT_SATISFIABLE", "READ_BUFFER_BYTES", "DEFAULT_FORCE_EVERY_BYTES", "", "DEFAULT_PROGRESS_INTERVAL_MS", "MAX_CAUSE_DEPTH", "REDIRECT_HTTP_STATUSES", "", "getREDIRECT_HTTP_STATUSES", "()Ljava/util/Set;", "CONTENT_RANGE", "Lkotlin/text/Regex;", "getCONTENT_RANGE", "()Lkotlin/text/Regex;", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     private static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

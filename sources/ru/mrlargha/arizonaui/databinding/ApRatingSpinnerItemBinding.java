@@ -9,7 +9,6 @@ import androidx.appcompat.widget.AppCompatImageView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.arizonaui.R;
-/* loaded from: classes6.dex */
 public final class ApRatingSpinnerItemBinding implements ViewBinding {
     private final LinearLayout rootView;
     public final AppCompatImageView serverIcon;
@@ -23,7 +22,7 @@ public final class ApRatingSpinnerItemBinding implements ViewBinding {
         this.spinnerBaseLayout = linearLayout2;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

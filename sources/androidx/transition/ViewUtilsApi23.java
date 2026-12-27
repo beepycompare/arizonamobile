@@ -2,11 +2,13 @@ package androidx.transition;
 
 import android.os.Build;
 import android.view.View;
-/* loaded from: classes3.dex */
 class ViewUtilsApi23 extends ViewUtilsApi22 {
     private static boolean sTryHiddenSetTransitionVisibility = true;
 
-    @Override // androidx.transition.ViewUtilsApi19
+    ViewUtilsApi23() {
+    }
+
+    @Override
     public void setTransitionVisibility(View view, int i) {
         if (Build.VERSION.SDK_INT == 28) {
             super.setTransitionVisibility(view, i);
@@ -19,7 +21,6 @@ class ViewUtilsApi23 extends ViewUtilsApi22 {
         }
     }
 
-    /* loaded from: classes3.dex */
     static class Api29Impl {
         private Api29Impl() {
         }

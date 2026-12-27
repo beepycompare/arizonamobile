@@ -3,8 +3,6 @@ package androidx.emoji.text;
 import android.text.Editable;
 import android.text.Selection;
 import android.text.Spannable;
-import android.text.SpannableString;
-import android.text.Spanned;
 import android.text.TextPaint;
 import android.text.method.MetaKeyKeyListener;
 import android.view.KeyEvent;
@@ -12,11 +10,8 @@ import android.view.inputmethod.InputConnection;
 import androidx.core.graphics.PaintCompat;
 import androidx.emoji.text.EmojiCompat;
 import androidx.emoji.text.MetadataRepo;
-import androidx.emoji.widget.SpannableBuilder;
 import java.util.Arrays;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes2.dex */
-public final class EmojiProcessor {
+final class EmojiProcessor {
     private static final int ACTION_ADVANCE_BOTH = 1;
     private static final int ACTION_ADVANCE_END = 2;
     private static final int ACTION_FLUSH = 3;
@@ -30,8 +25,7 @@ public final class EmojiProcessor {
         return i == -1 || i2 == -1 || i != i2;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public EmojiProcessor(MetadataRepo metadataRepo, EmojiCompat.SpanFactory spanFactory, EmojiCompat.GlyphChecker glyphChecker, boolean z, int[] iArr) {
+    EmojiProcessor(MetadataRepo metadataRepo, EmojiCompat.SpanFactory spanFactory, EmojiCompat.GlyphChecker glyphChecker, boolean z, int[] iArr) {
         this.mSpanFactory = spanFactory;
         this.mMetadataRepo = metadataRepo;
         this.mGlyphChecker = glyphChecker;
@@ -39,8 +33,7 @@ public final class EmojiProcessor {
         this.mEmojiAsDefaultStyleExceptions = iArr;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public EmojiMetadata getEmojiMetadata(CharSequence charSequence) {
+    EmojiMetadata getEmojiMetadata(CharSequence charSequence) {
         ProcessorSm processorSm = new ProcessorSm(this.mMetadataRepo.getRootNode(), this.mUseEmojiAsDefaultStyle, this.mEmojiAsDefaultStyleExceptions);
         int length = charSequence.length();
         int i = 0;
@@ -57,135 +50,19 @@ public final class EmojiProcessor {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Code restructure failed: missing block: B:75:0x0110, code lost:
-        ((androidx.emoji.widget.SpannableBuilder) r10).endBatchEdit();
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x0043 A[Catch: all -> 0x0117, TryCatch #0 {all -> 0x0117, blocks: (B:6:0x000c, B:9:0x0011, B:11:0x0015, B:13:0x0024, B:18:0x0032, B:20:0x003c, B:22:0x003f, B:24:0x0043, B:26:0x004f, B:27:0x0052, B:29:0x005f, B:35:0x006e, B:36:0x007c, B:40:0x0097, B:48:0x00a7, B:51:0x00b3, B:52:0x00b8, B:53:0x00c2, B:55:0x00c9, B:56:0x00ce, B:58:0x00d9, B:60:0x00e0, B:64:0x00ea, B:67:0x00f6, B:68:0x00fc, B:15:0x002c), top: B:81:0x000c }] */
-    /* JADX WARN: Removed duplicated region for block: B:67:0x00f6 A[Catch: all -> 0x0117, TryCatch #0 {all -> 0x0117, blocks: (B:6:0x000c, B:9:0x0011, B:11:0x0015, B:13:0x0024, B:18:0x0032, B:20:0x003c, B:22:0x003f, B:24:0x0043, B:26:0x004f, B:27:0x0052, B:29:0x005f, B:35:0x006e, B:36:0x007c, B:40:0x0097, B:48:0x00a7, B:51:0x00b3, B:52:0x00b8, B:53:0x00c2, B:55:0x00c9, B:56:0x00ce, B:58:0x00d9, B:60:0x00e0, B:64:0x00ea, B:67:0x00f6, B:68:0x00fc, B:15:0x002c), top: B:81:0x000c }] */
-    /* JADX WARN: Removed duplicated region for block: B:70:0x0105  */
-    /* JADX WARN: Removed duplicated region for block: B:72:0x0108 A[DONT_GENERATE] */
-    /* JADX WARN: Removed duplicated region for block: B:94:0x00ce A[SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:98:0x009e A[SYNTHETIC] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public CharSequence process(CharSequence charSequence, int i, int i2, int i3, boolean z) {
-        Spannable spannableString;
-        ProcessorSm processorSm;
-        int codePointAt;
-        SpannableString spannableString2;
-        int i4;
-        int check;
-        EmojiSpan[] emojiSpanArr;
-        boolean z2 = charSequence instanceof SpannableBuilder;
-        if (z2) {
-            ((SpannableBuilder) charSequence).beginBatchEdit();
-        }
-        if (!z2) {
-            try {
-                if (!(charSequence instanceof Spannable)) {
-                    spannableString = (!(charSequence instanceof Spanned) || ((Spanned) charSequence).nextSpanTransition(i + (-1), i2 + 1, EmojiSpan.class) > i2) ? null : new SpannableString(charSequence);
-                    if (spannableString != null && (emojiSpanArr = (EmojiSpan[]) spannableString.getSpans(i, i2, EmojiSpan.class)) != null && emojiSpanArr.length > 0) {
-                        for (EmojiSpan emojiSpan : emojiSpanArr) {
-                            int spanStart = spannableString.getSpanStart(emojiSpan);
-                            int spanEnd = spannableString.getSpanEnd(emojiSpan);
-                            if (spanStart != i2) {
-                                spannableString.removeSpan(emojiSpan);
-                            }
-                            i = Math.min(spanStart, i);
-                            i2 = Math.max(spanEnd, i2);
-                        }
-                    }
-                    if (i != i2 && i < charSequence.length()) {
-                        if (i3 != Integer.MAX_VALUE && spannableString != null) {
-                            i3 -= ((EmojiSpan[]) spannableString.getSpans(0, spannableString.length(), EmojiSpan.class)).length;
-                        }
-                        processorSm = new ProcessorSm(this.mMetadataRepo.getRootNode(), this.mUseEmojiAsDefaultStyle, this.mEmojiAsDefaultStyleExceptions);
-                        codePointAt = Character.codePointAt(charSequence, i);
-                        int i5 = 0;
-                        spannableString2 = spannableString;
-                        loop1: while (true) {
-                            i4 = i;
-                            while (i < i2 && i5 < i3) {
-                                check = processorSm.check(codePointAt);
-                                if (check != 1) {
-                                    i4 += Character.charCount(Character.codePointAt(charSequence, i4));
-                                    if (i4 < i2) {
-                                        codePointAt = Character.codePointAt(charSequence, i4);
-                                    }
-                                    i = i4;
-                                } else if (check == 2) {
-                                    i += Character.charCount(codePointAt);
-                                    if (i < i2) {
-                                        codePointAt = Character.codePointAt(charSequence, i);
-                                    }
-                                } else if (check == 3) {
-                                    if (z || !hasGlyph(charSequence, i4, i, processorSm.getFlushMetadata())) {
-                                        if (spannableString2 == null) {
-                                            spannableString2 = new SpannableString(charSequence);
-                                        }
-                                        addEmoji(spannableString2, processorSm.getFlushMetadata(), i4, i);
-                                        i5++;
-                                    }
-                                }
-                            }
-                        }
-                        if (processorSm.isInFlushableState() && i5 < i3 && (z || !hasGlyph(charSequence, i4, i, processorSm.getCurrentMetadata()))) {
-                            if (spannableString2 == null) {
-                                spannableString2 = new SpannableString(charSequence);
-                            }
-                            addEmoji(spannableString2, processorSm.getCurrentMetadata(), i4, i);
-                        }
-                        if (spannableString2 == null) {
-                            spannableString2 = charSequence;
-                        }
-                        return spannableString2;
-                    }
-                    return charSequence;
-                }
-            } finally {
-                if (z2) {
-                    ((SpannableBuilder) charSequence).endBatchEdit();
-                }
-            }
-        }
-        spannableString = (Spannable) charSequence;
-        if (spannableString != null) {
-            while (r5 < r4) {
-            }
-        }
-        if (i != i2) {
-            if (i3 != Integer.MAX_VALUE) {
-                i3 -= ((EmojiSpan[]) spannableString.getSpans(0, spannableString.length(), EmojiSpan.class)).length;
-            }
-            processorSm = new ProcessorSm(this.mMetadataRepo.getRootNode(), this.mUseEmojiAsDefaultStyle, this.mEmojiAsDefaultStyleExceptions);
-            codePointAt = Character.codePointAt(charSequence, i);
-            int i52 = 0;
-            spannableString2 = spannableString;
-            loop1: while (true) {
-                i4 = i;
-                while (i < i2) {
-                    check = processorSm.check(codePointAt);
-                    if (check != 1) {
-                    }
-                }
-            }
-            if (processorSm.isInFlushableState()) {
-                if (spannableString2 == null) {
-                }
-                addEmoji(spannableString2, processorSm.getCurrentMetadata(), i4, i);
-            }
-            if (spannableString2 == null) {
-            }
-            return spannableString2;
-        }
-        return charSequence;
+    java.lang.CharSequence process(java.lang.CharSequence r10, int r11, int r12, int r13, boolean r14) {
+        /*
+            Method dump skipped, instructions count: 288
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.emoji.text.EmojiProcessor.process(java.lang.CharSequence, int, int, int, boolean):java.lang.CharSequence");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean handleOnKeyDown(Editable editable, int i, KeyEvent keyEvent) {
+    static boolean handleOnKeyDown(Editable editable, int i, KeyEvent keyEvent) {
         boolean delete;
         if (i == 67) {
             delete = delete(editable, keyEvent, false);
@@ -219,8 +96,7 @@ public final class EmojiProcessor {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static boolean handleDeleteSurroundingText(InputConnection inputConnection, Editable editable, int i, int i2, boolean z) {
+    static boolean handleDeleteSurroundingText(InputConnection inputConnection, Editable editable, int i, int i2, boolean z) {
         int max;
         int min;
         if (editable != null && inputConnection != null && i >= 0 && i2 >= 0) {
@@ -273,9 +149,7 @@ public final class EmojiProcessor {
         return emojiMetadata.getHasGlyph() == 2;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static final class ProcessorSm {
+    static final class ProcessorSm {
         private static final int STATE_DEFAULT = 1;
         private static final int STATE_WALKING = 2;
         private int mCurrentDepth;
@@ -378,9 +252,7 @@ public final class EmojiProcessor {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static final class CodepointIndexFinder {
+    private static final class CodepointIndexFinder {
         private static final int INVALID_INDEX = -1;
 
         private CodepointIndexFinder() {
@@ -452,20 +324,18 @@ public final class EmojiProcessor {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static class DefaultGlyphChecker implements EmojiCompat.GlyphChecker {
         private static final int PAINT_TEXT_SIZE = 10;
         private static final ThreadLocal<StringBuilder> sStringBuilder = new ThreadLocal<>();
         private final TextPaint mTextPaint;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public DefaultGlyphChecker() {
+        DefaultGlyphChecker() {
             TextPaint textPaint = new TextPaint();
             this.mTextPaint = textPaint;
             textPaint.setTextSize(10.0f);
         }
 
-        @Override // androidx.emoji.text.EmojiCompat.GlyphChecker
+        @Override
         public boolean hasGlyph(CharSequence charSequence, int i, int i2, int i3) {
             StringBuilder stringBuilder = getStringBuilder();
             stringBuilder.setLength(0);

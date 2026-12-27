@@ -6,7 +6,6 @@ import java.util.ArrayDeque;
 import java.util.Collection;
 import java.util.Queue;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class EvictingQueue<E> extends ForwardingQueue<E> implements Serializable {
     private static final long serialVersionUID = 0;
     private final Queue<E> delegate;
@@ -26,18 +25,17 @@ public final class EvictingQueue<E> extends ForwardingQueue<E> implements Serial
         return this.maxSize - size();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.common.collect.ForwardingQueue, com.google.common.collect.ForwardingCollection, com.google.common.collect.ForwardingObject
+    @Override
     public Queue<E> delegate() {
         return this.delegate;
     }
 
-    @Override // com.google.common.collect.ForwardingQueue, java.util.Queue
+    @Override
     public boolean offer(E e) {
         return add(e);
     }
 
-    @Override // com.google.common.collect.ForwardingCollection, java.util.Collection, java.util.Queue
+    @Override
     public boolean add(E e) {
         Preconditions.checkNotNull(e);
         if (this.maxSize == 0) {
@@ -50,7 +48,7 @@ public final class EvictingQueue<E> extends ForwardingQueue<E> implements Serial
         return true;
     }
 
-    @Override // com.google.common.collect.ForwardingCollection, java.util.Collection
+    @Override
     public boolean addAll(Collection<? extends E> collection) {
         int size = collection.size();
         if (size >= this.maxSize) {
@@ -60,7 +58,7 @@ public final class EvictingQueue<E> extends ForwardingQueue<E> implements Serial
         return standardAddAll(collection);
     }
 
-    @Override // com.google.common.collect.ForwardingCollection, java.util.Collection, java.util.Set
+    @Override
     public Object[] toArray() {
         return super.toArray();
     }

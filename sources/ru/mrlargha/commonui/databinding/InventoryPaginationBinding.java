@@ -8,7 +8,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-/* loaded from: classes6.dex */
 public final class InventoryPaginationBinding implements ViewBinding {
     public final CustomCardView buttonNextPage;
     public final CustomCardView buttonPreviousPage;
@@ -22,7 +21,7 @@ public final class InventoryPaginationBinding implements ViewBinding {
         this.tabMainInventoryPages = tabMainInventoryPages;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

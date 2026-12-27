@@ -4,16 +4,12 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.FutureTask;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.Lambda;
-/* loaded from: classes5.dex */
 public final class S extends Lambda implements Function0 {
+    public final W f757a;
 
-    /* renamed from: a  reason: collision with root package name */
-    public final /* synthetic */ W f758a;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public S(W w) {
         super(0);
-        this.f758a = w;
+        this.f757a = w;
     }
 
     public static final Void a(W w) {
@@ -21,12 +17,11 @@ public final class S extends Lambda implements Function0 {
         return null;
     }
 
-    @Override // kotlin.jvm.functions.Function0
-    /* renamed from: a */
+    @Override
     public final FutureTask invoke() {
-        final W w = this.f758a;
-        return new FutureTask(new Callable() { // from class: io.appmetrica.analytics.impl.S$$ExternalSyntheticLambda0
-            @Override // java.util.concurrent.Callable
+        final W w = this.f757a;
+        return new FutureTask(new Callable() {
+            @Override
             public final Object call() {
                 return S.a(W.this);
             }

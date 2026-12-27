@@ -1,8 +1,6 @@
 package com.google.android.gms.common.internal.service;
 
 import com.google.android.gms.common.api.Api;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class Common {
     public static final Api<Api.ApiOptions.NoOptions> API;
     public static final Api.ClientKey<zai> CLIENT_KEY;

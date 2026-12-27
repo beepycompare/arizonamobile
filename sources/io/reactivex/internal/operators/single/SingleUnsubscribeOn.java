@@ -7,7 +7,6 @@ import io.reactivex.SingleSource;
 import io.reactivex.disposables.Disposable;
 import io.reactivex.internal.disposables.DisposableHelper;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class SingleUnsubscribeOn<T> extends Single<T> {
     final Scheduler scheduler;
     final SingleSource<T> source;
@@ -17,12 +16,11 @@ public final class SingleUnsubscribeOn<T> extends Single<T> {
         this.scheduler = scheduler;
     }
 
-    @Override // io.reactivex.Single
+    @Override
     protected void subscribeActual(SingleObserver<? super T> singleObserver) {
         this.source.subscribe(new UnsubscribeOnSingleObserver(singleObserver, this.scheduler));
     }
 
-    /* loaded from: classes5.dex */
     static final class UnsubscribeOnSingleObserver<T> extends AtomicReference<Disposable> implements SingleObserver<T>, Disposable, Runnable {
         private static final long serialVersionUID = 3256698449646456986L;
         final SingleObserver<? super T> downstream;
@@ -34,7 +32,7 @@ public final class SingleUnsubscribeOn<T> extends Single<T> {
             this.scheduler = scheduler;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             Disposable andSet = getAndSet(DisposableHelper.DISPOSED);
             if (andSet != DisposableHelper.DISPOSED) {
@@ -43,29 +41,29 @@ public final class SingleUnsubscribeOn<T> extends Single<T> {
             }
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             this.ds.dispose();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return DisposableHelper.isDisposed(get());
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.setOnce(this, disposable)) {
                 this.downstream.onSubscribe(this);
             }
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onSuccess(T t) {
             this.downstream.onSuccess(t);
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onError(Throwable th) {
             this.downstream.onError(th);
         }

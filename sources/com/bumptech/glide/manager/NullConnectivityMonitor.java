@@ -1,15 +1,17 @@
 package com.bumptech.glide.manager;
-/* loaded from: classes4.dex */
 class NullConnectivityMonitor implements ConnectivityMonitor {
-    @Override // com.bumptech.glide.manager.LifecycleListener
+    @Override
     public void onDestroy() {
     }
 
-    @Override // com.bumptech.glide.manager.LifecycleListener
+    @Override
     public void onStart() {
     }
 
-    @Override // com.bumptech.glide.manager.LifecycleListener
+    @Override
     public void onStop() {
+    }
+
+    NullConnectivityMonitor() {
     }
 }

@@ -7,7 +7,6 @@ import io.reactivex.exceptions.Exceptions;
 import io.reactivex.functions.Predicate;
 import io.reactivex.internal.disposables.DisposableHelper;
 import io.reactivex.plugins.RxJavaPlugins;
-/* loaded from: classes5.dex */
 public final class ObservableAll<T> extends AbstractObservableWithUpstream<T, Boolean> {
     final Predicate<? super T> predicate;
 
@@ -16,12 +15,11 @@ public final class ObservableAll<T> extends AbstractObservableWithUpstream<T, Bo
         this.predicate = predicate;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     protected void subscribeActual(Observer<? super Boolean> observer) {
         this.source.subscribe(new AllObserver(observer, this.predicate));
     }
 
-    /* loaded from: classes5.dex */
     static final class AllObserver<T> implements Observer<T>, Disposable {
         boolean done;
         final Observer<? super Boolean> downstream;
@@ -33,7 +31,7 @@ public final class ObservableAll<T> extends AbstractObservableWithUpstream<T, Bo
             this.predicate = predicate;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -41,7 +39,7 @@ public final class ObservableAll<T> extends AbstractObservableWithUpstream<T, Bo
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             if (this.done) {
                 return;
@@ -61,7 +59,7 @@ public final class ObservableAll<T> extends AbstractObservableWithUpstream<T, Bo
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             if (this.done) {
                 RxJavaPlugins.onError(th);
@@ -71,7 +69,7 @@ public final class ObservableAll<T> extends AbstractObservableWithUpstream<T, Bo
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;
@@ -81,12 +79,12 @@ public final class ObservableAll<T> extends AbstractObservableWithUpstream<T, Bo
             this.downstream.onComplete();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.upstream.dispose();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.upstream.isDisposed();
         }

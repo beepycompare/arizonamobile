@@ -4,7 +4,6 @@ import android.content.Context;
 import android.util.AttributeSet;
 import android.view.View;
 import android.view.ViewGroup;
-/* loaded from: classes4.dex */
 public class BaselineLayout extends ViewGroup {
     private int baseline;
     private boolean measurePaddingFromBaseline;
@@ -28,7 +27,7 @@ public class BaselineLayout extends ViewGroup {
         this.measurePaddingFromBaseline = z;
     }
 
-    @Override // android.view.View
+    @Override
     protected void onMeasure(int i, int i2) {
         int childCount = getChildCount();
         int i3 = 0;
@@ -64,7 +63,7 @@ public class BaselineLayout extends ViewGroup {
         setMeasuredDimension(View.resolveSizeAndState(Math.max(i5, getSuggestedMinimumWidth()), i, i6), View.resolveSizeAndState(Math.max(i4, getSuggestedMinimumHeight()), i2, i6 << 16));
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
         int childCount = getChildCount();
         int paddingLeft = getPaddingLeft();
@@ -82,7 +81,7 @@ public class BaselineLayout extends ViewGroup {
         }
     }
 
-    @Override // android.view.View
+    @Override
     public int getBaseline() {
         return this.baseline;
     }

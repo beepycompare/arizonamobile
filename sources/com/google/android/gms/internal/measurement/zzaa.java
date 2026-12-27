@@ -3,8 +3,6 @@ package com.google.android.gms.internal.measurement;
 import com.google.common.collect.ImmutableSet;
 import java.util.HashMap;
 import java.util.Map;
-/* compiled from: com.google.android.gms:play-services-measurement@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzaa {
     private static final ImmutableSet zza = ImmutableSet.of("_syn", "_err", "_el");
     private String zzb;
@@ -108,7 +106,6 @@ public final class zzaa {
         return this.zzd;
     }
 
-    /* renamed from: zzg */
     public final zzaa clone() {
         return new zzaa(this.zzb, this.zzc, new HashMap(this.zzd));
     }

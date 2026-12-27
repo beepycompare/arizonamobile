@@ -10,7 +10,6 @@ import android.util.AttributeSet;
 import android.view.View;
 import android.widget.FrameLayout;
 import androidx.cardview.R;
-/* loaded from: classes.dex */
 public class CardView extends FrameLayout {
     private static final int[] COLOR_BACKGROUND_ATTR = {16842801};
     private static final CardViewImpl IMPL;
@@ -22,11 +21,11 @@ public class CardView extends FrameLayout {
     int mUserSetMinHeight;
     int mUserSetMinWidth;
 
-    @Override // android.view.View
+    @Override
     public void setPadding(int i, int i2, int i3, int i4) {
     }
 
-    @Override // android.view.View
+    @Override
     public void setPaddingRelative(int i, int i2, int i3, int i4) {
     }
 
@@ -51,33 +50,33 @@ public class CardView extends FrameLayout {
         Rect rect = new Rect();
         this.mContentPadding = rect;
         this.mShadowBounds = new Rect();
-        CardViewDelegate cardViewDelegate = new CardViewDelegate() { // from class: androidx.cardview.widget.CardView.1
+        CardViewDelegate cardViewDelegate = new CardViewDelegate() {
             private Drawable mCardBackground;
 
-            @Override // androidx.cardview.widget.CardViewDelegate
+            @Override
             public void setCardBackground(Drawable drawable) {
                 this.mCardBackground = drawable;
                 CardView.this.setBackgroundDrawable(drawable);
             }
 
-            @Override // androidx.cardview.widget.CardViewDelegate
+            @Override
             public boolean getUseCompatPadding() {
                 return CardView.this.getUseCompatPadding();
             }
 
-            @Override // androidx.cardview.widget.CardViewDelegate
+            @Override
             public boolean getPreventCornerOverlap() {
                 return CardView.this.getPreventCornerOverlap();
             }
 
-            @Override // androidx.cardview.widget.CardViewDelegate
+            @Override
             public void setShadowPadding(int i2, int i3, int i4, int i5) {
                 CardView.this.mShadowBounds.set(i2, i3, i4, i5);
                 CardView cardView = CardView.this;
                 CardView.super.setPadding(i2 + cardView.mContentPadding.left, i3 + CardView.this.mContentPadding.top, i4 + CardView.this.mContentPadding.right, i5 + CardView.this.mContentPadding.bottom);
             }
 
-            @Override // androidx.cardview.widget.CardViewDelegate
+            @Override
             public void setMinWidthHeightInternal(int i2, int i3) {
                 if (i2 > CardView.this.mUserSetMinWidth) {
                     CardView.super.setMinimumWidth(i2);
@@ -87,12 +86,12 @@ public class CardView extends FrameLayout {
                 }
             }
 
-            @Override // androidx.cardview.widget.CardViewDelegate
+            @Override
             public Drawable getCardBackground() {
                 return this.mCardBackground;
             }
 
-            @Override // androidx.cardview.widget.CardViewDelegate
+            @Override
             public View getCardView() {
                 return CardView.this;
             }
@@ -148,9 +147,8 @@ public class CardView extends FrameLayout {
         IMPL.updatePadding(this.mCardViewDelegate);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // android.widget.FrameLayout, android.view.View
-    public void onMeasure(int i, int i2) {
+    @Override
+    protected void onMeasure(int i, int i2) {
         CardViewImpl cardViewImpl = IMPL;
         if (!(cardViewImpl instanceof CardViewApi21Impl)) {
             int mode = View.MeasureSpec.getMode(i);
@@ -167,13 +165,13 @@ public class CardView extends FrameLayout {
         super.onMeasure(i, i2);
     }
 
-    @Override // android.view.View
+    @Override
     public void setMinimumWidth(int i) {
         this.mUserSetMinWidth = i;
         super.setMinimumWidth(i);
     }
 
-    @Override // android.view.View
+    @Override
     public void setMinimumHeight(int i) {
         this.mUserSetMinHeight = i;
         super.setMinimumHeight(i);

@@ -7,7 +7,6 @@ import io.reactivex.SingleSource;
 import io.reactivex.disposables.Disposable;
 import io.reactivex.internal.disposables.SequentialDisposable;
 import java.util.concurrent.TimeUnit;
-/* loaded from: classes5.dex */
 public final class SingleDelay<T> extends Single<T> {
     final boolean delayError;
     final Scheduler scheduler;
@@ -23,14 +22,13 @@ public final class SingleDelay<T> extends Single<T> {
         this.delayError = z;
     }
 
-    @Override // io.reactivex.Single
+    @Override
     protected void subscribeActual(SingleObserver<? super T> singleObserver) {
         SequentialDisposable sequentialDisposable = new SequentialDisposable();
         singleObserver.onSubscribe(sequentialDisposable);
         this.source.subscribe(new Delay(sequentialDisposable, singleObserver));
     }
 
-    /* loaded from: classes5.dex */
     final class Delay implements SingleObserver<T> {
         final SingleObserver<? super T> downstream;
         private final SequentialDisposable sd;
@@ -40,22 +38,21 @@ public final class SingleDelay<T> extends Single<T> {
             this.downstream = singleObserver;
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onSubscribe(Disposable disposable) {
             this.sd.replace(disposable);
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onSuccess(T t) {
             this.sd.replace(SingleDelay.this.scheduler.scheduleDirect(new OnSuccess(t), SingleDelay.this.time, SingleDelay.this.unit));
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onError(Throwable th) {
             this.sd.replace(SingleDelay.this.scheduler.scheduleDirect(new OnError(th), SingleDelay.this.delayError ? SingleDelay.this.time : 0L, SingleDelay.this.unit));
         }
 
-        /* loaded from: classes5.dex */
         final class OnSuccess implements Runnable {
             private final T value;
 
@@ -63,13 +60,12 @@ public final class SingleDelay<T> extends Single<T> {
                 this.value = t;
             }
 
-            @Override // java.lang.Runnable
+            @Override
             public void run() {
                 Delay.this.downstream.onSuccess((T) this.value);
             }
         }
 
-        /* loaded from: classes5.dex */
         final class OnError implements Runnable {
             private final Throwable e;
 
@@ -77,7 +73,7 @@ public final class SingleDelay<T> extends Single<T> {
                 this.e = th;
             }
 
-            @Override // java.lang.Runnable
+            @Override
             public void run() {
                 Delay.this.downstream.onError(this.e);
             }

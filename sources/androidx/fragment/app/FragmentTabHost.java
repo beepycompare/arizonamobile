@@ -13,7 +13,6 @@ import android.widget.TabHost;
 import android.widget.TabWidget;
 import java.util.ArrayList;
 @Deprecated
-/* loaded from: classes2.dex */
 public class FragmentTabHost extends TabHost implements TabHost.OnTabChangeListener {
     private boolean mAttached;
     private int mContainerId;
@@ -24,9 +23,7 @@ public class FragmentTabHost extends TabHost implements TabHost.OnTabChangeListe
     private FrameLayout mRealTabContent;
     private final ArrayList<TabInfo> mTabs;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static final class TabInfo {
+    static final class TabInfo {
         final Bundle args;
         final Class<?> clss;
         Fragment fragment;
@@ -39,7 +36,6 @@ public class FragmentTabHost extends TabHost implements TabHost.OnTabChangeListe
         }
     }
 
-    /* loaded from: classes2.dex */
     static class DummyTabFactory implements TabHost.TabContentFactory {
         private final Context mContext;
 
@@ -47,7 +43,7 @@ public class FragmentTabHost extends TabHost implements TabHost.OnTabChangeListe
             this.mContext = context;
         }
 
-        @Override // android.widget.TabHost.TabContentFactory
+        @Override
         public View createTabContent(String str) {
             View view = new View(this.mContext);
             view.setMinimumWidth(0);
@@ -56,18 +52,14 @@ public class FragmentTabHost extends TabHost implements TabHost.OnTabChangeListe
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class SavedState extends View.BaseSavedState {
-        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.Creator<SavedState>() { // from class: androidx.fragment.app.FragmentTabHost.SavedState.1
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.Creator
+    static class SavedState extends View.BaseSavedState {
+        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.Creator<SavedState>() {
+            @Override
             public SavedState createFromParcel(Parcel parcel) {
                 return new SavedState(parcel);
             }
 
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.Creator
+            @Override
             public SavedState[] newArray(int i) {
                 return new SavedState[i];
             }
@@ -83,7 +75,7 @@ public class FragmentTabHost extends TabHost implements TabHost.OnTabChangeListe
             this.curTab = parcel.readString();
         }
 
-        @Override // android.view.View.BaseSavedState, android.view.AbsSavedState, android.os.Parcelable
+        @Override
         public void writeToParcel(Parcel parcel, int i) {
             super.writeToParcel(parcel, i);
             parcel.writeString(this.curTab);
@@ -134,7 +126,7 @@ public class FragmentTabHost extends TabHost implements TabHost.OnTabChangeListe
         }
     }
 
-    @Override // android.widget.TabHost
+    @Override
     @Deprecated
     public void setup() {
         throw new IllegalStateException("Must call setup() that takes a Context and FragmentManager");
@@ -173,7 +165,7 @@ public class FragmentTabHost extends TabHost implements TabHost.OnTabChangeListe
         }
     }
 
-    @Override // android.widget.TabHost
+    @Override
     @Deprecated
     public void setOnTabChangedListener(TabHost.OnTabChangeListener onTabChangeListener) {
         this.mOnTabChangeListener = onTabChangeListener;
@@ -196,7 +188,7 @@ public class FragmentTabHost extends TabHost implements TabHost.OnTabChangeListe
         addTab(tabSpec);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     @Deprecated
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
@@ -225,14 +217,14 @@ public class FragmentTabHost extends TabHost implements TabHost.OnTabChangeListe
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     @Deprecated
     protected void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         this.mAttached = false;
     }
 
-    @Override // android.view.View
+    @Override
     @Deprecated
     protected Parcelable onSaveInstanceState() {
         SavedState savedState = new SavedState(super.onSaveInstanceState());
@@ -240,7 +232,7 @@ public class FragmentTabHost extends TabHost implements TabHost.OnTabChangeListe
         return savedState;
     }
 
-    @Override // android.view.View
+    @Override
     @Deprecated
     protected void onRestoreInstanceState(Parcelable parcelable) {
         if (!(parcelable instanceof SavedState)) {
@@ -252,7 +244,7 @@ public class FragmentTabHost extends TabHost implements TabHost.OnTabChangeListe
         setCurrentTabByTag(savedState.curTab);
     }
 
-    @Override // android.widget.TabHost.OnTabChangeListener
+    @Override
     @Deprecated
     public void onTabChanged(String str) {
         FragmentTransaction doTabChanged;

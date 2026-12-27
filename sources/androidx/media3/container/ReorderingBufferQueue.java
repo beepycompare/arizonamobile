@@ -8,7 +8,6 @@ import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.PriorityQueue;
-/* loaded from: classes3.dex */
 public final class ReorderingBufferQueue {
     private BuffersWithTimestamp lastQueuedBuffer;
     private final OutputConsumer outputConsumer;
@@ -17,7 +16,6 @@ public final class ReorderingBufferQueue {
     private final PriorityQueue<BuffersWithTimestamp> pendingBuffers = new PriorityQueue<>();
     private int reorderingQueueSize = -1;
 
-    /* loaded from: classes3.dex */
     public interface OutputConsumer {
         void consume(long j, ParsableByteArray parsableByteArray);
     }
@@ -99,9 +97,7 @@ public final class ReorderingBufferQueue {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static final class BuffersWithTimestamp implements Comparable<BuffersWithTimestamp> {
+    private static final class BuffersWithTimestamp implements Comparable<BuffersWithTimestamp> {
         public long presentationTimeUs = C.TIME_UNSET;
         public final List<ParsableByteArray> nalBuffers = new ArrayList();
 
@@ -112,7 +108,7 @@ public final class ReorderingBufferQueue {
             this.nalBuffers.add(parsableByteArray);
         }
 
-        @Override // java.lang.Comparable
+        @Override
         public int compareTo(BuffersWithTimestamp buffersWithTimestamp) {
             return Long.compare(this.presentationTimeUs, buffersWithTimestamp.presentationTimeUs);
         }

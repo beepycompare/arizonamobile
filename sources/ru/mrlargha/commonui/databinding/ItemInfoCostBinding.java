@@ -10,7 +10,6 @@ import androidx.constraintlayout.widget.Guideline;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class ItemInfoCostBinding implements ViewBinding {
     public final Guideline guidelineVer;
     public final ImageView ivValueIcon;
@@ -28,7 +27,7 @@ public final class ItemInfoCostBinding implements ViewBinding {
         this.valueTextView = valueTextView;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

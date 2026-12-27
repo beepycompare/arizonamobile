@@ -18,7 +18,6 @@ import com.airbnb.lottie.utils.DropShadow;
 import com.airbnb.lottie.utils.OffscreenLayer;
 import com.airbnb.lottie.utils.Utils;
 import com.airbnb.lottie.value.LottieValueCallback;
-/* loaded from: classes3.dex */
 public class ImageLayer extends BaseLayer {
     private BaseKeyframeAnimation<ColorFilter, ColorFilter> colorFilterAnimation;
     private DropShadowKeyframeAnimation dropShadowAnimation;
@@ -31,8 +30,7 @@ public class ImageLayer extends BaseLayer {
     private final Paint paint;
     private final Rect src;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ImageLayer(LottieDrawable lottieDrawable, Layer layer) {
+    ImageLayer(LottieDrawable lottieDrawable, Layer layer) {
         super(lottieDrawable, layer);
         this.paint = new LPaint(3);
         this.src = new Rect();
@@ -44,7 +42,7 @@ public class ImageLayer extends BaseLayer {
         }
     }
 
-    @Override // com.airbnb.lottie.model.layer.BaseLayer
+    @Override
     public void drawLayer(Canvas canvas, Matrix matrix, int i, DropShadow dropShadow) {
         Bitmap bitmap = getBitmap();
         if (bitmap == null || bitmap.isRecycled() || this.lottieImageAsset == null) {
@@ -94,7 +92,7 @@ public class ImageLayer extends BaseLayer {
         canvas.restore();
     }
 
-    @Override // com.airbnb.lottie.model.layer.BaseLayer, com.airbnb.lottie.animation.content.DrawingContent
+    @Override
     public void getBounds(RectF rectF, Matrix matrix, boolean z) {
         super.getBounds(rectF, matrix, z);
         if (this.lottieImageAsset != null) {
@@ -130,7 +128,7 @@ public class ImageLayer extends BaseLayer {
         return value;
     }
 
-    @Override // com.airbnb.lottie.model.layer.BaseLayer, com.airbnb.lottie.model.KeyPathElement
+    @Override
     public <T> void addValueCallback(T t, LottieValueCallback<T> lottieValueCallback) {
         DropShadowKeyframeAnimation dropShadowKeyframeAnimation;
         DropShadowKeyframeAnimation dropShadowKeyframeAnimation2;

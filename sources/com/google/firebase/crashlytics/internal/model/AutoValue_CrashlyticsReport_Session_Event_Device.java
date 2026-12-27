@@ -2,7 +2,6 @@ package com.google.firebase.crashlytics.internal.model;
 
 import com.google.common.base.Ascii;
 import com.google.firebase.crashlytics.internal.model.CrashlyticsReport;
-/* loaded from: classes4.dex */
 final class AutoValue_CrashlyticsReport_Session_Event_Device extends CrashlyticsReport.Session.Event.Device {
     private final Double batteryLevel;
     private final int batteryVelocity;
@@ -20,32 +19,32 @@ final class AutoValue_CrashlyticsReport_Session_Event_Device extends Crashlytics
         this.diskUsed = j2;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Device
+    @Override
     public Double getBatteryLevel() {
         return this.batteryLevel;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Device
+    @Override
     public int getBatteryVelocity() {
         return this.batteryVelocity;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Device
+    @Override
     public boolean isProximityOn() {
         return this.proximityOn;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Device
+    @Override
     public int getOrientation() {
         return this.orientation;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Device
+    @Override
     public long getRamUsed() {
         return this.ramUsed;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Device
+    @Override
     public long getDiskUsed() {
         return this.diskUsed;
     }
@@ -79,9 +78,7 @@ final class AutoValue_CrashlyticsReport_Session_Event_Device extends Crashlytics
         return ((int) (j2 ^ (j2 >>> 32))) ^ ((((((hashCode ^ i) * 1000003) ^ this.orientation) * 1000003) ^ ((int) (j ^ (j >>> 32)))) * 1000003);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class Builder extends CrashlyticsReport.Session.Event.Device.Builder {
+    static final class Builder extends CrashlyticsReport.Session.Event.Device.Builder {
         private Double batteryLevel;
         private int batteryVelocity;
         private long diskUsed;
@@ -90,48 +87,51 @@ final class AutoValue_CrashlyticsReport_Session_Event_Device extends Crashlytics
         private long ramUsed;
         private byte set$0;
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Device.Builder
+        Builder() {
+        }
+
+        @Override
         public CrashlyticsReport.Session.Event.Device.Builder setBatteryLevel(Double d) {
             this.batteryLevel = d;
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Device.Builder
+        @Override
         public CrashlyticsReport.Session.Event.Device.Builder setBatteryVelocity(int i) {
             this.batteryVelocity = i;
             this.set$0 = (byte) (this.set$0 | 1);
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Device.Builder
+        @Override
         public CrashlyticsReport.Session.Event.Device.Builder setProximityOn(boolean z) {
             this.proximityOn = z;
             this.set$0 = (byte) (this.set$0 | 2);
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Device.Builder
+        @Override
         public CrashlyticsReport.Session.Event.Device.Builder setOrientation(int i) {
             this.orientation = i;
             this.set$0 = (byte) (this.set$0 | 4);
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Device.Builder
+        @Override
         public CrashlyticsReport.Session.Event.Device.Builder setRamUsed(long j) {
             this.ramUsed = j;
             this.set$0 = (byte) (this.set$0 | 8);
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Device.Builder
+        @Override
         public CrashlyticsReport.Session.Event.Device.Builder setDiskUsed(long j) {
             this.diskUsed = j;
             this.set$0 = (byte) (this.set$0 | Ascii.DLE);
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Device.Builder
+        @Override
         public CrashlyticsReport.Session.Event.Device build() {
             if (this.set$0 != 31) {
                 StringBuilder sb = new StringBuilder();

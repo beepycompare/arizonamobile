@@ -18,9 +18,7 @@ import java.util.Map;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public class MetaDataStore {
+class MetaDataStore {
     private static final String KEY_USER_ID = "userId";
     private static final Charset UTF_8 = Charset.forName("UTF-8");
     private final FileStore fileStore;
@@ -144,8 +142,7 @@ public class MetaDataStore {
         return readKeyData(str, false);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Map<String, String> readKeyData(String str, boolean z) {
+    Map<String, String> readKeyData(String str, boolean z) {
         FileInputStream fileInputStream;
         Exception e;
         File internalKeysFileForSession = z ? getInternalKeysFileForSession(str) : getKeysFileForSession(str);
@@ -280,10 +277,9 @@ public class MetaDataStore {
         return valueOrNull(new JSONObject(str), KEY_USER_ID);
     }
 
-    /* JADX WARN: Type inference failed for: r0v0, types: [com.google.firebase.crashlytics.internal.metadata.MetaDataStore$1] */
     private static String userIdToJson(String str) throws JSONException {
-        return new JSONObject(str) { // from class: com.google.firebase.crashlytics.internal.metadata.MetaDataStore.1
-            final /* synthetic */ String val$userId;
+        return new JSONObject(str) {
+            final String val$userId;
 
             {
                 this.val$userId = str;

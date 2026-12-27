@@ -11,7 +11,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.RandomAccess;
 import java.util.Set;
-/* loaded from: classes2.dex */
 public final class Internal {
     private static final int DEFAULT_BUFFER_SIZE = 4096;
     public static final byte[] EMPTY_BYTE_ARRAY;
@@ -21,87 +20,73 @@ public final class Internal {
     static final Charset UTF_8 = Charset.forName("UTF-8");
     static final Charset ISO_8859_1 = Charset.forName("ISO-8859-1");
 
-    /* loaded from: classes2.dex */
     public interface BooleanList extends ProtobufList<Boolean> {
         void addBoolean(boolean element);
 
         boolean getBoolean(int index);
 
-        @Override // androidx.datastore.preferences.protobuf.Internal.ProtobufList, androidx.datastore.preferences.protobuf.Internal.BooleanList
-        /* renamed from: mutableCopyWithCapacity */
+        @Override
         ProtobufList<Boolean> mutableCopyWithCapacity2(int capacity);
 
         boolean setBoolean(int index, boolean element);
     }
 
-    /* loaded from: classes2.dex */
     public interface DoubleList extends ProtobufList<Double> {
         void addDouble(double element);
 
         double getDouble(int index);
 
-        @Override // androidx.datastore.preferences.protobuf.Internal.ProtobufList, androidx.datastore.preferences.protobuf.Internal.BooleanList
-        /* renamed from: mutableCopyWithCapacity */
+        @Override
         ProtobufList<Double> mutableCopyWithCapacity2(int capacity);
 
         double setDouble(int index, double element);
     }
 
-    /* loaded from: classes2.dex */
     public interface EnumLite {
         int getNumber();
     }
 
-    /* loaded from: classes2.dex */
     public interface EnumLiteMap<T extends EnumLite> {
         T findValueByNumber(int number);
     }
 
-    /* loaded from: classes2.dex */
     public interface EnumVerifier {
         boolean isInRange(int number);
     }
 
-    /* loaded from: classes2.dex */
     public interface FloatList extends ProtobufList<Float> {
         void addFloat(float element);
 
         float getFloat(int index);
 
-        @Override // androidx.datastore.preferences.protobuf.Internal.ProtobufList, androidx.datastore.preferences.protobuf.Internal.BooleanList
-        /* renamed from: mutableCopyWithCapacity */
+        @Override
         ProtobufList<Float> mutableCopyWithCapacity2(int capacity);
 
         float setFloat(int index, float element);
     }
 
-    /* loaded from: classes2.dex */
     public interface IntList extends ProtobufList<Integer> {
         void addInt(int element);
 
         int getInt(int index);
 
-        @Override // androidx.datastore.preferences.protobuf.Internal.ProtobufList, androidx.datastore.preferences.protobuf.Internal.BooleanList
-        /* renamed from: mutableCopyWithCapacity */
+        @Override
         ProtobufList<Integer> mutableCopyWithCapacity2(int capacity);
 
         int setInt(int index, int element);
     }
 
-    /* loaded from: classes2.dex */
     public interface LongList extends ProtobufList<Long> {
         void addLong(long element);
 
         long getLong(int index);
 
-        @Override // androidx.datastore.preferences.protobuf.Internal.ProtobufList, androidx.datastore.preferences.protobuf.Internal.BooleanList
-        /* renamed from: mutableCopyWithCapacity */
+        @Override
         ProtobufList<Long> mutableCopyWithCapacity2(int capacity);
 
         long setLong(int index, long element);
     }
 
-    /* loaded from: classes2.dex */
     public interface ProtobufList<E> extends List<E>, RandomAccess {
         boolean isModifiable();
 
@@ -128,14 +113,12 @@ public final class Internal {
         EMPTY_CODED_INPUT_STREAM = CodedInputStream.newInstance(bArr);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <T> T checkNotNull(T obj) {
+    static <T> T checkNotNull(T obj) {
         obj.getClass();
         return obj;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <T> T checkNotNull(T obj, String message) {
+    static <T> T checkNotNull(T obj, String message) {
         if (obj != null) {
             return obj;
         }
@@ -227,8 +210,7 @@ public final class Internal {
         return partialHash;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int partialHash(int h, byte[] bytes, int offset, int length) {
+    static int partialHash(int h, byte[] bytes, int offset, int length) {
         for (int i = offset; i < offset + length; i++) {
             h = (h * 31) + bytes[i];
         }
@@ -299,17 +281,14 @@ public final class Internal {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static Object mergeMessage(Object destination, Object source) {
+    static Object mergeMessage(Object destination, Object source) {
         return ((MessageLite) destination).toBuilder().mergeFrom((MessageLite) source).buildPartial();
     }
 
-    /* loaded from: classes2.dex */
     public static class IntListAdapter<T> extends AbstractList<T> {
         private final IntConverter<T> converter;
         private final IntList fromList;
 
-        /* loaded from: classes2.dex */
         public interface IntConverter<T> {
             T convert(int from);
         }
@@ -319,23 +298,21 @@ public final class Internal {
             this.converter = converter;
         }
 
-        @Override // java.util.AbstractList, java.util.List
+        @Override
         public T get(int index) {
             return this.converter.convert(this.fromList.getInt(index));
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+        @Override
         public int size() {
             return this.fromList.size();
         }
     }
 
-    /* loaded from: classes2.dex */
     public static class ListAdapter<F, T> extends AbstractList<T> {
         private final Converter<F, T> converter;
         private final List<F> fromList;
 
-        /* loaded from: classes2.dex */
         public interface Converter<F, T> {
             T convert(F from);
         }
@@ -345,23 +322,21 @@ public final class Internal {
             this.converter = converter;
         }
 
-        @Override // java.util.AbstractList, java.util.List
+        @Override
         public T get(int index) {
             return this.converter.convert(this.fromList.get(index));
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+        @Override
         public int size() {
             return this.fromList.size();
         }
     }
 
-    /* loaded from: classes2.dex */
     public static class MapAdapter<K, V, RealValue> extends AbstractMap<K, V> {
         private final Map<K, RealValue> realMap;
         private final Converter<RealValue, V> valueConverter;
 
-        /* loaded from: classes2.dex */
         public interface Converter<A, B> {
             A doBackward(B object);
 
@@ -369,16 +344,14 @@ public final class Internal {
         }
 
         public static <T extends EnumLite> Converter<Integer, T> newEnumConverter(final EnumLiteMap<T> enumMap, final T unrecognizedValue) {
-            return (Converter<Integer, T>) new Converter<Integer, T>() { // from class: androidx.datastore.preferences.protobuf.Internal.MapAdapter.1
-                /* JADX WARN: Incorrect return type in method signature: (Ljava/lang/Integer;)TT; */
-                @Override // androidx.datastore.preferences.protobuf.Internal.MapAdapter.Converter
+            return (Converter<Integer, T>) new Converter<Integer, T>() {
+                @Override
                 public EnumLite doForward(Integer value) {
                     EnumLite findValueByNumber = EnumLiteMap.this.findValueByNumber(value.intValue());
                     return findValueByNumber == null ? unrecognizedValue : findValueByNumber;
                 }
 
-                /* JADX WARN: Incorrect types in method signature: (TT;)Ljava/lang/Integer; */
-                @Override // androidx.datastore.preferences.protobuf.Internal.MapAdapter.Converter
+                @Override
                 public Integer doBackward(EnumLite value) {
                     return Integer.valueOf(value.getNumber());
                 }
@@ -390,7 +363,7 @@ public final class Internal {
             this.valueConverter = valueConverter;
         }
 
-        @Override // java.util.AbstractMap, java.util.Map
+        @Override
         public V get(Object key) {
             RealValue realvalue = this.realMap.get(key);
             if (realvalue == null) {
@@ -399,7 +372,7 @@ public final class Internal {
             return this.valueConverter.doForward(realvalue);
         }
 
-        @Override // java.util.AbstractMap, java.util.Map
+        @Override
         public V put(K key, V value) {
             RealValue put = this.realMap.put(key, this.valueConverter.doBackward(value));
             if (put == null) {
@@ -408,12 +381,11 @@ public final class Internal {
             return this.valueConverter.doForward(put);
         }
 
-        @Override // java.util.AbstractMap, java.util.Map
+        @Override
         public Set<Map.Entry<K, V>> entrySet() {
             return new SetAdapter(this.realMap.entrySet());
         }
 
-        /* loaded from: classes2.dex */
         private class SetAdapter extends AbstractSet<Map.Entry<K, V>> {
             private final Set<Map.Entry<K, RealValue>> realSet;
 
@@ -421,18 +393,17 @@ public final class Internal {
                 this.realSet = realSet;
             }
 
-            @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+            @Override
             public Iterator<Map.Entry<K, V>> iterator() {
                 return new IteratorAdapter(this.realSet.iterator());
             }
 
-            @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+            @Override
             public int size() {
                 return this.realSet.size();
             }
         }
 
-        /* loaded from: classes2.dex */
         private class IteratorAdapter implements Iterator<Map.Entry<K, V>> {
             private final Iterator<Map.Entry<K, RealValue>> realIterator;
 
@@ -440,43 +411,40 @@ public final class Internal {
                 this.realIterator = realIterator;
             }
 
-            @Override // java.util.Iterator
+            @Override
             public boolean hasNext() {
                 return this.realIterator.hasNext();
             }
 
-            @Override // java.util.Iterator
+            @Override
             public Map.Entry<K, V> next() {
                 return new EntryAdapter(this.realIterator.next());
             }
 
-            @Override // java.util.Iterator
+            @Override
             public void remove() {
                 this.realIterator.remove();
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
-        /* loaded from: classes2.dex */
-        public class EntryAdapter implements Map.Entry<K, V> {
+        private class EntryAdapter implements Map.Entry<K, V> {
             private final Map.Entry<K, RealValue> realEntry;
 
             public EntryAdapter(Map.Entry<K, RealValue> realEntry) {
                 this.realEntry = realEntry;
             }
 
-            @Override // java.util.Map.Entry
+            @Override
             public K getKey() {
                 return this.realEntry.getKey();
             }
 
-            @Override // java.util.Map.Entry
+            @Override
             public V getValue() {
                 return (V) MapAdapter.this.valueConverter.doForward(this.realEntry.getValue());
             }
 
-            /* JADX WARN: Multi-variable type inference failed */
-            @Override // java.util.Map.Entry
+            @Override
             public V setValue(V value) {
                 Object value2 = this.realEntry.setValue(MapAdapter.this.valueConverter.doBackward(value));
                 if (value2 == null) {
@@ -485,7 +453,7 @@ public final class Internal {
                 return (V) MapAdapter.this.valueConverter.doForward(value2);
             }
 
-            @Override // java.util.Map.Entry
+            @Override
             public boolean equals(Object o) {
                 if (o == this) {
                     return true;
@@ -493,7 +461,7 @@ public final class Internal {
                 return (o instanceof Map.Entry) && getKey().equals(((Map.Entry) o).getKey()) && getValue().equals(getValue());
             }
 
-            @Override // java.util.Map.Entry
+            @Override
             public int hashCode() {
                 return this.realEntry.hashCode();
             }

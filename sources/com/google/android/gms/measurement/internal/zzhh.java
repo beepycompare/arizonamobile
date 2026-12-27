@@ -7,10 +7,7 @@ import android.util.SparseArray;
 import com.google.android.gms.ads.identifier.AdvertisingIdClient;
 import com.google.android.gms.common.internal.Preconditions;
 import org.checkerframework.checker.nullness.qual.EnsuresNonNull;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
-public final class zzhh extends zzjf {
+final class zzhh extends zzjf {
     static final Pair zza = new Pair("", 0L);
     public zzhf zzb;
     public final zzhe zzc;
@@ -37,8 +34,7 @@ public final class zzhh extends zzjf {
     private boolean zzy;
     private long zzz;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzhh(zzic zzicVar) {
+    zzhh(zzic zzicVar) {
         super(zzicVar);
         this.zzf = new zzhe(this, "session_timeout", 1800000L);
         this.zzg = new zzhc(this, "start_new_session", true);
@@ -59,13 +55,12 @@ public final class zzhh extends zzjf {
         this.zzt = new zzhd(this, "default_event_parameters", null);
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzjf
+    @Override
     protected final boolean zza() {
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final Pair zzb(String str) {
+    final Pair zzb(String str) {
         zzg();
         if (zzl().zzo(zzjk.AD_STORAGE)) {
             zzic zzicVar = this.zzu;
@@ -94,7 +89,7 @@ public final class zzhh extends zzjf {
         return new Pair("", false);
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzjf
+    @Override
     @EnsuresNonNull.List({@EnsuresNonNull({"this.preferences"}), @EnsuresNonNull({"this.monitoringSample"})})
     protected final void zzbb() {
         zzic zzicVar = this.zzu;
@@ -111,16 +106,14 @@ public final class zzhh extends zzjf {
         this.zzb = new zzhf(this, "health_monitor", Math.max(0L, ((Long) zzfy.zzc.zzb(null)).longValue()), null);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final SharedPreferences zzd() {
+    protected final SharedPreferences zzd() {
         zzg();
         zzw();
         Preconditions.checkNotNull(this.zzv);
         return this.zzv;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final SharedPreferences zze() {
+    protected final SharedPreferences zze() {
         zzg();
         zzw();
         if (this.zzw == null) {
@@ -136,8 +129,7 @@ public final class zzhh extends zzjf {
         return this.zzw;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final SparseArray zzf() {
+    final SparseArray zzf() {
         Bundle zza2 = this.zzi.zza();
         int[] intArray = zza2.getIntArray("uriSources");
         long[] longArray = zza2.getLongArray("uriTimestamps");
@@ -155,8 +147,7 @@ public final class zzhh extends zzjf {
         return sparseArray;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zzh(Boolean bool) {
+    final void zzh(Boolean bool) {
         zzg();
         SharedPreferences.Editor edit = zzd().edit();
         if (bool != null) {
@@ -167,8 +158,7 @@ public final class zzhh extends zzjf {
         edit.apply();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final Boolean zzi() {
+    final Boolean zzi() {
         zzg();
         if (zzd().contains("measurement_enabled")) {
             return Boolean.valueOf(zzd().getBoolean("measurement_enabled", true));
@@ -176,25 +166,21 @@ public final class zzhh extends zzjf {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final zzba zzj() {
+    final zzba zzj() {
         zzg();
         return zzba.zzg(zzd().getString("dma_consent_settings", null));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final boolean zzk(int i) {
+    final boolean zzk(int i) {
         return zzjl.zzu(i, zzd().getInt("consent_source", 100));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final zzjl zzl() {
+    final zzjl zzl() {
         zzg();
         return zzjl.zzf(zzd().getString("consent_settings", "G1"), zzd().getInt("consent_source", 100));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zzm(boolean z) {
+    final void zzm(boolean z) {
         zzg();
         this.zzu.zzaW().zzk().zzb("App measurement setting deferred collection", Boolean.valueOf(z));
         SharedPreferences.Editor edit = zzd().edit();
@@ -202,8 +188,7 @@ public final class zzhh extends zzjf {
         edit.apply();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final boolean zzn() {
+    final boolean zzn() {
         SharedPreferences sharedPreferences = this.zzv;
         if (sharedPreferences == null) {
             return false;
@@ -211,8 +196,7 @@ public final class zzhh extends zzjf {
         return sharedPreferences.contains("deferred_analytics_collection");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final boolean zzo(long j) {
+    final boolean zzo(long j) {
         return j - this.zzf.zza() > this.zzk.zza();
     }
 }

@@ -7,7 +7,6 @@ import android.graphics.Rect;
 import android.graphics.RectF;
 import android.util.AttributeSet;
 import android.widget.FrameLayout;
-/* loaded from: classes4.dex */
 public class ClippableRoundedCornerLayout extends FrameLayout {
     private float[] cornerRadii;
     private Path path;
@@ -27,7 +26,7 @@ public class ClippableRoundedCornerLayout extends FrameLayout {
         this.cornerRadii = new float[]{0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void dispatchDraw(Canvas canvas) {
         if (this.path == null) {
             super.dispatchDraw(canvas);

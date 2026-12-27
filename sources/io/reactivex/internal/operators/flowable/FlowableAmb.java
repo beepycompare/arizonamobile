@@ -12,7 +12,6 @@ import java.util.concurrent.atomic.AtomicReference;
 import org.reactivestreams.Publisher;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableAmb<T> extends Flowable<T> {
     final Publisher<? extends T>[] sources;
     final Iterable<? extends Publisher<? extends T>> sourcesIterable;
@@ -22,7 +21,7 @@ public final class FlowableAmb<T> extends Flowable<T> {
         this.sourcesIterable = iterable;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     public void subscribeActual(Subscriber<? super T> subscriber) {
         int length;
         Publisher<? extends T>[] publisherArr = this.sources;
@@ -61,7 +60,6 @@ public final class FlowableAmb<T> extends Flowable<T> {
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class AmbCoordinator<T> implements Subscription {
         final Subscriber<? super T> downstream;
         final AmbInnerSubscriber<T>[] subscribers;
@@ -88,7 +86,7 @@ public final class FlowableAmb<T> extends Flowable<T> {
             }
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             if (SubscriptionHelper.validate(j)) {
                 int i = this.winner.get();
@@ -119,7 +117,7 @@ public final class FlowableAmb<T> extends Flowable<T> {
             return false;
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             if (this.winner.get() != -1) {
                 this.winner.lazySet(-1);
@@ -130,9 +128,7 @@ public final class FlowableAmb<T> extends Flowable<T> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class AmbInnerSubscriber<T> extends AtomicReference<Subscription> implements FlowableSubscriber<T>, Subscription {
+    static final class AmbInnerSubscriber<T> extends AtomicReference<Subscription> implements FlowableSubscriber<T>, Subscription {
         private static final long serialVersionUID = -1185974347409665484L;
         final Subscriber<? super T> downstream;
         final int index;
@@ -146,17 +142,17 @@ public final class FlowableAmb<T> extends Flowable<T> {
             this.downstream = subscriber;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             SubscriptionHelper.deferredSetOnce(this, this.missedRequested, subscription);
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             SubscriptionHelper.deferredRequest(this, this.missedRequested, j);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             if (this.won) {
                 this.downstream.onNext(t);
@@ -168,7 +164,7 @@ public final class FlowableAmb<T> extends Flowable<T> {
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             if (this.won) {
                 this.downstream.onError(th);
@@ -181,7 +177,7 @@ public final class FlowableAmb<T> extends Flowable<T> {
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             if (this.won) {
                 this.downstream.onComplete();
@@ -193,7 +189,7 @@ public final class FlowableAmb<T> extends Flowable<T> {
             }
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             SubscriptionHelper.cancel(this);
         }

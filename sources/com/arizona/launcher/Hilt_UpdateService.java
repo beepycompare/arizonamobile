@@ -4,13 +4,15 @@ import android.app.Service;
 import dagger.hilt.android.internal.managers.ServiceComponentManager;
 import dagger.hilt.internal.GeneratedComponentManagerHolder;
 import dagger.hilt.internal.UnsafeCasts;
-/* loaded from: classes3.dex */
 abstract class Hilt_UpdateService extends Service implements GeneratedComponentManagerHolder {
     private volatile ServiceComponentManager componentManager;
     private final Object componentManagerLock = new Object();
     private boolean injected = false;
 
-    @Override // android.app.Service
+    Hilt_UpdateService() {
+    }
+
+    @Override
     public void onCreate() {
         inject();
         super.onCreate();
@@ -20,7 +22,7 @@ abstract class Hilt_UpdateService extends Service implements GeneratedComponentM
         return new ServiceComponentManager(this);
     }
 
-    @Override // dagger.hilt.internal.GeneratedComponentManagerHolder
+    @Override
     public final ServiceComponentManager componentManager() {
         if (this.componentManager == null) {
             synchronized (this.componentManagerLock) {
@@ -40,7 +42,7 @@ abstract class Hilt_UpdateService extends Service implements GeneratedComponentM
         ((UpdateService_GeneratedInjector) generatedComponent()).injectUpdateService((UpdateService) UnsafeCasts.unsafeCast(this));
     }
 
-    @Override // dagger.hilt.internal.GeneratedComponentManager
+    @Override
     public final Object generatedComponent() {
         return componentManager().generatedComponent();
     }

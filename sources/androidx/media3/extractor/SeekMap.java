@@ -1,7 +1,6 @@
 package androidx.media3.extractor;
 
 import com.google.common.base.Preconditions;
-/* loaded from: classes3.dex */
 public interface SeekMap {
     long getDurationUs();
 
@@ -13,12 +12,11 @@ public interface SeekMap {
 
     boolean isSeekable();
 
-    /* loaded from: classes3.dex */
     public static class Unseekable implements SeekMap {
         private final long durationUs;
         private final SeekPoints startSeekPoints;
 
-        @Override // androidx.media3.extractor.SeekMap
+        @Override
         public boolean isSeekable() {
             return false;
         }
@@ -32,18 +30,17 @@ public interface SeekMap {
             this.startSeekPoints = new SeekPoints(j2 == 0 ? SeekPoint.START : new SeekPoint(0L, j2));
         }
 
-        @Override // androidx.media3.extractor.SeekMap
+        @Override
         public long getDurationUs() {
             return this.durationUs;
         }
 
-        @Override // androidx.media3.extractor.SeekMap
+        @Override
         public SeekPoints getSeekPoints(long j) {
             return this.startSeekPoints;
         }
     }
 
-    /* loaded from: classes3.dex */
     public static final class SeekPoints {
         public final SeekPoint first;
         public final SeekPoint second;

@@ -6,7 +6,6 @@ import androidx.media3.common.util.Util;
 import androidx.media3.extractor.MpegAudioUtil;
 import androidx.media3.extractor.SeekMap;
 import androidx.media3.extractor.SeekPoint;
-/* loaded from: classes3.dex */
 final class VbriSeeker implements Seeker {
     private static final String TAG = "VbriSeeker";
     private final int bitrate;
@@ -16,7 +15,7 @@ final class VbriSeeker implements Seeker {
     private final long[] positions;
     private final long[] timesUs;
 
-    @Override // androidx.media3.extractor.SeekMap
+    @Override
     public boolean isSeekable() {
         return true;
     }
@@ -86,7 +85,7 @@ final class VbriSeeker implements Seeker {
         this.bitrate = i;
     }
 
-    @Override // androidx.media3.extractor.SeekMap
+    @Override
     public SeekMap.SeekPoints getSeekPoints(long j) {
         int binarySearchFloor = Util.binarySearchFloor(this.timesUs, j, true, true);
         SeekPoint seekPoint = new SeekPoint(this.timesUs[binarySearchFloor], this.positions[binarySearchFloor]);
@@ -97,27 +96,27 @@ final class VbriSeeker implements Seeker {
         return new SeekMap.SeekPoints(seekPoint, new SeekPoint(this.timesUs[i], this.positions[i]));
     }
 
-    @Override // androidx.media3.extractor.mp3.Seeker
+    @Override
     public long getTimeUs(long j) {
         return this.timesUs[Util.binarySearchFloor(this.positions, j, true, true)];
     }
 
-    @Override // androidx.media3.extractor.SeekMap
+    @Override
     public long getDurationUs() {
         return this.durationUs;
     }
 
-    @Override // androidx.media3.extractor.mp3.Seeker
+    @Override
     public long getDataStartPosition() {
         return this.dataStartPosition;
     }
 
-    @Override // androidx.media3.extractor.mp3.Seeker
+    @Override
     public long getDataEndPosition() {
         return this.dataEndPosition;
     }
 
-    @Override // androidx.media3.extractor.mp3.Seeker
+    @Override
     public int getAverageBitrate() {
         return this.bitrate;
     }

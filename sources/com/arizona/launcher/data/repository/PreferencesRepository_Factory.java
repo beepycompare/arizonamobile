@@ -3,7 +3,6 @@ package com.arizona.launcher.data.repository;
 import android.content.SharedPreferences;
 import dagger.internal.Factory;
 import dagger.internal.Provider;
-/* loaded from: classes3.dex */
 public final class PreferencesRepository_Factory implements Factory<PreferencesRepository> {
     private final Provider<SharedPreferences> preferencesProvider;
 
@@ -11,7 +10,7 @@ public final class PreferencesRepository_Factory implements Factory<PreferencesR
         this.preferencesProvider = preferencesProvider;
     }
 
-    @Override // javax.inject.Provider, jakarta.inject.Provider
+    @Override
     public PreferencesRepository get() {
         return newInstance(this.preferencesProvider.get());
     }

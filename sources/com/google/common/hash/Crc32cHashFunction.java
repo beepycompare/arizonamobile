@@ -4,11 +4,10 @@ import com.google.errorprone.annotations.Immutable;
 import java.nio.ByteBuffer;
 @Immutable
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 final class Crc32cHashFunction extends AbstractHashFunction {
     static final HashFunction CRC_32_C = new Crc32cHashFunction();
 
-    @Override // com.google.common.hash.HashFunction
+    @Override
     public int bits() {
         return 32;
     }
@@ -16,7 +15,7 @@ final class Crc32cHashFunction extends AbstractHashFunction {
     Crc32cHashFunction() {
     }
 
-    @Override // com.google.common.hash.HashFunction
+    @Override
     public Hasher newHasher() {
         return new Crc32cHasher();
     }
@@ -25,7 +24,6 @@ final class Crc32cHashFunction extends AbstractHashFunction {
         return "Hashing.crc32c()";
     }
 
-    /* loaded from: classes4.dex */
     static final class Crc32cHasher extends AbstractStreamingHasher {
         static final int INVERSE_COMPUTE_FOR_WORD_OF_ALL_1S = -287056435;
         private int crc0;
@@ -46,7 +44,7 @@ final class Crc32cHashFunction extends AbstractHashFunction {
             this.crc3 = 0;
         }
 
-        @Override // com.google.common.hash.AbstractStreamingHasher
+        @Override
         protected void process(ByteBuffer bb) {
             if (this.finished) {
                 throw new IllegalStateException("The behavior of calling any method after calling hash() is undefined.");
@@ -63,7 +61,7 @@ final class Crc32cHashFunction extends AbstractHashFunction {
             }
         }
 
-        @Override // com.google.common.hash.AbstractStreamingHasher
+        @Override
         protected void processRemaining(ByteBuffer bb) {
             if (this.finished) {
                 return;
@@ -81,7 +79,7 @@ final class Crc32cHashFunction extends AbstractHashFunction {
             this.finished = true;
         }
 
-        @Override // com.google.common.hash.AbstractStreamingHasher
+        @Override
         protected HashCode makeHash() {
             if (!this.finished) {
                 processRemaining(EMPTY);

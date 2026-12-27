@@ -11,7 +11,6 @@ import androidx.constraintlayout.widget.Guideline;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class HudProposalScreenBinding implements ViewBinding {
     public final AppCompatImageView proposalAcceptBtn;
     public final AppCompatImageView proposalDeclineBtn;
@@ -43,7 +42,7 @@ public final class HudProposalScreenBinding implements ViewBinding {
         this.rodinaProposalScreen = rodinaProposalScreen;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

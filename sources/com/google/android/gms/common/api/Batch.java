@@ -3,8 +3,6 @@ package com.google.android.gms.common.api;
 import com.google.android.gms.common.api.internal.BasePendingResult;
 import java.util.ArrayList;
 import java.util.List;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class Batch extends BasePendingResult<BatchResult> {
     private int zae;
     private boolean zaf;
@@ -12,8 +10,6 @@ public final class Batch extends BasePendingResult<BatchResult> {
     private final PendingResult[] zah;
     private final Object zai;
 
-    /* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-    /* loaded from: classes4.dex */
     public static final class Builder {
         private final List zaa = new ArrayList();
         private final GoogleApiClient zab;
@@ -34,7 +30,7 @@ public final class Batch extends BasePendingResult<BatchResult> {
         }
     }
 
-    /* synthetic */ Batch(List list, GoogleApiClient googleApiClient, byte[] bArr) {
+    Batch(List list, GoogleApiClient googleApiClient, byte[] bArr) {
         super(googleApiClient);
         this.zai = new Object();
         int size = list.size();
@@ -52,7 +48,7 @@ public final class Batch extends BasePendingResult<BatchResult> {
         setResult(new BatchResult(Status.RESULT_SUCCESS, pendingResultArr));
     }
 
-    @Override // com.google.android.gms.common.api.internal.BasePendingResult, com.google.android.gms.common.api.PendingResult
+    @Override
     public void cancel() {
         super.cancel();
         int i = 0;
@@ -66,49 +62,40 @@ public final class Batch extends BasePendingResult<BatchResult> {
         }
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // com.google.android.gms.common.api.internal.BasePendingResult
+    @Override
     public BatchResult createFailedResult(Status status) {
         return new BatchResult(status, this.zah);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ int zab() {
+    final int zab() {
         return this.zae;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zac(int i) {
+    final void zac(int i) {
         this.zae = i;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ boolean zad() {
+    final boolean zad() {
         return this.zaf;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zae(boolean z) {
+    final void zae(boolean z) {
         this.zaf = true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ boolean zaf() {
+    final boolean zaf() {
         return this.zag;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zag(boolean z) {
+    final void zag(boolean z) {
         this.zag = true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ PendingResult[] zah() {
+    final PendingResult[] zah() {
         return this.zah;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ Object zai() {
+    final Object zai() {
         return this.zai;
     }
 }

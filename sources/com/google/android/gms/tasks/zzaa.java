@@ -2,25 +2,23 @@ package com.google.android.gms.tasks;
 
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
-/* compiled from: com.google.android.gms:play-services-tasks@@18.4.0 */
-/* loaded from: classes4.dex */
 final class zzaa<T> implements zzab<T> {
     private final CountDownLatch zza = new CountDownLatch(1);
 
     private zzaa() {
     }
 
-    @Override // com.google.android.gms.tasks.OnCanceledListener
+    @Override
     public final void onCanceled() {
         this.zza.countDown();
     }
 
-    @Override // com.google.android.gms.tasks.OnFailureListener
+    @Override
     public final void onFailure(Exception exc) {
         this.zza.countDown();
     }
 
-    @Override // com.google.android.gms.tasks.OnSuccessListener
+    @Override
     public final void onSuccess(T t) {
         this.zza.countDown();
     }
@@ -33,7 +31,6 @@ final class zzaa<T> implements zzab<T> {
         return this.zza.await(j, timeUnit);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public /* synthetic */ zzaa(byte[] bArr) {
+    zzaa(byte[] bArr) {
     }
 }

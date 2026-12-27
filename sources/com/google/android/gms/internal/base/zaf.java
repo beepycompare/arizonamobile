@@ -3,8 +3,6 @@ package com.google.android.gms.internal.base;
 import android.graphics.Canvas;
 import android.graphics.ColorFilter;
 import android.graphics.drawable.Drawable;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 final class zaf extends Drawable {
     private static final zaf zaa = new zaf();
     private static final zae zab = new zae(null);
@@ -12,29 +10,25 @@ final class zaf extends Drawable {
     private zaf() {
     }
 
-    public static /* synthetic */ zaf zaa() {
-        return zaa;
-    }
-
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public final void draw(Canvas canvas) {
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public final Drawable.ConstantState getConstantState() {
         return zab;
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public final int getOpacity() {
         return -2;
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public final void setAlpha(int i) {
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

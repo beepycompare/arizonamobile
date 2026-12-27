@@ -2,7 +2,6 @@ package androidx.media3.exoplayer.source;
 
 import java.util.Arrays;
 import java.util.Random;
-/* loaded from: classes3.dex */
 public interface ShuffleOrder {
     ShuffleOrder cloneAndClear();
 
@@ -24,7 +23,6 @@ public interface ShuffleOrder {
 
     int getPreviousIndex(int i);
 
-    /* loaded from: classes3.dex */
     public static class DefaultShuffleOrder implements ShuffleOrder {
         private final int[] indexInShuffled;
         private final Random random;
@@ -55,12 +53,12 @@ public interface ShuffleOrder {
             }
         }
 
-        @Override // androidx.media3.exoplayer.source.ShuffleOrder
+        @Override
         public int getLength() {
             return this.shuffled.length;
         }
 
-        @Override // androidx.media3.exoplayer.source.ShuffleOrder
+        @Override
         public int getNextIndex(int i) {
             int i2 = this.indexInShuffled[i] + 1;
             int[] iArr = this.shuffled;
@@ -70,7 +68,7 @@ public interface ShuffleOrder {
             return -1;
         }
 
-        @Override // androidx.media3.exoplayer.source.ShuffleOrder
+        @Override
         public int getPreviousIndex(int i) {
             int i2 = this.indexInShuffled[i] - 1;
             if (i2 >= 0) {
@@ -79,7 +77,7 @@ public interface ShuffleOrder {
             return -1;
         }
 
-        @Override // androidx.media3.exoplayer.source.ShuffleOrder
+        @Override
         public int getLastIndex() {
             int[] iArr = this.shuffled;
             if (iArr.length > 0) {
@@ -88,7 +86,7 @@ public interface ShuffleOrder {
             return -1;
         }
 
-        @Override // androidx.media3.exoplayer.source.ShuffleOrder
+        @Override
         public int getFirstIndex() {
             int[] iArr = this.shuffled;
             if (iArr.length > 0) {
@@ -97,7 +95,7 @@ public interface ShuffleOrder {
             return -1;
         }
 
-        @Override // androidx.media3.exoplayer.source.ShuffleOrder
+        @Override
         public ShuffleOrder cloneAndInsert(int i, int i2) {
             int[] iArr = new int[i2];
             int[] iArr2 = new int[i2];
@@ -137,7 +135,7 @@ public interface ShuffleOrder {
             }
         }
 
-        @Override // androidx.media3.exoplayer.source.ShuffleOrder
+        @Override
         public ShuffleOrder cloneAndRemove(int i, int i2) {
             int i3 = i2 - i;
             int[] iArr = new int[this.shuffled.length - i3];
@@ -163,7 +161,7 @@ public interface ShuffleOrder {
             }
         }
 
-        @Override // androidx.media3.exoplayer.source.ShuffleOrder
+        @Override
         public ShuffleOrder cloneAndClear() {
             return new DefaultShuffleOrder(0, new Random(this.random.nextLong()));
         }
@@ -182,11 +180,10 @@ public interface ShuffleOrder {
         }
     }
 
-    /* loaded from: classes3.dex */
     public static final class UnshuffledShuffleOrder implements ShuffleOrder {
         private final int length;
 
-        @Override // androidx.media3.exoplayer.source.ShuffleOrder
+        @Override
         public int getPreviousIndex(int i) {
             int i2 = i - 1;
             if (i2 >= 0) {
@@ -199,12 +196,12 @@ public interface ShuffleOrder {
             this.length = i;
         }
 
-        @Override // androidx.media3.exoplayer.source.ShuffleOrder
+        @Override
         public int getLength() {
             return this.length;
         }
 
-        @Override // androidx.media3.exoplayer.source.ShuffleOrder
+        @Override
         public int getNextIndex(int i) {
             int i2 = i + 1;
             if (i2 < this.length) {
@@ -213,7 +210,7 @@ public interface ShuffleOrder {
             return -1;
         }
 
-        @Override // androidx.media3.exoplayer.source.ShuffleOrder
+        @Override
         public int getLastIndex() {
             int i = this.length;
             if (i > 0) {
@@ -222,22 +219,22 @@ public interface ShuffleOrder {
             return -1;
         }
 
-        @Override // androidx.media3.exoplayer.source.ShuffleOrder
+        @Override
         public int getFirstIndex() {
             return this.length > 0 ? 0 : -1;
         }
 
-        @Override // androidx.media3.exoplayer.source.ShuffleOrder
+        @Override
         public ShuffleOrder cloneAndInsert(int i, int i2) {
             return new UnshuffledShuffleOrder(this.length + i2);
         }
 
-        @Override // androidx.media3.exoplayer.source.ShuffleOrder
+        @Override
         public ShuffleOrder cloneAndRemove(int i, int i2) {
             return new UnshuffledShuffleOrder((this.length - i2) + i);
         }
 
-        @Override // androidx.media3.exoplayer.source.ShuffleOrder
+        @Override
         public ShuffleOrder cloneAndClear() {
             return new UnshuffledShuffleOrder(0);
         }

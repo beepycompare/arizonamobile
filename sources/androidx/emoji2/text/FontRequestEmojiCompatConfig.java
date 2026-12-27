@@ -17,16 +17,13 @@ import androidx.emoji2.text.FontRequestEmojiCompatConfig;
 import java.nio.ByteBuffer;
 import java.util.concurrent.Executor;
 import java.util.concurrent.ThreadPoolExecutor;
-/* loaded from: classes2.dex */
 public class FontRequestEmojiCompatConfig extends EmojiCompat.Config {
     private static final FontProviderHelper DEFAULT_FONTS_CONTRACT = new FontProviderHelper();
 
-    /* loaded from: classes2.dex */
     public static abstract class RetryPolicy {
         public abstract long getRetryDelay();
     }
 
-    /* loaded from: classes2.dex */
     public static class ExponentialBackoffRetryPolicy extends RetryPolicy {
         private long mRetryOrigin;
         private final long mTotalMs;
@@ -35,7 +32,7 @@ public class FontRequestEmojiCompatConfig extends EmojiCompat.Config {
             this.mTotalMs = j;
         }
 
-        @Override // androidx.emoji2.text.FontRequestEmojiCompatConfig.RetryPolicy
+        @Override
         public long getRetryDelay() {
             if (this.mRetryOrigin == 0) {
                 this.mRetryOrigin = SystemClock.uptimeMillis();
@@ -76,9 +73,7 @@ public class FontRequestEmojiCompatConfig extends EmojiCompat.Config {
         return this;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class FontRequestMetadataLoader implements EmojiCompat.MetadataRepoLoader {
+    private static class FontRequestMetadataLoader implements EmojiCompat.MetadataRepoLoader {
         private static final String S_TRACE_BUILD_TYPEFACE = "EmojiCompat.FontRequestEmojiCompatConfig.buildTypeface";
         EmojiCompat.MetadataRepoLoaderCallback mCallback;
         private final Context mContext;
@@ -112,7 +107,7 @@ public class FontRequestEmojiCompatConfig extends EmojiCompat.Config {
             }
         }
 
-        @Override // androidx.emoji2.text.EmojiCompat.MetadataRepoLoader
+        @Override
         public void load(EmojiCompat.MetadataRepoLoaderCallback metadataRepoLoaderCallback) {
             Preconditions.checkNotNull(metadataRepoLoaderCallback, "LoaderCallback cannot be null");
             synchronized (this.mLock) {
@@ -121,8 +116,7 @@ public class FontRequestEmojiCompatConfig extends EmojiCompat.Config {
             loadInternal();
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public void loadInternal() {
+        void loadInternal() {
             synchronized (this.mLock) {
                 if (this.mCallback == null) {
                     return;
@@ -132,8 +126,8 @@ public class FontRequestEmojiCompatConfig extends EmojiCompat.Config {
                     this.mMyThreadPoolExecutor = createBackgroundPriorityExecutor;
                     this.mExecutor = createBackgroundPriorityExecutor;
                 }
-                this.mExecutor.execute(new Runnable() { // from class: androidx.emoji2.text.FontRequestEmojiCompatConfig$FontRequestMetadataLoader$$ExternalSyntheticLambda0
-                    @Override // java.lang.Runnable
+                this.mExecutor.execute(new Runnable() {
+                    @Override
                     public final void run() {
                         FontRequestEmojiCompatConfig.FontRequestMetadataLoader.this.createMetadata();
                     }
@@ -165,8 +159,8 @@ public class FontRequestEmojiCompatConfig extends EmojiCompat.Config {
                     this.mMainHandler = handler;
                 }
                 if (this.mObserver == null) {
-                    ContentObserver contentObserver = new ContentObserver(handler) { // from class: androidx.emoji2.text.FontRequestEmojiCompatConfig.FontRequestMetadataLoader.1
-                        @Override // android.database.ContentObserver
+                    ContentObserver contentObserver = new ContentObserver(handler) {
+                        @Override
                         public void onChange(boolean z, Uri uri2) {
                             FontRequestMetadataLoader.this.loadInternal();
                         }
@@ -175,8 +169,8 @@ public class FontRequestEmojiCompatConfig extends EmojiCompat.Config {
                     this.mFontProviderHelper.registerObserver(this.mContext, uri, contentObserver);
                 }
                 if (this.mMainHandlerLoadCallback == null) {
-                    this.mMainHandlerLoadCallback = new Runnable() { // from class: androidx.emoji2.text.FontRequestEmojiCompatConfig$FontRequestMetadataLoader$$ExternalSyntheticLambda1
-                        @Override // java.lang.Runnable
+                    this.mMainHandlerLoadCallback = new Runnable() {
+                        @Override
                         public final void run() {
                             FontRequestEmojiCompatConfig.FontRequestMetadataLoader.this.loadInternal();
                         }
@@ -208,8 +202,7 @@ public class FontRequestEmojiCompatConfig extends EmojiCompat.Config {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public void createMetadata() {
+        void createMetadata() {
             synchronized (this.mLock) {
                 if (this.mCallback == null) {
                     return;
@@ -260,7 +253,6 @@ public class FontRequestEmojiCompatConfig extends EmojiCompat.Config {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static class FontProviderHelper {
         public FontsContractCompat.FontFamilyResult fetchFonts(Context context, FontRequest fontRequest) throws PackageManager.NameNotFoundException {
             return FontsContractCompat.fetchFonts(context, null, fontRequest);

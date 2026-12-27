@@ -34,12 +34,9 @@ import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: ConnectionDialog.kt */
 @Metadata(d1 = {"\u0000&\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\u001aI\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\f\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00010\u00052\u0012\u0010\u0006\u001a\u000e\u0012\u0004\u0012\u00020\u0003\u0012\u0004\u0012\u00020\u00010\u0007H\u0007b\u0002\b\tb\f\b\n\u0012\b\b\u000b\u0012\u0004\b\b(\f¢\u0006\u0002\u0010\b¨\u0006\r"}, d2 = {"ConnectionDialog", "", "connectionData", "Lcom/miami/game/feature/download/dialog/ui/connection/ConnectionData;", "onClose", "Lkotlin/Function0;", "onConfirm", "Lkotlin/Function1;", "(Lcom/miami/game/feature/download/dialog/ui/connection/ConnectionData;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;I)V", "Landroidx/compose/runtime/Composable;", "Landroidx/compose/runtime/ComposableTarget;", "applier", "androidx.compose.ui.UiComposable", "dialogs"}, k = 2, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class ConnectionDialogKt {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit ConnectionDialog$lambda$1(ConnectionData connectionData, Function0 function0, Function1 function1, int i, Composer composer, int i2) {
+    static final Unit ConnectionDialog$lambda$1(ConnectionData connectionData, Function0 function0, Function1 function1, int i, Composer composer, int i2) {
         ConnectionDialog(connectionData, function0, function1, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
@@ -71,8 +68,8 @@ public final class ConnectionDialogKt {
                 ComposerKt.traceEventStart(522024473, i2, -1, "com.miami.game.feature.download.dialog.ui.connection.ConnectionDialog (ConnectionDialog.kt:24)");
             }
             function0 = onClose;
-            DialogFrameKt.DialogFrame(null, function0, null, ComposableLambdaKt.rememberComposableLambda(564369154, true, new Function2() { // from class: com.miami.game.feature.download.dialog.ui.connection.ConnectionDialogKt$$ExternalSyntheticLambda2
-                @Override // kotlin.jvm.functions.Function2
+            DialogFrameKt.DialogFrame(null, function0, null, ComposableLambdaKt.rememberComposableLambda(564369154, true, new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return ConnectionDialogKt.ConnectionDialog$lambda$0(ConnectionData.this, onClose, onConfirm, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -83,8 +80,8 @@ public final class ConnectionDialogKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: com.miami.game.feature.download.dialog.ui.connection.ConnectionDialogKt$$ExternalSyntheticLambda3
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return ConnectionDialogKt.ConnectionDialog$lambda$1(ConnectionData.this, function0, onConfirm, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -92,8 +89,7 @@ public final class ConnectionDialogKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit ConnectionDialog$lambda$0(ConnectionData connectionData, final Function0 function0, final Function1 function1, Composer composer, int i) {
+    static final Unit ConnectionDialog$lambda$0(ConnectionData connectionData, final Function0 function0, final Function1 function1, Composer composer, int i) {
         ComposerKt.sourceInformation(composer, "C26@1235L10,26@1208L94,29@1326L45,30@1396L47,31@1472L51,32@1532L30,33@1571L357,46@1937L30,47@1976L642:ConnectionDialog.kt#yp5s1q");
         if (composer.shouldExecute((i & 3) != 2, i & 1)) {
             if (ComposerKt.isTraceInProgress()) {
@@ -152,9 +148,9 @@ public final class ConnectionDialogKt {
             ComposerKt.sourceInformationMarkerStart(composer, 1456264949, "C101@5233L9:Row.kt#2w3rfo");
             RowScopeInstance rowScopeInstance = RowScopeInstance.INSTANCE;
             ComposerKt.sourceInformationMarkerStart(composer, -1829531891, "C36@1646L75,39@1734L81,42@1828L90:ConnectionDialog.kt#yp5s1q");
-            InputFieldKt.m9848InputFieldrAjV9yQ(mutableState, Dp.m8160constructorimpl(140.0f), R.drawable.input, composer, 54);
-            InputFieldKt.m9848InputFieldrAjV9yQ(mutableState2, Dp.m8160constructorimpl(50.0f), R.drawable.input_port, composer, 54);
-            InputFieldKt.m9848InputFieldrAjV9yQ(mutableState3, Dp.m8160constructorimpl(120.0f), R.drawable.input_password, composer, 54);
+            InputFieldKt.m9849InputFieldrAjV9yQ(mutableState, Dp.m8160constructorimpl(140.0f), R.drawable.input, composer, 54);
+            InputFieldKt.m9849InputFieldrAjV9yQ(mutableState2, Dp.m8160constructorimpl(50.0f), R.drawable.input_port, composer, 54);
+            InputFieldKt.m9849InputFieldrAjV9yQ(mutableState3, Dp.m8160constructorimpl(120.0f), R.drawable.input_password, composer, 54);
             ComposerKt.sourceInformationMarkerEnd(composer);
             ComposerKt.sourceInformationMarkerEnd(composer);
             composer.endNode();
@@ -192,8 +188,8 @@ public final class ConnectionDialogKt {
             boolean changed = composer.changed(function0);
             Object rememberedValue4 = composer.rememberedValue();
             if (changed || rememberedValue4 == Composer.Companion.getEmpty()) {
-                rememberedValue4 = new Function0() { // from class: com.miami.game.feature.download.dialog.ui.connection.ConnectionDialogKt$$ExternalSyntheticLambda0
-                    @Override // kotlin.jvm.functions.Function0
+                rememberedValue4 = new Function0() {
+                    @Override
                     public final Object invoke() {
                         Unit ConnectionDialog$lambda$0$4$0$0;
                         ConnectionDialog$lambda$0$4$0$0 = ConnectionDialogKt.ConnectionDialog$lambda$0$4$0$0(Function0.this);
@@ -203,13 +199,13 @@ public final class ConnectionDialogKt {
                 composer.updateRememberedValue(rememberedValue4);
             }
             ComposerKt.sourceInformationMarkerEnd(composer);
-            DialogButtonKt.DialogButtonNo((Function0) rememberedValue4, ComposableSingletons$ConnectionDialogKt.INSTANCE.m9846getLambda$49536451$dialogs(), composer, 48);
+            DialogButtonKt.DialogButtonNo((Function0) rememberedValue4, ComposableSingletons$ConnectionDialogKt.INSTANCE.m9847getLambda$49536451$dialogs(), composer, 48);
             ComposerKt.sourceInformationMarkerStart(composer, -2080308250, "CC(remember):ConnectionDialog.kt#9igjgp");
             boolean changed2 = composer.changed(function1);
             Object rememberedValue5 = composer.rememberedValue();
             if (changed2 || rememberedValue5 == Composer.Companion.getEmpty()) {
-                rememberedValue5 = new Function0() { // from class: com.miami.game.feature.download.dialog.ui.connection.ConnectionDialogKt$$ExternalSyntheticLambda1
-                    @Override // kotlin.jvm.functions.Function0
+                rememberedValue5 = new Function0() {
+                    @Override
                     public final Object invoke() {
                         Unit ConnectionDialog$lambda$0$4$1$0;
                         ConnectionDialog$lambda$0$4$1$0 = ConnectionDialogKt.ConnectionDialog$lambda$0$4$1$0(Function1.this, mutableState, mutableState2, mutableState3);
@@ -219,7 +215,7 @@ public final class ConnectionDialogKt {
                 composer.updateRememberedValue(rememberedValue5);
             }
             ComposerKt.sourceInformationMarkerEnd(composer);
-            DialogButtonKt.DialogButtonYes((Function0) rememberedValue5, false, ComposableSingletons$ConnectionDialogKt.INSTANCE.m9845getLambda$1009157658$dialogs(), composer, RendererCapabilities.DECODER_SUPPORT_MASK, 2);
+            DialogButtonKt.DialogButtonYes((Function0) rememberedValue5, false, ComposableSingletons$ConnectionDialogKt.INSTANCE.m9846getLambda$1009157658$dialogs(), composer, RendererCapabilities.DECODER_SUPPORT_MASK, 2);
             ComposerKt.sourceInformationMarkerEnd(composer);
             ComposerKt.sourceInformationMarkerEnd(composer);
             composer.endNode();
@@ -235,13 +231,11 @@ public final class ConnectionDialogKt {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit ConnectionDialog$lambda$0$4$0$0(Function0 function0) {
         function0.invoke();
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit ConnectionDialog$lambda$0$4$1$0(Function1 function1, MutableState mutableState, MutableState mutableState2, MutableState mutableState3) {
         function1.invoke(new ConnectionData((String) mutableState.getValue(), (String) mutableState2.getValue(), (String) mutableState3.getValue()));
         return Unit.INSTANCE;

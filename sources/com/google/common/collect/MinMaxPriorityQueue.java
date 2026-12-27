@@ -16,7 +16,6 @@ import java.util.Objects;
 import java.util.Queue;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class MinMaxPriorityQueue<E> extends AbstractQueue<E> {
     private static final int DEFAULT_CAPACITY = 11;
     private static final int EVEN_POWERS_OF_TWO = 1431655765;
@@ -48,7 +47,6 @@ public final class MinMaxPriorityQueue<E> extends AbstractQueue<E> {
         return new Builder(Ordering.natural()).maximumSize(maximumSize);
     }
 
-    /* loaded from: classes4.dex */
     public static final class Builder<B> {
         private static final int UNSET_EXPECTED_SIZE = -1;
         private final Comparator<B> comparator;
@@ -85,7 +83,6 @@ public final class MinMaxPriorityQueue<E> extends AbstractQueue<E> {
             return minMaxPriorityQueue;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public <T extends B> Ordering<T> ordering() {
             return Ordering.from(this.comparator);
         }
@@ -103,18 +100,18 @@ public final class MinMaxPriorityQueue<E> extends AbstractQueue<E> {
         this.queue = new Object[queueSize];
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection
+    @Override
     public int size() {
         return this.size;
     }
 
-    @Override // java.util.AbstractQueue, java.util.AbstractCollection, java.util.Collection, java.util.Queue
+    @Override
     public boolean add(E element) {
         offer(element);
         return true;
     }
 
-    @Override // java.util.AbstractQueue, java.util.AbstractCollection, java.util.Collection
+    @Override
     public boolean addAll(Collection<? extends E> newElements) {
         boolean z = false;
         for (E e : newElements) {
@@ -124,7 +121,7 @@ public final class MinMaxPriorityQueue<E> extends AbstractQueue<E> {
         return z;
     }
 
-    @Override // java.util.Queue
+    @Override
     public boolean offer(E element) {
         Preconditions.checkNotNull(element);
         this.modCount++;
@@ -135,7 +132,7 @@ public final class MinMaxPriorityQueue<E> extends AbstractQueue<E> {
         return this.size <= this.maximumSize || pollLast() != element;
     }
 
-    @Override // java.util.Queue
+    @Override
     @CheckForNull
     public E poll() {
         if (isEmpty()) {
@@ -148,7 +145,7 @@ public final class MinMaxPriorityQueue<E> extends AbstractQueue<E> {
         return (E) Objects.requireNonNull(this.queue[index]);
     }
 
-    @Override // java.util.Queue
+    @Override
     @CheckForNull
     public E peek() {
         if (isEmpty()) {
@@ -244,9 +241,7 @@ public final class MinMaxPriorityQueue<E> extends AbstractQueue<E> {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class MoveDesc<E> {
+    static class MoveDesc<E> {
         final E replaced;
         final E toTrickle;
 
@@ -281,9 +276,7 @@ public final class MinMaxPriorityQueue<E> extends AbstractQueue<E> {
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public class Heap {
+    class Heap {
         final Ordering<E> ordering;
         MinMaxPriorityQueue<E>.Heap otherHeap;
 
@@ -432,7 +425,6 @@ public final class MinMaxPriorityQueue<E> extends AbstractQueue<E> {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public boolean verifyIndex(int i) {
             if (getLeftChildIndex(i) >= MinMaxPriorityQueue.this.size || compareElements(i, getLeftChildIndex(i)) <= 0) {
                 if (getRightChildIndex(i) >= MinMaxPriorityQueue.this.size || compareElements(i, getRightChildIndex(i)) <= 0) {
@@ -455,7 +447,6 @@ public final class MinMaxPriorityQueue<E> extends AbstractQueue<E> {
         }
     }
 
-    /* loaded from: classes4.dex */
     private class QueueIterator implements Iterator<E> {
         private boolean canRemove;
         private int cursor;
@@ -474,7 +465,7 @@ public final class MinMaxPriorityQueue<E> extends AbstractQueue<E> {
             this.expectedModCount = MinMaxPriorityQueue.this.modCount;
         }
 
-        @Override // java.util.Iterator
+        @Override
         public boolean hasNext() {
             Queue<E> queue;
             checkModCount();
@@ -482,7 +473,7 @@ public final class MinMaxPriorityQueue<E> extends AbstractQueue<E> {
             return this.nextCursor < MinMaxPriorityQueue.this.size() || !((queue = this.forgetMeNot) == null || queue.isEmpty());
         }
 
-        @Override // java.util.Iterator
+        @Override
         public E next() {
             checkModCount();
             nextNotInSkipMe(this.cursor + 1);
@@ -504,7 +495,7 @@ public final class MinMaxPriorityQueue<E> extends AbstractQueue<E> {
             throw new NoSuchElementException("iterator moved past last element in queue.");
         }
 
-        @Override // java.util.Iterator
+        @Override
         public void remove() {
             CollectPreconditions.checkRemove(this.canRemove);
             checkModCount();
@@ -559,7 +550,6 @@ public final class MinMaxPriorityQueue<E> extends AbstractQueue<E> {
             }
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
         private void nextNotInSkipMe(int c) {
             if (this.nextCursor < c) {
                 if (this.skipMe != null) {
@@ -572,12 +562,12 @@ public final class MinMaxPriorityQueue<E> extends AbstractQueue<E> {
         }
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable
+    @Override
     public Iterator<E> iterator() {
         return new QueueIterator();
     }
 
-    @Override // java.util.AbstractQueue, java.util.AbstractCollection, java.util.Collection
+    @Override
     public void clear() {
         for (int i = 0; i < this.size; i++) {
             this.queue[i] = null;
@@ -585,7 +575,7 @@ public final class MinMaxPriorityQueue<E> extends AbstractQueue<E> {
         this.size = 0;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection
+    @Override
     public Object[] toArray() {
         int i = this.size;
         Object[] objArr = new Object[i];

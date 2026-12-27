@@ -10,7 +10,6 @@ import androidx.constraintlayout.widget.ConstraintHelper;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.constraintlayout.widget.R;
 import java.util.HashMap;
-/* loaded from: classes2.dex */
 public class MotionHelper extends ConstraintHelper implements MotionHelperInterface {
     private float mProgress;
     private boolean mUseOnHide;
@@ -21,15 +20,15 @@ public class MotionHelper extends ConstraintHelper implements MotionHelperInterf
         return false;
     }
 
-    @Override // androidx.constraintlayout.motion.widget.MotionHelperInterface
+    @Override
     public void onFinishedMotionScene(MotionLayout motionLayout) {
     }
 
-    @Override // androidx.constraintlayout.motion.widget.MotionHelperInterface
+    @Override
     public void onPostDraw(Canvas canvas) {
     }
 
-    @Override // androidx.constraintlayout.motion.widget.MotionHelperInterface
+    @Override
     public void onPreDraw(Canvas canvas) {
     }
 
@@ -42,11 +41,11 @@ public class MotionHelper extends ConstraintHelper implements MotionHelperInterf
     public void onTransitionCompleted(MotionLayout motionLayout, int i) {
     }
 
-    @Override // androidx.constraintlayout.motion.widget.MotionLayout.TransitionListener
+    @Override
     public void onTransitionStarted(MotionLayout motionLayout, int i, int i2) {
     }
 
-    @Override // androidx.constraintlayout.motion.widget.MotionLayout.TransitionListener
+    @Override
     public void onTransitionTrigger(MotionLayout motionLayout, int i, boolean z, float f) {
     }
 
@@ -73,9 +72,8 @@ public class MotionHelper extends ConstraintHelper implements MotionHelperInterf
         init(attributeSet);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.constraintlayout.widget.ConstraintHelper
-    public void init(AttributeSet attributeSet) {
+    @Override
+    protected void init(AttributeSet attributeSet) {
         super.init(attributeSet);
         if (attributeSet != null) {
             TypedArray obtainStyledAttributes = getContext().obtainStyledAttributes(attributeSet, R.styleable.MotionHelper);
@@ -92,22 +90,22 @@ public class MotionHelper extends ConstraintHelper implements MotionHelperInterf
         }
     }
 
-    @Override // androidx.constraintlayout.motion.widget.MotionHelperInterface
+    @Override
     public boolean isUsedOnShow() {
         return this.mUseOnShow;
     }
 
-    @Override // androidx.constraintlayout.motion.widget.MotionHelperInterface
+    @Override
     public boolean isUseOnHide() {
         return this.mUseOnHide;
     }
 
-    @Override // androidx.constraintlayout.motion.widget.Animatable
+    @Override
     public float getProgress() {
         return this.mProgress;
     }
 
-    @Override // androidx.constraintlayout.motion.widget.Animatable
+    @Override
     public void setProgress(float f) {
         this.mProgress = f;
         int i = 0;

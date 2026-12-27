@@ -14,7 +14,6 @@ import io.reactivex.internal.util.AtomicThrowable;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class ObservableCreate<T> extends Observable<T> {
     final ObservableOnSubscribe<T> source;
 
@@ -22,7 +21,7 @@ public final class ObservableCreate<T> extends Observable<T> {
         this.source = observableOnSubscribe;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     protected void subscribeActual(Observer<? super T> observer) {
         CreateEmitter createEmitter = new CreateEmitter(observer);
         observer.onSubscribe(createEmitter);
@@ -34,7 +33,6 @@ public final class ObservableCreate<T> extends Observable<T> {
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class CreateEmitter<T> extends AtomicReference<Disposable> implements ObservableEmitter<T>, Disposable {
         private static final long serialVersionUID = -3434801548987643227L;
         final Observer<? super T> observer;
@@ -43,7 +41,7 @@ public final class ObservableCreate<T> extends Observable<T> {
             this.observer = observer;
         }
 
-        @Override // io.reactivex.Emitter
+        @Override
         public void onNext(T t) {
             if (t == null) {
                 onError(new NullPointerException("onNext called with null. Null values are generally not allowed in 2.x operators and sources."));
@@ -53,7 +51,7 @@ public final class ObservableCreate<T> extends Observable<T> {
             }
         }
 
-        @Override // io.reactivex.Emitter
+        @Override
         public void onError(Throwable th) {
             if (tryOnError(th)) {
                 return;
@@ -61,7 +59,7 @@ public final class ObservableCreate<T> extends Observable<T> {
             RxJavaPlugins.onError(th);
         }
 
-        @Override // io.reactivex.ObservableEmitter
+        @Override
         public boolean tryOnError(Throwable th) {
             if (th == null) {
                 th = new NullPointerException("onError called with null. Null values are generally not allowed in 2.x operators and sources.");
@@ -79,7 +77,7 @@ public final class ObservableCreate<T> extends Observable<T> {
             }
         }
 
-        @Override // io.reactivex.Emitter
+        @Override
         public void onComplete() {
             if (isDisposed()) {
                 return;
@@ -91,38 +89,37 @@ public final class ObservableCreate<T> extends Observable<T> {
             }
         }
 
-        @Override // io.reactivex.ObservableEmitter
+        @Override
         public void setDisposable(Disposable disposable) {
             DisposableHelper.set(this, disposable);
         }
 
-        @Override // io.reactivex.ObservableEmitter
+        @Override
         public void setCancellable(Cancellable cancellable) {
             setDisposable(new CancellableDisposable(cancellable));
         }
 
-        @Override // io.reactivex.ObservableEmitter
+        @Override
         public ObservableEmitter<T> serialize() {
             return new SerializedEmitter(this);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             DisposableHelper.dispose(this);
         }
 
-        @Override // io.reactivex.ObservableEmitter, io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return DisposableHelper.isDisposed(get());
         }
 
-        @Override // java.util.concurrent.atomic.AtomicReference
+        @Override
         public String toString() {
             return String.format("%s{%s}", getClass().getSimpleName(), super.toString());
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class SerializedEmitter<T> extends AtomicInteger implements ObservableEmitter<T> {
         private static final long serialVersionUID = 4883307006032401862L;
         volatile boolean done;
@@ -130,7 +127,7 @@ public final class ObservableCreate<T> extends Observable<T> {
         final AtomicThrowable error = new AtomicThrowable();
         final SpscLinkedArrayQueue<T> queue = new SpscLinkedArrayQueue<>(16);
 
-        @Override // io.reactivex.ObservableEmitter
+        @Override
         public ObservableEmitter<T> serialize() {
             return this;
         }
@@ -139,7 +136,7 @@ public final class ObservableCreate<T> extends Observable<T> {
             this.emitter = observableEmitter;
         }
 
-        @Override // io.reactivex.Emitter
+        @Override
         public void onNext(T t) {
             if (this.emitter.isDisposed() || this.done) {
                 return;
@@ -165,7 +162,7 @@ public final class ObservableCreate<T> extends Observable<T> {
             drainLoop();
         }
 
-        @Override // io.reactivex.Emitter
+        @Override
         public void onError(Throwable th) {
             if (tryOnError(th)) {
                 return;
@@ -173,7 +170,7 @@ public final class ObservableCreate<T> extends Observable<T> {
             RxJavaPlugins.onError(th);
         }
 
-        @Override // io.reactivex.ObservableEmitter
+        @Override
         public boolean tryOnError(Throwable th) {
             if (!this.emitter.isDisposed() && !this.done) {
                 if (th == null) {
@@ -188,7 +185,7 @@ public final class ObservableCreate<T> extends Observable<T> {
             return false;
         }
 
-        @Override // io.reactivex.Emitter
+        @Override
         public void onComplete() {
             if (this.emitter.isDisposed() || this.done) {
                 return;
@@ -232,22 +229,22 @@ public final class ObservableCreate<T> extends Observable<T> {
             spscLinkedArrayQueue.clear();
         }
 
-        @Override // io.reactivex.ObservableEmitter
+        @Override
         public void setDisposable(Disposable disposable) {
             this.emitter.setDisposable(disposable);
         }
 
-        @Override // io.reactivex.ObservableEmitter
+        @Override
         public void setCancellable(Cancellable cancellable) {
             this.emitter.setCancellable(cancellable);
         }
 
-        @Override // io.reactivex.ObservableEmitter, io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.emitter.isDisposed();
         }
 
-        @Override // java.util.concurrent.atomic.AtomicInteger
+        @Override
         public String toString() {
             return this.emitter.toString();
         }

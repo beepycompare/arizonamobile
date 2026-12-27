@@ -13,7 +13,6 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.Iterator;
 import java.util.List;
-/* loaded from: classes3.dex */
 public abstract class LegendWidget<ItemT extends LegendItem> extends Widget {
     private static final float DEFAULT_TEXT_SIZE_DP = 20.0f;
     private boolean drawIconBackgroundEnabled;
@@ -49,7 +48,7 @@ public abstract class LegendWidget<ItemT extends LegendItem> extends Widget {
         this.iconSize = size2;
     }
 
-    @Override // com.androidplot.ui.widget.Widget
+    @Override
     protected void doOnDraw(Canvas canvas, RectF rectF) {
         List<ItemT> legendItems = getLegendItems();
         Comparator<ItemT> comparator = this.legendItemComparator;

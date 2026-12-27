@@ -7,7 +7,6 @@ import androidx.media3.common.util.TimestampAdjuster;
 import androidx.media3.extractor.metadata.MetadataInputBuffer;
 import androidx.media3.extractor.metadata.SimpleMetadataDecoder;
 import java.nio.ByteBuffer;
-/* loaded from: classes3.dex */
 public final class SpliceInfoDecoder extends SimpleMetadataDecoder {
     private static final int TYPE_PRIVATE_COMMAND = 255;
     private static final int TYPE_SPLICE_INSERT = 5;
@@ -18,7 +17,7 @@ public final class SpliceInfoDecoder extends SimpleMetadataDecoder {
     private final ParsableBitArray sectionHeader = new ParsableBitArray();
     private TimestampAdjuster timestampAdjuster;
 
-    @Override // androidx.media3.extractor.metadata.SimpleMetadataDecoder
+    @Override
     protected Metadata decode(MetadataInputBuffer metadataInputBuffer, ByteBuffer byteBuffer) {
         Metadata.Entry spliceNullCommand;
         if (this.timestampAdjuster == null || metadataInputBuffer.subsampleOffsetUs != this.timestampAdjuster.getTimestampOffsetUs()) {

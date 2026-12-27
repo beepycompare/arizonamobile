@@ -7,7 +7,6 @@ import io.reactivex.internal.subscriptions.EmptySubscription;
 import java.util.concurrent.Callable;
 import org.reactivestreams.Publisher;
 import org.reactivestreams.Subscriber;
-/* loaded from: classes5.dex */
 public final class FlowableDefer<T> extends Flowable<T> {
     final Callable<? extends Publisher<? extends T>> supplier;
 
@@ -15,7 +14,7 @@ public final class FlowableDefer<T> extends Flowable<T> {
         this.supplier = callable;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     public void subscribeActual(Subscriber<? super T> subscriber) {
         try {
             ((Publisher) ObjectHelper.requireNonNull(this.supplier.call(), "The publisher supplied is null")).subscribe(subscriber);

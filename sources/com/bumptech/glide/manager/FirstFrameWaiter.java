@@ -8,20 +8,22 @@ import com.bumptech.glide.util.Util;
 import java.util.Collections;
 import java.util.Set;
 import java.util.WeakHashMap;
-/* loaded from: classes4.dex */
 final class FirstFrameWaiter implements FrameWaiter {
     volatile boolean isFirstFrameSet;
     final Set<Activity> pendingActivities = Collections.newSetFromMap(new WeakHashMap());
 
-    @Override // com.bumptech.glide.manager.FrameWaiter
+    FirstFrameWaiter() {
+    }
+
+    @Override
     public void registerSelf(Activity activity) {
         if (!this.isFirstFrameSet && this.pendingActivities.add(activity)) {
             final View decorView = activity.getWindow().getDecorView();
-            decorView.getViewTreeObserver().addOnDrawListener(new ViewTreeObserver.OnDrawListener() { // from class: com.bumptech.glide.manager.FirstFrameWaiter.1
-                @Override // android.view.ViewTreeObserver.OnDrawListener
+            decorView.getViewTreeObserver().addOnDrawListener(new ViewTreeObserver.OnDrawListener() {
+                @Override
                 public void onDraw() {
-                    Util.postOnUiThread(new Runnable() { // from class: com.bumptech.glide.manager.FirstFrameWaiter.1.1
-                        @Override // java.lang.Runnable
+                    Util.postOnUiThread(new Runnable() {
+                        @Override
                         public void run() {
                             HardwareConfigState.getInstance().unblockHardwareBitmaps();
                             FirstFrameWaiter.this.isFirstFrameSet = true;

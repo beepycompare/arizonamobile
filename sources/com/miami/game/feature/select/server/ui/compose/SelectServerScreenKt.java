@@ -72,18 +72,14 @@ import kotlin.reflect.KFunction;
 import kotlinx.coroutines.BuildersKt__Builders_commonKt;
 import kotlinx.coroutines.CoroutineScope;
 import okhttp3.internal.ws.WebSocketProtocol;
-/* compiled from: SelectServerScreen.kt */
 @Metadata(d1 = {"\u0000:\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0002\u001a5\u0010\u0000\u001a\u00020\u00012\f\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00010\u00032\u0006\u0010\u0004\u001a\u00020\u0005H\u0007b\u0002\b\u0007b\f\b\b\u0012\b\b\t\u0012\u0004\b\b(\n¢\u0006\u0002\u0010\u0006\u001a\u0095\u0001\u0010\u000b\u001a\u00020\u00012\u0006\u0010\f\u001a\u00020\r2\f\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00010\u00032\u0012\u0010\u000e\u001a\u000e\u0012\u0004\u0012\u00020\u0010\u0012\u0004\u0012\u00020\u00010\u000f2\u0012\u0010\u0011\u001a\u000e\u0012\u0004\u0012\u00020\u0010\u0012\u0004\u0012\u00020\u00010\u000f2\f\u0010\u0012\u001a\b\u0012\u0004\u0012\u00020\u00010\u00032\f\u0010\u0013\u001a\b\u0012\u0004\u0012\u00020\u00010\u00032\f\u0010\u0014\u001a\b\u0012\u0004\u0012\u00020\u00010\u0003H\u0001b\f\b\u0016\u0012\b\b\u0017\u0012\u0004\b\u0003\u0010\u0004b\u0002\b\u0007b\f\b\b\u0012\b\b\t\u0012\u0004\b\b(\n¢\u0006\u0002\u0010\u0015¨\u0006\u0018²\u0006\n\u0010\f\u001a\u00020\rX\u008a\u0084\u0002"}, d2 = {"SelectServerRoute", "", "navigateHome", "Lkotlin/Function0;", "component", "Lcom/miami/game/feature/select/server/ui/SelectServerComponent;", "(Lkotlin/jvm/functions/Function0;Lcom/miami/game/feature/select/server/ui/SelectServerComponent;Landroidx/compose/runtime/Composer;I)V", "Landroidx/compose/runtime/Composable;", "Landroidx/compose/runtime/ComposableTarget;", "applier", "androidx.compose.ui.UiComposable", "SelectServerScreen", "uiState", "Lcom/miami/game/feature/select/server/ui/model/SelectServerUiState;", "onSelect", "Lkotlin/Function1;", "Lcom/miami/game/core/server/model/ServerModel;", "onFavorite", "onFavoriteList", "onMobileList", "onDesktopList", "(Lcom/miami/game/feature/select/server/ui/model/SelectServerUiState;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;I)V", "Landroidx/annotation/VisibleForTesting;", "otherwise", "select-server"}, k = 2, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class SelectServerScreenKt {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit SelectServerRoute$lambda$7(Function0 function0, SelectServerComponent selectServerComponent, int i, Composer composer, int i2) {
+    static final Unit SelectServerRoute$lambda$7(Function0 function0, SelectServerComponent selectServerComponent, int i, Composer composer, int i2) {
         SelectServerRoute(function0, selectServerComponent, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit SelectServerScreen$lambda$2(SelectServerUiState selectServerUiState, Function0 function0, Function1 function1, Function1 function12, Function0 function02, Function0 function03, Function0 function04, int i, Composer composer, int i2) {
+    static final Unit SelectServerScreen$lambda$2(SelectServerUiState selectServerUiState, Function0 function0, Function1 function1, Function1 function12, Function0 function02, Function0 function03, Function0 function04, int i, Composer composer, int i2) {
         SelectServerScreen(selectServerUiState, function0, function1, function12, function02, function03, function04, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
@@ -177,8 +173,8 @@ public final class SelectServerScreenKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: com.miami.game.feature.select.server.ui.compose.SelectServerScreenKt$$ExternalSyntheticLambda4
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return SelectServerScreenKt.SelectServerRoute$lambda$7(Function0.this, component, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -186,8 +182,6 @@ public final class SelectServerScreenKt {
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r13v18 */
     public static final void SelectServerScreen(final SelectServerUiState uiState, final Function0<Unit> navigateHome, Function1<? super ServerModel, Unit> onSelect, final Function1<? super ServerModel, Unit> onFavorite, final Function0<Unit> onFavoriteList, final Function0<Unit> onMobileList, final Function0<Unit> onDesktopList, Composer composer, final int i) {
         int i2;
         final Function1<? super ServerModel, Unit> function1;
@@ -316,8 +310,8 @@ public final class SelectServerScreenKt {
             boolean changedInstance = startRestartGroup.changedInstance(coroutineScope) | startRestartGroup.changed(rememberLazyGridState);
             Object rememberedValue3 = startRestartGroup.rememberedValue();
             if (changedInstance || rememberedValue3 == Composer.Companion.getEmpty()) {
-                rememberedValue3 = new Function0() { // from class: com.miami.game.feature.select.server.ui.compose.SelectServerScreenKt$$ExternalSyntheticLambda0
-                    @Override // kotlin.jvm.functions.Function0
+                rememberedValue3 = new Function0() {
+                    @Override
                     public final Object invoke() {
                         Unit SelectServerScreen$lambda$1$0$0$0;
                         SelectServerScreen$lambda$1$0$0$0 = SelectServerScreenKt.SelectServerScreen$lambda$1$0$0$0(CoroutineScope.this, rememberLazyGridState);
@@ -380,8 +374,8 @@ public final class SelectServerScreenKt {
                 Object rememberedValue4 = startRestartGroup.rememberedValue();
                 if (z3 || rememberedValue4 == Composer.Companion.getEmpty()) {
                     mutableState = mutableState2;
-                    rememberedValue4 = new Function1() { // from class: com.miami.game.feature.select.server.ui.compose.SelectServerScreenKt$$ExternalSyntheticLambda1
-                        @Override // kotlin.jvm.functions.Function1
+                    rememberedValue4 = new Function1() {
+                        @Override
                         public final Object invoke(Object obj) {
                             Unit SelectServerScreen$lambda$1$0$2$0$0;
                             SelectServerScreen$lambda$1$0$2$0$0 = SelectServerScreenKt.SelectServerScreen$lambda$1$0$2$0$0(SelectServerUiState.this, onFavorite, mutableState, (LazyGridScope) obj);
@@ -435,16 +429,16 @@ public final class SelectServerScreenKt {
                 ComposerKt.sourceInformationMarkerStart(startRestartGroup, 1451227624, "C110@4417L10,111@4475L13,112@4527L13,113@4583L12,107@4268L349:SelectServerScreen.kt#2ojkxh");
                 long m5347copywmQWz5c$default = Color.m5347copywmQWz5c$default(Color.Companion.m5385getWhite0d7_KjU(), 0.8f, 0.0f, 0.0f, 0.0f, 14, null);
                 TextStyle bodyMedium = MaterialTheme.INSTANCE.getTypography(startRestartGroup, 6).getBodyMedium();
-                long m9923dpToSp8Feqmps = TypeKt.m9923dpToSp8Feqmps(Dp.m8160constructorimpl(32.0f), startRestartGroup, 6);
-                long m9923dpToSp8Feqmps2 = TypeKt.m9923dpToSp8Feqmps(Dp.m8160constructorimpl(32.0f), startRestartGroup, 6);
-                long m9923dpToSp8Feqmps3 = TypeKt.m9923dpToSp8Feqmps(Dp.m8160constructorimpl(1.0f), startRestartGroup, 6);
-                TextUnitKt.m8367checkArithmeticR2X_6o(m9923dpToSp8Feqmps3);
-                long pack = TextUnitKt.pack(TextUnit.m8352getRawTypeimpl(m9923dpToSp8Feqmps3), -TextUnit.m8354getValueimpl(m9923dpToSp8Feqmps3));
+                long m9924dpToSp8Feqmps = TypeKt.m9924dpToSp8Feqmps(Dp.m8160constructorimpl(32.0f), startRestartGroup, 6);
+                long m9924dpToSp8Feqmps2 = TypeKt.m9924dpToSp8Feqmps(Dp.m8160constructorimpl(32.0f), startRestartGroup, 6);
+                long m9924dpToSp8Feqmps3 = TypeKt.m9924dpToSp8Feqmps(Dp.m8160constructorimpl(1.0f), startRestartGroup, 6);
+                TextUnitKt.m8367checkArithmeticR2X_6o(m9924dpToSp8Feqmps3);
+                long pack = TextUnitKt.pack(TextUnit.m8352getRawTypeimpl(m9924dpToSp8Feqmps3), -TextUnit.m8354getValueimpl(m9924dpToSp8Feqmps3));
                 z2 = false;
                 z = true;
                 str = "CC(remember):SelectServerScreen.kt#9igjgp";
                 boxScopeInstance = boxScopeInstance2;
-                TextKt.m3157TextNvy7gAk("НЕТ ИЗБРАННЫХ", null, m5347copywmQWz5c$default, null, m9923dpToSp8Feqmps, null, null, null, pack, null, null, m9923dpToSp8Feqmps2, 0, false, 0, 0, null, bodyMedium, startRestartGroup, 390, 0, 128746);
+                TextKt.m3157TextNvy7gAk("НЕТ ИЗБРАННЫХ", null, m5347copywmQWz5c$default, null, m9924dpToSp8Feqmps, null, null, null, pack, null, null, m9924dpToSp8Feqmps2, 0, false, 0, 0, null, bodyMedium, startRestartGroup, 390, 0, 128746);
                 startRestartGroup = startRestartGroup;
                 ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
                 ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
@@ -473,8 +467,8 @@ public final class SelectServerScreenKt {
             Object rememberedValue5 = startRestartGroup.rememberedValue();
             if (z5 || rememberedValue5 == Composer.Companion.getEmpty()) {
                 function1 = onSelect;
-                rememberedValue5 = new Function0() { // from class: com.miami.game.feature.select.server.ui.compose.SelectServerScreenKt$$ExternalSyntheticLambda2
-                    @Override // kotlin.jvm.functions.Function0
+                rememberedValue5 = new Function0() {
+                    @Override
                     public final Object invoke() {
                         Unit SelectServerScreen$lambda$1$1$0;
                         SelectServerScreen$lambda$1$1$0 = SelectServerScreenKt.SelectServerScreen$lambda$1$1$0(SelectServerUiState.this, mutableState, function1);
@@ -500,8 +494,8 @@ public final class SelectServerScreenKt {
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
             final Function1<? super ServerModel, Unit> function12 = function1;
-            endRestartGroup.updateScope(new Function2() { // from class: com.miami.game.feature.select.server.ui.compose.SelectServerScreenKt$$ExternalSyntheticLambda3
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return SelectServerScreenKt.SelectServerScreen$lambda$2(SelectServerUiState.this, navigateHome, function12, onFavorite, onFavoriteList, onMobileList, onDesktopList, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -509,39 +503,37 @@ public final class SelectServerScreenKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit SelectServerScreen$lambda$1$0$0$0(CoroutineScope coroutineScope, LazyGridState lazyGridState) {
         BuildersKt__Builders_commonKt.launch$default(coroutineScope, null, null, new SelectServerScreenKt$SelectServerScreen$1$1$1$1$1(lazyGridState, null), 3, null);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit SelectServerScreen$lambda$1$0$2$0$0(SelectServerUiState selectServerUiState, final Function1 function1, final MutableState mutableState, LazyGridScope LazyHorizontalGrid) {
         Intrinsics.checkNotNullParameter(LazyHorizontalGrid, "$this$LazyHorizontalGrid");
         final List<ServerModel> serversList = selectServerUiState.getServersList();
-        final SelectServerScreenKt$SelectServerScreen$lambda$1$0$2$0$0$$inlined$items$default$1 selectServerScreenKt$SelectServerScreen$lambda$1$0$2$0$0$$inlined$items$default$1 = new Function1() { // from class: com.miami.game.feature.select.server.ui.compose.SelectServerScreenKt$SelectServerScreen$lambda$1$0$2$0$0$$inlined$items$default$1
-            @Override // kotlin.jvm.functions.Function1
+        final SelectServerScreenKt$SelectServerScreen$lambda$1$0$2$0$0$$inlined$items$default$1 selectServerScreenKt$SelectServerScreen$lambda$1$0$2$0$0$$inlined$items$default$1 = new Function1() {
+            @Override
             public final Void invoke(ServerModel serverModel) {
                 return null;
             }
 
-            @Override // kotlin.jvm.functions.Function1
-            public /* bridge */ /* synthetic */ Object invoke(Object obj) {
+            @Override
+            public Object invoke(Object obj) {
                 return invoke((ServerModel) obj);
             }
         };
-        LazyHorizontalGrid.items(serversList.size(), null, null, new Function1<Integer, Object>() { // from class: com.miami.game.feature.select.server.ui.compose.SelectServerScreenKt$SelectServerScreen$lambda$1$0$2$0$0$$inlined$items$default$4
-            @Override // kotlin.jvm.functions.Function1
-            public /* bridge */ /* synthetic */ Object invoke(Integer num) {
+        LazyHorizontalGrid.items(serversList.size(), null, null, new Function1<Integer, Object>() {
+            @Override
+            public Object invoke(Integer num) {
                 return invoke(num.intValue());
             }
 
             public final Object invoke(int i) {
                 return Function1.this.invoke(serversList.get(i));
             }
-        }, ComposableLambdaKt.composableLambdaInstance(-1117249557, true, new Function4<LazyGridItemScope, Integer, Composer, Integer, Unit>() { // from class: com.miami.game.feature.select.server.ui.compose.SelectServerScreenKt$SelectServerScreen$lambda$1$0$2$0$0$$inlined$items$default$5
-            @Override // kotlin.jvm.functions.Function4
-            public /* bridge */ /* synthetic */ Unit invoke(LazyGridItemScope lazyGridItemScope, Integer num, Composer composer, Integer num2) {
+        }, ComposableLambdaKt.composableLambdaInstance(-1117249557, true, new Function4<LazyGridItemScope, Integer, Composer, Integer, Unit>() {
+            @Override
+            public Unit invoke(LazyGridItemScope lazyGridItemScope, Integer num, Composer composer, Integer num2) {
                 invoke(lazyGridItemScope, num.intValue(), composer, num2.intValue());
                 return Unit.INSTANCE;
             }
@@ -571,14 +563,13 @@ public final class SelectServerScreenKt {
                 Object rememberedValue = composer.rememberedValue();
                 if (rememberedValue == Composer.Companion.getEmpty()) {
                     final MutableState mutableState2 = mutableState;
-                    rememberedValue = (Function1) new Function1<ServerModel, Unit>() { // from class: com.miami.game.feature.select.server.ui.compose.SelectServerScreenKt$SelectServerScreen$1$1$3$1$1$1$1$1
-                        @Override // kotlin.jvm.functions.Function1
-                        public /* bridge */ /* synthetic */ Unit invoke(ServerModel serverModel2) {
+                    rememberedValue = (Function1) new Function1<ServerModel, Unit>() {
+                        @Override
+                        public Unit invoke(ServerModel serverModel2) {
                             invoke2(serverModel2);
                             return Unit.INSTANCE;
                         }
 
-                        /* renamed from: invoke  reason: avoid collision after fix types in other method */
                         public final void invoke2(ServerModel it) {
                             Intrinsics.checkNotNullParameter(it, "it");
                             MutableState<String> mutableState3 = mutableState2;
@@ -602,7 +593,6 @@ public final class SelectServerScreenKt {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit SelectServerScreen$lambda$1$1$0(SelectServerUiState selectServerUiState, MutableState mutableState, Function1 function1) {
         Object obj;
         Iterator<T> it = selectServerUiState.getServersList().iterator();

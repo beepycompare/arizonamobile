@@ -18,8 +18,6 @@ import java.util.Map;
 import java.util.Stack;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 import okio.internal.Buffer;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public class FastParser<T extends FastJsonResponse> {
     private static final char[] zaf = {AbstractJsonLexerKt.UNICODE_ESC, 'l', 'l'};
     private static final char[] zag = {'r', AbstractJsonLexerKt.UNICODE_ESC, 'e'};
@@ -42,8 +40,6 @@ public class FastParser<T extends FastJsonResponse> {
     private final StringBuilder zae = new StringBuilder(1024);
     private final Stack zal = new Stack();
 
-    /* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-    /* loaded from: classes4.dex */
     public static class ParseException extends Exception {
         public ParseException(String str) {
             super(str);
@@ -96,7 +92,6 @@ public class FastParser<T extends FastJsonResponse> {
         throw new ParseException("Unexpected control character while reading string");
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     private final boolean zai(BufferedReader bufferedReader, FastJsonResponse fastJsonResponse) throws ParseException, IOException {
         HashMap hashMap;
         Map<String, FastJsonResponse.Field<?, ?>> fieldMappings = fastJsonResponse.getFieldMappings();
@@ -434,8 +429,6 @@ public class FastParser<T extends FastJsonResponse> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: zal */
     public final String zaa(BufferedReader bufferedReader) throws ParseException, IOException {
         return zan(bufferedReader, this.zab, this.zad, null);
     }
@@ -481,8 +474,6 @@ public class FastParser<T extends FastJsonResponse> {
         return zaA(bufferedReader, cArr, sb, cArr2);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: zao */
     public final int zab(BufferedReader bufferedReader) throws ParseException, IOException {
         int i;
         int i2;
@@ -533,8 +524,6 @@ public class FastParser<T extends FastJsonResponse> {
         throw new ParseException("No number to parse");
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: zap */
     public final long zac(BufferedReader bufferedReader) throws ParseException, IOException {
         long j;
         int i;
@@ -586,8 +575,6 @@ public class FastParser<T extends FastJsonResponse> {
         throw new ParseException("No number to parse");
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: zaq */
     public final BigInteger zad(BufferedReader bufferedReader) throws ParseException, IOException {
         char[] cArr = this.zac;
         int zax = zax(bufferedReader, cArr);
@@ -627,8 +614,6 @@ public class FastParser<T extends FastJsonResponse> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: zas */
     public final float zaf(BufferedReader bufferedReader) throws ParseException, IOException {
         char[] cArr = this.zac;
         int zax = zax(bufferedReader, cArr);
@@ -638,16 +623,12 @@ public class FastParser<T extends FastJsonResponse> {
         return Float.parseFloat(new String(cArr, 0, zax));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: zat */
     public final double zag(BufferedReader bufferedReader) throws ParseException, IOException {
         char[] cArr = this.zac;
         int zax = zax(bufferedReader, cArr);
         return zax == 0 ? FirebaseRemoteConfig.DEFAULT_VALUE_FOR_DOUBLE : Double.parseDouble(new String(cArr, 0, zax));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: zau */
     public final BigDecimal zah(BufferedReader bufferedReader) throws ParseException, IOException {
         char[] cArr = this.zac;
         int zax = zax(bufferedReader, cArr);
@@ -865,8 +846,7 @@ public class FastParser<T extends FastJsonResponse> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ boolean zae(BufferedReader bufferedReader, boolean z) {
+    final boolean zae(BufferedReader bufferedReader, boolean z) {
         return zar(bufferedReader, false);
     }
 }

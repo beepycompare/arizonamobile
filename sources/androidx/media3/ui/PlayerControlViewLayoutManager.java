@@ -11,9 +11,7 @@ import android.view.ViewGroup;
 import android.view.animation.LinearInterpolator;
 import java.util.ArrayList;
 import java.util.List;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes3.dex */
-public final class PlayerControlViewLayoutManager {
+final class PlayerControlViewLayoutManager {
     private static final long ANIMATION_INTERVAL_MS = 2000;
     private static final long DURATION_FOR_HIDING_ANIMATION_MS = 250;
     private static final long DURATION_FOR_SHOWING_ANIMATION_MS = 250;
@@ -43,38 +41,38 @@ public final class PlayerControlViewLayoutManager {
     private final View timeBar;
     private final ViewGroup timeView;
     private final ViewGroup topControls;
-    private final Runnable showAllBarsRunnable = new Runnable() { // from class: androidx.media3.ui.PlayerControlViewLayoutManager$$ExternalSyntheticLambda5
-        @Override // java.lang.Runnable
+    private final Runnable showAllBarsRunnable = new Runnable() {
+        @Override
         public final void run() {
             PlayerControlViewLayoutManager.this.showAllBars();
         }
     };
-    private final Runnable hideAllBarsRunnable = new Runnable() { // from class: androidx.media3.ui.PlayerControlViewLayoutManager$$ExternalSyntheticLambda8
-        @Override // java.lang.Runnable
+    private final Runnable hideAllBarsRunnable = new Runnable() {
+        @Override
         public final void run() {
             PlayerControlViewLayoutManager.this.hideAllBars();
         }
     };
-    private final Runnable hideProgressBarRunnable = new Runnable() { // from class: androidx.media3.ui.PlayerControlViewLayoutManager$$ExternalSyntheticLambda9
-        @Override // java.lang.Runnable
+    private final Runnable hideProgressBarRunnable = new Runnable() {
+        @Override
         public final void run() {
             PlayerControlViewLayoutManager.this.hideProgressBar();
         }
     };
-    private final Runnable hideMainBarRunnable = new Runnable() { // from class: androidx.media3.ui.PlayerControlViewLayoutManager$$ExternalSyntheticLambda10
-        @Override // java.lang.Runnable
+    private final Runnable hideMainBarRunnable = new Runnable() {
+        @Override
         public final void run() {
             PlayerControlViewLayoutManager.this.hideMainBar();
         }
     };
-    private final Runnable hideControllerRunnable = new Runnable() { // from class: androidx.media3.ui.PlayerControlViewLayoutManager$$ExternalSyntheticLambda11
-        @Override // java.lang.Runnable
+    private final Runnable hideControllerRunnable = new Runnable() {
+        @Override
         public final void run() {
             PlayerControlViewLayoutManager.this.hideController();
         }
     };
-    private final View.OnLayoutChangeListener onLayoutChangeListener = new View.OnLayoutChangeListener() { // from class: androidx.media3.ui.PlayerControlViewLayoutManager$$ExternalSyntheticLambda12
-        @Override // android.view.View.OnLayoutChangeListener
+    private final View.OnLayoutChangeListener onLayoutChangeListener = new View.OnLayoutChangeListener() {
+        @Override
         public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
             PlayerControlViewLayoutManager.this.onLayoutChange(view, i, i2, i3, i4, i5, i6, i7, i8);
         }
@@ -101,14 +99,14 @@ public final class PlayerControlViewLayoutManager {
         this.overflowShowButton = findViewById2;
         View findViewById3 = playerControlView.findViewById(R.id.exo_overflow_hide);
         if (findViewById2 != null && findViewById3 != null) {
-            findViewById2.setOnClickListener(new View.OnClickListener() { // from class: androidx.media3.ui.PlayerControlViewLayoutManager$$ExternalSyntheticLambda1
-                @Override // android.view.View.OnClickListener
+            findViewById2.setOnClickListener(new View.OnClickListener() {
+                @Override
                 public final void onClick(View view) {
                     PlayerControlViewLayoutManager.this.onOverflowButtonClick(view);
                 }
             });
-            findViewById3.setOnClickListener(new View.OnClickListener() { // from class: androidx.media3.ui.PlayerControlViewLayoutManager$$ExternalSyntheticLambda1
-                @Override // android.view.View.OnClickListener
+            findViewById3.setOnClickListener(new View.OnClickListener() {
+                @Override
                 public final void onClick(View view) {
                     PlayerControlViewLayoutManager.this.onOverflowButtonClick(view);
                 }
@@ -116,14 +114,14 @@ public final class PlayerControlViewLayoutManager {
         }
         ValueAnimator ofFloat = ValueAnimator.ofFloat(1.0f, 0.0f);
         ofFloat.setInterpolator(new LinearInterpolator());
-        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: androidx.media3.ui.PlayerControlViewLayoutManager$$ExternalSyntheticLambda2
-            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+            @Override
             public final void onAnimationUpdate(ValueAnimator valueAnimator) {
                 PlayerControlViewLayoutManager.this.m9033lambda$new$0$androidxmedia3uiPlayerControlViewLayoutManager(valueAnimator);
             }
         });
-        ofFloat.addListener(new AnimatorListenerAdapter() { // from class: androidx.media3.ui.PlayerControlViewLayoutManager.1
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        ofFloat.addListener(new AnimatorListenerAdapter() {
+            @Override
             public void onAnimationStart(Animator animator) {
                 if (!(PlayerControlViewLayoutManager.this.timeBar instanceof DefaultTimeBar) || PlayerControlViewLayoutManager.this.isMinimalMode) {
                     return;
@@ -131,7 +129,7 @@ public final class PlayerControlViewLayoutManager {
                 ((DefaultTimeBar) PlayerControlViewLayoutManager.this.timeBar).hideScrubber(250L);
             }
 
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+            @Override
             public void onAnimationEnd(Animator animator) {
                 if (PlayerControlViewLayoutManager.this.controlsBackground != null) {
                     PlayerControlViewLayoutManager.this.controlsBackground.setVisibility(4);
@@ -149,14 +147,14 @@ public final class PlayerControlViewLayoutManager {
         });
         ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
         ofFloat2.setInterpolator(new LinearInterpolator());
-        ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: androidx.media3.ui.PlayerControlViewLayoutManager$$ExternalSyntheticLambda3
-            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+        ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+            @Override
             public final void onAnimationUpdate(ValueAnimator valueAnimator) {
                 PlayerControlViewLayoutManager.this.m9034lambda$new$1$androidxmedia3uiPlayerControlViewLayoutManager(valueAnimator);
             }
         });
-        ofFloat2.addListener(new AnimatorListenerAdapter() { // from class: androidx.media3.ui.PlayerControlViewLayoutManager.2
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        ofFloat2.addListener(new AnimatorListenerAdapter() {
+            @Override
             public void onAnimationStart(Animator animator) {
                 if (PlayerControlViewLayoutManager.this.controlsBackground != null) {
                     PlayerControlViewLayoutManager.this.controlsBackground.setVisibility(0);
@@ -182,13 +180,13 @@ public final class PlayerControlViewLayoutManager {
         AnimatorSet animatorSet = new AnimatorSet();
         this.hideMainBarAnimator = animatorSet;
         animatorSet.setDuration(250L);
-        animatorSet.addListener(new AnimatorListenerAdapter() { // from class: androidx.media3.ui.PlayerControlViewLayoutManager.3
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        animatorSet.addListener(new AnimatorListenerAdapter() {
+            @Override
             public void onAnimationStart(Animator animator) {
                 PlayerControlViewLayoutManager.this.setUxState(3);
             }
 
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+            @Override
             public void onAnimationEnd(Animator animator) {
                 PlayerControlViewLayoutManager.this.setUxState(1);
                 if (PlayerControlViewLayoutManager.this.needToShowBars) {
@@ -201,13 +199,13 @@ public final class PlayerControlViewLayoutManager {
         AnimatorSet animatorSet2 = new AnimatorSet();
         this.hideProgressBarAnimator = animatorSet2;
         animatorSet2.setDuration(250L);
-        animatorSet2.addListener(new AnimatorListenerAdapter() { // from class: androidx.media3.ui.PlayerControlViewLayoutManager.4
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        animatorSet2.addListener(new AnimatorListenerAdapter() {
+            @Override
             public void onAnimationStart(Animator animator) {
                 PlayerControlViewLayoutManager.this.setUxState(3);
             }
 
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+            @Override
             public void onAnimationEnd(Animator animator) {
                 PlayerControlViewLayoutManager.this.setUxState(2);
                 if (PlayerControlViewLayoutManager.this.needToShowBars) {
@@ -220,13 +218,13 @@ public final class PlayerControlViewLayoutManager {
         AnimatorSet animatorSet3 = new AnimatorSet();
         this.hideAllBarsAnimator = animatorSet3;
         animatorSet3.setDuration(250L);
-        animatorSet3.addListener(new AnimatorListenerAdapter() { // from class: androidx.media3.ui.PlayerControlViewLayoutManager.5
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        animatorSet3.addListener(new AnimatorListenerAdapter() {
+            @Override
             public void onAnimationStart(Animator animator) {
                 PlayerControlViewLayoutManager.this.setUxState(3);
             }
 
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+            @Override
             public void onAnimationEnd(Animator animator) {
                 PlayerControlViewLayoutManager.this.setUxState(2);
                 if (PlayerControlViewLayoutManager.this.needToShowBars) {
@@ -239,13 +237,13 @@ public final class PlayerControlViewLayoutManager {
         AnimatorSet animatorSet4 = new AnimatorSet();
         this.showMainBarAnimator = animatorSet4;
         animatorSet4.setDuration(250L);
-        animatorSet4.addListener(new AnimatorListenerAdapter() { // from class: androidx.media3.ui.PlayerControlViewLayoutManager.6
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        animatorSet4.addListener(new AnimatorListenerAdapter() {
+            @Override
             public void onAnimationStart(Animator animator) {
                 PlayerControlViewLayoutManager.this.setUxState(4);
             }
 
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+            @Override
             public void onAnimationEnd(Animator animator) {
                 PlayerControlViewLayoutManager.this.setUxState(0);
             }
@@ -254,13 +252,13 @@ public final class PlayerControlViewLayoutManager {
         AnimatorSet animatorSet5 = new AnimatorSet();
         this.showAllBarsAnimator = animatorSet5;
         animatorSet5.setDuration(250L);
-        animatorSet5.addListener(new AnimatorListenerAdapter() { // from class: androidx.media3.ui.PlayerControlViewLayoutManager.7
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        animatorSet5.addListener(new AnimatorListenerAdapter() {
+            @Override
             public void onAnimationStart(Animator animator) {
                 PlayerControlViewLayoutManager.this.setUxState(4);
             }
 
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+            @Override
             public void onAnimationEnd(Animator animator) {
                 PlayerControlViewLayoutManager.this.setUxState(0);
             }
@@ -269,14 +267,14 @@ public final class PlayerControlViewLayoutManager {
         ValueAnimator ofFloat3 = ValueAnimator.ofFloat(0.0f, 1.0f);
         this.overflowShowAnimator = ofFloat3;
         ofFloat3.setDuration(250L);
-        ofFloat3.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: androidx.media3.ui.PlayerControlViewLayoutManager$$ExternalSyntheticLambda6
-            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+        ofFloat3.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+            @Override
             public final void onAnimationUpdate(ValueAnimator valueAnimator) {
                 PlayerControlViewLayoutManager.this.m9035lambda$new$2$androidxmedia3uiPlayerControlViewLayoutManager(valueAnimator);
             }
         });
-        ofFloat3.addListener(new AnimatorListenerAdapter() { // from class: androidx.media3.ui.PlayerControlViewLayoutManager.8
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        ofFloat3.addListener(new AnimatorListenerAdapter() {
+            @Override
             public void onAnimationStart(Animator animator) {
                 if (PlayerControlViewLayoutManager.this.extraControlsScrollView != null) {
                     PlayerControlViewLayoutManager.this.extraControlsScrollView.setVisibility(0);
@@ -285,7 +283,7 @@ public final class PlayerControlViewLayoutManager {
                 }
             }
 
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+            @Override
             public void onAnimationEnd(Animator animator) {
                 if (PlayerControlViewLayoutManager.this.basicControls != null) {
                     PlayerControlViewLayoutManager.this.basicControls.setVisibility(4);
@@ -295,21 +293,21 @@ public final class PlayerControlViewLayoutManager {
         ValueAnimator ofFloat4 = ValueAnimator.ofFloat(1.0f, 0.0f);
         this.overflowHideAnimator = ofFloat4;
         ofFloat4.setDuration(250L);
-        ofFloat4.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: androidx.media3.ui.PlayerControlViewLayoutManager$$ExternalSyntheticLambda7
-            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+        ofFloat4.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+            @Override
             public final void onAnimationUpdate(ValueAnimator valueAnimator) {
                 PlayerControlViewLayoutManager.this.m9036lambda$new$3$androidxmedia3uiPlayerControlViewLayoutManager(valueAnimator);
             }
         });
-        ofFloat4.addListener(new AnimatorListenerAdapter() { // from class: androidx.media3.ui.PlayerControlViewLayoutManager.9
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        ofFloat4.addListener(new AnimatorListenerAdapter() {
+            @Override
             public void onAnimationStart(Animator animator) {
                 if (PlayerControlViewLayoutManager.this.basicControls != null) {
                     PlayerControlViewLayoutManager.this.basicControls.setVisibility(0);
                 }
             }
 
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+            @Override
             public void onAnimationEnd(Animator animator) {
                 if (PlayerControlViewLayoutManager.this.extraControlsScrollView != null) {
                     PlayerControlViewLayoutManager.this.extraControlsScrollView.setVisibility(4);
@@ -318,9 +316,7 @@ public final class PlayerControlViewLayoutManager {
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$new$0$androidx-media3-ui-PlayerControlViewLayoutManager  reason: not valid java name */
-    public /* synthetic */ void m9033lambda$new$0$androidxmedia3uiPlayerControlViewLayoutManager(ValueAnimator valueAnimator) {
+    void m9033lambda$new$0$androidxmedia3uiPlayerControlViewLayoutManager(ValueAnimator valueAnimator) {
         float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
         View view = this.controlsBackground;
         if (view != null) {
@@ -340,9 +336,7 @@ public final class PlayerControlViewLayoutManager {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$new$1$androidx-media3-ui-PlayerControlViewLayoutManager  reason: not valid java name */
-    public /* synthetic */ void m9034lambda$new$1$androidxmedia3uiPlayerControlViewLayoutManager(ValueAnimator valueAnimator) {
+    void m9034lambda$new$1$androidxmedia3uiPlayerControlViewLayoutManager(ValueAnimator valueAnimator) {
         float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
         View view = this.controlsBackground;
         if (view != null) {
@@ -362,15 +356,11 @@ public final class PlayerControlViewLayoutManager {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$new$2$androidx-media3-ui-PlayerControlViewLayoutManager  reason: not valid java name */
-    public /* synthetic */ void m9035lambda$new$2$androidxmedia3uiPlayerControlViewLayoutManager(ValueAnimator valueAnimator) {
+    void m9035lambda$new$2$androidxmedia3uiPlayerControlViewLayoutManager(ValueAnimator valueAnimator) {
         animateOverflow(((Float) valueAnimator.getAnimatedValue()).floatValue());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$new$3$androidx-media3-ui-PlayerControlViewLayoutManager  reason: not valid java name */
-    public /* synthetic */ void m9036lambda$new$3$androidxmedia3uiPlayerControlViewLayoutManager(ValueAnimator valueAnimator) {
+    void m9036lambda$new$3$androidxmedia3uiPlayerControlViewLayoutManager(ValueAnimator valueAnimator) {
         animateOverflow(((Float) valueAnimator.getAnimatedValue()).floatValue());
     }
 
@@ -472,7 +462,6 @@ public final class PlayerControlViewLayoutManager {
         return view != null && this.shownButtons.contains(view);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setUxState(int i) {
         int i2 = this.uxState;
         this.uxState = i;
@@ -493,13 +482,12 @@ public final class PlayerControlViewLayoutManager {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
         boolean useMinimalMode = useMinimalMode();
         if (this.isMinimalMode != useMinimalMode) {
             this.isMinimalMode = useMinimalMode;
-            view.post(new Runnable() { // from class: androidx.media3.ui.PlayerControlViewLayoutManager$$ExternalSyntheticLambda0
-                @Override // java.lang.Runnable
+            view.post(new Runnable() {
+                @Override
                 public final void run() {
                     PlayerControlViewLayoutManager.this.updateLayoutForSizeChange();
                 }
@@ -509,15 +497,14 @@ public final class PlayerControlViewLayoutManager {
         if (this.isMinimalMode || !z) {
             return;
         }
-        view.post(new Runnable() { // from class: androidx.media3.ui.PlayerControlViewLayoutManager$$ExternalSyntheticLambda4
-            @Override // java.lang.Runnable
+        view.post(new Runnable() {
+            @Override
             public final void run() {
                 PlayerControlViewLayoutManager.this.onLayoutWidthChanged();
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void onOverflowButtonClick(View view) {
         resetHideCallbacks();
         if (view.getId() == R.id.exo_overflow_show) {
@@ -527,7 +514,6 @@ public final class PlayerControlViewLayoutManager {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void showAllBars() {
         if (!this.animationEnabled) {
             setUxState(0);
@@ -547,23 +533,19 @@ public final class PlayerControlViewLayoutManager {
         resetHideCallbacks();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void hideAllBars() {
         this.hideAllBarsAnimator.start();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void hideProgressBar() {
         this.hideProgressBarAnimator.start();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void hideMainBar() {
         this.hideMainBarAnimator.start();
         postDelayedRunnable(this.hideProgressBarRunnable, 2000L);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void hideController() {
         setUxState(2);
     }
@@ -604,7 +586,6 @@ public final class PlayerControlViewLayoutManager {
         return width <= Math.max(paddingLeft, getWidthWithMargins(this.timeView) + getWidthWithMargins(this.overflowShowButton)) || height <= (heightWithMargins - (viewGroup2 != null ? viewGroup2.getPaddingTop() + this.centerControls.getPaddingBottom() : 0)) + (getHeightWithMargins(this.bottomBar) * 2);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void updateLayoutForSizeChange() {
         ViewGroup viewGroup = this.minimalControls;
         if (viewGroup != null) {
@@ -645,7 +626,6 @@ public final class PlayerControlViewLayoutManager {
         return id == R.id.exo_bottom_bar || id == R.id.exo_media_route_button_placeholder || id == R.id.exo_prev || id == R.id.exo_next || id == R.id.exo_rew || id == R.id.exo_rew_with_amount || id == R.id.exo_ffwd || id == R.id.exo_ffwd_with_amount;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void onLayoutWidthChanged() {
         int i;
         if (this.basicControls == null || this.extraControls == null) {

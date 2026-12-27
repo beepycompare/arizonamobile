@@ -8,12 +8,9 @@ import kotlin.Metadata;
 import kotlin.coroutines.Continuation;
 import kotlin.coroutines.jvm.internal.ContinuationImpl;
 import kotlin.coroutines.jvm.internal.DebugMetadata;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: FilesUpdaterInteractor.kt */
 @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
 @DebugMetadata(c = "com.miami.game.core.files.updater.domain.FilesUpdaterInteractor", f = "FilesUpdaterInteractor.kt", i = {2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 4, 4, 4}, l = {178, 179, TsExtractor.TS_PACKET_SIZE, PsExtractor.PRIVATE_STREAM_1, ComposerKt.reuseKey}, m = "finalValidationFiles", n = {OriginalTzArchiveManifestParser.FILES_ROOT, "setFiles", "$this$forEach$iv", "element$iv", "it", OriginalTzArchiveManifestParser.FILES_ROOT, "setFiles", "$this$forEach$iv", "element$iv", "it", "destinationUri", OriginalTzArchiveManifestParser.FILES_ROOT, "setFiles", "filesToDelete"}, nl = {179, 180, PsExtractor.PRIVATE_STREAM_1, 190, 209}, s = {"L$0", "L$1", "L$2", "L$4", "L$5", "L$0", "L$1", "L$2", "L$4", "L$5", "L$6", "L$0", "L$1", "L$2"}, v = 2)
-/* loaded from: classes5.dex */
-public final class FilesUpdaterInteractor$finalValidationFiles$1 extends ContinuationImpl {
+final class FilesUpdaterInteractor$finalValidationFiles$1 extends ContinuationImpl {
     Object L$0;
     Object L$1;
     Object L$2;
@@ -22,17 +19,15 @@ public final class FilesUpdaterInteractor$finalValidationFiles$1 extends Continu
     Object L$5;
     Object L$6;
     int label;
-    /* synthetic */ Object result;
-    final /* synthetic */ FilesUpdaterInteractor this$0;
+    Object result;
+    final FilesUpdaterInteractor this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public FilesUpdaterInteractor$finalValidationFiles$1(FilesUpdaterInteractor filesUpdaterInteractor, Continuation<? super FilesUpdaterInteractor$finalValidationFiles$1> continuation) {
+    FilesUpdaterInteractor$finalValidationFiles$1(FilesUpdaterInteractor filesUpdaterInteractor, Continuation<? super FilesUpdaterInteractor$finalValidationFiles$1> continuation) {
         super(continuation);
         this.this$0 = filesUpdaterInteractor;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         Object finalValidationFiles;
         this.result = obj;

@@ -9,7 +9,6 @@ import java.io.InputStream;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.charset.Charset;
-/* loaded from: classes4.dex */
 public final class DefaultImageHeaderParser implements ImageHeaderParser {
     static final int APP2_SEGMENT_TYPE = 226;
     private static final int AVIF_BRAND = 1635150182;
@@ -50,32 +49,32 @@ public final class DefaultImageHeaderParser implements ImageHeaderParser {
         return (i & EXIF_MAGIC_NUMBER) == EXIF_MAGIC_NUMBER || i == MOTOROLA_TIFF_MAGIC_NUMBER || i == INTEL_TIFF_MAGIC_NUMBER;
     }
 
-    @Override // com.bumptech.glide.load.ImageHeaderParser
+    @Override
     public ImageHeaderParser.ImageType getType(InputStream inputStream) throws IOException {
         return getType(new StreamReader((InputStream) Preconditions.checkNotNull(inputStream)));
     }
 
-    @Override // com.bumptech.glide.load.ImageHeaderParser
+    @Override
     public ImageHeaderParser.ImageType getType(ByteBuffer byteBuffer) throws IOException {
         return getType(new ByteBufferReader((ByteBuffer) Preconditions.checkNotNull(byteBuffer)));
     }
 
-    @Override // com.bumptech.glide.load.ImageHeaderParser
+    @Override
     public int getOrientation(InputStream inputStream, ArrayPool arrayPool) throws IOException {
         return getOrientation(new StreamReader((InputStream) Preconditions.checkNotNull(inputStream)), (ArrayPool) Preconditions.checkNotNull(arrayPool));
     }
 
-    @Override // com.bumptech.glide.load.ImageHeaderParser
+    @Override
     public int getOrientation(ByteBuffer byteBuffer, ArrayPool arrayPool) throws IOException {
         return getOrientation(new ByteBufferReader((ByteBuffer) Preconditions.checkNotNull(byteBuffer)), (ArrayPool) Preconditions.checkNotNull(arrayPool));
     }
 
-    @Override // com.bumptech.glide.load.ImageHeaderParser
+    @Override
     public boolean hasJpegMpf(InputStream inputStream, ArrayPool arrayPool) throws IOException {
         return hasJpegMpf(new StreamReader((InputStream) Preconditions.checkNotNull(inputStream)), (ArrayPool) Preconditions.checkNotNull(arrayPool));
     }
 
-    @Override // com.bumptech.glide.load.ImageHeaderParser
+    @Override
     public boolean hasJpegMpf(ByteBuffer byteBuffer, ArrayPool arrayPool) throws IOException {
         return hasJpegMpf(new ByteBufferReader((ByteBuffer) Preconditions.checkNotNull(byteBuffer)), (ArrayPool) Preconditions.checkNotNull(arrayPool));
     }
@@ -361,9 +360,7 @@ public final class DefaultImageHeaderParser implements ImageHeaderParser {
         return -1;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class RandomAccessReader {
+    private static final class RandomAccessReader {
         private final ByteBuffer data;
 
         RandomAccessReader(byte[] bArr, int i) {
@@ -397,9 +394,7 @@ public final class DefaultImageHeaderParser implements ImageHeaderParser {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public interface Reader {
+    private interface Reader {
         int getUInt16() throws IOException;
 
         short getUInt8() throws IOException;
@@ -408,7 +403,6 @@ public final class DefaultImageHeaderParser implements ImageHeaderParser {
 
         long skip(long j) throws IOException;
 
-        /* loaded from: classes4.dex */
         public static final class EndOfFileException extends IOException {
             private static final long serialVersionUID = 1;
 
@@ -418,7 +412,6 @@ public final class DefaultImageHeaderParser implements ImageHeaderParser {
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class ByteBufferReader implements Reader {
         private final ByteBuffer byteBuffer;
 
@@ -427,7 +420,7 @@ public final class DefaultImageHeaderParser implements ImageHeaderParser {
             byteBuffer.order(ByteOrder.BIG_ENDIAN);
         }
 
-        @Override // com.bumptech.glide.load.resource.bitmap.DefaultImageHeaderParser.Reader
+        @Override
         public short getUInt8() throws Reader.EndOfFileException {
             if (this.byteBuffer.remaining() < 1) {
                 throw new Reader.EndOfFileException();
@@ -435,12 +428,12 @@ public final class DefaultImageHeaderParser implements ImageHeaderParser {
             return (short) (this.byteBuffer.get() & 255);
         }
 
-        @Override // com.bumptech.glide.load.resource.bitmap.DefaultImageHeaderParser.Reader
+        @Override
         public int getUInt16() throws Reader.EndOfFileException {
             return getUInt8() | (getUInt8() << 8);
         }
 
-        @Override // com.bumptech.glide.load.resource.bitmap.DefaultImageHeaderParser.Reader
+        @Override
         public int read(byte[] bArr, int i) {
             int min = Math.min(i, this.byteBuffer.remaining());
             if (min == 0) {
@@ -450,7 +443,7 @@ public final class DefaultImageHeaderParser implements ImageHeaderParser {
             return min;
         }
 
-        @Override // com.bumptech.glide.load.resource.bitmap.DefaultImageHeaderParser.Reader
+        @Override
         public long skip(long j) {
             int min = (int) Math.min(this.byteBuffer.remaining(), j);
             ByteBuffer byteBuffer = this.byteBuffer;
@@ -459,7 +452,6 @@ public final class DefaultImageHeaderParser implements ImageHeaderParser {
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class StreamReader implements Reader {
         private final InputStream is;
 
@@ -467,7 +459,7 @@ public final class DefaultImageHeaderParser implements ImageHeaderParser {
             this.is = inputStream;
         }
 
-        @Override // com.bumptech.glide.load.resource.bitmap.DefaultImageHeaderParser.Reader
+        @Override
         public short getUInt8() throws IOException {
             int read = this.is.read();
             if (read != -1) {
@@ -476,12 +468,12 @@ public final class DefaultImageHeaderParser implements ImageHeaderParser {
             throw new Reader.EndOfFileException();
         }
 
-        @Override // com.bumptech.glide.load.resource.bitmap.DefaultImageHeaderParser.Reader
+        @Override
         public int getUInt16() throws IOException {
             return getUInt8() | (getUInt8() << 8);
         }
 
-        @Override // com.bumptech.glide.load.resource.bitmap.DefaultImageHeaderParser.Reader
+        @Override
         public int read(byte[] bArr, int i) throws IOException {
             int i2 = 0;
             int i3 = 0;
@@ -494,7 +486,7 @@ public final class DefaultImageHeaderParser implements ImageHeaderParser {
             return i2;
         }
 
-        @Override // com.bumptech.glide.load.resource.bitmap.DefaultImageHeaderParser.Reader
+        @Override
         public long skip(long j) throws IOException {
             if (j < 0) {
                 return 0L;

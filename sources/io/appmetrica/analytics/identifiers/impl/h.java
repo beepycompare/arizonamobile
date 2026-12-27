@@ -5,9 +5,8 @@ import com.adjust.sdk.Constants;
 import com.google.android.gms.ads.identifier.AdvertisingIdClient;
 import com.google.android.gms.common.GooglePlayServicesNotAvailableException;
 import io.appmetrica.analytics.coreapi.internal.identifiers.IdentifierStatus;
-/* loaded from: classes5.dex */
 public final class h implements b {
-    @Override // io.appmetrica.analytics.identifiers.impl.b
+    @Override
     public final c a(Context context) {
         try {
             AdvertisingIdClient.Info advertisingIdInfo = AdvertisingIdClient.getAdvertisingIdInfo(context);

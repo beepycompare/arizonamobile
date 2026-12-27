@@ -18,7 +18,6 @@ import java.lang.ref.WeakReference;
 import java.util.Iterator;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.Executor;
-/* loaded from: classes2.dex */
 public final class NetworkTypeObserver {
     private static NetworkTypeObserver staticInstance;
     private final Executor backgroundExecutor;
@@ -27,7 +26,6 @@ public final class NetworkTypeObserver {
     private final Object lock;
     private int networkType;
 
-    /* loaded from: classes2.dex */
     public interface Listener {
         void onNetworkTypeChanged(int i);
     }
@@ -55,8 +53,8 @@ public final class NetworkTypeObserver {
         this.listeners = new CopyOnWriteArrayList<>();
         this.lock = new Object();
         this.networkType = 0;
-        executor.execute(new Runnable() { // from class: androidx.media3.common.util.NetworkTypeObserver$$ExternalSyntheticLambda1
-            @Override // java.lang.Runnable
+        executor.execute(new Runnable() {
+            @Override
             public final void run() {
                 NetworkTypeObserver.this.m8825lambda$new$0$androidxmedia3commonutilNetworkTypeObserver(context);
             }
@@ -66,8 +64,8 @@ public final class NetworkTypeObserver {
     @Deprecated
     public void register(Listener listener) {
         final Handler handler = new Handler(Looper.getMainLooper());
-        register(listener, new Executor() { // from class: androidx.media3.common.util.NetworkTypeObserver$$ExternalSyntheticLambda0
-            @Override // java.util.concurrent.Executor
+        register(listener, new Executor() {
+            @Override
             public final void execute(Runnable runnable) {
                 handler.post(runnable);
             }
@@ -95,8 +93,6 @@ public final class NetworkTypeObserver {
         return i;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: init */
     public void m8825lambda$new$0$androidxmedia3commonutilNetworkTypeObserver(Context context) {
         IntentFilter intentFilter = new IntentFilter();
         intentFilter.addAction("android.net.conn.CONNECTIVITY_CHANGE");
@@ -113,7 +109,6 @@ public final class NetworkTypeObserver {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void handleConnectivityActionBroadcast(Context context) {
         int networkTypeFromConnectivityManager = getNetworkTypeFromConnectivityManager(context);
         if (Build.VERSION.SDK_INT >= 31 && networkTypeFromConnectivityManager == 5) {
@@ -123,7 +118,6 @@ public final class NetworkTypeObserver {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void updateNetworkType(int i) {
         removeClearedReferences();
         synchronized (this.lock) {
@@ -200,22 +194,18 @@ public final class NetworkTypeObserver {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public final class Receiver extends BroadcastReceiver {
+    private final class Receiver extends BroadcastReceiver {
         private Receiver() {
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$onReceive$0$androidx-media3-common-util-NetworkTypeObserver$Receiver  reason: not valid java name */
-        public /* synthetic */ void m8827x90e623c9(Context context) {
+        void m8827x90e623c9(Context context) {
             NetworkTypeObserver.this.handleConnectivityActionBroadcast(context);
         }
 
-        @Override // android.content.BroadcastReceiver
+        @Override
         public void onReceive(final Context context, Intent intent) {
-            NetworkTypeObserver.this.backgroundExecutor.execute(new Runnable() { // from class: androidx.media3.common.util.NetworkTypeObserver$Receiver$$ExternalSyntheticLambda0
-                @Override // java.lang.Runnable
+            NetworkTypeObserver.this.backgroundExecutor.execute(new Runnable() {
+                @Override
                 public final void run() {
                     NetworkTypeObserver.Receiver.this.m8827x90e623c9(context);
                 }
@@ -223,9 +213,7 @@ public final class NetworkTypeObserver {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static final class Api31 {
+    private static final class Api31 {
         private Api31() {
         }
 
@@ -240,16 +228,14 @@ public final class NetworkTypeObserver {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
-        /* loaded from: classes2.dex */
-        public static final class DisplayInfoCallback extends TelephonyCallback implements TelephonyCallback.DisplayInfoListener {
+        private static final class DisplayInfoCallback extends TelephonyCallback implements TelephonyCallback.DisplayInfoListener {
             private final NetworkTypeObserver instance;
 
             public DisplayInfoCallback(NetworkTypeObserver networkTypeObserver) {
                 this.instance = networkTypeObserver;
             }
 
-            @Override // android.telephony.TelephonyCallback.DisplayInfoListener
+            @Override
             public void onDisplayInfoChanged(TelephonyDisplayInfo telephonyDisplayInfo) {
                 int overrideNetworkType = telephonyDisplayInfo.getOverrideNetworkType();
                 this.instance.updateNetworkType(overrideNetworkType == 3 || overrideNetworkType == 4 || overrideNetworkType == 5 ? 10 : 5);
@@ -257,9 +243,7 @@ public final class NetworkTypeObserver {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public final class ListenerHolder {
+    private final class ListenerHolder {
         private final Executor executor;
         private final WeakReference<Listener> listener;
 
@@ -273,17 +257,15 @@ public final class NetworkTypeObserver {
         }
 
         public void callOnNetworkTypeChanged() {
-            this.executor.execute(new Runnable() { // from class: androidx.media3.common.util.NetworkTypeObserver$ListenerHolder$$ExternalSyntheticLambda0
-                @Override // java.lang.Runnable
+            this.executor.execute(new Runnable() {
+                @Override
                 public final void run() {
                     NetworkTypeObserver.ListenerHolder.this.m8826x7c19281b();
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* renamed from: lambda$callOnNetworkTypeChanged$0$androidx-media3-common-util-NetworkTypeObserver$ListenerHolder  reason: not valid java name */
-        public /* synthetic */ void m8826x7c19281b() {
+        void m8826x7c19281b() {
             Listener listener = this.listener.get();
             if (listener != null) {
                 listener.onNetworkTypeChanged(NetworkTypeObserver.this.getNetworkType());

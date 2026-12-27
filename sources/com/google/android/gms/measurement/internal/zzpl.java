@@ -4,8 +4,6 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import com.google.android.gms.common.internal.Preconditions;
 import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzpl extends AbstractSafeParcelable {
     public static final Parcelable.Creator<zzpl> CREATOR = new zzpm();
     public final int zza;
@@ -16,8 +14,7 @@ public final class zzpl extends AbstractSafeParcelable {
     public final String zzf;
     public final Double zzg;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzpl(int i, String str, long j, Long l, Float f, String str2, String str3, Double d) {
+    zzpl(int i, String str, long j, Long l, Float f, String str2, String str3, Double d) {
         this.zza = i;
         this.zzb = str;
         this.zzc = j;
@@ -27,7 +24,7 @@ public final class zzpl extends AbstractSafeParcelable {
         this.zzf = str3;
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public final void writeToParcel(Parcel parcel, int i) {
         zzpm.zza(this, parcel, i);
     }
@@ -48,13 +45,11 @@ public final class zzpl extends AbstractSafeParcelable {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzpl(zzpn zzpnVar) {
+    zzpl(zzpn zzpnVar) {
         this(zzpnVar.zzc, zzpnVar.zzd, zzpnVar.zze, zzpnVar.zzb);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzpl(String str, long j, Object obj, String str2) {
+    zzpl(String str, long j, Object obj, String str2) {
         Preconditions.checkNotEmpty(str);
         this.zza = 2;
         this.zzb = str;

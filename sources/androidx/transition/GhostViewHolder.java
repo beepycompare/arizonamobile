@@ -6,13 +6,11 @@ import android.view.ViewParent;
 import android.widget.FrameLayout;
 import androidx.core.view.ViewCompat;
 import java.util.ArrayList;
-/* loaded from: classes3.dex */
 class GhostViewHolder extends FrameLayout {
     private boolean mAttached;
     private ViewGroup mParent;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public GhostViewHolder(ViewGroup viewGroup) {
+    GhostViewHolder(ViewGroup viewGroup) {
         super(viewGroup.getContext());
         setClipChildren(false);
         this.mParent = viewGroup;
@@ -21,7 +19,7 @@ class GhostViewHolder extends FrameLayout {
         this.mAttached = true;
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     public void onViewAdded(View view) {
         if (!this.mAttached) {
             throw new IllegalStateException("This GhostViewHolder is detached!");
@@ -29,7 +27,7 @@ class GhostViewHolder extends FrameLayout {
         super.onViewAdded(view);
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     public void onViewRemoved(View view) {
         super.onViewRemoved(view);
         if ((getChildCount() == 1 && getChildAt(0) == view) || getChildCount() == 0) {
@@ -39,13 +37,11 @@ class GhostViewHolder extends FrameLayout {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static GhostViewHolder getHolder(ViewGroup viewGroup) {
+    static GhostViewHolder getHolder(ViewGroup viewGroup) {
         return (GhostViewHolder) viewGroup.getTag(R.id.ghost_view_holder);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void popToOverlayTop() {
+    void popToOverlayTop() {
         if (!this.mAttached) {
             throw new IllegalStateException("This GhostViewHolder is detached!");
         }
@@ -53,8 +49,7 @@ class GhostViewHolder extends FrameLayout {
         this.mParent.getOverlay().add(this);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void addGhostView(GhostViewPort ghostViewPort) {
+    void addGhostView(GhostViewPort ghostViewPort) {
         ArrayList<View> arrayList = new ArrayList<>();
         getParents(ghostViewPort.mView, arrayList);
         int insertIndex = getInsertIndex(arrayList);
@@ -123,9 +118,7 @@ class GhostViewHolder extends FrameLayout {
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes3.dex */
-    public static class Api21Impl {
+    static class Api21Impl {
         private Api21Impl() {
         }
 

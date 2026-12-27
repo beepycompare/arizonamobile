@@ -6,7 +6,6 @@ import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
 import android.view.inputmethod.EditorInfo;
 import androidx.core.util.Preconditions;
-/* loaded from: classes2.dex */
 public final class EditorInfoCompat {
     private static final String CONTENT_MIME_TYPES_INTEROP_KEY = "android.support.v13.view.inputmethod.EditorInfoCompat.CONTENT_MIME_TYPES";
     private static final String CONTENT_MIME_TYPES_KEY = "androidx.core.view.inputmethod.EditorInfoCompat.CONTENT_MIME_TYPES";
@@ -209,8 +208,7 @@ public final class EditorInfoCompat {
         editorInfo.extras.putInt(CONTENT_SELECTION_END_KEY, i2);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int getProtocol(EditorInfo editorInfo) {
+    static int getProtocol(EditorInfo editorInfo) {
         if (Build.VERSION.SDK_INT >= 25) {
             return 1;
         }
@@ -228,9 +226,7 @@ public final class EditorInfoCompat {
         return containsKey2 ? 2 : 0;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class Api30Impl {
+    private static class Api30Impl {
         private Api30Impl() {
         }
 
@@ -251,7 +247,6 @@ public final class EditorInfoCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     private static class Api35Impl {
         private Api35Impl() {
         }

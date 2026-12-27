@@ -8,7 +8,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
 import ru.mrlargha.feature.event.R;
-/* loaded from: classes6.dex */
 public final class EventRatingItemBinding implements ViewBinding {
     public final TextView nick;
     public final TextView points;
@@ -22,7 +21,7 @@ public final class EventRatingItemBinding implements ViewBinding {
         this.prize = textView3;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public CustomCardView getRoot() {
         return this.rootView;
     }

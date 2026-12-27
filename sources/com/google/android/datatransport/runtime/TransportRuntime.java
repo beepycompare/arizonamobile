@@ -16,7 +16,6 @@ import java.util.concurrent.Callable;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 @Singleton
-/* loaded from: classes4.dex */
 public class TransportRuntime implements TransportInternal {
     private static volatile TransportRuntimeComponent instance;
     private final Clock eventClock;
@@ -24,9 +23,8 @@ public class TransportRuntime implements TransportInternal {
     private final Uploader uploader;
     private final Clock uptimeClock;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
     @Inject
-    public TransportRuntime(Clock clock, Clock clock2, Scheduler scheduler, Uploader uploader, WorkInitializer workInitializer) {
+    TransportRuntime(Clock clock, Clock clock2, Scheduler scheduler, Uploader uploader, WorkInitializer workInitializer) {
         this.eventClock = clock;
         this.uptimeClock = clock2;
         this.scheduler = scheduler;
@@ -91,7 +89,7 @@ public class TransportRuntime implements TransportInternal {
         return this.uploader;
     }
 
-    @Override // com.google.android.datatransport.runtime.TransportInternal
+    @Override
     public void send(SendRequest sendRequest, TransportScheduleCallback transportScheduleCallback) {
         this.scheduler.schedule(sendRequest.getTransportContext().withPriority(sendRequest.getEvent().getPriority()), convert(sendRequest), transportScheduleCallback);
     }

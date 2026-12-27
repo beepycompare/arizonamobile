@@ -9,7 +9,6 @@ import io.reactivex.plugins.RxJavaPlugins;
 import java.util.NoSuchElementException;
 import org.reactivestreams.Publisher;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class SingleFromPublisher<T> extends Single<T> {
     final Publisher<? extends T> publisher;
 
@@ -17,12 +16,11 @@ public final class SingleFromPublisher<T> extends Single<T> {
         this.publisher = publisher;
     }
 
-    @Override // io.reactivex.Single
+    @Override
     protected void subscribeActual(SingleObserver<? super T> singleObserver) {
         this.publisher.subscribe(new ToSingleObserver(singleObserver));
     }
 
-    /* loaded from: classes5.dex */
     static final class ToSingleObserver<T> implements FlowableSubscriber<T>, Disposable {
         volatile boolean disposed;
         boolean done;
@@ -34,7 +32,7 @@ public final class SingleFromPublisher<T> extends Single<T> {
             this.downstream = singleObserver;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
@@ -43,7 +41,7 @@ public final class SingleFromPublisher<T> extends Single<T> {
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             if (this.done) {
                 return;
@@ -58,7 +56,7 @@ public final class SingleFromPublisher<T> extends Single<T> {
             this.value = t;
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             if (this.done) {
                 RxJavaPlugins.onError(th);
@@ -69,7 +67,7 @@ public final class SingleFromPublisher<T> extends Single<T> {
             this.downstream.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;
@@ -85,12 +83,12 @@ public final class SingleFromPublisher<T> extends Single<T> {
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.disposed;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.disposed = true;
             this.upstream.cancel();

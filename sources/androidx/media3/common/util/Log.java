@@ -8,7 +8,6 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 import java.net.UnknownHostException;
 import org.checkerframework.dataflow.qual.Pure;
-/* loaded from: classes2.dex */
 public final class Log {
     public static final int LOG_LEVEL_ALL = 0;
     public static final int LOG_LEVEL_ERROR = 3;
@@ -23,29 +22,27 @@ public final class Log {
     @Target({ElementType.TYPE_USE})
     @Documented
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes2.dex */
     public @interface LogLevel {
     }
 
-    /* loaded from: classes2.dex */
     public interface Logger {
-        public static final Logger DEFAULT = new Logger() { // from class: androidx.media3.common.util.Log.Logger.1
-            @Override // androidx.media3.common.util.Log.Logger
+        public static final Logger DEFAULT = new Logger() {
+            @Override
             public void d(String str, String str2, Throwable th) {
                 android.util.Log.d(str, Log.appendThrowableString(str2, th));
             }
 
-            @Override // androidx.media3.common.util.Log.Logger
+            @Override
             public void i(String str, String str2, Throwable th) {
                 android.util.Log.i(str, Log.appendThrowableString(str2, th));
             }
 
-            @Override // androidx.media3.common.util.Log.Logger
+            @Override
             public void w(String str, String str2, Throwable th) {
                 android.util.Log.w(str, Log.appendThrowableString(str2, th));
             }
 
-            @Override // androidx.media3.common.util.Log.Logger
+            @Override
             public void e(String str, String str2, Throwable th) {
                 android.util.Log.e(str, Log.appendThrowableString(str2, th));
             }

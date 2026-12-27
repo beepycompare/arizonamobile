@@ -17,11 +17,10 @@ import android.util.Log;
 import android.view.KeyEvent;
 import androidx.media.MediaBrowserServiceCompat;
 import java.util.List;
-/* loaded from: classes2.dex */
 public class MediaButtonReceiver extends BroadcastReceiver {
     private static final String TAG = "MediaButtonReceiver";
 
-    @Override // android.content.BroadcastReceiver
+    @Override
     public void onReceive(Context context, Intent intent) {
         if (intent == null || !"android.intent.action.MEDIA_BUTTON".equals(intent.getAction()) || !intent.hasExtra("android.intent.extra.KEY_EVENT")) {
             Log.d(TAG, "Ignore unsupported intent: " + intent);
@@ -46,7 +45,6 @@ public class MediaButtonReceiver extends BroadcastReceiver {
         throw new IllegalStateException("Could not find any Service that handles android.intent.action.MEDIA_BUTTON or implements a media browser service.");
     }
 
-    /* loaded from: classes2.dex */
     private static class MediaButtonConnectionCallback extends MediaBrowserCompat.ConnectionCallback {
         private final Context mContext;
         private final Intent mIntent;
@@ -63,7 +61,7 @@ public class MediaButtonReceiver extends BroadcastReceiver {
             this.mMediaBrowser = mediaBrowserCompat;
         }
 
-        @Override // android.support.v4.media.MediaBrowserCompat.ConnectionCallback
+        @Override
         public void onConnected() {
             try {
                 new MediaControllerCompat(this.mContext, this.mMediaBrowser.getSessionToken()).dispatchMediaButtonEvent((KeyEvent) this.mIntent.getParcelableExtra("android.intent.extra.KEY_EVENT"));
@@ -73,12 +71,12 @@ public class MediaButtonReceiver extends BroadcastReceiver {
             finish();
         }
 
-        @Override // android.support.v4.media.MediaBrowserCompat.ConnectionCallback
+        @Override
         public void onConnectionSuspended() {
             finish();
         }
 
-        @Override // android.support.v4.media.MediaBrowserCompat.ConnectionCallback
+        @Override
         public void onConnectionFailed() {
             finish();
         }

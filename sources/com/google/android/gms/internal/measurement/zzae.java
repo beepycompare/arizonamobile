@@ -10,8 +10,6 @@ import java.util.Map;
 import java.util.SortedMap;
 import java.util.TreeMap;
 import org.checkerframework.checker.nullness.qual.RequiresNonNull;
-/* compiled from: com.google.android.gms:play-services-measurement@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzae implements Iterable, zzao, zzak {
     final SortedMap zza;
     final Map zzb;
@@ -48,7 +46,7 @@ public final class zzae implements Iterable, zzao, zzak {
         return this.zza.hashCode() * 31;
     }
 
-    @Override // java.lang.Iterable
+    @Override
     public final Iterator iterator() {
         return new zzad(this);
     }
@@ -65,12 +63,12 @@ public final class zzae implements Iterable, zzao, zzak {
         return arrayList;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzao
+    @Override
     public final String zzc() {
         return zzs(StringUtils.COMMA);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzao
+    @Override
     public final zzao zzcG(String str, zzg zzgVar, List list) {
         if ("concat".equals(str) || "every".equals(str) || "filter".equals(str) || "forEach".equals(str) || "indexOf".equals(str) || "join".equals(str) || "lastIndexOf".equals(str) || "map".equals(str) || "pop".equals(str) || Constants.PUSH.equals(str) || "reduce".equals(str) || "reduceRight".equals(str) || "reverse".equals(str) || "shift".equals(str) || "slice".equals(str) || "some".equals(str) || "sort".equals(str) || "splice".equals(str) || "toString".equals(str) || "unshift".equals(str)) {
             return zzba.zza(str, this, zzgVar, list);
@@ -78,7 +76,7 @@ public final class zzae implements Iterable, zzao, zzak {
         return zzak.zzu(this, new zzas(str), zzgVar, list);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzao
+    @Override
     public final Double zzd() {
         SortedMap sortedMap = this.zza;
         if (sortedMap.size() == 1) {
@@ -90,12 +88,12 @@ public final class zzae implements Iterable, zzao, zzak {
         return Double.valueOf(Double.NaN);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzao
+    @Override
     public final Boolean zze() {
         return true;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzao
+    @Override
     public final Iterator zzf() {
         return new zzac(this, this.zza.keySet().iterator(), this.zzb.keySet().iterator());
     }
@@ -116,12 +114,12 @@ public final class zzae implements Iterable, zzao, zzak {
         return this.zza.size();
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzak
+    @Override
     public final boolean zzj(String str) {
         return "length".equals(str) || this.zzb.containsKey(str);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzak
+    @Override
     public final zzao zzk(String str) {
         zzao zzaoVar;
         return "length".equals(str) ? new zzah(Double.valueOf(zzh())) : (!zzj(str) || (zzaoVar = (zzao) this.zzb.get(str)) == null) ? zzf : zzaoVar;
@@ -135,7 +133,7 @@ public final class zzae implements Iterable, zzao, zzak {
         throw new IndexOutOfBoundsException("Attempting to get element outside of current array");
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzak
+    @Override
     public final void zzm(String str, zzao zzaoVar) {
         Map map = this.zzb;
         if (zzaoVar == null) {
@@ -214,7 +212,7 @@ public final class zzae implements Iterable, zzao, zzak {
         return sb.toString();
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzao
+    @Override
     public final zzao zzt() {
         zzae zzaeVar = new zzae();
         for (Map.Entry entry : this.zza.entrySet()) {

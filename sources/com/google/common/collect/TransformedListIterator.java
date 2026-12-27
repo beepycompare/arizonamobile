@@ -2,10 +2,8 @@ package com.google.common.collect;
 
 import java.util.ListIterator;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 abstract class TransformedListIterator<F, T> extends TransformedIterator<F, T> implements ListIterator<T> {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public TransformedListIterator(ListIterator<? extends F> backingIterator) {
+    TransformedListIterator(ListIterator<? extends F> backingIterator) {
         super(backingIterator);
     }
 
@@ -13,23 +11,23 @@ abstract class TransformedListIterator<F, T> extends TransformedIterator<F, T> i
         return (ListIterator) this.backingIterator;
     }
 
-    @Override // java.util.ListIterator
+    @Override
     public final boolean hasPrevious() {
         return backingIterator().hasPrevious();
     }
 
-    @Override // java.util.ListIterator
+    @Override
     @ParametricNullness
     public final T previous() {
         return transform(backingIterator().previous());
     }
 
-    @Override // java.util.ListIterator
+    @Override
     public final int nextIndex() {
         return backingIterator().nextIndex();
     }
 
-    @Override // java.util.ListIterator
+    @Override
     public final int previousIndex() {
         return backingIterator().previousIndex();
     }
@@ -38,7 +36,7 @@ abstract class TransformedListIterator<F, T> extends TransformedIterator<F, T> i
         throw new UnsupportedOperationException();
     }
 
-    @Override // java.util.ListIterator
+    @Override
     public void add(@ParametricNullness T element) {
         throw new UnsupportedOperationException();
     }

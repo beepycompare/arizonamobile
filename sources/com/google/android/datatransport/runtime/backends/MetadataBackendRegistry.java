@@ -14,7 +14,6 @@ import java.util.Map;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 @Singleton
-/* loaded from: classes4.dex */
 class MetadataBackendRegistry implements BackendRegistry {
     private static final String BACKEND_KEY_PREFIX = "backend:";
     private static final String TAG = "BackendRegistry";
@@ -22,9 +21,8 @@ class MetadataBackendRegistry implements BackendRegistry {
     private final Map<String, TransportBackend> backends;
     private final CreationContextFactory creationContextFactory;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
     @Inject
-    public MetadataBackendRegistry(Context context, CreationContextFactory creationContextFactory) {
+    MetadataBackendRegistry(Context context, CreationContextFactory creationContextFactory) {
         this(new BackendFactoryProvider(context), creationContextFactory);
     }
 
@@ -34,7 +32,7 @@ class MetadataBackendRegistry implements BackendRegistry {
         this.creationContextFactory = creationContextFactory;
     }
 
-    @Override // com.google.android.datatransport.runtime.backends.BackendRegistry
+    @Override
     public synchronized TransportBackend get(String str) {
         if (this.backends.containsKey(str)) {
             return this.backends.get(str);
@@ -48,7 +46,6 @@ class MetadataBackendRegistry implements BackendRegistry {
         return create;
     }
 
-    /* loaded from: classes4.dex */
     static class BackendFactoryProvider {
         private final Context applicationContext;
         private Map<String, String> backendProviders = null;

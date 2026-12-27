@@ -10,7 +10,6 @@ import io.reactivex.functions.BiFunction;
 import io.reactivex.internal.disposables.DisposableHelper;
 import io.reactivex.internal.functions.ObjectHelper;
 import io.reactivex.plugins.RxJavaPlugins;
-/* loaded from: classes5.dex */
 public final class ObservableReduceSeedSingle<T, R> extends Single<R> {
     final BiFunction<R, ? super T, R> reducer;
     final R seed;
@@ -22,26 +21,24 @@ public final class ObservableReduceSeedSingle<T, R> extends Single<R> {
         this.reducer = biFunction;
     }
 
-    @Override // io.reactivex.Single
+    @Override
     protected void subscribeActual(SingleObserver<? super R> singleObserver) {
         this.source.subscribe(new ReduceSeedObserver(singleObserver, this.reducer, this.seed));
     }
 
-    /* loaded from: classes5.dex */
     static final class ReduceSeedObserver<T, R> implements Observer<T>, Disposable {
         final SingleObserver<? super R> downstream;
         final BiFunction<R, ? super T, R> reducer;
         Disposable upstream;
         R value;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public ReduceSeedObserver(SingleObserver<? super R> singleObserver, BiFunction<R, ? super T, R> biFunction, R r) {
+        ReduceSeedObserver(SingleObserver<? super R> singleObserver, BiFunction<R, ? super T, R> biFunction, R r) {
             this.downstream = singleObserver;
             this.value = r;
             this.reducer = biFunction;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -49,7 +46,7 @@ public final class ObservableReduceSeedSingle<T, R> extends Single<R> {
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             R r = this.value;
             if (r != null) {
@@ -63,7 +60,7 @@ public final class ObservableReduceSeedSingle<T, R> extends Single<R> {
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             if (this.value != null) {
                 this.value = null;
@@ -73,7 +70,7 @@ public final class ObservableReduceSeedSingle<T, R> extends Single<R> {
             RxJavaPlugins.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             R r = this.value;
             if (r != null) {
@@ -82,12 +79,12 @@ public final class ObservableReduceSeedSingle<T, R> extends Single<R> {
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.upstream.dispose();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.upstream.isDisposed();
         }

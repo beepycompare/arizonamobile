@@ -5,9 +5,7 @@ import android.graphics.Matrix;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes3.dex */
-public class GhostViewPort extends ViewGroup implements GhostView {
+class GhostViewPort extends ViewGroup implements GhostView {
     private Matrix mMatrix;
     private final ViewTreeObserver.OnPreDrawListener mOnPreDrawListener;
     int mReferences;
@@ -15,14 +13,14 @@ public class GhostViewPort extends ViewGroup implements GhostView {
     View mStartView;
     final View mView;
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
     }
 
     GhostViewPort(View view) {
         super(view.getContext());
-        this.mOnPreDrawListener = new ViewTreeObserver.OnPreDrawListener() { // from class: androidx.transition.GhostViewPort.1
-            @Override // android.view.ViewTreeObserver.OnPreDrawListener
+        this.mOnPreDrawListener = new ViewTreeObserver.OnPreDrawListener() {
+            @Override
             public boolean onPreDraw() {
                 GhostViewPort.this.postInvalidateOnAnimation();
                 if (GhostViewPort.this.mStartParent == null || GhostViewPort.this.mStartView == null) {
@@ -41,7 +39,7 @@ public class GhostViewPort extends ViewGroup implements GhostView {
         setLayerType(2, null);
     }
 
-    @Override // android.view.View, androidx.transition.GhostView
+    @Override
     public void setVisibility(int i) {
         super.setVisibility(i);
         if (getGhostView(this.mView) == this) {
@@ -53,13 +51,13 @@ public class GhostViewPort extends ViewGroup implements GhostView {
         this.mMatrix = matrix;
     }
 
-    @Override // androidx.transition.GhostView
+    @Override
     public void reserveEndViewTransition(ViewGroup viewGroup, View view) {
         this.mStartParent = viewGroup;
         this.mStartView = view;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
         setGhostView(this.mView, this);
@@ -70,7 +68,7 @@ public class GhostViewPort extends ViewGroup implements GhostView {
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void onDetachedFromWindow() {
         this.mView.getViewTreeObserver().removeOnPreDrawListener(this.mOnPreDrawListener);
         ViewUtils.setTransitionVisibility(this.mView, 0);
@@ -81,7 +79,7 @@ public class GhostViewPort extends ViewGroup implements GhostView {
         super.onDetachedFromWindow();
     }
 
-    @Override // android.view.View
+    @Override
     protected void onDraw(Canvas canvas) {
         CanvasUtils.enableZ(canvas, true);
         canvas.setMatrix(this.mMatrix);
@@ -112,8 +110,7 @@ public class GhostViewPort extends ViewGroup implements GhostView {
         ViewUtils.transformMatrixToLocal(viewGroup, matrix);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static GhostViewPort addGhost(View view, ViewGroup viewGroup, Matrix matrix) {
+    static GhostViewPort addGhost(View view, ViewGroup viewGroup, Matrix matrix) {
         int i;
         GhostViewHolder ghostViewHolder;
         if (!(view.getParent() instanceof ViewGroup)) {
@@ -151,8 +148,7 @@ public class GhostViewPort extends ViewGroup implements GhostView {
         return ghostView;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void removeGhost(View view) {
+    static void removeGhost(View view) {
         GhostViewPort ghostView = getGhostView(view);
         if (ghostView != null) {
             int i = ghostView.mReferences - 1;

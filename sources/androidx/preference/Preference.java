@@ -17,18 +17,14 @@ import android.view.ContextMenu;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageView;
-import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.content.res.AppCompatResources;
 import androidx.core.content.res.TypedArrayUtils;
-import androidx.core.view.ViewCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.preference.PreferenceManager;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
-/* loaded from: classes3.dex */
 public class Preference implements Comparable<Preference> {
     private static final String CLIPBOARD_ID = "Preference";
     public static final int DEFAULT_ORDER = Integer.MAX_VALUE;
@@ -76,9 +72,7 @@ public class Preference implements Comparable<Preference> {
     private boolean mWasDetached;
     private int mWidgetLayoutResId;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes3.dex */
-    public interface OnPreferenceChangeInternalListener {
+    interface OnPreferenceChangeInternalListener {
         void onPreferenceChange(Preference preference);
 
         void onPreferenceHierarchyChange(Preference preference);
@@ -86,23 +80,19 @@ public class Preference implements Comparable<Preference> {
         void onPreferenceVisibilityChange(Preference preference);
     }
 
-    /* loaded from: classes3.dex */
     public interface OnPreferenceChangeListener {
         boolean onPreferenceChange(Preference preference, Object obj);
     }
 
-    /* loaded from: classes3.dex */
     public interface OnPreferenceClickListener {
         boolean onPreferenceClick(Preference preference);
     }
 
-    /* loaded from: classes3.dex */
     public interface SummaryProvider<T extends Preference> {
         CharSequence provideSummary(T t);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void onClick() {
+    protected void onClick() {
     }
 
     protected Object onGetDefaultValue(TypedArray typedArray, int i) {
@@ -130,8 +120,8 @@ public class Preference implements Comparable<Preference> {
         this.mSingleLineTitle = true;
         this.mShouldDisableView = true;
         this.mLayoutResId = R.layout.preference;
-        this.mClickListener = new View.OnClickListener() { // from class: androidx.preference.Preference.1
-            @Override // android.view.View.OnClickListener
+        this.mClickListener = new View.OnClickListener() {
+            @Override
             public void onClick(View view) {
                 Preference.this.performClick(view);
             }
@@ -240,128 +230,16 @@ public class Preference implements Comparable<Preference> {
         return this.mWidgetLayoutResId;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:11:0x0043  */
-    /* JADX WARN: Removed duplicated region for block: B:25:0x0081  */
-    /* JADX WARN: Removed duplicated region for block: B:45:0x00b6  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x00bf  */
-    /* JADX WARN: Removed duplicated region for block: B:56:0x00d3  */
-    /* JADX WARN: Removed duplicated region for block: B:57:0x00db  */
-    /* JADX WARN: Removed duplicated region for block: B:64:0x0106  */
-    /* JADX WARN: Removed duplicated region for block: B:65:0x0109  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public void onBindViewHolder(PreferenceViewHolder preferenceViewHolder) {
-        Integer num;
-        TextView textView;
-        ImageView imageView;
-        View findViewById;
-        boolean isCopyingEnabled;
-        View view = preferenceViewHolder.itemView;
-        view.setOnClickListener(this.mClickListener);
-        view.setId(this.mViewId);
-        TextView textView2 = (TextView) preferenceViewHolder.findViewById(16908304);
-        if (textView2 != null) {
-            CharSequence summary = getSummary();
-            if (!TextUtils.isEmpty(summary)) {
-                textView2.setText(summary);
-                textView2.setVisibility(0);
-                num = Integer.valueOf(textView2.getCurrentTextColor());
-                textView = (TextView) preferenceViewHolder.findViewById(16908310);
-                if (textView != null) {
-                    CharSequence title = getTitle();
-                    if (!TextUtils.isEmpty(title)) {
-                        textView.setText(title);
-                        textView.setVisibility(0);
-                        if (this.mHasSingleLineTitleAttr) {
-                            textView.setSingleLine(this.mSingleLineTitle);
-                        }
-                        if (!isSelectable() && isEnabled() && num != null) {
-                            textView.setTextColor(num.intValue());
-                        }
-                    } else {
-                        textView.setVisibility(8);
-                    }
-                }
-                imageView = (ImageView) preferenceViewHolder.findViewById(16908294);
-                if (imageView != null) {
-                    int i = this.mIconResId;
-                    if (i != 0 || this.mIcon != null) {
-                        if (this.mIcon == null) {
-                            this.mIcon = AppCompatResources.getDrawable(this.mContext, i);
-                        }
-                        Drawable drawable = this.mIcon;
-                        if (drawable != null) {
-                            imageView.setImageDrawable(drawable);
-                        }
-                    }
-                    if (this.mIcon != null) {
-                        imageView.setVisibility(0);
-                    } else {
-                        imageView.setVisibility(this.mIconSpaceReserved ? 4 : 8);
-                    }
-                }
-                findViewById = preferenceViewHolder.findViewById(R.id.icon_frame);
-                if (findViewById == null) {
-                    findViewById = preferenceViewHolder.findViewById(AndroidResources.ANDROID_R_ICON_FRAME);
-                }
-                if (findViewById != null) {
-                    if (this.mIcon != null) {
-                        findViewById.setVisibility(0);
-                    } else {
-                        findViewById.setVisibility(this.mIconSpaceReserved ? 4 : 8);
-                    }
-                }
-                if (!this.mShouldDisableView) {
-                    setEnabledStateOnViews(view, isEnabled());
-                } else {
-                    setEnabledStateOnViews(view, true);
-                }
-                boolean isSelectable = isSelectable();
-                view.setFocusable(isSelectable);
-                view.setClickable(isSelectable);
-                preferenceViewHolder.setDividerAllowedAbove(this.mAllowDividerAbove);
-                preferenceViewHolder.setDividerAllowedBelow(this.mAllowDividerBelow);
-                isCopyingEnabled = isCopyingEnabled();
-                if (isCopyingEnabled && this.mOnCopyListener == null) {
-                    this.mOnCopyListener = new OnPreferenceCopyListener(this);
-                }
-                view.setOnCreateContextMenuListener(!isCopyingEnabled ? this.mOnCopyListener : null);
-                view.setLongClickable(isCopyingEnabled);
-                if (isCopyingEnabled || isSelectable) {
-                }
-                ViewCompat.setBackground(view, null);
-                return;
-            }
-            textView2.setVisibility(8);
-        }
-        num = null;
-        textView = (TextView) preferenceViewHolder.findViewById(16908310);
-        if (textView != null) {
-        }
-        imageView = (ImageView) preferenceViewHolder.findViewById(16908294);
-        if (imageView != null) {
-        }
-        findViewById = preferenceViewHolder.findViewById(R.id.icon_frame);
-        if (findViewById == null) {
-        }
-        if (findViewById != null) {
-        }
-        if (!this.mShouldDisableView) {
-        }
-        boolean isSelectable2 = isSelectable();
-        view.setFocusable(isSelectable2);
-        view.setClickable(isSelectable2);
-        preferenceViewHolder.setDividerAllowedAbove(this.mAllowDividerAbove);
-        preferenceViewHolder.setDividerAllowedBelow(this.mAllowDividerBelow);
-        isCopyingEnabled = isCopyingEnabled();
-        if (isCopyingEnabled) {
-            this.mOnCopyListener = new OnPreferenceCopyListener(this);
-        }
-        view.setOnCreateContextMenuListener(!isCopyingEnabled ? this.mOnCopyListener : null);
-        view.setLongClickable(isCopyingEnabled);
-        if (isCopyingEnabled) {
-        }
+    public void onBindViewHolder(androidx.preference.PreferenceViewHolder r9) {
+        /*
+            Method dump skipped, instructions count: 280
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.preference.Preference.onBindViewHolder(androidx.preference.PreferenceViewHolder):void");
     }
 
     private void setEnabledStateOnViews(View view, boolean z) {
@@ -510,8 +388,7 @@ public class Preference implements Comparable<Preference> {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public long getId() {
+    long getId() {
         return this.mId;
     }
 
@@ -611,8 +488,7 @@ public class Preference implements Comparable<Preference> {
         return this.mOnClickListener;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void performClick(View view) {
+    protected void performClick(View view) {
         performClick();
     }
 
@@ -641,7 +517,7 @@ public class Preference implements Comparable<Preference> {
         return this.mPreferenceManager.getSharedPreferences();
     }
 
-    @Override // java.lang.Comparable
+    @Override
     public int compareTo(Preference preference) {
         int i = this.mOrder;
         int i2 = preference.mOrder;
@@ -662,21 +538,18 @@ public class Preference implements Comparable<Preference> {
         return charSequence.toString().compareToIgnoreCase(preference.mTitle.toString());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void setOnPreferenceChangeInternalListener(OnPreferenceChangeInternalListener onPreferenceChangeInternalListener) {
+    final void setOnPreferenceChangeInternalListener(OnPreferenceChangeInternalListener onPreferenceChangeInternalListener) {
         this.mListener = onPreferenceChangeInternalListener;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void notifyChanged() {
+    protected void notifyChanged() {
         OnPreferenceChangeInternalListener onPreferenceChangeInternalListener = this.mListener;
         if (onPreferenceChangeInternalListener != null) {
             onPreferenceChangeInternalListener.onPreferenceChange(this);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void notifyHierarchyChanged() {
+    protected void notifyHierarchyChanged() {
         OnPreferenceChangeInternalListener onPreferenceChangeInternalListener = this.mListener;
         if (onPreferenceChangeInternalListener != null) {
             onPreferenceChangeInternalListener.onPreferenceHierarchyChange(this);
@@ -687,8 +560,7 @@ public class Preference implements Comparable<Preference> {
         return this.mPreferenceManager;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void onAttachedToHierarchy(PreferenceManager preferenceManager) {
+    protected void onAttachedToHierarchy(PreferenceManager preferenceManager) {
         this.mPreferenceManager = preferenceManager;
         if (!this.mHasId) {
             this.mId = preferenceManager.getNextId();
@@ -696,8 +568,7 @@ public class Preference implements Comparable<Preference> {
         dispatchSetInitialValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void onAttachedToHierarchy(PreferenceManager preferenceManager, long j) {
+    protected void onAttachedToHierarchy(PreferenceManager preferenceManager, long j) {
         this.mId = j;
         this.mHasId = true;
         try {
@@ -707,8 +578,7 @@ public class Preference implements Comparable<Preference> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void assignParent(PreferenceGroup preferenceGroup) {
+    void assignParent(PreferenceGroup preferenceGroup) {
         if (preferenceGroup != null && this.mParentGroup != null) {
             throw new IllegalStateException("This preference already has a parent. You must remove the existing parent before assigning a new one.");
         }
@@ -724,13 +594,11 @@ public class Preference implements Comparable<Preference> {
         this.mWasDetached = true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final boolean wasDetached() {
+    final boolean wasDetached() {
         return this.mWasDetached;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void clearWasDetached() {
+    final void clearWasDetached() {
         this.mWasDetached = false;
     }
 
@@ -823,8 +691,7 @@ public class Preference implements Comparable<Preference> {
         return this.mParentGroup;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void onPrepareForRemoval() {
+    protected void onPrepareForRemoval() {
         unregisterDependency();
     }
 
@@ -856,8 +723,7 @@ public class Preference implements Comparable<Preference> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public boolean persistString(String str) {
+    protected boolean persistString(String str) {
         if (shouldPersist()) {
             if (TextUtils.equals(str, getPersistedString(null))) {
                 return true;
@@ -875,8 +741,7 @@ public class Preference implements Comparable<Preference> {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public String getPersistedString(String str) {
+    protected String getPersistedString(String str) {
         if (shouldPersist()) {
             PreferenceDataStore preferenceDataStore = getPreferenceDataStore();
             if (preferenceDataStore != null) {
@@ -916,8 +781,7 @@ public class Preference implements Comparable<Preference> {
         return set;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public boolean persistInt(int i) {
+    protected boolean persistInt(int i) {
         if (shouldPersist()) {
             if (i == getPersistedInt(~i)) {
                 return true;
@@ -935,8 +799,7 @@ public class Preference implements Comparable<Preference> {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public int getPersistedInt(int i) {
+    protected int getPersistedInt(int i) {
         if (shouldPersist()) {
             PreferenceDataStore preferenceDataStore = getPreferenceDataStore();
             if (preferenceDataStore != null) {
@@ -1005,8 +868,7 @@ public class Preference implements Comparable<Preference> {
         return j;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public boolean persistBoolean(boolean z) {
+    protected boolean persistBoolean(boolean z) {
         if (shouldPersist()) {
             if (z == getPersistedBoolean(!z)) {
                 return true;
@@ -1024,8 +886,7 @@ public class Preference implements Comparable<Preference> {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public boolean getPersistedBoolean(boolean z) {
+    protected boolean getPersistedBoolean(boolean z) {
         if (shouldPersist()) {
             PreferenceDataStore preferenceDataStore = getPreferenceDataStore();
             if (preferenceDataStore != null) {
@@ -1060,8 +921,7 @@ public class Preference implements Comparable<Preference> {
         dispatchSaveInstanceState(bundle);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void dispatchSaveInstanceState(Bundle bundle) {
+    void dispatchSaveInstanceState(Bundle bundle) {
         if (hasKey()) {
             this.mBaseMethodCalled = false;
             Parcelable onSaveInstanceState = onSaveInstanceState();
@@ -1074,8 +934,7 @@ public class Preference implements Comparable<Preference> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public Parcelable onSaveInstanceState() {
+    protected Parcelable onSaveInstanceState() {
         this.mBaseMethodCalled = true;
         return BaseSavedState.EMPTY_STATE;
     }
@@ -1084,8 +943,7 @@ public class Preference implements Comparable<Preference> {
         dispatchRestoreInstanceState(bundle);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void dispatchRestoreInstanceState(Bundle bundle) {
+    void dispatchRestoreInstanceState(Bundle bundle) {
         Parcelable parcelable;
         if (!hasKey() || (parcelable = bundle.getParcelable(this.mKey)) == null) {
             return;
@@ -1097,25 +955,21 @@ public class Preference implements Comparable<Preference> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void onRestoreInstanceState(Parcelable parcelable) {
+    protected void onRestoreInstanceState(Parcelable parcelable) {
         this.mBaseMethodCalled = true;
         if (parcelable != BaseSavedState.EMPTY_STATE && parcelable != null) {
             throw new IllegalArgumentException("Wrong state class -- expecting Preference State");
         }
     }
 
-    /* loaded from: classes3.dex */
     public static class BaseSavedState extends AbsSavedState {
-        public static final Parcelable.Creator<BaseSavedState> CREATOR = new Parcelable.Creator<BaseSavedState>() { // from class: androidx.preference.Preference.BaseSavedState.1
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.Creator
+        public static final Parcelable.Creator<BaseSavedState> CREATOR = new Parcelable.Creator<BaseSavedState>() {
+            @Override
             public BaseSavedState createFromParcel(Parcel parcel) {
                 return new BaseSavedState(parcel);
             }
 
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.Creator
+            @Override
             public BaseSavedState[] newArray(int i) {
                 return new BaseSavedState[i];
             }
@@ -1130,7 +984,6 @@ public class Preference implements Comparable<Preference> {
         }
     }
 
-    /* loaded from: classes3.dex */
     private static class OnPreferenceCopyListener implements View.OnCreateContextMenuListener, MenuItem.OnMenuItemClickListener {
         private final Preference mPreference;
 
@@ -1138,7 +991,7 @@ public class Preference implements Comparable<Preference> {
             this.mPreference = preference;
         }
 
-        @Override // android.view.View.OnCreateContextMenuListener
+        @Override
         public void onCreateContextMenu(ContextMenu contextMenu, View view, ContextMenu.ContextMenuInfo contextMenuInfo) {
             CharSequence summary = this.mPreference.getSummary();
             if (!this.mPreference.isCopyingEnabled() || TextUtils.isEmpty(summary)) {
@@ -1148,7 +1001,7 @@ public class Preference implements Comparable<Preference> {
             contextMenu.add(0, 0, 0, R.string.copy).setOnMenuItemClickListener(this);
         }
 
-        @Override // android.view.MenuItem.OnMenuItemClickListener
+        @Override
         public boolean onMenuItemClick(MenuItem menuItem) {
             CharSequence summary = this.mPreference.getSummary();
             ((ClipboardManager) this.mPreference.getContext().getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText(Preference.CLIPBOARD_ID, summary));

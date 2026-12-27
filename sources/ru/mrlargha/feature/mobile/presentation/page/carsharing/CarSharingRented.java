@@ -22,9 +22,7 @@ import ru.mrlargha.feature.mobile.domain.enums.MobilePhonePage;
 import ru.mrlargha.feature.mobile.domain.obj.MobilePhoneRentInfo;
 import ru.mrlargha.feature.mobile.presentation.HistoryManager;
 import ru.mrlargha.feature.mobile.presentation.MobileController;
-/* compiled from: CarSharingRented.kt */
 @Metadata(d1 = {"\u0000@\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u000e\u0010\u0012\u001a\u00020\u00132\u0006\u0010\u0014\u001a\u00020\u0015J\b\u0010\u0016\u001a\u00020\u0013H\u0016J\b\u0010\u0017\u001a\u00020\u0013H\u0016R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u0011\u0010\f\u001a\u00020\r¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000fR\u000e\u0010\u0010\u001a\u00020\u0011X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0018"}, d2 = {"Lru/mrlargha/feature/mobile/presentation/page/carsharing/CarSharingRented;", "Lru/mrlargha/feature/mobile/presentation/MobileController;", "<init>", "()V", "mobilePhone", "Lru/mrlargha/arizonaui/mobile/presentation/MobilePhone;", "context", "Landroid/app/Activity;", "phoneBinding", "Lru/mrlargha/feature/mobile/databinding/MobilePhoneBinding;", "sendFrontedMessage", "Lru/mrlargha/commonui/core/IBackendNotifier;", "carRented", "Landroidx/constraintlayout/widget/ConstraintLayout;", "getCarRented", "()Landroidx/constraintlayout/widget/ConstraintLayout;", "carRentedBinding", "Lru/mrlargha/feature/mobile/databinding/MobilePhoneArizonamobilCarRentedPageBinding;", "setRentInfo", "", "rentInfo", "Lru/mrlargha/feature/mobile/domain/obj/MobilePhoneRentInfo;", "renderPage", "removePage", "mobile"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class CarSharingRented implements MobileController {
     private final ConstraintLayout carRented;
     private final MobilePhoneArizonamobilCarRentedPageBinding carRentedBinding;
@@ -67,8 +65,8 @@ public final class CarSharingRented implements MobileController {
         constraintSet.connect(bind.mpArizonamobilCarRentedPage.getId(), 2, binding.phoneCaseContainer.getId(), 2);
         constraintSet.connect(bind.mpArizonamobilCarRentedPage.getId(), 3, binding.phoneTopBarContainer.getId(), 4);
         constraintSet.applyTo(binding.phoneCaseContainer);
-        bind.mpArizonamobileHeaderBack.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.feature.mobile.presentation.page.carsharing.CarSharingRented$$ExternalSyntheticLambda0
-            @Override // android.view.View.OnClickListener
+        bind.mpArizonamobileHeaderBack.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 HistoryManager.Companion.previousPage();
             }
@@ -86,12 +84,12 @@ public final class CarSharingRented implements MobileController {
         this.carRentedBinding.mpArizonamobileDateTill.setText(rentInfo.getUnixTime());
     }
 
-    @Override // ru.mrlargha.feature.mobile.presentation.MobileController
+    @Override
     public void renderPage() {
         throw new NotImplementedError("An operation is not implemented: Not yet implemented");
     }
 
-    @Override // ru.mrlargha.feature.mobile.presentation.MobileController
+    @Override
     public void removePage() {
         HistoryManager.Companion.clearThisPage(MobilePhonePage.ARIZONAMOBIL_RENTED.getId());
         this.carRented.removeAllViews();

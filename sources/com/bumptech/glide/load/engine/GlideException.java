@@ -9,7 +9,6 @@ import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-/* loaded from: classes4.dex */
 public final class GlideException extends Exception {
     private static final StackTraceElement[] EMPTY_ELEMENTS = new StackTraceElement[0];
     private static final long serialVersionUID = 1;
@@ -20,7 +19,7 @@ public final class GlideException extends Exception {
     private Exception exception;
     private Key key;
 
-    @Override // java.lang.Throwable
+    @Override
     public Throwable fillInStackTrace() {
         return this;
     }
@@ -39,13 +38,11 @@ public final class GlideException extends Exception {
         this.causes = list;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setLoggingDetails(Key key, DataSource dataSource) {
+    void setLoggingDetails(Key key, DataSource dataSource) {
         setLoggingDetails(key, dataSource, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setLoggingDetails(Key key, DataSource dataSource, Class<?> cls) {
+    void setLoggingDetails(Key key, DataSource dataSource, Class<?> cls) {
         this.key = key;
         this.dataSource = dataSource;
         this.dataClass = cls;
@@ -90,17 +87,17 @@ public final class GlideException extends Exception {
         }
     }
 
-    @Override // java.lang.Throwable
+    @Override
     public void printStackTrace() {
         printStackTrace(System.err);
     }
 
-    @Override // java.lang.Throwable
+    @Override
     public void printStackTrace(PrintStream printStream) {
         printStackTrace((Appendable) printStream);
     }
 
-    @Override // java.lang.Throwable
+    @Override
     public void printStackTrace(PrintWriter printWriter) {
         printStackTrace((Appendable) printWriter);
     }
@@ -110,7 +107,7 @@ public final class GlideException extends Exception {
         appendCauses(getCauses(), new IndentedAppendable(appendable));
     }
 
-    @Override // java.lang.Throwable
+    @Override
     public String getMessage() {
         StringBuilder append = new StringBuilder(71).append(this.detailMessage).append(this.dataClass != null ? ", " + this.dataClass : "").append(this.dataSource != null ? ", " + this.dataSource : "").append(this.key != null ? ", " + this.key : "");
         List<Throwable> rootCauses = getRootCauses();
@@ -161,9 +158,7 @@ public final class GlideException extends Exception {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class IndentedAppendable implements Appendable {
+    private static final class IndentedAppendable implements Appendable {
         private static final String EMPTY_SEQUENCE = "";
         private static final String INDENT = "  ";
         private final Appendable appendable;
@@ -173,7 +168,7 @@ public final class GlideException extends Exception {
             this.appendable = appendable;
         }
 
-        @Override // java.lang.Appendable
+        @Override
         public Appendable append(char c) throws IOException {
             if (this.printedNewLine) {
                 this.printedNewLine = false;
@@ -184,13 +179,13 @@ public final class GlideException extends Exception {
             return this;
         }
 
-        @Override // java.lang.Appendable
+        @Override
         public Appendable append(CharSequence charSequence) throws IOException {
             CharSequence safeSequence = safeSequence(charSequence);
             return append(safeSequence, 0, safeSequence.length());
         }
 
-        @Override // java.lang.Appendable
+        @Override
         public Appendable append(CharSequence charSequence, int i, int i2) throws IOException {
             CharSequence safeSequence = safeSequence(charSequence);
             boolean z = false;

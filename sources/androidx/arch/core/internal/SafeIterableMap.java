@@ -3,14 +3,12 @@ package androidx.arch.core.internal;
 import java.util.Iterator;
 import java.util.Map;
 import java.util.WeakHashMap;
-/* loaded from: classes.dex */
 public class SafeIterableMap<K, V> implements Iterable<Map.Entry<K, V>> {
     private Entry<K, V> mEnd;
     private final WeakHashMap<SupportRemove<K, V>, Boolean> mIterators = new WeakHashMap<>();
     private int mSize = 0;
     Entry<K, V> mStart;
 
-    /* loaded from: classes.dex */
     public static abstract class SupportRemove<K, V> {
         abstract void supportRemove(Entry<K, V> entry);
     }
@@ -32,8 +30,7 @@ public class SafeIterableMap<K, V> implements Iterable<Map.Entry<K, V>> {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Entry<K, V> put(K k, V v) {
+    Entry<K, V> put(K k, V v) {
         Entry<K, V> entry = new Entry<>(k, v);
         this.mSize++;
         Entry<K, V> entry2 = this.mEnd;
@@ -78,7 +75,7 @@ public class SafeIterableMap<K, V> implements Iterable<Map.Entry<K, V>> {
         return this.mSize;
     }
 
-    @Override // java.lang.Iterable
+    @Override
     public Iterator<Map.Entry<K, V>> iterator() {
         AscendingIterator ascendingIterator = new AscendingIterator(this.mStart, this.mEnd);
         this.mIterators.put(ascendingIterator, false);
@@ -150,7 +147,6 @@ public class SafeIterableMap<K, V> implements Iterable<Map.Entry<K, V>> {
         return sb.toString();
     }
 
-    /* loaded from: classes.dex */
     private static abstract class ListIterator<K, V> extends SupportRemove<K, V> implements Iterator<Map.Entry<K, V>> {
         Entry<K, V> mExpectedEnd;
         Entry<K, V> mNext;
@@ -164,12 +160,12 @@ public class SafeIterableMap<K, V> implements Iterable<Map.Entry<K, V>> {
             this.mNext = entry;
         }
 
-        @Override // java.util.Iterator
+        @Override
         public boolean hasNext() {
             return this.mNext != null;
         }
 
-        @Override // androidx.arch.core.internal.SafeIterableMap.SupportRemove
+        @Override
         public void supportRemove(Entry<K, V> entry) {
             if (this.mExpectedEnd == entry && entry == this.mNext) {
                 this.mNext = null;
@@ -193,7 +189,7 @@ public class SafeIterableMap<K, V> implements Iterable<Map.Entry<K, V>> {
             return forward(entry);
         }
 
-        @Override // java.util.Iterator
+        @Override
         public Map.Entry<K, V> next() {
             Entry<K, V> entry = this.mNext;
             this.mNext = nextNode();
@@ -201,42 +197,38 @@ public class SafeIterableMap<K, V> implements Iterable<Map.Entry<K, V>> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes.dex */
-    public static class AscendingIterator<K, V> extends ListIterator<K, V> {
+    static class AscendingIterator<K, V> extends ListIterator<K, V> {
         AscendingIterator(Entry<K, V> entry, Entry<K, V> entry2) {
             super(entry, entry2);
         }
 
-        @Override // androidx.arch.core.internal.SafeIterableMap.ListIterator
+        @Override
         Entry<K, V> forward(Entry<K, V> entry) {
             return entry.mNext;
         }
 
-        @Override // androidx.arch.core.internal.SafeIterableMap.ListIterator
+        @Override
         Entry<K, V> backward(Entry<K, V> entry) {
             return entry.mPrevious;
         }
     }
 
-    /* loaded from: classes.dex */
     private static class DescendingIterator<K, V> extends ListIterator<K, V> {
         DescendingIterator(Entry<K, V> entry, Entry<K, V> entry2) {
             super(entry, entry2);
         }
 
-        @Override // androidx.arch.core.internal.SafeIterableMap.ListIterator
+        @Override
         Entry<K, V> forward(Entry<K, V> entry) {
             return entry.mPrevious;
         }
 
-        @Override // androidx.arch.core.internal.SafeIterableMap.ListIterator
+        @Override
         Entry<K, V> backward(Entry<K, V> entry) {
             return entry.mNext;
         }
     }
 
-    /* loaded from: classes.dex */
     public class IteratorWithAdditions extends SupportRemove<K, V> implements Iterator<Map.Entry<K, V>> {
         private boolean mBeforeStart = true;
         private Entry<K, V> mCurrent;
@@ -244,7 +236,7 @@ public class SafeIterableMap<K, V> implements Iterable<Map.Entry<K, V>> {
         IteratorWithAdditions() {
         }
 
-        @Override // androidx.arch.core.internal.SafeIterableMap.SupportRemove
+        @Override
         void supportRemove(Entry<K, V> entry) {
             Entry<K, V> entry2 = this.mCurrent;
             if (entry == entry2) {
@@ -254,7 +246,7 @@ public class SafeIterableMap<K, V> implements Iterable<Map.Entry<K, V>> {
             }
         }
 
-        @Override // java.util.Iterator
+        @Override
         public boolean hasNext() {
             if (this.mBeforeStart) {
                 return SafeIterableMap.this.mStart != null;
@@ -263,7 +255,7 @@ public class SafeIterableMap<K, V> implements Iterable<Map.Entry<K, V>> {
             return (entry == null || entry.mNext == null) ? false : true;
         }
 
-        @Override // java.util.Iterator
+        @Override
         public Map.Entry<K, V> next() {
             if (this.mBeforeStart) {
                 this.mBeforeStart = false;
@@ -276,9 +268,7 @@ public class SafeIterableMap<K, V> implements Iterable<Map.Entry<K, V>> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes.dex */
-    public static class Entry<K, V> implements Map.Entry<K, V> {
+    static class Entry<K, V> implements Map.Entry<K, V> {
         final K mKey;
         Entry<K, V> mNext;
         Entry<K, V> mPrevious;
@@ -289,17 +279,17 @@ public class SafeIterableMap<K, V> implements Iterable<Map.Entry<K, V>> {
             this.mValue = v;
         }
 
-        @Override // java.util.Map.Entry
+        @Override
         public K getKey() {
             return this.mKey;
         }
 
-        @Override // java.util.Map.Entry
+        @Override
         public V getValue() {
             return this.mValue;
         }
 
-        @Override // java.util.Map.Entry
+        @Override
         public V setValue(V v) {
             throw new UnsupportedOperationException("An entry modification is not supported");
         }
@@ -308,7 +298,7 @@ public class SafeIterableMap<K, V> implements Iterable<Map.Entry<K, V>> {
             return this.mKey + "=" + this.mValue;
         }
 
-        @Override // java.util.Map.Entry
+        @Override
         public boolean equals(Object obj) {
             if (obj == this) {
                 return true;
@@ -320,7 +310,7 @@ public class SafeIterableMap<K, V> implements Iterable<Map.Entry<K, V>> {
             return false;
         }
 
-        @Override // java.util.Map.Entry
+        @Override
         public int hashCode() {
             return this.mValue.hashCode() ^ this.mKey.hashCode();
         }

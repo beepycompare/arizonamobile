@@ -7,7 +7,6 @@ import java.io.InputStream;
 import java.nio.ByteBuffer;
 import java.util.Collections;
 import java.util.List;
-/* loaded from: classes2.dex */
 public final class FieldMask extends GeneratedMessageLite<FieldMask, Builder> implements FieldMaskOrBuilder {
     private static final FieldMask DEFAULT_INSTANCE;
     private static volatile Parser<FieldMask> PARSER = null;
@@ -17,22 +16,22 @@ public final class FieldMask extends GeneratedMessageLite<FieldMask, Builder> im
     private FieldMask() {
     }
 
-    @Override // androidx.datastore.preferences.protobuf.FieldMaskOrBuilder
+    @Override
     public List<String> getPathsList() {
         return this.paths_;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.FieldMaskOrBuilder
+    @Override
     public int getPathsCount() {
         return this.paths_.size();
     }
 
-    @Override // androidx.datastore.preferences.protobuf.FieldMaskOrBuilder
+    @Override
     public String getPaths(int index) {
         return this.paths_.get(index);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.FieldMaskOrBuilder
+    @Override
     public ByteString getPathsBytes(int index) {
         return ByteString.copyFromUtf8(this.paths_.get(index));
     }
@@ -45,32 +44,27 @@ public final class FieldMask extends GeneratedMessageLite<FieldMask, Builder> im
         this.paths_ = GeneratedMessageLite.mutableCopy(protobufList);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setPaths(int index, String value) {
         value.getClass();
         ensurePathsIsMutable();
         this.paths_.set(index, value);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void addPaths(String value) {
         value.getClass();
         ensurePathsIsMutable();
         this.paths_.add(value);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void addAllPaths(Iterable<String> values) {
         ensurePathsIsMutable();
         AbstractMessageLite.addAll(values, this.paths_);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void clearPaths() {
         this.paths_ = GeneratedMessageLite.emptyProtobufList();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void addPathsBytes(ByteString value) {
         checkByteStringIsUtf8(value);
         ensurePathsIsMutable();
@@ -133,9 +127,8 @@ public final class FieldMask extends GeneratedMessageLite<FieldMask, Builder> im
         return DEFAULT_INSTANCE.createBuilder(prototype);
     }
 
-    /* loaded from: classes2.dex */
     public static final class Builder extends GeneratedMessageLite.Builder<FieldMask, Builder> implements FieldMaskOrBuilder {
-        /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
+        Builder(AnonymousClass1 anonymousClass1) {
             this();
         }
 
@@ -143,22 +136,22 @@ public final class FieldMask extends GeneratedMessageLite<FieldMask, Builder> im
             super(FieldMask.DEFAULT_INSTANCE);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.FieldMaskOrBuilder
+        @Override
         public List<String> getPathsList() {
             return Collections.unmodifiableList(((FieldMask) this.instance).getPathsList());
         }
 
-        @Override // androidx.datastore.preferences.protobuf.FieldMaskOrBuilder
+        @Override
         public int getPathsCount() {
             return ((FieldMask) this.instance).getPathsCount();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.FieldMaskOrBuilder
+        @Override
         public String getPaths(int index) {
             return ((FieldMask) this.instance).getPaths(index);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.FieldMaskOrBuilder
+        @Override
         public ByteString getPathsBytes(int index) {
             return ((FieldMask) this.instance).getPathsBytes(index);
         }
@@ -194,10 +187,8 @@ public final class FieldMask extends GeneratedMessageLite<FieldMask, Builder> im
         }
     }
 
-    /* renamed from: androidx.datastore.preferences.protobuf.FieldMask$1  reason: invalid class name */
-    /* loaded from: classes2.dex */
-    static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke;
 
         static {
             int[] iArr = new int[GeneratedMessageLite.MethodToInvoke.values().length];
@@ -233,7 +224,7 @@ public final class FieldMask extends GeneratedMessageLite<FieldMask, Builder> im
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite
+    @Override
     protected final Object dynamicMethod(GeneratedMessageLite.MethodToInvoke method, Object arg0, Object arg1) {
         Parser parser;
         switch (AnonymousClass1.$SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[method.ordinal()]) {

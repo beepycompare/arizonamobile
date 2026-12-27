@@ -56,7 +56,6 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.List;
-/* loaded from: classes4.dex */
 public abstract class BaseTransientBottomBar<B extends BaseTransientBottomBar<B>> {
     public static final int ANIMATION_MODE_FADE = 1;
     public static final int ANIMATION_MODE_SLIDE = 0;
@@ -101,8 +100,8 @@ public abstract class BaseTransientBottomBar<B extends BaseTransientBottomBar<B>
     private static final TimeInterpolator DEFAULT_ANIMATION_SCALE_INTERPOLATOR = AnimationUtils.LINEAR_OUT_SLOW_IN_INTERPOLATOR;
     private static final int[] SNACKBAR_STYLE_ATTR = {R.attr.snackbarStyle};
     private static final String TAG = "BaseTransientBottomBar";
-    static final Handler handler = new Handler(Looper.getMainLooper(), new Handler.Callback() { // from class: com.google.android.material.snackbar.BaseTransientBottomBar.1
-        @Override // android.os.Handler.Callback
+    static final Handler handler = new Handler(Looper.getMainLooper(), new Handler.Callback() {
+        @Override
         public boolean handleMessage(Message message) {
             int i = message.what;
             if (i == 0) {
@@ -118,11 +117,9 @@ public abstract class BaseTransientBottomBar<B extends BaseTransientBottomBar<B>
     });
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes4.dex */
     public @interface AnimationMode {
     }
 
-    /* loaded from: classes4.dex */
     public static abstract class BaseCallback<B> {
         public static final int DISMISS_EVENT_ACTION = 1;
         public static final int DISMISS_EVENT_CONSECUTIVE = 4;
@@ -131,7 +128,6 @@ public abstract class BaseTransientBottomBar<B extends BaseTransientBottomBar<B>
         public static final int DISMISS_EVENT_TIMEOUT = 2;
 
         @Retention(RetentionPolicy.SOURCE)
-        /* loaded from: classes4.dex */
         public @interface DismissEvent {
         }
 
@@ -143,12 +139,10 @@ public abstract class BaseTransientBottomBar<B extends BaseTransientBottomBar<B>
     }
 
     @Deprecated
-    /* loaded from: classes4.dex */
     public interface ContentViewCallback extends com.google.android.material.snackbar.ContentViewCallback {
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes4.dex */
     public @interface Duration {
     }
 
@@ -156,11 +150,10 @@ public abstract class BaseTransientBottomBar<B extends BaseTransientBottomBar<B>
         this(viewGroup.getContext(), viewGroup, view, contentViewCallback);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public BaseTransientBottomBar(Context context, ViewGroup viewGroup, View view, com.google.android.material.snackbar.ContentViewCallback contentViewCallback) {
+    protected BaseTransientBottomBar(Context context, ViewGroup viewGroup, View view, com.google.android.material.snackbar.ContentViewCallback contentViewCallback) {
         this.anchorViewLayoutListenerEnabled = false;
-        this.bottomMarginGestureInsetRunnable = new Runnable() { // from class: com.google.android.material.snackbar.BaseTransientBottomBar.2
-            @Override // java.lang.Runnable
+        this.bottomMarginGestureInsetRunnable = new Runnable() {
+            @Override
             public void run() {
                 if (BaseTransientBottomBar.this.view == null || BaseTransientBottomBar.this.context == null) {
                     return;
@@ -183,13 +176,13 @@ public abstract class BaseTransientBottomBar<B extends BaseTransientBottomBar<B>
                 BaseTransientBottomBar.this.view.requestLayout();
             }
         };
-        this.managerCallback = new SnackbarManager.Callback() { // from class: com.google.android.material.snackbar.BaseTransientBottomBar.5
-            @Override // com.google.android.material.snackbar.SnackbarManager.Callback
+        this.managerCallback = new SnackbarManager.Callback() {
+            @Override
             public void show() {
                 BaseTransientBottomBar.handler.sendMessage(BaseTransientBottomBar.handler.obtainMessage(0, BaseTransientBottomBar.this));
             }
 
-            @Override // com.google.android.material.snackbar.SnackbarManager.Callback
+            @Override
             public void dismiss(int i) {
                 BaseTransientBottomBar.handler.sendMessage(BaseTransientBottomBar.handler.obtainMessage(1, i, 0, BaseTransientBottomBar.this));
             }
@@ -219,8 +212,8 @@ public abstract class BaseTransientBottomBar<B extends BaseTransientBottomBar<B>
         snackbarBaseLayout.setAccessibilityLiveRegion(1);
         snackbarBaseLayout.setImportantForAccessibility(1);
         snackbarBaseLayout.setFitsSystemWindows(true);
-        ViewCompat.setOnApplyWindowInsetsListener(snackbarBaseLayout, new OnApplyWindowInsetsListener() { // from class: com.google.android.material.snackbar.BaseTransientBottomBar.3
-            @Override // androidx.core.view.OnApplyWindowInsetsListener
+        ViewCompat.setOnApplyWindowInsetsListener(snackbarBaseLayout, new OnApplyWindowInsetsListener() {
+            @Override
             public WindowInsetsCompat onApplyWindowInsets(View view2, WindowInsetsCompat windowInsetsCompat) {
                 BaseTransientBottomBar.this.extraBottomMarginWindowInset = windowInsetsCompat.getSystemWindowInsetBottom();
                 BaseTransientBottomBar.this.extraLeftMarginWindowInset = windowInsetsCompat.getSystemWindowInsetLeft();
@@ -229,15 +222,15 @@ public abstract class BaseTransientBottomBar<B extends BaseTransientBottomBar<B>
                 return windowInsetsCompat;
             }
         });
-        ViewCompat.setAccessibilityDelegate(snackbarBaseLayout, new AccessibilityDelegateCompat() { // from class: com.google.android.material.snackbar.BaseTransientBottomBar.4
-            @Override // androidx.core.view.AccessibilityDelegateCompat
+        ViewCompat.setAccessibilityDelegate(snackbarBaseLayout, new AccessibilityDelegateCompat() {
+            @Override
             public void onInitializeAccessibilityNodeInfo(View view2, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
                 super.onInitializeAccessibilityNodeInfo(view2, accessibilityNodeInfoCompat);
                 accessibilityNodeInfoCompat.addAction(1048576);
                 accessibilityNodeInfoCompat.setDismissable(true);
             }
 
-            @Override // androidx.core.view.AccessibilityDelegateCompat
+            @Override
             public boolean performAccessibilityAction(View view2, int i, Bundle bundle) {
                 if (i == 1048576) {
                     BaseTransientBottomBar.this.dismiss();
@@ -255,7 +248,6 @@ public abstract class BaseTransientBottomBar<B extends BaseTransientBottomBar<B>
         this.animationSlideInterpolator = MotionUtils.resolveThemeInterpolator(context, R.attr.motionEasingEmphasizedInterpolator, DEFAULT_ANIMATION_SLIDE_INTERPOLATOR);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void updateMargins() {
         ViewGroup.LayoutParams layoutParams = this.view.getLayoutParams();
         if (!(layoutParams instanceof ViewGroup.MarginLayoutParams)) {
@@ -389,8 +381,7 @@ public abstract class BaseTransientBottomBar<B extends BaseTransientBottomBar<B>
         dispatchDismiss(3);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public void dispatchDismiss(int i) {
+    protected void dispatchDismiss(int i) {
         SnackbarManager.getInstance().dismiss(this.managerCallback, i);
     }
 
@@ -454,8 +445,8 @@ public abstract class BaseTransientBottomBar<B extends BaseTransientBottomBar<B>
 
     void onDetachedFromWindow() {
         if (isShownOrQueued()) {
-            handler.post(new Runnable() { // from class: com.google.android.material.snackbar.BaseTransientBottomBar.6
-                @Override // java.lang.Runnable
+            handler.post(new Runnable() {
+                @Override
                 public void run() {
                     BaseTransientBottomBar.this.onViewHidden(3);
                 }
@@ -481,7 +472,6 @@ public abstract class BaseTransientBottomBar<B extends BaseTransientBottomBar<B>
         onViewShown();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public int getViewAbsoluteBottom() {
         int[] iArr = new int[2];
         this.view.getLocationInWindow(iArr);
@@ -496,8 +486,8 @@ public abstract class BaseTransientBottomBar<B extends BaseTransientBottomBar<B>
         if (swipeDismissBehavior instanceof Behavior) {
             ((Behavior) swipeDismissBehavior).setBaseTransientBottomBar(this);
         }
-        swipeDismissBehavior.setListener(new SwipeDismissBehavior.OnDismissListener() { // from class: com.google.android.material.snackbar.BaseTransientBottomBar.7
-            @Override // com.google.android.material.behavior.SwipeDismissBehavior.OnDismissListener
+        swipeDismissBehavior.setListener(new SwipeDismissBehavior.OnDismissListener() {
+            @Override
             public void onDismiss(View view) {
                 if (view.getParent() != null) {
                     view.setVisibility(8);
@@ -505,7 +495,7 @@ public abstract class BaseTransientBottomBar<B extends BaseTransientBottomBar<B>
                 BaseTransientBottomBar.this.dispatchDismiss(0);
             }
 
-            @Override // com.google.android.material.behavior.SwipeDismissBehavior.OnDismissListener
+            @Override
             public void onDragStateChanged(int i) {
                 if (i == 0) {
                     SnackbarManager.getInstance().restoreTimeoutIfPaused(BaseTransientBottomBar.this.managerCallback);
@@ -520,7 +510,6 @@ public abstract class BaseTransientBottomBar<B extends BaseTransientBottomBar<B>
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void recalculateAndUpdateMargins() {
         this.extraBottomMarginAnchorView = calculateBottomMarginForAnchorView();
         updateMargins();
@@ -539,8 +528,8 @@ public abstract class BaseTransientBottomBar<B extends BaseTransientBottomBar<B>
     }
 
     void animateViewIn() {
-        this.view.post(new Runnable() { // from class: com.google.android.material.snackbar.BaseTransientBottomBar.8
-            @Override // java.lang.Runnable
+        this.view.post(new Runnable() {
+            @Override
             public void run() {
                 if (BaseTransientBottomBar.this.view == null) {
                     return;
@@ -567,15 +556,14 @@ public abstract class BaseTransientBottomBar<B extends BaseTransientBottomBar<B>
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void startFadeInAnimation() {
         ValueAnimator alphaAnimator = getAlphaAnimator(0.0f, 1.0f);
         ValueAnimator scaleAnimator = getScaleAnimator(0.8f, 1.0f);
         AnimatorSet animatorSet = new AnimatorSet();
         animatorSet.playTogether(alphaAnimator, scaleAnimator);
         animatorSet.setDuration(this.animationFadeInDuration);
-        animatorSet.addListener(new AnimatorListenerAdapter() { // from class: com.google.android.material.snackbar.BaseTransientBottomBar.9
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        animatorSet.addListener(new AnimatorListenerAdapter() {
+            @Override
             public void onAnimationEnd(Animator animator) {
                 BaseTransientBottomBar.this.onViewShown();
             }
@@ -586,8 +574,8 @@ public abstract class BaseTransientBottomBar<B extends BaseTransientBottomBar<B>
     private void startFadeOutAnimation(final int i) {
         ValueAnimator alphaAnimator = getAlphaAnimator(1.0f, 0.0f);
         alphaAnimator.setDuration(this.animationFadeOutDuration);
-        alphaAnimator.addListener(new AnimatorListenerAdapter() { // from class: com.google.android.material.snackbar.BaseTransientBottomBar.10
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        alphaAnimator.addListener(new AnimatorListenerAdapter() {
+            @Override
             public void onAnimationEnd(Animator animator) {
                 BaseTransientBottomBar.this.onViewHidden(i);
             }
@@ -598,8 +586,8 @@ public abstract class BaseTransientBottomBar<B extends BaseTransientBottomBar<B>
     private ValueAnimator getAlphaAnimator(float... fArr) {
         ValueAnimator ofFloat = ValueAnimator.ofFloat(fArr);
         ofFloat.setInterpolator(this.animationFadeInterpolator);
-        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.google.android.material.snackbar.BaseTransientBottomBar.11
-            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+            @Override
             public void onAnimationUpdate(ValueAnimator valueAnimator) {
                 BaseTransientBottomBar.this.view.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
             }
@@ -610,8 +598,8 @@ public abstract class BaseTransientBottomBar<B extends BaseTransientBottomBar<B>
     private ValueAnimator getScaleAnimator(float... fArr) {
         ValueAnimator ofFloat = ValueAnimator.ofFloat(fArr);
         ofFloat.setInterpolator(this.animationScaleInterpolator);
-        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.google.android.material.snackbar.BaseTransientBottomBar.12
-            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+            @Override
             public void onAnimationUpdate(ValueAnimator valueAnimator) {
                 float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 BaseTransientBottomBar.this.view.setScaleX(floatValue);
@@ -621,7 +609,6 @@ public abstract class BaseTransientBottomBar<B extends BaseTransientBottomBar<B>
         return ofFloat;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void startSlideInAnimation() {
         int translationYBottom = getTranslationYBottom();
         this.view.setTranslationY(translationYBottom);
@@ -629,19 +616,19 @@ public abstract class BaseTransientBottomBar<B extends BaseTransientBottomBar<B>
         valueAnimator.setIntValues(translationYBottom, 0);
         valueAnimator.setInterpolator(this.animationSlideInterpolator);
         valueAnimator.setDuration(this.animationSlideDuration);
-        valueAnimator.addListener(new AnimatorListenerAdapter() { // from class: com.google.android.material.snackbar.BaseTransientBottomBar.13
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        valueAnimator.addListener(new AnimatorListenerAdapter() {
+            @Override
             public void onAnimationStart(Animator animator) {
                 BaseTransientBottomBar.this.contentViewCallback.animateContentIn(BaseTransientBottomBar.this.animationSlideDuration - BaseTransientBottomBar.this.animationFadeInDuration, BaseTransientBottomBar.this.animationFadeInDuration);
             }
 
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+            @Override
             public void onAnimationEnd(Animator animator) {
                 BaseTransientBottomBar.this.onViewShown();
             }
         });
-        valueAnimator.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.google.android.material.snackbar.BaseTransientBottomBar.14
-            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+        valueAnimator.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+            @Override
             public void onAnimationUpdate(ValueAnimator valueAnimator2) {
                 BaseTransientBottomBar.this.view.setTranslationY(((Integer) valueAnimator2.getAnimatedValue()).intValue());
             }
@@ -654,19 +641,19 @@ public abstract class BaseTransientBottomBar<B extends BaseTransientBottomBar<B>
         valueAnimator.setIntValues(0, getTranslationYBottom());
         valueAnimator.setInterpolator(this.animationSlideInterpolator);
         valueAnimator.setDuration(this.animationSlideDuration);
-        valueAnimator.addListener(new AnimatorListenerAdapter() { // from class: com.google.android.material.snackbar.BaseTransientBottomBar.15
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        valueAnimator.addListener(new AnimatorListenerAdapter() {
+            @Override
             public void onAnimationStart(Animator animator) {
                 BaseTransientBottomBar.this.contentViewCallback.animateContentOut(0, BaseTransientBottomBar.this.animationFadeOutDuration);
             }
 
-            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+            @Override
             public void onAnimationEnd(Animator animator) {
                 BaseTransientBottomBar.this.onViewHidden(i);
             }
         });
-        valueAnimator.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.google.android.material.snackbar.BaseTransientBottomBar.16
-            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+        valueAnimator.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+            @Override
             public void onAnimationUpdate(ValueAnimator valueAnimator2) {
                 BaseTransientBottomBar.this.view.setTranslationY(((Integer) valueAnimator2.getAnimatedValue()).intValue());
             }
@@ -721,11 +708,9 @@ public abstract class BaseTransientBottomBar<B extends BaseTransientBottomBar<B>
         return enabledAccessibilityServiceList != null && enabledAccessibilityServiceList.isEmpty();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    /* loaded from: classes4.dex */
-    public static class SnackbarBaseLayout extends FrameLayout {
-        private static final View.OnTouchListener consumeAllTouchListener = new View.OnTouchListener() { // from class: com.google.android.material.snackbar.BaseTransientBottomBar.SnackbarBaseLayout.1
-            @Override // android.view.View.OnTouchListener
+    protected static class SnackbarBaseLayout extends FrameLayout {
+        private static final View.OnTouchListener consumeAllTouchListener = new View.OnTouchListener() {
+            @Override
             public boolean onTouch(View view, MotionEvent motionEvent) {
                 return true;
             }
@@ -743,13 +728,11 @@ public abstract class BaseTransientBottomBar<B extends BaseTransientBottomBar<B>
         private final int originalPaddingEnd;
         ShapeAppearanceModel shapeAppearanceModel;
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        public SnackbarBaseLayout(Context context) {
+        protected SnackbarBaseLayout(Context context) {
             this(context, null);
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        public SnackbarBaseLayout(Context context, AttributeSet attributeSet) {
+        protected SnackbarBaseLayout(Context context, AttributeSet attributeSet) {
             super(MaterialThemeOverlay.wrap(context, attributeSet, 0, 0), attributeSet);
             Context context2 = getContext();
             TypedArray obtainStyledAttributes = context2.obtainStyledAttributes(attributeSet, R.styleable.SnackbarLayout);
@@ -775,12 +758,12 @@ public abstract class BaseTransientBottomBar<B extends BaseTransientBottomBar<B>
             }
         }
 
-        @Override // android.view.View
+        @Override
         public void setBackground(Drawable drawable) {
             setBackgroundDrawable(drawable);
         }
 
-        @Override // android.view.View
+        @Override
         public void setBackgroundDrawable(Drawable drawable) {
             if (drawable != null && this.backgroundTint != null) {
                 drawable = DrawableCompat.wrap(drawable.mutate());
@@ -790,7 +773,7 @@ public abstract class BaseTransientBottomBar<B extends BaseTransientBottomBar<B>
             super.setBackgroundDrawable(drawable);
         }
 
-        @Override // android.view.View
+        @Override
         public void setBackgroundTintList(ColorStateList colorStateList) {
             this.backgroundTint = colorStateList;
             if (getBackground() != null) {
@@ -803,7 +786,7 @@ public abstract class BaseTransientBottomBar<B extends BaseTransientBottomBar<B>
             }
         }
 
-        @Override // android.view.View
+        @Override
         public void setBackgroundTintMode(PorterDuff.Mode mode) {
             this.backgroundTintMode = mode;
             if (getBackground() != null) {
@@ -815,15 +798,14 @@ public abstract class BaseTransientBottomBar<B extends BaseTransientBottomBar<B>
             }
         }
 
-        @Override // android.view.View
+        @Override
         public void setOnClickListener(View.OnClickListener onClickListener) {
             setOnTouchListener(onClickListener != null ? null : consumeAllTouchListener);
             super.setOnClickListener(onClickListener);
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // android.widget.FrameLayout, android.view.View
-        public void onMeasure(int i, int i2) {
+        @Override
+        protected void onMeasure(int i, int i2) {
             super.onMeasure(i, i2);
             if (this.maxWidth > 0) {
                 int measuredWidth = getMeasuredWidth();
@@ -834,7 +816,7 @@ public abstract class BaseTransientBottomBar<B extends BaseTransientBottomBar<B>
             }
         }
 
-        @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+        @Override
         protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
             super.onLayout(z, i, i2, i3, i4);
             BaseTransientBottomBar<?> baseTransientBottomBar = this.baseTransientBottomBar;
@@ -843,7 +825,7 @@ public abstract class BaseTransientBottomBar<B extends BaseTransientBottomBar<B>
             }
         }
 
-        @Override // android.view.ViewGroup, android.view.View
+        @Override
         protected void onAttachedToWindow() {
             super.onAttachedToWindow();
             BaseTransientBottomBar<?> baseTransientBottomBar = this.baseTransientBottomBar;
@@ -853,7 +835,7 @@ public abstract class BaseTransientBottomBar<B extends BaseTransientBottomBar<B>
             requestApplyInsets();
         }
 
-        @Override // android.view.ViewGroup, android.view.View
+        @Override
         protected void onDetachedFromWindow() {
             super.onDetachedFromWindow();
             BaseTransientBottomBar<?> baseTransientBottomBar = this.baseTransientBottomBar;
@@ -862,7 +844,7 @@ public abstract class BaseTransientBottomBar<B extends BaseTransientBottomBar<B>
             }
         }
 
-        @Override // android.view.View
+        @Override
         public void setLayoutParams(ViewGroup.LayoutParams layoutParams) {
             super.setLayoutParams(layoutParams);
             if (this.addingToTargetParent || !(layoutParams instanceof ViewGroup.MarginLayoutParams)) {
@@ -905,7 +887,6 @@ public abstract class BaseTransientBottomBar<B extends BaseTransientBottomBar<B>
             this.addingToTargetParent = false;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setBaseTransientBottomBar(BaseTransientBottomBar<?> baseTransientBottomBar) {
             this.baseTransientBottomBar = baseTransientBottomBar;
         }
@@ -914,8 +895,7 @@ public abstract class BaseTransientBottomBar<B extends BaseTransientBottomBar<B>
             this.originalMargins = new Rect(marginLayoutParams.leftMargin, marginLayoutParams.topMargin, marginLayoutParams.rightMargin, marginLayoutParams.bottomMargin);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public void removeOrRestorePaddingEnd(boolean z) {
+        void removeOrRestorePaddingEnd(boolean z) {
             setPaddingRelative(getPaddingStart(), getPaddingTop(), z ? 0 : this.originalPaddingEnd, getPaddingBottom());
         }
 
@@ -932,14 +912,12 @@ public abstract class BaseTransientBottomBar<B extends BaseTransientBottomBar<B>
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static MaterialShapeDrawable createMaterialShapeDrawableBackground(int i, ShapeAppearanceModel shapeAppearanceModel) {
         MaterialShapeDrawable materialShapeDrawable = new MaterialShapeDrawable(shapeAppearanceModel);
         materialShapeDrawable.setFillColor(ColorStateList.valueOf(i));
         return materialShapeDrawable;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static GradientDrawable createGradientDrawableBackground(int i, Resources resources) {
         float dimension = resources.getDimension(R.dimen.mtrl_snackbar_background_corner_radius);
         GradientDrawable gradientDrawable = new GradientDrawable();
@@ -949,28 +927,25 @@ public abstract class BaseTransientBottomBar<B extends BaseTransientBottomBar<B>
         return gradientDrawable;
     }
 
-    /* loaded from: classes4.dex */
     public static class Behavior extends SwipeDismissBehavior<View> {
         private final BehaviorDelegate delegate = new BehaviorDelegate(this);
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setBaseTransientBottomBar(BaseTransientBottomBar<?> baseTransientBottomBar) {
             this.delegate.setBaseTransientBottomBar(baseTransientBottomBar);
         }
 
-        @Override // com.google.android.material.behavior.SwipeDismissBehavior
+        @Override
         public boolean canSwipeDismissView(View view) {
             return this.delegate.canSwipeDismissView(view);
         }
 
-        @Override // com.google.android.material.behavior.SwipeDismissBehavior, androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
+        @Override
         public boolean onInterceptTouchEvent(CoordinatorLayout coordinatorLayout, View view, MotionEvent motionEvent) {
             this.delegate.onInterceptTouchEvent(coordinatorLayout, view, motionEvent);
             return super.onInterceptTouchEvent(coordinatorLayout, view, motionEvent);
         }
     }
 
-    /* loaded from: classes4.dex */
     public static class BehaviorDelegate {
         private SnackbarManager.Callback managerCallback;
 
@@ -1000,9 +975,7 @@ public abstract class BaseTransientBottomBar<B extends BaseTransientBottomBar<B>
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class Anchor implements View.OnAttachStateChangeListener, ViewTreeObserver.OnGlobalLayoutListener {
+    static class Anchor implements View.OnAttachStateChangeListener, ViewTreeObserver.OnGlobalLayoutListener {
         private final WeakReference<View> anchorView;
         private final WeakReference<BaseTransientBottomBar> transientBottomBar;
 
@@ -1020,7 +993,7 @@ public abstract class BaseTransientBottomBar<B extends BaseTransientBottomBar<B>
             this.anchorView = new WeakReference<>(view);
         }
 
-        @Override // android.view.View.OnAttachStateChangeListener
+        @Override
         public void onViewAttachedToWindow(View view) {
             if (unanchorIfNoTransientBottomBar()) {
                 return;
@@ -1028,7 +1001,7 @@ public abstract class BaseTransientBottomBar<B extends BaseTransientBottomBar<B>
             ViewUtils.addOnGlobalLayoutListener(view, this);
         }
 
-        @Override // android.view.View.OnAttachStateChangeListener
+        @Override
         public void onViewDetachedFromWindow(View view) {
             if (unanchorIfNoTransientBottomBar()) {
                 return;
@@ -1036,7 +1009,7 @@ public abstract class BaseTransientBottomBar<B extends BaseTransientBottomBar<B>
             ViewUtils.removeOnGlobalLayoutListener(view, this);
         }
 
-        @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
+        @Override
         public void onGlobalLayout() {
             if (unanchorIfNoTransientBottomBar() || !this.transientBottomBar.get().anchorViewLayoutListenerEnabled) {
                 return;

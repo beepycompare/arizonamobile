@@ -15,7 +15,6 @@ import java.net.URL;
 import java.net.URLConnection;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Future;
-/* loaded from: classes4.dex */
 public class ImageDownload implements Closeable {
     private static final int MAX_IMAGE_SIZE_BYTES = 1048576;
     private volatile Future<?> future;
@@ -40,18 +39,16 @@ public class ImageDownload implements Closeable {
 
     public void start(ExecutorService executorService) {
         final TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
-        this.future = executorService.submit(new Runnable() { // from class: com.google.firebase.messaging.ImageDownload$$ExternalSyntheticLambda0
-            @Override // java.lang.Runnable
+        this.future = executorService.submit(new Runnable() {
+            @Override
             public final void run() {
-                ImageDownload.this.m9801lambda$start$0$comgooglefirebasemessagingImageDownload(taskCompletionSource);
+                ImageDownload.this.m9802lambda$start$0$comgooglefirebasemessagingImageDownload(taskCompletionSource);
             }
         });
         this.task = taskCompletionSource.getTask();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$start$0$com-google-firebase-messaging-ImageDownload  reason: not valid java name */
-    public /* synthetic */ void m9801lambda$start$0$comgooglefirebasemessagingImageDownload(TaskCompletionSource taskCompletionSource) {
+    void m9802lambda$start$0$comgooglefirebasemessagingImageDownload(TaskCompletionSource taskCompletionSource) {
         try {
             taskCompletionSource.setResult(blockingDownload());
         } catch (Exception e) {
@@ -108,7 +105,7 @@ public class ImageDownload implements Closeable {
         }
     }
 
-    @Override // java.io.Closeable, java.lang.AutoCloseable
+    @Override
     public void close() {
         this.future.cancel(true);
     }

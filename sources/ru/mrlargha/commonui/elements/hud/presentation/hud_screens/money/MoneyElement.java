@@ -25,9 +25,7 @@ import ru.mrlargha.commonui.databinding.HudElementMoneyItemBinding;
 import ru.mrlargha.commonui.utils.TokenManagerKt;
 import ru.mrlargha.commonui.utils.ui.money.MoneyElementKt;
 import ru.mrlargha.commonui.utils.ui.money.MoneyFormatter;
-/* compiled from: MoneyElement.kt */
 @Metadata(d1 = {"\u0000J\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0006\n\u0002\u0010\t\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\n\u0018\u0000 )2\u00020\u0001:\u0001)B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u000e\u0010\u0010\u001a\u00020\u00112\u0006\u0010\u0012\u001a\u00020\u0013J\u000e\u0010\u0014\u001a\u00020\u00112\u0006\u0010\u0012\u001a\u00020\u0013J\b\u0010\u0015\u001a\u00020\u0011H\u0002J\b\u0010\u0016\u001a\u00020\u0011H\u0002J\b\u0010\u0017\u001a\u00020\u0011H\u0002J\u0010\u0010\u0018\u001a\u00020\u00112\u0006\u0010\u0019\u001a\u00020\u001aH\u0002J\u0018\u0010\u001b\u001a\u00020\u00112\u0006\u0010\u001c\u001a\u00020\u001d2\u0006\u0010\u0019\u001a\u00020\u001aH\u0002J\u0010\u0010\u001e\u001a\u00020\u00112\u0006\u0010\u001f\u001a\u00020 H\u0002J\u0010\u0010!\u001a\u00020\u00112\u0006\u0010\u001f\u001a\u00020 H\u0002J\u0010\u0010\"\u001a\u00020\u00112\u0006\u0010\u001c\u001a\u00020\u001dH\u0002J\u0010\u0010#\u001a\u00020\u00132\u0006\u0010$\u001a\u00020\u001aH\u0002J\u0010\u0010%\u001a\u00020\u00132\u0006\u0010\u0019\u001a\u00020\u001aH\u0002J\u0010\u0010&\u001a\u00020\u001a2\u0006\u0010$\u001a\u00020\u0013H\u0002J\f\u0010'\u001a\u00020\u001a*\u00020\u001aH\u0002J\b\u0010(\u001a\u00020\u0011H\u0002R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u000e\u0010\f\u001a\u00020\rX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u000e\u001a\u0004\u0018\u00010\u000fX\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006*"}, d2 = {"Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/money/MoneyElement;", "", "binding", "Lru/mrlargha/commonui/databinding/HudElementMoneyBinding;", "notifier", "Lru/mrlargha/commonui/core/SAMPUIElement;", "<init>", "(Lru/mrlargha/commonui/databinding/HudElementMoneyBinding;Lru/mrlargha/commonui/core/SAMPUIElement;)V", "getBinding", "()Lru/mrlargha/commonui/databinding/HudElementMoneyBinding;", "getNotifier", "()Lru/mrlargha/commonui/core/SAMPUIElement;", "uiScope", "Lkotlinx/coroutines/CoroutineScope;", "hideDeltaJob", "Lkotlinx/coroutines/Job;", "setValue", "", "data", "", "setDelta", "setupStaticUi", "applyBalanceCurrency", "applyDeltaCurrency", "showDelta", "delta", "", "bindDelta", "item", "Lru/mrlargha/commonui/databinding/HudElementMoneyItemBinding;", "animateDelta", "view", "Landroid/view/View;", "hideDeltaAnimated", "clearDelta", "formatValue", "value", "formatDeltaAmount", "parseMoney", "absSafe", "ensureScope", "Companion", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class MoneyElement {
     private static final long ANIM_DURATION = 220;
     private static final long DELTA_VISIBLE_MS = 3000;
@@ -57,11 +55,9 @@ public final class MoneyElement {
         return this.notifier;
     }
 
-    /* compiled from: MoneyElement.kt */
     @Metadata(d1 = {"\u0000\u001c\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\t\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\bX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\n"}, d2 = {"Lru/mrlargha/commonui/elements/hud/presentation/hud_screens/money/MoneyElement$Companion;", "", "<init>", "()V", "DELTA_VISIBLE_MS", "", "ANIM_DURATION", "COLOR_DELTA_PLUS", "", "COLOR_DELTA_MINUS", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
@@ -172,22 +168,20 @@ public final class MoneyElement {
         view.animate().alpha(1.0f).translationY(0.0f).setDuration(220L).setInterpolator(new DecelerateInterpolator()).start();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void hideDeltaAnimated(View view) {
         if (view.getVisibility() != 0) {
             return;
         }
         view.clearAnimation();
-        view.animate().alpha(0.0f).translationY(-8.0f).setDuration(180L).setInterpolator(new DecelerateInterpolator()).withEndAction(new Runnable() { // from class: ru.mrlargha.commonui.elements.hud.presentation.hud_screens.money.MoneyElement$$ExternalSyntheticLambda0
-            @Override // java.lang.Runnable
+        view.animate().alpha(0.0f).translationY(-8.0f).setDuration(180L).setInterpolator(new DecelerateInterpolator()).withEndAction(new Runnable() {
+            @Override
             public final void run() {
                 MoneyElement.hideDeltaAnimated$lambda$0(MoneyElement.this);
             }
         }).start();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void hideDeltaAnimated$lambda$0(MoneyElement moneyElement) {
+    static final void hideDeltaAnimated$lambda$0(MoneyElement moneyElement) {
         HudElementMoneyItemBinding blockMoney = moneyElement.binding.blockMoney;
         Intrinsics.checkNotNullExpressionValue(blockMoney, "blockMoney");
         moneyElement.clearDelta(blockMoney);

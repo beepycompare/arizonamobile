@@ -1,7 +1,6 @@
 package androidx.constraintlayout.core.parser;
 
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* loaded from: classes2.dex */
 public class CLToken extends CLElement {
     int mIndex;
     char[] mTokenFalse;
@@ -9,9 +8,7 @@ public class CLToken extends CLElement {
     char[] mTokenTrue;
     Type mType;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public enum Type {
+    enum Type {
         UNKNOWN,
         TRUE,
         FALSE,
@@ -48,18 +45,16 @@ public class CLToken extends CLElement {
         return new CLToken(cArr);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.constraintlayout.core.parser.CLElement
-    public String toJSON() {
+    @Override
+    protected String toJSON() {
         if (CLParser.sDebug) {
             return "<" + content() + ">";
         }
         return content();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.constraintlayout.core.parser.CLElement
-    public String toFormattedJSON(int i, int i2) {
+    @Override
+    protected String toFormattedJSON(int i, int i2) {
         StringBuilder sb = new StringBuilder();
         addIndent(sb, i);
         sb.append(content());

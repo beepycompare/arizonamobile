@@ -1,7 +1,6 @@
 package androidx.media3.exoplayer.source;
 
 import androidx.media3.common.Timeline;
-/* loaded from: classes3.dex */
 public abstract class ForwardingTimeline extends Timeline {
     protected final Timeline timeline;
 
@@ -9,67 +8,67 @@ public abstract class ForwardingTimeline extends Timeline {
         this.timeline = timeline;
     }
 
-    @Override // androidx.media3.common.Timeline
+    @Override
     public int getWindowCount() {
         return this.timeline.getWindowCount();
     }
 
-    @Override // androidx.media3.common.Timeline
+    @Override
     public int getNextWindowIndex(int i, int i2, boolean z) {
         return this.timeline.getNextWindowIndex(i, i2, z);
     }
 
-    @Override // androidx.media3.common.Timeline
+    @Override
     public int getPreviousWindowIndex(int i, int i2, boolean z) {
         return this.timeline.getPreviousWindowIndex(i, i2, z);
     }
 
-    @Override // androidx.media3.common.Timeline
+    @Override
     public int getLastWindowIndex(boolean z) {
         return this.timeline.getLastWindowIndex(z);
     }
 
-    @Override // androidx.media3.common.Timeline
+    @Override
     public int getFirstWindowIndex(boolean z) {
         return this.timeline.getFirstWindowIndex(z);
     }
 
-    @Override // androidx.media3.common.Timeline
+    @Override
     public Timeline.Window getWindow(int i, Timeline.Window window, long j) {
         return this.timeline.getWindow(i, window, j);
     }
 
-    @Override // androidx.media3.common.Timeline
+    @Override
     public int getPeriodCount() {
         return this.timeline.getPeriodCount();
     }
 
-    @Override // androidx.media3.common.Timeline
+    @Override
     public final Timeline.Period getPeriodByUid(Object obj, Timeline.Period period) {
         return super.getPeriodByUid(obj, period);
     }
 
-    @Override // androidx.media3.common.Timeline
+    @Override
     public Timeline.Period getPeriod(int i, Timeline.Period period, boolean z) {
         return this.timeline.getPeriod(i, period, z);
     }
 
-    @Override // androidx.media3.common.Timeline
+    @Override
     public int getIndexOfPeriod(Object obj) {
         return this.timeline.getIndexOfPeriod(obj);
     }
 
-    @Override // androidx.media3.common.Timeline
+    @Override
     public Object getUidOfPeriod(int i) {
         return this.timeline.getUidOfPeriod(i);
     }
 
-    @Override // androidx.media3.common.Timeline
+    @Override
     public final boolean equals(Object obj) {
         return super.equals(obj);
     }
 
-    @Override // androidx.media3.common.Timeline
+    @Override
     public final int hashCode() {
         return super.hashCode();
     }

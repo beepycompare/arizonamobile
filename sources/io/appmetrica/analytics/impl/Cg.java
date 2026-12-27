@@ -7,16 +7,13 @@ import io.appmetrica.analytics.protobuf.nano.InvalidProtocolBufferNanoException;
 import io.appmetrica.analytics.protobuf.nano.MessageNano;
 import io.appmetrica.analytics.protobuf.nano.WireFormatNano;
 import java.io.IOException;
-/* loaded from: classes5.dex */
 public final class Cg extends MessageNano {
     public static final int e = 0;
     public static final int f = 1;
     public static final int g = 2;
     public static final int h = 3;
     public static volatile Cg[] i;
-
-    /* renamed from: a  reason: collision with root package name */
-    public String f503a;
+    public String f502a;
     public long b;
     public long c;
     public int d;
@@ -37,7 +34,7 @@ public final class Cg extends MessageNano {
     }
 
     public final Cg a() {
-        this.f503a = "";
+        this.f502a = "";
         this.b = 0L;
         this.c = 0L;
         this.d = 0;
@@ -45,11 +42,11 @@ public final class Cg extends MessageNano {
         return this;
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
+    @Override
     public final int computeSerializedSize() {
         int computeSerializedSize = super.computeSerializedSize();
-        if (!this.f503a.equals("")) {
-            computeSerializedSize += CodedOutputByteBufferNano.computeStringSize(1, this.f503a);
+        if (!this.f502a.equals("")) {
+            computeSerializedSize += CodedOutputByteBufferNano.computeStringSize(1, this.f502a);
         }
         long j = this.b;
         if (j != 0) {
@@ -63,10 +60,10 @@ public final class Cg extends MessageNano {
         return i2 != 0 ? CodedOutputByteBufferNano.computeInt32Size(4, i2) + computeSerializedSize : computeSerializedSize;
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
+    @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        if (!this.f503a.equals("")) {
-            codedOutputByteBufferNano.writeString(1, this.f503a);
+        if (!this.f502a.equals("")) {
+            codedOutputByteBufferNano.writeString(1, this.f502a);
         }
         long j = this.b;
         if (j != 0) {
@@ -83,15 +80,14 @@ public final class Cg extends MessageNano {
         super.writeTo(codedOutputByteBufferNano);
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
-    /* renamed from: a */
+    @Override
     public final Cg mergeFrom(CodedInputByteBufferNano codedInputByteBufferNano) throws IOException {
         while (true) {
             int readTag = codedInputByteBufferNano.readTag();
             if (readTag == 0) {
                 break;
             } else if (readTag == 10) {
-                this.f503a = codedInputByteBufferNano.readString();
+                this.f502a = codedInputByteBufferNano.readString();
             } else if (readTag == 16) {
                 this.b = codedInputByteBufferNano.readUInt64();
             } else if (readTag == 24) {

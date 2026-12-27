@@ -26,16 +26,14 @@ import kotlin.Unit;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function3;
-/* compiled from: Transition.kt */
 @Metadata(d1 = {"\u0000F\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\u001a\u0082\u0001\u0010\u0000\u001a\b\u0012\u0004\u0012\u00020\u00020\u0001\"\u0004\b\u0000\u0010\u0003*\b\u0012\u0004\u0012\u0002H\u00030\u00042*\b\n\u0010\u0005\u001a$\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\u00030\u0007\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00020\b0\u0006¢\u0006\u0002\b\t¢\u0006\u0002\b\n2\b\b\u0002\u0010\u000b\u001a\u00020\f2&\u0010\r\u001a\"\u0012\u0013\u0012\u0011H\u0003¢\u0006\f\b\u000e\u0012\b\b\u000f\u0012\u0004\b\b(\u0010\u0012\u0004\u0012\u00020\u00020\u0006¢\u0006\u0002\b\tH\u0087\b¢\u0006\u0002\u0010\u0011\u001aA\u0010\u0000\u001a\b\u0012\u0004\u0012\u00020\u00020\u0001*\u00020\u00122\u0006\u0010\u0013\u001a\u00020\u00022\u0006\u0010\u0014\u001a\u00020\u00022\f\u0010\u0015\u001a\b\u0012\u0004\u0012\u00020\u00020\u00162\b\b\u0002\u0010\u000b\u001a\u00020\fH\u0007¢\u0006\u0004\b\u0017\u0010\u0018\u001a7\u0010\u0000\u001a\b\u0012\u0004\u0012\u00020\u00020\u0001*\u00020\u00122\u0006\u0010\u0013\u001a\u00020\u00022\u0006\u0010\u0014\u001a\u00020\u00022\f\u0010\u0015\u001a\b\u0012\u0004\u0012\u00020\u00020\u0016H\u0007¢\u0006\u0004\b\u0019\u0010\u001a¨\u0006\u001b"}, d2 = {"animateColor", "Landroidx/compose/runtime/State;", "Landroidx/compose/ui/graphics/Color;", ExifInterface.LATITUDE_SOUTH, "Landroidx/compose/animation/core/Transition;", "transitionSpec", "Lkotlin/Function1;", "Landroidx/compose/animation/core/Transition$Segment;", "Landroidx/compose/animation/core/FiniteAnimationSpec;", "Landroidx/compose/runtime/Composable;", "Lkotlin/ExtensionFunctionType;", Constants.ScionAnalytics.PARAM_LABEL, "", "targetValueByState", "Lkotlin/ParameterName;", "name", RemoteConfigConstants.ResponseFieldKey.STATE, "(Landroidx/compose/animation/core/Transition;Lkotlin/jvm/functions/Function3;Ljava/lang/String;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)Landroidx/compose/runtime/State;", "Landroidx/compose/animation/core/InfiniteTransition;", "initialValue", "targetValue", "animationSpec", "Landroidx/compose/animation/core/InfiniteRepeatableSpec;", "animateColor-DTcfvLk", "(Landroidx/compose/animation/core/InfiniteTransition;JJLandroidx/compose/animation/core/InfiniteRepeatableSpec;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)Landroidx/compose/runtime/State;", "animateColor-RIQooxk", "(Landroidx/compose/animation/core/InfiniteTransition;JJLandroidx/compose/animation/core/InfiniteRepeatableSpec;Landroidx/compose/runtime/Composer;I)Landroidx/compose/runtime/State;", "animation"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class TransitionKt {
     public static final <S> State<Color> animateColor(final Transition<S> transition, Function3<? super Transition.Segment<S>, ? super Composer, ? super Integer, ? extends FiniteAnimationSpec<Color>> function3, String str, Function3<? super S, ? super Composer, ? super Integer, Color> function32, Composer composer, int i, int i2) {
         Object currentState;
         ComposerKt.sourceInformationMarkerStart(composer, -64433887, "CC(animateColor)N(transitionSpec,label,targetValueByState)67@3230L31,68@3297L58,70@3368L70:Transition.kt#xbi5r1");
-        TransitionKt$animateColor$1 transitionKt$animateColor$1 = (i2 & 1) != 0 ? new Function3<Transition.Segment<S>, Composer, Integer, SpringSpec<Color>>() { // from class: androidx.compose.animation.TransitionKt$animateColor$1
-            @Override // kotlin.jvm.functions.Function3
-            public /* bridge */ /* synthetic */ SpringSpec<Color> invoke(Object obj, Composer composer2, Integer num) {
+        TransitionKt$animateColor$1 transitionKt$animateColor$1 = (i2 & 1) != 0 ? new Function3<Transition.Segment<S>, Composer, Integer, SpringSpec<Color>>() {
+            @Override
+            public SpringSpec<Color> invoke(Object obj, Composer composer2, Integer num) {
                 return invoke((Transition.Segment) obj, composer2, num.intValue());
             }
 
@@ -102,8 +100,8 @@ public final class TransitionKt {
         boolean z2 = (i7 > 4 && composer.changed(transition)) || (i4 & 6) == 4;
         Object rememberedValue2 = composer.rememberedValue();
         if (z2 || rememberedValue2 == Composer.Companion.getEmpty()) {
-            rememberedValue2 = SnapshotStateKt.derivedStateOf(new Function0<S>() { // from class: androidx.compose.animation.TransitionKt$animateColor$$inlined$animateValue$1
-                @Override // kotlin.jvm.functions.Function0
+            rememberedValue2 = SnapshotStateKt.derivedStateOf(new Function0<S>() {
+                @Override
                 public final S invoke() {
                     return (S) Transition.this.getTargetState();
                 }
@@ -116,8 +114,8 @@ public final class TransitionKt {
         boolean z3 = (i7 > 4 && composer.changed(transition)) || (i4 & 6) == 4;
         Object rememberedValue3 = composer.rememberedValue();
         if (z3 || rememberedValue3 == Composer.Companion.getEmpty()) {
-            rememberedValue3 = SnapshotStateKt.derivedStateOf(new Function0<Transition.Segment<S>>() { // from class: androidx.compose.animation.TransitionKt$animateColor$$inlined$animateValue$2
-                @Override // kotlin.jvm.functions.Function0
+            rememberedValue3 = SnapshotStateKt.derivedStateOf(new Function0<Transition.Segment<S>>() {
+                @Override
                 public final Transition.Segment<S> invoke() {
                     return Transition.this.getSegment();
                 }
@@ -131,7 +129,6 @@ public final class TransitionKt {
         return createTransitionAnimation;
     }
 
-    /* renamed from: animateColor-DTcfvLk  reason: not valid java name */
     public static final State<Color> m176animateColorDTcfvLk(InfiniteTransition infiniteTransition, long j, long j2, InfiniteRepeatableSpec<Color> infiniteRepeatableSpec, String str, Composer composer, int i, int i2) {
         ComposerKt.sourceInformationMarkerStart(composer, 1901963533, "C(animateColor)N(initialValue:c#ui.graphics.Color,targetValue:c#ui.graphics.Color,animationSpec,label)98@4599L60,99@4671L72:Transition.kt#xbi5r1");
         if ((i2 & 8) != 0) {
@@ -158,8 +155,7 @@ public final class TransitionKt {
     }
 
     @Deprecated(level = DeprecationLevel.HIDDEN, message = "animateColor APIs now have a new label parameter added.")
-    /* renamed from: animateColor-RIQooxk  reason: not valid java name */
-    public static final /* synthetic */ State m177animateColorRIQooxk(InfiniteTransition infiniteTransition, long j, long j2, InfiniteRepeatableSpec infiniteRepeatableSpec, Composer composer, int i) {
+    public static final State m177animateColorRIQooxk(InfiniteTransition infiniteTransition, long j, long j2, InfiniteRepeatableSpec infiniteRepeatableSpec, Composer composer, int i) {
         ComposerKt.sourceInformationMarkerStart(composer, 1400583834, "C(animateColor)N(initialValue:c#ui.graphics.Color,targetValue:c#ui.graphics.Color,animationSpec)112@5044L164:Transition.kt#xbi5r1");
         if (ComposerKt.isTraceInProgress()) {
             ComposerKt.traceEventStart(1400583834, i, -1, "androidx.compose.animation.animateColor (Transition.kt:112)");

@@ -1,20 +1,17 @@
 package com.google.android.gms.measurement.internal;
 
 import java.util.Objects;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 final class zzjy implements Runnable {
-    final /* synthetic */ boolean zza;
-    final /* synthetic */ zzlj zzb;
+    final boolean zza;
+    final zzlj zzb;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzjy(zzlj zzljVar, boolean z) {
+    zzjy(zzlj zzljVar, boolean z) {
         this.zza = z;
         Objects.requireNonNull(zzljVar);
         this.zzb = zzljVar;
     }
 
-    @Override // java.lang.Runnable
+    @Override
     public final void run() {
         zzlj zzljVar = this.zzb;
         zzic zzicVar = zzljVar.zzu;

@@ -9,7 +9,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
 import ru.mrlargha.commonui.elements.hud.presentation.view.RodinaTrainSpeedGaugeView;
-/* loaded from: classes6.dex */
 public final class HudRodinaTrainSpeedIndicatorBinding implements ViewBinding {
     private final FrameLayout rootView;
     public final TextView trainCurrentSpeedValue;
@@ -21,7 +20,7 @@ public final class HudRodinaTrainSpeedIndicatorBinding implements ViewBinding {
         this.trainSpeedGauge = trainSpeedGauge;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

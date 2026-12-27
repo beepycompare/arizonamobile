@@ -1,24 +1,23 @@
 package com.bumptech.glide.load.engine.bitmap_recycle;
-/* loaded from: classes4.dex */
 public final class ByteArrayAdapter implements ArrayAdapterInterface<byte[]> {
     private static final String TAG = "ByteArrayPool";
 
-    @Override // com.bumptech.glide.load.engine.bitmap_recycle.ArrayAdapterInterface
+    @Override
     public int getElementSizeInBytes() {
         return 1;
     }
 
-    @Override // com.bumptech.glide.load.engine.bitmap_recycle.ArrayAdapterInterface
+    @Override
     public String getTag() {
         return TAG;
     }
 
-    @Override // com.bumptech.glide.load.engine.bitmap_recycle.ArrayAdapterInterface
+    @Override
     public int getArrayLength(byte[] bArr) {
         return bArr.length;
     }
 
-    @Override // com.bumptech.glide.load.engine.bitmap_recycle.ArrayAdapterInterface
+    @Override
     public byte[] newArray(int i) {
         return new byte[i];
     }

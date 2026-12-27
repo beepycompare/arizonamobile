@@ -1,17 +1,13 @@
 package com.google.android.gms.internal.measurement;
 
 import java.util.Set;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
-public final class zzzy extends zzaaa {
+final class zzzy extends zzaaa {
     private final zzzj zza;
     private final zzzj zzb;
     private final int[] zzc;
     private final int zzd;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public /* synthetic */ zzzy(zzzj zzzjVar, zzzj zzzjVar2, byte[] bArr) {
+    zzzy(zzzj zzzjVar, zzzj zzzjVar2, byte[] bArr) {
         super(null);
         this.zza = zzzjVar;
         this.zzb = zzzjVar2;
@@ -51,23 +47,19 @@ public final class zzzy extends zzaaa {
         this.zzd = i2;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: zzi */
     public final zzyl zzd(int i) {
         zzzj zzzjVar = this.zza;
         int zza = zzzjVar.zza();
         return i >= zza ? this.zzb.zzb(i - zza) : zzzjVar.zzb(i);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: zzj */
     public final Object zze(int i) {
         zzzj zzzjVar = this.zza;
         int zza = zzzjVar.zza();
         return i >= zza ? this.zzb.zzc(i - zza) : zzzjVar.zzc(i);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzaaa
+    @Override
     public final void zza(zzzq zzzqVar, Object obj) {
         for (int i = 0; i < this.zzd; i++) {
             int i2 = this.zzc[i];
@@ -80,23 +72,21 @@ public final class zzzy extends zzaaa {
         }
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzaaa
+    @Override
     public final int zzb() {
         return this.zzd;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzaaa
+    @Override
     public final Set zzc() {
         return new zzzw(this);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ int[] zzf() {
+    final int[] zzf() {
         return this.zzc;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ int zzg() {
+    final int zzg() {
         return this.zzd;
     }
 }

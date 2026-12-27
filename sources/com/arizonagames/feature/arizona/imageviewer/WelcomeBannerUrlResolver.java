@@ -3,9 +3,7 @@ package com.arizonagames.feature.arizona.imageviewer;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.StringsKt;
-/* compiled from: WelcomeBannerUrlResolver.kt */
 @Metadata(d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0005\bÀ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0018\u0010\u0004\u001a\u0004\u0018\u00010\u00052\u0006\u0010\u0006\u001a\u00020\u00052\u0006\u0010\u0007\u001a\u00020\u0005R\u000e\u0010\b\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000¨\u0006\n"}, d2 = {"Lcom/arizonagames/feature/arizona/imageviewer/WelcomeBannerUrlResolver;", "", "<init>", "()V", "resolve", "", "imagePath", "projectResourceUrl", "PROJECTS_PATH_PREFIX", "PROJECTS_PATH_MARKER", "image-viewer"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class WelcomeBannerUrlResolver {
     public static final WelcomeBannerUrlResolver INSTANCE = new WelcomeBannerUrlResolver();
     private static final String PROJECTS_PATH_MARKER = "/projects/";

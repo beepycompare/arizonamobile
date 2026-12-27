@@ -10,7 +10,6 @@ import android.util.AttributeSet;
 import android.view.View;
 import androidx.constraintlayout.core.widgets.ConstraintWidget;
 import androidx.constraintlayout.widget.ConstraintLayout;
-/* loaded from: classes2.dex */
 public class Placeholder extends View {
     private View mContent;
     private int mContentId;
@@ -78,7 +77,7 @@ public class Placeholder extends View {
         return this.mContent;
     }
 
-    @Override // android.view.View
+    @Override
     public void onDraw(Canvas canvas) {
         if (isInEditMode()) {
             canvas.drawRGB(223, 223, 223);

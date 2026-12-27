@@ -8,7 +8,6 @@ import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.atomic.AtomicBoolean;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableUnsubscribeOn<T> extends AbstractFlowableWithUpstream<T, T> {
     final Scheduler scheduler;
 
@@ -17,12 +16,11 @@ public final class FlowableUnsubscribeOn<T> extends AbstractFlowableWithUpstream
         this.scheduler = scheduler;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super T> subscriber) {
         this.source.subscribe((FlowableSubscriber) new UnsubscribeSubscriber(subscriber, this.scheduler));
     }
 
-    /* loaded from: classes5.dex */
     static final class UnsubscribeSubscriber<T> extends AtomicBoolean implements FlowableSubscriber<T>, Subscription {
         private static final long serialVersionUID = 1015244841293359600L;
         final Subscriber<? super T> downstream;
@@ -34,7 +32,7 @@ public final class FlowableUnsubscribeOn<T> extends AbstractFlowableWithUpstream
             this.scheduler = scheduler;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
@@ -42,7 +40,7 @@ public final class FlowableUnsubscribeOn<T> extends AbstractFlowableWithUpstream
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             if (get()) {
                 return;
@@ -50,7 +48,7 @@ public final class FlowableUnsubscribeOn<T> extends AbstractFlowableWithUpstream
             this.downstream.onNext(t);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             if (get()) {
                 RxJavaPlugins.onError(th);
@@ -59,7 +57,7 @@ public final class FlowableUnsubscribeOn<T> extends AbstractFlowableWithUpstream
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             if (get()) {
                 return;
@@ -67,24 +65,23 @@ public final class FlowableUnsubscribeOn<T> extends AbstractFlowableWithUpstream
             this.downstream.onComplete();
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             this.upstream.request(j);
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             if (compareAndSet(false, true)) {
                 this.scheduler.scheduleDirect(new Cancellation());
             }
         }
 
-        /* loaded from: classes5.dex */
         final class Cancellation implements Runnable {
             Cancellation() {
             }
 
-            @Override // java.lang.Runnable
+            @Override
             public void run() {
                 UnsubscribeSubscriber.this.upstream.cancel();
             }

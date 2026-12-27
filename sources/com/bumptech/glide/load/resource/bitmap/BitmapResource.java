@@ -6,7 +6,6 @@ import com.bumptech.glide.load.engine.Resource;
 import com.bumptech.glide.load.engine.bitmap_recycle.BitmapPool;
 import com.bumptech.glide.util.Preconditions;
 import com.bumptech.glide.util.Util;
-/* loaded from: classes4.dex */
 public class BitmapResource implements Resource<Bitmap>, Initializable {
     private final Bitmap bitmap;
     private final BitmapPool bitmapPool;
@@ -23,28 +22,27 @@ public class BitmapResource implements Resource<Bitmap>, Initializable {
         this.bitmapPool = (BitmapPool) Preconditions.checkNotNull(bitmapPool, "BitmapPool must not be null");
     }
 
-    @Override // com.bumptech.glide.load.engine.Resource
+    @Override
     public Class<Bitmap> getResourceClass() {
         return Bitmap.class;
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // com.bumptech.glide.load.engine.Resource
+    @Override
     public Bitmap get() {
         return this.bitmap;
     }
 
-    @Override // com.bumptech.glide.load.engine.Resource
+    @Override
     public int getSize() {
         return Util.getBitmapByteSize(this.bitmap);
     }
 
-    @Override // com.bumptech.glide.load.engine.Resource
+    @Override
     public void recycle() {
         this.bitmapPool.put(this.bitmap);
     }
 
-    @Override // com.bumptech.glide.load.engine.Initializable
+    @Override
     public void initialize() {
         this.bitmap.prepareToDraw();
     }

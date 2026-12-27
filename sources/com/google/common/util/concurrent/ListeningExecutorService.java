@@ -9,25 +9,24 @@ import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 @DoNotMock("Use TestingExecutors.sameThreadScheduledExecutor, or wrap a real Executor from java.util.concurrent.Executors with MoreExecutors.listeningDecorator")
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public interface ListeningExecutorService extends ExecutorService {
-    @Override // java.util.concurrent.ExecutorService
+    @Override
     <T> List<Future<T>> invokeAll(Collection<? extends Callable<T>> tasks) throws InterruptedException;
 
-    @Override // java.util.concurrent.ExecutorService
+    @Override
     <T> List<Future<T>> invokeAll(Collection<? extends Callable<T>> tasks, long timeout, TimeUnit unit) throws InterruptedException;
 
-    @Override // java.util.concurrent.ExecutorService, com.google.common.util.concurrent.ListeningExecutorService
+    @Override
     ListenableFuture<?> submit(Runnable task);
 
-    @Override // java.util.concurrent.ExecutorService, com.google.common.util.concurrent.ListeningExecutorService
+    @Override
     <T> ListenableFuture<T> submit(Runnable task, @ParametricNullness T result);
 
-    @Override // java.util.concurrent.ExecutorService, com.google.common.util.concurrent.ListeningExecutorService
+    @Override
     <T> ListenableFuture<T> submit(Callable<T> task);
 
-    @Override // java.util.concurrent.ExecutorService, com.google.common.util.concurrent.ListeningExecutorService
-    /* bridge */ /* synthetic */ default Future submit(Runnable task, @ParametricNullness Object result) {
+    @Override
+    default Future submit(Runnable task, @ParametricNullness Object result) {
         return submit(task, (Runnable) result);
     }
 }

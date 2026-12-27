@@ -5,8 +5,6 @@ import io.appmetrica.analytics.coreutils.internal.StringUtils;
 import java.util.EnumMap;
 import java.util.Map;
 import java.util.Objects;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzba {
     public static final zzba zza = new zzba((Boolean) null, 100, (Boolean) null, (String) null);
     private final int zzb;
@@ -15,8 +13,7 @@ public final class zzba {
     private final String zze;
     private final EnumMap zzf;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzba(Boolean bool, int i, Boolean bool2, String str) {
+    zzba(Boolean bool, int i, Boolean bool2, String str) {
         EnumMap enumMap = new EnumMap(zzjk.class);
         this.zzf = enumMap;
         enumMap.put((EnumMap) zzjk.AD_USER_DATA, (zzjk) zzjl.zzh(bool));
@@ -26,8 +23,7 @@ public final class zzba {
         this.zze = str;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static zzba zza(zzji zzjiVar, int i) {
+    static zzba zza(zzji zzjiVar, int i) {
         EnumMap enumMap = new EnumMap(zzjk.class);
         enumMap.put((EnumMap) zzjk.AD_USER_DATA, (zzjk) zzjiVar);
         return new zzba(enumMap, -10, (Boolean) null, (String) null);

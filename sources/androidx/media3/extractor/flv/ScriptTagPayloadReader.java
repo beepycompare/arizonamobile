@@ -9,7 +9,6 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-/* loaded from: classes3.dex */
 final class ScriptTagPayloadReader extends TagPayloadReader {
     private static final int AMF_TYPE_BOOLEAN = 1;
     private static final int AMF_TYPE_DATE = 11;
@@ -28,12 +27,12 @@ final class ScriptTagPayloadReader extends TagPayloadReader {
     private long[] keyFrameTagPositions;
     private long[] keyFrameTimesUs;
 
-    @Override // androidx.media3.extractor.flv.TagPayloadReader
+    @Override
     protected boolean parseHeader(ParsableByteArray parsableByteArray) {
         return true;
     }
 
-    @Override // androidx.media3.extractor.flv.TagPayloadReader
+    @Override
     public void seek() {
     }
 
@@ -56,7 +55,7 @@ final class ScriptTagPayloadReader extends TagPayloadReader {
         return this.keyFrameTagPositions;
     }
 
-    @Override // androidx.media3.extractor.flv.TagPayloadReader
+    @Override
     protected boolean parsePayload(ParsableByteArray parsableByteArray, long j) {
         if (readAmfType(parsableByteArray) == 2 && NAME_METADATA.equals(readAmfString(parsableByteArray)) && parsableByteArray.bytesLeft() != 0 && readAmfType(parsableByteArray) == 8) {
             HashMap<String, Object> readAmfEcmaArray = readAmfEcmaArray(parsableByteArray);

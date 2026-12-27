@@ -16,40 +16,34 @@ import kotlin.jvm.internal.Ref;
 import kotlinx.coroutines.CompletableDeferred;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.JobKt;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: Share.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 2, 0}, xi = 48)
 @DebugMetadata(c = "kotlinx.coroutines.flow.FlowKt__ShareKt$launchSharingDeferred$1", f = "Share.kt", i = {0, 0}, l = {337}, m = "invokeSuspend", n = {"$this$launch", RemoteConfigConstants.ResponseFieldKey.STATE}, s = {"L$0", "L$1"}, v = 1)
-/* loaded from: classes5.dex */
-public final class FlowKt__ShareKt$launchSharingDeferred$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-    final /* synthetic */ CompletableDeferred<Result<StateFlow<T>>> $result;
-    final /* synthetic */ Flow<T> $upstream;
-    private /* synthetic */ Object L$0;
+final class FlowKt__ShareKt$launchSharingDeferred$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+    final CompletableDeferred<Result<StateFlow<T>>> $result;
+    final Flow<T> $upstream;
+    private Object L$0;
     Object L$1;
     int label;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public FlowKt__ShareKt$launchSharingDeferred$1(Flow<? extends T> flow, CompletableDeferred<Result<StateFlow<T>>> completableDeferred, Continuation<? super FlowKt__ShareKt$launchSharingDeferred$1> continuation) {
+    FlowKt__ShareKt$launchSharingDeferred$1(Flow<? extends T> flow, CompletableDeferred<Result<StateFlow<T>>> completableDeferred, Continuation<? super FlowKt__ShareKt$launchSharingDeferred$1> continuation) {
         super(2, continuation);
         this.$upstream = flow;
         this.$result = completableDeferred;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         FlowKt__ShareKt$launchSharingDeferred$1 flowKt__ShareKt$launchSharingDeferred$1 = new FlowKt__ShareKt$launchSharingDeferred$1(this.$upstream, this.$result, continuation);
         flowKt__ShareKt$launchSharingDeferred$1.L$0 = obj;
         return flowKt__ShareKt$launchSharingDeferred$1;
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
         return ((FlowKt__ShareKt$launchSharingDeferred$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         Ref.ObjectRef objectRef;
         final CoroutineScope coroutineScope = (CoroutineScope) this.L$0;
@@ -64,8 +58,8 @@ public final class FlowKt__ShareKt$launchSharingDeferred$1 extends SuspendLambda
                 this.L$0 = SpillingKt.nullOutSpilledVariable(coroutineScope);
                 this.L$1 = objectRef2;
                 this.label = 1;
-                if (flow.collect(new FlowCollector() { // from class: kotlinx.coroutines.flow.FlowKt__ShareKt$launchSharingDeferred$1.1
-                    @Override // kotlinx.coroutines.flow.FlowCollector
+                if (flow.collect(new FlowCollector() {
+                    @Override
                     public final Object emit(T t, Continuation<? super Unit> continuation) {
                         MutableStateFlow<T> mutableStateFlow = objectRef2.element;
                         if (mutableStateFlow != null) {
@@ -76,7 +70,7 @@ public final class FlowKt__ShareKt$launchSharingDeferred$1 extends SuspendLambda
                             CompletableDeferred<Result<StateFlow<T>>> completableDeferred2 = completableDeferred;
                             T t2 = (T) StateFlowKt.MutableStateFlow(t);
                             Result.Companion companion = Result.Companion;
-                            completableDeferred2.complete(Result.m9973boximpl(Result.m9974constructorimpl(new ReadonlyStateFlow((StateFlow) t2, JobKt.getJob(coroutineScope2.getCoroutineContext())))));
+                            completableDeferred2.complete(Result.m9974boximpl(Result.m9975constructorimpl(new ReadonlyStateFlow((StateFlow) t2, JobKt.getJob(coroutineScope2.getCoroutineContext())))));
                             objectRef3.element = t2;
                         }
                         return Unit.INSTANCE;
@@ -94,7 +88,7 @@ public final class FlowKt__ShareKt$launchSharingDeferred$1 extends SuspendLambda
             if (objectRef.element == 0) {
                 CompletableDeferred<Result<StateFlow<T>>> completableDeferred2 = this.$result;
                 Result.Companion companion = Result.Companion;
-                completableDeferred2.complete(Result.m9973boximpl(Result.m9974constructorimpl(ResultKt.createFailure(new NoSuchElementException("Flow is empty")))));
+                completableDeferred2.complete(Result.m9974boximpl(Result.m9975constructorimpl(ResultKt.createFailure(new NoSuchElementException("Flow is empty")))));
             }
             return Unit.INSTANCE;
         } catch (Throwable th) {

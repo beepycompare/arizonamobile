@@ -16,9 +16,7 @@ import kotlin.Metadata;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.StringsKt;
-/* compiled from: FlexBox.kt */
 @Metadata(d1 = {"\u0000\u0094\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u0007\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0010\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\b\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u000b\n\u0002\b\b\n\u0002\u0010\u000e\n\u0000\b\u0001\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0013\u0010\u0015\u001a\u00020\u0016*\u00020\u0017H\u0016¢\u0006\u0004\b\u0018\u0010\u0019J\u0013\u0010\u001a\u001a\u00020\u0017*\u00020\u0016H\u0016¢\u0006\u0004\b\u001b\u0010\u001cJ\u0017\u0010\"\u001a\u00020A2\u0006\u0010\u0006\u001a\u00020#H\u0016¢\u0006\u0004\bB\u0010'J\u0017\u0010)\u001a\u00020A2\u0006\u0010\u0006\u001a\u00020*H\u0016¢\u0006\u0004\bC\u0010'J\u0017\u0010-\u001a\u00020A2\u0006\u0010\u0006\u001a\u00020.H\u0016¢\u0006\u0004\bD\u0010'J\u0017\u00101\u001a\u00020A2\u0006\u0010\u0006\u001a\u000202H\u0016¢\u0006\u0004\bE\u0010'J\u0017\u0010F\u001a\u00020A2\u0006\u0010\u0006\u001a\u00020\u0017H\u0016¢\u0006\u0004\bG\u0010<J\u0010\u00101\u001a\u00020A2\u0006\u0010H\u001a\u00020\u0007H\u0016J\u001c\u00101\u001a\u00020A2\u0012\u0010I\u001a\u000e\u0012\u0004\u0012\u00020K\u0012\u0004\u0012\u00020L0JH\u0016J\u0017\u00105\u001a\u00020A2\u0006\u0010\u0006\u001a\u000206H\u0016¢\u0006\u0004\bM\u0010'J\u0017\u00109\u001a\u00020A2\u0006\u0010\u0006\u001a\u00020\u0017H\u0016¢\u0006\u0004\bN\u0010<J\u0017\u0010>\u001a\u00020A2\u0006\u0010\u0006\u001a\u00020\u0017H\u0016¢\u0006\u0004\bO\u0010<J\u001f\u0010F\u001a\u00020A2\u0006\u0010P\u001a\u00020\u00172\u0006\u0010Q\u001a\u00020\u0017H\u0016¢\u0006\u0004\bR\u0010SJ\u0015\u0010T\u001a\u00020L2\u0006\u0010U\u001a\u00020VH\u0000¢\u0006\u0002\bWJ\u001d\u0010X\u001a\u00020A2\u0006\u0010\u000f\u001a\u00020\u00052\u0006\u0010\u001e\u001a\u00020\u001d¢\u0006\u0004\bY\u0010ZJ\u0006\u0010b\u001a\u00020LJ\u0006\u0010c\u001a\u00020LJ\b\u0010d\u001a\u00020eH\u0016R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\"\u0010\b\u001a\u0004\u0018\u00010\u00072\b\u0010\u0006\u001a\u0004\u0018\u00010\u0007@BX\u0086\u000e¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\"\u0010\f\u001a\u0004\u0018\u00010\u000b2\b\u0010\u0006\u001a\u0004\u0018\u00010\u000b@BX\u0086\u000e¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0014\u0010\u000f\u001a\u00020\u00108VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u0011\u0010\u0012R\u0014\u0010\u0013\u001a\u00020\u00108VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u0014\u0010\u0012R \u0010\u001e\u001a\u00020\u001d2\u0006\u0010\u0006\u001a\u00020\u001d@RX\u0096\u000e¢\u0006\n\n\u0002\u0010!\u001a\u0004\b\u001f\u0010 R\u001c\u0010\"\u001a\u00020#X\u0080\u000e¢\u0006\u0010\n\u0002\u0010(\u001a\u0004\b$\u0010%\"\u0004\b&\u0010'R\u001c\u0010)\u001a\u00020*X\u0080\u000e¢\u0006\u0010\n\u0002\u0010(\u001a\u0004\b+\u0010%\"\u0004\b,\u0010'R\u001c\u0010-\u001a\u00020.X\u0080\u000e¢\u0006\u0010\n\u0002\u0010(\u001a\u0004\b/\u0010%\"\u0004\b0\u0010'R\u001c\u00101\u001a\u000202X\u0080\u000e¢\u0006\u0010\n\u0002\u0010(\u001a\u0004\b3\u0010%\"\u0004\b4\u0010'R\u001c\u00105\u001a\u000206X\u0080\u000e¢\u0006\u0010\n\u0002\u0010(\u001a\u0004\b7\u0010%\"\u0004\b8\u0010'R\u001c\u00109\u001a\u00020\u0017X\u0080\u000e¢\u0006\u0010\n\u0002\u0010=\u001a\u0004\b:\u0010\u0012\"\u0004\b;\u0010<R\u001c\u0010>\u001a\u00020\u0017X\u0080\u000e¢\u0006\u0010\n\u0002\u0010=\u001a\u0004\b?\u0010\u0012\"\u0004\b@\u0010<R\u0012\u0010[\u001a\u00020\\8Æ\u0002¢\u0006\u0006\u001a\u0004\b[\u0010]R\u0012\u0010^\u001a\u00020\\8Æ\u0002¢\u0006\u0006\u001a\u0004\b^\u0010]R\u0012\u0010_\u001a\u00020\\8Æ\u0002¢\u0006\u0006\u001a\u0004\b_\u0010]R\u0012\u0010`\u001a\u00020\\8Æ\u0002¢\u0006\u0006\u001a\u0004\ba\u0010]¨\u0006f"}, d2 = {"Landroidx/compose/foundation/layout/ResolvedFlexBoxConfig;", "Landroidx/compose/foundation/layout/FlexBoxConfigScope;", "<init>", "()V", "_density", "Landroidx/compose/ui/unit/Density;", "value", "Landroidx/compose/ui/layout/AlignmentLine;", "baselineAlignmentLine", "getBaselineAlignmentLine", "()Landroidx/compose/ui/layout/AlignmentLine;", "Landroidx/compose/foundation/layout/AlignmentLineProviderBlock;", "baselineAlignmentBlock", "getBaselineAlignmentBlock", "()Landroidx/compose/foundation/layout/AlignmentLineProviderBlock;", "density", "", "getDensity", "()F", "fontScale", "getFontScale", "toSp", "Landroidx/compose/ui/unit/TextUnit;", "Landroidx/compose/ui/unit/Dp;", "toSp-0xMU5do", "(F)J", "toDp", "toDp-GaN1DYA", "(J)F", "Landroidx/compose/ui/unit/Constraints;", "constraints", "getConstraints-msEJaDk", "()J", "J", "direction", "Landroidx/compose/foundation/layout/FlexDirection;", "getDirection-T4wFHC8$foundation_layout", "()I", "setDirection-d5Yd7B0$foundation_layout", "(I)V", "I", "wrap", "Landroidx/compose/foundation/layout/FlexWrap;", "getWrap-7ziDAWk$foundation_layout", "setWrap-CLQ35Ag$foundation_layout", "justifyContent", "Landroidx/compose/foundation/layout/FlexJustifyContent;", "getJustifyContent-GomtQF4$foundation_layout", "setJustifyContent-q3qUS_E$foundation_layout", "alignItems", "Landroidx/compose/foundation/layout/FlexAlignItems;", "getAlignItems-20X20zU$foundation_layout", "setAlignItems-yvIbNKY$foundation_layout", "alignContent", "Landroidx/compose/foundation/layout/FlexAlignContent;", "getAlignContent-d9B3MrI$foundation_layout", "setAlignContent-RVFKNBI$foundation_layout", "rowGap", "getRowGap-D9Ej5fM$foundation_layout", "setRowGap-0680j_4$foundation_layout", "(F)V", "F", "columnGap", "getColumnGap-D9Ej5fM$foundation_layout", "setColumnGap-0680j_4$foundation_layout", "", "direction-d5Yd7B0", "wrap-CLQ35Ag", "justifyContent-q3qUS_E", "alignItems-yvIbNKY", "gap", "gap-0680j_4", "alignmentLine", "alignmentLineBlock", "Lkotlin/Function1;", "Landroidx/compose/ui/layout/Measured;", "", "alignContent-RVFKNBI", "rowGap-0680j_4", "columnGap-0680j_4", "row", "column", "gap-YgX7TsA", "(FF)V", "getBaseline", "placeable", "Landroidx/compose/ui/layout/Placeable;", "getBaseline$foundation_layout", "prepare", "prepare-0kLqBqw", "(Landroidx/compose/ui/unit/Density;J)V", "isHorizontal", "", "()Z", "isWrapEnabled", "isCrossAxisReverse", "hasBaseline", "getHasBaseline", "mainAxisGap", "crossAxisGap", "toString", "", "foundation-layout"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class ResolvedFlexBoxConfig implements FlexBoxConfigScope {
     public static final int $stable = 0;
     private int alignContent;
@@ -56,136 +54,114 @@ public final class ResolvedFlexBoxConfig implements FlexBoxConfigScope {
         return this.baselineAlignmentBlock;
     }
 
-    @Override // androidx.compose.ui.unit.Density
+    @Override
     public float getDensity() {
         return this._density.getDensity();
     }
 
-    @Override // androidx.compose.ui.unit.FontScaling
+    @Override
     public float getFontScale() {
         return this._density.getFontScale();
     }
 
-    @Override // androidx.compose.ui.unit.FontScaling
-    /* renamed from: toSp-0xMU5do */
+    @Override
     public long mo436toSp0xMU5do(float f) {
         return this._density.mo436toSp0xMU5do(f);
     }
 
-    @Override // androidx.compose.ui.unit.FontScaling
-    /* renamed from: toDp-GaN1DYA */
+    @Override
     public float mo429toDpGaN1DYA(long j) {
         return this._density.mo429toDpGaN1DYA(j);
     }
 
-    @Override // androidx.compose.foundation.layout.FlexBoxConfigScope
-    /* renamed from: getConstraints-msEJaDk */
+    @Override
     public long mo843getConstraintsmsEJaDk() {
         return this.constraints;
     }
 
-    /* renamed from: getDirection-T4wFHC8$foundation_layout  reason: not valid java name */
     public final int m1078getDirectionT4wFHC8$foundation_layout() {
         return this.direction;
     }
 
-    /* renamed from: setDirection-d5Yd7B0$foundation_layout  reason: not valid java name */
     public final void m1086setDirectiond5Yd7B0$foundation_layout(int i) {
         this.direction = i;
     }
 
-    /* renamed from: getWrap-7ziDAWk$foundation_layout  reason: not valid java name */
     public final int m1081getWrap7ziDAWk$foundation_layout() {
         return this.wrap;
     }
 
-    /* renamed from: setWrap-CLQ35Ag$foundation_layout  reason: not valid java name */
     public final void m1089setWrapCLQ35Ag$foundation_layout(int i) {
         this.wrap = i;
     }
 
-    /* renamed from: getJustifyContent-GomtQF4$foundation_layout  reason: not valid java name */
     public final int m1079getJustifyContentGomtQF4$foundation_layout() {
         return this.justifyContent;
     }
 
-    /* renamed from: setJustifyContent-q3qUS_E$foundation_layout  reason: not valid java name */
     public final void m1087setJustifyContentq3qUS_E$foundation_layout(int i) {
         this.justifyContent = i;
     }
 
-    /* renamed from: getAlignItems-20X20zU$foundation_layout  reason: not valid java name */
     public final int m1076getAlignItems20X20zU$foundation_layout() {
         return this.alignItems;
     }
 
-    /* renamed from: setAlignItems-yvIbNKY$foundation_layout  reason: not valid java name */
     public final void m1084setAlignItemsyvIbNKY$foundation_layout(int i) {
         this.alignItems = i;
     }
 
-    /* renamed from: getAlignContent-d9B3MrI$foundation_layout  reason: not valid java name */
     public final int m1075getAlignContentd9B3MrI$foundation_layout() {
         return this.alignContent;
     }
 
-    /* renamed from: setAlignContent-RVFKNBI$foundation_layout  reason: not valid java name */
     public final void m1083setAlignContentRVFKNBI$foundation_layout(int i) {
         this.alignContent = i;
     }
 
-    /* renamed from: getRowGap-D9Ej5fM$foundation_layout  reason: not valid java name */
     public final float m1080getRowGapD9Ej5fM$foundation_layout() {
         return this.rowGap;
     }
 
-    /* renamed from: setRowGap-0680j_4$foundation_layout  reason: not valid java name */
     public final void m1088setRowGap0680j_4$foundation_layout(float f) {
         this.rowGap = f;
     }
 
-    /* renamed from: getColumnGap-D9Ej5fM$foundation_layout  reason: not valid java name */
     public final float m1077getColumnGapD9Ej5fM$foundation_layout() {
         return this.columnGap;
     }
 
-    /* renamed from: setColumnGap-0680j_4$foundation_layout  reason: not valid java name */
     public final void m1085setColumnGap0680j_4$foundation_layout(float f) {
         this.columnGap = f;
     }
 
-    @Override // androidx.compose.foundation.layout.FlexBoxConfigScope
-    /* renamed from: direction-d5Yd7B0 */
+    @Override
     public void mo840directiond5Yd7B0(int i) {
         this.direction = i;
     }
 
-    @Override // androidx.compose.foundation.layout.FlexBoxConfigScope
-    /* renamed from: wrap-CLQ35Ag */
+    @Override
     public void mo846wrapCLQ35Ag(int i) {
         this.wrap = i;
     }
 
-    @Override // androidx.compose.foundation.layout.FlexBoxConfigScope
-    /* renamed from: justifyContent-q3qUS_E */
+    @Override
     public void mo844justifyContentq3qUS_E(int i) {
         this.justifyContent = i;
     }
 
-    @Override // androidx.compose.foundation.layout.FlexBoxConfigScope
-    /* renamed from: alignItems-yvIbNKY */
+    @Override
     public void mo838alignItemsyvIbNKY(int i) {
         this.alignItems = i;
     }
 
-    @Override // androidx.compose.foundation.layout.FlexBoxConfigScope
-    /* renamed from: gap-0680j_4 */
+    @Override
     public void mo841gap0680j_4(float f) {
         this.rowGap = f;
         this.columnGap = f;
     }
 
-    @Override // androidx.compose.foundation.layout.FlexBoxConfigScope
+    @Override
     public void alignItems(AlignmentLine alignmentLine) {
         FlexAlignItems.Companion companion = FlexAlignItems.Companion;
         this.alignItems = FlexAlignItems.m799constructorimpl(4);
@@ -193,13 +169,13 @@ public final class ResolvedFlexBoxConfig implements FlexBoxConfigScope {
         this.baselineAlignmentBlock = null;
     }
 
-    @Override // androidx.compose.foundation.layout.FlexBoxConfigScope
+    @Override
     public void alignItems(final Function1<? super Measured, Integer> function1) {
         FlexAlignItems.Companion companion = FlexAlignItems.Companion;
         this.alignItems = FlexAlignItems.m799constructorimpl(4);
         this.baselineAlignmentLine = null;
-        this.baselineAlignmentBlock = new AlignmentLineProviderBlock() { // from class: androidx.compose.foundation.layout.ResolvedFlexBoxConfig$$ExternalSyntheticLambda0
-            @Override // androidx.compose.foundation.layout.AlignmentLineProviderBlock
+        this.baselineAlignmentBlock = new AlignmentLineProviderBlock() {
+            @Override
             public final int calculateAlignmentLinePosition(Measured measured) {
                 int intValue;
                 intValue = ((Number) Function1.this.invoke(measured)).intValue();
@@ -208,26 +184,22 @@ public final class ResolvedFlexBoxConfig implements FlexBoxConfigScope {
         };
     }
 
-    @Override // androidx.compose.foundation.layout.FlexBoxConfigScope
-    /* renamed from: alignContent-RVFKNBI */
+    @Override
     public void mo837alignContentRVFKNBI(int i) {
         this.alignContent = i;
     }
 
-    @Override // androidx.compose.foundation.layout.FlexBoxConfigScope
-    /* renamed from: rowGap-0680j_4 */
+    @Override
     public void mo845rowGap0680j_4(float f) {
         this.rowGap = f;
     }
 
-    @Override // androidx.compose.foundation.layout.FlexBoxConfigScope
-    /* renamed from: columnGap-0680j_4 */
+    @Override
     public void mo839columnGap0680j_4(float f) {
         this.columnGap = f;
     }
 
-    @Override // androidx.compose.foundation.layout.FlexBoxConfigScope
-    /* renamed from: gap-YgX7TsA */
+    @Override
     public void mo842gapYgX7TsA(float f, float f2) {
         this.rowGap = f;
         this.columnGap = f2;
@@ -257,7 +229,6 @@ public final class ResolvedFlexBoxConfig implements FlexBoxConfigScope {
         return i2 != Integer.MIN_VALUE ? i2 : placeable.getHeight();
     }
 
-    /* renamed from: prepare-0kLqBqw  reason: not valid java name */
     public final void m1082prepare0kLqBqw(Density density, long j) {
         this._density = density;
         this.constraints = j;

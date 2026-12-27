@@ -18,38 +18,34 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Ref;
 import kotlinx.coroutines.CoroutineScope;
-/* compiled from: Scrollable.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0007\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 1, 0}, xi = 48)
 @DebugMetadata(c = "androidx.compose.foundation.gestures.DefaultFlingBehavior$performFling$2", f = "Scrollable.kt", i = {0, 0}, l = {1079}, m = "invokeSuspend", n = {"velocityLeft", "animationState"}, s = {"L$0", "L$1"}, v = 1)
-/* loaded from: classes.dex */
 final class DefaultFlingBehavior$performFling$2 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Float>, Object> {
-    final /* synthetic */ float $initialVelocity;
-    final /* synthetic */ ScrollScope $this_performFling;
+    final float $initialVelocity;
+    final ScrollScope $this_performFling;
     Object L$0;
     Object L$1;
     int label;
-    final /* synthetic */ DefaultFlingBehavior this$0;
+    final DefaultFlingBehavior this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public DefaultFlingBehavior$performFling$2(float f, DefaultFlingBehavior defaultFlingBehavior, ScrollScope scrollScope, Continuation<? super DefaultFlingBehavior$performFling$2> continuation) {
+    DefaultFlingBehavior$performFling$2(float f, DefaultFlingBehavior defaultFlingBehavior, ScrollScope scrollScope, Continuation<? super DefaultFlingBehavior$performFling$2> continuation) {
         super(2, continuation);
         this.$initialVelocity = f;
         this.this$0 = defaultFlingBehavior;
         this.$this_performFling = scrollScope;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         return new DefaultFlingBehavior$performFling$2(this.$initialVelocity, this.this$0, this.$this_performFling, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Float> continuation) {
         return ((DefaultFlingBehavior$performFling$2) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         float f;
         Ref.FloatRef floatRef;
@@ -71,8 +67,8 @@ final class DefaultFlingBehavior$performFling$2 extends SuspendLambda implements
                     this.L$0 = floatRef2;
                     this.L$1 = AnimationState$default;
                     this.label = 1;
-                    if (SuspendAnimationKt.animateDecay$default(AnimationState$default, decayAnimationSpec, false, new Function1() { // from class: androidx.compose.foundation.gestures.DefaultFlingBehavior$performFling$2$$ExternalSyntheticLambda0
-                        @Override // kotlin.jvm.functions.Function1
+                    if (SuspendAnimationKt.animateDecay$default(AnimationState$default, decayAnimationSpec, false, new Function1() {
+                        @Override
                         public final Object invoke(Object obj2) {
                             return DefaultFlingBehavior$performFling$2.invokeSuspend$lambda$0(Ref.FloatRef.this, scrollScope, floatRef2, defaultFlingBehavior, (AnimationScope) obj2);
                         }
@@ -108,8 +104,7 @@ final class DefaultFlingBehavior$performFling$2 extends SuspendLambda implements
         return Boxing.boxFloat(f);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invokeSuspend$lambda$0(Ref.FloatRef floatRef, ScrollScope scrollScope, Ref.FloatRef floatRef2, DefaultFlingBehavior defaultFlingBehavior, AnimationScope animationScope) {
+    static final Unit invokeSuspend$lambda$0(Ref.FloatRef floatRef, ScrollScope scrollScope, Ref.FloatRef floatRef2, DefaultFlingBehavior defaultFlingBehavior, AnimationScope animationScope) {
         float floatValue = ((Number) animationScope.getValue()).floatValue() - floatRef.element;
         float scrollBy = scrollScope.scrollBy(floatValue);
         floatRef.element = ((Number) animationScope.getValue()).floatValue();

@@ -9,7 +9,6 @@ import io.reactivex.internal.util.BackpressureHelper;
 import io.reactivex.internal.util.QueueDrain;
 import io.reactivex.internal.util.QueueDrainHelper;
 import org.reactivestreams.Subscriber;
-/* loaded from: classes5.dex */
 public abstract class QueueDrainSubscriber<T, U, V> extends QueueDrainSubscriberPad4 implements FlowableSubscriber<T>, QueueDrain<U, V> {
     protected volatile boolean cancelled;
     protected volatile boolean done;
@@ -26,17 +25,17 @@ public abstract class QueueDrainSubscriber<T, U, V> extends QueueDrainSubscriber
         this.queue = simplePlainQueue;
     }
 
-    @Override // io.reactivex.internal.util.QueueDrain
+    @Override
     public final boolean cancelled() {
         return this.cancelled;
     }
 
-    @Override // io.reactivex.internal.util.QueueDrain
+    @Override
     public final boolean done() {
         return this.done;
     }
 
-    @Override // io.reactivex.internal.util.QueueDrain
+    @Override
     public final boolean enter() {
         return this.wip.getAndIncrement() == 0;
     }
@@ -45,8 +44,7 @@ public abstract class QueueDrainSubscriber<T, U, V> extends QueueDrainSubscriber
         return this.wip.get() == 0 && this.wip.compareAndSet(0, 1);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void fastPathEmitMax(U u, boolean z, Disposable disposable) {
+    protected final void fastPathEmitMax(U u, boolean z, Disposable disposable) {
         Subscriber<? super V> subscriber = this.downstream;
         SimplePlainQueue<U> simplePlainQueue = this.queue;
         if (fastEnter()) {
@@ -72,8 +70,7 @@ public abstract class QueueDrainSubscriber<T, U, V> extends QueueDrainSubscriber
         QueueDrainHelper.drainMaxLoop(simplePlainQueue, subscriber, z, disposable, this);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void fastPathOrderedEmitMax(U u, boolean z, Disposable disposable) {
+    protected final void fastPathOrderedEmitMax(U u, boolean z, Disposable disposable) {
         Subscriber<? super V> subscriber = this.downstream;
         SimplePlainQueue<U> simplePlainQueue = this.queue;
         if (fastEnter()) {
@@ -104,22 +101,22 @@ public abstract class QueueDrainSubscriber<T, U, V> extends QueueDrainSubscriber
         QueueDrainHelper.drainMaxLoop(simplePlainQueue, subscriber, z, disposable, this);
     }
 
-    @Override // io.reactivex.internal.util.QueueDrain
+    @Override
     public final Throwable error() {
         return this.error;
     }
 
-    @Override // io.reactivex.internal.util.QueueDrain
+    @Override
     public final int leave(int i) {
         return this.wip.addAndGet(i);
     }
 
-    @Override // io.reactivex.internal.util.QueueDrain
+    @Override
     public final long requested() {
         return this.requested.get();
     }
 
-    @Override // io.reactivex.internal.util.QueueDrain
+    @Override
     public final long produced(long j) {
         return this.requested.addAndGet(-j);
     }

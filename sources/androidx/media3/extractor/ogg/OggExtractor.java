@@ -11,10 +11,9 @@ import androidx.media3.extractor.TrackOutput;
 import com.google.common.base.Preconditions;
 import java.io.IOException;
 import org.checkerframework.checker.nullness.qual.EnsuresNonNullIf;
-/* loaded from: classes3.dex */
 public class OggExtractor implements Extractor {
-    public static final ExtractorsFactory FACTORY = new ExtractorsFactory() { // from class: androidx.media3.extractor.ogg.OggExtractor$$ExternalSyntheticLambda0
-        @Override // androidx.media3.extractor.ExtractorsFactory
+    public static final ExtractorsFactory FACTORY = new ExtractorsFactory() {
+        @Override
         public final Extractor[] createExtractors() {
             return OggExtractor.lambda$static$0();
         }
@@ -24,16 +23,15 @@ public class OggExtractor implements Extractor {
     private StreamReader streamReader;
     private boolean streamReaderInitialized;
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public void release() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ Extractor[] lambda$static$0() {
+    static Extractor[] lambda$static$0() {
         return new Extractor[]{new OggExtractor()};
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public boolean sniff(ExtractorInput extractorInput) throws IOException {
         try {
             return sniffInternal(extractorInput);
@@ -42,12 +40,12 @@ public class OggExtractor implements Extractor {
         }
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public void init(ExtractorOutput extractorOutput) {
         this.output = extractorOutput;
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public void seek(long j, long j2) {
         StreamReader streamReader = this.streamReader;
         if (streamReader != null) {
@@ -55,7 +53,7 @@ public class OggExtractor implements Extractor {
         }
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public int read(ExtractorInput extractorInput, PositionHolder positionHolder) throws IOException {
         Preconditions.checkNotNull(this.output);
         if (this.streamReader == null) {

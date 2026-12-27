@@ -12,14 +12,11 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public final class LifecycleRequestManagerRetriever {
+final class LifecycleRequestManagerRetriever {
     private final RequestManagerRetriever.RequestManagerFactory factory;
     final Map<androidx.lifecycle.Lifecycle, RequestManager> lifecycleToRequestManager = new HashMap();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public LifecycleRequestManagerRetriever(RequestManagerRetriever.RequestManagerFactory requestManagerFactory) {
+    LifecycleRequestManagerRetriever(RequestManagerRetriever.RequestManagerFactory requestManagerFactory) {
         this.factory = requestManagerFactory;
     }
 
@@ -28,24 +25,23 @@ public final class LifecycleRequestManagerRetriever {
         return this.lifecycleToRequestManager.get(lifecycle);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public RequestManager getOrCreate(Context context, Glide glide, final androidx.lifecycle.Lifecycle lifecycle, FragmentManager fragmentManager, boolean z) {
+    RequestManager getOrCreate(Context context, Glide glide, final androidx.lifecycle.Lifecycle lifecycle, FragmentManager fragmentManager, boolean z) {
         Util.assertMainThread();
         RequestManager only = getOnly(lifecycle);
         if (only == null) {
             LifecycleLifecycle lifecycleLifecycle = new LifecycleLifecycle(lifecycle);
             RequestManager build = this.factory.build(glide, lifecycleLifecycle, new SupportRequestManagerTreeNode(fragmentManager), context);
             this.lifecycleToRequestManager.put(lifecycle, build);
-            lifecycleLifecycle.addListener(new LifecycleListener() { // from class: com.bumptech.glide.manager.LifecycleRequestManagerRetriever.1
-                @Override // com.bumptech.glide.manager.LifecycleListener
+            lifecycleLifecycle.addListener(new LifecycleListener() {
+                @Override
                 public void onStart() {
                 }
 
-                @Override // com.bumptech.glide.manager.LifecycleListener
+                @Override
                 public void onStop() {
                 }
 
-                @Override // com.bumptech.glide.manager.LifecycleListener
+                @Override
                 public void onDestroy() {
                     LifecycleRequestManagerRetriever.this.lifecycleToRequestManager.remove(lifecycle);
                 }
@@ -58,7 +54,6 @@ public final class LifecycleRequestManagerRetriever {
         return only;
     }
 
-    /* loaded from: classes4.dex */
     private final class SupportRequestManagerTreeNode implements RequestManagerTreeNode {
         private final FragmentManager childFragmentManager;
 
@@ -66,7 +61,7 @@ public final class LifecycleRequestManagerRetriever {
             this.childFragmentManager = fragmentManager;
         }
 
-        @Override // com.bumptech.glide.manager.RequestManagerTreeNode
+        @Override
         public Set<RequestManager> getDescendants() {
             HashSet hashSet = new HashSet();
             getChildFragmentsRecursive(this.childFragmentManager, hashSet);

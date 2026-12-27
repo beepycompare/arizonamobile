@@ -6,15 +6,13 @@ import com.airbnb.lottie.model.animatable.AnimatableFloatValue;
 import com.airbnb.lottie.model.content.ShapeTrimPath;
 import com.airbnb.lottie.parser.moshi.JsonReader;
 import java.io.IOException;
-/* loaded from: classes3.dex */
 class ShapeTrimPathParser {
     private static final JsonReader.Options NAMES = JsonReader.Options.of(CmcdData.STREAMING_FORMAT_SS, "e", "o", "nm", CmcdData.OBJECT_TYPE_MANIFEST, "hd");
 
     private ShapeTrimPathParser() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static ShapeTrimPath parse(JsonReader jsonReader, LottieComposition lottieComposition) throws IOException {
+    static ShapeTrimPath parse(JsonReader jsonReader, LottieComposition lottieComposition) throws IOException {
         String str = null;
         ShapeTrimPath.Type type = null;
         AnimatableFloatValue animatableFloatValue = null;

@@ -10,7 +10,6 @@ import java.io.InputStream;
 import java.nio.ByteBuffer;
 import java.util.Collections;
 import java.util.List;
-/* loaded from: classes2.dex */
 public final class Enum extends GeneratedMessageLite<Enum, Builder> implements EnumOrBuilder {
     private static final Enum DEFAULT_INSTANCE;
     public static final int EDITION_FIELD_NUMBER = 6;
@@ -31,34 +30,31 @@ public final class Enum extends GeneratedMessageLite<Enum, Builder> implements E
     private Enum() {
     }
 
-    @Override // androidx.datastore.preferences.protobuf.EnumOrBuilder
+    @Override
     public String getName() {
         return this.name_;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.EnumOrBuilder
+    @Override
     public ByteString getNameBytes() {
         return ByteString.copyFromUtf8(this.name_);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setName(String value) {
         value.getClass();
         this.name_ = value;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void clearName() {
         this.name_ = getDefaultInstance().getName();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setNameBytes(ByteString value) {
         checkByteStringIsUtf8(value);
         this.name_ = value.toStringUtf8();
     }
 
-    @Override // androidx.datastore.preferences.protobuf.EnumOrBuilder
+    @Override
     public List<EnumValue> getEnumvalueList() {
         return this.enumvalue_;
     }
@@ -67,12 +63,12 @@ public final class Enum extends GeneratedMessageLite<Enum, Builder> implements E
         return this.enumvalue_;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.EnumOrBuilder
+    @Override
     public int getEnumvalueCount() {
         return this.enumvalue_.size();
     }
 
-    @Override // androidx.datastore.preferences.protobuf.EnumOrBuilder
+    @Override
     public EnumValue getEnumvalue(int index) {
         return this.enumvalue_.get(index);
     }
@@ -89,45 +85,39 @@ public final class Enum extends GeneratedMessageLite<Enum, Builder> implements E
         this.enumvalue_ = GeneratedMessageLite.mutableCopy(protobufList);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setEnumvalue(int index, EnumValue value) {
         value.getClass();
         ensureEnumvalueIsMutable();
         this.enumvalue_.set(index, value);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void addEnumvalue(EnumValue value) {
         value.getClass();
         ensureEnumvalueIsMutable();
         this.enumvalue_.add(value);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void addEnumvalue(int index, EnumValue value) {
         value.getClass();
         ensureEnumvalueIsMutable();
         this.enumvalue_.add(index, value);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void addAllEnumvalue(Iterable<? extends EnumValue> values) {
         ensureEnumvalueIsMutable();
         AbstractMessageLite.addAll(values, this.enumvalue_);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void clearEnumvalue() {
         this.enumvalue_ = emptyProtobufList();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void removeEnumvalue(int index) {
         ensureEnumvalueIsMutable();
         this.enumvalue_.remove(index);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.EnumOrBuilder
+    @Override
     public List<Option> getOptionsList() {
         return this.options_;
     }
@@ -136,12 +126,12 @@ public final class Enum extends GeneratedMessageLite<Enum, Builder> implements E
         return this.options_;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.EnumOrBuilder
+    @Override
     public int getOptionsCount() {
         return this.options_.size();
     }
 
-    @Override // androidx.datastore.preferences.protobuf.EnumOrBuilder
+    @Override
     public Option getOptions(int index) {
         return this.options_.get(index);
     }
@@ -158,63 +148,55 @@ public final class Enum extends GeneratedMessageLite<Enum, Builder> implements E
         this.options_ = GeneratedMessageLite.mutableCopy(protobufList);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setOptions(int index, Option value) {
         value.getClass();
         ensureOptionsIsMutable();
         this.options_.set(index, value);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void addOptions(Option value) {
         value.getClass();
         ensureOptionsIsMutable();
         this.options_.add(value);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void addOptions(int index, Option value) {
         value.getClass();
         ensureOptionsIsMutable();
         this.options_.add(index, value);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void addAllOptions(Iterable<? extends Option> values) {
         ensureOptionsIsMutable();
         AbstractMessageLite.addAll(values, this.options_);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void clearOptions() {
         this.options_ = emptyProtobufList();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void removeOptions(int index) {
         ensureOptionsIsMutable();
         this.options_.remove(index);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.EnumOrBuilder
+    @Override
     public boolean hasSourceContext() {
         return (this.bitField0_ & 1) != 0;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.EnumOrBuilder
+    @Override
     public SourceContext getSourceContext() {
         SourceContext sourceContext = this.sourceContext_;
         return sourceContext == null ? SourceContext.getDefaultInstance() : sourceContext;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setSourceContext(SourceContext value) {
         value.getClass();
         this.sourceContext_ = value;
         this.bitField0_ |= 1;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void mergeSourceContext(SourceContext value) {
         value.getClass();
         SourceContext sourceContext = this.sourceContext_;
@@ -226,60 +208,53 @@ public final class Enum extends GeneratedMessageLite<Enum, Builder> implements E
         this.bitField0_ |= 1;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void clearSourceContext() {
         this.sourceContext_ = null;
         this.bitField0_ &= -2;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.EnumOrBuilder
+    @Override
     public int getSyntaxValue() {
         return this.syntax_;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.EnumOrBuilder
+    @Override
     public Syntax getSyntax() {
         Syntax forNumber = Syntax.forNumber(this.syntax_);
         return forNumber == null ? Syntax.UNRECOGNIZED : forNumber;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setSyntaxValue(int value) {
         this.syntax_ = value;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setSyntax(Syntax value) {
         this.syntax_ = value.getNumber();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void clearSyntax() {
         this.syntax_ = 0;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.EnumOrBuilder
+    @Override
     public String getEdition() {
         return this.edition_;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.EnumOrBuilder
+    @Override
     public ByteString getEditionBytes() {
         return ByteString.copyFromUtf8(this.edition_);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setEdition(String value) {
         value.getClass();
         this.edition_ = value;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void clearEdition() {
         this.edition_ = getDefaultInstance().getEdition();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setEditionBytes(ByteString value) {
         checkByteStringIsUtf8(value);
         this.edition_ = value.toStringUtf8();
@@ -341,9 +316,8 @@ public final class Enum extends GeneratedMessageLite<Enum, Builder> implements E
         return DEFAULT_INSTANCE.createBuilder(prototype);
     }
 
-    /* loaded from: classes2.dex */
     public static final class Builder extends GeneratedMessageLite.Builder<Enum, Builder> implements EnumOrBuilder {
-        /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
+        Builder(AnonymousClass1 anonymousClass1) {
             this();
         }
 
@@ -351,12 +325,12 @@ public final class Enum extends GeneratedMessageLite<Enum, Builder> implements E
             super(Enum.DEFAULT_INSTANCE);
         }
 
-        @Override // androidx.datastore.preferences.protobuf.EnumOrBuilder
+        @Override
         public String getName() {
             return ((Enum) this.instance).getName();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.EnumOrBuilder
+        @Override
         public ByteString getNameBytes() {
             return ((Enum) this.instance).getNameBytes();
         }
@@ -379,17 +353,17 @@ public final class Enum extends GeneratedMessageLite<Enum, Builder> implements E
             return this;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.EnumOrBuilder
+        @Override
         public List<EnumValue> getEnumvalueList() {
             return Collections.unmodifiableList(((Enum) this.instance).getEnumvalueList());
         }
 
-        @Override // androidx.datastore.preferences.protobuf.EnumOrBuilder
+        @Override
         public int getEnumvalueCount() {
             return ((Enum) this.instance).getEnumvalueCount();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.EnumOrBuilder
+        @Override
         public EnumValue getEnumvalue(int index) {
             return ((Enum) this.instance).getEnumvalue(index);
         }
@@ -448,17 +422,17 @@ public final class Enum extends GeneratedMessageLite<Enum, Builder> implements E
             return this;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.EnumOrBuilder
+        @Override
         public List<Option> getOptionsList() {
             return Collections.unmodifiableList(((Enum) this.instance).getOptionsList());
         }
 
-        @Override // androidx.datastore.preferences.protobuf.EnumOrBuilder
+        @Override
         public int getOptionsCount() {
             return ((Enum) this.instance).getOptionsCount();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.EnumOrBuilder
+        @Override
         public Option getOptions(int index) {
             return ((Enum) this.instance).getOptions(index);
         }
@@ -517,12 +491,12 @@ public final class Enum extends GeneratedMessageLite<Enum, Builder> implements E
             return this;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.EnumOrBuilder
+        @Override
         public boolean hasSourceContext() {
             return ((Enum) this.instance).hasSourceContext();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.EnumOrBuilder
+        @Override
         public SourceContext getSourceContext() {
             return ((Enum) this.instance).getSourceContext();
         }
@@ -551,7 +525,7 @@ public final class Enum extends GeneratedMessageLite<Enum, Builder> implements E
             return this;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.EnumOrBuilder
+        @Override
         public int getSyntaxValue() {
             return ((Enum) this.instance).getSyntaxValue();
         }
@@ -562,7 +536,7 @@ public final class Enum extends GeneratedMessageLite<Enum, Builder> implements E
             return this;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.EnumOrBuilder
+        @Override
         public Syntax getSyntax() {
             return ((Enum) this.instance).getSyntax();
         }
@@ -579,12 +553,12 @@ public final class Enum extends GeneratedMessageLite<Enum, Builder> implements E
             return this;
         }
 
-        @Override // androidx.datastore.preferences.protobuf.EnumOrBuilder
+        @Override
         public String getEdition() {
             return ((Enum) this.instance).getEdition();
         }
 
-        @Override // androidx.datastore.preferences.protobuf.EnumOrBuilder
+        @Override
         public ByteString getEditionBytes() {
             return ((Enum) this.instance).getEditionBytes();
         }
@@ -608,10 +582,8 @@ public final class Enum extends GeneratedMessageLite<Enum, Builder> implements E
         }
     }
 
-    /* renamed from: androidx.datastore.preferences.protobuf.Enum$1  reason: invalid class name */
-    /* loaded from: classes2.dex */
-    static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke;
 
         static {
             int[] iArr = new int[GeneratedMessageLite.MethodToInvoke.values().length];
@@ -647,7 +619,7 @@ public final class Enum extends GeneratedMessageLite<Enum, Builder> implements E
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.GeneratedMessageLite
+    @Override
     protected final Object dynamicMethod(GeneratedMessageLite.MethodToInvoke method, Object arg0, Object arg1) {
         Parser parser;
         switch (AnonymousClass1.$SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[method.ordinal()]) {

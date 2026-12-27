@@ -9,7 +9,6 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class AccountRecoveryMethodBinding implements ViewBinding {
     public final TextView accountRecoveryMailPlaceholder;
     public final ConstraintLayout accountRecoveryMethod;
@@ -47,7 +46,7 @@ public final class AccountRecoveryMethodBinding implements ViewBinding {
         this.authBackground = authBackground;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

@@ -1,17 +1,13 @@
 package com.androidplot.ui;
 
 import com.androidplot.ui.PositionMetric;
-/* loaded from: classes3.dex */
 public class VerticalPosition extends PositionMetric<VerticalPositioning> {
     public VerticalPosition(float f, VerticalPositioning verticalPositioning) {
         super(f, verticalPositioning);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: com.androidplot.ui.VerticalPosition$1  reason: invalid class name */
-    /* loaded from: classes3.dex */
-    public static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$androidplot$ui$VerticalPositioning;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$androidplot$ui$VerticalPositioning;
 
         static {
             int[] iArr = new int[VerticalPositioning.values().length];
@@ -43,8 +39,7 @@ public class VerticalPosition extends PositionMetric<VerticalPositioning> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.androidplot.ui.LayoutMetric
+    @Override
     public void validatePair(float f, VerticalPositioning verticalPositioning) {
         switch (AnonymousClass1.$SwitchMap$com$androidplot$ui$VerticalPositioning[verticalPositioning.ordinal()]) {
             case 1:
@@ -62,7 +57,7 @@ public class VerticalPosition extends PositionMetric<VerticalPositioning> {
         }
     }
 
-    @Override // com.androidplot.ui.LayoutMetric
+    @Override
     public float getPixelValue(float f) {
         switch (AnonymousClass1.$SwitchMap$com$androidplot$ui$VerticalPositioning[((VerticalPositioning) getLayoutType()).ordinal()]) {
             case 1:
@@ -82,7 +77,7 @@ public class VerticalPosition extends PositionMetric<VerticalPositioning> {
         }
     }
 
-    @Override // com.androidplot.ui.PositionMetric, com.androidplot.ui.LayoutMetric
+    @Override
     public void setLayoutType(VerticalPositioning verticalPositioning) {
         super.setLayoutType((Enum) verticalPositioning);
     }

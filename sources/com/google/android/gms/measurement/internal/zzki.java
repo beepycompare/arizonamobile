@@ -5,21 +5,17 @@ import com.google.android.gms.common.internal.Preconditions;
 import com.google.android.gms.measurement.api.AppMeasurementSdk;
 import io.appmetrica.analytics.networktasks.internal.CommonUrlParts;
 import java.util.Objects;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
-public final class zzki implements Runnable {
-    final /* synthetic */ Bundle zza;
-    final /* synthetic */ zzlj zzb;
+final class zzki implements Runnable {
+    final Bundle zza;
+    final zzlj zzb;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzki(zzlj zzljVar, Bundle bundle) {
+    zzki(zzlj zzljVar, Bundle bundle) {
         this.zza = bundle;
         Objects.requireNonNull(zzljVar);
         this.zzb = zzljVar;
     }
 
-    @Override // java.lang.Runnable
+    @Override
     public final void run() {
         zzlj zzljVar = this.zzb;
         zzljVar.zzg();

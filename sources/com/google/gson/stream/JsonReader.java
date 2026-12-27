@@ -11,7 +11,7 @@ import java.io.Reader;
 import java.util.Arrays;
 import java.util.Objects;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* loaded from: classes5.dex */
+import ru.mrlargha.commonui.elements.hud.presentation.hud_screens.chicken_charge.ExpressTestRenderer;
 public class JsonReader implements Closeable {
     static final int BUFFER_SIZE = 1024;
     static final int DEFAULT_NESTING_LIMIT = 255;
@@ -340,190 +340,122 @@ public class JsonReader implements Closeable {
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:39:0x006a, code lost:
-        return 0;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private int peekKeyword() throws IOException {
-        String str;
-        String str2;
-        int i;
-        char c = this.buffer[this.pos];
-        if (c == 't' || c == 'T') {
-            str = "true";
-            str2 = "TRUE";
-            i = 5;
-        } else if (c == 'f' || c == 'F') {
-            str = "false";
-            str2 = "FALSE";
-            i = 6;
-        } else if (c != 'n' && c != 'N') {
-            return 0;
-        } else {
-            str = AbstractJsonLexerKt.NULL;
-            str2 = "NULL";
-            i = 7;
-        }
-        boolean z = this.strictness != Strictness.STRICT;
-        int length = str.length();
-        int i2 = 0;
-        while (true) {
-            int i3 = this.pos;
-            if (i2 < length) {
-                if (i3 + i2 >= this.limit && !fillBuffer(i2 + 1)) {
-                    return 0;
-                }
-                char c2 = this.buffer[this.pos + i2];
-                if (c2 == str.charAt(i2) || (z && c2 == str2.charAt(i2))) {
-                    i2++;
-                }
-            } else if ((i3 + length < this.limit || fillBuffer(length + 1)) && isLiteral(this.buffer[this.pos + length])) {
-                return 0;
-            } else {
-                this.pos += length;
-                this.peeked = i;
-                return i;
-            }
-        }
+    private int peekKeyword() throws java.io.IOException {
+        /*
+            r9 = this;
+            char[] r0 = r9.buffer
+            int r1 = r9.pos
+            char r0 = r0[r1]
+            r1 = 116(0x74, float:1.63E-43)
+            r2 = 0
+            if (r0 == r1) goto L2f
+            r1 = 84
+            if (r0 != r1) goto L10
+            goto L2f
+        L10:
+            r1 = 102(0x66, float:1.43E-43)
+            if (r0 == r1) goto L29
+            r1 = 70
+            if (r0 != r1) goto L19
+            goto L29
+        L19:
+            r1 = 110(0x6e, float:1.54E-43)
+            if (r0 == r1) goto L23
+            r1 = 78
+            if (r0 != r1) goto L22
+            goto L23
+        L22:
+            return r2
+        L23:
+            java.lang.String r0 = "null"
+            java.lang.String r1 = "NULL"
+            r3 = 7
+            goto L34
+        L29:
+            java.lang.String r0 = "false"
+            java.lang.String r1 = "FALSE"
+            r3 = 6
+            goto L34
+        L2f:
+            java.lang.String r0 = "true"
+            java.lang.String r1 = "TRUE"
+            r3 = 5
+        L34:
+            com.google.gson.Strictness r4 = r9.strictness
+            com.google.gson.Strictness r5 = com.google.gson.Strictness.STRICT
+            if (r4 == r5) goto L3c
+            r4 = 1
+            goto L3d
+        L3c:
+            r4 = r2
+        L3d:
+            int r5 = r0.length()
+            r6 = r2
+        L42:
+            int r7 = r9.pos
+            if (r6 >= r5) goto L6e
+            int r7 = r7 + r6
+            int r8 = r9.limit
+            if (r7 < r8) goto L54
+            int r7 = r6 + 1
+            boolean r7 = r9.fillBuffer(r7)
+            if (r7 != 0) goto L54
+            return r2
+        L54:
+            char[] r7 = r9.buffer
+            int r8 = r9.pos
+            int r8 = r8 + r6
+            char r7 = r7[r8]
+            char r8 = r0.charAt(r6)
+            if (r7 == r8) goto L6b
+            if (r4 == 0) goto L6a
+            char r8 = r1.charAt(r6)
+            if (r7 != r8) goto L6a
+            goto L6b
+        L6a:
+            return r2
+        L6b:
+            int r6 = r6 + 1
+            goto L42
+        L6e:
+            int r7 = r7 + r5
+            int r0 = r9.limit
+            if (r7 < r0) goto L7b
+            int r0 = r5 + 1
+            boolean r0 = r9.fillBuffer(r0)
+            if (r0 == 0) goto L89
+        L7b:
+            char[] r0 = r9.buffer
+            int r1 = r9.pos
+            int r1 = r1 + r5
+            char r0 = r0[r1]
+            boolean r0 = r9.isLiteral(r0)
+            if (r0 == 0) goto L89
+            return r2
+        L89:
+            int r0 = r9.pos
+            int r0 = r0 + r5
+            r9.pos = r0
+            r9.peeked = r3
+            return r3
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.gson.stream.JsonReader.peekKeyword():int");
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:51:0x0091, code lost:
-        if (isLiteral(r14) != false) goto L80;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:52:0x0093, code lost:
-        if (r9 != 2) goto L24;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:53:0x0095, code lost:
-        if (r10 == 0) goto L24;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:55:0x009b, code lost:
-        if (r11 != Long.MIN_VALUE) goto L16;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:56:0x009d, code lost:
-        if (r13 == false) goto L24;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:58:0x00a1, code lost:
-        if (r11 != 0) goto L19;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:59:0x00a3, code lost:
-        if (r13 != false) goto L24;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:60:0x00a5, code lost:
-        if (r13 == false) goto L20;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:62:0x00a8, code lost:
-        r11 = -r11;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:63:0x00a9, code lost:
-        r19.peekedLong = r11;
-        r19.pos += r8;
-        r19.peeked = 15;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:64:0x00b4, code lost:
-        return 15;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:65:0x00b5, code lost:
-        if (r9 == 2) goto L30;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:67:0x00b8, code lost:
-        if (r9 == 4) goto L30;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:69:0x00bb, code lost:
-        if (r9 != 7) goto L29;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:71:0x00be, code lost:
-        return r18;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:72:0x00bf, code lost:
-        r19.peekedNumberLength = r8;
-        r19.peeked = 16;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:73:0x00c5, code lost:
-        return 16;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:74:0x00c6, code lost:
-        return r18;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private int peekNumber() throws IOException {
-        int i;
-        char[] cArr = this.buffer;
-        int i2 = this.pos;
-        int i3 = this.limit;
-        int i4 = 0;
-        int i5 = 0;
-        char c = 0;
-        boolean z = false;
-        int i6 = 1;
-        long j = 0;
-        while (true) {
-            char c2 = 2;
-            if (i2 + i5 == i3) {
-                if (i5 == cArr.length) {
-                    return i4;
-                }
-                if (!fillBuffer(i5 + 1)) {
-                    i = i4;
-                    break;
-                }
-                i2 = this.pos;
-                i3 = this.limit;
-            }
-            char c3 = cArr[i2 + i5];
-            i = i4;
-            if (c3 != '+') {
-                if (c3 == 'E' || c3 == 'e') {
-                    if (c != 2 && c != 4) {
-                        return i;
-                    }
-                    c = 5;
-                } else if (c3 == '-') {
-                    c2 = 6;
-                    if (c == 0) {
-                        c = 1;
-                        z = true;
-                    } else if (c != 5) {
-                        return i;
-                    }
-                } else if (c3 != '.') {
-                    if (c3 < '0' || c3 > '9') {
-                        break;
-                    } else if (c == 1 || c == 0) {
-                        j = -(c3 - '0');
-                    } else if (c == 2) {
-                        if (j == 0) {
-                            return i;
-                        }
-                        long j2 = (10 * j) - (c3 - '0');
-                        int i7 = (j > (-922337203685477580L) ? 1 : (j == (-922337203685477580L) ? 0 : -1));
-                        i6 &= (i7 > 0 || (i7 == 0 && j2 < j)) ? 1 : i;
-                        j = j2;
-                    } else if (c == 3) {
-                        c = 4;
-                    } else if (c == 5 || c == 6) {
-                        c = 7;
-                    }
-                } else if (c != 2) {
-                    return i;
-                } else {
-                    c = 3;
-                }
-                i5++;
-                i4 = i;
-            } else {
-                c2 = 6;
-                if (c != 5) {
-                    return i;
-                }
-            }
-            c = c2;
-            i5++;
-            i4 = i;
-        }
+    private int peekNumber() throws java.io.IOException {
+        /*
+            Method dump skipped, instructions count: 234
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.gson.stream.JsonReader.peekNumber():int");
     }
 
     private boolean isLiteral(char c) throws IOException {
@@ -540,10 +472,10 @@ public class JsonReader implements Closeable {
                 }
                 if (c != ';') {
                     switch (c) {
-                        case '[':
+                        case ExpressTestRenderer.CLICK_STOP:
                         case ']':
                             return false;
-                        case '\\':
+                        case ExpressTestRenderer.CLICK_CLOSE:
                             break;
                         default:
                             return true;
@@ -725,130 +657,202 @@ public class JsonReader implements Closeable {
         return j;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:31:0x006c, code lost:
-        if (r1 != null) goto L40;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:32:0x006e, code lost:
-        r1 = new java.lang.StringBuilder(java.lang.Math.max((r2 - r3) * 2, 16));
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:33:0x007c, code lost:
-        r1.append(r0, r3, r2 - r3);
-        r10.pos = r2;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private String nextQuotedValue(char c) throws IOException {
-        char[] cArr = this.buffer;
-        StringBuilder sb = null;
-        do {
-            int i = this.pos;
-            int i2 = this.limit;
-            while (true) {
-                int i3 = i2;
-                int i4 = i;
-                while (i < i3) {
-                    int i5 = i + 1;
-                    char c2 = cArr[i];
-                    if (this.strictness == Strictness.STRICT && c2 < ' ') {
-                        throw syntaxError("Unescaped control characters (\\u0000-\\u001F) are not allowed in strict mode");
-                    }
-                    if (c2 == c) {
-                        this.pos = i5;
-                        int i6 = (i5 - i4) - 1;
-                        if (sb == null) {
-                            return new String(cArr, i4, i6);
-                        }
-                        sb.append(cArr, i4, i6);
-                        return sb.toString();
-                    } else if (c2 == '\\') {
-                        this.pos = i5;
-                        int i7 = i5 - i4;
-                        int i8 = i7 - 1;
-                        if (sb == null) {
-                            sb = new StringBuilder(Math.max(i7 * 2, 16));
-                        }
-                        sb.append(cArr, i4, i8);
-                        sb.append(readEscapeCharacter());
-                        i = this.pos;
-                        i2 = this.limit;
-                    } else {
-                        if (c2 == '\n') {
-                            this.lineNumber++;
-                            this.lineStart = i5;
-                        }
-                        i = i5;
-                    }
-                }
-                break;
-            }
-        } while (fillBuffer(1));
-        throw syntaxError("Unterminated string");
+    private java.lang.String nextQuotedValue(char r11) throws java.io.IOException {
+        /*
+            r10 = this;
+            char[] r0 = r10.buffer
+            r1 = 0
+        L3:
+            int r2 = r10.pos
+            int r3 = r10.limit
+        L7:
+            r4 = r3
+            r3 = r2
+        L9:
+            r5 = 16
+            r6 = 1
+            if (r2 >= r4) goto L6c
+            int r7 = r2 + 1
+            char r2 = r0[r2]
+            com.google.gson.Strictness r8 = r10.strictness
+            com.google.gson.Strictness r9 = com.google.gson.Strictness.STRICT
+            if (r8 != r9) goto L24
+            r8 = 32
+            if (r2 < r8) goto L1d
+            goto L24
+        L1d:
+            java.lang.String r11 = "Unescaped control characters (\\u0000-\\u001F) are not allowed in strict mode"
+            com.google.gson.stream.MalformedJsonException r10 = r10.syntaxError(r11)
+            throw r10
+        L24:
+            if (r2 != r11) goto L3a
+            r10.pos = r7
+            int r7 = r7 - r3
+            int r7 = r7 - r6
+            if (r1 != 0) goto L32
+            java.lang.String r10 = new java.lang.String
+            r10.<init>(r0, r3, r7)
+            return r10
+        L32:
+            r1.append(r0, r3, r7)
+            java.lang.String r10 = r1.toString()
+            return r10
+        L3a:
+            r8 = 92
+            if (r2 != r8) goto L5f
+            r10.pos = r7
+            int r7 = r7 - r3
+            int r2 = r7 + (-1)
+            if (r1 != 0) goto L50
+            int r7 = r7 * 2
+            java.lang.StringBuilder r1 = new java.lang.StringBuilder
+            int r4 = java.lang.Math.max(r7, r5)
+            r1.<init>(r4)
+        L50:
+            r1.append(r0, r3, r2)
+            char r2 = r10.readEscapeCharacter()
+            r1.append(r2)
+            int r2 = r10.pos
+            int r3 = r10.limit
+            goto L7
+        L5f:
+            r5 = 10
+            if (r2 != r5) goto L6a
+            int r2 = r10.lineNumber
+            int r2 = r2 + r6
+            r10.lineNumber = r2
+            r10.lineStart = r7
+        L6a:
+            r2 = r7
+            goto L9
+        L6c:
+            if (r1 != 0) goto L7c
+            int r1 = r2 - r3
+            int r1 = r1 * 2
+            java.lang.StringBuilder r4 = new java.lang.StringBuilder
+            int r1 = java.lang.Math.max(r1, r5)
+            r4.<init>(r1)
+            r1 = r4
+        L7c:
+            int r4 = r2 - r3
+            r1.append(r0, r3, r4)
+            r10.pos = r2
+            boolean r2 = r10.fillBuffer(r6)
+            if (r2 == 0) goto L8b
+            goto L3
+        L8b:
+            java.lang.String r11 = "Unterminated string"
+            com.google.gson.stream.MalformedJsonException r10 = r10.syntaxError(r11)
+            throw r10
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.gson.stream.JsonReader.nextQuotedValue(char):java.lang.String");
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:34:0x004a, code lost:
-        checkLenient();
-     */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x0080  */
-    /* JADX WARN: Removed duplicated region for block: B:48:0x0088  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private String nextUnquotedValue() throws IOException {
-        StringBuilder sb = null;
-        int i = 0;
-        do {
-            int i2 = 0;
-            while (true) {
-                int i3 = this.pos;
-                int i4 = i3 + i2;
-                int i5 = this.limit;
-                char[] cArr = this.buffer;
-                if (i4 < i5) {
-                    char c = cArr[i3 + i2];
-                    if (c != '\t' && c != '\n' && c != '\f' && c != '\r' && c != ' ') {
-                        if (c != '#') {
-                            if (c != ',') {
-                                if (c != '/' && c != '=') {
-                                    if (c != '{' && c != '}' && c != ':') {
-                                        if (c != ';') {
-                                            switch (c) {
-                                                case '[':
-                                                case ']':
-                                                    break;
-                                                case '\\':
-                                                    break;
-                                                default:
-                                                    i2++;
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                } else if (i2 < cArr.length) {
-                    if (fillBuffer(i2 + 1)) {
-                    }
-                } else {
-                    if (sb == null) {
-                        sb = new StringBuilder(Math.max(i2, 16));
-                    }
-                    sb.append(this.buffer, this.pos, i2);
-                    this.pos += i2;
-                }
+    private java.lang.String nextUnquotedValue() throws java.io.IOException {
+        /*
+            r7 = this;
+            r0 = 0
+            r1 = 0
+        L2:
+            r2 = r1
+        L3:
+            int r3 = r7.pos
+            int r4 = r3 + r2
+            int r5 = r7.limit
+            char[] r6 = r7.buffer
+            if (r4 >= r5) goto L4e
+            int r3 = r3 + r2
+            char r3 = r6[r3]
+            r4 = 9
+            if (r3 == r4) goto L5a
+            r4 = 10
+            if (r3 == r4) goto L5a
+            r4 = 12
+            if (r3 == r4) goto L5a
+            r4 = 13
+            if (r3 == r4) goto L5a
+            r4 = 32
+            if (r3 == r4) goto L5a
+            r4 = 35
+            if (r3 == r4) goto L4a
+            r4 = 44
+            if (r3 == r4) goto L5a
+            r4 = 47
+            if (r3 == r4) goto L4a
+            r4 = 61
+            if (r3 == r4) goto L4a
+            r4 = 123(0x7b, float:1.72E-43)
+            if (r3 == r4) goto L5a
+            r4 = 125(0x7d, float:1.75E-43)
+            if (r3 == r4) goto L5a
+            r4 = 58
+            if (r3 == r4) goto L5a
+            r4 = 59
+            if (r3 == r4) goto L4a
+            switch(r3) {
+                case 91: goto L5a;
+                case 92: goto L4a;
+                case 93: goto L5a;
+                default: goto L47;
             }
-            i = i2;
-            char[] cArr2 = this.buffer;
-            String str = sb != null ? new String(cArr2, this.pos, i) : sb.append(cArr2, this.pos, i).toString();
-            this.pos += i;
-            return str;
-        } while (fillBuffer(1));
-        char[] cArr22 = this.buffer;
-        if (sb != null) {
-        }
-        this.pos += i;
-        return str;
+        L47:
+            int r2 = r2 + 1
+            goto L3
+        L4a:
+            r7.checkLenient()
+            goto L5a
+        L4e:
+            int r3 = r6.length
+            if (r2 >= r3) goto L5c
+            int r3 = r2 + 1
+            boolean r3 = r7.fillBuffer(r3)
+            if (r3 == 0) goto L5a
+            goto L3
+        L5a:
+            r1 = r2
+            goto L7c
+        L5c:
+            if (r0 != 0) goto L69
+            java.lang.StringBuilder r0 = new java.lang.StringBuilder
+            r3 = 16
+            int r3 = java.lang.Math.max(r2, r3)
+            r0.<init>(r3)
+        L69:
+            char[] r3 = r7.buffer
+            int r4 = r7.pos
+            r0.append(r3, r4, r2)
+            int r3 = r7.pos
+            int r3 = r3 + r2
+            r7.pos = r3
+            r2 = 1
+            boolean r2 = r7.fillBuffer(r2)
+            if (r2 != 0) goto L2
+        L7c:
+            char[] r2 = r7.buffer
+            if (r0 != 0) goto L88
+            java.lang.String r0 = new java.lang.String
+            int r3 = r7.pos
+            r0.<init>(r2, r3, r1)
+            goto L92
+        L88:
+            int r3 = r7.pos
+            java.lang.StringBuilder r0 = r0.append(r2, r3, r1)
+            java.lang.String r0 = r0.toString()
+        L92:
+            int r2 = r7.pos
+            int r2 = r2 + r1
+            r7.pos = r2
+            return r0
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.gson.stream.JsonReader.nextUnquotedValue():java.lang.String");
     }
 
     private void skipQuotedValue(char c) throws IOException {
@@ -880,47 +884,74 @@ public class JsonReader implements Closeable {
         throw syntaxError("Unterminated string");
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:33:0x0048, code lost:
-        checkLenient();
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private void skipUnquotedValue() throws IOException {
-        do {
-            int i = 0;
-            while (true) {
-                int i2 = this.pos;
-                if (i2 + i < this.limit) {
-                    char c = this.buffer[i2 + i];
-                    if (c != '\t' && c != '\n' && c != '\f' && c != '\r' && c != ' ') {
-                        if (c != '#') {
-                            if (c != ',') {
-                                if (c != '/' && c != '=') {
-                                    if (c != '{' && c != '}' && c != ':') {
-                                        if (c != ';') {
-                                            switch (c) {
-                                                case '[':
-                                                case ']':
-                                                    break;
-                                                case '\\':
-                                                    break;
-                                                default:
-                                                    i++;
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                } else {
-                    this.pos = i2 + i;
-                }
+    private void skipUnquotedValue() throws java.io.IOException {
+        /*
+            r4 = this;
+        L0:
+            r0 = 0
+        L1:
+            int r1 = r4.pos
+            int r2 = r1 + r0
+            int r3 = r4.limit
+            if (r2 >= r3) goto L51
+            char[] r2 = r4.buffer
+            int r1 = r1 + r0
+            char r1 = r2[r1]
+            r2 = 9
+            if (r1 == r2) goto L4b
+            r2 = 10
+            if (r1 == r2) goto L4b
+            r2 = 12
+            if (r1 == r2) goto L4b
+            r2 = 13
+            if (r1 == r2) goto L4b
+            r2 = 32
+            if (r1 == r2) goto L4b
+            r2 = 35
+            if (r1 == r2) goto L48
+            r2 = 44
+            if (r1 == r2) goto L4b
+            r2 = 47
+            if (r1 == r2) goto L48
+            r2 = 61
+            if (r1 == r2) goto L48
+            r2 = 123(0x7b, float:1.72E-43)
+            if (r1 == r2) goto L4b
+            r2 = 125(0x7d, float:1.75E-43)
+            if (r1 == r2) goto L4b
+            r2 = 58
+            if (r1 == r2) goto L4b
+            r2 = 59
+            if (r1 == r2) goto L48
+            switch(r1) {
+                case 91: goto L4b;
+                case 92: goto L48;
+                case 93: goto L4b;
+                default: goto L45;
             }
-            this.pos += i;
-            return;
-        } while (fillBuffer(1));
+        L45:
+            int r0 = r0 + 1
+            goto L1
+        L48:
+            r4.checkLenient()
+        L4b:
+            int r1 = r4.pos
+            int r1 = r1 + r0
+            r4.pos = r1
+            return
+        L51:
+            int r1 = r1 + r0
+            r4.pos = r1
+            r0 = 1
+            boolean r0 = r4.fillBuffer(r0)
+            if (r0 != 0) goto L0
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.gson.stream.JsonReader.skipUnquotedValue():void");
     }
 
     public int nextInt() throws IOException {
@@ -976,7 +1007,7 @@ public class JsonReader implements Closeable {
         return i5;
     }
 
-    @Override // java.io.Closeable, java.lang.AutoCloseable
+    @Override
     public void close() throws IOException {
         this.peeked = 0;
         this.stack[0] = 8;
@@ -1352,7 +1383,6 @@ public class JsonReader implements Closeable {
         throw new MalformedJsonException(str + locationString() + "\nSee " + TroubleshootingGuide.createUrl("malformed-json"));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public IllegalStateException unexpectedTokenError(String str) throws IOException {
         return new IllegalStateException("Expected " + str + " but was " + peek() + locationString() + "\nSee " + TroubleshootingGuide.createUrl(peek() == JsonToken.NULL ? "adapter-not-null-safe" : "unexpected-json-structure"));
     }
@@ -1379,8 +1409,8 @@ public class JsonReader implements Closeable {
     }
 
     static {
-        JsonReaderInternalAccess.INSTANCE = new JsonReaderInternalAccess() { // from class: com.google.gson.stream.JsonReader.1
-            @Override // com.google.gson.internal.JsonReaderInternalAccess
+        JsonReaderInternalAccess.INSTANCE = new JsonReaderInternalAccess() {
+            @Override
             public void promoteNameToValue(JsonReader jsonReader) throws IOException {
                 if (jsonReader instanceof JsonTreeReader) {
                     ((JsonTreeReader) jsonReader).promoteNameToValue();

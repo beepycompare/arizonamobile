@@ -11,7 +11,6 @@ import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
 import ru.mrlargha.commonui.utils.ui.GradientText.ArizonaGradientTextView;
 import ru.mrlargha.feature.arizona.promo.R;
-/* loaded from: classes6.dex */
 public final class ManagementBinding implements ViewBinding {
     public final TextView activation;
     public final CustomCardView buttonInfo;
@@ -41,7 +40,7 @@ public final class ManagementBinding implements ViewBinding {
         this.upgrade = linearLayout5;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

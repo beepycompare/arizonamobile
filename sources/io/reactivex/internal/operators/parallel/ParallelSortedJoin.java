@@ -3,7 +3,6 @@ package io.reactivex.internal.operators.parallel;
 import androidx.compose.animation.core.MutatorMutex$$ExternalSyntheticBackportWithForwarding0;
 import io.reactivex.Flowable;
 import io.reactivex.FlowableSubscriber;
-import io.reactivex.exceptions.Exceptions;
 import io.reactivex.internal.subscriptions.SubscriptionHelper;
 import io.reactivex.internal.util.BackpressureHelper;
 import io.reactivex.parallel.ParallelFlowable;
@@ -16,7 +15,6 @@ import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class ParallelSortedJoin<T> extends Flowable<T> {
     final Comparator<? super T> comparator;
     final ParallelFlowable<List<T>> source;
@@ -26,16 +24,14 @@ public final class ParallelSortedJoin<T> extends Flowable<T> {
         this.comparator = comparator;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super T> subscriber) {
         SortedJoinSubscription sortedJoinSubscription = new SortedJoinSubscription(subscriber, this.source.parallelism(), this.comparator);
         subscriber.onSubscribe(sortedJoinSubscription);
         this.source.subscribe(sortedJoinSubscription.subscribers);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class SortedJoinSubscription<T> extends AtomicInteger implements Subscription {
+    static final class SortedJoinSubscription<T> extends AtomicInteger implements Subscription {
         private static final long serialVersionUID = 3481980673745556697L;
         volatile boolean cancelled;
         final Comparator<? super T> comparator;
@@ -60,7 +56,7 @@ public final class ParallelSortedJoin<T> extends Flowable<T> {
             this.remaining.lazySet(i);
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             if (SubscriptionHelper.validate(j)) {
                 BackpressureHelper.add(this.requested, j);
@@ -70,7 +66,7 @@ public final class ParallelSortedJoin<T> extends Flowable<T> {
             }
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             if (this.cancelled) {
                 return;
@@ -103,161 +99,30 @@ public final class ParallelSortedJoin<T> extends Flowable<T> {
             }
         }
 
-        /* JADX WARN: Code restructure failed: missing block: B:41:0x00a8, code lost:
-            if (r13 != 0) goto L69;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:43:0x00ac, code lost:
-            if (r19.cancelled == false) goto L53;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:44:0x00ae, code lost:
-            java.util.Arrays.fill(r3, (java.lang.Object) null);
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:45:0x00b2, code lost:
-            return;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:46:0x00b3, code lost:
-            r5 = r19.error.get();
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:47:0x00bc, code lost:
-            if (r5 == null) goto L55;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:48:0x00be, code lost:
-            cancelAll();
-            java.util.Arrays.fill(r3, (java.lang.Object) null);
-            r2.onError(r5);
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:49:0x00c7, code lost:
-            return;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:50:0x00c8, code lost:
-            if (r14 >= r4) goto L60;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:52:0x00d2, code lost:
-            if (r0[r14] == r3[r14].size()) goto L58;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:54:0x00d5, code lost:
-            r14 = r14 + 1;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:55:0x00d8, code lost:
-            java.util.Arrays.fill(r3, (java.lang.Object) null);
-            r2.onComplete();
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:56:0x00df, code lost:
-            return;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:58:0x00e2, code lost:
-            if (r11 == 0) goto L74;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:60:0x00eb, code lost:
-            if (r7 == Long.MAX_VALUE) goto L74;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:61:0x00ed, code lost:
-            r19.requested.addAndGet(-r11);
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:62:0x00f3, code lost:
-            r5 = get();
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:63:0x00f7, code lost:
-            if (r5 != r6) goto L82;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:64:0x00f9, code lost:
-            r5 = addAndGet(-r6);
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:65:0x00fe, code lost:
-            if (r5 != 0) goto L80;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:85:?, code lost:
-            return;
-         */
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
         void drain() {
-            int i;
-            if (getAndIncrement() != 0) {
-                return;
-            }
-            Subscriber<? super T> subscriber = this.downstream;
-            List<T>[] listArr = this.lists;
-            int[] iArr = this.indexes;
-            int length = iArr.length;
-            int i2 = 1;
-            while (true) {
-                long j = this.requested.get();
-                long j2 = 0;
-                while (true) {
-                    int i3 = (j2 > j ? 1 : (j2 == j ? 0 : -1));
-                    int i4 = 0;
-                    if (i3 == 0) {
-                        break;
-                    } else if (this.cancelled) {
-                        Arrays.fill(listArr, (Object) null);
-                        return;
-                    } else {
-                        Throwable th = this.error.get();
-                        if (th != null) {
-                            cancelAll();
-                            Arrays.fill(listArr, (Object) null);
-                            subscriber.onError(th);
-                            return;
-                        }
-                        int i5 = -1;
-                        T t = (Object) null;
-                        while (i4 < length) {
-                            List<T> list = listArr[i4];
-                            int i6 = iArr[i4];
-                            if (list.size() != i6) {
-                                if (t == null) {
-                                    t = list.get(i6);
-                                } else {
-                                    T t2 = list.get(i6);
-                                    try {
-                                        if (this.comparator.compare(t, t2) > 0) {
-                                            t = t2;
-                                        }
-                                    } catch (Throwable th2) {
-                                        Exceptions.throwIfFatal(th2);
-                                        cancelAll();
-                                        Arrays.fill(listArr, (Object) null);
-                                        if (!MutatorMutex$$ExternalSyntheticBackportWithForwarding0.m(this.error, null, th2)) {
-                                            RxJavaPlugins.onError(th2);
-                                        }
-                                        subscriber.onError(this.error.get());
-                                        return;
-                                    }
-                                }
-                                i5 = i4;
-                            }
-                            i4++;
-                        }
-                        if (t == null) {
-                            Arrays.fill(listArr, (Object) null);
-                            subscriber.onComplete();
-                            return;
-                        }
-                        subscriber.onNext(t);
-                        iArr[i5] = iArr[i5] + 1;
-                        j2++;
-                    }
-                }
-                i2 = i;
-            }
+            /*
+                Method dump skipped, instructions count: 260
+                To view this dump add '--comments-level debug' option
+            */
+            throw new UnsupportedOperationException("Method not decompiled: io.reactivex.internal.operators.parallel.ParallelSortedJoin.SortedJoinSubscription.drain():void");
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class SortedJoinInnerSubscriber<T> extends AtomicReference<Subscription> implements FlowableSubscriber<List<T>> {
+    static final class SortedJoinInnerSubscriber<T> extends AtomicReference<Subscription> implements FlowableSubscriber<List<T>> {
         private static final long serialVersionUID = 6751017204873808094L;
         final int index;
         final SortedJoinSubscription<T> parent;
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
         }
 
-        @Override // org.reactivestreams.Subscriber
-        public /* bridge */ /* synthetic */ void onNext(Object obj) {
+        @Override
+        public void onNext(Object obj) {
             onNext((List) ((List) obj));
         }
 
@@ -266,7 +131,7 @@ public final class ParallelSortedJoin<T> extends Flowable<T> {
             this.index = i;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             SubscriptionHelper.setOnce(this, subscription, Long.MAX_VALUE);
         }
@@ -275,7 +140,7 @@ public final class ParallelSortedJoin<T> extends Flowable<T> {
             this.parent.innerNext(list, this.index);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             this.parent.innerError(th);
         }

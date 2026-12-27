@@ -9,7 +9,6 @@ import android.view.contentcapture.ContentCaptureSession;
 import androidx.compose.ui.contentcapture.ContentCaptureSessionWrapper;
 import java.util.List;
 import java.util.Objects;
-/* loaded from: classes2.dex */
 public class ContentCaptureSessionCompat implements ContentCaptureSessionWrapper {
     private static final String KEY_VIEW_TREE_APPEARED = "TREAT_AS_VIEW_TREE_APPEARED";
     private static final String KEY_VIEW_TREE_APPEARING = "TREAT_AS_VIEW_TREE_APPEARING";
@@ -29,7 +28,7 @@ public class ContentCaptureSessionCompat implements ContentCaptureSessionWrapper
         this.mView = view;
     }
 
-    @Override // androidx.compose.ui.contentcapture.ContentCaptureSessionWrapper
+    @Override
     public AutofillId newAutofillId(long j) {
         if (Build.VERSION.SDK_INT >= 29) {
             return Api29Impl.newAutofillId((ContentCaptureSession) this.mWrappedObj, ((AutofillIdCompat) Objects.requireNonNull(ViewCompatShims.getAutofillId(this.mView))).toAutofillId(), j);
@@ -37,7 +36,7 @@ public class ContentCaptureSessionCompat implements ContentCaptureSessionWrapper
         return null;
     }
 
-    @Override // androidx.compose.ui.contentcapture.ContentCaptureSessionWrapper
+    @Override
     public ViewStructureCompat newVirtualViewStructure(AutofillId autofillId, long j) {
         if (Build.VERSION.SDK_INT >= 29) {
             return ViewStructureCompat.toViewStructureCompat(Api29Impl.newVirtualViewStructure((ContentCaptureSession) this.mWrappedObj, autofillId, j));
@@ -45,28 +44,28 @@ public class ContentCaptureSessionCompat implements ContentCaptureSessionWrapper
         return null;
     }
 
-    @Override // androidx.compose.ui.contentcapture.ContentCaptureSessionWrapper
+    @Override
     public void notifyViewAppeared(ViewStructure viewStructure) {
         if (Build.VERSION.SDK_INT >= 29) {
             Api29Impl.notifyViewAppeared((ContentCaptureSession) this.mWrappedObj, viewStructure);
         }
     }
 
-    @Override // androidx.compose.ui.contentcapture.ContentCaptureSessionWrapper
+    @Override
     public void notifyViewDisappeared(AutofillId autofillId) {
         if (Build.VERSION.SDK_INT >= 29) {
             Api29Impl.notifyViewDisappeared((ContentCaptureSession) this.mWrappedObj, autofillId);
         }
     }
 
-    @Override // androidx.compose.ui.contentcapture.ContentCaptureSessionWrapper
+    @Override
     public void flush() {
         if (Build.VERSION.SDK_INT >= 29) {
             Api29Impl.notifyViewsDisappeared((ContentCaptureSession) this.mWrappedObj, ((AutofillIdCompat) Objects.requireNonNull(ViewCompatShims.getAutofillId(this.mView))).toAutofillId(), new long[]{Long.MIN_VALUE});
         }
     }
 
-    @Override // androidx.compose.ui.contentcapture.ContentCaptureSessionWrapper
+    @Override
     public void notifyViewsAppeared(List<ViewStructure> list) {
         if (Build.VERSION.SDK_INT >= 34) {
             Api34Impl.notifyViewsAppeared((ContentCaptureSession) this.mWrappedObj, list);
@@ -92,7 +91,7 @@ public class ContentCaptureSessionCompat implements ContentCaptureSessionWrapper
         }
     }
 
-    @Override // androidx.compose.ui.contentcapture.ContentCaptureSessionWrapper
+    @Override
     public void notifyViewsDisappeared(long[] jArr) {
         if (Build.VERSION.SDK_INT >= 34) {
             Api29Impl.notifyViewsDisappeared((ContentCaptureSession) this.mWrappedObj, ((AutofillIdCompat) Objects.requireNonNull(ViewCompatShims.getAutofillId(this.mView))).toAutofillId(), jArr);
@@ -107,14 +106,13 @@ public class ContentCaptureSessionCompat implements ContentCaptureSessionWrapper
         }
     }
 
-    @Override // androidx.compose.ui.contentcapture.ContentCaptureSessionWrapper
+    @Override
     public void notifyViewTextChanged(AutofillId autofillId, CharSequence charSequence) {
         if (Build.VERSION.SDK_INT >= 29) {
             Api29Impl.notifyViewTextChanged((ContentCaptureSession) this.mWrappedObj, autofillId, charSequence);
         }
     }
 
-    /* loaded from: classes2.dex */
     private static class Api34Impl {
         private Api34Impl() {
         }
@@ -124,7 +122,6 @@ public class ContentCaptureSessionCompat implements ContentCaptureSessionWrapper
         }
     }
 
-    /* loaded from: classes2.dex */
     private static class Api29Impl {
         private Api29Impl() {
         }
@@ -158,7 +155,6 @@ public class ContentCaptureSessionCompat implements ContentCaptureSessionWrapper
         }
     }
 
-    /* loaded from: classes2.dex */
     private static class Api23Impl {
         private Api23Impl() {
         }

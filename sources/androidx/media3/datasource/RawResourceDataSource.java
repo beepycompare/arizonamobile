@@ -16,7 +16,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.channels.FileChannel;
 import java.util.List;
-/* loaded from: classes2.dex */
 public final class RawResourceDataSource extends BaseDataSource {
     @Deprecated
     public static final String RAW_RESOURCE_SCHEME = "rawresource";
@@ -27,7 +26,6 @@ public final class RawResourceDataSource extends BaseDataSource {
     private InputStream inputStream;
     private boolean opened;
 
-    /* loaded from: classes2.dex */
     public static class RawResourceDataSourceException extends DataSourceException {
         @Deprecated
         public RawResourceDataSourceException(String str) {
@@ -54,7 +52,7 @@ public final class RawResourceDataSource extends BaseDataSource {
         this.applicationContext = context.getApplicationContext();
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public long open(DataSpec dataSpec) throws RawResourceDataSourceException {
         this.dataSpec = dataSpec;
         transferInitializing(dataSpec);
@@ -169,7 +167,7 @@ public final class RawResourceDataSource extends BaseDataSource {
         }
     }
 
-    @Override // androidx.media3.common.DataReader
+    @Override
     public int read(byte[] bArr, int i, int i2) throws RawResourceDataSourceException {
         if (i2 == 0) {
             return 0;
@@ -200,7 +198,7 @@ public final class RawResourceDataSource extends BaseDataSource {
         return read;
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public Uri getUri() {
         DataSpec dataSpec = this.dataSpec;
         if (dataSpec != null) {
@@ -209,7 +207,7 @@ public final class RawResourceDataSource extends BaseDataSource {
         return null;
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public void close() throws RawResourceDataSourceException {
         this.dataSpec = null;
         try {

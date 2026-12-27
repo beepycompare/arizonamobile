@@ -1,0 +1,3 @@
+package hilt_aggregated_deps;
+public class _com_miami_game_core_play_country_fake_PlayCountryResolverModule {
+}

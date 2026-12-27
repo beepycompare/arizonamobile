@@ -7,7 +7,6 @@ import com.bumptech.glide.request.target.CustomViewTarget;
 import com.bumptech.glide.request.target.SizeReadyCallback;
 import com.bumptech.glide.request.transition.Transition;
 import java.util.Arrays;
-/* loaded from: classes4.dex */
 public class ViewPreloadSizeProvider<T> implements ListPreloader.PreloadSizeProvider<T>, SizeReadyCallback {
     private int[] size;
     private SizeViewTarget viewTarget;
@@ -21,7 +20,7 @@ public class ViewPreloadSizeProvider<T> implements ListPreloader.PreloadSizeProv
         sizeViewTarget.getSize(this);
     }
 
-    @Override // com.bumptech.glide.ListPreloader.PreloadSizeProvider
+    @Override
     public int[] getPreloadSize(T t, int i, int i2) {
         int[] iArr = this.size;
         if (iArr == null) {
@@ -30,7 +29,7 @@ public class ViewPreloadSizeProvider<T> implements ListPreloader.PreloadSizeProv
         return Arrays.copyOf(iArr, iArr.length);
     }
 
-    @Override // com.bumptech.glide.request.target.SizeReadyCallback
+    @Override
     public void onSizeReady(int i, int i2) {
         this.size = new int[]{i, i2};
         this.viewTarget = null;
@@ -44,17 +43,16 @@ public class ViewPreloadSizeProvider<T> implements ListPreloader.PreloadSizeProv
         }
     }
 
-    /* loaded from: classes4.dex */
     static final class SizeViewTarget extends CustomViewTarget<View, Object> {
-        @Override // com.bumptech.glide.request.target.Target
+        @Override
         public void onLoadFailed(Drawable drawable) {
         }
 
-        @Override // com.bumptech.glide.request.target.CustomViewTarget
+        @Override
         protected void onResourceCleared(Drawable drawable) {
         }
 
-        @Override // com.bumptech.glide.request.target.Target
+        @Override
         public void onResourceReady(Object obj, Transition<? super Object> transition) {
         }
 

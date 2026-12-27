@@ -18,8 +18,6 @@ import java.util.Map;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.locks.Condition;
 import java.util.concurrent.locks.Lock;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class zabd implements zabv, zat {
     final Map zaa;
     final ClientSettings zac;
@@ -56,7 +54,7 @@ public final class zabd implements zabv, zat {
         this.zan = new zaas(this);
     }
 
-    @Override // com.google.android.gms.common.api.internal.ConnectionCallbacks
+    @Override
     public final void onConnected(Bundle bundle) {
         this.zai.lock();
         try {
@@ -66,7 +64,7 @@ public final class zabd implements zabv, zat {
         }
     }
 
-    @Override // com.google.android.gms.common.api.internal.ConnectionCallbacks
+    @Override
     public final void onConnectionSuspended(int i) {
         this.zai.lock();
         try {
@@ -76,7 +74,7 @@ public final class zabd implements zabv, zat {
         }
     }
 
-    @Override // com.google.android.gms.common.api.internal.zat
+    @Override
     public final void zaa(ConnectionResult connectionResult, Api api, boolean z) {
         this.zai.lock();
         try {
@@ -86,20 +84,20 @@ public final class zabd implements zabv, zat {
         }
     }
 
-    @Override // com.google.android.gms.common.api.internal.zabv
+    @Override
     public final BaseImplementation.ApiMethodImpl zab(BaseImplementation.ApiMethodImpl apiMethodImpl) {
         apiMethodImpl.zak();
         this.zan.zab(apiMethodImpl);
         return apiMethodImpl;
     }
 
-    @Override // com.google.android.gms.common.api.internal.zabv
+    @Override
     public final BaseImplementation.ApiMethodImpl zac(BaseImplementation.ApiMethodImpl apiMethodImpl) {
         apiMethodImpl.zak();
         return this.zan.zac(apiMethodImpl);
     }
 
-    @Override // com.google.android.gms.common.api.internal.zabv
+    @Override
     public final ConnectionResult zad(Api api) {
         Map map = this.zaa;
         Api.AnyClientKey zac = api.zac();
@@ -116,12 +114,12 @@ public final class zabd implements zabv, zat {
         return null;
     }
 
-    @Override // com.google.android.gms.common.api.internal.zabv
+    @Override
     public final void zae() {
         this.zan.zae();
     }
 
-    @Override // com.google.android.gms.common.api.internal.zabv
+    @Override
     public final ConnectionResult zaf() {
         zae();
         while (this.zan instanceof zaar) {
@@ -139,7 +137,7 @@ public final class zabd implements zabv, zat {
         return connectionResult != null ? connectionResult : new ConnectionResult(13, null);
     }
 
-    @Override // com.google.android.gms.common.api.internal.zabv
+    @Override
     public final ConnectionResult zag(long j, TimeUnit timeUnit) {
         zae();
         long nanos = timeUnit.toNanos(j);
@@ -165,40 +163,40 @@ public final class zabd implements zabv, zat {
         return connectionResult != null ? connectionResult : new ConnectionResult(13, null);
     }
 
-    @Override // com.google.android.gms.common.api.internal.zabv
+    @Override
     public final void zah() {
         if (this.zan.zad()) {
             this.zab.clear();
         }
     }
 
-    @Override // com.google.android.gms.common.api.internal.zabv
+    @Override
     public final boolean zai() {
         return this.zan instanceof zaag;
     }
 
-    @Override // com.google.android.gms.common.api.internal.zabv
+    @Override
     public final boolean zaj() {
         return this.zan instanceof zaar;
     }
 
-    @Override // com.google.android.gms.common.api.internal.zabv
+    @Override
     public final boolean zak(SignInConnectionListener signInConnectionListener) {
         return false;
     }
 
-    @Override // com.google.android.gms.common.api.internal.zabv
+    @Override
     public final void zal() {
         if (this.zan instanceof zaag) {
             ((zaag) this.zan).zai();
         }
     }
 
-    @Override // com.google.android.gms.common.api.internal.zabv
+    @Override
     public final void zam() {
     }
 
-    @Override // com.google.android.gms.common.api.internal.zabv
+    @Override
     public final void zan(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
         String.valueOf(str);
         printWriter.append((CharSequence) str).append("mState=").println(this.zan);
@@ -209,8 +207,7 @@ public final class zabd implements zabv, zat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zao() {
+    final void zao() {
         zabd zabdVar;
         Lock lock = this.zai;
         lock.lock();
@@ -233,8 +230,7 @@ public final class zabd implements zabv, zat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zap() {
+    final void zap() {
         this.zai.lock();
         try {
             this.zag.zad();
@@ -246,8 +242,7 @@ public final class zabd implements zabv, zat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zaq(ConnectionResult connectionResult) {
+    final void zaq(ConnectionResult connectionResult) {
         this.zai.lock();
         try {
             this.zao = connectionResult;
@@ -259,25 +254,21 @@ public final class zabd implements zabv, zat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zar(zabb zabbVar) {
+    final void zar(zabb zabbVar) {
         zabc zabcVar = this.zam;
         zabcVar.sendMessage(zabcVar.obtainMessage(1, zabbVar));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zas(RuntimeException runtimeException) {
+    final void zas(RuntimeException runtimeException) {
         zabc zabcVar = this.zam;
         zabcVar.sendMessage(zabcVar.obtainMessage(2, runtimeException));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ Lock zat() {
+    final Lock zat() {
         return this.zai;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ zaba zau() {
+    final zaba zau() {
         return this.zan;
     }
 }

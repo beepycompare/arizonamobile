@@ -5,24 +5,21 @@ import io.appmetrica.analytics.coreapi.internal.backport.Provider;
 import io.appmetrica.analytics.coreapi.internal.identifiers.AdTrackingInfo;
 import io.appmetrica.analytics.coreapi.internal.identifiers.AdTrackingInfoResult;
 import io.appmetrica.analytics.coreapi.internal.identifiers.IdentifierStatus;
-/* loaded from: classes5.dex */
 public final class K implements H {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final H f626a;
+    public final H f625a;
 
     public K(H h) {
-        this.f626a = h;
+        this.f625a = h;
     }
 
-    @Override // io.appmetrica.analytics.impl.H
+    @Override
     public final AdTrackingInfoResult a(Context context) {
         return a(new I(this, context));
     }
 
-    @Override // io.appmetrica.analytics.impl.H
-    public final AdTrackingInfoResult a(Context context, InterfaceC0145bj interfaceC0145bj) {
-        return a(new J(this, context, interfaceC0145bj));
+    @Override
+    public final AdTrackingInfoResult a(Context context, InterfaceC0146bj interfaceC0146bj) {
+        return a(new J(this, context, interfaceC0146bj));
     }
 
     public static AdTrackingInfoResult a(Provider provider) {

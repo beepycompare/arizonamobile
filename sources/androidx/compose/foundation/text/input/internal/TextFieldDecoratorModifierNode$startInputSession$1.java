@@ -24,35 +24,30 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.AdaptedFunctionReference;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.flow.MutableSharedFlow;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: TextFieldDecoratorModifier.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 1, 0}, xi = 48)
 @DebugMetadata(c = "androidx.compose.foundation.text.input.internal.TextFieldDecoratorModifierNode$startInputSession$1", f = "TextFieldDecoratorModifier.kt", i = {}, l = {817}, m = "invokeSuspend", n = {}, s = {}, v = 1)
-/* loaded from: classes.dex */
-public final class TextFieldDecoratorModifierNode$startInputSession$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-    final /* synthetic */ ReceiveContentConfiguration $receiveContentConfiguration;
+final class TextFieldDecoratorModifierNode$startInputSession$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+    final ReceiveContentConfiguration $receiveContentConfiguration;
     int label;
-    final /* synthetic */ TextFieldDecoratorModifierNode this$0;
+    final TextFieldDecoratorModifierNode this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public TextFieldDecoratorModifierNode$startInputSession$1(TextFieldDecoratorModifierNode textFieldDecoratorModifierNode, ReceiveContentConfiguration receiveContentConfiguration, Continuation<? super TextFieldDecoratorModifierNode$startInputSession$1> continuation) {
+    TextFieldDecoratorModifierNode$startInputSession$1(TextFieldDecoratorModifierNode textFieldDecoratorModifierNode, ReceiveContentConfiguration receiveContentConfiguration, Continuation<? super TextFieldDecoratorModifierNode$startInputSession$1> continuation) {
         super(2, continuation);
         this.this$0 = textFieldDecoratorModifierNode;
         this.$receiveContentConfiguration = receiveContentConfiguration;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         return new TextFieldDecoratorModifierNode$startInputSession$1(this.this$0, this.$receiveContentConfiguration, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
         return ((TextFieldDecoratorModifierNode$startInputSession$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;
@@ -70,38 +65,33 @@ public final class TextFieldDecoratorModifierNode$startInputSession$1 extends Su
         throw new KotlinNothingValueException();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* compiled from: TextFieldDecoratorModifier.kt */
     @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0001\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Landroidx/compose/ui/platform/PlatformTextInputSessionScope;"}, k = 3, mv = {2, 1, 0}, xi = 48)
     @DebugMetadata(c = "androidx.compose.foundation.text.input.internal.TextFieldDecoratorModifierNode$startInputSession$1$1", f = "TextFieldDecoratorModifier.kt", i = {}, l = {818}, m = "invokeSuspend", n = {}, s = {}, v = 1)
-    /* renamed from: androidx.compose.foundation.text.input.internal.TextFieldDecoratorModifierNode$startInputSession$1$1  reason: invalid class name */
-    /* loaded from: classes.dex */
-    public static final class AnonymousClass1 extends SuspendLambda implements Function2<PlatformTextInputSessionScope, Continuation<?>, Object> {
-        final /* synthetic */ ReceiveContentConfiguration $receiveContentConfiguration;
-        private /* synthetic */ Object L$0;
+    static final class AnonymousClass1 extends SuspendLambda implements Function2<PlatformTextInputSessionScope, Continuation<?>, Object> {
+        final ReceiveContentConfiguration $receiveContentConfiguration;
+        private Object L$0;
         int label;
-        final /* synthetic */ TextFieldDecoratorModifierNode this$0;
+        final TextFieldDecoratorModifierNode this$0;
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         AnonymousClass1(TextFieldDecoratorModifierNode textFieldDecoratorModifierNode, ReceiveContentConfiguration receiveContentConfiguration, Continuation<? super AnonymousClass1> continuation) {
             super(2, continuation);
             this.this$0 = textFieldDecoratorModifierNode;
             this.$receiveContentConfiguration = receiveContentConfiguration;
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
             AnonymousClass1 anonymousClass1 = new AnonymousClass1(this.this$0, this.$receiveContentConfiguration, continuation);
             anonymousClass1.L$0 = obj;
             return anonymousClass1;
         }
 
-        @Override // kotlin.jvm.functions.Function2
+        @Override
         public final Object invoke(PlatformTextInputSessionScope platformTextInputSessionScope, Continuation<?> continuation) {
             return ((AnonymousClass1) create(platformTextInputSessionScope, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        @Override
         public final Object invokeSuspend(Object obj) {
             Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
             int i = this.label;
@@ -114,8 +104,8 @@ public final class TextFieldDecoratorModifierNode$startInputSession$1 extends Su
                 ReceiveContentConfiguration receiveContentConfiguration = this.$receiveContentConfiguration;
                 C00161 c00161 = new C00161(this.this$0);
                 final TextFieldDecoratorModifierNode textFieldDecoratorModifierNode = this.this$0;
-                Function0 function0 = new Function0() { // from class: androidx.compose.foundation.text.input.internal.TextFieldDecoratorModifierNode$startInputSession$1$1$$ExternalSyntheticLambda0
-                    @Override // kotlin.jvm.functions.Function0
+                Function0 function0 = new Function0() {
+                    @Override
                     public final Object invoke() {
                         return TextFieldDecoratorModifierNode$startInputSession$1.AnonymousClass1.invokeSuspend$lambda$0(TextFieldDecoratorModifierNode.this);
                     }
@@ -124,8 +114,8 @@ public final class TextFieldDecoratorModifierNode$startInputSession$1 extends Su
                 ViewConfiguration viewConfiguration = (ViewConfiguration) CompositionLocalConsumerModifierNodeKt.currentValueOf(this.this$0, CompositionLocalsKt.getLocalViewConfiguration());
                 final TextFieldDecoratorModifierNode textFieldDecoratorModifierNode2 = this.this$0;
                 this.label = 1;
-                if (AndroidTextInputSession_androidKt.platformSpecificTextInputSession(platformTextInputSessionScope, textFieldState, textLayoutState, imeOptions$foundation, receiveContentConfiguration, c00161, function0, stylusHandwritingTrigger, viewConfiguration, new Function1() { // from class: androidx.compose.foundation.text.input.internal.TextFieldDecoratorModifierNode$startInputSession$1$1$$ExternalSyntheticLambda1
-                    @Override // kotlin.jvm.functions.Function1
+                if (AndroidTextInputSession_androidKt.platformSpecificTextInputSession(platformTextInputSessionScope, textFieldState, textLayoutState, imeOptions$foundation, receiveContentConfiguration, c00161, function0, stylusHandwritingTrigger, viewConfiguration, new Function1() {
+                    @Override
                     public final Object invoke(Object obj2) {
                         return TextFieldDecoratorModifierNode$startInputSession$1.AnonymousClass1.invokeSuspend$lambda$1(TextFieldDecoratorModifierNode.this, ((Boolean) obj2).booleanValue());
                     }
@@ -140,36 +130,29 @@ public final class TextFieldDecoratorModifierNode$startInputSession$1 extends Su
             throw new KotlinNothingValueException();
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* compiled from: TextFieldDecoratorModifier.kt */
         @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
-        /* renamed from: androidx.compose.foundation.text.input.internal.TextFieldDecoratorModifierNode$startInputSession$1$1$1  reason: invalid class name and collision with other inner class name */
-        /* loaded from: classes.dex */
-        public static final /* synthetic */ class C00161 extends AdaptedFunctionReference implements Function1<ImeAction, Unit> {
+        static final class C00161 extends AdaptedFunctionReference implements Function1<ImeAction, Unit> {
             C00161(Object obj) {
                 super(1, obj, TextFieldDecoratorModifierNode.class, "onImeActionPerformed", "onImeActionPerformed-KlQnJC8(I)Z", 8);
             }
 
-            @Override // kotlin.jvm.functions.Function1
-            public /* bridge */ /* synthetic */ Unit invoke(ImeAction imeAction) {
+            @Override
+            public Unit invoke(ImeAction imeAction) {
                 m1866invokeKlQnJC8(imeAction.m7779unboximpl());
                 return Unit.INSTANCE;
             }
 
-            /* renamed from: invoke-KlQnJC8  reason: not valid java name */
             public final void m1866invokeKlQnJC8(int i) {
                 ((TextFieldDecoratorModifierNode) this.receiver).m1864onImeActionPerformedKlQnJC8(i);
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static final Unit invokeSuspend$lambda$0(TextFieldDecoratorModifierNode textFieldDecoratorModifierNode) {
+        static final Unit invokeSuspend$lambda$0(TextFieldDecoratorModifierNode textFieldDecoratorModifierNode) {
             textFieldDecoratorModifierNode.getTextFieldSelectionState().updateTextToolbarState(TextToolbarState.Selection);
             return Unit.INSTANCE;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static final Unit invokeSuspend$lambda$1(TextFieldDecoratorModifierNode textFieldDecoratorModifierNode, boolean z) {
+        static final Unit invokeSuspend$lambda$1(TextFieldDecoratorModifierNode textFieldDecoratorModifierNode, boolean z) {
             textFieldDecoratorModifierNode.getTextFieldSelectionState().setInTouchMode(z);
             return Unit.INSTANCE;
         }

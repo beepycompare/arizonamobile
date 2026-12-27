@@ -2,7 +2,6 @@ package com.google.firebase.crashlytics.internal.model;
 
 import com.google.common.base.Ascii;
 import com.google.firebase.crashlytics.internal.model.CrashlyticsReport;
-/* loaded from: classes4.dex */
 final class AutoValue_CrashlyticsReport_Session_Device extends CrashlyticsReport.Session.Device {
     private final int arch;
     private final int cores;
@@ -26,47 +25,47 @@ final class AutoValue_CrashlyticsReport_Session_Device extends CrashlyticsReport
         this.modelClass = str3;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Device
+    @Override
     public int getArch() {
         return this.arch;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Device
+    @Override
     public String getModel() {
         return this.model;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Device
+    @Override
     public int getCores() {
         return this.cores;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Device
+    @Override
     public long getRam() {
         return this.ram;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Device
+    @Override
     public long getDiskSpace() {
         return this.diskSpace;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Device
+    @Override
     public boolean isSimulator() {
         return this.simulator;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Device
+    @Override
     public int getState() {
         return this.state;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Device
+    @Override
     public String getManufacturer() {
         return this.manufacturer;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Device
+    @Override
     public String getModelClass() {
         return this.modelClass;
     }
@@ -94,9 +93,7 @@ final class AutoValue_CrashlyticsReport_Session_Device extends CrashlyticsReport
         return this.modelClass.hashCode() ^ ((((((((((((((((this.arch ^ 1000003) * 1000003) ^ this.model.hashCode()) * 1000003) ^ this.cores) * 1000003) ^ ((int) (j ^ (j >>> 32)))) * 1000003) ^ ((int) (j2 ^ (j2 >>> 32)))) * 1000003) ^ (this.simulator ? 1231 : 1237)) * 1000003) ^ this.state) * 1000003) ^ this.manufacturer.hashCode()) * 1000003);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class Builder extends CrashlyticsReport.Session.Device.Builder {
+    static final class Builder extends CrashlyticsReport.Session.Device.Builder {
         private int arch;
         private int cores;
         private long diskSpace;
@@ -108,14 +105,17 @@ final class AutoValue_CrashlyticsReport_Session_Device extends CrashlyticsReport
         private boolean simulator;
         private int state;
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Device.Builder
+        Builder() {
+        }
+
+        @Override
         public CrashlyticsReport.Session.Device.Builder setArch(int i) {
             this.arch = i;
             this.set$0 = (byte) (this.set$0 | 1);
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Device.Builder
+        @Override
         public CrashlyticsReport.Session.Device.Builder setModel(String str) {
             if (str == null) {
                 throw new NullPointerException("Null model");
@@ -124,42 +124,42 @@ final class AutoValue_CrashlyticsReport_Session_Device extends CrashlyticsReport
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Device.Builder
+        @Override
         public CrashlyticsReport.Session.Device.Builder setCores(int i) {
             this.cores = i;
             this.set$0 = (byte) (this.set$0 | 2);
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Device.Builder
+        @Override
         public CrashlyticsReport.Session.Device.Builder setRam(long j) {
             this.ram = j;
             this.set$0 = (byte) (this.set$0 | 4);
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Device.Builder
+        @Override
         public CrashlyticsReport.Session.Device.Builder setDiskSpace(long j) {
             this.diskSpace = j;
             this.set$0 = (byte) (this.set$0 | 8);
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Device.Builder
+        @Override
         public CrashlyticsReport.Session.Device.Builder setSimulator(boolean z) {
             this.simulator = z;
             this.set$0 = (byte) (this.set$0 | Ascii.DLE);
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Device.Builder
+        @Override
         public CrashlyticsReport.Session.Device.Builder setState(int i) {
             this.state = i;
             this.set$0 = (byte) (this.set$0 | 32);
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Device.Builder
+        @Override
         public CrashlyticsReport.Session.Device.Builder setManufacturer(String str) {
             if (str == null) {
                 throw new NullPointerException("Null manufacturer");
@@ -168,7 +168,7 @@ final class AutoValue_CrashlyticsReport_Session_Device extends CrashlyticsReport
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Device.Builder
+        @Override
         public CrashlyticsReport.Session.Device.Builder setModelClass(String str) {
             if (str == null) {
                 throw new NullPointerException("Null modelClass");
@@ -177,7 +177,7 @@ final class AutoValue_CrashlyticsReport_Session_Device extends CrashlyticsReport
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Device.Builder
+        @Override
         public CrashlyticsReport.Session.Device build() {
             if (this.set$0 != 63 || this.model == null || this.manufacturer == null || this.modelClass == null) {
                 StringBuilder sb = new StringBuilder();

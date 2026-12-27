@@ -3,7 +3,6 @@ package com.google.android.material.navigationrail;
 import android.content.Context;
 import android.view.View;
 import android.widget.FrameLayout;
-/* loaded from: classes4.dex */
 public class NavigationRailFrameLayout extends FrameLayout {
     int paddingTop;
     boolean scrollingEnabled;
@@ -22,7 +21,7 @@ public class NavigationRailFrameLayout extends FrameLayout {
         this.scrollingEnabled = z;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
+    @Override
     protected void onMeasure(int i, int i2) {
         super.onMeasure(i, i2);
         int childCount = getChildCount();
@@ -45,7 +44,7 @@ public class NavigationRailFrameLayout extends FrameLayout {
         setMeasuredDimension(getMeasuredWidth(), Math.max(size, this.paddingTop + i3 + childAt.getMeasuredHeight() + layoutParams2.bottomMargin + layoutParams2.topMargin));
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    @Override
     protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
         super.onLayout(z, i, i2, i3, i4);
         int childCount = getChildCount();

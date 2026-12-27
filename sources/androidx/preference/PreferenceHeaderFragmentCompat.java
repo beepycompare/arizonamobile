@@ -23,9 +23,7 @@ import androidx.preference.PreferenceFragmentCompat;
 import androidx.slidingpanelayout.widget.SlidingPaneLayout;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: PreferenceHeaderFragmentCompat.kt */
 @Metadata(d1 = {"\u0000b\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0003\b&\u0018\u00002\u00020\u00012\u00020\u0002:\u0001&B\u0005¢\u0006\u0002\u0010\u0003J\u0010\u0010\n\u001a\u00020\u00072\u0006\u0010\u000b\u001a\u00020\fH\u0002J\u0010\u0010\r\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u0010H\u0017J\n\u0010\u0011\u001a\u0004\u0018\u00010\u0001H\u0016J\b\u0010\u0012\u001a\u00020\u0013H&J$\u0010\u0014\u001a\u00020\u00152\u0006\u0010\u000b\u001a\u00020\f2\b\u0010\u0016\u001a\u0004\u0018\u00010\u00172\b\u0010\u0018\u001a\u0004\u0018\u00010\u0019H\u0017J\u0018\u0010\u001a\u001a\u00020\u001b2\u0006\u0010\u001c\u001a\u00020\u00132\u0006\u0010\u001d\u001a\u00020\u001eH\u0017J\u001a\u0010\u001f\u001a\u00020\u000e2\u0006\u0010 \u001a\u00020\u00152\b\u0010\u0018\u001a\u0004\u0018\u00010\u0019H\u0017J\u0012\u0010!\u001a\u00020\u000e2\b\u0010\u0018\u001a\u0004\u0018\u00010\u0019H\u0016J\u0012\u0010\"\u001a\u00020\u000e2\b\u0010#\u001a\u0004\u0018\u00010$H\u0002J\u0010\u0010\"\u001a\u00020\u000e2\u0006\u0010%\u001a\u00020\u001eH\u0002R\u0010\u0010\u0004\u001a\u0004\u0018\u00010\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u0011\u0010\u0006\u001a\u00020\u00078F¢\u0006\u0006\u001a\u0004\b\b\u0010\t¨\u0006'"}, d2 = {"Landroidx/preference/PreferenceHeaderFragmentCompat;", "Landroidx/fragment/app/Fragment;", "Landroidx/preference/PreferenceFragmentCompat$OnPreferenceStartFragmentCallback;", "()V", "onBackPressedCallback", "Landroidx/activity/OnBackPressedCallback;", "slidingPaneLayout", "Landroidx/slidingpanelayout/widget/SlidingPaneLayout;", "getSlidingPaneLayout", "()Landroidx/slidingpanelayout/widget/SlidingPaneLayout;", "buildContentView", "inflater", "Landroid/view/LayoutInflater;", "onAttach", "", "context", "Landroid/content/Context;", "onCreateInitialDetailFragment", "onCreatePreferenceHeader", "Landroidx/preference/PreferenceFragmentCompat;", "onCreateView", "Landroid/view/View;", TtmlNode.RUBY_CONTAINER, "Landroid/view/ViewGroup;", "savedInstanceState", "Landroid/os/Bundle;", "onPreferenceStartFragment", "", "caller", "pref", "Landroidx/preference/Preference;", "onViewCreated", "view", "onViewStateRestored", "openPreferenceHeader", AccessibilityNodeInfoCompat.MathInfoCompat.MATH_ATTRIBUTE_INTENT, "Landroid/content/Intent;", "header", "InnerOnBackPressedCallback", "preference_release"}, k = 1, mv = {1, 6, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public abstract class PreferenceHeaderFragmentCompat extends Fragment implements PreferenceFragmentCompat.OnPreferenceStartFragmentCallback {
     private OnBackPressedCallback onBackPressedCallback;
 
@@ -35,7 +33,7 @@ public abstract class PreferenceHeaderFragmentCompat extends Fragment implements
         return (SlidingPaneLayout) requireView();
     }
 
-    @Override // androidx.preference.PreferenceFragmentCompat.OnPreferenceStartFragmentCallback
+    @Override
     public boolean onPreferenceStartFragment(PreferenceFragmentCompat caller, Preference pref) {
         Intrinsics.checkNotNullParameter(caller, "caller");
         Intrinsics.checkNotNullParameter(pref, "pref");
@@ -65,18 +63,15 @@ public abstract class PreferenceHeaderFragmentCompat extends Fragment implements
         }
     }
 
-    /* compiled from: PreferenceHeaderFragmentCompat.kt */
     @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0007\n\u0000\b\u0002\u0018\u00002\u00020\u00012\u00020\u0002B\r\u0012\u0006\u0010\u0003\u001a\u00020\u0004¢\u0006\u0002\u0010\u0005J\b\u0010\u0006\u001a\u00020\u0007H\u0016J\u0010\u0010\b\u001a\u00020\u00072\u0006\u0010\t\u001a\u00020\nH\u0016J\u0010\u0010\u000b\u001a\u00020\u00072\u0006\u0010\t\u001a\u00020\nH\u0016J\u0018\u0010\f\u001a\u00020\u00072\u0006\u0010\t\u001a\u00020\n2\u0006\u0010\r\u001a\u00020\u000eH\u0016R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u000f"}, d2 = {"Landroidx/preference/PreferenceHeaderFragmentCompat$InnerOnBackPressedCallback;", "Landroidx/activity/OnBackPressedCallback;", "Landroidx/slidingpanelayout/widget/SlidingPaneLayout$PanelSlideListener;", "caller", "Landroidx/preference/PreferenceHeaderFragmentCompat;", "(Landroidx/preference/PreferenceHeaderFragmentCompat;)V", "handleOnBackPressed", "", "onPanelClosed", "panel", "Landroid/view/View;", "onPanelOpened", "onPanelSlide", "slideOffset", "", "preference_release"}, k = 1, mv = {1, 6, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     private static final class InnerOnBackPressedCallback extends OnBackPressedCallback implements SlidingPaneLayout.PanelSlideListener {
         private final PreferenceHeaderFragmentCompat caller;
 
-        @Override // androidx.slidingpanelayout.widget.SlidingPaneLayout.PanelSlideListener
+        @Override
         public void onPanelSlide(View panel, float f) {
             Intrinsics.checkNotNullParameter(panel, "panel");
         }
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         public InnerOnBackPressedCallback(PreferenceHeaderFragmentCompat caller) {
             super(true);
             Intrinsics.checkNotNullParameter(caller, "caller");
@@ -84,25 +79,25 @@ public abstract class PreferenceHeaderFragmentCompat extends Fragment implements
             caller.getSlidingPaneLayout().addPanelSlideListener(this);
         }
 
-        @Override // androidx.activity.OnBackPressedCallback
+        @Override
         public void handleOnBackPressed() {
             this.caller.getSlidingPaneLayout().closePane();
         }
 
-        @Override // androidx.slidingpanelayout.widget.SlidingPaneLayout.PanelSlideListener
+        @Override
         public void onPanelOpened(View panel) {
             Intrinsics.checkNotNullParameter(panel, "panel");
             setEnabled(true);
         }
 
-        @Override // androidx.slidingpanelayout.widget.SlidingPaneLayout.PanelSlideListener
+        @Override
         public void onPanelClosed(View panel) {
             Intrinsics.checkNotNullParameter(panel, "panel");
             setEnabled(false);
         }
     }
 
-    @Override // androidx.fragment.app.Fragment
+    @Override
     public void onAttach(Context context) {
         Intrinsics.checkNotNullParameter(context, "context");
         super.onAttach(context);
@@ -114,7 +109,7 @@ public abstract class PreferenceHeaderFragmentCompat extends Fragment implements
         beginTransaction.commit();
     }
 
-    @Override // androidx.fragment.app.Fragment
+    @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup viewGroup, Bundle bundle) {
         Intrinsics.checkNotNullParameter(inflater, "inflater");
         SlidingPaneLayout buildContentView = buildContentView(inflater);
@@ -148,7 +143,7 @@ public abstract class PreferenceHeaderFragmentCompat extends Fragment implements
         return slidingPaneLayout;
     }
 
-    @Override // androidx.fragment.app.Fragment
+    @Override
     public void onViewCreated(View view, Bundle bundle) {
         OnBackPressedDispatcher onBackPressedDispatcher;
         Intrinsics.checkNotNullParameter(view, "view");
@@ -160,8 +155,8 @@ public abstract class PreferenceHeaderFragmentCompat extends Fragment implements
             Intrinsics.checkNotNull(onBackPressedCallback);
             onBackPressedCallback.setEnabled(getSlidingPaneLayout().isSlideable() && getSlidingPaneLayout().isOpen());
         } else {
-            slidingPaneLayout.addOnLayoutChangeListener(new View.OnLayoutChangeListener() { // from class: androidx.preference.PreferenceHeaderFragmentCompat$onViewCreated$$inlined$doOnLayout$1
-                @Override // android.view.View.OnLayoutChangeListener
+            slidingPaneLayout.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
+                @Override
                 public void onLayoutChange(View view2, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
                     Intrinsics.checkParameterIsNotNull(view2, "view");
                     view2.removeOnLayoutChangeListener(this);
@@ -171,8 +166,8 @@ public abstract class PreferenceHeaderFragmentCompat extends Fragment implements
                 }
             });
         }
-        getChildFragmentManager().addOnBackStackChangedListener(new FragmentManager.OnBackStackChangedListener() { // from class: androidx.preference.PreferenceHeaderFragmentCompat$$ExternalSyntheticLambda0
-            @Override // androidx.fragment.app.FragmentManager.OnBackStackChangedListener
+        getChildFragmentManager().addOnBackStackChangedListener(new FragmentManager.OnBackStackChangedListener() {
+            @Override
             public final void onBackStackChanged() {
                 PreferenceHeaderFragmentCompat.m9059onViewCreated$lambda10(PreferenceHeaderFragmentCompat.this);
             }
@@ -187,8 +182,6 @@ public abstract class PreferenceHeaderFragmentCompat extends Fragment implements
         onBackPressedDispatcher.addCallback(viewLifecycleOwner, onBackPressedCallback2);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: onViewCreated$lambda-10  reason: not valid java name */
     public static final void m9059onViewCreated$lambda10(PreferenceHeaderFragmentCompat this$0) {
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         OnBackPressedCallback onBackPressedCallback = this$0.onBackPressedCallback;
@@ -196,7 +189,7 @@ public abstract class PreferenceHeaderFragmentCompat extends Fragment implements
         onBackPressedCallback.setEnabled(this$0.getChildFragmentManager().getBackStackEntryCount() == 0);
     }
 
-    @Override // androidx.fragment.app.Fragment
+    @Override
     public void onViewStateRestored(Bundle bundle) {
         Fragment onCreateInitialDetailFragment;
         super.onViewStateRestored(bundle);

@@ -17,52 +17,49 @@ import java.util.Objects;
 import java.util.Set;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public abstract class ImmutableMultimap<K, V> extends BaseImmutableMultimap<K, V> implements Serializable {
     private static final long serialVersionUID = 0;
     final transient ImmutableMap<K, ? extends ImmutableCollection<V>> map;
     final transient int size;
 
-    @Override // com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
+    @Override
     public abstract ImmutableCollection<V> get(K key);
 
     public abstract ImmutableMultimap<V, K> inverse();
 
-    @Override // com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap
-    public /* bridge */ /* synthetic */ boolean containsEntry(@CheckForNull Object key, @CheckForNull Object value) {
+    @Override
+    public boolean containsEntry(@CheckForNull Object key, @CheckForNull Object value) {
         return super.containsEntry(key, value);
     }
 
-    @Override // com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
-    public /* bridge */ /* synthetic */ boolean equals(@CheckForNull Object object) {
+    @Override
+    public boolean equals(@CheckForNull Object object) {
         return super.equals(object);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
-    public /* bridge */ /* synthetic */ Collection get(Object key) {
+    @Override
+    public Collection get(Object key) {
         return get((ImmutableMultimap<K, V>) key);
     }
 
-    @Override // com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap
-    public /* bridge */ /* synthetic */ int hashCode() {
+    @Override
+    public int hashCode() {
         return super.hashCode();
     }
 
-    @Override // com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap
-    public /* bridge */ /* synthetic */ boolean isEmpty() {
+    @Override
+    public boolean isEmpty() {
         return super.isEmpty();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
+    @Override
     @Deprecated
-    public /* bridge */ /* synthetic */ Collection replaceValues(Object key, Iterable values) {
+    public Collection replaceValues(Object key, Iterable values) {
         return replaceValues((ImmutableMultimap<K, V>) key, values);
     }
 
-    @Override // com.google.common.collect.AbstractMultimap
-    public /* bridge */ /* synthetic */ String toString() {
+    @Override
+    public String toString() {
         return super.toString();
     }
 
@@ -100,7 +97,6 @@ public abstract class ImmutableMultimap<K, V> extends BaseImmutableMultimap<K, V
     }
 
     @DoNotMock
-    /* loaded from: classes4.dex */
     public static class Builder<K, V> {
         @CheckForNull
         Map<K, ImmutableCollection.Builder<V>> builderMap;
@@ -113,8 +109,7 @@ public abstract class ImmutableMultimap<K, V> extends BaseImmutableMultimap<K, V
         public Builder() {
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public Builder(int expectedKeys) {
+        Builder(int expectedKeys) {
             if (expectedKeys > 0) {
                 this.builderMap = Platform.preservesInsertionOrderOnPutsMapWithExpectedSize(expectedKeys);
             }
@@ -166,8 +161,6 @@ public abstract class ImmutableMultimap<K, V> extends BaseImmutableMultimap<K, V
             return this;
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        /* JADX WARN: Type inference failed for: r1v4, types: [com.google.common.collect.ImmutableCollection$Builder] */
         public Builder<K, V> putAll(K key, Iterable<? extends V> values) {
             if (key == null) {
                 throw new NullPointerException("null key in entry: null=" + Iterables.toString(values));
@@ -209,8 +202,7 @@ public abstract class ImmutableMultimap<K, V> extends BaseImmutableMultimap<K, V
             return this;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public Builder<K, V> combine(Builder<K, V> other) {
+        Builder<K, V> combine(Builder<K, V> other) {
             Map<K, ImmutableCollection.Builder<V>> map = other.builderMap;
             if (map != null) {
                 for (Map.Entry<K, ImmutableCollection.Builder<V>> entry : map.entrySet()) {
@@ -248,7 +240,6 @@ public abstract class ImmutableMultimap<K, V> extends BaseImmutableMultimap<K, V
         return ImmutableListMultimap.copyOf((Iterable) entries);
     }
 
-    /* loaded from: classes4.dex */
     static class FieldSettersHolder {
         static final Serialization.FieldSetter<? super ImmutableMultimap<?, ?>> MAP_FIELD_SETTER = Serialization.getFieldSetter(ImmutableMultimap.class, "map");
         static final Serialization.FieldSetter<? super ImmutableMultimap<?, ?>> SIZE_FIELD_SETTER = Serialization.getFieldSetter(ImmutableMultimap.class, "size");
@@ -257,108 +248,103 @@ public abstract class ImmutableMultimap<K, V> extends BaseImmutableMultimap<K, V
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ImmutableMultimap(ImmutableMap<K, ? extends ImmutableCollection<V>> map, int size) {
+    ImmutableMultimap(ImmutableMap<K, ? extends ImmutableCollection<V>> map, int size) {
         this.map = map;
         this.size = size;
     }
 
-    @Override // com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
+    @Override
     @Deprecated
     public ImmutableCollection<V> removeAll(@CheckForNull Object key) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
+    @Override
     @Deprecated
     public ImmutableCollection<V> replaceValues(K key, Iterable<? extends V> values) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // com.google.common.collect.Multimap
+    @Override
     @Deprecated
     public final void clear() {
         throw new UnsupportedOperationException();
     }
 
-    @Override // com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap
+    @Override
     @Deprecated
     public final boolean put(K key, V value) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap
+    @Override
     @Deprecated
     public final boolean putAll(K key, Iterable<? extends V> values) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap
+    @Override
     @Deprecated
     public final boolean putAll(Multimap<? extends K, ? extends V> multimap) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap
+    @Override
     @Deprecated
     public final boolean remove(@CheckForNull Object key, @CheckForNull Object value) {
         throw new UnsupportedOperationException();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean isPartialView() {
+    boolean isPartialView() {
         return this.map.isPartialView();
     }
 
-    @Override // com.google.common.collect.Multimap
+    @Override
     public boolean containsKey(@CheckForNull Object key) {
         return this.map.containsKey(key);
     }
 
-    @Override // com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap
+    @Override
     public boolean containsValue(@CheckForNull Object value) {
         return value != null && super.containsValue(value);
     }
 
-    @Override // com.google.common.collect.Multimap
+    @Override
     public int size() {
         return this.size;
     }
 
-    @Override // com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap
+    @Override
     public ImmutableSet<K> keySet() {
         return this.map.keySet();
     }
 
-    @Override // com.google.common.collect.AbstractMultimap
+    @Override
     Set<K> createKeySet() {
         throw new AssertionError("unreachable");
     }
 
-    @Override // com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
+    @Override
     public ImmutableMap<K, Collection<V>> asMap() {
         return (ImmutableMap<K, ? extends ImmutableCollection<V>>) this.map;
     }
 
-    @Override // com.google.common.collect.AbstractMultimap
+    @Override
     Map<K, Collection<V>> createAsMap() {
         throw new AssertionError("should never be called");
     }
 
-    @Override // com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap
+    @Override
     public ImmutableCollection<Map.Entry<K, V>> entries() {
         return (ImmutableCollection) super.entries();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.AbstractMultimap
+    @Override
     public ImmutableCollection<Map.Entry<K, V>> createEntries() {
         return new EntryCollection(this);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class EntryCollection<K, V> extends ImmutableCollection<Map.Entry<K, V>> {
+    private static class EntryCollection<K, V> extends ImmutableCollection<Map.Entry<K, V>> {
         private static final long serialVersionUID = 0;
         final ImmutableMultimap<K, V> multimap;
 
@@ -366,23 +352,22 @@ public abstract class ImmutableMultimap<K, V> extends BaseImmutableMultimap<K, V
             this.multimap = multimap;
         }
 
-        @Override // com.google.common.collect.ImmutableCollection, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set, java.util.NavigableSet, com.google.common.collect.SortedIterable
+        @Override
         public UnmodifiableIterator<Map.Entry<K, V>> iterator() {
             return this.multimap.entryIterator();
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.ImmutableCollection
-        public boolean isPartialView() {
+        @Override
+        boolean isPartialView() {
             return this.multimap.isPartialView();
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public int size() {
             return this.multimap.size();
         }
 
-        @Override // com.google.common.collect.ImmutableCollection, java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean contains(@CheckForNull Object object) {
             if (object instanceof Map.Entry) {
                 Map.Entry entry = (Map.Entry) object;
@@ -391,17 +376,15 @@ public abstract class ImmutableMultimap<K, V> extends BaseImmutableMultimap<K, V
             return false;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.ImmutableCollection
-        public Object writeReplace() {
+        @Override
+        Object writeReplace() {
             return super.writeReplace();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.AbstractMultimap
+    @Override
     public UnmodifiableIterator<Map.Entry<K, V>> entryIterator() {
-        return new UnmodifiableIterator<Map.Entry<K, V>>() { // from class: com.google.common.collect.ImmutableMultimap.1
+        return new UnmodifiableIterator<Map.Entry<K, V>>() {
             final Iterator<? extends Map.Entry<K, ? extends ImmutableCollection<V>>> asMapItr;
             @CheckForNull
             K currentKey = null;
@@ -411,12 +394,12 @@ public abstract class ImmutableMultimap<K, V> extends BaseImmutableMultimap<K, V
                 this.asMapItr = ImmutableMultimap.this.map.entrySet().iterator();
             }
 
-            @Override // java.util.Iterator
+            @Override
             public boolean hasNext() {
                 return this.valueItr.hasNext() || this.asMapItr.hasNext();
             }
 
-            @Override // java.util.Iterator
+            @Override
             public Map.Entry<K, V> next() {
                 if (!this.valueItr.hasNext()) {
                     Map.Entry<K, ? extends ImmutableCollection<V>> next = this.asMapItr.next();
@@ -428,35 +411,31 @@ public abstract class ImmutableMultimap<K, V> extends BaseImmutableMultimap<K, V
         };
     }
 
-    @Override // com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap
+    @Override
     public ImmutableMultiset<K> keys() {
         return (ImmutableMultiset) super.keys();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.AbstractMultimap
+    @Override
     public ImmutableMultiset<K> createKeys() {
         return new Keys();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public class Keys extends ImmutableMultiset<K> {
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.ImmutableCollection
-        public boolean isPartialView() {
+    class Keys extends ImmutableMultiset<K> {
+        @Override
+        boolean isPartialView() {
             return true;
         }
 
         Keys() {
         }
 
-        @Override // com.google.common.collect.ImmutableMultiset, com.google.common.collect.ImmutableCollection, java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean contains(@CheckForNull Object object) {
             return ImmutableMultimap.this.containsKey(object);
         }
 
-        @Override // com.google.common.collect.Multiset
+        @Override
         public int count(@CheckForNull Object element) {
             ImmutableCollection<V> immutableCollection = ImmutableMultimap.this.map.get(element);
             if (immutableCollection == null) {
@@ -465,25 +444,24 @@ public abstract class ImmutableMultimap<K, V> extends BaseImmutableMultimap<K, V
             return immutableCollection.size();
         }
 
-        @Override // com.google.common.collect.ImmutableMultiset, com.google.common.collect.Multiset
+        @Override
         public ImmutableSet<K> elementSet() {
             return ImmutableMultimap.this.keySet();
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, com.google.common.collect.Multiset
+        @Override
         public int size() {
             return ImmutableMultimap.this.size();
         }
 
-        @Override // com.google.common.collect.ImmutableMultiset
+        @Override
         Multiset.Entry<K> getEntry(int index) {
             Map.Entry<K, ? extends ImmutableCollection<V>> entry = ImmutableMultimap.this.map.entrySet().asList().get(index);
             return Multisets.immutableEntry(entry.getKey(), entry.getValue().size());
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.ImmutableMultiset, com.google.common.collect.ImmutableCollection
-        public Object writeReplace() {
+        @Override
+        Object writeReplace() {
             return new KeysSerializedForm(ImmutableMultimap.this);
         }
 
@@ -492,7 +470,6 @@ public abstract class ImmutableMultimap<K, V> extends BaseImmutableMultimap<K, V
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class KeysSerializedForm implements Serializable {
         final ImmutableMultimap<?, ?> multimap;
 
@@ -505,21 +482,19 @@ public abstract class ImmutableMultimap<K, V> extends BaseImmutableMultimap<K, V
         }
     }
 
-    @Override // com.google.common.collect.AbstractMultimap, com.google.common.collect.Multimap
+    @Override
     public ImmutableCollection<V> values() {
         return (ImmutableCollection) super.values();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.AbstractMultimap
+    @Override
     public ImmutableCollection<V> createValues() {
         return new Values(this);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.AbstractMultimap
+    @Override
     public UnmodifiableIterator<V> valueIterator() {
-        return new UnmodifiableIterator<V>() { // from class: com.google.common.collect.ImmutableMultimap.2
+        return new UnmodifiableIterator<V>() {
             Iterator<? extends ImmutableCollection<V>> valueCollectionItr;
             Iterator<V> valueItr = Iterators.emptyIterator();
 
@@ -527,12 +502,12 @@ public abstract class ImmutableMultimap<K, V> extends BaseImmutableMultimap<K, V
                 this.valueCollectionItr = ImmutableMultimap.this.map.values().iterator();
             }
 
-            @Override // java.util.Iterator
+            @Override
             public boolean hasNext() {
                 return this.valueItr.hasNext() || this.valueCollectionItr.hasNext();
             }
 
-            @Override // java.util.Iterator
+            @Override
             public V next() {
                 if (!this.valueItr.hasNext()) {
                     this.valueItr = this.valueCollectionItr.next().iterator();
@@ -542,15 +517,12 @@ public abstract class ImmutableMultimap<K, V> extends BaseImmutableMultimap<K, V
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class Values<K, V> extends ImmutableCollection<V> {
+    private static final class Values<K, V> extends ImmutableCollection<V> {
         private static final long serialVersionUID = 0;
         private final transient ImmutableMultimap<K, V> multimap;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.ImmutableCollection
-        public boolean isPartialView() {
+        @Override
+        boolean isPartialView() {
             return true;
         }
 
@@ -558,19 +530,18 @@ public abstract class ImmutableMultimap<K, V> extends BaseImmutableMultimap<K, V
             this.multimap = multimap;
         }
 
-        @Override // com.google.common.collect.ImmutableCollection, java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean contains(@CheckForNull Object object) {
             return this.multimap.containsValue(object);
         }
 
-        @Override // com.google.common.collect.ImmutableCollection, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set, java.util.NavigableSet, com.google.common.collect.SortedIterable
+        @Override
         public UnmodifiableIterator<V> iterator() {
             return this.multimap.valueIterator();
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.ImmutableCollection
-        public int copyIntoArray(Object[] dst, int offset) {
+        @Override
+        int copyIntoArray(Object[] dst, int offset) {
             UnmodifiableIterator<? extends ImmutableCollection<V>> it = this.multimap.map.values().iterator();
             while (it.hasNext()) {
                 offset = it.next().copyIntoArray(dst, offset);
@@ -578,14 +549,13 @@ public abstract class ImmutableMultimap<K, V> extends BaseImmutableMultimap<K, V
             return offset;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public int size() {
             return this.multimap.size();
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.ImmutableCollection
-        public Object writeReplace() {
+        @Override
+        Object writeReplace() {
             return super.writeReplace();
         }
     }

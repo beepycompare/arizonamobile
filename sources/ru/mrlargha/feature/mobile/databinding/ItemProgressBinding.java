@@ -8,7 +8,6 @@ import android.widget.ProgressBar;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.mobile.R;
-/* loaded from: classes6.dex */
 public final class ItemProgressBinding implements ViewBinding {
     public final ProgressBar loaderBar;
     private final FrameLayout rootView;
@@ -18,7 +17,7 @@ public final class ItemProgressBinding implements ViewBinding {
         this.loaderBar = progressBar;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

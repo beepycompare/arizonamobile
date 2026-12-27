@@ -11,7 +11,6 @@ import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicBoolean;
-/* loaded from: classes5.dex */
 public final class CompletableTimeout extends Completable {
     final CompletableSource other;
     final Scheduler scheduler;
@@ -27,7 +26,7 @@ public final class CompletableTimeout extends Completable {
         this.other = completableSource2;
     }
 
-    @Override // io.reactivex.Completable
+    @Override
     public void subscribeActual(CompletableObserver completableObserver) {
         CompositeDisposable compositeDisposable = new CompositeDisposable();
         completableObserver.onSubscribe(compositeDisposable);
@@ -36,7 +35,6 @@ public final class CompletableTimeout extends Completable {
         this.source.subscribe(new TimeOutObserver(compositeDisposable, atomicBoolean, completableObserver));
     }
 
-    /* loaded from: classes5.dex */
     static final class TimeOutObserver implements CompletableObserver {
         private final CompletableObserver downstream;
         private final AtomicBoolean once;
@@ -48,12 +46,12 @@ public final class CompletableTimeout extends Completable {
             this.downstream = completableObserver;
         }
 
-        @Override // io.reactivex.CompletableObserver
+        @Override
         public void onSubscribe(Disposable disposable) {
             this.set.add(disposable);
         }
 
-        @Override // io.reactivex.CompletableObserver
+        @Override
         public void onError(Throwable th) {
             if (this.once.compareAndSet(false, true)) {
                 this.set.dispose();
@@ -63,7 +61,7 @@ public final class CompletableTimeout extends Completable {
             RxJavaPlugins.onError(th);
         }
 
-        @Override // io.reactivex.CompletableObserver, io.reactivex.MaybeObserver
+        @Override
         public void onComplete() {
             if (this.once.compareAndSet(false, true)) {
                 this.set.dispose();
@@ -72,7 +70,6 @@ public final class CompletableTimeout extends Completable {
         }
     }
 
-    /* loaded from: classes5.dex */
     final class DisposeTask implements Runnable {
         final CompletableObserver downstream;
         private final AtomicBoolean once;
@@ -84,7 +81,7 @@ public final class CompletableTimeout extends Completable {
             this.downstream = completableObserver;
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             if (this.once.compareAndSet(false, true)) {
                 this.set.clear();
@@ -96,23 +93,22 @@ public final class CompletableTimeout extends Completable {
             }
         }
 
-        /* loaded from: classes5.dex */
         final class DisposeObserver implements CompletableObserver {
             DisposeObserver() {
             }
 
-            @Override // io.reactivex.CompletableObserver
+            @Override
             public void onSubscribe(Disposable disposable) {
                 DisposeTask.this.set.add(disposable);
             }
 
-            @Override // io.reactivex.CompletableObserver
+            @Override
             public void onError(Throwable th) {
                 DisposeTask.this.set.dispose();
                 DisposeTask.this.downstream.onError(th);
             }
 
-            @Override // io.reactivex.CompletableObserver, io.reactivex.MaybeObserver
+            @Override
             public void onComplete() {
                 DisposeTask.this.set.dispose();
                 DisposeTask.this.downstream.onComplete();

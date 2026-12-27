@@ -1,26 +1,23 @@
 package io.appmetrica.analytics.impl;
-/* loaded from: classes5.dex */
 public final class W9 {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final long f828a;
+    public final long f827a;
 
     public W9(long j) {
-        this.f828a = j;
+        this.f827a = j;
     }
 
     public final boolean equals(Object obj) {
         if (this == obj) {
             return true;
         }
-        return (obj instanceof W9) && this.f828a == ((W9) obj).f828a;
+        return (obj instanceof W9) && this.f827a == ((W9) obj).f827a;
     }
 
     public final int hashCode() {
-        return Long.hashCode(this.f828a);
+        return Long.hashCode(this.f827a);
     }
 
     public final String toString() {
-        return "ExternalAttributionConfig(collectingInterval=" + this.f828a + ')';
+        return "ExternalAttributionConfig(collectingInterval=" + this.f827a + ')';
     }
 }

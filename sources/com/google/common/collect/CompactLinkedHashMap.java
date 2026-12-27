@@ -5,10 +5,8 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
 import javax.annotation.CheckForNull;
-/* JADX INFO: Access modifiers changed from: package-private */
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
-public class CompactLinkedHashMap<K, V> extends CompactHashMap<K, V> {
+class CompactLinkedHashMap<K, V> extends CompactHashMap<K, V> {
     private static final int ENDPOINT = -2;
     private final boolean accessOrder;
     private transient int firstEntry;
@@ -37,30 +35,27 @@ public class CompactLinkedHashMap<K, V> extends CompactHashMap<K, V> {
         this.accessOrder = accessOrder;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.CompactHashMap
-    public void init(int expectedSize) {
+    @Override
+    void init(int expectedSize) {
         super.init(expectedSize);
         this.firstEntry = -2;
         this.lastEntry = -2;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.CompactHashMap
-    public int allocArrays() {
+    @Override
+    int allocArrays() {
         int allocArrays = super.allocArrays();
         this.links = new long[allocArrays];
         return allocArrays;
     }
 
-    @Override // com.google.common.collect.CompactHashMap
+    @Override
     Map<K, V> createHashFloodingResistantDelegate(int tableSize) {
         return new LinkedHashMap(tableSize, 1.0f, this.accessOrder);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.CompactHashMap
-    public Map<K, V> convertToHashFloodingResistantImplementation() {
+    @Override
+    Map<K, V> convertToHashFloodingResistantImplementation() {
         Map<K, V> convertToHashFloodingResistantImplementation = super.convertToHashFloodingResistantImplementation();
         this.links = null;
         return convertToHashFloodingResistantImplementation;
@@ -70,7 +65,7 @@ public class CompactLinkedHashMap<K, V> extends CompactHashMap<K, V> {
         return ((int) (link(entry) >>> 32)) - 1;
     }
 
-    @Override // com.google.common.collect.CompactHashMap
+    @Override
     int getSuccessor(int entry) {
         return ((int) link(entry)) - 1;
     }
@@ -96,15 +91,14 @@ public class CompactLinkedHashMap<K, V> extends CompactHashMap<K, V> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.CompactHashMap
-    public void insertEntry(int entryIndex, @ParametricNullness K key, @ParametricNullness V value, int hash, int mask) {
+    @Override
+    void insertEntry(int entryIndex, @ParametricNullness K key, @ParametricNullness V value, int hash, int mask) {
         super.insertEntry(entryIndex, key, value, hash, mask);
         setSucceeds(this.lastEntry, entryIndex);
         setSucceeds(entryIndex, -2);
     }
 
-    @Override // com.google.common.collect.CompactHashMap
+    @Override
     void accessEntry(int index) {
         if (this.accessOrder) {
             setSucceeds(getPredecessor(index), getSuccessor(index));
@@ -114,9 +108,8 @@ public class CompactLinkedHashMap<K, V> extends CompactHashMap<K, V> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.CompactHashMap
-    public void moveLastEntry(int dstIndex, int mask) {
+    @Override
+    void moveLastEntry(int dstIndex, int mask) {
         int size = size() - 1;
         super.moveLastEntry(dstIndex, mask);
         setSucceeds(getPredecessor(dstIndex), getSuccessor(dstIndex));
@@ -127,24 +120,23 @@ public class CompactLinkedHashMap<K, V> extends CompactHashMap<K, V> {
         setLink(size, 0L);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.CompactHashMap
-    public void resizeEntries(int newCapacity) {
+    @Override
+    void resizeEntries(int newCapacity) {
         super.resizeEntries(newCapacity);
         this.links = Arrays.copyOf(requireLinks(), newCapacity);
     }
 
-    @Override // com.google.common.collect.CompactHashMap
+    @Override
     int firstEntryIndex() {
         return this.firstEntry;
     }
 
-    @Override // com.google.common.collect.CompactHashMap
+    @Override
     int adjustAfterRemove(int indexBeforeRemove, int indexRemoved) {
         return indexBeforeRemove >= size() ? indexRemoved : indexBeforeRemove;
     }
 
-    @Override // com.google.common.collect.CompactHashMap, java.util.AbstractMap, java.util.Map
+    @Override
     public void clear() {
         if (needsAllocArrays()) {
             return;

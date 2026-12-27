@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ru.mrlargha.commonui.utils.ui.CustomCardView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="@dimen/_36sdp" android:layout_height="@dimen/_36sdp" app:backgroundMainColor="@color/wild_night_task_reward_tile" app:corners="@dimen/_4sdp">
+    <ImageView android:layout_gravity="center" android:id="@+id/wild_night_premium_reward_image" android:layout_width="@dimen/_25sdp" android:layout_height="@dimen/_25sdp" android:scaleType="fitCenter" android:contentDescription="@null"/>
+    <View android:layout_gravity="bottom|center_horizontal" android:id="@+id/wild_night_premium_reward_rarity" android:visibility="gone" android:layout_width="@dimen/_13sdp" android:layout_height="@dimen/_1sdp"/>
+</ru.mrlargha.commonui.utils.ui.CustomCardView>

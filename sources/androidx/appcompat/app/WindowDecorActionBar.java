@@ -46,7 +46,6 @@ import androidx.fragment.app.FragmentTransaction;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* loaded from: classes.dex */
 public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayLayout.ActionBarVisibilityCallback {
     private static final long FADE_IN_DURATION_MS = 200;
     private static final long FADE_OUT_DURATION_MS = 100;
@@ -82,8 +81,8 @@ public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayL
     private int mCurWindowVisibility = 0;
     boolean mContentAnimations = true;
     private boolean mNowShowing = true;
-    final ViewPropertyAnimatorListener mHideListener = new ViewPropertyAnimatorListenerAdapter() { // from class: androidx.appcompat.app.WindowDecorActionBar.1
-        @Override // androidx.core.view.ViewPropertyAnimatorListenerAdapter, androidx.core.view.ViewPropertyAnimatorListener
+    final ViewPropertyAnimatorListener mHideListener = new ViewPropertyAnimatorListenerAdapter() {
+        @Override
         public void onAnimationEnd(View view) {
             if (WindowDecorActionBar.this.mContentAnimations && WindowDecorActionBar.this.mContentView != null) {
                 WindowDecorActionBar.this.mContentView.setTranslationY(0.0f);
@@ -98,15 +97,15 @@ public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayL
             }
         }
     };
-    final ViewPropertyAnimatorListener mShowListener = new ViewPropertyAnimatorListenerAdapter() { // from class: androidx.appcompat.app.WindowDecorActionBar.2
-        @Override // androidx.core.view.ViewPropertyAnimatorListenerAdapter, androidx.core.view.ViewPropertyAnimatorListener
+    final ViewPropertyAnimatorListener mShowListener = new ViewPropertyAnimatorListenerAdapter() {
+        @Override
         public void onAnimationEnd(View view) {
             WindowDecorActionBar.this.mCurrentShowAnim = null;
             WindowDecorActionBar.this.mContainerView.requestLayout();
         }
     };
-    final ViewPropertyAnimatorUpdateListener mUpdateListener = new ViewPropertyAnimatorUpdateListener() { // from class: androidx.appcompat.app.WindowDecorActionBar.3
-        @Override // androidx.core.view.ViewPropertyAnimatorUpdateListener
+    final ViewPropertyAnimatorUpdateListener mUpdateListener = new ViewPropertyAnimatorUpdateListener() {
+        @Override
         public void onAnimationUpdate(View view) {
             ((View) WindowDecorActionBar.this.mContainerView.getParent()).invalidate();
         }
@@ -119,11 +118,11 @@ public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayL
         return (z || z2) ? false : true;
     }
 
-    @Override // androidx.appcompat.widget.ActionBarOverlayLayout.ActionBarVisibilityCallback
+    @Override
     public void onContentScrollStopped() {
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setSplitBackgroundDrawable(Drawable drawable) {
     }
 
@@ -188,17 +187,17 @@ public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayL
         throw new IllegalStateException("Can't make a decor toolbar out of " + (view != null ? view.getClass().getSimpleName() : AbstractJsonLexerKt.NULL));
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setElevation(float f) {
         ViewCompat.setElevation(this.mContainerView, f);
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public float getElevation() {
         return ViewCompat.getElevation(this.mContainerView);
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void onConfigurationChanged(Configuration configuration) {
         setHasEmbeddedTabs(ActionBarPolicy.get(this.mContext).hasEmbeddedTabs());
     }
@@ -266,12 +265,12 @@ public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayL
         }
     }
 
-    @Override // androidx.appcompat.widget.ActionBarOverlayLayout.ActionBarVisibilityCallback
+    @Override
     public void onWindowVisibilityChanged(int i) {
         this.mCurWindowVisibility = i;
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setShowHideAnimationEnabled(boolean z) {
         ViewPropertyAnimatorCompatSet viewPropertyAnimatorCompatSet;
         this.mShowHideAnimationEnabled = z;
@@ -281,17 +280,17 @@ public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayL
         viewPropertyAnimatorCompatSet.cancel();
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void addOnMenuVisibilityListener(ActionBar.OnMenuVisibilityListener onMenuVisibilityListener) {
         this.mMenuVisibilityListeners.add(onMenuVisibilityListener);
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void removeOnMenuVisibilityListener(ActionBar.OnMenuVisibilityListener onMenuVisibilityListener) {
         this.mMenuVisibilityListeners.remove(onMenuVisibilityListener);
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void dispatchMenuVisibilityChanged(boolean z) {
         if (z == this.mLastMenuVisibility) {
             return;
@@ -303,52 +302,52 @@ public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayL
         }
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setCustomView(int i) {
         setCustomView(LayoutInflater.from(getThemedContext()).inflate(i, this.mDecorToolbar.getViewGroup(), false));
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setDisplayUseLogoEnabled(boolean z) {
         setDisplayOptions(z ? 1 : 0, 1);
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setDisplayShowHomeEnabled(boolean z) {
         setDisplayOptions(z ? 2 : 0, 2);
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setDisplayHomeAsUpEnabled(boolean z) {
         setDisplayOptions(z ? 4 : 0, 4);
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setDisplayShowTitleEnabled(boolean z) {
         setDisplayOptions(z ? 8 : 0, 8);
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setDisplayShowCustomEnabled(boolean z) {
         setDisplayOptions(z ? 16 : 0, 16);
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setHomeButtonEnabled(boolean z) {
         this.mDecorToolbar.setHomeButtonEnabled(z);
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setTitle(int i) {
         setTitle(this.mContext.getString(i));
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setSubtitle(int i) {
         setSubtitle(this.mContext.getString(i));
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setSelectedNavigationItem(int i) {
         int navigationMode = this.mDecorToolbar.getNavigationMode();
         if (navigationMode == 1) {
@@ -360,7 +359,7 @@ public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayL
         }
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void removeAllTabs() {
         cleanupTabs();
     }
@@ -377,17 +376,17 @@ public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayL
         this.mSavedTabPosition = -1;
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setTitle(CharSequence charSequence) {
         this.mDecorToolbar.setTitle(charSequence);
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setWindowTitle(CharSequence charSequence) {
         this.mDecorToolbar.setWindowTitle(charSequence);
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public boolean requestFocus() {
         ViewGroup viewGroup = this.mDecorToolbar.getViewGroup();
         if (viewGroup == null || viewGroup.hasFocus()) {
@@ -397,12 +396,12 @@ public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayL
         return true;
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setSubtitle(CharSequence charSequence) {
         this.mDecorToolbar.setSubtitle(charSequence);
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setDisplayOptions(int i) {
         if ((i & 4) != 0) {
             this.mDisplayHomeAsUpSet = true;
@@ -410,7 +409,7 @@ public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayL
         this.mDecorToolbar.setDisplayOptions(i);
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setDisplayOptions(int i, int i2) {
         int displayOptions = this.mDecorToolbar.getDisplayOptions();
         if ((i2 & 4) != 0) {
@@ -419,42 +418,42 @@ public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayL
         this.mDecorToolbar.setDisplayOptions((i & i2) | ((~i2) & displayOptions));
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setBackgroundDrawable(Drawable drawable) {
         this.mContainerView.setPrimaryBackground(drawable);
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setStackedBackgroundDrawable(Drawable drawable) {
         this.mContainerView.setStackedBackground(drawable);
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public View getCustomView() {
         return this.mDecorToolbar.getCustomView();
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public CharSequence getTitle() {
         return this.mDecorToolbar.getTitle();
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public CharSequence getSubtitle() {
         return this.mDecorToolbar.getSubtitle();
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public int getNavigationMode() {
         return this.mDecorToolbar.getNavigationMode();
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public int getDisplayOptions() {
         return this.mDecorToolbar.getDisplayOptions();
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public ActionMode startActionMode(ActionMode.Callback callback) {
         ActionModeImpl actionModeImpl = this.mActionMode;
         if (actionModeImpl != null) {
@@ -490,17 +489,17 @@ public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayL
         }
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void addTab(ActionBar.Tab tab) {
         addTab(tab, this.mTabs.isEmpty());
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void addTab(ActionBar.Tab tab, int i) {
         addTab(tab, i, this.mTabs.isEmpty());
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void addTab(ActionBar.Tab tab, boolean z) {
         ensureTabsExist();
         this.mTabScrollView.addTab(tab, z);
@@ -510,7 +509,7 @@ public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayL
         }
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void addTab(ActionBar.Tab tab, int i, boolean z) {
         ensureTabsExist();
         this.mTabScrollView.addTab(tab, i, z);
@@ -520,17 +519,17 @@ public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayL
         }
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public ActionBar.Tab newTab() {
         return new TabImpl();
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void removeTab(ActionBar.Tab tab) {
         removeTabAt(tab.getPosition());
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void removeTabAt(int i) {
         if (this.mTabScrollView == null) {
             return;
@@ -551,7 +550,7 @@ public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayL
         }
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void selectTab(ActionBar.Tab tab) {
         if (getNavigationMode() != 2) {
             this.mSavedTabPosition = tab != null ? tab.getPosition() : -1;
@@ -580,22 +579,22 @@ public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayL
         disallowAddToBackStack.commit();
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public ActionBar.Tab getSelectedTab() {
         return this.mSelectedTab;
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public int getHeight() {
         return this.mContainerView.getHeight();
     }
 
-    @Override // androidx.appcompat.widget.ActionBarOverlayLayout.ActionBarVisibilityCallback
+    @Override
     public void enableContentAnimations(boolean z) {
         this.mContentAnimations = z;
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void show() {
         if (this.mHiddenByApp) {
             this.mHiddenByApp = false;
@@ -615,7 +614,7 @@ public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayL
         updateVisibility(false);
     }
 
-    @Override // androidx.appcompat.widget.ActionBarOverlayLayout.ActionBarVisibilityCallback
+    @Override
     public void showForSystem() {
         if (this.mHiddenBySystem) {
             this.mHiddenBySystem = false;
@@ -623,7 +622,7 @@ public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayL
         }
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void hide() {
         if (this.mHiddenByApp) {
             return;
@@ -643,7 +642,7 @@ public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayL
         }
     }
 
-    @Override // androidx.appcompat.widget.ActionBarOverlayLayout.ActionBarVisibilityCallback
+    @Override
     public void hideForSystem() {
         if (this.mHiddenBySystem) {
             return;
@@ -652,7 +651,7 @@ public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayL
         updateVisibility(true);
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setHideOnContentScrollEnabled(boolean z) {
         if (z && !this.mOverlayLayout.isInOverlayMode()) {
             throw new IllegalStateException("Action bar must be in overlay mode (Window.FEATURE_OVERLAY_ACTION_BAR) to enable hide on content scroll");
@@ -661,17 +660,17 @@ public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayL
         this.mOverlayLayout.setHideOnContentScrollEnabled(z);
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public boolean isHideOnContentScrollEnabled() {
         return this.mOverlayLayout.isHideOnContentScrollEnabled();
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public int getHideOffset() {
         return this.mOverlayLayout.getActionBarHideOffset();
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setHideOffset(int i) {
         if (i != 0 && !this.mOverlayLayout.isInOverlayMode()) {
             throw new IllegalStateException("Action bar must be in overlay mode (Window.FEATURE_OVERLAY_ACTION_BAR) to set a non-zero hide offset");
@@ -770,7 +769,7 @@ public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayL
         this.mHideListener.onAnimationEnd(null);
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public boolean isShowing() {
         int height = getHeight();
         if (this.mNowShowing) {
@@ -816,7 +815,7 @@ public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayL
         return this.mContainerView.isLaidOut();
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public Context getThemedContext() {
         if (this.mThemedContext == null) {
             TypedValue typedValue = new TypedValue();
@@ -831,33 +830,33 @@ public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayL
         return this.mThemedContext;
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public boolean isTitleTruncated() {
         DecorToolbar decorToolbar = this.mDecorToolbar;
         return decorToolbar != null && decorToolbar.isTitleTruncated();
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setHomeAsUpIndicator(Drawable drawable) {
         this.mDecorToolbar.setNavigationIcon(drawable);
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setHomeAsUpIndicator(int i) {
         this.mDecorToolbar.setNavigationIcon(i);
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setHomeActionContentDescription(CharSequence charSequence) {
         this.mDecorToolbar.setNavigationContentDescription(charSequence);
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setHomeActionContentDescription(int i) {
         this.mDecorToolbar.setNavigationContentDescription(i);
     }
 
-    @Override // androidx.appcompat.widget.ActionBarOverlayLayout.ActionBarVisibilityCallback
+    @Override
     public void onContentScrollStarted() {
         ViewPropertyAnimatorCompatSet viewPropertyAnimatorCompatSet = this.mCurrentShowAnim;
         if (viewPropertyAnimatorCompatSet != null) {
@@ -866,7 +865,7 @@ public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayL
         }
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public boolean collapseActionView() {
         DecorToolbar decorToolbar = this.mDecorToolbar;
         if (decorToolbar == null || !decorToolbar.hasExpandedActionView()) {
@@ -876,7 +875,6 @@ public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayL
         return true;
     }
 
-    /* loaded from: classes.dex */
     public class ActionModeImpl extends ActionMode implements MenuBuilder.Callback {
         private final Context mActionModeContext;
         private ActionMode.Callback mCallback;
@@ -897,17 +895,17 @@ public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayL
             defaultShowAsAction.setCallback(this);
         }
 
-        @Override // androidx.appcompat.view.ActionMode
+        @Override
         public MenuInflater getMenuInflater() {
             return new SupportMenuInflater(this.mActionModeContext);
         }
 
-        @Override // androidx.appcompat.view.ActionMode
+        @Override
         public Menu getMenu() {
             return this.mMenu;
         }
 
-        @Override // androidx.appcompat.view.ActionMode
+        @Override
         public void finish() {
             if (WindowDecorActionBar.this.mActionMode != this) {
                 return;
@@ -925,7 +923,7 @@ public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayL
             WindowDecorActionBar.this.mActionMode = null;
         }
 
-        @Override // androidx.appcompat.view.ActionMode
+        @Override
         public void invalidate() {
             if (WindowDecorActionBar.this.mActionMode != this) {
                 return;
@@ -947,54 +945,54 @@ public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayL
             }
         }
 
-        @Override // androidx.appcompat.view.ActionMode
+        @Override
         public void setCustomView(View view) {
             WindowDecorActionBar.this.mContextView.setCustomView(view);
             this.mCustomView = new WeakReference<>(view);
         }
 
-        @Override // androidx.appcompat.view.ActionMode
+        @Override
         public void setSubtitle(CharSequence charSequence) {
             WindowDecorActionBar.this.mContextView.setSubtitle(charSequence);
         }
 
-        @Override // androidx.appcompat.view.ActionMode
+        @Override
         public void setTitle(CharSequence charSequence) {
             WindowDecorActionBar.this.mContextView.setTitle(charSequence);
         }
 
-        @Override // androidx.appcompat.view.ActionMode
+        @Override
         public void setTitle(int i) {
             setTitle(WindowDecorActionBar.this.mContext.getResources().getString(i));
         }
 
-        @Override // androidx.appcompat.view.ActionMode
+        @Override
         public void setSubtitle(int i) {
             setSubtitle(WindowDecorActionBar.this.mContext.getResources().getString(i));
         }
 
-        @Override // androidx.appcompat.view.ActionMode
+        @Override
         public CharSequence getTitle() {
             return WindowDecorActionBar.this.mContextView.getTitle();
         }
 
-        @Override // androidx.appcompat.view.ActionMode
+        @Override
         public CharSequence getSubtitle() {
             return WindowDecorActionBar.this.mContextView.getSubtitle();
         }
 
-        @Override // androidx.appcompat.view.ActionMode
+        @Override
         public void setTitleOptionalHint(boolean z) {
             super.setTitleOptionalHint(z);
             WindowDecorActionBar.this.mContextView.setTitleOptional(z);
         }
 
-        @Override // androidx.appcompat.view.ActionMode
+        @Override
         public boolean isTitleOptional() {
             return WindowDecorActionBar.this.mContextView.isTitleOptional();
         }
 
-        @Override // androidx.appcompat.view.ActionMode
+        @Override
         public View getCustomView() {
             WeakReference<View> weakReference = this.mCustomView;
             if (weakReference != null) {
@@ -1003,7 +1001,7 @@ public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayL
             return null;
         }
 
-        @Override // androidx.appcompat.view.menu.MenuBuilder.Callback
+        @Override
         public boolean onMenuItemSelected(MenuBuilder menuBuilder, MenuItem menuItem) {
             ActionMode.Callback callback = this.mCallback;
             if (callback != null) {
@@ -1023,7 +1021,7 @@ public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayL
             return true;
         }
 
-        @Override // androidx.appcompat.view.menu.MenuBuilder.Callback
+        @Override
         public void onMenuModeChange(MenuBuilder menuBuilder) {
             if (this.mCallback == null) {
                 return;
@@ -1033,7 +1031,6 @@ public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayL
         }
     }
 
-    /* loaded from: classes.dex */
     public class TabImpl extends ActionBar.Tab {
         private ActionBar.TabListener mCallback;
         private CharSequence mContentDesc;
@@ -1046,12 +1043,12 @@ public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayL
         public TabImpl() {
         }
 
-        @Override // androidx.appcompat.app.ActionBar.Tab
+        @Override
         public Object getTag() {
             return this.mTag;
         }
 
-        @Override // androidx.appcompat.app.ActionBar.Tab
+        @Override
         public ActionBar.Tab setTag(Object obj) {
             this.mTag = obj;
             return this;
@@ -1061,18 +1058,18 @@ public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayL
             return this.mCallback;
         }
 
-        @Override // androidx.appcompat.app.ActionBar.Tab
+        @Override
         public ActionBar.Tab setTabListener(ActionBar.TabListener tabListener) {
             this.mCallback = tabListener;
             return this;
         }
 
-        @Override // androidx.appcompat.app.ActionBar.Tab
+        @Override
         public View getCustomView() {
             return this.mCustomView;
         }
 
-        @Override // androidx.appcompat.app.ActionBar.Tab
+        @Override
         public ActionBar.Tab setCustomView(View view) {
             this.mCustomView = view;
             if (this.mPosition >= 0) {
@@ -1081,17 +1078,17 @@ public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayL
             return this;
         }
 
-        @Override // androidx.appcompat.app.ActionBar.Tab
+        @Override
         public ActionBar.Tab setCustomView(int i) {
             return setCustomView(LayoutInflater.from(WindowDecorActionBar.this.getThemedContext()).inflate(i, (ViewGroup) null));
         }
 
-        @Override // androidx.appcompat.app.ActionBar.Tab
+        @Override
         public Drawable getIcon() {
             return this.mIcon;
         }
 
-        @Override // androidx.appcompat.app.ActionBar.Tab
+        @Override
         public int getPosition() {
             return this.mPosition;
         }
@@ -1100,12 +1097,12 @@ public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayL
             this.mPosition = i;
         }
 
-        @Override // androidx.appcompat.app.ActionBar.Tab
+        @Override
         public CharSequence getText() {
             return this.mText;
         }
 
-        @Override // androidx.appcompat.app.ActionBar.Tab
+        @Override
         public ActionBar.Tab setIcon(Drawable drawable) {
             this.mIcon = drawable;
             if (this.mPosition >= 0) {
@@ -1114,12 +1111,12 @@ public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayL
             return this;
         }
 
-        @Override // androidx.appcompat.app.ActionBar.Tab
+        @Override
         public ActionBar.Tab setIcon(int i) {
             return setIcon(AppCompatResources.getDrawable(WindowDecorActionBar.this.mContext, i));
         }
 
-        @Override // androidx.appcompat.app.ActionBar.Tab
+        @Override
         public ActionBar.Tab setText(CharSequence charSequence) {
             this.mText = charSequence;
             if (this.mPosition >= 0) {
@@ -1128,22 +1125,22 @@ public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayL
             return this;
         }
 
-        @Override // androidx.appcompat.app.ActionBar.Tab
+        @Override
         public ActionBar.Tab setText(int i) {
             return setText(WindowDecorActionBar.this.mContext.getResources().getText(i));
         }
 
-        @Override // androidx.appcompat.app.ActionBar.Tab
+        @Override
         public void select() {
             WindowDecorActionBar.this.selectTab(this);
         }
 
-        @Override // androidx.appcompat.app.ActionBar.Tab
+        @Override
         public ActionBar.Tab setContentDescription(int i) {
             return setContentDescription(WindowDecorActionBar.this.mContext.getResources().getText(i));
         }
 
-        @Override // androidx.appcompat.app.ActionBar.Tab
+        @Override
         public ActionBar.Tab setContentDescription(CharSequence charSequence) {
             this.mContentDesc = charSequence;
             if (this.mPosition >= 0) {
@@ -1152,29 +1149,29 @@ public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayL
             return this;
         }
 
-        @Override // androidx.appcompat.app.ActionBar.Tab
+        @Override
         public CharSequence getContentDescription() {
             return this.mContentDesc;
         }
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setCustomView(View view) {
         this.mDecorToolbar.setCustomView(view);
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setCustomView(View view, ActionBar.LayoutParams layoutParams) {
         view.setLayoutParams(layoutParams);
         this.mDecorToolbar.setCustomView(view);
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setListNavigationCallbacks(SpinnerAdapter spinnerAdapter, ActionBar.OnNavigationListener onNavigationListener) {
         this.mDecorToolbar.setDropdownParams(spinnerAdapter, new NavItemSelectedListener(onNavigationListener));
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public int getSelectedNavigationIndex() {
         TabImpl tabImpl;
         int navigationMode = this.mDecorToolbar.getNavigationMode();
@@ -1187,7 +1184,7 @@ public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayL
         return this.mDecorToolbar.getDropdownSelectedPosition();
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public int getNavigationItemCount() {
         int navigationMode = this.mDecorToolbar.getNavigationMode();
         if (navigationMode != 1) {
@@ -1199,12 +1196,12 @@ public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayL
         return this.mDecorToolbar.getDropdownItemCount();
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public int getTabCount() {
         return this.mTabs.size();
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setNavigationMode(int i) {
         ActionBarOverlayLayout actionBarOverlayLayout;
         int navigationMode = this.mDecorToolbar.getNavigationMode();
@@ -1235,17 +1232,17 @@ public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayL
         actionBarOverlayLayout2.setHasNonEmbeddedTabs(z);
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public ActionBar.Tab getTabAt(int i) {
         return this.mTabs.get(i);
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setIcon(int i) {
         this.mDecorToolbar.setIcon(i);
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setIcon(Drawable drawable) {
         this.mDecorToolbar.setIcon(drawable);
     }
@@ -1254,12 +1251,12 @@ public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayL
         return this.mDecorToolbar.hasIcon();
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setLogo(int i) {
         this.mDecorToolbar.setLogo(i);
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setLogo(Drawable drawable) {
         this.mDecorToolbar.setLogo(drawable);
     }
@@ -1268,7 +1265,7 @@ public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayL
         return this.mDecorToolbar.hasLogo();
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public void setDefaultDisplayHomeAsUpEnabled(boolean z) {
         if (this.mDisplayHomeAsUpSet) {
             return;
@@ -1276,7 +1273,7 @@ public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayL
         setDisplayHomeAsUpEnabled(z);
     }
 
-    @Override // androidx.appcompat.app.ActionBar
+    @Override
     public boolean onKeyShortcut(int i, KeyEvent keyEvent) {
         Menu menu;
         ActionModeImpl actionModeImpl = this.mActionMode;

@@ -48,9 +48,7 @@ import ru.mrlargha.commonui.elements.donate.presentation.models.DonatePayPassSta
 import ru.mrlargha.commonui.elements.donate.presentation.models.DonatePayPassStateKt;
 import ru.mrlargha.commonui.elements.donate.presentation.models.DonatePayPassTierStatus;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-/* compiled from: DonatePayPass.kt */
 @Metadata(d1 = {"\u0000\u0098\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010%\n\u0002\u0010\t\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\b\u0003\n\u0002\b\u0005\n\u0002\u0010\u000e\n\u0002\b\f\n\u0002\u0010\r\n\u0000\n\u0002\u0010\u0006\n\u0002\b\u0012*\u0002*-\u0018\u0000 R2\u00020\u0001:\u0001RB?\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\u0006\u0010\b\u001a\u00020\t\u0012\u0016\b\u0002\u0010\n\u001a\u0010\u0012\u0004\u0012\u00020\u0003\u0012\u0004\u0012\u00020\f\u0018\u00010\u000b¢\u0006\u0004\b\r\u0010\u000eJ\u0018\u0010/\u001a\u00020\f2\u0006\u00100\u001a\u00020\u00032\u0006\u00101\u001a\u000202H\u0016J\u000e\u00103\u001a\u00020\f2\u0006\u00101\u001a\u000202J\u0014\u00104\u001a\u00020\f2\f\u00105\u001a\b\u0012\u0004\u0012\u00020\u001b0\u001aJ\b\u00106\u001a\u00020\fH\u0002J\u0006\u00107\u001a\u00020\fJ\u0006\u00108\u001a\u00020\fJ\b\u00109\u001a\u00020\fH\u0016J\u0010\u0010:\u001a\u00020\f2\u0006\u0010;\u001a\u00020\u001fH\u0002J\b\u0010<\u001a\u00020\fH\u0002J\u0010\u0010=\u001a\u00020\f2\u0006\u0010;\u001a\u00020\u001fH\u0002J\u0018\u0010>\u001a\u00020?2\u0006\u0010@\u001a\u00020A2\u0006\u0010B\u001a\u00020AH\u0002J\b\u0010C\u001a\u00020\fH\u0002J\b\u0010D\u001a\u00020\fH\u0002J\u0010\u0010E\u001a\u0002022\u0006\u0010F\u001a\u00020\u0018H\u0002J\u0010\u0010G\u001a\u00020\f2\u0006\u0010;\u001a\u00020\u001fH\u0002J\u0010\u0010H\u001a\u00020\f2\u0006\u0010I\u001a\u00020\u0003H\u0002J\u0010\u0010J\u001a\u00020!2\u0006\u0010I\u001a\u00020\u0003H\u0002J\b\u0010K\u001a\u00020\fH\u0002J\b\u0010L\u001a\u00020\fH\u0002J \u0010M\u001a\u00020\f2\u0006\u0010N\u001a\u00020&2\u0006\u0010O\u001a\u0002022\u0006\u0010P\u001a\u000202H\u0002J\b\u0010Q\u001a\u00020\fH\u0002R\u0011\u0010\b\u001a\u00020\t¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010R\u001c\u0010\n\u001a\u0010\u0012\u0004\u0012\u00020\u0003\u0012\u0004\u0012\u00020\f\u0018\u00010\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010\u0011\u001a\n \u0013*\u0004\u0018\u00010\u00120\u0012X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0014\u001a\u00020\u0015X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\u0016\u001a\u000e\u0012\u0004\u0012\u00020\u0003\u0012\u0004\u0012\u00020\u00180\u0017X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0019\u001a\b\u0012\u0004\u0012\u00020\u001b0\u001aX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u001c\u001a\u0004\u0018\u00010\u001dX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u001e\u001a\u0004\u0018\u00010\u001fX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010 \u001a\u00020!X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\"\u001a\u00020!X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010#\u001a\u0004\u0018\u00010$X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010%\u001a\u0004\u0018\u00010&X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010'\u001a\u00020(X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010)\u001a\u00020*X\u0082\u0004¢\u0006\u0004\n\u0002\u0010+R\u0010\u0010,\u001a\u00020-X\u0082\u0004¢\u0006\u0004\n\u0002\u0010.¨\u0006S"}, d2 = {"Lru/mrlargha/commonui/elements/donate/presentation/pages/DonatePayPass;", "Lru/mrlargha/commonui/elements/donate/presentation/pages/DonatePage;", "backendId", "", "targetActivity", "Landroid/app/Activity;", "onItemCompleteListeners", "Lru/mrlargha/commonui/elements/donate/presentation/DonateOnItemCompleteListeners;", "binding", "Lru/mrlargha/commonui/databinding/DonatePayPassBinding;", "onClaimLevel", "Lkotlin/Function1;", "", "<init>", "(ILandroid/app/Activity;Lru/mrlargha/commonui/elements/donate/presentation/DonateOnItemCompleteListeners;Lru/mrlargha/commonui/databinding/DonatePayPassBinding;Lkotlin/jvm/functions/Function1;)V", "getBinding", "()Lru/mrlargha/commonui/databinding/DonatePayPassBinding;", "inflater", "Landroid/view/LayoutInflater;", "kotlin.jvm.PlatformType", "mainHandler", "Landroid/os/Handler;", "pendingUntil", "", "", "catalog", "", "Lru/mrlargha/commonui/elements/donate/presentation/models/DonatePayPassLevel;", "dynamic", "Lru/mrlargha/commonui/elements/donate/presentation/models/DonatePayPassDynamicState;", RemoteConfigConstants.ResponseFieldKey.STATE, "Lru/mrlargha/commonui/elements/donate/presentation/models/DonatePayPassState;", "seasonExpiredBound", "", "pageSelected", "tooltipPopup", "Landroid/widget/PopupWindow;", "tooltipAnchor", "Landroid/view/View;", "tiersAdapter", "Lru/mrlargha/commonui/elements/donate/presentation/adapters/DonatePayPassAdapter;", "countdownRunnable", "ru/mrlargha/commonui/elements/donate/presentation/pages/DonatePayPass$countdownRunnable$1", "Lru/mrlargha/commonui/elements/donate/presentation/pages/DonatePayPass$countdownRunnable$1;", "pendingTimeoutRunnable", "ru/mrlargha/commonui/elements/donate/presentation/pages/DonatePayPass$pendingTimeoutRunnable$1", "Lru/mrlargha/commonui/elements/donate/presentation/pages/DonatePayPass$pendingTimeoutRunnable$1;", "onBackendMessage", "subId", "data", "", "applyFullState", "applyCatalog", "levels", "publishResolved", "onPageSelected", "onHidden", "stopPendingWork", "bindState", CommonUrlParts.MODEL, "bindEmptyHeader", "bindHeader", "formatProgressText", "", "totalMoney", "", "maxMoney", "startCountdown", "bindTimer", "formatSeasonRemaining", "remainingMs", "bindTiers", "claimLevel", TtmlNode.ATTR_ID, "isPending", "schedulePendingTimeout", "showLocalInfo", "showTooltip", "anchor", "title", "description", "dismissTooltip", "Companion", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class DonatePayPass extends DonatePage {
     @Deprecated
     public static final long COUNTDOWN_INTERVAL_MS = 1000;
@@ -77,10 +75,6 @@ public final class DonatePayPass extends DonatePage {
     private View tooltipAnchor;
     private PopupWindow tooltipPopup;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r5v4, types: [ru.mrlargha.commonui.elements.donate.presentation.pages.DonatePayPass$countdownRunnable$1] */
-    /* JADX WARN: Type inference failed for: r5v5, types: [ru.mrlargha.commonui.elements.donate.presentation.pages.DonatePayPass$pendingTimeoutRunnable$1] */
     public DonatePayPass(int i, Activity targetActivity, DonateOnItemCompleteListeners onItemCompleteListeners, DonatePayPassBinding binding, Function1<? super Integer, Unit> function1) {
         super(i, targetActivity, onItemCompleteListeners);
         Intrinsics.checkNotNullParameter(targetActivity, "targetActivity");
@@ -93,27 +87,27 @@ public final class DonatePayPass extends DonatePage {
         this.mainHandler = new Handler(Looper.getMainLooper());
         this.pendingUntil = new LinkedHashMap();
         this.catalog = CollectionsKt.emptyList();
-        DonatePayPassAdapter donatePayPassAdapter = new DonatePayPassAdapter(function1 != 0 ? new Function1() { // from class: ru.mrlargha.commonui.elements.donate.presentation.pages.DonatePayPass$$ExternalSyntheticLambda2
-            @Override // kotlin.jvm.functions.Function1
+        DonatePayPassAdapter donatePayPassAdapter = new DonatePayPassAdapter(function1 != 0 ? new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 Unit tiersAdapter$lambda$0$0;
                 tiersAdapter$lambda$0$0 = DonatePayPass.tiersAdapter$lambda$0$0(DonatePayPass.this, ((Integer) obj).intValue());
                 return tiersAdapter$lambda$0$0;
             }
-        } : null, new Function3() { // from class: ru.mrlargha.commonui.elements.donate.presentation.pages.DonatePayPass$$ExternalSyntheticLambda3
-            @Override // kotlin.jvm.functions.Function3
+        } : null, new Function3() {
+            @Override
             public final Object invoke(Object obj, Object obj2, Object obj3) {
                 return DonatePayPass.tiersAdapter$lambda$1(DonatePayPass.this, (View) obj, (String) obj2, (String) obj3);
             }
-        }, new Function1() { // from class: ru.mrlargha.commonui.elements.donate.presentation.pages.DonatePayPass$$ExternalSyntheticLambda4
-            @Override // kotlin.jvm.functions.Function1
+        }, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return DonatePayPass.tiersAdapter$lambda$2(DonatePayPass.this, (View) obj);
             }
         });
         this.tiersAdapter = donatePayPassAdapter;
-        this.countdownRunnable = new Runnable() { // from class: ru.mrlargha.commonui.elements.donate.presentation.pages.DonatePayPass$countdownRunnable$1
-            @Override // java.lang.Runnable
+        this.countdownRunnable = new Runnable() {
+            @Override
             public void run() {
                 boolean z;
                 DonatePayPassState donatePayPassState;
@@ -130,42 +124,73 @@ public final class DonatePayPass extends DonatePage {
                 }
             }
         };
-        this.pendingTimeoutRunnable = new Runnable() { // from class: ru.mrlargha.commonui.elements.donate.presentation.pages.DonatePayPass$pendingTimeoutRunnable$1
-            /* JADX WARN: Code restructure failed: missing block: B:17:0x007c, code lost:
-                r0 = r7.this$0.state;
-             */
-            @Override // java.lang.Runnable
+        this.pendingTimeoutRunnable = new Runnable() {
+            @Override
             /*
                 Code decompiled incorrectly, please refer to instructions dump.
+                To view partially-correct add '--show-bad-code' argument
             */
             public void run() {
-                Map map;
-                boolean z;
-                DonatePayPassState donatePayPassState;
-                Map map2;
-                long elapsedRealtime = SystemClock.elapsedRealtime();
-                map = DonatePayPass.this.pendingUntil;
-                LinkedHashMap linkedHashMap = new LinkedHashMap();
-                for (Map.Entry entry : map.entrySet()) {
-                    if (((Number) entry.getValue()).longValue() <= elapsedRealtime) {
-                        linkedHashMap.put(entry.getKey(), entry.getValue());
-                    }
-                }
-                List<Number> list = CollectionsKt.toList(linkedHashMap.keySet());
-                if (list.isEmpty()) {
-                    return;
-                }
-                DonatePayPass donatePayPass = DonatePayPass.this;
-                for (Number number : list) {
-                    int intValue = number.intValue();
-                    map2 = donatePayPass.pendingUntil;
-                    map2.remove(Integer.valueOf(intValue));
-                }
-                z = DonatePayPass.this.pageSelected;
-                if (z && donatePayPassState != null) {
-                    DonatePayPass.this.bindTiers(donatePayPassState);
-                }
-                DonatePayPass.this.schedulePendingTimeout();
+                /*
+                    r7 = this;
+                    long r0 = android.os.SystemClock.elapsedRealtime()
+                    ru.mrlargha.commonui.elements.donate.presentation.pages.DonatePayPass r2 = ru.mrlargha.commonui.elements.donate.presentation.pages.DonatePayPass.this
+                    java.util.Map r2 = ru.mrlargha.commonui.elements.donate.presentation.pages.DonatePayPass.access$getPendingUntil$p(r2)
+                    java.util.LinkedHashMap r3 = new java.util.LinkedHashMap
+                    r3.<init>()
+                    java.util.Set r2 = r2.entrySet()
+                    java.util.Iterator r2 = r2.iterator()
+                L17:
+                    boolean r4 = r2.hasNext()
+                    if (r4 == 0) goto L3d
+                    java.lang.Object r4 = r2.next()
+                    java.util.Map$Entry r4 = (java.util.Map.Entry) r4
+                    java.lang.Object r5 = r4.getValue()
+                    java.lang.Number r5 = (java.lang.Number) r5
+                    long r5 = r5.longValue()
+                    int r5 = (r5 > r0 ? 1 : (r5 == r0 ? 0 : -1))
+                    if (r5 > 0) goto L17
+                    java.lang.Object r5 = r4.getKey()
+                    java.lang.Object r4 = r4.getValue()
+                    r3.put(r5, r4)
+                    goto L17
+                L3d:
+                    java.util.Map r3 = (java.util.Map) r3
+                    java.util.Set r0 = r3.keySet()
+                    java.lang.Iterable r0 = (java.lang.Iterable) r0
+                    java.util.List r0 = kotlin.collections.CollectionsKt.toList(r0)
+                    boolean r1 = r0.isEmpty()
+                    if (r1 == 0) goto L50
+                    return
+                L50:
+                    java.lang.Iterable r0 = (java.lang.Iterable) r0
+                    ru.mrlargha.commonui.elements.donate.presentation.pages.DonatePayPass r1 = ru.mrlargha.commonui.elements.donate.presentation.pages.DonatePayPass.this
+                    java.util.Iterator r0 = r0.iterator()
+                L58:
+                    boolean r2 = r0.hasNext()
+                    if (r2 == 0) goto L74
+                    java.lang.Object r2 = r0.next()
+                    java.lang.Number r2 = (java.lang.Number) r2
+                    int r2 = r2.intValue()
+                    java.util.Map r3 = ru.mrlargha.commonui.elements.donate.presentation.pages.DonatePayPass.access$getPendingUntil$p(r1)
+                    java.lang.Integer r2 = java.lang.Integer.valueOf(r2)
+                    r3.remove(r2)
+                    goto L58
+                L74:
+                    ru.mrlargha.commonui.elements.donate.presentation.pages.DonatePayPass r0 = ru.mrlargha.commonui.elements.donate.presentation.pages.DonatePayPass.this
+                    boolean r0 = ru.mrlargha.commonui.elements.donate.presentation.pages.DonatePayPass.access$getPageSelected$p(r0)
+                    if (r0 == 0) goto L89
+                    ru.mrlargha.commonui.elements.donate.presentation.pages.DonatePayPass r0 = ru.mrlargha.commonui.elements.donate.presentation.pages.DonatePayPass.this
+                    ru.mrlargha.commonui.elements.donate.presentation.models.DonatePayPassState r0 = ru.mrlargha.commonui.elements.donate.presentation.pages.DonatePayPass.access$getState$p(r0)
+                    if (r0 == 0) goto L89
+                    ru.mrlargha.commonui.elements.donate.presentation.pages.DonatePayPass r1 = ru.mrlargha.commonui.elements.donate.presentation.pages.DonatePayPass.this
+                    ru.mrlargha.commonui.elements.donate.presentation.pages.DonatePayPass.access$bindTiers(r1, r0)
+                L89:
+                    ru.mrlargha.commonui.elements.donate.presentation.pages.DonatePayPass r7 = ru.mrlargha.commonui.elements.donate.presentation.pages.DonatePayPass.this
+                    ru.mrlargha.commonui.elements.donate.presentation.pages.DonatePayPass.access$schedulePendingTimeout(r7)
+                    return
+                */
+                throw new UnsupportedOperationException("Method not decompiled: ru.mrlargha.commonui.elements.donate.presentation.pages.DonatePayPass$pendingTimeoutRunnable$1.run():void");
             }
         };
         RecyclerView recyclerView = binding.paypassTiers;
@@ -173,19 +198,19 @@ public final class DonatePayPass extends DonatePage {
         recyclerView.setAdapter(donatePayPassAdapter);
         recyclerView.setItemAnimator(null);
         recyclerView.setNestedScrollingEnabled(false);
-        binding.paypassInfoButton.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.donate.presentation.pages.DonatePayPass$$ExternalSyntheticLambda5
-            @Override // android.view.View.OnClickListener
+        binding.paypassInfoButton.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 DonatePayPass.this.showLocalInfo();
             }
         });
-        binding.getRoot().addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() { // from class: ru.mrlargha.commonui.elements.donate.presentation.pages.DonatePayPass.3
-            @Override // android.view.View.OnAttachStateChangeListener
+        binding.getRoot().addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
+            @Override
             public void onViewAttachedToWindow(View v) {
                 Intrinsics.checkNotNullParameter(v, "v");
             }
 
-            @Override // android.view.View.OnAttachStateChangeListener
+            @Override
             public void onViewDetachedFromWindow(View v) {
                 Intrinsics.checkNotNullParameter(v, "v");
                 DonatePayPass.this.onHidden();
@@ -193,7 +218,7 @@ public final class DonatePayPass extends DonatePage {
         });
     }
 
-    public /* synthetic */ DonatePayPass(int i, Activity activity, DonateOnItemCompleteListeners donateOnItemCompleteListeners, DonatePayPassBinding donatePayPassBinding, Function1 function1, int i2, DefaultConstructorMarker defaultConstructorMarker) {
+    public DonatePayPass(int i, Activity activity, DonateOnItemCompleteListeners donateOnItemCompleteListeners, DonatePayPassBinding donatePayPassBinding, Function1 function1, int i2, DefaultConstructorMarker defaultConstructorMarker) {
         this(i, activity, donateOnItemCompleteListeners, donatePayPassBinding, (i2 & 16) != 0 ? null : function1);
     }
 
@@ -201,14 +226,12 @@ public final class DonatePayPass extends DonatePage {
         return this.binding;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit tiersAdapter$lambda$0$0(DonatePayPass donatePayPass, int i) {
         donatePayPass.claimLevel(i);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit tiersAdapter$lambda$1(DonatePayPass donatePayPass, View anchor, String title, String body) {
+    static final Unit tiersAdapter$lambda$1(DonatePayPass donatePayPass, View anchor, String title, String body) {
         Intrinsics.checkNotNullParameter(anchor, "anchor");
         Intrinsics.checkNotNullParameter(title, "title");
         Intrinsics.checkNotNullParameter(body, "body");
@@ -216,8 +239,7 @@ public final class DonatePayPass extends DonatePage {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit tiersAdapter$lambda$2(DonatePayPass donatePayPass, View root) {
+    static final Unit tiersAdapter$lambda$2(DonatePayPass donatePayPass, View root) {
         Intrinsics.checkNotNullParameter(root, "root");
         View view = donatePayPass.tooltipAnchor;
         if (view != null && (root == view || Companion.isDescendant(root, view))) {
@@ -226,7 +248,7 @@ public final class DonatePayPass extends DonatePage {
         return Unit.INSTANCE;
     }
 
-    @Override // ru.mrlargha.commonui.elements.donate.presentation.pages.DonatePage
+    @Override
     public void onBackendMessage(int i, String data) {
         Intrinsics.checkNotNullParameter(data, "data");
         applyFullState(data);
@@ -287,7 +309,7 @@ public final class DonatePayPass extends DonatePage {
         dismissTooltip();
     }
 
-    @Override // ru.mrlargha.commonui.elements.donate.presentation.pages.DonatePage
+    @Override
     public void stopPendingWork() {
         onHidden();
         this.catalog = CollectionsKt.emptyList();
@@ -358,7 +380,6 @@ public final class DonatePayPass extends DonatePage {
         this.mainHandler.postDelayed(this.countdownRunnable, 1000L);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void bindTimer() {
         DonatePayPassState donatePayPassState = this.state;
         if (donatePayPassState == null) {
@@ -403,7 +424,6 @@ public final class DonatePayPass extends DonatePage {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void bindTiers(DonatePayPassState donatePayPassState) {
         int i;
         DonatePayPassProgressFill donatePayPassProgressFill;
@@ -501,7 +521,6 @@ public final class DonatePayPass extends DonatePage {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void schedulePendingTimeout() {
         this.mainHandler.removeCallbacks(this.pendingTimeoutRunnable);
         Long l = (Long) CollectionsKt.minOrNull((Iterable<? extends Comparable>) this.pendingUntil.values());
@@ -510,7 +529,6 @@ public final class DonatePayPass extends DonatePage {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void showLocalInfo() {
         CustomCardView paypassInfoButton = this.binding.paypassInfoButton;
         Intrinsics.checkNotNullExpressionValue(paypassInfoButton, "paypassInfoButton");
@@ -541,14 +559,14 @@ public final class DonatePayPass extends DonatePage {
             popupWindow.setBackgroundDrawable(new ColorDrawable(0));
             popupWindow.setOutsideTouchable(true);
             popupWindow.setElevation(getTargetActivity().getResources().getDimension(R.dimen._2sdp));
-            inflate.getRoot().setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.commonui.elements.donate.presentation.pages.DonatePayPass$$ExternalSyntheticLambda0
-                @Override // android.view.View.OnClickListener
+            inflate.getRoot().setOnClickListener(new View.OnClickListener() {
+                @Override
                 public final void onClick(View view2) {
                     popupWindow.dismiss();
                 }
             });
-            popupWindow.setOnDismissListener(new PopupWindow.OnDismissListener() { // from class: ru.mrlargha.commonui.elements.donate.presentation.pages.DonatePayPass$$ExternalSyntheticLambda1
-                @Override // android.widget.PopupWindow.OnDismissListener
+            popupWindow.setOnDismissListener(new PopupWindow.OnDismissListener() {
+                @Override
                 public final void onDismiss() {
                     DonatePayPass.showTooltip$lambda$2(DonatePayPass.this, popupWindow);
                 }
@@ -559,8 +577,7 @@ public final class DonatePayPass extends DonatePage {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void showTooltip$lambda$2(DonatePayPass donatePayPass, PopupWindow popupWindow) {
+    static final void showTooltip$lambda$2(DonatePayPass donatePayPass, PopupWindow popupWindow) {
         if (donatePayPass.tooltipPopup == popupWindow) {
             donatePayPass.tooltipPopup = null;
             donatePayPass.tooltipAnchor = null;
@@ -576,12 +593,9 @@ public final class DonatePayPass extends DonatePage {
         this.tooltipAnchor = null;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: DonatePayPass.kt */
     @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\t\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0082\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0016\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\rR\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\bX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\bX\u0086T¢\u0006\u0002\n\u0000¨\u0006\u000f"}, d2 = {"Lru/mrlargha/commonui/elements/donate/presentation/pages/DonatePayPass$Companion;", "", "<init>", "()V", "COUNTDOWN_INTERVAL_MS", "", "PENDING_TIMEOUT_MS", "GOLD", "", "MUTED_WHITE", "isDescendant", "", "root", "Landroid/view/View;", "child", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
-    public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+    private static final class Companion {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

@@ -5,7 +5,6 @@ import androidx.media3.common.util.Clock;
 import androidx.media3.datasource.DataSource;
 import androidx.media3.exoplayer.upstream.BandwidthMeter;
 import com.google.common.base.Preconditions;
-/* loaded from: classes3.dex */
 public class SplitParallelSampleBandwidthEstimator implements BandwidthEstimator {
     private long bandwidthEstimate;
     private final BandwidthStatistic bandwidthStatistic;
@@ -20,11 +19,10 @@ public class SplitParallelSampleBandwidthEstimator implements BandwidthEstimator
     private long totalBytesTransferred;
     private int totalSamplesAdded;
 
-    @Override // androidx.media3.exoplayer.upstream.experimental.BandwidthEstimator
+    @Override
     public void onTransferInitializing(DataSource dataSource) {
     }
 
-    /* loaded from: classes3.dex */
     public static class Builder {
         private BandwidthStatistic bandwidthStatistic = new SlidingWeightedAverageBandwidthStatistic();
         private Clock clock = Clock.DEFAULT;
@@ -69,17 +67,17 @@ public class SplitParallelSampleBandwidthEstimator implements BandwidthEstimator
         this.lastReportedBandwidthEstimate = Long.MIN_VALUE;
     }
 
-    @Override // androidx.media3.exoplayer.upstream.experimental.BandwidthEstimator
+    @Override
     public void addEventListener(Handler handler, BandwidthMeter.EventListener eventListener) {
         this.eventDispatcher.addListener(handler, eventListener);
     }
 
-    @Override // androidx.media3.exoplayer.upstream.experimental.BandwidthEstimator
+    @Override
     public void removeEventListener(BandwidthMeter.EventListener eventListener) {
         this.eventDispatcher.removeListener(eventListener);
     }
 
-    @Override // androidx.media3.exoplayer.upstream.experimental.BandwidthEstimator
+    @Override
     public void onTransferStart(DataSource dataSource) {
         if (this.streamCount == 0) {
             this.sampleStartTimeMs = this.clock.elapsedRealtime();
@@ -87,14 +85,14 @@ public class SplitParallelSampleBandwidthEstimator implements BandwidthEstimator
         this.streamCount++;
     }
 
-    @Override // androidx.media3.exoplayer.upstream.experimental.BandwidthEstimator
+    @Override
     public void onBytesTransferred(DataSource dataSource, int i) {
         long j = i;
         this.sampleBytesTransferred += j;
         this.totalBytesTransferred += j;
     }
 
-    @Override // androidx.media3.exoplayer.upstream.experimental.BandwidthEstimator
+    @Override
     public void onTransferEnd(DataSource dataSource) {
         Preconditions.checkState(this.streamCount > 0);
         long elapsedRealtime = this.clock.elapsedRealtime();
@@ -113,12 +111,12 @@ public class SplitParallelSampleBandwidthEstimator implements BandwidthEstimator
         this.streamCount--;
     }
 
-    @Override // androidx.media3.exoplayer.upstream.experimental.BandwidthEstimator
+    @Override
     public long getBandwidthEstimate() {
         return this.bandwidthEstimate;
     }
 
-    @Override // androidx.media3.exoplayer.upstream.experimental.BandwidthEstimator
+    @Override
     public void onNetworkTypeChange(long j) {
         long elapsedRealtime = this.clock.elapsedRealtime();
         maybeNotifyBandwidthSample(this.streamCount > 0 ? (int) (elapsedRealtime - this.sampleStartTimeMs) : 0, this.sampleBytesTransferred, j);

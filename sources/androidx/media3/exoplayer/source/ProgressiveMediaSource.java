@@ -31,7 +31,6 @@ import com.google.common.base.Preconditions;
 import com.google.common.base.Supplier;
 import java.util.Objects;
 import java.util.concurrent.Executor;
-/* loaded from: classes3.dex */
 public final class ProgressiveMediaSource extends BaseMediaSource implements ProgressiveMediaPeriod.Listener {
     public static final int DEFAULT_LOADING_CHECK_INTERVAL_BYTES = 1048576;
     private final int continueLoadingCheckIntervalBytes;
@@ -52,16 +51,14 @@ public final class ProgressiveMediaSource extends BaseMediaSource implements Pro
     private boolean timelineIsSeekable;
     private TransferListener transferListener;
 
-    /* loaded from: classes3.dex */
     public interface Listener {
         void onSeekMap(MediaSource mediaSource, SeekMap seekMap);
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource
+    @Override
     public void maybeThrowSourceInfoRefreshError() {
     }
 
-    /* loaded from: classes3.dex */
     public static final class Factory implements MediaSourceFactory {
         private int continueLoadingCheckIntervalBytes;
         private final DataSource.Factory dataSourceFactory;
@@ -78,16 +75,15 @@ public final class ProgressiveMediaSource extends BaseMediaSource implements Pro
         }
 
         public Factory(DataSource.Factory factory, final ExtractorsFactory extractorsFactory) {
-            this(factory, new ProgressiveMediaExtractor.Factory() { // from class: androidx.media3.exoplayer.source.ProgressiveMediaSource$Factory$$ExternalSyntheticLambda0
-                @Override // androidx.media3.exoplayer.source.ProgressiveMediaExtractor.Factory
+            this(factory, new ProgressiveMediaExtractor.Factory() {
+                @Override
                 public final ProgressiveMediaExtractor createProgressiveMediaExtractor(PlayerId playerId) {
                     return ProgressiveMediaSource.Factory.lambda$new$0(ExtractorsFactory.this, playerId);
                 }
             });
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static /* synthetic */ ProgressiveMediaExtractor lambda$new$0(ExtractorsFactory extractorsFactory, PlayerId playerId) {
+        static ProgressiveMediaExtractor lambda$new$0(ExtractorsFactory extractorsFactory, PlayerId playerId) {
             return new BundledExtractorsAdapter(extractorsFactory);
         }
 
@@ -103,7 +99,7 @@ public final class ProgressiveMediaSource extends BaseMediaSource implements Pro
             this.continueLoadingCheckIntervalBytes = i;
         }
 
-        @Override // androidx.media3.exoplayer.source.MediaSource.Factory
+        @Override
         public Factory setLoadErrorHandlingPolicy(LoadErrorHandlingPolicy loadErrorHandlingPolicy) {
             this.loadErrorHandlingPolicy = (LoadErrorHandlingPolicy) Preconditions.checkNotNull(loadErrorHandlingPolicy, "MediaSource.Factory#setLoadErrorHandlingPolicy no longer handles null by instantiating a new DefaultLoadErrorHandlingPolicy. Explicitly construct and pass an instance in order to retain the old behavior.");
             return this;
@@ -114,22 +110,21 @@ public final class ProgressiveMediaSource extends BaseMediaSource implements Pro
             return this;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public Factory enableLazyLoadingWithSingleTrack(int i, Format format) {
+        Factory enableLazyLoadingWithSingleTrack(int i, Format format) {
             this.singleTrackId = i;
             this.singleTrackFormat = (Format) Preconditions.checkNotNull(format);
             return this;
         }
 
-        @Override // androidx.media3.exoplayer.source.MediaSource.Factory
+        @Override
         public Factory setDrmSessionManagerProvider(DrmSessionManagerProvider drmSessionManagerProvider) {
             this.drmSessionManagerProvider = (DrmSessionManagerProvider) Preconditions.checkNotNull(drmSessionManagerProvider, "MediaSource.Factory#setDrmSessionManagerProvider no longer handles null by instantiating a new DefaultDrmSessionManagerProvider. Explicitly construct and pass an instance in order to retain the old behavior.");
             return this;
         }
 
         public <T extends Executor> Factory setDownloadExecutor(final Supplier<T> supplier, final Consumer<T> consumer) {
-            setDownloadExecutor(new Supplier() { // from class: androidx.media3.exoplayer.source.ProgressiveMediaSource$Factory$$ExternalSyntheticLambda1
-                @Override // com.google.common.base.Supplier
+            setDownloadExecutor(new Supplier() {
+                @Override
                 public final Object get() {
                     ReleasableExecutor from;
                     from = ReleasableExecutor.from((Executor) Supplier.this.get(), consumer);
@@ -139,7 +134,7 @@ public final class ProgressiveMediaSource extends BaseMediaSource implements Pro
             return this;
         }
 
-        @Override // androidx.media3.exoplayer.source.MediaSource.Factory
+        @Override
         public MediaSource.Factory setDownloadExecutor(Supplier<ReleasableExecutor> supplier) {
             this.downloadExecutorSupplier = supplier;
             return this;
@@ -150,13 +145,13 @@ public final class ProgressiveMediaSource extends BaseMediaSource implements Pro
             return this;
         }
 
-        @Override // androidx.media3.exoplayer.source.MediaSource.Factory
+        @Override
         public ProgressiveMediaSource createMediaSource(MediaItem mediaItem) {
             Preconditions.checkNotNull(mediaItem.localConfiguration);
             return new ProgressiveMediaSource(mediaItem, this.dataSourceFactory, this.progressiveMediaExtractorFactory, this.drmSessionManagerProvider.get(mediaItem), this.loadErrorHandlingPolicy, this.continueLoadingCheckIntervalBytes, this.loadOnlySelectedTracks, this.singleTrackId, this.singleTrackFormat, this.downloadExecutorSupplier);
         }
 
-        @Override // androidx.media3.exoplayer.source.MediaSource.Factory
+        @Override
         public int[] getSupportedTypes() {
             return new int[]{4};
         }
@@ -177,24 +172,24 @@ public final class ProgressiveMediaSource extends BaseMediaSource implements Pro
         this.downloadExecutorSupplier = supplier;
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource
+    @Override
     public synchronized MediaItem getMediaItem() {
         return this.mediaItem;
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource
+    @Override
     public boolean canUpdateMediaItem(MediaItem mediaItem) {
         MediaItem.LocalConfiguration localConfiguration = getLocalConfiguration();
         MediaItem.LocalConfiguration localConfiguration2 = mediaItem.localConfiguration;
         return localConfiguration2 != null && localConfiguration2.uri.equals(localConfiguration.uri) && localConfiguration2.imageDurationMs == localConfiguration.imageDurationMs && Objects.equals(localConfiguration2.customCacheKey, localConfiguration.customCacheKey);
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource
+    @Override
     public synchronized void updateMediaItem(MediaItem mediaItem) {
         this.mediaItem = mediaItem;
     }
 
-    @Override // androidx.media3.exoplayer.source.BaseMediaSource
+    @Override
     protected void prepareSourceInternal(TransferListener transferListener) {
         this.transferListener = transferListener;
         this.drmSessionManager.setPlayer((Looper) Preconditions.checkNotNull(Looper.myLooper()), getPlayerId());
@@ -202,7 +197,7 @@ public final class ProgressiveMediaSource extends BaseMediaSource implements Pro
         notifySourceInfoRefreshed();
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource
+    @Override
     public MediaPeriod createPeriod(MediaSource.MediaPeriodId mediaPeriodId, Allocator allocator, long j) {
         DataSource createDataSource = this.dataSourceFactory.createDataSource();
         TransferListener transferListener = this.transferListener;
@@ -226,12 +221,12 @@ public final class ProgressiveMediaSource extends BaseMediaSource implements Pro
         return new ProgressiveMediaPeriod(uri, createDataSource, createProgressiveMediaExtractor, drmSessionManager, createDrmEventDispatcher, loadErrorHandlingPolicy, createEventDispatcher, this, allocator, str, i, z, i2, format, msToUs, supplier != null ? supplier.get() : null);
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource
+    @Override
     public void releasePeriod(MediaPeriod mediaPeriod) {
         ((ProgressiveMediaPeriod) mediaPeriod).release();
     }
 
-    @Override // androidx.media3.exoplayer.source.BaseMediaSource
+    @Override
     protected void releaseSourceInternal() {
         this.drmSessionManager.release();
     }
@@ -244,7 +239,7 @@ public final class ProgressiveMediaSource extends BaseMediaSource implements Pro
         this.listener = null;
     }
 
-    @Override // androidx.media3.exoplayer.source.ProgressiveMediaPeriod.Listener
+    @Override
     public void onSourceInfoRefreshed(long j, SeekMap seekMap, boolean z) {
         if (this.hasSeenNonEstimatedSeekMap && seekMap.isEstimated()) {
             return;
@@ -275,15 +270,15 @@ public final class ProgressiveMediaSource extends BaseMediaSource implements Pro
     private void notifySourceInfoRefreshed() {
         Timeline singlePeriodTimeline = new SinglePeriodTimeline(this.timelineDurationUs, this.timelineIsSeekable, false, this.timelineIsLive, (Object) null, getMediaItem());
         if (this.timelineIsPlaceholder) {
-            singlePeriodTimeline = new ForwardingTimeline(singlePeriodTimeline) { // from class: androidx.media3.exoplayer.source.ProgressiveMediaSource.1
-                @Override // androidx.media3.exoplayer.source.ForwardingTimeline, androidx.media3.common.Timeline
+            singlePeriodTimeline = new ForwardingTimeline(singlePeriodTimeline) {
+                @Override
                 public Timeline.Window getWindow(int i, Timeline.Window window, long j) {
                     super.getWindow(i, window, j);
                     window.isPlaceholder = true;
                     return window;
                 }
 
-                @Override // androidx.media3.exoplayer.source.ForwardingTimeline, androidx.media3.common.Timeline
+                @Override
                 public Timeline.Period getPeriod(int i, Timeline.Period period, boolean z) {
                     super.getPeriod(i, period, z);
                     period.isPlaceholder = true;

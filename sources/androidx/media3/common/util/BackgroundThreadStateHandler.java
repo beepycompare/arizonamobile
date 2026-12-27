@@ -3,7 +3,6 @@ package androidx.media3.common.util;
 import android.os.Looper;
 import com.google.common.base.Function;
 import com.google.common.base.Preconditions;
-/* loaded from: classes2.dex */
 public final class BackgroundThreadStateHandler<T> {
     private final HandlerWrapper backgroundHandler;
     private T backgroundState;
@@ -12,7 +11,6 @@ public final class BackgroundThreadStateHandler<T> {
     private final StateChangeListener<T> onStateChanged;
     private int pendingOperations;
 
-    /* loaded from: classes2.dex */
     public interface StateChangeListener<T> {
         void onStateChanged(T t, T t2);
     }
@@ -37,8 +35,8 @@ public final class BackgroundThreadStateHandler<T> {
     public void updateStateAsync(Function<T, T> function, final Function<T, T> function2) {
         Preconditions.checkState(Looper.myLooper() == this.foregroundHandler.getLooper());
         this.pendingOperations++;
-        runInBackground(new Runnable() { // from class: androidx.media3.common.util.BackgroundThreadStateHandler$$ExternalSyntheticLambda0
-            @Override // java.lang.Runnable
+        runInBackground(new Runnable() {
+            @Override
             public final void run() {
                 BackgroundThreadStateHandler.this.m8823x55c212ba(function2);
             }
@@ -46,23 +44,18 @@ public final class BackgroundThreadStateHandler<T> {
         updateStateInForeground(function.apply(this.foregroundState));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$updateStateAsync$1$androidx-media3-common-util-BackgroundThreadStateHandler  reason: not valid java name */
-    public /* synthetic */ void m8823x55c212ba(Function function) {
+    void m8823x55c212ba(Function function) {
         final T t = (T) function.apply(this.backgroundState);
         this.backgroundState = t;
-        runInForeground(new Runnable() { // from class: androidx.media3.common.util.BackgroundThreadStateHandler$$ExternalSyntheticLambda2
-            @Override // java.lang.Runnable
+        runInForeground(new Runnable() {
+            @Override
             public final void run() {
                 BackgroundThreadStateHandler.this.m8822xc8d4fb9b(t);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* renamed from: lambda$updateStateAsync$0$androidx-media3-common-util-BackgroundThreadStateHandler  reason: not valid java name */
-    public /* synthetic */ void m8822xc8d4fb9b(Object obj) {
+    void m8822xc8d4fb9b(Object obj) {
         int i = this.pendingOperations - 1;
         this.pendingOperations = i;
         if (i == 0) {
@@ -72,18 +65,15 @@ public final class BackgroundThreadStateHandler<T> {
 
     public void setStateInBackground(final T t) {
         this.backgroundState = t;
-        runInForeground(new Runnable() { // from class: androidx.media3.common.util.BackgroundThreadStateHandler$$ExternalSyntheticLambda1
-            @Override // java.lang.Runnable
+        runInForeground(new Runnable() {
+            @Override
             public final void run() {
                 BackgroundThreadStateHandler.this.m8821x5a135e8b(t);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* renamed from: lambda$setStateInBackground$2$androidx-media3-common-util-BackgroundThreadStateHandler  reason: not valid java name */
-    public /* synthetic */ void m8821x5a135e8b(Object obj) {
+    void m8821x5a135e8b(Object obj) {
         if (this.pendingOperations == 0) {
             updateStateInForeground(obj);
         }

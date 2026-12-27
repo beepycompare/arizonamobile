@@ -38,9 +38,7 @@ import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.BuildersKt__Builders_commonKt;
-/* compiled from: Scrollable.kt */
 @Metadata(d1 = {"\u0000â\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0007\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0001\u0018\u00002\u00020\u00012\u00020\u00022\u00020\u00032\u00020\u0004BO\u0012\u0006\u0010\u0005\u001a\u00020\u0006\u0012\b\u0010\u0007\u001a\u0004\u0018\u00010\b\u0012\b\u0010\t\u001a\u0004\u0018\u00010\n\u0012\u0006\u0010\u000b\u001a\u00020\f\u0012\u0006\u0010\r\u001a\u00020\u000e\u0012\u0006\u0010\u000f\u001a\u00020\u000e\u0012\b\u0010\u0010\u001a\u0004\u0018\u00010\u0011\u0012\b\u0010\u0012\u001a\u0004\u0018\u00010\u0013¢\u0006\u0004\b\u0014\u0010\u0015J\u0017\u00107\u001a\u0002082\u0006\u00109\u001a\u00020-H\u0016¢\u0006\u0004\b:\u0010;JM\u0010<\u001a\u0002082=\u0010=\u001a9\b\u0001\u0012\u001f\u0012\u001d\u0012\u0013\u0012\u00110?¢\u0006\f\b(\u0012\b\b)\u0012\u0004\b\b(@\u0012\u0004\u0012\u0002080>\u0012\n\u0012\b\u0012\u0004\u0012\u0002080.\u0012\u0006\u0012\u0004\u0018\u00010/0&H\u0096@¢\u0006\u0002\u0010AJ\u0017\u0010B\u001a\u0002082\u0006\u0010C\u001a\u00020-H\u0016¢\u0006\u0004\bD\u0010;J\u0010\u0010E\u001a\u0002082\u0006\u0010F\u001a\u00020GH\u0016J\u0017\u0010H\u001a\u0002082\u0006\u0010I\u001a\u00020JH\u0002¢\u0006\u0004\bK\u0010;J\u0017\u0010L\u001a\u0002082\u0006\u0010I\u001a\u00020JH\u0002¢\u0006\u0004\bM\u0010;J\b\u0010N\u001a\u00020\u000eH\u0016J\b\u0010O\u001a\u000208H\u0002J\b\u0010P\u001a\u000208H\u0002JN\u0010Q\u001a\u0002082\u0006\u0010\u0005\u001a\u00020\u00062\u0006\u0010\u000b\u001a\u00020\f2\b\u0010\u0007\u001a\u0004\u0018\u00010\b2\u0006\u0010\r\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u000e2\b\u0010\t\u001a\u0004\u0018\u00010\n2\b\u0010\u0010\u001a\u0004\u0018\u00010\u00112\b\u0010\u0012\u001a\u0004\u0018\u00010\u0013J\b\u0010R\u001a\u000208H\u0016J\b\u0010S\u001a\u000208H\u0002J\b\u0010T\u001a\u000208H\u0016J\u0017\u0010U\u001a\u00020\u000e2\u0006\u0010F\u001a\u00020VH\u0016¢\u0006\u0004\bW\u0010XJ\u0017\u0010Y\u001a\u00020\u000e2\u0006\u0010F\u001a\u00020VH\u0016¢\u0006\u0004\bZ\u0010XJ'\u0010[\u001a\u0002082\u0006\u0010\\\u001a\u00020]2\u0006\u0010^\u001a\u00020_2\u0006\u0010`\u001a\u00020aH\u0016¢\u0006\u0004\bb\u0010cJ\f\u0010d\u001a\u000208*\u00020eH\u0016J\b\u0010f\u001a\u000208H\u0002J\b\u0010g\u001a\u000208H\u0002R\u0010\u0010\u0007\u001a\u0004\u0018\u00010\bX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\t\u001a\u0004\u0018\u00010\nX\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010\u0016\u001a\u00020\u000eX\u0096D¢\u0006\b\n\u0000\u001a\u0004\b\u0017\u0010\u0018R\u000e\u0010\u0019\u001a\u00020\u001aX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001b\u001a\u00020\u001cX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001d\u001a\u00020\u001eX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001f\u001a\u00020 X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010!\u001a\u00020\"X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010#\u001a\u00020$X\u0082\u0004¢\u0006\u0002\n\u0000R@\u0010%\u001a4\u0012\u0013\u0012\u00110'¢\u0006\f\b(\u0012\b\b)\u0012\u0004\b\b(*\u0012\u0013\u0012\u00110'¢\u0006\f\b(\u0012\b\b)\u0012\u0004\b\b(+\u0012\u0004\u0012\u00020\u000e\u0018\u00010&X\u0082\u000e¢\u0006\u0002\n\u0000R.\u0010,\u001a \b\u0001\u0012\u0004\u0012\u00020-\u0012\n\u0012\b\u0012\u0004\u0012\u00020-0.\u0012\u0006\u0012\u0004\u0018\u00010/\u0018\u00010&X\u0082\u000e¢\u0006\u0004\n\u0002\u00100R\u0010\u00101\u001a\u0004\u0018\u000102X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u00103\u001a\u0004\u0018\u000104X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u00105\u001a\u0004\u0018\u000106X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006h"}, d2 = {"Landroidx/compose/foundation/gestures/ScrollableNode;", "Landroidx/compose/foundation/gestures/DragGestureNode;", "Landroidx/compose/ui/input/key/KeyInputModifierNode;", "Landroidx/compose/ui/node/SemanticsModifierNode;", "Landroidx/compose/foundation/gestures/OnScrollChangedDispatcher;", RemoteConfigConstants.ResponseFieldKey.STATE, "Landroidx/compose/foundation/gestures/ScrollableState;", "overscrollEffect", "Landroidx/compose/foundation/OverscrollEffect;", "flingBehavior", "Landroidx/compose/foundation/gestures/FlingBehavior;", "orientation", "Landroidx/compose/foundation/gestures/Orientation;", "enabled", "", "reverseDirection", "interactionSource", "Landroidx/compose/foundation/interaction/MutableInteractionSource;", "bringIntoViewSpec", "Landroidx/compose/foundation/gestures/BringIntoViewSpec;", "<init>", "(Landroidx/compose/foundation/gestures/ScrollableState;Landroidx/compose/foundation/OverscrollEffect;Landroidx/compose/foundation/gestures/FlingBehavior;Landroidx/compose/foundation/gestures/Orientation;ZZLandroidx/compose/foundation/interaction/MutableInteractionSource;Landroidx/compose/foundation/gestures/BringIntoViewSpec;)V", "shouldAutoInvalidate", "getShouldAutoInvalidate", "()Z", "nestedScrollDispatcher", "Landroidx/compose/ui/input/nestedscroll/NestedScrollDispatcher;", "defaultFlingBehavior", "Landroidx/compose/foundation/gestures/ScrollableDefaultFlingBehavior;", "scrollingLogic", "Landroidx/compose/foundation/gestures/ScrollingLogic;", "nestedScrollConnection", "Landroidx/compose/foundation/gestures/ScrollableNestedScrollConnection;", "focusTargetModifierNode", "Landroidx/compose/ui/focus/FocusTargetModifierNode;", "contentInViewNode", "Landroidx/compose/foundation/gestures/ContentInViewNode;", "scrollByAction", "Lkotlin/Function2;", "", "Lkotlin/ParameterName;", "name", "x", "y", "scrollByOffsetAction", "Landroidx/compose/ui/geometry/Offset;", "Lkotlin/coroutines/Continuation;", "", "Lkotlin/jvm/functions/Function2;", "mouseWheelScrollingLogic", "Landroidx/compose/foundation/gestures/MouseWheelScrollingLogic;", "trackpadScrollingLogic", "Landroidx/compose/foundation/gestures/TrackpadScrollingLogic;", "scrollableContainerNode", "Landroidx/compose/foundation/gestures/ScrollableContainerNode;", "dispatchScrollDeltaInfo", "", "delta", "dispatchScrollDeltaInfo-k-4lQ0M", "(J)V", "drag", "forEachDelta", "Lkotlin/Function1;", "Landroidx/compose/foundation/gestures/DragEvent$DragDelta;", "dragDelta", "(Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "onDragStarted", "startedPosition", "onDragStarted-k-4lQ0M", "onDragStopped", "event", "Landroidx/compose/foundation/gestures/DragEvent$DragStopped;", "onWheelScrollStopped", "velocity", "Landroidx/compose/ui/unit/Velocity;", "onWheelScrollStopped-TH1AsA0", "onTrackpadScrollStopped", "onTrackpadScrollStopped-TH1AsA0", "startDragImmediately", "ensureMouseWheelScrollingLogicInitialized", "ensureTrackpadScrollingLogicInitialized", "update", "onAttach", "updateDefaultFlingBehavior", "onDensityChange", "onKeyEvent", "Landroidx/compose/ui/input/key/KeyEvent;", "onKeyEvent-ZmokQxo", "(Landroid/view/KeyEvent;)Z", "onPreKeyEvent", "onPreKeyEvent-ZmokQxo", "onPointerEvent", "pointerEvent", "Landroidx/compose/ui/input/pointer/PointerEvent;", "pass", "Landroidx/compose/ui/input/pointer/PointerEventPass;", "bounds", "Landroidx/compose/ui/unit/IntSize;", "onPointerEvent-H0pRuoY", "(Landroidx/compose/ui/input/pointer/PointerEvent;Landroidx/compose/ui/input/pointer/PointerEventPass;J)V", "applySemantics", "Landroidx/compose/ui/semantics/SemanticsPropertyReceiver;", "setScrollSemanticsActions", "clearScrollSemanticsActions", "foundation"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class ScrollableNode extends DragGestureNode implements KeyInputModifierNode, SemanticsModifierNode, OnScrollChangedDispatcher {
     public static final int $stable = 8;
     private final ContentInViewNode contentInViewNode;
@@ -58,13 +56,11 @@ public final class ScrollableNode extends DragGestureNode implements KeyInputMod
     private final boolean shouldAutoInvalidate;
     private TrackpadScrollingLogic trackpadScrollingLogic;
 
-    @Override // androidx.compose.foundation.gestures.DragGestureNode
-    /* renamed from: onDragStarted-k-4lQ0M */
+    @Override
     public void mo452onDragStartedk4lQ0M(long j) {
     }
 
-    @Override // androidx.compose.ui.input.key.KeyInputModifierNode
-    /* renamed from: onPreKeyEvent-ZmokQxo */
+    @Override
     public boolean mo258onPreKeyEventZmokQxo(KeyEvent keyEvent) {
         return false;
     }
@@ -79,8 +75,8 @@ public final class ScrollableNode extends DragGestureNode implements KeyInputMod
         this.defaultFlingBehavior = platformScrollableDefaultFlingBehavior;
         OverscrollEffect overscrollEffect2 = this.overscrollEffect;
         ScrollableDefaultFlingBehavior scrollableDefaultFlingBehavior = this.flingBehavior;
-        ScrollingLogic scrollingLogic = new ScrollingLogic(scrollableState, overscrollEffect2, scrollableDefaultFlingBehavior == null ? platformScrollableDefaultFlingBehavior : scrollableDefaultFlingBehavior, orientation, z2, nestedScrollDispatcher, this, new Function0() { // from class: androidx.compose.foundation.gestures.ScrollableNode$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function0
+        ScrollingLogic scrollingLogic = new ScrollingLogic(scrollableState, overscrollEffect2, scrollableDefaultFlingBehavior == null ? platformScrollableDefaultFlingBehavior : scrollableDefaultFlingBehavior, orientation, z2, nestedScrollDispatcher, this, new Function0() {
+            @Override
             public final Object invoke() {
                 boolean isAttached;
                 isAttached = ScrollableNode.this.isAttached();
@@ -91,8 +87,8 @@ public final class ScrollableNode extends DragGestureNode implements KeyInputMod
         ScrollableNestedScrollConnection scrollableNestedScrollConnection = new ScrollableNestedScrollConnection(scrollingLogic, z);
         this.nestedScrollConnection = scrollableNestedScrollConnection;
         this.focusTargetModifierNode = (FocusTargetModifierNode) delegate(FocusTargetModifierNodeKt.m5015FocusTargetModifierNodePYyLHbc$default(Focusability.Companion.m5038getNeverLCbbffg(), null, 2, null));
-        ContentInViewNode contentInViewNode = (ContentInViewNode) delegate(new ContentInViewNode(orientation, scrollingLogic, z2, bringIntoViewSpec, new Function0() { // from class: androidx.compose.foundation.gestures.ScrollableNode$$ExternalSyntheticLambda1
-            @Override // kotlin.jvm.functions.Function0
+        ContentInViewNode contentInViewNode = (ContentInViewNode) delegate(new ContentInViewNode(orientation, scrollingLogic, z2, bringIntoViewSpec, new Function0() {
+            @Override
             public final Object invoke() {
                 Rect focusedRect;
                 focusedRect = FocusTargetModifierNodeKt.getFocusedRect(ScrollableNode.this.focusTargetModifierNode);
@@ -108,42 +104,39 @@ public final class ScrollableNode extends DragGestureNode implements KeyInputMod
         this.scrollableContainerNode = (ScrollableContainerNode) delegate(new ScrollableContainerNode(z));
     }
 
-    @Override // androidx.compose.ui.Modifier.Node
+    @Override
     public boolean getShouldAutoInvalidate() {
         return this.shouldAutoInvalidate;
     }
 
-    @Override // androidx.compose.foundation.gestures.OnScrollChangedDispatcher
-    /* renamed from: dispatchScrollDeltaInfo-k-4lQ0M */
+    @Override
     public void mo563dispatchScrollDeltaInfok4lQ0M(long j) {
         if (isAttached()) {
             DelegatableNodeKt.m6987dispatchOnScrollChangedUv8p0NA(this, j);
         }
     }
 
-    @Override // androidx.compose.foundation.gestures.DragGestureNode
+    @Override
     public Object drag(Function2<? super Function1<? super DragEvent.DragDelta, Unit>, ? super Continuation<? super Unit>, ? extends Object> function2, Continuation<? super Unit> continuation) {
         ScrollingLogic scrollingLogic = this.scrollingLogic;
         Object scroll = scrollingLogic.scroll(MutatePriority.UserInput, new ScrollableNode$drag$2$1(function2, scrollingLogic, null), continuation);
         return scroll == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? scroll : Unit.INSTANCE;
     }
 
-    @Override // androidx.compose.foundation.gestures.DragGestureNode
+    @Override
     public void onDragStopped(DragEvent.DragStopped dragStopped) {
         BuildersKt__Builders_commonKt.launch$default(this.nestedScrollDispatcher.getCoroutineScope(), null, null, new ScrollableNode$onDragStopped$1(dragStopped, this, null), 3, null);
     }
 
-    /* renamed from: onWheelScrollStopped-TH1AsA0  reason: not valid java name */
     private final void m605onWheelScrollStoppedTH1AsA0(long j) {
         BuildersKt__Builders_commonKt.launch$default(this.nestedScrollDispatcher.getCoroutineScope(), null, null, new ScrollableNode$onWheelScrollStopped$1(this, j, null), 3, null);
     }
 
-    /* renamed from: onTrackpadScrollStopped-TH1AsA0  reason: not valid java name */
     private final void m604onTrackpadScrollStoppedTH1AsA0(long j) {
         BuildersKt__Builders_commonKt.launch$default(this.nestedScrollDispatcher.getCoroutineScope(), null, null, new ScrollableNode$onTrackpadScrollStopped$1(this, j, null), 3, null);
     }
 
-    @Override // androidx.compose.foundation.gestures.DragGestureNode
+    @Override
     public boolean startDragImmediately() {
         return this.scrollingLogic.shouldScrollImmediately();
     }
@@ -158,8 +151,7 @@ public final class ScrollableNode extends DragGestureNode implements KeyInputMod
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    public static final /* synthetic */ Object ensureMouseWheelScrollingLogicInitialized$onWheelScrollStopped(ScrollableNode scrollableNode, long j, Continuation continuation) {
+    public static final Object ensureMouseWheelScrollingLogicInitialized$onWheelScrollStopped(ScrollableNode scrollableNode, long j, Continuation continuation) {
         scrollableNode.m605onWheelScrollStoppedTH1AsA0(j);
         return Unit.INSTANCE;
     }
@@ -174,8 +166,7 @@ public final class ScrollableNode extends DragGestureNode implements KeyInputMod
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    public static final /* synthetic */ Object ensureTrackpadScrollingLogicInitialized$onTrackpadScrollStopped(ScrollableNode scrollableNode, long j, Continuation continuation) {
+    public static final Object ensureTrackpadScrollingLogicInitialized$onTrackpadScrollStopped(ScrollableNode scrollableNode, long j, Continuation continuation) {
         scrollableNode.m604onTrackpadScrollStoppedTH1AsA0(j);
         return Unit.INSTANCE;
     }
@@ -204,7 +195,7 @@ public final class ScrollableNode extends DragGestureNode implements KeyInputMod
         }
     }
 
-    @Override // androidx.compose.ui.Modifier.Node
+    @Override
     public void onAttach() {
         updateDefaultFlingBehavior();
         MouseWheelScrollingLogic mouseWheelScrollingLogic = this.mouseWheelScrollingLogic;
@@ -223,7 +214,7 @@ public final class ScrollableNode extends DragGestureNode implements KeyInputMod
         }
     }
 
-    @Override // androidx.compose.ui.node.DelegatableNode, androidx.compose.ui.node.PointerInputModifierNode
+    @Override
     public void onDensityChange() {
         onCancelPointerInput();
         updateDefaultFlingBehavior();
@@ -237,8 +228,7 @@ public final class ScrollableNode extends DragGestureNode implements KeyInputMod
         }
     }
 
-    @Override // androidx.compose.ui.input.key.KeyInputModifierNode
-    /* renamed from: onKeyEvent-ZmokQxo */
+    @Override
     public boolean mo256onKeyEventZmokQxo(KeyEvent keyEvent) {
         long m5095constructorimpl;
         if (getEnabled()) {
@@ -260,8 +250,7 @@ public final class ScrollableNode extends DragGestureNode implements KeyInputMod
         return false;
     }
 
-    @Override // androidx.compose.foundation.gestures.DragGestureNode, androidx.compose.ui.node.PointerInputModifierNode
-    /* renamed from: onPointerEvent-H0pRuoY */
+    @Override
     public void mo257onPointerEventH0pRuoY(PointerEvent pointerEvent, PointerEventPass pointerEventPass, long j) {
         List<PointerInputChange> changes = pointerEvent.getChanges();
         int size = changes.size();
@@ -295,7 +284,7 @@ public final class ScrollableNode extends DragGestureNode implements KeyInputMod
         }
     }
 
-    @Override // androidx.compose.ui.node.SemanticsModifierNode
+    @Override
     public void applySemantics(SemanticsPropertyReceiver semanticsPropertyReceiver) {
         if (getEnabled() && (this.scrollByAction == null || this.scrollByOffsetAction == null)) {
             setScrollSemanticsActions();
@@ -311,8 +300,8 @@ public final class ScrollableNode extends DragGestureNode implements KeyInputMod
     }
 
     private final void setScrollSemanticsActions() {
-        this.scrollByAction = new Function2() { // from class: androidx.compose.foundation.gestures.ScrollableNode$$ExternalSyntheticLambda2
-            @Override // kotlin.jvm.functions.Function2
+        this.scrollByAction = new Function2() {
+            @Override
             public final Object invoke(Object obj, Object obj2) {
                 return Boolean.valueOf(ScrollableNode.setScrollSemanticsActions$lambda$0(ScrollableNode.this, ((Float) obj).floatValue(), ((Float) obj2).floatValue()));
             }
@@ -320,8 +309,7 @@ public final class ScrollableNode extends DragGestureNode implements KeyInputMod
         this.scrollByOffsetAction = new ScrollableNode$setScrollSemanticsActions$2(this, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean setScrollSemanticsActions$lambda$0(ScrollableNode scrollableNode, float f, float f2) {
+    static final boolean setScrollSemanticsActions$lambda$0(ScrollableNode scrollableNode, float f, float f2) {
         BuildersKt__Builders_commonKt.launch$default(scrollableNode.getCoroutineScope(), null, null, new ScrollableNode$setScrollSemanticsActions$1$1(scrollableNode, f, f2, null), 3, null);
         return true;
     }

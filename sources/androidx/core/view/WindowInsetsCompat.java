@@ -21,7 +21,6 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
-/* loaded from: classes2.dex */
 public class WindowInsetsCompat {
     public static final WindowInsetsCompat CONSUMED;
     private static final String TAG = "WindowInsetsCompat";
@@ -279,9 +278,7 @@ public class WindowInsetsCompat {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class Impl {
+    private static class Impl {
         static final WindowInsetsCompat CONSUMED = new Builder().build().consumeDisplayCutout().consumeStableInsets().consumeSystemWindowInsets();
         final WindowInsetsCompat mHost;
 
@@ -424,9 +421,7 @@ public class WindowInsetsCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class Impl20 extends Impl {
+    private static class Impl20 extends Impl {
         private static final int SYSTEM_BAR_VISIBILITY_MASK = 6;
         private static Class<?> sAttachInfoClass = null;
         private static Field sAttachInfoField = null;
@@ -461,22 +456,22 @@ public class WindowInsetsCompat {
             this(windowInsetsCompat, new WindowInsets(impl20.mPlatformInsets));
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.Impl
+        @Override
         boolean isRound() {
             return this.mPlatformInsets.isRound();
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.Impl
+        @Override
         public Insets getInsets(int i) {
             return getInsets(i, false);
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.Impl
+        @Override
         public Insets getInsetsIgnoringVisibility(int i) {
             return getInsets(i, true);
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.Impl
+        @Override
         boolean isVisible(int i) {
             for (int i2 = 1; i2 <= 512; i2 <<= 1) {
                 if ((i & i2) != 0 && !isTypeVisible(i2)) {
@@ -578,7 +573,7 @@ public class WindowInsetsCompat {
             return !getInsetsForType(i, false).equals(Insets.NONE);
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.Impl
+        @Override
         final Insets getSystemWindowInsets() {
             if (this.mSystemWindowInsets == null) {
                 this.mSystemWindowInsets = Insets.of(this.mPlatformInsets.getSystemWindowInsetLeft(), this.mPlatformInsets.getSystemWindowInsetTop(), this.mPlatformInsets.getSystemWindowInsetRight(), this.mPlatformInsets.getSystemWindowInsetBottom());
@@ -586,7 +581,7 @@ public class WindowInsetsCompat {
             return this.mSystemWindowInsets;
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.Impl
+        @Override
         WindowInsetsCompat inset(int i, int i2, int i3, int i4) {
             Builder builder = new Builder(WindowInsetsCompat.toWindowInsetsCompat(this.mPlatformInsets));
             builder.setSystemWindowInsets(WindowInsetsCompat.insetInsets(getSystemWindowInsets(), i, i2, i3, i4));
@@ -594,7 +589,7 @@ public class WindowInsetsCompat {
             return builder.build();
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.Impl
+        @Override
         void copyWindowDataInto(WindowInsetsCompat windowInsetsCompat) {
             windowInsetsCompat.setRootWindowInsets(this.mRootWindowInsets);
             windowInsetsCompat.setRootViewData(this.mRootViewVisibleInsets);
@@ -604,12 +599,12 @@ public class WindowInsetsCompat {
             windowInsetsCompat.setTypeMaxBoundingRectsMap(this.mTypeMaxBoundingRectsMap);
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.Impl
+        @Override
         void setRootWindowInsets(WindowInsetsCompat windowInsetsCompat) {
             this.mRootWindowInsets = windowInsetsCompat;
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.Impl
+        @Override
         void setRootViewData(Insets insets) {
             this.mRootViewVisibleInsets = insets;
         }
@@ -622,7 +617,7 @@ public class WindowInsetsCompat {
             return Insets.NONE;
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.Impl
+        @Override
         void copyRootViewBounds(View view) {
             this.mRootViewWidth = view.getWidth();
             this.mRootViewHeight = view.getHeight();
@@ -633,12 +628,12 @@ public class WindowInsetsCompat {
             setRootViewData(visibleInsets);
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.Impl
+        @Override
         void initDisplayShape(View view) {
             this.mDisplayShapeCompat = createDisplayShape(view);
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.Impl
+        @Override
         void initTypeBoundingRectsMaps() {
             for (int i = 1; i <= 512; i <<= 1) {
                 int indexOf = Type.indexOf(i);
@@ -683,24 +678,24 @@ public class WindowInsetsCompat {
             return DisplayShapeCompat.create(point.x, point.y, false, roundedCorner != null ? roundedCorner.getRadius() : 0, roundedCorner2 != null ? roundedCorner2.getRadius() : 0, roundedCorner3 != null ? roundedCorner3.getRadius() : 0, roundedCorner4 != null ? roundedCorner4.getRadius() : 0);
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.Impl
+        @Override
         public void setDisplayShape(DisplayShapeCompat displayShapeCompat) {
             this.mDisplayShapeCompat = displayShapeCompat;
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.Impl
+        @Override
         void setTypeBoundingRectsMap(Rect[][] rectArr) {
             Objects.requireNonNull(rectArr);
             this.mTypeBoundingRectsMap = (Rect[][]) rectArr.clone();
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.Impl
+        @Override
         void setTypeMaxBoundingRectsMap(Rect[][] rectArr) {
             Objects.requireNonNull(rectArr);
             this.mTypeMaxBoundingRectsMap = (Rect[][]) rectArr.clone();
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.Impl
+        @Override
         void setSystemUiVisibility(int i) {
             this.mSystemUiVisibility = i;
         }
@@ -732,7 +727,7 @@ public class WindowInsetsCompat {
             return null;
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.Impl
+        @Override
         public void setOverriddenInsets(Insets[] insetsArr) {
             this.mOverriddenInsets = insetsArr;
         }
@@ -752,13 +747,13 @@ public class WindowInsetsCompat {
             sVisibleRectReflectionFetched = true;
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.Impl
+        @Override
         DisplayShapeCompat getDisplayShape() {
             DisplayShapeCompat displayShapeCompat = this.mDisplayShapeCompat;
             return displayShapeCompat != null ? displayShapeCompat : DisplayShapeCompat.EMPTY;
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.Impl
+        @Override
         public boolean equals(Object obj) {
             if (super.equals(obj)) {
                 Impl20 impl20 = (Impl20) obj;
@@ -767,12 +762,12 @@ public class WindowInsetsCompat {
             return false;
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.Impl
+        @Override
         List<Rect> getBoundingRects(int i) {
             return getBoundingRects(this.mTypeBoundingRectsMap, i);
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.Impl
+        @Override
         List<Rect> getBoundingRectsIgnoringVisibility(int i) {
             return getBoundingRects(this.mTypeMaxBoundingRectsMap, i);
         }
@@ -799,7 +794,6 @@ public class WindowInsetsCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     private static class Impl21 extends Impl20 {
         private Insets mStableInsets;
 
@@ -814,22 +808,22 @@ public class WindowInsetsCompat {
             this.mStableInsets = impl21.mStableInsets;
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.Impl
+        @Override
         boolean isConsumed() {
             return this.mPlatformInsets.isConsumed();
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.Impl
+        @Override
         WindowInsetsCompat consumeStableInsets() {
             return WindowInsetsCompat.toWindowInsetsCompat(this.mPlatformInsets.consumeStableInsets());
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.Impl
+        @Override
         WindowInsetsCompat consumeSystemWindowInsets() {
             return WindowInsetsCompat.toWindowInsetsCompat(this.mPlatformInsets.consumeSystemWindowInsets());
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.Impl
+        @Override
         final Insets getStableInsets() {
             if (this.mStableInsets == null) {
                 this.mStableInsets = Insets.of(this.mPlatformInsets.getStableInsetLeft(), this.mPlatformInsets.getStableInsetTop(), this.mPlatformInsets.getStableInsetRight(), this.mPlatformInsets.getStableInsetBottom());
@@ -837,13 +831,12 @@ public class WindowInsetsCompat {
             return this.mStableInsets;
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.Impl
+        @Override
         public void setStableInsets(Insets insets) {
             this.mStableInsets = insets;
         }
     }
 
-    /* loaded from: classes2.dex */
     private static class Impl28 extends Impl21 {
         Impl28(WindowInsetsCompat windowInsetsCompat, WindowInsets windowInsets) {
             super(windowInsetsCompat, windowInsets);
@@ -853,17 +846,17 @@ public class WindowInsetsCompat {
             super(windowInsetsCompat, impl28);
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.Impl
+        @Override
         DisplayCutoutCompat getDisplayCutout() {
             return DisplayCutoutCompat.wrap(this.mPlatformInsets.getDisplayCutout());
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.Impl
+        @Override
         WindowInsetsCompat consumeDisplayCutout() {
             return WindowInsetsCompat.toWindowInsetsCompat(this.mPlatformInsets.consumeDisplayCutout());
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.Impl20, androidx.core.view.WindowInsetsCompat.Impl
+        @Override
         public boolean equals(Object obj) {
             if (this == obj) {
                 return true;
@@ -875,19 +868,18 @@ public class WindowInsetsCompat {
             return false;
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.Impl
+        @Override
         public int hashCode() {
             return this.mPlatformInsets.hashCode();
         }
     }
 
-    /* loaded from: classes2.dex */
     private static class Impl29 extends Impl28 {
         private Insets mMandatorySystemGestureInsets;
         private Insets mSystemGestureInsets;
         private Insets mTappableElementInsets;
 
-        @Override // androidx.core.view.WindowInsetsCompat.Impl21, androidx.core.view.WindowInsetsCompat.Impl
+        @Override
         public void setStableInsets(Insets insets) {
         }
 
@@ -905,7 +897,7 @@ public class WindowInsetsCompat {
             this.mTappableElementInsets = null;
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.Impl
+        @Override
         Insets getSystemGestureInsets() {
             if (this.mSystemGestureInsets == null) {
                 this.mSystemGestureInsets = Insets.toCompatInsets(this.mPlatformInsets.getSystemGestureInsets());
@@ -913,7 +905,7 @@ public class WindowInsetsCompat {
             return this.mSystemGestureInsets;
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.Impl
+        @Override
         Insets getMandatorySystemGestureInsets() {
             if (this.mMandatorySystemGestureInsets == null) {
                 this.mMandatorySystemGestureInsets = Insets.toCompatInsets(this.mPlatformInsets.getMandatorySystemGestureInsets());
@@ -921,7 +913,7 @@ public class WindowInsetsCompat {
             return this.mMandatorySystemGestureInsets;
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.Impl
+        @Override
         Insets getTappableElementInsets() {
             if (this.mTappableElementInsets == null) {
                 this.mTappableElementInsets = Insets.toCompatInsets(this.mPlatformInsets.getTappableElementInsets());
@@ -929,14 +921,13 @@ public class WindowInsetsCompat {
             return this.mTappableElementInsets;
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.Impl20, androidx.core.view.WindowInsetsCompat.Impl
+        @Override
         WindowInsetsCompat inset(int i, int i2, int i3, int i4) {
             return WindowInsetsCompat.toWindowInsetsCompat(this.mPlatformInsets.inset(i, i2, i3, i4));
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static Insets insetInsets(Insets insets, int i, int i2, int i3, int i4) {
+    static Insets insetInsets(Insets insets, int i, int i2, int i3, int i4) {
         int max = Math.max(0, insets.left - i);
         int max2 = Math.max(0, insets.top - i2);
         int max3 = Math.max(0, insets.right - i3);
@@ -944,11 +935,10 @@ public class WindowInsetsCompat {
         return (max == i && max2 == i2 && max3 == i3 && max4 == i4) ? insets : Insets.of(max, max2, max3, max4);
     }
 
-    /* loaded from: classes2.dex */
     private static class Impl30 extends Impl29 {
         static final WindowInsetsCompat CONSUMED = WindowInsetsCompat.toWindowInsetsCompat(WindowInsets.CONSUMED);
 
-        @Override // androidx.core.view.WindowInsetsCompat.Impl20, androidx.core.view.WindowInsetsCompat.Impl
+        @Override
         final void copyRootViewBounds(View view) {
         }
 
@@ -960,23 +950,22 @@ public class WindowInsetsCompat {
             super(windowInsetsCompat, impl30);
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.Impl20, androidx.core.view.WindowInsetsCompat.Impl
+        @Override
         public Insets getInsets(int i) {
             return Insets.toCompatInsets(this.mPlatformInsets.getInsets(TypeImpl30.toPlatformType(i)));
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.Impl20, androidx.core.view.WindowInsetsCompat.Impl
+        @Override
         public Insets getInsetsIgnoringVisibility(int i) {
             return Insets.toCompatInsets(this.mPlatformInsets.getInsetsIgnoringVisibility(TypeImpl30.toPlatformType(i)));
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.Impl20, androidx.core.view.WindowInsetsCompat.Impl
+        @Override
         public boolean isVisible(int i) {
             return this.mPlatformInsets.isVisible(TypeImpl30.toPlatformType(i));
         }
     }
 
-    /* loaded from: classes2.dex */
     private static class Impl31 extends Impl30 {
         Impl31(WindowInsetsCompat windowInsetsCompat, WindowInsets windowInsets) {
             super(windowInsetsCompat, windowInsets);
@@ -986,12 +975,12 @@ public class WindowInsetsCompat {
             super(windowInsetsCompat, impl31);
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.Impl
+        @Override
         RoundedCornerCompat getRoundedCorner(int i) {
             return RoundedCornerCompat.toRoundedCornerCompat(this.mPlatformInsets.getRoundedCorner(i));
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.Impl
+        @Override
         Rect getPrivacyIndicatorBounds() {
             Rect privacyIndicatorBounds = this.mPlatformInsets.getPrivacyIndicatorBounds();
             if (privacyIndicatorBounds != null) {
@@ -1001,11 +990,10 @@ public class WindowInsetsCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     private static class Impl34 extends Impl31 {
         static final WindowInsetsCompat CONSUMED = WindowInsetsCompat.toWindowInsetsCompat(WindowInsets.CONSUMED);
 
-        @Override // androidx.core.view.WindowInsetsCompat.Impl20, androidx.core.view.WindowInsetsCompat.Impl
+        @Override
         void initDisplayShape(View view) {
         }
 
@@ -1017,22 +1005,22 @@ public class WindowInsetsCompat {
             super(windowInsetsCompat, impl34);
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.Impl30, androidx.core.view.WindowInsetsCompat.Impl20, androidx.core.view.WindowInsetsCompat.Impl
+        @Override
         public Insets getInsets(int i) {
             return Insets.toCompatInsets(this.mPlatformInsets.getInsets(TypeImpl34.toPlatformType(i)));
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.Impl30, androidx.core.view.WindowInsetsCompat.Impl20, androidx.core.view.WindowInsetsCompat.Impl
+        @Override
         public Insets getInsetsIgnoringVisibility(int i) {
             return Insets.toCompatInsets(this.mPlatformInsets.getInsetsIgnoringVisibility(TypeImpl34.toPlatformType(i)));
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.Impl30, androidx.core.view.WindowInsetsCompat.Impl20, androidx.core.view.WindowInsetsCompat.Impl
+        @Override
         public boolean isVisible(int i) {
             return this.mPlatformInsets.isVisible(TypeImpl34.toPlatformType(i));
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.Impl20, androidx.core.view.WindowInsetsCompat.Impl
+        @Override
         DisplayShapeCompat getDisplayShape() {
             if (this.mDisplayShapeCompat != null) {
                 return this.mDisplayShapeCompat;
@@ -1041,9 +1029,8 @@ public class WindowInsetsCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     private static class Impl35 extends Impl34 {
-        @Override // androidx.core.view.WindowInsetsCompat.Impl20, androidx.core.view.WindowInsetsCompat.Impl
+        @Override
         void initTypeBoundingRectsMaps() {
         }
 
@@ -1055,18 +1042,17 @@ public class WindowInsetsCompat {
             super(windowInsetsCompat, impl35);
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.Impl20, androidx.core.view.WindowInsetsCompat.Impl
+        @Override
         List<Rect> getBoundingRects(int i) {
             return this.mPlatformInsets.getBoundingRects(TypeImpl34.toPlatformType(i));
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.Impl20, androidx.core.view.WindowInsetsCompat.Impl
+        @Override
         List<Rect> getBoundingRectsIgnoringVisibility(int i) {
             return this.mPlatformInsets.getBoundingRectsIgnoringVisibility(TypeImpl34.toPlatformType(i));
         }
     }
 
-    /* loaded from: classes2.dex */
     public static final class Builder {
         private final BuilderImpl mImpl;
 
@@ -1186,9 +1172,7 @@ public class WindowInsetsCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class BuilderImpl {
+    private static class BuilderImpl {
         DisplayShapeCompat mDisplayShapeCompat;
         private final WindowInsetsCompat mInsets;
         Insets[] mInsetsTypeMask;
@@ -1322,7 +1306,6 @@ public class WindowInsetsCompat {
         this.mImpl.setOverriddenInsets(insetsArr);
     }
 
-    /* loaded from: classes2.dex */
     private static class BuilderImpl20 extends BuilderImpl {
         private static Constructor<WindowInsets> sConstructor = null;
         private static boolean sConstructorFetched = false;
@@ -1340,7 +1323,7 @@ public class WindowInsetsCompat {
             this.mPlatformInsets = windowInsetsCompat.toWindowInsets();
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.BuilderImpl
+        @Override
         void setSystemWindowInsets(Insets insets) {
             WindowInsets windowInsets = this.mPlatformInsets;
             if (windowInsets != null) {
@@ -1348,12 +1331,12 @@ public class WindowInsetsCompat {
             }
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.BuilderImpl
+        @Override
         void setStableInsets(Insets insets) {
             this.mStableInsets = insets;
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.BuilderImpl
+        @Override
         WindowInsetsCompat build() {
             applyInsetTypes();
             WindowInsetsCompat windowInsetsCompat = WindowInsetsCompat.toWindowInsetsCompat(this.mPlatformInsets);
@@ -1421,9 +1404,7 @@ public class WindowInsetsCompat {
         this.mImpl.setTypeMaxBoundingRectsMap(rectArr);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static class BuilderImpl29 extends BuilderImpl {
+    private static class BuilderImpl29 extends BuilderImpl {
         final WindowInsets.Builder mPlatBuilder;
 
         BuilderImpl29() {
@@ -1442,37 +1423,37 @@ public class WindowInsetsCompat {
             this.mPlatBuilder = builder;
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.BuilderImpl
+        @Override
         void setSystemWindowInsets(Insets insets) {
             this.mPlatBuilder.setSystemWindowInsets(insets.toPlatformInsets());
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.BuilderImpl
+        @Override
         void setSystemGestureInsets(Insets insets) {
             this.mPlatBuilder.setSystemGestureInsets(insets.toPlatformInsets());
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.BuilderImpl
+        @Override
         void setMandatorySystemGestureInsets(Insets insets) {
             this.mPlatBuilder.setMandatorySystemGestureInsets(insets.toPlatformInsets());
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.BuilderImpl
+        @Override
         void setTappableElementInsets(Insets insets) {
             this.mPlatBuilder.setTappableElementInsets(insets.toPlatformInsets());
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.BuilderImpl
+        @Override
         void setStableInsets(Insets insets) {
             this.mPlatBuilder.setStableInsets(insets.toPlatformInsets());
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.BuilderImpl
+        @Override
         void setDisplayCutout(DisplayCutoutCompat displayCutoutCompat) {
             this.mPlatBuilder.setDisplayCutout(displayCutoutCompat != null ? displayCutoutCompat.unwrap() : null);
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.BuilderImpl
+        @Override
         WindowInsetsCompat build() {
             applyInsetTypes();
             WindowInsetsCompat windowInsetsCompat = WindowInsetsCompat.toWindowInsetsCompat(this.mPlatBuilder.build());
@@ -1484,7 +1465,6 @@ public class WindowInsetsCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     private static class BuilderImpl30 extends BuilderImpl29 {
         BuilderImpl30() {
         }
@@ -1493,23 +1473,22 @@ public class WindowInsetsCompat {
             super(windowInsetsCompat);
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.BuilderImpl
+        @Override
         void setInsets(int i, Insets insets) {
             this.mPlatBuilder.setInsets(TypeImpl30.toPlatformType(i), insets.toPlatformInsets());
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.BuilderImpl
+        @Override
         void setInsetsIgnoringVisibility(int i, Insets insets) {
             this.mPlatBuilder.setInsetsIgnoringVisibility(TypeImpl30.toPlatformType(i), insets.toPlatformInsets());
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.BuilderImpl
+        @Override
         void setVisible(int i, boolean z) {
             this.mPlatBuilder.setVisible(TypeImpl30.toPlatformType(i), z);
         }
     }
 
-    /* loaded from: classes2.dex */
     private static class BuilderImpl31 extends BuilderImpl30 {
         BuilderImpl31() {
         }
@@ -1518,18 +1497,17 @@ public class WindowInsetsCompat {
             super(windowInsetsCompat);
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.BuilderImpl
+        @Override
         void setRoundedCorner(int i, RoundedCornerCompat roundedCornerCompat) {
             this.mPlatBuilder.setRoundedCorner(RoundedCornerCompat.toPlatformPosition(i), RoundedCornerCompat.toPlatformRoundedCorner(roundedCornerCompat));
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.BuilderImpl
+        @Override
         void setPrivacyIndicatorBounds(Rect rect) {
             this.mPlatBuilder.setPrivacyIndicatorBounds(rect != null ? new Rect(rect) : null);
         }
     }
 
-    /* loaded from: classes2.dex */
     private static class BuilderImpl34 extends BuilderImpl31 {
         BuilderImpl34() {
         }
@@ -1538,22 +1516,22 @@ public class WindowInsetsCompat {
             super(windowInsetsCompat);
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.BuilderImpl30, androidx.core.view.WindowInsetsCompat.BuilderImpl
+        @Override
         void setInsets(int i, Insets insets) {
             this.mPlatBuilder.setInsets(TypeImpl34.toPlatformType(i), insets.toPlatformInsets());
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.BuilderImpl30, androidx.core.view.WindowInsetsCompat.BuilderImpl
+        @Override
         void setInsetsIgnoringVisibility(int i, Insets insets) {
             this.mPlatBuilder.setInsetsIgnoringVisibility(TypeImpl34.toPlatformType(i), insets.toPlatformInsets());
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.BuilderImpl30, androidx.core.view.WindowInsetsCompat.BuilderImpl
+        @Override
         void setVisible(int i, boolean z) {
             this.mPlatBuilder.setVisible(TypeImpl34.toPlatformType(i), z);
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.BuilderImpl
+        @Override
         void setDisplayShape(DisplayShapeCompat displayShapeCompat) {
             DisplayShape platformDisplayShape = DisplayShapeCompat.toPlatformDisplayShape(displayShapeCompat);
             if (platformDisplayShape != null) {
@@ -1564,12 +1542,11 @@ public class WindowInsetsCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     private static class BuilderImpl35 extends BuilderImpl34 {
         private boolean mSetInsetsCalled;
         private boolean mSetInsetsIgnoringVisibilityCalled;
 
-        @Override // androidx.core.view.WindowInsetsCompat.BuilderImpl
+        @Override
         void initTypeBoundingRects(WindowInsetsCompat windowInsetsCompat) {
         }
 
@@ -1589,19 +1566,19 @@ public class WindowInsetsCompat {
             this.mSetInsetsIgnoringVisibilityCalled = true;
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.BuilderImpl34, androidx.core.view.WindowInsetsCompat.BuilderImpl30, androidx.core.view.WindowInsetsCompat.BuilderImpl
+        @Override
         void setInsets(int i, Insets insets) {
             super.setInsets(i, insets);
             this.mSetInsetsCalled = true;
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.BuilderImpl34, androidx.core.view.WindowInsetsCompat.BuilderImpl30, androidx.core.view.WindowInsetsCompat.BuilderImpl
+        @Override
         void setInsetsIgnoringVisibility(int i, Insets insets) {
             super.setInsetsIgnoringVisibility(i, insets);
             this.mSetInsetsIgnoringVisibilityCalled = true;
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.BuilderImpl
+        @Override
         void setBoundingRects(int i, List<Rect> list) {
             int platformType = TypeImpl34.toPlatformType(i);
             this.mPlatBuilder.setBoundingRects(platformType, list);
@@ -1612,7 +1589,7 @@ public class WindowInsetsCompat {
             this.mPlatBuilder.setInsets(platformType, android.graphics.Insets.NONE);
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.BuilderImpl
+        @Override
         void setBoundingRectsIgnoringVisibility(int i, List<Rect> list) {
             int platformType = TypeImpl34.toPlatformType(i);
             this.mPlatBuilder.setBoundingRectsIgnoringVisibility(platformType, list);
@@ -1624,7 +1601,6 @@ public class WindowInsetsCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     private static class BuilderImpl36 extends BuilderImpl35 {
         BuilderImpl36() {
         }
@@ -1633,18 +1609,17 @@ public class WindowInsetsCompat {
             super(windowInsetsCompat);
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.BuilderImpl35, androidx.core.view.WindowInsetsCompat.BuilderImpl
+        @Override
         void setBoundingRects(int i, List<Rect> list) {
             this.mPlatBuilder.setBoundingRects(TypeImpl34.toPlatformType(i), list);
         }
 
-        @Override // androidx.core.view.WindowInsetsCompat.BuilderImpl35, androidx.core.view.WindowInsetsCompat.BuilderImpl
+        @Override
         void setBoundingRectsIgnoringVisibility(int i, List<Rect> list) {
             this.mPlatBuilder.setBoundingRectsIgnoringVisibility(TypeImpl34.toPlatformType(i), list);
         }
     }
 
-    /* loaded from: classes2.dex */
     public static final class Type {
         static final int CAPTION_BAR = 4;
         static final int DISPLAY_CUTOUT = 128;
@@ -1661,7 +1636,6 @@ public class WindowInsetsCompat {
         static final int WINDOW_DECOR = 256;
 
         @Retention(RetentionPolicy.SOURCE)
-        /* loaded from: classes2.dex */
         public @interface InsetsType {
         }
 
@@ -1747,7 +1721,6 @@ public class WindowInsetsCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static final class Side {
         public static final int BOTTOM = 8;
         public static final int LEFT = 1;
@@ -1755,7 +1728,6 @@ public class WindowInsetsCompat {
         public static final int TOP = 2;
 
         @Retention(RetentionPolicy.SOURCE)
-        /* loaded from: classes2.dex */
         public @interface InsetsSide {
         }
 
@@ -1767,7 +1739,6 @@ public class WindowInsetsCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     private static final class TypeImpl30 {
         private TypeImpl30() {
         }
@@ -1801,9 +1772,7 @@ public class WindowInsetsCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static final class TypeImpl34 {
+    private static final class TypeImpl34 {
         private TypeImpl34() {
         }
 
@@ -1838,8 +1807,7 @@ public class WindowInsetsCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setRootWindowInsets(WindowInsetsCompat windowInsetsCompat) {
+    void setRootWindowInsets(WindowInsetsCompat windowInsetsCompat) {
         this.mImpl.setRootWindowInsets(windowInsetsCompat);
     }
 
@@ -1847,8 +1815,7 @@ public class WindowInsetsCompat {
         this.mImpl.setRootViewData(insets);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void init(View view) {
+    void init(View view) {
         this.mImpl.copyRootViewBounds(view);
         this.mImpl.initDisplayShape(view);
         this.mImpl.initTypeBoundingRectsMaps();

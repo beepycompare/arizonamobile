@@ -11,7 +11,6 @@ import androidx.constraintlayout.widget.Guideline;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class AzStreetFoodScreenBinding implements ViewBinding {
     public final ConstraintLayout armourContainer;
     public final TextView armourCounter;
@@ -93,7 +92,7 @@ public final class AzStreetFoodScreenBinding implements ViewBinding {
         this.userInfoStartLine = userInfoStartLine;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

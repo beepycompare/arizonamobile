@@ -8,20 +8,19 @@ import androidx.recyclerview.widget.ThreadUtil;
 import androidx.recyclerview.widget.TileList;
 import java.util.concurrent.Executor;
 import java.util.concurrent.atomic.AtomicBoolean;
-/* loaded from: classes3.dex */
 class MessageThreadUtil<T> implements ThreadUtil<T> {
+    MessageThreadUtil() {
+    }
 
-    /* renamed from: androidx.recyclerview.widget.MessageThreadUtil$1  reason: invalid class name */
-    /* loaded from: classes3.dex */
     class AnonymousClass1 implements ThreadUtil.MainThreadCallback<T> {
         static final int ADD_TILE = 2;
         static final int REMOVE_TILE = 3;
         static final int UPDATE_ITEM_COUNT = 1;
-        final /* synthetic */ ThreadUtil.MainThreadCallback val$callback;
+        final ThreadUtil.MainThreadCallback val$callback;
         final MessageQueue mQueue = new MessageQueue();
         private final Handler mMainThreadHandler = new Handler(Looper.getMainLooper());
-        private Runnable mMainThreadRunnable = new Runnable() { // from class: androidx.recyclerview.widget.MessageThreadUtil.1.1
-            @Override // java.lang.Runnable
+        private Runnable mMainThreadRunnable = new Runnable() {
+            @Override
             public void run() {
                 SyncQueueItem next = AnonymousClass1.this.mQueue.next();
                 while (next != null) {
@@ -44,17 +43,17 @@ class MessageThreadUtil<T> implements ThreadUtil<T> {
             this.val$callback = mainThreadCallback;
         }
 
-        @Override // androidx.recyclerview.widget.ThreadUtil.MainThreadCallback
+        @Override
         public void updateItemCount(int i, int i2) {
             sendMessage(SyncQueueItem.obtainMessage(1, i, i2));
         }
 
-        @Override // androidx.recyclerview.widget.ThreadUtil.MainThreadCallback
+        @Override
         public void addTile(int i, TileList.Tile<T> tile) {
             sendMessage(SyncQueueItem.obtainMessage(2, i, tile));
         }
 
-        @Override // androidx.recyclerview.widget.ThreadUtil.MainThreadCallback
+        @Override
         public void removeTile(int i, int i2) {
             sendMessage(SyncQueueItem.obtainMessage(3, i, i2));
         }
@@ -65,24 +64,22 @@ class MessageThreadUtil<T> implements ThreadUtil<T> {
         }
     }
 
-    @Override // androidx.recyclerview.widget.ThreadUtil
+    @Override
     public ThreadUtil.MainThreadCallback<T> getMainThreadProxy(ThreadUtil.MainThreadCallback<T> mainThreadCallback) {
         return new AnonymousClass1(mainThreadCallback);
     }
 
-    /* renamed from: androidx.recyclerview.widget.MessageThreadUtil$2  reason: invalid class name */
-    /* loaded from: classes3.dex */
     class AnonymousClass2 implements ThreadUtil.BackgroundCallback<T> {
         static final int LOAD_TILE = 3;
         static final int RECYCLE_TILE = 4;
         static final int REFRESH = 1;
         static final int UPDATE_RANGE = 2;
-        final /* synthetic */ ThreadUtil.BackgroundCallback val$callback;
+        final ThreadUtil.BackgroundCallback val$callback;
         final MessageQueue mQueue = new MessageQueue();
         private final Executor mExecutor = AsyncTask.THREAD_POOL_EXECUTOR;
         AtomicBoolean mBackgroundRunning = new AtomicBoolean(false);
-        private Runnable mBackgroundRunnable = new Runnable() { // from class: androidx.recyclerview.widget.MessageThreadUtil.2.1
-            @Override // java.lang.Runnable
+        private Runnable mBackgroundRunnable = new Runnable() {
+            @Override
             public void run() {
                 while (true) {
                     SyncQueueItem next = AnonymousClass2.this.mQueue.next();
@@ -114,22 +111,22 @@ class MessageThreadUtil<T> implements ThreadUtil<T> {
             this.val$callback = backgroundCallback;
         }
 
-        @Override // androidx.recyclerview.widget.ThreadUtil.BackgroundCallback
+        @Override
         public void refresh(int i) {
             sendMessageAtFrontOfQueue(SyncQueueItem.obtainMessage(1, i, (Object) null));
         }
 
-        @Override // androidx.recyclerview.widget.ThreadUtil.BackgroundCallback
+        @Override
         public void updateRange(int i, int i2, int i3, int i4, int i5) {
             sendMessageAtFrontOfQueue(SyncQueueItem.obtainMessage(2, i, i2, i3, i4, i5, null));
         }
 
-        @Override // androidx.recyclerview.widget.ThreadUtil.BackgroundCallback
+        @Override
         public void loadTile(int i, int i2) {
             sendMessage(SyncQueueItem.obtainMessage(3, i, i2));
         }
 
-        @Override // androidx.recyclerview.widget.ThreadUtil.BackgroundCallback
+        @Override
         public void recycleTile(TileList.Tile<T> tile) {
             sendMessage(SyncQueueItem.obtainMessage(4, 0, tile));
         }
@@ -151,14 +148,12 @@ class MessageThreadUtil<T> implements ThreadUtil<T> {
         }
     }
 
-    @Override // androidx.recyclerview.widget.ThreadUtil
+    @Override
     public ThreadUtil.BackgroundCallback<T> getBackgroundProxy(ThreadUtil.BackgroundCallback<T> backgroundCallback) {
         return new AnonymousClass2(backgroundCallback);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes3.dex */
-    public static class SyncQueueItem {
+    static class SyncQueueItem {
         private static SyncQueueItem sPool;
         private static final Object sPoolLock = new Object();
         public int arg1;
@@ -221,9 +216,7 @@ class MessageThreadUtil<T> implements ThreadUtil<T> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes3.dex */
-    public static class MessageQueue {
+    static class MessageQueue {
         private final Object mLock = new Object();
         private SyncQueueItem mRoot;
 

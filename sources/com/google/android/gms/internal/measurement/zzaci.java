@@ -4,8 +4,6 @@ import com.google.common.base.Ascii;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.RandomAccess;
-/* compiled from: com.google.android.gms:play-services-measurement-base@@23.2.0 */
-/* loaded from: classes4.dex */
 final class zzaci extends zzace implements RandomAccess, zzadw, zzafk {
     private static final boolean[] zza;
     private boolean[] zzb;
@@ -35,8 +33,8 @@ final class zzaci extends zzace implements RandomAccess, zzadw, zzafk {
         return zzacg.zza(this.zzc, i, Ascii.CR, "Index:", ", Size:");
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzace, java.util.AbstractList, java.util.List
-    public final /* synthetic */ void add(int i, Object obj) {
+    @Override
+    public final void add(int i, Object obj) {
         int i2;
         boolean booleanValue = ((Boolean) obj).booleanValue();
         zzcM();
@@ -59,7 +57,7 @@ final class zzaci extends zzace implements RandomAccess, zzadw, zzafk {
         this.modCount++;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzace, java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override
     public final boolean addAll(Collection collection) {
         zzcM();
         collection.getClass();
@@ -86,12 +84,12 @@ final class zzaci extends zzace implements RandomAccess, zzadw, zzafk {
         throw new OutOfMemoryError();
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override
     public final boolean contains(Object obj) {
         return indexOf(obj) != -1;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzace, java.util.AbstractList, java.util.Collection, java.util.List
+    @Override
     public final boolean equals(Object obj) {
         if (this == obj) {
             return true;
@@ -112,13 +110,13 @@ final class zzaci extends zzace implements RandomAccess, zzadw, zzafk {
         return super.equals(obj);
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public final /* synthetic */ Object get(int i) {
+    @Override
+    public final Object get(int i) {
         zzi(i);
         return Boolean.valueOf(this.zzb[i]);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzace, java.util.AbstractList, java.util.Collection, java.util.List
+    @Override
     public final int hashCode() {
         int i = 1;
         for (int i2 = 0; i2 < this.zzc; i2++) {
@@ -127,7 +125,7 @@ final class zzaci extends zzace implements RandomAccess, zzadw, zzafk {
         return i;
     }
 
-    @Override // java.util.AbstractList, java.util.List
+    @Override
     public final int indexOf(Object obj) {
         if (obj instanceof Boolean) {
             boolean booleanValue = ((Boolean) obj).booleanValue();
@@ -142,8 +140,8 @@ final class zzaci extends zzace implements RandomAccess, zzadw, zzafk {
         return -1;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzace, java.util.AbstractList, java.util.List
-    public final /* bridge */ /* synthetic */ Object remove(int i) {
+    @Override
+    public final Object remove(int i) {
         int i2;
         zzcM();
         zzi(i);
@@ -157,7 +155,7 @@ final class zzaci extends zzace implements RandomAccess, zzadw, zzafk {
         return Boolean.valueOf(z);
     }
 
-    @Override // java.util.AbstractList
+    @Override
     protected final void removeRange(int i, int i2) {
         zzcM();
         if (i2 >= i) {
@@ -170,8 +168,8 @@ final class zzaci extends zzace implements RandomAccess, zzadw, zzafk {
         throw new IndexOutOfBoundsException("toIndex < fromIndex");
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzace, java.util.AbstractList, java.util.List
-    public final /* bridge */ /* synthetic */ Object set(int i, Object obj) {
+    @Override
+    public final Object set(int i, Object obj) {
         boolean booleanValue = ((Boolean) obj).booleanValue();
         zzcM();
         zzi(i);
@@ -181,13 +179,12 @@ final class zzaci extends zzace implements RandomAccess, zzadw, zzafk {
         return Boolean.valueOf(z);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override
     public final int size() {
         return this.zzc;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzaef, com.google.android.gms.internal.measurement.zzadw
-    /* renamed from: zzd */
+    @Override
     public final zzadw zzg(int i) {
         if (i < this.zzc) {
             throw new IllegalArgumentException();
@@ -221,8 +218,8 @@ final class zzaci extends zzace implements RandomAccess, zzadw, zzafk {
         this.zzc = i;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzace, java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final /* bridge */ /* synthetic */ boolean add(Object obj) {
+    @Override
+    public final boolean add(Object obj) {
         zzf(((Boolean) obj).booleanValue());
         return true;
     }

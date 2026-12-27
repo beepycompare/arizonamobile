@@ -17,9 +17,7 @@ import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: SlotTableEditor.kt */
 @Metadata(d1 = {"\u0000\u0098\u0001\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0010\u000b\n\u0002\b\u0010\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0007\n\u0002\u0010\t\n\u0002\u0018\u0002\n\u0002\b\u0014\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010\u0011\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0001\u0018\u00002\u00020\u0001:\u0001zB\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0012\u0010\u001b\u001a\u00020\t2\n\u0010%\u001a\u00060\tj\u0002`&J\u0014\u0010\u001d\u001a\u0004\u0018\u00010\u00012\n\u0010%\u001a\u00060\tj\u0002`&J\u0014\u0010 \u001a\u0004\u0018\u00010\u00012\n\u0010%\u001a\u00060\tj\u0002`&J\u001e\u0010'\u001a\u00020(2\f\b\u0002\u0010%\u001a\u00060\tj\u0002`&2\b\u0010)\u001a\u0004\u0018\u00010\u0001J\u0012\u0010*\u001a\u00020\t2\n\u0010%\u001a\u00060\tj\u0002`&J\u0012\u0010\u0014\u001a\u00020\u00152\n\u0010%\u001a\u00060\tj\u0002`&J\u0012\u0010+\u001a\u00020\t2\n\u0010,\u001a\u00060\tj\u0002`&J\u0012\u0010-\u001a\u00020\t2\n\u0010%\u001a\u00060\tj\u0002`&J\u0012\u0010.\u001a\u00020\t2\n\u0010%\u001a\u00060\tj\u0002`&J\n\u0010/\u001a\u000600j\u0002`1J\u0016\u0010\u0012\u001a\u00060\tj\u0002`&2\n\u00102\u001a\u00060\tj\u0002`&J\u0006\u00103\u001a\u00020(J\u0006\u00104\u001a\u00020(J\u0006\u00105\u001a\u00020(J\u0010\u00106\u001a\u00020(2\b\b\u0002\u00107\u001a\u00020\u0015J\u001a\u00108\u001a\u00020(2\u0006\u00109\u001a\u00020\u00032\n\u0010/\u001a\u000600j\u0002`1J\u0014\u0010:\u001a\u00020(2\n\u0010%\u001a\u00060\tj\u0002`&H\u0002J\u000e\u0010;\u001a\u00020(2\u0006\u0010<\u001a\u00020\tJ\u0012\u0010;\u001a\u00020(2\n\u0010/\u001a\u000600j\u0002`1J(\u0010=\u001a\u00020(2\u0006\u0010>\u001a\u00020\u00032\n\u0010?\u001a\u000600j\u0002`12\f\b\u0002\u0010@\u001a\u000600j\u0002`1J,\u0010=\u001a\u000600j\u0002`12\u0006\u0010A\u001a\u00020\u00002\n\u0010?\u001a\u000600j\u0002`12\f\b\u0002\u0010@\u001a\u000600j\u0002`1J\u0006\u0010B\u001a\u00020\tJ\u0006\u0010C\u001a\u00020(J\u000e\u0010D\u001a\u00020(2\u0006\u0010E\u001a\u00020FJ\u0012\u0010D\u001a\u00020(2\n\u0010/\u001a\u000600j\u0002`1J\u0010\u0010G\u001a\u00020(2\b\u0010 \u001a\u0004\u0018\u00010\u0001J\u0010\u0010H\u001a\u00020(2\b\u0010\u0018\u001a\u0004\u0018\u00010\u0001J\u001e\u0010I\u001a\u0004\u0018\u00010\u00012\n\u0010J\u001a\u00060\tj\u0002`K2\b\u0010\u0018\u001a\u0004\u0018\u00010\u0001J\u001a\u0010L\u001a\u0004\u0018\u00010\u00012\u0006\u0010M\u001a\u00020\t2\b\u0010\u0018\u001a\u0004\u0018\u00010\u0001J\u0010\u0010N\u001a\u00020(2\b\u0010\u0018\u001a\u0004\u0018\u00010\u0001J\u000e\u0010O\u001a\u00020(2\u0006\u0010P\u001a\u00020\tJ\u0012\u0010Q\u001a\u00020\u00152\n\u0010R\u001a\u000600j\u0002`1J\"\u0010S\u001a\u00020\u00032\u0017\u0010T\u001a\u0013\u0012\u0004\u0012\u00020V\u0012\u0004\u0012\u00020(0U¢\u0006\u0002\bWH\u0086\bJ\u0015\u0010X\u001a\u00020(2\u0006\u0010Y\u001a\u00020\tH\u0000¢\u0006\u0002\bZJ\u001a\u0010[\u001a\u00020(2\n\u0010\\\u001a\u00060\tj\u0002`&2\u0006\u0010]\u001a\u00020^J5\u0010_\u001a\u00020(2\n\u0010\\\u001a\u00060\tj\u0002`&2\n\u0010`\u001a\u00060\tj\u0002`&2\u0006\u0010a\u001a\u00020\t2\u0006\u0010]\u001a\u00020^H\u0000¢\u0006\u0002\bbJ\u0012\u0010c\u001a\u00020(2\n\u0010d\u001a\u00060\tj\u0002`eJ\u001a\u0010f\u001a\u00020(2\u0006\u0010g\u001a\u00020h2\n\u0010d\u001a\u00060\tj\u0002`eJ\u0006\u0010i\u001a\u00020(J4\u0010j\u001a\u00020(2\n\u0010%\u001a\u00060\tj\u0002`&2\u0006\u0010k\u001a\u00020\t2\u0006\u0010l\u001a\u00020\t2\u0006\u0010m\u001a\u00020\t2\u0006\u0010n\u001a\u00020\u0015H\u0002Jd\u0010o\u001a\u00020(*\n\u0012\u0006\u0012\u0004\u0018\u00010\u00010p2\u0006\u0010q\u001a\u00020\t2\u0006\u0010r\u001a\u00020\t28\u0010T\u001a4\u0012\u0013\u0012\u00110\t¢\u0006\f\bt\u0012\b\bu\u0012\u0004\b\b(M\u0012\u0015\u0012\u0013\u0018\u00010\u0001¢\u0006\f\bt\u0012\b\bu\u0012\u0004\b\b(\u0018\u0012\u0004\u0012\u00020(0sH\u0082\b¢\u0006\u0002\u0010vJ`\u0010o\u001a\u00020(*\n\u0012\u0006\u0012\u0004\u0018\u00010\u00010p2\n\u0010w\u001a\u00060\tj\u0002`x28\u0010T\u001a4\u0012\u0013\u0012\u00110\t¢\u0006\f\bt\u0012\b\bu\u0012\u0004\b\b(M\u0012\u0015\u0012\u0013\u0018\u00010\u0001¢\u0006\f\bt\u0012\b\bu\u0012\u0004\b\b(\u0018\u0012\u0004\u0012\u00020(0sH\u0082\b¢\u0006\u0002\u0010yR\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007R\u000e\u0010\b\u001a\u00020\tX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\tX\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010\u000b\u001a\u00020\fX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0011\u0010\u000f\u001a\u00020\t8F¢\u0006\u0006\u001a\u0004\b\u0010\u0010\u0011R\u0011\u0010\u0012\u001a\u00020\t8F¢\u0006\u0006\u001a\u0004\b\u0013\u0010\u0011R\u0011\u0010\u0014\u001a\u00020\u00158F¢\u0006\u0006\u001a\u0004\b\u0014\u0010\u0016R\u0011\u0010\u0017\u001a\u00020\u00158F¢\u0006\u0006\u001a\u0004\b\u0017\u0010\u0016R\u001e\u0010\u0019\u001a\u00020\u00152\u0006\u0010\u0018\u001a\u00020\u0015@BX\u0086\u000e¢\u0006\b\n\u0000\u001a\u0004\b\u0019\u0010\u0016R\u0011\u0010\u001a\u001a\u00020\u00158F¢\u0006\u0006\u001a\u0004\b\u001a\u0010\u0016R\u0011\u0010\u001b\u001a\u00020\t8F¢\u0006\u0006\u001a\u0004\b\u001c\u0010\u0011R\u0013\u0010\u001d\u001a\u0004\u0018\u00010\u00018F¢\u0006\u0006\u001a\u0004\b\u001e\u0010\u001fR\u0013\u0010 \u001a\u0004\u0018\u00010\u00018F¢\u0006\u0006\u001a\u0004\b!\u0010\u001fR\u0011\u0010\"\u001a\u00020\u00158F¢\u0006\u0006\u001a\u0004\b\"\u0010\u0016R\u001e\u0010#\u001a\u00020\t2\u0006\u0010\u0018\u001a\u00020\t@BX\u0086\u000e¢\u0006\b\n\u0000\u001a\u0004\b$\u0010\u0011¨\u0006{"}, d2 = {"Landroidx/compose/runtime/composer/linkbuffer/SlotTableEditor;", "", "table", "Landroidx/compose/runtime/composer/linkbuffer/SlotTable;", "<init>", "(Landroidx/compose/runtime/composer/linkbuffer/SlotTable;)V", "getTable", "()Landroidx/compose/runtime/composer/linkbuffer/SlotTable;", "parent", "", UpdateServiceContract.BundleKey.CURRENT, "addressSpace", "Landroidx/compose/runtime/composer/linkbuffer/SlotTableAddressSpace;", "getAddressSpace$runtime", "()Landroidx/compose/runtime/composer/linkbuffer/SlotTableAddressSpace;", "currentGroup", "getCurrentGroup", "()I", "parentGroup", "getParentGroup", "isNode", "", "()Z", "isGroupEnd", "value", "isClosed", "isEmpty", "groupKey", "getGroupKey", "objectKey", "getObjectKey", "()Ljava/lang/Object;", "node", "getNode", "isParentGroupANode", "previousSibling", "getPreviousSibling", "group", "Landroidx/compose/runtime/composer/linkbuffer/GroupAddress;", "updateNode", "", "newValue", "flagsOf", "nodeCountOf", "groups", "parentOf", "firstChildOf", "handle", "", "Landroidx/compose/runtime/composer/linkbuffer/GroupHandle;", "groupAddress", "close", "startGroup", "endGroup", "removeGroup", "freeGroup", "insertGroupFrom", "insertTable", "insertGroup", "moveGroup", TypedValues.CycleType.S_WAVE_OFFSET, "moveFrom", "sourceTable", "sourceHandle", FirebaseAnalytics.Param.DESTINATION, "sourceEditor", "skipGroup", "skipToGroupEnd", "seek", "anchor", "Landroidx/compose/runtime/composer/linkbuffer/LinkAnchor;", "updateParentNode", "updateAux", "setAbsolute", "slotAddress", "Landroidx/compose/runtime/composer/linkbuffer/SlotAddress;", "setRelative", FirebaseAnalytics.Param.INDEX, "appendSlot", "trimSlots", "slots", "containsHandle", "groupHandle", "buildInsertTable", "block", "Lkotlin/Function1;", "Landroidx/compose/runtime/composer/linkbuffer/SlotTableBuilder;", "Lkotlin/ExtensionFunctionType;", "bashGroup", "newKey", "bashGroup$runtime", "visitSlotsInRememberOrder", "inGroup", "callback", "Landroidx/compose/runtime/composer/linkbuffer/SlotTableEditor$VisitSlotsInRememberOrderCallback;", "visitTailSlotsInRememberOrder", "firstTailGroupToVisit", "tailSlots", "visitTailSlotsInRememberOrder$runtime", "removeAllInstancesOfFlags", "flags", "Landroidx/compose/runtime/composer/linkbuffer/GroupFlags;", "addFlagsToAllGroupsIn", "groupSet", "Landroidx/collection/IntSet;", "reset", "propagateChanges", "nodeCountDelta", "flagsToRemove", "flagsToAdd", "removingGroup", "forEachSlotInRangeIndexed", "", TtmlNode.START, TtmlNode.END, "Lkotlin/Function2;", "Lkotlin/ParameterName;", "name", "([Ljava/lang/Object;IILkotlin/jvm/functions/Function2;)V", "slotRange", "Landroidx/compose/runtime/composer/linkbuffer/SlotRange;", "([Ljava/lang/Object;ILkotlin/jvm/functions/Function2;)V", "VisitSlotsInRememberOrderCallback", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class SlotTableEditor {
     public static final int $stable = 8;
     private final SlotTableAddressSpace addressSpace;
@@ -29,9 +27,7 @@ public final class SlotTableEditor {
     private int previousSibling = -1;
     private final SlotTable table;
 
-    /* compiled from: SlotTableEditor.kt */
     @Metadata(d1 = {"\u0000\u001c\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\b\n\u0002\u0018\u0002\n\u0002\b\u0003\bæ\u0080\u0001\u0018\u00002\u00020\u0001J&\u0010\u0002\u001a\u00020\u00032\n\u0010\u0004\u001a\u00060\u0005j\u0002`\u00062\u0006\u0010\u0007\u001a\u00020\u00052\b\u0010\b\u001a\u0004\u0018\u00010\u0001H&ø\u0001\u0000\u0082\u0002\u0006\n\u0004\b!0\u0001¨\u0006\tÀ\u0006\u0001"}, d2 = {"Landroidx/compose/runtime/composer/linkbuffer/SlotTableEditor$VisitSlotsInRememberOrderCallback;", "", "visit", "", "group", "", "Landroidx/compose/runtime/composer/linkbuffer/GroupAddress;", "slotIndex", "slot", "runtime"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public interface VisitSlotsInRememberOrderCallback {
         boolean visit(int i, int i2, Object obj);
     }
@@ -115,7 +111,7 @@ public final class SlotTableEditor {
         return null;
     }
 
-    public static /* synthetic */ void updateNode$default(SlotTableEditor slotTableEditor, int i, Object obj, int i2, Object obj2) {
+    public static void updateNode$default(SlotTableEditor slotTableEditor, int i, Object obj, int i2, Object obj2) {
         if ((i2 & 1) != 0) {
             i = slotTableEditor.getCurrentGroup();
         }
@@ -155,7 +151,7 @@ public final class SlotTableEditor {
     }
 
     public final long handle() {
-        return (this.previousSibling << 32) | (UInt.m10075constructorimpl(this.current) & 4294967295L);
+        return (this.previousSibling << 32) | (UInt.m10076constructorimpl(this.current) & 4294967295L);
     }
 
     public final int parentGroup(int i) {
@@ -196,7 +192,7 @@ public final class SlotTableEditor {
         this.current = i2;
     }
 
-    public static /* synthetic */ void removeGroup$default(SlotTableEditor slotTableEditor, boolean z, int i, Object obj) {
+    public static void removeGroup$default(SlotTableEditor slotTableEditor, boolean z, int i, Object obj) {
         if ((i & 1) != 0) {
             z = true;
         }
@@ -323,14 +319,14 @@ public final class SlotTableEditor {
         this.current = group;
     }
 
-    public static /* synthetic */ void moveFrom$default(SlotTableEditor slotTableEditor, SlotTable slotTable, long j, long j2, int i, Object obj) {
+    public static void moveFrom$default(SlotTableEditor slotTableEditor, SlotTable slotTable, long j, long j2, int i, Object obj) {
         if ((i & 4) != 0) {
             j2 = -1;
         }
         slotTableEditor.moveFrom(slotTable, j, j2);
     }
 
-    public static /* synthetic */ long moveFrom$default(SlotTableEditor slotTableEditor, SlotTableEditor slotTableEditor2, long j, long j2, int i, Object obj) {
+    public static long moveFrom$default(SlotTableEditor slotTableEditor, SlotTableEditor slotTableEditor2, long j, long j2, int i, Object obj) {
         if ((i & 4) != 0) {
             j2 = -1;
         }
@@ -358,14 +354,14 @@ public final class SlotTableEditor {
         insertGroup(group);
         this.previousSibling = i;
         this.current = group;
-        long m10075constructorimpl = (i << 32) | (UInt.m10075constructorimpl(group) & 4294967295L);
+        long m10076constructorimpl = (i << 32) | (UInt.m10076constructorimpl(group) & 4294967295L);
         if (j3 != -1) {
             seek(j3);
         }
         if (this.table.getRecordSourceInformation()) {
             this.addressSpace.recordMovedSourceInformation(group, i);
         }
-        return m10075constructorimpl;
+        return m10076constructorimpl;
     }
 
     public final int skipGroup() {
@@ -397,7 +393,7 @@ public final class SlotTableEditor {
     }
 
     public final void seek(LinkAnchor linkAnchor) {
-        seek(UInt.m10075constructorimpl(linkAnchor.getAddress()) & 4294967295L);
+        seek(UInt.m10076constructorimpl(linkAnchor.getAddress()) & 4294967295L);
     }
 
     public final void seek(long j) {

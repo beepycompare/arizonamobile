@@ -13,9 +13,7 @@ import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
 import okhttp3.internal.ws.WebSocketProtocol;
-/* compiled from: Cloudy.android.kt */
 @Metadata(d1 = {"\u0000$\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\b\u0002\u001a;\u0010\u0000\u001a\u00020\u0001*\u00020\u00012\b\b\u0003\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\u0014\b\u0002\u0010\u0006\u001a\u000e\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020\t0\u0007H\u0007¢\u0006\u0002\u0010\n¨\u0006\u000b"}, d2 = {"cloudy", "Landroidx/compose/ui/Modifier;", "radius", "", "enabled", "", "onStateChanged", "Lkotlin/Function1;", "Lcom/skydoves/cloudy/CloudyState;", "", "(Landroidx/compose/ui/Modifier;IZLkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)Landroidx/compose/ui/Modifier;", "cloudy_release"}, k = 2, mv = {2, 3, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class Cloudy_androidKt {
     @FunctionKeyMeta(endOffset = 1630, key = 503794224, startOffset = 1041)
     public static final Modifier cloudy(Modifier modifier, int i, boolean z, Function1<? super CloudyState, Unit> function1, Composer composer, int i2, int i3) {
@@ -34,8 +32,8 @@ public final class Cloudy_androidKt {
             ComposerKt.sourceInformationMarkerStart(composer, -1184992398, "CC(remember):Cloudy.android.kt#9igjgp");
             Object rememberedValue = composer.rememberedValue();
             if (rememberedValue == Composer.Companion.getEmpty()) {
-                rememberedValue = new Function1() { // from class: com.skydoves.cloudy.Cloudy_androidKt$$ExternalSyntheticLambda0
-                    @Override // kotlin.jvm.functions.Function1
+                rememberedValue = new Function1() {
+                    @Override
                     public final Object invoke(Object obj) {
                         Unit cloudy$lambda$0$0;
                         cloudy$lambda$0$0 = Cloudy_androidKt.cloudy$lambda$0$0((CloudyState) obj);
@@ -85,7 +83,6 @@ public final class Cloudy_androidKt {
         throw new IllegalArgumentException(("Blur radius must be non-negative, but was " + i4).toString());
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit cloudy$lambda$0$0(CloudyState it) {
         Intrinsics.checkNotNullParameter(it, "it");
         return Unit.INSTANCE;

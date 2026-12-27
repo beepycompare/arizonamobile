@@ -6,20 +6,19 @@ import com.airbnb.lottie.model.content.GradientColor;
 import com.airbnb.lottie.value.Keyframe;
 import java.util.Arrays;
 import java.util.List;
-/* loaded from: classes3.dex */
 public class AnimatableGradientColorValue extends BaseAnimatableValue<GradientColor, GradientColor> {
-    @Override // com.airbnb.lottie.model.animatable.BaseAnimatableValue, com.airbnb.lottie.model.animatable.AnimatableValue
-    public /* bridge */ /* synthetic */ List getKeyframes() {
+    @Override
+    public List getKeyframes() {
         return super.getKeyframes();
     }
 
-    @Override // com.airbnb.lottie.model.animatable.BaseAnimatableValue, com.airbnb.lottie.model.animatable.AnimatableValue
-    public /* bridge */ /* synthetic */ boolean isStatic() {
+    @Override
+    public boolean isStatic() {
         return super.isStatic();
     }
 
-    @Override // com.airbnb.lottie.model.animatable.BaseAnimatableValue
-    public /* bridge */ /* synthetic */ String toString() {
+    @Override
+    public String toString() {
         return super.toString();
     }
 
@@ -63,7 +62,7 @@ public class AnimatableGradientColorValue extends BaseAnimatableValue<GradientCo
         return Arrays.copyOfRange(fArr3, 0, i);
     }
 
-    @Override // com.airbnb.lottie.model.animatable.AnimatableValue
+    @Override
     public BaseKeyframeAnimation<GradientColor, GradientColor> createAnimation() {
         return new GradientColorKeyframeAnimation(this.keyframes);
     }

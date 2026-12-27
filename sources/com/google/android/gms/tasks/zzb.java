@@ -1,16 +1,16 @@
 package com.google.android.gms.tasks;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-tasks@@18.4.0 */
-/* loaded from: classes4.dex */
-public final class zzb extends CancellationToken {
+final class zzb extends CancellationToken {
     private final zzw zza = new zzw();
 
-    @Override // com.google.android.gms.tasks.CancellationToken
+    zzb() {
+    }
+
+    @Override
     public final boolean isCancellationRequested() {
         return this.zza.isComplete();
     }
 
-    @Override // com.google.android.gms.tasks.CancellationToken
+    @Override
     public final CancellationToken onCanceledRequested(OnTokenCanceledListener onTokenCanceledListener) {
         this.zza.addOnSuccessListener(TaskExecutors.MAIN_THREAD, new zza(this, onTokenCanceledListener));
         return this;

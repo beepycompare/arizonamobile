@@ -3,22 +3,17 @@ package androidx.core.graphics;
 import android.content.Context;
 import android.content.res.Resources;
 import android.graphics.Typeface;
-import android.os.CancellationSignal;
 import android.os.ParcelFileDescriptor;
 import android.system.ErrnoException;
 import android.system.Os;
 import android.system.OsConstants;
 import android.util.Log;
 import androidx.core.content.res.FontResourcesParserCompat;
-import androidx.core.provider.FontsContractCompat;
 import java.io.File;
-import java.io.FileInputStream;
-import java.io.IOException;
 import java.lang.reflect.Array;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
-/* loaded from: classes2.dex */
 class TypefaceCompatApi21Impl extends TypefaceCompatBaseImpl {
     private static final String ADD_FONT_WEIGHT_STYLE_METHOD = "addFontWeightStyle";
     private static final String CREATE_FROM_FAMILIES_WITH_DEFAULT_METHOD = "createFromFamiliesWithDefault";
@@ -29,6 +24,9 @@ class TypefaceCompatApi21Impl extends TypefaceCompatBaseImpl {
     private static Class<?> sFontFamily = null;
     private static Constructor<?> sFontFamilyCtor = null;
     private static boolean sHasInitBeenCalled = false;
+
+    TypefaceCompatApi21Impl() {
+    }
 
     private static void init() {
         Class<?> cls;
@@ -97,45 +95,79 @@ class TypefaceCompatApi21Impl extends TypefaceCompatBaseImpl {
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:17:0x0031, code lost:
-        if (r5 != null) goto L19;
-     */
-    @Override // androidx.core.graphics.TypefaceCompatBaseImpl
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public Typeface createFromFontInfo(Context context, CancellationSignal cancellationSignal, FontsContractCompat.FontInfo[] fontInfoArr, int i) {
-        Typeface createFromInputStream;
-        if (fontInfoArr.length < 1) {
-            return null;
-        }
-        FontsContractCompat.FontInfo findBestInfo = findBestInfo(fontInfoArr, i);
-        try {
-            ParcelFileDescriptor openFileDescriptor = context.getContentResolver().openFileDescriptor(findBestInfo.getUri(), "r", cancellationSignal);
-            if (openFileDescriptor == null) {
-                if (openFileDescriptor != null) {
-                    openFileDescriptor.close();
-                }
-                return null;
-            }
-            File file = getFile(openFileDescriptor);
-            if (file != null && file.canRead()) {
-                createFromInputStream = Typeface.createFromFile(file);
-            }
-            FileInputStream fileInputStream = new FileInputStream(openFileDescriptor.getFileDescriptor());
-            createFromInputStream = super.createFromInputStream(context, fileInputStream);
-            fileInputStream.close();
-            if (openFileDescriptor == null) {
-                return createFromInputStream;
-            }
-            openFileDescriptor.close();
-            return createFromInputStream;
-        } catch (IOException unused) {
-            return null;
-        }
+    public android.graphics.Typeface createFromFontInfo(android.content.Context r4, android.os.CancellationSignal r5, androidx.core.provider.FontsContractCompat.FontInfo[] r6, int r7) {
+        /*
+            r3 = this;
+            int r0 = r6.length
+            r1 = 1
+            r2 = 0
+            if (r0 >= r1) goto L6
+            return r2
+        L6:
+            androidx.core.provider.FontsContractCompat$FontInfo r6 = r3.findBestInfo(r6, r7)
+            android.content.ContentResolver r7 = r4.getContentResolver()
+            android.net.Uri r6 = r6.getUri()     // Catch: java.io.IOException -> L61
+            java.lang.String r0 = "r"
+            android.os.ParcelFileDescriptor r5 = r7.openFileDescriptor(r6, r0, r5)     // Catch: java.io.IOException -> L61
+            if (r5 != 0) goto L20
+            if (r5 == 0) goto L1f
+            r5.close()     // Catch: java.io.IOException -> L61
+        L1f:
+            return r2
+        L20:
+            java.io.File r6 = r3.getFile(r5)     // Catch: java.lang.Throwable -> L55
+            if (r6 == 0) goto L37
+            boolean r7 = r6.canRead()     // Catch: java.lang.Throwable -> L55
+            if (r7 != 0) goto L2d
+            goto L37
+        L2d:
+            android.graphics.Typeface r3 = android.graphics.Typeface.createFromFile(r6)     // Catch: java.lang.Throwable -> L55
+            if (r5 == 0) goto L36
+        L33:
+            r5.close()     // Catch: java.io.IOException -> L61
+        L36:
+            return r3
+        L37:
+            java.io.FileInputStream r6 = new java.io.FileInputStream     // Catch: java.lang.Throwable -> L55
+            java.io.FileDescriptor r7 = r5.getFileDescriptor()     // Catch: java.lang.Throwable -> L55
+            r6.<init>(r7)     // Catch: java.lang.Throwable -> L55
+            android.graphics.Typeface r3 = super.createFromInputStream(r4, r6)     // Catch: java.lang.Throwable -> L4b
+            r6.close()     // Catch: java.lang.Throwable -> L55
+            if (r5 == 0) goto L4a
+            goto L33
+        L4a:
+            return r3
+        L4b:
+            r3 = move-exception
+            r6.close()     // Catch: java.lang.Throwable -> L50
+            goto L54
+        L50:
+            r4 = move-exception
+            r3.addSuppressed(r4)     // Catch: java.lang.Throwable -> L55
+        L54:
+            throw r3     // Catch: java.lang.Throwable -> L55
+        L55:
+            r3 = move-exception
+            if (r5 == 0) goto L60
+            r5.close()     // Catch: java.lang.Throwable -> L5c
+            goto L60
+        L5c:
+            r4 = move-exception
+            r3.addSuppressed(r4)     // Catch: java.io.IOException -> L61
+        L60:
+            throw r3     // Catch: java.io.IOException -> L61
+        L61:
+            return r2
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.core.graphics.TypefaceCompatApi21Impl.createFromFontInfo(android.content.Context, android.os.CancellationSignal, androidx.core.provider.FontsContractCompat$FontInfo[], int):android.graphics.Typeface");
     }
 
-    @Override // androidx.core.graphics.TypefaceCompatBaseImpl
+    @Override
     public Typeface createFromFontFamilyFilesResourceEntry(Context context, FontResourcesParserCompat.FontFamilyFilesResourceEntry fontFamilyFilesResourceEntry, Resources resources, int i) {
         FontResourcesParserCompat.FontFileResourceEntry[] entries;
         Object newFamily = newFamily();
@@ -161,9 +193,8 @@ class TypefaceCompatApi21Impl extends TypefaceCompatBaseImpl {
         return createFromFamiliesWithDefault(newFamily);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // androidx.core.graphics.TypefaceCompatBaseImpl
-    public Typeface createWeightStyle(Context context, Typeface typeface, int i, boolean z) {
+    @Override
+    Typeface createWeightStyle(Context context, Typeface typeface, int i, boolean z) {
         Typeface typeface2;
         try {
             typeface2 = WeightTypefaceApi21.createWeightStyle(typeface, i, z);

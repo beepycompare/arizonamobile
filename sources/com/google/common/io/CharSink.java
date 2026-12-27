@@ -5,9 +5,11 @@ import java.io.BufferedWriter;
 import java.io.IOException;
 import java.io.Writer;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public abstract class CharSink {
     public abstract Writer openStream() throws IOException;
+
+    protected CharSink() {
+    }
 
     public Writer openBufferedStream() throws IOException {
         Writer openStream = openStream();

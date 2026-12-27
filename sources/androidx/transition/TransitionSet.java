@@ -13,7 +13,6 @@ import androidx.transition.Transition;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Iterator;
-/* loaded from: classes3.dex */
 public class TransitionSet extends Transition {
     private static final int FLAG_CHANGE_EPICENTER = 8;
     private static final int FLAG_CHANGE_INTERPOLATOR = 1;
@@ -28,13 +27,13 @@ public class TransitionSet extends Transition {
     ArrayList<Transition> mTransitions;
     private Transition[] mTransitionsCache;
 
-    @Override // androidx.transition.Transition
-    public /* bridge */ /* synthetic */ Transition addTarget(Class cls) {
+    @Override
+    public Transition addTarget(Class cls) {
         return addTarget((Class<?>) cls);
     }
 
-    @Override // androidx.transition.Transition
-    public /* bridge */ /* synthetic */ Transition removeTarget(Class cls) {
+    @Override
+    public Transition removeTarget(Class cls) {
         return removeTarget((Class<?>) cls);
     }
 
@@ -108,7 +107,7 @@ public class TransitionSet extends Transition {
         return this.mTransitions.get(i);
     }
 
-    @Override // androidx.transition.Transition
+    @Override
     public TransitionSet setDuration(long j) {
         ArrayList<Transition> arrayList;
         super.setDuration(j);
@@ -121,12 +120,12 @@ public class TransitionSet extends Transition {
         return this;
     }
 
-    @Override // androidx.transition.Transition
+    @Override
     public TransitionSet setStartDelay(long j) {
         return (TransitionSet) super.setStartDelay(j);
     }
 
-    @Override // androidx.transition.Transition
+    @Override
     public TransitionSet setInterpolator(TimeInterpolator timeInterpolator) {
         this.mChangeFlags |= 1;
         ArrayList<Transition> arrayList = this.mTransitions;
@@ -139,7 +138,7 @@ public class TransitionSet extends Transition {
         return (TransitionSet) super.setInterpolator(timeInterpolator);
     }
 
-    @Override // androidx.transition.Transition
+    @Override
     public TransitionSet addTarget(View view) {
         for (int i = 0; i < this.mTransitions.size(); i++) {
             this.mTransitions.get(i).addTarget(view);
@@ -147,7 +146,7 @@ public class TransitionSet extends Transition {
         return (TransitionSet) super.addTarget(view);
     }
 
-    @Override // androidx.transition.Transition
+    @Override
     public TransitionSet addTarget(int i) {
         for (int i2 = 0; i2 < this.mTransitions.size(); i2++) {
             this.mTransitions.get(i2).addTarget(i);
@@ -155,7 +154,7 @@ public class TransitionSet extends Transition {
         return (TransitionSet) super.addTarget(i);
     }
 
-    @Override // androidx.transition.Transition
+    @Override
     public TransitionSet addTarget(String str) {
         for (int i = 0; i < this.mTransitions.size(); i++) {
             this.mTransitions.get(i).addTarget(str);
@@ -163,7 +162,7 @@ public class TransitionSet extends Transition {
         return (TransitionSet) super.addTarget(str);
     }
 
-    @Override // androidx.transition.Transition
+    @Override
     public TransitionSet addTarget(Class<?> cls) {
         for (int i = 0; i < this.mTransitions.size(); i++) {
             this.mTransitions.get(i).addTarget(cls);
@@ -171,12 +170,12 @@ public class TransitionSet extends Transition {
         return (TransitionSet) super.addTarget(cls);
     }
 
-    @Override // androidx.transition.Transition
+    @Override
     public TransitionSet addListener(Transition.TransitionListener transitionListener) {
         return (TransitionSet) super.addListener(transitionListener);
     }
 
-    @Override // androidx.transition.Transition
+    @Override
     public TransitionSet removeTarget(int i) {
         for (int i2 = 0; i2 < this.mTransitions.size(); i2++) {
             this.mTransitions.get(i2).removeTarget(i);
@@ -184,7 +183,7 @@ public class TransitionSet extends Transition {
         return (TransitionSet) super.removeTarget(i);
     }
 
-    @Override // androidx.transition.Transition
+    @Override
     public TransitionSet removeTarget(View view) {
         for (int i = 0; i < this.mTransitions.size(); i++) {
             this.mTransitions.get(i).removeTarget(view);
@@ -192,7 +191,7 @@ public class TransitionSet extends Transition {
         return (TransitionSet) super.removeTarget(view);
     }
 
-    @Override // androidx.transition.Transition
+    @Override
     public TransitionSet removeTarget(Class<?> cls) {
         for (int i = 0; i < this.mTransitions.size(); i++) {
             this.mTransitions.get(i).removeTarget(cls);
@@ -200,7 +199,7 @@ public class TransitionSet extends Transition {
         return (TransitionSet) super.removeTarget(cls);
     }
 
-    @Override // androidx.transition.Transition
+    @Override
     public TransitionSet removeTarget(String str) {
         for (int i = 0; i < this.mTransitions.size(); i++) {
             this.mTransitions.get(i).removeTarget(str);
@@ -208,7 +207,7 @@ public class TransitionSet extends Transition {
         return (TransitionSet) super.removeTarget(str);
     }
 
-    @Override // androidx.transition.Transition
+    @Override
     public Transition excludeTarget(View view, boolean z) {
         for (int i = 0; i < this.mTransitions.size(); i++) {
             this.mTransitions.get(i).excludeTarget(view, z);
@@ -216,7 +215,7 @@ public class TransitionSet extends Transition {
         return super.excludeTarget(view, z);
     }
 
-    @Override // androidx.transition.Transition
+    @Override
     public Transition excludeTarget(String str, boolean z) {
         for (int i = 0; i < this.mTransitions.size(); i++) {
             this.mTransitions.get(i).excludeTarget(str, z);
@@ -224,7 +223,7 @@ public class TransitionSet extends Transition {
         return super.excludeTarget(str, z);
     }
 
-    @Override // androidx.transition.Transition
+    @Override
     public Transition excludeTarget(int i, boolean z) {
         for (int i2 = 0; i2 < this.mTransitions.size(); i2++) {
             this.mTransitions.get(i2).excludeTarget(i, z);
@@ -232,7 +231,7 @@ public class TransitionSet extends Transition {
         return super.excludeTarget(i, z);
     }
 
-    @Override // androidx.transition.Transition
+    @Override
     public Transition excludeTarget(Class<?> cls, boolean z) {
         for (int i = 0; i < this.mTransitions.size(); i++) {
             this.mTransitions.get(i).excludeTarget(cls, z);
@@ -240,12 +239,12 @@ public class TransitionSet extends Transition {
         return super.excludeTarget(cls, z);
     }
 
-    @Override // androidx.transition.Transition
+    @Override
     public TransitionSet removeListener(Transition.TransitionListener transitionListener) {
         return (TransitionSet) super.removeListener(transitionListener);
     }
 
-    @Override // androidx.transition.Transition
+    @Override
     public void setPathMotion(PathMotion pathMotion) {
         super.setPathMotion(pathMotion);
         this.mChangeFlags |= 4;
@@ -271,16 +270,14 @@ public class TransitionSet extends Transition {
         this.mCurrentListeners = this.mTransitions.size();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes3.dex */
-    public static class TransitionSetListener extends TransitionListenerAdapter {
+    static class TransitionSetListener extends TransitionListenerAdapter {
         TransitionSet mTransitionSet;
 
         TransitionSetListener(TransitionSet transitionSet) {
             this.mTransitionSet = transitionSet;
         }
 
-        @Override // androidx.transition.TransitionListenerAdapter, androidx.transition.Transition.TransitionListener
+        @Override
         public void onTransitionStart(Transition transition) {
             if (this.mTransitionSet.mStarted) {
                 return;
@@ -289,7 +286,7 @@ public class TransitionSet extends Transition {
             this.mTransitionSet.mStarted = true;
         }
 
-        @Override // androidx.transition.TransitionListenerAdapter, androidx.transition.Transition.TransitionListener
+        @Override
         public void onTransitionEnd(Transition transition) {
             TransitionSet transitionSet = this.mTransitionSet;
             transitionSet.mCurrentListeners--;
@@ -301,9 +298,8 @@ public class TransitionSet extends Transition {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // androidx.transition.Transition
-    public void createAnimators(ViewGroup viewGroup, TransitionValuesMaps transitionValuesMaps, TransitionValuesMaps transitionValuesMaps2, ArrayList<TransitionValues> arrayList, ArrayList<TransitionValues> arrayList2) {
+    @Override
+    void createAnimators(ViewGroup viewGroup, TransitionValuesMaps transitionValuesMaps, TransitionValuesMaps transitionValuesMaps2, ArrayList<TransitionValues> arrayList, ArrayList<TransitionValues> arrayList2) {
         long startDelay = getStartDelay();
         int size = this.mTransitions.size();
         for (int i = 0; i < size; i++) {
@@ -320,9 +316,8 @@ public class TransitionSet extends Transition {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.transition.Transition
-    public void runAnimators() {
+    @Override
+    protected void runAnimators() {
         ArrayList<Transition> arrayList;
         if (this.mTransitions.isEmpty()) {
             start();
@@ -339,8 +334,8 @@ public class TransitionSet extends Transition {
                     break;
                 }
                 final Transition transition = this.mTransitions.get(i);
-                arrayList.get(i - 1).addListener(new TransitionListenerAdapter() { // from class: androidx.transition.TransitionSet.1
-                    @Override // androidx.transition.TransitionListenerAdapter, androidx.transition.Transition.TransitionListener
+                arrayList.get(i - 1).addListener(new TransitionListenerAdapter() {
+                    @Override
                     public void onTransitionEnd(Transition transition2) {
                         transition.runAnimators();
                         transition2.removeListener(this);
@@ -361,9 +356,8 @@ public class TransitionSet extends Transition {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // androidx.transition.Transition
-    public boolean hasAnimators() {
+    @Override
+    boolean hasAnimators() {
         for (int i = 0; i < this.mTransitions.size(); i++) {
             if (this.mTransitions.get(i).hasAnimators()) {
                 return true;
@@ -372,12 +366,11 @@ public class TransitionSet extends Transition {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // androidx.transition.Transition
-    public void prepareAnimatorsForSeeking() {
+    @Override
+    void prepareAnimatorsForSeeking() {
         this.mTotalDuration = 0L;
-        TransitionListenerAdapter transitionListenerAdapter = new TransitionListenerAdapter() { // from class: androidx.transition.TransitionSet.2
-            @Override // androidx.transition.TransitionListenerAdapter, androidx.transition.Transition.TransitionListener
+        TransitionListenerAdapter transitionListenerAdapter = new TransitionListenerAdapter() {
+            @Override
             public void onTransitionCancel(Transition transition) {
                 TransitionSet.this.mTransitions.remove(transition);
                 if (TransitionSet.this.hasAnimators()) {
@@ -418,83 +411,133 @@ public class TransitionSet extends Transition {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Removed duplicated region for block: B:48:0x00ab  */
-    /* JADX WARN: Removed duplicated region for block: B:65:? A[RETURN, SYNTHETIC] */
-    @Override // androidx.transition.Transition
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public void setCurrentPlayTimeMillis(long j, long j2) {
-        long j3;
-        long totalDurationMillis = getTotalDurationMillis();
-        long j4 = 0;
-        if (this.mParent != null) {
-            if (j < 0 && j2 < 0) {
-                return;
-            }
-            if (j > totalDurationMillis && j2 > totalDurationMillis) {
-                return;
-            }
-        }
-        int i = (j > j2 ? 1 : (j == j2 ? 0 : -1));
-        boolean z = i < 0;
-        int i2 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-        if ((i2 >= 0 && j2 < 0) || (j <= totalDurationMillis && j2 > totalDurationMillis)) {
-            this.mEnded = false;
-            notifyListeners(Transition.TransitionNotification.ON_START, z);
-        }
-        if (this.mPlayTogether) {
-            for (int i3 = 0; i3 < this.mTransitions.size(); i3++) {
-                this.mTransitions.get(i3).setCurrentPlayTimeMillis(j, j2);
-            }
-        } else {
-            int indexOfTransition = indexOfTransition(j2);
-            if (i >= 0) {
-                while (indexOfTransition < this.mTransitions.size()) {
-                    Transition transition = this.mTransitions.get(indexOfTransition);
-                    long j5 = transition.mSeekOffsetInParent;
-                    j3 = j4;
-                    long j6 = j - j5;
-                    if (j6 < j3) {
-                        break;
-                    }
-                    transition.setCurrentPlayTimeMillis(j6, j2 - j5);
-                    indexOfTransition++;
-                    j4 = j3;
-                }
-            } else {
-                j3 = 0;
-                while (indexOfTransition >= 0) {
-                    Transition transition2 = this.mTransitions.get(indexOfTransition);
-                    long j7 = transition2.mSeekOffsetInParent;
-                    long j8 = j - j7;
-                    transition2.setCurrentPlayTimeMillis(j8, j2 - j7);
-                    if (j8 >= 0) {
-                        break;
-                    }
-                    indexOfTransition--;
-                }
-            }
-            if (this.mParent == null) {
-                int i4 = (j > totalDurationMillis ? 1 : (j == totalDurationMillis ? 0 : -1));
-                if ((i4 <= 0 || j2 > totalDurationMillis) && (i2 >= 0 || j2 < j3)) {
-                    return;
-                }
-                if (i4 > 0) {
-                    this.mEnded = true;
-                }
-                notifyListeners(Transition.TransitionNotification.ON_END, z);
-                return;
-            }
-            return;
-        }
-        j3 = j4;
-        if (this.mParent == null) {
-        }
+    void setCurrentPlayTimeMillis(long r20, long r22) {
+        /*
+            r19 = this;
+            r0 = r19
+            r1 = r20
+            r3 = r22
+            long r5 = r0.getTotalDurationMillis()
+            androidx.transition.TransitionSet r7 = r0.mParent
+            r8 = 0
+            if (r7 == 0) goto L22
+            int r7 = (r1 > r8 ? 1 : (r1 == r8 ? 0 : -1))
+            if (r7 >= 0) goto L18
+            int r7 = (r3 > r8 ? 1 : (r3 == r8 ? 0 : -1))
+            if (r7 < 0) goto Lc2
+        L18:
+            int r7 = (r1 > r5 ? 1 : (r1 == r5 ? 0 : -1))
+            if (r7 <= 0) goto L22
+            int r7 = (r3 > r5 ? 1 : (r3 == r5 ? 0 : -1))
+            if (r7 <= 0) goto L22
+            goto Lc2
+        L22:
+            int r7 = (r1 > r3 ? 1 : (r1 == r3 ? 0 : -1))
+            r10 = 0
+            r11 = 1
+            if (r7 >= 0) goto L2a
+            r12 = r11
+            goto L2b
+        L2a:
+            r12 = r10
+        L2b:
+            int r13 = (r1 > r8 ? 1 : (r1 == r8 ? 0 : -1))
+            if (r13 < 0) goto L33
+            int r14 = (r3 > r8 ? 1 : (r3 == r8 ? 0 : -1))
+            if (r14 < 0) goto L3b
+        L33:
+            int r14 = (r1 > r5 ? 1 : (r1 == r5 ? 0 : -1))
+            if (r14 > 0) goto L42
+            int r14 = (r3 > r5 ? 1 : (r3 == r5 ? 0 : -1))
+            if (r14 <= 0) goto L42
+        L3b:
+            r0.mEnded = r10
+            androidx.transition.Transition$TransitionNotification r14 = androidx.transition.Transition.TransitionNotification.ON_START
+            r0.notifyListeners(r14, r12)
+        L42:
+            boolean r14 = r0.mPlayTogether
+            if (r14 == 0) goto L5f
+        L46:
+            java.util.ArrayList<androidx.transition.Transition> r7 = r0.mTransitions
+            int r7 = r7.size()
+            if (r10 >= r7) goto L5c
+            java.util.ArrayList<androidx.transition.Transition> r7 = r0.mTransitions
+            java.lang.Object r7 = r7.get(r10)
+            androidx.transition.Transition r7 = (androidx.transition.Transition) r7
+            r7.setCurrentPlayTimeMillis(r1, r3)
+            int r10 = r10 + 1
+            goto L46
+        L5c:
+            r16 = r8
+            goto La7
+        L5f:
+            int r10 = r0.indexOfTransition(r3)
+            if (r7 < 0) goto L8a
+        L65:
+            java.util.ArrayList<androidx.transition.Transition> r7 = r0.mTransitions
+            int r7 = r7.size()
+            if (r10 >= r7) goto L5c
+            java.util.ArrayList<androidx.transition.Transition> r7 = r0.mTransitions
+            java.lang.Object r7 = r7.get(r10)
+            androidx.transition.Transition r7 = (androidx.transition.Transition) r7
+            long r14 = r7.mSeekOffsetInParent
+            r16 = r8
+            long r8 = r1 - r14
+            int r18 = (r8 > r16 ? 1 : (r8 == r16 ? 0 : -1))
+            if (r18 >= 0) goto L80
+            goto La7
+        L80:
+            long r14 = r3 - r14
+            r7.setCurrentPlayTimeMillis(r8, r14)
+            int r10 = r10 + 1
+            r8 = r16
+            goto L65
+        L8a:
+            r16 = r8
+        L8c:
+            if (r10 < 0) goto La7
+            java.util.ArrayList<androidx.transition.Transition> r7 = r0.mTransitions
+            java.lang.Object r7 = r7.get(r10)
+            androidx.transition.Transition r7 = (androidx.transition.Transition) r7
+            long r8 = r7.mSeekOffsetInParent
+            long r14 = r1 - r8
+            long r8 = r3 - r8
+            r7.setCurrentPlayTimeMillis(r14, r8)
+            int r7 = (r14 > r16 ? 1 : (r14 == r16 ? 0 : -1))
+            if (r7 < 0) goto La4
+            goto La7
+        La4:
+            int r10 = r10 + (-1)
+            goto L8c
+        La7:
+            androidx.transition.TransitionSet r7 = r0.mParent
+            if (r7 == 0) goto Lc2
+            int r1 = (r1 > r5 ? 1 : (r1 == r5 ? 0 : -1))
+            if (r1 <= 0) goto Lb3
+            int r2 = (r3 > r5 ? 1 : (r3 == r5 ? 0 : -1))
+            if (r2 <= 0) goto Lb9
+        Lb3:
+            if (r13 >= 0) goto Lc2
+            int r2 = (r3 > r16 ? 1 : (r3 == r16 ? 0 : -1))
+            if (r2 < 0) goto Lc2
+        Lb9:
+            if (r1 <= 0) goto Lbd
+            r0.mEnded = r11
+        Lbd:
+            androidx.transition.Transition$TransitionNotification r1 = androidx.transition.Transition.TransitionNotification.ON_END
+            r0.notifyListeners(r1, r12)
+        Lc2:
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.transition.TransitionSet.setCurrentPlayTimeMillis(long, long):void");
     }
 
-    @Override // androidx.transition.Transition
+    @Override
     public boolean isSeekingSupported() {
         int size = this.mTransitions.size();
         for (int i = 0; i < size; i++) {
@@ -505,7 +548,7 @@ public class TransitionSet extends Transition {
         return true;
     }
 
-    @Override // androidx.transition.Transition
+    @Override
     public void captureStartValues(TransitionValues transitionValues) {
         if (isValidTarget(transitionValues.view)) {
             Iterator<Transition> it = this.mTransitions.iterator();
@@ -519,7 +562,7 @@ public class TransitionSet extends Transition {
         }
     }
 
-    @Override // androidx.transition.Transition
+    @Override
     public void captureEndValues(TransitionValues transitionValues) {
         if (isValidTarget(transitionValues.view)) {
             Iterator<Transition> it = this.mTransitions.iterator();
@@ -533,9 +576,8 @@ public class TransitionSet extends Transition {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // androidx.transition.Transition
-    public void capturePropagationValues(TransitionValues transitionValues) {
+    @Override
+    void capturePropagationValues(TransitionValues transitionValues) {
         super.capturePropagationValues(transitionValues);
         int size = this.mTransitions.size();
         for (int i = 0; i < size; i++) {
@@ -543,7 +585,7 @@ public class TransitionSet extends Transition {
         }
     }
 
-    @Override // androidx.transition.Transition
+    @Override
     public void pause(View view) {
         super.pause(view);
         int size = this.mTransitions.size();
@@ -566,7 +608,7 @@ public class TransitionSet extends Transition {
         this.mTransitionsCache = transitionArr;
     }
 
-    @Override // androidx.transition.Transition
+    @Override
     public void resume(View view) {
         super.resume(view);
         Transition[] transitionsAsArray = transitionsAsArray();
@@ -577,9 +619,8 @@ public class TransitionSet extends Transition {
         returnTransitionArrayToCache(transitionsAsArray);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.transition.Transition
-    public void cancel() {
+    @Override
+    protected void cancel() {
         super.cancel();
         Transition[] transitionsAsArray = transitionsAsArray();
         int size = this.mTransitions.size();
@@ -589,9 +630,8 @@ public class TransitionSet extends Transition {
         returnTransitionArrayToCache(transitionsAsArray);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // androidx.transition.Transition
-    public void forceToEnd(ViewGroup viewGroup) {
+    @Override
+    void forceToEnd(ViewGroup viewGroup) {
         super.forceToEnd(viewGroup);
         Transition[] transitionsAsArray = transitionsAsArray();
         int size = this.mTransitions.size();
@@ -601,9 +641,8 @@ public class TransitionSet extends Transition {
         returnTransitionArrayToCache(transitionsAsArray);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // androidx.transition.Transition
-    public void setCanRemoveViews(boolean z) {
+    @Override
+    void setCanRemoveViews(boolean z) {
         super.setCanRemoveViews(z);
         int size = this.mTransitions.size();
         for (int i = 0; i < size; i++) {
@@ -611,7 +650,7 @@ public class TransitionSet extends Transition {
         }
     }
 
-    @Override // androidx.transition.Transition
+    @Override
     public void setPropagation(TransitionPropagation transitionPropagation) {
         super.setPropagation(transitionPropagation);
         this.mChangeFlags |= 2;
@@ -621,7 +660,7 @@ public class TransitionSet extends Transition {
         }
     }
 
-    @Override // androidx.transition.Transition
+    @Override
     public void setEpicenterCallback(Transition.EpicenterCallback epicenterCallback) {
         super.setEpicenterCallback(epicenterCallback);
         this.mChangeFlags |= 8;
@@ -631,9 +670,8 @@ public class TransitionSet extends Transition {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // androidx.transition.Transition
-    public String toString(String str) {
+    @Override
+    String toString(String str) {
         String transition = super.toString(str);
         for (int i = 0; i < this.mTransitions.size(); i++) {
             transition = transition + "\n" + this.mTransitions.get(i).toString(str + "  ");
@@ -641,8 +679,7 @@ public class TransitionSet extends Transition {
         return transition;
     }
 
-    @Override // androidx.transition.Transition
-    /* renamed from: clone */
+    @Override
     public Transition mo9202clone() {
         TransitionSet transitionSet = (TransitionSet) super.mo9202clone();
         transitionSet.mTransitions = new ArrayList<>();

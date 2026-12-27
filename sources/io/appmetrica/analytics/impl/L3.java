@@ -7,12 +7,9 @@ import io.appmetrica.analytics.protobuf.nano.InvalidProtocolBufferNanoException;
 import io.appmetrica.analytics.protobuf.nano.MessageNano;
 import io.appmetrica.analytics.protobuf.nano.WireFormatNano;
 import java.io.IOException;
-/* loaded from: classes5.dex */
 public final class L3 extends MessageNano {
     public static volatile L3[] c;
-
-    /* renamed from: a  reason: collision with root package name */
-    public N3 f644a;
+    public N3 f643a;
     public int b;
 
     public L3() {
@@ -31,16 +28,16 @@ public final class L3 extends MessageNano {
     }
 
     public final L3 a() {
-        this.f644a = null;
+        this.f643a = null;
         this.b = 0;
         this.cachedSize = -1;
         return this;
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
+    @Override
     public final int computeSerializedSize() {
         int computeSerializedSize = super.computeSerializedSize();
-        N3 n3 = this.f644a;
+        N3 n3 = this.f643a;
         if (n3 != null) {
             computeSerializedSize += CodedOutputByteBufferNano.computeMessageSize(1, n3);
         }
@@ -48,9 +45,9 @@ public final class L3 extends MessageNano {
         return i != 0 ? CodedOutputByteBufferNano.computeInt32Size(2, i) + computeSerializedSize : computeSerializedSize;
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
+    @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        N3 n3 = this.f644a;
+        N3 n3 = this.f643a;
         if (n3 != null) {
             codedOutputByteBufferNano.writeMessage(1, n3);
         }
@@ -61,18 +58,17 @@ public final class L3 extends MessageNano {
         super.writeTo(codedOutputByteBufferNano);
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
-    /* renamed from: a */
+    @Override
     public final L3 mergeFrom(CodedInputByteBufferNano codedInputByteBufferNano) throws IOException {
         while (true) {
             int readTag = codedInputByteBufferNano.readTag();
             if (readTag == 0) {
                 break;
             } else if (readTag == 10) {
-                if (this.f644a == null) {
-                    this.f644a = new N3();
+                if (this.f643a == null) {
+                    this.f643a = new N3();
                 }
-                codedInputByteBufferNano.readMessage(this.f644a);
+                codedInputByteBufferNano.readMessage(this.f643a);
             } else if (readTag != 16) {
                 if (!WireFormatNano.parseUnknownField(codedInputByteBufferNano, readTag)) {
                     break;

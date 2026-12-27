@@ -14,19 +14,15 @@ import kotlin.Unit;
 import kotlin.comparisons.ComparisonsKt;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Ref;
-/* compiled from: TabRow.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 final class TabRowKt$TabRowImpl$1$2$1 implements MultiContentMeasurePolicy {
-    final /* synthetic */ TabRowKt$TabRowImpl$1$scope$1$1 $scope;
+    final TabRowKt$TabRowImpl$1$scope$1$1 $scope;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public TabRowKt$TabRowImpl$1$2$1(TabRowKt$TabRowImpl$1$scope$1$1 tabRowKt$TabRowImpl$1$scope$1$1) {
+    TabRowKt$TabRowImpl$1$2$1(TabRowKt$TabRowImpl$1$scope$1$1 tabRowKt$TabRowImpl$1$scope$1$1) {
         this.$scope = tabRowKt$TabRowImpl$1$scope$1$1;
     }
 
-    @Override // androidx.compose.ui.layout.MultiContentMeasurePolicy
-    /* renamed from: measure-3p2s80s */
+    @Override
     public final MeasureResult mo924measure3p2s80s(MeasureScope measureScope, List<? extends List<? extends Measurable>> list, long j) {
         MeasureScope measureScope2 = measureScope;
         List<? extends Measurable> list2 = list.get(0);
@@ -76,16 +72,15 @@ final class TabRowKt$TabRowImpl$1$2$1 implements MultiContentMeasurePolicy {
             arrayList6.add(list4.get(i7).mo6818measureBRTryo0(Constraints.m8102copyZbe2FdA(j, intRef.element, intRef.element, 0, i8)));
         }
         final ArrayList arrayList7 = arrayList6;
-        return MeasureScope.layout$default(measureScope, m8113getMaxWidthimpl, intValue, null, new Function1() { // from class: androidx.compose.material3.TabRowKt$TabRowImpl$1$2$1$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        return MeasureScope.layout$default(measureScope, m8113getMaxWidthimpl, intValue, null, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return TabRowKt$TabRowImpl$1$2$1.measure_3p2s80s$lambda$8(arrayList3, arrayList5, arrayList7, intRef, intValue, (Placeable.PlacementScope) obj);
             }
         }, 4, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit measure_3p2s80s$lambda$8(List list, List list2, List list3, Ref.IntRef intRef, int i, Placeable.PlacementScope placementScope) {
+    static final Unit measure_3p2s80s$lambda$8(List list, List list2, List list3, Ref.IntRef intRef, int i, Placeable.PlacementScope placementScope) {
         int size = list.size();
         for (int i2 = 0; i2 < size; i2++) {
             Placeable.PlacementScope.placeRelative$default(placementScope, (Placeable) list.get(i2), i2 * intRef.element, 0, 0.0f, 4, null);

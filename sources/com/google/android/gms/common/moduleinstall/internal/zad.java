@@ -6,14 +6,12 @@ import com.google.android.gms.common.api.Status;
 import com.google.android.gms.common.moduleinstall.ModuleAvailabilityResponse;
 import com.google.android.gms.common.moduleinstall.ModuleInstallIntentResponse;
 import com.google.android.gms.common.moduleinstall.ModuleInstallResponse;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public abstract class zad extends com.google.android.gms.internal.base.zab implements zae {
     public zad() {
         super("com.google.android.gms.common.moduleinstall.internal.IModuleInstallCallbacks");
     }
 
-    @Override // com.google.android.gms.internal.base.zab
+    @Override
     protected final boolean zaa(int i, Parcel parcel, Parcel parcel2, int i2) throws RemoteException {
         if (i == 1) {
             com.google.android.gms.internal.base.zac.zad(parcel);

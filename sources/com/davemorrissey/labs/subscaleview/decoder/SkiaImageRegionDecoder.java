@@ -15,7 +15,6 @@ import java.util.List;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReadWriteLock;
 import java.util.concurrent.locks.ReentrantReadWriteLock;
-/* loaded from: classes4.dex */
 public class SkiaImageRegionDecoder implements ImageRegionDecoder {
     private static final String ASSET_PREFIX = "file:///android_asset/";
     private static final String FILE_PREFIX = "file://";
@@ -40,7 +39,7 @@ public class SkiaImageRegionDecoder implements ImageRegionDecoder {
         }
     }
 
-    @Override // com.davemorrissey.labs.subscaleview.decoder.ImageRegionDecoder
+    @Override
     public Point init(Context context, Uri uri) throws Exception {
         Resources resourcesForApplication;
         int i;
@@ -94,7 +93,7 @@ public class SkiaImageRegionDecoder implements ImageRegionDecoder {
         return new Point(this.decoder.getWidth(), this.decoder.getHeight());
     }
 
-    @Override // com.davemorrissey.labs.subscaleview.decoder.ImageRegionDecoder
+    @Override
     public Bitmap decodeRegion(Rect rect, int i) {
         getDecodeLock().lock();
         try {
@@ -115,7 +114,7 @@ public class SkiaImageRegionDecoder implements ImageRegionDecoder {
         }
     }
 
-    @Override // com.davemorrissey.labs.subscaleview.decoder.ImageRegionDecoder
+    @Override
     public synchronized boolean isReady() {
         boolean z;
         BitmapRegionDecoder bitmapRegionDecoder = this.decoder;
@@ -125,7 +124,7 @@ public class SkiaImageRegionDecoder implements ImageRegionDecoder {
         return z;
     }
 
-    @Override // com.davemorrissey.labs.subscaleview.decoder.ImageRegionDecoder
+    @Override
     public synchronized void recycle() {
         this.decoderLock.writeLock().lock();
         this.decoder.recycle();

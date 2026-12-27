@@ -1,11 +1,8 @@
 package com.google.android.gms.internal.measurement;
 
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* compiled from: com.google.android.gms:play-services-measurement-base@@23.2.0 */
-/* loaded from: classes4.dex */
 final class zzafx {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static String zza(byte[] bArr) {
+    static String zza(byte[] bArr) {
         StringBuilder sb = new StringBuilder(bArr.length);
         for (byte b : bArr) {
             if (b == 34) {

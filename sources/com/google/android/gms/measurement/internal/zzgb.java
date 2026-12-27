@@ -4,8 +4,6 @@ import android.os.Bundle;
 import android.os.IInterface;
 import android.os.RemoteException;
 import java.util.List;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public interface zzgb extends IInterface {
     void zzA(zzr zzrVar) throws RemoteException;
 

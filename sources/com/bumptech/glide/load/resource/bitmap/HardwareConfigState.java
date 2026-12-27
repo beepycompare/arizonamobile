@@ -8,7 +8,6 @@ import com.bumptech.glide.util.Util;
 import java.io.File;
 import java.util.Arrays;
 import java.util.concurrent.atomic.AtomicBoolean;
-/* loaded from: classes4.dex */
 public final class HardwareConfigState {
     public static final boolean BLOCK_HARDWARE_BITMAPS_WHEN_GL_CONTEXT_MIGHT_NOT_BE_INITIALIZED;
     private static final File FD_SIZE_LIST;
@@ -95,8 +94,7 @@ public final class HardwareConfigState {
         return BLOCK_HARDWARE_BITMAPS_WHEN_GL_CONTEXT_MIGHT_NOT_BE_INITIALIZED && !this.isHardwareConfigAllowedByAppState.get();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean setHardwareConfigIfAllowed(int i, int i2, BitmapFactory.Options options, boolean z, boolean z2) {
+    boolean setHardwareConfigIfAllowed(int i, int i2, BitmapFactory.Options options, boolean z, boolean z2) {
         boolean isHardwareConfigAllowed = isHardwareConfigAllowed(i, i2, z, z2);
         if (isHardwareConfigAllowed) {
             options.inPreferredConfig = Bitmap.Config.HARDWARE;

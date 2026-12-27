@@ -7,7 +7,6 @@ import io.reactivex.SingleSource;
 import io.reactivex.disposables.Disposable;
 import io.reactivex.internal.disposables.DisposableHelper;
 import io.reactivex.internal.fuseable.HasUpstreamSingleSource;
-/* loaded from: classes5.dex */
 public final class MaybeFromSingle<T> extends Maybe<T> implements HasUpstreamSingleSource<T> {
     final SingleSource<T> source;
 
@@ -15,17 +14,16 @@ public final class MaybeFromSingle<T> extends Maybe<T> implements HasUpstreamSin
         this.source = singleSource;
     }
 
-    @Override // io.reactivex.internal.fuseable.HasUpstreamSingleSource
+    @Override
     public SingleSource<T> source() {
         return this.source;
     }
 
-    @Override // io.reactivex.Maybe
+    @Override
     protected void subscribeActual(MaybeObserver<? super T> maybeObserver) {
         this.source.subscribe(new FromSingleObserver(maybeObserver));
     }
 
-    /* loaded from: classes5.dex */
     static final class FromSingleObserver<T> implements SingleObserver<T>, Disposable {
         final MaybeObserver<? super T> downstream;
         Disposable upstream;
@@ -34,18 +32,18 @@ public final class MaybeFromSingle<T> extends Maybe<T> implements HasUpstreamSin
             this.downstream = maybeObserver;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.upstream.dispose();
             this.upstream = DisposableHelper.DISPOSED;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.upstream.isDisposed();
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -53,13 +51,13 @@ public final class MaybeFromSingle<T> extends Maybe<T> implements HasUpstreamSin
             }
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onSuccess(T t) {
             this.upstream = DisposableHelper.DISPOSED;
             this.downstream.onSuccess(t);
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onError(Throwable th) {
             this.upstream = DisposableHelper.DISPOSED;
             this.downstream.onError(th);

@@ -31,19 +31,16 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: NavigationRail.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 final class DefaultNavigationRailOverride$NavigationRail$1 implements Function2<Composer, Integer, Unit> {
-    final /* synthetic */ NavigationRailOverrideScope $this_NavigationRail;
+    final NavigationRailOverrideScope $this_NavigationRail;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public DefaultNavigationRailOverride$NavigationRail$1(NavigationRailOverrideScope navigationRailOverrideScope) {
+    DefaultNavigationRailOverride$NavigationRail$1(NavigationRailOverrideScope navigationRailOverrideScope) {
         this.$this_NavigationRail = navigationRailOverrideScope;
     }
 
-    @Override // kotlin.jvm.functions.Function2
-    public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    @Override
+    public Unit invoke(Composer composer, Integer num) {
         invoke(composer, num.intValue());
         return Unit.INSTANCE;
     }
@@ -62,8 +59,8 @@ final class DefaultNavigationRailOverride$NavigationRail$1 implements Function2<
         ComposerKt.sourceInformationMarkerStart(composer, 388093672, "CC(remember):NavigationRail.kt#9igjgp");
         Object rememberedValue = composer.rememberedValue();
         if (rememberedValue == Composer.Companion.getEmpty()) {
-            rememberedValue = new Function1() { // from class: androidx.compose.material3.DefaultNavigationRailOverride$NavigationRail$1$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function1
+            rememberedValue = new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return DefaultNavigationRailOverride$NavigationRail$1.invoke$lambda$1$lambda$0((SemanticsPropertyReceiver) obj);
                 }
@@ -128,8 +125,7 @@ final class DefaultNavigationRailOverride$NavigationRail$1 implements Function2<
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invoke$lambda$1$lambda$0(SemanticsPropertyReceiver semanticsPropertyReceiver) {
+    static final Unit invoke$lambda$1$lambda$0(SemanticsPropertyReceiver semanticsPropertyReceiver) {
         SemanticsPropertiesKt.setTraversalGroup(semanticsPropertyReceiver, true);
         return Unit.INSTANCE;
     }

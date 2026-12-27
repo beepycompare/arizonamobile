@@ -6,7 +6,6 @@ import androidx.compose.foundation.text.KeyboardOptions;
 import androidx.compose.runtime.MutableState;
 import androidx.compose.runtime.SnapshotStateKt;
 import androidx.compose.runtime.SnapshotStateKt__SnapshotStateKt;
-import androidx.compose.ui.geometry.Rect;
 import androidx.compose.ui.layout.LayoutCoordinates;
 import androidx.compose.ui.text.TextLayoutResult;
 import androidx.compose.ui.text.TextStyle;
@@ -19,9 +18,7 @@ import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function2;
-/* compiled from: TextLayoutState.kt */
 @Metadata(d1 = {"\u0000\u0084\u0001\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0018\u0002\n\u0002\b\u000f\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u000b\b\u0001\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J.\u00102\u001a\u00020\u000b2\u0006\u00103\u001a\u0002042\u0006\u00105\u001a\u0002062\u0006\u00107\u001a\u0002082\u0006\u00109\u001a\u0002082\u0006\u0010:\u001a\u00020;J-\u0010<\u001a\u00020\n2\u0006\u0010=\u001a\u00020\b2\u0006\u0010>\u001a\u00020?2\u0006\u0010@\u001a\u00020A2\u0006\u0010B\u001a\u00020C¢\u0006\u0004\bD\u0010EJ\u001f\u0010F\u001a\u00020G2\u0006\u0010H\u001a\u00020I2\b\b\u0002\u0010J\u001a\u000208¢\u0006\u0004\bK\u0010LJ\u0015\u0010M\u001a\u0002082\u0006\u0010N\u001a\u00020I¢\u0006\u0004\bO\u0010PJ\u0017\u0010Q\u001a\u00020I2\u0006\u0010N\u001a\u00020IH\u0000¢\u0006\u0004\bR\u0010SR\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R;\u0010\u0006\u001a#\u0012\u0004\u0012\u00020\b\u0012\f\u0012\n\u0012\u0006\u0012\u0004\u0018\u00010\n0\t\u0012\u0004\u0012\u00020\u000b\u0018\u00010\u0007¢\u0006\u0002\b\fX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\r\u0010\u000e\"\u0004\b\u000f\u0010\u0010R\u001d\u0010\u0011\u001a\u0004\u0018\u00010\n8FX\u0086\u0084\u0002¢\u0006\f\n\u0004\b\u0014\u0010\u0015\u001a\u0004\b\u0012\u0010\u0013R/\u0010\u0018\u001a\u0004\u0018\u00010\u00172\b\u0010\u0016\u001a\u0004\u0018\u00010\u00178F@FX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\b\u001d\u0010\u001e\u001a\u0004\b\u0019\u0010\u001a\"\u0004\b\u001b\u0010\u001cR/\u0010\u001f\u001a\u0004\u0018\u00010\u00172\b\u0010\u0016\u001a\u0004\u0018\u00010\u00178F@FX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\b\"\u0010\u001e\u001a\u0004\b \u0010\u001a\"\u0004\b!\u0010\u001cR/\u0010#\u001a\u0004\u0018\u00010\u00172\b\u0010\u0016\u001a\u0004\u0018\u00010\u00178F@FX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\b&\u0010\u001e\u001a\u0004\b$\u0010\u001a\"\u0004\b%\u0010\u001cR+\u0010(\u001a\u00020'2\u0006\u0010\u0016\u001a\u00020'8F@FX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\b-\u0010\u001e\u001a\u0004\b)\u0010*\"\u0004\b+\u0010,R\u0011\u0010.\u001a\u00020/¢\u0006\b\n\u0000\u001a\u0004\b0\u00101¨\u0006T"}, d2 = {"Landroidx/compose/foundation/text/input/internal/TextLayoutState;", "", "<init>", "()V", "layoutCache", "Landroidx/compose/foundation/text/input/internal/TextFieldLayoutStateCache;", "onTextLayout", "Lkotlin/Function2;", "Landroidx/compose/ui/unit/Density;", "Lkotlin/Function0;", "Landroidx/compose/ui/text/TextLayoutResult;", "", "Lkotlin/ExtensionFunctionType;", "getOnTextLayout", "()Lkotlin/jvm/functions/Function2;", "setOnTextLayout", "(Lkotlin/jvm/functions/Function2;)V", "layoutResult", "getLayoutResult", "()Landroidx/compose/ui/text/TextLayoutResult;", "layoutResult$delegate", "Landroidx/compose/foundation/text/input/internal/TextFieldLayoutStateCache;", "<set-?>", "Landroidx/compose/ui/layout/LayoutCoordinates;", "textLayoutNodeCoordinates", "getTextLayoutNodeCoordinates", "()Landroidx/compose/ui/layout/LayoutCoordinates;", "setTextLayoutNodeCoordinates", "(Landroidx/compose/ui/layout/LayoutCoordinates;)V", "textLayoutNodeCoordinates$delegate", "Landroidx/compose/runtime/MutableState;", "coreNodeCoordinates", "getCoreNodeCoordinates", "setCoreNodeCoordinates", "coreNodeCoordinates$delegate", "decoratorNodeCoordinates", "getDecoratorNodeCoordinates", "setDecoratorNodeCoordinates", "decoratorNodeCoordinates$delegate", "Landroidx/compose/ui/unit/Dp;", "minHeightForSingleLineField", "getMinHeightForSingleLineField-D9Ej5fM", "()F", "setMinHeightForSingleLineField-0680j_4", "(F)V", "minHeightForSingleLineField$delegate", "bringIntoViewRequester", "Landroidx/compose/foundation/relocation/BringIntoViewRequester;", "getBringIntoViewRequester", "()Landroidx/compose/foundation/relocation/BringIntoViewRequester;", "updateNonMeasureInputs", "textFieldState", "Landroidx/compose/foundation/text/input/internal/TransformedTextFieldState;", "textStyle", "Landroidx/compose/ui/text/TextStyle;", "singleLine", "", "softWrap", "keyboardOptions", "Landroidx/compose/foundation/text/KeyboardOptions;", "layoutWithNewMeasureInputs", "density", "layoutDirection", "Landroidx/compose/ui/unit/LayoutDirection;", "fontFamilyResolver", "Landroidx/compose/ui/text/font/FontFamily$Resolver;", "constraints", "Landroidx/compose/ui/unit/Constraints;", "layoutWithNewMeasureInputs--hBUhpc", "(Landroidx/compose/ui/unit/Density;Landroidx/compose/ui/unit/LayoutDirection;Landroidx/compose/ui/text/font/FontFamily$Resolver;J)Landroidx/compose/ui/text/TextLayoutResult;", "getOffsetForPosition", "", "position", "Landroidx/compose/ui/geometry/Offset;", "coerceInVisibleBounds", "getOffsetForPosition-3MmeM6k", "(JZ)I", "isPositionOnText", TypedValues.CycleType.S_WAVE_OFFSET, "isPositionOnText-k-4lQ0M", "(J)Z", "coercedInVisibleBoundsOfInputText", "coercedInVisibleBoundsOfInputText-MK-Hz9U$foundation", "(J)J", "foundation"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class TextLayoutState {
     public static final int $stable = 8;
     private final BringIntoViewRequester bringIntoViewRequester;
@@ -82,12 +79,10 @@ public final class TextLayoutState {
         this.decoratorNodeCoordinates$delegate.setValue(layoutCoordinates);
     }
 
-    /* renamed from: getMinHeightForSingleLineField-D9Ej5fM  reason: not valid java name */
     public final float m1880getMinHeightForSingleLineFieldD9Ej5fM() {
         return ((Dp) this.minHeightForSingleLineField$delegate.getValue()).m8174unboximpl();
     }
 
-    /* renamed from: setMinHeightForSingleLineField-0680j_4  reason: not valid java name */
     public final void m1884setMinHeightForSingleLineField0680j_4(float f) {
         this.minHeightForSingleLineField$delegate.setValue(Dp.m8158boximpl(f));
     }
@@ -100,13 +95,12 @@ public final class TextLayoutState {
         this.layoutCache.updateNonMeasureInputs(transformedTextFieldState, textStyle, z, z2, keyboardOptions);
     }
 
-    /* renamed from: layoutWithNewMeasureInputs--hBUhpc  reason: not valid java name */
     public final TextLayoutResult m1883layoutWithNewMeasureInputshBUhpc(Density density, LayoutDirection layoutDirection, FontFamily.Resolver resolver, long j) {
         TextLayoutResult m1872layoutWithNewMeasureInputshBUhpc = this.layoutCache.m1872layoutWithNewMeasureInputshBUhpc(density, layoutDirection, resolver, j);
         Function2<? super Density, ? super Function0<TextLayoutResult>, Unit> function2 = this.onTextLayout;
         if (function2 != null) {
-            function2.invoke(density, new Function0() { // from class: androidx.compose.foundation.text.input.internal.TextLayoutState$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function0
+            function2.invoke(density, new Function0() {
+                @Override
                 public final Object invoke() {
                     TextLayoutResult layoutWithNewMeasureInputs__hBUhpc$lambda$0$0;
                     layoutWithNewMeasureInputs__hBUhpc$lambda$0$0 = TextLayoutState.layoutWithNewMeasureInputs__hBUhpc$lambda$0$0(TextLayoutState.this);
@@ -117,20 +111,17 @@ public final class TextLayoutState {
         return m1872layoutWithNewMeasureInputshBUhpc;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final TextLayoutResult layoutWithNewMeasureInputs__hBUhpc$lambda$0$0(TextLayoutState textLayoutState) {
         return textLayoutState.layoutCache.getValue();
     }
 
-    /* renamed from: getOffsetForPosition-3MmeM6k$default  reason: not valid java name */
-    public static /* synthetic */ int m1878getOffsetForPosition3MmeM6k$default(TextLayoutState textLayoutState, long j, boolean z, int i, Object obj) {
+    public static int m1878getOffsetForPosition3MmeM6k$default(TextLayoutState textLayoutState, long j, boolean z, int i, Object obj) {
         if ((i & 2) != 0) {
             z = true;
         }
         return textLayoutState.m1881getOffsetForPosition3MmeM6k(j, z);
     }
 
-    /* renamed from: getOffsetForPosition-3MmeM6k  reason: not valid java name */
     public final int m1881getOffsetForPosition3MmeM6k(long j, boolean z) {
         TextLayoutResult layoutResult = getLayoutResult();
         if (layoutResult == null) {
@@ -142,7 +133,6 @@ public final class TextLayoutState {
         return layoutResult.m7578getOffsetForPositionk4lQ0M(TextLayoutStateKt.m1886fromDecorationToTextLayoutUv8p0NA(this, j));
     }
 
-    /* renamed from: isPositionOnText-k-4lQ0M  reason: not valid java name */
     public final boolean m1882isPositionOnTextk4lQ0M(long j) {
         TextLayoutResult layoutResult = getLayoutResult();
         if (layoutResult == null) {
@@ -154,28 +144,36 @@ public final class TextLayoutState {
         return Float.intBitsToFloat(i) >= layoutResult.getLineLeft(lineForVerticalPosition) && Float.intBitsToFloat(i) <= layoutResult.getLineRight(lineForVerticalPosition);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x0020, code lost:
-        if (r1 == null) goto L13;
-     */
-    /* renamed from: coercedInVisibleBoundsOfInputText-MK-Hz9U$foundation  reason: not valid java name */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final long m1879coercedInVisibleBoundsOfInputTextMKHz9U$foundation(long j) {
-        Rect zero;
-        LayoutCoordinates textLayoutNodeCoordinates = getTextLayoutNodeCoordinates();
-        if (textLayoutNodeCoordinates != null) {
-            if (textLayoutNodeCoordinates.isAttached()) {
-                LayoutCoordinates decoratorNodeCoordinates = getDecoratorNodeCoordinates();
-                zero = null;
-                if (decoratorNodeCoordinates != null) {
-                    zero = LayoutCoordinates.localBoundingBoxOf$default(decoratorNodeCoordinates, textLayoutNodeCoordinates, false, 2, null);
-                }
-            } else {
-                zero = Rect.Companion.getZero();
-            }
-        }
-        zero = Rect.Companion.getZero();
-        return TextLayoutStateKt.m1885coerceIn3MmeM6k(j, zero);
+    public final long m1879coercedInVisibleBoundsOfInputTextMKHz9U$foundation(long r5) {
+        /*
+            r4 = this;
+            androidx.compose.ui.layout.LayoutCoordinates r0 = r4.getTextLayoutNodeCoordinates()
+            if (r0 == 0) goto L22
+            boolean r1 = r0.isAttached()
+            if (r1 == 0) goto L1a
+            androidx.compose.ui.layout.LayoutCoordinates r4 = r4.getDecoratorNodeCoordinates()
+            r1 = 0
+            if (r4 == 0) goto L20
+            r2 = 0
+            r3 = 2
+            androidx.compose.ui.geometry.Rect r1 = androidx.compose.ui.layout.LayoutCoordinates.localBoundingBoxOf$default(r4, r0, r2, r3, r1)
+            goto L20
+        L1a:
+            androidx.compose.ui.geometry.Rect$Companion r4 = androidx.compose.ui.geometry.Rect.Companion
+            androidx.compose.ui.geometry.Rect r1 = r4.getZero()
+        L20:
+            if (r1 != 0) goto L28
+        L22:
+            androidx.compose.ui.geometry.Rect$Companion r4 = androidx.compose.ui.geometry.Rect.Companion
+            androidx.compose.ui.geometry.Rect r1 = r4.getZero()
+        L28:
+            long r4 = androidx.compose.foundation.text.input.internal.TextLayoutStateKt.m1885coerceIn3MmeM6k(r5, r1)
+            return r4
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.foundation.text.input.internal.TextLayoutState.m1879coercedInVisibleBoundsOfInputTextMKHz9U$foundation(long):long");
     }
 }

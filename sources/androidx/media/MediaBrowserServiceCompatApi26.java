@@ -11,12 +11,10 @@ import androidx.media.MediaBrowserServiceCompatApi23;
 import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.List;
-/* loaded from: classes2.dex */
 class MediaBrowserServiceCompatApi26 {
     private static final String TAG = "MBSCompatApi26";
     static Field sResultFlags;
 
-    /* loaded from: classes2.dex */
     public interface ServiceCompatProxy extends MediaBrowserServiceCompatApi23.ServiceCompatProxy {
         void onLoadChildren(String str, ResultWrapper resultWrapper, Bundle bundle);
     }
@@ -43,7 +41,6 @@ class MediaBrowserServiceCompatApi26 {
         return ((MediaBrowserService) obj).getBrowserRootHints();
     }
 
-    /* loaded from: classes2.dex */
     static class ResultWrapper {
         MediaBrowserService.Result mResultObj;
 
@@ -78,13 +75,12 @@ class MediaBrowserServiceCompatApi26 {
         }
     }
 
-    /* loaded from: classes2.dex */
     static class MediaBrowserServiceAdaptor extends MediaBrowserServiceCompatApi23.MediaBrowserServiceAdaptor {
         MediaBrowserServiceAdaptor(Context context, ServiceCompatProxy serviceCompatProxy) {
             super(context, serviceCompatProxy);
         }
 
-        @Override // android.service.media.MediaBrowserService
+        @Override
         public void onLoadChildren(String str, MediaBrowserService.Result<List<MediaBrowser.MediaItem>> result, Bundle bundle) {
             MediaSessionCompat.ensureClassLoader(bundle);
             ((ServiceCompatProxy) this.mServiceProxy).onLoadChildren(str, new ResultWrapper(result), bundle);

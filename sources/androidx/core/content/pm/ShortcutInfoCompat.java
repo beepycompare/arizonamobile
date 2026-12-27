@@ -27,7 +27,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-/* loaded from: classes2.dex */
 public class ShortcutInfoCompat {
     private static final String EXTRA_LOCUS_ID = "extraLocusId";
     private static final String EXTRA_LONG_LIVED = "extraLongLived";
@@ -65,7 +64,6 @@ public class ShortcutInfoCompat {
     UserHandle mUser;
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes2.dex */
     public @interface Surface {
     }
 
@@ -143,8 +141,7 @@ public class ShortcutInfoCompat {
         return this.mExtras;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Intent addToIntent(Intent intent) {
+    Intent addToIntent(Intent intent) {
         Intent[] intentArr = this.mIntents;
         intent.putExtra("android.intent.extra.shortcut.INTENT", intentArr[intentArr.length - 1]).putExtra("android.intent.extra.shortcut.NAME", this.mLabel.toString());
         if (this.mIcon != null) {
@@ -243,8 +240,7 @@ public class ShortcutInfoCompat {
         return persistableBundle.getBoolean(EXTRA_LONG_LIVED);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static List<ShortcutInfoCompat> fromShortcuts(Context context, List<ShortcutInfo> list) {
+    static List<ShortcutInfoCompat> fromShortcuts(Context context, List<ShortcutInfo> list) {
         ArrayList arrayList = new ArrayList(list.size());
         for (ShortcutInfo shortcutInfo : list) {
             arrayList.add(new Builder(context, shortcutInfo).build());
@@ -322,7 +318,6 @@ public class ShortcutInfoCompat {
         return new LocusIdCompat(string);
     }
 
-    /* loaded from: classes2.dex */
     public static class Builder {
         private Map<String, Map<String, List<String>>> mCapabilityBindingParams;
         private Set<String> mCapabilityBindings;
@@ -575,7 +570,6 @@ public class ShortcutInfoCompat {
         }
     }
 
-    /* loaded from: classes2.dex */
     private static class Api33Impl {
         private Api33Impl() {
         }

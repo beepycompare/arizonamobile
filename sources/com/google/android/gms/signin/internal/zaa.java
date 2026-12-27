@@ -7,8 +7,6 @@ import com.google.android.gms.common.api.Result;
 import com.google.android.gms.common.api.Status;
 import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class zaa extends AbstractSafeParcelable implements Result {
     public static final Parcelable.Creator<zaa> CREATOR = new zab();
     final int zaa;
@@ -19,12 +17,12 @@ public final class zaa extends AbstractSafeParcelable implements Result {
         this(2, 0, null);
     }
 
-    @Override // com.google.android.gms.common.api.Result
+    @Override
     public final Status getStatus() {
         return this.zab == 0 ? Status.RESULT_SUCCESS : Status.RESULT_CANCELED;
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public final void writeToParcel(Parcel parcel, int i) {
         int i2 = this.zaa;
         int beginObjectHeader = SafeParcelWriter.beginObjectHeader(parcel);
@@ -34,8 +32,7 @@ public final class zaa extends AbstractSafeParcelable implements Result {
         SafeParcelWriter.finishObjectHeader(parcel, beginObjectHeader);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zaa(int i, int i2, Intent intent) {
+    zaa(int i, int i2, Intent intent) {
         this.zaa = i;
         this.zab = i2;
         this.zac = intent;

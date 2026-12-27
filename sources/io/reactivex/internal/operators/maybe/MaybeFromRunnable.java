@@ -7,7 +7,6 @@ import io.reactivex.disposables.Disposables;
 import io.reactivex.exceptions.Exceptions;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.Callable;
-/* loaded from: classes5.dex */
 public final class MaybeFromRunnable<T> extends Maybe<T> implements Callable<T> {
     final Runnable runnable;
 
@@ -15,7 +14,7 @@ public final class MaybeFromRunnable<T> extends Maybe<T> implements Callable<T> 
         this.runnable = runnable;
     }
 
-    @Override // io.reactivex.Maybe
+    @Override
     protected void subscribeActual(MaybeObserver<? super T> maybeObserver) {
         Disposable empty = Disposables.empty();
         maybeObserver.onSubscribe(empty);
@@ -38,7 +37,7 @@ public final class MaybeFromRunnable<T> extends Maybe<T> implements Callable<T> 
         }
     }
 
-    @Override // java.util.concurrent.Callable
+    @Override
     public T call() throws Exception {
         this.runnable.run();
         return null;

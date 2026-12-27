@@ -6,13 +6,11 @@ import com.google.common.base.Preconditions;
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
-/* loaded from: classes2.dex */
 public final class ResolvingDataSource implements DataSource {
     private final Resolver resolver;
     private final DataSource upstreamDataSource;
     private boolean upstreamOpened;
 
-    /* loaded from: classes2.dex */
     public interface Resolver {
         DataSpec resolveDataSpec(DataSpec dataSpec) throws IOException;
 
@@ -21,7 +19,6 @@ public final class ResolvingDataSource implements DataSource {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static final class Factory implements DataSource.Factory {
         private final Resolver resolver;
         private final DataSource.Factory upstreamFactory;
@@ -31,7 +28,7 @@ public final class ResolvingDataSource implements DataSource {
             this.resolver = resolver;
         }
 
-        @Override // androidx.media3.datasource.DataSource.Factory
+        @Override
         public ResolvingDataSource createDataSource() {
             return new ResolvingDataSource(this.upstreamFactory.createDataSource(), this.resolver);
         }
@@ -42,25 +39,25 @@ public final class ResolvingDataSource implements DataSource {
         this.resolver = resolver;
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public void addTransferListener(TransferListener transferListener) {
         Preconditions.checkNotNull(transferListener);
         this.upstreamDataSource.addTransferListener(transferListener);
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public long open(DataSpec dataSpec) throws IOException {
         DataSpec resolveDataSpec = this.resolver.resolveDataSpec(dataSpec);
         this.upstreamOpened = true;
         return this.upstreamDataSource.open(resolveDataSpec);
     }
 
-    @Override // androidx.media3.common.DataReader
+    @Override
     public int read(byte[] bArr, int i, int i2) throws IOException {
         return this.upstreamDataSource.read(bArr, i, i2);
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public Uri getUri() {
         Uri uri = this.upstreamDataSource.getUri();
         if (uri == null) {
@@ -69,12 +66,12 @@ public final class ResolvingDataSource implements DataSource {
         return this.resolver.resolveReportedUri(uri);
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public Map<String, List<String>> getResponseHeaders() {
         return this.upstreamDataSource.getResponseHeaders();
     }
 
-    @Override // androidx.media3.datasource.DataSource
+    @Override
     public void close() throws IOException {
         if (this.upstreamOpened) {
             this.upstreamOpened = false;

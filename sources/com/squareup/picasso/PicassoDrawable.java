@@ -13,9 +13,7 @@ import android.graphics.drawable.Drawable;
 import android.os.SystemClock;
 import android.widget.ImageView;
 import com.squareup.picasso.Picasso;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes2.dex */
-public final class PicassoDrawable extends BitmapDrawable {
+final class PicassoDrawable extends BitmapDrawable {
     private static final Paint DEBUG_PAINT = new Paint();
     private static final float FADE_DURATION = 200.0f;
     int alpha;
@@ -26,8 +24,7 @@ public final class PicassoDrawable extends BitmapDrawable {
     Drawable placeholder;
     long startTimeMillis;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void setBitmap(ImageView imageView, Context context, Bitmap bitmap, Picasso.LoadedFrom loadedFrom, boolean z, boolean z2) {
+    static void setBitmap(ImageView imageView, Context context, Bitmap bitmap, Picasso.LoadedFrom loadedFrom, boolean z, boolean z2) {
         Drawable drawable = imageView.getDrawable();
         if (drawable instanceof Animatable) {
             ((Animatable) drawable).stop();
@@ -35,8 +32,7 @@ public final class PicassoDrawable extends BitmapDrawable {
         imageView.setImageDrawable(new PicassoDrawable(context, bitmap, drawable, loadedFrom, z, z2));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void setPlaceholder(ImageView imageView, Drawable drawable) {
+    static void setPlaceholder(ImageView imageView, Drawable drawable) {
         imageView.setImageDrawable(drawable);
         if (imageView.getDrawable() instanceof Animatable) {
             ((Animatable) imageView.getDrawable()).start();
@@ -57,7 +53,7 @@ public final class PicassoDrawable extends BitmapDrawable {
         this.startTimeMillis = SystemClock.uptimeMillis();
     }
 
-    @Override // android.graphics.drawable.BitmapDrawable, android.graphics.drawable.Drawable
+    @Override
     public void draw(Canvas canvas) {
         if (!this.animating) {
             super.draw(canvas);
@@ -82,7 +78,7 @@ public final class PicassoDrawable extends BitmapDrawable {
         }
     }
 
-    @Override // android.graphics.drawable.BitmapDrawable, android.graphics.drawable.Drawable
+    @Override
     public void setAlpha(int i) {
         this.alpha = i;
         Drawable drawable = this.placeholder;
@@ -92,7 +88,7 @@ public final class PicassoDrawable extends BitmapDrawable {
         super.setAlpha(i);
     }
 
-    @Override // android.graphics.drawable.BitmapDrawable, android.graphics.drawable.Drawable
+    @Override
     public void setColorFilter(ColorFilter colorFilter) {
         Drawable drawable = this.placeholder;
         if (drawable != null) {
@@ -101,7 +97,7 @@ public final class PicassoDrawable extends BitmapDrawable {
         super.setColorFilter(colorFilter);
     }
 
-    @Override // android.graphics.drawable.BitmapDrawable, android.graphics.drawable.Drawable
+    @Override
     protected void onBoundsChange(Rect rect) {
         Drawable drawable = this.placeholder;
         if (drawable != null) {

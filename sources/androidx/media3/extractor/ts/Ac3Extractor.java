@@ -12,11 +12,10 @@ import androidx.media3.extractor.PositionHolder;
 import androidx.media3.extractor.SeekMap;
 import androidx.media3.extractor.ts.TsPayloadReader;
 import java.io.IOException;
-/* loaded from: classes3.dex */
 public final class Ac3Extractor implements Extractor {
     private static final int AC3_SYNC_WORD = 2935;
-    public static final ExtractorsFactory FACTORY = new ExtractorsFactory() { // from class: androidx.media3.extractor.ts.Ac3Extractor$$ExternalSyntheticLambda0
-        @Override // androidx.media3.extractor.ExtractorsFactory
+    public static final ExtractorsFactory FACTORY = new ExtractorsFactory() {
+        @Override
         public final Extractor[] createExtractors() {
             return Ac3Extractor.lambda$static$0();
         }
@@ -27,16 +26,15 @@ public final class Ac3Extractor implements Extractor {
     private final ParsableByteArray sampleData = new ParsableByteArray((int) MAX_SYNC_FRAME_SIZE);
     private boolean startedPacket;
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public void release() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ Extractor[] lambda$static$0() {
+    static Extractor[] lambda$static$0() {
         return new Extractor[]{new Ac3Extractor()};
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public boolean sniff(ExtractorInput extractorInput) throws IOException {
         ParsableByteArray parsableByteArray = new ParsableByteArray(10);
         int i = 0;
@@ -80,20 +78,20 @@ public final class Ac3Extractor implements Extractor {
         }
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public void init(ExtractorOutput extractorOutput) {
         this.reader.createTracks(extractorOutput, new TsPayloadReader.TrackIdGenerator(0, 1));
         extractorOutput.endTracks();
         extractorOutput.seekMap(new SeekMap.Unseekable(C.TIME_UNSET));
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public void seek(long j, long j2) {
         this.startedPacket = false;
         this.reader.seek();
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public int read(ExtractorInput extractorInput, PositionHolder positionHolder) throws IOException {
         int read = extractorInput.read(this.sampleData.getData(), 0, MAX_SYNC_FRAME_SIZE);
         if (read == -1) {

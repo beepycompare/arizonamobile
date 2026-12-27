@@ -12,7 +12,6 @@ import io.reactivex.internal.observers.BasicIntQueueDisposable;
 import io.reactivex.internal.queue.SpscLinkedArrayQueue;
 import io.reactivex.internal.schedulers.TrampolineScheduler;
 import io.reactivex.plugins.RxJavaPlugins;
-/* loaded from: classes5.dex */
 public final class ObservableObserveOn<T> extends AbstractObservableWithUpstream<T, T> {
     final int bufferSize;
     final boolean delayError;
@@ -25,7 +24,7 @@ public final class ObservableObserveOn<T> extends AbstractObservableWithUpstream
         this.bufferSize = i;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     protected void subscribeActual(Observer<? super T> observer) {
         Scheduler scheduler = this.scheduler;
         if (scheduler instanceof TrampolineScheduler) {
@@ -35,7 +34,6 @@ public final class ObservableObserveOn<T> extends AbstractObservableWithUpstream
         this.source.subscribe(new ObserveOnObserver(observer, scheduler.createWorker(), this.delayError, this.bufferSize));
     }
 
-    /* loaded from: classes5.dex */
     static final class ObserveOnObserver<T> extends BasicIntQueueDisposable<T> implements Observer<T>, Runnable {
         private static final long serialVersionUID = 6576896619930983584L;
         final int bufferSize;
@@ -57,7 +55,7 @@ public final class ObservableObserveOn<T> extends AbstractObservableWithUpstream
             this.bufferSize = i;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -83,7 +81,7 @@ public final class ObservableObserveOn<T> extends AbstractObservableWithUpstream
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             if (this.done) {
                 return;
@@ -94,7 +92,7 @@ public final class ObservableObserveOn<T> extends AbstractObservableWithUpstream
             schedule();
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             if (this.done) {
                 RxJavaPlugins.onError(th);
@@ -105,7 +103,7 @@ public final class ObservableObserveOn<T> extends AbstractObservableWithUpstream
             schedule();
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;
@@ -114,7 +112,7 @@ public final class ObservableObserveOn<T> extends AbstractObservableWithUpstream
             schedule();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             if (this.disposed) {
                 return;
@@ -128,7 +126,7 @@ public final class ObservableObserveOn<T> extends AbstractObservableWithUpstream
             this.queue.clear();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.disposed;
         }
@@ -204,7 +202,7 @@ public final class ObservableObserveOn<T> extends AbstractObservableWithUpstream
             }
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             if (this.outputFused) {
                 drainFused();
@@ -250,7 +248,7 @@ public final class ObservableObserveOn<T> extends AbstractObservableWithUpstream
             }
         }
 
-        @Override // io.reactivex.internal.fuseable.QueueFuseable
+        @Override
         public int requestFusion(int i) {
             if ((i & 2) != 0) {
                 this.outputFused = true;
@@ -259,17 +257,17 @@ public final class ObservableObserveOn<T> extends AbstractObservableWithUpstream
             return 0;
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public T poll() throws Exception {
             return this.queue.poll();
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public void clear() {
             this.queue.clear();
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public boolean isEmpty() {
             return this.queue.isEmpty();
         }

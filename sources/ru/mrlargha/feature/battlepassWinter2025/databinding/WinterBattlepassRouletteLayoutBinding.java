@@ -11,7 +11,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.utils.ui.GradientText.ArizonaGradientTextView;
 import ru.mrlargha.feature.battlepassWinter2025.R;
-/* loaded from: classes6.dex */
 public final class WinterBattlepassRouletteLayoutBinding implements ViewBinding {
     public final LinearLayout battlepass2025WinterRoulettePremButton;
     public final TextView battlepass2025WinterRoulettePremCount;
@@ -41,7 +40,7 @@ public final class WinterBattlepassRouletteLayoutBinding implements ViewBinding 
         this.winterBattlepassTasksLayoutContainer = constraintLayout2;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

@@ -14,8 +14,6 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 import java.util.concurrent.Executor;
 import javax.annotation.Nullable;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zztt {
     private final ConcurrentMap zza = new ConcurrentHashMap();
     private final Executor zzb;
@@ -24,8 +22,7 @@ public final class zztt {
     private final Map zze;
     private final zzvc zzf;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zztt(Executor executor, zzru zzruVar, zzvc zzvcVar, Map map, @Nullable zzvf zzvfVar) {
+    zztt(Executor executor, zzru zzruVar, zzvc zzvcVar, Map map, @Nullable zzvf zzvfVar) {
         this.zzb = (Executor) Preconditions.checkNotNull(executor);
         this.zzc = (zzru) Preconditions.checkNotNull(zzruVar);
         this.zzf = (zzvc) Preconditions.checkNotNull(zzvcVar);

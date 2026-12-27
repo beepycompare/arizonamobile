@@ -8,11 +8,10 @@ import java.util.List;
 import java.util.ListIterator;
 import java.util.RandomAccess;
 @Deprecated
-/* loaded from: classes2.dex */
 public class UnmodifiableLazyStringList extends AbstractList<String> implements LazyStringList, RandomAccess {
     private final LazyStringList list;
 
-    @Override // androidx.datastore.preferences.protobuf.LazyStringList
+    @Override
     public LazyStringList getUnmodifiableView() {
         return this;
     }
@@ -21,161 +20,161 @@ public class UnmodifiableLazyStringList extends AbstractList<String> implements 
         this.list = list;
     }
 
-    @Override // java.util.AbstractList, java.util.List
+    @Override
     public String get(int index) {
         return (String) this.list.get(index);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.LazyStringList
+    @Override
     public Object getRaw(int index) {
         return this.list.getRaw(index);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override
     public int size() {
         return this.list.size();
     }
 
-    @Override // androidx.datastore.preferences.protobuf.LazyStringList
+    @Override
     public ByteString getByteString(int index) {
         return this.list.getByteString(index);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.LazyStringList
+    @Override
     public void add(ByteString element) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // androidx.datastore.preferences.protobuf.LazyStringList
+    @Override
     public void set(int index, ByteString element) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // androidx.datastore.preferences.protobuf.LazyStringList
+    @Override
     public boolean addAllByteString(Collection<? extends ByteString> element) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // androidx.datastore.preferences.protobuf.LazyStringList
+    @Override
     public byte[] getByteArray(int index) {
         return this.list.getByteArray(index);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.LazyStringList
+    @Override
     public void add(byte[] element) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // androidx.datastore.preferences.protobuf.LazyStringList
+    @Override
     public void set(int index, byte[] element) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // androidx.datastore.preferences.protobuf.LazyStringList
+    @Override
     public boolean addAllByteArray(Collection<byte[]> element) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // java.util.AbstractList, java.util.List
+    @Override
     public ListIterator<String> listIterator(final int index) {
-        return new ListIterator<String>(index) { // from class: androidx.datastore.preferences.protobuf.UnmodifiableLazyStringList.1
+        return new ListIterator<String>(index) {
             ListIterator<String> iter;
-            final /* synthetic */ int val$index;
+            final int val$index;
 
             {
                 this.val$index = index;
                 this.iter = UnmodifiableLazyStringList.this.list.listIterator(index);
             }
 
-            @Override // java.util.ListIterator, java.util.Iterator
+            @Override
             public boolean hasNext() {
                 return this.iter.hasNext();
             }
 
-            @Override // java.util.ListIterator, java.util.Iterator
+            @Override
             public String next() {
                 return this.iter.next();
             }
 
-            @Override // java.util.ListIterator
+            @Override
             public boolean hasPrevious() {
                 return this.iter.hasPrevious();
             }
 
-            @Override // java.util.ListIterator
+            @Override
             public String previous() {
                 return this.iter.previous();
             }
 
-            @Override // java.util.ListIterator
+            @Override
             public int nextIndex() {
                 return this.iter.nextIndex();
             }
 
-            @Override // java.util.ListIterator
+            @Override
             public int previousIndex() {
                 return this.iter.previousIndex();
             }
 
-            @Override // java.util.ListIterator, java.util.Iterator
+            @Override
             public void remove() {
                 throw new UnsupportedOperationException();
             }
 
-            @Override // java.util.ListIterator
+            @Override
             public void set(String o) {
                 throw new UnsupportedOperationException();
             }
 
-            @Override // java.util.ListIterator
+            @Override
             public void add(String o) {
                 throw new UnsupportedOperationException();
             }
         };
     }
 
-    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
+    @Override
     public Iterator<String> iterator() {
-        return new Iterator<String>() { // from class: androidx.datastore.preferences.protobuf.UnmodifiableLazyStringList.2
+        return new Iterator<String>() {
             Iterator<String> iter;
 
             {
                 this.iter = UnmodifiableLazyStringList.this.list.iterator();
             }
 
-            @Override // java.util.Iterator
+            @Override
             public boolean hasNext() {
                 return this.iter.hasNext();
             }
 
-            @Override // java.util.Iterator
+            @Override
             public String next() {
                 return this.iter.next();
             }
 
-            @Override // java.util.Iterator
+            @Override
             public void remove() {
                 throw new UnsupportedOperationException();
             }
         };
     }
 
-    @Override // androidx.datastore.preferences.protobuf.LazyStringList
+    @Override
     public List<?> getUnderlyingElements() {
         return this.list.getUnderlyingElements();
     }
 
-    @Override // androidx.datastore.preferences.protobuf.LazyStringList
+    @Override
     public void mergeFrom(LazyStringList other) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // androidx.datastore.preferences.protobuf.LazyStringList
+    @Override
     public List<byte[]> asByteArrayList() {
         return Collections.unmodifiableList(this.list.asByteArrayList());
     }
 
-    @Override // androidx.datastore.preferences.protobuf.ProtocolStringList
+    @Override
     public List<ByteString> asByteStringList() {
         return Collections.unmodifiableList(this.list.asByteStringList());
     }

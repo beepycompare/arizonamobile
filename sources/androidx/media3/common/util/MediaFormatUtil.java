@@ -11,7 +11,6 @@ import com.google.firebase.analytics.FirebaseAnalytics;
 import java.nio.ByteBuffer;
 import java.util.List;
 import java.util.Objects;
-/* loaded from: classes3.dex */
 public final class MediaFormatUtil {
     public static final String KEY_MAX_BIT_RATE = "max-bitrate";
     public static final String KEY_PCM_ENCODING_EXTENDED = "exo-pcm-encoding-int";
@@ -226,10 +225,10 @@ public final class MediaFormatUtil {
         mediaFormat.setFloat(KEY_PIXEL_WIDTH_HEIGHT_RATIO_FLOAT, f);
         int i2 = 1073741824;
         if (f < 1.0f) {
-            i2 = (int) (f * 1.07374182E9f);
+            i2 = (int) (f * 1.0737418E9f);
             i = 1073741824;
         } else if (f > 1.0f) {
-            i = (int) (1.07374182E9f / f);
+            i = (int) (1.0737418E9f / f);
         } else {
             i2 = 1;
             i = 1;

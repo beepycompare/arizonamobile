@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ru.mrlargha.commonui.utils.ui.CustomCardView android:layout_gravity="center" android:id="@+id/poster_card" android:layout_width="@dimen/_502sdp" android:layout_height="@dimen/_278sdp" app:backgroundMainColor="@color/rewards_poster_placeholder" app:corners="@dimen/_4sdp">
+        <ImageView android:id="@+id/poster_bg" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" android:importantForAccessibility="no"/>
+        <LinearLayout android:layout_gravity="end|center_vertical" android:orientation="vertical" android:id="@+id/poster_content" android:layout_width="@dimen/_184sdp" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/_9sdp" android:layout_marginEnd="@dimen/_26sdp">
+            <TextView android:textSize="@dimen/_24sdp" android:textColor="@color/white" android:id="@+id/poster_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:includeFontPadding="false" android:fontFamily="@font/heading_now_66_bold"/>
+            <TextView android:textSize="@dimen/_7sdp" android:textColor="@color/white" android:ellipsize="end" android:id="@+id/poster_description" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_8sdp" android:maxLines="14" android:includeFontPadding="false" android:fontFamily="@font/heading_now_64_regular"/>
+            <FrameLayout android:id="@+id/poster_button" android:layout_width="match_parent" android:layout_height="@dimen/_33sdp" android:layout_marginTop="@dimen/_16sdp">
+                <TextView android:textSize="@dimen/_8sdp" android:textColor="@color/black" android:ellipsize="end" android:layout_gravity="center" android:id="@+id/poster_button_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:includeFontPadding="false" android:textAllCaps="true" android:fontFamily="@font/heading_now_66_bold" android:paddingStart="@dimen/_8sdp" android:paddingEnd="@dimen/_8sdp"/>
+            </FrameLayout>
+        </LinearLayout>
+        <ImageView android:layout_gravity="end|top" android:id="@+id/poster_close" android:layout_width="@dimen/_33sdp" android:layout_height="@dimen/_33sdp" android:layout_marginTop="@dimen/_4sdp" android:src="@drawable/rewards_poster_ic_close" android:contentDescription="@string/rewards_sets_close" android:layout_marginEnd="@dimen/_8sdp"/>
+    </ru.mrlargha.commonui.utils.ui.CustomCardView>
+</FrameLayout>

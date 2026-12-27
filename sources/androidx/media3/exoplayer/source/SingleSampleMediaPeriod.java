@@ -25,9 +25,7 @@ import com.google.common.base.Preconditions;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes3.dex */
-public final class SingleSampleMediaPeriod implements MediaPeriod, Loader.Callback<SourceLoadable> {
+final class SingleSampleMediaPeriod implements MediaPeriod, Loader.Callback<SourceLoadable> {
     private static final int INITIAL_SAMPLE_SIZE = 1024;
     private static final String TAG = "SingleSampleMediaPeriod";
     private final DataSource.Factory dataSourceFactory;
@@ -45,25 +43,25 @@ public final class SingleSampleMediaPeriod implements MediaPeriod, Loader.Callba
     private final TransferListener transferListener;
     final boolean treatLoadErrorsAsEndOfStream;
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod
+    @Override
     public void discardBuffer(long j, boolean z) {
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod
+    @Override
     public long getAdjustedSeekPositionUs(long j, SeekParameters seekParameters) {
         return j;
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod
+    @Override
     public void maybeThrowPrepareError() {
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod
+    @Override
     public long readDiscontinuity() {
         return C.TIME_UNSET;
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod, androidx.media3.exoplayer.source.SequenceableLoader
+    @Override
     public void reevaluateBuffer(long j) {
     }
 
@@ -90,17 +88,17 @@ public final class SingleSampleMediaPeriod implements MediaPeriod, Loader.Callba
         this.loader.release();
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod
+    @Override
     public void prepare(MediaPeriod.Callback callback, long j) {
         callback.onPrepared(this);
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod
+    @Override
     public TrackGroupArray getTrackGroups() {
         return this.tracks;
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod
+    @Override
     public long selectTracks(ExoTrackSelection[] exoTrackSelectionArr, boolean[] zArr, SampleStream[] sampleStreamArr, boolean[] zArr2, long j) {
         for (int i = 0; i < exoTrackSelectionArr.length; i++) {
             SampleStream sampleStream = sampleStreamArr[i];
@@ -118,7 +116,7 @@ public final class SingleSampleMediaPeriod implements MediaPeriod, Loader.Callba
         return j;
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod, androidx.media3.exoplayer.source.SequenceableLoader
+    @Override
     public boolean continueLoading(LoadingInfo loadingInfo) {
         if (this.loadingFinished || this.loader.isLoading() || this.loader.hasFatalError()) {
             return false;
@@ -132,22 +130,22 @@ public final class SingleSampleMediaPeriod implements MediaPeriod, Loader.Callba
         return true;
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod, androidx.media3.exoplayer.source.SequenceableLoader
+    @Override
     public boolean isLoading() {
         return this.loader.isLoading();
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod, androidx.media3.exoplayer.source.SequenceableLoader
+    @Override
     public long getNextLoadPositionUs() {
         return (this.loadingFinished || this.loader.isLoading()) ? Long.MIN_VALUE : 0L;
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod, androidx.media3.exoplayer.source.SequenceableLoader
+    @Override
     public long getBufferedPositionUs() {
         return this.loadingFinished ? Long.MIN_VALUE : 0L;
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod
+    @Override
     public long seekToUs(long j) {
         for (int i = 0; i < this.sampleStreams.size(); i++) {
             this.sampleStreams.get(i).reset();
@@ -155,7 +153,7 @@ public final class SingleSampleMediaPeriod implements MediaPeriod, Loader.Callba
         return j;
     }
 
-    @Override // androidx.media3.exoplayer.upstream.Loader.Callback
+    @Override
     public void onLoadStarted(SourceLoadable sourceLoadable, long j, long j2, int i) {
         LoadEventInfo loadEventInfo;
         StatsDataSource statsDataSource = sourceLoadable.dataSource;
@@ -167,7 +165,7 @@ public final class SingleSampleMediaPeriod implements MediaPeriod, Loader.Callba
         this.eventDispatcher.loadStarted(loadEventInfo, 1, -1, this.format, 0, null, 0L, this.durationUs, i);
     }
 
-    @Override // androidx.media3.exoplayer.upstream.Loader.Callback
+    @Override
     public void onLoadCompleted(SourceLoadable sourceLoadable, long j, long j2) {
         this.sampleSize = (int) sourceLoadable.dataSource.getBytesRead();
         this.sampleData = (byte[]) Preconditions.checkNotNull(sourceLoadable.sampleData);
@@ -178,7 +176,7 @@ public final class SingleSampleMediaPeriod implements MediaPeriod, Loader.Callba
         this.eventDispatcher.loadCompleted(loadEventInfo, 1, -1, this.format, 0, null, 0L, this.durationUs);
     }
 
-    @Override // androidx.media3.exoplayer.upstream.Loader.Callback
+    @Override
     public void onLoadCanceled(SourceLoadable sourceLoadable, long j, long j2, boolean z) {
         StatsDataSource statsDataSource = sourceLoadable.dataSource;
         LoadEventInfo loadEventInfo = new LoadEventInfo(sourceLoadable.loadTaskId, sourceLoadable.dataSpec, statsDataSource.getLastOpenedUri(), statsDataSource.getLastResponseHeaders(), j, j2, statsDataSource.getBytesRead());
@@ -186,7 +184,7 @@ public final class SingleSampleMediaPeriod implements MediaPeriod, Loader.Callba
         this.eventDispatcher.loadCanceled(loadEventInfo, 1, -1, null, 0, null, 0L, this.durationUs);
     }
 
-    @Override // androidx.media3.exoplayer.upstream.Loader.Callback
+    @Override
     public Loader.LoadErrorAction onLoadError(SourceLoadable sourceLoadable, long j, long j2, IOException iOException, int i) {
         Loader.LoadErrorAction loadErrorAction;
         StatsDataSource statsDataSource = sourceLoadable.dataSource;
@@ -212,7 +210,6 @@ public final class SingleSampleMediaPeriod implements MediaPeriod, Loader.Callba
         return loadErrorAction2;
     }
 
-    /* loaded from: classes3.dex */
     private final class SampleStreamImpl implements SampleStream {
         private static final int STREAM_STATE_END_OF_STREAM = 2;
         private static final int STREAM_STATE_SEND_FORMAT = 0;
@@ -229,12 +226,12 @@ public final class SingleSampleMediaPeriod implements MediaPeriod, Loader.Callba
             }
         }
 
-        @Override // androidx.media3.exoplayer.source.SampleStream
+        @Override
         public boolean isReady() {
             return SingleSampleMediaPeriod.this.loadingFinished;
         }
 
-        @Override // androidx.media3.exoplayer.source.SampleStream
+        @Override
         public void maybeThrowError() throws IOException {
             if (SingleSampleMediaPeriod.this.treatLoadErrorsAsEndOfStream) {
                 return;
@@ -242,7 +239,7 @@ public final class SingleSampleMediaPeriod implements MediaPeriod, Loader.Callba
             SingleSampleMediaPeriod.this.loader.maybeThrowError();
         }
 
-        @Override // androidx.media3.exoplayer.source.SampleStream
+        @Override
         public int readData(FormatHolder formatHolder, DecoderInputBuffer decoderInputBuffer, int i) {
             maybeNotifyDownstreamFormat();
             if (SingleSampleMediaPeriod.this.loadingFinished && SingleSampleMediaPeriod.this.sampleData == null) {
@@ -273,7 +270,7 @@ public final class SingleSampleMediaPeriod implements MediaPeriod, Loader.Callba
             }
         }
 
-        @Override // androidx.media3.exoplayer.source.SampleStream
+        @Override
         public int skipData(long j) {
             maybeNotifyDownstreamFormat();
             if (j <= 0 || this.streamState == 2) {
@@ -292,15 +289,13 @@ public final class SingleSampleMediaPeriod implements MediaPeriod, Loader.Callba
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes3.dex */
-    public static final class SourceLoadable implements Loader.Loadable {
+    static final class SourceLoadable implements Loader.Loadable {
         private final StatsDataSource dataSource;
         public final DataSpec dataSpec;
         public final long loadTaskId = LoadEventInfo.getNewId();
         private byte[] sampleData;
 
-        @Override // androidx.media3.exoplayer.upstream.Loader.Loadable
+        @Override
         public void cancelLoad() {
         }
 
@@ -309,7 +304,7 @@ public final class SingleSampleMediaPeriod implements MediaPeriod, Loader.Callba
             this.dataSource = new StatsDataSource(dataSource);
         }
 
-        @Override // androidx.media3.exoplayer.upstream.Loader.Loadable
+        @Override
         public void load() throws IOException {
             this.dataSource.resetBytesRead();
             try {

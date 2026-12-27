@@ -1,12 +1,10 @@
 package com.google.android.gms.common.internal;
 
 import android.util.Log;
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
 public abstract class zzc {
     private Object zza;
     private boolean zzb;
-    final /* synthetic */ BaseGmsClient zzd;
+    final BaseGmsClient zzd;
 
     public zzc(BaseGmsClient baseGmsClient, Object obj) {
         java.util.Objects.requireNonNull(baseGmsClient);

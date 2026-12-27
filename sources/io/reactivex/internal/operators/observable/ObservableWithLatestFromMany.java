@@ -15,7 +15,6 @@ import java.util.Arrays;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.concurrent.atomic.AtomicReferenceArray;
-/* loaded from: classes5.dex */
 public final class ObservableWithLatestFromMany<T, R> extends AbstractObservableWithUpstream<T, R> {
     final Function<? super Object[], R> combiner;
     final ObservableSource<?>[] otherArray;
@@ -35,7 +34,7 @@ public final class ObservableWithLatestFromMany<T, R> extends AbstractObservable
         this.combiner = function;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     protected void subscribeActual(Observer<? super R> observer) {
         int length;
         ObservableSource<?>[] observableSourceArr = this.otherArray;
@@ -69,7 +68,6 @@ public final class ObservableWithLatestFromMany<T, R> extends AbstractObservable
         this.source.subscribe(withLatestFromObserver);
     }
 
-    /* loaded from: classes5.dex */
     static final class WithLatestFromObserver<T, R> extends AtomicInteger implements Observer<T>, Disposable {
         private static final long serialVersionUID = 1577321883966341961L;
         final Function<? super Object[], R> combiner;
@@ -101,12 +99,12 @@ public final class ObservableWithLatestFromMany<T, R> extends AbstractObservable
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             DisposableHelper.setOnce(this.upstream, disposable);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             if (this.done) {
                 return;
@@ -133,7 +131,7 @@ public final class ObservableWithLatestFromMany<T, R> extends AbstractObservable
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             if (this.done) {
                 RxJavaPlugins.onError(th);
@@ -144,7 +142,7 @@ public final class ObservableWithLatestFromMany<T, R> extends AbstractObservable
             HalfSerializer.onError(this.downstream, th, this, this.error);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;
@@ -154,12 +152,12 @@ public final class ObservableWithLatestFromMany<T, R> extends AbstractObservable
             HalfSerializer.onComplete(this.downstream, this, this.error);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return DisposableHelper.isDisposed(this.upstream.get());
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             DisposableHelper.dispose(this.upstream);
             for (WithLatestInnerObserver withLatestInnerObserver : this.observers) {
@@ -197,9 +195,7 @@ public final class ObservableWithLatestFromMany<T, R> extends AbstractObservable
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class WithLatestInnerObserver extends AtomicReference<Disposable> implements Observer<Object> {
+    static final class WithLatestInnerObserver extends AtomicReference<Disposable> implements Observer<Object> {
         private static final long serialVersionUID = 3256684027868224024L;
         boolean hasValue;
         final int index;
@@ -210,12 +206,12 @@ public final class ObservableWithLatestFromMany<T, R> extends AbstractObservable
             this.index = i;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             DisposableHelper.setOnce(this, disposable);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(Object obj) {
             if (!this.hasValue) {
                 this.hasValue = true;
@@ -223,12 +219,12 @@ public final class ObservableWithLatestFromMany<T, R> extends AbstractObservable
             this.parent.innerNext(this.index, obj);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             this.parent.innerError(this.index, th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             this.parent.innerComplete(this.index, this.hasValue);
         }
@@ -238,12 +234,11 @@ public final class ObservableWithLatestFromMany<T, R> extends AbstractObservable
         }
     }
 
-    /* loaded from: classes5.dex */
     final class SingletonArrayFunc implements Function<T, R> {
         SingletonArrayFunc() {
         }
 
-        @Override // io.reactivex.functions.Function
+        @Override
         public R apply(T t) throws Exception {
             return (R) ObjectHelper.requireNonNull(ObservableWithLatestFromMany.this.combiner.apply(new Object[]{t}), "The combiner returned a null value");
         }

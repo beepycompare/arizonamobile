@@ -8,8 +8,6 @@ import com.google.android.gms.common.api.Status;
 import com.google.android.gms.tasks.Task;
 import com.google.android.gms.tasks.TaskCompletionSource;
 import java.util.concurrent.CancellationException;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class zabx extends zap {
     private TaskCompletionSource zad;
 
@@ -31,7 +29,7 @@ public final class zabx extends zap {
         return new zabx(fragment);
     }
 
-    @Override // com.google.android.gms.common.api.internal.LifecycleCallback
+    @Override
     public final void onDestroy() {
         super.onDestroy();
         this.zad.trySetException(new CancellationException("Host activity was destroyed before Google Play services could be made available."));
@@ -41,7 +39,7 @@ public final class zabx extends zap {
         return this.zad.getTask();
     }
 
-    @Override // com.google.android.gms.common.api.internal.zap
+    @Override
     protected final void zad(ConnectionResult connectionResult, int i) {
         String errorMessage = connectionResult.getErrorMessage();
         if (errorMessage == null) {
@@ -50,7 +48,7 @@ public final class zabx extends zap {
         this.zad.setException(new ApiException(new Status(connectionResult, errorMessage, connectionResult.getErrorCode())));
     }
 
-    @Override // com.google.android.gms.common.api.internal.zap
+    @Override
     protected final void zae() {
         Activity lifecycleActivity = this.mLifecycleFragment.getLifecycleActivity();
         if (lifecycleActivity == null) {

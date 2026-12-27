@@ -9,9 +9,7 @@ import kotlin.Unit;
 import kotlin.coroutines.Continuation;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.jvm.internal.DefaultConstructorMarker;
-/* compiled from: StyleState.kt */
 @Metadata(d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0007\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\r\b\u0017\u0018\u0000 \u001a*\u0004\b\u0000\u0010\u00012\u00020\u0002:\u0001\u001aB\u000f\u0012\u0006\u0010\u0003\u001a\u00028\u0000¢\u0006\u0004\b\u0004\u0010\u0005J\u001e\u0010\t\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\u000eH\u0094@¢\u0006\u0002\u0010\u000fJ \u0010\u0010\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\u000eH\u0080@¢\u0006\u0004\b\u0011\u0010\u000fJ\u0017\u0010\u0012\u001a\u00028\u00002\u0006\u0010\u0013\u001a\u00020\u000eH\u0010¢\u0006\u0004\b\u0014\u0010\u0015J\u001f\u0010\u0016\u001a\u00020\n2\u0006\u0010\u0017\u001a\u00028\u00002\u0006\u0010\u0013\u001a\u00020\u000eH\u0010¢\u0006\u0004\b\u0018\u0010\u0019R\u0016\u0010\u0003\u001a\u00028\u0000X\u0080\u0004¢\u0006\n\n\u0002\u0010\b\u001a\u0004\b\u0006\u0010\u0007¨\u0006\u001b"}, d2 = {"Landroidx/compose/foundation/style/StyleStateKey;", ExifInterface.GPS_DIRECTION_TRUE, "", "defaultValue", "<init>", "(Ljava/lang/Object;)V", "getDefaultValue$foundation", "()Ljava/lang/Object;", "Ljava/lang/Object;", "processInteraction", "", "interaction", "Landroidx/compose/foundation/interaction/Interaction;", "styleState", "Landroidx/compose/foundation/style/MutableStyleState;", "(Landroidx/compose/foundation/interaction/Interaction;Landroidx/compose/foundation/style/MutableStyleState;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "processInteractionAccess", "processInteractionAccess$foundation", "getValueFrom", RemoteConfigConstants.ResponseFieldKey.STATE, "getValueFrom$foundation", "(Landroidx/compose/foundation/style/MutableStyleState;)Ljava/lang/Object;", "setValueTo", "value", "setValueTo$foundation", "(Ljava/lang/Object;Landroidx/compose/foundation/style/MutableStyleState;)V", "Companion", "foundation"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public class StyleStateKey<T> {
     public static final int $stable = 0;
     private final T defaultValue;
@@ -34,7 +32,7 @@ public class StyleStateKey<T> {
         return this.defaultValue;
     }
 
-    static /* synthetic */ <T> Object processInteraction$suspendImpl(StyleStateKey<T> styleStateKey, Interaction interaction, MutableStyleState mutableStyleState, Continuation<? super Unit> continuation) {
+    static <T> Object processInteraction$suspendImpl(StyleStateKey<T> styleStateKey, Interaction interaction, MutableStyleState mutableStyleState, Continuation<? super Unit> continuation) {
         return Unit.INSTANCE;
     }
 
@@ -51,11 +49,9 @@ public class StyleStateKey<T> {
         mutableStyleState.setCustomValue$foundation(this, t);
     }
 
-    /* compiled from: StyleState.kt */
     @Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0002\b\u000b\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u0017\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0017\u0010\t\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\bR\u0017\u0010\u000b\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\bR\u0017\u0010\r\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\bR\u0017\u0010\u000f\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\bR\u0017\u0010\u0011\u001a\b\u0012\u0004\u0012\u00020\u00120\u00058F¢\u0006\u0006\u001a\u0004\b\u0013\u0010\b¨\u0006\u0014"}, d2 = {"Landroidx/compose/foundation/style/StyleStateKey$Companion;", "", "<init>", "()V", "Pressed", "Landroidx/compose/foundation/style/StyleStateKey;", "", "getPressed", "()Landroidx/compose/foundation/style/StyleStateKey;", "Hovered", "getHovered", "Focused", "getFocused", "Selected", "getSelected", "Enabled", "getEnabled", "Toggle", "Landroidx/compose/ui/state/ToggleableState;", "getToggle", "foundation"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

@@ -15,47 +15,46 @@ import java.util.stream.Collector;
 import javax.annotation.CheckForNull;
 import kotlin.text.Typography;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class MoreCollectors {
-    private static final Collector<Object, ?, Optional<Object>> TO_OPTIONAL = Collector.of(new Supplier() { // from class: com.google.common.collect.MoreCollectors$$ExternalSyntheticLambda0
-        @Override // java.util.function.Supplier
+    private static final Collector<Object, ?, Optional<Object>> TO_OPTIONAL = Collector.of(new Supplier() {
+        @Override
         public final Object get() {
             return new MoreCollectors.ToOptionalState();
         }
-    }, new BiConsumer() { // from class: com.google.common.collect.MoreCollectors$$ExternalSyntheticLambda1
-        @Override // java.util.function.BiConsumer
+    }, new BiConsumer() {
+        @Override
         public final void accept(Object obj, Object obj2) {
             ((MoreCollectors.ToOptionalState) obj).add(obj2);
         }
-    }, new BinaryOperator() { // from class: com.google.common.collect.MoreCollectors$$ExternalSyntheticLambda2
-        @Override // java.util.function.BiFunction
+    }, new BinaryOperator() {
+        @Override
         public final Object apply(Object obj, Object obj2) {
             return ((MoreCollectors.ToOptionalState) obj).combine((MoreCollectors.ToOptionalState) obj2);
         }
-    }, new Function() { // from class: com.google.common.collect.MoreCollectors$$ExternalSyntheticLambda3
-        @Override // java.util.function.Function
+    }, new Function() {
+        @Override
         public final Object apply(Object obj) {
             return ((MoreCollectors.ToOptionalState) obj).getOptional();
         }
     }, Collector.Characteristics.UNORDERED);
     private static final Object NULL_PLACEHOLDER = new Object();
-    private static final Collector<Object, ?, Object> ONLY_ELEMENT = Collector.of(new Supplier() { // from class: com.google.common.collect.MoreCollectors$$ExternalSyntheticLambda0
-        @Override // java.util.function.Supplier
+    private static final Collector<Object, ?, Object> ONLY_ELEMENT = Collector.of(new Supplier() {
+        @Override
         public final Object get() {
             return new MoreCollectors.ToOptionalState();
         }
-    }, new BiConsumer() { // from class: com.google.common.collect.MoreCollectors$$ExternalSyntheticLambda4
-        @Override // java.util.function.BiConsumer
+    }, new BiConsumer() {
+        @Override
         public final void accept(Object obj, Object obj2) {
             MoreCollectors.lambda$static$0((MoreCollectors.ToOptionalState) obj, obj2);
         }
-    }, new BinaryOperator() { // from class: com.google.common.collect.MoreCollectors$$ExternalSyntheticLambda2
-        @Override // java.util.function.BiFunction
+    }, new BinaryOperator() {
+        @Override
         public final Object apply(Object obj, Object obj2) {
             return ((MoreCollectors.ToOptionalState) obj).combine((MoreCollectors.ToOptionalState) obj2);
         }
-    }, new Function() { // from class: com.google.common.collect.MoreCollectors$$ExternalSyntheticLambda5
-        @Override // java.util.function.Function
+    }, new Function() {
+        @Override
         public final Object apply(Object obj) {
             return MoreCollectors.lambda$static$1((MoreCollectors.ToOptionalState) obj);
         }
@@ -65,16 +64,14 @@ public final class MoreCollectors {
         return (Collector<T, ?, Optional<T>>) TO_OPTIONAL;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ void lambda$static$0(ToOptionalState toOptionalState, Object obj) {
+    static void lambda$static$0(ToOptionalState toOptionalState, Object obj) {
         if (obj == null) {
             obj = NULL_PLACEHOLDER;
         }
         toOptionalState.add(obj);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ Object lambda$static$1(ToOptionalState toOptionalState) {
+    static Object lambda$static$1(ToOptionalState toOptionalState) {
         Object element = toOptionalState.getElement();
         if (element == NULL_PLACEHOLDER) {
             return null;
@@ -86,13 +83,14 @@ public final class MoreCollectors {
         return (Collector<T, ?, T>) ONLY_ELEMENT;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class ToOptionalState {
+    private static final class ToOptionalState {
         static final int MAX_EXTRAS = 4;
         @CheckForNull
         Object element = null;
         List<Object> extras = Collections.emptyList();
+
+        ToOptionalState() {
+        }
 
         IllegalArgumentException multiples(boolean overflow) {
             StringBuilder append = new StringBuilder("expected one element but was: <").append(this.element);
@@ -106,8 +104,7 @@ public final class MoreCollectors {
             throw new IllegalArgumentException(append.toString());
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public void add(Object o) {
+        void add(Object o) {
             Preconditions.checkNotNull(o);
             if (this.element == null) {
                 this.element = o;
@@ -122,8 +119,7 @@ public final class MoreCollectors {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public ToOptionalState combine(ToOptionalState other) {
+        ToOptionalState combine(ToOptionalState other) {
             if (this.element == null) {
                 return other;
             }
@@ -142,8 +138,7 @@ public final class MoreCollectors {
             return this;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public Optional<Object> getOptional() {
+        Optional<Object> getOptional() {
             if (this.extras.isEmpty()) {
                 return Optional.ofNullable(this.element);
             }

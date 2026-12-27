@@ -14,7 +14,6 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class SingleScheduler extends Scheduler {
     private static final String KEY_SINGLE_PRIORITY = "rx2.single-priority";
     static final ScheduledExecutorService SHUTDOWN;
@@ -45,7 +44,7 @@ public final class SingleScheduler extends Scheduler {
         return SchedulerPoolFactory.create(threadFactory);
     }
 
-    @Override // io.reactivex.Scheduler
+    @Override
     public void start() {
         ScheduledExecutorService scheduledExecutorService;
         ScheduledExecutorService scheduledExecutorService2 = null;
@@ -63,7 +62,7 @@ public final class SingleScheduler extends Scheduler {
         } while (!MutatorMutex$$ExternalSyntheticBackportWithForwarding0.m(this.executor, scheduledExecutorService, scheduledExecutorService2));
     }
 
-    @Override // io.reactivex.Scheduler
+    @Override
     public void shutdown() {
         ScheduledExecutorService andSet;
         ScheduledExecutorService scheduledExecutorService = this.executor.get();
@@ -74,12 +73,12 @@ public final class SingleScheduler extends Scheduler {
         andSet.shutdownNow();
     }
 
-    @Override // io.reactivex.Scheduler
+    @Override
     public Scheduler.Worker createWorker() {
         return new ScheduledWorker(this.executor.get());
     }
 
-    @Override // io.reactivex.Scheduler
+    @Override
     public Disposable scheduleDirect(Runnable runnable, long j, TimeUnit timeUnit) {
         Future<?> schedule;
         ScheduledDirectTask scheduledDirectTask = new ScheduledDirectTask(RxJavaPlugins.onSchedule(runnable));
@@ -99,7 +98,7 @@ public final class SingleScheduler extends Scheduler {
         }
     }
 
-    @Override // io.reactivex.Scheduler
+    @Override
     public Disposable schedulePeriodicallyDirect(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
         Future<?> schedule;
         Runnable onSchedule = RxJavaPlugins.onSchedule(runnable);
@@ -129,7 +128,6 @@ public final class SingleScheduler extends Scheduler {
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class ScheduledWorker extends Scheduler.Worker {
         volatile boolean disposed;
         final ScheduledExecutorService executor;
@@ -139,7 +137,7 @@ public final class SingleScheduler extends Scheduler {
             this.executor = scheduledExecutorService;
         }
 
-        @Override // io.reactivex.Scheduler.Worker
+        @Override
         public Disposable schedule(Runnable runnable, long j, TimeUnit timeUnit) {
             Future<?> schedule;
             if (this.disposed) {
@@ -164,7 +162,7 @@ public final class SingleScheduler extends Scheduler {
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             if (this.disposed) {
                 return;
@@ -173,7 +171,7 @@ public final class SingleScheduler extends Scheduler {
             this.tasks.dispose();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.disposed;
         }

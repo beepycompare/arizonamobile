@@ -7,20 +7,16 @@ import android.graphics.drawable.Drawable;
 import android.os.Build;
 import com.google.android.material.shape.MaterialShapeDrawable;
 import com.google.android.material.shape.ShapeAppearanceModel;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public class CutoutDrawable extends MaterialShapeDrawable {
+class CutoutDrawable extends MaterialShapeDrawable {
     CutoutDrawableState drawableState;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static CutoutDrawable create(ShapeAppearanceModel shapeAppearanceModel) {
+    static CutoutDrawable create(ShapeAppearanceModel shapeAppearanceModel) {
         if (shapeAppearanceModel == null) {
             shapeAppearanceModel = new ShapeAppearanceModel();
         }
         return create(new CutoutDrawableState(shapeAppearanceModel, new RectF()));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static CutoutDrawable create(CutoutDrawableState cutoutDrawableState) {
         return new ImplApi18(cutoutDrawableState);
     }
@@ -30,14 +26,13 @@ public class CutoutDrawable extends MaterialShapeDrawable {
         this.drawableState = cutoutDrawableState;
     }
 
-    @Override // com.google.android.material.shape.MaterialShapeDrawable, android.graphics.drawable.Drawable
+    @Override
     public Drawable mutate() {
         this.drawableState = new CutoutDrawableState(this.drawableState);
         return this;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean hasCutout() {
+    boolean hasCutout() {
         return !this.drawableState.cutoutBounds.isEmpty();
     }
 
@@ -49,26 +44,21 @@ public class CutoutDrawable extends MaterialShapeDrawable {
         invalidateSelf();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setCutout(RectF rectF) {
+    void setCutout(RectF rectF) {
         setCutout(rectF.left, rectF.top, rectF.right, rectF.bottom);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void removeCutout() {
+    void removeCutout() {
         setCutout(0.0f, 0.0f, 0.0f, 0.0f);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static class ImplApi18 extends CutoutDrawable {
+    private static class ImplApi18 extends CutoutDrawable {
         ImplApi18(CutoutDrawableState cutoutDrawableState) {
             super(cutoutDrawableState);
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // com.google.android.material.shape.MaterialShapeDrawable
-        public void drawStrokeShape(Canvas canvas) {
+        @Override
+        protected void drawStrokeShape(Canvas canvas) {
             if (this.drawableState.cutoutBounds.isEmpty()) {
                 super.drawStrokeShape(canvas);
                 return;
@@ -84,9 +74,7 @@ public class CutoutDrawable extends MaterialShapeDrawable {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class CutoutDrawableState extends MaterialShapeDrawable.MaterialShapeDrawableState {
+    private static final class CutoutDrawableState extends MaterialShapeDrawable.MaterialShapeDrawableState {
         private final RectF cutoutBounds;
 
         private CutoutDrawableState(ShapeAppearanceModel shapeAppearanceModel, RectF rectF) {
@@ -99,7 +87,7 @@ public class CutoutDrawable extends MaterialShapeDrawable {
             this.cutoutBounds = cutoutDrawableState.cutoutBounds;
         }
 
-        @Override // com.google.android.material.shape.MaterialShapeDrawable.MaterialShapeDrawableState, android.graphics.drawable.Drawable.ConstantState
+        @Override
         public Drawable newDrawable() {
             CutoutDrawable create = CutoutDrawable.create(this);
             create.invalidateSelf();

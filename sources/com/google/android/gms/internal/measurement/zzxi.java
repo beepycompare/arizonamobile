@@ -5,13 +5,10 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.concurrent.TimeUnit;
 import java.util.logging.Level;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public class zzxi<API extends zzyi<API>> {
     private final zzzf zza;
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public zzxi(zzzf zzzfVar) {
+    protected zzxi(zzzf zzzfVar) {
         this.zza = zzzfVar;
     }
 
@@ -26,18 +23,15 @@ public class zzxi<API extends zzyi<API>> {
         System.err.flush();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final String zza() {
+    protected final String zza() {
         return this.zza.zza();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final boolean zzb(Level level) {
+    protected final boolean zzb(Level level) {
         return this.zza.zzb(level);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zzc(zzzd zzzdVar) {
+    final void zzc(zzzd zzzdVar) {
         try {
             zzabt zzc = zzabt.zzc();
             if (zzc.zzb() <= 100) {

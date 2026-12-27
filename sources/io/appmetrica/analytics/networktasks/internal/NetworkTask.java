@@ -1,16 +1,12 @@
 package io.appmetrica.analytics.networktasks.internal;
 
 import io.appmetrica.analytics.coreapi.internal.io.IExecutionPolicy;
-import io.appmetrica.analytics.networktasks.impl.e;
 import java.util.Iterator;
 import java.util.List;
 import java.util.concurrent.Executor;
 import javax.net.ssl.SSLSocketFactory;
-/* loaded from: classes5.dex */
 public class NetworkTask {
-
-    /* renamed from: a  reason: collision with root package name */
-    private int f1403a = 1;
+    private int f1402a = 1;
     private final Executor b;
     private final IExecutionPolicy c;
     private final ExponentialBackoffPolicy d;
@@ -18,13 +14,11 @@ public class NetworkTask {
     private final List f;
     private final String g;
 
-    /* loaded from: classes5.dex */
     public enum Method {
         GET,
         POST
     }
 
-    /* loaded from: classes5.dex */
     public interface ShouldTryNextHostCondition {
         boolean shouldTryNextHost(int i);
     }
@@ -40,7 +34,7 @@ public class NetworkTask {
 
     private synchronized boolean a(int i) {
         if (a(i)) {
-            this.f1403a = i;
+            this.f1402a = i;
             return true;
         }
         return false;
@@ -91,7 +85,7 @@ public class NetworkTask {
     }
 
     public boolean isRemoved() {
-        return this.f1403a == 9;
+        return this.f1402a == 9;
     }
 
     public boolean onCreateNetworkTask() {
@@ -118,9 +112,9 @@ public class NetworkTask {
             if (a(5, 6)) {
                 z = this.e.onRequestComplete();
                 if (z) {
-                    this.f1403a = 5;
+                    this.f1402a = 5;
                 } else {
-                    this.f1403a = 6;
+                    this.f1402a = 6;
                 }
                 z2 = true;
             } else {
@@ -158,7 +152,7 @@ public class NetworkTask {
         int i;
         boolean a2;
         synchronized (this) {
-            i = this.f1403a;
+            i = this.f1402a;
             a2 = a(8);
         }
         if (a2) {
@@ -193,117 +187,141 @@ public class NetworkTask {
                 break;
             }
         }
-        int i = this.f1403a;
+        int i = this.f1402a;
         if (i != 9 && i != 8 && hasMoreHosts && z2) {
             z = true;
         }
         return z;
     }
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    /* JADX WARN: Removed duplicated region for block: B:39:0x0062 A[Catch: all -> 0x008c, TryCatch #0 {, blocks: (B:3:0x0001, B:5:0x000a, B:6:0x0018, B:7:0x001b, B:47:0x0074, B:50:0x007e, B:13:0x0027, B:23:0x003c, B:24:0x003f, B:26:0x0044, B:28:0x0049, B:30:0x004e, B:36:0x005a, B:37:0x005d, B:39:0x0062, B:41:0x0067, B:45:0x006e, B:51:0x0081), top: B:57:0x0001 }] */
-    /* JADX WARN: Removed duplicated region for block: B:40:0x0065  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private synchronized boolean a(int... iArr) {
-        Boolean bool;
-        Boolean bool2;
-        Boolean bool3;
-        bool = Boolean.TRUE;
-        int i = this.f1403a;
-        int length = iArr.length;
-        int i2 = 0;
-        while (true) {
-            if (i2 < length) {
-                boolean z = true;
-                switch (e.a(iArr[i2])) {
-                    case 0:
-                        bool3 = null;
-                        break;
-                    case 1:
-                        if (i != 1) {
-                            z = false;
-                        }
-                        bool3 = Boolean.valueOf(z);
-                        break;
-                    case 2:
-                        if (i == 2) {
-                            if (i == 9) {
-                                bool3 = Boolean.FALSE;
-                                break;
-                            }
-                            bool3 = null;
-                            break;
-                        } else {
-                            bool3 = Boolean.TRUE;
-                            break;
-                        }
-                    case 3:
-                        if (i != 3 && i != 5 && i != 6) {
-                            if (i == 9) {
-                                bool3 = Boolean.FALSE;
-                                break;
-                            }
-                            bool3 = null;
-                            break;
-                        }
-                        bool3 = Boolean.TRUE;
-                    case 4:
-                    case 5:
-                        if (i != 4) {
-                            if (i == 9) {
-                                bool3 = Boolean.FALSE;
-                                break;
-                            }
-                            bool3 = null;
-                            break;
-                        } else {
-                            bool3 = Boolean.TRUE;
-                            break;
-                        }
-                    case 6:
-                        if (i == 3) {
-                            bool3 = Boolean.TRUE;
-                            break;
-                        }
-                        if (i == 2) {
-                        }
-                        break;
-                    case 7:
-                        if (i != 5 && i != 6 && i != 7 && i != 2 && i != 3 && i != 4) {
-                            if (i == 9) {
-                                bool3 = Boolean.FALSE;
-                                break;
-                            }
-                            bool3 = null;
-                            break;
-                        }
-                        bool3 = Boolean.TRUE;
-                    case 8:
-                        if (i != 1) {
-                            if (i == 9) {
-                                z = false;
-                            }
-                            bool3 = Boolean.valueOf(z);
-                            break;
-                        } else {
-                            bool3 = null;
-                            break;
-                        }
-                    default:
-                        bool3 = Boolean.FALSE;
-                        break;
-                }
-                if (Boolean.TRUE.equals(bool3)) {
-                    i2++;
-                } else {
-                    bool = bool3;
-                }
-            }
-        }
-        bool2 = Boolean.TRUE;
-        bool2.equals(bool);
-        return bool2.equals(bool);
+    private synchronized boolean a(int... r14) {
+        /*
+            r13 = this;
+            monitor-enter(r13)
+            java.lang.Boolean r0 = java.lang.Boolean.TRUE     // Catch: java.lang.Throwable -> L8c
+            int r1 = r13.f1402a     // Catch: java.lang.Throwable -> L8c
+            int r2 = r14.length     // Catch: java.lang.Throwable -> L8c
+            r3 = 0
+            r4 = r3
+        L8:
+            if (r4 >= r2) goto L81
+            r5 = r14[r4]     // Catch: java.lang.Throwable -> L8c
+            int r5 = io.appmetrica.analytics.networktasks.impl.e.a(r5)     // Catch: java.lang.Throwable -> L8c
+            r6 = 6
+            r7 = 5
+            r8 = 4
+            r9 = 2
+            r10 = 3
+            r11 = 9
+            r12 = 1
+            switch(r5) {
+                case 0: goto L73;
+                case 1: goto L6a;
+                case 2: goto L60;
+                case 3: goto L51;
+                case 4: goto L47;
+                case 5: goto L47;
+                case 6: goto L42;
+                case 7: goto L2c;
+                case 8: goto L1f;
+                default: goto L1b;
+            }     // Catch: java.lang.Throwable -> L8c
+        L1b:
+            java.lang.Boolean r5 = java.lang.Boolean.FALSE     // Catch: java.lang.Throwable -> L8c
+            goto L74
+        L1f:
+            if (r1 != r12) goto L23
+            goto L73
+        L23:
+            if (r1 == r11) goto L26
+            goto L27
+        L26:
+            r12 = r3
+        L27:
+            java.lang.Boolean r5 = java.lang.Boolean.valueOf(r12)     // Catch: java.lang.Throwable -> L8c
+            goto L74
+        L2c:
+            if (r1 == r7) goto L3f
+            if (r1 == r6) goto L3f
+            r5 = 7
+            if (r1 == r5) goto L3f
+            if (r1 == r9) goto L3f
+            if (r1 == r10) goto L3f
+            if (r1 != r8) goto L3a
+            goto L3f
+        L3a:
+            if (r1 != r11) goto L73
+            java.lang.Boolean r5 = java.lang.Boolean.FALSE     // Catch: java.lang.Throwable -> L8c
+            goto L74
+        L3f:
+            java.lang.Boolean r5 = java.lang.Boolean.TRUE     // Catch: java.lang.Throwable -> L8c
+            goto L74
+        L42:
+            if (r1 != r10) goto L60
+            java.lang.Boolean r5 = java.lang.Boolean.TRUE     // Catch: java.lang.Throwable -> L8c
+            goto L74
+        L47:
+            if (r1 != r8) goto L4c
+            java.lang.Boolean r5 = java.lang.Boolean.TRUE     // Catch: java.lang.Throwable -> L8c
+            goto L74
+        L4c:
+            if (r1 != r11) goto L73
+            java.lang.Boolean r5 = java.lang.Boolean.FALSE     // Catch: java.lang.Throwable -> L8c
+            goto L74
+        L51:
+            if (r1 == r10) goto L5d
+            if (r1 == r7) goto L5d
+            if (r1 != r6) goto L58
+            goto L5d
+        L58:
+            if (r1 != r11) goto L73
+            java.lang.Boolean r5 = java.lang.Boolean.FALSE     // Catch: java.lang.Throwable -> L8c
+            goto L74
+        L5d:
+            java.lang.Boolean r5 = java.lang.Boolean.TRUE     // Catch: java.lang.Throwable -> L8c
+            goto L74
+        L60:
+            if (r1 != r9) goto L65
+            java.lang.Boolean r5 = java.lang.Boolean.TRUE     // Catch: java.lang.Throwable -> L8c
+            goto L74
+        L65:
+            if (r1 != r11) goto L73
+            java.lang.Boolean r5 = java.lang.Boolean.FALSE     // Catch: java.lang.Throwable -> L8c
+            goto L74
+        L6a:
+            if (r1 != r12) goto L6d
+            goto L6e
+        L6d:
+            r12 = r3
+        L6e:
+            java.lang.Boolean r5 = java.lang.Boolean.valueOf(r12)     // Catch: java.lang.Throwable -> L8c
+            goto L74
+        L73:
+            r5 = 0
+        L74:
+            java.lang.Boolean r6 = java.lang.Boolean.TRUE     // Catch: java.lang.Throwable -> L8c
+            boolean r6 = r6.equals(r5)     // Catch: java.lang.Throwable -> L8c
+            if (r6 != 0) goto L7e
+            r0 = r5
+            goto L81
+        L7e:
+            int r4 = r4 + 1
+            goto L8
+        L81:
+            java.lang.Boolean r14 = java.lang.Boolean.TRUE     // Catch: java.lang.Throwable -> L8c
+            r14.equals(r0)     // Catch: java.lang.Throwable -> L8c
+            boolean r14 = r14.equals(r0)     // Catch: java.lang.Throwable -> L8c
+            monitor-exit(r13)
+            return r14
+        L8c:
+            r14 = move-exception
+            monitor-exit(r13)     // Catch: java.lang.Throwable -> L8c
+            throw r14
+        */
+        throw new UnsupportedOperationException("Method not decompiled: io.appmetrica.analytics.networktasks.internal.NetworkTask.a(int[]):boolean");
     }
 }

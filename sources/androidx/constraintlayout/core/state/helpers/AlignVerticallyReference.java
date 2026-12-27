@@ -4,7 +4,6 @@ import androidx.constraintlayout.core.state.ConstraintReference;
 import androidx.constraintlayout.core.state.HelperReference;
 import androidx.constraintlayout.core.state.State;
 import java.util.Iterator;
-/* loaded from: classes2.dex */
 public class AlignVerticallyReference extends HelperReference {
     private float mBias;
 
@@ -13,7 +12,7 @@ public class AlignVerticallyReference extends HelperReference {
         this.mBias = 0.5f;
     }
 
-    @Override // androidx.constraintlayout.core.state.HelperReference, androidx.constraintlayout.core.state.ConstraintReference, androidx.constraintlayout.core.state.Reference
+    @Override
     public void apply() {
         Iterator<Object> it = this.mReferences.iterator();
         while (it.hasNext()) {

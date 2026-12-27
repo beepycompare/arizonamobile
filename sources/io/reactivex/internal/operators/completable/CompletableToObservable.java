@@ -7,7 +7,6 @@ import io.reactivex.Observer;
 import io.reactivex.disposables.Disposable;
 import io.reactivex.internal.disposables.DisposableHelper;
 import io.reactivex.internal.observers.BasicQueueDisposable;
-/* loaded from: classes5.dex */
 public final class CompletableToObservable<T> extends Observable<T> {
     final CompletableSource source;
 
@@ -15,31 +14,30 @@ public final class CompletableToObservable<T> extends Observable<T> {
         this.source = completableSource;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     protected void subscribeActual(Observer<? super T> observer) {
         this.source.subscribe(new ObserverCompletableObserver(observer));
     }
 
-    /* loaded from: classes5.dex */
     static final class ObserverCompletableObserver extends BasicQueueDisposable<Void> implements CompletableObserver {
         final Observer<?> observer;
         Disposable upstream;
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public void clear() {
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public boolean isEmpty() {
             return true;
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public Void poll() throws Exception {
             return null;
         }
 
-        @Override // io.reactivex.internal.fuseable.QueueFuseable
+        @Override
         public int requestFusion(int i) {
             return i & 2;
         }
@@ -48,17 +46,17 @@ public final class CompletableToObservable<T> extends Observable<T> {
             this.observer = observer;
         }
 
-        @Override // io.reactivex.CompletableObserver, io.reactivex.MaybeObserver
+        @Override
         public void onComplete() {
             this.observer.onComplete();
         }
 
-        @Override // io.reactivex.CompletableObserver
+        @Override
         public void onError(Throwable th) {
             this.observer.onError(th);
         }
 
-        @Override // io.reactivex.CompletableObserver
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -66,12 +64,12 @@ public final class CompletableToObservable<T> extends Observable<T> {
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.upstream.dispose();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.upstream.isDisposed();
         }

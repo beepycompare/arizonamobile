@@ -7,8 +7,6 @@ import com.google.common.collect.ImmutableMap;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.Map;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzpp {
     private static final Object zza = new Object();
     private static volatile Map zzb;
@@ -28,8 +26,7 @@ public final class zzpp {
         zzprVar.zze();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static Map zza(Context context) {
+    static Map zza(Context context) {
         Map map;
         Map map2 = zzb;
         if (map2 == null) {

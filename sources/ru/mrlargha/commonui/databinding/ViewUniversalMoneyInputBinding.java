@@ -7,7 +7,6 @@ import android.widget.FrameLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
-/* loaded from: classes6.dex */
 public final class ViewUniversalMoneyInputBinding implements ViewBinding {
     public final ViewMoneyPartInputBinding etSingle;
     public final FrameLayout root;
@@ -19,7 +18,7 @@ public final class ViewUniversalMoneyInputBinding implements ViewBinding {
         this.root = root;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

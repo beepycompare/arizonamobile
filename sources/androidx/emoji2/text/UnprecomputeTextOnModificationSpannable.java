@@ -7,13 +7,11 @@ import android.text.SpannableString;
 import android.text.Spanned;
 import androidx.core.text.PrecomputedTextCompat;
 import java.util.stream.IntStream;
-/* loaded from: classes2.dex */
 class UnprecomputeTextOnModificationSpannable implements Spannable {
     private Spannable mDelegate;
     private boolean mSafeToWrite = false;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public UnprecomputeTextOnModificationSpannable(Spannable spannable) {
+    UnprecomputeTextOnModificationSpannable(Spannable spannable) {
         this.mDelegate = spannable;
     }
 
@@ -21,8 +19,7 @@ class UnprecomputeTextOnModificationSpannable implements Spannable {
         this.mDelegate = new SpannableString(spanned);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public UnprecomputeTextOnModificationSpannable(CharSequence charSequence) {
+    UnprecomputeTextOnModificationSpannable(CharSequence charSequence) {
         this.mDelegate = new SpannableString(charSequence);
     }
 
@@ -34,79 +31,77 @@ class UnprecomputeTextOnModificationSpannable implements Spannable {
         this.mSafeToWrite = true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Spannable getUnwrappedSpannable() {
+    Spannable getUnwrappedSpannable() {
         return this.mDelegate;
     }
 
-    @Override // android.text.Spannable
+    @Override
     public void setSpan(Object obj, int i, int i2, int i3) {
         ensureSafeWrites();
         this.mDelegate.setSpan(obj, i, i2, i3);
     }
 
-    @Override // android.text.Spannable
+    @Override
     public void removeSpan(Object obj) {
         ensureSafeWrites();
         this.mDelegate.removeSpan(obj);
     }
 
-    @Override // android.text.Spanned
+    @Override
     public <T> T[] getSpans(int i, int i2, Class<T> cls) {
         return (T[]) this.mDelegate.getSpans(i, i2, cls);
     }
 
-    @Override // android.text.Spanned
+    @Override
     public int getSpanStart(Object obj) {
         return this.mDelegate.getSpanStart(obj);
     }
 
-    @Override // android.text.Spanned
+    @Override
     public int getSpanEnd(Object obj) {
         return this.mDelegate.getSpanEnd(obj);
     }
 
-    @Override // android.text.Spanned
+    @Override
     public int getSpanFlags(Object obj) {
         return this.mDelegate.getSpanFlags(obj);
     }
 
-    @Override // android.text.Spanned
+    @Override
     public int nextSpanTransition(int i, int i2, Class cls) {
         return this.mDelegate.nextSpanTransition(i, i2, cls);
     }
 
-    @Override // java.lang.CharSequence
+    @Override
     public int length() {
         return this.mDelegate.length();
     }
 
-    @Override // java.lang.CharSequence
+    @Override
     public char charAt(int i) {
         return this.mDelegate.charAt(i);
     }
 
-    @Override // java.lang.CharSequence
+    @Override
     public CharSequence subSequence(int i, int i2) {
         return this.mDelegate.subSequence(i, i2);
     }
 
-    @Override // java.lang.CharSequence
+    @Override
     public String toString() {
         return this.mDelegate.toString();
     }
 
-    @Override // java.lang.CharSequence
+    @Override
     public IntStream chars() {
         return CharSequenceHelper_API24.chars(this.mDelegate);
     }
 
-    @Override // java.lang.CharSequence
+    @Override
     public IntStream codePoints() {
         return CharSequenceHelper_API24.codePoints(this.mDelegate);
     }
 
-    /* loaded from: classes2.dex */
     private static class CharSequenceHelper_API24 {
         private CharSequenceHelper_API24() {
         }
@@ -124,9 +119,7 @@ class UnprecomputeTextOnModificationSpannable implements Spannable {
         return Build.VERSION.SDK_INT < 28 ? new PrecomputedTextDetector() : new PrecomputedTextDetector_28();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class PrecomputedTextDetector {
+    static class PrecomputedTextDetector {
         PrecomputedTextDetector() {
         }
 
@@ -135,13 +128,11 @@ class UnprecomputeTextOnModificationSpannable implements Spannable {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes2.dex */
-    public static class PrecomputedTextDetector_28 extends PrecomputedTextDetector {
+    static class PrecomputedTextDetector_28 extends PrecomputedTextDetector {
         PrecomputedTextDetector_28() {
         }
 
-        @Override // androidx.emoji2.text.UnprecomputeTextOnModificationSpannable.PrecomputedTextDetector
+        @Override
         boolean isPrecomputedText(CharSequence charSequence) {
             return (charSequence instanceof PrecomputedText) || (charSequence instanceof PrecomputedTextCompat);
         }

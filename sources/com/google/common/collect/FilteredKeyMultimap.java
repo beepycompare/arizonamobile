@@ -9,15 +9,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import javax.annotation.CheckForNull;
-/* JADX INFO: Access modifiers changed from: package-private */
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
-public class FilteredKeyMultimap<K, V> extends AbstractMultimap<K, V> implements FilteredMultimap<K, V> {
+class FilteredKeyMultimap<K, V> extends AbstractMultimap<K, V> implements FilteredMultimap<K, V> {
     final Predicate<? super K> keyPredicate;
     final Multimap<K, V> unfiltered;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public FilteredKeyMultimap(Multimap<K, V> unfiltered, Predicate<? super K> keyPredicate) {
+    FilteredKeyMultimap(Multimap<K, V> unfiltered, Predicate<? super K> keyPredicate) {
         this.unfiltered = (Multimap) Preconditions.checkNotNull(unfiltered);
         this.keyPredicate = (Predicate) Preconditions.checkNotNull(keyPredicate);
     }
@@ -26,12 +23,12 @@ public class FilteredKeyMultimap<K, V> extends AbstractMultimap<K, V> implements
         return this.unfiltered;
     }
 
-    @Override // com.google.common.collect.FilteredMultimap
+    @Override
     public Predicate<? super Map.Entry<K, V>> entryPredicate() {
         return Maps.keyPredicateOnEntries(this.keyPredicate);
     }
 
-    @Override // com.google.common.collect.Multimap
+    @Override
     public int size() {
         int i = 0;
         for (Collection<V> collection : asMap().values()) {
@@ -40,7 +37,7 @@ public class FilteredKeyMultimap<K, V> extends AbstractMultimap<K, V> implements
         return i;
     }
 
-    @Override // com.google.common.collect.Multimap
+    @Override
     public boolean containsKey(@CheckForNull Object key) {
         if (this.unfiltered.containsKey(key)) {
             return this.keyPredicate.apply(key);
@@ -48,7 +45,7 @@ public class FilteredKeyMultimap<K, V> extends AbstractMultimap<K, V> implements
         return false;
     }
 
-    @Override // com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
+    @Override
     public Collection<V> removeAll(@CheckForNull Object key) {
         return containsKey(key) ? this.unfiltered.removeAll(key) : unmodifiableEmptyCollection();
     }
@@ -60,17 +57,17 @@ public class FilteredKeyMultimap<K, V> extends AbstractMultimap<K, V> implements
         return Collections.emptyList();
     }
 
-    @Override // com.google.common.collect.Multimap
+    @Override
     public void clear() {
         keySet().clear();
     }
 
-    @Override // com.google.common.collect.AbstractMultimap
+    @Override
     Set<K> createKeySet() {
         return Sets.filter(this.unfiltered.keySet(), this.keyPredicate);
     }
 
-    @Override // com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
+    @Override
     public Collection<V> get(@ParametricNullness K key) {
         boolean apply = this.keyPredicate.apply(key);
         Multimap<K, V> multimap = this.unfiltered;
@@ -83,7 +80,6 @@ public class FilteredKeyMultimap<K, V> extends AbstractMultimap<K, V> implements
         return new AddRejectingList(key);
     }
 
-    /* loaded from: classes4.dex */
     static class AddRejectingSet<K, V> extends ForwardingSet<V> {
         @ParametricNullness
         final K key;
@@ -92,25 +88,23 @@ public class FilteredKeyMultimap<K, V> extends AbstractMultimap<K, V> implements
             this.key = key;
         }
 
-        @Override // com.google.common.collect.ForwardingCollection, java.util.Collection, java.util.Queue
+        @Override
         public boolean add(@ParametricNullness V element) {
             throw new IllegalArgumentException("Key does not satisfy predicate: " + this.key);
         }
 
-        @Override // com.google.common.collect.ForwardingCollection, java.util.Collection
+        @Override
         public boolean addAll(Collection<? extends V> collection) {
             Preconditions.checkNotNull(collection);
             throw new IllegalArgumentException("Key does not satisfy predicate: " + this.key);
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // com.google.common.collect.ForwardingSet, com.google.common.collect.ForwardingCollection, com.google.common.collect.ForwardingObject
+        @Override
         public Set<V> delegate() {
             return Collections.emptySet();
         }
     }
 
-    /* loaded from: classes4.dex */
     static class AddRejectingList<K, V> extends ForwardingList<V> {
         @ParametricNullness
         final K key;
@@ -119,61 +113,57 @@ public class FilteredKeyMultimap<K, V> extends AbstractMultimap<K, V> implements
             this.key = key;
         }
 
-        @Override // com.google.common.collect.ForwardingCollection, java.util.Collection, java.util.Queue
+        @Override
         public boolean add(@ParametricNullness V v) {
             add(0, v);
             return true;
         }
 
-        @Override // com.google.common.collect.ForwardingList, java.util.List
+        @Override
         public void add(int index, @ParametricNullness V element) {
             Preconditions.checkPositionIndex(index, 0);
             throw new IllegalArgumentException("Key does not satisfy predicate: " + this.key);
         }
 
-        @Override // com.google.common.collect.ForwardingCollection, java.util.Collection
+        @Override
         public boolean addAll(Collection<? extends V> collection) {
             addAll(0, collection);
             return true;
         }
 
-        @Override // com.google.common.collect.ForwardingList, java.util.List
+        @Override
         public boolean addAll(int index, Collection<? extends V> elements) {
             Preconditions.checkNotNull(elements);
             Preconditions.checkPositionIndex(index, 0);
             throw new IllegalArgumentException("Key does not satisfy predicate: " + this.key);
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // com.google.common.collect.ForwardingList, com.google.common.collect.ForwardingCollection, com.google.common.collect.ForwardingObject
+        @Override
         public List<V> delegate() {
             return Collections.emptyList();
         }
     }
 
-    @Override // com.google.common.collect.AbstractMultimap
+    @Override
     Iterator<Map.Entry<K, V>> entryIterator() {
         throw new AssertionError("should never be called");
     }
 
-    @Override // com.google.common.collect.AbstractMultimap
+    @Override
     Collection<Map.Entry<K, V>> createEntries() {
         return new Entries();
     }
 
-    /* loaded from: classes4.dex */
     class Entries extends ForwardingCollection<Map.Entry<K, V>> {
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public Entries() {
+        Entries() {
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // com.google.common.collect.ForwardingCollection, com.google.common.collect.ForwardingObject
+        @Override
         public Collection<Map.Entry<K, V>> delegate() {
             return Collections2.filter(FilteredKeyMultimap.this.unfiltered.entries(), FilteredKeyMultimap.this.entryPredicate());
         }
 
-        @Override // com.google.common.collect.ForwardingCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean remove(@CheckForNull Object o) {
             if (o instanceof Map.Entry) {
                 Map.Entry entry = (Map.Entry) o;
@@ -186,17 +176,17 @@ public class FilteredKeyMultimap<K, V> extends AbstractMultimap<K, V> implements
         }
     }
 
-    @Override // com.google.common.collect.AbstractMultimap
+    @Override
     Collection<V> createValues() {
         return new FilteredMultimapValues(this);
     }
 
-    @Override // com.google.common.collect.AbstractMultimap
+    @Override
     Map<K, Collection<V>> createAsMap() {
         return Maps.filterKeys(this.unfiltered.asMap(), this.keyPredicate);
     }
 
-    @Override // com.google.common.collect.AbstractMultimap
+    @Override
     Multiset<K> createKeys() {
         return Multisets.filter(this.unfiltered.keys(), this.keyPredicate);
     }

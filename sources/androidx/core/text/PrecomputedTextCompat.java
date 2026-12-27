@@ -19,7 +19,6 @@ import java.util.concurrent.Executor;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.FutureTask;
-/* loaded from: classes2.dex */
 public class PrecomputedTextCompat implements Spannable {
     private static final char LINE_FEED = '\n';
     private static Executor sExecutor;
@@ -29,7 +28,6 @@ public class PrecomputedTextCompat implements Spannable {
     private final Spannable mText;
     private final PrecomputedText mWrapped;
 
-    /* loaded from: classes2.dex */
     public static final class Params {
         private final int mBreakStrategy;
         private final int mHyphenationFrequency;
@@ -37,7 +35,6 @@ public class PrecomputedTextCompat implements Spannable {
         private final TextDirectionHeuristic mTextDir;
         final PrecomputedText.Params mWrapped;
 
-        /* loaded from: classes2.dex */
         public static class Builder {
             private final TextPaint mPaint;
             private int mBreakStrategy = 1;
@@ -225,10 +222,8 @@ public class PrecomputedTextCompat implements Spannable {
         return this.mParagraphEnds[i];
     }
 
-    /* loaded from: classes2.dex */
     private static class PrecomputedTextFutureTask extends FutureTask<PrecomputedTextCompat> {
 
-        /* loaded from: classes2.dex */
         private static class PrecomputedTextCallback implements Callable<PrecomputedTextCompat> {
             private Params mParams;
             private CharSequence mText;
@@ -238,8 +233,7 @@ public class PrecomputedTextCompat implements Spannable {
                 this.mText = charSequence;
             }
 
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // java.util.concurrent.Callable
+            @Override
             public PrecomputedTextCompat call() throws Exception {
                 return PrecomputedTextCompat.create(this.mText, this.mParams);
             }
@@ -264,7 +258,7 @@ public class PrecomputedTextCompat implements Spannable {
         return precomputedTextFutureTask;
     }
 
-    @Override // android.text.Spannable
+    @Override
     public void setSpan(Object obj, int i, int i2, int i3) {
         if (obj instanceof MetricAffectingSpan) {
             throw new IllegalArgumentException("MetricAffectingSpan can not be set to PrecomputedText.");
@@ -276,7 +270,7 @@ public class PrecomputedTextCompat implements Spannable {
         }
     }
 
-    @Override // android.text.Spannable
+    @Override
     public void removeSpan(Object obj) {
         if (obj instanceof MetricAffectingSpan) {
             throw new IllegalArgumentException("MetricAffectingSpan can not be removed from PrecomputedText.");
@@ -288,7 +282,7 @@ public class PrecomputedTextCompat implements Spannable {
         }
     }
 
-    @Override // android.text.Spanned
+    @Override
     public <T> T[] getSpans(int i, int i2, Class<T> cls) {
         if (Build.VERSION.SDK_INT >= 29) {
             return (T[]) this.mWrapped.getSpans(i, i2, cls);
@@ -296,47 +290,46 @@ public class PrecomputedTextCompat implements Spannable {
         return (T[]) this.mText.getSpans(i, i2, cls);
     }
 
-    @Override // android.text.Spanned
+    @Override
     public int getSpanStart(Object obj) {
         return this.mText.getSpanStart(obj);
     }
 
-    @Override // android.text.Spanned
+    @Override
     public int getSpanEnd(Object obj) {
         return this.mText.getSpanEnd(obj);
     }
 
-    @Override // android.text.Spanned
+    @Override
     public int getSpanFlags(Object obj) {
         return this.mText.getSpanFlags(obj);
     }
 
-    @Override // android.text.Spanned
+    @Override
     public int nextSpanTransition(int i, int i2, Class cls) {
         return this.mText.nextSpanTransition(i, i2, cls);
     }
 
-    @Override // java.lang.CharSequence
+    @Override
     public int length() {
         return this.mText.length();
     }
 
-    @Override // java.lang.CharSequence
+    @Override
     public char charAt(int i) {
         return this.mText.charAt(i);
     }
 
-    @Override // java.lang.CharSequence
+    @Override
     public CharSequence subSequence(int i, int i2) {
         return this.mText.subSequence(i, i2);
     }
 
-    @Override // java.lang.CharSequence
+    @Override
     public String toString() {
         return this.mText.toString();
     }
 
-    /* loaded from: classes2.dex */
     static class Api28Impl {
         static Spannable castToSpannable(PrecomputedText precomputedText) {
             return precomputedText;

@@ -3,7 +3,6 @@ package androidx.media3.exoplayer;
 import androidx.media3.common.PlaybackParameters;
 import androidx.media3.common.util.Clock;
 import com.google.common.base.Preconditions;
-/* loaded from: classes3.dex */
 final class DefaultMediaClock implements MediaClock {
     private boolean isUsingStandaloneClock = true;
     private final PlaybackParametersListener listener;
@@ -12,7 +11,6 @@ final class DefaultMediaClock implements MediaClock {
     private final StandaloneMediaClock standaloneClock;
     private boolean standaloneClockIsStarted;
 
-    /* loaded from: classes3.dex */
     public interface PlaybackParametersListener {
         void onPlaybackParametersChanged(PlaybackParameters playbackParameters);
     }
@@ -63,7 +61,7 @@ final class DefaultMediaClock implements MediaClock {
         return getPositionUs();
     }
 
-    @Override // androidx.media3.exoplayer.MediaClock
+    @Override
     public long getPositionUs() {
         if (this.isUsingStandaloneClock) {
             return this.standaloneClock.getPositionUs();
@@ -71,7 +69,7 @@ final class DefaultMediaClock implements MediaClock {
         return ((MediaClock) Preconditions.checkNotNull(this.rendererClock)).getPositionUs();
     }
 
-    @Override // androidx.media3.exoplayer.MediaClock
+    @Override
     public boolean hasSkippedSilenceSinceLastCall() {
         if (this.isUsingStandaloneClock) {
             return this.standaloneClock.hasSkippedSilenceSinceLastCall();
@@ -79,7 +77,7 @@ final class DefaultMediaClock implements MediaClock {
         return ((MediaClock) Preconditions.checkNotNull(this.rendererClock)).hasSkippedSilenceSinceLastCall();
     }
 
-    @Override // androidx.media3.exoplayer.MediaClock
+    @Override
     public void setPlaybackParameters(PlaybackParameters playbackParameters) {
         MediaClock mediaClock = this.rendererClock;
         if (mediaClock != null) {
@@ -89,7 +87,7 @@ final class DefaultMediaClock implements MediaClock {
         this.standaloneClock.setPlaybackParameters(playbackParameters);
     }
 
-    @Override // androidx.media3.exoplayer.MediaClock
+    @Override
     public PlaybackParameters getPlaybackParameters() {
         MediaClock mediaClock = this.rendererClock;
         if (mediaClock != null) {

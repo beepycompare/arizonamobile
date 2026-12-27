@@ -4,24 +4,23 @@ import com.arkivanov.decompose.ComponentContext;
 import com.miami.game.feature.download.screen.ui.DownloadScreenComponent;
 import dagger.internal.InstanceFactory;
 import javax.inject.Provider;
-/* loaded from: classes5.dex */
 public final class DownloadScreenComponent_Factory_Impl implements DownloadScreenComponent.Factory {
-    private final C0085DownloadScreenComponent_Factory delegateFactory;
+    private final C0086DownloadScreenComponent_Factory delegateFactory;
 
-    DownloadScreenComponent_Factory_Impl(C0085DownloadScreenComponent_Factory delegateFactory) {
+    DownloadScreenComponent_Factory_Impl(C0086DownloadScreenComponent_Factory delegateFactory) {
         this.delegateFactory = delegateFactory;
     }
 
-    @Override // com.miami.game.feature.download.screen.ui.DownloadScreenComponent.Factory
+    @Override
     public DownloadScreenComponent invoke(ComponentContext componentContext) {
         return this.delegateFactory.get(componentContext);
     }
 
-    public static Provider<DownloadScreenComponent.Factory> create(C0085DownloadScreenComponent_Factory delegateFactory) {
+    public static Provider<DownloadScreenComponent.Factory> create(C0086DownloadScreenComponent_Factory delegateFactory) {
         return InstanceFactory.create(new DownloadScreenComponent_Factory_Impl(delegateFactory));
     }
 
-    public static dagger.internal.Provider<DownloadScreenComponent.Factory> createFactoryProvider(C0085DownloadScreenComponent_Factory delegateFactory) {
+    public static dagger.internal.Provider<DownloadScreenComponent.Factory> createFactoryProvider(C0086DownloadScreenComponent_Factory delegateFactory) {
         return InstanceFactory.create(new DownloadScreenComponent_Factory_Impl(delegateFactory));
     }
 }

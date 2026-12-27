@@ -34,7 +34,6 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
-/* loaded from: classes2.dex */
 public abstract class MediaBrowserServiceCompat extends Service {
     private static final float EPSILON = 1.0E-5f;
     public static final String KEY_MEDIA_ITEM = "media_item";
@@ -54,7 +53,6 @@ public abstract class MediaBrowserServiceCompat extends Service {
     final ArrayMap<IBinder, ConnectionRecord> mConnections = new ArrayMap<>();
     final ServiceHandler mHandler = new ServiceHandler();
 
-    /* loaded from: classes2.dex */
     interface MediaBrowserServiceImpl {
         Bundle getBrowserRootHints();
 
@@ -71,9 +69,7 @@ public abstract class MediaBrowserServiceCompat extends Service {
         void setSessionToken(MediaSessionCompat.Token token);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public interface ServiceCallbacks {
+    private interface ServiceCallbacks {
         IBinder asBinder();
 
         void onConnect(String str, MediaSessionCompat.Token token, Bundle bundle) throws RemoteException;
@@ -83,7 +79,7 @@ public abstract class MediaBrowserServiceCompat extends Service {
         void onLoadChildren(String str, List<MediaBrowserCompat.MediaItem> list, Bundle bundle, Bundle bundle2) throws RemoteException;
     }
 
-    @Override // android.app.Service
+    @Override
     public void dump(FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
     }
 
@@ -97,19 +93,18 @@ public abstract class MediaBrowserServiceCompat extends Service {
     public void onUnsubscribe(String str) {
     }
 
-    /* loaded from: classes2.dex */
     class MediaBrowserServiceImplBase implements MediaBrowserServiceImpl {
         private Messenger mMessenger;
 
         MediaBrowserServiceImplBase() {
         }
 
-        @Override // androidx.media.MediaBrowserServiceCompat.MediaBrowserServiceImpl
+        @Override
         public void onCreate() {
             this.mMessenger = new Messenger(MediaBrowserServiceCompat.this.mHandler);
         }
 
-        @Override // androidx.media.MediaBrowserServiceCompat.MediaBrowserServiceImpl
+        @Override
         public IBinder onBind(Intent intent) {
             if (MediaBrowserServiceCompat.SERVICE_INTERFACE.equals(intent.getAction())) {
                 return this.mMessenger.getBinder();
@@ -117,10 +112,10 @@ public abstract class MediaBrowserServiceCompat extends Service {
             return null;
         }
 
-        @Override // androidx.media.MediaBrowserServiceCompat.MediaBrowserServiceImpl
+        @Override
         public void setSessionToken(final MediaSessionCompat.Token token) {
-            MediaBrowserServiceCompat.this.mHandler.post(new Runnable() { // from class: androidx.media.MediaBrowserServiceCompat.MediaBrowserServiceImplBase.1
-                @Override // java.lang.Runnable
+            MediaBrowserServiceCompat.this.mHandler.post(new Runnable() {
+                @Override
                 public void run() {
                     Iterator<ConnectionRecord> it = MediaBrowserServiceCompat.this.mConnections.values().iterator();
                     while (it.hasNext()) {
@@ -136,10 +131,10 @@ public abstract class MediaBrowserServiceCompat extends Service {
             });
         }
 
-        @Override // androidx.media.MediaBrowserServiceCompat.MediaBrowserServiceImpl
+        @Override
         public void notifyChildrenChanged(final String str, final Bundle bundle) {
-            MediaBrowserServiceCompat.this.mHandler.post(new Runnable() { // from class: androidx.media.MediaBrowserServiceCompat.MediaBrowserServiceImplBase.2
-                @Override // java.lang.Runnable
+            MediaBrowserServiceCompat.this.mHandler.post(new Runnable() {
+                @Override
                 public void run() {
                     for (IBinder iBinder : MediaBrowserServiceCompat.this.mConnections.keySet()) {
                         ArrayMap<IBinder, ConnectionRecord> arrayMap = MediaBrowserServiceCompat.this.mConnections;
@@ -149,10 +144,10 @@ public abstract class MediaBrowserServiceCompat extends Service {
             });
         }
 
-        @Override // androidx.media.MediaBrowserServiceCompat.MediaBrowserServiceImpl
+        @Override
         public void notifyChildrenChanged(final MediaSessionManager.RemoteUserInfo remoteUserInfo, final String str, final Bundle bundle) {
-            MediaBrowserServiceCompat.this.mHandler.post(new Runnable() { // from class: androidx.media.MediaBrowserServiceCompat.MediaBrowserServiceImplBase.3
-                @Override // java.lang.Runnable
+            MediaBrowserServiceCompat.this.mHandler.post(new Runnable() {
+                @Override
                 public void run() {
                     for (int i = 0; i < MediaBrowserServiceCompat.this.mConnections.size(); i++) {
                         ConnectionRecord valueAt = MediaBrowserServiceCompat.this.mConnections.valueAt(i);
@@ -176,7 +171,7 @@ public abstract class MediaBrowserServiceCompat extends Service {
             }
         }
 
-        @Override // androidx.media.MediaBrowserServiceCompat.MediaBrowserServiceImpl
+        @Override
         public Bundle getBrowserRootHints() {
             if (MediaBrowserServiceCompat.this.mCurConnection == null) {
                 throw new IllegalStateException("This should be called inside of onLoadChildren, onLoadItem, onSearch, or onCustomAction methods");
@@ -187,7 +182,7 @@ public abstract class MediaBrowserServiceCompat extends Service {
             return new Bundle(MediaBrowserServiceCompat.this.mCurConnection.rootHints);
         }
 
-        @Override // androidx.media.MediaBrowserServiceCompat.MediaBrowserServiceImpl
+        @Override
         public MediaSessionManager.RemoteUserInfo getCurrentBrowserInfo() {
             if (MediaBrowserServiceCompat.this.mCurConnection == null) {
                 throw new IllegalStateException("This should be called inside of onLoadChildren, onLoadItem, onSearch, or onCustomAction methods");
@@ -196,7 +191,6 @@ public abstract class MediaBrowserServiceCompat extends Service {
         }
     }
 
-    /* loaded from: classes2.dex */
     class MediaBrowserServiceImplApi21 implements MediaBrowserServiceImpl, MediaBrowserServiceCompatApi21.ServiceCompatProxy {
         Messenger mMessenger;
         final List<Bundle> mRootExtrasList = new ArrayList();
@@ -205,22 +199,22 @@ public abstract class MediaBrowserServiceCompat extends Service {
         MediaBrowserServiceImplApi21() {
         }
 
-        @Override // androidx.media.MediaBrowserServiceCompat.MediaBrowserServiceImpl
+        @Override
         public void onCreate() {
             Object createService = MediaBrowserServiceCompatApi21.createService(MediaBrowserServiceCompat.this, this);
             this.mServiceObj = createService;
             MediaBrowserServiceCompatApi21.onCreate(createService);
         }
 
-        @Override // androidx.media.MediaBrowserServiceCompat.MediaBrowserServiceImpl
+        @Override
         public IBinder onBind(Intent intent) {
             return MediaBrowserServiceCompatApi21.onBind(this.mServiceObj, intent);
         }
 
-        @Override // androidx.media.MediaBrowserServiceCompat.MediaBrowserServiceImpl
+        @Override
         public void setSessionToken(final MediaSessionCompat.Token token) {
-            MediaBrowserServiceCompat.this.mHandler.postOrRun(new Runnable() { // from class: androidx.media.MediaBrowserServiceCompat.MediaBrowserServiceImplApi21.1
-                @Override // java.lang.Runnable
+            MediaBrowserServiceCompat.this.mHandler.postOrRun(new Runnable() {
+                @Override
                 public void run() {
                     if (!MediaBrowserServiceImplApi21.this.mRootExtrasList.isEmpty()) {
                         IMediaSession extraBinder = token.getExtraBinder();
@@ -236,18 +230,18 @@ public abstract class MediaBrowserServiceCompat extends Service {
             });
         }
 
-        @Override // androidx.media.MediaBrowserServiceCompat.MediaBrowserServiceImpl
+        @Override
         public void notifyChildrenChanged(String str, Bundle bundle) {
             notifyChildrenChangedForFramework(str, bundle);
             notifyChildrenChangedForCompat(str, bundle);
         }
 
-        @Override // androidx.media.MediaBrowserServiceCompat.MediaBrowserServiceImpl
+        @Override
         public void notifyChildrenChanged(MediaSessionManager.RemoteUserInfo remoteUserInfo, String str, Bundle bundle) {
             notifyChildrenChangedForCompat(remoteUserInfo, str, bundle);
         }
 
-        @Override // androidx.media.MediaBrowserServiceCompatApi21.ServiceCompatProxy
+        @Override
         public MediaBrowserServiceCompatApi21.BrowserRoot onGetRoot(String str, int i, Bundle bundle) {
             Bundle bundle2;
             if (bundle == null || bundle.getInt(MediaBrowserProtocol.EXTRA_CLIENT_VERSION, 0) == 0) {
@@ -279,11 +273,10 @@ public abstract class MediaBrowserServiceCompat extends Service {
             return new MediaBrowserServiceCompatApi21.BrowserRoot(onGetRoot.getRootId(), bundle2);
         }
 
-        @Override // androidx.media.MediaBrowserServiceCompatApi21.ServiceCompatProxy
+        @Override
         public void onLoadChildren(String str, final MediaBrowserServiceCompatApi21.ResultWrapper<List<Parcel>> resultWrapper) {
-            MediaBrowserServiceCompat.this.onLoadChildren(str, new Result<List<MediaBrowserCompat.MediaItem>>(str) { // from class: androidx.media.MediaBrowserServiceCompat.MediaBrowserServiceImplApi21.2
-                /* JADX INFO: Access modifiers changed from: package-private */
-                @Override // androidx.media.MediaBrowserServiceCompat.Result
+            MediaBrowserServiceCompat.this.onLoadChildren(str, new Result<List<MediaBrowserCompat.MediaItem>>(str) {
+                @Override
                 public void onResultSent(List<MediaBrowserCompat.MediaItem> list) {
                     ArrayList arrayList;
                     if (list != null) {
@@ -299,7 +292,7 @@ public abstract class MediaBrowserServiceCompat extends Service {
                     resultWrapper.sendResult(arrayList);
                 }
 
-                @Override // androidx.media.MediaBrowserServiceCompat.Result
+                @Override
                 public void detach() {
                     resultWrapper.detach();
                 }
@@ -311,8 +304,8 @@ public abstract class MediaBrowserServiceCompat extends Service {
         }
 
         void notifyChildrenChangedForCompat(final String str, final Bundle bundle) {
-            MediaBrowserServiceCompat.this.mHandler.post(new Runnable() { // from class: androidx.media.MediaBrowserServiceCompat.MediaBrowserServiceImplApi21.3
-                @Override // java.lang.Runnable
+            MediaBrowserServiceCompat.this.mHandler.post(new Runnable() {
+                @Override
                 public void run() {
                     for (IBinder iBinder : MediaBrowserServiceCompat.this.mConnections.keySet()) {
                         ArrayMap<IBinder, ConnectionRecord> arrayMap = MediaBrowserServiceCompat.this.mConnections;
@@ -323,8 +316,8 @@ public abstract class MediaBrowserServiceCompat extends Service {
         }
 
         void notifyChildrenChangedForCompat(final MediaSessionManager.RemoteUserInfo remoteUserInfo, final String str, final Bundle bundle) {
-            MediaBrowserServiceCompat.this.mHandler.post(new Runnable() { // from class: androidx.media.MediaBrowserServiceCompat.MediaBrowserServiceImplApi21.4
-                @Override // java.lang.Runnable
+            MediaBrowserServiceCompat.this.mHandler.post(new Runnable() {
+                @Override
                 public void run() {
                     for (int i = 0; i < MediaBrowserServiceCompat.this.mConnections.size(); i++) {
                         ConnectionRecord valueAt = MediaBrowserServiceCompat.this.mConnections.valueAt(i);
@@ -347,7 +340,7 @@ public abstract class MediaBrowserServiceCompat extends Service {
             }
         }
 
-        @Override // androidx.media.MediaBrowserServiceCompat.MediaBrowserServiceImpl
+        @Override
         public Bundle getBrowserRootHints() {
             if (this.mMessenger == null) {
                 return null;
@@ -361,7 +354,7 @@ public abstract class MediaBrowserServiceCompat extends Service {
             return new Bundle(MediaBrowserServiceCompat.this.mCurConnection.rootHints);
         }
 
-        @Override // androidx.media.MediaBrowserServiceCompat.MediaBrowserServiceImpl
+        @Override
         public MediaSessionManager.RemoteUserInfo getCurrentBrowserInfo() {
             if (MediaBrowserServiceCompat.this.mCurConnection == null) {
                 throw new IllegalStateException("This should be called inside of onGetRoot, onLoadChildren, onLoadItem, onSearch, or onCustomAction methods");
@@ -370,23 +363,21 @@ public abstract class MediaBrowserServiceCompat extends Service {
         }
     }
 
-    /* loaded from: classes2.dex */
     class MediaBrowserServiceImplApi23 extends MediaBrowserServiceImplApi21 implements MediaBrowserServiceCompatApi23.ServiceCompatProxy {
         MediaBrowserServiceImplApi23() {
             super();
         }
 
-        @Override // androidx.media.MediaBrowserServiceCompat.MediaBrowserServiceImplApi21, androidx.media.MediaBrowserServiceCompat.MediaBrowserServiceImpl
+        @Override
         public void onCreate() {
             this.mServiceObj = MediaBrowserServiceCompatApi23.createService(MediaBrowserServiceCompat.this, this);
             MediaBrowserServiceCompatApi21.onCreate(this.mServiceObj);
         }
 
-        @Override // androidx.media.MediaBrowserServiceCompatApi23.ServiceCompatProxy
+        @Override
         public void onLoadItem(String str, final MediaBrowserServiceCompatApi21.ResultWrapper<Parcel> resultWrapper) {
-            MediaBrowserServiceCompat.this.onLoadItem(str, new Result<MediaBrowserCompat.MediaItem>(str) { // from class: androidx.media.MediaBrowserServiceCompat.MediaBrowserServiceImplApi23.1
-                /* JADX INFO: Access modifiers changed from: package-private */
-                @Override // androidx.media.MediaBrowserServiceCompat.Result
+            MediaBrowserServiceCompat.this.onLoadItem(str, new Result<MediaBrowserCompat.MediaItem>(str) {
+                @Override
                 public void onResultSent(MediaBrowserCompat.MediaItem mediaItem) {
                     if (mediaItem == null) {
                         resultWrapper.sendResult(null);
@@ -397,7 +388,7 @@ public abstract class MediaBrowserServiceCompat extends Service {
                     resultWrapper.sendResult(obtain);
                 }
 
-                @Override // androidx.media.MediaBrowserServiceCompat.Result
+                @Override
                 public void detach() {
                     resultWrapper.detach();
                 }
@@ -405,23 +396,21 @@ public abstract class MediaBrowserServiceCompat extends Service {
         }
     }
 
-    /* loaded from: classes2.dex */
     class MediaBrowserServiceImplApi26 extends MediaBrowserServiceImplApi23 implements MediaBrowserServiceCompatApi26.ServiceCompatProxy {
         MediaBrowserServiceImplApi26() {
             super();
         }
 
-        @Override // androidx.media.MediaBrowserServiceCompat.MediaBrowserServiceImplApi23, androidx.media.MediaBrowserServiceCompat.MediaBrowserServiceImplApi21, androidx.media.MediaBrowserServiceCompat.MediaBrowserServiceImpl
+        @Override
         public void onCreate() {
             this.mServiceObj = MediaBrowserServiceCompatApi26.createService(MediaBrowserServiceCompat.this, this);
             MediaBrowserServiceCompatApi21.onCreate(this.mServiceObj);
         }
 
-        @Override // androidx.media.MediaBrowserServiceCompatApi26.ServiceCompatProxy
+        @Override
         public void onLoadChildren(String str, final MediaBrowserServiceCompatApi26.ResultWrapper resultWrapper, Bundle bundle) {
-            MediaBrowserServiceCompat.this.onLoadChildren(str, new Result<List<MediaBrowserCompat.MediaItem>>(str) { // from class: androidx.media.MediaBrowserServiceCompat.MediaBrowserServiceImplApi26.1
-                /* JADX INFO: Access modifiers changed from: package-private */
-                @Override // androidx.media.MediaBrowserServiceCompat.Result
+            MediaBrowserServiceCompat.this.onLoadChildren(str, new Result<List<MediaBrowserCompat.MediaItem>>(str) {
+                @Override
                 public void onResultSent(List<MediaBrowserCompat.MediaItem> list) {
                     ArrayList arrayList;
                     if (list != null) {
@@ -437,14 +426,14 @@ public abstract class MediaBrowserServiceCompat extends Service {
                     resultWrapper.sendResult(arrayList, getFlags());
                 }
 
-                @Override // androidx.media.MediaBrowserServiceCompat.Result
+                @Override
                 public void detach() {
                     resultWrapper.detach();
                 }
             }, bundle);
         }
 
-        @Override // androidx.media.MediaBrowserServiceCompat.MediaBrowserServiceImplApi21, androidx.media.MediaBrowserServiceCompat.MediaBrowserServiceImpl
+        @Override
         public Bundle getBrowserRootHints() {
             if (MediaBrowserServiceCompat.this.mCurConnection != null) {
                 if (MediaBrowserServiceCompat.this.mCurConnection.rootHints == null) {
@@ -455,7 +444,7 @@ public abstract class MediaBrowserServiceCompat extends Service {
             return MediaBrowserServiceCompatApi26.getBrowserRootHints(this.mServiceObj);
         }
 
-        @Override // androidx.media.MediaBrowserServiceCompat.MediaBrowserServiceImplApi21
+        @Override
         void notifyChildrenChangedForFramework(String str, Bundle bundle) {
             if (bundle != null) {
                 MediaBrowserServiceCompatApi26.notifyChildrenChanged(this.mServiceObj, str, bundle);
@@ -465,13 +454,12 @@ public abstract class MediaBrowserServiceCompat extends Service {
         }
     }
 
-    /* loaded from: classes2.dex */
     class MediaBrowserServiceImplApi28 extends MediaBrowserServiceImplApi26 {
         MediaBrowserServiceImplApi28() {
             super();
         }
 
-        @Override // androidx.media.MediaBrowserServiceCompat.MediaBrowserServiceImplApi21, androidx.media.MediaBrowserServiceCompat.MediaBrowserServiceImpl
+        @Override
         public MediaSessionManager.RemoteUserInfo getCurrentBrowserInfo() {
             if (MediaBrowserServiceCompat.this.mCurConnection != null) {
                 return MediaBrowserServiceCompat.this.mCurConnection.browserInfo;
@@ -480,16 +468,14 @@ public abstract class MediaBrowserServiceCompat extends Service {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public final class ServiceHandler extends Handler {
+    private final class ServiceHandler extends Handler {
         private final ServiceBinderImpl mServiceBinderImpl;
 
         ServiceHandler() {
             this.mServiceBinderImpl = new ServiceBinderImpl();
         }
 
-        @Override // android.os.Handler
+        @Override
         public void handleMessage(Message message) {
             Bundle data = message.getData();
             switch (message.what) {
@@ -536,7 +522,7 @@ public abstract class MediaBrowserServiceCompat extends Service {
             }
         }
 
-        @Override // android.os.Handler
+        @Override
         public boolean sendMessageAtTime(Message message, long j) {
             Bundle data = message.getData();
             data.setClassLoader(MediaBrowserCompat.class.getClassLoader());
@@ -554,9 +540,7 @@ public abstract class MediaBrowserServiceCompat extends Service {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public class ConnectionRecord implements IBinder.DeathRecipient {
+    private class ConnectionRecord implements IBinder.DeathRecipient {
         public final MediaSessionManager.RemoteUserInfo browserInfo;
         public final ServiceCallbacks callbacks;
         public final int pid;
@@ -575,10 +559,10 @@ public abstract class MediaBrowserServiceCompat extends Service {
             this.callbacks = serviceCallbacks;
         }
 
-        @Override // android.os.IBinder.DeathRecipient
+        @Override
         public void binderDied() {
-            MediaBrowserServiceCompat.this.mHandler.post(new Runnable() { // from class: androidx.media.MediaBrowserServiceCompat.ConnectionRecord.1
-                @Override // java.lang.Runnable
+            MediaBrowserServiceCompat.this.mHandler.post(new Runnable() {
+                @Override
                 public void run() {
                     MediaBrowserServiceCompat.this.mConnections.remove(ConnectionRecord.this.callbacks.asBinder());
                 }
@@ -586,7 +570,6 @@ public abstract class MediaBrowserServiceCompat extends Service {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static class Result<T> {
         private final Object mDebug;
         private boolean mDetachCalled;
@@ -670,7 +653,6 @@ public abstract class MediaBrowserServiceCompat extends Service {
         }
     }
 
-    /* loaded from: classes2.dex */
     private class ServiceBinderImpl {
         ServiceBinderImpl() {
         }
@@ -679,8 +661,8 @@ public abstract class MediaBrowserServiceCompat extends Service {
             if (!MediaBrowserServiceCompat.this.isValidPackage(str, i2)) {
                 throw new IllegalArgumentException("Package/uid mismatch: uid=" + i2 + " package=" + str);
             }
-            MediaBrowserServiceCompat.this.mHandler.postOrRun(new Runnable() { // from class: androidx.media.MediaBrowserServiceCompat.ServiceBinderImpl.1
-                @Override // java.lang.Runnable
+            MediaBrowserServiceCompat.this.mHandler.postOrRun(new Runnable() {
+                @Override
                 public void run() {
                     IBinder asBinder = serviceCallbacks.asBinder();
                     MediaBrowserServiceCompat.this.mConnections.remove(asBinder);
@@ -713,8 +695,8 @@ public abstract class MediaBrowserServiceCompat extends Service {
         }
 
         public void disconnect(final ServiceCallbacks serviceCallbacks) {
-            MediaBrowserServiceCompat.this.mHandler.postOrRun(new Runnable() { // from class: androidx.media.MediaBrowserServiceCompat.ServiceBinderImpl.2
-                @Override // java.lang.Runnable
+            MediaBrowserServiceCompat.this.mHandler.postOrRun(new Runnable() {
+                @Override
                 public void run() {
                     ConnectionRecord remove = MediaBrowserServiceCompat.this.mConnections.remove(serviceCallbacks.asBinder());
                     if (remove != null) {
@@ -725,8 +707,8 @@ public abstract class MediaBrowserServiceCompat extends Service {
         }
 
         public void addSubscription(final String str, final IBinder iBinder, final Bundle bundle, final ServiceCallbacks serviceCallbacks) {
-            MediaBrowserServiceCompat.this.mHandler.postOrRun(new Runnable() { // from class: androidx.media.MediaBrowserServiceCompat.ServiceBinderImpl.3
-                @Override // java.lang.Runnable
+            MediaBrowserServiceCompat.this.mHandler.postOrRun(new Runnable() {
+                @Override
                 public void run() {
                     ConnectionRecord connectionRecord = MediaBrowserServiceCompat.this.mConnections.get(serviceCallbacks.asBinder());
                     if (connectionRecord == null) {
@@ -739,8 +721,8 @@ public abstract class MediaBrowserServiceCompat extends Service {
         }
 
         public void removeSubscription(final String str, final IBinder iBinder, final ServiceCallbacks serviceCallbacks) {
-            MediaBrowserServiceCompat.this.mHandler.postOrRun(new Runnable() { // from class: androidx.media.MediaBrowserServiceCompat.ServiceBinderImpl.4
-                @Override // java.lang.Runnable
+            MediaBrowserServiceCompat.this.mHandler.postOrRun(new Runnable() {
+                @Override
                 public void run() {
                     ConnectionRecord connectionRecord = MediaBrowserServiceCompat.this.mConnections.get(serviceCallbacks.asBinder());
                     if (connectionRecord == null) {
@@ -757,8 +739,8 @@ public abstract class MediaBrowserServiceCompat extends Service {
             if (TextUtils.isEmpty(str) || resultReceiver == null) {
                 return;
             }
-            MediaBrowserServiceCompat.this.mHandler.postOrRun(new Runnable() { // from class: androidx.media.MediaBrowserServiceCompat.ServiceBinderImpl.5
-                @Override // java.lang.Runnable
+            MediaBrowserServiceCompat.this.mHandler.postOrRun(new Runnable() {
+                @Override
                 public void run() {
                     ConnectionRecord connectionRecord = MediaBrowserServiceCompat.this.mConnections.get(serviceCallbacks.asBinder());
                     if (connectionRecord == null) {
@@ -771,8 +753,8 @@ public abstract class MediaBrowserServiceCompat extends Service {
         }
 
         public void registerCallbacks(final ServiceCallbacks serviceCallbacks, final String str, final int i, final int i2, final Bundle bundle) {
-            MediaBrowserServiceCompat.this.mHandler.postOrRun(new Runnable() { // from class: androidx.media.MediaBrowserServiceCompat.ServiceBinderImpl.6
-                @Override // java.lang.Runnable
+            MediaBrowserServiceCompat.this.mHandler.postOrRun(new Runnable() {
+                @Override
                 public void run() {
                     IBinder asBinder = serviceCallbacks.asBinder();
                     MediaBrowserServiceCompat.this.mConnections.remove(asBinder);
@@ -788,8 +770,8 @@ public abstract class MediaBrowserServiceCompat extends Service {
         }
 
         public void unregisterCallbacks(final ServiceCallbacks serviceCallbacks) {
-            MediaBrowserServiceCompat.this.mHandler.postOrRun(new Runnable() { // from class: androidx.media.MediaBrowserServiceCompat.ServiceBinderImpl.7
-                @Override // java.lang.Runnable
+            MediaBrowserServiceCompat.this.mHandler.postOrRun(new Runnable() {
+                @Override
                 public void run() {
                     IBinder asBinder = serviceCallbacks.asBinder();
                     ConnectionRecord remove = MediaBrowserServiceCompat.this.mConnections.remove(asBinder);
@@ -804,8 +786,8 @@ public abstract class MediaBrowserServiceCompat extends Service {
             if (TextUtils.isEmpty(str) || resultReceiver == null) {
                 return;
             }
-            MediaBrowserServiceCompat.this.mHandler.postOrRun(new Runnable() { // from class: androidx.media.MediaBrowserServiceCompat.ServiceBinderImpl.8
-                @Override // java.lang.Runnable
+            MediaBrowserServiceCompat.this.mHandler.postOrRun(new Runnable() {
+                @Override
                 public void run() {
                     ConnectionRecord connectionRecord = MediaBrowserServiceCompat.this.mConnections.get(serviceCallbacks.asBinder());
                     if (connectionRecord == null) {
@@ -821,8 +803,8 @@ public abstract class MediaBrowserServiceCompat extends Service {
             if (TextUtils.isEmpty(str) || resultReceiver == null) {
                 return;
             }
-            MediaBrowserServiceCompat.this.mHandler.postOrRun(new Runnable() { // from class: androidx.media.MediaBrowserServiceCompat.ServiceBinderImpl.9
-                @Override // java.lang.Runnable
+            MediaBrowserServiceCompat.this.mHandler.postOrRun(new Runnable() {
+                @Override
                 public void run() {
                     ConnectionRecord connectionRecord = MediaBrowserServiceCompat.this.mConnections.get(serviceCallbacks.asBinder());
                     if (connectionRecord == null) {
@@ -835,7 +817,6 @@ public abstract class MediaBrowserServiceCompat extends Service {
         }
     }
 
-    /* loaded from: classes2.dex */
     private static class ServiceCallbacksCompat implements ServiceCallbacks {
         final Messenger mCallbacks;
 
@@ -843,12 +824,12 @@ public abstract class MediaBrowserServiceCompat extends Service {
             this.mCallbacks = messenger;
         }
 
-        @Override // androidx.media.MediaBrowserServiceCompat.ServiceCallbacks
+        @Override
         public IBinder asBinder() {
             return this.mCallbacks.getBinder();
         }
 
-        @Override // androidx.media.MediaBrowserServiceCompat.ServiceCallbacks
+        @Override
         public void onConnect(String str, MediaSessionCompat.Token token, Bundle bundle) throws RemoteException {
             if (bundle == null) {
                 bundle = new Bundle();
@@ -861,12 +842,12 @@ public abstract class MediaBrowserServiceCompat extends Service {
             sendRequest(1, bundle2);
         }
 
-        @Override // androidx.media.MediaBrowserServiceCompat.ServiceCallbacks
+        @Override
         public void onConnectFailed() throws RemoteException {
             sendRequest(2, null);
         }
 
-        @Override // androidx.media.MediaBrowserServiceCompat.ServiceCallbacks
+        @Override
         public void onLoadChildren(String str, List<MediaBrowserCompat.MediaItem> list, Bundle bundle, Bundle bundle2) throws RemoteException {
             Bundle bundle3 = new Bundle();
             bundle3.putString(MediaBrowserProtocol.DATA_MEDIA_ITEM_ID, str);
@@ -891,7 +872,7 @@ public abstract class MediaBrowserServiceCompat extends Service {
         attachBaseContext(context);
     }
 
-    @Override // android.app.Service
+    @Override
     public void onCreate() {
         super.onCreate();
         if (Build.VERSION.SDK_INT >= 28) {
@@ -904,7 +885,7 @@ public abstract class MediaBrowserServiceCompat extends Service {
         this.mImpl.onCreate();
     }
 
-    @Override // android.app.Service
+    @Override
     public IBinder onBind(Intent intent) {
         return this.mImpl.onBind(intent);
     }
@@ -1039,9 +1020,8 @@ public abstract class MediaBrowserServiceCompat extends Service {
     }
 
     void performLoadChildren(final String str, final ConnectionRecord connectionRecord, final Bundle bundle, final Bundle bundle2) {
-        Result<List<MediaBrowserCompat.MediaItem>> result = new Result<List<MediaBrowserCompat.MediaItem>>(str) { // from class: androidx.media.MediaBrowserServiceCompat.1
-            /* JADX INFO: Access modifiers changed from: package-private */
-            @Override // androidx.media.MediaBrowserServiceCompat.Result
+        Result<List<MediaBrowserCompat.MediaItem>> result = new Result<List<MediaBrowserCompat.MediaItem>>(str) {
+            @Override
             public void onResultSent(List<MediaBrowserCompat.MediaItem> list) {
                 if (MediaBrowserServiceCompat.this.mConnections.get(connectionRecord.callbacks.asBinder()) != connectionRecord) {
                     if (MediaBrowserServiceCompat.DEBUG) {
@@ -1093,9 +1073,8 @@ public abstract class MediaBrowserServiceCompat extends Service {
     }
 
     void performLoadItem(String str, ConnectionRecord connectionRecord, final ResultReceiver resultReceiver) {
-        Result<MediaBrowserCompat.MediaItem> result = new Result<MediaBrowserCompat.MediaItem>(str) { // from class: androidx.media.MediaBrowserServiceCompat.2
-            /* JADX INFO: Access modifiers changed from: package-private */
-            @Override // androidx.media.MediaBrowserServiceCompat.Result
+        Result<MediaBrowserCompat.MediaItem> result = new Result<MediaBrowserCompat.MediaItem>(str) {
+            @Override
             public void onResultSent(MediaBrowserCompat.MediaItem mediaItem) {
                 if ((getFlags() & 2) != 0) {
                     resultReceiver.send(-1, null);
@@ -1115,9 +1094,8 @@ public abstract class MediaBrowserServiceCompat extends Service {
     }
 
     void performSearch(String str, Bundle bundle, ConnectionRecord connectionRecord, final ResultReceiver resultReceiver) {
-        Result<List<MediaBrowserCompat.MediaItem>> result = new Result<List<MediaBrowserCompat.MediaItem>>(str) { // from class: androidx.media.MediaBrowserServiceCompat.3
-            /* JADX INFO: Access modifiers changed from: package-private */
-            @Override // androidx.media.MediaBrowserServiceCompat.Result
+        Result<List<MediaBrowserCompat.MediaItem>> result = new Result<List<MediaBrowserCompat.MediaItem>>(str) {
+            @Override
             public void onResultSent(List<MediaBrowserCompat.MediaItem> list) {
                 if ((getFlags() & 4) != 0 || list == null) {
                     resultReceiver.send(-1, null);
@@ -1137,19 +1115,18 @@ public abstract class MediaBrowserServiceCompat extends Service {
     }
 
     void performCustomAction(String str, Bundle bundle, ConnectionRecord connectionRecord, final ResultReceiver resultReceiver) {
-        Result<Bundle> result = new Result<Bundle>(str) { // from class: androidx.media.MediaBrowserServiceCompat.4
-            /* JADX INFO: Access modifiers changed from: package-private */
-            @Override // androidx.media.MediaBrowserServiceCompat.Result
+        Result<Bundle> result = new Result<Bundle>(str) {
+            @Override
             public void onResultSent(Bundle bundle2) {
                 resultReceiver.send(0, bundle2);
             }
 
-            @Override // androidx.media.MediaBrowserServiceCompat.Result
+            @Override
             void onProgressUpdateSent(Bundle bundle2) {
                 resultReceiver.send(1, bundle2);
             }
 
-            @Override // androidx.media.MediaBrowserServiceCompat.Result
+            @Override
             void onErrorSent(Bundle bundle2) {
                 resultReceiver.send(-1, bundle2);
             }
@@ -1162,7 +1139,6 @@ public abstract class MediaBrowserServiceCompat extends Service {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static final class BrowserRoot {
         public static final String EXTRA_OFFLINE = "android.service.media.extra.OFFLINE";
         public static final String EXTRA_RECENT = "android.service.media.extra.RECENT";

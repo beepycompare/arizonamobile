@@ -8,8 +8,6 @@ import android.os.Build;
 import android.util.Log;
 import androidx.fragment.app.Fragment;
 import com.google.android.gms.common.api.internal.LifecycleFragment;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public abstract class zaj implements DialogInterface.OnClickListener {
     public static zaj zab(Activity activity, Intent intent, int i) {
         return new zag(intent, activity, i);
@@ -23,7 +21,7 @@ public abstract class zaj implements DialogInterface.OnClickListener {
         return new zai(intent, lifecycleFragment, 2);
     }
 
-    @Override // android.content.DialogInterface.OnClickListener
+    @Override
     public final void onClick(DialogInterface dialogInterface, int i) {
         try {
             try {

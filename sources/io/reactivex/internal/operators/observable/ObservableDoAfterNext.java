@@ -4,7 +4,6 @@ import io.reactivex.ObservableSource;
 import io.reactivex.Observer;
 import io.reactivex.functions.Consumer;
 import io.reactivex.internal.observers.BasicFuseableObserver;
-/* loaded from: classes5.dex */
 public final class ObservableDoAfterNext<T> extends AbstractObservableWithUpstream<T, T> {
     final Consumer<? super T> onAfterNext;
 
@@ -13,12 +12,11 @@ public final class ObservableDoAfterNext<T> extends AbstractObservableWithUpstre
         this.onAfterNext = consumer;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     protected void subscribeActual(Observer<? super T> observer) {
         this.source.subscribe(new DoAfterObserver(observer, this.onAfterNext));
     }
 
-    /* loaded from: classes5.dex */
     static final class DoAfterObserver<T> extends BasicFuseableObserver<T, T> {
         final Consumer<? super T> onAfterNext;
 
@@ -27,7 +25,7 @@ public final class ObservableDoAfterNext<T> extends AbstractObservableWithUpstre
             this.onAfterNext = consumer;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             this.downstream.onNext(t);
             if (this.sourceMode == 0) {
@@ -39,12 +37,12 @@ public final class ObservableDoAfterNext<T> extends AbstractObservableWithUpstre
             }
         }
 
-        @Override // io.reactivex.internal.fuseable.QueueFuseable
+        @Override
         public int requestFusion(int i) {
             return transitiveBoundaryFusion(i);
         }
 
-        @Override // io.reactivex.internal.fuseable.SimpleQueue
+        @Override
         public T poll() throws Exception {
             T poll = this.qd.poll();
             if (poll != null) {

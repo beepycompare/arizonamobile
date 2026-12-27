@@ -5,7 +5,6 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.insets.SystemBarStateMonitor;
 import java.util.ArrayList;
 import java.util.List;
-/* loaded from: classes2.dex */
 class ProtectionGroup implements SystemBarStateMonitor.Callback {
     private int mAnimationCount;
     private boolean mDisposed;
@@ -14,8 +13,7 @@ class ProtectionGroup implements SystemBarStateMonitor.Callback {
     private Insets mInsets = Insets.NONE;
     private Insets mInsetsIgnoringVisibility = Insets.NONE;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ProtectionGroup(SystemBarStateMonitor systemBarStateMonitor, List<Protection> list) {
+    ProtectionGroup(SystemBarStateMonitor systemBarStateMonitor, List<Protection> list) {
         addProtections(list, false);
         addProtections(list, true);
         systemBarStateMonitor.addCallback(this);
@@ -45,26 +43,26 @@ class ProtectionGroup implements SystemBarStateMonitor.Callback {
         }
     }
 
-    @Override // androidx.core.view.insets.SystemBarStateMonitor.Callback
+    @Override
     public void onInsetsChanged(Insets insets, Insets insets2) {
         this.mInsets = insets;
         this.mInsetsIgnoringVisibility = insets2;
         updateInsets();
     }
 
-    @Override // androidx.core.view.insets.SystemBarStateMonitor.Callback
+    @Override
     public void onColorHintChanged(int i) {
         for (int size = this.mProtections.size() - 1; size >= 0; size--) {
             this.mProtections.get(size).dispatchColorHint(i);
         }
     }
 
-    @Override // androidx.core.view.insets.SystemBarStateMonitor.Callback
+    @Override
     public void onAnimationStart() {
         this.mAnimationCount++;
     }
 
-    @Override // androidx.core.view.insets.SystemBarStateMonitor.Callback
+    @Override
     public void onAnimationProgress(int i, Insets insets, RectF rectF) {
         Insets insets2 = this.mInsetsIgnoringVisibility;
         for (int size = this.mProtections.size() - 1; size >= 0; size--) {
@@ -97,7 +95,7 @@ class ProtectionGroup implements SystemBarStateMonitor.Callback {
         }
     }
 
-    @Override // androidx.core.view.insets.SystemBarStateMonitor.Callback
+    @Override
     public void onAnimationEnd() {
         int i = this.mAnimationCount;
         boolean z = i > 0;
@@ -108,18 +106,15 @@ class ProtectionGroup implements SystemBarStateMonitor.Callback {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int size() {
+    int size() {
         return this.mProtections.size();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Protection getProtection(int i) {
+    Protection getProtection(int i) {
         return this.mProtections.get(i);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void dispose() {
+    void dispose() {
         if (this.mDisposed) {
             return;
         }

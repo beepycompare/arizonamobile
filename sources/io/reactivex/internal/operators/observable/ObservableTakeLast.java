@@ -5,7 +5,6 @@ import io.reactivex.Observer;
 import io.reactivex.disposables.Disposable;
 import io.reactivex.internal.disposables.DisposableHelper;
 import java.util.ArrayDeque;
-/* loaded from: classes5.dex */
 public final class ObservableTakeLast<T> extends AbstractObservableWithUpstream<T, T> {
     final int count;
 
@@ -14,12 +13,11 @@ public final class ObservableTakeLast<T> extends AbstractObservableWithUpstream<
         this.count = i;
     }
 
-    @Override // io.reactivex.Observable
+    @Override
     public void subscribeActual(Observer<? super T> observer) {
         this.source.subscribe(new TakeLastObserver(observer, this.count));
     }
 
-    /* loaded from: classes5.dex */
     static final class TakeLastObserver<T> extends ArrayDeque<T> implements Observer<T>, Disposable {
         private static final long serialVersionUID = 7240042530241604978L;
         volatile boolean cancelled;
@@ -32,7 +30,7 @@ public final class ObservableTakeLast<T> extends AbstractObservableWithUpstream<
             this.count = i;
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onSubscribe(Disposable disposable) {
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
@@ -40,7 +38,7 @@ public final class ObservableTakeLast<T> extends AbstractObservableWithUpstream<
             }
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onNext(T t) {
             if (this.count == size()) {
                 poll();
@@ -48,12 +46,12 @@ public final class ObservableTakeLast<T> extends AbstractObservableWithUpstream<
             offer(t);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onError(Throwable th) {
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.Observer
+        @Override
         public void onComplete() {
             Observer<? super T> observer = this.downstream;
             while (!this.cancelled) {
@@ -69,7 +67,7 @@ public final class ObservableTakeLast<T> extends AbstractObservableWithUpstream<
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             if (this.cancelled) {
                 return;
@@ -78,7 +76,7 @@ public final class ObservableTakeLast<T> extends AbstractObservableWithUpstream<
             this.upstream.dispose();
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.cancelled;
         }

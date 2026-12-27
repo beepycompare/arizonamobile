@@ -5,18 +5,15 @@ import android.os.Parcelable;
 import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import java.util.List;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzoq extends AbstractSafeParcelable {
     public static final Parcelable.Creator<zzoq> CREATOR = new zzor();
     public final List zza;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzoq(List list) {
+    zzoq(List list) {
         this.zza = list;
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public final void writeToParcel(Parcel parcel, int i) {
         List list = this.zza;
         int beginObjectHeader = SafeParcelWriter.beginObjectHeader(parcel);

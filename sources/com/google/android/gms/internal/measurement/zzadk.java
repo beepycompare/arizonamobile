@@ -6,8 +6,6 @@ import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
-/* compiled from: com.google.android.gms:play-services-measurement-base@@23.2.0 */
-/* loaded from: classes4.dex */
 final class zzadk {
     private static final zzadk zzd = new zzadk(true);
     final zzafv zza = new zzafr();
@@ -21,8 +19,7 @@ final class zzadk {
         return zzd;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static void zzf(zzada zzadaVar, zzagm zzagmVar, int i, Object obj) throws IOException {
+    static void zzf(zzada zzadaVar, zzagm zzagmVar, int i, Object obj) throws IOException {
         if (zzagmVar != zzagm.GROUP) {
             zzadaVar.zzb(i, zzagmVar.zzb());
             zzagn zzagnVar = zzagn.INT;
@@ -107,8 +104,7 @@ final class zzadk {
         zzadaVar.zzb(i, 4);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int zzh(zzagm zzagmVar, int i, Object obj) {
+    static int zzh(zzagm zzagmVar, int i, Object obj) {
         int zzE = zzada.zzE(i << 3);
         if (zzagmVar == zzagm.GROUP) {
             zzE += zzE;
@@ -292,69 +288,89 @@ final class zzadk {
         return i + zzE + zzE2;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:32:? A[RETURN, SYNTHETIC] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    private static final void zzn(zzadj zzadjVar, Object obj) {
-        boolean z;
-        zzagm zzb = zzadjVar.zzb();
-        obj.getClass();
-        zzagm zzagmVar = zzagm.DOUBLE;
-        zzagn zzagnVar = zzagn.INT;
-        switch (zzb.zza().ordinal()) {
-            case 0:
-                z = obj instanceof Integer;
-                if (z) {
-                    return;
-                }
-                throw new IllegalArgumentException(String.format("Wrong object type used with protocol message reflection.\nField number: %d, field java type: %s, value type: %s\n", Integer.valueOf(zzadjVar.zza()), zzadjVar.zzb().zza(), obj.getClass().getName()));
-            case 1:
-                z = obj instanceof Long;
-                if (z) {
-                }
-                throw new IllegalArgumentException(String.format("Wrong object type used with protocol message reflection.\nField number: %d, field java type: %s, value type: %s\n", Integer.valueOf(zzadjVar.zza()), zzadjVar.zzb().zza(), obj.getClass().getName()));
-            case 2:
-                z = obj instanceof Float;
-                if (z) {
-                }
-                throw new IllegalArgumentException(String.format("Wrong object type used with protocol message reflection.\nField number: %d, field java type: %s, value type: %s\n", Integer.valueOf(zzadjVar.zza()), zzadjVar.zzb().zza(), obj.getClass().getName()));
-            case 3:
-                z = obj instanceof Double;
-                if (z) {
-                }
-                throw new IllegalArgumentException(String.format("Wrong object type used with protocol message reflection.\nField number: %d, field java type: %s, value type: %s\n", Integer.valueOf(zzadjVar.zza()), zzadjVar.zzb().zza(), obj.getClass().getName()));
-            case 4:
-                z = obj instanceof Boolean;
-                if (z) {
-                }
-                throw new IllegalArgumentException(String.format("Wrong object type used with protocol message reflection.\nField number: %d, field java type: %s, value type: %s\n", Integer.valueOf(zzadjVar.zza()), zzadjVar.zzb().zza(), obj.getClass().getName()));
-            case 5:
-                z = obj instanceof String;
-                if (z) {
-                }
-                throw new IllegalArgumentException(String.format("Wrong object type used with protocol message reflection.\nField number: %d, field java type: %s, value type: %s\n", Integer.valueOf(zzadjVar.zza()), zzadjVar.zzb().zza(), obj.getClass().getName()));
-            case 6:
-                if ((obj instanceof zzacr) || (obj instanceof byte[])) {
-                    return;
-                }
-                throw new IllegalArgumentException(String.format("Wrong object type used with protocol message reflection.\nField number: %d, field java type: %s, value type: %s\n", Integer.valueOf(zzadjVar.zza()), zzadjVar.zzb().zza(), obj.getClass().getName()));
-            case 7:
-                if ((obj instanceof Integer) || (obj instanceof zzady)) {
-                    return;
-                }
-                throw new IllegalArgumentException(String.format("Wrong object type used with protocol message reflection.\nField number: %d, field java type: %s, value type: %s\n", Integer.valueOf(zzadjVar.zza()), zzadjVar.zzb().zza(), obj.getClass().getName()));
-            case 8:
-                if ((obj instanceof zzafc) || (obj instanceof zzael)) {
-                    return;
-                }
-                throw new IllegalArgumentException(String.format("Wrong object type used with protocol message reflection.\nField number: %d, field java type: %s, value type: %s\n", Integer.valueOf(zzadjVar.zza()), zzadjVar.zzb().zza(), obj.getClass().getName()));
-            default:
-                throw new IllegalArgumentException(String.format("Wrong object type used with protocol message reflection.\nField number: %d, field java type: %s, value type: %s\n", Integer.valueOf(zzadjVar.zza()), zzadjVar.zzb().zza(), obj.getClass().getName()));
-        }
+    private static final void zzn(com.google.android.gms.internal.measurement.zzadj r2, java.lang.Object r3) {
+        /*
+            com.google.android.gms.internal.measurement.zzagm r0 = r2.zzb()
+            r3.getClass()
+            com.google.android.gms.internal.measurement.zzagm r1 = com.google.android.gms.internal.measurement.zzagm.DOUBLE
+            com.google.android.gms.internal.measurement.zzagn r1 = com.google.android.gms.internal.measurement.zzagn.INT
+            com.google.android.gms.internal.measurement.zzagn r0 = r0.zza()
+            int r0 = r0.ordinal()
+            switch(r0) {
+                case 0: goto L41;
+                case 1: goto L3e;
+                case 2: goto L3b;
+                case 3: goto L38;
+                case 4: goto L35;
+                case 5: goto L32;
+                case 6: goto L29;
+                case 7: goto L20;
+                case 8: goto L17;
+                default: goto L16;
+            }
+        L16:
+            goto L46
+        L17:
+            boolean r0 = r3 instanceof com.google.android.gms.internal.measurement.zzafc
+            if (r0 != 0) goto L45
+            boolean r0 = r3 instanceof com.google.android.gms.internal.measurement.zzael
+            if (r0 == 0) goto L46
+            goto L45
+        L20:
+            boolean r0 = r3 instanceof java.lang.Integer
+            if (r0 != 0) goto L45
+            boolean r0 = r3 instanceof com.google.android.gms.internal.measurement.zzady
+            if (r0 == 0) goto L46
+            goto L45
+        L29:
+            boolean r0 = r3 instanceof com.google.android.gms.internal.measurement.zzacr
+            if (r0 != 0) goto L45
+            boolean r0 = r3 instanceof byte[]
+            if (r0 == 0) goto L46
+            goto L45
+        L32:
+            boolean r0 = r3 instanceof java.lang.String
+            goto L43
+        L35:
+            boolean r0 = r3 instanceof java.lang.Boolean
+            goto L43
+        L38:
+            boolean r0 = r3 instanceof java.lang.Double
+            goto L43
+        L3b:
+            boolean r0 = r3 instanceof java.lang.Float
+            goto L43
+        L3e:
+            boolean r0 = r3 instanceof java.lang.Long
+            goto L43
+        L41:
+            boolean r0 = r3 instanceof java.lang.Integer
+        L43:
+            if (r0 == 0) goto L46
+        L45:
+            return
+        L46:
+            java.lang.IllegalArgumentException r0 = new java.lang.IllegalArgumentException
+            int r1 = r2.zza()
+            java.lang.Integer r1 = java.lang.Integer.valueOf(r1)
+            com.google.android.gms.internal.measurement.zzagm r2 = r2.zzb()
+            com.google.android.gms.internal.measurement.zzagn r2 = r2.zza()
+            java.lang.Class r3 = r3.getClass()
+            java.lang.String r3 = r3.getName()
+            java.lang.Object[] r2 = new java.lang.Object[]{r1, r2, r3}
+            java.lang.String r3 = "Wrong object type used with protocol message reflection.\nField number: %d, field java type: %s, value type: %s\n"
+            java.lang.String r2 = java.lang.String.format(r3, r2)
+            r0.<init>(r2)
+            throw r0
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.google.android.gms.internal.measurement.zzadk.zzn(com.google.android.gms.internal.measurement.zzadj, java.lang.Object):void");
     }
 
-    public final /* bridge */ /* synthetic */ Object clone() throws CloneNotSupportedException {
+    public final Object clone() throws CloneNotSupportedException {
         zzadk zzadkVar = new zzadk();
         zzafv zzafvVar = this.zza;
         int zzc = zzafvVar.zzc();

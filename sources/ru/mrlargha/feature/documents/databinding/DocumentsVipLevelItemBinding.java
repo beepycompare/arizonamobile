@@ -9,7 +9,6 @@ import android.widget.TextView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.documents.R;
-/* loaded from: classes6.dex */
 public final class DocumentsVipLevelItemBinding implements ViewBinding {
     public final ImageView documentsTransportItemIc;
     public final TextView documentsVipDesc;
@@ -25,7 +24,7 @@ public final class DocumentsVipLevelItemBinding implements ViewBinding {
         this.documentsVipLevelButton = textView3;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

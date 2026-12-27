@@ -2,7 +2,6 @@ package com.google.firebase.crashlytics.internal.model;
 
 import com.google.firebase.crashlytics.internal.model.CrashlyticsReport;
 import java.util.List;
-/* loaded from: classes4.dex */
 final class AutoValue_CrashlyticsReport_Session_Event_Application_Execution_Exception extends CrashlyticsReport.Session.Event.Application.Execution.Exception {
     private final CrashlyticsReport.Session.Event.Application.Execution.Exception causedBy;
     private final List<CrashlyticsReport.Session.Event.Application.Execution.Thread.Frame> frames;
@@ -18,27 +17,27 @@ final class AutoValue_CrashlyticsReport_Session_Event_Application_Execution_Exce
         this.overflowCount = i;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.Execution.Exception
+    @Override
     public String getType() {
         return this.type;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.Execution.Exception
+    @Override
     public String getReason() {
         return this.reason;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.Execution.Exception
+    @Override
     public List<CrashlyticsReport.Session.Event.Application.Execution.Thread.Frame> getFrames() {
         return this.frames;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.Execution.Exception
+    @Override
     public CrashlyticsReport.Session.Event.Application.Execution.Exception getCausedBy() {
         return this.causedBy;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.Execution.Exception
+    @Override
     public int getOverflowCount() {
         return this.overflowCount;
     }
@@ -70,9 +69,7 @@ final class AutoValue_CrashlyticsReport_Session_Event_Application_Execution_Exce
         return this.overflowCount ^ ((hashCode2 ^ (exception != null ? exception.hashCode() : 0)) * 1000003);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static final class Builder extends CrashlyticsReport.Session.Event.Application.Execution.Exception.Builder {
+    static final class Builder extends CrashlyticsReport.Session.Event.Application.Execution.Exception.Builder {
         private CrashlyticsReport.Session.Event.Application.Execution.Exception causedBy;
         private List<CrashlyticsReport.Session.Event.Application.Execution.Thread.Frame> frames;
         private int overflowCount;
@@ -80,7 +77,10 @@ final class AutoValue_CrashlyticsReport_Session_Event_Application_Execution_Exce
         private byte set$0;
         private String type;
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.Execution.Exception.Builder
+        Builder() {
+        }
+
+        @Override
         public CrashlyticsReport.Session.Event.Application.Execution.Exception.Builder setType(String str) {
             if (str == null) {
                 throw new NullPointerException("Null type");
@@ -89,13 +89,13 @@ final class AutoValue_CrashlyticsReport_Session_Event_Application_Execution_Exce
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.Execution.Exception.Builder
+        @Override
         public CrashlyticsReport.Session.Event.Application.Execution.Exception.Builder setReason(String str) {
             this.reason = str;
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.Execution.Exception.Builder
+        @Override
         public CrashlyticsReport.Session.Event.Application.Execution.Exception.Builder setFrames(List<CrashlyticsReport.Session.Event.Application.Execution.Thread.Frame> list) {
             if (list == null) {
                 throw new NullPointerException("Null frames");
@@ -104,20 +104,20 @@ final class AutoValue_CrashlyticsReport_Session_Event_Application_Execution_Exce
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.Execution.Exception.Builder
+        @Override
         public CrashlyticsReport.Session.Event.Application.Execution.Exception.Builder setCausedBy(CrashlyticsReport.Session.Event.Application.Execution.Exception exception) {
             this.causedBy = exception;
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.Execution.Exception.Builder
+        @Override
         public CrashlyticsReport.Session.Event.Application.Execution.Exception.Builder setOverflowCount(int i) {
             this.overflowCount = i;
             this.set$0 = (byte) (this.set$0 | 1);
             return this;
         }
 
-        @Override // com.google.firebase.crashlytics.internal.model.CrashlyticsReport.Session.Event.Application.Execution.Exception.Builder
+        @Override
         public CrashlyticsReport.Session.Event.Application.Execution.Exception build() {
             if (this.set$0 != 1 || this.type == null || this.frames == null) {
                 StringBuilder sb = new StringBuilder();

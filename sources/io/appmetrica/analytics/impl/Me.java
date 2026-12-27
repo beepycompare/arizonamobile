@@ -3,10 +3,8 @@ package io.appmetrica.analytics.impl;
 import io.appmetrica.analytics.coreapi.internal.data.Converter;
 import kotlin.NoWhenBranchMatchedException;
 import kotlin.jvm.internal.Intrinsics;
-/* loaded from: classes5.dex */
 public final class Me implements Converter {
-    @Override // io.appmetrica.analytics.coreapi.internal.data.Converter
-    /* renamed from: a */
+    @Override
     public final Integer fromModel(Boolean bool) {
         int i;
         if (bool == null) {
@@ -21,8 +19,8 @@ public final class Me implements Converter {
         return Integer.valueOf(i);
     }
 
-    @Override // io.appmetrica.analytics.coreapi.internal.data.Converter
-    public final /* bridge */ /* synthetic */ Object toModel(Object obj) {
+    @Override
+    public final Object toModel(Object obj) {
         return a(((Number) obj).intValue());
     }
 

@@ -2,19 +2,16 @@ package io.appmetrica.analytics.impl;
 
 import android.content.Context;
 import io.appmetrica.analytics.internal.CounterConfigurationReporterType;
-/* loaded from: classes5.dex */
 public final class Kj {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final String f635a;
+    public final String f634a;
     public final Context b;
     public final CounterConfigurationReporterType c;
     public final Nj d;
 
     public Kj(String str, Context context, CounterConfigurationReporterType counterConfigurationReporterType, Nj nj) {
-        this.f635a = str;
+        this.f634a = str;
         this.b = context;
-        int i = Jj.f620a[counterConfigurationReporterType.ordinal()];
+        int i = Jj.f619a[counterConfigurationReporterType.ordinal()];
         if (i == 1) {
             this.c = CounterConfigurationReporterType.SELF_DIAGNOSTIC_MAIN;
         } else if (i != 2) {

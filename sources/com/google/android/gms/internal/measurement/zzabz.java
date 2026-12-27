@@ -1,6 +1,4 @@
 package com.google.android.gms.internal.measurement;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public enum zzabz implements zzady {
     UNKNOWN(0),
     SHARED_PREFS(1),
@@ -9,7 +7,7 @@ public enum zzabz implements zzady {
     TIKTOK(4),
     DEVICE_CONFIG(5),
     PROCESS_STABLE_CONTENT_PROVIDER(3);
-    
+
     private final int zzh;
 
     zzabz(int i) {
@@ -41,12 +39,12 @@ public enum zzabz implements zzady {
         return zzaby.zza;
     }
 
-    @Override // java.lang.Enum
+    @Override
     public final String toString() {
         return Integer.toString(this.zzh);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzady
+    @Override
     public final int zza() {
         return this.zzh;
     }

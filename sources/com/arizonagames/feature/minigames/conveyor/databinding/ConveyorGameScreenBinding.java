@@ -12,7 +12,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.arizonagames.feature.minigames.conveyor.R;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-/* loaded from: classes.dex */
 public final class ConveyorGameScreenBinding implements ViewBinding {
     public final ImageView ageLabel;
     public final FrameLayout ageLocker;
@@ -52,7 +51,7 @@ public final class ConveyorGameScreenBinding implements ViewBinding {
         this.tvHint = textView3;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

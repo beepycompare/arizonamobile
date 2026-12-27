@@ -1,6 +1,5 @@
 package com.google.common.primitives;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 final class ParseRequest {
     final int radix;
     final String rawValue;
@@ -10,8 +9,7 @@ final class ParseRequest {
         this.radix = radix;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static ParseRequest fromString(String stringValue) {
+    static ParseRequest fromString(String stringValue) {
         if (stringValue.length() == 0) {
             throw new NumberFormatException("empty string");
         }

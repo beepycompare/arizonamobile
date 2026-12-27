@@ -13,7 +13,6 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import com.arizona.game.natives;
-/* loaded from: classes3.dex */
 public class JNIActivity extends Activity {
     private static volatile JNIActivity mContext;
     private boolean dispatchingGamepadTouch;
@@ -31,14 +30,12 @@ public class JNIActivity extends Activity {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void hideSystemUI() {
         getWindow().getDecorView().setSystemUiVisibility(7942);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // android.app.Activity
-    public void onCreate(Bundle bundle) {
+    @Override
+    protected void onCreate(Bundle bundle) {
         super.onCreate(null);
         mContext = this;
         AdaptiveTriggers.register(this);
@@ -49,8 +46,8 @@ public class JNIActivity extends Activity {
         getWindow().addFlags(128);
         getWindow().addFlags(1024);
         hideSystemUI();
-        getWindow().getDecorView().setOnSystemUiVisibilityChangeListener(new View.OnSystemUiVisibilityChangeListener() { // from class: com.arizona.game.core.JNIActivity.1
-            @Override // android.view.View.OnSystemUiVisibilityChangeListener
+        getWindow().getDecorView().setOnSystemUiVisibilityChangeListener(new View.OnSystemUiVisibilityChangeListener() {
+            @Override
             public void onSystemUiVisibilityChange(int i) {
                 if ((i & 4) == 0) {
                     JNIActivity.this.hideSystemUI();
@@ -70,7 +67,6 @@ public class JNIActivity extends Activity {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
     public final void startGameSurface() {
         if (this.mGLSurfaceView != null || this.mRootView == null || isFinishing() || isDestroyed()) {
             return;
@@ -87,9 +83,8 @@ public class JNIActivity extends Activity {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // android.app.Activity
-    public void onPause() {
+    @Override
+    protected void onPause() {
         AdaptiveTriggers.setForeground(false);
         this.gamepadInput.reset();
         GyroInput gyroInput = this.gyroInput;
@@ -104,9 +99,8 @@ public class JNIActivity extends Activity {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // android.app.Activity
-    public void onResume() {
+    @Override
+    protected void onResume() {
         super.onResume();
         this.paused = false;
         AdaptiveTriggers.setForeground(this.hasFocus);
@@ -121,15 +115,15 @@ public class JNIActivity extends Activity {
         hideSystemUI();
     }
 
-    @Override // android.app.Activity, android.content.ComponentCallbacks
+    @Override
     public void onConfigurationChanged(Configuration configuration) {
         super.onConfigurationChanged(configuration);
         Log.i("NativeEGL", "Game configuration changed: " + configuration.screenWidthDp + "x" + configuration.screenHeightDp + "dp, density=" + configuration.densityDpi);
         hideSystemUI();
         JNIGLSurfaceView jNIGLSurfaceView = this.mGLSurfaceView;
         if (jNIGLSurfaceView != null) {
-            jNIGLSurfaceView.post(new Runnable() { // from class: com.arizona.game.core.JNIActivity$$ExternalSyntheticLambda0
-                @Override // java.lang.Runnable
+            jNIGLSurfaceView.post(new Runnable() {
+                @Override
                 public final void run() {
                     JNIActivity.this.lambda$onConfigurationChanged$0();
                 }
@@ -137,15 +131,14 @@ public class JNIActivity extends Activity {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$onConfigurationChanged$0() {
+    public void lambda$onConfigurationChanged$0() {
         JNIGLSurfaceView jNIGLSurfaceView = this.mGLSurfaceView;
         if (jNIGLSurfaceView != null) {
             jNIGLSurfaceView.onDisplayConfigurationChanged();
         }
     }
 
-    @Override // android.app.Activity, android.view.Window.Callback
+    @Override
     public void onWindowFocusChanged(boolean z) {
         AdaptiveTriggers.setForeground(z && !this.paused);
         if (!z) {
@@ -155,15 +148,15 @@ public class JNIActivity extends Activity {
         this.hasFocus = z;
         if (!this.paused && this.mGLSurfaceView != null) {
             if (!z && this.isFocused) {
-                runOnGLThread(new Runnable() { // from class: com.arizona.game.core.JNIActivity.2
-                    @Override // java.lang.Runnable
+                runOnGLThread(new Runnable() {
+                    @Override
                     public void run() {
                         natives.Pause();
                     }
                 });
             } else if (z && !this.isFocused) {
-                runOnGLThread(new Runnable() { // from class: com.arizona.game.core.JNIActivity.3
-                    @Override // java.lang.Runnable
+                runOnGLThread(new Runnable() {
+                    @Override
                     public void run() {
                         natives.Resume();
                     }
@@ -177,7 +170,7 @@ public class JNIActivity extends Activity {
         resumeIfHasFocus();
     }
 
-    @Override // android.app.Activity, android.view.Window.Callback
+    @Override
     public boolean dispatchKeyEvent(KeyEvent keyEvent) {
         JNIGLSurfaceView jNIGLSurfaceView = this.mGLSurfaceView;
         if (jNIGLSurfaceView == null || !jNIGLSurfaceView.isInitialized()) {
@@ -196,7 +189,7 @@ public class JNIActivity extends Activity {
         return super.dispatchKeyEvent(keyEvent);
     }
 
-    @Override // android.app.Activity, android.view.Window.Callback
+    @Override
     public boolean dispatchGenericMotionEvent(MotionEvent motionEvent) {
         if (!this.paused && this.hasFocus && this.gamepadInput.onMotionEvent(motionEvent)) {
             return true;
@@ -204,7 +197,7 @@ public class JNIActivity extends Activity {
         return super.dispatchGenericMotionEvent(motionEvent);
     }
 
-    @Override // android.app.Activity, android.view.Window.Callback
+    @Override
     public boolean dispatchTouchEvent(MotionEvent motionEvent) {
         if (!this.dispatchingGamepadTouch && !this.paused && this.hasFocus) {
             this.gamepadInput.observeTouchpadEvent(motionEvent);
@@ -270,8 +263,7 @@ public class JNIActivity extends Activity {
         natives.MultiTouch(actionMasked, pointerId2, i8, i9, i10, i11, i12, i13);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean dispatchGamepadTouchEvent(MotionEvent motionEvent, boolean z) {
+    boolean dispatchGamepadTouchEvent(MotionEvent motionEvent, boolean z) {
         this.dispatchingGamepadTouch = true;
         this.gamepadNativeFallbackAllowed = z;
         this.gamepadTouchForwardedToNative = false;
@@ -287,7 +279,7 @@ public class JNIActivity extends Activity {
         }
     }
 
-    @Override // android.app.Activity
+    @Override
     public boolean onTouchEvent(MotionEvent motionEvent) {
         passTouchEventToCpp(motionEvent);
         return super.onTouchEvent(motionEvent);
@@ -308,9 +300,10 @@ public class JNIActivity extends Activity {
     private void resumeIfHasFocus() {
         JNIGLSurfaceView jNIGLSurfaceView;
         boolean z = (isDeviceLocked() || isDeviceAsleep()) ? false : true;
-        if (this.hasFocus && z && (jNIGLSurfaceView = this.mGLSurfaceView) != null) {
-            jNIGLSurfaceView.onResume();
+        if (this.paused || !this.hasFocus || !z || (jNIGLSurfaceView = this.mGLSurfaceView) == null) {
+            return;
         }
+        jNIGLSurfaceView.onResume();
     }
 
     public void runOnGLThread(Runnable runnable) {
@@ -336,9 +329,8 @@ public class JNIActivity extends Activity {
         return getExternalFilesDir(null).getAbsolutePath() + "/" + str;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // android.app.Activity
-    public void onDestroy() {
+    @Override
+    protected void onDestroy() {
         AdaptiveTriggers.unregister(this);
         this.gamepadInput.reset();
         this.gamepadInput.unregister(this);

@@ -24,27 +24,23 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function3;
 import kotlin.ranges.RangesKt;
 import kotlinx.coroutines.CoroutineScope;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: PagerMeasurePolicy.kt */
 @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class PagerMeasurePolicyKt$rememberPagerMeasurePolicy$1$1 implements LazyLayoutMeasurePolicy {
-    final /* synthetic */ int $beyondViewportPageCount;
-    final /* synthetic */ PaddingValues $contentPadding;
-    final /* synthetic */ CoroutineScope $coroutineScope;
-    final /* synthetic */ Alignment.Horizontal $horizontalAlignment;
-    final /* synthetic */ Function0<PagerLazyLayoutItemProvider> $itemProviderLambda;
-    final /* synthetic */ Orientation $orientation;
-    final /* synthetic */ Function0<Integer> $pageCount;
-    final /* synthetic */ PageSize $pageSize;
-    final /* synthetic */ float $pageSpacing;
-    final /* synthetic */ boolean $reverseLayout;
-    final /* synthetic */ SnapPosition $snapPosition;
-    final /* synthetic */ PagerState $state;
-    final /* synthetic */ Alignment.Vertical $verticalAlignment;
+final class PagerMeasurePolicyKt$rememberPagerMeasurePolicy$1$1 implements LazyLayoutMeasurePolicy {
+    final int $beyondViewportPageCount;
+    final PaddingValues $contentPadding;
+    final CoroutineScope $coroutineScope;
+    final Alignment.Horizontal $horizontalAlignment;
+    final Function0<PagerLazyLayoutItemProvider> $itemProviderLambda;
+    final Orientation $orientation;
+    final Function0<Integer> $pageCount;
+    final PageSize $pageSize;
+    final float $pageSpacing;
+    final boolean $reverseLayout;
+    final SnapPosition $snapPosition;
+    final PagerState $state;
+    final Alignment.Vertical $verticalAlignment;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public PagerMeasurePolicyKt$rememberPagerMeasurePolicy$1$1(PagerState pagerState, Orientation orientation, PaddingValues paddingValues, boolean z, float f, PageSize pageSize, Function0<PagerLazyLayoutItemProvider> function0, Function0<Integer> function02, Alignment.Vertical vertical, Alignment.Horizontal horizontal, int i, SnapPosition snapPosition, CoroutineScope coroutineScope) {
+    PagerMeasurePolicyKt$rememberPagerMeasurePolicy$1$1(PagerState pagerState, Orientation orientation, PaddingValues paddingValues, boolean z, float f, PageSize pageSize, Function0<PagerLazyLayoutItemProvider> function0, Function0<Integer> function02, Alignment.Vertical vertical, Alignment.Horizontal horizontal, int i, SnapPosition snapPosition, CoroutineScope coroutineScope) {
         this.$state = pagerState;
         this.$orientation = orientation;
         this.$contentPadding = paddingValues;
@@ -60,8 +56,7 @@ public final class PagerMeasurePolicyKt$rememberPagerMeasurePolicy$1$1 implement
         this.$coroutineScope = coroutineScope;
     }
 
-    @Override // androidx.compose.foundation.lazy.layout.LazyLayoutMeasurePolicy
-    /* renamed from: measure-0kLqBqw */
+    @Override
     public final MeasureResult mo1174measure0kLqBqw(final LazyLayoutMeasureScope lazyLayoutMeasureScope, final long j) {
         int i;
         int i2;
@@ -138,8 +133,8 @@ public final class PagerMeasurePolicyKt$rememberPagerMeasurePolicy$1$1 implement
             companion.restoreNonObservable(currentThreadSnapshot, makeCurrentNonObservable, readObserver);
             int i14 = m8113getMaxWidthimpl;
             int i15 = i3;
-            PagerMeasureResult m1332measurePager7L1iB3k = PagerMeasureKt.m1332measurePager7L1iB3k(lazyLayoutMeasureScope, this.$pageCount.invoke().intValue(), invoke, i14, i15, i10, i13, matchScrollPositionWithKey$foundation, currentPageOffset, m8132offsetNN6EwU, this.$orientation, this.$verticalAlignment, this.$horizontalAlignment, this.$reverseLayout, j2, coerceAtLeast, this.$beyondViewportPageCount, LazyLayoutBeyondBoundsStateKt.calculateLazyLayoutPinnedIndices(invoke, this.$state.getPinnedPages$foundation(), this.$state.getBeyondBoundsInfo$foundation()), this.$snapPosition, this.$state.m1336getPlacementScopeInvalidatorzYiylxw$foundation(), this.$coroutineScope, lazyLayoutMeasureScope2, new Function3() { // from class: androidx.compose.foundation.pager.PagerMeasurePolicyKt$rememberPagerMeasurePolicy$1$1$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function3
+            PagerMeasureResult m1332measurePager7L1iB3k = PagerMeasureKt.m1332measurePager7L1iB3k(lazyLayoutMeasureScope, this.$pageCount.invoke().intValue(), invoke, i14, i15, i10, i13, matchScrollPositionWithKey$foundation, currentPageOffset, m8132offsetNN6EwU, this.$orientation, this.$verticalAlignment, this.$horizontalAlignment, this.$reverseLayout, j2, coerceAtLeast, this.$beyondViewportPageCount, LazyLayoutBeyondBoundsStateKt.calculateLazyLayoutPinnedIndices(invoke, this.$state.getPinnedPages$foundation(), this.$state.getBeyondBoundsInfo$foundation()), this.$snapPosition, this.$state.m1336getPlacementScopeInvalidatorzYiylxw$foundation(), this.$coroutineScope, lazyLayoutMeasureScope2, new Function3() {
+                @Override
                 public final Object invoke(Object obj, Object obj2, Object obj3) {
                     MeasureResult layout;
                     Function1 function1 = (Function1) obj3;

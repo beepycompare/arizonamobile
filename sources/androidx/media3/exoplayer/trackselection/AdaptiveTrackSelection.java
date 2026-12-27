@@ -21,7 +21,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
-/* loaded from: classes3.dex */
 public class AdaptiveTrackSelection extends BaseTrackSelection {
     public static final float DEFAULT_BANDWIDTH_FRACTION = 0.7f;
     public static final float DEFAULT_BUFFERED_FRACTION_TO_LIVE_EDGE_FOR_QUALITY_INCREASE = 0.75f;
@@ -53,12 +52,11 @@ public class AdaptiveTrackSelection extends BaseTrackSelection {
         return ((long) i) <= j;
     }
 
-    @Override // androidx.media3.exoplayer.trackselection.ExoTrackSelection
+    @Override
     public Object getSelectionData() {
         return null;
     }
 
-    /* loaded from: classes3.dex */
     public static class Factory implements ExoTrackSelection.Factory {
         private final float bandwidthFraction;
         private final float bufferedFractionToLiveEdgeForQualityIncrease;
@@ -96,7 +94,7 @@ public class AdaptiveTrackSelection extends BaseTrackSelection {
             this.clock = clock;
         }
 
-        @Override // androidx.media3.exoplayer.trackselection.ExoTrackSelection.Factory
+        @Override
         public final ExoTrackSelection[] createTrackSelections(ExoTrackSelection.Definition[] definitionArr, BandwidthMeter bandwidthMeter, MediaSource.MediaPeriodId mediaPeriodId, Timeline timeline) {
             ExoTrackSelection createAdaptiveTrackSelection;
             ImmutableList adaptationCheckpoints = AdaptiveTrackSelection.getAdaptationCheckpoints(definitionArr);
@@ -149,23 +147,23 @@ public class AdaptiveTrackSelection extends BaseTrackSelection {
         this.latestBitrateEstimate = -2147483647L;
     }
 
-    @Override // androidx.media3.exoplayer.trackselection.BaseTrackSelection, androidx.media3.exoplayer.trackselection.ExoTrackSelection
+    @Override
     public void enable() {
         this.lastBufferEvaluationMs = C.TIME_UNSET;
         this.lastBufferEvaluationMediaChunk = null;
     }
 
-    @Override // androidx.media3.exoplayer.trackselection.BaseTrackSelection, androidx.media3.exoplayer.trackselection.ExoTrackSelection
+    @Override
     public void disable() {
         this.lastBufferEvaluationMediaChunk = null;
     }
 
-    @Override // androidx.media3.exoplayer.trackselection.BaseTrackSelection, androidx.media3.exoplayer.trackselection.ExoTrackSelection
+    @Override
     public void onPlaybackSpeed(float f) {
         this.playbackSpeed = f;
     }
 
-    @Override // androidx.media3.exoplayer.trackselection.ExoTrackSelection
+    @Override
     public void updateSelectedTrack(long j, long j2, long j3, List<? extends MediaChunk> list, MediaChunkIterator[] mediaChunkIteratorArr) {
         long elapsedRealtime = this.clock.elapsedRealtime();
         long nextChunkDurationUs = getNextChunkDurationUs(mediaChunkIteratorArr, list);
@@ -197,17 +195,17 @@ public class AdaptiveTrackSelection extends BaseTrackSelection {
         this.selectedIndex = determineIdealSelectedIndex;
     }
 
-    @Override // androidx.media3.exoplayer.trackselection.ExoTrackSelection
+    @Override
     public int getSelectedIndex() {
         return this.selectedIndex;
     }
 
-    @Override // androidx.media3.exoplayer.trackselection.ExoTrackSelection
+    @Override
     public int getSelectionReason() {
         return this.reason;
     }
 
-    @Override // androidx.media3.exoplayer.trackselection.BaseTrackSelection, androidx.media3.exoplayer.trackselection.ExoTrackSelection
+    @Override
     public int evaluateQueueSize(long j, List<? extends MediaChunk> list) {
         long elapsedRealtime = this.clock.elapsedRealtime();
         if (!shouldEvaluateQueueSize(elapsedRealtime, list)) {
@@ -234,7 +232,7 @@ public class AdaptiveTrackSelection extends BaseTrackSelection {
         return size;
     }
 
-    @Override // androidx.media3.exoplayer.trackselection.ExoTrackSelection
+    @Override
     public long getLatestBitrateEstimate() {
         return this.latestBitrateEstimate;
     }
@@ -324,7 +322,6 @@ public class AdaptiveTrackSelection extends BaseTrackSelection {
         return (((float) j2) * Math.max((f / this.playbackSpeed) - ((float) timeToFirstByteEstimateUs), 0.0f)) / f;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static ImmutableList<ImmutableList<AdaptationCheckpoint>> getAdaptationCheckpoints(ExoTrackSelection.Definition[] definitionArr) {
         ArrayList arrayList = new ArrayList();
         for (ExoTrackSelection.Definition definition : definitionArr) {
@@ -436,7 +433,6 @@ public class AdaptiveTrackSelection extends BaseTrackSelection {
         }
     }
 
-    /* loaded from: classes3.dex */
     public static final class AdaptationCheckpoint {
         public final long allocatedBandwidth;
         public final long totalBandwidth;

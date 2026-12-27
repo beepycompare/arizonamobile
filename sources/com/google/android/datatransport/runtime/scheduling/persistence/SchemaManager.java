@@ -7,9 +7,7 @@ import java.util.Arrays;
 import java.util.List;
 import javax.inject.Inject;
 import javax.inject.Named;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public final class SchemaManager extends SQLiteOpenHelper {
+final class SchemaManager extends SQLiteOpenHelper {
     private static final String CREATE_CONTEXTS_SQL_V1 = "CREATE TABLE transport_contexts (_id INTEGER PRIMARY KEY, backend_name TEXT NOT NULL, priority INTEGER NOT NULL, next_request_ms INTEGER NOT NULL)";
     private static final String CREATE_CONTEXT_BACKEND_PRIORITY_INDEX_V1 = "CREATE UNIQUE INDEX contexts_backend_priority on transport_contexts(backend_name, priority)";
     private static final String CREATE_EVENTS_SQL_V1 = "CREATE TABLE events (_id INTEGER PRIMARY KEY, context_id INTEGER NOT NULL, transport_name TEXT NOT NULL, timestamp_ms INTEGER NOT NULL, uptime_ms INTEGER NOT NULL, payload BLOB NOT NULL, code INTEGER, num_attempts INTEGER NOT NULL,FOREIGN KEY (context_id) REFERENCES transport_contexts(_id) ON DELETE CASCADE)";
@@ -38,56 +36,55 @@ public final class SchemaManager extends SQLiteOpenHelper {
     private static final String CREATE_INITIAL_GLOBAL_LOG_EVENT_STATE_VALUE_SQL = "INSERT INTO global_log_event_state VALUES (" + System.currentTimeMillis() + ")";
     static int SCHEMA_VERSION = 7;
 
-    /* loaded from: classes4.dex */
     public interface Migration {
         void upgrade(SQLiteDatabase sQLiteDatabase);
     }
 
     static {
-        Migration migration = new Migration() { // from class: com.google.android.datatransport.runtime.scheduling.persistence.SchemaManager$$ExternalSyntheticLambda0
-            @Override // com.google.android.datatransport.runtime.scheduling.persistence.SchemaManager.Migration
+        Migration migration = new Migration() {
+            @Override
             public final void upgrade(SQLiteDatabase sQLiteDatabase) {
                 SchemaManager.lambda$static$0(sQLiteDatabase);
             }
         };
         MIGRATE_TO_V1 = migration;
-        Migration migration2 = new Migration() { // from class: com.google.android.datatransport.runtime.scheduling.persistence.SchemaManager$$ExternalSyntheticLambda1
-            @Override // com.google.android.datatransport.runtime.scheduling.persistence.SchemaManager.Migration
+        Migration migration2 = new Migration() {
+            @Override
             public final void upgrade(SQLiteDatabase sQLiteDatabase) {
                 SchemaManager.lambda$static$1(sQLiteDatabase);
             }
         };
         MIGRATE_TO_V2 = migration2;
-        Migration migration3 = new Migration() { // from class: com.google.android.datatransport.runtime.scheduling.persistence.SchemaManager$$ExternalSyntheticLambda2
-            @Override // com.google.android.datatransport.runtime.scheduling.persistence.SchemaManager.Migration
+        Migration migration3 = new Migration() {
+            @Override
             public final void upgrade(SQLiteDatabase sQLiteDatabase) {
                 sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN payload_encoding TEXT");
             }
         };
         MIGRATE_TO_V3 = migration3;
-        Migration migration4 = new Migration() { // from class: com.google.android.datatransport.runtime.scheduling.persistence.SchemaManager$$ExternalSyntheticLambda3
-            @Override // com.google.android.datatransport.runtime.scheduling.persistence.SchemaManager.Migration
+        Migration migration4 = new Migration() {
+            @Override
             public final void upgrade(SQLiteDatabase sQLiteDatabase) {
                 SchemaManager.lambda$static$3(sQLiteDatabase);
             }
         };
         MIGRATE_TO_V4 = migration4;
-        Migration migration5 = new Migration() { // from class: com.google.android.datatransport.runtime.scheduling.persistence.SchemaManager$$ExternalSyntheticLambda4
-            @Override // com.google.android.datatransport.runtime.scheduling.persistence.SchemaManager.Migration
+        Migration migration5 = new Migration() {
+            @Override
             public final void upgrade(SQLiteDatabase sQLiteDatabase) {
                 SchemaManager.lambda$static$4(sQLiteDatabase);
             }
         };
         MIGRATION_TO_V5 = migration5;
-        Migration migration6 = new Migration() { // from class: com.google.android.datatransport.runtime.scheduling.persistence.SchemaManager$$ExternalSyntheticLambda5
-            @Override // com.google.android.datatransport.runtime.scheduling.persistence.SchemaManager.Migration
+        Migration migration6 = new Migration() {
+            @Override
             public final void upgrade(SQLiteDatabase sQLiteDatabase) {
                 sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN product_id INTEGER");
             }
         };
         MIGRATE_TO_V6 = migration6;
-        Migration migration7 = new Migration() { // from class: com.google.android.datatransport.runtime.scheduling.persistence.SchemaManager$$ExternalSyntheticLambda6
-            @Override // com.google.android.datatransport.runtime.scheduling.persistence.SchemaManager.Migration
+        Migration migration7 = new Migration() {
+            @Override
             public final void upgrade(SQLiteDatabase sQLiteDatabase) {
                 SchemaManager.lambda$static$6(sQLiteDatabase);
             }
@@ -96,8 +93,7 @@ public final class SchemaManager extends SQLiteOpenHelper {
         INCREMENTAL_MIGRATIONS = Arrays.asList(migration, migration2, migration3, migration4, migration5, migration6, migration7);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ void lambda$static$0(SQLiteDatabase sQLiteDatabase) {
+    static void lambda$static$0(SQLiteDatabase sQLiteDatabase) {
         sQLiteDatabase.execSQL(CREATE_EVENTS_SQL_V1);
         sQLiteDatabase.execSQL(CREATE_EVENT_METADATA_SQL_V1);
         sQLiteDatabase.execSQL(CREATE_CONTEXTS_SQL_V1);
@@ -105,22 +101,19 @@ public final class SchemaManager extends SQLiteOpenHelper {
         sQLiteDatabase.execSQL(CREATE_CONTEXT_BACKEND_PRIORITY_INDEX_V1);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ void lambda$static$1(SQLiteDatabase sQLiteDatabase) {
+    static void lambda$static$1(SQLiteDatabase sQLiteDatabase) {
         sQLiteDatabase.execSQL("ALTER TABLE transport_contexts ADD COLUMN extras BLOB");
         sQLiteDatabase.execSQL("CREATE UNIQUE INDEX contexts_backend_priority_extras on transport_contexts(backend_name, priority, extras)");
         sQLiteDatabase.execSQL("DROP INDEX contexts_backend_priority");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ void lambda$static$3(SQLiteDatabase sQLiteDatabase) {
+    static void lambda$static$3(SQLiteDatabase sQLiteDatabase) {
         sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN inline BOOLEAN NOT NULL DEFAULT 1");
         sQLiteDatabase.execSQL(DROP_PAYLOADS_SQL);
         sQLiteDatabase.execSQL(CREATE_PAYLOADS_TABLE_V4);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ void lambda$static$4(SQLiteDatabase sQLiteDatabase) {
+    static void lambda$static$4(SQLiteDatabase sQLiteDatabase) {
         sQLiteDatabase.execSQL(DROP_LOG_EVENT_DROPPED_SQL);
         sQLiteDatabase.execSQL(DROP_GLOBAL_LOG_EVENT_STATE_SQL);
         sQLiteDatabase.execSQL(CREATE_LOG_EVENT_DROPPED_TABLE);
@@ -128,22 +121,20 @@ public final class SchemaManager extends SQLiteOpenHelper {
         sQLiteDatabase.execSQL(CREATE_INITIAL_GLOBAL_LOG_EVENT_STATE_VALUE_SQL);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ void lambda$static$6(SQLiteDatabase sQLiteDatabase) {
+    static void lambda$static$6(SQLiteDatabase sQLiteDatabase) {
         sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN pseudonymous_id TEXT");
         sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN experiment_ids_clear_blob BLOB");
         sQLiteDatabase.execSQL("ALTER TABLE events ADD COLUMN experiment_ids_encrypted_blob BLOB");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
     @Inject
-    public SchemaManager(Context context, @Named("SQLITE_DB_NAME") String str, @Named("SCHEMA_VERSION") int i) {
+    SchemaManager(Context context, @Named("SQLITE_DB_NAME") String str, @Named("SCHEMA_VERSION") int i) {
         super(context, str, (SQLiteDatabase.CursorFactory) null, i);
         this.configured = false;
         this.schemaVersion = i;
     }
 
-    @Override // android.database.sqlite.SQLiteOpenHelper
+    @Override
     public void onConfigure(SQLiteDatabase sQLiteDatabase) {
         this.configured = true;
         sQLiteDatabase.rawQuery("PRAGMA busy_timeout=0;", new String[0]).close();
@@ -157,7 +148,7 @@ public final class SchemaManager extends SQLiteOpenHelper {
         onConfigure(sQLiteDatabase);
     }
 
-    @Override // android.database.sqlite.SQLiteOpenHelper
+    @Override
     public void onCreate(SQLiteDatabase sQLiteDatabase) {
         onCreate(sQLiteDatabase, this.schemaVersion);
     }
@@ -167,13 +158,13 @@ public final class SchemaManager extends SQLiteOpenHelper {
         upgrade(sQLiteDatabase, 0, i);
     }
 
-    @Override // android.database.sqlite.SQLiteOpenHelper
+    @Override
     public void onUpgrade(SQLiteDatabase sQLiteDatabase, int i, int i2) {
         ensureConfigured(sQLiteDatabase);
         upgrade(sQLiteDatabase, i, i2);
     }
 
-    @Override // android.database.sqlite.SQLiteOpenHelper
+    @Override
     public void onDowngrade(SQLiteDatabase sQLiteDatabase, int i, int i2) {
         sQLiteDatabase.execSQL(DROP_EVENTS_SQL);
         sQLiteDatabase.execSQL(DROP_EVENT_METADATA_SQL);
@@ -184,7 +175,7 @@ public final class SchemaManager extends SQLiteOpenHelper {
         onCreate(sQLiteDatabase, i2);
     }
 
-    @Override // android.database.sqlite.SQLiteOpenHelper
+    @Override
     public void onOpen(SQLiteDatabase sQLiteDatabase) {
         ensureConfigured(sQLiteDatabase);
     }

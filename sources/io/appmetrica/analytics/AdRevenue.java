@@ -5,7 +5,6 @@ import io.appmetrica.analytics.impl.Oo;
 import java.math.BigDecimal;
 import java.util.Currency;
 import java.util.Map;
-/* loaded from: classes5.dex */
 public class AdRevenue {
     public final String adNetwork;
     public final String adPlacementId;
@@ -18,11 +17,8 @@ public class AdRevenue {
     public final Map<String, String> payload;
     public final String precision;
 
-    /* loaded from: classes5.dex */
     public static class Builder {
-
-        /* renamed from: a  reason: collision with root package name */
-        private final BigDecimal f210a;
+        private final BigDecimal f209a;
         private final Currency b;
         private AdType c;
         private String d;
@@ -33,12 +29,12 @@ public class AdRevenue {
         private String i;
         private Map j;
 
-        /* synthetic */ Builder(BigDecimal bigDecimal, Currency currency, int i) {
+        Builder(BigDecimal bigDecimal, Currency currency, int i) {
             this(bigDecimal, currency);
         }
 
         public AdRevenue build() {
-            return new AdRevenue(this.f210a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, 0);
+            return new AdRevenue(this.f209a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, 0);
         }
 
         public Builder withAdNetwork(String str) {
@@ -82,12 +78,12 @@ public class AdRevenue {
         }
 
         private Builder(BigDecimal bigDecimal, Currency currency) {
-            this.f210a = bigDecimal;
+            this.f209a = bigDecimal;
             this.b = currency;
         }
     }
 
-    /* synthetic */ AdRevenue(BigDecimal bigDecimal, Currency currency, AdType adType, String str, String str2, String str3, String str4, String str5, String str6, Map map, int i) {
+    AdRevenue(BigDecimal bigDecimal, Currency currency, AdType adType, String str, String str2, String str3, String str4, String str5, String str6, Map map, int i) {
         this(bigDecimal, currency, adType, str, str2, str3, str4, str5, str6, map);
     }
 

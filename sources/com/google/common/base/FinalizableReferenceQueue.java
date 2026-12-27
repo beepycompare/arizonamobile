@@ -13,7 +13,6 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public class FinalizableReferenceQueue implements Closeable {
     private static final String FINALIZER_CLASS_NAME = "com.google.common.base.internal.Finalizer";
     private static final Logger logger = Logger.getLogger(FinalizableReferenceQueue.class.getName());
@@ -22,9 +21,7 @@ public class FinalizableReferenceQueue implements Closeable {
     final ReferenceQueue<Object> queue;
     final boolean threadStarted;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public interface FinalizerLoader {
+    interface FinalizerLoader {
         @CheckForNull
         Class<?> loadFinalizer();
     }
@@ -47,14 +44,13 @@ public class FinalizableReferenceQueue implements Closeable {
         this.threadStarted = z;
     }
 
-    @Override // java.io.Closeable, java.lang.AutoCloseable
+    @Override
     public void close() {
         this.frqRef.enqueue();
         cleanUp();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void cleanUp() {
+    void cleanUp() {
         if (this.threadStarted) {
             return;
         }
@@ -82,14 +78,13 @@ public class FinalizableReferenceQueue implements Closeable {
         throw new AssertionError();
     }
 
-    /* loaded from: classes4.dex */
     static class SystemLoader implements FinalizerLoader {
         static boolean disabled;
 
         SystemLoader() {
         }
 
-        @Override // com.google.common.base.FinalizableReferenceQueue.FinalizerLoader
+        @Override
         @CheckForNull
         public Class<?> loadFinalizer() {
             if (disabled) {
@@ -111,14 +106,13 @@ public class FinalizableReferenceQueue implements Closeable {
         }
     }
 
-    /* loaded from: classes4.dex */
     static class DecoupledLoader implements FinalizerLoader {
         private static final String LOADING_ERROR = "Could not load Finalizer in its own class loader. Loading Finalizer in the current class loader instead. As a result, you will not be able to garbage collect this class loader. To support reclaiming this class loader, either resolve the underlying issue, or move Guava to your system class path.";
 
         DecoupledLoader() {
         }
 
-        @Override // com.google.common.base.FinalizableReferenceQueue.FinalizerLoader
+        @Override
         @CheckForNull
         public Class<?> loadFinalizer() {
             try {
@@ -147,12 +141,11 @@ public class FinalizableReferenceQueue implements Closeable {
         }
     }
 
-    /* loaded from: classes4.dex */
     static class DirectLoader implements FinalizerLoader {
         DirectLoader() {
         }
 
-        @Override // com.google.common.base.FinalizableReferenceQueue.FinalizerLoader
+        @Override
         public Class<?> loadFinalizer() {
             try {
                 return Class.forName(FinalizableReferenceQueue.FINALIZER_CLASS_NAME);

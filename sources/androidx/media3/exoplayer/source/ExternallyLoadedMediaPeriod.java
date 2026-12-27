@@ -20,7 +20,6 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes3.dex */
 final class ExternallyLoadedMediaPeriod implements MediaPeriod {
     private final ExternalLoader externalLoader;
     private final AtomicBoolean loadingFinished;
@@ -31,25 +30,25 @@ final class ExternallyLoadedMediaPeriod implements MediaPeriod {
     private final TrackGroupArray tracks;
     private final Uri uri;
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod
+    @Override
     public void discardBuffer(long j, boolean z) {
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod
+    @Override
     public long getAdjustedSeekPositionUs(long j, SeekParameters seekParameters) {
         return j;
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod
+    @Override
     public void maybeThrowPrepareError() {
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod
+    @Override
     public long readDiscontinuity() {
         return C.TIME_UNSET;
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod, androidx.media3.exoplayer.source.SequenceableLoader
+    @Override
     public void reevaluateBuffer(long j) {
     }
 
@@ -64,30 +63,30 @@ final class ExternallyLoadedMediaPeriod implements MediaPeriod {
         this.sampleStreams = new ArrayList<>();
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod
+    @Override
     public void prepare(MediaPeriod.Callback callback, long j) {
         callback.onPrepared(this);
         ListenableFuture<?> load = this.externalLoader.load(new ExternalLoader.LoadRequest(this.uri));
         this.loadingFuture = load;
-        Futures.addCallback(load, new FutureCallback<Object>() { // from class: androidx.media3.exoplayer.source.ExternallyLoadedMediaPeriod.1
-            @Override // com.google.common.util.concurrent.FutureCallback
+        Futures.addCallback(load, new FutureCallback<Object>() {
+            @Override
             public void onSuccess(Object obj) {
                 ExternallyLoadedMediaPeriod.this.loadingFinished.set(true);
             }
 
-            @Override // com.google.common.util.concurrent.FutureCallback
+            @Override
             public void onFailure(Throwable th) {
                 ExternallyLoadedMediaPeriod.this.loadingThrowable.set(th);
             }
         }, MoreExecutors.directExecutor());
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod
+    @Override
     public TrackGroupArray getTrackGroups() {
         return this.tracks;
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod
+    @Override
     public long selectTracks(ExoTrackSelection[] exoTrackSelectionArr, boolean[] zArr, SampleStream[] sampleStreamArr, boolean[] zArr2, long j) {
         for (int i = 0; i < exoTrackSelectionArr.length; i++) {
             SampleStream sampleStream = sampleStreamArr[i];
@@ -105,7 +104,7 @@ final class ExternallyLoadedMediaPeriod implements MediaPeriod {
         return j;
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod
+    @Override
     public long seekToUs(long j) {
         for (int i = 0; i < this.sampleStreams.size(); i++) {
             this.sampleStreams.get(i).reset();
@@ -113,22 +112,22 @@ final class ExternallyLoadedMediaPeriod implements MediaPeriod {
         return j;
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod, androidx.media3.exoplayer.source.SequenceableLoader
+    @Override
     public long getBufferedPositionUs() {
         return this.loadingFinished.get() ? Long.MIN_VALUE : 0L;
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod, androidx.media3.exoplayer.source.SequenceableLoader
+    @Override
     public long getNextLoadPositionUs() {
         return this.loadingFinished.get() ? Long.MIN_VALUE : 0L;
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod, androidx.media3.exoplayer.source.SequenceableLoader
+    @Override
     public boolean continueLoading(LoadingInfo loadingInfo) {
         return !this.loadingFinished.get();
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaPeriod, androidx.media3.exoplayer.source.SequenceableLoader
+    @Override
     public boolean isLoading() {
         return !this.loadingFinished.get();
     }
@@ -140,14 +139,13 @@ final class ExternallyLoadedMediaPeriod implements MediaPeriod {
         }
     }
 
-    /* loaded from: classes3.dex */
     private final class SampleStreamImpl implements SampleStream {
         private static final int STREAM_STATE_END_OF_STREAM = 2;
         private static final int STREAM_STATE_SEND_FORMAT = 0;
         private static final int STREAM_STATE_SEND_SAMPLE = 1;
         private int streamState = 0;
 
-        @Override // androidx.media3.exoplayer.source.SampleStream
+        @Override
         public int skipData(long j) {
             return 0;
         }
@@ -161,12 +159,12 @@ final class ExternallyLoadedMediaPeriod implements MediaPeriod {
             }
         }
 
-        @Override // androidx.media3.exoplayer.source.SampleStream
+        @Override
         public boolean isReady() {
             return ExternallyLoadedMediaPeriod.this.loadingFinished.get();
         }
 
-        @Override // androidx.media3.exoplayer.source.SampleStream
+        @Override
         public void maybeThrowError() throws IOException {
             Throwable th = (Throwable) ExternallyLoadedMediaPeriod.this.loadingThrowable.get();
             if (th != null) {
@@ -174,7 +172,7 @@ final class ExternallyLoadedMediaPeriod implements MediaPeriod {
             }
         }
 
-        @Override // androidx.media3.exoplayer.source.SampleStream
+        @Override
         public int readData(FormatHolder formatHolder, DecoderInputBuffer decoderInputBuffer, int i) {
             int i2 = this.streamState;
             if (i2 == 2) {

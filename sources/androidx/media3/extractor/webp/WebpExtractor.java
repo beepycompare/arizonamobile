@@ -7,7 +7,6 @@ import androidx.media3.extractor.ExtractorOutput;
 import androidx.media3.extractor.PositionHolder;
 import androidx.media3.extractor.SingleSampleExtractor;
 import java.io.IOException;
-/* loaded from: classes3.dex */
 public final class WebpExtractor implements Extractor {
     private static final int FILE_SIGNATURE_SEGMENT_LENGTH = 4;
     private static final int RIFF_FILE_SIGNATURE = 1380533830;
@@ -15,11 +14,11 @@ public final class WebpExtractor implements Extractor {
     private final ParsableByteArray scratch = new ParsableByteArray(4);
     private final SingleSampleExtractor imageExtractor = new SingleSampleExtractor(-1, -1, "image/webp");
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public void release() {
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public boolean sniff(ExtractorInput extractorInput) throws IOException {
         this.scratch.reset(4);
         extractorInput.peekFully(this.scratch.getData(), 0, 4);
@@ -32,17 +31,17 @@ public final class WebpExtractor implements Extractor {
         return this.scratch.readUnsignedInt() == 1464156752;
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public void init(ExtractorOutput extractorOutput) {
         this.imageExtractor.init(extractorOutput);
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public int read(ExtractorInput extractorInput, PositionHolder positionHolder) throws IOException {
         return this.imageExtractor.read(extractorInput, positionHolder);
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public void seek(long j, long j2) {
         this.imageExtractor.seek(j, j2);
     }

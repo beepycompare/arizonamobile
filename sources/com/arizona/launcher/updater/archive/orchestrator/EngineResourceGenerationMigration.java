@@ -18,14 +18,12 @@ import com.arizona.launcher.updater.archive.state.ArchiveStateLoadResult;
 import com.arizona.launcher.updater.archive.state.ArchiveUpdaterState;
 import com.arizona.launcher.updater.archive.state.DurableArchiveStateStore;
 import com.arizona.launcher.updater.archive.transaction.ArchiveOwnershipDiffPlanner;
-import com.arizona.launcher.updater.archive.transaction.ArchiveOwnershipException;
 import com.google.firebase.messaging.Constants;
 import com.google.firebase.remoteconfig.RemoteConfigConstants;
 import com.miami.game.core.settings.game_test.GameTestScriptPreferences;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
@@ -40,9 +38,7 @@ import kotlin.io.FilesKt;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.StringsKt;
-/* compiled from: EngineResourceGenerationMigration.kt */
 @Metadata(d1 = {"\u0000|\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0010\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\b\u0001\u0018\u0000 :2\u00020\u0001:\u00029:B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u000e\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\tJ\"\u0010\n\u001a\u0014\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u00020\r\u0012\u0004\u0012\u00020\u000e0\f0\u000b2\u0006\u0010\u000f\u001a\u00020\u0010H\u0002J4\u0010\u0011\u001a\b\u0012\u0004\u0012\u00020\r0\u000b2\u0006\u0010\u0012\u001a\u00020\u00132\b\u0010\u0014\u001a\u0004\u0018\u00010\u00132\b\u0010\u0015\u001a\u0004\u0018\u00010\u00162\b\u0010\u0017\u001a\u0004\u0018\u00010\u0016H\u0002J\u0012\u0010\u0018\u001a\u0004\u0018\u00010\u00192\u0006\u0010\b\u001a\u00020\tH\u0002J\u0010\u0010\u001a\u001a\u00020\u001b2\u0006\u0010\b\u001a\u00020\tH\u0002J\u0012\u0010\u001c\u001a\u0004\u0018\u00010\u00192\u0006\u0010\b\u001a\u00020\tH\u0002J\u0010\u0010\u001d\u001a\u00020\u001e2\u0006\u0010\u000f\u001a\u00020\u0010H\u0002J\u0010\u0010\u001f\u001a\u00020\u00102\u0006\u0010 \u001a\u00020!H\u0002J0\u0010\"\u001a\u00020\u001e2\u0006\u0010#\u001a\u00020\u00102\u0006\u0010$\u001a\u00020\u00102\u0006\u0010%\u001a\u00020\r2\u0006\u0010&\u001a\u00020\r2\u0006\u0010'\u001a\u00020\u001bH\u0002J\u0018\u0010(\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u00102\u0006\u0010)\u001a\u00020\rH\u0002J\u0010\u0010*\u001a\u00020\u001e2\u0006\u0010\u000f\u001a\u00020\u0010H\u0002J\u0010\u0010+\u001a\u00020\u001e2\u0006\u0010\u000f\u001a\u00020\u0010H\u0002J\u0010\u0010,\u001a\u00020\u001e2\u0006\u0010#\u001a\u00020\u0010H\u0002J\u0018\u0010-\u001a\u00020\u001e2\u0006\u0010.\u001a\u00020\u00102\u0006\u0010/\u001a\u00020\rH\u0002J\u0010\u00100\u001a\u00020\u000e2\u0006\u0010.\u001a\u00020\u0010H\u0002J\u0018\u00101\u001a\u0002022\u0006\u0010 \u001a\u00020!2\u0006\u00103\u001a\u00020\rH\u0002J\u0018\u00104\u001a\u00020\u00102\u0006\u0010#\u001a\u00020\u00102\u0006\u0010)\u001a\u00020\rH\u0002J\u0018\u00105\u001a\u00020\u00192\u0006\u00106\u001a\u0002072\u0006\u00108\u001a\u00020\rH\u0002R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000Ê\u0001\f\b<\u0012\b\b=\u0012\u0004\b\u0003\u0010\u0000¨\u0006;"}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/EngineResourceGenerationMigration;", "", "nodeInspector", "Lcom/arizona/launcher/updater/archive/io/ArchiveNodeInspector;", "<init>", "(Lcom/arizona/launcher/updater/archive/io/ArchiveNodeInspector;)V", "cleanup", "Lcom/arizona/launcher/updater/archive/orchestrator/EngineResourceCleanupResult;", "request", "Lcom/arizona/launcher/updater/archive/orchestrator/EngineResourceCleanupRequest;", "legacyDirectoryTargets", "", "Lkotlin/Pair;", "", "Lcom/arizona/launcher/updater/archive/io/ArchiveFsNodeType;", "gameRoot", "Ljava/io/File;", "ownedRelativePaths", "baseDesired", "Lcom/arizona/launcher/updater/archive/model/ArchiveManifest;", "viceDesired", "baseState", "Lcom/arizona/launcher/updater/archive/state/ArchiveUpdaterState;", "viceState", "preflightOwnedRoots", "Lcom/arizona/launcher/updater/archive/orchestrator/EngineResourceCleanupResult$Failure;", "isFallbackCacheAnchor", "", "validateFallbackAnchor", "restoreEmptyFallbackAnchor", "", "stateRoot", "store", "Lcom/arizona/launcher/updater/archive/state/DurableArchiveStateStore;", "requireExpectedChain", "root", "actual", "relative", Constants.ScionAnalytics.PARAM_LABEL, "allowFinalSymlink", "inspectLiveFile", "relativePath", "validateMapCache", "deleteMapCache", "deleteOwnedTree", "deleteExact", UtilsKt.SCHEME_FILE, "description", "inspect", "loadJournal", "Lcom/arizona/launcher/updater/archive/orchestrator/EngineResourceGenerationMigration$JournalLoad;", "lane", "relativeFile", "failure", "code", "Lcom/arizona/launcher/updater/archive/orchestrator/ArchiveUpdateCheckBlockCode;", UpdateServiceContract.BundleKey.DETAIL, "JournalLoad", "Companion", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class EngineResourceGenerationMigration {
     public static final String MAP_CACHE_FILE = "MAPCACHE.BIN";
     private final ArchiveNodeInspector nodeInspector;
@@ -50,11 +46,9 @@ public final class EngineResourceGenerationMigration {
     public static final int $stable = 8;
     private static final Set<String> PROTECTED_ROOTS = SetsKt.setOf((Object[]) new String[]{"logcat", "recent-log-share", "azvoice", "modloader", GameTestScriptPreferences.IMPORTED_SCRIPT_DIR, GameTestScriptPreferences.SCREENSHOT_OUTPUT_DIR});
 
-    /* compiled from: EngineResourceGenerationMigration.kt */
     @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
 
         static {
             int[] iArr = new int[ArchiveFsNodeType.values().length];
@@ -87,147 +81,16 @@ public final class EngineResourceGenerationMigration {
         this.nodeInspector = nodeInspector;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:114:0x00fd A[SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:116:0x00ad A[SYNTHETIC] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final EngineResourceCleanupResult cleanup(EngineResourceCleanupRequest request) {
-        Object obj;
-        EngineResourceCleanupResult.Failure validateFallbackAnchor;
-        Intrinsics.checkNotNullParameter(request, "request");
-        EngineResourceCleanupResult.Failure preflightOwnedRoots = preflightOwnedRoots(request);
-        if (preflightOwnedRoots != null) {
-            return preflightOwnedRoots;
-        }
-        boolean isFallbackCacheAnchor = isFallbackCacheAnchor(request);
-        if (!isFallbackCacheAnchor || (validateFallbackAnchor = validateFallbackAnchor(request)) == null) {
-            File absoluteFile = request.getGameRoot().getAbsoluteFile();
-            JournalLoad loadJournal = loadJournal(request.getBaseStateStore(), "BASE");
-            if (!(loadJournal instanceof JournalLoad.Ready)) {
-                if (loadJournal instanceof JournalLoad.Failed) {
-                    return ((JournalLoad.Failed) loadJournal).getFailure();
-                }
-                throw new NoWhenBranchMatchedException();
-            }
-            ArchiveUpdaterState state = ((JournalLoad.Ready) loadJournal).getState();
-            JournalLoad loadJournal2 = loadJournal(request.getViceStateStore(), "VICE");
-            if (!(loadJournal2 instanceof JournalLoad.Ready)) {
-                if (loadJournal2 instanceof JournalLoad.Failed) {
-                    return ((JournalLoad.Failed) loadJournal2).getFailure();
-                }
-                throw new NoWhenBranchMatchedException();
-            }
-            try {
-                List<String> ownedRelativePaths = ownedRelativePaths(request.getBaseDesired(), request.getViceDesired(), state, ((JournalLoad.Ready) loadJournal2).getState());
-                Companion companion = Companion;
-                Iterator<T> it = ownedRelativePaths.iterator();
-                while (true) {
-                    if (!it.hasNext()) {
-                        obj = null;
-                        break;
-                    }
-                    obj = it.next();
-                    if (companion.isProtectedRelativePath$app((String) obj)) {
-                        break;
-                    }
-                }
-                String str = (String) obj;
-                if (str != null) {
-                    return failure(ArchiveUpdateCheckBlockCode.STATE_INVALID, "Resource generation migration refuses protected path '" + str + "'");
-                }
-                try {
-                    ArrayList arrayList = new ArrayList();
-                    for (String str2 : ownedRelativePaths) {
-                        Intrinsics.checkNotNull(absoluteFile);
-                        int i = WhenMappings.$EnumSwitchMapping$0[inspectLiveFile(absoluteFile, str2).ordinal()];
-                        if (i != 1) {
-                            if (i == 2) {
-                                if (!StringsKt.contains$default((CharSequence) str2, '/', false, 2, (Object) null)) {
-                                    if (str2 == null) {
-                                        arrayList.add(str2);
-                                    }
-                                }
-                            } else {
-                                throw new IOException("Live resource path '" + str2 + "' is not a regular file");
-                            }
-                        }
-                        str2 = null;
-                        if (str2 == null) {
-                        }
-                    }
-                    ArrayList<String> arrayList2 = arrayList;
-                    Intrinsics.checkNotNull(absoluteFile);
-                    List<Pair<String, ArchiveFsNodeType>> legacyDirectoryTargets = legacyDirectoryTargets(absoluteFile);
-                    validateMapCache(absoluteFile);
-                    try {
-                        for (String str3 : arrayList2) {
-                            int i2 = WhenMappings.$EnumSwitchMapping$0[inspectLiveFile(absoluteFile, str3).ordinal()];
-                            if (i2 != 1) {
-                                if (i2 == 2) {
-                                    deleteExact(relativeFile(absoluteFile, str3), "live resource file '" + str3 + "'");
-                                } else {
-                                    throw new IOException("Live resource path '" + str3 + "' is not a regular file");
-                                }
-                            }
-                        }
-                        Iterator<T> it2 = legacyDirectoryTargets.iterator();
-                        while (it2.hasNext()) {
-                            Pair pair = (Pair) it2.next();
-                            String str4 = (String) pair.component1();
-                            ArchiveFsNodeType archiveFsNodeType = (ArchiveFsNodeType) pair.component2();
-                            ArchiveFsNodeType inspectLiveFile = inspectLiveFile(absoluteFile, str4);
-                            if (WhenMappings.$EnumSwitchMapping$0[inspectLiveFile.ordinal()] != 1) {
-                                if (inspectLiveFile == archiveFsNodeType) {
-                                    deleteExact(relativeFile(absoluteFile, str4), "legacy resource '" + str4 + "'");
-                                } else {
-                                    throw new IOException("Legacy resource '" + str4 + "' changed type to " + inspectLiveFile);
-                                }
-                            }
-                        }
-                        deleteMapCache(absoluteFile);
-                        File absoluteFile2 = request.getWorkRoot().getAbsoluteFile();
-                        Intrinsics.checkNotNullExpressionValue(absoluteFile2, "getAbsoluteFile(...)");
-                        deleteOwnedTree(absoluteFile2);
-                        File absoluteFile3 = request.getBaseDownloadRoot().getAbsoluteFile();
-                        Intrinsics.checkNotNullExpressionValue(absoluteFile3, "getAbsoluteFile(...)");
-                        deleteOwnedTree(absoluteFile3);
-                        File absoluteFile4 = request.getViceDownloadRoot().getAbsoluteFile();
-                        Intrinsics.checkNotNullExpressionValue(absoluteFile4, "getAbsoluteFile(...)");
-                        deleteOwnedTree(absoluteFile4);
-                        request.getBaseStateStore().clear();
-                        request.getViceStateStore().clear();
-                        if (isFallbackCacheAnchor) {
-                            restoreEmptyFallbackAnchor(request.getGameRoot());
-                        }
-                        return EngineResourceCleanupResult.Success.INSTANCE;
-                    } catch (IOException e) {
-                        ArchiveUpdateCheckBlockCode archiveUpdateCheckBlockCode = ArchiveUpdateCheckBlockCode.STATE_IO_FAILED;
-                        String message = e.getMessage();
-                        if (message == null) {
-                            message = "resource generation cleanup failed";
-                        }
-                        return failure(archiveUpdateCheckBlockCode, message);
-                    }
-                } catch (IOException e2) {
-                    ArchiveUpdateCheckBlockCode archiveUpdateCheckBlockCode2 = ArchiveUpdateCheckBlockCode.STATE_INVALID;
-                    String message2 = e2.getMessage();
-                    if (message2 == null) {
-                        message2 = "unsafe live resource path";
-                    }
-                    return failure(archiveUpdateCheckBlockCode2, message2);
-                }
-            } catch (ArchiveOwnershipException e3) {
-                ArchiveUpdateCheckBlockCode archiveUpdateCheckBlockCode3 = ArchiveUpdateCheckBlockCode.STATE_INVALID;
-                String message3 = e3.getMessage();
-                return failure(archiveUpdateCheckBlockCode3, message3 != null ? message3 : "unsafe path");
-            } catch (IllegalArgumentException e4) {
-                ArchiveUpdateCheckBlockCode archiveUpdateCheckBlockCode4 = ArchiveUpdateCheckBlockCode.STATE_INVALID;
-                String message4 = e4.getMessage();
-                return failure(archiveUpdateCheckBlockCode4, message4 != null ? message4 : "unsafe path");
-            }
-        }
-        return validateFallbackAnchor;
+    public final com.arizona.launcher.updater.archive.orchestrator.EngineResourceCleanupResult cleanup(com.arizona.launcher.updater.archive.orchestrator.EngineResourceCleanupRequest r15) {
+        /*
+            Method dump skipped, instructions count: 658
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.arizona.launcher.updater.archive.orchestrator.EngineResourceGenerationMigration.cleanup(com.arizona.launcher.updater.archive.orchestrator.EngineResourceCleanupRequest):com.arizona.launcher.updater.archive.orchestrator.EngineResourceCleanupResult");
     }
 
     private final List<Pair<String, ArchiveFsNodeType>> legacyDirectoryTargets(File file) {
@@ -682,20 +545,15 @@ public final class EngineResourceGenerationMigration {
         return new EngineResourceCleanupResult.Failure(archiveUpdateCheckBlockCode, str);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: EngineResourceGenerationMigration.kt */
     @Metadata(d1 = {"\u0000\u0016\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\br\u0018\u00002\u00020\u0001:\u0002\u0002\u0003\u0082\u0001\u0002\u0004\u0005¨\u0006\u0006À\u0006\u0003"}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/EngineResourceGenerationMigration$JournalLoad;", "", "Ready", "Failed", "Lcom/arizona/launcher/updater/archive/orchestrator/EngineResourceGenerationMigration$JournalLoad$Failed;", "Lcom/arizona/launcher/updater/archive/orchestrator/EngineResourceGenerationMigration$JournalLoad$Ready;", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public interface JournalLoad {
+    private interface JournalLoad {
 
-        /* compiled from: EngineResourceGenerationMigration.kt */
         @Metadata(d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0087\b\u0018\u00002\u00020\u0001B\u0011\u0012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u000b\u0010\b\u001a\u0004\u0018\u00010\u0003HÆ\u0003J\u0015\u0010\t\u001a\u00020\u00002\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u0003HÆ\u0001J\u0014\u0010\n\u001a\u00020\u000b2\b\u0010\f\u001a\u0004\u0018\u00010\rHÖ\u0083\u0004J\n\u0010\u000e\u001a\u00020\u000fHÖ\u0081\u0004J\n\u0010\u0010\u001a\u00020\u0011HÖ\u0081\u0004R\u0013\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007Ê\u0001\f\b\u0013\u0012\b\b\u0014\u0012\u0004\b\u0003\u0010\u0000¨\u0006\u0012"}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/EngineResourceGenerationMigration$JournalLoad$Ready;", "Lcom/arizona/launcher/updater/archive/orchestrator/EngineResourceGenerationMigration$JournalLoad;", RemoteConfigConstants.ResponseFieldKey.STATE, "Lcom/arizona/launcher/updater/archive/state/ArchiveUpdaterState;", "<init>", "(Lcom/arizona/launcher/updater/archive/state/ArchiveUpdaterState;)V", "getState", "()Lcom/arizona/launcher/updater/archive/state/ArchiveUpdaterState;", "component1", "copy", "equals", "", "other", "", "hashCode", "", "toString", "", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes3.dex */
         public static final class Ready implements JournalLoad {
             public static final int $stable = ArchiveUpdaterState.$stable;
             private final ArchiveUpdaterState state;
 
-            public static /* synthetic */ Ready copy$default(Ready ready, ArchiveUpdaterState archiveUpdaterState, int i, Object obj) {
+            public static Ready copy$default(Ready ready, ArchiveUpdaterState archiveUpdaterState, int i, Object obj) {
                 if ((i & 1) != 0) {
                     archiveUpdaterState = ready.state;
                 }
@@ -738,14 +596,12 @@ public final class EngineResourceGenerationMigration {
             }
         }
 
-        /* compiled from: EngineResourceGenerationMigration.kt */
         @Metadata(d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0087\b\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\t\u0010\b\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\t\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\u0014\u0010\n\u001a\u00020\u000b2\b\u0010\f\u001a\u0004\u0018\u00010\rHÖ\u0083\u0004J\n\u0010\u000e\u001a\u00020\u000fHÖ\u0081\u0004J\n\u0010\u0010\u001a\u00020\u0011HÖ\u0081\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007Ê\u0001\f\b\u0013\u0012\b\b\u0014\u0012\u0004\b\u0003\u0010\u0002¨\u0006\u0012"}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/EngineResourceGenerationMigration$JournalLoad$Failed;", "Lcom/arizona/launcher/updater/archive/orchestrator/EngineResourceGenerationMigration$JournalLoad;", "failure", "Lcom/arizona/launcher/updater/archive/orchestrator/EngineResourceCleanupResult$Failure;", "<init>", "(Lcom/arizona/launcher/updater/archive/orchestrator/EngineResourceCleanupResult$Failure;)V", "getFailure", "()Lcom/arizona/launcher/updater/archive/orchestrator/EngineResourceCleanupResult$Failure;", "component1", "copy", "equals", "", "other", "", "hashCode", "", "toString", "", "app", "Landroidx/compose/runtime/internal/StabilityInferred;", "parameters"}, k = 1, mv = {2, 4, 0}, xi = 48)
-        /* loaded from: classes3.dex */
         public static final class Failed implements JournalLoad {
             public static final int $stable = 0;
             private final EngineResourceCleanupResult.Failure failure;
 
-            public static /* synthetic */ Failed copy$default(Failed failed, EngineResourceCleanupResult.Failure failure, int i, Object obj) {
+            public static Failed copy$default(Failed failed, EngineResourceCleanupResult.Failure failure, int i, Object obj) {
                 if ((i & 1) != 0) {
                     failure = failed.failure;
                 }
@@ -787,11 +643,9 @@ public final class EngineResourceGenerationMigration {
         }
     }
 
-    /* compiled from: EngineResourceGenerationMigration.kt */
     @Metadata(d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\"\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0005\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0006\u0010\b\u001a\u00020\tJ\u0015\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\u0005H\u0000¢\u0006\u0002\b\rJ\u0010\u0010\u000e\u001a\u00020\u000b2\u0006\u0010\u000f\u001a\u00020\u0005H\u0002R\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u0014\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\u00050\u0007X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0010"}, d2 = {"Lcom/arizona/launcher/updater/archive/orchestrator/EngineResourceGenerationMigration$Companion;", "", "<init>", "()V", "MAP_CACHE_FILE", "", "PROTECTED_ROOTS", "", "forAndroid", "Lcom/arizona/launcher/updater/archive/orchestrator/EngineResourceGenerationMigration;", "isProtectedRelativePath", "", "relativePath", "isProtectedRelativePath$app", "isLauncherApkName", "name", "app"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

@@ -9,7 +9,6 @@ import io.reactivex.internal.functions.ObjectHelper;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class SingleSubject<T> extends Single<T> implements SingleObserver<T> {
     static final SingleDisposable[] EMPTY = new SingleDisposable[0];
     static final SingleDisposable[] TERMINATED = new SingleDisposable[0];
@@ -26,14 +25,14 @@ public final class SingleSubject<T> extends Single<T> implements SingleObserver<
     SingleSubject() {
     }
 
-    @Override // io.reactivex.SingleObserver
+    @Override
     public void onSubscribe(Disposable disposable) {
         if (this.observers.get() == TERMINATED) {
             disposable.dispose();
         }
     }
 
-    @Override // io.reactivex.SingleObserver
+    @Override
     public void onSuccess(T t) {
         ObjectHelper.requireNonNull(t, "onSuccess called with null. Null values are generally not allowed in 2.x operators and sources.");
         if (this.once.compareAndSet(false, true)) {
@@ -44,7 +43,7 @@ public final class SingleSubject<T> extends Single<T> implements SingleObserver<
         }
     }
 
-    @Override // io.reactivex.SingleObserver
+    @Override
     public void onError(Throwable th) {
         ObjectHelper.requireNonNull(th, "onError called with null. Null values are generally not allowed in 2.x operators and sources.");
         if (this.once.compareAndSet(false, true)) {
@@ -57,7 +56,7 @@ public final class SingleSubject<T> extends Single<T> implements SingleObserver<
         RxJavaPlugins.onError(th);
     }
 
-    @Override // io.reactivex.Single
+    @Override
     protected void subscribeActual(SingleObserver<? super T> singleObserver) {
         SingleDisposable<T> singleDisposable = new SingleDisposable<>(singleObserver, this);
         singleObserver.onSubscribe(singleDisposable);
@@ -156,9 +155,7 @@ public final class SingleSubject<T> extends Single<T> implements SingleObserver<
         return this.observers.get().length;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class SingleDisposable<T> extends AtomicReference<SingleSubject<T>> implements Disposable {
+    static final class SingleDisposable<T> extends AtomicReference<SingleSubject<T>> implements Disposable {
         private static final long serialVersionUID = -7650903191002190468L;
         final SingleObserver<? super T> downstream;
 
@@ -167,7 +164,7 @@ public final class SingleSubject<T> extends Single<T> implements SingleObserver<
             lazySet(singleSubject);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             SingleSubject<T> andSet = getAndSet(null);
             if (andSet != null) {
@@ -175,7 +172,7 @@ public final class SingleSubject<T> extends Single<T> implements SingleObserver<
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return get() == null;
         }

@@ -12,7 +12,6 @@ import io.reactivex.internal.operators.maybe.MaybeMap;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class MaybeZipArray<T, R> extends Maybe<R> {
     final MaybeSource<? extends T>[] sources;
     final Function<? super Object[], ? extends R> zipper;
@@ -22,7 +21,7 @@ public final class MaybeZipArray<T, R> extends Maybe<R> {
         this.zipper = function;
     }
 
-    @Override // io.reactivex.Maybe
+    @Override
     protected void subscribeActual(MaybeObserver<? super R> maybeObserver) {
         MaybeSource<? extends T>[] maybeSourceArr = this.sources;
         int length = maybeSourceArr.length;
@@ -42,7 +41,6 @@ public final class MaybeZipArray<T, R> extends Maybe<R> {
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class ZipCoordinator<T, R> extends AtomicInteger implements Disposable {
         private static final long serialVersionUID = -5556924161382950569L;
         final MaybeObserver<? super R> downstream;
@@ -50,8 +48,7 @@ public final class MaybeZipArray<T, R> extends Maybe<R> {
         final Object[] values;
         final Function<? super Object[], ? extends R> zipper;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public ZipCoordinator(MaybeObserver<? super R> maybeObserver, int i, Function<? super Object[], ? extends R> function) {
+        ZipCoordinator(MaybeObserver<? super R> maybeObserver, int i, Function<? super Object[], ? extends R> function) {
             super(i);
             this.downstream = maybeObserver;
             this.zipper = function;
@@ -63,12 +60,12 @@ public final class MaybeZipArray<T, R> extends Maybe<R> {
             this.values = new Object[i];
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return get() <= 0;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             if (getAndSet(0) > 0) {
                 for (ZipMaybeObserver<T> zipMaybeObserver : this.observers) {
@@ -121,9 +118,7 @@ public final class MaybeZipArray<T, R> extends Maybe<R> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class ZipMaybeObserver<T> extends AtomicReference<Disposable> implements MaybeObserver<T> {
+    static final class ZipMaybeObserver<T> extends AtomicReference<Disposable> implements MaybeObserver<T> {
         private static final long serialVersionUID = 3323743579927613702L;
         final int index;
         final ZipCoordinator<T, ?> parent;
@@ -137,33 +132,32 @@ public final class MaybeZipArray<T, R> extends Maybe<R> {
             DisposableHelper.dispose(this);
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onSubscribe(Disposable disposable) {
             DisposableHelper.setOnce(this, disposable);
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onSuccess(T t) {
             this.parent.innerSuccess(t, this.index);
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onError(Throwable th) {
             this.parent.innerError(th, this.index);
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onComplete() {
             this.parent.innerComplete(this.index);
         }
     }
 
-    /* loaded from: classes5.dex */
     final class SingletonArrayFunc implements Function<T, R> {
         SingletonArrayFunc() {
         }
 
-        @Override // io.reactivex.functions.Function
+        @Override
         public R apply(T t) throws Exception {
             return (R) ObjectHelper.requireNonNull(MaybeZipArray.this.zipper.apply(new Object[]{t}), "The zipper returned a null value");
         }

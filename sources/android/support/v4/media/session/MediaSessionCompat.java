@@ -50,7 +50,6 @@ import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
-/* loaded from: classes.dex */
 public class MediaSessionCompat {
     public static final String ACTION_ARGUMENT_CAPTIONING_ENABLED = "android.support.v4.media.session.action.ARGUMENT_CAPTIONING_ENABLED";
     public static final String ACTION_ARGUMENT_EXTRAS = "android.support.v4.media.session.action.ARGUMENT_EXTRAS";
@@ -95,9 +94,7 @@ public class MediaSessionCompat {
     private final MediaControllerCompat mController;
     private final MediaSessionImpl mImpl;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes.dex */
-    public interface MediaSessionImpl {
+    interface MediaSessionImpl {
         String getCallingPackage();
 
         MediaSessionManager.RemoteUserInfo getCurrentControllerInfo();
@@ -151,13 +148,11 @@ public class MediaSessionCompat {
         void setShuffleMode(int i);
     }
 
-    /* loaded from: classes.dex */
     public interface OnActiveChangeListener {
         void onActiveChanged();
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes.dex */
     public @interface SessionFlags {
     }
 
@@ -192,13 +187,13 @@ public class MediaSessionCompat {
         if (Build.VERSION.SDK_INT >= 28) {
             MediaSessionImplApi28 mediaSessionImplApi28 = new MediaSessionImplApi28(context, str, bundle);
             this.mImpl = mediaSessionImplApi28;
-            setCallback(new Callback() { // from class: android.support.v4.media.session.MediaSessionCompat.1
+            setCallback(new Callback() {
             });
             mediaSessionImplApi28.setMediaButtonReceiver(pendingIntent);
         } else {
             MediaSessionImplApi21 mediaSessionImplApi21 = new MediaSessionImplApi21(context, str, bundle);
             this.mImpl = mediaSessionImplApi21;
-            setCallback(new Callback() { // from class: android.support.v4.media.session.MediaSessionCompat.2
+            setCallback(new Callback() {
             });
             mediaSessionImplApi21.setMediaButtonReceiver(pendingIntent);
         }
@@ -212,7 +207,7 @@ public class MediaSessionCompat {
         this.mActiveListeners = new ArrayList<>();
         this.mImpl = mediaSessionImpl;
         if (!MediaSessionCompatApi21.hasCallback(mediaSessionImpl.getMediaSession())) {
-            setCallback(new Callback() { // from class: android.support.v4.media.session.MediaSessionCompat.3
+            setCallback(new Callback() {
             });
         }
         this.mController = new MediaControllerCompat(context, this);
@@ -390,7 +385,6 @@ public class MediaSessionCompat {
         return playbackStateCompat;
     }
 
-    /* loaded from: classes.dex */
     public static abstract class Callback {
         private CallbackHandler mCallbackHandler = null;
         final Object mCallbackObj = MediaSessionCompatApi24.createCallback(new StubApi24());
@@ -540,16 +534,14 @@ public class MediaSessionCompat {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
-        /* loaded from: classes.dex */
-        public class CallbackHandler extends Handler {
+        private class CallbackHandler extends Handler {
             private static final int MSG_MEDIA_PLAY_PAUSE_KEY_DOUBLE_TAP_TIMEOUT = 1;
 
             CallbackHandler(Looper looper) {
                 super(looper);
             }
 
-            @Override // android.os.Handler
+            @Override
             public void handleMessage(Message message) {
                 if (message.what == 1) {
                     Callback.this.handleMediaPlayPauseKeySingleTapIfPending((MediaSessionManager.RemoteUserInfo) message.obj);
@@ -557,16 +549,15 @@ public class MediaSessionCompat {
             }
         }
 
-        /* loaded from: classes.dex */
         private class StubApi21 implements MediaSessionCompatApi21.Callback {
-            @Override // android.support.v4.media.session.MediaSessionCompatApi21.Callback
+            @Override
             public void onSetRating(Object obj, Bundle bundle) {
             }
 
             StubApi21() {
             }
 
-            @Override // android.support.v4.media.session.MediaSessionCompatApi21.Callback
+            @Override
             public void onCommand(String str, Bundle bundle, ResultReceiver resultReceiver) {
                 try {
                     QueueItem queueItem = null;
@@ -616,72 +607,72 @@ public class MediaSessionCompat {
                 }
             }
 
-            @Override // android.support.v4.media.session.MediaSessionCompatApi21.Callback
+            @Override
             public boolean onMediaButtonEvent(Intent intent) {
                 return Callback.this.onMediaButtonEvent(intent);
             }
 
-            @Override // android.support.v4.media.session.MediaSessionCompatApi21.Callback
+            @Override
             public void onPlay() {
                 Callback.this.onPlay();
             }
 
-            @Override // android.support.v4.media.session.MediaSessionCompatApi21.Callback
+            @Override
             public void onPlayFromMediaId(String str, Bundle bundle) {
                 Callback.this.onPlayFromMediaId(str, bundle);
             }
 
-            @Override // android.support.v4.media.session.MediaSessionCompatApi21.Callback
+            @Override
             public void onPlayFromSearch(String str, Bundle bundle) {
                 Callback.this.onPlayFromSearch(str, bundle);
             }
 
-            @Override // android.support.v4.media.session.MediaSessionCompatApi21.Callback
+            @Override
             public void onSkipToQueueItem(long j) {
                 Callback.this.onSkipToQueueItem(j);
             }
 
-            @Override // android.support.v4.media.session.MediaSessionCompatApi21.Callback
+            @Override
             public void onPause() {
                 Callback.this.onPause();
             }
 
-            @Override // android.support.v4.media.session.MediaSessionCompatApi21.Callback
+            @Override
             public void onSkipToNext() {
                 Callback.this.onSkipToNext();
             }
 
-            @Override // android.support.v4.media.session.MediaSessionCompatApi21.Callback
+            @Override
             public void onSkipToPrevious() {
                 Callback.this.onSkipToPrevious();
             }
 
-            @Override // android.support.v4.media.session.MediaSessionCompatApi21.Callback
+            @Override
             public void onFastForward() {
                 Callback.this.onFastForward();
             }
 
-            @Override // android.support.v4.media.session.MediaSessionCompatApi21.Callback
+            @Override
             public void onRewind() {
                 Callback.this.onRewind();
             }
 
-            @Override // android.support.v4.media.session.MediaSessionCompatApi21.Callback
+            @Override
             public void onStop() {
                 Callback.this.onStop();
             }
 
-            @Override // android.support.v4.media.session.MediaSessionCompatApi21.Callback
+            @Override
             public void onSeekTo(long j) {
                 Callback.this.onSeekTo(j);
             }
 
-            @Override // android.support.v4.media.session.MediaSessionCompatApi21.Callback
+            @Override
             public void onSetRating(Object obj) {
                 Callback.this.onSetRating(RatingCompat.fromRating(obj));
             }
 
-            @Override // android.support.v4.media.session.MediaSessionCompatApi21.Callback
+            @Override
             public void onCustomAction(String str, Bundle bundle) {
                 Bundle bundle2 = bundle.getBundle(MediaSessionCompat.ACTION_ARGUMENT_EXTRAS);
                 MediaSessionCompat.ensureClassLoader(bundle2);
@@ -709,57 +700,52 @@ public class MediaSessionCompat {
             }
         }
 
-        /* loaded from: classes.dex */
         private class StubApi23 extends StubApi21 implements MediaSessionCompatApi23.Callback {
             StubApi23() {
                 super();
             }
 
-            @Override // android.support.v4.media.session.MediaSessionCompatApi23.Callback
+            @Override
             public void onPlayFromUri(Uri uri, Bundle bundle) {
                 Callback.this.onPlayFromUri(uri, bundle);
             }
         }
 
-        /* loaded from: classes.dex */
         private class StubApi24 extends StubApi23 implements MediaSessionCompatApi24.Callback {
             StubApi24() {
                 super();
             }
 
-            @Override // android.support.v4.media.session.MediaSessionCompatApi24.Callback
+            @Override
             public void onPrepare() {
                 Callback.this.onPrepare();
             }
 
-            @Override // android.support.v4.media.session.MediaSessionCompatApi24.Callback
+            @Override
             public void onPrepareFromMediaId(String str, Bundle bundle) {
                 Callback.this.onPrepareFromMediaId(str, bundle);
             }
 
-            @Override // android.support.v4.media.session.MediaSessionCompatApi24.Callback
+            @Override
             public void onPrepareFromSearch(String str, Bundle bundle) {
                 Callback.this.onPrepareFromSearch(str, bundle);
             }
 
-            @Override // android.support.v4.media.session.MediaSessionCompatApi24.Callback
+            @Override
             public void onPrepareFromUri(Uri uri, Bundle bundle) {
                 Callback.this.onPrepareFromUri(uri, bundle);
             }
         }
     }
 
-    /* loaded from: classes.dex */
     public static final class Token implements Parcelable {
-        public static final Parcelable.Creator<Token> CREATOR = new Parcelable.Creator<Token>() { // from class: android.support.v4.media.session.MediaSessionCompat.Token.1
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.Creator
+        public static final Parcelable.Creator<Token> CREATOR = new Parcelable.Creator<Token>() {
+            @Override
             public Token createFromParcel(Parcel parcel) {
                 return new Token(parcel.readParcelable(null));
             }
 
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.Creator
+            @Override
             public Token[] newArray(int i) {
                 return new Token[i];
             }
@@ -768,7 +754,7 @@ public class MediaSessionCompat {
         private final Object mInner;
         private Bundle mSessionToken2Bundle;
 
-        @Override // android.os.Parcelable
+        @Override
         public int describeContents() {
             return 0;
         }
@@ -798,7 +784,7 @@ public class MediaSessionCompat {
             return null;
         }
 
-        @Override // android.os.Parcelable
+        @Override
         public void writeToParcel(Parcel parcel, int i) {
             parcel.writeParcelable((Parcelable) this.mInner, i);
         }
@@ -878,17 +864,14 @@ public class MediaSessionCompat {
         }
     }
 
-    /* loaded from: classes.dex */
     public static final class QueueItem implements Parcelable {
-        public static final Parcelable.Creator<QueueItem> CREATOR = new Parcelable.Creator<QueueItem>() { // from class: android.support.v4.media.session.MediaSessionCompat.QueueItem.1
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.Creator
+        public static final Parcelable.Creator<QueueItem> CREATOR = new Parcelable.Creator<QueueItem>() {
+            @Override
             public QueueItem createFromParcel(Parcel parcel) {
                 return new QueueItem(parcel);
             }
 
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.Creator
+            @Override
             public QueueItem[] newArray(int i) {
                 return new QueueItem[i];
             }
@@ -898,7 +881,7 @@ public class MediaSessionCompat {
         private final long mId;
         private Object mItem;
 
-        @Override // android.os.Parcelable
+        @Override
         public int describeContents() {
             return 0;
         }
@@ -932,7 +915,7 @@ public class MediaSessionCompat {
             return this.mId;
         }
 
-        @Override // android.os.Parcelable
+        @Override
         public void writeToParcel(Parcel parcel, int i) {
             this.mDescription.writeToParcel(parcel, i);
             parcel.writeLong(this.mId);
@@ -972,24 +955,21 @@ public class MediaSessionCompat {
         }
     }
 
-    /* loaded from: classes.dex */
     public static final class ResultReceiverWrapper implements Parcelable {
-        public static final Parcelable.Creator<ResultReceiverWrapper> CREATOR = new Parcelable.Creator<ResultReceiverWrapper>() { // from class: android.support.v4.media.session.MediaSessionCompat.ResultReceiverWrapper.1
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.Creator
+        public static final Parcelable.Creator<ResultReceiverWrapper> CREATOR = new Parcelable.Creator<ResultReceiverWrapper>() {
+            @Override
             public ResultReceiverWrapper createFromParcel(Parcel parcel) {
                 return new ResultReceiverWrapper(parcel);
             }
 
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.Creator
+            @Override
             public ResultReceiverWrapper[] newArray(int i) {
                 return new ResultReceiverWrapper[i];
             }
         };
         ResultReceiver mResultReceiver;
 
-        @Override // android.os.Parcelable
+        @Override
         public int describeContents() {
             return 0;
         }
@@ -1002,15 +982,13 @@ public class MediaSessionCompat {
             this.mResultReceiver = (ResultReceiver) ResultReceiver.CREATOR.createFromParcel(parcel);
         }
 
-        @Override // android.os.Parcelable
+        @Override
         public void writeToParcel(Parcel parcel, int i) {
             this.mResultReceiver.writeToParcel(parcel, i);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes.dex */
-    public static class MediaSessionImplBase implements MediaSessionImpl {
+    static class MediaSessionImplBase implements MediaSessionImpl {
         static final int RCC_PLAYSTATE_NONE = 0;
         final AudioManager mAudioManager;
         volatile Callback mCallback;
@@ -1044,8 +1022,8 @@ public class MediaSessionCompat {
         boolean mIsActive = false;
         private boolean mIsMbrRegistered = false;
         private boolean mIsRccRegistered = false;
-        private VolumeProviderCompat.Callback mVolumeCallback = new VolumeProviderCompat.Callback() { // from class: android.support.v4.media.session.MediaSessionCompat.MediaSessionImplBase.1
-            @Override // androidx.media.VolumeProviderCompat.Callback
+        private VolumeProviderCompat.Callback mVolumeCallback = new VolumeProviderCompat.Callback() {
+            @Override
             public void onVolumeChanged(VolumeProviderCompat volumeProviderCompat) {
                 if (MediaSessionImplBase.this.mVolumeProvider != volumeProviderCompat) {
                     return;
@@ -1054,12 +1032,12 @@ public class MediaSessionCompat {
             }
         };
 
-        @Override // android.support.v4.media.session.MediaSessionCompat.MediaSessionImpl
+        @Override
         public String getCallingPackage() {
             return null;
         }
 
-        @Override // android.support.v4.media.session.MediaSessionCompat.MediaSessionImpl
+        @Override
         public Object getMediaSession() {
             return null;
         }
@@ -1116,12 +1094,12 @@ public class MediaSessionCompat {
             return (j & 512) != 0 ? i | 8 : i;
         }
 
-        @Override // android.support.v4.media.session.MediaSessionCompat.MediaSessionImpl
+        @Override
         public Object getRemoteControlClient() {
             return null;
         }
 
-        @Override // android.support.v4.media.session.MediaSessionCompat.MediaSessionImpl
+        @Override
         public void setMediaButtonReceiver(PendingIntent pendingIntent) {
         }
 
@@ -1144,7 +1122,7 @@ public class MediaSessionCompat {
             this.mRcc = new RemoteControlClient(pendingIntent);
         }
 
-        @Override // android.support.v4.media.session.MediaSessionCompat.MediaSessionImpl
+        @Override
         public void setCallback(Callback callback, Handler handler) {
             this.mCallback = callback;
             if (callback != null) {
@@ -1180,7 +1158,7 @@ public class MediaSessionCompat {
             }
         }
 
-        @Override // android.support.v4.media.session.MediaSessionCompat.MediaSessionImpl
+        @Override
         public void setFlags(int i) {
             synchronized (this.mLock) {
                 this.mFlags = i;
@@ -1188,7 +1166,7 @@ public class MediaSessionCompat {
             update();
         }
 
-        @Override // android.support.v4.media.session.MediaSessionCompat.MediaSessionImpl
+        @Override
         public void setPlaybackToLocal(int i) {
             VolumeProviderCompat volumeProviderCompat = this.mVolumeProvider;
             if (volumeProviderCompat != null) {
@@ -1201,7 +1179,7 @@ public class MediaSessionCompat {
             sendVolumeInfoChanged(new ParcelableVolumeInfo(i2, i3, 2, this.mAudioManager.getStreamMaxVolume(i3), this.mAudioManager.getStreamVolume(this.mLocalStream)));
         }
 
-        @Override // android.support.v4.media.session.MediaSessionCompat.MediaSessionImpl
+        @Override
         public void setPlaybackToRemote(VolumeProviderCompat volumeProviderCompat) {
             if (volumeProviderCompat == null) {
                 throw new IllegalArgumentException("volumeProvider may not be null");
@@ -1216,7 +1194,7 @@ public class MediaSessionCompat {
             volumeProviderCompat.setCallback(this.mVolumeCallback);
         }
 
-        @Override // android.support.v4.media.session.MediaSessionCompat.MediaSessionImpl
+        @Override
         public void setActive(boolean z) {
             if (z == this.mIsActive) {
                 return;
@@ -1228,17 +1206,17 @@ public class MediaSessionCompat {
             }
         }
 
-        @Override // android.support.v4.media.session.MediaSessionCompat.MediaSessionImpl
+        @Override
         public boolean isActive() {
             return this.mIsActive;
         }
 
-        @Override // android.support.v4.media.session.MediaSessionCompat.MediaSessionImpl
+        @Override
         public void sendSessionEvent(String str, Bundle bundle) {
             sendEvent(str, bundle);
         }
 
-        @Override // android.support.v4.media.session.MediaSessionCompat.MediaSessionImpl
+        @Override
         public void release() {
             this.mIsActive = false;
             this.mDestroyed = true;
@@ -1246,12 +1224,12 @@ public class MediaSessionCompat {
             sendSessionDestroyed();
         }
 
-        @Override // android.support.v4.media.session.MediaSessionCompat.MediaSessionImpl
+        @Override
         public Token getSessionToken() {
             return this.mToken;
         }
 
-        @Override // android.support.v4.media.session.MediaSessionCompat.MediaSessionImpl
+        @Override
         public void setPlaybackState(PlaybackStateCompat playbackStateCompat) {
             synchronized (this.mLock) {
                 this.mState = playbackStateCompat;
@@ -1268,7 +1246,7 @@ public class MediaSessionCompat {
             }
         }
 
-        @Override // android.support.v4.media.session.MediaSessionCompat.MediaSessionImpl
+        @Override
         public PlaybackStateCompat getPlaybackState() {
             PlaybackStateCompat playbackStateCompat;
             synchronized (this.mLock) {
@@ -1281,7 +1259,7 @@ public class MediaSessionCompat {
             this.mRcc.setPlaybackState(getRccStateFromState(playbackStateCompat.getState()));
         }
 
-        @Override // android.support.v4.media.session.MediaSessionCompat.MediaSessionImpl
+        @Override
         public void setMetadata(MediaMetadataCompat mediaMetadataCompat) {
             if (mediaMetadataCompat != null) {
                 mediaMetadataCompat = new MediaMetadataCompat.Builder(mediaMetadataCompat, MediaSessionCompat.sMaxBitmapSize).build();
@@ -1354,31 +1332,31 @@ public class MediaSessionCompat {
             return editMetadata;
         }
 
-        @Override // android.support.v4.media.session.MediaSessionCompat.MediaSessionImpl
+        @Override
         public void setSessionActivity(PendingIntent pendingIntent) {
             synchronized (this.mLock) {
                 this.mSessionActivity = pendingIntent;
             }
         }
 
-        @Override // android.support.v4.media.session.MediaSessionCompat.MediaSessionImpl
+        @Override
         public void setQueue(List<QueueItem> list) {
             this.mQueue = list;
             sendQueue(list);
         }
 
-        @Override // android.support.v4.media.session.MediaSessionCompat.MediaSessionImpl
+        @Override
         public void setQueueTitle(CharSequence charSequence) {
             this.mQueueTitle = charSequence;
             sendQueueTitle(charSequence);
         }
 
-        @Override // android.support.v4.media.session.MediaSessionCompat.MediaSessionImpl
+        @Override
         public void setRatingType(int i) {
             this.mRatingType = i;
         }
 
-        @Override // android.support.v4.media.session.MediaSessionCompat.MediaSessionImpl
+        @Override
         public void setCaptioningEnabled(boolean z) {
             if (this.mCaptioningEnabled != z) {
                 this.mCaptioningEnabled = z;
@@ -1386,7 +1364,7 @@ public class MediaSessionCompat {
             }
         }
 
-        @Override // android.support.v4.media.session.MediaSessionCompat.MediaSessionImpl
+        @Override
         public void setRepeatMode(int i) {
             if (this.mRepeatMode != i) {
                 this.mRepeatMode = i;
@@ -1394,7 +1372,7 @@ public class MediaSessionCompat {
             }
         }
 
-        @Override // android.support.v4.media.session.MediaSessionCompat.MediaSessionImpl
+        @Override
         public void setShuffleMode(int i) {
             if (this.mShuffleMode != i) {
                 this.mShuffleMode = i;
@@ -1402,13 +1380,13 @@ public class MediaSessionCompat {
             }
         }
 
-        @Override // android.support.v4.media.session.MediaSessionCompat.MediaSessionImpl
+        @Override
         public void setExtras(Bundle bundle) {
             this.mExtras = bundle;
             sendExtras(bundle);
         }
 
-        @Override // android.support.v4.media.session.MediaSessionCompat.MediaSessionImpl
+        @Override
         public MediaSessionManager.RemoteUserInfo getCurrentControllerInfo() {
             MediaSessionManager.RemoteUserInfo remoteUserInfo;
             synchronized (this.mLock) {
@@ -1417,7 +1395,7 @@ public class MediaSessionCompat {
             return remoteUserInfo;
         }
 
-        @Override // android.support.v4.media.session.MediaSessionCompat.MediaSessionImpl
+        @Override
         public void setCurrentControllerInfo(MediaSessionManager.RemoteUserInfo remoteUserInfo) {
             synchronized (this.mLock) {
                 this.mRemoteUserInfo = remoteUserInfo;
@@ -1492,17 +1470,6 @@ public class MediaSessionCompat {
             this.mAudioManager.setStreamVolume(this.mLocalStream, i, i2);
         }
 
-        /*  JADX ERROR: NullPointerException in pass: BlockProcessor
-            java.lang.NullPointerException: Cannot invoke "jadx.core.dex.nodes.BlockNode.getPredecessors()" because "to" is null
-            	at jadx.core.dex.visitors.blocks.BlockSplitter.connect(BlockSplitter.java:150)
-            	at jadx.core.dex.visitors.blocks.BlockExceptionHandler.connectSplittersAndHandlers(BlockExceptionHandler.java:457)
-            	at jadx.core.dex.visitors.blocks.BlockExceptionHandler.wrapBlocksWithTryCatch(BlockExceptionHandler.java:358)
-            	at jadx.core.dex.visitors.blocks.BlockExceptionHandler.connectExcHandlers(BlockExceptionHandler.java:84)
-            	at jadx.core.dex.visitors.blocks.BlockExceptionHandler.process(BlockExceptionHandler.java:59)
-            	at jadx.core.dex.visitors.blocks.BlockProcessor.independentBlockTreeMod(BlockProcessor.java:318)
-            	at jadx.core.dex.visitors.blocks.BlockProcessor.processBlocksTree(BlockProcessor.java:46)
-            	at jadx.core.dex.visitors.blocks.BlockProcessor.visit(BlockProcessor.java:39)
-            */
         void sendVolumeInfoChanged(android.support.v4.media.session.ParcelableVolumeInfo r3) {
             /*
                 r2 = this;
@@ -1525,17 +1492,6 @@ public class MediaSessionCompat {
             throw new UnsupportedOperationException("Method not decompiled: android.support.v4.media.session.MediaSessionCompat.MediaSessionImplBase.sendVolumeInfoChanged(android.support.v4.media.session.ParcelableVolumeInfo):void");
         }
 
-        /*  JADX ERROR: NullPointerException in pass: BlockProcessor
-            java.lang.NullPointerException: Cannot invoke "jadx.core.dex.nodes.BlockNode.getPredecessors()" because "to" is null
-            	at jadx.core.dex.visitors.blocks.BlockSplitter.connect(BlockSplitter.java:150)
-            	at jadx.core.dex.visitors.blocks.BlockExceptionHandler.connectSplittersAndHandlers(BlockExceptionHandler.java:457)
-            	at jadx.core.dex.visitors.blocks.BlockExceptionHandler.wrapBlocksWithTryCatch(BlockExceptionHandler.java:358)
-            	at jadx.core.dex.visitors.blocks.BlockExceptionHandler.connectExcHandlers(BlockExceptionHandler.java:84)
-            	at jadx.core.dex.visitors.blocks.BlockExceptionHandler.process(BlockExceptionHandler.java:59)
-            	at jadx.core.dex.visitors.blocks.BlockProcessor.independentBlockTreeMod(BlockProcessor.java:318)
-            	at jadx.core.dex.visitors.blocks.BlockProcessor.processBlocksTree(BlockProcessor.java:46)
-            	at jadx.core.dex.visitors.blocks.BlockProcessor.visit(BlockProcessor.java:39)
-            */
         private void sendSessionDestroyed() {
             /*
                 r2 = this;
@@ -1560,17 +1516,6 @@ public class MediaSessionCompat {
             throw new UnsupportedOperationException("Method not decompiled: android.support.v4.media.session.MediaSessionCompat.MediaSessionImplBase.sendSessionDestroyed():void");
         }
 
-        /*  JADX ERROR: NullPointerException in pass: BlockProcessor
-            java.lang.NullPointerException: Cannot invoke "jadx.core.dex.nodes.BlockNode.getPredecessors()" because "to" is null
-            	at jadx.core.dex.visitors.blocks.BlockSplitter.connect(BlockSplitter.java:150)
-            	at jadx.core.dex.visitors.blocks.BlockExceptionHandler.connectSplittersAndHandlers(BlockExceptionHandler.java:457)
-            	at jadx.core.dex.visitors.blocks.BlockExceptionHandler.wrapBlocksWithTryCatch(BlockExceptionHandler.java:358)
-            	at jadx.core.dex.visitors.blocks.BlockExceptionHandler.connectExcHandlers(BlockExceptionHandler.java:84)
-            	at jadx.core.dex.visitors.blocks.BlockExceptionHandler.process(BlockExceptionHandler.java:59)
-            	at jadx.core.dex.visitors.blocks.BlockProcessor.independentBlockTreeMod(BlockProcessor.java:318)
-            	at jadx.core.dex.visitors.blocks.BlockProcessor.processBlocksTree(BlockProcessor.java:46)
-            	at jadx.core.dex.visitors.blocks.BlockProcessor.visit(BlockProcessor.java:39)
-            */
         private void sendEvent(java.lang.String r3, android.os.Bundle r4) {
             /*
                 r2 = this;
@@ -1593,17 +1538,6 @@ public class MediaSessionCompat {
             throw new UnsupportedOperationException("Method not decompiled: android.support.v4.media.session.MediaSessionCompat.MediaSessionImplBase.sendEvent(java.lang.String, android.os.Bundle):void");
         }
 
-        /*  JADX ERROR: NullPointerException in pass: BlockProcessor
-            java.lang.NullPointerException: Cannot invoke "jadx.core.dex.nodes.BlockNode.getPredecessors()" because "to" is null
-            	at jadx.core.dex.visitors.blocks.BlockSplitter.connect(BlockSplitter.java:150)
-            	at jadx.core.dex.visitors.blocks.BlockExceptionHandler.connectSplittersAndHandlers(BlockExceptionHandler.java:457)
-            	at jadx.core.dex.visitors.blocks.BlockExceptionHandler.wrapBlocksWithTryCatch(BlockExceptionHandler.java:358)
-            	at jadx.core.dex.visitors.blocks.BlockExceptionHandler.connectExcHandlers(BlockExceptionHandler.java:84)
-            	at jadx.core.dex.visitors.blocks.BlockExceptionHandler.process(BlockExceptionHandler.java:59)
-            	at jadx.core.dex.visitors.blocks.BlockProcessor.independentBlockTreeMod(BlockProcessor.java:318)
-            	at jadx.core.dex.visitors.blocks.BlockProcessor.processBlocksTree(BlockProcessor.java:46)
-            	at jadx.core.dex.visitors.blocks.BlockProcessor.visit(BlockProcessor.java:39)
-            */
         private void sendState(android.support.v4.media.session.PlaybackStateCompat r3) {
             /*
                 r2 = this;
@@ -1626,17 +1560,6 @@ public class MediaSessionCompat {
             throw new UnsupportedOperationException("Method not decompiled: android.support.v4.media.session.MediaSessionCompat.MediaSessionImplBase.sendState(android.support.v4.media.session.PlaybackStateCompat):void");
         }
 
-        /*  JADX ERROR: NullPointerException in pass: BlockProcessor
-            java.lang.NullPointerException: Cannot invoke "jadx.core.dex.nodes.BlockNode.getPredecessors()" because "to" is null
-            	at jadx.core.dex.visitors.blocks.BlockSplitter.connect(BlockSplitter.java:150)
-            	at jadx.core.dex.visitors.blocks.BlockExceptionHandler.connectSplittersAndHandlers(BlockExceptionHandler.java:457)
-            	at jadx.core.dex.visitors.blocks.BlockExceptionHandler.wrapBlocksWithTryCatch(BlockExceptionHandler.java:358)
-            	at jadx.core.dex.visitors.blocks.BlockExceptionHandler.connectExcHandlers(BlockExceptionHandler.java:84)
-            	at jadx.core.dex.visitors.blocks.BlockExceptionHandler.process(BlockExceptionHandler.java:59)
-            	at jadx.core.dex.visitors.blocks.BlockProcessor.independentBlockTreeMod(BlockProcessor.java:318)
-            	at jadx.core.dex.visitors.blocks.BlockProcessor.processBlocksTree(BlockProcessor.java:46)
-            	at jadx.core.dex.visitors.blocks.BlockProcessor.visit(BlockProcessor.java:39)
-            */
         private void sendMetadata(android.support.v4.media.MediaMetadataCompat r3) {
             /*
                 r2 = this;
@@ -1659,17 +1582,6 @@ public class MediaSessionCompat {
             throw new UnsupportedOperationException("Method not decompiled: android.support.v4.media.session.MediaSessionCompat.MediaSessionImplBase.sendMetadata(android.support.v4.media.MediaMetadataCompat):void");
         }
 
-        /*  JADX ERROR: NullPointerException in pass: BlockProcessor
-            java.lang.NullPointerException: Cannot invoke "jadx.core.dex.nodes.BlockNode.getPredecessors()" because "to" is null
-            	at jadx.core.dex.visitors.blocks.BlockSplitter.connect(BlockSplitter.java:150)
-            	at jadx.core.dex.visitors.blocks.BlockExceptionHandler.connectSplittersAndHandlers(BlockExceptionHandler.java:457)
-            	at jadx.core.dex.visitors.blocks.BlockExceptionHandler.wrapBlocksWithTryCatch(BlockExceptionHandler.java:358)
-            	at jadx.core.dex.visitors.blocks.BlockExceptionHandler.connectExcHandlers(BlockExceptionHandler.java:84)
-            	at jadx.core.dex.visitors.blocks.BlockExceptionHandler.process(BlockExceptionHandler.java:59)
-            	at jadx.core.dex.visitors.blocks.BlockProcessor.independentBlockTreeMod(BlockProcessor.java:318)
-            	at jadx.core.dex.visitors.blocks.BlockProcessor.processBlocksTree(BlockProcessor.java:46)
-            	at jadx.core.dex.visitors.blocks.BlockProcessor.visit(BlockProcessor.java:39)
-            */
         private void sendQueue(java.util.List<android.support.v4.media.session.MediaSessionCompat.QueueItem> r3) {
             /*
                 r2 = this;
@@ -1692,17 +1604,6 @@ public class MediaSessionCompat {
             throw new UnsupportedOperationException("Method not decompiled: android.support.v4.media.session.MediaSessionCompat.MediaSessionImplBase.sendQueue(java.util.List):void");
         }
 
-        /*  JADX ERROR: NullPointerException in pass: BlockProcessor
-            java.lang.NullPointerException: Cannot invoke "jadx.core.dex.nodes.BlockNode.getPredecessors()" because "to" is null
-            	at jadx.core.dex.visitors.blocks.BlockSplitter.connect(BlockSplitter.java:150)
-            	at jadx.core.dex.visitors.blocks.BlockExceptionHandler.connectSplittersAndHandlers(BlockExceptionHandler.java:457)
-            	at jadx.core.dex.visitors.blocks.BlockExceptionHandler.wrapBlocksWithTryCatch(BlockExceptionHandler.java:358)
-            	at jadx.core.dex.visitors.blocks.BlockExceptionHandler.connectExcHandlers(BlockExceptionHandler.java:84)
-            	at jadx.core.dex.visitors.blocks.BlockExceptionHandler.process(BlockExceptionHandler.java:59)
-            	at jadx.core.dex.visitors.blocks.BlockProcessor.independentBlockTreeMod(BlockProcessor.java:318)
-            	at jadx.core.dex.visitors.blocks.BlockProcessor.processBlocksTree(BlockProcessor.java:46)
-            	at jadx.core.dex.visitors.blocks.BlockProcessor.visit(BlockProcessor.java:39)
-            */
         private void sendQueueTitle(java.lang.CharSequence r3) {
             /*
                 r2 = this;
@@ -1725,17 +1626,6 @@ public class MediaSessionCompat {
             throw new UnsupportedOperationException("Method not decompiled: android.support.v4.media.session.MediaSessionCompat.MediaSessionImplBase.sendQueueTitle(java.lang.CharSequence):void");
         }
 
-        /*  JADX ERROR: NullPointerException in pass: BlockProcessor
-            java.lang.NullPointerException: Cannot invoke "jadx.core.dex.nodes.BlockNode.getPredecessors()" because "to" is null
-            	at jadx.core.dex.visitors.blocks.BlockSplitter.connect(BlockSplitter.java:150)
-            	at jadx.core.dex.visitors.blocks.BlockExceptionHandler.connectSplittersAndHandlers(BlockExceptionHandler.java:457)
-            	at jadx.core.dex.visitors.blocks.BlockExceptionHandler.wrapBlocksWithTryCatch(BlockExceptionHandler.java:358)
-            	at jadx.core.dex.visitors.blocks.BlockExceptionHandler.connectExcHandlers(BlockExceptionHandler.java:84)
-            	at jadx.core.dex.visitors.blocks.BlockExceptionHandler.process(BlockExceptionHandler.java:59)
-            	at jadx.core.dex.visitors.blocks.BlockProcessor.independentBlockTreeMod(BlockProcessor.java:318)
-            	at jadx.core.dex.visitors.blocks.BlockProcessor.processBlocksTree(BlockProcessor.java:46)
-            	at jadx.core.dex.visitors.blocks.BlockProcessor.visit(BlockProcessor.java:39)
-            */
         private void sendCaptioningEnabled(boolean r3) {
             /*
                 r2 = this;
@@ -1758,17 +1648,6 @@ public class MediaSessionCompat {
             throw new UnsupportedOperationException("Method not decompiled: android.support.v4.media.session.MediaSessionCompat.MediaSessionImplBase.sendCaptioningEnabled(boolean):void");
         }
 
-        /*  JADX ERROR: NullPointerException in pass: BlockProcessor
-            java.lang.NullPointerException: Cannot invoke "jadx.core.dex.nodes.BlockNode.getPredecessors()" because "to" is null
-            	at jadx.core.dex.visitors.blocks.BlockSplitter.connect(BlockSplitter.java:150)
-            	at jadx.core.dex.visitors.blocks.BlockExceptionHandler.connectSplittersAndHandlers(BlockExceptionHandler.java:457)
-            	at jadx.core.dex.visitors.blocks.BlockExceptionHandler.wrapBlocksWithTryCatch(BlockExceptionHandler.java:358)
-            	at jadx.core.dex.visitors.blocks.BlockExceptionHandler.connectExcHandlers(BlockExceptionHandler.java:84)
-            	at jadx.core.dex.visitors.blocks.BlockExceptionHandler.process(BlockExceptionHandler.java:59)
-            	at jadx.core.dex.visitors.blocks.BlockProcessor.independentBlockTreeMod(BlockProcessor.java:318)
-            	at jadx.core.dex.visitors.blocks.BlockProcessor.processBlocksTree(BlockProcessor.java:46)
-            	at jadx.core.dex.visitors.blocks.BlockProcessor.visit(BlockProcessor.java:39)
-            */
         private void sendRepeatMode(int r3) {
             /*
                 r2 = this;
@@ -1791,17 +1670,6 @@ public class MediaSessionCompat {
             throw new UnsupportedOperationException("Method not decompiled: android.support.v4.media.session.MediaSessionCompat.MediaSessionImplBase.sendRepeatMode(int):void");
         }
 
-        /*  JADX ERROR: NullPointerException in pass: BlockProcessor
-            java.lang.NullPointerException: Cannot invoke "jadx.core.dex.nodes.BlockNode.getPredecessors()" because "to" is null
-            	at jadx.core.dex.visitors.blocks.BlockSplitter.connect(BlockSplitter.java:150)
-            	at jadx.core.dex.visitors.blocks.BlockExceptionHandler.connectSplittersAndHandlers(BlockExceptionHandler.java:457)
-            	at jadx.core.dex.visitors.blocks.BlockExceptionHandler.wrapBlocksWithTryCatch(BlockExceptionHandler.java:358)
-            	at jadx.core.dex.visitors.blocks.BlockExceptionHandler.connectExcHandlers(BlockExceptionHandler.java:84)
-            	at jadx.core.dex.visitors.blocks.BlockExceptionHandler.process(BlockExceptionHandler.java:59)
-            	at jadx.core.dex.visitors.blocks.BlockProcessor.independentBlockTreeMod(BlockProcessor.java:318)
-            	at jadx.core.dex.visitors.blocks.BlockProcessor.processBlocksTree(BlockProcessor.java:46)
-            	at jadx.core.dex.visitors.blocks.BlockProcessor.visit(BlockProcessor.java:39)
-            */
         private void sendShuffleMode(int r3) {
             /*
                 r2 = this;
@@ -1824,17 +1692,6 @@ public class MediaSessionCompat {
             throw new UnsupportedOperationException("Method not decompiled: android.support.v4.media.session.MediaSessionCompat.MediaSessionImplBase.sendShuffleMode(int):void");
         }
 
-        /*  JADX ERROR: NullPointerException in pass: BlockProcessor
-            java.lang.NullPointerException: Cannot invoke "jadx.core.dex.nodes.BlockNode.getPredecessors()" because "to" is null
-            	at jadx.core.dex.visitors.blocks.BlockSplitter.connect(BlockSplitter.java:150)
-            	at jadx.core.dex.visitors.blocks.BlockExceptionHandler.connectSplittersAndHandlers(BlockExceptionHandler.java:457)
-            	at jadx.core.dex.visitors.blocks.BlockExceptionHandler.wrapBlocksWithTryCatch(BlockExceptionHandler.java:358)
-            	at jadx.core.dex.visitors.blocks.BlockExceptionHandler.connectExcHandlers(BlockExceptionHandler.java:84)
-            	at jadx.core.dex.visitors.blocks.BlockExceptionHandler.process(BlockExceptionHandler.java:59)
-            	at jadx.core.dex.visitors.blocks.BlockProcessor.independentBlockTreeMod(BlockProcessor.java:318)
-            	at jadx.core.dex.visitors.blocks.BlockProcessor.processBlocksTree(BlockProcessor.java:46)
-            	at jadx.core.dex.visitors.blocks.BlockProcessor.visit(BlockProcessor.java:39)
-            */
         private void sendExtras(android.os.Bundle r3) {
             /*
                 r2 = this;
@@ -1857,26 +1714,25 @@ public class MediaSessionCompat {
             throw new UnsupportedOperationException("Method not decompiled: android.support.v4.media.session.MediaSessionCompat.MediaSessionImplBase.sendExtras(android.os.Bundle):void");
         }
 
-        /* loaded from: classes.dex */
         class MediaSessionStub extends IMediaSession.Stub {
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public boolean isShuffleModeEnabledRemoved() {
                 return false;
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public void setShuffleModeEnabledRemoved(boolean z) throws RemoteException {
             }
 
             MediaSessionStub() {
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public void sendCommand(String str, Bundle bundle, ResultReceiverWrapper resultReceiverWrapper) {
                 postToHandler(1, new Command(str, bundle, resultReceiverWrapper.mResultReceiver));
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public boolean sendMediaButton(KeyEvent keyEvent) {
                 boolean z = (MediaSessionImplBase.this.mFlags & 1) != 0;
                 if (z) {
@@ -1885,7 +1741,7 @@ public class MediaSessionCompat {
                 return z;
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public void registerCallbackListener(IMediaControllerCallback iMediaControllerCallback) {
                 if (MediaSessionImplBase.this.mDestroyed) {
                     try {
@@ -1898,22 +1754,22 @@ public class MediaSessionCompat {
                 MediaSessionImplBase.this.mControllerCallbacks.register(iMediaControllerCallback, new MediaSessionManager.RemoteUserInfo(MediaSessionManager.RemoteUserInfo.LEGACY_CONTROLLER, getCallingPid(), getCallingUid()));
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public void unregisterCallbackListener(IMediaControllerCallback iMediaControllerCallback) {
                 MediaSessionImplBase.this.mControllerCallbacks.unregister(iMediaControllerCallback);
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public String getPackageName() {
                 return MediaSessionImplBase.this.mPackageName;
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public String getTag() {
                 return MediaSessionImplBase.this.mTag;
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public PendingIntent getLaunchPendingIntent() {
                 PendingIntent pendingIntent;
                 synchronized (MediaSessionImplBase.this.mLock) {
@@ -1922,7 +1778,7 @@ public class MediaSessionCompat {
                 return pendingIntent;
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public long getFlags() {
                 long j;
                 synchronized (MediaSessionImplBase.this.mLock) {
@@ -1931,7 +1787,7 @@ public class MediaSessionCompat {
                 return j;
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public ParcelableVolumeInfo getVolumeAttributes() {
                 int i;
                 int i2;
@@ -1957,132 +1813,132 @@ public class MediaSessionCompat {
                 return new ParcelableVolumeInfo(i, i2, i4, i3, streamVolume);
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public void adjustVolume(int i, int i2, String str) {
                 MediaSessionImplBase.this.adjustVolume(i, i2);
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public void setVolumeTo(int i, int i2, String str) {
                 MediaSessionImplBase.this.setVolumeTo(i, i2);
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public void prepare() throws RemoteException {
                 postToHandler(3);
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public void prepareFromMediaId(String str, Bundle bundle) throws RemoteException {
                 postToHandler(4, str, bundle);
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public void prepareFromSearch(String str, Bundle bundle) throws RemoteException {
                 postToHandler(5, str, bundle);
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public void prepareFromUri(Uri uri, Bundle bundle) throws RemoteException {
                 postToHandler(6, uri, bundle);
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public void play() throws RemoteException {
                 postToHandler(7);
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public void playFromMediaId(String str, Bundle bundle) throws RemoteException {
                 postToHandler(8, str, bundle);
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public void playFromSearch(String str, Bundle bundle) throws RemoteException {
                 postToHandler(9, str, bundle);
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public void playFromUri(Uri uri, Bundle bundle) throws RemoteException {
                 postToHandler(10, uri, bundle);
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public void skipToQueueItem(long j) {
                 postToHandler(11, Long.valueOf(j));
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public void pause() throws RemoteException {
                 postToHandler(12);
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public void stop() throws RemoteException {
                 postToHandler(13);
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public void next() throws RemoteException {
                 postToHandler(14);
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public void previous() throws RemoteException {
                 postToHandler(15);
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public void fastForward() throws RemoteException {
                 postToHandler(16);
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public void rewind() throws RemoteException {
                 postToHandler(17);
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public void seekTo(long j) throws RemoteException {
                 postToHandler(18, Long.valueOf(j));
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public void rate(RatingCompat ratingCompat) throws RemoteException {
                 postToHandler(19, ratingCompat);
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public void rateWithExtras(RatingCompat ratingCompat, Bundle bundle) throws RemoteException {
                 postToHandler(31, ratingCompat, bundle);
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public void setCaptioningEnabled(boolean z) throws RemoteException {
                 postToHandler(29, Boolean.valueOf(z));
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public void setRepeatMode(int i) throws RemoteException {
                 postToHandler(23, i);
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public void setShuffleMode(int i) throws RemoteException {
                 postToHandler(30, i);
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public void sendCustomAction(String str, Bundle bundle) throws RemoteException {
                 postToHandler(20, str, bundle);
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public MediaMetadataCompat getMetadata() {
                 return MediaSessionImplBase.this.mMetadata;
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public PlaybackStateCompat getPlaybackState() {
                 PlaybackStateCompat playbackStateCompat;
                 MediaMetadataCompat mediaMetadataCompat;
@@ -2093,7 +1949,7 @@ public class MediaSessionCompat {
                 return MediaSessionCompat.getStateWithUpdatedPosition(playbackStateCompat, mediaMetadataCompat);
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public List<QueueItem> getQueue() {
                 List<QueueItem> list;
                 synchronized (MediaSessionImplBase.this.mLock) {
@@ -2102,32 +1958,32 @@ public class MediaSessionCompat {
                 return list;
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public void addQueueItem(MediaDescriptionCompat mediaDescriptionCompat) {
                 postToHandler(25, mediaDescriptionCompat);
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public void addQueueItemAt(MediaDescriptionCompat mediaDescriptionCompat, int i) {
                 postToHandler(26, mediaDescriptionCompat, i);
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public void removeQueueItem(MediaDescriptionCompat mediaDescriptionCompat) {
                 postToHandler(27, mediaDescriptionCompat);
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public void removeQueueItemAt(int i) {
                 postToHandler(28, i);
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public CharSequence getQueueTitle() {
                 return MediaSessionImplBase.this.mQueueTitle;
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public Bundle getExtras() {
                 Bundle bundle;
                 synchronized (MediaSessionImplBase.this.mLock) {
@@ -2136,27 +1992,27 @@ public class MediaSessionCompat {
                 return bundle;
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public int getRatingType() {
                 return MediaSessionImplBase.this.mRatingType;
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public boolean isCaptioningEnabled() {
                 return MediaSessionImplBase.this.mCaptioningEnabled;
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public int getRepeatMode() {
                 return MediaSessionImplBase.this.mRepeatMode;
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public int getShuffleMode() {
                 return MediaSessionImplBase.this.mShuffleMode;
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public boolean isTransportControlEnabled() {
                 return (MediaSessionImplBase.this.mFlags & 2) != 0;
             }
@@ -2182,7 +2038,6 @@ public class MediaSessionCompat {
             }
         }
 
-        /* loaded from: classes.dex */
         private static final class Command {
             public final String command;
             public final Bundle extras;
@@ -2195,9 +2050,7 @@ public class MediaSessionCompat {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* loaded from: classes.dex */
-        public class MessageHandler extends Handler {
+        class MessageHandler extends Handler {
             private static final int KEYCODE_MEDIA_PAUSE = 127;
             private static final int KEYCODE_MEDIA_PLAY = 126;
             private static final int MSG_ADD_QUEUE_ITEM = 25;
@@ -2235,7 +2088,7 @@ public class MediaSessionCompat {
                 super(looper);
             }
 
-            @Override // android.os.Handler
+            @Override
             public void handleMessage(Message message) {
                 Callback callback = MediaSessionImplBase.this.mCallback;
                 if (callback == null) {
@@ -2378,7 +2231,7 @@ public class MediaSessionCompat {
                         return;
                     } else {
                         switch (keyCode) {
-                            case SettingsMenuDefaults.DEFAULT_VIDEO_RENDER_SCALE /* 85 */:
+                            case SettingsMenuDefaults.DEFAULT_VIDEO_RENDER_SCALE:
                                 break;
                             case 86:
                                 if ((1 & actions) != 0) {
@@ -2398,7 +2251,7 @@ public class MediaSessionCompat {
                                     return;
                                 }
                                 return;
-                            case TsExtractor.TS_STREAM_TYPE_DVBSUBS /* 89 */:
+                            case TsExtractor.TS_STREAM_TYPE_DVBSUBS:
                                 if ((8 & actions) != 0) {
                                     callback.onRewind();
                                     return;
@@ -2420,7 +2273,6 @@ public class MediaSessionCompat {
         }
     }
 
-    /* loaded from: classes.dex */
     static class MediaSessionImplApi18 extends MediaSessionImplBase {
         private static boolean sIsMbrPendingIntentSupported = true;
 
@@ -2428,22 +2280,22 @@ public class MediaSessionCompat {
             super(context, str, componentName, pendingIntent);
         }
 
-        @Override // android.support.v4.media.session.MediaSessionCompat.MediaSessionImplBase, android.support.v4.media.session.MediaSessionCompat.MediaSessionImpl
+        @Override
         public void setCallback(Callback callback, Handler handler) {
             super.setCallback(callback, handler);
             if (callback == null) {
                 this.mRcc.setPlaybackPositionUpdateListener(null);
                 return;
             }
-            this.mRcc.setPlaybackPositionUpdateListener(new RemoteControlClient.OnPlaybackPositionUpdateListener() { // from class: android.support.v4.media.session.MediaSessionCompat.MediaSessionImplApi18.1
-                @Override // android.media.RemoteControlClient.OnPlaybackPositionUpdateListener
+            this.mRcc.setPlaybackPositionUpdateListener(new RemoteControlClient.OnPlaybackPositionUpdateListener() {
+                @Override
                 public void onPlaybackPositionUpdate(long j) {
                     MediaSessionImplApi18.this.postToHandler(18, -1, -1, Long.valueOf(j), null);
                 }
             });
         }
 
-        @Override // android.support.v4.media.session.MediaSessionCompat.MediaSessionImplBase
+        @Override
         void setRccState(PlaybackStateCompat playbackStateCompat) {
             long position = playbackStateCompat.getPosition();
             float playbackSpeed = playbackStateCompat.getPlaybackSpeed();
@@ -2464,13 +2316,13 @@ public class MediaSessionCompat {
             this.mRcc.setPlaybackState(getRccStateFromState(playbackStateCompat.getState()), position, playbackSpeed);
         }
 
-        @Override // android.support.v4.media.session.MediaSessionCompat.MediaSessionImplBase
+        @Override
         int getRccTransportControlFlagsFromActions(long j) {
             int rccTransportControlFlagsFromActions = super.getRccTransportControlFlagsFromActions(j);
             return (j & 256) != 0 ? rccTransportControlFlagsFromActions | 256 : rccTransportControlFlagsFromActions;
         }
 
-        @Override // android.support.v4.media.session.MediaSessionCompat.MediaSessionImplBase
+        @Override
         void registerMediaButtonEventReceiver(PendingIntent pendingIntent, ComponentName componentName) {
             if (sIsMbrPendingIntentSupported) {
                 try {
@@ -2486,7 +2338,7 @@ public class MediaSessionCompat {
             super.registerMediaButtonEventReceiver(pendingIntent, componentName);
         }
 
-        @Override // android.support.v4.media.session.MediaSessionCompat.MediaSessionImplBase
+        @Override
         void unregisterMediaButtonEventReceiver(PendingIntent pendingIntent, ComponentName componentName) {
             if (sIsMbrPendingIntentSupported) {
                 this.mAudioManager.unregisterMediaButtonEventReceiver(pendingIntent);
@@ -2496,21 +2348,20 @@ public class MediaSessionCompat {
         }
     }
 
-    /* loaded from: classes.dex */
     static class MediaSessionImplApi19 extends MediaSessionImplApi18 {
         MediaSessionImplApi19(Context context, String str, ComponentName componentName, PendingIntent pendingIntent) {
             super(context, str, componentName, pendingIntent);
         }
 
-        @Override // android.support.v4.media.session.MediaSessionCompat.MediaSessionImplApi18, android.support.v4.media.session.MediaSessionCompat.MediaSessionImplBase, android.support.v4.media.session.MediaSessionCompat.MediaSessionImpl
+        @Override
         public void setCallback(Callback callback, Handler handler) {
             super.setCallback(callback, handler);
             if (callback == null) {
                 this.mRcc.setMetadataUpdateListener(null);
                 return;
             }
-            this.mRcc.setMetadataUpdateListener(new RemoteControlClient.OnMetadataUpdateListener() { // from class: android.support.v4.media.session.MediaSessionCompat.MediaSessionImplApi19.1
-                @Override // android.media.RemoteControlClient.OnMetadataUpdateListener
+            this.mRcc.setMetadataUpdateListener(new RemoteControlClient.OnMetadataUpdateListener() {
+                @Override
                 public void onMetadataUpdate(int i, Object obj) {
                     if (i == 268435457 && (obj instanceof Rating)) {
                         MediaSessionImplApi19.this.postToHandler(19, -1, -1, RatingCompat.fromRating(obj), null);
@@ -2519,13 +2370,13 @@ public class MediaSessionCompat {
             });
         }
 
-        @Override // android.support.v4.media.session.MediaSessionCompat.MediaSessionImplApi18, android.support.v4.media.session.MediaSessionCompat.MediaSessionImplBase
+        @Override
         int getRccTransportControlFlagsFromActions(long j) {
             int rccTransportControlFlagsFromActions = super.getRccTransportControlFlagsFromActions(j);
             return (j & 128) != 0 ? rccTransportControlFlagsFromActions | 512 : rccTransportControlFlagsFromActions;
         }
 
-        @Override // android.support.v4.media.session.MediaSessionCompat.MediaSessionImplBase
+        @Override
         RemoteControlClient.MetadataEditor buildRccMetadata(Bundle bundle) {
             RemoteControlClient.MetadataEditor buildRccMetadata = super.buildRccMetadata(bundle);
             if (((this.mState == null ? 0L : this.mState.getActions()) & 128) != 0) {
@@ -2546,7 +2397,6 @@ public class MediaSessionCompat {
         }
     }
 
-    /* loaded from: classes.dex */
     static class MediaSessionImplApi21 implements MediaSessionImpl {
         boolean mCaptioningEnabled;
         boolean mDestroyed = false;
@@ -2560,17 +2410,17 @@ public class MediaSessionCompat {
         int mShuffleMode;
         final Token mToken;
 
-        @Override // android.support.v4.media.session.MediaSessionCompat.MediaSessionImpl
+        @Override
         public MediaSessionManager.RemoteUserInfo getCurrentControllerInfo() {
             return null;
         }
 
-        @Override // android.support.v4.media.session.MediaSessionCompat.MediaSessionImpl
+        @Override
         public Object getRemoteControlClient() {
             return null;
         }
 
-        @Override // android.support.v4.media.session.MediaSessionCompat.MediaSessionImpl
+        @Override
         public void setCurrentControllerInfo(MediaSessionManager.RemoteUserInfo remoteUserInfo) {
         }
 
@@ -2586,7 +2436,7 @@ public class MediaSessionCompat {
             this.mToken = new Token(MediaSessionCompatApi21.getSessionToken(verifySession), new ExtraSession());
         }
 
-        @Override // android.support.v4.media.session.MediaSessionCompat.MediaSessionImpl
+        @Override
         public void setCallback(Callback callback, Handler handler) {
             MediaSessionCompatApi21.setCallback(this.mSessionObj, callback == null ? null : callback.mCallbackObj, handler);
             if (callback != null) {
@@ -2594,59 +2444,48 @@ public class MediaSessionCompat {
             }
         }
 
-        @Override // android.support.v4.media.session.MediaSessionCompat.MediaSessionImpl
+        @Override
         public void setFlags(int i) {
             MediaSessionCompatApi21.setFlags(this.mSessionObj, i);
         }
 
-        @Override // android.support.v4.media.session.MediaSessionCompat.MediaSessionImpl
+        @Override
         public void setPlaybackToLocal(int i) {
             MediaSessionCompatApi21.setPlaybackToLocal(this.mSessionObj, i);
         }
 
-        @Override // android.support.v4.media.session.MediaSessionCompat.MediaSessionImpl
+        @Override
         public void setPlaybackToRemote(VolumeProviderCompat volumeProviderCompat) {
             MediaSessionCompatApi21.setPlaybackToRemote(this.mSessionObj, volumeProviderCompat.getVolumeProvider());
         }
 
-        @Override // android.support.v4.media.session.MediaSessionCompat.MediaSessionImpl
+        @Override
         public void setActive(boolean z) {
             MediaSessionCompatApi21.setActive(this.mSessionObj, z);
         }
 
-        @Override // android.support.v4.media.session.MediaSessionCompat.MediaSessionImpl
+        @Override
         public boolean isActive() {
             return MediaSessionCompatApi21.isActive(this.mSessionObj);
         }
 
-        @Override // android.support.v4.media.session.MediaSessionCompat.MediaSessionImpl
+        @Override
         public void sendSessionEvent(String str, Bundle bundle) {
             MediaSessionCompatApi21.sendSessionEvent(this.mSessionObj, str, bundle);
         }
 
-        @Override // android.support.v4.media.session.MediaSessionCompat.MediaSessionImpl
+        @Override
         public void release() {
             this.mDestroyed = true;
             MediaSessionCompatApi21.release(this.mSessionObj);
         }
 
-        @Override // android.support.v4.media.session.MediaSessionCompat.MediaSessionImpl
+        @Override
         public Token getSessionToken() {
             return this.mToken;
         }
 
-        /*  JADX ERROR: NullPointerException in pass: BlockProcessor
-            java.lang.NullPointerException: Cannot invoke "jadx.core.dex.nodes.BlockNode.getPredecessors()" because "to" is null
-            	at jadx.core.dex.visitors.blocks.BlockSplitter.connect(BlockSplitter.java:150)
-            	at jadx.core.dex.visitors.blocks.BlockExceptionHandler.connectSplittersAndHandlers(BlockExceptionHandler.java:457)
-            	at jadx.core.dex.visitors.blocks.BlockExceptionHandler.wrapBlocksWithTryCatch(BlockExceptionHandler.java:358)
-            	at jadx.core.dex.visitors.blocks.BlockExceptionHandler.connectExcHandlers(BlockExceptionHandler.java:84)
-            	at jadx.core.dex.visitors.blocks.BlockExceptionHandler.process(BlockExceptionHandler.java:59)
-            	at jadx.core.dex.visitors.blocks.BlockProcessor.independentBlockTreeMod(BlockProcessor.java:318)
-            	at jadx.core.dex.visitors.blocks.BlockProcessor.processBlocksTree(BlockProcessor.java:46)
-            	at jadx.core.dex.visitors.blocks.BlockProcessor.visit(BlockProcessor.java:39)
-            */
-        @Override // android.support.v4.media.session.MediaSessionCompat.MediaSessionImpl
+        @Override
         public void setPlaybackState(android.support.v4.media.session.PlaybackStateCompat r3) {
             /*
                 r2 = this;
@@ -2678,28 +2517,28 @@ public class MediaSessionCompat {
             throw new UnsupportedOperationException("Method not decompiled: android.support.v4.media.session.MediaSessionCompat.MediaSessionImplApi21.setPlaybackState(android.support.v4.media.session.PlaybackStateCompat):void");
         }
 
-        @Override // android.support.v4.media.session.MediaSessionCompat.MediaSessionImpl
+        @Override
         public PlaybackStateCompat getPlaybackState() {
             return this.mPlaybackState;
         }
 
-        @Override // android.support.v4.media.session.MediaSessionCompat.MediaSessionImpl
+        @Override
         public void setMetadata(MediaMetadataCompat mediaMetadataCompat) {
             this.mMetadata = mediaMetadataCompat;
             MediaSessionCompatApi21.setMetadata(this.mSessionObj, mediaMetadataCompat == null ? null : mediaMetadataCompat.getMediaMetadata());
         }
 
-        @Override // android.support.v4.media.session.MediaSessionCompat.MediaSessionImpl
+        @Override
         public void setSessionActivity(PendingIntent pendingIntent) {
             MediaSessionCompatApi21.setSessionActivity(this.mSessionObj, pendingIntent);
         }
 
-        @Override // android.support.v4.media.session.MediaSessionCompat.MediaSessionImpl
+        @Override
         public void setMediaButtonReceiver(PendingIntent pendingIntent) {
             MediaSessionCompatApi21.setMediaButtonReceiver(this.mSessionObj, pendingIntent);
         }
 
-        @Override // android.support.v4.media.session.MediaSessionCompat.MediaSessionImpl
+        @Override
         public void setQueue(List<QueueItem> list) {
             ArrayList arrayList;
             this.mQueue = list;
@@ -2714,28 +2553,17 @@ public class MediaSessionCompat {
             MediaSessionCompatApi21.setQueue(this.mSessionObj, arrayList);
         }
 
-        @Override // android.support.v4.media.session.MediaSessionCompat.MediaSessionImpl
+        @Override
         public void setQueueTitle(CharSequence charSequence) {
             MediaSessionCompatApi21.setQueueTitle(this.mSessionObj, charSequence);
         }
 
-        @Override // android.support.v4.media.session.MediaSessionCompat.MediaSessionImpl
+        @Override
         public void setRatingType(int i) {
             MediaSessionCompatApi22.setRatingType(this.mSessionObj, i);
         }
 
-        /*  JADX ERROR: NullPointerException in pass: BlockProcessor
-            java.lang.NullPointerException: Cannot invoke "jadx.core.dex.nodes.BlockNode.getPredecessors()" because "to" is null
-            	at jadx.core.dex.visitors.blocks.BlockSplitter.connect(BlockSplitter.java:150)
-            	at jadx.core.dex.visitors.blocks.BlockExceptionHandler.connectSplittersAndHandlers(BlockExceptionHandler.java:457)
-            	at jadx.core.dex.visitors.blocks.BlockExceptionHandler.wrapBlocksWithTryCatch(BlockExceptionHandler.java:358)
-            	at jadx.core.dex.visitors.blocks.BlockExceptionHandler.connectExcHandlers(BlockExceptionHandler.java:84)
-            	at jadx.core.dex.visitors.blocks.BlockExceptionHandler.process(BlockExceptionHandler.java:59)
-            	at jadx.core.dex.visitors.blocks.BlockProcessor.independentBlockTreeMod(BlockProcessor.java:318)
-            	at jadx.core.dex.visitors.blocks.BlockProcessor.processBlocksTree(BlockProcessor.java:46)
-            	at jadx.core.dex.visitors.blocks.BlockProcessor.visit(BlockProcessor.java:39)
-            */
-        @Override // android.support.v4.media.session.MediaSessionCompat.MediaSessionImpl
+        @Override
         public void setCaptioningEnabled(boolean r3) {
             /*
                 r2 = this;
@@ -2762,18 +2590,7 @@ public class MediaSessionCompat {
             throw new UnsupportedOperationException("Method not decompiled: android.support.v4.media.session.MediaSessionCompat.MediaSessionImplApi21.setCaptioningEnabled(boolean):void");
         }
 
-        /*  JADX ERROR: NullPointerException in pass: BlockProcessor
-            java.lang.NullPointerException: Cannot invoke "jadx.core.dex.nodes.BlockNode.getPredecessors()" because "to" is null
-            	at jadx.core.dex.visitors.blocks.BlockSplitter.connect(BlockSplitter.java:150)
-            	at jadx.core.dex.visitors.blocks.BlockExceptionHandler.connectSplittersAndHandlers(BlockExceptionHandler.java:457)
-            	at jadx.core.dex.visitors.blocks.BlockExceptionHandler.wrapBlocksWithTryCatch(BlockExceptionHandler.java:358)
-            	at jadx.core.dex.visitors.blocks.BlockExceptionHandler.connectExcHandlers(BlockExceptionHandler.java:84)
-            	at jadx.core.dex.visitors.blocks.BlockExceptionHandler.process(BlockExceptionHandler.java:59)
-            	at jadx.core.dex.visitors.blocks.BlockProcessor.independentBlockTreeMod(BlockProcessor.java:318)
-            	at jadx.core.dex.visitors.blocks.BlockProcessor.processBlocksTree(BlockProcessor.java:46)
-            	at jadx.core.dex.visitors.blocks.BlockProcessor.visit(BlockProcessor.java:39)
-            */
-        @Override // android.support.v4.media.session.MediaSessionCompat.MediaSessionImpl
+        @Override
         public void setRepeatMode(int r3) {
             /*
                 r2 = this;
@@ -2800,18 +2617,7 @@ public class MediaSessionCompat {
             throw new UnsupportedOperationException("Method not decompiled: android.support.v4.media.session.MediaSessionCompat.MediaSessionImplApi21.setRepeatMode(int):void");
         }
 
-        /*  JADX ERROR: NullPointerException in pass: BlockProcessor
-            java.lang.NullPointerException: Cannot invoke "jadx.core.dex.nodes.BlockNode.getPredecessors()" because "to" is null
-            	at jadx.core.dex.visitors.blocks.BlockSplitter.connect(BlockSplitter.java:150)
-            	at jadx.core.dex.visitors.blocks.BlockExceptionHandler.connectSplittersAndHandlers(BlockExceptionHandler.java:457)
-            	at jadx.core.dex.visitors.blocks.BlockExceptionHandler.wrapBlocksWithTryCatch(BlockExceptionHandler.java:358)
-            	at jadx.core.dex.visitors.blocks.BlockExceptionHandler.connectExcHandlers(BlockExceptionHandler.java:84)
-            	at jadx.core.dex.visitors.blocks.BlockExceptionHandler.process(BlockExceptionHandler.java:59)
-            	at jadx.core.dex.visitors.blocks.BlockProcessor.independentBlockTreeMod(BlockProcessor.java:318)
-            	at jadx.core.dex.visitors.blocks.BlockProcessor.processBlocksTree(BlockProcessor.java:46)
-            	at jadx.core.dex.visitors.blocks.BlockProcessor.visit(BlockProcessor.java:39)
-            */
-        @Override // android.support.v4.media.session.MediaSessionCompat.MediaSessionImpl
+        @Override
         public void setShuffleMode(int r3) {
             /*
                 r2 = this;
@@ -2838,51 +2644,50 @@ public class MediaSessionCompat {
             throw new UnsupportedOperationException("Method not decompiled: android.support.v4.media.session.MediaSessionCompat.MediaSessionImplApi21.setShuffleMode(int):void");
         }
 
-        @Override // android.support.v4.media.session.MediaSessionCompat.MediaSessionImpl
+        @Override
         public void setExtras(Bundle bundle) {
             MediaSessionCompatApi21.setExtras(this.mSessionObj, bundle);
         }
 
-        @Override // android.support.v4.media.session.MediaSessionCompat.MediaSessionImpl
+        @Override
         public Object getMediaSession() {
             return this.mSessionObj;
         }
 
-        @Override // android.support.v4.media.session.MediaSessionCompat.MediaSessionImpl
+        @Override
         public String getCallingPackage() {
             return MediaSessionCompatApi24.getCallingPackage(this.mSessionObj);
         }
 
-        /* loaded from: classes.dex */
         class ExtraSession extends IMediaSession.Stub {
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public List<QueueItem> getQueue() {
                 return null;
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public boolean isShuffleModeEnabledRemoved() {
                 return false;
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public void setShuffleModeEnabledRemoved(boolean z) throws RemoteException {
             }
 
             ExtraSession() {
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public void sendCommand(String str, Bundle bundle, ResultReceiverWrapper resultReceiverWrapper) {
                 throw new AssertionError();
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public boolean sendMediaButton(KeyEvent keyEvent) {
                 throw new AssertionError();
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public void registerCallbackListener(IMediaControllerCallback iMediaControllerCallback) {
                 if (MediaSessionImplApi21.this.mDestroyed) {
                     return;
@@ -2894,226 +2699,225 @@ public class MediaSessionCompat {
                 MediaSessionImplApi21.this.mExtraControllerCallbacks.register(iMediaControllerCallback, new MediaSessionManager.RemoteUserInfo(callingPackage, getCallingPid(), getCallingUid()));
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public void unregisterCallbackListener(IMediaControllerCallback iMediaControllerCallback) {
                 MediaSessionImplApi21.this.mExtraControllerCallbacks.unregister(iMediaControllerCallback);
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public String getPackageName() {
                 throw new AssertionError();
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public String getTag() {
                 throw new AssertionError();
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public PendingIntent getLaunchPendingIntent() {
                 throw new AssertionError();
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public long getFlags() {
                 throw new AssertionError();
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public ParcelableVolumeInfo getVolumeAttributes() {
                 throw new AssertionError();
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public void adjustVolume(int i, int i2, String str) {
                 throw new AssertionError();
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public void setVolumeTo(int i, int i2, String str) {
                 throw new AssertionError();
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public void prepare() throws RemoteException {
                 throw new AssertionError();
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public void prepareFromMediaId(String str, Bundle bundle) throws RemoteException {
                 throw new AssertionError();
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public void prepareFromSearch(String str, Bundle bundle) throws RemoteException {
                 throw new AssertionError();
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public void prepareFromUri(Uri uri, Bundle bundle) throws RemoteException {
                 throw new AssertionError();
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public void play() throws RemoteException {
                 throw new AssertionError();
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public void playFromMediaId(String str, Bundle bundle) throws RemoteException {
                 throw new AssertionError();
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public void playFromSearch(String str, Bundle bundle) throws RemoteException {
                 throw new AssertionError();
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public void playFromUri(Uri uri, Bundle bundle) throws RemoteException {
                 throw new AssertionError();
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public void skipToQueueItem(long j) {
                 throw new AssertionError();
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public void pause() throws RemoteException {
                 throw new AssertionError();
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public void stop() throws RemoteException {
                 throw new AssertionError();
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public void next() throws RemoteException {
                 throw new AssertionError();
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public void previous() throws RemoteException {
                 throw new AssertionError();
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public void fastForward() throws RemoteException {
                 throw new AssertionError();
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public void rewind() throws RemoteException {
                 throw new AssertionError();
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public void seekTo(long j) throws RemoteException {
                 throw new AssertionError();
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public void rate(RatingCompat ratingCompat) throws RemoteException {
                 throw new AssertionError();
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public void rateWithExtras(RatingCompat ratingCompat, Bundle bundle) throws RemoteException {
                 throw new AssertionError();
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public void setCaptioningEnabled(boolean z) throws RemoteException {
                 throw new AssertionError();
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public void setRepeatMode(int i) throws RemoteException {
                 throw new AssertionError();
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public void setShuffleMode(int i) throws RemoteException {
                 throw new AssertionError();
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public void sendCustomAction(String str, Bundle bundle) throws RemoteException {
                 throw new AssertionError();
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public MediaMetadataCompat getMetadata() {
                 throw new AssertionError();
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public PlaybackStateCompat getPlaybackState() {
                 return MediaSessionCompat.getStateWithUpdatedPosition(MediaSessionImplApi21.this.mPlaybackState, MediaSessionImplApi21.this.mMetadata);
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public void addQueueItem(MediaDescriptionCompat mediaDescriptionCompat) {
                 throw new AssertionError();
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public void addQueueItemAt(MediaDescriptionCompat mediaDescriptionCompat, int i) {
                 throw new AssertionError();
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public void removeQueueItem(MediaDescriptionCompat mediaDescriptionCompat) {
                 throw new AssertionError();
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public void removeQueueItemAt(int i) {
                 throw new AssertionError();
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public CharSequence getQueueTitle() {
                 throw new AssertionError();
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public Bundle getExtras() {
                 throw new AssertionError();
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public int getRatingType() {
                 return MediaSessionImplApi21.this.mRatingType;
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public boolean isCaptioningEnabled() {
                 return MediaSessionImplApi21.this.mCaptioningEnabled;
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public int getRepeatMode() {
                 return MediaSessionImplApi21.this.mRepeatMode;
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public int getShuffleMode() {
                 return MediaSessionImplApi21.this.mShuffleMode;
             }
 
-            @Override // android.support.v4.media.session.IMediaSession
+            @Override
             public boolean isTransportControlEnabled() {
                 throw new AssertionError();
             }
         }
     }
 
-    /* loaded from: classes.dex */
     static class MediaSessionImplApi28 extends MediaSessionImplApi21 {
-        @Override // android.support.v4.media.session.MediaSessionCompat.MediaSessionImplApi21, android.support.v4.media.session.MediaSessionCompat.MediaSessionImpl
+        @Override
         public void setCurrentControllerInfo(MediaSessionManager.RemoteUserInfo remoteUserInfo) {
         }
 
@@ -3125,7 +2929,7 @@ public class MediaSessionCompat {
             super(obj);
         }
 
-        @Override // android.support.v4.media.session.MediaSessionCompat.MediaSessionImplApi21, android.support.v4.media.session.MediaSessionCompat.MediaSessionImpl
+        @Override
         public final MediaSessionManager.RemoteUserInfo getCurrentControllerInfo() {
             return new MediaSessionManager.RemoteUserInfo(((MediaSession) this.mSessionObj).getCurrentControllerInfo());
         }

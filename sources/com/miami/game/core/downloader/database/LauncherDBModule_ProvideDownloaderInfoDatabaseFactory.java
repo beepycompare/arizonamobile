@@ -4,7 +4,6 @@ import android.content.Context;
 import dagger.internal.Factory;
 import dagger.internal.Preconditions;
 import dagger.internal.Provider;
-/* loaded from: classes3.dex */
 public final class LauncherDBModule_ProvideDownloaderInfoDatabaseFactory implements Factory<DownloaderInfoDatabase> {
     private final Provider<Context> contextProvider;
     private final LauncherDBModule module;
@@ -14,7 +13,7 @@ public final class LauncherDBModule_ProvideDownloaderInfoDatabaseFactory impleme
         this.contextProvider = contextProvider;
     }
 
-    @Override // javax.inject.Provider, jakarta.inject.Provider
+    @Override
     public DownloaderInfoDatabase get() {
         return provideDownloaderInfoDatabase(this.module, this.contextProvider.get());
     }

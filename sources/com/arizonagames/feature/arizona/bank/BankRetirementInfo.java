@@ -4,9 +4,7 @@ import com.google.gson.annotations.JsonAdapter;
 import kotlin.Metadata;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: BankContract.kt */
 @Metadata(d1 = {"\u0000:\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\t\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\r\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u00002\u00020\u0001B/\u0012\b\b\u0002\u0010\u0002\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0005\u0012\b\b\u0002\u0010\u0006\u001a\u00020\u0005\u0012\b\b\u0002\u0010\u0007\u001a\u00020\b¢\u0006\u0004\b\t\u0010\nJ\t\u0010\u0015\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0016\u001a\u00020\u0005HÆ\u0003J\t\u0010\u0017\u001a\u00020\u0005HÆ\u0003J\t\u0010\u0018\u001a\u00020\bHÆ\u0003J1\u0010\u0019\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u00052\b\b\u0002\u0010\u0007\u001a\u00020\bHÆ\u0001J\u0014\u0010\u001a\u001a\u00020\u00032\b\u0010\u001b\u001a\u0004\u0018\u00010\u0001HÖ\u0083\u0004J\n\u0010\u001c\u001a\u00020\u001dHÖ\u0081\u0004J\n\u0010\u001e\u001a\u00020\u001fHÖ\u0081\u0004R%\u0010\u0002\u001a\u00020\u00038\u0006X\u0087\u0004\u0092\u0002\f\b\r\u0012\b\b\u000e\u0012\u0004\b\t0\u000f¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u0011R\u0011\u0010\u0006\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0012\u0010\u0011R\u0011\u0010\u0007\u001a\u00020\b¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0014¨\u0006 "}, d2 = {"Lcom/arizonagames/feature/arizona/bank/BankRetirementInfo;", "", "status", "", "buyCost", "", "money", "percents", "Lcom/arizonagames/feature/arizona/bank/BankRetirementPercents;", "<init>", "(ZJJLcom/arizonagames/feature/arizona/bank/BankRetirementPercents;)V", "getStatus", "()Z", "Lcom/google/gson/annotations/JsonAdapter;", "value", "Lcom/arizonagames/feature/arizona/bank/BankBooleanJsonAdapter;", "getBuyCost", "()J", "getMoney", "getPercents", "()Lcom/arizonagames/feature/arizona/bank/BankRetirementPercents;", "component1", "component2", "component3", "component4", "copy", "equals", "other", "hashCode", "", "toString", "", "bank"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class BankRetirementInfo {
     private final long buyCost;
     private final long money;
@@ -18,7 +16,7 @@ public final class BankRetirementInfo {
         this(false, 0L, 0L, null, 15, null);
     }
 
-    public static /* synthetic */ BankRetirementInfo copy$default(BankRetirementInfo bankRetirementInfo, boolean z, long j, long j2, BankRetirementPercents bankRetirementPercents, int i, Object obj) {
+    public static BankRetirementInfo copy$default(BankRetirementInfo bankRetirementInfo, boolean z, long j, long j2, BankRetirementPercents bankRetirementPercents, int i, Object obj) {
         if ((i & 1) != 0) {
             z = bankRetirementInfo.status;
         }
@@ -98,7 +96,7 @@ public final class BankRetirementInfo {
         return this.money;
     }
 
-    public /* synthetic */ BankRetirementInfo(boolean z, long j, long j2, BankRetirementPercents bankRetirementPercents, int i, DefaultConstructorMarker defaultConstructorMarker) {
+    public BankRetirementInfo(boolean z, long j, long j2, BankRetirementPercents bankRetirementPercents, int i, DefaultConstructorMarker defaultConstructorMarker) {
         this((i & 1) != 0 ? false : z, (i & 2) != 0 ? 0L : j, (i & 4) != 0 ? 0L : j2, (i & 8) != 0 ? new BankRetirementPercents(0, 1, null) : bankRetirementPercents);
     }
 

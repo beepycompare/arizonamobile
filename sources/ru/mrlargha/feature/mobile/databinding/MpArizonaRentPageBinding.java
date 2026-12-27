@@ -13,7 +13,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
 import ru.mrlargha.feature.mobile.R;
-/* loaded from: classes6.dex */
 public final class MpArizonaRentPageBinding implements ViewBinding {
     public final LinearLayout adContainer;
     public final FrameLayout arizonaRentPage;
@@ -57,7 +56,7 @@ public final class MpArizonaRentPageBinding implements ViewBinding {
         this.tvNotContentDesc = textView3;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }

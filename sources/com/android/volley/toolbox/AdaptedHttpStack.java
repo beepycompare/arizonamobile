@@ -8,16 +8,14 @@ import java.util.ArrayList;
 import java.util.Map;
 import org.apache.http.Header;
 import org.apache.http.conn.ConnectTimeoutException;
-/* loaded from: classes3.dex */
 class AdaptedHttpStack extends BaseHttpStack {
     private final HttpStack mHttpStack;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public AdaptedHttpStack(HttpStack httpStack) {
+    AdaptedHttpStack(HttpStack httpStack) {
         this.mHttpStack = httpStack;
     }
 
-    @Override // com.android.volley.toolbox.BaseHttpStack
+    @Override
     public HttpResponse executeRequest(Request<?> request, Map<String, String> map) throws IOException, AuthFailureError {
         try {
             org.apache.http.HttpResponse performRequest = this.mHttpStack.performRequest(request, map);

@@ -6,7 +6,6 @@ import android.view.GestureDetector;
 import android.view.MotionEvent;
 import android.view.View;
 import androidx.media3.exoplayer.video.spherical.OrientationListener;
-/* loaded from: classes3.dex */
 final class TouchTracker extends GestureDetector.SimpleOnGestureListener implements View.OnTouchListener, OrientationListener.Listener {
     static final float MAX_PITCH_DEGREES = 45.0f;
     private final GestureDetector gestureDetector;
@@ -16,7 +15,6 @@ final class TouchTracker extends GestureDetector.SimpleOnGestureListener impleme
     private final PointF accumulatedTouchOffsetDegrees = new PointF();
     private volatile float roll = 3.1415927f;
 
-    /* loaded from: classes3.dex */
     public interface Listener {
         void onScrollChange(PointF pointF);
 
@@ -31,18 +29,18 @@ final class TouchTracker extends GestureDetector.SimpleOnGestureListener impleme
         this.gestureDetector = new GestureDetector(context, this);
     }
 
-    @Override // android.view.View.OnTouchListener
+    @Override
     public boolean onTouch(View view, MotionEvent motionEvent) {
         return this.gestureDetector.onTouchEvent(motionEvent);
     }
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    @Override
     public boolean onDown(MotionEvent motionEvent) {
         this.previousTouchPointPx.set(motionEvent.getX(), motionEvent.getY());
         return true;
     }
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    @Override
     public boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
         float x = (motionEvent2.getX() - this.previousTouchPointPx.x) / this.pxPerDegrees;
         float y = (motionEvent2.getY() - this.previousTouchPointPx.y) / this.pxPerDegrees;
@@ -58,12 +56,12 @@ final class TouchTracker extends GestureDetector.SimpleOnGestureListener impleme
         return true;
     }
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    @Override
     public boolean onSingleTapUp(MotionEvent motionEvent) {
         return this.listener.onSingleTapUp(motionEvent);
     }
 
-    @Override // androidx.media3.exoplayer.video.spherical.OrientationListener.Listener
+    @Override
     public void onOrientationChange(float[] fArr, float f) {
         this.roll = -f;
     }

@@ -6,7 +6,6 @@ import java.io.IOException;
 import okhttp3.MediaType;
 import okhttp3.RequestBody;
 import okio.BufferedSink;
-/* loaded from: classes6.dex */
 final class GsonStreamingRequestBody<T> extends RequestBody {
     private final TypeAdapter<T> adapter;
     private final Gson gson;
@@ -18,12 +17,12 @@ final class GsonStreamingRequestBody<T> extends RequestBody {
         this.value = t;
     }
 
-    @Override // okhttp3.RequestBody
+    @Override
     public MediaType contentType() {
         return GsonRequestBodyConverter.MEDIA_TYPE;
     }
 
-    @Override // okhttp3.RequestBody
+    @Override
     public void writeTo(BufferedSink bufferedSink) throws IOException {
         GsonRequestBodyConverter.writeJson(bufferedSink, this.gson, this.adapter, this.value);
     }

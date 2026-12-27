@@ -20,7 +20,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import org.json.JSONObject;
-/* loaded from: classes3.dex */
 public class LottieComposition {
     private Rect bounds;
     private SparseArrayCompat<FontCharacter> characters;
@@ -192,7 +191,6 @@ public class LottieComposition {
     }
 
     @Deprecated
-    /* loaded from: classes3.dex */
     public static class Factory {
         private Factory() {
         }
@@ -265,7 +263,6 @@ public class LottieComposition {
             return LottieCompositionFactory.fromJsonReaderSync(jsonReader, null).getValue();
         }
 
-        /* loaded from: classes3.dex */
         private static final class ListenerAdapter implements LottieListener<LottieComposition>, Cancellable {
             private boolean cancelled;
             private final OnCompositionLoadedListener listener;
@@ -275,7 +272,7 @@ public class LottieComposition {
                 this.listener = onCompositionLoadedListener;
             }
 
-            @Override // com.airbnb.lottie.LottieListener
+            @Override
             public void onResult(LottieComposition lottieComposition) {
                 if (this.cancelled) {
                     return;
@@ -283,7 +280,7 @@ public class LottieComposition {
                 this.listener.onCompositionLoaded(lottieComposition);
             }
 
-            @Override // com.airbnb.lottie.Cancellable
+            @Override
             public void cancel() {
                 this.cancelled = true;
             }

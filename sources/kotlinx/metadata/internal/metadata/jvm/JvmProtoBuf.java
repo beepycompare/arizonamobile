@@ -19,7 +19,6 @@ import kotlinx.metadata.internal.protobuf.InvalidProtocolBufferException;
 import kotlinx.metadata.internal.protobuf.MessageLiteOrBuilder;
 import kotlinx.metadata.internal.protobuf.Parser;
 import kotlinx.metadata.internal.protobuf.WireFormat;
-/* loaded from: classes5.dex */
 public final class JvmProtoBuf {
     public static final int ANONYMOUS_OBJECT_ORIGIN_NAME_FIELD_NUMBER = 103;
     public static final int CLASS_LOCAL_VARIABLE_FIELD_NUMBER = 102;
@@ -50,7 +49,6 @@ public final class JvmProtoBuf {
     public static final GeneratedMessageLite.GeneratedExtension<ProtoBuf.Package, Integer> packageModuleName = GeneratedMessageLite.newSingularGeneratedExtension(ProtoBuf.Package.getDefaultInstance(), 0, null, null, 101, WireFormat.FieldType.INT32, Integer.class);
     public static final GeneratedMessageLite.GeneratedExtension<ProtoBuf.Package, List<ProtoBuf.Property>> packageLocalVariable = GeneratedMessageLite.newRepeatedGeneratedExtension(ProtoBuf.Package.getDefaultInstance(), ProtoBuf.Property.getDefaultInstance(), null, 102, WireFormat.FieldType.MESSAGE, false, ProtoBuf.Property.class);
 
-    /* loaded from: classes5.dex */
     public interface JvmFieldSignatureOrBuilder extends MessageLiteOrBuilder {
         int getDesc();
 
@@ -61,7 +59,6 @@ public final class JvmProtoBuf {
         boolean hasName();
     }
 
-    /* loaded from: classes5.dex */
     public interface JvmMethodSignatureOrBuilder extends MessageLiteOrBuilder {
         int getDesc();
 
@@ -72,7 +69,6 @@ public final class JvmProtoBuf {
         boolean hasName();
     }
 
-    /* loaded from: classes5.dex */
     public interface JvmPropertySignatureOrBuilder extends MessageLiteOrBuilder {
         JvmMethodSignature getDelegateMethod();
 
@@ -95,7 +91,6 @@ public final class JvmProtoBuf {
         boolean hasSyntheticMethod();
     }
 
-    /* loaded from: classes5.dex */
     public interface StringTableTypesOrBuilder extends MessageLiteOrBuilder {
         int getLocalName(int i);
 
@@ -130,11 +125,10 @@ public final class JvmProtoBuf {
         extensionRegistryLite.add(packageLocalVariable);
     }
 
-    /* loaded from: classes5.dex */
     public static final class StringTableTypes extends GeneratedMessageLite implements StringTableTypesOrBuilder {
         public static final int LOCAL_NAME_FIELD_NUMBER = 5;
-        public static Parser<StringTableTypes> PARSER = new AbstractParser<StringTableTypes>() { // from class: kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.StringTableTypes.1
-            @Override // kotlinx.metadata.internal.protobuf.Parser
+        public static Parser<StringTableTypes> PARSER = new AbstractParser<StringTableTypes>() {
+            @Override
             public StringTableTypes parsePartialFrom(CodedInputStream codedInputStream, ExtensionRegistryLite extensionRegistryLite) throws InvalidProtocolBufferException {
                 return new StringTableTypes(codedInputStream, extensionRegistryLite);
             }
@@ -149,7 +143,6 @@ public final class JvmProtoBuf {
         private List<Record> record_;
         private final ByteString unknownFields;
 
-        /* loaded from: classes5.dex */
         public interface RecordOrBuilder extends MessageLiteOrBuilder {
             Record.Operation getOperation();
 
@@ -201,12 +194,11 @@ public final class JvmProtoBuf {
             return defaultInstance;
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.MessageLiteOrBuilder
+        @Override
         public StringTableTypes getDefaultInstanceForType() {
             return defaultInstance;
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
         private StringTableTypes(CodedInputStream codedInputStream, ExtensionRegistryLite extensionRegistryLite) throws InvalidProtocolBufferException {
             this.localNameMemoizedSerializedSize = -1;
             this.memoizedIsInitialized = (byte) -1;
@@ -296,16 +288,15 @@ public final class JvmProtoBuf {
             stringTableTypes.initFields();
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.GeneratedMessageLite, kotlinx.metadata.internal.protobuf.MessageLite
+        @Override
         public Parser<StringTableTypes> getParserForType() {
             return PARSER;
         }
 
-        /* loaded from: classes5.dex */
         public static final class Record extends GeneratedMessageLite implements RecordOrBuilder {
             public static final int OPERATION_FIELD_NUMBER = 3;
-            public static Parser<Record> PARSER = new AbstractParser<Record>() { // from class: kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.StringTableTypes.Record.1
-                @Override // kotlinx.metadata.internal.protobuf.Parser
+            public static Parser<Record> PARSER = new AbstractParser<Record>() {
+                @Override
                 public Record parsePartialFrom(CodedInputStream codedInputStream, ExtensionRegistryLite extensionRegistryLite) throws InvalidProtocolBufferException {
                     return new Record(codedInputStream, extensionRegistryLite);
                 }
@@ -351,7 +342,7 @@ public final class JvmProtoBuf {
                 return defaultInstance;
             }
 
-            @Override // kotlinx.metadata.internal.protobuf.MessageLiteOrBuilder
+            @Override
             public Record getDefaultInstanceForType() {
                 return defaultInstance;
             }
@@ -476,30 +467,28 @@ public final class JvmProtoBuf {
                 record.initFields();
             }
 
-            @Override // kotlinx.metadata.internal.protobuf.GeneratedMessageLite, kotlinx.metadata.internal.protobuf.MessageLite
+            @Override
             public Parser<Record> getParserForType() {
                 return PARSER;
             }
 
-            /* loaded from: classes5.dex */
             public enum Operation implements Internal.EnumLite {
                 NONE(0, 0),
                 INTERNAL_TO_CLASS_ID(1, 1),
                 DESC_TO_CLASS_ID(2, 2);
-                
+
                 public static final int DESC_TO_CLASS_ID_VALUE = 2;
                 public static final int INTERNAL_TO_CLASS_ID_VALUE = 1;
                 public static final int NONE_VALUE = 0;
-                private static Internal.EnumLiteMap<Operation> internalValueMap = new Internal.EnumLiteMap<Operation>() { // from class: kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.StringTableTypes.Record.Operation.1
-                    /* JADX WARN: Can't rename method to resolve collision */
-                    @Override // kotlinx.metadata.internal.protobuf.Internal.EnumLiteMap
+                private static Internal.EnumLiteMap<Operation> internalValueMap = new Internal.EnumLiteMap<Operation>() {
+                    @Override
                     public Operation findValueByNumber(int i) {
                         return Operation.valueOf(i);
                     }
                 };
                 private final int value;
 
-                @Override // kotlinx.metadata.internal.protobuf.Internal.EnumLite
+                @Override
                 public final int getNumber() {
                     return this.value;
                 }
@@ -526,32 +515,32 @@ public final class JvmProtoBuf {
                 }
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.StringTableTypes.RecordOrBuilder
+            @Override
             public boolean hasRange() {
                 return (this.bitField0_ & 1) == 1;
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.StringTableTypes.RecordOrBuilder
+            @Override
             public int getRange() {
                 return this.range_;
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.StringTableTypes.RecordOrBuilder
+            @Override
             public boolean hasPredefinedIndex() {
                 return (this.bitField0_ & 2) == 2;
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.StringTableTypes.RecordOrBuilder
+            @Override
             public int getPredefinedIndex() {
                 return this.predefinedIndex_;
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.StringTableTypes.RecordOrBuilder
+            @Override
             public boolean hasString() {
                 return (this.bitField0_ & 4) == 4;
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.StringTableTypes.RecordOrBuilder
+            @Override
             public String getString() {
                 Object obj = this.string_;
                 if (obj instanceof String) {
@@ -565,7 +554,7 @@ public final class JvmProtoBuf {
                 return stringUtf8;
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.StringTableTypes.RecordOrBuilder
+            @Override
             public ByteString getStringBytes() {
                 Object obj = this.string_;
                 if (obj instanceof String) {
@@ -576,42 +565,42 @@ public final class JvmProtoBuf {
                 return (ByteString) obj;
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.StringTableTypes.RecordOrBuilder
+            @Override
             public boolean hasOperation() {
                 return (this.bitField0_ & 8) == 8;
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.StringTableTypes.RecordOrBuilder
+            @Override
             public Operation getOperation() {
                 return this.operation_;
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.StringTableTypes.RecordOrBuilder
+            @Override
             public List<Integer> getSubstringIndexList() {
                 return this.substringIndex_;
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.StringTableTypes.RecordOrBuilder
+            @Override
             public int getSubstringIndexCount() {
                 return this.substringIndex_.size();
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.StringTableTypes.RecordOrBuilder
+            @Override
             public int getSubstringIndex(int i) {
                 return this.substringIndex_.get(i).intValue();
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.StringTableTypes.RecordOrBuilder
+            @Override
             public List<Integer> getReplaceCharList() {
                 return this.replaceChar_;
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.StringTableTypes.RecordOrBuilder
+            @Override
             public int getReplaceCharCount() {
                 return this.replaceChar_.size();
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.StringTableTypes.RecordOrBuilder
+            @Override
             public int getReplaceChar(int i) {
                 return this.replaceChar_.get(i).intValue();
             }
@@ -625,7 +614,7 @@ public final class JvmProtoBuf {
                 this.replaceChar_ = Collections.emptyList();
             }
 
-            @Override // kotlinx.metadata.internal.protobuf.MessageLiteOrBuilder
+            @Override
             public final boolean isInitialized() {
                 byte b = this.memoizedIsInitialized;
                 if (b == 1) {
@@ -638,7 +627,7 @@ public final class JvmProtoBuf {
                 return true;
             }
 
-            @Override // kotlinx.metadata.internal.protobuf.MessageLite
+            @Override
             public void writeTo(CodedOutputStream codedOutputStream) throws IOException {
                 getSerializedSize();
                 if ((this.bitField0_ & 1) == 1) {
@@ -670,7 +659,7 @@ public final class JvmProtoBuf {
                 codedOutputStream.writeRawBytes(this.unknownFields);
             }
 
-            @Override // kotlinx.metadata.internal.protobuf.MessageLite
+            @Override
             public int getSerializedSize() {
                 int i = this.memoizedSerializedSize;
                 if (i != -1) {
@@ -709,9 +698,8 @@ public final class JvmProtoBuf {
                 return size;
             }
 
-            /* JADX INFO: Access modifiers changed from: protected */
-            @Override // kotlinx.metadata.internal.protobuf.GeneratedMessageLite
-            public Object writeReplace() throws ObjectStreamException {
+            @Override
+            protected Object writeReplace() throws ObjectStreamException {
                 return super.writeReplace();
             }
 
@@ -759,7 +747,7 @@ public final class JvmProtoBuf {
                 return Builder.access$200();
             }
 
-            @Override // kotlinx.metadata.internal.protobuf.MessageLite
+            @Override
             public Builder newBuilderForType() {
                 return newBuilder();
             }
@@ -768,12 +756,11 @@ public final class JvmProtoBuf {
                 return newBuilder().mergeFrom(record);
             }
 
-            @Override // kotlinx.metadata.internal.protobuf.MessageLite
+            @Override
             public Builder toBuilder() {
                 return newBuilder(this);
             }
 
-            /* loaded from: classes5.dex */
             public static final class Builder extends GeneratedMessageLite.Builder<Record, Builder> implements RecordOrBuilder {
                 private int bitField0_;
                 private int predefinedIndex_;
@@ -786,12 +773,12 @@ public final class JvmProtoBuf {
                 private void maybeForceBuilderInitialization() {
                 }
 
-                @Override // kotlinx.metadata.internal.protobuf.MessageLiteOrBuilder
+                @Override
                 public final boolean isInitialized() {
                     return true;
                 }
 
-                static /* synthetic */ Builder access$200() {
+                static Builder access$200() {
                     return create();
                 }
 
@@ -803,7 +790,7 @@ public final class JvmProtoBuf {
                     return new Builder();
                 }
 
-                @Override // kotlinx.metadata.internal.protobuf.GeneratedMessageLite.Builder, kotlinx.metadata.internal.protobuf.MessageLite.Builder
+                @Override
                 public Builder clear() {
                     super.clear();
                     this.range_ = 1;
@@ -820,17 +807,17 @@ public final class JvmProtoBuf {
                     return this;
                 }
 
-                @Override // kotlinx.metadata.internal.protobuf.GeneratedMessageLite.Builder, kotlinx.metadata.internal.protobuf.AbstractMessageLite.Builder, kotlinx.metadata.internal.protobuf.MessageLite.Builder
+                @Override
                 public Builder clone() {
                     return create().mergeFrom(buildPartial());
                 }
 
-                @Override // kotlinx.metadata.internal.protobuf.GeneratedMessageLite.Builder, kotlinx.metadata.internal.protobuf.MessageLiteOrBuilder
+                @Override
                 public Record getDefaultInstanceForType() {
                     return Record.getDefaultInstance();
                 }
 
-                @Override // kotlinx.metadata.internal.protobuf.MessageLite.Builder
+                @Override
                 public Record build() {
                     Record buildPartial = buildPartial();
                     if (buildPartial.isInitialized()) {
@@ -839,7 +826,7 @@ public final class JvmProtoBuf {
                     throw newUninitializedMessageException(buildPartial);
                 }
 
-                @Override // kotlinx.metadata.internal.protobuf.MessageLite.Builder
+                @Override
                 public Record buildPartial() {
                     Record record = new Record(this);
                     int i = this.bitField0_;
@@ -871,7 +858,7 @@ public final class JvmProtoBuf {
                     return record;
                 }
 
-                @Override // kotlinx.metadata.internal.protobuf.GeneratedMessageLite.Builder
+                @Override
                 public Builder mergeFrom(Record record) {
                     if (record == Record.getDefaultInstance()) {
                         return this;
@@ -911,47 +898,48 @@ public final class JvmProtoBuf {
                     return this;
                 }
 
-                /* JADX WARN: Removed duplicated region for block: B:15:0x001d  */
-                @Override // kotlinx.metadata.internal.protobuf.AbstractMessageLite.Builder, kotlinx.metadata.internal.protobuf.MessageLite.Builder
+                @Override
                 /*
                     Code decompiled incorrectly, please refer to instructions dump.
+                    To view partially-correct add '--show-bad-code' argument
                 */
-                public Builder mergeFrom(CodedInputStream codedInputStream, ExtensionRegistryLite extensionRegistryLite) throws IOException {
-                    Record record = null;
-                    try {
-                        try {
-                            Record parsePartialFrom = Record.PARSER.parsePartialFrom(codedInputStream, extensionRegistryLite);
-                            if (parsePartialFrom != null) {
-                                mergeFrom(parsePartialFrom);
-                            }
-                            return this;
-                        } catch (InvalidProtocolBufferException e) {
-                            Record record2 = (Record) e.getUnfinishedMessage();
-                            try {
-                                throw e;
-                            } catch (Throwable th) {
-                                th = th;
-                                record = record2;
-                                if (record != null) {
-                                    mergeFrom(record);
-                                }
-                                throw th;
-                            }
-                        }
-                    } catch (Throwable th2) {
-                        th = th2;
-                        if (record != null) {
-                        }
-                        throw th;
-                    }
+                public kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.StringTableTypes.Record.Builder mergeFrom(kotlinx.metadata.internal.protobuf.CodedInputStream r3, kotlinx.metadata.internal.protobuf.ExtensionRegistryLite r4) throws java.io.IOException {
+                    /*
+                        r2 = this;
+                        r0 = 0
+                        kotlinx.metadata.internal.protobuf.Parser<kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf$StringTableTypes$Record> r1 = kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.StringTableTypes.Record.PARSER     // Catch: java.lang.Throwable -> Lf kotlinx.metadata.internal.protobuf.InvalidProtocolBufferException -> L11
+                        java.lang.Object r3 = r1.parsePartialFrom(r3, r4)     // Catch: java.lang.Throwable -> Lf kotlinx.metadata.internal.protobuf.InvalidProtocolBufferException -> L11
+                        kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf$StringTableTypes$Record r3 = (kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.StringTableTypes.Record) r3     // Catch: java.lang.Throwable -> Lf kotlinx.metadata.internal.protobuf.InvalidProtocolBufferException -> L11
+                        if (r3 == 0) goto Le
+                        r2.mergeFrom(r3)
+                    Le:
+                        return r2
+                    Lf:
+                        r3 = move-exception
+                        goto L1b
+                    L11:
+                        r3 = move-exception
+                        kotlinx.metadata.internal.protobuf.MessageLite r4 = r3.getUnfinishedMessage()     // Catch: java.lang.Throwable -> Lf
+                        kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf$StringTableTypes$Record r4 = (kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.StringTableTypes.Record) r4     // Catch: java.lang.Throwable -> Lf
+                        throw r3     // Catch: java.lang.Throwable -> L19
+                    L19:
+                        r3 = move-exception
+                        r0 = r4
+                    L1b:
+                        if (r0 == 0) goto L20
+                        r2.mergeFrom(r0)
+                    L20:
+                        throw r3
+                    */
+                    throw new UnsupportedOperationException("Method not decompiled: kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.StringTableTypes.Record.Builder.mergeFrom(kotlinx.metadata.internal.protobuf.CodedInputStream, kotlinx.metadata.internal.protobuf.ExtensionRegistryLite):kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf$StringTableTypes$Record$Builder");
                 }
 
-                @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.StringTableTypes.RecordOrBuilder
+                @Override
                 public boolean hasRange() {
                     return (this.bitField0_ & 1) == 1;
                 }
 
-                @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.StringTableTypes.RecordOrBuilder
+                @Override
                 public int getRange() {
                     return this.range_;
                 }
@@ -968,12 +956,12 @@ public final class JvmProtoBuf {
                     return this;
                 }
 
-                @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.StringTableTypes.RecordOrBuilder
+                @Override
                 public boolean hasPredefinedIndex() {
                     return (this.bitField0_ & 2) == 2;
                 }
 
-                @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.StringTableTypes.RecordOrBuilder
+                @Override
                 public int getPredefinedIndex() {
                     return this.predefinedIndex_;
                 }
@@ -990,12 +978,12 @@ public final class JvmProtoBuf {
                     return this;
                 }
 
-                @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.StringTableTypes.RecordOrBuilder
+                @Override
                 public boolean hasString() {
                     return (this.bitField0_ & 4) == 4;
                 }
 
-                @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.StringTableTypes.RecordOrBuilder
+                @Override
                 public String getString() {
                     Object obj = this.string_;
                     if (!(obj instanceof String)) {
@@ -1009,7 +997,7 @@ public final class JvmProtoBuf {
                     return (String) obj;
                 }
 
-                @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.StringTableTypes.RecordOrBuilder
+                @Override
                 public ByteString getStringBytes() {
                     Object obj = this.string_;
                     if (obj instanceof String) {
@@ -1040,12 +1028,12 @@ public final class JvmProtoBuf {
                     return this;
                 }
 
-                @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.StringTableTypes.RecordOrBuilder
+                @Override
                 public boolean hasOperation() {
                     return (this.bitField0_ & 8) == 8;
                 }
 
-                @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.StringTableTypes.RecordOrBuilder
+                @Override
                 public Operation getOperation() {
                     return this.operation_;
                 }
@@ -1070,17 +1058,17 @@ public final class JvmProtoBuf {
                     }
                 }
 
-                @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.StringTableTypes.RecordOrBuilder
+                @Override
                 public List<Integer> getSubstringIndexList() {
                     return Collections.unmodifiableList(this.substringIndex_);
                 }
 
-                @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.StringTableTypes.RecordOrBuilder
+                @Override
                 public int getSubstringIndexCount() {
                     return this.substringIndex_.size();
                 }
 
-                @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.StringTableTypes.RecordOrBuilder
+                @Override
                 public int getSubstringIndex(int i) {
                     return this.substringIndex_.get(i).intValue();
                 }
@@ -1116,17 +1104,17 @@ public final class JvmProtoBuf {
                     }
                 }
 
-                @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.StringTableTypes.RecordOrBuilder
+                @Override
                 public List<Integer> getReplaceCharList() {
                     return Collections.unmodifiableList(this.replaceChar_);
                 }
 
-                @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.StringTableTypes.RecordOrBuilder
+                @Override
                 public int getReplaceCharCount() {
                     return this.replaceChar_.size();
                 }
 
-                @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.StringTableTypes.RecordOrBuilder
+                @Override
                 public int getReplaceChar(int i) {
                     return this.replaceChar_.get(i).intValue();
                 }
@@ -1157,7 +1145,7 @@ public final class JvmProtoBuf {
             }
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.StringTableTypesOrBuilder
+        @Override
         public List<Record> getRecordList() {
             return this.record_;
         }
@@ -1166,12 +1154,12 @@ public final class JvmProtoBuf {
             return this.record_;
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.StringTableTypesOrBuilder
+        @Override
         public int getRecordCount() {
             return this.record_.size();
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.StringTableTypesOrBuilder
+        @Override
         public Record getRecord(int i) {
             return this.record_.get(i);
         }
@@ -1180,17 +1168,17 @@ public final class JvmProtoBuf {
             return this.record_.get(i);
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.StringTableTypesOrBuilder
+        @Override
         public List<Integer> getLocalNameList() {
             return this.localName_;
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.StringTableTypesOrBuilder
+        @Override
         public int getLocalNameCount() {
             return this.localName_.size();
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.StringTableTypesOrBuilder
+        @Override
         public int getLocalName(int i) {
             return this.localName_.get(i).intValue();
         }
@@ -1200,7 +1188,7 @@ public final class JvmProtoBuf {
             this.localName_ = Collections.emptyList();
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.MessageLiteOrBuilder
+        @Override
         public final boolean isInitialized() {
             byte b = this.memoizedIsInitialized;
             if (b == 1) {
@@ -1213,7 +1201,7 @@ public final class JvmProtoBuf {
             return true;
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.MessageLite
+        @Override
         public void writeTo(CodedOutputStream codedOutputStream) throws IOException {
             getSerializedSize();
             for (int i = 0; i < this.record_.size(); i++) {
@@ -1229,7 +1217,7 @@ public final class JvmProtoBuf {
             codedOutputStream.writeRawBytes(this.unknownFields);
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.MessageLite
+        @Override
         public int getSerializedSize() {
             int i = this.memoizedSerializedSize;
             if (i != -1) {
@@ -1253,9 +1241,8 @@ public final class JvmProtoBuf {
             return size;
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // kotlinx.metadata.internal.protobuf.GeneratedMessageLite
-        public Object writeReplace() throws ObjectStreamException {
+        @Override
+        protected Object writeReplace() throws ObjectStreamException {
             return super.writeReplace();
         }
 
@@ -1303,7 +1290,7 @@ public final class JvmProtoBuf {
             return Builder.access$1200();
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.MessageLite
+        @Override
         public Builder newBuilderForType() {
             return newBuilder();
         }
@@ -1312,12 +1299,11 @@ public final class JvmProtoBuf {
             return newBuilder().mergeFrom(stringTableTypes);
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.MessageLite
+        @Override
         public Builder toBuilder() {
             return newBuilder(this);
         }
 
-        /* loaded from: classes5.dex */
         public static final class Builder extends GeneratedMessageLite.Builder<StringTableTypes, Builder> implements StringTableTypesOrBuilder {
             private int bitField0_;
             private List<Record> record_ = Collections.emptyList();
@@ -1326,12 +1312,12 @@ public final class JvmProtoBuf {
             private void maybeForceBuilderInitialization() {
             }
 
-            @Override // kotlinx.metadata.internal.protobuf.MessageLiteOrBuilder
+            @Override
             public final boolean isInitialized() {
                 return true;
             }
 
-            static /* synthetic */ Builder access$1200() {
+            static Builder access$1200() {
                 return create();
             }
 
@@ -1343,7 +1329,7 @@ public final class JvmProtoBuf {
                 return new Builder();
             }
 
-            @Override // kotlinx.metadata.internal.protobuf.GeneratedMessageLite.Builder, kotlinx.metadata.internal.protobuf.MessageLite.Builder
+            @Override
             public Builder clear() {
                 super.clear();
                 this.record_ = Collections.emptyList();
@@ -1353,17 +1339,17 @@ public final class JvmProtoBuf {
                 return this;
             }
 
-            @Override // kotlinx.metadata.internal.protobuf.GeneratedMessageLite.Builder, kotlinx.metadata.internal.protobuf.AbstractMessageLite.Builder, kotlinx.metadata.internal.protobuf.MessageLite.Builder
+            @Override
             public Builder clone() {
                 return create().mergeFrom(buildPartial());
             }
 
-            @Override // kotlinx.metadata.internal.protobuf.GeneratedMessageLite.Builder, kotlinx.metadata.internal.protobuf.MessageLiteOrBuilder
+            @Override
             public StringTableTypes getDefaultInstanceForType() {
                 return StringTableTypes.getDefaultInstance();
             }
 
-            @Override // kotlinx.metadata.internal.protobuf.MessageLite.Builder
+            @Override
             public StringTableTypes build() {
                 StringTableTypes buildPartial = buildPartial();
                 if (buildPartial.isInitialized()) {
@@ -1372,7 +1358,7 @@ public final class JvmProtoBuf {
                 throw newUninitializedMessageException(buildPartial);
             }
 
-            @Override // kotlinx.metadata.internal.protobuf.MessageLite.Builder
+            @Override
             public StringTableTypes buildPartial() {
                 StringTableTypes stringTableTypes = new StringTableTypes(this);
                 if ((this.bitField0_ & 1) == 1) {
@@ -1388,7 +1374,7 @@ public final class JvmProtoBuf {
                 return stringTableTypes;
             }
 
-            @Override // kotlinx.metadata.internal.protobuf.GeneratedMessageLite.Builder
+            @Override
             public Builder mergeFrom(StringTableTypes stringTableTypes) {
                 if (stringTableTypes == StringTableTypes.getDefaultInstance()) {
                     return this;
@@ -1415,39 +1401,40 @@ public final class JvmProtoBuf {
                 return this;
             }
 
-            /* JADX WARN: Removed duplicated region for block: B:15:0x001d  */
-            @Override // kotlinx.metadata.internal.protobuf.AbstractMessageLite.Builder, kotlinx.metadata.internal.protobuf.MessageLite.Builder
+            @Override
             /*
                 Code decompiled incorrectly, please refer to instructions dump.
+                To view partially-correct add '--show-bad-code' argument
             */
-            public Builder mergeFrom(CodedInputStream codedInputStream, ExtensionRegistryLite extensionRegistryLite) throws IOException {
-                StringTableTypes stringTableTypes = null;
-                try {
-                    try {
-                        StringTableTypes parsePartialFrom = StringTableTypes.PARSER.parsePartialFrom(codedInputStream, extensionRegistryLite);
-                        if (parsePartialFrom != null) {
-                            mergeFrom(parsePartialFrom);
-                        }
-                        return this;
-                    } catch (InvalidProtocolBufferException e) {
-                        StringTableTypes stringTableTypes2 = (StringTableTypes) e.getUnfinishedMessage();
-                        try {
-                            throw e;
-                        } catch (Throwable th) {
-                            th = th;
-                            stringTableTypes = stringTableTypes2;
-                            if (stringTableTypes != null) {
-                                mergeFrom(stringTableTypes);
-                            }
-                            throw th;
-                        }
-                    }
-                } catch (Throwable th2) {
-                    th = th2;
-                    if (stringTableTypes != null) {
-                    }
-                    throw th;
-                }
+            public kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.StringTableTypes.Builder mergeFrom(kotlinx.metadata.internal.protobuf.CodedInputStream r3, kotlinx.metadata.internal.protobuf.ExtensionRegistryLite r4) throws java.io.IOException {
+                /*
+                    r2 = this;
+                    r0 = 0
+                    kotlinx.metadata.internal.protobuf.Parser<kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf$StringTableTypes> r1 = kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.StringTableTypes.PARSER     // Catch: java.lang.Throwable -> Lf kotlinx.metadata.internal.protobuf.InvalidProtocolBufferException -> L11
+                    java.lang.Object r3 = r1.parsePartialFrom(r3, r4)     // Catch: java.lang.Throwable -> Lf kotlinx.metadata.internal.protobuf.InvalidProtocolBufferException -> L11
+                    kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf$StringTableTypes r3 = (kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.StringTableTypes) r3     // Catch: java.lang.Throwable -> Lf kotlinx.metadata.internal.protobuf.InvalidProtocolBufferException -> L11
+                    if (r3 == 0) goto Le
+                    r2.mergeFrom(r3)
+                Le:
+                    return r2
+                Lf:
+                    r3 = move-exception
+                    goto L1b
+                L11:
+                    r3 = move-exception
+                    kotlinx.metadata.internal.protobuf.MessageLite r4 = r3.getUnfinishedMessage()     // Catch: java.lang.Throwable -> Lf
+                    kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf$StringTableTypes r4 = (kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.StringTableTypes) r4     // Catch: java.lang.Throwable -> Lf
+                    throw r3     // Catch: java.lang.Throwable -> L19
+                L19:
+                    r3 = move-exception
+                    r0 = r4
+                L1b:
+                    if (r0 == 0) goto L20
+                    r2.mergeFrom(r0)
+                L20:
+                    throw r3
+                */
+                throw new UnsupportedOperationException("Method not decompiled: kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.StringTableTypes.Builder.mergeFrom(kotlinx.metadata.internal.protobuf.CodedInputStream, kotlinx.metadata.internal.protobuf.ExtensionRegistryLite):kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf$StringTableTypes$Builder");
             }
 
             private void ensureRecordIsMutable() {
@@ -1457,17 +1444,17 @@ public final class JvmProtoBuf {
                 }
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.StringTableTypesOrBuilder
+            @Override
             public List<Record> getRecordList() {
                 return Collections.unmodifiableList(this.record_);
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.StringTableTypesOrBuilder
+            @Override
             public int getRecordCount() {
                 return this.record_.size();
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.StringTableTypesOrBuilder
+            @Override
             public Record getRecord(int i) {
                 return this.record_.get(i);
             }
@@ -1536,17 +1523,17 @@ public final class JvmProtoBuf {
                 }
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.StringTableTypesOrBuilder
+            @Override
             public List<Integer> getLocalNameList() {
                 return Collections.unmodifiableList(this.localName_);
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.StringTableTypesOrBuilder
+            @Override
             public int getLocalNameCount() {
                 return this.localName_.size();
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.StringTableTypesOrBuilder
+            @Override
             public int getLocalName(int i) {
                 return this.localName_.get(i).intValue();
             }
@@ -1577,12 +1564,11 @@ public final class JvmProtoBuf {
         }
     }
 
-    /* loaded from: classes5.dex */
     public static final class JvmMethodSignature extends GeneratedMessageLite implements JvmMethodSignatureOrBuilder {
         public static final int DESC_FIELD_NUMBER = 2;
         public static final int NAME_FIELD_NUMBER = 1;
-        public static Parser<JvmMethodSignature> PARSER = new AbstractParser<JvmMethodSignature>() { // from class: kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.JvmMethodSignature.1
-            @Override // kotlinx.metadata.internal.protobuf.Parser
+        public static Parser<JvmMethodSignature> PARSER = new AbstractParser<JvmMethodSignature>() {
+            @Override
             public JvmMethodSignature parsePartialFrom(CodedInputStream codedInputStream, ExtensionRegistryLite extensionRegistryLite) throws InvalidProtocolBufferException {
                 return new JvmMethodSignature(codedInputStream, extensionRegistryLite);
             }
@@ -1613,7 +1599,7 @@ public final class JvmProtoBuf {
             return defaultInstance;
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.MessageLiteOrBuilder
+        @Override
         public JvmMethodSignature getDefaultInstanceForType() {
             return defaultInstance;
         }
@@ -1677,27 +1663,27 @@ public final class JvmProtoBuf {
             jvmMethodSignature.initFields();
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.GeneratedMessageLite, kotlinx.metadata.internal.protobuf.MessageLite
+        @Override
         public Parser<JvmMethodSignature> getParserForType() {
             return PARSER;
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.JvmMethodSignatureOrBuilder
+        @Override
         public boolean hasName() {
             return (this.bitField0_ & 1) == 1;
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.JvmMethodSignatureOrBuilder
+        @Override
         public int getName() {
             return this.name_;
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.JvmMethodSignatureOrBuilder
+        @Override
         public boolean hasDesc() {
             return (this.bitField0_ & 2) == 2;
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.JvmMethodSignatureOrBuilder
+        @Override
         public int getDesc() {
             return this.desc_;
         }
@@ -1707,7 +1693,7 @@ public final class JvmProtoBuf {
             this.desc_ = 0;
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.MessageLiteOrBuilder
+        @Override
         public final boolean isInitialized() {
             byte b = this.memoizedIsInitialized;
             if (b == 1) {
@@ -1720,7 +1706,7 @@ public final class JvmProtoBuf {
             return true;
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.MessageLite
+        @Override
         public void writeTo(CodedOutputStream codedOutputStream) throws IOException {
             getSerializedSize();
             if ((this.bitField0_ & 1) == 1) {
@@ -1732,7 +1718,7 @@ public final class JvmProtoBuf {
             codedOutputStream.writeRawBytes(this.unknownFields);
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.MessageLite
+        @Override
         public int getSerializedSize() {
             int i = this.memoizedSerializedSize;
             if (i != -1) {
@@ -1747,9 +1733,8 @@ public final class JvmProtoBuf {
             return size;
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // kotlinx.metadata.internal.protobuf.GeneratedMessageLite
-        public Object writeReplace() throws ObjectStreamException {
+        @Override
+        protected Object writeReplace() throws ObjectStreamException {
             return super.writeReplace();
         }
 
@@ -1797,7 +1782,7 @@ public final class JvmProtoBuf {
             return Builder.access$1800();
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.MessageLite
+        @Override
         public Builder newBuilderForType() {
             return newBuilder();
         }
@@ -1806,12 +1791,11 @@ public final class JvmProtoBuf {
             return newBuilder().mergeFrom(jvmMethodSignature);
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.MessageLite
+        @Override
         public Builder toBuilder() {
             return newBuilder(this);
         }
 
-        /* loaded from: classes5.dex */
         public static final class Builder extends GeneratedMessageLite.Builder<JvmMethodSignature, Builder> implements JvmMethodSignatureOrBuilder {
             private int bitField0_;
             private int desc_;
@@ -1820,12 +1804,12 @@ public final class JvmProtoBuf {
             private void maybeForceBuilderInitialization() {
             }
 
-            @Override // kotlinx.metadata.internal.protobuf.MessageLiteOrBuilder
+            @Override
             public final boolean isInitialized() {
                 return true;
             }
 
-            static /* synthetic */ Builder access$1800() {
+            static Builder access$1800() {
                 return create();
             }
 
@@ -1837,7 +1821,7 @@ public final class JvmProtoBuf {
                 return new Builder();
             }
 
-            @Override // kotlinx.metadata.internal.protobuf.GeneratedMessageLite.Builder, kotlinx.metadata.internal.protobuf.MessageLite.Builder
+            @Override
             public Builder clear() {
                 super.clear();
                 this.name_ = 0;
@@ -1847,17 +1831,17 @@ public final class JvmProtoBuf {
                 return this;
             }
 
-            @Override // kotlinx.metadata.internal.protobuf.GeneratedMessageLite.Builder, kotlinx.metadata.internal.protobuf.AbstractMessageLite.Builder, kotlinx.metadata.internal.protobuf.MessageLite.Builder
+            @Override
             public Builder clone() {
                 return create().mergeFrom(buildPartial());
             }
 
-            @Override // kotlinx.metadata.internal.protobuf.GeneratedMessageLite.Builder, kotlinx.metadata.internal.protobuf.MessageLiteOrBuilder
+            @Override
             public JvmMethodSignature getDefaultInstanceForType() {
                 return JvmMethodSignature.getDefaultInstance();
             }
 
-            @Override // kotlinx.metadata.internal.protobuf.MessageLite.Builder
+            @Override
             public JvmMethodSignature build() {
                 JvmMethodSignature buildPartial = buildPartial();
                 if (buildPartial.isInitialized()) {
@@ -1866,7 +1850,7 @@ public final class JvmProtoBuf {
                 throw newUninitializedMessageException(buildPartial);
             }
 
-            @Override // kotlinx.metadata.internal.protobuf.MessageLite.Builder
+            @Override
             public JvmMethodSignature buildPartial() {
                 JvmMethodSignature jvmMethodSignature = new JvmMethodSignature(this);
                 int i = this.bitField0_;
@@ -1880,7 +1864,7 @@ public final class JvmProtoBuf {
                 return jvmMethodSignature;
             }
 
-            @Override // kotlinx.metadata.internal.protobuf.GeneratedMessageLite.Builder
+            @Override
             public Builder mergeFrom(JvmMethodSignature jvmMethodSignature) {
                 if (jvmMethodSignature == JvmMethodSignature.getDefaultInstance()) {
                     return this;
@@ -1895,47 +1879,48 @@ public final class JvmProtoBuf {
                 return this;
             }
 
-            /* JADX WARN: Removed duplicated region for block: B:15:0x001d  */
-            @Override // kotlinx.metadata.internal.protobuf.AbstractMessageLite.Builder, kotlinx.metadata.internal.protobuf.MessageLite.Builder
+            @Override
             /*
                 Code decompiled incorrectly, please refer to instructions dump.
+                To view partially-correct add '--show-bad-code' argument
             */
-            public Builder mergeFrom(CodedInputStream codedInputStream, ExtensionRegistryLite extensionRegistryLite) throws IOException {
-                JvmMethodSignature jvmMethodSignature = null;
-                try {
-                    try {
-                        JvmMethodSignature parsePartialFrom = JvmMethodSignature.PARSER.parsePartialFrom(codedInputStream, extensionRegistryLite);
-                        if (parsePartialFrom != null) {
-                            mergeFrom(parsePartialFrom);
-                        }
-                        return this;
-                    } catch (InvalidProtocolBufferException e) {
-                        JvmMethodSignature jvmMethodSignature2 = (JvmMethodSignature) e.getUnfinishedMessage();
-                        try {
-                            throw e;
-                        } catch (Throwable th) {
-                            th = th;
-                            jvmMethodSignature = jvmMethodSignature2;
-                            if (jvmMethodSignature != null) {
-                                mergeFrom(jvmMethodSignature);
-                            }
-                            throw th;
-                        }
-                    }
-                } catch (Throwable th2) {
-                    th = th2;
-                    if (jvmMethodSignature != null) {
-                    }
-                    throw th;
-                }
+            public kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.JvmMethodSignature.Builder mergeFrom(kotlinx.metadata.internal.protobuf.CodedInputStream r3, kotlinx.metadata.internal.protobuf.ExtensionRegistryLite r4) throws java.io.IOException {
+                /*
+                    r2 = this;
+                    r0 = 0
+                    kotlinx.metadata.internal.protobuf.Parser<kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf$JvmMethodSignature> r1 = kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.JvmMethodSignature.PARSER     // Catch: java.lang.Throwable -> Lf kotlinx.metadata.internal.protobuf.InvalidProtocolBufferException -> L11
+                    java.lang.Object r3 = r1.parsePartialFrom(r3, r4)     // Catch: java.lang.Throwable -> Lf kotlinx.metadata.internal.protobuf.InvalidProtocolBufferException -> L11
+                    kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf$JvmMethodSignature r3 = (kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.JvmMethodSignature) r3     // Catch: java.lang.Throwable -> Lf kotlinx.metadata.internal.protobuf.InvalidProtocolBufferException -> L11
+                    if (r3 == 0) goto Le
+                    r2.mergeFrom(r3)
+                Le:
+                    return r2
+                Lf:
+                    r3 = move-exception
+                    goto L1b
+                L11:
+                    r3 = move-exception
+                    kotlinx.metadata.internal.protobuf.MessageLite r4 = r3.getUnfinishedMessage()     // Catch: java.lang.Throwable -> Lf
+                    kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf$JvmMethodSignature r4 = (kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.JvmMethodSignature) r4     // Catch: java.lang.Throwable -> Lf
+                    throw r3     // Catch: java.lang.Throwable -> L19
+                L19:
+                    r3 = move-exception
+                    r0 = r4
+                L1b:
+                    if (r0 == 0) goto L20
+                    r2.mergeFrom(r0)
+                L20:
+                    throw r3
+                */
+                throw new UnsupportedOperationException("Method not decompiled: kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.JvmMethodSignature.Builder.mergeFrom(kotlinx.metadata.internal.protobuf.CodedInputStream, kotlinx.metadata.internal.protobuf.ExtensionRegistryLite):kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf$JvmMethodSignature$Builder");
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.JvmMethodSignatureOrBuilder
+            @Override
             public boolean hasName() {
                 return (this.bitField0_ & 1) == 1;
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.JvmMethodSignatureOrBuilder
+            @Override
             public int getName() {
                 return this.name_;
             }
@@ -1952,12 +1937,12 @@ public final class JvmProtoBuf {
                 return this;
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.JvmMethodSignatureOrBuilder
+            @Override
             public boolean hasDesc() {
                 return (this.bitField0_ & 2) == 2;
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.JvmMethodSignatureOrBuilder
+            @Override
             public int getDesc() {
                 return this.desc_;
             }
@@ -1976,12 +1961,11 @@ public final class JvmProtoBuf {
         }
     }
 
-    /* loaded from: classes5.dex */
     public static final class JvmFieldSignature extends GeneratedMessageLite implements JvmFieldSignatureOrBuilder {
         public static final int DESC_FIELD_NUMBER = 2;
         public static final int NAME_FIELD_NUMBER = 1;
-        public static Parser<JvmFieldSignature> PARSER = new AbstractParser<JvmFieldSignature>() { // from class: kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.JvmFieldSignature.1
-            @Override // kotlinx.metadata.internal.protobuf.Parser
+        public static Parser<JvmFieldSignature> PARSER = new AbstractParser<JvmFieldSignature>() {
+            @Override
             public JvmFieldSignature parsePartialFrom(CodedInputStream codedInputStream, ExtensionRegistryLite extensionRegistryLite) throws InvalidProtocolBufferException {
                 return new JvmFieldSignature(codedInputStream, extensionRegistryLite);
             }
@@ -2012,7 +1996,7 @@ public final class JvmProtoBuf {
             return defaultInstance;
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.MessageLiteOrBuilder
+        @Override
         public JvmFieldSignature getDefaultInstanceForType() {
             return defaultInstance;
         }
@@ -2076,27 +2060,27 @@ public final class JvmProtoBuf {
             jvmFieldSignature.initFields();
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.GeneratedMessageLite, kotlinx.metadata.internal.protobuf.MessageLite
+        @Override
         public Parser<JvmFieldSignature> getParserForType() {
             return PARSER;
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.JvmFieldSignatureOrBuilder
+        @Override
         public boolean hasName() {
             return (this.bitField0_ & 1) == 1;
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.JvmFieldSignatureOrBuilder
+        @Override
         public int getName() {
             return this.name_;
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.JvmFieldSignatureOrBuilder
+        @Override
         public boolean hasDesc() {
             return (this.bitField0_ & 2) == 2;
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.JvmFieldSignatureOrBuilder
+        @Override
         public int getDesc() {
             return this.desc_;
         }
@@ -2106,7 +2090,7 @@ public final class JvmProtoBuf {
             this.desc_ = 0;
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.MessageLiteOrBuilder
+        @Override
         public final boolean isInitialized() {
             byte b = this.memoizedIsInitialized;
             if (b == 1) {
@@ -2119,7 +2103,7 @@ public final class JvmProtoBuf {
             return true;
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.MessageLite
+        @Override
         public void writeTo(CodedOutputStream codedOutputStream) throws IOException {
             getSerializedSize();
             if ((this.bitField0_ & 1) == 1) {
@@ -2131,7 +2115,7 @@ public final class JvmProtoBuf {
             codedOutputStream.writeRawBytes(this.unknownFields);
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.MessageLite
+        @Override
         public int getSerializedSize() {
             int i = this.memoizedSerializedSize;
             if (i != -1) {
@@ -2146,9 +2130,8 @@ public final class JvmProtoBuf {
             return size;
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // kotlinx.metadata.internal.protobuf.GeneratedMessageLite
-        public Object writeReplace() throws ObjectStreamException {
+        @Override
+        protected Object writeReplace() throws ObjectStreamException {
             return super.writeReplace();
         }
 
@@ -2196,7 +2179,7 @@ public final class JvmProtoBuf {
             return Builder.access$2500();
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.MessageLite
+        @Override
         public Builder newBuilderForType() {
             return newBuilder();
         }
@@ -2205,12 +2188,11 @@ public final class JvmProtoBuf {
             return newBuilder().mergeFrom(jvmFieldSignature);
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.MessageLite
+        @Override
         public Builder toBuilder() {
             return newBuilder(this);
         }
 
-        /* loaded from: classes5.dex */
         public static final class Builder extends GeneratedMessageLite.Builder<JvmFieldSignature, Builder> implements JvmFieldSignatureOrBuilder {
             private int bitField0_;
             private int desc_;
@@ -2219,12 +2201,12 @@ public final class JvmProtoBuf {
             private void maybeForceBuilderInitialization() {
             }
 
-            @Override // kotlinx.metadata.internal.protobuf.MessageLiteOrBuilder
+            @Override
             public final boolean isInitialized() {
                 return true;
             }
 
-            static /* synthetic */ Builder access$2500() {
+            static Builder access$2500() {
                 return create();
             }
 
@@ -2236,7 +2218,7 @@ public final class JvmProtoBuf {
                 return new Builder();
             }
 
-            @Override // kotlinx.metadata.internal.protobuf.GeneratedMessageLite.Builder, kotlinx.metadata.internal.protobuf.MessageLite.Builder
+            @Override
             public Builder clear() {
                 super.clear();
                 this.name_ = 0;
@@ -2246,17 +2228,17 @@ public final class JvmProtoBuf {
                 return this;
             }
 
-            @Override // kotlinx.metadata.internal.protobuf.GeneratedMessageLite.Builder, kotlinx.metadata.internal.protobuf.AbstractMessageLite.Builder, kotlinx.metadata.internal.protobuf.MessageLite.Builder
+            @Override
             public Builder clone() {
                 return create().mergeFrom(buildPartial());
             }
 
-            @Override // kotlinx.metadata.internal.protobuf.GeneratedMessageLite.Builder, kotlinx.metadata.internal.protobuf.MessageLiteOrBuilder
+            @Override
             public JvmFieldSignature getDefaultInstanceForType() {
                 return JvmFieldSignature.getDefaultInstance();
             }
 
-            @Override // kotlinx.metadata.internal.protobuf.MessageLite.Builder
+            @Override
             public JvmFieldSignature build() {
                 JvmFieldSignature buildPartial = buildPartial();
                 if (buildPartial.isInitialized()) {
@@ -2265,7 +2247,7 @@ public final class JvmProtoBuf {
                 throw newUninitializedMessageException(buildPartial);
             }
 
-            @Override // kotlinx.metadata.internal.protobuf.MessageLite.Builder
+            @Override
             public JvmFieldSignature buildPartial() {
                 JvmFieldSignature jvmFieldSignature = new JvmFieldSignature(this);
                 int i = this.bitField0_;
@@ -2279,7 +2261,7 @@ public final class JvmProtoBuf {
                 return jvmFieldSignature;
             }
 
-            @Override // kotlinx.metadata.internal.protobuf.GeneratedMessageLite.Builder
+            @Override
             public Builder mergeFrom(JvmFieldSignature jvmFieldSignature) {
                 if (jvmFieldSignature == JvmFieldSignature.getDefaultInstance()) {
                     return this;
@@ -2294,47 +2276,48 @@ public final class JvmProtoBuf {
                 return this;
             }
 
-            /* JADX WARN: Removed duplicated region for block: B:15:0x001d  */
-            @Override // kotlinx.metadata.internal.protobuf.AbstractMessageLite.Builder, kotlinx.metadata.internal.protobuf.MessageLite.Builder
+            @Override
             /*
                 Code decompiled incorrectly, please refer to instructions dump.
+                To view partially-correct add '--show-bad-code' argument
             */
-            public Builder mergeFrom(CodedInputStream codedInputStream, ExtensionRegistryLite extensionRegistryLite) throws IOException {
-                JvmFieldSignature jvmFieldSignature = null;
-                try {
-                    try {
-                        JvmFieldSignature parsePartialFrom = JvmFieldSignature.PARSER.parsePartialFrom(codedInputStream, extensionRegistryLite);
-                        if (parsePartialFrom != null) {
-                            mergeFrom(parsePartialFrom);
-                        }
-                        return this;
-                    } catch (InvalidProtocolBufferException e) {
-                        JvmFieldSignature jvmFieldSignature2 = (JvmFieldSignature) e.getUnfinishedMessage();
-                        try {
-                            throw e;
-                        } catch (Throwable th) {
-                            th = th;
-                            jvmFieldSignature = jvmFieldSignature2;
-                            if (jvmFieldSignature != null) {
-                                mergeFrom(jvmFieldSignature);
-                            }
-                            throw th;
-                        }
-                    }
-                } catch (Throwable th2) {
-                    th = th2;
-                    if (jvmFieldSignature != null) {
-                    }
-                    throw th;
-                }
+            public kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.JvmFieldSignature.Builder mergeFrom(kotlinx.metadata.internal.protobuf.CodedInputStream r3, kotlinx.metadata.internal.protobuf.ExtensionRegistryLite r4) throws java.io.IOException {
+                /*
+                    r2 = this;
+                    r0 = 0
+                    kotlinx.metadata.internal.protobuf.Parser<kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf$JvmFieldSignature> r1 = kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.JvmFieldSignature.PARSER     // Catch: java.lang.Throwable -> Lf kotlinx.metadata.internal.protobuf.InvalidProtocolBufferException -> L11
+                    java.lang.Object r3 = r1.parsePartialFrom(r3, r4)     // Catch: java.lang.Throwable -> Lf kotlinx.metadata.internal.protobuf.InvalidProtocolBufferException -> L11
+                    kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf$JvmFieldSignature r3 = (kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.JvmFieldSignature) r3     // Catch: java.lang.Throwable -> Lf kotlinx.metadata.internal.protobuf.InvalidProtocolBufferException -> L11
+                    if (r3 == 0) goto Le
+                    r2.mergeFrom(r3)
+                Le:
+                    return r2
+                Lf:
+                    r3 = move-exception
+                    goto L1b
+                L11:
+                    r3 = move-exception
+                    kotlinx.metadata.internal.protobuf.MessageLite r4 = r3.getUnfinishedMessage()     // Catch: java.lang.Throwable -> Lf
+                    kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf$JvmFieldSignature r4 = (kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.JvmFieldSignature) r4     // Catch: java.lang.Throwable -> Lf
+                    throw r3     // Catch: java.lang.Throwable -> L19
+                L19:
+                    r3 = move-exception
+                    r0 = r4
+                L1b:
+                    if (r0 == 0) goto L20
+                    r2.mergeFrom(r0)
+                L20:
+                    throw r3
+                */
+                throw new UnsupportedOperationException("Method not decompiled: kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.JvmFieldSignature.Builder.mergeFrom(kotlinx.metadata.internal.protobuf.CodedInputStream, kotlinx.metadata.internal.protobuf.ExtensionRegistryLite):kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf$JvmFieldSignature$Builder");
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.JvmFieldSignatureOrBuilder
+            @Override
             public boolean hasName() {
                 return (this.bitField0_ & 1) == 1;
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.JvmFieldSignatureOrBuilder
+            @Override
             public int getName() {
                 return this.name_;
             }
@@ -2351,12 +2334,12 @@ public final class JvmProtoBuf {
                 return this;
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.JvmFieldSignatureOrBuilder
+            @Override
             public boolean hasDesc() {
                 return (this.bitField0_ & 2) == 2;
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.JvmFieldSignatureOrBuilder
+            @Override
             public int getDesc() {
                 return this.desc_;
             }
@@ -2375,13 +2358,12 @@ public final class JvmProtoBuf {
         }
     }
 
-    /* loaded from: classes5.dex */
     public static final class JvmPropertySignature extends GeneratedMessageLite implements JvmPropertySignatureOrBuilder {
         public static final int DELEGATE_METHOD_FIELD_NUMBER = 5;
         public static final int FIELD_FIELD_NUMBER = 1;
         public static final int GETTER_FIELD_NUMBER = 3;
-        public static Parser<JvmPropertySignature> PARSER = new AbstractParser<JvmPropertySignature>() { // from class: kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.JvmPropertySignature.1
-            @Override // kotlinx.metadata.internal.protobuf.Parser
+        public static Parser<JvmPropertySignature> PARSER = new AbstractParser<JvmPropertySignature>() {
+            @Override
             public JvmPropertySignature parsePartialFrom(CodedInputStream codedInputStream, ExtensionRegistryLite extensionRegistryLite) throws InvalidProtocolBufferException {
                 return new JvmPropertySignature(codedInputStream, extensionRegistryLite);
             }
@@ -2417,7 +2399,7 @@ public final class JvmProtoBuf {
             return defaultInstance;
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.MessageLiteOrBuilder
+        @Override
         public JvmPropertySignature getDefaultInstanceForType() {
             return defaultInstance;
         }
@@ -2523,57 +2505,57 @@ public final class JvmProtoBuf {
             jvmPropertySignature.initFields();
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.GeneratedMessageLite, kotlinx.metadata.internal.protobuf.MessageLite
+        @Override
         public Parser<JvmPropertySignature> getParserForType() {
             return PARSER;
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.JvmPropertySignatureOrBuilder
+        @Override
         public boolean hasField() {
             return (this.bitField0_ & 1) == 1;
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.JvmPropertySignatureOrBuilder
+        @Override
         public JvmFieldSignature getField() {
             return this.field_;
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.JvmPropertySignatureOrBuilder
+        @Override
         public boolean hasSyntheticMethod() {
             return (this.bitField0_ & 2) == 2;
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.JvmPropertySignatureOrBuilder
+        @Override
         public JvmMethodSignature getSyntheticMethod() {
             return this.syntheticMethod_;
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.JvmPropertySignatureOrBuilder
+        @Override
         public boolean hasGetter() {
             return (this.bitField0_ & 4) == 4;
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.JvmPropertySignatureOrBuilder
+        @Override
         public JvmMethodSignature getGetter() {
             return this.getter_;
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.JvmPropertySignatureOrBuilder
+        @Override
         public boolean hasSetter() {
             return (this.bitField0_ & 8) == 8;
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.JvmPropertySignatureOrBuilder
+        @Override
         public JvmMethodSignature getSetter() {
             return this.setter_;
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.JvmPropertySignatureOrBuilder
+        @Override
         public boolean hasDelegateMethod() {
             return (this.bitField0_ & 16) == 16;
         }
 
-        @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.JvmPropertySignatureOrBuilder
+        @Override
         public JvmMethodSignature getDelegateMethod() {
             return this.delegateMethod_;
         }
@@ -2586,7 +2568,7 @@ public final class JvmProtoBuf {
             this.delegateMethod_ = JvmMethodSignature.getDefaultInstance();
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.MessageLiteOrBuilder
+        @Override
         public final boolean isInitialized() {
             byte b = this.memoizedIsInitialized;
             if (b == 1) {
@@ -2599,7 +2581,7 @@ public final class JvmProtoBuf {
             return true;
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.MessageLite
+        @Override
         public void writeTo(CodedOutputStream codedOutputStream) throws IOException {
             getSerializedSize();
             if ((this.bitField0_ & 1) == 1) {
@@ -2620,7 +2602,7 @@ public final class JvmProtoBuf {
             codedOutputStream.writeRawBytes(this.unknownFields);
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.MessageLite
+        @Override
         public int getSerializedSize() {
             int i = this.memoizedSerializedSize;
             if (i != -1) {
@@ -2644,9 +2626,8 @@ public final class JvmProtoBuf {
             return size;
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // kotlinx.metadata.internal.protobuf.GeneratedMessageLite
-        public Object writeReplace() throws ObjectStreamException {
+        @Override
+        protected Object writeReplace() throws ObjectStreamException {
             return super.writeReplace();
         }
 
@@ -2694,7 +2675,7 @@ public final class JvmProtoBuf {
             return Builder.access$3200();
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.MessageLite
+        @Override
         public Builder newBuilderForType() {
             return newBuilder();
         }
@@ -2703,12 +2684,11 @@ public final class JvmProtoBuf {
             return newBuilder().mergeFrom(jvmPropertySignature);
         }
 
-        @Override // kotlinx.metadata.internal.protobuf.MessageLite
+        @Override
         public Builder toBuilder() {
             return newBuilder(this);
         }
 
-        /* loaded from: classes5.dex */
         public static final class Builder extends GeneratedMessageLite.Builder<JvmPropertySignature, Builder> implements JvmPropertySignatureOrBuilder {
             private int bitField0_;
             private JvmFieldSignature field_ = JvmFieldSignature.getDefaultInstance();
@@ -2720,12 +2700,12 @@ public final class JvmProtoBuf {
             private void maybeForceBuilderInitialization() {
             }
 
-            @Override // kotlinx.metadata.internal.protobuf.MessageLiteOrBuilder
+            @Override
             public final boolean isInitialized() {
                 return true;
             }
 
-            static /* synthetic */ Builder access$3200() {
+            static Builder access$3200() {
                 return create();
             }
 
@@ -2737,7 +2717,7 @@ public final class JvmProtoBuf {
                 return new Builder();
             }
 
-            @Override // kotlinx.metadata.internal.protobuf.GeneratedMessageLite.Builder, kotlinx.metadata.internal.protobuf.MessageLite.Builder
+            @Override
             public Builder clear() {
                 super.clear();
                 this.field_ = JvmFieldSignature.getDefaultInstance();
@@ -2753,17 +2733,17 @@ public final class JvmProtoBuf {
                 return this;
             }
 
-            @Override // kotlinx.metadata.internal.protobuf.GeneratedMessageLite.Builder, kotlinx.metadata.internal.protobuf.AbstractMessageLite.Builder, kotlinx.metadata.internal.protobuf.MessageLite.Builder
+            @Override
             public Builder clone() {
                 return create().mergeFrom(buildPartial());
             }
 
-            @Override // kotlinx.metadata.internal.protobuf.GeneratedMessageLite.Builder, kotlinx.metadata.internal.protobuf.MessageLiteOrBuilder
+            @Override
             public JvmPropertySignature getDefaultInstanceForType() {
                 return JvmPropertySignature.getDefaultInstance();
             }
 
-            @Override // kotlinx.metadata.internal.protobuf.MessageLite.Builder
+            @Override
             public JvmPropertySignature build() {
                 JvmPropertySignature buildPartial = buildPartial();
                 if (buildPartial.isInitialized()) {
@@ -2772,7 +2752,7 @@ public final class JvmProtoBuf {
                 throw newUninitializedMessageException(buildPartial);
             }
 
-            @Override // kotlinx.metadata.internal.protobuf.MessageLite.Builder
+            @Override
             public JvmPropertySignature buildPartial() {
                 JvmPropertySignature jvmPropertySignature = new JvmPropertySignature(this);
                 int i = this.bitField0_;
@@ -2798,7 +2778,7 @@ public final class JvmProtoBuf {
                 return jvmPropertySignature;
             }
 
-            @Override // kotlinx.metadata.internal.protobuf.GeneratedMessageLite.Builder
+            @Override
             public Builder mergeFrom(JvmPropertySignature jvmPropertySignature) {
                 if (jvmPropertySignature == JvmPropertySignature.getDefaultInstance()) {
                     return this;
@@ -2822,47 +2802,48 @@ public final class JvmProtoBuf {
                 return this;
             }
 
-            /* JADX WARN: Removed duplicated region for block: B:15:0x001d  */
-            @Override // kotlinx.metadata.internal.protobuf.AbstractMessageLite.Builder, kotlinx.metadata.internal.protobuf.MessageLite.Builder
+            @Override
             /*
                 Code decompiled incorrectly, please refer to instructions dump.
+                To view partially-correct add '--show-bad-code' argument
             */
-            public Builder mergeFrom(CodedInputStream codedInputStream, ExtensionRegistryLite extensionRegistryLite) throws IOException {
-                JvmPropertySignature jvmPropertySignature = null;
-                try {
-                    try {
-                        JvmPropertySignature parsePartialFrom = JvmPropertySignature.PARSER.parsePartialFrom(codedInputStream, extensionRegistryLite);
-                        if (parsePartialFrom != null) {
-                            mergeFrom(parsePartialFrom);
-                        }
-                        return this;
-                    } catch (InvalidProtocolBufferException e) {
-                        JvmPropertySignature jvmPropertySignature2 = (JvmPropertySignature) e.getUnfinishedMessage();
-                        try {
-                            throw e;
-                        } catch (Throwable th) {
-                            th = th;
-                            jvmPropertySignature = jvmPropertySignature2;
-                            if (jvmPropertySignature != null) {
-                                mergeFrom(jvmPropertySignature);
-                            }
-                            throw th;
-                        }
-                    }
-                } catch (Throwable th2) {
-                    th = th2;
-                    if (jvmPropertySignature != null) {
-                    }
-                    throw th;
-                }
+            public kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.JvmPropertySignature.Builder mergeFrom(kotlinx.metadata.internal.protobuf.CodedInputStream r3, kotlinx.metadata.internal.protobuf.ExtensionRegistryLite r4) throws java.io.IOException {
+                /*
+                    r2 = this;
+                    r0 = 0
+                    kotlinx.metadata.internal.protobuf.Parser<kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf$JvmPropertySignature> r1 = kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.JvmPropertySignature.PARSER     // Catch: java.lang.Throwable -> Lf kotlinx.metadata.internal.protobuf.InvalidProtocolBufferException -> L11
+                    java.lang.Object r3 = r1.parsePartialFrom(r3, r4)     // Catch: java.lang.Throwable -> Lf kotlinx.metadata.internal.protobuf.InvalidProtocolBufferException -> L11
+                    kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf$JvmPropertySignature r3 = (kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.JvmPropertySignature) r3     // Catch: java.lang.Throwable -> Lf kotlinx.metadata.internal.protobuf.InvalidProtocolBufferException -> L11
+                    if (r3 == 0) goto Le
+                    r2.mergeFrom(r3)
+                Le:
+                    return r2
+                Lf:
+                    r3 = move-exception
+                    goto L1b
+                L11:
+                    r3 = move-exception
+                    kotlinx.metadata.internal.protobuf.MessageLite r4 = r3.getUnfinishedMessage()     // Catch: java.lang.Throwable -> Lf
+                    kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf$JvmPropertySignature r4 = (kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.JvmPropertySignature) r4     // Catch: java.lang.Throwable -> Lf
+                    throw r3     // Catch: java.lang.Throwable -> L19
+                L19:
+                    r3 = move-exception
+                    r0 = r4
+                L1b:
+                    if (r0 == 0) goto L20
+                    r2.mergeFrom(r0)
+                L20:
+                    throw r3
+                */
+                throw new UnsupportedOperationException("Method not decompiled: kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.JvmPropertySignature.Builder.mergeFrom(kotlinx.metadata.internal.protobuf.CodedInputStream, kotlinx.metadata.internal.protobuf.ExtensionRegistryLite):kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf$JvmPropertySignature$Builder");
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.JvmPropertySignatureOrBuilder
+            @Override
             public boolean hasField() {
                 return (this.bitField0_ & 1) == 1;
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.JvmPropertySignatureOrBuilder
+            @Override
             public JvmFieldSignature getField() {
                 return this.field_;
             }
@@ -2896,12 +2877,12 @@ public final class JvmProtoBuf {
                 return this;
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.JvmPropertySignatureOrBuilder
+            @Override
             public boolean hasSyntheticMethod() {
                 return (this.bitField0_ & 2) == 2;
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.JvmPropertySignatureOrBuilder
+            @Override
             public JvmMethodSignature getSyntheticMethod() {
                 return this.syntheticMethod_;
             }
@@ -2935,12 +2916,12 @@ public final class JvmProtoBuf {
                 return this;
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.JvmPropertySignatureOrBuilder
+            @Override
             public boolean hasGetter() {
                 return (this.bitField0_ & 4) == 4;
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.JvmPropertySignatureOrBuilder
+            @Override
             public JvmMethodSignature getGetter() {
                 return this.getter_;
             }
@@ -2974,12 +2955,12 @@ public final class JvmProtoBuf {
                 return this;
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.JvmPropertySignatureOrBuilder
+            @Override
             public boolean hasSetter() {
                 return (this.bitField0_ & 8) == 8;
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.JvmPropertySignatureOrBuilder
+            @Override
             public JvmMethodSignature getSetter() {
                 return this.setter_;
             }
@@ -3013,12 +2994,12 @@ public final class JvmProtoBuf {
                 return this;
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.JvmPropertySignatureOrBuilder
+            @Override
             public boolean hasDelegateMethod() {
                 return (this.bitField0_ & 16) == 16;
             }
 
-            @Override // kotlinx.metadata.internal.metadata.jvm.JvmProtoBuf.JvmPropertySignatureOrBuilder
+            @Override
             public JvmMethodSignature getDelegateMethod() {
                 return this.delegateMethod_;
             }

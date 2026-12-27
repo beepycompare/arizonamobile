@@ -28,7 +28,6 @@ import java.lang.annotation.Target;
 import java.util.Arrays;
 import org.checkerframework.checker.nullness.qual.EnsuresNonNull;
 import org.checkerframework.checker.nullness.qual.RequiresNonNull;
-/* loaded from: classes3.dex */
 public final class AmrExtractor implements Extractor {
     public static final int FLAG_ENABLE_CONSTANT_BITRATE_SEEKING = 1;
     public static final int FLAG_ENABLE_CONSTANT_BITRATE_SEEKING_ALWAYS = 2;
@@ -55,8 +54,8 @@ public final class AmrExtractor implements Extractor {
     private long seekTimeUs;
     private final TrackOutput skippingTrackOutput;
     private long timeOffsetUs;
-    public static final ExtractorsFactory FACTORY = new ExtractorsFactory() { // from class: androidx.media3.extractor.amr.AmrExtractor$$ExternalSyntheticLambda0
-        @Override // androidx.media3.extractor.ExtractorsFactory
+    public static final ExtractorsFactory FACTORY = new ExtractorsFactory() {
+        @Override
         public final Extractor[] createExtractors() {
             return AmrExtractor.lambda$static$0();
         }
@@ -69,16 +68,14 @@ public final class AmrExtractor implements Extractor {
     @Target({ElementType.TYPE_USE})
     @Documented
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes3.dex */
     public @interface Flags {
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public void release() {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ Extractor[] lambda$static$0() {
+    static Extractor[] lambda$static$0() {
         return new Extractor[]{new AmrExtractor()};
     }
 
@@ -95,12 +92,12 @@ public final class AmrExtractor implements Extractor {
         this.currentTrackOutput = discardingTrackOutput;
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public boolean sniff(ExtractorInput extractorInput) throws IOException {
         return readAmrHeader(extractorInput);
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public void init(ExtractorOutput extractorOutput) {
         this.extractorOutput = extractorOutput;
         TrackOutput track = extractorOutput.track(0, 1);
@@ -109,7 +106,7 @@ public final class AmrExtractor implements Extractor {
         extractorOutput.endTracks();
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public int read(ExtractorInput extractorInput, PositionHolder positionHolder) throws IOException {
         assertInitialized();
         if (extractorInput.getPosition() == 0 && !readAmrHeader(extractorInput)) {
@@ -130,7 +127,7 @@ public final class AmrExtractor implements Extractor {
         return readSample;
     }
 
-    @Override // androidx.media3.extractor.Extractor
+    @Override
     public void seek(long j, long j2) {
         this.currentSampleTimeUs = 0L;
         this.currentSampleSize = 0;

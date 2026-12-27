@@ -1,6 +1,4 @@
 package com.google.android.gms.internal.measurement;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public enum zzabw implements zzady {
     IAB_TCF_PURPOSE_UNKNOWN(0),
     IAB_TCF_PURPOSE_STORE_AND_ACCESS_INFORMATION_ON_A_DEVICE(1),
@@ -15,19 +13,19 @@ public enum zzabw implements zzady {
     IAB_TCF_PURPOSE_DEVELOP_AND_IMPROVE_PRODUCTS(10),
     IAB_TCF_PURPOSE_USE_LIMITED_DATA_TO_SELECT_CONTENT(11),
     UNRECOGNIZED(-1);
-    
+
     private final int zzn;
 
     zzabw(int i) {
         this.zzn = i;
     }
 
-    @Override // java.lang.Enum
+    @Override
     public final String toString() {
         return Integer.toString(this.zzn);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzady
+    @Override
     public final int zza() {
         if (this != UNRECOGNIZED) {
             return this.zzn;

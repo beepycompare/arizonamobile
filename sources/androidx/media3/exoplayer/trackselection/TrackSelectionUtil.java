@@ -1,9 +1,7 @@
 package androidx.media3.exoplayer.trackselection;
 
-import android.graphics.Point;
 import androidx.media3.common.TrackGroup;
 import androidx.media3.common.Tracks;
-import androidx.media3.common.util.Util;
 import androidx.media3.exoplayer.source.TrackGroupArray;
 import androidx.media3.exoplayer.trackselection.DefaultTrackSelector;
 import androidx.media3.exoplayer.trackselection.ExoTrackSelection;
@@ -11,10 +9,8 @@ import androidx.media3.exoplayer.trackselection.MappingTrackSelector;
 import com.google.common.collect.ImmutableList;
 import java.util.Arrays;
 import java.util.List;
-/* loaded from: classes3.dex */
 public final class TrackSelectionUtil {
 
-    /* loaded from: classes3.dex */
     public interface AdaptiveTrackSelectionFactory {
         ExoTrackSelection createAdaptiveTrackSelection(ExoTrackSelection.Definition definition);
     }
@@ -57,11 +53,6 @@ public final class TrackSelectionUtil {
         return buildTracks(mappedTrackInfo, listArr);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r14v1, types: [int] */
-    /* JADX WARN: Type inference failed for: r14v3 */
-    /* JADX WARN: Type inference failed for: r3v10, types: [int] */
-    /* JADX WARN: Type inference failed for: r3v14 */
     public static Tracks buildTracks(MappingTrackSelector.MappedTrackInfo mappedTrackInfo, List<? extends TrackSelection>[] listArr) {
         MappingTrackSelector.MappedTrackInfo mappedTrackInfo2 = mappedTrackInfo;
         List<? extends TrackSelection>[] listArr2 = listArr;
@@ -125,22 +116,46 @@ public final class TrackSelectionUtil {
         return new Tracks(builder.build());
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x000d, code lost:
-        if ((r6 > r7) != (r4 > r5)) goto L8;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static Point getMaxVideoSizeInViewport(boolean z, int i, int i2, int i3, int i4) {
-        if (z) {
-        }
-        i2 = i;
-        i = i2;
-        int i5 = i3 * i;
-        int i6 = i4 * i2;
-        if (i5 >= i6) {
-            return new Point(i2, Util.ceilDivide(i6, i3));
-        }
-        return new Point(Util.ceilDivide(i5, i4), i);
+    public static android.graphics.Point getMaxVideoSizeInViewport(boolean r3, int r4, int r5, int r6, int r7) {
+        /*
+            if (r3 == 0) goto L10
+            r3 = 1
+            r0 = 0
+            if (r6 <= r7) goto L8
+            r1 = r3
+            goto L9
+        L8:
+            r1 = r0
+        L9:
+            if (r4 <= r5) goto Lc
+            goto Ld
+        Lc:
+            r3 = r0
+        Ld:
+            if (r1 == r3) goto L10
+            goto L13
+        L10:
+            r2 = r5
+            r5 = r4
+            r4 = r2
+        L13:
+            int r3 = r6 * r4
+            int r0 = r7 * r5
+            if (r3 < r0) goto L23
+            android.graphics.Point r3 = new android.graphics.Point
+            int r4 = androidx.media3.common.util.Util.ceilDivide(r0, r6)
+            r3.<init>(r5, r4)
+            return r3
+        L23:
+            android.graphics.Point r5 = new android.graphics.Point
+            int r3 = androidx.media3.common.util.Util.ceilDivide(r3, r7)
+            r5.<init>(r3, r4)
+            return r5
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.media3.exoplayer.trackselection.TrackSelectionUtil.getMaxVideoSizeInViewport(boolean, int, int, int, int):android.graphics.Point");
     }
 }

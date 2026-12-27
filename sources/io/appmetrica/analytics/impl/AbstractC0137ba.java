@@ -1,0 +1,15 @@
+package io.appmetrica.analytics.impl;
+
+import kotlin.text.Charsets;
+public abstract class AbstractC0137ba {
+    public static final V9 a(int i, String str) {
+        byte[] bArr;
+        V9 v9 = new V9();
+        v9.f811a = i;
+        if (str == null || (bArr = str.getBytes(Charsets.UTF_8)) == null) {
+            bArr = v9.b;
+        }
+        v9.b = bArr;
+        return v9;
+    }
+}

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/wild_night_rating_page_root" android:background="@color/wild_night_bg" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:id="@+id/wild_night_rating_background" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/wild_night_rating_bg" android:scaleType="centerCrop" android:contentDescription="@null"/>
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="@dimen/_39sdp" android:layout_marginBottom="@dimen/_10sdp" android:layout_marginStart="@dimen/_43sdp" android:layout_marginEnd="@dimen/_32sdp">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="@dimen/_17sdp">
+            <ru.mrlargha.commonui.utils.ui.CustomCardView android:paddingLeft="@dimen/_9sdp" android:paddingRight="@dimen/_9sdp" android:layout_width="wrap_content" android:layout_height="match_parent" android:paddingHorizontal="@dimen/_9sdp" app:backgroundMainColor="@color/wild_night_rating_chip" app:corners="@dimen/_4sdp">
+                <TextView android:id="@+id/wild_night_rating_end_season" style="@style/WildNightRatingChipText"/>
+            </ru.mrlargha.commonui.utils.ui.CustomCardView>
+            <ru.mrlargha.commonui.utils.ui.CustomCardView android:paddingLeft="@dimen/_9sdp" android:paddingRight="@dimen/_9sdp" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_marginStart="@dimen/_4sdp" android:paddingHorizontal="@dimen/_9sdp" app:backgroundMainColor="@color/wild_night_rating_chip" app:corners="@dimen/_4sdp">
+                <TextView android:id="@+id/wild_night_rating_timer" style="@style/WildNightRatingChipText"/>
+                <TextView android:textColor="@color/wild_night_action" android:id="@+id/wild_night_rating_frozen_state" android:visibility="gone" style="@style/WildNightRatingChipText"/>
+            </ru.mrlargha.commonui.utils.ui.CustomCardView>
+            <ru.mrlargha.commonui.utils.ui.CustomCardView android:id="@+id/wild_night_rating_prize_card" android:layout_width="wrap_content" android:layout_height="match_parent" android:paddingStart="@dimen/_4sdp" android:paddingEnd="@dimen/_9sdp" android:layout_marginStart="@dimen/_4sdp" app:backgroundMainColor="@color/wild_night_rating_chip" app:corners="@dimen/_4sdp">
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="match_parent">
+                    <ImageView android:id="@+id/wild_night_rating_prize_image" android:layout_width="@dimen/_14sdp" android:layout_height="@dimen/_14sdp" android:scaleType="fitCenter" android:contentDescription="@null"/>
+                    <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/_4sdp">
+                        <TextView android:textSize="@dimen/_5sdp" android:textColor="@color/wild_night_action" android:id="@+id/wild_night_rating_prize_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:includeFontPadding="false" android:textAllCaps="true" android:fontFamily="@font/heading_now_65"/>
+                        <TextView android:textSize="@dimen/_4sdp" android:textColor="@color/wild_night_text" android:id="@+id/wild_night_rating_prize_caption" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_1sdp" android:text="@string/wild_night_rating_page_prize_caption" android:maxLines="1" android:includeFontPadding="false" android:fontFamily="@font/heading_now_64_regular"/>
+                    </LinearLayout>
+                </LinearLayout>
+            </ru.mrlargha.commonui.utils.ui.CustomCardView>
+            <TextView android:textSize="@dimen/_6sdp" android:textColor="@color/wild_night_nav_inactive" android:ellipsize="end" android:gravity="end" android:id="@+id/wild_night_rating_updated" android:layout_width="0dp" android:layout_height="wrap_content" android:maxLines="1" android:includeFontPadding="false" android:layout_weight="1" android:fontFamily="@font/heading_now_64_regular" android:layout_marginStart="@dimen/_6sdp"/>
+        </LinearLayout>
+        <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_marginTop="@dimen/_9sdp" android:layout_weight="1">
+            <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginEnd="@dimen/_14sdp">
+                <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="@dimen/_22sdp">
+                    <ru.mrlargha.commonui.utils.ui.CustomCardView android:id="@+id/wild_night_rating_local_button" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" app:backgroundMainColor="@color/wild_night_rating_chip" app:cornerTopLeft="@dimen/_5sdp" app:cornerTopRight="@dimen/_5sdp">
+                        <TextView android:id="@+id/wild_night_rating_local_text" style="@style/WildNightRatingTabText"/>
+                    </ru.mrlargha.commonui.utils.ui.CustomCardView>
+                    <ru.mrlargha.commonui.utils.ui.CustomCardView android:id="@+id/wild_night_rating_global_button" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="@dimen/_7sdp" app:backgroundMainColor="@color/wild_night_action" app:cornerTopLeft="@dimen/_5sdp" app:cornerTopRight="@dimen/_5sdp">
+                        <TextView android:id="@+id/wild_night_rating_global_text" style="@style/WildNightRatingTabText"/>
+                    </ru.mrlargha.commonui.utils.ui.CustomCardView>
+                </LinearLayout>
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:background="@color/wild_night_rating_header" android:paddingLeft="@dimen/_6sdp" android:paddingRight="@dimen/_6sdp" android:layout_width="match_parent" android:layout_height="@dimen/_15sdp" android:paddingHorizontal="@dimen/_6sdp">
+                    <TextView android:gravity="center" android:layout_width="@dimen/_22sdp" android:text="@string/wild_night_rating_page_place" style="@style/WildNightRatingHeaderText"/>
+                    <TextView android:layout_width="@dimen/_144sdp" android:text="@string/wild_night_rating_page_player" android:layout_marginStart="@dimen/_18sdp" style="@style/WildNightRatingHeaderText"/>
+                    <TextView android:id="@+id/wild_night_rating_server_header" android:visibility="invisible" android:layout_width="0dp" android:text="@string/wild_night_rating_page_server" android:layout_weight="1" style="@style/WildNightRatingHeaderText"/>
+                    <TextView android:gravity="end" android:layout_width="wrap_content" android:text="@string/wild_night_rating_page_levels" style="@style/WildNightRatingHeaderText"/>
+                </LinearLayout>
+                <ru.mrlargha.commonui.utils.ui.CustomCardView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" app:backgroundMainColor="@color/wild_night_rating_table" app:borderMainColor="@color/wild_night_rating_divider" app:borderWidth="@dimen/_1sdp" app:cornerBottomLeft="@dimen/_5sdp" app:cornerBottomRight="@dimen/_5sdp"/>
+            </LinearLayout>
+            <androidx.recyclerview.widget.RecyclerView android:scrollbarSize="@dimen/_3sdp" android:scrollbarThumbVertical="@drawable/wild_night_scrollbar_thumb" android:scrollbarTrackVertical="@drawable/wild_night_scrollbar_track" android:scrollbarStyle="outsideInset" android:id="@+id/wild_night_rating_list" android:scrollbars="vertical" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="@dimen/_37sdp" android:fadeScrollbars="false" android:overScrollMode="never" android:paddingEnd="@dimen/_14sdp"/>
+            <LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="@dimen/_37sdp" android:layout_marginEnd="@dimen/_14sdp">
+                <ProgressBar android:id="@+id/wild_night_rating_loading" android:visibility="gone" android:layout_width="@dimen/_18sdp" android:layout_height="@dimen/_18sdp" android:indeterminateTint="@color/wild_night_action"/>
+                <TextView android:textSize="@dimen/_8sdp" android:textColor="@color/wild_night_text" android:gravity="center" android:id="@+id/wild_night_rating_state" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/heading_now_65"/>
+                <ru.mrlargha.commonui.utils.ui.CustomCardView android:id="@+id/wild_night_rating_retry" android:visibility="gone" android:layout_width="@dimen/_70sdp" android:layout_height="@dimen/_18sdp" android:layout_marginTop="@dimen/_6sdp" app:backgroundMainColor="@color/wild_night_action" app:corners="@dimen/_3sdp">
+                    <TextView android:textSize="@dimen/_6sdp" android:textColor="@color/wild_night_on_action" android:gravity="center" android:layout_width="match_parent" android:layout_height="match_parent" android:text="@string/wild_night_rating_page_retry" android:includeFontPadding="false" android:textAllCaps="true" android:fontFamily="@font/heading_now_65"/>
+                </ru.mrlargha.commonui.utils.ui.CustomCardView>
+            </LinearLayout>
+        </FrameLayout>
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="@dimen/_24sdp" android:layout_marginTop="@dimen/_8sdp" android:layout_marginEnd="@dimen/_14sdp">
+            <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+                <include android:id="@+id/wild_night_rating_pinned" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" layout="@layout/wild_night_rating_item"/>
+            </FrameLayout>
+            <ru.mrlargha.commonui.utils.ui.CustomCardView android:id="@+id/wild_night_rating_previous" android:layout_marginStart="@dimen/_7sdp" style="@style/WildNightRatingPageButton">
+                <TextView android:layout_gravity="center" android:text="@string/wild_night_rating_page_previous" style="@style/WildNightRatingChipText"/>
+            </ru.mrlargha.commonui.utils.ui.CustomCardView>
+            <TextView android:textSize="@dimen/_7sdp" android:textColor="@color/wild_night_text" android:gravity="center" android:id="@+id/wild_night_rating_page_text" android:layout_width="@dimen/_32sdp" android:layout_height="wrap_content" android:includeFontPadding="false" android:fontFamily="@font/heading_now_65"/>
+            <ru.mrlargha.commonui.utils.ui.CustomCardView android:id="@+id/wild_night_rating_next" style="@style/WildNightRatingPageButton">
+                <TextView android:layout_gravity="center" android:text="@string/wild_night_rating_page_next" style="@style/WildNightRatingChipText"/>
+            </ru.mrlargha.commonui.utils.ui.CustomCardView>
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

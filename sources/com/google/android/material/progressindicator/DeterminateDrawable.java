@@ -17,19 +17,18 @@ import com.google.android.material.animation.AnimationUtils;
 import com.google.android.material.motion.MotionUtils;
 import com.google.android.material.progressindicator.BaseProgressIndicatorSpec;
 import com.google.android.material.progressindicator.DrawingDelegate;
-/* loaded from: classes4.dex */
 public final class DeterminateDrawable<S extends BaseProgressIndicatorSpec> extends DrawableWithAnimatedVisibilityChange {
     private static final int AMPLITUDE_ANIMATION_DURATION_MS = 500;
     static final float FULL_AMPLITUDE_PROGRESS_MAX = 0.9f;
     static final float FULL_AMPLITUDE_PROGRESS_MIN = 0.1f;
     static final float GAP_RAMP_DOWN_THRESHOLD = 0.01f;
-    private static final FloatPropertyCompat<DeterminateDrawable<?>> INDICATOR_LENGTH_IN_LEVEL = new FloatPropertyCompat<DeterminateDrawable<?>>("indicatorLevel") { // from class: com.google.android.material.progressindicator.DeterminateDrawable.1
-        @Override // androidx.dynamicanimation.animation.FloatPropertyCompat
+    private static final FloatPropertyCompat<DeterminateDrawable<?>> INDICATOR_LENGTH_IN_LEVEL = new FloatPropertyCompat<DeterminateDrawable<?>>("indicatorLevel") {
+        @Override
         public float getValue(DeterminateDrawable<?> determinateDrawable) {
             return determinateDrawable.getIndicatorFraction() * 10000.0f;
         }
 
-        @Override // androidx.dynamicanimation.animation.FloatPropertyCompat
+        @Override
         public void setValue(DeterminateDrawable<?> determinateDrawable, float f) {
             determinateDrawable.setIndicatorFraction(f / 10000.0f);
             determinateDrawable.maybeStartAmplitudeAnimator((int) f);
@@ -49,78 +48,78 @@ public final class DeterminateDrawable<S extends BaseProgressIndicatorSpec> exte
     private final SpringAnimation springAnimation;
     private float targetAmplitudeFraction;
 
-    @Override // com.google.android.material.progressindicator.DrawableWithAnimatedVisibilityChange, androidx.vectordrawable.graphics.drawable.Animatable2Compat
-    public /* bridge */ /* synthetic */ void clearAnimationCallbacks() {
+    @Override
+    public void clearAnimationCallbacks() {
         super.clearAnimationCallbacks();
     }
 
-    @Override // com.google.android.material.progressindicator.DrawableWithAnimatedVisibilityChange, android.graphics.drawable.Drawable
-    public /* bridge */ /* synthetic */ int getAlpha() {
+    @Override
+    public int getAlpha() {
         return super.getAlpha();
     }
 
-    @Override // com.google.android.material.progressindicator.DrawableWithAnimatedVisibilityChange, android.graphics.drawable.Drawable
-    public /* bridge */ /* synthetic */ int getOpacity() {
+    @Override
+    public int getOpacity() {
         return super.getOpacity();
     }
 
-    @Override // com.google.android.material.progressindicator.DrawableWithAnimatedVisibilityChange
-    public /* bridge */ /* synthetic */ boolean hideNow() {
+    @Override
+    public boolean hideNow() {
         return super.hideNow();
     }
 
-    @Override // com.google.android.material.progressindicator.DrawableWithAnimatedVisibilityChange
-    public /* bridge */ /* synthetic */ boolean isHiding() {
+    @Override
+    public boolean isHiding() {
         return super.isHiding();
     }
 
-    @Override // com.google.android.material.progressindicator.DrawableWithAnimatedVisibilityChange, android.graphics.drawable.Animatable
-    public /* bridge */ /* synthetic */ boolean isRunning() {
+    @Override
+    public boolean isRunning() {
         return super.isRunning();
     }
 
-    @Override // com.google.android.material.progressindicator.DrawableWithAnimatedVisibilityChange
-    public /* bridge */ /* synthetic */ boolean isShowing() {
+    @Override
+    public boolean isShowing() {
         return super.isShowing();
     }
 
-    @Override // com.google.android.material.progressindicator.DrawableWithAnimatedVisibilityChange, androidx.vectordrawable.graphics.drawable.Animatable2Compat
-    public /* bridge */ /* synthetic */ void registerAnimationCallback(Animatable2Compat.AnimationCallback animationCallback) {
+    @Override
+    public void registerAnimationCallback(Animatable2Compat.AnimationCallback animationCallback) {
         super.registerAnimationCallback(animationCallback);
     }
 
-    @Override // com.google.android.material.progressindicator.DrawableWithAnimatedVisibilityChange, android.graphics.drawable.Drawable
-    public /* bridge */ /* synthetic */ void setAlpha(int i) {
+    @Override
+    public void setAlpha(int i) {
         super.setAlpha(i);
     }
 
-    @Override // com.google.android.material.progressindicator.DrawableWithAnimatedVisibilityChange, android.graphics.drawable.Drawable
-    public /* bridge */ /* synthetic */ void setColorFilter(ColorFilter colorFilter) {
+    @Override
+    public void setColorFilter(ColorFilter colorFilter) {
         super.setColorFilter(colorFilter);
     }
 
-    @Override // com.google.android.material.progressindicator.DrawableWithAnimatedVisibilityChange, android.graphics.drawable.Drawable
-    public /* bridge */ /* synthetic */ boolean setVisible(boolean z, boolean z2) {
+    @Override
+    public boolean setVisible(boolean z, boolean z2) {
         return super.setVisible(z, z2);
     }
 
-    @Override // com.google.android.material.progressindicator.DrawableWithAnimatedVisibilityChange
-    public /* bridge */ /* synthetic */ boolean setVisible(boolean z, boolean z2, boolean z3) {
+    @Override
+    public boolean setVisible(boolean z, boolean z2, boolean z3) {
         return super.setVisible(z, z2, z3);
     }
 
-    @Override // com.google.android.material.progressindicator.DrawableWithAnimatedVisibilityChange, android.graphics.drawable.Animatable
-    public /* bridge */ /* synthetic */ void start() {
+    @Override
+    public void start() {
         super.start();
     }
 
-    @Override // com.google.android.material.progressindicator.DrawableWithAnimatedVisibilityChange, android.graphics.drawable.Animatable
-    public /* bridge */ /* synthetic */ void stop() {
+    @Override
+    public void stop() {
         super.stop();
     }
 
-    @Override // com.google.android.material.progressindicator.DrawableWithAnimatedVisibilityChange, androidx.vectordrawable.graphics.drawable.Animatable2Compat
-    public /* bridge */ /* synthetic */ boolean unregisterAnimationCallback(Animatable2Compat.AnimationCallback animationCallback) {
+    @Override
+    public boolean unregisterAnimationCallback(Animatable2Compat.AnimationCallback animationCallback) {
         return super.unregisterAnimationCallback(animationCallback);
     }
 
@@ -139,10 +138,10 @@ public final class DeterminateDrawable<S extends BaseProgressIndicatorSpec> exte
         valueAnimator.setDuration(1000L);
         valueAnimator.setFloatValues(0.0f, 1.0f);
         valueAnimator.setRepeatCount(-1);
-        valueAnimator.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.google.android.material.progressindicator.DeterminateDrawable$$ExternalSyntheticLambda1
-            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+        valueAnimator.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+            @Override
             public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
-                DeterminateDrawable.this.m9647x8c297d3e(baseProgressIndicatorSpec, valueAnimator2);
+                DeterminateDrawable.this.m9648x8c297d3e(baseProgressIndicatorSpec, valueAnimator2);
             }
         });
         if (baseProgressIndicatorSpec.hasWavyEffect(true) && baseProgressIndicatorSpec.waveSpeed != 0) {
@@ -151,9 +150,7 @@ public final class DeterminateDrawable<S extends BaseProgressIndicatorSpec> exte
         setGrowFraction(1.0f);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$new$0$com-google-android-material-progressindicator-DeterminateDrawable  reason: not valid java name */
-    public /* synthetic */ void m9647x8c297d3e(BaseProgressIndicatorSpec baseProgressIndicatorSpec, ValueAnimator valueAnimator) {
+    void m9648x8c297d3e(BaseProgressIndicatorSpec baseProgressIndicatorSpec, ValueAnimator valueAnimator) {
         if (baseProgressIndicatorSpec.hasWavyEffect(true) && baseProgressIndicatorSpec.waveSpeed != 0 && isVisible()) {
             invalidateSelf();
         }
@@ -170,17 +167,15 @@ public final class DeterminateDrawable<S extends BaseProgressIndicatorSpec> exte
         valueAnimator.setDuration(500L);
         this.amplitudeAnimator.setFloatValues(0.0f, 1.0f);
         this.amplitudeAnimator.setInterpolator(null);
-        this.amplitudeAnimator.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.google.android.material.progressindicator.DeterminateDrawable$$ExternalSyntheticLambda0
-            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+        this.amplitudeAnimator.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+            @Override
             public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
-                DeterminateDrawable.this.m9646x5e685e4b(valueAnimator2);
+                DeterminateDrawable.this.m9647x5e685e4b(valueAnimator2);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$maybeInitializeAmplitudeAnimator$1$com-google-android-material-progressindicator-DeterminateDrawable  reason: not valid java name */
-    public /* synthetic */ void m9646x5e685e4b(ValueAnimator valueAnimator) {
+    void m9647x5e685e4b(ValueAnimator valueAnimator) {
         this.activeIndicator.amplitudeFraction = this.amplitudeInterpolator.getInterpolation(this.amplitudeAnimator.getAnimatedFraction());
     }
 
@@ -188,8 +183,7 @@ public final class DeterminateDrawable<S extends BaseProgressIndicatorSpec> exte
         return createLinearDrawable(context, linearProgressIndicatorSpec, new LinearDrawingDelegate(linearProgressIndicatorSpec));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static DeterminateDrawable<LinearProgressIndicatorSpec> createLinearDrawable(Context context, LinearProgressIndicatorSpec linearProgressIndicatorSpec, LinearDrawingDelegate linearDrawingDelegate) {
+    static DeterminateDrawable<LinearProgressIndicatorSpec> createLinearDrawable(Context context, LinearProgressIndicatorSpec linearProgressIndicatorSpec, LinearDrawingDelegate linearDrawingDelegate) {
         return new DeterminateDrawable<>(context, linearProgressIndicatorSpec, linearDrawingDelegate);
     }
 
@@ -197,8 +191,7 @@ public final class DeterminateDrawable<S extends BaseProgressIndicatorSpec> exte
         return createCircularDrawable(context, circularProgressIndicatorSpec, new CircularDrawingDelegate(circularProgressIndicatorSpec));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static DeterminateDrawable<CircularProgressIndicatorSpec> createCircularDrawable(Context context, CircularProgressIndicatorSpec circularProgressIndicatorSpec, CircularDrawingDelegate circularDrawingDelegate) {
+    static DeterminateDrawable<CircularProgressIndicatorSpec> createCircularDrawable(Context context, CircularProgressIndicatorSpec circularProgressIndicatorSpec, CircularDrawingDelegate circularDrawingDelegate) {
         return new DeterminateDrawable<>(context, circularProgressIndicatorSpec, circularDrawingDelegate);
     }
 
@@ -210,9 +203,8 @@ public final class DeterminateDrawable<S extends BaseProgressIndicatorSpec> exte
         this.springAnimation.removeEndListener(onAnimationEndListener);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.material.progressindicator.DrawableWithAnimatedVisibilityChange
-    public boolean setVisibleInternal(boolean z, boolean z2, boolean z3) {
+    @Override
+    boolean setVisibleInternal(boolean z, boolean z2, boolean z3) {
         boolean visibleInternal = super.setVisibleInternal(z, z2, z3);
         float systemAnimatorDurationScale = this.animatorDurationScaleProvider.getSystemAnimatorDurationScale(this.context.getContentResolver());
         if (systemAnimatorDurationScale == 0.0f) {
@@ -224,13 +216,13 @@ public final class DeterminateDrawable<S extends BaseProgressIndicatorSpec> exte
         return visibleInternal;
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void jumpToCurrentState() {
         this.springAnimation.skipToEnd();
         setIndicatorFraction(getLevel() / 10000.0f);
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     protected boolean onLevelChange(int i) {
         float amplitudeFractionFromLevel = getAmplitudeFractionFromLevel(i);
         if (this.skipAnimationOnLevelChange) {
@@ -260,12 +252,12 @@ public final class DeterminateDrawable<S extends BaseProgressIndicatorSpec> exte
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getIntrinsicWidth() {
         return this.drawingDelegate.getPreferredWidth();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getIntrinsicHeight() {
         return this.drawingDelegate.getPreferredHeight();
     }
@@ -278,8 +270,7 @@ public final class DeterminateDrawable<S extends BaseProgressIndicatorSpec> exte
         this.springAnimation.setSpring(springForce);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setLevelByFraction(float f) {
+    void setLevelByFraction(float f) {
         setLevel((int) (f * 10000.0f));
     }
 
@@ -288,7 +279,6 @@ public final class DeterminateDrawable<S extends BaseProgressIndicatorSpec> exte
         return (f < this.baseSpec.waveAmplitudeRampProgressMin * 10000.0f || f > this.baseSpec.waveAmplitudeRampProgressMax * 10000.0f) ? 0.0f : 1.0f;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void maybeStartAmplitudeAnimator(int i) {
         if (this.baseSpec.hasWavyEffect(true)) {
             maybeInitializeAmplitudeAnimator();
@@ -314,7 +304,7 @@ public final class DeterminateDrawable<S extends BaseProgressIndicatorSpec> exte
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void draw(Canvas canvas) {
         int clamp;
         if (!getBounds().isEmpty() && isVisible() && canvas.getClipBounds(this.clipBounds)) {
@@ -342,12 +332,10 @@ public final class DeterminateDrawable<S extends BaseProgressIndicatorSpec> exte
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public float getIndicatorFraction() {
         return this.activeIndicator.endFraction;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setIndicatorFraction(float f) {
         this.activeIndicator.endFraction = f;
         invalidateSelf();
@@ -358,8 +346,7 @@ public final class DeterminateDrawable<S extends BaseProgressIndicatorSpec> exte
         invalidateSelf();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public DrawingDelegate<S> getDrawingDelegate() {
+    DrawingDelegate<S> getDrawingDelegate() {
         return this.drawingDelegate;
     }
 
@@ -367,8 +354,7 @@ public final class DeterminateDrawable<S extends BaseProgressIndicatorSpec> exte
         this.drawingDelegate = drawingDelegate;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setEnforcedDrawing(boolean z) {
+    void setEnforcedDrawing(boolean z) {
         if (z && !this.phaseAnimator.isRunning()) {
             this.phaseAnimator.start();
         } else if (z || !this.phaseAnimator.isRunning()) {
@@ -377,14 +363,12 @@ public final class DeterminateDrawable<S extends BaseProgressIndicatorSpec> exte
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setWaveAmplitudeRampProgressMin(float f) {
+    void setWaveAmplitudeRampProgressMin(float f) {
         this.baseSpec.waveAmplitudeRampProgressMin = f;
         invalidateSelf();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setWaveAmplitudeRampProgressMax(float f) {
+    void setWaveAmplitudeRampProgressMax(float f) {
         this.baseSpec.waveAmplitudeRampProgressMax = f;
         invalidateSelf();
     }

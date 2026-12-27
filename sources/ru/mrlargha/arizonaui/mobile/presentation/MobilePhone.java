@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.content.SharedPreferences;
 import android.graphics.drawable.Drawable;
 import android.os.CountDownTimer;
+import android.os.SystemClock;
 import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
@@ -20,24 +21,33 @@ import io.appmetrica.analytics.coreutils.internal.StringUtils;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.CancellationException;
+import kotlin.Lazy;
+import kotlin.LazyKt;
 import kotlin.Metadata;
 import kotlin.Pair;
 import kotlin.TuplesKt;
 import kotlin.collections.CollectionsKt;
+import kotlin.collections.IntIterator;
 import kotlin.collections.MapsKt;
 import kotlin.collections.SetsKt;
+import kotlin.jvm.functions.Function0;
+import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
+import kotlin.ranges.IntRange;
+import kotlin.ranges.RangesKt;
 import kotlin.text.StringsKt;
 import kotlinx.coroutines.BuildersKt__Builders_commonKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
 import kotlinx.coroutines.Dispatchers;
 import kotlinx.coroutines.Job;
+import org.json.JSONArray;
 import org.json.JSONObject;
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -48,6 +58,7 @@ import ru.mrlargha.commonui.core.UIElementAbstractSpawner;
 import ru.mrlargha.commonui.core.UIElementID;
 import ru.mrlargha.commonui.utils.ConverterKt;
 import ru.mrlargha.commonui.utils.MapperKt;
+import ru.mrlargha.commonui.utils.ui.ArizonaRetrofit;
 import ru.mrlargha.feature.mobile.R;
 import ru.mrlargha.feature.mobile.databinding.MobilePhoneBinding;
 import ru.mrlargha.feature.mobile.domain.enums.MobilePhonePage;
@@ -55,7 +66,6 @@ import ru.mrlargha.feature.mobile.domain.enums.MobilePhoneScreenIds;
 import ru.mrlargha.feature.mobile.domain.enums.UberPriority;
 import ru.mrlargha.feature.mobile.domain.obj.CallStatus;
 import ru.mrlargha.feature.mobile.domain.obj.CatchAppInfo;
-import ru.mrlargha.feature.mobile.domain.obj.ChangeArtistNameRadioRequest;
 import ru.mrlargha.feature.mobile.domain.obj.DriverInfo;
 import ru.mrlargha.feature.mobile.domain.obj.MobilePhoneAvailableCar;
 import ru.mrlargha.feature.mobile.domain.obj.MobilePhoneDriverOrder;
@@ -83,11 +93,18 @@ import ru.mrlargha.feature.mobile.presentation.page.rent.ArizonaRentAddPage;
 import ru.mrlargha.feature.mobile.presentation.page.rent.ArizonaRentPage;
 import ru.mrlargha.feature.mobile.presentation.page.rent_accessory.RentAccessoryPage;
 import ru.mrlargha.feature.mobile.presentation.page.spotify.SpotifyPage;
+import ru.mrlargha.feature.mobile.presentation.page.spotify.SpotifyPlaybackSnapshot;
+import ru.mrlargha.feature.mobile.presentation.page.spotify.SpotifyRadioStation;
+import ru.mrlargha.feature.mobile.presentation.page.spotify.api.SpotifyApi;
+import ru.mrlargha.feature.mobile.presentation.page.spotify.api.obj.SpotifyCatalog;
+import ru.mrlargha.feature.mobile.presentation.page.spotify.api.obj.SpotifyCategory;
 import ru.mrlargha.feature.mobile.presentation.page.uber.UberOrder;
-/* compiled from: MobilePhone.kt */
-@Metadata(d1 = {"\u0000\u0094\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\b!\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010$\n\u0002\u0018\u0002\n\u0002\b9\u0018\u00002\u00020\u00012\u00020\u0002:\u0002\u008f\u0001B\u0017\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\u0006\u0010\u0005\u001a\u00020\u0006¢\u0006\u0004\b\u0007\u0010\bJ\u0010\u0010\u0013\u001a\u00020\u00142\u0006\u0010\u0015\u001a\u00020\u0016H\u0016J\b\u0010*\u001a\u00020\u0014H\u0002J\b\u0010+\u001a\u00020\u0014H\u0002J\b\u0010,\u001a\u00020\u0014H\u0002J\u0010\u0010-\u001a\u00020\u00142\u0006\u0010.\u001a\u00020\u001dH\u0002J\u0010\u0010/\u001a\u00020\u00142\u0006\u00100\u001a\u00020\u001dH\u0002J\u0010\u00101\u001a\u00020\u00142\u0006\u00102\u001a\u00020\u001dH\u0002J\u0006\u00103\u001a\u00020\u001dJ\u0006\u00104\u001a\u00020\u001dJ\u0010\u00105\u001a\u00020\u00142\u0006\u00106\u001a\u00020\u001dH\u0002J\u0010\u00107\u001a\u00020\u00142\u0006\u00108\u001a\u00020\u001dH\u0002J\u0010\u00109\u001a\u00020\u00142\u0006\u0010:\u001a\u00020\u001dH\u0002J\u0010\u0010;\u001a\u00020\u00142\u0006\u0010<\u001a\u00020\u001dH\u0002J\u0010\u0010=\u001a\u00020\u00142\u0006\u0010>\u001a\u00020\u001dH\u0002J\b\u0010?\u001a\u00020\u0014H\u0002J\u0010\u0010@\u001a\u00020\u00142\u0006\u0010<\u001a\u00020\u001dH\u0002J\u0010\u0010A\u001a\u00020\u00142\u0006\u0010B\u001a\u00020\u001dH\u0002J\b\u0010C\u001a\u00020\u0014H\u0002J\b\u0010D\u001a\u00020\u0014H\u0002J\u0006\u0010F\u001a\u00020GJ\u0006\u0010H\u001a\u00020\u0004J\u0006\u0010I\u001a\u00020!J\u0006\u0010J\u001a\u00020#J\u000e\u0010Q\u001a\u00020\u00142\u0006\u0010R\u001a\u00020NJ\u0016\u0010S\u001a\u0012\u0012\u0004\u0012\u00020N0Mj\b\u0012\u0004\u0012\u00020N`OJ\u000e\u0010X\u001a\u00020\u00142\u0006\u0010Y\u001a\u00020\u001dJ\u000e\u0010Z\u001a\u00020\u00142\u0006\u0010E\u001a\u00020\u0006J\u000e\u0010[\u001a\u00020\u00142\u0006\u0010\\\u001a\u00020\u0006J\u000e\u0010]\u001a\u00020\u00142\u0006\u0010^\u001a\u00020\u0006J\u0006\u0010_\u001a\u00020\u0006J\u000e\u0010`\u001a\u00020\u00142\u0006\u0010a\u001a\u00020\u001dJ\u0010\u0010b\u001a\u00020\u00142\u0006\u0010c\u001a\u00020\u001dH\u0002J\u0010\u0010d\u001a\u00020\u00142\u0006\u0010&\u001a\u00020\u001dH\u0002J\u0010\u0010e\u001a\u00020\u00142\u0006\u0010f\u001a\u00020\u001dH\u0002J\u0010\u0010g\u001a\u00020\u00142\u0006\u0010f\u001a\u00020\u001dH\u0002J\u0010\u0010h\u001a\u00020\u00142\u0006\u0010f\u001a\u00020\u001dH\u0002J\u0010\u0010i\u001a\u00020\u00142\u0006\u0010f\u001a\u00020\u001dH\u0002J\b\u0010j\u001a\u00020\u0014H\u0002J\u0010\u0010k\u001a\u00020\u00142\u0006\u0010f\u001a\u00020\u001dH\u0002J\u0010\u0010l\u001a\u00020\u00142\u0006\u0010f\u001a\u00020\u001dH\u0002J\u0010\u0010m\u001a\u00020\u001d2\u0006\u0010\\\u001a\u00020\u0006H\u0002J\u0006\u0010n\u001a\u00020\u0014J\u0018\u0010o\u001a\u00020\u00142\u0006\u0010f\u001a\u00020\u001d2\u0006\u0010p\u001a\u00020\u0006H\u0016J\u0010\u0010q\u001a\u00020\u00142\u0006\u0010f\u001a\u00020\u001dH\u0002J\u0010\u0010r\u001a\u00020\u00142\u0006\u0010f\u001a\u00020\u001dH\u0002J\u0010\u0010s\u001a\u00020\u00142\u0006\u0010f\u001a\u00020\u001dH\u0002J\u0010\u0010t\u001a\u00020\u00142\u0006\u0010f\u001a\u00020\u001dH\u0002J\u0010\u0010u\u001a\u00020\u00142\u0006\u0010f\u001a\u00020\u001dH\u0002J\u0010\u0010v\u001a\u00020\u00142\u0006\u0010f\u001a\u00020\u001dH\u0002J\u0010\u0010w\u001a\u00020\u00142\u0006\u0010f\u001a\u00020\u001dH\u0002J\u0010\u0010x\u001a\u00020\u00142\u0006\u0010f\u001a\u00020\u001dH\u0002J\u0018\u0010y\u001a\u00020\u00142\u0006\u0010p\u001a\u00020\u00062\u0006\u0010f\u001a\u00020\u001dH\u0002J\u0010\u0010z\u001a\u00020\u00142\u0006\u0010f\u001a\u00020\u001dH\u0002J\u0010\u0010{\u001a\u00020\u00142\u0006\u0010f\u001a\u00020\u001dH\u0002J\u0010\u0010|\u001a\u00020\u00142\u0006\u0010f\u001a\u00020\u001dH\u0002J\u0010\u0010}\u001a\u00020\u00142\u0006\u0010f\u001a\u00020\u001dH\u0002J\u0010\u0010~\u001a\u00020\u00142\u0006\u0010f\u001a\u00020\u001dH\u0002J\u0010\u0010\u007f\u001a\u00020\u00142\u0006\u0010f\u001a\u00020\u001dH\u0002J\u0011\u0010\u0080\u0001\u001a\u00020\u00142\u0006\u0010f\u001a\u00020\u001dH\u0002J\u0011\u0010\u0081\u0001\u001a\u00020\u00142\u0006\u0010f\u001a\u00020\u001dH\u0002J\u0011\u0010\u0082\u0001\u001a\u00020\u00142\u0006\u0010f\u001a\u00020\u001dH\u0002J\u0011\u0010\u0083\u0001\u001a\u00020\u00142\u0006\u0010f\u001a\u00020\u001dH\u0002J\u0011\u0010\u0084\u0001\u001a\u00020\u00142\u0006\u0010f\u001a\u00020\u001dH\u0002J\u0011\u0010\u0085\u0001\u001a\u00020\u00142\u0006\u0010f\u001a\u00020\u001dH\u0002J\u0011\u0010\u0086\u0001\u001a\u00020\u00142\u0006\u0010f\u001a\u00020\u001dH\u0002J\u0011\u0010\u0087\u0001\u001a\u00020\u00142\u0006\u0010f\u001a\u00020\u001dH\u0002J\u0011\u0010\u0088\u0001\u001a\u00020\u00142\u0006\u0010f\u001a\u00020\u001dH\u0002J\u0012\u0010\u0089\u0001\u001a\u00020\u00142\u0007\u0010\u008a\u0001\u001a\u00020\u0006H\u0002J\u0012\u0010\u008b\u0001\u001a\u00020\u00142\u0007\u0010\u008c\u0001\u001a\u00020\u0006H\u0002J\t\u0010\u008d\u0001\u001a\u00020\u0014H\u0016J\t\u0010\u008e\u0001\u001a\u00020\u0014H\u0016R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010\t\u001a\n \u000b*\u0004\u0018\u00010\n0\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010\f\u001a\n \u000b*\u0004\u0018\u00010\n0\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u000eX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u000f\u001a\u0004\u0018\u00010\u0010X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0011\u001a\u0004\u0018\u00010\u0012X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0017\u001a\u00020\u0016X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0018\u001a\u00020\u0019X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001a\u001a\u00020\u001bX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001c\u001a\u00020\u001dX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001e\u001a\u00020\u001fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010 \u001a\u00020!X\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010\"\u001a\n \u000b*\u0004\u0018\u00010#0#X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010$\u001a\b\u0012\u0004\u0012\u00020\u00060%X\u0082\u0004¢\u0006\u0002\n\u0000R\u0012\u0010&\u001a\u0004\u0018\u00010\u0006X\u0082\u000e¢\u0006\u0004\n\u0002\u0010'R\u000e\u0010(\u001a\u00020\u001dX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010)\u001a\u00020\u001dX\u0082\u000e¢\u0006\u0002\n\u0000R\u0012\u0010E\u001a\u0004\u0018\u00010\u0006X\u0082\u000e¢\u0006\u0004\n\u0002\u0010'R\u000e\u0010K\u001a\u00020\u0006X\u0082\u000e¢\u0006\u0002\n\u0000R\u001e\u0010L\u001a\u0012\u0012\u0004\u0012\u00020N0Mj\b\u0012\u0004\u0012\u00020N`OX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010P\u001a\u0004\u0018\u00010NX\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010T\u001a\b\u0012\u0004\u0012\u00020\u00060%X\u0082\u0004¢\u0006\u0002\n\u0000R&\u0010U\u001a\u001a\u0012\u0004\u0012\u00020\u001d\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u00060W0VX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0090\u0001"}, d2 = {"Lru/mrlargha/arizonaui/mobile/presentation/MobilePhone;", "Lru/mrlargha/feature/mobile/presentation/MobileController;", "Lru/mrlargha/commonui/core/SAMPUIElement;", "activity", "Landroid/app/Activity;", "backendId", "", "<init>", "(Landroid/app/Activity;I)V", "animationOpen", "Landroid/view/animation/Animation;", "kotlin.jvm.PlatformType", "animationClose", "scope", "Lkotlinx/coroutines/CoroutineScope;", "job", "Lkotlinx/coroutines/Job;", "openReadyApp", "Lru/mrlargha/feature/mobile/domain/enums/MobilePhonePage;", "setVisibility", "", "visible", "", "phoneIsOpen", "sendFrontedMessage", "Lru/mrlargha/commonui/core/IBackendNotifier;", "timer", "Landroid/os/CountDownTimer;", "phoneModel", "", "mobilePhone", "Landroidx/constraintlayout/widget/ConstraintLayout;", "mobilePhoneBinding", "Lru/mrlargha/feature/mobile/databinding/MobilePhoneBinding;", "sharedPreferencesMessengerToken", "Landroid/content/SharedPreferences;", "pageBg", "", "callStatus", "Ljava/lang/Integer;", "callCompanionName", "callCompanionNumber", "renderTaxiSearch", "closeOrder", "sendOrderStatus", "sendPriority", "priority", "sendDriverInfo", "driverInfo", "sendTaxiStatus", "status", "getCompanionName", "getCompanionNumber", "setCompanionName", "name", "setCompanionNumber", "number", "setWorkingButton", "workingButton", "setWorkingInfo", "workInfo", "addWorkingList", "workList", "clearTaxiOrders", "renderDriverOrder", "setGreenButtonText", "text", "clearDriverOrders", "closeDriverMenu", "backgroundId", "getBackground", "Landroid/graphics/drawable/Drawable;", "getContext", "getBinding", "getSharedPreferencesFun", "arizonaMobilBalance", "availableCars", "Ljava/util/ArrayList;", "Lru/mrlargha/feature/mobile/domain/obj/MobilePhoneAvailableCar;", "Lkotlin/collections/ArrayList;", "currentCar", "setAvailableCar", "car", "getAvailableCars", "cases", "phoneCaseSize", "", "Lkotlin/Pair;", "setServerName", "serverName", "setScreenBackgroundId", "setCaseId", "caseId", "setArizonaMobilBalance", "balance", "getArizonaMobilBalance", "setRentedInfo", "rentInfo", "addAvailableCars", "cars", "setCallStatus", "playTrackFromServer", "data", "initFavourite", "addToFavourite", "removeFromFavourite", "openSpotify", "changeArtistNameRadio", "setCatchAppInfo", "phoneCaseIdentifier", "closePhone", "onBackendMessageHandled", "subId", "rentAccessoryUpdate", "rentAccessorySetPage", "rentAccessorySetFilter", "rentAccessorySetWarehouseCount", "rentAccessorySetLimits", "rentAccessoryGetUserPosition", "rentAccessoryGetSelectItem", "rentSetLimits", "initArizonaRentRealEstate", "rentUpdate", "openMessengerChat", "updateDialog", "newMessage", "callContactStatus", "removeMessageStatus", "notifyContactStatus", "clearMessagesStatus", "pinContactStatus", "blockContactStatus", "addContactStatus", "removeContactStatus", "sendMessageSuccess", "setMessengerToken", "contactSettingsUpdate", "showScreenByID", TtmlNode.ATTR_ID, "sendRequest", "position", "renderPage", "removePage", "Spawner", "mobile"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
+@Metadata(d1 = {"\u0000º\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\u0002\n\u0002\u0010 \n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\"\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010$\n\u0002\b\u0015\n\u0002\u0018\u0002\n\u0002\b)\u0018\u0000 ¤\u00012\u00020\u00012\u00020\u0002:\u0004£\u0001¤\u0001B\u0017\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\u0006\u0010\u0005\u001a\u00020\u0006¢\u0006\u0004\b\u0007\u0010\bJ\u0010\u0010%\u001a\u00020&2\u0006\u0010'\u001a\u00020(H\u0016J\b\u0010:\u001a\u00020&H\u0002J\b\u0010;\u001a\u00020&H\u0002J\b\u0010<\u001a\u00020&H\u0002J\u0010\u0010=\u001a\u00020&2\u0006\u0010>\u001a\u00020\u001eH\u0002J\u0010\u0010?\u001a\u00020&2\u0006\u0010@\u001a\u00020\u001eH\u0002J\u0010\u0010A\u001a\u00020&2\u0006\u0010B\u001a\u00020\u001eH\u0002J\u0006\u0010C\u001a\u00020\u001eJ\u0006\u0010D\u001a\u00020\u001eJ\u0010\u0010E\u001a\u00020&2\u0006\u0010F\u001a\u00020\u001eH\u0002J\u0010\u0010G\u001a\u00020&2\u0006\u0010H\u001a\u00020\u001eH\u0002J\u0010\u0010I\u001a\u00020&2\u0006\u0010J\u001a\u00020\u001eH\u0002J\u0010\u0010K\u001a\u00020&2\u0006\u0010L\u001a\u00020\u001eH\u0002J\u0010\u0010M\u001a\u00020&2\u0006\u0010N\u001a\u00020\u001eH\u0002J\b\u0010O\u001a\u00020&H\u0002J\u0010\u0010P\u001a\u00020&2\u0006\u0010L\u001a\u00020\u001eH\u0002J\u0010\u0010Q\u001a\u00020&2\u0006\u0010R\u001a\u00020\u001eH\u0002J\b\u0010S\u001a\u00020&H\u0002J\b\u0010T\u001a\u00020&H\u0002J\u0006\u0010V\u001a\u00020WJ\u0006\u0010X\u001a\u00020\u0004J\u0006\u0010Y\u001a\u000202J\u0006\u0010Z\u001a\u000204J\u000e\u0010a\u001a\u00020&2\u0006\u0010b\u001a\u00020^J\u0016\u0010c\u001a\u0012\u0012\u0004\u0012\u00020^0]j\b\u0012\u0004\u0012\u00020^`_J\u000e\u0010g\u001a\u00020&2\u0006\u0010h\u001a\u00020\u001eJ\u000e\u0010i\u001a\u00020&2\u0006\u0010U\u001a\u00020\u0006J\u000e\u0010j\u001a\u00020&2\u0006\u0010k\u001a\u00020\u0006J\u000e\u0010l\u001a\u00020&2\u0006\u0010m\u001a\u00020\u0006J\u0006\u0010n\u001a\u00020\u0006J\u000e\u0010o\u001a\u00020&2\u0006\u0010p\u001a\u00020\u001eJ\u0010\u0010q\u001a\u00020&2\u0006\u0010r\u001a\u00020\u001eH\u0002J\u0010\u0010s\u001a\u00020&2\u0006\u00106\u001a\u00020\u001eH\u0002J\u0010\u0010t\u001a\u00020&2\u0006\u0010u\u001a\u00020\u001eH\u0002J\u0010\u0010v\u001a\u00020&2\u0006\u0010u\u001a\u00020\u001eH\u0002J\b\u0010w\u001a\u00020&H\u0002J\u0010\u0010x\u001a\u00020&2\u0006\u0010u\u001a\u00020\u001eH\u0002J\b\u0010y\u001a\u00020&H\u0002J\u000e\u0010z\u001a\u00020&2\u0006\u0010{\u001a\u00020|J\b\u0010}\u001a\u00020&H\u0002J\u0006\u0010~\u001a\u00020&J\u0006\u0010\u007f\u001a\u00020(J\u0011\u0010\u0080\u0001\u001a\u00020&2\u0006\u0010u\u001a\u00020\u001eH\u0002J\u0011\u0010\u0081\u0001\u001a\u00020\u001e2\u0006\u0010k\u001a\u00020\u0006H\u0002J\u0007\u0010\u0082\u0001\u001a\u00020&J\u001a\u0010\u0083\u0001\u001a\u00020&2\u0006\u0010u\u001a\u00020\u001e2\u0007\u0010\u0084\u0001\u001a\u00020\u0006H\u0016J\u0011\u0010\u0085\u0001\u001a\u00020&2\u0006\u0010u\u001a\u00020\u001eH\u0002J\u0011\u0010\u0086\u0001\u001a\u00020&2\u0006\u0010u\u001a\u00020\u001eH\u0002J\u0011\u0010\u0087\u0001\u001a\u00020&2\u0006\u0010u\u001a\u00020\u001eH\u0002J\u0011\u0010\u0088\u0001\u001a\u00020&2\u0006\u0010u\u001a\u00020\u001eH\u0002J\u0011\u0010\u0089\u0001\u001a\u00020&2\u0006\u0010u\u001a\u00020\u001eH\u0002J\u0011\u0010\u008a\u0001\u001a\u00020&2\u0006\u0010u\u001a\u00020\u001eH\u0002J\u0011\u0010\u008b\u0001\u001a\u00020&2\u0006\u0010u\u001a\u00020\u001eH\u0002J\u0011\u0010\u008c\u0001\u001a\u00020&2\u0006\u0010u\u001a\u00020\u001eH\u0002J\u001a\u0010\u008d\u0001\u001a\u00020&2\u0007\u0010\u0084\u0001\u001a\u00020\u00062\u0006\u0010u\u001a\u00020\u001eH\u0002J\u0011\u0010\u008e\u0001\u001a\u00020&2\u0006\u0010u\u001a\u00020\u001eH\u0002J\u0011\u0010\u008f\u0001\u001a\u00020&2\u0006\u0010u\u001a\u00020\u001eH\u0002J\u0011\u0010\u0090\u0001\u001a\u00020&2\u0006\u0010u\u001a\u00020\u001eH\u0002J\u0011\u0010\u0091\u0001\u001a\u00020&2\u0006\u0010u\u001a\u00020\u001eH\u0002J\u0011\u0010\u0092\u0001\u001a\u00020&2\u0006\u0010u\u001a\u00020\u001eH\u0002J\u0011\u0010\u0093\u0001\u001a\u00020&2\u0006\u0010u\u001a\u00020\u001eH\u0002J\u0011\u0010\u0094\u0001\u001a\u00020&2\u0006\u0010u\u001a\u00020\u001eH\u0002J\u0011\u0010\u0095\u0001\u001a\u00020&2\u0006\u0010u\u001a\u00020\u001eH\u0002J\u0011\u0010\u0096\u0001\u001a\u00020&2\u0006\u0010u\u001a\u00020\u001eH\u0002J\u0011\u0010\u0097\u0001\u001a\u00020&2\u0006\u0010u\u001a\u00020\u001eH\u0002J\u0011\u0010\u0098\u0001\u001a\u00020&2\u0006\u0010u\u001a\u00020\u001eH\u0002J\u0011\u0010\u0099\u0001\u001a\u00020&2\u0006\u0010u\u001a\u00020\u001eH\u0002J\u0011\u0010\u009a\u0001\u001a\u00020&2\u0006\u0010u\u001a\u00020\u001eH\u0002J\u0011\u0010\u009b\u0001\u001a\u00020&2\u0006\u0010u\u001a\u00020\u001eH\u0002J\u0011\u0010\u009c\u0001\u001a\u00020&2\u0006\u0010u\u001a\u00020\u001eH\u0002J\u0012\u0010\u009d\u0001\u001a\u00020&2\u0007\u0010\u009e\u0001\u001a\u00020\u0006H\u0002J\u0012\u0010\u009f\u0001\u001a\u00020&2\u0007\u0010 \u0001\u001a\u00020\u0006H\u0002J\t\u0010¡\u0001\u001a\u00020&H\u0016J\t\u0010¢\u0001\u001a\u00020&H\u0016R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010\t\u001a\n \u000b*\u0004\u0018\u00010\n0\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010\f\u001a\n \u000b*\u0004\u0018\u00010\n0\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u000eX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u000f\u001a\u0004\u0018\u00010\u0010X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0011\u001a\u0004\u0018\u00010\u0012X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0013\u001a\u0004\u0018\u00010\u0014X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0015\u001a\u00020\u0016X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0017\u001a\u0004\u0018\u00010\u0010X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010\u0018\u001a\b\u0012\u0004\u0012\u00020\u00060\u0019X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010\u001a\u001a\b\u0012\u0004\u0012\u00020\u001b0\u0019X\u0082\u000e¢\u0006\u0002\n\u0000R \u0010\u001c\u001a\u0014\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u00020\u001e\u0012\u0004\u0012\u00020\u001e0\u001d0\u0019X\u0082\u000e¢\u0006\u0002\n\u0000R\u001b\u0010\u001f\u001a\u00020 8BX\u0082\u0084\u0002¢\u0006\f\n\u0004\b#\u0010$\u001a\u0004\b!\u0010\"R\u000e\u0010)\u001a\u00020(X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010*\u001a\u00020+X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010,\u001a\u00020-X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010.\u001a\u00020\u001eX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010/\u001a\u000200X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u00101\u001a\u000202X\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u00103\u001a\n \u000b*\u0004\u0018\u00010404X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u00105\u001a\b\u0012\u0004\u0012\u00020\u00060\u0019X\u0082\u0004¢\u0006\u0002\n\u0000R\u0012\u00106\u001a\u0004\u0018\u00010\u0006X\u0082\u000e¢\u0006\u0004\n\u0002\u00107R\u000e\u00108\u001a\u00020\u001eX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u00109\u001a\u00020\u001eX\u0082\u000e¢\u0006\u0002\n\u0000R\u0012\u0010U\u001a\u0004\u0018\u00010\u0006X\u0082\u000e¢\u0006\u0004\n\u0002\u00107R\u000e\u0010[\u001a\u00020\u0006X\u0082\u000e¢\u0006\u0002\n\u0000R\u001e\u0010\\\u001a\u0012\u0012\u0004\u0012\u00020^0]j\b\u0012\u0004\u0012\u00020^`_X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010`\u001a\u0004\u0018\u00010^X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010d\u001a\b\u0012\u0004\u0012\u00020\u00060\u0019X\u0082\u0004¢\u0006\u0002\n\u0000R&\u0010e\u001a\u001a\u0012\u0004\u0012\u00020\u001e\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u00060\u001d0fX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006¥\u0001"}, d2 = {"Lru/mrlargha/arizonaui/mobile/presentation/MobilePhone;", "Lru/mrlargha/feature/mobile/presentation/MobileController;", "Lru/mrlargha/commonui/core/SAMPUIElement;", "activity", "Landroid/app/Activity;", "backendId", "", "<init>", "(Landroid/app/Activity;I)V", "animationOpen", "Landroid/view/animation/Animation;", "kotlin.jvm.PlatformType", "animationClose", "scope", "Lkotlinx/coroutines/CoroutineScope;", "job", "Lkotlinx/coroutines/Job;", "openReadyApp", "Lru/mrlargha/feature/mobile/domain/enums/MobilePhonePage;", "spotifyPlaybackSnapshot", "Lru/mrlargha/feature/mobile/presentation/page/spotify/SpotifyPlaybackSnapshot;", "spotifySnapshotReceivedAt", "", "spotifyInitJob", "spotifyFavorites", "", "spotifyRadioStations", "Lru/mrlargha/feature/mobile/presentation/page/spotify/SpotifyRadioStation;", "spotifyCategories", "Lkotlin/Pair;", "", "spotifyApi", "Lru/mrlargha/feature/mobile/presentation/page/spotify/api/SpotifyApi;", "getSpotifyApi", "()Lru/mrlargha/feature/mobile/presentation/page/spotify/api/SpotifyApi;", "spotifyApi$delegate", "Lkotlin/Lazy;", "setVisibility", "", "visible", "", "phoneIsOpen", "sendFrontedMessage", "Lru/mrlargha/commonui/core/IBackendNotifier;", "timer", "Landroid/os/CountDownTimer;", "phoneModel", "mobilePhone", "Landroidx/constraintlayout/widget/ConstraintLayout;", "mobilePhoneBinding", "Lru/mrlargha/feature/mobile/databinding/MobilePhoneBinding;", "sharedPreferencesMessengerToken", "Landroid/content/SharedPreferences;", "pageBg", "callStatus", "Ljava/lang/Integer;", "callCompanionName", "callCompanionNumber", "renderTaxiSearch", "closeOrder", "sendOrderStatus", "sendPriority", "priority", "sendDriverInfo", "driverInfo", "sendTaxiStatus", "status", "getCompanionName", "getCompanionNumber", "setCompanionName", "name", "setCompanionNumber", "number", "setWorkingButton", "workingButton", "setWorkingInfo", "workInfo", "addWorkingList", "workList", "clearTaxiOrders", "renderDriverOrder", "setGreenButtonText", "text", "clearDriverOrders", "closeDriverMenu", "backgroundId", "getBackground", "Landroid/graphics/drawable/Drawable;", "getContext", "getBinding", "getSharedPreferencesFun", "arizonaMobilBalance", "availableCars", "Ljava/util/ArrayList;", "Lru/mrlargha/feature/mobile/domain/obj/MobilePhoneAvailableCar;", "Lkotlin/collections/ArrayList;", "currentCar", "setAvailableCar", "car", "getAvailableCars", "cases", "phoneCaseSize", "", "setServerName", "serverName", "setScreenBackgroundId", "setCaseId", "caseId", "setArizonaMobilBalance", "balance", "getArizonaMobilBalance", "setRentedInfo", "rentInfo", "addAvailableCars", "cars", "setCallStatus", "setSpotifyPlaybackState", "data", "initFavorite", "openSpotify", "setSpotifyRadioStations", "loadSpotifyCategories", "initSpotifyPage", "page", "Lru/mrlargha/feature/mobile/presentation/page/spotify/SpotifyPage;", "requestSpotifySnapshot", "cancelSpotifySnapshotRequest", "isIphoneCase", "setCatchAppInfo", "phoneCaseIdentifier", "closePhone", "onBackendMessageHandled", "subId", "rentAccessoryUpdate", "rentAccessorySetPage", "rentAccessorySetFilter", "rentAccessorySetWarehouseCount", "rentAccessorySetLimits", "rentAccessoryGetUserPosition", "rentAccessoryGetSelectItem", "rentSetLimits", "initArizonaRentRealEstate", "rentUpdate", "openMessengerChat", "updateDialog", "newMessage", "callContactStatus", "removeMessageStatus", "notifyContactStatus", "clearMessagesStatus", "pinContactStatus", "blockContactStatus", "addContactStatus", "removeContactStatus", "sendMessageSuccess", "setMessengerToken", "contactSettingsUpdate", "showScreenByID", TtmlNode.ATTR_ID, "sendRequest", "position", "renderPage", "removePage", "Spawner", "Companion", "mobile"}, k = 1, mv = {2, 4, 0}, xi = 48)
 public final class MobilePhone extends SAMPUIElement implements MobileController {
+    public static final Companion Companion = new Companion(null);
+    private static final int SPOTIFY_INIT_MAX_ATTEMPTS = 3;
+    private static final long SPOTIFY_INIT_RETRY_MS = 1500;
+    private static final String SPOTIFY_TAG = "AZPotify";
     private final Activity activity;
     private final Animation animationClose;
     private final Animation animationOpen;
@@ -110,22 +127,25 @@ public final class MobilePhone extends SAMPUIElement implements MobileController
     private final CoroutineScope scope;
     private final IBackendNotifier sendFrontedMessage;
     private final SharedPreferences sharedPreferencesMessengerToken;
+    private final Lazy spotifyApi$delegate;
+    private List<Pair<String, String>> spotifyCategories;
+    private List<Integer> spotifyFavorites;
+    private Job spotifyInitJob;
+    private SpotifyPlaybackSnapshot spotifyPlaybackSnapshot;
+    private List<SpotifyRadioStation> spotifyRadioStations;
+    private long spotifySnapshotReceivedAt;
     private CountDownTimer timer;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void _init_$lambda$2(View view) {
+    static final void _init_$lambda$2(View view) {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void _init_$lambda$3(View view) {
+    static final void _init_$lambda$3(View view) {
     }
 
-    @Override // ru.mrlargha.feature.mobile.presentation.MobileController
+    @Override
     public void renderPage() {
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Type inference failed for: r0v37, types: [ru.mrlargha.arizonaui.mobile.presentation.MobilePhone$1] */
     public MobilePhone(Activity activity, int i) {
         super(activity, i);
         Intrinsics.checkNotNullParameter(activity, "activity");
@@ -133,6 +153,15 @@ public final class MobilePhone extends SAMPUIElement implements MobileController
         this.animationOpen = AnimationUtils.loadAnimation(activity, R.anim.slide_up_vertical_main);
         this.animationClose = AnimationUtils.loadAnimation(activity, R.anim.slide_down_vertical_main);
         this.scope = CoroutineScopeKt.CoroutineScope(Dispatchers.getMain());
+        this.spotifyFavorites = CollectionsKt.emptyList();
+        this.spotifyRadioStations = CollectionsKt.emptyList();
+        this.spotifyCategories = CollectionsKt.emptyList();
+        this.spotifyApi$delegate = LazyKt.lazy(new Function0() {
+            @Override
+            public final Object invoke() {
+                return MobilePhone.spotifyApi_delegate$lambda$0(MobilePhone.this);
+            }
+        });
         Intrinsics.checkNotNull(activity, "null cannot be cast to non-null type ru.mrlargha.commonui.core.IBackendNotifier");
         this.sendFrontedMessage = (IBackendNotifier) activity;
         this.phoneModel = "";
@@ -155,61 +184,111 @@ public final class MobilePhone extends SAMPUIElement implements MobileController
         HistoryManager.Companion.putPage(MobilePhonePage.MOBILE_PHONE_PAGE.getId(), this);
         HistoryManager.Companion.getOrCreatePage(MobilePhonePage.MAIN_PAGE.getId());
         bind.phoneTopBarTime.setText(new SimpleDateFormat("HH:mm", Locale.getDefault()).format(new Date()));
-        CountDownTimer start = new CountDownTimer(86400000L, 60000L) { // from class: ru.mrlargha.arizonaui.mobile.presentation.MobilePhone.1
-            @Override // android.os.CountDownTimer
+        CountDownTimer start = new CountDownTimer(86400000L, 60000L) {
+            @Override
             public void onTick(long j) {
                 this.mobilePhoneBinding.phoneTopBarTime.setText(new SimpleDateFormat("HH:mm", Locale.getDefault()).format(new Date()));
             }
 
-            @Override // android.os.CountDownTimer
+            @Override
             public void onFinish() {
                 cancel();
             }
         }.start();
         Intrinsics.checkNotNullExpressionValue(start, "start(...)");
         this.timer = start;
-        bind.mpActionBackButton.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.arizonaui.mobile.presentation.MobilePhone$$ExternalSyntheticLambda0
-            @Override // android.view.View.OnClickListener
+        bind.mpActionBackButton.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 MobilePhone._init_$lambda$0(view);
             }
         });
-        bind.mpActionCloseButton.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.arizonaui.mobile.presentation.MobilePhone$$ExternalSyntheticLambda1
-            @Override // android.view.View.OnClickListener
+        bind.mpActionCloseButton.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 MobilePhone._init_$lambda$1(MobilePhone.this, view);
             }
         });
-        bind.phoneCaseContainer.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.arizonaui.mobile.presentation.MobilePhone$$ExternalSyntheticLambda2
-            @Override // android.view.View.OnClickListener
+        bind.phoneCaseContainer.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 MobilePhone._init_$lambda$2(view);
             }
         });
-        bind.phoneBackground.setOnClickListener(new View.OnClickListener() { // from class: ru.mrlargha.arizonaui.mobile.presentation.MobilePhone$$ExternalSyntheticLambda3
-            @Override // android.view.View.OnClickListener
+        bind.phoneBackground.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 MobilePhone._init_$lambda$3(view);
             }
         });
     }
 
-    @Override // ru.mrlargha.commonui.core.SAMPUIElement
-    public synchronized void setVisibility(boolean z) {
-        Job launch$default;
-        this.phoneIsOpen = z;
-        Job job = this.job;
-        if (job != null) {
-            Job.cancel$default(job, (CancellationException) null, 1, (Object) null);
-        }
-        this.job = null;
-        if (!this.phoneIsOpen) {
-            launch$default = BuildersKt__Builders_commonKt.launch$default(this.scope, null, null, new MobilePhone$setVisibility$1(this, z, null), 3, null);
-            this.job = launch$default;
-        } else {
-            super.setVisibility(z);
-            this.mobilePhone.startAnimation(this.animationOpen);
-        }
+    private final SpotifyApi getSpotifyApi() {
+        return (SpotifyApi) this.spotifyApi$delegate.getValue();
+    }
+
+    static final SpotifyApi spotifyApi_delegate$lambda$0(MobilePhone mobilePhone) {
+        return (SpotifyApi) ArizonaRetrofit.create$default(new ArizonaRetrofit(mobilePhone.activity, UIElementID.ARIZONA_MOBILE_PHONE.getId()), SpotifyApi.class, false, null, null, 14, null);
+    }
+
+    @Override
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
+    */
+    public synchronized void setVisibility(boolean r11) {
+        /*
+            r10 = this;
+            monitor-enter(r10)
+            r0 = 1
+            if (r11 == 0) goto Ld
+            boolean r1 = r10.phoneIsOpen     // Catch: java.lang.Throwable -> La
+            if (r1 != 0) goto Ld
+            r1 = r0
+            goto Le
+        La:
+            r0 = move-exception
+            r11 = r0
+            goto L44
+        Ld:
+            r1 = 0
+        Le:
+            r10.phoneIsOpen = r11     // Catch: java.lang.Throwable -> La
+            kotlinx.coroutines.Job r2 = r10.job     // Catch: java.lang.Throwable -> La
+            r3 = 0
+            if (r2 == 0) goto L18
+            kotlinx.coroutines.Job.DefaultImpls.cancel$default(r2, r3, r0, r3)     // Catch: java.lang.Throwable -> La
+        L18:
+            r10.job = r3     // Catch: java.lang.Throwable -> La
+            boolean r0 = r10.phoneIsOpen     // Catch: java.lang.Throwable -> La
+            if (r0 != 0) goto L33
+            kotlinx.coroutines.CoroutineScope r4 = r10.scope     // Catch: java.lang.Throwable -> La
+            ru.mrlargha.arizonaui.mobile.presentation.MobilePhone$setVisibility$1 r0 = new ru.mrlargha.arizonaui.mobile.presentation.MobilePhone$setVisibility$1     // Catch: java.lang.Throwable -> La
+            r0.<init>(r10, r11, r3)     // Catch: java.lang.Throwable -> La
+            r7 = r0
+            kotlin.jvm.functions.Function2 r7 = (kotlin.jvm.functions.Function2) r7     // Catch: java.lang.Throwable -> La
+            r8 = 3
+            r9 = 0
+            r5 = 0
+            r6 = 0
+            kotlinx.coroutines.Job r11 = kotlinx.coroutines.BuildersKt.launch$default(r4, r5, r6, r7, r8, r9)     // Catch: java.lang.Throwable -> La
+            r10.job = r11     // Catch: java.lang.Throwable -> La
+            goto L42
+        L33:
+            super.setVisibility(r11)     // Catch: java.lang.Throwable -> La
+            androidx.constraintlayout.widget.ConstraintLayout r11 = r10.mobilePhone     // Catch: java.lang.Throwable -> La
+            android.view.animation.Animation r0 = r10.animationOpen     // Catch: java.lang.Throwable -> La
+            r11.startAnimation(r0)     // Catch: java.lang.Throwable -> La
+            if (r1 == 0) goto L42
+            r10.loadSpotifyCategories()     // Catch: java.lang.Throwable -> La
+        L42:
+            monitor-exit(r10)
+            return
+        L44:
+            monitor-exit(r10)     // Catch: java.lang.Throwable -> La
+            throw r11
+        */
+        throw new UnsupportedOperationException("Method not decompiled: ru.mrlargha.arizonaui.mobile.presentation.MobilePhone.setVisibility(boolean):void");
     }
 
     private final void renderTaxiSearch() {
@@ -496,59 +575,123 @@ public final class MobilePhone extends SAMPUIElement implements MobileController
         return this.availableCars;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Code restructure failed: missing block: B:17:0x006f, code lost:
-        if (r3.intValue() == ru.mrlargha.feature.mobile.domain.enums.MobilePhonePage.MESSENGER_CHAT.getId()) goto L30;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:22:0x00a7, code lost:
-        if (r3.intValue() == ru.mrlargha.feature.mobile.domain.enums.MobilePhonePage.DRIVER_ORDERS.getId()) goto L29;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final void _init_$lambda$0(View view) {
-        Integer history = HistoryManager.Companion.getHistory();
-        Log.e("phone", String.valueOf(history));
-        if (history != null) {
-            if (history.intValue() != MobilePhonePage.CALL_TALK_PAGE.getId()) {
-                if (history.intValue() != MobilePhonePage.CALL_RECEIVE_PAGE.getId()) {
-                    if (history.intValue() == MobilePhonePage.MAIN_PAGE.getId()) {
-                        return;
-                    }
-                    if (history.intValue() == MobilePhonePage.CALL_TYPE_PAGE.getId()) {
-                        HistoryManager.Companion.clearAllHistory();
-                        HistoryManager.Companion.removeViewsPage(MobilePhonePage.CALL_TYPE_PAGE.getId());
-                        HistoryManager.Companion.getOrCreatePage(0);
-                    }
-                    if (history.intValue() != MobilePhonePage.MESSENGER_APP.getId()) {
-                    }
-                    HistoryManager.Companion.clearAllHistory();
-                    HistoryManager.Companion.removeViewsPage(MobilePhonePage.MESSENGER_APP.getId());
-                    HistoryManager.Companion.removeViewsPage(MobilePhonePage.MESSENGER_CHAT.getId());
-                    HistoryManager.Companion.getOrCreatePage(0);
-                    if (history.intValue() != MobilePhonePage.DRIVER_ORDER.getId()) {
-                    }
-                    HistoryManager.Companion.clearAllHistory();
-                    HistoryManager.Companion.removeViewsPage(MobilePhonePage.DRIVER_ORDER.getId());
-                    HistoryManager.Companion.removeViewsPage(MobilePhonePage.DRIVER_ORDERS.getId());
-                    HistoryManager.Companion.getOrCreatePage(0);
-                    if (history.intValue() != MobilePhonePage.ARIZONA_RENT_ADD.getId()) {
-                        if (history.intValue() != MobilePhonePage.ARIZONA_RENT.getId()) {
-                            HistoryManager.Companion.previousPage();
-                            return;
-                        }
-                    }
-                    HistoryManager.Companion.clearAllHistory();
-                    HistoryManager.Companion.removeViewsPage(MobilePhonePage.ARIZONA_RENT_ADD.getId());
-                    HistoryManager.Companion.removeViewsPage(MobilePhonePage.ARIZONA_RENT.getId());
-                    HistoryManager.Companion.getOrCreatePage(0);
-                }
-            }
-        }
+    static final void _init_$lambda$0(android.view.View r3) {
+        /*
+            ru.mrlargha.feature.mobile.presentation.HistoryManager$Companion r3 = ru.mrlargha.feature.mobile.presentation.HistoryManager.Companion
+            java.lang.Integer r3 = r3.getHistory()
+            java.lang.String r0 = "phone"
+            java.lang.String r1 = java.lang.String.valueOf(r3)
+            android.util.Log.e(r0, r1)
+            if (r3 == 0) goto L108
+            ru.mrlargha.feature.mobile.domain.enums.MobilePhonePage r0 = ru.mrlargha.feature.mobile.domain.enums.MobilePhonePage.CALL_TALK_PAGE
+            int r0 = r0.getId()
+            int r1 = r3.intValue()
+            if (r1 == r0) goto L108
+            ru.mrlargha.feature.mobile.domain.enums.MobilePhonePage r0 = ru.mrlargha.feature.mobile.domain.enums.MobilePhonePage.CALL_RECEIVE_PAGE
+            int r0 = r0.getId()
+            int r1 = r3.intValue()
+            if (r1 == r0) goto L108
+            ru.mrlargha.feature.mobile.domain.enums.MobilePhonePage r0 = ru.mrlargha.feature.mobile.domain.enums.MobilePhonePage.MAIN_PAGE
+            int r0 = r0.getId()
+            int r1 = r3.intValue()
+            if (r1 != r0) goto L37
+            goto L108
+        L37:
+            ru.mrlargha.feature.mobile.domain.enums.MobilePhonePage r0 = ru.mrlargha.feature.mobile.domain.enums.MobilePhonePage.CALL_TYPE_PAGE
+            int r0 = r0.getId()
+            int r1 = r3.intValue()
+            r2 = 0
+            if (r1 != r0) goto L59
+            ru.mrlargha.feature.mobile.presentation.HistoryManager$Companion r0 = ru.mrlargha.feature.mobile.presentation.HistoryManager.Companion
+            r0.clearAllHistory()
+            ru.mrlargha.feature.mobile.presentation.HistoryManager$Companion r0 = ru.mrlargha.feature.mobile.presentation.HistoryManager.Companion
+            ru.mrlargha.feature.mobile.domain.enums.MobilePhonePage r1 = ru.mrlargha.feature.mobile.domain.enums.MobilePhonePage.CALL_TYPE_PAGE
+            int r1 = r1.getId()
+            r0.removeViewsPage(r1)
+            ru.mrlargha.feature.mobile.presentation.HistoryManager$Companion r0 = ru.mrlargha.feature.mobile.presentation.HistoryManager.Companion
+            r0.getOrCreatePage(r2)
+        L59:
+            ru.mrlargha.feature.mobile.domain.enums.MobilePhonePage r0 = ru.mrlargha.feature.mobile.domain.enums.MobilePhonePage.MESSENGER_APP
+            int r0 = r0.getId()
+            int r1 = r3.intValue()
+            if (r1 == r0) goto L71
+            ru.mrlargha.feature.mobile.domain.enums.MobilePhonePage r0 = ru.mrlargha.feature.mobile.domain.enums.MobilePhonePage.MESSENGER_CHAT
+            int r0 = r0.getId()
+            int r1 = r3.intValue()
+            if (r1 != r0) goto L91
+        L71:
+            ru.mrlargha.feature.mobile.presentation.HistoryManager$Companion r0 = ru.mrlargha.feature.mobile.presentation.HistoryManager.Companion
+            r0.clearAllHistory()
+            ru.mrlargha.feature.mobile.presentation.HistoryManager$Companion r0 = ru.mrlargha.feature.mobile.presentation.HistoryManager.Companion
+            ru.mrlargha.feature.mobile.domain.enums.MobilePhonePage r1 = ru.mrlargha.feature.mobile.domain.enums.MobilePhonePage.MESSENGER_APP
+            int r1 = r1.getId()
+            r0.removeViewsPage(r1)
+            ru.mrlargha.feature.mobile.presentation.HistoryManager$Companion r0 = ru.mrlargha.feature.mobile.presentation.HistoryManager.Companion
+            ru.mrlargha.feature.mobile.domain.enums.MobilePhonePage r1 = ru.mrlargha.feature.mobile.domain.enums.MobilePhonePage.MESSENGER_CHAT
+            int r1 = r1.getId()
+            r0.removeViewsPage(r1)
+            ru.mrlargha.feature.mobile.presentation.HistoryManager$Companion r0 = ru.mrlargha.feature.mobile.presentation.HistoryManager.Companion
+            r0.getOrCreatePage(r2)
+        L91:
+            ru.mrlargha.feature.mobile.domain.enums.MobilePhonePage r0 = ru.mrlargha.feature.mobile.domain.enums.MobilePhonePage.DRIVER_ORDER
+            int r0 = r0.getId()
+            int r1 = r3.intValue()
+            if (r1 == r0) goto La9
+            ru.mrlargha.feature.mobile.domain.enums.MobilePhonePage r0 = ru.mrlargha.feature.mobile.domain.enums.MobilePhonePage.DRIVER_ORDERS
+            int r0 = r0.getId()
+            int r1 = r3.intValue()
+            if (r1 != r0) goto Lc9
+        La9:
+            ru.mrlargha.feature.mobile.presentation.HistoryManager$Companion r0 = ru.mrlargha.feature.mobile.presentation.HistoryManager.Companion
+            r0.clearAllHistory()
+            ru.mrlargha.feature.mobile.presentation.HistoryManager$Companion r0 = ru.mrlargha.feature.mobile.presentation.HistoryManager.Companion
+            ru.mrlargha.feature.mobile.domain.enums.MobilePhonePage r1 = ru.mrlargha.feature.mobile.domain.enums.MobilePhonePage.DRIVER_ORDER
+            int r1 = r1.getId()
+            r0.removeViewsPage(r1)
+            ru.mrlargha.feature.mobile.presentation.HistoryManager$Companion r0 = ru.mrlargha.feature.mobile.presentation.HistoryManager.Companion
+            ru.mrlargha.feature.mobile.domain.enums.MobilePhonePage r1 = ru.mrlargha.feature.mobile.domain.enums.MobilePhonePage.DRIVER_ORDERS
+            int r1 = r1.getId()
+            r0.removeViewsPage(r1)
+            ru.mrlargha.feature.mobile.presentation.HistoryManager$Companion r0 = ru.mrlargha.feature.mobile.presentation.HistoryManager.Companion
+            r0.getOrCreatePage(r2)
+        Lc9:
+            ru.mrlargha.feature.mobile.domain.enums.MobilePhonePage r0 = ru.mrlargha.feature.mobile.domain.enums.MobilePhonePage.ARIZONA_RENT_ADD
+            int r0 = r0.getId()
+            int r1 = r3.intValue()
+            if (r1 == r0) goto Le8
+            ru.mrlargha.feature.mobile.domain.enums.MobilePhonePage r0 = ru.mrlargha.feature.mobile.domain.enums.MobilePhonePage.ARIZONA_RENT
+            int r0 = r0.getId()
+            int r3 = r3.intValue()
+            if (r3 != r0) goto Le2
+            goto Le8
+        Le2:
+            ru.mrlargha.feature.mobile.presentation.HistoryManager$Companion r3 = ru.mrlargha.feature.mobile.presentation.HistoryManager.Companion
+            r3.previousPage()
+            return
+        Le8:
+            ru.mrlargha.feature.mobile.presentation.HistoryManager$Companion r3 = ru.mrlargha.feature.mobile.presentation.HistoryManager.Companion
+            r3.clearAllHistory()
+            ru.mrlargha.feature.mobile.presentation.HistoryManager$Companion r3 = ru.mrlargha.feature.mobile.presentation.HistoryManager.Companion
+            ru.mrlargha.feature.mobile.domain.enums.MobilePhonePage r0 = ru.mrlargha.feature.mobile.domain.enums.MobilePhonePage.ARIZONA_RENT_ADD
+            int r0 = r0.getId()
+            r3.removeViewsPage(r0)
+            ru.mrlargha.feature.mobile.presentation.HistoryManager$Companion r3 = ru.mrlargha.feature.mobile.presentation.HistoryManager.Companion
+            ru.mrlargha.feature.mobile.domain.enums.MobilePhonePage r0 = ru.mrlargha.feature.mobile.domain.enums.MobilePhonePage.ARIZONA_RENT
+            int r0 = r0.getId()
+            r3.removeViewsPage(r0)
+            ru.mrlargha.feature.mobile.presentation.HistoryManager$Companion r3 = ru.mrlargha.feature.mobile.presentation.HistoryManager.Companion
+            r3.getOrCreatePage(r2)
+        L108:
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: ru.mrlargha.arizonaui.mobile.presentation.MobilePhone._init_$lambda$0(android.view.View):void");
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void _init_$lambda$1(MobilePhone mobilePhone, View view) {
+    static final void _init_$lambda$1(MobilePhone mobilePhone, View view) {
         HistoryManager.Companion.clearAllHistory();
         HistoryManager.Companion.removeViewsPage(MobilePhonePage.MESSENGER_APP.getId());
         HistoryManager.Companion.removeViewsPage(MobilePhonePage.MESSENGER_CHAT.getId());
@@ -740,62 +883,62 @@ public final class MobilePhone extends SAMPUIElement implements MobileController
         }
     }
 
-    private final void playTrackFromServer(String str) {
-        List split$default = StringsKt.split$default((CharSequence) str, new String[]{StringUtils.COMMA}, false, 0, 6, (Object) null);
-        MobileController orCreatePage = HistoryManager.Companion.getOrCreatePage(MobilePhonePage.SPOTIFY_PAGE.getId());
-        Intrinsics.checkNotNull(orCreatePage, "null cannot be cast to non-null type ru.mrlargha.feature.mobile.presentation.page.spotify.SpotifyPage");
-        SpotifyPage spotifyPage = (SpotifyPage) orCreatePage;
-        if (split$default.size() == 2) {
-            spotifyPage.addPlayedTrack(Integer.parseInt((String) split$default.get(0)), Integer.parseInt((String) split$default.get(1)));
-        } else {
-            Log.d("MobilePhone", "error from server, id, trackStart(second) is absent");
+    private final void setSpotifyPlaybackState(String str) {
+        String str2;
+        try {
+            SpotifyPlaybackSnapshot fromJson = SpotifyPlaybackSnapshot.Companion.fromJson(new JSONObject(str));
+            SpotifyPlaybackSnapshot spotifyPlaybackSnapshot = this.spotifyPlaybackSnapshot;
+            if (spotifyPlaybackSnapshot == null) {
+                str2 = "first snapshot";
+            } else if (fromJson.getSession() != spotifyPlaybackSnapshot.getSession()) {
+                str2 = "new session (was " + spotifyPlaybackSnapshot.getSession() + ")";
+            } else {
+                str2 = fromJson.getSeq() < spotifyPlaybackSnapshot.getSeq() ? null : "newer seq";
+            }
+            if (str2 == null) {
+                Log.d(SPOTIFY_TAG, "snapshot " + fromJson + " -> rejected: stale seq " + fromJson.getSeq() + " < " + (spotifyPlaybackSnapshot != null ? Integer.valueOf(spotifyPlaybackSnapshot.getSeq()) : null));
+                return;
+            }
+            Log.d(SPOTIFY_TAG, "snapshot " + fromJson + " -> accepted: " + str2);
+            this.spotifyPlaybackSnapshot = fromJson;
+            this.spotifySnapshotReceivedAt = SystemClock.elapsedRealtime();
+            MobileController pageIfExist = HistoryManager.Companion.getPageIfExist(MobilePhonePage.SPOTIFY_PAGE.getId());
+            SpotifyPage spotifyPage = pageIfExist instanceof SpotifyPage ? (SpotifyPage) pageIfExist : null;
+            if (spotifyPage != null) {
+                spotifyPage.applyPlaybackState(fromJson);
+            }
+        } catch (Exception e) {
+            Log.w(SPOTIFY_TAG, "Invalid AZpotify snapshot: " + str, e);
         }
     }
 
-    private final void initFavourite(String str) {
+    private final void initFavorite(String str) {
         ArrayList emptyList;
         List split$default;
+        cancelSpotifySnapshotRequest();
         try {
-            MobileController orCreatePage = HistoryManager.Companion.getOrCreatePage(MobilePhonePage.SPOTIFY_PAGE.getId());
-            Intrinsics.checkNotNull(orCreatePage, "null cannot be cast to non-null type ru.mrlargha.feature.mobile.presentation.page.spotify.SpotifyPage");
-            SpotifyPage spotifyPage = (SpotifyPage) orCreatePage;
             String removeSurrounding = StringsKt.removeSurrounding(str, (CharSequence) "[", (CharSequence) "]");
             if (removeSurrounding.length() <= 0) {
                 removeSurrounding = null;
             }
-            if (removeSurrounding != null && (split$default = StringsKt.split$default((CharSequence) removeSurrounding, new String[]{StringUtils.COMMA}, false, 0, 6, (Object) null)) != null) {
+            if (removeSurrounding == null || (split$default = StringsKt.split$default((CharSequence) removeSurrounding, new String[]{StringUtils.COMMA}, false, 0, 6, (Object) null)) == null) {
+                emptyList = CollectionsKt.emptyList();
+            } else {
                 List<String> list = split$default;
                 ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(list, 10));
                 for (String str2 : list) {
-                    arrayList.add(Integer.valueOf(Integer.parseInt(str2)));
+                    arrayList.add(Integer.valueOf(Integer.parseInt(StringsKt.trim((CharSequence) str2).toString())));
                 }
                 emptyList = arrayList;
-            } else {
-                emptyList = CollectionsKt.emptyList();
             }
-            spotifyPage.initFavourite(emptyList);
+            this.spotifyFavorites = emptyList;
+            MobileController pageIfExist = HistoryManager.Companion.getPageIfExist(MobilePhonePage.SPOTIFY_PAGE.getId());
+            SpotifyPage spotifyPage = pageIfExist instanceof SpotifyPage ? (SpotifyPage) pageIfExist : null;
+            if (spotifyPage != null) {
+                spotifyPage.initFavorite(this.spotifyFavorites);
+            }
         } catch (RuntimeException unused) {
-            Log.d("MobilePhone", "error from server, init favourite (not int array)");
-        }
-    }
-
-    private final void addToFavourite(String str) {
-        try {
-            MobileController orCreatePage = HistoryManager.Companion.getOrCreatePage(MobilePhonePage.SPOTIFY_PAGE.getId());
-            Intrinsics.checkNotNull(orCreatePage, "null cannot be cast to non-null type ru.mrlargha.feature.mobile.presentation.page.spotify.SpotifyPage");
-            ((SpotifyPage) orCreatePage).addToFavourite(Integer.parseInt(str));
-        } catch (RuntimeException unused) {
-            Log.d("MobilePhone", "error from server, favourite (not int)");
-        }
-    }
-
-    private final void removeFromFavourite(String str) {
-        try {
-            MobileController orCreatePage = HistoryManager.Companion.getOrCreatePage(MobilePhonePage.SPOTIFY_PAGE.getId());
-            Intrinsics.checkNotNull(orCreatePage, "null cannot be cast to non-null type ru.mrlargha.feature.mobile.presentation.page.spotify.SpotifyPage");
-            ((SpotifyPage) orCreatePage).removeFromFavourite(Integer.parseInt(str));
-        } catch (RuntimeException unused) {
-            Log.d("MobilePhone", "error from server, favourite (not int)");
+            Log.d("MobilePhone", "error from server, init favorite (not int array)");
         }
     }
 
@@ -807,15 +950,100 @@ public final class MobilePhone extends SAMPUIElement implements MobileController
         HistoryManager.Companion.getOrCreatePage(MobilePhonePage.SPOTIFY_PAGE.getId()).renderPage();
     }
 
-    private final void changeArtistNameRadio(String str) {
+    private final void setSpotifyRadioStations(String str) {
         try {
-            List<ChangeArtistNameRadioRequest> listModel = MapperKt.toListModel(str, ChangeArtistNameRadioRequest.class);
-            MobileController orCreatePage = HistoryManager.Companion.getOrCreatePage(MobilePhonePage.SPOTIFY_PAGE.getId());
-            Intrinsics.checkNotNull(orCreatePage, "null cannot be cast to non-null type ru.mrlargha.feature.mobile.presentation.page.spotify.SpotifyPage");
-            ((SpotifyPage) orCreatePage).changeArtistNameRadio(listModel);
-        } catch (Exception unused) {
-            System.out.println((Object) "Не удалось распарсить информацию о ChangeArtistNameRadioRequest");
+            JSONArray jSONArray = new JSONArray(str);
+            IntRange until = RangesKt.until(0, jSONArray.length());
+            ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(until, 10));
+            Iterator<Integer> it = until.iterator();
+            while (it.hasNext()) {
+                JSONObject jSONObject = jSONArray.getJSONObject(((IntIterator) it).nextInt());
+                int optInt = jSONObject.optInt(TtmlNode.ATTR_ID);
+                String optString = jSONObject.optString("title");
+                Intrinsics.checkNotNullExpressionValue(optString, "optString(...)");
+                arrayList.add(new SpotifyRadioStation(optInt, optString, jSONObject.optBoolean("online")));
+            }
+            this.spotifyRadioStations = arrayList;
+            MobileController pageIfExist = HistoryManager.Companion.getPageIfExist(MobilePhonePage.SPOTIFY_PAGE.getId());
+            SpotifyPage spotifyPage = pageIfExist instanceof SpotifyPage ? (SpotifyPage) pageIfExist : null;
+            if (spotifyPage != null) {
+                spotifyPage.setRadioStations(this.spotifyRadioStations);
+            }
+        } catch (Exception e) {
+            Log.w(SPOTIFY_TAG, "Invalid AZpotify radio stations: " + str, e);
         }
+    }
+
+    private final void loadSpotifyCategories() {
+        SpotifyApi spotifyApi = getSpotifyApi();
+        SpotifyPlaybackSnapshot spotifyPlaybackSnapshot = this.spotifyPlaybackSnapshot;
+        spotifyApi.getCatalog(spotifyPlaybackSnapshot != null ? spotifyPlaybackSnapshot.getCatalog() : 0L).enqueue(new Callback<SpotifyCatalog>() {
+            @Override
+            public void onResponse(Call<SpotifyCatalog> call, Response<SpotifyCatalog> response) {
+                List<SpotifyCategory> categories;
+                List<Pair<String, String>> list;
+                Intrinsics.checkNotNullParameter(call, "call");
+                Intrinsics.checkNotNullParameter(response, "response");
+                SpotifyCatalog body = response.body();
+                if (body == null || (categories = body.getCategories()) == null) {
+                    return;
+                }
+                MobilePhone mobilePhone = MobilePhone.this;
+                List<SpotifyCategory> list2 = categories;
+                ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(list2, 10));
+                for (SpotifyCategory spotifyCategory : list2) {
+                    arrayList.add(new Pair(spotifyCategory.getKey(), spotifyCategory.getTitle()));
+                }
+                mobilePhone.spotifyCategories = arrayList;
+                MobileController pageIfExist = HistoryManager.Companion.getPageIfExist(MobilePhonePage.SPOTIFY_PAGE.getId());
+                SpotifyPage spotifyPage = pageIfExist instanceof SpotifyPage ? (SpotifyPage) pageIfExist : null;
+                if (spotifyPage != null) {
+                    list = MobilePhone.this.spotifyCategories;
+                    spotifyPage.setGenres(list);
+                }
+            }
+
+            @Override
+            public void onFailure(Call<SpotifyCatalog> call, Throwable t) {
+                Intrinsics.checkNotNullParameter(call, "call");
+                Intrinsics.checkNotNullParameter(t, "t");
+                Log.w("AZPotify", "Failed to load AZPotify categories", t);
+            }
+        });
+    }
+
+    public final void initSpotifyPage(SpotifyPage page) {
+        Intrinsics.checkNotNullParameter(page, "page");
+        page.setGenres(this.spotifyCategories);
+        page.initFavorite(this.spotifyFavorites);
+        page.setRadioStations(this.spotifyRadioStations);
+        SpotifyPlaybackSnapshot spotifyPlaybackSnapshot = this.spotifyPlaybackSnapshot;
+        if (spotifyPlaybackSnapshot != null) {
+            page.applyPlaybackState(spotifyPlaybackSnapshot.advancedBy(SystemClock.elapsedRealtime() - this.spotifySnapshotReceivedAt));
+        }
+        requestSpotifySnapshot();
+    }
+
+    private final void requestSpotifySnapshot() {
+        Job launch$default;
+        Job job = this.spotifyInitJob;
+        if (job != null) {
+            Job.cancel$default(job, (CancellationException) null, 1, (Object) null);
+        }
+        launch$default = BuildersKt__Builders_commonKt.launch$default(this.scope, null, null, new MobilePhone$requestSpotifySnapshot$1(this, null), 3, null);
+        this.spotifyInitJob = launch$default;
+    }
+
+    public final void cancelSpotifySnapshotRequest() {
+        Job job = this.spotifyInitJob;
+        if (job != null) {
+            Job.cancel$default(job, (CancellationException) null, 1, (Object) null);
+        }
+        this.spotifyInitJob = null;
+    }
+
+    public final boolean isIphoneCase() {
+        return Intrinsics.areEqual(this.phoneModel, "iphone");
     }
 
     private final void setCatchAppInfo(String str) {
@@ -861,7 +1089,7 @@ public final class MobilePhone extends SAMPUIElement implements MobileController
         this.timer.cancel();
     }
 
-    @Override // ru.mrlargha.commonui.core.SAMPUIElement
+    @Override
     public void onBackendMessageHandled(String data, int i) {
         Intrinsics.checkNotNullParameter(data, "data");
         if (i == 0) {
@@ -909,17 +1137,9 @@ public final class MobilePhone extends SAMPUIElement implements MobileController
         } else if (i == 24) {
             closeDriverMenu();
         } else if (i == 25) {
-            initFavourite(data);
-        } else if (i == 26) {
-            addToFavourite(data);
-        } else if (i == 27) {
-            removeFromFavourite(data);
-        } else if (i == 28) {
-            playTrackFromServer(data);
+            initFavorite(data);
         } else if (i == 30) {
             openSpotify();
-        } else if (i == 31) {
-            changeArtistNameRadio(data);
         } else if (i == 32) {
             setCatchAppInfo(data);
         } else if (i == 33) {
@@ -974,6 +1194,10 @@ public final class MobilePhone extends SAMPUIElement implements MobileController
             rentAccessorySetPage(data);
         } else if (i == MobilePhoneGetSubIds.RENT_ACCESSORY_UPDATE_API.getSubId()) {
             rentAccessoryUpdate(data);
+        } else if (i == 61) {
+            setSpotifyPlaybackState(data);
+        } else if (i == 62) {
+            setSpotifyRadioStations(data);
         }
     }
 
@@ -1050,8 +1274,8 @@ public final class MobilePhone extends SAMPUIElement implements MobileController
         }
         UserNumber userNumber = (UserNumber) MapperKt.toModel(str, UserNumber.class);
         String string = this.sharedPreferencesMessengerToken.getString("token", "");
-        MessengerRetrofitClient.INSTANCE.getApi().getContactInfo(string != null ? string : "", userNumber.getId(), userNumber.getTel()).enqueue(new Callback<ContactApiResponse>() { // from class: ru.mrlargha.arizonaui.mobile.presentation.MobilePhone$openMessengerChat$1
-            @Override // retrofit2.Callback
+        MessengerRetrofitClient.INSTANCE.getApi().getContactInfo(string != null ? string : "", userNumber.getId(), userNumber.getTel()).enqueue(new Callback<ContactApiResponse>() {
+            @Override
             public void onResponse(Call<ContactApiResponse> call, Response<ContactApiResponse> response) {
                 ContactApiResponse body;
                 Intrinsics.checkNotNullParameter(call, "call");
@@ -1069,7 +1293,7 @@ public final class MobilePhone extends SAMPUIElement implements MobileController
                 }
             }
 
-            @Override // retrofit2.Callback
+            @Override
             public void onFailure(Call<ContactApiResponse> p0, Throwable p1) {
                 Intrinsics.checkNotNullParameter(p0, "p0");
                 Intrinsics.checkNotNullParameter(p1, "p1");
@@ -1422,26 +1646,34 @@ public final class MobilePhone extends SAMPUIElement implements MobileController
         this.sendFrontedMessage.clickedWrapper(UIElementID.ARIZONA_MOBILE_PHONE.getId(), i, 0);
     }
 
-    /* compiled from: MobilePhone.kt */
     @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\"\n\u0002\u0018\u0002\n\u0002\b\u0003\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0018\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\tH\u0016R\u001a\u0010\n\u001a\b\u0012\u0004\u0012\u00020\f0\u000bX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000e¨\u0006\u000f"}, d2 = {"Lru/mrlargha/arizonaui/mobile/presentation/MobilePhone$Spawner;", "Lru/mrlargha/commonui/core/UIElementAbstractSpawner;", "<init>", "()V", "create", "Lru/mrlargha/commonui/core/SAMPUIElement;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "correctIds", "", "Lru/mrlargha/commonui/core/UIElementID;", "getCorrectIds", "()Ljava/util/Set;", "mobile"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class Spawner extends UIElementAbstractSpawner {
         private final Set<UIElementID> correctIds = SetsKt.setOf(UIElementID.ARIZONA_MOBILE_PHONE);
 
-        @Override // ru.mrlargha.commonui.core.UIElementAbstractSpawner
+        @Override
         public SAMPUIElement create(Activity targetActivity, int i) {
             Intrinsics.checkNotNullParameter(targetActivity, "targetActivity");
             return new MobilePhone(targetActivity, i);
         }
 
-        @Override // ru.mrlargha.commonui.core.UIElementAbstractSpawner
+        @Override
         public Set<UIElementID> getCorrectIds() {
             return this.correctIds;
         }
     }
 
-    @Override // ru.mrlargha.feature.mobile.presentation.MobileController
+    @Override
     public void removePage() {
         this.mobilePhone.removeAllViews();
+    }
+
+    @Metadata(d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\t\n\u0000\n\u0002\u0010\b\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082T¢\u0006\u0002\n\u0000¨\u0006\n"}, d2 = {"Lru/mrlargha/arizonaui/mobile/presentation/MobilePhone$Companion;", "", "<init>", "()V", "SPOTIFY_TAG", "", "SPOTIFY_INIT_RETRY_MS", "", "SPOTIFY_INIT_MAX_ATTEMPTS", "", "mobile"}, k = 1, mv = {2, 4, 0}, xi = 48)
+    public static final class Companion {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
+            this();
+        }
+
+        private Companion() {
+        }
     }
 }

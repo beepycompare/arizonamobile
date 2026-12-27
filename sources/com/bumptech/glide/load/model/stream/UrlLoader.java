@@ -7,11 +7,10 @@ import com.bumptech.glide.load.model.ModelLoaderFactory;
 import com.bumptech.glide.load.model.MultiModelLoaderFactory;
 import java.io.InputStream;
 import java.net.URL;
-/* loaded from: classes4.dex */
 public class UrlLoader implements ModelLoader<URL, InputStream> {
     private final ModelLoader<GlideUrl, InputStream> glideUrlLoader;
 
-    @Override // com.bumptech.glide.load.model.ModelLoader
+    @Override
     public boolean handles(URL url) {
         return true;
     }
@@ -20,18 +19,17 @@ public class UrlLoader implements ModelLoader<URL, InputStream> {
         this.glideUrlLoader = modelLoader;
     }
 
-    @Override // com.bumptech.glide.load.model.ModelLoader
+    @Override
     public ModelLoader.LoadData<InputStream> buildLoadData(URL url, int i, int i2, Options options) {
         return this.glideUrlLoader.buildLoadData(new GlideUrl(url), i, i2, options);
     }
 
-    /* loaded from: classes4.dex */
     public static class StreamFactory implements ModelLoaderFactory<URL, InputStream> {
-        @Override // com.bumptech.glide.load.model.ModelLoaderFactory
+        @Override
         public void teardown() {
         }
 
-        @Override // com.bumptech.glide.load.model.ModelLoaderFactory
+        @Override
         public ModelLoader<URL, InputStream> build(MultiModelLoaderFactory multiModelLoaderFactory) {
             return new UrlLoader(multiModelLoaderFactory.build(GlideUrl.class, InputStream.class));
         }

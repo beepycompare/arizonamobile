@@ -6,11 +6,8 @@ import com.miami.game.core.firebase.notification.NotificationStatsStore;
 import io.appmetrica.analytics.coreutils.internal.collection.CollectionUtils;
 import java.util.List;
 import java.util.Locale;
-/* loaded from: classes5.dex */
 public abstract class K5 {
-
-    /* renamed from: a  reason: collision with root package name */
-    public static final List f629a = CollectionUtils.createSortedListWithoutRepetitions(TtmlNode.ATTR_ID, ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "report_request_parameters", "session_description");
+    public static final List f628a = CollectionUtils.createSortedListWithoutRepetitions(TtmlNode.ATTR_ID, ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "report_request_parameters", "session_description");
     public static final String b;
     public static final String c;
 

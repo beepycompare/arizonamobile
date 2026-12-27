@@ -33,13 +33,12 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.logging.Level;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class ServiceManager implements ServiceManagerBridge {
     private final ImmutableList<Service> services;
     private final ServiceManagerState state;
     private static final LazyLogger logger = new LazyLogger(ServiceManager.class);
-    private static final ListenerCallQueue.Event<Listener> HEALTHY_EVENT = new ListenerCallQueue.Event<Listener>() { // from class: com.google.common.util.concurrent.ServiceManager.1
-        @Override // com.google.common.util.concurrent.ListenerCallQueue.Event
+    private static final ListenerCallQueue.Event<Listener> HEALTHY_EVENT = new ListenerCallQueue.Event<Listener>() {
+        @Override
         public void call(Listener listener) {
             listener.healthy();
         }
@@ -48,8 +47,8 @@ public final class ServiceManager implements ServiceManagerBridge {
             return "healthy()";
         }
     };
-    private static final ListenerCallQueue.Event<Listener> STOPPED_EVENT = new ListenerCallQueue.Event<Listener>() { // from class: com.google.common.util.concurrent.ServiceManager.2
-        @Override // com.google.common.util.concurrent.ListenerCallQueue.Event
+    private static final ListenerCallQueue.Event<Listener> STOPPED_EVENT = new ListenerCallQueue.Event<Listener>() {
+        @Override
         public void call(Listener listener) {
             listener.stopped();
         }
@@ -59,7 +58,6 @@ public final class ServiceManager implements ServiceManagerBridge {
         }
     };
 
-    /* loaded from: classes4.dex */
     public static abstract class Listener {
         public void failure(Service service) {
         }
@@ -146,7 +144,7 @@ public final class ServiceManager implements ServiceManagerBridge {
         return true;
     }
 
-    @Override // com.google.common.util.concurrent.ServiceManagerBridge
+    @Override
     public ImmutableSetMultimap<Service.State, Service> servicesByState() {
         return this.state.servicesByState();
     }
@@ -159,9 +157,7 @@ public final class ServiceManager implements ServiceManagerBridge {
         return MoreObjects.toStringHelper((Class<?>) ServiceManager.class).add("services", Collections2.filter(this.services, Predicates.not(Predicates.instanceOf(NoOpService.class)))).toString();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class ServiceManagerState {
+    private static final class ServiceManagerState {
         final Monitor.Guard awaitHealthGuard;
         final ListenerCallQueue<Listener> listeners;
         final Monitor monitor = new Monitor();
@@ -173,25 +169,23 @@ public final class ServiceManager implements ServiceManagerBridge {
         final Monitor.Guard stoppedGuard;
         boolean transitioned;
 
-        /* loaded from: classes4.dex */
         final class AwaitHealthGuard extends Monitor.Guard {
             AwaitHealthGuard() {
                 super(ServiceManagerState.this.monitor);
             }
 
-            @Override // com.google.common.util.concurrent.Monitor.Guard
+            @Override
             public boolean isSatisfied() {
                 return ServiceManagerState.this.states.count(Service.State.RUNNING) == ServiceManagerState.this.numberOfServices || ServiceManagerState.this.states.contains(Service.State.STOPPING) || ServiceManagerState.this.states.contains(Service.State.TERMINATED) || ServiceManagerState.this.states.contains(Service.State.FAILED);
             }
         }
 
-        /* loaded from: classes4.dex */
         final class StoppedGuard extends Monitor.Guard {
             StoppedGuard() {
                 super(ServiceManagerState.this.monitor);
             }
 
-            @Override // com.google.common.util.concurrent.Monitor.Guard
+            @Override
             public boolean isSatisfied() {
                 return ServiceManagerState.this.states.count(Service.State.TERMINATED) + ServiceManagerState.this.states.count(Service.State.FAILED) == ServiceManagerState.this.numberOfServices;
             }
@@ -312,8 +306,8 @@ public final class ServiceManager implements ServiceManagerBridge {
                     }
                 }
                 this.monitor.leave();
-                Collections.sort(newArrayListWithCapacity, Ordering.natural().onResultOf(new Function<Map.Entry<Service, Long>, Long>() { // from class: com.google.common.util.concurrent.ServiceManager.ServiceManagerState.1
-                    @Override // com.google.common.base.Function
+                Collections.sort(newArrayListWithCapacity, Ordering.natural().onResultOf(new Function<Map.Entry<Service, Long>, Long>() {
+                    @Override
                     public Long apply(Map.Entry<Service, Long> input) {
                         return input.getValue();
                     }
@@ -369,14 +363,14 @@ public final class ServiceManager implements ServiceManagerBridge {
         }
 
         void enqueueFailedEvent(final Service service) {
-            this.listeners.enqueue(new ListenerCallQueue.Event<Listener>(this) { // from class: com.google.common.util.concurrent.ServiceManager.ServiceManagerState.2
-                final /* synthetic */ ServiceManagerState this$0;
+            this.listeners.enqueue(new ListenerCallQueue.Event<Listener>(this) {
+                final ServiceManagerState this$0;
 
                 {
                     this.this$0 = this;
                 }
 
-                @Override // com.google.common.util.concurrent.ListenerCallQueue.Event
+                @Override
                 public void call(Listener listener) {
                     listener.failure(service);
                 }
@@ -403,7 +397,6 @@ public final class ServiceManager implements ServiceManagerBridge {
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class ServiceListener extends Service.Listener {
         final Service service;
         final WeakReference<ServiceManagerState> state;
@@ -413,7 +406,7 @@ public final class ServiceManager implements ServiceManagerBridge {
             this.state = state;
         }
 
-        @Override // com.google.common.util.concurrent.Service.Listener
+        @Override
         public void starting() {
             ServiceManagerState serviceManagerState = this.state.get();
             if (serviceManagerState != null) {
@@ -425,7 +418,7 @@ public final class ServiceManager implements ServiceManagerBridge {
             }
         }
 
-        @Override // com.google.common.util.concurrent.Service.Listener
+        @Override
         public void running() {
             ServiceManagerState serviceManagerState = this.state.get();
             if (serviceManagerState != null) {
@@ -433,7 +426,7 @@ public final class ServiceManager implements ServiceManagerBridge {
             }
         }
 
-        @Override // com.google.common.util.concurrent.Service.Listener
+        @Override
         public void stopping(Service.State from) {
             ServiceManagerState serviceManagerState = this.state.get();
             if (serviceManagerState != null) {
@@ -441,7 +434,7 @@ public final class ServiceManager implements ServiceManagerBridge {
             }
         }
 
-        @Override // com.google.common.util.concurrent.Service.Listener
+        @Override
         public void terminated(Service.State from) {
             ServiceManagerState serviceManagerState = this.state.get();
             if (serviceManagerState != null) {
@@ -452,7 +445,7 @@ public final class ServiceManager implements ServiceManagerBridge {
             }
         }
 
-        @Override // com.google.common.util.concurrent.Service.Listener
+        @Override
         public void failed(Service.State from, Throwable failure) {
             ServiceManagerState serviceManagerState = this.state.get();
             if (serviceManagerState != null) {
@@ -464,32 +457,27 @@ public final class ServiceManager implements ServiceManagerBridge {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class NoOpService extends AbstractService {
+    private static final class NoOpService extends AbstractService {
         private NoOpService() {
         }
 
-        @Override // com.google.common.util.concurrent.AbstractService
+        @Override
         protected void doStart() {
             notifyStarted();
         }
 
-        @Override // com.google.common.util.concurrent.AbstractService
+        @Override
         protected void doStop() {
             notifyStopped();
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class EmptyServiceManagerWarning extends Throwable {
         private EmptyServiceManagerWarning() {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class FailedService extends Throwable {
+    private static final class FailedService extends Throwable {
         FailedService(Service service) {
             super(service.toString(), service.failureCause(), false, false);
         }

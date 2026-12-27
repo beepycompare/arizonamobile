@@ -4,7 +4,6 @@ import androidx.media3.common.util.Util;
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
-/* loaded from: classes3.dex */
 public final class PcmAudioUtil {
     public static ByteBuffer rampUpVolume(ByteBuffer byteBuffer, int i, int i2, int i3, int i4) {
         ByteBuffer order = ByteBuffer.allocateDirect(byteBuffer.remaining()).order(ByteOrder.nativeOrder());
@@ -27,7 +26,7 @@ public final class PcmAudioUtil {
         } else if (i != 3) {
             if (i == 4) {
                 float constrainValue = Util.constrainValue(byteBuffer.getFloat(), -1.0f, 1.0f);
-                return constrainValue < 0.0f ? (int) ((-constrainValue) * (-2.14748365E9f)) : (int) (constrainValue * 2.14748365E9f);
+                return constrainValue < 0.0f ? (int) ((-constrainValue) * (-2.1474836E9f)) : (int) (constrainValue * 2.1474836E9f);
             } else if (i == 21) {
                 return ((byteBuffer.get() & 255) << 24) | ((byteBuffer.get() & 255) << 8) | ((byteBuffer.get() & 255) << 16);
             } else if (i == 22) {
@@ -57,9 +56,9 @@ public final class PcmAudioUtil {
             byteBuffer.put((byte) (i >> 24));
         } else if (i2 == 4) {
             if (i < 0) {
-                byteBuffer.putFloat((-i) / (-2.14748365E9f));
+                byteBuffer.putFloat((-i) / (-2.1474836E9f));
             } else {
-                byteBuffer.putFloat(i / 2.14748365E9f);
+                byteBuffer.putFloat(i / 2.1474836E9f);
             }
         } else if (i2 == 21) {
             byteBuffer.put((byte) (i >> 8));

@@ -14,9 +14,7 @@ import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
-/* compiled from: AppBarDsl.kt */
 @Metadata(d1 = {"\u00006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0001\u0018\u00002\u00020\u0001BF\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0012\u0010\u0004\u001a\u000e\u0012\u0004\u0012\u00020\u0003\u0012\u0004\u0012\u00020\u00060\u0005\u0012\u0011\u0010\u0007\u001a\r\u0012\u0004\u0012\u00020\u00060\b¢\u0006\u0002\b\t\u0012\u0006\u0010\n\u001a\u00020\u0003\u0012\u0006\u0010\u000b\u001a\u00020\f¢\u0006\u0004\b\r\u0010\u000eJ\r\u0010\u0010\u001a\u00020\u0006H\u0017¢\u0006\u0002\u0010\u0011J\u0015\u0010\u0012\u001a\u00020\u00062\u0006\u0010\u0013\u001a\u00020\u0014H\u0017¢\u0006\u0002\u0010\u0015R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\u0004\u001a\u000e\u0012\u0004\u0012\u00020\u0003\u0012\u0004\u0012\u00020\u00060\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u001b\u0010\u0007\u001a\r\u0012\u0004\u0012\u00020\u00060\b¢\u0006\u0002\b\tX\u0082\u0004¢\u0006\u0004\n\u0002\u0010\u000fR\u000e\u0010\n\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\fX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0016"}, d2 = {"Landroidx/compose/material3/ToggleableAppBarItem;", "Landroidx/compose/material3/AppBarItem;", "checked", "", "onCheckedChange", "Lkotlin/Function1;", "", "icon", "Lkotlin/Function0;", "Landroidx/compose/runtime/Composable;", "enabled", Constants.ScionAnalytics.PARAM_LABEL, "", "<init>", "(ZLkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function2;ZLjava/lang/String;)V", "Lkotlin/jvm/functions/Function2;", "AppbarContent", "(Landroidx/compose/runtime/Composer;I)V", "MenuContent", RemoteConfigConstants.ResponseFieldKey.STATE, "Landroidx/compose/material3/AppBarMenuState;", "(Landroidx/compose/material3/AppBarMenuState;Landroidx/compose/runtime/Composer;I)V", "material3"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class ToggleableAppBarItem implements AppBarItem {
     public static final int $stable = 0;
     private final boolean checked;
@@ -25,19 +23,16 @@ public final class ToggleableAppBarItem implements AppBarItem {
     private final String label;
     private final Function1<Boolean, Unit> onCheckedChange;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit AppbarContent$lambda$0(ToggleableAppBarItem toggleableAppBarItem, int i, Composer composer, int i2) {
+    static final Unit AppbarContent$lambda$0(ToggleableAppBarItem toggleableAppBarItem, int i, Composer composer, int i2) {
         toggleableAppBarItem.AppbarContent(composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit MenuContent$lambda$3(ToggleableAppBarItem toggleableAppBarItem, AppBarMenuState appBarMenuState, int i, Composer composer, int i2) {
+    static final Unit MenuContent$lambda$3(ToggleableAppBarItem toggleableAppBarItem, AppBarMenuState appBarMenuState, int i, Composer composer, int i2) {
         toggleableAppBarItem.MenuContent(appBarMenuState, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public ToggleableAppBarItem(boolean z, Function1<? super Boolean, Unit> function1, Function2<? super Composer, ? super Integer, Unit> function2, boolean z2, String str) {
         this.checked = z;
         this.onCheckedChange = function1;
@@ -46,7 +41,7 @@ public final class ToggleableAppBarItem implements AppBarItem {
         this.label = str;
     }
 
-    @Override // androidx.compose.material3.AppBarItem
+    @Override
     public void AppbarContent(Composer composer, final int i) {
         int i2;
         Composer startRestartGroup = composer.startRestartGroup(-53051696);
@@ -62,9 +57,9 @@ public final class ToggleableAppBarItem implements AppBarItem {
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventStart(-53051696, i2, -1, "androidx.compose.material3.ToggleableAppBarItem.AppbarContent (AppBarDsl.kt:193)");
             }
-            TooltipKt.TooltipBox(TooltipDefaults.INSTANCE.m3336rememberTooltipPositionProviderHu5FAss(TooltipAnchorPosition.Companion.m3323getAbovelOKsHw4(), 0.0f, startRestartGroup, 390, 2), ComposableLambdaKt.rememberComposableLambda(-1965247803, true, new Function3<TooltipScope, Composer, Integer, Unit>() { // from class: androidx.compose.material3.ToggleableAppBarItem$AppbarContent$1
-                @Override // kotlin.jvm.functions.Function3
-                public /* bridge */ /* synthetic */ Unit invoke(TooltipScope tooltipScope, Composer composer2, Integer num) {
+            TooltipKt.TooltipBox(TooltipDefaults.INSTANCE.m3336rememberTooltipPositionProviderHu5FAss(TooltipAnchorPosition.Companion.m3323getAbovelOKsHw4(), 0.0f, startRestartGroup, 390, 2), ComposableLambdaKt.rememberComposableLambda(-1965247803, true, new Function3<TooltipScope, Composer, Integer, Unit>() {
+                @Override
+                public Unit invoke(TooltipScope tooltipScope, Composer composer2, Integer num) {
                     invoke(tooltipScope, composer2, num.intValue());
                     return Unit.INSTANCE;
                 }
@@ -85,9 +80,9 @@ public final class ToggleableAppBarItem implements AppBarItem {
                         ComposerKt.traceEventStart(-1965247803, i4, -1, "androidx.compose.material3.ToggleableAppBarItem.AppbarContent.<anonymous> (AppBarDsl.kt:198)");
                     }
                     final ToggleableAppBarItem toggleableAppBarItem = ToggleableAppBarItem.this;
-                    TooltipKt.m3339PlainTooltipgv3ox5I(tooltipScope, null, null, 0.0f, null, 0L, 0L, 0.0f, 0.0f, ComposableLambdaKt.rememberComposableLambda(2059984663, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.ToggleableAppBarItem$AppbarContent$1.1
-                        @Override // kotlin.jvm.functions.Function2
-                        public /* bridge */ /* synthetic */ Unit invoke(Composer composer3, Integer num) {
+                    TooltipKt.m3339PlainTooltipgv3ox5I(tooltipScope, null, null, 0.0f, null, 0L, 0L, 0.0f, 0.0f, ComposableLambdaKt.rememberComposableLambda(2059984663, true, new Function2<Composer, Integer, Unit>() {
+                        @Override
+                        public Unit invoke(Composer composer3, Integer num) {
                             invoke(composer3, num.intValue());
                             return Unit.INSTANCE;
                         }
@@ -113,9 +108,9 @@ public final class ToggleableAppBarItem implements AppBarItem {
                         ComposerKt.traceEventEnd();
                     }
                 }
-            }, startRestartGroup, 54), TooltipKt.rememberTooltipState(false, false, null, startRestartGroup, 0, 7), null, null, false, false, false, ComposableLambdaKt.rememberComposableLambda(694023085, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.ToggleableAppBarItem$AppbarContent$2
-                @Override // kotlin.jvm.functions.Function2
-                public /* bridge */ /* synthetic */ Unit invoke(Composer composer2, Integer num) {
+            }, startRestartGroup, 54), TooltipKt.rememberTooltipState(false, false, null, startRestartGroup, 0, 7), null, null, false, false, false, ComposableLambdaKt.rememberComposableLambda(694023085, true, new Function2<Composer, Integer, Unit>() {
+                @Override
+                public Unit invoke(Composer composer2, Integer num) {
                     invoke(composer2, num.intValue());
                     return Unit.INSTANCE;
                 }
@@ -151,8 +146,8 @@ public final class ToggleableAppBarItem implements AppBarItem {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.material3.ToggleableAppBarItem$$ExternalSyntheticLambda2
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return ToggleableAppBarItem.AppbarContent$lambda$0(ToggleableAppBarItem.this, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -160,7 +155,7 @@ public final class ToggleableAppBarItem implements AppBarItem {
         }
     }
 
-    @Override // androidx.compose.material3.AppBarItem
+    @Override
     public void MenuContent(final AppBarMenuState appBarMenuState, Composer composer, final int i) {
         int i2;
         Composer startRestartGroup = composer.startRestartGroup(-1187385573);
@@ -181,9 +176,9 @@ public final class ToggleableAppBarItem implements AppBarItem {
             }
             boolean z = false;
             boolean z2 = this.enabled;
-            ComposableLambda rememberComposableLambda = ComposableLambdaKt.rememberComposableLambda(-269621941, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.ToggleableAppBarItem$MenuContent$1
-                @Override // kotlin.jvm.functions.Function2
-                public /* bridge */ /* synthetic */ Unit invoke(Composer composer2, Integer num) {
+            ComposableLambda rememberComposableLambda = ComposableLambdaKt.rememberComposableLambda(-269621941, true, new Function2<Composer, Integer, Unit>() {
+                @Override
+                public Unit invoke(Composer composer2, Integer num) {
                     invoke(composer2, num.intValue());
                     return Unit.INSTANCE;
                 }
@@ -213,8 +208,8 @@ public final class ToggleableAppBarItem implements AppBarItem {
             boolean z4 = z | z3;
             Object rememberedValue = startRestartGroup.rememberedValue();
             if (z4 || rememberedValue == Composer.Companion.getEmpty()) {
-                rememberedValue = new Function0() { // from class: androidx.compose.material3.ToggleableAppBarItem$$ExternalSyntheticLambda0
-                    @Override // kotlin.jvm.functions.Function0
+                rememberedValue = new Function0() {
+                    @Override
                     public final Object invoke() {
                         return ToggleableAppBarItem.MenuContent$lambda$2$lambda$1(ToggleableAppBarItem.this, appBarMenuState);
                     }
@@ -229,8 +224,8 @@ public final class ToggleableAppBarItem implements AppBarItem {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: androidx.compose.material3.ToggleableAppBarItem$$ExternalSyntheticLambda1
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return ToggleableAppBarItem.MenuContent$lambda$3(ToggleableAppBarItem.this, appBarMenuState, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -238,8 +233,7 @@ public final class ToggleableAppBarItem implements AppBarItem {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit MenuContent$lambda$2$lambda$1(ToggleableAppBarItem toggleableAppBarItem, AppBarMenuState appBarMenuState) {
+    static final Unit MenuContent$lambda$2$lambda$1(ToggleableAppBarItem toggleableAppBarItem, AppBarMenuState appBarMenuState) {
         toggleableAppBarItem.onCheckedChange.invoke(Boolean.valueOf(!toggleableAppBarItem.checked));
         appBarMenuState.dismiss();
         return Unit.INSTANCE;

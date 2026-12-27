@@ -20,7 +20,6 @@ import com.google.android.material.shape.CornerSize;
 import com.google.android.material.shape.ShapeAppearanceModel;
 import com.google.android.material.shape.Shapeable;
 import com.google.android.material.shape.ShapeableDelegate;
-/* loaded from: classes4.dex */
 public class MaskableFrameLayout extends FrameLayout implements Maskable, Shapeable {
     private static final int NOT_SET = -1;
     private View.OnHoverListener hoverListener;
@@ -52,7 +51,7 @@ public class MaskableFrameLayout extends FrameLayout implements Maskable, Shapea
         setShapeAppearanceModel(ShapeAppearanceModel.builder(context, attributeSet, i, 0, 0).build());
     }
 
-    @Override // android.view.View
+    @Override
     protected void onSizeChanged(int i, int i2, int i3, int i4) {
         super.onSizeChanged(i, i2, i3, i4);
         if (this.maskXPercentage != -1.0f) {
@@ -60,12 +59,12 @@ public class MaskableFrameLayout extends FrameLayout implements Maskable, Shapea
         }
     }
 
-    @Override // android.view.View
+    @Override
     public void getFocusedRect(Rect rect) {
         rect.set((int) this.maskRect.left, (int) this.maskRect.top, (int) this.maskRect.right, (int) this.maskRect.bottom);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
         Boolean bool = this.savedForceCompatClippingEnabled;
@@ -74,17 +73,17 @@ public class MaskableFrameLayout extends FrameLayout implements Maskable, Shapea
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void onDetachedFromWindow() {
         this.savedForceCompatClippingEnabled = Boolean.valueOf(this.shapeableDelegate.isForceCompatClippingEnabled());
         this.shapeableDelegate.setForceCompatClippingEnabled(this, true);
         super.onDetachedFromWindow();
     }
 
-    @Override // com.google.android.material.shape.Shapeable
+    @Override
     public void setShapeAppearanceModel(ShapeAppearanceModel shapeAppearanceModel) {
-        ShapeAppearanceModel withTransformedCornerSizes = shapeAppearanceModel.withTransformedCornerSizes(new ShapeAppearanceModel.CornerSizeUnaryOperator() { // from class: com.google.android.material.carousel.MaskableFrameLayout$$ExternalSyntheticLambda0
-            @Override // com.google.android.material.shape.ShapeAppearanceModel.CornerSizeUnaryOperator
+        ShapeAppearanceModel withTransformedCornerSizes = shapeAppearanceModel.withTransformedCornerSizes(new ShapeAppearanceModel.CornerSizeUnaryOperator() {
+            @Override
             public final CornerSize apply(CornerSize cornerSize) {
                 return MaskableFrameLayout.lambda$setShapeAppearanceModel$0(cornerSize);
             }
@@ -95,8 +94,7 @@ public class MaskableFrameLayout extends FrameLayout implements Maskable, Shapea
         maybeUpdateFocusRingDrawableShapeAppearance(getForeground(), this.shapeAppearanceModel);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ CornerSize lambda$setShapeAppearanceModel$0(CornerSize cornerSize) {
+    static CornerSize lambda$setShapeAppearanceModel$0(CornerSize cornerSize) {
         return cornerSize instanceof AbsoluteCornerSize ? ClampedCornerSize.createFromCornerSize((AbsoluteCornerSize) cornerSize) : cornerSize;
     }
 
@@ -107,12 +105,12 @@ public class MaskableFrameLayout extends FrameLayout implements Maskable, Shapea
         }
     }
 
-    @Override // com.google.android.material.shape.Shapeable
+    @Override
     public ShapeAppearanceModel getShapeAppearanceModel() {
         return this.shapeAppearanceModel;
     }
 
-    @Override // com.google.android.material.carousel.Maskable
+    @Override
     @Deprecated
     public void setMaskXPercentage(float f) {
         float clamp = MathUtils.clamp(f, 0.0f, 1.0f);
@@ -129,24 +127,24 @@ public class MaskableFrameLayout extends FrameLayout implements Maskable, Shapea
         }
     }
 
-    @Override // com.google.android.material.carousel.Maskable
+    @Override
     public void setMaskRectF(RectF rectF) {
         this.maskRect.set(rectF);
         onMaskChanged();
     }
 
-    @Override // com.google.android.material.carousel.Maskable
+    @Override
     @Deprecated
     public float getMaskXPercentage() {
         return this.maskXPercentage;
     }
 
-    @Override // com.google.android.material.carousel.Maskable
+    @Override
     public RectF getMaskRectF() {
         return this.maskRect;
     }
 
-    @Override // com.google.android.material.carousel.Maskable
+    @Override
     public void setOnMaskChangedListener(OnMaskChangedListener onMaskChangedListener) {
         this.onMaskChangedListener = onMaskChangedListener;
     }
@@ -163,7 +161,7 @@ public class MaskableFrameLayout extends FrameLayout implements Maskable, Shapea
         this.shapeableDelegate.setForceCompatClippingEnabled(this, z);
     }
 
-    @Override // android.view.View
+    @Override
     public boolean onTouchEvent(MotionEvent motionEvent) {
         if (!this.maskRect.isEmpty() && motionEvent.getAction() == 0) {
             if (!this.maskRect.contains(motionEvent.getX(), motionEvent.getY())) {
@@ -173,7 +171,7 @@ public class MaskableFrameLayout extends FrameLayout implements Maskable, Shapea
         return super.onTouchEvent(motionEvent);
     }
 
-    @Override // android.view.ViewGroup
+    @Override
     public boolean onInterceptTouchEvent(MotionEvent motionEvent) {
         if (!this.maskRect.isEmpty()) {
             if (!this.maskRect.contains(motionEvent.getX(), motionEvent.getY())) {
@@ -183,23 +181,21 @@ public class MaskableFrameLayout extends FrameLayout implements Maskable, Shapea
         return super.onInterceptTouchEvent(motionEvent);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void dispatchDraw(Canvas canvas) {
-        this.shapeableDelegate.maybeClip(canvas, new CanvasCompat.CanvasOperation() { // from class: com.google.android.material.carousel.MaskableFrameLayout$$ExternalSyntheticLambda1
-            @Override // com.google.android.material.canvas.CanvasCompat.CanvasOperation
+        this.shapeableDelegate.maybeClip(canvas, new CanvasCompat.CanvasOperation() {
+            @Override
             public final void run(Canvas canvas2) {
-                MaskableFrameLayout.this.m9586x418c47c0(canvas2);
+                MaskableFrameLayout.this.m9587x418c47c0(canvas2);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$dispatchDraw$1$com-google-android-material-carousel-MaskableFrameLayout  reason: not valid java name */
-    public /* synthetic */ void m9586x418c47c0(Canvas canvas) {
+    void m9587x418c47c0(Canvas canvas) {
         super.dispatchDraw(canvas);
     }
 
-    @Override // android.view.View
+    @Override
     public void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.getBoundsInScreen(this.screenBoundsRect);
@@ -218,12 +214,12 @@ public class MaskableFrameLayout extends FrameLayout implements Maskable, Shapea
         accessibilityNodeInfo.setBoundsInScreen(this.screenBoundsRect);
     }
 
-    @Override // android.view.View
+    @Override
     public void setOnHoverListener(View.OnHoverListener onHoverListener) {
         this.hoverListener = onHoverListener;
     }
 
-    @Override // android.view.View
+    @Override
     public boolean onHoverEvent(MotionEvent motionEvent) {
         int action = motionEvent.getAction();
         if (!this.maskRect.isEmpty() && (action == 9 || action == 10 || action == 7)) {

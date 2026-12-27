@@ -12,7 +12,6 @@ import com.google.common.base.Preconditions;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Iterator;
-/* loaded from: classes3.dex */
 public abstract class BaseMediaSource implements MediaSource {
     private Looper looper;
     private PlayerId playerId;
@@ -32,8 +31,7 @@ public abstract class BaseMediaSource implements MediaSource {
 
     protected abstract void releaseSourceInternal();
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void refreshSourceInfo(Timeline timeline) {
+    protected final void refreshSourceInfo(Timeline timeline) {
         this.timeline = timeline;
         Iterator<MediaSource.MediaSourceCaller> it = this.mediaSourceCallers.iterator();
         while (it.hasNext()) {
@@ -41,13 +39,11 @@ public abstract class BaseMediaSource implements MediaSource {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final MediaSourceEventListener.EventDispatcher createEventDispatcher(MediaSource.MediaPeriodId mediaPeriodId) {
+    protected final MediaSourceEventListener.EventDispatcher createEventDispatcher(MediaSource.MediaPeriodId mediaPeriodId) {
         return this.eventDispatcher.withParameters(0, mediaPeriodId);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final MediaSourceEventListener.EventDispatcher createEventDispatcher(int i, MediaSource.MediaPeriodId mediaPeriodId) {
+    protected final MediaSourceEventListener.EventDispatcher createEventDispatcher(int i, MediaSource.MediaPeriodId mediaPeriodId) {
         return this.eventDispatcher.withParameters(i, mediaPeriodId);
     }
 
@@ -62,61 +58,55 @@ public abstract class BaseMediaSource implements MediaSource {
         return this.eventDispatcher.withParameters(i, mediaPeriodId);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final DrmSessionEventListener.EventDispatcher createDrmEventDispatcher(MediaSource.MediaPeriodId mediaPeriodId) {
+    protected final DrmSessionEventListener.EventDispatcher createDrmEventDispatcher(MediaSource.MediaPeriodId mediaPeriodId) {
         return this.drmEventDispatcher.withParameters(0, mediaPeriodId);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final DrmSessionEventListener.EventDispatcher createDrmEventDispatcher(int i, MediaSource.MediaPeriodId mediaPeriodId) {
+    protected final DrmSessionEventListener.EventDispatcher createDrmEventDispatcher(int i, MediaSource.MediaPeriodId mediaPeriodId) {
         return this.drmEventDispatcher.withParameters(i, mediaPeriodId);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final boolean isEnabled() {
+    protected final boolean isEnabled() {
         return !this.enabledMediaSourceCallers.isEmpty();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final PlayerId getPlayerId() {
+    protected final PlayerId getPlayerId() {
         return (PlayerId) Preconditions.checkNotNull(this.playerId);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final void setPlayerId(PlayerId playerId) {
+    protected final void setPlayerId(PlayerId playerId) {
         this.playerId = playerId;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final boolean prepareSourceCalled() {
+    protected final boolean prepareSourceCalled() {
         return !this.mediaSourceCallers.isEmpty();
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource
+    @Override
     public final void addEventListener(Handler handler, MediaSourceEventListener mediaSourceEventListener) {
         Preconditions.checkNotNull(handler);
         Preconditions.checkNotNull(mediaSourceEventListener);
         this.eventDispatcher.addEventListener(handler, mediaSourceEventListener);
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource
+    @Override
     public final void removeEventListener(MediaSourceEventListener mediaSourceEventListener) {
         this.eventDispatcher.removeEventListener(mediaSourceEventListener);
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource
+    @Override
     public final void addDrmEventListener(Handler handler, DrmSessionEventListener drmSessionEventListener) {
         Preconditions.checkNotNull(handler);
         Preconditions.checkNotNull(drmSessionEventListener);
         this.drmEventDispatcher.addEventListener(handler, drmSessionEventListener);
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource
+    @Override
     public final void removeDrmEventListener(DrmSessionEventListener drmSessionEventListener) {
         this.drmEventDispatcher.removeEventListener(drmSessionEventListener);
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource
+    @Override
     public final void prepareSource(MediaSource.MediaSourceCaller mediaSourceCaller, TransferListener transferListener, PlayerId playerId) {
         Looper myLooper = Looper.myLooper();
         Looper looper = this.looper;
@@ -134,7 +124,7 @@ public abstract class BaseMediaSource implements MediaSource {
         }
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource
+    @Override
     public final void enable(MediaSource.MediaSourceCaller mediaSourceCaller) {
         Preconditions.checkNotNull(this.looper);
         boolean isEmpty = this.enabledMediaSourceCallers.isEmpty();
@@ -144,7 +134,7 @@ public abstract class BaseMediaSource implements MediaSource {
         }
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource
+    @Override
     public final void disable(MediaSource.MediaSourceCaller mediaSourceCaller) {
         boolean isEmpty = this.enabledMediaSourceCallers.isEmpty();
         this.enabledMediaSourceCallers.remove(mediaSourceCaller);
@@ -154,7 +144,7 @@ public abstract class BaseMediaSource implements MediaSource {
         disableInternal();
     }
 
-    @Override // androidx.media3.exoplayer.source.MediaSource
+    @Override
     public final void releaseSource(MediaSource.MediaSourceCaller mediaSourceCaller) {
         this.mediaSourceCallers.remove(mediaSourceCaller);
         if (this.mediaSourceCallers.isEmpty()) {

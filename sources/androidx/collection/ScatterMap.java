@@ -14,9 +14,7 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* compiled from: ScatterMap.kt */
 @Metadata(d1 = {"\u0000r\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0005\n\u0002\u0010\u0011\n\u0002\b\u0003\n\u0002\u0010\u0016\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010$\n\u0002\b\r\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\r\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0000\b6\u0018\u0000*\u0004\b\u0000\u0010\u0001*\u0004\b\u0001\u0010\u00022\u00020\u0003B\u0007\b\u0004¢\u0006\u0002\u0010\u0004J&\u0010\u0016\u001a\u00020\u00172\u0018\u0010\u0018\u001a\u0014\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u0001\u0012\u0004\u0012\u00020\u00170\u0019H\u0086\bø\u0001\u0000J\u0006\u0010\u001a\u001a\u00020\u0017J&\u0010\u001a\u001a\u00020\u00172\u0018\u0010\u0018\u001a\u0014\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u0001\u0012\u0004\u0012\u00020\u00170\u0019H\u0086\bø\u0001\u0000J\r\u0010\u001b\u001a\u00020\u001cH\u0000¢\u0006\u0002\b\u001dJ\u0012\u0010\u001e\u001a\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\u001fJ\u0016\u0010 \u001a\u00020\u00172\u0006\u0010!\u001a\u00028\u0000H\u0086\u0002¢\u0006\u0002\u0010\"J\u0013\u0010#\u001a\u00020\u00172\u0006\u0010!\u001a\u00028\u0000¢\u0006\u0002\u0010\"J\u0013\u0010$\u001a\u00020\u00172\u0006\u0010%\u001a\u00028\u0001¢\u0006\u0002\u0010\"J\u0006\u0010&\u001a\u00020\u0006J&\u0010&\u001a\u00020\u00062\u0018\u0010\u0018\u001a\u0014\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u0001\u0012\u0004\u0012\u00020\u00170\u0019H\u0086\bø\u0001\u0000J\u0013\u0010'\u001a\u00020\u00172\b\u0010(\u001a\u0004\u0018\u00010\u0003H\u0096\u0002J\u0018\u0010)\u001a\u00020\u00062\u0006\u0010!\u001a\u00028\u0000H\u0080\b¢\u0006\u0004\b*\u0010+JD\u0010,\u001a\u00020-26\u0010.\u001a2\u0012\u0013\u0012\u00118\u0000¢\u0006\f\b/\u0012\b\b0\u0012\u0004\b\b(!\u0012\u0013\u0012\u00118\u0001¢\u0006\f\b/\u0012\b\b0\u0012\u0004\b\b(%\u0012\u0004\u0012\u00020-0\u0019H\u0086\bø\u0001\u0000J/\u00101\u001a\u00020-2!\u0010.\u001a\u001d\u0012\u0013\u0012\u00110\u0006¢\u0006\f\b/\u0012\b\b0\u0012\u0004\b\b(3\u0012\u0004\u0012\u00020-02H\u0081\bø\u0001\u0000J/\u00104\u001a\u00020-2!\u0010.\u001a\u001d\u0012\u0013\u0012\u00118\u0000¢\u0006\f\b/\u0012\b\b0\u0012\u0004\b\b(!\u0012\u0004\u0012\u00020-02H\u0086\bø\u0001\u0000J/\u00105\u001a\u00020-2!\u0010.\u001a\u001d\u0012\u0013\u0012\u00118\u0001¢\u0006\f\b/\u0012\b\b0\u0012\u0004\b\b(%\u0012\u0004\u0012\u00020-02H\u0086\bø\u0001\u0000J\u0018\u00106\u001a\u0004\u0018\u00018\u00012\u0006\u0010!\u001a\u00028\u0000H\u0086\u0002¢\u0006\u0002\u00107J\u001b\u00108\u001a\u00028\u00012\u0006\u0010!\u001a\u00028\u00002\u0006\u00109\u001a\u00028\u0001¢\u0006\u0002\u0010:J'\u0010;\u001a\u00028\u00012\u0006\u0010!\u001a\u00028\u00002\f\u00109\u001a\b\u0012\u0004\u0012\u00028\u00010<H\u0086\bø\u0001\u0000¢\u0006\u0002\u0010=J\b\u0010>\u001a\u00020\u0006H\u0016J\u0006\u0010?\u001a\u00020\u0017J\u0006\u0010@\u001a\u00020\u0017Jv\u0010A\u001a\u00020\u001c2\b\b\u0002\u0010B\u001a\u00020C2\b\b\u0002\u0010D\u001a\u00020C2\b\b\u0002\u0010E\u001a\u00020C2\b\b\u0002\u0010F\u001a\u00020\u00062\b\b\u0002\u0010G\u001a\u00020C2:\b\u0002\u0010H\u001a4\u0012\u0013\u0012\u00118\u0000¢\u0006\f\b/\u0012\b\b0\u0012\u0004\b\b(!\u0012\u0013\u0012\u00118\u0001¢\u0006\f\b/\u0012\b\b0\u0012\u0004\b\b(%\u0012\u0004\u0012\u00020C\u0018\u00010\u0019H\u0007J\u0006\u0010I\u001a\u00020\u0017J\b\u0010J\u001a\u00020\u001cH\u0016R\u0012\u0010\u0005\u001a\u00020\u00068\u0000@\u0000X\u0081\u000e¢\u0006\u0002\n\u0000R\u0012\u0010\u0007\u001a\u00020\u00068\u0000@\u0000X\u0081\u000e¢\u0006\u0002\n\u0000R\u0011\u0010\b\u001a\u00020\u00068F¢\u0006\u0006\u001a\u0004\b\t\u0010\nR\"\u0010\u000b\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00030\f8\u0000@\u0000X\u0081\u000e¢\u0006\n\n\u0002\u0010\u000e\u0012\u0004\b\r\u0010\u0004R\u0018\u0010\u000f\u001a\u00020\u00108\u0000@\u0000X\u0081\u000e¢\u0006\b\n\u0000\u0012\u0004\b\u0011\u0010\u0004R\u0011\u0010\u0012\u001a\u00020\u00068F¢\u0006\u0006\u001a\u0004\b\u0013\u0010\nR\"\u0010\u0014\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00030\f8\u0000@\u0000X\u0081\u000e¢\u0006\n\n\u0002\u0010\u000e\u0012\u0004\b\u0015\u0010\u0004\u0082\u0001\u0001K\u0082\u0002\u0007\n\u0005\b\u009920\u0001¨\u0006L"}, d2 = {"Landroidx/collection/ScatterMap;", "K", ExifInterface.GPS_MEASUREMENT_INTERRUPTED, "", "()V", "_capacity", "", "_size", "capacity", "getCapacity", "()I", UserMetadata.KEYDATA_FILENAME, "", "getKeys$annotations", "[Ljava/lang/Object;", TtmlNode.TAG_METADATA, "", "getMetadata$annotations", "size", "getSize", "values", "getValues$annotations", TtmlNode.COMBINE_ALL, "", "predicate", "Lkotlin/Function2;", "any", "asDebugString", "", "asDebugString$collection", "asMap", "", "contains", "key", "(Ljava/lang/Object;)Z", "containsKey", "containsValue", "value", "count", "equals", "other", "findKeyIndex", "findKeyIndex$collection", "(Ljava/lang/Object;)I", "forEach", "", "block", "Lkotlin/ParameterName;", "name", "forEachIndexed", "Lkotlin/Function1;", FirebaseAnalytics.Param.INDEX, "forEachKey", "forEachValue", "get", "(Ljava/lang/Object;)Ljava/lang/Object;", "getOrDefault", "defaultValue", "(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;", "getOrElse", "Lkotlin/Function0;", "(Ljava/lang/Object;Lkotlin/jvm/functions/Function0;)Ljava/lang/Object;", "hashCode", "isEmpty", "isNotEmpty", "joinToString", "separator", "", "prefix", "postfix", "limit", "truncated", "transform", "none", "toString", "Landroidx/collection/MutableScatterMap;", "collection"}, k = 1, mv = {1, 9, 0}, xi = 48)
-/* loaded from: classes.dex */
 public abstract class ScatterMap<K, V> {
     public int _capacity;
     public int _size;
@@ -24,17 +22,17 @@ public abstract class ScatterMap<K, V> {
     public long[] metadata;
     public Object[] values;
 
-    public /* synthetic */ ScatterMap(DefaultConstructorMarker defaultConstructorMarker) {
+    public ScatterMap(DefaultConstructorMarker defaultConstructorMarker) {
         this();
     }
 
-    public static /* synthetic */ void getKeys$annotations() {
+    public static void getKeys$annotations() {
     }
 
-    public static /* synthetic */ void getMetadata$annotations() {
+    public static void getMetadata$annotations() {
     }
 
-    public static /* synthetic */ void getValues$annotations() {
+    public static void getValues$annotations() {
     }
 
     public final String joinToString() {
@@ -235,8 +233,7 @@ public abstract class ScatterMap<K, V> {
         return getSize();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public static /* synthetic */ String joinToString$default(ScatterMap scatterMap, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3, int i, CharSequence charSequence4, Function2 function2, int i2, Object obj) {
+    public static String joinToString$default(ScatterMap scatterMap, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3, int i, CharSequence charSequence4, Function2 function2, int i2, Object obj) {
         if (obj == null) {
             if ((i2 & 1) != 0) {
             }
@@ -342,7 +339,6 @@ public abstract class ScatterMap<K, V> {
         return sb2;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public boolean equals(Object obj) {
         if (obj == this) {
             return true;
@@ -481,89 +477,185 @@ public abstract class ScatterMap<K, V> {
         return new MapWrapper(this);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:15:0x0069, code lost:
-        if (((r4 & ((~r4) << 6)) & (-9187201950435737472L)) == 0) goto L20;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:16:0x006b, code lost:
-        r10 = -1;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final V get(K k) {
-        int i;
-        int i2 = 0;
-        int hashCode = (k != null ? k.hashCode() : 0) * ScatterMapKt.MurmurHashC1;
-        int i3 = hashCode ^ (hashCode << 16);
-        int i4 = i3 & 127;
-        int i5 = this._capacity;
-        int i6 = i3 >>> 7;
-        loop0: while (true) {
-            int i7 = i6 & i5;
-            long[] jArr = this.metadata;
-            int i8 = i7 >> 3;
-            int i9 = (i7 & 7) << 3;
-            long j = ((jArr[i8 + 1] << (64 - i9)) & ((-i9) >> 63)) | (jArr[i8] >>> i9);
-            long j2 = (i4 * ScatterMapKt.BitmaskLsb) ^ j;
-            long j3 = (~j2) & (j2 - ScatterMapKt.BitmaskLsb) & (-9187201950435737472L);
-            while (true) {
-                if (j3 == 0) {
-                    break;
-                }
-                i = ((Long.numberOfTrailingZeros(j3) >> 3) + i7) & i5;
-                if (Intrinsics.areEqual(this.keys[i], k)) {
-                    break loop0;
-                }
-                j3 &= j3 - 1;
-            }
-            i2 += 8;
-            i6 = i7 + i2;
-        }
-        if (i >= 0) {
-            return (V) this.values[i];
-        }
-        return null;
+    public final V get(K r14) {
+        /*
+            r13 = this;
+            r0 = 0
+            if (r14 == 0) goto L8
+            int r1 = r14.hashCode()
+            goto L9
+        L8:
+            r1 = r0
+        L9:
+            r2 = -862048943(0xffffffffcc9e2d51, float:-8.293031E7)
+            int r1 = r1 * r2
+            int r2 = r1 << 16
+            r1 = r1 ^ r2
+            r2 = r1 & 127(0x7f, float:1.78E-43)
+            int r3 = r13._capacity
+            int r1 = r1 >>> 7
+        L16:
+            r1 = r1 & r3
+            long[] r4 = r13.metadata
+            int r5 = r1 >> 3
+            r6 = r1 & 7
+            int r6 = r6 << 3
+            r7 = r4[r5]
+            long r7 = r7 >>> r6
+            int r5 = r5 + 1
+            r9 = r4[r5]
+            int r4 = 64 - r6
+            long r4 = r9 << r4
+            long r9 = (long) r6
+            long r9 = -r9
+            r6 = 63
+            long r9 = r9 >> r6
+            long r4 = r4 & r9
+            long r4 = r4 | r7
+            long r6 = (long) r2
+            r8 = 72340172838076673(0x101010101010101, double:7.748604185489348E-304)
+            long r6 = r6 * r8
+            long r6 = r6 ^ r4
+            long r8 = r6 - r8
+            long r6 = ~r6
+            long r6 = r6 & r8
+            r8 = -9187201950435737472(0x8080808080808080, double:-2.937446524422997E-306)
+            long r6 = r6 & r8
+        L43:
+            r10 = 0
+            int r12 = (r6 > r10 ? 1 : (r6 == r10 ? 0 : -1))
+            if (r12 == 0) goto L62
+            int r10 = java.lang.Long.numberOfTrailingZeros(r6)
+            int r10 = r10 >> 3
+            int r10 = r10 + r1
+            r10 = r10 & r3
+            java.lang.Object[] r11 = r13.keys
+            r11 = r11[r10]
+            boolean r11 = kotlin.jvm.internal.Intrinsics.areEqual(r11, r14)
+            if (r11 == 0) goto L5c
+            goto L6c
+        L5c:
+            r10 = 1
+            long r10 = r6 - r10
+            long r6 = r6 & r10
+            goto L43
+        L62:
+            long r6 = ~r4
+            r12 = 6
+            long r6 = r6 << r12
+            long r4 = r4 & r6
+            long r4 = r4 & r8
+            int r4 = (r4 > r10 ? 1 : (r4 == r10 ? 0 : -1))
+            if (r4 == 0) goto L75
+            r10 = -1
+        L6c:
+            if (r10 < 0) goto L73
+            java.lang.Object[] r13 = r13.values
+            r13 = r13[r10]
+            return r13
+        L73:
+            r13 = 0
+            return r13
+        L75:
+            int r0 = r0 + 8
+            int r1 = r1 + r0
+            goto L16
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.collection.ScatterMap.get(java.lang.Object):java.lang.Object");
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:15:0x0069, code lost:
-        if (((r4 & ((~r4) << 6)) & (-9187201950435737472L)) == 0) goto L20;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:16:0x006b, code lost:
-        r10 = -1;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final V getOrDefault(K k, V v) {
-        int i;
-        int i2 = 0;
-        int hashCode = (k != null ? k.hashCode() : 0) * ScatterMapKt.MurmurHashC1;
-        int i3 = hashCode ^ (hashCode << 16);
-        int i4 = i3 & 127;
-        int i5 = this._capacity;
-        int i6 = i3 >>> 7;
-        loop0: while (true) {
-            int i7 = i6 & i5;
-            long[] jArr = this.metadata;
-            int i8 = i7 >> 3;
-            int i9 = (i7 & 7) << 3;
-            long j = ((jArr[i8 + 1] << (64 - i9)) & ((-i9) >> 63)) | (jArr[i8] >>> i9);
-            long j2 = (i4 * ScatterMapKt.BitmaskLsb) ^ j;
-            long j3 = (~j2) & (j2 - ScatterMapKt.BitmaskLsb) & (-9187201950435737472L);
-            while (true) {
-                if (j3 == 0) {
-                    break;
-                }
-                i = ((Long.numberOfTrailingZeros(j3) >> 3) + i7) & i5;
-                if (Intrinsics.areEqual(this.keys[i], k)) {
-                    break loop0;
-                }
-                j3 &= j3 - 1;
-            }
-            i2 += 8;
-            i6 = i7 + i2;
-        }
-        return i >= 0 ? (V) this.values[i] : v;
+    public final V getOrDefault(K r14, V r15) {
+        /*
+            r13 = this;
+            r0 = 0
+            if (r14 == 0) goto L8
+            int r1 = r14.hashCode()
+            goto L9
+        L8:
+            r1 = r0
+        L9:
+            r2 = -862048943(0xffffffffcc9e2d51, float:-8.293031E7)
+            int r1 = r1 * r2
+            int r2 = r1 << 16
+            r1 = r1 ^ r2
+            r2 = r1 & 127(0x7f, float:1.78E-43)
+            int r3 = r13._capacity
+            int r1 = r1 >>> 7
+        L16:
+            r1 = r1 & r3
+            long[] r4 = r13.metadata
+            int r5 = r1 >> 3
+            r6 = r1 & 7
+            int r6 = r6 << 3
+            r7 = r4[r5]
+            long r7 = r7 >>> r6
+            int r5 = r5 + 1
+            r9 = r4[r5]
+            int r4 = 64 - r6
+            long r4 = r9 << r4
+            long r9 = (long) r6
+            long r9 = -r9
+            r6 = 63
+            long r9 = r9 >> r6
+            long r4 = r4 & r9
+            long r4 = r4 | r7
+            long r6 = (long) r2
+            r8 = 72340172838076673(0x101010101010101, double:7.748604185489348E-304)
+            long r6 = r6 * r8
+            long r6 = r6 ^ r4
+            long r8 = r6 - r8
+            long r6 = ~r6
+            long r6 = r6 & r8
+            r8 = -9187201950435737472(0x8080808080808080, double:-2.937446524422997E-306)
+            long r6 = r6 & r8
+        L43:
+            r10 = 0
+            int r12 = (r6 > r10 ? 1 : (r6 == r10 ? 0 : -1))
+            if (r12 == 0) goto L62
+            int r10 = java.lang.Long.numberOfTrailingZeros(r6)
+            int r10 = r10 >> 3
+            int r10 = r10 + r1
+            r10 = r10 & r3
+            java.lang.Object[] r11 = r13.keys
+            r11 = r11[r10]
+            boolean r11 = kotlin.jvm.internal.Intrinsics.areEqual(r11, r14)
+            if (r11 == 0) goto L5c
+            goto L6c
+        L5c:
+            r10 = 1
+            long r10 = r6 - r10
+            long r6 = r6 & r10
+            goto L43
+        L62:
+            long r6 = ~r4
+            r12 = 6
+            long r6 = r6 << r12
+            long r4 = r4 & r6
+            long r4 = r4 & r8
+            int r4 = (r4 > r10 ? 1 : (r4 == r10 ? 0 : -1))
+            if (r4 == 0) goto L74
+            r10 = -1
+        L6c:
+            if (r10 < 0) goto L73
+            java.lang.Object[] r13 = r13.values
+            r13 = r13[r10]
+            return r13
+        L73:
+            return r15
+        L74:
+            int r0 = r0 + 8
+            int r1 = r1 + r0
+            goto L16
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.collection.ScatterMap.getOrDefault(java.lang.Object, java.lang.Object):java.lang.Object");
     }
 
     public final boolean all(Function2<? super K, ? super V, Boolean> predicate) {
@@ -669,84 +761,190 @@ public abstract class ScatterMap<K, V> {
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:15:0x006e, code lost:
-        if (((r7 & ((~r7) << 6)) & (-9187201950435737472L)) == 0) goto L19;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:16:0x0070, code lost:
-        r11 = -1;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final boolean contains(K k) {
-        int i;
-        int hashCode = (k != null ? k.hashCode() : 0) * ScatterMapKt.MurmurHashC1;
-        int i2 = hashCode ^ (hashCode << 16);
-        int i3 = i2 & 127;
-        int i4 = this._capacity;
-        int i5 = (i2 >>> 7) & i4;
-        int i6 = 0;
-        loop0: while (true) {
-            long[] jArr = this.metadata;
-            int i7 = i5 >> 3;
-            int i8 = (i5 & 7) << 3;
-            long j = ((jArr[i7 + 1] << (64 - i8)) & ((-i8) >> 63)) | (jArr[i7] >>> i8);
-            long j2 = (i3 * ScatterMapKt.BitmaskLsb) ^ j;
-            long j3 = (~j2) & (j2 - ScatterMapKt.BitmaskLsb) & (-9187201950435737472L);
-            while (true) {
-                if (j3 == 0) {
-                    break;
-                }
-                i = ((Long.numberOfTrailingZeros(j3) >> 3) + i5) & i4;
-                if (Intrinsics.areEqual(this.keys[i], k)) {
-                    break loop0;
-                }
-                j3 &= j3 - 1;
-            }
-            i6 += 8;
-            i5 = (i5 + i6) & i4;
-        }
-        return i >= 0;
+    public final boolean contains(K r18) {
+        /*
+            r17 = this;
+            r0 = r17
+            r1 = r18
+            r2 = 0
+            if (r1 == 0) goto Lc
+            int r3 = r1.hashCode()
+            goto Ld
+        Lc:
+            r3 = r2
+        Ld:
+            r4 = -862048943(0xffffffffcc9e2d51, float:-8.293031E7)
+            int r3 = r3 * r4
+            int r4 = r3 << 16
+            r3 = r3 ^ r4
+            r4 = r3 & 127(0x7f, float:1.78E-43)
+            int r5 = r0._capacity
+            int r3 = r3 >>> 7
+            r3 = r3 & r5
+            r6 = r2
+        L1c:
+            long[] r7 = r0.metadata
+            int r8 = r3 >> 3
+            r9 = r3 & 7
+            int r9 = r9 << 3
+            r10 = r7[r8]
+            long r10 = r10 >>> r9
+            r12 = 1
+            int r8 = r8 + r12
+            r13 = r7[r8]
+            int r7 = 64 - r9
+            long r7 = r13 << r7
+            long r13 = (long) r9
+            long r13 = -r13
+            r9 = 63
+            long r13 = r13 >> r9
+            long r7 = r7 & r13
+            long r7 = r7 | r10
+            long r9 = (long) r4
+            r13 = 72340172838076673(0x101010101010101, double:7.748604185489348E-304)
+            long r9 = r9 * r13
+            long r9 = r9 ^ r7
+            long r13 = r9 - r13
+            long r9 = ~r9
+            long r9 = r9 & r13
+            r13 = -9187201950435737472(0x8080808080808080, double:-2.937446524422997E-306)
+            long r9 = r9 & r13
+        L48:
+            r15 = 0
+            int r11 = (r9 > r15 ? 1 : (r9 == r15 ? 0 : -1))
+            if (r11 == 0) goto L67
+            int r11 = java.lang.Long.numberOfTrailingZeros(r9)
+            int r11 = r11 >> 3
+            int r11 = r11 + r3
+            r11 = r11 & r5
+            java.lang.Object[] r15 = r0.keys
+            r15 = r15[r11]
+            boolean r15 = kotlin.jvm.internal.Intrinsics.areEqual(r15, r1)
+            if (r15 == 0) goto L61
+            goto L71
+        L61:
+            r15 = 1
+            long r15 = r9 - r15
+            long r9 = r9 & r15
+            goto L48
+        L67:
+            long r9 = ~r7
+            r11 = 6
+            long r9 = r9 << r11
+            long r7 = r7 & r9
+            long r7 = r7 & r13
+            int r7 = (r7 > r15 ? 1 : (r7 == r15 ? 0 : -1))
+            if (r7 == 0) goto L75
+            r11 = -1
+        L71:
+            if (r11 < 0) goto L74
+            return r12
+        L74:
+            return r2
+        L75:
+            int r6 = r6 + 8
+            int r3 = r3 + r6
+            r3 = r3 & r5
+            goto L1c
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.collection.ScatterMap.contains(java.lang.Object):boolean");
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:15:0x006e, code lost:
-        if (((r7 & ((~r7) << 6)) & (-9187201950435737472L)) == 0) goto L19;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:16:0x0070, code lost:
-        r11 = -1;
-     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final boolean containsKey(K k) {
-        int i;
-        int hashCode = (k != null ? k.hashCode() : 0) * ScatterMapKt.MurmurHashC1;
-        int i2 = hashCode ^ (hashCode << 16);
-        int i3 = i2 & 127;
-        int i4 = this._capacity;
-        int i5 = (i2 >>> 7) & i4;
-        int i6 = 0;
-        loop0: while (true) {
-            long[] jArr = this.metadata;
-            int i7 = i5 >> 3;
-            int i8 = (i5 & 7) << 3;
-            long j = ((jArr[i7 + 1] << (64 - i8)) & ((-i8) >> 63)) | (jArr[i7] >>> i8);
-            long j2 = (i3 * ScatterMapKt.BitmaskLsb) ^ j;
-            long j3 = (~j2) & (j2 - ScatterMapKt.BitmaskLsb) & (-9187201950435737472L);
-            while (true) {
-                if (j3 == 0) {
-                    break;
-                }
-                i = ((Long.numberOfTrailingZeros(j3) >> 3) + i5) & i4;
-                if (Intrinsics.areEqual(this.keys[i], k)) {
-                    break loop0;
-                }
-                j3 &= j3 - 1;
-            }
-            i6 += 8;
-            i5 = (i5 + i6) & i4;
-        }
-        return i >= 0;
+    public final boolean containsKey(K r18) {
+        /*
+            r17 = this;
+            r0 = r17
+            r1 = r18
+            r2 = 0
+            if (r1 == 0) goto Lc
+            int r3 = r1.hashCode()
+            goto Ld
+        Lc:
+            r3 = r2
+        Ld:
+            r4 = -862048943(0xffffffffcc9e2d51, float:-8.293031E7)
+            int r3 = r3 * r4
+            int r4 = r3 << 16
+            r3 = r3 ^ r4
+            r4 = r3 & 127(0x7f, float:1.78E-43)
+            int r5 = r0._capacity
+            int r3 = r3 >>> 7
+            r3 = r3 & r5
+            r6 = r2
+        L1c:
+            long[] r7 = r0.metadata
+            int r8 = r3 >> 3
+            r9 = r3 & 7
+            int r9 = r9 << 3
+            r10 = r7[r8]
+            long r10 = r10 >>> r9
+            r12 = 1
+            int r8 = r8 + r12
+            r13 = r7[r8]
+            int r7 = 64 - r9
+            long r7 = r13 << r7
+            long r13 = (long) r9
+            long r13 = -r13
+            r9 = 63
+            long r13 = r13 >> r9
+            long r7 = r7 & r13
+            long r7 = r7 | r10
+            long r9 = (long) r4
+            r13 = 72340172838076673(0x101010101010101, double:7.748604185489348E-304)
+            long r9 = r9 * r13
+            long r9 = r9 ^ r7
+            long r13 = r9 - r13
+            long r9 = ~r9
+            long r9 = r9 & r13
+            r13 = -9187201950435737472(0x8080808080808080, double:-2.937446524422997E-306)
+            long r9 = r9 & r13
+        L48:
+            r15 = 0
+            int r11 = (r9 > r15 ? 1 : (r9 == r15 ? 0 : -1))
+            if (r11 == 0) goto L67
+            int r11 = java.lang.Long.numberOfTrailingZeros(r9)
+            int r11 = r11 >> 3
+            int r11 = r11 + r3
+            r11 = r11 & r5
+            java.lang.Object[] r15 = r0.keys
+            r15 = r15[r11]
+            boolean r15 = kotlin.jvm.internal.Intrinsics.areEqual(r15, r1)
+            if (r15 == 0) goto L61
+            goto L71
+        L61:
+            r15 = 1
+            long r15 = r9 - r15
+            long r9 = r9 & r15
+            goto L48
+        L67:
+            long r9 = ~r7
+            r11 = 6
+            long r9 = r9 << r11
+            long r7 = r7 & r9
+            long r7 = r7 & r13
+            int r7 = (r7 > r15 ? 1 : (r7 == r15 ? 0 : -1))
+            if (r7 == 0) goto L75
+            r11 = -1
+        L71:
+            if (r11 < 0) goto L74
+            return r12
+        L74:
+            return r2
+        L75:
+            int r6 = r6 + 8
+            int r3 = r3 + r6
+            r3 = r3 & r5
+            goto L1c
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.collection.ScatterMap.containsKey(java.lang.Object):boolean");
     }
 
     public final boolean containsValue(V v) {

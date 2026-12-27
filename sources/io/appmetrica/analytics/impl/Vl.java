@@ -1,24 +1,21 @@
 package io.appmetrica.analytics.impl;
 
 import android.database.sqlite.SQLiteDatabase;
-/* loaded from: classes5.dex */
 public final class Vl implements Q6 {
+    public final C0496p7 f816a;
 
-    /* renamed from: a  reason: collision with root package name */
-    public final C0495p7 f817a;
-
-    public Vl(C0495p7 c0495p7) {
-        this.f817a = c0495p7;
+    public Vl(C0496p7 c0496p7) {
+        this.f816a = c0496p7;
     }
 
-    @Override // io.appmetrica.analytics.impl.Q6
+    @Override
     public final void a(SQLiteDatabase sQLiteDatabase) {
     }
 
-    @Override // io.appmetrica.analytics.impl.Q6
+    @Override
     public final SQLiteDatabase a() {
         try {
-            return this.f817a.getWritableDatabase();
+            return this.f816a.getWritableDatabase();
         } catch (Throwable unused) {
             return null;
         }

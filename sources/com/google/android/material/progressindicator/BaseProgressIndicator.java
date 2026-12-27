@@ -19,7 +19,6 @@ import com.google.android.material.theme.overlay.MaterialThemeOverlay;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.util.Arrays;
-/* loaded from: classes4.dex */
 public abstract class BaseProgressIndicator<S extends BaseProgressIndicatorSpec> extends ProgressBar {
     static final float DEFAULT_OPACITY = 0.2f;
     static final int DEF_STYLE_RES = R.style.Widget_MaterialComponents_ProgressIndicator;
@@ -50,52 +49,49 @@ public abstract class BaseProgressIndicator<S extends BaseProgressIndicatorSpec>
     private int visibilityAfterHide;
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes4.dex */
     public @interface HideAnimationBehavior {
     }
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes4.dex */
     public @interface ShowAnimationBehavior {
     }
 
     abstract S createSpec(Context context, AttributeSet attributeSet);
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public BaseProgressIndicator(Context context, AttributeSet attributeSet, int i, int i2) {
+    protected BaseProgressIndicator(Context context, AttributeSet attributeSet, int i, int i2) {
         super(MaterialThemeOverlay.wrap(context, attributeSet, i, DEF_STYLE_RES), attributeSet, i);
         this.lastShowStartTime = -1L;
         this.isIndeterminateModeChangeRequested = false;
         this.visibilityAfterHide = 4;
-        this.hideAfterMaxProgressListener = new DynamicAnimation.OnAnimationEndListener() { // from class: com.google.android.material.progressindicator.BaseProgressIndicator$$ExternalSyntheticLambda0
-            @Override // androidx.dynamicanimation.animation.DynamicAnimation.OnAnimationEndListener
+        this.hideAfterMaxProgressListener = new DynamicAnimation.OnAnimationEndListener() {
+            @Override
             public final void onAnimationEnd(DynamicAnimation dynamicAnimation, boolean z, float f, float f2) {
-                BaseProgressIndicator.this.m9645x4b14d911(dynamicAnimation, z, f, f2);
+                BaseProgressIndicator.this.m9646x4b14d911(dynamicAnimation, z, f, f2);
             }
         };
-        this.delayedShow = new Runnable() { // from class: com.google.android.material.progressindicator.BaseProgressIndicator.1
-            @Override // java.lang.Runnable
+        this.delayedShow = new Runnable() {
+            @Override
             public void run() {
                 BaseProgressIndicator.this.internalShow();
             }
         };
-        this.delayedHide = new Runnable() { // from class: com.google.android.material.progressindicator.BaseProgressIndicator.2
-            @Override // java.lang.Runnable
+        this.delayedHide = new Runnable() {
+            @Override
             public void run() {
                 BaseProgressIndicator.this.internalHide();
                 BaseProgressIndicator.this.lastShowStartTime = -1L;
             }
         };
-        this.switchIndeterminateModeCallback = new Animatable2Compat.AnimationCallback() { // from class: com.google.android.material.progressindicator.BaseProgressIndicator.3
-            @Override // androidx.vectordrawable.graphics.drawable.Animatable2Compat.AnimationCallback
+        this.switchIndeterminateModeCallback = new Animatable2Compat.AnimationCallback() {
+            @Override
             public void onAnimationEnd(Drawable drawable) {
                 BaseProgressIndicator.this.setIndeterminate(false);
                 BaseProgressIndicator baseProgressIndicator = BaseProgressIndicator.this;
                 baseProgressIndicator.setProgressCompat(baseProgressIndicator.storedProgress, BaseProgressIndicator.this.storedProgressAnimated);
             }
         };
-        this.hideAnimationCallback = new Animatable2Compat.AnimationCallback() { // from class: com.google.android.material.progressindicator.BaseProgressIndicator.4
-            @Override // androidx.vectordrawable.graphics.drawable.Animatable2Compat.AnimationCallback
+        this.hideAnimationCallback = new Animatable2Compat.AnimationCallback() {
+            @Override
             public void onAnimationEnd(Drawable drawable) {
                 super.onAnimationEnd(drawable);
                 if (BaseProgressIndicator.this.isIndeterminateModeChangeRequested) {
@@ -125,8 +121,7 @@ public abstract class BaseProgressIndicator<S extends BaseProgressIndicatorSpec>
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void registerSwitchIndeterminateModeCallback() {
+    void registerSwitchIndeterminateModeCallback() {
         if (getProgressDrawable() == null || getIndeterminateDrawable() == null) {
             return;
         }
@@ -154,7 +149,6 @@ public abstract class BaseProgressIndicator<S extends BaseProgressIndicatorSpec>
         runnable.run();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void internalShow() {
         if (this.minHideDelay > 0) {
             this.lastShowStartTime = SystemClock.uptimeMillis();
@@ -179,7 +173,6 @@ public abstract class BaseProgressIndicator<S extends BaseProgressIndicatorSpec>
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void internalHide() {
         ((DrawableWithAnimatedVisibilityChange) getCurrentDrawable()).setVisible(false, false, true);
         if (isNoLongerNeedToBeVisible()) {
@@ -187,13 +180,13 @@ public abstract class BaseProgressIndicator<S extends BaseProgressIndicatorSpec>
         }
     }
 
-    @Override // android.view.View
+    @Override
     protected void onVisibilityChanged(View view, int i) {
         super.onVisibilityChanged(view, i);
         applyNewVisibility(i == 0);
     }
 
-    @Override // android.view.View
+    @Override
     protected void onWindowVisibilityChanged(int i) {
         super.onWindowVisibilityChanged(i);
         applyNewVisibility(false);
@@ -205,7 +198,7 @@ public abstract class BaseProgressIndicator<S extends BaseProgressIndicatorSpec>
         }
     }
 
-    @Override // android.widget.ProgressBar, android.view.View
+    @Override
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
         registerAnimationCallbacks();
@@ -214,7 +207,7 @@ public abstract class BaseProgressIndicator<S extends BaseProgressIndicatorSpec>
         }
     }
 
-    @Override // android.widget.ProgressBar, android.view.View
+    @Override
     protected void onDetachedFromWindow() {
         removeCallbacks(this.delayedHide);
         removeCallbacks(this.delayedShow);
@@ -223,7 +216,7 @@ public abstract class BaseProgressIndicator<S extends BaseProgressIndicatorSpec>
         super.onDetachedFromWindow();
     }
 
-    @Override // android.widget.ProgressBar, android.view.View
+    @Override
     protected synchronized void onDraw(Canvas canvas) {
         int save = canvas.save();
         if (getPaddingLeft() != 0 || getPaddingTop() != 0) {
@@ -236,7 +229,7 @@ public abstract class BaseProgressIndicator<S extends BaseProgressIndicatorSpec>
         canvas.restoreToCount(save);
     }
 
-    @Override // android.widget.ProgressBar, android.view.View
+    @Override
     protected synchronized void onMeasure(int i, int i2) {
         int preferredWidth;
         int preferredHeight;
@@ -257,7 +250,7 @@ public abstract class BaseProgressIndicator<S extends BaseProgressIndicatorSpec>
         setMeasuredDimension(preferredWidth, preferredHeight);
     }
 
-    @Override // android.view.View
+    @Override
     public void invalidate() {
         super.invalidate();
         if (getCurrentDrawable() != null) {
@@ -265,14 +258,13 @@ public abstract class BaseProgressIndicator<S extends BaseProgressIndicatorSpec>
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // android.view.View
-    public void onLayout(boolean z, int i, int i2, int i3, int i4) {
+    @Override
+    protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
         super.onLayout(z, i, i2, i3, i4);
         getCurrentDrawingDelegate().invalidateCachedPaths();
     }
 
-    @Override // android.widget.ProgressBar
+    @Override
     public Drawable getCurrentDrawable() {
         return isIndeterminate() ? getIndeterminateDrawable() : getProgressDrawable();
     }
@@ -290,7 +282,7 @@ public abstract class BaseProgressIndicator<S extends BaseProgressIndicatorSpec>
         }
     }
 
-    @Override // android.widget.ProgressBar
+    @Override
     public void setProgressDrawable(Drawable drawable) {
         if (drawable instanceof DeterminateDrawable) {
             DeterminateDrawable determinateDrawable = (DeterminateDrawable) drawable;
@@ -304,7 +296,7 @@ public abstract class BaseProgressIndicator<S extends BaseProgressIndicatorSpec>
         }
     }
 
-    @Override // android.widget.ProgressBar
+    @Override
     public void setIndeterminateDrawable(Drawable drawable) {
         if (drawable instanceof IndeterminateDrawable) {
             ((DrawableWithAnimatedVisibilityChange) drawable).hideNow();
@@ -316,18 +308,17 @@ public abstract class BaseProgressIndicator<S extends BaseProgressIndicatorSpec>
         }
     }
 
-    @Override // android.widget.ProgressBar
+    @Override
     public DeterminateDrawable<S> getProgressDrawable() {
         return (DeterminateDrawable) super.getProgressDrawable();
     }
 
-    @Override // android.widget.ProgressBar
+    @Override
     public IndeterminateDrawable<S> getIndeterminateDrawable() {
         return (IndeterminateDrawable) super.getIndeterminateDrawable();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean visibleToUser() {
+    boolean visibleToUser() {
         return isAttachedToWindow() && getWindowVisibility() == 0 && isEffectivelyVisible();
     }
 
@@ -353,7 +344,7 @@ public abstract class BaseProgressIndicator<S extends BaseProgressIndicatorSpec>
         return false;
     }
 
-    @Override // android.widget.ProgressBar
+    @Override
     public synchronized void setIndeterminate(boolean z) {
         if (z == isIndeterminate()) {
             return;
@@ -528,7 +519,7 @@ public abstract class BaseProgressIndicator<S extends BaseProgressIndicatorSpec>
         invalidate();
     }
 
-    @Override // android.widget.ProgressBar
+    @Override
     public synchronized void setProgress(int i) {
         if (isIndeterminate()) {
             return;
@@ -566,9 +557,7 @@ public abstract class BaseProgressIndicator<S extends BaseProgressIndicatorSpec>
         this.visibilityAfterHide = i;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$new$0$com-google-android-material-progressindicator-BaseProgressIndicator  reason: not valid java name */
-    public /* synthetic */ void m9645x4b14d911(DynamicAnimation dynamicAnimation, boolean z, float f, float f2) {
+    void m9646x4b14d911(DynamicAnimation dynamicAnimation, boolean z, float f, float f2) {
         if (getProgressDrawable() == null || getProgressDrawable().getLevel() != 10000) {
             return;
         }

@@ -14,7 +14,6 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class ParallelReduceFull<T> extends Flowable<T> {
     final BiFunction<T, T, T> reducer;
     final ParallelFlowable<? extends T> source;
@@ -24,16 +23,14 @@ public final class ParallelReduceFull<T> extends Flowable<T> {
         this.reducer = biFunction;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super T> subscriber) {
         ParallelReduceFullMainSubscriber parallelReduceFullMainSubscriber = new ParallelReduceFullMainSubscriber(subscriber, this.source.parallelism(), this.reducer);
         subscriber.onSubscribe(parallelReduceFullMainSubscriber);
         this.source.subscribe(parallelReduceFullMainSubscriber.subscribers);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class ParallelReduceFullMainSubscriber<T> extends DeferredScalarSubscription<T> {
+    static final class ParallelReduceFullMainSubscriber<T> extends DeferredScalarSubscription<T> {
         private static final long serialVersionUID = -5370107872170712765L;
         final AtomicReference<SlotPair<T>> current;
         final AtomicReference<Throwable> error;
@@ -84,7 +81,7 @@ public final class ParallelReduceFull<T> extends Flowable<T> {
             return null;
         }
 
-        @Override // io.reactivex.internal.subscriptions.DeferredScalarSubscription, org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             for (ParallelReduceFullInnerSubscriber<T> parallelReduceFullInnerSubscriber : this.subscribers) {
                 parallelReduceFullInnerSubscriber.cancel();
@@ -128,9 +125,7 @@ public final class ParallelReduceFull<T> extends Flowable<T> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class ParallelReduceFullInnerSubscriber<T> extends AtomicReference<Subscription> implements FlowableSubscriber<T> {
+    static final class ParallelReduceFullInnerSubscriber<T> extends AtomicReference<Subscription> implements FlowableSubscriber<T> {
         private static final long serialVersionUID = -7954444275102466525L;
         boolean done;
         final ParallelReduceFullMainSubscriber<T> parent;
@@ -142,12 +137,12 @@ public final class ParallelReduceFull<T> extends Flowable<T> {
             this.reducer = biFunction;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             SubscriptionHelper.setOnce(this, subscription, Long.MAX_VALUE);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             if (this.done) {
                 return;
@@ -166,7 +161,7 @@ public final class ParallelReduceFull<T> extends Flowable<T> {
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             if (this.done) {
                 RxJavaPlugins.onError(th);
@@ -176,7 +171,7 @@ public final class ParallelReduceFull<T> extends Flowable<T> {
             this.parent.innerError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;
@@ -190,9 +185,7 @@ public final class ParallelReduceFull<T> extends Flowable<T> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class SlotPair<T> extends AtomicInteger {
+    static final class SlotPair<T> extends AtomicInteger {
         private static final long serialVersionUID = 473971317683868662L;
         T first;
         final AtomicInteger releaseIndex = new AtomicInteger();

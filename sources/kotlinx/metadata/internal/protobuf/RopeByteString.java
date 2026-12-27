@@ -13,9 +13,7 @@ import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Stack;
 import kotlinx.metadata.internal.protobuf.ByteString;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes5.dex */
-public class RopeByteString extends ByteString {
+class RopeByteString extends ByteString {
     private static final int[] minLengthByDepth;
     private int hash;
     private final ByteString left;
@@ -57,8 +55,7 @@ public class RopeByteString extends ByteString {
         this.treeDepth = Math.max(byteString.getTreeDepth(), byteString2.getTreeDepth()) + 1;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static ByteString concatenate(ByteString byteString, ByteString byteString2) {
+    static ByteString concatenate(ByteString byteString, ByteString byteString2) {
         RopeByteString ropeByteString = byteString instanceof RopeByteString ? (RopeByteString) byteString : null;
         if (byteString2.size() == 0) {
             return byteString;
@@ -95,7 +92,7 @@ public class RopeByteString extends ByteString {
         return new RopeByteString(byteString, byteString2);
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.ByteString
+    @Override
     public byte byteAt(int i) {
         if (i < 0) {
             throw new ArrayIndexOutOfBoundsException(new StringBuilder(22).append("Index < 0: ").append(i).toString());
@@ -110,22 +107,22 @@ public class RopeByteString extends ByteString {
         return this.right.byteAt(i - i2);
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.ByteString
+    @Override
     public int size() {
         return this.totalLength;
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.ByteString
+    @Override
     protected int getTreeDepth() {
         return this.treeDepth;
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.ByteString
+    @Override
     protected boolean isBalanced() {
         return this.totalLength >= minLengthByDepth[this.treeDepth];
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.ByteString
+    @Override
     public ByteString substring(int i, int i2) {
         if (i < 0) {
             throw new IndexOutOfBoundsException(new StringBuilder(32).append("Beginning index: ").append(i).append(" < 0").toString());
@@ -154,7 +151,7 @@ public class RopeByteString extends ByteString {
         throw new IndexOutOfBoundsException(new StringBuilder(66).append("Beginning index larger than ending index: ").append(i).append(", ").append(i2).toString());
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.ByteString
+    @Override
     protected void copyToInternal(byte[] bArr, int i, int i2, int i3) {
         int i4 = i + i3;
         int i5 = this.leftLength;
@@ -169,18 +166,18 @@ public class RopeByteString extends ByteString {
         }
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.ByteString
+    @Override
     public void copyTo(ByteBuffer byteBuffer) {
         this.left.copyTo(byteBuffer);
         this.right.copyTo(byteBuffer);
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.ByteString
+    @Override
     public ByteBuffer asReadOnlyByteBuffer() {
         return ByteBuffer.wrap(toByteArray()).asReadOnlyBuffer();
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.ByteString
+    @Override
     public List<ByteBuffer> asReadOnlyByteBufferList() {
         ArrayList arrayList = new ArrayList();
         PieceIterator pieceIterator = new PieceIterator(this);
@@ -190,13 +187,13 @@ public class RopeByteString extends ByteString {
         return arrayList;
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.ByteString
+    @Override
     public void writeTo(OutputStream outputStream) throws IOException {
         this.left.writeTo(outputStream);
         this.right.writeTo(outputStream);
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.ByteString
+    @Override
     void writeToInternal(OutputStream outputStream, int i, int i2) throws IOException {
         int i3 = i + i2;
         int i4 = this.leftLength;
@@ -211,19 +208,19 @@ public class RopeByteString extends ByteString {
         }
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.ByteString
+    @Override
     public String toString(String str) throws UnsupportedEncodingException {
         return new String(toByteArray(), str);
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.ByteString
+    @Override
     public boolean isValidUtf8() {
         int partialIsValidUtf8 = this.left.partialIsValidUtf8(0, 0, this.leftLength);
         ByteString byteString = this.right;
         return byteString.partialIsValidUtf8(partialIsValidUtf8, 0, byteString.size()) == 0;
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.ByteString
+    @Override
     protected int partialIsValidUtf8(int i, int i2, int i3) {
         int i4 = i2 + i3;
         int i5 = this.leftLength;
@@ -237,7 +234,7 @@ public class RopeByteString extends ByteString {
         return this.right.partialIsValidUtf8(this.left.partialIsValidUtf8(i, i2, i6), 0, i3 - i6);
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.ByteString
+    @Override
     public boolean equals(Object obj) {
         int peekCachedHashCode;
         if (obj == this) {
@@ -297,7 +294,7 @@ public class RopeByteString extends ByteString {
         }
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.ByteString
+    @Override
     public int hashCode() {
         int i = this.hash;
         if (i == 0) {
@@ -311,12 +308,12 @@ public class RopeByteString extends ByteString {
         return i;
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.ByteString
+    @Override
     protected int peekCachedHashCode() {
         return this.hash;
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.ByteString
+    @Override
     protected int partialHash(int i, int i2, int i3) {
         int i4 = i2 + i3;
         int i5 = this.leftLength;
@@ -330,17 +327,16 @@ public class RopeByteString extends ByteString {
         return this.right.partialHash(this.left.partialHash(i, i2, i6), 0, i3 - i6);
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.ByteString
+    @Override
     public CodedInputStream newCodedInput() {
         return CodedInputStream.newInstance(new RopeInputStream());
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.ByteString
+    @Override
     public InputStream newInput() {
         return new RopeInputStream();
     }
 
-    /* loaded from: classes5.dex */
     private static class Balancer {
         private final Stack<ByteString> prefixesStack;
 
@@ -348,7 +344,6 @@ public class RopeByteString extends ByteString {
             this.prefixesStack = new Stack<>();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public ByteString balance(ByteString byteString, ByteString byteString2) {
             doBalance(byteString);
             doBalance(byteString2);
@@ -400,9 +395,7 @@ public class RopeByteString extends ByteString {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes5.dex */
-    public static class PieceIterator implements Iterator<LiteralByteString> {
+    private static class PieceIterator implements Iterator<LiteralByteString> {
         private final Stack<RopeByteString> breadCrumbs;
         private LiteralByteString next;
 
@@ -430,12 +423,12 @@ public class RopeByteString extends ByteString {
             return null;
         }
 
-        @Override // java.util.Iterator
+        @Override
         public boolean hasNext() {
             return this.next != null;
         }
 
-        @Override // java.util.Iterator
+        @Override
         public LiteralByteString next() {
             LiteralByteString literalByteString = this.next;
             if (literalByteString == null) {
@@ -445,25 +438,22 @@ public class RopeByteString extends ByteString {
             return literalByteString;
         }
 
-        @Override // java.util.Iterator
+        @Override
         public void remove() {
             throw new UnsupportedOperationException();
         }
     }
 
-    @Override // kotlinx.metadata.internal.protobuf.ByteString, java.lang.Iterable
+    @Override
     public Iterator<Byte> iterator() {
         return new RopeByteIterator();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes5.dex */
-    public class RopeByteIterator implements ByteString.ByteIterator {
+    private class RopeByteIterator implements ByteString.ByteIterator {
         private ByteString.ByteIterator bytes;
         int bytesRemaining;
         private final PieceIterator pieces;
 
-        /* JADX WARN: Type inference failed for: r0v2, types: [kotlinx.metadata.internal.protobuf.ByteString$ByteIterator] */
         private RopeByteIterator() {
             PieceIterator pieceIterator = new PieceIterator(RopeByteString.this);
             this.pieces = pieceIterator;
@@ -471,19 +461,17 @@ public class RopeByteString extends ByteString {
             this.bytesRemaining = RopeByteString.this.size();
         }
 
-        @Override // java.util.Iterator
+        @Override
         public boolean hasNext() {
             return this.bytesRemaining > 0;
         }
 
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // java.util.Iterator
+        @Override
         public Byte next() {
             return Byte.valueOf(nextByte());
         }
 
-        /* JADX WARN: Type inference failed for: r0v6, types: [kotlinx.metadata.internal.protobuf.ByteString$ByteIterator] */
-        @Override // kotlinx.metadata.internal.protobuf.ByteString.ByteIterator
+        @Override
         public byte nextByte() {
             if (!this.bytes.hasNext()) {
                 this.bytes = this.pieces.next().iterator();
@@ -492,13 +480,12 @@ public class RopeByteString extends ByteString {
             return this.bytes.nextByte();
         }
 
-        @Override // java.util.Iterator
+        @Override
         public void remove() {
             throw new UnsupportedOperationException();
         }
     }
 
-    /* loaded from: classes5.dex */
     private class RopeInputStream extends InputStream {
         private LiteralByteString currentPiece;
         private int currentPieceIndex;
@@ -507,7 +494,7 @@ public class RopeByteString extends ByteString {
         private int mark;
         private PieceIterator pieceIterator;
 
-        @Override // java.io.InputStream
+        @Override
         public boolean markSupported() {
             return true;
         }
@@ -516,7 +503,7 @@ public class RopeByteString extends ByteString {
             initialize();
         }
 
-        @Override // java.io.InputStream
+        @Override
         public int read(byte[] bArr, int i, int i2) {
             bArr.getClass();
             if (i < 0 || i2 < 0 || i2 > bArr.length - i) {
@@ -525,7 +512,7 @@ public class RopeByteString extends ByteString {
             return readSkipInternal(bArr, i, i2);
         }
 
-        @Override // java.io.InputStream
+        @Override
         public long skip(long j) {
             if (j < 0) {
                 throw new IndexOutOfBoundsException();
@@ -558,7 +545,7 @@ public class RopeByteString extends ByteString {
             return i2 - i3;
         }
 
-        @Override // java.io.InputStream
+        @Override
         public int read() throws IOException {
             advanceIfCurrentPieceFullyRead();
             LiteralByteString literalByteString = this.currentPiece;
@@ -570,17 +557,17 @@ public class RopeByteString extends ByteString {
             return literalByteString.byteAt(i) & 255;
         }
 
-        @Override // java.io.InputStream
+        @Override
         public int available() throws IOException {
             return RopeByteString.this.size() - (this.currentPieceOffsetInRope + this.currentPieceIndex);
         }
 
-        @Override // java.io.InputStream
+        @Override
         public void mark(int i) {
             this.mark = this.currentPieceOffsetInRope + this.currentPieceIndex;
         }
 
-        @Override // java.io.InputStream
+        @Override
         public synchronized void reset() {
             initialize();
             readSkipInternal(null, 0, this.mark);

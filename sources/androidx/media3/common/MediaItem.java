@@ -17,7 +17,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.UUID;
-/* loaded from: classes2.dex */
 public final class MediaItem {
     public static final String DEFAULT_MEDIA_ID = "";
     public final ClippingConfiguration clippingConfiguration;
@@ -46,7 +45,6 @@ public final class MediaItem {
         return new Builder().setUri(uri).build();
     }
 
-    /* loaded from: classes2.dex */
     public static final class Builder {
         private AdsConfiguration adsConfiguration;
         private ClippingConfiguration.Builder clippingConfiguration;
@@ -355,7 +353,6 @@ public final class MediaItem {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static final class DrmConfiguration {
         public final boolean forceDefaultLicenseUri;
         public final ImmutableList<Integer> forcedSessionTrackTypes;
@@ -380,7 +377,6 @@ public final class MediaItem {
         private static final String FIELD_FORCED_SESSION_TRACK_TYPES = Util.intToStringMaxRadix(6);
         private static final String FIELD_KEY_SET_ID = Util.intToStringMaxRadix(7);
 
-        /* loaded from: classes2.dex */
         public static final class Builder {
             private boolean forceDefaultLicenseUri;
             private ImmutableList<Integer> forcedSessionTrackTypes;
@@ -419,7 +415,6 @@ public final class MediaItem {
                 return this;
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             @Deprecated
             public Builder setNullableScheme(UUID uuid) {
                 this.scheme = uuid;
@@ -575,13 +570,11 @@ public final class MediaItem {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static final class AdsConfiguration {
         private static final String FIELD_AD_TAG_URI = Util.intToStringMaxRadix(0);
         public final Uri adTagUri;
         public final Object adsId;
 
-        /* loaded from: classes2.dex */
         public static final class Builder {
             private Uri adTagUri;
             private Object adsId;
@@ -644,7 +637,6 @@ public final class MediaItem {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static final class LocalConfiguration {
         public final AdsConfiguration adsConfiguration;
         public final String customCacheKey;
@@ -724,8 +716,8 @@ public final class MediaItem {
                 bundle.putBundle(FIELD_ADS_CONFIGURATION, adsConfiguration.toBundle());
             }
             if (!this.streamKeys.isEmpty()) {
-                bundle.putParcelableArrayList(FIELD_STREAM_KEYS, BundleCollectionUtil.toBundleArrayList(this.streamKeys, new Function() { // from class: androidx.media3.common.MediaItem$LocalConfiguration$$ExternalSyntheticLambda0
-                    @Override // com.google.common.base.Function
+                bundle.putParcelableArrayList(FIELD_STREAM_KEYS, BundleCollectionUtil.toBundleArrayList(this.streamKeys, new Function() {
+                    @Override
                     public final Object apply(Object obj) {
                         return ((StreamKey) obj).toBundle();
                     }
@@ -736,8 +728,8 @@ public final class MediaItem {
                 bundle.putString(FIELD_CUSTOM_CACHE_KEY, str2);
             }
             if (!this.subtitleConfigurations.isEmpty()) {
-                bundle.putParcelableArrayList(FIELD_SUBTITLE_CONFIGURATION, BundleCollectionUtil.toBundleArrayList(this.subtitleConfigurations, new Function() { // from class: androidx.media3.common.MediaItem$LocalConfiguration$$ExternalSyntheticLambda1
-                    @Override // com.google.common.base.Function
+                bundle.putParcelableArrayList(FIELD_SUBTITLE_CONFIGURATION, BundleCollectionUtil.toBundleArrayList(this.subtitleConfigurations, new Function() {
+                    @Override
                     public final Object apply(Object obj) {
                         return ((MediaItem.SubtitleConfiguration) obj).toBundle();
                     }
@@ -761,8 +753,8 @@ public final class MediaItem {
             if (parcelableArrayList == null) {
                 fromBundleList = ImmutableList.of();
             } else {
-                fromBundleList = BundleCollectionUtil.fromBundleList(new Function() { // from class: androidx.media3.common.MediaItem$LocalConfiguration$$ExternalSyntheticLambda2
-                    @Override // com.google.common.base.Function
+                fromBundleList = BundleCollectionUtil.fromBundleList(new Function() {
+                    @Override
                     public final Object apply(Object obj) {
                         return StreamKey.fromBundle((Bundle) obj);
                     }
@@ -773,8 +765,8 @@ public final class MediaItem {
             if (parcelableArrayList2 == null) {
                 fromBundleList2 = ImmutableList.of();
             } else {
-                fromBundleList2 = BundleCollectionUtil.fromBundleList(new Function() { // from class: androidx.media3.common.MediaItem$LocalConfiguration$$ExternalSyntheticLambda3
-                    @Override // com.google.common.base.Function
+                fromBundleList2 = BundleCollectionUtil.fromBundleList(new Function() {
+                    @Override
                     public final Object apply(Object obj) {
                         return MediaItem.SubtitleConfiguration.fromBundle((Bundle) obj);
                     }
@@ -784,7 +776,6 @@ public final class MediaItem {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static final class LiveConfiguration {
         public final long maxOffsetMs;
         public final float maxPlaybackSpeed;
@@ -798,7 +789,6 @@ public final class MediaItem {
         private static final String FIELD_MIN_PLAYBACK_SPEED = Util.intToStringMaxRadix(3);
         private static final String FIELD_MAX_PLAYBACK_SPEED = Util.intToStringMaxRadix(4);
 
-        /* loaded from: classes2.dex */
         public static final class Builder {
             private long maxOffsetMs;
             private float maxPlaybackSpeed;
@@ -925,7 +915,6 @@ public final class MediaItem {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static class SubtitleConfiguration {
         public final String id;
         public final String label;
@@ -942,7 +931,6 @@ public final class MediaItem {
         private static final String FIELD_LABEL = Util.intToStringMaxRadix(5);
         private static final String FIELD_ID = Util.intToStringMaxRadix(6);
 
-        /* loaded from: classes2.dex */
         public static final class Builder {
             private String id;
             private String label;
@@ -1005,7 +993,6 @@ public final class MediaItem {
                 return new SubtitleConfiguration(this);
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public Subtitle buildSubtitle() {
                 return new Subtitle(this);
             }
@@ -1099,7 +1086,6 @@ public final class MediaItem {
     }
 
     @Deprecated
-    /* loaded from: classes2.dex */
     public static final class Subtitle extends SubtitleConfiguration {
         @Deprecated
         public Subtitle(Uri uri, String str, String str2) {
@@ -1121,7 +1107,6 @@ public final class MediaItem {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static class ClippingConfiguration {
         public final boolean allowUnseekableMedia;
         public final long endPositionMs;
@@ -1141,7 +1126,6 @@ public final class MediaItem {
         static final String FIELD_END_POSITION_US = Util.intToStringMaxRadix(6);
         private static final String FIELD_ALLOW_UNSEEKABLE_MEDIA = Util.intToStringMaxRadix(7);
 
-        /* loaded from: classes2.dex */
         public static final class Builder {
             private boolean allowUnseekableMedia;
             private long endPositionUs;
@@ -1301,7 +1285,6 @@ public final class MediaItem {
     }
 
     @Deprecated
-    /* loaded from: classes2.dex */
     public static final class ClippingProperties extends ClippingConfiguration {
         public static final ClippingProperties UNSET = new ClippingConfiguration.Builder().buildClippingProperties();
 
@@ -1310,7 +1293,6 @@ public final class MediaItem {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static final class RequestMetadata {
         public final Bundle extras;
         public final Uri mediaUri;
@@ -1320,7 +1302,6 @@ public final class MediaItem {
         private static final String FIELD_SEARCH_QUERY = Util.intToStringMaxRadix(1);
         private static final String FIELD_EXTRAS = Util.intToStringMaxRadix(2);
 
-        /* loaded from: classes2.dex */
         public static final class Builder {
             private Bundle extras;
             private Uri mediaUri;

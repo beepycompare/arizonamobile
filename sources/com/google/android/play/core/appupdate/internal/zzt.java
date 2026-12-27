@@ -2,19 +2,16 @@ package com.google.android.play.core.appupdate.internal;
 
 import android.os.IBinder;
 import java.util.List;
-/* compiled from: com.google.android.play:app-update@@2.1.0 */
-/* loaded from: classes4.dex */
 final class zzt extends zzn {
-    final /* synthetic */ IBinder zza;
-    final /* synthetic */ zzw zzb;
+    final IBinder zza;
+    final zzw zzb;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzt(zzw zzwVar, IBinder iBinder) {
+    zzt(zzw zzwVar, IBinder iBinder) {
         this.zzb = zzwVar;
         this.zza = iBinder;
     }
 
-    @Override // com.google.android.play.core.appupdate.internal.zzn
+    @Override
     public final void zza() {
         List<Runnable> list;
         List list2;

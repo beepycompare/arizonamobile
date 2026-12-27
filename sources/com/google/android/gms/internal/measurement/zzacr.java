@@ -4,14 +4,15 @@ import java.io.IOException;
 import java.io.Serializable;
 import java.util.Iterator;
 import java.util.Locale;
-/* compiled from: com.google.android.gms:play-services-measurement-base@@23.2.0 */
-/* loaded from: classes4.dex */
 public abstract class zzacr implements Iterable, Serializable {
     public static final zzacr zza = new zzacq(zzaed.zza);
     private int zzb = 0;
 
     static {
         int i = zzacf.zza;
+    }
+
+    zzacr() {
     }
 
     public static zzacr zzj(byte[] bArr, int i, int i2) {
@@ -22,8 +23,7 @@ public abstract class zzacr implements Iterable, Serializable {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static zzacr zzk(byte[] bArr, int i, int i2, boolean z) throws zzaeh {
+    static zzacr zzk(byte[] bArr, int i, int i2, boolean z) throws zzaeh {
         if (i2 == 0) {
             return zza;
         }
@@ -33,13 +33,11 @@ public abstract class zzacr implements Iterable, Serializable {
         return new zzacq(bArr2);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static zzacr zzl(byte[] bArr, boolean z) throws zzaeh {
+    static zzacr zzl(byte[] bArr, boolean z) throws zzaeh {
         return bArr.length == 0 ? zza : new zzacq(bArr);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ boolean zzo(byte[] bArr, int i, byte[] bArr2, int i2, int i3) {
+    static boolean zzo(byte[] bArr, int i, byte[] bArr2, int i2, int i3) {
         int i4 = i + i3;
         zzn(i, i4, bArr.length);
         zzn(i2, i3 + i2, bArr2.length);
@@ -89,8 +87,8 @@ public abstract class zzacr implements Iterable, Serializable {
         return i;
     }
 
-    @Override // java.lang.Iterable
-    public final /* synthetic */ Iterator iterator() {
+    @Override
+    public final Iterator iterator() {
         return new zzack(this);
     }
 
@@ -98,8 +96,7 @@ public abstract class zzacr implements Iterable, Serializable {
         return String.format(Locale.ROOT, "<ByteString@%s size=%d contents=\"%s\">", Integer.toHexString(System.identityHashCode(this)), Integer.valueOf(zzb()), zzb() <= 50 ? zzafx.zza(zzm()) : zzafx.zza(zzc(0, 47).zzm()).concat("..."));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract byte zza(int i);
+    abstract byte zza(int i);
 
     public abstract int zzb();
 
@@ -107,11 +104,9 @@ public abstract class zzacr implements Iterable, Serializable {
 
     protected abstract void zzd(byte[] bArr, int i, int i2, int i3);
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public abstract void zze(zzacj zzacjVar) throws IOException;
+    abstract void zze(zzacj zzacjVar) throws IOException;
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public abstract boolean zzf(zzacr zzacrVar);
+    protected abstract boolean zzf(zzacr zzacrVar);
 
     protected abstract int zzg(int i, int i2, int i3);
 
@@ -125,8 +120,7 @@ public abstract class zzacr implements Iterable, Serializable {
         return bArr;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int zzn(int i, int i2, int i3) {
+    static int zzn(int i, int i2, int i3) {
         int i4 = i2 - i;
         if ((i | i2 | i4 | (i3 - i2)) < 0) {
             if (i < 0) {

@@ -2,21 +2,18 @@ package com.google.android.play.core.splitinstall.internal;
 
 import android.util.Log;
 import java.util.List;
-/* compiled from: com.google.android.play:feature-delivery@@2.1.0 */
-/* loaded from: classes4.dex */
 final class zzaj implements Runnable {
-    final /* synthetic */ List zza;
-    final /* synthetic */ com.google.android.play.core.splitinstall.zzf zzb;
-    final /* synthetic */ zzak zzc;
+    final List zza;
+    final com.google.android.play.core.splitinstall.zzf zzb;
+    final zzak zzc;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzaj(zzak zzakVar, List list, com.google.android.play.core.splitinstall.zzf zzfVar) {
+    zzaj(zzak zzakVar, List list, com.google.android.play.core.splitinstall.zzf zzfVar) {
         this.zzc = zzakVar;
         this.zza = list;
         this.zzb = zzfVar;
     }
 
-    @Override // java.lang.Runnable
+    @Override
     public final void run() {
         zzam zzamVar;
         try {

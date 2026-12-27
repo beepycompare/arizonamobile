@@ -11,27 +11,23 @@ import java.util.SortedSet;
 import javax.annotation.CheckForNull;
 @Immutable(containerOf = {"C"})
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class Range<C extends Comparable> extends RangeGwtSerializationDependencies implements Predicate<C>, Serializable {
     private static final Range<Comparable> ALL = new Range<>(Cut.belowAll(), Cut.aboveAll());
     private static final long serialVersionUID = 0;
     final Cut<C> lowerBound;
     final Cut<C> upperBound;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.base.Predicate
+    @Override
     @Deprecated
-    public /* bridge */ /* synthetic */ boolean apply(Object input) {
+    public boolean apply(Object input) {
         return apply((Range<C>) ((Comparable) input));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <C extends Comparable<?>> Ordering<Range<C>> rangeLexOrdering() {
+    static <C extends Comparable<?>> Ordering<Range<C>> rangeLexOrdering() {
         return (Ordering<Range<C>>) RangeLexOrdering.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <C extends Comparable<?>> Range<C> create(Cut<C> lowerBound, Cut<C> upperBound) {
+    static <C extends Comparable<?>> Range<C> create(Cut<C> lowerBound, Cut<C> upperBound) {
         return new Range<>(lowerBound, upperBound);
     }
 
@@ -65,10 +61,8 @@ public final class Range<C extends Comparable> extends RangeGwtSerializationDepe
         return create(Cut.belowAll(), Cut.aboveValue(endpoint));
     }
 
-    /* renamed from: com.google.common.collect.Range$1  reason: invalid class name */
-    /* loaded from: classes4.dex */
-    static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$google$common$collect$BoundType;
+    static class AnonymousClass1 {
+        static final int[] $SwitchMap$com$google$common$collect$BoundType;
 
         static {
             int[] iArr = new int[BoundType.values().length];
@@ -188,7 +182,6 @@ public final class Range<C extends Comparable> extends RangeGwtSerializationDepe
         return contains(input);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public boolean containsAll(Iterable<? extends C> values) {
         if (Iterables.isEmpty(values)) {
             return true;
@@ -262,7 +255,7 @@ public final class Range<C extends Comparable> extends RangeGwtSerializationDepe
         return (canonical == this.lowerBound && canonical2 == this.upperBound) ? this : create(canonical, canonical2);
     }
 
-    @Override // com.google.common.base.Predicate
+    @Override
     public boolean equals(@CheckForNull Object object) {
         if (object instanceof Range) {
             Range range = (Range) object;
@@ -289,13 +282,11 @@ public final class Range<C extends Comparable> extends RangeGwtSerializationDepe
         return sb.toString();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Cut<C> lowerBound() {
+    Cut<C> lowerBound() {
         return this.lowerBound;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Cut<C> upperBound() {
+    Cut<C> upperBound() {
         return this.upperBound;
     }
 
@@ -303,12 +294,10 @@ public final class Range<C extends Comparable> extends RangeGwtSerializationDepe
         return equals(ALL) ? all() : this;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int compareOrThrow(Comparable left, Comparable right) {
+    static int compareOrThrow(Comparable left, Comparable right) {
         return left.compareTo(right);
     }
 
-    /* loaded from: classes4.dex */
     private static class RangeLexOrdering extends Ordering<Range<?>> implements Serializable {
         static final Ordering<?> INSTANCE = new RangeLexOrdering();
         private static final long serialVersionUID = 0;
@@ -316,7 +305,7 @@ public final class Range<C extends Comparable> extends RangeGwtSerializationDepe
         private RangeLexOrdering() {
         }
 
-        @Override // com.google.common.collect.Ordering, java.util.Comparator
+        @Override
         public int compare(Range<?> left, Range<?> right) {
             return ComparisonChain.start().compare(left.lowerBound, right.lowerBound).compare(left.upperBound, right.upperBound).result();
         }

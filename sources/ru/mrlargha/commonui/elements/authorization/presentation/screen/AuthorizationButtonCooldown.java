@@ -15,9 +15,7 @@ import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.ranges.RangesKt;
 import ru.mrlargha.commonui.R;
-/* compiled from: AuthorizationButtonCooldown.kt */
 @Metadata(d1 = {"\u00004\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0000\u0018\u0000 \u00122\u00020\u0001:\u0001\u0012B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u001c\u0010\b\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000b2\f\u0010\f\u001a\b\u0012\u0004\u0012\u00020\t0\rJ\u0006\u0010\u000e\u001a\u00020\tJ\u0006\u0010\u000f\u001a\u00020\tJ\n\u0010\u0010\u001a\u0004\u0018\u00010\u0011H\u0002R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u0006\u001a\u0004\u0018\u00010\u0007X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\u0013"}, d2 = {"Lru/mrlargha/commonui/elements/authorization/presentation/screen/AuthorizationButtonCooldown;", "", "button", "Landroid/view/View;", "<init>", "(Landroid/view/View;)V", "timer", "Landroid/os/CountDownTimer;", TtmlNode.START, "", "durationMillis", "", "onFinish", "Lkotlin/Function0;", "showEnabled", "showDisabled", "createProgressDrawable", "Landroid/graphics/drawable/ClipDrawable;", "Companion", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class AuthorizationButtonCooldown {
     private static final Companion Companion = new Companion(null);
     @Deprecated
@@ -32,7 +30,6 @@ public final class AuthorizationButtonCooldown {
         this.button = button;
     }
 
-    /* JADX WARN: Type inference failed for: r1v0, types: [ru.mrlargha.commonui.elements.authorization.presentation.screen.AuthorizationButtonCooldown$start$1] */
     public final void start(final long j, final Function0<Unit> onFinish) {
         Intrinsics.checkNotNullParameter(onFinish, "onFinish");
         if (j <= 0) {
@@ -43,14 +40,12 @@ public final class AuthorizationButtonCooldown {
             countDownTimer.cancel();
         }
         final ClipDrawable createProgressDrawable = createProgressDrawable();
-        this.timer = new CountDownTimer(j, createProgressDrawable, this, onFinish) { // from class: ru.mrlargha.commonui.elements.authorization.presentation.screen.AuthorizationButtonCooldown$start$1
-            final /* synthetic */ long $durationMillis;
-            final /* synthetic */ Function0<Unit> $onFinish;
-            final /* synthetic */ ClipDrawable $progressDrawable;
-            final /* synthetic */ AuthorizationButtonCooldown this$0;
+        this.timer = new CountDownTimer(j, createProgressDrawable, this, onFinish) {
+            final long $durationMillis;
+            final Function0<Unit> $onFinish;
+            final ClipDrawable $progressDrawable;
+            final AuthorizationButtonCooldown this$0;
 
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
             {
                 super(j, 50L);
                 this.$durationMillis = j;
@@ -59,7 +54,7 @@ public final class AuthorizationButtonCooldown {
                 this.$onFinish = onFinish;
             }
 
-            @Override // android.os.CountDownTimer
+            @Override
             public void onTick(long j2) {
                 long j3 = this.$durationMillis;
                 long coerceIn = RangesKt.coerceIn(j3 - j2, 0L, j3);
@@ -69,7 +64,7 @@ public final class AuthorizationButtonCooldown {
                 }
             }
 
-            @Override // android.os.CountDownTimer
+            @Override
             public void onFinish() {
                 View view;
                 this.this$0.timer = null;
@@ -113,11 +108,9 @@ public final class AuthorizationButtonCooldown {
         return clipDrawable;
     }
 
-    /* compiled from: AuthorizationButtonCooldown.kt */
     @Metadata(d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\t\n\u0002\b\u0002\b\u0082\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000¨\u0006\u0007"}, d2 = {"Lru/mrlargha/commonui/elements/authorization/presentation/screen/AuthorizationButtonCooldown$Companion;", "", "<init>", "()V", "MAX_DRAWABLE_LEVEL", "", "PROGRESS_TICK_MILLIS", "CommonUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     private static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 

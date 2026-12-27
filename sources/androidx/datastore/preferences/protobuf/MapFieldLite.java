@@ -6,7 +6,6 @@ import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Set;
-/* loaded from: classes2.dex */
 public final class MapFieldLite<K, V> extends LinkedHashMap<K, V> {
     private static final MapFieldLite<?, ?> EMPTY_MAP_FIELD;
     private boolean isMutable;
@@ -38,18 +37,18 @@ public final class MapFieldLite<K, V> extends LinkedHashMap<K, V> {
         putAll(other);
     }
 
-    @Override // java.util.LinkedHashMap, java.util.HashMap, java.util.AbstractMap, java.util.Map
+    @Override
     public Set<Map.Entry<K, V>> entrySet() {
         return isEmpty() ? Collections.emptySet() : super.entrySet();
     }
 
-    @Override // java.util.LinkedHashMap, java.util.HashMap, java.util.AbstractMap, java.util.Map
+    @Override
     public void clear() {
         ensureMutable();
         super.clear();
     }
 
-    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
+    @Override
     public V put(K key, V value) {
         ensureMutable();
         Internal.checkNotNull(key);
@@ -61,14 +60,14 @@ public final class MapFieldLite<K, V> extends LinkedHashMap<K, V> {
         return put(entry.getKey(), entry.getValue());
     }
 
-    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
+    @Override
     public void putAll(Map<? extends K, ? extends V> m) {
         ensureMutable();
         checkForNullKeysAndValues(m);
         super.putAll(m);
     }
 
-    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
+    @Override
     public V remove(Object key) {
         ensureMutable();
         return (V) super.remove(key);
@@ -88,28 +87,47 @@ public final class MapFieldLite<K, V> extends LinkedHashMap<K, V> {
         return a2.equals(b);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:11:0x001e  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    static <K, V> boolean equals(Map<K, V> a2, Map<K, V> b) {
-        if (a2 == b) {
-            return true;
-        }
-        if (a2.size() != b.size()) {
-            return false;
-        }
-        for (Map.Entry<K, V> entry : a2.entrySet()) {
-            if (!b.containsKey(entry.getKey()) || !equals(entry.getValue(), b.get(entry.getKey()))) {
-                return false;
-            }
-            while (r4.hasNext()) {
-            }
-        }
-        return true;
+    static <K, V> boolean equals(java.util.Map<K, V> r4, java.util.Map<K, V> r5) {
+        /*
+            r0 = 1
+            if (r4 != r5) goto L4
+            return r0
+        L4:
+            int r1 = r4.size()
+            int r2 = r5.size()
+            r3 = 0
+            if (r1 == r2) goto L10
+            return r3
+        L10:
+            java.util.Set r4 = r4.entrySet()
+            java.util.Iterator r4 = r4.iterator()
+        L18:
+            boolean r1 = r4.hasNext()
+            if (r1 == 0) goto L42
+            java.lang.Object r1 = r4.next()
+            java.util.Map$Entry r1 = (java.util.Map.Entry) r1
+            java.lang.Object r2 = r1.getKey()
+            boolean r2 = r5.containsKey(r2)
+            if (r2 != 0) goto L2f
+            return r3
+        L2f:
+            java.lang.Object r2 = r1.getValue()
+            java.lang.Object r1 = r1.getKey()
+            java.lang.Object r1 = r5.get(r1)
+            boolean r1 = equals(r2, r1)
+            if (r1 != 0) goto L18
+            return r3
+        L42:
+            return r0
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.datastore.preferences.protobuf.MapFieldLite.equals(java.util.Map, java.util.Map):boolean");
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public boolean equals(Object object) {
         return (object instanceof Map) && equals((Map) this, (Map) object);
     }
@@ -132,7 +150,7 @@ public final class MapFieldLite<K, V> extends LinkedHashMap<K, V> {
         return i;
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public int hashCode() {
         return calculateHashCodeForMap(this);
     }
@@ -145,7 +163,6 @@ public final class MapFieldLite<K, V> extends LinkedHashMap<K, V> {
         return object;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     static <K, V> Map<K, V> copy(Map<K, V> map) {
         LinkedHashMap linkedHashMap = new LinkedHashMap(((map.size() * 4) / 3) + 1);
         for (Map.Entry<K, V> entry : map.entrySet()) {

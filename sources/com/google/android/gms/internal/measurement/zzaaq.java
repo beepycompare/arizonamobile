@@ -2,8 +2,6 @@ package com.google.android.gms.internal.measurement;
 
 import java.util.Set;
 import java.util.logging.Level;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzaaq implements zzaai {
     private final String zza;
     private final Level zzb;
@@ -23,12 +21,11 @@ public final class zzaaq implements zzaai {
         this.zzd = zzzqVar;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public /* synthetic */ zzaaq(byte[] bArr) {
+    zzaaq(byte[] bArr) {
         this("", true, 2, Level.ALL, false, zzaas.zzf(), zzaas.zzg());
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzaai
+    @Override
     public final zzzf zza(String str) {
         return new zzaas(this.zza, str, true, 2, this.zzb, this.zzc, this.zzd, null);
     }

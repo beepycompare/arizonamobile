@@ -1,16 +1,14 @@
 package com.google.android.gms.measurement.internal;
 
 import java.util.Comparator;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
-final /* synthetic */ class zzld implements Comparator {
-    static final /* synthetic */ zzld zza = new zzld();
+final class zzld implements Comparator {
+    static final zzld zza = new zzld();
 
-    private /* synthetic */ zzld() {
+    private zzld() {
     }
 
-    @Override // java.util.Comparator
-    public final /* synthetic */ int compare(Object obj, Object obj2) {
+    @Override
+    public final int compare(Object obj, Object obj2) {
         return Long.compare(((Long) obj).longValue(), ((Long) obj2).longValue());
     }
 }

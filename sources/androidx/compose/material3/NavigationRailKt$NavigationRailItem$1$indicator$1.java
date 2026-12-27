@@ -14,23 +14,20 @@ import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
-/* compiled from: NavigationRail.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 final class NavigationRailKt$NavigationRailItem$1$indicator$1 implements Function2<Composer, Integer, Unit> {
-    final /* synthetic */ State<Float> $alphaAnimationProgress;
-    final /* synthetic */ NavigationRailItemColors $colors;
-    final /* synthetic */ Shape $indicatorShape;
+    final State<Float> $alphaAnimationProgress;
+    final NavigationRailItemColors $colors;
+    final Shape $indicatorShape;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public NavigationRailKt$NavigationRailItem$1$indicator$1(State<Float> state, NavigationRailItemColors navigationRailItemColors, Shape shape) {
+    NavigationRailKt$NavigationRailItem$1$indicator$1(State<Float> state, NavigationRailItemColors navigationRailItemColors, Shape shape) {
         this.$alphaAnimationProgress = state;
         this.$colors = navigationRailItemColors;
         this.$indicatorShape = shape;
     }
 
-    @Override // kotlin.jvm.functions.Function2
-    public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    @Override
+    public Unit invoke(Composer composer, Integer num) {
         invoke(composer, num.intValue());
         return Unit.INSTANCE;
     }
@@ -50,8 +47,8 @@ final class NavigationRailKt$NavigationRailItem$1$indicator$1 implements Functio
         final State<Float> state = this.$alphaAnimationProgress;
         Object rememberedValue = composer.rememberedValue();
         if (changed || rememberedValue == Composer.Companion.getEmpty()) {
-            rememberedValue = new Function1() { // from class: androidx.compose.material3.NavigationRailKt$NavigationRailItem$1$indicator$1$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function1
+            rememberedValue = new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return NavigationRailKt$NavigationRailItem$1$indicator$1.invoke$lambda$1$lambda$0(State.this, (GraphicsLayerScope) obj);
                 }
@@ -65,8 +62,7 @@ final class NavigationRailKt$NavigationRailItem$1$indicator$1 implements Functio
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invoke$lambda$1$lambda$0(State state, GraphicsLayerScope graphicsLayerScope) {
+    static final Unit invoke$lambda$1$lambda$0(State state, GraphicsLayerScope graphicsLayerScope) {
         graphicsLayerScope.setAlpha(((Number) state.getValue()).floatValue());
         return Unit.INSTANCE;
     }

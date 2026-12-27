@@ -10,52 +10,47 @@ import com.google.common.base.Preconditions;
 import com.google.common.collect.Range;
 import com.google.common.collect.TreeRangeMap;
 import java.util.Map;
-/* loaded from: classes2.dex */
 public final class DefaultGainProvider implements GainProcessor.GainProvider {
     private static final float GAIN_UNSET = -3.4028235E38f;
     private final float defaultGain;
     private final TreeRangeMap<Long, Function<Pair<Long, Integer>, Float>> gainMap;
-    public static final FadeProvider FADE_IN_LINEAR = new FadeProvider() { // from class: androidx.media3.common.audio.DefaultGainProvider$$ExternalSyntheticLambda0
-        @Override // androidx.media3.common.audio.DefaultGainProvider.FadeProvider
+    public static final FadeProvider FADE_IN_LINEAR = new FadeProvider() {
+        @Override
         public final float getGainFactorAt(long j, long j2) {
             return DefaultGainProvider.lambda$static$0(j, j2);
         }
     };
-    public static final FadeProvider FADE_OUT_LINEAR = new FadeProvider() { // from class: androidx.media3.common.audio.DefaultGainProvider$$ExternalSyntheticLambda1
-        @Override // androidx.media3.common.audio.DefaultGainProvider.FadeProvider
+    public static final FadeProvider FADE_OUT_LINEAR = new FadeProvider() {
+        @Override
         public final float getGainFactorAt(long j, long j2) {
             return DefaultGainProvider.lambda$static$1(j, j2);
         }
     };
-    public static final FadeProvider FADE_IN_EQUAL_POWER = new FadeProvider() { // from class: androidx.media3.common.audio.DefaultGainProvider$$ExternalSyntheticLambda2
-        @Override // androidx.media3.common.audio.DefaultGainProvider.FadeProvider
+    public static final FadeProvider FADE_IN_EQUAL_POWER = new FadeProvider() {
+        @Override
         public final float getGainFactorAt(long j, long j2) {
             return DefaultGainProvider.lambda$static$2(j, j2);
         }
     };
-    public static final FadeProvider FADE_OUT_EQUAL_POWER = new FadeProvider() { // from class: androidx.media3.common.audio.DefaultGainProvider$$ExternalSyntheticLambda3
-        @Override // androidx.media3.common.audio.DefaultGainProvider.FadeProvider
+    public static final FadeProvider FADE_OUT_EQUAL_POWER = new FadeProvider() {
+        @Override
         public final float getGainFactorAt(long j, long j2) {
             return DefaultGainProvider.lambda$static$3(j, j2);
         }
     };
 
-    /* loaded from: classes2.dex */
     public interface FadeProvider {
         float getGainFactorAt(long j, long j2);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ float lambda$static$0(long j, long j2) {
+    static float lambda$static$0(long j, long j2) {
         return ((float) j) / ((float) j2);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ float lambda$static$1(long j, long j2) {
+    static float lambda$static$1(long j, long j2) {
         return ((float) (j2 - j)) / ((float) j2);
     }
 
-    /* loaded from: classes2.dex */
     public static final class Builder {
         private final float defaultGain;
         private final TreeRangeMap<Long, Function<Pair<Long, Integer>, Float>> gainMap;
@@ -64,8 +59,8 @@ public final class DefaultGainProvider implements GainProcessor.GainProvider {
             TreeRangeMap<Long, Function<Pair<Long, Integer>, Float>> create = TreeRangeMap.create();
             this.gainMap = create;
             this.defaultGain = f;
-            create.put(Range.all(), new Function() { // from class: androidx.media3.common.audio.DefaultGainProvider$Builder$$ExternalSyntheticLambda0
-                @Override // com.google.common.base.Function
+            create.put(Range.all(), new Function() {
+                @Override
                 public final Object apply(Object obj) {
                     Float valueOf;
                     Pair pair = (Pair) obj;
@@ -78,8 +73,8 @@ public final class DefaultGainProvider implements GainProcessor.GainProvider {
         public Builder addFadeAt(final long j, final long j2, final FadeProvider fadeProvider) {
             Preconditions.checkArgument(j >= 0);
             Preconditions.checkArgument(j2 > 1);
-            this.gainMap.put(Range.closedOpen(Long.valueOf(j), Long.valueOf(j + j2)), new Function() { // from class: androidx.media3.common.audio.DefaultGainProvider$Builder$$ExternalSyntheticLambda1
-                @Override // com.google.common.base.Function
+            this.gainMap.put(Range.closedOpen(Long.valueOf(j), Long.valueOf(j + j2)), new Function() {
+                @Override
                 public final Object apply(Object obj) {
                     return DefaultGainProvider.Builder.lambda$addFadeAt$1(j, fadeProvider, j2, (Pair) obj);
                 }
@@ -87,8 +82,7 @@ public final class DefaultGainProvider implements GainProcessor.GainProvider {
             return this;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public static /* synthetic */ Float lambda$addFadeAt$1(long j, FadeProvider fadeProvider, long j2, Pair pair) {
+        static Float lambda$addFadeAt$1(long j, FadeProvider fadeProvider, long j2, Pair pair) {
             int intValue = ((Integer) pair.second).intValue();
             return Float.valueOf(fadeProvider.getGainFactorAt(((Long) pair.first).longValue() - Util.durationUsToSampleCount(j, intValue), Util.durationUsToSampleCount(j2, intValue)));
         }
@@ -98,13 +92,11 @@ public final class DefaultGainProvider implements GainProcessor.GainProvider {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ float lambda$static$2(long j, long j2) {
+    static float lambda$static$2(long j, long j2) {
         return (float) Math.sin((j * 1.5707963267948966d) / j2);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ float lambda$static$3(long j, long j2) {
+    static float lambda$static$3(long j, long j2) {
         return (float) Math.cos((j * 1.5707963267948966d) / j2);
     }
 
@@ -115,7 +107,7 @@ public final class DefaultGainProvider implements GainProcessor.GainProvider {
         this.defaultGain = f;
     }
 
-    @Override // androidx.media3.common.audio.GainProcessor.GainProvider
+    @Override
     public float getGainFactorAtSamplePosition(long j, int i) {
         Preconditions.checkState(i > 0);
         Preconditions.checkArgument(j >= 0);
@@ -123,7 +115,7 @@ public final class DefaultGainProvider implements GainProcessor.GainProvider {
         return floatValue == -3.4028235E38f ? this.defaultGain : floatValue;
     }
 
-    @Override // androidx.media3.common.audio.GainProcessor.GainProvider
+    @Override
     public long isUnityUntil(long j, int i) {
         Preconditions.checkState(i > 0);
         Preconditions.checkArgument(j >= 0);

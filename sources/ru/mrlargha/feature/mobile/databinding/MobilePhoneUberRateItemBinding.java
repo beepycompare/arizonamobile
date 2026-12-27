@@ -6,7 +6,6 @@ import android.view.ViewGroup;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.viewbinding.ViewBinding;
 import ru.mrlargha.feature.mobile.R;
-/* loaded from: classes6.dex */
 public final class MobilePhoneUberRateItemBinding implements ViewBinding {
     public final ConstraintLayout mpUberRateItem;
     private final ConstraintLayout rootView;
@@ -16,7 +15,7 @@ public final class MobilePhoneUberRateItemBinding implements ViewBinding {
         this.mpUberRateItem = constraintLayout2;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

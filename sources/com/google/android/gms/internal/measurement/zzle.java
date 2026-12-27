@@ -2,13 +2,10 @@ package com.google.android.gms.internal.measurement;
 
 import android.net.Uri;
 import androidx.collection.SimpleArrayMap;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzle {
     private final SimpleArrayMap zza;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzle(SimpleArrayMap simpleArrayMap) {
+    zzle(SimpleArrayMap simpleArrayMap) {
         this.zza = simpleArrayMap;
     }
 

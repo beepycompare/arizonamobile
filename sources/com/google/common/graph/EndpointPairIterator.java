@@ -8,18 +8,15 @@ import java.util.Iterator;
 import java.util.Objects;
 import java.util.Set;
 import javax.annotation.CheckForNull;
-/* JADX INFO: Access modifiers changed from: package-private */
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
-public abstract class EndpointPairIterator<N> extends AbstractIterator<EndpointPair<N>> {
+abstract class EndpointPairIterator<N> extends AbstractIterator<EndpointPair<N>> {
     private final BaseGraph<N> graph;
     @CheckForNull
     N node;
     private final Iterator<N> nodeIterator;
     Iterator<N> successorIterator;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static <N> EndpointPairIterator<N> of(BaseGraph<N> graph) {
+    static <N> EndpointPairIterator<N> of(BaseGraph<N> graph) {
         return graph.isDirected() ? new Directed(graph) : new Undirected(graph);
     }
 
@@ -41,15 +38,12 @@ public abstract class EndpointPairIterator<N> extends AbstractIterator<EndpointP
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class Directed<N> extends EndpointPairIterator<N> {
+    private static final class Directed<N> extends EndpointPairIterator<N> {
         private Directed(BaseGraph<N> graph) {
             super(graph);
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // com.google.common.collect.AbstractIterator
+        @Override
         @CheckForNull
         public EndpointPair<N> computeNext() {
             while (!this.successorIterator.hasNext()) {
@@ -61,9 +55,7 @@ public abstract class EndpointPairIterator<N> extends AbstractIterator<EndpointP
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static final class Undirected<N> extends EndpointPairIterator<N> {
+    private static final class Undirected<N> extends EndpointPairIterator<N> {
         @CheckForNull
         private Set<N> visitedNodes;
 
@@ -72,8 +64,7 @@ public abstract class EndpointPairIterator<N> extends AbstractIterator<EndpointP
             this.visitedNodes = Sets.newHashSetWithExpectedSize(graph.nodes().size() + 1);
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // com.google.common.collect.AbstractIterator
+        @Override
         @CheckForNull
         public EndpointPair<N> computeNext() {
             do {

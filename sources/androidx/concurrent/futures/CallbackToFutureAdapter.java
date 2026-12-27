@@ -6,10 +6,8 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executor;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
-/* loaded from: classes2.dex */
 public final class CallbackToFutureAdapter {
 
-    /* loaded from: classes2.dex */
     public interface Resolver<T> {
         Object attachCompleter(Completer<T> completer) throws Exception;
     }
@@ -34,12 +32,10 @@ public final class CallbackToFutureAdapter {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static final class SafeFuture<T> implements ListenableFuture<T> {
+    private static final class SafeFuture<T> implements ListenableFuture<T> {
         final WeakReference<Completer<T>> completerWeakReference;
-        private final AbstractResolvableFuture<T> delegate = new AbstractResolvableFuture<T>() { // from class: androidx.concurrent.futures.CallbackToFutureAdapter.SafeFuture.1
-            @Override // androidx.concurrent.futures.AbstractResolvableFuture
+        private final AbstractResolvableFuture<T> delegate = new AbstractResolvableFuture<T>() {
+            @Override
             protected String pendingToString() {
                 Completer<T> completer = SafeFuture.this.completerWeakReference.get();
                 if (completer == null) {
@@ -53,7 +49,7 @@ public final class CallbackToFutureAdapter {
             this.completerWeakReference = new WeakReference<>(completer);
         }
 
-        @Override // java.util.concurrent.Future
+        @Override
         public boolean cancel(boolean z) {
             Completer<T> completer = this.completerWeakReference.get();
             boolean cancel = this.delegate.cancel(z);
@@ -75,27 +71,27 @@ public final class CallbackToFutureAdapter {
             return this.delegate.setException(th);
         }
 
-        @Override // java.util.concurrent.Future
+        @Override
         public boolean isCancelled() {
             return this.delegate.isCancelled();
         }
 
-        @Override // java.util.concurrent.Future
+        @Override
         public boolean isDone() {
             return this.delegate.isDone();
         }
 
-        @Override // java.util.concurrent.Future
+        @Override
         public T get() throws InterruptedException, ExecutionException {
             return this.delegate.get();
         }
 
-        @Override // java.util.concurrent.Future
+        @Override
         public T get(long j, TimeUnit timeUnit) throws InterruptedException, ExecutionException, TimeoutException {
             return this.delegate.get(j, timeUnit);
         }
 
-        @Override // com.google.common.util.concurrent.ListenableFuture
+        @Override
         public void addListener(Runnable runnable, Executor executor) {
             this.delegate.addListener(runnable, executor);
         }
@@ -105,7 +101,6 @@ public final class CallbackToFutureAdapter {
         }
     }
 
-    /* loaded from: classes2.dex */
     public static final class Completer<T> {
         private boolean attemptedSetting;
         private ResolvableFuture<Void> cancellationFuture = ResolvableFuture.create();
@@ -180,13 +175,12 @@ public final class CallbackToFutureAdapter {
         }
     }
 
-    /* loaded from: classes2.dex */
     static final class FutureGarbageCollectedException extends Throwable {
         FutureGarbageCollectedException(String str) {
             super(str);
         }
 
-        @Override // java.lang.Throwable
+        @Override
         public synchronized Throwable fillInStackTrace() {
             return this;
         }

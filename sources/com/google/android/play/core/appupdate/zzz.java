@@ -2,8 +2,6 @@ package com.google.android.play.core.appupdate;
 
 import com.google.android.play.core.appupdate.internal.zzad;
 import com.google.android.play.core.appupdate.internal.zzaf;
-/* compiled from: com.google.android.play:app-update@@2.1.0 */
-/* loaded from: classes4.dex */
 final class zzz implements zza {
     private final zzz zza = this;
     private final zzaf zzb;
@@ -13,8 +11,7 @@ final class zzz implements zza {
     private final zzaf zzf;
     private final zzaf zzg;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public /* synthetic */ zzz(zzi zziVar, zzy zzyVar) {
+    zzz(zzi zziVar, zzy zzyVar) {
         zzk zzkVar = new zzk(zziVar);
         this.zzb = zzkVar;
         zzaf zzb = zzad.zzb(new zzu(zzkVar));
@@ -28,7 +25,7 @@ final class zzz implements zza {
         this.zzg = zzad.zzb(new zzj(zzb4));
     }
 
-    @Override // com.google.android.play.core.appupdate.zza
+    @Override
     public final AppUpdateManager zza() {
         return (AppUpdateManager) this.zzg.zza();
     }

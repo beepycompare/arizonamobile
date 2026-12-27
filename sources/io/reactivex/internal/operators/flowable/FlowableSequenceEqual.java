@@ -17,16 +17,13 @@ import java.util.concurrent.atomic.AtomicReference;
 import org.reactivestreams.Publisher;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableSequenceEqual<T> extends Flowable<Boolean> {
     final BiPredicate<? super T, ? super T> comparer;
     final Publisher<? extends T> first;
     final int prefetch;
     final Publisher<? extends T> second;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public interface EqualCoordinatorHelper {
+    interface EqualCoordinatorHelper {
         void drain();
 
         void innerError(Throwable th);
@@ -39,14 +36,13 @@ public final class FlowableSequenceEqual<T> extends Flowable<Boolean> {
         this.prefetch = i;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     public void subscribeActual(Subscriber<? super Boolean> subscriber) {
         EqualCoordinator equalCoordinator = new EqualCoordinator(subscriber, this.prefetch, this.comparer);
         subscriber.onSubscribe(equalCoordinator);
         equalCoordinator.subscribe(this.first, this.second);
     }
 
-    /* loaded from: classes5.dex */
     static final class EqualCoordinator<T> extends DeferredScalarSubscription<Boolean> implements EqualCoordinatorHelper {
         private static final long serialVersionUID = -6178010334400373240L;
         final BiPredicate<? super T, ? super T> comparer;
@@ -71,7 +67,7 @@ public final class FlowableSequenceEqual<T> extends Flowable<Boolean> {
             publisher2.subscribe(this.second);
         }
 
-        @Override // io.reactivex.internal.subscriptions.DeferredScalarSubscription, org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             super.cancel();
             this.first.cancel();
@@ -89,7 +85,7 @@ public final class FlowableSequenceEqual<T> extends Flowable<Boolean> {
             this.second.clear();
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableSequenceEqual.EqualCoordinatorHelper
+        @Override
         public void drain() {
             if (this.wip.getAndIncrement() != 0) {
                 return;
@@ -178,7 +174,7 @@ public final class FlowableSequenceEqual<T> extends Flowable<Boolean> {
             } while (i != 0);
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableSequenceEqual.EqualCoordinatorHelper
+        @Override
         public void innerError(Throwable th) {
             if (this.error.addThrowable(th)) {
                 drain();
@@ -188,9 +184,7 @@ public final class FlowableSequenceEqual<T> extends Flowable<Boolean> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class EqualSubscriber<T> extends AtomicReference<Subscription> implements FlowableSubscriber<T> {
+    static final class EqualSubscriber<T> extends AtomicReference<Subscription> implements FlowableSubscriber<T> {
         private static final long serialVersionUID = 4804128302091633067L;
         volatile boolean done;
         final int limit;
@@ -200,14 +194,13 @@ public final class FlowableSequenceEqual<T> extends Flowable<Boolean> {
         volatile SimpleQueue<T> queue;
         int sourceMode;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public EqualSubscriber(EqualCoordinatorHelper equalCoordinatorHelper, int i) {
+        EqualSubscriber(EqualCoordinatorHelper equalCoordinatorHelper, int i) {
             this.parent = equalCoordinatorHelper;
             this.limit = i - (i >> 2);
             this.prefetch = i;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.setOnce(this, subscription)) {
                 if (subscription instanceof QueueSubscription) {
@@ -231,7 +224,7 @@ public final class FlowableSequenceEqual<T> extends Flowable<Boolean> {
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             if (this.sourceMode == 0 && !this.queue.offer(t)) {
                 onError(new MissingBackpressureException());
@@ -240,12 +233,12 @@ public final class FlowableSequenceEqual<T> extends Flowable<Boolean> {
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             this.parent.innerError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             this.done = true;
             this.parent.drain();
@@ -267,8 +260,7 @@ public final class FlowableSequenceEqual<T> extends Flowable<Boolean> {
             SubscriptionHelper.cancel(this);
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public void clear() {
+        void clear() {
             SimpleQueue<T> simpleQueue = this.queue;
             if (simpleQueue != null) {
                 simpleQueue.clear();

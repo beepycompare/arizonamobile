@@ -2,9 +2,8 @@ package com.bumptech.glide.module;
 
 import android.content.Context;
 import com.bumptech.glide.GlideBuilder;
-/* loaded from: classes4.dex */
 public abstract class AppGlideModule extends LibraryGlideModule implements AppliesOptions {
-    @Override // com.bumptech.glide.module.AppliesOptions
+    @Override
     public void applyOptions(Context context, GlideBuilder glideBuilder) {
     }
 

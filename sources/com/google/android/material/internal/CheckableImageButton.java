@@ -13,7 +13,6 @@ import androidx.core.view.AccessibilityDelegateCompat;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.customview.view.AbsSavedState;
-/* loaded from: classes4.dex */
 public class CheckableImageButton extends AppCompatImageButton implements Checkable {
     private static final int[] DRAWABLE_STATE_CHECKED = {16842912};
     private boolean checkable;
@@ -21,7 +20,6 @@ public class CheckableImageButton extends AppCompatImageButton implements Checka
     private OnFocusableChangedListener onFocusableChangedListener;
     private boolean pressable;
 
-    /* loaded from: classes4.dex */
     public interface OnFocusableChangedListener {
         void onFocusableChanged(View view, boolean z);
     }
@@ -38,14 +36,14 @@ public class CheckableImageButton extends AppCompatImageButton implements Checka
         super(context, attributeSet, i);
         this.checkable = true;
         this.pressable = true;
-        ViewCompat.setAccessibilityDelegate(this, new AccessibilityDelegateCompat() { // from class: com.google.android.material.internal.CheckableImageButton.1
-            @Override // androidx.core.view.AccessibilityDelegateCompat
+        ViewCompat.setAccessibilityDelegate(this, new AccessibilityDelegateCompat() {
+            @Override
             public void onInitializeAccessibilityEvent(View view, AccessibilityEvent accessibilityEvent) {
                 super.onInitializeAccessibilityEvent(view, accessibilityEvent);
                 accessibilityEvent.setChecked(CheckableImageButton.this.isChecked());
             }
 
-            @Override // androidx.core.view.AccessibilityDelegateCompat
+            @Override
             public void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
                 super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfoCompat);
                 accessibilityNodeInfoCompat.setCheckable(CheckableImageButton.this.isCheckable());
@@ -54,7 +52,7 @@ public class CheckableImageButton extends AppCompatImageButton implements Checka
         });
     }
 
-    @Override // android.widget.Checkable
+    @Override
     public void setChecked(boolean z) {
         if (!this.checkable || this.checked == z) {
             return;
@@ -64,24 +62,24 @@ public class CheckableImageButton extends AppCompatImageButton implements Checka
         sendAccessibilityEvent(2048);
     }
 
-    @Override // android.widget.Checkable
+    @Override
     public boolean isChecked() {
         return this.checked;
     }
 
-    @Override // android.widget.Checkable
+    @Override
     public void toggle() {
         setChecked(!this.checked);
     }
 
-    @Override // android.view.View
+    @Override
     public void setPressed(boolean z) {
         if (this.pressable) {
             super.setPressed(z);
         }
     }
 
-    @Override // android.view.View
+    @Override
     public void setFocusable(boolean z) {
         OnFocusableChangedListener onFocusableChangedListener;
         boolean isFocusable = isFocusable();
@@ -92,7 +90,7 @@ public class CheckableImageButton extends AppCompatImageButton implements Checka
         onFocusableChangedListener.onFocusableChanged(this, z);
     }
 
-    @Override // android.widget.ImageView, android.view.View
+    @Override
     public int[] onCreateDrawableState(int i) {
         if (this.checked) {
             int[] iArr = DRAWABLE_STATE_CHECKED;
@@ -101,14 +99,14 @@ public class CheckableImageButton extends AppCompatImageButton implements Checka
         return super.onCreateDrawableState(i);
     }
 
-    @Override // android.view.View
+    @Override
     protected Parcelable onSaveInstanceState() {
         SavedState savedState = new SavedState(super.onSaveInstanceState());
         savedState.checked = this.checked;
         return savedState;
     }
 
-    @Override // android.view.View
+    @Override
     protected void onRestoreInstanceState(Parcelable parcelable) {
         if (!(parcelable instanceof SavedState)) {
             super.onRestoreInstanceState(parcelable);
@@ -119,7 +117,7 @@ public class CheckableImageButton extends AppCompatImageButton implements Checka
         setChecked(savedState.checked);
     }
 
-    @Override // android.widget.ImageView, android.view.View
+    @Override
     protected void onDetachedFromWindow() {
         this.onFocusableChangedListener = null;
         super.onDetachedFromWindow();
@@ -148,22 +146,19 @@ public class CheckableImageButton extends AppCompatImageButton implements Checka
         this.onFocusableChangedListener = onFocusableChangedListener;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class SavedState extends AbsSavedState {
-        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.ClassLoaderCreator<SavedState>() { // from class: com.google.android.material.internal.CheckableImageButton.SavedState.1
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // android.os.Parcelable.ClassLoaderCreator
+    static class SavedState extends AbsSavedState {
+        public static final Parcelable.Creator<SavedState> CREATOR = new Parcelable.ClassLoaderCreator<SavedState>() {
+            @Override
             public SavedState createFromParcel(Parcel parcel, ClassLoader classLoader) {
                 return new SavedState(parcel, classLoader);
             }
 
-            @Override // android.os.Parcelable.Creator
+            @Override
             public SavedState createFromParcel(Parcel parcel) {
                 return new SavedState(parcel, null);
             }
 
-            @Override // android.os.Parcelable.Creator
+            @Override
             public SavedState[] newArray(int i) {
                 return new SavedState[i];
             }
@@ -179,7 +174,7 @@ public class CheckableImageButton extends AppCompatImageButton implements Checka
             readFromParcel(parcel);
         }
 
-        @Override // androidx.customview.view.AbsSavedState, android.os.Parcelable
+        @Override
         public void writeToParcel(Parcel parcel, int i) {
             super.writeToParcel(parcel, i);
             parcel.writeInt(this.checked ? 1 : 0);

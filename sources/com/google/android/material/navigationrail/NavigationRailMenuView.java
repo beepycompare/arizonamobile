@@ -5,7 +5,6 @@ import android.view.View;
 import android.widget.FrameLayout;
 import com.google.android.material.navigation.NavigationBarItemView;
 import com.google.android.material.navigation.NavigationBarMenuView;
-/* loaded from: classes4.dex */
 public class NavigationRailMenuView extends NavigationBarMenuView {
     private int itemMinimumHeight;
     private int itemSpacing;
@@ -22,7 +21,7 @@ public class NavigationRailMenuView extends NavigationBarMenuView {
         setItemActiveIndicatorResizeable(true);
     }
 
-    @Override // android.view.View
+    @Override
     protected void onMeasure(int i, int i2) {
         int measureSharedChildHeights;
         int size = View.MeasureSpec.getSize(i2);
@@ -35,7 +34,7 @@ public class NavigationRailMenuView extends NavigationBarMenuView {
         setMeasuredDimension(View.MeasureSpec.getSize(i), View.resolveSizeAndState(measureSharedChildHeights, i2, 0));
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override
     protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
         int childCount = getChildCount();
         int i5 = i3 - i;
@@ -60,7 +59,7 @@ public class NavigationRailMenuView extends NavigationBarMenuView {
         }
     }
 
-    @Override // com.google.android.material.navigation.NavigationBarMenuView
+    @Override
     protected NavigationBarItemView createNavigationBarItemView(Context context) {
         return new NavigationRailItemView(context);
     }
@@ -127,16 +126,14 @@ public class NavigationRailMenuView extends NavigationBarMenuView {
         return 0;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setMenuGravity(int i) {
+    void setMenuGravity(int i) {
         if (this.layoutParams.gravity != i) {
             this.layoutParams.gravity = i;
             setLayoutParams(this.layoutParams);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getMenuGravity() {
+    int getMenuGravity() {
         return this.layoutParams.gravity;
     }
 

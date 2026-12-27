@@ -3,7 +3,6 @@ package com.google.firebase.analytics;
 import android.app.Activity;
 import android.content.Context;
 import android.os.Bundle;
-import com.arizona.launcher.updater.archive.download.ArchiveNetworkMonitorKt;
 import com.google.android.gms.common.internal.Preconditions;
 import com.google.android.gms.internal.measurement.zzdd;
 import com.google.android.gms.internal.measurement.zzez;
@@ -18,22 +17,16 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import org.checkerframework.checker.nullness.qual.EnsuresNonNull;
-/* compiled from: com.google.android.gms:play-services-measurement-api@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class FirebaseAnalytics {
     private static volatile FirebaseAnalytics zza;
     private final zzez zzb;
     private ExecutorService zzc;
 
-    /* compiled from: com.google.android.gms:play-services-measurement-api@@23.2.0 */
-    /* loaded from: classes4.dex */
     public enum ConsentStatus {
         GRANTED,
         DENIED
     }
 
-    /* compiled from: com.google.android.gms:play-services-measurement-api@@23.2.0 */
-    /* loaded from: classes3.dex */
     public enum ConsentType {
         AD_STORAGE,
         ANALYTICS_STORAGE,
@@ -41,8 +34,6 @@ public final class FirebaseAnalytics {
         AD_PERSONALIZATION
     }
 
-    /* compiled from: com.google.android.gms:play-services-measurement-api@@23.2.0 */
-    /* loaded from: classes6.dex */
     public static class Event {
         public static final String ADD_PAYMENT_INFO = "add_payment_info";
         public static final String ADD_SHIPPING_INFO = "add_shipping_info";
@@ -85,8 +76,6 @@ public final class FirebaseAnalytics {
         }
     }
 
-    /* compiled from: com.google.android.gms:play-services-measurement-api@@23.2.0 */
-    /* loaded from: classes4.dex */
     public static class Param {
         public static final String ACHIEVEMENT_ID = "achievement_id";
         public static final String ACLID = "aclid";
@@ -167,8 +156,6 @@ public final class FirebaseAnalytics {
         }
     }
 
-    /* compiled from: com.google.android.gms:play-services-measurement-api@@23.2.0 */
-    /* loaded from: classes4.dex */
     public static class UserProperty {
         public static final String ALLOW_AD_PERSONALIZATION_SIGNALS = "allow_personalized_ads";
         public static final String SIGN_UP_METHOD = "sign_up_method";
@@ -228,7 +215,7 @@ public final class FirebaseAnalytics {
 
     public String getFirebaseInstanceId() {
         try {
-            return (String) Tasks.await(FirebaseInstallations.getInstance().getId(), ArchiveNetworkMonitorKt.ARCHIVE_NETWORK_RECONNECT_TIMEOUT_MS, TimeUnit.MILLISECONDS);
+            return (String) Tasks.await(FirebaseInstallations.getInstance().getId(), 30000L, TimeUnit.MILLISECONDS);
         } catch (InterruptedException e) {
             throw new IllegalStateException(e);
         } catch (ExecutionException e2) {
@@ -324,8 +311,7 @@ public final class FirebaseAnalytics {
         this.zzb.zzk(null, str, str2, false);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ zzez zza() {
+    final zzez zza() {
         return this.zzb;
     }
 }

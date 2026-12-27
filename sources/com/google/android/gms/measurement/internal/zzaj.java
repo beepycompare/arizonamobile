@@ -1,14 +1,12 @@
 package com.google.android.gms.measurement.internal;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
-final /* synthetic */ class zzaj implements zzak {
-    static final /* synthetic */ zzaj zza = new zzaj();
+final class zzaj implements zzak {
+    static final zzaj zza = new zzaj();
 
-    private /* synthetic */ zzaj() {
+    private zzaj() {
     }
 
-    @Override // com.google.android.gms.measurement.internal.zzak
-    public final /* synthetic */ String zza(String str, String str2) {
+    @Override
+    public final String zza(String str, String str2) {
         return null;
     }
 }

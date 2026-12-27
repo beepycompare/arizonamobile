@@ -6,18 +6,16 @@ import io.reactivex.internal.subscriptions.DeferredScalarSubscription;
 import io.reactivex.internal.subscriptions.SubscriptionHelper;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableCount<T> extends AbstractFlowableWithUpstream<T, Long> {
     public FlowableCount(Flowable<T> flowable) {
         super(flowable);
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super Long> subscriber) {
         this.source.subscribe((FlowableSubscriber) new CountSubscriber(subscriber));
     }
 
-    /* loaded from: classes5.dex */
     static final class CountSubscriber extends DeferredScalarSubscription<Long> implements FlowableSubscriber<Object> {
         private static final long serialVersionUID = 4973004223787171406L;
         long count;
@@ -27,7 +25,7 @@ public final class FlowableCount<T> extends AbstractFlowableWithUpstream<T, Long
             super(subscriber);
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
@@ -36,22 +34,22 @@ public final class FlowableCount<T> extends AbstractFlowableWithUpstream<T, Long
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(Object obj) {
             this.count++;
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             this.downstream.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             complete(Long.valueOf(this.count));
         }
 
-        @Override // io.reactivex.internal.subscriptions.DeferredScalarSubscription, org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             super.cancel();
             this.upstream.cancel();

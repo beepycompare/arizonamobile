@@ -3,21 +3,17 @@ package com.google.android.gms.measurement.internal;
 import android.text.TextUtils;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicReference;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
-public final class zzkh implements Runnable {
-    final /* synthetic */ long zza;
-    final /* synthetic */ zzlj zzb;
+final class zzkh implements Runnable {
+    final long zza;
+    final zzlj zzb;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzkh(zzlj zzljVar, long j) {
+    zzkh(zzlj zzljVar, long j) {
         this.zza = j;
         Objects.requireNonNull(zzljVar);
         this.zzb = zzljVar;
     }
 
-    @Override // java.lang.Runnable
+    @Override
     public final void run() {
         zzlj zzljVar = this.zzb;
         zzljVar.zzg();

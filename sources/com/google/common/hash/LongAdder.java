@@ -6,16 +6,15 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 final class LongAdder extends Striped64 implements Serializable, LongAddable {
     private static final long serialVersionUID = 7249069246863182397L;
 
-    @Override // com.google.common.hash.Striped64
+    @Override
     final long fn(long v, long x) {
         return v + x;
     }
 
-    @Override // com.google.common.hash.LongAddable
+    @Override
     public void add(long x) {
         int length;
         Striped64.Cell cell;
@@ -38,7 +37,7 @@ final class LongAdder extends Striped64 implements Serializable, LongAddable {
         retryUpdate(x, iArr, z);
     }
 
-    @Override // com.google.common.hash.LongAddable
+    @Override
     public void increment() {
         add(1L);
     }
@@ -47,7 +46,7 @@ final class LongAdder extends Striped64 implements Serializable, LongAddable {
         add(-1L);
     }
 
-    @Override // com.google.common.hash.LongAddable
+    @Override
     public long sum() {
         long j = this.base;
         Striped64.Cell[] cellArr = this.cells;
@@ -84,22 +83,22 @@ final class LongAdder extends Striped64 implements Serializable, LongAddable {
         return Long.toString(sum());
     }
 
-    @Override // java.lang.Number
+    @Override
     public long longValue() {
         return sum();
     }
 
-    @Override // java.lang.Number
+    @Override
     public int intValue() {
         return (int) sum();
     }
 
-    @Override // java.lang.Number
+    @Override
     public float floatValue() {
         return (float) sum();
     }
 
-    @Override // java.lang.Number
+    @Override
     public double doubleValue() {
         return sum();
     }

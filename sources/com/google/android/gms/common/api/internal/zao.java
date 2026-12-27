@@ -7,21 +7,17 @@ import com.google.android.gms.common.GoogleApiAvailability;
 import com.google.android.gms.common.api.GoogleApiActivity;
 import com.google.android.gms.common.internal.Preconditions;
 import java.util.Objects;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
-public final class zao implements Runnable {
-    final /* synthetic */ zap zaa;
+final class zao implements Runnable {
+    final zap zaa;
     private final zam zab;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zao(zap zapVar, zam zamVar) {
+    zao(zap zapVar, zam zamVar) {
         Objects.requireNonNull(zapVar);
         this.zaa = zapVar;
         this.zab = zamVar;
     }
 
-    @Override // java.lang.Runnable
+    @Override
     public final void run() {
         zap zapVar = this.zaa;
         if (zapVar.zaa) {

@@ -8,7 +8,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.mobile.R;
-/* loaded from: classes6.dex */
 public final class MessengerProfileMenuLayoutBinding implements ViewBinding {
     public final RecyclerView profileMenuItems;
     private final LinearLayout rootView;
@@ -18,7 +17,7 @@ public final class MessengerProfileMenuLayoutBinding implements ViewBinding {
         this.profileMenuItems = recyclerView;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

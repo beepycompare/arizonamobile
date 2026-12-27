@@ -10,13 +10,10 @@ import android.os.RemoteException;
 import android.util.Log;
 import com.google.android.gms.common.ConnectionResult;
 import com.google.firebase.analytics.FirebaseAnalytics;
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class zzah {
     private static final Uri zza = new Uri.Builder().scheme(FirebaseAnalytics.Param.CONTENT).authority("com.google.android.gms.chimera").build();
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static Intent zza(Context context, zzn zznVar) throws zzaf {
+    static Intent zza(Context context, zzn zznVar) throws zzaf {
         Bundle bundle;
         ContentProviderClient acquireUnstableContentProviderClient;
         String zza2 = zznVar.zza();

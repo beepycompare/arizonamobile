@@ -1,13 +1,11 @@
 package com.androidplot.xy;
 
 import com.androidplot.ui.widget.LegendItem;
-/* loaded from: classes3.dex */
 public class XYLegendItem implements LegendItem {
     public final Object item;
     private final String text;
     public final Type type;
 
-    /* loaded from: classes3.dex */
     public enum Type {
         SERIES,
         REGION
@@ -19,7 +17,7 @@ public class XYLegendItem implements LegendItem {
         this.text = str;
     }
 
-    @Override // com.androidplot.ui.widget.LegendItem
+    @Override
     public String getTitle() {
         return this.text;
     }

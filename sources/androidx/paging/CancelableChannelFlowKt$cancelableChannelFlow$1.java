@@ -12,27 +12,21 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.Job;
 import kotlinx.coroutines.channels.SendChannel;
-/* JADX INFO: Add missing generic type declarations: [T] */
-/* compiled from: CancelableChannelFlow.kt */
 @Metadata(d1 = {"\u0000\f\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002*\b\u0012\u0004\u0012\u0002H\u00020\u0003H\n"}, d2 = {"<anonymous>", "", ExifInterface.GPS_DIRECTION_TRUE, "Landroidx/paging/SimpleProducerScope;"}, k = 3, mv = {2, 1, 0}, xi = 48)
 @DebugMetadata(c = "androidx.paging.CancelableChannelFlowKt$cancelableChannelFlow$1", f = "CancelableChannelFlow.kt", i = {}, l = {31}, m = "invokeSuspend", n = {}, s = {}, v = 1)
-/* loaded from: classes3.dex */
 final class CancelableChannelFlowKt$cancelableChannelFlow$1<T> extends SuspendLambda implements Function2<SimpleProducerScope<T>, Continuation<? super Unit>, Object> {
-    final /* synthetic */ Function2<SimpleProducerScope<T>, Continuation<? super Unit>, Object> $block;
-    final /* synthetic */ Job $controller;
-    private /* synthetic */ Object L$0;
+    final Function2<SimpleProducerScope<T>, Continuation<? super Unit>, Object> $block;
+    final Job $controller;
+    private Object L$0;
     int label;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public CancelableChannelFlowKt$cancelableChannelFlow$1(Job job, Function2<? super SimpleProducerScope<T>, ? super Continuation<? super Unit>, ? extends Object> function2, Continuation<? super CancelableChannelFlowKt$cancelableChannelFlow$1> continuation) {
+    CancelableChannelFlowKt$cancelableChannelFlow$1(Job job, Function2<? super SimpleProducerScope<T>, ? super Continuation<? super Unit>, ? extends Object> function2, Continuation<? super CancelableChannelFlowKt$cancelableChannelFlow$1> continuation) {
         super(2, continuation);
         this.$controller = job;
         this.$block = function2;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         CancelableChannelFlowKt$cancelableChannelFlow$1 cancelableChannelFlowKt$cancelableChannelFlow$1 = new CancelableChannelFlowKt$cancelableChannelFlow$1(this.$controller, this.$block, continuation);
         cancelableChannelFlowKt$cancelableChannelFlow$1.L$0 = obj;
@@ -43,20 +37,20 @@ final class CancelableChannelFlowKt$cancelableChannelFlow$1<T> extends SuspendLa
         return ((CancelableChannelFlowKt$cancelableChannelFlow$1) create(simpleProducerScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.jvm.functions.Function2
-    public /* bridge */ /* synthetic */ Object invoke(Object obj, Continuation<? super Unit> continuation) {
+    @Override
+    public Object invoke(Object obj, Continuation<? super Unit> continuation) {
         return invoke((SimpleProducerScope) ((SimpleProducerScope) obj), continuation);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;
         if (i == 0) {
             ResultKt.throwOnFailure(obj);
             final SimpleProducerScope<T> simpleProducerScope = (SimpleProducerScope) this.L$0;
-            this.$controller.invokeOnCompletion(new Function1() { // from class: androidx.paging.CancelableChannelFlowKt$cancelableChannelFlow$1$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function1
+            this.$controller.invokeOnCompletion(new Function1() {
+                @Override
                 public final Object invoke(Object obj2) {
                     return CancelableChannelFlowKt$cancelableChannelFlow$1.invokeSuspend$lambda$0(SimpleProducerScope.this, (Throwable) obj2);
                 }
@@ -74,8 +68,7 @@ final class CancelableChannelFlowKt$cancelableChannelFlow$1<T> extends SuspendLa
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invokeSuspend$lambda$0(SimpleProducerScope simpleProducerScope, Throwable th) {
+    static final Unit invokeSuspend$lambda$0(SimpleProducerScope simpleProducerScope, Throwable th) {
         SendChannel.close$default(simpleProducerScope, null, 1, null);
         return Unit.INSTANCE;
     }

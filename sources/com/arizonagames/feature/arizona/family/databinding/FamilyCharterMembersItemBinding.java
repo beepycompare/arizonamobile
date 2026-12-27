@@ -10,7 +10,6 @@ import androidx.cardview.widget.CardView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.arizonagames.feature.arizona.family.R;
-/* loaded from: classes3.dex */
 public final class FamilyCharterMembersItemBinding implements ViewBinding {
     public final CardView button;
     public final ImageView isPaid;
@@ -34,7 +33,7 @@ public final class FamilyCharterMembersItemBinding implements ViewBinding {
         this.time = textView4;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

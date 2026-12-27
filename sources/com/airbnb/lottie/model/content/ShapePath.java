@@ -7,7 +7,6 @@ import com.airbnb.lottie.animation.content.ShapeContent;
 import com.airbnb.lottie.model.animatable.AnimatableShapeValue;
 import com.airbnb.lottie.model.layer.BaseLayer;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-/* loaded from: classes3.dex */
 public class ShapePath implements ContentModel {
     private final boolean hidden;
     private final int index;
@@ -29,7 +28,7 @@ public class ShapePath implements ContentModel {
         return this.shapePath;
     }
 
-    @Override // com.airbnb.lottie.model.content.ContentModel
+    @Override
     public Content toContent(LottieDrawable lottieDrawable, LottieComposition lottieComposition, BaseLayer baseLayer) {
         return new ShapeContent(lottieDrawable, baseLayer, this);
     }

@@ -5,7 +5,6 @@ import android.os.IBinder;
 import android.os.IInterface;
 import android.os.Parcel;
 import android.os.RemoteException;
-/* loaded from: classes5.dex */
 public abstract class Ka extends Binder implements La {
     public Ka() {
         attachInterface(this, "ru.vk.store.sdk.install.referrer.GetInstallReferrerCallback");
@@ -22,16 +21,16 @@ public abstract class Ka extends Binder implements La {
         return new Ja(iBinder);
     }
 
-    public abstract /* synthetic */ void a(int i, String str) throws RemoteException;
+    public abstract void a(int i, String str) throws RemoteException;
 
-    public abstract /* synthetic */ void a(String str) throws RemoteException;
+    public abstract void a(String str) throws RemoteException;
 
-    @Override // android.os.IInterface
+    @Override
     public final IBinder asBinder() {
         return this;
     }
 
-    @Override // android.os.Binder
+    @Override
     public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) throws RemoteException {
         if (i >= 1 && i <= 16777215) {
             parcel.enforceInterface("ru.vk.store.sdk.install.referrer.GetInstallReferrerCallback");

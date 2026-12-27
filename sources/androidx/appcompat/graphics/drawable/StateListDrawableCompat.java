@@ -14,14 +14,13 @@ import androidx.core.content.res.TypedArrayUtils;
 import java.io.IOException;
 import org.xmlpull.v1.XmlPullParser;
 import org.xmlpull.v1.XmlPullParserException;
-/* loaded from: classes.dex */
 public class StateListDrawableCompat extends DrawableContainerCompat {
     private static final boolean DEBUG = false;
     private static final String TAG = "StateListDrawableCompat";
     private boolean mMutated;
     private StateListState mStateListState;
 
-    @Override // androidx.appcompat.graphics.drawable.DrawableContainerCompat, android.graphics.drawable.Drawable
+    @Override
     public boolean isStateful() {
         return true;
     }
@@ -37,9 +36,8 @@ public class StateListDrawableCompat extends DrawableContainerCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.appcompat.graphics.drawable.DrawableContainerCompat, android.graphics.drawable.Drawable
-    public boolean onStateChange(int[] iArr) {
+    @Override
+    protected boolean onStateChange(int[] iArr) {
         boolean onStateChange = super.onStateChange(iArr);
         int indexOfStateSet = this.mStateListState.indexOfStateSet(iArr);
         if (indexOfStateSet < 0) {
@@ -101,8 +99,7 @@ public class StateListDrawableCompat extends DrawableContainerCompat {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int[] extractStateSet(AttributeSet attributeSet) {
+    int[] extractStateSet(AttributeSet attributeSet) {
         int attributeCount = attributeSet.getAttributeCount();
         int[] iArr = new int[attributeCount];
         int i = 0;
@@ -140,7 +137,7 @@ public class StateListDrawableCompat extends DrawableContainerCompat {
         return this.mStateListState.indexOfStateSet(iArr);
     }
 
-    @Override // androidx.appcompat.graphics.drawable.DrawableContainerCompat, android.graphics.drawable.Drawable
+    @Override
     public Drawable mutate() {
         if (!this.mMutated && super.mutate() == this) {
             this.mStateListState.mutate();
@@ -149,26 +146,21 @@ public class StateListDrawableCompat extends DrawableContainerCompat {
         return this;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // androidx.appcompat.graphics.drawable.DrawableContainerCompat
+    @Override
     public StateListState cloneConstantState() {
         return new StateListState(this.mStateListState, this, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // androidx.appcompat.graphics.drawable.DrawableContainerCompat
-    public void clearMutated() {
+    @Override
+    void clearMutated() {
         super.clearMutated();
         this.mMutated = false;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes.dex */
-    public static class StateListState extends DrawableContainerCompat.DrawableContainerState {
+    static class StateListState extends DrawableContainerCompat.DrawableContainerState {
         int[][] mStateSets;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public StateListState(StateListState stateListState, StateListDrawableCompat stateListDrawableCompat, Resources resources) {
+        StateListState(StateListState stateListState, StateListDrawableCompat stateListDrawableCompat, Resources resources) {
             super(stateListState, stateListDrawableCompat, resources);
             if (stateListState != null) {
                 this.mStateSets = stateListState.mStateSets;
@@ -177,7 +169,7 @@ public class StateListDrawableCompat extends DrawableContainerCompat {
             }
         }
 
-        @Override // androidx.appcompat.graphics.drawable.DrawableContainerCompat.DrawableContainerState
+        @Override
         void mutate() {
             int[][] iArr = this.mStateSets;
             int[][] iArr2 = new int[iArr.length];
@@ -188,15 +180,13 @@ public class StateListDrawableCompat extends DrawableContainerCompat {
             this.mStateSets = iArr2;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public int addStateSet(int[] iArr, Drawable drawable) {
+        int addStateSet(int[] iArr, Drawable drawable) {
             int addChild = addChild(drawable);
             this.mStateSets[addChild] = iArr;
             return addChild;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public int indexOfStateSet(int[] iArr) {
+        int indexOfStateSet(int[] iArr) {
             int[][] iArr2 = this.mStateSets;
             int childCount = getChildCount();
             for (int i = 0; i < childCount; i++) {
@@ -207,17 +197,17 @@ public class StateListDrawableCompat extends DrawableContainerCompat {
             return -1;
         }
 
-        @Override // android.graphics.drawable.Drawable.ConstantState
+        @Override
         public Drawable newDrawable() {
             return new StateListDrawableCompat(this, null);
         }
 
-        @Override // android.graphics.drawable.Drawable.ConstantState
+        @Override
         public Drawable newDrawable(Resources resources) {
             return new StateListDrawableCompat(this, resources);
         }
 
-        @Override // androidx.appcompat.graphics.drawable.DrawableContainerCompat.DrawableContainerState
+        @Override
         public void growArray(int i, int i2) {
             super.growArray(i, i2);
             int[][] iArr = new int[i2];
@@ -226,15 +216,14 @@ public class StateListDrawableCompat extends DrawableContainerCompat {
         }
     }
 
-    @Override // androidx.appcompat.graphics.drawable.DrawableContainerCompat, android.graphics.drawable.Drawable
+    @Override
     public void applyTheme(Resources.Theme theme) {
         super.applyTheme(theme);
         onStateChange(getState());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // androidx.appcompat.graphics.drawable.DrawableContainerCompat
-    public void setConstantState(DrawableContainerCompat.DrawableContainerState drawableContainerState) {
+    @Override
+    void setConstantState(DrawableContainerCompat.DrawableContainerState drawableContainerState) {
         super.setConstantState(drawableContainerState);
         if (drawableContainerState instanceof StateListState) {
             this.mStateListState = (StateListState) drawableContainerState;
@@ -246,8 +235,7 @@ public class StateListDrawableCompat extends DrawableContainerCompat {
         onStateChange(getState());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public StateListDrawableCompat(StateListState stateListState) {
+    StateListDrawableCompat(StateListState stateListState) {
         if (stateListState != null) {
             setConstantState(stateListState);
         }

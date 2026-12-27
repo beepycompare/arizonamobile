@@ -1,6 +1,4 @@
 package com.google.android.gms.internal.measurement;
-/* compiled from: com.google.android.gms:play-services-measurement-base@@23.2.0 */
-/* loaded from: classes4.dex */
 public enum zzagm {
     DOUBLE(zzagn.DOUBLE, 1),
     FLOAT(zzagn.FLOAT, 5),
@@ -20,7 +18,7 @@ public enum zzagm {
     SFIXED64(zzagn.LONG, 1),
     SINT32(zzagn.INT, 0),
     SINT64(zzagn.LONG, 0);
-    
+
     private final zzagn zzs;
     private final int zzt;
 

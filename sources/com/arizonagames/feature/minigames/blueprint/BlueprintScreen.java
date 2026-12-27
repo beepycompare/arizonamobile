@@ -10,10 +10,13 @@ import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
+import android.widget.TextView;
+import androidx.appcompat.widget.AppCompatButton;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import com.arizonagames.feature.minigames.blueprint.databinding.BlueprintLayoutAkBinding;
 import com.arizonagames.feature.minigames.blueprint.databinding.BlueprintLayoutPmBinding;
 import com.arizonagames.feature.minigames.blueprint.databinding.BlueprintLayoutRpgBinding;
+import com.arizonagames.feature.minigames.blueprint.databinding.BlueprintOfficeBinding;
 import com.arizonagames.feature.minigames.blueprint.databinding.BlueprintPipeFiveBinding;
 import com.arizonagames.feature.minigames.blueprint.databinding.BlueprintPipeFourBinding;
 import com.arizonagames.feature.minigames.blueprint.databinding.BlueprintPipeOneBinding;
@@ -40,23 +43,21 @@ import ru.mrlargha.commonui.core.UIElementID;
 import ru.mrlargha.commonui.core.cache.UIElementEvictionReason;
 import ru.mrlargha.commonui.utils.MapperKt;
 import ru.mrlargha.commonui.utils.UtilsKt;
-/* compiled from: BlueprintScreen.kt */
-@Metadata(d1 = {"\u0000l\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\f\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u000e\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0003\u0018\u00002\u00020\u0001:\u0001:B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u0016\u0010\u0016\u001a\u00020\u00172\f\u0010\u0018\u001a\b\u0012\u0004\u0012\u00020\u00170\u0019H\u0002J\b\u0010\u001a\u001a\u00020\u0017H\u0002J\u0010\u0010\u001b\u001a\u00020\u00172\u0006\u0010\u001c\u001a\u00020\u001dH\u0002J\b\u0010\u001e\u001a\u00020\u0017H\u0002J\b\u0010\u001f\u001a\u00020\u0017H\u0002J\u0010\u0010 \u001a\u00020\u00172\u0006\u0010\u001c\u001a\u00020\u001dH\u0002J\b\u0010!\u001a\u00020\u0017H\u0002J\b\u0010\"\u001a\u00020\u0017H\u0002J\b\u0010#\u001a\u00020\u0017H\u0002J\b\u0010$\u001a\u00020\u0017H\u0002J\b\u0010%\u001a\u00020\u0017H\u0002J\b\u0010&\u001a\u00020\u0017H\u0002J\b\u0010'\u001a\u00020\u0017H\u0002J\b\u0010(\u001a\u00020\u0017H\u0002J&\u0010)\u001a\u00020\u0017*\u00020*2\n\b\u0002\u0010+\u001a\u0004\u0018\u00010*2\f\u0010,\u001a\b\u0012\u0004\u0012\u00020\u00170\u0019H\u0002J&\u0010-\u001a\u00020\u0017*\u00020*2\n\b\u0002\u0010+\u001a\u0004\u0018\u00010*2\f\u0010,\u001a\b\u0012\u0004\u0012\u00020\u00170\u0019H\u0002J\b\u0010.\u001a\u00020\u0017H\u0002J\u0018\u0010/\u001a\u00020\u00172\u0006\u00100\u001a\u0002012\u0006\u00102\u001a\u00020\u0005H\u0016J\u0010\u00103\u001a\u00020\u00172\u0006\u00100\u001a\u000201H\u0002J\u0010\u00104\u001a\u00020\u00172\u0006\u00105\u001a\u00020\u000fH\u0016J\u0010\u00106\u001a\u00020\u00172\u0006\u00107\u001a\u000208H\u0016J\b\u00109\u001a\u00020\u0017H\u0002R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\f\u001a\u0004\u0018\u00010\rX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u000fX\u0082\u000e¢\u0006\u0002\n\u0000R\u0016\u0010\u0010\u001a\n \u0012*\u0004\u0018\u00010\u00110\u0011X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0014\u001a\u00020\u0015X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006;"}, d2 = {"Lcom/arizonagames/feature/minigames/blueprint/BlueprintScreen;", "Lru/mrlargha/commonui/core/SAMPUIElement;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "<init>", "(Landroid/app/Activity;I)V", "blueprintScreen", "Landroidx/constraintlayout/widget/ConstraintLayout;", "blueprintBinding", "Lcom/arizonagames/feature/minigames/blueprint/databinding/BlueprintScreenBinding;", "showLastAreaTimer", "Landroid/os/CountDownTimer;", "isSoundPoolReleased", "", "soundPool", "Landroid/media/SoundPool;", "kotlin.jvm.PlatformType", "soundId", "topHalloweenAdapter", "Lcom/arizonagames/feature/minigames/blueprint/HalloweenAdapter;", "startLastAreaTimer", "", "onFinish", "Lkotlin/Function0;", "closeScreen", "showBlueprintScreen", "response", "Lcom/arizonagames/feature/minigames/blueprint/BlueprintResponse;", "showHalloween", "showSnowmen", "rewardsPanelInitialize", "showAkWeapon", "showRpgWeapon", "showPMWeapon", "showPipeOne", "showPipeTwo", "showPipeThree", "showPipeFour", "showPipeFive", "clickOnPipe", "Landroid/view/View;", "touch", "onClick", "clickOnWeapon", "invisibleOtherWeaponPages", "onBackendMessageHandled", "data", "", "subId", "setSelectedItem", "setVisibility", "visible", "onRemovedFromStore", "reason", "Lru/mrlargha/commonui/core/cache/UIElementEvictionReason;", "releaseSoundPool", "Spawner", "blueprint"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes.dex */
+import ru.mrlargha.commonui.utils.ui.CustomCardView;
+@Metadata(d1 = {"\u0000z\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\r\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0003\u0018\u00002\u00020\u0001:\u0001AB\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u0016\u0010\u0018\u001a\u00020\u00192\f\u0010\u001a\u001a\b\u0012\u0004\u0012\u00020\u00190\u001bH\u0002J\b\u0010\u001c\u001a\u00020\u0019H\u0002J\b\u0010\u001d\u001a\u00020\u0019H\u0002J\b\u0010\u001e\u001a\u00020\u0019H\u0002J\u0010\u0010\u001f\u001a\u00020\u00192\u0006\u0010 \u001a\u00020!H\u0002J\u0010\u0010\"\u001a\u00020\u00192\u0006\u0010 \u001a\u00020!H\u0002J\b\u0010#\u001a\u00020\u0019H\u0002J\b\u0010$\u001a\u00020\u0019H\u0002J\u0010\u0010%\u001a\u00020\u00192\u0006\u0010 \u001a\u00020!H\u0002J\b\u0010&\u001a\u00020\u0019H\u0002J\b\u0010'\u001a\u00020\u0019H\u0002J\b\u0010(\u001a\u00020\u0019H\u0002J\b\u0010)\u001a\u00020\u0019H\u0002J\b\u0010*\u001a\u00020\u0019H\u0002J\b\u0010+\u001a\u00020\u0019H\u0002J\b\u0010,\u001a\u00020\u0019H\u0002J\b\u0010-\u001a\u00020\u0019H\u0002J&\u0010.\u001a\u00020\u0019*\u00020/2\n\b\u0002\u00100\u001a\u0004\u0018\u00010/2\f\u00101\u001a\b\u0012\u0004\u0012\u00020\u00190\u001bH\u0002J&\u00102\u001a\u00020\u0019*\u00020/2\n\b\u0002\u00100\u001a\u0004\u0018\u00010/2\f\u00101\u001a\b\u0012\u0004\u0012\u00020\u00190\u001bH\u0002J\b\u00103\u001a\u00020\u0019H\u0002J\u0018\u00104\u001a\u00020\u00192\u0006\u00105\u001a\u0002062\u0006\u00107\u001a\u00020\u0005H\u0016J\u0016\u00108\u001a\b\u0012\u0004\u0012\u00020\u0005092\u0006\u00105\u001a\u000206H\u0002J\u0010\u0010:\u001a\u00020\u00192\u0006\u00105\u001a\u000206H\u0002J\u0010\u0010;\u001a\u00020\u00192\u0006\u0010<\u001a\u00020\u0011H\u0016J\u0010\u0010=\u001a\u00020\u00192\u0006\u0010>\u001a\u00020?H\u0016J\b\u0010@\u001a\u00020\u0019H\u0002R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u000e\u001a\u0004\u0018\u00010\u000fX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0011X\u0082\u000e¢\u0006\u0002\n\u0000R\u0016\u0010\u0012\u001a\n \u0014*\u0004\u0018\u00010\u00130\u0013X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0015\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0017X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006B"}, d2 = {"Lcom/arizonagames/feature/minigames/blueprint/BlueprintScreen;", "Lru/mrlargha/commonui/core/SAMPUIElement;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "<init>", "(Landroid/app/Activity;I)V", "blueprintScreen", "Landroidx/constraintlayout/widget/ConstraintLayout;", "blueprintBinding", "Lcom/arizonagames/feature/minigames/blueprint/databinding/BlueprintScreenBinding;", "officeController", "Lcom/arizonagames/feature/minigames/blueprint/OfficeBlueprintController;", "showLastAreaTimer", "Landroid/os/CountDownTimer;", "isSoundPoolReleased", "", "soundPool", "Landroid/media/SoundPool;", "kotlin.jvm.PlatformType", "soundId", "topHalloweenAdapter", "Lcom/arizonagames/feature/minigames/blueprint/HalloweenAdapter;", "startLastAreaTimer", "", "onFinish", "Lkotlin/Function0;", "closeScreen", "closeOfficeScreen", "cancelOfficeCompletionTimer", "showBlueprintScreen", "response", "Lcom/arizonagames/feature/minigames/blueprint/BlueprintResponse;", "showOffice", "showHalloween", "showSnowmen", "rewardsPanelInitialize", "showAkWeapon", "showRpgWeapon", "showPMWeapon", "showPipeOne", "showPipeTwo", "showPipeThree", "showPipeFour", "showPipeFive", "clickOnPipe", "Landroid/view/View;", "touch", "onClick", "clickOnWeapon", "invisibleOtherWeaponPages", "onBackendMessageHandled", "data", "", "subId", "parseOfficeSelectedItems", "", "setSelectedItem", "setVisibility", "visible", "onRemovedFromStore", "reason", "Lru/mrlargha/commonui/core/cache/UIElementEvictionReason;", "releaseSoundPool", "Spawner", "blueprint"}, k = 1, mv = {2, 4, 0}, xi = 48)
 public final class BlueprintScreen extends SAMPUIElement {
     private final BlueprintScreenBinding blueprintBinding;
     private final ConstraintLayout blueprintScreen;
     private boolean isSoundPoolReleased;
+    private final OfficeBlueprintController officeController;
     private CountDownTimer showLastAreaTimer;
     private final int soundId;
     private final SoundPool soundPool;
     private final HalloweenAdapter topHalloweenAdapter;
 
-    /* compiled from: BlueprintScreen.kt */
     @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
 
         static {
             int[] iArr = new int[WeaponType.values().length];
@@ -108,11 +109,14 @@ public final class BlueprintScreen extends SAMPUIElement {
                 iArr[WeaponType.SNOWMEN.ordinal()] = 12;
             } catch (NoSuchFieldError unused12) {
             }
+            try {
+                iArr[WeaponType.OFFICE.ordinal()] = 13;
+            } catch (NoSuchFieldError unused13) {
+            }
             $EnumSwitchMapping$0 = iArr;
         }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public BlueprintScreen(Activity targetActivity, int i) {
         super(targetActivity, i);
         Intrinsics.checkNotNullParameter(targetActivity, "targetActivity");
@@ -123,16 +127,29 @@ public final class BlueprintScreen extends SAMPUIElement {
         BlueprintScreenBinding bind = BlueprintScreenBinding.bind(constraintLayout);
         Intrinsics.checkNotNullExpressionValue(bind, "bind(...)");
         this.blueprintBinding = bind;
+        BlueprintOfficeBinding officeContainer = bind.officeContainer;
+        Intrinsics.checkNotNullExpressionValue(officeContainer, "officeContainer");
+        this.officeController = new OfficeBlueprintController(officeContainer, new Function1() {
+            @Override
+            public final Object invoke(Object obj) {
+                return BlueprintScreen.officeController$lambda$0(BlueprintScreen.this, ((Integer) obj).intValue());
+            }
+        }, new Function0() {
+            @Override
+            public final Object invoke() {
+                return BlueprintScreen.officeController$lambda$1(BlueprintScreen.this);
+            }
+        });
         SoundPool build = new SoundPool.Builder().setMaxStreams(5).setAudioAttributes(new AudioAttributes.Builder().setUsage(14).setContentType(4).build()).build();
         this.soundPool = build;
         this.soundId = build.load(targetActivity, R.raw.road_pipe_click, 1);
-        this.topHalloweenAdapter = new HalloweenAdapter(new Function1() { // from class: com.arizonagames.feature.minigames.blueprint.BlueprintScreen$$ExternalSyntheticLambda40
-            @Override // kotlin.jvm.functions.Function1
+        this.topHalloweenAdapter = new HalloweenAdapter(new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return BlueprintScreen.topHalloweenAdapter$lambda$0(BlueprintScreen.this, ((Integer) obj).intValue());
             }
-        }, new Function0() { // from class: com.arizonagames.feature.minigames.blueprint.BlueprintScreen$$ExternalSyntheticLambda41
-            @Override // kotlin.jvm.functions.Function0
+        }, new Function0() {
+            @Override
             public final Object invoke() {
                 return BlueprintScreen.topHalloweenAdapter$lambda$1(BlueprintScreen.this);
             }
@@ -143,26 +160,53 @@ public final class BlueprintScreen extends SAMPUIElement {
         } else {
             bind.imgMoney.setImageResource(ru.mrlargha.commonui.R.drawable.blueprint_ic_rub);
         }
-        bind.btnClose.setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.minigames.blueprint.BlueprintScreen$$ExternalSyntheticLambda42
-            @Override // android.view.View.OnClickListener
+        bind.btnClose.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 BlueprintScreen.lambda$0$0(BlueprintScreen.this, view);
             }
         });
+        bind.officeContainer.officeBtnClose.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public final void onClick(View view) {
+                BlueprintScreen.lambda$0$1(BlueprintScreen.this, view);
+            }
+        });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit topHalloweenAdapter$lambda$0(BlueprintScreen blueprintScreen, int i) {
+    static final Unit officeController$lambda$0(BlueprintScreen blueprintScreen, int i) {
+        SAMPUIElement.notifyClick$default(blueprintScreen, 2, i, null, 4, null);
+        return Unit.INSTANCE;
+    }
+
+    static final Unit officeController$lambda$1(final BlueprintScreen blueprintScreen) {
+        blueprintScreen.startLastAreaTimer(new Function0() {
+            @Override
+            public final Object invoke() {
+                Unit officeController$lambda$1$0;
+                officeController$lambda$1$0 = BlueprintScreen.officeController$lambda$1$0(BlueprintScreen.this);
+                return officeController$lambda$1$0;
+            }
+        });
+        return Unit.INSTANCE;
+    }
+
+    public static final Unit officeController$lambda$1$0(BlueprintScreen blueprintScreen) {
+        SAMPUIElement.notifyClick$default(blueprintScreen, 1, -1, null, 4, null);
+        blueprintScreen.closeOfficeScreen();
+        return Unit.INSTANCE;
+    }
+
+    static final Unit topHalloweenAdapter$lambda$0(BlueprintScreen blueprintScreen, int i) {
         blueprintScreen.soundPool.play(blueprintScreen.soundId, 1.0f, 1.0f, 0, 0, 1.0f);
         SAMPUIElement.notifyClick$default(blueprintScreen, 2, i, null, 4, null);
         Log.d("blueprint", "item id: " + i);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit topHalloweenAdapter$lambda$1(final BlueprintScreen blueprintScreen) {
-        blueprintScreen.startLastAreaTimer(new Function0() { // from class: com.arizonagames.feature.minigames.blueprint.BlueprintScreen$$ExternalSyntheticLambda23
-            @Override // kotlin.jvm.functions.Function0
+    static final Unit topHalloweenAdapter$lambda$1(final BlueprintScreen blueprintScreen) {
+        blueprintScreen.startLastAreaTimer(new Function0() {
+            @Override
             public final Object invoke() {
                 Unit unit;
                 unit = BlueprintScreen.topHalloweenAdapter$lambda$1$0(BlueprintScreen.this);
@@ -172,17 +216,20 @@ public final class BlueprintScreen extends SAMPUIElement {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit topHalloweenAdapter$lambda$1$0(BlueprintScreen blueprintScreen) {
         SAMPUIElement.notifyClick$default(blueprintScreen, 1, -1, null, 4, null);
         blueprintScreen.closeScreen();
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void lambda$0$0(BlueprintScreen blueprintScreen, View view) {
+    static final void lambda$0$0(BlueprintScreen blueprintScreen, View view) {
         SAMPUIElement.notifyClick$default(blueprintScreen, 0, -1, null, 4, null);
         blueprintScreen.closeScreen();
+    }
+
+    static final void lambda$0$1(BlueprintScreen blueprintScreen, View view) {
+        SAMPUIElement.notifyClick$default(blueprintScreen, 0, -1, null, 4, null);
+        blueprintScreen.closeOfficeScreen();
     }
 
     private final void startLastAreaTimer(final Function0<Unit> function0) {
@@ -193,18 +240,16 @@ public final class BlueprintScreen extends SAMPUIElement {
             }
             this.showLastAreaTimer = null;
         }
-        CountDownTimer countDownTimer2 = new CountDownTimer() { // from class: com.arizonagames.feature.minigames.blueprint.BlueprintScreen$startLastAreaTimer$1
-            @Override // android.os.CountDownTimer
+        CountDownTimer countDownTimer2 = new CountDownTimer() {
+            @Override
             public void onTick(long j) {
             }
 
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
             {
                 super(1000L, 500L);
             }
 
-            @Override // android.os.CountDownTimer
+            @Override
             public void onFinish() {
                 function0.invoke();
             }
@@ -217,6 +262,18 @@ public final class BlueprintScreen extends SAMPUIElement {
     private final void closeScreen() {
         getNotifier().setUIElementVisible(UIElementID.BLUEPRINT.getId(), false);
         getNotifier().requestRemoveUIElement(this);
+    }
+
+    private final void closeOfficeScreen() {
+        getNotifier().requestRemoveUIElement(this);
+    }
+
+    private final void cancelOfficeCompletionTimer() {
+        CountDownTimer countDownTimer = this.showLastAreaTimer;
+        if (countDownTimer != null) {
+            countDownTimer.cancel();
+        }
+        this.showLastAreaTimer = null;
     }
 
     private final void showBlueprintScreen(BlueprintResponse blueprintResponse) {
@@ -259,9 +316,53 @@ public final class BlueprintScreen extends SAMPUIElement {
             case 12:
                 showSnowmen();
                 return;
+            case 13:
+                showOffice(blueprintResponse);
+                return;
             default:
                 throw new NoWhenBranchMatchedException();
         }
+    }
+
+    private final void showOffice(BlueprintResponse blueprintResponse) {
+        cancelOfficeCompletionTimer();
+        BlueprintScreenBinding blueprintScreenBinding = this.blueprintBinding;
+        FrameLayout root = blueprintScreenBinding.officeContainer.getRoot();
+        Intrinsics.checkNotNullExpressionValue(root, "getRoot(...)");
+        root.setVisibility(0);
+        AppCompatButton btnClose = blueprintScreenBinding.btnClose;
+        Intrinsics.checkNotNullExpressionValue(btnClose, "btnClose");
+        btnClose.setVisibility(8);
+        TextView weaponTitle = blueprintScreenBinding.weaponTitle;
+        Intrinsics.checkNotNullExpressionValue(weaponTitle, "weaponTitle");
+        weaponTitle.setVisibility(8);
+        LinearLayout infoPanel = blueprintScreenBinding.infoPanel;
+        Intrinsics.checkNotNullExpressionValue(infoPanel, "infoPanel");
+        infoPanel.setVisibility(8);
+        LinearLayout rewardsPanelContainer = blueprintScreenBinding.rewardsPanelContainer;
+        Intrinsics.checkNotNullExpressionValue(rewardsPanelContainer, "rewardsPanelContainer");
+        rewardsPanelContainer.setVisibility(8);
+        blueprintScreenBinding.officeContainer.officeMoneyText.setText(String.valueOf(blueprintResponse.getMoney()));
+        blueprintScreenBinding.officeContainer.officeExperienceText.setText(String.valueOf(blueprintResponse.getExperience()));
+        blueprintScreenBinding.officeContainer.officeDraftsText.setText(String.valueOf(blueprintResponse.getDrafts()));
+        LinearLayout officeMoneyContainer = blueprintScreenBinding.officeContainer.officeMoneyContainer;
+        Intrinsics.checkNotNullExpressionValue(officeMoneyContainer, "officeMoneyContainer");
+        boolean z = true;
+        officeMoneyContainer.setVisibility(blueprintResponse.getMoney() == 0 ? 8 : 0);
+        LinearLayout officeExperienceContainer = blueprintScreenBinding.officeContainer.officeExperienceContainer;
+        Intrinsics.checkNotNullExpressionValue(officeExperienceContainer, "officeExperienceContainer");
+        officeExperienceContainer.setVisibility(blueprintResponse.getExperience() == 0 ? 8 : 0);
+        LinearLayout officeDraftsContainer = blueprintScreenBinding.officeContainer.officeDraftsContainer;
+        Intrinsics.checkNotNullExpressionValue(officeDraftsContainer, "officeDraftsContainer");
+        officeDraftsContainer.setVisibility(blueprintResponse.getDrafts() == 0 ? 8 : 0);
+        CustomCardView officeRewardsPanel = blueprintScreenBinding.officeContainer.officeRewardsPanel;
+        Intrinsics.checkNotNullExpressionValue(officeRewardsPanel, "officeRewardsPanel");
+        CustomCardView customCardView = officeRewardsPanel;
+        if (blueprintResponse.getMoney() != 0 || blueprintResponse.getExperience() != 0 || blueprintResponse.getDrafts() != 0) {
+            z = false;
+        }
+        customCardView.setVisibility(z ? 8 : 0);
+        this.officeController.start();
     }
 
     private final void showHalloween() {
@@ -315,8 +416,8 @@ public final class BlueprintScreen extends SAMPUIElement {
         final BlueprintLayoutAkBinding blueprintLayoutAkBinding = this.blueprintBinding.akContainer;
         RelativeLayout akTouchAreaStage1 = blueprintLayoutAkBinding.akTouchAreaStage1;
         Intrinsics.checkNotNullExpressionValue(akTouchAreaStage1, "akTouchAreaStage1");
-        clickOnWeapon(akTouchAreaStage1, blueprintLayoutAkBinding.akTouchAreaStage2, new Function0() { // from class: com.arizonagames.feature.minigames.blueprint.BlueprintScreen$$ExternalSyntheticLambda24
-            @Override // kotlin.jvm.functions.Function0
+        clickOnWeapon(akTouchAreaStage1, blueprintLayoutAkBinding.akTouchAreaStage2, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit showAkWeapon$lambda$0$0;
                 showAkWeapon$lambda$0$0 = BlueprintScreen.showAkWeapon$lambda$0$0(BlueprintLayoutAkBinding.this);
@@ -325,8 +426,8 @@ public final class BlueprintScreen extends SAMPUIElement {
         });
         RelativeLayout akTouchAreaStage2 = blueprintLayoutAkBinding.akTouchAreaStage2;
         Intrinsics.checkNotNullExpressionValue(akTouchAreaStage2, "akTouchAreaStage2");
-        clickOnWeapon(akTouchAreaStage2, blueprintLayoutAkBinding.akTouchAreaStage3, new Function0() { // from class: com.arizonagames.feature.minigames.blueprint.BlueprintScreen$$ExternalSyntheticLambda25
-            @Override // kotlin.jvm.functions.Function0
+        clickOnWeapon(akTouchAreaStage2, blueprintLayoutAkBinding.akTouchAreaStage3, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit showAkWeapon$lambda$0$1;
                 showAkWeapon$lambda$0$1 = BlueprintScreen.showAkWeapon$lambda$0$1(BlueprintLayoutAkBinding.this);
@@ -335,8 +436,8 @@ public final class BlueprintScreen extends SAMPUIElement {
         });
         RelativeLayout akTouchAreaStage3 = blueprintLayoutAkBinding.akTouchAreaStage3;
         Intrinsics.checkNotNullExpressionValue(akTouchAreaStage3, "akTouchAreaStage3");
-        clickOnWeapon(akTouchAreaStage3, blueprintLayoutAkBinding.akTouchAreaStage4, new Function0() { // from class: com.arizonagames.feature.minigames.blueprint.BlueprintScreen$$ExternalSyntheticLambda26
-            @Override // kotlin.jvm.functions.Function0
+        clickOnWeapon(akTouchAreaStage3, blueprintLayoutAkBinding.akTouchAreaStage4, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit showAkWeapon$lambda$0$2;
                 showAkWeapon$lambda$0$2 = BlueprintScreen.showAkWeapon$lambda$0$2(BlueprintLayoutAkBinding.this);
@@ -345,8 +446,8 @@ public final class BlueprintScreen extends SAMPUIElement {
         });
         RelativeLayout akTouchAreaStage4 = blueprintLayoutAkBinding.akTouchAreaStage4;
         Intrinsics.checkNotNullExpressionValue(akTouchAreaStage4, "akTouchAreaStage4");
-        clickOnWeapon(akTouchAreaStage4, blueprintLayoutAkBinding.akTouchAreaStage5, new Function0() { // from class: com.arizonagames.feature.minigames.blueprint.BlueprintScreen$$ExternalSyntheticLambda27
-            @Override // kotlin.jvm.functions.Function0
+        clickOnWeapon(akTouchAreaStage4, blueprintLayoutAkBinding.akTouchAreaStage5, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit showAkWeapon$lambda$0$3;
                 showAkWeapon$lambda$0$3 = BlueprintScreen.showAkWeapon$lambda$0$3(BlueprintLayoutAkBinding.this);
@@ -355,8 +456,8 @@ public final class BlueprintScreen extends SAMPUIElement {
         });
         RelativeLayout akTouchAreaStage5 = blueprintLayoutAkBinding.akTouchAreaStage5;
         Intrinsics.checkNotNullExpressionValue(akTouchAreaStage5, "akTouchAreaStage5");
-        clickOnWeapon$default(this, akTouchAreaStage5, null, new Function0() { // from class: com.arizonagames.feature.minigames.blueprint.BlueprintScreen$$ExternalSyntheticLambda28
-            @Override // kotlin.jvm.functions.Function0
+        clickOnWeapon$default(this, akTouchAreaStage5, null, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit showAkWeapon$lambda$0$4;
                 showAkWeapon$lambda$0$4 = BlueprintScreen.showAkWeapon$lambda$0$4(BlueprintLayoutAkBinding.this, this);
@@ -367,35 +468,30 @@ public final class BlueprintScreen extends SAMPUIElement {
         blueprintLayoutAkBinding.akTouchAreaStage1.setVisibility(0);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit showAkWeapon$lambda$0$0(BlueprintLayoutAkBinding blueprintLayoutAkBinding) {
         blueprintLayoutAkBinding.akImage.setImageResource(R.drawable.ak_stage_1);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit showAkWeapon$lambda$0$1(BlueprintLayoutAkBinding blueprintLayoutAkBinding) {
         blueprintLayoutAkBinding.akImage.setImageResource(R.drawable.ak_stage_2);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit showAkWeapon$lambda$0$2(BlueprintLayoutAkBinding blueprintLayoutAkBinding) {
         blueprintLayoutAkBinding.akImage.setImageResource(R.drawable.ak_stage_3);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit showAkWeapon$lambda$0$3(BlueprintLayoutAkBinding blueprintLayoutAkBinding) {
         blueprintLayoutAkBinding.akImage.setImageResource(R.drawable.ak_stage_4);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit showAkWeapon$lambda$0$4(BlueprintLayoutAkBinding blueprintLayoutAkBinding, final BlueprintScreen blueprintScreen) {
         blueprintLayoutAkBinding.akImage.setImageResource(R.drawable.ak_stage_5);
-        blueprintScreen.startLastAreaTimer(new Function0() { // from class: com.arizonagames.feature.minigames.blueprint.BlueprintScreen$$ExternalSyntheticLambda15
-            @Override // kotlin.jvm.functions.Function0
+        blueprintScreen.startLastAreaTimer(new Function0() {
+            @Override
             public final Object invoke() {
                 Unit showAkWeapon$lambda$0$4$0;
                 showAkWeapon$lambda$0$4$0 = BlueprintScreen.showAkWeapon$lambda$0$4$0(BlueprintScreen.this);
@@ -405,7 +501,6 @@ public final class BlueprintScreen extends SAMPUIElement {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit showAkWeapon$lambda$0$4$0(BlueprintScreen blueprintScreen) {
         SAMPUIElement.notifyClick$default(blueprintScreen, 1, -1, null, 4, null);
         blueprintScreen.closeScreen();
@@ -416,8 +511,8 @@ public final class BlueprintScreen extends SAMPUIElement {
         final BlueprintLayoutRpgBinding blueprintLayoutRpgBinding = this.blueprintBinding.rpgContainer;
         RelativeLayout rpgTouchAreaStage1 = blueprintLayoutRpgBinding.rpgTouchAreaStage1;
         Intrinsics.checkNotNullExpressionValue(rpgTouchAreaStage1, "rpgTouchAreaStage1");
-        clickOnWeapon(rpgTouchAreaStage1, blueprintLayoutRpgBinding.rpgTouchAreaStage2, new Function0() { // from class: com.arizonagames.feature.minigames.blueprint.BlueprintScreen$$ExternalSyntheticLambda44
-            @Override // kotlin.jvm.functions.Function0
+        clickOnWeapon(rpgTouchAreaStage1, blueprintLayoutRpgBinding.rpgTouchAreaStage2, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit showRpgWeapon$lambda$0$0;
                 showRpgWeapon$lambda$0$0 = BlueprintScreen.showRpgWeapon$lambda$0$0(BlueprintLayoutRpgBinding.this);
@@ -426,8 +521,8 @@ public final class BlueprintScreen extends SAMPUIElement {
         });
         RelativeLayout rpgTouchAreaStage2 = blueprintLayoutRpgBinding.rpgTouchAreaStage2;
         Intrinsics.checkNotNullExpressionValue(rpgTouchAreaStage2, "rpgTouchAreaStage2");
-        clickOnWeapon(rpgTouchAreaStage2, blueprintLayoutRpgBinding.rpgTouchAreaStage3, new Function0() { // from class: com.arizonagames.feature.minigames.blueprint.BlueprintScreen$$ExternalSyntheticLambda46
-            @Override // kotlin.jvm.functions.Function0
+        clickOnWeapon(rpgTouchAreaStage2, blueprintLayoutRpgBinding.rpgTouchAreaStage3, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit showRpgWeapon$lambda$0$1;
                 showRpgWeapon$lambda$0$1 = BlueprintScreen.showRpgWeapon$lambda$0$1(BlueprintLayoutRpgBinding.this);
@@ -436,8 +531,8 @@ public final class BlueprintScreen extends SAMPUIElement {
         });
         RelativeLayout rpgTouchAreaStage3 = blueprintLayoutRpgBinding.rpgTouchAreaStage3;
         Intrinsics.checkNotNullExpressionValue(rpgTouchAreaStage3, "rpgTouchAreaStage3");
-        clickOnWeapon(rpgTouchAreaStage3, blueprintLayoutRpgBinding.rpgTouchAreaStage4, new Function0() { // from class: com.arizonagames.feature.minigames.blueprint.BlueprintScreen$$ExternalSyntheticLambda47
-            @Override // kotlin.jvm.functions.Function0
+        clickOnWeapon(rpgTouchAreaStage3, blueprintLayoutRpgBinding.rpgTouchAreaStage4, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit showRpgWeapon$lambda$0$2;
                 showRpgWeapon$lambda$0$2 = BlueprintScreen.showRpgWeapon$lambda$0$2(BlueprintLayoutRpgBinding.this);
@@ -446,8 +541,8 @@ public final class BlueprintScreen extends SAMPUIElement {
         });
         RelativeLayout rpgTouchAreaStage4 = blueprintLayoutRpgBinding.rpgTouchAreaStage4;
         Intrinsics.checkNotNullExpressionValue(rpgTouchAreaStage4, "rpgTouchAreaStage4");
-        clickOnWeapon$default(this, rpgTouchAreaStage4, null, new Function0() { // from class: com.arizonagames.feature.minigames.blueprint.BlueprintScreen$$ExternalSyntheticLambda48
-            @Override // kotlin.jvm.functions.Function0
+        clickOnWeapon$default(this, rpgTouchAreaStage4, null, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit showRpgWeapon$lambda$0$3;
                 showRpgWeapon$lambda$0$3 = BlueprintScreen.showRpgWeapon$lambda$0$3(BlueprintLayoutRpgBinding.this, this);
@@ -458,29 +553,25 @@ public final class BlueprintScreen extends SAMPUIElement {
         blueprintLayoutRpgBinding.rpgTouchAreaStage1.setVisibility(0);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit showRpgWeapon$lambda$0$0(BlueprintLayoutRpgBinding blueprintLayoutRpgBinding) {
         blueprintLayoutRpgBinding.rpgImage.setImageResource(R.drawable.rpg_stage_1);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit showRpgWeapon$lambda$0$1(BlueprintLayoutRpgBinding blueprintLayoutRpgBinding) {
         blueprintLayoutRpgBinding.rpgImage.setImageResource(R.drawable.rpg_stage_2);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit showRpgWeapon$lambda$0$2(BlueprintLayoutRpgBinding blueprintLayoutRpgBinding) {
         blueprintLayoutRpgBinding.rpgImage.setImageResource(R.drawable.rpg_stage_3);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit showRpgWeapon$lambda$0$3(BlueprintLayoutRpgBinding blueprintLayoutRpgBinding, final BlueprintScreen blueprintScreen) {
         blueprintLayoutRpgBinding.rpgImage.setImageResource(R.drawable.rpg_stage_4);
-        blueprintScreen.startLastAreaTimer(new Function0() { // from class: com.arizonagames.feature.minigames.blueprint.BlueprintScreen$$ExternalSyntheticLambda43
-            @Override // kotlin.jvm.functions.Function0
+        blueprintScreen.startLastAreaTimer(new Function0() {
+            @Override
             public final Object invoke() {
                 Unit showRpgWeapon$lambda$0$3$0;
                 showRpgWeapon$lambda$0$3$0 = BlueprintScreen.showRpgWeapon$lambda$0$3$0(BlueprintScreen.this);
@@ -490,7 +581,6 @@ public final class BlueprintScreen extends SAMPUIElement {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit showRpgWeapon$lambda$0$3$0(BlueprintScreen blueprintScreen) {
         SAMPUIElement.notifyClick$default(blueprintScreen, 1, -1, null, 4, null);
         blueprintScreen.closeScreen();
@@ -501,8 +591,8 @@ public final class BlueprintScreen extends SAMPUIElement {
         final BlueprintLayoutPmBinding blueprintLayoutPmBinding = this.blueprintBinding.pmContainer;
         RelativeLayout pmTouchAreaStage1 = blueprintLayoutPmBinding.pmTouchAreaStage1;
         Intrinsics.checkNotNullExpressionValue(pmTouchAreaStage1, "pmTouchAreaStage1");
-        clickOnWeapon(pmTouchAreaStage1, blueprintLayoutPmBinding.pmTouchAreaStage2, new Function0() { // from class: com.arizonagames.feature.minigames.blueprint.BlueprintScreen$$ExternalSyntheticLambda11
-            @Override // kotlin.jvm.functions.Function0
+        clickOnWeapon(pmTouchAreaStage1, blueprintLayoutPmBinding.pmTouchAreaStage2, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit showPMWeapon$lambda$0$0;
                 showPMWeapon$lambda$0$0 = BlueprintScreen.showPMWeapon$lambda$0$0(BlueprintLayoutPmBinding.this);
@@ -511,8 +601,8 @@ public final class BlueprintScreen extends SAMPUIElement {
         });
         RelativeLayout pmTouchAreaStage2 = blueprintLayoutPmBinding.pmTouchAreaStage2;
         Intrinsics.checkNotNullExpressionValue(pmTouchAreaStage2, "pmTouchAreaStage2");
-        clickOnWeapon(pmTouchAreaStage2, blueprintLayoutPmBinding.pmTouchAreaStage3, new Function0() { // from class: com.arizonagames.feature.minigames.blueprint.BlueprintScreen$$ExternalSyntheticLambda22
-            @Override // kotlin.jvm.functions.Function0
+        clickOnWeapon(pmTouchAreaStage2, blueprintLayoutPmBinding.pmTouchAreaStage3, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit showPMWeapon$lambda$0$1;
                 showPMWeapon$lambda$0$1 = BlueprintScreen.showPMWeapon$lambda$0$1(BlueprintLayoutPmBinding.this);
@@ -521,8 +611,8 @@ public final class BlueprintScreen extends SAMPUIElement {
         });
         RelativeLayout pmTouchAreaStage3 = blueprintLayoutPmBinding.pmTouchAreaStage3;
         Intrinsics.checkNotNullExpressionValue(pmTouchAreaStage3, "pmTouchAreaStage3");
-        clickOnWeapon$default(this, pmTouchAreaStage3, null, new Function0() { // from class: com.arizonagames.feature.minigames.blueprint.BlueprintScreen$$ExternalSyntheticLambda33
-            @Override // kotlin.jvm.functions.Function0
+        clickOnWeapon$default(this, pmTouchAreaStage3, null, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit showPMWeapon$lambda$0$2;
                 showPMWeapon$lambda$0$2 = BlueprintScreen.showPMWeapon$lambda$0$2(BlueprintLayoutPmBinding.this, this);
@@ -533,23 +623,20 @@ public final class BlueprintScreen extends SAMPUIElement {
         blueprintLayoutPmBinding.pmTouchAreaStage1.setVisibility(0);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit showPMWeapon$lambda$0$0(BlueprintLayoutPmBinding blueprintLayoutPmBinding) {
         blueprintLayoutPmBinding.pmImage.setImageResource(R.drawable.pm_stage_1);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit showPMWeapon$lambda$0$1(BlueprintLayoutPmBinding blueprintLayoutPmBinding) {
         blueprintLayoutPmBinding.pmImage.setImageResource(R.drawable.pm_stage_2);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit showPMWeapon$lambda$0$2(BlueprintLayoutPmBinding blueprintLayoutPmBinding, final BlueprintScreen blueprintScreen) {
         blueprintLayoutPmBinding.pmImage.setImageResource(R.drawable.pm_stage_3);
-        blueprintScreen.startLastAreaTimer(new Function0() { // from class: com.arizonagames.feature.minigames.blueprint.BlueprintScreen$$ExternalSyntheticLambda50
-            @Override // kotlin.jvm.functions.Function0
+        blueprintScreen.startLastAreaTimer(new Function0() {
+            @Override
             public final Object invoke() {
                 Unit showPMWeapon$lambda$0$2$0;
                 showPMWeapon$lambda$0$2$0 = BlueprintScreen.showPMWeapon$lambda$0$2$0(BlueprintScreen.this);
@@ -559,7 +646,6 @@ public final class BlueprintScreen extends SAMPUIElement {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit showPMWeapon$lambda$0$2$0(BlueprintScreen blueprintScreen) {
         SAMPUIElement.notifyClick$default(blueprintScreen, 1, -1, null, 4, null);
         blueprintScreen.closeScreen();
@@ -570,8 +656,8 @@ public final class BlueprintScreen extends SAMPUIElement {
         final BlueprintPipeOneBinding blueprintPipeOneBinding = this.blueprintBinding.pipeOne;
         FrameLayout touchOne = blueprintPipeOneBinding.touchOne;
         Intrinsics.checkNotNullExpressionValue(touchOne, "touchOne");
-        clickOnPipe(touchOne, blueprintPipeOneBinding.touchTwo, new Function0() { // from class: com.arizonagames.feature.minigames.blueprint.BlueprintScreen$$ExternalSyntheticLambda35
-            @Override // kotlin.jvm.functions.Function0
+        clickOnPipe(touchOne, blueprintPipeOneBinding.touchTwo, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit showPipeOne$lambda$0$0;
                 showPipeOne$lambda$0$0 = BlueprintScreen.showPipeOne$lambda$0$0(BlueprintPipeOneBinding.this);
@@ -580,8 +666,8 @@ public final class BlueprintScreen extends SAMPUIElement {
         });
         FrameLayout touchTwo = blueprintPipeOneBinding.touchTwo;
         Intrinsics.checkNotNullExpressionValue(touchTwo, "touchTwo");
-        clickOnPipe(touchTwo, blueprintPipeOneBinding.touchThree, new Function0() { // from class: com.arizonagames.feature.minigames.blueprint.BlueprintScreen$$ExternalSyntheticLambda36
-            @Override // kotlin.jvm.functions.Function0
+        clickOnPipe(touchTwo, blueprintPipeOneBinding.touchThree, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit showPipeOne$lambda$0$1;
                 showPipeOne$lambda$0$1 = BlueprintScreen.showPipeOne$lambda$0$1(BlueprintPipeOneBinding.this);
@@ -590,8 +676,8 @@ public final class BlueprintScreen extends SAMPUIElement {
         });
         FrameLayout touchThree = blueprintPipeOneBinding.touchThree;
         Intrinsics.checkNotNullExpressionValue(touchThree, "touchThree");
-        clickOnPipe(touchThree, blueprintPipeOneBinding.touchFour, new Function0() { // from class: com.arizonagames.feature.minigames.blueprint.BlueprintScreen$$ExternalSyntheticLambda37
-            @Override // kotlin.jvm.functions.Function0
+        clickOnPipe(touchThree, blueprintPipeOneBinding.touchFour, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit showPipeOne$lambda$0$2;
                 showPipeOne$lambda$0$2 = BlueprintScreen.showPipeOne$lambda$0$2(BlueprintPipeOneBinding.this);
@@ -600,8 +686,8 @@ public final class BlueprintScreen extends SAMPUIElement {
         });
         FrameLayout touchFour = blueprintPipeOneBinding.touchFour;
         Intrinsics.checkNotNullExpressionValue(touchFour, "touchFour");
-        clickOnPipe(touchFour, blueprintPipeOneBinding.touchFive, new Function0() { // from class: com.arizonagames.feature.minigames.blueprint.BlueprintScreen$$ExternalSyntheticLambda38
-            @Override // kotlin.jvm.functions.Function0
+        clickOnPipe(touchFour, blueprintPipeOneBinding.touchFive, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit showPipeOne$lambda$0$3;
                 showPipeOne$lambda$0$3 = BlueprintScreen.showPipeOne$lambda$0$3(BlueprintPipeOneBinding.this);
@@ -610,8 +696,8 @@ public final class BlueprintScreen extends SAMPUIElement {
         });
         FrameLayout touchFive = blueprintPipeOneBinding.touchFive;
         Intrinsics.checkNotNullExpressionValue(touchFive, "touchFive");
-        clickOnPipe$default(this, touchFive, null, new Function0() { // from class: com.arizonagames.feature.minigames.blueprint.BlueprintScreen$$ExternalSyntheticLambda39
-            @Override // kotlin.jvm.functions.Function0
+        clickOnPipe$default(this, touchFive, null, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit showPipeOne$lambda$0$4;
                 showPipeOne$lambda$0$4 = BlueprintScreen.showPipeOne$lambda$0$4(BlueprintPipeOneBinding.this, this);
@@ -626,35 +712,30 @@ public final class BlueprintScreen extends SAMPUIElement {
         touchOne2.setVisibility(0);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit showPipeOne$lambda$0$0(BlueprintPipeOneBinding blueprintPipeOneBinding) {
         blueprintPipeOneBinding.ivDrawing.setImageResource(R.drawable.blueprint_pipe_one_stage_one);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit showPipeOne$lambda$0$1(BlueprintPipeOneBinding blueprintPipeOneBinding) {
         blueprintPipeOneBinding.ivDrawing.setImageResource(R.drawable.blueprint_pipe_one_stage_two);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit showPipeOne$lambda$0$2(BlueprintPipeOneBinding blueprintPipeOneBinding) {
         blueprintPipeOneBinding.ivDrawing.setImageResource(R.drawable.blueprint_pipe_one_stage_three);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit showPipeOne$lambda$0$3(BlueprintPipeOneBinding blueprintPipeOneBinding) {
         blueprintPipeOneBinding.ivDrawing.setImageResource(R.drawable.blueprint_pipe_one_stage_four);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit showPipeOne$lambda$0$4(BlueprintPipeOneBinding blueprintPipeOneBinding, final BlueprintScreen blueprintScreen) {
         blueprintPipeOneBinding.ivDrawing.setImageResource(R.drawable.blueprint_pipe_one_stage_five);
-        blueprintScreen.startLastAreaTimer(new Function0() { // from class: com.arizonagames.feature.minigames.blueprint.BlueprintScreen$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function0
+        blueprintScreen.startLastAreaTimer(new Function0() {
+            @Override
             public final Object invoke() {
                 Unit showPipeOne$lambda$0$4$0;
                 showPipeOne$lambda$0$4$0 = BlueprintScreen.showPipeOne$lambda$0$4$0(BlueprintScreen.this);
@@ -664,7 +745,6 @@ public final class BlueprintScreen extends SAMPUIElement {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit showPipeOne$lambda$0$4$0(BlueprintScreen blueprintScreen) {
         SAMPUIElement.notifyClick$default(blueprintScreen, 1, -1, null, 4, null);
         blueprintScreen.closeScreen();
@@ -675,8 +755,8 @@ public final class BlueprintScreen extends SAMPUIElement {
         final BlueprintPipeTwoBinding blueprintPipeTwoBinding = this.blueprintBinding.pipeTwo;
         FrameLayout touchOne = blueprintPipeTwoBinding.touchOne;
         Intrinsics.checkNotNullExpressionValue(touchOne, "touchOne");
-        clickOnPipe(touchOne, blueprintPipeTwoBinding.touchTwo, new Function0() { // from class: com.arizonagames.feature.minigames.blueprint.BlueprintScreen$$ExternalSyntheticLambda29
-            @Override // kotlin.jvm.functions.Function0
+        clickOnPipe(touchOne, blueprintPipeTwoBinding.touchTwo, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit showPipeTwo$lambda$0$0;
                 showPipeTwo$lambda$0$0 = BlueprintScreen.showPipeTwo$lambda$0$0(BlueprintPipeTwoBinding.this);
@@ -685,8 +765,8 @@ public final class BlueprintScreen extends SAMPUIElement {
         });
         FrameLayout touchTwo = blueprintPipeTwoBinding.touchTwo;
         Intrinsics.checkNotNullExpressionValue(touchTwo, "touchTwo");
-        clickOnPipe(touchTwo, blueprintPipeTwoBinding.touchThree, new Function0() { // from class: com.arizonagames.feature.minigames.blueprint.BlueprintScreen$$ExternalSyntheticLambda30
-            @Override // kotlin.jvm.functions.Function0
+        clickOnPipe(touchTwo, blueprintPipeTwoBinding.touchThree, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit showPipeTwo$lambda$0$1;
                 showPipeTwo$lambda$0$1 = BlueprintScreen.showPipeTwo$lambda$0$1(BlueprintPipeTwoBinding.this);
@@ -695,8 +775,8 @@ public final class BlueprintScreen extends SAMPUIElement {
         });
         FrameLayout touchThree = blueprintPipeTwoBinding.touchThree;
         Intrinsics.checkNotNullExpressionValue(touchThree, "touchThree");
-        clickOnPipe(touchThree, blueprintPipeTwoBinding.touchFour, new Function0() { // from class: com.arizonagames.feature.minigames.blueprint.BlueprintScreen$$ExternalSyntheticLambda31
-            @Override // kotlin.jvm.functions.Function0
+        clickOnPipe(touchThree, blueprintPipeTwoBinding.touchFour, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit showPipeTwo$lambda$0$2;
                 showPipeTwo$lambda$0$2 = BlueprintScreen.showPipeTwo$lambda$0$2(BlueprintPipeTwoBinding.this);
@@ -705,8 +785,8 @@ public final class BlueprintScreen extends SAMPUIElement {
         });
         FrameLayout touchFour = blueprintPipeTwoBinding.touchFour;
         Intrinsics.checkNotNullExpressionValue(touchFour, "touchFour");
-        clickOnPipe(touchFour, blueprintPipeTwoBinding.touchFive, new Function0() { // from class: com.arizonagames.feature.minigames.blueprint.BlueprintScreen$$ExternalSyntheticLambda32
-            @Override // kotlin.jvm.functions.Function0
+        clickOnPipe(touchFour, blueprintPipeTwoBinding.touchFive, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit showPipeTwo$lambda$0$3;
                 showPipeTwo$lambda$0$3 = BlueprintScreen.showPipeTwo$lambda$0$3(BlueprintPipeTwoBinding.this);
@@ -715,8 +795,8 @@ public final class BlueprintScreen extends SAMPUIElement {
         });
         FrameLayout touchFive = blueprintPipeTwoBinding.touchFive;
         Intrinsics.checkNotNullExpressionValue(touchFive, "touchFive");
-        clickOnPipe$default(this, touchFive, null, new Function0() { // from class: com.arizonagames.feature.minigames.blueprint.BlueprintScreen$$ExternalSyntheticLambda34
-            @Override // kotlin.jvm.functions.Function0
+        clickOnPipe$default(this, touchFive, null, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit showPipeTwo$lambda$0$4;
                 showPipeTwo$lambda$0$4 = BlueprintScreen.showPipeTwo$lambda$0$4(BlueprintPipeTwoBinding.this, this);
@@ -731,35 +811,30 @@ public final class BlueprintScreen extends SAMPUIElement {
         touchOne2.setVisibility(0);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit showPipeTwo$lambda$0$0(BlueprintPipeTwoBinding blueprintPipeTwoBinding) {
         blueprintPipeTwoBinding.ivDrawing.setImageResource(R.drawable.blueprint_pipe_two_stage_one);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit showPipeTwo$lambda$0$1(BlueprintPipeTwoBinding blueprintPipeTwoBinding) {
         blueprintPipeTwoBinding.ivDrawing.setImageResource(R.drawable.blueprint_pipe_two_stage_two);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit showPipeTwo$lambda$0$2(BlueprintPipeTwoBinding blueprintPipeTwoBinding) {
         blueprintPipeTwoBinding.ivDrawing.setImageResource(R.drawable.blueprint_pipe_two_stage_three);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit showPipeTwo$lambda$0$3(BlueprintPipeTwoBinding blueprintPipeTwoBinding) {
         blueprintPipeTwoBinding.ivDrawing.setImageResource(R.drawable.blueprint_pipe_two_stage_four);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit showPipeTwo$lambda$0$4(BlueprintPipeTwoBinding blueprintPipeTwoBinding, final BlueprintScreen blueprintScreen) {
         blueprintPipeTwoBinding.ivDrawing.setImageResource(R.drawable.blueprint_pipe_two_stage_five);
-        blueprintScreen.startLastAreaTimer(new Function0() { // from class: com.arizonagames.feature.minigames.blueprint.BlueprintScreen$$ExternalSyntheticLambda45
-            @Override // kotlin.jvm.functions.Function0
+        blueprintScreen.startLastAreaTimer(new Function0() {
+            @Override
             public final Object invoke() {
                 Unit showPipeTwo$lambda$0$4$0;
                 showPipeTwo$lambda$0$4$0 = BlueprintScreen.showPipeTwo$lambda$0$4$0(BlueprintScreen.this);
@@ -769,7 +844,6 @@ public final class BlueprintScreen extends SAMPUIElement {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit showPipeTwo$lambda$0$4$0(BlueprintScreen blueprintScreen) {
         SAMPUIElement.notifyClick$default(blueprintScreen, 1, -1, null, 4, null);
         blueprintScreen.closeScreen();
@@ -780,8 +854,8 @@ public final class BlueprintScreen extends SAMPUIElement {
         final BlueprintPipeThreeBinding blueprintPipeThreeBinding = this.blueprintBinding.pipeThree;
         FrameLayout touchOne = blueprintPipeThreeBinding.touchOne;
         Intrinsics.checkNotNullExpressionValue(touchOne, "touchOne");
-        clickOnPipe(touchOne, blueprintPipeThreeBinding.touchTwo, new Function0() { // from class: com.arizonagames.feature.minigames.blueprint.BlueprintScreen$$ExternalSyntheticLambda2
-            @Override // kotlin.jvm.functions.Function0
+        clickOnPipe(touchOne, blueprintPipeThreeBinding.touchTwo, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit showPipeThree$lambda$0$0;
                 showPipeThree$lambda$0$0 = BlueprintScreen.showPipeThree$lambda$0$0(BlueprintPipeThreeBinding.this);
@@ -790,8 +864,8 @@ public final class BlueprintScreen extends SAMPUIElement {
         });
         FrameLayout touchTwo = blueprintPipeThreeBinding.touchTwo;
         Intrinsics.checkNotNullExpressionValue(touchTwo, "touchTwo");
-        clickOnPipe(touchTwo, blueprintPipeThreeBinding.touchThree, new Function0() { // from class: com.arizonagames.feature.minigames.blueprint.BlueprintScreen$$ExternalSyntheticLambda3
-            @Override // kotlin.jvm.functions.Function0
+        clickOnPipe(touchTwo, blueprintPipeThreeBinding.touchThree, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit showPipeThree$lambda$0$1;
                 showPipeThree$lambda$0$1 = BlueprintScreen.showPipeThree$lambda$0$1(BlueprintPipeThreeBinding.this);
@@ -800,8 +874,8 @@ public final class BlueprintScreen extends SAMPUIElement {
         });
         FrameLayout touchThree = blueprintPipeThreeBinding.touchThree;
         Intrinsics.checkNotNullExpressionValue(touchThree, "touchThree");
-        clickOnPipe(touchThree, blueprintPipeThreeBinding.touchFour, new Function0() { // from class: com.arizonagames.feature.minigames.blueprint.BlueprintScreen$$ExternalSyntheticLambda4
-            @Override // kotlin.jvm.functions.Function0
+        clickOnPipe(touchThree, blueprintPipeThreeBinding.touchFour, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit showPipeThree$lambda$0$2;
                 showPipeThree$lambda$0$2 = BlueprintScreen.showPipeThree$lambda$0$2(BlueprintPipeThreeBinding.this);
@@ -810,8 +884,8 @@ public final class BlueprintScreen extends SAMPUIElement {
         });
         FrameLayout touchFour = blueprintPipeThreeBinding.touchFour;
         Intrinsics.checkNotNullExpressionValue(touchFour, "touchFour");
-        clickOnPipe(touchFour, blueprintPipeThreeBinding.touchFive, new Function0() { // from class: com.arizonagames.feature.minigames.blueprint.BlueprintScreen$$ExternalSyntheticLambda5
-            @Override // kotlin.jvm.functions.Function0
+        clickOnPipe(touchFour, blueprintPipeThreeBinding.touchFive, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit showPipeThree$lambda$0$3;
                 showPipeThree$lambda$0$3 = BlueprintScreen.showPipeThree$lambda$0$3(BlueprintPipeThreeBinding.this);
@@ -820,8 +894,8 @@ public final class BlueprintScreen extends SAMPUIElement {
         });
         FrameLayout touchFive = blueprintPipeThreeBinding.touchFive;
         Intrinsics.checkNotNullExpressionValue(touchFive, "touchFive");
-        clickOnPipe$default(this, touchFive, null, new Function0() { // from class: com.arizonagames.feature.minigames.blueprint.BlueprintScreen$$ExternalSyntheticLambda6
-            @Override // kotlin.jvm.functions.Function0
+        clickOnPipe$default(this, touchFive, null, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit showPipeThree$lambda$0$4;
                 showPipeThree$lambda$0$4 = BlueprintScreen.showPipeThree$lambda$0$4(BlueprintPipeThreeBinding.this, this);
@@ -836,35 +910,30 @@ public final class BlueprintScreen extends SAMPUIElement {
         touchOne2.setVisibility(0);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit showPipeThree$lambda$0$0(BlueprintPipeThreeBinding blueprintPipeThreeBinding) {
         blueprintPipeThreeBinding.ivDrawing.setImageResource(R.drawable.blueprint_pipe_three_stage_one);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit showPipeThree$lambda$0$1(BlueprintPipeThreeBinding blueprintPipeThreeBinding) {
         blueprintPipeThreeBinding.ivDrawing.setImageResource(R.drawable.blueprint_pipe_three_stage_two);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit showPipeThree$lambda$0$2(BlueprintPipeThreeBinding blueprintPipeThreeBinding) {
         blueprintPipeThreeBinding.ivDrawing.setImageResource(R.drawable.blueprint_pipe_three_stage_three);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit showPipeThree$lambda$0$3(BlueprintPipeThreeBinding blueprintPipeThreeBinding) {
         blueprintPipeThreeBinding.ivDrawing.setImageResource(R.drawable.blueprint_pipe_three_stage_four);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit showPipeThree$lambda$0$4(BlueprintPipeThreeBinding blueprintPipeThreeBinding, final BlueprintScreen blueprintScreen) {
         blueprintPipeThreeBinding.ivDrawing.setImageResource(R.drawable.blueprint_pipe_three_stage_five);
-        blueprintScreen.startLastAreaTimer(new Function0() { // from class: com.arizonagames.feature.minigames.blueprint.BlueprintScreen$$ExternalSyntheticLambda1
-            @Override // kotlin.jvm.functions.Function0
+        blueprintScreen.startLastAreaTimer(new Function0() {
+            @Override
             public final Object invoke() {
                 Unit showPipeThree$lambda$0$4$0;
                 showPipeThree$lambda$0$4$0 = BlueprintScreen.showPipeThree$lambda$0$4$0(BlueprintScreen.this);
@@ -874,7 +943,6 @@ public final class BlueprintScreen extends SAMPUIElement {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit showPipeThree$lambda$0$4$0(BlueprintScreen blueprintScreen) {
         SAMPUIElement.notifyClick$default(blueprintScreen, 1, -1, null, 4, null);
         blueprintScreen.closeScreen();
@@ -885,8 +953,8 @@ public final class BlueprintScreen extends SAMPUIElement {
         final BlueprintPipeFourBinding blueprintPipeFourBinding = this.blueprintBinding.pipeFour;
         FrameLayout touchOne = blueprintPipeFourBinding.touchOne;
         Intrinsics.checkNotNullExpressionValue(touchOne, "touchOne");
-        clickOnPipe(touchOne, blueprintPipeFourBinding.touchTwo, new Function0() { // from class: com.arizonagames.feature.minigames.blueprint.BlueprintScreen$$ExternalSyntheticLambda16
-            @Override // kotlin.jvm.functions.Function0
+        clickOnPipe(touchOne, blueprintPipeFourBinding.touchTwo, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit showPipeFour$lambda$0$0;
                 showPipeFour$lambda$0$0 = BlueprintScreen.showPipeFour$lambda$0$0(BlueprintPipeFourBinding.this);
@@ -895,8 +963,8 @@ public final class BlueprintScreen extends SAMPUIElement {
         });
         FrameLayout touchTwo = blueprintPipeFourBinding.touchTwo;
         Intrinsics.checkNotNullExpressionValue(touchTwo, "touchTwo");
-        clickOnPipe(touchTwo, blueprintPipeFourBinding.touchThree, new Function0() { // from class: com.arizonagames.feature.minigames.blueprint.BlueprintScreen$$ExternalSyntheticLambda17
-            @Override // kotlin.jvm.functions.Function0
+        clickOnPipe(touchTwo, blueprintPipeFourBinding.touchThree, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit showPipeFour$lambda$0$1;
                 showPipeFour$lambda$0$1 = BlueprintScreen.showPipeFour$lambda$0$1(BlueprintPipeFourBinding.this);
@@ -905,8 +973,8 @@ public final class BlueprintScreen extends SAMPUIElement {
         });
         FrameLayout touchThree = blueprintPipeFourBinding.touchThree;
         Intrinsics.checkNotNullExpressionValue(touchThree, "touchThree");
-        clickOnPipe(touchThree, blueprintPipeFourBinding.touchFour, new Function0() { // from class: com.arizonagames.feature.minigames.blueprint.BlueprintScreen$$ExternalSyntheticLambda18
-            @Override // kotlin.jvm.functions.Function0
+        clickOnPipe(touchThree, blueprintPipeFourBinding.touchFour, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit showPipeFour$lambda$0$2;
                 showPipeFour$lambda$0$2 = BlueprintScreen.showPipeFour$lambda$0$2(BlueprintPipeFourBinding.this);
@@ -915,8 +983,8 @@ public final class BlueprintScreen extends SAMPUIElement {
         });
         FrameLayout touchFour = blueprintPipeFourBinding.touchFour;
         Intrinsics.checkNotNullExpressionValue(touchFour, "touchFour");
-        clickOnPipe(touchFour, blueprintPipeFourBinding.touchFive, new Function0() { // from class: com.arizonagames.feature.minigames.blueprint.BlueprintScreen$$ExternalSyntheticLambda19
-            @Override // kotlin.jvm.functions.Function0
+        clickOnPipe(touchFour, blueprintPipeFourBinding.touchFive, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit showPipeFour$lambda$0$3;
                 showPipeFour$lambda$0$3 = BlueprintScreen.showPipeFour$lambda$0$3(BlueprintPipeFourBinding.this);
@@ -925,8 +993,8 @@ public final class BlueprintScreen extends SAMPUIElement {
         });
         FrameLayout touchFive = blueprintPipeFourBinding.touchFive;
         Intrinsics.checkNotNullExpressionValue(touchFive, "touchFive");
-        clickOnPipe$default(this, touchFive, null, new Function0() { // from class: com.arizonagames.feature.minigames.blueprint.BlueprintScreen$$ExternalSyntheticLambda20
-            @Override // kotlin.jvm.functions.Function0
+        clickOnPipe$default(this, touchFive, null, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit showPipeFour$lambda$0$4;
                 showPipeFour$lambda$0$4 = BlueprintScreen.showPipeFour$lambda$0$4(BlueprintPipeFourBinding.this, this);
@@ -941,35 +1009,30 @@ public final class BlueprintScreen extends SAMPUIElement {
         touchOne2.setVisibility(0);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit showPipeFour$lambda$0$0(BlueprintPipeFourBinding blueprintPipeFourBinding) {
         blueprintPipeFourBinding.ivDrawing.setImageResource(R.drawable.blueprint_pipe_four_stage_one);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit showPipeFour$lambda$0$1(BlueprintPipeFourBinding blueprintPipeFourBinding) {
         blueprintPipeFourBinding.ivDrawing.setImageResource(R.drawable.blueprint_pipe_four_stage_two);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit showPipeFour$lambda$0$2(BlueprintPipeFourBinding blueprintPipeFourBinding) {
         blueprintPipeFourBinding.ivDrawing.setImageResource(R.drawable.blueprint_pipe_four_stage_three);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit showPipeFour$lambda$0$3(BlueprintPipeFourBinding blueprintPipeFourBinding) {
         blueprintPipeFourBinding.ivDrawing.setImageResource(R.drawable.blueprint_pipe_four_stage_four);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit showPipeFour$lambda$0$4(BlueprintPipeFourBinding blueprintPipeFourBinding, final BlueprintScreen blueprintScreen) {
         blueprintPipeFourBinding.ivDrawing.setImageResource(R.drawable.blueprint_pipe_four_stage_five);
-        blueprintScreen.startLastAreaTimer(new Function0() { // from class: com.arizonagames.feature.minigames.blueprint.BlueprintScreen$$ExternalSyntheticLambda14
-            @Override // kotlin.jvm.functions.Function0
+        blueprintScreen.startLastAreaTimer(new Function0() {
+            @Override
             public final Object invoke() {
                 Unit showPipeFour$lambda$0$4$0;
                 showPipeFour$lambda$0$4$0 = BlueprintScreen.showPipeFour$lambda$0$4$0(BlueprintScreen.this);
@@ -979,7 +1042,6 @@ public final class BlueprintScreen extends SAMPUIElement {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit showPipeFour$lambda$0$4$0(BlueprintScreen blueprintScreen) {
         SAMPUIElement.notifyClick$default(blueprintScreen, 1, -1, null, 4, null);
         blueprintScreen.closeScreen();
@@ -990,8 +1052,8 @@ public final class BlueprintScreen extends SAMPUIElement {
         final BlueprintPipeFiveBinding blueprintPipeFiveBinding = this.blueprintBinding.pipeFive;
         FrameLayout touchOne = blueprintPipeFiveBinding.touchOne;
         Intrinsics.checkNotNullExpressionValue(touchOne, "touchOne");
-        clickOnPipe(touchOne, blueprintPipeFiveBinding.touchTwo, new Function0() { // from class: com.arizonagames.feature.minigames.blueprint.BlueprintScreen$$ExternalSyntheticLambda8
-            @Override // kotlin.jvm.functions.Function0
+        clickOnPipe(touchOne, blueprintPipeFiveBinding.touchTwo, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit showPipeFive$lambda$0$0;
                 showPipeFive$lambda$0$0 = BlueprintScreen.showPipeFive$lambda$0$0(BlueprintPipeFiveBinding.this);
@@ -1000,8 +1062,8 @@ public final class BlueprintScreen extends SAMPUIElement {
         });
         FrameLayout touchTwo = blueprintPipeFiveBinding.touchTwo;
         Intrinsics.checkNotNullExpressionValue(touchTwo, "touchTwo");
-        clickOnPipe(touchTwo, blueprintPipeFiveBinding.touchThree, new Function0() { // from class: com.arizonagames.feature.minigames.blueprint.BlueprintScreen$$ExternalSyntheticLambda9
-            @Override // kotlin.jvm.functions.Function0
+        clickOnPipe(touchTwo, blueprintPipeFiveBinding.touchThree, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit showPipeFive$lambda$0$1;
                 showPipeFive$lambda$0$1 = BlueprintScreen.showPipeFive$lambda$0$1(BlueprintPipeFiveBinding.this);
@@ -1010,8 +1072,8 @@ public final class BlueprintScreen extends SAMPUIElement {
         });
         FrameLayout touchThree = blueprintPipeFiveBinding.touchThree;
         Intrinsics.checkNotNullExpressionValue(touchThree, "touchThree");
-        clickOnPipe(touchThree, blueprintPipeFiveBinding.touchFour, new Function0() { // from class: com.arizonagames.feature.minigames.blueprint.BlueprintScreen$$ExternalSyntheticLambda10
-            @Override // kotlin.jvm.functions.Function0
+        clickOnPipe(touchThree, blueprintPipeFiveBinding.touchFour, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit showPipeFive$lambda$0$2;
                 showPipeFive$lambda$0$2 = BlueprintScreen.showPipeFive$lambda$0$2(BlueprintPipeFiveBinding.this);
@@ -1020,8 +1082,8 @@ public final class BlueprintScreen extends SAMPUIElement {
         });
         FrameLayout touchFour = blueprintPipeFiveBinding.touchFour;
         Intrinsics.checkNotNullExpressionValue(touchFour, "touchFour");
-        clickOnPipe(touchFour, blueprintPipeFiveBinding.touchFive, new Function0() { // from class: com.arizonagames.feature.minigames.blueprint.BlueprintScreen$$ExternalSyntheticLambda12
-            @Override // kotlin.jvm.functions.Function0
+        clickOnPipe(touchFour, blueprintPipeFiveBinding.touchFive, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit showPipeFive$lambda$0$3;
                 showPipeFive$lambda$0$3 = BlueprintScreen.showPipeFive$lambda$0$3(BlueprintPipeFiveBinding.this);
@@ -1030,8 +1092,8 @@ public final class BlueprintScreen extends SAMPUIElement {
         });
         FrameLayout touchFive = blueprintPipeFiveBinding.touchFive;
         Intrinsics.checkNotNullExpressionValue(touchFive, "touchFive");
-        clickOnPipe$default(this, touchFive, null, new Function0() { // from class: com.arizonagames.feature.minigames.blueprint.BlueprintScreen$$ExternalSyntheticLambda13
-            @Override // kotlin.jvm.functions.Function0
+        clickOnPipe$default(this, touchFive, null, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit showPipeFive$lambda$0$4;
                 showPipeFive$lambda$0$4 = BlueprintScreen.showPipeFive$lambda$0$4(BlueprintPipeFiveBinding.this, this);
@@ -1046,35 +1108,30 @@ public final class BlueprintScreen extends SAMPUIElement {
         touchOne2.setVisibility(0);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit showPipeFive$lambda$0$0(BlueprintPipeFiveBinding blueprintPipeFiveBinding) {
         blueprintPipeFiveBinding.ivDrawing.setImageResource(R.drawable.blueprint_pipe_five_stage_one);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit showPipeFive$lambda$0$1(BlueprintPipeFiveBinding blueprintPipeFiveBinding) {
         blueprintPipeFiveBinding.ivDrawing.setImageResource(R.drawable.blueprint_pipe_five_stage_two);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit showPipeFive$lambda$0$2(BlueprintPipeFiveBinding blueprintPipeFiveBinding) {
         blueprintPipeFiveBinding.ivDrawing.setImageResource(R.drawable.blueprint_pipe_five_stage_three);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit showPipeFive$lambda$0$3(BlueprintPipeFiveBinding blueprintPipeFiveBinding) {
         blueprintPipeFiveBinding.ivDrawing.setImageResource(R.drawable.blueprint_pipe_five_stage_four);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit showPipeFive$lambda$0$4(BlueprintPipeFiveBinding blueprintPipeFiveBinding, final BlueprintScreen blueprintScreen) {
         blueprintPipeFiveBinding.ivDrawing.setImageResource(R.drawable.blueprint_pipe_five_stage_five);
-        blueprintScreen.startLastAreaTimer(new Function0() { // from class: com.arizonagames.feature.minigames.blueprint.BlueprintScreen$$ExternalSyntheticLambda21
-            @Override // kotlin.jvm.functions.Function0
+        blueprintScreen.startLastAreaTimer(new Function0() {
+            @Override
             public final Object invoke() {
                 Unit showPipeFive$lambda$0$4$0;
                 showPipeFive$lambda$0$4$0 = BlueprintScreen.showPipeFive$lambda$0$4$0(BlueprintScreen.this);
@@ -1084,14 +1141,13 @@ public final class BlueprintScreen extends SAMPUIElement {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit showPipeFive$lambda$0$4$0(BlueprintScreen blueprintScreen) {
         SAMPUIElement.notifyClick$default(blueprintScreen, 1, -1, null, 4, null);
         blueprintScreen.closeScreen();
         return Unit.INSTANCE;
     }
 
-    static /* synthetic */ void clickOnPipe$default(BlueprintScreen blueprintScreen, View view, View view2, Function0 function0, int i, Object obj) {
+    static void clickOnPipe$default(BlueprintScreen blueprintScreen, View view, View view2, Function0 function0, int i, Object obj) {
         if ((i & 1) != 0) {
             view2 = null;
         }
@@ -1100,22 +1156,21 @@ public final class BlueprintScreen extends SAMPUIElement {
 
     private final void clickOnPipe(View view, View view2, final Function0<Unit> function0) {
         final int load = this.soundPool.load(view.getContext(), R.raw.road_pipe_click, 1);
-        clickOnWeapon(view, view2, new Function0() { // from class: com.arizonagames.feature.minigames.blueprint.BlueprintScreen$$ExternalSyntheticLambda7
-            @Override // kotlin.jvm.functions.Function0
+        clickOnWeapon(view, view2, new Function0() {
+            @Override
             public final Object invoke() {
                 return BlueprintScreen.clickOnPipe$lambda$0(Function0.this, this, load);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit clickOnPipe$lambda$0(Function0 function0, BlueprintScreen blueprintScreen, int i) {
+    static final Unit clickOnPipe$lambda$0(Function0 function0, BlueprintScreen blueprintScreen, int i) {
         function0.invoke();
         blueprintScreen.soundPool.play(i, 1.0f, 1.0f, 0, 0, 1.0f);
         return Unit.INSTANCE;
     }
 
-    static /* synthetic */ void clickOnWeapon$default(BlueprintScreen blueprintScreen, View view, View view2, Function0 function0, int i, Object obj) {
+    static void clickOnWeapon$default(BlueprintScreen blueprintScreen, View view, View view2, Function0 function0, int i, Object obj) {
         if ((i & 1) != 0) {
             view2 = null;
         }
@@ -1123,16 +1178,15 @@ public final class BlueprintScreen extends SAMPUIElement {
     }
 
     private final void clickOnWeapon(View view, final View view2, final Function0<Unit> function0) {
-        view.setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.minigames.blueprint.BlueprintScreen$$ExternalSyntheticLambda49
-            @Override // android.view.View.OnClickListener
+        view.setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view3) {
                 BlueprintScreen.clickOnWeapon$lambda$0(view2, function0, view3);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void clickOnWeapon$lambda$0(View view, Function0 function0, View view2) {
+    static final void clickOnWeapon$lambda$0(View view, Function0 function0, View view2) {
         Intrinsics.checkNotNull(view2);
         view2.setVisibility(8);
         if (view != null) {
@@ -1154,17 +1208,57 @@ public final class BlueprintScreen extends SAMPUIElement {
         blueprintScreenBinding.pipeFour.getRoot().setVisibility(8);
         blueprintScreenBinding.pipeFive.getRoot().setVisibility(8);
         blueprintScreenBinding.halloween.getRoot().setVisibility(8);
+        blueprintScreenBinding.officeContainer.getRoot().setVisibility(8);
+        AppCompatButton btnClose = blueprintScreenBinding.btnClose;
+        Intrinsics.checkNotNullExpressionValue(btnClose, "btnClose");
+        btnClose.setVisibility(0);
+        TextView weaponTitle = blueprintScreenBinding.weaponTitle;
+        Intrinsics.checkNotNullExpressionValue(weaponTitle, "weaponTitle");
+        weaponTitle.setVisibility(0);
+        LinearLayout infoPanel = blueprintScreenBinding.infoPanel;
+        Intrinsics.checkNotNullExpressionValue(infoPanel, "infoPanel");
+        infoPanel.setVisibility(0);
+        LinearLayout rewardsPanelContainer = blueprintScreenBinding.rewardsPanelContainer;
+        Intrinsics.checkNotNullExpressionValue(rewardsPanelContainer, "rewardsPanelContainer");
+        rewardsPanelContainer.setVisibility(0);
     }
 
-    @Override // ru.mrlargha.commonui.core.SAMPUIElement
+    @Override
     public void onBackendMessageHandled(String data, int i) {
         Intrinsics.checkNotNullParameter(data, "data");
         if (i == 1) {
+            FrameLayout root = this.blueprintBinding.officeContainer.getRoot();
+            Intrinsics.checkNotNullExpressionValue(root, "getRoot(...)");
+            if (root.getVisibility() == 0) {
+                cancelOfficeCompletionTimer();
+            }
             showBlueprintScreen((BlueprintResponse) MapperKt.toModel(data, BlueprintResponse.class));
         } else if (i != 2) {
         } else {
+            FrameLayout root2 = this.blueprintBinding.officeContainer.getRoot();
+            Intrinsics.checkNotNullExpressionValue(root2, "getRoot(...)");
+            if (root2.getVisibility() == 0) {
+                List<Integer> parseOfficeSelectedItems = parseOfficeSelectedItems(data);
+                if (!this.officeController.isCompleteSnapshot(parseOfficeSelectedItems)) {
+                    cancelOfficeCompletionTimer();
+                }
+                this.officeController.applySelectedItems(parseOfficeSelectedItems);
+                return;
+            }
             setSelectedItem(data);
         }
+    }
+
+    private final List<Integer> parseOfficeSelectedItems(String str) {
+        String[] strArr = {StringUtils.COMMA};
+        ArrayList arrayList = new ArrayList();
+        for (String str2 : StringsKt.split$default((CharSequence) StringsKt.removeSuffix(StringsKt.removePrefix(str, (CharSequence) "["), (CharSequence) "]"), strArr, false, 0, 6, (Object) null)) {
+            Integer intOrNull = StringsKt.toIntOrNull(StringsKt.trim((CharSequence) str2).toString());
+            if (intOrNull != null) {
+                arrayList.add(intOrNull);
+            }
+        }
+        return arrayList;
     }
 
     private final void setSelectedItem(String str) {
@@ -1182,7 +1276,7 @@ public final class BlueprintScreen extends SAMPUIElement {
         this.topHalloweenAdapter.setItemList(arrayList2);
     }
 
-    @Override // ru.mrlargha.commonui.core.SAMPUIElement
+    @Override
     public void setVisibility(boolean z) {
         if (!z) {
             super.setVisibility(false);
@@ -1191,7 +1285,7 @@ public final class BlueprintScreen extends SAMPUIElement {
         }
     }
 
-    @Override // ru.mrlargha.commonui.core.SAMPUIElement
+    @Override
     public void onRemovedFromStore(UIElementEvictionReason reason) {
         Intrinsics.checkNotNullParameter(reason, "reason");
         CountDownTimer countDownTimer = this.showLastAreaTimer;
@@ -1211,19 +1305,17 @@ public final class BlueprintScreen extends SAMPUIElement {
         this.soundPool.release();
     }
 
-    /* compiled from: BlueprintScreen.kt */
     @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\"\n\u0002\u0018\u0002\n\u0002\b\u0003\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0018\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\tH\u0016R\u001a\u0010\n\u001a\b\u0012\u0004\u0012\u00020\f0\u000bX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000e¨\u0006\u000f"}, d2 = {"Lcom/arizonagames/feature/minigames/blueprint/BlueprintScreen$Spawner;", "Lru/mrlargha/commonui/core/UIElementAbstractSpawner;", "<init>", "()V", "create", "Lru/mrlargha/commonui/core/SAMPUIElement;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "correctIds", "", "Lru/mrlargha/commonui/core/UIElementID;", "getCorrectIds", "()Ljava/util/Set;", "blueprint"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public static final class Spawner extends UIElementAbstractSpawner {
         private final Set<UIElementID> correctIds = SetsKt.setOf(UIElementID.BLUEPRINT);
 
-        @Override // ru.mrlargha.commonui.core.UIElementAbstractSpawner
+        @Override
         public SAMPUIElement create(Activity targetActivity, int i) {
             Intrinsics.checkNotNullParameter(targetActivity, "targetActivity");
             return new BlueprintScreen(targetActivity, i);
         }
 
-        @Override // ru.mrlargha.commonui.core.UIElementAbstractSpawner
+        @Override
         public Set<UIElementID> getCorrectIds() {
             return this.correctIds;
         }

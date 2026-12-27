@@ -6,57 +6,56 @@ import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.SnapHelper;
 import me.relex.circleindicator.BaseCircleIndicator;
-/* loaded from: classes6.dex */
 public class CircleIndicator2 extends BaseCircleIndicator {
     private final RecyclerView.AdapterDataObserver mAdapterDataObserver;
     private final RecyclerView.OnScrollListener mInternalOnScrollListener;
     private RecyclerView mRecyclerView;
     private SnapHelper mSnapHelper;
 
-    @Override // me.relex.circleindicator.BaseCircleIndicator
-    public /* bridge */ /* synthetic */ void animatePageSelected(int i) {
+    @Override
+    public void animatePageSelected(int i) {
         super.animatePageSelected(i);
     }
 
-    @Override // me.relex.circleindicator.BaseCircleIndicator
-    public /* bridge */ /* synthetic */ void changeIndicatorResource(int i) {
+    @Override
+    public void changeIndicatorResource(int i) {
         super.changeIndicatorResource(i);
     }
 
-    @Override // me.relex.circleindicator.BaseCircleIndicator
-    public /* bridge */ /* synthetic */ void changeIndicatorResource(int i, int i2) {
+    @Override
+    public void changeIndicatorResource(int i, int i2) {
         super.changeIndicatorResource(i, i2);
     }
 
-    @Override // me.relex.circleindicator.BaseCircleIndicator
-    public /* bridge */ /* synthetic */ void createIndicators(int i, int i2) {
+    @Override
+    public void createIndicators(int i, int i2) {
         super.createIndicators(i, i2);
     }
 
-    @Override // me.relex.circleindicator.BaseCircleIndicator
-    public /* bridge */ /* synthetic */ void initialize(Config config) {
+    @Override
+    public void initialize(Config config) {
         super.initialize(config);
     }
 
-    @Override // me.relex.circleindicator.BaseCircleIndicator
-    public /* bridge */ /* synthetic */ void setIndicatorCreatedListener(BaseCircleIndicator.IndicatorCreatedListener indicatorCreatedListener) {
+    @Override
+    public void setIndicatorCreatedListener(BaseCircleIndicator.IndicatorCreatedListener indicatorCreatedListener) {
         super.setIndicatorCreatedListener(indicatorCreatedListener);
     }
 
-    @Override // me.relex.circleindicator.BaseCircleIndicator
-    public /* bridge */ /* synthetic */ void tintIndicator(int i) {
+    @Override
+    public void tintIndicator(int i) {
         super.tintIndicator(i);
     }
 
-    @Override // me.relex.circleindicator.BaseCircleIndicator
-    public /* bridge */ /* synthetic */ void tintIndicator(int i, int i2) {
+    @Override
+    public void tintIndicator(int i, int i2) {
         super.tintIndicator(i, i2);
     }
 
     public CircleIndicator2(Context context) {
         super(context);
-        this.mInternalOnScrollListener = new RecyclerView.OnScrollListener() { // from class: me.relex.circleindicator.CircleIndicator2.1
-            @Override // androidx.recyclerview.widget.RecyclerView.OnScrollListener
+        this.mInternalOnScrollListener = new RecyclerView.OnScrollListener() {
+            @Override
             public void onScrolled(RecyclerView recyclerView, int i, int i2) {
                 super.onScrolled(recyclerView, i, i2);
                 int snapPosition = CircleIndicator2.this.getSnapPosition(recyclerView.getLayoutManager());
@@ -66,8 +65,8 @@ public class CircleIndicator2 extends BaseCircleIndicator {
                 CircleIndicator2.this.animatePageSelected(snapPosition);
             }
         };
-        this.mAdapterDataObserver = new RecyclerView.AdapterDataObserver() { // from class: me.relex.circleindicator.CircleIndicator2.2
-            @Override // androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
+        this.mAdapterDataObserver = new RecyclerView.AdapterDataObserver() {
+            @Override
             public void onChanged() {
                 super.onChanged();
                 if (CircleIndicator2.this.mRecyclerView == null) {
@@ -88,31 +87,31 @@ public class CircleIndicator2 extends BaseCircleIndicator {
                 CircleIndicator2.this.createIndicators();
             }
 
-            @Override // androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
+            @Override
             public void onItemRangeChanged(int i, int i2) {
                 super.onItemRangeChanged(i, i2);
                 onChanged();
             }
 
-            @Override // androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
+            @Override
             public void onItemRangeChanged(int i, int i2, Object obj) {
                 super.onItemRangeChanged(i, i2, obj);
                 onChanged();
             }
 
-            @Override // androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
+            @Override
             public void onItemRangeInserted(int i, int i2) {
                 super.onItemRangeInserted(i, i2);
                 onChanged();
             }
 
-            @Override // androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
+            @Override
             public void onItemRangeRemoved(int i, int i2) {
                 super.onItemRangeRemoved(i, i2);
                 onChanged();
             }
 
-            @Override // androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
+            @Override
             public void onItemRangeMoved(int i, int i2, int i3) {
                 super.onItemRangeMoved(i, i2, i3);
                 onChanged();
@@ -122,8 +121,8 @@ public class CircleIndicator2 extends BaseCircleIndicator {
 
     public CircleIndicator2(Context context, AttributeSet attributeSet) {
         super(context, attributeSet);
-        this.mInternalOnScrollListener = new RecyclerView.OnScrollListener() { // from class: me.relex.circleindicator.CircleIndicator2.1
-            @Override // androidx.recyclerview.widget.RecyclerView.OnScrollListener
+        this.mInternalOnScrollListener = new RecyclerView.OnScrollListener() {
+            @Override
             public void onScrolled(RecyclerView recyclerView, int i, int i2) {
                 super.onScrolled(recyclerView, i, i2);
                 int snapPosition = CircleIndicator2.this.getSnapPosition(recyclerView.getLayoutManager());
@@ -133,8 +132,8 @@ public class CircleIndicator2 extends BaseCircleIndicator {
                 CircleIndicator2.this.animatePageSelected(snapPosition);
             }
         };
-        this.mAdapterDataObserver = new RecyclerView.AdapterDataObserver() { // from class: me.relex.circleindicator.CircleIndicator2.2
-            @Override // androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
+        this.mAdapterDataObserver = new RecyclerView.AdapterDataObserver() {
+            @Override
             public void onChanged() {
                 super.onChanged();
                 if (CircleIndicator2.this.mRecyclerView == null) {
@@ -155,31 +154,31 @@ public class CircleIndicator2 extends BaseCircleIndicator {
                 CircleIndicator2.this.createIndicators();
             }
 
-            @Override // androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
+            @Override
             public void onItemRangeChanged(int i, int i2) {
                 super.onItemRangeChanged(i, i2);
                 onChanged();
             }
 
-            @Override // androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
+            @Override
             public void onItemRangeChanged(int i, int i2, Object obj) {
                 super.onItemRangeChanged(i, i2, obj);
                 onChanged();
             }
 
-            @Override // androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
+            @Override
             public void onItemRangeInserted(int i, int i2) {
                 super.onItemRangeInserted(i, i2);
                 onChanged();
             }
 
-            @Override // androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
+            @Override
             public void onItemRangeRemoved(int i, int i2) {
                 super.onItemRangeRemoved(i, i2);
                 onChanged();
             }
 
-            @Override // androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
+            @Override
             public void onItemRangeMoved(int i, int i2, int i3) {
                 super.onItemRangeMoved(i, i2, i3);
                 onChanged();
@@ -189,8 +188,8 @@ public class CircleIndicator2 extends BaseCircleIndicator {
 
     public CircleIndicator2(Context context, AttributeSet attributeSet, int i) {
         super(context, attributeSet, i);
-        this.mInternalOnScrollListener = new RecyclerView.OnScrollListener() { // from class: me.relex.circleindicator.CircleIndicator2.1
-            @Override // androidx.recyclerview.widget.RecyclerView.OnScrollListener
+        this.mInternalOnScrollListener = new RecyclerView.OnScrollListener() {
+            @Override
             public void onScrolled(RecyclerView recyclerView, int i2, int i22) {
                 super.onScrolled(recyclerView, i2, i22);
                 int snapPosition = CircleIndicator2.this.getSnapPosition(recyclerView.getLayoutManager());
@@ -200,8 +199,8 @@ public class CircleIndicator2 extends BaseCircleIndicator {
                 CircleIndicator2.this.animatePageSelected(snapPosition);
             }
         };
-        this.mAdapterDataObserver = new RecyclerView.AdapterDataObserver() { // from class: me.relex.circleindicator.CircleIndicator2.2
-            @Override // androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
+        this.mAdapterDataObserver = new RecyclerView.AdapterDataObserver() {
+            @Override
             public void onChanged() {
                 super.onChanged();
                 if (CircleIndicator2.this.mRecyclerView == null) {
@@ -222,31 +221,31 @@ public class CircleIndicator2 extends BaseCircleIndicator {
                 CircleIndicator2.this.createIndicators();
             }
 
-            @Override // androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
+            @Override
             public void onItemRangeChanged(int i2, int i22) {
                 super.onItemRangeChanged(i2, i22);
                 onChanged();
             }
 
-            @Override // androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
+            @Override
             public void onItemRangeChanged(int i2, int i22, Object obj) {
                 super.onItemRangeChanged(i2, i22, obj);
                 onChanged();
             }
 
-            @Override // androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
+            @Override
             public void onItemRangeInserted(int i2, int i22) {
                 super.onItemRangeInserted(i2, i22);
                 onChanged();
             }
 
-            @Override // androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
+            @Override
             public void onItemRangeRemoved(int i2, int i22) {
                 super.onItemRangeRemoved(i2, i22);
                 onChanged();
             }
 
-            @Override // androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
+            @Override
             public void onItemRangeMoved(int i2, int i22, int i3) {
                 super.onItemRangeMoved(i2, i22, i3);
                 onChanged();
@@ -256,8 +255,8 @@ public class CircleIndicator2 extends BaseCircleIndicator {
 
     public CircleIndicator2(Context context, AttributeSet attributeSet, int i, int i2) {
         super(context, attributeSet, i, i2);
-        this.mInternalOnScrollListener = new RecyclerView.OnScrollListener() { // from class: me.relex.circleindicator.CircleIndicator2.1
-            @Override // androidx.recyclerview.widget.RecyclerView.OnScrollListener
+        this.mInternalOnScrollListener = new RecyclerView.OnScrollListener() {
+            @Override
             public void onScrolled(RecyclerView recyclerView, int i22, int i222) {
                 super.onScrolled(recyclerView, i22, i222);
                 int snapPosition = CircleIndicator2.this.getSnapPosition(recyclerView.getLayoutManager());
@@ -267,8 +266,8 @@ public class CircleIndicator2 extends BaseCircleIndicator {
                 CircleIndicator2.this.animatePageSelected(snapPosition);
             }
         };
-        this.mAdapterDataObserver = new RecyclerView.AdapterDataObserver() { // from class: me.relex.circleindicator.CircleIndicator2.2
-            @Override // androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
+        this.mAdapterDataObserver = new RecyclerView.AdapterDataObserver() {
+            @Override
             public void onChanged() {
                 super.onChanged();
                 if (CircleIndicator2.this.mRecyclerView == null) {
@@ -289,31 +288,31 @@ public class CircleIndicator2 extends BaseCircleIndicator {
                 CircleIndicator2.this.createIndicators();
             }
 
-            @Override // androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
+            @Override
             public void onItemRangeChanged(int i22, int i222) {
                 super.onItemRangeChanged(i22, i222);
                 onChanged();
             }
 
-            @Override // androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
+            @Override
             public void onItemRangeChanged(int i22, int i222, Object obj) {
                 super.onItemRangeChanged(i22, i222, obj);
                 onChanged();
             }
 
-            @Override // androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
+            @Override
             public void onItemRangeInserted(int i22, int i222) {
                 super.onItemRangeInserted(i22, i222);
                 onChanged();
             }
 
-            @Override // androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
+            @Override
             public void onItemRangeRemoved(int i22, int i222) {
                 super.onItemRangeRemoved(i22, i222);
                 onChanged();
             }
 
-            @Override // androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
+            @Override
             public void onItemRangeMoved(int i22, int i222, int i3) {
                 super.onItemRangeMoved(i22, i222, i3);
                 onChanged();
@@ -330,7 +329,6 @@ public class CircleIndicator2 extends BaseCircleIndicator {
         recyclerView.addOnScrollListener(this.mInternalOnScrollListener);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void createIndicators() {
         RecyclerView.Adapter adapter = this.mRecyclerView.getAdapter();
         createIndicators(adapter == null ? 0 : adapter.getItemCount(), getSnapPosition(this.mRecyclerView.getLayoutManager()));

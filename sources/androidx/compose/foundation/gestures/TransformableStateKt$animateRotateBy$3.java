@@ -16,21 +16,17 @@ import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Ref;
-/* compiled from: TransformableState.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Landroidx/compose/foundation/gestures/TransformScope;"}, k = 3, mv = {2, 1, 0}, xi = 48)
 @DebugMetadata(c = "androidx.compose.foundation.gestures.TransformableStateKt$animateRotateBy$3", f = "TransformableState.kt", i = {}, l = {288}, m = "invokeSuspend", n = {}, s = {}, v = 1)
-/* loaded from: classes.dex */
 final class TransformableStateKt$animateRotateBy$3 extends SuspendLambda implements Function2<TransformScope, Continuation<? super Unit>, Object> {
-    final /* synthetic */ AnimationSpec<Float> $animationSpec;
-    final /* synthetic */ long $centroid;
-    final /* synthetic */ float $degrees;
-    final /* synthetic */ Ref.FloatRef $previous;
-    private /* synthetic */ Object L$0;
+    final AnimationSpec<Float> $animationSpec;
+    final long $centroid;
+    final float $degrees;
+    final Ref.FloatRef $previous;
+    private Object L$0;
     int label;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public TransformableStateKt$animateRotateBy$3(Ref.FloatRef floatRef, float f, AnimationSpec<Float> animationSpec, long j, Continuation<? super TransformableStateKt$animateRotateBy$3> continuation) {
+    TransformableStateKt$animateRotateBy$3(Ref.FloatRef floatRef, float f, AnimationSpec<Float> animationSpec, long j, Continuation<? super TransformableStateKt$animateRotateBy$3> continuation) {
         super(2, continuation);
         this.$previous = floatRef;
         this.$degrees = f;
@@ -38,19 +34,19 @@ final class TransformableStateKt$animateRotateBy$3 extends SuspendLambda impleme
         this.$centroid = j;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         TransformableStateKt$animateRotateBy$3 transformableStateKt$animateRotateBy$3 = new TransformableStateKt$animateRotateBy$3(this.$previous, this.$degrees, this.$animationSpec, this.$centroid, continuation);
         transformableStateKt$animateRotateBy$3.L$0 = obj;
         return transformableStateKt$animateRotateBy$3;
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(TransformScope transformScope, Continuation<? super Unit> continuation) {
         return ((TransformableStateKt$animateRotateBy$3) create(transformScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;
@@ -63,8 +59,8 @@ final class TransformableStateKt$animateRotateBy$3 extends SuspendLambda impleme
             final Ref.FloatRef floatRef = this.$previous;
             final long j = this.$centroid;
             this.label = 1;
-            if (SuspendAnimationKt.animateTo$default(AnimationState$default, boxFloat, animationSpec, false, new Function1() { // from class: androidx.compose.foundation.gestures.TransformableStateKt$animateRotateBy$3$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function1
+            if (SuspendAnimationKt.animateTo$default(AnimationState$default, boxFloat, animationSpec, false, new Function1() {
+                @Override
                 public final Object invoke(Object obj2) {
                     return TransformableStateKt$animateRotateBy$3.invokeSuspend$lambda$0(Ref.FloatRef.this, transformScope, j, (AnimationScope) obj2);
                 }
@@ -79,8 +75,7 @@ final class TransformableStateKt$animateRotateBy$3 extends SuspendLambda impleme
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invokeSuspend$lambda$0(Ref.FloatRef floatRef, TransformScope transformScope, long j, AnimationScope animationScope) {
+    static final Unit invokeSuspend$lambda$0(Ref.FloatRef floatRef, TransformScope transformScope, long j, AnimationScope animationScope) {
         TransformScope.m649transformByWithCentroidIEwrmTk$default(transformScope, j, 0.0f, 0L, ((Number) animationScope.getValue()).floatValue() - floatRef.element, 6, null);
         floatRef.element = ((Number) animationScope.getValue()).floatValue();
         return Unit.INSTANCE;

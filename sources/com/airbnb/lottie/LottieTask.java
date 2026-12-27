@@ -13,7 +13,6 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executor;
 import java.util.concurrent.Executors;
 import java.util.concurrent.FutureTask;
-/* loaded from: classes3.dex */
 public class LottieTask<T> {
     static final String DIRECT_EXECUTOR_PROPERTY_NAME = "lottie.testing.directExecutor";
     public static Executor EXECUTOR;
@@ -42,8 +41,7 @@ public class LottieTask<T> {
         setResult(new LottieResult<>(t));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public LottieTask(Callable<LottieResult<T>> callable, boolean z) {
+    LottieTask(Callable<LottieResult<T>> callable, boolean z) {
         this.successListeners = new LinkedHashSet(1);
         this.failureListeners = new LinkedHashSet(1);
         this.handler = new Handler(Looper.getMainLooper());
@@ -60,7 +58,6 @@ public class LottieTask<T> {
         EXECUTOR.execute(new LottieFutureTask(this, callable));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setResult(LottieResult<T> lottieResult) {
         if (this.result != null) {
             throw new IllegalStateException("A task may only be set once.");
@@ -105,8 +102,8 @@ public class LottieTask<T> {
         if (Looper.myLooper() == Looper.getMainLooper()) {
             notifyListenersInternal();
         } else {
-            this.handler.post(new Runnable() { // from class: com.airbnb.lottie.LottieTask$$ExternalSyntheticLambda0
-                @Override // java.lang.Runnable
+            this.handler.post(new Runnable() {
+                @Override
                 public final void run() {
                     LottieTask.this.notifyListenersInternal();
                 }
@@ -114,7 +111,6 @@ public class LottieTask<T> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void notifyListenersInternal() {
         LottieResult<T> lottieResult = this.result;
         if (lottieResult == null) {
@@ -144,7 +140,6 @@ public class LottieTask<T> {
         }
     }
 
-    /* loaded from: classes3.dex */
     private static class LottieFutureTask<T> extends FutureTask<LottieResult<T>> {
         private LottieTask<T> lottieTask;
 
@@ -153,7 +148,7 @@ public class LottieTask<T> {
             this.lottieTask = lottieTask;
         }
 
-        @Override // java.util.concurrent.FutureTask
+        @Override
         protected void done() {
             try {
                 if (isCancelled()) {

@@ -3,19 +3,13 @@ package com.pierfrancescosoffritti.androidyoutubeplayer.core.player;
 import kotlin.Metadata;
 import kotlin.enums.EnumEntries;
 import kotlin.enums.EnumEntriesKt;
-/* compiled from: PlayerConstants.kt */
 @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0007\u0018\u00002\u00020\u0001:\u0004\u0004\u0005\u0006\u0007B\u0007¢\u0006\u0004\b\u0002\u0010\u0003¨\u0006\b"}, d2 = {"Lcom/pierfrancescosoffritti/androidyoutubeplayer/core/player/PlayerConstants;", "", "<init>", "()V", "PlayerState", "PlaybackQuality", "PlayerError", "PlaybackRate", "core_release"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class PlayerConstants {
 
-    /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-    /* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-    /* compiled from: PlayerConstants.kt */
     @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\b\n\b\u0086\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003j\u0002\b\u0004j\u0002\b\u0005j\u0002\b\u0006j\u0002\b\u0007j\u0002\b\bj\u0002\b\tj\u0002\b\n¨\u0006\u000b"}, d2 = {"Lcom/pierfrancescosoffritti/androidyoutubeplayer/core/player/PlayerConstants$PlayerState;", "", "<init>", "(Ljava/lang/String;I)V", "UNKNOWN", "UNSTARTED", "ENDED", "PLAYING", "PAUSED", "BUFFERING", "VIDEO_CUED", "core_release"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class PlayerState {
-        private static final /* synthetic */ EnumEntries $ENTRIES;
-        private static final /* synthetic */ PlayerState[] $VALUES;
+        private static final EnumEntries $ENTRIES;
+        private static final PlayerState[] $VALUES;
         public static final PlayerState UNKNOWN = new PlayerState("UNKNOWN", 0);
         public static final PlayerState UNSTARTED = new PlayerState("UNSTARTED", 1);
         public static final PlayerState ENDED = new PlayerState("ENDED", 2);
@@ -24,7 +18,7 @@ public final class PlayerConstants {
         public static final PlayerState BUFFERING = new PlayerState("BUFFERING", 5);
         public static final PlayerState VIDEO_CUED = new PlayerState("VIDEO_CUED", 6);
 
-        private static final /* synthetic */ PlayerState[] $values() {
+        private static final PlayerState[] $values() {
             return new PlayerState[]{UNKNOWN, UNSTARTED, ENDED, PLAYING, PAUSED, BUFFERING, VIDEO_CUED};
         }
 
@@ -50,14 +44,10 @@ public final class PlayerConstants {
         }
     }
 
-    /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-    /* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-    /* compiled from: PlayerConstants.kt */
     @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\b\u000b\b\u0086\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003j\u0002\b\u0004j\u0002\b\u0005j\u0002\b\u0006j\u0002\b\u0007j\u0002\b\bj\u0002\b\tj\u0002\b\nj\u0002\b\u000b¨\u0006\f"}, d2 = {"Lcom/pierfrancescosoffritti/androidyoutubeplayer/core/player/PlayerConstants$PlaybackQuality;", "", "<init>", "(Ljava/lang/String;I)V", "UNKNOWN", "SMALL", "MEDIUM", "LARGE", "HD720", "HD1080", "HIGH_RES", "DEFAULT", "core_release"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class PlaybackQuality {
-        private static final /* synthetic */ EnumEntries $ENTRIES;
-        private static final /* synthetic */ PlaybackQuality[] $VALUES;
+        private static final EnumEntries $ENTRIES;
+        private static final PlaybackQuality[] $VALUES;
         public static final PlaybackQuality UNKNOWN = new PlaybackQuality("UNKNOWN", 0);
         public static final PlaybackQuality SMALL = new PlaybackQuality("SMALL", 1);
         public static final PlaybackQuality MEDIUM = new PlaybackQuality("MEDIUM", 2);
@@ -67,7 +57,7 @@ public final class PlayerConstants {
         public static final PlaybackQuality HIGH_RES = new PlaybackQuality("HIGH_RES", 6);
         public static final PlaybackQuality DEFAULT = new PlaybackQuality("DEFAULT", 7);
 
-        private static final /* synthetic */ PlaybackQuality[] $values() {
+        private static final PlaybackQuality[] $values() {
             return new PlaybackQuality[]{UNKNOWN, SMALL, MEDIUM, LARGE, HD720, HD1080, HIGH_RES, DEFAULT};
         }
 
@@ -93,14 +83,10 @@ public final class PlayerConstants {
         }
     }
 
-    /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-    /* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-    /* compiled from: PlayerConstants.kt */
     @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\b\t\b\u0086\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003j\u0002\b\u0004j\u0002\b\u0005j\u0002\b\u0006j\u0002\b\u0007j\u0002\b\bj\u0002\b\t¨\u0006\n"}, d2 = {"Lcom/pierfrancescosoffritti/androidyoutubeplayer/core/player/PlayerConstants$PlayerError;", "", "<init>", "(Ljava/lang/String;I)V", "UNKNOWN", "INVALID_PARAMETER_IN_REQUEST", "HTML_5_PLAYER", "VIDEO_NOT_FOUND", "VIDEO_NOT_PLAYABLE_IN_EMBEDDED_PLAYER", "REQUEST_MISSING_HTTP_REFERER", "core_release"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class PlayerError {
-        private static final /* synthetic */ EnumEntries $ENTRIES;
-        private static final /* synthetic */ PlayerError[] $VALUES;
+        private static final EnumEntries $ENTRIES;
+        private static final PlayerError[] $VALUES;
         public static final PlayerError UNKNOWN = new PlayerError("UNKNOWN", 0);
         public static final PlayerError INVALID_PARAMETER_IN_REQUEST = new PlayerError("INVALID_PARAMETER_IN_REQUEST", 1);
         public static final PlayerError HTML_5_PLAYER = new PlayerError("HTML_5_PLAYER", 2);
@@ -108,7 +94,7 @@ public final class PlayerConstants {
         public static final PlayerError VIDEO_NOT_PLAYABLE_IN_EMBEDDED_PLAYER = new PlayerError("VIDEO_NOT_PLAYABLE_IN_EMBEDDED_PLAYER", 4);
         public static final PlayerError REQUEST_MISSING_HTTP_REFERER = new PlayerError("REQUEST_MISSING_HTTP_REFERER", 5);
 
-        private static final /* synthetic */ PlayerError[] $values() {
+        private static final PlayerError[] $values() {
             return new PlayerError[]{UNKNOWN, INVALID_PARAMETER_IN_REQUEST, HTML_5_PLAYER, VIDEO_NOT_FOUND, VIDEO_NOT_PLAYABLE_IN_EMBEDDED_PLAYER, REQUEST_MISSING_HTTP_REFERER};
         }
 
@@ -134,14 +120,10 @@ public final class PlayerConstants {
         }
     }
 
-    /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-    /* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-    /* compiled from: PlayerConstants.kt */
     @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\b\f\b\u0086\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003j\u0002\b\u0004j\u0002\b\u0005j\u0002\b\u0006j\u0002\b\u0007j\u0002\b\bj\u0002\b\tj\u0002\b\nj\u0002\b\u000bj\u0002\b\f¨\u0006\r"}, d2 = {"Lcom/pierfrancescosoffritti/androidyoutubeplayer/core/player/PlayerConstants$PlaybackRate;", "", "<init>", "(Ljava/lang/String;I)V", "UNKNOWN", "RATE_0_25", "RATE_0_5", "RATE_0_75", "RATE_1", "RATE_1_25", "RATE_1_5", "RATE_1_75", "RATE_2", "core_release"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes5.dex */
     public static final class PlaybackRate {
-        private static final /* synthetic */ EnumEntries $ENTRIES;
-        private static final /* synthetic */ PlaybackRate[] $VALUES;
+        private static final EnumEntries $ENTRIES;
+        private static final PlaybackRate[] $VALUES;
         public static final PlaybackRate UNKNOWN = new PlaybackRate("UNKNOWN", 0);
         public static final PlaybackRate RATE_0_25 = new PlaybackRate("RATE_0_25", 1);
         public static final PlaybackRate RATE_0_5 = new PlaybackRate("RATE_0_5", 2);
@@ -152,7 +134,7 @@ public final class PlayerConstants {
         public static final PlaybackRate RATE_1_75 = new PlaybackRate("RATE_1_75", 7);
         public static final PlaybackRate RATE_2 = new PlaybackRate("RATE_2", 8);
 
-        private static final /* synthetic */ PlaybackRate[] $values() {
+        private static final PlaybackRate[] $values() {
             return new PlaybackRate[]{UNKNOWN, RATE_0_25, RATE_0_5, RATE_0_75, RATE_1, RATE_1_25, RATE_1_5, RATE_1_75, RATE_2};
         }
 

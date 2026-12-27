@@ -16,37 +16,32 @@ import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.Dispatchers;
 import kotlinx.coroutines.flow.MutableStateFlow;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: SettingsInteractor.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 4, 0}, xi = 48)
 @DebugMetadata(c = "com.miami.game.core.settings.SettingsInteractor$getSettings$1", f = "SettingsInteractor.kt", i = {0, 0, 0}, l = {376}, m = "invokeSuspend", n = {"$this$getSuspend$iv", "key$iv", "notification"}, nl = {123}, s = {"L$0", "L$1", "Z$0"}, v = 2)
-/* loaded from: classes5.dex */
-public final class SettingsInteractor$getSettings$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+final class SettingsInteractor$getSettings$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
     Object L$0;
     Object L$1;
     Object L$2;
     boolean Z$0;
     int label;
-    final /* synthetic */ SettingsInteractor this$0;
+    final SettingsInteractor this$0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public SettingsInteractor$getSettings$1(SettingsInteractor settingsInteractor, Continuation<? super SettingsInteractor$getSettings$1> continuation) {
+    SettingsInteractor$getSettings$1(SettingsInteractor settingsInteractor, Continuation<? super SettingsInteractor$getSettings$1> continuation) {
         super(2, continuation);
         this.this$0 = settingsInteractor;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         return new SettingsInteractor$getSettings$1(this.this$0, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
         return ((SettingsInteractor$getSettings$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Object invokeSuspend(Object obj) {
         LocalRepository localRepository;
         SettingsInteractor settingsInteractor;

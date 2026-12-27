@@ -5,29 +5,25 @@ import io.appmetrica.analytics.networktasks.internal.RetryPolicyConfig;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
-/* loaded from: classes5.dex */
 public final class Im implements ProtobufConverter {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final Ze f604a = new Ze();
+    public final Ze f603a = new Ze();
     public final Ca b = new Ca();
-    public final C0355jn c = new C0355jn();
-    public final C0646v3 d = new C0646v3();
+    public final C0356jn c = new C0356jn();
+    public final C0647v3 d = new C0647v3();
     public final A2 e = new A2();
     public final O6 f = new O6();
-    public final C0252fn g = new C0252fn();
+    public final C0253fn g = new C0253fn();
     public final Pd h = new Pd();
     public final X9 i = new X9();
 
-    @Override // io.appmetrica.analytics.coreapi.internal.data.Converter
-    /* renamed from: a */
+    @Override
     public final Ym fromModel(Lm lm) {
         Ym ym = new Ym();
         ym.s = lm.u;
         ym.t = lm.v;
-        String str = lm.f656a;
+        String str = lm.f655a;
         if (str != null) {
-            ym.f867a = str;
+            ym.f866a = str;
         }
         List list = lm.f;
         if (list != null) {
@@ -51,7 +47,7 @@ public final class Im implements ProtobufConverter {
         }
         Ye ye = lm.s;
         if (ye != null) {
-            ym.v = this.f604a.fromModel(ye);
+            ym.v = this.f603a.fromModel(ye);
         }
         String str2 = lm.j;
         if (str2 != null) {
@@ -88,24 +84,24 @@ public final class Im implements ProtobufConverter {
         if (str8 != null) {
             ym.n = str8;
         }
-        C0329in c0329in = lm.r;
-        if (c0329in != null) {
+        C0330in c0330in = lm.r;
+        if (c0330in != null) {
             this.c.getClass();
             Xm xm = new Xm();
-            xm.f848a = c0329in.f1045a;
+            xm.f847a = c0330in.f1044a;
             ym.p = xm;
         }
         ym.u = lm.w;
-        C0594t3 c0594t3 = lm.x;
-        if (c0594t3 != null) {
+        C0595t3 c0595t3 = lm.x;
+        if (c0595t3 != null) {
             this.d.getClass();
             Qm qm = new Qm();
-            qm.f742a = c0594t3.f1213a;
+            qm.f741a = c0595t3.f1212a;
             ym.y = qm;
         }
-        C0749z2 c0749z2 = lm.y;
-        if (c0749z2 != null) {
-            ym.z = this.e.fromModel(c0749z2);
+        C0750z2 c0750z2 = lm.y;
+        if (c0750z2 != null) {
+            ym.z = this.e.fromModel(c0750z2);
         }
         ym.A = this.g.fromModel(lm.z);
         ym.B = this.h.fromModel(lm.A);
@@ -113,11 +109,10 @@ public final class Im implements ProtobufConverter {
         return ym;
     }
 
-    @Override // io.appmetrica.analytics.coreapi.internal.data.Converter
-    /* renamed from: a */
+    @Override
     public final Lm toModel(Ym ym) {
         Km km = new Km(this.b.toModel(ym.i));
-        km.f638a = ym.f867a;
+        km.f637a = ym.f866a;
         km.j = ym.j;
         km.c = ym.d;
         km.b = Arrays.asList(ym.c);
@@ -139,18 +134,18 @@ public final class Im implements ProtobufConverter {
         km.i = this.f.toModel(ym.h);
         Vm vm = ym.v;
         if (vm != null) {
-            this.f604a.getClass();
-            km.n = new Ye(vm.f818a, vm.b);
+            this.f603a.getClass();
+            km.n = new Ye(vm.f817a, vm.b);
         }
         Xm xm = ym.p;
         if (xm != null) {
             this.c.getClass();
-            km.s = new C0329in(xm.f848a);
+            km.s = new C0330in(xm.f847a);
         }
         Qm qm = ym.y;
         if (qm != null) {
             this.d.getClass();
-            km.x = new C0594t3(qm.f742a);
+            km.x = new C0595t3(qm.f741a);
         }
         Pm pm = ym.z;
         if (pm != null) {
@@ -159,13 +154,13 @@ public final class Im implements ProtobufConverter {
         Wm wm = ym.A;
         if (wm != null) {
             this.g.getClass();
-            km.z = new C0226en(wm.f836a);
+            km.z = new C0227en(wm.f835a);
         }
         km.A = this.h.toModel(ym.B);
         Sm sm = ym.C;
         if (sm != null) {
             this.i.getClass();
-            km.B = new W9(sm.f772a);
+            km.B = new W9(sm.f771a);
         }
         return new Lm(km);
     }

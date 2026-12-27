@@ -5,8 +5,6 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.Lists;
 import java.util.ArrayList;
 import java.util.WeakHashMap;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzvu {
     private static final WeakHashMap zza = new WeakHashMap();
     private static final WeakHashMap zzb = new WeakHashMap();

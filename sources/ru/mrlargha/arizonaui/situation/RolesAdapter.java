@@ -18,17 +18,13 @@ import ru.mrlargha.arizonaui.R;
 import ru.mrlargha.arizonaui.databinding.SituationItemBinding;
 import ru.mrlargha.arizonaui.situation.SituationScreen;
 import ru.mrlargha.commonui.utils.emoji.ChatEmoji;
-/* compiled from: RolesAdapter.kt */
 @Metadata(d1 = {"\u0000H\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0006\n\u0002\u0010 \n\u0002\b\u0003\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001:\u0002\u001b\u001cB\u0007¢\u0006\u0004\b\u0003\u0010\u0004J\u000e\u0010\r\u001a\u00020\u000e2\u0006\u0010\t\u001a\u00020\nJ\u0018\u0010\u000f\u001a\u00020\u00022\u0006\u0010\u0010\u001a\u00020\u00112\u0006\u0010\u0012\u001a\u00020\u0013H\u0016J\u0018\u0010\u0014\u001a\u00020\u000e2\u0006\u0010\u0015\u001a\u00020\u00022\u0006\u0010\u0016\u001a\u00020\u0013H\u0016J\b\u0010\u0017\u001a\u00020\u0013H\u0016J\u0014\u0010\u0018\u001a\u00020\u000e2\f\u0010\u0019\u001a\b\u0012\u0004\u0012\u00020\u00070\u001aR\u001e\u0010\u0005\u001a\u0012\u0012\u0004\u0012\u00020\u00070\u0006j\b\u0012\u0004\u0012\u00020\u0007`\bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\nX\u0082.¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\fX\u0082.¢\u0006\u0002\n\u0000¨\u0006\u001d"}, d2 = {"Lru/mrlargha/arizonaui/situation/RolesAdapter;", "Landroidx/recyclerview/widget/RecyclerView$Adapter;", "Lru/mrlargha/arizonaui/situation/RolesAdapter$RoleViewHolder;", "<init>", "()V", "roles", "Ljava/util/ArrayList;", "Lru/mrlargha/arizonaui/situation/SituationScreen$Companion$RoleInfo;", "Lkotlin/collections/ArrayList;", "onRoleClickListener", "Lru/mrlargha/arizonaui/situation/RolesAdapter$OnRoleClickListener;", "context", "Landroid/content/Context;", "setOnRoleClickListener", "", "onCreateViewHolder", "parent", "Landroid/view/ViewGroup;", "viewType", "", "onBindViewHolder", "holder", "position", "getItemCount", "addRoles", "roleList", "", "OnRoleClickListener", "RoleViewHolder", "ArizonaUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public final class RolesAdapter extends RecyclerView.Adapter<RoleViewHolder> {
     private Context context;
     private OnRoleClickListener onRoleClickListener;
     private final ArrayList<SituationScreen.Companion.RoleInfo> roles = new ArrayList<>();
 
-    /* compiled from: RolesAdapter.kt */
     @Metadata(d1 = {"\u0000\u0016\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\b\n\u0000\bf\u0018\u00002\u00020\u0001J\u0010\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u0005H&¨\u0006\u0006À\u0006\u0003"}, d2 = {"Lru/mrlargha/arizonaui/situation/RolesAdapter$OnRoleClickListener;", "", "callback", "", "roleIndex", "", "ArizonaUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public interface OnRoleClickListener {
         void callback(int i);
     }
@@ -38,7 +34,7 @@ public final class RolesAdapter extends RecyclerView.Adapter<RoleViewHolder> {
         this.onRoleClickListener = onRoleClickListener;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public RoleViewHolder onCreateViewHolder(ViewGroup parent, int i) {
         Intrinsics.checkNotNullParameter(parent, "parent");
         Context context = parent.getContext();
@@ -49,7 +45,7 @@ public final class RolesAdapter extends RecyclerView.Adapter<RoleViewHolder> {
         return new RoleViewHolder(inflate);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public void onBindViewHolder(RoleViewHolder holder, final int i) {
         Intrinsics.checkNotNullParameter(holder, "holder");
         SituationScreen.Companion.RoleInfo roleInfo = this.roles.get(i);
@@ -101,8 +97,8 @@ public final class RolesAdapter extends RecyclerView.Adapter<RoleViewHolder> {
             EasyAnimation easyAnimation = EasyAnimation.INSTANCE;
             ConstraintLayout mainInfoContainer2 = binding.mainInfoContainer;
             Intrinsics.checkNotNullExpressionValue(mainInfoContainer2, "mainInfoContainer");
-            EasyAnimation.slideWithFade$default(easyAnimation, mainInfoContainer2, EasyAnimation.SlideDirection.SCREEN_TO_DEFAULT, 600L, null, new Function0() { // from class: ru.mrlargha.arizonaui.situation.RolesAdapter$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function0
+            EasyAnimation.slideWithFade$default(easyAnimation, mainInfoContainer2, EasyAnimation.SlideDirection.SCREEN_TO_DEFAULT, 600L, null, new Function0() {
+                @Override
                 public final Object invoke() {
                     Unit onBindViewHolder$lambda$0$1;
                     onBindViewHolder$lambda$0$1 = RolesAdapter.onBindViewHolder$lambda$0$1(SituationItemBinding.this);
@@ -173,8 +169,8 @@ public final class RolesAdapter extends RecyclerView.Adapter<RoleViewHolder> {
         EasyAnimation easyAnimation2 = EasyAnimation.INSTANCE;
         ConstraintLayout chooseButton = binding.chooseButton;
         Intrinsics.checkNotNullExpressionValue(chooseButton, "chooseButton");
-        EasyAnimation.animateClick$default(easyAnimation2, chooseButton, 0L, null, new Function0() { // from class: ru.mrlargha.arizonaui.situation.RolesAdapter$$ExternalSyntheticLambda1
-            @Override // kotlin.jvm.functions.Function0
+        EasyAnimation.animateClick$default(easyAnimation2, chooseButton, 0L, null, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit onBindViewHolder$lambda$0$3;
                 onBindViewHolder$lambda$0$3 = RolesAdapter.onBindViewHolder$lambda$0$3(RolesAdapter.this, i);
@@ -184,8 +180,8 @@ public final class RolesAdapter extends RecyclerView.Adapter<RoleViewHolder> {
         EasyAnimation easyAnimation3 = EasyAnimation.INSTANCE;
         ConstraintLayout infoButton = binding.infoButton;
         Intrinsics.checkNotNullExpressionValue(infoButton, "infoButton");
-        EasyAnimation.animateClick$default(easyAnimation3, infoButton, 0L, null, new Function0() { // from class: ru.mrlargha.arizonaui.situation.RolesAdapter$$ExternalSyntheticLambda2
-            @Override // kotlin.jvm.functions.Function0
+        EasyAnimation.animateClick$default(easyAnimation3, infoButton, 0L, null, new Function0() {
+            @Override
             public final Object invoke() {
                 Unit onBindViewHolder$lambda$0$4;
                 onBindViewHolder$lambda$0$4 = RolesAdapter.onBindViewHolder$lambda$0$4(SituationScreen.Companion.RoleInfo.this, this);
@@ -194,13 +190,11 @@ public final class RolesAdapter extends RecyclerView.Adapter<RoleViewHolder> {
         }, 3, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit onBindViewHolder$lambda$0$1(SituationItemBinding situationItemBinding) {
         situationItemBinding.situationFullInfoContainer.setVisibility(0);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit onBindViewHolder$lambda$0$3(RolesAdapter rolesAdapter, int i) {
         OnRoleClickListener onRoleClickListener = rolesAdapter.onRoleClickListener;
         if (onRoleClickListener == null) {
@@ -211,7 +205,6 @@ public final class RolesAdapter extends RecyclerView.Adapter<RoleViewHolder> {
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit onBindViewHolder$lambda$0$4(SituationScreen.Companion.RoleInfo roleInfo, RolesAdapter rolesAdapter) {
         roleInfo.setPressed(!roleInfo.isPressed());
         for (SituationScreen.Companion.RoleInfo roleInfo2 : rolesAdapter.roles) {
@@ -223,18 +216,15 @@ public final class RolesAdapter extends RecyclerView.Adapter<RoleViewHolder> {
         return Unit.INSTANCE;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    @Override
     public int getItemCount() {
         return this.roles.size();
     }
 
-    /* compiled from: RolesAdapter.kt */
     @Metadata(d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005R\u0011\u0010\u0006\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\t¨\u0006\n"}, d2 = {"Lru/mrlargha/arizonaui/situation/RolesAdapter$RoleViewHolder;", "Landroidx/recyclerview/widget/RecyclerView$ViewHolder;", "view", "Landroid/view/View;", "<init>", "(Landroid/view/View;)V", "binding", "Lru/mrlargha/arizonaui/databinding/SituationItemBinding;", "getBinding", "()Lru/mrlargha/arizonaui/databinding/SituationItemBinding;", "ArizonaUI"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes6.dex */
     public static final class RoleViewHolder extends RecyclerView.ViewHolder {
         private final SituationItemBinding binding;
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         public RoleViewHolder(View view) {
             super(view);
             Intrinsics.checkNotNullParameter(view, "view");

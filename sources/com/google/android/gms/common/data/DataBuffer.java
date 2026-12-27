@@ -4,8 +4,6 @@ import android.os.Bundle;
 import com.google.android.gms.common.api.Releasable;
 import java.io.Closeable;
 import java.util.Iterator;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public interface DataBuffer<T> extends Iterable<T>, Releasable, Closeable {
     void close();
 
@@ -18,7 +16,7 @@ public interface DataBuffer<T> extends Iterable<T>, Releasable, Closeable {
     @Deprecated
     boolean isClosed();
 
-    @Override // java.lang.Iterable
+    @Override
     Iterator<T> iterator();
 
     default void release() {

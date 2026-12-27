@@ -10,7 +10,6 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.feature.event.R;
-/* loaded from: classes6.dex */
 public final class EventMainResultScreenBinding implements ViewBinding {
     public final TextView awardName;
     public final TextView count;
@@ -28,7 +27,7 @@ public final class EventMainResultScreenBinding implements ViewBinding {
         this.tvDescription = textView3;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

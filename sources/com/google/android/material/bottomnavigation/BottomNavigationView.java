@@ -11,21 +11,18 @@ import com.google.android.material.internal.ThemeEnforcement;
 import com.google.android.material.internal.ViewUtils;
 import com.google.android.material.navigation.NavigationBarMenuView;
 import com.google.android.material.navigation.NavigationBarView;
-/* loaded from: classes4.dex */
 public class BottomNavigationView extends NavigationBarView {
     private static final int MAX_ITEM_COUNT = 6;
 
     @Deprecated
-    /* loaded from: classes4.dex */
     public interface OnNavigationItemReselectedListener extends NavigationBarView.OnItemReselectedListener {
     }
 
     @Deprecated
-    /* loaded from: classes4.dex */
     public interface OnNavigationItemSelectedListener extends NavigationBarView.OnItemSelectedListener {
     }
 
-    @Override // com.google.android.material.navigation.NavigationBarView
+    @Override
     public int getMaxItemCount() {
         return 6;
     }
@@ -53,15 +50,15 @@ public class BottomNavigationView extends NavigationBarView {
         applyWindowInsets();
     }
 
-    @Override // android.view.View
+    @Override
     public boolean onTouchEvent(MotionEvent motionEvent) {
         super.onTouchEvent(motionEvent);
         return true;
     }
 
     private void applyWindowInsets() {
-        ViewUtils.doOnApplyWindowInsets(this, new ViewUtils.OnApplyWindowInsetsListener() { // from class: com.google.android.material.bottomnavigation.BottomNavigationView.1
-            @Override // com.google.android.material.internal.ViewUtils.OnApplyWindowInsetsListener
+        ViewUtils.doOnApplyWindowInsets(this, new ViewUtils.OnApplyWindowInsetsListener() {
+            @Override
             public WindowInsetsCompat onApplyWindowInsets(View view, WindowInsetsCompat windowInsetsCompat, ViewUtils.RelativePadding relativePadding) {
                 relativePadding.bottom += windowInsetsCompat.getSystemWindowInsetBottom();
                 boolean z = view.getLayoutDirection() == 1;
@@ -79,7 +76,7 @@ public class BottomNavigationView extends NavigationBarView {
         });
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
+    @Override
     protected void onMeasure(int i, int i2) {
         super.onMeasure(i, makeMinHeightSpec(i2));
         if (View.MeasureSpec.getMode(i2) != 1073741824) {
@@ -107,7 +104,7 @@ public class BottomNavigationView extends NavigationBarView {
         return ((BottomNavigationMenuView) getMenuView()).isItemHorizontalTranslationEnabled();
     }
 
-    @Override // com.google.android.material.navigation.NavigationBarView
+    @Override
     protected NavigationBarMenuView createNavigationBarMenuView(Context context) {
         return new BottomNavigationMenuView(context);
     }

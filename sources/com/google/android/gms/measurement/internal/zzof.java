@@ -9,14 +9,11 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSet;
 import java.util.Map;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzof {
     static final ImmutableList zza = ImmutableList.of("Version", "GoogleConsent", "VendorConsent", "VendorLegitimateInterest", "gdprApplies", "EnableAdvertiserConsentMode", "PolicyVersion", "PurposeConsents", "PurposeOneTreatment", "Purpose1", "Purpose3", "Purpose4", "Purpose7", "CmpSdkID", "PublisherCC", "PublisherRestrictions1", "PublisherRestrictions3", "PublisherRestrictions4", "PublisherRestrictions7", "AuthorizePurpose1", "AuthorizePurpose3", "AuthorizePurpose4", "AuthorizePurpose7", "PurposeDiagnostics");
-    public static final /* synthetic */ int zzb = 0;
+    public static final int zzb = 0;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static String zza(SharedPreferences sharedPreferences, String str) {
+    static String zza(SharedPreferences sharedPreferences, String str) {
         try {
             return sharedPreferences.getString(str, "");
         } catch (ClassCastException unused) {
@@ -24,8 +21,7 @@ public final class zzof {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static int zzb(SharedPreferences sharedPreferences, String str) {
+    static int zzb(SharedPreferences sharedPreferences, String str) {
         try {
             return sharedPreferences.getInt(str, -1);
         } catch (ClassCastException unused) {

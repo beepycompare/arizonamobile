@@ -2,7 +2,6 @@ package com.bumptech.glide;
 
 import com.bumptech.glide.request.transition.TransitionFactory;
 import com.bumptech.glide.request.transition.ViewPropertyTransition;
-/* loaded from: classes4.dex */
 public final class GenericTransitionOptions<TranscodeType> extends TransitionOptions<GenericTransitionOptions<TranscodeType>, TranscodeType> {
     public static <TranscodeType> GenericTransitionOptions<TranscodeType> withNoTransition() {
         return new GenericTransitionOptions().dontTransition();
@@ -20,12 +19,12 @@ public final class GenericTransitionOptions<TranscodeType> extends TransitionOpt
         return new GenericTransitionOptions().transition(transitionFactory);
     }
 
-    @Override // com.bumptech.glide.TransitionOptions
+    @Override
     public boolean equals(Object obj) {
         return (obj instanceof GenericTransitionOptions) && super.equals(obj);
     }
 
-    @Override // com.bumptech.glide.TransitionOptions
+    @Override
     public int hashCode() {
         return super.hashCode();
     }

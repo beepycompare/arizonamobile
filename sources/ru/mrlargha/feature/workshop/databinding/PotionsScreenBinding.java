@@ -18,7 +18,6 @@ import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.databinding.ItemInfoCostBinding;
 import ru.mrlargha.commonui.databinding.ItemInventoryBinding;
 import ru.mrlargha.feature.workshop.R;
-/* loaded from: classes6.dex */
 public final class PotionsScreenBinding implements ViewBinding {
     public final AppCompatImageView btnBack;
     public final Button btnPaintItem;
@@ -88,7 +87,7 @@ public final class PotionsScreenBinding implements ViewBinding {
         this.viewLine = imageView2;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public ConstraintLayout getRoot() {
         return this.rootView;
     }

@@ -1,13 +1,12 @@
 package kotlinx.metadata.internal.metadata.jvm.deserialization;
 
 import java.util.ArrayList;
-/* loaded from: classes5.dex */
 public class BitEncoding {
-    static final /* synthetic */ boolean $assertionsDisabled = false;
+    static final boolean $assertionsDisabled = false;
     private static final boolean FORCE_8TO7_ENCODING;
     private static final char _8TO7_MODE_MARKER = 65535;
 
-    private static /* synthetic */ void $$$reportNull$$$0(int i) {
+    private static void $$$reportNull$$$0(int i) {
         String str = (i == 1 || i == 3 || i == 6 || i == 8 || i == 10 || i == 12 || i == 14) ? "@NotNull method %s.%s must not return null" : "Argument for @NotNull parameter '%s' of %s.%s must not be null";
         Object[] objArr = new Object[(i == 1 || i == 3 || i == 6 || i == 8 || i == 10 || i == 12 || i == 14) ? 2 : 3];
         if (i == 1 || i == 3 || i == 6 || i == 8 || i == 10 || i == 12 || i == 14) {

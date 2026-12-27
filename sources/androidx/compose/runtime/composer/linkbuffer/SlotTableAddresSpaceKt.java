@@ -11,9 +11,7 @@ import java.util.List;
 import kotlin.Metadata;
 import kotlin.collections.ArraysKt;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: SlotTableAddresSpace.kt */
 @Metadata(d1 = {"\u0000b\n\u0000\n\u0002\u0010\b\n\u0002\b\u0013\n\u0002\u0010\u0015\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u0002\n\u0002\b\u0004\n\u0002\u0010\u0011\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\f\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\u001a\u0019\u0010\u0014\u001a\u00020\u0001*\u00020\u00152\n\u0010\u0016\u001a\u00060\u0001j\u0002`\u0017H\u0080\b\u001a\u0019\u0010\u0018\u001a\u00020\u0001*\u00020\u00152\n\u0010\u0016\u001a\u00060\u0001j\u0002`\u0017H\u0080\b\u001a\u0019\u0010\u0019\u001a\u00020\u0001*\u00020\u00152\n\u0010\u0016\u001a\u00060\u0001j\u0002`\u0017H\u0080\b\u001a\u0019\u0010\u001a\u001a\u00020\u0001*\u00020\u00152\n\u0010\u0016\u001a\u00060\u0001j\u0002`\u0017H\u0080\b\u001a\u0019\u0010\u001b\u001a\u00020\u0001*\u00020\u00152\n\u0010\u0016\u001a\u00060\u0001j\u0002`\u0017H\u0080\b\u001a\u0019\u0010\u001c\u001a\u00020\u0001*\u00020\u00152\n\u0010\u0016\u001a\u00060\u0001j\u0002`\u0017H\u0080\b\u001a!\u0010\u0014\u001a\u00020\u001d*\u00020\u00152\n\u0010\u0016\u001a\u00060\u0001j\u0002`\u00172\u0006\u0010\u001e\u001a\u00020\u0001H\u0080\b\u001a!\u0010\u0018\u001a\u00020\u001d*\u00020\u00152\n\u0010\u0016\u001a\u00060\u0001j\u0002`\u00172\u0006\u0010\u001e\u001a\u00020\u0001H\u0080\b\u001a!\u0010\u0019\u001a\u00020\u001d*\u00020\u00152\n\u0010\u0016\u001a\u00060\u0001j\u0002`\u00172\u0006\u0010\u001e\u001a\u00020\u0001H\u0080\b\u001a!\u0010\u001a\u001a\u00020\u001d*\u00020\u00152\n\u0010\u0016\u001a\u00060\u0001j\u0002`\u00172\u0006\u0010\u001e\u001a\u00020\u0001H\u0080\b\u001a!\u0010\u001b\u001a\u00020\u001d*\u00020\u00152\n\u0010\u0016\u001a\u00060\u0001j\u0002`\u00172\u0006\u0010\u001e\u001a\u00020\u0001H\u0080\b\u001a\u0019\u0010\u001f\u001a\u00020\u0001*\u00020\u00152\n\u0010\u0016\u001a\u00060\u0001j\u0002`\u0017H\u0080\b\u001a\u0019\u0010 \u001a\u00020\u0001*\u00020\u00152\n\u0010\u0016\u001a\u00060\u0001j\u0002`\u0017H\u0080\b\u001a!\u0010 \u001a\u00020\u0001*\u00020\u00152\n\u0010\u0016\u001a\u00060\u0001j\u0002`\u00172\u0006\u0010\u001e\u001a\u00020\u0001H\u0080\b\u001a!\u0010\u001c\u001a\u00020\u001d*\u00020\u00152\n\u0010\u0016\u001a\u00060\u0001j\u0002`\u00172\u0006\u0010\u001e\u001a\u00020\u0001H\u0080\b\u001a2\u0010!\u001a\u00020\u001d*\n\u0012\u0006\u0012\u0004\u0018\u00010#0\"2\n\u0010$\u001a\u00060\u0001j\u0002`%2\n\u0010&\u001a\u00060\u0001j\u0002`%H\u0082\b¢\u0006\u0002\u0010'\u001a\u0010\u0010(\u001a\u00020\u00152\u0006\u0010)\u001a\u00020\u0001H\u0002\u001a\u0016\u0010*\u001a\u00020\u001d*\u0004\u0018\u00010\u00152\u0006\u0010+\u001a\u00020\u0001H\u0002\u001a\u001d\u0010,\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010#0\"2\u0006\u0010)\u001a\u00020\u0001H\u0002¢\u0006\u0002\u0010-\u001a2\u0010.\u001a\u00060\u0001j\u0002`\u0017*\u0004\u0018\u00010\u00152\u0006\u0010/\u001a\u00020\u00012\n\u00100\u001a\u00060\u0001j\u0002`\u00172\n\u00101\u001a\u00060\u0001j\u0002`2H\u0002\u001a\f\u00103\u001a\u00020\u0001*\u00020\u0015H\u0002\u001a\u0015\u00104\u001a\u00020\u00012\n\u00105\u001a\u00060\u0001j\u0002`6H\u0080\b\u001a\u0015\u00107\u001a\u00020\u00012\n\u00105\u001a\u00060\u0001j\u0002`6H\u0080\b\u001a\u0011\u00108\u001a\u0002092\u0006\u0010:\u001a\u00020\u0001H\u0080\b\u001a\u001c\u0010;\u001a\u00020\u00012\n\u0010\u0016\u001a\u00060\u0001j\u0002`%2\u0006\u0010:\u001a\u00020\u0001H\u0000\u001a0\u0010<\u001a\b\u0012\u0004\u0012\u00020>0=*\u00020?2\n\u0010@\u001a\u00060\u0001j\u0002`\u00172\b\u0010A\u001a\u0004\u0018\u00010#2\u0006\u0010B\u001a\u00020CH\u0000\u001a*\u0010D\u001a\u000209*\n\u0012\u0006\u0012\u0004\u0018\u00010#0\"2\u0006\u0010$\u001a\u00020\u00012\u0006\u0010:\u001a\u00020\u0001H\u0082\b¢\u0006\u0002\u0010E\u001a\u0012\u0010F\u001a\u0002092\b\u0010\u001e\u001a\u0004\u0018\u00010#H\u0000\"\u000e\u0010\u0000\u001a\u00020\u0001X\u0080T¢\u0006\u0002\n\u0000\"\u000e\u0010\u0002\u001a\u00020\u0001X\u0080T¢\u0006\u0002\n\u0000\"\u000e\u0010\u0003\u001a\u00020\u0001X\u0080T¢\u0006\u0002\n\u0000\"\u000e\u0010\u0004\u001a\u00020\u0001X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010\u0005\u001a\u00020\u0001X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010\u0006\u001a\u00020\u0001X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010\u0007\u001a\u00020\u0001X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010\b\u001a\u00020\u0001X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010\t\u001a\u00020\u0001X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010\n\u001a\u00020\u0001X\u0080T¢\u0006\u0002\n\u0000\"\u000e\u0010\u000b\u001a\u00020\u0001X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010\f\u001a\u00020\u0001X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010\r\u001a\u00020\u0001X\u0080T¢\u0006\u0002\n\u0000\"\u000e\u0010\u000e\u001a\u00020\u0001X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010\u000f\u001a\u00020\u0001X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010\u0010\u001a\u00020\u0001X\u0082T¢\u0006\u0002\n\u0000\"\u000e\u0010G\u001a\u00020#X\u0082\u0004¢\u0006\u0002\n\u0000*\f\b\u0000\u0010\u0011\"\u00020\u00012\u00020\u0001*\f\b\u0000\u0010\u0012\"\u00020\u00012\u00020\u0001*\f\b\u0000\u0010\u0013\"\u00020\u00012\u00020\u0001¨\u0006H"}, d2 = {"NULL_ADDRESS", "", "LAZY_ADDRESS", "SLOT_TABLE_GROUP_SIZE", "SLOT_TABLE_GROUP_KEY_OFFSET", "SLOT_TABLE_GROUP_NEXT_OFFSET", "SLOT_TABLE_GROUP_PARENT_OFFSET", "SLOT_TABLE_GROUP_CHILD_OFFSET", "SLOT_TABLE_GROUP_FLAGS_OFFSET", "SLOT_TABLE_GROUP_SLOTS_OFFSET", "SLOT_TABLE_SLOT_SHIFT", "SLOT_TABLE_SLOT_SMALL_SIZE_MASK", "SLOT_TABLE_SLOT_LARGE_SENTINEL", "SLOT_TABLE_SLOT_MAX_SMALL_SIZE", "SLOT_TABLE_SLOT_MOVE_BUFFER_SIZE", "SLOT_TABLE_INITIAL_GROUPS_SIZE", "SLOT_TABLE_INITIAL_SLOTS_SIZE", "GroupAddress", "SlotAddress", "SlotRange", "groupKey", "", "address", "Landroidx/compose/runtime/composer/linkbuffer/GroupAddress;", "groupNext", "groupParent", "groupChild", "groupFlags", "groupSlotRange", "", "value", "groupNodeCount", "groupChildNodeCount", "clearRange", "", "", TtmlNode.START, "Landroidx/compose/runtime/composer/linkbuffer/SlotAddress;", TtmlNode.END, "([Ljava/lang/Object;II)V", "newGroupsArray", "capacity", "initGroups", TypedValues.CycleType.S_WAVE_OFFSET, "newSlotsArray", "(I)[Ljava/lang/Object;", "groupAllocate", "key", "parent", "flags", "Landroidx/compose/runtime/composer/linkbuffer/GroupFlags;", "validateFreeList", "slotAddressOf", "slotRange", "Landroidx/compose/runtime/composer/linkbuffer/SlotRange;", "slotSmallSizeOf", "isLargeSlotRangeSize", "", "size", "slotRangeFromAddressAndSize", "buildTrace", "", "Landroidx/compose/runtime/tooling/ComposeStackTraceFrame;", "Landroidx/compose/runtime/composer/linkbuffer/SlotTableAddressSpace;", "group", "child", "traceBuilder", "Landroidx/compose/runtime/tooling/ComposeStackTraceBuilder;", "allUnallocated", "([Ljava/lang/Object;II)Z", "isUnallocated", "Unallocated", "runtime"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class SlotTableAddresSpaceKt {
     public static final int LAZY_ADDRESS = 0;
     public static final int NULL_ADDRESS = -1;
@@ -31,7 +29,7 @@ public final class SlotTableAddresSpaceKt {
     private static final int SLOT_TABLE_SLOT_MOVE_BUFFER_SIZE = 8;
     public static final int SLOT_TABLE_SLOT_SHIFT = 4;
     private static final int SLOT_TABLE_SLOT_SMALL_SIZE_MASK = 15;
-    private static final Object Unallocated = new Object() { // from class: androidx.compose.runtime.composer.linkbuffer.SlotTableAddresSpaceKt$Unallocated$1
+    private static final Object Unallocated = new Object() {
         public String toString() {
             return "Unallocated";
         }
@@ -109,7 +107,6 @@ public final class SlotTableAddresSpaceKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final int[] newGroupsArray(int i) {
         int[] iArr = new int[i];
         iArr[1] = -1;
@@ -117,14 +114,12 @@ public final class SlotTableAddresSpaceKt {
         return iArr;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Object[] newSlotsArray(int i) {
         Object[] objArr = new Object[i];
         ArraysKt.fill$default(objArr, Unallocated, 0, 0, 6, (Object) null);
         return objArr;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final int groupAllocate(int[] iArr, int i, int i2, int i3) {
         if (iArr == null || iArr.length < 6) {
             return -1;
@@ -185,7 +180,6 @@ public final class SlotTableAddresSpaceKt {
         return i4;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void initGroups(int[] iArr, int i) {
         if (iArr == null) {
             return;
@@ -194,7 +188,6 @@ public final class SlotTableAddresSpaceKt {
         iArr[3] = i;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final int validateFreeList(int[] iArr) {
         int i = iArr[1];
         MutableIntSet mutableIntSetOf = IntSetKt.mutableIntSetOf();

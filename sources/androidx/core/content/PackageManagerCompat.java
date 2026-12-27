@@ -14,13 +14,11 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.util.Objects;
 import java.util.concurrent.Executors;
-/* loaded from: classes2.dex */
 public final class PackageManagerCompat {
     public static final String ACTION_PERMISSION_REVOCATION_SETTINGS = "android.intent.action.AUTO_REVOKE_PERMISSIONS";
     public static final String LOG_TAG = "PackageManagerCompat";
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes2.dex */
     public @interface UnusedAppRestrictionsStatus {
     }
 
@@ -56,8 +54,8 @@ public final class PackageManagerCompat {
             } else {
                 final UnusedAppRestrictionsBackportServiceConnection unusedAppRestrictionsBackportServiceConnection = new UnusedAppRestrictionsBackportServiceConnection(context);
                 Objects.requireNonNull(unusedAppRestrictionsBackportServiceConnection);
-                create.addListener(new Runnable() { // from class: androidx.core.content.PackageManagerCompat$$ExternalSyntheticLambda0
-                    @Override // java.lang.Runnable
+                create.addListener(new Runnable() {
+                    @Override
                     public final void run() {
                         UnusedAppRestrictionsBackportServiceConnection.this.disconnectFromService();
                     }
@@ -86,7 +84,6 @@ public final class PackageManagerCompat {
         return str;
     }
 
-    /* loaded from: classes2.dex */
     private static class Api30Impl {
         private Api30Impl() {
         }

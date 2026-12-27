@@ -14,7 +14,6 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicLong;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableThrottleFirstTimed<T> extends AbstractFlowableWithUpstream<T, T> {
     final Scheduler scheduler;
     final long timeout;
@@ -27,12 +26,11 @@ public final class FlowableThrottleFirstTimed<T> extends AbstractFlowableWithUps
         this.scheduler = scheduler;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super T> subscriber) {
         this.source.subscribe((FlowableSubscriber) new DebounceTimedSubscriber(new SerializedSubscriber(subscriber), this.timeout, this.unit, this.scheduler.createWorker()));
     }
 
-    /* loaded from: classes5.dex */
     static final class DebounceTimedSubscriber<T> extends AtomicLong implements FlowableSubscriber<T>, Subscription, Runnable {
         private static final long serialVersionUID = -9102637559663639004L;
         boolean done;
@@ -51,7 +49,7 @@ public final class FlowableThrottleFirstTimed<T> extends AbstractFlowableWithUps
             this.worker = worker;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
@@ -60,7 +58,7 @@ public final class FlowableThrottleFirstTimed<T> extends AbstractFlowableWithUps
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             if (this.done || this.gate) {
                 return;
@@ -81,12 +79,12 @@ public final class FlowableThrottleFirstTimed<T> extends AbstractFlowableWithUps
             this.downstream.onError(new MissingBackpressureException("Could not deliver value due to lack of requests"));
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             this.gate = false;
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             if (this.done) {
                 RxJavaPlugins.onError(th);
@@ -97,7 +95,7 @@ public final class FlowableThrottleFirstTimed<T> extends AbstractFlowableWithUps
             this.worker.dispose();
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;
@@ -107,14 +105,14 @@ public final class FlowableThrottleFirstTimed<T> extends AbstractFlowableWithUps
             this.worker.dispose();
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             if (SubscriptionHelper.validate(j)) {
                 BackpressureHelper.add(this, j);
             }
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             this.upstream.cancel();
             this.worker.dispose();

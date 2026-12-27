@@ -5,22 +5,19 @@ import com.adjust.sdk.ILogger;
 import java.net.URL;
 import javax.net.ssl.HttpsURLConnection;
 import org.json.JSONObject;
-/* loaded from: classes3.dex */
 public class UtilNetworking {
 
-    /* loaded from: classes3.dex */
     public interface IConnectionOptions {
         void applyConnectionOptions(HttpsURLConnection httpsURLConnection, String str, int i);
     }
 
-    /* loaded from: classes3.dex */
     public interface IHttpsURLConnectionProvider {
         HttpsURLConnection generateHttpsURLConnection(URL url);
     }
 
     public static IConnectionOptions createDefaultConnectionOptions() {
-        return new IConnectionOptions() { // from class: com.adjust.sdk.network.UtilNetworking.1
-            @Override // com.adjust.sdk.network.UtilNetworking.IConnectionOptions
+        return new IConnectionOptions() {
+            @Override
             public final void applyConnectionOptions(HttpsURLConnection httpsURLConnection, String str, int i) {
                 httpsURLConnection.setRequestProperty("Client-SDK", str);
                 httpsURLConnection.setConnectTimeout(i);
@@ -30,8 +27,8 @@ public class UtilNetworking {
     }
 
     public static IHttpsURLConnectionProvider createDefaultHttpsURLConnectionProvider() {
-        return new IHttpsURLConnectionProvider() { // from class: com.adjust.sdk.network.UtilNetworking.2
-            @Override // com.adjust.sdk.network.UtilNetworking.IHttpsURLConnectionProvider
+        return new IHttpsURLConnectionProvider() {
+            @Override
             public final HttpsURLConnection generateHttpsURLConnection(URL url) {
                 return (HttpsURLConnection) url.openConnection();
             }

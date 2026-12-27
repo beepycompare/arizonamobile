@@ -17,9 +17,7 @@ import kotlin.Unit;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: DefaultProgressFragment.kt */
 @Metadata(d1 = {"\u0000P\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0010\t\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0002\u0018\u0000 \"2\u00020\u0001:\u0001\"B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u001a\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\r2\b\u0010\u000e\u001a\u0004\u0018\u00010\u000fH\u0016J\b\u0010\u0010\u001a\u00020\u000bH\u0016J\u0010\u0010\u0011\u001a\u00020\u000b2\u0006\u0010\u0012\u001a\u00020\u0013H\u0002J \u0010\u0014\u001a\u00020\u000b2\u0006\u0010\u0015\u001a\u00020\u00162\u0006\u0010\u0017\u001a\u00020\u00182\u0006\u0010\u0019\u001a\u00020\u0018H\u0014J\b\u0010\u001a\u001a\u00020\u000bH\u0014J\u0012\u0010\u001b\u001a\u00020\u000b2\b\b\u0001\u0010\u001c\u001a\u00020\u0016H\u0014J\u0012\u0010\u001d\u001a\u00020\u000b2\b\b\u0001\u0010\u001e\u001a\u00020\u0016H\u0002J \u0010\u001f\u001a\u00020\u000b2\b\b\u0001\u0010\u001e\u001a\u00020\u00162\f\u0010 \u001a\b\u0012\u0004\u0012\u00020\u000b0!H\u0002R\u0010\u0010\u0004\u001a\u0004\u0018\u00010\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0006\u001a\u0004\u0018\u00010\u0007X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\b\u001a\u0004\u0018\u00010\tX\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006#"}, d2 = {"Landroidx/navigation/dynamicfeatures/fragment/ui/DefaultProgressFragment;", "Landroidx/navigation/dynamicfeatures/fragment/ui/AbstractProgressFragment;", "<init>", "()V", "title", "Landroid/widget/TextView;", "progressBar", "Landroid/widget/ProgressBar;", "action", "Landroid/widget/Button;", "onViewCreated", "", "view", "Landroid/view/View;", "savedInstanceState", "Landroid/os/Bundle;", "onDestroyView", "setActivityIcon", "activityIcon", "Landroid/widget/ImageView;", "onProgress", "status", "", "bytesDownloaded", "", "bytesTotal", "onCancelled", "onFailed", "errorCode", "displayErrorState", "text", "displayAction", "onClick", "Lkotlin/Function0;", "Companion", "navigation-dynamic-features-fragment_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class DefaultProgressFragment extends AbstractProgressFragment {
     public static final Companion Companion = new Companion(null);
     private static final int PROGRESS_MAX = 100;
@@ -32,11 +30,9 @@ public final class DefaultProgressFragment extends AbstractProgressFragment {
         super(R.layout.dynamic_feature_install_fragment);
     }
 
-    /* compiled from: DefaultProgressFragment.kt */
     @Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0080\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082T¢\u0006\u0002\n\u0000¨\u0006\b"}, d2 = {"Landroidx/navigation/dynamicfeatures/fragment/ui/DefaultProgressFragment$Companion;", "", "<init>", "()V", "PROGRESS_MAX", "", "TAG", "", "navigation-dynamic-features-fragment_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
@@ -44,7 +40,7 @@ public final class DefaultProgressFragment extends AbstractProgressFragment {
         }
     }
 
-    @Override // androidx.navigation.dynamicfeatures.fragment.ui.AbstractProgressFragment, androidx.fragment.app.Fragment
+    @Override
     public void onViewCreated(View view, Bundle bundle) {
         Intrinsics.checkNotNullParameter(view, "view");
         super.onViewCreated(view, bundle);
@@ -56,7 +52,7 @@ public final class DefaultProgressFragment extends AbstractProgressFragment {
         this.action = (Button) view.findViewById(R.id.progress_action);
     }
 
-    @Override // androidx.fragment.app.Fragment
+    @Override
     public void onDestroyView() {
         super.onDestroyView();
         this.title = null;
@@ -76,7 +72,7 @@ public final class DefaultProgressFragment extends AbstractProgressFragment {
         imageView.setImageDrawable(defaultActivityIcon);
     }
 
-    @Override // androidx.navigation.dynamicfeatures.fragment.ui.AbstractProgressFragment
+    @Override
     protected void onProgress(int i, long j, long j2) {
         ProgressBar progressBar = this.progressBar;
         if (progressBar != null) {
@@ -90,37 +86,35 @@ public final class DefaultProgressFragment extends AbstractProgressFragment {
         }
     }
 
-    @Override // androidx.navigation.dynamicfeatures.fragment.ui.AbstractProgressFragment
+    @Override
     protected void onCancelled() {
         displayErrorState(R.string.installation_cancelled);
-        displayAction(R.string.retry, new Function0() { // from class: androidx.navigation.dynamicfeatures.fragment.ui.DefaultProgressFragment$$ExternalSyntheticLambda2
-            @Override // kotlin.jvm.functions.Function0
+        displayAction(R.string.retry, new Function0() {
+            @Override
             public final Object invoke() {
                 return DefaultProgressFragment.onCancelled$lambda$3(DefaultProgressFragment.this);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit onCancelled$lambda$3(DefaultProgressFragment defaultProgressFragment) {
+    static final Unit onCancelled$lambda$3(DefaultProgressFragment defaultProgressFragment) {
         defaultProgressFragment.navigate$navigation_dynamic_features_fragment_release();
         return Unit.INSTANCE;
     }
 
-    @Override // androidx.navigation.dynamicfeatures.fragment.ui.AbstractProgressFragment
+    @Override
     protected void onFailed(int i) {
         Log.w(TAG, "Installation failed with error " + i);
         displayErrorState(R.string.installation_failed);
-        displayAction(R.string.ok, new Function0() { // from class: androidx.navigation.dynamicfeatures.fragment.ui.DefaultProgressFragment$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function0
+        displayAction(R.string.ok, new Function0() {
+            @Override
             public final Object invoke() {
                 return DefaultProgressFragment.onFailed$lambda$4(DefaultProgressFragment.this);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit onFailed$lambda$4(DefaultProgressFragment defaultProgressFragment) {
+    static final Unit onFailed$lambda$4(DefaultProgressFragment defaultProgressFragment) {
         FragmentKt.findNavController(defaultProgressFragment).popBackStack();
         return Unit.INSTANCE;
     }
@@ -140,8 +134,8 @@ public final class DefaultProgressFragment extends AbstractProgressFragment {
         Button button = this.action;
         if (button != null) {
             button.setText(i);
-            button.setOnClickListener(new View.OnClickListener() { // from class: androidx.navigation.dynamicfeatures.fragment.ui.DefaultProgressFragment$$ExternalSyntheticLambda1
-                @Override // android.view.View.OnClickListener
+            button.setOnClickListener(new View.OnClickListener() {
+                @Override
                 public final void onClick(View view) {
                     Function0.this.invoke();
                 }

@@ -9,7 +9,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.arizonagames.feature.arizona.bank.R;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-/* loaded from: classes3.dex */
 public final class BankLotteryTaskItemBinding implements ViewBinding {
     public final CustomCardView bankLotteryTaskCard;
     public final TextView bankLotteryTaskDescription;
@@ -33,7 +32,7 @@ public final class BankLotteryTaskItemBinding implements ViewBinding {
         this.bankLotteryTaskTitle = textView3;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public CustomCardView getRoot() {
         return this.rootView;
     }

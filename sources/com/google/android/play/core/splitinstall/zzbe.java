@@ -6,8 +6,6 @@ import java.util.Collection;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Set;
-/* compiled from: com.google.android.play:feature-delivery@@2.1.0 */
-/* loaded from: classes4.dex */
 public final class zzbe {
     private final Context zza;
 
@@ -40,8 +38,7 @@ public final class zzbe {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zzc(Collection collection) {
+    final void zzc(Collection collection) {
         synchronized (zzbe.class) {
             HashSet hashSet = new HashSet(zza());
             Iterator it = collection.iterator();
@@ -58,8 +55,7 @@ public final class zzbe {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zzd(Collection collection) {
+    final void zzd(Collection collection) {
         synchronized (zzbe.class) {
             Set<String> zza = zza();
             HashSet hashSet = new HashSet();

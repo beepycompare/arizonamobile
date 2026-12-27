@@ -8,7 +8,6 @@ import androidx.collection.ArrayMap;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Iterator;
-/* loaded from: classes3.dex */
 public class TransitionManager {
     private static final String LOG_TAG = "TransitionManager";
     private static Transition sDefaultTransition = new AutoTransition();
@@ -84,13 +83,11 @@ public class TransitionManager {
         viewGroup.getViewTreeObserver().addOnPreDrawListener(multiListener);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static class MultiListener implements ViewTreeObserver.OnPreDrawListener, View.OnAttachStateChangeListener {
+    private static class MultiListener implements ViewTreeObserver.OnPreDrawListener, View.OnAttachStateChangeListener {
         ViewGroup mSceneRoot;
         Transition mTransition;
 
-        @Override // android.view.View.OnAttachStateChangeListener
+        @Override
         public void onViewAttachedToWindow(View view) {
         }
 
@@ -104,7 +101,7 @@ public class TransitionManager {
             this.mSceneRoot.removeOnAttachStateChangeListener(this);
         }
 
-        @Override // android.view.View.OnAttachStateChangeListener
+        @Override
         public void onViewDetachedFromWindow(View view) {
             removeListeners();
             TransitionManager.sPendingTransitions.remove(this.mSceneRoot);
@@ -118,7 +115,7 @@ public class TransitionManager {
             this.mTransition.clearValues(true);
         }
 
-        @Override // android.view.ViewTreeObserver.OnPreDrawListener
+        @Override
         public boolean onPreDraw() {
             removeListeners();
             if (TransitionManager.sPendingTransitions.remove(this.mSceneRoot)) {
@@ -132,8 +129,8 @@ public class TransitionManager {
                     arrayList2 = new ArrayList(arrayList);
                 }
                 arrayList.add(this.mTransition);
-                this.mTransition.addListener(new TransitionListenerAdapter() { // from class: androidx.transition.TransitionManager.MultiListener.1
-                    @Override // androidx.transition.TransitionListenerAdapter, androidx.transition.Transition.TransitionListener
+                this.mTransition.addListener(new TransitionListenerAdapter() {
+                    @Override
                     public void onTransitionEnd(Transition transition) {
                         ((ArrayList) runningTransitions.get(MultiListener.this.mSceneRoot)).remove(transition);
                         transition.removeListener(this);

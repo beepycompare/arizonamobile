@@ -5,16 +5,13 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.ServiceConnection;
 import android.os.IBinder;
-/* loaded from: classes5.dex */
 public final class e implements ServiceConnection {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final Intent f407a;
+    public final Intent f406a;
     public IBinder b;
     public final Object c = new Object();
 
     public e(Intent intent, String str) {
-        this.f407a = intent;
+        this.f406a = intent;
         String.format("[AdvServiceConnection-%s]", str);
     }
 
@@ -26,7 +23,7 @@ public final class e implements ServiceConnection {
         context.unbindService(this);
     }
 
-    @Override // android.content.ServiceConnection
+    @Override
     public final void onBindingDied(ComponentName componentName) {
         synchronized (this.c) {
             this.b = null;
@@ -34,14 +31,14 @@ public final class e implements ServiceConnection {
         }
     }
 
-    @Override // android.content.ServiceConnection
+    @Override
     public final void onNullBinding(ComponentName componentName) {
         synchronized (this.c) {
             this.c.notifyAll();
         }
     }
 
-    @Override // android.content.ServiceConnection
+    @Override
     public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
         synchronized (this.c) {
             this.b = iBinder;
@@ -49,7 +46,7 @@ public final class e implements ServiceConnection {
         }
     }
 
-    @Override // android.content.ServiceConnection
+    @Override
     public final void onServiceDisconnected(ComponentName componentName) {
         synchronized (this.c) {
             this.b = null;

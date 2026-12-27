@@ -1,7 +1,6 @@
 package com.adjust.sdk;
 
 import com.google.firebase.analytics.FirebaseAnalytics;
-/* loaded from: classes3.dex */
 public enum ActivityKind {
     UNKNOWN,
     SESSION,
@@ -56,7 +55,7 @@ public enum ActivityKind {
         return UNKNOWN;
     }
 
-    @Override // java.lang.Enum
+    @Override
     public String toString() {
         switch (ordinal()) {
             case 1:

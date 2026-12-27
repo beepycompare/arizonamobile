@@ -15,7 +15,6 @@ import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.nio.ByteBuffer;
 import java.util.List;
-/* loaded from: classes2.dex */
 class TypefaceCompatApi24Impl extends TypefaceCompatBaseImpl {
     private static final String ADD_FONT_WEIGHT_STYLE_METHOD = "addFontWeightStyle";
     private static final String CREATE_FROM_FAMILIES_WITH_DEFAULT_METHOD = "createFromFamiliesWithDefault";
@@ -25,6 +24,9 @@ class TypefaceCompatApi24Impl extends TypefaceCompatBaseImpl {
     private static final Method sCreateFromFamiliesWithDefault;
     private static final Class<?> sFontFamily;
     private static final Constructor<?> sFontFamilyCtor;
+
+    TypefaceCompatApi24Impl() {
+    }
 
     static {
         Class<?> cls;
@@ -83,7 +85,7 @@ class TypefaceCompatApi24Impl extends TypefaceCompatBaseImpl {
         }
     }
 
-    @Override // androidx.core.graphics.TypefaceCompatBaseImpl
+    @Override
     public Typeface createFromFontInfo(Context context, CancellationSignal cancellationSignal, FontsContractCompat.FontInfo[] fontInfoArr, int i) {
         Object newFamily = newFamily();
         if (newFamily == null) {
@@ -108,7 +110,7 @@ class TypefaceCompatApi24Impl extends TypefaceCompatBaseImpl {
         return Typeface.create(createFromFamiliesWithDefault, i);
     }
 
-    @Override // androidx.core.graphics.TypefaceCompatBaseImpl
+    @Override
     public Typeface createFromFontFamilyFilesResourceEntry(Context context, FontResourcesParserCompat.FontFamilyFilesResourceEntry fontFamilyFilesResourceEntry, Resources resources, int i) {
         FontResourcesParserCompat.FontFileResourceEntry[] entries;
         Object newFamily = newFamily();
@@ -124,9 +126,8 @@ class TypefaceCompatApi24Impl extends TypefaceCompatBaseImpl {
         return createFromFamiliesWithDefault(newFamily);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // androidx.core.graphics.TypefaceCompatBaseImpl
-    public Typeface createWeightStyle(Context context, Typeface typeface, int i, boolean z) {
+    @Override
+    Typeface createWeightStyle(Context context, Typeface typeface, int i, boolean z) {
         Typeface typeface2;
         try {
             typeface2 = WeightTypefaceApi21.createWeightStyle(typeface, i, z);

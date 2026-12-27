@@ -39,9 +39,7 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Intrinsics;
 import kotlinx.coroutines.channels.Channel;
-/* compiled from: LateMotionLayout.kt */
 @Metadata(d1 = {"\u0000\\\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0007\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\u001a\u0098\u0001\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00040\u00032\u000e\u0010\u0005\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00040\u00032\f\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\b0\u00072\f\u0010\t\u001a\b\u0012\u0004\u0012\u00020\u00040\n2\f\u0010\u000b\u001a\b\u0012\u0004\u0012\u00020\u00010\f2\f\u0010\r\u001a\b\u0012\u0004\u0012\u00020\u000f0\u000e2\u0006\u0010\u0010\u001a\u00020\u00112\u000e\u0010\u0012\u001a\n\u0012\u0004\u0012\u00020\u0001\u0018\u00010\u00132\u0006\u0010\u0014\u001a\u00020\u00152\u0011\u0010\u0016\u001a\r\u0012\u0004\u0012\u00020\u00010\u0013¢\u0006\u0002\b\u0017H\u0001¢\u0006\u0002\u0010\u0018\u001a^\u0010\u0019\u001a\u00020\u001a2\f\u0010\u001b\u001a\b\u0012\u0004\u0012\u00020\u00040\u00132\f\u0010\u001c\u001a\b\u0012\u0004\u0012\u00020\u00040\u00132\f\u0010\u000b\u001a\b\u0012\u0004\u0012\u00020\u00010\f2\f\u0010\r\u001a\b\u0012\u0004\u0012\u00020\u000f0\u000e2\f\u0010\u001d\u001a\b\u0012\u0004\u0012\u00020\b0\f2\u0006\u0010\u001e\u001a\u00020\u001f2\u0006\u0010\u0010\u001a\u00020\u0011H\u0002¨\u0006 "}, d2 = {"LateMotionLayout", "", TtmlNode.START, "Landroidx/compose/runtime/MutableState;", "Landroidx/constraintlayout/compose/ConstraintSet;", TtmlNode.END, "animationSpec", "Landroidx/compose/animation/core/AnimationSpec;", "", "channel", "Lkotlinx/coroutines/channels/Channel;", "contentTracker", "Landroidx/compose/runtime/State;", "compositionSource", "Landroidx/compose/ui/node/Ref;", "Landroidx/constraintlayout/compose/CompositionSource;", "optimizationLevel", "", "finishedAnimationListener", "Lkotlin/Function0;", "modifier", "Landroidx/compose/ui/Modifier;", FirebaseAnalytics.Param.CONTENT, "Landroidx/compose/runtime/Composable;", "(Landroidx/compose/runtime/MutableState;Landroidx/compose/runtime/MutableState;Landroidx/compose/animation/core/AnimationSpec;Lkotlinx/coroutines/channels/Channel;Landroidx/compose/runtime/State;Landroidx/compose/ui/node/Ref;ILkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;I)V", "lateMotionLayoutMeasurePolicy", "Landroidx/compose/ui/layout/MeasurePolicy;", "startProvider", "endProvider", Key.MOTIONPROGRESS, "measurer", "Landroidx/constraintlayout/compose/MotionMeasurer;", "constraintlayout-compose_release"}, k = 2, mv = {1, 8, 0}, xi = 48)
-/* loaded from: classes2.dex */
 public final class LateMotionLayoutKt {
     public static final void LateMotionLayout(final MutableState<ConstraintSet> mutableState, final MutableState<ConstraintSet> mutableState2, final AnimationSpec<Float> animationSpec, Channel<ConstraintSet> channel, final androidx.compose.runtime.State<Unit> state, final Ref<CompositionSource> ref, final int i, final Function0<Unit> function0, final Modifier modifier, final Function2<? super Composer, ? super Integer, Unit> function2, Composer composer, final int i2) {
         int i3;
@@ -132,15 +130,12 @@ public final class LateMotionLayoutKt {
             ComposerKt.sourceInformationMarkerStart(startRestartGroup, -999639486, "CC(remember):LateMotionLayout.kt#9igjgp");
             Object rememberedValue5 = startRestartGroup.rememberedValue();
             if (rememberedValue5 == Composer.Companion.getEmpty()) {
-                rememberedValue5 = (Function0) new Function0<ConstraintSet>() { // from class: androidx.constraintlayout.compose.LateMotionLayoutKt$LateMotionLayout$measurePolicy$1$1
-                    /* JADX INFO: Access modifiers changed from: package-private */
-                    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+                rememberedValue5 = (Function0) new Function0<ConstraintSet>() {
                     {
                         super(0);
                     }
 
-                    /* JADX WARN: Can't rename method to resolve collision */
-                    @Override // kotlin.jvm.functions.Function0
+                    @Override
                     public final ConstraintSet invoke() {
                         ConstraintSet value = mutableState.getValue();
                         Intrinsics.checkNotNull(value);
@@ -154,15 +149,12 @@ public final class LateMotionLayoutKt {
             ComposerKt.sourceInformationMarkerStart(startRestartGroup, -999637632, "CC(remember):LateMotionLayout.kt#9igjgp");
             Object rememberedValue6 = startRestartGroup.rememberedValue();
             if (rememberedValue6 == Composer.Companion.getEmpty()) {
-                rememberedValue6 = (Function0) new Function0<ConstraintSet>() { // from class: androidx.constraintlayout.compose.LateMotionLayoutKt$LateMotionLayout$measurePolicy$2$1
-                    /* JADX INFO: Access modifiers changed from: package-private */
-                    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+                rememberedValue6 = (Function0) new Function0<ConstraintSet>() {
                     {
                         super(0);
                     }
 
-                    /* JADX WARN: Can't rename method to resolve collision */
-                    @Override // kotlin.jvm.functions.Function0
+                    @Override
                     public final ConstraintSet invoke() {
                         ConstraintSet value = mutableState2.getValue();
                         Intrinsics.checkNotNull(value);
@@ -178,19 +170,17 @@ public final class LateMotionLayoutKt {
             boolean changedInstance = startRestartGroup.changedInstance(motionMeasurer);
             Object rememberedValue7 = startRestartGroup.rememberedValue();
             if (changedInstance || rememberedValue7 == Composer.Companion.getEmpty()) {
-                rememberedValue7 = (Function1) new Function1<SemanticsPropertyReceiver, Unit>() { // from class: androidx.constraintlayout.compose.LateMotionLayoutKt$LateMotionLayout$1$1
-                    /* JADX INFO: Access modifiers changed from: package-private */
+                rememberedValue7 = (Function1) new Function1<SemanticsPropertyReceiver, Unit>() {
                     {
                         super(1);
                     }
 
-                    @Override // kotlin.jvm.functions.Function1
-                    public /* bridge */ /* synthetic */ Unit invoke(SemanticsPropertyReceiver semanticsPropertyReceiver) {
+                    @Override
+                    public Unit invoke(SemanticsPropertyReceiver semanticsPropertyReceiver) {
                         invoke2(semanticsPropertyReceiver);
                         return Unit.INSTANCE;
                     }
 
-                    /* renamed from: invoke  reason: avoid collision after fix types in other method */
                     public final void invoke2(SemanticsPropertyReceiver semanticsPropertyReceiver) {
                         ToolingUtilsKt.setDesignInfoProvider(semanticsPropertyReceiver, MotionMeasurer.this);
                     }
@@ -222,16 +212,13 @@ public final class LateMotionLayoutKt {
         }
         ScopeUpdateScope endRestartGroup = composer2.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2<Composer, Integer, Unit>() { // from class: androidx.constraintlayout.compose.LateMotionLayoutKt$LateMotionLayout$3
-                /* JADX INFO: Access modifiers changed from: package-private */
-                /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-                /* JADX WARN: Multi-variable type inference failed */
+            endRestartGroup.updateScope(new Function2<Composer, Integer, Unit>() {
                 {
                     super(2);
                 }
 
-                @Override // kotlin.jvm.functions.Function2
-                public /* bridge */ /* synthetic */ Unit invoke(Composer composer3, Integer num) {
+                @Override
+                public Unit invoke(Composer composer3, Integer num) {
                     invoke(composer3, num.intValue());
                     return Unit.INSTANCE;
                 }
@@ -244,9 +231,8 @@ public final class LateMotionLayoutKt {
     }
 
     private static final MeasurePolicy lateMotionLayoutMeasurePolicy(final Function0<? extends ConstraintSet> function0, final Function0<? extends ConstraintSet> function02, final androidx.compose.runtime.State<Unit> state, final Ref<CompositionSource> ref, final androidx.compose.runtime.State<Float> state2, final MotionMeasurer motionMeasurer, final int i) {
-        return new MeasurePolicy() { // from class: androidx.constraintlayout.compose.LateMotionLayoutKt$lateMotionLayoutMeasurePolicy$1
-            @Override // androidx.compose.ui.layout.MeasurePolicy
-            /* renamed from: measure-3p2s80s */
+        return new MeasurePolicy() {
+            @Override
             public final MeasureResult mo41measure3p2s80s(MeasureScope measureScope, final List<? extends Measurable> list, long j) {
                 final LinkedHashMap linkedHashMap = new LinkedHashMap();
                 state.getValue();
@@ -266,20 +252,17 @@ public final class LateMotionLayoutKt {
                 int m8331getWidthimpl = IntSize.m8331getWidthimpl(m8601performInterpolationMeasureLzAeyeM);
                 int m8330getHeightimpl = IntSize.m8330getHeightimpl(m8601performInterpolationMeasureLzAeyeM);
                 final MotionMeasurer motionMeasurer3 = motionMeasurer;
-                return MeasureScope.layout$default(measureScope, m8331getWidthimpl, m8330getHeightimpl, null, new Function1<Placeable.PlacementScope, Unit>() { // from class: androidx.constraintlayout.compose.LateMotionLayoutKt$lateMotionLayoutMeasurePolicy$1.1
-                    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-                    /* JADX WARN: Multi-variable type inference failed */
+                return MeasureScope.layout$default(measureScope, m8331getWidthimpl, m8330getHeightimpl, null, new Function1<Placeable.PlacementScope, Unit>() {
                     {
                         super(1);
                     }
 
-                    @Override // kotlin.jvm.functions.Function1
-                    public /* bridge */ /* synthetic */ Unit invoke(Placeable.PlacementScope placementScope) {
+                    @Override
+                    public Unit invoke(Placeable.PlacementScope placementScope) {
                         invoke2(placementScope);
                         return Unit.INSTANCE;
                     }
 
-                    /* renamed from: invoke  reason: avoid collision after fix types in other method */
                     public final void invoke2(Placeable.PlacementScope placementScope) {
                         MotionMeasurer.this.performLayout(placementScope, list, linkedHashMap);
                     }

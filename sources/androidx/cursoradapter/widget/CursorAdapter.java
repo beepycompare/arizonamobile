@@ -12,7 +12,6 @@ import android.widget.Filter;
 import android.widget.FilterQueryProvider;
 import android.widget.Filterable;
 import androidx.cursoradapter.widget.CursorFilter;
-/* loaded from: classes2.dex */
 public abstract class CursorAdapter extends BaseAdapter implements Filterable, CursorFilter.CursorFilterClient {
     @Deprecated
     public static final int FLAG_AUTO_REQUERY = 1;
@@ -29,7 +28,7 @@ public abstract class CursorAdapter extends BaseAdapter implements Filterable, C
 
     public abstract void bindView(View view, Context context, Cursor cursor);
 
-    @Override // android.widget.BaseAdapter, android.widget.Adapter
+    @Override
     public boolean hasStableIds() {
         return true;
     }
@@ -85,12 +84,12 @@ public abstract class CursorAdapter extends BaseAdapter implements Filterable, C
         }
     }
 
-    @Override // androidx.cursoradapter.widget.CursorFilter.CursorFilterClient
+    @Override
     public Cursor getCursor() {
         return this.mCursor;
     }
 
-    @Override // android.widget.Adapter
+    @Override
     public int getCount() {
         Cursor cursor;
         if (!this.mDataValid || (cursor = this.mCursor) == null) {
@@ -99,7 +98,7 @@ public abstract class CursorAdapter extends BaseAdapter implements Filterable, C
         return cursor.getCount();
     }
 
-    @Override // android.widget.Adapter
+    @Override
     public Object getItem(int i) {
         Cursor cursor;
         if (!this.mDataValid || (cursor = this.mCursor) == null) {
@@ -109,7 +108,7 @@ public abstract class CursorAdapter extends BaseAdapter implements Filterable, C
         return this.mCursor;
     }
 
-    @Override // android.widget.Adapter
+    @Override
     public long getItemId(int i) {
         Cursor cursor;
         if (this.mDataValid && (cursor = this.mCursor) != null && cursor.moveToPosition(i)) {
@@ -118,7 +117,7 @@ public abstract class CursorAdapter extends BaseAdapter implements Filterable, C
         return 0L;
     }
 
-    @Override // android.widget.Adapter
+    @Override
     public View getView(int i, View view, ViewGroup viewGroup) {
         if (!this.mDataValid) {
             throw new IllegalStateException("this should only be called when the cursor is valid");
@@ -133,7 +132,7 @@ public abstract class CursorAdapter extends BaseAdapter implements Filterable, C
         return view;
     }
 
-    @Override // android.widget.BaseAdapter, android.widget.SpinnerAdapter
+    @Override
     public View getDropDownView(int i, View view, ViewGroup viewGroup) {
         if (this.mDataValid) {
             this.mCursor.moveToPosition(i);
@@ -205,7 +204,7 @@ public abstract class CursorAdapter extends BaseAdapter implements Filterable, C
         return this.mCursor;
     }
 
-    @Override // android.widget.Filterable
+    @Override
     public Filter getFilter() {
         if (this.mCursorFilter == null) {
             this.mCursorFilter = new CursorFilter(this);
@@ -229,10 +228,8 @@ public abstract class CursorAdapter extends BaseAdapter implements Filterable, C
         this.mDataValid = this.mCursor.requery();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public class ChangeObserver extends ContentObserver {
-        @Override // android.database.ContentObserver
+    private class ChangeObserver extends ContentObserver {
+        @Override
         public boolean deliverSelfNotifications() {
             return true;
         }
@@ -241,25 +238,23 @@ public abstract class CursorAdapter extends BaseAdapter implements Filterable, C
             super(new Handler());
         }
 
-        @Override // android.database.ContentObserver
+        @Override
         public void onChange(boolean z) {
             CursorAdapter.this.onContentChanged();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public class MyDataSetObserver extends DataSetObserver {
+    private class MyDataSetObserver extends DataSetObserver {
         MyDataSetObserver() {
         }
 
-        @Override // android.database.DataSetObserver
+        @Override
         public void onChanged() {
             CursorAdapter.this.mDataValid = true;
             CursorAdapter.this.notifyDataSetChanged();
         }
 
-        @Override // android.database.DataSetObserver
+        @Override
         public void onInvalidated() {
             CursorAdapter.this.mDataValid = false;
             CursorAdapter.this.notifyDataSetInvalidated();

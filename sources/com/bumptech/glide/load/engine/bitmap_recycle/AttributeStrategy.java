@@ -2,7 +2,6 @@ package com.bumptech.glide.load.engine.bitmap_recycle;
 
 import android.graphics.Bitmap;
 import com.bumptech.glide.util.Util;
-/* loaded from: classes4.dex */
 class AttributeStrategy implements LruPoolStrategy {
     private final KeyPool keyPool = new KeyPool();
     private final GroupedLinkedMap<Key, Bitmap> groupedMap = new GroupedLinkedMap<>();
@@ -10,32 +9,32 @@ class AttributeStrategy implements LruPoolStrategy {
     AttributeStrategy() {
     }
 
-    @Override // com.bumptech.glide.load.engine.bitmap_recycle.LruPoolStrategy
+    @Override
     public void put(Bitmap bitmap) {
         this.groupedMap.put(this.keyPool.get(bitmap.getWidth(), bitmap.getHeight(), bitmap.getConfig()), bitmap);
     }
 
-    @Override // com.bumptech.glide.load.engine.bitmap_recycle.LruPoolStrategy
+    @Override
     public Bitmap get(int i, int i2, Bitmap.Config config) {
         return this.groupedMap.get(this.keyPool.get(i, i2, config));
     }
 
-    @Override // com.bumptech.glide.load.engine.bitmap_recycle.LruPoolStrategy
+    @Override
     public Bitmap removeLast() {
         return this.groupedMap.removeLast();
     }
 
-    @Override // com.bumptech.glide.load.engine.bitmap_recycle.LruPoolStrategy
+    @Override
     public String logBitmap(Bitmap bitmap) {
         return getBitmapString(bitmap);
     }
 
-    @Override // com.bumptech.glide.load.engine.bitmap_recycle.LruPoolStrategy
+    @Override
     public String logBitmap(int i, int i2, Bitmap.Config config) {
         return getBitmapString(i, i2, config);
     }
 
-    @Override // com.bumptech.glide.load.engine.bitmap_recycle.LruPoolStrategy
+    @Override
     public int getSize(Bitmap bitmap) {
         return Util.getBitmapByteSize(bitmap);
     }
@@ -52,7 +51,6 @@ class AttributeStrategy implements LruPoolStrategy {
         return "[" + i + "x" + i2 + "], " + config;
     }
 
-    /* loaded from: classes4.dex */
     static class KeyPool extends BaseKeyPool<Key> {
         KeyPool() {
         }
@@ -63,17 +61,13 @@ class AttributeStrategy implements LruPoolStrategy {
             return key;
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // com.bumptech.glide.load.engine.bitmap_recycle.BaseKeyPool
+        @Override
         public Key create() {
             return new Key(this);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class Key implements Poolable {
+    static class Key implements Poolable {
         private Bitmap.Config config;
         private int height;
         private final KeyPool pool;
@@ -109,7 +103,7 @@ class AttributeStrategy implements LruPoolStrategy {
             return AttributeStrategy.getBitmapString(this.width, this.height, this.config);
         }
 
-        @Override // com.bumptech.glide.load.engine.bitmap_recycle.Poolable
+        @Override
         public void offer() {
             this.pool.offer(this);
         }

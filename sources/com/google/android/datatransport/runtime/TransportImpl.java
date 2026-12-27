@@ -5,7 +5,6 @@ import com.google.android.datatransport.Event;
 import com.google.android.datatransport.Transformer;
 import com.google.android.datatransport.Transport;
 import com.google.android.datatransport.TransportScheduleCallback;
-/* loaded from: classes4.dex */
 final class TransportImpl<T> implements Transport<T> {
     private final String name;
     private final Encoding payloadEncoding;
@@ -13,12 +12,10 @@ final class TransportImpl<T> implements Transport<T> {
     private final TransportContext transportContext;
     private final TransportInternal transportInternal;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ void lambda$send$0(Exception exc) {
+    static void lambda$send$0(Exception exc) {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public TransportImpl(TransportContext transportContext, String str, Encoding encoding, Transformer<T, byte[]> transformer, TransportInternal transportInternal) {
+    TransportImpl(TransportContext transportContext, String str, Encoding encoding, Transformer<T, byte[]> transformer, TransportInternal transportInternal) {
         this.transportContext = transportContext;
         this.name = str;
         this.payloadEncoding = encoding;
@@ -26,23 +23,22 @@ final class TransportImpl<T> implements Transport<T> {
         this.transportInternal = transportInternal;
     }
 
-    @Override // com.google.android.datatransport.Transport
+    @Override
     public void send(Event<T> event) {
-        schedule(event, new TransportScheduleCallback() { // from class: com.google.android.datatransport.runtime.TransportImpl$$ExternalSyntheticLambda0
-            @Override // com.google.android.datatransport.TransportScheduleCallback
+        schedule(event, new TransportScheduleCallback() {
+            @Override
             public final void onSchedule(Exception exc) {
                 TransportImpl.lambda$send$0(exc);
             }
         });
     }
 
-    @Override // com.google.android.datatransport.Transport
+    @Override
     public void schedule(Event<T> event, TransportScheduleCallback transportScheduleCallback) {
         this.transportInternal.send(SendRequest.builder().setTransportContext(this.transportContext).setEvent(event).setTransportName(this.name).setTransformer(this.transformer).setEncoding(this.payloadEncoding).build(), transportScheduleCallback);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public TransportContext getTransportContext() {
+    TransportContext getTransportContext() {
         return this.transportContext;
     }
 }

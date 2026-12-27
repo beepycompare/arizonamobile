@@ -2,61 +2,58 @@ package androidx.media;
 
 import android.os.Bundle;
 import java.util.Arrays;
-/* loaded from: classes2.dex */
 class AudioAttributesImplBase implements AudioAttributesImpl {
     int mContentType;
     int mFlags;
     int mLegacyStream;
     int mUsage;
 
-    @Override // androidx.media.AudioAttributesImpl
+    @Override
     public Object getAudioAttributes() {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public AudioAttributesImplBase() {
+    AudioAttributesImplBase() {
         this.mUsage = 0;
         this.mContentType = 0;
         this.mFlags = 0;
         this.mLegacyStream = -1;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public AudioAttributesImplBase(int i, int i2, int i3, int i4) {
+    AudioAttributesImplBase(int i, int i2, int i3, int i4) {
         this.mContentType = i;
         this.mFlags = i2;
         this.mUsage = i3;
         this.mLegacyStream = i4;
     }
 
-    @Override // androidx.media.AudioAttributesImpl
+    @Override
     public int getVolumeControlStream() {
         return AudioAttributesCompat.toVolumeStreamType(true, this.mFlags, this.mUsage);
     }
 
-    @Override // androidx.media.AudioAttributesImpl
+    @Override
     public int getLegacyStreamType() {
         int i = this.mLegacyStream;
         return i != -1 ? i : AudioAttributesCompat.toVolumeStreamType(false, this.mFlags, this.mUsage);
     }
 
-    @Override // androidx.media.AudioAttributesImpl
+    @Override
     public int getRawLegacyStreamType() {
         return this.mLegacyStream;
     }
 
-    @Override // androidx.media.AudioAttributesImpl
+    @Override
     public int getContentType() {
         return this.mContentType;
     }
 
-    @Override // androidx.media.AudioAttributesImpl
+    @Override
     public int getUsage() {
         return this.mUsage;
     }
 
-    @Override // androidx.media.AudioAttributesImpl
+    @Override
     public int getFlags() {
         int i = this.mFlags;
         int legacyStreamType = getLegacyStreamType();
@@ -68,7 +65,7 @@ class AudioAttributesImplBase implements AudioAttributesImpl {
         return i & 273;
     }
 
-    @Override // androidx.media.AudioAttributesImpl
+    @Override
     public Bundle toBundle() {
         Bundle bundle = new Bundle();
         bundle.putInt("androidx.media.audio_attrs.USAGE", this.mUsage);

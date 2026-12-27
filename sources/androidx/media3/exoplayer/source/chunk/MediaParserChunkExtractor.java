@@ -23,7 +23,6 @@ import com.google.common.base.Preconditions;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-/* loaded from: classes3.dex */
 public final class MediaParserChunkExtractor implements ChunkExtractor {
     @Deprecated
     public static final ChunkExtractor.Factory FACTORY = new Factory();
@@ -37,24 +36,23 @@ public final class MediaParserChunkExtractor implements ChunkExtractor {
     private ChunkExtractor.TrackOutputProvider trackOutputProvider;
     private final TrackOutputProviderAdapter trackOutputProviderAdapter;
 
-    /* loaded from: classes3.dex */
     public static class Factory implements ChunkExtractor.Factory {
         private boolean parseSubtitlesDuringExtraction;
         private SubtitleParser.Factory subtitleParserFactory = new DefaultSubtitleParserFactory();
 
-        @Override // androidx.media3.exoplayer.source.chunk.ChunkExtractor.Factory
+        @Override
         public Factory setSubtitleParserFactory(SubtitleParser.Factory factory) {
             this.subtitleParserFactory = (SubtitleParser.Factory) Preconditions.checkNotNull(factory);
             return this;
         }
 
-        @Override // androidx.media3.exoplayer.source.chunk.ChunkExtractor.Factory
+        @Override
         public Factory experimentalParseSubtitlesDuringExtraction(boolean z) {
             this.parseSubtitlesDuringExtraction = z;
             return this;
         }
 
-        @Override // androidx.media3.exoplayer.source.chunk.ChunkExtractor.Factory
+        @Override
         public Format getOutputTextFormat(Format format) {
             if (this.parseSubtitlesDuringExtraction && this.subtitleParserFactory.supportsFormat(format)) {
                 return format.buildUpon().setSampleMimeType(MimeTypes.APPLICATION_MEDIA3_CUES).setCueReplacementBehavior(this.subtitleParserFactory.getCueReplacementBehavior(format)).setCodecs(format.sampleMimeType + (format.codecs != null ? " " + format.codecs : "")).setSubsampleOffsetUs(Long.MAX_VALUE).build();
@@ -62,7 +60,7 @@ public final class MediaParserChunkExtractor implements ChunkExtractor {
             return format;
         }
 
-        @Override // androidx.media3.exoplayer.source.chunk.ChunkExtractor.Factory
+        @Override
         public ChunkExtractor createProgressiveMediaExtractor(int i, Format format, boolean z, List<Format> list, TrackOutput trackOutput, PlayerId playerId) {
             if (!MimeTypes.isText(format.containerMimeType)) {
                 return new MediaParserChunkExtractor(i, format, list, playerId);
@@ -108,7 +106,7 @@ public final class MediaParserChunkExtractor implements ChunkExtractor {
         this.pendingSeekUs = C.TIME_UNSET;
     }
 
-    @Override // androidx.media3.exoplayer.source.chunk.ChunkExtractor
+    @Override
     public void init(ChunkExtractor.TrackOutputProvider trackOutputProvider, long j, long j2) {
         this.trackOutputProvider = trackOutputProvider;
         this.outputConsumerAdapter.setSampleTimestampUpperLimitFilterUs(j2);
@@ -116,24 +114,24 @@ public final class MediaParserChunkExtractor implements ChunkExtractor {
         this.pendingSeekUs = j;
     }
 
-    @Override // androidx.media3.exoplayer.source.chunk.ChunkExtractor
+    @Override
     public void release() {
         this.mediaParser.release();
     }
 
-    @Override // androidx.media3.exoplayer.source.chunk.ChunkExtractor
+    @Override
     public boolean read(ExtractorInput extractorInput) throws IOException {
         maybeExecutePendingSeek();
         this.inputReaderAdapter.setDataReader(extractorInput, extractorInput.getLength());
         return this.mediaParser.advance(this.inputReaderAdapter);
     }
 
-    @Override // androidx.media3.exoplayer.source.chunk.ChunkExtractor
+    @Override
     public ChunkIndex getChunkIndex() {
         return this.outputConsumerAdapter.getChunkIndex();
     }
 
-    @Override // androidx.media3.exoplayer.source.chunk.ChunkExtractor
+    @Override
     public Format[] getSampleFormats() {
         return this.sampleFormats;
     }
@@ -148,23 +146,22 @@ public final class MediaParserChunkExtractor implements ChunkExtractor {
         this.pendingSeekUs = C.TIME_UNSET;
     }
 
-    /* loaded from: classes3.dex */
     private class TrackOutputProviderAdapter implements ExtractorOutput {
-        @Override // androidx.media3.extractor.ExtractorOutput
+        @Override
         public void seekMap(SeekMap seekMap) {
         }
 
         private TrackOutputProviderAdapter() {
         }
 
-        @Override // androidx.media3.extractor.ExtractorOutput
+        @Override
         public TrackOutput track(int i, int i2) {
             ChunkExtractor.TrackOutputProvider trackOutputProvider = MediaParserChunkExtractor.this.trackOutputProvider;
             MediaParserChunkExtractor mediaParserChunkExtractor = MediaParserChunkExtractor.this;
             return trackOutputProvider != null ? mediaParserChunkExtractor.trackOutputProvider.track(i, i2) : mediaParserChunkExtractor.discardingTrackOutput;
         }
 
-        @Override // androidx.media3.extractor.ExtractorOutput
+        @Override
         public void endTracks() {
             MediaParserChunkExtractor mediaParserChunkExtractor = MediaParserChunkExtractor.this;
             mediaParserChunkExtractor.sampleFormats = mediaParserChunkExtractor.outputConsumerAdapter.getSampleFormats();

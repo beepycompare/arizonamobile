@@ -4,24 +4,20 @@ import java.io.Serializable;
 import java.util.Arrays;
 import java.util.Comparator;
 import javax.annotation.CheckForNull;
-/* JADX INFO: Access modifiers changed from: package-private */
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
-public final class CompoundOrdering<T> extends Ordering<T> implements Serializable {
+final class CompoundOrdering<T> extends Ordering<T> implements Serializable {
     private static final long serialVersionUID = 0;
     final Comparator<? super T>[] comparators;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public CompoundOrdering(Comparator<? super T> primary, Comparator<? super T> secondary) {
+    CompoundOrdering(Comparator<? super T> primary, Comparator<? super T> secondary) {
         this.comparators = new Comparator[]{primary, secondary};
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public CompoundOrdering(Iterable<? extends Comparator<? super T>> comparators) {
+    CompoundOrdering(Iterable<? extends Comparator<? super T>> comparators) {
         this.comparators = (Comparator[]) Iterables.toArray(comparators, new Comparator[0]);
     }
 
-    @Override // com.google.common.collect.Ordering, java.util.Comparator
+    @Override
     public int compare(@ParametricNullness T left, @ParametricNullness T right) {
         int i = 0;
         while (true) {
@@ -37,7 +33,7 @@ public final class CompoundOrdering<T> extends Ordering<T> implements Serializab
         }
     }
 
-    @Override // java.util.Comparator
+    @Override
     public boolean equals(@CheckForNull Object object) {
         if (object == this) {
             return true;

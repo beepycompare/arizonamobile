@@ -16,7 +16,6 @@ import java.util.Map;
 import java.util.Set;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class ArrayTable<R, C, V> extends AbstractTable<R, C, V> implements Serializable {
     private static final long serialVersionUID = 0;
     private final V[][] array;
@@ -31,18 +30,18 @@ public final class ArrayTable<R, C, V> extends AbstractTable<R, C, V> implements
     @LazyInit
     private transient ArrayTable<R, C, V>.RowMap rowMap;
 
-    @Override // com.google.common.collect.AbstractTable, com.google.common.collect.Table
-    public /* bridge */ /* synthetic */ boolean equals(@CheckForNull Object obj) {
+    @Override
+    public boolean equals(@CheckForNull Object obj) {
         return super.equals(obj);
     }
 
-    @Override // com.google.common.collect.AbstractTable, com.google.common.collect.Table
-    public /* bridge */ /* synthetic */ int hashCode() {
+    @Override
+    public int hashCode() {
         return super.hashCode();
     }
 
-    @Override // com.google.common.collect.AbstractTable
-    public /* bridge */ /* synthetic */ String toString() {
+    @Override
+    public String toString() {
         return super.toString();
     }
 
@@ -69,7 +68,6 @@ public final class ArrayTable<R, C, V> extends AbstractTable<R, C, V> implements
         eraseAll();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     private ArrayTable(Table<R, C, ? extends V> table) {
         this(table.rowKeySet(), table.columnKeySet());
         putAll(table);
@@ -90,9 +88,7 @@ public final class ArrayTable<R, C, V> extends AbstractTable<R, C, V> implements
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public static abstract class ArrayMap<K, V> extends Maps.IteratorBasedAbstractMap<K, V> {
+    private static abstract class ArrayMap<K, V> extends Maps.IteratorBasedAbstractMap<K, V> {
         private final ImmutableMap<K, Integer> keyIndex;
 
         abstract String getKeyRole();
@@ -107,7 +103,7 @@ public final class ArrayTable<R, C, V> extends AbstractTable<R, C, V> implements
             this.keyIndex = keyIndex;
         }
 
-        @Override // java.util.AbstractMap, java.util.Map
+        @Override
         public Set<K> keySet() {
             return this.keyIndex.keySet();
         }
@@ -116,37 +112,37 @@ public final class ArrayTable<R, C, V> extends AbstractTable<R, C, V> implements
             return this.keyIndex.keySet().asList().get(index);
         }
 
-        @Override // com.google.common.collect.Maps.IteratorBasedAbstractMap, java.util.AbstractMap, java.util.Map
+        @Override
         public int size() {
             return this.keyIndex.size();
         }
 
-        @Override // java.util.AbstractMap, java.util.Map
+        @Override
         public boolean isEmpty() {
             return this.keyIndex.isEmpty();
         }
 
         Map.Entry<K, V> getEntry(final int index) {
             Preconditions.checkElementIndex(index, size());
-            return new AbstractMapEntry<K, V>(this) { // from class: com.google.common.collect.ArrayTable.ArrayMap.1
-                final /* synthetic */ ArrayMap this$0;
+            return new AbstractMapEntry<K, V>(this) {
+                final ArrayMap this$0;
 
                 {
                     this.this$0 = this;
                 }
 
-                @Override // com.google.common.collect.AbstractMapEntry, java.util.Map.Entry
+                @Override
                 public K getKey() {
                     return (K) this.this$0.getKey(index);
                 }
 
-                @Override // com.google.common.collect.AbstractMapEntry, java.util.Map.Entry
+                @Override
                 @ParametricNullness
                 public V getValue() {
                     return (V) this.this$0.getValue(index);
                 }
 
-                @Override // com.google.common.collect.AbstractMapEntry, java.util.Map.Entry
+                @Override
                 @ParametricNullness
                 public V setValue(@ParametricNullness V value) {
                     return (V) this.this$0.setValue(index, value);
@@ -154,24 +150,22 @@ public final class ArrayTable<R, C, V> extends AbstractTable<R, C, V> implements
             };
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.Maps.IteratorBasedAbstractMap
-        public Iterator<Map.Entry<K, V>> entryIterator() {
-            return new AbstractIndexedListIterator<Map.Entry<K, V>>(size()) { // from class: com.google.common.collect.ArrayTable.ArrayMap.2
-                /* JADX INFO: Access modifiers changed from: protected */
-                @Override // com.google.common.collect.AbstractIndexedListIterator
+        @Override
+        Iterator<Map.Entry<K, V>> entryIterator() {
+            return new AbstractIndexedListIterator<Map.Entry<K, V>>(size()) {
+                @Override
                 public Map.Entry<K, V> get(final int index) {
                     return ArrayMap.this.getEntry(index);
                 }
             };
         }
 
-        @Override // java.util.AbstractMap, java.util.Map
+        @Override
         public boolean containsKey(@CheckForNull Object key) {
             return this.keyIndex.containsKey(key);
         }
 
-        @Override // java.util.AbstractMap, java.util.Map
+        @Override
         @CheckForNull
         public V get(@CheckForNull Object key) {
             Integer num = this.keyIndex.get(key);
@@ -181,7 +175,7 @@ public final class ArrayTable<R, C, V> extends AbstractTable<R, C, V> implements
             return getValue(num.intValue());
         }
 
-        @Override // java.util.AbstractMap, java.util.Map
+        @Override
         @CheckForNull
         public V put(K key, @ParametricNullness V value) {
             Integer num = this.keyIndex.get(key);
@@ -191,13 +185,13 @@ public final class ArrayTable<R, C, V> extends AbstractTable<R, C, V> implements
             return setValue(num.intValue(), value);
         }
 
-        @Override // java.util.AbstractMap, java.util.Map
+        @Override
         @CheckForNull
         public V remove(@CheckForNull Object key) {
             throw new UnsupportedOperationException();
         }
 
-        @Override // com.google.common.collect.Maps.IteratorBasedAbstractMap, java.util.AbstractMap, java.util.Map
+        @Override
         public void clear() {
             throw new UnsupportedOperationException();
         }
@@ -237,7 +231,7 @@ public final class ArrayTable<R, C, V> extends AbstractTable<R, C, V> implements
         return vArr;
     }
 
-    @Override // com.google.common.collect.AbstractTable, com.google.common.collect.Table
+    @Override
     @Deprecated
     public void clear() {
         throw new UnsupportedOperationException();
@@ -249,22 +243,22 @@ public final class ArrayTable<R, C, V> extends AbstractTable<R, C, V> implements
         }
     }
 
-    @Override // com.google.common.collect.AbstractTable, com.google.common.collect.Table
+    @Override
     public boolean contains(@CheckForNull Object rowKey, @CheckForNull Object columnKey) {
         return containsRow(rowKey) && containsColumn(columnKey);
     }
 
-    @Override // com.google.common.collect.AbstractTable, com.google.common.collect.Table
+    @Override
     public boolean containsColumn(@CheckForNull Object columnKey) {
         return this.columnKeyToIndex.containsKey(columnKey);
     }
 
-    @Override // com.google.common.collect.AbstractTable, com.google.common.collect.Table
+    @Override
     public boolean containsRow(@CheckForNull Object rowKey) {
         return this.rowKeyToIndex.containsKey(rowKey);
     }
 
-    @Override // com.google.common.collect.AbstractTable, com.google.common.collect.Table
+    @Override
     public boolean containsValue(@CheckForNull Object value) {
         V[][] vArr;
         for (V[] vArr2 : this.array) {
@@ -277,7 +271,7 @@ public final class ArrayTable<R, C, V> extends AbstractTable<R, C, V> implements
         return false;
     }
 
-    @Override // com.google.common.collect.AbstractTable, com.google.common.collect.Table
+    @Override
     @CheckForNull
     public V get(@CheckForNull Object rowKey, @CheckForNull Object columnKey) {
         Integer num = this.rowKeyToIndex.get(rowKey);
@@ -288,12 +282,12 @@ public final class ArrayTable<R, C, V> extends AbstractTable<R, C, V> implements
         return at(num.intValue(), num2.intValue());
     }
 
-    @Override // com.google.common.collect.AbstractTable, com.google.common.collect.Table
+    @Override
     public boolean isEmpty() {
         return this.rowList.isEmpty() || this.columnList.isEmpty();
     }
 
-    @Override // com.google.common.collect.AbstractTable, com.google.common.collect.Table
+    @Override
     @CheckForNull
     public V put(R rowKey, C columnKey, @CheckForNull V value) {
         Preconditions.checkNotNull(rowKey);
@@ -305,12 +299,12 @@ public final class ArrayTable<R, C, V> extends AbstractTable<R, C, V> implements
         return set(num.intValue(), num2.intValue(), value);
     }
 
-    @Override // com.google.common.collect.AbstractTable, com.google.common.collect.Table
+    @Override
     public void putAll(Table<? extends R, ? extends C, ? extends V> table) {
         super.putAll(table);
     }
 
-    @Override // com.google.common.collect.AbstractTable, com.google.common.collect.Table
+    @Override
     @CheckForNull
     @Deprecated
     public V remove(@CheckForNull Object rowKey, @CheckForNull Object columnKey) {
@@ -327,34 +321,32 @@ public final class ArrayTable<R, C, V> extends AbstractTable<R, C, V> implements
         return set(num.intValue(), num2.intValue(), null);
     }
 
-    @Override // com.google.common.collect.Table
+    @Override
     public int size() {
         return this.rowList.size() * this.columnList.size();
     }
 
-    @Override // com.google.common.collect.AbstractTable, com.google.common.collect.Table
+    @Override
     public Set<Table.Cell<R, C, V>> cellSet() {
         return super.cellSet();
     }
 
-    @Override // com.google.common.collect.AbstractTable
+    @Override
     Iterator<Table.Cell<R, C, V>> cellIterator() {
-        return new AbstractIndexedListIterator<Table.Cell<R, C, V>>(size()) { // from class: com.google.common.collect.ArrayTable.1
-            /* JADX INFO: Access modifiers changed from: protected */
-            @Override // com.google.common.collect.AbstractIndexedListIterator
+        return new AbstractIndexedListIterator<Table.Cell<R, C, V>>(size()) {
+            @Override
             public Table.Cell<R, C, V> get(final int index) {
                 return ArrayTable.this.getCell(index);
             }
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public Table.Cell<R, C, V> getCell(final int index) {
-        return new Tables.AbstractCell<R, C, V>(this, index) { // from class: com.google.common.collect.ArrayTable.2
+        return new Tables.AbstractCell<R, C, V>(this, index) {
             final int columnIndex;
             final int rowIndex;
-            final /* synthetic */ ArrayTable this$0;
-            final /* synthetic */ int val$index;
+            final ArrayTable this$0;
+            final int val$index;
 
             {
                 this.val$index = index;
@@ -363,17 +355,17 @@ public final class ArrayTable<R, C, V> extends AbstractTable<R, C, V> implements
                 this.columnIndex = index % this.columnList.size();
             }
 
-            @Override // com.google.common.collect.Table.Cell
+            @Override
             public R getRowKey() {
                 return (R) this.this$0.rowList.get(this.rowIndex);
             }
 
-            @Override // com.google.common.collect.Table.Cell
+            @Override
             public C getColumnKey() {
                 return (C) this.this$0.columnList.get(this.columnIndex);
             }
 
-            @Override // com.google.common.collect.Table.Cell
+            @Override
             @CheckForNull
             public V getValue() {
                 return (V) this.this$0.at(this.rowIndex, this.columnIndex);
@@ -381,13 +373,12 @@ public final class ArrayTable<R, C, V> extends AbstractTable<R, C, V> implements
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     @CheckForNull
     public V getValue(int index) {
         return at(index / this.columnList.size(), index % this.columnList.size());
     }
 
-    @Override // com.google.common.collect.Table
+    @Override
     public Map<R, V> column(C columnKey) {
         Preconditions.checkNotNull(columnKey);
         Integer num = this.columnKeyToIndex.get(columnKey);
@@ -397,9 +388,7 @@ public final class ArrayTable<R, C, V> extends AbstractTable<R, C, V> implements
         return new Column(num.intValue());
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public class Column extends ArrayMap<R, V> {
+    private class Column extends ArrayMap<R, V> {
         final int columnIndex;
 
         Column(int columnIndex) {
@@ -407,30 +396,30 @@ public final class ArrayTable<R, C, V> extends AbstractTable<R, C, V> implements
             this.columnIndex = columnIndex;
         }
 
-        @Override // com.google.common.collect.ArrayTable.ArrayMap
+        @Override
         String getKeyRole() {
             return "Row";
         }
 
-        @Override // com.google.common.collect.ArrayTable.ArrayMap
+        @Override
         @CheckForNull
         V getValue(int index) {
             return (V) ArrayTable.this.at(index, this.columnIndex);
         }
 
-        @Override // com.google.common.collect.ArrayTable.ArrayMap
+        @Override
         @CheckForNull
         V setValue(int index, @CheckForNull V newValue) {
             return (V) ArrayTable.this.set(index, this.columnIndex, newValue);
         }
     }
 
-    @Override // com.google.common.collect.AbstractTable, com.google.common.collect.Table
+    @Override
     public ImmutableSet<C> columnKeySet() {
         return this.columnKeyToIndex.keySet();
     }
 
-    @Override // com.google.common.collect.Table
+    @Override
     public Map<C, Map<R, V>> columnMap() {
         ArrayTable<R, C, V>.ColumnMap columnMap = this.columnMap;
         if (columnMap == null) {
@@ -441,16 +430,15 @@ public final class ArrayTable<R, C, V> extends AbstractTable<R, C, V> implements
         return columnMap;
     }
 
-    /* loaded from: classes4.dex */
     private class ColumnMap extends ArrayMap<C, Map<R, V>> {
-        @Override // com.google.common.collect.ArrayTable.ArrayMap, java.util.AbstractMap, java.util.Map
+        @Override
         @CheckForNull
-        public /* bridge */ /* synthetic */ Object put(Object key, Object value) {
+        public Object put(Object key, Object value) {
             return put((ColumnMap) key, (Map) ((Map) value));
         }
 
-        @Override // com.google.common.collect.ArrayTable.ArrayMap
-        /* bridge */ /* synthetic */ Object setValue(int index, Object newValue) {
+        @Override
+        Object setValue(int index, Object newValue) {
             return setValue(index, (Map) ((Map) newValue));
         }
 
@@ -458,13 +446,12 @@ public final class ArrayTable<R, C, V> extends AbstractTable<R, C, V> implements
             super(ArrayTable.this.columnKeyToIndex);
         }
 
-        @Override // com.google.common.collect.ArrayTable.ArrayMap
+        @Override
         String getKeyRole() {
             return "Column";
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.ArrayTable.ArrayMap
+        @Override
         public Map<R, V> getValue(int index) {
             return new Column(index);
         }
@@ -479,7 +466,7 @@ public final class ArrayTable<R, C, V> extends AbstractTable<R, C, V> implements
         }
     }
 
-    @Override // com.google.common.collect.Table
+    @Override
     public Map<C, V> row(R rowKey) {
         Preconditions.checkNotNull(rowKey);
         Integer num = this.rowKeyToIndex.get(rowKey);
@@ -489,9 +476,7 @@ public final class ArrayTable<R, C, V> extends AbstractTable<R, C, V> implements
         return new Row(num.intValue());
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public class Row extends ArrayMap<C, V> {
+    private class Row extends ArrayMap<C, V> {
         final int rowIndex;
 
         Row(int rowIndex) {
@@ -499,30 +484,30 @@ public final class ArrayTable<R, C, V> extends AbstractTable<R, C, V> implements
             this.rowIndex = rowIndex;
         }
 
-        @Override // com.google.common.collect.ArrayTable.ArrayMap
+        @Override
         String getKeyRole() {
             return "Column";
         }
 
-        @Override // com.google.common.collect.ArrayTable.ArrayMap
+        @Override
         @CheckForNull
         V getValue(int index) {
             return (V) ArrayTable.this.at(this.rowIndex, index);
         }
 
-        @Override // com.google.common.collect.ArrayTable.ArrayMap
+        @Override
         @CheckForNull
         V setValue(int index, @CheckForNull V newValue) {
             return (V) ArrayTable.this.set(this.rowIndex, index, newValue);
         }
     }
 
-    @Override // com.google.common.collect.AbstractTable, com.google.common.collect.Table
+    @Override
     public ImmutableSet<R> rowKeySet() {
         return this.rowKeyToIndex.keySet();
     }
 
-    @Override // com.google.common.collect.Table
+    @Override
     public Map<R, Map<C, V>> rowMap() {
         ArrayTable<R, C, V>.RowMap rowMap = this.rowMap;
         if (rowMap == null) {
@@ -533,16 +518,15 @@ public final class ArrayTable<R, C, V> extends AbstractTable<R, C, V> implements
         return rowMap;
     }
 
-    /* loaded from: classes4.dex */
     private class RowMap extends ArrayMap<R, Map<C, V>> {
-        @Override // com.google.common.collect.ArrayTable.ArrayMap, java.util.AbstractMap, java.util.Map
+        @Override
         @CheckForNull
-        public /* bridge */ /* synthetic */ Object put(Object key, Object value) {
+        public Object put(Object key, Object value) {
             return put((RowMap) key, (Map) ((Map) value));
         }
 
-        @Override // com.google.common.collect.ArrayTable.ArrayMap
-        /* bridge */ /* synthetic */ Object setValue(int index, Object newValue) {
+        @Override
+        Object setValue(int index, Object newValue) {
             return setValue(index, (Map) ((Map) newValue));
         }
 
@@ -550,13 +534,12 @@ public final class ArrayTable<R, C, V> extends AbstractTable<R, C, V> implements
             super(ArrayTable.this.rowKeyToIndex);
         }
 
-        @Override // com.google.common.collect.ArrayTable.ArrayMap
+        @Override
         String getKeyRole() {
             return "Row";
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        @Override // com.google.common.collect.ArrayTable.ArrayMap
+        @Override
         public Map<C, V> getValue(int index) {
             return new Row(index);
         }
@@ -571,15 +554,15 @@ public final class ArrayTable<R, C, V> extends AbstractTable<R, C, V> implements
         }
     }
 
-    @Override // com.google.common.collect.AbstractTable, com.google.common.collect.Table
+    @Override
     public Collection<V> values() {
         return super.values();
     }
 
-    @Override // com.google.common.collect.AbstractTable
+    @Override
     Iterator<V> valuesIterator() {
-        return new AbstractIndexedListIterator<V>(size()) { // from class: com.google.common.collect.ArrayTable.3
-            @Override // com.google.common.collect.AbstractIndexedListIterator
+        return new AbstractIndexedListIterator<V>(size()) {
+            @Override
             @CheckForNull
             protected V get(int index) {
                 return (V) ArrayTable.this.getValue(index);

@@ -13,20 +13,15 @@ import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
 import kotlin.math.MathKt;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: TimePicker.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class TimePickerKt$CircularLayout$1$1 implements MeasurePolicy {
-    final /* synthetic */ float $radiusToSizeRatio;
+final class TimePickerKt$CircularLayout$1$1 implements MeasurePolicy {
+    final float $radiusToSizeRatio;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public TimePickerKt$CircularLayout$1$1(float f) {
+    TimePickerKt$CircularLayout$1$1(float f) {
         this.$radiusToSizeRatio = f;
     }
 
-    @Override // androidx.compose.ui.layout.MeasurePolicy
-    /* renamed from: measure-3p2s80s */
+    @Override
     public final MeasureResult mo41measure3p2s80s(MeasureScope measureScope, List<? extends Measurable> list, final long j) {
         Measurable measurable;
         Measurable measurable2;
@@ -81,16 +76,15 @@ public final class TimePickerKt$CircularLayout$1$1 implements MeasurePolicy {
         Placeable mo6818measureBRTryo0 = measurable5 != null ? measurable5.mo6818measureBRTryo0(m8103copyZbe2FdA$default) : null;
         final Placeable mo6818measureBRTryo02 = measurable6 != null ? measurable6.mo6818measureBRTryo0(m8103copyZbe2FdA$default) : null;
         final Placeable placeable = mo6818measureBRTryo0;
-        return MeasureScope.layout$default(measureScope, Constraints.m8115getMinWidthimpl(j), Constraints.m8114getMinHeightimpl(j), null, new Function1() { // from class: androidx.compose.material3.TimePickerKt$CircularLayout$1$1$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
+        return MeasureScope.layout$default(measureScope, Constraints.m8115getMinWidthimpl(j), Constraints.m8114getMinHeightimpl(j), null, new Function1() {
+            @Override
             public final Object invoke(Object obj) {
                 return TimePickerKt$CircularLayout$1$1.measure_3p2s80s$lambda$5(Placeable.this, arrayList4, mo6818measureBRTryo02, j, m8112getMaxHeightimpl, size5, (Placeable.PlacementScope) obj);
             }
         }, 4, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit measure_3p2s80s$lambda$5(Placeable placeable, List list, Placeable placeable2, long j, float f, float f2, Placeable.PlacementScope placementScope) {
+    static final Unit measure_3p2s80s$lambda$5(Placeable placeable, List list, Placeable placeable2, long j, float f, float f2, Placeable.PlacementScope placementScope) {
         Placeable placeable3;
         if (placeable != null) {
             Placeable.PlacementScope.place$default(placementScope, placeable, 0, 0, 0.0f, 4, null);

@@ -7,9 +7,7 @@ import android.util.SparseArray;
 import androidx.collection.LongSparseArray;
 import androidx.core.content.res.FontResourcesParserCompat;
 import java.lang.reflect.Field;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes2.dex */
-public final class WeightTypefaceApi14 {
+final class WeightTypefaceApi14 {
     private static final String NATIVE_INSTANCE_FIELD = "native_instance";
     private static final String TAG = "WeightTypeface";
     private static final Field sNativeInstance;
@@ -34,8 +32,7 @@ public final class WeightTypefaceApi14 {
         return sNativeInstance != null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static Typeface createWeightStyle(TypefaceCompatBaseImpl typefaceCompatBaseImpl, Context context, Typeface typeface, int i, boolean z) {
+    static Typeface createWeightStyle(TypefaceCompatBaseImpl typefaceCompatBaseImpl, Context context, Typeface typeface, int i, boolean z) {
         if (isPrivateApiAvailable()) {
             int i2 = (i << 1) | (z ? 1 : 0);
             synchronized (sWeightCacheLock) {

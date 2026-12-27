@@ -3,7 +3,6 @@ package androidx.media3.extractor;
 import androidx.media3.common.util.Util;
 import androidx.media3.extractor.SeekMap;
 import java.util.Arrays;
-/* loaded from: classes3.dex */
 public final class ChunkIndex implements SeekMap {
     private final long durationUs;
     public final long[] durationsUs;
@@ -12,7 +11,7 @@ public final class ChunkIndex implements SeekMap {
     public final int[] sizes;
     public final long[] timesUs;
 
-    @Override // androidx.media3.extractor.SeekMap
+    @Override
     public boolean isSeekable() {
         return true;
     }
@@ -35,12 +34,12 @@ public final class ChunkIndex implements SeekMap {
         return Util.binarySearchFloor(this.timesUs, j, true, true);
     }
 
-    @Override // androidx.media3.extractor.SeekMap
+    @Override
     public long getDurationUs() {
         return this.durationUs;
     }
 
-    @Override // androidx.media3.extractor.SeekMap
+    @Override
     public SeekMap.SeekPoints getSeekPoints(long j) {
         int chunkIndex = getChunkIndex(j);
         SeekPoint seekPoint = new SeekPoint(this.timesUs[chunkIndex], this.offsets[chunkIndex]);

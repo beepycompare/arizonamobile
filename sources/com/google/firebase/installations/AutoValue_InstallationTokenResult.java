@@ -1,7 +1,6 @@
 package com.google.firebase.installations;
 
 import com.google.firebase.installations.InstallationTokenResult;
-/* loaded from: classes4.dex */
 final class AutoValue_InstallationTokenResult extends InstallationTokenResult {
     private final String token;
     private final long tokenCreationTimestamp;
@@ -13,17 +12,17 @@ final class AutoValue_InstallationTokenResult extends InstallationTokenResult {
         this.tokenCreationTimestamp = j2;
     }
 
-    @Override // com.google.firebase.installations.InstallationTokenResult
+    @Override
     public String getToken() {
         return this.token;
     }
 
-    @Override // com.google.firebase.installations.InstallationTokenResult
+    @Override
     public long getTokenExpirationTimestamp() {
         return this.tokenExpirationTimestamp;
     }
 
-    @Override // com.google.firebase.installations.InstallationTokenResult
+    @Override
     public long getTokenCreationTimestamp() {
         return this.tokenCreationTimestamp;
     }
@@ -51,20 +50,18 @@ final class AutoValue_InstallationTokenResult extends InstallationTokenResult {
         return ((int) (j2 ^ (j2 >>> 32))) ^ ((((this.token.hashCode() ^ 1000003) * 1000003) ^ ((int) (j ^ (j >>> 32)))) * 1000003);
     }
 
-    @Override // com.google.firebase.installations.InstallationTokenResult
+    @Override
     public InstallationTokenResult.Builder toBuilder() {
         return new Builder(this);
     }
 
-    /* loaded from: classes4.dex */
     static final class Builder extends InstallationTokenResult.Builder {
         private byte set$0;
         private String token;
         private long tokenCreationTimestamp;
         private long tokenExpirationTimestamp;
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public Builder() {
+        Builder() {
         }
 
         private Builder(InstallationTokenResult installationTokenResult) {
@@ -74,7 +71,7 @@ final class AutoValue_InstallationTokenResult extends InstallationTokenResult {
             this.set$0 = (byte) 3;
         }
 
-        @Override // com.google.firebase.installations.InstallationTokenResult.Builder
+        @Override
         public InstallationTokenResult.Builder setToken(String str) {
             if (str == null) {
                 throw new NullPointerException("Null token");
@@ -83,21 +80,21 @@ final class AutoValue_InstallationTokenResult extends InstallationTokenResult {
             return this;
         }
 
-        @Override // com.google.firebase.installations.InstallationTokenResult.Builder
+        @Override
         public InstallationTokenResult.Builder setTokenExpirationTimestamp(long j) {
             this.tokenExpirationTimestamp = j;
             this.set$0 = (byte) (this.set$0 | 1);
             return this;
         }
 
-        @Override // com.google.firebase.installations.InstallationTokenResult.Builder
+        @Override
         public InstallationTokenResult.Builder setTokenCreationTimestamp(long j) {
             this.tokenCreationTimestamp = j;
             this.set$0 = (byte) (this.set$0 | 2);
             return this;
         }
 
-        @Override // com.google.firebase.installations.InstallationTokenResult.Builder
+        @Override
         public InstallationTokenResult build() {
             if (this.set$0 != 3 || this.token == null) {
                 StringBuilder sb = new StringBuilder();

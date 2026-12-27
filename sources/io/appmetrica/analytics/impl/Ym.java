@@ -9,7 +9,6 @@ import io.appmetrica.analytics.protobuf.nano.InvalidProtocolBufferNanoException;
 import io.appmetrica.analytics.protobuf.nano.MessageNano;
 import io.appmetrica.analytics.protobuf.nano.WireFormatNano;
 import java.io.IOException;
-/* loaded from: classes5.dex */
 public final class Ym extends MessageNano {
     public static final int D = -1;
     public static final int E = 0;
@@ -18,9 +17,7 @@ public final class Ym extends MessageNano {
     public Wm A;
     public Um[] B;
     public Sm C;
-
-    /* renamed from: a  reason: collision with root package name */
-    public String f867a;
+    public String f866a;
     public long b;
     public String[] c;
     public String d;
@@ -63,7 +60,7 @@ public final class Ym extends MessageNano {
     }
 
     public final Ym a() {
-        this.f867a = "";
+        this.f866a = "";
         this.b = 0L;
         String[] strArr = WireFormatNano.EMPTY_STRING_ARRAY;
         this.c = strArr;
@@ -97,11 +94,11 @@ public final class Ym extends MessageNano {
         return this;
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
+    @Override
     public final int computeSerializedSize() {
         int computeSerializedSize = super.computeSerializedSize();
-        if (!this.f867a.equals("")) {
-            computeSerializedSize += CodedOutputByteBufferNano.computeStringSize(1, this.f867a);
+        if (!this.f866a.equals("")) {
+            computeSerializedSize += CodedOutputByteBufferNano.computeStringSize(1, this.f866a);
         }
         int computeInt64Size = CodedOutputByteBufferNano.computeInt64Size(2, this.b) + computeSerializedSize;
         String[] strArr = this.c;
@@ -270,10 +267,10 @@ public final class Ym extends MessageNano {
         return sm != null ? CodedOutputByteBufferNano.computeMessageSize(32, sm) + computeInt32Size : computeInt32Size;
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
+    @Override
     public final void writeTo(CodedOutputByteBufferNano codedOutputByteBufferNano) throws IOException {
-        if (!this.f867a.equals("")) {
-            codedOutputByteBufferNano.writeString(1, this.f867a);
+        if (!this.f866a.equals("")) {
+            codedOutputByteBufferNano.writeString(1, this.f866a);
         }
         codedOutputByteBufferNano.writeInt64(2, this.b);
         String[] strArr = this.c;
@@ -435,8 +432,7 @@ public final class Ym extends MessageNano {
         return new Ym().mergeFrom(codedInputByteBufferNano);
     }
 
-    @Override // io.appmetrica.analytics.protobuf.nano.MessageNano
-    /* renamed from: a */
+    @Override
     public final Ym mergeFrom(CodedInputByteBufferNano codedInputByteBufferNano) throws IOException {
         while (true) {
             int readTag = codedInputByteBufferNano.readTag();
@@ -444,7 +440,7 @@ public final class Ym extends MessageNano {
                 case 0:
                     break;
                 case 10:
-                    this.f867a = codedInputByteBufferNano.readString();
+                    this.f866a = codedInputByteBufferNano.readString();
                     break;
                 case 16:
                     this.b = codedInputByteBufferNano.readInt64();
@@ -506,7 +502,7 @@ public final class Ym extends MessageNano {
                     strArr6[length3] = codedInputByteBufferNano.readString();
                     this.g = strArr6;
                     break;
-                case ConstraintLayout.LayoutParams.Table.LAYOUT_WRAP_BEHAVIOR_IN_PARENT /* 66 */:
+                case ConstraintLayout.LayoutParams.Table.LAYOUT_WRAP_BEHAVIOR_IN_PARENT:
                     int repeatedFieldArrayLength4 = WireFormatNano.getRepeatedFieldArrayLength(codedInputByteBufferNano, 66);
                     Rm[] rmArr = this.h;
                     int length4 = rmArr == null ? 0 : rmArr.length;
@@ -565,13 +561,13 @@ public final class Ym extends MessageNano {
                     strArr8[length5] = codedInputByteBufferNano.readString();
                     this.o = strArr8;
                     break;
-                case TsExtractor.TS_STREAM_TYPE_HDMV_DTS /* 130 */:
+                case TsExtractor.TS_STREAM_TYPE_HDMV_DTS:
                     if (this.p == null) {
                         this.p = new Xm();
                     }
                     codedInputByteBufferNano.readMessage(this.p);
                     break;
-                case TsExtractor.TS_STREAM_TYPE_DTS_HD /* 136 */:
+                case TsExtractor.TS_STREAM_TYPE_DTS_HD:
                     this.q = codedInputByteBufferNano.readBool();
                     break;
                 case 162:

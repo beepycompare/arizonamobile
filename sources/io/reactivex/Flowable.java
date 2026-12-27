@@ -202,7 +202,6 @@ import java.util.concurrent.TimeUnit;
 import org.reactivestreams.Publisher;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public abstract class Flowable<T> implements Publisher<T> {
     static final int BUFFER_SIZE = Math.max(1, Integer.getInteger("rx2.buffer-size", 128).intValue());
 
@@ -2123,7 +2122,6 @@ public abstract class Flowable<T> implements Publisher<T> {
         return RxJavaPlugins.onAssembly(new FlowableDelay(this, Math.max(0L, j), timeUnit, scheduler, z));
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     @SchedulerSupport("none")
     @BackpressureSupport(BackpressureKind.FULL)
     @CheckReturnValue
@@ -2520,7 +2518,6 @@ public abstract class Flowable<T> implements Publisher<T> {
         return RxJavaPlugins.onAssembly(new FlowableFlattenIterable(this, function, i));
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     @SchedulerSupport("none")
     @BackpressureSupport(BackpressureKind.FULL)
     @CheckReturnValue
@@ -2530,7 +2527,6 @@ public abstract class Flowable<T> implements Publisher<T> {
         return (Flowable<V>) flatMap(FlowableInternalHelper.flatMapIntoIterable(function), biFunction, false, bufferSize(), bufferSize());
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     @SchedulerSupport("none")
     @BackpressureSupport(BackpressureKind.FULL)
     @CheckReturnValue
@@ -2976,7 +2972,6 @@ public abstract class Flowable<T> implements Publisher<T> {
         return publish(bufferSize());
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     @SchedulerSupport("none")
     @BackpressureSupport(BackpressureKind.FULL)
     @CheckReturnValue
@@ -3560,7 +3555,7 @@ public abstract class Flowable<T> implements Publisher<T> {
         return lambdaSubscriber;
     }
 
-    @Override // org.reactivestreams.Publisher
+    @Override
     @SchedulerSupport("none")
     @BackpressureSupport(BackpressureKind.SPECIAL)
     public final void subscribe(Subscriber<? super T> subscriber) {
@@ -4097,7 +4092,6 @@ public abstract class Flowable<T> implements Publisher<T> {
         return (Single<Map<K, V>>) collect(HashMapSupplier.asCallable(), Functions.toMapKeyValueSelector(function, function2));
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     @SchedulerSupport("none")
     @BackpressureSupport(BackpressureKind.UNBOUNDED_IN)
     @CheckReturnValue
@@ -4121,7 +4115,6 @@ public abstract class Flowable<T> implements Publisher<T> {
         return toMultimap(function, function2, HashMapSupplier.asCallable(), ArrayListSupplier.asFunction());
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     @SchedulerSupport("none")
     @BackpressureSupport(BackpressureKind.UNBOUNDED_IN)
     @CheckReturnValue
@@ -4346,7 +4339,6 @@ public abstract class Flowable<T> implements Publisher<T> {
         return RxJavaPlugins.onAssembly(new FlowableWithLatestFrom(this, biFunction, publisher));
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     @SchedulerSupport("none")
     @BackpressureSupport(BackpressureKind.PASS_THROUGH)
     @CheckReturnValue
@@ -4356,7 +4348,6 @@ public abstract class Flowable<T> implements Publisher<T> {
         return withLatestFrom(new Publisher[]{publisher, publisher2}, Functions.toFunction(function3));
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     @SchedulerSupport("none")
     @BackpressureSupport(BackpressureKind.PASS_THROUGH)
     @CheckReturnValue
@@ -4367,7 +4358,6 @@ public abstract class Flowable<T> implements Publisher<T> {
         return withLatestFrom(new Publisher[]{publisher, publisher2, publisher3}, Functions.toFunction(function4));
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     @SchedulerSupport("none")
     @BackpressureSupport(BackpressureKind.PASS_THROUGH)
     @CheckReturnValue

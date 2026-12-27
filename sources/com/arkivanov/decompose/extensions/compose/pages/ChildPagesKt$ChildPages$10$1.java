@@ -1,84 +1,123 @@
 package com.arkivanov.decompose.extensions.compose.pages;
 
 import androidx.compose.foundation.pager.PagerState;
-import com.arkivanov.decompose.extensions.compose.pages.PagesScrollAnimation;
 import kotlin.Metadata;
-import kotlin.NoWhenBranchMatchedException;
-import kotlin.ResultKt;
 import kotlin.Unit;
 import kotlin.coroutines.Continuation;
-import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.coroutines.jvm.internal.DebugMetadata;
 import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.CoroutineScope;
-/* compiled from: ChildPages.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, k = 3, mv = {2, 1, 0}, xi = 48)
 @DebugMetadata(c = "com.arkivanov.decompose.extensions.compose.pages.ChildPagesKt$ChildPages$10$1", f = "ChildPages.kt", i = {}, l = {168, 169, 170}, m = "invokeSuspend", n = {}, s = {})
-/* loaded from: classes2.dex */
 final class ChildPagesKt$ChildPages$10$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
-    final /* synthetic */ PagesScrollAnimation $scrollAnimation;
-    final /* synthetic */ int $selectedIndex;
-    final /* synthetic */ PagerState $state;
+    final PagesScrollAnimation $scrollAnimation;
+    final int $selectedIndex;
+    final PagerState $state;
     int label;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ChildPagesKt$ChildPages$10$1(PagerState pagerState, PagesScrollAnimation pagesScrollAnimation, int i, Continuation<? super ChildPagesKt$ChildPages$10$1> continuation) {
+    ChildPagesKt$ChildPages$10$1(PagerState pagerState, PagesScrollAnimation pagesScrollAnimation, int i, Continuation<? super ChildPagesKt$ChildPages$10$1> continuation) {
         super(2, continuation);
         this.$state = pagerState;
         this.$scrollAnimation = pagesScrollAnimation;
         this.$selectedIndex = i;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
         return new ChildPagesKt$ChildPages$10$1(this.$state, this.$scrollAnimation, this.$selectedIndex, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    @Override
     public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
         return ((ChildPagesKt$ChildPages$10$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:16:0x003f, code lost:
-        if (androidx.compose.foundation.pager.PagerState.scrollToPage$default(r11.$state, r11.$selectedIndex, 0.0f, r11, 2, null) == r0) goto L18;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:21:0x0057, code lost:
-        if (androidx.compose.foundation.pager.PagerState.animateScrollToPage$default(r11.$state, r11.$selectedIndex, 0.0f, null, r11, 6, null) == r0) goto L18;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:26:0x0074, code lost:
-        if (androidx.compose.foundation.pager.PagerState.animateScrollToPage$default(r11.$state, r11.$selectedIndex, 0.0f, ((com.arkivanov.decompose.extensions.compose.pages.PagesScrollAnimation.Custom) r12).getSpec(), r11, 2, null) == r0) goto L18;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:27:0x0076, code lost:
-        return r0;
-     */
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public final Object invokeSuspend(Object obj) {
-        Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        int i = this.label;
-        if (i == 0) {
-            ResultKt.throwOnFailure(obj);
-            if (!this.$state.isScrollInProgress()) {
-                PagesScrollAnimation pagesScrollAnimation = this.$scrollAnimation;
-                if (pagesScrollAnimation instanceof PagesScrollAnimation.Disabled) {
-                    this.label = 1;
-                } else if (pagesScrollAnimation instanceof PagesScrollAnimation.Default) {
-                    this.label = 2;
-                } else if (!(pagesScrollAnimation instanceof PagesScrollAnimation.Custom)) {
-                    throw new NoWhenBranchMatchedException();
-                } else {
-                    this.label = 3;
-                }
-            }
-        } else if (i != 1 && i != 2 && i != 3) {
-            throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-        } else {
-            ResultKt.throwOnFailure(obj);
-        }
-        return Unit.INSTANCE;
+    public final java.lang.Object invokeSuspend(java.lang.Object r12) {
+        /*
+            r11 = this;
+            java.lang.Object r0 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
+            int r1 = r11.label
+            r2 = 3
+            r3 = 2
+            r4 = 1
+            if (r1 == 0) goto L1e
+            if (r1 == r4) goto L1a
+            if (r1 == r3) goto L1a
+            if (r1 != r2) goto L12
+            goto L1a
+        L12:
+            java.lang.IllegalStateException r11 = new java.lang.IllegalStateException
+            java.lang.String r12 = "call to 'resume' before 'invoke' with coroutine"
+            r11.<init>(r12)
+            throw r11
+        L1a:
+            kotlin.ResultKt.throwOnFailure(r12)
+            goto L7d
+        L1e:
+            kotlin.ResultKt.throwOnFailure(r12)
+            androidx.compose.foundation.pager.PagerState r12 = r11.$state
+            boolean r12 = r12.isScrollInProgress()
+            if (r12 != 0) goto L7d
+            com.arkivanov.decompose.extensions.compose.pages.PagesScrollAnimation r12 = r11.$scrollAnimation
+            boolean r1 = r12 instanceof com.arkivanov.decompose.extensions.compose.pages.PagesScrollAnimation.Disabled
+            if (r1 == 0) goto L42
+            androidx.compose.foundation.pager.PagerState r5 = r11.$state
+            int r6 = r11.$selectedIndex
+            r8 = r11
+            kotlin.coroutines.Continuation r8 = (kotlin.coroutines.Continuation) r8
+            r11.label = r4
+            r7 = 0
+            r9 = 2
+            r10 = 0
+            java.lang.Object r11 = androidx.compose.foundation.pager.PagerState.scrollToPage$default(r5, r6, r7, r8, r9, r10)
+            if (r11 != r0) goto L7d
+            goto L76
+        L42:
+            boolean r1 = r12 instanceof com.arkivanov.decompose.extensions.compose.pages.PagesScrollAnimation.Default
+            if (r1 == 0) goto L5a
+            androidx.compose.foundation.pager.PagerState r4 = r11.$state
+            int r5 = r11.$selectedIndex
+            r8 = r11
+            kotlin.coroutines.Continuation r8 = (kotlin.coroutines.Continuation) r8
+            r11.label = r3
+            r6 = 0
+            r7 = 0
+            r9 = 6
+            r10 = 0
+            java.lang.Object r11 = androidx.compose.foundation.pager.PagerState.animateScrollToPage$default(r4, r5, r6, r7, r8, r9, r10)
+            if (r11 != r0) goto L7d
+            goto L76
+        L5a:
+            boolean r1 = r12 instanceof com.arkivanov.decompose.extensions.compose.pages.PagesScrollAnimation.Custom
+            if (r1 == 0) goto L77
+            androidx.compose.foundation.pager.PagerState r3 = r11.$state
+            int r4 = r11.$selectedIndex
+            com.arkivanov.decompose.extensions.compose.pages.PagesScrollAnimation$Custom r12 = (com.arkivanov.decompose.extensions.compose.pages.PagesScrollAnimation.Custom) r12
+            androidx.compose.animation.core.AnimationSpec r6 = r12.getSpec()
+            r7 = r11
+            kotlin.coroutines.Continuation r7 = (kotlin.coroutines.Continuation) r7
+            r11.label = r2
+            r5 = 0
+            r8 = 2
+            r9 = 0
+            java.lang.Object r11 = androidx.compose.foundation.pager.PagerState.animateScrollToPage$default(r3, r4, r5, r6, r7, r8, r9)
+            if (r11 != r0) goto L7d
+        L76:
+            return r0
+        L77:
+            kotlin.NoWhenBranchMatchedException r11 = new kotlin.NoWhenBranchMatchedException
+            r11.<init>()
+            throw r11
+        L7d:
+            kotlin.Unit r11 = kotlin.Unit.INSTANCE
+            return r11
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.arkivanov.decompose.extensions.compose.pages.ChildPagesKt$ChildPages$10$1.invokeSuspend(java.lang.Object):java.lang.Object");
     }
 }

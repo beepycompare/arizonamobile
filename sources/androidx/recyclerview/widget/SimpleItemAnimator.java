@@ -2,7 +2,6 @@ package androidx.recyclerview.widget;
 
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
-/* loaded from: classes3.dex */
 public abstract class SimpleItemAnimator extends RecyclerView.ItemAnimator {
     private static final boolean DEBUG = false;
     private static final String TAG = "SimpleItemAnimator";
@@ -48,12 +47,12 @@ public abstract class SimpleItemAnimator extends RecyclerView.ItemAnimator {
         this.mSupportsChangeAnimations = z;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.ItemAnimator
+    @Override
     public boolean canReuseUpdatedViewHolder(RecyclerView.ViewHolder viewHolder) {
         return !this.mSupportsChangeAnimations || viewHolder.isInvalid();
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.ItemAnimator
+    @Override
     public boolean animateDisappearance(RecyclerView.ViewHolder viewHolder, RecyclerView.ItemAnimator.ItemHolderInfo itemHolderInfo, RecyclerView.ItemAnimator.ItemHolderInfo itemHolderInfo2) {
         int i = itemHolderInfo.left;
         int i2 = itemHolderInfo.top;
@@ -67,7 +66,7 @@ public abstract class SimpleItemAnimator extends RecyclerView.ItemAnimator {
         return animateRemove(viewHolder);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.ItemAnimator
+    @Override
     public boolean animateAppearance(RecyclerView.ViewHolder viewHolder, RecyclerView.ItemAnimator.ItemHolderInfo itemHolderInfo, RecyclerView.ItemAnimator.ItemHolderInfo itemHolderInfo2) {
         if (itemHolderInfo != null && (itemHolderInfo.left != itemHolderInfo2.left || itemHolderInfo.top != itemHolderInfo2.top)) {
             return animateMove(viewHolder, itemHolderInfo.left, itemHolderInfo.top, itemHolderInfo2.left, itemHolderInfo2.top);
@@ -75,7 +74,7 @@ public abstract class SimpleItemAnimator extends RecyclerView.ItemAnimator {
         return animateAdd(viewHolder);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.ItemAnimator
+    @Override
     public boolean animatePersistence(RecyclerView.ViewHolder viewHolder, RecyclerView.ItemAnimator.ItemHolderInfo itemHolderInfo, RecyclerView.ItemAnimator.ItemHolderInfo itemHolderInfo2) {
         if (itemHolderInfo.left != itemHolderInfo2.left || itemHolderInfo.top != itemHolderInfo2.top) {
             return animateMove(viewHolder, itemHolderInfo.left, itemHolderInfo.top, itemHolderInfo2.left, itemHolderInfo2.top);
@@ -84,7 +83,7 @@ public abstract class SimpleItemAnimator extends RecyclerView.ItemAnimator {
         return false;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.ItemAnimator
+    @Override
     public boolean animateChange(RecyclerView.ViewHolder viewHolder, RecyclerView.ViewHolder viewHolder2, RecyclerView.ItemAnimator.ItemHolderInfo itemHolderInfo, RecyclerView.ItemAnimator.ItemHolderInfo itemHolderInfo2) {
         int i;
         int i2;

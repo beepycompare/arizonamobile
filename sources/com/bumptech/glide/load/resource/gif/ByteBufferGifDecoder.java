@@ -22,7 +22,6 @@ import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.util.List;
 import java.util.Queue;
-/* loaded from: classes4.dex */
 public class ByteBufferGifDecoder implements ResourceDecoder<ByteBuffer, GifDrawable> {
     private static final GifDecoderFactory GIF_DECODER_FACTORY = new GifDecoderFactory();
     private static final GifHeaderParserPool PARSER_POOL = new GifHeaderParserPool();
@@ -49,12 +48,12 @@ public class ByteBufferGifDecoder implements ResourceDecoder<ByteBuffer, GifDraw
         this.parserPool = gifHeaderParserPool;
     }
 
-    @Override // com.bumptech.glide.load.ResourceDecoder
+    @Override
     public boolean handles(ByteBuffer byteBuffer, Options options) throws IOException {
         return !((Boolean) options.get(GifOptions.DISABLE_ANIMATION)).booleanValue() && ImageHeaderParserUtils.getType(this.parsers, byteBuffer) == ImageHeaderParser.ImageType.GIF;
     }
 
-    @Override // com.bumptech.glide.load.ResourceDecoder
+    @Override
     public GifDrawableResource decode(ByteBuffer byteBuffer, int i, int i2, Options options) {
         GifHeaderParser obtain = this.parserPool.obtain(byteBuffer);
         try {
@@ -106,9 +105,7 @@ public class ByteBufferGifDecoder implements ResourceDecoder<ByteBuffer, GifDraw
         return max;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class GifDecoderFactory {
+    static class GifDecoderFactory {
         GifDecoderFactory() {
         }
 
@@ -117,9 +114,7 @@ public class ByteBufferGifDecoder implements ResourceDecoder<ByteBuffer, GifDraw
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class GifHeaderParserPool {
+    static class GifHeaderParserPool {
         private final Queue<GifHeaderParser> pool = Util.createQueue(0);
 
         GifHeaderParserPool() {

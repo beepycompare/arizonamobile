@@ -5,8 +5,6 @@ import android.util.Log;
 import com.google.common.base.Supplier;
 import com.google.common.util.concurrent.ListeningScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzqi implements zzqm {
     private static boolean zza;
     private final Supplier zzb;
@@ -20,13 +18,13 @@ public final class zzqi implements zzqm {
         this.zzd = zzqhVar;
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzqm
+    @Override
     public final void zza() {
         synchronized (zzqi.class) {
             if (!zza) {
-                Runnable runnable = new Runnable() { // from class: com.google.android.gms.internal.measurement.zzqg
-                    @Override // java.lang.Runnable
-                    public final /* synthetic */ void run() {
+                Runnable runnable = new Runnable() {
+                    @Override
+                    public final void run() {
                         zzqi.this.zzb();
                     }
                 };
@@ -39,8 +37,7 @@ public final class zzqi implements zzqm {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzb() {
+    final void zzb() {
         if (((Boolean) this.zzd.get()).booleanValue()) {
             Log.i("PhenotypeProcessReaper", "Killing process to refresh experiment configuration");
             Process.killProcess(Process.myPid());

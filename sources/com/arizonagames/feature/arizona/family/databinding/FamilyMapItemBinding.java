@@ -10,7 +10,6 @@ import androidx.cardview.widget.CardView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.arizonagames.feature.arizona.family.R;
-/* loaded from: classes3.dex */
 public final class FamilyMapItemBinding implements ViewBinding {
     public final CardView card;
     public final ImageView clanImage;
@@ -26,7 +25,7 @@ public final class FamilyMapItemBinding implements ViewBinding {
         this.count = textView2;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public LinearLayout getRoot() {
         return this.rootView;
     }

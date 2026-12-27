@@ -7,15 +7,11 @@ import kotlin.Metadata;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.FunctionAdapter;
 import kotlin.jvm.internal.Intrinsics;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: LazyLayout.kt */
 @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class LazyLayoutKt$sam$androidx_compose_foundation_lazy_layout_LazyLayoutMeasurePolicy$0 implements LazyLayoutMeasurePolicy, FunctionAdapter {
-    private final /* synthetic */ Function2 function;
+final class LazyLayoutKt$sam$androidx_compose_foundation_lazy_layout_LazyLayoutMeasurePolicy$0 implements LazyLayoutMeasurePolicy, FunctionAdapter {
+    private final Function2 function;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public LazyLayoutKt$sam$androidx_compose_foundation_lazy_layout_LazyLayoutMeasurePolicy$0(Function2 function2) {
+    LazyLayoutKt$sam$androidx_compose_foundation_lazy_layout_LazyLayoutMeasurePolicy$0(Function2 function2) {
         this.function = function2;
     }
 
@@ -26,7 +22,7 @@ public final class LazyLayoutKt$sam$androidx_compose_foundation_lazy_layout_Lazy
         return false;
     }
 
-    @Override // kotlin.jvm.internal.FunctionAdapter
+    @Override
     public final Function<?> getFunctionDelegate() {
         return this.function;
     }
@@ -35,9 +31,8 @@ public final class LazyLayoutKt$sam$androidx_compose_foundation_lazy_layout_Lazy
         return getFunctionDelegate().hashCode();
     }
 
-    @Override // androidx.compose.foundation.lazy.layout.LazyLayoutMeasurePolicy
-    /* renamed from: measure-0kLqBqw */
-    public final /* synthetic */ MeasureResult mo1174measure0kLqBqw(LazyLayoutMeasureScope lazyLayoutMeasureScope, long j) {
+    @Override
+    public final MeasureResult mo1174measure0kLqBqw(LazyLayoutMeasureScope lazyLayoutMeasureScope, long j) {
         return (MeasureResult) this.function.invoke(lazyLayoutMeasureScope, Constraints.m8100boximpl(j));
     }
 }

@@ -5,7 +5,6 @@ import androidx.constraintlayout.core.motion.utils.Easing;
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
 import java.util.Arrays;
 import java.util.HashMap;
-/* loaded from: classes2.dex */
 public class MotionPaths implements Comparable<MotionPaths> {
     public static final int CARTESIAN = 0;
     public static final boolean DEBUG = false;
@@ -277,8 +276,7 @@ public class MotionPaths implements Comparable<MotionPaths> {
         return (Float.isNaN(f) || Float.isNaN(f2)) ? Float.isNaN(f) != Float.isNaN(f2) : Math.abs(f - f2) > 1.0E-6f;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void different(MotionPaths motionPaths, boolean[] zArr, String[] strArr, boolean z) {
+    void different(MotionPaths motionPaths, boolean[] zArr, String[] strArr, boolean z) {
         boolean diff = diff(this.mX, motionPaths.mX);
         boolean diff2 = diff(this.mY, motionPaths.mY);
         boolean z2 = false;
@@ -293,8 +291,7 @@ public class MotionPaths implements Comparable<MotionPaths> {
         zArr[4] = diff(this.mHeight, motionPaths.mHeight) | zArr[4];
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void getCenter(double d, int[] iArr, double[] dArr, float[] fArr, int i) {
+    void getCenter(double d, int[] iArr, double[] dArr, float[] fArr, int i) {
         float f = this.mX;
         float f2 = this.mY;
         float f3 = this.mWidth;
@@ -326,8 +323,7 @@ public class MotionPaths implements Comparable<MotionPaths> {
         fArr[i + 1] = f2 + (f4 / 2.0f) + 0.0f;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void getCenter(double d, int[] iArr, double[] dArr, float[] fArr, double[] dArr2, float[] fArr2) {
+    void getCenter(double d, int[] iArr, double[] dArr, float[] fArr, double[] dArr2, float[] fArr2) {
         float f;
         float f2 = this.mX;
         float f3 = this.mY;
@@ -418,8 +414,7 @@ public class MotionPaths implements Comparable<MotionPaths> {
         fArr[i + 1] = f2 + (f4 / 2.0f) + 0.0f;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void getBounds(int[] iArr, double[] dArr, float[] fArr, int i) {
+    void getBounds(int[] iArr, double[] dArr, float[] fArr, int i) {
         float f = this.mWidth;
         float f2 = this.mHeight;
         for (int i2 = 0; i2 < iArr.length; i2++) {
@@ -435,8 +430,7 @@ public class MotionPaths implements Comparable<MotionPaths> {
         fArr[i + 1] = f2;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setView(float f, MotionWidget motionWidget, int[] iArr, double[] dArr, double[] dArr2, double[] dArr3) {
+    void setView(float f, MotionWidget motionWidget, int[] iArr, double[] dArr, double[] dArr2, double[] dArr3) {
         float f2;
         float f3 = this.mX;
         float f4 = this.mY;
@@ -538,8 +532,7 @@ public class MotionPaths implements Comparable<MotionPaths> {
         motionWidget.layout((int) f19, (int) f20, (int) (f19 + f5), (int) (f20 + f6));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void getRect(int[] iArr, double[] dArr, float[] fArr, int i) {
+    void getRect(int[] iArr, double[] dArr, float[] fArr, int i) {
         float f = this.mX;
         float f2 = this.mY;
         float f3 = this.mWidth;
@@ -579,8 +572,7 @@ public class MotionPaths implements Comparable<MotionPaths> {
         fArr[i + 7] = f7 + 0.0f;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setDpDt(float f, float f2, float[] fArr, int[] iArr, double[] dArr, double[] dArr2) {
+    void setDpDt(float f, float f2, float[] fArr, int[] iArr, double[] dArr, double[] dArr2) {
         float f3 = 0.0f;
         float f4 = 0.0f;
         float f5 = 0.0f;
@@ -604,8 +596,7 @@ public class MotionPaths implements Comparable<MotionPaths> {
         fArr[1] = (f9 * (1.0f - f2)) + (((f6 * 1.0f) + f9) * f2) + 0.0f;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void fillStandard(double[] dArr, int[] iArr) {
+    void fillStandard(double[] dArr, int[] iArr) {
         float[] fArr = {this.mPosition, this.mX, this.mY, this.mWidth, this.mHeight, this.mPathRotate};
         int i = 0;
         for (int i2 : iArr) {
@@ -616,13 +607,11 @@ public class MotionPaths implements Comparable<MotionPaths> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean hasCustomData(String str) {
+    boolean hasCustomData(String str) {
         return this.mCustomAttributes.containsKey(str);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getCustomDataCount(String str) {
+    int getCustomDataCount(String str) {
         CustomVariable customVariable = this.mCustomAttributes.get(str);
         if (customVariable == null) {
             return 0;
@@ -630,8 +619,7 @@ public class MotionPaths implements Comparable<MotionPaths> {
         return customVariable.numberOfInterpolatedValues();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int getCustomData(String str, double[] dArr, int i) {
+    int getCustomData(String str, double[] dArr, int i) {
         CustomVariable customVariable = this.mCustomAttributes.get(str);
         int i2 = 0;
         if (customVariable == null) {
@@ -652,15 +640,14 @@ public class MotionPaths implements Comparable<MotionPaths> {
         return numberOfInterpolatedValues;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setBounds(float f, float f2, float f3, float f4) {
+    void setBounds(float f, float f2, float f3, float f4) {
         this.mX = f;
         this.mY = f2;
         this.mWidth = f3;
         this.mHeight = f4;
     }
 
-    @Override // java.lang.Comparable
+    @Override
     public int compareTo(MotionPaths motionPaths) {
         return Float.compare(this.mPosition, motionPaths.mPosition);
     }

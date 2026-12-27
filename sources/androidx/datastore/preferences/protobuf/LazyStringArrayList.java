@@ -7,40 +7,39 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 import java.util.RandomAccess;
-/* loaded from: classes2.dex */
 public class LazyStringArrayList extends AbstractProtobufList<String> implements LazyStringList, RandomAccess {
     @Deprecated
     public static final LazyStringList EMPTY;
     private static final LazyStringArrayList EMPTY_LIST;
     private final List<Object> list;
 
-    @Override // androidx.datastore.preferences.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.Collection, java.util.List
-    public /* bridge */ /* synthetic */ boolean equals(Object o) {
+    @Override
+    public boolean equals(Object o) {
         return super.equals(o);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.Collection, java.util.List
-    public /* bridge */ /* synthetic */ int hashCode() {
+    @Override
+    public int hashCode() {
         return super.hashCode();
     }
 
-    @Override // androidx.datastore.preferences.protobuf.AbstractProtobufList, androidx.datastore.preferences.protobuf.Internal.ProtobufList
-    public /* bridge */ /* synthetic */ boolean isModifiable() {
+    @Override
+    public boolean isModifiable() {
         return super.isModifiable();
     }
 
-    @Override // androidx.datastore.preferences.protobuf.AbstractProtobufList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public /* bridge */ /* synthetic */ boolean remove(Object o) {
+    @Override
+    public boolean remove(Object o) {
         return super.remove(o);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.AbstractProtobufList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public /* bridge */ /* synthetic */ boolean removeAll(Collection c) {
+    @Override
+    public boolean removeAll(Collection c) {
         return super.removeAll(c);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.AbstractProtobufList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public /* bridge */ /* synthetic */ boolean retainAll(Collection c) {
+    @Override
+    public boolean retainAll(Collection c) {
         return super.retainAll(c);
     }
 
@@ -80,7 +79,7 @@ public class LazyStringArrayList extends AbstractProtobufList<String> implements
         this.list = list;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Internal.ProtobufList, androidx.datastore.preferences.protobuf.Internal.BooleanList
+    @Override
     public LazyStringArrayList mutableCopyWithCapacity(int capacity) {
         if (capacity < size()) {
             throw new IllegalArgumentException();
@@ -90,7 +89,7 @@ public class LazyStringArrayList extends AbstractProtobufList<String> implements
         return new LazyStringArrayList((ArrayList<Object>) arrayList);
     }
 
-    @Override // java.util.AbstractList, java.util.List
+    @Override
     public String get(int index) {
         Object obj = this.list.get(index);
         if (obj instanceof String) {
@@ -112,39 +111,37 @@ public class LazyStringArrayList extends AbstractProtobufList<String> implements
         return stringUtf82;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override
     public int size() {
         return this.list.size();
     }
 
-    @Override // androidx.datastore.preferences.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.List
+    @Override
     public String set(int index, String s) {
         ensureIsMutable();
         return asString(this.list.set(index, s));
     }
 
-    @Override // androidx.datastore.preferences.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.List
+    @Override
     public void add(int index, String element) {
         ensureIsMutable();
         this.list.add(index, element);
         this.modCount++;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void add(int index, ByteString element) {
         ensureIsMutable();
         this.list.add(index, element);
         this.modCount++;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void add(int index, byte[] element) {
         ensureIsMutable();
         this.list.add(index, element);
         this.modCount++;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override
     public boolean add(String element) {
         ensureIsMutable();
         this.list.add(element);
@@ -152,26 +149,26 @@ public class LazyStringArrayList extends AbstractProtobufList<String> implements
         return true;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.LazyStringList
+    @Override
     public void add(ByteString element) {
         ensureIsMutable();
         this.list.add(element);
         this.modCount++;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.LazyStringList
+    @Override
     public void add(byte[] element) {
         ensureIsMutable();
         this.list.add(element);
         this.modCount++;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.AbstractProtobufList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override
     public boolean addAll(Collection<? extends String> c) {
         return addAll(size(), c);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.List
+    @Override
     public boolean addAll(int index, Collection<? extends String> c) {
         ensureIsMutable();
         if (c instanceof LazyStringList) {
@@ -182,7 +179,7 @@ public class LazyStringArrayList extends AbstractProtobufList<String> implements
         return addAll;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.LazyStringList
+    @Override
     public boolean addAllByteString(Collection<? extends ByteString> values) {
         ensureIsMutable();
         boolean addAll = this.list.addAll(values);
@@ -190,7 +187,7 @@ public class LazyStringArrayList extends AbstractProtobufList<String> implements
         return addAll;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.LazyStringList
+    @Override
     public boolean addAllByteArray(Collection<byte[]> c) {
         ensureIsMutable();
         boolean addAll = this.list.addAll(c);
@@ -198,7 +195,7 @@ public class LazyStringArrayList extends AbstractProtobufList<String> implements
         return addAll;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.List
+    @Override
     public String remove(int index) {
         ensureIsMutable();
         Object remove = this.list.remove(index);
@@ -206,19 +203,19 @@ public class LazyStringArrayList extends AbstractProtobufList<String> implements
         return asString(remove);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override
     public void clear() {
         ensureIsMutable();
         this.list.clear();
         this.modCount++;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.LazyStringList
+    @Override
     public Object getRaw(int index) {
         return this.list.get(index);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.LazyStringList
+    @Override
     public ByteString getByteString(int index) {
         Object obj = this.list.get(index);
         ByteString asByteString = asByteString(obj);
@@ -228,8 +225,7 @@ public class LazyStringArrayList extends AbstractProtobufList<String> implements
         return asByteString;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // androidx.datastore.preferences.protobuf.LazyStringList
+    @Override
     public byte[] getByteArray(int index) {
         Object obj = this.list.get(index);
         byte[] asByteArray = asByteArray(obj);
@@ -239,23 +235,21 @@ public class LazyStringArrayList extends AbstractProtobufList<String> implements
         return asByteArray;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.LazyStringList
+    @Override
     public void set(int index, ByteString s) {
         setAndReturn(index, s);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public Object setAndReturn(int index, ByteString s) {
         ensureIsMutable();
         return this.list.set(index, s);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.LazyStringList
+    @Override
     public void set(int index, byte[] s) {
         setAndReturn(index, s);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public Object setAndReturn(int index, byte[] s) {
         ensureIsMutable();
         return this.list.set(index, s);
@@ -271,7 +265,6 @@ public class LazyStringArrayList extends AbstractProtobufList<String> implements
         return Internal.toStringUtf8((byte[]) o);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static ByteString asByteString(Object o) {
         if (o instanceof ByteString) {
             return (ByteString) o;
@@ -282,7 +275,6 @@ public class LazyStringArrayList extends AbstractProtobufList<String> implements
         return ByteString.copyFrom((byte[]) o);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static byte[] asByteArray(Object o) {
         if (o instanceof byte[]) {
             return (byte[]) o;
@@ -293,12 +285,12 @@ public class LazyStringArrayList extends AbstractProtobufList<String> implements
         return ((ByteString) o).toByteArray();
     }
 
-    @Override // androidx.datastore.preferences.protobuf.LazyStringList
+    @Override
     public List<?> getUnderlyingElements() {
         return Collections.unmodifiableList(this.list);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.LazyStringList
+    @Override
     public void mergeFrom(LazyStringList other) {
         ensureIsMutable();
         for (Object obj : other.getUnderlyingElements()) {
@@ -311,7 +303,6 @@ public class LazyStringArrayList extends AbstractProtobufList<String> implements
         }
     }
 
-    /* loaded from: classes2.dex */
     private static class ByteArrayListView extends AbstractList<byte[]> implements RandomAccess {
         private final LazyStringArrayList list;
 
@@ -319,30 +310,30 @@ public class LazyStringArrayList extends AbstractProtobufList<String> implements
             this.list = list;
         }
 
-        @Override // java.util.AbstractList, java.util.List
+        @Override
         public byte[] get(int index) {
             return this.list.getByteArray(index);
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+        @Override
         public int size() {
             return this.list.size();
         }
 
-        @Override // java.util.AbstractList, java.util.List
+        @Override
         public byte[] set(int index, byte[] s) {
             Object andReturn = this.list.setAndReturn(index, s);
             this.modCount++;
             return LazyStringArrayList.asByteArray(andReturn);
         }
 
-        @Override // java.util.AbstractList, java.util.List
+        @Override
         public void add(int index, byte[] s) {
             this.list.add(index, s);
             this.modCount++;
         }
 
-        @Override // java.util.AbstractList, java.util.List
+        @Override
         public byte[] remove(int index) {
             String remove = this.list.remove(index);
             this.modCount++;
@@ -350,12 +341,11 @@ public class LazyStringArrayList extends AbstractProtobufList<String> implements
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.LazyStringList
+    @Override
     public List<byte[]> asByteArrayList() {
         return new ByteArrayListView(this);
     }
 
-    /* loaded from: classes2.dex */
     private static class ByteStringListView extends AbstractList<ByteString> implements RandomAccess {
         private final LazyStringArrayList list;
 
@@ -363,30 +353,30 @@ public class LazyStringArrayList extends AbstractProtobufList<String> implements
             this.list = list;
         }
 
-        @Override // java.util.AbstractList, java.util.List
+        @Override
         public ByteString get(int index) {
             return this.list.getByteString(index);
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+        @Override
         public int size() {
             return this.list.size();
         }
 
-        @Override // java.util.AbstractList, java.util.List
+        @Override
         public ByteString set(int index, ByteString s) {
             Object andReturn = this.list.setAndReturn(index, s);
             this.modCount++;
             return LazyStringArrayList.asByteString(andReturn);
         }
 
-        @Override // java.util.AbstractList, java.util.List
+        @Override
         public void add(int index, ByteString s) {
             this.list.add(index, s);
             this.modCount++;
         }
 
-        @Override // java.util.AbstractList, java.util.List
+        @Override
         public ByteString remove(int index) {
             String remove = this.list.remove(index);
             this.modCount++;
@@ -394,12 +384,12 @@ public class LazyStringArrayList extends AbstractProtobufList<String> implements
         }
     }
 
-    @Override // androidx.datastore.preferences.protobuf.ProtocolStringList
+    @Override
     public List<ByteString> asByteStringList() {
         return new ByteStringListView(this);
     }
 
-    @Override // androidx.datastore.preferences.protobuf.LazyStringList
+    @Override
     public LazyStringList getUnmodifiableView() {
         return isModifiable() ? new UnmodifiableLazyStringList(this) : this;
     }

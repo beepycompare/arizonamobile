@@ -8,7 +8,6 @@ import java.util.NoSuchElementException;
 import java.util.Objects;
 import java.util.SortedSet;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public abstract class ContiguousSet<C extends Comparable> extends ImmutableSortedSet<C> {
     final DiscreteDomain<C> domain;
 
@@ -24,82 +23,68 @@ public abstract class ContiguousSet<C extends Comparable> extends ImmutableSorte
 
     abstract ContiguousSet<C> tailSetImpl(C fromElement, boolean inclusive);
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.collect.ImmutableSortedSet, java.util.NavigableSet, java.util.SortedSet
-    public /* bridge */ /* synthetic */ ImmutableSortedSet headSet(Object toElement) {
+    @Override
+    public ImmutableSortedSet headSet(Object toElement) {
         return headSet((ContiguousSet<C>) ((Comparable) toElement));
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.collect.ImmutableSortedSet, java.util.NavigableSet
-    public /* bridge */ /* synthetic */ ImmutableSortedSet headSet(Object toElement, boolean inclusive) {
+    @Override
+    public ImmutableSortedSet headSet(Object toElement, boolean inclusive) {
         return headSet((ContiguousSet<C>) ((Comparable) toElement), inclusive);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.collect.ImmutableSortedSet, java.util.NavigableSet
-    public /* bridge */ /* synthetic */ NavigableSet headSet(Object toElement, boolean inclusive) {
+    @Override
+    public NavigableSet headSet(Object toElement, boolean inclusive) {
         return headSet((ContiguousSet<C>) ((Comparable) toElement), inclusive);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.collect.ImmutableSortedSet, java.util.NavigableSet, java.util.SortedSet
-    public /* bridge */ /* synthetic */ SortedSet headSet(Object toElement) {
+    @Override
+    public SortedSet headSet(Object toElement) {
         return headSet((ContiguousSet<C>) ((Comparable) toElement));
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.collect.ImmutableSortedSet
-    public /* bridge */ /* synthetic */ ImmutableSortedSet headSetImpl(Object toElement, boolean inclusive) {
+    @Override
+    ImmutableSortedSet headSetImpl(Object toElement, boolean inclusive) {
         return headSetImpl((ContiguousSet<C>) ((Comparable) toElement), inclusive);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.collect.ImmutableSortedSet, java.util.NavigableSet
-    public /* bridge */ /* synthetic */ ImmutableSortedSet subSet(Object fromElement, boolean fromInclusive, Object toElement, boolean toInclusive) {
+    @Override
+    public ImmutableSortedSet subSet(Object fromElement, boolean fromInclusive, Object toElement, boolean toInclusive) {
         return subSet((boolean) ((Comparable) fromElement), fromInclusive, (boolean) ((Comparable) toElement), toInclusive);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.collect.ImmutableSortedSet, java.util.NavigableSet
-    public /* bridge */ /* synthetic */ NavigableSet subSet(Object fromElement, boolean fromInclusive, Object toElement, boolean toInclusive) {
+    @Override
+    public NavigableSet subSet(Object fromElement, boolean fromInclusive, Object toElement, boolean toInclusive) {
         return subSet((boolean) ((Comparable) fromElement), fromInclusive, (boolean) ((Comparable) toElement), toInclusive);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.collect.ImmutableSortedSet
-    /* bridge */ /* synthetic */ ImmutableSortedSet subSetImpl(Object fromElement, boolean fromInclusive, Object toElement, boolean toInclusive) {
+    @Override
+    ImmutableSortedSet subSetImpl(Object fromElement, boolean fromInclusive, Object toElement, boolean toInclusive) {
         return subSetImpl((boolean) ((Comparable) fromElement), fromInclusive, (boolean) ((Comparable) toElement), toInclusive);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.collect.ImmutableSortedSet, java.util.NavigableSet, java.util.SortedSet
-    public /* bridge */ /* synthetic */ ImmutableSortedSet tailSet(Object fromElement) {
+    @Override
+    public ImmutableSortedSet tailSet(Object fromElement) {
         return tailSet((ContiguousSet<C>) ((Comparable) fromElement));
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.collect.ImmutableSortedSet, java.util.NavigableSet
-    public /* bridge */ /* synthetic */ ImmutableSortedSet tailSet(Object fromElement, boolean inclusive) {
+    @Override
+    public ImmutableSortedSet tailSet(Object fromElement, boolean inclusive) {
         return tailSet((ContiguousSet<C>) ((Comparable) fromElement), inclusive);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.collect.ImmutableSortedSet, java.util.NavigableSet
-    public /* bridge */ /* synthetic */ NavigableSet tailSet(Object fromElement, boolean inclusive) {
+    @Override
+    public NavigableSet tailSet(Object fromElement, boolean inclusive) {
         return tailSet((ContiguousSet<C>) ((Comparable) fromElement), inclusive);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.collect.ImmutableSortedSet, java.util.NavigableSet, java.util.SortedSet
-    public /* bridge */ /* synthetic */ SortedSet tailSet(Object fromElement) {
+    @Override
+    public SortedSet tailSet(Object fromElement) {
         return tailSet((ContiguousSet<C>) ((Comparable) fromElement));
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.google.common.collect.ImmutableSortedSet
-    /* bridge */ /* synthetic */ ImmutableSortedSet tailSetImpl(Object fromElement, boolean inclusive) {
+    @Override
+    ImmutableSortedSet tailSetImpl(Object fromElement, boolean inclusive) {
         return tailSetImpl((ContiguousSet<C>) ((Comparable) fromElement), inclusive);
     }
 
@@ -136,23 +121,20 @@ public abstract class ContiguousSet<C extends Comparable> extends ImmutableSorte
         return create(Range.closedOpen(Long.valueOf(lower), Long.valueOf(upper)), DiscreteDomain.longs());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public ContiguousSet(DiscreteDomain<C> domain) {
+    ContiguousSet(DiscreteDomain<C> domain) {
         super(Ordering.natural());
         this.domain = domain;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public ContiguousSet<C> headSet(C toElement) {
         return headSetImpl((ContiguousSet<C>) ((Comparable) Preconditions.checkNotNull(toElement)), false);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public ContiguousSet<C> headSet(C toElement, boolean inclusive) {
         return headSetImpl((ContiguousSet<C>) ((Comparable) Preconditions.checkNotNull(toElement)), inclusive);
     }
 
-    @Override // com.google.common.collect.ImmutableSortedSet, java.util.NavigableSet, java.util.SortedSet
+    @Override
     public ContiguousSet<C> subSet(C fromElement, C toElement) {
         Preconditions.checkNotNull(fromElement);
         Preconditions.checkNotNull(toElement);
@@ -167,22 +149,20 @@ public abstract class ContiguousSet<C extends Comparable> extends ImmutableSorte
         return subSetImpl((boolean) fromElement, fromInclusive, (boolean) toElement, toInclusive);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public ContiguousSet<C> tailSet(C fromElement) {
         return tailSetImpl((ContiguousSet<C>) ((Comparable) Preconditions.checkNotNull(fromElement)), true);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public ContiguousSet<C> tailSet(C fromElement, boolean inclusive) {
         return tailSetImpl((ContiguousSet<C>) ((Comparable) Preconditions.checkNotNull(fromElement)), inclusive);
     }
 
-    @Override // com.google.common.collect.ImmutableSortedSet
+    @Override
     ImmutableSortedSet<C> createDescendingSet() {
         return new DescendingImmutableSortedSet(this);
     }
 
-    @Override // java.util.AbstractCollection
+    @Override
     public String toString() {
         return range().toString();
     }
@@ -192,9 +172,8 @@ public abstract class ContiguousSet<C extends Comparable> extends ImmutableSorte
         throw new UnsupportedOperationException();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.common.collect.ImmutableSortedSet, com.google.common.collect.ImmutableSet, com.google.common.collect.ImmutableCollection
-    public Object writeReplace() {
+    @Override
+    Object writeReplace() {
         return super.writeReplace();
     }
 }

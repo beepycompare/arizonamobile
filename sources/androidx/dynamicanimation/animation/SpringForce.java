@@ -2,7 +2,6 @@ package androidx.dynamicanimation.animation;
 
 import androidx.dynamicanimation.animation.DynamicAnimation;
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
-/* loaded from: classes2.dex */
 public final class SpringForce implements Force {
     public static final float DAMPING_RATIO_HIGH_BOUNCY = 0.2f;
     public static final float DAMPING_RATIO_LOW_BOUNCY = 0.75f;
@@ -78,14 +77,14 @@ public final class SpringForce implements Force {
         return (float) this.mFinalPosition;
     }
 
-    @Override // androidx.dynamicanimation.animation.Force
+    @Override
     public float getAcceleration(float f, float f2) {
         float finalPosition = f - getFinalPosition();
         double d = this.mNaturalFreq;
         return (float) (((-(d * d)) * finalPosition) - (((d * 2.0d) * this.mDampingRatio) * f2));
     }
 
-    @Override // androidx.dynamicanimation.animation.Force
+    @Override
     public boolean isAtEquilibrium(float f, float f2) {
         return ((double) Math.abs(f2)) < this.mVelocityThreshold && ((double) Math.abs(f - getFinalPosition())) < this.mValueThreshold;
     }
@@ -110,8 +109,7 @@ public final class SpringForce implements Force {
         this.mInitialized = true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public DynamicAnimation.MassState updateValues(double d, double d2, long j) {
+    DynamicAnimation.MassState updateValues(double d, double d2, long j) {
         double pow;
         double cos;
         init();
@@ -154,8 +152,7 @@ public final class SpringForce implements Force {
         return this.mMassState;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void setValueThreshold(double d) {
+    void setValueThreshold(double d) {
         double abs = Math.abs(d);
         this.mValueThreshold = abs;
         this.mVelocityThreshold = abs * VELOCITY_THRESHOLD_MULTIPLIER;

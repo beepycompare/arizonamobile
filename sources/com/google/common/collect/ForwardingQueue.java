@@ -4,35 +4,36 @@ import java.util.NoSuchElementException;
 import java.util.Queue;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public abstract class ForwardingQueue<E> extends ForwardingCollection<E> implements Queue<E> {
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.common.collect.ForwardingCollection, com.google.common.collect.ForwardingObject
+    @Override
     public abstract Queue<E> delegate();
+
+    protected ForwardingQueue() {
+    }
 
     public boolean offer(@ParametricNullness E o) {
         return delegate().offer(o);
     }
 
-    @Override // java.util.Queue
+    @Override
     @CheckForNull
     public E poll() {
         return delegate().poll();
     }
 
-    @Override // java.util.Queue
+    @Override
     @ParametricNullness
     public E remove() {
         return delegate().remove();
     }
 
-    @Override // java.util.Queue
+    @Override
     @CheckForNull
     public E peek() {
         return delegate().peek();
     }
 
-    @Override // java.util.Queue
+    @Override
     @ParametricNullness
     public E element() {
         return delegate().element();

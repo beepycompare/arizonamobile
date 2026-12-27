@@ -4,12 +4,11 @@ import androidx.media3.common.audio.AudioProcessor;
 import androidx.media3.common.audio.BaseAudioProcessor;
 import androidx.media3.common.util.Util;
 import java.nio.ByteBuffer;
-/* loaded from: classes3.dex */
 public final class ToFloatPcmAudioProcessor extends BaseAudioProcessor {
     private static final int FLOAT_NAN_AS_INT = Float.floatToIntBits(Float.NaN);
     private static final double PCM_32_BIT_INT_TO_PCM_32_BIT_FLOAT_FACTOR = 4.656612875245797E-10d;
 
-    @Override // androidx.media3.common.audio.BaseAudioProcessor
+    @Override
     public AudioProcessor.AudioFormat onConfigure(AudioProcessor.AudioFormat audioFormat) throws AudioProcessor.UnhandledAudioFormatException {
         int i = audioFormat.encoding;
         if (Util.isEncodingHighResolutionPcm(i) || i == 2) {
@@ -21,7 +20,7 @@ public final class ToFloatPcmAudioProcessor extends BaseAudioProcessor {
         throw new AudioProcessor.UnhandledAudioFormatException(audioFormat);
     }
 
-    @Override // androidx.media3.common.audio.AudioProcessor
+    @Override
     public void queueInput(ByteBuffer byteBuffer) {
         ByteBuffer replaceOutputBuffer;
         int position = byteBuffer.position();

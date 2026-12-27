@@ -8,7 +8,6 @@ import io.reactivex.internal.subscriptions.SubscriptionHelper;
 import java.util.NoSuchElementException;
 import org.reactivestreams.Publisher;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableLastSingle<T> extends Single<T> {
     final T defaultItem;
     final Publisher<T> source;
@@ -18,12 +17,11 @@ public final class FlowableLastSingle<T> extends Single<T> {
         this.defaultItem = t;
     }
 
-    @Override // io.reactivex.Single
+    @Override
     protected void subscribeActual(SingleObserver<? super T> singleObserver) {
         this.source.subscribe(new LastSubscriber(singleObserver, this.defaultItem));
     }
 
-    /* loaded from: classes5.dex */
     static final class LastSubscriber<T> implements FlowableSubscriber<T>, Disposable {
         final T defaultItem;
         final SingleObserver<? super T> downstream;
@@ -35,18 +33,18 @@ public final class FlowableLastSingle<T> extends Single<T> {
             this.defaultItem = t;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             this.upstream.cancel();
             this.upstream = SubscriptionHelper.CANCELLED;
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return this.upstream == SubscriptionHelper.CANCELLED;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
@@ -55,19 +53,19 @@ public final class FlowableLastSingle<T> extends Single<T> {
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             this.item = t;
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             this.upstream = SubscriptionHelper.CANCELLED;
             this.item = null;
             this.downstream.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             this.upstream = SubscriptionHelper.CANCELLED;
             T t = this.item;

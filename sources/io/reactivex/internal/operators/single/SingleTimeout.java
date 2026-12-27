@@ -11,7 +11,6 @@ import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class SingleTimeout<T> extends Single<T> {
     final SingleSource<? extends T> other;
     final Scheduler scheduler;
@@ -27,7 +26,7 @@ public final class SingleTimeout<T> extends Single<T> {
         this.other = singleSource2;
     }
 
-    @Override // io.reactivex.Single
+    @Override
     protected void subscribeActual(SingleObserver<? super T> singleObserver) {
         TimeoutMainObserver timeoutMainObserver = new TimeoutMainObserver(singleObserver, this.other, this.timeout, this.unit);
         singleObserver.onSubscribe(timeoutMainObserver);
@@ -35,7 +34,6 @@ public final class SingleTimeout<T> extends Single<T> {
         this.source.subscribe(timeoutMainObserver);
     }
 
-    /* loaded from: classes5.dex */
     static final class TimeoutMainObserver<T> extends AtomicReference<Disposable> implements SingleObserver<T>, Runnable, Disposable {
         private static final long serialVersionUID = 37497744973048446L;
         final SingleObserver<? super T> downstream;
@@ -45,7 +43,6 @@ public final class SingleTimeout<T> extends Single<T> {
         final long timeout;
         final TimeUnit unit;
 
-        /* loaded from: classes5.dex */
         static final class TimeoutFallbackObserver<T> extends AtomicReference<Disposable> implements SingleObserver<T> {
             private static final long serialVersionUID = 2071387740092105509L;
             final SingleObserver<? super T> downstream;
@@ -54,17 +51,17 @@ public final class SingleTimeout<T> extends Single<T> {
                 this.downstream = singleObserver;
             }
 
-            @Override // io.reactivex.SingleObserver
+            @Override
             public void onSubscribe(Disposable disposable) {
                 DisposableHelper.setOnce(this, disposable);
             }
 
-            @Override // io.reactivex.SingleObserver
+            @Override
             public void onSuccess(T t) {
                 this.downstream.onSuccess(t);
             }
 
-            @Override // io.reactivex.SingleObserver
+            @Override
             public void onError(Throwable th) {
                 this.downstream.onError(th);
             }
@@ -82,7 +79,7 @@ public final class SingleTimeout<T> extends Single<T> {
             }
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             Disposable disposable = get();
             if (disposable == DisposableHelper.DISPOSED || !compareAndSet(disposable, DisposableHelper.DISPOSED)) {
@@ -100,12 +97,12 @@ public final class SingleTimeout<T> extends Single<T> {
             singleSource.subscribe(this.fallback);
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onSubscribe(Disposable disposable) {
             DisposableHelper.setOnce(this, disposable);
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onSuccess(T t) {
             Disposable disposable = get();
             if (disposable == DisposableHelper.DISPOSED || !compareAndSet(disposable, DisposableHelper.DISPOSED)) {
@@ -115,7 +112,7 @@ public final class SingleTimeout<T> extends Single<T> {
             this.downstream.onSuccess(t);
         }
 
-        @Override // io.reactivex.SingleObserver
+        @Override
         public void onError(Throwable th) {
             Disposable disposable = get();
             if (disposable != DisposableHelper.DISPOSED && compareAndSet(disposable, DisposableHelper.DISPOSED)) {
@@ -126,7 +123,7 @@ public final class SingleTimeout<T> extends Single<T> {
             RxJavaPlugins.onError(th);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             DisposableHelper.dispose(this);
             DisposableHelper.dispose(this.task);
@@ -136,7 +133,7 @@ public final class SingleTimeout<T> extends Single<T> {
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return DisposableHelper.isDisposed(get());
         }

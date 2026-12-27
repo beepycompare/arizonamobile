@@ -6,10 +6,8 @@ import com.google.common.collect.ImmutableSet;
 import java.util.ArrayDeque;
 import java.util.WeakHashMap;
 import java.util.concurrent.atomic.AtomicReference;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzvy {
-    public static final /* synthetic */ int zzb = 0;
+    public static final int zzb = 0;
     private static final ImmutableSet zzc = ImmutableSet.of("androidx.fragment.app.FragmentViewLifecycleOwner.handleLifecycleEvent", "com.google.android.libraries.logging.logger.transmitters.clearcut", "com.google.android.libraries.performance.primes.transmitter.clearcut", "com.google.android.libraries.performance.primes.metrics.crash.CrashMetricServiceImpl", "com.google.android.libraries.performance.primes.metrics.crash.applicationexit.ApplicationExitMetricServiceImpl");
     private static final AtomicReference zzd = new AtomicReference(ImmutableSet.of());
     static final zzrg zza = new zzrg("tiktok_systrace");
@@ -21,13 +19,11 @@ public final class zzvy {
         new ArrayDeque();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static ImmutableSet zza() {
+    static ImmutableSet zza() {
         return (ImmutableSet) zzd.get();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static zzws zzb(boolean z) {
+    static zzws zzb(boolean z) {
         zzwq zzd2 = zzd();
         zzws zzwsVar = zzd2.zzb;
         return (zzwsVar == null || zzwsVar == zzwg.zza) ? zzwd.zzi(zzd2) : zzwsVar;

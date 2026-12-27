@@ -20,16 +20,14 @@ import kotlin.enums.EnumEntriesKt;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.StringsKt;
-/* compiled from: SupportSQLiteStatement.android.kt */
 @Metadata(d1 = {"\u0000:\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0007\n\u0002\u0010\u000b\n\u0002\b\u0004\n\u0002\u0010\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b0\u0018\u0000 \u00132\u00020\u0001:\u0005\u0013\u0014\u0015\u0016\u0017B\u0019\b\u0004\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\b\u0010\u0011\u001a\u00020\u0012H\u0004R\u0014\u0010\u0002\u001a\u00020\u0003X\u0084\u0004¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u0014\u0010\u0004\u001a\u00020\u0005X\u0084\u0004¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u001a\u0010\f\u001a\u00020\rX\u0084\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\f\u0010\u000e\"\u0004\b\u000f\u0010\u0010\u0082\u0001\u0004\u0018\u0019\u001a\u001b¨\u0006\u001c"}, d2 = {"Landroidx/sqlite/driver/SupportSQLiteStatement;", "Landroidx/sqlite/SQLiteStatement;", "db", "Landroidx/sqlite/db/SupportSQLiteDatabase;", "sql", "", "<init>", "(Landroidx/sqlite/db/SupportSQLiteDatabase;Ljava/lang/String;)V", "getDb", "()Landroidx/sqlite/db/SupportSQLiteDatabase;", "getSql", "()Ljava/lang/String;", "isClosed", "", "()Z", "setClosed", "(Z)V", "throwIfClosed", "", "Companion", "TransactionSQLiteStatement", "JournalModeSetStatement", "RowSQLiteStatement", "OtherSQLiteStatement", "Landroidx/sqlite/driver/SupportSQLiteStatement$JournalModeSetStatement;", "Landroidx/sqlite/driver/SupportSQLiteStatement$OtherSQLiteStatement;", "Landroidx/sqlite/driver/SupportSQLiteStatement$RowSQLiteStatement;", "Landroidx/sqlite/driver/SupportSQLiteStatement$TransactionSQLiteStatement;", "sqlite-framework"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public abstract class SupportSQLiteStatement implements SQLiteStatement {
     public static final Companion Companion = new Companion(null);
     private final SupportSQLiteDatabase db;
     private boolean isClosed;
     private final String sql;
 
-    public /* synthetic */ SupportSQLiteStatement(SupportSQLiteDatabase supportSQLiteDatabase, String str, DefaultConstructorMarker defaultConstructorMarker) {
+    public SupportSQLiteStatement(SupportSQLiteDatabase supportSQLiteDatabase, String str, DefaultConstructorMarker defaultConstructorMarker) {
         this(supportSQLiteDatabase, str);
     }
 
@@ -42,8 +40,7 @@ public abstract class SupportSQLiteStatement implements SQLiteStatement {
         return this.db;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public final String getSql() {
+    protected final String getSql() {
         return this.sql;
     }
 
@@ -62,11 +59,9 @@ public abstract class SupportSQLiteStatement implements SQLiteStatement {
         }
     }
 
-    /* compiled from: SupportSQLiteStatement.android.kt */
     @Metadata(d1 = {"\u0000<\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0004\b\u0086\u0003\u0018\u00002\u00020\u0001:\u0002\u0016\u0017B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0016\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\tJ\u001a\u0010\n\u001a\u0004\u0018\u00010\u000b2\u0006\u0010\f\u001a\u00020\t2\u0006\u0010\b\u001a\u00020\tH\u0002J\u001a\u0010\r\u001a\u0004\u0018\u00010\u000e2\u0006\u0010\f\u001a\u00020\t2\u0006\u0010\b\u001a\u00020\tH\u0002J\u0010\u0010\u000f\u001a\u00020\u00102\u0006\u0010\f\u001a\u00020\tH\u0002J\u0017\u0010\u0011\u001a\u0004\u0018\u00010\t2\u0006\u0010\b\u001a\u00020\tH\u0001¢\u0006\u0002\b\u0012J\u0010\u0010\u0013\u001a\u00020\u00142\u0006\u0010\u0015\u001a\u00020\tH\u0002¨\u0006\u0018"}, d2 = {"Landroidx/sqlite/driver/SupportSQLiteStatement$Companion;", "", "<init>", "()V", "create", "Landroidx/sqlite/driver/SupportSQLiteStatement;", "db", "Landroidx/sqlite/db/SupportSQLiteDatabase;", "sql", "", "getTransactionOperation", "Landroidx/sqlite/driver/SupportSQLiteStatement$Companion$TransactionOperation;", "prefix", "getSpecialOperation", "Landroidx/sqlite/driver/SupportSQLiteStatement$Companion$SpecialOperation;", "isRowStatement", "", "getStatementPrefix", "getStatementPrefix$sqlite_framework", "getStatementPrefixIndex", "", CmcdData.STREAMING_FORMAT_SS, "TransactionOperation", "SpecialOperation", "sqlite-framework"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes3.dex */
     public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
@@ -95,44 +90,81 @@ public abstract class SupportSQLiteStatement implements SQLiteStatement {
             return new OtherSQLiteStatement(db, sql);
         }
 
-        /* JADX WARN: Code restructure failed: missing block: B:14:0x002a, code lost:
-            if (r4.equals("END") == false) goto L29;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:17:0x0033, code lost:
-            if (r4.equals("COM") == false) goto L29;
-         */
-        /* JADX WARN: Code restructure failed: missing block: B:20:0x0038, code lost:
-            return androidx.sqlite.driver.SupportSQLiteStatement.Companion.TransactionOperation.END;
-         */
         /*
             Code decompiled incorrectly, please refer to instructions dump.
+            To view partially-correct add '--show-bad-code' argument
         */
-        private final TransactionOperation getTransactionOperation(String str, String str2) {
-            switch (str.hashCode()) {
-                case 65636:
-                    if (str.equals("BEG")) {
-                        String str3 = str2;
-                        if (StringsKt.contains$default((CharSequence) str3, (CharSequence) "EXCLUSIVE", false, 2, (Object) null)) {
-                            return TransactionOperation.BEGIN_EXCLUSIVE;
-                        }
-                        if (StringsKt.contains$default((CharSequence) str3, (CharSequence) "IMMEDIATE", false, 2, (Object) null)) {
-                            return TransactionOperation.BEGIN_IMMEDIATE;
-                        }
-                        return TransactionOperation.BEGIN_DEFERRED;
-                    }
-                    return null;
-                case 66913:
-                    break;
-                case 68795:
-                    break;
-                case 81327:
-                    if (str.equals("ROL") && !StringsKt.contains$default((CharSequence) str2, (CharSequence) " TO ", false, 2, (Object) null)) {
-                        return TransactionOperation.ROLLBACK;
-                    }
-                    return null;
-                default:
-                    return null;
-            }
+        private final androidx.sqlite.driver.SupportSQLiteStatement.Companion.TransactionOperation getTransactionOperation(java.lang.String r4, java.lang.String r5) {
+            /*
+                r3 = this;
+                int r3 = r4.hashCode()
+                r0 = 2
+                r1 = 0
+                r2 = 0
+                switch(r3) {
+                    case 65636: goto L39;
+                    case 66913: goto L2d;
+                    case 68795: goto L24;
+                    case 81327: goto Lb;
+                    default: goto La;
+                }
+            La:
+                goto L61
+            Lb:
+                java.lang.String r3 = "ROL"
+                boolean r3 = r4.equals(r3)
+                if (r3 != 0) goto L14
+                goto L61
+            L14:
+                java.lang.CharSequence r5 = (java.lang.CharSequence) r5
+                java.lang.String r3 = " TO "
+                java.lang.CharSequence r3 = (java.lang.CharSequence) r3
+                boolean r3 = kotlin.text.StringsKt.contains$default(r5, r3, r1, r0, r2)
+                if (r3 == 0) goto L21
+                return r2
+            L21:
+                androidx.sqlite.driver.SupportSQLiteStatement$Companion$TransactionOperation r3 = androidx.sqlite.driver.SupportSQLiteStatement.Companion.TransactionOperation.ROLLBACK
+                return r3
+            L24:
+                java.lang.String r3 = "END"
+                boolean r3 = r4.equals(r3)
+                if (r3 != 0) goto L36
+                goto L61
+            L2d:
+                java.lang.String r3 = "COM"
+                boolean r3 = r4.equals(r3)
+                if (r3 != 0) goto L36
+                goto L61
+            L36:
+                androidx.sqlite.driver.SupportSQLiteStatement$Companion$TransactionOperation r3 = androidx.sqlite.driver.SupportSQLiteStatement.Companion.TransactionOperation.END
+                return r3
+            L39:
+                java.lang.String r3 = "BEG"
+                boolean r3 = r4.equals(r3)
+                if (r3 != 0) goto L42
+                goto L61
+            L42:
+                java.lang.CharSequence r5 = (java.lang.CharSequence) r5
+                java.lang.String r3 = "EXCLUSIVE"
+                java.lang.CharSequence r3 = (java.lang.CharSequence) r3
+                boolean r3 = kotlin.text.StringsKt.contains$default(r5, r3, r1, r0, r2)
+                if (r3 == 0) goto L51
+                androidx.sqlite.driver.SupportSQLiteStatement$Companion$TransactionOperation r3 = androidx.sqlite.driver.SupportSQLiteStatement.Companion.TransactionOperation.BEGIN_EXCLUSIVE
+                return r3
+            L51:
+                java.lang.String r3 = "IMMEDIATE"
+                java.lang.CharSequence r3 = (java.lang.CharSequence) r3
+                boolean r3 = kotlin.text.StringsKt.contains$default(r5, r3, r1, r0, r2)
+                if (r3 == 0) goto L5e
+                androidx.sqlite.driver.SupportSQLiteStatement$Companion$TransactionOperation r3 = androidx.sqlite.driver.SupportSQLiteStatement.Companion.TransactionOperation.BEGIN_IMMEDIATE
+                return r3
+            L5e:
+                androidx.sqlite.driver.SupportSQLiteStatement$Companion$TransactionOperation r3 = androidx.sqlite.driver.SupportSQLiteStatement.Companion.TransactionOperation.BEGIN_DEFERRED
+                return r3
+            L61:
+                return r2
+            */
+            throw new UnsupportedOperationException("Method not decompiled: androidx.sqlite.driver.SupportSQLiteStatement.Companion.getTransactionOperation(java.lang.String, java.lang.String):androidx.sqlite.driver.SupportSQLiteStatement$Companion$TransactionOperation");
         }
 
         private final SpecialOperation getSpecialOperation(String str, String str2) {
@@ -201,22 +233,17 @@ public abstract class SupportSQLiteStatement implements SQLiteStatement {
             return -1;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
-        /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-        /* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-        /* compiled from: SupportSQLiteStatement.android.kt */
         @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\b\b\b\u0082\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003j\u0002\b\u0004j\u0002\b\u0005j\u0002\b\u0006j\u0002\b\u0007j\u0002\b\b¨\u0006\t"}, d2 = {"Landroidx/sqlite/driver/SupportSQLiteStatement$Companion$TransactionOperation;", "", "<init>", "(Ljava/lang/String;I)V", "END", "ROLLBACK", "BEGIN_EXCLUSIVE", "BEGIN_IMMEDIATE", "BEGIN_DEFERRED", "sqlite-framework"}, k = 1, mv = {2, 1, 0}, xi = 48)
-        /* loaded from: classes3.dex */
-        public static final class TransactionOperation {
-            private static final /* synthetic */ EnumEntries $ENTRIES;
-            private static final /* synthetic */ TransactionOperation[] $VALUES;
+        private static final class TransactionOperation {
+            private static final EnumEntries $ENTRIES;
+            private static final TransactionOperation[] $VALUES;
             public static final TransactionOperation END = new TransactionOperation("END", 0);
             public static final TransactionOperation ROLLBACK = new TransactionOperation("ROLLBACK", 1);
             public static final TransactionOperation BEGIN_EXCLUSIVE = new TransactionOperation("BEGIN_EXCLUSIVE", 2);
             public static final TransactionOperation BEGIN_IMMEDIATE = new TransactionOperation("BEGIN_IMMEDIATE", 3);
             public static final TransactionOperation BEGIN_DEFERRED = new TransactionOperation("BEGIN_DEFERRED", 4);
 
-            private static final /* synthetic */ TransactionOperation[] $values() {
+            private static final TransactionOperation[] $values() {
                 return new TransactionOperation[]{END, ROLLBACK, BEGIN_EXCLUSIVE, BEGIN_IMMEDIATE, BEGIN_DEFERRED};
             }
 
@@ -242,18 +269,13 @@ public abstract class SupportSQLiteStatement implements SQLiteStatement {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
-        /* compiled from: SupportSQLiteStatement.android.kt */
         @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\b2\u0018\u00002\u00020\u0001:\u0001\u0004B\t\b\u0004¢\u0006\u0004\b\u0002\u0010\u0003\u0082\u0001\u0001\u0005¨\u0006\u0006"}, d2 = {"Landroidx/sqlite/driver/SupportSQLiteStatement$Companion$SpecialOperation;", "", "<init>", "()V", "JournalModeOperation", "Landroidx/sqlite/driver/SupportSQLiteStatement$Companion$SpecialOperation$JournalModeOperation;", "sqlite-framework"}, k = 1, mv = {2, 1, 0}, xi = 48)
-        /* loaded from: classes3.dex */
-        public static abstract class SpecialOperation {
-            public /* synthetic */ SpecialOperation(DefaultConstructorMarker defaultConstructorMarker) {
+        private static abstract class SpecialOperation {
+            public SpecialOperation(DefaultConstructorMarker defaultConstructorMarker) {
                 this();
             }
 
-            /* compiled from: SupportSQLiteStatement.android.kt */
             @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\bÆ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003¨\u0006\u0004"}, d2 = {"Landroidx/sqlite/driver/SupportSQLiteStatement$Companion$SpecialOperation$JournalModeOperation;", "Landroidx/sqlite/driver/SupportSQLiteStatement$Companion$SpecialOperation;", "<init>", "()V", "sqlite-framework"}, k = 1, mv = {2, 1, 0}, xi = 48)
-            /* loaded from: classes3.dex */
             public static final class JournalModeOperation extends SpecialOperation {
                 public static final JournalModeOperation INSTANCE = new JournalModeOperation();
 
@@ -267,18 +289,13 @@ public abstract class SupportSQLiteStatement implements SQLiteStatement {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: SupportSQLiteStatement.android.kt */
     @Metadata(d1 = {"\u0000F\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u0012\n\u0000\n\u0002\u0010\u0006\n\u0000\n\u0002\u0010\t\n\u0002\b\u0007\n\u0002\u0010\u000b\n\u0002\b\b\b\u0002\u0018\u00002\u00020\u0001B\u001f\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007¢\u0006\u0004\b\b\u0010\tJ\u0018\u0010\f\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\u0011H\u0016J\u0018\u0010\u0012\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\u0013H\u0016J\u0018\u0010\u0014\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\u0015H\u0016J\u0018\u0010\u0016\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\u0005H\u0016J\u0010\u0010\u0017\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u000fH\u0016J\u0010\u0010\u0018\u001a\u00020\u00112\u0006\u0010\u000e\u001a\u00020\u000fH\u0016J\u0010\u0010\u0019\u001a\u00020\u00132\u0006\u0010\u000e\u001a\u00020\u000fH\u0016J\u0010\u0010\u001a\u001a\u00020\u00152\u0006\u0010\u000e\u001a\u00020\u000fH\u0016J\u0010\u0010\u001b\u001a\u00020\u00052\u0006\u0010\u000e\u001a\u00020\u000fH\u0016J\u0010\u0010\u001c\u001a\u00020\u001d2\u0006\u0010\u000e\u001a\u00020\u000fH\u0016J\b\u0010\u001e\u001a\u00020\u000fH\u0016J\u0010\u0010\u001f\u001a\u00020\u00052\u0006\u0010\u000e\u001a\u00020\u000fH\u0016J\u0010\u0010 \u001a\u00020\u000f2\u0006\u0010\u000e\u001a\u00020\u000fH\u0016J\b\u0010!\u001a\u00020\u001dH\u0016J\b\u0010\"\u001a\u00020\rH\u0016J\b\u0010#\u001a\u00020\rH\u0016J\b\u0010$\u001a\u00020\rH\u0016R\u0011\u0010\u0006\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000b¨\u0006%"}, d2 = {"Landroidx/sqlite/driver/SupportSQLiteStatement$TransactionSQLiteStatement;", "Landroidx/sqlite/driver/SupportSQLiteStatement;", "db", "Landroidx/sqlite/db/SupportSQLiteDatabase;", "sql", "", "operation", "Landroidx/sqlite/driver/SupportSQLiteStatement$Companion$TransactionOperation;", "<init>", "(Landroidx/sqlite/db/SupportSQLiteDatabase;Ljava/lang/String;Landroidx/sqlite/driver/SupportSQLiteStatement$Companion$TransactionOperation;)V", "getOperation", "()Landroidx/sqlite/driver/SupportSQLiteStatement$Companion$TransactionOperation;", "bindBlob", "", FirebaseAnalytics.Param.INDEX, "", "value", "", "bindDouble", "", "bindLong", "", "bindText", "bindNull", "getBlob", "getDouble", "getLong", "getText", "isNull", "", "getColumnCount", "getColumnName", "getColumnType", "step", "reset", "clearBindings", "close", "sqlite-framework"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public static final class TransactionSQLiteStatement extends SupportSQLiteStatement {
+    private static final class TransactionSQLiteStatement extends SupportSQLiteStatement {
         private final Companion.TransactionOperation operation;
 
-        /* compiled from: SupportSQLiteStatement.android.kt */
         @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
-        /* loaded from: classes3.dex */
-        public static final /* synthetic */ class WhenMappings {
-            public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+        public static final class WhenMappings {
+            public static final int[] $EnumSwitchMapping$0;
 
             static {
                 int[] iArr = new int[Companion.TransactionOperation.values().length];
@@ -310,7 +327,6 @@ public abstract class SupportSQLiteStatement implements SQLiteStatement {
             return this.operation;
         }
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         public TransactionSQLiteStatement(SupportSQLiteDatabase db, String sql, Companion.TransactionOperation operation) {
             super(db, sql, null);
             Intrinsics.checkNotNullParameter(db, "db");
@@ -319,8 +335,7 @@ public abstract class SupportSQLiteStatement implements SQLiteStatement {
             this.operation = operation;
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
-        /* renamed from: bindBlob */
+        @Override
         public void mo9066bindBlob(int i, byte[] value) {
             Intrinsics.checkNotNullParameter(value, "value");
             throwIfClosed();
@@ -328,24 +343,21 @@ public abstract class SupportSQLiteStatement implements SQLiteStatement {
             throw new KotlinNothingValueException();
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
-        /* renamed from: bindDouble */
+        @Override
         public void mo9067bindDouble(int i, double d) {
             throwIfClosed();
             SQLite.throwSQLiteException(25, "column index out of range");
             throw new KotlinNothingValueException();
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
-        /* renamed from: bindLong */
+        @Override
         public void mo9068bindLong(int i, long j) {
             throwIfClosed();
             SQLite.throwSQLiteException(25, "column index out of range");
             throw new KotlinNothingValueException();
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
-        /* renamed from: bindText */
+        @Override
         public void mo9070bindText(int i, String value) {
             Intrinsics.checkNotNullParameter(value, "value");
             throwIfClosed();
@@ -353,70 +365,69 @@ public abstract class SupportSQLiteStatement implements SQLiteStatement {
             throw new KotlinNothingValueException();
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
-        /* renamed from: bindNull */
+        @Override
         public void mo9069bindNull(int i) {
             throwIfClosed();
             SQLite.throwSQLiteException(25, "column index out of range");
             throw new KotlinNothingValueException();
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
+        @Override
         public byte[] getBlob(int i) {
             throwIfClosed();
             SQLite.throwSQLiteException(21, "no row");
             throw new KotlinNothingValueException();
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
+        @Override
         public double getDouble(int i) {
             throwIfClosed();
             SQLite.throwSQLiteException(21, "no row");
             throw new KotlinNothingValueException();
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
+        @Override
         public long getLong(int i) {
             throwIfClosed();
             SQLite.throwSQLiteException(21, "no row");
             throw new KotlinNothingValueException();
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
+        @Override
         public String getText(int i) {
             throwIfClosed();
             SQLite.throwSQLiteException(21, "no row");
             throw new KotlinNothingValueException();
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
+        @Override
         public boolean isNull(int i) {
             throwIfClosed();
             SQLite.throwSQLiteException(21, "no row");
             throw new KotlinNothingValueException();
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
+        @Override
         public int getColumnCount() {
             throwIfClosed();
             return 0;
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
+        @Override
         public String getColumnName(int i) {
             throwIfClosed();
             SQLite.throwSQLiteException(21, "no row");
             throw new KotlinNothingValueException();
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
+        @Override
         public int getColumnType(int i) {
             throwIfClosed();
             SQLite.throwSQLiteException(21, "no row");
             throw new KotlinNothingValueException();
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
+        @Override
         public boolean step() {
             int i = WhenMappings.$EnumSwitchMapping$0[this.operation.ordinal()];
             if (i == 1) {
@@ -440,154 +451,143 @@ public abstract class SupportSQLiteStatement implements SQLiteStatement {
             }
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
+        @Override
         public void reset() {
             throwIfClosed();
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
-        /* renamed from: clearBindings */
+        @Override
         public void mo9071clearBindings() {
             throwIfClosed();
         }
 
-        @Override // androidx.sqlite.SQLiteStatement, java.lang.AutoCloseable
+        @Override
         public void close() {
             setClosed(true);
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: SupportSQLiteStatement.android.kt */
     @Metadata(d1 = {"\u0000T\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u0012\n\u0002\b\u0002\n\u0002\u0010\u0006\n\u0000\n\u0002\u0010\u0007\n\u0002\b\u0002\n\u0002\u0010\t\n\u0002\b\t\n\u0002\u0010 \n\u0002\b\t\b\u0002\u0018\u00002\u00020\u00012\u00020\u0002B\u001f\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\u0006\u0010\u0005\u001a\u00020\u0006\u0012\u0006\u0010\u0007\u001a\u00020\u0001¢\u0006\u0004\b\b\u0010\tJ\b\u0010\n\u001a\u00020\u000bH\u0016J\u001b\u0010\f\u001a\u00020\r2\b\b\u0001\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\u0011H\u0096\u0001J\u001b\u0010\u0012\u001a\u00020\r2\b\b\u0001\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\u000bH\u0096\u0001J\u001b\u0010\u0013\u001a\u00020\r2\b\b\u0001\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\u0014H\u0096\u0001J\u001b\u0010\u0015\u001a\u00020\r2\b\b\u0001\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\u0016H\u0096\u0001J\u001b\u0010\u0017\u001a\u00020\r2\b\b\u0001\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\u000fH\u0096\u0001J\u001b\u0010\u0018\u001a\u00020\r2\b\b\u0001\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\u0019H\u0096\u0001J\u0013\u0010\u001a\u001a\u00020\r2\b\b\u0001\u0010\u000e\u001a\u00020\u000fH\u0096\u0001J\u001b\u0010\u001b\u001a\u00020\r2\b\b\u0001\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\u0006H\u0096\u0001J\t\u0010\u001c\u001a\u00020\rH\u0096\u0001J\t\u0010\u001d\u001a\u00020\rH\u0096\u0001J\u0013\u0010\u001e\u001a\u00020\u00112\b\b\u0001\u0010\u000e\u001a\u00020\u000fH\u0096\u0001J\u0013\u0010\u001f\u001a\u00020\u000b2\b\b\u0001\u0010\u000e\u001a\u00020\u000fH\u0096\u0001J\t\u0010 \u001a\u00020\u000fH\u0096\u0001J\u0013\u0010!\u001a\u00020\u00062\b\b\u0001\u0010\u000e\u001a\u00020\u000fH\u0096\u0001J\u000f\u0010\"\u001a\b\u0012\u0004\u0012\u00020\u00060#H\u0096\u0001J\u0013\u0010$\u001a\u00020\u000f2\b\b\u0001\u0010\u000e\u001a\u00020\u000fH\u0096\u0001J\u0013\u0010%\u001a\u00020\u00142\b\b\u0001\u0010\u000e\u001a\u00020\u000fH\u0096\u0001J\u0013\u0010&\u001a\u00020\u00162\b\b\u0001\u0010\u000e\u001a\u00020\u000fH\u0096\u0001J\u0013\u0010'\u001a\u00020\u000f2\b\b\u0001\u0010\u000e\u001a\u00020\u000fH\u0096\u0001J\u0013\u0010(\u001a\u00020\u00192\b\b\u0001\u0010\u000e\u001a\u00020\u000fH\u0096\u0001J\u0013\u0010)\u001a\u00020\u00062\b\b\u0001\u0010\u000e\u001a\u00020\u000fH\u0096\u0001J\u0013\u0010*\u001a\u00020\u000b2\b\b\u0001\u0010\u000e\u001a\u00020\u000fH\u0096\u0001J\t\u0010+\u001a\u00020\rH\u0096\u0001R\u000e\u0010\u0007\u001a\u00020\u0001X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006,"}, d2 = {"Landroidx/sqlite/driver/SupportSQLiteStatement$JournalModeSetStatement;", "Landroidx/sqlite/driver/SupportSQLiteStatement;", "Landroidx/sqlite/SQLiteStatement;", "db", "Landroidx/sqlite/db/SupportSQLiteDatabase;", "sql", "", "delegate", "<init>", "(Landroidx/sqlite/db/SupportSQLiteDatabase;Ljava/lang/String;Landroidx/sqlite/driver/SupportSQLiteStatement;)V", "step", "", "bindBlob", "", FirebaseAnalytics.Param.INDEX, "", "value", "", "bindBoolean", "bindDouble", "", "bindFloat", "", "bindInt", "bindLong", "", "bindNull", "bindText", "clearBindings", "close", "getBlob", "getBoolean", "getColumnCount", "getColumnName", "getColumnNames", "", "getColumnType", "getDouble", "getFloat", "getInt", "getLong", "getText", "isNull", "reset", "sqlite-framework"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public static final class JournalModeSetStatement extends SupportSQLiteStatement implements SQLiteStatement {
+    private static final class JournalModeSetStatement extends SupportSQLiteStatement implements SQLiteStatement {
         private final SupportSQLiteStatement delegate;
 
-        @Override // androidx.sqlite.SQLiteStatement
-        /* renamed from: bindBlob */
+        @Override
         public void mo9066bindBlob(int i, byte[] value) {
             Intrinsics.checkNotNullParameter(value, "value");
             this.delegate.mo9066bindBlob(i, value);
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
+        @Override
         public void bindBoolean(int i, boolean z) {
             this.delegate.bindBoolean(i, z);
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
-        /* renamed from: bindDouble */
+        @Override
         public void mo9067bindDouble(int i, double d) {
             this.delegate.mo9067bindDouble(i, d);
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
+        @Override
         public void bindFloat(int i, float f) {
             this.delegate.bindFloat(i, f);
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
+        @Override
         public void bindInt(int i, int i2) {
             this.delegate.bindInt(i, i2);
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
-        /* renamed from: bindLong */
+        @Override
         public void mo9068bindLong(int i, long j) {
             this.delegate.mo9068bindLong(i, j);
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
-        /* renamed from: bindNull */
+        @Override
         public void mo9069bindNull(int i) {
             this.delegate.mo9069bindNull(i);
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
-        /* renamed from: bindText */
+        @Override
         public void mo9070bindText(int i, String value) {
             Intrinsics.checkNotNullParameter(value, "value");
             this.delegate.mo9070bindText(i, value);
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
-        /* renamed from: clearBindings */
+        @Override
         public void mo9071clearBindings() {
             this.delegate.mo9071clearBindings();
         }
 
-        @Override // androidx.sqlite.SQLiteStatement, java.lang.AutoCloseable
+        @Override
         public void close() {
             this.delegate.close();
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
+        @Override
         public byte[] getBlob(int i) {
             return this.delegate.getBlob(i);
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
+        @Override
         public boolean getBoolean(int i) {
             return this.delegate.getBoolean(i);
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
+        @Override
         public int getColumnCount() {
             return this.delegate.getColumnCount();
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
+        @Override
         public String getColumnName(int i) {
             return this.delegate.getColumnName(i);
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
+        @Override
         public List<String> getColumnNames() {
             return this.delegate.getColumnNames();
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
+        @Override
         public int getColumnType(int i) {
             return this.delegate.getColumnType(i);
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
+        @Override
         public double getDouble(int i) {
             return this.delegate.getDouble(i);
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
+        @Override
         public float getFloat(int i) {
             return this.delegate.getFloat(i);
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
+        @Override
         public int getInt(int i) {
             return this.delegate.getInt(i);
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
+        @Override
         public long getLong(int i) {
             return this.delegate.getLong(i);
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
+        @Override
         public String getText(int i) {
             return this.delegate.getText(i);
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
+        @Override
         public boolean isNull(int i) {
             return this.delegate.isNull(i);
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
+        @Override
         public void reset() {
             this.delegate.reset();
         }
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         public JournalModeSetStatement(SupportSQLiteDatabase db, String sql, SupportSQLiteStatement delegate) {
             super(db, sql, null);
             Intrinsics.checkNotNullParameter(db, "db");
@@ -596,7 +596,7 @@ public abstract class SupportSQLiteStatement implements SQLiteStatement {
             this.delegate = delegate;
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
+        @Override
         public boolean step() {
             boolean step = this.delegate.step();
             if (StringsKt.equals(getText(0), "wal", true)) {
@@ -608,11 +608,8 @@ public abstract class SupportSQLiteStatement implements SQLiteStatement {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: SupportSQLiteStatement.android.kt */
     @Metadata(d1 = {"\u0000d\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0010\u0015\n\u0000\n\u0002\u0010\u0016\n\u0000\n\u0002\u0010\u0013\n\u0000\n\u0002\u0010\u0011\n\u0002\b\u0002\n\u0002\u0010\u0012\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u0006\n\u0000\n\u0002\u0010\t\n\u0002\b\u0007\n\u0002\u0010\u000b\n\u0002\b\u000f\b\u0002\u0018\u0000 42\u00020\u0001:\u00014B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u0018\u0010\u0016\u001a\u00020\u00172\u0006\u0010\u0018\u001a\u00020\u00192\u0006\u0010\u001a\u001a\u00020\u0012H\u0016J\u0018\u0010\u001b\u001a\u00020\u00172\u0006\u0010\u0018\u001a\u00020\u00192\u0006\u0010\u001a\u001a\u00020\u001cH\u0016J\u0018\u0010\u001d\u001a\u00020\u00172\u0006\u0010\u0018\u001a\u00020\u00192\u0006\u0010\u001a\u001a\u00020\u001eH\u0016J\u0018\u0010\u001f\u001a\u00020\u00172\u0006\u0010\u0018\u001a\u00020\u00192\u0006\u0010\u001a\u001a\u00020\u0005H\u0016J\u0010\u0010 \u001a\u00020\u00172\u0006\u0010\u0018\u001a\u00020\u0019H\u0016J\u0010\u0010!\u001a\u00020\u00122\u0006\u0010\u0018\u001a\u00020\u0019H\u0016J\u0010\u0010\"\u001a\u00020\u001c2\u0006\u0010\u0018\u001a\u00020\u0019H\u0016J\u0010\u0010#\u001a\u00020\u001e2\u0006\u0010\u0018\u001a\u00020\u0019H\u0016J\u0010\u0010$\u001a\u00020\u00052\u0006\u0010\u0018\u001a\u00020\u0019H\u0016J\u0010\u0010%\u001a\u00020&2\u0006\u0010\u0018\u001a\u00020\u0019H\u0016J\b\u0010'\u001a\u00020\u0019H\u0016J\u0010\u0010(\u001a\u00020\u00052\u0006\u0010\u0018\u001a\u00020\u0019H\u0016J\u0010\u0010)\u001a\u00020\u00192\u0006\u0010\u0018\u001a\u00020\u0019H\u0016J\b\u0010*\u001a\u00020&H\u0016J\b\u0010+\u001a\u00020\u0017H\u0016J\b\u0010,\u001a\u00020\u0017H\u0016J\b\u0010-\u001a\u00020\u0017H\u0016J\u0018\u0010.\u001a\u00020\u00172\u0006\u0010/\u001a\u00020\u00192\u0006\u0010\u0018\u001a\u00020\u0019H\u0002J\b\u00100\u001a\u00020\u0017H\u0002J\b\u00101\u001a\u00020\u0015H\u0002J\u0018\u00102\u001a\u00020\u00172\u0006\u00103\u001a\u00020\u00152\u0006\u0010\u0018\u001a\u00020\u0019H\u0002R\u000e\u0010\b\u001a\u00020\tX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u000e¢\u0006\u0002\n\u0000R\u0018\u0010\u000e\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00050\u000fX\u0082\u000e¢\u0006\u0004\n\u0002\u0010\u0010R\u0018\u0010\u0011\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00120\u000fX\u0082\u000e¢\u0006\u0004\n\u0002\u0010\u0013R\u0010\u0010\u0014\u001a\u0004\u0018\u00010\u0015X\u0082\u000e¢\u0006\u0002\n\u0000¨\u00065"}, d2 = {"Landroidx/sqlite/driver/SupportSQLiteStatement$RowSQLiteStatement;", "Landroidx/sqlite/driver/SupportSQLiteStatement;", "db", "Landroidx/sqlite/db/SupportSQLiteDatabase;", "sql", "", "<init>", "(Landroidx/sqlite/db/SupportSQLiteDatabase;Ljava/lang/String;)V", "bindingTypes", "", "longBindings", "", "doubleBindings", "", "stringBindings", "", "[Ljava/lang/String;", "blobBindings", "", "[[B", "cursor", "Landroid/database/Cursor;", "bindBlob", "", FirebaseAnalytics.Param.INDEX, "", "value", "bindDouble", "", "bindLong", "", "bindText", "bindNull", "getBlob", "getDouble", "getLong", "getText", "isNull", "", "getColumnCount", "getColumnName", "getColumnType", "step", "reset", "clearBindings", "close", "ensureCapacity", "columnType", "ensureCursor", "throwIfNoRow", "throwIfInvalidColumn", "c", "Companion", "sqlite-framework"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public static final class RowSQLiteStatement extends SupportSQLiteStatement {
+    private static final class RowSQLiteStatement extends SupportSQLiteStatement {
         public static final Companion Companion = new Companion(null);
         private int[] bindingTypes;
         private byte[][] blobBindings;
@@ -621,7 +618,6 @@ public abstract class SupportSQLiteStatement implements SQLiteStatement {
         private long[] longBindings;
         private String[] stringBindings;
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         public RowSQLiteStatement(SupportSQLiteDatabase db, String sql) {
             super(db, sql, null);
             Intrinsics.checkNotNullParameter(db, "db");
@@ -633,8 +629,7 @@ public abstract class SupportSQLiteStatement implements SQLiteStatement {
             this.blobBindings = new byte[0];
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
-        /* renamed from: bindBlob */
+        @Override
         public void mo9066bindBlob(int i, byte[] value) {
             Intrinsics.checkNotNullParameter(value, "value");
             throwIfClosed();
@@ -643,8 +638,7 @@ public abstract class SupportSQLiteStatement implements SQLiteStatement {
             this.blobBindings[i] = value;
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
-        /* renamed from: bindDouble */
+        @Override
         public void mo9067bindDouble(int i, double d) {
             throwIfClosed();
             ensureCapacity(2, i);
@@ -652,8 +646,7 @@ public abstract class SupportSQLiteStatement implements SQLiteStatement {
             this.doubleBindings[i] = d;
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
-        /* renamed from: bindLong */
+        @Override
         public void mo9068bindLong(int i, long j) {
             throwIfClosed();
             ensureCapacity(1, i);
@@ -661,8 +654,7 @@ public abstract class SupportSQLiteStatement implements SQLiteStatement {
             this.longBindings[i] = j;
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
-        /* renamed from: bindText */
+        @Override
         public void mo9070bindText(int i, String value) {
             Intrinsics.checkNotNullParameter(value, "value");
             throwIfClosed();
@@ -671,15 +663,14 @@ public abstract class SupportSQLiteStatement implements SQLiteStatement {
             this.stringBindings[i] = value;
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
-        /* renamed from: bindNull */
+        @Override
         public void mo9069bindNull(int i) {
             throwIfClosed();
             ensureCapacity(5, i);
             this.bindingTypes[i] = 5;
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
+        @Override
         public byte[] getBlob(int i) {
             throwIfClosed();
             Cursor throwIfNoRow = throwIfNoRow();
@@ -689,7 +680,7 @@ public abstract class SupportSQLiteStatement implements SQLiteStatement {
             return blob;
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
+        @Override
         public double getDouble(int i) {
             throwIfClosed();
             Cursor throwIfNoRow = throwIfNoRow();
@@ -697,7 +688,7 @@ public abstract class SupportSQLiteStatement implements SQLiteStatement {
             return throwIfNoRow.getDouble(i);
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
+        @Override
         public long getLong(int i) {
             throwIfClosed();
             Cursor throwIfNoRow = throwIfNoRow();
@@ -705,7 +696,7 @@ public abstract class SupportSQLiteStatement implements SQLiteStatement {
             return throwIfNoRow.getLong(i);
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
+        @Override
         public String getText(int i) {
             throwIfClosed();
             Cursor throwIfNoRow = throwIfNoRow();
@@ -715,7 +706,7 @@ public abstract class SupportSQLiteStatement implements SQLiteStatement {
             return string;
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
+        @Override
         public boolean isNull(int i) {
             throwIfClosed();
             Cursor throwIfNoRow = throwIfNoRow();
@@ -723,7 +714,7 @@ public abstract class SupportSQLiteStatement implements SQLiteStatement {
             return throwIfNoRow.isNull(i);
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
+        @Override
         public int getColumnCount() {
             throwIfClosed();
             ensureCursor();
@@ -734,7 +725,7 @@ public abstract class SupportSQLiteStatement implements SQLiteStatement {
             return 0;
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
+        @Override
         public String getColumnName(int i) {
             throwIfClosed();
             ensureCursor();
@@ -748,7 +739,7 @@ public abstract class SupportSQLiteStatement implements SQLiteStatement {
             return columnName;
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
+        @Override
         public int getColumnType(int i) {
             throwIfClosed();
             ensureCursor();
@@ -760,7 +751,7 @@ public abstract class SupportSQLiteStatement implements SQLiteStatement {
             return Companion.getDataType(cursor, i);
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
+        @Override
         public boolean step() {
             throwIfClosed();
             ensureCursor();
@@ -771,7 +762,7 @@ public abstract class SupportSQLiteStatement implements SQLiteStatement {
             throw new IllegalStateException("Required value was null.".toString());
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
+        @Override
         public void reset() {
             throwIfClosed();
             Cursor cursor = this.cursor;
@@ -781,8 +772,7 @@ public abstract class SupportSQLiteStatement implements SQLiteStatement {
             this.cursor = null;
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
-        /* renamed from: clearBindings */
+        @Override
         public void mo9071clearBindings() {
             throwIfClosed();
             this.bindingTypes = new int[0];
@@ -792,7 +782,7 @@ public abstract class SupportSQLiteStatement implements SQLiteStatement {
             this.blobBindings = new byte[0];
         }
 
-        @Override // androidx.sqlite.SQLiteStatement, java.lang.AutoCloseable
+        @Override
         public void close() {
             if (!isClosed()) {
                 mo9071clearBindings();
@@ -843,13 +833,13 @@ public abstract class SupportSQLiteStatement implements SQLiteStatement {
 
         private final void ensureCursor() {
             if (this.cursor == null) {
-                this.cursor = getDb().query(new SupportSQLiteQuery() { // from class: androidx.sqlite.driver.SupportSQLiteStatement$RowSQLiteStatement$ensureCursor$1
-                    @Override // androidx.sqlite.db.SupportSQLiteQuery
+                this.cursor = getDb().query(new SupportSQLiteQuery() {
+                    @Override
                     public String getSql() {
                         return SupportSQLiteStatement.RowSQLiteStatement.this.getSql();
                     }
 
-                    @Override // androidx.sqlite.db.SupportSQLiteQuery
+                    @Override
                     public void bindTo(SupportSQLiteProgram statement) {
                         int[] iArr;
                         int[] iArr2;
@@ -885,7 +875,7 @@ public abstract class SupportSQLiteStatement implements SQLiteStatement {
                         }
                     }
 
-                    @Override // androidx.sqlite.db.SupportSQLiteQuery
+                    @Override
                     public int getArgCount() {
                         int[] iArr;
                         iArr = SupportSQLiteStatement.RowSQLiteStatement.this.bindingTypes;
@@ -911,18 +901,15 @@ public abstract class SupportSQLiteStatement implements SQLiteStatement {
             }
         }
 
-        /* compiled from: SupportSQLiteStatement.android.kt */
         @Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0014\u0010\u0004\u001a\u00020\u0005*\u00020\u00062\u0006\u0010\u0007\u001a\u00020\u0005H\u0002¨\u0006\b"}, d2 = {"Landroidx/sqlite/driver/SupportSQLiteStatement$RowSQLiteStatement$Companion;", "", "<init>", "()V", "getDataType", "", "Landroid/database/Cursor;", FirebaseAnalytics.Param.INDEX, "sqlite-framework"}, k = 1, mv = {2, 1, 0}, xi = 48)
-        /* loaded from: classes3.dex */
         public static final class Companion {
-            public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+            public Companion(DefaultConstructorMarker defaultConstructorMarker) {
                 this();
             }
 
             private Companion() {
             }
 
-            /* JADX INFO: Access modifiers changed from: private */
             public final int getDataType(Cursor cursor, int i) {
                 int type = cursor.getType(i);
                 int type2 = cursor.getType(i);
@@ -947,14 +934,10 @@ public abstract class SupportSQLiteStatement implements SQLiteStatement {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: SupportSQLiteStatement.android.kt */
     @Metadata(d1 = {"\u0000J\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u0012\n\u0000\n\u0002\u0010\u0006\n\u0000\n\u0002\u0010\t\n\u0002\b\u0007\n\u0002\u0010\u000b\n\u0002\b\b\b\u0002\u0018\u00002\u00020\u0001B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u0018\u0010\u000b\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u0010H\u0016J\u0018\u0010\u0011\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u0012H\u0016J\u0018\u0010\u0013\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u0014H\u0016J\u0018\u0010\u0015\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u0005H\u0016J\u0010\u0010\u0016\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\u000eH\u0016J\u0010\u0010\u0017\u001a\u00020\u00102\u0006\u0010\r\u001a\u00020\u000eH\u0016J\u0010\u0010\u0018\u001a\u00020\u00122\u0006\u0010\r\u001a\u00020\u000eH\u0016J\u0010\u0010\u0019\u001a\u00020\u00142\u0006\u0010\r\u001a\u00020\u000eH\u0016J\u0010\u0010\u001a\u001a\u00020\u00052\u0006\u0010\r\u001a\u00020\u000eH\u0016J\u0010\u0010\u001b\u001a\u00020\u001c2\u0006\u0010\r\u001a\u00020\u000eH\u0016J\b\u0010\u001d\u001a\u00020\u000eH\u0016J\u0010\u0010\u001e\u001a\u00020\u00052\u0006\u0010\r\u001a\u00020\u000eH\u0016J\u0010\u0010\u001f\u001a\u00020\u000e2\u0006\u0010\r\u001a\u00020\u000eH\u0016J\b\u0010 \u001a\u00020\u001cH\u0016J\b\u0010!\u001a\u00020\fH\u0016J\b\u0010\"\u001a\u00020\fH\u0016J\b\u0010#\u001a\u00020\fH\u0016R\u0012\u0010\b\u001a\u00060\tj\u0002`\nX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006$"}, d2 = {"Landroidx/sqlite/driver/SupportSQLiteStatement$OtherSQLiteStatement;", "Landroidx/sqlite/driver/SupportSQLiteStatement;", "db", "Landroidx/sqlite/db/SupportSQLiteDatabase;", "sql", "", "<init>", "(Landroidx/sqlite/db/SupportSQLiteDatabase;Ljava/lang/String;)V", "delegate", "Landroidx/sqlite/db/SupportSQLiteStatement;", "Landroidx/sqlite/driver/SupportStatement;", "bindBlob", "", FirebaseAnalytics.Param.INDEX, "", "value", "", "bindDouble", "", "bindLong", "", "bindText", "bindNull", "getBlob", "getDouble", "getLong", "getText", "isNull", "", "getColumnCount", "getColumnName", "getColumnType", "step", "reset", "clearBindings", "close", "sqlite-framework"}, k = 1, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes3.dex */
-    public static final class OtherSQLiteStatement extends SupportSQLiteStatement {
+    private static final class OtherSQLiteStatement extends SupportSQLiteStatement {
         private final androidx.sqlite.db.SupportSQLiteStatement delegate;
 
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         public OtherSQLiteStatement(SupportSQLiteDatabase db, String sql) {
             super(db, sql, null);
             Intrinsics.checkNotNullParameter(db, "db");
@@ -962,118 +945,112 @@ public abstract class SupportSQLiteStatement implements SQLiteStatement {
             this.delegate = db.compileStatement(sql);
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
-        /* renamed from: bindBlob */
+        @Override
         public void mo9066bindBlob(int i, byte[] value) {
             Intrinsics.checkNotNullParameter(value, "value");
             throwIfClosed();
             this.delegate.bindBlob(i, value);
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
-        /* renamed from: bindDouble */
+        @Override
         public void mo9067bindDouble(int i, double d) {
             throwIfClosed();
             this.delegate.bindDouble(i, d);
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
-        /* renamed from: bindLong */
+        @Override
         public void mo9068bindLong(int i, long j) {
             throwIfClosed();
             this.delegate.bindLong(i, j);
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
-        /* renamed from: bindText */
+        @Override
         public void mo9070bindText(int i, String value) {
             Intrinsics.checkNotNullParameter(value, "value");
             throwIfClosed();
             this.delegate.bindString(i, value);
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
-        /* renamed from: bindNull */
+        @Override
         public void mo9069bindNull(int i) {
             throwIfClosed();
             this.delegate.bindNull(i);
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
+        @Override
         public byte[] getBlob(int i) {
             throwIfClosed();
             SQLite.throwSQLiteException(21, "no row");
             throw new KotlinNothingValueException();
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
+        @Override
         public double getDouble(int i) {
             throwIfClosed();
             SQLite.throwSQLiteException(21, "no row");
             throw new KotlinNothingValueException();
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
+        @Override
         public long getLong(int i) {
             throwIfClosed();
             SQLite.throwSQLiteException(21, "no row");
             throw new KotlinNothingValueException();
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
+        @Override
         public String getText(int i) {
             throwIfClosed();
             SQLite.throwSQLiteException(21, "no row");
             throw new KotlinNothingValueException();
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
+        @Override
         public boolean isNull(int i) {
             throwIfClosed();
             SQLite.throwSQLiteException(21, "no row");
             throw new KotlinNothingValueException();
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
+        @Override
         public int getColumnCount() {
             throwIfClosed();
             return 0;
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
+        @Override
         public String getColumnName(int i) {
             throwIfClosed();
             SQLite.throwSQLiteException(21, "no row");
             throw new KotlinNothingValueException();
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
+        @Override
         public int getColumnType(int i) {
             throwIfClosed();
             SQLite.throwSQLiteException(21, "no row");
             throw new KotlinNothingValueException();
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
+        @Override
         public boolean step() {
             throwIfClosed();
             this.delegate.execute();
             return false;
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
+        @Override
         public void reset() {
             throwIfClosed();
         }
 
-        @Override // androidx.sqlite.SQLiteStatement
-        /* renamed from: clearBindings */
+        @Override
         public void mo9071clearBindings() {
             throwIfClosed();
             this.delegate.clearBindings();
         }
 
-        @Override // androidx.sqlite.SQLiteStatement, java.lang.AutoCloseable
+        @Override
         public void close() {
             this.delegate.close();
             setClosed(true);

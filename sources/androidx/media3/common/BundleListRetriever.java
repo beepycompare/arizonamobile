@@ -9,7 +9,6 @@ import com.google.common.base.Preconditions;
 import com.google.common.collect.ImmutableList;
 import java.util.Collection;
 import java.util.List;
-/* loaded from: classes2.dex */
 public final class BundleListRetriever extends Binder {
     private static final int REPLY_BREAK = 2;
     private static final int REPLY_CONTINUE = 1;
@@ -20,7 +19,7 @@ public final class BundleListRetriever extends Binder {
         this.list = ImmutableList.copyOf((Collection) list);
     }
 
-    @Override // android.os.Binder
+    @Override
     protected boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) throws RemoteException {
         if (i != 1) {
             return super.onTransact(i, parcel, parcel2, i2);

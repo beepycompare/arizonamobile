@@ -1,8 +1,6 @@
 package com.google.android.gms.measurement.internal;
 
 import com.google.android.gms.common.internal.Preconditions;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 final class zzbd {
     final String zza;
     final String zzb;
@@ -16,8 +14,7 @@ final class zzbd {
     final Long zzj;
     final Boolean zzk;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzbd(String str, String str2, long j, long j2, long j3, long j4, long j5, Long l, Long l2, Long l3, Boolean bool) {
+    zzbd(String str, String str2, long j, long j2, long j3, long j4, long j5, Long l, Long l2, Long l3, Boolean bool) {
         Preconditions.checkNotEmpty(str);
         Preconditions.checkNotEmpty(str2);
         Preconditions.checkArgument(j >= 0);
@@ -37,18 +34,15 @@ final class zzbd {
         this.zzk = bool;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final zzbd zza(long j) {
+    final zzbd zza(long j) {
         return new zzbd(this.zza, this.zzb, this.zzc, this.zzd, this.zze, j, this.zzg, this.zzh, this.zzi, this.zzj, this.zzk);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final zzbd zzb(long j, long j2) {
+    final zzbd zzb(long j, long j2) {
         return new zzbd(this.zza, this.zzb, this.zzc, this.zzd, this.zze, this.zzf, j, Long.valueOf(j2), this.zzi, this.zzj, this.zzk);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final zzbd zzc(Long l, Long l2, Boolean bool) {
+    final zzbd zzc(Long l, Long l2, Boolean bool) {
         if (bool != null) {
             bool.booleanValue();
         }

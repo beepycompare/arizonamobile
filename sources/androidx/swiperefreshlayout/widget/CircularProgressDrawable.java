@@ -18,7 +18,6 @@ import androidx.core.util.Preconditions;
 import androidx.interpolator.view.animation.FastOutSlowInInterpolator;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
-/* loaded from: classes3.dex */
 public class CircularProgressDrawable extends Drawable implements Animatable {
     private static final int ANIMATION_DURATION = 1332;
     private static final int ARROW_HEIGHT = 5;
@@ -48,7 +47,6 @@ public class CircularProgressDrawable extends Drawable implements Animatable {
     private static final int[] COLORS = {-16777216};
 
     @Retention(RetentionPolicy.SOURCE)
-    /* loaded from: classes3.dex */
     public @interface ProgressDrawableSize {
     }
 
@@ -60,7 +58,7 @@ public class CircularProgressDrawable extends Drawable implements Animatable {
         return ((i3 + ((int) ((((i2 >> 24) & 255) - i3) * f))) << 24) | ((i4 + ((int) ((((i2 >> 16) & 255) - i4) * f))) << 16) | ((i5 + ((int) ((((i2 >> 8) & 255) - i5) * f))) << 8) | (i6 + ((int) (f * ((i2 & 255) - i6))));
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getOpacity() {
         return -3;
     }
@@ -192,7 +190,7 @@ public class CircularProgressDrawable extends Drawable implements Animatable {
         invalidateSelf();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void draw(Canvas canvas) {
         Rect bounds = getBounds();
         canvas.save();
@@ -201,18 +199,18 @@ public class CircularProgressDrawable extends Drawable implements Animatable {
         canvas.restore();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void setAlpha(int i) {
         this.mRing.setAlpha(i);
         invalidateSelf();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getAlpha() {
         return this.mRing.getAlpha();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void setColorFilter(ColorFilter colorFilter) {
         this.mRing.setColorFilter(colorFilter);
         invalidateSelf();
@@ -226,12 +224,12 @@ public class CircularProgressDrawable extends Drawable implements Animatable {
         return this.mRotation;
     }
 
-    @Override // android.graphics.drawable.Animatable
+    @Override
     public boolean isRunning() {
         return this.mAnimator.isRunning();
     }
 
-    @Override // android.graphics.drawable.Animatable
+    @Override
     public void start() {
         this.mAnimator.cancel();
         this.mRing.storeOriginals();
@@ -247,7 +245,7 @@ public class CircularProgressDrawable extends Drawable implements Animatable {
         this.mAnimator.start();
     }
 
-    @Override // android.graphics.drawable.Animatable
+    @Override
     public void stop() {
         this.mAnimator.cancel();
         setRotation(0.0f);
@@ -300,8 +298,8 @@ public class CircularProgressDrawable extends Drawable implements Animatable {
     private void setupAnimators() {
         final Ring ring = this.mRing;
         ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: androidx.swiperefreshlayout.widget.CircularProgressDrawable.1
-            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+            @Override
             public void onAnimationUpdate(ValueAnimator valueAnimator) {
                 float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 CircularProgressDrawable.this.updateRingColor(floatValue, ring);
@@ -312,21 +310,21 @@ public class CircularProgressDrawable extends Drawable implements Animatable {
         ofFloat.setRepeatCount(-1);
         ofFloat.setRepeatMode(1);
         ofFloat.setInterpolator(LINEAR_INTERPOLATOR);
-        ofFloat.addListener(new Animator.AnimatorListener() { // from class: androidx.swiperefreshlayout.widget.CircularProgressDrawable.2
-            @Override // android.animation.Animator.AnimatorListener
+        ofFloat.addListener(new Animator.AnimatorListener() {
+            @Override
             public void onAnimationCancel(Animator animator) {
             }
 
-            @Override // android.animation.Animator.AnimatorListener
+            @Override
             public void onAnimationEnd(Animator animator) {
             }
 
-            @Override // android.animation.Animator.AnimatorListener
+            @Override
             public void onAnimationStart(Animator animator) {
                 CircularProgressDrawable.this.mRotationCount = 0.0f;
             }
 
-            @Override // android.animation.Animator.AnimatorListener
+            @Override
             public void onAnimationRepeat(Animator animator) {
                 CircularProgressDrawable.this.applyTransformation(1.0f, ring, true);
                 ring.storeOriginals();
@@ -347,9 +345,7 @@ public class CircularProgressDrawable extends Drawable implements Animatable {
         this.mAnimator = ofFloat;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes3.dex */
-    public static class Ring {
+    private static class Ring {
         int mAlpha;
         Path mArrow;
         int mArrowHeight;

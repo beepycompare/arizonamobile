@@ -16,11 +16,9 @@ import kotlin.Unit;
 import kotlin.collections.CollectionsKt;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: ComposeStackTraceBuilder.kt */
 @Metadata(d1 = {"\u0000L\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\u001a9\u0010\u0000\u001a\b\u0012\u0004\u0012\u00020\u00020\u0001*\u00020\u00032\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u00072\n\b\u0002\u0010\b\u001a\u0004\u0018\u00010\u0007H\u0000¢\u0006\u0002\u0010\t\u001a\u0012\u0010\u0000\u001a\b\u0012\u0004\u0012\u00020\u00020\u0001*\u00020\nH\u0000\u001a$\u0010\u000b\u001a\b\u0012\u0004\u0012\u00020\u00020\u0001*\u00020\n2\u0006\u0010\u0006\u001a\u00020\u00072\b\u0010\u0004\u001a\u0004\u0018\u00010\u0005H\u0000\u001a3\u0010\f\u001a\u0004\u0018\u00010\r*\u00020\u000e2#\u0010\u000f\u001a\u001f\u0012\u0015\u0012\u0013\u0018\u00010\u0005¢\u0006\f\b\u0011\u0012\b\b\u0012\u0012\u0004\b\b(\u0013\u0012\u0004\u0012\u00020\u00140\u0010H\u0000\u001a\u001b\u0010\u0015\u001a\u0004\u0018\u00010\u0007*\u00020\u000e2\u0006\u0010\u0016\u001a\u00020\u0017H\u0000¢\u0006\u0002\u0010\u0018¨\u0006\u0019"}, d2 = {"buildTrace", "", "Landroidx/compose/runtime/tooling/ComposeStackTraceFrame;", "Landroidx/compose/runtime/composer/gapbuffer/SlotWriter;", "child", "", "group", "", "parent", "(Landroidx/compose/runtime/composer/gapbuffer/SlotWriter;Ljava/lang/Object;ILjava/lang/Integer;)Ljava/util/List;", "Landroidx/compose/runtime/composer/gapbuffer/SlotReader;", "traceForGroup", "findLocation", "Landroidx/compose/runtime/tooling/ObjectLocation;", "Landroidx/compose/runtime/composer/gapbuffer/SlotTable;", "filter", "Lkotlin/Function1;", "Lkotlin/ParameterName;", "name", "value", "", "findSubcompositionContextGroup", "context", "Landroidx/compose/runtime/CompositionContext;", "(Landroidx/compose/runtime/composer/gapbuffer/SlotTable;Landroidx/compose/runtime/CompositionContext;)Ljava/lang/Integer;", "runtime"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class ComposeStackTraceBuilderKt {
-    public static /* synthetic */ List buildTrace$default(SlotWriter slotWriter, Object obj, int i, Integer num, int i2, Object obj2) {
+    public static List buildTrace$default(SlotWriter slotWriter, Object obj, int i, Integer num, int i2, Object obj2) {
         if ((i2 & 1) != 0) {
             obj = null;
         }
@@ -33,60 +31,79 @@ public final class ComposeStackTraceBuilderKt {
         return buildTrace(slotWriter, obj, i, num);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:23:0x004b  */
-    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:30:0x0073 -> B:22:0x0049). Please submit an issue!!! */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public static final List<ComposeStackTraceFrame> buildTrace(SlotWriter slotWriter, Object obj, int i, Integer num) {
-        int parent;
-        int parent2;
-        int groupKey;
-        Object empty;
-        if (!slotWriter.getClosed() && slotWriter.getSize$runtime() != 0) {
-            WriterTraceBuilder writerTraceBuilder = new WriterTraceBuilder(slotWriter);
-            if (num != null) {
-                parent = num.intValue();
-            } else {
-                parent = slotWriter.getParent() < 0 ? slotWriter.parent(i) : slotWriter.getParent();
-            }
-            if (obj == null) {
-                obj = Integer.valueOf(slotWriter.groupSlotIndex(i));
-            }
-            if (slotWriter.isValid(i)) {
-                groupKey = slotWriter.groupKey(i);
-                while (i >= 0) {
-                    if (slotWriter.hasObjectKey(i)) {
-                        empty = slotWriter.groupObjectKey(i);
-                    } else {
-                        empty = Composer.Companion.getEmpty();
-                    }
-                    writerTraceBuilder.processEdge(groupKey, empty, slotWriter.sourceInformationOf$runtime(i), obj);
-                    obj = slotWriter.anchor(i);
-                    if (parent >= 0) {
-                        parent2 = slotWriter.parent(parent);
-                        groupKey = slotWriter.groupKey(parent);
-                        int i2 = parent;
-                        parent = parent2;
-                        i = i2;
-                        while (i >= 0) {
-                        }
-                    } else {
-                        i = parent;
-                    }
-                }
-                return writerTraceBuilder.trace();
-            }
-            parent2 = parent >= 0 ? slotWriter.parent(parent) : parent;
-            groupKey = slotWriter.groupKey(parent);
-            int i22 = parent;
-            parent = parent2;
-            i = i22;
-            while (i >= 0) {
-            }
-            return writerTraceBuilder.trace();
-        }
-        return CollectionsKt.emptyList();
+    public static final java.util.List<androidx.compose.runtime.tooling.ComposeStackTraceFrame> buildTrace(androidx.compose.runtime.composer.gapbuffer.SlotWriter r5, java.lang.Object r6, int r7, java.lang.Integer r8) {
+        /*
+            boolean r0 = r5.getClosed()
+            if (r0 != 0) goto L7e
+            int r0 = r5.getSize$runtime()
+            if (r0 == 0) goto L7e
+            androidx.compose.runtime.tooling.WriterTraceBuilder r0 = new androidx.compose.runtime.tooling.WriterTraceBuilder
+            r0.<init>(r5)
+            if (r8 == 0) goto L18
+            int r8 = r8.intValue()
+            goto L27
+        L18:
+            int r8 = r5.getParent()
+            if (r8 >= 0) goto L23
+            int r8 = r5.parent(r7)
+            goto L27
+        L23:
+            int r8 = r5.getParent()
+        L27:
+            if (r6 != 0) goto L31
+            int r6 = r5.groupSlotIndex(r7)
+            java.lang.Integer r6 = java.lang.Integer.valueOf(r6)
+        L31:
+            boolean r1 = r5.isValid(r7)
+            if (r1 == 0) goto L3c
+            int r1 = r5.groupKey(r7)
+            goto L49
+        L3c:
+            if (r8 < 0) goto L43
+            int r7 = r5.parent(r8)
+            goto L44
+        L43:
+            r7 = r8
+        L44:
+            int r1 = r5.groupKey(r8)
+            goto L73
+        L49:
+            if (r7 < 0) goto L79
+            boolean r2 = r5.hasObjectKey(r7)
+            if (r2 == 0) goto L56
+            java.lang.Object r2 = r5.groupObjectKey(r7)
+            goto L5c
+        L56:
+            androidx.compose.runtime.Composer$Companion r2 = androidx.compose.runtime.Composer.Companion
+            java.lang.Object r2 = r2.getEmpty()
+        L5c:
+            androidx.compose.runtime.composer.gapbuffer.GapGroupSourceInformation r3 = r5.sourceInformationOf$runtime(r7)
+            androidx.compose.runtime.composer.GroupSourceInformation r3 = (androidx.compose.runtime.composer.GroupSourceInformation) r3
+            r0.processEdge(r1, r2, r3, r6)
+            androidx.compose.runtime.composer.gapbuffer.GapAnchor r6 = r5.anchor(r7)
+            if (r8 < 0) goto L77
+            int r7 = r5.parent(r8)
+            int r1 = r5.groupKey(r8)
+        L73:
+            r4 = r8
+            r8 = r7
+            r7 = r4
+            goto L49
+        L77:
+            r7 = r8
+            goto L49
+        L79:
+            java.util.List r5 = r0.trace()
+            return r5
+        L7e:
+            java.util.List r5 = kotlin.collections.CollectionsKt.emptyList()
+            return r5
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.runtime.tooling.ComposeStackTraceBuilderKt.buildTrace(androidx.compose.runtime.composer.gapbuffer.SlotWriter, java.lang.Object, int, java.lang.Integer):java.util.List");
     }
 
     public static final List<ComposeStackTraceFrame> buildTrace(SlotReader slotReader) {

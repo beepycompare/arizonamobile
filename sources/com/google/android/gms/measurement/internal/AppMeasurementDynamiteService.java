@@ -13,8 +13,6 @@ import com.google.android.gms.dynamic.IObjectWrapper;
 import com.google.android.gms.dynamic.ObjectWrapper;
 import java.util.Map;
 import org.checkerframework.checker.nullness.qual.EnsuresNonNull;
-/* compiled from: com.google.android.gms:play-services-measurement-sdk@@23.2.0 */
-/* loaded from: classes4.dex */
 public class AppMeasurementDynamiteService extends com.google.android.gms.internal.measurement.zzco {
     zzic zza = null;
     private final Map zzb = new ArrayMap();
@@ -31,31 +29,31 @@ public class AppMeasurementDynamiteService extends com.google.android.gms.intern
         this.zza.zzk().zzao(zzcsVar, str);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public void beginAdUnitExposure(String str, long j) throws RemoteException {
         zzb();
         this.zza.zzw().zza(str, j);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public void clearConditionalUserProperty(String str, String str2, Bundle bundle) throws RemoteException {
         zzb();
         this.zza.zzj().zzaa(str, str2, bundle);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public void clearMeasurementEnabled(long j) throws RemoteException {
         zzb();
         this.zza.zzj().zzn(null);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public void endAdUnitExposure(String str, long j) throws RemoteException {
         zzb();
         this.zza.zzw().zzb(str, j);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public void generateEventId(com.google.android.gms.internal.measurement.zzcs zzcsVar) throws RemoteException {
         zzb();
         long zzd = this.zza.zzk().zzd();
@@ -63,43 +61,43 @@ public class AppMeasurementDynamiteService extends com.google.android.gms.intern
         this.zza.zzk().zzap(zzcsVar, zzd);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public void getAppInstanceId(com.google.android.gms.internal.measurement.zzcs zzcsVar) throws RemoteException {
         zzb();
         this.zza.zzaX().zzj(new zzi(this, zzcsVar));
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public void getCachedAppInstanceId(com.google.android.gms.internal.measurement.zzcs zzcsVar) throws RemoteException {
         zzb();
         zzc(zzcsVar, this.zza.zzj().zzP());
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public void getConditionalUserProperties(String str, String str2, com.google.android.gms.internal.measurement.zzcs zzcsVar) throws RemoteException {
         zzb();
         this.zza.zzaX().zzj(new zzm(this, zzcsVar, str, str2));
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public void getCurrentScreenClass(com.google.android.gms.internal.measurement.zzcs zzcsVar) throws RemoteException {
         zzb();
         zzc(zzcsVar, this.zza.zzj().zzad());
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public void getCurrentScreenName(com.google.android.gms.internal.measurement.zzcs zzcsVar) throws RemoteException {
         zzb();
         zzc(zzcsVar, this.zza.zzj().zzac());
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public void getGmpAppId(com.google.android.gms.internal.measurement.zzcs zzcsVar) throws RemoteException {
         zzb();
         zzc(zzcsVar, this.zza.zzj().zzae());
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public void getMaxUserProperties(String str, com.google.android.gms.internal.measurement.zzcs zzcsVar) throws RemoteException {
         zzb();
         this.zza.zzj().zzX(str);
@@ -107,14 +105,14 @@ public class AppMeasurementDynamiteService extends com.google.android.gms.intern
         this.zza.zzk().zzaq(zzcsVar, 25);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public void getSessionId(com.google.android.gms.internal.measurement.zzcs zzcsVar) throws RemoteException {
         zzb();
         zzlj zzj = this.zza.zzj();
         zzj.zzu.zzaX().zzj(new zzkm(zzj, zzcsVar));
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public void getTestFlag(com.google.android.gms.internal.measurement.zzcs zzcsVar, int i) throws RemoteException {
         zzb();
         if (i == 0) {
@@ -141,18 +139,18 @@ public class AppMeasurementDynamiteService extends com.google.android.gms.intern
         }
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public void getUserProperties(String str, String str2, boolean z, com.google.android.gms.internal.measurement.zzcs zzcsVar) throws RemoteException {
         zzb();
         this.zza.zzaX().zzj(new zzk(this, zzcsVar, str, str2, z));
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public void initForTests(Map map) throws RemoteException {
         zzb();
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public void initialize(IObjectWrapper iObjectWrapper, com.google.android.gms.internal.measurement.zzdb zzdbVar, long j) throws RemoteException {
         zzic zzicVar = this.zza;
         if (zzicVar == null) {
@@ -162,7 +160,7 @@ public class AppMeasurementDynamiteService extends com.google.android.gms.intern
         }
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public void initializeWithElapsedTime(IObjectWrapper iObjectWrapper, com.google.android.gms.internal.measurement.zzdb zzdbVar, long j, long j2) {
         zzic zzicVar = this.zza;
         if (zzicVar == null) {
@@ -172,19 +170,19 @@ public class AppMeasurementDynamiteService extends com.google.android.gms.intern
         }
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public void isDataCollectionEnabled(com.google.android.gms.internal.measurement.zzcs zzcsVar) throws RemoteException {
         zzb();
         this.zza.zzaX().zzj(new zzn(this, zzcsVar));
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public void logEvent(String str, String str2, Bundle bundle, boolean z, boolean z2, long j) throws RemoteException {
         zzb();
         this.zza.zzj().zzB(str, str2, bundle, z, z2, j, 0L);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public void logEventAndBundle(String str, String str2, Bundle bundle, com.google.android.gms.internal.measurement.zzcs zzcsVar, long j) throws RemoteException {
         zzb();
         Preconditions.checkNotEmpty(str2);
@@ -193,25 +191,25 @@ public class AppMeasurementDynamiteService extends com.google.android.gms.intern
         this.zza.zzaX().zzj(new zzj(this, zzcsVar, new zzbh(str2, new zzbf(bundle), str3, j, 0L), str));
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public void logEventWithElapsedTime(String str, String str2, Bundle bundle, boolean z, boolean z2, long j, long j2) throws RemoteException {
         zzb();
         this.zza.zzj().zzB(str, str2, bundle, z, z2, j, j2);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public void logHealthData(int i, String str, IObjectWrapper iObjectWrapper, IObjectWrapper iObjectWrapper2, IObjectWrapper iObjectWrapper3) throws RemoteException {
         zzb();
         this.zza.zzaW().zzm(i, true, false, str, iObjectWrapper == null ? null : ObjectWrapper.unwrap(iObjectWrapper), iObjectWrapper2 == null ? null : ObjectWrapper.unwrap(iObjectWrapper2), iObjectWrapper3 != null ? ObjectWrapper.unwrap(iObjectWrapper3) : null);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public void onActivityCreated(IObjectWrapper iObjectWrapper, Bundle bundle, long j) throws RemoteException {
         zzb();
         onActivityCreatedByScionActivityInfo(com.google.android.gms.internal.measurement.zzdd.zza((Activity) Preconditions.checkNotNull((Activity) ObjectWrapper.unwrap(iObjectWrapper))), bundle, j);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public void onActivityCreatedByScionActivityInfo(com.google.android.gms.internal.measurement.zzdd zzddVar, Bundle bundle, long j) {
         zzb();
         zzky zzkyVar = this.zza.zzj().zza;
@@ -221,13 +219,13 @@ public class AppMeasurementDynamiteService extends com.google.android.gms.intern
         }
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public void onActivityDestroyed(IObjectWrapper iObjectWrapper, long j) throws RemoteException {
         zzb();
         onActivityDestroyedByScionActivityInfo(com.google.android.gms.internal.measurement.zzdd.zza((Activity) Preconditions.checkNotNull((Activity) ObjectWrapper.unwrap(iObjectWrapper))), j);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public void onActivityDestroyedByScionActivityInfo(com.google.android.gms.internal.measurement.zzdd zzddVar, long j) throws RemoteException {
         zzb();
         zzky zzkyVar = this.zza.zzj().zza;
@@ -237,13 +235,13 @@ public class AppMeasurementDynamiteService extends com.google.android.gms.intern
         }
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public void onActivityPaused(IObjectWrapper iObjectWrapper, long j) throws RemoteException {
         zzb();
         onActivityPausedByScionActivityInfo(com.google.android.gms.internal.measurement.zzdd.zza((Activity) Preconditions.checkNotNull((Activity) ObjectWrapper.unwrap(iObjectWrapper))), j);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public void onActivityPausedByScionActivityInfo(com.google.android.gms.internal.measurement.zzdd zzddVar, long j) throws RemoteException {
         zzb();
         zzky zzkyVar = this.zza.zzj().zza;
@@ -253,13 +251,13 @@ public class AppMeasurementDynamiteService extends com.google.android.gms.intern
         }
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public void onActivityResumed(IObjectWrapper iObjectWrapper, long j) throws RemoteException {
         zzb();
         onActivityResumedByScionActivityInfo(com.google.android.gms.internal.measurement.zzdd.zza((Activity) Preconditions.checkNotNull((Activity) ObjectWrapper.unwrap(iObjectWrapper))), j);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public void onActivityResumedByScionActivityInfo(com.google.android.gms.internal.measurement.zzdd zzddVar, long j) throws RemoteException {
         zzb();
         zzky zzkyVar = this.zza.zzj().zza;
@@ -269,13 +267,13 @@ public class AppMeasurementDynamiteService extends com.google.android.gms.intern
         }
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public void onActivitySaveInstanceState(IObjectWrapper iObjectWrapper, com.google.android.gms.internal.measurement.zzcs zzcsVar, long j) throws RemoteException {
         zzb();
         onActivitySaveInstanceStateByScionActivityInfo(com.google.android.gms.internal.measurement.zzdd.zza((Activity) Preconditions.checkNotNull((Activity) ObjectWrapper.unwrap(iObjectWrapper))), zzcsVar, j);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public void onActivitySaveInstanceStateByScionActivityInfo(com.google.android.gms.internal.measurement.zzdd zzddVar, com.google.android.gms.internal.measurement.zzcs zzcsVar, long j) throws RemoteException {
         zzb();
         zzky zzkyVar = this.zza.zzj().zza;
@@ -291,13 +289,13 @@ public class AppMeasurementDynamiteService extends com.google.android.gms.intern
         }
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public void onActivityStarted(IObjectWrapper iObjectWrapper, long j) throws RemoteException {
         zzb();
         onActivityStartedByScionActivityInfo(com.google.android.gms.internal.measurement.zzdd.zza((Activity) Preconditions.checkNotNull((Activity) ObjectWrapper.unwrap(iObjectWrapper))), j);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public void onActivityStartedByScionActivityInfo(com.google.android.gms.internal.measurement.zzdd zzddVar, long j) throws RemoteException {
         zzb();
         if (this.zza.zzj().zza != null) {
@@ -305,13 +303,13 @@ public class AppMeasurementDynamiteService extends com.google.android.gms.intern
         }
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public void onActivityStopped(IObjectWrapper iObjectWrapper, long j) throws RemoteException {
         zzb();
         onActivityStoppedByScionActivityInfo(com.google.android.gms.internal.measurement.zzdd.zza((Activity) Preconditions.checkNotNull((Activity) ObjectWrapper.unwrap(iObjectWrapper))), j);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public void onActivityStoppedByScionActivityInfo(com.google.android.gms.internal.measurement.zzdd zzddVar, long j) throws RemoteException {
         zzb();
         if (this.zza.zzj().zza != null) {
@@ -319,13 +317,13 @@ public class AppMeasurementDynamiteService extends com.google.android.gms.intern
         }
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public void performAction(Bundle bundle, com.google.android.gms.internal.measurement.zzcs zzcsVar, long j) throws RemoteException {
         zzb();
         zzcsVar.zzb(null);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public void registerOnMeasurementEventListener(com.google.android.gms.internal.measurement.zzcy zzcyVar) throws RemoteException {
         zzjq zzjqVar;
         zzb();
@@ -340,25 +338,25 @@ public class AppMeasurementDynamiteService extends com.google.android.gms.intern
         this.zza.zzj().zzV(zzjqVar);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     @Deprecated
     public void resetAnalyticsData(long j) throws RemoteException {
         zzb();
         this.zza.zzj().zzS(j, 0L);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public void resetAnalyticsDataWithElapsedTime(long j, long j2) throws RemoteException {
         zzb();
         this.zza.zzj().zzS(j, j2);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public void retrieveAndUploadBatches(final com.google.android.gms.internal.measurement.zzcv zzcvVar) {
         zzb();
-        this.zza.zzj().zzt(new Runnable() { // from class: com.google.android.gms.measurement.internal.zzo
-            @Override // java.lang.Runnable
-            public final /* synthetic */ void run() {
+        this.zza.zzj().zzt(new Runnable() {
+            @Override
+            public final void run() {
                 try {
                     zzcvVar.zze();
                 } catch (RemoteException e) {
@@ -368,7 +366,7 @@ public class AppMeasurementDynamiteService extends com.google.android.gms.intern
         });
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public void setConditionalUserProperty(Bundle bundle, long j) throws RemoteException {
         zzb();
         zzic zzicVar = this.zza;
@@ -379,29 +377,29 @@ public class AppMeasurementDynamiteService extends com.google.android.gms.intern
         }
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public void setConsent(Bundle bundle, long j) throws RemoteException {
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public void setConsentThirdParty(Bundle bundle, long j) throws RemoteException {
         zzb();
         this.zza.zzj().zzp(bundle, -20, j);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public void setCurrentScreen(IObjectWrapper iObjectWrapper, String str, String str2, long j) throws RemoteException {
         zzb();
         setCurrentScreenByScionActivityInfo(com.google.android.gms.internal.measurement.zzdd.zza((Activity) Preconditions.checkNotNull((Activity) ObjectWrapper.unwrap(iObjectWrapper))), str, str2, j);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public void setCurrentScreenByScionActivityInfo(com.google.android.gms.internal.measurement.zzdd zzddVar, String str, String str2, long j) throws RemoteException {
         zzb();
         this.zza.zzs().zzk(zzddVar, str, str2);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public void setDataCollectionEnabled(boolean z) throws RemoteException {
         zzb();
         zzlj zzj = this.zza.zzj();
@@ -410,20 +408,20 @@ public class AppMeasurementDynamiteService extends com.google.android.gms.intern
         zzj.zzu.zzaX().zzj(new zzjy(zzj, z));
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public void setDefaultEventParameters(Bundle bundle) {
         zzb();
         final zzlj zzj = this.zza.zzj();
         final Bundle bundle2 = bundle == null ? new Bundle() : new Bundle(bundle);
-        zzj.zzu.zzaX().zzj(new Runnable() { // from class: com.google.android.gms.measurement.internal.zzlf
-            @Override // java.lang.Runnable
-            public final /* synthetic */ void run() {
+        zzj.zzu.zzaX().zzj(new Runnable() {
+            @Override
+            public final void run() {
                 zzlj.this.zzag(bundle2);
             }
         });
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public void setEventInterceptor(com.google.android.gms.internal.measurement.zzcy zzcyVar) throws RemoteException {
         zzb();
         zzp zzpVar = new zzp(this, zzcyVar);
@@ -436,23 +434,23 @@ public class AppMeasurementDynamiteService extends com.google.android.gms.intern
         }
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public void setInstanceIdProvider(com.google.android.gms.internal.measurement.zzda zzdaVar) throws RemoteException {
         zzb();
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public void setMeasurementEnabled(boolean z, long j) throws RemoteException {
         zzb();
         this.zza.zzj().zzn(Boolean.valueOf(z));
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public void setMinimumSessionDuration(long j) throws RemoteException {
         zzb();
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public void setSessionTimeoutDuration(long j) throws RemoteException {
         zzb();
         zzlj zzj = this.zza.zzj();
@@ -460,7 +458,7 @@ public class AppMeasurementDynamiteService extends com.google.android.gms.intern
         zzj.zzu.zzaX().zzj(new zzka(zzj, j));
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public void setSgtmDebugInfo(Intent intent) throws RemoteException {
         zzb();
         zzlj zzj = this.zza.zzj();
@@ -485,7 +483,7 @@ public class AppMeasurementDynamiteService extends com.google.android.gms.intern
         zzicVar2.zzc().zzy(queryParameter2);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public void setUserId(final String str, long j) throws RemoteException {
         zzb();
         final zzlj zzj = this.zza.zzj();
@@ -493,9 +491,9 @@ public class AppMeasurementDynamiteService extends com.google.android.gms.intern
             zzj.zzu.zzaW().zze().zza("User ID must be non-empty or null");
             return;
         }
-        zzj.zzu.zzaX().zzj(new Runnable() { // from class: com.google.android.gms.measurement.internal.zzlg
-            @Override // java.lang.Runnable
-            public final /* synthetic */ void run() {
+        zzj.zzu.zzaX().zzj(new Runnable() {
+            @Override
+            public final void run() {
                 zzic zzicVar = zzlj.this.zzu;
                 if (zzicVar.zzv().zzq(str)) {
                     zzicVar.zzv().zzi();
@@ -505,13 +503,13 @@ public class AppMeasurementDynamiteService extends com.google.android.gms.intern
         zzj.zzK(null, "_id", str, true, j);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public void setUserProperty(String str, String str2, IObjectWrapper iObjectWrapper, boolean z, long j) throws RemoteException {
         zzb();
         this.zza.zzj().zzK(str, str2, ObjectWrapper.unwrap(iObjectWrapper), z, j);
     }
 
-    @Override // com.google.android.gms.internal.measurement.zzcp
+    @Override
     public void unregisterOnMeasurementEventListener(com.google.android.gms.internal.measurement.zzcy zzcyVar) throws RemoteException {
         zzjq zzjqVar;
         zzb();

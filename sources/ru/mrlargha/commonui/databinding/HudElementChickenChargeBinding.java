@@ -11,7 +11,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import ru.mrlargha.commonui.R;
 import ru.mrlargha.commonui.utils.ui.CustomCardView;
-/* loaded from: classes6.dex */
 public final class HudElementChickenChargeBinding implements ViewBinding {
     public final CustomCardView action;
     public final ImageView actionIc;
@@ -24,6 +23,7 @@ public final class HudElementChickenChargeBinding implements ViewBinding {
     public final CustomCardView close;
     public final TextView desc1;
     public final TextView desc2;
+    public final HudElementChickenChargeExpressBinding express;
     public final LinearLayout finalContainer;
     public final CustomCardView greenZone;
     public final CustomCardView greenZone2;
@@ -54,7 +54,7 @@ public final class HudElementChickenChargeBinding implements ViewBinding {
     public final FrameLayout zone;
     public final FrameLayout zone2;
 
-    private HudElementChickenChargeBinding(FrameLayout rootView, CustomCardView action, ImageView actionIc, TextView actionText, TextView chance1, TextView chance2, FrameLayout chickenChargeRoot, ImageView chickenGif, ImageView chickenGif2, CustomCardView close, TextView desc1, TextView desc2, LinearLayout finalContainer, CustomCardView greenZone, CustomCardView greenZone2, FrameLayout hided, ImageView ivBgLeftVariant, ImageView ivBgMain, ImageView ivBgRightVariant, ImageView ivBgText, LinearLayout main, LinearLayout main2, TextView name1, TextView name2, CustomCardView player1progressbar, FrameLayout player1target, LinearLayout player1tooltip, LinearLayout player2Info, CustomCardView player2progressbar, FrameLayout player2target, LinearLayout player2tooltip, CustomCardView redZone, CustomCardView redZone2, TextView stage, TextView tvPercentSuccess, TextView tvResult, TextView tvWaitingYou, TextView tvYouWaiting, FrameLayout zone, FrameLayout zone2) {
+    private HudElementChickenChargeBinding(FrameLayout rootView, CustomCardView action, ImageView actionIc, TextView actionText, TextView chance1, TextView chance2, FrameLayout chickenChargeRoot, ImageView chickenGif, ImageView chickenGif2, CustomCardView close, TextView desc1, TextView desc2, HudElementChickenChargeExpressBinding express, LinearLayout finalContainer, CustomCardView greenZone, CustomCardView greenZone2, FrameLayout hided, ImageView ivBgLeftVariant, ImageView ivBgMain, ImageView ivBgRightVariant, ImageView ivBgText, LinearLayout main, LinearLayout main2, TextView name1, TextView name2, CustomCardView player1progressbar, FrameLayout player1target, LinearLayout player1tooltip, LinearLayout player2Info, CustomCardView player2progressbar, FrameLayout player2target, LinearLayout player2tooltip, CustomCardView redZone, CustomCardView redZone2, TextView stage, TextView tvPercentSuccess, TextView tvResult, TextView tvWaitingYou, TextView tvYouWaiting, FrameLayout zone, FrameLayout zone2) {
         this.rootView = rootView;
         this.action = action;
         this.actionIc = actionIc;
@@ -67,6 +67,7 @@ public final class HudElementChickenChargeBinding implements ViewBinding {
         this.close = close;
         this.desc1 = desc1;
         this.desc2 = desc2;
+        this.express = express;
         this.finalContainer = finalContainer;
         this.greenZone = greenZone;
         this.greenZone2 = greenZone2;
@@ -97,7 +98,7 @@ public final class HudElementChickenChargeBinding implements ViewBinding {
         this.zone2 = zone2;
     }
 
-    @Override // androidx.viewbinding.ViewBinding
+    @Override
     public FrameLayout getRoot() {
         return this.rootView;
     }
@@ -115,6 +116,7 @@ public final class HudElementChickenChargeBinding implements ViewBinding {
     }
 
     public static HudElementChickenChargeBinding bind(View rootView) {
+        View findChildViewById;
         int i = R.id.action;
         CustomCardView customCardView = (CustomCardView) ViewBindings.findChildViewById(rootView, i);
         if (customCardView != null) {
@@ -145,7 +147,8 @@ public final class HudElementChickenChargeBinding implements ViewBinding {
                                         if (textView4 != null) {
                                             i = R.id.desc2;
                                             TextView textView5 = (TextView) ViewBindings.findChildViewById(rootView, i);
-                                            if (textView5 != null) {
+                                            if (textView5 != null && (findChildViewById = ViewBindings.findChildViewById(rootView, (i = R.id.express))) != null) {
+                                                HudElementChickenChargeExpressBinding bind = HudElementChickenChargeExpressBinding.bind(findChildViewById);
                                                 i = R.id.final_container;
                                                 LinearLayout linearLayout = (LinearLayout) ViewBindings.findChildViewById(rootView, i);
                                                 if (linearLayout != null) {
@@ -230,7 +233,7 @@ public final class HudElementChickenChargeBinding implements ViewBinding {
                                                                                                                                                             i = R.id.zone2;
                                                                                                                                                             FrameLayout frameLayout6 = (FrameLayout) ViewBindings.findChildViewById(rootView, i);
                                                                                                                                                             if (frameLayout6 != null) {
-                                                                                                                                                                return new HudElementChickenChargeBinding(frameLayout, customCardView, imageView, textView, textView2, textView3, frameLayout, imageView2, imageView3, customCardView2, textView4, textView5, linearLayout, customCardView3, customCardView4, frameLayout2, imageView4, imageView5, imageView6, imageView7, linearLayout2, linearLayout3, textView6, textView7, customCardView5, frameLayout3, linearLayout4, linearLayout5, customCardView6, frameLayout4, linearLayout6, customCardView7, customCardView8, textView8, textView9, textView10, textView11, textView12, frameLayout5, frameLayout6);
+                                                                                                                                                                return new HudElementChickenChargeBinding(frameLayout, customCardView, imageView, textView, textView2, textView3, frameLayout, imageView2, imageView3, customCardView2, textView4, textView5, bind, linearLayout, customCardView3, customCardView4, frameLayout2, imageView4, imageView5, imageView6, imageView7, linearLayout2, linearLayout3, textView6, textView7, customCardView5, frameLayout3, linearLayout4, linearLayout5, customCardView6, frameLayout4, linearLayout6, customCardView7, customCardView8, textView8, textView9, textView10, textView11, textView12, frameLayout5, frameLayout6);
                                                                                                                                                             }
                                                                                                                                                         }
                                                                                                                                                     }

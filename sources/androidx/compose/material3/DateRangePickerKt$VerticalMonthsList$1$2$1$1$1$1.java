@@ -15,18 +15,15 @@ import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
-/* compiled from: DateRangePicker.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
 final class DateRangePickerKt$VerticalMonthsList$1$2$1$1$1$1 implements Function2<Composer, Integer, Unit> {
-    final /* synthetic */ CalendarModel $calendarModel;
-    final /* synthetic */ DatePickerColors $colors;
-    final /* synthetic */ List<CustomAccessibilityAction> $customAccessibilityAction;
-    final /* synthetic */ DatePickerFormatter $dateFormatter;
-    final /* synthetic */ CalendarMonth $month;
+    final CalendarModel $calendarModel;
+    final DatePickerColors $colors;
+    final List<CustomAccessibilityAction> $customAccessibilityAction;
+    final DatePickerFormatter $dateFormatter;
+    final CalendarMonth $month;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public DateRangePickerKt$VerticalMonthsList$1$2$1$1$1$1(DatePickerFormatter datePickerFormatter, CalendarMonth calendarMonth, CalendarModel calendarModel, List<CustomAccessibilityAction> list, DatePickerColors datePickerColors) {
+    DateRangePickerKt$VerticalMonthsList$1$2$1$1$1$1(DatePickerFormatter datePickerFormatter, CalendarMonth calendarMonth, CalendarModel calendarModel, List<CustomAccessibilityAction> list, DatePickerColors datePickerColors) {
         this.$dateFormatter = datePickerFormatter;
         this.$month = calendarMonth;
         this.$calendarModel = calendarModel;
@@ -34,8 +31,8 @@ final class DateRangePickerKt$VerticalMonthsList$1$2$1$1$1$1 implements Function
         this.$colors = datePickerColors;
     }
 
-    @Override // kotlin.jvm.functions.Function2
-    public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    @Override
+    public Unit invoke(Composer composer, Integer num) {
         invoke(composer, num.intValue());
         return Unit.INSTANCE;
     }
@@ -59,8 +56,8 @@ final class DateRangePickerKt$VerticalMonthsList$1$2$1$1$1$1 implements Function
         final List<CustomAccessibilityAction> list = this.$customAccessibilityAction;
         Object rememberedValue = composer.rememberedValue();
         if (changedInstance || rememberedValue == Composer.Companion.getEmpty()) {
-            rememberedValue = new Function1() { // from class: androidx.compose.material3.DateRangePickerKt$VerticalMonthsList$1$2$1$1$1$1$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function1
+            rememberedValue = new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return DateRangePickerKt$VerticalMonthsList$1$2$1$1$1$1.invoke$lambda$1$lambda$0(list, (SemanticsPropertyReceiver) obj);
                 }
@@ -74,8 +71,7 @@ final class DateRangePickerKt$VerticalMonthsList$1$2$1$1$1$1 implements Function
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invoke$lambda$1$lambda$0(List list, SemanticsPropertyReceiver semanticsPropertyReceiver) {
+    static final Unit invoke$lambda$1$lambda$0(List list, SemanticsPropertyReceiver semanticsPropertyReceiver) {
         SemanticsPropertiesKt.setCustomActions(semanticsPropertyReceiver, list);
         return Unit.INSTANCE;
     }

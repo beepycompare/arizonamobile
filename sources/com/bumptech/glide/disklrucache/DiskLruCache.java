@@ -23,7 +23,6 @@ import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
-/* loaded from: classes4.dex */
 public final class DiskLruCache implements Closeable {
     static final long ANY_SEQUENCE_NUMBER = -1;
     private static final String CLEAN = "CLEAN";
@@ -48,8 +47,8 @@ public final class DiskLruCache implements Closeable {
     private final LinkedHashMap<String, Entry> lruEntries = new LinkedHashMap<>(0, 0.75f, true);
     private long nextSequenceNumber = 0;
     final ThreadPoolExecutor executorService = new ThreadPoolExecutor(0, 1, 60, TimeUnit.SECONDS, new LinkedBlockingQueue(), new DiskLruCacheThreadFactory());
-    private final Callable<Void> cleanupCallable = new Callable<Void>() { // from class: com.bumptech.glide.disklrucache.DiskLruCache.1
-        @Override // java.util.concurrent.Callable
+    private final Callable<Void> cleanupCallable = new Callable<Void>() {
+        @Override
         public Void call() throws Exception {
             synchronized (DiskLruCache.this) {
                 if (DiskLruCache.this.journalWriter == null) {
@@ -200,7 +199,6 @@ public final class DiskLruCache implements Closeable {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public synchronized void rebuildJournal() throws IOException {
         Writer writer = this.journalWriter;
         if (writer != null) {
@@ -295,7 +293,6 @@ public final class DiskLruCache implements Closeable {
         return edit(str, -1L);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public synchronized Editor edit(String str, long j) throws IOException {
         checkNotClosed();
         Entry entry = this.lruEntries.get(str);
@@ -335,7 +332,6 @@ public final class DiskLruCache implements Closeable {
         return this.size;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public synchronized void completeEdit(Editor editor, boolean z) throws IOException {
         Entry entry = editor.entry;
         if (entry.currentEditor != editor) {
@@ -394,7 +390,6 @@ public final class DiskLruCache implements Closeable {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public boolean journalRebuildRequired() {
         int i = this.redundantOpCount;
         return i >= 2000 && i >= this.lruEntries.size();
@@ -442,7 +437,7 @@ public final class DiskLruCache implements Closeable {
         flushWriter(this.journalWriter);
     }
 
-    @Override // java.io.Closeable, java.lang.AutoCloseable
+    @Override
     public synchronized void close() throws IOException {
         if (this.journalWriter == null) {
             return;
@@ -459,7 +454,6 @@ public final class DiskLruCache implements Closeable {
         this.journalWriter = null;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void trimToSize() throws IOException {
         while (this.size > this.maxSize) {
             remove(this.lruEntries.entrySet().iterator().next().getKey());
@@ -471,7 +465,6 @@ public final class DiskLruCache implements Closeable {
         Util.deleteContents(this.directory);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static String inputStreamToString(InputStream inputStream) throws IOException {
         return Util.readFully(new InputStreamReader(inputStream, Util.UTF_8));
     }
@@ -504,7 +497,6 @@ public final class DiskLruCache implements Closeable {
         }
     }
 
-    /* loaded from: classes4.dex */
     public final class Value {
         private final File[] files;
         private final String key;
@@ -535,7 +527,6 @@ public final class DiskLruCache implements Closeable {
         }
     }
 
-    /* loaded from: classes4.dex */
     public final class Editor {
         private boolean committed;
         private final Entry entry;
@@ -623,9 +614,7 @@ public final class DiskLruCache implements Closeable {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes4.dex */
-    public final class Entry {
+    private final class Entry {
         File[] cleanFiles;
         private Editor currentEditor;
         File[] dirtyFiles;
@@ -658,7 +647,6 @@ public final class DiskLruCache implements Closeable {
             return sb.toString();
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void setLengths(String[] strArr) throws IOException {
             if (strArr.length != DiskLruCache.this.valueCount) {
                 throw invalidLengths(strArr);
@@ -685,12 +673,11 @@ public final class DiskLruCache implements Closeable {
         }
     }
 
-    /* loaded from: classes4.dex */
     private static final class DiskLruCacheThreadFactory implements ThreadFactory {
         private DiskLruCacheThreadFactory() {
         }
 
-        @Override // java.util.concurrent.ThreadFactory
+        @Override
         public synchronized Thread newThread(Runnable runnable) {
             Thread thread;
             thread = new Thread(runnable, "glide-disk-lru-cache-thread");

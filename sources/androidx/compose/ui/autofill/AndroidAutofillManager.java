@@ -22,7 +22,6 @@ import androidx.compose.ui.semantics.SemanticsConfigurationKt;
 import androidx.compose.ui.semantics.SemanticsInfo;
 import androidx.compose.ui.semantics.SemanticsListener;
 import androidx.compose.ui.semantics.SemanticsOwner;
-import androidx.compose.ui.semantics.SemanticsProperties;
 import androidx.compose.ui.spatial.RectManager;
 import androidx.compose.ui.state.ToggleableState;
 import androidx.compose.ui.text.AnnotatedString;
@@ -35,9 +34,7 @@ import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function4;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: AndroidAutofillManager.android.kt */
 @Metadata(d1 = {"\u0000\u0086\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\b\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0002\b\u0003\b\u0001\u0018\u00002\u00020\u00012\u00020\u00022\u00020\u0003B/\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\u0006\u0010\b\u001a\u00020\t\u0012\u0006\u0010\n\u001a\u00020\u000b\u0012\u0006\u0010\f\u001a\u00020\r¢\u0006\u0004\b\u000e\u0010\u000fJ\b\u0010\u0018\u001a\u00020\u0019H\u0016J\b\u0010\u001a\u001a\u00020\u0019H\u0016J\u001c\u0010\u001b\u001a\u00020\u00192\b\u0010\u001c\u001a\u0004\u0018\u00010\u001d2\b\u0010\u001e\u001a\u0004\u0018\u00010\u001dH\u0016J\u001a\u0010\u001f\u001a\u00020\u00192\u0006\u0010 \u001a\u00020!2\b\u0010\"\u001a\u0004\u0018\u00010#H\u0016J\u000e\u0010$\u001a\u00020\u00192\u0006\u0010%\u001a\u00020&J\u0014\u0010'\u001a\u00020\u00192\f\u0010(\u001a\b\u0012\u0004\u0012\u00020*0)J\u0015\u0010-\u001a\u00020\u00192\u0006\u0010 \u001a\u00020!H\u0000¢\u0006\u0002\b.J\u0015\u0010/\u001a\u00020\u00192\u0006\u0010 \u001a\u00020!H\u0000¢\u0006\u0002\b0J\u001d\u00101\u001a\u00020\u00192\u0006\u0010 \u001a\u00020!2\u0006\u00102\u001a\u000203H\u0000¢\u0006\u0002\b4J\u0015\u00105\u001a\u00020\u00192\u0006\u0010 \u001a\u00020!H\u0000¢\u0006\u0002\b6J\u0015\u00107\u001a\u00020\u00192\u0006\u0010 \u001a\u00020!H\u0000¢\u0006\u0002\b8J\r\u0010;\u001a\u00020\u0019H\u0000¢\u0006\u0002\b<R\u001a\u0010\u0004\u001a\u00020\u0005X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0010\u0010\u0011\"\u0004\b\u0012\u0010\u0013R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0014\u001a\u00020\u0015X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0017X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010+\u001a\u00020,X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u00109\u001a\u00020:X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006="}, d2 = {"Landroidx/compose/ui/autofill/AndroidAutofillManager;", "Landroidx/compose/ui/autofill/AutofillManager;", "Landroidx/compose/ui/semantics/SemanticsListener;", "Landroidx/compose/ui/focus/FocusListener;", "platformAutofillManager", "Landroidx/compose/ui/autofill/PlatformAutofillManager;", "semanticsOwner", "Landroidx/compose/ui/semantics/SemanticsOwner;", "view", "Landroid/view/View;", "rectManager", "Landroidx/compose/ui/spatial/RectManager;", RemoteConfigConstants.RequestFieldKey.PACKAGE_NAME, "", "<init>", "(Landroidx/compose/ui/autofill/PlatformAutofillManager;Landroidx/compose/ui/semantics/SemanticsOwner;Landroid/view/View;Landroidx/compose/ui/spatial/RectManager;Ljava/lang/String;)V", "getPlatformAutofillManager", "()Landroidx/compose/ui/autofill/PlatformAutofillManager;", "setPlatformAutofillManager", "(Landroidx/compose/ui/autofill/PlatformAutofillManager;)V", "reusableRect", "Landroid/graphics/Rect;", "rootAutofillId", "Landroid/view/autofill/AutofillId;", "commit", "", "cancel", "onFocusChanged", "previous", "Landroidx/compose/ui/focus/FocusTargetModifierNode;", UpdateServiceContract.BundleKey.CURRENT, "onSemanticsChanged", "semanticsInfo", "Landroidx/compose/ui/semantics/SemanticsInfo;", "previousSemanticsConfiguration", "Landroidx/compose/ui/semantics/SemanticsConfiguration;", "populateViewStructure", "rootViewStructure", "Landroid/view/ViewStructure;", "performAutofill", "values", "Landroid/util/SparseArray;", "Landroid/view/autofill/AutofillValue;", "currentlyDisplayedIDs", "Landroidx/collection/MutableIntSet;", "requestAutofill", "requestAutofill$ui", "onPostAttach", "onPostAttach$ui", "onPostLayoutNodeReused", "previousSemanticsId", "", "onPostLayoutNodeReused$ui", "onLayoutNodeDeactivated", "onLayoutNodeDeactivated$ui", "onDetach", "onDetach$ui", "pendingAutofillCommit", "", "onEndApplyChanges", "onEndApplyChanges$ui", "ui"}, k = 1, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class AndroidAutofillManager extends AutofillManager implements SemanticsListener, FocusListener {
     public static final int $stable = 8;
     private MutableIntSet currentlyDisplayedIDs;
@@ -50,11 +47,9 @@ public final class AndroidAutofillManager extends AutofillManager implements Sem
     private final SemanticsOwner semanticsOwner;
     private final View view;
 
-    /* compiled from: AndroidAutofillManager.android.kt */
     @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
-    /* loaded from: classes.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
 
         static {
             int[] iArr = new int[ToggleableState.values().length];
@@ -96,17 +91,17 @@ public final class AndroidAutofillManager extends AutofillManager implements Sem
         this.platformAutofillManager = platformAutofillManager;
     }
 
-    @Override // androidx.compose.ui.autofill.AutofillManager
+    @Override
     public void commit() {
         this.platformAutofillManager.commit();
     }
 
-    @Override // androidx.compose.ui.autofill.AutofillManager
+    @Override
     public void cancel() {
         this.platformAutofillManager.cancel();
     }
 
-    @Override // androidx.compose.ui.focus.FocusListener
+    @Override
     public void onFocusChanged(FocusTargetModifierNode focusTargetModifierNode, FocusTargetModifierNode focusTargetModifierNode2) {
         SemanticsInfo requireSemanticsInfo;
         SemanticsConfiguration semanticsConfiguration;
@@ -126,15 +121,13 @@ public final class AndroidAutofillManager extends AutofillManager implements Sem
         isAutofillable = AndroidAutofillManager_androidKt.isAutofillable(semanticsConfiguration);
         if (isAutofillable) {
             final int semanticsId = requireSemanticsInfo.getSemanticsId();
-            this.rectManager.getRects().withRect(semanticsId, new Function4<Integer, Integer, Integer, Integer, Unit>() { // from class: androidx.compose.ui.autofill.AndroidAutofillManager$onFocusChanged$2$1
-                /* JADX INFO: Access modifiers changed from: package-private */
-                /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+            this.rectManager.getRects().withRect(semanticsId, new Function4<Integer, Integer, Integer, Integer, Unit>() {
                 {
                     super(4);
                 }
 
-                @Override // kotlin.jvm.functions.Function4
-                public /* bridge */ /* synthetic */ Unit invoke(Integer num, Integer num2, Integer num3, Integer num4) {
+                @Override
+                public Unit invoke(Integer num, Integer num2, Integer num3, Integer num4) {
                     invoke(num.intValue(), num2.intValue(), num3.intValue(), num4.intValue());
                     return Unit.INSTANCE;
                 }
@@ -149,95 +142,17 @@ public final class AndroidAutofillManager extends AutofillManager implements Sem
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:63:0x013b  */
-    /* JADX WARN: Removed duplicated region for block: B:67:0x0144  */
-    /* JADX WARN: Removed duplicated region for block: B:73:? A[RETURN, SYNTHETIC] */
-    @Override // androidx.compose.ui.semantics.SemanticsListener
+    @Override
     /*
         Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
     */
-    public void onSemanticsChanged(SemanticsInfo semanticsInfo, SemanticsConfiguration semanticsConfiguration) {
-        boolean z;
-        boolean isRelatedToAutoCommit;
-        boolean isRelatedToAutoCommit2;
-        Boolean bool;
-        AnnotatedString annotatedString;
-        AnnotatedString annotatedString2;
-        SemanticsConfiguration semanticsConfiguration2 = semanticsInfo.getSemanticsConfiguration();
-        int semanticsId = semanticsInfo.getSemanticsId();
-        String text = (semanticsConfiguration == null || (annotatedString2 = (AnnotatedString) SemanticsConfigurationKt.getOrNull(semanticsConfiguration, SemanticsProperties.INSTANCE.getInputText())) == null) ? null : annotatedString2.getText();
-        String text2 = (semanticsConfiguration2 == null || (annotatedString = (AnnotatedString) SemanticsConfigurationKt.getOrNull(semanticsConfiguration2, SemanticsProperties.INSTANCE.getInputText())) == null) ? null : annotatedString.getText();
-        boolean z2 = false;
-        if (text != text2) {
-            if (text == null) {
-                this.platformAutofillManager.notifyViewVisibilityChanged(this.view, semanticsId, true);
-            } else if (text2 == null) {
-                this.platformAutofillManager.notifyViewVisibilityChanged(this.view, semanticsId, false);
-            } else if (Intrinsics.areEqual((ContentDataType) SemanticsConfigurationKt.getOrNull(semanticsConfiguration2, SemanticsProperties.INSTANCE.getContentDataType()), ContentDataType.Companion.getText())) {
-                this.platformAutofillManager.notifyValueChanged(this.view, semanticsId, AutofillApi26Helper.INSTANCE.getAutofillTextValue(text2));
-            }
-        }
-        ToggleableState toggleableState = semanticsConfiguration != null ? (ToggleableState) SemanticsConfigurationKt.getOrNull(semanticsConfiguration, SemanticsProperties.INSTANCE.getToggleableState()) : null;
-        ToggleableState toggleableState2 = semanticsConfiguration2 != null ? (ToggleableState) SemanticsConfigurationKt.getOrNull(semanticsConfiguration2, SemanticsProperties.INSTANCE.getToggleableState()) : null;
-        if (toggleableState != toggleableState2) {
-            if (toggleableState == null) {
-                this.platformAutofillManager.notifyViewVisibilityChanged(this.view, semanticsId, true);
-            } else if (toggleableState2 == null) {
-                this.platformAutofillManager.notifyViewVisibilityChanged(this.view, semanticsId, false);
-            } else if (Intrinsics.areEqual((ContentDataType) SemanticsConfigurationKt.getOrNull(semanticsConfiguration2, SemanticsProperties.INSTANCE.getContentDataType()), ContentDataType.Companion.getToggle())) {
-                int i = WhenMappings.$EnumSwitchMapping$0[toggleableState2.ordinal()];
-                if (i == 1) {
-                    bool = true;
-                } else {
-                    bool = i != 2 ? null : false;
-                }
-                if (bool != null) {
-                    this.platformAutofillManager.notifyValueChanged(this.view, semanticsId, AutofillApi26Helper.INSTANCE.getAutofillToggleValue(bool.booleanValue()));
-                }
-            }
-        }
-        FillableData fillableData = semanticsConfiguration != null ? (FillableData) SemanticsConfigurationKt.getOrNull(semanticsConfiguration, SemanticsProperties.INSTANCE.getFillableData()) : null;
-        FillableData fillableData2 = semanticsConfiguration2 != null ? (FillableData) SemanticsConfigurationKt.getOrNull(semanticsConfiguration2, SemanticsProperties.INSTANCE.getFillableData()) : null;
-        if (!Intrinsics.areEqual(fillableData, fillableData2)) {
-            if (fillableData == null) {
-                this.platformAutofillManager.notifyViewVisibilityChanged(this.view, semanticsId, true);
-            } else {
-                PlatformAutofillManager platformAutofillManager = this.platformAutofillManager;
-                if (fillableData2 == null) {
-                    platformAutofillManager.notifyViewVisibilityChanged(this.view, semanticsId, false);
-                } else {
-                    platformAutofillManager.notifyValueChanged(this.view, semanticsId, ((AndroidFillableData) fillableData2).getAutofillValue$ui());
-                }
-            }
-        }
-        if (semanticsConfiguration != null) {
-            isRelatedToAutoCommit2 = AndroidAutofillManager_androidKt.isRelatedToAutoCommit(semanticsConfiguration);
-            if (isRelatedToAutoCommit2) {
-                z = true;
-                if (semanticsConfiguration2 != null) {
-                    isRelatedToAutoCommit = AndroidAutofillManager_androidKt.isRelatedToAutoCommit(semanticsConfiguration2);
-                    if (isRelatedToAutoCommit) {
-                        z2 = true;
-                    }
-                }
-                if (z == z2) {
-                    MutableIntSet mutableIntSet = this.currentlyDisplayedIDs;
-                    if (z2) {
-                        mutableIntSet.add(semanticsId);
-                        return;
-                    } else {
-                        mutableIntSet.remove(semanticsId);
-                        return;
-                    }
-                }
-                return;
-            }
-        }
-        z = false;
-        if (semanticsConfiguration2 != null) {
-        }
-        if (z == z2) {
-        }
+    public void onSemanticsChanged(androidx.compose.ui.semantics.SemanticsInfo r9, androidx.compose.ui.semantics.SemanticsConfiguration r10) {
+        /*
+            Method dump skipped, instructions count: 336
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.compose.ui.autofill.AndroidAutofillManager.onSemanticsChanged(androidx.compose.ui.semantics.SemanticsInfo, androidx.compose.ui.semantics.SemanticsConfiguration):void");
     }
 
     public final void populateViewStructure(ViewStructure viewStructure) {
@@ -276,15 +191,13 @@ public final class AndroidAutofillManager extends AutofillManager implements Sem
     }
 
     public final void requestAutofill$ui(final SemanticsInfo semanticsInfo) {
-        this.rectManager.getRects().withRect(semanticsInfo.getSemanticsId(), new Function4<Integer, Integer, Integer, Integer, Unit>() { // from class: androidx.compose.ui.autofill.AndroidAutofillManager$requestAutofill$1
-            /* JADX INFO: Access modifiers changed from: package-private */
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+        this.rectManager.getRects().withRect(semanticsInfo.getSemanticsId(), new Function4<Integer, Integer, Integer, Integer, Unit>() {
             {
                 super(4);
             }
 
-            @Override // kotlin.jvm.functions.Function4
-            public /* bridge */ /* synthetic */ Unit invoke(Integer num, Integer num2, Integer num3, Integer num4) {
+            @Override
+            public Unit invoke(Integer num, Integer num2, Integer num3, Integer num4) {
                 invoke(num.intValue(), num2.intValue(), num3.intValue(), num4.intValue());
                 return Unit.INSTANCE;
             }

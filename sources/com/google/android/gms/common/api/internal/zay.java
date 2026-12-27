@@ -3,20 +3,17 @@ package com.google.android.gms.common.api.internal;
 import com.google.android.gms.common.api.PendingResult;
 import com.google.android.gms.common.api.Status;
 import java.util.Objects;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 final class zay implements PendingResult.StatusListener {
-    final /* synthetic */ BasePendingResult zaa;
-    final /* synthetic */ zaaa zab;
+    final BasePendingResult zaa;
+    final zaaa zab;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zay(zaaa zaaaVar, BasePendingResult basePendingResult) {
+    zay(zaaa zaaaVar, BasePendingResult basePendingResult) {
         this.zaa = basePendingResult;
         Objects.requireNonNull(zaaaVar);
         this.zab = zaaaVar;
     }
 
-    @Override // com.google.android.gms.common.api.PendingResult.StatusListener
+    @Override
     public final void onComplete(Status status) {
         this.zab.zaf().remove(this.zaa);
     }

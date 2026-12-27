@@ -23,11 +23,9 @@ import com.google.android.material.textfield.TextInputLayout;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Collection;
-/* loaded from: classes4.dex */
 public class RangeDateSelector implements DateSelector<Pair<Long, Long>> {
-    public static final Parcelable.Creator<RangeDateSelector> CREATOR = new Parcelable.Creator<RangeDateSelector>() { // from class: com.google.android.material.datepicker.RangeDateSelector.3
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // android.os.Parcelable.Creator
+    public static final Parcelable.Creator<RangeDateSelector> CREATOR = new Parcelable.Creator<RangeDateSelector>() {
+        @Override
         public RangeDateSelector createFromParcel(Parcel parcel) {
             RangeDateSelector rangeDateSelector = new RangeDateSelector();
             rangeDateSelector.selectedStartItem = (Long) parcel.readValue(Long.class.getClassLoader());
@@ -35,8 +33,7 @@ public class RangeDateSelector implements DateSelector<Pair<Long, Long>> {
             return rangeDateSelector;
         }
 
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // android.os.Parcelable.Creator
+        @Override
         public RangeDateSelector[] newArray(int i) {
             return new RangeDateSelector[i];
         }
@@ -54,12 +51,12 @@ public class RangeDateSelector implements DateSelector<Pair<Long, Long>> {
         return j <= j2;
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public int describeContents() {
         return 0;
     }
 
-    @Override // com.google.android.material.datepicker.DateSelector
+    @Override
     public void select(long j) {
         Long l = this.selectedStartItem;
         if (l == null) {
@@ -72,13 +69,13 @@ public class RangeDateSelector implements DateSelector<Pair<Long, Long>> {
         }
     }
 
-    @Override // com.google.android.material.datepicker.DateSelector
+    @Override
     public boolean isSelectionComplete() {
         Long l = this.selectedStartItem;
         return (l == null || this.selectedEndItem == null || !isValidRange(l.longValue(), this.selectedEndItem.longValue())) ? false : true;
     }
 
-    @Override // com.google.android.material.datepicker.DateSelector
+    @Override
     public void setSelection(Pair<Long, Long> pair) {
         if (pair.first != null && pair.second != null) {
             Preconditions.checkArgument(isValidRange(pair.first.longValue(), pair.second.longValue()));
@@ -87,20 +84,19 @@ public class RangeDateSelector implements DateSelector<Pair<Long, Long>> {
         this.selectedEndItem = pair.second != null ? Long.valueOf(UtcDates.canonicalYearMonthDay(pair.second.longValue())) : null;
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // com.google.android.material.datepicker.DateSelector
+    @Override
     public Pair<Long, Long> getSelection() {
         return new Pair<>(this.selectedStartItem, this.selectedEndItem);
     }
 
-    @Override // com.google.android.material.datepicker.DateSelector
+    @Override
     public Collection<Pair<Long, Long>> getSelectedRanges() {
         ArrayList arrayList = new ArrayList();
         arrayList.add(new Pair(this.selectedStartItem, this.selectedEndItem));
         return arrayList;
     }
 
-    @Override // com.google.android.material.datepicker.DateSelector
+    @Override
     public Collection<Long> getSelectedDays() {
         ArrayList arrayList = new ArrayList();
         Long l = this.selectedStartItem;
@@ -114,7 +110,7 @@ public class RangeDateSelector implements DateSelector<Pair<Long, Long>> {
         return arrayList;
     }
 
-    @Override // com.google.android.material.datepicker.DateSelector
+    @Override
     public int getDefaultThemeResId(Context context) {
         int i;
         Resources resources = context.getResources();
@@ -127,7 +123,7 @@ public class RangeDateSelector implements DateSelector<Pair<Long, Long>> {
         return MaterialAttributes.resolveOrThrow(context, i, MaterialDatePicker.class.getCanonicalName());
     }
 
-    @Override // com.google.android.material.datepicker.DateSelector
+    @Override
     public String getSelectionDisplayString(Context context) {
         Resources resources = context.getResources();
         Long l = this.selectedStartItem;
@@ -145,7 +141,7 @@ public class RangeDateSelector implements DateSelector<Pair<Long, Long>> {
         return resources.getString(R.string.mtrl_picker_range_header_selected, dateRangeString.first, dateRangeString.second);
     }
 
-    @Override // com.google.android.material.datepicker.DateSelector
+    @Override
     public String getSelectionContentDescription(Context context) {
         String str;
         String str2;
@@ -164,7 +160,7 @@ public class RangeDateSelector implements DateSelector<Pair<Long, Long>> {
         return resources.getString(R.string.mtrl_picker_announce_current_range_selection, str, str2);
     }
 
-    @Override // com.google.android.material.datepicker.DateSelector
+    @Override
     public String getError() {
         if (TextUtils.isEmpty(this.error)) {
             return null;
@@ -172,12 +168,12 @@ public class RangeDateSelector implements DateSelector<Pair<Long, Long>> {
         return this.error.toString();
     }
 
-    @Override // com.google.android.material.datepicker.DateSelector
+    @Override
     public int getDefaultTitleResId() {
         return R.string.mtrl_picker_range_header_title;
     }
 
-    @Override // com.google.android.material.datepicker.DateSelector
+    @Override
     public void setTextInputFormat(SimpleDateFormat simpleDateFormat) {
         if (simpleDateFormat != null) {
             simpleDateFormat = (SimpleDateFormat) UtcDates.getNormalizedFormat(simpleDateFormat);
@@ -185,7 +181,7 @@ public class RangeDateSelector implements DateSelector<Pair<Long, Long>> {
         this.textInputFormat = simpleDateFormat;
     }
 
-    @Override // com.google.android.material.datepicker.DateSelector
+    @Override
     public View onCreateTextInputView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle, CalendarConstraints calendarConstraints, final OnSelectionChangedListener<Pair<Long, Long>> onSelectionChangedListener) {
         String defaultTextInputHint;
         View inflate = layoutInflater.inflate(R.layout.mtrl_picker_text_input_date_range, viewGroup, false);
@@ -232,27 +228,27 @@ public class RangeDateSelector implements DateSelector<Pair<Long, Long>> {
         SpannableString verbatimTextInputHint = UtcDates.getVerbatimTextInputHint(str);
         textInputLayout.setPlaceholderText(verbatimTextInputHint);
         textInputLayout2.setPlaceholderText(verbatimTextInputHint);
-        editText.addTextChangedListener(new DateFormatTextWatcher(str, simpleDateFormat2, textInputLayout, calendarConstraints) { // from class: com.google.android.material.datepicker.RangeDateSelector.1
-            @Override // com.google.android.material.datepicker.DateFormatTextWatcher
+        editText.addTextChangedListener(new DateFormatTextWatcher(str, simpleDateFormat2, textInputLayout, calendarConstraints) {
+            @Override
             void onValidDate(Long l3) {
                 RangeDateSelector.this.proposedTextStart = l3;
                 RangeDateSelector.this.updateIfValidTextProposal(textInputLayout, textInputLayout2, onSelectionChangedListener);
             }
 
-            @Override // com.google.android.material.datepicker.DateFormatTextWatcher
+            @Override
             void onInvalidDate() {
                 RangeDateSelector.this.proposedTextStart = null;
                 RangeDateSelector.this.updateIfValidTextProposal(textInputLayout, textInputLayout2, onSelectionChangedListener);
             }
         });
-        editText2.addTextChangedListener(new DateFormatTextWatcher(str, simpleDateFormat2, textInputLayout2, calendarConstraints) { // from class: com.google.android.material.datepicker.RangeDateSelector.2
-            @Override // com.google.android.material.datepicker.DateFormatTextWatcher
+        editText2.addTextChangedListener(new DateFormatTextWatcher(str, simpleDateFormat2, textInputLayout2, calendarConstraints) {
+            @Override
             void onValidDate(Long l3) {
                 RangeDateSelector.this.proposedTextEnd = l3;
                 RangeDateSelector.this.updateIfValidTextProposal(textInputLayout, textInputLayout2, onSelectionChangedListener);
             }
 
-            @Override // com.google.android.material.datepicker.DateFormatTextWatcher
+            @Override
             void onInvalidDate() {
                 RangeDateSelector.this.proposedTextEnd = null;
                 RangeDateSelector.this.updateIfValidTextProposal(textInputLayout, textInputLayout2, onSelectionChangedListener);
@@ -264,7 +260,6 @@ public class RangeDateSelector implements DateSelector<Pair<Long, Long>> {
         return inflate;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void updateIfValidTextProposal(TextInputLayout textInputLayout, TextInputLayout textInputLayout2, OnSelectionChangedListener<Pair<Long, Long>> onSelectionChangedListener) {
         Long l = this.proposedTextStart;
         if (l == null || this.proposedTextEnd == null) {
@@ -306,7 +301,7 @@ public class RangeDateSelector implements DateSelector<Pair<Long, Long>> {
         textInputLayout2.setError(" ");
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public void writeToParcel(Parcel parcel, int i) {
         parcel.writeValue(this.selectedStartItem);
         parcel.writeValue(this.selectedEndItem);

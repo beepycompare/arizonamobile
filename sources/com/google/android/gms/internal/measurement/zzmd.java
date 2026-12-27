@@ -1,6 +1,4 @@
 package com.google.android.gms.internal.measurement;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzmd extends zzadu implements zzafd {
     private static final zzmd zzg;
     private static volatile zzafj zzh;
@@ -25,14 +23,12 @@ public final class zzmd extends zzadu implements zzafd {
         return zzg;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zzd(int i) {
+    final void zzd(int i) {
         this.zze = i - 2;
         this.zzb |= 1;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ void zze(int i) {
+    final void zze(int i) {
         if (i == 1) {
             throw new IllegalArgumentException("Can't get the number of an unknown enum value.");
         }
@@ -40,9 +36,8 @@ public final class zzmd extends zzadu implements zzafd {
         this.zzb |= 2;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.google.android.gms.internal.measurement.zzadu
-    public final Object zzg(int i, Object obj, Object obj2) {
+    @Override
+    protected final Object zzg(int i, Object obj, Object obj2) {
         zzafj zzafjVar;
         int i2 = i - 1;
         if (i2 != 0) {

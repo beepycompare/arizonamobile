@@ -4,23 +4,20 @@ import io.appmetrica.analytics.coreutils.internal.time.SystemTimeProvider;
 import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
-/* loaded from: classes5.dex */
 public final class C2 {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final C0684wf f490a;
+    public final C0685wf f489a;
     public final long b;
     public final long c;
     public final SystemTimeProvider d;
     public final Map e;
 
-    public C2(C0260g5 c0260g5, C0684wf c0684wf) {
-        this.f490a = c0684wf;
-        c0260g5.b();
+    public C2(C0261g5 c0261g5, C0685wf c0685wf) {
+        this.f489a = c0685wf;
+        c0261g5.b();
         this.b = TimeUnit.MINUTES.toMillis(1L);
         this.c = TimeUnit.DAYS.toMillis(7L);
         this.d = new SystemTimeProvider();
-        Map<String, Long> f = c0684wf.f();
+        Map<String, Long> f = c0685wf.f();
         a(f);
         this.e = f;
     }

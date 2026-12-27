@@ -20,7 +20,6 @@ import java.io.Serializable;
 import java.math.RoundingMode;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class BloomFilter<T> implements Predicate<T>, Serializable {
     private static final long serialVersionUID = 912559;
     private final BloomFilterStrategies.LockFreeBitArray bits;
@@ -28,9 +27,7 @@ public final class BloomFilter<T> implements Predicate<T>, Serializable {
     private final int numHashFunctions;
     private final Strategy strategy;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public interface Strategy extends Serializable {
+    interface Strategy extends Serializable {
         <T> boolean mightContain(@ParametricNullness T object, Funnel<? super T> funnel, int numHashFunctions, BloomFilterStrategies.LockFreeBitArray bits);
 
         int ordinal();
@@ -55,7 +52,7 @@ public final class BloomFilter<T> implements Predicate<T>, Serializable {
         return this.strategy.mightContain(object, this.funnel, this.numHashFunctions, this.bits);
     }
 
-    @Override // com.google.common.base.Predicate
+    @Override
     @Deprecated
     public boolean apply(@ParametricNullness T input) {
         return mightContain(input);
@@ -95,7 +92,7 @@ public final class BloomFilter<T> implements Predicate<T>, Serializable {
         this.bits.putAll(that.bits);
     }
 
-    @Override // com.google.common.base.Predicate
+    @Override
     public boolean equals(@CheckForNull Object object) {
         if (object == this) {
             return true;
@@ -166,7 +163,6 @@ public final class BloomFilter<T> implements Predicate<T>, Serializable {
         throw new InvalidObjectException("Use SerializedForm");
     }
 
-    /* loaded from: classes4.dex */
     private static class SerialForm<T> implements Serializable {
         private static final long serialVersionUID = 1;
         final long[] data;

@@ -9,7 +9,6 @@ import io.reactivex.internal.disposables.EmptyDisposable;
 import io.reactivex.internal.functions.ObjectHelper;
 import io.reactivex.internal.operators.observable.ObservableReduceSeedSingle;
 import java.util.concurrent.Callable;
-/* loaded from: classes5.dex */
 public final class ObservableReduceWithSingle<T, R> extends Single<R> {
     final BiFunction<R, ? super T, R> reducer;
     final Callable<R> seedSupplier;
@@ -21,7 +20,7 @@ public final class ObservableReduceWithSingle<T, R> extends Single<R> {
         this.reducer = biFunction;
     }
 
-    @Override // io.reactivex.Single
+    @Override
     protected void subscribeActual(SingleObserver<? super R> singleObserver) {
         try {
             this.source.subscribe(new ObservableReduceSeedSingle.ReduceSeedObserver(singleObserver, this.reducer, ObjectHelper.requireNonNull(this.seedSupplier.call(), "The seedSupplier returned a null value")));

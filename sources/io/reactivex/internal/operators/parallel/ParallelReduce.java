@@ -11,7 +11,6 @@ import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.Callable;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class ParallelReduce<T, R> extends ParallelFlowable<R> {
     final Callable<R> initialSupplier;
     final BiFunction<R, ? super T, R> reducer;
@@ -23,7 +22,7 @@ public final class ParallelReduce<T, R> extends ParallelFlowable<R> {
         this.reducer = biFunction;
     }
 
-    @Override // io.reactivex.parallel.ParallelFlowable
+    @Override
     public void subscribe(Subscriber<? super R>[] subscriberArr) {
         if (validate(subscriberArr)) {
             int length = subscriberArr.length;
@@ -47,12 +46,11 @@ public final class ParallelReduce<T, R> extends ParallelFlowable<R> {
         }
     }
 
-    @Override // io.reactivex.parallel.ParallelFlowable
+    @Override
     public int parallelism() {
         return this.source.parallelism();
     }
 
-    /* loaded from: classes5.dex */
     static final class ParallelReduceSubscriber<T, R> extends DeferredScalarSubscriber<T, R> {
         private static final long serialVersionUID = 8200530050639449080L;
         R accumulator;
@@ -65,7 +63,7 @@ public final class ParallelReduce<T, R> extends ParallelFlowable<R> {
             this.reducer = biFunction;
         }
 
-        @Override // io.reactivex.internal.subscribers.DeferredScalarSubscriber, io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
@@ -74,7 +72,7 @@ public final class ParallelReduce<T, R> extends ParallelFlowable<R> {
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             if (this.done) {
                 return;
@@ -88,7 +86,7 @@ public final class ParallelReduce<T, R> extends ParallelFlowable<R> {
             }
         }
 
-        @Override // io.reactivex.internal.subscribers.DeferredScalarSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             if (this.done) {
                 RxJavaPlugins.onError(th);
@@ -99,7 +97,7 @@ public final class ParallelReduce<T, R> extends ParallelFlowable<R> {
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.internal.subscribers.DeferredScalarSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             if (this.done) {
                 return;
@@ -110,7 +108,7 @@ public final class ParallelReduce<T, R> extends ParallelFlowable<R> {
             complete(r);
         }
 
-        @Override // io.reactivex.internal.subscribers.DeferredScalarSubscriber, io.reactivex.internal.subscriptions.DeferredScalarSubscription, org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             super.cancel();
             this.upstream.cancel();

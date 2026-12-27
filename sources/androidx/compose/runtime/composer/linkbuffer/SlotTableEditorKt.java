@@ -10,13 +10,11 @@ import androidx.compose.runtime.tooling.ComposeStackTraceFrame;
 import java.util.List;
 import kotlin.Metadata;
 import kotlin.collections.CollectionsKt;
-/* compiled from: SlotTableEditor.kt */
 @Metadata(d1 = {"\u0000*\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\u001a\u0014\u0010\u0000\u001a\u00020\u0001*\u00020\u00022\u0006\u0010\u0003\u001a\u00020\u0004H\u0000\u001a\u0014\u0010\u0005\u001a\u00020\u0001*\u00020\u00022\u0006\u0010\u0003\u001a\u00020\u0004H\u0000\u001a(\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\b0\u0007*\u00020\u00022\n\b\u0002\u0010\t\u001a\u0004\u0018\u00010\n2\b\b\u0002\u0010\u000b\u001a\u00020\fH\u0000¨\u0006\r"}, d2 = {"removeGroupAndForgetSlots", "", "Landroidx/compose/runtime/composer/linkbuffer/SlotTableEditor;", "rememberManager", "Landroidx/compose/runtime/composer/RememberManager;", "deactivateGroup", "buildTrace", "", "Landroidx/compose/runtime/tooling/ComposeStackTraceFrame;", "child", "", "group", "", "runtime"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class SlotTableEditorKt {
     public static final void removeGroupAndForgetSlots(SlotTableEditor slotTableEditor, final RememberManager rememberManager) {
-        slotTableEditor.visitSlotsInRememberOrder(slotTableEditor.getCurrentGroup(), new SlotTableEditor.VisitSlotsInRememberOrderCallback() { // from class: androidx.compose.runtime.composer.linkbuffer.SlotTableEditorKt$$ExternalSyntheticLambda1
-            @Override // androidx.compose.runtime.composer.linkbuffer.SlotTableEditor.VisitSlotsInRememberOrderCallback
+        slotTableEditor.visitSlotsInRememberOrder(slotTableEditor.getCurrentGroup(), new SlotTableEditor.VisitSlotsInRememberOrderCallback() {
+            @Override
             public final boolean visit(int i, int i2, Object obj) {
                 return SlotTableEditorKt.removeGroupAndForgetSlots$lambda$0(RememberManager.this, i, i2, obj);
             }
@@ -24,8 +22,7 @@ public final class SlotTableEditorKt {
         SlotTableEditor.removeGroup$default(slotTableEditor, false, 1, null);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean removeGroupAndForgetSlots$lambda$0(RememberManager rememberManager, int i, int i2, Object obj) {
+    static final boolean removeGroupAndForgetSlots$lambda$0(RememberManager rememberManager, int i, int i2, Object obj) {
         if (obj instanceof ComposeNodeLifecycleCallback) {
             rememberManager.releasing((ComposeNodeLifecycleCallback) obj);
         }
@@ -40,16 +37,15 @@ public final class SlotTableEditorKt {
     }
 
     public static final void deactivateGroup(final SlotTableEditor slotTableEditor, final RememberManager rememberManager) {
-        slotTableEditor.visitSlotsInRememberOrder(slotTableEditor.getCurrentGroup(), new SlotTableEditor.VisitSlotsInRememberOrderCallback() { // from class: androidx.compose.runtime.composer.linkbuffer.SlotTableEditorKt$$ExternalSyntheticLambda0
-            @Override // androidx.compose.runtime.composer.linkbuffer.SlotTableEditor.VisitSlotsInRememberOrderCallback
+        slotTableEditor.visitSlotsInRememberOrder(slotTableEditor.getCurrentGroup(), new SlotTableEditor.VisitSlotsInRememberOrderCallback() {
+            @Override
             public final boolean visit(int i, int i2, Object obj) {
                 return SlotTableEditorKt.deactivateGroup$lambda$0(SlotTableEditor.this, rememberManager, i, i2, obj);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean deactivateGroup$lambda$0(SlotTableEditor slotTableEditor, RememberManager rememberManager, int i, int i2, Object obj) {
+    static final boolean deactivateGroup$lambda$0(SlotTableEditor slotTableEditor, RememberManager rememberManager, int i, int i2, Object obj) {
         if (obj instanceof ComposeNodeLifecycleCallback) {
             slotTableEditor.flagsOf(i);
             if (i2 == 0) {
@@ -72,7 +68,7 @@ public final class SlotTableEditorKt {
         }
     }
 
-    public static /* synthetic */ List buildTrace$default(SlotTableEditor slotTableEditor, Object obj, int i, int i2, Object obj2) {
+    public static List buildTrace$default(SlotTableEditor slotTableEditor, Object obj, int i, int i2, Object obj2) {
         if ((i2 & 1) != 0) {
             obj = null;
         }

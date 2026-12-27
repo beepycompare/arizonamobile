@@ -13,7 +13,6 @@ import com.google.android.material.color.MaterialColors;
 import com.google.android.material.math.MathUtils;
 import com.google.android.material.progressindicator.DrawingDelegate;
 import java.util.ArrayList;
-/* loaded from: classes4.dex */
 final class CircularDrawingDelegate extends DrawingDelegate<CircularProgressIndicatorSpec> {
     private static final float QUARTER_CIRCLE_CONTROL_HANDLE_LENGTH = 0.5522848f;
     private static final float ROUND_CAP_RAMP_DOWN_THRESHHOLD = 0.01f;
@@ -30,31 +29,27 @@ final class CircularDrawingDelegate extends DrawingDelegate<CircularProgressIndi
     private final Pair<DrawingDelegate<CircularProgressIndicatorSpec>.PathPoint, DrawingDelegate<CircularProgressIndicatorSpec>.PathPoint> endPoints;
     private float totalTrackLengthFraction;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.material.progressindicator.DrawingDelegate
-    public void drawStopIndicator(Canvas canvas, Paint paint, int i, int i2) {
+    @Override
+    void drawStopIndicator(Canvas canvas, Paint paint, int i, int i2) {
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public CircularDrawingDelegate(CircularProgressIndicatorSpec circularProgressIndicatorSpec) {
+    CircularDrawingDelegate(CircularProgressIndicatorSpec circularProgressIndicatorSpec) {
         super(circularProgressIndicatorSpec);
         this.arcBounds = new RectF();
         this.endPoints = new Pair<>(new DrawingDelegate.PathPoint(), new DrawingDelegate.PathPoint());
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.material.progressindicator.DrawingDelegate
-    public int getPreferredWidth() {
+    @Override
+    int getPreferredWidth() {
         return getSize();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.material.progressindicator.DrawingDelegate
-    public int getPreferredHeight() {
+    @Override
+    int getPreferredHeight() {
         return getSize();
     }
 
-    @Override // com.google.android.material.progressindicator.DrawingDelegate
+    @Override
     void adjustCanvas(Canvas canvas, Rect rect, float f, boolean z, boolean z2) {
         float width = rect.width() / getPreferredWidth();
         float height = rect.height() / getPreferredHeight();
@@ -89,9 +84,8 @@ final class CircularDrawingDelegate extends DrawingDelegate<CircularProgressIndi
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.material.progressindicator.DrawingDelegate
-    public void fillIndicator(Canvas canvas, Paint paint, DrawingDelegate.ActiveIndicator activeIndicator, int i) {
+    @Override
+    void fillIndicator(Canvas canvas, Paint paint, DrawingDelegate.ActiveIndicator activeIndicator, int i) {
         int compositeARGBWithAlpha = MaterialColors.compositeARGBWithAlpha(activeIndicator.color, i);
         canvas.save();
         canvas.rotate(activeIndicator.rotationDegree);
@@ -100,9 +94,8 @@ final class CircularDrawingDelegate extends DrawingDelegate<CircularProgressIndi
         canvas.restore();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.material.progressindicator.DrawingDelegate
-    public void fillTrack(Canvas canvas, Paint paint, float f, float f2, int i, int i2, int i3) {
+    @Override
+    void fillTrack(Canvas canvas, Paint paint, float f, float f2, int i, int i2, int i3) {
         int compositeARGBWithAlpha = MaterialColors.compositeARGBWithAlpha(i, i2);
         this.drawingDeterminateIndicator = false;
         drawArc(canvas, paint, f, f2, compositeARGBWithAlpha, i3, i3, 0.0f, 0.0f, false);
@@ -215,9 +208,8 @@ final class CircularDrawingDelegate extends DrawingDelegate<CircularProgressIndi
         canvas.restore();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    @Override // com.google.android.material.progressindicator.DrawingDelegate
-    public void invalidateCachedPaths() {
+    @Override
+    void invalidateCachedPaths() {
         this.cachedActivePath.rewind();
         this.cachedActivePath.moveTo(1.0f, 0.0f);
         for (int i = 0; i < 2; i++) {

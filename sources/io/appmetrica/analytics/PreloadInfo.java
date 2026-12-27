@@ -3,21 +3,15 @@ package io.appmetrica.analytics;
 import io.appmetrica.analytics.coreutils.internal.collection.CollectionUtils;
 import java.util.HashMap;
 import java.util.Map;
-/* loaded from: classes5.dex */
 public class PreloadInfo {
-
-    /* renamed from: a  reason: collision with root package name */
-    private final String f222a;
+    private final String f221a;
     private final Map b;
 
-    /* loaded from: classes5.dex */
     public static class Builder {
-
-        /* renamed from: a  reason: collision with root package name */
-        private final String f223a;
+        private final String f222a;
         private final HashMap b;
 
-        /* synthetic */ Builder(String str, int i) {
+        Builder(String str, int i) {
             this(str);
         }
 
@@ -33,12 +27,12 @@ public class PreloadInfo {
         }
 
         private Builder(String str) {
-            this.f223a = str;
+            this.f222a = str;
             this.b = new HashMap();
         }
     }
 
-    /* synthetic */ PreloadInfo(Builder builder, int i) {
+    PreloadInfo(Builder builder, int i) {
         this(builder);
     }
 
@@ -51,11 +45,11 @@ public class PreloadInfo {
     }
 
     public String getTrackingId() {
-        return this.f222a;
+        return this.f221a;
     }
 
     private PreloadInfo(Builder builder) {
-        this.f222a = builder.f223a;
+        this.f221a = builder.f222a;
         this.b = CollectionUtils.unmodifiableMapCopy(builder.b);
     }
 }

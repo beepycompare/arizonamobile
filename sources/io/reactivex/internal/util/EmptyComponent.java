@@ -9,36 +9,35 @@ import io.reactivex.disposables.Disposable;
 import io.reactivex.plugins.RxJavaPlugins;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public enum EmptyComponent implements FlowableSubscriber<Object>, Observer<Object>, MaybeObserver<Object>, SingleObserver<Object>, CompletableObserver, Subscription, Disposable {
     INSTANCE;
 
-    @Override // org.reactivestreams.Subscription
+    @Override
     public void cancel() {
     }
 
-    @Override // io.reactivex.disposables.Disposable
+    @Override
     public void dispose() {
     }
 
-    @Override // io.reactivex.disposables.Disposable
+    @Override
     public boolean isDisposed() {
         return true;
     }
 
-    @Override // org.reactivestreams.Subscriber
+    @Override
     public void onComplete() {
     }
 
-    @Override // org.reactivestreams.Subscriber
+    @Override
     public void onNext(Object obj) {
     }
 
-    @Override // io.reactivex.MaybeObserver
+    @Override
     public void onSuccess(Object obj) {
     }
 
-    @Override // org.reactivestreams.Subscription
+    @Override
     public void request(long j) {
     }
 
@@ -50,17 +49,17 @@ public enum EmptyComponent implements FlowableSubscriber<Object>, Observer<Objec
         return INSTANCE;
     }
 
-    @Override // io.reactivex.Observer
+    @Override
     public void onSubscribe(Disposable disposable) {
         disposable.dispose();
     }
 
-    @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+    @Override
     public void onSubscribe(Subscription subscription) {
         subscription.cancel();
     }
 
-    @Override // org.reactivestreams.Subscriber
+    @Override
     public void onError(Throwable th) {
         RxJavaPlugins.onError(th);
     }

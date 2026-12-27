@@ -5,7 +5,6 @@ import android.content.res.AssetFileDescriptor;
 import android.net.Uri;
 import java.io.FileNotFoundException;
 import java.io.IOException;
-/* loaded from: classes4.dex */
 public final class AssetFileDescriptorLocalUriFetcher extends LocalUriFetcher<AssetFileDescriptor> {
     public AssetFileDescriptorLocalUriFetcher(ContentResolver contentResolver, Uri uri) {
         super(contentResolver, uri);
@@ -15,9 +14,7 @@ public final class AssetFileDescriptorLocalUriFetcher extends LocalUriFetcher<As
         super(contentResolver, uri, z);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // com.bumptech.glide.load.data.LocalUriFetcher
+    @Override
     public AssetFileDescriptor loadResource(Uri uri, ContentResolver contentResolver) throws FileNotFoundException {
         AssetFileDescriptor openAssetFileDescriptor = openAssetFileDescriptor(uri);
         if (openAssetFileDescriptor != null) {
@@ -26,13 +23,12 @@ public final class AssetFileDescriptorLocalUriFetcher extends LocalUriFetcher<As
         throw new FileNotFoundException("FileDescriptor is null for: " + uri);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.bumptech.glide.load.data.LocalUriFetcher
+    @Override
     public void close(AssetFileDescriptor assetFileDescriptor) throws IOException {
         assetFileDescriptor.close();
     }
 
-    @Override // com.bumptech.glide.load.data.DataFetcher
+    @Override
     public Class<AssetFileDescriptor> getDataClass() {
         return AssetFileDescriptor.class;
     }

@@ -12,7 +12,6 @@ import java.util.concurrent.ScheduledThreadPoolExecutor;
 import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
-/* loaded from: classes5.dex */
 public final class SchedulerPoolFactory {
     public static final boolean PURGE_ENABLED;
     static final String PURGE_ENABLED_KEY = "rx2.purge-enabled";
@@ -90,12 +89,11 @@ public final class SchedulerPoolFactory {
         return z3;
     }
 
-    /* loaded from: classes5.dex */
     static final class SystemPropertyAccessor implements Function<String, String> {
         SystemPropertyAccessor() {
         }
 
-        @Override // io.reactivex.functions.Function
+        @Override
         public String apply(String str) throws Exception {
             return System.getProperty(str);
         }
@@ -113,13 +111,11 @@ public final class SchedulerPoolFactory {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class ScheduledTask implements Runnable {
+    static final class ScheduledTask implements Runnable {
         ScheduledTask() {
         }
 
-        @Override // java.lang.Runnable
+        @Override
         public void run() {
             Iterator it = new ArrayList(SchedulerPoolFactory.POOLS.keySet()).iterator();
             while (it.hasNext()) {

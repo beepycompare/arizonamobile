@@ -10,22 +10,18 @@ import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: DateRangeInput.kt */
 @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes.dex */
-public final class DateRangeInputKt$DateRangeInputContent$2$2 implements Function2<Composer, Integer, Unit> {
-    final /* synthetic */ String $pattern;
-    final /* synthetic */ String $startRangeText;
+final class DateRangeInputKt$DateRangeInputContent$2$2 implements Function2<Composer, Integer, Unit> {
+    final String $pattern;
+    final String $startRangeText;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public DateRangeInputKt$DateRangeInputContent$2$2(String str, String str2) {
+    DateRangeInputKt$DateRangeInputContent$2$2(String str, String str2) {
         this.$startRangeText = str;
         this.$pattern = str2;
     }
 
-    @Override // kotlin.jvm.functions.Function2
-    public /* bridge */ /* synthetic */ Unit invoke(Composer composer, Integer num) {
+    @Override
+    public Unit invoke(Composer composer, Integer num) {
         invoke(composer, num.intValue());
         return Unit.INSTANCE;
     }
@@ -47,8 +43,8 @@ public final class DateRangeInputKt$DateRangeInputContent$2$2 implements Functio
         final String str3 = this.$pattern;
         Object rememberedValue = composer.rememberedValue();
         if (changed || rememberedValue == Composer.Companion.getEmpty()) {
-            rememberedValue = new Function1() { // from class: androidx.compose.material3.DateRangeInputKt$DateRangeInputContent$2$2$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function1
+            rememberedValue = new Function1() {
+                @Override
                 public final Object invoke(Object obj) {
                     return DateRangeInputKt$DateRangeInputContent$2$2.invoke$lambda$1$lambda$0(str2, str3, (SemanticsPropertyReceiver) obj);
                 }
@@ -62,8 +58,7 @@ public final class DateRangeInputKt$DateRangeInputContent$2$2 implements Functio
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit invoke$lambda$1$lambda$0(String str, String str2, SemanticsPropertyReceiver semanticsPropertyReceiver) {
+    static final Unit invoke$lambda$1$lambda$0(String str, String str2, SemanticsPropertyReceiver semanticsPropertyReceiver) {
         SemanticsPropertiesKt.setContentDescription(semanticsPropertyReceiver, str + ", " + str2);
         return Unit.INSTANCE;
     }

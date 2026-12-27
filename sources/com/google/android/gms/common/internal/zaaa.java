@@ -5,8 +5,6 @@ import android.os.Parcelable;
 import com.google.android.gms.common.api.Scope;
 import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class zaaa extends AbstractSafeParcelable {
     public static final Parcelable.Creator<zaaa> CREATOR = new zaab();
     final int zaa;
@@ -15,15 +13,14 @@ public final class zaaa extends AbstractSafeParcelable {
     @Deprecated
     private final Scope[] zad;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zaaa(int i, int i2, int i3, Scope[] scopeArr) {
+    zaaa(int i, int i2, int i3, Scope[] scopeArr) {
         this.zaa = i;
         this.zab = i2;
         this.zac = i3;
         this.zad = scopeArr;
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public final void writeToParcel(Parcel parcel, int i) {
         int i2 = this.zaa;
         int beginObjectHeader = SafeParcelWriter.beginObjectHeader(parcel);

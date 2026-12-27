@@ -27,12 +27,9 @@ import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: SocialContent.kt */
 @Metadata(d1 = {"\u0000$\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\u001a;\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\u0012\u0010\u0004\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u00010\u0005H\u0001b\u0002\b\bb\f\b\t\u0012\b\b\n\u0012\u0004\b\b(\u000b¢\u0006\u0002\u0010\u0007¨\u0006\f"}, d2 = {"SocialContent", "", "uiState", "Lcom/miami/game/feature/home/ui/model/HomeUiState;", "onClickSocial", "Lkotlin/Function1;", "", "(Lcom/miami/game/feature/home/ui/model/HomeUiState;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;I)V", "Landroidx/compose/runtime/Composable;", "Landroidx/compose/runtime/ComposableTarget;", "applier", "androidx.compose.ui.UiComposable", "home"}, k = 2, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes5.dex */
 public final class SocialContentKt {
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit SocialContent$lambda$1(HomeUiState homeUiState, Function1 function1, int i, Composer composer, int i2) {
+    static final Unit SocialContent$lambda$1(HomeUiState homeUiState, Function1 function1, int i, Composer composer, int i2) {
         SocialContent(homeUiState, function1, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
@@ -92,8 +89,8 @@ public final class SocialContentKt {
             boolean z = (i3 == 32) | (i4 == 4);
             Object rememberedValue = startRestartGroup.rememberedValue();
             if (z || rememberedValue == Composer.Companion.getEmpty()) {
-                rememberedValue = new Function0() { // from class: com.miami.game.feature.home.ui.compose.SocialContentKt$$ExternalSyntheticLambda0
-                    @Override // kotlin.jvm.functions.Function0
+                rememberedValue = new Function0() {
+                    @Override
                     public final Object invoke() {
                         Unit SocialContent$lambda$0$0$0;
                         SocialContent$lambda$0$0$0 = SocialContentKt.SocialContent$lambda$0$0$0(Function1.this, uiState);
@@ -108,8 +105,8 @@ public final class SocialContentKt {
             boolean z2 = (i3 == 32) | (i4 == 4);
             Object rememberedValue2 = startRestartGroup.rememberedValue();
             if (z2 || rememberedValue2 == Composer.Companion.getEmpty()) {
-                rememberedValue2 = new Function0() { // from class: com.miami.game.feature.home.ui.compose.SocialContentKt$$ExternalSyntheticLambda1
-                    @Override // kotlin.jvm.functions.Function0
+                rememberedValue2 = new Function0() {
+                    @Override
                     public final Object invoke() {
                         Unit SocialContent$lambda$0$1$0;
                         SocialContent$lambda$0$1$0 = SocialContentKt.SocialContent$lambda$0$1$0(Function1.this, uiState);
@@ -124,8 +121,8 @@ public final class SocialContentKt {
             boolean z3 = (i3 == 32) | (i4 == 4);
             Object rememberedValue3 = startRestartGroup.rememberedValue();
             if (z3 || rememberedValue3 == Composer.Companion.getEmpty()) {
-                rememberedValue3 = new Function0() { // from class: com.miami.game.feature.home.ui.compose.SocialContentKt$$ExternalSyntheticLambda2
-                    @Override // kotlin.jvm.functions.Function0
+                rememberedValue3 = new Function0() {
+                    @Override
                     public final Object invoke() {
                         Unit SocialContent$lambda$0$2$0;
                         SocialContent$lambda$0$2$0 = SocialContentKt.SocialContent$lambda$0$2$0(Function1.this, uiState);
@@ -135,7 +132,7 @@ public final class SocialContentKt {
                 startRestartGroup.updateRememberedValue(rememberedValue3);
             }
             ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-            ScalingButtonKt.ScalingButton((Function0) rememberedValue3, null, ComposableSingletons$SocialContentKt.INSTANCE.m9871getLambda$2110633905$home(), startRestartGroup, RendererCapabilities.DECODER_SUPPORT_MASK, 2);
+            ScalingButtonKt.ScalingButton((Function0) rememberedValue3, null, ComposableSingletons$SocialContentKt.INSTANCE.m9872getLambda$2110633905$home(), startRestartGroup, RendererCapabilities.DECODER_SUPPORT_MASK, 2);
             ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
             ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
             startRestartGroup.endNode();
@@ -148,8 +145,8 @@ public final class SocialContentKt {
         }
         ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
         if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: com.miami.game.feature.home.ui.compose.SocialContentKt$$ExternalSyntheticLambda3
-                @Override // kotlin.jvm.functions.Function2
+            endRestartGroup.updateScope(new Function2() {
+                @Override
                 public final Object invoke(Object obj, Object obj2) {
                     return SocialContentKt.SocialContent$lambda$1(HomeUiState.this, onClickSocial, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
@@ -157,19 +154,16 @@ public final class SocialContentKt {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit SocialContent$lambda$0$0$0(Function1 function1, HomeUiState homeUiState) {
         function1.invoke(homeUiState.getDiscLink());
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit SocialContent$lambda$0$1$0(Function1 function1, HomeUiState homeUiState) {
         function1.invoke(homeUiState.getTgLink());
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit SocialContent$lambda$0$2$0(Function1 function1, HomeUiState homeUiState) {
         function1.invoke(homeUiState.getVkLink());
         return Unit.INSTANCE;

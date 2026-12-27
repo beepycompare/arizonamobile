@@ -9,13 +9,9 @@ import com.google.android.gms.measurement.internal.zzjp;
 import com.google.android.gms.measurement.internal.zzjq;
 import java.util.List;
 import java.util.Map;
-/* compiled from: com.google.android.gms:play-services-measurement-sdk-api@@23.2.0 */
-/* loaded from: classes4.dex */
 public class AppMeasurementSdk {
     private final zzez zza;
 
-    /* compiled from: com.google.android.gms:play-services-measurement-sdk-api@@23.2.0 */
-    /* loaded from: classes4.dex */
     public static final class ConditionalUserProperty {
         public static final String ACTIVE = "active";
         public static final String CREATION_TIMESTAMP = "creation_timestamp";
@@ -37,17 +33,13 @@ public class AppMeasurementSdk {
         }
     }
 
-    /* compiled from: com.google.android.gms:play-services-measurement-sdk-api@@23.2.0 */
-    /* loaded from: classes4.dex */
     public interface EventInterceptor extends zzjp {
-        @Override // com.google.android.gms.measurement.internal.zzjp
+        @Override
         void interceptEvent(String str, String str2, Bundle bundle, long j);
     }
 
-    /* compiled from: com.google.android.gms:play-services-measurement-sdk-api@@23.2.0 */
-    /* loaded from: classes4.dex */
     public interface OnEventListener extends zzjq {
-        @Override // com.google.android.gms.measurement.internal.zzjq
+        @Override
         void onEvent(String str, String str2, Bundle bundle, long j);
     }
 

@@ -1,17 +1,14 @@
 package com.google.android.gms.internal.measurement;
 
 import com.google.common.base.Function;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
-public final /* synthetic */ class zzqp implements Function {
-    static final /* synthetic */ zzqp zza = new zzqp();
+final class zzqp implements Function {
+    static final zzqp zza = new zzqp();
 
-    private /* synthetic */ zzqp() {
+    private zzqp() {
     }
 
-    @Override // com.google.common.base.Function
-    public final /* synthetic */ Object apply(Object obj) {
+    @Override
+    public final Object apply(Object obj) {
         zzmg zzmgVar = (zzmg) obj;
         zzqu zzh = zzqv.zzh();
         if (zzmgVar == null) {

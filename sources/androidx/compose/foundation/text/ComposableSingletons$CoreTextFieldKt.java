@@ -7,13 +7,11 @@ import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
-/* compiled from: CoreTextField.kt */
 @Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class ComposableSingletons$CoreTextFieldKt {
     public static final ComposableSingletons$CoreTextFieldKt INSTANCE = new ComposableSingletons$CoreTextFieldKt();
-    private static Function3<Function2<? super Composer, ? super Integer, Unit>, Composer, Integer, Unit> lambda$559628295 = ComposableLambdaKt.composableLambdaInstance(559628295, false, new Function3() { // from class: androidx.compose.foundation.text.ComposableSingletons$CoreTextFieldKt$$ExternalSyntheticLambda0
-        @Override // kotlin.jvm.functions.Function3
+    private static Function3<Function2<? super Composer, ? super Integer, Unit>, Composer, Integer, Unit> lambda$559628295 = ComposableLambdaKt.composableLambdaInstance(559628295, false, new Function3() {
+        @Override
         public final Object invoke(Object obj, Object obj2, Object obj3) {
             return ComposableSingletons$CoreTextFieldKt.lambda_559628295$lambda$0((Function2) obj, (Composer) obj2, ((Integer) obj3).intValue());
         }
@@ -23,8 +21,7 @@ public final class ComposableSingletons$CoreTextFieldKt {
         return lambda$559628295;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit lambda_559628295$lambda$0(Function2 function2, Composer composer, int i) {
+    static final Unit lambda_559628295$lambda$0(Function2 function2, Composer composer, int i) {
         ComposerKt.sourceInformation(composer, "CN(innerTextField)206@11693L16:CoreTextField.kt#423gt5");
         if ((i & 6) == 0) {
             i |= composer.changedInstance(function2) ? 4 : 2;

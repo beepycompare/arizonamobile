@@ -5,7 +5,6 @@ import android.os.Looper;
 import android.os.PowerManager;
 import androidx.media3.common.util.WakeLockManager;
 import java.util.concurrent.atomic.AtomicBoolean;
-/* loaded from: classes2.dex */
 public final class WakeLockManager {
     private static final String TAG = "WakeLockManager";
     private static final int UNREACTIVE_WAKELOCK_HANDLER_RELEASE_DELAY_MS = 1000;
@@ -16,7 +15,6 @@ public final class WakeLockManager {
     private final HandlerWrapper wakeLockHandler;
     private final WakeLockManagerInternal wakeLockManagerInternal;
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static boolean shouldAcquireWakelock(boolean z, boolean z2) {
         return z && z2;
     }
@@ -47,8 +45,8 @@ public final class WakeLockManager {
 
     private void postUpdateWakeLock(final boolean z, final boolean z2) {
         if (shouldAcquireWakelock(z, z2)) {
-            this.wakeLockHandler.post(new Runnable() { // from class: androidx.media3.common.util.WakeLockManager$$ExternalSyntheticLambda0
-                @Override // java.lang.Runnable
+            this.wakeLockHandler.post(new Runnable() {
+                @Override
                 public final void run() {
                     WakeLockManager.this.m8828xe56dff98(z, z2);
                 }
@@ -56,42 +54,34 @@ public final class WakeLockManager {
             return;
         }
         final AtomicBoolean atomicBoolean = new AtomicBoolean(true);
-        this.mainHandler.postDelayed(new Runnable() { // from class: androidx.media3.common.util.WakeLockManager$$ExternalSyntheticLambda1
-            @Override // java.lang.Runnable
+        this.mainHandler.postDelayed(new Runnable() {
+            @Override
             public final void run() {
                 WakeLockManager.this.m8829x800ec219(atomicBoolean);
             }
         }, 1000L);
-        this.wakeLockHandler.post(new Runnable() { // from class: androidx.media3.common.util.WakeLockManager$$ExternalSyntheticLambda2
-            @Override // java.lang.Runnable
+        this.wakeLockHandler.post(new Runnable() {
+            @Override
             public final void run() {
                 WakeLockManager.this.m8830x1aaf849a(atomicBoolean, z, z2);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$postUpdateWakeLock$0$androidx-media3-common-util-WakeLockManager  reason: not valid java name */
-    public /* synthetic */ void m8828xe56dff98(boolean z, boolean z2) {
+    void m8828xe56dff98(boolean z, boolean z2) {
         this.wakeLockManagerInternal.updateWakeLock(z, z2);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$postUpdateWakeLock$1$androidx-media3-common-util-WakeLockManager  reason: not valid java name */
-    public /* synthetic */ void m8829x800ec219(AtomicBoolean atomicBoolean) {
+    void m8829x800ec219(AtomicBoolean atomicBoolean) {
         this.wakeLockManagerInternal.forceReleaseWakeLock(atomicBoolean);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* renamed from: lambda$postUpdateWakeLock$2$androidx-media3-common-util-WakeLockManager  reason: not valid java name */
-    public /* synthetic */ void m8830x1aaf849a(AtomicBoolean atomicBoolean, boolean z, boolean z2) {
+    void m8830x1aaf849a(AtomicBoolean atomicBoolean, boolean z, boolean z2) {
         atomicBoolean.set(false);
         this.wakeLockManagerInternal.updateWakeLock(z, z2);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static final class WakeLockManagerInternal {
+    private static final class WakeLockManagerInternal {
         private final Context applicationContext;
         private PowerManager.WakeLock wakeLock;
 
@@ -99,7 +89,6 @@ public final class WakeLockManager {
             this.applicationContext = context;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public synchronized void updateWakeLock(boolean z, boolean z2) {
             if (z) {
                 if (this.wakeLock == null) {
@@ -129,11 +118,10 @@ public final class WakeLockManager {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void forceReleaseWakeLock(final AtomicBoolean atomicBoolean) {
             if (atomicBoolean.get()) {
-                new Thread(new Runnable() { // from class: androidx.media3.common.util.WakeLockManager$WakeLockManagerInternal$$ExternalSyntheticLambda0
-                    @Override // java.lang.Runnable
+                new Thread(new Runnable() {
+                    @Override
                     public final void run() {
                         WakeLockManager.WakeLockManagerInternal.this.m8831x41613802(atomicBoolean);
                     }
@@ -141,8 +129,6 @@ public final class WakeLockManager {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
-        /* renamed from: forceReleaseWakeLockInternal */
         public synchronized void m8831x41613802(AtomicBoolean atomicBoolean) {
             PowerManager.WakeLock wakeLock;
             if (atomicBoolean.get() && (wakeLock = this.wakeLock) != null) {

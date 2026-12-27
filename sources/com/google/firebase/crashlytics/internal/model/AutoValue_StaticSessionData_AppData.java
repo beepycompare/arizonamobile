@@ -2,7 +2,6 @@ package com.google.firebase.crashlytics.internal.model;
 
 import com.google.firebase.crashlytics.internal.DevelopmentPlatformProvider;
 import com.google.firebase.crashlytics.internal.model.StaticSessionData;
-/* loaded from: classes4.dex */
 final class AutoValue_StaticSessionData_AppData extends StaticSessionData.AppData {
     private final String appIdentifier;
     private final int deliveryMechanism;
@@ -11,8 +10,7 @@ final class AutoValue_StaticSessionData_AppData extends StaticSessionData.AppDat
     private final String versionCode;
     private final String versionName;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public AutoValue_StaticSessionData_AppData(String str, String str2, String str3, String str4, int i, DevelopmentPlatformProvider developmentPlatformProvider) {
+    AutoValue_StaticSessionData_AppData(String str, String str2, String str3, String str4, int i, DevelopmentPlatformProvider developmentPlatformProvider) {
         if (str == null) {
             throw new NullPointerException("Null appIdentifier");
         }
@@ -36,32 +34,32 @@ final class AutoValue_StaticSessionData_AppData extends StaticSessionData.AppDat
         this.developmentPlatformProvider = developmentPlatformProvider;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.StaticSessionData.AppData
+    @Override
     public String appIdentifier() {
         return this.appIdentifier;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.StaticSessionData.AppData
+    @Override
     public String versionCode() {
         return this.versionCode;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.StaticSessionData.AppData
+    @Override
     public String versionName() {
         return this.versionName;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.StaticSessionData.AppData
+    @Override
     public String installUuid() {
         return this.installUuid;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.StaticSessionData.AppData
+    @Override
     public int deliveryMechanism() {
         return this.deliveryMechanism;
     }
 
-    @Override // com.google.firebase.crashlytics.internal.model.StaticSessionData.AppData
+    @Override
     public DevelopmentPlatformProvider developmentPlatformProvider() {
         return this.developmentPlatformProvider;
     }

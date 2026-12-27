@@ -2,20 +2,16 @@ package com.google.android.play.core.splitcompat;
 
 import android.util.Log;
 import java.util.Set;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.play:feature-delivery@@2.1.0 */
-/* loaded from: classes4.dex */
-public final class zzr implements Runnable {
-    final /* synthetic */ Set zza;
-    final /* synthetic */ SplitCompat zzb;
+final class zzr implements Runnable {
+    final Set zza;
+    final SplitCompat zzb;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzr(SplitCompat splitCompat, Set set) {
+    zzr(SplitCompat splitCompat, Set set) {
         this.zzb = splitCompat;
         this.zza = set;
     }
 
-    @Override // java.lang.Runnable
+    @Override
     public final void run() {
         try {
             this.zzb.zzg(this.zza);

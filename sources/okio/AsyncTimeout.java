@@ -14,9 +14,7 @@ import kotlin.Unit;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-/* compiled from: AsyncTimeout.kt */
 @Metadata(d1 = {"\u0000H\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\t\n\u0002\b\u0004\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\b\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\b\u0016\u0018\u0000 %2\u00020\u0001:\u0002$%B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0006\u0010\f\u001a\u00020\rJ\u0006\u0010\u000e\u001a\u00020\u000fJ\b\u0010\u0010\u001a\u00020\rH\u0016J\u0015\u0010\u0011\u001a\u00020\b2\u0006\u0010\u0012\u001a\u00020\bH\u0000¢\u0006\u0002\b\u0013J\u0017\u0010\u0014\u001a\u00020\r2\b\b\u0002\u0010\u0012\u001a\u00020\bH\u0000¢\u0006\u0002\b\u0015J\b\u0010\u0016\u001a\u00020\rH\u0014J\u000e\u0010\u0017\u001a\u00020\u00182\u0006\u0010\u0017\u001a\u00020\u0018J\u000e\u0010\u0019\u001a\u00020\u001a2\u0006\u0010\u0019\u001a\u00020\u001aJ%\u0010\u001b\u001a\u0002H\u001c\"\u0004\b\u0000\u0010\u001c2\f\u0010\u001d\u001a\b\u0012\u0004\u0012\u0002H\u001c0\u001eH\u0086\bø\u0001\u0000¢\u0006\u0002\u0010\u001fJ\u0012\u0010 \u001a\u00020!2\b\u0010\"\u001a\u0004\u0018\u00010!H\u0001J\u0012\u0010#\u001a\u00020!2\b\u0010\"\u001a\u0004\u0018\u00010!H\u0014R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u0012\u0010\u0006\u001a\u00020\u00058\u0000@\u0000X\u0081\u000e¢\u0006\u0002\n\u0000R\u001e\u0010\t\u001a\u00020\b2\u0006\u0010\u0007\u001a\u00020\b@BX\u0080\u000e¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000b\u0082\u0002\u0007\n\u0005\b\u009920\u0001¨\u0006&"}, d2 = {"Lokio/AsyncTimeout;", "Lokio/Timeout;", "<init>", "()V", RemoteConfigConstants.ResponseFieldKey.STATE, "", FirebaseAnalytics.Param.INDEX, "value", "", "timeoutAt", "getTimeoutAt$okio", "()J", "enter", "", "exit", "", "cancel", "remainingNanos", "now", "remainingNanos$okio", "setTimeoutAt", "setTimeoutAt$okio", "timedOut", "sink", "Lokio/Sink;", "source", "Lokio/Source;", "withTimeout", ExifInterface.GPS_DIRECTION_TRUE, "block", "Lkotlin/Function0;", "(Lkotlin/jvm/functions/Function0;)Ljava/lang/Object;", "access$newTimeoutException", "Ljava/io/IOException;", "cause", "newTimeoutException", "Watchdog", "Companion", "okio"}, k = 1, mv = {2, 2, 0}, xi = 48)
-/* loaded from: classes6.dex */
 public class AsyncTimeout extends Timeout {
     private static final long IDLE_TIMEOUT_MILLIS;
     private static final long IDLE_TIMEOUT_NANOS;
@@ -76,7 +74,7 @@ public class AsyncTimeout extends Timeout {
         }
     }
 
-    @Override // okio.Timeout
+    @Override
     public void cancel() {
         super.cancel();
         ReentrantLock reentrantLock = lock;
@@ -96,7 +94,7 @@ public class AsyncTimeout extends Timeout {
         return this.timeoutAt - j;
     }
 
-    public static /* synthetic */ void setTimeoutAt$okio$default(AsyncTimeout asyncTimeout, long j, int i, Object obj) {
+    public static void setTimeoutAt$okio$default(AsyncTimeout asyncTimeout, long j, int i, Object obj) {
         if (obj != null) {
             throw new UnsupportedOperationException("Super calls with default arguments not supported in this target, function: setTimeoutAt");
         }
@@ -122,8 +120,8 @@ public class AsyncTimeout extends Timeout {
 
     public final Sink sink(final Sink sink) {
         Intrinsics.checkNotNullParameter(sink, "sink");
-        return new Sink() { // from class: okio.AsyncTimeout$sink$1
-            @Override // okio.Sink
+        return new Sink() {
+            @Override
             public void write(Buffer source, long j) {
                 Intrinsics.checkNotNullParameter(source, "source");
                 SegmentedByteString.checkOffsetAndCount(source.size(), 0L, j);
@@ -172,7 +170,7 @@ public class AsyncTimeout extends Timeout {
                 }
             }
 
-            @Override // okio.Sink, java.io.Flushable
+            @Override
             public void flush() {
                 AsyncTimeout asyncTimeout = AsyncTimeout.this;
                 Sink sink2 = sink;
@@ -194,7 +192,7 @@ public class AsyncTimeout extends Timeout {
                 }
             }
 
-            @Override // okio.Sink, java.io.Closeable, java.lang.AutoCloseable
+            @Override
             public void close() {
                 AsyncTimeout asyncTimeout = AsyncTimeout.this;
                 Sink sink2 = sink;
@@ -216,7 +214,7 @@ public class AsyncTimeout extends Timeout {
                 }
             }
 
-            @Override // okio.Sink
+            @Override
             public AsyncTimeout timeout() {
                 return AsyncTimeout.this;
             }
@@ -229,8 +227,8 @@ public class AsyncTimeout extends Timeout {
 
     public final Source source(final Source source) {
         Intrinsics.checkNotNullParameter(source, "source");
-        return new Source() { // from class: okio.AsyncTimeout$source$1
-            @Override // okio.Source
+        return new Source() {
+            @Override
             public long read(Buffer sink, long j) {
                 Intrinsics.checkNotNullParameter(sink, "sink");
                 AsyncTimeout asyncTimeout = AsyncTimeout.this;
@@ -253,7 +251,7 @@ public class AsyncTimeout extends Timeout {
                 }
             }
 
-            @Override // okio.Source, java.io.Closeable, java.lang.AutoCloseable
+            @Override
             public void close() {
                 AsyncTimeout asyncTimeout = AsyncTimeout.this;
                 Source source2 = source;
@@ -275,7 +273,7 @@ public class AsyncTimeout extends Timeout {
                 }
             }
 
-            @Override // okio.Source
+            @Override
             public AsyncTimeout timeout() {
                 return AsyncTimeout.this;
             }
@@ -318,17 +316,14 @@ public class AsyncTimeout extends Timeout {
         return interruptedIOException;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: AsyncTimeout.kt */
     @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\b\u0002\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\b\u0010\u0004\u001a\u00020\u0005H\u0016¨\u0006\u0006"}, d2 = {"Lokio/AsyncTimeout$Watchdog;", "Ljava/lang/Thread;", "<init>", "()V", "run", "", "okio"}, k = 1, mv = {2, 2, 0}, xi = 48)
-    /* loaded from: classes6.dex */
-    public static final class Watchdog extends Thread {
+    private static final class Watchdog extends Thread {
         public Watchdog() {
             super("Okio Watchdog");
             setDaemon(true);
         }
 
-        @Override // java.lang.Thread, java.lang.Runnable
+        @Override
         public void run() {
             ReentrantLock lock;
             AsyncTimeout awaitTimeout;
@@ -353,12 +348,9 @@ public class AsyncTimeout extends Timeout {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: AsyncTimeout.kt */
     @Metadata(d1 = {"\u0000B\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\b\n\u0000\n\u0002\u0010\t\n\u0002\b\u0006\n\u0002\u0010\u0002\n\u0002\b\u0003\b\u0082\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0010\u0010\u001f\u001a\u00020 2\u0006\u0010!\u001a\u00020\tH\u0002J\b\u0010\"\u001a\u0004\u0018\u00010\tR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007R\u001c\u0010\b\u001a\u0004\u0018\u00010\tX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\n\u0010\u000b\"\u0004\b\f\u0010\rR\u0011\u0010\u000e\u001a\u00020\u000f¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u0011R\u0011\u0010\u0012\u001a\u00020\u0013¢\u0006\b\n\u0000\u001a\u0004\b\u0014\u0010\u0015R\u000e\u0010\u0016\u001a\u00020\u0017X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0018\u001a\u00020\u0019X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001a\u001a\u00020\u0019X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001b\u001a\u00020\u0017X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u001c\u001a\u00020\u0017X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u001d\u001a\u00020\u0017X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u001e\u001a\u00020\u0017X\u0082T¢\u0006\u0002\n\u0000¨\u0006#"}, d2 = {"Lokio/AsyncTimeout$Companion;", "", "<init>", "()V", "queue", "Lokio/PriorityQueue;", "getQueue", "()Lokio/PriorityQueue;", "idleSentinel", "Lokio/AsyncTimeout;", "getIdleSentinel", "()Lokio/AsyncTimeout;", "setIdleSentinel", "(Lokio/AsyncTimeout;)V", "lock", "Ljava/util/concurrent/locks/ReentrantLock;", "getLock", "()Ljava/util/concurrent/locks/ReentrantLock;", "condition", "Ljava/util/concurrent/locks/Condition;", "getCondition", "()Ljava/util/concurrent/locks/Condition;", "TIMEOUT_WRITE_SIZE", "", "IDLE_TIMEOUT_MILLIS", "", "IDLE_TIMEOUT_NANOS", "STATE_IDLE", "STATE_IN_QUEUE", "STATE_TIMED_OUT", "STATE_CANCELED", "insertIntoQueue", "", "node", "awaitTimeout", "okio"}, k = 1, mv = {2, 2, 0}, xi = 48)
-    /* loaded from: classes6.dex */
-    public static final class Companion {
-        public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+    private static final class Companion {
+        public Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
@@ -385,7 +377,6 @@ public class AsyncTimeout extends Timeout {
             return AsyncTimeout.condition;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public final void insertIntoQueue(AsyncTimeout asyncTimeout) {
             if (getIdleSentinel() == null) {
                 setIdleSentinel(new AsyncTimeout());

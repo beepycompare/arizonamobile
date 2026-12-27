@@ -17,15 +17,12 @@ import java.util.concurrent.atomic.AtomicReference;
 import org.reactivestreams.Publisher;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class FlowableTimeout<T, U, V> extends AbstractFlowableWithUpstream<T, T> {
     final Publisher<U> firstTimeoutIndicator;
     final Function<? super T, ? extends Publisher<V>> itemTimeoutIndicator;
     final Publisher<? extends T> other;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public interface TimeoutSelectorSupport extends FlowableTimeoutTimed.TimeoutSupport {
+    interface TimeoutSelectorSupport extends FlowableTimeoutTimed.TimeoutSupport {
         void onTimeoutError(long j, Throwable th);
     }
 
@@ -36,7 +33,7 @@ public final class FlowableTimeout<T, U, V> extends AbstractFlowableWithUpstream
         this.other = publisher2;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super T> subscriber) {
         if (this.other == null) {
             TimeoutSubscriber timeoutSubscriber = new TimeoutSubscriber(subscriber, this.itemTimeoutIndicator);
@@ -51,7 +48,6 @@ public final class FlowableTimeout<T, U, V> extends AbstractFlowableWithUpstream
         this.source.subscribe((FlowableSubscriber) timeoutFallbackSubscriber);
     }
 
-    /* loaded from: classes5.dex */
     static final class TimeoutSubscriber<T> extends AtomicLong implements FlowableSubscriber<T>, Subscription, TimeoutSelectorSupport {
         private static final long serialVersionUID = 3764492702657003550L;
         final Subscriber<? super T> downstream;
@@ -65,12 +61,12 @@ public final class FlowableTimeout<T, U, V> extends AbstractFlowableWithUpstream
             this.itemTimeoutIndicator = function;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             SubscriptionHelper.deferredSetOnce(this.upstream, this.requested, subscription);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             long j = get();
             if (j != Long.MAX_VALUE) {
@@ -106,7 +102,7 @@ public final class FlowableTimeout<T, U, V> extends AbstractFlowableWithUpstream
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             if (getAndSet(Long.MAX_VALUE) != Long.MAX_VALUE) {
                 this.task.dispose();
@@ -116,7 +112,7 @@ public final class FlowableTimeout<T, U, V> extends AbstractFlowableWithUpstream
             RxJavaPlugins.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             if (getAndSet(Long.MAX_VALUE) != Long.MAX_VALUE) {
                 this.task.dispose();
@@ -124,7 +120,7 @@ public final class FlowableTimeout<T, U, V> extends AbstractFlowableWithUpstream
             }
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableTimeoutTimed.TimeoutSupport
+        @Override
         public void onTimeout(long j) {
             if (compareAndSet(j, Long.MAX_VALUE)) {
                 SubscriptionHelper.cancel(this.upstream);
@@ -132,7 +128,7 @@ public final class FlowableTimeout<T, U, V> extends AbstractFlowableWithUpstream
             }
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableTimeout.TimeoutSelectorSupport
+        @Override
         public void onTimeoutError(long j, Throwable th) {
             if (compareAndSet(j, Long.MAX_VALUE)) {
                 SubscriptionHelper.cancel(this.upstream);
@@ -142,19 +138,18 @@ public final class FlowableTimeout<T, U, V> extends AbstractFlowableWithUpstream
             RxJavaPlugins.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             SubscriptionHelper.deferredRequest(this.upstream, this.requested, j);
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             SubscriptionHelper.cancel(this.upstream);
             this.task.dispose();
         }
     }
 
-    /* loaded from: classes5.dex */
     static final class TimeoutFallbackSubscriber<T> extends SubscriptionArbiter implements FlowableSubscriber<T>, TimeoutSelectorSupport {
         private static final long serialVersionUID = 3764492702657003550L;
         long consumed;
@@ -175,14 +170,14 @@ public final class FlowableTimeout<T, U, V> extends AbstractFlowableWithUpstream
             this.index = new AtomicLong();
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             if (SubscriptionHelper.setOnce(this.upstream, subscription)) {
                 setSubscription(subscription);
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(T t) {
             long j = this.index.get();
             if (j != Long.MAX_VALUE) {
@@ -219,7 +214,7 @@ public final class FlowableTimeout<T, U, V> extends AbstractFlowableWithUpstream
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             if (this.index.getAndSet(Long.MAX_VALUE) != Long.MAX_VALUE) {
                 this.task.dispose();
@@ -230,7 +225,7 @@ public final class FlowableTimeout<T, U, V> extends AbstractFlowableWithUpstream
             RxJavaPlugins.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             if (this.index.getAndSet(Long.MAX_VALUE) != Long.MAX_VALUE) {
                 this.task.dispose();
@@ -239,7 +234,7 @@ public final class FlowableTimeout<T, U, V> extends AbstractFlowableWithUpstream
             }
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableTimeoutTimed.TimeoutSupport
+        @Override
         public void onTimeout(long j) {
             if (this.index.compareAndSet(j, Long.MAX_VALUE)) {
                 SubscriptionHelper.cancel(this.upstream);
@@ -253,7 +248,7 @@ public final class FlowableTimeout<T, U, V> extends AbstractFlowableWithUpstream
             }
         }
 
-        @Override // io.reactivex.internal.operators.flowable.FlowableTimeout.TimeoutSelectorSupport
+        @Override
         public void onTimeoutError(long j, Throwable th) {
             if (this.index.compareAndSet(j, Long.MAX_VALUE)) {
                 SubscriptionHelper.cancel(this.upstream);
@@ -263,16 +258,14 @@ public final class FlowableTimeout<T, U, V> extends AbstractFlowableWithUpstream
             RxJavaPlugins.onError(th);
         }
 
-        @Override // io.reactivex.internal.subscriptions.SubscriptionArbiter, org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             super.cancel();
             this.task.dispose();
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes5.dex */
-    public static final class TimeoutConsumer extends AtomicReference<Subscription> implements FlowableSubscriber<Object>, Disposable {
+    static final class TimeoutConsumer extends AtomicReference<Subscription> implements FlowableSubscriber<Object>, Disposable {
         private static final long serialVersionUID = 8708641127342403073L;
         final long idx;
         final TimeoutSelectorSupport parent;
@@ -282,12 +275,12 @@ public final class FlowableTimeout<T, U, V> extends AbstractFlowableWithUpstream
             this.parent = timeoutSelectorSupport;
         }
 
-        @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
+        @Override
         public void onSubscribe(Subscription subscription) {
             SubscriptionHelper.setOnce(this, subscription, Long.MAX_VALUE);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onNext(Object obj) {
             Subscription subscription = (Subscription) get();
             if (subscription != SubscriptionHelper.CANCELLED) {
@@ -297,7 +290,7 @@ public final class FlowableTimeout<T, U, V> extends AbstractFlowableWithUpstream
             }
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onError(Throwable th) {
             if (get() != SubscriptionHelper.CANCELLED) {
                 lazySet(SubscriptionHelper.CANCELLED);
@@ -307,7 +300,7 @@ public final class FlowableTimeout<T, U, V> extends AbstractFlowableWithUpstream
             RxJavaPlugins.onError(th);
         }
 
-        @Override // org.reactivestreams.Subscriber
+        @Override
         public void onComplete() {
             if (get() != SubscriptionHelper.CANCELLED) {
                 lazySet(SubscriptionHelper.CANCELLED);
@@ -315,12 +308,12 @@ public final class FlowableTimeout<T, U, V> extends AbstractFlowableWithUpstream
             }
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public void dispose() {
             SubscriptionHelper.cancel(this);
         }
 
-        @Override // io.reactivex.disposables.Disposable
+        @Override
         public boolean isDisposed() {
             return get() == SubscriptionHelper.CANCELLED;
         }

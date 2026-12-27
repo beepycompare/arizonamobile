@@ -1,6 +1,4 @@
 package com.google.android.gms.measurement.internal;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzfx {
     private static final Object zze = new Object();
     private final String zza;
@@ -10,8 +8,7 @@ public final class zzfx {
     private volatile Object zzf = null;
     private volatile Object zzg = null;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public /* synthetic */ zzfx(String str, Object obj, Object obj2, zzbo zzboVar, byte[] bArr) {
+    zzfx(String str, Object obj, Object obj2, zzbo zzboVar, byte[] bArr) {
         this.zza = str;
         this.zzc = obj;
         this.zzb = zzboVar;

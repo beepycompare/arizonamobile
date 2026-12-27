@@ -5,8 +5,6 @@ import android.os.Parcelable;
 import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import javax.annotation.Nullable;
-/* compiled from: com.google.android.gms:play-services-measurement-impl@@23.2.0 */
-/* loaded from: classes4.dex */
 public final class zzjq extends AbstractSafeParcelable {
     public static final Parcelable.Creator<zzjq> CREATOR = new zzjr();
     public final String zza;
@@ -38,7 +36,7 @@ public final class zzjq extends AbstractSafeParcelable {
         return sb.toString();
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public final void writeToParcel(Parcel parcel, int i) {
         String str = this.zza;
         int beginObjectHeader = SafeParcelWriter.beginObjectHeader(parcel);
@@ -49,8 +47,7 @@ public final class zzjq extends AbstractSafeParcelable {
         SafeParcelWriter.finishObjectHeader(parcel, beginObjectHeader);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final void zza(StringBuilder sb) {
+    final void zza(StringBuilder sb) {
         sb.append("FlagOverride(");
         sb.append(this.zza);
         sb.append(", ");

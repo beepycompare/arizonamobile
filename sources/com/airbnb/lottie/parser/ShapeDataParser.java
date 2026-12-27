@@ -10,7 +10,6 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-/* loaded from: classes3.dex */
 public class ShapeDataParser implements ValueParser<ShapeData> {
     public static final ShapeDataParser INSTANCE = new ShapeDataParser();
     private static final JsonReader.Options NAMES = JsonReader.Options.of("c", "v", CmcdData.OBJECT_TYPE_INIT_SEGMENT, "o");
@@ -18,8 +17,7 @@ public class ShapeDataParser implements ValueParser<ShapeData> {
     private ShapeDataParser() {
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // com.airbnb.lottie.parser.ValueParser
+    @Override
     public ShapeData parse(JsonReader jsonReader, float f) throws IOException {
         if (jsonReader.peek() == JsonReader.Token.BEGIN_ARRAY) {
             jsonReader.beginArray();

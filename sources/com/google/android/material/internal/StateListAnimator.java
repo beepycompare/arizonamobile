@@ -5,13 +5,12 @@ import android.animation.AnimatorListenerAdapter;
 import android.animation.ValueAnimator;
 import android.util.StateSet;
 import java.util.ArrayList;
-/* loaded from: classes4.dex */
 public final class StateListAnimator {
     private final ArrayList<Tuple> tuples = new ArrayList<>();
     private Tuple lastMatch = null;
     ValueAnimator runningAnimator = null;
-    private final Animator.AnimatorListener animationListener = new AnimatorListenerAdapter() { // from class: com.google.android.material.internal.StateListAnimator.1
-        @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    private final Animator.AnimatorListener animationListener = new AnimatorListenerAdapter() {
+        @Override
         public void onAnimationEnd(Animator animator) {
             if (StateListAnimator.this.runningAnimator == animator) {
                 StateListAnimator.this.runningAnimator = null;
@@ -75,9 +74,7 @@ public final class StateListAnimator {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public static class Tuple {
+    static class Tuple {
         final ValueAnimator animator;
         final int[] specs;
 

@@ -20,11 +20,9 @@ import java.util.ArrayList;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
-/* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-/* loaded from: classes4.dex */
 public abstract class BasePendingResult<R extends Result> extends PendingResult<R> {
     static final ThreadLocal zaa = new zaq();
-    public static final /* synthetic */ int zad = 0;
+    public static final int zad = 0;
     private zar resultGuardian;
     protected final CallbackHandler zab;
     protected final WeakReference zac;
@@ -42,15 +40,12 @@ public abstract class BasePendingResult<R extends Result> extends PendingResult<
     private volatile zacs zap;
     private boolean zaq;
 
-    /* compiled from: com.google.android.gms:play-services-base@@18.9.0 */
-    /* loaded from: classes4.dex */
     public static class CallbackHandler<R extends Result> extends com.google.android.gms.internal.base.zao {
         public CallbackHandler() {
             this(Looper.getMainLooper());
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
-        @Override // android.os.Handler
+        @Override
         public final void handleMessage(Message message) {
             int i = message.what;
             if (i == 1) {
@@ -151,7 +146,7 @@ public abstract class BasePendingResult<R extends Result> extends PendingResult<
         }
     }
 
-    @Override // com.google.android.gms.common.api.PendingResult
+    @Override
     public final void addStatusListener(PendingResult.StatusListener statusListener) {
         Preconditions.checkArgument(statusListener != null, "Callback cannot be null.");
         synchronized (this.zae) {
@@ -163,7 +158,7 @@ public abstract class BasePendingResult<R extends Result> extends PendingResult<
         }
     }
 
-    @Override // com.google.android.gms.common.api.PendingResult
+    @Override
     public final R await() {
         Preconditions.checkNotMainThread("await must not be called on the UI thread");
         Preconditions.checkState(!this.zal, "Result has already been consumed");
@@ -177,7 +172,7 @@ public abstract class BasePendingResult<R extends Result> extends PendingResult<
         return (R) zaa();
     }
 
-    @Override // com.google.android.gms.common.api.PendingResult
+    @Override
     public void cancel() {
         synchronized (this.zae) {
             if (!this.zam && !this.zal) {
@@ -195,8 +190,7 @@ public abstract class BasePendingResult<R extends Result> extends PendingResult<
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public abstract R createFailedResult(Status status);
+    protected abstract R createFailedResult(Status status);
 
     @Deprecated
     public final void forceFailureUnlessReady(Status status) {
@@ -208,7 +202,7 @@ public abstract class BasePendingResult<R extends Result> extends PendingResult<
         }
     }
 
-    @Override // com.google.android.gms.common.api.PendingResult
+    @Override
     public final boolean isCanceled() {
         boolean z;
         synchronized (this.zae) {
@@ -227,7 +221,7 @@ public abstract class BasePendingResult<R extends Result> extends PendingResult<
         }
     }
 
-    @Override // com.google.android.gms.common.api.PendingResult
+    @Override
     public final void setResultCallback(ResultCallback<? super R> resultCallback) {
         synchronized (this.zae) {
             if (resultCallback == null) {
@@ -251,7 +245,7 @@ public abstract class BasePendingResult<R extends Result> extends PendingResult<
         }
     }
 
-    @Override // com.google.android.gms.common.api.PendingResult
+    @Override
     public final <S extends Result> TransformedResult<S> then(ResultTransform<? super R, ? extends S> resultTransform) {
         TransformedResult<S> then;
         Preconditions.checkState(!this.zal, "Result has already been consumed.");
@@ -290,8 +284,7 @@ public abstract class BasePendingResult<R extends Result> extends PendingResult<
         this.zaq = z;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public final /* synthetic */ Result zam() {
+    final Result zam() {
         return this.zaj;
     }
 
@@ -312,9 +305,8 @@ public abstract class BasePendingResult<R extends Result> extends PendingResult<
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
     @Deprecated
-    public BasePendingResult(Looper looper) {
+    protected BasePendingResult(Looper looper) {
         this.zae = new Object();
         this.zaf = new CountDownLatch(1);
         this.zag = new ArrayList();
@@ -324,7 +316,7 @@ public abstract class BasePendingResult<R extends Result> extends PendingResult<
         this.zac = new WeakReference(null);
     }
 
-    @Override // com.google.android.gms.common.api.PendingResult
+    @Override
     public final R await(long j, TimeUnit timeUnit) {
         if (j > 0) {
             Preconditions.checkNotMainThread("await must not be called on the UI thread when time is greater than zero.");
@@ -342,7 +334,7 @@ public abstract class BasePendingResult<R extends Result> extends PendingResult<
         return (R) zaa();
     }
 
-    @Override // com.google.android.gms.common.api.PendingResult
+    @Override
     public final void setResultCallback(ResultCallback<? super R> resultCallback, long j, TimeUnit timeUnit) {
         synchronized (this.zae) {
             if (resultCallback == null) {
@@ -368,8 +360,7 @@ public abstract class BasePendingResult<R extends Result> extends PendingResult<
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public BasePendingResult(GoogleApiClient googleApiClient) {
+    protected BasePendingResult(GoogleApiClient googleApiClient) {
         this.zae = new Object();
         this.zaf = new CountDownLatch(1);
         this.zag = new ArrayList();
@@ -379,8 +370,7 @@ public abstract class BasePendingResult<R extends Result> extends PendingResult<
         this.zac = new WeakReference(googleApiClient);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public BasePendingResult(CallbackHandler<R> callbackHandler) {
+    protected BasePendingResult(CallbackHandler<R> callbackHandler) {
         this.zae = new Object();
         this.zaf = new CountDownLatch(1);
         this.zag = new ArrayList();

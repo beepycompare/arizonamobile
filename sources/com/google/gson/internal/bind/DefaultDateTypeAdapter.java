@@ -23,10 +23,9 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.TimeZone;
-/* loaded from: classes5.dex */
 public final class DefaultDateTypeAdapter<T extends Date> extends TypeAdapter<T> {
-    public static final TypeAdapterFactory DEFAULT_STYLE_FACTORY = new TypeAdapterFactory() { // from class: com.google.gson.internal.bind.DefaultDateTypeAdapter.1
-        @Override // com.google.gson.TypeAdapterFactory
+    public static final TypeAdapterFactory DEFAULT_STYLE_FACTORY = new TypeAdapterFactory() {
+        @Override
         public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> typeToken) {
             if (typeToken.getRawType() == Date.class) {
                 return new DefaultDateTypeAdapter(DateType.DATE, 2, 2);
@@ -42,10 +41,9 @@ public final class DefaultDateTypeAdapter<T extends Date> extends TypeAdapter<T>
     private final List<DateFormat> dateFormats;
     private final DateType<T> dateType;
 
-    /* loaded from: classes5.dex */
     public static abstract class DateType<T extends Date> {
-        public static final DateType<Date> DATE = new DateType<Date>(Date.class) { // from class: com.google.gson.internal.bind.DefaultDateTypeAdapter.DateType.1
-            @Override // com.google.gson.internal.bind.DefaultDateTypeAdapter.DateType
+        public static final DateType<Date> DATE = new DateType<Date>(Date.class) {
+            @Override
             protected Date deserialize(Date date) {
                 return date;
             }
@@ -54,8 +52,7 @@ public final class DefaultDateTypeAdapter<T extends Date> extends TypeAdapter<T>
 
         protected abstract T deserialize(Date date);
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        public DateType(Class<T> cls) {
+        protected DateType(Class<T> cls) {
             this.dateClass = cls;
         }
 
@@ -96,7 +93,7 @@ public final class DefaultDateTypeAdapter<T extends Date> extends TypeAdapter<T>
         }
     }
 
-    @Override // com.google.gson.TypeAdapter
+    @Override
     public void write(JsonWriter jsonWriter, Date date) throws IOException {
         String format;
         if (date == null) {
@@ -110,7 +107,7 @@ public final class DefaultDateTypeAdapter<T extends Date> extends TypeAdapter<T>
         jsonWriter.value(format);
     }
 
-    @Override // com.google.gson.TypeAdapter
+    @Override
     public T read(JsonReader jsonReader) throws IOException {
         if (jsonReader.peek() == JsonToken.NULL) {
             jsonReader.nextNull();

@@ -2,7 +2,6 @@ package com.google.android.material.internal;
 
 import android.animation.ValueAnimator;
 import android.view.View;
-/* loaded from: classes4.dex */
 public class FadeThroughUpdateListener implements ValueAnimator.AnimatorUpdateListener {
     private final float[] alphas = new float[2];
     private final View fadeInView;
@@ -13,7 +12,7 @@ public class FadeThroughUpdateListener implements ValueAnimator.AnimatorUpdateLi
         this.fadeInView = view2;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    @Override
     public void onAnimationUpdate(ValueAnimator valueAnimator) {
         FadeThroughUtils.calculateFadeOutAndInAlphas(((Float) valueAnimator.getAnimatedValue()).floatValue(), this.alphas);
         View view = this.fadeOutView;

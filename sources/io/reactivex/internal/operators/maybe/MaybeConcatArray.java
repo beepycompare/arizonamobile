@@ -13,7 +13,6 @@ import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
-/* loaded from: classes5.dex */
 public final class MaybeConcatArray<T> extends Flowable<T> {
     final MaybeSource<? extends T>[] sources;
 
@@ -21,14 +20,13 @@ public final class MaybeConcatArray<T> extends Flowable<T> {
         this.sources = maybeSourceArr;
     }
 
-    @Override // io.reactivex.Flowable
+    @Override
     protected void subscribeActual(Subscriber<? super T> subscriber) {
         ConcatMaybeObserver concatMaybeObserver = new ConcatMaybeObserver(subscriber, this.sources);
         subscriber.onSubscribe(concatMaybeObserver);
         concatMaybeObserver.drain();
     }
 
-    /* loaded from: classes5.dex */
     static final class ConcatMaybeObserver<T> extends AtomicInteger implements MaybeObserver<T>, Subscription {
         private static final long serialVersionUID = 3520831347801429610L;
         final Subscriber<? super T> downstream;
@@ -44,7 +42,7 @@ public final class MaybeConcatArray<T> extends Flowable<T> {
             this.sources = maybeSourceArr;
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void request(long j) {
             if (SubscriptionHelper.validate(j)) {
                 BackpressureHelper.add(this.requested, j);
@@ -52,28 +50,28 @@ public final class MaybeConcatArray<T> extends Flowable<T> {
             }
         }
 
-        @Override // org.reactivestreams.Subscription
+        @Override
         public void cancel() {
             this.disposables.dispose();
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onSubscribe(Disposable disposable) {
             this.disposables.replace(disposable);
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onSuccess(T t) {
             this.current.lazySet(t);
             drain();
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onError(Throwable th) {
             this.downstream.onError(th);
         }
 
-        @Override // io.reactivex.MaybeObserver
+        @Override
         public void onComplete() {
             this.current.lazySet(NotificationLite.COMPLETE);
             drain();

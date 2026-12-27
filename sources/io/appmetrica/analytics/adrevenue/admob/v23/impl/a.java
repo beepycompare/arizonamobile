@@ -4,15 +4,12 @@ import io.appmetrica.analytics.modulesapi.internal.client.ClientContext;
 import io.appmetrica.analytics.modulesapi.internal.client.adrevenue.ModuleAdRevenueProcessor;
 import java.util.ArrayList;
 import java.util.Iterator;
-/* loaded from: classes5.dex */
 public final class a implements ModuleAdRevenueProcessor {
-
-    /* renamed from: a  reason: collision with root package name */
-    public final ArrayList f229a;
+    public final ArrayList f228a;
 
     public a(b bVar, ClientContext clientContext) {
         ArrayList arrayList = new ArrayList();
-        this.f229a = arrayList;
+        this.f228a = arrayList;
         arrayList.add(new d(bVar, clientContext));
         arrayList.add(new f(bVar, clientContext));
         arrayList.add(new g(bVar, clientContext));
@@ -21,14 +18,14 @@ public final class a implements ModuleAdRevenueProcessor {
         arrayList.add(new c(bVar, clientContext));
     }
 
-    @Override // io.appmetrica.analytics.modulesapi.internal.client.adrevenue.ModuleAdRevenueProcessor
+    @Override
     public final String getDescription() {
         return "AdMob";
     }
 
-    @Override // io.appmetrica.analytics.modulesapi.internal.client.adrevenue.ModuleAdRevenueProcessor
+    @Override
     public final boolean process(Object... objArr) {
-        Iterator it = this.f229a.iterator();
+        Iterator it = this.f228a.iterator();
         while (it.hasNext()) {
             if (((ModuleAdRevenueProcessor) it.next()).process(objArr)) {
                 return true;

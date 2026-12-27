@@ -13,9 +13,7 @@ import com.bumptech.glide.util.LogTime;
 import java.io.IOException;
 import java.util.Collections;
 import java.util.List;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes4.dex */
-public class SourceGenerator implements DataFetcherGenerator, DataFetcherGenerator.FetcherReadyCallback {
+class SourceGenerator implements DataFetcherGenerator, DataFetcherGenerator.FetcherReadyCallback {
     private static final String TAG = "SourceGenerator";
     private final DataFetcherGenerator.FetcherReadyCallback cb;
     private volatile Object dataToCache;
@@ -25,13 +23,12 @@ public class SourceGenerator implements DataFetcherGenerator, DataFetcherGenerat
     private volatile DataCacheKey originalKey;
     private volatile DataCacheGenerator sourceCacheGenerator;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public SourceGenerator(DecodeHelper<?> decodeHelper, DataFetcherGenerator.FetcherReadyCallback fetcherReadyCallback) {
+    SourceGenerator(DecodeHelper<?> decodeHelper, DataFetcherGenerator.FetcherReadyCallback fetcherReadyCallback) {
         this.helper = decodeHelper;
         this.cb = fetcherReadyCallback;
     }
 
-    @Override // com.bumptech.glide.load.engine.DataFetcherGenerator
+    @Override
     public boolean startNext() {
         if (this.dataToCache != null) {
             Object obj = this.dataToCache;
@@ -66,15 +63,15 @@ public class SourceGenerator implements DataFetcherGenerator, DataFetcherGenerat
     }
 
     private void startNextLoad(final ModelLoader.LoadData<?> loadData) {
-        this.loadData.fetcher.loadData(this.helper.getPriority(), new DataFetcher.DataCallback<Object>() { // from class: com.bumptech.glide.load.engine.SourceGenerator.1
-            @Override // com.bumptech.glide.load.data.DataFetcher.DataCallback
+        this.loadData.fetcher.loadData(this.helper.getPriority(), new DataFetcher.DataCallback<Object>() {
+            @Override
             public void onDataReady(Object obj) {
                 if (SourceGenerator.this.isCurrentRequest(loadData)) {
                     SourceGenerator.this.onDataReadyInternal(loadData, obj);
                 }
             }
 
-            @Override // com.bumptech.glide.load.data.DataFetcher.DataCallback
+            @Override
             public void onLoadFailed(Exception exc) {
                 if (SourceGenerator.this.isCurrentRequest(loadData)) {
                     SourceGenerator.this.onLoadFailedInternal(loadData, exc);
@@ -132,7 +129,7 @@ public class SourceGenerator implements DataFetcherGenerator, DataFetcherGenerat
         }
     }
 
-    @Override // com.bumptech.glide.load.engine.DataFetcherGenerator
+    @Override
     public void cancel() {
         ModelLoader.LoadData<?> loadData = this.loadData;
         if (loadData != null) {
@@ -154,17 +151,17 @@ public class SourceGenerator implements DataFetcherGenerator, DataFetcherGenerat
         this.cb.onDataFetcherFailed(this.originalKey, exc, loadData.fetcher, loadData.fetcher.getDataSource());
     }
 
-    @Override // com.bumptech.glide.load.engine.DataFetcherGenerator.FetcherReadyCallback
+    @Override
     public void reschedule() {
         throw new UnsupportedOperationException();
     }
 
-    @Override // com.bumptech.glide.load.engine.DataFetcherGenerator.FetcherReadyCallback
+    @Override
     public void onDataFetcherReady(Key key, Object obj, DataFetcher<?> dataFetcher, DataSource dataSource, Key key2) {
         this.cb.onDataFetcherReady(key, obj, dataFetcher, this.loadData.fetcher.getDataSource(), key);
     }
 
-    @Override // com.bumptech.glide.load.engine.DataFetcherGenerator.FetcherReadyCallback
+    @Override
     public void onDataFetcherFailed(Key key, Exception exc, DataFetcher<?> dataFetcher, DataSource dataSource) {
         this.cb.onDataFetcherFailed(key, exc, dataFetcher, this.loadData.fetcher.getDataSource());
     }

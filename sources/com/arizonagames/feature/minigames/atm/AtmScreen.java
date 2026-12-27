@@ -19,6 +19,7 @@ import androidx.savedstate.serialization.ClassDiscriminatorModeKt;
 import com.arizonagames.feature.minigames.atm.databinding.AtmScreenBinding;
 import com.arizonagames.feature.minigames.atm.databinding.AtmScreenChickenBinding;
 import com.arizonagames.feature.minigames.atm.databinding.AtmScreenEvidenceBinding;
+import com.arizonagames.feature.minigames.atm.databinding.AtmScreenSealsBinding;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
@@ -43,9 +44,7 @@ import ru.mrlargha.commonui.core.SAMPUIElement;
 import ru.mrlargha.commonui.core.UIElementAbstractSpawner;
 import ru.mrlargha.commonui.core.UIElementID;
 import ru.mrlargha.commonui.utils.MapperKt;
-/* compiled from: AtmScreen.kt */
-@Metadata(d1 = {"\u0000\u0096\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010%\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010$\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0007\n\u0002\u0010\u0007\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010 \n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\f\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\u0018\u00002\u00020\u0001:\u0001WB\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\b\u0010\u001f\u001a\u00020 H\u0002J\b\u0010!\u001a\u00020 H\u0002J\u0018\u0010\"\u001a\u00020 2\u0006\u0010#\u001a\u00020\u00122\u0006\u0010$\u001a\u00020\u001eH\u0002J\b\u0010%\u001a\u00020 H\u0002J\u0018\u0010&\u001a\u00020 2\u0006\u0010'\u001a\u00020(2\u0006\u0010)\u001a\u00020(H\u0002J\u0018\u0010*\u001a\u00020 2\u0006\u0010'\u001a\u00020(2\u0006\u0010)\u001a\u00020(H\u0002J\u0018\u0010+\u001a\u00020 2\u0006\u0010'\u001a\u00020(2\u0006\u0010)\u001a\u00020(H\u0002J\u0010\u0010,\u001a\u00020 2\u0006\u0010#\u001a\u00020\u0012H\u0002J\b\u0010-\u001a\u00020 H\u0002J&\u0010.\u001a\u00020 2\u0006\u0010#\u001a\u00020\u00122\u0006\u0010/\u001a\u00020\u00142\f\u00100\u001a\b\u0012\u0004\u0012\u00020 01H\u0002J\u001e\u00102\u001a\u00020 2\u0006\u0010/\u001a\u00020\u00142\f\u00100\u001a\b\u0012\u0004\u0012\u00020 01H\u0002J\u0010\u00103\u001a\u00020 2\u0006\u0010#\u001a\u00020\u0012H\u0002J\u0010\u00104\u001a\u00020 2\u0006\u0010#\u001a\u00020\u0012H\u0002J\u0014\u00105\u001a\u00020 2\n\b\u0002\u00106\u001a\u0004\u0018\u00010\u0012H\u0002J\b\u00107\u001a\u00020 H\u0002J\u0016\u00108\u001a\b\u0012\u0004\u0012\u00020(092\u0006\u0010:\u001a\u00020\u0005H\u0002J\u0010\u0010;\u001a\u00020<2\u0006\u0010#\u001a\u00020\u0012H\u0002J\u0010\u0010=\u001a\u00020 2\u0006\u0010#\u001a\u00020\u0012H\u0002J\b\u0010>\u001a\u00020 H\u0002J\b\u0010?\u001a\u00020 H\u0002J\u0010\u0010@\u001a\u00020 2\u0006\u0010A\u001a\u00020\u0017H\u0002J \u0010B\u001a\u00020 2\u0006\u0010#\u001a\u00020\u00122\u0006\u0010'\u001a\u00020(2\u0006\u0010)\u001a\u00020(H\u0002J\b\u0010C\u001a\u00020 H\u0002J\u0010\u0010D\u001a\u00020 2\u0006\u0010E\u001a\u00020\u0017H\u0002J\b\u0010F\u001a\u00020 H\u0002J\u001a\u0010G\u001a\u0004\u0018\u00010\u00122\u0006\u0010'\u001a\u00020(2\u0006\u0010)\u001a\u00020(H\u0002J\u001c\u0010H\u001a\u000e\u0012\u0004\u0012\u00020(\u0012\u0004\u0012\u00020(0I2\u0006\u0010J\u001a\u00020<H\u0002J\u0010\u0010K\u001a\u00020\u001e2\u0006\u0010L\u001a\u00020<H\u0002J\b\u0010M\u001a\u00020 H\u0002J\u0018\u0010N\u001a\u00020 2\u0006\u0010O\u001a\u00020P2\u0006\u0010Q\u001a\u00020\u0005H\u0016J\u0012\u0010R\u001a\u00020 2\b\u0010O\u001a\u0004\u0018\u00010SH\u0002J\u0010\u0010T\u001a\u00020 2\u0006\u0010\u0010\u001a\u00020\u0005H\u0002J\u0010\u0010U\u001a\u00020 2\u0006\u0010V\u001a\u00020\u0017H\u0016R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082.¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0011\u001a\u0004\u0018\u00010\u0012X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0013\u001a\u0004\u0018\u00010\u0014X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0015\u001a\u0004\u0018\u00010\u0012X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0017X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0018\u001a\u00020\u0005X\u0082D¢\u0006\u0002\n\u0000R\u001a\u0010\u0019\u001a\u000e\u0012\u0004\u0012\u00020\u0012\u0012\u0004\u0012\u00020\u001b0\u001aX\u0082\u000e¢\u0006\u0002\n\u0000R\u001a\u0010\u001c\u001a\u000e\u0012\u0004\u0012\u00020\u0012\u0012\u0004\u0012\u00020\u001e0\u001dX\u0082.¢\u0006\u0002\n\u0000¨\u0006X"}, d2 = {"Lcom/arizonagames/feature/minigames/atm/AtmScreen;", "Lru/mrlargha/commonui/core/SAMPUIElement;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "<init>", "(Landroid/app/Activity;I)V", "baseScreen", "Landroid/widget/FrameLayout;", "binding", "Lcom/arizonagames/feature/minigames/atm/MiniGameScreenViews;", "mainHandler", "Landroid/os/Handler;", "finishTarget", "successCount", ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "currentDraggedNominal", "Lcom/arizonagames/feature/minigames/atm/BillNominal;", "currentDraggedBillView", "Landroid/widget/ImageView;", "nextEvidenceNominal", "isDragging", "", "maxVisibleBillsInSlot", "slotStates", "", "Lcom/arizonagames/feature/minigames/atm/SlotState;", "slotViews", "", "Lcom/arizonagames/feature/minigames/atm/SlotViews;", "setupUi", "", "setupSlotsVisual", "setupSlot", "nominal", "slot", "setupTouchHandling", "tryStartDrag", "rawX", "", "rawY", "updateDraggedPosition", "finishDrag", "onCorrectDrop", "onWrongDrop", "animateBillToSlot", "dragView", "onEnd", "Lkotlin/Function0;", "animateBillFadeOut", "animateTrayCycle", "refreshSlotBills", "prepareNextEvidenceNominal", "excludedNominal", "hideEvidenceSourceWhileDragging", "randomEvidenceSlotRotations", "", "count", "getDropTargetBillView", "Landroid/view/View;", "selectSlotForNominal", "clearSelectedSlots", "updateProgress", "showStatus", FirebaseAnalytics.Param.SUCCESS, "createDragBillView", "removeDragBillView", "resetDragState", "removeView", "resetDragFlagsOnly", "findSlotUnderPoint", "getViewCenterOnScreen", "Lkotlin/Pair;", "view", "makeSlot", TtmlNode.RUBY_CONTAINER, "closeScreen", "onBackendMessageHandled", "data", "", "subId", "setData", "Lcom/arizonagames/feature/minigames/atm/AtmData;", "setType", "setVisibility", "visible", "Spawner", "atm"}, k = 1, mv = {2, 4, 0}, xi = 48)
-/* loaded from: classes.dex */
+@Metadata(d1 = {"\u0000\u0098\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010%\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010$\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0007\n\u0002\u0010\u0007\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010 \n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\f\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\u0018\u00002\u00020\u0001:\u0001XB\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\b\u0010 \u001a\u00020!H\u0002J\b\u0010\"\u001a\u00020!H\u0002J\u0018\u0010#\u001a\u00020!2\u0006\u0010$\u001a\u00020\u00132\u0006\u0010%\u001a\u00020\u001fH\u0002J\b\u0010&\u001a\u00020!H\u0002J\u0018\u0010'\u001a\u00020!2\u0006\u0010(\u001a\u00020)2\u0006\u0010*\u001a\u00020)H\u0002J\u0018\u0010+\u001a\u00020!2\u0006\u0010(\u001a\u00020)2\u0006\u0010*\u001a\u00020)H\u0002J\u0018\u0010,\u001a\u00020!2\u0006\u0010(\u001a\u00020)2\u0006\u0010*\u001a\u00020)H\u0002J\u0010\u0010-\u001a\u00020!2\u0006\u0010$\u001a\u00020\u0013H\u0002J\b\u0010.\u001a\u00020!H\u0002J&\u0010/\u001a\u00020!2\u0006\u0010$\u001a\u00020\u00132\u0006\u00100\u001a\u00020\u00162\f\u00101\u001a\b\u0012\u0004\u0012\u00020!02H\u0002J\u001e\u00103\u001a\u00020!2\u0006\u00100\u001a\u00020\u00162\f\u00101\u001a\b\u0012\u0004\u0012\u00020!02H\u0002J\u0010\u00104\u001a\u00020!2\u0006\u0010$\u001a\u00020\u0013H\u0002J\u0010\u00105\u001a\u00020!2\u0006\u0010$\u001a\u00020\u0013H\u0002J\u0014\u00106\u001a\u00020!2\n\b\u0002\u00107\u001a\u0004\u0018\u00010\u0013H\u0002J\b\u00108\u001a\u00020!H\u0002J\u0016\u00109\u001a\b\u0012\u0004\u0012\u00020)0:2\u0006\u0010;\u001a\u00020\u0005H\u0002J\u0010\u0010<\u001a\u00020=2\u0006\u0010$\u001a\u00020\u0013H\u0002J\u0010\u0010>\u001a\u00020!2\u0006\u0010$\u001a\u00020\u0013H\u0002J\b\u0010?\u001a\u00020!H\u0002J\b\u0010@\u001a\u00020!H\u0002J\u0010\u0010A\u001a\u00020!2\u0006\u0010B\u001a\u00020\u0019H\u0002J \u0010C\u001a\u00020!2\u0006\u0010$\u001a\u00020\u00132\u0006\u0010(\u001a\u00020)2\u0006\u0010*\u001a\u00020)H\u0002J\b\u0010D\u001a\u00020!H\u0002J\u0010\u0010E\u001a\u00020!2\u0006\u0010F\u001a\u00020\u0019H\u0002J\b\u0010G\u001a\u00020!H\u0002J\u001a\u0010H\u001a\u0004\u0018\u00010\u00132\u0006\u0010(\u001a\u00020)2\u0006\u0010*\u001a\u00020)H\u0002J\u001c\u0010I\u001a\u000e\u0012\u0004\u0012\u00020)\u0012\u0004\u0012\u00020)0J2\u0006\u0010K\u001a\u00020=H\u0002J\u0010\u0010L\u001a\u00020\u001f2\u0006\u0010M\u001a\u00020=H\u0002J\b\u0010N\u001a\u00020!H\u0002J\u0018\u0010O\u001a\u00020!2\u0006\u0010P\u001a\u00020Q2\u0006\u0010R\u001a\u00020\u0005H\u0016J\u0012\u0010S\u001a\u00020!2\b\u0010P\u001a\u0004\u0018\u00010TH\u0002J\u0010\u0010U\u001a\u00020!2\u0006\u0010\u0010\u001a\u00020\u0005H\u0002J\u0010\u0010V\u001a\u00020!2\u0006\u0010W\u001a\u00020\u0019H\u0016R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082.¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u001a\u0010\u0011\u001a\u000e\u0012\u0004\u0012\u00020\u0013\u0012\u0004\u0012\u00020\u00050\u0012X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u0014\u001a\u0004\u0018\u00010\u0013X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0015\u001a\u0004\u0018\u00010\u0016X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0017\u001a\u0004\u0018\u00010\u0013X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0018\u001a\u00020\u0019X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001a\u001a\u00020\u0005X\u0082D¢\u0006\u0002\n\u0000R\u001a\u0010\u001b\u001a\u000e\u0012\u0004\u0012\u00020\u0013\u0012\u0004\u0012\u00020\u001c0\u0012X\u0082\u000e¢\u0006\u0002\n\u0000R\u001a\u0010\u001d\u001a\u000e\u0012\u0004\u0012\u00020\u0013\u0012\u0004\u0012\u00020\u001f0\u001eX\u0082.¢\u0006\u0002\n\u0000¨\u0006Y"}, d2 = {"Lcom/arizonagames/feature/minigames/atm/AtmScreen;", "Lru/mrlargha/commonui/core/SAMPUIElement;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "<init>", "(Landroid/app/Activity;I)V", "baseScreen", "Landroid/widget/FrameLayout;", "binding", "Lcom/arizonagames/feature/minigames/atm/MiniGameScreenViews;", "mainHandler", "Landroid/os/Handler;", "finishTarget", "successCount", ClassDiscriminatorModeKt.CLASS_DISCRIMINATOR_KEY, "sealInstalledCounts", "", "Lcom/arizonagames/feature/minigames/atm/BillNominal;", "currentDraggedNominal", "currentDraggedBillView", "Landroid/widget/ImageView;", "nextEvidenceNominal", "isDragging", "", "maxVisibleBillsInSlot", "slotStates", "Lcom/arizonagames/feature/minigames/atm/SlotState;", "slotViews", "", "Lcom/arizonagames/feature/minigames/atm/SlotViews;", "setupUi", "", "setupSlotsVisual", "setupSlot", "nominal", "slot", "setupTouchHandling", "tryStartDrag", "rawX", "", "rawY", "updateDraggedPosition", "finishDrag", "onCorrectDrop", "onWrongDrop", "animateBillToSlot", "dragView", "onEnd", "Lkotlin/Function0;", "animateBillFadeOut", "animateTrayCycle", "refreshSlotBills", "prepareNextEvidenceNominal", "excludedNominal", "hideEvidenceSourceWhileDragging", "randomEvidenceSlotRotations", "", "count", "getDropTargetBillView", "Landroid/view/View;", "selectSlotForNominal", "clearSelectedSlots", "updateProgress", "showStatus", FirebaseAnalytics.Param.SUCCESS, "createDragBillView", "removeDragBillView", "resetDragState", "removeView", "resetDragFlagsOnly", "findSlotUnderPoint", "getViewCenterOnScreen", "Lkotlin/Pair;", "view", "makeSlot", TtmlNode.RUBY_CONTAINER, "closeScreen", "onBackendMessageHandled", "data", "", "subId", "setData", "Lcom/arizonagames/feature/minigames/atm/AtmData;", "setType", "setVisibility", "visible", "Spawner", "atm"}, k = 1, mv = {2, 4, 0}, xi = 48)
 public final class AtmScreen extends SAMPUIElement {
     private final FrameLayout baseScreen;
     private MiniGameScreenViews binding;
@@ -56,16 +55,15 @@ public final class AtmScreen extends SAMPUIElement {
     private final Handler mainHandler;
     private final int maxVisibleBillsInSlot;
     private BillNominal nextEvidenceNominal;
+    private final Map<BillNominal, Integer> sealInstalledCounts;
     private Map<BillNominal, SlotState> slotStates;
     private Map<BillNominal, SlotViews> slotViews;
     private int successCount;
     private int type;
 
-    /* compiled from: AtmScreen.kt */
     @Metadata(k = 3, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes.dex */
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+    public static final class WhenMappings {
+        public static final int[] $EnumSwitchMapping$0;
 
         static {
             int[] iArr = new int[BillNominal.values().length];
@@ -93,7 +91,6 @@ public final class AtmScreen extends SAMPUIElement {
         }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public AtmScreen(Activity targetActivity, int i) {
         super(targetActivity, i);
         Intrinsics.checkNotNullParameter(targetActivity, "targetActivity");
@@ -103,6 +100,7 @@ public final class AtmScreen extends SAMPUIElement {
         this.baseScreen = frameLayout;
         this.mainHandler = new Handler(Looper.getMainLooper());
         this.finishTarget = 50;
+        this.sealInstalledCounts = MapsKt.mutableMapOf(TuplesKt.to(BillNominal.ONE, 0), TuplesKt.to(BillNominal.TEN, 0), TuplesKt.to(BillNominal.FIFTY, 0), TuplesKt.to(BillNominal.HUNDRED, 0));
         this.maxVisibleBillsInSlot = 4;
         this.slotStates = MapsKt.mutableMapOf(TuplesKt.to(BillNominal.ONE, new SlotState(BillNominal.ONE, R.drawable.atm_slot_1, R.drawable.atm_slot_1_selected, false, 0, 24, null)), TuplesKt.to(BillNominal.TEN, new SlotState(BillNominal.TEN, R.drawable.atm_slot_2, R.drawable.atm_slot_2_selected, false, 0, 24, null)), TuplesKt.to(BillNominal.FIFTY, new SlotState(BillNominal.FIFTY, R.drawable.atm_slot_3, R.drawable.atm_slot_3_selected, false, 0, 24, null)), TuplesKt.to(BillNominal.HUNDRED, new SlotState(BillNominal.HUNDRED, R.drawable.atm_slot_4, R.drawable.atm_slot_4_selected, false, 0, 24, null)));
         SAMPUIElement.addViewToConstraintLayout$default(this, frameLayout, -1, -1, false, 8, null);
@@ -110,11 +108,27 @@ public final class AtmScreen extends SAMPUIElement {
 
     private final void setupUi() {
         setupSlotsVisual();
+        MiniGameScreenViews miniGameScreenViews = null;
+        if (this.type == 3) {
+            Map<BillNominal, SlotViews> map = this.slotViews;
+            if (map == null) {
+                Intrinsics.throwUninitializedPropertyAccessException("slotViews");
+                map = null;
+            }
+            for (Map.Entry<BillNominal, SlotViews> entry : map.entrySet()) {
+                BillNominal key = entry.getKey();
+                TextView counterText = entry.getValue().getCounterText();
+                if (counterText != null) {
+                    counterText.setText(String.valueOf(this.sealInstalledCounts.get(key)));
+                }
+            }
+        }
         updateProgress();
-        MiniGameScreenViews miniGameScreenViews = this.binding;
-        if (miniGameScreenViews == null) {
+        MiniGameScreenViews miniGameScreenViews2 = this.binding;
+        if (miniGameScreenViews2 == null) {
             Intrinsics.throwUninitializedPropertyAccessException("binding");
-            miniGameScreenViews = null;
+        } else {
+            miniGameScreenViews = miniGameScreenViews2;
         }
         miniGameScreenViews.getStatusText().setText("");
     }
@@ -185,8 +199,8 @@ public final class AtmScreen extends SAMPUIElement {
             Intrinsics.throwUninitializedPropertyAccessException("binding");
             miniGameScreenViews = null;
         }
-        miniGameScreenViews.getBagTouchArea().setOnTouchListener(new View.OnTouchListener() { // from class: com.arizonagames.feature.minigames.atm.AtmScreen$$ExternalSyntheticLambda13
-            @Override // android.view.View.OnTouchListener
+        miniGameScreenViews.getBagTouchArea().setOnTouchListener(new View.OnTouchListener() {
+            @Override
             public final boolean onTouch(View view, MotionEvent motionEvent) {
                 return AtmScreen.setupTouchHandling$lambda$0(AtmScreen.this, view, motionEvent);
             }
@@ -197,16 +211,15 @@ public final class AtmScreen extends SAMPUIElement {
         } else {
             miniGameScreenViews2 = miniGameScreenViews3;
         }
-        miniGameScreenViews2.getRoot().setOnTouchListener(new View.OnTouchListener() { // from class: com.arizonagames.feature.minigames.atm.AtmScreen$$ExternalSyntheticLambda1
-            @Override // android.view.View.OnTouchListener
+        miniGameScreenViews2.getRoot().setOnTouchListener(new View.OnTouchListener() {
+            @Override
             public final boolean onTouch(View view, MotionEvent motionEvent) {
                 return AtmScreen.setupTouchHandling$lambda$1(AtmScreen.this, view, motionEvent);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean setupTouchHandling$lambda$0(AtmScreen atmScreen, View view, MotionEvent motionEvent) {
+    static final boolean setupTouchHandling$lambda$0(AtmScreen atmScreen, View view, MotionEvent motionEvent) {
         int actionMasked = motionEvent.getActionMasked();
         if (actionMasked == 0) {
             atmScreen.tryStartDrag(motionEvent.getRawX(), motionEvent.getRawY());
@@ -224,8 +237,7 @@ public final class AtmScreen extends SAMPUIElement {
         return true;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final boolean setupTouchHandling$lambda$1(AtmScreen atmScreen, View view, MotionEvent motionEvent) {
+    static final boolean setupTouchHandling$lambda$1(AtmScreen atmScreen, View view, MotionEvent motionEvent) {
         if (atmScreen.isDragging) {
             int actionMasked = motionEvent.getActionMasked();
             if (actionMasked != 1) {
@@ -299,15 +311,15 @@ public final class AtmScreen extends SAMPUIElement {
         }
         BillNominal findSlotUnderPoint = findSlotUnderPoint(f, f2);
         if (findSlotUnderPoint == billNominal && !((SlotState) MapsKt.getValue(this.slotStates, findSlotUnderPoint)).isBusy()) {
-            animateBillToSlot(billNominal, imageView, new Function0() { // from class: com.arizonagames.feature.minigames.atm.AtmScreen$$ExternalSyntheticLambda3
-                @Override // kotlin.jvm.functions.Function0
+            animateBillToSlot(billNominal, imageView, new Function0() {
+                @Override
                 public final Object invoke() {
                     return AtmScreen.finishDrag$lambda$0(AtmScreen.this, billNominal);
                 }
             });
         } else {
-            animateBillFadeOut(imageView, new Function0() { // from class: com.arizonagames.feature.minigames.atm.AtmScreen$$ExternalSyntheticLambda4
-                @Override // kotlin.jvm.functions.Function0
+            animateBillFadeOut(imageView, new Function0() {
+                @Override
                 public final Object invoke() {
                     return AtmScreen.finishDrag$lambda$1(AtmScreen.this);
                 }
@@ -315,14 +327,12 @@ public final class AtmScreen extends SAMPUIElement {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit finishDrag$lambda$0(AtmScreen atmScreen, BillNominal billNominal) {
+    static final Unit finishDrag$lambda$0(AtmScreen atmScreen, BillNominal billNominal) {
         atmScreen.onCorrectDrop(billNominal);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final Unit finishDrag$lambda$1(AtmScreen atmScreen) {
+    static final Unit finishDrag$lambda$1(AtmScreen atmScreen) {
         atmScreen.onWrongDrop();
         return Unit.INSTANCE;
     }
@@ -331,6 +341,20 @@ public final class AtmScreen extends SAMPUIElement {
         SlotState slotState = (SlotState) MapsKt.getValue(this.slotStates, billNominal);
         slotState.setBusy(true);
         slotState.setBillsCount(slotState.getBillsCount() + 1);
+        if (this.type == 3) {
+            Map<BillNominal, Integer> map = this.sealInstalledCounts;
+            Integer num = map.get(billNominal);
+            map.put(billNominal, Integer.valueOf((num != null ? num.intValue() : 0) + 1));
+            Map<BillNominal, SlotViews> map2 = this.slotViews;
+            if (map2 == null) {
+                Intrinsics.throwUninitializedPropertyAccessException("slotViews");
+                map2 = null;
+            }
+            TextView counterText = ((SlotViews) MapsKt.getValue(map2, billNominal)).getCounterText();
+            if (counterText != null) {
+                counterText.setText(String.valueOf(this.sealInstalledCounts.get(billNominal)));
+            }
+        }
         refreshSlotBills(billNominal);
         this.successCount++;
         updateProgress();
@@ -352,8 +376,8 @@ public final class AtmScreen extends SAMPUIElement {
 
     private final void animateBillToSlot(BillNominal billNominal, ImageView imageView, final Function0<Unit> function0) {
         Pair<Float, Float> viewCenterOnScreen = getViewCenterOnScreen(getDropTargetBillView(billNominal));
-        imageView.animate().x(viewCenterOnScreen.getFirst().floatValue() - (imageView.getWidth() / 2.0f)).y(viewCenterOnScreen.getSecond().floatValue() - (imageView.getHeight() / 2.0f)).scaleX(0.88f).scaleY(0.88f).setDuration(220L).setInterpolator(new DecelerateInterpolator()).withEndAction(new Runnable() { // from class: com.arizonagames.feature.minigames.atm.AtmScreen$$ExternalSyntheticLambda6
-            @Override // java.lang.Runnable
+        imageView.animate().x(viewCenterOnScreen.getFirst().floatValue() - (imageView.getWidth() / 2.0f)).y(viewCenterOnScreen.getSecond().floatValue() - (imageView.getHeight() / 2.0f)).scaleX(0.88f).scaleY(0.88f).setDuration(220L).setInterpolator(new DecelerateInterpolator()).withEndAction(new Runnable() {
+            @Override
             public final void run() {
                 Function0.this.invoke();
             }
@@ -361,8 +385,8 @@ public final class AtmScreen extends SAMPUIElement {
     }
 
     private final void animateBillFadeOut(ImageView imageView, final Function0<Unit> function0) {
-        imageView.animate().alpha(0.0f).scaleX(0.82f).scaleY(0.82f).setDuration(140L).withEndAction(new Runnable() { // from class: com.arizonagames.feature.minigames.atm.AtmScreen$$ExternalSyntheticLambda7
-            @Override // java.lang.Runnable
+        imageView.animate().alpha(0.0f).scaleX(0.82f).scaleY(0.82f).setDuration(140L).withEndAction(new Runnable() {
+            @Override
             public final void run() {
                 Function0.this.invoke();
             }
@@ -378,11 +402,11 @@ public final class AtmScreen extends SAMPUIElement {
         final SlotViews slotViews = (SlotViews) MapsKt.getValue(map, billNominal);
         final SlotState slotState = (SlotState) MapsKt.getValue(this.slotStates, billNominal);
         slotViews.getTray().animate().cancel();
-        slotViews.getTray().animate().translationY((-slotViews.getTray().getHeight()) * 0.88f).setDuration(320L).setInterpolator(new AccelerateDecelerateInterpolator()).withEndAction(new Runnable() { // from class: com.arizonagames.feature.minigames.atm.AtmScreen$$ExternalSyntheticLambda8
-            @Override // java.lang.Runnable
+        slotViews.getTray().animate().translationY(this.type == 3 ? 0.0f : (-slotViews.getTray().getHeight()) * 0.88f).setDuration(320L).setInterpolator(new AccelerateDecelerateInterpolator()).withEndAction(new Runnable() {
+            @Override
             public final void run() {
-                r0.mainHandler.postDelayed(new Runnable() { // from class: com.arizonagames.feature.minigames.atm.AtmScreen$$ExternalSyntheticLambda9
-                    @Override // java.lang.Runnable
+                r0.mainHandler.postDelayed(new Runnable() {
+                    @Override
                     public final void run() {
                         AtmScreen.animateTrayCycle$lambda$0$0(SlotState.this, r2, r3, r4);
                     }
@@ -391,19 +415,17 @@ public final class AtmScreen extends SAMPUIElement {
         }).start();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void animateTrayCycle$lambda$0$0(final SlotState slotState, final AtmScreen atmScreen, BillNominal billNominal, SlotViews slotViews) {
         slotState.setBillsCount(0);
         atmScreen.refreshSlotBills(billNominal);
-        slotViews.getTray().animate().translationY(0.0f).setDuration(320L).setInterpolator(new AccelerateDecelerateInterpolator()).withEndAction(new Runnable() { // from class: com.arizonagames.feature.minigames.atm.AtmScreen$$ExternalSyntheticLambda2
-            @Override // java.lang.Runnable
+        slotViews.getTray().animate().translationY(0.0f).setDuration(320L).setInterpolator(new AccelerateDecelerateInterpolator()).withEndAction(new Runnable() {
+            @Override
             public final void run() {
                 AtmScreen.animateTrayCycle$lambda$0$0$0(SlotState.this, atmScreen);
             }
         }).start();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void animateTrayCycle$lambda$0$0$0(SlotState slotState, AtmScreen atmScreen) {
         slotState.setBusy(false);
         prepareNextEvidenceNominal$default(atmScreen, null, 1, null);
@@ -433,8 +455,7 @@ public final class AtmScreen extends SAMPUIElement {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ void prepareNextEvidenceNominal$default(AtmScreen atmScreen, BillNominal billNominal, int i, Object obj) {
+    public static void prepareNextEvidenceNominal$default(AtmScreen atmScreen, BillNominal billNominal, int i, Object obj) {
         if ((i & 1) != 0) {
             billNominal = null;
         }
@@ -662,8 +683,8 @@ public final class AtmScreen extends SAMPUIElement {
             Intrinsics.throwUninitializedPropertyAccessException("binding");
             miniGameScreenViews11 = null;
         }
-        miniGameScreenViews11.getStatusText().animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(120L).withEndAction(new Runnable() { // from class: com.arizonagames.feature.minigames.atm.AtmScreen$$ExternalSyntheticLambda0
-            @Override // java.lang.Runnable
+        miniGameScreenViews11.getStatusText().animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(120L).withEndAction(new Runnable() {
+            @Override
             public final void run() {
                 AtmScreen.showStatus$lambda$0(AtmScreen.this);
             }
@@ -674,16 +695,15 @@ public final class AtmScreen extends SAMPUIElement {
         } else {
             miniGameScreenViews = miniGameScreenViews12;
         }
-        miniGameScreenViews.getBgResult().animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(120L).withEndAction(new Runnable() { // from class: com.arizonagames.feature.minigames.atm.AtmScreen$$ExternalSyntheticLambda5
-            @Override // java.lang.Runnable
+        miniGameScreenViews.getBgResult().animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(120L).withEndAction(new Runnable() {
+            @Override
             public final void run() {
                 AtmScreen.showStatus$lambda$1(AtmScreen.this);
             }
         }).start();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void showStatus$lambda$0(AtmScreen atmScreen) {
+    static final void showStatus$lambda$0(AtmScreen atmScreen) {
         MiniGameScreenViews miniGameScreenViews = atmScreen.binding;
         if (miniGameScreenViews == null) {
             Intrinsics.throwUninitializedPropertyAccessException("binding");
@@ -692,8 +712,7 @@ public final class AtmScreen extends SAMPUIElement {
         miniGameScreenViews.getStatusText().animate().alpha(0.0f).setStartDelay(700L).setDuration(250L).start();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final void showStatus$lambda$1(AtmScreen atmScreen) {
+    static final void showStatus$lambda$1(AtmScreen atmScreen) {
         MiniGameScreenViews miniGameScreenViews = atmScreen.binding;
         if (miniGameScreenViews == null) {
             Intrinsics.throwUninitializedPropertyAccessException("binding");
@@ -742,8 +761,8 @@ public final class AtmScreen extends SAMPUIElement {
             imageView.setX(f - (imageView.getWidth() / 2.0f));
             imageView.setY(f2 - (imageView.getHeight() / 2.0f));
         } else {
-            imageView2.addOnLayoutChangeListener(new View.OnLayoutChangeListener() { // from class: com.arizonagames.feature.minigames.atm.AtmScreen$createDragBillView$$inlined$doOnLayout$1
-                @Override // android.view.View.OnLayoutChangeListener
+            imageView2.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
+                @Override
                 public void onLayoutChange(View view, int i3, int i4, int i5, int i6, int i7, int i8, int i9, int i10) {
                     Intrinsics.checkNotNullParameter(view, "view");
                     view.removeOnLayoutChangeListener(this);
@@ -813,10 +832,9 @@ public final class AtmScreen extends SAMPUIElement {
         Intrinsics.checkNotNullExpressionValue(findViewById, "findViewById(...)");
         View findViewById2 = view.findViewById(R.id.slotBody);
         Intrinsics.checkNotNullExpressionValue(findViewById2, "findViewById(...)");
-        return new SlotViews(view, findViewById, (ImageView) findViewById2, view.findViewById(R.id.slotSelectedOverlay), CollectionsKt.listOf(view.findViewById(R.id.slotBill1)));
+        return new SlotViews(view, findViewById, (ImageView) findViewById2, view.findViewById(R.id.slotSelectedOverlay), (TextView) view.findViewById(R.id.counterText), CollectionsKt.listOf(view.findViewById(R.id.slotBill1)));
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public final void closeScreen() {
         SAMPUIElement.notifyClick$default(this, 0, 0, null, 4, null);
     }
@@ -825,13 +843,18 @@ public final class AtmScreen extends SAMPUIElement {
         if (atmData == null) {
             return;
         }
+        if (atmData.getType() == 3 && (this.type != 3 || atmData.getCount() == 0)) {
+            for (BillNominal billNominal : this.sealInstalledCounts.keySet()) {
+                this.sealInstalledCounts.put(billNominal, 0);
+            }
+        }
         setType(atmData.getType());
         this.finishTarget = RangesKt.coerceAtLeast(atmData.getMaxCount(), 1);
         this.successCount = RangesKt.coerceAtMost(RangesKt.coerceAtLeast(atmData.getCount(), 0), this.finishTarget);
         updateProgress();
         if (this.successCount >= this.finishTarget) {
-            this.mainHandler.post(new Runnable() { // from class: com.arizonagames.feature.minigames.atm.AtmScreen$$ExternalSyntheticLambda12
-                @Override // java.lang.Runnable
+            this.mainHandler.post(new Runnable() {
+                @Override
                 public final void run() {
                     AtmScreen.this.closeScreen();
                 }
@@ -841,8 +864,11 @@ public final class AtmScreen extends SAMPUIElement {
 
     private final void setType(int i) {
         int i2 = i;
-        if (i2 < 0 || i2 >= 3) {
-            i2 = 0;
+        i2 = (i2 < 0 || i2 >= 4) ? 0 : 0;
+        if (this.type == 3 && i2 != 3) {
+            for (BillNominal billNominal : this.sealInstalledCounts.keySet()) {
+                this.sealInstalledCounts.put(billNominal, 0);
+            }
         }
         this.type = i2;
         MiniGameScreenViews miniGameScreenViews = null;
@@ -871,36 +897,44 @@ public final class AtmScreen extends SAMPUIElement {
             this.baseScreen.removeAllViews();
             this.baseScreen.addView(inflate3, -1, -1);
             this.slotStates = MapsKt.mutableMapOf(TuplesKt.to(BillNominal.ONE, new SlotState(BillNominal.ONE, R.drawable.atm_evidence_slot_1, R.drawable.atm_evidence_slot_1, false, 0, 24, null)), TuplesKt.to(BillNominal.TEN, new SlotState(BillNominal.TEN, R.drawable.atm_evidence_slot_2, R.drawable.atm_evidence_slot_2, false, 0, 24, null)), TuplesKt.to(BillNominal.FIFTY, new SlotState(BillNominal.FIFTY, R.drawable.atm_evidence_slot_3, R.drawable.atm_evidence_slot_3, false, 0, 24, null)), TuplesKt.to(BillNominal.HUNDRED, new SlotState(BillNominal.HUNDRED, R.drawable.atm_evidence_slot_4, R.drawable.atm_evidence_slot_4, false, 0, 24, null)), TuplesKt.to(BillNominal.EXTRA, new SlotState(BillNominal.EXTRA, R.drawable.atm_evidence_slot_5, R.drawable.atm_evidence_slot_5, false, 0, 24, null)));
+        } else if (i2 == 3) {
+            View inflate4 = getTargetActivity().getLayoutInflater().inflate(R.layout.atm_screen_seals, (ViewGroup) null);
+            AtmScreenSealsBinding bind4 = AtmScreenSealsBinding.bind(inflate4);
+            Intrinsics.checkNotNullExpressionValue(bind4, "bind(...)");
+            this.binding = new AtmMiniGameScreenViewsSeals(bind4);
+            this.baseScreen.removeAllViews();
+            this.baseScreen.addView(inflate4, -1, -1);
+            this.slotStates = MapsKt.mutableMapOf(TuplesKt.to(BillNominal.ONE, new SlotState(BillNominal.ONE, R.drawable.atm_seals_hose_red, R.drawable.atm_seals_hose_red, false, 0, 24, null)), TuplesKt.to(BillNominal.TEN, new SlotState(BillNominal.TEN, R.drawable.atm_seals_hose_blue, R.drawable.atm_seals_hose_blue, false, 0, 24, null)), TuplesKt.to(BillNominal.FIFTY, new SlotState(BillNominal.FIFTY, R.drawable.atm_seals_hose_yellow, R.drawable.atm_seals_hose_yellow, false, 0, 24, null)), TuplesKt.to(BillNominal.HUNDRED, new SlotState(BillNominal.HUNDRED, R.drawable.atm_seals_hose_green, R.drawable.atm_seals_hose_green, false, 0, 24, null)));
         }
         Pair[] pairArr = new Pair[4];
-        BillNominal billNominal = BillNominal.ONE;
+        BillNominal billNominal2 = BillNominal.ONE;
         MiniGameScreenViews miniGameScreenViews2 = this.binding;
         if (miniGameScreenViews2 == null) {
             Intrinsics.throwUninitializedPropertyAccessException("binding");
             miniGameScreenViews2 = null;
         }
-        pairArr[0] = TuplesKt.to(billNominal, makeSlot(miniGameScreenViews2.getSlot1Container()));
-        BillNominal billNominal2 = BillNominal.TEN;
+        pairArr[0] = TuplesKt.to(billNominal2, makeSlot(miniGameScreenViews2.getSlot1Container()));
+        BillNominal billNominal3 = BillNominal.TEN;
         MiniGameScreenViews miniGameScreenViews3 = this.binding;
         if (miniGameScreenViews3 == null) {
             Intrinsics.throwUninitializedPropertyAccessException("binding");
             miniGameScreenViews3 = null;
         }
-        pairArr[1] = TuplesKt.to(billNominal2, makeSlot(miniGameScreenViews3.getSlot10Container()));
-        BillNominal billNominal3 = BillNominal.FIFTY;
+        pairArr[1] = TuplesKt.to(billNominal3, makeSlot(miniGameScreenViews3.getSlot10Container()));
+        BillNominal billNominal4 = BillNominal.FIFTY;
         MiniGameScreenViews miniGameScreenViews4 = this.binding;
         if (miniGameScreenViews4 == null) {
             Intrinsics.throwUninitializedPropertyAccessException("binding");
             miniGameScreenViews4 = null;
         }
-        pairArr[2] = TuplesKt.to(billNominal3, makeSlot(miniGameScreenViews4.getSlot50Container()));
-        BillNominal billNominal4 = BillNominal.HUNDRED;
+        pairArr[2] = TuplesKt.to(billNominal4, makeSlot(miniGameScreenViews4.getSlot50Container()));
+        BillNominal billNominal5 = BillNominal.HUNDRED;
         MiniGameScreenViews miniGameScreenViews5 = this.binding;
         if (miniGameScreenViews5 == null) {
             Intrinsics.throwUninitializedPropertyAccessException("binding");
             miniGameScreenViews5 = null;
         }
-        pairArr[3] = TuplesKt.to(billNominal4, makeSlot(miniGameScreenViews5.getSlot100Container()));
+        pairArr[3] = TuplesKt.to(billNominal5, makeSlot(miniGameScreenViews5.getSlot100Container()));
         Map<BillNominal, SlotViews> mutableMapOf = MapsKt.mutableMapOf(pairArr);
         MiniGameScreenViews miniGameScreenViews6 = this.binding;
         if (miniGameScreenViews6 == null) {
@@ -919,8 +953,8 @@ public final class AtmScreen extends SAMPUIElement {
             Intrinsics.throwUninitializedPropertyAccessException("binding");
             miniGameScreenViews7 = null;
         }
-        miniGameScreenViews7.getSourceImage().post(new Runnable() { // from class: com.arizonagames.feature.minigames.atm.AtmScreen$$ExternalSyntheticLambda10
-            @Override // java.lang.Runnable
+        miniGameScreenViews7.getSourceImage().post(new Runnable() {
+            @Override
             public final void run() {
                 AtmScreen.prepareNextEvidenceNominal$default(AtmScreen.this, null, 1, null);
             }
@@ -932,15 +966,15 @@ public final class AtmScreen extends SAMPUIElement {
         } else {
             miniGameScreenViews = miniGameScreenViews8;
         }
-        miniGameScreenViews.getClose().setOnClickListener(new View.OnClickListener() { // from class: com.arizonagames.feature.minigames.atm.AtmScreen$$ExternalSyntheticLambda11
-            @Override // android.view.View.OnClickListener
+        miniGameScreenViews.getClose().setOnClickListener(new View.OnClickListener() {
+            @Override
             public final void onClick(View view) {
                 AtmScreen.this.closeScreen();
             }
         });
     }
 
-    @Override // ru.mrlargha.commonui.core.SAMPUIElement
+    @Override
     public void setVisibility(boolean z) {
         super.setVisibility(z);
         if (z) {
@@ -950,47 +984,50 @@ public final class AtmScreen extends SAMPUIElement {
             this.baseScreen.removeAllViews();
             return;
         }
+        if (this.type == 3) {
+            for (BillNominal billNominal : this.sealInstalledCounts.keySet()) {
+                this.sealInstalledCounts.put(billNominal, 0);
+            }
+        }
         clearSelectedSlots();
         resetDragState(true);
         for (SlotState slotState : this.slotStates.values()) {
             slotState.setBusy(false);
             slotState.setBillsCount(0);
         }
-        for (BillNominal billNominal : BillNominal.getEntries()) {
+        for (BillNominal billNominal2 : BillNominal.getEntries()) {
             Map<BillNominal, SlotViews> map = this.slotViews;
             if (map == null) {
                 Intrinsics.throwUninitializedPropertyAccessException("slotViews");
                 map = null;
             }
-            SlotViews slotViews = map.get(billNominal);
+            SlotViews slotViews = map.get(billNominal2);
             if (slotViews != null) {
                 slotViews.getTray().animate().cancel();
                 slotViews.getTray().setTranslationY(0.0f);
-                refreshSlotBills(billNominal);
+                refreshSlotBills(billNominal2);
             }
         }
         this.baseScreen.removeAllViews();
     }
 
-    /* compiled from: AtmScreen.kt */
     @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\"\n\u0002\u0018\u0002\n\u0002\b\u0003\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u0018\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\tH\u0016R\u001a\u0010\n\u001a\b\u0012\u0004\u0012\u00020\f0\u000bX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000e¨\u0006\u000f"}, d2 = {"Lcom/arizonagames/feature/minigames/atm/AtmScreen$Spawner;", "Lru/mrlargha/commonui/core/UIElementAbstractSpawner;", "<init>", "()V", "create", "Lru/mrlargha/commonui/core/SAMPUIElement;", "targetActivity", "Landroid/app/Activity;", "backendID", "", "correctIds", "", "Lru/mrlargha/commonui/core/UIElementID;", "getCorrectIds", "()Ljava/util/Set;", "atm"}, k = 1, mv = {2, 4, 0}, xi = 48)
-    /* loaded from: classes.dex */
     public static final class Spawner extends UIElementAbstractSpawner {
         private final Set<UIElementID> correctIds = SetsKt.setOf(UIElementID.ATM_MINIGAME);
 
-        @Override // ru.mrlargha.commonui.core.UIElementAbstractSpawner
+        @Override
         public SAMPUIElement create(Activity targetActivity, int i) {
             Intrinsics.checkNotNullParameter(targetActivity, "targetActivity");
             return new AtmScreen(targetActivity, i);
         }
 
-        @Override // ru.mrlargha.commonui.core.UIElementAbstractSpawner
+        @Override
         public Set<UIElementID> getCorrectIds() {
             return this.correctIds;
         }
     }
 
-    @Override // ru.mrlargha.commonui.core.SAMPUIElement
+    @Override
     public void onBackendMessageHandled(String data, int i) {
         Intrinsics.checkNotNullParameter(data, "data");
         if (i == 0) {

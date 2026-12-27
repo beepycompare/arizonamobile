@@ -5,7 +5,6 @@ import io.reactivex.internal.operators.flowable.FlowableFlatMap;
 import io.reactivex.parallel.ParallelFlowable;
 import org.reactivestreams.Publisher;
 import org.reactivestreams.Subscriber;
-/* loaded from: classes5.dex */
 public final class ParallelFlatMap<T, R> extends ParallelFlowable<R> {
     final boolean delayError;
     final Function<? super T, ? extends Publisher<? extends R>> mapper;
@@ -21,12 +20,12 @@ public final class ParallelFlatMap<T, R> extends ParallelFlowable<R> {
         this.prefetch = i2;
     }
 
-    @Override // io.reactivex.parallel.ParallelFlowable
+    @Override
     public int parallelism() {
         return this.source.parallelism();
     }
 
-    @Override // io.reactivex.parallel.ParallelFlowable
+    @Override
     public void subscribe(Subscriber<? super R>[] subscriberArr) {
         if (validate(subscriberArr)) {
             int length = subscriberArr.length;

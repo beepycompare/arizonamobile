@@ -6,14 +6,12 @@ import java.io.Reader;
 import java.util.Iterator;
 import javax.annotation.CheckForNull;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 class MultiReader extends Reader {
     @CheckForNull
     private Reader current;
     private final Iterator<? extends CharSource> it;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public MultiReader(Iterator<? extends CharSource> readers) throws IOException {
+    MultiReader(Iterator<? extends CharSource> readers) throws IOException {
         this.it = readers;
         advance();
     }
@@ -25,7 +23,7 @@ class MultiReader extends Reader {
         }
     }
 
-    @Override // java.io.Reader
+    @Override
     public int read(char[] cbuf, int off, int len) throws IOException {
         Preconditions.checkNotNull(cbuf);
         Reader reader = this.current;
@@ -40,7 +38,7 @@ class MultiReader extends Reader {
         return read;
     }
 
-    @Override // java.io.Reader
+    @Override
     public long skip(long n) throws IOException {
         int i = (n > 0L ? 1 : (n == 0L ? 0 : -1));
         Preconditions.checkArgument(i >= 0, "n is negative");
@@ -60,13 +58,13 @@ class MultiReader extends Reader {
         return 0L;
     }
 
-    @Override // java.io.Reader
+    @Override
     public boolean ready() throws IOException {
         Reader reader = this.current;
         return reader != null && reader.ready();
     }
 
-    @Override // java.io.Reader, java.io.Closeable, java.lang.AutoCloseable
+    @Override
     public void close() throws IOException {
         Reader reader = this.current;
         if (reader != null) {

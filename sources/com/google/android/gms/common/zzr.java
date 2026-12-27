@@ -5,8 +5,6 @@ import android.os.Parcelable;
 import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import javax.annotation.Nullable;
-/* compiled from: com.google.android.gms:play-services-basement@@18.9.0 */
-/* loaded from: classes4.dex */
 public final class zzr extends AbstractSafeParcelable {
     public static final Parcelable.Creator<zzr> CREATOR = new zzs();
     private final boolean zza;
@@ -16,8 +14,7 @@ public final class zzr extends AbstractSafeParcelable {
     private final int zzd;
     private final long zze;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public zzr(boolean z, String str, int i, int i2, long j) {
+    zzr(boolean z, String str, int i, int i2, long j) {
         this.zza = z;
         this.zzb = str;
         this.zzc = zzz.zza(i) - 1;
@@ -25,7 +22,7 @@ public final class zzr extends AbstractSafeParcelable {
         this.zze = j;
     }
 
-    @Override // android.os.Parcelable
+    @Override
     public final void writeToParcel(Parcel parcel, int i) {
         int beginObjectHeader = SafeParcelWriter.beginObjectHeader(parcel);
         SafeParcelWriter.writeBoolean(parcel, 1, this.zza);

@@ -7,7 +7,6 @@ import java.util.Map;
 import javax.annotation.CheckForNull;
 import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
 public final class MoreObjects {
     public static <T> T firstNonNull(@CheckForNull T first, @CheckForNull T second) {
         if (first != null) {
@@ -31,7 +30,6 @@ public final class MoreObjects {
         return new ToStringHelper(className);
     }
 
-    /* loaded from: classes4.dex */
     public static final class ToStringHelper {
         private final String className;
         private final ValueHolder holderHead;
@@ -192,9 +190,7 @@ public final class MoreObjects {
             return this;
         }
 
-        /* JADX INFO: Access modifiers changed from: package-private */
-        /* loaded from: classes4.dex */
-        public static class ValueHolder {
+        static class ValueHolder {
             @CheckForNull
             String name;
             @CheckForNull
@@ -206,9 +202,7 @@ public final class MoreObjects {
             }
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
-        /* loaded from: classes4.dex */
-        public static final class UnconditionalValueHolder extends ValueHolder {
+        private static final class UnconditionalValueHolder extends ValueHolder {
             private UnconditionalValueHolder() {
             }
         }

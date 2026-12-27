@@ -22,10 +22,8 @@ import java.util.NoSuchElementException;
 import java.util.Set;
 import javax.annotation.CheckForNull;
 import kotlinx.coroutines.internal.LockFreeTaskQueueCore;
-/* JADX INFO: Access modifiers changed from: package-private */
 @ElementTypesAreNonnullByDefault
-/* loaded from: classes4.dex */
-public class CompactHashMap<K, V> extends AbstractMap<K, V> implements Serializable {
+class CompactHashMap<K, V> extends AbstractMap<K, V> implements Serializable {
     static final double HASH_FLOODING_FPP = 0.001d;
     private static final int MAX_HASH_BUCKET_LENGTH = 9;
     private static final Object NOT_FOUND = new Object();
@@ -56,7 +54,7 @@ public class CompactHashMap<K, V> extends AbstractMap<K, V> implements Serializa
         return indexBeforeRemove - 1;
     }
 
-    static /* synthetic */ int access$1210(CompactHashMap compactHashMap) {
+    static int access$1210(CompactHashMap compactHashMap) {
         int i = compactHashMap.size;
         compactHashMap.size = i - 1;
         return i;
@@ -74,24 +72,20 @@ public class CompactHashMap<K, V> extends AbstractMap<K, V> implements Serializa
         init(3);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public CompactHashMap(int expectedSize) {
+    CompactHashMap(int expectedSize) {
         init(expectedSize);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void init(int expectedSize) {
+    void init(int expectedSize) {
         Preconditions.checkArgument(expectedSize >= 0, "Expected size must be >= 0");
         this.metadata = Ints.constrainToRange(expectedSize, 1, LockFreeTaskQueueCore.MAX_CAPACITY_MASK);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean needsAllocArrays() {
+    boolean needsAllocArrays() {
         return this.table == null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public int allocArrays() {
+    int allocArrays() {
         Preconditions.checkState(needsAllocArrays(), "Arrays already allocated");
         int i = this.metadata;
         int tableSize = CompactHashing.tableSize(i);
@@ -116,8 +110,7 @@ public class CompactHashMap<K, V> extends AbstractMap<K, V> implements Serializa
         return new LinkedHashMap(tableSize, 1.0f);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public Map<K, V> convertToHashFloodingResistantImplementation() {
+    Map<K, V> convertToHashFloodingResistantImplementation() {
         Map<K, V> createHashFloodingResistantDelegate = createHashFloodingResistantDelegate(hashTableMask() + 1);
         int firstEntryIndex = firstEntryIndex();
         while (firstEntryIndex >= 0) {
@@ -136,17 +129,15 @@ public class CompactHashMap<K, V> extends AbstractMap<K, V> implements Serializa
         this.metadata = CompactHashing.maskCombine(this.metadata, 32 - Integer.numberOfLeadingZeros(mask), 31);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public int hashTableMask() {
         return (1 << (this.metadata & 31)) - 1;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void incrementModCount() {
+    void incrementModCount() {
         this.metadata += 32;
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     @CheckForNull
     public V put(@ParametricNullness K key, @ParametricNullness V value) {
         if (needsAllocArrays()) {
@@ -203,8 +194,7 @@ public class CompactHashMap<K, V> extends AbstractMap<K, V> implements Serializa
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void insertEntry(int entryIndex, @ParametricNullness K key, @ParametricNullness V value, int hash, int mask) {
+    void insertEntry(int entryIndex, @ParametricNullness K key, @ParametricNullness V value, int hash, int mask) {
         setEntry(entryIndex, CompactHashing.maskCombine(hash, 0, mask));
         setKey(entryIndex, key);
         setValue(entryIndex, value);
@@ -219,8 +209,7 @@ public class CompactHashMap<K, V> extends AbstractMap<K, V> implements Serializa
         resizeEntries(min);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void resizeEntries(int newCapacity) {
+    void resizeEntries(int newCapacity) {
         this.entries = Arrays.copyOf(requireEntries(), newCapacity);
         this.keys = Arrays.copyOf(requireKeys(), newCapacity);
         this.values = Arrays.copyOf(requireValues(), newCapacity);
@@ -252,7 +241,6 @@ public class CompactHashMap<K, V> extends AbstractMap<K, V> implements Serializa
         return i;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public int indexOf(@CheckForNull Object key) {
         if (needsAllocArrays()) {
             return -1;
@@ -275,7 +263,7 @@ public class CompactHashMap<K, V> extends AbstractMap<K, V> implements Serializa
         return -1;
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public boolean containsKey(@CheckForNull Object key) {
         Map<K, V> delegateOrNull = delegateOrNull();
         if (delegateOrNull != null) {
@@ -284,7 +272,7 @@ public class CompactHashMap<K, V> extends AbstractMap<K, V> implements Serializa
         return indexOf(key) != -1;
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     @CheckForNull
     public V get(@CheckForNull Object key) {
         Map<K, V> delegateOrNull = delegateOrNull();
@@ -299,7 +287,7 @@ public class CompactHashMap<K, V> extends AbstractMap<K, V> implements Serializa
         return value(indexOf);
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     @CheckForNull
     public V remove(@CheckForNull Object key) {
         Map<K, V> delegateOrNull = delegateOrNull();
@@ -313,7 +301,6 @@ public class CompactHashMap<K, V> extends AbstractMap<K, V> implements Serializa
         return v;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public Object removeHelper(@CheckForNull Object key) {
         if (needsAllocArrays()) {
             return NOT_FOUND;
@@ -330,8 +317,7 @@ public class CompactHashMap<K, V> extends AbstractMap<K, V> implements Serializa
         return value;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public void moveLastEntry(int dstIndex, int mask) {
+    void moveLastEntry(int dstIndex, int mask) {
         Object requireTable = requireTable();
         int[] requireEntries = requireEntries();
         Object[] requireKeys = requireKeys();
@@ -381,7 +367,6 @@ public class CompactHashMap<K, V> extends AbstractMap<K, V> implements Serializa
         return -1;
     }
 
-    /* loaded from: classes4.dex */
     private abstract class Itr<T> implements Iterator<T> {
         int currentIndex;
         int expectedMetadata;
@@ -396,12 +381,12 @@ public class CompactHashMap<K, V> extends AbstractMap<K, V> implements Serializa
             this.indexToRemove = -1;
         }
 
-        @Override // java.util.Iterator
+        @Override
         public boolean hasNext() {
             return this.currentIndex >= 0;
         }
 
-        @Override // java.util.Iterator
+        @Override
         @ParametricNullness
         public T next() {
             checkForConcurrentModification();
@@ -415,7 +400,7 @@ public class CompactHashMap<K, V> extends AbstractMap<K, V> implements Serializa
             return output;
         }
 
-        @Override // java.util.Iterator
+        @Override
         public void remove() {
             checkForConcurrentModification();
             CollectPreconditions.checkRemove(this.indexToRemove >= 0);
@@ -437,7 +422,7 @@ public class CompactHashMap<K, V> extends AbstractMap<K, V> implements Serializa
         }
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public Set<K> keySet() {
         Set<K> set = this.keySetView;
         if (set == null) {
@@ -452,23 +437,21 @@ public class CompactHashMap<K, V> extends AbstractMap<K, V> implements Serializa
         return new KeySetView();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public class KeySetView extends AbstractSet<K> {
+    class KeySetView extends AbstractSet<K> {
         KeySetView() {
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public int size() {
             return CompactHashMap.this.size();
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean contains(@CheckForNull Object o) {
             return CompactHashMap.this.containsKey(o);
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean remove(@CheckForNull Object o) {
             Map<K, V> delegateOrNull = CompactHashMap.this.delegateOrNull();
             if (delegateOrNull != null) {
@@ -477,12 +460,12 @@ public class CompactHashMap<K, V> extends AbstractMap<K, V> implements Serializa
             return CompactHashMap.this.removeHelper(o) != CompactHashMap.NOT_FOUND;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+        @Override
         public Iterator<K> iterator() {
             return CompactHashMap.this.keySetIterator();
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public void clear() {
             CompactHashMap.this.clear();
         }
@@ -493,8 +476,8 @@ public class CompactHashMap<K, V> extends AbstractMap<K, V> implements Serializa
         if (delegateOrNull != null) {
             return delegateOrNull.keySet().iterator();
         }
-        return new CompactHashMap<K, V>.Itr<K>() { // from class: com.google.common.collect.CompactHashMap.1
-            @Override // com.google.common.collect.CompactHashMap.Itr
+        return new CompactHashMap<K, V>.Itr<K>() {
+            @Override
             @ParametricNullness
             K getOutput(int entry) {
                 return (K) CompactHashMap.this.key(entry);
@@ -502,7 +485,7 @@ public class CompactHashMap<K, V> extends AbstractMap<K, V> implements Serializa
         };
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public Set<Map.Entry<K, V>> entrySet() {
         Set<Map.Entry<K, V>> set = this.entrySetView;
         if (set == null) {
@@ -517,28 +500,26 @@ public class CompactHashMap<K, V> extends AbstractMap<K, V> implements Serializa
         return new EntrySetView();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public class EntrySetView extends AbstractSet<Map.Entry<K, V>> {
+    class EntrySetView extends AbstractSet<Map.Entry<K, V>> {
         EntrySetView() {
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public int size() {
             return CompactHashMap.this.size();
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public void clear() {
             CompactHashMap.this.clear();
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+        @Override
         public Iterator<Map.Entry<K, V>> iterator() {
             return CompactHashMap.this.entrySetIterator();
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean contains(@CheckForNull Object o) {
             Map<K, V> delegateOrNull = CompactHashMap.this.delegateOrNull();
             if (delegateOrNull != null) {
@@ -554,7 +535,7 @@ public class CompactHashMap<K, V> extends AbstractMap<K, V> implements Serializa
             return false;
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+        @Override
         public boolean remove(@CheckForNull Object o) {
             int hashTableMask;
             int remove;
@@ -581,18 +562,15 @@ public class CompactHashMap<K, V> extends AbstractMap<K, V> implements Serializa
         if (delegateOrNull != null) {
             return delegateOrNull.entrySet().iterator();
         }
-        return new CompactHashMap<K, V>.Itr<Map.Entry<K, V>>() { // from class: com.google.common.collect.CompactHashMap.2
-            /* JADX INFO: Access modifiers changed from: package-private */
-            @Override // com.google.common.collect.CompactHashMap.Itr
+        return new CompactHashMap<K, V>.Itr<Map.Entry<K, V>>() {
+            @Override
             public Map.Entry<K, V> getOutput(int entry) {
                 return new MapEntry(entry);
             }
         };
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public final class MapEntry extends AbstractMapEntry<K, V> {
+    final class MapEntry extends AbstractMapEntry<K, V> {
         @ParametricNullness
         private final K key;
         private int lastKnownIndex;
@@ -602,7 +580,7 @@ public class CompactHashMap<K, V> extends AbstractMap<K, V> implements Serializa
             this.lastKnownIndex = index;
         }
 
-        @Override // com.google.common.collect.AbstractMapEntry, java.util.Map.Entry
+        @Override
         @ParametricNullness
         public K getKey() {
             return this.key;
@@ -615,7 +593,7 @@ public class CompactHashMap<K, V> extends AbstractMap<K, V> implements Serializa
             }
         }
 
-        @Override // com.google.common.collect.AbstractMapEntry, java.util.Map.Entry
+        @Override
         @ParametricNullness
         public V getValue() {
             Map<K, V> delegateOrNull = CompactHashMap.this.delegateOrNull();
@@ -627,7 +605,7 @@ public class CompactHashMap<K, V> extends AbstractMap<K, V> implements Serializa
             return i == -1 ? (V) NullnessCasts.unsafeNull() : (V) CompactHashMap.this.value(i);
         }
 
-        @Override // com.google.common.collect.AbstractMapEntry, java.util.Map.Entry
+        @Override
         @ParametricNullness
         public V setValue(@ParametricNullness V value) {
             Map<K, V> delegateOrNull = CompactHashMap.this.delegateOrNull();
@@ -647,18 +625,18 @@ public class CompactHashMap<K, V> extends AbstractMap<K, V> implements Serializa
         }
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public int size() {
         Map<K, V> delegateOrNull = delegateOrNull();
         return delegateOrNull != null ? delegateOrNull.size() : this.size;
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public boolean isEmpty() {
         return size() == 0;
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public boolean containsValue(@CheckForNull Object value) {
         Map<K, V> delegateOrNull = delegateOrNull();
         if (delegateOrNull != null) {
@@ -672,7 +650,7 @@ public class CompactHashMap<K, V> extends AbstractMap<K, V> implements Serializa
         return false;
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public Collection<V> values() {
         Collection<V> collection = this.valuesView;
         if (collection == null) {
@@ -687,23 +665,21 @@ public class CompactHashMap<K, V> extends AbstractMap<K, V> implements Serializa
         return new ValuesView();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* loaded from: classes4.dex */
-    public class ValuesView extends AbstractCollection<V> {
+    class ValuesView extends AbstractCollection<V> {
         ValuesView() {
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public int size() {
             return CompactHashMap.this.size();
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection
+        @Override
         public void clear() {
             CompactHashMap.this.clear();
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable
+        @Override
         public Iterator<V> iterator() {
             return CompactHashMap.this.valuesIterator();
         }
@@ -714,8 +690,8 @@ public class CompactHashMap<K, V> extends AbstractMap<K, V> implements Serializa
         if (delegateOrNull != null) {
             return delegateOrNull.values().iterator();
         }
-        return new CompactHashMap<K, V>.Itr<V>() { // from class: com.google.common.collect.CompactHashMap.3
-            @Override // com.google.common.collect.CompactHashMap.Itr
+        return new CompactHashMap<K, V>.Itr<V>() {
+            @Override
             @ParametricNullness
             V getOutput(int entry) {
                 return (V) CompactHashMap.this.value(entry);
@@ -745,7 +721,7 @@ public class CompactHashMap<K, V> extends AbstractMap<K, V> implements Serializa
         }
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    @Override
     public void clear() {
         if (needsAllocArrays()) {
             return;
@@ -777,7 +753,6 @@ public class CompactHashMap<K, V> extends AbstractMap<K, V> implements Serializa
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
         stream.defaultReadObject();
         int readInt = stream.readInt();
@@ -790,32 +765,26 @@ public class CompactHashMap<K, V> extends AbstractMap<K, V> implements Serializa
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public Object requireTable() {
         return java.util.Objects.requireNonNull(this.table);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public int[] requireEntries() {
         return (int[]) java.util.Objects.requireNonNull(this.entries);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public Object[] requireKeys() {
         return (Object[]) java.util.Objects.requireNonNull(this.keys);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public Object[] requireValues() {
         return (Object[]) java.util.Objects.requireNonNull(this.values);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public K key(int i) {
         return (K) requireKeys()[i];
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public V value(int i) {
         return (V) requireValues()[i];
     }
@@ -828,7 +797,6 @@ public class CompactHashMap<K, V> extends AbstractMap<K, V> implements Serializa
         requireKeys()[i] = key;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public void setValue(int i, V value) {
         requireValues()[i] = value;
     }

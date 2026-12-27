@@ -2,24 +2,19 @@ package com.google.android.play.core.splitinstall.internal;
 
 import com.google.android.gms.tasks.TaskCompletionSource;
 import java.util.concurrent.atomic.AtomicInteger;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: com.google.android.play:feature-delivery@@2.1.0 */
-/* loaded from: classes4.dex */
-public final class zzy extends zzv {
-    final /* synthetic */ TaskCompletionSource zza;
-    final /* synthetic */ zzv zzb;
-    final /* synthetic */ zzaf zzc;
+final class zzy extends zzv {
+    final TaskCompletionSource zza;
+    final zzv zzb;
+    final zzaf zzc;
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzy(zzaf zzafVar, TaskCompletionSource taskCompletionSource, TaskCompletionSource taskCompletionSource2, zzv zzvVar) {
+    zzy(zzaf zzafVar, TaskCompletionSource taskCompletionSource, TaskCompletionSource taskCompletionSource2, zzv zzvVar) {
         super(taskCompletionSource);
         this.zzc = zzafVar;
         this.zza = taskCompletionSource2;
         this.zzb = zzvVar;
     }
 
-    @Override // com.google.android.play.core.splitinstall.internal.zzv
+    @Override
     public final void zzc() {
         Object obj;
         AtomicInteger atomicInteger;

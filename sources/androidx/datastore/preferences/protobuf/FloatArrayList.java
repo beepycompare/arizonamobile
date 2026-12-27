@@ -4,9 +4,7 @@ import androidx.datastore.preferences.protobuf.Internal;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.RandomAccess;
-/* JADX INFO: Access modifiers changed from: package-private */
-/* loaded from: classes2.dex */
-public final class FloatArrayList extends AbstractProtobufList<Float> implements Internal.FloatList, RandomAccess, PrimitiveNonBoxingCollection {
+final class FloatArrayList extends AbstractProtobufList<Float> implements Internal.FloatList, RandomAccess, PrimitiveNonBoxingCollection {
     private static final FloatArrayList EMPTY_LIST = new FloatArrayList(new float[0], 0, false);
     private float[] array;
     private int size;
@@ -15,8 +13,7 @@ public final class FloatArrayList extends AbstractProtobufList<Float> implements
         return EMPTY_LIST;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public FloatArrayList() {
+    FloatArrayList() {
         this(new float[10], 0, true);
     }
 
@@ -26,7 +23,7 @@ public final class FloatArrayList extends AbstractProtobufList<Float> implements
         this.size = size;
     }
 
-    @Override // java.util.AbstractList
+    @Override
     protected void removeRange(int fromIndex, int toIndex) {
         ensureIsMutable();
         if (toIndex < fromIndex) {
@@ -38,7 +35,7 @@ public final class FloatArrayList extends AbstractProtobufList<Float> implements
         this.modCount++;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.Collection, java.util.List
+    @Override
     public boolean equals(Object o) {
         if (this == o) {
             return true;
@@ -59,7 +56,7 @@ public final class FloatArrayList extends AbstractProtobufList<Float> implements
         return true;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.Collection, java.util.List
+    @Override
     public int hashCode() {
         int i = 1;
         for (int i2 = 0; i2 < this.size; i2++) {
@@ -68,8 +65,7 @@ public final class FloatArrayList extends AbstractProtobufList<Float> implements
         return i;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Internal.ProtobufList, androidx.datastore.preferences.protobuf.Internal.BooleanList
-    /* renamed from: mutableCopyWithCapacity */
+    @Override
     public Internal.ProtobufList<Float> mutableCopyWithCapacity2(int capacity) {
         if (capacity < this.size) {
             throw new IllegalArgumentException();
@@ -77,18 +73,18 @@ public final class FloatArrayList extends AbstractProtobufList<Float> implements
         return new FloatArrayList(Arrays.copyOf(this.array, capacity), this.size, true);
     }
 
-    @Override // java.util.AbstractList, java.util.List
+    @Override
     public Float get(int index) {
         return Float.valueOf(getFloat(index));
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Internal.FloatList
+    @Override
     public float getFloat(int index) {
         ensureIndexInRange(index);
         return this.array[index];
     }
 
-    @Override // java.util.AbstractList, java.util.List
+    @Override
     public int indexOf(Object element) {
         if (element instanceof Float) {
             float floatValue = ((Float) element).floatValue();
@@ -103,22 +99,22 @@ public final class FloatArrayList extends AbstractProtobufList<Float> implements
         return -1;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override
     public boolean contains(Object element) {
         return indexOf(element) != -1;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override
     public int size() {
         return this.size;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.List
+    @Override
     public Float set(int index, Float element) {
         return Float.valueOf(setFloat(index, element.floatValue()));
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Internal.FloatList
+    @Override
     public float setFloat(int index, float element) {
         ensureIsMutable();
         ensureIndexInRange(index);
@@ -128,18 +124,18 @@ public final class FloatArrayList extends AbstractProtobufList<Float> implements
         return f;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override
     public boolean add(Float element) {
         addFloat(element.floatValue());
         return true;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.List
+    @Override
     public void add(int index, Float element) {
         addFloat(index, element.floatValue());
     }
 
-    @Override // androidx.datastore.preferences.protobuf.Internal.FloatList
+    @Override
     public void addFloat(float element) {
         ensureIsMutable();
         int i = this.size;
@@ -175,7 +171,7 @@ public final class FloatArrayList extends AbstractProtobufList<Float> implements
         this.modCount++;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.AbstractProtobufList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override
     public boolean addAll(Collection<? extends Float> collection) {
         ensureIsMutable();
         Internal.checkNotNull(collection);
@@ -202,7 +198,7 @@ public final class FloatArrayList extends AbstractProtobufList<Float> implements
         return true;
     }
 
-    @Override // androidx.datastore.preferences.protobuf.AbstractProtobufList, java.util.AbstractList, java.util.List
+    @Override
     public Float remove(int index) {
         int i;
         ensureIsMutable();

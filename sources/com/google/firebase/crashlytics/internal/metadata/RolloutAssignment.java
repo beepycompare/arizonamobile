@@ -9,7 +9,6 @@ import com.google.firebase.remoteconfig.internal.ConfigContainer;
 import org.json.JSONException;
 import org.json.JSONObject;
 @Encodable
-/* loaded from: classes4.dex */
 public abstract class RolloutAssignment {
     private static final int MAX_PARAMETER_VALUE_LENGTH = 256;
     public static final DataEncoder ROLLOUT_ASSIGNMENT_JSON_ENCODER = new JsonDataEncoderBuilder().configureWith(AutoRolloutAssignmentEncoder.CONFIG).build();
@@ -28,8 +27,7 @@ public abstract class RolloutAssignment {
         return new AutoValue_RolloutAssignment(str, str2, validate(str3), str4, j);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static RolloutAssignment create(String str) throws JSONException {
+    static RolloutAssignment create(String str) throws JSONException {
         JSONObject jSONObject = new JSONObject(str);
         return create(jSONObject.getString(ConfigContainer.ROLLOUT_METADATA_ID), jSONObject.getString("parameterKey"), jSONObject.getString("parameterValue"), jSONObject.getString("variantId"), jSONObject.getLong(RemoteConfigConstants.ResponseFieldKey.TEMPLATE_VERSION_NUMBER));
     }

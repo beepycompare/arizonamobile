@@ -9,7 +9,6 @@ import android.graphics.drawable.Drawable;
 import androidx.vectordrawable.graphics.drawable.VectorDrawableCompat;
 import com.google.android.material.R;
 import com.google.android.material.progressindicator.AnimatorDurationScaleProvider;
-/* loaded from: classes4.dex */
 public final class LoadingIndicatorDrawable extends Drawable implements Drawable.Callback {
     int alpha;
     private LoadingIndicatorAnimatorDelegate animatorDelegate;
@@ -20,7 +19,7 @@ public final class LoadingIndicatorDrawable extends Drawable implements Drawable
     AnimatorDurationScaleProvider animatorDurationScaleProvider = new AnimatorDurationScaleProvider();
     Paint paint = new Paint();
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getOpacity() {
         return -3;
     }
@@ -40,17 +39,17 @@ public final class LoadingIndicatorDrawable extends Drawable implements Drawable
         setAlpha(255);
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getIntrinsicWidth() {
         return this.drawingDelegate.getPreferredWidth();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getIntrinsicHeight() {
         return this.drawingDelegate.getPreferredHeight();
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void draw(Canvas canvas) {
         Drawable drawable;
         Rect rect = new Rect();
@@ -70,7 +69,7 @@ public final class LoadingIndicatorDrawable extends Drawable implements Drawable
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public boolean setVisible(boolean z, boolean z2) {
         return setVisible(z, z2, z);
     }
@@ -84,7 +83,7 @@ public final class LoadingIndicatorDrawable extends Drawable implements Drawable
         return visible;
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void setAlpha(int i) {
         if (this.alpha != i) {
             this.alpha = i;
@@ -92,18 +91,18 @@ public final class LoadingIndicatorDrawable extends Drawable implements Drawable
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public int getAlpha() {
         return this.alpha;
     }
 
-    @Override // android.graphics.drawable.Drawable
+    @Override
     public void setColorFilter(ColorFilter colorFilter) {
         this.paint.setColorFilter(colorFilter);
         invalidateSelf();
     }
 
-    @Override // android.graphics.drawable.Drawable.Callback
+    @Override
     public void invalidateDrawable(Drawable drawable) {
         Drawable.Callback callback = getCallback();
         if (callback != null) {
@@ -111,7 +110,7 @@ public final class LoadingIndicatorDrawable extends Drawable implements Drawable
         }
     }
 
-    @Override // android.graphics.drawable.Drawable.Callback
+    @Override
     public void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
         Drawable.Callback callback = getCallback();
         if (callback != null) {
@@ -119,7 +118,7 @@ public final class LoadingIndicatorDrawable extends Drawable implements Drawable
         }
     }
 
-    @Override // android.graphics.drawable.Drawable.Callback
+    @Override
     public void unscheduleDrawable(Drawable drawable, Runnable runnable) {
         Drawable.Callback callback = getCallback();
         if (callback != null) {
@@ -140,8 +139,7 @@ public final class LoadingIndicatorDrawable extends Drawable implements Drawable
         this.staticDummyDrawable = drawable;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public LoadingIndicatorAnimatorDelegate getAnimatorDelegate() {
+    LoadingIndicatorAnimatorDelegate getAnimatorDelegate() {
         return this.animatorDelegate;
     }
 
@@ -150,8 +148,7 @@ public final class LoadingIndicatorDrawable extends Drawable implements Drawable
         loadingIndicatorAnimatorDelegate.registerDrawable(this);
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public LoadingIndicatorDrawingDelegate getDrawingDelegate() {
+    LoadingIndicatorDrawingDelegate getDrawingDelegate() {
         return this.drawingDelegate;
     }
 

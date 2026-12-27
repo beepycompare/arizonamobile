@@ -9,13 +9,12 @@ import androidx.media3.common.util.Util;
 import androidx.media3.exoplayer.audio.AudioSink;
 import androidx.media3.exoplayer.audio.DefaultAudioSink;
 @Deprecated
-/* loaded from: classes3.dex */
 public class DefaultAudioTrackProvider implements DefaultAudioSink.AudioTrackProvider {
     protected AudioTrack.Builder customizeAudioTrackBuilder(AudioTrack.Builder builder) {
         return builder;
     }
 
-    @Override // androidx.media3.exoplayer.audio.DefaultAudioSink.AudioTrackProvider
+    @Override
     public final AudioTrack getAudioTrack(AudioSink.AudioTrackConfig audioTrackConfig, AudioAttributes audioAttributes, int i, Context context) {
         AudioTrack.Builder sessionId = new AudioTrack.Builder().setAudioAttributes(getAudioTrackAttributes(audioAttributes, audioTrackConfig.tunneling)).setAudioFormat(Util.getAudioFormat(audioTrackConfig.sampleRate, audioTrackConfig.channelConfig, audioTrackConfig.encoding)).setTransferMode(1).setBufferSizeInBytes(audioTrackConfig.bufferSize).setSessionId(i);
         if (Build.VERSION.SDK_INT >= 29) {

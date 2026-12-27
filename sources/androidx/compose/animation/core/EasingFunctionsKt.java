@@ -1,9 +1,7 @@
 package androidx.compose.animation.core;
 
 import kotlin.Metadata;
-/* compiled from: EasingFunctions.kt */
 @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0018\u0002\n\u0002\bE\"\u0011\u0010\u0000\u001a\u00020\u0001¢\u0006\b\n\u0000\u001a\u0004\b\u0002\u0010\u0003\"\u0011\u0010\u0004\u001a\u00020\u0001¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0003\"\u0011\u0010\u0006\u001a\u00020\u0001¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\u0003\"\u0011\u0010\b\u001a\u00020\u0001¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\u0003\"\u0011\u0010\n\u001a\u00020\u0001¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\u0003\"\u0011\u0010\f\u001a\u00020\u0001¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u0003\"\u0011\u0010\u000e\u001a\u00020\u0001¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0003\"\u0011\u0010\u0010\u001a\u00020\u0001¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0003\"\u0011\u0010\u0012\u001a\u00020\u0001¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0003\"\u0011\u0010\u0014\u001a\u00020\u0001¢\u0006\b\n\u0000\u001a\u0004\b\u0015\u0010\u0003\"\u0011\u0010\u0016\u001a\u00020\u0001¢\u0006\b\n\u0000\u001a\u0004\b\u0017\u0010\u0003\"\u0011\u0010\u0018\u001a\u00020\u0001¢\u0006\b\n\u0000\u001a\u0004\b\u0019\u0010\u0003\"\u0011\u0010\u001a\u001a\u00020\u0001¢\u0006\b\n\u0000\u001a\u0004\b\u001b\u0010\u0003\"\u0011\u0010\u001c\u001a\u00020\u0001¢\u0006\b\n\u0000\u001a\u0004\b\u001d\u0010\u0003\"\u0011\u0010\u001e\u001a\u00020\u0001¢\u0006\b\n\u0000\u001a\u0004\b\u001f\u0010\u0003\"\u0011\u0010 \u001a\u00020\u0001¢\u0006\b\n\u0000\u001a\u0004\b!\u0010\u0003\"\u0011\u0010\"\u001a\u00020\u0001¢\u0006\b\n\u0000\u001a\u0004\b#\u0010\u0003\"\u0011\u0010$\u001a\u00020\u0001¢\u0006\b\n\u0000\u001a\u0004\b%\u0010\u0003\"\u0011\u0010&\u001a\u00020\u0001¢\u0006\b\n\u0000\u001a\u0004\b'\u0010\u0003\"\u0011\u0010(\u001a\u00020\u0001¢\u0006\b\n\u0000\u001a\u0004\b)\u0010\u0003\"\u0011\u0010*\u001a\u00020\u0001¢\u0006\b\n\u0000\u001a\u0004\b+\u0010\u0003\"\u0011\u0010,\u001a\u00020\u0001¢\u0006\b\n\u0000\u001a\u0004\b-\u0010\u0003\"\u0011\u0010.\u001a\u00020\u0001¢\u0006\b\n\u0000\u001a\u0004\b/\u0010\u0003\"\u0011\u00100\u001a\u00020\u0001¢\u0006\b\n\u0000\u001a\u0004\b1\u0010\u0003\"\u0011\u00102\u001a\u00020\u0001¢\u0006\b\n\u0000\u001a\u0004\b3\u0010\u0003\"\u0011\u00104\u001a\u00020\u0001¢\u0006\b\n\u0000\u001a\u0004\b5\u0010\u0003\"\u0011\u00106\u001a\u00020\u0001¢\u0006\b\n\u0000\u001a\u0004\b7\u0010\u0003\"\u0011\u00108\u001a\u00020\u0001¢\u0006\b\n\u0000\u001a\u0004\b9\u0010\u0003\"\u0011\u0010:\u001a\u00020\u0001¢\u0006\b\n\u0000\u001a\u0004\b;\u0010\u0003\"\u0011\u0010<\u001a\u00020\u0001¢\u0006\b\n\u0000\u001a\u0004\b=\u0010\u0003\"\u0011\u0010>\u001a\u00020\u0001¢\u0006\b\n\u0000\u001a\u0004\b?\u0010\u0003\"\u0011\u0010@\u001a\u00020\u0001¢\u0006\b\n\u0000\u001a\u0004\bA\u0010\u0003\"\u0011\u0010B\u001a\u00020\u0001¢\u0006\b\n\u0000\u001a\u0004\bC\u0010\u0003\"\u0011\u0010D\u001a\u00020\u0001¢\u0006\b\n\u0000\u001a\u0004\bE\u0010\u0003¨\u0006F"}, d2 = {"Ease", "Landroidx/compose/animation/core/Easing;", "getEase", "()Landroidx/compose/animation/core/Easing;", "EaseOut", "getEaseOut", "EaseIn", "getEaseIn", "EaseInOut", "getEaseInOut", "EaseInSine", "getEaseInSine", "EaseOutSine", "getEaseOutSine", "EaseInOutSine", "getEaseInOutSine", "EaseInCubic", "getEaseInCubic", "EaseOutCubic", "getEaseOutCubic", "EaseInOutCubic", "getEaseInOutCubic", "EaseInQuint", "getEaseInQuint", "EaseOutQuint", "getEaseOutQuint", "EaseInOutQuint", "getEaseInOutQuint", "EaseInCirc", "getEaseInCirc", "EaseOutCirc", "getEaseOutCirc", "EaseInOutCirc", "getEaseInOutCirc", "EaseInQuad", "getEaseInQuad", "EaseOutQuad", "getEaseOutQuad", "EaseInOutQuad", "getEaseInOutQuad", "EaseInQuart", "getEaseInQuart", "EaseOutQuart", "getEaseOutQuart", "EaseInOutQuart", "getEaseInOutQuart", "EaseInExpo", "getEaseInExpo", "EaseOutExpo", "getEaseOutExpo", "EaseInOutExpo", "getEaseInOutExpo", "EaseInBack", "getEaseInBack", "EaseOutBack", "getEaseOutBack", "EaseInOutBack", "getEaseInOutBack", "EaseInElastic", "getEaseInElastic", "EaseOutElastic", "getEaseOutElastic", "EaseInOutElastic", "getEaseInOutElastic", "EaseOutBounce", "getEaseOutBounce", "EaseInBounce", "getEaseInBounce", "EaseInOutBounce", "getEaseInOutBounce", "animation-core"}, k = 2, mv = {2, 1, 0}, xi = 48)
-/* loaded from: classes.dex */
 public final class EasingFunctionsKt {
     private static final Easing Ease = new CubicBezierEasing(0.25f, 0.1f, 0.25f, 1.0f);
     private static final Easing EaseOut = new CubicBezierEasing(0.0f, 0.0f, 0.58f, 1.0f);
@@ -33,45 +31,44 @@ public final class EasingFunctionsKt {
     private static final Easing EaseInBack = new CubicBezierEasing(0.36f, 0.0f, 0.66f, -0.56f);
     private static final Easing EaseOutBack = new CubicBezierEasing(0.34f, 1.56f, 0.64f, 1.0f);
     private static final Easing EaseInOutBack = new CubicBezierEasing(0.68f, -0.6f, 0.32f, 1.6f);
-    private static final Easing EaseInElastic = new Easing() { // from class: androidx.compose.animation.core.EasingFunctionsKt$$ExternalSyntheticLambda0
-        @Override // androidx.compose.animation.core.Easing
+    private static final Easing EaseInElastic = new Easing() {
+        @Override
         public final float transform(float f) {
             return EasingFunctionsKt.EaseInElastic$lambda$0(f);
         }
     };
-    private static final Easing EaseOutElastic = new Easing() { // from class: androidx.compose.animation.core.EasingFunctionsKt$$ExternalSyntheticLambda1
-        @Override // androidx.compose.animation.core.Easing
+    private static final Easing EaseOutElastic = new Easing() {
+        @Override
         public final float transform(float f) {
             return EasingFunctionsKt.EaseOutElastic$lambda$0(f);
         }
     };
-    private static final Easing EaseInOutElastic = new Easing() { // from class: androidx.compose.animation.core.EasingFunctionsKt$$ExternalSyntheticLambda2
-        @Override // androidx.compose.animation.core.Easing
+    private static final Easing EaseInOutElastic = new Easing() {
+        @Override
         public final float transform(float f) {
             return EasingFunctionsKt.EaseInOutElastic$lambda$0(f);
         }
     };
-    private static final Easing EaseOutBounce = new Easing() { // from class: androidx.compose.animation.core.EasingFunctionsKt$$ExternalSyntheticLambda3
-        @Override // androidx.compose.animation.core.Easing
+    private static final Easing EaseOutBounce = new Easing() {
+        @Override
         public final float transform(float f) {
             return EasingFunctionsKt.EaseOutBounce$lambda$0(f);
         }
     };
-    private static final Easing EaseInBounce = new Easing() { // from class: androidx.compose.animation.core.EasingFunctionsKt$$ExternalSyntheticLambda4
-        @Override // androidx.compose.animation.core.Easing
+    private static final Easing EaseInBounce = new Easing() {
+        @Override
         public final float transform(float f) {
             return EasingFunctionsKt.EaseInBounce$lambda$0(f);
         }
     };
-    private static final Easing EaseInOutBounce = new Easing() { // from class: androidx.compose.animation.core.EasingFunctionsKt$$ExternalSyntheticLambda5
-        @Override // androidx.compose.animation.core.Easing
+    private static final Easing EaseInOutBounce = new Easing() {
+        @Override
         public final float transform(float f) {
             return EasingFunctionsKt.EaseInOutBounce$lambda$0(f);
         }
     };
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final float EaseOutBounce$lambda$0(float f) {
+    static final float EaseOutBounce$lambda$0(float f) {
         if (f < 0.36363637f) {
             return 7.5625f * f * f;
         }
@@ -203,8 +200,7 @@ public final class EasingFunctionsKt {
         return EaseInElastic;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final float EaseInElastic$lambda$0(float f) {
+    static final float EaseInElastic$lambda$0(float f) {
         if (f == 0.0f) {
             return 0.0f;
         }
@@ -219,8 +215,7 @@ public final class EasingFunctionsKt {
         return EaseOutElastic;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final float EaseOutElastic$lambda$0(float f) {
+    static final float EaseOutElastic$lambda$0(float f) {
         if (f == 0.0f) {
             return 0.0f;
         }
@@ -234,8 +229,7 @@ public final class EasingFunctionsKt {
         return EaseInOutElastic;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final float EaseInOutElastic$lambda$0(float f) {
+    static final float EaseInOutElastic$lambda$0(float f) {
         if (f == 0.0f) {
             return 0.0f;
         }
@@ -257,8 +251,7 @@ public final class EasingFunctionsKt {
         return EaseInBounce;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final float EaseInBounce$lambda$0(float f) {
+    static final float EaseInBounce$lambda$0(float f) {
         return 1.0f - EaseOutBounce.transform(1.0f - f);
     }
 
@@ -266,8 +259,7 @@ public final class EasingFunctionsKt {
         return EaseInOutBounce;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static final float EaseInOutBounce$lambda$0(float f) {
+    static final float EaseInOutBounce$lambda$0(float f) {
         float transform;
         if (f < 0.5d) {
             transform = 1.0f - EaseOutBounce.transform(1.0f - (f * 2.0f));

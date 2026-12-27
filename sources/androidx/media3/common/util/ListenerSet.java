@@ -8,7 +8,6 @@ import com.google.common.base.Preconditions;
 import java.util.ArrayDeque;
 import java.util.Iterator;
 import java.util.concurrent.CopyOnWriteArraySet;
-/* loaded from: classes2.dex */
 public final class ListenerSet<T> {
     private static final int MSG_ITERATION_FINISHED = 1;
     private final Clock clock;
@@ -22,12 +21,10 @@ public final class ListenerSet<T> {
     private final Thread thread;
     private boolean throwsWhenUsingWrongThread;
 
-    /* loaded from: classes2.dex */
     public interface Event<T> {
         void invoke(T t);
     }
 
-    /* loaded from: classes2.dex */
     public interface IterationFinishedEvent<T> {
         void invoke(T t, FlagSet flagSet);
     }
@@ -53,8 +50,8 @@ public final class ListenerSet<T> {
         this.flushingEvents = new ArrayDeque<>();
         this.queuedEvents = new ArrayDeque<>();
         if (looper != null && clock != null && iterationFinishedEvent != null) {
-            this.iterationFinishedHandler = clock.createHandler(looper, new Handler.Callback() { // from class: androidx.media3.common.util.ListenerSet$$ExternalSyntheticLambda0
-                @Override // android.os.Handler.Callback
+            this.iterationFinishedHandler = clock.createHandler(looper, new Handler.Callback() {
+                @Override
                 public final boolean handleMessage(Message message) {
                     boolean handleMessage;
                     handleMessage = ListenerSet.this.handleMessage(message);
@@ -135,16 +132,15 @@ public final class ListenerSet<T> {
     public void queueEvent(final int i, final Event<T> event) {
         verifyCurrentThread();
         final CopyOnWriteArraySet copyOnWriteArraySet = new CopyOnWriteArraySet(this.listeners);
-        this.queuedEvents.add(new Runnable() { // from class: androidx.media3.common.util.ListenerSet$$ExternalSyntheticLambda1
-            @Override // java.lang.Runnable
+        this.queuedEvents.add(new Runnable() {
+            @Override
             public final void run() {
                 ListenerSet.lambda$queueEvent$0(copyOnWriteArraySet, i, event);
             }
         });
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static /* synthetic */ void lambda$queueEvent$0(CopyOnWriteArraySet copyOnWriteArraySet, int i, Event event) {
+    static void lambda$queueEvent$0(CopyOnWriteArraySet copyOnWriteArraySet, int i, Event event) {
         Iterator it = copyOnWriteArraySet.iterator();
         while (it.hasNext()) {
             ((ListenerHolder) it.next()).invoke(i, event);
@@ -197,7 +193,6 @@ public final class ListenerSet<T> {
         this.throwsWhenUsingWrongThread = z;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
     public boolean handleMessage(Message message) {
         IterationFinishedEvent<T> iterationFinishedEvent = (IterationFinishedEvent) Preconditions.checkNotNull(this.iterationFinishedEvent);
         Iterator<ListenerHolder<T>> it = this.listeners.iterator();
@@ -216,9 +211,7 @@ public final class ListenerSet<T> {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* loaded from: classes2.dex */
-    public static final class ListenerHolder<T> {
+    private static final class ListenerHolder<T> {
         private FlagSet.Builder flagsBuilder = new FlagSet.Builder();
         public final T listener;
         private boolean needsIterationFinishedEvent;
@@ -228,7 +221,6 @@ public final class ListenerSet<T> {
             this.listener = t;
         }
 
-        /* JADX INFO: Access modifiers changed from: private */
         public void release(IterationFinishedEvent<T> iterationFinishedEvent) {
             this.released = true;
             if (iterationFinishedEvent == null || !this.needsIterationFinishedEvent) {

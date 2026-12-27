@@ -18,10 +18,9 @@ import com.bumptech.glide.util.Preconditions;
 import com.bumptech.glide.util.Util;
 import java.util.Collection;
 import java.util.Map;
-/* loaded from: classes4.dex */
 public class RequestManagerRetriever implements Handler.Callback {
-    private static final RequestManagerFactory DEFAULT_FACTORY = new RequestManagerFactory() { // from class: com.bumptech.glide.manager.RequestManagerRetriever.1
-        @Override // com.bumptech.glide.manager.RequestManagerRetriever.RequestManagerFactory
+    private static final RequestManagerFactory DEFAULT_FACTORY = new RequestManagerFactory() {
+        @Override
         public RequestManager build(Glide glide, Lifecycle lifecycle, RequestManagerTreeNode requestManagerTreeNode, Context context) {
             return new RequestManager(glide, lifecycle, requestManagerTreeNode, context);
         }
@@ -33,12 +32,11 @@ public class RequestManagerRetriever implements Handler.Callback {
     private final LifecycleRequestManagerRetriever lifecycleRequestManagerRetriever;
     private final ArrayMap<View, Fragment> tempViewToSupportFragment = new ArrayMap<>();
 
-    /* loaded from: classes4.dex */
     public interface RequestManagerFactory {
         RequestManager build(Glide glide, Lifecycle lifecycle, RequestManagerTreeNode requestManagerTreeNode, Context context);
     }
 
-    @Override // android.os.Handler.Callback
+    @Override
     @Deprecated
     public boolean handleMessage(Message message) {
         return false;
